@@ -1,7 +1,10 @@
 import { createManagedDriver } from './driver.ts';
-import type { WorkerOperations, WorkerRequest, WorkerResponse } from './web-protocol.ts';
-
-type WorkerValue = WorkerOperations[keyof WorkerOperations]['result'];
+import type {
+  WorkerOperations,
+  WorkerRequest,
+  WorkerResponse,
+  WorkerSuccess,
+} from './web-protocol.ts';
 
 export async function openWebLocalDb() {
   const worker = new Worker(new URL('./sqlite.worker.js', import.meta.url), { type: 'module' });
@@ -9,7 +12,7 @@ export async function openWebLocalDb() {
   let failure: Error | undefined;
   const pending = new Map<
     number,
-    { resolve: (value: WorkerValue) => void; reject: (error: Error) => void }
+    { resolve: (response: WorkerSuccess) => void; reject: (error: Error) => void }
   >();
 
   function fail(error: Error) {
@@ -36,15 +39,15 @@ export async function openWebLocalDb() {
     if ('error' in data) {
       request.reject(new Error(data.error));
     } else {
-      request.resolve(data.value);
+      request.resolve(data);
     }
   });
 
   function call<K extends keyof WorkerOperations>(
     operation: K,
     ...args: WorkerOperations[K]['args']
-  ): Promise<WorkerOperations[K]['result']> {
-    return new Promise<WorkerValue>((resolve, reject) => {
+  ): Promise<WorkerSuccess<K>> {
+    return new Promise<WorkerSuccess>((resolve, reject) => {
       if (failure) {
         reject(failure);
         return;
@@ -57,16 +60,17 @@ export async function openWebLocalDb() {
         pending.delete(id);
         reject(error);
       }
-    }) as Promise<WorkerOperations[K]['result']>;
+    }) as Promise<WorkerSuccess<K>>;
   }
 
   try {
-    const persistenceMode = await call('open');
+    const { value: persistenceMode, persistenceFallbackReason } = await call('open');
     return createManagedDriver(
       {
-        execute: (sql, parameters = []) => call('execute', sql, parameters),
-        exportSQLite: () => call('exportSQLite'),
-        importSQLite: (bytes) => call('importSQLite', bytes),
+        execute: (sql, parameters = []) =>
+          call('execute', sql, parameters).then(({ value }) => value),
+        exportSQLite: () => call('exportSQLite').then(({ value }) => value),
+        importSQLite: (bytes) => call('importSQLite', bytes).then(({ value }) => value),
         async close() {
           try {
             await call('close');
@@ -76,6 +80,7 @@ export async function openWebLocalDb() {
         },
       },
       persistenceMode,
+      persistenceFallbackReason,
     );
   } catch (error) {
     worker.terminate();

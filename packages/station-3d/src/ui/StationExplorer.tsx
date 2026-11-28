@@ -140,9 +140,14 @@ function HubExplorer({
   const sceneVisible = view === '3d' && !unavailable;
   const graph = useMemo(() => buildIndoorGraph(dataset), [dataset]);
   const floors = useMemo(() => floorsTopDown(dataset.levels), [dataset.levels]);
-  const ordinal = level !== undefined ? floorForLevelParam(dataset.levels, level) : internalOrdinal;
+  const controlledFloor = floorForLevelParam(dataset.levels, level);
+  const ordinal = level !== undefined ? controlledFloor : internalOrdinal;
   const floor = ordinal !== null && floors.includes(ordinal) ? ordinal : null;
-  // The exploded view only exists with "all floors"; an external floor change closes it.
+  useEffect(() => {
+    if (controlledFloor !== null) {
+      setExploded(false);
+    }
+  }, [controlledFloor]);
   const exploded = explodedState && floor === null;
   const facilities = useMemo(
     () => new Map([...dataset.places, ...dataset.links].map((item) => [item.id as string, item])),

@@ -6,10 +6,12 @@ export interface LocalDbConnection {
 }
 
 export type WebPersistenceMode = 'opfs-sahpool' | 'memory-fallback';
+export type WebPersistenceFallbackReason = 'unsupported' | 'pool-busy' | 'unknown';
 export type LocalDbPersistenceMode = WebPersistenceMode | 'memory' | 'native';
 
 export interface LocalDbDriver extends LocalDbConnection {
   readonly persistenceMode: LocalDbPersistenceMode;
+  readonly persistenceFallbackReason?: WebPersistenceFallbackReason;
   /** An exclusive transaction. Use the supplied connection for all queries in the callback. */
   transaction<T>(work: (connection: LocalDbConnection) => Promise<T>): Promise<T>;
   exportSQLite(): Promise<Uint8Array>;
@@ -28,10 +30,15 @@ export type SQLiteTransport = Pick<
   'execute' | 'exportSQLite' | 'importSQLite' | 'close'
 >;
 
+export interface ManagedSQLiteDriver<M extends LocalDbPersistenceMode> extends LocalDbDriver {
+  readonly persistenceMode: M;
+}
+
 export function createManagedDriver<M extends LocalDbPersistenceMode>(
   transport: SQLiteTransport,
   persistenceMode: M,
-): LocalDbDriver & { readonly persistenceMode: M } {
+  persistenceFallbackReason?: WebPersistenceFallbackReason,
+): ManagedSQLiteDriver<M> {
   let queue = Promise.resolve();
   let closed = false;
 
@@ -55,6 +62,9 @@ export function createManagedDriver<M extends LocalDbPersistenceMode>(
 
   return {
     persistenceMode,
+    ...(persistenceMode === 'memory-fallback' && persistenceFallbackReason !== undefined
+      ? { persistenceFallbackReason }
+      : {}),
     execute: (sql, parameters) => withConnection(() => transport.execute(sql, parameters)),
     transaction(work) {
       return withConnection(async () => {
