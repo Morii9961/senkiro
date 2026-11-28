@@ -1,51 +1,40 @@
 # SENKIRO 项目状态
 
-快照时间：2026-11-21T10:38:17+08:00 · 协议 1.1 · 项目 ID `senkiro.main` · 报告：Claude
+快照时间：2026-11-28T22:00:00+08:00 · 协议 1.1 · 项目 ID `senkiro.main` · 报告：Gemini（`P1-Coord` 总控调度）
 
-代码基线：`main@2e3a52b`。阶段：规划中（`planning`）。整体进度不估算。
+代码基线：`main@0f7b764`（Exit Gate 0 合入点）→ `integration/phase-1`。阶段：**Phase 1 Wave 1 三路并行派单已就绪**（`phase_1_wave_1_dispatched`）。整体进度不估算。
 
-立项与原型实验阶段，尚无可用产品。三个原型只有 C（新宿站 3D）在推进：V1、V2 完成，V3 已接入新宿三丁目、新宿西口、真实时刻表和 2D 平面图，约 70 个提交仍在 claude/ 分支上未合并。原型 A、B 尚未开始，数据许可待定。
+**Phase 1 Wave 0（`P1-Coord`）已完成并发布至 `integration/phase-1`。** 经核验 `@senkiro/contracts` v1.0（含 `P0-W2` 上提字段）与 `@senkiro/station-3d` 已覆盖 Phase 1 全部接口，**跳过冗余的 `P1-W0` 代码前置波次**，直接放行 `P1-S1`（京阪神 8 社空间管线 + `.pmtiles` + 关东预览区）、`P1-S2`（MapLibre `SENKIRO Atlas` UI + `ui-kit/base.css` 与 Web 遗留修复）、`P1-S3`（京都站四社复合体 3D/2D + Worker/Engine 加固）三路零冲突并行开发；P0-W2 遗留全部 3 项必修与 10 项小改进已按 `ownedPaths` 精确分拣写入对应派单书。
 
 ## 里程碑
 
 | ID | 事项 | 状态 | 证据 | 人工验收 |
 | --- | --- | --- | --- | --- |
-| `project_setup` | 立项：仓库、AGPL 许可、品牌命名 v1.0、开发规划 v0.1 与原型共享契约 | 完成 | 仓库证据 | 不需要 |
-| `lab_a_tokyo_atlas` | 原型 A：东京线路地图 | 未开始 | 仓库证据 | 待验收 |
-| `lab_b_fare` | 原型 B：JR 运价规则实验室 | 未开始 | 仓库证据 | 待验收 |
-| `lab_c_v1_v2` | 原型 C 新宿站 3D：V1、V2（7 站 23 层模型、全部运营方、站内路线导航） | 完成 | 已有测试 | 待验收 |
-| `lab_c_v3` | 原型 C V3：新宿三丁目/新宿西口、Busta 细化、建筑精修、列车模拟、2D 平面图 | 进行中 | 已有测试 | 待验收 |
-| `lab_c_timetable` | 原型 C 真实时刻表：都营两线入库，JR 只在本机，其余运营方无公开数据 | 进行中 | 已有测试 | 不需要 |
-| `lab_c_merge` | 原型 C 的三条 claude/ 分支收拢并通过 PR 合并 | 未开始 | 仓库证据 | 待验收 |
-| `lab_scores` | 三个原型的人工评分（docs/lab-reports/scores.md） | 未开始 | 仓库证据 | 待验收 |
-| `stage0_discovery` | Stage 0：大阪—京都最小数据包、来源与许可清单、ID 规范 | 未开始 | 仓库证据 | 待验收 |
+| `project_setup` | 立项与 Master Plan v1.0（Gate 0 D-01～D-05 决策锁定） | 完成 | 仓库证据（`main@e3cba60`） | 不需要 |
+| `lab_a_archive` | Lab A 归档：`lab/a-tokyo-atlas-fare@9790e55` | 完成 | 仓库证据 + 自报告 | 已收口归档 |
+| `lab_b_archive` | Lab B 归档：`lab/b-umeda-3d@b2ed773` | 完成 | 仓库证据 + 自报告（保留 `umeda-*` 未动） | 已收口归档 |
+| `lab_c_archive` | Lab C 归档：`lab/c-shinjuku-3d@19b2daa` | 完成 | 仓库证据 + 自报告 | 已收口归档 |
+| `lab_scores` | 三原型归档评审（`docs/lab-reports/scores.md`） | 完成 | 仓库证据 | 不需要 |
+| `exit_gate_0` | Exit Gate 0：Phase 0 全部五分支合入 `main@0f7b764`（307/307 单测 + 10/10 E2E） | 完成 | 主控复跑验证 | 已验收 |
+| `p1_coord_spec_dispatch` | Phase 1 Wave 0 (`P1-Coord`)：冻结关西 ID / PMTiles / 许可规范并发布 Wave 1/2 派单体系 | **完成** | `docs/02-phase1-atlas-spec.md` + `docs/dispatch/phase-1/README.md` | 不需要 |
+| `p1_s1_data_kansai` | Wave 1 (`P1-S1`)：`data-pipeline` + `data-kansai`（8 社 + `.pmtiles` + 关东预览） | 待启动 | [p1-s1-data-kansai-brief.md](../dispatch/phase-1/p1-s1-data-kansai-brief.md) | 待交付 |
+| `p1_s2_atlas_ui` | Wave 1 (`P1-S2`)：`SENKIRO Atlas` MapLibre UI + `ui-kit/base.css` 与 Web 修复 | 待启动 | [p1-s2-atlas-ui-brief.md](../dispatch/phase-1/p1-s2-atlas-ui-brief.md) | 待交付 |
+| `p1_s3_station_kyoto` | Wave 1 (`P1-S3`)：京都四社复合体 3D/2D 数据包 + Worker/Engine 加固 | 待启动 | [p1-s3-station-kyoto-brief.md](../dispatch/phase-1/p1-s3-station-kyoto-brief.md) | 待交付 |
+| `p1_w2_exit_gate_1` | Wave 2 (`P1-W2`)：跨包接线、京都激活与 Exit Gate 1 多浏览器 E2E | 待汇合 | [p1-w2-exit-gate-brief.md](../dispatch/phase-1/p1-w2-exit-gate-brief.md) | 待验收 |
 
-## 当前卡点
+## Phase 1 启动要点（`P1-Coord` 冻结决策）
 
-- **数据许可没有定**：ODPT 挑战赛限定数据、JR 东日本和京王网站条款是否允许公开使用都未确认；JR 时刻表只能本机抓取，原型 C 的数据暂不能公开发布。
-- **原型 C 停在分支上**：三条 claude/ 分支约 70 个提交、没有 PR，main 只有初始化提交；合并目标（lab/c-shinjuku-3d 还是 main）没定。
+- **跳过 `P1-W0`**：`packages/contracts` 无需改码；`apps/web` 新增 `AtlasDataSourceSlot` 解耦数据源，Wave 1 三路 `ownedPaths` 零重叠。
+- **锁定技术边界**：`maplibre-gl@^5.4.0`（独立懒加载 chunk）+ `pmtiles@^4.3.0`；Windows 无 `tippecanoe`/`duckdb`，由 `packages/data-pipeline` 使用 `geojson-vt` + 纯 TS MVT v2.1 / PMTiles v3 编码器 100% 离线打包；严格遵守 `TypeScript 7.0.2` 与 `Biome 2.6.9`。
+- **复合体硬边界**：`sk:complex:kansai:kyoto` 严格仅含 JR西日本 / JR東海 / 近鉄 / 地下鉄烏丸線 4 站；`阪急京都河原町` 与 `京阪祇園四条` 独立归入 `sk:complex:kansai:shijo-kawaramachi` 并写入 `explicitlyExcluded`。
+- **Phase 0 工作树清理**：已安全注销并清理 `integration-phase-0` 与 `p0-w2-exit-gate`（及本地已合并分支 `integration/phase-0`、`feat/p0-w2-exit-gate`）；`p0-w0-contracts` 空目录被本机外部进程占用句柄保留未强删。
 
-## 下一步（本次不执行）
+## 下一步
 
-1. **P1 收拢原型 C 分支并开 PR**：定下合并目标后把平面图和公开版两条分支合成一个可评审的 PR。
-2. **P1 启动原型 A、B**：东京线路地图与 JR 运价实验室各有可运行切片和 REPORT.md，三个原型可以一起评分。
-3. **P2 在真实显卡上测原型 C 帧率**：验证任务书 60 / 30 FPS 目标；目前只有软件渲染数字。
-
-## 需要 Morii 决定
-
-- 原型 C 合并到 lab/c-shinjuku-3d 还是 main？三条 claude/ 分支怎么收拢？
-- ODPT 挑战赛限定数据用不用、以什么身份用？JR 东日本和京王网站上的事实能否用于公开产品？
-- 原型 C 的数据公开展示前由谁复核？
-- 原型 A、B 何时开始？
-- 规划第 10 节剩下的问题（目标用户、首批地区是否仍是大阪—京都、地图走地理精度还是示意图）何时决定？
+1. Morii 基于 `integration/phase-1` 创建三个 Wave 1 工作树（`E:\Workteree\SENKIRO\p1-data-kansai`、`p1-atlas-ui`、`p1-station-kyoto`）并粘贴各自派单书启动提示词并行推进。
+2. 任一分支报告 `READY_FOR_MERGE` 后回主控执行 `ownedPaths` + 开源合规核验与 `--no-ff` 增量合入；三路全合入后开启 `P1-W2`（Exit Gate 1）。
 
 ## 依据与验证范围
 
-- 2026-11-21 生成首份快照：只读 Git、GitHub 和仓库文档；不重跑测试、构建或真实验收
-- main@2e3a52b（仓库初始化），与 origin/main 一致；GitHub 无 PR
-- README.md、docs/plan-v0.1.md、docs/brand-v1.0.md、docs/00-shared-contract.md、labs/README.md
-- 原型 C 分支：claude/nice-mendeleev-234068@4c8d3dc、claude/shinjuku-3d-indoor-nav-3f3cce@f07cd03、claude/plan2d-layout-fe79d9@206a0ab，均未合并
-- labs/c-shinjuku-3d/REPORT.md（V1/V2）与 V3-REPORT.md：2026-11-20 记录 vitest 260 项通过、e2e 34 项中 31 项通过（1 项基准提交上同样失败）。本次未重跑
-- lab/a-tokyo-atlas、lab/b-fare 与 main 相同，没有提交；lab/c-shinjuku-3d 本机另有 1 个未推送提交和 2 个未提交文件，未计入
-
-证据位置见 [project-status.json](./project-status.json) 的 `evidence_refs`。本次只整理已有记录，`tests_rerun=false`；人工验收只转述有记录的结论，不把合并、分支或 CI 当作通过。
+- 继承 `main@0f7b764` 的 Exit Gate 0 实跑基线：8 个项目 `pnpm check && pnpm build && pnpm test` 全绿（307/307 Vitest，10/10 Playwright E2E）。本轮 `P1-Coord` 仅编辑并提交 `docs/**` 文档，未修改任何代码包，故未重跑 Phase 0 单测。
+- 证据路径见 [project-status.json](./project-status.json) 与 [docs/02-phase1-atlas-spec.md](../02-phase1-atlas-spec.md)。

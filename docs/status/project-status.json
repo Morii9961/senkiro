@@ -2,178 +2,112 @@
   "schema_version": "1.1",
   "project_id": "senkiro.main",
   "project_name": "SENKIRO",
-  "snapshot_at": "2026-11-21T10:38:17+08:00",
+  "snapshot_at": "2026-11-28T22:00:00+08:00",
   "source": {
-    "branch": "main",
-    "commit_sha": "2e3a52b19c5c13c1e6c5c4990a7a2a5f546b5a32",
+    "branch": "integration/phase-1",
+    "base_main_sha": "0f7b764f7243c864fd056844fe8f2a357bd2f662",
     "tests_rerun": false,
     "basis": [
-      "2026-11-21 生成首份快照：只读 Git、GitHub 和仓库文档；不重跑测试、构建或真实验收",
-      "main@2e3a52b（仓库初始化），与 origin/main 一致；GitHub 无 PR",
-      "README.md、docs/plan-v0.1.md、docs/brand-v1.0.md、docs/00-shared-contract.md、labs/README.md",
-      "原型 C 分支：claude/nice-mendeleev-234068@4c8d3dc、claude/shinjuku-3d-indoor-nav-3f3cce@f07cd03、claude/plan2d-layout-fe79d9@206a0ab，均未合并",
-      "labs/c-shinjuku-3d/REPORT.md（V1/V2）与 V3-REPORT.md：2026-11-20 记录 vitest 260 项通过、e2e 34 项中 31 项通过（1 项基准提交上同样失败）。本次未重跑",
-      "lab/a-tokyo-atlas、lab/b-fare 与 main 相同，没有提交；lab/c-shinjuku-3d 本机另有 1 个未推送提交和 2 个未提交文件，未计入"
+      "继承 main@0f7b764（Exit Gate 0）：Biome 201 文件 0 错 0 警，8 个项目构建与 Vitest 307/307 全绿，Playwright E2E 10/10 通过",
+      "本轮 P1-Coord 仅新增与更新 docs/** 主控规范、派单书与看板，未修改任何工程代码或依赖"
     ]
   },
   "reporter": {
-    "agent": "claude",
-    "note": "Claude Opus 5.5"
+    "agent": "gemini",
+    "note": "Chief Coordinator (P1-Coord) — Phase 1 spec & 3-way Wave 1 briefs published on integration/phase-1"
   },
-  "stage": "planning",
-  "summary": "立项与原型实验阶段，尚无可用产品。三个原型只有 C（新宿站 3D）在推进：V1、V2 完成，V3 已接入新宿三丁目、新宿西口、真实时刻表和 2D 平面图，约 70 个提交仍在 claude/ 分支上未合并。原型 A、B 尚未开始，数据许可待定。",
+  "stage": "phase_1_wave_1_dispatched",
+  "summary": "已基于 main@0f7b764 创建 integration/phase-1 并清理 Phase 0 已合并工作树；冻结关西 8 社/线路/复合体/5 组直通 SkId、PMTiles v3 图层规范与 ODbL 隔离矩阵，发布 P1-S1 / P1-S2 / P1-S3 三路零冲突 Wave 1 派单书与 P1-W2 收官派单书。",
   "overall_progress": null,
   "milestones": [
     {
-      "id": "project_setup",
-      "title": "立项：仓库、AGPL 许可、品牌命名 v1.0、开发规划 v0.1 与原型共享契约",
+      "id": "exit_gate_0",
+      "title": "Exit Gate 0：Phase 0 全部 5 分支验收合入 main@0f7b764（307/307 单测 + 10/10 E2E）",
       "status": "done",
-      "evidence_level": "repository",
+      "evidence_level": "verified_test",
       "evidence_refs": [
-        "README.md",
-        "docs/brand-v1.0.md",
-        "docs/plan-v0.1.md",
-        "docs/00-shared-contract.md"
+        "docs/dispatch/reports/p0-w2-exit-gate.md",
+        "docs/status/PROJECT_STATUS.md"
+      ],
+      "human_acceptance": "done"
+    },
+    {
+      "id": "p1_coord_spec_dispatch",
+      "title": "Phase 1 Wave 0 (P1-Coord)：冻结关西 ID / PMTiles / 许可规范并发布 Wave 1 三路派单书",
+      "status": "done",
+      "evidence_level": "repo_artifact",
+      "evidence_refs": [
+        "docs/02-phase1-atlas-spec.md",
+        "docs/dispatch/phase-1/README.md"
       ],
       "human_acceptance": "not_required"
     },
     {
-      "id": "lab_a_tokyo_atlas",
-      "title": "原型 A：东京线路地图",
-      "status": "not_started",
-      "evidence_level": "repository",
+      "id": "p1_s1_data_kansai",
+      "title": "Wave 1 (P1-S1 · [REP-02])：data-pipeline + data-kansai（8 社、纯 TS PMTiles、关东预览）",
+      "status": "pending",
+      "evidence_level": "planned",
       "evidence_refs": [
-        "labs/README.md",
-        "分支 lab/a-tokyo-atlas（无提交）"
+        "docs/dispatch/phase-1/p1-s1-data-kansai-brief.md"
       ],
       "human_acceptance": "pending"
     },
     {
-      "id": "lab_b_fare",
-      "title": "原型 B：JR 运价规则实验室",
-      "status": "not_started",
-      "evidence_level": "repository",
+      "id": "p1_s2_atlas_ui",
+      "title": "Wave 1 (P1-S2)：SENKIRO Atlas MapLibre UI + ui-kit/base.css 与 Web 遗留修复",
+      "status": "pending",
+      "evidence_level": "planned",
       "evidence_refs": [
-        "labs/README.md",
-        "分支 lab/b-fare（无提交）"
+        "docs/dispatch/phase-1/p1-s2-atlas-ui-brief.md"
       ],
       "human_acceptance": "pending"
     },
     {
-      "id": "lab_c_v1_v2",
-      "title": "原型 C 新宿站 3D：V1、V2（7 站 23 层模型、全部运营方、站内路线导航）",
-      "status": "done",
-      "evidence_level": "existing_test",
+      "id": "p1_s3_station_kyoto",
+      "title": "Wave 1 (P1-S3 · [REP-01])：京都站四社复合体 3D/2D + Worker/Engine 加固",
+      "status": "pending",
+      "evidence_level": "planned",
       "evidence_refs": [
-        "labs/c-shinjuku-3d/REPORT.md"
+        "docs/dispatch/phase-1/p1-s3-station-kyoto-brief.md"
       ],
       "human_acceptance": "pending"
     },
     {
-      "id": "lab_c_v3",
-      "title": "原型 C V3：新宿三丁目/新宿西口、Busta 细化、建筑精修、列车模拟、2D 平面图",
-      "status": "in_progress",
-      "evidence_level": "existing_test",
+      "id": "p1_w2_exit_gate_1",
+      "title": "Wave 2 (P1-W2)：跨包接线、京都枢纽激活与 Exit Gate 1 多浏览器 E2E",
+      "status": "pending",
+      "evidence_level": "planned",
       "evidence_refs": [
-        "labs/c-shinjuku-3d/V3-REPORT.md（分支 claude/plan2d-layout-fe79d9）"
-      ],
-      "human_acceptance": "pending"
-    },
-    {
-      "id": "lab_c_timetable",
-      "title": "原型 C 真实时刻表：都营两线入库，JR 只在本机，其余运营方无公开数据",
-      "status": "in_progress",
-      "evidence_level": "existing_test",
-      "evidence_refs": [
-        "labs/c-shinjuku-3d/V3-REPORT.md（分支 claude/plan2d-layout-fe79d9） 第 23～25 节",
-        "labs/c-shinjuku-3d/data/timetable/README.md"
-      ],
-      "human_acceptance": "not_required"
-    },
-    {
-      "id": "lab_c_merge",
-      "title": "原型 C 的三条 claude/ 分支收拢并通过 PR 合并",
-      "status": "not_started",
-      "evidence_level": "repository",
-      "evidence_refs": [
-        "labs/README.md",
-        "labs/c-shinjuku-3d/REPORT.md 第 7 节"
-      ],
-      "human_acceptance": "pending"
-    },
-    {
-      "id": "lab_scores",
-      "title": "三个原型的人工评分（docs/lab-reports/scores.md）",
-      "status": "not_started",
-      "evidence_level": "repository",
-      "evidence_refs": [
-        "docs/lab-reports/README.md"
-      ],
-      "human_acceptance": "pending"
-    },
-    {
-      "id": "stage0_discovery",
-      "title": "Stage 0：大阪—京都最小数据包、来源与许可清单、ID 规范",
-      "status": "not_started",
-      "evidence_level": "repository",
-      "evidence_refs": [
-        "docs/plan-v0.1.md 第 6 节"
+        "docs/dispatch/phase-1/p1-w2-exit-gate-brief.md"
       ],
       "human_acceptance": "pending"
     }
   ],
-  "blockers": [
-    {
-      "id": "data_licensing",
-      "title": "数据许可没有定",
-      "impact": "ODPT 挑战赛限定数据、JR 东日本和京王网站条款是否允许公开使用都未确认；JR 时刻表只能本机抓取，原型 C 的数据暂不能公开发布。"
-    },
-    {
-      "id": "lab_c_unmerged",
-      "title": "原型 C 停在分支上",
-      "impact": "三条 claude/ 分支约 70 个提交、没有 PR，main 只有初始化提交；合并目标（lab/c-shinjuku-3d 还是 main）没定。"
-    }
-  ],
+  "blockers": [],
   "next_actions": [
     {
-      "id": "merge_lab_c",
-      "title": "收拢原型 C 分支并开 PR",
-      "priority": "P1",
-      "result": "定下合并目标后把平面图和公开版两条分支合成一个可评审的 PR。"
+      "id": "launch_p1_wave_1",
+      "title": "基于 integration/phase-1 创建 3 个 Wave 1 独立工作树并并行启动 P1-S1 / P1-S2 / P1-S3",
+      "priority": "P0",
+      "result": "各工作树按 M1→M2→M3 绿灯推进，完成后提交交接报告并回主控 --no-ff 增量合入。"
     },
     {
-      "id": "start_lab_a_b",
-      "title": "启动原型 A、B",
+      "id": "launch_p1_w2",
+      "title": "Wave 1 三路合入后启动 P1-W2 完成接线与 Exit Gate 1（含 Firefox/WebKit/软件渲染路径）",
       "priority": "P1",
-      "result": "东京线路地图与 JR 运价实验室各有可运行切片和 REPORT.md，三个原型可以一起评分。"
+      "result": "全量通过后以 --no-ff 合并进 main 并推送 origin。"
     },
     {
-      "id": "gpu_perf",
-      "title": "在真实显卡上测原型 C 帧率",
+      "id": "probe_synthetic_rides",
+      "title": "LocalDb 探针自检行（dataNature=synthetic）写入真实 ride_records；Phase 3 journey-store 统计须排除合成行",
       "priority": "P2",
-      "result": "验证任务书 60 / 30 FPS 目标；目前只有软件渲染数字。"
+      "result": "保留写入 Phase 3 P3-S1 派单书必测反例。"
     }
   ],
   "needs_morii": [
     {
-      "id": "lab_c_merge_target",
-      "decision": "原型 C 合并到 lab/c-shinjuku-3d 还是 main？三条 claude/ 分支怎么收拢？"
-    },
-    {
-      "id": "data_terms",
-      "decision": "ODPT 挑战赛限定数据用不用、以什么身份用？JR 东日本和京王网站上的事实能否用于公开产品？"
-    },
-    {
-      "id": "data_reviewer",
-      "decision": "原型 C 的数据公开展示前由谁复核？"
-    },
-    {
-      "id": "labs_ab_when",
-      "decision": "原型 A、B 何时开始？"
-    },
-    {
-      "id": "plan_questions",
-      "decision": "规划第 10 节剩下的问题（目标用户、首批地区是否仍是大阪—京都、地图走地理精度还是示意图）何时决定？"
+      "id": "create_wave_1_worktrees",
+      "decision": "使用主控提供的 PowerShell 命令创建 p1-data-kansai / p1-atlas-ui / p1-station-kyoto 三个工作树，并将各派单书启动提示词分别粘贴至 Gemini / Claude / GPT(Codex)。"
     }
   ]
 }
