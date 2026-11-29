@@ -109,8 +109,8 @@ describe('StationSceneController', () => {
     expect(gpu.render).toHaveBeenCalledTimes(1);
     const world = gpu.render.mock.calls[0]?.[0] as Scene;
     const meshes = world.children.filter((object) => object instanceof InstancedMesh);
-    expect(meshes.length).toBeLessThanOrEqual(4);
-    expect(meshes.find(({ name }) => name === 'ghost')?.material).toMatchObject({ opacity: 0.16 });
+    expect(meshes.length).toBeLessThanOrEqual(3);
+    expect(meshes.map(({ name }) => name)).not.toContain('ghost');
     expect(meshes.reduce((total, mesh) => total + mesh.count, 0)).toBe(scene.getStats().instances);
     scene.setSelection(pl('hall'));
     expect(raf.size).toBe(0);

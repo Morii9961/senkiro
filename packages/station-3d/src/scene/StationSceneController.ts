@@ -84,12 +84,6 @@ export class StationSceneController {
   private readonly geometry = new BoxGeometry();
   private readonly materials = {
     architecture: architecturalMaterial(),
-    ghost: new MeshBasicMaterial({
-      opacity: 0.16,
-      transparent: true,
-      depthWrite: false,
-      toneMapped: false,
-    }),
     glass: architecturalMaterial(true),
     contact: contactMaterial(),
   };
@@ -446,7 +440,7 @@ export class StationSceneController {
     });
     this.panBounds = new Box3().setFromPoints(this.extent);
     if (this.renderer) {
-      const layers = ['architecture', 'contact', 'ghost', 'glass'] as const;
+      const layers = ['architecture', 'contact', 'glass'] as const;
       for (const [layerIndex, layer] of layers.entries()) {
         const parts = this.model.instances.filter((part) => part.layer === layer);
         if (parts.length === 0) {
@@ -455,6 +449,15 @@ export class StationSceneController {
         const shaded = layer === 'architecture' || layer === 'glass';
         const geometry = shaded ? this.geometry.clone() : this.geometry;
         if (shaded) {
+          geometry.setAttribute(
+            'ambientOcclusion',
+            new InstancedBufferAttribute(
+              Float32Array.from(parts, ({ role }) =>
+                role === 'deck' ? 0.62 : role === 'pilaster' ? 0.75 : 0.8,
+              ),
+              1,
+            ),
+          );
           geometry.setAttribute(
             'finish',
             new InstancedBufferAttribute(

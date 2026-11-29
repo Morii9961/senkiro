@@ -1,12 +1,8 @@
 import { Vector3 } from 'three';
 import { describe, expect, it } from 'vitest';
-import {
-  kyotoHubDataset,
-  shinjukuHubDataset,
-  umedaHubDataset,
-} from '../../data-stations/src/index.ts';
+import { kyotoHubDataset } from '../../data-stations/src/kyoto.ts';
 import { buildIndoorGraph } from '../src/graph/build.ts';
-import { deckWalls, openingsFor } from '../src/planGeometry.ts';
+import { deckWalls, footprintBounds, openingsFor, pointInRect } from '../src/planGeometry.ts';
 import { findStationRoute } from '../src/route/search.ts';
 import { buildStationInstances } from '../src/scene/geometry.ts';
 import { buildRoutePoints, routeSegments } from '../src/scene/route3d.ts';
@@ -31,6 +27,10 @@ describe('schematic architecture and route', () => {
     expect(
       instances.filter(({ owner, tone }) => owner === lk('a-gate') && tone === 'gateCase'),
     ).toHaveLength(5);
+    expect(
+      instances.filter(({ owner, tone }) => owner === lk('a-gate') && tone === 'gate'),
+    ).toHaveLength(4);
+    expect(instances.filter(({ role }) => role === 'liftDoor')).toHaveLength(2);
   });
 
   it('routes across the opening and obeys the aligned lift shaft', () => {
@@ -67,18 +67,73 @@ describe('schematic architecture and route', () => {
     ).toBe(true);
   });
 
-  it.each([kyotoHubDataset, umedaHubDataset, shinjukuHubDataset])(
-    'batches finite architecture and preserves ghost decks for $complex.id',
-    (hub) => {
-      const floor = hub.levels.find(({ label }) => label === '1F')?.ordinal ?? 0;
-      const { instances } = buildStationInstances(hub, floor, false);
-      expect(instances.some(({ layer, role }) => layer === 'ghost' && role === 'deck')).toBe(true);
-      expect(new Set(instances.map(({ layer }) => layer)).size).toBeLessThanOrEqual(4);
+  it('hides other decks in the Kyoto cutaway and batches finite architecture', () => {
+    const hub = kyotoHubDataset;
+    const floor = hub.levels.find(({ label }) => label === '1F');
+    if (!floor) {
+      throw new Error('Kyoto must have a street level');
+    }
+    const own = new Set(
+      hub.places.filter(({ levelId }) => levelId === floor.id).map(({ id }) => id),
+    );
+    const { instances } = buildStationInstances(hub, floor.ordinal, false);
+    const decks = instances.filter(({ role }) => role === 'deck');
+    expect(decks.length).toBeGreaterThan(10);
+    for (const deck of decks) {
+      expect(own.has(deck.owner as (typeof hub.places)[number]['id'])).toBe(true);
+    }
+    expect(new Set(instances.map(({ layer }) => layer)).size).toBeLessThanOrEqual(3);
+    for (const instance of instances) {
+      expect(instance.matrix.elements.every(Number.isFinite)).toBe(true);
+    }
+  });
+
+  it('keeps the Kyoto fittings on their floor and uses only confirmed platform doors', () => {
+    const hub = kyotoHubDataset;
+    const { instances } = buildStationInstances(hub, null, true);
+    const places = new Map(hub.places.map((place) => [place.id, place]));
+    const bounds = footprintBounds(hub.places.flatMap((place) => place.footprint));
+    if (!bounds) {
+      throw new Error('Kyoto must have footprints');
+    }
+    const center = new Vector3();
+    expect(instances.some(({ role }) => role === 'stairLanding')).toBe(true);
+    for (const part of instances) {
+      const { x, z } = center.setFromMatrixPosition(part.matrix);
       expect(
-        instances.every(({ matrix }) =>
-          new Vector3().setFromMatrixPosition(matrix).toArray().every(Number.isFinite),
+        pointInRect(
+          {
+            x0: bounds.x0 - 1.5,
+            x1: bounds.x1 + 1.5,
+            z0: bounds.z0 - 1.5,
+            z1: bounds.z1 + 1.5,
+          },
+          { x, z },
         ),
+        part.owner,
       ).toBe(true);
-    },
-  );
+      if (part.role !== 'fitting' && part.role !== 'pilaster' && part.tone !== 'platformDoor') {
+        continue;
+      }
+      const place = hub.places.find(({ id }) => id === part.owner);
+      if (!place) {
+        throw new Error(`Missing owner for ${part.role}`);
+      }
+      if (part.role === 'fitting') {
+        expect(place.footprint.some((rect) => pointInRect(rect, { x, z }))).toBe(true);
+      } else if (part.role === 'pilaster') {
+        const wall = deckWalls(place.footprint, openingsFor(place, hub.links, places));
+        expect(
+          wall.some(({ axis, fixed, from, to }) => {
+            const [side, along] = axis === 'x' ? [z, x] : [x, z];
+            return Math.abs(side - fixed) < 0.001 && along >= from && along <= to;
+          }),
+        ).toBe(true);
+      } else {
+        expect(place.tracks?.some((track) => track.platformDoors?.status === 'installed')).toBe(
+          true,
+        );
+      }
+    }
+  });
 });

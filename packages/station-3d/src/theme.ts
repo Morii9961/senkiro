@@ -30,7 +30,6 @@ export interface StationPalette {
   track: string;
   platformDoor: string;
   bufferStop: string;
-  ghost: string;
   wall: string;
   trackBed: string;
   column: string;
@@ -71,7 +70,6 @@ export const STATION_PALETTES: Readonly<Record<StationTheme, StationPalette>> = 
     track: '#4d535b',
     platformDoor: '#a9cfe6',
     bufferStop: '#b5452f',
-    ghost: '#b5b0a5',
     wall: '#f8f7f3',
     trackBed: '#8f8b84',
     column: '#eceae4',
@@ -109,7 +107,6 @@ export const STATION_PALETTES: Readonly<Record<StationTheme, StationPalette>> = 
     track: '#40464e',
     platformDoor: '#a4cde5',
     bufferStop: '#a9412d',
-    ghost: '#46505d',
     wall: '#edece7',
     trackBed: '#7b7771',
     column: '#e3e1db',

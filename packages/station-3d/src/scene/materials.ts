@@ -12,6 +12,8 @@ export function architecturalMaterial(glass = false) {
   material.onBeforeCompile = (shader) => {
     shader.vertexShader = `
 attribute float finish;
+attribute float ambientOcclusion;
+varying float vAmbientOcclusion;
 varying float vFinish;
 varying vec3 vBuilding;
 varying vec3 vFace;
@@ -20,11 +22,13 @@ ${shader.vertexShader}`.replace(
       '#include <begin_vertex>',
       `#include <begin_vertex>
       vFinish = finish;
+      vAmbientOcclusion = ambientOcclusion;
       vBuilding = (instanceMatrix * vec4(position, 1.)).xyz;
       vFace = normalize(mat3(instanceMatrix) * normal);
       vHeight = position.y + .5;`,
     );
     shader.fragmentShader = `
+varying float vAmbientOcclusion;
 varying float vFinish;
 varying vec3 vBuilding;
 varying vec3 vFace;
@@ -59,8 +63,7 @@ ${shader.fragmentShader}`
       } else if (vFinish > 4.5) {
         diffuseColor.rgb *= .92 + .15 * sin(dot(uv, vec2(.54, 1.7)));
       }
-      float root = vFinish > .5 && vFinish < 2.5 ? .62 : .8;
-      diffuseColor.rgb *= mix(root, 1., smoothstep(0., .54, vHeight));`,
+      diffuseColor.rgb *= mix(vAmbientOcclusion, 1., smoothstep(0., .76, vHeight));`,
       )
       .replace(
         '#include <roughnessmap_fragment>',
