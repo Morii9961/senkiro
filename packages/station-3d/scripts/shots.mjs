@@ -70,7 +70,17 @@ const shinjukuExtra = [
   ['light-3d-exploded', { action: 'exploded' }],
   ['dark-3d-exploded-low', { action: 'exploded-low' }],
 ];
-const extras = { kyoto: extra, shinjuku: shinjukuExtra };
+// Floors whose plans face north by planNorth 'z-' (R3 review fix): north must read up or left.
+const umedaExtra = [
+  ['dark-2d-3f', { level: '3F' }],
+  ['dark-2d-m2f', { level: '中2F' }],
+  ['dark-2d-b2f', { level: 'B2F' }],
+];
+const extras = {
+  kyoto: [...extra, ['dark-2d-b2f', { level: 'B2F' }]],
+  umeda: umedaExtra,
+  shinjuku: shinjukuExtra,
+};
 
 const launch = { args: ['--use-angle=d3d11'] };
 let browser;
