@@ -5,9 +5,11 @@ import {
   Color,
   DirectionalLight,
   HemisphereLight,
+  InstancedBufferAttribute,
   InstancedMesh,
+  LineBasicMaterial,
+  LineSegments,
   MeshBasicMaterial,
-  MeshStandardMaterial,
   MOUSE,
   NeutralToneMapping,
   NoToneMapping,
@@ -29,9 +31,10 @@ import {
   refitPose,
   sceneExtent,
 } from './camera.ts';
+import { buildEdges, edgeColor } from './edges.ts';
 import { buildStationInstances, type SceneLayer, type StationInstance } from './geometry.ts';
 import { StationLabels } from './labels.ts';
-import { contactMaterial, deckMaterial } from './materials.ts';
+import { architecturalMaterial, contactMaterial } from './materials.ts';
 import { buildRoutePoints, routeMeshes, routeSegments } from './route3d.ts';
 
 interface SceneOptions {
@@ -57,7 +60,14 @@ function createRenderer(host: HTMLElement): WebGLRenderer | null {
   const canvas = host.ownerDocument.createElement('canvas');
   try {
     const context = canvas.getContext('webgl2', { antialias: true });
-    return context === null ? null : new WebGLRenderer({ canvas, context });
+    if (context === null) {
+      return null;
+    }
+    const renderer = new WebGLRenderer({ canvas, context });
+    if (renderer.shadowMap) {
+      renderer.shadowMap.enabled = false;
+    }
+    return renderer;
   } catch {
     return null;
   }
@@ -73,21 +83,25 @@ export class StationSceneController {
   private homeZoom = 1;
   private readonly geometry = new BoxGeometry();
   private readonly materials = {
-    architecture: deckMaterial(),
+    architecture: architecturalMaterial(),
     ghost: new MeshBasicMaterial({
       opacity: 0.16,
       transparent: true,
       depthWrite: false,
       toneMapped: false,
     }),
-    glass: new MeshStandardMaterial({
-      opacity: 0.3,
-      transparent: true,
-      depthWrite: false,
-      roughness: 0.3,
-    }),
+    glass: architecturalMaterial(true),
     contact: contactMaterial(),
   };
+  private readonly edgesMaterial = new LineBasicMaterial({
+    vertexColors: true,
+    toneMapped: false,
+    opacity: 0.98,
+    transparent: true,
+    depthWrite: false,
+  });
+  private edges: LineSegments | null = null;
+  private readonly outlineColor = new Color();
   private readonly routeOutline = new MeshBasicMaterial({
     depthTest: false,
     depthWrite: false,
@@ -105,9 +119,9 @@ export class StationSceneController {
   private readonly labelLayer: StationLabels | null;
   private readonly observer: ResizeObserver | null = null;
   private readonly ray = new Raycaster();
-  private readonly light = new HemisphereLight('#ffffff', '#b2a99b', 0.84);
-  private readonly key = new DirectionalLight('#fff7ec', 0.94);
-  private readonly fill = new DirectionalLight('#dce8fb', 0.22);
+  private readonly light = new HemisphereLight('#f3f6ff', '#c9bdad', 1.6);
+  private readonly key = new DirectionalLight('#fff3dd', 2.0);
+  private readonly fill = new DirectionalLight('#dce6f5', 0.35);
   private readonly color = new Color();
   private dataset: StationHubDataset | null = null;
   private model: ReturnType<typeof buildStationInstances> | null = null;
@@ -139,7 +153,7 @@ export class StationSceneController {
     private readonly options: SceneOptions = {},
   ) {
     this.window = host.ownerDocument.defaultView ?? window;
-    this.key.position.set(-45, 90, 60);
+    this.key.position.set(-44, 98, 48);
     this.fill.position.set(60, 40, -70);
     this.scene.add(this.light, this.key, this.fill);
     this.scene.background = new Color(STATION_PALETTES.light.background);
@@ -267,13 +281,16 @@ export class StationSceneController {
     this.theme = theme;
     this.scene.background = new Color(STATION_PALETTES[theme].background);
     const dark = theme === 'dark';
-    this.light.intensity = dark ? 0.7 : 0.84;
-    this.light.groundColor.set(dark ? '#a9b5c8' : '#b2a99b');
-    this.key.intensity = dark ? 1.02 : 0.94;
-    this.fill.intensity = dark ? 0.28 : 0.22;
+    this.light.color.set(dark ? '#ffffff' : '#f3f6ff');
+    this.light.groundColor.set(dark ? '#8f959e' : '#c9bdad');
+    this.light.intensity = dark ? 2.1 : 1.6;
+    this.key.color.set(dark ? '#fff7ec' : '#fff3dd');
+    this.key.intensity = dark ? 2.1 : 2.0;
+    this.fill.intensity = dark ? 0.4 : 0.35;
+    this.materials.contact.opacity = dark ? 1.45 : 1;
     if (this.renderer) {
       this.renderer.toneMapping = dark ? NeutralToneMapping : NoToneMapping;
-      this.renderer.toneMappingExposure = dark ? 1.44 : 1;
+      this.renderer.toneMappingExposure = dark ? 1.06 : 1;
     }
     this.paint();
   }
@@ -342,6 +359,7 @@ export class StationSceneController {
       material.dispose();
     }
     this.routeOutline.dispose();
+    this.edgesMaterial.dispose();
     this.routeAccent.dispose();
     this.renderer?.dispose();
     this.renderer?.forceContextLoss();
@@ -367,8 +385,16 @@ export class StationSceneController {
     for (const { mesh } of this.batches.values()) {
       this.scene.remove(mesh);
       mesh.dispose();
+      if (mesh.geometry !== this.geometry) {
+        mesh.geometry.dispose();
+      }
     }
     this.batches.clear();
+    if (this.edges) {
+      this.scene.remove(this.edges);
+      this.edges.geometry.dispose();
+      this.edges = null;
+    }
     this.clearRoute();
   }
 
@@ -426,7 +452,18 @@ export class StationSceneController {
         if (parts.length === 0) {
           continue;
         }
-        const mesh = new InstancedMesh(this.geometry, this.materials[layer], parts.length);
+        const shaded = layer === 'architecture' || layer === 'glass';
+        const geometry = shaded ? this.geometry.clone() : this.geometry;
+        if (shaded) {
+          geometry.setAttribute(
+            'finish',
+            new InstancedBufferAttribute(
+              Float32Array.from(parts, ({ finish }) => finish),
+              1,
+            ),
+          );
+        }
+        const mesh = new InstancedMesh(geometry, this.materials[layer], parts.length);
         mesh.name = layer;
         mesh.renderOrder = layerIndex;
         for (const [index, instance] of parts.entries()) {
@@ -437,6 +474,14 @@ export class StationSceneController {
         mesh.computeBoundingSphere();
         this.batches.set(layer, { mesh, parts });
         this.scene.add(mesh);
+        if (layer === 'architecture') {
+          this.edges = new LineSegments(
+            buildEdges(parts.map(({ matrix }) => matrix)),
+            this.edgesMaterial,
+          );
+          this.edges.renderOrder = 5;
+          this.scene.add(this.edges);
+        }
       }
       this.rebuildRoute();
     }
@@ -445,6 +490,7 @@ export class StationSceneController {
 
   private paint(): void {
     const palette = STATION_PALETTES[this.theme];
+    this.outlineColor.set(palette.outline);
     for (const [layer, { mesh, parts }] of this.batches) {
       for (const [index, part] of parts.entries()) {
         const color =
@@ -454,12 +500,15 @@ export class StationSceneController {
               ? zoneFill(palette, part.fareZone, part.tone === 'platform')
               : palette[part.tone];
         mesh.setColorAt(index, this.color.set(color));
+        if (layer === 'architecture' && this.edges) {
+          edgeColor(this.edges.geometry, index, this.color.lerp(this.outlineColor, 0.3));
+        }
       }
       if (mesh.instanceColor) {
         mesh.instanceColor.needsUpdate = true;
       }
     }
-    this.routeOutline.color.set(this.theme === 'dark' ? '#3c211c' : '#fcf4df');
+    this.routeOutline.color.set(palette.routeHalo);
     this.routeAccent.color.set(palette.route);
     this.invalidate();
   }

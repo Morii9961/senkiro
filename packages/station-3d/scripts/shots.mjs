@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
-import { ciede76, contrast, hueDistance, readPixels } from './shot-metrics.mjs';
+import { contrast, hueDistance, readPixels } from './shot-metrics.mjs';
 
 const workspace = new URL('../../../', import.meta.url);
 const requireFromWeb = createRequire(new URL('apps/web/package.json', workspace));
@@ -11,6 +11,7 @@ const { chromium } = requireFromWeb('@playwright/test');
 const args = process.argv.slice(2);
 const tag = args[args.indexOf('--tag') + 1];
 assert(args.includes('--tag') && /^[\w-]+$/.test(tag ?? ''), 'Supply --tag <name>');
+const requestedHub = args.find((arg) => arg.startsWith('--hub='))?.slice(6) ?? 'kyoto';
 const baseline = args.includes('--no-fail');
 assert(!baseline || tag.endsWith('-before'), '--no-fail is only for a before capture');
 const output = new URL(`artifacts/p1-s3-shots/${tag}/`, workspace);
@@ -27,6 +28,11 @@ const hubs = {
     18,
   ],
 };
+
+const selectedHubs = Object.entries(hubs).filter(
+  ([hub]) => requestedHub === 'all' || hub === requestedHub,
+);
+assert(selectedHubs.length > 0, `Unknown hub: ${requestedHub}`);
 
 const common = [
   ['light-3d-home', {}],
@@ -277,7 +283,7 @@ try {
     reducedMotion: 'reduce',
   });
   page.setDefaultTimeout(10000);
-  for (const [hub, hubData] of Object.entries(hubs)) {
+  for (const [hub, hubData] of selectedHubs) {
     const matrix = hub === 'kyoto' ? [...common, ...extra] : common;
     for (const [name, options] of matrix) {
       await capture(page, hub, name, options, hubData);
@@ -287,9 +293,7 @@ try {
     const darkSamples = new Map(dark.model.samples.map(({ x, y, color }) => [`${x},${y}`, color]));
     const candidates = light.model.samples.flatMap(({ x, y, color }) => {
       const other = darkSamples.get(`${x},${y}`);
-      return other && ciede76(color, other) <= 40
-        ? [{ x, y, angle: hueDistance(color, other) }]
-        : [];
+      return other ? [{ x, y, angle: hueDistance(color, other) }] : [];
     });
     const probes = [0.2, 0.5, 0.8].flatMap(
       (fraction) => candidates[Math.floor(candidates.length * fraction)] ?? [],
@@ -322,7 +326,13 @@ try {
     )}\n`,
   );
 }
-assert.equal(shots.length, 54);
+assert.equal(
+  shots.length,
+  selectedHubs.reduce(
+    (count, [hub]) => count + common.length + (hub === 'kyoto' ? extra.length : 0),
+    0,
+  ),
+);
 const gates = args
   .find((arg) => arg.startsWith('--gates='))
   ?.slice(8)

@@ -923,7 +923,7 @@ export const umedaHubDataset: StationHubDataset = {
       names: {
         ja: '中2F',
         ja_kana: null,
-        en: 'M2F',
+        en: '中2F',
         zh: '2 层夹层',
       },
       provenance: {

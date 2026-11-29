@@ -108,9 +108,9 @@ describe('<StationPlan2D />', () => {
       />,
     );
     const hall = view.container.querySelector(`[data-place-id="${pl('a-hall')}"] rect`);
-    expect(hall?.getAttribute('stroke')).toBe('#fbbf24');
+    expect(hall?.getAttribute('stroke')).toBe('#2f7bff');
     const gate = view.container.querySelector('[data-link-id="sk:link:test:a-gate"] line');
-    expect(gate?.getAttribute('stroke')).toBe('#ff8a65');
+    expect(gate?.getAttribute('stroke')).toBe('#ff5a30');
     view.unmount();
   });
 

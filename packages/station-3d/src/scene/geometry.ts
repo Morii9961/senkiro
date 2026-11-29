@@ -11,6 +11,7 @@ import type { StationSelectionId } from '../plan2d/StationPlan2D.tsx';
 import { deckWalls, footprintBounds, linkPorts, openingsFor } from '../planGeometry.ts';
 import type { StationPalette } from '../theme.ts';
 import { displayScale, displayY } from './camera.ts';
+import { Finish } from './materials.ts';
 import { barMatrix, boxMatrix, type Point3, stairTurn } from './shape.ts';
 
 export type SceneLayer = 'architecture' | 'ghost' | 'glass' | 'contact';
@@ -21,8 +22,28 @@ export interface StationInstance {
   tone: Tone;
   matrix: Matrix4;
   layer: SceneLayer;
+  finish: (typeof Finish)[keyof typeof Finish];
   fareZone?: FareZone;
   role?: 'deck' | 'wall';
+}
+
+function finishFor(tone: Tone, layer: SceneLayer): StationInstance['finish'] {
+  if (layer === 'glass') {
+    return Finish.glass;
+  }
+  if (tone === 'tactile') {
+    return Finish.tactile;
+  }
+  if (tone === 'trackBed' || tone === 'roadway') {
+    return Finish.ballast;
+  }
+  if (tone === 'unpaid' || tone === 'paid') {
+    return Finish.tile;
+  }
+  if (tone === 'platform' || tone === 'wall' || tone === 'stairs' || tone === 'column') {
+    return Finish.concrete;
+  }
+  return Finish.metal;
 }
 
 const DECK = 0.38;
@@ -91,7 +112,14 @@ export function buildStationInstances(
     size: Point3,
     layer: SceneLayer = 'architecture',
     yaw = 0,
-  ) => instances.push({ owner, tone, matrix: boxMatrix(at, size, yaw), layer });
+  ) =>
+    instances.push({
+      owner,
+      tone,
+      matrix: boxMatrix(at, size, yaw),
+      layer,
+      finish: finishFor(tone, layer),
+    });
   const bar = (
     owner: StationSelectionId,
     tone: Tone,
@@ -103,7 +131,7 @@ export function buildStationInstances(
   ) => {
     const matrix = barMatrix(a, b, width, depth);
     if (matrix) {
-      instances.push({ owner, tone, matrix, layer });
+      instances.push({ owner, tone, matrix, layer, finish: finishFor(tone, layer) });
     }
   };
 
@@ -128,6 +156,7 @@ export function buildStationInstances(
         tone: layer === 'ghost' ? 'ghost' : areaTone(place),
         layer,
         role: 'deck',
+        finish: finishFor(areaTone(place), layer),
         fareZone: place.fareZone,
         matrix: boxMatrix(
           [(r.x0 + r.x1) / 2, height - DECK / 2, (r.z0 + r.z1) / 2],
@@ -150,8 +179,9 @@ export function buildStationInstances(
         const size: Point3 = wall.axis === 'x' ? [length, EDGE, 0.13] : [0.13, EDGE, length];
         instances.push({
           owner: place.id,
-          tone: 'concreteEdge',
+          tone: 'wall',
           layer: 'architecture',
+          finish: Finish.concrete,
           matrix: boxMatrix(center, size),
           role: 'wall',
         });
@@ -162,6 +192,7 @@ export function buildStationInstances(
             owner: place.id,
             tone: 'paid',
             layer: 'architecture',
+            finish: Finish.tile,
             matrix: boxMatrix(base, trim),
             fareZone: place.fareZone,
           });
@@ -176,6 +207,13 @@ export function buildStationInstances(
       if (!track.side) {
         continue;
       }
+      bar(
+        place.id,
+        'trackBed',
+        ...platformEdge(extent, track.side, height - 0.36, 0.72),
+        1.05,
+        0.14,
+      );
       for (const offset of [0.42, 1.03]) {
         bar(
           place.id,
@@ -304,9 +342,9 @@ export function buildStationInstances(
       if (both && run < 0.18) {
         const [x, height, z] = center;
         const rise = top[1] - bottom[1];
-        box(link.id, 'vertical', [x, height, z - 0.58], [1.14, rise, 0.075], 'glass');
+        box(link.id, 'elevatorGlass', [x, height, z - 0.58], [1.14, rise, 0.075], 'glass');
         for (const dx of [-0.57, 0.57]) {
-          box(link.id, 'vertical', [x + dx, height, z], [0.075, rise, 1.15], 'glass');
+          box(link.id, 'elevatorGlass', [x + dx, height, z], [0.075, rise, 1.15], 'glass');
         }
       }
       continue;
@@ -326,7 +364,7 @@ export function buildStationInstances(
             const t = (index + 0.5) / count;
             box(
               link.id,
-              'concreteEdge',
+              'stairs',
               [
                 low[0] + (high[0] - low[0]) * t,
                 low[1] + (high[1] - low[1]) * t - 0.11,
@@ -338,7 +376,7 @@ export function buildStationInstances(
             );
           }
         } else {
-          bar(link.id, 'track', low, high, 0.72, 0.24);
+          bar(link.id, 'escalator', low, high, 0.72, 0.24);
         }
         const sideX = Math.cos(yaw) * 0.5;
         const sideZ = -Math.sin(yaw) * 0.5;

@@ -11,12 +11,6 @@ function lab(rgb) {
   return [116 * y - 16, 500 * (x - y), 200 * (y - z)];
 }
 
-export function ciede76(first, second) {
-  const a = lab(first);
-  const b = lab(second);
-  return Math.hypot(...a.map((channel, i) => channel - b[i]));
-}
-
 export function hueDistance(first, second) {
   const angle = (rgb) => {
     const [, a, b] = lab(rgb);
@@ -84,8 +78,20 @@ export async function readPixels(base64) {
       y1 = Math.max(y1, y);
       counts[Math.round(l)] += 1;
       count += 1;
-      if (x % 41 === 0 && y % 37 === 0 && l >= 40) {
-        samples.push({ x, y, color: data });
+      // Probe interiors of broad chromatic surfaces, avoiding antialiased outlines and thin bars.
+      if (x % 17 === 0 && y % 13 === 0 && l >= 53 && Math.hypot(a, b) >= 12) {
+        const planar = [
+          [-3, 0],
+          [3, 0],
+          [0, -3],
+          [0, 3],
+        ].every(([dx, dy]) => {
+          const other = color(rgb(x + dx, y + dy));
+          return Math.hypot(other[0] - l, other[1] - a, other[2] - b) <= 4;
+        });
+        if (planar) {
+          samples.push({ x, y, color: data });
+        }
       }
     }
   }

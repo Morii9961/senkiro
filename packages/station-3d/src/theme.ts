@@ -1,7 +1,3 @@
-/**
- * Light and dark palettes shared by the 2D plan and the 3D scene (Lab C `sceneTheme.ts`:
- * graphite dark `#181c22`, paper light). Colours are display choices, not operator colours.
- */
 import type { FareZone } from '@senkiro/contracts';
 
 export type StationTheme = 'light' | 'dark';
@@ -28,87 +24,117 @@ export interface StationPalette {
   entrance: string;
   selection: string;
   route: string;
+  routeDim: string;
+  routeHalo: string;
   railing: string;
   track: string;
   platformDoor: string;
   bufferStop: string;
   ghost: string;
+  wall: string;
+  trackBed: string;
+  column: string;
+  stairs: string;
+  stairsSide: string;
+  escalator: string;
+  escalatorSide: string;
+  elevatorGlass: string;
 }
 
+/** Display finishes are schematic. Carrier tints are independent of route and line colors. */
 export const STATION_PALETTES: Readonly<Record<StationTheme, StationPalette>> = {
   light: {
-    background: '#f4f1ea',
+    background: '#ebe7dd',
     panel: '#fbfaf6',
     panelBorder: '#cfc8ba',
     text: '#1f2328',
     mutedText: '#5d6470',
-    unpaid: '#e6dfd3',
-    paid: '#c2c7ce',
-    platform: '#cbd3dc',
-    roadway: '#c2c0ba',
-    outline: '#7d8794',
+    unpaid: '#e2d5b7',
+    paid: '#ccd4dc',
+    platform: '#c9ced5',
+    roadway: '#a49e91',
+    outline: '#1d2733',
     link: '#6b7380',
-    gate: '#c75844',
-    transferGate: '#18808a',
-    gateCase: '#4c535b',
-    tactile: '#dfb842',
-    concreteEdge: '#edf0f1',
-    contact: '#2a2926',
-    vertical: '#2f6f9f',
-    entrance: '#2e7d4f',
-    selection: '#d97706',
-    route: '#b8432a',
-    railing: '#8a94a3',
-    track: '#6f6a62',
-    platformDoor: '#3a8f7a',
+    gate: '#18808a',
+    transferGate: '#8250a0',
+    gateCase: '#6a7480',
+    tactile: '#e3c04b',
+    concreteEdge: '#f7f7f4',
+    contact: '#2a2f36',
+    vertical: '#6c7681',
+    entrance: '#c06a18',
+    selection: '#0a58ff',
+    route: '#f0401c',
+    routeDim: '#f3a08c',
+    routeHalo: '#ffffff',
+    railing: '#22262b',
+    track: '#4d535b',
+    platformDoor: '#a9cfe6',
     bufferStop: '#b5452f',
-    ghost: '#d9d4c8',
+    ghost: '#b5b0a5',
+    wall: '#f8f7f3',
+    trackBed: '#8f8b84',
+    column: '#eceae4',
+    stairs: '#c4c8ce',
+    stairsSide: '#8e96a0',
+    escalator: '#474d55',
+    escalatorSide: '#9fb6c6',
+    elevatorGlass: '#a9cfe6',
   },
   dark: {
-    background: '#181c22',
+    background: '#262b33',
     panel: '#2d333c',
     panelBorder: '#46505d',
     text: '#e8ebef',
     mutedText: '#a7b0bc',
-    unpaid: '#383f4a',
-    paid: '#4d535b',
-    platform: '#434d59',
-    roadway: '#2c313a',
-    outline: '#8b97a6',
+    unpaid: '#d8cbac',
+    paid: '#bfc8d2',
+    platform: '#bcc2ca',
+    roadway: '#928c80',
+    outline: '#10141a',
     link: '#9aa5b3',
-    gate: '#ff7b6b',
-    transferGate: '#58c7cf',
-    gateCase: '#333942',
-    tactile: '#dfb842',
-    concreteEdge: '#919eac',
-    contact: '#080b0e',
-    vertical: '#79b8e6',
-    entrance: '#6fd39a',
-    selection: '#fbbf24',
-    route: '#ff8a65',
-    railing: '#9aa5b3',
-    track: '#8f887d',
-    platformDoor: '#5cc7ab',
-    bufferStop: '#ff8a65',
-    ghost: '#565d68',
+    gate: '#1f929c',
+    transferGate: '#8d5aac',
+    gateCase: '#606a76',
+    tactile: '#e2bd44',
+    concreteEdge: '#f3f3ef',
+    contact: '#0b0e12',
+    vertical: '#646e79',
+    entrance: '#d37a22',
+    selection: '#2f7bff',
+    route: '#ff5a30',
+    routeDim: '#d99684',
+    routeHalo: '#ffffff',
+    railing: '#1b1f24',
+    track: '#40464e',
+    platformDoor: '#a4cde5',
+    bufferStop: '#a9412d',
+    ghost: '#46505d',
+    wall: '#edece7',
+    trackBed: '#7b7771',
+    column: '#e3e1db',
+    stairs: '#bbc0c7',
+    stairsSide: '#858d97',
+    escalator: '#3d434b',
+    escalatorSide: '#98b0c1',
+    elevatorGlass: '#a4cde5',
   },
 };
 
-// Architectural tints use subdued HSL saturation. Track lines retain their published hues.
-const OPERATOR_TINTS: Readonly<Record<string, readonly [light: string, dark: string]>> = {
-  'jr-west': ['#bac4cd', '#485461'],
-  'jr-central': ['#c9c0b2', '#61584c'],
-  'jr-east': ['#bec6b5', '#505b4b'],
-  kintetsu: ['#cbbabb', '#614f52'],
-  'kyoto-subway': ['#b8c7bc', '#465b50'],
+export const OPERATOR_TINTS: Readonly<Record<string, readonly [light: string, dark: string]>> = {
+  'jr-west': ['#b4cbe8', '#a0bfe5'],
+  'jr-central': ['#d6c8e6', '#cab6e1'],
+  kintetsu: ['#ebc4c8', '#e7b1b6'],
+  'kyoto-subway': ['#bcdcc8', '#aad7bb'],
   'osaka-metro': ['#b5c8ca', '#42565b'],
   hankyu: ['#c5b9c2', '#5d4f5a'],
   hanshin: ['#babed0', '#4a5064'],
   keihan: ['#bdc4b4', '#50584a'],
+  'jr-east': ['#bec6b5', '#505b4b'],
+  keio: ['#c6bccc', '#5a4f63'],
+  odakyu: ['#b8c5cd', '#475768'],
   'tokyo-metro': ['#b9c6cf', '#475767'],
   toei: ['#c3c7b7', '#545b4b'],
-  odakyu: ['#b8c5cd', '#475768'],
-  keio: ['#c6bccc', '#5a4f63'],
   seibu: ['#cac4b4', '#5c5749'],
 };
 
@@ -116,12 +142,11 @@ export function zoneFill(palette: StationPalette, zone: FareZone, isPlatform: bo
   if (zone === 'roadway') {
     return palette.roadway;
   }
+  if (isPlatform) {
+    return palette.platform;
+  }
   if (zone === 'unpaid') {
     return palette.unpaid;
   }
-  const colors = OPERATOR_TINTS[zone.slice(5)];
-  return (
-    colors?.[palette === STATION_PALETTES.dark ? 1 : 0] ??
-    (isPlatform ? palette.platform : palette.paid)
-  );
+  return OPERATOR_TINTS[zone.slice(5)]?.[palette === STATION_PALETTES.dark ? 1 : 0] ?? palette.paid;
 }
