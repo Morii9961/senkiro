@@ -95,7 +95,7 @@ describe('StationExplorer controlled view state', () => {
     unmount();
   });
 
-  it('clears the exploded view when external navigation selects a concrete floor', () => {
+  it('restores the default exploded view after an externally selected floor', () => {
     const getState = StationSceneController.prototype.getState;
     vi.spyOn(StationSceneController.prototype, 'getState').mockImplementation(function (
       this: StationSceneController,
@@ -108,13 +108,14 @@ describe('StationExplorer controlled view state', () => {
     );
     const { container, rerender, unmount } = render(view(null));
     const exploded = button(container, 'Explode levels');
-    act(() => exploded.click());
     expect(exploded.getAttribute('aria-pressed')).toBe('true');
+    act(() => exploded.click());
+    expect(exploded.getAttribute('aria-pressed')).toBe('false');
 
     rerender(view('B1F'));
     expect(exploded.getAttribute('aria-pressed')).toBe('false');
     rerender(view(null));
-    expect(exploded.getAttribute('aria-pressed')).toBe('false');
+    expect(exploded.getAttribute('aria-pressed')).toBe('true');
     expect(button(container, 'All floors').getAttribute('aria-pressed')).toBe('true');
     unmount();
   });

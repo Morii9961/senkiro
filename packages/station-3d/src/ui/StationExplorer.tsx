@@ -145,7 +145,7 @@ function HubExplorer({
   const [view, setView] = useState<'3d' | '2d'>('3d');
   const [unavailable, setUnavailable] = useState(false);
   const [internalOrdinal, setOrdinal] = useState<number | null>(null);
-  const [explodedState, setExploded] = useState(false);
+  const [explodedState, setExploded] = useState(true);
   const [internalSelection, setInternalSelection] = useState<StationSelectionId | null>(null);
   const [from, setFrom] = useState('');
   const [to, setTo] = useState('');
@@ -162,7 +162,7 @@ function HubExplorer({
   const floor = ordinal !== null && floors.includes(ordinal) ? ordinal : null;
   useEffect(() => {
     if (controlledFloor !== null) {
-      setExploded(false);
+      setExploded(true);
     }
   }, [controlledFloor]);
   const exploded = explodedState && floor === null;
@@ -196,7 +196,7 @@ function HubExplorer({
       setOrdinal(next);
     }
     setFocusRequest(null);
-    setExploded(unfold);
+    setExploded(next !== null || unfold);
     if (next !== floor) {
       onLevelChange?.(levelParamForFloor(dataset.levels, next));
     }
@@ -292,8 +292,8 @@ function HubExplorer({
               {sceneVisible ? (
                 <button
                   type="button"
-                  aria-pressed={floor === null && !exploded}
-                  onClick={() => chooseFloor(null, false)}
+                  aria-pressed={floor === null}
+                  onClick={() => chooseFloor(null, true)}
                 >
                   {t(locale, 'allFloors')}
                 </button>

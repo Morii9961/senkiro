@@ -1,13 +1,7 @@
-import type { StationLevel } from '@senkiro/contracts';
 import { Matrix4, Quaternion, Vector3 } from 'three';
 
 export type Point3 = readonly [x: number, y: number, z: number];
 const UP = new Vector3(0, 1, 0);
-const EXPLODE_GAP = 5;
-
-export function storeyHeight(level: StationLevel | undefined, exploded: boolean) {
-  return (level?.elevation ?? 0) + (exploded ? (level?.ordinal ?? 0) * EXPLODE_GAP : 0);
-}
 
 export function boxMatrix(at: Point3, size: Point3, yaw = 0) {
   return new Matrix4().compose(

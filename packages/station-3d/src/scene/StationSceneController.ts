@@ -11,25 +11,37 @@ import {
   MOUSE,
   NeutralToneMapping,
   NoToneMapping,
-  PerspectiveCamera,
+  OrthographicCamera,
   Raycaster,
   Scene,
   Vector2,
-  type Vector3,
   WebGLRenderer,
 } from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { nameText, t } from '../i18n.ts';
 import type { StationSelectionId } from '../plan2d/StationPlan2D.tsx';
 import { STATION_PALETTES, type StationTheme, zoneFill } from '../theme.ts';
-import { fitStationCamera } from './camera.ts';
+import {
+  type CameraPose,
+  easeInOut,
+  focusPose,
+  homePose,
+  refitPose,
+  sceneExtent,
+} from './camera.ts';
 import { buildStationInstances, type SceneLayer, type StationInstance } from './geometry.ts';
 import { StationLabels } from './labels.ts';
 import { contactMaterial, deckMaterial } from './materials.ts';
 import { buildRoutePoints, routeMeshes, routeSegments } from './route3d.ts';
 
 interface SceneOptions {
-  onFrame?: (stats: Readonly<{ drawCalls: number; triangles: number }>) => void;
+  onFrame?: (
+    stats: Readonly<{
+      drawCalls: number;
+      triangles: number;
+      cameraDirection: readonly [number, number, number] | null;
+    }>,
+  ) => void;
   onSelect?: (id: StationSelectionId | null) => void;
 }
 
@@ -54,7 +66,11 @@ function createRenderer(host: HTMLElement): WebGLRenderer | null {
 export class StationSceneController {
   private readonly window: Window;
   private readonly scene = new Scene();
-  private readonly camera = new PerspectiveCamera(42, 1, 0.1, 5000);
+  private readonly camera = new OrthographicCamera(-60, 60, 60, -60, 0.1, 5000);
+  private aspect = 1;
+  private extent: ReturnType<typeof sceneExtent> = [];
+  private panBounds = new Box3();
+  private homeZoom = 1;
   private readonly geometry = new BoxGeometry();
   private readonly materials = {
     architecture: deckMaterial(),
@@ -114,10 +130,8 @@ export class StationSceneController {
   private presses = new Map<number, Vector2>();
   private focus: {
     start: number;
-    from: Vector3;
-    to: Vector3;
-    offset: Vector3;
-    endOffset: Vector3;
+    from: CameraPose;
+    to: CameraPose;
   } | null = null;
 
   constructor(
@@ -147,12 +161,16 @@ export class StationSceneController {
     this.labelLayer = new StationLabels(host);
     this.controls = new OrbitControls(this.camera, canvas);
     this.controls.enableDamping = false;
-    this.controls.minPolarAngle = 0.22;
-    this.controls.maxPolarAngle = 1.32;
+    this.controls.minZoom = 0.55;
+    this.controls.maxZoom = 5;
+    this.controls.minPolarAngle = 0.15;
+    this.controls.maxPolarAngle = 1.44;
     this.controls.mouseButtons.MIDDLE = MOUSE.PAN;
-    this.controls.addEventListener('change', this.invalidate);
+    this.controls.mouseButtons.RIGHT = MOUSE.PAN;
+    this.controls.addEventListener('change', this.cameraChanged);
     this.controls.addEventListener('start', this.startInteraction);
     this.controls.listenToKeyEvents(canvas);
+    canvas.addEventListener('keydown', this.keyDown);
     canvas.addEventListener('pointerdown', this.pointerDown);
     canvas.addEventListener('pointerup', this.pointerUp);
     canvas.addEventListener('pointercancel', this.clearPress);
@@ -185,6 +203,7 @@ export class StationSceneController {
       instances: this.model?.instances.length ?? 0,
       drawCalls: this.disposed ? 0 : (this.renderer?.info?.render.calls ?? 0),
       triangles: this.disposed ? 0 : (this.renderer?.info?.render.triangles ?? 0),
+      cameraDirection: this.controls ? this.currentPose().direction.toArray() : null,
       framesRendered: this.framesRendered,
       framePending: this.frame !== null,
     });
@@ -212,7 +231,7 @@ export class StationSceneController {
     }
     this.activeLevel = ordinal;
     this.rebuild();
-    this.resetView();
+    this.refit();
   }
 
   setExploded(exploded: boolean): void {
@@ -221,7 +240,7 @@ export class StationSceneController {
     }
     this.exploded = exploded;
     this.rebuild();
-    this.resetView();
+    this.refit();
   }
 
   setSelection(id: StationSelectionId | null): void {
@@ -275,47 +294,23 @@ export class StationSceneController {
       return;
     }
     this.atHome = false;
-    const offset = this.camera.position.clone().sub(controls.target);
-    const endOffset = offset.clone().setLength(Math.min(offset.length(), 28));
-    if (this.window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
-      this.focus = null;
-      controls.target.copy(anchor);
-      this.camera.position.copy(anchor).add(endOffset);
-      controls.update();
-    } else {
-      this.focus = {
-        start: this.window.performance.now(),
-        from: controls.target.clone(),
-        to: anchor,
-        offset,
-        endOffset,
-      };
-    }
-    this.invalidate();
+    const box = new Box3().setFromPoints([anchor]);
+    this.transition(focusPose(box, this.aspect, this.currentPose()));
   }
 
   resetView(): void {
-    if (!this.controls || this.disposed) {
+    if (!this.controls || !this.dataset || this.disposed) {
       return;
     }
     this.cancelFocus();
     this.atHome = true;
-    const bounds = this.batches.get('architecture')?.mesh.boundingBox ?? new Box3();
-    const decks = this.model?.instances.filter(
-      (part) => part.layer === 'architecture' && part.role === 'deck',
+    const next = homePose(
+      this.dataset,
+      { activeLevel: this.activeLevel, exploded: this.exploded },
+      this.aspect,
     );
-    const { center, position, distance } = fitStationCamera(
-      bounds,
-      this.camera,
-      decks?.map(({ matrix }) => matrix),
-    );
-    this.controls.minDistance = 2;
-    this.controls.maxDistance = distance * 3;
-    this.controls.target.copy(center);
-    this.camera.far = distance * 6 + 50;
-    this.camera.updateProjectionMatrix();
-    this.camera.position.copy(position);
-    this.controls.update();
+    this.homeZoom = next.zoom;
+    this.applyPose(next);
     this.invalidate();
   }
 
@@ -331,10 +326,11 @@ export class StationSceneController {
     this.cancelFocus();
     this.observer?.disconnect();
     this.window.removeEventListener('resize', this.resize);
-    this.controls?.removeEventListener('change', this.invalidate);
+    this.controls?.removeEventListener('change', this.cameraChanged);
     this.controls?.removeEventListener('start', this.startInteraction);
     this.controls?.dispose();
     const canvas = this.renderer?.domElement;
+    canvas?.removeEventListener('keydown', this.keyDown);
     canvas?.removeEventListener('pointerdown', this.pointerDown);
     canvas?.removeEventListener('pointerup', this.pointerUp);
     canvas?.removeEventListener('pointercancel', this.clearPress);
@@ -418,6 +414,11 @@ export class StationSceneController {
     }
     this.clearMeshes();
     this.model = buildStationInstances(this.dataset, this.activeLevel, this.exploded);
+    this.extent = sceneExtent(this.dataset, {
+      activeLevel: this.activeLevel,
+      exploded: this.exploded,
+    });
+    this.panBounds = new Box3().setFromPoints(this.extent);
     if (this.renderer) {
       const layers = ['architecture', 'contact', 'ghost', 'glass'] as const;
       for (const [layerIndex, layer] of layers.entries()) {
@@ -469,8 +470,8 @@ export class StationSceneController {
     }
     const width = Math.max(1, this.host.clientWidth);
     const height = Math.max(1, this.host.clientHeight);
-    this.camera.aspect = width / height;
-    this.camera.updateProjectionMatrix();
+    this.aspect = width / height;
+    this.updateLens(this.camera.top - this.camera.bottom);
     this.renderer.setPixelRatio(Math.min(this.window.devicePixelRatio, 2));
     this.renderer.setSize(width, height, false);
     if (this.atHome) {
@@ -492,12 +493,15 @@ export class StationSceneController {
       return;
     }
     if (this.focus) {
-      const { from, to, offset, endOffset, start } = this.focus;
+      const { from, to, start } = this.focus;
       const progress = Math.max(0, Math.min(1, (now - start) / FOCUS_MS));
-      const eased = 1 - (1 - progress) ** 3;
-      this.controls.target.lerpVectors(from, to, eased);
-      this.camera.position.lerpVectors(offset, endOffset, eased).add(this.controls.target);
-      this.controls.update();
+      const eased = easeInOut(progress);
+      this.applyPose({
+        target: from.target.clone().lerp(to.target, eased),
+        direction: to.direction,
+        zoom: from.zoom + (to.zoom - from.zoom) * eased,
+        span: from.span + (to.span - from.span) * eased,
+      });
       if (progress === 1) {
         this.focus = null;
       }
@@ -516,13 +520,93 @@ export class StationSceneController {
           theme: this.theme,
         },
         this.camera,
-        this.camera.position.distanceTo(this.controls.target),
+        this.camera.zoom / this.homeZoom,
       );
     }
     this.framesRendered += 1;
     this.frame = null;
     this.options.onFrame?.(this.getStats());
     if (this.focus) {
+      this.invalidate();
+    }
+  };
+
+  private currentPose(): CameraPose {
+    const target = this.controls?.target.clone() ?? this.camera.position.clone();
+    return {
+      target,
+      direction: this.camera.position.clone().sub(target).normalize(),
+      span: this.camera.top - this.camera.bottom,
+      zoom: this.camera.zoom,
+    };
+  }
+
+  private updateLens(span: number) {
+    this.camera.top = span / 2;
+    this.camera.bottom = -this.camera.top;
+    this.camera.right = this.camera.top * this.aspect;
+    this.camera.left = -this.camera.right;
+    this.camera.updateProjectionMatrix();
+  }
+
+  private applyPose(pose: CameraPose) {
+    if (this.controls) {
+      this.controls.target.copy(pose.target);
+      this.camera.position.copy(pose.target).addScaledVector(pose.direction, 1000);
+      this.camera.zoom = pose.zoom;
+      this.updateLens(pose.span);
+      this.controls.update();
+    }
+  }
+
+  private transition(next: CameraPose) {
+    if (this.window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+      this.cancelFocus();
+      this.applyPose(next);
+    } else {
+      this.focus = { start: this.window.performance.now(), from: this.currentPose(), to: next };
+    }
+    this.invalidate();
+  }
+
+  private refit() {
+    if (!this.controls || !this.dataset) {
+      return;
+    }
+    const next = refitPose(this.currentPose(), this.extent, this.aspect);
+    this.homeZoom = next.zoom;
+    // Also move synchronously until the first frame, before the initial layout is visible.
+    if (this.framesRendered === 0) {
+      this.applyPose(next);
+    } else {
+      this.transition(next);
+    }
+  }
+
+  private readonly cameraChanged = () => {
+    const target = this.controls?.target;
+    if (target && !this.atHome && !this.focus && !this.panBounds.isEmpty()) {
+      const limited = this.panBounds.clampPoint(target, target.clone());
+      this.camera.position.add(limited.clone().sub(target));
+      target.copy(limited);
+    }
+    this.invalidate();
+  };
+
+  private readonly keyDown = (event: KeyboardEvent) => {
+    if (event.key.startsWith('Arrow')) {
+      this.startInteraction();
+      this.cameraChanged();
+    }
+    if (event.key === '+' || event.key === '=' || event.key === '-') {
+      event.preventDefault();
+      this.startInteraction();
+      this.camera.zoom = Math.min(
+        5,
+        Math.max(0.55, this.camera.zoom * (event.key === '-' ? 0.9 : 1.12)),
+      );
+      this.camera.updateProjectionMatrix();
+      this.controls?.update();
       this.invalidate();
     }
   };

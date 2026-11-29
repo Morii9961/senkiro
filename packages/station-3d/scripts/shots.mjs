@@ -90,8 +90,16 @@ async function stage(page, action, hub, hubData) {
       await page.mouse.down();
       await page.mouse.move(x + 260, y - 120, { steps: 8 });
       await page.mouse.up();
-      await explode.click();
-      await explode.click();
+      await settle(page);
+      const before = await page.evaluate(() => window.__stationPreview.stats()?.cameraDirection);
+      for (let toggle = 0; toggle < 2; toggle += 1) {
+        await explode.click();
+        await settle(page);
+        if (before) {
+          const after = await page.evaluate(() => window.__stationPreview.stats()?.cameraDirection);
+          assert(after && Math.hypot(...after.map((axis, i) => axis - before[i])) < 1e-6);
+        }
+      }
     } else {
       for (let n = 0; n < 6; n += 1) {
         await page.mouse.wheel(0, -240);

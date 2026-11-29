@@ -4,7 +4,7 @@ import type {
   StationPlace,
   StationRouteFound,
 } from '@senkiro/contracts';
-import { type PerspectiveCamera, Vector3 } from 'three';
+import { type OrthographicCamera, Vector3 } from 'three';
 import { linkKindLabel, nameText, t } from '../i18n.ts';
 import type { StationSelectionId } from '../plan2d/StationPlan2D.tsx';
 import { STATION_PALETTES, type StationTheme } from '../theme.ts';
@@ -136,13 +136,13 @@ export class StationLabels {
     this.overlay.remove();
   }
 
-  update(state: LabelState, camera: PerspectiveCamera, distance: number) {
+  update(state: LabelState, camera: OrthographicCamera, zoomFactor: number) {
     const width = this.host.clientWidth;
     const height = this.host.clientHeight;
     if (!width || !height) {
       return;
     }
-    const px = height / (2 * Math.tan((camera.fov * Math.PI) / 360) * Math.max(distance, 1));
+    const px = (height * zoomFactor) / (camera.top - camera.bottom);
     this.tier = labelTier(this.tier, px);
     const tier = Math.min(2, this.tier + (state.floor === null ? 0 : 1));
     const palette = STATION_PALETTES[state.theme];

@@ -1,0 +1,86 @@
+import { Vector3 } from 'three';
+import { describe, expect, it } from 'vitest';
+import {
+  kyotoHubDataset,
+  shinjukuHubDataset,
+  umedaHubDataset,
+} from '../../data-stations/src/index.ts';
+import {
+  displayScale,
+  displayY,
+  homeDirection,
+  homePose,
+  projectedShare,
+  refitPose,
+  sceneExtent,
+  storeySeparation,
+} from '../src/scene/camera.ts';
+
+const view = { activeLevel: null, exploded: true };
+const aspects = [1.6, 1, 0.75] as const;
+
+describe.each([
+  {
+    dataset: kyotoHubDataset,
+    north: 'up',
+    scale: 1.25,
+    shortSide: [0.45, 0.42, 0.31],
+    storeyGap: [0.11, 0.07, 0.05],
+  },
+  {
+    dataset: umedaHubDataset,
+    north: 'left',
+    scale: 1,
+    shortSide: [0.45, 0.45, 0.45],
+    storeyGap: [0.045, 0.04, 0.03],
+  },
+  {
+    dataset: shinjukuHubDataset,
+    north: 'left',
+    scale: 1.25,
+    shortSide: [0.45, 0.45, 0.45],
+    storeyGap: [0.06, 0.06, 0.05],
+  },
+])('$dataset.complex.id axonometric view', ({ dataset, north, scale, shortSide, storeyGap }) => {
+  it('preserves the dataset elevations and the frozen north and pitch', () => {
+    expect(displayScale(dataset)).toBe(scale);
+    expect(homeDirection(dataset).north).toBe(north);
+    expect((Math.asin(homeDirection(dataset).direction.y) * 180) / Math.PI).toBeCloseTo(27.7);
+    for (const level of dataset.levels) {
+      expect(displayY(level, dataset, false)).toBeCloseTo(level.elevation * scale);
+      expect(displayY(level, dataset, true)).toBeCloseTo(
+        level.elevation * scale + level.ordinal * 7.5,
+      );
+    }
+  });
+
+  it.each(aspects)(
+    'fits the model with the agreed short-axis and storey minima at aspect %d',
+    (aspect) => {
+      const position = aspects.indexOf(aspect);
+      const pose = homePose(dataset, view, aspect);
+      const { width, height } = projectedShare(pose, sceneExtent(dataset, view), aspect);
+      expect(width).toBeLessThanOrEqual(0.88);
+      expect(height).toBeLessThanOrEqual(0.84);
+      expect(Math.max(width, height)).toBeGreaterThanOrEqual(0.8);
+      expect(Math.min(width, height)).toBeGreaterThanOrEqual(shortSide[position] ?? 0.45);
+      expect(storeySeparation(pose, dataset, aspect)).toBeGreaterThanOrEqual(
+        storeyGap[position] ?? 0.09,
+      );
+    },
+  );
+});
+
+it('keeps both orbit angles when the visible floors change', () => {
+  const aspect = 1.6;
+  const view = { activeLevel: 0, exploded: false };
+  const dataset = kyotoHubDataset;
+  const rotated = {
+    ...homePose(dataset, { activeLevel: null, exploded: true }, aspect),
+    direction: new Vector3(0.8, 0.4, -0.2).normalize(),
+  };
+  const floor = sceneExtent(dataset, view);
+  const refit = refitPose(rotated, floor, aspect);
+  expect(refit.direction.toArray()).toEqual(rotated.direction.toArray());
+  expect(refit.target.equals(rotated.target)).toBe(false);
+});

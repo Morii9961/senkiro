@@ -10,7 +10,8 @@ import { type Matrix4, Vector3 } from 'three';
 import type { StationSelectionId } from '../plan2d/StationPlan2D.tsx';
 import { deckWalls, footprintBounds, linkPorts, openingsFor } from '../planGeometry.ts';
 import type { StationPalette } from '../theme.ts';
-import { barMatrix, boxMatrix, type Point3, stairTurn, storeyHeight } from './shape.ts';
+import { displayScale, displayY } from './camera.ts';
+import { barMatrix, boxMatrix, type Point3, stairTurn } from './shape.ts';
 
 export type SceneLayer = 'architecture' | 'ghost' | 'glass' | 'contact';
 type Tone = keyof StationPalette;
@@ -78,7 +79,9 @@ export function buildStationInstances(
   const places = new Map(dataset.places.map((place) => [place.id, place]));
   const visible = (place: StationPlace) =>
     active === null || levels.get(place.levelId)?.ordinal === active;
-  const y = (place: StationPlace) => storeyHeight(levels.get(place.levelId), exploded);
+  const scale = displayScale(dataset);
+  const y = (place: StationPlace) =>
+    displayY(levels.get(place.levelId), dataset, exploded && active === null, scale);
   const onDeck = (p: PlanPoint, place: StationPlace): Point3 => [p.x, y(place), p.z];
 
   const box = (

@@ -1,7 +1,8 @@
 import type { PlanPoint, SkId, StationHubDataset, StationRouteFound } from '@senkiro/contracts';
 import { type BoxGeometry, InstancedMesh, type MeshBasicMaterial } from 'three';
 import { linkPorts, walkOnDeck } from '../planGeometry.ts';
-import { barMatrix, boxMatrix, stairTurn, storeyHeight } from './shape.ts';
+import { displayScale, displayY } from './camera.ts';
+import { barMatrix, boxMatrix, stairTurn } from './shape.ts';
 
 export interface RoutePoint extends PlanPoint {
   y: number;
@@ -17,9 +18,12 @@ export function buildRoutePoints(
   const places = new Map(dataset.places.map((place) => [place.id, place]));
   const links = new Map(dataset.links.map((link) => [link.id, link]));
   const levels = new Map(dataset.levels.map((level) => [level.id, level]));
+  const scale = displayScale(dataset);
+  const yOn = (levelId: SkId<'level'>) =>
+    displayY(levels.get(levelId), dataset, exploded, scale) + 0.19;
   const points: RoutePoint[] = [];
   function add(point: PlanPoint, levelId: SkId<'level'>) {
-    const y = storeyHeight(levels.get(levelId), exploded) + 0.19;
+    const y = yOn(levelId);
     const prior = points.at(-1);
     if (!prior || prior.x !== point.x || prior.z !== point.z || prior.y !== y) {
       points.push({ ...point, y, levelId });
@@ -47,8 +51,8 @@ export function buildRoutePoints(
     }
     if (link.kind === 'stairs' || link.kind === 'escalator') {
       const [x, y, z] = stairTurn(
-        [entry.x, storeyHeight(levels.get(a.levelId), exploded) + 0.19, entry.z],
-        [exit.x, storeyHeight(levels.get(b.levelId), exploded) + 0.19, exit.z],
+        [entry.x, yOn(a.levelId), entry.z],
+        [exit.x, yOn(b.levelId), exit.z],
         link.kind,
       );
       points.push({ x, y, z, levelId: null });
