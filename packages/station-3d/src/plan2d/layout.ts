@@ -230,7 +230,7 @@ export function panelGrid(layout: FloorLayout, rowW: number, rowH: number, cap =
     .sort((a, b) => {
       const ea = ext[a];
       const eb = ext[b];
-      return (ea ? ea.x0 + ea.x1 : 0) - (eb ? eb.x0 + eb.x1 : 0);
+      return (ea ? ea.x0 + ea.x1 : 0) - (eb ? eb.x0 + eb.x1 : 0) || (ea?.z0 ?? 0) - (eb?.z0 ?? 0);
     });
   if (order.length === 0) {
     return { scale: 1, panels: [] };
@@ -301,7 +301,8 @@ export function panelGrid(layout: FloorLayout, rowW: number, rowH: number, cap =
   for (const col of pick?.cols ?? []) {
     const colW = Math.max(...col.map((k) => panelW(k, scale)));
     let y = 0;
-    for (const k of col) {
+    const topDown = col.toSorted((a, b) => (ext[a]?.z0 ?? 0) - (ext[b]?.z0 ?? 0));
+    for (const k of topDown) {
       const height = panelH(k, scale);
       panels.push({ block: k, x, y, width: colW, height });
       y += height + PANEL_GAP;

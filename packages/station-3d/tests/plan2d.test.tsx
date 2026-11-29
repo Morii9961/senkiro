@@ -114,6 +114,52 @@ describe('<StationPlan2D />', () => {
     view.unmount();
   });
 
+  it('zooms each SVG independently and resets them together', () => {
+    const hub = fixtureHub();
+    hub.places.push(
+      place('isolated', 'a-1f', 'concourse', 'unpaid', { x0: 170, z0: 40, x1: 180, z1: 46 }),
+    );
+    const view = render(<StationPlan2D {...base()} dataset={hub} />);
+    const panels = [...view.container.querySelectorAll('svg')];
+    expect(panels).toHaveLength(2);
+    const transforms = () =>
+      panels.map((svg) => svg.querySelector('[data-plan-transform]')?.getAttribute('transform'));
+    const before = transforms();
+    act(() =>
+      panels[0]?.dispatchEvent(
+        new WheelEvent('wheel', { deltaY: -150, bubbles: true, cancelable: true }),
+      ),
+    );
+    expect(transforms()[0]).not.toBe(before[0]);
+    expect(transforms()[1]).toBe(before[1]);
+    act(() =>
+      view.container.querySelector<HTMLButtonElement>('button[aria-label="Reset plan"]')?.click(),
+    );
+    expect(transforms()).toEqual(before);
+    view.unmount();
+  });
+
+  it('clamps vertical symbols to their own floor footprint', () => {
+    const hub = fixtureHub();
+    const link = hub.links.find(({ kind }) => kind === 'elevator');
+    if (link) {
+      link.position = { x: 100, z: 100 };
+    }
+    const view = render(<StationPlan2D {...base()} dataset={hub} />);
+    for (const marker of view.container.querySelectorAll('[data-portal-place]')) {
+      const place = hub.places.find(({ id }) => id === marker.getAttribute('data-portal-place'));
+      const x = Number(marker.getAttribute('data-portal-x'));
+      const z = Number(marker.getAttribute('data-portal-z'));
+      expect(place?.footprint.some((r) => x >= r.x0 && x <= r.x1 && z >= r.z0 && z <= r.z1)).toBe(
+        true,
+      );
+    }
+    expect(
+      view.container.querySelector('[data-portal-place="sk:place:test:a-land-1f"]'),
+    ).not.toBeNull();
+    view.unmount();
+  });
+
   it('presents unknown names and orientation honestly in three locales', () => {
     for (const locale of ['zh-CN', 'ja', 'en'] as const) {
       const view = render(

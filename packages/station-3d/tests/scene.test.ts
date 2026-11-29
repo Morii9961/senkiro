@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { BoxGeometry, InstancedMesh, MeshStandardMaterial, type Scene } from 'three';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { labelTier } from '../src/scene/labels.ts';
 import { StationSceneController } from '../src/scene/StationSceneController.ts';
 import { fixtureHub, pl } from './fixtures.ts';
 
@@ -56,6 +57,15 @@ afterEach(() => {
   vi.restoreAllMocks();
   vi.unstubAllGlobals();
   vi.clearAllMocks();
+});
+
+it('keeps the label tier stable inside both zoom hysteresis bands', () => {
+  expect(labelTier(0, 3.3)).toBe(0);
+  expect(labelTier(1, 3.3)).toBe(1);
+  expect(labelTier(1, 8.8)).toBe(1);
+  expect(labelTier(2, 8.8)).toBe(2);
+  expect(labelTier(1, 10)).toBe(2);
+  expect(labelTier(2, 2)).toBe(0);
 });
 
 describe('StationSceneController', () => {

@@ -24,6 +24,7 @@ import type { StationSelectionId } from '../plan2d/StationPlan2D.tsx';
 import { STATION_PALETTES, type StationTheme, zoneFill } from '../theme.ts';
 import { fitStationCamera } from './camera.ts';
 import { buildStationInstances, type SceneLayer, type StationInstance } from './geometry.ts';
+import { StationLabels } from './labels.ts';
 import { contactMaterial, deckMaterial } from './materials.ts';
 import { buildRoutePoints, routeMeshes } from './route3d.ts';
 
@@ -84,6 +85,7 @@ export class StationSceneController {
   });
   private readonly renderer: WebGLRenderer | null;
   private readonly controls: OrbitControls | null;
+  private readonly labelLayer: StationLabels | null;
   private readonly observer: ResizeObserver | null = null;
   private readonly ray = new Raycaster();
   private readonly light = new HemisphereLight('#ffffff', '#b2a99b', 0.84);
@@ -128,6 +130,7 @@ export class StationSceneController {
     this.renderer = createRenderer(host);
     if (!this.renderer) {
       this.controls = null;
+      this.labelLayer = null;
       return;
     }
 
@@ -138,6 +141,8 @@ export class StationSceneController {
     canvas.tabIndex = 0;
     canvas.setAttribute('role', 'img');
     host.appendChild(canvas);
+    host.style.position = 'relative';
+    this.labelLayer = new StationLabels(host);
     this.controls = new OrbitControls(this.camera, canvas);
     this.controls.enableDamping = false;
     this.controls.minPolarAngle = 0.22;
@@ -336,6 +341,7 @@ export class StationSceneController {
     this.renderer?.dispose();
     this.renderer?.forceContextLoss();
     canvas?.remove();
+    this.labelLayer?.dispose();
     this.dataset = null;
     this.model = null;
     this.route = null;
@@ -471,6 +477,21 @@ export class StationSceneController {
       }
     }
     this.renderer.render(this.scene, this.camera);
+    if (this.dataset && this.model) {
+      this.labelLayer?.update(
+        {
+          dataset: this.dataset,
+          anchors: this.model.anchors,
+          floor: this.activeLevel,
+          selection: this.selection,
+          route: this.route,
+          locale: this.locale,
+          theme: this.theme,
+        },
+        this.camera,
+        this.camera.position.distanceTo(this.controls.target),
+      );
+    }
     this.framesRendered += 1;
     this.frame = null;
     if (this.focus) {

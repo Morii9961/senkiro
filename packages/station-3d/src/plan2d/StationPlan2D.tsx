@@ -1,10 +1,7 @@
-/**
- * `<StationPlan2D />`: stateless SVG floor plan of one hub floor, drawn as split panels at a
- * shared scale. Everything is controlled through props (floor, selection, route), so the
- * same component serves the web app, Expo `"use dom"` and tests.
- */
 import type {
   Locale,
+  PlanPoint,
+  PlanRect,
   PlatformSide,
   SkId,
   StationHubDataset,
@@ -12,20 +9,32 @@ import type {
   StationPlace,
   StationRouteFound,
 } from '@senkiro/contracts';
-import { type KeyboardEvent, useMemo } from 'react';
+import { type CSSProperties, type KeyboardEvent, useMemo, useState } from 'react';
 import { isVerticalLinkKind } from '../graph/build.ts';
 import { linkKindLabel, nameText, placeKindLabel, t } from '../i18n.ts';
+import {
+  clampToFootprint,
+  deckWalls,
+  footprintBounds,
+  linkPorts,
+  openingsFor,
+  pointInRect,
+} from '../planGeometry.ts';
+import { buildRoutePoints } from '../scene/route3d.ts';
 import { STATION_PALETTES, type StationTheme, zoneFill } from '../theme.ts';
 import { UnknownValue } from '../ui/UnknownValue.tsx';
 import {
+  floorForLevelParam,
   floorLabel,
   floorLayout,
   floorsTopDown,
   northVector,
+  PANEL_HEAD,
   type PanelProjection,
   panelGrid,
   panelProjection,
 } from './layout.ts';
+import { PlanPanel, type ZoomCommand } from './PlanPanel.tsx';
 
 export type StationSelectionId = SkId<'place'> | SkId<'link'>;
 
@@ -33,7 +42,7 @@ export interface StationPlan2DProps {
   dataset: StationHubDataset;
   locale: Locale;
   theme: StationTheme;
-  /** Floor (level ordinal) to draw; `null` draws the top floor. */
+  /** Floor (level ordinal) to draw; `null` draws 1F when available. */
   activeFloor: number | null;
   onFloorChange?: (ordinal: number) => void;
   selectedId: StationSelectionId | null;
@@ -47,525 +56,630 @@ export interface StationPlan2DProps {
   hideFloorPicker?: boolean;
 }
 
-const VERTICAL_GLYPH: Record<'stairs' | 'escalator' | 'elevator', string> = {
-  stairs: 'S',
-  escalator: 'E',
-  elevator: 'L',
-};
+const GLYPHS = { stairs: 'S', escalator: 'E', elevator: 'L' };
+const ZOOM = {
+  'zh-CN': ['放大', '缩小', '重置平面图'],
+  ja: ['拡大', '縮小', '平面図をリセット'],
+  en: ['Zoom in', 'Zoom out', 'Reset plan'],
+} as const;
 
-const KIND_ORDER: Record<StationPlace['kind'], number> = {
-  concourse: 0,
-  passage: 1,
-  platform: 2,
-  landing: 3,
-  entrance: 4,
-};
-
-interface RouteSets {
-  places: Set<string>;
-  links: Set<string>;
+function center(rect: PlanRect) {
+  return { x: (rect.x0 + rect.x1) / 2, z: (rect.z0 + rect.z1) / 2 };
 }
 
-function routeSets(route: StationRouteFound | null | undefined): RouteSets {
-  const places = new Set<string>();
-  const links = new Set<string>();
-  for (const step of route?.steps ?? []) {
-    places.add(step.fromPlaceId);
-    places.add(step.toPlaceId);
-    links.add(step.linkId);
+function trackLine(rect: PlanRect, side: PlatformSide, gap: number): [PlanPoint, PlanPoint] {
+  if (side === 'z-' || side === 'z+') {
+    const z = side === 'z-' ? rect.z0 - gap : rect.z1 + gap;
+    return [
+      { x: rect.x0, z },
+      { x: rect.x1, z },
+    ];
   }
-  return { places, links };
+  const x = side === 'x-' ? rect.x0 - gap : rect.x1 + gap;
+  return [
+    { x, z: rect.z0 },
+    { x, z: rect.z1 },
+  ];
 }
 
-export function StationPlan2D(props: StationPlan2DProps) {
-  const {
-    dataset,
-    locale,
-    theme,
-    selectedId,
-    onSelect,
-    onFloorChange,
-    route,
-    planNorth = null,
-    width = 960,
-    height = 520,
-    hideFloorPicker = false,
-  } = props;
+function titleForPanel(dataset: StationHubDataset, places: StationPlace[], locale: Locale) {
+  const ids = new Set(places.map((place) => place.stationId));
+  const names = new Set(
+    dataset.stations
+      .filter((station) => ids.has(station.id))
+      .flatMap((station) => nameText(station.names, locale) ?? []),
+  );
+  return [...names].join(' · ') || nameText(dataset.complex.names, locale) || t(locale, 'station');
+}
+
+export function StationPlan2D({
+  dataset,
+  locale,
+  theme,
+  activeFloor,
+  selectedId,
+  onSelect,
+  onFloorChange,
+  route,
+  planNorth = dataset.planNorth ?? null,
+  width = 960,
+  height = 520,
+  hideFloorPicker = false,
+}: StationPlan2DProps) {
   const palette = STATION_PALETTES[theme];
   const floors = useMemo(() => floorsTopDown(dataset.levels), [dataset.levels]);
   const floor =
-    props.activeFloor !== null && floors.includes(props.activeFloor)
-      ? props.activeFloor
-      : (floors[0] ?? 0);
-  const layout = useMemo(() => floorLayout(dataset, floor), [dataset, floor]);
-  const grid = useMemo(() => panelGrid(layout, width, height), [layout, width, height]);
-  const sets = useMemo(() => routeSets(route), [route]);
-  const placeById = useMemo(() => new Map(dataset.places.map((p) => [p.id, p])), [dataset.places]);
-  const floorPlaceIds = useMemo(() => new Set(layout.places.map((p) => p.id)), [layout.places]);
+    activeFloor !== null && floors.includes(activeFloor)
+      ? activeFloor
+      : (floorForLevelParam(dataset.levels, '1F') ?? floors[0] ?? 0);
+  const layouts = useMemo(
+    () => new Map(floors.map((ordinal) => [ordinal, floorLayout(dataset, ordinal)])),
+    [dataset, floors],
+  );
+  const layout = layouts.get(floor) ?? floorLayout(dataset, floor);
+  const scaleCap = useMemo(() => {
+    const candidates = [...layouts.values()].filter(
+      (plan) =>
+        plan.places.filter(
+          ({ kind }) => kind === 'concourse' || kind === 'platform' || kind === 'passage',
+        ).length >= 3,
+    );
+    return candidates.length
+      ? Math.max(...candidates.map((plan) => panelGrid(plan, width, height).scale))
+      : 40;
+  }, [layouts, width, height]);
+  const grid = panelGrid(layout, width, height, scaleCap);
+  const [command, setCommand] = useState<ZoomCommand>({ factor: 0, serial: 0 });
+  const placeById = useMemo(
+    () => new Map(dataset.places.map((place) => [place.id, place])),
+    [dataset.places],
+  );
+  const routePoints = useMemo(
+    () => (route ? buildRoutePoints(dataset, route) : []),
+    [dataset, route],
+  );
+  const onRoute = new Set(route?.steps.map((step) => step.linkId));
+  const activeLevels = new Set(layout.levels.map(({ id }) => id));
   const north = northVector(layout.rotated, planNorth);
-  const selectedPlace =
-    selectedId !== null ? placeById.get(selectedId as SkId<'place'>) : undefined;
-  const selectedLink =
-    selectedId !== null ? dataset.links.find((l) => l.id === selectedId) : undefined;
-  const selectedName =
-    selectedPlace !== undefined
-      ? nameText(selectedPlace.names, locale)
-      : selectedLink !== undefined
-        ? nameText(selectedLink.names, locale)
-        : null;
+  const label = floorLabel(dataset.levels, floor);
+  const selected =
+    layout.places.find(({ id }) => id === selectedId) ??
+    dataset.links.find(({ id }) => id === selectedId);
+  const columns = new Map<number, typeof grid.panels>();
+  for (const panel of grid.panels) {
+    const stack = columns.get(panel.x) ?? [];
+    stack.push(panel);
+    columns.set(panel.x, stack);
+  }
 
-  const drawPanel = (projection: PanelProjection, placeIds: ReadonlySet<string>) => {
-    const places = layout.places
-      .filter((p) => placeIds.has(p.id))
-      .sort((a, b) => KIND_ORDER[a.kind] - KIND_ORDER[b.kind] || (a.id < b.id ? -1 : 1));
-    const links = dataset.links.filter(
-      (l) =>
-        placeIds.has(l.fromPlaceId) && placeIds.has(l.toPlaceId) && !isVerticalLinkKind(l.kind),
-    );
-    const verticals = dataset.links.filter(
-      (l) =>
-        isVerticalLinkKind(l.kind) && (placeIds.has(l.fromPlaceId) || placeIds.has(l.toPlaceId)),
-    );
-    return (
-      <>
-        {places
-          .filter((p) => p.kind !== 'landing' && p.kind !== 'entrance')
-          .map((place) => drawArea(place, projection))}
-        {links.map((link) => drawLink(link, projection))}
-        {verticals.map((link) => drawVertical(link, projection, placeIds))}
-        {places
-          .filter((p) => p.kind === 'landing' || p.kind === 'entrance')
-          .map((place) => drawMarker(place, projection))}
-      </>
-    );
-  };
-
-  const clickPlace = (id: StationSelectionId) => (event: { stopPropagation(): void }) => {
+  const choose = (id: StationSelectionId) => (event: { stopPropagation(): void }) => {
     event.stopPropagation();
     onSelect?.(id);
   };
-
-  const keySelect = (id: StationSelectionId) => (event: KeyboardEvent<SVGGElement>) => {
+  const chooseKey = (id: StationSelectionId) => (event: KeyboardEvent<SVGGElement>) => {
     if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault();
-      clickPlace(id)(event);
+      choose(id)(event);
     }
   };
 
-  const drawArea = (place: StationPlace, projection: PanelProjection) => {
-    const selected = place.id === selectedId;
-    const onRoute = sets.places.has(place.id);
-    const label = nameText(place.names, locale);
+  const line = (
+    key: string,
+    a: PlanPoint,
+    b: PlanPoint,
+    projection: PanelProjection,
+    color: string,
+    weight: number,
+    track?: string,
+  ) => {
+    const from = projection.point(a);
+    const to = projection.point(b);
+    return (
+      <line
+        key={key}
+        x1={from.x}
+        y1={from.y}
+        x2={to.x}
+        y2={to.y}
+        stroke={color}
+        strokeWidth={weight}
+        data-track={track}
+        pointerEvents="none"
+      />
+    );
+  };
+
+  function area(place: StationPlace, projection: PanelProjection) {
+    const extent = footprintBounds(place.footprint);
     const isPlatform = place.kind === 'platform';
     return (
-      // biome-ignore lint/a11y/useSemanticElements: SVG groups need button semantics without HTML children.
+      // biome-ignore lint/a11y/useSemanticElements: An interactive map feature must be an SVG group.
       <g
         key={place.id}
         data-place-id={place.id}
         data-kind={place.kind}
         role="button"
         tabIndex={0}
-        aria-pressed={selected}
+        aria-pressed={selectedId === place.id}
         aria-label={nameText(place.names, locale) ?? placeKindLabel(locale, place.kind)}
-        onClick={clickPlace(place.id)}
-        onKeyDown={keySelect(place.id)}
+        onClick={choose(place.id)}
+        onKeyDown={chooseKey(place.id)}
+        style={{ cursor: 'pointer' }}
       >
-        {place.footprint.map((r) => {
-          const q = projection.rect(r);
+        {place.footprint.map((bounds) => {
+          const q = projection.rect(bounds);
           return (
             <rect
-              key={`${place.id}-rect-${r.x0}-${r.z0}-${r.x1}-${r.z1}`}
+              key={`${bounds.x0},${bounds.z0},${bounds.x1},${bounds.z1}`}
               x={q.x}
               y={q.y}
-              width={Math.max(q.width, 1)}
-              height={Math.max(q.height, 1)}
+              width={q.width}
+              height={q.height}
               fill={zoneFill(palette, place.fareZone, isPlatform)}
-              fillOpacity={place.fareZone === 'roadway' ? 0.45 : 0.9}
-              stroke={selected ? palette.selection : onRoute ? palette.route : palette.outline}
-              strokeWidth={selected ? 2.5 : onRoute ? 1.8 : 0.6}
-              strokeDasharray={place.existence === 'unverified' ? '4 3' : undefined}
-              style={{ cursor: 'pointer' }}
+              stroke={selectedId === place.id ? palette.selection : undefined}
+              strokeWidth={selectedId === place.id ? 2.5 : 0}
             />
           );
         })}
-        {isPlatform ? drawTracks(place, projection) : null}
-        {label !== null && (place.kind === 'platform' || place.kind === 'concourse') ? (
-          <text
-            x={projection.point(place.anchor).x}
-            y={projection.point(place.anchor).y}
-            fontSize={10}
-            textAnchor="middle"
-            dominantBaseline="middle"
-            fill={palette.text}
-            pointerEvents="none"
-          >
-            {label}
-          </text>
-        ) : null}
+        {isPlatform && extent
+          ? (place.tracks ?? []).flatMap((track) => {
+              if (!track.side) {
+                return [];
+              }
+              const first = trackLine(extent, track.side, 0.36);
+              const second = trackLine(extent, track.side, 0.92);
+              const safety = trackLine(extent, track.side, -0.25);
+              return [
+                line(
+                  `${track.number}-rail`,
+                  ...first,
+                  projection,
+                  palette.track,
+                  0.9,
+                  track.number,
+                ),
+                line(`${track.number}-outer`, ...second, projection, palette.track, 0.9),
+                line(
+                  `${track.number}-edge`,
+                  ...safety,
+                  projection,
+                  track.platformDoors?.status === 'installed'
+                    ? palette.platformDoor
+                    : palette.tactile,
+                  1.35,
+                ),
+              ];
+            })
+          : null}
+        {extent && place.terminus
+          ? line(
+              'terminus',
+              ...trackLine(extent, place.terminus.end, -0.12),
+              projection,
+              palette.bufferStop,
+              2.8,
+            )
+          : null}
+        <title>{nameText(place.names, locale) ?? t(locale, 'unknown')}</title>
       </g>
     );
-  };
+  }
 
-  const drawTracks = (place: StationPlace, projection: PanelProjection) => {
-    const r = place.footprint[0];
-    if (r === undefined) {
-      return null;
-    }
-    const lines = (place.tracks ?? []).flatMap((track) => {
-      const side = track.side;
-      if (side === undefined || side === null) {
-        return [];
-      }
-      const along = side.startsWith('z');
-      const at = side.endsWith('-') ? (along ? r.z0 : r.x0) : along ? r.z1 : r.x1;
-      const out = side.endsWith('-') ? -0.6 : 0.6;
-      const a = along ? { x: r.x0, z: at + out } : { x: at + out, z: r.z0 };
-      const b = along ? { x: r.x1, z: at + out } : { x: at + out, z: r.z1 };
-      const pa = projection.point(a);
-      const pb = projection.point(b);
-      const doors = track.platformDoors?.status === 'installed';
-      return [
-        <line
-          key={`${place.id}-track-${track.number}-${side}`}
-          x1={pa.x}
-          y1={pa.y}
-          x2={pb.x}
-          y2={pb.y}
-          stroke={doors ? palette.platformDoor : palette.track}
-          strokeWidth={doors ? 2 : 1.4}
-          strokeDasharray={doors ? '5 2' : undefined}
-          data-track={track.number}
-          pointerEvents="none"
-        />,
-      ];
-    });
-    const end = place.terminus?.end;
-    if (end !== undefined) {
-      const along = end.startsWith('x');
-      const at = end.endsWith('-') ? (along ? r.x0 : r.z0) : along ? r.x1 : r.z1;
-      const a = along ? { x: at, z: r.z0 } : { x: r.x0, z: at };
-      const b = along ? { x: at, z: r.z1 } : { x: r.x1, z: at };
-      const pa = projection.point(a);
-      const pb = projection.point(b);
-      lines.push(
-        <line
-          key="terminus"
-          x1={pa.x}
-          y1={pa.y}
-          x2={pb.x}
-          y2={pb.y}
-          stroke={palette.bufferStop}
-          strokeWidth={3}
-          data-terminus={end}
-          pointerEvents="none"
-        />,
-      );
-    }
-    return lines;
-  };
-
-  const drawLink = (link: StationLink, projection: PanelProjection) => {
+  function gate(link: StationLink, projection: PanelProjection) {
     const a = placeById.get(link.fromPlaceId);
     const b = placeById.get(link.toPlaceId);
-    if (a === undefined || b === undefined) {
+    if (!a || !b) {
       return null;
     }
-    const pa = projection.point(a.anchor);
-    const pb = projection.point(b.anchor);
-    const onRoute = sets.links.has(link.id);
-    const selected = link.id === selectedId;
-    const isGate = link.kind === 'gate';
-    const mid =
-      link.position !== undefined
-        ? projection.point(link.position)
-        : { x: (pa.x + pb.x) / 2, y: (pa.y + pb.y) / 2 };
+    const [start, end] = linkPorts(link, a, b);
+    const p = projection.point({ x: (start.x + end.x) / 2, z: (start.z + end.z) / 2 });
+    const accent = onRoute.has(link.id)
+      ? palette.route
+      : link.gateKind === 'transfer'
+        ? palette.transferGate
+        : palette.gate;
+    const across = Math.abs(a.anchor.x - b.anchor.x) > Math.abs(a.anchor.z - b.anchor.z);
     return (
-      // biome-ignore lint/a11y/useSemanticElements: SVG groups need button semantics without HTML children.
+      // biome-ignore lint/a11y/useSemanticElements: An interactive map feature must be an SVG group.
       <g
         key={link.id}
         data-link-id={link.id}
-        data-kind={link.kind}
+        data-kind="gate"
         role="button"
         tabIndex={0}
-        aria-pressed={link.id === selectedId}
-        aria-label={nameText(link.names, locale) ?? linkKindLabel(locale, link.kind)}
-        onClick={clickPlace(link.id)}
-        onKeyDown={keySelect(link.id)}
+        aria-pressed={selectedId === link.id}
+        aria-label={nameText(link.names, locale) ?? linkKindLabel(locale, 'gate')}
+        onClick={choose(link.id)}
+        onKeyDown={chooseKey(link.id)}
+        style={{ cursor: 'pointer' }}
       >
         <line
-          x1={pa.x}
-          y1={pa.y}
-          x2={pb.x}
-          y2={pb.y}
-          stroke={onRoute ? palette.route : isGate ? palette.gate : palette.link}
-          strokeWidth={onRoute ? 3.2 : selected ? 2.4 : 0.9}
-          strokeDasharray={link.connection === 'inferred' ? '3 3' : undefined}
-          strokeOpacity={onRoute ? 1 : 0.7}
+          x1={p.x - (across ? 0 : 7)}
+          x2={p.x + (across ? 0 : 7)}
+          y1={p.y - (across ? 7 : 0)}
+          y2={p.y + (across ? 7 : 0)}
+          stroke={accent}
+          strokeWidth={selectedId === link.id ? 4 : 3.1}
         />
-        {isGate ? (
-          <rect
-            x={mid.x - 4}
-            y={mid.y - 4}
-            width={8}
-            height={8}
-            fill={palette.gate}
-            stroke={selected ? palette.selection : palette.panel}
-            strokeWidth={selected ? 2 : 1}
-            style={{ cursor: 'pointer' }}
-          >
-            <title>{nameText(link.names, locale) ?? linkKindLabel(locale, link.kind)}</title>
-          </rect>
-        ) : null}
+        <circle cx={p.x} cy={p.y} r={7} fill="transparent" />
       </g>
     );
-  };
+  }
 
-  const drawVertical = (
-    link: StationLink,
-    projection: PanelProjection,
-    placeIds: ReadonlySet<string>,
-  ) => {
-    const hereId = placeIds.has(link.fromPlaceId) ? link.fromPlaceId : link.toPlaceId;
-    const here = placeById.get(hereId);
-    if (here === undefined || here.kind === 'landing') {
-      // A landing draws its own marker with the glyph.
+  function access(place: StationPlace, bank: StationLink[], projection: PanelProjection) {
+    if (bank.length === 0 && place.kind !== 'entrance' && place.kind !== 'landing') {
       return null;
     }
-    const p = projection.point(link.position ?? here.anchor);
-    const onRoute = sets.links.has(link.id);
+    const shown =
+      bank.find((link) => link.id === selectedId || onRoute.has(link.id)) ??
+      bank.find((link) => link.kind === 'elevator') ??
+      bank[0];
+    const peerId = shown?.fromPlaceId === place.id ? shown.toPlaceId : shown?.fromPlaceId;
+    const peer = peerId && placeById.get(peerId);
+    const port = shown && peer ? linkPorts(shown, place, peer)[0] : place.anchor;
+    const real = clampToFootprint(place, port, 0.18);
+    const p = projection.point(real);
+    const kinds = new Set(bank.map(({ kind }) => kind));
     const glyph =
-      link.kind === 'stairs' || link.kind === 'escalator' || link.kind === 'elevator'
-        ? VERTICAL_GLYPH[link.kind]
-        : '?';
+      place.kind === 'entrance'
+        ? '⇲'
+        : Object.entries(GLYPHS)
+            .filter(([kind]) => kinds.has(kind as StationLink['kind']))
+            .map(([, text]) => text)
+            .join('') || '·';
+    const id = shown?.id ?? place.id;
+    const title = shown
+      ? (nameText(shown.names, locale) ?? linkKindLabel(locale, shown.kind))
+      : (nameText(place.names, locale) ?? placeKindLabel(locale, place.kind));
+    const fill =
+      shown && onRoute.has(shown.id)
+        ? palette.route
+        : place.kind === 'entrance'
+          ? palette.entrance
+          : palette.vertical;
     return (
-      // biome-ignore lint/a11y/useSemanticElements: SVG groups need button semantics without HTML children.
+      // biome-ignore lint/a11y/useSemanticElements: An interactive map feature must be an SVG group.
       <g
-        key={link.id}
-        data-link-id={link.id}
-        data-kind={link.kind}
+        key={id}
+        data-place-id={place.kind === 'entrance' || place.kind === 'landing' ? place.id : undefined}
+        data-link-id={shown?.id}
+        data-kind={shown?.kind ?? place.kind}
+        data-portal-x={real.x}
+        data-portal-z={real.z}
+        data-portal-place={place.id}
         role="button"
         tabIndex={0}
-        aria-pressed={link.id === selectedId}
-        aria-label={nameText(link.names, locale) ?? linkKindLabel(locale, link.kind)}
-        onClick={clickPlace(link.id)}
-        onKeyDown={keySelect(link.id)}
+        aria-pressed={selectedId === id}
+        aria-label={title}
+        onClick={choose(id)}
+        onKeyDown={chooseKey(id)}
+        style={{ cursor: 'pointer' }}
       >
-        <circle cx={p.x} cy={p.y} r={5} fill={onRoute ? palette.route : palette.vertical} />
+        <rect
+          x={p.x - (glyph.length * 2.2 + 2)}
+          y={p.y - 5}
+          width={glyph.length * 4.4 + 4}
+          height={10}
+          rx={2.5}
+          fill={fill}
+          stroke={selectedId === id ? palette.selection : palette.panel}
+          strokeWidth={1}
+        />
         <text
           x={p.x}
-          y={p.y}
-          fontSize={7}
-          textAnchor="middle"
+          y={p.y + 0.3}
           dominantBaseline="central"
-          fill={palette.panel}
+          textAnchor="middle"
+          fontSize={6.8}
+          fontWeight={700}
+          fill={palette.background}
           pointerEvents="none"
         >
           {glyph}
         </text>
+        <title>
+          {bank.length > 1
+            ? bank
+                .map((link) => nameText(link.names, locale) ?? linkKindLabel(locale, link.kind))
+                .join(' · ')
+            : title}
+        </title>
       </g>
     );
-  };
+  }
 
-  const landingGlyph = (place: StationPlace): string => {
-    const kinds = new Set(
-      dataset.links
-        .filter(
-          (l) =>
-            isVerticalLinkKind(l.kind) && (l.fromPlaceId === place.id || l.toPlaceId === place.id),
-        )
-        .map((l) => l.kind),
+  function course(extent: PlanRect, projection: PanelProjection) {
+    const strokes: string[][] = [];
+    let active: string[] = [];
+    for (const point of routePoints) {
+      if (point.levelId && activeLevels.has(point.levelId) && pointInRect(extent, point)) {
+        const p = projection.point(point);
+        active.push(`${p.x},${p.y}`);
+      } else {
+        if (active.length > 1) {
+          strokes.push(active);
+        }
+        active = [];
+      }
+    }
+    if (active.length > 1) {
+      strokes.push(active);
+    }
+    return strokes.map((stroke) => (
+      <polyline
+        key={stroke.join(' ')}
+        data-plan-route=""
+        points={stroke.join(' ')}
+        fill="none"
+        stroke={palette.route}
+        strokeWidth={3.1}
+        strokeLinejoin="round"
+        strokeLinecap="round"
+        pointerEvents="none"
+      />
+    ));
+  }
+
+  function labels(places: StationPlace[], projection: PanelProjection) {
+    const occupied: { x: number; y: number; width: number }[] = [];
+    const sorted = places.toSorted(
+      (a, b) => Number(b.kind === 'platform') - Number(a.kind === 'platform'),
     );
-    if (kinds.has('elevator')) {
-      return VERTICAL_GLYPH.elevator;
-    }
-    if (kinds.has('escalator')) {
-      return VERTICAL_GLYPH.escalator;
-    }
-    if (kinds.has('stairs')) {
-      return VERTICAL_GLYPH.stairs;
-    }
-    return '·';
-  };
-
-  const drawMarker = (place: StationPlace, projection: PanelProjection) => {
-    const p = projection.point(place.anchor);
-    const selected = place.id === selectedId;
-    const onRoute = sets.places.has(place.id);
-    const isEntrance = place.kind === 'entrance';
-    const fill = onRoute ? palette.route : isEntrance ? palette.entrance : palette.vertical;
-    return (
-      // biome-ignore lint/a11y/useSemanticElements: SVG groups need button semantics without HTML children.
-      <g
-        key={place.id}
-        data-place-id={place.id}
-        data-kind={place.kind}
-        role="button"
-        tabIndex={0}
-        aria-pressed={selected}
-        aria-label={nameText(place.names, locale) ?? placeKindLabel(locale, place.kind)}
-        onClick={clickPlace(place.id)}
-        onKeyDown={keySelect(place.id)}
-        style={{ cursor: 'pointer' }}
-      >
-        {isEntrance ? (
-          <circle
-            cx={p.x}
-            cy={p.y}
-            r={5.5}
-            fill={fill}
-            stroke={selected ? palette.selection : palette.panel}
-            strokeWidth={selected ? 2.5 : 1}
-          />
-        ) : (
-          <rect
-            x={p.x - 5}
-            y={p.y - 5}
-            width={10}
-            height={10}
-            rx={2}
-            fill={fill}
-            stroke={selected ? palette.selection : palette.panel}
-            strokeWidth={selected ? 2.5 : 1}
-          />
-        )}
+    return sorted.flatMap((place) => {
+      const name = nameText(place.names, locale);
+      if (
+        !name ||
+        place.fareZone === 'roadway' ||
+        place.kind === 'landing' ||
+        place.kind === 'entrance'
+      ) {
+        return [];
+      }
+      const candidates = place.footprint
+        .map((rect) => ({
+          rect,
+          box: projection.rect(rect),
+        }))
+        .sort((a, b) => b.box.width * b.box.height - a.box.width * a.box.height);
+      const available = candidates.find(({ box }) => box.width >= 29 && box.height >= 12);
+      if (!available) {
+        return [];
+      }
+      const width = Math.min(
+        available.box.width - 8,
+        [...name].reduce(
+          (pixels, character) => pixels + (character.charCodeAt(0) > 255 ? 11.5 : 6.2),
+          0,
+        ),
+      );
+      const text =
+        width < name.length * 3.9
+          ? `${name.slice(0, Math.max(3, Math.floor(width / (locale === 'en' ? 6 : 11)) - 1))}…`
+          : name;
+      const p = projection.point(center(available.rect));
+      if (
+        occupied.some(
+          (box) =>
+            Math.abs(p.y - box.y) < 12 && Math.abs(p.x - box.x) < (width + box.width) / 2 + 5,
+        )
+      ) {
+        return [];
+      }
+      occupied.push({ x: p.x, y: p.y, width });
+      return [
         <text
+          key={place.id}
           x={p.x}
           y={p.y}
-          fontSize={7}
           textAnchor="middle"
-          dominantBaseline="central"
-          fill={palette.panel}
+          dominantBaseline="middle"
+          fontSize={11.5}
+          fontWeight={650}
+          fill={palette.text}
+          stroke={palette.panel}
+          strokeOpacity={0.77}
+          strokeWidth={2.6}
+          paintOrder="stroke"
           pointerEvents="none"
         >
-          {isEntrance ? '⇲' : landingGlyph(place)}
-        </text>
-        <title>{nameText(place.names, locale) ?? t(locale, 'unknown')}</title>
-      </g>
-    );
-  };
+          {text}
+        </text>,
+      ];
+    });
+  }
 
-  const label = floorLabel(dataset.levels, floor);
-  const blockCount = layout.blocks.length;
+  function drawPanel(extent: PlanRect, places: StationPlace[], projection: PanelProjection) {
+    const ids = new Set(places.map(({ id }) => id));
+    const bank = new Map<SkId<'place'>, StationLink[]>();
+    for (const link of dataset.links) {
+      if (isVerticalLinkKind(link.kind)) {
+        for (const endpoint of [link.fromPlaceId, link.toPlaceId]) {
+          if (ids.has(endpoint)) {
+            const current = bank.get(endpoint) ?? [];
+            current.push(link);
+            bank.set(endpoint, current);
+          }
+        }
+      }
+    }
+    return (
+      <>
+        {places
+          .filter(({ kind }) => kind !== 'entrance' && kind !== 'landing')
+          .map((place) => area(place, projection))}
+        {places
+          .filter(
+            ({ kind, fareZone }) =>
+              (kind === 'passage' || kind === 'concourse') && fareZone !== 'roadway',
+          )
+          .flatMap((place) =>
+            deckWalls(place.footprint, openingsFor(place, dataset.links, placeById)).map((wall) => {
+              const a =
+                wall.axis === 'x'
+                  ? { x: wall.from, z: wall.fixed }
+                  : { x: wall.fixed, z: wall.from };
+              const b =
+                wall.axis === 'x' ? { x: wall.to, z: wall.fixed } : { x: wall.fixed, z: wall.to };
+              return line(
+                `${place.id}-${wall.axis}-${wall.fixed}-${wall.from}-${wall.to}`,
+                a,
+                b,
+                projection,
+                palette.outline,
+                0.8,
+              );
+            }),
+          )}
+        {course(extent, projection)}
+        {dataset.links
+          .filter(
+            (link) => link.kind === 'gate' && ids.has(link.fromPlaceId) && ids.has(link.toPlaceId),
+          )
+          .map((link) => gate(link, projection))}
+        {labels(places, projection)}
+        {places.map((place) => access(place, bank.get(place.id) ?? [], projection))}
+      </>
+    );
+  }
 
   return (
     <div
       data-station-plan-2d=""
       data-floor={floor}
-      data-plan-rotated={layout.rotated ? 'true' : 'false'}
-      style={{
-        background: palette.background,
-        color: palette.text,
-        fontFamily: 'inherit',
-        position: 'relative',
-      }}
+      data-plan-rotated={layout.rotated}
+      style={
+        {
+          background: palette.background,
+          color: palette.text,
+          '--station-plan-outline': palette.panelBorder,
+        } as CSSProperties
+      }
     >
-      {hideFloorPicker ? null : (
-        <div
-          role="toolbar"
-          aria-label={t(locale, 'floors')}
-          style={{ display: 'flex', gap: 4, flexWrap: 'wrap', padding: 6 }}
-        >
-          {floors.map((ordinal) => (
+      <div
+        role="toolbar"
+        aria-label={t(locale, 'floors')}
+        data-plan-toolbar=""
+        style={{
+          display: 'flex',
+          gap: 6,
+          padding: '6px 0',
+          justifyContent: hideFloorPicker ? 'flex-end' : 'space-between',
+          flexWrap: 'wrap',
+        }}
+      >
+        {hideFloorPicker ? null : (
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
+            {floors.map((ordinal) => (
+              <button
+                type="button"
+                key={ordinal}
+                aria-pressed={ordinal === floor}
+                data-floor-button={ordinal}
+                onClick={() => onFloorChange?.(ordinal)}
+              >
+                {floorLabel(dataset.levels, ordinal)}
+              </button>
+            ))}
+          </div>
+        )}
+        <div style={{ display: 'flex', gap: 4 }}>
+          {['＋', '−', '↺'].map((symbol, index) => (
             <button
-              key={ordinal}
               type="button"
-              aria-pressed={ordinal === floor}
-              data-floor-button={ordinal}
-              onClick={() => onFloorChange?.(ordinal)}
-              style={{
-                padding: '2px 10px',
-                borderRadius: 4,
-                border: `1px solid ${palette.panelBorder}`,
-                background: ordinal === floor ? palette.selection : palette.panel,
-                color: ordinal === floor ? '#1f2328' : palette.text,
-                cursor: 'pointer',
-              }}
+              key={symbol}
+              aria-label={ZOOM[locale][index]}
+              title={ZOOM[locale][index]}
+              onClick={() =>
+                setCommand(({ serial }) => ({
+                  factor: [1.25, 0.8, 0][index] ?? 0,
+                  serial: serial + 1,
+                }))
+              }
             >
-              {floorLabel(dataset.levels, ordinal)}
+              {symbol}
             </button>
           ))}
         </div>
-      )}
-      {/* biome-ignore lint/a11y/useSemanticElements: The SVG must expose its interactive descendants. */}
-      <svg
-        role="group"
-        aria-label={`${t(locale, 'floor')} ${label}`}
-        viewBox={`0 0 ${width} ${height}`}
-        width="100%"
-        style={{ display: 'block' }}
-        onClick={() => onSelect?.(null)}
-        onKeyDown={(event) => {
-          if (event.key === 'Escape') {
-            onSelect?.(null);
-          }
-        }}
-      >
-        <rect x={0} y={0} width={width} height={height} fill={palette.background} />
-        {grid.panels.map((box) => {
-          const block = layout.blocks[box.block];
-          if (block === undefined) {
-            return null;
-          }
-          const projection = panelProjection(layout, grid, box);
-          const placeIds = new Set<string>(block.placeIds.filter((id) => floorPlaceIds.has(id)));
-          return (
-            <g key={box.block} data-panel={box.block}>
-              <rect
-                x={box.x}
-                y={box.y}
-                width={box.width}
-                height={box.height}
-                rx={4}
-                fill={palette.panel}
-                stroke={palette.panelBorder}
-              />
-              <text
-                x={box.x + 8}
-                y={box.y + 17}
-                fontSize={12}
-                fontWeight={600}
-                fill={palette.mutedText}
-              >
-                {blockCount > 1 ? `${label} · ${box.block + 1}/${blockCount}` : label}
-              </text>
-              {drawPanel(projection, placeIds)}
-            </g>
-          );
-        })}
-      </svg>
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          gap: 12,
-          padding: '4px 8px',
-          fontSize: 12,
-          color: palette.mutedText,
-        }}
-      >
-        <span data-compass={north === null ? 'unknown' : 'known'}>
-          {north === null ? (
-            <UnknownValue locale={locale} kind="unverified" />
-          ) : (
-            <>
-              <span
-                aria-hidden="true"
-                style={{
-                  display: 'inline-block',
-                  transform: `rotate(${(Math.atan2(north.x, -north.y) * 180) / Math.PI}deg)`,
-                }}
-              >
-                ↑
-              </span>{' '}
-              {t(locale, 'north')}
-            </>
-          )}
-        </span>
-        <span>{t(locale, 'schematicNote')}</span>
-        {selectedId !== null ? (
-          <span data-selected-name="">{selectedName ?? <UnknownValue locale={locale} />}</span>
-        ) : null}
       </div>
+      <div
+        data-plan-columns=""
+        style={{ display: 'flex', gap: '1%', justifyContent: 'center', alignItems: 'start' }}
+      >
+        {[...columns.entries()].map(([x, stack]) => (
+          <div
+            key={x}
+            style={{
+              width: `${((stack[0]?.width ?? width) / width) * 100}%`,
+              minWidth: 0,
+              display: 'grid',
+              gap: 8,
+            }}
+          >
+            {stack.map((box) => {
+              const block = layout.blocks[box.block];
+              if (!block) {
+                return null;
+              }
+              const ids = new Set(block.placeIds);
+              const places = layout.places.filter(({ id }) => ids.has(id));
+              const projection = panelProjection(layout, grid, { ...box, x: 0, y: -PANEL_HEAD });
+              return (
+                <PlanPanel
+                  key={`${floor}-${box.block}`}
+                  title={titleForPanel(dataset, places, locale)}
+                  label={`${t(locale, 'floor')} ${label}`}
+                  offset={grid.panels.indexOf(box)}
+                  compass={
+                    <span
+                      data-compass={north ? 'known' : 'unknown'}
+                      style={{ whiteSpace: 'nowrap' }}
+                    >
+                      {north ? (
+                        <>
+                          <span
+                            aria-hidden="true"
+                            style={{
+                              display: 'inline-block',
+                              transform: `rotate(${(Math.atan2(north.x, -north.y) * 180) / Math.PI}deg)`,
+                            }}
+                          >
+                            ↑
+                          </span>{' '}
+                          {t(locale, 'north')}
+                        </>
+                      ) : (
+                        <UnknownValue locale={locale} kind="unverified" />
+                      )}
+                    </span>
+                  }
+                  width={box.width}
+                  height={box.height - PANEL_HEAD}
+                  background={palette.panel}
+                  canvas={palette.background}
+                  command={command}
+                  clear={() => onSelect?.(null)}
+                >
+                  {drawPanel(block.extent, places, projection)}
+                </PlanPanel>
+              );
+            })}
+          </div>
+        ))}
+      </div>
+      <footer
+        data-plan-note=""
+        style={{ marginBlockStart: 8, fontSize: 12, color: palette.mutedText }}
+      >
+        {t(locale, 'schematicNote')}
+        {selectedId !== null ? (
+          <>
+            <span aria-hidden="true"> · </span>
+            <span data-selected-name="">
+              {(selected && nameText(selected.names, locale)) ?? <UnknownValue locale={locale} />}
+            </span>
+          </>
+        ) : null}
+      </footer>
     </div>
   );
 }
