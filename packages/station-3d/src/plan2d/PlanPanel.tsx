@@ -22,7 +22,6 @@ function zoomAt(view: View, factor: number, x: number, y: number): View {
 export function PlanPanel({
   title,
   label,
-  hint,
   compass,
   width,
   height,
@@ -36,7 +35,6 @@ export function PlanPanel({
 }: {
   title: string;
   label: string;
-  hint: string;
   compass: ReactNode;
   width: number;
   height: number;
@@ -125,9 +123,20 @@ export function PlanPanel({
           borderBlockEnd: '1px solid var(--station-plan-outline)',
         }}
       >
-        <div>
-          <strong title={label}>{title}</strong>
-          <small style={{ display: 'block', opacity: 0.85, marginBlockStart: 2 }}>{hint}</small>
+        <div style={{ minWidth: 0 }}>
+          {/* At most two lines; the full name stays in the title. */}
+          <strong
+            title={label}
+            data-plan-panel-title=""
+            style={{
+              display: '-webkit-box',
+              WebkitBoxOrient: 'vertical',
+              WebkitLineClamp: 2,
+              overflow: 'hidden',
+            }}
+          >
+            {title}
+          </strong>
         </div>
         {compass}
       </header>

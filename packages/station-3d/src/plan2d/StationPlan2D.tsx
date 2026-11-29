@@ -855,7 +855,11 @@ export function StationPlan2D({
             ))}
           </div>
         )}
-        <div style={{ display: 'flex', gap: 4 }}>
+        <div style={{ display: 'flex', gap: 4, alignItems: 'center' }}>
+          {/* Shown once for every panel of the floor (Lab C plan title). */}
+          <small data-plan-help="" style={{ opacity: 0.85, marginInlineEnd: 4 }}>
+            {t(locale, 'planHelp')}
+          </small>
           {['＋', '−', '↺'].map((symbol, index) => (
             <button
               type="button"
@@ -902,7 +906,6 @@ export function StationPlan2D({
                   key={`${floor}-${box.block}`}
                   title={panelTitle?.title ?? label}
                   label={`${t(locale, 'floor')} ${label} · ${panelTitle?.full ?? ''}`}
-                  hint={t(locale, 'planHelp')}
                   places={
                     <PlacesList
                       places={fallback}

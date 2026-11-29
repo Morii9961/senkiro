@@ -101,3 +101,18 @@ describe('2D track chips', () => {
     }
   });
 });
+
+describe('2D controls hint', () => {
+  it('appears once per floor, not under every panel title', () => {
+    const view = renderFloor(shinjukuHubDataset, 0);
+    const text = view.container.textContent ?? '';
+    expect(text.split('滚轮缩放 · 拖动平移 · 双击复位')).toHaveLength(2);
+    expect(view.container.querySelectorAll('[data-panel]').length).toBeGreaterThan(1);
+    for (const header of view.container.querySelectorAll('[data-plan-panel-header]')) {
+      expect(header.textContent).not.toContain('滚轮缩放');
+      const title = header.querySelector<HTMLElement>('[data-plan-panel-title]');
+      expect(title?.style.getPropertyValue('-webkit-line-clamp')).toBe('2');
+    }
+    view.unmount();
+  });
+});
