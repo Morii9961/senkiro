@@ -28,7 +28,7 @@ const p1112 = area(
   '3F',
   paid,
   'platform',
-  names('新幹線 11–12番のりば', 'Shinkansen tracks 11–12', '新干线 11–12 番站台'),
+  names('新幹線 11・12番のりば', 'Shinkansen Platforms 11·12', '新干线 11·12 号站台'),
   [-27, 21.6, 55, 26],
   {
     tracks: [
@@ -42,7 +42,7 @@ const p1314 = area(
   '3F',
   paid,
   'platform',
-  names('新幹線 13–14番のりば', 'Shinkansen tracks 13–14', '新干线 13–14 番站台'),
+  names('新幹線 13・14番のりば', 'Shinkansen Platforms 13·14', '新干线 13·14 号站台'),
   [-27, 29.5, 55, 34],
   {
     tracks: [

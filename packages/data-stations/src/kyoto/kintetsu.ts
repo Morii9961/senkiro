@@ -43,7 +43,7 @@ for (const [number, z] of [
     '2F',
     paid,
     'platform',
-    names(`近鉄 ${number}番のりば`, `Kintetsu track ${number}`, `近铁 ${number} 番站台`),
+    names(`近鉄 ${number}番のりば`, `Kintetsu Platform ${number}`, `近铁 ${number} 号站台`),
     [-54, z, -28, z + 4],
     { tracks: [track(number, 'z-', [direction])], terminus: buffer('x+', kintetsuMap.id) },
   );

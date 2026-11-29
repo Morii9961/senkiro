@@ -52,17 +52,22 @@ const sanin = service(
   names('山陰方面の特急', 'Limited express toward San-in', '往山阴方向的特急'),
 );
 
+function jrPlatformName(numbers: string) {
+  const paired = numbers.includes('-');
+  return names(
+    `JR ${numbers.replace('-', '・')}番のりば`,
+    `JR ${paired ? 'Platforms' : 'Platform'} ${numbers.replace('-', '·')}`,
+    `JR ${numbers.replace('-', '·')} 号站台`,
+  );
+}
+
 function platform(numbers: string, north: number, tracks: PlatformTrack[], terminal = false) {
   return area(
     `jr-west-platform-${numbers}`,
     '1F',
     paid,
     'platform',
-    names(
-      `JR在来線 ${numbers}番のりば`,
-      `JR conventional tracks ${numbers}`,
-      `JR在来线 ${numbers} 番站台`,
-    ),
+    jrPlatformName(numbers),
     [-21, north, 55, north + 4],
     { tracks, ...(terminal ? { terminus: buffer('x-', westMap.id) } : {}) },
   );
@@ -94,11 +99,7 @@ function saganoFace(numbers: string, north: number, tracks: PlatformTrack[]) {
     '1F',
     paid,
     'platform',
-    names(
-      `JR 嵯峨野 ${numbers}番のりば`,
-      `JR Sagano tracks ${numbers}`,
-      `JR 嵯峨野 ${numbers} 番站台`,
-    ),
+    jrPlatformName(numbers),
     [-55, north, -28, north + 4],
     { tracks, terminus: buffer('x+', westMap.id) },
   );
@@ -111,7 +112,7 @@ const p34 = area(
   '1F',
   paid,
   'platform',
-  names('34番 降車専用ホーム', 'Track 34 alighting platform', '34 番下客专用站台'),
+  names('JR 34番のりば（降車専用）', 'JR Platform 34 (arrivals only)', 'JR 34 号站台（仅下车）'),
   [-55, 2.5, -28, 6.5],
   { tracks: [track('34', 'z-', [])], terminus: buffer('x+', westMap.id) },
 );

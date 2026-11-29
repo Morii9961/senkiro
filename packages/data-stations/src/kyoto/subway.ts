@@ -22,7 +22,7 @@ const platform = area(
   'B2F',
   paid,
   'platform',
-  names('烏丸線ホーム', 'Karasuma Line island platform', '乌丸线岛式站台'),
+  names('烏丸線 1・2番のりば', 'Karasuma Line Platforms 1·2', '乌丸线 1·2 号站台'),
   [16, -26, 23, 25],
   { tracks: [track('1', 'x+', [southbound], doors), track('2', 'x-', [northbound], doors)] },
 );

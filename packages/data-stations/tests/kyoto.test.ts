@@ -98,6 +98,40 @@ describe('Kyoto Station', () => {
     ]);
   });
 
+  it('prints passenger-facing platform names with each operator’s actual track numbers', () => {
+    const templates = [
+      { zh: '^JR ', ja: '^JR ', en: '^JR ' },
+      { zh: '^新干线 ', ja: '^新幹線 ', en: '^Shinkansen ' },
+      { zh: '^近铁 ', ja: '^近鉄 ', en: '^Kintetsu ' },
+      { zh: '^乌丸线 ', ja: '^烏丸線 ', en: '^Karasuma Line ' },
+    ] as const;
+    for (const [index, stationId] of stations.entries()) {
+      const prefix = templates[index];
+      if (!prefix) {
+        throw new Error(`Missing names for ${stationId}`);
+      }
+      const platforms = data.places.filter(
+        (place) => place.stationId === stationId && place.kind === 'platform',
+      );
+      expect(platforms.length).toBeGreaterThan(0);
+      for (const platform of platforms) {
+        const tracks = platform.tracks?.map(({ number }) => number) ?? [];
+        const arrivals = platform.id.endsWith('-34');
+        expect(platform.names.zh).toMatch(
+          new RegExp(`${prefix.zh}${tracks.join('·')} 号站台${arrivals ? '（仅下车）' : ''}$`),
+        );
+        expect(platform.names.ja).toMatch(
+          new RegExp(`${prefix.ja}${tracks.join('・')}番のりば${arrivals ? '（降車専用）' : ''}$`),
+        );
+        expect(platform.names.en).toMatch(
+          new RegExp(
+            `${prefix.en}Platform${tracks.length > 1 ? 's' : ''} ${tracks.join('·')}${arrivals ? ' [(]arrivals only[)]' : ''}$`,
+          ),
+        );
+      }
+    }
+  });
+
   it('partitions every deck without overlap and fits the rail group of each main floor in one panel', () => {
     expect(data.places.length).toBeGreaterThanOrEqual(95);
     expect(data.places.length).toBeLessThanOrEqual(130);
