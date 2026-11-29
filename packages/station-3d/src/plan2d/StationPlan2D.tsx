@@ -86,6 +86,27 @@ function trackLine(rect: PlanRect, side: PlatformSide, gap: number): [PlanPoint,
   ];
 }
 
+/** Offsets of a track chip along the platform, as a share of its length (nearest first). */
+const CHIP_ALONG = [
+  0,
+  ...[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].flatMap((n) => [-n * 0.04, n * 0.04]),
+];
+/** Offsets across the platform, px: on it first, then just beside it. */
+const CHIP_ACROSS = [0, -20, 20, -38, 38];
+
+function accessMarks(place: StationPlace, bank: readonly StationLink[]): AccessKind[] {
+  if (place.kind === 'entrance') {
+    return ['entrance'];
+  }
+  const kinds = new Set(bank.map(({ kind }) => kind));
+  const marks = ACCESS_KINDS.filter((kind) => kinds.has(kind));
+  return marks.length ? marks : ['landing'];
+}
+
+function accessBadgeWidth(marks: readonly AccessKind[]) {
+  return 4 + marks.length * 13;
+}
+
 export function StationPlan2D({
   dataset,
   locale,
@@ -328,13 +349,8 @@ export function StationPlan2D({
     }
     const { shown, real } = accessPosition(place, bank);
     const p = projection.point(real);
-    const kinds = new Set(bank.map(({ kind }) => kind));
-    const marks: AccessKind[] =
-      place.kind === 'entrance' ? ['entrance'] : ACCESS_KINDS.filter((kind) => kinds.has(kind));
-    if (marks.length === 0) {
-      marks.push('landing');
-    }
-    const badgeWidth = 4 + marks.length * 13;
+    const marks = accessMarks(place, bank);
+    const badgeWidth = accessBadgeWidth(marks);
     const id = shown?.id ?? place.id;
     const title = shown
       ? (nameText(shown.names, locale) ?? linkKindLabel(locale, shown.kind))
@@ -429,7 +445,7 @@ export function StationPlan2D({
       return [
         {
           ...projection.point(accessPosition(place, links ?? []).real),
-          width: 5 + Math.max(1, links?.length ?? 0) * 13,
+          width: accessBadgeWidth(accessMarks(place, links ?? [])),
           height: 16,
         },
       ];
@@ -456,6 +472,7 @@ export function StationPlan2D({
         0,
       );
     const ordinary = [];
+    const chips = [];
     const ordered = places.toSorted(
       (a, b) => Number(b.kind === 'platform') - Number(a.kind === 'platform'),
     );
@@ -489,23 +506,29 @@ export function StationPlan2D({
         ].slice(0, 4);
         const textWidth = measure(title, 12);
         const w = textWidth + colors.length * 9 + 12;
+        // Slide the chip along the platform (then off it) until it clears every facility
+        // icon and earlier chip; failing that, take the spot with the least overlap.
+        const along = box.width >= box.height;
+        const clash = (x: number, y: number) =>
+          occupied.reduce(
+            (sum, other) =>
+              sum +
+              Math.max(0, (other.width + w) / 2 + 3 - Math.abs(other.x - x)) *
+                Math.max(0, (other.height + 16) / 2 + 2 - Math.abs(other.y - y)),
+            0,
+          );
+        const spots = CHIP_ACROSS.flatMap((across) =>
+          CHIP_ALONG.map((offset) => ({
+            x: origin.x + (along ? box.width * offset : across),
+            y: origin.y + (along ? across : box.height * offset),
+          })),
+        ).map((spot) => ({ ...spot, clash: clash(spot.x, spot.y) }));
         const position =
-          [0, -0.24, 0.24, -0.35, 0.35]
-            .map((offset) => ({
-              x: origin.x + (box.width >= box.height ? box.width * offset : 0),
-              y: origin.y + (box.width >= box.height ? 0 : box.height * offset),
-            }))
-            .find(
-              ({ x, y }) =>
-                !occupied.some(
-                  (other) =>
-                    Math.abs(other.x - x) < (other.width + w) / 2 + 3 &&
-                    Math.abs(other.y - y) < (other.height + 16) / 2 + 2,
-                ),
-            ) ?? origin;
+          spots.find((spot) => spot.clash === 0) ??
+          spots.reduce((best, spot) => (spot.clash < best.clash ? spot : best));
         const { x, y } = position;
         occupied.push({ x, y, width: w, height: 16 });
-        ordinary.push(
+        chips.push(
           <g
             key={place.id}
             transform={`translate(${x} ${y})`}
@@ -623,7 +646,7 @@ export function StationPlan2D({
         </text>,
       );
     }
-    return { ordinary, fallback };
+    return { ordinary, chips, fallback };
   }
 
   function drawPanel(extent: PlanRect, places: StationPlace[], projection: PanelProjection) {
@@ -641,7 +664,7 @@ export function StationPlan2D({
       }
     }
     const strokes = course(extent, projection);
-    const { ordinary, fallback } = labels(places, projection, bank, strokes);
+    const { ordinary, chips, fallback } = labels(places, projection, bank, strokes);
     const drawing = (
       <>
         {umedaUnderpass
@@ -729,6 +752,7 @@ export function StationPlan2D({
           .map((link) => gate(link, projection))}
         {ordinary}
         {places.map((place) => access(place, bank.get(place.id) ?? [], projection))}
+        {chips}
         {endpoints.map(({ id, point, label: endLabel }) => {
           if (!id || !point || !ids.has(id)) {
             return null;
