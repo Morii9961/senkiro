@@ -18,6 +18,7 @@ import {
 } from '../plan2d/layout.ts';
 import { StationPlan2D, type StationSelectionId } from '../plan2d/StationPlan2D.tsx';
 import { findStationRoute } from '../route/search.ts';
+import { platformTransfers } from '../route/transfers.ts';
 import { presentationOf } from '../scene/presentation.ts';
 import { StationSceneController } from '../scene/StationSceneController.ts';
 import type { StationTheme } from '../theme.ts';
@@ -298,6 +299,10 @@ function HubExplorer({
     setGuideTab('route');
   };
   const place = selected && 'levelId' in selected ? selected : null;
+  const transfers = useMemo(
+    () => (place?.kind === 'platform' ? platformTransfers(graph, dataset, place.id) : []),
+    [graph, dataset, place],
+  );
   const facilityFloor = place
     ? graph.levels.get(place.levelId)?.ordinal
     : selected && 'fromPlaceId' in selected
@@ -467,6 +472,8 @@ function HubExplorer({
             onFrom={place && canRouteFrom(place) ? () => setEndpoint(place, setFrom) : undefined}
             onTo={place && canRouteFrom(place) ? () => setEndpoint(place, setTo) : undefined}
             onNavigateExternalLine={onNavigateExternalLine}
+            transfers={transfers}
+            onSelectFacility={selectFacility}
           />
         </aside>
       </div>

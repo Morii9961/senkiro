@@ -36,6 +36,8 @@ const STRINGS = {
     en: 'Schematic plan. Coordinates are not surveyed.',
   },
   mapLegend: { 'zh-CN': '图例', ja: '凡例', en: 'Legend' },
+  transfers: { 'zh-CN': '换乘', ja: '乗換', en: 'Transfers' },
+  derivedSchematic: { 'zh-CN': '推导 · 示意', ja: '派生・示意', en: 'Derived · schematic' },
   schematicPassage: {
     'zh-CN': '通道（走向示意）',
     ja: '通路（経路は模式図）',
@@ -165,6 +167,17 @@ export type UiStringKey = keyof typeof STRINGS;
 
 export function t(locale: Locale, key: UiStringKey): string {
   return STRINGS[key][locale];
+}
+
+/** Gate passes and level changes of a derived transfer (Lab B wording). */
+export function transferCost(locale: Locale, gates: number, levels: number): string {
+  if (locale === 'ja') {
+    return `改札 ${gates} · 階層移動 ${levels}`;
+  }
+  if (locale === 'en') {
+    return `${gates} gate${gates === 1 ? '' : 's'} · ${levels} level change${levels === 1 ? '' : 's'}`;
+  }
+  return `${gates} 次过闸 · ${levels} 次换层`;
 }
 
 const PLACE_KIND: Record<StationPlaceKind, Record<Locale, string>> = {

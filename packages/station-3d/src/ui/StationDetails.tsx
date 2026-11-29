@@ -9,7 +9,8 @@ import {
   type StationPlace,
 } from '@senkiro/contracts';
 import { type CSSProperties, useEffect, useRef, useState } from 'react';
-import { linkKindLabel, nameText, placeKindLabel, t } from '../i18n.ts';
+import { linkKindLabel, nameText, placeKindLabel, t, transferCost } from '../i18n.ts';
+import type { PlatformTransfer } from '../route/transfers.ts';
 import styles from './StationExplorer.module.css';
 import { UnknownValue } from './UnknownValue.tsx';
 
@@ -22,6 +23,9 @@ interface DetailsProps {
   onFrom?: (() => void) | undefined;
   onTo?: (() => void) | undefined;
   onNavigateExternalLine?: ((id: SkId<'line'>) => void) | undefined;
+  /** Derived transfers from the selected platform (route search, schematic). */
+  transfers?: readonly PlatformTransfer[] | undefined;
+  onSelectFacility?: ((id: SkId<'place'>) => void) | undefined;
 }
 
 function Label({ names, locale }: { names: LocalizedNames; locale: Locale }) {
@@ -105,6 +109,8 @@ export function StationDetails({
   onFrom,
   onTo,
   onNavigateExternalLine,
+  transfers = [],
+  onSelectFacility,
 }: DetailsProps) {
   const [showSources, setShowSources] = useState(false);
   const place = facility && 'fareZone' in facility ? facility : undefined;
@@ -249,6 +255,29 @@ export function StationDetails({
                 </li>
               ))}
             </ul>
+          ) : null}
+          {place?.kind === 'platform' && transfers.length ? (
+            <section data-detail-transfers="" aria-label={t(locale, 'transfers')}>
+              <h4>
+                {t(locale, 'transfers')} <small>{t(locale, 'derivedSchematic')}</small>
+              </h4>
+              <ul className={styles.trackList}>
+                {transfers.map(({ platform, gatePasses, levelChanges }) => (
+                  <li key={platform.id} data-transfer-to={platform.id}>
+                    {onSelectFacility ? (
+                      <button type="button" onClick={() => onSelectFacility(platform.id)}>
+                        <Label names={platform.names} locale={locale} />
+                      </button>
+                    ) : (
+                      <Label names={platform.names} locale={locale} />
+                    )}
+                    <div>
+                      <small>{transferCost(locale, gatePasses, levelChanges)}</small>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </section>
           ) : null}
         </>
       ) : (
