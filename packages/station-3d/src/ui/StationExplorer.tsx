@@ -3,12 +3,13 @@ import type {
   PlatformSide,
   SkId,
   StationHubDataset,
+  StationPlace,
   StationRouteFound,
   StationRouteStep,
 } from '@senkiro/contracts';
-import { useEffect, useEffectEvent, useMemo, useRef, useState } from 'react';
+import { useEffect, useEffectEvent, useId, useMemo, useRef, useState } from 'react';
 import { buildIndoorGraph } from '../graph/build.ts';
-import { langTag, linkKindLabel, nameText, placeKindLabel, t } from '../i18n.ts';
+import { langTag, nameText, t } from '../i18n.ts';
 import {
   floorForLevelParam,
   floorLabel,
@@ -19,9 +20,13 @@ import { StationPlan2D, type StationSelectionId } from '../plan2d/StationPlan2D.
 import { findStationRoute } from '../route/search.ts';
 import { StationSceneController } from '../scene/StationSceneController.ts';
 import type { StationTheme } from '../theme.ts';
+import { CanvasOverlay } from './CanvasOverlay.tsx';
+import { RoutePanel } from './RoutePanel.tsx';
+import { canRouteFrom, RoutePicker } from './RoutePicker.tsx';
 import { StationDetails } from './StationDetails.tsx';
 import styles from './StationExplorer.module.css';
 import { StepBar } from './StepBar.tsx';
+import { Toolbar } from './Toolbar.tsx';
 
 /**
  * Every view-state prop pair is optional and works either way: leave the value `undefined`
@@ -146,6 +151,9 @@ function HubExplorer({
   onSceneFrame,
 }: StationExplorerProps) {
   const sceneRef = useRef<StationSceneController>(null);
+  const guideId = useId();
+  const [guideCollapsed, setGuideCollapsed] = useState(false);
+  const [guideTab, setGuideTab] = useState<'route' | 'details'>('route');
   const [view, setView] = useState<'3d' | '2d'>('3d');
   const [unavailable, setUnavailable] = useState(false);
   const [internalOrdinal, setOrdinal] = useState<number | null>(null);
@@ -249,28 +257,59 @@ function HubExplorer({
           setFocusRequest({ id: selected.id, floor: target });
         }
       : undefined;
-  const options = useMemo(() => {
-    const lines = new Map(dataset.lines.map((line) => [line.id, nameText(line.names, locale)]));
-    return dataset.places
-      .filter((place) => place.fareZone !== 'roadway')
-      .map((place) => {
-        const names = new Set(
-          place.tracks?.flatMap((track) =>
-            track.services.flatMap(({ railLineId }) => lines.get(railLineId) ?? []),
-          ),
-        );
-        const parts = [
-          nameText(place.names, locale) ?? placeKindLabel(locale, place.kind),
-          graph.nodes.get(place.id)?.level.label,
-          ...names,
-        ];
-        return (
-          <option key={place.id} value={place.id}>
-            {parts.filter(Boolean).join(' · ')}
-          </option>
-        );
-      });
-  }, [dataset, graph, locale]);
+  const isKyoto = dataset.complex.id === 'sk:complex:kansai:kyoto';
+  const shownFloor = sceneVisible ? floor : (floor ?? planFloor);
+  const floorName = (ordinal: number | null) => {
+    if (ordinal === null) {
+      return t(locale, 'allFloors');
+    }
+    const fallback = floorLabel(dataset.levels, ordinal);
+    const entry = isKyoto && dataset.levels.find((level) => level.ordinal === ordinal);
+    return (entry ? nameText(entry.names, locale) : null) ?? fallback;
+  };
+  const routeFloors = new Set(
+    found?.levelSequence.flatMap((id) => graph.levels.get(id)?.ordinal ?? []),
+  );
+  const floorChoices = [
+    ...(sceneVisible ? [{ value: null, label: t(locale, 'allFloors'), onRoute: false }] : []),
+    ...floors.map((ordinal) => ({
+      value: ordinal,
+      label: floorName(ordinal),
+      onRoute: routeFloors.has(ordinal),
+    })),
+  ];
+  const selectFacility = (id: StationSelectionId | null) => {
+    choose(id);
+    if (id && isKyoto) {
+      setGuideCollapsed(false);
+      setGuideTab('details');
+    }
+  };
+  const setEndpoint = (place: StationPlace, setter: (id: string) => void) => {
+    setter(place.id);
+    setGuideTab('route');
+  };
+  const place = selected && 'levelId' in selected ? selected : null;
+  const facilityFloor = place
+    ? graph.levels.get(place.levelId)?.ordinal
+    : selected && 'fromPlaceId' in selected
+      ? graph.nodes.get(selected.fromPlaceId)?.level.ordinal
+      : undefined;
+  const reset = () => {
+    setRouteFocus(null);
+    sceneRef.current?.focusStep(null);
+    sceneRef.current?.resetView();
+  };
+  const activePlanStep =
+    !sceneVisible && found?.steps.find(({ linkId }) => linkId === selected?.id);
+  const viewTitle = activeStep
+    ? [
+        graph.levels.get(activeStep.fromLevelId)?.label,
+        graph.levels.get(activeStep.toLevelId)?.label,
+      ]
+        .filter((label, index, names) => label && names.indexOf(label) === index)
+        .join(' → ')
+    : floorName(floor) + (exploded ? ` (${t(locale, 'explodedState')})` : '');
 
   return (
     <section
@@ -285,72 +324,33 @@ function HubExplorer({
     >
       <header className={styles.header}>
         <h1>{nameText(dataset.complex.names, locale) ?? t(locale, 'station')}</h1>
-        <fieldset aria-label={t(locale, 'viewMode')}>
-          <div className={styles.segmented}>
-            <button
-              type="button"
-              aria-pressed={sceneVisible}
-              disabled={unavailable}
-              onClick={() => setView('3d')}
-            >
-              {t(locale, 'view3d')}
-            </button>
-            <button type="button" aria-pressed={!sceneVisible} onClick={() => setView('2d')}>
-              {t(locale, 'view2d')}
-            </button>
-          </div>
-        </fieldset>
+        <button
+          type="button"
+          className={styles.guideCollapse}
+          aria-expanded={!guideCollapsed}
+          aria-controls={guideId}
+          onClick={() => setGuideCollapsed((collapsed) => !collapsed)}
+        >
+          {t(locale, guideCollapsed ? 'showGuide' : 'hideGuide')}
+        </button>
       </header>
       <p className={styles.note}>
         {nameText(dataset.disclaimer, locale) ?? t(locale, 'schematicNote')}
       </p>
-      <div className={styles.body}>
+      <div className={styles.body} data-guide-collapsed={guideCollapsed}>
         <div className={styles.main}>
-          <div className={styles.tools}>
-            <fieldset aria-label={t(locale, 'floors')} className={styles.floorButtons}>
-              {sceneVisible ? (
-                <button
-                  type="button"
-                  aria-pressed={floor === null}
-                  onClick={() => chooseFloor(null, true)}
-                >
-                  {t(locale, 'allFloors')}
-                </button>
-              ) : null}
-              {floors.map((item) => (
-                <button
-                  key={item}
-                  type="button"
-                  aria-pressed={item === (sceneVisible ? floor : (floor ?? planFloor))}
-                  onClick={() => chooseFloor(item, false)}
-                >
-                  {floorLabel(dataset.levels, item)}
-                </button>
-              ))}
-            </fieldset>
-            {sceneVisible ? (
-              <div className={styles.viewActions}>
-                <button
-                  type="button"
-                  aria-pressed={exploded}
-                  disabled={floor !== null}
-                  onClick={() => chooseFloor(null, !exploded)}
-                >
-                  {t(locale, 'exploded')}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setRouteFocus(null);
-                    sceneRef.current?.focusStep(null);
-                    sceneRef.current?.resetView();
-                  }}
-                >
-                  {t(locale, 'resetView')}
-                </button>
-              </div>
-            ) : null}
-          </div>
+          <Toolbar
+            locale={locale}
+            options={floorChoices}
+            selected={shownFloor}
+            sceneVisible={sceneVisible}
+            unavailable={unavailable}
+            exploded={exploded}
+            compactFloors={isKyoto}
+            onFloor={(next) => chooseFloor(next, next === null)}
+            onView={setView}
+            onExplode={() => chooseFloor(null, !exploded)}
+          />
           {unavailable ? (
             <p role="status" className={styles.note}>
               {t(locale, 'webglUnavailable')}
@@ -369,11 +369,19 @@ function HubExplorer({
                 route={found}
                 focusRequest={focusRequest}
                 focusedStep={activeStep?.index ?? null}
-                onSelect={choose}
+                onSelect={selectFacility}
                 onUnavailable={() => setUnavailable(true)}
                 sceneRef={sceneRef}
               />
-              {activeStep && found ? (
+              <CanvasOverlay
+                dataset={dataset}
+                locale={locale}
+                theme={theme}
+                title={`${t(locale, 'axon')} · ${viewTitle}`}
+                onZoom={(factor) => sceneRef.current?.zoomBy(factor)}
+                onReset={reset}
+              />
+              {found?.steps.length ? (
                 <StepBar
                   step={activeStep}
                   count={found.steps.length}
@@ -396,118 +404,60 @@ function HubExplorer({
               activeFloor={floor}
               planNorth={planNorth ?? dataset.planNorth ?? null}
               selectedId={selected?.id ?? null}
-              onSelect={choose}
+              onSelect={selectFacility}
               route={found}
               hideFloorPicker
             />
           )}
         </div>
-        <aside className={styles.guide}>
-          <fieldset>
-            <legend>{t(locale, 'route')}</legend>
-            <div className={styles.routeInputs}>
-              <label className={styles.field}>
-                {t(locale, 'from')}
-                <select value={from} onChange={(event) => setFrom(event.currentTarget.value)}>
-                  <option value="">{t(locale, 'choosePlace')}</option>
-                  {options}
-                </select>
-              </label>
-              <label className={styles.field}>
-                {t(locale, 'to')}
-                <select value={to} onChange={(event) => setTo(event.currentTarget.value)}>
-                  <option value="">{t(locale, 'choosePlace')}</option>
-                  {options}
-                </select>
-              </label>
-            </div>
-            <label className={styles.stepFree}>
-              <input
-                type="checkbox"
-                checked={stepFree}
-                onChange={(event) => chooseStepFree(event.currentTarget.checked)}
-              />
-              {t(locale, 'stepFreeMode')}
-            </label>
-            <div
-              aria-live="polite"
-              data-station-route-mode={route?.mode}
-              data-reachable={route?.reachable}
+        <aside id={guideId} className={styles.guide} data-guide-tab={guideTab}>
+          <div className={styles.guideTabs}>
+            <button
+              type="button"
+              aria-pressed={guideTab === 'route'}
+              onClick={() => setGuideTab('route')}
             >
-              {found ? (
-                <>
-                  <p className={styles.routeSummary}>
-                    <span>
-                      {t(locale, 'gatePasses')} {found.gatePasses}
-                    </span>
-                    <span>
-                      {t(locale, 'levelChanges')} {found.levelChanges}
-                    </span>
-                  </p>
-                  {found.inferredLinkCount ? (
-                    <p className={styles.routeNotice}>
-                      {t(locale, 'inferredLinks')} {found.inferredLinkCount}
-                    </p>
-                  ) : null}
-                  {stepFree && found.unconfirmedStepFreeCount ? (
-                    <p className={styles.routeNotice}>
-                      {t(locale, 'unconfirmedStepFree')} {found.unconfirmedStepFreeCount}
-                    </p>
-                  ) : null}
-                  <ol className={styles.steps}>
-                    {found.steps.map((step) => {
-                      const node = graph.nodes.get(step.toPlaceId);
-                      const fromFloor = graph.nodes.get(step.fromPlaceId)?.level.label;
-                      const toFloor = node?.level.label;
-                      const facility = facilities.get(step.linkId);
-                      const target = node
-                        ? (nameText(node.place.names, locale) ??
-                          placeKindLabel(locale, node.place.kind))
-                        : t(locale, 'unknown');
-                      return (
-                        <li key={step.index}>
-                          <button
-                            type="button"
-                            data-route-step={step.index}
-                            aria-pressed={
-                              sceneVisible
-                                ? activeStep?.index === step.index
-                                : selected?.id === step.linkId
-                            }
-                            onClick={() => navigateToStep(step)}
-                          >
-                            <span className={styles.stepMeta}>
-                              <span className={styles.badge}>
-                                {fromFloor !== toFloor && fromFloor
-                                  ? `${fromFloor} → ${toFloor}`
-                                  : toFloor}
-                              </span>
-                              <span className={styles.badge}>
-                                {linkKindLabel(locale, step.kind)}
-                              </span>
-                              {stepFree && step.stepFree === null ? (
-                                <span className={styles.badge}>{t(locale, 'unverified')}</span>
-                              ) : null}
-                            </span>
-                            {step.kind === 'passage'
-                              ? target
-                              : ((facility && nameText(facility.names, locale)) ?? target)}
-                          </button>
-                        </li>
-                      );
-                    })}
-                  </ol>
-                </>
-              ) : route && !route.reachable ? (
-                <p className={styles.routeNotice}>{t(locale, `reason.${route.reason}`)}</p>
-              ) : null}
-            </div>
+              {t(locale, 'routeLine')}
+            </button>
+            <button
+              type="button"
+              aria-pressed={guideTab === 'details'}
+              onClick={() => setGuideTab('details')}
+            >
+              {t(locale, 'details')}
+            </button>
+          </div>
+          <fieldset className={styles.routeSection}>
+            <legend>{t(locale, 'route')}</legend>
+            <RoutePicker
+              dataset={dataset}
+              locale={locale}
+              from={from}
+              to={to}
+              stepFree={stepFree}
+              onFrom={setFrom}
+              onTo={setTo}
+              onMode={chooseStepFree}
+            />
+            <RoutePanel
+              route={route}
+              graph={graph}
+              locale={locale}
+              active={activeStep?.index ?? (activePlanStep ? activePlanStep.index : null)}
+              stepFree={stepFree}
+              onStep={navigateToStep}
+            />
           </fieldset>
           <StationDetails
             dataset={dataset}
             locale={locale}
             facility={selected}
             onFocus={focus}
+            onFloor={
+              facilityFloor === undefined ? undefined : () => chooseFloor(facilityFloor, false)
+            }
+            onFrom={place && canRouteFrom(place) ? () => setEndpoint(place, setFrom) : undefined}
+            onTo={place && canRouteFrom(place) ? () => setEndpoint(place, setTo) : undefined}
             onNavigateExternalLine={onNavigateExternalLine}
           />
         </aside>

@@ -211,13 +211,20 @@ async function capture(page, hub, name, options, hubData) {
 
     const file = `${hub}-${name}.png`;
     await page.screenshot({ path: fileURLToPath(new URL(file, output)), animations: 'disabled' });
+    if (options.action === 'sources') {
+      await page.keyboard.press('Escape');
+      await page.getByRole('dialog').waitFor({ state: 'hidden' });
+    }
     if (state.canvas) {
-      await page.evaluate(() => window.__stationPreview.setLabelsVisible(false));
-      const image = await page
-        .locator('[data-station-viewport] canvas')
-        .screenshot({ animations: 'disabled' });
-      await page.evaluate(() => window.__stationPreview.setLabelsVisible(true));
-      state.model = await page.evaluate(readPixels, image.toString('base64'));
+      await page.evaluate(() => window.__stationPreview.setModelOnly(true));
+      try {
+        const image = await page
+          .locator('[data-station-viewport] canvas')
+          .screenshot({ animations: 'disabled' });
+        state.model = await page.evaluate(readPixels, image.toString('base64'));
+      } finally {
+        await page.evaluate(() => window.__stationPreview.setModelOnly(false));
+      }
     }
     const shot = { hub, file, ...state, errors, metrics: {} };
     const home = name === 'light-3d-home' || name === 'dark-3d-home';

@@ -376,6 +376,17 @@ export class StationSceneController {
     this.transition(focusPose(box, this.aspect, this.currentPose()));
   }
 
+  zoomBy(factor: number): void {
+    if (this.disposed || !this.controls) {
+      return;
+    }
+    this.startInteraction();
+    this.camera.zoom = Math.min(5, Math.max(0.55, this.camera.zoom * factor));
+    this.camera.updateProjectionMatrix();
+    this.controls.update();
+    this.invalidate();
+  }
+
   resetView(): void {
     if (!this.controls || !this.dataset || this.disposed) {
       return;
@@ -765,14 +776,7 @@ export class StationSceneController {
     }
     if (event.key === '+' || event.key === '=' || event.key === '-') {
       event.preventDefault();
-      this.startInteraction();
-      this.camera.zoom = Math.min(
-        5,
-        Math.max(0.55, this.camera.zoom * (event.key === '-' ? 0.9 : 1.12)),
-      );
-      this.camera.updateProjectionMatrix();
-      this.controls?.update();
-      this.invalidate();
+      this.zoomBy(event.key === '-' ? 0.9 : 1.12);
     }
   };
 

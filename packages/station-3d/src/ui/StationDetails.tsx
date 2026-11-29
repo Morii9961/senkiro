@@ -18,6 +18,9 @@ interface DetailsProps {
   locale: Locale;
   facility: StationPlace | StationLink | undefined;
   onFocus?: (() => void) | undefined;
+  onFloor?: (() => void) | undefined;
+  onFrom?: (() => void) | undefined;
+  onTo?: (() => void) | undefined;
   onNavigateExternalLine?: ((id: SkId<'line'>) => void) | undefined;
 }
 
@@ -98,6 +101,9 @@ export function StationDetails({
   locale,
   facility,
   onFocus,
+  onFloor,
+  onFrom,
+  onTo,
   onNavigateExternalLine,
 }: DetailsProps) {
   const [showSources, setShowSources] = useState(false);
@@ -105,6 +111,9 @@ export function StationDetails({
   const link = facility && 'fromPlaceId' in facility ? facility : undefined;
   const station = dataset.stations.find((item) => item.id === place?.stationId);
   const level = dataset.levels.find((item) => item.id === place?.levelId);
+  const operator = dataset.operators.find(
+    (item) => item.id === station?.operatorId || item.id === level?.operatorId,
+  );
   const sourceIds = new Set(facility?.provenance.sourceIds);
   if (place) {
     for (const id of place.terminus?.sourceIds ?? []) {
@@ -121,6 +130,9 @@ export function StationDetails({
     : dataset.sources;
   const lines = new Map(dataset.lines.map((line) => [line.id, line]));
   const officialLinks = dataset.externalLinks ?? [];
+  const regionalLines = new Set(
+    place?.tracks?.flatMap(({ services }) => services.map(({ railLineId }) => railLineId)),
+  );
   const zone = place && (isPaidFareZone(place.fareZone) ? 'paid' : place.fareZone);
   const kind = place
     ? placeKindLabel(locale, place.kind)
@@ -132,7 +144,34 @@ export function StationDetails({
       {facility ? (
         <>
           <h3>{nameText(facility.names, locale) ?? kind}</h3>
+          {locale !== 'ja' &&
+          facility.names.ja &&
+          facility.names.ja !== nameText(facility.names, locale) ? (
+            <p className={styles.detailOriginal} lang="ja">
+              {facility.names.ja}
+            </p>
+          ) : null}
+          <div className={styles.detailBadges}>
+            {level ? <span className={styles.badge}>{level.label}</span> : null}
+            {zone ? <span className={styles.badge}>{t(locale, zone)}</span> : null}
+            {[...regionalLines].map((id) => {
+              const line = lines.get(id);
+              return line ? (
+                <span key={id} className={styles.badge} style={{ borderBlockEndColor: line.color }}>
+                  <Label names={line.names} locale={locale} />
+                </span>
+              ) : null;
+            })}
+          </div>
           <dl>
+            {operator ? (
+              <>
+                <dt>{t(locale, 'operator')}</dt>
+                <dd>
+                  <Label names={operator.names} locale={locale} />
+                </dd>
+              </>
+            ) : null}
             {station ? (
               <>
                 <dt>{t(locale, 'station')}</dt>
@@ -141,16 +180,8 @@ export function StationDetails({
                 </dd>
               </>
             ) : null}
-            {level ? (
-              <>
-                <dt>{t(locale, 'floor')}</dt>
-                <dd>{level.label}</dd>
-              </>
-            ) : null}
             {place && zone ? (
               <>
-                <dt>{t(locale, 'fareZone')}</dt>
-                <dd>{t(locale, zone)}</dd>
                 {place.existence === 'unverified' ? <dd>{t(locale, 'unverified')}</dd> : null}
                 {place.leadsTo ? (
                   <>
@@ -224,13 +255,32 @@ export function StationDetails({
         <p>{t(locale, 'selectHint')}</p>
       )}
       <div className={styles.detailActions}>
+        {onFrom ? (
+          <button type="button" onClick={onFrom}>
+            {t(locale, 'setStart')}
+          </button>
+        ) : null}
+        {onTo ? (
+          <button type="button" onClick={onTo}>
+            {t(locale, 'setEnd')}
+          </button>
+        ) : null}
+        {onFloor ? (
+          <button type="button" onClick={onFloor}>
+            {t(locale, 'showFloor')}
+          </button>
+        ) : null}
         {onFocus ? (
           <button type="button" onClick={onFocus}>
             {t(locale, 'focus')}
           </button>
         ) : null}
         {sources.length ? (
-          <button type="button" onClick={() => setShowSources(true)}>
+          <button
+            type="button"
+            className={styles.sourceTrigger}
+            onClick={() => setShowSources(true)}
+          >
             {t(locale, 'showSources')}
           </button>
         ) : null}
@@ -239,8 +289,10 @@ export function StationDetails({
         <SourcesDialog sources={sources} locale={locale} onClose={() => setShowSources(false)} />
       ) : null}
       {officialLinks.length ? (
-        <>
-          <h3>{t(locale, 'officialLinks')}</h3>
+        <details className={styles.officialDisclosure}>
+          <summary>
+            {t(locale, 'officialLinks')} ({officialLinks.length})
+          </summary>
           <ul className={styles.officialLinks}>
             {officialLinks.map((link) => (
               <li key={`${link.kind}-${link.url}-${link.stationId}`}>
@@ -250,7 +302,7 @@ export function StationDetails({
               </li>
             ))}
           </ul>
-        </>
+        </details>
       ) : null}
     </section>
   );

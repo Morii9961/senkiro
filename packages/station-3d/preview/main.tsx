@@ -49,10 +49,14 @@ const preview = {
     }
     requestAnimationFrame(check);
   }),
-  setLabelsVisible(visible: boolean) {
-    const overlay = host.querySelector<HTMLElement>('[data-station-labels]');
-    if (overlay) {
-      overlay.style.visibility = visible ? '' : 'hidden';
+  setModelOnly(modelOnly: boolean) {
+    const viewport = host.querySelector('[data-station-viewport]');
+    const labelLayer = viewport?.querySelector('[data-station-labels]');
+    const overlays = [...(viewport?.parentElement?.children ?? []), labelLayer];
+    for (const overlay of overlays) {
+      if (overlay instanceof HTMLElement && overlay !== viewport) {
+        overlay.style.visibility = modelOnly ? 'hidden' : '';
+      }
     }
   },
   stationIds: dataset.stations.map(({ id }) => id),

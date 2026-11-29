@@ -3,7 +3,7 @@ import { linkKindLabel, t } from '../i18n.ts';
 import styles from './StationExplorer.module.css';
 
 interface Props {
-  step: StationRouteStep;
+  step: StationRouteStep | undefined;
   count: number;
   locale: Locale;
   destination: string | null;
@@ -11,7 +11,7 @@ interface Props {
 }
 
 export function StepBar({ step, count, locale, destination, onStep }: Props) {
-  const { index, kind } = step;
+  const index = step?.index ?? -1;
   const caption =
     locale === 'zh-CN'
       ? `第 ${index + 1} / ${count} 步`
@@ -23,13 +23,15 @@ export function StepBar({ step, count, locale, destination, onStep }: Props) {
       <button
         type="button"
         aria-label={t(locale, 'previousStep')}
-        disabled={index === 0}
+        disabled={index < 1}
         onClick={() => onStep(index - 1)}
       >
         ‹
       </button>
       <p aria-live="polite">
-        {caption} · {destination ?? linkKindLabel(locale, kind)}
+        {step
+          ? `${caption} · ${destination ?? linkKindLabel(locale, step.kind)}`
+          : `${count} ${t(locale, 'steps')} · ${t(locale, 'browseSteps')}`}
       </p>
       <button
         type="button"
