@@ -675,7 +675,9 @@ export class StationSceneController {
         {
           dataset: this.dataset,
           anchors: this.model.anchors,
-          floor: this.activeLevel,
+          extent: this.extent,
+          step: this.focusedStep,
+          singleLevel: this.stepLevels ? this.stepLevels.size === 1 : this.activeLevel !== null,
           selection: this.selection,
           route: this.route,
           routeSegments: this.visibleRoute,

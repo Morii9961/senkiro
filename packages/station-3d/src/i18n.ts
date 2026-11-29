@@ -36,6 +36,8 @@ const STRINGS = {
   },
   route: { 'zh-CN': '站内路线', ja: '構内ルート', en: 'Indoor route' },
   from: { 'zh-CN': '起点', ja: '出発', en: 'From' },
+  departure: { 'zh-CN': '出发', ja: '出発', en: 'Start' },
+  arrival: { 'zh-CN': '到达', ja: '到着', en: 'Arrival' },
   to: { 'zh-CN': '终点', ja: '到着', en: 'To' },
   choosePlace: { 'zh-CN': '选择地点…', ja: '場所を選択…', en: 'Choose a place…' },
   standardMode: { 'zh-CN': '标准', ja: '標準', en: 'Standard' },

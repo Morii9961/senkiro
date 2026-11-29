@@ -1,0 +1,200 @@
+import type { Locale, PlatformTrack, StationHubDataset, StationPlace } from '@senkiro/contracts';
+import type { Vector3 } from 'three';
+import { linkKindLabel, nameText, t } from '../i18n.ts';
+import { floorLabel } from '../plan2d/layout.ts';
+import type { StationSelectionId } from '../plan2d/StationPlan2D.tsx';
+
+export type Tier = 0 | 1 | 2;
+export type LabelKind =
+  | 'station'
+  | 'floor'
+  | 'platform'
+  | 'gate'
+  | 'transfer'
+  | 'entrance'
+  | 'place'
+  | 'vertical'
+  | 'endpoint';
+interface Chip {
+  label: string;
+  color: string;
+}
+interface LabelCandidate {
+  key: string;
+  title: string;
+  chips: Chip[];
+  kind: LabelKind;
+  rank: number;
+  model: Vector3;
+  pinned?: boolean;
+}
+export interface LabelView {
+  anchors: ReadonlyMap<StationSelectionId, Vector3>;
+  selection: StationSelectionId | null;
+  currentLink: StationSelectionId | null;
+  endpoints: readonly [StationSelectionId | null, StationSelectionId | null];
+  tier: Tier;
+}
+
+export function labelTier(previous: Tier, zoom: number): Tier {
+  if (zoom >= 1.8 * (previous === 2 ? 0.88 : 1.12)) {
+    return 2;
+  }
+  return zoom >= 1.12 * (previous > 0 ? 0.88 : 1.12) ? 1 : 0;
+}
+
+export function trackRange(numbers: readonly string[]) {
+  const tracks = [...new Set(numbers)];
+  const [first] = tracks;
+  const last = tracks.at(-1);
+  const continuous =
+    first !== undefined &&
+    /^\d+$/.test(first) &&
+    tracks.every((track, i) => /^\d+$/.test(track) && Number(track) === Number(first) + i);
+  return tracks.length > 2 && continuous ? `${first}–${last}` : tracks.join('·');
+}
+
+export function buildLabelCandidates(dataset: StationHubDataset, view: LabelView, locale: Locale) {
+  const {
+    anchors,
+    tier,
+    selection,
+    currentLink,
+    endpoints: [from, to],
+  } = view;
+  const candidates: LabelCandidate[] = [];
+  const lines = new Map(dataset.lines.map((line) => [line.id, line]));
+  const places = new Map(dataset.places.map((place) => [place.id, place]));
+  const levels = new Map(dataset.levels.map((level) => [level.id, level]));
+  const extentArea = (place: StationPlace) =>
+    place.footprint.reduce((sum, rect) => sum + (rect.x1 - rect.x0) * (rect.z1 - rect.z0), 0);
+  const chipsFor = (tracks: readonly PlatformTrack[]) =>
+    [
+      ...new Set(
+        tracks.flatMap((track) =>
+          track.services.flatMap(({ railLineId }) => {
+            const color = lines.get(railLineId)?.color;
+            return color ? [color] : [];
+          }),
+        ),
+      ),
+    ]
+      .slice(0, 4)
+      .map((color) => ({ label: '', color }));
+
+  const visiblePlaces = dataset.places.filter((place) => anchors.has(place.id));
+  if (tier < 2) {
+    for (const station of dataset.stations) {
+      const platform = visiblePlaces
+        .filter((place) => place.stationId === station.id && place.kind === 'platform')
+        .sort((a, b) => extentArea(b) - extentArea(a))[0];
+      const model = platform && anchors.get(platform.id);
+      const title = nameText(station.names, locale);
+      if (!model || !title) {
+        continue;
+      }
+      const service = new Map<string, Chip>();
+      for (const id of station.railLineIds) {
+        const line = lines.get(id);
+        const label = line && (line.stationCodePrefix ?? nameText(line.names, locale));
+        if (line && label && !service.has(label)) {
+          service.set(label, { label, color: line.color });
+        }
+      }
+      const chips = [...service.values()].slice(0, 4);
+      if (service.size > 4) {
+        chips.push({ label: `+${service.size - 4}`, color: '' });
+      }
+      candidates.push({ key: station.id, title, chips, model, rank: 180, kind: 'station' });
+    }
+  }
+  const ordinalMarks = new Map<number, Vector3>();
+  for (const place of visiblePlaces) {
+    if (place.kind === 'landing' || place.kind === 'entrance' || place.fareZone === 'roadway') {
+      continue;
+    }
+    const level = levels.get(place.levelId);
+    const model = anchors.get(place.id);
+    if (!level || !model) {
+      continue;
+    }
+    for (const { x0, z1 } of place.footprint) {
+      const current = ordinalMarks.get(level.ordinal);
+      if (current === undefined || x0 < current.x) {
+        ordinalMarks.set(level.ordinal, model.clone().setX(x0).setZ(z1));
+      }
+    }
+  }
+  for (const [ordinal, model] of ordinalMarks) {
+    candidates.push({
+      key: `floor:${ordinal}`,
+      title: floorLabel(dataset.levels, ordinal),
+      chips: [],
+      kind: 'floor',
+      model,
+      rank: 95,
+    });
+  }
+
+  for (const place of visiblePlaces) {
+    const model = anchors.get(place.id);
+    if (!model || place.fareZone === 'roadway') {
+      continue;
+    }
+    const name = nameText(place.names, locale);
+    const pinned = place.id === selection || place.id === from || place.id === to;
+    const mainExit = place.kind === 'entrance' && /口(?:（[^）]*）)?$/.test(place.names.ja ?? '');
+    const minimum = place.kind === 'entrance' ? (mainExit ? 0 : 2) : 1;
+    if (!name || (!pinned && (place.kind === 'landing' || tier < minimum))) {
+      continue;
+    }
+    const isEndpoint = place.id === from || place.id === to;
+    const selected = place.id === selection;
+    const platform = place.kind === 'platform';
+    const title = isEndpoint
+      ? t(locale, place.id === from ? 'departure' : 'arrival')
+      : platform && !selected
+        ? trackRange((place.tracks ?? []).map(({ number }) => number)) || name
+        : name;
+    const kind = isEndpoint
+      ? 'endpoint'
+      : platform
+        ? 'platform'
+        : place.kind === 'entrance'
+          ? 'entrance'
+          : 'place';
+    const rank = isEndpoint ? 300 : selected ? 290 : platform ? 85 : mainExit ? 70 : 40;
+    candidates.push({
+      key: place.id,
+      title,
+      chips: chipsFor(place.tracks ?? []),
+      model,
+      rank,
+      pinned,
+      kind,
+    });
+  }
+  for (const link of dataset.links) {
+    const model = anchors.get(link.id);
+    const pinned = link.id === selection || link.id === currentLink;
+    if (!model || (link.kind === 'passage' && !pinned)) {
+      continue;
+    }
+    const transfer = link.gateKind === 'transfer';
+    if (!pinned && tier < (transfer ? 1 : 2)) {
+      continue;
+    }
+    const ownName = nameText(link.names, locale);
+    const kind = transfer ? 'transfer' : link.kind === 'gate' ? 'gate' : 'vertical';
+    const start = places.get(link.fromPlaceId);
+    const end = places.get(link.toPlaceId);
+    const floorFrom = start && levels.get(start.levelId)?.label;
+    const floorTo = end && levels.get(end.levelId)?.label;
+    const way = linkKindLabel(locale, link.kind);
+    const span = floorFrom && floorTo && floorFrom !== floorTo ? ` ${floorFrom}–${floorTo}` : '';
+    const title = pinned || kind !== 'vertical' ? (ownName ?? way) : `${way}${span}`;
+    const rank = pinned ? 285 : transfer ? 82 : kind === 'gate' ? 50 : 25;
+    candidates.push({ key: link.id, title, chips: [], model, rank, pinned, kind });
+  }
+  return candidates;
+}

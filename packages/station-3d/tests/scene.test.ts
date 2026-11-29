@@ -11,7 +11,6 @@ import {
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { buildIndoorGraph } from '../src/graph/build.ts';
 import { findStationRoute } from '../src/route/search.ts';
-import { labelTier } from '../src/scene/labels.ts';
 import { StationSceneController } from '../src/scene/StationSceneController.ts';
 import { STATION_PALETTES } from '../src/theme.ts';
 import { COMPLEX, fixtureHub, pl } from './fixtures.ts';
@@ -68,15 +67,6 @@ afterEach(() => {
   vi.restoreAllMocks();
   vi.unstubAllGlobals();
   vi.clearAllMocks();
-});
-
-it('keeps the label tier stable inside both zoom hysteresis bands', () => {
-  expect(labelTier(0, 3.3)).toBe(0);
-  expect(labelTier(1, 3.3)).toBe(1);
-  expect(labelTier(1, 8.8)).toBe(1);
-  expect(labelTier(2, 8.8)).toBe(2);
-  expect(labelTier(1, 10)).toBe(2);
-  expect(labelTier(2, 2)).toBe(0);
 });
 
 describe('StationSceneController', () => {

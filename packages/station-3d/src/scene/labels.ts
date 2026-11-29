@@ -1,75 +1,52 @@
-import type {
-  Locale,
-  StationHubDataset,
-  StationPlace,
-  StationRouteFound,
-} from '@senkiro/contracts';
+import type { Locale, StationHubDataset, StationRouteFound } from '@senkiro/contracts';
 import { type OrthographicCamera, Vector3 } from 'three';
-import { linkKindLabel, nameText, t } from '../i18n.ts';
 import type { StationSelectionId } from '../plan2d/StationPlan2D.tsx';
 import { STATION_PALETTES, type StationTheme } from '../theme.ts';
+import styles from '../ui/StationExplorer.module.css';
+import { buildLabelCandidates, labelTier, type Tier } from './labelModel.ts';
 import type { routeSegments } from './route3d.ts';
 
-type Tier = 0 | 1 | 2;
 interface Rect {
   x: number;
   y: number;
   width: number;
   height: number;
 }
-interface Candidate {
-  key: string;
-  title: string;
-  colors: string[];
-  rank: number;
-  model: Vector3;
-}
 interface LabelState {
   dataset: StationHubDataset;
   anchors: ReadonlyMap<StationSelectionId, Vector3>;
-  floor: number | null;
   selection: StationSelectionId | null;
   route: StationRouteFound | null;
   routeSegments: ReturnType<typeof routeSegments>;
+  extent: readonly Vector3[];
+  step: number | undefined;
+  singleLevel: boolean;
   locale: Locale;
   theme: StationTheme;
 }
 
 const SVG = 'http://www.w3.org/2000/svg';
-const HYSTERESIS = 0.07;
-const MID = 3.25;
-const NEAR = 8.6;
 const BORDER = 8;
-const FONT = '600 12px/17px system-ui, sans-serif';
 const OFFSETS = [
-  [0, -14],
-  [0, 18],
-  [16, -16],
-  [-16, -16],
-  [20, 16],
-  [-20, 16],
-  [0, -29],
-  [0, 32],
-  [32, -28],
-  [-32, -28],
-  [35, 28],
-  [-35, 28],
-  [0, -43],
-  [0, 43],
-  [64, -34],
-  [-64, -34],
-  [67, 36],
-  [-67, 36],
-  [0, -58],
-  [0, 58],
+  [0, -12],
+  [0, 12],
+  [-28, -12],
+  [28, -12],
+  [-28, 12],
+  [28, 12],
+  [0, -26],
+  [0, 26],
+  [-48, -25],
+  [48, -25],
+  [-48, 25],
+  [48, 25],
+  [-72, -38],
+  [72, -38],
+  [-72, 38],
+  [72, 38],
+  [0, -46],
+  [0, 46],
 ] as const;
-
-export function labelTier(current: Tier, pixels: number): Tier {
-  if (pixels >= NEAR * (current === 2 ? 1 - HYSTERESIS : 1 + HYSTERESIS)) {
-    return 2;
-  }
-  return pixels >= MID * (current > 0 ? 1 - HYSTERESIS : 1 + HYSTERESIS) ? 1 : 0;
-}
 
 function overlaps(a: Rect, b: Rect) {
   return (
@@ -100,9 +77,9 @@ export class StationLabels {
   private readonly overlay: HTMLDivElement;
   private readonly leaders: SVGSVGElement;
   private readonly labels: HTMLDivElement;
-  private readonly measure: HTMLSpanElement;
-  private readonly widths = new Map<string, number>();
-  private previous: ReadonlySet<string> = new Set();
+  private readonly measure: HTMLDivElement;
+  private readonly sizes = new Map<string, Pick<Rect, 'width' | 'height'>>();
+  private previous = new Map<string, HTMLDivElement>();
   private tier: Tier = 0;
 
   constructor(private readonly host: HTMLElement) {
@@ -110,24 +87,14 @@ export class StationLabels {
     this.overlay = document.createElement('div');
     this.overlay.dataset.stationLabels = '';
     this.overlay.setAttribute('aria-hidden', 'true');
-    Object.assign(this.overlay.style, {
-      position: 'absolute',
-      inset: '0',
-      pointerEvents: 'none',
-      overflow: 'hidden',
-    });
+    this.overlay.className = styles.labelOverlay ?? '';
     this.leaders = document.createElementNS(SVG, 'svg');
     this.leaders.setAttribute('width', '100%');
     this.leaders.setAttribute('height', '100%');
     this.leaders.style.position = 'absolute';
     this.labels = document.createElement('div');
-    this.measure = document.createElement('span');
-    Object.assign(this.measure.style, {
-      position: 'absolute',
-      visibility: 'hidden',
-      whiteSpace: 'nowrap',
-      font: FONT,
-    });
+    this.measure = document.createElement('div');
+    this.measure.className = styles.labelMeasure ?? '';
     this.overlay.append(this.leaders, this.labels, this.measure);
     host.append(this.overlay);
   }
@@ -142,211 +109,177 @@ export class StationLabels {
     if (!width || !height) {
       return;
     }
-    const px = (height * zoomFactor) / (camera.top - camera.bottom);
-    this.tier = labelTier(this.tier, px);
-    const tier = Math.min(2, this.tier + (state.floor === null ? 0 : 1));
+    this.tier = labelTier(this.tier, zoomFactor);
+    const tier: Tier = state.singleLevel ? (this.tier === 0 ? 1 : 2) : this.tier;
     const palette = STATION_PALETTES[state.theme];
     this.overlay.dataset.detail = ['far', 'mid', 'near'][tier] ?? 'far';
-    const items = this.candidates(state, tier).sort(
-      (a, b) =>
-        b.rank + (this.previous.has(b.key) ? 3 : 0) - a.rank - (this.previous.has(a.key) ? 3 : 0),
+    this.overlay.style.setProperty('--station-label-ground', palette.background);
+    this.overlay.style.setProperty('--station-label-gate', palette.gate);
+    this.overlay.style.setProperty('--station-label-transfer', palette.transferGate);
+    this.overlay.style.setProperty(
+      '--station-label-entrance',
+      state.theme === 'dark' ? '#ffb56e' : '#81430b',
     );
+    this.overlay.style.setProperty('--station-label-route', palette.route);
     const document = this.host.ownerDocument;
-    const text = document.createDocumentFragment();
-    const lines = document.createDocumentFragment();
+    const wires = document.createDocumentFragment();
     const placed: Rect[] = [];
-    const project = (p: Vector3) => {
-      p.project(camera);
-      return { x: (p.x * 0.5 + 0.5) * width, y: (-p.y * 0.5 + 0.5) * height };
+    const project = (world: Vector3) => {
+      const p = world.clone().project(camera);
+      return { x: (p.x * 0.5 + 0.5) * width, y: (-p.y * 0.5 + 0.5) * height, z: p.z };
     };
+    const projected = state.extent.map(project);
+    const modelWidth =
+      Math.min(width, Math.max(...projected.map(({ x }) => x))) -
+      Math.max(0, Math.min(...projected.map(({ x }) => x)));
+    const modelHeight =
+      Math.min(height, Math.max(...projected.map(({ y }) => y))) -
+      Math.max(0, Math.min(...projected.map(({ y }) => y)));
+    const budget = Math.max(0, modelWidth) * Math.max(0, modelHeight) * 0.163;
+    let used = 0;
     const route = state.routeSegments.map(
       ([a, b]) =>
         [project(new Vector3(a.x, a.y, a.z)), project(new Vector3(b.x, b.y, b.z))] as const,
     );
+    const currentLink =
+      state.route?.steps.find((step) => step.index === state.step)?.linkId ?? null;
+    const priorKeys = new Set(
+      [...this.previous.values()].map((label) => label.dataset.stationLabel),
+    );
+    const items = buildLabelCandidates(
+      state.dataset,
+      {
+        anchors: state.anchors,
+        selection: state.selection,
+        currentLink,
+        endpoints: [
+          state.route?.steps[0]?.fromPlaceId ?? null,
+          state.route?.steps.at(-1)?.toPlaceId ?? null,
+        ],
+        tier,
+      },
+      state.locale,
+    ).sort(
+      (a, b) => b.rank + (priorKeys.has(b.key) ? 2 : 0) - a.rank - (priorKeys.has(a.key) ? 2 : 0),
+    );
     const seen = new Map<string, { x: number; y: number }[]>();
-    const present = new Set<string>();
+    const present = new Map<string, HTMLDivElement>();
+    const maxLabels =
+      tier === 0 ? (state.dataset.complex.id === 'sk:complex:kansai:kyoto' ? 12 : 18) : 32;
+    const maxWidth = Math.min(220, Math.floor(width * 0.5));
     for (const item of items) {
-      const point = item.model.clone();
-      point.y += 0.5;
-      point.project(camera);
-      if (point.z < -1 || point.z > 1 || Math.abs(point.x) > 0.98 || Math.abs(point.y) > 0.98) {
+      const { x, y, z } = project(item.model);
+      if (
+        z < -1 ||
+        z > 1 ||
+        x < 0 ||
+        y < 0 ||
+        x > width ||
+        y > height ||
+        placed.length >= maxLabels
+      ) {
         continue;
       }
-      const x = (point.x * 0.5 + 0.5) * width;
-      const y = (-point.y * 0.5 + 0.5) * height;
-      const meaning = `${item.title}:${item.colors.join()}`;
+      const meaning = `${item.kind}:${item.title}:${item.chips.map(({ color }) => color).join()}`;
       const similar = seen.get(meaning) ?? [];
-      if (item.rank < 100 && similar.some((p) => Math.hypot(x - p.x, y - p.y) < 240)) {
+      if (!item.pinned && similar.some((p) => Math.hypot(x - p.x, y - p.y) < 240)) {
         continue;
       }
-      let measured = this.widths.get(item.title);
-      if (measured === undefined) {
-        this.measure.textContent = item.title;
-        measured = this.measure.getBoundingClientRect().width;
-        this.widths.set(item.title, measured);
+      const id = JSON.stringify([item.key, item.title, item.kind, item.chips, item.pinned]);
+      const prior = this.previous.get(id);
+      const label = prior ?? document.createElement('div');
+      if (!prior) {
+        label.className = styles.label ?? '';
+        label.dataset.stationLabel = item.key;
+        label.dataset.labelKind = item.kind;
+        if (item.pinned) {
+          label.dataset.labelPinned = '';
+        }
+        const title = document.createElement('span');
+        title.textContent = item.title;
+        label.append(title);
+        if (item.chips.length > 0) {
+          const chips = document.createElement('span');
+          chips.className = styles.labelChips ?? '';
+          for (const chip of item.chips) {
+            const marker = document.createElement('span');
+            marker.className = styles.labelChip ?? '';
+            marker.textContent = chip.label;
+            if (chip.color) {
+              marker.style.setProperty('--station-label-line', chip.color);
+            }
+            chips.append(marker);
+          }
+          label.append(chips);
+        }
       }
-      const fullWidth = Math.max(34, Math.ceil(measured) + (item.colors.length ? 19 : 16));
-      const labelWidth = Math.min(width - BORDER * 2, 290, fullWidth);
-      const multiline = fullWidth > labelWidth;
-      const labelHeight = multiline ? 40 : 23;
-      const candidates = OFFSETS.map(([dx, dy]) => ({
-        x: Math.max(BORDER, Math.min(width - BORDER - labelWidth, x + dx - labelWidth / 2)),
-        y: y + dy - (dy < 0 ? labelHeight : 0),
-        width: labelWidth,
-        height: labelHeight,
-      })).filter(
-        (rect) =>
-          rect.y >= BORDER &&
-          rect.y + rect.height <= height - BORDER &&
-          !placed.some((other) => overlaps(other, rect)),
-      );
+      const cacheKey = `${id}:${maxWidth}`;
+      let size = this.sizes.get(cacheKey);
+      if (!size) {
+        const copy = label.cloneNode(true) as HTMLDivElement;
+        copy.style.maxWidth = `${maxWidth}px`;
+        copy.style.width = 'max-content';
+        this.measure.replaceChildren(copy);
+        const rect = copy.getBoundingClientRect();
+        size = { width: Math.ceil(rect.width), height: Math.ceil(rect.height) };
+        this.sizes.set(cacheKey, size);
+      }
+      const { width: w, height: h } = size;
+      if (!w || !h || (!item.pinned && used + w * h > budget)) {
+        continue;
+      }
+      const options = OFFSETS.map(([dx, dy]) => ({
+        x: Math.max(BORDER, Math.min(width - BORDER - w, x + dx - w / 2)),
+        y: Math.max(BORDER, Math.min(height - BORDER - h, y + dy - (dy < 0 ? h : 0))),
+        width: w,
+        height: h,
+      })).filter((rect) => {
+        const edgeX = Math.max(rect.x, Math.min(rect.x + w, x));
+        const edgeY = Math.max(rect.y, Math.min(rect.y + h, y));
+        return (
+          Math.hypot(x - edgeX, y - edgeY) <= 48 && !placed.some((other) => overlaps(other, rect))
+        );
+      });
       const box =
-        candidates.find((rect) => !route.some(([a, b]) => crosses(rect, a, b))) ??
-        (item.rank >= 220 ? candidates[0] : undefined);
+        options.find((rect) => !route.some(([a, b]) => crosses(rect, a, b))) ??
+        (item.pinned || item.kind === 'station' ? options[0] : undefined);
       if (!box) {
         continue;
       }
-      const edgeX = Math.max(box.x, Math.min(box.x + box.width, x));
-      const edgeY = Math.max(box.y, Math.min(box.y + box.height, y));
-      const offset = Math.hypot(x - edgeX, y - edgeY);
-      if (offset >= 12 && offset <= 82) {
+      const edgeX = Math.max(box.x, Math.min(box.x + w, x));
+      const edgeY = Math.max(box.y, Math.min(box.y + h, y));
+      if (Math.hypot(x - edgeX, y - edgeY) >= 12) {
         const line = document.createElementNS(SVG, 'line');
         line.setAttribute('x1', String(x));
-        line.setAttribute('x2', String(edgeX));
         line.setAttribute('y1', String(y));
+        line.setAttribute('x2', String(edgeX));
         line.setAttribute('y2', String(edgeY));
-        line.setAttribute('stroke', item.rank >= 100 ? palette.route : palette.mutedText);
+        line.setAttribute('stroke', item.pinned ? palette.route : palette.mutedText);
         line.setAttribute('stroke-width', '1');
         line.setAttribute('stroke-opacity', '0.72');
-        lines.append(line);
+        wires.append(line);
       }
-      const label = document.createElement('div');
-      label.dataset.stationLabel = item.key;
-      label.textContent = item.title;
       Object.assign(label.style, {
-        position: 'absolute',
         left: `${box.x}px`,
         top: `${box.y}px`,
-        width: `${box.width}px`,
-        height: `${box.height}px`,
-        boxSizing: 'border-box',
-        padding: '2px 6px',
-        whiteSpace: multiline ? 'normal' : 'nowrap',
-        textWrap: multiline ? 'balance' : 'nowrap',
-        overflow: 'hidden',
-        overflowWrap: 'anywhere',
-        color: palette.text,
-        background: palette.panel,
-        border: `1px solid ${item.rank >= 100 ? palette.route : palette.panelBorder}`,
-        borderLeft: item.colors[0] ? `4px solid ${item.colors[0]}` : '',
-        borderRadius: '4px',
-        font: FONT,
+        width: `${w}px`,
+        height: `${h}px`,
       });
-      text.append(label);
+      if (!prior) {
+        this.labels.append(label);
+      }
+      present.set(id, label);
       placed.push(box);
+      used += w * h;
       seen.set(meaning, [...similar, { x, y }]);
-      present.add(item.key);
+    }
+    this.measure.replaceChildren();
+    for (const [id, label] of this.previous) {
+      if (!present.has(id)) {
+        label.remove();
+      }
     }
     this.previous = present;
-    this.leaders.replaceChildren(lines);
-    this.labels.replaceChildren(text);
-  }
-
-  private candidates(state: LabelState, tier: number) {
-    const { dataset, anchors, floor, selection, route, locale } = state;
-    const out: Candidate[] = [];
-    const floors = new Map(dataset.levels.map((level) => [level.id, level.ordinal]));
-    const lineColors = new Map(dataset.lines.map((line) => [line.id, line.color]));
-    const placeMap = new Map(dataset.places.map((place) => [place.id, place]));
-    const routePlaces = new Set(route?.steps.flatMap((step) => [step.fromPlaceId, step.toPlaceId]));
-    const routeLinks = new Set(route?.steps.map((step) => step.linkId));
-    const ends = new Map([
-      [route?.steps[0]?.fromPlaceId, t(locale, 'from')],
-      [route?.steps.at(-1)?.toPlaceId, t(locale, 'to')],
-    ]);
-    const placeColors = (place: StationPlace) => [
-      ...new Set(
-        (place.tracks ?? [])
-          .flatMap((track) => track.services.map((service) => lineColors.get(service.railLineId)))
-          .filter((color): color is string => color !== undefined),
-      ),
-    ];
-    const isOnFloor = (place: StationPlace | undefined) =>
-      floor === null || (place !== undefined && floors.get(place.levelId) === floor);
-
-    if (tier === 0) {
-      for (const station of dataset.stations) {
-        const place = dataset.places.find(
-          (p) => p.stationId === station.id && p.kind === 'platform' && isOnFloor(p),
-        );
-        const model = place && anchors.get(place.id);
-        const title = nameText(station.names, locale);
-        if (place && model && title) {
-          out.push({ key: station.id, title, colors: placeColors(place), model, rank: 60 });
-        }
-      }
-    }
-    for (const place of dataset.places) {
-      const model = anchors.get(place.id);
-      const title = nameText(place.names, locale);
-      if (!model || !title || place.fareZone === 'roadway') {
-        continue;
-      }
-      const end = ends.get(place.id);
-      const onRoute = routePlaces.has(place.id) && place.kind !== 'landing' && isOnFloor(place);
-      const rank =
-        selection === place.id
-          ? 230
-          : end && isOnFloor(place)
-            ? 220
-            : onRoute
-              ? 108
-              : place.kind === 'platform'
-                ? 62
-                : place.kind === 'entrance'
-                  ? 48
-                  : 35;
-      const minimum = place.kind === 'platform' || place.kind === 'entrance' ? 1 : 2;
-      if (
-        rank >= 100 ||
-        (place.kind !== 'landing' &&
-          isOnFloor(place) &&
-          tier >= minimum &&
-          (!route || place.kind === 'platform'))
-      ) {
-        out.push({
-          key: place.id,
-          title: end ? `${end} · ${title}` : title,
-          colors: placeColors(place),
-          rank,
-          model,
-        });
-      }
-    }
-    for (const link of dataset.links) {
-      const model = anchors.get(link.id);
-      if (!model || link.kind === 'passage') {
-        continue;
-      }
-      const title = nameText(link.names, locale) ?? linkKindLabel(locale, link.kind);
-      const primary = link.gateKind === 'transfer';
-      const onFloor =
-        isOnFloor(placeMap.get(link.fromPlaceId)) || isOnFloor(placeMap.get(link.toPlaceId));
-      const rank =
-        selection === link.id
-          ? 230
-          : routeLinks.has(link.id) && onFloor
-            ? 112
-            : primary
-              ? 68
-              : link.kind === 'gate'
-                ? 45
-                : 28;
-      const minimum = primary ? 1 : 2;
-      if (rank >= 100 || (tier >= minimum && onFloor && !route)) {
-        out.push({ key: link.id, title, colors: [], rank, model });
-      }
-    }
-    return out;
+    this.leaders.replaceChildren(wires);
   }
 }

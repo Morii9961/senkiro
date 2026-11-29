@@ -238,6 +238,127 @@
   padding-inline: 0.58rem;
   font-variant-numeric: tabular-nums;
 }
+.labelOverlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: clip;
+}
+
+.labelMeasure {
+  position: absolute;
+  inset: 0 auto auto 0;
+  visibility: hidden;
+}
+
+.label {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 5px;
+  box-sizing: border-box;
+  font:
+    600 11px / 16px system-ui,
+    sans-serif;
+  color: var(--sk-color-text);
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  border-radius: 3px;
+  background: var(--sk-color-surface);
+  animation: stationLabelIn 180ms ease-out;
+}
+
+.label[data-label-kind="station"] {
+  display: block;
+  padding: 0 3px;
+  background: transparent;
+  font:
+    700 13px / 16px system-ui,
+    sans-serif;
+  text-align: center;
+  text-shadow:
+    0 0 2px var(--station-label-ground),
+    0 0 4px var(--station-label-ground);
+}
+
+.label[data-label-kind="floor"] {
+  padding-inline: 6px;
+  background: var(--sk-color-sign);
+  color: var(--sk-color-sign-text);
+}
+
+.label[data-label-kind="platform"] {
+  background: var(--sk-color-surface-raised);
+  border: 1px solid var(--sk-color-hairline-strong);
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+}
+
+.label[data-label-kind="gate"] {
+  border: 1px solid var(--station-label-gate);
+}
+
+.label[data-label-kind="transfer"] {
+  border: 1px solid var(--station-label-transfer);
+}
+
+.label[data-label-kind="entrance"] {
+  color: var(--station-label-entrance);
+}
+
+.label[data-label-pinned] {
+  border: 1px solid var(--station-label-route);
+  z-index: 1;
+}
+
+.labelChips {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 3px;
+}
+
+.label[data-label-kind="station"] .labelChips {
+  flex-wrap: wrap;
+  gap: 2px;
+  margin-top: 2px;
+}
+
+.labelChip {
+  flex-shrink: 0;
+  min-width: 8px;
+  min-height: 8px;
+  border-radius: 50%;
+  background: var(--station-label-line, var(--sk-color-surface-raised));
+}
+
+.label[data-label-kind="station"] .labelChip {
+  max-width: 100%;
+  padding-inline: 3px;
+  background: var(--sk-color-surface-raised);
+  border-block-end: 2px solid var(--station-label-line, var(--sk-color-hairline-strong));
+  border-radius: 3px;
+  font-size: 9px;
+  line-height: 11px;
+  text-shadow: none;
+}
+
+@keyframes stationLabelIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .label {
+    animation: none;
+  }
+}
+
 .viewportFrame {
   position: relative;
 }
