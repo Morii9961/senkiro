@@ -842,7 +842,7 @@ export function StationPlan2D({
                   offset={grid.panels.indexOf(box)}
                   compass={
                     <span
-                      data-compass={north ? 'known' : 'unknown'}
+                      data-panel-north={north ? 'known' : 'unknown'}
                       style={{ whiteSpace: 'nowrap' }}
                     >
                       {north ? (
@@ -879,7 +879,12 @@ export function StationPlan2D({
       </div>
       <section className={styles.planLegend} aria-label={t(locale, 'mapLegend')}>
         {north ? (
-          <div className={styles.planCompass} role="img" aria-label={t(locale, 'north')}>
+          <div
+            className={styles.planCompass}
+            data-compass="known"
+            role="img"
+            aria-label={t(locale, 'north')}
+          >
             <svg width="26" height="26" viewBox="-13 -13 26 26" aria-hidden="true">
               <circle r={11} fill="none" stroke="currentColor" opacity={0.54} />
               <g transform={`rotate(${(Math.atan2(north.x, -north.y) * 180) / Math.PI})`}>
@@ -889,7 +894,11 @@ export function StationPlan2D({
             </svg>
             {t(locale, 'north')}
           </div>
-        ) : null}
+        ) : (
+          <span data-compass="unknown" title={t(locale, 'northUnknown')}>
+            <UnknownValue locale={locale} kind="unverified" />
+          </span>
+        )}
         <ul>
           {ACCESS_KINDS.map((kind) => (
             <li key={kind}>
