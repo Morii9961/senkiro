@@ -1,7 +1,13 @@
+// @vitest-environment jsdom
+
+import { createElement } from 'react';
 import { describe, expect, it } from 'vitest';
 import { kyotoHubDataset } from '../../data-stations/src/kyoto.ts';
+import { umedaHubDataset } from '../../data-stations/src/umeda.ts';
+import { StationPlan2D } from '../src/index.ts';
 import { buildStationInstances } from '../src/scene/geometry.ts';
 import { buildLabelCandidates, labelTier, trackRange } from '../src/scene/labelModel.ts';
+import { render } from './render.tsx';
 
 describe('Kyoto wayfinding labels', () => {
   it('uses fitted-view zoom and keeps the tier stable inside both hysteresis bands', () => {
@@ -45,5 +51,37 @@ describe('Kyoto wayfinding labels', () => {
     expect(trackRange(['1', '2'])).toBe('1·2');
     expect(trackRange(['1', '2', '3', '4'])).toBe('1–4');
     expect(trackRange(['1', '3', '4'])).toBe('1·3·4');
+  });
+
+  it('splits combined track numbers before joining them', () => {
+    expect(trackRange(['1', '2', '1・2'])).toBe('1·2');
+    expect(trackRange(['3・4', '3', '4'])).toBe('3·4');
+    expect(trackRange(['11/12', '13·14', '15', '16'])).toBe('11–16');
+    expect(trackRange(['2', '1'])).toBe('1·2');
+    expect(trackRange(['A', 'B・A'])).toBe('A·B');
+  });
+
+  it('labels the Umeda Hanshin platform 1·2 once in 3D and 2D', () => {
+    const dataset = umedaHubDataset;
+    const id = 'sk:place:umeda:hs-1-2';
+    const { anchors } = buildStationInstances(dataset, null, true);
+    const platform = buildLabelCandidates(
+      dataset,
+      { anchors, tier: 1, selection: null, currentLink: null, endpoints: [null, null] },
+      'zh-CN',
+    ).find(({ key }) => key === id);
+    expect(platform?.title).toBe('1·2');
+    const view = render(
+      createElement(StationPlan2D, {
+        dataset,
+        locale: 'zh-CN',
+        theme: 'light',
+        activeFloor: -2,
+        selectedId: null,
+      }),
+    );
+    const capsule = view.container.querySelector(`[data-plan-track-chip="${id}"]`);
+    expect(capsule?.textContent).toBe('1·2');
+    view.unmount();
   });
 });

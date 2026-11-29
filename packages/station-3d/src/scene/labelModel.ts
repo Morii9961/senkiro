@@ -44,14 +44,35 @@ export function labelTier(previous: Tier, zoom: number): Tier {
   return zoom >= 1.12 * (previous > 0 ? 0.88 : 1.12) ? 1 : 0;
 }
 
+/** Separators of a combined track entry such as `'1・2'` (both faces of one island). */
+const TRACK_SEPARATOR = /[・·･/／]/;
+
+/**
+ * Short label of a platform's tracks. Combined entries (`'1・2'`) are split and repeated
+ * numbers dropped, so `['1', '2', '1・2']` reads `1·2`; three or more consecutive numbers
+ * read as a range (`1–4`).
+ */
 export function trackRange(numbers: readonly string[]) {
-  const tracks = [...new Set(numbers)];
+  const split = [
+    ...new Set(
+      numbers.flatMap((entry) =>
+        entry
+          .split(TRACK_SEPARATOR)
+          .map((part) => part.trim())
+          .filter(Boolean),
+      ),
+    ),
+  ];
+  const numeric = split.every((track) => /^\d+$/.test(track));
+  const tracks = numeric
+    ? split.toSorted((a, b) => Number(a) - Number(b))
+    : split.toSorted((a, b) => a.localeCompare(b, 'ja'));
   const [first] = tracks;
   const last = tracks.at(-1);
   const continuous =
     first !== undefined &&
-    /^\d+$/.test(first) &&
-    tracks.every((track, i) => /^\d+$/.test(track) && Number(track) === Number(first) + i);
+    numeric &&
+    tracks.every((track, i) => Number(track) === Number(first) + i);
   return tracks.length > 2 && continuous ? `${first}–${last}` : tracks.join('·');
 }
 
