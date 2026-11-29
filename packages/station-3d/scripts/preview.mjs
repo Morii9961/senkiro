@@ -8,6 +8,9 @@ const { default: react } = await import(
   pathToFileURL(requireFromWeb.resolve('@vitejs/plugin-react')).href
 );
 
+/** `SENKIRO_PREVIEW_PORT` lets a second checkout preview beside a running one. */
+export const previewPort = Number(process.env.SENKIRO_PREVIEW_PORT ?? 27531);
+
 export function startHubPreview() {
   const paths = fileURLToPath(new URL('packages/data-stations/src/', root));
   return createServer({
@@ -22,7 +25,7 @@ export function startHubPreview() {
     },
     server: {
       host: '127.0.0.1',
-      port: 27531,
+      port: previewPort,
       strictPort: true,
       fs: { allow: [fileURLToPath(root)] },
     },

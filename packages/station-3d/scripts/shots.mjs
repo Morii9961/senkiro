@@ -9,6 +9,8 @@ const requireFromWeb = createRequire(new URL('apps/web/package.json', workspace)
 const { chromium } = requireFromWeb('@playwright/test');
 
 const args = process.argv.slice(2);
+/** Same override as `preview.mjs`, so a capture can target a second preview server. */
+const previewOrigin = `http://127.0.0.1:${Number(process.env.SENKIRO_PREVIEW_PORT ?? 27531)}/`;
 const tag = args[args.indexOf('--tag') + 1];
 assert(args.includes('--tag') && /^[\w-]+$/.test(tag ?? ''), 'Supply --tag <name>');
 const requestedHub = args.find((arg) => arg.startsWith('--hub='))?.slice(6) ?? 'kyoto';
@@ -164,7 +166,7 @@ async function capture(page, hub, name, options, hubData) {
     query.set('selected', `sk:place:${hub}:${hubData[2]}`);
   }
   try {
-    await page.goto(new URL(`?${query}`, 'http://127.0.0.1:27531/').href);
+    await page.goto(new URL(`?${query}`, previewOrigin).href);
     await page.waitForFunction(() => Boolean(window.__stationPreview));
     await page.evaluate(() => window.__stationPreview.ready);
     await stage(page, options.action, hub, hubData);
