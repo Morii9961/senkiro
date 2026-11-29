@@ -12,7 +12,8 @@ const datasets = new Map([
   ['umeda', umedaHubDataset],
   ['shinjuku', shinjukuHubDataset],
 ]);
-const dataset = datasets.get(parameters.get('hub') ?? '') ?? kyotoHubDataset;
+const hub = parameters.get('hub') ?? location.pathname.split('/').find(Boolean) ?? 'kyoto';
+const dataset = datasets.get(hub) ?? kyotoHubDataset;
 const requestedLocale = parameters.get('locale');
 const locale: Locale =
   requestedLocale === 'ja' || requestedLocale === 'en' ? requestedLocale : 'zh-CN';

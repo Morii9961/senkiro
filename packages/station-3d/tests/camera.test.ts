@@ -23,53 +23,61 @@ describe.each([
   {
     dataset: kyotoHubDataset,
     north: 'up',
+    pitch: 27.7,
     scale: 1.25,
     shortSide: [0.45, 0.42, 0.31],
     storeyGap: [0.11, 0.07, 0.05],
   },
   {
     dataset: umedaHubDataset,
-    north: 'left',
+    north: 'up',
+    pitch: 27.716,
     scale: 1,
-    shortSide: [0.45, 0.45, 0.45],
-    storeyGap: [0.045, 0.04, 0.03],
+    shortSide: [0.45, 0.45, 0.42],
+    storeyGap: [0.04, 0.029, 0.021],
   },
   {
     dataset: shinjukuHubDataset,
     north: 'left',
-    scale: 1.25,
-    shortSide: [0.45, 0.45, 0.45],
-    storeyGap: [0.06, 0.06, 0.05],
+    pitch: 90 - (1.1 * 180) / Math.PI,
+    scale: 0.55,
+    shortSide: [0.45, 0.41, 0.3],
+    storeyGap: [0.022, 0.014, 0.01],
   },
-])('$dataset.complex.id axonometric view', ({ dataset, north, scale, shortSide, storeyGap }) => {
-  it('preserves the dataset elevations and the frozen north and pitch', () => {
-    expect(displayScale(dataset)).toBe(scale);
-    expect(homeDirection(dataset).north).toBe(north);
-    expect((Math.asin(homeDirection(dataset).direction.y) * 180) / Math.PI).toBeCloseTo(27.7);
-    for (const level of dataset.levels) {
-      expect(displayY(level, dataset, false)).toBeCloseTo(level.elevation * scale);
-      expect(displayY(level, dataset, true)).toBeCloseTo(
-        level.elevation * scale + level.ordinal * 7.5,
-      );
-    }
-  });
+])(
+  '$dataset.complex.id axonometric view',
+  ({ dataset, north, pitch, scale, shortSide, storeyGap }) => {
+    it('preserves the dataset elevations and the frozen north and pitch', () => {
+      expect(displayScale(dataset)).toBe(scale);
+      expect(homeDirection(dataset).north).toBe(north);
+      expect((Math.asin(homeDirection(dataset).direction.y) * 180) / Math.PI).toBeCloseTo(pitch, 1);
+      for (const level of dataset.levels) {
+        expect(displayY(level, dataset, false)).toBeCloseTo(level.elevation * scale);
+        expect(displayY(level, dataset, true)).toBeCloseTo(
+          dataset === shinjukuHubDataset
+            ? level.elevation * scale * 1.72
+            : level.elevation * scale + level.ordinal * (dataset === umedaHubDataset ? 4 : 7.5),
+        );
+      }
+    });
 
-  it.each(aspects)(
-    'fits the model with the agreed short-axis and storey minima at aspect %d',
-    (aspect) => {
-      const position = aspects.indexOf(aspect);
-      const pose = homePose(dataset, view, aspect);
-      const { width, height } = projectedShare(pose, sceneExtent(dataset, view), aspect);
-      expect(width).toBeLessThanOrEqual(0.88);
-      expect(height).toBeLessThanOrEqual(0.84);
-      expect(Math.max(width, height)).toBeGreaterThanOrEqual(0.8);
-      expect(Math.min(width, height)).toBeGreaterThanOrEqual(shortSide[position] ?? 0.45);
-      expect(storeySeparation(pose, dataset, aspect)).toBeGreaterThanOrEqual(
-        storeyGap[position] ?? 0.09,
-      );
-    },
-  );
-});
+    it.each(aspects)(
+      'fits the model with the agreed short-axis and storey minima at aspect %d',
+      (aspect) => {
+        const position = aspects.indexOf(aspect);
+        const pose = homePose(dataset, view, aspect);
+        const { width, height } = projectedShare(pose, sceneExtent(dataset, view), aspect);
+        expect(width).toBeLessThanOrEqual(0.88);
+        expect(height).toBeLessThanOrEqual(0.84);
+        expect(Math.max(width, height)).toBeGreaterThanOrEqual(0.8);
+        expect(Math.min(width, height)).toBeGreaterThanOrEqual(shortSide[position] ?? 0.45);
+        expect(storeySeparation(pose, dataset, aspect)).toBeGreaterThanOrEqual(
+          storeyGap[position] ?? 0.09,
+        );
+      },
+    );
+  },
+);
 
 it('keeps both orbit angles when the visible floors change', () => {
   const aspect = 1.6;

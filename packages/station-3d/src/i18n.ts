@@ -36,6 +36,11 @@ const STRINGS = {
     en: 'Schematic plan. Coordinates are not surveyed.',
   },
   mapLegend: { 'zh-CN': '图例', ja: '凡例', en: 'Legend' },
+  schematicPassage: {
+    'zh-CN': '已核实连通 · 走向示意',
+    ja: '確認済み接続 · 経路は模式図',
+    en: 'Verified connection · schematic alignment',
+  },
   section: { 'zh-CN': '区段', ja: '区画', en: 'Section' },
   northUnknown: {
     'zh-CN': '方位未核实',

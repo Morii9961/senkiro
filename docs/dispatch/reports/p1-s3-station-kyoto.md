@@ -3,9 +3,9 @@
 - **Status**: `READY_FOR_MERGE`
 - **Branch**: `feat/p1-station-kyoto`
 - **Base Commit**: `e8664862f19c11f03d92af032faec7f3dd144468`，通过 `b807abc` 合入。
-- **Head Commit**: 本报告所在的 R9 提交。R8 为 `295b660`。
+- **Head Commit**: 本报告所在的三站补充提交。京都 R9 为 `0070fb2`。
 - **Model Used**: Codex (GPT-6)
-- **范围**: 京都四社的数据包、独立预览与共用渲染组件。梅田和新宿只覆盖既有全仓回归，专项视觉验收按用户更正取消。
+- **范围**: 京都四社的数据包、独立预览与共用渲染组件。按用户后续要求补充梅田调整和新宿 Lab C 样式迁移。
 
 ## 1. Owned Paths Check
 
@@ -29,6 +29,7 @@ packages/data-stations/src/kyoto/public-bus.ts
 packages/data-stations/src/kyoto/sources.ts
 packages/data-stations/src/kyoto/subway.ts
 packages/data-stations/src/kyoto/unconfirmed.ts
+packages/data-stations/src/umeda.ts
 packages/data-stations/tests/kyoto.test.ts
 packages/fare-engine/src/pack.ts
 packages/fare-engine/src/route.ts
@@ -98,7 +99,7 @@ packages/station-3d/tests/theme.test.ts
 | 步骤 | 状态 | 提交 | 检查与前后证据 |
 | --- | --- | --- | --- |
 | R0 工装与同步 | 完成 | `60e2b58` | 离线冻结安装与同步基线的全仓检查通过，基线单测 423 项。`r3-00-before` 保存京都 22 个用例。 |
-| R1 命名 | 完成 | `167e8a1` | 更新京都旅客番线名称。用 `r3-00-before` 与 `r3-02-before` 对照。撤销早期的梅田单行名称改动后，最终净差异为 0。 |
+| R1 命名 | 完成 | `167e8a1` | 更新京都旅客番线名称。用 `r3-00-before` 与 `r3-02-before` 对照。梅田的英文夹层名称在三站补充阶段纳入。 |
 | R2 相机 | 完成 | `7c0ee8c` | `station-3d` 测试 72 项。正交入框、固定角度及比例分档。`r3-02-before` → `r3-02-after`。 |
 | R3 材质 | 完成 | `4a7033a` | 包检查、构建、测试 74 项。浅暖材质、拼缝、描边和接地阴影。`r3-02-after` → `r3-03-kyoto-after`。 |
 | R4 建筑剖切 | 完成 | `2fbb6b9` | 包检查、构建、测试 73 项。单层去掉其他层的填充，按规则绘制开口和设施。`r3-03-kyoto-after` → `r3-04-kyoto-after`。 |
@@ -106,7 +107,7 @@ packages/station-3d/tests/theme.test.ts
 | R6 3D 标签 | 完成 | `bcef03a` | 包检查、构建、测试 77 项。三语首屏与缩放标签。`r3-05-kyoto-after` → `r3-06-kyoto-after`。 |
 | R7 2D 平面 | 完成 | `c051803` | 包检查、构建、测试 78 项。图标、番线胶囊、点位钳制和完整名称。`r3-06-kyoto-after` → `r3-07-kyoto-after`。 |
 | R8 导视界面 | 完成 | `295b660` | 包检查、类型检查、构建、测试 80 项。在 1200／896／512 px 复拍。`r3-07-kyoto-after` → `r3-08-kyoto-after`。 |
-| R9 交付 | 完成 | 本提交 | 修正共用地图的罗盘标识，使每张平面图仅有一个舞台罗盘。全仓检查、构建、测试与 E2E 通过。`r3-08-kyoto-after` → `r3-final`。 |
+| R9 京都交付 | 完成 | `0070fb2` | 修正共用地图的罗盘标识，使每张平面图仅有一个舞台罗盘。全仓检查、构建、测试与 E2E 通过。`r3-08-kyoto-after` → `r3-final`。 |
 
 包检查、类型检查、构建及单测分别通过 `pnpm --filter @senkiro/station-3d check`、`typecheck`、`build`、`test` 执行。截图目录记录每个里程碑用于对照的实际画面。
 
@@ -190,13 +191,29 @@ packages/station-3d/tests/theme.test.ts
 - 窄画布优先放完整模型，低优先级标签随可用面积减少。512 px 下的画布和导视分栏规则可独立从 CSS 容器查询调整。
 - 京都旋转后的 B2F 平面图北针指右，方向来自 `planNorth` 和实际旋转，保留数据给出的朝向。
 - 剖切保留当前层的垂直设施落点，并隐藏其他层楼板。双层聚焦只保留起止层，在同层步骤只保留一层。
-- R8 截图取景初测纳入了新画布浮层。截图工装改为暂时隐藏浮层再采样，保留含浮层的完整交付图。核验的 22 张只包含京都。
+- R8 截图取景初测纳入了新画布浮层。截图工装改为暂时隐藏浮层再采样，保留含浮层的完整交付图。京都阶段核验 22 张。三站补充阶段复拍完整矩阵。
 
 ### 未做事项
 
-- 梅田、新宿专项实拍及设计调优已取消。共享图层的既有生产回归随全仓 E2E 验证。
 - 京都通过独立预览验收。生产 Web 仍显示京都建设中入口，接入属于 `apps/web` 的后续任务。 [京都预览](http://127.0.0.1:27531/kyoto/)
 - 铁路设施形状、距离、时间与实时电梯状态未现场测量。距离和步行时间继续保留 `null`。
+
+### 梅田与新宿补充验收
+
+- 新宿迁入 Lab C 的取景方向（极角 1.1、方位角 −0.36 弧度）、层高比例 0.55、默认展开比例和付费区材质。站名锚点采用 Lab C 的站属区域几何中心及最高层，首屏恢复全部 10 座车站标识。相机仍使用共享正交取景与既有交互。
+- 梅田使用 Lab B 的相机方向及 5／9 的常规和展开层距。统一深浅付费区色相，英文夹层使用 M2F。B1F 虚线标出已核实的闸外通路，如 Whity、Diamor 和北新地一带。虚线表达连通关系，走向为示意，沿用原路由图。
+- 两座 Lab 只通过 Git 只读命令取得参考。仓库实际改动位于 `feat/p1-station-kyoto` 的授权路径。两站前后都在同一独立预览工装拍摄。
+
+| 车站 | 硬件 WebGL2 截图 | 深色首屏取景 | 深色 L* 中位／5% 分位 | 首屏标签 | 单层／全景／路线绘制调用 |
+| --- | ---: | --- | --- | --- | --- |
+| 京都 | 22 | 87.4% × 57.0% | 78／41 | 12，覆盖 4 站 | 4／4／9 |
+| 梅田 | 16 | 88.0% × 76.6% | 74／37 | 16，覆盖 7 站 | 3／4／9 |
+| 新宿 | 16 | 87.7% × 54.4% | 71／41 | 18，覆盖 10 站 | 4／4／9 |
+
+- `pnpm --filter @senkiro/station-3d shots -- --hub=all --tag r3-all-first` 退出 0，54 张、0 项失败。改前图在 `r3-umeda-before` 和 `r3-shinjuku-before`。Lab 参考图分别使用 `ref/lab-b`、`ref/lab-c`，两站 32 张最终图已逐张检查，审片总览在 `r3-all-first/{umeda,shinjuku}-review.png`。
+- M3 按两座 Lab 的取景与层距复测。比例 1.6／1／0.75 时，梅田的最小投影间距为 4.18%／2.93%／2.20%，新宿为 2.28%／1.42%／1.07%。新宿以 Lab C 的紧凑层叠还原为准。M8 实查两站 B1F，梅田 22 块、新宿 111 块可见楼板均属于活动层。
+- 梅田全景 33,996、路线 35,732 三角形。新宿全景 100,860、路线 101,996 三角形。两站的最大标签覆盖率分别为 15.29% 和 15.72%，零交叠。新宿深色 L* 中位数由 60 升至 71，同机位材质最大色相差为 5.12°。
+- 本次 `pnpm check`（315 文件、10 个类型检查任务）、`pnpm build`（10 个任务）、`pnpm test`（446 项、17 个任务）、`pnpm test:e2e`（20/20）均通过。 [梅田预览](http://127.0.0.1:27531/umeda/) · [新宿预览](http://127.0.0.1:27531/shinjuku/)
 
 ## 4. Contract Requests (if any)
 

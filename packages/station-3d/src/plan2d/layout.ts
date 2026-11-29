@@ -154,7 +154,11 @@ export function floorsTopDown(levels: readonly StationLevel[]): number[] {
 }
 
 /** The label printed for a floor: the most common operator label on that ordinal. */
-export function floorLabel(levels: readonly StationLevel[], ordinal: number): string {
+export function floorLabel(
+  levels: readonly StationLevel[],
+  ordinal: number,
+  locale?: Locale,
+): string {
   const counts = new Map<string, number>();
   for (const level of levels) {
     if (level.ordinal === ordinal) {
@@ -169,7 +173,12 @@ export function floorLabel(levels: readonly StationLevel[], ordinal: number): st
       bestCount = count;
     }
   }
-  return best;
+  const matching =
+    locale && levels.find((level) => level.ordinal === ordinal && level.label === best);
+  // Mezzanines can have different localized abbreviations. Preserve the canonical labels for URL params.
+  return matching && locale && !Number.isInteger(ordinal)
+    ? (nameText(matching.names, locale) ?? best)
+    : best;
 }
 
 export function floorLayout(

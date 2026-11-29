@@ -3,6 +3,7 @@ import type { Vector3 } from 'three';
 import { linkKindLabel, nameText, t } from '../i18n.ts';
 import { floorLabel } from '../plan2d/layout.ts';
 import type { StationSelectionId } from '../plan2d/StationPlan2D.tsx';
+import { footprintBounds } from '../planGeometry.ts';
 
 export type Tier = 0 | 1 | 2;
 export type LabelKind =
@@ -83,12 +84,22 @@ export function buildLabelCandidates(dataset: StationHubDataset, view: LabelView
       .map((color) => ({ label: '', color }));
 
   const visiblePlaces = dataset.places.filter((place) => anchors.has(place.id));
+  const usesLabCLabels = dataset.complex.id === 'sk:complex:kanto:shinjuku';
   if (tier < 2) {
     for (const station of dataset.stations) {
-      const platform = visiblePlaces
-        .filter((place) => place.stationId === station.id && place.kind === 'platform')
+      const areas = visiblePlaces.filter(
+        (place) =>
+          place.stationId === station.id && place.kind !== 'entrance' && place.kind !== 'landing',
+      );
+      const platform = areas
+        .filter((place) => place.kind === 'platform')
         .sort((a, b) => extentArea(b) - extentArea(a))[0];
-      const model = platform && anchors.get(platform.id);
+      const model = platform && anchors.get(platform.id)?.clone();
+      const bounds = usesLabCLabels && footprintBounds(areas.flatMap(({ footprint }) => footprint));
+      if (model && bounds) {
+        const top = Math.max(...areas.flatMap(({ id }) => anchors.get(id)?.y ?? []));
+        model.set((bounds.x0 + bounds.x1) / 2, top + 2.4, (bounds.z0 + bounds.z1) / 2);
+      }
       const title = nameText(station.names, locale);
       if (!model || !title) {
         continue;
@@ -101,8 +112,8 @@ export function buildLabelCandidates(dataset: StationHubDataset, view: LabelView
           service.set(label, { label, color: line.color });
         }
       }
-      const chips = [...service.values()].slice(0, 4);
-      if (service.size > 4) {
+      const chips = usesLabCLabels ? [] : [...service.values()].slice(0, 4);
+      if (!usesLabCLabels && service.size > 4) {
         chips.push({ label: `+${service.size - 4}`, color: '' });
       }
       candidates.push({ key: station.id, title, chips, model, rank: 180, kind: 'station' });
@@ -128,7 +139,7 @@ export function buildLabelCandidates(dataset: StationHubDataset, view: LabelView
   for (const [ordinal, model] of ordinalMarks) {
     candidates.push({
       key: `floor:${ordinal}`,
-      title: floorLabel(dataset.levels, ordinal),
+      title: floorLabel(dataset.levels, ordinal, locale),
       chips: [],
       kind: 'floor',
       model,

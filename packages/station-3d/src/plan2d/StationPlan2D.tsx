@@ -111,6 +111,7 @@ export function StationPlan2D({
     [dataset, floors],
   );
   const layout = layouts.get(floor) ?? floorLayout(dataset, floor);
+  const umedaUnderpass = dataset.complex.id === 'sk:complex:kansai:osaka-umeda' && floor === -1;
   const scaleCap = useMemo(() => {
     const candidates = [...layouts.values()].filter(
       (plan) =>
@@ -149,7 +150,7 @@ export function StationPlan2D({
   const titles = panelTitles(dataset, panelPlaces, locale);
   const activeLevels = new Set(layout.levels.map(({ id }) => id));
   const north = northVector(layout.rotated, planNorth);
-  const label = floorLabel(dataset.levels, floor);
+  const label = floorLabel(dataset.levels, floor, locale);
   const selected =
     layout.places.find(({ id }) => id === selectedId) ??
     dataset.links.find(({ id }) => id === selectedId);
@@ -643,6 +644,43 @@ export function StationPlan2D({
     const { ordinary, fallback } = labels(places, projection, bank, strokes);
     const drawing = (
       <>
+        {umedaUnderpass
+          ? dataset.links.flatMap((link) => {
+              if (
+                link.kind !== 'passage' ||
+                link.connection !== 'verified' ||
+                !ids.has(link.fromPlaceId) ||
+                !ids.has(link.toPlaceId)
+              ) {
+                return [];
+              }
+              const from = placeById.get(link.fromPlaceId);
+              const to = placeById.get(link.toPlaceId);
+              if (!from || !to || from.fareZone !== 'unpaid' || to.fareZone !== 'unpaid') {
+                return [];
+              }
+              const [a, b] = linkPorts(link, from, to);
+              if (Math.hypot(a.x - b.x, a.z - b.z) < 0.5) {
+                return [];
+              }
+              const start = projection.point(a);
+              const end = projection.point(b);
+              return (
+                <line
+                  key={link.id}
+                  data-plan-connection={link.id}
+                  x1={start.x}
+                  y1={start.y}
+                  x2={end.x}
+                  y2={end.y}
+                  stroke={palette.mutedText}
+                  strokeWidth={1.4}
+                  strokeDasharray="3 3"
+                  pointerEvents="none"
+                />
+              );
+            })
+          : null}
         {places
           .filter(({ kind }) => kind !== 'entrance' && kind !== 'landing')
           .map((place) => area(place, projection))}
@@ -778,7 +816,7 @@ export function StationPlan2D({
                 data-route-floor={routeFloors.has(ordinal) ? '' : undefined}
                 onClick={() => onFloorChange?.(ordinal)}
               >
-                {floorLabel(dataset.levels, ordinal)}
+                {floorLabel(dataset.levels, ordinal, locale)}
               </button>
             ))}
           </div>
@@ -900,6 +938,14 @@ export function StationPlan2D({
           </span>
         )}
         <ul>
+          {umedaUnderpass ? (
+            <li>
+              <svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true">
+                <path d="M0 6h16" stroke="currentColor" strokeDasharray="3 3" strokeWidth={1.4} />
+              </svg>
+              {t(locale, 'schematicPassage')}
+            </li>
+          ) : null}
           {ACCESS_KINDS.map((kind) => (
             <li key={kind}>
               <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">

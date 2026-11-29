@@ -165,7 +165,13 @@ export class StationLabels {
     const seen = new Map<string, { x: number; y: number }[]>();
     const present = new Map<string, HTMLDivElement>();
     const maxLabels =
-      tier === 0 ? (state.dataset.complex.id === 'sk:complex:kansai:kyoto' ? 12 : 18) : 32;
+      tier > 0
+        ? 32
+        : state.dataset.stations.length <= 4
+          ? 12
+          : state.dataset.stations.length <= 7
+            ? 16
+            : 18;
     const maxWidth = Math.min(220, Math.floor(width * 0.5));
     for (const item of items) {
       const { x, y, z } = project(item.model);

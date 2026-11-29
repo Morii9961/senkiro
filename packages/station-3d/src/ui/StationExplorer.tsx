@@ -263,7 +263,7 @@ function HubExplorer({
     if (ordinal === null) {
       return t(locale, 'allFloors');
     }
-    const fallback = floorLabel(dataset.levels, ordinal);
+    const fallback = floorLabel(dataset.levels, ordinal, locale);
     const entry = isKyoto && dataset.levels.find((level) => level.ordinal === ordinal);
     return (entry ? nameText(entry.names, locale) : null) ?? fallback;
   };

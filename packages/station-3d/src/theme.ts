@@ -123,16 +123,17 @@ export const OPERATOR_TINTS: Readonly<Record<string, readonly [light: string, da
   'jr-central': ['#d6c8e6', '#cab6e1'],
   kintetsu: ['#ebc4c8', '#e7b1b6'],
   'kyoto-subway': ['#bcdcc8', '#aad7bb'],
-  'osaka-metro': ['#b5c8ca', '#42565b'],
-  hankyu: ['#c5b9c2', '#5d4f5a'],
-  hanshin: ['#babed0', '#4a5064'],
-  keihan: ['#bdc4b4', '#50584a'],
-  'jr-east': ['#bec6b5', '#505b4b'],
-  keio: ['#c6bccc', '#5a4f63'],
-  odakyu: ['#b8c5cd', '#475768'],
-  'tokyo-metro': ['#b9c6cf', '#475767'],
-  toei: ['#c3c7b7', '#545b4b'],
-  seibu: ['#cac4b4', '#5c5749'],
+  'osaka-metro': ['#b5c8ca', '#a7bdc0'],
+  hankyu: ['#d8c3ce', '#cbb5c1'],
+  hanshin: ['#c8c4dc', '#bcb8d0'],
+  keihan: ['#bdc4b4', '#b0b8a5'],
+  // The original Lab C material pairs retain the operator hue on the dark table.
+  'jr-east': ['#bfd8cf', '#b2cfc4'],
+  keio: ['#d8c6de', '#cfbad6'],
+  odakyu: ['#c2d0ea', '#b5c5e4'],
+  'tokyo-metro': ['#eac6c1', '#e2b9b3'],
+  toei: ['#cde1bd', '#c0d8ae'],
+  seibu: ['#bfe0e2', '#b0d6d9'],
 };
 
 export function zoneFill(palette: StationPalette, zone: FareZone, isPlatform: boolean): string {

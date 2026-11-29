@@ -41,6 +41,9 @@ function storeys(dataset: StationHubDataset) {
 }
 
 export function displayScale(dataset: StationHubDataset) {
+  if (dataset.complex.id === 'sk:complex:kanto:shinjuku') {
+    return 0.55;
+  }
   const levels = storeys(dataset);
   const gaps = levels.slice(1).flatMap((level, i) => {
     const prior = levels[i];
@@ -58,10 +61,32 @@ export function displayY(
   exploded: boolean,
   scale = displayScale(dataset),
 ) {
-  return level ? level.elevation * scale + (exploded ? level.ordinal * 7.5 : 0) : 0;
+  if (!level) {
+    return 0;
+  }
+  const elevation = level.elevation * scale;
+  if (!exploded) {
+    return elevation;
+  }
+  if (dataset.complex.id === 'sk:complex:kanto:shinjuku') {
+    // Lab C's default explode slider uses 0.3 with a gain of 2.4.
+    return elevation * (1 + 0.3 * 2.4);
+  }
+  return (
+    elevation + level.ordinal * (dataset.complex.id === 'sk:complex:kansai:osaka-umeda' ? 4 : 7.5)
+  );
 }
 
 export function homeDirection(dataset: StationHubDataset) {
+  if (dataset.complex.id === 'sk:complex:kanto:shinjuku') {
+    return {
+      north: 'left',
+      direction: new Vector3().setFromSphericalCoords(1, 1.1, -0.36),
+    } as const;
+  }
+  if (dataset.complex.id === 'sk:complex:kansai:osaka-umeda') {
+    return { north: 'up', direction: new Vector3(53, 67, 116).normalize() } as const;
+  }
   const levels = new Map(dataset.levels.map(({ id, ordinal }) => [id, ordinal]));
   const area = new Map<number, number>();
   for (const place of dataset.places) {
