@@ -44,10 +44,16 @@ export interface StationExplorerProps {
   onLevelChange?: (level: string | null) => void;
   stepFree?: boolean;
   onStepFreeChange?: (stepFree: boolean) => void;
+  onSceneFrame?: SceneFrameListener;
   onNavigateExternalLine?: (lineId: SkId<'line'>) => void;
 }
 
+type SceneFrameListener = NonNullable<
+  ConstructorParameters<typeof StationSceneController>[1]
+>['onFrame'];
+
 interface ViewportProps {
+  onSceneFrame: SceneFrameListener;
   dataset: StationHubDataset;
   locale: Locale;
   theme: StationTheme;
@@ -63,6 +69,7 @@ interface ViewportProps {
 
 function StationViewport({
   dataset,
+  onSceneFrame,
   locale,
   theme,
   floor,
@@ -77,11 +84,16 @@ function StationViewport({
   const host = useRef<HTMLDivElement>(null);
   const select = useEffectEvent(onSelect);
   const unavailable = useEffectEvent(onUnavailable);
+  const reportFrame = useEffectEvent(onSceneFrame ?? (() => {}));
+  const inspectFrames = onSceneFrame !== undefined;
   useEffect(() => {
     if (!host.current) {
       return;
     }
-    const scene = new StationSceneController(host.current, { onSelect: (id) => select(id) });
+    const scene = new StationSceneController(host.current, {
+      onSelect: (id) => select(id),
+      ...(inspectFrames ? { onFrame: (stats) => reportFrame(stats) } : {}),
+    });
     if (!scene.getState().webglAvailable) {
       scene.dispose();
       unavailable();
@@ -92,7 +104,7 @@ function StationViewport({
       sceneRef.current = null;
       scene.dispose();
     };
-  }, [sceneRef]);
+  }, [sceneRef, inspectFrames]);
   useEffect(() => {
     sceneRef.current?.setDataset(dataset);
     sceneRef.current?.setActiveLevel(floor);
@@ -127,6 +139,7 @@ function HubExplorer({
   stepFree: stepFreeProp,
   onStepFreeChange,
   onNavigateExternalLine,
+  onSceneFrame,
 }: StationExplorerProps) {
   const sceneRef = useRef<StationSceneController>(null);
   const [view, setView] = useState<'3d' | '2d'>('3d');
@@ -319,6 +332,7 @@ function HubExplorer({
           ) : null}
           {sceneVisible ? (
             <StationViewport
+              onSceneFrame={onSceneFrame}
               dataset={dataset}
               locale={locale}
               theme={theme}

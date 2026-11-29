@@ -32,7 +32,9 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "lint": "biome lint --error-on-warnings .",
     "check": "biome check --error-on-warnings .",
-    "test": "vitest run"
+    "test": "vitest run",
+    "preview:hubs": "node scripts/preview.mjs",
+    "shots": "node scripts/shots.mjs"
   },
   "dependencies": {
     "@senkiro/contracts": "workspace:*"

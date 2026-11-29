@@ -1,0 +1,103 @@
+import type { Locale } from '@senkiro/contracts';
+import { kyotoHubDataset } from '@senkiro/data-stations/kyoto';
+import { shinjukuHubDataset } from '@senkiro/data-stations/shinjuku';
+import { umedaHubDataset } from '@senkiro/data-stations/umeda';
+import { useEffect, useState } from 'react';
+import { createRoot } from 'react-dom/client';
+import { StationExplorer, t } from '../src/index.ts';
+
+const parameters = new URLSearchParams(location.search);
+const datasets = new Map([
+  ['kyoto', kyotoHubDataset],
+  ['umeda', umedaHubDataset],
+  ['shinjuku', shinjukuHubDataset],
+]);
+const dataset = datasets.get(parameters.get('hub') ?? '') ?? kyotoHubDataset;
+const requestedLocale = parameters.get('locale');
+const locale: Locale =
+  requestedLocale === 'ja' || requestedLocale === 'en' ? requestedLocale : 'zh-CN';
+const theme = parameters.get('theme') === 'dark' ? 'dark' : 'light';
+const requestedWidth = Number(parameters.get('width') ?? 1200);
+const width = requestedWidth > 0 && Number.isFinite(requestedWidth) ? requestedWidth : 1200;
+const view = parameters.get('view') === '2d' ? '2d' : '3d';
+
+const host = document.querySelector<HTMLElement>('#preview');
+if (!host) {
+  throw new Error('Station preview root is missing');
+}
+host.style.width = `${width}px`;
+document.body.dataset.theme = theme;
+document.documentElement.style.colorScheme = theme;
+
+type SceneFrame = Readonly<{ drawCalls: number; triangles: number }>;
+let frame: SceneFrame | null = null;
+const rectangle = (element: Element) => {
+  const { x, y, width, height } = element.getBoundingClientRect();
+  return { x, y, width, height };
+};
+const labels = () => [...host.querySelectorAll('[data-station-label]')];
+const canvas = () => host.querySelector('[data-station-viewport] canvas');
+const preview = {
+  ready: new Promise<void>((resolve) => {
+    function check() {
+      const root = host.querySelector('[data-station-explorer]');
+      if (root?.getAttribute('data-view') === view && (view === '2d' || (frame && canvas()))) {
+        resolve();
+      } else {
+        requestAnimationFrame(check);
+      }
+    }
+    requestAnimationFrame(check);
+  }),
+  setLabelsVisible(visible: boolean) {
+    const overlay = host.querySelector<HTMLElement>('[data-station-labels]');
+    if (overlay) {
+      overlay.style.visibility = visible ? '' : 'hidden';
+    }
+  },
+  stationIds: dataset.stations.map(({ id }) => id),
+  labelRectangles() {
+    return labels().map((label) => ({
+      ...rectangle(label),
+      id: label.getAttribute('data-station-label'),
+    }));
+  },
+  canvasRectangle() {
+    const element = canvas();
+    return element ? rectangle(element) : null;
+  },
+  stats(): SceneFrame | null {
+    return frame;
+  },
+};
+Object.assign(window, { __stationPreview: preview });
+
+function Preview() {
+  const [level, setLevel] = useState(parameters.get('level'));
+  const [selectedId, setSelectedId] = useState(parameters.get('selected'));
+  useEffect(() => {
+    if (view === '2d') {
+      const label = t(locale, 'view2d');
+      const button = [...document.querySelectorAll('button')].find(
+        (item) => item.textContent?.trim() === label,
+      );
+      button?.click();
+    }
+  }, []);
+  return (
+    <StationExplorer
+      dataset={dataset}
+      theme={theme}
+      locale={locale}
+      level={level}
+      onLevelChange={setLevel}
+      selectedId={selectedId}
+      onSelect={setSelectedId}
+      onSceneFrame={(stats) => {
+        frame = stats;
+      }}
+    />
+  );
+}
+
+createRoot(host).render(<Preview />);

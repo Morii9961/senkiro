@@ -29,6 +29,7 @@ import { contactMaterial, deckMaterial } from './materials.ts';
 import { buildRoutePoints, routeMeshes, routeSegments } from './route3d.ts';
 
 interface SceneOptions {
+  onFrame?: (stats: Readonly<{ drawCalls: number; triangles: number }>) => void;
   onSelect?: (id: StationSelectionId | null) => void;
 }
 
@@ -520,6 +521,7 @@ export class StationSceneController {
     }
     this.framesRendered += 1;
     this.frame = null;
+    this.options.onFrame?.(this.getStats());
     if (this.focus) {
       this.invalidate();
     }

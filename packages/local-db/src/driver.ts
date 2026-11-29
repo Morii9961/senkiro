@@ -11,7 +11,6 @@ export type LocalDbPersistenceMode = WebPersistenceMode | 'memory' | 'native';
 
 export interface LocalDbDriver extends LocalDbConnection {
   readonly persistenceMode: LocalDbPersistenceMode;
-  readonly persistenceFallbackReason?: WebPersistenceFallbackReason;
   /** An exclusive transaction. Use the supplied connection for all queries in the callback. */
   transaction<T>(work: (connection: LocalDbConnection) => Promise<T>): Promise<T>;
   exportSQLite(): Promise<Uint8Array>;
@@ -32,6 +31,7 @@ export type SQLiteTransport = Pick<
 
 export interface ManagedSQLiteDriver<M extends LocalDbPersistenceMode> extends LocalDbDriver {
   readonly persistenceMode: M;
+  readonly persistenceFallbackReason?: WebPersistenceFallbackReason;
 }
 
 export function createManagedDriver<M extends LocalDbPersistenceMode>(
