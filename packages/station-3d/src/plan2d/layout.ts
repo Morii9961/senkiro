@@ -12,18 +12,21 @@
  * panels are not to scale, and the plan says so.
  */
 import type {
+  Locale,
   PlanPoint,
   PlanRect,
   PlatformSide,
   SkId,
+  StationHubDataset,
   StationLevel,
   StationPlace,
 } from '@senkiro/contracts';
 import { type IndoorGraphInput, isVerticalLinkKind } from '../graph/build.ts';
+import { nameText, t } from '../i18n.ts';
 
 export const DEFAULT_JOIN_GAP = 6;
 export const PANEL_MARGIN = 14;
-export const PANEL_HEAD = 26;
+export const PANEL_HEAD = 44;
 export const PANEL_GAP = 12;
 export const PANEL_MIN_W = 150;
 /** Exhaustive column partitions are tried up to this many blocks, then a single row. */
@@ -43,6 +46,53 @@ export interface FloorLayout {
   blockOfPlace: ReadonlyMap<SkId<'place'>, number>;
   /** Quarter turn applied to the whole floor (sheet x = −z, sheet y = x). */
   rotated: boolean;
+}
+
+export function panelTitles(
+  dataset: StationHubDataset,
+  panels: readonly (readonly StationPlace[])[],
+  locale: Locale,
+) {
+  const labels = panels.map((places) => {
+    const ids = new Set(places.map(({ stationId }) => stationId));
+    const names = [
+      ...new Set(
+        dataset.stations
+          .filter(({ id }) => ids.has(id))
+          .flatMap((station) => nameText(station.names, locale) ?? []),
+      ),
+    ];
+    const fallback = nameText(dataset.complex.names, locale) ?? t(locale, 'station');
+    const full = names.join(' · ') || fallback;
+    const title =
+      names.length <= 2
+        ? full
+        : locale === 'zh-CN'
+          ? `${names[0]}等 ${names.length} 站`
+          : locale === 'ja'
+            ? `${names[0]}ほか（全 ${names.length} 駅）`
+            : `${names[0]} + ${names.length - 1} stations`;
+    return { full, title };
+  });
+  const seen = new Set<string>();
+  return labels.map(({ full, title }, i) => {
+    if (labels.filter((label) => label.title === title).length <= 1) {
+      return { full, title };
+    }
+    const named = (panels[i] ?? [])
+      .filter(({ kind }) => kind !== 'entrance' && kind !== 'landing')
+      .map((place) => ({
+        name: nameText(place.names, locale),
+        area: place.footprint.reduce((sum, r) => sum + (r.x1 - r.x0) * (r.z1 - r.z0), 0),
+      }))
+      .filter(({ name }) => name !== null)
+      .sort((a, b) => b.area - a.area)[0]?.name;
+    const base = named ? `${title} · ${named}` : title;
+    const suffix = !named || seen.has(base) ? ` · ${t(locale, 'section')} ${i + 1}` : '';
+    const qualified = base + suffix;
+    seen.add(qualified);
+    return { full: full + (named ? ` · ${named}` : '') + suffix, title: qualified };
+  });
 }
 
 export function unionRect(a: PlanRect, b: PlanRect): PlanRect {

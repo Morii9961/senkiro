@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { act } from 'react';
 import { describe, expect, it, vi } from 'vitest';
+import { kyotoHubDataset } from '../../data-stations/src/kyoto.ts';
 import {
   buildIndoorGraph,
   findStationRoute,
@@ -62,6 +63,43 @@ describe('<StationPlan2D />', () => {
     selectedId: null,
   });
 
+  it('uses full Kyoto names, track badges, and pictograms on every floor', () => {
+    const dataset = kyotoHubDataset;
+    for (const activeFloor of floorsTopDown(dataset.levels)) {
+      const view = render(
+        <StationPlan2D {...base()} dataset={dataset} activeFloor={activeFloor} />,
+      );
+      const map = view.container;
+      expect(map.querySelector('[aria-label="Legend"]')).not.toBeNull();
+      expect(map.querySelector('svg[role="group"]')?.textContent).not.toMatch(
+        /…|\b(?:SEL|SE|SL)\b/,
+      );
+      expect(map.querySelectorAll('[data-plan-note] p')).toHaveLength(2);
+      const ids = new Set(
+        dataset.levels.filter(({ ordinal }) => ordinal === activeFloor).map(({ id }) => id),
+      );
+      expect(map.querySelectorAll('[data-plan-track-chip]')).toHaveLength(
+        dataset.places.filter(({ kind, levelId }) => kind === 'platform' && ids.has(levelId))
+          .length,
+      );
+      const titles = [...map.querySelectorAll('[data-plan-panel-header] strong')].map(
+        (el) => el.textContent,
+      );
+      expect(new Set(titles).size).toBe(titles.length);
+      for (const marker of map.querySelectorAll('[data-portal-place]')) {
+        const place = dataset.places.find(
+          ({ id }) => id === marker.getAttribute('data-portal-place'),
+        );
+        const x = Number(marker.getAttribute('data-portal-x'));
+        const z = Number(marker.getAttribute('data-portal-z'));
+        expect(place?.footprint.some((r) => x >= r.x0 && x <= r.x1 && z >= r.z0 && z <= r.z1)).toBe(
+          true,
+        );
+      }
+      view.unmount();
+    }
+  });
+
   it('draws the places of the active floor only', () => {
     const view = render(<StationPlan2D {...base()} />);
     const ids = [...view.container.querySelectorAll('[data-place-id]')].map((n) =>
@@ -120,7 +158,7 @@ describe('<StationPlan2D />', () => {
       place('isolated', 'a-1f', 'concourse', 'unpaid', { x0: 170, z0: 40, x1: 180, z1: 46 }),
     );
     const view = render(<StationPlan2D {...base()} dataset={hub} />);
-    const panels = [...view.container.querySelectorAll('svg')];
+    const panels = [...view.container.querySelectorAll('svg[role="group"]')];
     expect(panels).toHaveLength(2);
     const transforms = () =>
       panels.map((svg) => svg.querySelector('[data-plan-transform]')?.getAttribute('transform'));

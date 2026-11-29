@@ -22,6 +22,7 @@ function zoomAt(view: View, factor: number, x: number, y: number): View {
 export function PlanPanel({
   title,
   label,
+  hint,
   compass,
   width,
   height,
@@ -30,10 +31,12 @@ export function PlanPanel({
   canvas,
   command,
   children,
+  places,
   clear,
 }: {
   title: string;
   label: string;
+  hint: string;
   compass: ReactNode;
   width: number;
   height: number;
@@ -42,6 +45,7 @@ export function PlanPanel({
   canvas: string;
   command: ZoomCommand;
   children: ReactNode;
+  places: ReactNode;
   clear: () => void;
 }) {
   const element = useRef<SVGSVGElement>(null);
@@ -121,7 +125,10 @@ export function PlanPanel({
           borderBlockEnd: '1px solid var(--station-plan-outline)',
         }}
       >
-        <strong>{title}</strong>
+        <div>
+          <strong title={label}>{title}</strong>
+          <small style={{ display: 'block', opacity: 0.85, marginBlockStart: 2 }}>{hint}</small>
+        </div>
         {compass}
       </header>
       {/* biome-ignore lint/a11y/useSemanticElements: This SVG contains interactive map facilities. */}
@@ -158,6 +165,7 @@ export function PlanPanel({
           }
         }}
         onClick={clear}
+        onDoubleClick={() => setView(FIT)}
         onKeyDown={(event) => {
           if (event.key === 'Escape') {
             clear();
@@ -169,6 +177,7 @@ export function PlanPanel({
           {children}
         </g>
       </svg>
+      {places}
     </article>
   );
 }

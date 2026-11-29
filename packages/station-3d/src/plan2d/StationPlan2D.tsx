@@ -20,6 +20,7 @@ import {
   openingsFor,
   pointInRect,
 } from '../planGeometry.ts';
+import { trackRange } from '../scene/labelModel.ts';
 import { buildRoutePoints } from '../scene/route3d.ts';
 import { STATION_PALETTES, type StationTheme, zoneFill } from '../theme.ts';
 import styles from '../ui/StationExplorer.module.css';
@@ -34,8 +35,11 @@ import {
   type PanelProjection,
   panelGrid,
   panelProjection,
+  panelTitles,
 } from './layout.ts';
+import { PlacesList } from './PlacesList.tsx';
 import { PlanPanel, type ZoomCommand } from './PlanPanel.tsx';
+import { ACCESS_KINDS, type AccessKind, AccessSymbol } from './symbols.tsx';
 
 export type StationSelectionId = SkId<'place'> | SkId<'link'>;
 
@@ -57,7 +61,6 @@ export interface StationPlan2DProps {
   hideFloorPicker?: boolean;
 }
 
-const GLYPHS = { stairs: 'S', escalator: 'E', elevator: 'L' };
 const ZOOM = {
   'zh-CN': ['放大', '缩小', '重置平面图'],
   ja: ['拡大', '縮小', '平面図をリセット'],
@@ -81,16 +84,6 @@ function trackLine(rect: PlanRect, side: PlatformSide, gap: number): [PlanPoint,
     { x, z: rect.z0 },
     { x, z: rect.z1 },
   ];
-}
-
-function titleForPanel(dataset: StationHubDataset, places: StationPlace[], locale: Locale) {
-  const ids = new Set(places.map((place) => place.stationId));
-  const names = new Set(
-    dataset.stations
-      .filter((station) => ids.has(station.id))
-      .flatMap((station) => nameText(station.names, locale) ?? []),
-  );
-  return [...names].join(' · ') || nameText(dataset.complex.names, locale) || t(locale, 'station');
 }
 
 export function StationPlan2D({
@@ -140,6 +133,20 @@ export function StationPlan2D({
     [dataset, route],
   );
   const onRoute = new Set(route?.steps.map((step) => step.linkId));
+  const lines = new Map(dataset.lines.map(({ id, color }) => [id, color]));
+  const routeFloors = new Set(
+    routePoints.flatMap(
+      ({ levelId }) => dataset.levels.find(({ id }) => id === levelId)?.ordinal ?? [],
+    ),
+  );
+  const endpoints = [
+    { id: route?.steps[0]?.fromPlaceId, point: routePoints[0], label: t(locale, 'departure') },
+    { id: route?.steps.at(-1)?.toPlaceId, point: routePoints.at(-1), label: t(locale, 'arrival') },
+  ];
+  const panelPlaces = layout.blocks.map((block) =>
+    block.placeIds.flatMap((id) => placeById.get(id) ?? []),
+  );
+  const titles = panelTitles(dataset, panelPlaces, locale);
   const activeLevels = new Set(layout.levels.map(({ id }) => id));
   const north = northVector(layout.rotated, planNorth);
   const label = floorLabel(dataset.levels, floor);
@@ -230,16 +237,12 @@ export function StationPlan2D({
               const first = trackLine(extent, track.side, 0.36);
               const second = trackLine(extent, track.side, 0.92);
               const safety = trackLine(extent, track.side, -0.25);
+              const color =
+                track.services.flatMap(({ railLineId }) => lines.get(railLineId) ?? [])[0] ??
+                palette.track;
               return [
-                line(
-                  `${track.number}-rail`,
-                  ...first,
-                  projection,
-                  palette.track,
-                  0.9,
-                  track.number,
-                ),
-                line(`${track.number}-outer`, ...second, projection, palette.track, 0.9),
+                line(`${track.number}-rail`, ...first, projection, color, 1.5, track.number),
+                line(`${track.number}-outer`, ...second, projection, color, 1.5),
                 line(
                   `${track.number}-edge`,
                   ...safety,
@@ -325,13 +328,12 @@ export function StationPlan2D({
     const { shown, real } = accessPosition(place, bank);
     const p = projection.point(real);
     const kinds = new Set(bank.map(({ kind }) => kind));
-    const glyph =
-      place.kind === 'entrance'
-        ? '⇲'
-        : Object.entries(GLYPHS)
-            .filter(([kind]) => kinds.has(kind as StationLink['kind']))
-            .map(([, text]) => text)
-            .join('') || '·';
+    const marks: AccessKind[] =
+      place.kind === 'entrance' ? ['entrance'] : ACCESS_KINDS.filter((kind) => kinds.has(kind));
+    if (marks.length === 0) {
+      marks.push('landing');
+    }
+    const badgeWidth = 4 + marks.length * 13;
     const id = shown?.id ?? place.id;
     const title = shown
       ? (nameText(shown.names, locale) ?? linkKindLabel(locale, shown.kind))
@@ -361,27 +363,26 @@ export function StationPlan2D({
         style={{ cursor: 'pointer' }}
       >
         <rect
-          x={p.x - (glyph.length * 2.2 + 2)}
-          y={p.y - 5}
-          width={glyph.length * 4.4 + 4}
-          height={10}
-          rx={2.5}
+          x={p.x - badgeWidth / 2}
+          y={p.y - 8}
+          width={badgeWidth}
+          height={16}
+          rx={3}
           fill={fill}
           stroke={selectedId === id ? palette.selection : palette.panel}
           strokeWidth={1}
         />
-        <text
-          x={p.x}
-          y={p.y + 0.3}
-          dominantBaseline="central"
-          textAnchor="middle"
-          fontSize={6.8}
-          fontWeight={700}
-          fill={palette.background}
-          pointerEvents="none"
-        >
-          {glyph}
-        </text>
+        {marks.map((kind, index) => (
+          <g
+            key={kind}
+            data-plan-symbol={kind}
+            transform={`translate(${p.x - badgeWidth / 2 + 2 + index * 13} ${p.y - 6})`}
+            style={{ color: '#ffffff' }}
+            pointerEvents="none"
+          >
+            <AccessSymbol kind={kind} />
+          </g>
+        ))}
         <title>
           {bank.length > 1
             ? bank
@@ -418,12 +419,19 @@ export function StationPlan2D({
     bank: ReadonlyMap<SkId<'place'>, StationLink[]>,
     strokes: ReturnType<typeof course>,
   ) {
+    const fallback: StationPlace[] = [];
     const occupied = places.flatMap((place) => {
       const links = bank.get(place.id);
       if (!links && place.kind !== 'entrance' && place.kind !== 'landing') {
         return [];
       }
-      return [{ ...projection.point(accessPosition(place, links ?? []).real), width: 22 }];
+      return [
+        {
+          ...projection.point(accessPosition(place, links ?? []).real),
+          width: 5 + Math.max(1, links?.length ?? 0) * 13,
+          height: 16,
+        },
+      ];
     });
     const routeBounds = strokes.flatMap((stroke) =>
       stroke.flatMap((b, index) => {
@@ -440,99 +448,181 @@ export function StationPlan2D({
           : [];
       }),
     );
-    const sorted = places.toSorted(
+    const measure = (text: string, px: number) =>
+      [...text].reduce(
+        (sum, glyph) =>
+          sum + px * ((glyph.codePointAt(0) ?? 0) > 255 ? 1 : /[ ilI.]/.test(glyph) ? 0.34 : 0.66),
+        0,
+      );
+    const ordinary = [];
+    const ordered = places.toSorted(
       (a, b) => Number(b.kind === 'platform') - Number(a.kind === 'platform'),
     );
-    return sorted.flatMap((place) => {
+    for (const place of ordered) {
+      if (place.fareZone === 'roadway' || place.kind === 'landing') {
+        continue;
+      }
       const name = nameText(place.names, locale);
-      if (
-        !name ||
-        place.fareZone === 'roadway' ||
-        place.kind === 'landing' ||
-        place.kind === 'entrance'
-      ) {
-        return [];
+      const candidate = place.footprint
+        .map((rect) => ({ rect, box: projection.rect(rect) }))
+        .sort((a, b) => b.box.width * b.box.height - a.box.width * a.box.height)[0];
+      if (!name || !candidate || place.kind === 'entrance') {
+        fallback.push(place);
+        continue;
       }
-      const candidates = place.footprint
-        .map((rect) => ({
-          rect,
-          box: projection.rect(rect),
-        }))
-        .sort((a, b) => b.box.width * b.box.height - a.box.width * a.box.height);
-      const available = candidates.find(({ box }) => box.width >= 29 && box.height >= 12);
-      if (!available) {
-        return [];
-      }
-      const maxWidth = available.box.width - 8;
-      const characters = [...name];
-      const measure = (character: string) => character.codePointAt(0) ?? 0;
-      const widths = characters.map((character) =>
-        measure(character) > 255 ? 11.5 : /[ilI .·]/.test(character) ? 3.8 : 6.7,
-      );
-      let width = widths.reduce((sum, next) => sum + next, 0);
-      let text = name;
-      if (width > maxWidth) {
-        let count = 0;
-        width = 11.5;
-        for (const next of widths) {
-          if (width + next > maxWidth) {
-            break;
-          }
-          width += next;
-          count += 1;
+      const { rect, box } = candidate;
+      const origin = projection.point(center(rect));
+      if (place.kind === 'platform') {
+        const tracks = place.tracks ?? [];
+        const title = trackRange(tracks.map(({ number }) => number));
+        if (!title) {
+          fallback.push(place);
+          continue;
         }
-        if (count < 4) {
-          return [];
-        }
-        text = `${characters.slice(0, count).join('')}…`;
+        const colors = [
+          ...new Set(
+            tracks.flatMap((track) =>
+              track.services.flatMap(({ railLineId }) => lines.get(railLineId) ?? []),
+            ),
+          ),
+        ].slice(0, 4);
+        const textWidth = measure(title, 12);
+        const w = textWidth + colors.length * 9 + 12;
+        const position =
+          [0, -0.24, 0.24, -0.35, 0.35]
+            .map((offset) => ({
+              x: origin.x + (box.width >= box.height ? box.width * offset : 0),
+              y: origin.y + (box.width >= box.height ? 0 : box.height * offset),
+            }))
+            .find(
+              ({ x, y }) =>
+                !occupied.some(
+                  (other) =>
+                    Math.abs(other.x - x) < (other.width + w) / 2 + 3 &&
+                    Math.abs(other.y - y) < (other.height + 16) / 2 + 2,
+                ),
+            ) ?? origin;
+        const { x, y } = position;
+        occupied.push({ x, y, width: w, height: 16 });
+        ordinary.push(
+          <g
+            key={place.id}
+            transform={`translate(${x} ${y})`}
+            data-plan-track-chip={place.id}
+            pointerEvents="none"
+          >
+            <rect
+              x={-w / 2}
+              y={-8}
+              width={w}
+              height={16}
+              rx={4}
+              fill={palette.panel}
+              stroke={palette.panelBorder}
+            />
+            <text
+              x={-w / 2 + 6}
+              y={0}
+              dominantBaseline="central"
+              fontSize={12}
+              fontWeight={700}
+              fill={palette.text}
+            >
+              {title}
+            </text>
+            {colors.map((color, i) => (
+              <circle key={color} cx={-w / 2 + 9 + textWidth + i * 9} cy={0} r={3} fill={color} />
+            ))}
+          </g>,
+        );
+        fallback.push(place);
+        continue;
       }
-      const origin = projection.point(center(available.rect));
-      const lateral = Math.max(0, (available.box.width - width) / 2 - 4);
-      const p = [0, -12, 12, -24, 24]
+
+      const maxWidth = box.width - 8;
+      let content = [name];
+      let pixels = 12;
+      if (measure(name, pixels) > maxWidth) {
+        pixels = 11;
+        const splitAt = [...name].flatMap((character, i) =>
+          (locale === 'en' ? character === ' ' : i > 0) ? [i] : [],
+        );
+        const splits = splitAt
+          .map((i) => [name.slice(0, i).trimEnd(), name.slice(i).trimStart()])
+          .filter((pair) => pair.every((row) => measure(row, pixels) <= maxWidth))
+          .sort(
+            (a, b) =>
+              Math.max(...a.map((row) => measure(row, pixels))) -
+              Math.max(...b.map((row) => measure(row, pixels))),
+          );
+        const split = splits[0];
+        if (!split) {
+          fallback.push(place);
+          continue;
+        }
+        content = split;
+      }
+      const width = Math.max(...content.map((row) => measure(row, pixels)));
+      const height = 13 * content.length;
+      const lateral = Math.max(0, (box.width - width) / 2 - 4);
+      const point = [0, -12, 12, -24, 24]
         .flatMap((dy) =>
           [0, -lateral, lateral].map((dx) => ({ x: origin.x + dx, y: origin.y + dy })),
         )
         .find(
           ({ x, y }) =>
-            y >= available.box.y + 6 &&
-            y <= available.box.y + available.box.height - 6 &&
+            y - height / 2 >= box.y &&
+            y + height / 2 <= box.y + box.height &&
             !occupied.some(
-              (box) =>
-                Math.abs(y - box.y) < 11 && Math.abs(x - box.x) < (width + box.width) / 2 + 4,
+              (other) =>
+                Math.abs(y - other.y) < (height + other.height) / 2 + 3 &&
+                Math.abs(x - other.x) < (width + other.width) / 2 + 3,
             ) &&
             !routeBounds.some(
-              (line) =>
-                y + 8 > line.y0 &&
-                y - 8 < line.y1 &&
-                x + width / 2 + 4 > line.x0 &&
-                x - width / 2 - 4 < line.x1,
+              (edge) =>
+                y + height / 2 + 3 > edge.y0 &&
+                y - height / 2 - 3 < edge.y1 &&
+                x + width / 2 + 3 > edge.x0 &&
+                x - width / 2 - 3 < edge.x1,
             ),
         );
-      if (!p) {
-        return [];
+      if (!point) {
+        fallback.push(place);
+        continue;
       }
-      occupied.push({ x: p.x, y: p.y, width });
-      return [
+      occupied.push({ ...point, width, height });
+      ordinary.push(
         <text
           key={place.id}
-          x={p.x}
-          y={p.y}
+          x={point.x}
+          y={point.y}
           textAnchor="middle"
-          dominantBaseline="middle"
-          fontSize={11.5}
+          dominantBaseline="central"
+          fontSize={pixels}
           fontWeight={650}
           fill={palette.text}
           stroke={palette.panel}
-          strokeOpacity={0.77}
-          strokeWidth={2.6}
+          strokeOpacity={0.75}
+          strokeWidth={2.5}
           paintOrder="stroke"
           pointerEvents="none"
         >
-          {text}
-          {text === name ? null : <title>{name}</title>}
+          {content[1] ? (
+            <>
+              <tspan x={point.x} y={point.y - 6.5}>
+                {content[0]}
+              </tspan>
+              <tspan x={point.x} y={point.y + 6.5}>
+                {content[1]}
+              </tspan>
+            </>
+          ) : (
+            content[0]
+          )}
         </text>,
-      ];
-    });
+      );
+    }
+    return { ordinary, fallback };
   }
 
   function drawPanel(extent: PlanRect, places: StationPlace[], projection: PanelProjection) {
@@ -550,7 +640,8 @@ export function StationPlan2D({
       }
     }
     const strokes = course(extent, projection);
-    return (
+    const { ordinary, fallback } = labels(places, projection, bank, strokes);
+    const drawing = (
       <>
         {places
           .filter(({ kind }) => kind !== 'entrance' && kind !== 'landing')
@@ -581,17 +672,16 @@ export function StationPlan2D({
         {strokes.map((stroke) => {
           const points = stroke.map(({ x, y }) => `${x},${y}`).join(' ');
           return (
-            <polyline
+            <g
               key={points}
-              data-plan-route=""
-              points={points}
+              pointerEvents="none"
               fill="none"
-              stroke={palette.route}
-              strokeWidth={3.1}
               strokeLinejoin="round"
               strokeLinecap="round"
-              pointerEvents="none"
-            />
+            >
+              <polyline points={points} stroke={palette.routeHalo} strokeWidth={4.5} />
+              <polyline data-plan-route="" points={points} stroke={palette.route} strokeWidth={3} />
+            </g>
           );
         })}
         {dataset.links
@@ -599,10 +689,55 @@ export function StationPlan2D({
             (link) => link.kind === 'gate' && ids.has(link.fromPlaceId) && ids.has(link.toPlaceId),
           )
           .map((link) => gate(link, projection))}
-        {labels(places, projection, bank, strokes)}
+        {ordinary}
         {places.map((place) => access(place, bank.get(place.id) ?? [], projection))}
+        {endpoints.map(({ id, point, label: endLabel }) => {
+          if (!id || !point || !ids.has(id)) {
+            return null;
+          }
+          const place = placeById.get(id);
+          if (!place) {
+            return null;
+          }
+          const at = clampToFootprint(place, point);
+          const p = projection.point(at);
+          const w = locale === 'en' ? 50 : 37;
+          const captionY = p.y < 29 ? 8 : -25;
+          return (
+            <g
+              key={id}
+              data-plan-endpoint={id}
+              data-endpoint-x={at.x}
+              data-endpoint-z={at.z}
+              transform={`translate(${p.x} ${p.y})`}
+              pointerEvents="none"
+            >
+              <circle r={5} fill={palette.route} stroke={palette.routeHalo} strokeWidth={1.5} />
+              <rect
+                x={-w / 2}
+                y={captionY}
+                width={w}
+                height={17}
+                rx={4}
+                fill={palette.panel}
+                stroke={palette.route}
+              />
+              <text
+                y={captionY + 9}
+                fill={palette.text}
+                fontSize={11}
+                fontWeight={700}
+                dominantBaseline="central"
+                textAnchor="middle"
+              >
+                {endLabel}
+              </text>
+            </g>
+          );
+        })}
       </>
     );
+    return { drawing, fallback };
   }
 
   return (
@@ -640,6 +775,7 @@ export function StationPlan2D({
                 key={ordinal}
                 aria-pressed={ordinal === floor}
                 data-floor-button={ordinal}
+                data-route-floor={routeFloors.has(ordinal) ? '' : undefined}
                 onClick={() => onFloorChange?.(ordinal)}
               >
                 {floorLabel(dataset.levels, ordinal)}
@@ -685,14 +821,24 @@ export function StationPlan2D({
               if (!block) {
                 return null;
               }
-              const ids = new Set(block.placeIds);
-              const places = layout.places.filter(({ id }) => ids.has(id));
+              const places = panelPlaces[box.block] ?? [];
+              const panelTitle = titles[box.block];
               const projection = panelProjection(layout, grid, { ...box, x: 0, y: -PANEL_HEAD });
+              const { drawing, fallback } = drawPanel(block.extent, places, projection);
               return (
                 <PlanPanel
                   key={`${floor}-${box.block}`}
-                  title={titleForPanel(dataset, places, locale)}
-                  label={`${t(locale, 'floor')} ${label}`}
+                  title={panelTitle?.title ?? label}
+                  label={`${t(locale, 'floor')} ${label} · ${panelTitle?.full ?? ''}`}
+                  hint={t(locale, 'planHelp')}
+                  places={
+                    <PlacesList
+                      places={fallback}
+                      locale={locale}
+                      selectedId={selectedId}
+                      onSelect={(id) => onSelect?.(id)}
+                    />
+                  }
                   offset={grid.panels.indexOf(box)}
                   compass={
                     <span
@@ -724,27 +870,52 @@ export function StationPlan2D({
                   command={command}
                   clear={() => onSelect?.(null)}
                 >
-                  {drawPanel(block.extent, places, projection)}
+                  {drawing}
                 </PlanPanel>
               );
             })}
           </div>
         ))}
       </div>
-      <footer
-        data-plan-note=""
-        style={{ marginBlockStart: 8, fontSize: 12, color: palette.mutedText }}
-      >
-        {t(locale, 'schematicNote')}
-        {selectedId !== null ? (
-          <>
-            <span aria-hidden="true"> · </span>
-            <span data-selected-name="">
-              {(selected && nameText(selected.names, locale)) ?? <UnknownValue locale={locale} />}
-            </span>
-          </>
+      <section className={styles.planLegend} aria-label={t(locale, 'mapLegend')}>
+        {north ? (
+          <div className={styles.planCompass} role="img" aria-label={t(locale, 'north')}>
+            <svg width="26" height="26" viewBox="-13 -13 26 26" aria-hidden="true">
+              <circle r={11} fill="none" stroke="currentColor" opacity={0.54} />
+              <g transform={`rotate(${(Math.atan2(north.x, -north.y) * 180) / Math.PI})`}>
+                <path d="M0-8 3 3 0 1-3 3Z" fill="currentColor" />
+                <path d="M0 3V8M-8 0h2M6 0h2" stroke="currentColor" />
+              </g>
+            </svg>
+            {t(locale, 'north')}
+          </div>
         ) : null}
+        <ul>
+          {ACCESS_KINDS.map((kind) => (
+            <li key={kind}>
+              <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+                <AccessSymbol kind={kind} />
+              </svg>
+              {linkKindLabel(locale, kind)}
+            </li>
+          ))}
+        </ul>
+      </section>
+      <footer data-plan-note="" className={styles.planNote}>
+        <p>
+          {locale === 'zh-CN'
+            ? `分 ${grid.panels.length} 栏显示，栏间距离与位置不按比例。`
+            : locale === 'ja'
+              ? `${grid.panels.length} 区画で表示。区画間の距離と位置は縮尺どおりではありません。`
+              : `${grid.panels.length} panels. Distances and positions between panels are schematic.`}
+        </p>
+        <p>{t(locale, 'planSchematic')}</p>
       </footer>
+      {selectedId !== null ? (
+        <span className={styles.planSelectionStatus} data-selected-name="" role="status">
+          {(selected && nameText(selected.names, locale)) ?? <UnknownValue locale={locale} />}
+        </span>
+      ) : null}
     </div>
   );
 }

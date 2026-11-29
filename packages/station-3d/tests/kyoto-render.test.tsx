@@ -77,7 +77,9 @@ it('renders the Kyoto 3D scene and 2D track plan as locale and theme change', ()
         expect(scene?.background).toEqual(new Color(STATION_PALETTES[theme].background));
 
         const plan = container.querySelector('[data-station-plan-2d]');
-        expect(plan?.querySelector('svg')?.getAttribute('aria-label')).toBe(floorLabel);
+        expect(plan?.querySelector('svg')?.getAttribute('aria-label')).toContain(
+          `${floorLabel} · `,
+        );
         expect(plan?.querySelector('svg > rect')?.getAttribute('fill')).toBe(
           STATION_PALETTES[theme].background,
         );

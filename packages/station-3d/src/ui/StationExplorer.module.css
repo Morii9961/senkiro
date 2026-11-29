@@ -594,6 +594,84 @@
   margin: 0.15rem 0;
   color: var(--sk-color-text-muted);
 }
+.planPlaces {
+  padding: 5px 9px;
+  font-size: 12px;
+  border-block-start: 1px solid var(--sk-color-hairline);
+}
+
+.planPlaces summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+
+.planPlaces ul,
+.planLegend ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 5px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.planPlaces button {
+  max-width: 100%;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+.planLegend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  margin-block-start: 7px;
+  padding: 4px 8px;
+  font-size: 11px;
+  color: var(--sk-color-text-muted);
+}
+
+.planLegend ul {
+  margin: 0;
+}
+
+.planLegend li,
+.planCompass {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.planNote {
+  padding: 0 8px 5px;
+  font-size: 11px;
+  color: var(--sk-color-text-muted);
+}
+
+.planNote p {
+  margin: 0;
+}
+
+.planSelectionStatus {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.plan [data-route-floor]::after {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-inline-start: 4px;
+  border-radius: 50%;
+  background: var(--sk-color-accent);
+}
+
 .plan [data-plan-toolbar] button {
   font-size: var(--sk-text-sm);
 }

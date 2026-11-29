@@ -24,6 +24,19 @@ const STRINGS = {
   view2d: { 'zh-CN': '平面图', ja: '平面図', en: 'Plan' },
   view3d: { 'zh-CN': '3D', ja: '3D', en: '3D' },
   north: { 'zh-CN': '北', ja: '北', en: 'N' },
+  planPlaces: { 'zh-CN': '本层地点', ja: 'このフロアの施設', en: 'Places on this floor' },
+  planHelp: {
+    'zh-CN': '滚轮缩放 · 拖动平移 · 双击复位',
+    ja: 'ホイールで拡大縮小 · ドラッグで移動 · ダブルクリックで全体表示',
+    en: 'Scroll to zoom · Drag to pan · Double-click to reset',
+  },
+  planSchematic: {
+    'zh-CN': '示意图，坐标非实测。',
+    ja: '模式図です。座標は実測ではありません。',
+    en: 'Schematic plan. Coordinates are not surveyed.',
+  },
+  mapLegend: { 'zh-CN': '图例', ja: '凡例', en: 'Legend' },
+  section: { 'zh-CN': '区段', ja: '区画', en: 'Section' },
   northUnknown: {
     'zh-CN': '方位未核实',
     ja: '方位は未確認',
