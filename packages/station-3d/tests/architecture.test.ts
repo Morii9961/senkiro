@@ -1,9 +1,14 @@
 import { Vector3 } from 'three';
 import { describe, expect, it } from 'vitest';
-import { kyotoHubDataset } from '../../data-stations/src/kyoto.ts';
+import {
+  kyotoHubDataset,
+  shinjukuHubDataset,
+  umedaHubDataset,
+} from '../../data-stations/src/index.ts';
 import { buildIndoorGraph } from '../src/graph/build.ts';
 import { deckWalls, footprintBounds, openingsFor, pointInRect } from '../src/planGeometry.ts';
 import { findStationRoute } from '../src/route/search.ts';
+import { homePose } from '../src/scene/camera.ts';
 import { buildStationInstances } from '../src/scene/geometry.ts';
 import {
   buildRoutePoints,
@@ -11,6 +16,7 @@ import {
   routeArrows,
   routeEndpoints,
   routeSegments,
+  routeWidth,
 } from '../src/scene/route3d.ts';
 import { COMPLEX, fixtureHub, lk, pl } from './fixtures.ts';
 
@@ -152,5 +158,24 @@ describe('schematic architecture and route', () => {
         );
       }
     }
+  });
+});
+
+describe('route line width', () => {
+  it('keeps the core at least 3 px wide at the fitted home view and the model width close up', () => {
+    const height = 640;
+    for (const dataset of [kyotoHubDataset, umedaHubDataset, shinjukuHubDataset]) {
+      const pose = homePose(dataset, { activeLevel: null, exploded: true }, 1.6);
+      const pixel = pose.span / (pose.zoom * height);
+      const home = routeWidth('overview', pixel);
+      expect(home.core / pixel).toBeGreaterThanOrEqual(3);
+      // The white halo widens with it, still showing on both sides.
+      expect((home.outline - home.core) / pixel).toBeGreaterThanOrEqual(2.4);
+      // Five times closer the model width takes over again: no fat line.
+      const near = routeWidth('overview', pixel / 5);
+      expect(near.core).toBe(Math.max(ROUTE_WIDTH.overview, (3 * pixel) / 5));
+      expect(near.core).toBeLessThan(home.core);
+    }
+    expect(routeWidth('overview').core).toBe(ROUTE_WIDTH.overview);
   });
 });

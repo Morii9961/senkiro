@@ -102,6 +102,21 @@ export function routeSegments(
 }
 
 export const ROUTE_WIDTH = { overview: 0.26, focus: 0.32, context: 0.16, halo: 0.14 } as const;
+/** Least on-screen widths, px: the core stays legible from the fitted view. */
+export const ROUTE_MIN_PX = { core: 3, context: 2, halo: 2.4 } as const;
+
+/**
+ * Core and halo widths of a route segment, model units. `pixel` is the model size of one
+ * screen pixel (0 = ignore): far out the line keeps `ROUTE_MIN_PX`, close up the model
+ * width — so it never turns hairline at home nor fat when zoomed in.
+ */
+export function routeWidth(kind: 'overview' | 'focus' | 'context', pixel = 0) {
+  const core = Math.max(
+    ROUTE_WIDTH[kind],
+    (kind === 'context' ? ROUTE_MIN_PX.context : ROUTE_MIN_PX.core) * pixel,
+  );
+  return { core, outline: core + Math.max(ROUTE_WIDTH.halo, ROUTE_MIN_PX.halo * pixel) };
+}
 const ARROW_SPACING = 4;
 
 /** Arrow centers are spaced along the polyline and skip bends and steep runs. */
@@ -142,26 +157,24 @@ export function routeMeshes(
   materials: { halo: MeshBasicMaterial; accent: MeshBasicMaterial; dim: MeshBasicMaterial },
   active?: ReadonlySet<SkId<'level'>>,
   focus?: number,
+  pixel = 0,
 ) {
   const full: Matrix4[] = [];
   const dim: Matrix4[] = [];
   const outline = [];
   for (const [a, b] of segments) {
     const focused = focus === b.leg;
-    const width =
-      focus === undefined
-        ? ROUTE_WIDTH.overview
-        : focused
-          ? ROUTE_WIDTH.focus
-          : ROUTE_WIDTH.context;
+    const { core: width, outline: wide } = routeWidth(
+      focus === undefined ? 'overview' : focused ? 'focus' : 'context',
+      pixel,
+    );
     const start: Point3 = [a.x, a.y, a.z];
     const end: Point3 = [b.x, b.y, b.z];
     const bar = barMatrix(start, end, width, width * 0.6);
-    const edge = barMatrix(start, end, width + ROUTE_WIDTH.halo, width * 0.6);
+    const edge = barMatrix(start, end, wide, width * 0.6);
     if (bar && edge) {
       const target = focus === undefined || focused ? full : dim;
       target.push(bar, boxMatrix(end, [width, width * 0.6, width]));
-      const wide = width + ROUTE_WIDTH.halo;
       outline.push(edge, boxMatrix(end, [wide, width * 0.6, wide]));
     }
   }

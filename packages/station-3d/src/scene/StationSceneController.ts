@@ -133,6 +133,8 @@ export class StationSceneController {
     { mesh: InstancedMesh; parts: StationInstance[] }
   >();
   private routeBatches: InstancedMesh[] = [];
+  /** Model size of one screen pixel the route meshes were built for. */
+  private routePixel = 0;
   private visibleRoute: ReturnType<typeof routeSegments> = [];
   private atHome = true;
   private activeLevel: number | null = null;
@@ -493,6 +495,7 @@ export class StationSceneController {
 
   private rebuildRoute(): void {
     this.clearRoute();
+    this.routePixel = this.pixelSize();
     if (this.renderer && this.dataset && this.route) {
       const active =
         this.stepLevels ?? (this.activeLevel === null ? null : new Set([this.activeLevel]));
@@ -511,6 +514,7 @@ export class StationSceneController {
         { halo: this.routeOutline, accent: this.routeAccent, dim: this.routeDim },
         activeLevels,
         this.focusedStep,
+        this.routePixel,
       );
       for (const mesh of this.routeBatches) {
         this.scene.add(mesh);
@@ -680,6 +684,11 @@ export class StationSceneController {
         this.focus = null;
       }
     }
+    // Keep the route at least a few pixels wide: rebuild it when the zoom has moved on.
+    const pixel = this.pixelSize();
+    if (this.route && Math.abs(pixel - this.routePixel) > this.routePixel * 0.1) {
+      this.rebuildRoute();
+    }
     this.renderer.render(this.scene, this.camera);
     if (this.dataset && this.model) {
       this.labelLayer?.update(
@@ -715,6 +724,13 @@ export class StationSceneController {
       span: this.camera.top - this.camera.bottom,
       zoom: this.camera.zoom,
     };
+  }
+
+  private pixelSize() {
+    return (
+      (this.camera.top - this.camera.bottom) /
+      (Math.max(this.camera.zoom, 1e-6) * Math.max(1, this.host.clientHeight))
+    );
   }
 
   private updateLens(span: number) {
