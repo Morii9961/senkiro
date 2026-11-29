@@ -3,6 +3,7 @@ import { type OrthographicCamera, Vector3 } from 'three';
 import type { StationSelectionId } from '../plan2d/StationPlan2D.tsx';
 import { STATION_PALETTES, type StationTheme } from '../theme.ts';
 import styles from '../ui/StationExplorer.module.css';
+import { floorColumn } from './floorColumn.ts';
 import { buildLabelCandidates, labelTier, type Tier } from './labelModel.ts';
 import type { routeSegments } from './route3d.ts';
 
@@ -27,6 +28,8 @@ interface LabelState {
 
 const SVG = 'http://www.w3.org/2000/svg';
 const BORDER = 8;
+/** Height kept clear above the canvas's bottom edge for the legend button. */
+const LEGEND_INSET = 40;
 const OFFSETS = [
   [0, -12],
   [0, 12],
@@ -73,6 +76,29 @@ function crosses(rect: Rect, a: { x: number; y: number }, b: { x: number; y: num
   );
 }
 
+type LabelCandidate = ReturnType<typeof buildLabelCandidates>[number];
+
+function labelId(item: LabelCandidate) {
+  return JSON.stringify([item.key, item.title, item.kind, item.chips, item.pinned]);
+}
+
+function leader(
+  document: Document,
+  from: { x: number; y: number },
+  to: { x: number; y: number },
+  color: string,
+) {
+  const line = document.createElementNS(SVG, 'line');
+  line.setAttribute('x1', String(from.x));
+  line.setAttribute('y1', String(from.y));
+  line.setAttribute('x2', String(to.x));
+  line.setAttribute('y2', String(to.y));
+  line.setAttribute('stroke', color);
+  line.setAttribute('stroke-width', '1');
+  line.setAttribute('stroke-opacity', '0.72');
+  return line;
+}
+
 export class StationLabels {
   private readonly overlay: HTMLDivElement;
   private readonly leaders: SVGSVGElement;
@@ -101,6 +127,61 @@ export class StationLabels {
 
   dispose() {
     this.overlay.remove();
+  }
+
+  private element(item: LabelCandidate) {
+    const label = this.host.ownerDocument.createElement('div');
+    label.className = styles.label ?? '';
+    label.dataset.stationLabel = item.key;
+    label.dataset.labelKind = item.kind;
+    if (item.pinned) {
+      label.dataset.labelPinned = '';
+    }
+    const title = this.host.ownerDocument.createElement('span');
+    title.textContent = item.title;
+    label.append(title);
+    if (item.chips.length > 0) {
+      const chips = this.host.ownerDocument.createElement('span');
+      chips.className = styles.labelChips ?? '';
+      for (const chip of item.chips) {
+        const marker = this.host.ownerDocument.createElement('span');
+        marker.className = styles.labelChip ?? '';
+        marker.textContent = chip.label;
+        if (chip.color) {
+          marker.style.setProperty('--station-label-line', chip.color);
+        }
+        chips.append(marker);
+      }
+      label.append(chips);
+    }
+    return label;
+  }
+
+  private sizeOf(id: string, label: HTMLDivElement, maxWidth: number) {
+    const cacheKey = `${id}:${maxWidth}`;
+    let size = this.sizes.get(cacheKey);
+    if (!size) {
+      const copy = label.cloneNode(true) as HTMLDivElement;
+      copy.style.maxWidth = `${maxWidth}px`;
+      copy.style.width = 'max-content';
+      this.measure.replaceChildren(copy);
+      const rect = copy.getBoundingClientRect();
+      size = { width: Math.ceil(rect.width), height: Math.ceil(rect.height) };
+      this.sizes.set(cacheKey, size);
+    }
+    return size;
+  }
+
+  private place(label: HTMLDivElement, prior: HTMLDivElement | undefined, box: Rect) {
+    Object.assign(label.style, {
+      left: `${box.x}px`,
+      top: `${box.y}px`,
+      width: `${box.width}px`,
+      height: `${box.height}px`,
+    });
+    if (!prior) {
+      this.labels.append(label);
+    }
   }
 
   update(state: LabelState, camera: OrthographicCamera, zoomFactor: number) {
@@ -173,7 +254,55 @@ export class StationLabels {
             ? 16
             : 18;
     const maxWidth = Math.min(220, Math.floor(width * 0.5));
+    // Floor badges go first, as one column in floor order beside the model, so the other
+    // labels avoid them.
+    items.sort((a, b) => Number(Boolean(b.floor)) - Number(Boolean(a.floor)));
+    const floorElements = new Map<string, HTMLDivElement>();
+    const slots = new Map(
+      floorColumn(
+        items.flatMap((item) => {
+          if (!item.floor) {
+            return [];
+          }
+          const id = labelId(item);
+          const label = this.previous.get(id) ?? this.element(item);
+          floorElements.set(id, label);
+          const size = this.sizeOf(id, label, maxWidth);
+          return [
+            {
+              key: item.key,
+              ordinal: item.floor.ordinal,
+              corners: item.floor.corners.map(project),
+              ...size,
+            },
+          ];
+        }),
+        { width, height },
+        BORDER,
+        6,
+        LEGEND_INSET,
+      ).map((slot) => [slot.key, slot]),
+    );
     for (const item of items) {
+      if (item.floor) {
+        const slot = slots.get(item.key);
+        const id = labelId(item);
+        const prior = this.previous.get(id);
+        const label = prior ?? floorElements.get(id);
+        if (!slot || !label || placed.length >= maxLabels) {
+          continue;
+        }
+        if (slot.leader) {
+          const edgeX = Math.max(slot.x, Math.min(slot.x + slot.width, slot.anchor.x));
+          const edgeY = Math.max(slot.y, Math.min(slot.y + slot.height, slot.anchor.y));
+          wires.append(leader(document, slot.anchor, { x: edgeX, y: edgeY }, palette.mutedText));
+        }
+        this.place(label, prior, slot);
+        present.set(id, label);
+        placed.push(slot);
+        used += slot.width * slot.height;
+        continue;
+      }
       const { x, y, z } = project(item.model);
       if (
         z < -1 ||
@@ -191,45 +320,10 @@ export class StationLabels {
       if (!item.pinned && similar.some((p) => Math.hypot(x - p.x, y - p.y) < 240)) {
         continue;
       }
-      const id = JSON.stringify([item.key, item.title, item.kind, item.chips, item.pinned]);
+      const id = labelId(item);
       const prior = this.previous.get(id);
-      const label = prior ?? document.createElement('div');
-      if (!prior) {
-        label.className = styles.label ?? '';
-        label.dataset.stationLabel = item.key;
-        label.dataset.labelKind = item.kind;
-        if (item.pinned) {
-          label.dataset.labelPinned = '';
-        }
-        const title = document.createElement('span');
-        title.textContent = item.title;
-        label.append(title);
-        if (item.chips.length > 0) {
-          const chips = document.createElement('span');
-          chips.className = styles.labelChips ?? '';
-          for (const chip of item.chips) {
-            const marker = document.createElement('span');
-            marker.className = styles.labelChip ?? '';
-            marker.textContent = chip.label;
-            if (chip.color) {
-              marker.style.setProperty('--station-label-line', chip.color);
-            }
-            chips.append(marker);
-          }
-          label.append(chips);
-        }
-      }
-      const cacheKey = `${id}:${maxWidth}`;
-      let size = this.sizes.get(cacheKey);
-      if (!size) {
-        const copy = label.cloneNode(true) as HTMLDivElement;
-        copy.style.maxWidth = `${maxWidth}px`;
-        copy.style.width = 'max-content';
-        this.measure.replaceChildren(copy);
-        const rect = copy.getBoundingClientRect();
-        size = { width: Math.ceil(rect.width), height: Math.ceil(rect.height) };
-        this.sizes.set(cacheKey, size);
-      }
+      const label = prior ?? this.element(item);
+      const size = this.sizeOf(id, label, maxWidth);
       const { width: w, height: h } = size;
       if (!w || !h || (!item.pinned && used + w * h > budget)) {
         continue;
@@ -255,25 +349,16 @@ export class StationLabels {
       const edgeX = Math.max(box.x, Math.min(box.x + w, x));
       const edgeY = Math.max(box.y, Math.min(box.y + h, y));
       if (Math.hypot(x - edgeX, y - edgeY) >= 12) {
-        const line = document.createElementNS(SVG, 'line');
-        line.setAttribute('x1', String(x));
-        line.setAttribute('y1', String(y));
-        line.setAttribute('x2', String(edgeX));
-        line.setAttribute('y2', String(edgeY));
-        line.setAttribute('stroke', item.pinned ? palette.route : palette.mutedText);
-        line.setAttribute('stroke-width', '1');
-        line.setAttribute('stroke-opacity', '0.72');
-        wires.append(line);
+        wires.append(
+          leader(
+            document,
+            { x, y },
+            { x: edgeX, y: edgeY },
+            item.pinned ? palette.route : palette.mutedText,
+          ),
+        );
       }
-      Object.assign(label.style, {
-        left: `${box.x}px`,
-        top: `${box.y}px`,
-        width: `${w}px`,
-        height: `${h}px`,
-      });
-      if (!prior) {
-        this.labels.append(label);
-      }
+      this.place(label, prior, box);
       present.set(id, label);
       placed.push(box);
       used += w * h;

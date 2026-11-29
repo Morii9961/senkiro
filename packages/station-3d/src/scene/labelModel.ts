@@ -28,6 +28,8 @@ interface LabelCandidate {
   rank: number;
   model: Vector3;
   pinned?: boolean;
+  /** Floor badges: the floor and its slab corners (the badge column ties to one of them). */
+  floor?: { ordinal: number; corners: Vector3[] };
 }
 export interface LabelView {
   anchors: ReadonlyMap<StationSelectionId, Vector3>;
@@ -140,7 +142,7 @@ export function buildLabelCandidates(dataset: StationHubDataset, view: LabelView
       candidates.push({ key: station.id, title, chips, model, rank: 180, kind: 'station' });
     }
   }
-  const ordinalMarks = new Map<number, Vector3>();
+  const ordinalMarks = new Map<number, { model: Vector3; corners: Vector3[] }>();
   for (const place of visiblePlaces) {
     if (place.kind === 'landing' || place.kind === 'entrance' || place.fareZone === 'roadway') {
       continue;
@@ -150,14 +152,23 @@ export function buildLabelCandidates(dataset: StationHubDataset, view: LabelView
     if (!level || !model) {
       continue;
     }
-    for (const { x0, z1 } of place.footprint) {
-      const current = ordinalMarks.get(level.ordinal);
-      if (current === undefined || x0 < current.x) {
-        ordinalMarks.set(level.ordinal, model.clone().setX(x0).setZ(z1));
+    const mark = ordinalMarks.get(level.ordinal) ?? { model: model.clone(), corners: [] };
+    for (const { x0, x1, z0, z1 } of place.footprint) {
+      if (mark.corners.length === 0 || x0 < mark.model.x) {
+        mark.model = model.clone().setX(x0).setZ(z1);
+      }
+      for (const [x, z] of [
+        [x0, z0],
+        [x1, z0],
+        [x0, z1],
+        [x1, z1],
+      ] as const) {
+        mark.corners.push(model.clone().setX(x).setZ(z));
       }
     }
+    ordinalMarks.set(level.ordinal, mark);
   }
-  for (const [ordinal, model] of ordinalMarks) {
+  for (const [ordinal, { model, corners }] of ordinalMarks) {
     candidates.push({
       key: `floor:${ordinal}`,
       title: floorLabel(dataset.levels, ordinal, locale),
@@ -165,6 +176,7 @@ export function buildLabelCandidates(dataset: StationHubDataset, view: LabelView
       kind: 'floor',
       model,
       rank: 95,
+      floor: { ordinal, corners },
     });
   }
 
