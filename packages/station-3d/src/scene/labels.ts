@@ -257,11 +257,24 @@ export class StationLabels {
     // Floor badges go first, as one column in floor order beside the model, so the other
     // labels avoid them.
     items.sort((a, b) => Number(Boolean(b.floor)) - Number(Boolean(a.floor)));
+    // Station names come first: floors take only the room the station labels leave, the
+    // largest floors keeping theirs.
+    const floorRoom = Math.max(
+      0,
+      maxLabels - items.filter(({ kind }) => kind === 'station').length,
+    );
+    const shownFloors = new Set(
+      items
+        .flatMap(({ key, floor }) => (floor ? [{ key, area: floor.area }] : []))
+        .sort((a, b) => b.area - a.area)
+        .slice(0, floorRoom)
+        .map(({ key }) => key),
+    );
     const floorElements = new Map<string, HTMLDivElement>();
     const slots = new Map(
       floorColumn(
         items.flatMap((item) => {
-          if (!item.floor) {
+          if (!item.floor || !shownFloors.has(item.key)) {
             return [];
           }
           const id = labelId(item);

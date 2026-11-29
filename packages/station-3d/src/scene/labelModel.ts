@@ -29,8 +29,11 @@ interface LabelCandidate {
   rank: number;
   model: Vector3;
   pinned?: boolean;
-  /** Floor badges: the floor and its slab corners (the badge column ties to one of them). */
-  floor?: { ordinal: number; corners: Vector3[] };
+  /**
+   * Floor badges: the floor, its slab corners (the badge column ties to one of them) and
+   * its slab area (larger floors keep their badge when room runs short).
+   */
+  floor?: { ordinal: number; corners: Vector3[]; area: number };
 }
 export interface LabelView {
   anchors: ReadonlyMap<StationSelectionId, Vector3>;
@@ -143,7 +146,7 @@ export function buildLabelCandidates(dataset: StationHubDataset, view: LabelView
       candidates.push({ key: station.id, title, chips, model, rank: 180, kind: 'station' });
     }
   }
-  const ordinalMarks = new Map<number, { model: Vector3; corners: Vector3[] }>();
+  const ordinalMarks = new Map<number, { model: Vector3; corners: Vector3[]; area: number }>();
   for (const place of visiblePlaces) {
     if (place.kind === 'landing' || place.kind === 'entrance' || place.fareZone === 'roadway') {
       continue;
@@ -153,7 +156,8 @@ export function buildLabelCandidates(dataset: StationHubDataset, view: LabelView
     if (!level || !model) {
       continue;
     }
-    const mark = ordinalMarks.get(level.ordinal) ?? { model: model.clone(), corners: [] };
+    const mark = ordinalMarks.get(level.ordinal) ?? { model: model.clone(), corners: [], area: 0 };
+    mark.area += extentArea(place);
     for (const { x0, x1, z0, z1 } of place.footprint) {
       if (mark.corners.length === 0 || x0 < mark.model.x) {
         mark.model = model.clone().setX(x0).setZ(z1);
@@ -169,7 +173,7 @@ export function buildLabelCandidates(dataset: StationHubDataset, view: LabelView
     }
     ordinalMarks.set(level.ordinal, mark);
   }
-  for (const [ordinal, { model, corners }] of ordinalMarks) {
+  for (const [ordinal, { model, corners, area }] of ordinalMarks) {
     candidates.push({
       key: `floor:${ordinal}`,
       title: floorLabel(dataset.levels, ordinal, locale),
@@ -177,7 +181,7 @@ export function buildLabelCandidates(dataset: StationHubDataset, view: LabelView
       kind: 'floor',
       model,
       rank: 95,
-      floor: { ordinal, corners },
+      floor: { ordinal, corners, area },
     });
   }
 
