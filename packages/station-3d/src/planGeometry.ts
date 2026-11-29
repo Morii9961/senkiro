@@ -228,26 +228,97 @@ export function deckWalls(
   return walls;
 }
 
+/**
+ * Gaps in a place's walls where gates and passages of its floor leave it. `floorOf` maps a
+ * level to its floor, so links to another operator's record of the same floor open too;
+ * without it only links within one level record do.
+ */
 export function openingsFor(
   place: StationPlace,
   links: readonly StationLink[],
   places: ReadonlyMap<StationPlace['id'], StationPlace>,
+  floorOf?: (levelId: StationPlace['levelId']) => number | undefined,
 ) {
   const openings: Opening[] = [];
+  const floor = floorOf?.(place.levelId);
   for (const link of links) {
     const from = link.fromPlaceId === place.id;
     const peer = from ? link.toPlaceId : link.toPlaceId === place.id ? link.fromPlaceId : null;
     const other = peer && places.get(peer);
-    if (
+    const sameLevel = other && other.levelId === place.levelId;
+    const sameFloor =
       other &&
-      other.levelId === place.levelId &&
-      (link.kind === 'gate' || link.kind === 'passage')
-    ) {
+      floor !== undefined &&
+      other.levelId !== place.levelId &&
+      floorOf?.(other.levelId) === floor;
+    if (other && (sameLevel || sameFloor) && (link.kind === 'gate' || link.kind === 'passage')) {
       openings.push({
-        point: linkPorts(link, place, other)[0],
+        point: sameLevel
+          ? linkPorts(link, place, other)[0]
+          : nearestPorts(place, other, link.position)[0],
         radius: link.kind === 'gate' ? 1.65 : 1.0,
       });
     }
   }
   return openings;
+}
+
+/** Width of a schematic same-floor walkway, model units (Lab B `horizontalSpan`). */
+export const PASSAGE_WIDTH = 1.85;
+/** Ends closer than this touch; the opening in their walls already shows the way through. */
+const PASSAGE_MIN_GAP = 0.2;
+
+export interface PassageSpan {
+  link: StationLink;
+  from: StationPlace;
+  to: StationPlace;
+  /** Edge of `from` facing `to`, and edge of `to` facing `from`. */
+  start: PlanPoint;
+  end: PlanPoint;
+}
+
+/**
+ * Same-floor passages whose two places neither touch nor lie in one place: the walk between
+ * them gets a walkway from edge to edge (Lab B). Only that the places connect is recorded —
+ * the walkway's course is schematic. `floorOf` maps a level to its floor (ordinal), so
+ * places of different operators' records of one floor count as one floor. Street entrances
+ * and roadways are left out: they are not decks.
+ */
+export function passageSpans(
+  links: readonly StationLink[],
+  places: ReadonlyMap<StationPlace['id'], StationPlace>,
+  floorOf: (levelId: StationPlace['levelId']) => number | undefined,
+): PassageSpan[] {
+  const decks = [...places.values()].filter(
+    ({ kind, fareZone }) => kind !== 'entrance' && kind !== 'landing' && fareZone !== 'roadway',
+  );
+  return links.flatMap((link) => {
+    const from = places.get(link.fromPlaceId);
+    const to = places.get(link.toPlaceId);
+    if (
+      link.kind !== 'passage' ||
+      !from ||
+      !to ||
+      from.id === to.id ||
+      [from, to].some(({ kind, fareZone }) => kind === 'entrance' || fareZone === 'roadway')
+    ) {
+      return [];
+    }
+    const floor = floorOf(from.levelId);
+    if (floor === undefined || floor !== floorOf(to.levelId)) {
+      return [];
+    }
+    // Facing edges, also when the two places sit on different operators' records of a floor.
+    const [start, end] = nearestPorts(from, to, link.position);
+    if (separation(start, end) < PASSAGE_MIN_GAP) {
+      return [];
+    }
+    const covered = decks.some(
+      (place) =>
+        floorOf(place.levelId) === floor &&
+        place.footprint.some((r) => pointInRect(r, start)) &&
+        place.footprint.some((r) => pointInRect(r, end)),
+    );
+    return covered ? [] : [{ link, from, to, start, end }];
+  });
 }

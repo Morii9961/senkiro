@@ -1,10 +1,11 @@
 import type { StationHubDataset } from '@senkiro/contracts';
 import { Vector3 } from 'three';
 import type { StationSelectionId } from '../plan2d/StationPlan2D.tsx';
-import { linkPorts } from '../planGeometry.ts';
+import { linkPorts, passageSpans } from '../planGeometry.ts';
 import { brushes, deckTop, type StationInstance } from './arch/context.ts';
 import { platformFittings } from './arch/fittings.ts';
 import { gates } from './arch/gates.ts';
+import { walkway } from './arch/passages.ts';
 import { platforms } from './arch/platforms.ts';
 import { entrance, slabs } from './arch/slabs.ts';
 import { vertical, verticalCuts } from './arch/vertical.ts';
@@ -30,6 +31,7 @@ export function buildStationInstances(
     places,
     elevation: (place: (typeof dataset.places)[number]) =>
       displayY(levels.get(place.levelId), dataset, exploded && active === null, scale),
+    floorOf: (id: (typeof dataset.levels)[number]['id']) => levels.get(id)?.ordinal,
   };
   const visible = (place: (typeof dataset.places)[number]) => {
     const level = levels.get(place.levelId);
@@ -60,6 +62,24 @@ export function buildStationInstances(
         walls(draw, place, top, ctx);
       }
     }
+  }
+  // Same-floor passages between places that do not touch: schematic walkways.
+  for (const span of passageSpans(dataset.links, places, (id) => levels.get(id)?.ordinal)) {
+    if (!visible(span.from) || !visible(span.to)) {
+      continue;
+    }
+    const start: Point3 = [
+      span.start.x,
+      ctx.elevation(span.from) + deckTop(span.from),
+      span.start.z,
+    ];
+    const end: Point3 = [span.end.x, ctx.elevation(span.to) + deckTop(span.to), span.end.z];
+    anchors.set(
+      span.link.id,
+      new Vector3((start[0] + end[0]) / 2, (start[1] + end[1]) / 2, (start[2] + end[2]) / 2),
+    );
+    const underground = (levels.get(span.from.levelId)?.elevation ?? 0) < 0;
+    walkway(brushes(instances, span.link.id), span, start, end, underground);
   }
   for (const link of dataset.links) {
     const a = places.get(link.fromPlaceId);

@@ -18,6 +18,8 @@ import {
   footprintBounds,
   linkPorts,
   openingsFor,
+  PASSAGE_WIDTH,
+  passageSpans,
   pointInRect,
 } from '../planGeometry.ts';
 import { trackRange } from '../scene/labelModel.ts';
@@ -132,7 +134,20 @@ export function StationPlan2D({
     [dataset, floors, planNorth],
   );
   const layout = layouts.get(floor) ?? floorLayout(dataset, floor, planNorth);
-  const umedaUnderpass = dataset.complex.id === 'sk:complex:kansai:osaka-umeda' && floor === -1;
+  const floorOf = useMemo(() => {
+    const ordinals = new Map(dataset.levels.map(({ id, ordinal }) => [id, ordinal]));
+    return (id: StationPlace['levelId']) => ordinals.get(id);
+  }, [dataset.levels]);
+  // Same-floor passages between places that do not touch: schematic walkway bands.
+  const floorSpans = useMemo(
+    () =>
+      passageSpans(
+        dataset.links,
+        new Map(dataset.places.map((place) => [place.id, place])),
+        floorOf,
+      ).filter(({ from }) => floorOf(from.levelId) === floor),
+    [dataset, floor, floorOf],
+  );
   const scaleCap = useMemo(() => {
     const candidates = [...layouts.values()].filter(
       (plan) =>
@@ -667,43 +682,35 @@ export function StationPlan2D({
     const { ordinary, chips, fallback } = labels(places, projection, bank, strokes);
     const drawing = (
       <>
-        {umedaUnderpass
-          ? dataset.links.flatMap((link) => {
-              if (
-                link.kind !== 'passage' ||
-                link.connection !== 'verified' ||
-                !ids.has(link.fromPlaceId) ||
-                !ids.has(link.toPlaceId)
-              ) {
-                return [];
-              }
-              const from = placeById.get(link.fromPlaceId);
-              const to = placeById.get(link.toPlaceId);
-              if (!from || !to || from.fareZone !== 'unpaid' || to.fareZone !== 'unpaid') {
-                return [];
-              }
-              const [a, b] = linkPorts(link, from, to);
-              if (Math.hypot(a.x - b.x, a.z - b.z) < 0.5) {
-                return [];
-              }
-              const start = projection.point(a);
-              const end = projection.point(b);
-              return (
+        {floorSpans
+          .filter(({ from, to }) => ids.has(from.id) && ids.has(to.id))
+          .map(({ link, from, to, start, end }) => {
+            const a = projection.point(start);
+            const b = projection.point(end);
+            const zone = from.fareZone === to.fareZone ? from.fareZone : 'unpaid';
+            const band = PASSAGE_WIDTH * grid.scale;
+            return (
+              <g key={link.id} data-plan-connection={link.id} pointerEvents="none">
                 <line
-                  key={link.id}
-                  data-plan-connection={link.id}
-                  x1={start.x}
-                  y1={start.y}
-                  x2={end.x}
-                  y2={end.y}
-                  stroke={palette.mutedText}
-                  strokeWidth={1.4}
-                  strokeDasharray="3 3"
-                  pointerEvents="none"
+                  x1={a.x}
+                  y1={a.y}
+                  x2={b.x}
+                  y2={b.y}
+                  stroke={palette.outline}
+                  strokeWidth={band + 1.6}
                 />
-              );
-            })
-          : null}
+                <line
+                  data-plan-passage-band=""
+                  x1={a.x}
+                  y1={a.y}
+                  x2={b.x}
+                  y2={b.y}
+                  stroke={zoneFill(palette, zone, false)}
+                  strokeWidth={band}
+                />
+              </g>
+            );
+          })}
         {places
           .filter(({ kind }) => kind !== 'entrance' && kind !== 'landing')
           .map((place) => area(place, projection))}
@@ -713,22 +720,24 @@ export function StationPlan2D({
               (kind === 'passage' || kind === 'concourse') && fareZone !== 'roadway',
           )
           .flatMap((place) =>
-            deckWalls(place.footprint, openingsFor(place, dataset.links, placeById)).map((wall) => {
-              const a =
-                wall.axis === 'x'
-                  ? { x: wall.from, z: wall.fixed }
-                  : { x: wall.fixed, z: wall.from };
-              const b =
-                wall.axis === 'x' ? { x: wall.to, z: wall.fixed } : { x: wall.fixed, z: wall.to };
-              return line(
-                `${place.id}-${wall.axis}-${wall.fixed}-${wall.from}-${wall.to}`,
-                a,
-                b,
-                projection,
-                palette.outline,
-                0.8,
-              );
-            }),
+            deckWalls(place.footprint, openingsFor(place, dataset.links, placeById, floorOf)).map(
+              (wall) => {
+                const a =
+                  wall.axis === 'x'
+                    ? { x: wall.from, z: wall.fixed }
+                    : { x: wall.fixed, z: wall.from };
+                const b =
+                  wall.axis === 'x' ? { x: wall.to, z: wall.fixed } : { x: wall.fixed, z: wall.to };
+                return line(
+                  `${place.id}-${wall.axis}-${wall.fixed}-${wall.from}-${wall.to}`,
+                  a,
+                  b,
+                  projection,
+                  palette.outline,
+                  0.8,
+                );
+              },
+            ),
           )}
         {strokes.map((stroke) => {
           const points = stroke.map(({ x, y }) => `${x},${y}`).join(' ');
@@ -963,10 +972,18 @@ export function StationPlan2D({
           </span>
         )}
         <ul>
-          {umedaUnderpass ? (
+          {floorSpans.length > 0 ? (
             <li>
               <svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true">
-                <path d="M0 6h16" stroke="currentColor" strokeDasharray="3 3" strokeWidth={1.4} />
+                <rect
+                  x={0}
+                  y={3}
+                  width={16}
+                  height={6}
+                  fill={zoneFill(palette, 'unpaid', false)}
+                  stroke={palette.outline}
+                  strokeWidth={0.8}
+                />
               </svg>
               {t(locale, 'schematicPassage')}
             </li>

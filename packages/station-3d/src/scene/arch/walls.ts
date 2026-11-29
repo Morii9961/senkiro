@@ -16,7 +16,10 @@ function dimensions(wall: WallSegment, length: number, height: number, width: nu
 }
 
 export function walls(draw: Brushes, place: StationPlace, top: number, ctx: ArchitectureContext) {
-  const segments = deckWalls(place.footprint, openingsFor(place, ctx.dataset.links, ctx.places));
+  const segments = deckWalls(
+    place.footprint,
+    openingsFor(place, ctx.dataset.links, ctx.places, ctx.floorOf),
+  );
   const rows = new Map<string, WallSegment[]>();
   const piers = new Set<string>();
   for (const wall of segments) {

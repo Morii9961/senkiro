@@ -60,7 +60,14 @@ export function brushes(instances: StationInstance[], owner: StationSelectionId)
         ...rest,
       });
     },
-    bar(tone: Tone, a: Point3, b: Point3, width: number, depth: number) {
+    bar(
+      tone: Tone,
+      a: Point3,
+      b: Point3,
+      width: number,
+      depth: number,
+      options: Omit<PartOptions, 'yaw' | 'layer'> = {},
+    ) {
       const matrix = barMatrix(a, b, width, depth);
       if (matrix) {
         instances.push({
@@ -69,6 +76,7 @@ export function brushes(instances: StationInstance[], owner: StationSelectionId)
           matrix,
           layer: 'architecture',
           finish: finishFor(tone, 'architecture'),
+          ...options,
         });
       }
     },
@@ -81,6 +89,8 @@ export interface ArchitectureContext {
   dataset: StationHubDataset;
   places: ReadonlyMap<StationPlace['id'], StationPlace>;
   elevation: (place: StationPlace) => number;
+  /** Floor (ordinal) of a level record. */
+  floorOf: (levelId: StationPlace['levelId']) => number | undefined;
 }
 
 export function deckTop(place: StationPlace) {

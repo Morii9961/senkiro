@@ -2,7 +2,6 @@
 import { act } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { kyotoHubDataset } from '../../data-stations/src/kyoto.ts';
-import { umedaHubDataset } from '../../data-stations/src/umeda.ts';
 import {
   buildIndoorGraph,
   findStationRoute,
@@ -99,30 +98,6 @@ describe('<StationPlan2D />', () => {
       }
       view.unmount();
     }
-  });
-
-  it('shows Umeda B1F gaps only for verified public passages', () => {
-    const dataset = umedaHubDataset;
-    const view = render(<StationPlan2D {...base()} dataset={dataset} activeFloor={-1} />);
-    const connectors = [...view.container.querySelectorAll('[data-plan-connection]')];
-    expect(
-      connectors.some(
-        (element) =>
-          element.getAttribute('data-plan-connection') ===
-          'sk:link:umeda:whity-main-via-metro-south-out',
-      ),
-    ).toBe(true);
-    for (const connector of connectors) {
-      const link = dataset.links.find(
-        ({ id }) => id === connector.getAttribute('data-plan-connection'),
-      );
-      expect(link).toMatchObject({ connection: 'verified', kind: 'passage' });
-      const endpoints = dataset.places.filter(
-        ({ id }) => id === link?.fromPlaceId || id === link?.toPlaceId,
-      );
-      expect(endpoints.map(({ fareZone }) => fareZone)).toEqual(['unpaid', 'unpaid']);
-    }
-    view.unmount();
   });
 
   it('draws the places of the active floor only', () => {
