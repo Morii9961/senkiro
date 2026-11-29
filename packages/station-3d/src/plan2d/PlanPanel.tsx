@@ -19,8 +19,26 @@ function zoomAt(view: View, factor: number, x: number, y: number): View {
   return { zoom, x: x - (x - view.x) * ratio, y: y - (y - view.y) * ratio };
 }
 
+/** Panels narrower than this (grid px) carry the compass on the canvas, not in the header. */
+const NARROW_PANEL = 240;
+/** Compass and gap beside a wide panel's title, px. */
+const COMPASS_ROOM = 35;
+
+/**
+ * Header font: the panel's own 0.79rem, set smaller (to 0.6rem) when two lines of the
+ * header's real width (`cqi`) would not hold the title.
+ */
+function titleSize(title: string, beside: number) {
+  const em = [...title].reduce(
+    (sum, glyph) => sum + ((glyph.codePointAt(0) ?? 0) > 255 ? 1 : 0.58),
+    0,
+  );
+  return `clamp(0.6rem, calc((100cqi - ${beside}px) * ${(2 / (em * 1.06)).toFixed(4)}), 0.79rem)`;
+}
+
 export function PlanPanel({
   title,
+  titleWidth,
   label,
   compass,
   width,
@@ -34,6 +52,8 @@ export function PlanPanel({
   clear,
 }: {
   title: string;
+  /** Panel width, grid px: a narrow panel moves its compass onto the canvas. */
+  titleWidth?: number;
   label: string;
   compass: ReactNode;
   width: number;
@@ -46,6 +66,8 @@ export function PlanPanel({
   places: ReactNode;
   clear: () => void;
 }) {
+  const narrow = titleWidth !== undefined && titleWidth < NARROW_PANEL;
+
   const element = useRef<SVGSVGElement>(null);
   const [view, setView] = useState<View>(FIT);
   const lastCommand = useRef(command.serial);
@@ -106,6 +128,7 @@ export function PlanPanel({
     <article
       data-panel={offset}
       style={{
+        position: 'relative',
         background,
         overflow: 'hidden',
         borderRadius: 8,
@@ -115,6 +138,8 @@ export function PlanPanel({
       <header
         data-plan-panel-header=""
         style={{
+          // `cqi` in the title's font size measures this header.
+          containerType: 'inline-size',
           display: 'flex',
           justifyContent: 'space-between',
           gap: 12,
@@ -133,13 +158,32 @@ export function PlanPanel({
               WebkitBoxOrient: 'vertical',
               WebkitLineClamp: 2,
               overflow: 'hidden',
+              fontSize: titleSize(title, narrow ? 0 : COMPASS_ROOM),
             }}
           >
             {title}
           </strong>
         </div>
-        {compass}
+        {narrow ? null : compass}
       </header>
+      {narrow ? (
+        <div
+          data-plan-panel-compass=""
+          style={{
+            position: 'absolute',
+            right: 6,
+            marginBlockStart: 4,
+            padding: '0 4px',
+            borderRadius: 4,
+            fontSize: '0.72rem',
+            background,
+            zIndex: 1,
+            pointerEvents: 'none',
+          }}
+        >
+          {compass}
+        </div>
+      ) : null}
       {/* biome-ignore lint/a11y/useSemanticElements: This SVG contains interactive map facilities. */}
       <svg
         role="group"

@@ -112,6 +112,8 @@ describe('2D controls hint', () => {
       expect(header.textContent).not.toContain('滚轮缩放');
       const title = header.querySelector<HTMLElement>('[data-plan-panel-title]');
       expect(title?.style.getPropertyValue('-webkit-line-clamp')).toBe('2');
+      // Long titles shrink to fit two lines rather than being cut off.
+      expect(title?.style.fontSize).toContain('cqi');
     }
     view.unmount();
   });

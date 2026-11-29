@@ -915,6 +915,7 @@ export function StationPlan2D({
                     />
                   }
                   offset={grid.panels.indexOf(box)}
+                  titleWidth={box.width}
                   compass={
                     <span
                       data-panel-north={north ? 'known' : 'unknown'}
