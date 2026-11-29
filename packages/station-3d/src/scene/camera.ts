@@ -1,6 +1,6 @@
 import type { StationHubDataset, StationLevel } from '@senkiro/contracts';
 import { type Box3, Vector3 } from 'three';
-import { floorLayout } from '../plan2d/layout.ts';
+import { floorLayout, fromSheet, northVector } from '../plan2d/layout.ts';
 
 const UP = new Vector3(0, 1, 0);
 const PITCH = (27.7 * Math.PI) / 180;
@@ -98,17 +98,19 @@ export function homeDirection(dataset: StationHubDataset) {
     area.set(floor, (area.get(floor) ?? 0) + size);
   }
   const main = [...area.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] ?? 0;
-  const turned = floorLayout(dataset, main).rotated;
-  const northSide = dataset.planNorth ?? 'z-';
-  const sign = northSide.endsWith('-') ? -1 : 1;
-  const north = northSide.startsWith('x') ? new Vector3(sign, 0, 0) : new Vector3(0, 0, sign);
-  const east = north.clone().cross(UP);
-  const south = north.clone().negate();
-  const horizontal = turned
-    ? east.negate().multiplyScalar(Math.cos(YAW)).addScaledVector(south, Math.sin(YAW))
-    : south.multiplyScalar(Math.cos(YAW)).addScaledVector(east, Math.sin(YAW));
+  // Same quarter turn as the 2D plan of the main floor, so 3D and 2D share one compass.
+  const turn = floorLayout(dataset, main, dataset.planNorth ?? 'z-').turn;
+  const toWorld = (q: { x: number; y: number }) => {
+    const p = fromSheet(turn, q);
+    return new Vector3(p.x, 0, p.z);
+  };
+  // Screen down and screen right of the turned sheet, seen from above.
+  const down = toWorld({ x: 0, y: 1 });
+  const right = toWorld({ x: 1, y: 0 });
+  const horizontal = down.multiplyScalar(Math.cos(YAW)).addScaledVector(right, Math.sin(YAW));
+  const north = northVector(turn, dataset.planNorth ?? 'z-');
   return {
-    north: turned ? 'left' : 'up',
+    north: north && north.x < 0 ? 'left' : 'up',
     direction: horizontal.multiplyScalar(Math.cos(PITCH)).addScaledVector(UP, Math.sin(PITCH)),
   } as const;
 }

@@ -107,10 +107,10 @@ export function StationPlan2D({
       ? activeFloor
       : (floorForLevelParam(dataset.levels, '1F') ?? floors[0] ?? 0);
   const layouts = useMemo(
-    () => new Map(floors.map((ordinal) => [ordinal, floorLayout(dataset, ordinal)])),
-    [dataset, floors],
+    () => new Map(floors.map((ordinal) => [ordinal, floorLayout(dataset, ordinal, planNorth)])),
+    [dataset, floors, planNorth],
   );
-  const layout = layouts.get(floor) ?? floorLayout(dataset, floor);
+  const layout = layouts.get(floor) ?? floorLayout(dataset, floor, planNorth);
   const umedaUnderpass = dataset.complex.id === 'sk:complex:kansai:osaka-umeda' && floor === -1;
   const scaleCap = useMemo(() => {
     const candidates = [...layouts.values()].filter(
@@ -149,7 +149,7 @@ export function StationPlan2D({
   );
   const titles = panelTitles(dataset, panelPlaces, locale);
   const activeLevels = new Set(layout.levels.map(({ id }) => id));
-  const north = northVector(layout.rotated, planNorth);
+  const north = northVector(layout.turn, planNorth);
   const label = floorLabel(dataset.levels, floor, locale);
   const selected =
     layout.places.find(({ id }) => id === selectedId) ??
@@ -785,6 +785,7 @@ export function StationPlan2D({
       className={styles.plan}
       data-floor={floor}
       data-plan-rotated={layout.rotated}
+      data-plan-turn={layout.turn}
       style={
         {
           background: palette.background,

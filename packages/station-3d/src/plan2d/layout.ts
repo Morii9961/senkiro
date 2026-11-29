@@ -4,9 +4,11 @@
  * turned and moved as a whole when drawn.
  *
  * Blocks: two places of a floor belong to one block when a same-floor link joins them or
- * their footprints come within `joinGap` units. Orientation: the floor is turned a quarter
- * when its main block (most places) is taller than wide, so the main block lies
- * horizontally; the whole floor turns together, so one compass holds for every panel.
+ * their footprints come within `joinGap` units. Orientation: the floor is turned by whole
+ * quarters so that north points up when the main block (most places) runs east–west, and
+ * left when it runs north–south; either way the main block lies horizontally. Without a
+ * known north the floor only turns a quarter when the main block is taller than wide. The
+ * whole floor turns together, so one compass holds for every panel.
  * Panels: blocks are laid out left to right, a column holding one panel or a few stacked,
  * all at one shared scale (so parts of a floor keep their relative sizes). Distances between
  * panels are not to scale, and the plan says so.
@@ -44,9 +46,18 @@ export interface FloorLayout {
   places: StationPlace[];
   blocks: PlanBlock[];
   blockOfPlace: ReadonlyMap<SkId<'place'>, number>;
-  /** Quarter turn applied to the whole floor (sheet x = −z, sheet y = x). */
+  /** Quarter turns applied to the whole floor (see `toSheet`). */
+  turn: QuarterTurn;
+  /** The floor is drawn sideways (`turn` is odd): model x runs down the page. */
   rotated: boolean;
 }
+
+/**
+ * Number of quarter turns from the model's top view (model x right, z down) to the sheet:
+ * 0 `(x, z)`, 1 `(−z, x)`, 2 `(−x, −z)`, 3 `(z, −x)`. Turns only — a plan is never mirrored.
+ */
+export type QuarterTurn = 0 | 1 | 2 | 3;
+const QUARTER_TURNS: readonly QuarterTurn[] = [0, 1, 2, 3];
 
 export function panelTitles(
   dataset: StationHubDataset,
@@ -123,13 +134,64 @@ function footprintExtent(place: StationPlace): PlanRect {
 }
 
 /** Model point → turned sheet point. */
-export function toSheet(rotated: boolean, p: PlanPoint): { x: number; y: number } {
-  return rotated ? { x: -p.z, y: p.x } : { x: p.x, y: p.z };
+export function toSheet(turn: QuarterTurn, p: PlanPoint): { x: number; y: number } {
+  switch (turn) {
+    case 1:
+      return { x: -p.z, y: p.x };
+    case 2:
+      return { x: -p.x, y: -p.z };
+    case 3:
+      return { x: p.z, y: -p.x };
+    default:
+      return { x: p.x, y: p.z };
+  }
+}
+
+/** Sheet direction → model direction (inverse of `toSheet`). */
+export function fromSheet(turn: QuarterTurn, q: { x: number; y: number }): PlanPoint {
+  const back = toSheet(((4 - turn) % 4) as QuarterTurn, { x: q.x, z: q.y });
+  return { x: back.x + 0, z: back.y + 0 };
 }
 
 /** Model rectangle → its extent on the turned sheet (x across, z down the page). */
-export function turnedRect(rotated: boolean, r: PlanRect): PlanRect {
-  return rotated ? { x0: -r.z1, x1: -r.z0, z0: r.x0, z1: r.x1 } : r;
+export function turnedRect(turn: QuarterTurn, r: PlanRect): PlanRect {
+  const a = toSheet(turn, { x: r.x0, z: r.z0 });
+  const b = toSheet(turn, { x: r.x1, z: r.z1 });
+  return {
+    x0: Math.min(a.x, b.x),
+    x1: Math.max(a.x, b.x),
+    z0: Math.min(a.y, b.y),
+    z1: Math.max(a.y, b.y),
+  };
+}
+
+function northAxis(planNorth: PlatformSide): PlanPoint {
+  const sign = planNorth.endsWith('-') ? -1 : 1;
+  return planNorth.startsWith('x') ? { x: sign, z: 0 } : { x: 0, z: sign };
+}
+
+/**
+ * Quarter turns for a floor whose main block spans `extent`: north up when the block runs
+ * east–west, north left when it runs north–south, so the block lies horizontally. Without
+ * a known north: a quarter turn exactly when the block is taller than wide.
+ */
+export function planTurn(
+  extent: PlanRect | undefined,
+  planNorth: PlatformSide | null,
+): QuarterTurn {
+  const wide = extent === undefined || extent.x1 - extent.x0 >= extent.z1 - extent.z0;
+  if (planNorth === null) {
+    return wide ? 0 : 1;
+  }
+  const north = northAxis(planNorth);
+  const runsNorthSouth = (north.x !== 0) === wide;
+  const target = runsNorthSouth ? { x: -1, y: 0 } : { x: 0, y: -1 };
+  return (
+    QUARTER_TURNS.find((turn) => {
+      const q = toSheet(turn, north);
+      return q.x === target.x && q.y === target.y;
+    }) ?? 0
+  );
 }
 
 /**
@@ -137,15 +199,15 @@ export function turnedRect(rotated: boolean, r: PlanRect): PlanRect {
  * `planNorth` is the model axis that points north (e.g. `'x-'`: north is towards −x).
  */
 export function northVector(
-  rotated: boolean,
+  turn: QuarterTurn,
   planNorth: PlatformSide | null,
 ): { x: number; y: number } | null {
   if (planNorth === null) {
     return null;
   }
-  const sign = planNorth.endsWith('-') ? -1 : 1;
-  const model = planNorth.startsWith('x') ? { x: sign, z: 0 } : { x: 0, z: sign };
-  return toSheet(rotated, model);
+  const q = toSheet(turn, northAxis(planNorth));
+  // Normalise −0 so callers can compare directions exactly.
+  return { x: q.x + 0, y: q.y + 0 };
 }
 
 /** Distinct floors (ordinals) of a hub, top floor first — the order of a floor picker. */
@@ -184,6 +246,7 @@ export function floorLabel(
 export function floorLayout(
   input: IndoorGraphInput,
   ordinal: number,
+  planNorth: PlatformSide | null = null,
   joinGap = DEFAULT_JOIN_GAP,
 ): FloorLayout {
   const levels = input.levels.filter((l) => l.ordinal === ordinal);
@@ -249,8 +312,7 @@ export function floorLayout(
       best === undefined || block.placeIds.length > best.placeIds.length ? block : best,
     undefined,
   );
-  const rotated =
-    main !== undefined && main.extent.z1 - main.extent.z0 > main.extent.x1 - main.extent.x0;
+  const turn = planTurn(main?.extent, planNorth);
 
   const blockOfPlace = new Map<SkId<'place'>, number>();
   blocks.forEach((block, k) => {
@@ -258,7 +320,7 @@ export function floorLayout(
       blockOfPlace.set(id, k);
     }
   });
-  return { ordinal, levels, places, blocks, blockOfPlace, rotated };
+  return { ordinal, levels, places, blocks, blockOfPlace, turn, rotated: turn % 2 === 1 };
 }
 
 export interface PanelBox {
@@ -283,7 +345,7 @@ export interface PanelGrid {
  * the largest scale wins (more columns when within 5 %); the scale never exceeds `cap`.
  */
 export function panelGrid(layout: FloorLayout, rowW: number, rowH: number, cap = 40): PanelGrid {
-  const ext = layout.blocks.map((b) => turnedRect(layout.rotated, b.extent));
+  const ext = layout.blocks.map((b) => turnedRect(layout.turn, b.extent));
   const order = ext
     .map((_, k) => k)
     .sort((a, b) => {
@@ -383,18 +445,18 @@ export function panelProjection(
   box: PanelBox,
 ): PanelProjection {
   const block = layout.blocks[box.block];
-  const ext = turnedRect(layout.rotated, block?.extent ?? { x0: 0, x1: 1, z0: 0, z1: 1 });
+  const ext = turnedRect(layout.turn, block?.extent ?? { x0: 0, x1: 1, z0: 0, z1: 1 });
   const s = grid.scale;
   const drawingW = (ext.x1 - ext.x0) * s;
   const ox = box.x + (box.width - drawingW) / 2 - ext.x0 * s;
   const oy = box.y + PANEL_HEAD + PANEL_MARGIN - ext.z0 * s;
   return {
     point(p) {
-      const q = toSheet(layout.rotated, p);
+      const q = toSheet(layout.turn, p);
       return { x: ox + q.x * s, y: oy + q.y * s };
     },
     rect(r) {
-      const t = turnedRect(layout.rotated, r);
+      const t = turnedRect(layout.turn, r);
       return {
         x: ox + t.x0 * s,
         y: oy + t.z0 * s,

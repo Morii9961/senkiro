@@ -49,9 +49,9 @@ describe('plan layout', () => {
   });
 
   it('turns the compass with the floor and keeps it unknown without a source', () => {
-    expect(northVector(false, 'z-')).toEqual({ x: 0, y: -1 });
-    expect(northVector(true, 'x-')).toEqual({ x: -0, y: -1 });
-    expect(northVector(false, null)).toBeNull();
+    expect(northVector(0, 'z-')).toEqual({ x: 0, y: -1 });
+    expect(northVector(1, 'x-')).toEqual({ x: 0, y: -1 });
+    expect(northVector(0, null)).toBeNull();
   });
 });
 
