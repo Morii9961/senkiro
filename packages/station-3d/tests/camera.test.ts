@@ -15,8 +15,8 @@ import {
   sceneExtent,
   storeySeparation,
 } from '../src/scene/camera.ts';
+import { presentationOf } from '../src/scene/presentation.ts';
 
-const view = { activeLevel: null, exploded: true };
 const aspects = [1.6, 1, 0.75] as const;
 
 describe.each([
@@ -27,6 +27,7 @@ describe.each([
     scale: 1.25,
     shortSide: [0.45, 0.42, 0.31],
     storeyGap: [0.11, 0.07, 0.05],
+    explodedByDefault: true,
   },
   {
     dataset: umedaHubDataset,
@@ -35,18 +36,26 @@ describe.each([
     scale: 1,
     shortSide: [0.45, 0.45, 0.42],
     storeyGap: [0.04, 0.029, 0.021],
+    explodedByDefault: true,
   },
   {
     dataset: shinjukuHubDataset,
     north: 'left',
     pitch: 90 - (1.1 * 180) / Math.PI,
     scale: 0.55,
-    shortSide: [0.45, 0.41, 0.3],
+    // Compact stack (Lab C home): flatter than an exploded view.
+    shortSide: [0.45, 0.38, 0.28],
     storeyGap: [0.022, 0.014, 0.01],
+    explodedByDefault: false,
   },
 ])(
   '$dataset.complex.id axonometric view',
-  ({ dataset, north, pitch, scale, shortSide, storeyGap }) => {
+  ({ dataset, north, pitch, scale, shortSide, storeyGap, explodedByDefault }) => {
+    const home = { activeLevel: null, exploded: explodedByDefault };
+    it('opens «all floors» exploded or stacked as configured', () => {
+      expect(presentationOf(dataset).explodedByDefault).toBe(explodedByDefault);
+    });
+
     it('preserves the dataset elevations and the frozen north and pitch', () => {
       expect(displayScale(dataset)).toBe(scale);
       expect(homeDirection(dataset).north).toBe(north);
@@ -54,9 +63,9 @@ describe.each([
       for (const level of dataset.levels) {
         expect(displayY(level, dataset, false)).toBeCloseTo(level.elevation * scale);
         expect(displayY(level, dataset, true)).toBeCloseTo(
-          dataset === shinjukuHubDataset
-            ? level.elevation * scale * 1.72
-            : level.elevation * scale + level.ordinal * (dataset === umedaHubDataset ? 4 : 7.5),
+          level.elevation * scale +
+            level.ordinal *
+              (dataset === shinjukuHubDataset ? 6 : dataset === umedaHubDataset ? 4 : 7.5),
         );
       }
     });
@@ -65,8 +74,8 @@ describe.each([
       'fits the model with the agreed short-axis and storey minima at aspect %d',
       (aspect) => {
         const position = aspects.indexOf(aspect);
-        const pose = homePose(dataset, view, aspect);
-        const { width, height } = projectedShare(pose, sceneExtent(dataset, view), aspect);
+        const pose = homePose(dataset, home, aspect);
+        const { width, height } = projectedShare(pose, sceneExtent(dataset, home), aspect);
         expect(width).toBeLessThanOrEqual(0.88);
         expect(height).toBeLessThanOrEqual(0.84);
         expect(Math.max(width, height)).toBeGreaterThanOrEqual(0.8);
@@ -78,6 +87,17 @@ describe.each([
     );
   },
 );
+
+it('spreads Shinjuku floors at least 6 % of the view apart once exploded', () => {
+  const exploded = { activeLevel: null, exploded: true };
+  const pose = homePose(shinjukuHubDataset, exploded, 1.6);
+  expect(storeySeparation(pose, shinjukuHubDataset, 1.6)).toBeGreaterThanOrEqual(0.06);
+  // Exploded storeys are about 2.5 times Lab C's former exploded storey (elevation × 1.72).
+  const storey = 6 + 3.3 * 0.55;
+  expect(storey / (3.3 * 0.55 * 1.72)).toBeCloseTo(2.5, 0);
+  const share = projectedShare(pose, sceneExtent(shinjukuHubDataset, exploded), 1.6);
+  expect(Math.max(share.width, share.height)).toBeGreaterThanOrEqual(0.8);
+});
 
 it('keeps both orbit angles when the visible floors change', () => {
   const aspect = 1.6;

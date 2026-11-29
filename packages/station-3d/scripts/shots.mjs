@@ -64,6 +64,14 @@ const extra = [
   ['light-embed-512', { width: 512 }],
 ];
 
+// Shinjuku opens as a compact stack (2026-11-29); these show it with «分层展开» pressed.
+const shinjukuExtra = [
+  ['dark-3d-exploded', { action: 'exploded' }],
+  ['light-3d-exploded', { action: 'exploded' }],
+  ['dark-3d-exploded-low', { action: 'exploded-low' }],
+];
+const extras = { kyoto: extra, shinjuku: shinjukuExtra };
+
 const launch = { args: ['--use-angle=d3d11'] };
 let browser;
 try {
@@ -87,6 +95,24 @@ async function stage(page, action, hub, hubData) {
   const explode = page.getByRole('button', { name: '分层展开', exact: true });
   if (action === 'stacked' && (await explode.getAttribute('aria-pressed')) === 'true') {
     await explode.click();
+  }
+  if (action === 'exploded' || action === 'exploded-low') {
+    if ((await explode.getAttribute('aria-pressed')) !== 'true') {
+      await explode.click();
+    }
+    await settle(page);
+    assert.equal(await explode.getAttribute('aria-pressed'), 'true');
+  }
+  if (action === 'exploded-low') {
+    // Drag upwards: the orbit drops towards the horizon.
+    const box = await canvas.boundingBox();
+    assert(box);
+    const x = box.x + box.width / 2;
+    const y = box.y + box.height / 2;
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(x, y - 90, { steps: 8 });
+    await page.mouse.up();
   }
   if (action === 'orbit' || action === 'near') {
     const box = await canvas.boundingBox();
@@ -293,7 +319,7 @@ try {
   });
   page.setDefaultTimeout(10000);
   for (const [hub, hubData] of selectedHubs) {
-    const matrix = hub === 'kyoto' ? [...common, ...extra] : common;
+    const matrix = [...common, ...(extras[hub] ?? [])];
     for (const [name, options] of matrix) {
       await capture(page, hub, name, options, hubData);
     }
@@ -337,10 +363,7 @@ try {
 }
 assert.equal(
   shots.length,
-  selectedHubs.reduce(
-    (count, [hub]) => count + common.length + (hub === 'kyoto' ? extra.length : 0),
-    0,
-  ),
+  selectedHubs.reduce((count, [hub]) => count + common.length + (extras[hub]?.length ?? 0), 0),
 );
 const gates = args
   .find((arg) => arg.startsWith('--gates='))

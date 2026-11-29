@@ -1,6 +1,7 @@
 import type { StationHubDataset, StationLevel } from '@senkiro/contracts';
 import { type Box3, Vector3 } from 'three';
 import { floorLayout, fromSheet, northVector } from '../plan2d/layout.ts';
+import { presentationOf } from './presentation.ts';
 
 const UP = new Vector3(0, 1, 0);
 const PITCH = (27.7 * Math.PI) / 180;
@@ -41,8 +42,9 @@ function storeys(dataset: StationHubDataset) {
 }
 
 export function displayScale(dataset: StationHubDataset) {
-  if (dataset.complex.id === 'sk:complex:kanto:shinjuku') {
-    return 0.55;
+  const fixed = presentationOf(dataset).elevationScale;
+  if (fixed !== null) {
+    return fixed;
   }
   const levels = storeys(dataset);
   const gaps = levels.slice(1).flatMap((level, i) => {
@@ -68,24 +70,22 @@ export function displayY(
   if (!exploded) {
     return elevation;
   }
-  if (dataset.complex.id === 'sk:complex:kanto:shinjuku') {
-    // Lab C's default explode slider uses 0.3 with a gain of 2.4.
-    return elevation * (1 + 0.3 * 2.4);
-  }
-  return (
-    elevation + level.ordinal * (dataset.complex.id === 'sk:complex:kansai:osaka-umeda' ? 4 : 7.5)
-  );
+  return elevation + level.ordinal * presentationOf(dataset).explode.step;
 }
 
-export function homeDirection(dataset: StationHubDataset) {
-  if (dataset.complex.id === 'sk:complex:kanto:shinjuku') {
+export function homeDirection(dataset: StationHubDataset): {
+  north: 'up' | 'left';
+  direction: Vector3;
+} {
+  const { home } = presentationOf(dataset);
+  if (home) {
     return {
-      north: 'left',
-      direction: new Vector3().setFromSphericalCoords(1, 1.1, -0.36),
-    } as const;
-  }
-  if (dataset.complex.id === 'sk:complex:kansai:osaka-umeda') {
-    return { north: 'up', direction: new Vector3(53, 67, 116).normalize() } as const;
+      north: home.north,
+      direction:
+        'vector' in home
+          ? new Vector3(...home.vector).normalize()
+          : new Vector3().setFromSphericalCoords(1, home.polar, home.azimuth),
+    };
   }
   const levels = new Map(dataset.levels.map(({ id, ordinal }) => [id, ordinal]));
   const area = new Map<number, number>();
@@ -112,7 +112,7 @@ export function homeDirection(dataset: StationHubDataset) {
   return {
     north: north && north.x < 0 ? 'left' : 'up',
     direction: horizontal.multiplyScalar(Math.cos(PITCH)).addScaledVector(UP, Math.sin(PITCH)),
-  } as const;
+  };
 }
 
 /** Footprint corners follow the visible floors without inheriting empty corners of a 3D AABB. */

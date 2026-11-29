@@ -18,6 +18,7 @@ import {
 } from '../plan2d/layout.ts';
 import { StationPlan2D, type StationSelectionId } from '../plan2d/StationPlan2D.tsx';
 import { findStationRoute } from '../route/search.ts';
+import { presentationOf } from '../scene/presentation.ts';
 import { StationSceneController } from '../scene/StationSceneController.ts';
 import type { StationTheme } from '../theme.ts';
 import { CanvasOverlay } from './CanvasOverlay.tsx';
@@ -157,7 +158,14 @@ function HubExplorer({
   const [view, setView] = useState<'3d' | '2d'>('3d');
   const [unavailable, setUnavailable] = useState(false);
   const [internalOrdinal, setOrdinal] = useState<number | null>(null);
-  const [explodedState, setExploded] = useState(true);
+  // Whether «all floors» opens spread apart is a per-complex view setting.
+  const explodedByDefault = presentationOf(dataset).explodedByDefault;
+  const [explodedState, setExploded] = useState(explodedByDefault);
+  const [shownComplex, setShownComplex] = useState(dataset.complex.id);
+  if (shownComplex !== dataset.complex.id) {
+    setShownComplex(dataset.complex.id);
+    setExploded(explodedByDefault);
+  }
   const [internalSelection, setInternalSelection] = useState<StationSelectionId | null>(null);
   const [from, setFrom] = useState('');
   const [to, setTo] = useState('');
@@ -179,9 +187,9 @@ function HubExplorer({
   const floor = ordinal !== null && floors.includes(ordinal) ? ordinal : null;
   useEffect(() => {
     if (controlledFloor !== null) {
-      setExploded(true);
+      setExploded(explodedByDefault);
     }
-  }, [controlledFloor]);
+  }, [controlledFloor, explodedByDefault]);
   const exploded = explodedState && floor === null;
   const facilities = useMemo(
     () => new Map([...dataset.places, ...dataset.links].map((item) => [item.id as string, item])),
@@ -219,7 +227,7 @@ function HubExplorer({
     }
     setFocusRequest(null);
     setRouteFocus(null);
-    setExploded(next !== null || unfold);
+    setExploded(next === null ? unfold : explodedByDefault);
     if (next !== floor) {
       onLevelChange?.(levelParamForFloor(dataset.levels, next));
     }
@@ -347,7 +355,7 @@ function HubExplorer({
             unavailable={unavailable}
             exploded={exploded}
             compactFloors={isKyoto}
-            onFloor={(next) => chooseFloor(next, next === null)}
+            onFloor={(next) => chooseFloor(next, next === null && explodedByDefault)}
             onView={setView}
             onExplode={() => chooseFloor(null, !exploded)}
           />

@@ -4,6 +4,7 @@ import { linkKindLabel, nameText, t } from '../i18n.ts';
 import { floorLabel } from '../plan2d/layout.ts';
 import type { StationSelectionId } from '../plan2d/StationPlan2D.tsx';
 import { footprintBounds } from '../planGeometry.ts';
+import { presentationOf } from './presentation.ts';
 
 export type Tier = 0 | 1 | 2;
 export type LabelKind =
@@ -107,7 +108,7 @@ export function buildLabelCandidates(dataset: StationHubDataset, view: LabelView
       .map((color) => ({ label: '', color }));
 
   const visiblePlaces = dataset.places.filter((place) => anchors.has(place.id));
-  const usesLabCLabels = dataset.complex.id === 'sk:complex:kanto:shinjuku';
+  const usesLabCLabels = presentationOf(dataset).stationLabelsOverFootprint;
   if (tier < 2) {
     for (const station of dataset.stations) {
       const areas = visiblePlaces.filter(
