@@ -3,6 +3,7 @@ import { kyotoHubDataset as data, kyotoHub } from '@senkiro/data-stations/kyoto'
 import {
   buildIndoorGraph,
   findStationRoutesFrom,
+  floorLayout,
   validateStationHubDataset,
 } from '@senkiro/station-3d';
 import { describe, expect, it } from 'vitest';
@@ -54,6 +55,11 @@ describe('Kyoto Station', () => {
         ?.filter(({ kind }) => kind === 'official_floor_map')
         .map(({ stationId }) => stationId),
     ).toEqual(stations);
+    expect(
+      data.externalLinks
+        ?.filter(({ kind }) => kind === 'official_timetable')
+        .map(({ stationId }) => stationId),
+    ).toEqual(stations);
   });
 
   it('maps every requested track to its operator and keeps track 34 alighting-only', () => {
@@ -72,9 +78,16 @@ describe('Kyoto Station', () => {
     expect(
       data.places.filter(({ stationId, kind }) => stationId === stations[3] && kind === 'platform'),
     ).toHaveLength(1);
-    expect(data.places.filter(({ terminus }) => terminus !== undefined)).toHaveLength(4);
+    expect(data.places.filter(({ terminus }) => terminus !== undefined)).toHaveLength(9);
+    expect(
+      platformTracks.map((tracks) =>
+        tracks
+          .filter(({ platformDoors }) => platformDoors?.status === 'installed')
+          .map(({ number }) => number),
+      ),
+    ).toEqual([['2', '3', '4', '5'], ['11', '12', '13', '14'], [], ['1', '2']]);
     expect(links.get('sk:link:kyoto:jr-west-sagano-to-34')).toMatchObject({
-      connection: 'inferred',
+      connection: 'verified',
       stepFree: null,
     });
     expect(
@@ -85,10 +98,57 @@ describe('Kyoto Station', () => {
     ]);
   });
 
+  it('partitions every deck without overlap and fits the rail group of each main floor in one panel', () => {
+    expect(data.places.length).toBeGreaterThanOrEqual(95);
+    expect(data.places.length).toBeLessThanOrEqual(130);
+    expect(data.links.length).toBeGreaterThanOrEqual(160);
+    expect(data.links.length).toBeLessThanOrEqual(220);
+    expect(data.levels.map(({ elevation }) => elevation)).toEqual([-8, -4, 0, 4, 8]);
+    const rectangles = data.places.flatMap(({ id, levelId, footprint }) =>
+      footprint.map((bounds) => ({ id, levelId, ...bounds })),
+    );
+    expect(
+      Math.max(...rectangles.map(({ x1 }) => x1)) - Math.min(...rectangles.map(({ x0 }) => x0)),
+    ).toBeCloseTo(112, -1);
+    expect(
+      Math.max(...rectangles.map(({ z1 }) => z1)) - Math.min(...rectangles.map(({ z0 }) => z0)),
+    ).toBe(76);
+    for (const [i, a] of rectangles.entries()) {
+      for (const b of rectangles.slice(i + 1)) {
+        if (
+          a.levelId === b.levelId &&
+          Math.min(a.x1, b.x1) > Math.max(a.x0, b.x0) &&
+          Math.min(a.z1, b.z1) > Math.max(a.z0, b.z0)
+        ) {
+          throw new Error(`Overlapping footprints: ${a.id} and ${b.id}`);
+        }
+      }
+    }
+    for (const ordinal of [0, 2]) {
+      expect(floorLayout(data, ordinal)?.blocks).toHaveLength(1);
+    }
+  });
+
+  it('distinguishes every place and link in each passenger language', () => {
+    const facilities = [...data.places, ...data.links];
+    for (const locale of ['zh', 'ja', 'en'] as const) {
+      const names = facilities.map(({ names }) => names[locale]);
+      expect(names.every((name) => name?.trim())).toBe(true);
+      expect(new Set(names).size).toBe(facilities.length);
+    }
+    const roads = data.places.filter(({ fareZone }) => fareZone === 'roadway');
+    expect(roads).toHaveLength(2);
+    for (const { id } of roads) {
+      expect(
+        data.links.some(({ fromPlaceId, toPlaceId }) => fromPlaceId === id || toPlaceId === id),
+      ).toBe(false);
+    }
+  });
+
   it.each(['standard', 'step_free'] satisfies StationRouteMode[])(
-    'checks all 420 ordered platform and main-entrance pairs in %s mode',
+    'checks all 552 ordered platform and main-entrance pairs in %s mode',
     (mode) => {
-      expect(endpoints).toHaveLength(21);
+      expect(endpoints).toHaveLength(24);
       let routed = 0;
       for (const from of endpoints) {
         const routeTo = findStationRoutesFrom(graph, {
@@ -150,11 +210,11 @@ describe('Kyoto Station', () => {
           routed += 1;
         }
       }
-      expect(routed).toBe(420);
+      expect(routed).toBe(552);
     },
   );
 
-  it('can connect the other 20 endpoints using confirmed step-free links only', () => {
+  it('can connect the other 23 endpoints using confirmed step-free links only', () => {
     const alighting = 'sk:place:kyoto:jr-west-platform-34';
     const confirmed = buildIndoorGraph({
       ...data,
@@ -186,6 +246,6 @@ describe('Kyoto Station', () => {
       }
       expect(routeTo(alighting).reachable).toBe(false);
     }
-    expect(routed).toBe(380);
+    expect(routed).toBe(506);
   });
 });

@@ -92,6 +92,13 @@ export const centralAccess = official(
   'https://railway.jr-central.co.jp/station-guide/shinkansen/kyoto/barrier-free.html',
   'Paid concourse lifts to both Shinkansen islands.',
 );
+export const centralCityAccess = official(
+  'shinkansen-city-access',
+  '京都市',
+  '京都駅 バリアフリー化事業計画',
+  'https://www2.city.kyoto.lg.jp/tokei/trafficpolicy/barrier/basic/kyoto/text/text06.html',
+  'Identifies the 1F lift up to the Tokyo-bound Shinkansen platform and the 2F lift to the Shin-Osaka-bound platform.',
+);
 export const kintetsuMap = official(
   'kintetsu-map',
   '近畿日本鉄道',
@@ -137,6 +144,100 @@ export const stationBuilding = official(
   'Public concourses on the Karasuma and Hachijo sides and the 2F north–south passage.',
 );
 
+export const shinkansenDoors = official(
+  'shinkansen-doors',
+  'JR東海',
+  '京都駅 ホーム可動柵',
+  'https://jr-central.co.jp/news/release/_pdf/000036207.pdf',
+  'Completion notice for the Tokaido Shinkansen platform edge barriers at Kyoto.',
+);
+export const westDoors = official(
+  'jr-west-doors',
+  'JR西日本',
+  '京都駅 2番のりば 昇降式ホーム柵',
+  'https://www.westjr.co.jp/press/article/items/220224_08_fence.pdf',
+  'Operating date for the track 2 platform barrier.',
+  '2022-02-24',
+);
+export const subwayDoors = official(
+  'subway-doors',
+  '京都市交通局',
+  '地下鉄の車両・施設',
+  'https://www.city.kyoto.lg.jp/kotsu/page/0000204846.html',
+  'Platform screen barriers at Kyoto Station.',
+);
+export const portaMap = official(
+  'porta',
+  '京都駅ビル',
+  '京都ポルタ 地下フロアガイド',
+  'https://www.kyoto-station-building.co.jp/floorguide/b1/?tenant=porta',
+  'Porta east and west public passages. Built elevations are normalized in this schematic.',
+);
+export const busMap = official(
+  'bus-plaza',
+  '京都駅ビル',
+  '京都駅 構内案内',
+  'https://www.kyoto-station-building.co.jp/app/themes/kyoto-station-building/guidemap/pdf/station.pdf',
+  'Ground-level Karasuma and Hachijo bus forecourts and pedestrian approaches.',
+);
+export const westTimetable = official(
+  'jr-west-timetable',
+  'JR西日本',
+  '京都駅 時刻表',
+  'https://timetable.jr-odekake.net/cgi-bin/mydia_sp.cgi?EID=0610116&EN=%EF%BF%BD%EF%BF%BD%EF%BF%BD&FN=0&MD=3',
+  'Official timetable link.',
+);
+export const centralTimetable = official(
+  'jr-central-timetable',
+  'JR東海',
+  '京都駅 時刻表',
+  'https://railway.jr-central.co.jp/station-guide/shinkansen/kyoto/jikoku.html',
+  'Official timetable link.',
+);
+export const kintetsuTimetable = official(
+  'kintetsu-timetable',
+  '近畿日本鉄道',
+  '京都駅 時刻表',
+  'https://eki.kintetsu.co.jp/norikae/T5?USR=PC&d=1&dw=0&pattern=A&slCode=360-0&uid=53173',
+  'Official timetable link.',
+);
+
+export const westDoors34 = official(
+  'jr-west-doors-3-4',
+  'JR西日本',
+  '京都駅 3・4番のりば 可動式ホーム柵',
+  'https://www.westjr.co.jp/press/article/items/251010_00_press_homesaku_kaishi.pdf',
+  'Identifies tracks 3 and 4. The FY2025 completion report confirms Kyoto work.',
+);
+export const westDoorsCompletion = official(
+  'jr-west-doors-completion',
+  'JR西日本',
+  '鉄道駅バリアフリー整備状況',
+  'https://www.westjr.co.jp/company/action/service/barrierfree/pdf/260624_press_tetsudoubarrier-free.pdf',
+  'Reports the Kyoto Station FY2025 barrier work completed.',
+);
+export const westDoors5 = official(
+  'jr-west-doors-5',
+  'JR西日本',
+  '京都駅 5番のりば 可動式ホーム柵',
+  'https://www.westjr.co.jp/press/article/items/221013_01_kyouto5.pdf',
+  'Track 5 service date.',
+);
+export const shinkansenDoorDates = official(
+  'shinkansen-door-dates',
+  'JR東海',
+  '京都駅ホーム 可動柵 使用開始',
+  'https://jr-central.co.jp/news/release/_pdf/000028623.pdf',
+  'Reported service dates for tracks 11 and 12.',
+);
+export const subwayDoorDate = official(
+  'subway-doors-history',
+  '京都市交通局',
+  '京都市交通事業の沿革',
+  'https://www.city.kyoto.lg.jp/kotsu/page/0000219240.html',
+  'Service date of the platform doors at Kyoto Station.',
+);
+
 export const ksjSource = {
   id: 'sk:source:jp:mlit-ksj-n02-24',
   title: '国土数値情報 鉄道データ（N02・令和6年度 / 2024年版）',
@@ -163,7 +264,7 @@ export const operatorMaps = {
 function officialLink(
   operator: KyotoOperator,
   source: typeof westMap,
-  kind: 'official_floor_map' | 'accessibility_info',
+  kind: StationExternalLink['kind'],
   label: LocalizedNames,
 ): StationExternalLink {
   return {
@@ -177,6 +278,30 @@ function officialLink(
 }
 
 export const externalLinks = [
+  officialLink(
+    'jr-west',
+    westTimetable,
+    'official_timetable',
+    names('JR西日本 時刻表', 'JR West timetable', 'JR西日本时刻表'),
+  ),
+  officialLink(
+    'jr-central',
+    centralTimetable,
+    'official_timetable',
+    names('JR東海 時刻表', 'JR Central timetable', 'JR东海时刻表'),
+  ),
+  officialLink(
+    'kintetsu',
+    kintetsuTimetable,
+    'official_timetable',
+    names('近鉄 時刻表', 'Kintetsu timetable', '近铁时刻表'),
+  ),
+  officialLink(
+    'kyoto-subway',
+    subwayMap,
+    'official_timetable',
+    names('地下鉄 時刻表', 'Kyoto Subway timetable', '地铁时刻表'),
+  ),
   officialLink(
     'jr-west',
     westMap,
@@ -232,11 +357,25 @@ export const sources = [
   westAccess,
   centralMap,
   centralAccess,
+  centralCityAccess,
   kintetsuMap,
   kintetsuAccess,
   kintetsuNetwork,
   subwayMap,
   subwayAccess,
   stationBuilding,
+  shinkansenDoors,
+  westDoors,
+  subwayDoors,
+  portaMap,
+  busMap,
+  westTimetable,
+  centralTimetable,
+  kintetsuTimetable,
+  westDoors34,
+  westDoorsCompletion,
+  westDoors5,
+  shinkansenDoorDates,
+  subwayDoorDate,
   ksjSource,
 ];
