@@ -22,6 +22,7 @@ import {
 } from '../planGeometry.ts';
 import { buildRoutePoints } from '../scene/route3d.ts';
 import { STATION_PALETTES, type StationTheme, zoneFill } from '../theme.ts';
+import styles from '../ui/StationExplorer.module.css';
 import { UnknownValue } from '../ui/UnknownValue.tsx';
 import {
   floorForLevelParam,
@@ -545,6 +546,8 @@ export function StationPlan2D({
   return (
     <div
       data-station-plan-2d=""
+      data-station-theme={theme}
+      className={styles.plan}
       data-floor={floor}
       data-plan-rotated={layout.rotated}
       style={

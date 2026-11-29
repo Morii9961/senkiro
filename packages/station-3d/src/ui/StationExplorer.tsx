@@ -4,10 +4,11 @@ import type {
   SkId,
   StationHubDataset,
   StationRouteFound,
+  StationRouteStep,
 } from '@senkiro/contracts';
 import { useEffect, useEffectEvent, useMemo, useRef, useState } from 'react';
 import { buildIndoorGraph } from '../graph/build.ts';
-import { langTag, nameText, placeKindLabel, t } from '../i18n.ts';
+import { langTag, linkKindLabel, nameText, placeKindLabel, t } from '../i18n.ts';
 import {
   floorForLevelParam,
   floorLabel,
@@ -17,8 +18,9 @@ import {
 import { StationPlan2D, type StationSelectionId } from '../plan2d/StationPlan2D.tsx';
 import { findStationRoute } from '../route/search.ts';
 import { StationSceneController } from '../scene/StationSceneController.ts';
-import { STATION_PALETTES, type StationTheme } from '../theme.ts';
+import type { StationTheme } from '../theme.ts';
 import { StationDetails } from './StationDetails.tsx';
+import styles from './StationExplorer.module.css';
 
 /**
  * Every view-state prop pair is optional and works either way: leave the value `undefined`
@@ -53,6 +55,7 @@ interface ViewportProps {
   exploded: boolean;
   selected: StationSelectionId | null;
   route: StationRouteFound | null;
+  focusRequest: { id: StationSelectionId; floor: number | null } | null;
   onSelect: (id: StationSelectionId | null) => void;
   onUnavailable: () => void;
   sceneRef: { current: StationSceneController | null };
@@ -66,6 +69,7 @@ function StationViewport({
   exploded,
   selected,
   route,
+  focusRequest,
   onSelect,
   onUnavailable,
   sceneRef,
@@ -98,14 +102,12 @@ function StationViewport({
   useEffect(() => sceneRef.current?.setExploded(exploded), [exploded, sceneRef]);
   useEffect(() => sceneRef.current?.setTheme(theme), [theme, sceneRef]);
   useEffect(() => sceneRef.current?.setLocale(locale), [locale, sceneRef]);
-  return (
-    <>
-      <div ref={host} data-station-viewport="" style={{ height: 'clamp(19rem, 56vh, 36rem)' }} />
-      <button type="button" onClick={() => sceneRef.current?.resetView()}>
-        {t(locale, 'resetView')}
-      </button>
-    </>
-  );
+  useEffect(() => {
+    if (focusRequest && (focusRequest.floor === null || focusRequest.floor === floor)) {
+      sceneRef.current?.focusPlace(focusRequest.id);
+    }
+  }, [focusRequest, floor, sceneRef]);
+  return <div ref={host} data-station-viewport="" className={styles.viewport} />;
 }
 
 /** Render on the web or inside an Expo DOM entry component. */
@@ -136,7 +138,9 @@ function HubExplorer({
   const [to, setTo] = useState('');
   const [internalStepFree, setStepFree] = useState(false);
   const stepFree = stepFreeProp ?? internalStepFree;
-  const palette = STATION_PALETTES[theme];
+  const [focusRequest, setFocusRequest] = useState<ViewportProps['focusRequest']>(null);
+  const planFloor =
+    floorForLevelParam(dataset.levels, '1F') ?? floorsTopDown(dataset.levels)[0] ?? 0;
   const sceneVisible = view === '3d' && !unavailable;
   const graph = useMemo(() => buildIndoorGraph(dataset), [dataset]);
   const floors = useMemo(() => floorsTopDown(dataset.levels), [dataset.levels]);
@@ -178,6 +182,7 @@ function HubExplorer({
     if (level === undefined) {
       setOrdinal(next);
     }
+    setFocusRequest(null);
     setExploded(unfold);
     if (next !== floor) {
       onLevelChange?.(levelParamForFloor(dataset.levels, next));
@@ -189,6 +194,12 @@ function HubExplorer({
     }
     onStepFreeChange?.(next);
   };
+  const navigateToStep = (step: StationRouteStep) => {
+    const target = graph.nodes.get(step.toPlaceId)?.level.ordinal ?? null;
+    chooseFloor(target, false);
+    choose(step.linkId);
+    setFocusRequest({ id: step.linkId, floor: target });
+  };
   const focus =
     selected && sceneVisible
       ? () => {
@@ -196,22 +207,38 @@ function HubExplorer({
             'levelId' in selected
               ? selected.levelId
               : graph.nodes.get(selected.fromPlaceId)?.level.id;
-          const targetLevel = dataset.levels.find((level) => level.id === levelId)?.ordinal;
-          if (floor !== null && targetLevel !== undefined && floor !== targetLevel) {
-            chooseFloor(targetLevel, false);
-            sceneRef.current?.setActiveLevel(targetLevel);
+          const target =
+            floor === null
+              ? null
+              : (dataset.levels.find((item) => item.id === levelId)?.ordinal ?? floor);
+          if (target !== floor) {
+            chooseFloor(target, false);
           }
-          sceneRef.current?.focusPlace(selected.id);
+          setFocusRequest({ id: selected.id, floor: target });
         }
       : undefined;
-  const options = dataset.places
-    .filter((place) => place.fareZone !== 'roadway')
-    .map((place) => (
-      <option key={place.id} value={place.id}>
-        {nameText(place.names, locale) ?? placeKindLabel(locale, place.kind)} ·{' '}
-        {graph.nodes.get(place.id)?.level.label}
-      </option>
-    ));
+  const options = useMemo(() => {
+    const lines = new Map(dataset.lines.map((line) => [line.id, nameText(line.names, locale)]));
+    return dataset.places
+      .filter((place) => place.fareZone !== 'roadway')
+      .map((place) => {
+        const names = new Set(
+          place.tracks?.flatMap((track) =>
+            track.services.flatMap(({ railLineId }) => lines.get(railLineId) ?? []),
+          ),
+        );
+        const parts = [
+          nameText(place.names, locale) ?? placeKindLabel(locale, place.kind),
+          graph.nodes.get(place.id)?.level.label,
+          ...names,
+        ];
+        return (
+          <option key={place.id} value={place.id}>
+            {parts.filter(Boolean).join(' · ')}
+          </option>
+        );
+      });
+  }, [dataset, graph, locale]);
 
   return (
     <section
@@ -219,88 +246,77 @@ function HubExplorer({
       data-view={sceneVisible ? '3d' : '2d'}
       data-active-level={levelParamForFloor(dataset.levels, floor) ?? ''}
       data-theme={theme}
+      data-station-theme={theme}
       lang={langTag(locale)}
       aria-label={nameText(dataset.complex.names, locale) ?? t(locale, 'station')}
-      style={{
-        background: palette.background,
-        color: palette.text,
-        colorScheme: theme,
-        padding: '1rem',
-      }}
+      className={styles.explorer}
     >
-      <header
-        style={{
-          display: 'flex',
-          alignItems: 'baseline',
-          flexWrap: 'wrap',
-          justifyContent: 'space-between',
-          gap: '0.5rem 1rem',
-        }}
-      >
-        <h1 style={{ margin: '0.25rem 0', fontSize: 'clamp(1.45rem, 4vw, 2.35rem)' }}>
-          {nameText(dataset.complex.names, locale) ?? t(locale, 'station')}
-        </h1>
-        <fieldset aria-label={t(locale, 'viewMode')} style={{ border: 0, margin: 0, padding: 0 }}>
-          <button
-            type="button"
-            aria-pressed={sceneVisible}
-            disabled={unavailable}
-            onClick={() => setView('3d')}
-          >
-            {t(locale, 'view3d')}
-          </button>
-          <button type="button" aria-pressed={!sceneVisible} onClick={() => setView('2d')}>
-            {t(locale, 'view2d')}
-          </button>
+      <header className={styles.header}>
+        <h1>{nameText(dataset.complex.names, locale) ?? t(locale, 'station')}</h1>
+        <fieldset aria-label={t(locale, 'viewMode')}>
+          <div className={styles.segmented}>
+            <button
+              type="button"
+              aria-pressed={sceneVisible}
+              disabled={unavailable}
+              onClick={() => setView('3d')}
+            >
+              {t(locale, 'view3d')}
+            </button>
+            <button type="button" aria-pressed={!sceneVisible} onClick={() => setView('2d')}>
+              {t(locale, 'view2d')}
+            </button>
+          </div>
         </fieldset>
       </header>
-      <p style={{ color: palette.mutedText, fontSize: '0.875rem' }}>
+      <p className={styles.note}>
         {nameText(dataset.disclaimer, locale) ?? t(locale, 'schematicNote')}
       </p>
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', alignItems: 'start' }}>
-        <div style={{ flex: '3 1 32rem', minWidth: 0 }}>
-          <fieldset
-            aria-label={t(locale, 'floors')}
-            style={{
-              display: 'flex',
-              flexWrap: 'wrap',
-              gap: '0.3rem',
-              padding: '0.5rem 0',
-              border: 0,
-              margin: 0,
-              borderBlock: `1px solid ${palette.panelBorder}`,
-            }}
-          >
+      <div className={styles.body}>
+        <div className={styles.main}>
+          <div className={styles.tools}>
+            <fieldset aria-label={t(locale, 'floors')} className={styles.floorButtons}>
+              {sceneVisible ? (
+                <button
+                  type="button"
+                  aria-pressed={floor === null && !exploded}
+                  onClick={() => chooseFloor(null, false)}
+                >
+                  {t(locale, 'allFloors')}
+                </button>
+              ) : null}
+              {floors.map((item) => (
+                <button
+                  key={item}
+                  type="button"
+                  aria-pressed={item === (sceneVisible ? floor : (floor ?? planFloor))}
+                  onClick={() => chooseFloor(item, false)}
+                >
+                  {floorLabel(dataset.levels, item)}
+                </button>
+              ))}
+            </fieldset>
             {sceneVisible ? (
-              <button
-                type="button"
-                aria-pressed={floor === null && !exploded}
-                onClick={() => chooseFloor(null, false)}
-              >
-                {t(locale, 'allFloors')}
-              </button>
+              <div className={styles.viewActions}>
+                <button
+                  type="button"
+                  aria-pressed={exploded}
+                  disabled={floor !== null}
+                  onClick={() => chooseFloor(null, !exploded)}
+                >
+                  {t(locale, 'exploded')}
+                </button>
+                <button type="button" onClick={() => sceneRef.current?.resetView()}>
+                  {t(locale, 'resetView')}
+                </button>
+              </div>
             ) : null}
-            {floors.map((item) => (
-              <button
-                key={item}
-                type="button"
-                aria-pressed={item === (sceneVisible ? floor : (floor ?? floors[0]))}
-                onClick={() => chooseFloor(item, false)}
-              >
-                {floorLabel(dataset.levels, item)}
-              </button>
-            ))}
-            {sceneVisible ? (
-              <button
-                type="button"
-                aria-pressed={exploded}
-                onClick={() => chooseFloor(null, !exploded)}
-              >
-                {t(locale, 'exploded')}
-              </button>
-            ) : null}
-          </fieldset>
-          {unavailable ? <p role="status">{t(locale, 'webglUnavailable')}</p> : null}
+          </div>
+          {unavailable ? (
+            <p role="status" className={styles.note}>
+              {t(locale, 'webglUnavailable')}
+            </p>
+          ) : null}
           {sceneVisible ? (
             <StationViewport
               dataset={dataset}
@@ -310,6 +326,7 @@ function HubExplorer({
               exploded={exploded}
               selected={selected?.id ?? null}
               route={found}
+              focusRequest={focusRequest}
               onSelect={choose}
               onUnavailable={() => setUnavailable(true)}
               sceneRef={sceneRef}
@@ -328,45 +345,31 @@ function HubExplorer({
             />
           )}
         </div>
-        <aside
-          style={{
-            flex: '1 1 17rem',
-            minWidth: 0,
-            background: palette.panel,
-            padding: '0.85rem',
-            border: `1px solid ${palette.panelBorder}`,
-          }}
-        >
-          <fieldset style={{ border: 0, padding: 0, margin: 0, minWidth: 0 }}>
-            <legend style={{ fontWeight: 700 }}>{t(locale, 'route')}</legend>
-            <label style={{ display: 'grid', marginBlock: '0.5rem' }}>
-              {t(locale, 'from')}
-              <select
-                style={{ width: '100%' }}
-                value={from}
-                onChange={(event) => setFrom(event.currentTarget.value)}
-              >
-                <option value="">{t(locale, 'choosePlace')}</option>
-                {options}
-              </select>
-            </label>
-            <label style={{ display: 'grid', marginBlock: '0.5rem' }}>
-              {t(locale, 'to')}
-              <select
-                style={{ width: '100%' }}
-                value={to}
-                onChange={(event) => setTo(event.currentTarget.value)}
-              >
-                <option value="">{t(locale, 'choosePlace')}</option>
-                {options}
-              </select>
-            </label>
-            <label>
+        <aside className={styles.guide}>
+          <fieldset>
+            <legend>{t(locale, 'route')}</legend>
+            <div className={styles.routeInputs}>
+              <label className={styles.field}>
+                {t(locale, 'from')}
+                <select value={from} onChange={(event) => setFrom(event.currentTarget.value)}>
+                  <option value="">{t(locale, 'choosePlace')}</option>
+                  {options}
+                </select>
+              </label>
+              <label className={styles.field}>
+                {t(locale, 'to')}
+                <select value={to} onChange={(event) => setTo(event.currentTarget.value)}>
+                  <option value="">{t(locale, 'choosePlace')}</option>
+                  {options}
+                </select>
+              </label>
+            </div>
+            <label className={styles.stepFree}>
               <input
                 type="checkbox"
                 checked={stepFree}
                 onChange={(event) => chooseStepFree(event.currentTarget.checked)}
-              />{' '}
+              />
               {t(locale, 'stepFreeMode')}
             </label>
             <div
@@ -376,40 +379,69 @@ function HubExplorer({
             >
               {found ? (
                 <>
-                  <p>
-                    {t(locale, 'gatePasses')} {found.gatePasses} · {t(locale, 'levelChanges')}{' '}
-                    {found.levelChanges}
+                  <p className={styles.routeSummary}>
+                    <span>
+                      {t(locale, 'gatePasses')} {found.gatePasses}
+                    </span>
+                    <span>
+                      {t(locale, 'levelChanges')} {found.levelChanges}
+                    </span>
                   </p>
                   {found.inferredLinkCount ? (
-                    <p>
+                    <p className={styles.routeNotice}>
                       {t(locale, 'inferredLinks')} {found.inferredLinkCount}
                     </p>
                   ) : null}
                   {stepFree && found.unconfirmedStepFreeCount ? (
-                    <p>
+                    <p className={styles.routeNotice}>
                       {t(locale, 'unconfirmedStepFree')} {found.unconfirmedStepFreeCount}
                     </p>
                   ) : null}
-                  <ol>
+                  <ol className={styles.steps}>
                     {found.steps.map((step) => {
                       const node = graph.nodes.get(step.toPlaceId);
+                      const fromFloor = graph.nodes.get(step.fromPlaceId)?.level.label;
+                      const toFloor = node?.level.label;
+                      const facility = facilities.get(step.linkId);
+                      const target = node
+                        ? (nameText(node.place.names, locale) ??
+                          placeKindLabel(locale, node.place.kind))
+                        : t(locale, 'unknown');
                       return (
                         <li key={step.index}>
-                          {node
-                            ? (nameText(node.place.names, locale) ??
-                              placeKindLabel(locale, node.place.kind))
-                            : t(locale, 'unknown')}
+                          <button
+                            type="button"
+                            data-route-step={step.index}
+                            aria-pressed={selected?.id === step.linkId}
+                            onClick={() => navigateToStep(step)}
+                          >
+                            <span className={styles.stepMeta}>
+                              <span className={styles.badge}>
+                                {fromFloor !== toFloor && fromFloor
+                                  ? `${fromFloor} → ${toFloor}`
+                                  : toFloor}
+                              </span>
+                              <span className={styles.badge}>
+                                {linkKindLabel(locale, step.kind)}
+                              </span>
+                              {stepFree && step.stepFree === null ? (
+                                <span className={styles.badge}>{t(locale, 'unverified')}</span>
+                              ) : null}
+                            </span>
+                            {step.kind === 'passage'
+                              ? target
+                              : ((facility && nameText(facility.names, locale)) ?? target)}
+                          </button>
                         </li>
                       );
                     })}
                   </ol>
                 </>
               ) : route && !route.reachable ? (
-                <p>{t(locale, `reason.${route.reason}`)}</p>
+                <p className={styles.routeNotice}>{t(locale, `reason.${route.reason}`)}</p>
               ) : null}
             </div>
           </fieldset>
-          <hr style={{ border: 0, borderTop: `1px solid ${palette.panelBorder}` }} />
           <StationDetails
             dataset={dataset}
             locale={locale}

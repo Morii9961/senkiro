@@ -8,8 +8,9 @@ import {
   type StationLink,
   type StationPlace,
 } from '@senkiro/contracts';
-import { useEffect, useRef, useState } from 'react';
+import { type CSSProperties, useEffect, useRef, useState } from 'react';
 import { linkKindLabel, nameText, placeKindLabel, t } from '../i18n.ts';
+import styles from './StationExplorer.module.css';
 import { UnknownValue } from './UnknownValue.tsx';
 
 interface DetailsProps {
@@ -47,17 +48,14 @@ function SourcesDialog({
       ref={ref}
       aria-label={t(locale, 'sources')}
       onCancel={onClose}
-      style={{
-        color: 'inherit',
-        background: 'inherit',
-        width: 'min(38rem, 90vw)',
-        maxHeight: '80vh',
-      }}
+      className={styles.dialog}
     >
-      <h2>{t(locale, 'sources')}</h2>
-      <button type="button" onClick={onClose}>
-        {t(locale, 'close')}
-      </button>
+      <header className={styles.dialogHeader}>
+        <h2>{t(locale, 'sources')}</h2>
+        <button type="button" onClick={onClose}>
+          {t(locale, 'close')}
+        </button>
+      </header>
       <ul>
         {sources.map((source) => (
           <li key={source.id}>
@@ -129,8 +127,8 @@ export function StationDetails({
     : link && linkKindLabel(locale, link.kind);
 
   return (
-    <section aria-label={t(locale, 'details')} data-station-details="">
-      <h2 style={{ fontSize: '1rem' }}>{t(locale, 'details')}</h2>
+    <section aria-label={t(locale, 'details')} data-station-details="" className={styles.details}>
+      <h2>{t(locale, 'details')}</h2>
       {facility ? (
         <>
           <h3>{nameText(facility.names, locale) ?? kind}</h3>
@@ -153,8 +151,6 @@ export function StationDetails({
               <>
                 <dt>{t(locale, 'fareZone')}</dt>
                 <dd>{t(locale, zone)}</dd>
-                <dt>{t(locale, 'geometry')}</dt>
-                <dd>{t(locale, `geometry.${place.geometryConfidence}`)}</dd>
                 {place.existence === 'unverified' ? <dd>{t(locale, 'unverified')}</dd> : null}
                 {place.leadsTo ? (
                   <>
@@ -188,7 +184,7 @@ export function StationDetails({
             ) : null}
           </dl>
           {place?.tracks?.length ? (
-            <ul aria-label={t(locale, 'tracks')}>
+            <ul aria-label={t(locale, 'tracks')} className={styles.trackList}>
               {place.tracks.map((track) => (
                 <li key={`${track.number}-${track.side ?? ''}`}>
                   {t(locale, 'tracks')} {track.number}
@@ -199,12 +195,16 @@ export function StationDetails({
                     </div>
                   ) : null}
                   {track.services.map(({ railLineId, towards }) => {
-                    const names = lines.get(railLineId)?.names;
-                    const lineName = names ? nameText(names, locale) : null;
+                    const line = lines.get(railLineId);
+                    const lineName = line ? nameText(line.names, locale) : null;
                     return (
                       <div key={`${railLineId}-${towards.ja}-${towards.en}`}>
                         {lineName && onNavigateExternalLine ? (
-                          <button type="button" onClick={() => onNavigateExternalLine(railLineId)}>
+                          <button
+                            type="button"
+                            onClick={() => onNavigateExternalLine(railLineId)}
+                            style={{ '--station-line-color': line?.color } as CSSProperties}
+                          >
                             {lineName}
                           </button>
                         ) : (
@@ -219,27 +219,29 @@ export function StationDetails({
               ))}
             </ul>
           ) : null}
-          {onFocus ? (
-            <button type="button" onClick={onFocus}>
-              {t(locale, 'focus')}
-            </button>
-          ) : null}
         </>
       ) : (
         <p>{t(locale, 'selectHint')}</p>
       )}
-      {sources.length ? (
-        <button type="button" onClick={() => setShowSources(true)}>
-          {t(locale, 'showSources')}
-        </button>
-      ) : null}
+      <div className={styles.detailActions}>
+        {onFocus ? (
+          <button type="button" onClick={onFocus}>
+            {t(locale, 'focus')}
+          </button>
+        ) : null}
+        {sources.length ? (
+          <button type="button" onClick={() => setShowSources(true)}>
+            {t(locale, 'showSources')}
+          </button>
+        ) : null}
+      </div>
       {showSources ? (
         <SourcesDialog sources={sources} locale={locale} onClose={() => setShowSources(false)} />
       ) : null}
       {officialLinks.length ? (
         <>
           <h3>{t(locale, 'officialLinks')}</h3>
-          <ul>
+          <ul className={styles.officialLinks}>
             {officialLinks.map((link) => (
               <li key={`${link.kind}-${link.url}-${link.stationId}`}>
                 <a href={link.url} target="_blank" rel="noreferrer">
