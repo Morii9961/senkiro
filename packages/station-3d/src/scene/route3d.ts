@@ -65,28 +65,53 @@ export function buildRoutePoints(
   return points;
 }
 
+/** Keep the current deck and the adjoining vertical segment visible in a cutaway. */
+export function routeSegments(
+  points: readonly RoutePoint[],
+  activeLevels?: ReadonlySet<SkId<'level'>>,
+) {
+  return points.flatMap((b, index) => {
+    const a = points[index - 1];
+    if (!a) {
+      return [];
+    }
+    if (!activeLevels) {
+      return [[a, b] as const];
+    }
+    const onDeck = (point: RoutePoint) => point.levelId !== null && activeLevels.has(point.levelId);
+    const [aHere, bHere] = [onDeck(a), onDeck(b)];
+    if (aHere === bHere) {
+      return aHere ? [[a, b] as const] : [];
+    }
+    const offDeck = aHere ? b : a;
+    const cut =
+      offDeck.levelId === null
+        ? offDeck
+        : { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, z: (a.z + b.z) / 2, levelId: null };
+    return [aHere ? ([a, cut] as const) : ([cut, b] as const)];
+  });
+}
+
 /** Exactly two instanced passes regardless of route length. */
 export function routeMeshes(
   points: readonly RoutePoint[],
+  segments: ReturnType<typeof routeSegments>,
   geometry: BoxGeometry,
   halo: MeshBasicMaterial,
   accent: MeshBasicMaterial,
+  activeLevels?: ReadonlySet<SkId<'level'>>,
 ) {
-  if (points.length < 2) {
+  if (segments.length === 0) {
     return [];
   }
   return [halo, accent].map((material, pass) => {
-    const width = pass === 0 ? 0.28 : 0.14;
-    const matrices = points.flatMap((b, i) => {
-      const a = points[i - 1];
-      if (!a) {
-        return [];
-      }
+    const width = pass === 0 ? 0.43 : 0.26;
+    const matrices = segments.flatMap(([a, b]) => {
       const segment = barMatrix([a.x, a.y, a.z], [b.x, b.y, b.z], width, width * 0.6);
       return segment ? [segment, boxMatrix([b.x, b.y, b.z], [width, width * 0.65, width])] : [];
     });
     for (const point of [points[0], points.at(-1)]) {
-      if (point) {
+      if (point && (!activeLevels || (point.levelId !== null && activeLevels.has(point.levelId)))) {
         matrices.push(boxMatrix([point.x, point.y + 0.75, point.z], [width, 1.5, width]));
         matrices.push(
           boxMatrix([point.x, point.y + 1.53, point.z], [width + 0.21, 0.12, width + 0.21]),

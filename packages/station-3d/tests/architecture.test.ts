@@ -9,7 +9,7 @@ import { buildIndoorGraph } from '../src/graph/build.ts';
 import { deckWalls, openingsFor } from '../src/planGeometry.ts';
 import { findStationRoute } from '../src/route/search.ts';
 import { buildStationInstances } from '../src/scene/geometry.ts';
-import { buildRoutePoints } from '../src/scene/route3d.ts';
+import { buildRoutePoints, routeSegments } from '../src/scene/route3d.ts';
 import { COMPLEX, fixtureHub, lk, pl } from './fixtures.ts';
 
 describe('schematic architecture and route', () => {
@@ -50,6 +50,15 @@ describe('schematic architecture and route', () => {
     const change = points.findIndex(({ y }, i) => i > 0 && points[i - 1]?.y !== y);
     expect(change).toBeGreaterThan(0);
     expect(points[change]).toMatchObject({ x: points[change - 1]?.x, z: points[change - 1]?.z });
+    const floor = points[0]?.levelId;
+    if (!floor) {
+      throw new Error('Fixture needs a starting floor');
+    }
+    const cutaway = routeSegments(points, new Set([floor]));
+    expect(cutaway.at(-1)?.[1]).toMatchObject({ levelId: null, x: points[change]?.x });
+    expect(cutaway.flat().every((point) => point.levelId === null || point.levelId === floor)).toBe(
+      true,
+    );
     expect(
       points.every((p, i) => {
         const prior = points[i - 1];

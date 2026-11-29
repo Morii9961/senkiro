@@ -1,23 +1,28 @@
-import { type Box3, type PerspectiveCamera, Vector3 } from 'three';
+import { type Box3, type Matrix4, type PerspectiveCamera, Vector3 } from 'three';
 
 const VIEW = new Vector3(0.45, 1.17, 1).normalize();
 const SCREEN_WIDTH = 0.71;
-const SCREEN_HEIGHT = 0.84;
+const SCREEN_HEIGHT = 0.73;
+const CUBE = [-0.5, 0.5].flatMap((x) =>
+  [-0.5, 0.5].flatMap((y) => [-0.5, 0.5].map((z) => new Vector3(x, y, z))),
+);
 
-/** Fit the actual perspective of the scene's eight corners, rather than a bounding sphere. */
-export function fitStationCamera(box: Box3, camera: PerspectiveCamera) {
+/** Fit the visible deck corners using the same perspective as the viewport. */
+export function fitStationCamera(box: Box3, camera: PerspectiveCamera, decks?: readonly Matrix4[]) {
   const center = box.isEmpty() ? new Vector3() : box.getCenter(new Vector3());
   const right = new Vector3(0, 1, 0).cross(VIEW).normalize();
   const up = VIEW.clone().cross(right).normalize();
   const vertical = Math.tan((camera.fov * Math.PI) / 360);
   const horizontal = vertical * Math.max(camera.aspect, 0.01);
-  const corners = box.isEmpty()
-    ? []
-    : [box.min.x, box.max.x].flatMap((x) =>
-        [box.min.y, box.max.y].flatMap((y) =>
-          [box.min.z, box.max.z].map((z) => new Vector3(x, y, z)),
-        ),
-      );
+  const corners = decks?.length
+    ? decks.flatMap((deck) => CUBE.map((corner) => corner.clone().applyMatrix4(deck)))
+    : box.isEmpty()
+      ? []
+      : [box.min.x, box.max.x].flatMap((x) =>
+          [box.min.y, box.max.y].flatMap((y) =>
+            [box.min.z, box.max.z].map((z) => new Vector3(x, y, z)),
+          ),
+        );
   function distanceFor(target: Vector3) {
     let distance = 6;
     for (const corner of corners) {

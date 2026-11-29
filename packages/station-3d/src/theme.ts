@@ -90,7 +90,7 @@ export const STATION_PALETTES: Readonly<Record<StationTheme, StationPalette>> = 
     track: '#8f887d',
     platformDoor: '#5cc7ab',
     bufferStop: '#ff8a65',
-    ghost: '#353c46',
+    ghost: '#565d68',
   },
 };
 
@@ -119,9 +119,9 @@ export function zoneFill(palette: StationPalette, zone: FareZone, isPlatform: bo
   if (zone === 'unpaid') {
     return palette.unpaid;
   }
-  if (isPlatform) {
-    return palette.platform;
-  }
   const colors = OPERATOR_TINTS[zone.slice(5)];
-  return colors?.[palette === STATION_PALETTES.dark ? 1 : 0] ?? palette.paid;
+  return (
+    colors?.[palette === STATION_PALETTES.dark ? 1 : 0] ??
+    (isPlatform ? palette.platform : palette.paid)
+  );
 }

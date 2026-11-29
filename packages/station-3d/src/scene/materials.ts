@@ -6,11 +6,13 @@ export function deckMaterial() {
   material.onBeforeCompile = (shader) => {
     shader.vertexShader = `varying vec3 vDeckPosition;
 varying float vDeckSurface;
+varying float vDeckRoot;
 ${shader.vertexShader}`.replace(
       '#include <begin_vertex>',
       `#include <begin_vertex>
       vDeckPosition = position;
       vDeckSurface = 0.0;
+      vDeckRoot = (1.0 - abs(normal.y)) * (1.0 - smoothstep(-.5, .25, position.y));
       #ifdef USE_INSTANCING
         vDeckPosition = (instanceMatrix * vec4(position, 1.0)).xyz;
         vDeckSurface = step(1.0, min(length(instanceMatrix[0].xyz), length(instanceMatrix[2].xyz)))
@@ -19,6 +21,7 @@ ${shader.vertexShader}`.replace(
     );
     shader.fragmentShader = `varying vec3 vDeckPosition;
 varying float vDeckSurface;
+varying float vDeckRoot;
 ${shader.fragmentShader}`.replace(
       '#include <color_fragment>',
       `#include <color_fragment>
@@ -28,7 +31,7 @@ ${shader.fragmentShader}`.replace(
       vec2 seam = 1.0 - smoothstep(vec2(.012), vec2(.012) + aa, distanceToSeam);
       float resolved = 1.0 - smoothstep(.055, .16, max(aa.x, aa.y));
       float grain = sin(vDeckPosition.x * 2.7) * sin(vDeckPosition.z * 2.1) * .009;
-      diffuseColor.rgb *= 1.0 - vDeckSurface * (max(seam.x, seam.y) * resolved * .13 + grain);`,
+      diffuseColor.rgb *= 1.0 - vDeckSurface * (max(seam.x, seam.y) * resolved * .13 + grain + vDeckRoot * .19);`,
     );
   };
   material.customProgramCacheKey = () => 'senkiro-washi-deck';

@@ -307,10 +307,7 @@ export function StationPlan2D({
     );
   }
 
-  function access(place: StationPlace, bank: StationLink[], projection: PanelProjection) {
-    if (bank.length === 0 && place.kind !== 'entrance' && place.kind !== 'landing') {
-      return null;
-    }
+  function accessPosition(place: StationPlace, bank: StationLink[]) {
     const shown =
       bank.find((link) => link.id === selectedId || onRoute.has(link.id)) ??
       bank.find((link) => link.kind === 'elevator') ??
@@ -318,7 +315,14 @@ export function StationPlan2D({
     const peerId = shown?.fromPlaceId === place.id ? shown.toPlaceId : shown?.fromPlaceId;
     const peer = peerId && placeById.get(peerId);
     const port = shown && peer ? linkPorts(shown, place, peer)[0] : place.anchor;
-    const real = clampToFootprint(place, port, 0.18);
+    return { shown, real: clampToFootprint(place, port, 0.18) };
+  }
+
+  function access(place: StationPlace, bank: StationLink[], projection: PanelProjection) {
+    if (bank.length === 0 && place.kind !== 'entrance' && place.kind !== 'landing') {
+      return null;
+    }
+    const { shown, real } = accessPosition(place, bank);
     const p = projection.point(real);
     const kinds = new Set(bank.map(({ kind }) => kind));
     const glyph =
@@ -390,12 +394,11 @@ export function StationPlan2D({
   }
 
   function course(extent: PlanRect, projection: PanelProjection) {
-    const strokes: string[][] = [];
-    let active: string[] = [];
+    const strokes: { x: number; y: number }[][] = [];
+    let active: { x: number; y: number }[] = [];
     for (const point of routePoints) {
       if (point.levelId && activeLevels.has(point.levelId) && pointInRect(extent, point)) {
-        const p = projection.point(point);
-        active.push(`${p.x},${p.y}`);
+        active.push(projection.point(point));
       } else {
         if (active.length > 1) {
           strokes.push(active);
@@ -406,23 +409,37 @@ export function StationPlan2D({
     if (active.length > 1) {
       strokes.push(active);
     }
-    return strokes.map((stroke) => (
-      <polyline
-        key={stroke.join(' ')}
-        data-plan-route=""
-        points={stroke.join(' ')}
-        fill="none"
-        stroke={palette.route}
-        strokeWidth={3.1}
-        strokeLinejoin="round"
-        strokeLinecap="round"
-        pointerEvents="none"
-      />
-    ));
+    return strokes;
   }
 
-  function labels(places: StationPlace[], projection: PanelProjection) {
-    const occupied: { x: number; y: number; width: number }[] = [];
+  function labels(
+    places: StationPlace[],
+    projection: PanelProjection,
+    bank: ReadonlyMap<SkId<'place'>, StationLink[]>,
+    strokes: ReturnType<typeof course>,
+  ) {
+    const occupied = places.flatMap((place) => {
+      const links = bank.get(place.id);
+      if (!links && place.kind !== 'entrance' && place.kind !== 'landing') {
+        return [];
+      }
+      return [{ ...projection.point(accessPosition(place, links ?? []).real), width: 22 }];
+    });
+    const routeBounds = strokes.flatMap((stroke) =>
+      stroke.flatMap((b, index) => {
+        const a = stroke[index - 1];
+        return a
+          ? [
+              {
+                x0: Math.min(a.x, b.x),
+                x1: Math.max(a.x, b.x),
+                y0: Math.min(a.y, b.y),
+                y1: Math.max(a.y, b.y),
+              },
+            ]
+          : [];
+      }),
+    );
     const sorted = places.toSorted(
       (a, b) => Number(b.kind === 'platform') - Number(a.kind === 'platform'),
     );
@@ -446,24 +463,52 @@ export function StationPlan2D({
       if (!available) {
         return [];
       }
-      const width = Math.min(
-        available.box.width - 8,
-        [...name].reduce(
-          (pixels, character) => pixels + (character.charCodeAt(0) > 255 ? 11.5 : 6.2),
-          0,
-        ),
+      const maxWidth = available.box.width - 8;
+      const characters = [...name];
+      const measure = (character: string) => character.codePointAt(0) ?? 0;
+      const widths = characters.map((character) =>
+        measure(character) > 255 ? 11.5 : /[ilI .·]/.test(character) ? 3.8 : 6.7,
       );
-      const text =
-        width < name.length * 3.9
-          ? `${name.slice(0, Math.max(3, Math.floor(width / (locale === 'en' ? 6 : 11)) - 1))}…`
-          : name;
-      const p = projection.point(center(available.rect));
-      if (
-        occupied.some(
-          (box) =>
-            Math.abs(p.y - box.y) < 12 && Math.abs(p.x - box.x) < (width + box.width) / 2 + 5,
+      let width = widths.reduce((sum, next) => sum + next, 0);
+      let text = name;
+      if (width > maxWidth) {
+        let count = 0;
+        width = 11.5;
+        for (const next of widths) {
+          if (width + next > maxWidth) {
+            break;
+          }
+          width += next;
+          count += 1;
+        }
+        if (count < 4) {
+          return [];
+        }
+        text = `${characters.slice(0, count).join('')}…`;
+      }
+      const origin = projection.point(center(available.rect));
+      const lateral = Math.max(0, (available.box.width - width) / 2 - 4);
+      const p = [0, -12, 12, -24, 24]
+        .flatMap((dy) =>
+          [0, -lateral, lateral].map((dx) => ({ x: origin.x + dx, y: origin.y + dy })),
         )
-      ) {
+        .find(
+          ({ x, y }) =>
+            y >= available.box.y + 6 &&
+            y <= available.box.y + available.box.height - 6 &&
+            !occupied.some(
+              (box) =>
+                Math.abs(y - box.y) < 11 && Math.abs(x - box.x) < (width + box.width) / 2 + 4,
+            ) &&
+            !routeBounds.some(
+              (line) =>
+                y + 8 > line.y0 &&
+                y - 8 < line.y1 &&
+                x + width / 2 + 4 > line.x0 &&
+                x - width / 2 - 4 < line.x1,
+            ),
+        );
+      if (!p) {
         return [];
       }
       occupied.push({ x: p.x, y: p.y, width });
@@ -484,6 +529,7 @@ export function StationPlan2D({
           pointerEvents="none"
         >
           {text}
+          {text === name ? null : <title>{name}</title>}
         </text>,
       ];
     });
@@ -503,6 +549,7 @@ export function StationPlan2D({
         }
       }
     }
+    const strokes = course(extent, projection);
     return (
       <>
         {places
@@ -531,13 +578,28 @@ export function StationPlan2D({
               );
             }),
           )}
-        {course(extent, projection)}
+        {strokes.map((stroke) => {
+          const points = stroke.map(({ x, y }) => `${x},${y}`).join(' ');
+          return (
+            <polyline
+              key={points}
+              data-plan-route=""
+              points={points}
+              fill="none"
+              stroke={palette.route}
+              strokeWidth={3.1}
+              strokeLinejoin="round"
+              strokeLinecap="round"
+              pointerEvents="none"
+            />
+          );
+        })}
         {dataset.links
           .filter(
             (link) => link.kind === 'gate' && ids.has(link.fromPlaceId) && ids.has(link.toPlaceId),
           )
           .map((link) => gate(link, projection))}
-        {labels(places, projection)}
+        {labels(places, projection, bank, strokes)}
         {places.map((place) => access(place, bank.get(place.id) ?? [], projection))}
       </>
     );

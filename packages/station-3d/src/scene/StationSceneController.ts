@@ -26,7 +26,7 @@ import { fitStationCamera } from './camera.ts';
 import { buildStationInstances, type SceneLayer, type StationInstance } from './geometry.ts';
 import { StationLabels } from './labels.ts';
 import { contactMaterial, deckMaterial } from './materials.ts';
-import { buildRoutePoints, routeMeshes } from './route3d.ts';
+import { buildRoutePoints, routeMeshes, routeSegments } from './route3d.ts';
 
 interface SceneOptions {
   onSelect?: (id: StationSelectionId | null) => void;
@@ -99,6 +99,7 @@ export class StationSceneController {
     { mesh: InstancedMesh; parts: StationInstance[] }
   >();
   private routeBatches: InstancedMesh[] = [];
+  private visibleRoute: ReturnType<typeof routeSegments> = [];
   private atHome = true;
   private activeLevel: number | null = null;
   private exploded = false;
@@ -252,7 +253,7 @@ export class StationSceneController {
     this.fill.intensity = dark ? 0.28 : 0.22;
     if (this.renderer) {
       this.renderer.toneMapping = dark ? NeutralToneMapping : NoToneMapping;
-      this.renderer.toneMappingExposure = dark ? 1.08 : 1;
+      this.renderer.toneMappingExposure = dark ? 1.44 : 1;
     }
     this.paint();
   }
@@ -274,7 +275,7 @@ export class StationSceneController {
     }
     this.atHome = false;
     const offset = this.camera.position.clone().sub(controls.target);
-    const endOffset = offset.clone().setLength(Math.min(offset.length(), 19));
+    const endOffset = offset.clone().setLength(Math.min(offset.length(), 28));
     if (this.window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
       this.focus = null;
       controls.target.copy(anchor);
@@ -299,7 +300,14 @@ export class StationSceneController {
     this.cancelFocus();
     this.atHome = true;
     const bounds = this.batches.get('architecture')?.mesh.boundingBox ?? new Box3();
-    const { center, position, distance } = fitStationCamera(bounds, this.camera);
+    const decks = this.model?.instances.filter(
+      (part) => part.layer === 'architecture' && part.role === 'deck',
+    );
+    const { center, position, distance } = fitStationCamera(
+      bounds,
+      this.camera,
+      decks?.map(({ matrix }) => matrix),
+    );
     this.controls.minDistance = 2;
     this.controls.maxDistance = distance * 3;
     this.controls.target.copy(center);
@@ -373,13 +381,30 @@ export class StationSceneController {
       mesh.dispose();
     }
     this.routeBatches = [];
+    this.visibleRoute = [];
   }
 
   private rebuildRoute(): void {
     this.clearRoute();
     if (this.renderer && this.dataset && this.route) {
       const points = buildRoutePoints(this.dataset, this.route, this.exploded);
-      this.routeBatches = routeMeshes(points, this.geometry, this.routeOutline, this.routeAccent);
+      const activeLevels =
+        this.activeLevel === null
+          ? undefined
+          : new Set(
+              this.dataset.levels
+                .filter(({ ordinal }) => ordinal === this.activeLevel)
+                .map(({ id }) => id),
+            );
+      this.visibleRoute = routeSegments(points, activeLevels);
+      this.routeBatches = routeMeshes(
+        points,
+        this.visibleRoute,
+        this.geometry,
+        this.routeOutline,
+        this.routeAccent,
+        activeLevels,
+      );
       for (const mesh of this.routeBatches) {
         this.scene.add(mesh);
       }
@@ -423,8 +448,8 @@ export class StationSceneController {
         const color =
           layer === 'architecture' && part.owner === this.selection
             ? palette.selection
-            : part.tone === 'paid' && part.fareZone
-              ? zoneFill(palette, part.fareZone, false)
+            : (part.tone === 'paid' || part.tone === 'platform') && part.fareZone
+              ? zoneFill(palette, part.fareZone, part.tone === 'platform')
               : palette[part.tone];
         mesh.setColorAt(index, this.color.set(color));
       }
@@ -485,6 +510,7 @@ export class StationSceneController {
           floor: this.activeLevel,
           selection: this.selection,
           route: this.route,
+          routeSegments: this.visibleRoute,
           locale: this.locale,
           theme: this.theme,
         },
