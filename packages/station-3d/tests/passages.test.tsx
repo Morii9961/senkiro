@@ -99,5 +99,19 @@ describe('same-floor passage walkways', () => {
       ),
     ).toBe(true);
     expect(pl('far')).toBe('sk:place:test:far');
+    // M8: a floor view draws only that floor — every walkway joins two B1F places.
+    const ordinal = new Map(umedaHubDataset.levels.map(({ id, ordinal: o }) => [id, o]));
+    const places = new Map(umedaHubDataset.places.map((p) => [p.id, p]));
+    for (const { owner } of instances) {
+      const place = places.get(owner as never);
+      const link = umedaHubDataset.links.find(({ id }) => id === owner);
+      const floors = place
+        ? [ordinal.get(place.levelId)]
+        : [link?.fromPlaceId, link?.toPlaceId].map((id) => {
+            const end = id && places.get(id);
+            return end ? ordinal.get(end.levelId) : undefined;
+          });
+      expect(floors, String(owner)).toContain(-1);
+    }
   });
 });

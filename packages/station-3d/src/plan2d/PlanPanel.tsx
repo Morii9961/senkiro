@@ -19,7 +19,7 @@ function zoomAt(view: View, factor: number, x: number, y: number): View {
   return { zoom, x: x - (x - view.x) * ratio, y: y - (y - view.y) * ratio };
 }
 
-/** Panels narrower than this (grid px) carry the compass on the canvas, not in the header. */
+/** Panels narrower than this (grid px) give the title the full header width, compass below. */
 const NARROW_PANEL = 240;
 /** Compass and gap beside a wide panel's title, px. */
 const COMPASS_ROOM = 35;
@@ -128,7 +128,6 @@ export function PlanPanel({
     <article
       data-panel={offset}
       style={{
-        position: 'relative',
         background,
         overflow: 'hidden',
         borderRadius: 8,
@@ -140,7 +139,7 @@ export function PlanPanel({
         style={{
           // `cqi` in the title's font size measures this header.
           containerType: 'inline-size',
-          display: 'flex',
+          display: narrow ? 'block' : 'flex',
           justifyContent: 'space-between',
           gap: 12,
           padding: '7px 10px',
@@ -164,26 +163,14 @@ export function PlanPanel({
             {title}
           </strong>
         </div>
-        {narrow ? null : compass}
+        {narrow ? (
+          <div data-plan-panel-compass="" style={{ textAlign: 'end', fontSize: '0.72rem' }}>
+            {compass}
+          </div>
+        ) : (
+          compass
+        )}
       </header>
-      {narrow ? (
-        <div
-          data-plan-panel-compass=""
-          style={{
-            position: 'absolute',
-            right: 6,
-            marginBlockStart: 4,
-            padding: '0 4px',
-            borderRadius: 4,
-            fontSize: '0.72rem',
-            background,
-            zIndex: 1,
-            pointerEvents: 'none',
-          }}
-        >
-          {compass}
-        </div>
-      ) : null}
       {/* biome-ignore lint/a11y/useSemanticElements: This SVG contains interactive map facilities. */}
       <svg
         role="group"
