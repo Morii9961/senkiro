@@ -15,7 +15,7 @@ export interface CameraPose {
 }
 
 export interface CameraView {
-  activeLevel: number | null;
+  activeLevel: number | ReadonlySet<number> | null;
   exploded: boolean;
 }
 
@@ -94,7 +94,13 @@ export function sceneExtent(dataset: StationHubDataset, view: CameraView) {
   const scale = displayScale(dataset);
   return dataset.places.flatMap((place) => {
     const level = levels.get(place.levelId);
-    if (view.activeLevel !== null && view.activeLevel !== level?.ordinal) {
+    if (
+      view.activeLevel !== null &&
+      (level === undefined ||
+        (typeof view.activeLevel === 'number'
+          ? view.activeLevel !== level.ordinal
+          : !view.activeLevel.has(level.ordinal)))
+    ) {
       return [];
     }
     const height = displayY(level, dataset, view.activeLevel === null && view.exploded, scale);
@@ -175,9 +181,24 @@ export function refitPose(current: CameraPose, extent: Extent, aspect: number) {
   return fitExtent(current.direction, extent, aspect);
 }
 
-export function focusPose(box: Box3, aspect: number, current: CameraPose): CameraPose {
-  const { target, span } = fitExtent(current.direction, box, aspect, { width: 0.5, height: 0.42 });
-  return { ...current, target, zoom: Math.min(5, Math.max(1, current.span / Math.max(span, 17))) };
+export function focusPose(
+  box: Box3,
+  aspect: number,
+  current: CameraPose,
+  routeStep = false,
+): CameraPose {
+  const direction = current.direction.clone();
+  if (routeStep) {
+    const pitch = Math.min(1.05, Math.max(0.62, Math.asin(direction.y)));
+    direction.setY(0).normalize().multiplyScalar(Math.cos(pitch)).setY(Math.sin(pitch));
+  }
+  const { target, span } = fitExtent(direction, box, aspect, { width: 0.5, height: 0.42 });
+  return {
+    ...current,
+    direction,
+    target,
+    zoom: Math.min(5, Math.max(1, current.span / Math.max(span, 17))),
+  };
 }
 
 export function projectedShare(pose: CameraPose, extent: Extent, aspect: number) {

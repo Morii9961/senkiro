@@ -1,8 +1,10 @@
 import type { Locale, StationHubDataset, StationRouteFound } from '@senkiro/contracts';
 import {
+  BackSide,
   Box3,
   BoxGeometry,
   Color,
+  CylinderGeometry,
   DirectionalLight,
   HemisphereLight,
   InstancedBufferAttribute,
@@ -17,6 +19,7 @@ import {
   Raycaster,
   Scene,
   Vector2,
+  Vector3,
   WebGLRenderer,
 } from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -102,6 +105,12 @@ export class StationSceneController {
     transparent: true,
     toneMapped: false,
   });
+  private readonly routeDisc = new CylinderGeometry(0.48, 0.48, 0.12, 20);
+  private readonly selectionMaterial = new MeshBasicMaterial({ side: BackSide, toneMapped: false });
+  private selectionMesh: InstancedMesh | null = null;
+  private readonly routeDim = this.routeOutline.clone();
+  private readonly backdrop = new Color();
+  private readonly selectedColor = new Color();
   private readonly routeAccent = new MeshBasicMaterial({
     depthTest: false,
     depthWrite: false,
@@ -130,6 +139,9 @@ export class StationSceneController {
   private exploded = false;
   private selection: StationSelectionId | null = null;
   private route: StationRouteFound | null = null;
+  private routeOwners = new Set<StationSelectionId>();
+  private focusedStep: number | undefined;
+  private stepLevels: ReadonlySet<number> | null = null;
   private theme: StationTheme = 'light';
   private locale: Locale = 'ja';
   private disposed = false;
@@ -197,6 +209,11 @@ export class StationSceneController {
     return Object.freeze({
       datasetId: this.dataset?.complex.id ?? null,
       activeLevel: this.activeLevel,
+      visibleLevels: this.stepLevels
+        ? [...this.stepLevels]
+        : this.activeLevel === null
+          ? null
+          : [this.activeLevel],
       exploded: this.exploded,
       selectedId: this.selection,
       theme: this.theme,
@@ -225,6 +242,9 @@ export class StationSceneController {
       this.activeLevel = null;
       this.selection = null;
       this.route = null;
+      this.routeOwners.clear();
+      this.stepLevels = null;
+      this.focusedStep = undefined;
     }
     this.dataset = dataset;
     this.updateLabel();
@@ -238,6 +258,8 @@ export class StationSceneController {
       return;
     }
     this.activeLevel = ordinal;
+    this.stepLevels = null;
+    this.focusedStep = undefined;
     this.rebuild();
     this.refit();
   }
@@ -264,8 +286,53 @@ export class StationSceneController {
       return;
     }
     this.route = route;
-    this.rebuildRoute();
-    this.invalidate();
+    this.routeOwners = new Set(
+      route?.steps.flatMap(({ fromPlaceId, toPlaceId, linkId }) => [
+        fromPlaceId,
+        toPlaceId,
+        linkId,
+      ]),
+    );
+    if (this.stepLevels) {
+      this.focusStep(null);
+    } else {
+      this.rebuildRoute();
+      this.paint();
+    }
+  }
+
+  focusStep(index: number | null): void {
+    if (!this.dataset || this.disposed || (index ?? undefined) === this.focusedStep) {
+      return;
+    }
+    if (index === null) {
+      this.focusedStep = undefined;
+      this.stepLevels = null;
+      this.rebuild();
+      this.refit();
+      return;
+    }
+    const step = this.route?.steps.find((candidate) => candidate.index === index);
+    if (!step) {
+      return;
+    }
+    const ids = new Set([step.fromPlaceId, step.toPlaceId]);
+    const stops = new Set(
+      this.dataset.places.filter(({ id }) => ids.has(id)).map(({ levelId }) => levelId),
+    );
+    this.focusedStep = index;
+    this.stepLevels = new Set(
+      this.dataset.levels.filter(({ id }) => stops.has(id)).map(({ ordinal }) => ordinal),
+    );
+    this.rebuild();
+    this.atHome = false;
+    const segment = this.visibleRoute.filter(([, end]) => end.leg === index);
+    const box = new Box3().setFromPoints(
+      segment.flatMap((points) => points.map(({ x, y, z }) => new Vector3(x, y, z))),
+    );
+    if (!box.isEmpty()) {
+      this.transition(focusPose(box, this.aspect, this.currentPose(), true));
+    }
   }
 
   setTheme(theme: StationTheme): void {
@@ -317,7 +384,7 @@ export class StationSceneController {
     this.atHome = true;
     const next = homePose(
       this.dataset,
-      { activeLevel: this.activeLevel, exploded: this.exploded },
+      { activeLevel: this.stepLevels ?? this.activeLevel, exploded: this.exploded },
       this.aspect,
     );
     this.homeZoom = next.zoom;
@@ -355,6 +422,9 @@ export class StationSceneController {
     this.routeOutline.dispose();
     this.edgesMaterial.dispose();
     this.routeAccent.dispose();
+    this.routeDim.dispose();
+    this.selectionMaterial.dispose();
+    this.routeDisc.dispose();
     this.renderer?.dispose();
     this.renderer?.forceContextLoss();
     canvas?.remove();
@@ -384,12 +454,21 @@ export class StationSceneController {
       }
     }
     this.batches.clear();
+    this.clearSelection();
     if (this.edges) {
       this.scene.remove(this.edges);
       this.edges.geometry.dispose();
       this.edges = null;
     }
     this.clearRoute();
+  }
+
+  private clearSelection(): void {
+    if (this.selectionMesh) {
+      this.scene.remove(this.selectionMesh);
+      this.selectionMesh.dispose();
+      this.selectionMesh = null;
+    }
   }
 
   private clearRoute(): void {
@@ -404,23 +483,23 @@ export class StationSceneController {
   private rebuildRoute(): void {
     this.clearRoute();
     if (this.renderer && this.dataset && this.route) {
-      const points = buildRoutePoints(this.dataset, this.route, this.exploded);
+      const active =
+        this.stepLevels ?? (this.activeLevel === null ? null : new Set([this.activeLevel]));
+      const points = buildRoutePoints(this.dataset, this.route, active === null && this.exploded);
       const activeLevels =
-        this.activeLevel === null
+        active === null
           ? undefined
           : new Set(
-              this.dataset.levels
-                .filter(({ ordinal }) => ordinal === this.activeLevel)
-                .map(({ id }) => id),
+              this.dataset.levels.filter(({ ordinal }) => active.has(ordinal)).map(({ id }) => id),
             );
       this.visibleRoute = routeSegments(points, activeLevels);
       this.routeBatches = routeMeshes(
         points,
         this.visibleRoute,
-        this.geometry,
-        this.routeOutline,
-        this.routeAccent,
+        { box: this.geometry, disc: this.routeDisc },
+        { halo: this.routeOutline, accent: this.routeAccent, dim: this.routeDim },
         activeLevels,
+        this.focusedStep,
       );
       for (const mesh of this.routeBatches) {
         this.scene.add(mesh);
@@ -433,9 +512,13 @@ export class StationSceneController {
       return;
     }
     this.clearMeshes();
-    this.model = buildStationInstances(this.dataset, this.activeLevel, this.exploded);
+    this.model = buildStationInstances(
+      this.dataset,
+      this.stepLevels ?? this.activeLevel,
+      this.exploded,
+    );
     this.extent = sceneExtent(this.dataset, {
-      activeLevel: this.activeLevel,
+      activeLevel: this.stepLevels ?? this.activeLevel,
       exploded: this.exploded,
     });
     this.panBounds = new Box3().setFromPoints(this.extent);
@@ -494,15 +577,30 @@ export class StationSceneController {
   private paint(): void {
     const palette = STATION_PALETTES[this.theme];
     this.outlineColor.set(palette.outline);
+    this.backdrop.set(palette.background);
+    this.selectedColor.set(palette.selection);
+    this.clearSelection();
+    const highlight = [];
     for (const [layer, { mesh, parts }] of this.batches) {
       for (const [index, part] of parts.entries()) {
         const color =
-          layer === 'architecture' && part.owner === this.selection
-            ? palette.selection
-            : (part.tone === 'paid' || part.tone === 'platform') && part.fareZone
-              ? zoneFill(palette, part.fareZone, part.tone === 'platform')
-              : palette[part.tone];
-        mesh.setColorAt(index, this.color.set(color));
+          (part.tone === 'paid' || part.tone === 'platform') && part.fareZone
+            ? zoneFill(palette, part.fareZone, part.tone === 'platform')
+            : palette[part.tone];
+        this.color.set(color);
+        if (layer === 'architecture' && part.owner === this.selection) {
+          this.color.lerp(this.selectedColor, 0.55);
+          if (part.role === 'deck') {
+            highlight.push(part.matrix);
+          }
+        } else if (
+          this.routeOwners.size &&
+          !this.routeOwners.has(part.owner) &&
+          layer !== 'contact'
+        ) {
+          this.color.lerp(this.backdrop, 0.3);
+        }
+        mesh.setColorAt(index, this.color);
         if (layer === 'architecture' && this.edges) {
           edgeColor(this.edges.geometry, index, this.color.lerp(this.outlineColor, 0.3));
         }
@@ -511,8 +609,21 @@ export class StationSceneController {
         mesh.instanceColor.needsUpdate = true;
       }
     }
+    if (highlight.length) {
+      this.selectionMaterial.color.copy(this.selectedColor);
+      const outline = new InstancedMesh(this.geometry, this.selectionMaterial, highlight.length);
+      const scale = new Vector3(1.03, 1.03, 1.03);
+      for (const [index, matrix] of highlight.entries()) {
+        outline.setMatrixAt(index, matrix.clone().scale(scale));
+      }
+      outline.name = 'selection outline';
+      outline.computeBoundingSphere();
+      this.scene.add(outline);
+      this.selectionMesh = outline;
+    }
     this.routeOutline.color.set(palette.routeHalo);
     this.routeAccent.color.set(palette.route);
+    this.routeDim.color.set(palette.routeDim);
     this.invalidate();
   }
 

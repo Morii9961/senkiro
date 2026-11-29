@@ -46,6 +46,8 @@ const STRINGS = {
   gatePasses: { 'zh-CN': '通过闸机', ja: '改札通過', en: 'Gates passed' },
   levelChanges: { 'zh-CN': '换层', ja: '階移動', en: 'Floor changes' },
   steps: { 'zh-CN': '步骤', ja: 'ステップ', en: 'Steps' },
+  previousStep: { 'zh-CN': '上一步', ja: '前のステップ', en: 'Previous step' },
+  nextStep: { 'zh-CN': '下一步', ja: '次のステップ', en: 'Next step' },
   distance: { 'zh-CN': '距离', ja: '距離', en: 'Distance' },
   duration: { 'zh-CN': '用时', ja: '所要時間', en: 'Walking time' },
   inferredLinks: { 'zh-CN': '推断连接', ja: '推定接続', en: 'Inferred links' },

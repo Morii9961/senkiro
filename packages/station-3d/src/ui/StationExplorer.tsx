@@ -21,6 +21,7 @@ import { StationSceneController } from '../scene/StationSceneController.ts';
 import type { StationTheme } from '../theme.ts';
 import { StationDetails } from './StationDetails.tsx';
 import styles from './StationExplorer.module.css';
+import { StepBar } from './StepBar.tsx';
 
 /**
  * Every view-state prop pair is optional and works either way: leave the value `undefined`
@@ -62,6 +63,7 @@ interface ViewportProps {
   selected: StationSelectionId | null;
   route: StationRouteFound | null;
   focusRequest: { id: StationSelectionId; floor: number | null } | null;
+  focusedStep: number | null;
   onSelect: (id: StationSelectionId | null) => void;
   onUnavailable: () => void;
   sceneRef: { current: StationSceneController | null };
@@ -77,6 +79,7 @@ function StationViewport({
   selected,
   route,
   focusRequest,
+  focusedStep,
   onSelect,
   onUnavailable,
   sceneRef,
@@ -114,6 +117,7 @@ function StationViewport({
   useEffect(() => sceneRef.current?.setExploded(exploded), [exploded, sceneRef]);
   useEffect(() => sceneRef.current?.setTheme(theme), [theme, sceneRef]);
   useEffect(() => sceneRef.current?.setLocale(locale), [locale, sceneRef]);
+  useEffect(() => sceneRef.current?.focusStep(focusedStep), [focusedStep, sceneRef]);
   useEffect(() => {
     if (focusRequest && (focusRequest.floor === null || focusRequest.floor === floor)) {
       sceneRef.current?.focusPlace(focusRequest.id);
@@ -152,6 +156,11 @@ function HubExplorer({
   const [internalStepFree, setStepFree] = useState(false);
   const stepFree = stepFreeProp ?? internalStepFree;
   const [focusRequest, setFocusRequest] = useState<ViewportProps['focusRequest']>(null);
+  const [routeFocus, setRouteFocus] = useState<{
+    route: StationRouteFound;
+    index: number;
+    floor: number | null;
+  } | null>(null);
   const planFloor =
     floorForLevelParam(dataset.levels, '1F') ?? floorsTopDown(dataset.levels)[0] ?? 0;
   const sceneVisible = view === '3d' && !unavailable;
@@ -185,6 +194,11 @@ function HubExplorer({
     });
   }, [dataset.complex.id, from, to, stepFree, graph]);
   const found = route?.reachable ? route : null;
+  const activeStep =
+    found && routeFocus?.route === found && routeFocus.floor === floor
+      ? found.steps[routeFocus.index]
+      : undefined;
+  const stepTarget = activeStep && graph.nodes.get(activeStep.toPlaceId);
   const choose = (id: StationSelectionId | null) => {
     if (selectedId === undefined) {
       setInternalSelection(id);
@@ -196,6 +210,7 @@ function HubExplorer({
       setOrdinal(next);
     }
     setFocusRequest(null);
+    setRouteFocus(null);
     setExploded(next !== null || unfold);
     if (next !== floor) {
       onLevelChange?.(levelParamForFloor(dataset.levels, next));
@@ -208,10 +223,13 @@ function HubExplorer({
     onStepFreeChange?.(next);
   };
   const navigateToStep = (step: StationRouteStep) => {
-    const target = graph.nodes.get(step.toPlaceId)?.level.ordinal ?? null;
-    chooseFloor(target, false);
+    if (sceneVisible && found) {
+      setFocusRequest(null);
+      setRouteFocus({ route: found, index: step.index, floor });
+    } else {
+      chooseFloor(graph.nodes.get(step.toPlaceId)?.level.ordinal ?? null, false);
+    }
     choose(step.linkId);
-    setFocusRequest({ id: step.linkId, floor: target });
   };
   const focus =
     selected && sceneVisible
@@ -227,6 +245,7 @@ function HubExplorer({
           if (target !== floor) {
             chooseFloor(target, false);
           }
+          setRouteFocus(null);
           setFocusRequest({ id: selected.id, floor: target });
         }
       : undefined;
@@ -319,7 +338,14 @@ function HubExplorer({
                 >
                   {t(locale, 'exploded')}
                 </button>
-                <button type="button" onClick={() => sceneRef.current?.resetView()}>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setRouteFocus(null);
+                    sceneRef.current?.focusStep(null);
+                    sceneRef.current?.resetView();
+                  }}
+                >
                   {t(locale, 'resetView')}
                 </button>
               </div>
@@ -331,20 +357,37 @@ function HubExplorer({
             </p>
           ) : null}
           {sceneVisible ? (
-            <StationViewport
-              onSceneFrame={onSceneFrame}
-              dataset={dataset}
-              locale={locale}
-              theme={theme}
-              floor={floor}
-              exploded={exploded}
-              selected={selected?.id ?? null}
-              route={found}
-              focusRequest={focusRequest}
-              onSelect={choose}
-              onUnavailable={() => setUnavailable(true)}
-              sceneRef={sceneRef}
-            />
+            <div className={styles.viewportFrame}>
+              <StationViewport
+                onSceneFrame={onSceneFrame}
+                dataset={dataset}
+                locale={locale}
+                theme={theme}
+                floor={floor}
+                exploded={exploded}
+                selected={selected?.id ?? null}
+                route={found}
+                focusRequest={focusRequest}
+                focusedStep={activeStep?.index ?? null}
+                onSelect={choose}
+                onUnavailable={() => setUnavailable(true)}
+                sceneRef={sceneRef}
+              />
+              {activeStep && found ? (
+                <StepBar
+                  step={activeStep}
+                  count={found.steps.length}
+                  locale={locale}
+                  destination={stepTarget ? nameText(stepTarget.place.names, locale) : null}
+                  onStep={(index) => {
+                    const step = found.steps[index];
+                    if (step) {
+                      navigateToStep(step);
+                    }
+                  }}
+                />
+              ) : null}
+            </div>
           ) : (
             <StationPlan2D
               dataset={dataset}
@@ -426,7 +469,11 @@ function HubExplorer({
                           <button
                             type="button"
                             data-route-step={step.index}
-                            aria-pressed={selected?.id === step.linkId}
+                            aria-pressed={
+                              sceneVisible
+                                ? activeStep?.index === step.index
+                                : selected?.id === step.linkId
+                            }
                             onClick={() => navigateToStep(step)}
                           >
                             <span className={styles.stepMeta}>

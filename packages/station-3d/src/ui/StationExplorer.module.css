@@ -238,6 +238,40 @@
   padding-inline: 0.58rem;
   font-variant-numeric: tabular-nums;
 }
+.viewportFrame {
+  position: relative;
+}
+
+.stepBar {
+  position: absolute;
+  inset-block-end: 12px;
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  width: max-content;
+  max-width: calc(100% - 24px);
+  padding: 4px;
+  border: 1px solid var(--sk-color-hairline-strong);
+  border-radius: 4px;
+  background: var(--sk-color-surface);
+  color: var(--sk-color-text);
+  z-index: 2;
+}
+
+.stepBar p {
+  margin: 0;
+  font-size: 12px;
+  text-align: center;
+}
+
+.stepBar button {
+  min-width: 32px;
+  min-height: 28px;
+}
+
 .viewport {
   position: relative;
   height: var(--station-stage-height);

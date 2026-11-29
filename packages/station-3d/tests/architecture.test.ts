@@ -5,7 +5,13 @@ import { buildIndoorGraph } from '../src/graph/build.ts';
 import { deckWalls, footprintBounds, openingsFor, pointInRect } from '../src/planGeometry.ts';
 import { findStationRoute } from '../src/route/search.ts';
 import { buildStationInstances } from '../src/scene/geometry.ts';
-import { buildRoutePoints, routeSegments } from '../src/scene/route3d.ts';
+import {
+  buildRoutePoints,
+  ROUTE_WIDTH,
+  routeArrows,
+  routeEndpoints,
+  routeSegments,
+} from '../src/scene/route3d.ts';
 import { COMPLEX, fixtureHub, lk, pl } from './fixtures.ts';
 
 describe('schematic architecture and route', () => {
@@ -33,6 +39,15 @@ describe('schematic architecture and route', () => {
     expect(instances.filter(({ role }) => role === 'liftDoor')).toHaveLength(2);
   });
 
+  it('gives a route its two caps and evenly spaced direction marks', () => {
+    const levelId = fixtureHub().levels[0]?.id ?? null;
+    const start = { x: 0, y: 0.44, z: 0, levelId, leg: 0 };
+    const end = { ...start, x: 14 };
+    expect(routeEndpoints([start, end])).toEqual([start, end]);
+    expect(routeArrows([[start, end]]).map(({ point }) => point[0])).toEqual([4, 8, 12]);
+    expect(ROUTE_WIDTH.halo + ROUTE_WIDTH.overview).toBeCloseTo(0.4);
+  });
+
   it('routes across the opening and obeys the aligned lift shaft', () => {
     const hub = fixtureHub();
     const route = findStationRoute(buildIndoorGraph(hub), {
@@ -47,7 +62,9 @@ describe('schematic architecture and route', () => {
     const points = buildRoutePoints(hub, route);
     expect(points).toContainEqual(expect.objectContaining({ x: 10, z: 0 }));
     expect(points).toContainEqual(expect.objectContaining({ x: 11, z: 0 }));
-    const change = points.findIndex(({ y }, i) => i > 0 && points[i - 1]?.y !== y);
+    const change = points.findIndex(
+      ({ levelId }, i) => i > 0 && points[i - 1]?.levelId !== levelId,
+    );
     expect(change).toBeGreaterThan(0);
     expect(points[change]).toMatchObject({ x: points[change - 1]?.x, z: points[change - 1]?.z });
     const floor = points[0]?.levelId;
