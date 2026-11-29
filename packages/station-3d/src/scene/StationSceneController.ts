@@ -6,27 +6,32 @@ import {
   DirectionalLight,
   HemisphereLight,
   InstancedMesh,
-  MeshLambertMaterial,
+  MeshBasicMaterial,
+  MeshStandardMaterial,
+  MOUSE,
+  NeutralToneMapping,
+  NoToneMapping,
   PerspectiveCamera,
   Raycaster,
   Scene,
-  Sphere,
   Vector2,
-  Vector3,
+  type Vector3,
   WebGLRenderer,
 } from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { nameText, t } from '../i18n.ts';
 import type { StationSelectionId } from '../plan2d/StationPlan2D.tsx';
-import { STATION_PALETTES, type StationTheme } from '../theme.ts';
-import { buildStationInstances } from './geometry.ts';
+import { STATION_PALETTES, type StationTheme, zoneFill } from '../theme.ts';
+import { fitStationCamera } from './camera.ts';
+import { buildStationInstances, type SceneLayer, type StationInstance } from './geometry.ts';
+import { contactMaterial, deckMaterial } from './materials.ts';
+import { buildRoutePoints, routeMeshes } from './route3d.ts';
 
 interface SceneOptions {
   onSelect?: (id: StationSelectionId | null) => void;
 }
 
-const VIEW = new Vector3(0.7, 1.05, 1).normalize();
-const FOCUS_MS = 260;
+const FOCUS_MS = 320;
 
 function createRenderer(host: HTMLElement): WebGLRenderer | null {
   if (
@@ -49,21 +54,54 @@ export class StationSceneController {
   private readonly scene = new Scene();
   private readonly camera = new PerspectiveCamera(42, 1, 0.1, 5000);
   private readonly geometry = new BoxGeometry();
-  private readonly material = new MeshLambertMaterial();
+  private readonly materials = {
+    architecture: deckMaterial(),
+    ghost: new MeshBasicMaterial({
+      opacity: 0.16,
+      transparent: true,
+      depthWrite: false,
+      toneMapped: false,
+    }),
+    glass: new MeshStandardMaterial({
+      opacity: 0.3,
+      transparent: true,
+      depthWrite: false,
+      roughness: 0.3,
+    }),
+    contact: contactMaterial(),
+  };
+  private readonly routeOutline = new MeshBasicMaterial({
+    depthTest: false,
+    depthWrite: false,
+    transparent: true,
+    toneMapped: false,
+  });
+  private readonly routeAccent = new MeshBasicMaterial({
+    depthTest: false,
+    depthWrite: false,
+    transparent: true,
+    toneMapped: false,
+  });
   private readonly renderer: WebGLRenderer | null;
   private readonly controls: OrbitControls | null;
   private readonly observer: ResizeObserver | null = null;
   private readonly ray = new Raycaster();
-  private readonly light = new HemisphereLight('#ffffff', '#8f959e', 1.2);
-  private readonly key = new DirectionalLight('#fff7ec', 1.1);
+  private readonly light = new HemisphereLight('#ffffff', '#b2a99b', 0.84);
+  private readonly key = new DirectionalLight('#fff7ec', 0.94);
+  private readonly fill = new DirectionalLight('#dce8fb', 0.22);
   private readonly color = new Color();
   private dataset: StationHubDataset | null = null;
   private model: ReturnType<typeof buildStationInstances> | null = null;
-  private mesh: InstancedMesh | null = null;
+  private readonly batches = new Map<
+    SceneLayer,
+    { mesh: InstancedMesh; parts: StationInstance[] }
+  >();
+  private routeBatches: InstancedMesh[] = [];
+  private atHome = true;
   private activeLevel: number | null = null;
   private exploded = false;
   private selection: StationSelectionId | null = null;
-  private route = new Set<StationSelectionId>();
+  private route: StationRouteFound | null = null;
   private theme: StationTheme = 'light';
   private locale: Locale = 'ja';
   private disposed = false;
@@ -84,7 +122,8 @@ export class StationSceneController {
   ) {
     this.window = host.ownerDocument.defaultView ?? window;
     this.key.position.set(-45, 90, 60);
-    this.scene.add(this.light, this.key);
+    this.fill.position.set(60, 40, -70);
+    this.scene.add(this.light, this.key, this.fill);
     this.scene.background = new Color(STATION_PALETTES.light.background);
     this.renderer = createRenderer(host);
     if (!this.renderer) {
@@ -101,9 +140,11 @@ export class StationSceneController {
     host.appendChild(canvas);
     this.controls = new OrbitControls(this.camera, canvas);
     this.controls.enableDamping = false;
-    this.controls.maxPolarAngle = Math.PI * 0.48;
+    this.controls.minPolarAngle = 0.22;
+    this.controls.maxPolarAngle = 1.32;
+    this.controls.mouseButtons.MIDDLE = MOUSE.PAN;
     this.controls.addEventListener('change', this.invalidate);
-    this.controls.addEventListener('start', this.cancelFocus);
+    this.controls.addEventListener('start', this.startInteraction);
     this.controls.listenToKeyEvents(canvas);
     canvas.addEventListener('pointerdown', this.pointerDown);
     canvas.addEventListener('pointerup', this.pointerUp);
@@ -135,7 +176,8 @@ export class StationSceneController {
   getStats() {
     return Object.freeze({
       instances: this.model?.instances.length ?? 0,
-      drawCalls: this.disposed ? 0 : (this.renderer?.info.render.calls ?? 0),
+      drawCalls: this.disposed ? 0 : (this.renderer?.info?.render.calls ?? 0),
+      triangles: this.disposed ? 0 : (this.renderer?.info?.render.triangles ?? 0),
       framesRendered: this.framesRendered,
       framePending: this.frame !== null,
     });
@@ -148,7 +190,7 @@ export class StationSceneController {
     if (dataset.complex.id !== this.dataset?.complex.id) {
       this.activeLevel = null;
       this.selection = null;
-      this.route.clear();
+      this.route = null;
     }
     this.dataset = dataset;
     this.updateLabel();
@@ -184,16 +226,12 @@ export class StationSceneController {
   }
 
   setRoute(route: StationRouteFound | null): void {
-    if (this.disposed) {
+    if (this.disposed || this.route === route) {
       return;
     }
-    this.route.clear();
-    for (const step of route?.steps ?? []) {
-      this.route.add(step.fromPlaceId);
-      this.route.add(step.toPlaceId);
-      this.route.add(step.linkId);
-    }
-    this.paint();
+    this.route = route;
+    this.rebuildRoute();
+    this.invalidate();
   }
 
   setTheme(theme: StationTheme): void {
@@ -202,8 +240,15 @@ export class StationSceneController {
     }
     this.theme = theme;
     this.scene.background = new Color(STATION_PALETTES[theme].background);
-    this.light.groundColor.set(theme === 'dark' ? '#8f959e' : '#a8a296');
-    this.key.color.set(theme === 'dark' ? '#fff7ec' : '#ffffff');
+    const dark = theme === 'dark';
+    this.light.intensity = dark ? 0.7 : 0.84;
+    this.light.groundColor.set(dark ? '#a9b5c8' : '#b2a99b');
+    this.key.intensity = dark ? 1.02 : 0.94;
+    this.fill.intensity = dark ? 0.28 : 0.22;
+    if (this.renderer) {
+      this.renderer.toneMapping = dark ? NeutralToneMapping : NoToneMapping;
+      this.renderer.toneMappingExposure = dark ? 1.08 : 1;
+    }
     this.paint();
   }
 
@@ -222,6 +267,7 @@ export class StationSceneController {
     if (!anchor || !controls || this.disposed) {
       return;
     }
+    this.atHome = false;
     const offset = this.camera.position.clone().sub(controls.target);
     const endOffset = offset.clone().setLength(Math.min(offset.length(), 19));
     if (this.window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
@@ -246,17 +292,15 @@ export class StationSceneController {
       return;
     }
     this.cancelFocus();
-    const sphere = (this.mesh?.boundingBox ?? new Box3()).getBoundingSphere(new Sphere());
-    const radius = Math.max(5, sphere.radius);
-    const vertical = (this.camera.fov * Math.PI) / 360;
-    const halfFov = Math.min(vertical, Math.atan(Math.tan(vertical) * this.camera.aspect));
-    const distance = (radius / Math.sin(halfFov)) * 1.08;
+    this.atHome = true;
+    const bounds = this.batches.get('architecture')?.mesh.boundingBox ?? new Box3();
+    const { center, position, distance } = fitStationCamera(bounds, this.camera);
     this.controls.minDistance = 2;
     this.controls.maxDistance = distance * 3;
-    this.controls.target.copy(sphere.center);
-    this.camera.far = distance * 5 + radius;
+    this.controls.target.copy(center);
+    this.camera.far = distance * 6 + 50;
     this.camera.updateProjectionMatrix();
-    this.camera.position.copy(sphere.center).addScaledVector(VIEW, distance);
+    this.camera.position.copy(position);
     this.controls.update();
     this.invalidate();
   }
@@ -274,23 +318,27 @@ export class StationSceneController {
     this.observer?.disconnect();
     this.window.removeEventListener('resize', this.resize);
     this.controls?.removeEventListener('change', this.invalidate);
-    this.controls?.removeEventListener('start', this.cancelFocus);
+    this.controls?.removeEventListener('start', this.startInteraction);
     this.controls?.dispose();
     const canvas = this.renderer?.domElement;
     canvas?.removeEventListener('pointerdown', this.pointerDown);
     canvas?.removeEventListener('pointerup', this.pointerUp);
     canvas?.removeEventListener('pointercancel', this.clearPress);
     this.presses.clear();
-    this.clearMesh();
+    this.clearMeshes();
     this.scene.clear();
     this.geometry.dispose();
-    this.material.dispose();
+    for (const material of Object.values(this.materials)) {
+      material.dispose();
+    }
+    this.routeOutline.dispose();
+    this.routeAccent.dispose();
     this.renderer?.dispose();
     this.renderer?.forceContextLoss();
     canvas?.remove();
     this.dataset = null;
     this.model = null;
-    this.route.clear();
+    this.route = null;
     this.selection = null;
   }
 
@@ -304,11 +352,31 @@ export class StationSceneController {
     }
   }
 
-  private clearMesh(): void {
-    if (this.mesh) {
-      this.scene.remove(this.mesh);
-      this.mesh.dispose();
-      this.mesh = null;
+  private clearMeshes(): void {
+    for (const { mesh } of this.batches.values()) {
+      this.scene.remove(mesh);
+      mesh.dispose();
+    }
+    this.batches.clear();
+    this.clearRoute();
+  }
+
+  private clearRoute(): void {
+    for (const mesh of this.routeBatches) {
+      this.scene.remove(mesh);
+      mesh.dispose();
+    }
+    this.routeBatches = [];
+  }
+
+  private rebuildRoute(): void {
+    this.clearRoute();
+    if (this.renderer && this.dataset && this.route) {
+      const points = buildRoutePoints(this.dataset, this.route, this.exploded);
+      this.routeBatches = routeMeshes(points, this.geometry, this.routeOutline, this.routeAccent);
+      for (const mesh of this.routeBatches) {
+        this.scene.add(mesh);
+      }
     }
   }
 
@@ -316,38 +384,50 @@ export class StationSceneController {
     if (!this.dataset) {
       return;
     }
-    this.clearMesh();
+    this.clearMeshes();
     this.model = buildStationInstances(this.dataset, this.activeLevel, this.exploded);
-    if (this.renderer && this.model.instances.length > 0) {
-      const mesh = new InstancedMesh(this.geometry, this.material, this.model.instances.length);
-      for (const [index, instance] of this.model.instances.entries()) {
-        mesh.setMatrixAt(index, instance.matrix);
+    if (this.renderer) {
+      const layers = ['architecture', 'contact', 'ghost', 'glass'] as const;
+      for (const [layerIndex, layer] of layers.entries()) {
+        const parts = this.model.instances.filter((part) => part.layer === layer);
+        if (parts.length === 0) {
+          continue;
+        }
+        const mesh = new InstancedMesh(this.geometry, this.materials[layer], parts.length);
+        mesh.name = layer;
+        mesh.renderOrder = layerIndex;
+        for (const [index, instance] of parts.entries()) {
+          mesh.setMatrixAt(index, instance.matrix);
+        }
+        mesh.instanceMatrix.needsUpdate = true;
+        mesh.computeBoundingBox();
+        mesh.computeBoundingSphere();
+        this.batches.set(layer, { mesh, parts });
+        this.scene.add(mesh);
       }
-      mesh.instanceMatrix.needsUpdate = true;
-      mesh.computeBoundingBox();
-      mesh.computeBoundingSphere();
-      this.mesh = mesh;
-      this.scene.add(mesh);
+      this.rebuildRoute();
     }
     this.paint();
   }
 
   private paint(): void {
-    if (this.mesh && this.model) {
-      const palette = STATION_PALETTES[this.theme];
-      for (const [i, part] of this.model.instances.entries()) {
-        const tone =
-          part.owner === this.selection
-            ? 'selection'
-            : this.route.has(part.owner)
-              ? 'route'
-              : part.tone;
-        this.mesh.setColorAt(i, this.color.set(palette[tone]));
+    const palette = STATION_PALETTES[this.theme];
+    for (const [layer, { mesh, parts }] of this.batches) {
+      for (const [index, part] of parts.entries()) {
+        const color =
+          layer === 'architecture' && part.owner === this.selection
+            ? palette.selection
+            : part.tone === 'paid' && part.fareZone
+              ? zoneFill(palette, part.fareZone, false)
+              : palette[part.tone];
+        mesh.setColorAt(index, this.color.set(color));
       }
-      if (this.mesh.instanceColor) {
-        this.mesh.instanceColor.needsUpdate = true;
+      if (mesh.instanceColor) {
+        mesh.instanceColor.needsUpdate = true;
       }
     }
+    this.routeOutline.color.set(this.theme === 'dark' ? '#3c211c' : '#fcf4df');
+    this.routeAccent.color.set(palette.route);
     this.invalidate();
   }
 
@@ -361,6 +441,9 @@ export class StationSceneController {
     this.camera.updateProjectionMatrix();
     this.renderer.setPixelRatio(Math.min(this.window.devicePixelRatio, 2));
     this.renderer.setSize(width, height, false);
+    if (this.atHome) {
+      this.resetView();
+    }
     this.invalidate();
   };
 
@@ -393,6 +476,11 @@ export class StationSceneController {
     if (this.focus) {
       this.invalidate();
     }
+  };
+
+  private readonly startInteraction = () => {
+    this.atHome = false;
+    this.cancelFocus();
   };
 
   private readonly cancelFocus = () => {
@@ -429,9 +517,10 @@ export class StationSceneController {
     );
     this.camera.updateMatrixWorld();
     this.ray.setFromCamera(cursor, this.camera);
-    const instance = this.mesh && this.ray.intersectObject(this.mesh, false)[0]?.instanceId;
+    const batch = this.batches.get('architecture');
+    const instance = batch && this.ray.intersectObject(batch.mesh, false)[0]?.instanceId;
     this.options.onSelect?.(
-      typeof instance === 'number' ? (this.model?.instances[instance]?.owner ?? null) : null,
+      typeof instance === 'number' ? (batch?.parts[instance]?.owner ?? null) : null,
     );
   };
 }

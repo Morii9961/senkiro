@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { BoxGeometry, InstancedMesh, MeshLambertMaterial, type Scene } from 'three';
+import { BoxGeometry, InstancedMesh, MeshStandardMaterial, type Scene } from 'three';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { StationSceneController } from '../src/scene/StationSceneController.ts';
 import { fixtureHub, pl } from './fixtures.ts';
@@ -77,7 +77,7 @@ describe('StationSceneController', () => {
     scene.dispose();
   });
 
-  it('coalesces invalidations into one instanced draw and stays idle afterwards', () => {
+  it('coalesces invalidations into batched draws and stays idle afterwards', () => {
     const { scene, raf, tick, host } = setup();
     const hub = fixtureHub();
     scene.setDataset(hub);
@@ -99,8 +99,9 @@ describe('StationSceneController', () => {
     expect(gpu.render).toHaveBeenCalledTimes(1);
     const world = gpu.render.mock.calls[0]?.[0] as Scene;
     const meshes = world.children.filter((object) => object instanceof InstancedMesh);
-    expect(meshes).toHaveLength(1);
-    expect(meshes[0]?.count).toBe(scene.getStats().instances);
+    expect(meshes.length).toBeLessThanOrEqual(4);
+    expect(meshes.find(({ name }) => name === 'ghost')?.material).toMatchObject({ opacity: 0.16 });
+    expect(meshes.reduce((total, mesh) => total + mesh.count, 0)).toBe(scene.getStats().instances);
     scene.setSelection(pl('hall'));
     expect(raf.size).toBe(0);
     scene.dispose();
@@ -158,15 +159,16 @@ describe('StationSceneController', () => {
     const { scene, raf, host } = setup();
     const instances = vi.spyOn(InstancedMesh.prototype, 'dispose');
     const geometry = vi.spyOn(BoxGeometry.prototype, 'dispose');
-    const material = vi.spyOn(MeshLambertMaterial.prototype, 'dispose');
+    const material = vi.spyOn(MeshStandardMaterial.prototype, 'dispose');
     scene.setDataset(fixtureHub());
     scene.setActiveLevel(0);
-    expect(instances).toHaveBeenCalledTimes(1);
+    const rebuilt = instances.mock.calls.length;
+    expect(rebuilt).toBeGreaterThan(0);
     scene.dispose();
     scene.dispose();
-    expect(instances).toHaveBeenCalledTimes(2);
+    expect(instances.mock.calls.length).toBeGreaterThan(rebuilt);
     expect(geometry).toHaveBeenCalledTimes(1);
-    expect(material).toHaveBeenCalledTimes(1);
+    expect(material).toHaveBeenCalledTimes(2);
     expect(gpu.release).toHaveBeenCalledTimes(1);
     expect(gpu.loseContext).toHaveBeenCalledTimes(1);
     expect(host.children).toHaveLength(0);
