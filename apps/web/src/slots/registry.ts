@@ -1,5 +1,6 @@
 import { APP_REGIONS, type AppRegion } from '@senkiro/contracts';
 import { lazy } from 'react';
+import { publishedAtlasDataSource } from './adapters/atlas-data-source.ts';
 import type { RegionalAtlasBundle, RegionalAtlasBundleProvider, ShellSlots } from './slots.tsx';
 
 /** Global a test or preview harness may set before the app loads (see below). */
@@ -20,12 +21,12 @@ function isBundleFor(region: AppRegion, value: unknown): value is RegionalAtlasB
 }
 
 /**
- * Preview seam for the Atlas: Playwright (or a developer) can put
- * `{ kansai?: RegionalAtlasBundle, kanto?: RegionalAtlasBundle }` on
- * `window.__SENKIRO_ATLAS_PREVIEW__` before the page loads. The shell then shows those
- * bundles, always labelled as preview data. No fixture data ships in the app itself, and
- * without the global nothing changes. Wave 2 (P1-W2) adds the real `@senkiro/data-kansai`
- * provider next to this.
+ * Preview seam for the Atlas (kept as a test entry by the P1-W2 coordinator decision):
+ * Playwright (or a developer) can put `{ kansai?: RegionalAtlasBundle, kanto?: … }` on
+ * `window.__SENKIRO_ATLAS_PREVIEW__` before the page loads. Injected bundles take priority
+ * and are always labelled as preview data. No fixture data ships in the app itself; without
+ * the global the published `@senkiro/data-kansai` provider is used and nothing is labelled
+ * as a preview.
  */
 export function previewAtlasSource(
   scope: object = globalThis,
@@ -56,13 +57,11 @@ export function previewAtlasSource(
   };
 }
 
-const atlasDataSource = previewAtlasSource();
-
 /**
- * Slot registry (wired in P0-W2). Each adapter is a lazy chunk, so `three`, the hub
- * datasets and the SQLite Worker load only when a hub panel or the Profile / Journey probe
- * is opened. Kyoto never reaches the explorer slot (honest Phase 1 placeholder).
- * `atlasDataSource` stays empty in Wave 1 unless a preview bundle was injected.
+ * Slot registry (wired in P0-W2, atlas data in P1-W2). Each adapter is a lazy chunk, so
+ * `three`, the hub datasets, the SQLite Worker and the regional atlas data load only when a
+ * hub panel, the Profile / Journey probe or the map needs them. The atlas provider itself
+ * is a few lines; its `load()` imports one region's data on demand.
  */
 export const DEFAULT_SHELL_SLOTS: ShellSlots = {
   stationExplorer: lazy(() =>
@@ -71,5 +70,5 @@ export const DEFAULT_SHELL_SLOTS: ShellSlots = {
   localDbStatusProbe: lazy(() =>
     import('./adapters/local-db-probe.tsx').then((m) => ({ default: m.LocalDbStatusProbeSlot })),
   ),
-  ...(atlasDataSource === undefined ? {} : { atlasDataSource }),
+  atlasDataSource: previewAtlasSource() ?? publishedAtlasDataSource,
 };

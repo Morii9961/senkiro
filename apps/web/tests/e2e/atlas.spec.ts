@@ -1,7 +1,10 @@
 /**
- * SENKIRO Atlas in a real Chromium (P1-S2). The test-only Kansai fixture is injected
- * through `window.__SENKIRO_ATLAS_PREVIEW__` before the page loads, so the production
- * build draws it with MapLibre GL JS v5 (inline-geometry mode: the fixture has no tiles).
+ * SENKIRO Atlas in a real Chromium (P1-S2, adapted in P1-W2). Most tests inject the
+ * test-only Kansai fixture through `window.__SENKIRO_ATLAS_PREVIEW__` before the page loads,
+ * so the production build draws it with MapLibre GL JS v5 (inline-geometry mode: the fixture
+ * has no tiles). The first test checks the opposite: without the global, the published
+ * `@senkiro/data-kansai` data is used and nothing is labelled as a preview. The real-data
+ * Exit Gate 1 checks live in exit-gate-1.spec.ts.
  * Every test fails on any console error or uncaught page error.
  */
 import { expect, type Page, test } from '@playwright/test';
@@ -43,13 +46,22 @@ function search(page: Page): URLSearchParams {
 const mapStatus = (page: Page) => page.locator('[data-map-status]');
 
 test.describe('Atlas map engine', () => {
-  test('never loads the MapLibre chunk without a data source', async ({ page }) => {
-    await page.goto('/');
-    await expect(mapStatus(page)).toHaveAttribute('data-map-status', 'unconnected');
-    await page.waitForLoadState('networkidle');
+  // P1-W2 replaced "never loads the MapLibre chunk without a data source": the production
+  // registry always has the published provider now.
+  test('uses the published data without the preview global, never labelled as preview', async ({
+    page,
+  }) => {
+    await page.goto('/?lang=en');
+    await expect(mapStatus(page)).toHaveAttribute('data-map-status', 'ready', { timeout: 30_000 });
+    await expect(page.locator('[data-atlas-map]')).toHaveAttribute('data-atlas-source', 'pmtiles');
+    await expect(mapStatus(page)).not.toContainText('Preview fixture');
+    await page.getByRole('link', { name: /SENKIRO Atlas/ }).click();
+    await expect(page.locator('[data-atlas-panel="ready"]')).toBeVisible();
+    await expect(page.locator('[data-atlas-preview]')).toHaveCount(0);
     const requests = collected.get(page)?.requests ?? [];
-    expect(requests.filter((url) => /\/AtlasMapView-/.test(url))).toEqual([]);
-    await expect(page.locator('[data-atlas-map]')).toHaveCount(0);
+    expect(requests.some((url) => /\/atlas-kansai-/.test(url))).toBe(true);
+    // Kanto stays unloaded until the user switches region.
+    expect(requests.filter((url) => /\/atlas-kanto-/.test(url))).toEqual([]);
   });
 
   test('draws the injected bundle offline with MapLibre and labels it as preview', async ({
@@ -92,7 +104,8 @@ test.describe('Atlas map engine', () => {
     ).toContainText('四条河原町');
     await complex.click();
     await expect.poll(() => search(page).get('complex')).toBe('sk:complex:kansai:kyoto');
-    await expect(page.locator('[data-atlas-entry="complex"]')).toContainText('阪急 京都河原町駅');
+    // Contract §7.2: the excluded station shows its own bundle name.
+    await expect(page.locator('[data-atlas-entry="complex"]')).toContainText('京都河原町');
     await page.waitForTimeout(1200);
     await page.screenshot({ path: testInfo.outputPath('atlas-kyoto-complex.png') });
     await page.reload();

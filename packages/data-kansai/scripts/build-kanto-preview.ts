@@ -209,6 +209,17 @@ function fareTags(inTokyoSuburban?: boolean, inFareSlice?: boolean): string[] {
   return tags;
 }
 
+/**
+ * Lab A line IDs → v1.0. Tokyo Metro lines take the operator's `tokyo-metro-` scope used by
+ * `@senkiro/data-stations/shinjuku` (Lab A wrote `metro-`), so hub ↔ atlas links match by ID.
+ */
+function mapLineId(legacyId: string): SkId<'line'> {
+  const id = parseLegacyLabId(legacyId, 'kanto', { entity: 'line' }) as SkId<'line'>;
+  return id.startsWith('sk:line:kanto:metro-')
+    ? (id.replace('sk:line:kanto:metro-', 'sk:line:kanto:tokyo-metro-') as SkId<'line'>)
+    : id;
+}
+
 function mapStationId(legacyId: string): SkId<'station'> {
   if (legacyId === 'sk:station:seibu-seibu-shinjuku') {
     return 'sk:station:kanto:seibu-shinjuku';
@@ -261,7 +272,7 @@ export function buildKantoPreviewDataset(): KantoPreviewBuildOutput {
       return mapStationId(sid);
     });
     return {
-      id: parseLegacyLabId(ln.id, 'kanto', { entity: 'line' }) as SkId<'line'>,
+      id: mapLineId(ln.id),
       externalIds: ln.externalIds,
       names: toLocalizedNames(ln.names),
       provenance: mapProvenance(ln.provenance),
@@ -358,9 +369,7 @@ export function buildKantoPreviewDataset(): KantoPreviewBuildOutput {
       validFrom: st.validFrom ?? null,
       validTo: st.validTo ?? null,
       operatorId: parseLegacyLabId(st.operatorId, 'jp', { entity: 'operator' }) as SkId<'operator'>,
-      railLineIds: st.railLineIds.map(
-        (lid) => parseLegacyLabId(lid, 'kanto', { entity: 'line' }) as SkId<'line'>,
-      ),
+      railLineIds: st.railLineIds.map((lid) => mapLineId(lid)),
       stationComplexId: finalComplexId,
       stationCode: st.stationCode,
       coordinates: st.coordinates,
@@ -372,9 +381,7 @@ export function buildKantoPreviewDataset(): KantoPreviewBuildOutput {
 
   const legacySegmentIdToV1Id = new Map<string, SkId<'segment'>>();
   const segments: TrackSegment[] = rawAtlas.trackSegments.map((seg) => {
-    const mappedLineIds = seg.railLineIds.map(
-      (lid) => parseLegacyLabId(lid, 'kanto', { entity: 'line' }) as SkId<'line'>,
-    );
+    const mappedLineIds = seg.railLineIds.map((lid) => mapLineId(lid));
     const isToeiShinjuku = mappedLineIds.includes('sk:line:kanto:toei-shinjuku');
     const resolveSegEndpoint = (sid: string): SkId<'station'> => {
       if (sid === 'sk:station:toei-shinjuku' && isToeiShinjuku) {
@@ -405,11 +412,7 @@ export function buildKantoPreviewDataset(): KantoPreviewBuildOutput {
       lineClass: seg.lineClass,
       isShinkansen: seg.isShinkansen,
       parallelConventionalLineId:
-        seg.parallelConventionalLineId === null
-          ? null
-          : (parseLegacyLabId(seg.parallelConventionalLineId, 'kanto', {
-              entity: 'line',
-            }) as SkId<'line'>),
+        seg.parallelConventionalLineId === null ? null : mapLineId(seg.parallelConventionalLineId),
       fareZoneTags: fareTags(seg.inTokyoSuburbanArea, false),
     };
   });
@@ -533,10 +536,8 @@ export function buildKantoPreviewDataset(): KantoPreviewBuildOutput {
     validFrom: ts.validFrom ?? null,
     validTo: ts.validTo ?? null,
     boundaryStationId: mapStationId(ts.boundaryStationId),
-    fromRailLineId: parseLegacyLabId(ts.fromRailLineId, 'kanto', {
-      entity: 'line',
-    }) as SkId<'line'>,
-    toRailLineId: parseLegacyLabId(ts.toRailLineId, 'kanto', { entity: 'line' }) as SkId<'line'>,
+    fromRailLineId: mapLineId(ts.fromRailLineId),
+    toRailLineId: mapLineId(ts.toRailLineId),
     operatorIds: ts.operatorIds.map(
       (oid) => parseLegacyLabId(oid, 'jp', { entity: 'operator' }) as SkId<'operator'>,
     ),
@@ -606,12 +607,32 @@ export function buildKantoPreviewDataset(): KantoPreviewBuildOutput {
     });
   }
 
+  // P1-W2 (dispatch README §5.3 item 7): Lab A gave every station its own "complex", so most
+  // Kanto complexes held a single station and search grouped ordinary stations as complexes.
+  // Only real multi-station complexes are kept; members of dropped ones become standalone.
+  const keptComplexes = complexes.filter((cx) => cx.stationIds.length >= 2);
+  const keptComplexIds = new Set<string>(keptComplexes.map((cx) => cx.id));
+  const keptStations = stations.map((st) =>
+    st.stationComplexId !== null && !keptComplexIds.has(st.stationComplexId)
+      ? { ...st, stationComplexId: null }
+      : st,
+  );
+  const orphanInterchanges = interchanges.filter((ic) => !keptComplexIds.has(ic.stationComplexId));
+  if (orphanInterchanges.length > 0) {
+    throw new Error(
+      `[kanto-preview] ${orphanInterchanges.length} interchanges point at dropped single-station complexes: ${orphanInterchanges.map((ic) => ic.id).join(', ')}`,
+    );
+  }
+  process.stdout.write(
+    `[kanto-preview] dropped ${complexes.length - keptComplexes.length} single-station complexes, kept ${keptComplexes.length}\n`,
+  );
+
   const trackGraph: TrackGraph = {
     operators,
     lines,
     segments,
-    stations,
-    complexes,
+    stations: keptStations,
+    complexes: keptComplexes,
     interchanges,
     sources,
   };
@@ -622,7 +643,7 @@ export function buildKantoPreviewDataset(): KantoPreviewBuildOutput {
   };
 
   process.stdout.write(
-    `[kanto-preview] migrated ${operators.length} operators, ${lines.length} lines, ${stations.length} stations, ${segments.length} segments, ${complexes.length} complexes, ${verticalAttributes.length} ODbL vertical records\n`,
+    `[kanto-preview] migrated ${operators.length} operators, ${lines.length} lines, ${stations.length} stations, ${segments.length} segments, ${keptComplexes.length} complexes, ${verticalAttributes.length} ODbL vertical records\n`,
   );
 
   return {

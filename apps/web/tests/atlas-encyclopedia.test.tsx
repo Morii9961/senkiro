@@ -174,14 +174,17 @@ describe('complex entry', () => {
     const user = userEvent.setup();
     const { searchStr } = await renderApp(`/?lang=en&complex=${KYOTO}`, SLOTS);
     const view = await entry('complex');
-    expect(view).toHaveTextContent(en.atlas.entry.hubPending);
+    // Kyoto has a published in-station model since P1-W2: no "being built" hint.
+    expect(view).not.toHaveTextContent(en.atlas.entry.hubPending);
     await user.click(
       within(view).getByRole('button', { name: /Open the in-station 3D\/2D guide/ }),
     );
     await waitFor(() => expect(param(searchStr(), 'hub')).toBe('kyoto'));
     expect(param(searchStr(), 'complex')).toBe(KYOTO);
     const hub = await screen.findByRole('dialog', { name: 'Kyoto' });
-    expect(hub).toHaveTextContent(en.hubs.phase1Body);
+    // This test mounts no explorer slot, so the panel says the slot is not connected.
+    expect(hub).toHaveTextContent(en.hubs.slotPendingBody);
+    expect(hub).not.toHaveTextContent(en.hubs.phase1Body);
   });
 
   it('jumps from an excluded station to its own entry', async () => {

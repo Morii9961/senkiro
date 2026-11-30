@@ -26,6 +26,9 @@ importers:
       '@senkiro/contracts':
         specifier: workspace:*
         version: link:../../packages/contracts
+      '@senkiro/data-kansai':
+        specifier: workspace:*
+        version: link:../../packages/data-kansai
       '@senkiro/data-stations':
         specifier: workspace:*
         version: link:../../packages/data-stations

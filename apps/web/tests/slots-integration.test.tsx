@@ -56,7 +56,7 @@ let consoleError: MockInstance<typeof console.error>;
 // The browser suspends on the first visit to a hub; preloading keeps jsdom's synchronous
 // `act()` render free of that suspension (the adapter then renders the cached dataset).
 beforeAll(async () => {
-  await Promise.all([loadHubDataset('umeda'), loadHubDataset('shinjuku')]);
+  await Promise.all([loadHubDataset('umeda'), loadHubDataset('kyoto'), loadHubDataset('shinjuku')]);
 });
 
 beforeEach(() => {
@@ -86,14 +86,19 @@ const floorButton = (root: HTMLElement, label: string) =>
   within(root).getByRole('button', { name: label, pressed: false });
 
 describe('registry', () => {
-  it('fills both slots with lazy adapters', () => {
+  it('fills every slot: lazy adapters and the published atlas data source', () => {
     expect(DEFAULT_SHELL_SLOTS.stationExplorer).toBeDefined();
     expect(DEFAULT_SHELL_SLOTS.localDbStatusProbe).toBeDefined();
+    // No preview global in tests, so the real @senkiro/data-kansai provider is used.
+    expect(DEFAULT_SHELL_SLOTS.atlasDataSource?.regions).toEqual(['kansai', 'kanto']);
+    expect(DEFAULT_SHELL_SLOTS.atlasDataSource?.preview).toBeUndefined();
   });
 
-  it('publishes dataset loaders for Umeda and Shinjuku only', async () => {
-    expect(Object.keys(HUB_DATASET_LOADERS).sort()).toEqual(['shinjuku', 'umeda']);
-    expect(loadHubDataset('kyoto')).toBeNull();
+  it('publishes dataset loaders for all three hubs (Kyoto since P1-W2)', async () => {
+    expect(Object.keys(HUB_DATASET_LOADERS).sort()).toEqual(['kyoto', 'shinjuku', 'umeda']);
+    const kyoto = await loadHubDataset('kyoto');
+    expect(kyoto?.complex.id).toBe('sk:complex:kansai:kyoto');
+    expect(kyoto?.complex.stationIds).toHaveLength(4);
     const umeda = await loadHubDataset('umeda');
     expect(umeda?.complex.id).toBe('sk:complex:kansai:osaka-umeda');
     expect(umeda?.planNorth).toBe('z-');
@@ -182,32 +187,19 @@ describe('Shinjuku and Kyoto', () => {
     expect(view.querySelector('[data-compass="known"]')).not.toBeNull();
   }, 30000);
 
-  it('keeps Kyoto on the Phase 1 placeholder and never loads a model', async () => {
-    const explorerSpy = vi.fn(StationExplorerSlot);
-    await renderApp('/?hub=kyoto', { ...SLOTS, stationExplorer: explorerSpy });
-    const dialog = await screen.findByRole('dialog', { name: '京都' });
-    expect(dialog).toHaveTextContent(zh.hubs.phase1Body);
-    expect(explorerSpy).not.toHaveBeenCalled();
-    expect(document.querySelector('[data-station-explorer]')).toBeNull();
-  });
-
-  it('refuses Kyoto even if the adapter is called directly', () => {
-    consoleError.mockImplementation(() => undefined);
-    expect(() =>
-      StationExplorerSlot({
-        hub: 'kyoto',
-        lang: 'en',
-        theme: 'dark',
-        level: null,
-        selection: null,
-        stepFree: false,
-        onLevelChange: () => undefined,
-        onSelectionChange: () => undefined,
-        onStepFreeChange: () => undefined,
-      }),
-    ).toThrow(/kyoto/);
-    consoleError.mockClear();
-  });
+  it('renders the Kyoto four-operator hub and its plan (activated in P1-W2)', async () => {
+    const { router } = await renderApp('/?hub=kyoto&lang=en', SLOTS);
+    expect(parseAppSearchParams(router.state.location.search)).toMatchObject({
+      region: 'kansai',
+      hub: 'kyoto',
+    });
+    const dialog = await screen.findByRole('dialog', { name: 'Kyoto' });
+    expect(dialog).toHaveTextContent(en.hubs.status.connected);
+    expect(dialog).not.toHaveTextContent(en.hubs.phase1Body);
+    const view = await explorer();
+    expect(view.getAttribute('aria-label')).toMatch(/Kyoto/);
+    expect(view.querySelector('[data-station-plan-2d]')).not.toBeNull();
+  }, 30000);
 });
 
 describe('local-db status probe slot', () => {

@@ -234,27 +234,32 @@ test.describe('Shinjuku (10-station hub)', () => {
   });
 });
 
-test.describe('Kyoto honest placeholder', () => {
-  test('shows Phase 1 under construction and loads no model or dataset', async ({ page }) => {
+// P1-W2: Kyoto left the Phase 1 placeholder. Each hub loads only its own dataset chunk.
+test.describe('Kyoto (4-operator hub)', () => {
+  test('mounts the Kyoto explorer and loads only the Kyoto dataset chunk', async ({ page }) => {
     await page.goto('/?hub=kyoto');
     const dialog = page.getByRole('dialog', { name: '京都' });
-    await expect(dialog).toContainText('Phase 1 建设中');
-    await expect(page.locator('[data-station-explorer]')).toHaveCount(0);
+    await expect(dialog).toBeVisible();
+    await expect(dialog).not.toContainText('建设中');
+    const explorer = await openExplorer(page);
+    await expect(explorer).toHaveAttribute('aria-label', /京都/);
     await page.waitForLoadState('networkidle');
-    const hubChunk = /\/(station-explorer|umeda|shinjuku)-/;
-    const requests = collected.get(page)?.requests ?? [];
-    expect(requests.filter((url) => hubChunk.test(url))).toEqual([]);
+    const hubChunk = /\/(umeda|kyoto|shinjuku)-[\w-]+\.js$/;
+    const kyotoOnly = (collected.get(page)?.requests ?? []).filter((url) => hubChunk.test(url));
+    expect(kyotoOnly.length).toBeGreaterThan(0);
+    expect(kyotoOnly.every((url) => /\/kyoto-/.test(url))).toBe(true);
 
-    // P0-W2 follow-up #9, positive control: the same pattern does match the chunks Umeda
-    // and Shinjuku really load, so the empty result above is meaningful.
+    // Positive control (P0-W2 follow-up #9): the same pattern matches the other two hubs.
     await page.goto('/?hub=umeda');
     await openExplorer(page);
     await page.goto('/?hub=shinjuku');
     await openExplorer(page);
     const loaded = (collected.get(page)?.requests ?? []).filter((url) => hubChunk.test(url));
-    expect(loaded.some((url) => /\/station-explorer-/.test(url))).toBe(true);
     expect(loaded.some((url) => /\/umeda-/.test(url))).toBe(true);
     expect(loaded.some((url) => /\/shinjuku-/.test(url))).toBe(true);
+    expect(
+      (collected.get(page)?.requests ?? []).some((url) => /\/station-explorer-/.test(url)),
+    ).toBe(true);
   });
 });
 
@@ -308,11 +313,9 @@ test.describe('isomorphic SQLite in the browser', () => {
       await page.goto('/?module=profile&lang=en');
       const ready = await probe(page);
       await expect(ready).toHaveAttribute('data-persistence-mode', 'memory-fallback');
-      // P0-W2 follow-up #3: never blamed on another tab. 'unreported' until P1-S3's Worker
-      // reports a reason, 'unsupported' afterwards.
-      expect(['unsupported', 'unreported']).toContain(
-        await ready.getAttribute('data-fallback-reason'),
-      );
+      // P0-W2 follow-up #3: P1-S3's Worker reports the reason, so it must be exactly
+      // 'unsupported' (never 'unreported', never blamed on another tab).
+      await expect(ready).toHaveAttribute('data-fallback-reason', 'unsupported');
       await expect(ready).toHaveAttribute('data-tables-ready', '6');
       await ready.getByRole('button', { name: 'Write a self-check row' }).click();
       await expect(ready).toHaveAttribute('data-probe-rows', '1');

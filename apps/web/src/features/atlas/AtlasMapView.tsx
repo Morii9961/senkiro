@@ -48,6 +48,10 @@ const EMPTY_GEOJSON: AtlasGeoJson = {
   through_boundaries: { type: 'FeatureCollection', features: [] },
 };
 
+/** Opt-in flag a test sets before load; the map instance is then put on {@link ATLAS_MAP_GLOBAL}. */
+export const ATLAS_DEBUG_GLOBAL = '__SENKIRO_ATLAS_DEBUG__';
+export const ATLAS_MAP_GLOBAL = '__SENKIRO_ATLAS_MAP__';
+
 let pmtilesProtocol: Protocol | null = null;
 
 /** Registers `pmtiles://` once per page (MapLibre keeps protocols globally). */
@@ -159,6 +163,12 @@ export default function AtlasMapView({
     map.touchZoomRotate.disableRotation();
     map.addControl(new maplibregl.AttributionControl({ compact: true }), 'bottom-left');
     mapRef.current = map;
+    // E2E seam: only when a test opted in before the page loaded (Playwright
+    // `addInitScript`) is the live map exposed, so it can be queried by geography
+    // (`project`, `querySourceFeatures`) instead of hard-coded pixels.
+    if (Reflect.get(globalThis, ATLAS_DEBUG_GLOBAL) === true) {
+      Reflect.set(globalThis, ATLAS_MAP_GLOBAL, map);
+    }
     map.on('load', () => {
       loaded.current = true;
       callbacks.current.onStatus('ready');
@@ -196,6 +206,9 @@ export default function AtlasMapView({
     return () => {
       loaded.current = false;
       mapRef.current = null;
+      if (Reflect.get(globalThis, ATLAS_MAP_GLOBAL) === map) {
+        Reflect.deleteProperty(globalThis, ATLAS_MAP_GLOBAL);
+      }
       map.remove();
     };
   }, []);
