@@ -3,6 +3,7 @@
  * Lab B (Umeda) and Lab C (Shinjuku) models. Drives `<StationExplorer />` and step-free
  * wayfinding.
  */
+import type { AppHub } from './app-search-params.ts';
 import type { BaseEntity, SourcedFact, SourceRecord } from './base.ts';
 import type { SkId } from './ids.ts';
 import type { LocalizedNames } from './locale.ts';
@@ -194,3 +195,26 @@ export interface StationRouteNotFound {
 }
 
 export type StationRouteResult = StationRouteFound | StationRouteNotFound;
+
+export interface HubTransferMetrics {
+  fromPlaceId: SkId<'place'>;
+  toPlaceId: SkId<'place'>;
+  gatePasses: number;
+  levelChanges: number;
+  steps: number;
+  inferredLinkCount: number;
+  unconfirmedStepFreeCount: number;
+}
+
+/** Platform-to-platform transfer metrics derived offline from the indoor model. */
+export interface HubTransferProfile {
+  complexId: SkId<'complex'>;
+  hub: AppHub;
+  fromStationId: SkId<'station'>;
+  fromLineId: SkId<'line'>;
+  toStationId: SkId<'station'>;
+  toLineId: SkId<'line'>;
+  standard: HubTransferMetrics | null;
+  stepFree: HubTransferMetrics | null;
+  modelAsOf: string;
+}
