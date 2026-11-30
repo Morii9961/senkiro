@@ -107,7 +107,13 @@ export interface RouteCopy {
     unsupported: string;
     repricing: string;
     error: string;
-    products: Record<SurchargeType, string>;
+    /**
+     * Labels of the add-on products this UI knows. Deliberately NOT exhaustive: when the
+     * contract adds a `SurchargeType` (e.g. CR-01's hinotori tiers) before its copy lands
+     * here, `surchargeLabel` shows the raw product ID instead of breaking the build or
+     * rendering nothing.
+     */
+    products: Readonly<Partial<Record<SurchargeType, string>>>;
   };
   fare: {
     heading: string;
@@ -655,3 +661,12 @@ const EN: RouteCopy = {
 };
 
 export const ROUTE_COPY: Readonly<Record<Locale, RouteCopy>> = { 'zh-CN': ZH, ja: JA, en: EN };
+
+/**
+ * Localised label of an add-on product, or the raw product ID when this locale has no copy
+ * for it (a newer contract value, or anything unexpected from the engine).
+ */
+export function surchargeLabel(copy: RouteCopy, product: string): string {
+  const known: Readonly<Record<string, string | undefined>> = copy.seats.products;
+  return Object.hasOwn(known, product) ? (known[product] ?? product) : product;
+}

@@ -11,7 +11,7 @@
  * «estimate», an unknown total shows no amount. Every test fails on any console error.
  */
 import { expect, type Locator, type Page, test } from '@playwright/test';
-import { ROUTE_COPY } from '../../src/features/route/route-messages.ts';
+import { ROUTE_COPY, surchargeLabel } from '../../src/features/route/route-messages.ts';
 import { AREAS, DEMO_ROUTE_SCENARIO, IDS, STATIONS } from '../fixtures/route-scenario.ts';
 
 type Lang = 'zh-CN' | 'ja' | 'en';
@@ -110,10 +110,10 @@ for (const lang of ['zh-CN', 'ja', 'en'] as const) {
     const before = await total.getAttribute('data-fare-total');
     if (itinerary === IDS.shinkansen) {
       await detail
-        .getByRole('radio', { name: copy.seats.products.limited_express_reserved })
+        .getByRole('radio', { name: surchargeLabel(copy, 'limited_express_reserved') })
         .check();
     } else {
-      await detail.getByRole('checkbox', { name: copy.seats.products.a_seat }).check();
+      await detail.getByRole('checkbox', { name: surchargeLabel(copy, 'a_seat') }).check();
     }
     await expect(total).not.toHaveAttribute('data-fare-total', before ?? '');
     const after = Number(await total.getAttribute('data-fare-total'));

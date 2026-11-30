@@ -18,7 +18,7 @@ import { FareTree, formatYen } from '../route/FareTree.tsx';
 import { PlacePicker } from '../route/PlacePicker.tsx';
 import styles from '../route/route.module.css';
 import { isRouteServiceError } from '../route/route-errors.ts';
-import { ROUTE_COPY } from '../route/route-messages.ts';
+import { ROUTE_COPY, surchargeLabel } from '../route/route-messages.ts';
 import { useRoutePlaces } from '../route/route-places.ts';
 import { ticketTypeOf, todayInJapan, urlTicketOf } from '../route/route-query.ts';
 import { errorText } from '../route/use-route-plan.ts';
@@ -169,7 +169,7 @@ export function TicketsCalculator() {
             >
               {SURCHARGES.map((product) => (
                 <option key={product} value={product}>
-                  {copy.seats.products[product]}
+                  {surchargeLabel(copy, product)}
                 </option>
               ))}
             </select>

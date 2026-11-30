@@ -18,7 +18,7 @@ import { type AtlasIndex, nameOf } from '../atlas/atlas-index.ts';
 import { FareTree } from './FareTree.tsx';
 import { FareSummary, type FareView, stepFreeText } from './ItineraryCard.tsx';
 import styles from './route.module.css';
-import type { RouteCopy } from './route-messages.ts';
+import { type RouteCopy, surchargeLabel } from './route-messages.ts';
 import { stationName } from './route-places.ts';
 import { formatHeadway, type SeatSelection } from './route-query.ts';
 
@@ -262,7 +262,7 @@ function SeatChooser({
                 checked={selection.includes(product)}
                 onChange={() => onRequired(leg.id, group, product)}
               />
-              {copy.seats.products[product]}
+              {surchargeLabel(copy, product)}
             </label>
           ))}
         </div>
@@ -277,7 +277,7 @@ function SeatChooser({
                 checked={selection.includes(product)}
                 onChange={(event) => onOptional(leg.id, product, event.target.checked)}
               />
-              {copy.seats.products[product]}
+              {surchargeLabel(copy, product)}
             </label>
           ))}
         </div>

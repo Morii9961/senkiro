@@ -2,7 +2,7 @@ import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 import { scenarioRouteService } from '../src/features/route/preview-port.ts';
-import { ROUTE_COPY } from '../src/features/route/route-messages.ts';
+import { ROUTE_COPY, surchargeLabel } from '../src/features/route/route-messages.ts';
 import type { ShellSlots } from '../src/slots/slots.tsx';
 import { KANSAI_FIXTURE_PROVIDER } from './fixtures/atlas-bundle.ts';
 import { AREAS, DEMO_ROUTE_SCENARIO, IDS, STATIONS } from './fixtures/route-scenario.ts';
@@ -136,13 +136,17 @@ describe('itinerary comparison', () => {
     await waitFor(() =>
       expect(jr.querySelector('[data-fare-total]')).toHaveTextContent('790 日元'),
     );
-    await user.click(within(dialog).getByRole('checkbox', { name: copy.seats.products.a_seat }));
+    await user.click(
+      within(dialog).getByRole('checkbox', { name: surchargeLabel(copy, 'a_seat') }),
+    );
     await waitFor(() =>
       expect(jr.querySelector('[data-fare-total]')).toHaveTextContent('1,630 日元'),
     );
     const detail = dialog.querySelector<HTMLElement>('[data-fare-section]') as HTMLElement;
     expect(detail).toHaveTextContent('A 座席座席费');
-    await user.click(within(dialog).getByRole('checkbox', { name: copy.seats.products.a_seat }));
+    await user.click(
+      within(dialog).getByRole('checkbox', { name: surchargeLabel(copy, 'a_seat') }),
+    );
     await waitFor(() =>
       expect(jr.querySelector('[data-fare-total]')).toHaveTextContent('790 日元'),
     );
@@ -153,11 +157,11 @@ describe('itinerary comparison', () => {
     const sk = card(dialog, IDS.shinkansen);
     expect(sk.querySelector('[data-fare-total]')).toHaveTextContent('1,660 日元');
     const nonReserved = within(dialog).getByRole('radio', {
-      name: copy.seats.products.limited_express_non_reserved,
+      name: surchargeLabel(copy, 'limited_express_non_reserved'),
     });
     expect(nonReserved).toBeChecked();
     await user.click(
-      within(dialog).getByRole('radio', { name: copy.seats.products.limited_express_reserved }),
+      within(dialog).getByRole('radio', { name: surchargeLabel(copy, 'limited_express_reserved') }),
     );
     await waitFor(() =>
       expect(sk.querySelector('[data-fare-total]')).toHaveTextContent('2,080 日元'),
@@ -194,7 +198,8 @@ describe('Tickets fare calculator', () => {
       slots(),
     );
     const dialog = await screen.findByRole('dialog', { name: 'SENKIRO Tickets' });
-    expect(within(dialog).getByRole('note')).toHaveTextContent(copy.state.demoBanner);
+    // The calculator is a lazy chunk: wait for it before querying.
+    expect(await within(dialog).findByRole('note')).toHaveTextContent(copy.state.demoBanner);
     const total = () => dialog.querySelector('[data-tickets-calc] [data-fare-total]');
     await waitFor(() => expect(total()).toHaveTextContent('410 日元'));
     await user.selectOptions(
@@ -229,6 +234,17 @@ describe('Tickets fare calculator', () => {
   it('says the engine is not connected without a route service', async () => {
     await renderApp('/?module=tickets', { atlasDataSource: KANSAI_FIXTURE_PROVIDER });
     const dialog = await screen.findByRole('dialog', { name: 'SENKIRO Tickets' });
-    expect(dialog).toHaveTextContent(copy.state.engineMissing);
+    await waitFor(() => expect(dialog).toHaveTextContent(copy.state.engineMissing));
+  });
+});
+
+describe('add-on product labels', () => {
+  it('localises known products and shows the raw ID for one this UI does not know yet', () => {
+    expect(surchargeLabel(ROUTE_COPY['zh-CN'], 'a_seat')).toBe('新快速 A 座席');
+    expect(surchargeLabel(ROUTE_COPY.ja, 'premium_car')).toBe('京阪プレミアムカー');
+    // e.g. a SurchargeType added by a later contract revision before its copy lands
+    expect(surchargeLabel(ROUTE_COPY.en, 'hinotori_premium')).toBe('hinotori_premium');
+    // Never resolves inherited object keys as labels.
+    expect(surchargeLabel(ROUTE_COPY.en, 'toString')).toBe('toString');
   });
 });
