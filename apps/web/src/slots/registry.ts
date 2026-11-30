@@ -1,5 +1,6 @@
 import { APP_REGIONS, type AppRegion } from '@senkiro/contracts';
 import { lazy } from 'react';
+import { previewRouteService } from '../features/route/preview-port.ts';
 import { publishedAtlasDataSource } from './adapters/atlas-data-source.ts';
 import type { RegionalAtlasBundle, RegionalAtlasBundleProvider, ShellSlots } from './slots.tsx';
 
@@ -71,4 +72,11 @@ export const DEFAULT_SHELL_SLOTS: ShellSlots = {
     import('./adapters/local-db-probe.tsx').then((m) => ({ default: m.LocalDbStatusProbeSlot })),
   ),
   atlasDataSource: previewAtlasSource() ?? publishedAtlasDataSource,
+  // No route engine ships until P2-W2 wires the Worker: only an injected demo scenario
+  // (`window.__SENKIRO_ROUTE_PREVIEW__`, always labelled as demo data) fills this slot.
+  ...withRouteService(previewRouteService()),
 };
+
+function withRouteService(service: ShellSlots['routeService']): Pick<ShellSlots, 'routeService'> {
+  return service === undefined ? {} : { routeService: service };
+}

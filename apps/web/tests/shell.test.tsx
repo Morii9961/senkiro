@@ -2,6 +2,7 @@ import { APP_MODULES, type AppModule } from '@senkiro/contracts';
 import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, type MockInstance, vi } from 'vitest';
+import { ROUTE_COPY } from '../src/features/route/route-messages.ts';
 import { MESSAGES } from '../src/i18n/messages.ts';
 import type { LocalDbStatusProbeSlotProps, StationExplorerSlotProps } from '../src/slots/slots.tsx';
 import { renderApp } from './render-app.tsx';
@@ -255,25 +256,21 @@ describe('five first-level modules', () => {
 });
 
 describe('Route entry', () => {
-  it('opens the Route panel from the dock search entry and writes from/to to the URL', async () => {
+  it('opens the Route panel from the dock search entry and focuses the origin picker', async () => {
     const user = userEvent.setup();
     const { searchStr } = await renderApp('/');
     await user.click(screen.getByRole('button', { name: zh.search.entryLabel }));
     const dialog = await screen.findByRole('dialog', { name: 'SENKIRO Route' });
-    const from = within(dialog).getByRole('textbox', { name: zh.search.from });
+    const from = within(dialog).getByRole('combobox', { name: zh.search.from });
     await waitFor(() => expect(from).toHaveFocus());
-    await user.type(from, '梅田');
-    await user.type(within(dialog).getByRole('textbox', { name: zh.search.to }), '京都');
-    await user.click(within(dialog).getByRole('checkbox', { name: zh.search.stepFree }));
-    await user.click(within(dialog).getByRole('button', { name: zh.search.submit }));
-    await waitFor(() => expect(searchStr()).toContain('from='));
-    const params = new URLSearchParams(searchStr());
-    expect(params.get('module')).toBe('route');
-    expect(params.get('from')).toBe('梅田');
-    expect(params.get('to')).toBe('京都');
-    expect(params.get('stepFree')).toBe('true');
+    expect(new URLSearchParams(searchStr()).get('module')).toBe('route');
+    // Without a connected route service the panel says so instead of inventing routes.
+    expect(dialog).toHaveTextContent(ROUTE_COPY['zh-CN'].state.engineMissing);
+  });
+
+  it('shows a Phase 1 free-text link in the dock without treating it as a place', async () => {
+    await renderApp(`/?module=route&from=${encodeURIComponent('梅田')}`);
     expect(screen.getByRole('region', { name: zh.shell.dockLabel })).toHaveTextContent('梅田');
-    expect(dialog).toHaveTextContent(zh.search.engineNotice);
   });
 });
 
