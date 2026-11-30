@@ -33,7 +33,9 @@ const SURCHARGES: readonly SurchargeType[] = [
   'privace',
   'premium_car',
   'kintetsu_limited_express',
-  'hinotori',
+  // CR-01: offer the two Hinotori tiers, never the tier-less legacy value.
+  'hinotori_regular',
+  'hinotori_premium',
 ];
 
 type QuoteState =

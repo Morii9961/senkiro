@@ -242,8 +242,14 @@ describe('add-on product labels', () => {
   it('localises known products and shows the raw ID for one this UI does not know yet', () => {
     expect(surchargeLabel(ROUTE_COPY['zh-CN'], 'a_seat')).toBe('新快速 A 座席');
     expect(surchargeLabel(ROUTE_COPY.ja, 'premium_car')).toBe('京阪プレミアムカー');
-    // e.g. a SurchargeType added by a later contract revision before its copy lands
-    expect(surchargeLabel(ROUTE_COPY.en, 'hinotori_premium')).toBe('hinotori_premium');
+    // CR-01 tiers have copy in all three locales.
+    expect(surchargeLabel(ROUTE_COPY['zh-CN'], 'hinotori_regular')).toBe(
+      'ひのとり 标准车厢（Regular）',
+    );
+    expect(surchargeLabel(ROUTE_COPY.ja, 'hinotori_premium')).toBe('ひのとり プレミアム車両');
+    expect(surchargeLabel(ROUTE_COPY.en, 'hinotori_premium')).toBe('Hinotori Premium car');
+    // A value added by a later contract revision before its copy lands shows its raw ID.
+    expect(surchargeLabel(ROUTE_COPY.en, 'future_seat_product')).toBe('future_seat_product');
     // Never resolves inherited object keys as labels.
     expect(surchargeLabel(ROUTE_COPY.en, 'toString')).toBe('toString');
   });
