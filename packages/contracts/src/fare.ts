@@ -39,7 +39,8 @@ export type SurchargeType =
   | 'privace'
   | 'premium_car'
   | 'kintetsu_limited_express'
-  | 'hinotori';
+  | 'hinotori'
+  | 'a_seat';
 
 export interface FareProduct extends BaseEntity<'product'> {
   productKind: 'base_fare' | 'surcharge';
