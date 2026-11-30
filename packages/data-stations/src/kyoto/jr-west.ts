@@ -12,7 +12,7 @@ import {
 } from './sources.ts';
 
 export const west = sector([westMap.id, westAccess.id]);
-const { area, bank, gate, walk } = west;
+const { area, bank, gate, qualify, walk } = west;
 const paid = 'paid:jr-west';
 
 const biwako = service(
@@ -290,3 +290,32 @@ bank(
   ['escalator'],
   [undergroundSouth.levelId, eastBridge.levelId],
 );
+
+// P1-S4 re-check against the JR West plan (2026-01-31). The paid underground passage shows a staircase
+// to track 0, an up escalator to the 2F East Transfer Gate, and an escalator plus stairs up to the
+// Hachijo East paid hall. Direct banks to the other islands, the second staircases and the
+// underground escalators straight to platforms are not drawn, so they stay as inferred links.
+const notDrawn =
+  'Not shown on the JR West plan (2026-01-31). Kept as an inferred link until a source confirms it.';
+const viaHachijoHall =
+  'The JR West plan draws this climb into the Hachijo East paid hall, not straight onto the platform. Kept as an inferred shortcut.';
+for (const slug of [
+  'jr-west-underground-0-escalator',
+  'jr-west-underground-2-3-stairs',
+  'jr-west-underground-2-3-escalator',
+  'jr-west-underground-4-5-stairs',
+  'jr-west-underground-4-5-escalator',
+  'jr-west-underground-6-7-stairs',
+  'jr-west-underground-2-3-second-stairs',
+  'jr-west-underground-4-5-second-stairs',
+  'jr-west-underground-6-7-second-stairs',
+]) {
+  qualify(slug, { connection: 'inferred' }, notDrawn);
+}
+for (const slug of [
+  'jr-west-underground-8-9-stairs',
+  'jr-west-underground-10-stairs',
+  'jr-west-underground-10-escalator',
+]) {
+  qualify(slug, { connection: 'inferred' }, viaHachijoHall);
+}

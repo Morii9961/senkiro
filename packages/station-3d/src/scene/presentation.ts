@@ -1,9 +1,12 @@
-import type { StationHubDataset } from '@senkiro/contracts';
+import type { Locale, StationHubDataset } from '@senkiro/contracts';
+import { nameText } from '../i18n.ts';
+import { floorLabel } from '../plan2d/layout.ts';
 
 /**
- * How one station complex is presented in 3D. Values are view settings carried over from
- * the Labs (B: Umeda, C: Shinjuku), not facts about the station; a complex without an
- * entry gets `DEFAULT_PRESENTATION`.
+ * How one station complex is presented in 3D and in the explorer chrome. Values are view
+ * settings carried over from the Labs (B: Umeda, C: Shinjuku) and the Kyoto round-3 review, not
+ * facts about the station; a complex without an entry gets `DEFAULT_PRESENTATION`. Hub-specific
+ * behaviour lives here so the UI components never test a complex ID.
  */
 export interface StationPresentation {
   /** Display units per metre of elevation; `null` derives 5 units per storey. */
@@ -22,6 +25,12 @@ export interface StationPresentation {
     | null;
   /** Station names float above the station's whole footprint, without line chips (Lab C). */
   stationLabelsOverFootprint: boolean;
+  /** Floor buttons and titles use each level's own localized name instead of the shared label. */
+  localizedFloorNames: boolean;
+  /** Selecting a facility expands the guide and opens its details tab. */
+  detailsOnSelect: boolean;
+  /** The toolbar lists floors in a compact menu instead of a row of buttons. */
+  compactFloors: boolean;
 }
 
 export const DEFAULT_PRESENTATION: StationPresentation = {
@@ -30,9 +39,19 @@ export const DEFAULT_PRESENTATION: StationPresentation = {
   explodedByDefault: true,
   home: null,
   stationLabelsOverFootprint: false,
+  localizedFloorNames: false,
+  detailsOnSelect: false,
+  compactFloors: false,
 };
 
 const PRESENTATIONS: Readonly<Record<string, Partial<StationPresentation>>> = {
+  // Kyoto (P1-S3 round 3): five floors fit a compact floor menu, floor names come from the
+  // levels, and picking a facility shows its details card straight away.
+  'sk:complex:kansai:kyoto': {
+    localizedFloorNames: true,
+    detailsOnSelect: true,
+    compactFloors: true,
+  },
   // Lab B: Umeda opens exploded, floors 4 units apart, from a fixed corner.
   'sk:complex:kansai:osaka-umeda': {
     explode: { step: 4 },
@@ -53,4 +72,17 @@ const PRESENTATIONS: Readonly<Record<string, Partial<StationPresentation>>> = {
 
 export function presentationOf(dataset: Pick<StationHubDataset, 'complex'>): StationPresentation {
   return { ...DEFAULT_PRESENTATION, ...PRESENTATIONS[dataset.complex.id] };
+}
+
+/** Floor name for buttons and view titles, following the complex's presentation. */
+export function floorDisplayName(
+  dataset: Pick<StationHubDataset, 'complex' | 'levels'>,
+  ordinal: number,
+  locale: Locale,
+): string {
+  const fallback = floorLabel(dataset.levels, ordinal, locale);
+  const entry = presentationOf(dataset).localizedFloorNames
+    ? dataset.levels.find((level) => level.ordinal === ordinal)
+    : undefined;
+  return (entry ? nameText(entry.names, locale) : null) ?? fallback;
 }

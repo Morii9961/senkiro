@@ -1459,10 +1459,10 @@ export const umedaHubDataset: StationHubDataset = {
       id: 'sk:place:umeda:jr-3-4',
       externalIds: {},
       names: {
-        ja: '大阪 3・4番のりば',
+        ja: 'JR 3・4番のりば',
         ja_kana: null,
-        en: 'Osaka platforms 3 / 4',
-        zh: '大阪 3·4 号站台',
+        en: 'JR Platforms 3·4',
+        zh: 'JR 3·4 号站台',
       },
       provenance: {
         sourceIds: [
@@ -1820,10 +1820,10 @@ export const umedaHubDataset: StationHubDataset = {
       id: 'sk:place:umeda:jr-1-2',
       externalIds: {},
       names: {
-        ja: '大阪 1・2番のりば',
+        ja: 'JR 1・2番のりば',
         ja_kana: null,
-        en: 'Osaka platforms 1 / 2',
-        zh: '大阪 1·2 号站台',
+        en: 'JR Platforms 1·2',
+        zh: 'JR 1·2 号站台',
       },
       provenance: {
         sourceIds: [
@@ -2007,10 +2007,10 @@ export const umedaHubDataset: StationHubDataset = {
       id: 'sk:place:umeda:jr-5-6',
       externalIds: {},
       names: {
-        ja: '大阪 5・6番のりば',
+        ja: 'JR 5・6番のりば',
         ja_kana: null,
-        en: 'Osaka platforms 5 / 6',
-        zh: '大阪 5·6 号站台',
+        en: 'JR Platforms 5·6',
+        zh: 'JR 5·6 号站台',
       },
       provenance: {
         sourceIds: [
@@ -2164,10 +2164,10 @@ export const umedaHubDataset: StationHubDataset = {
       id: 'sk:place:umeda:jr-7-8',
       externalIds: {},
       names: {
-        ja: '大阪 7・8番のりば',
+        ja: 'JR 7・8番のりば',
         ja_kana: null,
-        en: 'Osaka platforms 7 / 8',
-        zh: '大阪 7·8 号站台',
+        en: 'JR Platforms 7·8',
+        zh: 'JR 7·8 号站台',
       },
       provenance: {
         sourceIds: [
@@ -2310,10 +2310,10 @@ export const umedaHubDataset: StationHubDataset = {
       id: 'sk:place:umeda:jr-9-10',
       externalIds: {},
       names: {
-        ja: '大阪 9・10番のりば',
+        ja: 'JR 9・10番のりば',
         ja_kana: null,
-        en: 'Osaka platforms 9 / 10',
-        zh: '大阪 9·10 号站台',
+        en: 'JR Platforms 9·10',
+        zh: 'JR 9·10 号站台',
       },
       provenance: {
         sourceIds: [
@@ -2456,10 +2456,10 @@ export const umedaHubDataset: StationHubDataset = {
       id: 'sk:place:umeda:jr-11',
       externalIds: {},
       names: {
-        ja: '大阪 11番のりば',
+        ja: 'JR 11番のりば',
         ja_kana: null,
-        en: 'Osaka platforms 11',
-        zh: '大阪 11 号站台',
+        en: 'JR Platform 11',
+        zh: 'JR 11 号站台',
       },
       provenance: {
         sourceIds: [
@@ -5263,10 +5263,10 @@ export const umedaHubDataset: StationHubDataset = {
       id: 'sk:place:umeda:jr-21-22',
       externalIds: {},
       names: {
-        ja: 'うめきた 21・22番',
+        ja: 'JR 21・22番のりば',
         ja_kana: null,
-        en: 'Umekita platforms 21 / 22',
-        zh: '梅北 21·22 号站台',
+        en: 'JR Platforms 21·22',
+        zh: 'JR 21·22 号站台',
       },
       provenance: {
         sourceIds: [
@@ -5385,10 +5385,10 @@ export const umedaHubDataset: StationHubDataset = {
       id: 'sk:place:umeda:jr-23-24',
       externalIds: {},
       names: {
-        ja: 'うめきた 23・24番',
+        ja: 'JR 23・24番のりば',
         ja_kana: null,
-        en: 'Umekita platforms 23 / 24',
-        zh: '梅北 23·24 号站台',
+        en: 'JR Platforms 23·24',
+        zh: 'JR 23·24 号站台',
       },
       provenance: {
         sourceIds: [
@@ -5747,10 +5747,10 @@ export const umedaHubDataset: StationHubDataset = {
       id: 'sk:place:umeda:metro-1',
       externalIds: {},
       names: {
-        ja: '御堂筋線 梅田 1番線',
+        ja: '御堂筋線 1番のりば',
         ja_kana: null,
-        en: 'Midosuji Line · Umeda platform 1',
-        zh: '御堂筋线 梅田 1 号站台',
+        en: 'Midosuji Line Platform 1',
+        zh: '御堂筋线 1 号站台',
       },
       provenance: {
         sourceIds: [
@@ -6006,9 +6006,9 @@ export const umedaHubDataset: StationHubDataset = {
       id: 'sk:place:umeda:hk-1',
       externalIds: {},
       names: {
-        ja: '阪急 1号線',
+        ja: '阪急 1番のりば',
         ja_kana: null,
-        en: 'Hankyu track 1',
+        en: 'Hankyu Platform 1',
         zh: '阪急 1 号站台',
       },
       provenance: {
@@ -6113,9 +6113,9 @@ export const umedaHubDataset: StationHubDataset = {
       id: 'sk:place:umeda:hk-2',
       externalIds: {},
       names: {
-        ja: '阪急 2号線',
+        ja: '阪急 2番のりば',
         ja_kana: null,
-        en: 'Hankyu track 2',
+        en: 'Hankyu Platform 2',
         zh: '阪急 2 号站台',
       },
       provenance: {
@@ -6220,9 +6220,9 @@ export const umedaHubDataset: StationHubDataset = {
       id: 'sk:place:umeda:hk-3',
       externalIds: {},
       names: {
-        ja: '阪急 3号線',
+        ja: '阪急 3番のりば',
         ja_kana: null,
-        en: 'Hankyu track 3',
+        en: 'Hankyu Platform 3',
         zh: '阪急 3 号站台',
       },
       provenance: {
@@ -6327,9 +6327,9 @@ export const umedaHubDataset: StationHubDataset = {
       id: 'sk:place:umeda:hk-4',
       externalIds: {},
       names: {
-        ja: '阪急 4号線',
+        ja: '阪急 4番のりば',
         ja_kana: null,
-        en: 'Hankyu track 4',
+        en: 'Hankyu Platform 4',
         zh: '阪急 4 号站台',
       },
       provenance: {
@@ -6434,9 +6434,9 @@ export const umedaHubDataset: StationHubDataset = {
       id: 'sk:place:umeda:hk-5',
       externalIds: {},
       names: {
-        ja: '阪急 5号線',
+        ja: '阪急 5番のりば',
         ja_kana: null,
-        en: 'Hankyu track 5',
+        en: 'Hankyu Platform 5',
         zh: '阪急 5 号站台',
       },
       provenance: {
@@ -6541,9 +6541,9 @@ export const umedaHubDataset: StationHubDataset = {
       id: 'sk:place:umeda:hk-6',
       externalIds: {},
       names: {
-        ja: '阪急 6号線',
+        ja: '阪急 6番のりば',
         ja_kana: null,
-        en: 'Hankyu track 6',
+        en: 'Hankyu Platform 6',
         zh: '阪急 6 号站台',
       },
       provenance: {
@@ -6648,9 +6648,9 @@ export const umedaHubDataset: StationHubDataset = {
       id: 'sk:place:umeda:hk-7',
       externalIds: {},
       names: {
-        ja: '阪急 7号線',
+        ja: '阪急 7番のりば',
         ja_kana: null,
-        en: 'Hankyu track 7',
+        en: 'Hankyu Platform 7',
         zh: '阪急 7 号站台',
       },
       provenance: {
@@ -6755,9 +6755,9 @@ export const umedaHubDataset: StationHubDataset = {
       id: 'sk:place:umeda:hk-8',
       externalIds: {},
       names: {
-        ja: '阪急 8号線',
+        ja: '阪急 8番のりば',
         ja_kana: null,
-        en: 'Hankyu track 8',
+        en: 'Hankyu Platform 8',
         zh: '阪急 8 号站台',
       },
       provenance: {
@@ -6862,9 +6862,9 @@ export const umedaHubDataset: StationHubDataset = {
       id: 'sk:place:umeda:hk-9',
       externalIds: {},
       names: {
-        ja: '阪急 9号線',
+        ja: '阪急 9番のりば',
         ja_kana: null,
-        en: 'Hankyu track 9',
+        en: 'Hankyu Platform 9',
         zh: '阪急 9 号站台',
       },
       provenance: {
@@ -7379,7 +7379,7 @@ export const umedaHubDataset: StationHubDataset = {
       names: {
         ja: '阪神 1・2番のりば',
         ja_kana: null,
-        en: 'Hanshin platforms 1・2',
+        en: 'Hanshin Platforms 1·2',
         zh: '阪神 1·2 号站台',
       },
       provenance: {
@@ -7496,7 +7496,7 @@ export const umedaHubDataset: StationHubDataset = {
       names: {
         ja: '阪神 3・4番のりば',
         ja_kana: null,
-        en: 'Hanshin platforms 3・4',
+        en: 'Hanshin Platforms 3·4',
         zh: '阪神 3·4 号站台',
       },
       provenance: {
@@ -8170,10 +8170,10 @@ export const umedaHubDataset: StationHubDataset = {
       id: 'sk:place:umeda:higashi-2',
       externalIds: {},
       names: {
-        ja: '東梅田 2番線',
+        ja: '谷町線 2番のりば',
         ja_kana: null,
-        en: 'Higashi-Umeda platform 2',
-        zh: '东梅田 2 号站台',
+        en: 'Tanimachi Line Platform 2',
+        zh: '谷町线 2 号站台',
       },
       provenance: {
         sourceIds: [
@@ -8360,10 +8360,10 @@ export const umedaHubDataset: StationHubDataset = {
       id: 'sk:place:umeda:higashi-1',
       externalIds: {},
       names: {
-        ja: '東梅田 1番線',
+        ja: '谷町線 1番のりば',
         ja_kana: null,
-        en: 'Higashi-Umeda platform 1',
-        zh: '东梅田 1 号站台',
+        en: 'Tanimachi Line Platform 1',
+        zh: '谷町线 1 号站台',
       },
       provenance: {
         sourceIds: [
@@ -8586,10 +8586,10 @@ export const umedaHubDataset: StationHubDataset = {
       id: 'sk:place:umeda:kita-1-2',
       externalIds: {},
       names: {
-        ja: '北新地 1・2番線',
+        ja: 'JR東西線 1・2番のりば',
         ja_kana: null,
-        en: 'Kitashinchi platforms 1 / 2',
-        zh: '北新地 1·2 号站台',
+        en: 'JR Tozai Line Platforms 1·2',
+        zh: 'JR东西线 1·2 号站台',
       },
       provenance: {
         sourceIds: [
@@ -8787,10 +8787,10 @@ export const umedaHubDataset: StationHubDataset = {
       id: 'sk:place:umeda:nishi-1-2',
       externalIds: {},
       names: {
-        ja: '西梅田 1・2番線',
+        ja: '四つ橋線 1・2番のりば',
         ja_kana: null,
-        en: 'Nishi-Umeda platforms 1 / 2',
-        zh: '西梅田 1·2 号站台',
+        en: 'Yotsubashi Line Platforms 1·2',
+        zh: '四桥线 1·2 号站台',
       },
       provenance: {
         sourceIds: [

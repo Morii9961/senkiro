@@ -8,6 +8,8 @@ import type {
 } from '@senkiro/contracts';
 
 export const checkedAt = '2026-11-28';
+/** P1-S4 fact re-check (see docs/dispatch/reports/p1-s4-station-polish.md §M1). */
+export const recheckedAt = '2026-11-30';
 export const complexId = 'sk:complex:kansai:kyoto';
 export const wardOrCity = '京都市下京区';
 
@@ -68,7 +70,7 @@ export const westMap = official(
   'JR西日本',
   '京都駅 構内図',
   'https://eki.jr-odekake.net/premises?id=0610116',
-  'Track assignments and gate/facility topology. The plan labels the subway-facing underground concourse B2F.',
+  'Track assignments and gate/facility topology. The plan labels the subway-facing underground concourse B2F. Re-checked 2026-11-30: tracks 0, 2–10, 30–34 (34 alighting only), gate floors, the 6:50–23:00 note on the Hachijo East gate, and the paid underground passage (stairs to track 0, escalators up to the Hachijo East paid hall and the 2F East Transfer Gate).',
   '2026-01-31',
 );
 export const westAccess = official(
@@ -126,7 +128,7 @@ export const subwayMap = official(
   '京都市交通局',
   '烏丸線 京都駅 構内図・駅情報',
   'https://www2.city.kyoto.lg.jp/kotsu/tikadia/hyperdia/menu0221.htm',
-  'K11, track directions, four ticket gates, lifts and the public underpasses.',
+  'K11, track directions, four ticket gates, lifts and the public underpasses. Re-checked 2026-11-30 against the linked K11 station map (dated 2026-08-07): four stair-and-escalator banks between platform and concourse, every escalator marked upward, and platform lifts at Central Gate 1 and the South Gate.',
   '2024-06-18',
 );
 export const subwayAccess = official(
@@ -147,9 +149,10 @@ export const stationBuilding = official(
 export const shinkansenDoors = official(
   'shinkansen-doors',
   'JR東海',
-  '京都駅 ホーム可動柵',
+  '東海道新幹線 新横浜駅全ホームへの可動柵設置完了について（設置状況一覧）',
   'https://jr-central.co.jp/news/release/_pdf/000036207.pdf',
-  'Completion notice for the Tokaido Shinkansen platform edge barriers at Kyoto.',
+  'January 2018 release on Shin-Yokohama. Its installation list records barriers on all Kyoto tracks 11–14. It gives no Kyoto service dates.',
+  '2018-01-25',
 );
 export const westDoors = official(
   'jr-west-doors',
@@ -226,9 +229,10 @@ export const westDoors5 = official(
 export const shinkansenDoorDates = official(
   'shinkansen-door-dates',
   'JR東海',
-  '京都駅ホーム 可動柵 使用開始',
+  '東海道新幹線 京都駅全ホームでの可動柵設置完了について',
   'https://jr-central.co.jp/news/release/_pdf/000028623.pdf',
-  'Reported service dates for tracks 11 and 12.',
+  'December 2015 release. Service start for track 12 on 2015-01-15 and track 11 on 2015-03-20. Tracks 13 and 14 were scheduled (2015-12-23 and mid-March 2016); actual start dates are not confirmed here.',
+  '2015-12-02',
 );
 export const subwayDoorDate = official(
   'subway-doors-history',

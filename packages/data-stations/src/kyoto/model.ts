@@ -19,6 +19,7 @@ import {
   type KyotoOperator,
   lineId,
   names,
+  recheckedAt,
   stationId,
 } from './sources.ts';
 
@@ -280,5 +281,23 @@ export function sector(sourceIds: string[]) {
     }
   }
 
-  return { places, links, area, walk, gate, entrance, bank };
+  /**
+   * Record the outcome of a fact re-check on an existing link without changing its ID: downgrade a
+   * link the official plan does not show to `connection: 'inferred'`, or set a one-way escalator.
+   */
+  function qualify(
+    slug: string,
+    patch: Partial<Pick<StationLink, 'connection' | 'direction'>>,
+    note: string,
+  ) {
+    const id = `sk:link:kyoto:${slug}`;
+    const link = links.find((candidate) => candidate.id === id);
+    if (!link) {
+      throw new Error(`Kyoto link ${id} is missing`);
+    }
+    Object.assign(link, patch);
+    link.provenance = { ...link.provenance, lastVerifiedAt: recheckedAt, note };
+  }
+
+  return { places, links, area, walk, gate, entrance, bank, qualify };
 }

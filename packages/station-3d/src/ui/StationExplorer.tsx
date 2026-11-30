@@ -10,16 +10,11 @@ import type {
 import { useEffect, useEffectEvent, useId, useMemo, useRef, useState } from 'react';
 import { buildIndoorGraph } from '../graph/build.ts';
 import { langTag, nameText, t } from '../i18n.ts';
-import {
-  floorForLevelParam,
-  floorLabel,
-  floorsTopDown,
-  levelParamForFloor,
-} from '../plan2d/layout.ts';
+import { floorForLevelParam, floorsTopDown, levelParamForFloor } from '../plan2d/layout.ts';
 import { StationPlan2D, type StationSelectionId } from '../plan2d/StationPlan2D.tsx';
 import { findStationRoute } from '../route/search.ts';
 import { platformTransfers } from '../route/transfers.ts';
-import { presentationOf } from '../scene/presentation.ts';
+import { floorDisplayName, presentationOf } from '../scene/presentation.ts';
 import { StationSceneController } from '../scene/StationSceneController.ts';
 import type { StationTheme } from '../theme.ts';
 import { CanvasOverlay } from './CanvasOverlay.tsx';
@@ -160,7 +155,8 @@ function HubExplorer({
   const [unavailable, setUnavailable] = useState(false);
   const [internalOrdinal, setOrdinal] = useState<number | null>(null);
   // Whether «all floors» opens spread apart is a per-complex view setting.
-  const explodedByDefault = presentationOf(dataset).explodedByDefault;
+  const presentation = presentationOf(dataset);
+  const explodedByDefault = presentation.explodedByDefault;
   const [explodedState, setExploded] = useState(explodedByDefault);
   const [shownComplex, setShownComplex] = useState(dataset.complex.id);
   if (shownComplex !== dataset.complex.id) {
@@ -266,16 +262,9 @@ function HubExplorer({
           setFocusRequest({ id: selected.id, floor: target });
         }
       : undefined;
-  const isKyoto = dataset.complex.id === 'sk:complex:kansai:kyoto';
   const shownFloor = sceneVisible ? floor : (floor ?? planFloor);
-  const floorName = (ordinal: number | null) => {
-    if (ordinal === null) {
-      return t(locale, 'allFloors');
-    }
-    const fallback = floorLabel(dataset.levels, ordinal, locale);
-    const entry = isKyoto && dataset.levels.find((level) => level.ordinal === ordinal);
-    return (entry ? nameText(entry.names, locale) : null) ?? fallback;
-  };
+  const floorName = (ordinal: number | null) =>
+    ordinal === null ? t(locale, 'allFloors') : floorDisplayName(dataset, ordinal, locale);
   const routeFloors = new Set(
     found?.levelSequence.flatMap((id) => graph.levels.get(id)?.ordinal ?? []),
   );
@@ -289,7 +278,7 @@ function HubExplorer({
   ];
   const selectFacility = (id: StationSelectionId | null) => {
     choose(id);
-    if (id && isKyoto) {
+    if (id && presentation.detailsOnSelect) {
       setGuideCollapsed(false);
       setGuideTab('details');
     }
@@ -359,7 +348,7 @@ function HubExplorer({
             sceneVisible={sceneVisible}
             unavailable={unavailable}
             exploded={exploded}
-            compactFloors={isKyoto}
+            compactFloors={presentation.compactFloors}
             onFloor={(next) => chooseFloor(next, next === null && explodedByDefault)}
             onView={setView}
             onExplode={() => chooseFloor(null, !exploded)}
