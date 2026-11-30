@@ -159,8 +159,10 @@ describe('complex entry', () => {
     ).toHaveLength(4);
     const excluded = within(view).getByRole('note', { name: zh.atlas.entry.excluded });
     expect(excluded).toHaveTextContent('以下车站不属于京都站，请勿混同');
-    expect(excluded).toHaveTextContent('阪急 京都河原町駅');
-    expect(excluded).toHaveTextContent('京阪 祇園四条駅');
+    // §7.2: linked stations show their own bundle name, not the raw `name`.
+    expect(excluded).toHaveTextContent('京都河原町');
+    expect(excluded).toHaveTextContent('祇园四条');
+    expect(excluded).not.toHaveTextContent('阪急 京都河原町駅');
     expect(excluded.querySelector(`[data-excluded-station="${KAWARAMACHI}"]`)).not.toBeNull();
     const gates = [...view.querySelectorAll('[data-gate-type]')].map((node) =>
       node.getAttribute('data-gate-type'),
@@ -186,12 +188,64 @@ describe('complex entry', () => {
     const user = userEvent.setup();
     const { searchStr } = await renderApp(`/?complex=${KYOTO}`, SLOTS);
     const view = await entry('complex');
-    await user.click(within(view).getByRole('button', { name: '阪急 京都河原町駅' }));
+    await user.click(within(view).getByRole('button', { name: '京都河原町' }));
     await waitFor(() => expect(param(searchStr(), 'station')).toBe(KAWARAMACHI));
     expect(param(searchStr(), 'complex')).toBeNull();
     expect((await entry('station')).querySelector('[data-complex-link]')).toHaveTextContent(
       '四条河原町',
     );
+  });
+});
+
+describe('exclusion reasons in three languages (contract §7.2)', () => {
+  function reasons(view: HTMLElement): Map<string, { text: string; locale: string | null }> {
+    const out = new Map<string, { text: string; locale: string | null }>();
+    for (const item of view.querySelectorAll<HTMLElement>('[data-excluded-station]')) {
+      const reason = item.querySelector<HTMLElement>('[data-exclusion-reason]');
+      out.set(item.getAttribute('data-excluded-station') ?? '', {
+        text: reason?.textContent ?? '',
+        locale: reason?.getAttribute('data-reason-locale') ?? null,
+      });
+    }
+    return out;
+  }
+
+  it.each([
+    ['zh-CN', '［夹具］距 JR 京都站约 2.3 km 东北'],
+    ['ja', '［夹具］JR京都駅の北東約 2.3 km'],
+    ['en', '[fixture] About 2.3 km north-east of JR Kyoto'],
+  ] as const)('shows the %s reason from reasonNames', async (lang, expected) => {
+    await renderApp(`/?lang=${lang}&complex=${KYOTO}`, SLOTS);
+    const view = await entry('complex');
+    expect(reasons(view).get(KAWARAMACHI)).toEqual({ text: expected, locale: lang });
+  });
+
+  it('falls back per §2 when a language is missing', async () => {
+    await renderApp(`/?lang=en&complex=${KYOTO}`, SLOTS);
+    const view = await entry('complex');
+    expect(reasons(view).get('sk:station:kansai:keihan-gion-shijo')).toEqual({
+      text: '［夹具］鸭川东岸，约 2.4 km 东北',
+      locale: 'zh-CN',
+    });
+  });
+
+  it('shows the original reason when reasonNames is absent or all-null', async () => {
+    await renderApp(`/?lang=ja&complex=${KYOTO}`, SLOTS);
+    const view = await entry('complex');
+    const shown = reasons(view);
+    expect(shown.get('sk:station:kansai:hankyu-karasuma')).toEqual({
+      text: 'Shijo-Karasuma group, two subway stops north',
+      locale: 'original',
+    });
+    expect(shown.get('sk:station:kansai:keihan-shichijo')).toEqual({
+      text: 'About 1.1 km east, on the east bank of the Kamo river',
+      locale: 'original',
+    });
+    // Shichijo is not in the fixture bundle, so the raw exclusion name is shown.
+    const shichijo = view.querySelector(
+      '[data-excluded-station="sk:station:kansai:keihan-shichijo"] strong',
+    );
+    expect(shichijo).toHaveTextContent('京阪 七条駅');
   });
 });
 

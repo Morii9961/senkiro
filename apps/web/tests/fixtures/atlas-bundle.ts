@@ -399,13 +399,23 @@ const complexes: StationComplex[] = [
         name: '阪急 京都河原町駅',
         stationId: st('hankyu-kyoto-kawaramachi'),
         reason: '四条河原町 (about 2.3 km north-east of JR Kyoto)',
+        // §7.2 trilingual reason (fixture wording, not the published dataset text).
+        reasonNames: {
+          ja: '［夹具］JR京都駅の北東約 2.3 km',
+          ja_kana: null,
+          en: '[fixture] About 2.3 km north-east of JR Kyoto',
+          zh: '［夹具］距 JR 京都站约 2.3 km 东北',
+        },
       },
       {
         name: '京阪 祇園四条駅',
         stationId: st('keihan-gion-shijo'),
         reason: 'East bank of the Kamo river (about 2.4 km north-east)',
+        // Only Chinese: ja / en fall back to zh per §2.
+        reasonNames: { ja: null, ja_kana: null, en: null, zh: '［夹具］鸭川东岸，约 2.4 km 东北' },
       },
       {
+        // No reasonNames on purpose: the original `reason` is the fallback (§7.2).
         name: '阪急 烏丸駅',
         stationId: st('hankyu-karasuma'),
         reason: 'Shijo-Karasuma group, two subway stops north',
@@ -414,6 +424,9 @@ const complexes: StationComplex[] = [
         name: '京阪 七条駅',
         stationId: st('keihan-shichijo'),
         reason: 'About 1.1 km east, on the east bank of the Kamo river',
+        // All-null reasonNames behaves like a missing one. This station is not in the
+        // fixture bundle, so the raw `name` is shown as well.
+        reasonNames: { ja: null, ja_kana: null, en: null, zh: null },
       },
     ],
   },
