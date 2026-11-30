@@ -25,6 +25,19 @@ export const KANSAI_PROVENANCE_MANUAL: Provenance = {
   lastVerifiedAt: KANSAI_DATA_VERIFIED_AT,
 };
 
+/**
+ * Exclusion explanation in three languages (Domain Contract §7.2). `reason` keeps the original
+ * simplified-Chinese text; `ja` / `en` restate the same distances and bearings, and use only
+ * verified station names (otherwise the Japanese original).
+ */
+function excludedBecause(
+  zh: string,
+  ja: string,
+  en: string,
+): Required<Pick<StationComplexExclusion, 'reason' | 'reasonNames'>> {
+  return { reason: zh, reasonNames: { ja, ja_kana: null, en, zh } };
+}
+
 export const KANSAI_SOURCES: readonly SourceRecord[] = [
   {
     id: 'sk:source:jp:mlit-ksj-n02-24',
@@ -1624,16 +1637,28 @@ export const KANSAI_COMPLEX_SPECS: readonly ComplexSpec[] = [
       {
         name: '新大阪駅',
         stationId: 'sk:station:kansai:jr-west-shinosaka',
-        reason: '约 3.4 km 北侧独立枢纽，属新大阪复合体。',
+        ...excludedBecause(
+          '约 3.4 km 北侧独立枢纽，属新大阪复合体。',
+          '約 3.4 km 北にある独立したターミナルで、新大阪の駅複合体に属する。',
+          'A separate hub about 3.4 km north; part of the Shin-Osaka complex.',
+        ),
       },
       {
         name: '淀屋橋駅',
         stationId: 'sk:station:kansai:keihan-yodoyabashi',
-        reason: '御堂筋线向南 1 站，属淀屋桥复合体。',
+        ...excludedBecause(
+          '御堂筋线向南 1 站，属淀屋桥复合体。',
+          '御堂筋線で南へ 1 駅。淀屋橋の駅複合体に属する。',
+          'One stop south on the Midosuji Line; part of the Yodoyabashi complex.',
+        ),
       },
       {
         name: '中津駅（阪急・Osaka Metro）',
-        reason: '梅田北侧相邻独立车站，非梅田复合体成员。',
+        ...excludedBecause(
+          '梅田北侧相邻独立车站，非梅田复合体成员。',
+          '梅田の北に隣接する別の駅で、梅田の駅複合体には含まれない。',
+          'A separate neighbouring station north of Umeda; not a member of the Umeda complex.',
+        ),
       },
     ],
     interchanges: [
@@ -1690,29 +1715,47 @@ export const KANSAI_COMPLEX_SPECS: readonly ComplexSpec[] = [
       {
         name: '阪急 京都河原町駅',
         stationId: 'sk:station:kansai:hankyu-kyoto-kawaramachi',
-        reason: '位于四条河原町繁华商圈，距 JR 京都站约 2.3 km 东北，严禁混入京都站复合体。',
+        ...excludedBecause(
+          '位于四条河原町繁华商圈，距 JR 京都站约 2.3 km 东北，严禁混入京都站复合体。',
+          '四条河原町の繁華街にあり、JR京都駅から北東へ約 2.3 km。京都駅の駅複合体には絶対に含めない。',
+          'In the Shijo-Kawaramachi shopping district, about 2.3 km northeast of Kyoto Station (JR West); must never be merged into the Kyoto Station complex.',
+        ),
       },
       {
         name: '京阪 祇園四条駅',
         stationId: 'sk:station:kansai:keihan-gion-shijo',
-        reason: '位于鸭川东岸四条大桥东端，距 JR 京都站约 2.4 km 东北，严禁混入京都站复合体。',
+        ...excludedBecause(
+          '位于鸭川东岸四条大桥东端，距 JR 京都站约 2.4 km 东北，严禁混入京都站复合体。',
+          '鴨川東岸、四条大橋の東詰にあり、JR京都駅から北東へ約 2.4 km。京都駅の駅複合体には絶対に含めない。',
+          'At the east end of the Shijo Ohashi bridge on the east bank of the Kamo River, about 2.4 km northeast of Kyoto Station (JR West); must never be merged into the Kyoto Station complex.',
+        ),
       },
       {
         name: '阪急 烏丸駅 / 京都市営地下鉄 四条駅',
         stationId: 'sk:station:kansai:hankyu-karasuma',
-        reason:
+        ...excludedBecause(
           '位于四条乌丸（距京都站北侧两站地铁约 2.0 km），独立成群 sk:complex:kansai:shijo-karasuma。',
+          '四条烏丸にあり（京都駅の北、地下鉄で 2 駅・約 2.0 km）、独立した駅複合体 sk:complex:kansai:shijo-karasuma を成す。',
+          'At Shijo-Karasuma (two subway stops, about 2.0 km, north of Kyoto Station); forms its own complex, sk:complex:kansai:shijo-karasuma.',
+        ),
       },
       {
         name: '京都市営地下鉄 四条駅',
         stationId: 'sk:station:kansai:kyoto-subway-shijo',
-        reason: '属 sk:complex:kansai:shijo-karasuma，不属京都站复合体。',
+        ...excludedBecause(
+          '属 sk:complex:kansai:shijo-karasuma，不属京都站复合体。',
+          'sk:complex:kansai:shijo-karasuma に属し、京都駅の駅複合体には属さない。',
+          'Belongs to sk:complex:kansai:shijo-karasuma, not to the Kyoto Station complex.',
+        ),
       },
       {
         name: '京阪 七条駅',
         stationId: 'sk:station:kansai:keihan-shichijo',
-        reason:
+        ...excludedBecause(
           '距京都站东约 1.1 km（鸭川东岸），不属京都站复合体；JR奈良线↔京阪换乘枢纽在東福寺。',
+          '京都駅の東約 1.1 km（鴨川東岸）にあり、京都駅の駅複合体には属さない。JR奈良線と京阪の乗換拠点は東福寺。',
+          'About 1.1 km east of Kyoto Station (east bank of the Kamo River); not part of the Kyoto Station complex. The JR Nara Line ↔ Keihan transfer hub is Tofukuji.',
+        ),
       },
     ],
     interchanges: [
@@ -1765,12 +1808,20 @@ export const KANSAI_COMPLEX_SPECS: readonly ComplexSpec[] = [
       {
         name: 'JR 京都駅',
         stationId: 'sk:station:kansai:jr-west-kyoto',
-        reason: '位于南部 2.3 km 外，属京都站复合体。',
+        ...excludedBecause(
+          '位于南部 2.3 km 外，属京都站复合体。',
+          '南へ 2.3 km 離れた位置にあり、京都駅の駅複合体に属する。',
+          'Lies 2.3 km to the south; part of the Kyoto Station complex.',
+        ),
       },
       {
         name: '阪急 烏丸駅 / 地下鉄 四条駅',
         stationId: 'sk:station:kansai:hankyu-karasuma',
-        reason: '位于西侧一站，属 sk:complex:kansai:shijo-karasuma。',
+        ...excludedBecause(
+          '位于西侧一站，属 sk:complex:kansai:shijo-karasuma。',
+          '西へ 1 駅の位置にあり、sk:complex:kansai:shijo-karasuma に属する。',
+          'One stop to the west; part of sk:complex:kansai:shijo-karasuma.',
+        ),
       },
     ],
     interchanges: [
@@ -1796,7 +1847,11 @@ export const KANSAI_COMPLEX_SPECS: readonly ComplexSpec[] = [
       {
         name: 'JR 京都駅',
         stationId: 'sk:station:kansai:jr-west-kyoto',
-        reason: '距京都站两站地铁，独立成群。',
+        ...excludedBecause(
+          '距京都站两站地铁，独立成群。',
+          '京都駅から地下鉄で 2 駅離れており、別の駅複合体を成す。',
+          'Two subway stops from Kyoto Station; forms a separate complex.',
+        ),
       },
     ],
     interchanges: [
@@ -1821,7 +1876,11 @@ export const KANSAI_COMPLEX_SPECS: readonly ComplexSpec[] = [
       {
         name: 'JR 大阪駅',
         stationId: 'sk:station:kansai:jr-west-osaka',
-        reason: '距新大阪约 3.4 km，属大阪・梅田复合体。',
+        ...excludedBecause(
+          '距新大阪约 3.4 km，属大阪・梅田复合体。',
+          '新大阪から約 3.4 km 離れており、大阪・梅田の駅複合体に属する。',
+          'About 3.4 km from Shin-Osaka; part of the Osaka / Umeda complex.',
+        ),
       },
     ],
     interchanges: [
@@ -1857,7 +1916,11 @@ export const KANSAI_COMPLEX_SPECS: readonly ComplexSpec[] = [
     explicitlyExcluded: [
       {
         name: '南海 難波駅',
-        reason: '南海电气铁道暂未纳入 Phase 1 八大运营商范围。',
+        ...excludedBecause(
+          '南海电气铁道暂未纳入 Phase 1 八大运营商范围。',
+          '南海電気鉄道は Phase 1 の対象 8 事業者にまだ含まれていない。',
+          '南海電気鉄道 is not yet one of the eight operators covered in Phase 1.',
+        ),
       },
     ],
     interchanges: [
@@ -2076,7 +2139,11 @@ export const KANSAI_COMPLEX_SPECS: readonly ComplexSpec[] = [
       {
         name: 'JR西日本 播但線 竹田駅 (KSJ 005116)',
         stationId: 'sk:station:kansai:jr-west-bantan-takeda',
-        reason: '位于兵库县朝来市，距京都竹田约 93 km，严禁同名误并。',
+        ...excludedBecause(
+          '位于兵库县朝来市，距京都竹田约 93 km，严禁同名误并。',
+          '兵庫県朝来市にあり、京都の竹田から約 93 km 離れている。同名による誤統合を禁止する。',
+          'In Asago, Hyogo Prefecture, about 93 km from Takeda in Kyoto; must never be merged because of the shared name.',
+        ),
       },
     ],
     interchanges: [

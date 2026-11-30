@@ -1,4 +1,5 @@
 import { resolveLocalizedName } from '@senkiro/contracts';
+import { atlasLineForHubLine } from '@senkiro/data-kansai/hub-lines';
 import { DrawerPanel } from '@senkiro/ui-kit';
 import type { ReactNode } from 'react';
 import { useAppSearch, useMessages, useUpdateSearch } from '../app/hooks.ts';
@@ -63,7 +64,13 @@ export function HubPanel({ container }: HubPanelProps) {
           onStepFreeChange={(stepFree) => update({ stepFree: stepFree ? true : undefined })}
           onNavigateExternalLine={(lineId) => {
             setPanelOpen(true);
-            update({ module: 'atlas', line: lineId, station: undefined, complex: undefined });
+            // Platform service names (e.g. 埼京線) resolve to the registered atlas line.
+            update({
+              module: 'atlas',
+              line: atlasLineForHubLine(lineId),
+              station: undefined,
+              complex: undefined,
+            });
           }}
         />
       </SlotBoundary>

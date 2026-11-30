@@ -155,10 +155,45 @@ const LABEL_KEYS: Readonly<Record<Locale, readonly string[]>> = {
   en: ['label_en', 'label_ja', 'label_zh_cn'],
 };
 
-/** Contract §2 fallback order on the tile label fields; empty strings are skipped. */
+/** Replaces the first `from` in `text` with `to` (MapLibre has no string-replace expression). */
+function replaceFirst(
+  text: ExpressionSpecification,
+  from: string,
+  to: string,
+): ExpressionSpecification {
+  return [
+    'let',
+    'skText',
+    text,
+    [
+      'let',
+      'skAt',
+      ['index-of', from, ['var', 'skText']],
+      [
+        'case',
+        ['<', ['var', 'skAt'], 0],
+        ['var', 'skText'],
+        [
+          'concat',
+          ['slice', ['var', 'skText'], 0, ['var', 'skAt']],
+          to,
+          ['slice', ['var', 'skText'], ['+', ['var', 'skAt'], 1]],
+        ],
+      ],
+    ],
+  ];
+}
+
+/**
+ * Contract §2 fallback order on the tile label fields; empty strings are skipped.
+ *
+ * Full-width brackets are shown half-width (`京都站（JR西日本）` → `京都站 (JR西日本)`): with no
+ * glyph server MapLibre draws labels locally with TinySDF, which clips the ink of `（` (it sits
+ * in the right half of its em box) down to a thin tick. Display only; the data keep `（）`.
+ */
 export function labelExpression(lang: Locale): ExpressionSpecification {
   const [first, second, third] = LABEL_KEYS[lang] as [string, string, string];
-  return [
+  const label: ExpressionSpecification = [
     'case',
     ['!=', ['get', first], ''],
     ['get', first],
@@ -166,6 +201,7 @@ export function labelExpression(lang: Locale): ExpressionSpecification {
     ['get', second],
     ['get', third],
   ];
+  return replaceFirst(replaceFirst(label, '（', ' ('), '）', ')');
 }
 
 function operatorVisible(hidden: readonly string[]): ExpressionSpecification {

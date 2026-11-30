@@ -283,6 +283,11 @@ describe('offline MapLibre style', () => {
     expect(JSON.stringify(labelExpression('zh-CN'))).toMatch(/label_zh_cn.*label_ja.*label_en/);
     expect(JSON.stringify(labelExpression('ja'))).toMatch(/label_ja.*label_en.*label_zh_cn/);
     expect(JSON.stringify(labelExpression('en'))).toMatch(/label_en.*label_ja.*label_zh_cn/);
+    // Full-width brackets are swapped for half-width ones (TinySDF clips `（`).
+    const text = JSON.stringify(labelExpression('zh-CN'));
+    expect(text).toContain('["index-of","（",["var","skText"]]');
+    expect(text).toContain('["index-of","）",["var","skText"]]');
+    expect(text).toContain('" ("');
     expect(JSON.stringify(onLineExpression('sk:line:kansai:a'))).toContain(
       '\\"sk:line:kansai:a\\"',
     );

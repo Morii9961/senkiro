@@ -6859,7 +6859,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-shibuya',
     toStationId: 'sk:station:kanto:tokyo-metro-omote-sando',
-    railLineIds: ['sk:line:kanto:metro-ginza', 'sk:line:kanto:metro-hanzomon'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-ginza', 'sk:line:kanto:tokyo-metro-hanzomon'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.70277, 35.65913],
@@ -6904,7 +6904,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-omote-sando',
     toStationId: 'sk:station:kanto:tokyo-metro-003834',
-    railLineIds: ['sk:line:kanto:metro-ginza'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-ginza'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.71253, 35.6651],
@@ -6941,7 +6941,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003834',
     toStationId: 'sk:station:kanto:tokyo-metro-003817',
-    railLineIds: ['sk:line:kanto:metro-ginza'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-ginza'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.7184, 35.67059],
@@ -6978,7 +6978,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003817',
     toStationId: 'sk:station:kanto:tokyo-metro-akasaka-mitsuke',
-    railLineIds: ['sk:line:kanto:metro-ginza'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-ginza'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.72406, 35.67276],
@@ -7025,7 +7025,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-akasaka-mitsuke',
     toStationId: 'sk:station:kanto:tokyo-metro-tameike-sanno',
-    railLineIds: ['sk:line:kanto:metro-ginza'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-ginza'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.73724, 35.67699],
@@ -7069,7 +7069,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-tameike-sanno',
     toStationId: 'sk:station:kanto:tokyo-metro-003835',
-    railLineIds: ['sk:line:kanto:metro-ginza'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-ginza'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.74178, 35.67161],
@@ -7113,7 +7113,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003835',
     toStationId: 'sk:station:kanto:tokyo-metro-shimbashi',
-    railLineIds: ['sk:line:kanto:metro-ginza'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-ginza'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.74968, 35.67032],
@@ -7155,7 +7155,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-shimbashi',
     toStationId: 'sk:station:kanto:tokyo-metro-ginza',
-    railLineIds: ['sk:line:kanto:metro-ginza'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-ginza'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.75786, 35.6676],
@@ -7198,7 +7198,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-ginza',
     toStationId: 'sk:station:kanto:tokyo-metro-003792',
-    railLineIds: ['sk:line:kanto:metro-ginza'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-ginza'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.7651, 35.67124],
@@ -7240,7 +7240,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003792',
     toStationId: 'sk:station:kanto:tokyo-metro-nihombashi',
-    railLineIds: ['sk:line:kanto:metro-ginza'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-ginza'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.77035, 35.67709],
@@ -7283,7 +7283,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-nihombashi',
     toStationId: 'sk:station:kanto:tokyo-metro-003716',
-    railLineIds: ['sk:line:kanto:metro-ginza'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-ginza'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.77338, 35.68195],
@@ -7324,7 +7324,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003716',
     toStationId: 'sk:station:kanto:tokyo-metro-kanda',
-    railLineIds: ['sk:line:kanto:metro-ginza'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-ginza'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.77346, 35.68747],
@@ -7366,7 +7366,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-kanda',
     toStationId: 'sk:station:kanto:tokyo-metro-003586',
-    railLineIds: ['sk:line:kanto:metro-ginza'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-ginza'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.77071, 35.69414],
@@ -7411,7 +7411,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003586',
     toStationId: 'sk:station:kanto:tokyo-metro-003545',
-    railLineIds: ['sk:line:kanto:metro-ginza'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-ginza'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.77178, 35.70296],
@@ -7450,7 +7450,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003545',
     toStationId: 'sk:station:kanto:tokyo-metro-ueno',
-    railLineIds: ['sk:line:kanto:metro-ginza'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-ginza'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.7729, 35.70726],
@@ -7490,7 +7490,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-ueno',
     toStationId: 'sk:station:kanto:tokyo-metro-003519',
-    railLineIds: ['sk:line:kanto:metro-ginza'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-ginza'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.77531, 35.71175],
@@ -7532,7 +7532,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003519',
     toStationId: 'sk:station:kanto:tokyo-metro-003530',
-    railLineIds: ['sk:line:kanto:metro-ginza'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-ginza'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.78194, 35.71144],
@@ -7576,7 +7576,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003530',
     toStationId: 'sk:station:kanto:tokyo-metro-asakusa',
-    railLineIds: ['sk:line:kanto:metro-ginza'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-ginza'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.79043, 35.7099],
@@ -7619,7 +7619,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003577',
     toStationId: 'sk:station:kanto:tokyo-metro-003619',
-    railLineIds: ['sk:line:kanto:metro-marunouchi'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-marunouchi'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.61875, 35.70416],
@@ -7667,7 +7667,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003619',
     toStationId: 'sk:station:kanto:tokyo-metro-003632',
-    railLineIds: ['sk:line:kanto:metro-marunouchi'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-marunouchi'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.63491, 35.69973],
@@ -7707,7 +7707,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003632',
     toStationId: 'sk:station:kanto:tokyo-metro-003628',
-    railLineIds: ['sk:line:kanto:metro-marunouchi'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-marunouchi'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.64776, 35.69784],
@@ -7744,7 +7744,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003628',
     toStationId: 'sk:station:kanto:tokyo-metro-003638',
-    railLineIds: ['sk:line:kanto:metro-marunouchi'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-marunouchi'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.65759, 35.69806],
@@ -7782,7 +7782,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003638',
     toStationId: 'sk:station:kanto:tokyo-metro-003643',
-    railLineIds: ['sk:line:kanto:metro-marunouchi'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-marunouchi'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.66873, 35.69745],
@@ -7822,7 +7822,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003643',
     toStationId: 'sk:station:kanto:tokyo-metro-003662',
-    railLineIds: ['sk:line:kanto:metro-marunouchi'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-marunouchi'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.68157, 35.69716],
@@ -7863,7 +7863,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003662',
     toStationId: 'sk:station:kanto:tokyo-metro-shinjuku',
-    railLineIds: ['sk:line:kanto:metro-marunouchi'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-marunouchi'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.69192, 35.69475],
@@ -7908,7 +7908,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-shinjuku',
     toStationId: 'sk:station:kanto:tokyo-metro-shinjuku-sanchome',
-    railLineIds: ['sk:line:kanto:metro-marunouchi'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-marunouchi'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.70068, 35.69246],
@@ -7943,7 +7943,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-shinjuku-sanchome',
     toStationId: 'sk:station:kanto:tokyo-metro-003707',
-    railLineIds: ['sk:line:kanto:metro-marunouchi'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-marunouchi'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.70353, 35.69149],
@@ -7981,7 +7981,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003707',
     toStationId: 'sk:station:kanto:tokyo-metro-003713',
-    railLineIds: ['sk:line:kanto:metro-marunouchi'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-marunouchi'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.70998, 35.68871],
@@ -8020,7 +8020,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003713',
     toStationId: 'sk:station:kanto:tokyo-metro-yotsuya',
-    railLineIds: ['sk:line:kanto:metro-marunouchi'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-marunouchi'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.71828, 35.68774],
@@ -8064,7 +8064,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-yotsuya',
     toStationId: 'sk:station:kanto:tokyo-metro-akasaka-mitsuke',
-    railLineIds: ['sk:line:kanto:metro-marunouchi'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-marunouchi'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.73006, 35.68441],
@@ -8117,7 +8117,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-akasaka-mitsuke',
     toStationId: 'sk:station:kanto:tokyo-metro-kokkai-gijidomae',
-    railLineIds: ['sk:line:kanto:metro-marunouchi'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-marunouchi'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.73724, 35.67699],
@@ -8165,7 +8165,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-kokkai-gijidomae',
     toStationId: 'sk:station:kanto:tokyo-metro-kasumigaseki',
-    railLineIds: ['sk:line:kanto:metro-marunouchi', 'sk:line:kanto:metro-chiyoda'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-marunouchi', 'sk:line:kanto:tokyo-metro-chiyoda'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.74546, 35.67482],
@@ -8208,7 +8208,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-kasumigaseki',
     toStationId: 'sk:station:kanto:tokyo-metro-ginza',
-    railLineIds: ['sk:line:kanto:metro-marunouchi'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-marunouchi'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.7519, 35.67456],
@@ -8253,7 +8253,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-ginza',
     toStationId: 'sk:station:kanto:tokyo-metro-tokyo',
-    railLineIds: ['sk:line:kanto:metro-marunouchi'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-marunouchi'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.7651, 35.67124],
@@ -8296,7 +8296,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-tokyo',
     toStationId: 'sk:station:kanto:tokyo-metro-otemachi',
-    railLineIds: ['sk:line:kanto:metro-marunouchi'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-marunouchi'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.7646, 35.68114],
@@ -8333,7 +8333,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-otemachi',
     toStationId: 'sk:station:kanto:tokyo-metro-003661',
-    railLineIds: ['sk:line:kanto:metro-marunouchi'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-marunouchi'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.76612, 35.68656],
@@ -8377,7 +8377,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003661',
     toStationId: 'sk:station:kanto:tokyo-metro-ochanomizu',
-    railLineIds: ['sk:line:kanto:metro-marunouchi'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-marunouchi'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.76745, 35.69439],
@@ -8419,7 +8419,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-ochanomizu',
     toStationId: 'sk:station:kanto:tokyo-metro-003559',
-    railLineIds: ['sk:line:kanto:metro-marunouchi'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-marunouchi'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.76526, 35.70017],
@@ -8465,7 +8465,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003559',
     toStationId: 'sk:station:kanto:tokyo-metro-003550',
-    railLineIds: ['sk:line:kanto:metro-marunouchi'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-marunouchi'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.76006, 35.70685],
@@ -8506,7 +8506,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003550',
     toStationId: 'sk:station:kanto:tokyo-metro-003484',
-    railLineIds: ['sk:line:kanto:metro-marunouchi'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-marunouchi'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.75096, 35.70731],
@@ -8561,7 +8561,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003484',
     toStationId: 'sk:station:kanto:tokyo-metro-003431',
-    railLineIds: ['sk:line:kanto:metro-marunouchi'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-marunouchi'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.7373, 35.71682],
@@ -8607,7 +8607,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003431',
     toStationId: 'sk:station:kanto:tokyo-metro-ikebukuro',
-    railLineIds: ['sk:line:kanto:metro-marunouchi'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-marunouchi'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.72951, 35.72602],
@@ -8655,7 +8655,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-kita-senju',
     toStationId: 'sk:station:kanto:tokyo-metro-minami-senju',
-    railLineIds: ['sk:line:kanto:metro-hibiya'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-hibiya'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.80578, 35.75053],
@@ -8711,7 +8711,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-minami-senju',
     toStationId: 'sk:station:kanto:tokyo-metro-003399',
-    railLineIds: ['sk:line:kanto:metro-hibiya'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-hibiya'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.79832, 35.73174],
@@ -8753,7 +8753,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003399',
     toStationId: 'sk:station:kanto:tokyo-metro-003469',
-    railLineIds: ['sk:line:kanto:metro-hibiya'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-hibiya'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.79051, 35.72867],
@@ -8797,7 +8797,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003469',
     toStationId: 'sk:station:kanto:tokyo-metro-ueno',
-    railLineIds: ['sk:line:kanto:metro-hibiya'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-hibiya'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.78448, 35.72057],
@@ -8843,7 +8843,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-ueno',
     toStationId: 'sk:station:kanto:tokyo-metro-003560',
-    railLineIds: ['sk:line:kanto:metro-hibiya'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-hibiya'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.77531, 35.71175],
@@ -8880,7 +8880,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003560',
     toStationId: 'sk:station:kanto:tokyo-metro-akihabara',
-    railLineIds: ['sk:line:kanto:metro-hibiya'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-hibiya'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.77612, 35.70591],
@@ -8920,7 +8920,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-akihabara',
     toStationId: 'sk:station:kanto:tokyo-metro-003692',
-    railLineIds: ['sk:line:kanto:metro-hibiya'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-hibiya'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.77553, 35.69786],
@@ -8967,7 +8967,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003692',
     toStationId: 'sk:station:kanto:tokyo-metro-003722',
-    railLineIds: ['sk:line:kanto:metro-hibiya'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-hibiya'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.77888, 35.69028],
@@ -9008,7 +9008,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003722',
     toStationId: 'sk:station:kanto:tokyo-metro-003776',
-    railLineIds: ['sk:line:kanto:metro-hibiya'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-hibiya'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.7827, 35.68584],
@@ -9052,7 +9052,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003776',
     toStationId: 'sk:station:kanto:tokyo-metro-003797',
-    railLineIds: ['sk:line:kanto:metro-hibiya'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-hibiya'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.7795, 35.6789],
@@ -9089,7 +9089,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003797',
     toStationId: 'sk:station:kanto:tokyo-metro-003860',
-    railLineIds: ['sk:line:kanto:metro-hibiya'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-hibiya'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.7774, 35.67549],
@@ -9139,7 +9139,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003860',
     toStationId: 'sk:station:kanto:tokyo-metro-003843',
-    railLineIds: ['sk:line:kanto:metro-hibiya'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-hibiya'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.77241, 35.66788],
@@ -9183,7 +9183,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003843',
     toStationId: 'sk:station:kanto:tokyo-metro-ginza',
-    railLineIds: ['sk:line:kanto:metro-hibiya'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-hibiya'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.76723, 35.66948],
@@ -9221,7 +9221,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-ginza',
     toStationId: 'sk:station:kanto:tokyo-metro-003802',
-    railLineIds: ['sk:line:kanto:metro-hibiya'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-hibiya'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.7651, 35.67124],
@@ -9262,7 +9262,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003802',
     toStationId: 'sk:station:kanto:tokyo-metro-kasumigaseki',
-    railLineIds: ['sk:line:kanto:metro-hibiya', 'sk:line:kanto:metro-chiyoda'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-hibiya', 'sk:line:kanto:tokyo-metro-chiyoda'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.76085, 35.6741],
@@ -9310,7 +9310,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-kasumigaseki',
     toStationId: 'sk:station:kanto:tokyo-metro-003866',
-    railLineIds: ['sk:line:kanto:metro-hibiya'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-hibiya'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.7519, 35.67456],
@@ -9352,7 +9352,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003866',
     toStationId: 'sk:station:kanto:tokyo-metro-003900',
-    railLineIds: ['sk:line:kanto:metro-hibiya'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-hibiya'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.74755, 35.66681],
@@ -9389,7 +9389,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003900',
     toStationId: 'sk:station:kanto:tokyo-metro-roppongi',
-    railLineIds: ['sk:line:kanto:metro-hibiya'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-hibiya'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.74526, 35.66319],
@@ -9434,7 +9434,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-roppongi',
     toStationId: 'sk:station:kanto:tokyo-metro-003969',
-    railLineIds: ['sk:line:kanto:metro-hibiya'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-hibiya'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.73206, 35.66325],
@@ -9482,7 +9482,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003969',
     toStationId: 'sk:station:kanto:tokyo-metro-ebisu',
-    railLineIds: ['sk:line:kanto:metro-hibiya'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-hibiya'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.72216, 35.65235],
@@ -9531,7 +9531,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-ebisu',
     toStationId: 'sk:station:kanto:tokyo-metro-naka-meguro',
-    railLineIds: ['sk:line:kanto:metro-hibiya'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-hibiya'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.70864, 35.6469],
@@ -9575,7 +9575,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-nakano',
     toStationId: 'sk:station:kanto:tokyo-metro-003523',
-    railLineIds: ['sk:line:kanto:metro-tozai'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-tozai'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.66433, 35.70569],
@@ -9626,7 +9626,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003523',
     toStationId: 'sk:station:kanto:tokyo-metro-takadanobaba',
-    railLineIds: ['sk:line:kanto:metro-tozai'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-tozai'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.68487, 35.71037],
@@ -9682,7 +9682,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-takadanobaba',
     toStationId: 'sk:station:kanto:tokyo-metro-003570',
-    railLineIds: ['sk:line:kanto:metro-tozai'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-tozai'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.70406, 35.71376],
@@ -9733,7 +9733,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003570',
     toStationId: 'sk:station:kanto:tokyo-metro-003578',
-    railLineIds: ['sk:line:kanto:metro-tozai'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-tozai'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.72105, 35.70578],
@@ -9777,7 +9777,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003578',
     toStationId: 'sk:station:kanto:tokyo-metro-iidabashi',
-    railLineIds: ['sk:line:kanto:metro-tozai'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-tozai'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.73338, 35.70406],
@@ -9826,7 +9826,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-iidabashi',
     toStationId: 'sk:station:kanto:tokyo-metro-003650',
-    railLineIds: ['sk:line:kanto:metro-tozai'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-tozai'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.74667, 35.70132],
@@ -9870,7 +9870,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003650',
     toStationId: 'sk:station:kanto:tokyo-metro-003691',
-    railLineIds: ['sk:line:kanto:metro-tozai'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-tozai'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.7514, 35.69554],
@@ -9913,7 +9913,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003691',
     toStationId: 'sk:station:kanto:tokyo-metro-otemachi',
-    railLineIds: ['sk:line:kanto:metro-tozai'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-tozai'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.75682, 35.6906],
@@ -9957,7 +9957,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-otemachi',
     toStationId: 'sk:station:kanto:tokyo-metro-nihombashi',
-    railLineIds: ['sk:line:kanto:metro-tozai'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-tozai'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.76612, 35.68656],
@@ -9998,7 +9998,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-nihombashi',
     toStationId: 'sk:station:kanto:tokyo-metro-003776',
-    railLineIds: ['sk:line:kanto:metro-tozai'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-tozai'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.77338, 35.68195],
@@ -10040,7 +10040,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003776',
     toStationId: 'sk:station:kanto:tokyo-metro-003824',
-    railLineIds: ['sk:line:kanto:metro-tozai'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-tozai'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.7795, 35.6789],
@@ -10093,7 +10093,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003824',
     toStationId: 'sk:station:kanto:tokyo-metro-003840',
-    railLineIds: ['sk:line:kanto:metro-tozai'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-tozai'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.7963, 35.67181],
@@ -10140,7 +10140,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003840',
     toStationId: 'sk:station:kanto:tokyo-metro-003839',
-    railLineIds: ['sk:line:kanto:metro-tozai'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-tozai'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.80714, 35.66936],
@@ -10181,7 +10181,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003839',
     toStationId: 'sk:station:kanto:tokyo-metro-003854',
-    railLineIds: ['sk:line:kanto:metro-tozai'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-tozai'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.81644, 35.66952],
@@ -10224,7 +10224,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003854',
     toStationId: 'sk:station:kanto:tokyo-metro-003890',
-    railLineIds: ['sk:line:kanto:metro-tozai'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-tozai'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.83291, 35.66802],
@@ -10269,7 +10269,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003890',
     toStationId: 'sk:station:kanto:tokyo-metro-003894',
-    railLineIds: ['sk:line:kanto:metro-tozai'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-tozai'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.85943, 35.66458],
@@ -10308,7 +10308,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003894',
     toStationId: 'sk:station:kanto:tokyo-metro-003875',
-    railLineIds: ['sk:line:kanto:metro-tozai'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-tozai'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.87176, 35.66366],
@@ -10358,7 +10358,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003875',
     toStationId: 'sk:station:kanto:tokyo-metro-003819',
-    railLineIds: ['sk:line:kanto:metro-tozai'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-tozai'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.89274, 35.66565],
@@ -10405,7 +10405,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003819',
     toStationId: 'sk:station:kanto:tokyo-metro-003755',
-    railLineIds: ['sk:line:kanto:metro-tozai'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-tozai'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.90237, 35.67281],
@@ -10446,7 +10446,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003162',
     toStationId: 'sk:station:kanto:tokyo-metro-ayase',
-    railLineIds: ['sk:line:kanto:metro-chiyoda'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-chiyoda'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.83208, 35.77653],
@@ -10500,7 +10500,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-ayase',
     toStationId: 'sk:station:kanto:tokyo-metro-kita-senju',
-    railLineIds: ['sk:line:kanto:metro-chiyoda'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-chiyoda'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.82364, 35.76216],
@@ -10555,7 +10555,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-kita-senju',
     toStationId: 'sk:station:kanto:tokyo-metro-003304',
-    railLineIds: ['sk:line:kanto:metro-chiyoda'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-chiyoda'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.80578, 35.75053],
@@ -10614,7 +10614,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003304',
     toStationId: 'sk:station:kanto:tokyo-metro-nishi-nippori',
-    railLineIds: ['sk:line:kanto:metro-chiyoda'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-chiyoda'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.78021, 35.74231],
@@ -10667,7 +10667,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-nishi-nippori',
     toStationId: 'sk:station:kanto:tokyo-metro-003434',
-    railLineIds: ['sk:line:kanto:metro-chiyoda'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-chiyoda'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.767, 35.73241],
@@ -10715,7 +10715,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003434',
     toStationId: 'sk:station:kanto:tokyo-metro-003483',
-    railLineIds: ['sk:line:kanto:metro-chiyoda'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-chiyoda'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.76336, 35.72593],
@@ -10760,7 +10760,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003483',
     toStationId: 'sk:station:kanto:tokyo-metro-003558',
-    railLineIds: ['sk:line:kanto:metro-chiyoda'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-chiyoda'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.76633, 35.71675],
@@ -10807,7 +10807,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003558',
     toStationId: 'sk:station:kanto:tokyo-metro-003645',
-    railLineIds: ['sk:line:kanto:metro-chiyoda'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-chiyoda'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.76997, 35.70651],
@@ -10855,7 +10855,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003645',
     toStationId: 'sk:station:kanto:tokyo-metro-otemachi',
-    railLineIds: ['sk:line:kanto:metro-chiyoda'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-chiyoda'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.76514, 35.69626],
@@ -10901,7 +10901,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-otemachi',
     toStationId: 'sk:station:kanto:tokyo-metro-003772',
-    railLineIds: ['sk:line:kanto:metro-chiyoda'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-chiyoda'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.76612, 35.68656],
@@ -10937,7 +10937,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003772',
     toStationId: 'sk:station:kanto:tokyo-metro-003802',
-    railLineIds: ['sk:line:kanto:metro-chiyoda'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-chiyoda'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.76146, 35.67956],
@@ -10975,7 +10975,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-kokkai-gijidomae',
     toStationId: 'sk:station:kanto:tokyo-metro-003822',
-    railLineIds: ['sk:line:kanto:metro-chiyoda'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-chiyoda'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.74546, 35.67482],
@@ -11018,7 +11018,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003822',
     toStationId: 'sk:station:kanto:tokyo-metro-003868',
-    railLineIds: ['sk:line:kanto:metro-chiyoda'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-chiyoda'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.73645, 35.67218],
@@ -11068,7 +11068,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003868',
     toStationId: 'sk:station:kanto:tokyo-metro-omote-sando',
-    railLineIds: ['sk:line:kanto:metro-chiyoda'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-chiyoda'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.72586, 35.66624],
@@ -11115,7 +11115,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-omote-sando',
     toStationId: 'sk:station:kanto:tokyo-metro-003844',
-    railLineIds: ['sk:line:kanto:metro-chiyoda'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-chiyoda'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.71253, 35.6651],
@@ -11154,7 +11154,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003844',
     toStationId: 'sk:station:kanto:tokyo-metro-003845',
-    railLineIds: ['sk:line:kanto:metro-chiyoda'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-chiyoda'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.70351, 35.66932],
@@ -11199,7 +11199,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003845',
     toStationId: 'sk:station:kanto:tokyo-metro-yoyogi-uehara',
-    railLineIds: ['sk:line:kanto:metro-chiyoda'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-chiyoda'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.68937, 35.66917],
@@ -11245,7 +11245,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003123',
     toStationId: 'sk:station:kanto:tokyo-metro-003163',
-    railLineIds: ['sk:line:kanto:metro-yurakucho'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-yurakucho'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.61391, 35.78793],
@@ -11295,7 +11295,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003163',
     toStationId: 'sk:station:kanto:tokyo-metro-003186',
-    railLineIds: ['sk:line:kanto:metro-yurakucho'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-yurakucho'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.62976, 35.77748],
@@ -11346,7 +11346,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003186',
     toStationId: 'sk:station:kanto:tokyo-metro-003228',
-    railLineIds: ['sk:line:kanto:metro-yurakucho'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-yurakucho'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.64279, 35.77069],
@@ -11398,7 +11398,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003228',
     toStationId: 'sk:station:kanto:tokyo-metro-003261',
-    railLineIds: ['sk:line:kanto:metro-yurakucho'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-yurakucho'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.65334, 35.75814],
@@ -11443,7 +11443,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003261',
     toStationId: 'sk:station:kanto:tokyo-metro-003295',
-    railLineIds: ['sk:line:kanto:metro-yurakucho'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-yurakucho'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.66644, 35.74919],
@@ -11482,7 +11482,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003295',
     toStationId: 'sk:station:kanto:tokyo-metro-003325',
-    railLineIds: ['sk:line:kanto:metro-yurakucho', 'sk:line:kanto:metro-fukutoshin'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-yurakucho', 'sk:line:kanto:tokyo-metro-fukutoshin'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.68054, 35.74291],
@@ -11521,7 +11521,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003325',
     toStationId: 'sk:station:kanto:tokyo-metro-003362',
-    railLineIds: ['sk:line:kanto:metro-yurakucho', 'sk:line:kanto:metro-fukutoshin'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-yurakucho', 'sk:line:kanto:tokyo-metro-fukutoshin'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.69029, 35.73751],
@@ -11562,7 +11562,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003362',
     toStationId: 'sk:station:kanto:tokyo-metro-ikebukuro',
-    railLineIds: ['sk:line:kanto:metro-yurakucho', 'sk:line:kanto:metro-fukutoshin'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-yurakucho', 'sk:line:kanto:tokyo-metro-fukutoshin'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.6996, 35.73301],
@@ -11608,7 +11608,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-ikebukuro',
     toStationId: 'sk:station:kanto:tokyo-metro-003432',
-    railLineIds: ['sk:line:kanto:metro-yurakucho'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-yurakucho'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.71196, 35.73008],
@@ -11649,7 +11649,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003432',
     toStationId: 'sk:station:kanto:tokyo-metro-003474',
-    railLineIds: ['sk:line:kanto:metro-yurakucho'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-yurakucho'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.71986, 35.72531],
@@ -11690,7 +11690,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003474',
     toStationId: 'sk:station:kanto:tokyo-metro-003534',
-    railLineIds: ['sk:line:kanto:metro-yurakucho'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-yurakucho'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.72785, 35.71833],
@@ -11730,7 +11730,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003534',
     toStationId: 'sk:station:kanto:tokyo-metro-iidabashi',
-    railLineIds: ['sk:line:kanto:metro-yurakucho'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-yurakucho'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.73511, 35.70895],
@@ -11777,7 +11777,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-iidabashi',
     toStationId: 'sk:station:kanto:tokyo-metro-ichigaya',
-    railLineIds: ['sk:line:kanto:metro-yurakucho', 'sk:line:kanto:metro-namboku'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-yurakucho', 'sk:line:kanto:tokyo-metro-namboku'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.74667, 35.70132],
@@ -11821,7 +11821,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-ichigaya',
     toStationId: 'sk:station:kanto:tokyo-metro-003737',
-    railLineIds: ['sk:line:kanto:metro-yurakucho'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-yurakucho'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.737, 35.69273],
@@ -11864,7 +11864,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003737',
     toStationId: 'sk:station:kanto:tokyo-metro-nagatacho',
-    railLineIds: ['sk:line:kanto:metro-yurakucho'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-yurakucho'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.73771, 35.68397],
@@ -11906,7 +11906,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-nagatacho',
     toStationId: 'sk:station:kanto:tokyo-metro-003787',
-    railLineIds: ['sk:line:kanto:metro-yurakucho'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-yurakucho'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.74217, 35.67768],
@@ -11952,7 +11952,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003787',
     toStationId: 'sk:station:kanto:tokyo-metro-yurakucho',
-    railLineIds: ['sk:line:kanto:metro-yurakucho'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-yurakucho'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.75159, 35.67738],
@@ -11999,7 +11999,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-yurakucho',
     toStationId: 'sk:station:kanto:tokyo-metro-003801',
-    railLineIds: ['sk:line:kanto:metro-yurakucho'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-yurakucho'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.76273, 35.67588],
@@ -12038,7 +12038,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003801',
     toStationId: 'sk:station:kanto:tokyo-metro-003833',
-    railLineIds: ['sk:line:kanto:metro-yurakucho'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-yurakucho'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.76703, 35.67436],
@@ -12081,7 +12081,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003833',
     toStationId: 'sk:station:kanto:tokyo-metro-003889',
-    railLineIds: ['sk:line:kanto:metro-yurakucho'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-yurakucho'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.77413, 35.67031],
@@ -12125,7 +12125,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003889',
     toStationId: 'sk:station:kanto:tokyo-metro-003951',
-    railLineIds: ['sk:line:kanto:metro-yurakucho'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-yurakucho'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.78476, 35.66438],
@@ -12174,7 +12174,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003951',
     toStationId: 'sk:station:kanto:tokyo-metro-003999',
-    railLineIds: ['sk:line:kanto:metro-yurakucho'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-yurakucho'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.79582, 35.65533],
@@ -12227,7 +12227,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003999',
     toStationId: 'sk:station:kanto:tokyo-metro-003998',
-    railLineIds: ['sk:line:kanto:metro-yurakucho'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-yurakucho'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.80963, 35.64624],
@@ -12273,7 +12273,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-omote-sando',
     toStationId: 'sk:station:kanto:tokyo-metro-003817',
-    railLineIds: ['sk:line:kanto:metro-hanzomon'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-hanzomon'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.71253, 35.6651],
@@ -12315,7 +12315,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003817',
     toStationId: 'sk:station:kanto:tokyo-metro-nagatacho',
-    railLineIds: ['sk:line:kanto:metro-hanzomon'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-hanzomon'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.72406, 35.67276],
@@ -12366,7 +12366,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-nagatacho',
     toStationId: 'sk:station:kanto:tokyo-metro-003729',
-    railLineIds: ['sk:line:kanto:metro-hanzomon'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-hanzomon'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.74217, 35.67768],
@@ -12409,7 +12409,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003729',
     toStationId: 'sk:station:kanto:tokyo-metro-003650',
-    railLineIds: ['sk:line:kanto:metro-hanzomon'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-hanzomon'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.74181, 35.68631],
@@ -12456,7 +12456,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003650',
     toStationId: 'sk:station:kanto:tokyo-metro-003652',
-    railLineIds: ['sk:line:kanto:metro-hanzomon'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-hanzomon'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.7514, 35.69554],
@@ -12494,7 +12494,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003652',
     toStationId: 'sk:station:kanto:tokyo-metro-otemachi',
-    railLineIds: ['sk:line:kanto:metro-hanzomon'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-hanzomon'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.75801, 35.69599],
@@ -12544,7 +12544,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-otemachi',
     toStationId: 'sk:station:kanto:tokyo-metro-003716',
-    railLineIds: ['sk:line:kanto:metro-hanzomon'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-hanzomon'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.76612, 35.68656],
@@ -12581,7 +12581,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003716',
     toStationId: 'sk:station:kanto:tokyo-metro-003753',
-    railLineIds: ['sk:line:kanto:metro-hanzomon'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-hanzomon'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.77346, 35.68747],
@@ -12631,7 +12631,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003753',
     toStationId: 'sk:station:kanto:tokyo-metro-003757',
-    railLineIds: ['sk:line:kanto:metro-hanzomon'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-hanzomon'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.78484, 35.68339],
@@ -12685,7 +12685,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003757',
     toStationId: 'sk:station:kanto:tokyo-metro-003705',
-    railLineIds: ['sk:line:kanto:metro-hanzomon'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-hanzomon'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.79926, 35.68209],
@@ -12751,7 +12751,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003705',
     toStationId: 'sk:station:kanto:tokyo-metro-kinshicho',
-    railLineIds: ['sk:line:kanto:metro-hanzomon'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-hanzomon'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.81564, 35.68895],
@@ -12792,7 +12792,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-kinshicho',
     toStationId: 'sk:station:kanto:tokyo-metro-oshiage',
-    railLineIds: ['sk:line:kanto:metro-hanzomon'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-hanzomon'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.8149, 35.69823],
@@ -12842,7 +12842,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003141',
     toStationId: 'sk:station:kanto:tokyo-metro-003153',
-    railLineIds: ['sk:line:kanto:metro-namboku'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-namboku'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.72076, 35.78361],
@@ -12884,7 +12884,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003153',
     toStationId: 'sk:station:kanto:tokyo-metro-003207',
-    railLineIds: ['sk:line:kanto:metro-namboku'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-namboku'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.73197, 35.77877],
@@ -12937,7 +12937,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003207',
     toStationId: 'sk:station:kanto:tokyo-metro-oji',
-    railLineIds: ['sk:line:kanto:metro-namboku'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-namboku'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.73566, 35.76523],
@@ -12985,7 +12985,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-oji',
     toStationId: 'sk:station:kanto:tokyo-metro-003279',
-    railLineIds: ['sk:line:kanto:metro-namboku'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-namboku'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.73734, 35.75432],
@@ -13029,7 +13029,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003279',
     toStationId: 'sk:station:kanto:tokyo-metro-komagome',
-    railLineIds: ['sk:line:kanto:metro-namboku'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-namboku'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.74189, 35.74632],
@@ -13076,7 +13076,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-komagome',
     toStationId: 'sk:station:kanto:tokyo-metro-003441',
-    railLineIds: ['sk:line:kanto:metro-namboku'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-namboku'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.74677, 35.73622],
@@ -13127,7 +13127,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003441',
     toStationId: 'sk:station:kanto:tokyo-metro-003481',
-    railLineIds: ['sk:line:kanto:metro-namboku'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-namboku'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.75378, 35.72451],
@@ -13169,7 +13169,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003481',
     toStationId: 'sk:station:kanto:tokyo-metro-003550',
-    railLineIds: ['sk:line:kanto:metro-namboku'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-namboku'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.75785, 35.71821],
@@ -13225,7 +13225,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003550',
     toStationId: 'sk:station:kanto:tokyo-metro-iidabashi',
-    railLineIds: ['sk:line:kanto:metro-namboku'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-namboku'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.75096, 35.70731],
@@ -13273,7 +13273,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-ichigaya',
     toStationId: 'sk:station:kanto:tokyo-metro-yotsuya',
-    railLineIds: ['sk:line:kanto:metro-namboku'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-namboku'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.737, 35.69273],
@@ -13320,7 +13320,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-yotsuya',
     toStationId: 'sk:station:kanto:tokyo-metro-nagatacho',
-    railLineIds: ['sk:line:kanto:metro-namboku'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-namboku'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.73006, 35.68441],
@@ -13377,7 +13377,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-nagatacho',
     toStationId: 'sk:station:kanto:tokyo-metro-tameike-sanno',
-    railLineIds: ['sk:line:kanto:metro-namboku'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-namboku'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.74217, 35.67768],
@@ -13417,7 +13417,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-tameike-sanno',
     toStationId: 'sk:station:kanto:tokyo-metro-003884',
-    railLineIds: ['sk:line:kanto:metro-namboku'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-namboku'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.74178, 35.67161],
@@ -13461,7 +13461,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003884',
     toStationId: 'sk:station:kanto:tokyo-metro-003955',
-    railLineIds: ['sk:line:kanto:metro-namboku'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-namboku'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.73878, 35.66436],
@@ -13505,7 +13505,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003955',
     toStationId: 'sk:station:kanto:tokyo-metro-004026',
-    railLineIds: ['sk:line:kanto:metro-namboku'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-namboku'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.73694, 35.65408],
@@ -13554,7 +13554,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-004026',
     toStationId: 'sk:station:kanto:tokyo-metro-004045',
-    railLineIds: ['sk:line:kanto:metro-namboku'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-namboku'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.73388, 35.64244],
@@ -13598,7 +13598,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-004045',
     toStationId: 'sk:station:kanto:tokyo-metro-meguro',
-    railLineIds: ['sk:line:kanto:metro-namboku'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-namboku'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.72501, 35.6374],
@@ -13647,7 +13647,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-shibuya',
     toStationId: 'sk:station:kanto:tokyo-metro-003844',
-    railLineIds: ['sk:line:kanto:metro-fukutoshin'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-fukutoshin'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.70277, 35.65913],
@@ -13691,7 +13691,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003844',
     toStationId: 'sk:station:kanto:tokyo-metro-003780',
-    railLineIds: ['sk:line:kanto:metro-fukutoshin'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-fukutoshin'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.70351, 35.66932],
@@ -13731,7 +13731,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003780',
     toStationId: 'sk:station:kanto:tokyo-metro-shinjuku-sanchome',
-    railLineIds: ['sk:line:kanto:metro-fukutoshin'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-fukutoshin'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.70606, 35.67774],
@@ -13775,7 +13775,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-shinjuku-sanchome',
     toStationId: 'sk:station:kanto:tokyo-metro-003612',
-    railLineIds: ['sk:line:kanto:metro-fukutoshin'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-fukutoshin'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.70353, 35.69149],
@@ -13813,7 +13813,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003612',
     toStationId: 'sk:station:kanto:tokyo-metro-003544',
-    railLineIds: ['sk:line:kanto:metro-fukutoshin'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-fukutoshin'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.70801, 35.70066],
@@ -13851,7 +13851,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003544',
     toStationId: 'sk:station:kanto:tokyo-metro-003471',
-    railLineIds: ['sk:line:kanto:metro-fukutoshin'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-fukutoshin'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.70918, 35.70838],
@@ -13887,7 +13887,7 @@ export const kantoSegmentsPart1: TrackSegment[] = [
     validTo: null,
     fromStationId: 'sk:station:kanto:tokyo-metro-003471',
     toStationId: 'sk:station:kanto:tokyo-metro-ikebukuro',
-    railLineIds: ['sk:line:kanto:metro-fukutoshin'],
+    railLineIds: ['sk:line:kanto:tokyo-metro-fukutoshin'],
     operatorId: 'sk:operator:jp:tokyo-metro',
     geometry: [
       [139.71385, 35.71901],

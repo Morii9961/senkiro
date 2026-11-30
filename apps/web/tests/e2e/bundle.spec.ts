@@ -7,7 +7,7 @@
  *
  * Runs in `test:e2e`, right after `vite build`.
  */
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
@@ -47,6 +47,10 @@ const MAPLIBRE_MARKER = /maplibregl-canvas|maplibre-gl/;
 /** pmtiles library code, not the word "PMTiles" (UI copy mentions it). */
 const PMTILES_MARKER = /Wrong magic number for PMTiles/;
 
+/** Segment IDs exist only in the regional TrackGraphs, never in shell code (P1-W2). */
+const KANSAI_DATA_MARKER = /sk:segment:kansai:/;
+const KANTO_DATA_MARKER = /sk:segment:kanto:/;
+
 /** Shell entry budget (gzip). P0-W2 measured ~150 kB; Atlas UI adds ~12 kB. */
 const ENTRY_GZIP_BUDGET = 200 * 1024;
 
@@ -73,5 +77,47 @@ test.describe('production bundle', () => {
     const atlas = lazyChunk('AtlasMapView');
     expect(MAPLIBRE_MARKER.test(atlas)).toBe(true);
     expect(PMTILES_MARKER.test(atlas)).toBe(true);
+  });
+
+  // P1-W2: the published atlas data must stay in its two lazy region chunks.
+  test('the entry chunk holds no atlas data; each region is its own lazy chunk', () => {
+    for (const chunk of staticChunks()) {
+      const code = read(chunk);
+      expect(KANSAI_DATA_MARKER.test(code), `${chunk} contains Kansai data`).toBe(false);
+      expect(KANTO_DATA_MARKER.test(code), `${chunk} contains Kanto data`).toBe(false);
+    }
+    const kansai = lazyChunk('atlas-kansai');
+    const kanto = lazyChunk('atlas-kanto');
+    expect(KANSAI_DATA_MARKER.test(kansai)).toBe(true);
+    expect(KANTO_DATA_MARKER.test(kansai)).toBe(false);
+    expect(KANTO_DATA_MARKER.test(kanto)).toBe(true);
+    expect(KANSAI_DATA_MARKER.test(kanto)).toBe(false);
+    for (const [name, code] of [
+      ['atlas-kansai', kansai],
+      ['atlas-kanto', kanto],
+    ] as const) {
+      process.stdout.write(
+        `[bundle] ${name}: ${(code.length / 1024).toFixed(0)} kB, ${(gzipSync(code).length / 1024).toFixed(1)} kB gzip
+`,
+      );
+    }
+    const map = lazyChunk('AtlasMapView');
+    process.stdout.write(
+      `[bundle] AtlasMapView: ${(map.length / 1024).toFixed(0)} kB, ${(gzipSync(map).length / 1024).toFixed(1)} kB gzip
+`,
+    );
+  });
+
+  test('ships the three PMTiles archives unchanged in dist/tiles, with no copy in public/', () => {
+    const tiles = resolve(dist, '../../../packages/data-kansai/tiles');
+    for (const name of [
+      'kansai-rail.pmtiles',
+      'kanto-rail.pmtiles',
+      'kanto-rail-vertical.odbl.pmtiles',
+    ]) {
+      const built = readFileSync(join(dist, 'tiles', name));
+      expect(built.equals(readFileSync(join(tiles, name))), name).toBe(true);
+      expect(existsSync(resolve(dist, '../public/tiles', name))).toBe(false);
+    }
   });
 });

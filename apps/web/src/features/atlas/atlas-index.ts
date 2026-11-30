@@ -17,6 +17,7 @@ import {
   type SkId,
   type Station,
   type StationComplex,
+  type StationComplexExclusion,
   type ThroughService,
   type TrackSegment,
 } from '@senkiro/contracts';
@@ -107,6 +108,42 @@ export function buildAtlasIndex(bundle: RegionalAtlasBundle): AtlasIndex {
 export function nameOf(names: LocalizedNames, lang: Locale): string | null {
   const resolved = resolveLocalizedName(names, lang);
   return resolved.resolvedLocale === 'unknown' ? null : resolved.text;
+}
+
+export interface ExclusionDisplay {
+  /** Station label: the linked station's own name in the bundle, else the exclusion's `name`. */
+  name: string;
+  reason: string;
+  /** Locale the reason resolved to, or `'original'` when `reasonNames` is absent or all-null. */
+  reasonLocale: Locale | 'original';
+  /** Linked station when `stationId` resolves in the same bundle. */
+  station: Station | undefined;
+}
+
+/**
+ * Domain Contract §7.2 display rule for one `explicitlyExcluded` entry: the reason resolves
+ * through `reasonNames` with the §2 fallback and otherwise shows the original `reason`; the
+ * station label prefers the linked `Station.names`, then the raw `name`.
+ */
+export function exclusionDisplay(
+  index: AtlasIndex,
+  exclusion: StationComplexExclusion,
+  lang: Locale,
+): ExclusionDisplay {
+  const station =
+    exclusion.stationId === undefined ? undefined : index.stations.get(exclusion.stationId);
+  const resolved =
+    exclusion.reasonNames === undefined ? null : resolveLocalizedName(exclusion.reasonNames, lang);
+  const reasonLocale =
+    resolved === null || resolved.resolvedLocale === 'unknown'
+      ? 'original'
+      : resolved.resolvedLocale;
+  return {
+    name: (station === undefined ? null : nameOf(station.names, lang)) ?? exclusion.name,
+    reason: resolved !== null && reasonLocale !== 'original' ? resolved.text : exclusion.reason,
+    reasonLocale,
+    station,
+  };
 }
 
 /** Distinct operators of a complex's member stations, in member order. */

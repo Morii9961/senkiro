@@ -15,6 +15,10 @@
       "types": "./src/kanto-preview/index.ts",
       "default": "./src/kanto-preview/index.ts"
     },
+    "./hub-lines": {
+      "types": "./src/hub-lines.ts",
+      "default": "./src/hub-lines.ts"
+    },
     "./tiles/*.pmtiles": "./tiles/*.pmtiles",
     "./package.json": "./package.json"
   },
@@ -27,6 +31,10 @@
       "./kanto-preview": {
         "types": "./dist/kanto-preview/index.d.ts",
         "default": "./dist/kanto-preview/index.js"
+      },
+      "./hub-lines": {
+        "types": "./dist/hub-lines.d.ts",
+        "default": "./dist/hub-lines.js"
       },
       "./tiles/*.pmtiles": "./tiles/*.pmtiles",
       "./package.json": "./package.json"

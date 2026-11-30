@@ -285,7 +285,7 @@ const zhCN: Messages = {
     panelDescription: '站内 3D/2D 枢纽预览',
     status: { slotPending: '待连接枢纽槽位', connected: '站内示意模型', phase1: 'Phase 1 建设中' },
     slotPendingBody: '待连接 @senkiro/station-3d 枢纽槽位。接线完成后在此显示站内 3D/2D 视图。',
-    phase1Body: 'Phase 1 建设中（诚实占位）：京都站复合体的站内数据尚未录入，不显示任何推测结构。',
+    phase1Body: '建设中（诚实占位）：该枢纽的站内数据尚未录入，不显示任何推测结构。',
     slotError: '枢纽视图加载失败，未显示任何替代数据。',
     loading: '正在加载枢纽视图…',
   },
@@ -533,7 +533,7 @@ const ja: Messages = {
     slotPendingBody:
       '@senkiro/station-3d のハブ枠への接続待ちです。接続後、ここに構内の 3D/2D 表示が入ります。',
     phase1Body:
-      'Phase 1 で整備中（仮表示）：京都駅の構内データは未登録のため、推測した構造は表示しません。',
+      '整備中（仮表示）：このハブの構内データは未登録のため、推測した構造は表示しません。',
     slotError: 'ハブ表示の読み込みに失敗しました。代わりのデータは表示していません。',
     loading: 'ハブ表示を読み込み中…',
   },
@@ -801,7 +801,7 @@ const en: Messages = {
     slotPendingBody:
       'Waiting for the @senkiro/station-3d hub slot. Once connected, the in-station 3D/2D view appears here.',
     phase1Body:
-      'Building in Phase 1 (honest placeholder): Kyoto Station complex data is not entered yet, so no guessed structure is shown.',
+      'Being built (honest placeholder): this hub has no in-station data yet, so no guessed structure is shown.',
     slotError: 'The hub view failed to load. No substitute data is shown.',
     loading: 'Loading hub view…',
   },

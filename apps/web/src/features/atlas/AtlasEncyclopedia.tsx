@@ -23,7 +23,7 @@ import type { Messages } from '../../i18n/messages.ts';
 import { useShellUi } from '../../state/ui-store.ts';
 import styles from './atlas.module.css';
 import { hubForComplex } from './atlas-geojson.ts';
-import { type AtlasIndex, complexOperators, nameOf } from './atlas-index.ts';
+import { type AtlasIndex, complexOperators, exclusionDisplay, nameOf } from './atlas-index.ts';
 
 type Update = ReturnType<typeof useUpdateSearch>;
 
@@ -56,6 +56,11 @@ function codeNumber(code: string | null, prefix: string | null): string | null {
     return null;
   }
   return code.slice(prefix.length).replace(/^-/, '') || null;
+}
+
+/** `lang` attribute for an exclusion reason; the original `reason` has no declared language. */
+function reasonLangAttr(locale: Locale | 'original'): string | undefined {
+  return locale === 'original' ? undefined : locale;
 }
 
 function goStation(ctx: EntryContext, id: SkId<'station'>) {
@@ -474,27 +479,34 @@ function ComplexEntry({ ctx, complex }: { ctx: EntryContext; complex: StationCom
           <p className={styles.excludedLead}>{formatTemplate(e.excludedLead, { complex: name })}</p>
           <ul className={styles.entryList}>
             {complex.explicitlyExcluded.map((exclusion) => {
-              const linked =
-                exclusion.stationId === undefined
-                  ? undefined
-                  : ctx.index.stations.get(exclusion.stationId);
+              const shown = exclusionDisplay(ctx.index, exclusion, ctx.lang);
+              const linked = shown.station;
               return (
                 <li
                   key={`${exclusion.name}-${exclusion.stationId ?? ''}`}
                   data-excluded-station={exclusion.stationId ?? ''}
                 >
                   {linked === undefined ? (
-                    <strong>{exclusion.name}</strong>
+                    <strong>{shown.name}</strong>
                   ) : (
                     <button
                       type="button"
                       className={styles.textButton}
                       onClick={() => goStation(ctx, linked.id)}
                     >
-                      {exclusion.name}
+                      {shown.name}
                     </button>
                   )}
-                  <span className={styles.meta}> · {exclusion.reason}</span>
+                  <span className={styles.meta}>
+                    {' · '}
+                    <span
+                      data-exclusion-reason=""
+                      data-reason-locale={shown.reasonLocale}
+                      lang={reasonLangAttr(shown.reasonLocale)}
+                    >
+                      {shown.reason}
+                    </span>
+                  </span>
                 </li>
               );
             })}

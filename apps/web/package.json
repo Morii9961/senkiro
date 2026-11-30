@@ -17,6 +17,7 @@
   },
   "dependencies": {
     "@senkiro/contracts": "workspace:*",
+    "@senkiro/data-kansai": "workspace:*",
     "@senkiro/data-stations": "workspace:*",
     "@senkiro/local-db": "workspace:*",
     "@senkiro/station-3d": "workspace:*",

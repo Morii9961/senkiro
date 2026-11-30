@@ -2,9 +2,8 @@
  * Thin adapter: `StationExplorerSlotProps` (URL-driven, from `HubPanel` via `useAppSearch`)
  * → `<StationExplorer />` from `@senkiro/station-3d`.
  *
- * Each hub dataset is its own lazily imported chunk. Kyoto has no loader, so its data can
- * never be fetched or guessed; `HubPanel` keeps it on the honest Phase 1 placeholder and this
- * adapter refuses it as well.
+ * Each hub dataset (Umeda, Kyoto, Shinjuku) is its own lazily imported chunk. A hub without
+ * a loader can never be fetched or guessed: the adapter refuses it.
  */
 import type { AppHub, StationHubDataset } from '@senkiro/contracts';
 import { StationExplorer } from '@senkiro/station-3d';
@@ -15,6 +14,7 @@ type HubLoader = () => Promise<StationHubDataset>;
 
 export const HUB_DATASET_LOADERS: Readonly<Partial<Record<AppHub, HubLoader>>> = {
   umeda: () => import('@senkiro/data-stations/umeda').then((m) => m.umedaHubDataset),
+  kyoto: () => import('@senkiro/data-stations/kyoto').then((m) => m.kyotoHubDataset),
   shinjuku: () => import('@senkiro/data-stations/shinjuku').then((m) => m.shinjukuHubDataset),
 };
 
