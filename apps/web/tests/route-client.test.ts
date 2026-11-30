@@ -6,8 +6,13 @@ import {
 } from '@senkiro/contracts';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
+  lazyPreviewRouteService,
+  lazyRouteService,
+} from '../src/features/route/lazy-route-service.ts';
+import {
   previewRouteService,
   ROUTE_PREVIEW_GLOBAL,
+  scenarioRouteService,
   sortItineraries,
 } from '../src/features/route/preview-port.ts';
 import {
@@ -271,5 +276,38 @@ describe('previewRouteService (demo-data seam)', () => {
     const result = await service?.plan(QUERY).result;
     expect(result?.status).toBe('OK');
     expect(result?.itineraries).toHaveLength(4);
+  });
+});
+
+describe('lazyRouteService', () => {
+  it('loads the implementation once, on first use, and forwards calls', async () => {
+    let loads = 0;
+    const service = lazyRouteService({ regions: ['kansai'], preview: true }, () => {
+      loads += 1;
+      return Promise.resolve(scenarioRouteService(DEMO_ROUTE_SCENARIO));
+    });
+    expect(loads).toBe(0);
+    expect(service.preview).toBe(true);
+    const first = await service.plan(QUERY).result;
+    await service.plan(QUERY).result;
+    expect(first.itineraries).toHaveLength(4);
+    expect(loads).toBe(1);
+  });
+
+  it('cancels a call issued before the implementation has loaded', async () => {
+    const service = lazyRouteService({ regions: ['kansai'] }, () =>
+      Promise.resolve(scenarioRouteService(DEMO_ROUTE_SCENARIO)),
+    );
+    const call = service.plan(QUERY);
+    service.cancel(call.id);
+    await expect(call.result).rejects.toSatisfy((e) => isRouteServiceError(e, 'cancelled'));
+  });
+
+  it('exists only when a scenario-shaped global is present', () => {
+    expect(lazyPreviewRouteService({})).toBeUndefined();
+    expect(lazyPreviewRouteService({ [ROUTE_PREVIEW_GLOBAL]: { region: 'mars' } })).toBeUndefined();
+    expect(
+      lazyPreviewRouteService({ [ROUTE_PREVIEW_GLOBAL]: DEMO_ROUTE_SCENARIO })?.regions,
+    ).toEqual(['kansai']);
   });
 });

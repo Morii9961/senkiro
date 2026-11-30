@@ -23,6 +23,13 @@ function slots(withService = true): ShellSlots {
 
 const param = (searchStr: string, key: string) => new URLSearchParams(searchStr).get(key);
 
+/** The Route dialog once its lazily loaded planner has rendered. */
+async function routeDialog(): Promise<HTMLElement> {
+  const dialog = await screen.findByRole('dialog', { name: 'SENKIRO Route' });
+  await waitFor(() => expect(dialog.querySelector('[data-route-planner]')).not.toBeNull());
+  return dialog;
+}
+
 describe('route query from the URL (spec §2.8)', () => {
   const today = '2026-12-01';
 
@@ -67,7 +74,7 @@ describe('route query from the URL (spec §2.8)', () => {
 describe('Route planner', () => {
   it('shows the honest «engine not connected» state without a route service', async () => {
     await renderApp(`/?module=route&from=${AREAS.umeda}&to=${AREAS.shijo}`, slots(false));
-    const dialog = await screen.findByRole('dialog', { name: 'SENKIRO Route' });
+    const dialog = await routeDialog();
     expect(dialog).toHaveTextContent(copy.state.engineMissing);
     expect(dialog.querySelector('[data-demo-data]')).toBeNull();
     expect(dialog.querySelector('[data-itinerary-id]')).toBeNull();
@@ -75,7 +82,7 @@ describe('Route planner', () => {
 
   it('labels an injected service as demo data', async () => {
     await renderApp('/?module=route', slots());
-    const dialog = await screen.findByRole('dialog', { name: 'SENKIRO Route' });
+    const dialog = await routeDialog();
     expect(within(dialog).getByRole('note')).toHaveTextContent(copy.state.demoBanner);
     expect(dialog).toHaveTextContent(copy.state.needPlaces);
   });
@@ -83,7 +90,7 @@ describe('Route planner', () => {
   it('picks an area and a station by keyboard and writes only SkIds to the URL', async () => {
     const user = userEvent.setup();
     const { searchStr } = await renderApp('/?module=route', slots());
-    const dialog = await screen.findByRole('dialog', { name: 'SENKIRO Route' });
+    const dialog = await routeDialog();
     const from = within(dialog).getByRole('combobox', { name: zh.search.from });
     await user.type(from, 'うめだ');
     const option = await within(dialog).findByRole('option', { name: /梅田/ });
@@ -105,7 +112,7 @@ describe('Route planner', () => {
 
   it('keeps a Phase 1 free-text link visible but never plans it', async () => {
     await renderApp(`/?module=route&from=${encodeURIComponent('梅田')}&to=${AREAS.shijo}`, slots());
-    const dialog = await screen.findByRole('dialog', { name: 'SENKIRO Route' });
+    const dialog = await routeDialog();
     expect(within(dialog).getByRole('combobox', { name: zh.search.from })).toHaveValue('梅田');
     expect(dialog).toHaveTextContent('「梅田」不是站点标识');
     expect(dialog).toHaveTextContent(copy.state.needPlaces);
@@ -117,7 +124,7 @@ describe('Route planner', () => {
       `/?module=route&from=${AREAS.umeda}&to=${AREAS.shijo}`,
       slots(),
     );
-    const dialog = await screen.findByRole('dialog', { name: 'SENKIRO Route' });
+    const dialog = await routeDialog();
     await user.click(within(dialog).getByRole('button', { name: zh.search.swap }));
     await waitFor(() => expect(param(searchStr(), 'from')).toBe(AREAS.shijo));
     expect(param(searchStr(), 'to')).toBe(AREAS.umeda);
@@ -129,7 +136,7 @@ describe('Route planner', () => {
       `/?module=route&from=${AREAS.umeda}&to=${AREAS.shijo}`,
       slots(),
     );
-    const dialog = await screen.findByRole('dialog', { name: 'SENKIRO Route' });
+    const dialog = await routeDialog();
     await waitFor(() => expect(dialog.querySelectorAll('[data-itinerary-id]')).toHaveLength(4));
     await user.click(within(dialog).getByRole('radio', { name: copy.form.modes.depart }));
     await waitFor(() => expect(param(searchStr(), 'timeMode')).toBe('depart'));
@@ -140,7 +147,7 @@ describe('Route planner', () => {
 
   it('reports an unmatched demo query honestly', async () => {
     await renderApp(`/?module=route&from=${AREAS.shijo}&to=${AREAS.kyotoStation}`, slots());
-    const dialog = await screen.findByRole('dialog', { name: 'SENKIRO Route' });
+    const dialog = await routeDialog();
     expect(await within(dialog).findByText(copy.state.status.NO_ROUTE)).toBeInTheDocument();
   });
 });

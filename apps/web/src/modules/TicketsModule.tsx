@@ -1,22 +1,20 @@
-import { UnknownValue } from '@senkiro/ui-kit';
-import { useAppSearch, useMessages } from '../app/hooks.ts';
+import { lazy, Suspense } from 'react';
+import { useMessages } from '../app/hooks.ts';
 import styles from './modules.module.css';
 
+const TicketsCalculator = lazy(() =>
+  import('../features/tickets-calc/TicketsCalculator.tsx').then((m) => ({
+    default: m.TicketsCalculator,
+  })),
+);
+
 export function TicketsModule() {
-  const { lang } = useAppSearch();
   const m = useMessages();
   return (
     <div className={styles.stack}>
-      <section className={styles.section}>
-        <h3 className={styles.heading}>{m.tickets.fare}</h3>
-        <dl className={styles.facts}>
-          <dt>{m.tickets.fare}</dt>
-          <dd>
-            <UnknownValue lang={lang} kind="pending" label={m.tickets.fare} />
-          </dd>
-        </dl>
-        <p className={styles.notice}>{m.tickets.fareNotice}</p>
-      </section>
+      <Suspense fallback={<p className={styles.notice}>{m.hubs.loading}</p>}>
+        <TicketsCalculator />
+      </Suspense>
       <section className={styles.section}>
         <h3 className={styles.heading}>{m.tickets.keepsake}</h3>
         <p className={styles.notice}>{m.tickets.keepsakeNotice}</p>

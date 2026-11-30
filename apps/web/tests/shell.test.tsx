@@ -261,11 +261,11 @@ describe('Route entry', () => {
     const { searchStr } = await renderApp('/');
     await user.click(screen.getByRole('button', { name: zh.search.entryLabel }));
     const dialog = await screen.findByRole('dialog', { name: 'SENKIRO Route' });
-    const from = within(dialog).getByRole('combobox', { name: zh.search.from });
+    const from = await within(dialog).findByRole('combobox', { name: zh.search.from });
     await waitFor(() => expect(from).toHaveFocus());
     expect(new URLSearchParams(searchStr()).get('module')).toBe('route');
     // Without a connected route service the panel says so instead of inventing routes.
-    expect(dialog).toHaveTextContent(ROUTE_COPY['zh-CN'].state.engineMissing);
+    await waitFor(() => expect(dialog).toHaveTextContent(ROUTE_COPY['zh-CN'].state.engineMissing));
   });
 
   it('shows a Phase 1 free-text link in the dock without treating it as a place', async () => {

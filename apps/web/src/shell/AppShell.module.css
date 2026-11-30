@@ -17,6 +17,11 @@
   --sk-drawer-width: var(--sk-dock-width);
 }
 
+/* Route compares itineraries side by side, so its panel is wider than the dock. */
+.shell[data-module="route"] .modulePanel {
+  --sk-drawer-width: min(46rem, calc(100vw - 2rem));
+}
+
 .eyebrow {
   display: inline-flex;
   align-items: center;

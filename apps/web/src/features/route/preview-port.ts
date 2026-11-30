@@ -28,9 +28,10 @@ import {
   type TicketType,
 } from '@senkiro/contracts';
 import type { RouteService } from '../../slots/slots.tsx';
+import { ROUTE_PREVIEW_GLOBAL } from './lazy-route-service.ts';
 import { type RouteMessagePort, routeServiceFromPort } from './route-client.ts';
 
-export const ROUTE_PREVIEW_GLOBAL = '__SENKIRO_ROUTE_PREVIEW__';
+export { ROUTE_PREVIEW_GLOBAL };
 
 export interface RouteScenarioPlan {
   /** `SkId` of the origin / destination place (station, complex or area). */

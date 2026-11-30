@@ -6,7 +6,7 @@
 import type { RoutePlanResult, RouteQuery } from '@senkiro/contracts';
 import { useEffect, useState } from 'react';
 import type { RouteService } from '../../slots/slots.tsx';
-import { isRouteServiceError } from './route-client.ts';
+import { isRouteServiceError } from './route-errors.ts';
 import { queryKey } from './route-query.ts';
 
 export type RoutePlanState =

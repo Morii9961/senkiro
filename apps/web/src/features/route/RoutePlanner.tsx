@@ -15,6 +15,7 @@ import styles from './route.module.css';
 import { ROUTE_COPY, type RouteCopy } from './route-messages.ts';
 import { useRoutePlaces } from './route-places.ts';
 import {
+  queryKey,
   routeQueryOf,
   ticketTypeOf,
   timeModeOf,
@@ -189,6 +190,7 @@ export function RoutePlanner() {
         hasQuery={query !== null}
         samePlace={query !== null && search.from === search.to}
         plan={plan}
+        planKey={queryKey(query)}
         today={today}
       />
     </div>
@@ -202,6 +204,8 @@ interface PlannerBodyProps {
   hasQuery: boolean;
   samePlace: boolean;
   plan: ReturnType<typeof useRoutePlan>;
+  /** Key of the query on screen; a result for an older query is never shown. */
+  planKey: string;
   today: string;
 }
 
@@ -212,6 +216,7 @@ function PlannerBody({
   hasQuery,
   samePlace,
   plan,
+  planKey,
   today,
 }: PlannerBodyProps) {
   const { routeService } = useShellSlots();
@@ -238,7 +243,7 @@ function PlannerBody({
       </p>
     );
   }
-  if (plan.status === 'loading' || plan.status === 'idle') {
+  if (plan.status === 'loading' || plan.status === 'idle' || plan.key !== planKey) {
     return (
       <p className={styles.notice} role="status" data-route-state="planning">
         {copy.state.planning}
