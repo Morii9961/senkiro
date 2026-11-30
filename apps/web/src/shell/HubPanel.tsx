@@ -1,9 +1,11 @@
 import { resolveLocalizedName } from '@senkiro/contracts';
+import { atlasLineForHubLine } from '@senkiro/data-kansai/hub-lines';
 import { DrawerPanel } from '@senkiro/ui-kit';
 import type { ReactNode } from 'react';
 import { useAppSearch, useMessages, useUpdateSearch } from '../app/hooks.ts';
 import { getHub } from '../data/hubs.ts';
 import { SlotBoundary, useShellSlots } from '../slots/slots.tsx';
+import { useShellUi } from '../state/ui-store.ts';
 import styles from './HubPanel.module.css';
 
 export interface HubPanelProps {
@@ -14,11 +16,16 @@ export interface HubPanelProps {
  * Right-side hub preview (bottom sheet on phones). Umeda/Shinjuku mount the
  * `stationExplorer` slot once the coordinator connects `@senkiro/station-3d`; Kyoto stays
  * an honest Phase 1 placeholder even when the slot exists, because it has no data yet.
+ *
+ * The slot boundary is keyed by hub, so an error in one hub never sticks to the next one.
+ * An external line picked inside the hub opens the Atlas line entry (spec §5.2.3) and keeps
+ * this preview open, so the user can come back to the same level and selection.
  */
 export function HubPanel({ container }: HubPanelProps) {
   const search = useAppSearch();
   const m = useMessages();
   const update = useUpdateSearch();
+  const setPanelOpen = useShellUi((state) => state.setPanelOpen);
   const { stationExplorer: StationExplorer } = useShellSlots();
   if (search.hub === undefined) {
     return null;
@@ -41,6 +48,7 @@ export function HubPanel({ container }: HubPanelProps) {
   } else {
     body = (
       <SlotBoundary
+        key={hub.id}
         fallback={<p className={styles.placeholder}>{m.hubs.slotError}</p>}
         loading={<p className={styles.placeholder}>{m.hubs.loading}</p>}
       >
@@ -54,6 +62,16 @@ export function HubPanel({ container }: HubPanelProps) {
           onLevelChange={(level) => update({ level: level ?? undefined })}
           onSelectionChange={(selection) => update({ selection: selection ?? undefined })}
           onStepFreeChange={(stepFree) => update({ stepFree: stepFree ? true : undefined })}
+          onNavigateExternalLine={(lineId) => {
+            setPanelOpen(true);
+            // Platform service names (e.g. 埼京線) resolve to the registered atlas line.
+            update({
+              module: 'atlas',
+              line: atlasLineForHubLine(lineId),
+              station: undefined,
+              complex: undefined,
+            });
+          }}
         />
       </SlotBoundary>
     );

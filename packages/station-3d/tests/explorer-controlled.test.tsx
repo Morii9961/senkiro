@@ -1,7 +1,13 @@
 // @vitest-environment jsdom
 import { act } from 'react';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import {
+  kyotoHubDataset,
+  shinjukuHubDataset,
+  umedaHubDataset,
+} from '../../data-stations/src/index.ts';
 import { floorForLevelParam, levelParamForFloor, StationExplorer } from '../src/index.ts';
+import { StationSceneController } from '../src/scene/StationSceneController.ts';
 import { fixtureHub, lv, pl } from './fixtures.ts';
 import { render } from './render.tsx';
 
@@ -21,6 +27,8 @@ function choose(root: HTMLElement, position: number, id: string) {
   select.value = id;
   act(() => select.dispatchEvent(new Event('change', { bubbles: true })));
 }
+
+afterEach(() => vi.restoreAllMocks());
 
 const plan = (root: HTMLElement) => root.querySelector('[data-station-plan-2d]');
 
@@ -90,6 +98,57 @@ describe('StationExplorer controlled view state', () => {
     expect(plan(container)?.getAttribute('data-floor')).toBe('-2');
     expect(onLevelChange).toHaveBeenCalledTimes(1);
     unmount();
+  });
+
+  it('restores the default exploded view after an externally selected floor', () => {
+    const getState = StationSceneController.prototype.getState;
+    vi.spyOn(StationSceneController.prototype, 'getState').mockImplementation(function (
+      this: StationSceneController,
+    ) {
+      return { ...getState.call(this), webglAvailable: true };
+    });
+    const dataset = fixtureHub();
+    const view = (level: string | null) => (
+      <StationExplorer dataset={dataset} locale="en" level={level} />
+    );
+    const { container, rerender, unmount } = render(view(null));
+    const exploded = button(container, 'Explode levels');
+    expect(exploded.getAttribute('aria-pressed')).toBe('true');
+    act(() => exploded.click());
+    expect(exploded.getAttribute('aria-pressed')).toBe('false');
+
+    rerender(view('B1F'));
+    expect(exploded.getAttribute('aria-pressed')).toBe('false');
+    rerender(view(null));
+    expect(exploded.getAttribute('aria-pressed')).toBe('true');
+    expect(button(container, 'All floors').getAttribute('aria-pressed')).toBe('true');
+    unmount();
+  });
+
+  it('opens Shinjuku as a compact stack and Kyoto and Umeda exploded', () => {
+    const getState = StationSceneController.prototype.getState;
+    vi.spyOn(StationSceneController.prototype, 'getState').mockImplementation(function (
+      this: StationSceneController,
+    ) {
+      return { ...getState.call(this), webglAvailable: true };
+    });
+    for (const [dataset, pressed, title] of [
+      [shinjukuHubDataset, 'false', '轴测 · 全部楼层'],
+      [kyotoHubDataset, 'true', '轴测 · 全部楼层 (展开)'],
+      [umedaHubDataset, 'true', '轴测 · 全部楼层 (展开)'],
+    ] as const) {
+      const { container, unmount } = render(<StationExplorer dataset={dataset} locale="zh-CN" />);
+      const exploded = button(container, '分层展开');
+      expect(exploded.getAttribute('aria-pressed'), dataset.complex.id).toBe(pressed);
+      expect(container.textContent).toContain(title);
+      // Choosing «all floors» from a floor returns to the complex's default.
+      act(() => button(container, 'B1F').click());
+      act(() => button(container, '全部楼层').click());
+      expect(exploded.getAttribute('aria-pressed')).toBe(pressed);
+      act(() => exploded.click());
+      expect(exploded.getAttribute('aria-pressed')).toBe(pressed === 'true' ? 'false' : 'true');
+      unmount();
+    }
   });
 
   it('falls back to all floors for an unknown level instead of guessing', () => {

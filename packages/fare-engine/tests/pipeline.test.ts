@@ -126,6 +126,46 @@ describe('Regional fare pipeline', () => {
     });
   });
 
+  it.each([
+    [
+      { status: 'UNSUPPORTED', reason: 'Refused by the route hook' },
+      'UNSUPPORTED',
+      'Refused by the route hook',
+    ],
+    [{ status: 'UNSUPPORTED' }, 'ERROR', 'Invalid route preference rejection'],
+    [
+      { status: 'UNSUPORTED', reason: 'Typo', allowShinkansen: true },
+      'ERROR',
+      'Invalid route preference rejection',
+    ],
+    [
+      { status: 'OK', reason: 'No refusal', viaStationIds: [] },
+      'ERROR',
+      'Invalid route preference rejection',
+    ],
+    [{ status: undefined, allowLocalLines: true }, 'ERROR', 'Invalid route preference rejection'],
+  ] as const)(
+    'fails closed before pricing a status-bearing hook result %j',
+    (outcome, status, reason) => {
+      const pack = createKantoJrRulePack({ trackGraph: graph, fareRuleGraph });
+      const evaluate = vi.fn(pack.evaluate);
+      const resolveRoutePreference = () =>
+        outcome as ReturnType<NonNullable<RegionalFareRulePack['resolveRoutePreference']>>;
+      const quote = calculateFareQuote(
+        request,
+        createFareEngineContext(graph, [{ ...pack, evaluate, resolveRoutePreference }]),
+      );
+      expect(quote).toMatchObject({
+        status,
+        totalAmountYen: null,
+        breakdown: [],
+        actualPath: null,
+      });
+      expect(quote.statusReason).toContain(reason);
+      expect(evaluate).not.toHaveBeenCalled();
+    },
+  );
+
   it('converts dishonest tariff results and provider exceptions into honest errors', () => {
     const pack = createKantoJrRulePack({ trackGraph: graph, fareRuleGraph });
     for (const lookup of [

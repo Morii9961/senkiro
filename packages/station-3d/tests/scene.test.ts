@@ -1,8 +1,19 @@
 // @vitest-environment jsdom
-import { BoxGeometry, InstancedMesh, MeshLambertMaterial, type Scene } from 'three';
+import {
+  BoxGeometry,
+  Color,
+  InstancedMesh,
+  Matrix4,
+  MeshStandardMaterial,
+  type Scene,
+  Vector3,
+} from 'three';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { buildIndoorGraph } from '../src/graph/build.ts';
+import { findStationRoute } from '../src/route/search.ts';
 import { StationSceneController } from '../src/scene/StationSceneController.ts';
-import { fixtureHub, pl } from './fixtures.ts';
+import { STATION_PALETTES } from '../src/theme.ts';
+import { COMPLEX, fixtureHub, pl } from './fixtures.ts';
 
 const gpu = vi.hoisted(() => ({
   render: vi.fn(),
@@ -77,7 +88,7 @@ describe('StationSceneController', () => {
     scene.dispose();
   });
 
-  it('coalesces invalidations into one instanced draw and stays idle afterwards', () => {
+  it('coalesces invalidations into batched draws and stays idle afterwards', () => {
     const { scene, raf, tick, host } = setup();
     const hub = fixtureHub();
     scene.setDataset(hub);
@@ -99,10 +110,63 @@ describe('StationSceneController', () => {
     expect(gpu.render).toHaveBeenCalledTimes(1);
     const world = gpu.render.mock.calls[0]?.[0] as Scene;
     const meshes = world.children.filter((object) => object instanceof InstancedMesh);
-    expect(meshes).toHaveLength(1);
-    expect(meshes[0]?.count).toBe(scene.getStats().instances);
+    const rendered = meshes.filter(({ name }) => name !== 'selection outline');
+    expect(rendered.length).toBeLessThanOrEqual(3);
+    expect(meshes.map(({ name }) => name)).not.toContain('ghost');
+    expect(rendered.reduce((total, mesh) => total + mesh.count, 0)).toBe(
+      scene.getStats().instances,
+    );
+    const outline = meshes.find(({ name }) => name === 'selection outline');
+    const architecture = meshes.find(({ name }) => name === 'architecture');
+    if (!outline || !architecture) {
+      throw new Error('Expected the selected deck outline and architecture');
+    }
+    const transform = new Matrix4();
+    outline.getMatrixAt(0, transform);
+    const selectedCenter = new Vector3().setFromMatrixPosition(transform);
+    const placeCenter = new Vector3();
+    const matching = Array.from({ length: architecture.count }, (_, index) => index).find(
+      (index) => {
+        architecture.getMatrixAt(index, transform);
+        return placeCenter.setFromMatrixPosition(transform).equals(selectedCenter);
+      },
+    );
+    expect(matching).toBeDefined();
+    const actual = new Color();
+    architecture.getColorAt(matching ?? 0, actual);
+    const { unpaid, selection } = STATION_PALETTES.dark;
+    expect(actual.getHexString()).toBe(
+      new Color(unpaid).lerp(new Color(selection), 0.55).getHexString(),
+    );
     scene.setSelection(pl('hall'));
     expect(raf.size).toBe(0);
+    scene.dispose();
+  });
+
+  it('focuses the two floors of a vertical step and one floor for a same-level step', () => {
+    const { scene } = setup();
+    const hub = fixtureHub();
+    const route = findStationRoute(buildIndoorGraph(hub), {
+      complexId: COMPLEX,
+      fromPlaceId: pl('entrance'),
+      toPlaceId: pl('a-plat'),
+      mode: 'step_free',
+    });
+    if (!route.reachable) {
+      throw new Error('Expected fixture elevator route');
+    }
+    scene.setDataset(hub);
+    scene.setRoute(route);
+    const lift = route.steps.find(({ kind }) => kind === 'elevator');
+    if (!lift) {
+      throw new Error('Expected elevator step');
+    }
+    scene.focusStep(lift.index);
+    expect(scene.getState().visibleLevels).toEqual([0, -1]);
+    scene.focusStep(0);
+    expect(scene.getState().visibleLevels).toEqual([0]);
+    scene.focusStep(null);
+    expect(scene.getState().visibleLevels).toBeNull();
     scene.dispose();
   });
 
@@ -158,15 +222,16 @@ describe('StationSceneController', () => {
     const { scene, raf, host } = setup();
     const instances = vi.spyOn(InstancedMesh.prototype, 'dispose');
     const geometry = vi.spyOn(BoxGeometry.prototype, 'dispose');
-    const material = vi.spyOn(MeshLambertMaterial.prototype, 'dispose');
+    const material = vi.spyOn(MeshStandardMaterial.prototype, 'dispose');
     scene.setDataset(fixtureHub());
     scene.setActiveLevel(0);
-    expect(instances).toHaveBeenCalledTimes(1);
+    const rebuilt = instances.mock.calls.length;
+    expect(rebuilt).toBeGreaterThan(0);
     scene.dispose();
     scene.dispose();
-    expect(instances).toHaveBeenCalledTimes(2);
-    expect(geometry).toHaveBeenCalledTimes(1);
-    expect(material).toHaveBeenCalledTimes(1);
+    expect(instances.mock.calls.length).toBeGreaterThan(rebuilt);
+    expect(geometry.mock.calls.length).toBeGreaterThanOrEqual(1);
+    expect(material).toHaveBeenCalledTimes(2);
     expect(gpu.release).toHaveBeenCalledTimes(1);
     expect(gpu.loseContext).toHaveBeenCalledTimes(1);
     expect(host.children).toHaveLength(0);

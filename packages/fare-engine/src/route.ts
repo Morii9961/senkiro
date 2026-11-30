@@ -78,8 +78,10 @@ export function resolveActualPath(
     : (request.routePreference ?? 'shortest');
   const routing =
     pack.resolveRoutePreference?.({ ...request, routePreference: preference }) ?? null;
-  if (isFareRuleRejection(routing)) {
-    return routing;
+  if (typeof routing === 'object' && routing !== null && 'status' in routing) {
+    return isFareRuleRejection(routing)
+      ? routing
+      : { status: 'ERROR', reason: 'Invalid route preference rejection from the rule pack.' };
   }
   const search = toTrackSearchOptions(routing);
   if (preference.startsWith('pack:') && !routing && !request.viaStationIds?.length) {

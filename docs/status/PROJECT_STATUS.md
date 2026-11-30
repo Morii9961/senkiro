@@ -1,10 +1,10 @@
 # SENKIRO 项目状态
 
-快照时间：2026-11-28T19:20:00+08:00 · 协议 1.1 · 项目 ID `senkiro.main` · 报告：Claude（临时主控，代 Gemini 值守）
+快照时间：2026-11-30T19:00:00+08:00 · 协议 1.1 · 项目 ID `senkiro.main` · 报告：Claude（`P1-Coord` 总控调度，接替 Gemini）
 
-代码基线：`integration/phase-0@eb77275`（P0-W2 合入点）→ 本快照提交后以 `--no-ff` 合并进 `main`。阶段：**Exit Gate 0 通过，Phase 0 收官**（`phase_0_exit_gate_passed`）。整体进度不估算。
+代码基线：`integration/phase-1@ac29690` → 以 `--no-ff` 合并进 `main` 并推送 `origin/main`。阶段：**Phase 1 收官，Exit Gate 1 通过**（`phase_1_exit_gate_passed`）。整体进度不估算。
 
-**Phase 0 全部五条分支（`P0-W0`、`P0-S1`、`P0-S2`、`P0-S3`、`P0-W2`）已验收合入 `integration/phase-0`。** 主控在集成分支合入 `P0-W2` 后清除全部 `dist/` 与独立 Turbo 缓存，`TURBO_FORCE=true` 复跑：Biome 201 文件 0 错误 0 警告，8 个项目 typecheck 与构建全部通过，全仓 **307 项单测**全绿（`contracts` 83 + `domain-core` 47 + `fare-engine` 40 + `local-db` 12 + `station-3d` 49 + `data-stations` 8 + `ui-kit` 27 + `web` 41），Playwright Exit Gate 0 E2E **10/10** 通过（Chromium 156 headless，WebGL 走真实硬件 GPU：RTX 4080 / D3D11，非软件渲染）。
+**Phase 1 全部 6 个单元已核验合入，Exit Gate 1 五项全部通过。** 最后合入的 `P1-W2` 完成了契约 §7.2 防误并说明三语、Atlas 接入 `@senkiro/data-kansai` 正式数据与 `.pmtiles` 瓦片、京都 3D 枢纽激活与 Exit Gate 1 多浏览器 E2E。主控在 `ac29690` 清缓存复跑：Biome 337 文件 0 错 0 警，10 个项目 typecheck / build 全部通过，全仓 544/544 单测，`data:build` 可复现，Playwright 85/85（Chromium 硬件 GPU 44、SwiftShader 软件渲染 7、Firefox 17、WebKit 17）。逐项判定见 [Phase 1 README §5.7](../dispatch/phase-1/README.md)。
 
 ## 里程碑
 
@@ -15,33 +15,22 @@
 | `lab_b_archive` | Lab B 归档：`lab/b-umeda-3d@b2ed773` | 完成 | 仓库证据 + 自报告（保留 `umeda-*` 未动） | 已收口归档 |
 | `lab_c_archive` | Lab C 归档：`lab/c-shinjuku-3d@19b2daa` | 完成 | 仓库证据 + 自报告 | 已收口归档 |
 | `lab_scores` | 三原型归档评审（`docs/lab-reports/scores.md`） | 完成 | 仓库证据 | 不需要 |
-| `p0_w0_contracts` | Wave 0：Monorepo 根骨架与 `@senkiro/contracts` | 完成 | 主控合入 + 实测 75/75 | 已验收合入 |
-| `p0_s1_domain_sqlite` | Wave 1 (`P0-S1`)：`domain-core` (47/47) + `fare-engine` (40/40) + `local-db` (12/12) | 完成 | 主控合入 + 全仓实测通过 | 已验收合入 |
-| `p0_s2_station_3d` | Wave 1 (`P0-S2`)：命令式 Three.js `station-3d` + `data-stations` | 完成 | 主控合入 + 601,364 节点对核验 | 已验收合入 |
-| `p0_s3_ui_web_shell` | Wave 1 (`P0-S3`)：`ui-kit` (27/27) + `apps/web` 三语全屏壳 | 完成 | 主控合入 + 全仓实测通过 | 已验收合入 |
-| `p0_w2_exit_gate` | Wave 2 (`P0-W2`)：契约上提、`apps/web` 槽位接线与 Playwright Exit Gate 0 E2E | **完成** | **主控合入 `eb77275` + 全仓 307/307 + E2E 10/10 复跑** | **已验收合入** |
-| `exit_gate_0` | Exit Gate 0：`integration/phase-0` 合并进 `main` | **完成** | 本快照随合并提交进入 `main` | 已验收 |
-
-## P0-W2 验收要点
-
-- `ownedPaths` 核验：`git diff --name-only b413683...46df3be` 共 39 个文件，全部落在派单书白名单内；根 `package.json` 仅新增 `test:e2e` 别名。`git ls-tree` 未发现密钥、`.env` 或 `data/raw/`。
-- 契约：`StationHubDataset.planNorth?`、六个可选运价规则包钩子与 `TariffProvider.sourceIds?` 上提至 `@senkiro/contracts`，契约包仍只依赖 `zod`，`DOMAIN_CONTRACT_VERSION` 保持 `'1.0'`。
-- Web：梅田 / 新宿按需懒加载，`level` / `selection` / `stepFree` 与 URL 双向同步；京都保持 Phase 1 诚实占位且零数据请求；Profile / Journey 探针真实打开浏览器 SQLite（OPFS `sahpool`，缺 `createSyncAccessHandle` 时降级 `memory-fallback`）。
-- 修复既有缺陷（部分）：生产构建缺失全部 `--sk-*` 设计令牌。`apps/web/src/main.tsx` 显式导入 `tokens.css` 规避，主控复核生产 CSS 含 62 个令牌定义（深色 `#181c22` / 浅色 `#f4f1ea`）。**同一机制下 `ui-kit` 的 `base.css` 仍被丢弃**：主控在 `vite preview` 实测生产页 `body` 留 8px 边距并出现纵向滚动、`box-sizing` 为 `content-box`、按钮字体回退 Arial、无 `:focus-visible` 焦点框。页面可用，未违反 Exit Gate 0 条款，判定不阻断合入，列为 Phase 1 首要待办。
-- 主控四路只读代码审查（契约 / station-3d / Web 接线 / E2E 与构建配置）：无阻断项；3 项应在 Phase 1 修复、10 项小问题，清单见 [Phase 0 派单总览 §4](../dispatch/phase-0/README.md#4-p0-w2-验收审查遗留项移交-phase-1)。契约文档漂移已由主控在 `docs/01-domain-contract-v1.0.md` §7 补记。
+| `exit_gate_0` | Exit Gate 0：Phase 0 全部五分支合入 `main@0f7b764`（307/307 单测 + 10/10 E2E） | 完成 | 主控复跑验证 | 已验收 |
+| `p1_coord_spec_dispatch` | Phase 1 Wave 0 (`P1-Coord`)：冻结关西 ID / PMTiles / 许可规范并发布 Wave 1/2 派单体系 | 完成 | `docs/02-phase1-atlas-spec.md` + `docs/dispatch/phase-1/README.md` | 不需要 |
+| `p1_s1_data_kansai` | Wave 1 (`P1-S1`)：`data-pipeline` + `data-kansai`（8 社 + `.pmtiles` + 关东预览） | 完成（`0f1e70e`） | 主控复跑 384/384 + 数据重建逐字节一致；[报告](../dispatch/reports/p1-s1-data-kansai.md) | 已验收（数据导出抽查） |
+| `p1_s2_atlas_ui` | Wave 1 (`P1-S2`)：`SENKIRO Atlas` MapLibre UI + `ui-kit/base.css` 与 Web 修复 | 完成（`82ea02a`） | 主控复跑 364/364 + 20/20 E2E；[报告](../dispatch/reports/p1-s2-atlas-ui.md) | 已验收（E2E 截图目视） |
+| `p1_s3_station_kyoto` | Wave 1 (`P1-S3`)：京都四社复合体 3D/2D 数据包 + Worker/Engine 加固 + 统一风格 | **完成**（`8d94f82`） | 主控复跑 486/486 + 20/20 E2E；[报告](../dispatch/reports/p1-s3-station-kyoto.md)；[第三轮指南](../dispatch/phase-1/p1-s3-sol-round3-guide.md)；[风格定稿](../design/station-style-v1.md) | Morii 退回第二轮；第三轮经 Opus 验收与主控截图目视 |
+| `p1_w2_exit_gate_1` | Wave 2 (`P1-W2`)：跨包接线、京都激活、防误并说明三语与 Exit Gate 1 多浏览器 E2E | **完成**（`ac29690`） | 主控复跑 544/544 + E2E 85/85；[报告](../dispatch/reports/p1-w2-exit-gate.md) | 已验收（截图目视） |
+| `p1_s4_station_polish` | Wave 2 (`P1-S4`)：三枢纽站内事实核查、R1 乘客命名、`isKyoto` 收口与 3D/2D 收尾 | **完成**（`30a63d9`） | 主控复跑 503/503 + 20/20 E2E，`SkId` 与接口零变化；[报告](../dispatch/reports/p1-s4-station-polish.md) | 已验收（截图目视） |
+| `exit_gate_1` | Exit Gate 1：Phase 1 全部单元合入，`integration/phase-1` 以 `--no-ff` 并入 `main` | **完成** | [README §5.7](../dispatch/phase-1/README.md) 逐项判定 | 已验收 |
 
 ## 下一步
 
-1. **Phase 1 Wave 0（`P1-Coord`）**：创建 `integration/phase-1`（基于合并后的 `main`），冻结关西 ID 注册表（`sk:complex:osaka-umeda`、`sk:complex:kyoto` 等）、`PMTiles` 图层规范与数据源许可矩阵，生成 `docs/dispatch/phase-1/` 下 `P1-S1`（京阪神数据 `[REP-02]`）、`P1-S2`（Atlas UI）、`P1-S3`（京都站 `[REP-01]`）三份派单书。
-2. **P0 遗留待办（并入 Phase 1 派单，详单见派单总览 §4）**：
-   - `ui-kit` 生产 CSS：`index.ts` 在 `"sideEffects": ["**/*.css"]` 下被视为无副作用，入口的 `tokens.css` 与 `base.css` 均被丢弃；需让 ui-kit 暴露并保留 `base.css`（或改为显式样式入口）并由 `apps/web` 导入。
-   - 窄屏 E2E（#7–#10）只比较根元素 `scrollWidth`，而壳层全部 `position: fixed`，无法失败；需改为元素级边界检查。
-   - 探针 `memory-fallback` 文案一律称“浏览器不支持 OPFS”，跨标签页占用句柄时归因错误。
-   - E2E 浏览器覆盖：Firefox、WebKit 及无 GPU 的软件渲染路径尚未实测。
-   - 探针自检行写入真实 `ride_records`（标记 `synthetic`，可一键清空）；Phase 3 `journey-store` 统计须排除 `dataNature: 'synthetic'`。
+1. **Phase 2 Wave 0（`P2-Coord`）**：基于新的 `main` 创建 `integration/phase-2`，冻结 `RouteQuery / RouteItinerary / FareBreakdown` 等路由与运价契约及 Web Worker 通信协议，发布 `P2-S1`（RAPTOR/CSA 路由引擎）、`P2-S2`（关西多社运价包）、`P2-S3`（出行规划与比价 UI）派单书。契约代码改动需另开工作树执行（主控只写文档）。
+2. Phase 1 遗留事项（`local-db` 控制台日志、关东合成运价来源、地图版面、Playwright Chromium 重装、数据核查）见 [README §5.8](../dispatch/phase-1/README.md)，按归属并入 Phase 2 派单书或后续数据任务。
+3. 清理已合入的 Phase 1 工作树与分支（需 Morii 确认）。
 
 ## 依据与验证范围
 
-- 2026-11-28 `P0-W2` 合入验证：在 `E:\SENKIRO\worktrees\integration-phase-0`（`eb77275`）执行 `pnpm install --offline --frozen-lockfile`，删除全部 `dist/` 与独立 `TURBO_CACHE_DIR`，`TURBO_FORCE=true` 实跑 `pnpm check && pnpm build && pnpm test`（各 `8/8`、`8/8`、`14/14` 任务，`0 cached`），以及 PowerShell 下 `pnpm --filter @senkiro/web test:e2e`（`10 passed`），全部退出码 `0`。
-- 未覆盖：Firefox / WebKit、软件渲染 WebGL、真实帧率基准。
-- 证据路径见 [project-status.json](./project-status.json) 的 `evidence_refs` 与 [P0-W2 交接报告](../dispatch/reports/p0-w2-exit-gate.md)。
+- 本轮在 `integration/phase-1@ac29690` 实跑：`pnpm install --offline --frozen-lockfile`、`pnpm check --force`、`pnpm build --force`、`pnpm test --force`（544/544）、`pnpm --filter @senkiro/data-kansai data:build`（输出与入库一致）、`pnpm --filter @senkiro/web test:e2e`（85/85，7.1 分钟，端口 27429），并目视简中地图字形、真实瓦片渲染与京都 Web 3D 截图。
+- 证据路径见 [project-status.json](./project-status.json) 与 [Phase 1 README §5](../dispatch/phase-1/README.md)。

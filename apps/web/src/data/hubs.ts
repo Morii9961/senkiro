@@ -2,10 +2,12 @@
  * Hub quick-entry catalogue (decision D-02: Umeda + Kyoto in Kansai, Shinjuku in Kanto).
  *
  * Only place names live here; no station, platform or structure facts. `status` records
- * honestly whether in-station data can be shown in Phase 0:
+ * honestly whether in-station data can be shown:
  * - `station-3d`: a schematic in-station dataset is published in `@senkiro/data-stations`
- *   and shown through the `stationExplorer` slot (wired in P0-W2).
- * - `phase-1-placeholder`: no data yet (Kyoto is built in Phase 1).
+ *   and shown through the `stationExplorer` slot (Umeda / Shinjuku since P0-W2, Kyoto since
+ *   P1-W2).
+ * - `phase-1-placeholder`: no in-station data yet; the panel shows an honest placeholder and
+ *   loads nothing. No hub uses it after P1-W2, but a future hub starts here.
  */
 import {
   APP_HUBS,
@@ -33,7 +35,7 @@ const NAMES: Readonly<Record<AppHub, LocalizedNames>> = {
 
 const STATUS: Readonly<Record<AppHub, HubStatus>> = {
   umeda: 'station-3d',
-  kyoto: 'phase-1-placeholder',
+  kyoto: 'station-3d',
   shinjuku: 'station-3d',
 };
 

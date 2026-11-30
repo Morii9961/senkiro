@@ -4,6 +4,7 @@
  */
 import type { BaseEntity, DataNature, Provenance, SourceRecord } from './base.ts';
 import type { SkId } from './ids.ts';
+import type { LocalizedNames } from './locale.ts';
 
 /** `[lon, lat]` in WGS 84. */
 export type LonLat = [number, number];
@@ -82,7 +83,15 @@ export interface Station extends BaseEntity<'station'> {
 export interface StationComplexExclusion {
   name: string;
   stationId?: SkId<'station'>;
+  /** Original explanation (any language). Still required; shown when `reasonNames` is absent or all-null. */
   reason: string;
+  /**
+   * Trilingual explanation of the exclusion (Domain Contract §7.2, optional Phase 1 addition).
+   * Descriptive prose, not a proper name, so `ja_kana` is always `null`. Display it through
+   * `resolveLocalizedName(reasonNames, locale)`. Station names inside must use verified
+   * translations (otherwise the Japanese original), and distances / bearings must match `reason`.
+   */
+  reasonNames?: LocalizedNames;
 }
 
 export interface StationComplex extends BaseEntity<'complex'> {

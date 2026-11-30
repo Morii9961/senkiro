@@ -1,6 +1,8 @@
 // @vitest-environment jsdom
+import { readFileSync } from 'node:fs';
 import { act } from 'react';
 import { describe, expect, it, vi } from 'vitest';
+import { kyotoHubDataset } from '../../data-stations/src/kyoto.ts';
 import { StationExplorer } from '../src/index.ts';
 import { fixtureHub, pl } from './fixtures.ts';
 import { render } from './render.tsx';
@@ -23,6 +25,42 @@ function choose(root: HTMLElement, position: number, id: string) {
 }
 
 describe('StationExplorer', () => {
+  it('groups Kyoto passenger endpoints by station and excludes landings and roadways', () => {
+    const dataset = kyotoHubDataset;
+    const view = render(<StationExplorer dataset={dataset} locale="en" />);
+    const options = view.container.querySelector('select')?.options;
+    expect(options).toBeDefined();
+    const groups = [...view.container.querySelectorAll('select:first-of-type optgroup')];
+    for (const station of dataset.stations) {
+      expect(groups.some((group) => group.getAttribute('label') === station.names.en)).toBe(true);
+    }
+    const excluded = new Set<string>(
+      dataset.places
+        .filter(({ kind, fareZone }) => kind === 'landing' || fareZone === 'roadway')
+        .map(({ id }) => id),
+    );
+    for (const option of options ?? []) {
+      expect(excluded.has(option.value)).toBe(false);
+      expect([...(option.textContent ?? '')].length).toBeLessThanOrEqual(40);
+    }
+    expect(view.container.querySelector('input[aria-label="Step-free"]')).not.toBeNull();
+    view.unmount();
+  });
+
+  it('uses the same station shell token values as the UI kit', () => {
+    const declarations = (path: string) =>
+      [
+        ...readFileSync(new URL(path, import.meta.url), 'utf8').matchAll(
+          /(--sk-[\w-]+)\s*:\s*([^;]+);/g,
+        ),
+      ]
+        .map(([, name, value]) => [name, value?.replace(/\s/g, '')].join(':'))
+        .sort();
+    expect(declarations('../src/ui/StationExplorer.module.css')).toEqual(
+      declarations('../../ui-kit/src/styles/tokens.css'),
+    );
+  });
+
   it('falls back to the plan and follows floor buttons and keyboard selection', () => {
     const onSelect = vi.fn();
     const { container, unmount } = render(
@@ -73,12 +111,12 @@ describe('StationExplorer', () => {
     rerender(<StationExplorer dataset={first} locale="zh-CN" theme="dark" />);
     expect(panel()?.getAttribute('data-theme')).toBe('dark');
     expect(panel()?.getAttribute('lang')).toBe('zh-Hans');
-    expect(container.textContent).toContain('无台阶');
+    expect(container.textContent).toContain('只走电梯');
     expect(container.querySelector('select')?.value).toBe(pl('hall'));
     rerender(<StationExplorer dataset={second} locale="ja" theme="dark" />);
     expect(panel()?.getAttribute('lang')).toBe('ja');
     expect(container.textContent).toContain('別の駅');
-    expect(container.textContent).toContain('段差なし');
+    expect(container.textContent).toContain('エレベーターのみ');
     expect(container.querySelector('select')?.value).toBe('');
     unmount();
   });

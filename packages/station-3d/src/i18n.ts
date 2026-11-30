@@ -24,6 +24,26 @@ const STRINGS = {
   view2d: { 'zh-CN': '平面图', ja: '平面図', en: 'Plan' },
   view3d: { 'zh-CN': '3D', ja: '3D', en: '3D' },
   north: { 'zh-CN': '北', ja: '北', en: 'N' },
+  planPlaces: { 'zh-CN': '本层地点', ja: 'このフロアの施設', en: 'Places on this floor' },
+  planHelp: {
+    'zh-CN': '滚轮缩放 · 拖动平移 · 双击复位',
+    ja: 'ホイールで拡大縮小 · ドラッグで移動 · ダブルクリックで全体表示',
+    en: 'Scroll to zoom · Drag to pan · Double-click to reset',
+  },
+  planSchematic: {
+    'zh-CN': '示意图，坐标非实测。',
+    ja: '模式図です。座標は実測ではありません。',
+    en: 'Schematic plan. Coordinates are not surveyed.',
+  },
+  mapLegend: { 'zh-CN': '图例', ja: '凡例', en: 'Legend' },
+  transfers: { 'zh-CN': '换乘', ja: '乗換', en: 'Transfers' },
+  derivedSchematic: { 'zh-CN': '推导 · 示意', ja: '派生・示意', en: 'Derived · schematic' },
+  schematicPassage: {
+    'zh-CN': '通道（走向示意）',
+    ja: '通路（経路は模式図）',
+    en: 'Passage (schematic alignment)',
+  },
+  section: { 'zh-CN': '区段', ja: '区画', en: 'Section' },
   northUnknown: {
     'zh-CN': '方位未核实',
     ja: '方位は未確認',
@@ -36,9 +56,35 @@ const STRINGS = {
   },
   route: { 'zh-CN': '站内路线', ja: '構内ルート', en: 'Indoor route' },
   from: { 'zh-CN': '起点', ja: '出発', en: 'From' },
+  departure: { 'zh-CN': '出发', ja: '出発', en: 'Start' },
+  arrival: { 'zh-CN': '到达', ja: '到着', en: 'Arrival' },
   to: { 'zh-CN': '终点', ja: '到着', en: 'To' },
   choosePlace: { 'zh-CN': '选择地点…', ja: '場所を選択…', en: 'Choose a place…' },
   standardMode: { 'zh-CN': '标准', ja: '標準', en: 'Standard' },
+  elevatorMode: { 'zh-CN': '只走电梯', ja: 'エレベーターのみ', en: 'Elevators only' },
+  publicAccess: {
+    'zh-CN': '公共通道及出入口',
+    ja: '共用通路・出入口',
+    en: 'Public passages and entrances',
+  },
+  verticalMoves: { 'zh-CN': '升降设施', ja: '昇降設備', en: 'Vertical facilities' },
+  unmeasuredWalk: {
+    'zh-CN': '距离 · 步行时间：未知（无实测数据）',
+    ja: '距離・徒歩時間：不明（実測データなし）',
+    en: 'Distance and walking time: unknown (unmeasured)',
+  },
+  showGuide: { 'zh-CN': '展开导视', ja: '案内を表示', en: 'Show guide' },
+  hideGuide: { 'zh-CN': '收起导视', ja: '案内を閉じる', en: 'Hide guide' },
+  axon: { 'zh-CN': '轴测', ja: '軸測図', en: 'Axonometric' },
+  explodedState: { 'zh-CN': '展开', ja: '展開', en: 'Exploded' },
+  routeLine: { 'zh-CN': '路线', ja: 'ルート', en: 'Route' },
+  zoomIn: { 'zh-CN': '放大', ja: '拡大', en: 'Zoom in' },
+  zoomOut: { 'zh-CN': '缩小', ja: '縮小', en: 'Zoom out' },
+  setStart: { 'zh-CN': '设为起点', ja: '出発に設定', en: 'Set as start' },
+  setEnd: { 'zh-CN': '设为终点', ja: '到着に設定', en: 'Set as destination' },
+  showFloor: { 'zh-CN': '显示此层', ja: 'このフロアを表示', en: 'Show this floor' },
+  operator: { 'zh-CN': '运营方', ja: '事業者', en: 'Operator' },
+  browseSteps: { 'zh-CN': '逐步查看', ja: 'ステップを表示', en: 'Walk through' },
   stepFreeMode: { 'zh-CN': '无台阶', ja: '段差なし', en: 'Step-free' },
   search: { 'zh-CN': '查找路线', ja: 'ルート検索', en: 'Find route' },
   clear: { 'zh-CN': '清除', ja: 'クリア', en: 'Clear' },
@@ -46,6 +92,8 @@ const STRINGS = {
   gatePasses: { 'zh-CN': '通过闸机', ja: '改札通過', en: 'Gates passed' },
   levelChanges: { 'zh-CN': '换层', ja: '階移動', en: 'Floor changes' },
   steps: { 'zh-CN': '步骤', ja: 'ステップ', en: 'Steps' },
+  previousStep: { 'zh-CN': '上一步', ja: '前のステップ', en: 'Previous step' },
+  nextStep: { 'zh-CN': '下一步', ja: '次のステップ', en: 'Next step' },
   distance: { 'zh-CN': '距离', ja: '距離', en: 'Distance' },
   duration: { 'zh-CN': '用时', ja: '所要時間', en: 'Walking time' },
   inferredLinks: { 'zh-CN': '推断连接', ja: '推定接続', en: 'Inferred links' },
@@ -119,6 +167,17 @@ export type UiStringKey = keyof typeof STRINGS;
 
 export function t(locale: Locale, key: UiStringKey): string {
   return STRINGS[key][locale];
+}
+
+/** Gate passes and level changes of a derived transfer (Lab B wording). */
+export function transferCost(locale: Locale, gates: number, levels: number): string {
+  if (locale === 'ja') {
+    return `改札 ${gates} · 階層移動 ${levels}`;
+  }
+  if (locale === 'en') {
+    return `${gates} gate${gates === 1 ? '' : 's'} · ${levels} level change${levels === 1 ? '' : 's'}`;
+  }
+  return `${gates} 次过闸 · ${levels} 次换层`;
 }
 
 const PLACE_KIND: Record<StationPlaceKind, Record<Locale, string>> = {

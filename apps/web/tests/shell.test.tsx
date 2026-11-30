@@ -278,10 +278,11 @@ describe('Route entry', () => {
 });
 
 describe('hub preview and slots', () => {
-  it('shows Kyoto as an honest Phase 1 placeholder', async () => {
+  it('treats Kyoto like the other hubs: waits for the station-3d slot, no placeholder', async () => {
     await renderApp('/?hub=kyoto');
     const dialog = await screen.findByRole('dialog', { name: '京都' });
-    expect(dialog).toHaveTextContent(zh.hubs.phase1Body);
+    expect(dialog).toHaveTextContent('@senkiro/station-3d');
+    expect(dialog).not.toHaveTextContent(zh.hubs.phase1Body);
   });
 
   it('shows Umeda as waiting for the station-3d slot, and closing clears the hub', async () => {
@@ -306,11 +307,12 @@ describe('hub preview and slots', () => {
     await waitFor(() => expect(searchStr()).toContain('level=2F'));
   });
 
-  it('never mounts the slot for Kyoto, which has no data yet', async () => {
-    const explorer = vi.fn(() => <p>should not render</p>);
+  it('mounts the slot for Kyoto now that its in-station data is published', async () => {
+    const explorer = vi.fn((props: { hub: string }) => <p>explorer for {props.hub}</p>);
     await renderApp('/?hub=kyoto', { stationExplorer: explorer });
-    await screen.findByRole('dialog', { name: '京都' });
-    expect(explorer).not.toHaveBeenCalled();
+    const dialog = await screen.findByRole('dialog', { name: '京都' });
+    expect(explorer).toHaveBeenCalled();
+    expect(dialog).toHaveTextContent('explorer for kyoto');
   });
 
   it('shows the local-db probe placeholder, then the provided probe', async () => {
