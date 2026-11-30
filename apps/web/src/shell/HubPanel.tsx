@@ -59,6 +59,8 @@ export function HubPanel({ container }: HubPanelProps) {
           level={search.level ?? null}
           selection={search.selection ?? null}
           stepFree={search.stepFree === true}
+          routeFromId={search.hubFrom ?? null}
+          routeToId={search.hubTo ?? null}
           onLevelChange={(level) => update({ level: level ?? undefined })}
           onSelectionChange={(selection) => update({ selection: selection ?? undefined })}
           onStepFreeChange={(stepFree) => update({ stepFree: stepFree ? true : undefined })}
@@ -82,7 +84,14 @@ export function HubPanel({ container }: HubPanelProps) {
       open
       onOpenChange={(open) => {
         if (!open) {
-          update({ hub: undefined, level: undefined, selection: undefined });
+          // Spec §7.2: closing a transfer guide returns to the itinerary; `plan` stays.
+          update({
+            hub: undefined,
+            hubFrom: undefined,
+            hubTo: undefined,
+            level: undefined,
+            selection: undefined,
+          });
         }
       }}
       side="right"

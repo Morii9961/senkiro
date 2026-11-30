@@ -1,9 +1,13 @@
-.card {
+.anchor {
   position: fixed;
   bottom: var(--sk-space-4);
   left: var(--sk-space-4);
   z-index: var(--sk-z-float);
   width: var(--sk-dock-width, 22rem);
+}
+
+.card {
+  width: 100%;
 }
 
 .list {
@@ -61,7 +65,7 @@
 }
 
 @media (max-width: 767px) {
-  .card {
+  .anchor {
     right: var(--sk-space-3);
     bottom: var(--sk-space-3);
     left: var(--sk-space-3);

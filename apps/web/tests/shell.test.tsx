@@ -304,6 +304,30 @@ describe('hub preview and slots', () => {
     await waitFor(() => expect(searchStr()).toContain('level=2F'));
   });
 
+  it('passes hubFrom / hubTo to the explorer and closes back to the itinerary (spec §7.2)', async () => {
+    const user = userEvent.setup();
+    seenExplorerProps.length = 0;
+    const plan = 'itin-0a1b2c3d4e5f6071';
+    const { searchStr } = await renderApp(
+      `/?module=route&hub=kyoto&hubFrom=sk:place:kyoto:jr-west-platform-4-5&hubTo=sk:place:kyoto:subway-platform&stepFree=true&plan=${plan}`,
+      { stationExplorer: FakeExplorer },
+    );
+    const dialog = await screen.findByRole('dialog', { name: '京都' });
+    expect(seenExplorerProps.at(-1)).toMatchObject({
+      hub: 'kyoto',
+      stepFree: true,
+      routeFromId: 'sk:place:kyoto:jr-west-platform-4-5',
+      routeToId: 'sk:place:kyoto:subway-platform',
+    });
+    await user.click(within(dialog).getByRole('button', { name: '关闭' }));
+    await waitFor(() => expect(new URLSearchParams(searchStr()).get('hub')).toBeNull());
+    const params = new URLSearchParams(searchStr());
+    expect(params.get('hubFrom')).toBeNull();
+    expect(params.get('hubTo')).toBeNull();
+    expect(params.get('module')).toBe('route');
+    expect(params.get('plan')).toBe(plan);
+  });
+
   it('mounts the slot for Kyoto now that its in-station data is published', async () => {
     const explorer = vi.fn((props: { hub: string }) => <p>explorer for {props.hub}</p>);
     await renderApp('/?hub=kyoto', { stationExplorer: explorer });
