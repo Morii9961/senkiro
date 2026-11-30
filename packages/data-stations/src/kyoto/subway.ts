@@ -3,7 +3,7 @@ import { hachijoUnderpass, kotochika, subwayPublic } from './public-bus.ts';
 import { names, subwayAccess, subwayDoorDate, subwayDoors, subwayMap } from './sources.ts';
 
 export const subway = sector([subwayMap.id, subwayAccess.id]);
-const { area, bank, gate } = subway;
+const { area, bank, gate, qualify } = subway;
 const paid = 'paid:kyoto-subway';
 const southbound = service(
   'kyoto-subway-karasuma',
@@ -129,3 +129,12 @@ bank(
   [20, 20],
   ['elevator', 'stairs', 'escalator'],
 );
+
+// The K11 station map (2026-08-07) marks every platform escalator as running up to the concourse.
+for (const slug of ['north', 'central-1', 'central-2', 'south']) {
+  qualify(
+    `subway-${slug}-escalator`,
+    { direction: 'forward' },
+    'Up only (platform to concourse) per the Kyoto Municipal Transportation Bureau K11 station map.',
+  );
+}

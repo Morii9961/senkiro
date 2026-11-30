@@ -23,6 +23,10 @@ const westbound = service(
   'jr-central-tokaido-shinkansen',
   names('新大阪・博多方面', 'Toward Shin-Osaka and Hakata', '往新大阪、博多'),
 );
+const laterDoors = {
+  ...installed(shinkansenDoors.id),
+  sourceIds: [shinkansenDoors.id, shinkansenDoorDates.id],
+};
 const p1112 = area(
   'shinkansen-platform-11-12',
   '3F',
@@ -33,7 +37,7 @@ const p1112 = area(
   {
     tracks: [
       track('11', 'z-', [eastbound], installed(shinkansenDoorDates.id, '2015-03-20')),
-      track('12', 'z+', [eastbound], installed(shinkansenDoors.id, '2015-01-15')),
+      track('12', 'z+', [eastbound], installed(shinkansenDoorDates.id, '2015-01-15')),
     ],
   },
 );
@@ -46,8 +50,9 @@ const p1314 = area(
   [-27, 29.5, 55, 34],
   {
     tracks: [
-      track('13', 'z-', [westbound], installed(shinkansenDoors.id)),
-      track('14', 'z+', [westbound], installed(shinkansenDoors.id)),
+      // 13 and 14 only had scheduled dates in the 2015 release; the 2018 list confirms both installed.
+      track('13', 'z-', [westbound], laterDoors),
+      track('14', 'z+', [westbound], laterDoors),
     ],
   },
 );

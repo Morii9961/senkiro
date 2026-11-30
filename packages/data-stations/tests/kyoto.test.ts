@@ -98,6 +98,54 @@ describe('Kyoto Station', () => {
     ]);
   });
 
+  it('keeps the P1-S4 re-check outcome: undrawn underground banks inferred, subway escalators up only', () => {
+    const inferred = data.links
+      .filter(({ connection }) => connection === 'inferred')
+      .map(({ id }) => id.replace('sk:link:kyoto:', ''))
+      .toSorted();
+    expect(inferred).toEqual([
+      'jr-west-underground-0-escalator',
+      'jr-west-underground-10-escalator',
+      'jr-west-underground-10-stairs',
+      'jr-west-underground-2-3-escalator',
+      'jr-west-underground-2-3-second-stairs',
+      'jr-west-underground-2-3-stairs',
+      'jr-west-underground-4-5-escalator',
+      'jr-west-underground-4-5-second-stairs',
+      'jr-west-underground-4-5-stairs',
+      'jr-west-underground-6-7-second-stairs',
+      'jr-west-underground-6-7-stairs',
+      'jr-west-underground-8-9-stairs',
+    ]);
+    for (const id of inferred) {
+      expect(links.get(`sk:link:kyoto:${id}`)?.provenance.note).toBeTruthy();
+    }
+    expect(links.get('sk:link:kyoto:jr-west-underground-0-stairs')?.connection).toBe('verified');
+    expect(links.get('sk:link:kyoto:jr-west-underground-transfer-escalator')?.connection).toBe(
+      'verified',
+    );
+    for (const gate of ['north', 'central-1', 'central-2', 'south']) {
+      const escalator = links.get(`sk:link:kyoto:subway-${gate}-escalator`);
+      expect(escalator?.direction).toBe('forward');
+      expect(data.places.find(({ id }) => id === escalator?.fromPlaceId)?.levelId).toBe(
+        'sk:level:kyoto:b2f',
+      );
+    }
+    expect(links.get('sk:link:kyoto:jr-west-hachijo-east-gate')?.hoursNote).toBe('06:50–23:00 JST');
+    const shinkansen = data.places
+      .filter(({ stationId }) => stationId === stations[1])
+      .flatMap(({ tracks }) => tracks ?? []);
+    expect(shinkansen.map(({ platformDoors }) => platformDoors?.since ?? null)).toEqual([
+      '2015-03-20',
+      '2015-01-15',
+      null,
+      null,
+    ]);
+    expect(shinkansen[1]?.platformDoors?.sourceIds).toEqual([
+      'sk:source:kyoto:shinkansen-door-dates',
+    ]);
+  });
+
   it('prints passenger-facing platform names with each operator’s actual track numbers', () => {
     const templates = [
       { zh: '^JR ', ja: '^JR ', en: '^JR ' },
