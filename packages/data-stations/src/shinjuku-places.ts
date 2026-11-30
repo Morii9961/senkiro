@@ -840,10 +840,10 @@ export const shinjukuPlaces: StationHubDataset['places'] = [
     id: 'sk:place:shinjuku:jr-east-shinjuku-1-2',
     externalIds: {},
     names: {
-      ja: '1・2番線ホーム',
+      ja: 'JR 1・2番のりば',
       ja_kana: null,
-      en: 'Platforms 1–2',
-      zh: '1·2号站台',
+      en: 'JR Platforms 1·2',
+      zh: 'JR 1·2 号站台',
     },
     provenance: {
       sourceIds: [
@@ -946,10 +946,10 @@ export const shinjukuPlaces: StationHubDataset['places'] = [
     id: 'sk:place:shinjuku:jr-east-shinjuku-3-4',
     externalIds: {},
     names: {
-      ja: '3・4番線ホーム',
+      ja: 'JR 3・4番のりば',
       ja_kana: null,
-      en: 'Platforms 3–4',
-      zh: '3·4号站台',
+      en: 'JR Platforms 3·4',
+      zh: 'JR 3·4 号站台',
     },
     provenance: {
       sourceIds: [
@@ -1043,10 +1043,10 @@ export const shinjukuPlaces: StationHubDataset['places'] = [
     id: 'sk:place:shinjuku:jr-east-shinjuku-5-6',
     externalIds: {},
     names: {
-      ja: '5・6番線ホーム',
+      ja: 'JR 5・6番のりば',
       ja_kana: null,
-      en: 'Platforms 5–6',
-      zh: '5·6号站台',
+      en: 'JR Platforms 5·6',
+      zh: 'JR 5·6 号站台',
     },
     provenance: {
       sourceIds: [
@@ -1137,10 +1137,10 @@ export const shinjukuPlaces: StationHubDataset['places'] = [
     id: 'sk:place:shinjuku:jr-east-shinjuku-7-8',
     externalIds: {},
     names: {
-      ja: '7・8番線ホーム',
+      ja: 'JR 7・8番のりば',
       ja_kana: null,
-      en: 'Platforms 7–8',
-      zh: '7·8号站台',
+      en: 'JR Platforms 7·8',
+      zh: 'JR 7·8 号站台',
     },
     provenance: {
       sourceIds: [
@@ -1212,10 +1212,10 @@ export const shinjukuPlaces: StationHubDataset['places'] = [
     id: 'sk:place:shinjuku:jr-east-shinjuku-9-10',
     externalIds: {},
     names: {
-      ja: '9・10番線ホーム',
+      ja: 'JR 9・10番のりば',
       ja_kana: null,
-      en: 'Platforms 9–10',
-      zh: '9·10号站台',
+      en: 'JR Platforms 9·10',
+      zh: 'JR 9·10 号站台',
     },
     provenance: {
       sourceIds: [
@@ -1287,10 +1287,10 @@ export const shinjukuPlaces: StationHubDataset['places'] = [
     id: 'sk:place:shinjuku:jr-east-shinjuku-11-12',
     externalIds: {},
     names: {
-      ja: '11・12番線ホーム',
+      ja: 'JR 11・12番のりば',
       ja_kana: null,
-      en: 'Platforms 11–12',
-      zh: '11·12号站台',
+      en: 'JR Platforms 11·12',
+      zh: 'JR 11·12 号站台',
     },
     provenance: {
       sourceIds: [
@@ -1362,10 +1362,10 @@ export const shinjukuPlaces: StationHubDataset['places'] = [
     id: 'sk:place:shinjuku:jr-east-shinjuku-13-14',
     externalIds: {},
     names: {
-      ja: '13・14番線ホーム',
+      ja: 'JR 13・14番のりば',
       ja_kana: null,
-      en: 'Platforms 13–14',
-      zh: '13·14号站台',
+      en: 'JR Platforms 13·14',
+      zh: 'JR 13·14 号站台',
     },
     provenance: {
       sourceIds: [
@@ -1454,10 +1454,10 @@ export const shinjukuPlaces: StationHubDataset['places'] = [
     id: 'sk:place:shinjuku:jr-east-shinjuku-15-16',
     externalIds: {},
     names: {
-      ja: '15・16番線ホーム',
+      ja: 'JR 15・16番のりば',
       ja_kana: null,
-      en: 'Platforms 15–16',
-      zh: '15·16号站台',
+      en: 'JR Platforms 15·16',
+      zh: 'JR 15·16 号站台',
     },
     provenance: {
       sourceIds: [
@@ -1933,10 +1933,10 @@ export const shinjukuPlaces: StationHubDataset['places'] = [
     id: 'sk:place:shinjuku:keio-shinjuku-1-2',
     externalIds: {},
     names: {
-      ja: '1・2番線ホーム',
+      ja: '京王 1・2番のりば',
       ja_kana: null,
-      en: 'Platforms 1–2',
-      zh: '1·2号站台',
+      en: 'Keio Platforms 1·2',
+      zh: '京王 1·2 号站台',
     },
     provenance: {
       sourceIds: [
@@ -2035,10 +2035,10 @@ export const shinjukuPlaces: StationHubDataset['places'] = [
     id: 'sk:place:shinjuku:keio-shinjuku-3',
     externalIds: {},
     names: {
-      ja: '3番線ホーム',
+      ja: '京王 3番のりば',
       ja_kana: null,
-      en: 'Platform 3',
-      zh: '3号站台',
+      en: 'Keio Platform 3',
+      zh: '京王 3 号站台',
     },
     provenance: {
       sourceIds: [
@@ -2113,10 +2113,10 @@ export const shinjukuPlaces: StationHubDataset['places'] = [
     id: 'sk:place:shinjuku:keio-shinjuku-alighting',
     externalIds: {},
     names: {
-      ja: '降車専用ホーム（2・3番線）',
+      ja: '京王 2・3番のりば（降車専用）',
       ja_kana: null,
-      en: 'Alighting-only platform (tracks 2–3)',
-      zh: '下车专用站台（2·3号线）',
+      en: 'Keio Platforms 2·3 (arrivals only)',
+      zh: '京王 2·3 号站台（仅下车）',
     },
     provenance: {
       sourceIds: [
@@ -2357,10 +2357,10 @@ export const shinjukuPlaces: StationHubDataset['places'] = [
     id: 'sk:place:shinjuku:odakyu-shinjuku-2-3',
     externalIds: {},
     names: {
-      ja: '2・3番ホーム',
+      ja: '小田急 2・3番のりば',
       ja_kana: null,
-      en: 'Platforms 2–3',
-      zh: '2·3号站台',
+      en: 'Odakyu Platforms 2·3',
+      zh: '小田急 2·3 号站台',
     },
     provenance: {
       sourceIds: [
@@ -2450,10 +2450,10 @@ export const shinjukuPlaces: StationHubDataset['places'] = [
     id: 'sk:place:shinjuku:odakyu-shinjuku-4-5',
     externalIds: {},
     names: {
-      ja: '4・5番ホーム',
+      ja: '小田急 4・5番のりば',
       ja_kana: null,
-      en: 'Platforms 4–5',
-      zh: '4·5号站台',
+      en: 'Odakyu Platforms 4·5',
+      zh: '小田急 4·5 号站台',
     },
     provenance: {
       sourceIds: [
@@ -2549,10 +2549,10 @@ export const shinjukuPlaces: StationHubDataset['places'] = [
     id: 'sk:place:shinjuku:odakyu-shinjuku-6',
     externalIds: {},
     names: {
-      ja: '6番ホーム（降車ホーム）',
+      ja: '小田急 6番のりば（降車専用）',
       ja_kana: null,
-      en: 'Platform 6 (alighting only)',
-      zh: '6号站台（下车专用）',
+      en: 'Odakyu Platform 6 (arrivals only)',
+      zh: '小田急 6 号站台（仅下车）',
     },
     provenance: {
       sourceIds: [
@@ -2711,10 +2711,10 @@ export const shinjukuPlaces: StationHubDataset['places'] = [
     id: 'sk:place:shinjuku:odakyu-shinjuku-7',
     externalIds: {},
     names: {
-      ja: '7番ホーム（降車ホーム）',
+      ja: '小田急 7番のりば（降車専用）',
       ja_kana: null,
-      en: 'Platform 7 (alighting only)',
-      zh: '7号站台（下车专用）',
+      en: 'Odakyu Platform 7 (arrivals only)',
+      zh: '小田急 7 号站台（仅下车）',
     },
     provenance: {
       sourceIds: [
@@ -2783,10 +2783,10 @@ export const shinjukuPlaces: StationHubDataset['places'] = [
     id: 'sk:place:shinjuku:odakyu-shinjuku-8-9',
     externalIds: {},
     names: {
-      ja: '8・9番ホーム',
+      ja: '小田急 8・9番のりば',
       ja_kana: null,
-      en: 'Platforms 8–9',
-      zh: '8·9号站台',
+      en: 'Odakyu Platforms 8·9',
+      zh: '小田急 8·9 号站台',
     },
     provenance: {
       sourceIds: [
@@ -2882,10 +2882,10 @@ export const shinjukuPlaces: StationHubDataset['places'] = [
     id: 'sk:place:shinjuku:odakyu-shinjuku-10',
     externalIds: {},
     names: {
-      ja: '10番ホーム（降車ホーム）',
+      ja: '小田急 10番のりば（降車専用）',
       ja_kana: null,
-      en: 'Platform 10 (alighting only)',
-      zh: '10号站台（下车专用）',
+      en: 'Odakyu Platform 10 (arrivals only)',
+      zh: '小田急 10 号站台（仅下车）',
     },
     provenance: {
       sourceIds: [
@@ -3213,10 +3213,10 @@ export const shinjukuPlaces: StationHubDataset['places'] = [
     id: 'sk:place:shinjuku:keio-new-line-shinjuku-4-5',
     externalIds: {},
     names: {
-      ja: '4・5番線ホーム',
+      ja: '京王新線 4・5番のりば',
       ja_kana: null,
-      en: 'Platforms 4–5',
-      zh: '4·5号站台',
+      en: 'Keio New Line Platforms 4·5',
+      zh: '京王新线 4·5 号站台',
     },
     provenance: {
       sourceIds: [
@@ -3478,10 +3478,10 @@ export const shinjukuPlaces: StationHubDataset['places'] = [
     id: 'sk:place:shinjuku:toei-oedo-shinjuku-6-7',
     externalIds: {},
     names: {
-      ja: '6・7番線ホーム',
+      ja: '都営大江戸線 6・7番のりば',
       ja_kana: null,
-      en: 'Platforms 6–7',
-      zh: '6·7号站台',
+      en: 'Toei Oedo Line Platforms 6·7',
+      zh: '都营大江户线 6·7 号站台',
     },
     provenance: {
       sourceIds: [
@@ -3692,10 +3692,10 @@ export const shinjukuPlaces: StationHubDataset['places'] = [
     id: 'sk:place:shinjuku:tokyo-metro-shinjuku-1-2',
     externalIds: {},
     names: {
-      ja: '1・2番線ホーム',
+      ja: '東京メトロ丸ノ内線 1・2番のりば',
       ja_kana: null,
-      en: 'Platforms 1–2',
-      zh: '1·2号站台',
+      en: 'Tokyo Metro Marunouchi Line Platforms 1·2',
+      zh: '东京地铁丸之内线 1·2 号站台',
     },
     provenance: {
       sourceIds: [
@@ -4728,10 +4728,10 @@ export const shinjukuPlaces: StationHubDataset['places'] = [
     id: 'sk:place:shinjuku:seibu-shinjuku-1',
     externalIds: {},
     names: {
-      ja: '1番ホーム',
+      ja: '西武 1番のりば',
       ja_kana: null,
-      en: 'Platform 1',
-      zh: '1号站台',
+      en: 'Seibu Platform 1',
+      zh: '西武 1 号站台',
     },
     provenance: {
       sourceIds: [
@@ -4807,10 +4807,10 @@ export const shinjukuPlaces: StationHubDataset['places'] = [
     id: 'sk:place:shinjuku:seibu-shinjuku-2-3',
     externalIds: {},
     names: {
-      ja: '2・3番ホーム',
+      ja: '西武 2・3番のりば',
       ja_kana: null,
-      en: 'Platforms 2–3',
-      zh: '2·3号站台',
+      en: 'Seibu Platforms 2·3',
+      zh: '西武 2·3 号站台',
     },
     provenance: {
       sourceIds: [
@@ -5121,10 +5121,10 @@ export const shinjukuPlaces: StationHubDataset['places'] = [
     id: 'sk:place:shinjuku:tokyo-metro-shinjuku-sanchome-1-2',
     externalIds: {},
     names: {
-      ja: '新宿三丁目駅 1・2番線ホーム',
+      ja: '新宿三丁目 丸ノ内線 1・2番のりば',
       ja_kana: null,
-      en: 'Shinjuku-sanchome platforms 1–2',
-      zh: '新宿三丁目站 1·2号站台',
+      en: 'Shinjuku-sanchome Marunouchi Line Platforms 1·2',
+      zh: '新宿三丁目 丸之内线 1·2 号站台',
     },
     provenance: {
       sourceIds: [
@@ -5347,10 +5347,10 @@ export const shinjukuPlaces: StationHubDataset['places'] = [
     id: 'sk:place:shinjuku:tokyo-metro-shinjuku-sanchome-3-4',
     externalIds: {},
     names: {
-      ja: '新宿三丁目駅 3・4番線ホーム',
+      ja: '新宿三丁目 副都心線 3・4番のりば',
       ja_kana: null,
-      en: 'Shinjuku-sanchome platforms 3–4',
-      zh: '新宿三丁目站 3·4号站台',
+      en: 'Shinjuku-sanchome Fukutoshin Line Platforms 3·4',
+      zh: '新宿三丁目 副都心线 3·4 号站台',
     },
     provenance: {
       sourceIds: [
@@ -5576,10 +5576,10 @@ export const shinjukuPlaces: StationHubDataset['places'] = [
     id: 'sk:place:shinjuku:toei-shinjuku-sanchome-1-2',
     externalIds: {},
     names: {
-      ja: '新宿三丁目駅 1・2番線ホーム',
+      ja: '新宿三丁目 都営新宿線 1・2番のりば',
       ja_kana: null,
-      en: 'Shinjuku-sanchome platforms 1–2',
-      zh: '新宿三丁目站 1·2号站台',
+      en: 'Shinjuku-sanchome Toei Shinjuku Line Platforms 1·2',
+      zh: '新宿三丁目 都营新宿线 1·2 号站台',
     },
     provenance: {
       sourceIds: [
@@ -5846,10 +5846,10 @@ export const shinjukuPlaces: StationHubDataset['places'] = [
     id: 'sk:place:shinjuku:toei-shinjuku-nishiguchi-1-2',
     externalIds: {},
     names: {
-      ja: '新宿西口駅 1・2番線ホーム',
+      ja: '新宿西口 大江戸線 1・2番のりば',
       ja_kana: null,
-      en: 'Shinjuku-nishiguchi platforms 1–2',
-      zh: '新宿西口站 1·2号站台',
+      en: 'Shinjuku-nishiguchi Oedo Line Platforms 1·2',
+      zh: '新宿西口 大江户线 1·2 号站台',
     },
     provenance: {
       sourceIds: [
