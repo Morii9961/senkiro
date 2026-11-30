@@ -2,23 +2,23 @@
   "schema_version": "1.1",
   "project_id": "senkiro.main",
   "project_name": "SENKIRO",
-  "snapshot_at": "2026-11-30T12:00:00+08:00",
+  "snapshot_at": "2026-11-30T17:20:00+08:00",
   "source": {
     "branch": "integration/phase-1",
     "base_main_sha": "0f7b764f7243c864fd056844fe8f2a357bd2f662",
-    "integration_sha": "8d94f82",
+    "integration_sha": "30a63d9",
     "tests_rerun": true,
     "basis": [
-      "integration/phase-1@8d94f82（Wave 1 三路全部合入后）主控清缓存复跑：Biome 324 文件 0 错 0 警，10 个项目 typecheck / build 通过，Vitest 486/486",
-      "Playwright E2E 20/20（Chromium，硬件 GPU）；主控目视 P1-S3 验收修复会话的京都、梅田、新宿关键截图"
+      "integration/phase-1@30a63d9（合入 P1-S4 后）主控清缓存复跑：Biome 326 文件 0 错 0 警，10 个项目 typecheck / build 通过，Vitest 503/503",
+      "Playwright E2E 20/20（Chromium，硬件 GPU，端口 27429）；合入前后三站 SkId 集合一致、公开接口不变"
     ]
   },
   "reporter": {
     "agent": "claude",
-    "note": "Chief Coordinator (P1-Coord), taking over from Gemini — Wave 1 fully merged; Wave 2 (P1-W2 + P1-S4) dispatched"
+    "note": "Chief Coordinator (P1-Coord), taking over from Gemini — P1-S4 verified and merged; P1-W2 in progress"
   },
-  "stage": "phase_1_wave_2_dispatched",
-  "summary": "Wave 1 三路（P1-S1 数据与 PMTiles、P1-S2 Atlas UI、P1-S3 京都站 3D/2D 含第三轮返工与验收修复）已核验并 --no-ff 合入 integration/phase-1@8d94f82；Wave 2 的 P1-W2（收官接线与 Exit Gate 1）与 P1-S4（站内事实核查与收尾打磨）派单书已就绪。",
+  "stage": "phase_1_wave_2_merging",
+  "summary": "Wave 1 三路与 Wave 2 的 P1-S4（站内事实核查、R1 命名、3D/2D 收尾）已核验并 --no-ff 合入 integration/phase-1@30a63d9；P1-W2（收官接线与 Exit Gate 1）已提交 M0–M2，正在写交接报告。",
   "overall_progress": null,
   "milestones": [
     {
@@ -80,7 +80,7 @@
     {
       "id": "p1_w2_exit_gate_1",
       "title": "Wave 2 (P1-W2)：跨包接线、京都枢纽激活、防误并说明三语与 Exit Gate 1 多浏览器 E2E",
-      "status": "pending",
+      "status": "in_progress",
       "evidence_level": "planned",
       "evidence_refs": [
         "docs/dispatch/phase-1/p1-w2-exit-gate-brief.md"
@@ -90,27 +90,22 @@
     {
       "id": "p1_s4_station_polish",
       "title": "Wave 2 (P1-S4 · [REP-01])：三枢纽站内事实核查、R1 乘客命名、isKyoto 收口与 3D/2D 收尾",
-      "status": "pending",
-      "evidence_level": "planned",
+      "status": "done",
+      "evidence_level": "verified_test",
       "evidence_refs": [
-        "docs/dispatch/phase-1/p1-s4-station-polish-brief.md"
+        "docs/dispatch/reports/p1-s4-station-polish.md",
+        "docs/dispatch/phase-1/README.md"
       ],
-      "human_acceptance": "pending"
+      "human_acceptance": "done"
     }
   ],
   "blockers": [],
   "next_actions": [
     {
-      "id": "launch_p1_w2",
-      "title": "创建 feat/p1-w2-exit-gate 工作树并启动 P1-W2（推荐 Claude）",
+      "id": "merge_p1_w2",
+      "title": "P1-W2 交付后核验合入，复跑 Exit Gate 1 全部 E2E（含 Firefox/WebKit/软件渲染）",
       "priority": "P0",
-      "result": "M0 防误并说明三语 → M1 接线与京都激活 → M2 Exit Gate 1 E2E（含 Firefox/WebKit/软件渲染）→ M3 报告。"
-    },
-    {
-      "id": "launch_p1_s4",
-      "title": "创建 feat/p1-station-polish 工作树并启动 P1-S4（推荐 Claude，可交 Codex）",
-      "priority": "P1",
-      "result": "京都事实核查表、梅田/新宿 R1 命名、isKyoto 迁入 presentation.ts、审片遗留修复与三站截图复验。"
+      "result": "通过后把 integration/phase-1 --no-ff 合并进 main 并推送。"
     },
     {
       "id": "exit_gate_1_to_main",
@@ -123,13 +118,15 @@
       "title": "LocalDb 探针自检行（dataNature=synthetic）写入真实 ride_records；Phase 3 journey-store 统计须排除合成行",
       "priority": "P2",
       "result": "保留写入 Phase 3 P3-S1 派单书必测反例。"
+    },
+    {
+      "id": "kyoto_unverified_facts",
+      "title": "P1-S4 未核实事实与梅田/新宿逐条核查列入后续 [REP-01] 数据任务",
+      "priority": "P2",
+      "result": "见 docs/dispatch/phase-1/README.md §5.6。"
     }
   ],
   "needs_morii": [
-    {
-      "id": "create_wave_2_worktrees",
-      "decision": "用主控提供的命令创建 p1-w2-exit-gate 与 p1-station-polish 两个工作树，并分别粘贴派单书启动提示词。"
-    },
     {
       "id": "cleanup_merged_worktrees",
       "decision": "确认是否清理已合入的工作树与分支：p1-atlas-ui、p1-data-kansai、p1-station-kyoto（27531 预览服务器仍在运行）、p1-s3-guide-r3-7e11d1、p1-s3-r3-review-fixes-9abc8a，以及 Phase 0 残留目录 p0-w0-contracts、p0-w2-exit-gate。"
@@ -144,6 +141,16 @@
       "refs": [
         "docs/01-domain-contract-v1.0.md",
         "docs/dispatch/phase-1/p1-w2-exit-gate-brief.md"
+      ]
+    },
+    {
+      "id": "floor_badges_outside_label_budget",
+      "date": "2026-11-30",
+      "by": "coordinator",
+      "decision": "楼层胶囊属于楼层轴，不计入首屏标签名额（新宿 10 站 + 10 层）。",
+      "refs": [
+        "docs/design/station-style-v1.md",
+        "docs/dispatch/phase-1/README.md"
       ]
     }
   ]

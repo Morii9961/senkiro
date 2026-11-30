@@ -9,7 +9,7 @@
 
 ## 1. Wave 1（三路直发零冲突）→ Wave 2 依赖拓扑
 
-> **当前进度（2026-11-30 · `8d94f82`）**：Wave 1 三路已全部合入。Wave 2 现在开工：`P1-W2`（收官接线与 Exit Gate 1，关键路径）与 `P1-S4`（三枢纽站内数据事实核查、命名统一与 3D/2D 收尾）并行，两者 `ownedPaths` 不相交。
+> **当前进度（2026-11-30 · `30a63d9`）**：Wave 1 三路已全部合入；Wave 2 的 `P1-S4` 已合入，`P1-W2`（收官接线与 Exit Gate 1，关键路径）进行中。
 
 > **架构评估结论（跳过 `P1-W0`）**：`main@0f7b764` 上的 `@senkiro/contracts` v1.0（含 `P0-W2` 上提字段）与 `@senkiro/station-3d`（已含 `onNavigateExternalLine`）已完整覆盖 Phase 1 所需全部契约类型；跨包数据通过 `apps/web/src/slots/slots.tsx` 新增 `AtlasDataSourceSlot` 解耦。因此 **无需增开 `P1-W0` 代码波次**，Wave 1 三路工作树可直接基于 `integration/phase-1` 同时启动！
 
@@ -36,8 +36,8 @@ flowchart LR
 | **Wave 1** | **P1-S1** `[REP-02]` | Gemini | `feat/p1-data-kansai` | `E:\Workteree\SENKIRO\p1-data-kansai` | `packages/data-pipeline/**`, `packages/data-kansai/**`, `pnpm-lock.yaml`, `docs/dispatch/reports/p1-s1-data-kansai.md` | **✅ 已合并验收**（`0f1e70e`，全仓 `384/384` + E2E `20/20`） | [p1-s1-data-kansai-brief.md](./p1-s1-data-kansai-brief.md) · [报告](../reports/p1-s1-data-kansai.md) |
 | **Wave 1** | **P1-S2** | Claude | `feat/p1-atlas-ui` | `E:\Workteree\SENKIRO\p1-atlas-ui` | `packages/ui-kit/**`, `apps/web/**`, `pnpm-lock.yaml`, `docs/dispatch/reports/p1-s2-atlas-ui.md` | **✅ 已合并验收**（`82ea02a`，全仓 `364/364` + E2E `20/20`） | [p1-s2-atlas-ui-brief.md](./p1-s2-atlas-ui-brief.md) · [报告](../reports/p1-s2-atlas-ui.md) |
 | **Wave 1** | **P1-S3** `[REP-01]` | GPT / Codex | `feat/p1-station-kyoto` | `E:\Workteree\SENKIRO\p1-station-kyoto` | `packages/data-stations/**`, `packages/station-3d/**`, `packages/local-db/**`, `packages/fare-engine/**`, `docs/dispatch/reports/p1-s3-station-kyoto.md` | **✅ 已合并验收**（`8d94f82`，含第三轮验收修复；全仓 `486/486` + E2E `20/20`） | [p1-s3-station-kyoto-brief.md](./p1-s3-station-kyoto-brief.md) · [第三轮指南](./p1-s3-sol-round3-guide.md) · [报告](../reports/p1-s3-station-kyoto.md) |
-| **Wave 2** | **P1-W2** | Claude | `feat/p1-w2-exit-gate` | `E:\Workteree\SENKIRO\p1-w2-exit-gate` | `apps/web/**`, `packages/data-kansai/**`, `packages/contracts/src/track.ts`（仅 M0 `reasonNames`，主控特批）, `packages/contracts/tests/station-complex-exclusion.test.ts`, `pnpm-lock.yaml`, `docs/dispatch/reports/p1-w2-exit-gate.md` | **▶ 待启动** | [p1-w2-exit-gate-brief.md](./p1-w2-exit-gate-brief.md) |
-| **Wave 2** | **P1-S4** `[REP-01]` | Claude（或 Codex） | `feat/p1-station-polish` | `E:\Workteree\SENKIRO\p1-station-polish` | `packages/data-stations/**`, `packages/station-3d/**`, `docs/dispatch/reports/p1-s4-station-polish.md` | **▶ 待启动** | [p1-s4-station-polish-brief.md](./p1-s4-station-polish-brief.md) |
+| **Wave 2** | **P1-W2** | Claude | `feat/p1-w2-exit-gate` | `E:\Workteree\SENKIRO\p1-w2-exit-gate` | `apps/web/**`, `packages/data-kansai/**`, `packages/contracts/src/track.ts`（仅 M0 `reasonNames`，主控特批）, `packages/contracts/tests/station-complex-exclusion.test.ts`, `pnpm-lock.yaml`, `docs/dispatch/reports/p1-w2-exit-gate.md` | **▶ 进行中** | [p1-w2-exit-gate-brief.md](./p1-w2-exit-gate-brief.md) |
+| **Wave 2** | **P1-S4** `[REP-01]` | Claude（或 Codex） | `feat/p1-station-polish` | `E:\Workteree\SENKIRO\p1-station-polish` | `packages/data-stations/**`, `packages/station-3d/**`, `docs/dispatch/reports/p1-s4-station-polish.md` | **✅ 已合并验收**（`30a63d9`，全仓 `503/503` + E2E `20/20`） | [p1-s4-station-polish-brief.md](./p1-s4-station-polish-brief.md) · [报告](../reports/p1-s4-station-polish.md) |
 
 > **零重叠核验**：Wave 2 两路中，`P1-W2` 独占 `apps/web/**`、`packages/data-kansai/**` 与契约一项字段，`P1-S4` 独占 `packages/data-stations/**`、`packages/station-3d/**`；`P1-S4` 不改 `SkId`、公开导出名、`<StationExplorer />` props 与 `data-*` / ARIA，保证 `P1-W2` 的接线与 E2E 不受影响。Wave 1 三路（`P1-S1` / `P1-S2` / `P1-S3`）各自独占完全不相交的 `packages/*`、`apps/*` 与 `reports/*` 路径（`pnpm-lock.yaml` 按总规程仅允许各自增删依赖时自动更新，若汇合时冲突由主控执行 `pnpm install --lockfile-only` 消解）。
 
@@ -120,3 +120,13 @@ flowchart LR
 - 主控目视修复会话的截图（京都深 / 浅色首屏、选路线、2D 1F，梅田、新宿首屏）：三站风格统一为正交轴测沙盘，深色界面下模型保持浅色，标签可读，连续朱红路线带步骤卡，2D 单面板北向朝上。遗留的小问题已写入 `P1-S4` 派单书 M4。
 - 新宿「分层展开」层距：Morii 要求展开后约为原来的 2.5 倍。以紧凑层叠为基准放大 2.5 倍时，相邻层只差 3.3% 画面高度，低于 6% 下限，所以修复会话改为每层固定抬高 6 单位：约为 Lab C 原展开层距的 2.5 倍、紧凑层叠的 4.3 倍。主控接受这一取值；如需改基准，只改 `packages/station-3d/src/scene/presentation.ts` 的 `explode.step`。
 - 移交事项：京都的 Web 生产入口仍是建设中，由 `P1-W2` M1 第 5 步接线；京都铁路事实逐条核查、梅田 / 新宿套用 R1 命名模板、`isKyoto` 迁入 `presentation.ts` 与审片遗留问题由 `P1-S4` 处理。
+
+### 5.6 `P1-S4` 合入核验（2026-11-30 · 主控 Claude）
+
+- 合入点 `30a63d9`（`--no-ff`，来源 `feat/p1-station-polish@16461b1`，基于 `d48eb36`）。22 个改动文件全部落在 `ownedPaths`，无二进制。
+- 并行约束逐项核对：主控分别加载合入前后的 `@senkiro/data-stations`，三站全部 `SkId` 集合完全一致（京都 343、新宿 1257、梅田 412，增删均为 0），两个包的公开导出不变，`<StationExplorer />` 的 props 不变，没有删除任何 `data-*` / ARIA / `role` 属性；`StationExplorer.tsx` 中已不含任何枢纽 ID。
+- 主控在合入点清缓存复跑：Biome 326 文件 0 错 0 警，10 个项目 typecheck / build 全部通过，全仓 **503/503** 单测（`station-3d` 131、`data-stations` 23），Playwright **20/20**（硬件 GPU；默认端口 27410 被 `P1-W2` 的预览服务器占用，改用 `SENKIRO_E2E_PORT=27429`，配置中 `reuseExistingServer: false` + `--strictPort` 保证不会误测别的构建）。
+- 主控目视 `m4-after` 截图：新宿首屏 10 个楼层胶囊全部列出并贴在本层楼板外缘，京都新干线站名不再与胶囊重叠，1F / B1F 胶囊明显分开。
+- **主控裁定**：楼层胶囊属于楼层轴，不计入首屏标签名额（已写入 `docs/design/station-style-v1.md` 标签预算一节）。新宿叠放态 B5F / B7F 引线 110–190 px、京都 3F 引线擦边约 16–40 px，均不压模型主体，接受。
+- 数据：京都修正 2 处（新干线站台门来源、地铁站台 4 座扶梯改为单向上行），12 条连接降级为推定；降级后两种模式 552/552 仍全通，未补造连接。
+- 未能核实、留给后续 `[REP-01]` 数据任务：近铁降车站台的朝向；JR 地下东口到 2–7 番是否另有直达梯道；新干线 13、14 番与 JR 西 3·4 番站台门的投用日；JR 东海构内图（图片）与无障碍页未能逐项读出；0 番、6·7 番的部分特急与支线服务未补；梅田、新宿尚未做逐条事实核查（本轮只改了命名）。
