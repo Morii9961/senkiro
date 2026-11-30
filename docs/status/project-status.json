@@ -185,12 +185,6 @@
   "blockers": [],
   "next_actions": [
     {
-      "id": "confirm_quotas",
-      "title": "Morii 确认 Gemini / Codex / Claude 余量，主控定下各单元模型",
-      "priority": "P0",
-      "result": "见 docs/dispatch/phase-2/README.md §2 推荐模型列。"
-    },
-    {
       "id": "start_w0_d1",
       "title": "建 P2-W0、P2-D1 工作树并粘贴派单书提示词",
       "priority": "P0",
@@ -211,8 +205,8 @@
   ],
   "needs_morii": [
     {
-      "id": "confirm_quotas",
-      "decision": "告知各订阅本周余量，确认 P2-W0 / P2-D1 用哪个模型。"
+      "id": "create_w0_d1_worktrees",
+      "decision": "建 P2-W0、P2-D1 工作树，在两个 Codex 窗口分别粘贴派单书提示词（P2-D1 需开启网页搜索）。"
     }
   ],
   "decisions": [
@@ -252,6 +246,15 @@
       "decision": "Phase 2 决策 D2-01～D2-08：P2-W0 与 P2-D1 M1 并行开局；仓库内关西时刻只用 frequency 精度；换乘时间用 sk-transfer-allowance-v1 估算并标注；多社运价按组件汇总，未核实的连络运赁组合返回 UNSUPPORTED；新增 area 商圈实体；Worker 协议入契约、route-engine 不依赖 fare-engine；≥100 黄金对账 + Morii 抽查 10 例；Phase 2 只做关西。",
       "refs": [
         "docs/03-phase2-route-fare-spec.md"
+      ]
+    },
+    {
+      "id": "phase2_model_assignment",
+      "date": "2026-11-30",
+      "by": "morii",
+      "decision": "Gemini 本周无额度，由主控安排：P2-W0 / P2-D1 / P2-S1 / P2-S2 用 Codex（同时最多两个窗口），P2-S3 / P2-W2 用 Claude；P2-D1 的 M0 来源清单须经主控确认后才做 M1。",
+      "refs": [
+        "docs/dispatch/phase-2/README.md"
       ]
     }
   ]

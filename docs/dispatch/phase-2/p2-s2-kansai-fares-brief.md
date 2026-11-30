@@ -3,7 +3,7 @@
 | 项 | 值 |
 | --- | --- |
 | 波次 | Wave 1（`P2-W0` 合入后开工；端到端对账需 `P2-D1` M1 已合入） |
-| 推荐模型 | GPT / Codex；需要能浏览运营商官网 |
+| 指定模型 | GPT / Codex（开启网页搜索，需要浏览运营商官网） |
 | 分支 / 基准 | `feat/p2-kansai-fares` ← `integration/phase-2`（含 `P2-W0`） |
 | 工作树 | `E:\Workteree\SENKIRO\p2-kansai-fares` |
 | `ownedPaths` | `packages/fare-engine/**`；`docs/dispatch/reports/p2-s2-kansai-fares.md` |

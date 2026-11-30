@@ -3,7 +3,7 @@
 | 项 | 值 |
 | --- | --- |
 | 波次 | Wave 1（`P2-W0` 合入后开工） |
-| 推荐模型 | GPT / Codex |
+| 指定模型 | GPT / Codex |
 | 分支 / 基准 | `feat/p2-route-engine` ← `integration/phase-2`（含 `P2-W0`） |
 | 工作树 | `E:\Workteree\SENKIRO\p2-route-engine` |
 | `ownedPaths` | `packages/route-engine/**`（新包）；`pnpm-lock.yaml`（仅新包依赖）；`docs/dispatch/reports/p2-s1-route-engine.md` |

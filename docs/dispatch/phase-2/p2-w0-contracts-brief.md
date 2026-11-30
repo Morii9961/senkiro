@@ -3,7 +3,7 @@
 | 项 | 值 |
 | --- | --- |
 | 波次 | Wave 0（合入后放行 Wave 1） |
-| 推荐模型 | GPT / Codex 或 Claude |
+| 指定模型 | GPT / Codex |
 | 分支 / 基准 | `feat/p2-w0-contracts` ← `integration/phase-2` |
 | 工作树 | `E:\Workteree\SENKIRO\p2-w0-contracts` |
 | `ownedPaths` | `packages/contracts/**`；`packages/station-3d/package.json`；`packages/station-3d/src/route-core.ts`（新建）；`packages/station-3d/tests/route-core.test.ts`（新建）；`docs/dispatch/reports/p2-w0-contracts.md` |

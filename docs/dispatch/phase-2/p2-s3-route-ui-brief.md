@@ -3,7 +3,7 @@
 | 项 | 值 |
 | --- | --- |
 | 波次 | Wave 1（`P2-W0` 合入后开工） |
-| 推荐模型 | Claude |
+| 指定模型 | Claude |
 | 分支 / 基准 | `feat/p2-route-ui` ← `integration/phase-2`（含 `P2-W0`） |
 | 工作树 | `E:\Workteree\SENKIRO\p2-route-ui` |
 | `ownedPaths` | `apps/web/**`（`apps/web/src/workers/**` 除外，留给 `P2-W2`）；`packages/ui-kit/**`；`packages/station-3d/**`（`package.json` 与 `src/route-core.ts` 除外）；`pnpm-lock.yaml`（仅自身依赖）；`docs/dispatch/reports/p2-s3-route-ui.md` |

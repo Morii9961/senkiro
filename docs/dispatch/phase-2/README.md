@@ -33,15 +33,17 @@ flowchart LR
 
 ## 2. 派单索引与 `ownedPaths` 零重叠矩阵
 
-| 波次 | Session | 推荐模型（待 Morii 确认余量） | 分支（Base: `integration/phase-2`） | 建议工作树 | 独占路径 `ownedPaths` | 状态 | 派单书 |
+| 波次 | Session | 指定模型（2026-11-30 定） | 分支（Base: `integration/phase-2`） | 建议工作树 | 独占路径 `ownedPaths` | 状态 | 派单书 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Wave 0 | **P2-Coord** | Claude（主控） | `integration/phase-2` | `E:\SENKIRO\worktrees\integration-phase-2` | `docs/**` | ✅ 已发布 | [规范](../../03-phase2-route-fare-spec.md) |
-| Wave 0 | **P2-W0** | GPT / Codex 或 Claude | `feat/p2-w0-contracts` | `E:\Workteree\SENKIRO\p2-w0-contracts` | `packages/contracts/**`；`packages/station-3d/package.json`；`packages/station-3d/src/route-core.ts`；`packages/station-3d/tests/route-core.test.ts`；`docs/dispatch/reports/p2-w0-contracts.md` | ⏳ 待派单 | [brief](./p2-w0-contracts-brief.md) |
-| Wave 0→1 | **P2-D1** `[REP-02]` | Gemini（余量不足则 GPT / Codex） | `feat/p2-d1-kansai-data` | `E:\Workteree\SENKIRO\p2-d1-kansai-data` | `packages/data-kansai/**`；`packages/data-pipeline/**`；`pnpm-lock.yaml`（仅自身依赖变化）；`docs/dispatch/reports/p2-d1-kansai-data.md` | ⏳ 待派单 | [brief](./p2-d1-kansai-data-brief.md) |
+| Wave 0 | **P2-W0** | GPT / Codex | `feat/p2-w0-contracts` | `E:\Workteree\SENKIRO\p2-w0-contracts` | `packages/contracts/**`；`packages/station-3d/package.json`；`packages/station-3d/src/route-core.ts`；`packages/station-3d/tests/route-core.test.ts`；`docs/dispatch/reports/p2-w0-contracts.md` | ⏳ 待派单 | [brief](./p2-w0-contracts-brief.md) |
+| Wave 0→1 | **P2-D1** `[REP-02]` | GPT / Codex（开启网页搜索） | `feat/p2-d1-kansai-data` | `E:\Workteree\SENKIRO\p2-d1-kansai-data` | `packages/data-kansai/**`；`packages/data-pipeline/**`；`pnpm-lock.yaml`（仅自身依赖变化）；`docs/dispatch/reports/p2-d1-kansai-data.md` | ⏳ 待派单 | [brief](./p2-d1-kansai-data-brief.md) |
 | Wave 1 | **P2-S1** | GPT / Codex | `feat/p2-route-engine` | `E:\Workteree\SENKIRO\p2-route-engine` | `packages/route-engine/**`（新包）；`pnpm-lock.yaml`（仅新包依赖）；`docs/dispatch/reports/p2-s1-route-engine.md` | ⏸ 等 `P2-W0` | [brief](./p2-s1-route-engine-brief.md) |
 | Wave 1 | **P2-S2** `[REP-03]` | GPT / Codex | `feat/p2-kansai-fares` | `E:\Workteree\SENKIRO\p2-kansai-fares` | `packages/fare-engine/**`；`docs/dispatch/reports/p2-s2-kansai-fares.md` | ⏸ 等 `P2-W0` | [brief](./p2-s2-kansai-fares-brief.md) |
 | Wave 1 | **P2-S3** | Claude | `feat/p2-route-ui` | `E:\Workteree\SENKIRO\p2-route-ui` | `apps/web/**`（Worker 入口文件除外，见 brief）；`packages/ui-kit/**`；`packages/station-3d/**`（`package.json` 与 `src/route-core.ts` 除外）；`pnpm-lock.yaml`（仅自身依赖）；`docs/dispatch/reports/p2-s3-route-ui.md` | ⏸ 等 `P2-W0` | [brief](./p2-s3-route-ui-brief.md) |
 | Wave 2 | **P2-W2** | Claude | `feat/p2-w2-exit-gate` | `E:\Workteree\SENKIRO\p2-w2-exit-gate` | `apps/web/**`；`packages/local-db/**`（仅 §3 第 1 项）；Wave 1 各包的缺陷修复须主控逐项特批；`pnpm-lock.yaml`；`docs/dispatch/reports/p2-w2-exit-gate.md` | ⏸ 等 Wave 1 | [brief](./p2-w2-exit-gate-brief.md) |
+
+> **模型安排（2026-11-30）**：Gemini 本周已无额度，Phase 2 不派 Gemini。Codex 承担 `P2-W0`、`P2-D1`、`P2-S1`、`P2-S2`，同一时间最多开两个 Codex 窗口：Wave 0 为 `P2-W0` + `P2-D1`；`P2-W0` 合入后开 `P2-S1`（`P2-D1` 继续）；`P2-D1` 交付后再开 `P2-S2`（若 Codex 余量充足可提前并行）。Claude 承担 `P2-S3`、`P2-W2` 与主控，`P2-S3` 在 `P2-W0` 合入后即开。
 
 > **零重叠核验**：Wave 1 四路（`P2-D1` / `P2-S1` / `P2-S2` / `P2-S3`）的包路径互不相交。`P2-W0` 与 `P2-S3` 都碰 `packages/station-3d`，但 `P2-W0` 只改 `package.json` 出口与新增 `src/route-core.ts`，且在 Wave 1 开始前合入；`P2-S3` 不得改这两个文件。`pnpm-lock.yaml` 按总规程处理，汇合冲突由主控 `pnpm install --lockfile-only` 消解。`P2-S1` 读取 `@senkiro/data-kansai` 与 `@senkiro/data-stations` 只作开发依赖（画像生成器与测试），不改它们。
 

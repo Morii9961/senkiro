@@ -31,7 +31,7 @@
 
 ## 下一步
 
-1. **Morii 确认各订阅余量**（Gemini / Codex / Claude），主控据此定下每个单元的模型。
+1. **模型已定**（Gemini 本周无额度）：`P2-W0`、`P2-D1`、`P2-S1`、`P2-S2` 用 Codex（同时最多两个窗口），`P2-S3`、`P2-W2` 用 Claude；见 [README §2](../dispatch/phase-2/README.md)。
 2. 建 `P2-W0` 与 `P2-D1` 两个工作树（命令见 [README §5](../dispatch/phase-2/README.md)），分别粘贴派单书里的一键启动提示词。
 3. `P2-D1` M1（营业キロ）完成后先合入；`P2-W0` 合入后建 `P2-S1 / S2 / S3` 工作树。
 4. Phase 1 遗留已按归属分拣（[README §3](../dispatch/phase-2/README.md)）；`[REP-01]` 站内事实核查留作后续数据任务，不阻断 Phase 2。

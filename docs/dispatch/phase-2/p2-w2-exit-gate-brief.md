@@ -3,7 +3,7 @@
 | 项 | 值 |
 | --- | --- |
 | 波次 | Wave 2（`P2-D1`、`P2-S1`、`P2-S2`、`P2-S3` 全部合入后开工） |
-| 推荐模型 | Claude |
+| 指定模型 | Claude |
 | 分支 / 基准 | `feat/p2-w2-exit-gate` ← `integration/phase-2`（含 Wave 1 全部） |
 | 工作树 | `E:\Workteree\SENKIRO\p2-w2-exit-gate` |
 | `ownedPaths` | `apps/web/**`；`packages/local-db/**`（仅 M3 第 1 项）；`pnpm-lock.yaml`；`docs/dispatch/reports/p2-w2-exit-gate.md`。Wave 1 各包若需修缺陷，先在报告写明，经主控逐项特批后才可改 |
