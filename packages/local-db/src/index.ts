@@ -7,6 +7,7 @@ export type {
   LocalDbDriver,
   LocalDbPersistenceMode,
   SQLiteValue,
+  WebPersistenceFallbackReason,
   WebPersistenceMode,
 } from './driver.ts';
 export {

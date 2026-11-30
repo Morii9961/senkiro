@@ -1,7 +1,6 @@
 /**
  * The optional rule-pack hooks now live in `@senkiro/contracts` (promoted from P0-S1).
- * This module only re-exports them under the names the engine has used since P0-S1, so
- * existing imports keep compiling; there is no second definition.
+ * This module re-exports the old type names as aliases for the current contracts.
  */
 import type {
   FareBillingContext,
@@ -19,7 +18,7 @@ export type { FareBillingContext, FarePrecheckContext, FarePricingUnit };
 
 /** @deprecated Use `FareRuleRejection` from `@senkiro/contracts`. */
 export type FareRejection = FareRuleRejection;
-/** @deprecated Use `FareRulePreferencePlan` from `@senkiro/contracts`. */
+/** @deprecated Alias for `FareRulePreferencePlan` from `@senkiro/contracts`, which has no `search` field. */
 export type FareRoutingOptions = FareRulePreferencePlan;
 /** @deprecated Use `FareValidityResult` from `@senkiro/contracts`. */
 export type FareValidity = FareValidityResult;

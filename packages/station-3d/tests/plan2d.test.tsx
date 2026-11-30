@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { act } from 'react';
 import { describe, expect, it, vi } from 'vitest';
+import { kyotoHubDataset } from '../../data-stations/src/kyoto.ts';
 import {
   buildIndoorGraph,
   findStationRoute,
@@ -47,9 +48,9 @@ describe('plan layout', () => {
   });
 
   it('turns the compass with the floor and keeps it unknown without a source', () => {
-    expect(northVector(false, 'z-')).toEqual({ x: 0, y: -1 });
-    expect(northVector(true, 'x-')).toEqual({ x: -0, y: -1 });
-    expect(northVector(false, null)).toBeNull();
+    expect(northVector(0, 'z-')).toEqual({ x: 0, y: -1 });
+    expect(northVector(1, 'x-')).toEqual({ x: 0, y: -1 });
+    expect(northVector(0, null)).toBeNull();
   });
 });
 
@@ -60,6 +61,43 @@ describe('<StationPlan2D />', () => {
     theme: 'light',
     activeFloor: 0,
     selectedId: null,
+  });
+
+  it('uses full Kyoto names, track badges, and pictograms on every floor', () => {
+    const dataset = kyotoHubDataset;
+    for (const activeFloor of floorsTopDown(dataset.levels)) {
+      const view = render(
+        <StationPlan2D {...base()} dataset={dataset} activeFloor={activeFloor} />,
+      );
+      const map = view.container;
+      expect(map.querySelector('[aria-label="Legend"]')).not.toBeNull();
+      expect(map.querySelector('svg[role="group"]')?.textContent).not.toMatch(
+        /…|\b(?:SEL|SE|SL)\b/,
+      );
+      expect(map.querySelectorAll('[data-plan-note] p')).toHaveLength(2);
+      const ids = new Set(
+        dataset.levels.filter(({ ordinal }) => ordinal === activeFloor).map(({ id }) => id),
+      );
+      expect(map.querySelectorAll('[data-plan-track-chip]')).toHaveLength(
+        dataset.places.filter(({ kind, levelId }) => kind === 'platform' && ids.has(levelId))
+          .length,
+      );
+      const titles = [...map.querySelectorAll('[data-plan-panel-header] strong')].map(
+        (el) => el.textContent,
+      );
+      expect(new Set(titles).size).toBe(titles.length);
+      for (const marker of map.querySelectorAll('[data-portal-place]')) {
+        const place = dataset.places.find(
+          ({ id }) => id === marker.getAttribute('data-portal-place'),
+        );
+        const x = Number(marker.getAttribute('data-portal-x'));
+        const z = Number(marker.getAttribute('data-portal-z'));
+        expect(place?.footprint.some((r) => x >= r.x0 && x <= r.x1 && z >= r.z0 && z <= r.z1)).toBe(
+          true,
+        );
+      }
+      view.unmount();
+    }
   });
 
   it('draws the places of the active floor only', () => {
@@ -108,9 +146,55 @@ describe('<StationPlan2D />', () => {
       />,
     );
     const hall = view.container.querySelector(`[data-place-id="${pl('a-hall')}"] rect`);
-    expect(hall?.getAttribute('stroke')).toBe('#ffb84d');
+    expect(hall?.getAttribute('stroke')).toBe('#2f7bff');
     const gate = view.container.querySelector('[data-link-id="sk:link:test:a-gate"] line');
-    expect(gate?.getAttribute('stroke')).toBe('#ff6fa3');
+    expect(gate?.getAttribute('stroke')).toBe('#ff5a30');
+    view.unmount();
+  });
+
+  it('zooms each SVG independently and resets them together', () => {
+    const hub = fixtureHub();
+    hub.places.push(
+      place('isolated', 'a-1f', 'concourse', 'unpaid', { x0: 170, z0: 40, x1: 180, z1: 46 }),
+    );
+    const view = render(<StationPlan2D {...base()} dataset={hub} />);
+    const panels = [...view.container.querySelectorAll('svg[role="group"]')];
+    expect(panels).toHaveLength(2);
+    const transforms = () =>
+      panels.map((svg) => svg.querySelector('[data-plan-transform]')?.getAttribute('transform'));
+    const before = transforms();
+    act(() =>
+      panels[0]?.dispatchEvent(
+        new WheelEvent('wheel', { deltaY: -150, bubbles: true, cancelable: true }),
+      ),
+    );
+    expect(transforms()[0]).not.toBe(before[0]);
+    expect(transforms()[1]).toBe(before[1]);
+    act(() =>
+      view.container.querySelector<HTMLButtonElement>('button[aria-label="Reset plan"]')?.click(),
+    );
+    expect(transforms()).toEqual(before);
+    view.unmount();
+  });
+
+  it('clamps vertical symbols to their own floor footprint', () => {
+    const hub = fixtureHub();
+    const link = hub.links.find(({ kind }) => kind === 'elevator');
+    if (link) {
+      link.position = { x: 100, z: 100 };
+    }
+    const view = render(<StationPlan2D {...base()} dataset={hub} />);
+    for (const marker of view.container.querySelectorAll('[data-portal-place]')) {
+      const place = hub.places.find(({ id }) => id === marker.getAttribute('data-portal-place'));
+      const x = Number(marker.getAttribute('data-portal-x'));
+      const z = Number(marker.getAttribute('data-portal-z'));
+      expect(place?.footprint.some((r) => x >= r.x0 && x <= r.x1 && z >= r.z0 && z <= r.z1)).toBe(
+        true,
+      );
+    }
+    expect(
+      view.container.querySelector('[data-portal-place="sk:place:test:a-land-1f"]'),
+    ).not.toBeNull();
     view.unmount();
   });
 

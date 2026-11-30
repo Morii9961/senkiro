@@ -5,7 +5,9 @@
   "description": "SENKIRO indoor station engine — StationGraph build/validation, lexicographic step-free routing, 2D split-panel plan and imperative Three.js scene behind a thin React bridge.",
   "license": "AGPL-3.0-only",
   "type": "module",
-  "sideEffects": false,
+  "sideEffects": [
+    "**/*.css"
+  ],
   "exports": {
     ".": {
       "types": "./src/index.ts",
@@ -26,11 +28,13 @@
     "src"
   ],
   "scripts": {
-    "build": "tsc -p tsconfig.build.json",
+    "build": "tsc -p tsconfig.build.json && node scripts/copy-styles.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "lint": "biome lint --error-on-warnings .",
     "check": "biome check --error-on-warnings .",
-    "test": "vitest run"
+    "test": "vitest run",
+    "preview:hubs": "node scripts/preview.mjs",
+    "shots": "node scripts/shots.mjs"
   },
   "dependencies": {
     "@senkiro/contracts": "workspace:*"
