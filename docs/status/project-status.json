@@ -2,23 +2,23 @@
   "schema_version": "1.1",
   "project_id": "senkiro.main",
   "project_name": "SENKIRO",
-  "snapshot_at": "2026-11-30T18:50:00+08:00",
+  "snapshot_at": "2026-11-30T19:25:00+08:00",
   "source": {
-    "branch": "integration/phase-1",
-    "base_main_sha": "0f7b764f7243c864fd056844fe8f2a357bd2f662",
-    "integration_sha": "ac29690",
-    "tests_rerun": true,
+    "branch": "integration/phase-2",
+    "base_main_sha": "cca0715",
+    "integration_sha": "cca0715",
+    "tests_rerun": false,
     "basis": [
-      "integration/phase-1@ac29690（Phase 1 全部单元合入后）主控清缓存复跑：Biome 337 文件 0 错 0 警，10 个项目 typecheck / build 通过，Vitest 544/544，data:build 可复现",
-      "Playwright E2E 85/85（7.1 分钟）：Chromium 硬件 GPU 44、SwiftShader 软件渲染 7、Firefox 17、WebKit 17；入口 173.5 kB gzip"
+      "Phase 2 Wave 0 只发布文档（规范 03、契约 §7.3、README 与 6 份派单书），未改代码；单测基线沿用 Phase 1 收官复跑：Vitest 544/544、E2E 85/85（integration/phase-1@ac29690）",
+      "主控在 cca0715 读取现有实现并核对规范引用的关西站点 / 线路 ID 均存在"
     ]
   },
   "reporter": {
     "agent": "claude",
-    "note": "Chief Coordinator (P1-Coord), taking over from Gemini — Exit Gate 1 passed; integration/phase-1 merged into main"
+    "note": "Chief Coordinator (P2-Coord) — Phase 2 Wave 0 spec and dispatch briefs published"
   },
-  "stage": "phase_1_exit_gate_passed",
-  "summary": "Phase 1 全部 6 个单元已核验合入，Exit Gate 1 五项全部通过（544/544 单测、E2E 85/85 四种浏览器配置），integration/phase-1 已以 --no-ff 合并进 main 并推送；收尾清理完成，P2-Coord 交接书已就绪。",
+  "stage": "phase_2_wave_0_published",
+  "summary": "Phase 2 开局：规范 03 冻结路由 / 方案运价 / Worker 协议契约、数据源许可矩阵、换乘预留估算规则、关西运价覆盖边界、深链与 Exit Gate 2；Phase 2 拆为 7 个单元，P2-W0 与 P2-D1 可立即开工。",
   "overall_progress": null,
   "milestones": [
     {
@@ -108,21 +108,99 @@
         "docs/dispatch/phase-1/README.md"
       ],
       "human_acceptance": "done"
+    },
+    {
+      "id": "p2_coord_spec_dispatch",
+      "title": "Phase 2 Wave 0 (P2-Coord)：规范 03 + 契约 §7.3 + README + 6 份派单书",
+      "status": "done",
+      "evidence_level": "repo_artifact",
+      "evidence_refs": [
+        "docs/03-phase2-route-fare-spec.md",
+        "docs/dispatch/phase-2/README.md"
+      ],
+      "human_acceptance": "not_required"
+    },
+    {
+      "id": "p2_w0_contracts",
+      "title": "Wave 0 (P2-W0)：Phase 2 契约代码 + station-3d/route 子路径",
+      "status": "todo",
+      "evidence_level": "none",
+      "evidence_refs": [
+        "docs/dispatch/phase-2/p2-w0-contracts-brief.md"
+      ],
+      "human_acceptance": "not_required"
+    },
+    {
+      "id": "p2_d1_kansai_data",
+      "title": "Wave 0→1 (P2-D1 · [REP-02])：营业キロ、发车间隔、商圈、站名三语",
+      "status": "todo",
+      "evidence_level": "none",
+      "evidence_refs": [
+        "docs/dispatch/phase-2/p2-d1-kansai-data-brief.md"
+      ],
+      "human_acceptance": "pending"
+    },
+    {
+      "id": "p2_s1_route_engine",
+      "title": "Wave 1 (P2-S1)：route-engine RAPTOR 双时间模型、商圈展开、换乘画像、Worker 处理器",
+      "status": "blocked",
+      "evidence_level": "none",
+      "evidence_refs": [
+        "docs/dispatch/phase-2/p2-s1-route-engine-brief.md"
+      ],
+      "human_acceptance": "not_required"
+    },
+    {
+      "id": "p2_s2_kansai_fares",
+      "title": "Wave 1 (P2-S2 · [REP-03])：关西运价规则包、座席附加费、方案运价、≥100 黄金对账",
+      "status": "blocked",
+      "evidence_level": "none",
+      "evidence_refs": [
+        "docs/dispatch/phase-2/p2-s2-kansai-fares-brief.md"
+      ],
+      "human_acceptance": "pending"
+    },
+    {
+      "id": "p2_s3_route_ui",
+      "title": "Wave 1 (P2-S3)：规划器、方案对比、费用拆解树、票价计算器、站内换乘预览",
+      "status": "blocked",
+      "evidence_level": "none",
+      "evidence_refs": [
+        "docs/dispatch/phase-2/p2-s3-route-ui-brief.md"
+      ],
+      "human_acceptance": "pending"
+    },
+    {
+      "id": "exit_gate_2",
+      "title": "Wave 2 (P2-W2)：Worker 接线、真实数据联调与 Exit Gate 2",
+      "status": "todo",
+      "evidence_level": "none",
+      "evidence_refs": [
+        "docs/dispatch/phase-2/p2-w2-exit-gate-brief.md",
+        "docs/03-phase2-route-fare-spec.md"
+      ],
+      "human_acceptance": "pending"
     }
   ],
   "blockers": [],
   "next_actions": [
     {
-      "id": "p2_coord_takeover",
-      "title": "Morii 新开总控会话，粘贴 docs/dispatch/phase-2/P2-COORD-HANDOFF.md 的启动提示词，由 P2-Coord 接手 Phase 2 Wave 0",
+      "id": "confirm_quotas",
+      "title": "Morii 确认 Gemini / Codex / Claude 余量，主控定下各单元模型",
       "priority": "P0",
-      "result": "挂载 integration/phase-2，冻结路由 / 运价契约与数据源许可矩阵，发布 P2-W0 与 P2-S1/S2/S3 派单书。"
+      "result": "见 docs/dispatch/phase-2/README.md §2 推荐模型列。"
     },
     {
-      "id": "p1_leftovers",
-      "title": "Phase 1 遗留事项按归属并入 Phase 2 派单书或后续数据任务",
-      "priority": "P1",
-      "result": "见 docs/dispatch/phase-1/README.md §5.8。"
+      "id": "start_w0_d1",
+      "title": "建 P2-W0、P2-D1 工作树并粘贴派单书提示词",
+      "priority": "P0",
+      "result": "命令见 docs/dispatch/phase-2/README.md §5。"
+    },
+    {
+      "id": "rep01_backlog",
+      "title": "京都未核实事实、梅田 / 新宿逐条事实核查、新宿登记线路（Phase 1 §5.8-3/6）",
+      "priority": "P2",
+      "result": "后续 [REP-01] 数据任务，不阻断 Phase 2。"
     },
     {
       "id": "probe_synthetic_rides",
@@ -133,8 +211,8 @@
   ],
   "needs_morii": [
     {
-      "id": "start_p2_coord",
-      "decision": "新开 Phase 2 总控会话并粘贴交接书中的启动提示词。"
+      "id": "confirm_quotas",
+      "decision": "告知各订阅本周余量，确认 P2-W0 / P2-D1 用哪个模型。"
     }
   ],
   "decisions": [
@@ -165,6 +243,15 @@
       "decision": "所有 Claude 会话都不归档、不删除；两个 S3 会话占用的空文件夹保留。",
       "refs": [
         "docs/dispatch/phase-1/README.md"
+      ]
+    },
+    {
+      "id": "phase2_wave0_decisions",
+      "date": "2026-11-30",
+      "by": "coordinator",
+      "decision": "Phase 2 决策 D2-01～D2-08：P2-W0 与 P2-D1 M1 并行开局；仓库内关西时刻只用 frequency 精度；换乘时间用 sk-transfer-allowance-v1 估算并标注；多社运价按组件汇总，未核实的连络运赁组合返回 UNSUPPORTED；新增 area 商圈实体；Worker 协议入契约、route-engine 不依赖 fare-engine；≥100 黄金对账 + Morii 抽查 10 例；Phase 2 只做关西。",
+      "refs": [
+        "docs/03-phase2-route-fare-spec.md"
       ]
     }
   ]
