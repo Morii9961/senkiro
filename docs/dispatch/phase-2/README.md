@@ -126,3 +126,10 @@ git -C "E:\SENKIRO" worktree add -b feat/p2-route-ui "E:\Workteree\SENKIRO\p2-ro
 - 来源 `feat/p2-route-engine@ca2e63e`（`BLOCKED`，只改报告）。请求：`Trip.calendarId` 没有到实际运营日期的映射，逐班模式无法判定查询日哪些班次运行。请求成立。
 - **裁定：Phase 2 不改契约。** 仓库里没有逐班数据（D2-02），逐班模式只服务夹具与本地层。`route-engine` 的 `RouteNetworkInput` 增加可选 `resolveServiceDay(calendarId, date) => boolean | null`，未提供或返回 `false` / `null` 的班次一律不当作运行；同一模式查询日无可用逐班数据时退回 `frequency`。已写入规范 §3.1。正式日历契约等有可再分发的逐班数据时再冻结。
 - `P2-S1` 报告中的内阁府祝日许可核查（公共データ利用規約 1.0，可商用、可再分发、需署名）确认无误，按其写法登记 `sk:source:jp:cao-syukujitsu`。
+
+### 6.4 环境更正：Playwright Chromium（2026-11-30 · Phase 1 总控来信，主控核实）
+
+- Phase 1 README §5.8 第 5 项、§5.9 与 Phase 2 交接书 §5 写的「Playwright Chromium 1248 / 1254 已重装完成」**不成立**。Phase 1 总控的重装从 `worktrees/integration-phase-1` 运行，中途该工作树被 Phase 2 主控注销并删除 `node_modules`，安装程序找不到 `playwright-core` 以 exit 1 失败，随后清掉了 `chromium-1254` 与 headless shell。
+- 主控 2026-11-30 21:10 核实 `%LOCALAPPDATA%\ms-playwright`：`chromium-1248`、`firefox-1555`、`webkit-2370`、`ffmpeg-1013`、`winldd-1007` 为 `INSTALLATION_COMPLETE`；**缺 `chromium_headless_shell-1248`**；无 `chromium-1254`。工作区 Playwright 为 **1.64.1**，只需要 `chromium-1248` + `chromium_headless_shell-1248`，不需要 1254。
+- 处理：Phase 1 总控正在后台从本工作树执行 `pnpm --filter @senkiro/web exec playwright install chromium`（只写浏览器缓存），完成后由其告知 Morii。在 headless shell 补齐前，`P2-S3` / `P2-W2` 若跑 E2E 失败于缺少浏览器，先检查 `chromium_headless_shell-1248` 是否已装好，不要自行删除缓存目录。
+- 教训：删除工作树或其 `node_modules` 之前，先确认没有别的会话正从该工作树运行命令。

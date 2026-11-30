@@ -62,6 +62,7 @@
 - 根目录检出着 `main`，别的工作树无法检出 `main`。阶段收官合并进 `main` 时，用 `git commit-tree <integration^{tree}> -p origin/main -p integration/phase-2 -F <msg>` 生成 `--no-ff` 合并提交，`git push origin <sha>:refs/heads/main`，再请我在根目录 `git pull --ff-only`。
 - 删除工作树里的 `node_modules`（pnpm 链接）用 `cmd /c rmdir /s /q`，删之前确认工作区干净、分支已合入。
 - Playwright 自带的 Chromium（1248 / 1254）已于 2026-11-30 重装；Firefox、WebKit 也已安装。
+  > **更正（2026-11-30，见 [Phase 2 README §6.4](./README.md)）**：这次重装实际失败，上面这句不成立。工作区 Playwright 1.64.1 只需要 `chromium-1248` + `chromium_headless_shell-1248`。
 
 ### 6. 你的第一批动作
 1. 读完第 3 节全部基线，挂载 `integration/phase-2` 工作树。
