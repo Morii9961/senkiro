@@ -1,12 +1,20 @@
 /**
- * Exit Gate 0 browser acceptance (P0-W2). Runs the production build under `vite preview`
- * (COOP/COEP from vite.config.ts) on a dedicated port, in an installed Chromium.
+ * Browser acceptance for Exit Gate 0 (P0-W2) and Exit Gate 1 (P1-W2). Runs the production
+ * build under `vite preview` (COOP/COEP and `/tiles/*.pmtiles` from vite.config.ts) on a
+ * dedicated port.
  *
- * Browser lookup: `SENKIRO_CHROMIUM`, then Playwright's own Chromium, then a system Chrome or
- * Edge. Nothing is downloaded by this config.
+ * Projects:
+ * - `chromium`: every spec, hardware GPU when there is one (SwiftShader fallback allowed).
+ * - `chromium-software`: Exit Gate 1 `@render` tests with the hardware GPU disabled, WebGL
+ *   drawn by SwiftShader (software rendering path).
+ * - `firefox`, `webkit`: Exit Gate 1 `@cross` tests, only when Playwright's own Firefox /
+ *   WebKit builds are installed. Missing browsers are reported, never faked.
+ *
+ * Browser lookup for Chromium: `SENKIRO_CHROMIUM`, then Playwright's own Chromium, then a
+ * system Chrome or Edge. Nothing is downloaded by this config.
  */
 import { existsSync } from 'node:fs';
-import { chromium, defineConfig } from '@playwright/test';
+import { chromium, defineConfig, firefox, type Project, webkit } from '@playwright/test';
 
 const port = Number(process.env.SENKIRO_E2E_PORT ?? 27410);
 
@@ -23,10 +31,43 @@ function installedChromium(): string | undefined {
   return candidates.find((path) => path !== undefined && existsSync(path));
 }
 
+function installed(executablePath: () => string): boolean {
+  try {
+    return existsSync(executablePath());
+  } catch {
+    return false;
+  }
+}
+
 const executablePath = installedChromium();
 if (executablePath === undefined) {
   throw new Error(
     'No Chromium found. Set SENKIRO_CHROMIUM or run `pnpm exec playwright install chromium`.',
+  );
+}
+
+const EXIT_GATE_1 = /exit-gate-1\.spec\.ts$/;
+
+const crossBrowsers: Project[] = [];
+const missing: string[] = [];
+for (const [name, type] of [
+  ['firefox', firefox],
+  ['webkit', webkit],
+] as const) {
+  if (installed(() => type.executablePath())) {
+    crossBrowsers.push({
+      name,
+      testMatch: EXIT_GATE_1,
+      grep: /@cross/,
+      use: { browserName: name },
+    });
+  } else {
+    missing.push(name);
+  }
+}
+if (missing.length > 0) {
+  process.stdout.write(
+    `[playwright] ${missing.join(' and ')} not installed: those projects are NOT run. Install with \`pnpm --filter @senkiro/web exec playwright install ${missing.join(' ')}\`.\n`,
   );
 }
 
@@ -36,19 +77,39 @@ export default defineConfig({
   fullyParallel: false,
   forbidOnly: true,
   retries: 0,
-  timeout: 60_000,
+  timeout: 90_000,
   expect: { timeout: 15_000 },
   reporter: [['list']],
   use: {
     baseURL: `http://127.0.0.1:${port}`,
     viewport: { width: 1440, height: 900 },
-    launchOptions: {
-      executablePath,
-      // Use the GPU when there is one; otherwise let Chromium fall back to SwiftShader so
-      // WebGL still exists. The spec records which renderer was actually used.
-      args: ['--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'],
-    },
   },
+  projects: [
+    {
+      name: 'chromium',
+      use: {
+        launchOptions: {
+          executablePath,
+          // Use the GPU when there is one; otherwise let Chromium fall back to SwiftShader so
+          // WebGL still exists. The specs record which renderer was actually used.
+          args: ['--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'],
+        },
+      },
+    },
+    {
+      name: 'chromium-software',
+      testMatch: EXIT_GATE_1,
+      grep: /@render/,
+      use: {
+        launchOptions: {
+          executablePath,
+          // No hardware GPU: WebGL is drawn by SwiftShader on the CPU.
+          args: ['--disable-gpu', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'],
+        },
+      },
+    },
+    ...crossBrowsers,
+  ],
   webServer: {
     command: `pnpm exec vite preview --host 127.0.0.1 --port ${port} --strictPort`,
     url: `http://127.0.0.1:${port}`,
