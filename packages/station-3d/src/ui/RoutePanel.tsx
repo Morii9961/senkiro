@@ -1,6 +1,7 @@
-import type { Locale, StationRouteResult, StationRouteStep } from '@senkiro/contracts';
+import type { Locale, SkId, StationRouteResult, StationRouteStep } from '@senkiro/contracts';
 import type { IndoorGraph } from '../graph/build.ts';
 import { linkKindLabel, nameText, placeKindLabel, t } from '../i18n.ts';
+import { floorLabel } from '../plan2d/layout.ts';
 import { AccessSymbol } from '../plan2d/symbols.tsx';
 import styles from './StationExplorer.module.css';
 
@@ -36,6 +37,12 @@ export function RoutePanel({
   stepFree: boolean;
   onStep: (step: StationRouteStep) => void;
 }) {
+  const levels = [...graph.levels.values()];
+  // Localized like the floor buttons: English shows «M2F», never «中2F» (P1-S4).
+  const floorName = (id: SkId<'level'> | undefined) => {
+    const level = id === undefined ? undefined : graph.levels.get(id);
+    return level ? floorLabel(levels, level.ordinal, locale) : undefined;
+  };
   return (
     <div aria-live="polite" data-station-route-mode={route?.mode} data-reachable={route?.reachable}>
       {route?.reachable ? (
@@ -46,7 +53,7 @@ export function RoutePanel({
                 key={`${level}:${route.levelSequence.slice(0, index + 1).filter((id) => id === level).length}`}
               >
                 {index > 0 ? <span aria-hidden="true">› </span> : null}
-                <span className={styles.badge}>{graph.levels.get(level)?.label}</span>
+                <span className={styles.badge}>{floorName(level)}</span>
               </span>
             ))}
           </p>
@@ -101,10 +108,10 @@ export function RoutePanel({
                 : t(locale, 'unknown');
               const link = facility ? nameText(facility.names, locale) : null;
               const name = step.kind === 'passage' ? target : (link ?? target);
+              const fromFloor = floorName(from?.level.id);
+              const toFloor = floorName(to?.level.id);
               const floor =
-                from?.level.label === to?.level.label
-                  ? to?.level.label
-                  : [from?.level.label, to?.level.label].filter(Boolean).join(' → ');
+                fromFloor === toFloor ? toFloor : [fromFloor, toFloor].filter(Boolean).join(' → ');
               const way = linkKindLabel(locale, step.kind);
               const instruction =
                 locale === 'zh-CN'

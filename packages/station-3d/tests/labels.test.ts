@@ -21,6 +21,26 @@ describe('Kyoto wayfinding labels', () => {
     expect(labelTier(2, 0.97)).toBe(0);
   });
 
+  it('drops line chips that only repeat the station name', () => {
+    const { anchors } = buildStationInstances(kyotoHubDataset, null, true);
+    for (const locale of ['zh-CN', 'ja', 'en'] as const) {
+      const stations = buildLabelCandidates(
+        kyotoHubDataset,
+        { anchors, tier: 0, selection: null, currentLink: null, endpoints: [null, null] },
+        locale,
+      ).filter(({ kind }) => kind === 'station');
+      expect(stations).toHaveLength(4);
+      for (const station of stations) {
+        for (const chip of station.chips) {
+          expect(station.title, locale).not.toContain(chip.label);
+        }
+      }
+      // «京都站（东海道新干线）» no longer carries a «东海道新干线» chip under it.
+      expect(stations.find(({ key }) => key.includes('jr-central'))?.chips).toEqual([]);
+      expect(stations.find(({ key }) => key.includes('jr-west'))?.chips.length).toBeGreaterThan(0);
+    }
+  });
+
   it('shows four station entities and five floor badges at home in all languages', () => {
     const dataset = kyotoHubDataset;
     const { anchors } = buildStationInstances(dataset, null, true);

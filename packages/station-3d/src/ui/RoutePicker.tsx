@@ -1,6 +1,7 @@
 import type { Locale, StationHubDataset, StationPlace } from '@senkiro/contracts';
 import { useMemo } from 'react';
 import { nameText, placeKindLabel, t } from '../i18n.ts';
+import { floorLabel } from '../plan2d/layout.ts';
 import styles from './StationExplorer.module.css';
 
 const ORDER: Readonly<Record<StationPlace['kind'], number>> = {
@@ -35,7 +36,9 @@ export function RoutePicker({
   onMode: (stepFree: boolean) => void;
 }) {
   const options = useMemo(() => {
-    const levels = new Map(dataset.levels.map((level) => [level.id, level.label]));
+    const levels = new Map(
+      dataset.levels.map((level) => [level.id, floorLabel(dataset.levels, level.ordinal, locale)]),
+    );
     const lines = new Map(
       dataset.lines.map((line) => [
         line.id,

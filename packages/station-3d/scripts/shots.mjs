@@ -16,7 +16,10 @@ assert(args.includes('--tag') && /^[\w-]+$/.test(tag ?? ''), 'Supply --tag <name
 const requestedHub = args.find((arg) => arg.startsWith('--hub='))?.slice(6) ?? 'kyoto';
 const baseline = args.includes('--no-fail');
 assert(!baseline || tag.endsWith('-before'), '--no-fail is only for a before capture');
-const output = new URL(`artifacts/p1-s3-shots/${tag}/`, workspace);
+/** `--dir=<name>` picks the artifacts folder (default `p1-s3-shots`; P1-S4 uses `p1-s4-shots`). */
+const shotsDir = args.find((arg) => arg.startsWith('--dir='))?.slice(6) ?? 'p1-s3-shots';
+assert(/^[\w-]+$/.test(shotsDir), 'Supply --dir=<folder name>');
+const output = new URL(`artifacts/${shotsDir}/${tag}/`, workspace);
 await mkdir(output, { recursive: true });
 
 const hubs = {
@@ -277,10 +280,16 @@ async function capture(page, hub, name, options, hubData) {
       shot.metrics.M2 = { median, p05, pass: median >= 68 && median <= 88 && p05 >= 35 };
       const ids = new Set(state.labels.map(({ id }) => id));
       const missingStations = state.stationIds.filter((id) => !ids.has(id));
+      // P1-S4: the floor badges are the model's floor axis (style §8 asks for one per floor) and
+      // are counted apart, so Shinjuku's ten stations and ten floors both fit.
+      const floorBadges = state.labels.filter(({ id }) => id?.startsWith('floor:')).length;
+      const labels = state.labels.length - floorBadges;
       shot.metrics.M4 = {
-        labels: state.labels.length,
+        labels,
+        floorBadges,
+        total: state.labels.length,
         missingStations,
-        pass: state.labels.length <= hubData[4] && missingStations.length === 0,
+        pass: labels <= hubData[4] && floorBadges > 0 && missingStations.length === 0,
       };
       shot.metrics.M9 = {
         ...state.stats,

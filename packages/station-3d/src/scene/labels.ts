@@ -3,7 +3,7 @@ import { type OrthographicCamera, Vector3 } from 'three';
 import type { StationSelectionId } from '../plan2d/StationPlan2D.tsx';
 import { STATION_PALETTES, type StationTheme } from '../theme.ts';
 import styles from '../ui/StationExplorer.module.css';
-import { floorColumn } from './floorColumn.ts';
+import { floorColumn, slabOutlines } from './floorColumn.ts';
 import { buildLabelCandidates, labelTier, type Tier } from './labelModel.ts';
 import type { routeSegments } from './route3d.ts';
 
@@ -138,6 +138,7 @@ export class StationLabels {
       label.dataset.labelPinned = '';
     }
     const title = this.host.ownerDocument.createElement('span');
+    title.className = styles.labelTitle ?? '';
     title.textContent = item.title;
     label.append(title);
     if (item.chips.length > 0) {
@@ -254,38 +255,37 @@ export class StationLabels {
             ? 16
             : 18;
     const maxWidth = Math.min(220, Math.floor(width * 0.5));
-    // Floor badges go first, as one column in floor order beside the model, so the other
-    // labels avoid them.
+    // Floor badges go first, in floor order beside each floor, so the other labels avoid them.
+    // Every floor keeps its badge (P1-S4: Shinjuku lost B5F and B7F to the label quota); the
+    // badges are the floor axis of the model and do not count against `maxLabels`.
     items.sort((a, b) => Number(Boolean(b.floor)) - Number(Boolean(a.floor)));
-    // Station names come first: floors take only the room the station labels leave, the
-    // largest floors keeping theirs.
-    const floorRoom = Math.max(
-      0,
-      maxLabels - items.filter(({ kind }) => kind === 'station').length,
-    );
-    const shownFloors = new Set(
-      items
-        .flatMap(({ key, floor }) => (floor ? [{ key, area: floor.area }] : []))
-        .sort((a, b) => b.area - a.area)
-        .slice(0, floorRoom)
-        .map(({ key }) => key),
+    // The other labels share what the floors leave of the quota, but every station keeps its
+    // name, so Kyoto and Umeda open exactly as before and Shinjuku adds only its floor axis.
+    const labelRoom = Math.max(
+      items.filter(({ kind }) => kind === 'station').length,
+      maxLabels - items.filter(({ floor }) => floor).length,
     );
     const floorElements = new Map<string, HTMLDivElement>();
+    let floorsPlaced = 0;
     const slots = new Map(
       floorColumn(
         items.flatMap((item) => {
-          if (!item.floor || !shownFloors.has(item.key)) {
+          if (!item.floor) {
             return [];
           }
           const id = labelId(item);
           const label = this.previous.get(id) ?? this.element(item);
           floorElements.set(id, label);
           const size = this.sizeOf(id, label, maxWidth);
+          // One projection for both, so slab outlines share the corner objects (floorColumn
+          // tells which corners lie on one slab by identity).
+          const corners = item.floor.corners.map(project);
           return [
             {
               key: item.key,
               ordinal: item.floor.ordinal,
-              corners: item.floor.corners.map(project),
+              corners,
+              slabs: slabOutlines(corners),
               ...size,
             },
           ];
@@ -302,7 +302,7 @@ export class StationLabels {
         const id = labelId(item);
         const prior = this.previous.get(id);
         const label = prior ?? floorElements.get(id);
-        if (!slot || !label || placed.length >= maxLabels) {
+        if (!slot || !label) {
           continue;
         }
         if (slot.leader) {
@@ -313,6 +313,7 @@ export class StationLabels {
         this.place(label, prior, slot);
         present.set(id, label);
         placed.push(slot);
+        floorsPlaced += 1;
         used += slot.width * slot.height;
         continue;
       }
@@ -324,7 +325,7 @@ export class StationLabels {
         y < 0 ||
         x > width ||
         y > height ||
-        placed.length >= maxLabels
+        placed.length - floorsPlaced >= labelRoom
       ) {
         continue;
       }

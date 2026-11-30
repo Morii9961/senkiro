@@ -135,7 +135,9 @@ export function buildLabelCandidates(dataset: StationHubDataset, view: LabelView
       for (const id of station.railLineIds) {
         const line = lines.get(id);
         const label = line && (line.stationCodePrefix ?? nameText(line.names, locale));
-        if (line && label && !service.has(label)) {
+        // A chip that only repeats words of the station name (Kyoto «京都站（东海道新干线）»)
+        // adds nothing and crowded the name (P1-S4).
+        if (line && label && !service.has(label) && !title.includes(label)) {
           service.set(label, { label, color: line.color });
         }
       }

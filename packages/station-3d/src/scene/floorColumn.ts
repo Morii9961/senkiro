@@ -1,7 +1,10 @@
 /**
- * Screen layout of the floor badges of the 3D view: one column beside the model, top to
- * bottom in floor order (highest floor first), each badge tied to a corner of its slab by
- * a 1 px leader when it sits away from it. Pure, so the order can be tested without WebGL.
+ * Screen layout of the floor badges of the 3D view. Badges read top to bottom in floor order
+ * (highest floor first, never overlapping), and each badge sits beside an outer edge of its own
+ * floor, tied to a slab corner by a short 1 px leader. A badge never covers a slab and its leader
+ * never runs across one (P1-S4: the single left column drew leaders straight through Shinjuku's
+ * model). When no clear spot exists the badge keeps the left column and the leader with the fewest
+ * crossings. Pure, so the layout can be tested without WebGL.
  */
 
 export interface ScreenPoint {
@@ -14,6 +17,11 @@ export interface FloorMark {
   ordinal: number;
   /** Projected slab corners of the floor, px. */
   corners: readonly ScreenPoint[];
+  /**
+   * Projected outline of every slab of the floor (one polygon each), px. Badges and leaders of
+   * all floors keep clear of these. Omitted: nothing is avoided (the plain column).
+   */
+  slabs?: readonly (readonly ScreenPoint[])[];
   width: number;
   height: number;
 }
@@ -31,6 +39,213 @@ export interface FloorSlot {
   leader: boolean;
 }
 
+interface Box {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+
+/** Badge edge point closest to `anchor`, where the leader starts. */
+export function leaderStart(box: Box, anchor: ScreenPoint): ScreenPoint {
+  return {
+    x: Math.max(box.x, Math.min(box.x + box.width, anchor.x)),
+    y: Math.max(box.y, Math.min(box.y + box.height, anchor.y)),
+  };
+}
+
+const cross = (o: ScreenPoint, a: ScreenPoint, b: ScreenPoint) =>
+  (a.x - o.x) * (b.y - o.y) - (a.y - o.y) * (b.x - o.x);
+
+function segmentsCross(a: ScreenPoint, b: ScreenPoint, c: ScreenPoint, d: ScreenPoint) {
+  return cross(c, d, a) * cross(c, d, b) < 0 && cross(a, b, c) * cross(a, b, d) < 0;
+}
+
+export function pointInPolygon(point: ScreenPoint, polygon: readonly ScreenPoint[]) {
+  let hit = false;
+  for (let i = 0, j = polygon.length - 1; i < polygon.length; j = i, i += 1) {
+    const a = polygon[i];
+    const b = polygon[j];
+    if (
+      a &&
+      b &&
+      a.y > point.y !== b.y > point.y &&
+      point.x < ((b.x - a.x) * (point.y - a.y)) / (b.y - a.y) + a.x
+    ) {
+      hit = !hit;
+    }
+  }
+  return hit;
+}
+
+function edges(polygon: readonly ScreenPoint[]): [ScreenPoint, ScreenPoint][] {
+  return polygon.flatMap((point, i) => {
+    const next = polygon[(i + 1) % polygon.length];
+    return next ? [[point, next] as [ScreenPoint, ScreenPoint]] : [];
+  });
+}
+
+function boxCorners({ x, y, width, height }: Box): ScreenPoint[] {
+  return [
+    { x, y },
+    { x: x + width, y },
+    { x: x + width, y: y + height },
+    { x, y: y + height },
+  ];
+}
+
+/** The badge (grown by `pad`) touches the slab outline. */
+export function boxHitsPolygon(box: Box, polygon: readonly ScreenPoint[], pad = 0) {
+  const grown = {
+    x: box.x - pad,
+    y: box.y - pad,
+    width: box.width + pad * 2,
+    height: box.height + pad * 2,
+  };
+  const square = boxCorners(grown);
+  if (square.some((corner) => pointInPolygon(corner, polygon))) {
+    return true;
+  }
+  const within = (p: ScreenPoint) =>
+    p.x > grown.x && p.x < grown.x + grown.width && p.y > grown.y && p.y < grown.y + grown.height;
+  if (polygon.some(within)) {
+    return true;
+  }
+  return edges(square).some(([a, b]) => edges(polygon).some(([c, d]) => segmentsCross(a, b, c, d)));
+}
+
+/** The leader passes through the slab outline (its end on the slab corner itself does not count). */
+export function leaderHitsPolygon(
+  from: ScreenPoint,
+  to: ScreenPoint,
+  polygon: readonly ScreenPoint[],
+) {
+  const length = Math.hypot(to.x - from.x, to.y - from.y);
+  if (length < 1) {
+    return false;
+  }
+  const trim = Math.min(3, length / 2) / length;
+  const end = { x: to.x - (to.x - from.x) * trim, y: to.y - (to.y - from.y) * trim };
+  const middle = { x: (from.x + end.x) / 2, y: (from.y + end.y) / 2 };
+  return (
+    pointInPolygon(middle, polygon) ||
+    pointInPolygon(end, polygon) ||
+    edges(polygon).some(([c, d]) => segmentsCross(from, end, c, d))
+  );
+}
+
+function segmentDistance(p: ScreenPoint, a: ScreenPoint, b: ScreenPoint) {
+  const dx = b.x - a.x;
+  const dy = b.y - a.y;
+  const t =
+    dx === 0 && dy === 0
+      ? 0
+      : Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.y - a.y) * dy) / (dx * dx + dy * dy)));
+  return Math.hypot(p.x - (a.x + t * dx), p.y - (a.y + t * dy));
+}
+
+/** Two leaders cross, or run within `gap` px of each other somewhere along their length. */
+export function leadersTouch(
+  a: readonly [ScreenPoint, ScreenPoint],
+  b: readonly [ScreenPoint, ScreenPoint],
+  gap: number,
+) {
+  if (segmentsCross(a[0], a[1], b[0], b[1])) {
+    return true;
+  }
+  return (
+    Math.min(
+      segmentDistance(a[0], b[0], b[1]),
+      segmentDistance(a[1], b[0], b[1]),
+      segmentDistance(b[0], a[0], a[1]),
+      segmentDistance(b[1], a[0], a[1]),
+    ) < gap
+  );
+}
+
+interface Bounds {
+  x0: number;
+  y0: number;
+  x1: number;
+  y1: number;
+}
+
+function boundsOf(points: readonly ScreenPoint[]): Bounds {
+  return {
+    x0: Math.min(...points.map(({ x }) => x)),
+    y0: Math.min(...points.map(({ y }) => y)),
+    x1: Math.max(...points.map(({ x }) => x)),
+    y1: Math.max(...points.map(({ y }) => y)),
+  };
+}
+
+const apart = (a: Bounds, b: Bounds) => a.x1 < b.x0 || b.x1 < a.x0 || a.y1 < b.y0 || b.y1 < a.y0;
+
+/** Convex hull (Andrew's monotone chain): only outer corners can take a badge beside them. */
+export function convexHull(points: readonly ScreenPoint[]): ScreenPoint[] {
+  const sorted = points.toSorted((a, b) => a.x - b.x || a.y - b.y);
+  if (sorted.length < 3) {
+    return sorted;
+  }
+  const half = (list: readonly ScreenPoint[]) => {
+    const chain: ScreenPoint[] = [];
+    for (const point of list) {
+      while (chain.length >= 2) {
+        const a = chain.at(-2);
+        const b = chain.at(-1);
+        if (!a || !b || cross(a, b, point) > 0) {
+          break;
+        }
+        chain.pop();
+      }
+      chain.push(point);
+    }
+    chain.pop();
+    return chain;
+  };
+  return [...half(sorted), ...half(sorted.toReversed())];
+}
+
+/**
+ * Length (px) of the leader that runs over any slab outline, sampled every 2 px; its last 3 px
+ * on the anchor corner do not count.
+ */
+export function crossedLength(
+  from: ScreenPoint,
+  to: ScreenPoint,
+  slabs: readonly (readonly ScreenPoint[])[],
+): number {
+  const length = Math.hypot(to.x - from.x, to.y - from.y) - 3;
+  if (length <= 0) {
+    return 0;
+  }
+  const near = slabs.filter((slab) => !apart(boundsOf(slab), boundsOf([from, to])));
+  let over = 0;
+  const total = Math.hypot(to.x - from.x, to.y - from.y);
+  for (let d = 1; d < length; d += 2) {
+    const point = {
+      x: from.x + ((to.x - from.x) * d) / total,
+      y: from.y + ((to.y - from.y) * d) / total,
+    };
+    if (near.some((slab) => pointInPolygon(point, slab))) {
+      over += 2;
+    }
+  }
+  return over;
+}
+
+/** Polygon order of the four corners `labelModel` pushes per footprint rectangle. */
+export function slabOutlines(corners: readonly ScreenPoint[]): ScreenPoint[][] {
+  const outlines: ScreenPoint[][] = [];
+  for (let i = 0; i + 3 < corners.length; i += 4) {
+    const [a, b, c, d] = corners.slice(i, i + 4);
+    if (a && b && c && d) {
+      outlines.push([a, b, d, c]);
+    }
+  }
+  return outlines;
+}
+
 export function floorColumn(
   marks: readonly FloorMark[],
   viewport: { width: number; height: number },
@@ -39,55 +254,134 @@ export function floorColumn(
   /** Space kept free at the bottom (the legend button sits there). */
   bottomInset = 0,
 ): FloorSlot[] {
-  const inside = ({ x, y }: ScreenPoint) =>
+  const onScreen = ({ x, y }: ScreenPoint) =>
     x >= 0 && y >= 0 && x <= viewport.width && y <= viewport.height;
   const visible = marks
-    .map((mark) => ({ ...mark, corners: mark.corners.filter(inside) }))
+    .map((mark) => ({ ...mark, corners: mark.corners.filter(onScreen) }))
     .filter(({ corners, width, height }) => corners.length > 0 && width > 0 && height > 0)
     .sort((a, b) => b.ordinal - a.ordinal);
   if (visible.length === 0) {
     return [];
   }
+  const obstacles = visible.flatMap(({ key, slabs }) =>
+    (slabs ?? []).map((outline) => ({ key, outline, bounds: boundsOf(outline) })),
+  );
+  const outlines = obstacles.map(({ outline }) => outline);
   const widest = Math.max(...visible.map(({ width }) => width));
   const modelLeft = Math.min(...visible.flatMap(({ corners }) => corners.map(({ x }) => x)));
   const right = Math.max(border + widest, modelLeft - gap * 2);
-  // Each floor refers to its leftmost slab corner, the one nearest the column.
-  const anchors = visible.map(({ corners }) =>
-    corners.reduce((best, corner) => (corner.x < best.x ? corner : best)),
+  const floorY = viewport.height - border - bottomInset;
+  // Room the floors below still need, so every badge fits in order.
+  const below = visible.map((_, i) =>
+    visible.slice(i + 1).reduce((sum, mark) => sum + mark.height + gap, 0),
   );
-  const ys: number[] = [];
-  // Top-down: each badge level with its anchor, never above the badge of the floor over it.
+  // The lowest outer point of each floor: a badge placed below it pushes that floor's badge
+  // (and its leader) away from the floor, since badges keep floor order.
+  const lowest = visible.map(({ corners }) => Math.max(...corners.map(({ y }) => y)));
+  const slots: FloorSlot[] = [];
+  const wires: [ScreenPoint, ScreenPoint][] = [];
   for (const [i, mark] of visible.entries()) {
-    const prior = visible[i - 1];
-    const floorY = prior === undefined ? border : (ys[i - 1] ?? 0) + prior.height + gap;
-    ys.push(Math.max(border, floorY, (anchors[i]?.y ?? 0) - mark.height / 2));
-  }
-  // Bottom-up: pull the column back inside the viewport, keeping the order.
-  for (let i = visible.length - 1; i >= 0; i -= 1) {
-    const mark = visible[i];
-    const below = visible[i + 1];
-    if (mark === undefined) {
+    const prior = slots[i - 1];
+    const top = prior === undefined ? border : prior.y + prior.height + gap;
+    const bottom = Math.max(top, floorY - (below[i] ?? 0) - mark.height);
+    const { width: w, height: h } = mark;
+    const clampY = (y: number) => Math.max(top, Math.min(bottom, y));
+    const clampX = (x: number) => Math.max(border, Math.min(viewport.width - border - w, x));
+    const leftmost = Math.min(...mark.corners.map(({ x }) => x));
+    const candidates: { box: Box; anchor: ScreenPoint; column: boolean }[] = [];
+    const hull = convexHull(mark.corners);
+    // Outer corners can take a badge beside them, and so can the middle of an outer edge when
+    // it lies on one of the floor's slabs; across a gap between slabs the middle is empty floor.
+    const ownEdges = (mark.slabs ?? []).flatMap(edges);
+    const onSlab = (point: ScreenPoint) =>
+      ownEdges.some(([a, b]) => segmentDistance(point, a, b) < 1.5);
+    const anchors = hull.flatMap((corner, index) => {
+      const next = hull[(index + 1) % hull.length];
+      const middle = next && { x: (corner.x + next.x) / 2, y: (corner.y + next.y) / 2 };
+      return middle && hull.length > 1 && onSlab(middle) ? [corner, middle] : [corner];
+    });
+    for (const anchor of anchors) {
+      const near: [number, number][] = [1, 3, 6].flatMap((step) => {
+        const d = gap * step;
+        return [
+          [anchor.x - d - w, anchor.y - h / 2],
+          [anchor.x - d - w, anchor.y - h - d],
+          [anchor.x - d - w, anchor.y + d],
+          [anchor.x - w / 2, anchor.y - h - d],
+          [anchor.x - w / 2, anchor.y + d],
+          [anchor.x + d, anchor.y - h / 2],
+          [anchor.x + d, anchor.y - h - d],
+          [anchor.x + d, anchor.y + d],
+        ] satisfies [number, number][];
+      });
+      // On the floor's own slab end, right at the corner: no leader at all. Used where the model
+      // fills the view (zoomed in) and nothing beside the floor is clear.
+      near.push(
+        [anchor.x - w / 2, anchor.y - h / 2],
+        [anchor.x, anchor.y - h / 2],
+        [anchor.x - w, anchor.y - h / 2],
+      );
+      for (const [x, y] of near) {
+        candidates.push({
+          box: { x: clampX(x), y: clampY(y), width: w, height: h },
+          anchor,
+          column: false,
+        });
+      }
+      candidates.push({
+        box: { x: right - w, y: clampY(anchor.y - h / 2), width: w, height: h },
+        anchor,
+        column: true,
+      });
+    }
+    const scored = candidates.map((candidate) => {
+      const start = leaderStart(candidate.box, candidate.anchor);
+      const length = Math.hypot(candidate.anchor.x - start.x, candidate.anchor.y - start.y);
+      const { box } = candidate;
+      const boxBounds = { x0: box.x - 2, y0: box.y - 2, x1: box.x + w + 2, y1: box.y + h + 2 };
+      const hit = obstacles.filter(
+        ({ outline, bounds }) => !apart(bounds, boxBounds) && boxHitsPolygon(box, outline, 2),
+      );
+      // Covering another floor hides it; sitting on the floor's own slab only labels it.
+      const covered = hit.filter(({ key }) => key !== mark.key).length;
+      const onOwnSlab = hit.length > covered;
+      const crossed = length < 4 ? 0 : crossedLength(start, candidate.anchor, outlines);
+      const pushed = lowest
+        .slice(i + 1)
+        .reduce((sum, y) => sum + Math.max(0, box.y + h + gap - y), 0);
+      const tangled =
+        length >= 4 && wires.some((wire) => leadersTouch(wire, [start, candidate.anchor], 8));
+      // Cost in px: a badge over another floor is all but ruled out; on its own slab it costs a
+      // short leader; a leader past 80 px costs triple; over the model it counts triple again;
+      // badges pushed out of reach count once;
+      // the floor's own left end (Lab C) wins ties.
+      const score =
+        covered * 400 +
+        (onOwnSlab ? 45 : 0) +
+        length +
+        Math.max(0, length - 80) * 2 +
+        crossed * 3 +
+        pushed +
+        (tangled ? 60 : 0) +
+        (candidate.anchor.x - leftmost) * 0.05 +
+        (candidate.column ? 4 : 0);
+      return { ...candidate, start, length, score };
+    });
+    const best = scored.toSorted((a, b) => a.score - b.score)[0];
+    if (!best) {
       continue;
     }
-    const ceiling =
-      below === undefined ? viewport.height - border - bottomInset : (ys[i + 1] ?? 0) - gap;
-    ys[i] = Math.min(ys[i] ?? 0, ceiling - mark.height);
-  }
-  return visible.map((mark, i) => {
-    const y = ys[i] ?? border;
-    const x = right - mark.width;
-    const anchor = anchors[i] ?? { x: right, y: y + mark.height / 2 };
-    const edgeX = Math.max(x, Math.min(x + mark.width, anchor.x));
-    const edgeY = Math.max(y, Math.min(y + mark.height, anchor.y));
-    return {
+    const leader = best.length >= 4;
+    if (leader) {
+      wires.push([best.start, best.anchor]);
+    }
+    slots.push({
       key: mark.key,
       ordinal: mark.ordinal,
-      x,
-      y,
-      width: mark.width,
-      height: mark.height,
-      anchor,
-      leader: Math.hypot(anchor.x - edgeX, anchor.y - edgeY) >= 4,
-    };
-  });
+      ...best.box,
+      anchor: best.anchor,
+      leader,
+    });
+  }
+  return slots;
 }
