@@ -423,7 +423,8 @@ export type RouteWorkerResponse =
 
 - 输入：`RouteNetworkInput { region, trackGraph, serviceGraph, areas: RouteArea[], hubTransferProfiles: HubTransferProfile[] }`（类型定义在 `route-engine` 内，字段均来自契约）。
 - 构建期把站点、服务模式、停站序列、换乘边压成 `Int32Array` / `Float64Array` CSR 扁平数组；`networkVersion` 为输入数据的确定性哈希。
-- 只使用 `ServiceFrequency` 中偏移非 `null` 的停站上下车；没有 `ServiceFrequency` 的服务模式不参与路由。
+- 只使用 `ServiceFrequency` 中偏移非 `null` 的停站上下车；没有 `ServiceFrequency` 的服务模式不参与 `frequency` 路由。
+- **逐班运行日（2026-11-30 主控裁定，回应 `P2-S1` 契约请求）**：Phase 2 不新增日历契约。`RouteNetworkInput` 增加可选的 `resolveServiceDay?: (calendarId: string, date: string) => boolean | null`（`route-engine` 内部类型）。`timetable` 索引只收录 `schedulePrecision === 'timetable'` 且有 `StopTime` 的班次，查询日由该函数判定：`true` 收录，`false` 或 `null`（未知）或未提供函数时一律**不**当作运行，不得按标识字符串猜测、不得默认每天运行。同一服务模式在查询日有可用逐班数据时用 `timetable`，否则有 `ServiceFrequency` 时退回 `frequency`，两者都没有则不参与路由。正式的日历契约（有效期、星期规则、加开 / 停运例外）等真正有可再分发的逐班数据时再冻结。
 
 ### 3.2 算法
 
