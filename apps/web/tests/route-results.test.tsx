@@ -1,0 +1,256 @@
+import { screen, waitFor, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { describe, expect, it } from 'vitest';
+import { scenarioRouteService } from '../src/features/route/preview-port.ts';
+import { ROUTE_COPY, surchargeLabel } from '../src/features/route/route-messages.ts';
+import type { ShellSlots } from '../src/slots/slots.tsx';
+import { KANSAI_FIXTURE_PROVIDER } from './fixtures/atlas-bundle.ts';
+import { AREAS, DEMO_ROUTE_SCENARIO, IDS, STATIONS } from './fixtures/route-scenario.ts';
+import { renderApp } from './render-app.tsx';
+
+const copy = ROUTE_COPY['zh-CN'];
+const CLOCK_TIME = /\d{1,2}:\d{2}/;
+const PLAN_URL = `/?module=route&from=${AREAS.umeda}&to=${AREAS.shijo}`;
+
+function slots(): ShellSlots {
+  return {
+    atlasDataSource: KANSAI_FIXTURE_PROVIDER,
+    routeService: scenarioRouteService(DEMO_ROUTE_SCENARIO),
+  };
+}
+
+const param = (searchStr: string, key: string) => new URLSearchParams(searchStr).get(key);
+
+async function openPlan(url = PLAN_URL) {
+  const app = await renderApp(url, slots());
+  const dialog = await screen.findByRole('dialog', { name: 'SENKIRO Route' });
+  await waitFor(() =>
+    expect(dialog.querySelectorAll('article[data-itinerary-id]')).toHaveLength(4),
+  );
+  return { ...app, dialog };
+}
+
+function card(dialog: HTMLElement, id: string): HTMLElement {
+  const found = dialog.querySelector<HTMLElement>(`article[data-itinerary-id="${id}"]`);
+  if (found === null) {
+    throw new Error(`no card ${id}`);
+  }
+  return found;
+}
+
+describe('itinerary comparison', () => {
+  it('shows frequency durations without any clock time, and honest fares', async () => {
+    const { dialog } = await openPlan();
+    expect(dialog.textContent ?? '').not.toMatch(CLOCK_TIME);
+    const hankyu = card(dialog, IDS.hankyu);
+    expect(hankyu).toHaveTextContent('约 48 分');
+    expect(hankyu).toHaveTextContent('每 10 分一班');
+    expect(hankyu).toHaveTextContent('直达');
+    expect(hankyu).toHaveTextContent('410 日元');
+    expect(hankyu).toHaveTextContent(copy.card.nature.frequency);
+    // Zero transfers count as step-free transfers, never «step-free throughout».
+    expect(hankyu).toHaveTextContent(copy.card.stepFree.yes);
+
+    const keihan = card(dialog, IDS.keihan);
+    expect(keihan).toHaveTextContent(copy.card.fareUnknown);
+    expect(keihan.querySelector('[data-fare-total]')).toBeNull();
+    expect(keihan.textContent ?? '').not.toMatch(/日元/);
+    expect(keihan).toHaveTextContent(copy.card.stepFree.unknown);
+
+    const jr = card(dialog, IDS.jrSubway);
+    expect(jr).toHaveTextContent('首段每 15 分一班');
+    expect(jr.querySelector('[data-endpoint-differs="true"]')).not.toBeNull();
+    expect(jr).toHaveTextContent('到达地铁四条站');
+  });
+
+  it('switches between the four sort strategies through the URL', async () => {
+    const user = userEvent.setup();
+    const { dialog, searchStr } = await openPlan();
+    const order = () =>
+      [...dialog.querySelectorAll('article[data-itinerary-id]')].map((el) =>
+        el.getAttribute('data-itinerary-id'),
+      );
+    expect(order()[0]).toBe(IDS.hankyu);
+    await user.click(within(dialog).getByRole('button', { name: copy.sort.options.cheapest }));
+    await waitFor(() => expect(param(searchStr(), 'sort')).toBe('cheapest'));
+    await waitFor(() => expect(order().at(-1)).toBe(IDS.keihan));
+    await user.click(within(dialog).getByRole('button', { name: copy.sort.options.step_free }));
+    await waitFor(() => expect(param(searchStr(), 'sort')).toBe('step_free'));
+    expect(await within(dialog).findByText(copy.sort.stepFreeNote)).toBeInTheDocument();
+  });
+
+  it('expands an itinerary into its timeline and remembers it in `plan`', async () => {
+    const user = userEvent.setup();
+    const { dialog, searchStr } = await openPlan();
+    await user.click(
+      within(card(dialog, IDS.jrSubway)).getByRole('button', { name: copy.card.expand }),
+    );
+    await waitFor(() => expect(param(searchStr(), 'plan')).toBe(IDS.jrSubway));
+    const detail = dialog.querySelector<HTMLElement>(`[data-itinerary-detail="${IDS.jrSubway}"]`);
+    expect(detail).not.toBeNull();
+    const view = within(detail as HTMLElement);
+    expect(view.getByText('新快速')).toBeInTheDocument();
+    expect(detail).toHaveTextContent('约 29 分（每 15 分一班）');
+    expect(detail).toHaveTextContent('换乘预留约 11 分（估算，非实测步行时间）');
+    expect(detail).toHaveTextContent('过闸 2 次');
+    expect(detail?.textContent ?? '').not.toMatch(CLOCK_TIME);
+    expect(view.getByRole('button', { name: copy.leg.openTour })).toBeInTheDocument();
+  });
+
+  it('clears a remembered itinerary that is no longer in the result', async () => {
+    const { dialog, searchStr } = await openPlan(`${PLAN_URL}&plan=itin-ffffffffffffffff`);
+    await waitFor(() => expect(param(searchStr(), 'plan')).toBeNull());
+    expect(within(dialog).getByText(copy.state.planChanged, { exact: false })).toBeInTheDocument();
+  });
+
+  it('expands the fare tree to the rule article, link, version and start date', async () => {
+    const user = userEvent.setup();
+    const { dialog } = await openPlan(`${PLAN_URL}&plan=${IDS.keihan}`);
+    const detail = await waitFor(() => {
+      const found = dialog.querySelector<HTMLElement>(`[data-itinerary-detail="${IDS.keihan}"]`);
+      expect(found).not.toBeNull();
+      return found as HTMLElement;
+    });
+    const tree = within(detail).getByRole('list', { name: copy.fare.heading });
+    await user.click(within(detail).getByRole('button', { name: copy.fare.expandAll }));
+    expect(tree).toHaveTextContent('条文 Demo §4');
+    expect(tree).toHaveTextContent('规则版本 demo-2026-12');
+    expect(tree).toHaveTextContent('生效日 2026-10-01');
+    expect(within(tree).getAllByRole('link', { name: copy.fare.official })[0]).toHaveAttribute(
+      'href',
+      'https://senkiro.invalid/demo/rules/demo-osaka-metro-base',
+    );
+    // The unpriced Keihan component shows its status, never an amount.
+    const missing = detail.querySelectorAll('[data-node-status="MISSING_DATA"]');
+    expect(missing.length).toBeGreaterThan(0);
+    for (const node of missing) {
+      expect(node.querySelector(':scope > div [data-amount]')).toBeNull();
+    }
+    expect(detail.querySelector('[data-fare-section] [data-fare-total]')).toBeNull();
+  });
+
+  it('re-prices after an optional seat is added and when a required choice changes', async () => {
+    const user = userEvent.setup();
+    const { dialog } = await openPlan(`${PLAN_URL}&plan=${IDS.jrSubway}`);
+    const jr = card(dialog, IDS.jrSubway);
+    await waitFor(() =>
+      expect(jr.querySelector('[data-fare-total]')).toHaveTextContent('790 日元'),
+    );
+    await user.click(
+      within(dialog).getByRole('checkbox', { name: surchargeLabel(copy, 'a_seat') }),
+    );
+    await waitFor(() =>
+      expect(jr.querySelector('[data-fare-total]')).toHaveTextContent('1,630 日元'),
+    );
+    const detail = dialog.querySelector<HTMLElement>('[data-fare-section]') as HTMLElement;
+    expect(detail).toHaveTextContent('A 座席座席费');
+    await user.click(
+      within(dialog).getByRole('checkbox', { name: surchargeLabel(copy, 'a_seat') }),
+    );
+    await waitFor(() =>
+      expect(jr.querySelector('[data-fare-total]')).toHaveTextContent('790 日元'),
+    );
+
+    await user.click(
+      within(card(dialog, IDS.shinkansen)).getByRole('button', { name: copy.card.expand }),
+    );
+    const sk = card(dialog, IDS.shinkansen);
+    expect(sk.querySelector('[data-fare-total]')).toHaveTextContent('1,660 日元');
+    const nonReserved = within(dialog).getByRole('radio', {
+      name: surchargeLabel(copy, 'limited_express_non_reserved'),
+    });
+    expect(nonReserved).toBeChecked();
+    await user.click(
+      within(dialog).getByRole('radio', { name: surchargeLabel(copy, 'limited_express_reserved') }),
+    );
+    await waitFor(() =>
+      expect(sk.querySelector('[data-fare-total]')).toHaveTextContent('2,080 日元'),
+    );
+  });
+
+  it('opens the in-station transfer guide with the spec §7.2 parameters', async () => {
+    const user = userEvent.setup();
+    const { dialog, searchStr } = await openPlan(`${PLAN_URL}&plan=${IDS.jrSubway}`);
+    await user.click(await within(dialog).findByRole('button', { name: copy.leg.openTour }));
+    await waitFor(() => expect(param(searchStr(), 'hub')).toBe('kyoto'));
+    expect(param(searchStr(), 'hubFrom')).toBe('sk:place:kyoto:jr-west-platform-4-5');
+    expect(param(searchStr(), 'hubTo')).toBe('sk:place:kyoto:subway-platform');
+    expect(param(searchStr(), 'stepFree')).toBe('true');
+    expect(param(searchStr(), 'module')).toBe('route');
+    expect(param(searchStr(), 'plan')).toBe(IDS.jrSubway);
+  });
+
+  it('jumps to the fare calculator with the itinerary stations', async () => {
+    const user = userEvent.setup();
+    const { dialog, searchStr } = await openPlan(`${PLAN_URL}&plan=${IDS.hankyu}`);
+    await user.click(await within(dialog).findByRole('button', { name: copy.fare.openCalculator }));
+    await waitFor(() => expect(param(searchStr(), 'module')).toBe('tickets'));
+    expect(param(searchStr(), 'from')).toBe(STATIONS.hankyuUmeda);
+    expect(param(searchStr(), 'to')).toBe(STATIONS.kawaramachi);
+  });
+});
+
+describe('Tickets fare calculator', () => {
+  it('quotes two stations and re-quotes with an add-on', async () => {
+    const user = userEvent.setup();
+    await renderApp(
+      `/?module=tickets&from=${STATIONS.hankyuUmeda}&to=${STATIONS.kawaramachi}`,
+      slots(),
+    );
+    const dialog = await screen.findByRole('dialog', { name: 'SENKIRO Tickets' });
+    // The calculator is a lazy chunk: wait for it before querying.
+    expect(await within(dialog).findByRole('note')).toHaveTextContent(copy.state.demoBanner);
+    const total = () => dialog.querySelector('[data-tickets-calc] [data-fare-total]');
+    await waitFor(() => expect(total()).toHaveTextContent('410 日元'));
+    await user.selectOptions(
+      within(dialog).getByRole('combobox', { name: copy.tickets.surcharge }),
+      'privace',
+    );
+    await waitFor(() => expect(total()).toHaveTextContent('910 日元'));
+    await user.click(within(dialog).getByRole('button', { name: copy.fare.expandAll }));
+    expect(dialog).toHaveTextContent('条文 Demo §6');
+  });
+
+  it('shows an unpriced quote without any amount, and refuses a non-station place', async () => {
+    await renderApp(
+      `/?module=tickets&from=${STATIONS.keihanYodoyabashi}&to=${STATIONS.gionShijo}`,
+      slots(),
+    );
+    const dialog = await screen.findByRole('dialog', { name: 'SENKIRO Tickets' });
+    await waitFor(() =>
+      expect(dialog.querySelector('[data-quote-status="MISSING_DATA"]')).not.toBeNull(),
+    );
+    expect(dialog.querySelector('[data-tickets-calc] [data-fare-total]')).toBeNull();
+    expect(dialog).toHaveTextContent(copy.card.fareUnknown);
+  });
+
+  it('asks for stations when the URL names an area', async () => {
+    await renderApp(`/?module=tickets&from=${AREAS.umeda}&to=${STATIONS.gionShijo}`, slots());
+    const dialog = await screen.findByRole('dialog', { name: 'SENKIRO Tickets' });
+    expect(await within(dialog).findByText(copy.tickets.needStations)).toBeInTheDocument();
+    expect(dialog).toHaveTextContent(copy.picker.stationOnly);
+  });
+
+  it('says the engine is not connected without a route service', async () => {
+    await renderApp('/?module=tickets', { atlasDataSource: KANSAI_FIXTURE_PROVIDER });
+    const dialog = await screen.findByRole('dialog', { name: 'SENKIRO Tickets' });
+    await waitFor(() => expect(dialog).toHaveTextContent(copy.state.engineMissing));
+  });
+});
+
+describe('add-on product labels', () => {
+  it('localises known products and shows the raw ID for one this UI does not know yet', () => {
+    expect(surchargeLabel(ROUTE_COPY['zh-CN'], 'a_seat')).toBe('新快速 A 座席');
+    expect(surchargeLabel(ROUTE_COPY.ja, 'premium_car')).toBe('京阪プレミアムカー');
+    // CR-01 tiers have copy in all three locales.
+    expect(surchargeLabel(ROUTE_COPY['zh-CN'], 'hinotori_regular')).toBe(
+      'ひのとり 标准车厢（Regular）',
+    );
+    expect(surchargeLabel(ROUTE_COPY.ja, 'hinotori_premium')).toBe('ひのとり プレミアム車両');
+    expect(surchargeLabel(ROUTE_COPY.en, 'hinotori_premium')).toBe('Hinotori Premium car');
+    // A value added by a later contract revision before its copy lands shows its raw ID.
+    expect(surchargeLabel(ROUTE_COPY.en, 'future_seat_product')).toBe('future_seat_product');
+    // Never resolves inherited object keys as labels.
+    expect(surchargeLabel(ROUTE_COPY.en, 'toString')).toBe('toString');
+  });
+});

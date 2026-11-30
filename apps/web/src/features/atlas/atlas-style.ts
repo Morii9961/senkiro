@@ -23,7 +23,7 @@ import type {
   SourceSpecification,
   StyleSpecification,
 } from 'maplibre-gl';
-import type { AtlasGeoJson } from './atlas-geojson.ts';
+import { type AtlasGeoJson, HUB_COMPLEX_IDS } from './atlas-geojson.ts';
 
 export interface AtlasPalette {
   canvas: string;
@@ -287,6 +287,37 @@ function stationLabel(lang: Locale, palette: AtlasPalette): ExpressionSpecificat
   ];
 }
 
+/** Hub complexes, whose member stations the hub label already names at overview zooms. */
+const HUB_COMPLEXES: readonly string[] = Object.values(HUB_COMPLEX_IDS);
+
+/** Below this zoom a hub member station is not labelled (the hub label names the place). */
+export const HUB_MEMBER_LABEL_MINZOOM = 12;
+
+/**
+ * Rank-1 station label that stays empty for members of a 3D hub below
+ * {@link HUB_MEMBER_LABEL_MINZOOM}, unless the station is selected. At the overview zoom
+ * the seven Umeda stations otherwise pile up around the hub badge (§5.8-4).
+ */
+function hubAwareStationLabel(
+  lang: Locale,
+  palette: AtlasPalette,
+  selected: ExpressionSpecification,
+): ExpressionSpecification {
+  const label = stationLabel(lang, palette);
+  return [
+    'step',
+    ['zoom'],
+    [
+      'case',
+      ['all', ['in', ['get', 'complex_id'], ['literal', HUB_COMPLEXES]], ['!', selected]],
+      ['format', '', {}],
+      label,
+    ],
+    HUB_MEMBER_LABEL_MINZOOM,
+    label,
+  ];
+}
+
 export function buildAtlasStyle(options: AtlasStyleOptions): StyleSpecification {
   const { theme, lang, source, hiddenOperatorIds, selection, attribution } = options;
   const palette = ATLAS_PALETTES[theme];
@@ -448,6 +479,35 @@ export function buildAtlasStyle(options: AtlasStyleOptions): StyleSpecification 
         'circle-stroke-width': 2.5,
       },
     },
+    ...([1, 2, 3] as const).map(
+      (rank): LayerSpecification => ({
+        id: `sk-station-label-r${rank}`,
+        type: 'symbol',
+        ...sta,
+        minzoom: rank === 1 ? 9 : rank === 2 ? 11 : 13,
+        filter: all(visible, ['==', ['to-number', ['get', 'importance_rank'], 3], rank]),
+        layout: {
+          'text-field':
+            rank === 1
+              ? hubAwareStationLabel(lang, palette, selectedStation)
+              : stationLabel(lang, palette),
+          'text-font': rank === 1 ? ATLAS_BOLD_FONT_STACK : ATLAS_FONT_STACK,
+          'text-size': rank === 1 ? 12.5 : rank === 2 ? 11.5 : 10.5,
+          // Prefer the right-hand side, but move instead of colliding with a hub label
+          // or a neighbour (Phase 1 follow-up §5.8-4).
+          'text-variable-anchor': ['left', 'right', 'top', 'bottom'],
+          'text-radial-offset': 0.8,
+          'text-justify': 'auto',
+          'text-line-height': 1.15,
+          'text-optional': true,
+        },
+        paint: {
+          'text-color': rank === 3 ? palette.textMuted : palette.text,
+          'text-halo-color': palette.canvas,
+          'text-halo-width': 1.4,
+        },
+      }),
+    ),
     {
       id: 'sk-hub-badge-text',
       type: 'symbol',
@@ -458,10 +518,13 @@ export function buildAtlasStyle(options: AtlasStyleOptions): StyleSpecification 
         'text-font': ATLAS_BOLD_FONT_STACK,
         'text-size': 10,
         'text-allow-overlap': true,
-        'text-ignore-placement': true,
+        // Reserves the badge area, so neighbouring station labels move off the badge.
+        'text-padding': 8,
       },
       paint: { 'text-color': palette.accentInk },
     },
+    // Hub labels sit above the station labels so they are placed first: station labels
+    // then avoid them instead of the other way round (Phase 1 follow-up §5.8-4).
     {
       id: 'sk-hub-label',
       type: 'symbol',
@@ -474,6 +537,7 @@ export function buildAtlasStyle(options: AtlasStyleOptions): StyleSpecification 
         'text-anchor': 'top',
         'text-offset': [0, 1.2],
         'text-allow-overlap': true,
+        'text-padding': 6,
       },
       paint: {
         'text-color': palette.text,
@@ -481,30 +545,6 @@ export function buildAtlasStyle(options: AtlasStyleOptions): StyleSpecification 
         'text-halo-width': 1.6,
       },
     },
-    ...([1, 2, 3] as const).map(
-      (rank): LayerSpecification => ({
-        id: `sk-station-label-r${rank}`,
-        type: 'symbol',
-        ...sta,
-        minzoom: rank === 1 ? 9 : rank === 2 ? 11 : 13,
-        filter: all(visible, ['==', ['to-number', ['get', 'importance_rank'], 3], rank]),
-        layout: {
-          'text-field': stationLabel(lang, palette),
-          'text-font': rank === 1 ? ATLAS_BOLD_FONT_STACK : ATLAS_FONT_STACK,
-          'text-size': rank === 1 ? 12.5 : rank === 2 ? 11.5 : 10.5,
-          'text-anchor': 'left',
-          'text-offset': [0.8, 0],
-          'text-justify': 'left',
-          'text-line-height': 1.15,
-          'text-optional': true,
-        },
-        paint: {
-          'text-color': rank === 3 ? palette.textMuted : palette.text,
-          'text-halo-color': palette.canvas,
-          'text-halo-width': 1.4,
-        },
-      }),
-    ),
   ];
 
   return {

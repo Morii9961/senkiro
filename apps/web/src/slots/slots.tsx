@@ -11,7 +11,14 @@ import type {
   AppHub,
   AppRegion,
   AppTheme,
+  FareQuote,
+  FareQuoteRequest,
+  ItineraryFare,
+  ItineraryFareRequest,
   Locale,
+  RouteArea,
+  RoutePlanResult,
+  RouteQuery,
   SkId,
   ThroughService,
   TrackGraph,
@@ -45,6 +52,13 @@ export interface StationExplorerSlotProps {
    * lines. The shell switches to the Atlas module and opens that line's encyclopedia entry.
    */
   onNavigateExternalLine?: (lineId: SkId<'line'>) => void;
+  /**
+   * Route-module transfer preview (spec §7.2): in-station place IDs from `hubFrom` / `hubTo`.
+   * When both belong to the hub's dataset the explorer opens with that route and its steps;
+   * otherwise they are ignored.
+   */
+  routeFromId?: string | null;
+  routeToId?: string | null;
 }
 
 /** Props for the local SQLite status probe from `@senkiro/local-db`. */
@@ -84,11 +98,44 @@ export interface RegionalAtlasBundleProvider {
   readonly preview?: boolean;
 }
 
+/**
+ * One in-flight call to the route service. `id` is the protocol `requestId` (spec §2.7), so
+ * the caller can `cancel(id)`; a cancelled call rejects with a `RouteServiceError` whose
+ * code is `'cancelled'`.
+ */
+export interface RouteServiceCall<T> {
+  id: string;
+  result: Promise<T>;
+}
+
+/**
+ * Route and fare service (spec §2.7, D2-06). Declared here so the shell never imports
+ * `@senkiro/route-engine` or the fare packs: `P2-W2` connects the real Worker through
+ * `routeServiceFromPort` (`features/route/route-client.ts`); tests and previews inject a
+ * service that is labelled as demo data (`preview: true`).
+ */
+export interface RouteService {
+  /** Regions the service can plan; any other region shows the honest "not connected" state. */
+  readonly regions: readonly AppRegion[];
+  /** `true` for injected demo data; every Route / Tickets surface then says so. */
+  readonly preview?: boolean;
+  /** Shopping-area catalogue (D2-05) for the place picker; empty when none is published. */
+  loadAreas(region: AppRegion): Promise<readonly RouteArea[]>;
+  plan(query: RouteQuery): RouteServiceCall<RoutePlanResult>;
+  /** Re-price one itinerary after the passenger changes seat products. */
+  fare(request: ItineraryFareRequest): RouteServiceCall<ItineraryFare>;
+  /** Single-journey quote for the Tickets fare calculator. */
+  quote(request: FareQuoteRequest): RouteServiceCall<FareQuote>;
+  cancel(id: string): void;
+}
+
 export interface ShellSlots {
   stationExplorer?: ComponentType<StationExplorerSlotProps>;
   localDbStatusProbe?: ComponentType<LocalDbStatusProbeSlotProps>;
   /** SENKIRO Atlas region data (P1-S1 `@senkiro/data-kansai`, wired in P1-W2). */
   atlasDataSource?: RegionalAtlasBundleProvider;
+  /** SENKIRO Route engine + Kansai fares behind the Worker protocol (wired in P2-W2). */
+  routeService?: RouteService;
 }
 
 const ShellSlotsContext = createContext<ShellSlots>({});

@@ -61,6 +61,7 @@ export function AppShell() {
   const setPanelOpen = useShellUi((state) => state.setPanelOpen);
   const [dock, setDock] = useState<HTMLElement | null>(null);
   const [layer, setLayer] = useState<HTMLElement | null>(null);
+  const [hubEntryHeight, setHubEntryHeight] = useState(0);
   const dockBottom = useDockBottom(dock);
   // Automatic: open for every module except Atlas, and for Atlas once the URL names an
   // entity (a shared link to a station, complex or line opens its entry).
@@ -75,7 +76,13 @@ export function AppShell() {
       className={styles.shell}
       data-theme={search.theme}
       data-module={search.module}
-      style={{ '--sk-dock-bottom': `${dockBottom}px` } as CSSProperties}
+      data-hub-entry={hubEntryHeight > 0 ? 'visible' : 'hidden'}
+      style={
+        {
+          '--sk-dock-bottom': `${dockBottom}px`,
+          '--sk-hub-entry-height': `${hubEntryHeight}px`,
+        } as CSSProperties
+      }
     >
       <MapCanvas region={search.region} />
       <CommandDock ref={setDock} />
@@ -100,7 +107,7 @@ export function AppShell() {
           <ModuleView />
         </DrawerPanel>
       )}
-      {!panelOpen && <HubQuickEntry />}
+      {!panelOpen && <HubQuickEntry onHeightChange={setHubEntryHeight} />}
       {layer !== null && <HubPanel container={layer} />}
       {/* Portal target for both drawers, so they sit inside the main landmark and inherit
           the shell's theme and layout variables. */}

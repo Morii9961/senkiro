@@ -17,6 +17,19 @@
   --sk-drawer-width: var(--sk-dock-width);
 }
 
+/* Route compares itineraries side by side, so its panel is wider than the dock. */
+.shell[data-module="route"] .modulePanel {
+  --sk-drawer-width: min(46rem, calc(100vw - 2rem));
+}
+
+/*
+ * Phase 1 follow-up §5.8-4: the map's bottom-left attribution sits above the hub quick
+ * entry card instead of running underneath it.
+ */
+.shell[data-hub-entry="visible"] :global(.maplibregl-ctrl-bottom-left) {
+  bottom: calc(var(--sk-hub-entry-height) + var(--sk-space-4));
+}
+
 .eyebrow {
   display: inline-flex;
   align-items: center;
