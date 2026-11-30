@@ -9,7 +9,7 @@
 
 ## 1. Wave 1（三路直发零冲突）→ Wave 2 依赖拓扑
 
-> **当前进度（2026-11-30 · `30a63d9`）**：Wave 1 三路已全部合入；Wave 2 的 `P1-S4` 已合入，`P1-W2`（收官接线与 Exit Gate 1，关键路径）进行中。
+> **当前进度（2026-11-30 · `ac29690`）**：Phase 1 全部 6 个单元已合入，**Exit Gate 1 通过**（判定见 §5.7），`integration/phase-1` 已以 `--no-ff` 合并进 `main` 并推送。下一步进入 Phase 2 Wave 0。
 
 > **架构评估结论（跳过 `P1-W0`）**：`main@0f7b764` 上的 `@senkiro/contracts` v1.0（含 `P0-W2` 上提字段）与 `@senkiro/station-3d`（已含 `onNavigateExternalLine`）已完整覆盖 Phase 1 所需全部契约类型；跨包数据通过 `apps/web/src/slots/slots.tsx` 新增 `AtlasDataSourceSlot` 解耦。因此 **无需增开 `P1-W0` 代码波次**，Wave 1 三路工作树可直接基于 `integration/phase-1` 同时启动！
 
@@ -36,7 +36,7 @@ flowchart LR
 | **Wave 1** | **P1-S1** `[REP-02]` | Gemini | `feat/p1-data-kansai` | `E:\Workteree\SENKIRO\p1-data-kansai` | `packages/data-pipeline/**`, `packages/data-kansai/**`, `pnpm-lock.yaml`, `docs/dispatch/reports/p1-s1-data-kansai.md` | **✅ 已合并验收**（`0f1e70e`，全仓 `384/384` + E2E `20/20`） | [p1-s1-data-kansai-brief.md](./p1-s1-data-kansai-brief.md) · [报告](../reports/p1-s1-data-kansai.md) |
 | **Wave 1** | **P1-S2** | Claude | `feat/p1-atlas-ui` | `E:\Workteree\SENKIRO\p1-atlas-ui` | `packages/ui-kit/**`, `apps/web/**`, `pnpm-lock.yaml`, `docs/dispatch/reports/p1-s2-atlas-ui.md` | **✅ 已合并验收**（`82ea02a`，全仓 `364/364` + E2E `20/20`） | [p1-s2-atlas-ui-brief.md](./p1-s2-atlas-ui-brief.md) · [报告](../reports/p1-s2-atlas-ui.md) |
 | **Wave 1** | **P1-S3** `[REP-01]` | GPT / Codex | `feat/p1-station-kyoto` | `E:\Workteree\SENKIRO\p1-station-kyoto` | `packages/data-stations/**`, `packages/station-3d/**`, `packages/local-db/**`, `packages/fare-engine/**`, `docs/dispatch/reports/p1-s3-station-kyoto.md` | **✅ 已合并验收**（`8d94f82`，含第三轮验收修复；全仓 `486/486` + E2E `20/20`） | [p1-s3-station-kyoto-brief.md](./p1-s3-station-kyoto-brief.md) · [第三轮指南](./p1-s3-sol-round3-guide.md) · [报告](../reports/p1-s3-station-kyoto.md) |
-| **Wave 2** | **P1-W2** | Claude | `feat/p1-w2-exit-gate` | `E:\Workteree\SENKIRO\p1-w2-exit-gate` | `apps/web/**`, `packages/data-kansai/**`, `packages/contracts/src/track.ts`（仅 M0 `reasonNames`，主控特批）, `packages/contracts/tests/station-complex-exclusion.test.ts`, `pnpm-lock.yaml`, `docs/dispatch/reports/p1-w2-exit-gate.md` | **▶ 进行中** | [p1-w2-exit-gate-brief.md](./p1-w2-exit-gate-brief.md) |
+| **Wave 2** | **P1-W2** | Claude | `feat/p1-w2-exit-gate` | `E:\Workteree\SENKIRO\p1-w2-exit-gate` | `apps/web/**`, `packages/data-kansai/**`, `packages/contracts/src/track.ts`（仅 M0 `reasonNames`，主控特批）, `packages/contracts/tests/station-complex-exclusion.test.ts`, `pnpm-lock.yaml`, `docs/dispatch/reports/p1-w2-exit-gate.md` | **✅ 已合并验收**（`ac29690`，全仓 `544/544` + E2E `85/85` 四种浏览器配置） | [p1-w2-exit-gate-brief.md](./p1-w2-exit-gate-brief.md) · [报告](../reports/p1-w2-exit-gate.md) |
 | **Wave 2** | **P1-S4** `[REP-01]` | Claude（或 Codex） | `feat/p1-station-polish` | `E:\Workteree\SENKIRO\p1-station-polish` | `packages/data-stations/**`, `packages/station-3d/**`, `docs/dispatch/reports/p1-s4-station-polish.md` | **✅ 已合并验收**（`30a63d9`，全仓 `503/503` + E2E `20/20`） | [p1-s4-station-polish-brief.md](./p1-s4-station-polish-brief.md) · [报告](../reports/p1-s4-station-polish.md) |
 
 > **零重叠核验**：Wave 2 两路中，`P1-W2` 独占 `apps/web/**`、`packages/data-kansai/**` 与契约一项字段，`P1-S4` 独占 `packages/data-stations/**`、`packages/station-3d/**`；`P1-S4` 不改 `SkId`、公开导出名、`<StationExplorer />` props 与 `data-*` / ARIA，保证 `P1-W2` 的接线与 E2E 不受影响。Wave 1 三路（`P1-S1` / `P1-S2` / `P1-S3`）各自独占完全不相交的 `packages/*`、`apps/*` 与 `reports/*` 路径（`pnpm-lock.yaml` 按总规程仅允许各自增删依赖时自动更新，若汇合时冲突由主控执行 `pnpm install --lockfile-only` 消解）。
@@ -130,3 +130,28 @@ flowchart LR
 - **主控裁定**：楼层胶囊属于楼层轴，不计入首屏标签名额（已写入 `docs/design/station-style-v1.md` 标签预算一节）。新宿叠放态 B5F / B7F 引线 110–190 px、京都 3F 引线擦边约 16–40 px，均不压模型主体，接受。
 - 数据：京都修正 2 处（新干线站台门来源、地铁站台 4 座扶梯改为单向上行），12 条连接降级为推定；降级后两种模式 552/552 仍全通，未补造连接。
 - 未能核实、留给后续 `[REP-01]` 数据任务：近铁降车站台的朝向；JR 地下东口到 2–7 番是否另有直达梯道；新干线 13、14 番与 JR 西 3·4 番站台门的投用日；JR 东海构内图（图片）与无障碍页未能逐项读出；0 番、6·7 番的部分特急与支线服务未补；梅田、新宿尚未做逐条事实核查（本轮只改了命名）。
+
+### 5.7 `P1-W2` 合入核验与 Exit Gate 1 判定（2026-11-30 · 主控 Claude）
+
+- 合入点 `ac29690`（`--no-ff`，来源 `feat/p1-w2-exit-gate@611ccf5`，基于 `d48eb36`，与其后合入的 `P1-S4` 无冲突）。43 个改动文件全部落在 `ownedPaths`；契约只增加主控特批的 `StationComplexExclusion.reasonNames` 一个可选字段；锁文件只新增 `apps/web` → `@senkiro/data-kansai` 的 workspace 链接；`apps/web/public/` 下没有 `.pmtiles` 副本；唯一的二进制改动是删除单站复合体后重新生成的 `kanto-rail.pmtiles`。
+- 主控在合入点清缓存复跑：Biome 337 文件 0 错 0 警，10 个项目 typecheck / build 全部通过，全仓 **544/544** 单测（`P1-W2` 自报 527 项 + `P1-S4` 新增 17 项）；`data:build` 重跑后 `git status` 无变化；Playwright **85/85**（7.1 分钟，端口 27429）：Chromium 硬件 GPU 44、Chromium SwiftShader 软件渲染 7（日志确认 `software: true`）、Firefox 17、WebKit 17；入口 + 静态依赖 173.5 kB gzip（预算 200 kB）。
+- 主控目视本轮 E2E 截图：简中地图标签「京都站 (JR西日本)」括号完整；关西全网从真实 `kansai-rail.pmtiles` 渲染；京都 3D 枢纽在 Web 中以英文界面正常打开。
+
+**Exit Gate 1 逐项判定：全部通过。**
+
+| # | 条款 | 结论 | 证据 |
+| --- | --- | --- | --- |
+| 1 | 全仓 check / build / test 全绿 | ✅ | 主控复跑：Biome 337 文件 0 错 0 警，10 个项目，544/544 |
+| 2 | `TrackGraphIndex.issues` 为 0、`assertOdbLIsolation` 通过、三个 `.pmtiles` 可由 `pmtiles` v4 读取 | ✅ | `data-kansai` 21 项单测；浏览器 E2E 实际以 `206` 读取瓦片并渲染 |
+| 3 | 五个搜索词区分独立站与复合体，京都复合体严格 4 站 | ✅ | `exit-gate-1.spec.ts` 真实数据搜索用例 + Web 端真实数据单测 |
+| 4 | 梅田 7 站、京都 4 社、新宿 10 站 3D/2D 与无台阶寻路，并与 Atlas 双向深链 | ✅ | `exit-gate-1.spec.ts` 三枢纽寻路与双向深链用例（四种浏览器配置） |
+| 5 | Chromium + Firefox + WebKit + 软件渲染 E2E 全绿，`--no-ff` 合并进 `main` 并推送 | ✅ | 85/85；主控随后把 `integration/phase-1` 以 `--no-ff` 合并进 `main` 并推送 `origin/main` |
+
+### 5.8 Phase 1 遗留、移交 Phase 2 及以后的事项
+
+1. `packages/local-db`：第二个标签页回退内存时，SQLite WASM 的 SAH-pool 安装器在控制台打印 `NoModificationAllowedError`；回退原因已正确报为 `pool-busy`，E2E 只放行这一条消息。宜在预期的占用冲突上静默该日志。
+2. 关东 `trackGraph.sources` 带有 Lab A 的合成运价来源（`SENKIRO Lab Synthetic Tariff (Demo Only — NOT official fares)`），会出现在地图归属文字里；宜从地图数据源中拆出。
+3. 新宿站内数据按运行系统列线路，Atlas 依靠 `@senkiro/data-kansai/hub-lines` 别名表对应登记线路；将来可在 `data-stations` 同时登记所属登记线路。
+4. 地图版面：默认缩放下梅田一带站名较挤；左下角归属文字条被「Hub quick entry」卡片遮住一部分；英文界面 z15.5 附近「Kyoto Station (JR West)」与枢纽标签「Kyoto」贴近。
+5. Playwright 安装 Firefox / WebKit 时删除了其自带的旧版 Chromium；`apps/web` 的 Chromium 用例目前由系统 Chrome 运行，`station-3d` 截图脚本等依赖 Playwright Chromium 的工具需要先执行 `pnpm --filter @senkiro/web exec playwright install chromium`。
+6. 京都未核实事实、梅田 / 新宿逐条事实核查、关西站名三语覆盖（878 站中 54 站）、`data-pipeline` 写死本机原始数据路径：见 §5.4、§5.6，随后续 `[REP-01]` / `[REP-02]` 数据任务推进。
