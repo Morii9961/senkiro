@@ -3,7 +3,9 @@
  * explanation trees, region plug-ins and pass products.
  */
 import type { BaseEntity, DataNature, Provenance } from './base.ts';
+import { ContractViolationError } from './errors.ts';
 import type { SkId } from './ids.ts';
+import type { LocalizedNames } from './locale.ts';
 import type { LineClass, Station } from './track.ts';
 
 export type FareRuleCategory =
@@ -39,7 +41,8 @@ export type SurchargeType =
   | 'privace'
   | 'premium_car'
   | 'kintetsu_limited_express'
-  | 'hinotori';
+  | 'hinotori'
+  | 'a_seat';
 
 export interface FareProduct extends BaseEntity<'product'> {
   productKind: 'base_fare' | 'surcharge';
@@ -195,6 +198,230 @@ export function createUnpricedFareQuote(
     totalAmountYen: null,
     breakdown: [],
   };
+}
+
+function isBlank(value: unknown): boolean {
+  return typeof value !== 'string' || value.trim().length === 0;
+}
+
+function isYenAmount(value: unknown): value is number {
+  return typeof value === 'number' && Number.isSafeInteger(value) && value >= 0;
+}
+
+/**
+ * Invariant 3 (runtime half). Non-`OK` quotes must have `totalAmountYen === null` and an
+ * empty `breakdown`. `OK` quotes must carry a whole-yen total that equals the sum of a
+ * non-empty, fully priced breakdown. Synthetic tariffs must carry a disclaimer (invariant 4).
+ */
+export function assertHonestFareQuote(
+  quote: FareQuote | FareQuoteDraft,
+): asserts quote is FareQuote {
+  const issues: string[] = [];
+  const status: unknown = quote.status;
+  const breakdown: unknown = quote.breakdown;
+  const total: unknown = quote.totalAmountYen;
+
+  if (!(FARE_QUOTE_STATUSES as readonly unknown[]).includes(status)) {
+    issues.push(`unknown status ${JSON.stringify(status)}`);
+  }
+  if (!Array.isArray(breakdown)) {
+    issues.push('breakdown must be an array');
+  }
+
+  if (status === 'OK') {
+    if (!isYenAmount(total)) {
+      issues.push(`OK quote needs a non-negative whole-yen totalAmountYen, got ${String(total)}`);
+    }
+    if (Array.isArray(breakdown)) {
+      if (breakdown.length === 0) {
+        issues.push('OK quote must explain its total with a non-empty breakdown');
+      }
+      let sum = 0;
+      let allPriced = true;
+      for (const [index, item] of breakdown.entries()) {
+        const amount: unknown = (item as { amountYen?: unknown } | null)?.amountYen;
+        if (isYenAmount(amount)) {
+          sum += amount;
+        } else {
+          allPriced = false;
+          issues.push(`OK quote breakdown[${index}] has no whole-yen amountYen`);
+        }
+      }
+      if (allPriced && isYenAmount(total) && breakdown.length > 0 && sum !== total) {
+        issues.push(`breakdown sums to ${sum} yen but totalAmountYen is ${total}`);
+      }
+    }
+  } else {
+    if (total !== null) {
+      issues.push(
+        `status ${String(status)} must not expose an amount (totalAmountYen=${String(total)})`,
+      );
+    }
+    if (Array.isArray(breakdown) && breakdown.length > 0) {
+      issues.push(`status ${String(status)} must have an empty breakdown`);
+    }
+    if (isBlank(quote.statusReason)) {
+      issues.push(`status ${String(status)} must state a statusReason`);
+    }
+  }
+
+  if (quote.isSyntheticTariff && isBlank(quote.tariffDisclaimer)) {
+    issues.push('synthetic tariff quotes must carry a tariffDisclaimer');
+  }
+
+  if (issues.length > 0) {
+    throw new ContractViolationError('DISHONEST_FARE_QUOTE', issues);
+  }
+}
+
+/** Fare inputs shared without a dependency on the route engine. */
+export interface ItineraryFareRide {
+  legId: string;
+  operatorIds: SkId<'operator'>[];
+  railLineIds: SkId<'line'>[];
+  segmentIds: SkId<'segment'>[];
+  boardStationId: SkId<'station'>;
+  alightStationId: SkId<'station'>;
+  servicePatternId: SkId<'service'>;
+  serviceCategory: string;
+  throughServiceId: SkId<'through'> | null;
+  surcharges: SurchargeType[];
+}
+
+export interface ItineraryFareRequest {
+  itineraryId: string;
+  travelDate: string;
+  ticketType: TicketType;
+  rides: ItineraryFareRide[];
+}
+
+export interface ItineraryFareComponent {
+  id: string;
+  kind: 'base_fare' | 'surcharge';
+  legIds: string[];
+  operatorIds: SkId<'operator'>[];
+  quote: FareQuote;
+}
+
+export interface FareExplanationNode {
+  id: string;
+  label: LocalizedNames;
+  amountYen: number | null;
+  status: FareQuoteStatus;
+  rule: {
+    ruleId: string;
+    articleRef: string;
+    officialUrl: string;
+    ruleVersion: string | null;
+    validFrom: string | null;
+  } | null;
+  children: FareExplanationNode[];
+}
+
+interface ItineraryFareCommon {
+  itineraryId: string;
+  travelDate: string;
+  ticketType: TicketType;
+  components: ItineraryFareComponent[];
+  tree: FareExplanationNode[];
+  disclaimers: string[];
+  statusReason: string;
+}
+
+export interface PricedItineraryFare extends ItineraryFareCommon {
+  status: 'OK';
+  totalAmountYen: number;
+}
+
+export interface UnpricedItineraryFare extends ItineraryFareCommon {
+  status: UnpricedFareQuoteStatus;
+  totalAmountYen: null;
+}
+
+export type ItineraryFare = PricedItineraryFare | UnpricedItineraryFare;
+
+export function createUnpricedItineraryFare(
+  base: Pick<ItineraryFareCommon, 'itineraryId' | 'travelDate' | 'ticketType'> &
+    Partial<Pick<ItineraryFareCommon, 'components' | 'tree' | 'disclaimers'>>,
+  status: UnpricedFareQuoteStatus,
+  statusReason: string,
+): UnpricedItineraryFare {
+  const fare: UnpricedItineraryFare = {
+    itineraryId: base.itineraryId,
+    travelDate: base.travelDate,
+    ticketType: base.ticketType,
+    components: base.components ?? [],
+    tree: base.tree ?? [],
+    disclaimers: base.disclaimers ?? [],
+    status,
+    statusReason,
+    totalAmountYen: null,
+  };
+  assertHonestItineraryFare(fare);
+  return fare;
+}
+
+/** Validate the aggregate, each component quote, and all explanation nodes. */
+export function assertHonestItineraryFare(
+  fare: ItineraryFareCommon & { status: FareQuoteStatus; totalAmountYen: number | null },
+): asserts fare is ItineraryFare {
+  const issues: string[] = [];
+  if (!FARE_QUOTE_STATUSES.includes(fare.status)) {
+    issues.push('unknown itinerary fare status');
+  }
+  if (!Array.isArray(fare.components)) {
+    throw new ContractViolationError('DISHONEST_FARE_QUOTE', ['components must be an array']);
+  }
+  let sum = 0;
+  let firstUnpriced: UnpricedFareQuoteStatus | undefined;
+  for (const { quote } of fare.components) {
+    assertHonestFareQuote(quote);
+    if (quote.status === 'OK') {
+      sum += quote.totalAmountYen;
+    } else {
+      firstUnpriced ??= quote.status;
+    }
+  }
+
+  if (fare.status === 'OK') {
+    if (fare.components.length === 0 || firstUnpriced !== undefined) {
+      issues.push('OK itinerary fare requires non-empty, fully priced components');
+    }
+    if (!isYenAmount(fare.totalAmountYen) || fare.totalAmountYen !== sum) {
+      issues.push('OK itinerary fare totalAmountYen must equal the sum of its components');
+    }
+  } else {
+    if (fare.totalAmountYen !== null) {
+      issues.push('non-OK itinerary fare must have null totalAmountYen');
+    }
+    if (fare.components.length > 0 && fare.status !== firstUnpriced) {
+      issues.push('itinerary fare status must match the first non-OK component');
+    }
+    if (isBlank(fare.statusReason)) {
+      issues.push('non-OK itinerary fare must state a statusReason');
+    }
+  }
+
+  function checkNodes(nodes: FareExplanationNode[]): void {
+    if (!Array.isArray(nodes)) {
+      issues.push('fare explanation nodes must be an array');
+      return;
+    }
+    for (const node of nodes) {
+      if (!FARE_QUOTE_STATUSES.includes(node.status)) {
+        issues.push('unknown fare explanation node status');
+      }
+      if (node.amountYen !== null && (node.status !== 'OK' || !isYenAmount(node.amountYen))) {
+        issues.push('only OK fare explanation nodes may have a whole-yen amountYen');
+      }
+      checkNodes(node.children);
+    }
+  }
+
+  checkNodes(fare.tree);
+  if (issues.length > 0) {
+    throw new ContractViolationError('DISHONEST_FARE_QUOTE', issues);
+  }
 }
 
 export interface TariffLookupInput {

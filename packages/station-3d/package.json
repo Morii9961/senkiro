@@ -13,6 +13,10 @@
       "types": "./src/index.ts",
       "default": "./src/index.ts"
     },
+    "./route": {
+      "types": "./src/route-core.ts",
+      "default": "./src/route-core.ts"
+    },
     "./package.json": "./package.json"
   },
   "publishConfig": {
@@ -20,6 +24,10 @@
       ".": {
         "types": "./dist/index.d.ts",
         "default": "./dist/index.js"
+      },
+      "./route": {
+        "types": "./dist/route-core.d.ts",
+        "default": "./dist/route-core.js"
       }
     }
   },

@@ -32,10 +32,23 @@ describe('SkId validation', () => {
     }
   });
 
-  it('covers exactly the 23 v1.0 entity prefixes in the official pattern', () => {
-    expect(ENTITY_ID_PREFIXES).toHaveLength(23);
+  it('covers exactly the 24 v1.0 entity prefixes in the official pattern', () => {
+    expect(ENTITY_ID_PREFIXES).toHaveLength(24);
     for (const entity of ENTITY_ID_PREFIXES) {
       expect(SK_ID_PATTERN.test(`sk:${entity}:jp:x`)).toBe(true);
+    }
+  });
+
+  it('accepts four-part area fixture IDs and preserves the legacy place alias', () => {
+    const id = makeSkId('area', 'test', 'a');
+    expectTypeOf(id).toEqualTypeOf<SkId<'area'>>();
+    expect(isSkId(id, 'area')).toBe(true);
+    expect(isSkId(id, 'place')).toBe(false);
+    expect(parseLegacyLabId(id, 'test')).toBe(id);
+    expect(parseLegacyLabId('sk:area:a', 'test')).toBe('sk:place:test:a');
+    for (const invalid of ['sk:area:a', 'sk:area:test:A', 'sk:area:test:']) {
+      expect(isSkId(invalid, 'area')).toBe(false);
+      expect(SK_ID_PATTERN.test(invalid)).toBe(false);
     }
   });
 

@@ -54,6 +54,9 @@ pnpm test
 - 两段 JR 被私铁隔开时不通算。
 - 没有任何金额来自估算或插值。
 
+## 5.1 补充（主控合入 `P2-W0` 后，2026-11-30）
+- `assertHonestItineraryFare` 要求：非 `OK` 方案的 `status` 必须等于第一个非 `OK` 组件的状态。所以方案级拒绝（例如 `required` 多选一一项都没选、`unsupportedRequired` 产品）要加一个用 `createUnpricedFareQuote` 构造的未计价组件来表达，不能让所有组件都 `OK` 而方案标非 `OK`。
+
 ## 6. 提交与交接
 - 每个里程碑一个提交，末尾附 `Co-authored-by: gemini-code-assist[bot] <176961590+gemini-code-assist[bot]@users.noreply.github.com>`（你所用工具的署名行可并列）。
 - 契约不够用（例如需要附加费的子档位）：写进报告 `## Contract Requests` 并停下，不得改 `packages/contracts`。
