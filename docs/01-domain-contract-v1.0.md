@@ -290,7 +290,7 @@ export interface AppSearchParams {
 
 - **§3 `SkId`**：`EntityIdPrefix` 增加 `area`（商圈，`sk:area:<scope>:<slug>`），正式校验正则同步加入。
 - **§5.3 `ServiceGraph`**：新增 `HeadwayBand`、`StopOffset`、`ServiceFrequency`、`ServiceFareProducts`；`ServicePattern.fareProducts?`、`ServiceGraph.frequencies?` 两个可选字段。`ServiceFrequency.schedulePrecision` 恒为 `'frequency'`，`provenance.sourceIds` 必须非空。
-- **§5.4 `FarePassGraph`**：`SurchargeType` 增加 `'a_seat'`；新增方案运价 `ItineraryFareRide`、`ItineraryFareRequest`、`ItineraryFareComponent`、`FareExplanationNode`、`ItineraryFare = PricedItineraryFare | UnpricedItineraryFare` 与守卫 `assertHonestItineraryFare()`。诚实性与 §1.3 相同：全部组件 `OK` 才有总价，否则 `totalAmountYen: null`。
+- **§5.4 `FarePassGraph`**：`SurchargeType` 增加 `'a_seat'`，以及 CR-01 的 `'hinotori_regular'`、`'hinotori_premium'`（旧值 `'hinotori'` 保留但不表示档位，规则包对其返回 `UNSUPPORTED`）；新增方案运价 `ItineraryFareRide`、`ItineraryFareRequest`、`ItineraryFareComponent`、`FareExplanationNode`、`ItineraryFare = PricedItineraryFare | UnpricedItineraryFare` 与守卫 `assertHonestItineraryFare()`。诚实性与 §1.3 相同：全部组件 `OK` 才有总价，否则 `totalAmountYen: null`。
 - **§5.2 `StationGraph`**：新增 `HubTransferMetrics`、`HubTransferProfile`（站内寻路离线生成的换乘画像）。`@senkiro/station-3d` 增加不依赖 React / three 的子路径 `./route`。
 - **新增路由契约（`route.ts`）**：`RouteSortStrategy`、`RoutePlaceRef`、`RouteTimeConstraint`、`RouteQuery`、`RouteArea`、`RouteDuration`、`RouteRideLeg`、`RouteTransferLeg`（`walkingMinutes` 类型恒为 `null`）、`HubTransferPreview`、`RouteWarning`、`RouteItinerary`、`RoutePlanResult` 及守卫。
 - **新增 Worker 协议（`route-worker.ts`）**：`ROUTE_WORKER_PROTOCOL_VERSION = 1`、`RouteWorkerRequest`、`RouteWorkerResponse` 与不抛异常的解析器。

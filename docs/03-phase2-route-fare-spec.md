@@ -82,6 +82,18 @@ flowchart LR
 
 `P2-W0` 必须在全仓 `pnpm typecheck` 下确认没有穷举 `switch` 因此报错；若有，写入报告的 `## Contract Requests`，不得越界修改其他包。
 
+**CR-01 增补（2026-11-30 主控裁定，回应 `P2-S2`）**：ひのとり的特别车辆费分レギュラー / プレミアム两档，金额不同。`SurchargeType` 再增加两个成员，保留 `'hinotori'` 不删：
+
+```ts
+| 'hinotori_regular'  // ひのとり レギュラー車両 特別車両料金
+| 'hinotori_premium'  // ひのとり プレミアム車両 特別車両料金
+```
+
+- 旧值 `'hinotori'` 不表示任何档位：规则包收到它一律返回 `UNSUPPORTED`（原因写明「未指定ひのとり座席档位」），不得默认按某一档计价。
+- ひのとり列车的 `ServiceFareProducts.required` 写成 `[['kintetsu_limited_express'], ['hinotori_regular', 'hinotori_premium']]`；数据与界面一律使用新成员。
+- 通用规则：`required` 的每一组是「恰好选一项」。一组一项都没选，或同一组选了两项以上（如同时选两档），该方案 `UNSUPPORTED`，按 §2.5 守卫以未计价组件表达。
+- 界面与其他包里按 `SurchargeType` 建的文案 / 映射表不得写成穷举的 `Record<SurchargeType, …>`，必须有「未知成员显示原值」的兜底，以免以后再增成员时类型报错。
+
 ### 2.3 运营服务增补（`service.ts`）
 
 ```ts
@@ -423,7 +435,8 @@ export type RouteWorkerResponse =
 
 - 输入：`RouteNetworkInput { region, trackGraph, serviceGraph, areas: RouteArea[], hubTransferProfiles: HubTransferProfile[] }`（类型定义在 `route-engine` 内，字段均来自契约）。
 - 构建期把站点、服务模式、停站序列、换乘边压成 `Int32Array` / `Float64Array` CSR 扁平数组；`networkVersion` 为输入数据的确定性哈希。
-- 只使用 `ServiceFrequency` 中偏移非 `null` 的停站上下车；没有 `ServiceFrequency` 的服务模式不参与路由。
+- 只使用 `ServiceFrequency` 中偏移非 `null` 的停站上下车；没有 `ServiceFrequency` 的服务模式不参与 `frequency` 路由。
+- **逐班运行日（2026-11-30 主控裁定，回应 `P2-S1` 契约请求）**：Phase 2 不新增日历契约。`RouteNetworkInput` 增加可选的 `resolveServiceDay?: (calendarId: string, date: string) => boolean | null`（`route-engine` 内部类型）。`timetable` 索引只收录 `schedulePrecision === 'timetable'` 且有 `StopTime` 的班次，查询日由该函数判定：`true` 收录，`false` 或 `null`（未知）或未提供函数时一律**不**当作运行，不得按标识字符串猜测、不得默认每天运行。同一服务模式在查询日有可用逐班数据时用 `timetable`，否则有 `ServiceFrequency` 时退回 `frequency`，两者都没有则不参与路由。正式的日历契约（有效期、星期规则、加开 / 停运例外）等真正有可再分发的逐班数据时再冻结。
 
 ### 3.2 算法
 
