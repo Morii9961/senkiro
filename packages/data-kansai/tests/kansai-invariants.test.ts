@@ -123,11 +123,7 @@ describe('Kansai 8-operator TrackGraph invariants', () => {
     ).toBe(true);
   });
 
-  it('keeps unverified operatingKm and walkingMinutes null and preserves UnalignedRecord[]', () => {
-    for (const seg of kansaiTrackGraph.segments) {
-      expect(seg.operatingKm).toBeNull();
-      expect(seg.distanceNature).toBe('unknown');
-    }
+  it('keeps unverified walkingMinutes null and preserves UnalignedRecord[]', () => {
     for (const ic of kansaiTrackGraph.interchanges) {
       expect(ic.walkingMinutes).toBeNull();
     }

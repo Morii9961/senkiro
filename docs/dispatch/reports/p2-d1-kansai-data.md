@@ -1,14 +1,162 @@
 # 派单报告 · P2-D1 关西铁路数据
 
-- Status: BLOCKED
-- **原因**：等待主控确认 M0 来源清单
+- Status: READY_FOR_MERGE (M1)
+- **原因**：M0 已获确认，M1 残留清单待主控验收
 - **分支**：`feat/p2-d1-kansai-data`
-- **基线**：`integration/phase-2@a4cf86c2b427108e7d36660484e3fac6da29f2af`
+- **基线**：`integration/phase-2@6ee0bcff3f4228e7809872960b69dce9a8d4ac54`
 - **报告提交**：`git log -1 --format=%H -- docs/dispatch/reports/p2-d1-kansai-data.md`
 - **执行工具**：Codex
 - **核查日期**：2026-11-30
 
-## 1. 里程碑与覆盖统计
+## M1 · 营业キロ交接
+
+- [x] M0 · 来源盘点与主控确认。
+- [x] M1 · 已核实营业キロ、来源登记、残留清单和验证。
+- [ ] M2 · 服务模式、发车间隔、商圈与路由子路径。
+- [ ] M3 · 三语站名与 Phase 1 遗留。
+
+### 覆盖与取数
+
+覆盖集共有 **359 个区段**，填充 **315 / 359**，残留 **44** 个 `null`。覆盖集外 549 个区段为 `null`。本里程碑登记 15 条运行时 `SourceRecord`。本次新增服务模式、`ServiceFrequency`、补齐三语站名均为 0。
+
+里程 overlay 由关西包加载，已填区段标记 `distanceNature: 'manual-verified'`，并在原有 `provenance.sourceIds` 上追加来源。区段、站点和线路沿用原有 `SkId`。既有公开出口与 `RegionalAtlasBundle` 形状保持一致。
+
+- JR 西日本 58 个相邻站对在官网「マイ・ダイヤ」逐条查询。查询日 2026-11-30，出发条件为日本当地 21:22，起讫条件为 overlay 中各行和上一行的站名，逐条核对选中的 JR 车站与结果的 `JR営業キロ`。桂川、山崎、京橋、住吉、野田、福島等同名候选核对所属府县。沿线端点与区段统计、京阪神输送图和官方运价手册对账。[マイ・ダイヤ](https://www.jr-odekake.net/railroad/mydia/) · [JR 区段统计][jr-west-operating-km] · [JR 神户线端点][jr-west-kobe-km] · [JR 环状线端点][jr-west-kinki-transport-2023]
+- 京都—新大阪新干线为 **39.0 km**。该区间的营业キロ按 JR 东海旅客营业规则第 16 条采用 JR 西日本在来线京都—新大阪公布值，区段溯源同时登记这两条依据。[JR 东海规则][jr-central-line-rules] · [JR 西日本站对][jr-west-kyoto-shinosaka-km]
+- 阪急大阪梅田—中津—十三按官方的 0.9 km、1.5 km 填写。阪急京都线现有大阪梅田—十三边用公布的 2.4 km，原线路归属照旧。近铁大阪上本町—布施纳入 `kintetsu-osaka` 覆盖，三段合计 4.1 km。[阪急营业キロ表][hankyu-operating-km] · [近铁营业キロ表][kintetsu-operating-km]
+- 京阪使用同线官方累计值的相邻差，近铁和阪神使用营业规则的站对表。京都两线采用市交通局公开 XLSX 的相邻站距，按 CC BY 4.0 登记 `redistribution: 'yes'`、许可链接和归属文字。[京阪営業キロ程][keihan-operating-km] · [近铁营业キロ表][kintetsu-operating-km] · [阪神营业キロ表][hanshin-operating-km] · [京都距离表][kyoto-subway-operating-km]
+- はるか沿既有 JR 京都线覆盖京都—新大阪。新大阪—大阪うめきた地下站经梅田货物线缺现有物理边，登记为覆盖边界。中央线范围为コスモスクエア—长田，梦洲延伸不在 KSJ N02-24 生成图，两处均不计入 359 个区段的分母。[はるか指南][jr-west-haruka-guide] · [うめきた开业][jr-west-umekita-access] · [中央线端点][osaka-metro-chuo-service] · [梦洲延伸][osaka-metro-chuo-extension]
+
+| 线路 ID 后缀 | 填充 / 覆盖区段 | 官方端点营业キロ（km） |
+| --- | ---: | --- |
+| `jr-west-kyoto` | 16 / 16 | 42.8 |
+| `jr-west-kobe` | 14 / 14 | 30.6 |
+| `jr-west-biwako` | 1 / 1 | 5.5 |
+| `jr-west-loop` | 19 / 19 | 21.7 |
+| `jr-west-tozai` | 8 / 8 | 12.5 |
+| `jr-west-tokaido-express` | 0 / 0 | 京都—新大阪沿 JR 京都线 39.0 |
+| `jr-central-tokaido-shinkansen` | 1 / 1 | 39.0 |
+| `hankyu-kyoto` | 27 / 27 | 47.7 |
+| `hankyu-senri` | 10 / 10 | 13.6 |
+| `hankyu-kobe` | 15 / 15 | 32.3 |
+| `hankyu-takarazuka` | 2 / 2 | 2.4 |
+| `keihan-main` | 39 / 39 | 49.3 |
+| `keihan-oto` | 2 / 2 | 2.3 |
+| `keihan-nakanoshima` | 4 / 4 | 3.0 |
+| `keihan-keishin` | 6 / 6 | 7.5 |
+| `kintetsu-kyoto` | 25 / 25 | 34.6 |
+| `kintetsu-nara` | 18 / 18 | 26.7 |
+| `kintetsu-namba` | 2 / 2 | 2.0 |
+| `kintetsu-osaka` | 3 / 3 | 4.1 |
+| `hanshin-main` | 31 / 31 | 31.2 |
+| `hanshin-namba` | 10 / 10 | 10.1 |
+| `osaka-metro-midosuji` | 19 / 19 | 24.5 |
+| `osaka-metro-sakaisuji` | 0 / 9 | 8.5（站对表未通过累加核验） |
+| `osaka-metro-tanimachi` | 0 / 25 | 28.1（站对表未通过累加核验） |
+| `osaka-metro-yotsubashi` | 0 / 10 | 11.4（站对表未通过累加核验） |
+| `osaka-metro-chuo` | 13 / 13 | 17.9 |
+| `kyoto-subway-karasuma` | 14 / 14 | 13.7 |
+| `kyoto-subway-tozai` | 16 / 16 | 17.5 |
+
+### 残留 `null` 清单
+
+Osaka Metro 的旅客营业规则别表 2 公布了相邻站对的运价计算キロ。御堂筋线和中央线沿线累加分别为 24.5 km 和 17.9 km，可用。谷町线累加 **28.3 km**，有价证券报告营业キロ **28.1 km**。四桥线为 **11.8 km / 11.4 km**，堺筋线为 **8.1 km / 8.5 km**。已核对运营商安全报告、有价证券报告、运价检索说明和国交省线路资料。可取得的资料未给出能解决差异的独立站间营业キロ表。按 §4.3 裁定，以下三组共 44 个区段保留 `null`，交主控验收。单测按区段 ID 断言清单与实际完全一致。[运价计算キロ表][osaka-metro-fare-km] · [运营商有价证券报告](https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YMEB.pdf) · [运营商安全报告](https://www.osakametro.co.jp/safety/library/anzenhoukokusho/2021/2021_anzenhoukokusho_all2.pdf) · [国交省资料](https://www.mlit.go.jp/common/001750981.pdf) · [官方查询说明][osaka-metro-journey-search]
+
+#### `osaka-metro-tanimachi`（25 个）
+
+| 现有站对 | `TrackSegment.id` |
+| --- | --- |
+| 大日 — 守口 | `sk:segment:kansai:osaka-metro-tanimachi-osaka-metro-ksj-006835-osaka-metro-ksj-006883` |
+| 守口 — 太子橋今市 | `sk:segment:kansai:osaka-metro-tanimachi-osaka-metro-ksj-006883-osaka-metro-ksj-006922` |
+| 太子橋今市 — 千林大宮 | `sk:segment:kansai:osaka-metro-tanimachi-osaka-metro-ksj-006922-osaka-metro-ksj-006952` |
+| 千林大宮 — 関目高殿 | `sk:segment:kansai:osaka-metro-tanimachi-osaka-metro-ksj-006952-osaka-metro-ksj-007002` |
+| 関目高殿 — 野江内代 | `sk:segment:kansai:osaka-metro-tanimachi-osaka-metro-ksj-007002-osaka-metro-ksj-007030` |
+| 野江内代 — 都島 | `sk:segment:kansai:osaka-metro-tanimachi-osaka-metro-ksj-007030-osaka-metro-ksj-007032` |
+| 天神橋筋六丁目（地下鉄） — 都島 | `sk:segment:kansai:osaka-metro-tanimachi-osaka-metro-tenjimbashisuji-rokuchome-osaka-metro-ksj-007032` |
+| 天神橋筋六丁目（地下鉄） — 中崎町 | `sk:segment:kansai:osaka-metro-tanimachi-osaka-metro-tenjimbashisuji-rokuchome-osaka-metro-ksj-007040` |
+| 中崎町 — 東梅田 | `sk:segment:kansai:osaka-metro-tanimachi-osaka-metro-ksj-007040-osaka-metro-higashiumeda` |
+| 東梅田 — 南森町 | `sk:segment:kansai:osaka-metro-tanimachi-osaka-metro-higashiumeda-osaka-metro-ksj-007087` |
+| 南森町 — 天満橋 | `sk:segment:kansai:osaka-metro-tanimachi-osaka-metro-ksj-007087-osaka-metro-ksj-007148` |
+| 天満橋 — 谷町四丁目 | `sk:segment:kansai:osaka-metro-tanimachi-osaka-metro-ksj-007148-osaka-metro-ksj-007194` |
+| 谷町四丁目 — 谷町六丁目 | `sk:segment:kansai:osaka-metro-tanimachi-osaka-metro-ksj-007194-osaka-metro-ksj-007245` |
+| 谷町六丁目 — 谷町九丁目 | `sk:segment:kansai:osaka-metro-tanimachi-osaka-metro-ksj-007245-osaka-metro-ksj-007306` |
+| 谷町九丁目 — 四天王寺前夕陽ヶ丘 | `sk:segment:kansai:osaka-metro-tanimachi-osaka-metro-ksj-007306-osaka-metro-ksj-007382` |
+| 四天王寺前夕陽ヶ丘 — 天王寺（地下鉄） | `sk:segment:kansai:osaka-metro-tanimachi-osaka-metro-ksj-007382-osaka-metro-tennoji` |
+| 天王寺（地下鉄） — 阿倍野 | `sk:segment:kansai:osaka-metro-tanimachi-osaka-metro-tennoji-osaka-metro-ksj-007460` |
+| 阿倍野 — 文の里 | `sk:segment:kansai:osaka-metro-tanimachi-osaka-metro-ksj-007460-osaka-metro-ksj-007486` |
+| 文の里 — 田辺 | `sk:segment:kansai:osaka-metro-tanimachi-osaka-metro-ksj-007486-osaka-metro-ksj-007519` |
+| 田辺 — 駒川中野 | `sk:segment:kansai:osaka-metro-tanimachi-osaka-metro-ksj-007519-osaka-metro-ksj-007543` |
+| 駒川中野 — 平野 | `sk:segment:kansai:osaka-metro-tanimachi-osaka-metro-ksj-007543-osaka-metro-ksj-007546` |
+| 平野 — 喜連瓜破 | `sk:segment:kansai:osaka-metro-tanimachi-osaka-metro-ksj-007546-osaka-metro-ksj-007581` |
+| 喜連瓜破 — 出戸 | `sk:segment:kansai:osaka-metro-tanimachi-osaka-metro-ksj-007581-osaka-metro-ksj-007582` |
+| 出戸 — 長原 | `sk:segment:kansai:osaka-metro-tanimachi-osaka-metro-ksj-007582-osaka-metro-ksj-007594` |
+| 長原 — 八尾南 | `sk:segment:kansai:osaka-metro-tanimachi-osaka-metro-ksj-007594-osaka-metro-ksj-007618` |
+
+#### `osaka-metro-yotsubashi`（10 个）
+
+| 现有站对 | `TrackSegment.id` |
+| --- | --- |
+| 西梅田 — 肥後橋 | `sk:segment:kansai:osaka-metro-yotsubashi-osaka-metro-nishiumeda-osaka-metro-ksj-007143` |
+| 肥後橋 — 本町 | `sk:segment:kansai:osaka-metro-yotsubashi-osaka-metro-ksj-007143-osaka-metro-ksj-007195` |
+| 本町 — 四ツ橋 | `sk:segment:kansai:osaka-metro-yotsubashi-osaka-metro-ksj-007195-osaka-metro-ksj-007268` |
+| 四ツ橋 — なんば（Osaka Metro） | `sk:segment:kansai:osaka-metro-yotsubashi-osaka-metro-ksj-007268-osaka-metro-namba` |
+| なんば（Osaka Metro） — 大国町 | `sk:segment:kansai:osaka-metro-yotsubashi-osaka-metro-namba-osaka-metro-ksj-007395` |
+| 大国町 — 花園町 | `sk:segment:kansai:osaka-metro-yotsubashi-osaka-metro-ksj-007395-osaka-metro-ksj-007454` |
+| 花園町 — 岸里 | `sk:segment:kansai:osaka-metro-yotsubashi-osaka-metro-ksj-007454-osaka-metro-ksj-007493` |
+| 岸里 — 玉出 | `sk:segment:kansai:osaka-metro-yotsubashi-osaka-metro-ksj-007493-osaka-metro-ksj-007533` |
+| 玉出 — 北加賀屋 | `sk:segment:kansai:osaka-metro-yotsubashi-osaka-metro-ksj-007533-osaka-metro-ksj-007544` |
+| 北加賀屋 — 住之江公園 | `sk:segment:kansai:osaka-metro-yotsubashi-osaka-metro-ksj-007544-osaka-metro-ksj-007580` |
+
+#### `osaka-metro-sakaisuji`（9 个）
+
+| 现有站对 | `TrackSegment.id` |
+| --- | --- |
+| 天神橋筋六丁目（地下鉄） — 扇町 | `sk:segment:kansai:osaka-metro-sakaisuji-osaka-metro-tenjimbashisuji-rokuchome-osaka-metro-ksj-007061` |
+| 扇町 — 南森町 | `sk:segment:kansai:osaka-metro-sakaisuji-osaka-metro-ksj-007061-osaka-metro-ksj-007087` |
+| 南森町 — 北浜 | `sk:segment:kansai:osaka-metro-sakaisuji-osaka-metro-ksj-007087-osaka-metro-ksj-007141` |
+| 北浜 — 堺筋本町 | `sk:segment:kansai:osaka-metro-sakaisuji-osaka-metro-ksj-007141-osaka-metro-ksj-007190` |
+| 堺筋本町 — 長堀橋 | `sk:segment:kansai:osaka-metro-sakaisuji-osaka-metro-ksj-007190-osaka-metro-ksj-007254` |
+| 長堀橋 — 日本橋 | `sk:segment:kansai:osaka-metro-sakaisuji-osaka-metro-ksj-007254-osaka-metro-ksj-007312` |
+| 日本橋 — 恵美須町 | `sk:segment:kansai:osaka-metro-sakaisuji-osaka-metro-ksj-007312-osaka-metro-ksj-007399` |
+| 恵美須町 — 動物園前 | `sk:segment:kansai:osaka-metro-sakaisuji-osaka-metro-ksj-007399-osaka-metro-ksj-007430` |
+| 動物園前 — 天下茶屋 | `sk:segment:kansai:osaka-metro-sakaisuji-osaka-metro-ksj-007430-osaka-metro-ksj-007483` |
+
+### 新增运行时来源
+
+| `SourceRecord.id` | 发布方 | 取得日期 | `redistribution` | 一手来源 |
+| --- | --- | --- | --- | --- |
+| `sk:source:jp:jr-west-mydia-operating-km` | JR西日本 | 2026-11-30 | `no` | [マイ・ダイヤ（時刻・運賃検索）](https://www.jr-odekake.net/railroad/mydia/) |
+| `sk:source:jp:jr-west-operating-km` | JR西日本 | 2026-11-30 | `no` | [データで見るJR西日本2025：区間平均通過人員](https://www.westjr.co.jp/company/info/issue/data/pdf/data2025_08.pdf) |
+| `sk:source:jp:jr-west-kobe-km` | JR西日本 | 2026-11-30 | `no` | [JR西日本 きっぷのルール 2026年12月号](https://www.jr-odekake.net/ticket/guide/ebook/pages/pageindices/index15.html) |
+| `sk:source:jp:jr-west-kinki-transport-2023` | JR西日本 | 2026-11-30 | `no` | [データで見るJR西日本2023：京阪神近郊の輸送](https://www.westjr.co.jp/company/info/issue/data/pdf/data2023.pdf) |
+| `sk:source:jp:jr-west-kyoto-shinosaka-km` | JR西日本 | 2026-11-30 | `no` | [J-WESTチケットレス 設定区間・おねだん](https://tickets.jr-odekake.net/shohindb/view/consumer/tokutoku/download.html?fileId=20251016182529564&newwindow=true) |
+| `sk:source:jp:jr-central-line-rules` | JR東海 | 2026-11-30 | `no` | [旅客営業規則 第16条](https://railway.jr-central.co.jp/ticket-rule/cjr-regulation/_pdf/000044970.pdf) |
+| `sk:source:jp:hankyu-operating-km` | 阪急電鉄 | 2026-11-30 | `no` | [旅客営業規則 別表第1号 営業キロ程表](https://www.hankyu.co.jp/traveler/01_ryoryaku.pdf) |
+| `sk:source:jp:keihan-operating-km` | 京阪電気鉄道 | 2026-11-30 | `no` | [営業キロ程](https://www.keihan.co.jp/traffic/ticket/information/kirotei.html) |
+| `sk:source:jp:kintetsu-operating-km` | 近畿日本鉄道 | 2026-11-30 | `no` | [旅客運賃表・営業キロ程表 旅客営業規則別表第3号](https://www.kintetsu.co.jp/gyoumu/kippu/pdf/kirotei_20260314.pdf) |
+| `sk:source:jp:hanshin-operating-km` | 阪神電気鉄道 | 2026-11-30 | `no` | [阪神線 旅客営業規則 別表1号 営業キロ程表](https://www.hanshin.co.jp/ticket/yakkan/pdf/hanshin-passenger.pdf) |
+| `sk:source:jp:osaka-metro-fare-km` | Osaka Metro | 2026-11-30 | `no` | [旅客営業規則 別表2 運賃計算キロ程表](https://subway.osakametro.co.jp/guide/libray/unsoyakan/20250119_ryokakueigyoukisoku_bessi.pdf) |
+| `sk:source:jp:osaka-metro-operating-totals-2026` | 大阪市高速電気軌道 | 2026-11-30 | `no` | [有価証券報告書 第9期 鉄道事業の設備](https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YMEB.pdf) |
+| `sk:source:jp:osaka-metro-chuo-service` | Osaka Metro | 2026-11-30 | `no` | [中央線のダイヤ改正について](https://subway.osakametro.co.jp/news/news_release/20241213_chuo_line_dia.php) |
+| `sk:source:kyoto:kyoto-subway-white-paper-2024` | 京都市交通局 | 2026-11-30 | `no` | [令和6年度交通事業白書](https://www.city.kyoto.lg.jp/kotsu/cmsfiles/contents/0000073/73257/hakusyo06.pdf) |
+| `sk:source:kyoto:kyoto-subway-operating-km` | 京都市交通局 | 2026-11-30 | `yes` | [京都市営地下鉄 駅間距離・運賃](https://data.city.kyoto.lg.jp/resource/?id=125) |
+
+### 实际验证
+
+- `pnpm --filter @senkiro/data-kansai test` 通过，6 个文件、48 项。包括 24 条已填路径的官方总长核对（误差 ≤ 0.05 km）、残留 ID 精确匹配、覆盖集外里程和溯源、`assertOdbLIsolation` 及 `TrackGraphIndex.issues.length === 0`。
+- `pnpm --filter @senkiro/data-pipeline test` 通过，3 个文件、8 项。
+- `pnpm --filter @senkiro/data-kansai data:build` 通过。构建前后逐文件 SHA-256 核对，13 个生成 TypeScript 文件和 3 个 PMTiles 档案共 16 个文件的字节一致。`git status --short` 和该范围的 `git diff --exit-code` 确认生成物无变更。
+- `pnpm check`、`pnpm build`、`pnpm test` 均退出 0。Turborepo 分别报告 10 / 10、10 / 10 与 18 / 18 个任务成功，包含共享缓存命中。Web 测试有 jsdom 的 `scrollTo()` 未实现日志，8 个文件、121 项通过。
+
+### 路径与恢复
+
+- M1 仅变更 `packages/data-kansai/` 内的 overlay、加载入口和测试，以及本报告。原件、逐班时刻、API key 均未入库。
+- 实作基线为主控裁定提交 `6ee0bcff3f4228e7809872960b69dce9a8d4ac54`。M1 无契约变更申请。
+- 主控确认残留清单并合入 M1 后，进入 M2 前同步集成分支。按 §4.2 第 7 条从运营商官方时刻表整理代表列车停站偏移与分时段间隔，只存分钟数和取数说明。按 §4.4 核验既有成员站 ID。京都 ODPT GTFS 仍沿用 M0 许可结论。
+
+## M0 · 来源盘点存档
+
+### 1. 里程碑与覆盖统计
 
 - [x] M0 · 逐线盘点一手来源，核查京都市营地铁 ODPT 许可。
 - [ ] M1 · 营业キロ overlay、来源登记与验证。
@@ -17,7 +165,7 @@
 
 现有生成图包含 908 个区段。按 §4.3 的 27 个线路 ID，以点名区间的现有端点路径裁切，最低范围内有 **356 个区段、354 个站，营业キロ已填 0 / 356**。将这 27 个 ID 在生成图中的全线路分别计入，去重后是 **0 / 415**，含可扩范围。はるか的标注线有 0 个专属区段，其可复用的京都—新大阪—大阪既有区段计在 JR 京都线。M0 新增 0 个服务模式、0 条 `ServiceFrequency`、0 个三语站名、0 个运行时 `SourceRecord`。
 
-## 2. 逐线来源与未核实表
+### 2. 逐线来源与未核实表
 
 线路 ID 省略 `sk:line:kansai:` 前缀。区段数是最低范围的现有图统计。**已读**表示打开一手原件并读到对应数值或站名，限定条件写在同一格。**缺**表示没找到满足粒度、日期或许可要求的原件，或页面打不开，格内附已查来源。站名的「已读入口」表示来源可打开、能核对线路与部分站名，逐站逐语的确认留到 M3。下表缺项是 M0 建立的待核实清单，此时各区段营业キロ仍全部为 `null`，所有列出的服务模式及停站偏移均待 M2 建立。
 
@@ -55,28 +203,28 @@
 
 近铁简中导览 PDF 未能打开，已打开运营商简中路线图入口。京都市官网 2024 简中网图 PDF 请求超时，交通局的市巴士与地铁指南简中网图可打开。简中来源未实写的站名待 M3 核实。[近铁简中导览 PDF][kintetsu-guidebook-zh] [近铁简中线路图][kintetsu-station-zh] [京都市 2024 简中网图][kyoto-subway-map-zh-2024] [京都交通局简中网图][kyoto-subway-station-zh]
 
-## 3. 京都市营地铁 GTFS 许可结论
+### 3. 京都市营地铁 GTFS 许可结论
 
 - 京都市交通局在 ODPT 官方目录的 **20260703 GTFS／GTFS-JP** 资源标为「公共交通开放数据基本许可」，目录注明 Challenge 2026 期间限定公开，并要求遵循提供方的特定利用条件。官方目录只提供数据资源，开发者站说明注册后发放 API key。[数据目录][odpt-kyoto-subway-gtfs] [版本资源][odpt-kyoto-subway-resource] [开发者站][odpt-developer]
 - 官方许可页面的直接文本打开显示 JavaScript 壳，另从同一官方 URL 的已索引正文读到许可限制。基本许可允许依条件开发并发布成果，禁止将原数据、复制件及可恢复全部或大部分原数据的派生数据，以第三方可复用形式发布、再分发、传输或转让，除非取得中心事前书面同意，或特定利用条件另有规定。官方开发指引和许可比较材料也明确有再分发限制。[基本许可][odpt-basic-license] [开发指引][odpt-developer-guideline] [官方许可比较][odpt-license-comparison]
 - **结论**：未找到该版本允许本项目再分发的特定条款或书面许可。以 `redistribution: 'no'` 处置，GTFS 下载与导入不启动，M3 跳过该导入脚本。若后续取得明确授权，先回报主控核对授权对象、期限和派生物条件。
-- 京都市站间距离 XLSX 是另一份独立发行的资料。门户标为 CC BY 4.0，已从公开下载表单在内存中核对两线样例与端点。项目仍按派单对该来源登记 `redistribution: 'no'`，引用距离数字事实。[京都距离表][kyoto-subway-operating-km]
+- 京都市站间距离 XLSX 是另一份独立发行的资料。门户标为 CC BY 4.0，已从公开下载表单在内存中核对两线样例与端点。M0 曾按当时派单拟登记 `redistribution: 'no'`，引用距离数字事实。M1 已依主控裁定按实际 CC BY 4.0 许可更新。[京都距离表][kyoto-subway-operating-km]
 
-## 4. 主控确认事项与后续工作
+### 4. 主控确认事项与后续工作
 
 1. **现有拓扑与最低范围**。建议 M1 以表中 356 个现有区段为最低范围。はるか标注线没有物理边，M2 应先核实其现有路径与大阪地下站经路的对应，再以实际路径建模式。阪急京都本线以十三为法定端点，另核实图中的大阪梅田—十三服务边。近铁奈良线与难波线的法定分界分别在布施及大阪上本町，阪神直通的路径校验须覆盖其间既有近铁大阪线连接。[はるか指南][jr-west-haruka-guide] [阪急规则][hankyu-operating-km] [近铁规则][kintetsu-operating-km]
 2. **中央线端点**。当前生成图终点是コスモスクエア，梦洲延伸在 2025 年开通，请确认 M1 用现有图的长田—コスモスクエア作为端点。若要求覆盖梦洲，需先明确注册与生成物限制下该区段如何纳入。[中央线改点][osaka-metro-chuo-service] [延伸公告][osaka-metro-chuo-extension]
 3. **M1 验收缺口**。JR 西日本部分区段目前只有干线端点或历史汇总，JR 东海目标站对缺直接标明新干线营业キロ的原件，已有在来线站对数字与 JR 东海同线规则供主控核对。Osaka Metro 已有站对运价计算キロ资料，仍需核对物理经路与独立端点长度。只录入核实的相邻站对或同经路的官方累计差值，不按距离、票价区间或列车运行时间推断。若继续找不到一手值，保留 `null` 并报告，全部非空验收未达时维持阻塞。[JR 区段统计][jr-west-operating-km] [JR 东海规则][jr-central-line-rules] [JR 西日本站对][jr-west-kyoto-shinosaka-km] [Osaka Metro 运价计算表][osaka-metro-fare-km]
 4. **M2、M3**。M2 合入 P2-W0 后按 §4.4 核对三个商圈的既有成员 ID、core 复合体成员及 nearby 三语 accessNote。M3 在 overlay 补齐有证据的站名，处理关东 Atlas 的 Lab A 合成运价归属，并调整 `ksj-reader.ts` 的原始数据路径解析。M0 没有契约变更申请。
 
-## 5. 实际验证与变更范围
+### 5. 实际验证与变更范围
 
 - `pnpm install --offline --frozen-lockfile`，退出 0。首次调用因指定工作树位于沙箱可写根之外返回 EPERM，经授权在指定工作树重试成功，锁文件无变更。
 - 在指定工作树用 `git status --short --branch` 与 `git log -1 --format=%H` 核实分支、基线与起始状态。只读 Node 盘点生成的区段文件，以命名端点做路径检查，核对上述区段分母及营业キロ空值。只读核查京都市公开 XLSX 使用公开表单和 工作区附带的 Python 的 openpyxl，文件仅在内存中处理。
 - 交接报告是 M0 唯一变更。阶段性包测试、`data:build` 及全仓 check／build／test 留给代码里程碑，本次未运行。
 - 只登记报告中的一手来源及少量核对样例。无 API key、原始文件、图片或时刻表副本入库。
 
-## 6. 来源清单
+### 6. 来源清单
 
 以下为候选 `SourceRecord`、许可核查与访问失败记录。取得或尝试日期均为 2026-11-30。运行时登记时按独立 URL 复用 ID，再补齐契约要求的标题、许可信息和归属文字。
 
@@ -151,7 +299,7 @@
 | `sk:source:jp:kintetsu-guidebook-zh` | 近畿日本铁道 | 2026-11-30 | `no` | [简中导览 PDF，打不开，仅记录检索][kintetsu-guidebook-zh] |
 | `sk:source:kyoto:kyoto-subway-map-zh-2024` | 京都市交通局 | 2026-11-30 | `no` | [2024 简中路网图，直接请求超时，仅记录检索][kyoto-subway-map-zh-2024] |
 
-## 7. 恢复指令
+### 7. M0 停止点（归档）
 
 收到主控对 M0 来源清单的确认后开始 M1。在同一工作树用现有图端点核对获准范围和一手营业キロ，先完成有证据的数据，再通过营业キロ、许可隔离、图索引和生成物字节一致性验证。M1 达标后更新为 `READY_FOR_MERGE (M1)` 并提交，通知主控。进入 M2 前合入 `integration/phase-2` 取得 P2-W0 契约。
 
