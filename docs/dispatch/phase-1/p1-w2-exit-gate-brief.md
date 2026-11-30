@@ -1,6 +1,7 @@
 # Dispatch Brief · `P1-W2`（Wave 2 收官集成与 `Exit Gate 1` 全端 E2E 验收）
 
-> **⛔ 启用前置条件（重要）**：**本派单书仅在 Wave 1 三条分支全部经主控验收 `--no-ff` 合入 `integration/phase-1` 后才可新建工作树启动！** 当前进度：`P1-S1` ✅（`0f1e70e`）、`P1-S2` ✅（`82ea02a`）、`P1-S3` ⏳ 精修中。  
+> **✅ 启用前置条件已满足（2026-11-30）**：Wave 1 三条分支均已经主控验收 `--no-ff` 合入 `integration/phase-1`：`P1-S1`（`0f1e70e`）、`P1-S2`（`82ea02a`）、`P1-S3`（`8d94f82`，含第三轮验收修复）。**现在即可新建工作树启动。**  
+> **并行任务**：`P1-S4`（[p1-s4-station-polish-brief.md](./p1-s4-station-polish-brief.md)）同时在改 `packages/data-stations/**` 与 `packages/station-3d/**`，但不改任何 `SkId`、公开导出名、`<StationExplorer />` props 与 `data-*` / ARIA。本任务的 E2E 只依赖这些稳定接口，不要断言站内地点的显示名称（`P1-S4` 会统一站台命名）。  
 > **执行轮次**：Wave 2（收官集成与 Exit Gate 1）  
 > **推荐订阅模型**：Claude（Gemini 本周配额已用尽）  
 > **基准分支**：`integration/phase-1`（须已合入 `P1-S1` + `P1-S2` + `P1-S3`）  
