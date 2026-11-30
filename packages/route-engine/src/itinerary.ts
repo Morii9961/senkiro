@@ -285,12 +285,19 @@ export function toItinerary(
     usesShinkansen,
     originStationId: first.boardStationId,
     destinationStationId: last.alightStationId,
-    duration: {
-      nature: schedulePrecision,
-      minMinutes: arrival.min,
-      expectedMinutes: arrival.expected,
-      maxMinutes: arrival.max,
-    },
+    duration: arrival.frequency
+      ? {
+          nature: 'frequency',
+          minMinutes: arrival.min,
+          expectedMinutes: arrival.expected,
+          maxMinutes: arrival.max,
+        }
+      : {
+          nature: 'timetable',
+          minMinutes: arrival.latest ?? arrival.min,
+          expectedMinutes: arrival.latest,
+          maxMinutes: arrival.latest,
+        },
     transfers: transfers.length,
     operatorIds: unique(rides.flatMap((leg) => leg.operatorIds)),
     requiresSurcharge: arrival.requiresSurcharge,

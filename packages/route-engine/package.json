@@ -25,7 +25,9 @@
     "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "check": "biome check --error-on-warnings . && tsc -p tsconfig.json --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "bench": "node scripts/bench.mjs",
+    "generate:hub-transfers": "node scripts/write-hub-transfers.mjs && biome format --write src/generated/hub-transfers.ts"
   },
   "dependencies": {
     "@senkiro/contracts": "workspace:*"

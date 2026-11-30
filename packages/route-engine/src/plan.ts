@@ -30,8 +30,8 @@ function timeRank(value: number | null) {
 }
 
 function dominates(a: Arrival, b: Arrival, query: RouteQuery): boolean {
-  const aExpected = timeRank(a.expected);
-  const bExpected = timeRank(b.expected);
+  const aExpected = timeRank(a.frequency ? a.expected : a.latest);
+  const bExpected = timeRank(b.frequency ? b.expected : b.latest);
   const aAccess = query.sort === 'step_free' ? stepFreeRank(a.stepFree) : 0;
   const bAccess = query.sort === 'step_free' ? stepFreeRank(b.stepFree) : 0;
   return (

@@ -49,7 +49,7 @@ export interface RouteNetwork {
   readonly patterns: readonly ServicePattern[];
   readonly linesById: ReadonlyMap<SkId<'line'>, TrackGraph['lines'][number]>;
   readonly throughServices: ReadonlyMap<SkId<'through'>, ServiceGraph['throughServices'][number]>;
-  readonly hubTransferProfiles: readonly HubTransferProfile[];
+  readonly hubProfileIndex: ReadonlyMap<string, HubTransferProfile>;
   readonly resolveServiceDay: RouteNetworkInput['resolveServiceDay'];
   readonly runs: readonly Run[];
   readonly rideSections: readonly (RideSection | undefined)[];
@@ -211,7 +211,17 @@ export function buildRouteNetwork(input: RouteNetworkInput): RouteNetwork {
     patterns,
     linesById: new Map(trackGraph.lines.map((line) => [line.id, line])),
     throughServices: new Map(serviceGraph.throughServices.map((through) => [through.id, through])),
-    hubTransferProfiles,
+    hubProfileIndex: new Map(
+      hubTransferProfiles.map((profile) => [
+        hubProfileKey(
+          profile.fromStationId,
+          profile.fromLineId,
+          profile.toStationId,
+          profile.toLineId,
+        ),
+        profile,
+      ]),
+    ),
     resolveServiceDay,
     runs,
     rideSections,
@@ -230,6 +240,15 @@ export function buildRouteNetwork(input: RouteNetworkInput): RouteNetwork {
     transferTargets: Int32Array.from(transfers, (edge) => edge.to),
     transferInterchanges: Int32Array.from(transfers, (edge) => edge.interchange),
   };
+}
+
+export function hubProfileKey(
+  fromStation: SkId<'station'>,
+  fromLine: SkId<'line'>,
+  toStation: SkId<'station'>,
+  toLine: SkId<'line'>,
+): string {
+  return [fromStation, fromLine, toStation, toLine].join('/');
 }
 
 export function indexedInterchange(network: RouteNetwork, edge: number): Interchange | undefined {

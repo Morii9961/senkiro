@@ -20,6 +20,8 @@ export interface Arrival {
   min: number;
   expected: number | null;
   max: number | null;
+  /** Relative service-clock bound for making an exact connection. */
+  latest: number | null;
   rides: number;
   requiresSurcharge: boolean;
   stepFree: boolean | null;
@@ -144,7 +146,8 @@ function dominatesForContinuation(a: Arrival, b: Arrival): boolean {
     stepFreeRank(a.stepFree) <= stepFreeRank(b.stepFree) &&
     a.min <= b.min &&
     aExpected <= bExpected &&
-    aMax <= bMax
+    aMax <= bMax &&
+    nullableTime(a.latest) <= nullableTime(b.latest)
   );
 }
 
@@ -178,6 +181,7 @@ export function searchRoutes(
     min: 0,
     expected: 0,
     max: 0,
+    latest: 0,
     rides: 0,
     requiresSurcharge: false,
     stepFree: true,
@@ -204,6 +208,13 @@ export function searchRoutes(
           const first = network.runOffsets[runIndex] ?? 0;
           const last = (network.runOffsets[runIndex + 1] ?? 0) - 1;
           const limit = direction === 1 ? last + 1 : first - 1;
+          if (at + direction === limit) {
+            continue;
+          }
+          const boardingLine =
+            direction === 1
+              ? network.rideSections[at + 1]?.firstLine
+              : network.rideSections[at]?.lastLine;
           for (const label of labels) {
             if (label.choice?.run === runIndex) {
               continue;
@@ -212,8 +223,24 @@ export function searchRoutes(
               round === 1
                 ? null
                 : direction === 1
-                  ? makeTransfer(network, station, boardStation, edge, query)
-                  : makeTransfer(network, boardStation, station, edge, query);
+                  ? makeTransfer(
+                      network,
+                      station,
+                      boardStation,
+                      edge,
+                      query,
+                      label.line,
+                      boardingLine,
+                    )
+                  : makeTransfer(
+                      network,
+                      boardStation,
+                      station,
+                      edge,
+                      query,
+                      boardingLine,
+                      label.line,
+                    );
             const stepFree = stepFreeAfter(label.stepFree, transfer);
             if (query.sort === 'step_free' && stepFree === false) {
               continue;
@@ -222,7 +249,7 @@ export function searchRoutes(
             const exact = run.kind === 'timetable';
             if (
               exact &&
-              (label.max === null || direction * startTime < anchor + label.max + allowance)
+              (label.latest === null || direction * startTime < anchor + label.latest + allowance)
             ) {
               continue;
             }
@@ -245,7 +272,10 @@ export function searchRoutes(
               const board = Math.min(at, stop);
               const alight = Math.max(at, stop);
               const incremental = rideMinutes + allowance;
-              const min = exact ? direction * endTime - anchor : label.min + incremental;
+              const waitMax = exact ? 0 : headway?.max;
+              const latest = exact
+                ? direction * endTime - anchor
+                : addWait(label.latest, incremental, waitMax);
               const candidate: Arrival = {
                 station: to,
                 line:
@@ -253,9 +283,10 @@ export function searchRoutes(
                     ? network.rideSections[alight]?.lastLine
                     : network.rideSections[board + 1]?.firstLine,
 
-                min,
-                expected: exact ? min : addWait(label.expected, incremental, waitExpected),
-                max: exact ? min : addWait(label.max, incremental, headway?.max),
+                min: label.min + incremental,
+                expected: addWait(label.expected, incremental, exact ? 0 : waitExpected),
+                max: addWait(label.max, incremental, waitMax),
+                latest,
                 rides: round,
                 requiresSurcharge: label.requiresSurcharge || active.requiresSurcharge,
                 stepFree,

@@ -471,3 +471,58 @@ it('leaves segment IDs empty when the same service lines allow two different cha
   const result = planRoute(buildRouteNetwork(input), query());
   expect(result.itineraries[0]?.legs[0]).toMatchObject({ segmentIds: [], rideMinutes: 10 });
 });
+
+it('preserves frequency duration bounds when connecting to an exact trip', () => {
+  const input = networkInput(['a', 'b', 'd']);
+  const local = pattern('frequency-leg', ['a', 'b']);
+  const exact = pattern('exact-leg', ['b', 'd']);
+  add(input, local, frequency(local, [0, 4], [band('daily', 2)]));
+  add(input, exact);
+  const trip = {
+    ...entity('trip', 'exact-leg'),
+    servicePatternId: exact.id,
+    calendarId: 'local',
+    trainNumber: null,
+    direction: 'outbound' as const,
+    schedulePrecision: 'timetable' as const,
+  };
+  input.serviceGraph.trips = [trip];
+  input.serviceGraph.stopTimes = [
+    {
+      ...entity('stoptime', 'b'),
+      tripId: trip.id,
+      stationId: testId('station', 'b'),
+      sequence: 1,
+      departureTime: '12:10',
+      arrivalTime: null,
+      platformNumber: null,
+    },
+    {
+      ...entity('stoptime', 'd'),
+      tripId: trip.id,
+      stationId: testId('station', 'd'),
+      sequence: 2,
+      departureTime: null,
+      arrivalTime: '12:18',
+      platformNumber: null,
+    },
+  ];
+  input.resolveServiceDay = () => true;
+  const network = buildRouteNetwork(input);
+  expect(planRoute(network, query()).itineraries[0]).toMatchObject({
+    duration: { nature: 'frequency', minMinutes: 15, expectedMinutes: 16, maxMinutes: 17 },
+    legs: [
+      { schedulePrecision: 'frequency', departureTime: null },
+      { walkingMinutes: null },
+      { schedulePrecision: 'timetable', departureTime: '12:10' },
+    ],
+  });
+  expect(
+    planRoute(
+      network,
+      query('a', 'd', {
+        time: { kind: 'depart_at', date: '2026-11-30', time: '12:02' },
+      }),
+    ).status,
+  ).toBe('NO_ROUTE');
+});
