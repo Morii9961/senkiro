@@ -90,6 +90,8 @@ const surcharge = z.enum([
   'premium_car',
   'kintetsu_limited_express',
   'hinotori',
+  'hinotori_regular',
+  'hinotori_premium',
   'a_seat',
 ] satisfies SurchargeType[]);
 const dataNature = z.enum([
