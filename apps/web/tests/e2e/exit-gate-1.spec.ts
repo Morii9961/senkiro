@@ -23,7 +23,9 @@ const collected = new WeakMap<Page, Collected>();
 function watch(page: Page): Collected {
   const state: Collected = { errors: [], requests: [], tiles: [] };
   page.on('console', (message) => {
-    if (message.type() === 'error') {
+    // Playwright's own Firefox automation layer ("juggler", a chrome:// script, not page
+    // code) logs NS_BINDING_ABORTED when a reload cancels an in-flight worker load.
+    if (message.type() === 'error' && !message.text().includes('chrome://juggler/')) {
       state.errors.push(`console: ${message.text()}`);
     }
   });
