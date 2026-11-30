@@ -1,10 +1,10 @@
 # SENKIRO 项目状态
 
-快照时间：2026-11-30T19:25:00+08:00 · 协议 1.1 · 项目 ID `senkiro.main` · 报告：Claude（`P2-Coord` 总控调度）
+快照时间：2026-11-30T20:15:00+08:00 · 协议 1.1 · 项目 ID `senkiro.main` · 报告：Claude（`P2-Coord` 总控调度）
 
-代码基线：`main@cca0715`（Phase 1 收官）→ 集成线 `integration/phase-2`（基于 `origin/main@cca0715`）。阶段：**Phase 2 Wave 0，规范与派单书已发布**（`phase_2_wave_0_published`）。整体进度不估算。
+代码基线：`main@cca0715`（Phase 1 收官）→ 集成线 `integration/phase-2@76fd655`。阶段：**Phase 2 Wave 1 放行**（`phase_2_wave_1_open`）。整体进度不估算。
 
-**Phase 2 开局。** 主控发布 [docs/03-phase2-route-fare-spec.md](../03-phase2-route-fare-spec.md)：冻结 `RouteQuery / RouteItinerary / ItineraryFare / HubTransferProfile` 与 Worker 协议（契约增补登记于 [01-domain-contract §7.3](../01-domain-contract-v1.0.md)），定下数据源与许可矩阵（关西六家无公开 GTFS，仓库内只有官方标准所要时分 + 发车间隔的 `frequency` 精度；京都市营地铁 ODPT GTFS 许可待核）、换乘预留估算规则、关西运价覆盖边界、方案卡 ↔ 站内 3D 深链与 Exit Gate 2。Phase 2 拆为 7 个单元：`P2-W0`（契约）与 `P2-D1`（营业キロ等数据）可立即开工，`P2-W0` 合入后放行 `P2-S1 / S2 / S3`，最后 `P2-W2` 收官。派单总览见 [Phase 2 README](../dispatch/phase-2/README.md)。本轮只改文档，未改代码，单测基线沿用 Phase 1 收官复跑的 544/544。
+**Phase 2 开局。** 主控发布 [docs/03-phase2-route-fare-spec.md](../03-phase2-route-fare-spec.md)：冻结 `RouteQuery / RouteItinerary / ItineraryFare / HubTransferProfile` 与 Worker 协议（契约增补登记于 [01-domain-contract §7.3](../01-domain-contract-v1.0.md)），定下数据源与许可矩阵（关西六家无公开 GTFS，仓库内只有官方标准所要时分 + 发车间隔的 `frequency` 精度；京都市营地铁 ODPT GTFS 许可待核）、换乘预留估算规则、关西运价覆盖边界、方案卡 ↔ 站内 3D 深链与 Exit Gate 2。Phase 2 拆为 7 个单元：`P2-W0`（契约）与 `P2-D1`（营业キロ等数据）可立即开工，`P2-W0` 合入后放行 `P2-S1 / S2 / S3`，最后 `P2-W2` 收官。派单总览见 [Phase 2 README](../dispatch/phase-2/README.md)。**`P2-W0` 已合入（`76fd655`）**：主控对照规范 §2 逐文件核对后 `TURBO_FORCE=true` 复跑，Biome 346 文件 0 错 0 警，10 个项目 typecheck / build 通过，全仓 619/619（+75）。合入记录见 [README §6.1](../dispatch/phase-2/README.md)。
 
 ## 里程碑
 
@@ -24,19 +24,18 @@
 | `p1_s4_station_polish` | Wave 2 (`P1-S4`)：三枢纽站内事实核查、R1 乘客命名、`isKyoto` 收口与 3D/2D 收尾 | **完成**（`30a63d9`） | 主控复跑 503/503 + 20/20 E2E，`SkId` 与接口零变化；[报告](../dispatch/reports/p1-s4-station-polish.md) | 已验收（截图目视） |
 | `exit_gate_1` | Exit Gate 1：Phase 1 全部单元合入，`integration/phase-1` 以 `--no-ff` 并入 `main` | **完成** | [README §5.7](../dispatch/phase-1/README.md) 逐项判定 | 已验收 |
 | `p2_coord_spec_dispatch` | Phase 2 Wave 0 (`P2-Coord`)：规范 03 冻结契约 / Worker 协议 / 许可矩阵 / 运价边界 / 深链，发布 6 份派单书 | **完成** | [规范](../03-phase2-route-fare-spec.md) + [README](../dispatch/phase-2/README.md) | 不需要 |
-| `p2_w0_contracts` | Wave 0 (`P2-W0`)：Phase 2 契约代码 + `station-3d/route` 子路径 | 待派单 | [brief](../dispatch/phase-2/p2-w0-contracts-brief.md) | — |
-| `p2_d1_kansai_data` | Wave 0→1 (`P2-D1`)：营业キロ、发车间隔、商圈、站名三语 | 待派单 | [brief](../dispatch/phase-2/p2-d1-kansai-data-brief.md) | — |
-| `p2_wave1` | Wave 1 (`P2-S1 / S2 / S3`)：路由引擎、关西运价、Route / Tickets UI | 等 `P2-W0` | [README §2](../dispatch/phase-2/README.md) | — |
+| `p2_w0_contracts` | Wave 0 (`P2-W0`)：Phase 2 契约代码 + `station-3d/route` 子路径 | **完成**（`76fd655`） | 主控复跑 619/619；[报告](../dispatch/reports/p2-w0-contracts.md) | 不需要 |
+| `p2_d1_kansai_data` | Wave 0→1 (`P2-D1`)：营业キロ、发车间隔、商圈、站名三语 | 进行中 | [brief](../dispatch/phase-2/p2-d1-kansai-data-brief.md) | — |
+| `p2_wave1` | Wave 1 (`P2-S1 / S2 / S3`)：路由引擎、关西运价、Route / Tickets UI | 可派单 | [README §2](../dispatch/phase-2/README.md) | — |
 | `exit_gate_2` | Exit Gate 2（`P2-W2`） | 未开始 | [规范 §8](../03-phase2-route-fare-spec.md) | — |
 
 ## 下一步
 
-1. **模型已定**（Gemini 本周无额度）：`P2-W0`、`P2-D1`、`P2-S1`、`P2-S2` 用 Codex（同时最多两个窗口），`P2-S3`、`P2-W2` 用 Claude；见 [README §2](../dispatch/phase-2/README.md)。
-2. 建 `P2-W0` 与 `P2-D1` 两个工作树（命令见 [README §5](../dispatch/phase-2/README.md)），分别粘贴派单书里的一键启动提示词。
-3. `P2-D1` M1（营业キロ）完成后先合入；`P2-W0` 合入后建 `P2-S1 / S2 / S3` 工作树。
-4. Phase 1 遗留已按归属分拣（[README §3](../dispatch/phase-2/README.md)）；`[REP-01]` 站内事实核查留作后续数据任务，不阻断 Phase 2。
+1. 建 `P2-S1`（Codex）与 `P2-S3`（Claude）工作树并粘贴派单书提示词（命令见 [README §5](../dispatch/phase-2/README.md)）。
+2. `P2-D1` 交 M0 来源清单后由主控确认，再做 M1 营业キロ；M1 合入后开 `P2-S2`（Codex 余量充足可提前）。
+3. 模型安排：Gemini 本周无额度；`P2-W0 / D1 / S1 / S2` 用 Codex（同时最多两个窗口），`P2-S3 / W2` 用 Claude。
 
 ## 依据与验证范围
 
-- 本轮只写文档：在 `cca0715` 读取 `contracts`、`fare-engine`、`domain-core`、`data-kansai`、`station-3d`、`apps/web` 的现有实现，核对规范引用的站点 / 线路 ID 均存在于 `kansaiTrackGraph`。未运行构建与测试；单测与 E2E 基线为 Phase 1 收官时主控复跑的结果（544/544、E2E 85/85），见 [Phase 1 README §5.7](../dispatch/phase-1/README.md)。
+- `P2-W0` 合入复跑见上；Wave 0 文档发布时在 `cca0715` 读取 `contracts`、`fare-engine`、`domain-core`、`data-kansai`、`station-3d`、`apps/web` 的现有实现，核对规范引用的站点 / 线路 ID 均存在于 `kansaiTrackGraph`。未运行构建与测试；单测与 E2E 基线为 Phase 1 收官时主控复跑的结果（544/544、E2E 85/85），见 [Phase 1 README §5.7](../dispatch/phase-1/README.md)。
 - 公开时刻数据检索（2026-11-30）：京都市营地铁在公共交通オープンデータセンター有 GTFS（需注册 key，Transitland 显示有效期 2026-03-14〜2027-03-31，许可待 `P2-D1` 核查）；未找到 JR 西日本、阪急、京阪、近铁、阪神、Osaka Metro 的公开 GTFS。

@@ -60,6 +60,10 @@ pnpm --filter @senkiro/web test:e2e
 ```
 入口 chunk 仍须在 `bundle.spec.ts` 的 200 kB gzip 预算内。
 
+## 4.1 补充（主控合入 `P2-W0` 后，2026-11-30）
+- `RouteItinerary.stepFree` 只统计换乘：零换乘方案按定义为 `true`，起终站进出站是否无台阶并未核实。界面一律写「换乘无台阶」/「换乘无台阶信息未核实」，不得写成「全程无台阶」；`step_free` 排序的页签说明里注明这一点。
+- `@senkiro/station-3d/route` 子路径是 `P2-S1` 画像生成器的依赖，你改 `packages/station-3d` 时不得改变其中再导出的函数签名。
+
 ## 5. 提交与交接
 - 每个里程碑一个提交，末尾附 `Co-authored-by: gemini-code-assist[bot] <176961590+gemini-code-assist[bot]@users.noreply.github.com>`（你所用工具的署名行可并列）。
 - 契约不够用：写进报告 `## Contract Requests` 并停下，不得改 `packages/contracts`。
