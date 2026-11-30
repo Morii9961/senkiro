@@ -1,6 +1,6 @@
 # SENKIRO 项目状态
 
-快照时间：2026-11-30T19:00:00+08:00 · 协议 1.1 · 项目 ID `senkiro.main` · 报告：Claude（`P1-Coord` 总控调度，接替 Gemini）
+快照时间：2026-11-30T18:50:00+08:00 · 协议 1.1 · 项目 ID `senkiro.main` · 报告：Claude（`P1-Coord` 总控调度，接替 Gemini）
 
 代码基线：`integration/phase-1@ac29690` → 以 `--no-ff` 合并进 `main` 并推送 `origin/main`。阶段：**Phase 1 收官，Exit Gate 1 通过**（`phase_1_exit_gate_passed`）。整体进度不估算。
 
@@ -26,9 +26,9 @@
 
 ## 下一步
 
-1. **Phase 2 Wave 0（`P2-Coord`）**：基于新的 `main` 创建 `integration/phase-2`，冻结 `RouteQuery / RouteItinerary / FareBreakdown` 等路由与运价契约及 Web Worker 通信协议，发布 `P2-S1`（RAPTOR/CSA 路由引擎）、`P2-S2`（关西多社运价包）、`P2-S3`（出行规划与比价 UI）派单书。契约代码改动需另开工作树执行（主控只写文档）。
-2. Phase 1 遗留事项（`local-db` 控制台日志、关东合成运价来源、地图版面、Playwright Chromium 重装、数据核查）见 [README §5.8](../dispatch/phase-1/README.md)，按归属并入 Phase 2 派单书或后续数据任务。
-3. 清理已合入的 Phase 1 工作树与分支（需 Morii 确认）。
+1. **Phase 2 总控接手**：Morii 新开总控会话，粘贴 [`docs/dispatch/phase-2/P2-COORD-HANDOFF.md`](../dispatch/phase-2/P2-COORD-HANDOFF.md) 中的一键启动提示词。`P2-Coord` 基于 `origin/main` 挂载 `integration/phase-2`，冻结 `RouteQuery / RouteItinerary / FareBreakdown` 等契约与数据源许可矩阵，发布 `P2-W0`（契约代码）与 `P2-S1/S2/S3` 派单书。
+2. Phase 1 遗留事项见 [README §5.8](../dispatch/phase-1/README.md)，由 `P2-Coord` 按归属并入 Phase 2 派单书或后续数据任务。
+3. 收尾清理已完成（[README §5.9](../dispatch/phase-1/README.md)）：7 个已合入工作树与分支、Phase 0 残留已删除，Playwright Chromium 已重装；两个 S3 会话按 Morii 要求保留。
 
 ## 依据与验证范围
 
