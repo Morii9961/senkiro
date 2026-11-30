@@ -14,6 +14,7 @@ import {
   type Trip,
 } from '@senkiro/contracts';
 import { stableHash } from './hash.ts';
+import { buildRidePathIndex, type RideSection } from './ride-path.ts';
 
 export interface RouteNetworkInput {
   region: AppRegion;
@@ -46,10 +47,13 @@ export interface RouteNetwork {
   readonly areas: ReadonlyMap<SkId<'area'>, RouteArea>;
   readonly complexes: ReadonlyMap<SkId<'complex'>, TrackGraph['complexes'][number]>;
   readonly patterns: readonly ServicePattern[];
+  readonly linesById: ReadonlyMap<SkId<'line'>, TrackGraph['lines'][number]>;
   readonly throughServices: ReadonlyMap<SkId<'through'>, ServiceGraph['throughServices'][number]>;
   readonly hubTransferProfiles: readonly HubTransferProfile[];
   readonly resolveServiceDay: RouteNetworkInput['resolveServiceDay'];
   readonly runs: readonly Run[];
+  readonly rideSections: readonly (RideSection | undefined)[];
+  readonly segmentLine: ReturnType<typeof buildRidePathIndex>['segmentLine'];
   /** Station → stop positions, including multiple occurrences at the same station. */
   readonly stationOffsets: Int32Array;
   readonly stationStops: Int32Array;
@@ -182,6 +186,19 @@ export function buildRouteNetwork(input: RouteNetworkInput): RouteNetwork {
     }
   }
   const transfers = transferRows.flat();
+  const ridePathIndex = buildRidePathIndex(trackGraph);
+  const rideSections = runStops.flatMap((stops, run) => {
+    const definition = runs[run];
+    const pattern = definition === undefined ? undefined : patterns[definition.pattern];
+    const stationIds = stops.flatMap(({ station }) => {
+      const id = trackGraph.stations[station]?.id;
+      return id === undefined ? [] : [id];
+    });
+    return [
+      undefined,
+      ...(pattern === undefined ? [] : ridePathIndex.sections(pattern, stationIds)),
+    ];
+  });
 
   return {
     region,
@@ -192,10 +209,13 @@ export function buildRouteNetwork(input: RouteNetworkInput): RouteNetwork {
     areas: new Map(areas.map((area) => [area.id, area])),
     complexes: new Map(trackGraph.complexes.map((complex) => [complex.id, complex])),
     patterns,
+    linesById: new Map(trackGraph.lines.map((line) => [line.id, line])),
     throughServices: new Map(serviceGraph.throughServices.map((through) => [through.id, through])),
     hubTransferProfiles,
     resolveServiceDay,
     runs,
+    rideSections,
+    segmentLine: ridePathIndex.segmentLine,
     stationOffsets: offsets(stationRows),
     stationStops: Int32Array.from(stationRows.flat()),
     runOffsets,
