@@ -129,12 +129,23 @@ export function calculateFareQuote(
   const candidates = rulePacks.filter((pack) =>
     scopes.every((scope) => pack.operatorScopes.includes(scope)),
   );
-  const [pack] = candidates;
+  // JR Central is present in both Kanto and Kansai. Station IDs disambiguate those regions.
+  const endpointRegion = parseSkId(origin.id, 'station').scope;
+  const regionalCandidates =
+    endpointRegion === parseSkId(destination.id, 'station').scope
+      ? candidates.filter(({ region }) => region === endpointRegion)
+      : [];
+  const matchingPacks =
+    candidates.length > 1 && regionalCandidates.length > 0 ? regionalCandidates : candidates;
+  const [pack] = matchingPacks;
   if (!pack) {
     return reject('NOT_APPLICABLE', 'No fare rule pack covers both endpoint operators.');
   }
-  if (candidates.length > 1) {
-    return reject('ERROR', `Conflicting rule packs: ${candidates.map(({ id }) => id).join(', ')}.`);
+  if (matchingPacks.length > 1) {
+    return reject(
+      'ERROR',
+      `Conflicting rule packs: ${matchingPacks.map(({ id }) => id).join(', ')}.`,
+    );
   }
 
   try {

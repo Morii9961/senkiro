@@ -28,3 +28,5 @@ export function createKansaiPlaceholderPack(): RegionalFareRulePack {
     evaluate: () => ({ status, statusReason: reason, billedPath: null, steps: [] }),
   };
 }
+
+export { createKansaiJrRulePack, kansaiJrSources } from './jr.ts';
