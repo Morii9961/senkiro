@@ -39,7 +39,7 @@ flowchart LR
 | Wave 0 | **P2-W0** | GPT / Codex | `feat/p2-w0-contracts` | `E:\Workteree\SENKIRO\p2-w0-contracts` | `packages/contracts/**`；`packages/station-3d/package.json`；`packages/station-3d/src/route-core.ts`；`packages/station-3d/tests/route-core.test.ts`；`docs/dispatch/reports/p2-w0-contracts.md` | ✅ 已合并验收（`76fd655`，全仓 619/619） | [brief](./p2-w0-contracts-brief.md) · [报告](../reports/p2-w0-contracts.md) |
 | Wave 0→1 | **P2-D1** `[REP-02]` | GPT / Codex（开启网页搜索） | `feat/p2-d1-kansai-data` | `E:\Workteree\SENKIRO\p2-d1-kansai-data` | `packages/data-kansai/**`；`packages/data-pipeline/**`；`pnpm-lock.yaml`（仅自身依赖变化）；`docs/dispatch/reports/p2-d1-kansai-data.md` | 🔄 M1 进行中 | [brief](./p2-d1-kansai-data-brief.md) |
 | Wave 1 | **P2-S1** | GPT / Codex | `feat/p2-route-engine` | `E:\Workteree\SENKIRO\p2-route-engine` | `packages/route-engine/**`（新包）；`pnpm-lock.yaml`（仅新包依赖）；`docs/dispatch/reports/p2-s1-route-engine.md` | 🔄 进行中（契约请求已裁定） | [brief](./p2-s1-route-engine-brief.md) |
-| Wave 1 | **P2-S2** `[REP-03]` | GPT / Codex | `feat/p2-kansai-fares` | `E:\Workteree\SENKIRO\p2-kansai-fares` | `packages/fare-engine/**`；`docs/dispatch/reports/p2-s2-kansai-fares.md` | 🔄 已派单 | [brief](./p2-s2-kansai-fares-brief.md) |
+| Wave 1 | **P2-S2** `[REP-03]` | GPT / Codex | `feat/p2-kansai-fares` | `E:\Workteree\SENKIRO\p2-kansai-fares` | `packages/fare-engine/**`；`docs/dispatch/reports/p2-s2-kansai-fares.md`；CR-01 特批：`packages/contracts/src/fare.ts`、`packages/contracts/src/route-worker.ts`、`packages/contracts/tests/surcharge-tiers.test.ts`（仅限 §6.5 范围） | 🔄 进行中（CR-01 已裁定，先交契约提交） | [brief](./p2-s2-kansai-fares-brief.md) |
 | Wave 1 | **P2-S3** | Claude | `feat/p2-route-ui` | `E:\Workteree\SENKIRO\p2-route-ui` | `apps/web/**`（Worker 入口文件除外，见 brief）；`packages/ui-kit/**`；`packages/station-3d/**`（`package.json` 与 `src/route-core.ts` 除外）；`pnpm-lock.yaml`（仅自身依赖）；`docs/dispatch/reports/p2-s3-route-ui.md` | 🔄 已派单 | [brief](./p2-s3-route-ui-brief.md) |
 | Wave 2 | **P2-W2** | Claude | `feat/p2-w2-exit-gate` | `E:\Workteree\SENKIRO\p2-w2-exit-gate` | `apps/web/**`；`packages/local-db/**`（仅 §3 第 1 项）；Wave 1 各包的缺陷修复须主控逐项特批；`pnpm-lock.yaml`；`docs/dispatch/reports/p2-w2-exit-gate.md` | ⏸ 等 Wave 1 | [brief](./p2-w2-exit-gate-brief.md) |
 
@@ -133,3 +133,10 @@ git -C "E:\SENKIRO" worktree add -b feat/p2-route-ui "E:\Workteree\SENKIRO\p2-ro
 - 主控 2026-11-30 21:10 核实 `%LOCALAPPDATA%\ms-playwright`：`chromium-1248`、`firefox-1555`、`webkit-2370`、`ffmpeg-1013`、`winldd-1007` 为 `INSTALLATION_COMPLETE`；**缺 `chromium_headless_shell-1248`**；无 `chromium-1254`。工作区 Playwright 为 **1.64.1**，只需要 `chromium-1248` + `chromium_headless_shell-1248`，不需要 1254。
 - 处理：Phase 1 总控正在后台从本工作树执行 `pnpm --filter @senkiro/web exec playwright install chromium`（只写浏览器缓存），完成后由其告知 Morii。在 headless shell 补齐前，`P2-S3` / `P2-W2` 若跑 E2E 失败于缺少浏览器，先检查 `chromium_headless_shell-1248` 是否已装好，不要自行删除缓存目录。
 - 教训：删除工作树或其 `node_modules` 之前，先确认没有别的会话正从该工作树运行命令。
+
+### 6.5 `P2-S2` 契约请求 CR-01 裁定：ひのとり座席档位（2026-11-30 · 主控 Claude）
+
+- 来源 `feat/p2-kansai-fares@cdebe79`（`BLOCKED`，只改报告）。请求成立：近铁官方价表把ひのとり特别车辆费分为レギュラー与プレミアム两档，现有 `SurchargeType` 只有一个 `'hinotori'`，同一输入对应两种金额。
+- **裁定**：`SurchargeType` 增加 `'hinotori_regular'`、`'hinotori_premium'`，保留 `'hinotori'` 但规则包对其返回 `UNSUPPORTED`；`required` 每组「恰好选一项」，缺选或同组多选均 `UNSUPPORTED`。详见规范 §2.2「CR-01 增补」与契约 §7.3。
+- **实现方式（主控特批）**：由 `P2-S2` 先交一个只含契约的提交，范围限 `packages/contracts/src/fare.ts`（联合成员与注释）、`packages/contracts/src/route-worker.ts`（附加费枚举）、新建 `packages/contracts/tests/surcharge-tiers.test.ts`；全仓 `pnpm check && pnpm test` 通过后报 `READY_FOR_MERGE (CR-01)`，主控先合这一段，再由其他单元按需 `git merge integration/phase-2`。
+- 影响：`P2-D1` M2 写ひのとり `fareProducts` 时用新成员；`P2-S3` 的附加费文案映射不得穷举，需有原值兜底；`P2-S1` 只透传，不受影响。

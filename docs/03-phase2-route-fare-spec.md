@@ -82,6 +82,18 @@ flowchart LR
 
 `P2-W0` 必须在全仓 `pnpm typecheck` 下确认没有穷举 `switch` 因此报错；若有，写入报告的 `## Contract Requests`，不得越界修改其他包。
 
+**CR-01 增补（2026-11-30 主控裁定，回应 `P2-S2`）**：ひのとり的特别车辆费分レギュラー / プレミアム两档，金额不同。`SurchargeType` 再增加两个成员，保留 `'hinotori'` 不删：
+
+```ts
+| 'hinotori_regular'  // ひのとり レギュラー車両 特別車両料金
+| 'hinotori_premium'  // ひのとり プレミアム車両 特別車両料金
+```
+
+- 旧值 `'hinotori'` 不表示任何档位：规则包收到它一律返回 `UNSUPPORTED`（原因写明「未指定ひのとり座席档位」），不得默认按某一档计价。
+- ひのとり列车的 `ServiceFareProducts.required` 写成 `[['kintetsu_limited_express'], ['hinotori_regular', 'hinotori_premium']]`；数据与界面一律使用新成员。
+- 通用规则：`required` 的每一组是「恰好选一项」。一组一项都没选，或同一组选了两项以上（如同时选两档），该方案 `UNSUPPORTED`，按 §2.5 守卫以未计价组件表达。
+- 界面与其他包里按 `SurchargeType` 建的文案 / 映射表不得写成穷举的 `Record<SurchargeType, …>`，必须有「未知成员显示原值」的兜底，以免以后再增成员时类型报错。
+
 ### 2.3 运营服务增补（`service.ts`）
 
 ```ts
