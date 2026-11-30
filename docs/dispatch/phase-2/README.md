@@ -1,0 +1,108 @@
+# Phase 2 执行总览与派单作战图（`SENKIRO Route` + `Tickets Core`）
+
+> **阶段目标**：零商业 API 下跑通关西多社门到门方案比较（四种排序）、直通分段计费、可展开的费用拆解树和方案卡 → 站内 3D/2D 换乘导览一键跳转。  
+> **集成基线分支**：`integration/phase-2`（基于 `origin/main@cca0715`），主控工作树 `E:\SENKIRO\worktrees\integration-phase-2`  
+> **技术规范**：[docs/03-phase2-route-fare-spec.md](../../03-phase2-route-fare-spec.md)（契约增补登记于 [01-domain-contract §7.3](../../01-domain-contract-v1.0.md)）  
+> **交接总规程**：[HANDOFF_PROTOCOL.md](../HANDOFF_PROTOCOL.md)
+
+---
+
+## 1. 依赖拓扑
+
+> **当前进度（2026-11-30）**：Wave 0 文档已发布；`P2-W0` 与 `P2-D1` 可立即开工（`P2-D1` 的 M1 不依赖新契约）。`P2-W0` 合入后放行 `P2-S1` / `P2-S2` / `P2-S3`。
+
+```mermaid
+flowchart LR
+    Coord["P2-Coord（已发布）<br/>规范 + 派单书"] --> W0["Wave 0 · P2-W0<br/>feat/p2-w0-contracts"]
+    Coord --> D1["Wave 0→1 · P2-D1<br/>feat/p2-d1-kansai-data<br/>M1 营业キロ 先行合入"]
+    W0 --> S1["Wave 1 · P2-S1<br/>feat/p2-route-engine"]
+    W0 --> S2["Wave 1 · P2-S2<br/>feat/p2-kansai-fares"]
+    W0 --> S3["Wave 1 · P2-S3<br/>feat/p2-route-ui"]
+    W0 -.M2 起 merge.-> D1
+    D1 -.M1 合入后端到端对账.-> S2
+    S1 --> W2["Wave 2 · P2-W2<br/>feat/p2-w2-exit-gate"]
+    S2 --> W2
+    S3 --> W2
+    D1 --> W2
+    W2 --> Exit2["主控复跑 + Exit Gate 2 合并进 main"]
+```
+
+**增量合入约定**：`P2-D1` 在 M1（营业キロ）完成、包级测试全绿后先报 `READY_FOR_MERGE (M1)`，主控先合这一段，`P2-S2` 再 `git merge integration/phase-2` 跑端到端对账。其余单元按交接规程整体合入。
+
+---
+
+## 2. 派单索引与 `ownedPaths` 零重叠矩阵
+
+| 波次 | Session | 推荐模型（待 Morii 确认余量） | 分支（Base: `integration/phase-2`） | 建议工作树 | 独占路径 `ownedPaths` | 状态 | 派单书 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Wave 0 | **P2-Coord** | Claude（主控） | `integration/phase-2` | `E:\SENKIRO\worktrees\integration-phase-2` | `docs/**` | ✅ 已发布 | [规范](../../03-phase2-route-fare-spec.md) |
+| Wave 0 | **P2-W0** | GPT / Codex 或 Claude | `feat/p2-w0-contracts` | `E:\Workteree\SENKIRO\p2-w0-contracts` | `packages/contracts/**`；`packages/station-3d/package.json`；`packages/station-3d/src/route-core.ts`；`packages/station-3d/tests/route-core.test.ts`；`docs/dispatch/reports/p2-w0-contracts.md` | ⏳ 待派单 | [brief](./p2-w0-contracts-brief.md) |
+| Wave 0→1 | **P2-D1** `[REP-02]` | Gemini（余量不足则 GPT / Codex） | `feat/p2-d1-kansai-data` | `E:\Workteree\SENKIRO\p2-d1-kansai-data` | `packages/data-kansai/**`；`packages/data-pipeline/**`；`pnpm-lock.yaml`（仅自身依赖变化）；`docs/dispatch/reports/p2-d1-kansai-data.md` | ⏳ 待派单 | [brief](./p2-d1-kansai-data-brief.md) |
+| Wave 1 | **P2-S1** | GPT / Codex | `feat/p2-route-engine` | `E:\Workteree\SENKIRO\p2-route-engine` | `packages/route-engine/**`（新包）；`pnpm-lock.yaml`（仅新包依赖）；`docs/dispatch/reports/p2-s1-route-engine.md` | ⏸ 等 `P2-W0` | [brief](./p2-s1-route-engine-brief.md) |
+| Wave 1 | **P2-S2** `[REP-03]` | GPT / Codex | `feat/p2-kansai-fares` | `E:\Workteree\SENKIRO\p2-kansai-fares` | `packages/fare-engine/**`；`docs/dispatch/reports/p2-s2-kansai-fares.md` | ⏸ 等 `P2-W0` | [brief](./p2-s2-kansai-fares-brief.md) |
+| Wave 1 | **P2-S3** | Claude | `feat/p2-route-ui` | `E:\Workteree\SENKIRO\p2-route-ui` | `apps/web/**`（Worker 入口文件除外，见 brief）；`packages/ui-kit/**`；`packages/station-3d/**`（`package.json` 与 `src/route-core.ts` 除外）；`pnpm-lock.yaml`（仅自身依赖）；`docs/dispatch/reports/p2-s3-route-ui.md` | ⏸ 等 `P2-W0` | [brief](./p2-s3-route-ui-brief.md) |
+| Wave 2 | **P2-W2** | Claude | `feat/p2-w2-exit-gate` | `E:\Workteree\SENKIRO\p2-w2-exit-gate` | `apps/web/**`；`packages/local-db/**`（仅 §3 第 1 项）；Wave 1 各包的缺陷修复须主控逐项特批；`pnpm-lock.yaml`；`docs/dispatch/reports/p2-w2-exit-gate.md` | ⏸ 等 Wave 1 | [brief](./p2-w2-exit-gate-brief.md) |
+
+> **零重叠核验**：Wave 1 四路（`P2-D1` / `P2-S1` / `P2-S2` / `P2-S3`）的包路径互不相交。`P2-W0` 与 `P2-S3` 都碰 `packages/station-3d`，但 `P2-W0` 只改 `package.json` 出口与新增 `src/route-core.ts`，且在 Wave 1 开始前合入；`P2-S3` 不得改这两个文件。`pnpm-lock.yaml` 按总规程处理，汇合冲突由主控 `pnpm install --lockfile-only` 消解。`P2-S1` 读取 `@senkiro/data-kansai` 与 `@senkiro/data-stations` 只作开发依赖（画像生成器与测试），不改它们。
+
+---
+
+## 3. Phase 1 遗留事项（[Phase 1 README §5.8 / §5.4](../phase-1/README.md)）分拣落位
+
+| 来源 | 事项 | 归属路径 | 接单 |
+| --- | --- | --- | --- |
+| §5.8-1 | 第二个标签页回退内存时 SAH-pool 安装器在控制台打印 `NoModificationAllowedError`；预期的占用冲突应静默该日志，E2E 去掉对应放行 | `packages/local-db/**` + `apps/web/tests/e2e/**` | **`P2-W2`** |
+| §5.8-2 | 关东 `trackGraph.sources` 带 Lab A 合成运价来源，出现在地图归属文字里；从地图数据源拆出 | `packages/data-kansai/**` | **`P2-D1`** |
+| §5.8-3 | 新宿站内数据按运行系统列线路，Atlas 靠 `hub-lines` 别名表；将来在 `data-stations` 同时登记所属线路 | `packages/data-stations/**` | 后续 `[REP-01]`（Phase 2 不派；`P2-S1` 画像生成器只读使用 `hub-lines`） |
+| §5.8-4 | 地图版面：梅田一带站名拥挤、归属文字条被「Hub quick entry」卡片遮挡、英文 z15.5 京都站名与枢纽标签贴近 | `apps/web/**` | **`P2-S3`**（M3 收尾项） |
+| §5.8-6 / §5.4 | `data-pipeline` 写死本机原始数据路径 `E:/SENKIRO/.local-raw-backup/...` | `packages/data-pipeline/**` | **`P2-D1`** |
+| §5.8-6 / §5.4 | 关西站名三语只覆盖 878 站中的 54 站 | `packages/data-kansai/**` | **`P2-D1`**（覆盖集站点优先，M3） |
+| §5.8-6 / §5.6 | 京都未核实事实、梅田 / 新宿逐条事实核查 | `packages/data-stations/**` | 后续 `[REP-01]`，Phase 2 不阻断 |
+| 开局发现 | `packs/kansai` 占位包 `operatorScopes` 含 `nankai`、缺 `jr-central` / `kyoto-subway` | `packages/fare-engine/**` | **`P2-S2`** |
+| 开局发现 | `RouteModule` 把 `from` / `to` 存成自由文本 | `apps/web/**` | **`P2-S3`** |
+
+---
+
+## 4. Exit Gate 2 验收标准
+
+见规范 [§8](../../03-phase2-route-fare-spec.md)（八项）。主控在 `P2-W2` 合入后清缓存复跑全仓、基准与四种浏览器配置的 E2E，逐项判定后以 `--no-ff` 合并进 `main`（经 `git commit-tree`，见交接书 §5）。
+
+---
+
+## 5. 创建工作树命令（Morii 在 PowerShell 执行）
+
+现在可以建的两个：
+
+```powershell
+git -C "E:\SENKIRO" fetch origin
+```
+
+```powershell
+git -C "E:\SENKIRO" worktree add -b feat/p2-w0-contracts "E:\Workteree\SENKIRO\p2-w0-contracts" origin/integration/phase-2
+```
+
+```powershell
+git -C "E:\SENKIRO" worktree add -b feat/p2-d1-kansai-data "E:\Workteree\SENKIRO\p2-d1-kansai-data" origin/integration/phase-2
+```
+
+`P2-W0` 合入后再建（主控会提醒先 `fetch`）：
+
+```powershell
+git -C "E:\SENKIRO" worktree add -b feat/p2-route-engine "E:\Workteree\SENKIRO\p2-route-engine" origin/integration/phase-2
+```
+
+```powershell
+git -C "E:\SENKIRO" worktree add -b feat/p2-kansai-fares "E:\Workteree\SENKIRO\p2-kansai-fares" origin/integration/phase-2
+```
+
+```powershell
+git -C "E:\SENKIRO" worktree add -b feat/p2-route-ui "E:\Workteree\SENKIRO\p2-route-ui" origin/integration/phase-2
+```
+
+每个工作树建好后先执行 `pnpm install --offline --frozen-lockfile`（离线失败再去掉 `--offline`）。
+
+---
+
+## 6. 合入记录
+
+（主控在每次合入后追加：合入点 SHA、来源分支、改动边界核验、复跑结果、遗留事项。）
