@@ -11,6 +11,12 @@
 
 > 本派单书在 Wave 1 合入后由主控按实际合入情况补充「合入时已知问题」一节再发出；下面的提示词是骨架，届时只增不减。
 
+## 合入时已知问题（主控随合入逐条追加）
+
+- `P2-S3`（README §6.7）：商圈目录走主线程 `loadAreas`，接 `kansaiRouteNetwork.areas`；Worker 接线示例见 `docs/dispatch/reports/p2-s3-route-ui.md` §5.1；页脚「Phase 1 预览：票价、时刻与运行情报尚未接入」须改为如实描述。
+- `P2-D1`（README §6.6）：Osaka Metro 谷町 / 四つ橋 / 堺筋三线 44 个区段 `operatingKm` 为 `null`（经批准）；涉及这些线路的运价依赖 `P2-S2` 用站对运价计算キロ计价。
+- `P2-S1`（README §6.6）：基准只在合成网络上跑过；真实数据路由与性能在 M2 复测。
+
 ## 📋 一键复制启动提示词
 
 ````markdown

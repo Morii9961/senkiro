@@ -2,15 +2,15 @@
   "schema_version": "1.1",
   "project_id": "senkiro.main",
   "project_name": "SENKIRO",
-  "snapshot_at": "2026-11-30T23:50:00+08:00",
+  "snapshot_at": "2026-12-01T00:40:00+08:00",
   "source": {
     "branch": "integration/phase-2",
     "base_main_sha": "cca0715",
-    "integration_sha": "c9f4f67",
+    "integration_sha": "bd9526c",
     "tests_rerun": true,
     "basis": [
-      "integration/phase-2@c9f4f67（P2-S1、P2-D1 M1、P2-S2 CR-01 合入后）主控 TURBO_FORCE=true 复跑：Biome 376 文件 0 错 0 警，11 个项目 typecheck / build 通过，Vitest 692/692，data:build 可复现",
-      "route-engine 基准（864 站合成网络）：索引 46.8 ms，单站 p95 1.37 ms，商圈 p95 12.28 ms；未跑 E2E"
+      "integration/phase-2@bd9526c（P2-S3 合入后）主控 TURBO_FORCE=true 复跑：Biome 399 文件 0 错 0 警，11 个项目 typecheck / build 通过，Vitest 738/738",
+      "Playwright E2E 91/91（4.6 分钟，端口 27433，Chromium 硬件 GPU / SwiftShader / Firefox / WebKit）"
     ]
   },
   "reporter": {
@@ -18,7 +18,7 @@
     "note": "Chief Coordinator (P2-Coord) — Phase 2 Wave 0 spec and dispatch briefs published"
   },
   "stage": "phase_2_wave_1_running",
-  "summary": "P2-W0 契约、P2-S1 路由引擎、P2-D1 M1 营业キロ（315/359）与 P2-S2 CR-01 契约已合入 integration/phase-2@c9f4f67（全仓 692/692）；P2-D1 M2、P2-S2 运价、P2-S3 界面进行中。",
+  "summary": "P2-W0、P2-S1、P2-S3 已合入，P2-D1 M1 与 P2-S2 CR-01 已合入（integration/phase-2@bd9526c，738/738，E2E 91/91）；P2-D1 M2 与 P2-S2 运价进行中，之后 P2-W2 收官。",
   "overall_progress": null,
   "milestones": [
     {
@@ -165,12 +165,13 @@
     {
       "id": "p2_s3_route_ui",
       "title": "Wave 1 (P2-S3)：规划器、方案对比、费用拆解树、票价计算器、站内换乘预览",
-      "status": "in_progress",
-      "evidence_level": "none",
+      "status": "done",
+      "evidence_level": "verified_test",
       "evidence_refs": [
-        "docs/dispatch/phase-2/p2-s3-route-ui-brief.md"
+        "docs/dispatch/reports/p2-s3-route-ui.md",
+        "docs/dispatch/phase-2/README.md"
       ],
-      "human_acceptance": "pending"
+      "human_acceptance": "done"
     },
     {
       "id": "exit_gate_2",
@@ -213,8 +214,8 @@
   ],
   "needs_morii": [
     {
-      "id": "relay_after_merge",
-      "decision": "通知 P2-S2、P2-D1、P2-S3 合并 integration/phase-2（含 CR-01 与营业キロ）；P2-S2 按 README §6.6 处理 Osaka Metro。"
+      "id": "relay_s3_notes",
+      "decision": "把 README §6.7 第 1 条（每个已选附加产品单独成组件）转给 P2-S2。"
     }
   ],
   "decisions": [

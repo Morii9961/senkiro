@@ -40,7 +40,7 @@ flowchart LR
 | Wave 0→1 | **P2-D1** `[REP-02]` | GPT / Codex（开启网页搜索） | `feat/p2-d1-kansai-data` | `E:\Workteree\SENKIRO\p2-d1-kansai-data` | `packages/data-kansai/**`；`packages/data-pipeline/**`；`pnpm-lock.yaml`（仅自身依赖变化）；`docs/dispatch/reports/p2-d1-kansai-data.md` | 🔄 M1 已合入（`3a58591`），M2 进行中 | [brief](./p2-d1-kansai-data-brief.md) |
 | Wave 1 | **P2-S1** | GPT / Codex | `feat/p2-route-engine` | `E:\Workteree\SENKIRO\p2-route-engine` | `packages/route-engine/**`（新包）；`pnpm-lock.yaml`（仅新包依赖）；`docs/dispatch/reports/p2-s1-route-engine.md` | ✅ 已合并验收（`ca83558`，全仓 692/692） | [brief](./p2-s1-route-engine-brief.md) · [报告](../reports/p2-s1-route-engine.md) |
 | Wave 1 | **P2-S2** `[REP-03]` | GPT / Codex | `feat/p2-kansai-fares` | `E:\Workteree\SENKIRO\p2-kansai-fares` | `packages/fare-engine/**`；`docs/dispatch/reports/p2-s2-kansai-fares.md`；CR-01 特批：`packages/contracts/src/fare.ts`、`packages/contracts/src/route-worker.ts`、`packages/contracts/tests/surcharge-tiers.test.ts`（仅限 §6.5 范围） | 🔄 进行中（CR-01 已合入 `c9f4f67`） | [brief](./p2-s2-kansai-fares-brief.md) |
-| Wave 1 | **P2-S3** | Claude | `feat/p2-route-ui` | `E:\Workteree\SENKIRO\p2-route-ui` | `apps/web/**`（Worker 入口文件除外，见 brief）；`packages/ui-kit/**`；`packages/station-3d/**`（`package.json` 与 `src/route-core.ts` 除外）；`pnpm-lock.yaml`（仅自身依赖）；`docs/dispatch/reports/p2-s3-route-ui.md` | 🔄 已派单 | [brief](./p2-s3-route-ui-brief.md) |
+| Wave 1 | **P2-S3** | Claude | `feat/p2-route-ui` | `E:\Workteree\SENKIRO\p2-route-ui` | `apps/web/**`（Worker 入口文件除外，见 brief）；`packages/ui-kit/**`；`packages/station-3d/**`（`package.json` 与 `src/route-core.ts` 除外）；`pnpm-lock.yaml`（仅自身依赖）；`docs/dispatch/reports/p2-s3-route-ui.md` | ✅ 已合并验收（`bd9526c`，全仓 738/738 + E2E 91/91） | [brief](./p2-s3-route-ui-brief.md) · [报告](../reports/p2-s3-route-ui.md) |
 | Wave 2 | **P2-W2** | Claude | `feat/p2-w2-exit-gate` | `E:\Workteree\SENKIRO\p2-w2-exit-gate` | `apps/web/**`；`packages/local-db/**`（仅 §3 第 1 项）；Wave 1 各包的缺陷修复须主控逐项特批；`pnpm-lock.yaml`；`docs/dispatch/reports/p2-w2-exit-gate.md` | ⏸ 等 Wave 1 | [brief](./p2-w2-exit-gate-brief.md) |
 
 > **模型安排（2026-11-30）**：Gemini 本周已无额度，Phase 2 不派 Gemini。Codex 承担 `P2-W0`、`P2-D1`、`P2-S1`、`P2-S2`，同一时间最多开两个 Codex 窗口：Wave 0 为 `P2-W0` + `P2-D1`；`P2-W0` 合入后开 `P2-S1`（`P2-D1` 继续）；`P2-D1` 交付后再开 `P2-S2`（若 Codex 余量充足可提前并行）。Claude 承担 `P2-S3`、`P2-W2` 与主控，`P2-S3` 在 `P2-W0` 合入后即开。
@@ -150,3 +150,13 @@ git -C "E:\SENKIRO" worktree add -b feat/p2-route-ui "E:\Workteree\SENKIRO\p2-ro
 - **`P2-S2` CR-01** → `c9f4f67`（来源 `feat/p2-kansai-fares@6b2fb2a`）。只改特批的 `fare.ts`、`route-worker.ts` 与新测试文件：增加 `hinotori_regular`、`hinotori_premium`，保留 `hinotori`。
 - 主控在 `c9f4f67` 以 `TURBO_FORCE=true` 复跑：Biome 376 文件 0 错 0 警，**11 个项目** typecheck / build 通过，全仓 **692/692**（`contracts` 167、`data-kansai` 48、`route-engine` 40，其余同前）；`data:build` 重跑后 `git status` 无变化；`route-engine` 基准（864 站合成网络）索引构建 46.8 ms，单站查询 p95 1.37 ms，商圈查询 p95 12.28 ms，达到 §3.5。真实数据路由与浏览器 Worker 待 `P2-D1` M2 与 `P2-W2`。
 - **给 `P2-S2` 的提示（Osaka Metro）**：Osaka Metro 按运价计算キロ站对表计价，而上述 44 个区段的 `operatingKm` 为 `null`。运价包应直接使用官方别表 2 的站对运价计算キロ（经 `pricingUnits` 提供距离），可在 `fare-engine` 内调整引擎，使提供 `pricingUnits` 的规则包不再要求每条腿都有 `operatingKm`；任何拿不到站对值的组合仍须返回非 `OK`。
+
+### 6.7 `P2-S3` 合入核验（2026-12-01 · 主控 Claude）
+
+- 合入点 `bd9526c`（`--no-ff`，来源 `feat/p2-route-ui@6f68461`）。40 个文件全部落在 `ownedPaths`；未创建 `apps/web/src/workers/**`，未改 `station-3d` 的 `package.json` 与 `src/route-core.ts`；无二进制、无依赖与锁文件变化；截图留在工作树的已忽略目录，未入库。
+- 抽查：界面文案只用「换乘无台阶 / 换乘无台阶信息未核实 / 换乘有台阶」，没有「全程无台阶」；换乘预留三语均写「估算，非实测步行时间」；演示数据经 `window.__SENKIRO_ROUTE_PREVIEW__` 注入后才懒加载 `preview-port.ts`，报价标 `isSyntheticTariff: true` 与「演示数据」；`<StationExplorer />` 只新增可选 `routeFromId` / `routeToId` 与 `data-route-prefill`，未删任何 `data-*` / ARIA；附加费文案经 `surchargeLabel()` 读取，非穷举并有原值兜底。
+- 主控目视自检截图：方案对比（演示数据横幅醒目，时长「约 N 分（每 M 分一班）」）、梅田站内导览（打开即显示预填路线与连续红线）。
+- 主控在 `bd9526c` 以 `TURBO_FORCE=true` 复跑：Biome 399 文件 0 错 0 警，11 个项目 typecheck / build 通过，全仓 **738/738**（`web` 161、`station-3d` 139）；Playwright **91/91**（4.6 分钟，端口 27433；Chromium 硬件 GPU、SwiftShader、Firefox、WebKit 四种配置），入口块 179.6 kB gzip（`P2-S3` 自报，预算 200 kB）。
+- 移交事项：
+  1. **→ `P2-S2`**：界面从方案运价的附加费组件反推当前座席选择，所以每个已选附加产品必须是独立的 `kind: 'surcharge'` 组件，且其 `quote.request.surchargeType` 等于该产品（规范 §5.4 第 2 条已要求「每个成员一个组件」）。
+  2. **→ `P2-W2`**：商圈目录不在 Worker 协议里，Web 端经主线程 `loadAreas` 读取，接线时取 `kansaiRouteNetwork.areas`；Worker 接线示例见 `P2-S3` 报告 §5.1；页脚仍写「Phase 1 预览：票价、时刻与运行情报尚未接入」，接入真实 Worker 后须改为如实描述（运价与时刻已接入、时刻为发车间隔估算）。
