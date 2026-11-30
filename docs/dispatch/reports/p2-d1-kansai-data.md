@@ -1,0 +1,225 @@
+# 派单报告 · P2-D1 关西铁路数据
+
+- Status: BLOCKED
+- **原因**：等待主控确认 M0 来源清单
+- **分支**：`feat/p2-d1-kansai-data`
+- **基线**：`integration/phase-2@a4cf86c2b427108e7d36660484e3fac6da29f2af`
+- **报告提交**：`git log -1 --format=%H -- docs/dispatch/reports/p2-d1-kansai-data.md`
+- **执行工具**：Codex
+- **核查日期**：2026-11-30
+
+## 1. 里程碑与覆盖统计
+
+- [x] M0 · 逐线盘点一手来源，核查京都市营地铁 ODPT 许可。
+- [ ] M1 · 营业キロ overlay、来源登记与验证。
+- [ ] M2 · 服务模式、发车间隔、商圈与路由子路径出口。
+- [ ] M3 · 站名三语、关东地图归属与原始数据目录配置。
+
+现有生成图包含 908 个区段。按 §4.3 的 27 个线路 ID，以点名区间的现有端点路径裁切，最低范围内有 **356 个区段、354 个站，营业キロ已填 0 / 356**。将这 27 个 ID 在生成图中的全线路分别计入，去重后是 **0 / 415**，含可扩范围。はるか的标注线有 0 个专属区段，其可复用的京都—新大阪—大阪既有区段计在 JR 京都线。M0 新增 0 个服务模式、0 条 `ServiceFrequency`、0 个三语站名、0 个运行时 `SourceRecord`。
+
+## 2. 逐线来源与未核实表
+
+线路 ID 省略 `sk:line:kansai:` 前缀。区段数是最低范围的现有图统计。**已读**表示打开一手原件并读到对应数值或站名，限定条件写在同一格。**缺**表示没找到满足粒度、日期或许可要求的原件，或页面打不开，格内附已查来源。站名的「已读入口」表示来源可打开、能核对线路与部分站名，逐站逐语的确认留到 M3。下表缺项是 M0 建立的待核实清单，此时各区段营业キロ仍全部为 `null`，所有列出的服务模式及停站偏移均待 M2 建立。
+
+| 线路和区段数 | 营业キロ | 官方标准所要时分 | 官方发车间隔与待建模式 | 站名证据（假名／英文／简中） |
+| --- | --- | --- | --- | --- |
+| jr-west-kyoto · 16 | 已读京都—大阪 42.8 km。缺完整相邻站值。[JR 区段统计][jr-west-operating-km] | 已读 2023 年日间最快 28 分钟。缺双向分种别的逐停站偏移。[输送图][jr-west-kinki-transport-2023] | 已读历史的分种别间隔。缺 2026 平日／土休日新快速、快速、普通的完整分时与双向证据。[历史改点][jr-west-kinki-2022-service] [现行基线改点][jr-west-kinki-2026-service] | 已读入口。[日][jr-west-station-ja] [英][jr-west-station-en] [简中][jr-west-station-zh] |
+| jr-west-kobe · 14（大阪—三ノ宮） | 已读目标端点 30.6 km。缺完整相邻站值。[JR 运价手册][jr-west-kobe-km] | 已读大阪—姬路日间最快 61 分钟。缺目标区间及类别偏移。[输送图][jr-west-kinki-transport-2023] | 已读历史新快速朝段等间隔。缺现行双向新快速、快速、普通平日／土休日各带。[历史改点][jr-west-kinki-2022-service] [现行基线改点][jr-west-kinki-2026-service] | 已读入口。[日][jr-west-station-ja] [英][jr-west-station-en] [简中][jr-west-station-zh] |
+| jr-west-biwako · 1（山科—京都） | 已读整线 75.4 km。缺目标站对直接公布值。[输送图][jr-west-kinki-transport-2023] | 已读整线日间最快 66 分钟。缺山科—京都按新快速、快速、普通的双向标准时分。[输送图][jr-west-kinki-transport-2023] | 缺现行两类日期、各方向和种别的发车间隔。[现行基线改点][jr-west-kinki-2026-service] | 已读入口。[日][jr-west-station-ja] [英][jr-west-station-en] [简中][jr-west-station-zh] |
+| jr-west-loop · 19 | 已读环一周 21.7 km。营业线区资料另列天王寺—新今宮 20.7 km。缺各相邻站，需按环线实际经路核对。[输送图][jr-west-kinki-transport-2023] [营业线区][jr-west-line-sections] | 已读环行日间最快 39 分钟。缺内外回各停站偏移和实际服务种别。[输送图][jr-west-kinki-transport-2023] | 已读历史朝段变化。缺现行双向普通及经此线的快速在平日、土休日的完整间隔。[历史改点][jr-west-kinki-2022-service] [现行基线改点][jr-west-kinki-2026-service] | 已读入口。[日][jr-west-station-ja] [英][jr-west-station-en] [简中][jr-west-station-zh] |
+| jr-west-tozai · 8 | 已读京橋—尼崎 12.5 km。缺八个相邻段数据。[JR 区段统计][jr-west-operating-km] | 已读日间最快 18 分钟。缺逐停站标准偏移。[输送图][jr-west-kinki-transport-2023] | 缺普通、快速等实际适用直通类别的双向及日型间隔。[现行基线改点][jr-west-kinki-2026-service] | 已读入口。[日][jr-west-station-ja] [英][jr-west-station-en] [简中][jr-west-station-zh] |
+| jr-west-tokaido-express · 0（はるか） | 已读停站与大阪地下站接入事实。缺路径及营业キロ经路的对应，需主控确认标注线处理。[はるか指南][jr-west-haruka-guide] [うめきた开业][jr-west-umekita-access] | 已读京都、新大阪、大阪停站及班次差异。缺目标站对双向公布的标准时分。[はるか指南][jr-west-haruka-guide] | 缺特急はるか京都—新大阪—大阪的平日／土休日明确时段与区间间隔。[はるか指南][jr-west-haruka-guide] [现行基线改点][jr-west-kinki-2026-service] | 已读停站及名称入口。[日][jr-west-station-ja] [英][jr-west-station-en] [简中][jr-west-station-zh] |
+| jr-central-tokaido-shinkansen · 1（京都—新大阪） | 已读新干线全线营业キロ，另在 JR 西日本在来线资料读到京都—新大阪 39.0 km。JR 东海第 16 条提供营业上同线认定，目标新干线站对的直接数字原件未找到。待主控确认该规则与在来线数字可否合并作为本段营业キロ证据。[JR 东海 Fact Sheet][jr-central-operating-km] [旅客营业规则][jr-central-line-rules] [JR 西日本站对][jr-west-kyoto-shinosaka-km] | 已读三种列车均停京都、新大阪及全线示例时分。缺该站对按のぞみ／ひかり／こだま的双向标准时分。[官方输送资料][jr-central-service-guide] [停站指南][jr-central-tours-service-guide] | 缺目标站对分三种列车、双向及日型的明确区间间隔。[官方输送资料][jr-central-service-guide] [停站指南][jr-central-tours-service-guide] | 已读假名及英语，两站简中官方实写待核。[假名][jr-central-station-kana] [京都][jr-central-station-kyoto] [新大阪][jr-central-station-shinosaka] |
+| hankyu-kyoto · 27 | 已读别表第 1 号。京都本线法定端点是十三，图含大阪梅田—十三服务边。M1 核对独立站对及端点基准。[阪急规则][hankyu-operating-km] | 缺特急、準特急、急行、普通按实际停站的标准偏移。已读指定座席服务信息。[京都线资料][hankyu-kyoto-service] | 缺四类适用模式及堺筋直通的双向、平日／土休日明确间隔。公告的指定座席班次数不能代替全类别间隔。[京都线资料][hankyu-kyoto-service] | 已读入口。[日][hankyu-station-kyoto-ja] [英][hankyu-station-en] [简中][hankyu-station-zh] |
+| hankyu-senri · 10 | 已读别表及北千里—天神橋筋六丁目 13.6 km。[阪急规则][hankyu-operating-km] | 缺普通与堺筋直通的逐停站偏移。[阪急站序][hankyu-station-kyoto-ja] [官方直通表][kinki-through-operation] | 缺普通及堺筋直通的双向、两类日期间隔。[阪急站序][hankyu-station-kyoto-ja] [官方直通表][kinki-through-operation] | 已读入口。[日][hankyu-station-kyoto-ja] [英][hankyu-station-en] [简中][hankyu-station-zh] |
+| hankyu-kobe · 15（大阪梅田—神戸三宮） | 已读别表站对。[阪急规则][hankyu-operating-km] | 已读大阪梅田—六甲缩短约 5 分钟。缺各类标准绝对所要时分及偏移。[神户线改点][hankyu-kobe-takarazuka-service] | 缺特急、準特急、急行、普通按实际运行的现行方向／日型完整间隔。[神户线改点][hankyu-kobe-takarazuka-service] | 已读入口。[日][hankyu-station-kobe-ja] [英][hankyu-station-en] [简中][hankyu-station-zh] |
+| hankyu-takarazuka · 2（大阪梅田—十三） | 已读别表站对含中津。大阪梅田—宝塚全线 24.5 km。[阪急规则][hankyu-operating-km] | 已读部分急行时长改善。缺大阪梅田—十三按各类及普通停中津的偏移。[宝塚线改点][hankyu-kobe-takarazuka-service] | 缺急行、普通等实际运行模式的现行完整方向／日型间隔。[宝塚线改点][hankyu-kobe-takarazuka-service] | 已读入口。[日][hankyu-station-takarazuka-ja] [英][hankyu-station-en] [简中][hankyu-station-zh] |
+| keihan-main · 39 | 已读逐站累计キロ程。M1 核对同名站及各分支的起算点。[京阪キロ程][keihan-operating-km] | 已读历史洛楽淀屋橋—出町柳、特急京橋—祇園四条的时长变化。缺现行洛楽、特急、急行、普通逐停站时分。[历史改点][keihan-main-service-2021] | 已读 2026-08-22 后日间淀屋橋—出町柳特急 12 分钟，公告分平日与土休日。缺洛楽、急行及其他时段。[现行改点][keihan-daytime-service-2026] | 已读假名与多语入口。[假名][keihan-operating-km] [英][keihan-station-en] [简中][keihan-station-zh] |
+| keihan-oto · 2 | 已读以淀屋橋起算、经三条至出町柳的累计值。[京阪キロ程][keihan-operating-km] | 缺三条、神宮丸太町、出町柳分实际停站种别偏移。[历史改点][keihan-main-service-2021] [现行改点][keihan-daytime-service-2026] | 已读经过鸭东线的淀屋橋—出町柳特急 12 分钟、中之島—出町柳普通 24 分钟日间带。缺洛楽、急行及其余时段。[现行改点][keihan-daytime-service-2026] | 已读假名与多语入口。[假名][keihan-operating-km] [英][keihan-station-en] [简中][keihan-station-zh] |
+| keihan-nakanoshima · 4 | 已读以中之島起算的逐站累计值。[京阪キロ程][keihan-operating-km] | 缺按实际适用种别的沿线标准偏移。[现行改点][keihan-daytime-service-2026] | 已读日间两种不同终点普通分别每 24 分钟。每个模式单独登记。缺完整双向日期与其余时段证据。[现行改点][keihan-daytime-service-2026] | 已读假名与多语入口。[假名][keihan-operating-km] [英][keihan-station-en] [简中][keihan-station-zh] |
+| keihan-keishin · 6 | 已读以御陵起算的逐站累计值。[京阪キロ程][keihan-operating-km] | 京都交通局有直通所要时分入口。缺按两方向完整核对的逐停站实际值。[京都地铁直通指南][kyoto-subway-travel-time] | 已读 2018 年日间 10:00–15:00 约 20 分钟的历史公告。缺现行平日／土休日普通直通间隔。[大津线改点][keihan-keishin-service-2018] | 已读假名、大津线英文。简中入口已读，京津线逐站简中待核。[假名][keihan-operating-km] [英][keihan-otsu-station-en] [简中][keihan-station-zh] |
+| kintetsu-kyoto · 25 | 已读别表第 3 号，含京都线逐站距离。[近铁营业キロ表][kintetsu-operating-km] | 已读特急运行区间。缺特急、急行、普通和乌丸直通分方向的标准逐站时分。[近铁特急][kintetsu-express-guide] [京都地铁直通指南][kyoto-subway-travel-time] | 缺各模式双向、两类日期的明确间隔带。[官方时刻入口][kintetsu-timetable-index] [官方直通表][kinki-through-operation] | 已读入口。[日][kintetsu-station-ja] [英][kintetsu-station-en] [简中][kintetsu-station-zh] |
+| kintetsu-nara · 18 | 已读别表第 3 号，按法定布施—近铁奈良核对。[近铁营业キロ表][kintetsu-operating-km] | 已读特急区间。缺特急、急行、普通、阪神快速急行等的目标站对标准时分。[近铁特急][kintetsu-express-guide] [阪神改点][hanshin-daytime-service] | 缺上述类别及阪神直通的完整方向、日期与间隔。[官方时刻入口][kintetsu-timetable-index] [阪神改点][hanshin-daytime-service] | 已读入口。[日][kintetsu-station-ja] [英][kintetsu-station-en] [简中][kintetsu-station-zh] |
+| kintetsu-namba · 2 | 已读别表第 3 号，按法定大阪难波—大阪上本町核对。[近铁营业キロ表][kintetsu-operating-km] | 已读阪神快速急行部分方向的跨线示例。缺近铁线内特急、急行、普通停站偏移。[阪神改点][hanshin-daytime-service] [近铁特急][kintetsu-express-guide] | 缺近铁线内以上类别和阪神直通的双向、两类日期带。[官方时刻入口][kintetsu-timetable-index] [阪神改点][hanshin-daytime-service] | 已读入口。[日][kintetsu-station-ja] [英][kintetsu-station-en] [简中][kintetsu-station-zh] |
+| hanshin-main · 31（大阪梅田—神戸三宮） | 已读别表 1 的站对矩阵，含本线。[阪神规则][hanshin-operating-km] | 已读快速急行大阪难波前往神戸三宮的调整后平均 41 分钟。缺目标范围直通特急、快速急行、普通各自偏移。[阪神改点][hanshin-daytime-service] | 已读部分时段种别间隔。缺目标范围直通特急、快速急行、普通两类日期与双向完整间隔。[阪神改点][hanshin-daytime-service] | 已读入口。[日][hanshin-station-ja] [英][hanshin-station-en] [简中][hanshin-station-zh] |
+| hanshin-namba · 10 | 已读别表 1 的站对矩阵，含なんば线。[阪神规则][hanshin-operating-km] | 已读跨线快速急行部分方向平均时分。缺区间各停站及普通偏移。[阪神改点][hanshin-daytime-service] | 已读平日、土休日午间至傍晚普通约 10 分钟，公告口径包含準急／区間準急。缺单一类别的间隔、明确带边界及近铁直通的完整间隔。[阪神改点][hanshin-daytime-service] | 已读入口。[日][hanshin-station-ja] [英][hanshin-station-en] [简中][hanshin-station-zh] |
+| osaka-metro-midosuji · 19 | 已读运价计算キロ表，江坂—东三国 2.0 km。需复核相邻站的计量经路及整线端点。[运价计算表][osaka-metro-fare-km] | 缺双向普通的官方标准逐站时分。[官方查询说明][osaka-metro-journey-search] | 缺双向普通平日和土休日的公开间隔带。[官方查询说明][osaka-metro-journey-search] | 已读入口。[日][osaka-metro-station-ja] [英][osaka-metro-station-en] [简中][osaka-metro-station-zh] |
+| osaka-metro-sakaisuji · 9 | 已读站对矩阵。需复核相邻站经路和端点基准。[运价计算表][osaka-metro-fare-km] | 缺普通与阪急直通的双向标准时分。[官方查询说明][osaka-metro-journey-search] [官方直通表][kinki-through-operation] | 缺普通／阪急直通的双向和两类日期间隔。[官方查询说明][osaka-metro-journey-search] | 已读入口。[日][osaka-metro-station-ja] [英][osaka-metro-station-en] [简中][osaka-metro-station-zh] |
+| osaka-metro-tanimachi · 25 | 已读站对矩阵。需复核相邻站经路及全线营业キロ基准，端点间最短运价经路可能绕行。[运价计算表][osaka-metro-fare-km] | 缺双向普通标准逐站时分。[官方查询说明][osaka-metro-journey-search] | 缺双向普通平日／土休日明确间隔。[官方查询说明][osaka-metro-journey-search] | 已读入口。[日][osaka-metro-station-ja] [英][osaka-metro-station-en] [简中][osaka-metro-station-zh] |
+| osaka-metro-yotsubashi · 10 | 已读站对矩阵。需复核相邻站经路及全线端点营业キロ。[运价计算表][osaka-metro-fare-km] | 缺双向普通标准逐站时分。[官方查询说明][osaka-metro-journey-search] | 缺双向普通平日／土休日明确间隔。[官方查询说明][osaka-metro-journey-search] | 已读入口。[日][osaka-metro-station-ja] [英][osaka-metro-station-en] [简中][osaka-metro-station-zh] |
+| osaka-metro-chuo · 13（现有图长田—コスモスクエア） | 已读矩阵及该端点 17.9 km。另已读梦洲延伸 3.2 営業 km。梦洲区段不在现有生成图。[运价计算表][osaka-metro-fare-km] [改点及端点][osaka-metro-chuo-service] [延伸公告][osaka-metro-chuo-extension] | 已读大阪港—コスモスクエア走行调整公告。缺双向可直接使用的绝对标准逐站时分。[中央线改点][osaka-metro-chuo-service] | 已读 2025 改点后，平日朝高峰既有图范围 3 分 20 秒至 4 分。缺精确起止、现行适用性、土休日和其他时段。[中央线改点][osaka-metro-chuo-service] | 已读入口。[日][osaka-metro-station-ja] [英][osaka-metro-station-en] [简中][osaka-metro-station-zh] |
+| kyoto-subway-karasuma · 14 | 已读站对距离 XLSX。国際会館—松ヶ崎 1.6 km、国際会館—竹田 13.7 km，后者与官方白书一致。[距离表][kyoto-subway-operating-km] [白书][kyoto-subway-white-paper-2024] | 已读端点概览 26 分钟，2024 年度白书表定 27 分 30 秒。口径不同，逐站、方向与竹田跨界模式仍需核对。[概览][kyoto-subway-line-overview] [白书][kyoto-subway-white-paper-2024] [所要时分][kyoto-subway-travel-time] | 已读 2024 年度日间 11:00–15:00 为 7 分 30 秒。缺平日／土休日与近铁直通拆分、现行适用性的证据。[白书][kyoto-subway-white-paper-2024] [改点][kyoto-subway-diamond-2025] | 已读假名和多语入口。[假名][kyoto-subway-travel-time] [英][kyoto-subway-station-en] [简中][kyoto-subway-station-zh] |
+| kyoto-subway-tozai · 16 | 已读距离 XLSX。六地蔵—石田 1.1 km、六地蔵—太秦天神川 17.5 km，后者与白书一致。[距离表][kyoto-subway-operating-km] [白书][kyoto-subway-white-paper-2024] | 已读端点概览 34 分钟，2024 年度白书表定 34 分 30 秒。逐站、方向和御陵跨界模式待核。[概览][kyoto-subway-line-overview] [白书][kyoto-subway-white-paper-2024] [所要时分][kyoto-subway-travel-time] | 已读 2024 年度日间 11:00–15:00 为 7 分 30 秒。缺平日／土休日、京津直通拆分及现行适用范围。[白书][kyoto-subway-white-paper-2024] [改点][kyoto-subway-diamond-2025] | 已读假名和多语入口。[假名][kyoto-subway-travel-time] [英][kyoto-subway-station-en] [简中][kyoto-subway-station-zh] |
+
+跨社服务均未建模。近畿运输局的相互直通表是四组模式的边界交叉核对资料。M2 仍需逐组、逐方向确认阪急—堺筋、近铁京都—乌丸、京津—东西、阪神なんば—近铁奈良的实际运行区间、停站、偏移、间隔和附加产品。附加票的必需／可选／不支持必需标记 M0 尚未查全。土休日精度只用于官方同时覆盖的日型，时刻表的发车时间和公布的每小时班次数只供核对，不能据此生成间隔。未核实的营业キロ或停站偏移在实现时保留 `null`，缺官方时段的间隔带不建，站名按逐站逐语实写证据补齐。[官方直通表][kinki-through-operation]
+
+近铁简中导览 PDF 未能打开，已打开运营商简中路线图入口。京都市官网 2024 简中网图 PDF 请求超时，交通局的市巴士与地铁指南简中网图可打开。简中来源未实写的站名待 M3 核实。[近铁简中导览 PDF][kintetsu-guidebook-zh] [近铁简中线路图][kintetsu-station-zh] [京都市 2024 简中网图][kyoto-subway-map-zh-2024] [京都交通局简中网图][kyoto-subway-station-zh]
+
+## 3. 京都市营地铁 GTFS 许可结论
+
+- 京都市交通局在 ODPT 官方目录的 **20260703 GTFS／GTFS-JP** 资源标为「公共交通开放数据基本许可」，目录注明 Challenge 2026 期间限定公开，并要求遵循提供方的特定利用条件。官方目录只提供数据资源，开发者站说明注册后发放 API key。[数据目录][odpt-kyoto-subway-gtfs] [版本资源][odpt-kyoto-subway-resource] [开发者站][odpt-developer]
+- 官方许可页面的直接文本打开显示 JavaScript 壳，另从同一官方 URL 的已索引正文读到许可限制。基本许可允许依条件开发并发布成果，禁止将原数据、复制件及可恢复全部或大部分原数据的派生数据，以第三方可复用形式发布、再分发、传输或转让，除非取得中心事前书面同意，或特定利用条件另有规定。官方开发指引和许可比较材料也明确有再分发限制。[基本许可][odpt-basic-license] [开发指引][odpt-developer-guideline] [官方许可比较][odpt-license-comparison]
+- **结论**：未找到该版本允许本项目再分发的特定条款或书面许可。以 `redistribution: 'no'` 处置，GTFS 下载与导入不启动，M3 跳过该导入脚本。若后续取得明确授权，先回报主控核对授权对象、期限和派生物条件。
+- 京都市站间距离 XLSX 是另一份独立发行的资料。门户标为 CC BY 4.0，已从公开下载表单在内存中核对两线样例与端点。项目仍按派单对该来源登记 `redistribution: 'no'`，引用距离数字事实。[京都距离表][kyoto-subway-operating-km]
+
+## 4. 主控确认事项与后续工作
+
+1. **现有拓扑与最低范围**。建议 M1 以表中 356 个现有区段为最低范围。はるか标注线没有物理边，M2 应先核实其现有路径与大阪地下站经路的对应，再以实际路径建模式。阪急京都本线以十三为法定端点，另核实图中的大阪梅田—十三服务边。近铁奈良线与难波线的法定分界分别在布施及大阪上本町，阪神直通的路径校验须覆盖其间既有近铁大阪线连接。[はるか指南][jr-west-haruka-guide] [阪急规则][hankyu-operating-km] [近铁规则][kintetsu-operating-km]
+2. **中央线端点**。当前生成图终点是コスモスクエア，梦洲延伸在 2025 年开通，请确认 M1 用现有图的长田—コスモスクエア作为端点。若要求覆盖梦洲，需先明确注册与生成物限制下该区段如何纳入。[中央线改点][osaka-metro-chuo-service] [延伸公告][osaka-metro-chuo-extension]
+3. **M1 验收缺口**。JR 西日本部分区段目前只有干线端点或历史汇总，JR 东海目标站对缺直接标明新干线营业キロ的原件，已有在来线站对数字与 JR 东海同线规则供主控核对。Osaka Metro 已有站对运价计算キロ资料，仍需核对物理经路与独立端点长度。只录入核实的相邻站对或同经路的官方累计差值，不按距离、票价区间或列车运行时间推断。若继续找不到一手值，保留 `null` 并报告，全部非空验收未达时维持阻塞。[JR 区段统计][jr-west-operating-km] [JR 东海规则][jr-central-line-rules] [JR 西日本站对][jr-west-kyoto-shinosaka-km] [Osaka Metro 运价计算表][osaka-metro-fare-km]
+4. **M2、M3**。M2 合入 P2-W0 后按 §4.4 核对三个商圈的既有成员 ID、core 复合体成员及 nearby 三语 accessNote。M3 在 overlay 补齐有证据的站名，处理关东 Atlas 的 Lab A 合成运价归属，并调整 `ksj-reader.ts` 的原始数据路径解析。M0 没有契约变更申请。
+
+## 5. 实际验证与变更范围
+
+- `pnpm install --offline --frozen-lockfile`，退出 0。首次调用因指定工作树位于沙箱可写根之外返回 EPERM，经授权在指定工作树重试成功，锁文件无变更。
+- 在指定工作树用 `git status --short --branch` 与 `git log -1 --format=%H` 核实分支、基线与起始状态。只读 Node 盘点生成的区段文件，以命名端点做路径检查，核对上述区段分母及营业キロ空值。只读核查京都市公开 XLSX 使用公开表单和 工作区附带的 Python 的 openpyxl，文件仅在内存中处理。
+- 交接报告是 M0 唯一变更。阶段性包测试、`data:build` 及全仓 check／build／test 留给代码里程碑，本次未运行。
+- 只登记报告中的一手来源及少量核对样例。无 API key、原始文件、图片或时刻表副本入库。
+
+## 6. 来源清单
+
+以下为候选 `SourceRecord`、许可核查与访问失败记录。取得或尝试日期均为 2026-11-30。运行时登记时按独立 URL 复用 ID，再补齐契约要求的标题、许可信息和归属文字。
+
+| `SourceRecord` ID | 发布方 | 取得日期 | `redistribution` | 已查看的原件 |
+| --- | --- | --- | --- | --- |
+| `sk:source:jp:jr-west-operating-km` | JR 西日本 | 2026-11-30 | `no` | [2024 年度区段统计，京都—大阪 42.8 km，京橋—尼崎 12.5 km][jr-west-operating-km] |
+| `sk:source:jp:jr-west-line-sections` | JR 西日本 | 2026-11-30 | `no` | [营业线区、各分支的计量范围][jr-west-line-sections] |
+| `sk:source:jp:jr-west-kinki-transport-2023` | JR 西日本 | 2026-11-30 | `no` | [京阪神近郊输送图，历史端点里程及日间最短时间][jr-west-kinki-transport-2023] |
+| `sk:source:jp:jr-west-kobe-km` | JR 西日本 | 2026-11-30 | `no` | [官方电子手册 2026 年 12 月号，三ノ宮距大阪 30.6 km][jr-west-kobe-km] |
+| `sk:source:jp:jr-west-kinki-2026-service` | JR 西日本 | 2026-11-30 | `no` | [2026 春京阪神改点，涉及新快速、快速等变更][jr-west-kinki-2026-service] |
+| `sk:source:jp:jr-west-kinki-2022-service` | JR 西日本 | 2026-11-30 | `no` | [2022 春历史改点，部分京都／神户线与环状线的间隔][jr-west-kinki-2022-service] |
+| `sk:source:jp:jr-west-haruka-guide` | JR 西日本 | 2026-11-30 | `no` | [はるか停站指南及停站差异][jr-west-haruka-guide] |
+| `sk:source:jp:jr-west-umekita-access` | JR 西日本 | 2026-11-30 | `no` | [大阪站うめきた开业后的接入与停靠][jr-west-umekita-access] |
+| `sk:source:jp:jr-west-station-ja` | JR 西日本 | 2026-11-30 | `no` | [日文站点入口，逐站核对假名][jr-west-station-ja] |
+| `sk:source:jp:jr-west-station-zh` | JR 西日本 | 2026-11-30 | `no` | [京阪神简中路线图，逐站检查是否实际列出简中][jr-west-station-zh] |
+| `sk:source:jp:jr-west-station-en` | JR 西日本 | 2026-11-30 | `no` | [京阪神英文路线图][jr-west-station-en] |
+| `sk:source:jp:jr-central-operating-km` | JR 东海 | 2026-11-30 | `no` | [官方 Fact Sheet，新干线全线数据，缺京都—新大阪站对][jr-central-operating-km] |
+| `sk:source:jp:jr-central-line-rules` | JR 东海 | 2026-11-30 | `no` | [第 16 条的营业线路认定，核对规则时使用][jr-central-line-rules] |
+| `sk:source:jp:jr-central-service-guide` | JR 东海 | 2026-11-30 | `no` | [列车类别及全线速度／时间资料][jr-central-service-guide] |
+| `sk:source:jp:jr-central-tours-service-guide` | JR 东海 Tours | 2026-11-30 | `no` | [列车类别、停站和举例，缺京都—新大阪完整标准时分与间隔][jr-central-tours-service-guide] |
+| `sk:source:jp:jr-central-station-kana` | JR 东海 | 2026-11-30 | `no` | [站名读音一览][jr-central-station-kana] |
+| `sk:source:jp:jr-central-station-kyoto` | JR 东海 | 2026-11-30 | `no` | [京都站英文站名][jr-central-station-kyoto] |
+| `sk:source:jp:jr-central-station-shinosaka` | JR 东海 | 2026-11-30 | `no` | [新大阪站英文站名][jr-central-station-shinosaka] |
+| `sk:source:jp:hankyu-operating-km` | 阪急电铁 | 2026-11-30 | `no` | [2026-03-18 版旅客营业规则第 4 条、别表第 1 号][hankyu-operating-km] |
+| `sk:source:jp:hankyu-kyoto-service` | 阪急电铁 | 2026-11-30 | `no` | [京都线指定座席运转变化，特定产品的班次数][hankyu-kyoto-service] |
+| `sk:source:jp:hankyu-kobe-takarazuka-service` | 阪急电铁 | 2026-11-30 | `no` | [神户线／宝塚线改点与所要时间变化][hankyu-kobe-takarazuka-service] |
+| `sk:source:jp:hankyu-station-kyoto-ja` | 阪急电铁 | 2026-11-30 | `no` | [京都／千里线站序及日文站点入口][hankyu-station-kyoto-ja] |
+| `sk:source:jp:hankyu-station-kobe-ja` | 阪急电铁 | 2026-11-30 | `no` | [神户线日文站点入口][hankyu-station-kobe-ja] |
+| `sk:source:jp:hankyu-station-takarazuka-ja` | 阪急电铁 | 2026-11-30 | `no` | [宝塚线日文站点入口][hankyu-station-takarazuka-ja] |
+| `sk:source:jp:hankyu-station-zh` | 阪急电铁 | 2026-11-30 | `no` | [简中线路与站点入口][hankyu-station-zh] |
+| `sk:source:jp:hankyu-station-en` | 阪急电铁 | 2026-11-30 | `no` | [英文线路与站点入口][hankyu-station-en] |
+| `sk:source:jp:keihan-operating-km` | 京阪电气铁道 | 2026-11-30 | `no` | [本线／鸭东线、中之岛线、京津线累计里程及假名][keihan-operating-km] |
+| `sk:source:jp:keihan-daytime-service-2026` | 京阪电气铁道 | 2026-11-30 | `no` | [2026-08-22 改点，平日和土休日、分种别分区段][keihan-daytime-service-2026] |
+| `sk:source:jp:keihan-main-service-2021` | 京阪电气铁道 | 2026-11-30 | `no` | [历史洛楽与特急的用时变化，供核对][keihan-main-service-2021] |
+| `sk:source:jp:keihan-keishin-service-2018` | 京阪电气铁道 | 2026-11-30 | `no` | [历史京津线与东西线直通的日间间隔和区间][keihan-keishin-service-2018] |
+| `sk:source:jp:keihan-station-zh` | 京阪电气铁道 | 2026-11-30 | `no` | [简中线路指南及站名][keihan-station-zh] |
+| `sk:source:jp:keihan-station-en` | 京阪电气铁道 | 2026-11-30 | `no` | [英文线路指南及站名][keihan-station-en] |
+| `sk:source:jp:keihan-otsu-station-en` | 京阪电气铁道 | 2026-11-30 | `no` | [大津线英文乘车范围图][keihan-otsu-station-en] |
+| `sk:source:jp:kintetsu-operating-km` | 近畿日本铁道 | 2026-11-30 | `no` | [旅客营业规则别表第 3 号][kintetsu-operating-km] |
+| `sk:source:jp:kintetsu-express-guide` | 近畿日本铁道 | 2026-11-30 | `no` | [特急区间与产品指南][kintetsu-express-guide] |
+| `sk:source:jp:kintetsu-timetable-index` | 近畿日本铁道 | 2026-11-30 | `no` | [列车时刻与服务模式，供站序核对][kintetsu-timetable-index] |
+| `sk:source:jp:kintetsu-station-ja` | 近畿日本铁道 | 2026-11-30 | `no` | [日文车站资料入口][kintetsu-station-ja] |
+| `sk:source:jp:kintetsu-station-zh` | 近畿日本铁道 | 2026-11-30 | `no` | [简中线路图入口][kintetsu-station-zh] |
+| `sk:source:jp:kintetsu-station-en` | 近畿日本铁道 | 2026-11-30 | `no` | [英文线路图][kintetsu-station-en] |
+| `sk:source:jp:hanshin-operating-km` | 阪神电气铁道 | 2026-11-30 | `no` | [2026-03-14 版旅客营业规则第 22 条、别表 1][hanshin-operating-km] |
+| `sk:source:jp:hanshin-daytime-service` | 阪神电气铁道 | 2026-11-30 | `no` | [2025 改点公告中的分区段所要时间和间隔][hanshin-daytime-service] |
+| `sk:source:jp:hanshin-station-ja` | 阪神电气铁道 | 2026-11-30 | `no` | [日文站点按线路索引][hanshin-station-ja] |
+| `sk:source:jp:hanshin-station-zh` | 阪神电气铁道 | 2026-11-30 | `no` | [简中线路图][hanshin-station-zh] |
+| `sk:source:jp:hanshin-station-en` | 阪神电气铁道 | 2026-11-30 | `no` | [英文线路图][hanshin-station-en] |
+| `sk:source:jp:osaka-metro-fare-km` | Osaka Metro | 2026-11-30 | `no` | [别表 2，公布站对运价计算キロ。采用前核实同线相邻站对的计量经路][osaka-metro-fare-km] |
+| `sk:source:jp:osaka-metro-chuo-extension` | Osaka Metro | 2026-11-30 | `no` | [梦洲开业与延伸营业キロ][osaka-metro-chuo-extension] |
+| `sk:source:jp:osaka-metro-chuo-service` | Osaka Metro | 2026-11-30 | `no` | [中央线 2025 改点，明确区段及朝高峰间隔][osaka-metro-chuo-service] |
+| `sk:source:jp:osaka-metro-journey-search` | Osaka Metro | 2026-11-30 | `no` | [时刻及路径查询说明，确认经路口径][osaka-metro-journey-search] |
+| `sk:source:jp:osaka-metro-station-ja` | Osaka Metro | 2026-11-30 | `no` | [日文线路与车站页入口][osaka-metro-station-ja] |
+| `sk:source:jp:osaka-metro-station-zh` | Osaka Metro | 2026-11-30 | `no` | [简中线路与车站页入口][osaka-metro-station-zh] |
+| `sk:source:jp:osaka-metro-station-en` | Osaka Metro | 2026-11-30 | `no` | [英文线路与车站页入口][osaka-metro-station-en] |
+| `sk:source:kyoto:kyoto-subway-operating-km` | 京都市交通局 | 2026-11-30 | `no` | [站间距 XLSX，门户标 CC BY 4.0。项目仅登记数字事实][kyoto-subway-operating-km] |
+| `sk:source:kyoto:kyoto-subway-white-paper-2024` | 京都市交通局 | 2026-11-30 | `no` | [令和 6 年度交通事业白书，端点总长、表定时分与历史间隔][kyoto-subway-white-paper-2024] |
+| `sk:source:kyoto:kyoto-subway-travel-time` | 京都市交通局 | 2026-11-30 | `no` | [标准所要时分入口、站点假名及直通区段说明][kyoto-subway-travel-time] |
+| `sk:source:kyoto:kyoto-subway-line-overview` | 京都市交通局 | 2026-11-30 | `no` | [两线端点所要时分与线路概况][kyoto-subway-line-overview] |
+| `sk:source:kyoto:kyoto-subway-diamond-2025` | 京都市交通局 | 2026-11-30 | `no` | [2025-02-22 改点公告，用于核对历史白书适用期][kyoto-subway-diamond-2025] |
+| `sk:source:kyoto:kyoto-subway-station-zh` | 京都市交通局 | 2026-11-30 | `no` | [简中地铁路网图][kyoto-subway-station-zh] |
+| `sk:source:kyoto:kyoto-subway-station-en` | 京都市交通局 | 2026-11-30 | `no` | [英文站点指引][kyoto-subway-station-en] |
+| `sk:source:kyoto:odpt-kyoto-subway-gtfs` | 京都市交通局／公共交通开放数据中心 | 2026-11-30 | `no` | [GTFS 目录，仅作许可核查。禁入库][odpt-kyoto-subway-gtfs] |
+| `sk:source:jp:odpt-basic-license` | 公共交通开放数据中心 | 2026-11-30 | `no` | [ODPT 基本许可官方文本][odpt-basic-license] |
+| `sk:source:jp:kinki-through-operation` | 国土交通省近畿运输局 | 2026-11-30 | `no` | [相互直通运营路线与运营商][kinki-through-operation] |
+| `sk:source:kyoto:odpt-kyoto-subway-resource` | 京都市交通局／公共交通开放数据中心 | 2026-11-30 | `no` | [20260703 版资源许可标记][odpt-kyoto-subway-resource] |
+| `sk:source:jp:odpt-developer` | 公共交通开放数据中心 | 2026-11-30 | `no` | [开发者注册与 API key 取得条件][odpt-developer] |
+| `sk:source:jp:odpt-developer-guideline` | 公共交通开放数据中心 | 2026-11-30 | `no` | [基本许可所引用的开发指引][odpt-developer-guideline] |
+| `sk:source:jp:odpt-license-comparison` | 公共交通开放数据协议会 | 2026-11-30 | `no` | [官方说明各许可及再分发差异][odpt-license-comparison] |
+| `sk:source:jp:jr-west-kyoto-shinosaka-km` | JR 西日本 | 2026-11-30 | `no` | [在来线特急区间资料，京都—新大阪 39.0 km][jr-west-kyoto-shinosaka-km] |
+| `sk:source:jp:kintetsu-guidebook-zh` | 近畿日本铁道 | 2026-11-30 | `no` | [简中导览 PDF，打不开，仅记录检索][kintetsu-guidebook-zh] |
+| `sk:source:kyoto:kyoto-subway-map-zh-2024` | 京都市交通局 | 2026-11-30 | `no` | [2024 简中路网图，直接请求超时，仅记录检索][kyoto-subway-map-zh-2024] |
+
+## 7. 恢复指令
+
+收到主控对 M0 来源清单的确认后开始 M1。在同一工作树用现有图端点核对获准范围和一手营业キロ，先完成有证据的数据，再通过营业キロ、许可隔离、图索引和生成物字节一致性验证。M1 达标后更新为 `READY_FOR_MERGE (M1)` 并提交，通知主控。进入 M2 前合入 `integration/phase-2` 取得 P2-W0 契约。
+
+[jr-west-operating-km]: https://www.westjr.co.jp/company/info/issue/data/pdf/data2025_08.pdf
+[jr-west-line-sections]: https://www.westjr.co.jp/company/info/issue/data/pdf/data2025_07.pdf
+[jr-west-kinki-transport-2023]: https://www.westjr.co.jp/company/info/issue/data/pdf/data2023.pdf
+[jr-west-kobe-km]: https://www.jr-odekake.net/ticket/guide/ebook/pages/pageindices/index15.html
+[jr-west-kinki-2026-service]: https://www.westjr.co.jp/press/article/items/251212_00_press_daiyakaisei_kinkiarea_1.pdf
+[jr-west-kinki-2022-service]: https://www.westjr.co.jp/press/article/items/211217_05_kaisei.pdf
+[jr-west-haruka-guide]: https://www.jr-odekake.net/railroad/train/haruka/
+[jr-west-umekita-access]: https://www.westjr.co.jp/press/article/2023/03/page_22068.html
+[jr-west-station-ja]: https://www.jr-odekake.net/railroad/eki/
+[jr-west-station-zh]: https://www.westjr.co.jp/global/sc/timetable/pdf/ubn_sc.pdf
+[jr-west-station-en]: https://www.westjr.co.jp/global/en/timetable/pdf/ubn_en.pdf
+[jr-central-operating-km]: https://company.jr-central.co.jp/ir/factsheets/_pdf/factsheets2025-02-02.pdf
+[jr-central-line-rules]: https://railway.jr-central.co.jp/ticket-rule/cjr-regulation/_pdf/000044970.pdf
+[jr-central-service-guide]: https://company.jr-central.co.jp/sustainability/social/service/
+[jr-central-tours-service-guide]: https://travel.jr-central.co.jp/plan/tokushu/shinkansen/station/
+[jr-central-station-kana]: https://railway.jr-central.co.jp/business-hours/st_name.pdf
+[jr-central-station-kyoto]: https://railway.jr-central.co.jp/station-guide/shinkansen/kyoto/
+[jr-central-station-shinosaka]: https://railway.jr-central.co.jp/station-guide/shinkansen/shin-osaka/
+[hankyu-operating-km]: https://www.hankyu.co.jp/traveler/01_ryoryaku.pdf
+[hankyu-kyoto-service]: https://www.hankyu.co.jp/privace/news/13801.html
+[hankyu-kobe-takarazuka-service]: https://www.hankyu.co.jp/topics/detail/013718.html
+[hankyu-station-kyoto-ja]: https://www.hankyu.co.jp/station/kyoto/index.html
+[hankyu-station-kobe-ja]: https://www.hankyu.co.jp/station/kobe/index.html
+[hankyu-station-takarazuka-ja]: https://www.hankyu.co.jp/station/takarazuka/index.html
+[hankyu-station-zh]: https://www.hankyu.co.jp/ch/station/index.html
+[hankyu-station-en]: https://www.hankyu.co.jp/en/station/index.html
+[keihan-operating-km]: https://www.keihan.co.jp/traffic/ticket/information/kirotei.html
+[keihan-daytime-service-2026]: https://www.keihan.co.jp/corporate/info/release/assets/260626_keihan-railway2.pdf
+[keihan-main-service-2021]: https://www.keihan.co.jp/corporate/info/release/assets/pdf/2021-08-20_keihan-diagram.pdf
+[keihan-keishin-service-2018]: https://www.keihan.co.jp/corporate/info/release/assets/pdf/2018-01-26_otsu.pdf
+[keihan-station-zh]: https://www.keihan.co.jp/travel/cn/trains/about-keihans-train-lines.html
+[keihan-station-en]: https://www.keihan.co.jp/travel/en/trains/about-keihans-train-lines.html
+[keihan-otsu-station-en]: https://www.keihan.co.jp/travel/en/pdf/trains/passes-for-visitors-to-japan/Validarea_Otsu.pdf
+[kintetsu-operating-km]: https://www.kintetsu.co.jp/gyoumu/kippu/pdf/kirotei_20260314.pdf
+[kintetsu-express-guide]: https://www.kintetsu.co.jp/gyoumu/Express/A10002.html
+[kintetsu-timetable-index]: https://www.kintetsu.co.jp/tetsudo/zenekijikoku.html
+[kintetsu-station-ja]: https://www.kintetsu.co.jp/station/
+[kintetsu-station-zh]: https://www.kintetsu.co.jp/foreign/chinese-kan/about/station/route_map/index.html
+[kintetsu-station-en]: https://www.kintetsu.co.jp/foreign/assets/ticket/krp/pdf/route_map_en.pdf
+[hanshin-operating-km]: https://www.hanshin.co.jp/ticket/yakkan/pdf/hanshin-passenger.pdf
+[hanshin-daytime-service]: https://www.hanshin.co.jp/press/docs/20241205-toshikoutsu-daiyakaisei.pdf
+[hanshin-station-ja]: https://www.hanshin.co.jp/station/
+[hanshin-station-zh]: https://www.hanshin.co.jp/global/cin/pdf/map.pdf
+[hanshin-station-en]: https://www.hanshin.co.jp/global/en/pdf/map.pdf
+[osaka-metro-fare-km]: https://subway.osakametro.co.jp/guide/libray/unsoyakan/20250119_ryokakueigyoukisoku_bessi.pdf
+[osaka-metro-chuo-extension]: https://subway.osakametro.co.jp/news/news_release/20240905_chuo_line_enshin.php
+[osaka-metro-chuo-service]: https://subway.osakametro.co.jp/news/news_release/20241213_chuo_line_dia.php
+[osaka-metro-journey-search]: https://kensaku.osakametro.co.jp/route/howto.html
+[osaka-metro-station-ja]: https://subway.osakametro.co.jp/station_guide/
+[osaka-metro-station-zh]: https://subway.osakametro.co.jp/cn/station_guide/
+[osaka-metro-station-en]: https://subway.osakametro.co.jp/en/station_guide/
+[kyoto-subway-operating-km]: https://data.city.kyoto.lg.jp/resource/?id=125
+[kyoto-subway-white-paper-2024]: https://www.city.kyoto.lg.jp/kotsu/cmsfiles/contents/0000073/73257/hakusyo06.pdf
+[kyoto-subway-travel-time]: https://www2.city.kyoto.lg.jp/kotsu/webguide/ja/tika/travel_time.html
+[kyoto-subway-line-overview]: https://www.city.kyoto.lg.jp/kotsu/page/0000094752.html
+[kyoto-subway-diamond-2025]: https://www.city.kyoto.lg.jp/kotsu/page/0000336506.html
+[kyoto-subway-station-zh]: https://www2.city.kyoto.lg.jp/kotsu/webguide/files/tikamap/sc.pdf
+[kyoto-subway-station-en]: https://www2.city.kyoto.lg.jp/kotsu/webguide/en/tika/travel_time.html
+[odpt-kyoto-subway-gtfs]: https://ckan.odpt.org/dataset/kyoto_municipal_transportation_kyoto_city_subway_gtfs
+[odpt-basic-license]: https://developer.odpt.org/terms/data_basic_license.html
+[kinki-through-operation]: https://wwwtb.mlit.go.jp/kinki/content/000324368.pdf
+[odpt-kyoto-subway-resource]: https://ckan.odpt.org/dataset/kyoto_municipal_transportation_kyoto_city_subway_gtfs/resource/e5ad5273-fd1f-4c80-b5c8-cdfcde2c4bd8
+[odpt-developer]: https://developer.odpt.org/
+[odpt-developer-guideline]: https://developer.odpt.org/terms/data_basic_use_guideline.html
+[odpt-license-comparison]: https://challenge2025.odpt.org/materials/webinar01-01-3.pdf
+[jr-west-kyoto-shinosaka-km]: https://tickets.jr-odekake.net/shohindb/view/consumer/tokutoku/download.html?fileId=20251016182529564&newwindow=true
+[kintetsu-guidebook-zh]: https://www.kintetsu.co.jp/foreign/guidebook/chinese-kan/pdf/img-krp5day-zh-kan.pdf
+[kyoto-subway-map-zh-2024]: https://www.city.kyoto.lg.jp/kotsu/cmsfiles/contents/0000008/8995/kantai_240529.pdf
