@@ -7,6 +7,7 @@ export const ENTITY_ID_PREFIXES = [
   'segment',
   'station',
   'complex',
+  'area',
   'interchange',
   'level',
   'place',
@@ -201,7 +202,11 @@ export function parseLegacyLabId(
   const [, legacyType = '', slug = ''] = parts;
   const entity: EntityIdPrefix | undefined =
     options.entity ??
-    (isEntityIdPrefix(legacyType) ? legacyType : LEGACY_ENTITY_ALIASES[legacyType]);
+    (Object.hasOwn(LEGACY_ENTITY_ALIASES, legacyType)
+      ? LEGACY_ENTITY_ALIASES[legacyType]
+      : isEntityIdPrefix(legacyType)
+        ? legacyType
+        : undefined);
   if (entity === undefined) {
     throw new SkIdError(
       `Legacy entity type "${legacyType}" in ${describe(rawId)} has no unambiguous v1.0 mapping; pass options.entity`,

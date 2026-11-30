@@ -109,6 +109,50 @@ describe('appSearchParamsSchema / parseAppSearchParams', () => {
   });
 });
 
+describe('Phase 2 route search params', () => {
+  // Fictional route and hub fixture.
+  const params = {
+    module: 'route',
+    from: 'sk:area:test:a',
+    to: 'sk:station:test:b',
+    date: '2028-02-29',
+    time: '24:35',
+    timeMode: 'arrive',
+    sort: 'fewest_transfers',
+    ticket: 'paper',
+    plan: 'itin-0123abcd',
+    hubFrom: 'sk:place:test:a',
+    hubTo: 'sk:place:test:b',
+  } as const satisfies Partial<AppSearchParams>;
+
+  it.each([
+    ['date', '2026-02-29'],
+    ['date', '2028-02-30'],
+    ['date', '2028-2-29'],
+    ['time', '24:35:00'],
+    ['time', '48:00'],
+    ['time', '23:60'],
+    ['timeMode', 'timetable'],
+    ['sort', 'oldest'],
+    ['ticket', 'ordinary_paper'],
+    ['plan', 'itin-0123ABCD'],
+    ['hubFrom', 'sk:station:test:a'],
+    ['hubTo', 'sk:place:b'],
+  ] as const)('drops invalid %s (%s) without resetting the other fields', (key, bad) => {
+    const expected: Partial<AppSearchParams> = { ...DEFAULT_APP_SEARCH_PARAMS, ...params };
+    delete expected[key];
+    expect(parseAppSearchParams({ ...params, [key]: bad })).toEqual(expected);
+  });
+
+  it('serializes every route field and round-trips with old free-text endpoints', () => {
+    const flat = { ...params, from: 'fixture origin', to: 'fixture destination', stepFree: '0' };
+    const parsed = parseAppSearchParams({ ...flat, from: ' fixture origin ' });
+    expect(parsed).toEqual({ ...DEFAULT_APP_SEARCH_PARAMS, ...flat, stepFree: false });
+    expect(serializeAppSearchParams(parsed)).toEqual({ ...flat, stepFree: 'false' });
+    expect(parseAppSearchParams(serializeAppSearchParams(parsed))).toEqual(parsed);
+  });
+});
+
 describe('serializeAppSearchParams', () => {
   it('omits defaults and round-trips through the parser', () => {
     const params: AppSearchParams = {
