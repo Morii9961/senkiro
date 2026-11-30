@@ -187,6 +187,22 @@ importers:
         specifier: ^0.45.4
         version: 0.45.4
 
+  packages/route-engine:
+    dependencies:
+      '@senkiro/contracts':
+        specifier: workspace:*
+        version: link:../contracts
+    devDependencies:
+      '@senkiro/data-kansai':
+        specifier: workspace:*
+        version: link:../data-kansai
+      '@senkiro/data-stations':
+        specifier: workspace:*
+        version: link:../data-stations
+      '@senkiro/station-3d':
+        specifier: workspace:*
+        version: link:../station-3d
+
   packages/station-3d:
     dependencies:
       '@senkiro/contracts':
