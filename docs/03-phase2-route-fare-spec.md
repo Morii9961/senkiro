@@ -494,6 +494,13 @@ export type RouteWorkerResponse =
 4. **不复制版面**：不截图入库，不描图，不复制表格原文；入库的只有数字和自己写的说明。
 5. **受限网页不抓取**：遵守各站 robots 与访问拒绝，不绕过任何访问限制；拿不到就写 `null` 并报告。
 
+**2026-11-30 主控增补（审核 `P2-D1` M0 后）**：
+
+6. **官方检索结果算一手**：运营商官网的运賃 / 经路检索页面显示的两站营业キロ或运价，可作为一手来源（记录检索条件与日期）；人工逐条查询，不批量自动抓取。
+7. **由官方时刻表整理所要时分与发车间隔**：可从运营商官方的站时刻表或列车时刻页人工整理——停站偏移取主要日间时段内一列代表列车的到发时刻差；发车间隔带取一个参考站逐小时的最小 / 最大发车间隔，间隔模式变化处分带。`provenance.dataNature` 用 `'manual-verified'`，`note` 写明参考站、时刻表版本日期与整理方法。仓库只存整理出的分钟数，不存任何发车时刻、列车番号或时刻表副本（D-03）。
+8. **法定同一线路**：JR 东海旅客営業規則第 16 条把新幹線与并行在来线在营业上视为同一线路，因此京都—新大阪新幹線区段可以使用 JR 西日本公布的在来线京都—新大阪营业キロ，`note` 写明两条依据。
+9. **许可如实登记**：没有开放许可的官网资料登记 `redistribution: 'no'`；带开放许可的数据集（如京都市站间距离 XLSX，CC BY 4.0）按实际许可登记 `redistribution: 'yes'` 并填 `attributionText`。
+
 ### 4.3 Phase 2 关西覆盖集（营业キロ与发车间隔的最低范围）
 
 `P2-D1` 必须覆盖下列线路的全部区段营业キロ与主要服务模式的 `ServiceFrequency`（双方向，平日与土休日）；覆盖集外的区段保持 `null`，路由与运价对其诚实返回不可用。
@@ -504,12 +511,20 @@ export type RouteWorkerResponse =
 | JR 东海 | `jr-central-tokaido-shinkansen`（京都—新大阪） | のぞみ / ひかり / こだま（按停站分别建模） |
 | 阪急 | `hankyu-kyoto`、`hankyu-senri`、`hankyu-kobe`（梅田—神戸三宮）、`hankyu-takarazuka`（梅田—十三） | 特急 / 準特急 / 急行 / 普通；与堺筋线直通模式 |
 | 京阪 | `keihan-main`、`keihan-oto`、`keihan-nakanoshima`、`keihan-keishin` | 快速特急「洛楽」、特急、急行、普通；京津线与东西线直通 |
-| 近铁 | `kintetsu-kyoto`、`kintetsu-nara`、`kintetsu-namba` | 特急、急行、普通；与乌丸线直通；与阪神なんば线直通 |
+| 近铁 | `kintetsu-kyoto`、`kintetsu-nara`、`kintetsu-namba`、`kintetsu-osaka`（大阪上本町—布施，阪神なんば线直通列车的经路） | 特急、急行、普通；与乌丸线直通；与阪神なんば线直通 |
 | 阪神 | `hanshin-main`（梅田—神戸三宮）、`hanshin-namba` | 直通特急 / 快速急行 / 普通 |
 | Osaka Metro | `osaka-metro-midosuji`、`osaka-metro-sakaisuji`、`osaka-metro-tanimachi`、`osaka-metro-yotsubashi`、`osaka-metro-chuo` | 各线普通 |
 | 京都市营地铁 | `kyoto-subway-karasuma`、`kyoto-subway-tozai` | 各线普通 |
 
 服务模式的线路范围以运营商实际运行为准；表中「大阪—三ノ宮」等是最低范围，可以多做，不能少做。
+
+**2026-11-30 主控裁定（审核 `P2-D1` M0 后）**：
+
+- **はるか**：现有图里没有新大阪—大阪（うめきた地下ホーム，经梅田货物线）的物理区段。Phase 2 只建京都—新大阪区间（现有 JR 京都线区段）；新大阪—大阪不建，也不借用东海道本线区段冒充，登记为已知缺口。
+- **Osaka Metro 中央线**：沿用现有图的长田—コスモスクエア；夢洲延伸不在 KSJ N02-24 图中，Phase 2 不新增区段，登记为已知缺口。
+- **阪急大阪梅田—十三**：不改 KSJ 的线路归属；各条平行区段都按阪急别表的大阪梅田—中津—十三官方数字填写。
+- **Osaka Metro 运价计算キロ**：同一线路相邻站对的值可以作为 `operatingKm`，前提是沿线累加与 Osaka Metro 公布的该线营业キロ一致；不一致就写 `null` 并报告。
+- **M1 验收**：覆盖集区段以全部非 `null` 为目标；穷尽一手来源后仍缺的，列入「残留 `null` 清单」交主控批准，单测断言残留清单与实际完全一致（不多不少），不因此一直阻塞。
 
 ### 4.4 商圈注册表（冻结 ID，由 `P2-D1` 实现为 `kansaiRouteAreas`）
 

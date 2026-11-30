@@ -2,7 +2,7 @@
   "schema_version": "1.1",
   "project_id": "senkiro.main",
   "project_name": "SENKIRO",
-  "snapshot_at": "2026-11-30T20:15:00+08:00",
+  "snapshot_at": "2026-11-30T20:40:00+08:00",
   "source": {
     "branch": "integration/phase-2",
     "base_main_sha": "cca0715",
@@ -18,7 +18,7 @@
     "note": "Chief Coordinator (P2-Coord) — Phase 2 Wave 0 spec and dispatch briefs published"
   },
   "stage": "phase_2_wave_1_open",
-  "summary": "P2-W0 契约已合入 integration/phase-2@76fd655（全仓 619/619），Wave 1 放行：P2-S1 / P2-S3 可派单，P2-D1 进行中（M0 来源清单待确认），P2-S2 建议在 P2-D1 交付后开。",
+  "summary": "P2-W0 契约已合入 integration/phase-2@76fd655（全仓 619/619）；P2-D1 M0 来源清单经主控确认、M1 营业キロ进行中；P2-S1 可派单，P2-S3 待 Claude 5h 窗口重置，P2-S2 在 P2-D1 M1 合入后开。",
   "overall_progress": null,
   "milestones": [
     {
@@ -186,16 +186,16 @@
   "blockers": [],
   "next_actions": [
     {
-      "id": "start_s1_s3",
-      "title": "建 P2-S1（Codex）与 P2-S3（Claude）工作树并粘贴派单书提示词",
+      "id": "start_s1",
+      "title": "建 P2-S1 工作树（Codex）；P2-S3（Claude）等 Claude 5h 窗口重置后再开",
       "priority": "P0",
       "result": "命令见 docs/dispatch/phase-2/README.md §5。"
     },
     {
-      "id": "review_d1_m0",
-      "title": "P2-D1 交 M0 来源清单后主控确认，再放行 M1",
+      "id": "d1_m1",
+      "title": "P2-D1 按主控裁定完成 M1 营业キロ并报 READY_FOR_MERGE (M1)",
       "priority": "P0",
-      "result": "M1 营业キロ合入后开 P2-S2。"
+      "result": "M1 合入后开 P2-S2。"
     },
     {
       "id": "rep01_backlog",
@@ -212,8 +212,8 @@
   ],
   "needs_morii": [
     {
-      "id": "create_s1_s3_worktrees",
-      "decision": "建 P2-S1、P2-S3 工作树，分别在 Codex 与 Claude 窗口粘贴派单书提示词。"
+      "id": "create_s1_worktree",
+      "decision": "建 P2-S1 工作树并在 Codex 窗口粘贴提示词；把 M0 审核结论转发给 P2-D1 的 Codex 窗口。"
     }
   ],
   "decisions": [
@@ -261,6 +261,16 @@
       "by": "morii",
       "decision": "Gemini 本周无额度，由主控安排：P2-W0 / P2-D1 / P2-S1 / P2-S2 用 Codex（同时最多两个窗口），P2-S3 / P2-W2 用 Claude；P2-D1 的 M0 来源清单须经主控确认后才做 M1。",
       "refs": [
+        "docs/dispatch/phase-2/README.md"
+      ]
+    },
+    {
+      "id": "d1_m0_rulings",
+      "date": "2026-11-30",
+      "by": "coordinator",
+      "decision": "P2-D1 M0 审核放行：官方检索结果算一手；允许从官方时刻表整理代表列车停站偏移与参考站发车间隔带（只存分钟数）；新幹線京都—新大阪用在来线营业キロ（JR 东海规则第 16 条）；开放许可数据集按实际许可登记；覆盖集加入近铁大阪线上本町—布施；はるか只建京都—新大阪；中央线不含夢洲；M1 允许经批准的残留 null 清单。",
+      "refs": [
+        "docs/03-phase2-route-fare-spec.md",
         "docs/dispatch/phase-2/README.md"
       ]
     }

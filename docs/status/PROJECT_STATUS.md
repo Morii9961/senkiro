@@ -1,6 +1,6 @@
 # SENKIRO 项目状态
 
-快照时间：2026-11-30T20:15:00+08:00 · 协议 1.1 · 项目 ID `senkiro.main` · 报告：Claude（`P2-Coord` 总控调度）
+快照时间：2026-11-30T20:40:00+08:00 · 协议 1.1 · 项目 ID `senkiro.main` · 报告：Claude（`P2-Coord` 总控调度）
 
 代码基线：`main@cca0715`（Phase 1 收官）→ 集成线 `integration/phase-2@76fd655`。阶段：**Phase 2 Wave 1 放行**（`phase_2_wave_1_open`）。整体进度不估算。
 
@@ -25,14 +25,14 @@
 | `exit_gate_1` | Exit Gate 1：Phase 1 全部单元合入，`integration/phase-1` 以 `--no-ff` 并入 `main` | **完成** | [README §5.7](../dispatch/phase-1/README.md) 逐项判定 | 已验收 |
 | `p2_coord_spec_dispatch` | Phase 2 Wave 0 (`P2-Coord`)：规范 03 冻结契约 / Worker 协议 / 许可矩阵 / 运价边界 / 深链，发布 6 份派单书 | **完成** | [规范](../03-phase2-route-fare-spec.md) + [README](../dispatch/phase-2/README.md) | 不需要 |
 | `p2_w0_contracts` | Wave 0 (`P2-W0`)：Phase 2 契约代码 + `station-3d/route` 子路径 | **完成**（`76fd655`） | 主控复跑 619/619；[报告](../dispatch/reports/p2-w0-contracts.md) | 不需要 |
-| `p2_d1_kansai_data` | Wave 0→1 (`P2-D1`)：营业キロ、发车间隔、商圈、站名三语 | 进行中 | [brief](../dispatch/phase-2/p2-d1-kansai-data-brief.md) | — |
+| `p2_d1_kansai_data` | Wave 0→1 (`P2-D1`)：营业キロ、发车间隔、商圈、站名三语 | 进行中（M0 来源清单已确认，M1 进行中；[README §6.2](../dispatch/phase-2/README.md)） | [brief](../dispatch/phase-2/p2-d1-kansai-data-brief.md) | — |
 | `p2_wave1` | Wave 1 (`P2-S1 / S2 / S3`)：路由引擎、关西运价、Route / Tickets UI | 可派单 | [README §2](../dispatch/phase-2/README.md) | — |
 | `exit_gate_2` | Exit Gate 2（`P2-W2`） | 未开始 | [规范 §8](../03-phase2-route-fare-spec.md) | — |
 
 ## 下一步
 
-1. 建 `P2-S1`（Codex）与 `P2-S3`（Claude）工作树并粘贴派单书提示词（命令见 [README §5](../dispatch/phase-2/README.md)）。
-2. `P2-D1` 交 M0 来源清单后由主控确认，再做 M1 营业キロ；M1 合入后开 `P2-S2`（Codex 余量充足可提前）。
+1. 建 `P2-S1`（Codex）工作树并粘贴派单书提示词；`P2-S3`（Claude）与主控共用 Claude 额度，等 5 小时窗口重置后再开（命令见 [README §5](../dispatch/phase-2/README.md)）。
+2. `P2-D1` M0 来源清单已确认（[README §6.2](../dispatch/phase-2/README.md)），M1 营业キロ完成后先合入，随后开 `P2-S2`。
 3. 模型安排：Gemini 本周无额度；`P2-W0 / D1 / S1 / S2` 用 Codex（同时最多两个窗口），`P2-S3 / W2` 用 Claude。
 
 ## 依据与验证范围
