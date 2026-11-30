@@ -347,7 +347,9 @@ export function createUnpricedItineraryFare(
   statusReason: string,
 ): UnpricedItineraryFare {
   const fare: UnpricedItineraryFare = {
-    ...base,
+    itineraryId: base.itineraryId,
+    travelDate: base.travelDate,
+    ticketType: base.ticketType,
     components: base.components ?? [],
     tree: base.tree ?? [],
     disclaimers: base.disclaimers ?? [],

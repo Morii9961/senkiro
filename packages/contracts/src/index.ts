@@ -17,6 +17,8 @@ export * from './guards.ts';
 export * from './ids.ts';
 export * from './journey.ts';
 export * from './locale.ts';
+export * from './route.ts';
+export * from './route-worker.ts';
 export * from './service.ts';
 export * from './station.ts';
 export * from './track.ts';

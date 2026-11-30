@@ -8,6 +8,8 @@
 import { z } from 'zod';
 import { isSkId, type SkId } from './ids.ts';
 import { LOCALES, type Locale } from './locale.ts';
+import { isItineraryId, ROUTE_SORT_STRATEGIES, type RouteSortStrategy } from './route.ts';
+import { isServiceTime } from './service.ts';
 
 export const APP_REGIONS = ['kansai', 'kanto'] as const;
 export const APP_MODULES = ['atlas', 'route', 'tickets', 'journey', 'profile'] as const;
@@ -37,11 +39,19 @@ export interface AppSearchParams {
   level?: string;
   /** Selected in-station place/link ID. */
   selection?: string;
-  /** Transfer origin (station or in-station node). */
+  /** Route origin. Existing free-text links are still accepted. */
   from?: string;
-  /** Transfer destination. */
+  /** Route destination. Existing free-text links are still accepted. */
   to?: string;
   stepFree?: boolean;
+  date?: string;
+  time?: string;
+  timeMode?: 'depart' | 'arrive' | 'any';
+  sort?: RouteSortStrategy;
+  ticket?: 'ic' | 'paper';
+  plan?: string;
+  hubFrom?: SkId<'place'>;
+  hubTo?: SkId<'place'>;
   lang: Locale;
   theme: AppTheme;
 }
@@ -60,7 +70,7 @@ export const MAX_SEARCH_PARAM_LENGTH = 256;
 
 const freeText = z.string().trim().min(1).max(MAX_SEARCH_PARAM_LENGTH);
 
-function skIdParam<T extends 'station' | 'complex' | 'line'>(entity: T) {
+function skIdParam<T extends 'station' | 'complex' | 'line' | 'place'>(entity: T) {
   return z.custom<SkId<T>>((value) => isSkId(value, entity), {
     message: `expected a v1.0 SkId<'${entity}'>`,
   });
@@ -92,6 +102,14 @@ export function createAppSearchParamsSchema(defaults: Partial<AppSearchParamDefa
     from: freeText.optional().catch(undefined),
     to: freeText.optional().catch(undefined),
     stepFree: booleanParam.optional().catch(undefined),
+    date: z.iso.date().optional().catch(undefined),
+    time: z.string().length(5).refine(isServiceTime).optional().catch(undefined),
+    timeMode: z.enum(['depart', 'arrive', 'any']).optional().catch(undefined),
+    sort: z.enum(ROUTE_SORT_STRATEGIES).optional().catch(undefined),
+    ticket: z.enum(['ic', 'paper']).optional().catch(undefined),
+    plan: z.string().refine(isItineraryId).optional().catch(undefined),
+    hubFrom: skIdParam('place').optional().catch(undefined),
+    hubTo: skIdParam('place').optional().catch(undefined),
     lang: z.enum(LOCALES).catch(fallback.lang),
     theme: z.enum(APP_THEMES).catch(fallback.theme),
   });
@@ -133,6 +151,30 @@ export function createAppSearchParamsSchema(defaults: Partial<AppSearchParamDefa
       }
       if (raw.stepFree !== undefined) {
         out.stepFree = raw.stepFree;
+      }
+      if (raw.date !== undefined) {
+        out.date = raw.date;
+      }
+      if (raw.time !== undefined) {
+        out.time = raw.time;
+      }
+      if (raw.timeMode !== undefined) {
+        out.timeMode = raw.timeMode;
+      }
+      if (raw.sort !== undefined) {
+        out.sort = raw.sort;
+      }
+      if (raw.ticket !== undefined) {
+        out.ticket = raw.ticket;
+      }
+      if (raw.plan !== undefined) {
+        out.plan = raw.plan;
+      }
+      if (raw.hubFrom !== undefined) {
+        out.hubFrom = raw.hubFrom;
+      }
+      if (raw.hubTo !== undefined) {
+        out.hubTo = raw.hubTo;
       }
       return out;
     });
@@ -182,6 +224,14 @@ export function serializeAppSearchParams(
     'selection',
     'from',
     'to',
+    'date',
+    'time',
+    'timeMode',
+    'sort',
+    'ticket',
+    'plan',
+    'hubFrom',
+    'hubTo',
   ] as const;
   for (const key of optionalKeys) {
     const value = params[key];
