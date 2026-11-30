@@ -9,7 +9,7 @@
 
 ## 1. 依赖拓扑
 
-> **当前进度（2026-11-30 · `76fd655`）**：`P2-W0` 已合入（全仓 619/619），**Wave 1 放行**：`P2-S1`、`P2-S3` 可立即建工作树；`P2-S2` 按 §2 的模型安排在 `P2-D1` 交付后开（Codex 余量充足可提前）。`P2-D1` M0 来源清单已确认，M1 营业キロ进行中。
+> **当前进度（2026-11-30 · `76fd655`）**：`P2-W0` 已合入（全仓 619/619），**Wave 1 四路全部开工**（Morii 同意提前并行）：`P2-D1` M1 营业キロ进行中；`P2-S1` 契约请求已裁定（§6.3），继续 M1；`P2-S2`、`P2-S3` 工作树已由主控建好。`P2-S2` 的端到端对账在 `P2-D1` M1 合入后再跑。
 
 ```mermaid
 flowchart LR
@@ -37,10 +37,10 @@ flowchart LR
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Wave 0 | **P2-Coord** | Claude（主控） | `integration/phase-2` | `E:\SENKIRO\worktrees\integration-phase-2` | `docs/**` | ✅ 已发布 | [规范](../../03-phase2-route-fare-spec.md) |
 | Wave 0 | **P2-W0** | GPT / Codex | `feat/p2-w0-contracts` | `E:\Workteree\SENKIRO\p2-w0-contracts` | `packages/contracts/**`；`packages/station-3d/package.json`；`packages/station-3d/src/route-core.ts`；`packages/station-3d/tests/route-core.test.ts`；`docs/dispatch/reports/p2-w0-contracts.md` | ✅ 已合并验收（`76fd655`，全仓 619/619） | [brief](./p2-w0-contracts-brief.md) · [报告](../reports/p2-w0-contracts.md) |
-| Wave 0→1 | **P2-D1** `[REP-02]` | GPT / Codex（开启网页搜索） | `feat/p2-d1-kansai-data` | `E:\Workteree\SENKIRO\p2-d1-kansai-data` | `packages/data-kansai/**`；`packages/data-pipeline/**`；`pnpm-lock.yaml`（仅自身依赖变化）；`docs/dispatch/reports/p2-d1-kansai-data.md` | 🔄 进行中 | [brief](./p2-d1-kansai-data-brief.md) |
-| Wave 1 | **P2-S1** | GPT / Codex | `feat/p2-route-engine` | `E:\Workteree\SENKIRO\p2-route-engine` | `packages/route-engine/**`（新包）；`pnpm-lock.yaml`（仅新包依赖）；`docs/dispatch/reports/p2-s1-route-engine.md` | ⏳ 可派单 | [brief](./p2-s1-route-engine-brief.md) |
-| Wave 1 | **P2-S2** `[REP-03]` | GPT / Codex | `feat/p2-kansai-fares` | `E:\Workteree\SENKIRO\p2-kansai-fares` | `packages/fare-engine/**`；`docs/dispatch/reports/p2-s2-kansai-fares.md` | ⏳ 可派单（建议等 `P2-D1`） | [brief](./p2-s2-kansai-fares-brief.md) |
-| Wave 1 | **P2-S3** | Claude | `feat/p2-route-ui` | `E:\Workteree\SENKIRO\p2-route-ui` | `apps/web/**`（Worker 入口文件除外，见 brief）；`packages/ui-kit/**`；`packages/station-3d/**`（`package.json` 与 `src/route-core.ts` 除外）；`pnpm-lock.yaml`（仅自身依赖）；`docs/dispatch/reports/p2-s3-route-ui.md` | ⏳ 可派单 | [brief](./p2-s3-route-ui-brief.md) |
+| Wave 0→1 | **P2-D1** `[REP-02]` | GPT / Codex（开启网页搜索） | `feat/p2-d1-kansai-data` | `E:\Workteree\SENKIRO\p2-d1-kansai-data` | `packages/data-kansai/**`；`packages/data-pipeline/**`；`pnpm-lock.yaml`（仅自身依赖变化）；`docs/dispatch/reports/p2-d1-kansai-data.md` | 🔄 M1 已合入（`3a58591`），M2 进行中 | [brief](./p2-d1-kansai-data-brief.md) |
+| Wave 1 | **P2-S1** | GPT / Codex | `feat/p2-route-engine` | `E:\Workteree\SENKIRO\p2-route-engine` | `packages/route-engine/**`（新包）；`pnpm-lock.yaml`（仅新包依赖）；`docs/dispatch/reports/p2-s1-route-engine.md` | ✅ 已合并验收（`ca83558`，全仓 692/692） | [brief](./p2-s1-route-engine-brief.md) · [报告](../reports/p2-s1-route-engine.md) |
+| Wave 1 | **P2-S2** `[REP-03]` | GPT / Codex | `feat/p2-kansai-fares` | `E:\Workteree\SENKIRO\p2-kansai-fares` | `packages/fare-engine/**`；`docs/dispatch/reports/p2-s2-kansai-fares.md`；CR-01 特批：`packages/contracts/src/fare.ts`、`packages/contracts/src/route-worker.ts`、`packages/contracts/tests/surcharge-tiers.test.ts`（仅限 §6.5 范围） | 🔄 进行中（CR-01 已合入 `c9f4f67`） | [brief](./p2-s2-kansai-fares-brief.md) |
+| Wave 1 | **P2-S3** | Claude | `feat/p2-route-ui` | `E:\Workteree\SENKIRO\p2-route-ui` | `apps/web/**`（Worker 入口文件除外，见 brief）；`packages/ui-kit/**`；`packages/station-3d/**`（`package.json` 与 `src/route-core.ts` 除外）；`pnpm-lock.yaml`（仅自身依赖）；`docs/dispatch/reports/p2-s3-route-ui.md` | 🔄 已派单 | [brief](./p2-s3-route-ui-brief.md) |
 | Wave 2 | **P2-W2** | Claude | `feat/p2-w2-exit-gate` | `E:\Workteree\SENKIRO\p2-w2-exit-gate` | `apps/web/**`；`packages/local-db/**`（仅 §3 第 1 项）；Wave 1 各包的缺陷修复须主控逐项特批；`pnpm-lock.yaml`；`docs/dispatch/reports/p2-w2-exit-gate.md` | ⏸ 等 Wave 1 | [brief](./p2-w2-exit-gate-brief.md) |
 
 > **模型安排（2026-11-30）**：Gemini 本周已无额度，Phase 2 不派 Gemini。Codex 承担 `P2-W0`、`P2-D1`、`P2-S1`、`P2-S2`，同一时间最多开两个 Codex 窗口：Wave 0 为 `P2-W0` + `P2-D1`；`P2-W0` 合入后开 `P2-S1`（`P2-D1` 继续）；`P2-D1` 交付后再开 `P2-S2`（若 Codex 余量充足可提前并行）。Claude 承担 `P2-S3`、`P2-W2` 与主控，`P2-S3` 在 `P2-W0` 合入后即开。
@@ -120,3 +120,33 @@ git -C "E:\SENKIRO" worktree add -b feat/p2-route-ui "E:\Workteree\SENKIRO\p2-ro
 
 - 来源提交 `feat/p2-d1-kansai-data@8a1b595`（只改报告）。盘点 27 条线路、最低范围 356 个区段（营业キロ 0 / 356），每格写明「已读」或「缺」，70 条候选 `SourceRecord`，京都市营地铁 ODPT GTFS 按基本许可判为不可再分发、不导入。质量合格，**确认放行 M1**。
 - 主控裁定与规范增补（已写入规范 §4.2 第 6–9 条与 §4.3「主控裁定」）：官方检索结果算一手；允许从官方时刻表人工整理代表列车的停站偏移与参考站发车间隔带（只存分钟数）；京都—新大阪新幹線用在来线营业キロ（JR 东海规则第 16 条）；开放许可数据集按实际许可登记；覆盖集加入近铁大阪线大阪上本町—布施；はるか只建京都—新大阪；中央线不含夢洲延伸；阪急梅田—十三不改线路归属；Osaka Metro 运价计算キロ在沿线累加一致时可用；M1 允许经批准的残留 `null` 清单。
+
+### 6.3 `P2-S1` 契约请求裁定：逐班运行日（2026-11-30 · 主控 Claude）
+
+- 来源 `feat/p2-route-engine@ca2e63e`（`BLOCKED`，只改报告）。请求：`Trip.calendarId` 没有到实际运营日期的映射，逐班模式无法判定查询日哪些班次运行。请求成立。
+- **裁定：Phase 2 不改契约。** 仓库里没有逐班数据（D2-02），逐班模式只服务夹具与本地层。`route-engine` 的 `RouteNetworkInput` 增加可选 `resolveServiceDay(calendarId, date) => boolean | null`，未提供或返回 `false` / `null` 的班次一律不当作运行；同一模式查询日无可用逐班数据时退回 `frequency`。已写入规范 §3.1。正式日历契约等有可再分发的逐班数据时再冻结。
+- `P2-S1` 报告中的内阁府祝日许可核查（公共データ利用規約 1.0，可商用、可再分发、需署名）确认无误，按其写法登记 `sk:source:jp:cao-syukujitsu`。
+
+### 6.4 环境更正：Playwright Chromium（2026-11-30 · Phase 1 总控来信，主控核实）
+
+- Phase 1 README §5.8 第 5 项、§5.9 与 Phase 2 交接书 §5 写的「Playwright Chromium 1248 / 1254 已重装完成」**不成立**。Phase 1 总控的重装从 `worktrees/integration-phase-1` 运行，中途该工作树被 Phase 2 主控注销并删除 `node_modules`，安装程序找不到 `playwright-core` 以 exit 1 失败，随后清掉了 `chromium-1254` 与 headless shell。
+- 主控 2026-11-30 21:10 核实 `%LOCALAPPDATA%\ms-playwright`：`chromium-1248`、`firefox-1555`、`webkit-2370`、`ffmpeg-1013`、`winldd-1007` 为 `INSTALLATION_COMPLETE`；**缺 `chromium_headless_shell-1248`**；无 `chromium-1254`。工作区 Playwright 为 **1.64.1**，只需要 `chromium-1248` + `chromium_headless_shell-1248`，不需要 1254。
+- 处理：Phase 1 总控正在后台从本工作树执行 `pnpm --filter @senkiro/web exec playwright install chromium`（只写浏览器缓存），完成后由其告知 Morii。在 headless shell 补齐前，`P2-S3` / `P2-W2` 若跑 E2E 失败于缺少浏览器，先检查 `chromium_headless_shell-1248` 是否已装好，不要自行删除缓存目录。
+- 教训：删除工作树或其 `node_modules` 之前，先确认没有别的会话正从该工作树运行命令。
+
+### 6.5 `P2-S2` 契约请求 CR-01 裁定：ひのとり座席档位（2026-11-30 · 主控 Claude）
+
+- 来源 `feat/p2-kansai-fares@cdebe79`（`BLOCKED`，只改报告）。请求成立：近铁官方价表把ひのとり特别车辆费分为レギュラー与プレミアム两档，现有 `SurchargeType` 只有一个 `'hinotori'`，同一输入对应两种金额。
+- **裁定**：`SurchargeType` 增加 `'hinotori_regular'`、`'hinotori_premium'`，保留 `'hinotori'` 但规则包对其返回 `UNSUPPORTED`；`required` 每组「恰好选一项」，缺选或同组多选均 `UNSUPPORTED`。详见规范 §2.2「CR-01 增补」与契约 §7.3。
+- **实现方式（主控特批）**：由 `P2-S2` 先交一个只含契约的提交，范围限 `packages/contracts/src/fare.ts`（联合成员与注释）、`packages/contracts/src/route-worker.ts`（附加费枚举）、新建 `packages/contracts/tests/surcharge-tiers.test.ts`；全仓 `pnpm check && pnpm test` 通过后报 `READY_FOR_MERGE (CR-01)`，主控先合这一段，再由其他单元按需 `git merge integration/phase-2`。
+- 影响：`P2-D1` M2 写ひのとり `fareProducts` 时用新成员；`P2-S3` 的附加费文案映射不得穷举，需有原值兜底；`P2-S1` 只透传，不受影响。
+
+### 6.6 `P2-S1`、`P2-D1` M1、`P2-S2` CR-01 合入核验（2026-11-30 · 主控 Claude）
+
+依次 `--no-ff` 合入，三条分支互不改同一文件，合入后统一复跑。
+
+- **`P2-S1`** → `ca83558`（来源 `feat/p2-route-engine@38d5851`）。29 个文件：`packages/route-engine/**`、报告与 `pnpm-lock.yaml`（只新增本包条目：运行时只依赖 `@senkiro/contracts`，`data-kansai` / `data-stations` / `station-3d` 只作开发依赖）。抽查：画像生成脚本只经 `@senkiro/station-3d/route` 使用站内寻路；换乘预留数值与规范 §3.4 一致（3 / 3+2g+2l / 6 / 10 / 12，relaxed ×1.5 向上取整）；`frequency` 段的 `tripId` / `trainNumber` / 时刻恒为 `null`；`walkingMinutes: null`；`resolveServiceDay` 只有返回 `true` 才算运行。生成物 `src/generated/hub-transfers.ts` 约 445 KB（570 条画像），属规范 §3.6 约定的入库生成物，只会进入 Worker 块。
+- **`P2-D1` M1** → `3a58591`（来源 `feat/p2-d1-kansai-data@97421f4`）。覆盖集 359 个区段填 315 个，JR 西日本相邻站对取自官网「マイ・ダイヤ」逐条查询（规范 §4.2 第 6 条）；京都两线按 CC BY 4.0 如实登记。**残留 `null` 清单 44 个区段经主控批准**：Osaka Metro 谷町线、四つ橋线、堺筋线的官方运价计算キロ逐段累加与公布营业キロ不符（28.3 / 28.1、11.8 / 11.4、8.1 / 8.5 km），单测按区段 ID 锁定该清单。
+- **`P2-S2` CR-01** → `c9f4f67`（来源 `feat/p2-kansai-fares@6b2fb2a`）。只改特批的 `fare.ts`、`route-worker.ts` 与新测试文件：增加 `hinotori_regular`、`hinotori_premium`，保留 `hinotori`。
+- 主控在 `c9f4f67` 以 `TURBO_FORCE=true` 复跑：Biome 376 文件 0 错 0 警，**11 个项目** typecheck / build 通过，全仓 **692/692**（`contracts` 167、`data-kansai` 48、`route-engine` 40，其余同前）；`data:build` 重跑后 `git status` 无变化；`route-engine` 基准（864 站合成网络）索引构建 46.8 ms，单站查询 p95 1.37 ms，商圈查询 p95 12.28 ms，达到 §3.5。真实数据路由与浏览器 Worker 待 `P2-D1` M2 与 `P2-W2`。
+- **给 `P2-S2` 的提示（Osaka Metro）**：Osaka Metro 按运价计算キロ站对表计价，而上述 44 个区段的 `operatingKm` 为 `null`。运价包应直接使用官方别表 2 的站对运价计算キロ（经 `pricingUnits` 提供距离），可在 `fare-engine` 内调整引擎，使提供 `pricingUnits` 的规则包不再要求每条腿都有 `operatingKm`；任何拿不到站对值的组合仍须返回非 `OK`。

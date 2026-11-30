@@ -41,7 +41,12 @@ export type SurchargeType =
   | 'privace'
   | 'premium_car'
   | 'kintetsu_limited_express'
+  /** Legacy Hinotori selection without a seat tier. */
   | 'hinotori'
+  /** Hinotori regular-car surcharge. */
+  | 'hinotori_regular'
+  /** Hinotori premium-car surcharge. */
+  | 'hinotori_premium'
   | 'a_seat';
 
 export interface FareProduct extends BaseEntity<'product'> {

@@ -2,23 +2,23 @@
   "schema_version": "1.1",
   "project_id": "senkiro.main",
   "project_name": "SENKIRO",
-  "snapshot_at": "2026-11-30T20:40:00+08:00",
+  "snapshot_at": "2026-11-30T23:50:00+08:00",
   "source": {
     "branch": "integration/phase-2",
     "base_main_sha": "cca0715",
-    "integration_sha": "76fd655",
+    "integration_sha": "c9f4f67",
     "tests_rerun": true,
     "basis": [
-      "integration/phase-2@76fd655（P2-W0 合入后）主控 TURBO_FORCE=true 复跑：Biome 346 文件 0 错 0 警，10 个项目 typecheck / build 通过，Vitest 619/619（+75）",
-      "本轮未改界面，未跑 E2E；E2E 基线为 Phase 1 收官的 85/85"
+      "integration/phase-2@c9f4f67（P2-S1、P2-D1 M1、P2-S2 CR-01 合入后）主控 TURBO_FORCE=true 复跑：Biome 376 文件 0 错 0 警，11 个项目 typecheck / build 通过，Vitest 692/692，data:build 可复现",
+      "route-engine 基准（864 站合成网络）：索引 46.8 ms，单站 p95 1.37 ms，商圈 p95 12.28 ms；未跑 E2E"
     ]
   },
   "reporter": {
     "agent": "claude",
     "note": "Chief Coordinator (P2-Coord) — Phase 2 Wave 0 spec and dispatch briefs published"
   },
-  "stage": "phase_2_wave_1_open",
-  "summary": "P2-W0 契约已合入 integration/phase-2@76fd655（全仓 619/619）；P2-D1 M0 来源清单经主控确认、M1 营业キロ进行中；P2-S1 可派单，P2-S3 待 Claude 5h 窗口重置，P2-S2 在 P2-D1 M1 合入后开。",
+  "stage": "phase_2_wave_1_running",
+  "summary": "P2-W0 契约、P2-S1 路由引擎、P2-D1 M1 营业キロ（315/359）与 P2-S2 CR-01 契约已合入 integration/phase-2@c9f4f67（全仓 692/692）；P2-D1 M2、P2-S2 运价、P2-S3 界面进行中。",
   "overall_progress": null,
   "milestones": [
     {
@@ -144,17 +144,18 @@
     {
       "id": "p2_s1_route_engine",
       "title": "Wave 1 (P2-S1)：route-engine RAPTOR 双时间模型、商圈展开、换乘画像、Worker 处理器",
-      "status": "todo",
-      "evidence_level": "none",
+      "status": "done",
+      "evidence_level": "verified_test",
       "evidence_refs": [
-        "docs/dispatch/phase-2/p2-s1-route-engine-brief.md"
+        "docs/dispatch/reports/p2-s1-route-engine.md",
+        "docs/dispatch/phase-2/README.md"
       ],
       "human_acceptance": "not_required"
     },
     {
       "id": "p2_s2_kansai_fares",
       "title": "Wave 1 (P2-S2 · [REP-03])：关西运价规则包、座席附加费、方案运价、≥100 黄金对账",
-      "status": "todo",
+      "status": "in_progress",
       "evidence_level": "none",
       "evidence_refs": [
         "docs/dispatch/phase-2/p2-s2-kansai-fares-brief.md"
@@ -164,7 +165,7 @@
     {
       "id": "p2_s3_route_ui",
       "title": "Wave 1 (P2-S3)：规划器、方案对比、费用拆解树、票价计算器、站内换乘预览",
-      "status": "todo",
+      "status": "in_progress",
       "evidence_level": "none",
       "evidence_refs": [
         "docs/dispatch/phase-2/p2-s3-route-ui-brief.md"
@@ -186,10 +187,10 @@
   "blockers": [],
   "next_actions": [
     {
-      "id": "start_s1",
-      "title": "建 P2-S1 工作树（Codex）；P2-S3（Claude）等 Claude 5h 窗口重置后再开",
+      "id": "paste_s2_s3",
+      "title": "在 Codex 窗口粘贴 P2-S2 提示词（开网页搜索）、在 Claude 窗口粘贴 P2-S3 提示词；把运行日裁定转给 P2-S1",
       "priority": "P0",
-      "result": "命令见 docs/dispatch/phase-2/README.md §5。"
+      "result": "工作树已建：E:\\Workteree\\SENKIRO\\p2-kansai-fares、p2-route-ui。"
     },
     {
       "id": "d1_m1",
@@ -212,8 +213,8 @@
   ],
   "needs_morii": [
     {
-      "id": "create_s1_worktree",
-      "decision": "建 P2-S1 工作树并在 Codex 窗口粘贴提示词；把 M0 审核结论转发给 P2-D1 的 Codex 窗口。"
+      "id": "relay_after_merge",
+      "decision": "通知 P2-S2、P2-D1、P2-S3 合并 integration/phase-2（含 CR-01 与营业キロ）；P2-S2 按 README §6.6 处理 Osaka Metro。"
     }
   ],
   "decisions": [
@@ -271,6 +272,44 @@
       "decision": "P2-D1 M0 审核放行：官方检索结果算一手；允许从官方时刻表整理代表列车停站偏移与参考站发车间隔带（只存分钟数）；新幹線京都—新大阪用在来线营业キロ（JR 东海规则第 16 条）；开放许可数据集按实际许可登记；覆盖集加入近铁大阪线上本町—布施；はるか只建京都—新大阪；中央线不含夢洲；M1 允许经批准的残留 null 清单。",
       "refs": [
         "docs/03-phase2-route-fare-spec.md",
+        "docs/dispatch/phase-2/README.md"
+      ]
+    },
+    {
+      "id": "s1_service_day_ruling",
+      "date": "2026-11-30",
+      "by": "coordinator",
+      "decision": "P2-S1 运行日契约请求：Phase 2 不改契约，route-engine 内部注入 resolveServiceDay(calendarId, date)，未知一律不当作运行，查询日无逐班数据时退回 frequency。",
+      "refs": [
+        "docs/03-phase2-route-fare-spec.md",
+        "docs/dispatch/phase-2/README.md"
+      ]
+    },
+    {
+      "id": "wave1_all_parallel",
+      "date": "2026-11-30",
+      "by": "morii",
+      "decision": "提前并行开 P2-S2 与 P2-S3（Codex 5h 余 71%、周已用 32%）。",
+      "refs": [
+        "docs/dispatch/phase-2/README.md"
+      ]
+    },
+    {
+      "id": "cr01_hinotori_tiers",
+      "date": "2026-11-30",
+      "by": "coordinator",
+      "decision": "P2-S2 CR-01：SurchargeType 增加 hinotori_regular / hinotori_premium，保留 hinotori 但返回 UNSUPPORTED；required 每组恰好选一项；由 P2-S2 先交仅含契约的提交（特批 fare.ts、route-worker.ts 与一个新测试文件），主控先合入。",
+      "refs": [
+        "docs/03-phase2-route-fare-spec.md",
+        "docs/dispatch/phase-2/README.md"
+      ]
+    },
+    {
+      "id": "d1_m1_residual_nulls",
+      "date": "2026-11-30",
+      "by": "coordinator",
+      "decision": "批准 P2-D1 M1 残留 null 清单：Osaka Metro 谷町、四つ橋、堺筋三线 44 个区段（运价计算キロ累加与公布营业キロ不符）；Osaka Metro 运价由规则包直接用官方站对运价计算キロ。",
+      "refs": [
         "docs/dispatch/phase-2/README.md"
       ]
     }
