@@ -1,12 +1,168 @@
 # 派单报告 · P2-D1 关西铁路数据
 
-- Status: READY_FOR_MERGE (M1)
-- **原因**：M0 已获确认，M1 残留清单待主控验收
+- Status: BLOCKED
+- **原因**：M2 四组跨运营商直通仍缺同站双 ID 的乘车路径支持，51 个服务方向尚缺已核实频率。M1 已合入并获准保留 44 段空值。
 - **分支**：`feat/p2-d1-kansai-data`
-- **基线**：`integration/phase-2@6ee0bcff3f4228e7809872960b69dce9a8d4ac54`
+- **基线**：`integration/phase-2@5d77039`
 - **报告提交**：`git log -1 --format=%H -- docs/dispatch/reports/p2-d1-kansai-data.md`
 - **执行工具**：Codex
-- **核查日期**：2026-11-30
+- **核查日期**：2026-11-30 至 2026-12-01
+
+## M2 · 服务模式、发车间隔与商圈
+
+主控已在 `3a58591` 合入 M1，并批准 44 段 Osaka Metro 营业キロ残留。M2 从 `5d77039` 开始，包含 P2-W0、P2-S1 和 CR-01。
+
+### 覆盖统计
+
+| 运营商 | 单向服务模式数 | `ServiceFrequency` 数 | 同时有平日及土休日班距的频率数 |
+| --- | ---: | ---: | ---: |
+| JR 西日本 | 12 | 6 | 6 |
+| JR 东海 | 6 | 0 | 0 |
+| 阪急 | 20 | 6 | 6 |
+| 京阪 | 10 | 4 | 4 |
+| 近铁 | 12 | 1 | 1 |
+| 阪神 | 8 | 0 | 0 |
+| Osaka Metro | 10 | 10 | 10 |
+| 京都市营地铁 | 4 | 4 | 4 |
+| 合计 | **82** | **31** | **31** |
+
+- 覆盖集营业キロ已填 **315 / 359**。本次补齐三语站名 **0** 站，留待 M3。
+- 新增三个商圈，覆盖 19 个唯一车站。每个 `core` 集合与既有复合体一致，六个 `nearby` 成员都有日文、英文和简中说明。
+- `@senkiro/data-kansai/route` 导出 `kansaiRouteNetwork = { serviceGraph, areas }`、`kansaiRouteAreas` 和 `kansaiRouteSources`。路由来源随子路径交付，Atlas 的导入路径保持隔离。
+- 代表班次按站时刻或列车详细页整理偏移，频率按参考站和两个日型录入核实的日间带。市营地铁的站站停时分来自交通局公开的概算所要时分，中间站到发使用同一公示分钟值。已录入的区间以各 `ServiceFrequency.provenance.note` 为准。
+- ひのとり的两个方向均使用 `[['kintetsu_limited_express'], ['hinotori_regular', 'hinotori_premium']]`。PRiVACE 与 Premium Car 的可选产品取运营商规则，实际供应仍看具体车辆。のぞみ全席指定期间按运价规则处理。 [のぞみ指定席公告](https://railway.jr-central.co.jp/nozomi/)
+- はるか按裁定覆盖京都—新大阪。中央线按现有图覆盖到コスモスクエア，概算时分也从该站起算。
+
+### 未核实表
+
+服务模式 ID 省略共同前缀 `sk:service:kansai:`。花括号表示两个方向。`ServiceFrequency` 中未列出的时段缺逐小时证据，均无 `HeadwayBand`。首站到达和末站发车为裁剪边界的结构性 `null`。
+
+| 运营商 | 尚无 `ServiceFrequency` 的 51 个方向 | 缺项原因及已查来源 |
+| --- | --- | --- |
+| JR 西日本 | `jr-west-local-{forward,reverse}`、`jr-west-tozai-local-{forward,reverse}`、`jr-west-loop-local-{forward,reverse}` | 公开停站图可确认服务范围，环状线、东西线及普通车的分方向日间班距尚未核实。 `route-jr-west-stops`、`route-jr-west-loop-stops` |
+| JR 东海 | `jr-central-nozomi-{forward,reverse}`、`jr-central-hikari-{forward,reverse}`、`jr-central-kodama-{forward,reverse}` | 官方停站资料可核对三种列车。在线时刻表未显示站点数字，官方新干线 PDF 的到发资料未能可靠读取。 [各站时刻表](https://railway.jr-central.co.jp/time-schedule/search/) · [官方 PDF](https://railway.jr-central.co.jp/pwd/_pdf/N700S-every.pdf) |
+| 阪急 | `hankyu-kyoto-semi-limited-express-{forward,reverse}`、`hankyu-kyoto-local-reverse`、`hankyu-senri-local-reverse`、`hankyu-kobe-limited-express-{forward,reverse}`、`hankyu-kobe-semi-limited-express-{forward,reverse}`、`hankyu-kobe-local-{forward,reverse}`、`hankyu-takarazuka-express-{forward,reverse}`、`hankyu-takarazuka-local-{forward,reverse}` | 京都线、千里线、神户线与宝塚线的官方停站图可确认服务范围。表内这些方向尚缺可按同停站模式整理的一手时刻数据。 `route-hankyu-kyoto-stops`、`route-hankyu-kobe-stops`、`route-hankyu-takarazuka-stops` · [神户、宝塚改点](https://www.hankyu.co.jp/topics/detail/013718.html) |
+| 京阪 | `keihan-rakuraku-{forward,reverse}`、`keihan-express-{forward,reverse}`、`keihan-keishin-local-{forward,reverse}` | 已查 2026-08-22 改点公告、两份京阪本线平日全列车时刻表及びわ湖浜大津发布页。洛楽、急行、京津线缺完整双日型分钟证据。 `route-keihan-2026-revision`、`route-keihan-timetable-forward`、`route-keihan-timetable-reverse`、`route-keihan-keishin-stops` |
+| 近铁 | `kintetsu-kyoto-limited-express-{forward,reverse}`、`kintetsu-kyoto-express-{forward,reverse}`、`kintetsu-kyoto-local-{forward,reverse}`、`kintetsu-nara-express-{forward,reverse}`、`kintetsu-nara-local-{forward,reverse}`、`kintetsu-hinotori-reverse` | 已查官方停站图、名阪特急时刻表、各站时刻表和车型说明。现有各站资料未完成对应模式的方向核对，ひのとり逆向还缺首站发车与后续到发的同班证据。 `route-kintetsu-stops`、`route-kintetsu-meihan-timetable` · [各站时刻表][kintetsu-timetable-index] |
+| 阪神 | `hanshin-direct-limited-express-{forward,reverse}`、`hanshin-main-local-{forward,reverse}`、`hanshin-namba-rapid-express-{forward,reverse}`、`hanshin-namba-local-{forward,reverse}` | 已查官方停站图与 2025-02-22 改点公告。快速急行公告有日间 20 分钟间隔的说明，尚未核定两个方向可录入的明确日型边界。 `route-hanshin-stops`、`route-hanshin-2025-revision` |
+
+| 方向 | 未核实到达偏移（为 `null`） | 未核实发车偏移（为 `null`） | 原因及已查来源 |
+| --- | --- | --- | --- |
+| `jr-west-rapid-reverse` | 六甲道、住吉、芦屋、西宮、尼崎、大阪、新大阪（JR西日本）、茨木、高槻、島本、山崎、長岡京、向日町、桂川、西大路、京都駅（JR西日本）、山科（JR） | 三ノ宮（JR）、六甲道、住吉、芦屋、西宮、尼崎、大阪、新大阪（JR西日本）、茨木、高槻、島本、山崎、長岡京、向日町、桂川、西大路、京都駅（JR西日本） | 参考站可核实间隔，未取得同停站模式的完整日间代表班次。 `sk:source:kansai:route-jr-west-osaka-weekday`、`sk:source:kansai:route-jr-west-osaka-holiday` |
+| `keihan-limited-express-forward` | 北浜、天満橋、七条（京阪）、祇園四条（京阪） | 无 | 官方代表班次或时刻表只公开所列中间站的发车时分。 `sk:source:kansai:route-keihan-2026-revision`、`sk:source:kansai:route-keihan-timetable-forward` |
+| `keihan-limited-express-reverse` | 祇園四条（京阪）、七条（京阪）、天満橋、北浜 | 无 | 官方代表班次或时刻表只公开所列中间站的发车时分。 `sk:source:kansai:route-keihan-2026-revision`、`sk:source:kansai:route-keihan-timetable-reverse` |
+| `keihan-nakanoshima-local-forward` | 渡辺橋、大江橋、なにわ橋、天満橋、野江、関目、森小路、千林、滝井、土居、西三荘、門真市、古川橋、大和田、寝屋川市、光善寺、枚方公園、御殿山、牧野、橋本、石清水八幡宮、伏見桃山、墨染、藤森、伏見稲荷、鳥羽街道、東福寺（京阪）、七条（京阪）、清水五条、祇園四条（京阪）、神宮丸太町 | 无 | 官方代表班次或时刻表只公开所列中间站的发车时分。 `sk:source:kansai:route-keihan-2026-revision`、`sk:source:kansai:route-keihan-timetable-forward` |
+| `keihan-nakanoshima-local-reverse` | 神宮丸太町、祇園四条（京阪）、清水五条、七条（京阪）、東福寺（京阪）、鳥羽街道、伏見稲荷、藤森、墨染、伏見桃山、石清水八幡宮、橋本、牧野、御殿山、枚方公園、光善寺、大和田、古川橋、門真市、西三荘、土居、滝井、千林、森小路、関目、野江、天満橋、なにわ橋、大江橋、渡辺橋 | 无 | 官方代表班次或时刻表只公开所列中间站的发车时分。 `sk:source:kansai:route-keihan-2026-revision`、`sk:source:kansai:route-keihan-timetable-reverse` |
+| `kintetsu-hinotori-forward` | 大阪上本町、鶴橋 | 无 | 官方代表班次或时刻表只公开所列中间站的发车时分。 `sk:source:kansai:route-kintetsu-meihan-timetable` |
+
+以下方向的附加费组合未核实，省略 `fareProducts`。大阪和京都市营地铁的普通模式也省略该字段，相关来源目前用于停站与分钟数。新快速 A シート与快速 うれしート仅在部分班次编组，已查 JR 西日本站时刻表，整条模式未登记为可选附加费。京阪 `ライナー` 另有必需的指定券，现有数据未纳入该模式。 [京阪ライナー](https://www.keihan.co.jp/traffic/liner/)
+
+| 运营商 | 未登记附加费组合的模式 | 已查一手来源 |
+| --- | --- | --- |
+| JR 西日本 | `jr-west-special-rapid-{forward,reverse}`、`jr-west-rapid-{forward,reverse}`、`jr-west-local-{forward,reverse}`、`jr-west-tozai-local-{forward,reverse}`、`jr-west-loop-local-{forward,reverse}` | `route-jr-west-stops`、`route-jr-west-loop-stops` |
+
+| 阪急 | `hankyu-kyoto-local-{forward,reverse}`、`hankyu-kyoto-semi-express-{forward,reverse}`、`hankyu-senri-local-{forward,reverse}`、`hankyu-kobe-limited-express-{forward,reverse}`、`hankyu-kobe-semi-limited-express-{forward,reverse}`、`hankyu-kobe-local-{forward,reverse}`、`hankyu-takarazuka-express-{forward,reverse}`、`hankyu-takarazuka-local-{forward,reverse}` | `route-hankyu-kyoto-stops`、`route-hankyu-kobe-stops`、`route-hankyu-takarazuka-stops` · [神户、宝塚改点](https://www.hankyu.co.jp/topics/detail/013718.html) |
+| 京阪 | `keihan-express-{forward,reverse}`、`keihan-nakanoshima-local-{forward,reverse}`、`keihan-keishin-local-{forward,reverse}` | `route-keihan-2026-revision`、`route-keihan-timetable-forward`、`route-keihan-timetable-reverse`、`route-keihan-keishin-stops` |
+| 近铁 | `kintetsu-kyoto-express-{forward,reverse}`、`kintetsu-kyoto-local-{forward,reverse}`、`kintetsu-nara-express-{forward,reverse}`、`kintetsu-nara-local-{forward,reverse}` | `route-kintetsu-stops`、`route-kintetsu-meihan-timetable` · [各站时刻表][kintetsu-timetable-index] |
+| 阪神 | `hanshin-direct-limited-express-{forward,reverse}`、`hanshin-main-local-{forward,reverse}`、`hanshin-namba-rapid-express-{forward,reverse}`、`hanshin-namba-local-{forward,reverse}` | `route-hanshin-stops`、`route-hanshin-2025-revision` |
+| Osaka Metro | `osaka-metro-midosuji-local-{forward,reverse}`、`osaka-metro-sakaisuji-local-{forward,reverse}`、`osaka-metro-tanimachi-local-{forward,reverse}`、`osaka-metro-yotsubashi-local-{forward,reverse}`、`osaka-metro-chuo-local-{forward,reverse}` | undefined |
+| 京都市营地铁 | `kyoto-subway-karasuma-local-{forward,reverse}`、`kyoto-subway-tozai-local-{forward,reverse}` | undefined |
+
+### 运行时来源
+
+以下 59 条来源均登记 `redistribution: 'no'`，取得日期见表。仓库只保留分钟数、停站事实、产品标签和来源登记。
+
+| `SourceRecord.id` | 发布方 | 取得日期 | URL |
+| --- | --- | --- | --- |
+| `sk:source:kansai:route-keihan-timetable-forward` | 京阪電気鉄道 | 2026-12-01 | [京阪本線・中之島線・鴨東線 平日上り時刻表](https://www.keihan.co.jp/traffic/time-fare/pdf/time01-1.pdf) |
+| `sk:source:kansai:route-keihan-timetable-reverse` | 京阪電気鉄道 | 2026-12-01 | [京阪本線・中之島線・鴨東線 平日下り時刻表](https://www.keihan.co.jp/traffic/time-fare/pdf/time01-2.pdf) |
+| `sk:source:kansai:route-kyoto-subway-travel-data` | 京都市交通局 | 2026-12-01 | [地下鉄所要時分 表示データ](https://www2.city.kyoto.lg.jp/kotsu/webguide/js/disp_tika_travel_time.js) |
+| `sk:source:kansai:route-kyoto-subway-rokujizo` | 京都市交通局 | 2026-12-01 | [六地蔵駅 太秦天神川方面時刻表](https://www2.city.kyoto.lg.jp/kotsu/tikadia/hyperdia/012300.htm) |
+| `sk:source:kansai:route-kyoto-subway-uzumasa` | 京都市交通局 | 2026-12-01 | [太秦天神川駅 六地蔵方面時刻表](https://www2.city.kyoto.lg.jp/kotsu/tikadia/hyperdia/013901.htm) |
+| `sk:source:kansai:route-jr-west-stops` | JR西日本 | 2026-11-30 | [JR京都線・JR神戸線・琵琶湖線 停車駅案内](https://www.jr-odekake.net/station/pdf/teisya_03.pdf) |
+| `sk:source:kansai:route-jr-west-loop-stops` | JR西日本 | 2026-11-30 | [大阪環状線・JR東西線 停車駅案内](https://www.jr-odekake.net/station/pdf/teisya_02.pdf) |
+| `sk:source:kansai:route-jr-west-haruka` | JR西日本 | 2026-11-30 | [特急はるか 2026年春ダイヤ 時刻表](https://www.jr-odekake.net/railroad/train/haruka/pdf/jikokuhyo.pdf) |
+| `sk:source:kansai:route-jr-west-haruka-guide` | JR西日本 | 2026-11-30 | [はるか 列車案内](https://www.jr-odekake.net/railroad/train/haruka/) |
+| `sk:source:kansai:route-jr-central-stops` | JR東海 | 2026-11-30 | [東海道新幹線の停車駅](https://travel.jr-central.co.jp/plan/tokushu/shinkansen/station/) |
+| `sk:source:kansai:route-jr-central-seats` | JR東海 | 2026-11-30 | [東海道新幹線の座席の種類](https://travel.jr-central.co.jp/plan/tokushu/shinkansen/seat/) |
+| `sk:source:kansai:route-hankyu-kyoto-stops` | 阪急電鉄 | 2026-11-30 | [阪急京都線 停車駅のご案内](https://www.hankyu.co.jp/station/pdf/map_railway_kyoto.pdf) |
+| `sk:source:kansai:route-hankyu-kobe-stops` | 阪急電鉄 | 2026-11-30 | [阪急神戸線 停車駅のご案内](https://www.hankyu.co.jp/station/pdf/map_railway_kobe.pdf) |
+| `sk:source:kansai:route-hankyu-takarazuka-stops` | 阪急電鉄 | 2026-11-30 | [阪急宝塚線 停車駅のご案内](https://www.hankyu.co.jp/station/pdf/map_railway_takarazuka.pdf) |
+| `sk:source:kansai:route-hankyu-privace` | 阪急電鉄 | 2026-11-30 | [PRiVACE 時刻表・料金](https://www.hankyu.co.jp/privace/info/index.html) |
+| `sk:source:kansai:route-keihan-stops` | 京阪電気鉄道 | 2026-11-30 | [About Keihan's Train Lines](https://www.keihan.co.jp/travel/en/trains/about-keihans-train-lines.html) |
+| `sk:source:kansai:route-keihan-2026-revision` | 京阪電気鉄道 | 2026-11-30 | [2026年8月22日 京阪線ダイヤ変更](https://www.keihan.co.jp/corporate/info/release/assets/260626_keihan-railway2.pdf) |
+| `sk:source:kansai:route-keihan-keishin-stops` | 京阪電気鉄道 | 2026-11-30 | [びわ湖浜大津 方面別時刻表・停車駅](https://www.keihan.co.jp/traffic/station/611/info.html) |
+| `sk:source:kansai:route-keihan-premium-car` | 京阪電気鉄道 | 2026-11-30 | [プレミアムカーのご案内](https://www.keihan.co.jp/traffic/premiumcar/about/) |
+| `sk:source:kansai:route-kintetsu-stops` | 近畿日本鉄道 | 2026-11-30 | [停車駅のご案内](https://www.kintetsu.co.jp/railway/rosen/stop.pdf?20260121=) |
+| `sk:source:kansai:route-kintetsu-express-fares` | 近畿日本鉄道 | 2026-11-30 | [特急券のご案内](https://www.kintetsu.co.jp/gyoumu/Express/A10002.html) |
+| `sk:source:kansai:route-kintetsu-hinotori` | 近畿日本鉄道 | 2026-11-30 | [ひのとりについて](https://www.kintetsu.co.jp/senden/hinotori/about/) |
+| `sk:source:kansai:route-hanshin-stops` | 阪神電気鉄道 | 2026-11-30 | [停車駅案内図](https://www.hanshin.co.jp/station/pdf/stopstation.pdf) |
+| `sk:source:kansai:route-hanshin-2025-revision` | 阪神電気鉄道 | 2026-11-30 | [2025年2月22日にダイヤ改正を実施します](https://www.hanshin.co.jp/press/docs/20241205-toshikoutsu-daiyakaisei.pdf) |
+
+| `sk:source:kansai:route-osaka-metro-stops` | Osaka Metro | 2026-11-30 | [路線図・停車駅](https://subway.osakametro.co.jp/station_guide/) |
+| `sk:source:kansai:route-kyoto-subway-travel` | 京都市交通局 | 2026-11-30 | [地下鉄所要時分](https://www2.city.kyoto.lg.jp/kotsu/webguide/ja/tika/travel_time.html) |
+| `sk:source:kansai:route-jr-west-osaka-weekday` | JR西日本 | 2026-11-30 | [大阪駅 JR京都線 京都方面 平日時刻表](https://timetable.jr-odekake.net/station-timetable/2796011001?date=20261130) |
+| `sk:source:kansai:route-jr-west-osaka-holiday` | JR西日本 | 2026-11-30 | [大阪駅 JR京都線 京都方面 休日時刻表](https://timetable.jr-odekake.net/station-timetable/2796011001?date=20260830) |
+| `sk:source:kansai:route-jr-west-kyoto-weekday` | JR西日本 | 2026-11-30 | [京都駅 JR京都線 大阪方面 平日時刻表](https://timetable.jr-odekake.net/station-timetable/2784011001?date=20261127) |
+| `sk:source:kansai:route-jr-west-kyoto-holiday` | JR西日本 | 2026-11-30 | [京都駅 JR京都線 大阪方面 休日時刻表](https://timetable.jr-odekake.net/station-timetable/2784011001?date=20261129) |
+| `sk:source:kansai:route-hankyu-umeda-weekday` | 阪急電鉄 | 2026-11-30 | [大阪梅田駅 京都線 平日時刻表](https://www.hankyu.co.jp/station/html/HK-01_ky_2_w.html) |
+| `sk:source:kansai:route-hankyu-umeda-holiday` | 阪急電鉄 | 2026-11-30 | [大阪梅田駅 京都線 土曜・休日時刻表](https://www.hankyu.co.jp/station/html/HK-01_ky_2_h.html) |
+| `sk:source:kansai:route-hankyu-kawaramachi-weekday` | 阪急電鉄 | 2026-11-30 | [京都河原町駅 平日時刻表](https://www.hankyu.co.jp/station/html/HK-86_ky_1_w.html) |
+| `sk:source:kansai:route-hankyu-kawaramachi-holiday` | 阪急電鉄 | 2026-11-30 | [京都河原町駅 土曜・休日時刻表](https://www.hankyu.co.jp/station/html/HK-86_ky_1_h.html) |
+| `sk:source:kansai:route-kyoto-subway-kokusaikaikan` | 京都市交通局 | 2026-11-30 | [国際会館駅 竹田方面時刻表](https://www2.city.kyoto.lg.jp/kotsu/tikadia/hyperdia/021100.htm) |
+| `sk:source:kansai:route-kyoto-subway-takeda` | 京都市交通局 | 2026-11-30 | [竹田駅 国際会館方面時刻表](https://www2.city.kyoto.lg.jp/kotsu/tikadia/hyperdia/022501.htm) |
+| `sk:source:kansai:route-metro-midosuji-forward-timetable` | Osaka Metro | 2026-12-01 | [江坂 時刻表](https://kensaku.osakametro.co.jp/timetable/subway/dia/station/25850/1019/1) |
+| `sk:source:kansai:route-metro-midosuji-forward-travel` | Osaka Metro | 2026-12-01 | [midosuji 乗降位置案内 所要時分](https://subway.osakametro.co.jp/station_guide/library/joukouichi/m_nakamozu.png) |
+| `sk:source:kansai:route-metro-midosuji-reverse-timetable` | Osaka Metro | 2026-12-01 | [なかもず 時刻表](https://kensaku.osakametro.co.jp/timetable/subway/dia/station/26088/1019/2) |
+| `sk:source:kansai:route-metro-midosuji-reverse-travel` | Osaka Metro | 2026-12-01 | [midosuji 乗降位置案内 所要時分](https://subway.osakametro.co.jp/station_guide/library/joukouichi/m_minohkayano.png) |
+| `sk:source:kansai:route-metro-sakaisuji-forward-timetable` | Osaka Metro | 2026-12-01 | [天神橋筋六丁目 時刻表](https://kensaku.osakametro.co.jp/timetable/subway/dia/station/26061/1024/1) |
+| `sk:source:kansai:route-metro-sakaisuji-forward-travel` | Osaka Metro | 2026-12-01 | [sakaisuji 乗降位置案内 所要時分](https://subway.osakametro.co.jp/station_guide/library/joukouichi/k_tengachaya.png) |
+| `sk:source:kansai:route-metro-sakaisuji-reverse-timetable` | Osaka Metro | 2026-12-01 | [天下茶屋 時刻表](https://kensaku.osakametro.co.jp/timetable/subway/dia/station/26059/1024/2) |
+| `sk:source:kansai:route-metro-sakaisuji-reverse-travel` | Osaka Metro | 2026-12-01 | [sakaisuji 乗降位置案内 所要時分](https://subway.osakametro.co.jp/station_guide/library/joukouichi/k_tenjinbashisuji.png) |
+| `sk:source:kansai:route-metro-tanimachi-forward-timetable` | Osaka Metro | 2026-12-01 | [大日 時刻表](https://kensaku.osakametro.co.jp/timetable/subway/dia/station/26040/1020/1) |
+| `sk:source:kansai:route-metro-tanimachi-forward-travel` | Osaka Metro | 2026-12-01 | [tanimachi 乗降位置案内 所要時分](https://subway.osakametro.co.jp/station_guide/library/joukouichi/t_yaominami_5.gif) |
+| `sk:source:kansai:route-metro-tanimachi-reverse-timetable` | Osaka Metro | 2026-12-01 | [八尾南 時刻表](https://kensaku.osakametro.co.jp/timetable/subway/dia/station/26227/1020/2) |
+| `sk:source:kansai:route-metro-tanimachi-reverse-travel` | Osaka Metro | 2026-12-01 | [tanimachi 乗降位置案内 所要時分](https://subway.osakametro.co.jp/station_guide/library/joukouichi/t_dainichi_3.gif) |
+| `sk:source:kansai:route-metro-yotsubashi-forward-timetable` | Osaka Metro | 2026-12-01 | [西梅田 時刻表](https://kensaku.osakametro.co.jp/timetable/subway/dia/station/26102/1021/1) |
+| `sk:source:kansai:route-metro-yotsubashi-forward-travel` | Osaka Metro | 2026-12-01 | [yotsubashi 乗降位置案内 所要時分](https://subway.osakametro.co.jp/station_guide/library/joukouichi/y_suminoekoen_2.png) |
+| `sk:source:kansai:route-metro-yotsubashi-reverse-timetable` | Osaka Metro | 2026-12-01 | [住之江公園 時刻表](https://kensaku.osakametro.co.jp/timetable/subway/dia/station/25990/1021/2) |
+| `sk:source:kansai:route-metro-yotsubashi-reverse-travel` | Osaka Metro | 2026-12-01 | [yotsubashi 乗降位置案内 所要時分](https://subway.osakametro.co.jp/station_guide/library/joukouichi/y_nishiumeda_2.png) |
+| `sk:source:kansai:route-metro-chuo-forward-timetable` | Osaka Metro | 2026-12-01 | [コスモスクエア 時刻表](https://kensaku.osakametro.co.jp/timetable/subway/dia/station/29217/1022/1) |
+| `sk:source:kansai:route-metro-chuo-forward-travel` | Osaka Metro | 2026-12-01 | [chuo 乗降位置案内 所要時分](https://subway.osakametro.co.jp/station_guide/library/joukouichi/c_nagata.png) |
+| `sk:source:kansai:route-metro-chuo-reverse-timetable` | Osaka Metro | 2026-12-01 | [長田 時刻表](https://kensaku.osakametro.co.jp/timetable/subway/dia/station/26093/1022/2) |
+
+| `sk:source:kansai:route-metro-chuo-reverse-travel` | Osaka Metro | 2026-12-01 | [chuo 乗降位置案内 所要時分](https://subway.osakametro.co.jp/station_guide/library/joukouichi/c_yumeshima.png) |
+| `sk:source:kansai:route-kintetsu-meihan-timetable` | 近畿日本鉄道 | 2026-12-01 | [名阪特急の時刻表](https://www.kintetsu.co.jp/railway/Dia/pdf/A_osakanamba_nagoya.pdf) |
+| `sk:source:kansai:route-jr-west-haruka-forward-sample` | JR西日本 | 2026-12-01 | [特急はるか 京都・新大阪間 日中列車 時刻詳細](https://timetable.jr-odekake.net/train-timetable/256961?date=20261007) |
+| `sk:source:kansai:route-jr-west-haruka-reverse-sample` | JR西日本 | 2026-12-01 | [特急はるか 新大阪・京都間 日中列車 時刻詳細](https://timetable.jr-odekake.net/train-timetable/257201?date=20261006) |
+
+## Contract Requests
+
+四组现实直通在现有 `kansaiTrackGraph` 中都以两个运营商站 ID 表示同一边界。四对之间已有 `Interchange`，各方向的物理 `TrackSegment` 分别止于自己的站 ID。现有 `route-engine` 只沿物理边构建列车区段，跨这两个 ID 找不到路径。以下跨边界服务模式尚未登记。
+
+| 既有直通 ID（省略 `sk:through:kansai:`） | 边界站对（省略 `sk:station:kansai:`） | 一手资料 |
+| --- | --- | --- |
+| `hankyu-kyoto-senri-osaka-metro-sakaisuji` | `hankyu-tenjimbashisuji-rokuchome` ↔ `osaka-metro-tenjimbashisuji-rokuchome` | [阪急京都河原町土休时刻](https://www.hankyu.co.jp/station/html/HK-86_ky_1_h.html) · [天下茶屋发时刻](https://kensaku.osakametro.co.jp/timetable/subway/dia/station/26059/1024/2) |
+| `kintetsu-kyoto-kyoto-subway-karasuma` | `kintetsu-takeda` ↔ `kyoto-subway-takeda` | [京都市所要时分][kyoto-subway-travel-time] · [两线停站][kintetsu-timetable-index] |
+| `keihan-keishin-kyoto-subway-tozai` | `keihan-misasagi` ↔ `kyoto-subway-misasagi` | [京都市东西线站表](https://www2.city.kyoto.lg.jp/kotsu/tikadia/hyperdia/line01.htm) · [京阪びわ湖浜大津](https://www.keihan.co.jp/traffic/station/611/info.html) |
+| `hanshin-namba-kintetsu-nara` | `hanshin-osaka-namba` ↔ `kintetsu-osaka-namba` | [阪神停站图](https://www.hanshin.co.jp/station/pdf/stopstation.pdf) · [近铁停站图](https://www.kintetsu.co.jp/railway/rosen/stop.pdf?20260121=) |
+
+请主控裁定由路由器基于直通 ID 和既有站对识别同一上车点，或授权路由器消费保留全部原始 ID 的路由专用拓扑。两种实现都需要让区段追溯保留真实的运营商和营业キロ。当前数据包沿用原图，未补写零公里轨道。
+
+现有路由器的接入探针还发现两类路径歧义。大阪环状线每个相邻停站对均连通，搜索会因为另一侧环路而拒绝选择。阪神快速急行在尼崎与西九条间有经过大物的路径，阪神本线和なんば线的尼崎—大物平行区段使搜索判为歧义。这两项需要路由选择有序轨道路径。
+
+### 实际验证
+
+- `pnpm install --offline --frozen-lockfile` 成功，锁文件无变化。
+- `pnpm --filter @senkiro/data-kansai test` 通过，7 个文件、52 项。包含频率契约、相邻站对物理连通、三商圈成员、CR-01、ODbL 隔离和索引零问题。
+- `pnpm --filter @senkiro/data-pipeline test` 通过，3 个文件、8 项。
+- `pnpm --filter @senkiro/data-kansai data:build` 通过。13 个生成 TypeScript 文件和 3 个 PMTiles 文件的 SHA-256 构建前后逐一相同。 `git status --short` 和生成目录的 `git diff --exit-code` 均确认既有生成物无差异。
+- `pnpm check`、`pnpm build`、`pnpm test` 均退出 0。Turborepo 分别报告 11 / 11、11 / 11、19 / 19 个成功任务，部分任务使用共享缓存。Web 测试 8 个文件、121 项通过。
+- 用现有 `route-engine` 读取已登记模式的相邻停站路径，复现环状线和阪神快速急行的歧义。该探针区别于上面的物理连通测试。
+
+### 恢复步骤
+
+先取得主控对四组直通的裁定和相应路由支持。补齐四组直通及表内尚无频率的方向，逐项核对真实路径与已验证分钟数。完成后重新执行全套验证，更新 M2 状态并报合入。
 
 ## M1 · 营业キロ交接
 
