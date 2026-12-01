@@ -34,17 +34,33 @@ describe('Kansai route data', () => {
 
   it('connects every consecutive stop pair over its service lines', () => {
     type StationId = SkId<'station'>;
-    const stations = new Set(kansaiTrackGraph.stations.map(({ id }) => id));
+    const stations = new Map(kansaiTrackGraph.stations.map((station) => [station.id, station]));
     const lines = new Set(kansaiTrackGraph.lines.map(({ id }) => id));
-    const through = new Set(throughServices.map(({ id }) => id));
+    const through = new Map(throughServices.map((item) => [item.id, item]));
+    const complexesByStation = new Map<StationId, Set<SkId<'complex'>>>();
+    for (const complex of kansaiTrackGraph.complexes) {
+      for (const stationId of complex.stationIds) {
+        const set = complexesByStation.get(stationId) ?? new Set<SkId<'complex'>>();
+        set.add(complex.id);
+        complexesByStation.set(stationId, set);
+      }
+    }
+    const approvedBoundaryPairs = new Set([
+      'sk:station:kansai:hankyu-tenjimbashisuji-rokuchome|sk:station:kansai:osaka-metro-tenjimbashisuji-rokuchome',
+      'sk:station:kansai:kintetsu-takeda|sk:station:kansai:kyoto-subway-takeda',
+      'sk:station:kansai:keihan-misasagi|sk:station:kansai:kyoto-subway-misasagi',
+      'sk:station:kansai:hanshin-osaka-namba|sk:station:kansai:kintetsu-osaka-namba',
+    ]);
 
     for (const pattern of servicePatterns) {
       expect(isSkId(pattern.id, 'service')).toBe(true);
       expect(pattern.railLineIds.every((line) => lines.has(line))).toBe(true);
       expect(pattern.stopStationIds.every((station) => stations.has(station))).toBe(true);
       expect(pattern.stopStationIds.length).toBeGreaterThanOrEqual(2);
+      const throughSpec =
+        pattern.throughServiceId === null ? undefined : through.get(pattern.throughServiceId);
       if (pattern.throughServiceId !== null) {
-        expect(through.has(pattern.throughServiceId)).toBe(true);
+        expect(throughSpec).toBeDefined();
       }
       const adjacency = new Map<StationId, StationId[]>();
       for (const segment of kansaiTrackGraph.segments) {
@@ -68,7 +84,93 @@ describe('Kansai route data', () => {
             reachable.add(neighbor);
           }
         }
-        expect(to !== undefined && reachable.has(to), `${pattern.id}: ${from} → ${to}`).toBe(true);
+        if (to !== undefined && reachable.has(to)) {
+          continue;
+        }
+        const fromStation = stations.get(from);
+        const toStation = to === undefined ? undefined : stations.get(to);
+        const fromComplexes = complexesByStation.get(from);
+        const toComplexes = to === undefined ? undefined : complexesByStation.get(to);
+        const sameComplex =
+          fromComplexes !== undefined &&
+          toComplexes !== undefined &&
+          [...fromComplexes].some((id) => toComplexes.has(id));
+        const pairKey = to === undefined ? '' : [from, to].sort().join('|');
+        const isApprovedHandover =
+          to !== undefined &&
+          throughSpec !== undefined &&
+          sameComplex &&
+          (throughSpec.boundaryStationId === from || throughSpec.boundaryStationId === to) &&
+          fromStation !== undefined &&
+          toStation !== undefined &&
+          fromStation.operatorId !== toStation.operatorId &&
+          throughSpec.operatorIds.includes(fromStation.operatorId) &&
+          throughSpec.operatorIds.includes(toStation.operatorId) &&
+          approvedBoundaryPairs.has(pairKey);
+
+        expect(isApprovedHandover, `${pattern.id}: ${from} → ${to}`).toBe(true);
+      }
+    }
+  });
+
+  it('covers all four cross-operator through-service boundaries with equal StopOffsets', () => {
+    const boundaryPairs: Record<string, readonly [SkId<'station'>, SkId<'station'>]> = {
+      'sk:through:kansai:hankyu-kyoto-senri-osaka-metro-sakaisuji': [
+        'sk:station:kansai:hankyu-tenjimbashisuji-rokuchome',
+        'sk:station:kansai:osaka-metro-tenjimbashisuji-rokuchome',
+      ],
+      'sk:through:kansai:kintetsu-kyoto-kyoto-subway-karasuma': [
+        'sk:station:kansai:kyoto-subway-takeda',
+        'sk:station:kansai:kintetsu-takeda',
+      ],
+      'sk:through:kansai:keihan-keishin-kyoto-subway-tozai': [
+        'sk:station:kansai:keihan-misasagi',
+        'sk:station:kansai:kyoto-subway-misasagi',
+      ],
+      'sk:through:kansai:hanshin-namba-kintetsu-nara': [
+        'sk:station:kansai:hanshin-osaka-namba',
+        'sk:station:kansai:kintetsu-osaka-namba',
+      ],
+    };
+    const frequenciesByPattern = new Map(
+      frequencies.map((frequency) => [frequency.servicePatternId, frequency]),
+    );
+
+    for (const [throughId, [stationA, stationB]] of Object.entries(boundaryPairs)) {
+      const throughSpec = throughServices.find(({ id }) => id === throughId);
+      expect(throughSpec, `Missing ThroughService ${throughId}`).toBeDefined();
+      const matching = servicePatterns.filter(
+        ({ throughServiceId }) => throughServiceId === throughId,
+      );
+      expect(
+        matching.some(({ id }) => id.endsWith('-forward')),
+        `${throughId} forward`,
+      ).toBe(true);
+      expect(
+        matching.some(({ id }) => id.endsWith('-reverse')),
+        `${throughId} reverse`,
+      ).toBe(true);
+
+      for (const pattern of matching) {
+        if (!throughSpec) {
+          continue;
+        }
+        expect(pattern.railLineIds).toContain(throughSpec.fromRailLineId);
+        expect(pattern.railLineIds).toContain(throughSpec.toRailLineId);
+        const idxA = pattern.stopStationIds.indexOf(stationA);
+        const idxB = pattern.stopStationIds.indexOf(stationB);
+        expect(idxA).toBeGreaterThanOrEqual(0);
+        expect(idxB).toBeGreaterThanOrEqual(0);
+        expect(Math.abs(idxA - idxB)).toBe(1);
+
+        const freq = frequenciesByPattern.get(pattern.id);
+        expect(freq, `Missing ServiceFrequency for ${pattern.id}`).toBeDefined();
+        if (freq) {
+          const offsetA = freq.stopOffsets[idxA];
+          const offsetB = freq.stopOffsets[idxB];
+          expect(offsetA?.arrivalOffsetMinutes).toBe(offsetB?.arrivalOffsetMinutes);
+          expect(offsetA?.departureOffsetMinutes).toBe(offsetB?.departureOffsetMinutes);
+        }
       }
     }
   });
