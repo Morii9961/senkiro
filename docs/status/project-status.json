@@ -2,23 +2,24 @@
   "schema_version": "1.1",
   "project_id": "senkiro.main",
   "project_name": "SENKIRO",
-  "snapshot_at": "2026-12-01T09:30:00+08:00",
+  "snapshot_at": "2026-12-01T20:12:00+08:00",
   "source": {
     "branch": "integration/phase-2",
     "base_main_sha": "cca0715",
-    "integration_sha": "19e738e",
+    "integration_sha": "9976cce",
     "tests_rerun": true,
     "basis": [
-      "integration/phase-2@19e738e（P2-S2 合入后）主控 TURBO_FORCE=true 复跑：Biome 413 文件 0 错 0 警，11 个项目 typecheck / build 通过，Vitest 913/913（fare-engine 220，含真实关西数据 110 有价 + 22 未计价对账）",
+      "integration/phase-2@9976cce（P2-S1 M4 合入后）主控 TURBO_FORCE=true 复跑：Biome 413 文件 0 错 0 警，11 个项目 typecheck / build 通过，Vitest 920/920（route-engine 47/47，含三类边界交接单测与四组关西双站实体冒烟）",
+      "route-engine 合成基准（864 站）实测：索引构建 38.18 ms、单站 p95 1.25 ms、商圈 p95 10.82 ms（达标 §3.5）",
       "E2E 最近一次为 P2-S3 合入时的 91/91（bd9526c）；本轮未改界面"
     ]
   },
   "reporter": {
-    "agent": "claude",
-    "note": "Chief Coordinator (P2-Coord) — handing over to Gemini on 2026-12-01 (Claude weekly quota nearly exhausted)"
+    "agent": "gemini",
+    "note": "Chief Coordinator (P2-Coord) — took over from Claude on 2026-12-01"
   },
   "stage": "phase_2_wave_1_running",
-  "summary": "P2-W0、P2-S1、P2-S2、P2-S3 已合入（integration/phase-2@19e738e，913/913）；P2-D1 M2 直通边界已裁定由 route-engine 识别边界交接（P2-S1 追加 M4），之后 P2-W2 收官。",
+  "summary": "P2-W0、P2-S1（含 M4 直通边界交接 @9976cce）、P2-S2、P2-S3 已合入（integration/phase-2@9976cce，920/920）；待合入 P2-S2 Osaka Metro 补丁与 P2-D1 M2/M3，随后 P2-W2 收官。",
   "overall_progress": null,
   "milestones": [
     {
@@ -143,7 +144,7 @@
     },
     {
       "id": "p2_s1_route_engine",
-      "title": "Wave 1 (P2-S1)：route-engine RAPTOR 双时间模型、商圈展开、换乘画像、Worker 处理器",
+      "title": "Wave 1 (P2-S1)：route-engine RAPTOR 双时间模型、直通边界交接（M4）、商圈展开、换乘画像、Worker 处理器",
       "status": "done",
       "evidence_level": "verified_test",
       "evidence_refs": [
@@ -189,22 +190,22 @@
   "blockers": [],
   "next_actions": [
     {
-      "id": "coord_handoff_gemini",
-      "title": "Morii 在 Gemini 新开总控会话，粘贴 docs/dispatch/phase-2/P2-COORD-HANDOFF-GEMINI.md 的启动提示词",
+      "id": "s2_osaka_metro_patch",
+      "title": "验收并合入 P2-S2 Osaka Metro 站对缺失兜底补丁（返回空单位 + 单测）",
       "priority": "P0",
-      "result": "Gemini 接任 P2-Coord，按交接书 §5 待办顺序推进到 Exit Gate 2。"
+      "result": "确保站对缺失时不误用轨道营业キロ计价，按规范返回 MISSING_DATA。"
     },
     {
-      "id": "paste_s2_s3",
-      "title": "在 Codex 窗口粘贴 P2-S2 提示词（开网页搜索）、在 Claude 窗口粘贴 P2-S3 提示词；把运行日裁定转给 P2-S1",
+      "id": "d1_m2_m3",
+      "title": "P2-D1 合入最新 integration/phase-2（含 M4）并完成 M2 剩余数据与 M3 收尾",
       "priority": "P0",
-      "result": "工作树已建：E:\\Workteree\\SENKIRO\\p2-kansai-fares、p2-route-ui。"
+      "result": "与 P2-S2 补丁一同合入后放行 P2-W2。"
     },
     {
-      "id": "d1_m1",
-      "title": "P2-D1 按主控裁定完成 M1 营业キロ并报 READY_FOR_MERGE (M1)",
+      "id": "w2_dispatch",
+      "title": "确认 P2-W2 执行模型（Codex 立即做或 12-05 Claude 重置后），Wave 1 全合入后派单",
       "priority": "P0",
-      "result": "M1 合入后开 P2-S2。"
+      "result": "完成 Worker 接线、真实数据联调与 Exit Gate 2 多浏览器 E2E。"
     },
     {
       "id": "rep01_backlog",
@@ -221,20 +222,16 @@
   ],
   "needs_morii": [
     {
-      "id": "start_gemini_coord",
-      "decision": "新开 Gemini 总控会话并粘贴交接书提示词。"
+      "id": "w2_model_choice",
+      "decision": "确认 P2-W2 执行模型：由 Codex 立即执行（需先补成细步骤+截图硬门槛指南），或等北京时间 2026-12-05 13:00 Claude 周额度重置后用 Claude。"
     },
     {
-      "id": "relay_s1_m4_s2_patch_d1",
-      "decision": "把 README §6.9 交给 P2-S1（追加 M4）与 P2-D1，把 §6.8 补丁交给 P2-S2。"
+      "id": "relay_s2_patch_and_d1",
+      "decision": "向 P2-S2 窗口确认 README §6.8 补丁，并通知 P2-D1 窗口可执行 git fetch origin && git merge origin/integration/phase-2 同步 M4 后完成 M2 / M3。"
     },
     {
       "id": "golden_spot_check",
       "decision": "Exit Gate 2 第 4 项：从 P2-S2 报告的黄金用例清单抽查 10 例与官方金额是否一致。"
-    },
-    {
-      "id": "w2_model_choice",
-      "decision": "Claude 周额度已用约 89%（12-05 重置）：P2-W2 等重置后用 Claude，或改由 Codex 执行。"
     }
   ],
   "decisions": [
