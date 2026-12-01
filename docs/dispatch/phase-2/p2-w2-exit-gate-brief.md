@@ -3,7 +3,7 @@
 | 项 | 值 |
 | --- | --- |
 | 波次 | Wave 2（`P2-D1`、`P2-S1`、`P2-S2`、`P2-S3` 全部合入后开工） |
-| 指定模型 | Claude |
+| 指定模型 | Gemini |
 | 分支 / 基准 | `feat/p2-w2-exit-gate` ← `integration/phase-2`（含 Wave 1 全部） |
 | 工作树 | `E:\Workteree\SENKIRO\p2-w2-exit-gate` |
 | `ownedPaths` | `apps/web/**`；`packages/local-db/**`（仅 M3 第 1 项）；`pnpm-lock.yaml`；`docs/dispatch/reports/p2-w2-exit-gate.md`。Wave 1 各包若需修缺陷，先在报告写明，经主控逐项特批后才可改 |
@@ -16,7 +16,7 @@
 - `P2-S3`（README §6.7）：商圈目录走主线程 `loadAreas`，接 `kansaiRouteNetwork.areas`；Worker 接线示例见 `docs/dispatch/reports/p2-s3-route-ui.md` §5.1；页脚「Phase 1 预览：票价、时刻与运行情报尚未接入」须改为如实描述。
 - `P2-D1`（README §6.6）：Osaka Metro 谷町 / 四つ橋 / 堺筋三线 44 个区段 `operatingKm` 为 `null`（经批准）；涉及这些线路的运价依赖 `P2-S2` 用站对运价计算キロ计价。
 - `P2-S1`（README §6.6）：基准只在合成网络上跑过；真实数据路由与性能在 M2 复测。
-- `P2-S2`（README §6.8）：Morii 抽查 10 例黄金用例的清单在其报告中；Osaka Metro 站对缺失兜底补丁须已合入。
+- `P2-S2`（README §6.8 / §6.11）：Morii 抽查 10 例黄金用例的清单在其报告中；Osaka Metro 站对缺失兜底补丁已合入（`cb88a69`）。
 - `P2-D1` / `P2-S1`（README §6.9 / §6.10）：四组直通依赖的 `route-engine` 边界交接规则已合入（`P2-S1` M4 · `9976cce`）；部分服务方向发车间隔未核实，界面须如实显示「间隔未知」。
 
 ## 📋 一键复制启动提示词
