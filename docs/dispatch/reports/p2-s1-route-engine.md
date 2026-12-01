@@ -1,9 +1,9 @@
 # 交接报告 · P2-S1 路由引擎
 
-- **Status** `READY_FOR_MERGE`
+- **Status** `PAUSED_QUOTA`（M4 交给 Gemini 继续）。
 - **Branch** `feat/p2-route-engine`
-- **Base Commit** `b763646`（含 P2-W0 和主控逐班运营日裁定，通过 `d499093` 合入）。
-- **Head Commit** 包含本报告的 M3 提交 `feat(route-engine): add transfer profiles and worker handling`。
+- **Base Commit** `5cbb642`（M4 已快进至包含主控裁定的集成线）。
+- **Head Commit** `5cbb6425b274ff3948f240aedfb0278ddf693786`（本交接提交前）。最近已验证的 P2-S1 代码提交为 `38d5851`。
 - **Model Used** GPT-6（Codex）
 
 ## 1. 路径核对
@@ -58,3 +58,25 @@
 ## 6. 交接
 
 `P2-W2` 可从包入口导入 `buildRouteNetwork`、`planRoute`、`hubTransferProfiles` 和 `createRouteWorkerHandler`。处理器接收 `unknown` 消息并返回 `Promise<RouteWorkerResponse>`。`loadNetwork(region)` 可以返回网络输入或已构建的索引，两者均可由异步懒加载取得。P2-D1 的数据合入后，用真实关西服务数据复测本报告中的合成验收场景及性能目标。
+
+## 7. M4 恢复说明（2026-12-01）
+
+- [ ] M4 直通边界交接及回归测试。因换人交接暂停，已完成集成分支合入和只读核对，尚未写 M4 代码或测试。
+- `git merge origin/integration/phase-2` 已快进至 `5cbb6425b274ff3948f240aedfb0278ddf693786`。交接前 `git status --short --branch` 干净，`HEAD` 与跟踪引用一致。`38d5851` 是最近一次已通过包级检查、40 项包测试、基准和全仓验收的本分支代码提交。第 3 节为 M1–M3 的历史实测，快进后尚未重跑 M4 验证。
+- 主控冻结规则见 [README §6.9](../phase-2/README.md#69-p2-d1-m2-阻塞裁定直通边界的两个车站实体2026-12-01--主控-claude) 和 [Phase 2 规范](../../03-phase2-route-fare-spec.md)。规范正文的「直通边界交接」目前列在 §3.2。P2-D1 M2 在本次基线尚未合入，由数据单元继续交付。
+
+恢复时先查看 `src/network.ts` 的 `rideSections`、`src/ride-path.ts` 的 `betweenStops` / `sections` 和 `src/itinerary.ts` 的 `buildRide`。现有 `betweenStops` 对完全无路径和具有多个可能物理链的情况均返回 `null`，只有前者可尝试边界交接。现有 `sections` 只将缺口记为未知区段，RAPTOR 仍可扫描这段服务，负例须验证不合规断口对应的模式不会出现在查询结果中。现有 `buildRide` 以乘车覆盖线路判定直通，须验证合法交接保留实际区段和按乘车顺序排列的运营商。
+
+### Gemini 启动提示词
+
+```text
+你接手 SENKIRO Phase 2 的 P2-S1 M4「直通边界交接」。用简体中文交流和写报告，Git 提交说明用英文。
+
+工作树 E:\Workteree\SENKIRO\p2-route-engine，分支 feat/p2-route-engine。先核对 git status 和日志，阅读 docs/dispatch/reports/p2-s1-route-engine.md 的 M4 恢复说明、docs/dispatch/HANDOFF_PROTOCOL.md、docs/dispatch/phase-2/README.md §6.9，以及 docs/03-phase2-route-fare-spec.md 中的「直通边界交接」裁定。原会话已按要求把 origin/integration/phase-2 快进到 5cbb642，M4 代码尚未改动。若跟踪引用已有新提交，先核对集成线再按派单合入。M1–M3 已交付，无需重做。
+
+在网络构建阶段识别合法交接。模式中相邻两个站实体之间无区段路径，且两站属于同一已登记的 StationComplex，该 ServicePattern 的 throughServiceId 所指记录的 boundaryStationId 是其中之一，两站运营商不同且均在该 ThroughService.operatorIds 中，才视为同一段乘车的边界交接。两站沿用数据提供的相等 StopOffset。保留两个停站实体及两侧实际区段，交接本身不产生区段、换乘或额外时间。跨边界的乘车段保留 throughServiceId 和乘车顺序下的运营商。无路径但不满足条件的模式应拒绝。区分无路径与路径歧义，沿用既有物理区段和普通换乘行为。不要新增数据字段或轨道区段。
+
+新增三类最小夹具测试：合规交接在 maxTransfers=0 时仍为一段 ride，断言停站、运营商顺序、实际区段和时长。同复合体但非该直通边界、不同复合体均不得通过缺口。优先查看 packages/route-engine/src/ride-path.ts、network.ts、itinerary.ts 和 tests/phase2-smoke.test.ts。只改 packages/route-engine/** 和本报告。无需更改共享契约、根配置或依赖。若出现契约缺口，记录到报告 ## Contract Requests 后停下。
+
+执行 pnpm --filter @senkiro/route-engine check 和 pnpm --filter @senkiro/route-engine test。若发现跨包行为风险，再做相应验证。记录实际命令、结果和覆盖范围。若真实 P2-D1 M2 仍未集成，明确标注夹具验证。全绿后将报告状态改为 READY_FOR_MERGE (M4)，完成一个英文 M4 提交，附 Co-authored-by: gemini-code-assist[bot] <176961590+gemini-code-assist[bot]@users.noreply.github.com>。核对提交白名单、工作树和 HEAD，不 push。
+```
