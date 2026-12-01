@@ -1,0 +1,240 @@
+/**
+ * One itinerary in the comparison grid (spec §6): headline duration without any clock
+ * time, transfers, operators, total fare or «fare cannot be determined» with the reason,
+ * transfer step-free status, the endpoint-differs warning and the data-nature label.
+ */
+import {
+  type ItineraryFare,
+  type Locale,
+  type RouteItinerary,
+  resolveLocalizedName,
+} from '@senkiro/contracts';
+import { formatTemplate, ProvenanceTag, safeLineColor } from '@senkiro/ui-kit';
+import type { CSSProperties } from 'react';
+import { type AtlasIndex, nameOf } from '../atlas/atlas-index.ts';
+import { formatYen } from './FareTree.tsx';
+import styles from './route.module.css';
+import type { RouteCopy } from './route-messages.ts';
+import { stationName } from './route-places.ts';
+import { formatHeadway, headlineMinutes, rideLegs } from './route-query.ts';
+
+export type FareView =
+  | { status: 'ready'; fare: ItineraryFare | null }
+  | { status: 'repricing' }
+  | { status: 'error'; error: string };
+
+export function durationText(itinerary: RouteItinerary, copy: RouteCopy): string {
+  return formatTemplate(copy.card.duration, {
+    min: String(Math.round(headlineMinutes(itinerary))),
+  });
+}
+
+/** «every M min» for one ride, «first train every M min» when there are more. */
+export function headwayText(itinerary: RouteItinerary, copy: RouteCopy): string {
+  const rides = rideLegs(itinerary);
+  const first = rides[0]?.headway ?? null;
+  if (first === null) {
+    return copy.card.headwayUnknown;
+  }
+  const template = rides.length > 1 ? copy.card.headwayFirst : copy.card.headwayAll;
+  return formatTemplate(template, { h: formatHeadway(first) });
+}
+
+export function stepFreeText(value: boolean | null, copy: RouteCopy): string {
+  return value === true
+    ? copy.card.stepFree.yes
+    : value === false
+      ? copy.card.stepFree.no
+      : copy.card.stepFree.unknown;
+}
+
+export function FareSummary({
+  view,
+  lang,
+  copy,
+}: {
+  view: FareView;
+  lang: Locale;
+  copy: RouteCopy;
+}) {
+  if (view.status === 'repricing') {
+    return (
+      <p className={styles.fareLine} data-fare-state="repricing" role="status">
+        {copy.seats.repricing}
+      </p>
+    );
+  }
+  if (view.status === 'error') {
+    return (
+      <p className={styles.fareLine} data-fare-state="error">
+        <strong>{copy.card.fareUnknown}</strong>
+        <span className={styles.fareReason}>
+          {formatTemplate(copy.seats.error, { error: view.error })}
+        </span>
+      </p>
+    );
+  }
+  const fare = view.fare;
+  if (fare === null) {
+    return (
+      <p className={styles.fareLine} data-fare-state="pending">
+        {copy.card.farePending}
+      </p>
+    );
+  }
+  if (fare.status === 'OK') {
+    return (
+      <p className={styles.fareLine} data-fare-state="priced">
+        <span className={styles.fareTotal} data-fare-total={fare.totalAmountYen}>
+          {formatYen(fare.totalAmountYen, lang, copy)}
+        </span>
+      </p>
+    );
+  }
+  return (
+    <p className={styles.fareLine} data-fare-state="unpriced" data-fare-status={fare.status}>
+      <strong className={styles.fareUnknown}>{copy.card.fareUnknown}</strong>
+      <span className={styles.fareReason}>
+        {copy.fare.status[fare.status]} ·{' '}
+        {formatTemplate(copy.state.reason, { reason: fare.statusReason })}
+      </span>
+    </p>
+  );
+}
+
+export interface ItineraryCardProps {
+  itinerary: RouteItinerary;
+  rank: number;
+  fare: FareView;
+  expanded: boolean;
+  detailId: string;
+  onToggle: () => void;
+  index: AtlasIndex | null;
+  lang: Locale;
+  copy: RouteCopy;
+  /** The station the user picked, when the origin / destination is a single station. */
+  pickedOrigin: string | null;
+  pickedDestination: string | null;
+}
+
+export function ItineraryCard({
+  itinerary,
+  rank,
+  fare,
+  expanded,
+  detailId,
+  onToggle,
+  index,
+  lang,
+  copy,
+  pickedOrigin,
+  pickedDestination,
+}: ItineraryCardProps) {
+  const range =
+    itinerary.duration.expectedMinutes !== null && itinerary.duration.maxMinutes !== null
+      ? formatTemplate(copy.card.range, {
+          min: String(Math.round(itinerary.duration.minMinutes)),
+          max: String(Math.round(itinerary.duration.maxMinutes)),
+        })
+      : null;
+  const differs = itinerary.warnings.filter((warning) => warning.code === 'endpoint-differs');
+  const originDiffers = pickedOrigin !== itinerary.originStationId;
+  const destinationDiffers = pickedDestination !== itinerary.destinationStationId;
+  return (
+    <article
+      className={styles.card}
+      data-itinerary-id={itinerary.id}
+      data-expanded={expanded}
+      data-step-free={String(itinerary.stepFree)}
+      aria-label={formatTemplate(copy.card.rank, { n: String(rank) })}
+    >
+      <header className={styles.cardHead}>
+        <span className={styles.rank}>{rank}</span>
+        <div className={styles.cardDuration}>
+          <strong data-duration="">{durationText(itinerary, copy)}</strong>
+          <span className={styles.headway}>
+            {lang === 'en'
+              ? `(${headwayText(itinerary, copy)})`
+              : `（${headwayText(itinerary, copy)}）`}
+          </span>
+          {range === null ? null : <span className={styles.range}>{range}</span>}
+        </div>
+      </header>
+      <ul className={styles.facts} aria-label={copy.card.operators}>
+        <li className={styles.fact}>
+          {itinerary.transfers === 0
+            ? copy.card.direct
+            : formatTemplate(copy.card.transfers, { n: String(itinerary.transfers) })}
+        </li>
+        {itinerary.operatorIds.map((id) => {
+          const operator = index?.operators.get(id);
+          const color = operator === undefined ? null : safeLineColor(operator.brandColor);
+          return (
+            <li
+              key={id}
+              className={styles.operator}
+              data-operator-id={id}
+              style={color === null ? undefined : ({ '--sk-op': color } as CSSProperties)}
+            >
+              {operator === undefined ? id : (nameOf(operator.names, lang) ?? id)}
+            </li>
+          );
+        })}
+        {itinerary.usesShinkansen ? <li className={styles.fact}>{copy.card.shinkansen}</li> : null}
+        {itinerary.requiresSurcharge ? (
+          <li className={styles.fact}>{copy.card.surcharge}</li>
+        ) : null}
+      </ul>
+      <FareSummary view={fare} lang={lang} copy={copy} />
+      <p className={styles.stepFree} data-step-free={String(itinerary.stepFree)}>
+        <span className={styles.stepFreeMark} aria-hidden="true" />
+        {stepFreeText(itinerary.stepFree, copy)}
+      </p>
+      {originDiffers || destinationDiffers || differs.length > 0 ? (
+        <div
+          className={styles.endpoints}
+          data-endpoint-differs={differs.length > 0 ? 'true' : 'false'}
+        >
+          {originDiffers ? (
+            <p>
+              {formatTemplate(copy.card.endpointFrom, {
+                station: stationName(index, itinerary.originStationId, lang),
+              })}
+            </p>
+          ) : null}
+          {destinationDiffers ? (
+            <p>
+              {formatTemplate(copy.card.endpointTo, {
+                station: stationName(index, itinerary.destinationStationId, lang),
+              })}
+            </p>
+          ) : null}
+          {differs.map((warning) => (
+            <p key={`${warning.code}-${warning.legIds.join()}`} className={styles.warnText}>
+              {resolveLocalizedName(warning.message, lang).text}
+            </p>
+          ))}
+        </div>
+      ) : null}
+      <footer className={styles.cardFoot}>
+        <span className={styles.nature} data-schedule-precision={itinerary.schedulePrecision}>
+          {copy.card.nature[itinerary.schedulePrecision]}
+        </span>
+        <ProvenanceTag
+          provenance={itinerary.provenance}
+          lang={lang}
+          schedulePrecision={itinerary.schedulePrecision}
+        />
+        <button
+          type="button"
+          className={styles.button}
+          aria-expanded={expanded}
+          aria-controls={detailId}
+          onClick={onToggle}
+        >
+          {expanded ? copy.card.collapse : copy.card.expand}
+        </button>
+      </footer>
+    </article>
+  );
+}

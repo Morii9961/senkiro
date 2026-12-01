@@ -24,6 +24,7 @@ import { pickFromFeature } from '../src/features/atlas/atlas-pick.ts';
 import {
   ATLAS_PALETTES,
   buildAtlasStyle,
+  HUB_MEMBER_LABEL_MINZOOM,
   labelExpression,
   onLineExpression,
 } from '../src/features/atlas/atlas-style.ts';
@@ -277,6 +278,36 @@ describe('offline MapLibre style', () => {
     );
     expect(byId.get('sk-hub-badge')).toBeDefined();
     expect(style.sources['sk-rail_segments']).toMatchObject({ type: 'geojson' });
+  });
+
+  it('keeps hub labels clear of station labels (Phase 1 follow-up §5.8-4)', () => {
+    const style = buildAtlasStyle({
+      theme: 'dark',
+      lang: 'en',
+      source: { kind: 'geojson', data: buildAtlasGeoJson(index) },
+      hiddenOperatorIds: [],
+      selection: {},
+      attribution: '',
+    });
+    const ids = style.layers.map((layer) => layer.id);
+    // Placed first (top of the stack), so station labels avoid the hub label.
+    expect(ids.indexOf('sk-hub-label')).toBeGreaterThan(ids.indexOf('sk-station-label-r3'));
+    expect(ids.indexOf('sk-hub-badge-text')).toBeGreaterThan(ids.indexOf('sk-station-label-r3'));
+    const layout = (id: string) =>
+      (style.layers.find((layer) => layer.id === id) as { layout?: Record<string, unknown> })
+        ?.layout ?? {};
+    expect(layout('sk-station-label-r1')['text-variable-anchor']).toEqual([
+      'left',
+      'right',
+      'top',
+      'bottom',
+    ]);
+    // Hub members (e.g. the seven Umeda stations) are unlabelled below z12 unless selected.
+    const r1 = JSON.stringify(layout('sk-station-label-r1')['text-field']);
+    expect(r1).toContain('"step",["zoom"]');
+    expect(r1).toContain(HUB_COMPLEX_IDS.umeda);
+    expect(r1).toContain(`,${HUB_MEMBER_LABEL_MINZOOM},`);
+    expect(JSON.stringify(layout('sk-station-label-r2')['text-field'])).not.toContain('complex_id');
   });
 
   it('resolves labels with the contract fallback order', () => {

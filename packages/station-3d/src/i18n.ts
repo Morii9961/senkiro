@@ -60,6 +60,11 @@ const STRINGS = {
   arrival: { 'zh-CN': '到达', ja: '到着', en: 'Arrival' },
   to: { 'zh-CN': '终点', ja: '到着', en: 'To' },
   choosePlace: { 'zh-CN': '选择地点…', ja: '場所を選択…', en: 'Choose a place…' },
+  routePrefillIgnored: {
+    'zh-CN': '链接中的换乘起终点不属于本站模型，已忽略。',
+    ja: 'リンクの乗換の出発地・目的地はこの駅のモデルにないため、無視しました。',
+    en: 'The transfer endpoints in the link are not part of this station model, so they were ignored.',
+  },
   standardMode: { 'zh-CN': '标准', ja: '標準', en: 'Standard' },
   elevatorMode: { 'zh-CN': '只走电梯', ja: 'エレベーターのみ', en: 'Elevators only' },
   publicAccess: {

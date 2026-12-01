@@ -3,7 +3,8 @@
 > **阶段目标**：零商业 API 下跑通关西多社门到门方案比较（四种排序）、直通分段计费、可展开的费用拆解树和方案卡 → 站内 3D/2D 换乘导览一键跳转。  
 > **集成基线分支**：`integration/phase-2`（基于 `origin/main@cca0715`），主控工作树 `E:\SENKIRO\worktrees\integration-phase-2`  
 > **技术规范**：[docs/03-phase2-route-fare-spec.md](../../03-phase2-route-fare-spec.md)（契约增补登记于 [01-domain-contract §7.3](../../01-domain-contract-v1.0.md)）  
-> **交接总规程**：[HANDOFF_PROTOCOL.md](../HANDOFF_PROTOCOL.md)
+> **交接总规程**：[HANDOFF_PROTOCOL.md](../HANDOFF_PROTOCOL.md)  
+> **总控交接（2026-12-01）**：Claude 周额度将尽，`P2-Coord` 交给 Gemini，启动提示词见 [P2-COORD-HANDOFF-GEMINI.md](./P2-COORD-HANDOFF-GEMINI.md)。
 
 ---
 
@@ -37,10 +38,10 @@ flowchart LR
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Wave 0 | **P2-Coord** | Claude（主控） | `integration/phase-2` | `E:\SENKIRO\worktrees\integration-phase-2` | `docs/**` | ✅ 已发布 | [规范](../../03-phase2-route-fare-spec.md) |
 | Wave 0 | **P2-W0** | GPT / Codex | `feat/p2-w0-contracts` | `E:\Workteree\SENKIRO\p2-w0-contracts` | `packages/contracts/**`；`packages/station-3d/package.json`；`packages/station-3d/src/route-core.ts`；`packages/station-3d/tests/route-core.test.ts`；`docs/dispatch/reports/p2-w0-contracts.md` | ✅ 已合并验收（`76fd655`，全仓 619/619） | [brief](./p2-w0-contracts-brief.md) · [报告](../reports/p2-w0-contracts.md) |
-| Wave 0→1 | **P2-D1** `[REP-02]` | GPT / Codex（开启网页搜索） | `feat/p2-d1-kansai-data` | `E:\Workteree\SENKIRO\p2-d1-kansai-data` | `packages/data-kansai/**`；`packages/data-pipeline/**`；`pnpm-lock.yaml`（仅自身依赖变化）；`docs/dispatch/reports/p2-d1-kansai-data.md` | 🔄 M1 已合入（`3a58591`），M2 进行中 | [brief](./p2-d1-kansai-data-brief.md) |
-| Wave 1 | **P2-S1** | GPT / Codex | `feat/p2-route-engine` | `E:\Workteree\SENKIRO\p2-route-engine` | `packages/route-engine/**`（新包）；`pnpm-lock.yaml`（仅新包依赖）；`docs/dispatch/reports/p2-s1-route-engine.md` | ✅ 已合并验收（`ca83558`，全仓 692/692） | [brief](./p2-s1-route-engine-brief.md) · [报告](../reports/p2-s1-route-engine.md) |
-| Wave 1 | **P2-S2** `[REP-03]` | GPT / Codex | `feat/p2-kansai-fares` | `E:\Workteree\SENKIRO\p2-kansai-fares` | `packages/fare-engine/**`；`docs/dispatch/reports/p2-s2-kansai-fares.md`；CR-01 特批：`packages/contracts/src/fare.ts`、`packages/contracts/src/route-worker.ts`、`packages/contracts/tests/surcharge-tiers.test.ts`（仅限 §6.5 范围） | 🔄 进行中（CR-01 已合入 `c9f4f67`） | [brief](./p2-s2-kansai-fares-brief.md) |
-| Wave 1 | **P2-S3** | Claude | `feat/p2-route-ui` | `E:\Workteree\SENKIRO\p2-route-ui` | `apps/web/**`（Worker 入口文件除外，见 brief）；`packages/ui-kit/**`；`packages/station-3d/**`（`package.json` 与 `src/route-core.ts` 除外）；`pnpm-lock.yaml`（仅自身依赖）；`docs/dispatch/reports/p2-s3-route-ui.md` | 🔄 已派单 | [brief](./p2-s3-route-ui-brief.md) |
+| Wave 0→1 | **P2-D1** `[REP-02]` | GPT / Codex（开启网页搜索） | `feat/p2-d1-kansai-data` | `E:\Workteree\SENKIRO\p2-d1-kansai-data` | `packages/data-kansai/**`；`packages/data-pipeline/**`；`pnpm-lock.yaml`（仅自身依赖变化）；`docs/dispatch/reports/p2-d1-kansai-data.md` | 🔄 M1 已合入（`3a58591`），M2 直通边界已裁定（§6.9） | [brief](./p2-d1-kansai-data-brief.md) |
+| Wave 1 | **P2-S1** | GPT / Codex | `feat/p2-route-engine` | `E:\Workteree\SENKIRO\p2-route-engine` | `packages/route-engine/**`（新包）；`pnpm-lock.yaml`（仅新包依赖）；`docs/dispatch/reports/p2-s1-route-engine.md` | ✅ 已合并验收（`ca83558`，全仓 692/692）；追加 M4 直通边界交接（§6.9） | [brief](./p2-s1-route-engine-brief.md) · [报告](../reports/p2-s1-route-engine.md) |
+| Wave 1 | **P2-S2** `[REP-03]` | GPT / Codex | `feat/p2-kansai-fares` | `E:\Workteree\SENKIRO\p2-kansai-fares` | `packages/fare-engine/**`；`docs/dispatch/reports/p2-s2-kansai-fares.md`；CR-01 特批：`packages/contracts/src/fare.ts`、`packages/contracts/src/route-worker.ts`、`packages/contracts/tests/surcharge-tiers.test.ts`（仅限 §6.5 范围） | ✅ 已合并验收（`19e738e`，全仓 913/913；Osaka Metro 兜底补丁待交） | [brief](./p2-s2-kansai-fares-brief.md) · [报告](../reports/p2-s2-kansai-fares.md) |
+| Wave 1 | **P2-S3** | Claude | `feat/p2-route-ui` | `E:\Workteree\SENKIRO\p2-route-ui` | `apps/web/**`（Worker 入口文件除外，见 brief）；`packages/ui-kit/**`；`packages/station-3d/**`（`package.json` 与 `src/route-core.ts` 除外）；`pnpm-lock.yaml`（仅自身依赖）；`docs/dispatch/reports/p2-s3-route-ui.md` | ✅ 已合并验收（`bd9526c`，全仓 738/738 + E2E 91/91） | [brief](./p2-s3-route-ui-brief.md) · [报告](../reports/p2-s3-route-ui.md) |
 | Wave 2 | **P2-W2** | Claude | `feat/p2-w2-exit-gate` | `E:\Workteree\SENKIRO\p2-w2-exit-gate` | `apps/web/**`；`packages/local-db/**`（仅 §3 第 1 项）；Wave 1 各包的缺陷修复须主控逐项特批；`pnpm-lock.yaml`；`docs/dispatch/reports/p2-w2-exit-gate.md` | ⏸ 等 Wave 1 | [brief](./p2-w2-exit-gate-brief.md) |
 
 > **模型安排（2026-11-30）**：Gemini 本周已无额度，Phase 2 不派 Gemini。Codex 承担 `P2-W0`、`P2-D1`、`P2-S1`、`P2-S2`，同一时间最多开两个 Codex 窗口：Wave 0 为 `P2-W0` + `P2-D1`；`P2-W0` 合入后开 `P2-S1`（`P2-D1` 继续）；`P2-D1` 交付后再开 `P2-S2`（若 Codex 余量充足可提前并行）。Claude 承担 `P2-S3`、`P2-W2` 与主控，`P2-S3` 在 `P2-W0` 合入后即开。
@@ -150,3 +151,28 @@ git -C "E:\SENKIRO" worktree add -b feat/p2-route-ui "E:\Workteree\SENKIRO\p2-ro
 - **`P2-S2` CR-01** → `c9f4f67`（来源 `feat/p2-kansai-fares@6b2fb2a`）。只改特批的 `fare.ts`、`route-worker.ts` 与新测试文件：增加 `hinotori_regular`、`hinotori_premium`，保留 `hinotori`。
 - 主控在 `c9f4f67` 以 `TURBO_FORCE=true` 复跑：Biome 376 文件 0 错 0 警，**11 个项目** typecheck / build 通过，全仓 **692/692**（`contracts` 167、`data-kansai` 48、`route-engine` 40，其余同前）；`data:build` 重跑后 `git status` 无变化；`route-engine` 基准（864 站合成网络）索引构建 46.8 ms，单站查询 p95 1.37 ms，商圈查询 p95 12.28 ms，达到 §3.5。真实数据路由与浏览器 Worker 待 `P2-D1` M2 与 `P2-W2`。
 - **给 `P2-S2` 的提示（Osaka Metro）**：Osaka Metro 按运价计算キロ站对表计价，而上述 44 个区段的 `operatingKm` 为 `null`。运价包应直接使用官方别表 2 的站对运价计算キロ（经 `pricingUnits` 提供距离），可在 `fare-engine` 内调整引擎，使提供 `pricingUnits` 的规则包不再要求每条腿都有 `operatingKm`；任何拿不到站对值的组合仍须返回非 `OK`。
+
+### 6.7 `P2-S3` 合入核验（2026-12-01 · 主控 Claude）
+
+- 合入点 `bd9526c`（`--no-ff`，来源 `feat/p2-route-ui@6f68461`）。40 个文件全部落在 `ownedPaths`；未创建 `apps/web/src/workers/**`，未改 `station-3d` 的 `package.json` 与 `src/route-core.ts`；无二进制、无依赖与锁文件变化；截图留在工作树的已忽略目录，未入库。
+- 抽查：界面文案只用「换乘无台阶 / 换乘无台阶信息未核实 / 换乘有台阶」，没有「全程无台阶」；换乘预留三语均写「估算，非实测步行时间」；演示数据经 `window.__SENKIRO_ROUTE_PREVIEW__` 注入后才懒加载 `preview-port.ts`，报价标 `isSyntheticTariff: true` 与「演示数据」；`<StationExplorer />` 只新增可选 `routeFromId` / `routeToId` 与 `data-route-prefill`，未删任何 `data-*` / ARIA；附加费文案经 `surchargeLabel()` 读取，非穷举并有原值兜底。
+- 主控目视自检截图：方案对比（演示数据横幅醒目，时长「约 N 分（每 M 分一班）」）、梅田站内导览（打开即显示预填路线与连续红线）。
+- 主控在 `bd9526c` 以 `TURBO_FORCE=true` 复跑：Biome 399 文件 0 错 0 警，11 个项目 typecheck / build 通过，全仓 **738/738**（`web` 161、`station-3d` 139）；Playwright **91/91**（4.6 分钟，端口 27433；Chromium 硬件 GPU、SwiftShader、Firefox、WebKit 四种配置），入口块 179.6 kB gzip（`P2-S3` 自报，预算 200 kB）。
+- 移交事项：
+  1. **→ `P2-S2`**：界面从方案运价的附加费组件反推当前座席选择，所以每个已选附加产品必须是独立的 `kind: 'surcharge'` 组件，且其 `quote.request.surchargeType` 等于该产品（规范 §5.4 第 2 条已要求「每个成员一个组件」）。
+  2. **→ `P2-W2`**：商圈目录不在 Worker 协议里，Web 端经主线程 `loadAreas` 读取，接线时取 `kansaiRouteNetwork.areas`；Worker 接线示例见 `P2-S3` 报告 §5.1；页脚仍写「Phase 1 预览：票价、时刻与运行情报尚未接入」，接入真实 Worker 后须改为如实描述（运价与时刻已接入、时刻为发车间隔估算）。
+
+### 6.8 `P2-S2` 合入核验（2026-12-01 · 主控 Claude）
+
+- 合入点 `19e738e`（`--no-ff`，来源 `feat/p2-kansai-fares@ccd14e2`）。3 个里程碑提交均带署名行；18 个文件全部落在 `packages/fare-engine/**` 与报告内，无二进制与依赖变化。
+- 抽查：黄金用例集中在 `tests/golden/kansai/cases.ts`，每组用例绑定运营商官方运賃表 / 料金页 URL 与取得日期；引擎只对声明 `pricingDistance: 'station_pair'` 的规则包（Osaka Metro）放宽「每条腿须有营业キロ」检查，JR 等其他包仍按轨道营业キロ并在缺失时 `MISSING_DATA`；单位距离为 0 时引擎拒绝报价。
+- 主控在 `19e738e` 以 `TURBO_FORCE=true` 复跑：Biome 413 文件 0 错 0 警，11 个项目 typecheck / build 通过，全仓 **913/913**（`fare-engine` 220，含真实关西数据 110 例有价与 22 例未计价对账）。本单元不改界面，未跑 E2E。
+- **补丁（不阻断合入，交 `P2-S2` 追加一个提交）**：`packs/kansai/private.ts` 的 Osaka Metro `pricingUnits` 在站对表查不到时用 `billedPath.totalOperatingKm` 兜底。Osaka Metro 按运价计算キロ计价，站对缺失时不得改用轨道营业キロ，应返回空单位（引擎随即 `MISSING_DATA`），并补一个单测覆盖「站对缺失但轨道营业キロ存在」的组合。
+- Morii 抽查 10 例的清单见 `docs/dispatch/reports/p2-s2-kansai-fares.md`（Exit Gate 2 第 4 项）。
+
+### 6.9 `P2-D1` M2 阻塞裁定：直通边界的两个车站实体（2026-12-01 · 主控 Claude）
+
+- 来源 `feat/p2-d1-kansai-data@ec32124`（`BLOCKED`）。M2 已登记 82 个单向服务模式、31 条 `ServiceFrequency`、3 个商圈（ひのとり用 CR-01 两档），另有 51 个服务方向的发车间隔待核实。阻塞点：四组直通的边界站各有两个车站实体，轨道区段在两者之间断开，`route-engine` 只沿区段寻路，无法让直通模式跨过边界。
+- **裁定：由 `route-engine` 按规则识别「边界交接」，不新增轨道区段、不新增数据字段、不改契约**（规则见规范 §3.1）。`P2-D1` 把直通模式的停站写成两个边界实体相邻、`StopOffset` 相等，并把数据包测试「相邻停站都有区段路径」按同一规则放宽，仅限这四处。
+- **`route-engine` 改动交 `P2-S1` 追加 M4**（Codex，原工作树 `E:\Workteree\SENKIRO\p2-route-engine`）：先 `git merge origin/integration/phase-2`，在网络构建中实现边界交接规则与单测（合规交接、同复合体但非直通边界、不同复合体三类），报 `READY_FOR_MERGE (M4)`。
+- `P2-D1` 继续 M2 剩余数据（51 个服务方向能核实多少做多少，核实不了的不建 `HeadwayBand`）与 M3。
