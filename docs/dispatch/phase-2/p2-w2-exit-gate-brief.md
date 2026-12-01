@@ -16,6 +16,8 @@
 - `P2-S3`（README §6.7）：商圈目录走主线程 `loadAreas`，接 `kansaiRouteNetwork.areas`；Worker 接线示例见 `docs/dispatch/reports/p2-s3-route-ui.md` §5.1；页脚「Phase 1 预览：票价、时刻与运行情报尚未接入」须改为如实描述。
 - `P2-D1`（README §6.6）：Osaka Metro 谷町 / 四つ橋 / 堺筋三线 44 个区段 `operatingKm` 为 `null`（经批准）；涉及这些线路的运价依赖 `P2-S2` 用站对运价计算キロ计价。
 - `P2-S1`（README §6.6）：基准只在合成网络上跑过；真实数据路由与性能在 M2 复测。
+- `P2-S2`（README §6.8）：Morii 抽查 10 例黄金用例的清单在其报告中；Osaka Metro 站对缺失兜底补丁须已合入。
+- `P2-D1` / `P2-S1`（README §6.9）：四组直通依赖 `route-engine` 的边界交接规则（`P2-S1` M4）；部分服务方向发车间隔未核实，界面须如实显示「间隔未知」。
 
 ## 📋 一键复制启动提示词
 

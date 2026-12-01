@@ -444,6 +444,7 @@ export type RouteWorkerResponse =
   - `timetable`：标准最早到达，标签为时刻；仅用于本地层与测试夹具。
   - `frequency`：标签为三元组 `[min, expected, max]` 分钟；上车等待取 `[0, headway/2, headway]`（按 §2.4 `any_time` 或出发时刻所在的间隔带）；`expected`/`max` 遇到未知间隔变为 `null` 并在比较时排在已知值之后。
 - 直通识别：同一 `ServicePattern` 跨越 `ThroughService` 边界时是一段乘车，不计换乘；`RouteRideLeg.operatorIds` 列出全部运营商。
+- **直通边界交接（2026-12-01 主控裁定，回应 `P2-D1` M2）**：四组直通的边界站在数据里各有两个车站实体（如阪急与 Osaka Metro 的天神橋筋六丁目），轨道区段在两者之间断开。不新增任何轨道区段，也不新增数据字段；`route-engine` 按以下规则把服务模式中相邻的两站识别为「边界交接」：两站之间没有区段路径、属于同一 `StationComplex`、该模式的 `throughServiceId` 所指 `ThroughService.boundaryStationId` 是其中之一、两站运营商不同且都在 `ThroughService.operatorIds` 内。交接不计换乘、不产生区段、不加时间（两站的 `StopOffset` 相等）；`stopStationIds` 保留两个实体，运价按运营商在此处分段。不满足全部条件的断开一律仍判为无效模式。
 - 商圈 / 复合体展开：起终点展开为成员站；每个成员起点至少保留一条最优方案（可达且不超过 `maxTransfers` 时），使梅田 → 四条能同时出现 JR / 阪急 / 京阪 / 新干线方案；最终去重后截到 `maxItineraries`。
 - 帕累托：每对（起点站，终点站）保留 `(expectedMinutes, transfers, requiresSurcharge)` 上的非支配解。
 
