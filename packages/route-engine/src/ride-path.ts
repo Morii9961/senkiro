@@ -1,4 +1,11 @@
-import type { ServicePattern, SkId, TrackGraph, TrackSegment } from '@senkiro/contracts';
+import type {
+  ServicePattern,
+  SkId,
+  StationComplex,
+  ThroughService,
+  TrackGraph,
+  TrackSegment,
+} from '@senkiro/contracts';
 
 type StationId = SkId<'station'>;
 type LineId = SkId<'line'>;
@@ -8,11 +15,28 @@ export interface RideSection {
   segments: readonly TrackSegment[] | null;
   firstLine: LineId | undefined;
   lastLine: LineId | undefined;
+  boundaryHandoff: boolean;
+  hasTrack: boolean;
 }
 
-export function buildRidePathIndex(trackGraph: TrackGraph) {
+type StopPath =
+  | { kind: 'unique'; segments: TrackSegment[] }
+  | { kind: 'ambiguous' }
+  | { kind: 'disconnected' };
+
+type PatternStep =
+  | { kind: 'unique'; segments: TrackSegment[] }
+  | { kind: 'ambiguous' }
+  | { kind: 'handoff' };
+
+export function buildRidePathIndex(
+  trackGraph: TrackGraph,
+  complexes: ReadonlyMap<SkId<'complex'>, StationComplex>,
+  throughServices: ReadonlyMap<SkId<'through'>, ThroughService>,
+) {
   const lines = new Map(trackGraph.lines.map((line) => [line.id, line]));
   const stations = new Map(trackGraph.stations.map((station) => [station.id, station]));
+  const patternStepCache = new Map<SkId<'service'>, PatternStep[] | null>();
   const adjacency = new Map<StationId, { to: StationId; segment: TrackSegment }[]>();
   for (const segment of trackGraph.segments) {
     for (const [from, to] of [
@@ -46,13 +70,9 @@ export function buildRidePathIndex(trackGraph: TrackGraph) {
         : undefined;
   }
 
-  function betweenStops(
-    from: StationId,
-    to: StationId,
-    pattern: ServicePattern,
-  ): TrackSegment[] | null {
+  function betweenStops(from: StationId, to: StationId, pattern: ServicePattern): StopPath {
     if (from === to) {
-      return [];
+      return { kind: 'unique', segments: [] };
     }
     const onPattern = (segment: TrackSegment) =>
       segment.railLineIds.some((id) => pattern.railLineIds.includes(id));
@@ -77,7 +97,7 @@ export function buildRidePathIndex(trackGraph: TrackGraph) {
     while (station !== from) {
       const edge = previous.get(station);
       if (edge === undefined) {
-        return null;
+        return { kind: 'disconnected' };
       }
       path.push(edge.segment);
       station = edge.from;
@@ -96,7 +116,7 @@ export function buildRidePathIndex(trackGraph: TrackGraph) {
             continue;
           }
           if (edge.to !== root && stationsOnPath.has(edge.to)) {
-            return null;
+            return { kind: 'ambiguous' };
           }
           if (!checked.has(edge.to)) {
             checked.add(edge.to);
@@ -105,32 +125,109 @@ export function buildRidePathIndex(trackGraph: TrackGraph) {
         }
       }
     }
-    return path.reverse();
+    return { kind: 'unique', segments: path.reverse() };
   }
 
-  function sections(pattern: ServicePattern, stops: readonly StationId[]): RideSection[] {
+  function isBoundaryHandoff(from: StationId, to: StationId, pattern: ServicePattern): boolean {
+    if (pattern.throughServiceId === null) {
+      return false;
+    }
+    const through = throughServices.get(pattern.throughServiceId);
+    if (
+      through === undefined ||
+      (through.boundaryStationId !== from && through.boundaryStationId !== to)
+    ) {
+      return false;
+    }
+    const fromStation = stations.get(from);
+    const toStation = stations.get(to);
+    if (
+      fromStation === undefined ||
+      toStation === undefined ||
+      fromStation.operatorId === toStation.operatorId ||
+      !through.operatorIds.includes(fromStation.operatorId) ||
+      !through.operatorIds.includes(toStation.operatorId)
+    ) {
+      return false;
+    }
+    const complexId = fromStation.stationComplexId;
+    if (complexId === null || toStation.stationComplexId !== complexId) {
+      return false;
+    }
+    const complex = complexes.get(complexId);
+    return complex?.stationIds.includes(from) === true && complex.stationIds.includes(to);
+  }
+
+  function resolvePatternSteps(pattern: ServicePattern): PatternStep[] | null {
+    const cached = patternStepCache.get(pattern.id);
+    if (cached !== undefined) {
+      return cached;
+    }
+    const steps: PatternStep[] = [];
+    for (let index = 0; index + 1 < pattern.stopStationIds.length; index++) {
+      const from = pattern.stopStationIds[index];
+      const to = pattern.stopStationIds[index + 1];
+      if (from === undefined || to === undefined) {
+        continue;
+      }
+      const path = betweenStops(from, to, pattern);
+      if (path.kind === 'disconnected') {
+        if (!isBoundaryHandoff(from, to, pattern)) {
+          patternStepCache.set(pattern.id, null);
+          return null;
+        }
+        steps.push({ kind: 'handoff' });
+      } else {
+        steps.push(path);
+      }
+    }
+    patternStepCache.set(pattern.id, steps);
+    return steps;
+  }
+
+  function sections(pattern: ServicePattern, stops: readonly StationId[]): RideSection[] | null {
+    const patternSteps = resolvePatternSteps(pattern);
+    if (patternSteps === null) {
+      return null;
+    }
     let patternIndex = -1;
     let previousStation: StationId | undefined;
     const result: RideSection[] = [];
     for (const station of stops) {
       const nextIndex = pattern.stopStationIds.indexOf(station, patternIndex + 1);
       if (previousStation !== undefined) {
-        const mandatoryStops =
-          patternIndex >= 0 && nextIndex > patternIndex
-            ? pattern.stopStationIds.slice(patternIndex + 1, nextIndex)
-            : [];
-        const via = [...mandatoryStops, station];
-        const segments: TrackSegment[] = [];
-        let from = previousStation;
-        let complete = true;
-        for (const to of via) {
-          const part = betweenStops(from, to, pattern);
-          if (part === null) {
-            complete = false;
-            break;
+        let stepsToApply: PatternStep[];
+        if (patternIndex >= 0 && nextIndex > patternIndex) {
+          stepsToApply = patternSteps.slice(patternIndex, nextIndex);
+        } else {
+          const fallback = betweenStops(previousStation, station, pattern);
+          if (fallback.kind === 'disconnected') {
+            if (!isBoundaryHandoff(previousStation, station, pattern)) {
+              return null;
+            }
+            stepsToApply = [{ kind: 'handoff' }];
+          } else {
+            stepsToApply = [fallback];
           }
-          segments.push(...part);
-          from = to;
+        }
+        const segments: TrackSegment[] = [];
+        let complete = true;
+        let boundaryHandoff = false;
+        let hasTrack = false;
+        for (const step of stepsToApply) {
+          if (step.kind === 'handoff') {
+            boundaryHandoff = true;
+          } else if (step.kind === 'ambiguous') {
+            complete = false;
+            hasTrack = true;
+          } else {
+            if (complete) {
+              segments.push(...step.segments);
+            }
+            if (step.segments.length > 0) {
+              hasTrack = true;
+            }
+          }
         }
         const first = segments[0];
         const last = complete ? segments.at(-1) : undefined;
@@ -142,6 +239,8 @@ export function buildRidePathIndex(trackGraph: TrackGraph) {
               : segmentLine(first, pattern),
           lastLine:
             last === undefined ? endpointLine(station, pattern) : segmentLine(last, pattern),
+          boundaryHandoff,
+          hasTrack,
         });
       }
       patternIndex = nextIndex;
