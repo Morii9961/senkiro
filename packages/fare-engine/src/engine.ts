@@ -195,12 +195,19 @@ export function calculateFareQuote(
     if (outcome.status !== 'OK') {
       return reject(outcome.status, outcome.statusReason);
     }
+    const hasPublishedPricingDistance =
+      'pricingDistance' in pack &&
+      pack.pricingDistance === 'station_pair' &&
+      pack.pricingUnits !== undefined;
     if (
-      billedPath?.totalOperatingKm == null ||
-      billedPath.legs.some(({ operatingKm }) => operatingKm === null)
+      billedPath === null ||
+      (!hasPublishedPricingDistance &&
+        (billedPath.totalOperatingKm === null ||
+          billedPath.legs.some(({ operatingKm }) => operatingKm === null)))
     ) {
       return reject('MISSING_DATA', 'Billing path operating distance is unavailable.');
     }
+
     const billing = { ...context, billedPath };
     const validity = pack.computeValidityAndStopover?.(billing);
     fields.validityDays = validity?.validityDays ?? null;

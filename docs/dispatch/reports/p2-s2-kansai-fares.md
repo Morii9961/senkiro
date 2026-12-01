@@ -11,7 +11,7 @@
 本轮只修改 fare-engine 和本报告。
 
 - [x] M1 · JR 规则包与夹具测试。
-- [ ] M2 · 私铁、地铁和附加费。已确认近铁特别车厢两档价格及其购买条件，见下方契约申请。
+- [x] M2 · 六家普通运价、四处连络计价规则和座席附加费。
 - [ ] M3 · 方案运价与黄金对账。尚无黄金用例。P2-D1 M1 已合入。
 
 ## M1 · JR 规则核实（规范 §5.3）
@@ -22,10 +22,20 @@
 - 京阪神 JR 改定于 2025-04-01 实施。普通运价按 2025-04-01 至 2026-03-13、2026-03-14 起的规则版本登记，已核实的价格表相同。截至 2026-11-30，尚未在核对的运营商资料中发现覆盖集 JR 普通运价于 2026 年 12 月改定的公告。 [JR 西日本改定公告](https://www.westjr.co.jp/press/article/2024/05/page_25166.html) · [2026 年规则修订](https://www.jr-odekake.net/ticket/guide/assets/pdf/stipulation/2026/passenger_business_rules0227.pdf)
 - 京阪 2025-10-01 实施普通运价改定并取消原先单收的无障碍费。近铁现行官方表标为 2026-03-14。其余私铁、地铁的票种条款与价格版次将在 M2 按运营商登记。 [京阪运价改定](https://www.keihan.co.jp/traffic/unchinkaitei_2025/) · [近铁价表索引](https://www.kintetsu.co.jp/gyoumu/kippu/eigyoukirotei.html)
 
+## M2 · 六家普通运价、直通边界和附加费
+
+- 普通运价采用运营商的成人单程表。阪急表含 2023-04-01 起的无障碍费，京阪现行表自 2025-10-01，阪神采用 2026-03-14 规则版，近铁普通运价表自 2023-04-01、现行合订本为 2026-03-14，Osaka Metro 别表 2 为 2025-01-19 版，京都市营地铁采用 2025-10-01 指南。单社通常成人储值 IC 与纸票使用同一普通基准的金额表，月度优惠、特殊 IC、其他商品和跨社折扣不使用这个基准作推定。 [阪急](https://www.hankyu.co.jp/traveler/01_ryoryaku.pdf) · [京阪](https://www.keihan.co.jp/traffic/ticket/information/terms/assets/pdf/terms-003-01_20251001.pdf) · [阪神](https://www.hanshin.co.jp/ticket/yakkan/pdf/hanshin-passenger.pdf) · [近铁](https://www.kintetsu.co.jp/gyoumu/kippu/pdf/kirotei_20260314.pdf) · [Osaka Metro](https://subway.osakametro.co.jp/guide/fare/fare/price.php) · [京都市营地铁](https://www2.city.kyoto.lg.jp/kotsu/webguide/ja/fare/fare_tika.html)
+- Osaka Metro 以别表 2 的距离与区数对应站对，项目 ID 排序后登记 71 站、2,481 个站对和 6 个特殊区数。已核对 PDF 文字层坐标、重复站名的行列值一致性、四个公告留空的位置及三个实际 `operatingKm: null` 的路径。 `pricingUnits` 提供运价计算キロ，物理里程保留 `null`。 [Osaka Metro 别表 2](https://subway.osakametro.co.jp/guide/libray/unsoyakan/20250119_ryokakueigyoukisoku_bessi.pdf)
+- 天神橋筋六丁目的指定短距离站对两社各减 10 日元，纸质连络券和储值 IC 适用。纸票销售范围内其他已核实的站对按两社普通运价；未确认的 IC 组合拒绝。 [阪急连络运输规则](https://www.hankyu.co.jp/traveler/12_renraku.pdf) · [Osaka Metro 相互直通](https://subway.osakametro.co.jp/guide/fare/various_fares/mutual_price/price_sogo.php/1000)
+- 竹田与御陵分别按京都市公布的站对折扣。大阪難波依阪神连络运输规则第 7 条及别表 1 第 4 号处理符合范围的普通纸票。直通条件无法确认的组合保留未计价。 [京都市连络运价](https://www.city.kyoto.lg.jp/kotsu/page/0000240757.html) · [阪神连络运输规则](https://www.hanshin.co.jp/ticket/yakkan/pdf/hanshin-contacttransportation.pdf)
+- 新干线指定席按 JR 东海的 2026、2027 年度季节表，はるか指定席按已核实的 2026 年度表处理。新干线单笔报价可用 `pack:nozomi`、`pack:hikari`、`pack:kodama` 表明列车类别。方案取乘车段的列车类别。东海道新干线普通储值 IC 仍拒绝。 [JR 东海季节日历](https://railway.jr-central.co.jp/ticket-rule/cjr-regulation/_pdf/000045169.pdf) · [JR 西日本 2026 年度季节日历](https://www.jr-odekake.net/ticket/guide/ebook/pages/pageindices/index52.html)
+
 ## 实际执行的验证
 
 - `pnpm install --offline --frozen-lockfile` · 默认沙箱尝试因工作树不可写返回 `EPERM`，获准后在同一路径重跑，退出码 0，离线安装 11 个工作区项目的锁定依赖。
 - M1 合并集成后重跑离线安装，退出码 0，共 12 个工作区项目。M1 的 `pnpm --filter @senkiro/fare-engine check` 通过，`pnpm --filter @senkiro/fare-engine test` 通过（53 例）。全仓验证留在本轮 M3。
+
+- M2 的包级 `check`、`test` 通过（75 例）。
 
 ## Contract Requests
 
@@ -44,4 +54,4 @@
 
 ## 后续工作
 
-继续 M2 的六家运价、四处直通与附加费，之后做 M3 和真实数据黄金对账。
+继续 M3 的方案汇总、附加产品逐项回读与真实数据黄金对账。
