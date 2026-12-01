@@ -78,6 +78,30 @@ const keihanAddition = fareRule(
   'Include the addition for each applicable Oto or Nakanoshima fare section.',
   '2025-10-01',
 );
+const keihanSpecificSource = officialSource(
+  'keihan-specific-ordinary-fares',
+  '京阪電気鉄道',
+  '特定運賃 成人普通運賃',
+  'https://www.keihan.co.jp/traffic/ticket/information/identify.html',
+);
+kansaiPrivateSources.push(keihanSpecificSource);
+const keihanSpecific = fareRule(
+  'keihan-specific-ordinary-fare',
+  'keihan',
+  'specific_section',
+  keihanSpecificSource,
+  '京阪 普通券の特定運賃',
+  'Use the published special adult ordinary fare for the station pair.',
+  '2025-10-01',
+);
+const keihanSpecificYen = new Map([
+  ['京橋', 180],
+  ['千林', 240],
+  ['大和田', 320],
+  ['枚方市', 400],
+]);
+const keihanSpecificTag = 'keihan-specific:';
+
 const hanshinAddition = fareRule(
   'hanshin-namba-addition',
   'hanshin',
@@ -163,7 +187,7 @@ const tariffs: Tariff[] = [
       'Adult ordinary fare for the Keihan or Otsu network.',
       '2025-10-01',
     ),
-    extraRules: [keihanAddition],
+    extraRules: [keihanAddition, keihanSpecific],
   },
   {
     scope: 'hanshin',
@@ -338,6 +362,12 @@ function createPack(tariff: Tariff, graph: TrackGraphIndex): RegionalFareRulePac
         disclaimer: null,
         lookupBaseFare({ operatingKm, fareZoneTags: tags }) {
           const km = isMetro || scope === 'kyoto-subway' ? operatingKm : Math.ceil(operatingKm);
+          const specific = tags.find((tag) => tag.startsWith(keihanSpecificTag));
+          const specificYen =
+            specific && keihanSpecificYen.get(specific.slice(keihanSpecificTag.length));
+          if (specificYen) {
+            return { status: 'OK', amountYen: specificYen, ruleId: keihanSpecific.ruleId };
+          }
           const zone = tags.find((tag) => tag.startsWith(metroZoneTag));
           const band = tags.includes(keishin) ? otsuBands : tariff.bands;
           const base = zone
@@ -430,6 +460,17 @@ function createPack(tariff: Tariff, graph: TrackGraphIndex): RegionalFareRulePac
         ? metroFareDistance(request.originStationId, request.destinationStationId)
         : undefined;
       const tags = pricingTags(billedPath, graph);
+      if (scope === 'keihan') {
+        const stations = [request.originStationId, request.destinationStationId].map(
+          (id) => graph.getStation(id)?.names.ja?.split('（')[0] ?? '',
+        );
+        if (stations.includes('大江橋')) {
+          const destination = stations.find((name) => keihanSpecificYen.has(name));
+          if (destination) {
+            tags.push(`${keihanSpecificTag}${destination}`);
+          }
+        }
+      }
       if (pair?.zone !== undefined) {
         tags.push(`${metroZoneTag}${pair.zone}`);
       }

@@ -9,22 +9,22 @@ import {
   lookupKansaiSurcharge,
 } from './surcharges.ts';
 
-/** Phase 2 supplies the regional rules and tariff data. */
+/** @deprecated Use createKansaiFarePacks with the installed TrackGraphIndex. */
 export function createKansaiPlaceholderPack(): RegionalFareRulePack {
   const status = 'UNSUPPORTED';
-  const reason = 'Kansai fare rules and tariffs are unavailable until Phase 2.';
+  const reason = 'Load the Phase 2 Kansai rules with createKansaiFarePacks.';
   return {
     id: 'kansai-placeholder',
     region: 'kansai',
     operatorScopes: [
       'jr-west',
+      'jr-central',
       'hankyu',
       'hanshin',
       'keihan',
       'kintetsu',
-      'nankai',
       'osaka-metro',
-      'kansai-private',
+      'kyoto-subway',
     ],
     ruleVersion: 'phase-2-placeholder',
     validFrom: null,
@@ -73,6 +73,6 @@ export function createKansaiFarePacks(graph: TrackGraphIndex): RegionalFareRuleP
       }
       return pack.precheck?.(context) ?? null;
     },
-    lookupSurcharge: ({ request, actualPath }) => lookupKansaiSurcharge(request, actualPath),
+    lookupSurcharge: ({ request, actualPath }) => lookupKansaiSurcharge(request, actualPath, graph),
   }));
 }

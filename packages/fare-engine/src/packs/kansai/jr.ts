@@ -265,8 +265,15 @@ export function createKansaiJrRulePack(graph: TrackGraphIndex): RegionalFareRule
     resolveRuleVersion(date) {
       return versions.find((version) => isWithinDates(date, version))?.ruleVersion ?? null;
     },
-    resolveRoutePreference({ routePreference }) {
-      return routePreference === 'shinkansen' ? { preferredLineIds: [centralLine] } : null;
+    resolveRoutePreference({ routePreference, originStationId, destinationStationId }) {
+      const shinkansenEndpoints = [centralKyoto, centralShinOsaka];
+      const usesCentralStation =
+        shinkansenEndpoints.includes(originStationId) ||
+        shinkansenEndpoints.includes(destinationStationId);
+      return routePreference === 'shinkansen' ||
+        (routePreference === 'shortest' && usesCentralStation)
+        ? { allowShinkansen: true, preferredLineIds: [centralLine] }
+        : null;
     },
     appliesTo: () => true,
     evaluate({ request, actualPath }) {

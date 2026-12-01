@@ -28,7 +28,26 @@ const hanshinSource = officialSource(
   'https://www.hanshin.co.jp/ticket/yakkan/pdf/hanshin-contacttransportation.pdf',
   '2025-01-19',
 );
-export const kansaiConnectionSources = [hankyuSource, hankyuPaper, kyotoSource, hanshinSource];
+const kyotoIc = officialSource(
+  'kyoto-subway-connection-ic',
+  '京都市交通局',
+  '市政のあらまし 交通事業',
+  'https://www2.city.kyoto.lg.jp/shikai/img/joho/kankobutsu/aramashi/R7/15.pdf#page=7',
+);
+const kintetsuIc = officialSource(
+  'kintetsu-connection-ic',
+  '近畿日本鉄道',
+  'IC乗車券利用規程',
+  'https://www.kintetsu.co.jp/gyoumu/ic/kitei.pdf?260108=#page=2',
+);
+export const kansaiConnectionSources = [
+  hankyuSource,
+  hankyuPaper,
+  kyotoSource,
+  kyotoIc,
+  kintetsuIc,
+  hanshinSource,
+];
 
 const rules = {
   hankyu: fareRule(
@@ -77,6 +96,10 @@ const rules = {
     '2025-01-19',
   ),
 };
+for (const rule of [rules.takeda, rules.misasagi]) {
+  rule.provenance.sourceIds.push(kyotoIc.id);
+}
+rules.takeda.provenance.sourceIds.push(kintetsuIc.id);
 export const kansaiConnectionRules = Object.values(rules);
 
 type Portion = { operatorId: SkId<'operator'>; from: SkId<'station'>; to: SkId<'station'> };
@@ -172,7 +195,6 @@ export function kansaiConnection(
   if (
     matches(kintetsu, 'kintetsu-takeda') &&
     matches(subway, 'kyoto-subway-takeda') &&
-    ticketType === 'ordinary_paper' &&
     date >= '2025-10-01'
   ) {
     const nearby = ['九条', '十条', 'くいな橋'].includes(name(subway));
@@ -185,6 +207,40 @@ export function kansaiConnection(
     }
     if ((nearby || name(subway) === '京都') && (shortKintetsu || name(kintetsu) === '向島')) {
       return connection(rules.takeda, [[subway, 10]]);
+    }
+    if (
+      [
+        '伏見',
+        '近鉄丹波橋',
+        '桃山御陵前',
+        '向島',
+        '小倉',
+        '伊勢田',
+        '大久保',
+        '久津川',
+        '寺田',
+        '富野荘',
+        '新田辺',
+        '興戸',
+        '三山木',
+        '近鉄宮津',
+        '狛田',
+        '新祝園',
+        '木津川台',
+        '山田川',
+        '高の原',
+        '平城',
+        '大和西大寺',
+        '菖蒲池',
+        '学園前',
+        '富雄',
+        '東生駒',
+        '生駒',
+        '新大宮',
+        '近鉄奈良',
+      ].includes(name(kintetsu))
+    ) {
+      return connection(rules.takeda);
     }
   }
 

@@ -1,10 +1,12 @@
 import type {
+  FareBreakdownItem,
   FareQuoteRequest,
   FareRule,
   ResolvedPath,
   SkId,
   SurchargeQuoteResult,
 } from '@senkiro/contracts';
+import type { TrackGraphIndex } from '@senkiro/domain-core';
 import { bandFare, kintetsuFareSource } from './private.ts';
 import { nozomiHasUnreservedSeats, seasonAdjustment } from './season-calendar.ts';
 import { explain, fareRule, officialSource } from './sources.ts';
@@ -209,11 +211,47 @@ const rules = {
 };
 export const kansaiSurchargeRules = Object.values(rules);
 
+type KansaiSurchargeQuote = SurchargeQuoteResult & { fareItems?: FareBreakdownItem[] };
+
 const jrWestKyotoPair = ['sk:station:kansai:jr-west-kyoto', 'sk:station:kansai:jr-west-shinosaka'];
 const jrCentralKyotoPair = [
   'sk:station:kansai:jr-central-kyoto',
   'sk:station:kansai:jr-central-shinosaka',
 ];
+
+const privaceStops = [
+  '大阪梅田',
+  '十三',
+  '淡路',
+  '茨木市',
+  '高槻市',
+  '長岡天神',
+  '桂',
+  '西院',
+  '大宮',
+  '烏丸',
+  '京都河原町',
+];
+const premiumCarStops = [
+  '淀屋橋',
+  '北浜',
+  '天満橋',
+  '京橋',
+  '守口市',
+  '寝屋川市',
+  '香里園',
+  '枚方市',
+  '樟葉',
+  '淀',
+  '中書島',
+  '丹波橋',
+  '七条',
+  '祇園四条',
+  '三条',
+  '出町柳',
+];
+const aSeatStops = ['山科', '京都', '高槻', '新大阪', '大阪', '尼崎', '芦屋', '三ノ宮'];
+const hinotoriStopsInCoverage = ['大阪難波', '大阪上本町', '鶴橋'];
 
 const expressBands = [
   [40, 520],
@@ -240,7 +278,7 @@ function priced(
   operatorId: SkId<'operator'>,
   travelDate: string,
   otherRules: readonly FareRule[] = [],
-): SurchargeQuoteResult {
+): KansaiSurchargeQuote {
   if (
     (rule.validFrom && travelDate < rule.validFrom) ||
     (rule.validTo && travelDate > rule.validTo)
@@ -280,8 +318,9 @@ function namedService(request: FareQuoteRequest, serviceCategory: string | undef
 export function lookupKansaiSurcharge(
   request: FareQuoteRequest,
   path: ResolvedPath,
+  graph: TrackGraphIndex,
   serviceCategory?: string,
-): SurchargeQuoteResult {
+): KansaiSurchargeQuote {
   const { originStationId, destinationStationId, surchargeType, travelDate } = request;
   if (surchargeType === 'hinotori') {
     return { status: 'UNSUPPORTED', reason: '未指定ひのとり座席档位' };
@@ -297,8 +336,35 @@ export function lookupKansaiSurcharge(
   const service = namedService(request, serviceCategory);
   const km = path.totalOperatingKm;
   const endpoints = [originStationId, destinationStationId];
+  const endpointNames = endpoints.map(
+    (id) => graph.getStation(id)?.names.ja?.split('（')[0]?.replace(/駅$/, '') ?? '',
+  );
   const charge = (yen: number, rule: FareRule, others: readonly FareRule[] = []) =>
     priced(yen, rule, operator, travelDate, others);
+  const greenCharge = (
+    express: number,
+    rule: FareRule,
+    expressRule: FareRule,
+    season: FareRule,
+  ) => {
+    const cabinFee = 1300;
+    const result = charge(express + cabinFee, rule, [expressRule, season]);
+    if (result.status !== 'OK') {
+      return result;
+    }
+    return {
+      ...result,
+      fareItems: [
+        {
+          ...result.item,
+          label: expressRule.articleRef,
+          amountYen: express,
+          notes: expressRule.ruleId,
+        },
+        { ...result.item, amountYen: cabinFee },
+      ],
+    };
+  };
 
   if (
     operator === 'sk:operator:jp:jr-central' &&
@@ -320,7 +386,7 @@ export function lookupKansaiSurcharge(
               reason: 'Nozomi seating availability is outside the published calendar.',
             };
       }
-      if (!nozomi && !hikariKodama) {
+      if (service && !nozomi && !hikariKodama) {
         return unsupported;
       }
       return charge(870, rules.centralFree, nozomi ? [rules.centralReservedOnly] : []);
@@ -340,16 +406,14 @@ export function lookupKansaiSurcharge(
     }
     const reserved = (nozomi ? 2500 : 2290) + adjustment;
     return surchargeType === 'green_car'
-      ? charge(reserved - 530 + 1300, rules.centralGreen, [
-          rules.centralReserved,
-          rules.centralSeason,
-        ])
+      ? greenCharge(reserved - 530, rules.centralGreen, rules.centralReserved, rules.centralSeason)
       : charge(reserved, rules.centralReserved, [rules.centralSeason]);
   }
 
   if (operator === 'sk:operator:jp:jr-west' && !path.usesShinkansen) {
     if (
       surchargeType === 'a_seat' &&
+      endpointNames.every((name) => aSeatStops.includes(name)) &&
       (!service || /新快速|special rapid/.test(service)) &&
       path.legs.every(({ railLineId }) => /jr-west-(kyoto|kobe|biwako)$/.test(railLineId))
     ) {
@@ -375,13 +439,14 @@ export function lookupKansaiSurcharge(
       };
     }
     return surchargeType === 'green_car'
-      ? charge(760 + adjustment + 1300, rules.westGreen, [rules.westReserved, rules.westSeason])
+      ? greenCharge(760 + adjustment, rules.westGreen, rules.westReserved, rules.westSeason)
       : charge(1290 + adjustment, rules.westReserved, [rules.westSeason]);
   }
 
   if (
     operator === 'sk:operator:jp:hankyu' &&
     surchargeType === 'privace' &&
+    endpointNames.every((name) => privaceStops.includes(name)) &&
     path.legs.every(({ railLineId }) => railLineId === 'sk:line:kansai:hankyu-kyoto') &&
     (!service || /特急|limited express/.test(service))
   ) {
@@ -390,6 +455,7 @@ export function lookupKansaiSurcharge(
   if (
     operator === 'sk:operator:jp:keihan' &&
     surchargeType === 'premium_car' &&
+    endpointNames.every((name) => premiumCarStops.includes(name)) &&
     path.legs.every(({ railLineId }) => /^sk:line:kansai:keihan-(main|oto)$/.test(railLineId)) &&
     (!service || /特急|快速急行|ライナー|limited express|rapid express/.test(service))
   ) {
@@ -402,6 +468,7 @@ export function lookupKansaiSurcharge(
     }
     if (
       (surchargeType === 'hinotori_regular' || surchargeType === 'hinotori_premium') &&
+      endpointNames.every((name) => hinotoriStopsInCoverage.includes(name)) &&
       (!service || /ひのとり|hinotori/.test(service))
     ) {
       const regular = surchargeType === 'hinotori_regular';
