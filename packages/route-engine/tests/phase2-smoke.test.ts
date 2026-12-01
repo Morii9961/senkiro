@@ -13,6 +13,7 @@ import {
   networkInput,
   pattern,
   segment,
+  station as stationEntity,
   testId,
 } from './fixtures.ts';
 
@@ -125,6 +126,75 @@ describe('Phase 2 synthetic acceptance fixtures', () => {
     expect(result.itineraries[0]).toMatchObject({
       transfers: 0,
       legs: [{ kind: 'ride', throughServiceId: through.id, operatorIds: through.operatorIds }],
+    });
+  });
+
+  it.each([
+    ['hankyu', 'sakaisuji'],
+    ['kintetsu', 'karasuma'],
+    ['keishin', 'tozai'],
+    ['hanshin', 'kintetsu'],
+  ])('keeps dual-entity %s → %s boundary handoff within a single ride', (fromFamily, toFamily) => {
+    const input = networkInput([]);
+    input.trackGraph.stations = [
+      stationEntity('a', undefined, fromFamily),
+      stationEntity('border-from', 'border', fromFamily),
+      stationEntity('border-to', 'border', toFamily),
+      stationEntity('b', undefined, toFamily),
+    ];
+    input.trackGraph.complexes = [
+      {
+        ...entity('complex', 'border'),
+        stationIds: [testId('station', 'border-from'), testId('station', 'border-to')],
+        coordinates: [0, 0],
+        wardOrCity: null,
+        explicitlyExcluded: [],
+      },
+    ];
+    const from = line(fromFamily, ['a', 'border-from'], fromFamily);
+    const to = line(toFamily, ['border-to', 'b'], toFamily);
+    input.trackGraph.lines = [from, to];
+    const firstSeg = segment(from, 'a', 'border-from');
+    const secondSeg = segment(to, 'border-to', 'b');
+    input.trackGraph.segments = [firstSeg, secondSeg];
+    const through = {
+      ...entity('through', `${fromFamily}-${toFamily}`),
+      operatorIds: [from.operatorId, to.operatorId],
+      fromRailLineId: from.id,
+      toRailLineId: to.id,
+      boundaryStationId: testId('station', 'border-to'),
+      serviceDescription: 'Synthetic dual-entity acceptance fixture',
+      notes: null,
+    };
+    const service = {
+      ...pattern(
+        'through-handoff',
+        ['a', 'border-from', 'border-to', 'b'],
+        [fromFamily, toFamily],
+        fromFamily,
+      ),
+      throughServiceId: through.id,
+    };
+    input.serviceGraph.throughServices = [through];
+    input.serviceGraph.servicePatterns = [service];
+    input.serviceGraph.frequencies = [frequency(service, [0, 5, 5, 10])];
+    const result = planRoute(buildRouteNetwork(input), {
+      ...query(station('a'), station('b')),
+      maxTransfers: 0,
+    });
+    expect(result.itineraries).toHaveLength(1);
+    expect(result.itineraries[0]).toMatchObject({
+      transfers: 0,
+      legs: [
+        {
+          kind: 'ride',
+          throughServiceId: through.id,
+          operatorIds: through.operatorIds,
+          stopStationIds: service.stopStationIds,
+          segmentIds: [firstSeg.id, secondSeg.id],
+          rideMinutes: 10,
+        },
+      ],
     });
   });
 });

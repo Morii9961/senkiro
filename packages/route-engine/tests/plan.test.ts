@@ -15,12 +15,14 @@ import { buildRouteNetwork, planRoute, type RouteNetworkInput } from '../src/ind
 import {
   area,
   band,
+  connect,
   entity,
   frequency,
   line,
   networkInput,
   pattern,
   segment,
+  station,
   testId,
 } from './fixtures.ts';
 
@@ -123,6 +125,10 @@ describe('frequency RAPTOR', () => {
 
   it('propagates unknown waiting bounds and exposes only supported warnings', () => {
     const input = networkInput(['a', 'b', 'd']);
+    connect(input, line('rail', ['a', 'b', 'd']), [
+      ['a', 'b'],
+      ['b', 'd'],
+    ]);
     const early = pattern('early', ['a', 'b']);
     const next = pattern('next', ['b', 'd']);
     delete next.fareProducts;
@@ -148,6 +154,11 @@ describe('frequency RAPTOR', () => {
 
   it('limits transfers, reports no route and rejects unsupported or invalid queries', () => {
     const input = networkInput(['a', 'b', 'c', 'd', 'gap']);
+    connect(input, line('rail', ['a', 'b', 'c', 'd']), [
+      ['a', 'b'],
+      ['b', 'c'],
+      ['c', 'd'],
+    ]);
     for (const [from, to] of [
       ['a', 'b'],
       ['b', 'c'],
@@ -174,6 +185,13 @@ describe('frequency RAPTOR', () => {
 
   it('removes a known blocked transfer and places unverified transfers after verified routes', () => {
     const input = networkInput(['a', 'b', 'c', 'd', 'e', 'f']);
+    connect(input, line('rail', ['a', 'b', 'c', 'd', 'e', 'f']), [
+      ['a', 'b'],
+      ['c', 'd'],
+      ['a', 'd'],
+      ['a', 'e'],
+      ['f', 'd'],
+    ]);
     for (const [from, to, minutes] of [
       ['a', 'b', 2],
       ['c', 'd', 1],
@@ -195,6 +213,11 @@ describe('frequency RAPTOR', () => {
 
   it('reserves each reachable origin member before filling remaining slots', () => {
     const input = networkInput(['a', 'b', 'c', 'd', 'e']);
+    connect(input, line('rail', ['a', 'b', 'd', 'e']), [
+      ['a', 'd'],
+      ['a', 'e'],
+      ['b', 'd'],
+    ]);
     input.areas = [area('origin', ['a', 'b', 'c'])];
     input.trackGraph.complexes = [
       {
@@ -237,6 +260,7 @@ describe('frequency RAPTOR', () => {
 describe('timetable RAPTOR', () => {
   function inputWithTrip() {
     const input = networkInput(['a', 'd']);
+    connect(input, line('rail', ['a', 'd']), [['a', 'd']]);
     const service = pattern('weekday', ['a', 'd']);
     add(input, service, frequency(service, [0, 10]));
     input.serviceGraph.trips = [
@@ -344,6 +368,10 @@ describe('Pareto filtering and sorting', () => {
     const trunk = line('bullet', ['a', 'd'], 'bullet', 'shinkansen');
     input.trackGraph.lines = [trunk];
     input.trackGraph.segments = [segment(trunk, 'a', 'd')];
+    connect(input, line('rail', ['a', 'b', 'd']), [
+      ['a', 'b'],
+      ['b', 'd'],
+    ]);
     const first = pattern('first', ['a', 'b']);
     const second = pattern('second', ['b', 'd']);
     for (const [service, last] of [
@@ -474,6 +502,10 @@ it('leaves segment IDs empty when the same service lines allow two different cha
 
 it('preserves frequency duration bounds when connecting to an exact trip', () => {
   const input = networkInput(['a', 'b', 'd']);
+  connect(input, line('rail', ['a', 'b', 'd']), [
+    ['a', 'b'],
+    ['b', 'd'],
+  ]);
   const local = pattern('frequency-leg', ['a', 'b']);
   const exact = pattern('exact-leg', ['b', 'd']);
   add(input, local, frequency(local, [0, 4], [band('daily', 2)]));
@@ -525,4 +557,235 @@ it('preserves frequency duration bounds when connecting to an exact trip', () =>
       }),
     ).status,
   ).toBe('NO_ROUTE');
+});
+
+describe('through-service boundary handoff', () => {
+  function handoffFixture() {
+    const input = networkInput([]);
+    input.trackGraph.stations = [
+      station('a', undefined, 'west'),
+      station('b-west', 'border', 'west'),
+      station('b-east', 'border', 'east'),
+      station('c', undefined, 'east'),
+    ];
+    input.trackGraph.complexes = [
+      {
+        ...entity('complex', 'border'),
+        stationIds: [testId('station', 'b-west'), testId('station', 'b-east')],
+        coordinates: [0, 0],
+        wardOrCity: null,
+        explicitlyExcluded: [],
+      },
+    ];
+    const west = line('west', ['a', 'b-west'], 'west');
+    const east = line('east', ['b-east', 'c'], 'east');
+    input.trackGraph.lines = [west, east];
+    const westSegment = segment(west, 'a', 'b-west');
+    const eastSegment = segment(east, 'b-east', 'c');
+    input.trackGraph.segments = [westSegment, eastSegment];
+    const through = {
+      ...entity('through', 'west-east'),
+      boundaryStationId: testId('station', 'b-east'),
+      fromRailLineId: west.id,
+      toRailLineId: east.id,
+      operatorIds: [west.operatorId, east.operatorId],
+      serviceDescription: 'Synthetic dual-entity through handoff',
+      notes: null,
+    };
+    input.serviceGraph.throughServices = [through];
+    return { input, west, east, westSegment, eastSegment, through };
+  }
+
+  it('keeps a compliant boundary handoff as one ride at maxTransfers=0 in both directions', () => {
+    const { input, west, east, westSegment, eastSegment, through } = handoffFixture();
+    const forward = {
+      ...pattern('through-forward', ['a', 'b-west', 'b-east', 'c'], ['west', 'east'], 'west'),
+      throughServiceId: through.id,
+    };
+    const reverse = {
+      ...pattern('through-reverse', ['c', 'b-east', 'b-west', 'a'], ['east', 'west'], 'east'),
+      throughServiceId: through.id,
+    };
+    add(input, forward, frequency(forward, [0, 8, 8, 20], [band('daily', 10)]));
+    add(input, reverse, frequency(reverse, [0, 12, 12, 20], [band('daily', 10)]));
+    const network = buildRouteNetwork(input);
+
+    const forwardResult = planRoute(network, query('a', 'c', { maxTransfers: 0 }));
+    expect(forwardResult.status).toBe('OK');
+    expect(forwardResult.itineraries).toHaveLength(1);
+    expect(forwardResult.itineraries[0]).toMatchObject({
+      transfers: 0,
+      operatorIds: [west.operatorId, east.operatorId],
+      duration: { nature: 'frequency', minMinutes: 20, expectedMinutes: 25, maxMinutes: 30 },
+      legs: [
+        {
+          kind: 'ride',
+          throughServiceId: through.id,
+          operatorIds: [west.operatorId, east.operatorId],
+          stopStationIds: forward.stopStationIds,
+          segmentIds: [westSegment.id, eastSegment.id],
+          rideMinutes: 20,
+        },
+      ],
+    });
+    const forwardItinerary = forwardResult.itineraries[0];
+    if (forwardItinerary !== undefined) {
+      expect(() => assertRouteItinerary(forwardItinerary)).not.toThrow();
+    }
+
+    const reverseResult = planRoute(network, query('c', 'a', { maxTransfers: 0 }));
+    expect(reverseResult.status).toBe('OK');
+    expect(reverseResult.itineraries).toHaveLength(1);
+    expect(reverseResult.itineraries[0]).toMatchObject({
+      transfers: 0,
+      operatorIds: [east.operatorId, west.operatorId],
+      duration: { nature: 'frequency', minMinutes: 20, expectedMinutes: 25, maxMinutes: 30 },
+      legs: [
+        {
+          kind: 'ride',
+          throughServiceId: through.id,
+          operatorIds: [east.operatorId, west.operatorId],
+          stopStationIds: reverse.stopStationIds,
+          segmentIds: [eastSegment.id, westSegment.id],
+          rideMinutes: 20,
+        },
+      ],
+    });
+
+    // Handoff alone without traversing any physical segment is not a ride.
+    expect(planRoute(network, query('b-west', 'b-east', { maxTransfers: 0 })).status).toBe(
+      'NO_ROUTE',
+    );
+    // Single-side segment does not claim throughServiceId.
+    expect(planRoute(network, query('a', 'b-west')).itineraries[0]?.legs[0]).toMatchObject({
+      throughServiceId: null,
+      operatorIds: [west.operatorId],
+      segmentIds: [westSegment.id],
+    });
+  });
+
+  it('rejects a gap inside the same complex that is not that through-service boundary', () => {
+    // Case 1: no throughServiceId
+    const withoutThrough = handoffFixture();
+    const noThrough = pattern(
+      'no-through',
+      ['a', 'b-west', 'b-east', 'c'],
+      ['west', 'east'],
+      'west',
+    );
+    add(withoutThrough.input, noThrough, frequency(noThrough, [0, 8, 8, 20]));
+    expect(
+      planRoute(buildRouteNetwork(withoutThrough.input), query('a', 'c', { maxTransfers: 0 }))
+        .status,
+    ).toBe('NO_ROUTE');
+
+    // Case 2: throughServiceId points to a different boundary station inside the same complex
+    const wrongBoundary = handoffFixture();
+    wrongBoundary.input.trackGraph.stations.push(station('b-other', 'border', 'other'));
+    wrongBoundary.input.trackGraph.complexes[0]?.stationIds.push(testId('station', 'b-other'));
+    wrongBoundary.through.boundaryStationId = testId('station', 'b-other');
+    const badBoundary = {
+      ...pattern('bad-boundary', ['a', 'b-west', 'b-east', 'c'], ['west', 'east'], 'west'),
+      throughServiceId: wrongBoundary.through.id,
+    };
+    add(wrongBoundary.input, badBoundary, frequency(badBoundary, [0, 8, 8, 20]));
+    expect(
+      planRoute(buildRouteNetwork(wrongBoundary.input), query('a', 'c', { maxTransfers: 0 }))
+        .status,
+    ).toBe('NO_ROUTE');
+
+    // Case 3: station operator is not in ThroughService.operatorIds
+    const wrongOperator = handoffFixture();
+    wrongOperator.through.operatorIds = [wrongOperator.west.operatorId];
+    const badOperator = {
+      ...pattern('bad-operator', ['a', 'b-west', 'b-east', 'c'], ['west', 'east'], 'west'),
+      throughServiceId: wrongOperator.through.id,
+    };
+    add(wrongOperator.input, badOperator, frequency(badOperator, [0, 8, 8, 20]));
+    expect(
+      planRoute(buildRouteNetwork(wrongOperator.input), query('a', 'c', { maxTransfers: 0 }))
+        .status,
+    ).toBe('NO_ROUTE');
+
+    // Case 4: ordinary interchange still works with maxTransfers=1 when separate valid patterns exist
+    const normalTransfer = handoffFixture();
+    const invalidGap = pattern(
+      'invalid-gap',
+      ['a', 'b-west', 'b-east', 'c'],
+      ['west', 'east'],
+      'west',
+    );
+    const westOnly = pattern('west-only', ['a', 'b-west'], ['west'], 'west');
+    const eastOnly = pattern('east-only', ['b-east', 'c'], ['east'], 'east');
+    add(normalTransfer.input, invalidGap, frequency(invalidGap, [0, 8, 8, 20]));
+    add(normalTransfer.input, westOnly, frequency(westOnly, [0, 8]));
+    add(normalTransfer.input, eastOnly, frequency(eastOnly, [0, 12]));
+    normalTransfer.input.trackGraph.interchanges.push({
+      ...entity('interchange', 'b-west--b-east'),
+      fromStationId: testId('station', 'b-west'),
+      toStationId: testId('station', 'b-east'),
+      stationComplexId: testId('complex', 'border'),
+      gateType: 'in_gate',
+      walkingMinutes: null,
+      stepFree: null,
+      notes: null,
+    });
+    const network = buildRouteNetwork(normalTransfer.input);
+    expect(planRoute(network, query('a', 'c', { maxTransfers: 0 })).status).toBe('NO_ROUTE');
+    expect(planRoute(network, query('a', 'c', { maxTransfers: 1 })).itineraries[0]).toMatchObject({
+      transfers: 1,
+      legs: [{ kind: 'ride' }, { kind: 'transfer' }, { kind: 'ride' }],
+    });
+  });
+
+  it('rejects a gap across different complexes or an unregistered complex', () => {
+    const differentComplex = handoffFixture();
+    differentComplex.input.trackGraph.stations = [
+      station('a', undefined, 'west'),
+      station('b-west', 'border-west', 'west'),
+      station('b-east', 'border-east', 'east'),
+      station('c', undefined, 'east'),
+    ];
+    differentComplex.input.trackGraph.complexes = [
+      {
+        ...entity('complex', 'border-west'),
+        stationIds: [testId('station', 'b-west')],
+        coordinates: [0, 0],
+        wardOrCity: null,
+        explicitlyExcluded: [],
+      },
+      {
+        ...entity('complex', 'border-east'),
+        stationIds: [testId('station', 'b-east')],
+        coordinates: [0, 0],
+        wardOrCity: null,
+        explicitlyExcluded: [],
+      },
+    ];
+    const acrossDifferent = {
+      ...pattern('different-complex', ['a', 'b-west', 'b-east', 'c'], ['west', 'east'], 'west'),
+      throughServiceId: differentComplex.through.id,
+    };
+    add(differentComplex.input, acrossDifferent, frequency(acrossDifferent, [0, 8, 8, 20]));
+    expect(
+      planRoute(buildRouteNetwork(differentComplex.input), query('a', 'c', { maxTransfers: 0 }))
+        .status,
+    ).toBe('NO_ROUTE');
+
+    const unregisteredComplex = handoffFixture();
+    unregisteredComplex.input.trackGraph.complexes = [];
+    const acrossUnregistered = {
+      ...pattern('unregistered-complex', ['a', 'b-west', 'b-east', 'c'], ['west', 'east'], 'west'),
+      throughServiceId: unregisteredComplex.through.id,
+    };
+    add(
+      unregisteredComplex.input,
+      acrossUnregistered,
+      frequency(acrossUnregistered, [0, 8, 8, 20]),
+    );
+    expect(
+      planRoute(buildRouteNetwork(unregisteredComplex.input), query('a', 'c', { maxTransfers: 0 }))
+        .status,
+    ).toBe('NO_ROUTE');
+  });
 });

@@ -31,10 +31,10 @@ export function entity<T extends EntityIdPrefix>(kind: T, name: string): BaseEnt
   };
 }
 
-export function station(name: string, complex?: string): Station {
+export function station(name: string, complex?: string, operator = 'rail'): Station {
   return {
     ...entity('station', name),
-    operatorId: testId('operator', 'rail'),
+    operatorId: testId('operator', operator),
     railLineIds: [],
     stationComplexId: complex === undefined ? null : testId('complex', complex),
     stationCode: null,
@@ -43,6 +43,18 @@ export function station(name: string, complex?: string): Station {
     wardOrCity: null,
     fareZoneTags: [],
   };
+}
+
+export function connect(
+  input: RouteNetworkInput,
+  railLine: RailLine,
+  pairs: readonly (readonly [string, string])[],
+): RailLine {
+  input.trackGraph.lines.push(railLine);
+  for (const [from, to] of pairs) {
+    input.trackGraph.segments.push(segment(railLine, from, to));
+  }
+  return railLine;
 }
 
 export function line(

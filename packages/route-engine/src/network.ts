@@ -90,12 +90,32 @@ function exactMinutes(time: string | null): number | null {
 export function buildRouteNetwork(input: RouteNetworkInput): RouteNetwork {
   const { region, trackGraph, serviceGraph, areas, hubTransferProfiles, resolveServiceDay } = input;
   const stationIndex = new Map(trackGraph.stations.map(({ id }, index) => [id, index]));
+  const complexes = new Map(trackGraph.complexes.map((complex) => [complex.id, complex]));
+  const throughServices = new Map(
+    serviceGraph.throughServices.map((through) => [through.id, through]),
+  );
+  const ridePathIndex = buildRidePathIndex(trackGraph, complexes, throughServices);
   const patterns = serviceGraph.servicePatterns;
   const patternIndex = new Map(patterns.map(({ id }, index) => [id, index]));
   const runs: Run[] = [];
   const runStops: IndexedStop[][] = [];
+  const runSections: (RideSection | undefined)[][] = [];
   const stationRows = trackGraph.stations.map((): number[] => []);
   const transferRows = trackGraph.stations.map((): { to: number; interchange: number }[] => []);
+
+  function resolveRunSections(
+    definition: ServicePattern | undefined,
+    stops: readonly IndexedStop[],
+  ): RideSection[] | null {
+    if (definition === undefined || stops.length === 0) {
+      return null;
+    }
+    const stationIds = stops.flatMap(({ station }) => {
+      const id = trackGraph.stations[station]?.id;
+      return id === undefined ? [] : [id];
+    });
+    return ridePathIndex.sections(definition, stationIds);
+  }
 
   for (const frequency of serviceGraph.frequencies ?? []) {
     const pattern = patternIndex.get(frequency.servicePatternId);
@@ -121,9 +141,11 @@ export function buildRouteNetwork(input: RouteNetworkInput): RouteNetwork {
         });
       }
     }
-    if (stops.length > 0) {
+    const sections = resolveRunSections(definition, stops);
+    if (sections !== null) {
       runs.push({ kind: 'frequency', pattern, frequency });
       runStops.push(stops);
+      runSections.push([undefined, ...sections]);
     }
   }
 
@@ -135,10 +157,12 @@ export function buildRouteNetwork(input: RouteNetworkInput): RouteNetwork {
   }
   for (const trip of serviceGraph.trips) {
     const pattern = patternIndex.get(trip.servicePatternId);
+    const definition = pattern === undefined ? undefined : patterns[pattern];
     const tripStops = byTrip.get(trip.id);
     if (
       trip.schedulePrecision !== 'timetable' ||
       pattern === undefined ||
+      definition === undefined ||
       tripStops === undefined
     ) {
       continue;
@@ -160,9 +184,11 @@ export function buildRouteNetwork(input: RouteNetworkInput): RouteNetwork {
         });
       }
     }
-    if (stops.length > 0) {
+    const sections = resolveRunSections(definition, stops);
+    if (sections !== null) {
       runs.push({ kind: 'timetable', pattern, trip });
       runStops.push(stops);
+      runSections.push([undefined, ...sections]);
     }
   }
 
@@ -186,19 +212,7 @@ export function buildRouteNetwork(input: RouteNetworkInput): RouteNetwork {
     }
   }
   const transfers = transferRows.flat();
-  const ridePathIndex = buildRidePathIndex(trackGraph);
-  const rideSections = runStops.flatMap((stops, run) => {
-    const definition = runs[run];
-    const pattern = definition === undefined ? undefined : patterns[definition.pattern];
-    const stationIds = stops.flatMap(({ station }) => {
-      const id = trackGraph.stations[station]?.id;
-      return id === undefined ? [] : [id];
-    });
-    return [
-      undefined,
-      ...(pattern === undefined ? [] : ridePathIndex.sections(pattern, stationIds)),
-    ];
-  });
+  const rideSections = runSections.flat();
 
   return {
     region,
@@ -207,10 +221,10 @@ export function buildRouteNetwork(input: RouteNetworkInput): RouteNetwork {
     trackGraph,
     stationIndex,
     areas: new Map(areas.map((area) => [area.id, area])),
-    complexes: new Map(trackGraph.complexes.map((complex) => [complex.id, complex])),
+    complexes,
     patterns,
     linesById: new Map(trackGraph.lines.map((line) => [line.id, line])),
-    throughServices: new Map(serviceGraph.throughServices.map((through) => [through.id, through])),
+    throughServices,
     hubProfileIndex: new Map(
       hubTransferProfiles.map((profile) => [
         hubProfileKey(
