@@ -1,12 +1,35 @@
 # 派单报告 · P2-D1 关西铁路数据
 
-- Status: BLOCKED
-- **原因**：M2 四组跨运营商直通仍缺同站双 ID 的乘车路径支持，51 个服务方向尚缺已核实频率。M1 已合入并获准保留 44 段空值。
+- Status: PAUSED_QUOTA
+- **原因**：Codex 周配额临近上限，将 P2-D1 交接给 Gemini。M2 直通方案已获主控裁定，仍待 P2-S1 M4 合入及数据补齐。
 - **分支**：`feat/p2-d1-kansai-data`
 - **基线**：`integration/phase-2@5d77039`
 - **报告提交**：`git log -1 --format=%H -- docs/dispatch/reports/p2-d1-kansai-data.md`
 - **执行工具**：Codex
 - **核查日期**：2026-11-30 至 2026-12-01
+
+## 配额交接 · Gemini
+
+- **交接日** 2026-12-01。Codex 的周配额核查为 98%，按总规程停在已验证检查点。
+- **工作树** `E:\Workteree\SENKIRO\p2-d1-kansai-data`。分支 `feat/p2-d1-kansai-data`。
+- **最新绿灯数据提交** `ec3212410e531a2f6ef96fe0e8b988d9b80e09c4`。交接前工作树干净。当前报告提交只更新文档。
+- **集成引用** 交接时 `origin/integration/phase-2` 为 `5cbb6425b274ff3948f240aedfb0278ddf693786`。本次交接未同步集成引用。主控裁定 `2b84658` 已合入集成，P2-S1 M4 的实现尚未合入该引用。
+- **已完成** M0 来源确认与 M1 合入。M2 部分完成，已有 82 个单向模式、31 条双日型频率、3 个商圈和 59 条来源。M3 未开始。
+- **验证范围** 下文 M2「实际验证」针对 `ec32124` 的代码。本次仅核对 Git 状态、集成裁定、变更范围与文档差异。P2-S1 M4 合入后的真实直通和最新集成上的全量验证待跑。
+- **独占路径检查** `5d77039...ec32124` 的八个变更文件均在 `packages/data-kansai/**` 或本报告内。原始包、逐班时刻表副本、密钥和锁文件均未提交。
+
+### 给 Gemini 的启动提示词
+
+```text
+你是 SENKIRO Phase 2 的 P2-D1 数据接手人。用简体中文交流和写报告，提交说明用英文。继续使用 E:\Workteree\SENKIRO\p2-d1-kansai-data，分支 feat/p2-d1-kansai-data。
+
+1. 先核对工作树干净、当前分支和 HEAD，读 docs/dispatch/reports/p2-d1-kansai-data.md 的配额交接。合并最新 origin/integration/phase-2，运行 pnpm install --offline --frozen-lockfile，再读集成后的规范 §3.1、§4.2–4.4、Phase 2 README §6.9、P2-D1 brief 和 HANDOFF_PROTOCOL。已验证的数据检查点是 ec32124。M1 已合入 3a58591，315/359，44 段已获批留空。
+2. 完成 M2。按 2b84658 裁定录入阪急↔堺筋线、近铁↔乌丸线、京阪京津↔东西线、阪神↔近铁四组直通。保留两个相邻的既有边界站 ID，两站 StopOffset 相等，引用既有 throughServiceId。只对四处符合规范的边界交接放宽区段连通测试。沿用现有区段、复合体与字段。路由器实现由 P2-S1 M4 负责，等其合入后复验真实直通在同一乘车段、不计换乘且在边界按运营商分段。
+3. 从报告的 51 个方向清单继续查一手资料。分钟数、来源和方法可追溯；未核实的偏移为 null，时段缺证据就不建 HeadwayBand。保留ひのとり的 required 为 [['kintetsu_limited_express'], ['hinotori_regular', 'hinotori_premium']]。运行包级测试、data:build 和全仓 check/build/test，复核 16 份已有生成物逐字节一致，更新统计和缺口，报 READY_FOR_MERGE (M2)。
+4. M2 交接后按主控安排继续 M3。核实覆盖集站名的简中、英文、假名；拆出关东 Atlas 归属中的 Lab A 合成运价来源；把流水线硬编码路径替换为 SENKIRO_RAW_DIR 或仓库相对的忽略目录，缺失时给出明确报错。M0 判定京都 ODPT GTFS 不可再分发，跳过导入。
+5. 只写 packages/data-kansai/**、packages/data-pipeline/**、本报告，以及自身依赖变更自动更新的 pnpm-lock.yaml。保留既有 SkId、公开导出和 RegionalAtlasBundle 形状，路由子路径保持与 Atlas 隔离。只读 E:\SENKIRO\.local-raw-backup\，labs/ 与 lab/* 只用 git show，禁止推送和合并集成分支之外的分支。每里程碑一个英文提交，附 Co-authored-by: gemini-code-assist[bot] <176961590+gemini-code-assist[bot]@users.noreply.github.com>。
+```
+
 
 ## M2 · 服务模式、发车间隔与商圈
 
@@ -147,7 +170,7 @@
 | `keihan-keishin-kyoto-subway-tozai` | `keihan-misasagi` ↔ `kyoto-subway-misasagi` | [京都市东西线站表](https://www2.city.kyoto.lg.jp/kotsu/tikadia/hyperdia/line01.htm) · [京阪びわ湖浜大津](https://www.keihan.co.jp/traffic/station/611/info.html) |
 | `hanshin-namba-kintetsu-nara` | `hanshin-osaka-namba` ↔ `kintetsu-osaka-namba` | [阪神停站图](https://www.hanshin.co.jp/station/pdf/stopstation.pdf) · [近铁停站图](https://www.kintetsu.co.jp/railway/rosen/stop.pdf?20260121=) |
 
-请主控裁定由路由器基于直通 ID 和既有站对识别同一上车点，或授权路由器消费保留全部原始 ID 的路由专用拓扑。两种实现都需要让区段追溯保留真实的运营商和营业キロ。当前数据包沿用原图，未补写零公里轨道。
+已裁定（集成提交 `2b84658`，规范 §3.1、Phase 2 README §6.9）。相邻两站须无区段路径、属于同一复合体、至少一站等于既有直通的边界站 ID，且运营商不同并均在该直通登记中。交接零耗时、不产生区段、不计换乘，保留实际运营商分段。P2-D1 保留两个相邻站 ID 并登记相等的 `StopOffset`。P2-S1 M4 实现路由识别。
 
 现有路由器的接入探针还发现两类路径歧义。大阪环状线每个相邻停站对均连通，搜索会因为另一侧环路而拒绝选择。阪神快速急行在尼崎与西九条间有经过大物的路径，阪神本线和なんば线的尼崎—大物平行区段使搜索判为歧义。这两项需要路由选择有序轨道路径。
 
@@ -162,7 +185,7 @@
 
 ### 恢复步骤
 
-先取得主控对四组直通的裁定和相应路由支持。补齐四组直通及表内尚无频率的方向，逐项核对真实路径与已验证分钟数。完成后重新执行全套验证，更新 M2 状态并报合入。
+裁定已就绪。按本报告顶部启动提示词同步集成，在 P2-D1 范围内补齐直通数据和能核实的频率，可与 P2-S1 M4 并行推进。待 M4 合入后验证真实直通和运价分段，复跑全套验证后报 M2 合入。
 
 ## M1 · 营业キロ交接
 
