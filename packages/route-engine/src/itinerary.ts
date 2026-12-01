@@ -109,15 +109,6 @@ function buildRide(
         ? sectionLines
         : pattern.railLineIds;
   const operators = unique(segments.map((segment) => segment.operatorId));
-  const through =
-    pattern.throughServiceId === null
-      ? undefined
-      : network.throughServices.get(pattern.throughServiceId);
-  const isThrough =
-    through !== undefined &&
-    railLineIds.includes(through.fromRailLineId) &&
-    railLineIds.includes(through.toRailLineId);
-
   const lineOperators = unique(
     railLineIds.flatMap((line) => {
       const operator = network.linesById.get(line)?.operatorId;
@@ -125,6 +116,17 @@ function buildRide(
     }),
   );
   const orderedOperators = complete && operators.length > 0 ? operators : lineOperators;
+  const through =
+    pattern.throughServiceId === null
+      ? undefined
+      : network.throughServices.get(pattern.throughServiceId);
+  const crossedBoundaryHandoff =
+    sections.some((section) => section?.boundaryHandoff === true) && orderedOperators.length > 1;
+  const isThrough =
+    through !== undefined &&
+    ((railLineIds.includes(through.fromRailLineId) && railLineIds.includes(through.toRailLineId)) ||
+      crossedBoundaryHandoff);
+
   const operatorIds = isThrough
     ? unique([...orderedOperators, ...through.operatorIds])
     : orderedOperators.length > 0

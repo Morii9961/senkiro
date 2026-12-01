@@ -1,4 +1,10 @@
-import type { FareQuoteRequest, SkId } from '@senkiro/contracts';
+import {
+  assertHonestFareQuote,
+  type FareQuoteRequest,
+  makeLocalizedNames,
+  type SkId,
+  type TrackGraph,
+} from '@senkiro/contracts';
 import { TrackGraphIndex } from '@senkiro/domain-core';
 import { describe, expect, it } from 'vitest';
 import { kansaiTrackGraph } from '../../data-kansai/src/kansai/index.ts';
@@ -58,6 +64,100 @@ describe('Kansai private and municipal tariffs', () => {
       });
     },
   );
+
+  it('returns empty pricingUnits and MISSING_DATA when Osaka Metro station-pair distance is missing even if track operatingKm > 0', () => {
+    const metroOperator = 'sk:operator:jp:osaka-metro' as const;
+    const midosuji = 'sk:line:kansai:osaka-metro-midosuji' as const;
+    const origin = station('osaka-metro-fixture-a');
+    const destination = station('osaka-metro-fixture-b');
+    const fixtureMeta = {
+      externalIds: {},
+      names: makeLocalizedNames({ ja: '試験' }),
+      provenance: { sourceIds: [], dataNature: 'synthetic' as const, lastVerifiedAt: null },
+      validFrom: null,
+      validTo: null,
+    };
+    const fixtureDataset: TrackGraph = {
+      operators: [],
+      sources: [],
+      complexes: [],
+      interchanges: [],
+      lines: [
+        {
+          ...fixtureMeta,
+          id: midosuji,
+          operatorId: metroOperator,
+          color: '#e5171f',
+          stationCodePrefix: 'M',
+          lineClass: 'metro',
+          stationIds: [origin, destination],
+          coverageStatus: 'full',
+        },
+      ],
+      stations: [origin, destination].map((id) => ({
+        ...fixtureMeta,
+        id,
+        operatorId: metroOperator,
+        railLineIds: [midosuji],
+        stationComplexId: null,
+        stationCode: null,
+        coordinates: [0, 0],
+        municipalityCode: null,
+        wardOrCity: null,
+        fareZoneTags: [],
+      })),
+      segments: [
+        {
+          ...fixtureMeta,
+          id: 'sk:segment:kansai:osaka-metro-fixture-ab',
+          fromStationId: origin,
+          toStationId: destination,
+          railLineIds: [midosuji],
+          operatorId: metroOperator,
+          geometry: [],
+          operatingKm: 2.5,
+          distanceNature: 'synthetic',
+          lineClass: 'metro',
+          isShinkansen: false,
+          parallelConventionalLineId: null,
+          fareZoneTags: [],
+        },
+      ],
+    };
+
+    const fixtureGraph = new TrackGraphIndex(fixtureDataset);
+    const fixturePacks = createKansaiFarePacks(fixtureGraph);
+    const fixtureContext = createFareEngineContext(fixtureGraph, fixturePacks);
+    const steps = fixtureGraph.findShortestTrackPath(origin, destination);
+    expect(steps).not.toBeNull();
+    const resolvedPath = fixtureGraph.resolveSteps(steps ?? [], origin);
+    expect(resolvedPath.totalOperatingKm).toBe(2.5);
+
+    const request: FareQuoteRequest = {
+      originStationId: origin,
+      destinationStationId: destination,
+      travelDate: '2026-12-05',
+      ticketType: 'ordinary_paper',
+    };
+    const metroPack = fixturePacks.find((pack) => pack.id === 'kansai-osaka-metro');
+    expect(metroPack?.pricingUnits).toBeDefined();
+    expect(
+      metroPack?.pricingUnits?.({
+        request,
+        actualPath: resolvedPath,
+        billedPath: resolvedPath,
+      }),
+    ).toEqual([]);
+
+    const result = calculateFareQuote(request, fixtureContext);
+    assertHonestFareQuote(result);
+    expect(result).toMatchObject({
+      status: 'MISSING_DATA',
+      totalAmountYen: null,
+      breakdown: [],
+      actualPath: { totalOperatingKm: 2.5 },
+    });
+  });
 
   it('registry covers every operator tariff and rule source', () => {
     const ids = new Set(kansaiFareSources.map(({ id }) => id));

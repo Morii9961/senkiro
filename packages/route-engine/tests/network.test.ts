@@ -7,11 +7,24 @@ import {
   type TransferAllowanceBasis,
   transferAllowanceMinutes,
 } from '../src/index.ts';
-import { band, entity, frequency, networkInput, pattern, testId } from './fixtures.ts';
+import {
+  band,
+  connect,
+  entity,
+  frequency,
+  line,
+  networkInput,
+  pattern,
+  testId,
+} from './fixtures.ts';
 
 describe('buildRouteNetwork', () => {
   it('packs eligible stops, including one-sided offsets, and connects explicit interchanges only', () => {
     const input = networkInput(['a', 'b', 'c', 'd']);
+    connect(input, line('rail', ['a', 'b', 'c']), [
+      ['a', 'b'],
+      ['b', 'c'],
+    ]);
     const known = pattern('verified', ['a', 'b', 'c']);
     const freq = {
       ...frequency(known, [0, null, 12]),
@@ -74,6 +87,7 @@ describe('buildRouteNetwork', () => {
 
   it('indexes only exact trips with usable stop times and preserves service-day seconds', () => {
     const input = networkInput(['a', 'b']);
+    connect(input, line('rail', ['a', 'b']), [['a', 'b']]);
     const service = pattern('service', ['a', 'b']);
     input.serviceGraph.servicePatterns = [service];
     input.serviceGraph.trips = [

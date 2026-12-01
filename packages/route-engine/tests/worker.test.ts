@@ -9,7 +9,7 @@ import {
 } from '@senkiro/contracts';
 import { describe, expect, it, vi } from 'vitest';
 import { buildRouteNetwork, createRouteWorkerHandler } from '../src/index.ts';
-import { frequency, networkInput, pattern, testId } from './fixtures.ts';
+import { connect, frequency, line, networkInput, pattern, testId } from './fixtures.ts';
 
 const init = { type: 'init', requestId: 'init', region: 'kansai', protocolVersion: 1 } as const;
 const plan: RouteWorkerRequest = {
@@ -38,6 +38,7 @@ const quoteRequest: FareQuoteRequest = {
 
 function fixture() {
   const input = networkInput(['a', 'b']);
+  connect(input, line('rail', ['a', 'b']), [['a', 'b']]);
   const rail = pattern('rail', ['a', 'b']);
   input.serviceGraph.servicePatterns = [rail];
   input.serviceGraph.frequencies = [frequency(rail, [0, 12])];

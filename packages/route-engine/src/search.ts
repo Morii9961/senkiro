@@ -256,12 +256,18 @@ export function searchRoutes(
 
             const headway = active.headway;
             const waitExpected = headway === null ? undefined : (headway.min + headway.max) / 4;
+            let rodeTrack = false;
 
             for (let stop = at + direction; stop !== limit; stop += direction) {
+              const section = network.rideSections[direction === 1 ? stop : stop + 1];
+              if (section?.hasTrack) {
+                rodeTrack = true;
+              }
               const to = network.stopStations[stop] ?? -1;
               const endTime = alightTimes[stop] ?? Number.NaN;
               const rideMinutes = direction * (endTime - startTime);
               if (
+                !rodeTrack ||
                 !Number.isFinite(rideMinutes) ||
                 rideMinutes < 0 ||
                 to === boardStation ||
