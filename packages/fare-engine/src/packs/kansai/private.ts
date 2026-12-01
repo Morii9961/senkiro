@@ -456,9 +456,18 @@ function createPack(tariff: Tariff, graph: TrackGraphIndex): RegionalFareRulePac
       };
     },
     pricingUnits({ request, billedPath }) {
-      const pair = isMetro
-        ? metroFareDistance(request.originStationId, request.destinationStationId)
-        : undefined;
+      let operatingKm: number;
+      let metroZone: number | undefined;
+      if (isMetro) {
+        const pair = metroFareDistance(request.originStationId, request.destinationStationId);
+        if (!pair) {
+          return [];
+        }
+        operatingKm = pair.km;
+        metroZone = pair.zone;
+      } else {
+        operatingKm = billedPath.totalOperatingKm ?? 0;
+      }
       const tags = pricingTags(billedPath, graph);
       if (scope === 'keihan') {
         const stations = [request.originStationId, request.destinationStationId].map(
@@ -471,14 +480,14 @@ function createPack(tariff: Tariff, graph: TrackGraphIndex): RegionalFareRulePac
           }
         }
       }
-      if (pair?.zone !== undefined) {
-        tags.push(`${metroZoneTag}${pair.zone}`);
+      if (metroZone !== undefined) {
+        tags.push(`${metroZoneTag}${metroZone}`);
       }
       return [
         {
           operatorId,
           operatorScope: scope,
-          operatingKm: pair?.km ?? billedPath.totalOperatingKm ?? 0,
+          operatingKm,
           fareZoneTags: tags,
         },
       ];

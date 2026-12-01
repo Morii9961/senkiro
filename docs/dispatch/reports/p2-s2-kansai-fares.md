@@ -1,18 +1,45 @@
 # 交接报告 · P2-S2 关西运价
 
-- **状态** `READY_FOR_MERGE`
-- **分支** `feat/p2-kansai-fares`
-- **本轮集成基线** `5d77039`（含 CR-01 与 P2-D1 M1）
+- **状态**（Status）`READY_FOR_MERGE (P2-S2 Metro patch)` · M1–M3 已合入，Osaka Metro 缺失站对 `pricingUnits` 补丁与回归测试已完成。
+- **分支**（Branch）`feat/p2-kansai-fares`
+- **本轮集成基线**（Base Commit）`5cbb642`（已合并 `origin/integration/phase-2`）
+- **最新绿灯代码提交**（Head Commit）本轮补丁提交为当前分支 `HEAD`（前序 M1–M3 绿灯代码提交为 `ccd14e2b0721358a838343395926ac4fc8f29bad`，已于 `19e738e` 合入 `integration/phase-2`）。
+- **合入点** `19e738e`（M1–M3），本次核验前已合并 `origin/integration/phase-2`（`5cbb642`）。
 - **工作树** `E:\Workteree\SENKIRO\p2-kansai-fares`
-- **工具** Codex（GPT-6）
+- **工具**（Model Used）Codex（GPT-6，M1–M3） / Gemini（Osaka Metro 补丁接手）
 
-## 路径与里程碑
+## 补丁完成摘要 · P2-S2 Metro patch
 
-本轮只修改 fare-engine 和本报告。
+已按 [主控合入核验 §6.8](../phase-2/README.md) 完成合入后补丁：移除 `packages/fare-engine/src/packs/kansai/private.ts` 中 Osaka Metro `pricingUnits` 的 `billedPath.totalOperatingKm ?? 0` 兜底；当 `metroFareDistance(request.originStationId, request.destinationStationId)` 无记录时，`pricingUnits` 直接返回空数组 `[]`（由引擎给出 `MISSING_DATA`），同时保留已核实站对的官方运价计算キロ与 `metro-fare-zone:` 区数覆盖，且不影响 44 个营业キロ留空区段按别表 2 站对值计价及其他包（含 Kanto JR）行为。并在 `packages/fare-engine/tests/kansai-operators.test.ts` 新增回归测试，直接断言缺失站对且 `totalOperatingKm > 0` 时 `pricingUnits` 返回 `[]`，同时断言 `calculateFareQuote` 返回 `MISSING_DATA`、`totalAmountYen: null`、`breakdown: []`。
+
+### 一键复制启动提示词（交接历史留存）
+
+````markdown
+你现在接手 SENKIRO Phase 2 的 P2-S2 关西运价单元，从 Codex 续做 Osaka Metro 缺失站对补丁。用简体中文交流与写交接报告，用英文写 Git 提交说明。
+
+1. 复用现有工作树 `E:\Workteree\SENKIRO\p2-kansai-fares`，分支 `feat/p2-kansai-fares`。`ccd14e2` 是 M1–M3 的绿灯代码提交，随后只有交接报告更新。M1–M3 已由主控以 `19e738e` 合入 `integration/phase-2`。交接时本地 `origin/integration/phase-2` 为 `5cbb642`。先读本报告和 `docs/dispatch/HANDOFF_PROTOCOL.md`，用 `git status --short --branch`、`git log -5 --oneline` 核对现状。先确认工作树干净及补丁尚未完成，再执行 `git merge origin/integration/phase-2`，随后执行 `pnpm install --offline --frozen-lockfile`。合并后读 `docs/dispatch/phase-2/README.md` §6.8 和规范 `docs/03-phase2-route-fare-spec.md` §4.2、§5.2、§5.4。遇到别人的未提交改动，先保留并报告。
+2. 只改 `packages/fare-engine/**` 和 `docs/dispatch/reports/p2-s2-kansai-fares.md`。定位 `src/packs/kansai/private.ts` 的 Osaka Metro `pricingUnits`。`metroFareDistance(origin, destination)` 无记录时返回空数组 `[]`，让引擎得到 `MISSING_DATA`。保留已核实站对的官方运价计算キロ和区数覆盖。不得用 `billedPath.totalOperatingKm`、估算或插值作为 Metro 缺表时的价格依据。44 个 Metro 区段营业キロ已获准留空，继续以别表 2 的站对值计价。保持其它包特别是 Kanto JR 行为、现有公开导出及依赖不变。
+3. 在 `packages/fare-engine/tests/kansai-operators.test.ts` 补回归：构造站对查无官方值、但轨道路由完整且 `totalOperatingKm > 0` 的 Metro 用例。直接断言规则包的 `pricingUnits` 返回 `[]`，同时从 `calculateFareQuote` 断言 `MISSING_DATA`、`totalAmountYen: null`、`breakdown: []`。只断言公开报价仍可能被 `evaluate` 的早退挡住，未能发现单位兜底。已有真实图测试覆盖站对值存在且轨道 `operatingKm` 为 `null` 的正常报价，继续通过。
+4. 执行 `pnpm --filter @senkiro/fare-engine check`、`pnpm --filter @senkiro/fare-engine test`、`pnpm check`、`pnpm build`、`pnpm test`。在报告记录实际命令、结果、待办完成情况和路径范围。绿灯后把补丁、回归和报告放进一个提交，末尾附 `Co-authored-by: gemini-code-assist[bot] <176961590+gemini-code-assist[bot]@users.noreply.github.com>`。报 `READY_FOR_MERGE (P2-S2 Metro patch)`，附提交 SHA，交 Phase 2 主控核验与合入。不要 push。新增契约需求写入报告 `## Contract Requests` 并停下。
+5. 主控角色另有 `docs/dispatch/phase-2/P2-COORD-HANDOFF-GEMINI.md`，由独立会话负责。Morii 的 10 例人工抽查及 `P2-W2` Worker、浏览器和 Exit Gate 2 仍按主控流程推进。
+````
+
+## 改动路径核对
+
+本轮合并 `origin/integration/phase-2`（`5cbb642`）后，相对 `origin/integration/phase-2` 的全部改动共 3 个文件，100% 位于 `ownedPaths` 范围（`packages/fare-engine/**` 与本报告）：
+
+- `docs/dispatch/reports/p2-s2-kansai-fares.md`
+- `packages/fare-engine/src/packs/kansai/private.ts`
+- `packages/fare-engine/tests/kansai-operators.test.ts`
+
+（前序 M1–M3 范围 `git diff --name-only 5d77039...ccd14e2` 的 18 个路径亦全部位于 `ownedPaths` 范围，并已于 `19e738e` 合入。）
+
+## 里程碑完成情况
 
 - [x] M1 · JR 规则包与夹具测试（`40e548d`）。
 - [x] M2 · 六家普通运价、四处连络计价规则和座席附加费（`3378b6d`）。
-- [x] M3 · 方案运价、Worker 座席回读与真实数据黄金对账。
+- [x] M3 · 方案运价、Worker 座席回读与真实数据黄金对账（`ccd14e2`）。
+- [x] 合入后补丁 · 缺失 Osaka Metro 官方站对时从 `pricingUnits` 返回 `[]`，并补上述回归（本轮提交）。
 
 ## M1 · JR 规则核实（规范 §5.3）
 
@@ -43,9 +70,21 @@
 
 - 近铁经竹田的已核实站对包含普通纸票与储值 IC。京阪经御陵的已核实短程折扣包含普通纸票与储值 IC。御陵较远站对、天神橋筋六丁目超出已验证 IC 折扣范围的组合，以及大阪難波尚未核实范围与金额的跨社 IC 组合均保留未计价。 [京都市 2025 年度交通资料](https://www2.city.kyoto.lg.jp/shikai/img/joho/kankobutsu/aramashi/R7/15.pdf#page=7) · [近铁 IC 规则第 15 条](https://www.kintetsu.co.jp/gyoumu/ic/kitei.pdf?260108=#page=2) · [京都市御陵运价问答](https://www.city.kyoto.lg.jp/kotsu/page/0000204850.html)
 - 东海道新干线指定席季节表覆盖 2026-04-01 至 2028-03-31。はるか指定席季节表覆盖 2026-04-01 至 2027-03-31，项目内はるか路径为京都—新大阪。日期超出对应季节表时指定席返回 `MISSING_DATA`。
-- Osaka Metro 别表 2 四个留空站对无报价。覆盖外区段、较早且没有有效表的日期、特殊 IC 产品均按可用资料返回未计价。Morii 的 10 例人工抽查由 Exit Gate 2 执行。
+- Osaka Metro 的 `evaluate` 与 `pricingUnits` 均会在别表 2 缺值时拒绝/返回 `[]`（不再使用 `billedPath.totalOperatingKm` 兜底），已由直接调用 `pricingUnits` 与公开 `calculateFareQuote` 回归测试覆盖。44 个营业キロ留空区段继续按别表 2 站对值计价。覆盖外区段、较早且没有有效表的日期、特殊 IC 产品均按可用资料返回未计价。Morii 的 10 例人工抽查由 Exit Gate 2 执行。
 
 ## 实际执行的验证
+
+### 本轮 Osaka Metro 补丁验证（2026-12-01，合并 `origin/integration/phase-2@5cbb642` 后）
+
+- `git merge origin/integration/phase-2` → Exit `0`（clean merge，无冲突）。
+- `pnpm install --offline --frozen-lockfile` → Exit `0`（12 个工作区项目锁定依赖已最新）。
+- `pnpm --filter @senkiro/fare-engine check` → Exit `0`（Biome 检查 31 个文件 0 错 0 警，`tsc -p tsconfig.json --noEmit` 通过）。
+- `pnpm --filter @senkiro/fare-engine test` → Exit `0`（6 个测试文件、221 例全通过；其中 `tests/kansai-operators.test.ts` 23 例含新增 Osaka Metro 缺失站对回归，真实图 `operatingKm: null` 3 例与既有 Kanto JR 29 例、黄金对账 132 例均通过）。
+- `pnpm check` → Exit `0`（Biome 检查 413 个文件 0 错 0 警；`turbo run typecheck` 11/11 任务成功，10 个命中缓存，`@senkiro/fare-engine:typecheck` 实跑通过）。
+- `pnpm build` → Exit `0`（`turbo run build` 11/11 任务成功，10 个命中缓存，`@senkiro/fare-engine:build` 实跑通过）。
+- `pnpm test` → Exit `0`（`turbo run test` 19/19 任务成功，18 个命中缓存，`@senkiro/fare-engine:test` 实跑 221 例通过）。
+
+### 前序 M1–M3 与主控合入验证记录（留存）
 
 - `git merge origin/integration/phase-2` 快进至 `5d77039`，包含 CR-01 和 P2-D1 M1。
 - `pnpm install --offline --frozen-lockfile` 初次因沙箱写权限失败，获准后通过。合并 CR-01 与 P2-D1 M1 后重新执行通过，共安装 12 个工作区项目的锁定依赖。
@@ -55,16 +94,20 @@
 - `pnpm build` 通过。Turbo 复用了未变更项目的工作树缓存，本轮运价包重新构建。
 - `pnpm test` 通过。19 个任务成功，本轮运价包重新测试。Web 测试日志中有 jsdom `scrollTo` 提示，Web 的 121 例通过。
 
+- 主控在合入点 `19e738e` 用 `TURBO_FORCE=true` 复跑 `pnpm check`、`pnpm build`、`pnpm test`，全仓 913 例通过，运价包 220 例通过。这是主控合入记录，供区分本地验证与集成验证。
+- 本次交接只核对 Git 合入关系、工作树状态、改动路径与文档差异，未重跑包级、全仓或浏览器 E2E。Osaka Metro 待补丁仍无回归测试结果。
+
 ## Contract Requests
 
 **CR-01 · 已裁定并合入 `c9f4f67`。** 近铁要求普通乘车券、特急券及特别车厢券。标准车厢和高级车厢是同一服务的两种选择。近铁官方价表 2026-03-14 版列明，1–40 公里档的成人特别车厢费分别为 100 日元和 300 日元。此处引用的是附加费，完整票价还须计入普通运价和特急料金。取得日期为 2026-11-30。[近铁特急券指南「特急 ひのとり」](https://www.kintetsu.co.jp/gyoumu/kippu/tokkyuuken/tokkyuuken.html) · [近铁旅客运价与营业里程表 §3「特別車両料金」](https://www.kintetsu.co.jp/gyoumu/kippu/pdf/kirotei_20260314.pdf) · [近铁「ひのとり」两档价表](https://www.kintetsu.co.jp/senden/hinotori/index.html)
 
-`SurchargeType` 仅有 `hinotori`。单笔报价用 `FareQuoteRequest.surchargeType`，方案报价用 `ItineraryFareRide.surcharges`，Worker 对两者使用同一个枚举解析。`ServiceFareProducts.required` 虽能表示必选组，当前也只收到这一个值。同一日期、经路、车次及票种的两档选择会产生相同输入，无法唯一确定金额。
+CR-01 合入前，`SurchargeType` 仅有 `hinotori`。单笔报价用 `FareQuoteRequest.surchargeType`，方案报价用 `ItineraryFareRide.surcharges`，Worker 对两者使用同一个枚举解析。`ServiceFareProducts.required` 虽能表示必选组，当时也只收到这一个值。同一日期、经路、车次及票种的两档选择会产生相同输入，无法唯一确定金额。
 
 主控裁定采用新增 `hinotori_regular`、`hinotori_premium` 并保留旧值。Worker 解析测试已随契约合入。旧值拒绝与每个必选组恰选一项由运价引擎实现。本轮没有新增契约请求。
 
-## 诚实性自检
+## 开源与诚实性自检
 
+- [x] 本轮补丁相对 `origin/integration/phase-2` 只包含 2 个 TypeScript 文件与本报告，前序 18 个里程碑改动路径亦只包含 TypeScript 和本报告，Git 路径清单无 `.env`、密钥文件、二进制和原始数据。
 - [x] 任意非 `OK` 报价和方案金额为 `null`，`breakdown` 为空。全部组件 `OK` 时才给方案总价。方案状态等于首个未计价组件的状态。
 - [x] 未核实的连络运价 / 乘继折扣、季节日历外指定席、覆盖集外区段、`unsupportedRequired` 均返回非 `OK`。
 - [x] 两段 JR 之间隔有私铁时分别计价。
