@@ -15,7 +15,7 @@
   },
   "reporter": {
     "agent": "claude",
-    "note": "Chief Coordinator (P2-Coord) — Phase 2 Wave 0 spec and dispatch briefs published"
+    "note": "Chief Coordinator (P2-Coord) — handing over to Gemini on 2026-12-01 (Claude weekly quota nearly exhausted)"
   },
   "stage": "phase_2_wave_1_running",
   "summary": "P2-W0、P2-S1、P2-S2、P2-S3 已合入（integration/phase-2@19e738e，913/913）；P2-D1 M2 直通边界已裁定由 route-engine 识别边界交接（P2-S1 追加 M4），之后 P2-W2 收官。",
@@ -189,6 +189,12 @@
   "blockers": [],
   "next_actions": [
     {
+      "id": "coord_handoff_gemini",
+      "title": "Morii 在 Gemini 新开总控会话，粘贴 docs/dispatch/phase-2/P2-COORD-HANDOFF-GEMINI.md 的启动提示词",
+      "priority": "P0",
+      "result": "Gemini 接任 P2-Coord，按交接书 §5 待办顺序推进到 Exit Gate 2。"
+    },
+    {
       "id": "paste_s2_s3",
       "title": "在 Codex 窗口粘贴 P2-S2 提示词（开网页搜索）、在 Claude 窗口粘贴 P2-S3 提示词；把运行日裁定转给 P2-S1",
       "priority": "P0",
@@ -214,6 +220,10 @@
     }
   ],
   "needs_morii": [
+    {
+      "id": "start_gemini_coord",
+      "decision": "新开 Gemini 总控会话并粘贴交接书提示词。"
+    },
     {
       "id": "relay_s1_m4_s2_patch_d1",
       "decision": "把 README §6.9 交给 P2-S1（追加 M4）与 P2-D1，把 §6.8 补丁交给 P2-S2。"
@@ -331,6 +341,15 @@
       "refs": [
         "docs/03-phase2-route-fare-spec.md",
         "docs/dispatch/phase-2/README.md"
+      ]
+    },
+    {
+      "id": "coord_to_gemini",
+      "date": "2026-12-01",
+      "by": "morii",
+      "decision": "Claude 周额度将尽，P2-Coord 交接给 Gemini。",
+      "refs": [
+        "docs/dispatch/phase-2/P2-COORD-HANDOFF-GEMINI.md"
       ]
     }
   ]

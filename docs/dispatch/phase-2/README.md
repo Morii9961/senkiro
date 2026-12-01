@@ -3,7 +3,8 @@
 > **阶段目标**：零商业 API 下跑通关西多社门到门方案比较（四种排序）、直通分段计费、可展开的费用拆解树和方案卡 → 站内 3D/2D 换乘导览一键跳转。  
 > **集成基线分支**：`integration/phase-2`（基于 `origin/main@cca0715`），主控工作树 `E:\SENKIRO\worktrees\integration-phase-2`  
 > **技术规范**：[docs/03-phase2-route-fare-spec.md](../../03-phase2-route-fare-spec.md)（契约增补登记于 [01-domain-contract §7.3](../../01-domain-contract-v1.0.md)）  
-> **交接总规程**：[HANDOFF_PROTOCOL.md](../HANDOFF_PROTOCOL.md)
+> **交接总规程**：[HANDOFF_PROTOCOL.md](../HANDOFF_PROTOCOL.md)  
+> **总控交接（2026-12-01）**：Claude 周额度将尽，`P2-Coord` 交给 Gemini，启动提示词见 [P2-COORD-HANDOFF-GEMINI.md](./P2-COORD-HANDOFF-GEMINI.md)。
 
 ---
 

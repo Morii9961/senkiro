@@ -1,6 +1,6 @@
 # SENKIRO 项目状态
 
-快照时间：2026-12-01T09:30:00+08:00 · 协议 1.1 · 项目 ID `senkiro.main` · 报告：Claude（`P2-Coord` 总控调度）
+快照时间：2026-12-01T09:30:00+08:00 · 协议 1.1 · 项目 ID `senkiro.main` · 报告：Claude（`P2-Coord` 总控调度，2026-12-01 起交接给 Gemini）
 
 代码基线：`main@cca0715`（Phase 1 收官）→ 集成线 `integration/phase-2@19e738e`。阶段：**Phase 2 Wave 1 进行中**（`phase_2_wave_1_running`）。整体进度不估算。
 
@@ -33,9 +33,9 @@
 
 ## 下一步
 
-1. Wave 1 四路并行（Morii 同意提前开 `P2-S2`、`P2-S3`）：`P2-S2`（Codex）、`P2-S3`（Claude）工作树已由主控建好，待粘贴提示词。
-2. `P2-D1` M1 营业キロ完成后先合入，`P2-S2` 随后合并集成线跑端到端对账。
-3. 模型安排：Gemini 本周无额度；`P2-W0 / D1 / S1 / S2` 用 Codex（同时最多两个窗口），`P2-S3 / W2` 用 Claude。
+1. **总控交接**：Claude 周额度将尽，`P2-Coord` 交给 Gemini。Morii 在 Gemini 新开总控会话，粘贴 [`docs/dispatch/phase-2/P2-COORD-HANDOFF-GEMINI.md`](../dispatch/phase-2/P2-COORD-HANDOFF-GEMINI.md) 中的启动提示词。
+2. 待合入：`P2-S2` Osaka Metro 兜底补丁、`P2-S1` M4 直通边界交接、`P2-D1` M2 / M3（[README §6.8 / §6.9](../dispatch/phase-2/README.md)）。
+3. `P2-W2` 收官模型待定（Codex 立即做，或 2026-12-05 Claude 周额度重置后）；Morii 抽查 10 例黄金用例；然后 Exit Gate 2。
 
 ## 依据与验证范围
 
