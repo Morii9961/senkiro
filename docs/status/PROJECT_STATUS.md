@@ -1,10 +1,10 @@
 # SENKIRO 项目状态
 
-快照时间：2026-11-30T23:50:00+08:00 · 协议 1.1 · 项目 ID `senkiro.main` · 报告：Claude（`P2-Coord` 总控调度）
+快照时间：2026-12-01T09:30:00+08:00 · 协议 1.1 · 项目 ID `senkiro.main` · 报告：Claude（`P2-Coord` 总控调度，2026-12-01 起交接给 Gemini）
 
-代码基线：`main@cca0715`（Phase 1 收官）→ 集成线 `integration/phase-2@c9f4f67`。阶段：**Phase 2 Wave 1 进行中**（`phase_2_wave_1_running`）。整体进度不估算。
+代码基线：`main@cca0715`（Phase 1 收官）→ 集成线 `integration/phase-2@19e738e`。阶段：**Phase 2 Wave 1 进行中**（`phase_2_wave_1_running`）。整体进度不估算。
 
-**Phase 2 开局。** 主控发布 [docs/03-phase2-route-fare-spec.md](../03-phase2-route-fare-spec.md)：冻结 `RouteQuery / RouteItinerary / ItineraryFare / HubTransferProfile` 与 Worker 协议（契约增补登记于 [01-domain-contract §7.3](../01-domain-contract-v1.0.md)），定下数据源与许可矩阵（关西六家无公开 GTFS，仓库内只有官方标准所要时分 + 发车间隔的 `frequency` 精度；京都市营地铁 ODPT GTFS 许可待核）、换乘预留估算规则、关西运价覆盖边界、方案卡 ↔ 站内 3D 深链与 Exit Gate 2。Phase 2 拆为 7 个单元：`P2-W0`（契约）与 `P2-D1`（营业キロ等数据）可立即开工，`P2-W0` 合入后放行 `P2-S1 / S2 / S3`，最后 `P2-W2` 收官。派单总览见 [Phase 2 README](../dispatch/phase-2/README.md)。**`P2-W0` 已合入（`76fd655`）**：主控对照规范 §2 逐文件核对后 `TURBO_FORCE=true` 复跑，Biome 346 文件 0 错 0 警，10 个项目 typecheck / build 通过，全仓 619/619（+75）。合入记录见 [README §6.1](../dispatch/phase-2/README.md)。**随后合入 `P2-S1` 路由引擎（`ca83558`）、`P2-D1` M1 营业キロ（`3a58591`，315/359，44 个 Osaka Metro 区段经批准留空）与 `P2-S2` CR-01 契约（`c9f4f67`）**：主控 `TURBO_FORCE=true` 复跑，Biome 376 文件 0 错 0 警，11 个项目 typecheck / build 通过，全仓 692/692，`data:build` 可复现，路由基准单站 p95 1.37 ms、商圈 p95 12.28 ms（[README §6.6](../dispatch/phase-2/README.md)）。
+**Phase 2 开局。** 主控发布 [docs/03-phase2-route-fare-spec.md](../03-phase2-route-fare-spec.md)：冻结 `RouteQuery / RouteItinerary / ItineraryFare / HubTransferProfile` 与 Worker 协议（契约增补登记于 [01-domain-contract §7.3](../01-domain-contract-v1.0.md)），定下数据源与许可矩阵（关西六家无公开 GTFS，仓库内只有官方标准所要时分 + 发车间隔的 `frequency` 精度；京都市营地铁 ODPT GTFS 许可待核）、换乘预留估算规则、关西运价覆盖边界、方案卡 ↔ 站内 3D 深链与 Exit Gate 2。Phase 2 拆为 7 个单元：`P2-W0`（契约）与 `P2-D1`（营业キロ等数据）可立即开工，`P2-W0` 合入后放行 `P2-S1 / S2 / S3`，最后 `P2-W2` 收官。派单总览见 [Phase 2 README](../dispatch/phase-2/README.md)。**`P2-W0` 已合入（`76fd655`）**：主控对照规范 §2 逐文件核对后 `TURBO_FORCE=true` 复跑，Biome 346 文件 0 错 0 警，10 个项目 typecheck / build 通过，全仓 619/619（+75）。合入记录见 [README §6.1](../dispatch/phase-2/README.md)。**随后合入 `P2-S1` 路由引擎（`ca83558`）、`P2-D1` M1 营业キロ（`3a58591`，315/359，44 个 Osaka Metro 区段经批准留空）与 `P2-S2` CR-01 契约（`c9f4f67`）**：主控 `TURBO_FORCE=true` 复跑，Biome 376 文件 0 错 0 警，11 个项目 typecheck / build 通过，全仓 692/692，`data:build` 可复现，路由基准单站 p95 1.37 ms、商圈 p95 12.28 ms（[README §6.6](../dispatch/phase-2/README.md)）。**`P2-S3` Route / Tickets UI 已合入（`bd9526c`）**：复跑 Biome 399 文件 0 错 0 警、11 个项目通过、全仓 738/738、Playwright 91/91（四种浏览器配置）（[README §6.7](../dispatch/phase-2/README.md)）。**`P2-S2` 关西运价已合入（`19e738e`）**：复跑 Biome 413 文件 0 错 0 警、11 个项目通过、全仓 913/913（含 110 有价 + 22 未计价真实数据对账）；Osaka Metro 站对缺失兜底补丁待交（[README §6.8](../dispatch/phase-2/README.md)）。`P2-D1` M2 的直通边界问题已裁定由 `route-engine` 识别边界交接（`P2-S1` 追加 M4，[README §6.9](../dispatch/phase-2/README.md)）。
 
 ## 里程碑
 
@@ -27,14 +27,15 @@
 | `p2_w0_contracts` | Wave 0 (`P2-W0`)：Phase 2 契约代码 + `station-3d/route` 子路径 | **完成**（`76fd655`） | 主控复跑 619/619；[报告](../dispatch/reports/p2-w0-contracts.md) | 不需要 |
 | `p2_d1_kansai_data` | Wave 0→1 (`P2-D1`)：营业キロ、发车间隔、商圈、站名三语 | 进行中（M1 已合入 `3a58591`，M2 进行中；[README §6.6](../dispatch/phase-2/README.md)） | [brief](../dispatch/phase-2/p2-d1-kansai-data-brief.md) | — |
 | `p2_s1_route_engine` | Wave 1 (`P2-S1`)：route-engine | **完成**（`ca83558`） | 主控复跑 692/692 + 基准；[报告](../dispatch/reports/p2-s1-route-engine.md) | 不需要 |
-| `p2_wave1` | Wave 1 (`P2-S2 / S3`)：关西运价、Route / Tickets UI | 进行中（`P2-S2` CR-01 已合入） | [README §6.5 / §6.6](../dispatch/phase-2/README.md) | — |
+| `p2_s3_route_ui` | Wave 1 (`P2-S3`)：Route / Tickets UI 与站内换乘预览 | **完成**（`bd9526c`） | 主控复跑 738/738 + E2E 91/91 + 截图目视；[报告](../dispatch/reports/p2-s3-route-ui.md) | 已验收（截图目视） |
+| `p2_s2_kansai_fares` | Wave 1 (`P2-S2`)：关西运价规则包、座席附加费、方案运价、黄金对账 | **完成**（`19e738e`） | 主控复跑 913/913；[报告](../dispatch/reports/p2-s2-kansai-fares.md) | 待 Morii 抽查 10 例 |
 | `exit_gate_2` | Exit Gate 2（`P2-W2`） | 未开始 | [规范 §8](../03-phase2-route-fare-spec.md) | — |
 
 ## 下一步
 
-1. Wave 1 四路并行（Morii 同意提前开 `P2-S2`、`P2-S3`）：`P2-S2`（Codex）、`P2-S3`（Claude）工作树已由主控建好，待粘贴提示词。
-2. `P2-D1` M1 营业キロ完成后先合入，`P2-S2` 随后合并集成线跑端到端对账。
-3. 模型安排：Gemini 本周无额度；`P2-W0 / D1 / S1 / S2` 用 Codex（同时最多两个窗口），`P2-S3 / W2` 用 Claude。
+1. **总控交接**：Claude 周额度将尽，`P2-Coord` 交给 Gemini。Morii 在 Gemini 新开总控会话，粘贴 [`docs/dispatch/phase-2/P2-COORD-HANDOFF-GEMINI.md`](../dispatch/phase-2/P2-COORD-HANDOFF-GEMINI.md) 中的启动提示词。
+2. 待合入：`P2-S2` Osaka Metro 兜底补丁、`P2-S1` M4 直通边界交接、`P2-D1` M2 / M3（[README §6.8 / §6.9](../dispatch/phase-2/README.md)）。
+3. `P2-W2` 收官模型待定（Codex 立即做，或 2026-12-05 Claude 周额度重置后）；Morii 抽查 10 例黄金用例；然后 Exit Gate 2。
 
 ## 依据与验证范围
 

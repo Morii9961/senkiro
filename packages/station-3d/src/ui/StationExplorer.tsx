@@ -49,6 +49,14 @@ export interface StationExplorerProps {
   onStepFreeChange?: (stepFree: boolean) => void;
   onSceneFrame?: SceneFrameListener;
   onNavigateExternalLine?: (lineId: SkId<'line'>) => void;
+  /**
+   * Prefilled route (e.g. a Route-module transfer preview). When both IDs are routable
+   * places of this dataset the explorer opens with that route and its steps; `stepFree`
+   * picks the routing mode. Anything else is ignored (and says so). The picker stays free:
+   * a new pair of IDs replaces the user's choice, the same pair does not.
+   */
+  routeFromId?: string | null;
+  routeToId?: string | null;
 }
 
 type SceneFrameListener = NonNullable<
@@ -128,6 +136,24 @@ function StationViewport({
   return <div ref={host} data-station-viewport="" className={styles.viewport} />;
 }
 
+/** Both IDs must be routable places of this dataset (the same rule as the route picker). */
+export function routePrefill(
+  dataset: StationHubDataset,
+  fromId: string | null | undefined,
+  toId: string | null | undefined,
+): { from: string; to: string; key: string } | null {
+  if (!fromId || !toId || fromId === toId) {
+    return null;
+  }
+  const routable = (id: string) => {
+    const place = dataset.places.find((item) => item.id === id);
+    return place !== undefined && canRouteFrom(place);
+  };
+  return routable(fromId) && routable(toId)
+    ? { from: fromId, to: toId, key: `${fromId}>${toId}` }
+    : null;
+}
+
 /** Render on the web or inside an Expo DOM entry component. */
 export function StationExplorer(props: StationExplorerProps) {
   return <HubExplorer key={props.dataset.complex.id} {...props} />;
@@ -146,8 +172,11 @@ function HubExplorer({
   onStepFreeChange,
   onNavigateExternalLine,
   onSceneFrame,
+  routeFromId,
+  routeToId,
 }: StationExplorerProps) {
   const sceneRef = useRef<StationSceneController>(null);
+  const prefill = routePrefill(dataset, routeFromId, routeToId);
   const guideId = useId();
   const [guideCollapsed, setGuideCollapsed] = useState(false);
   const [guideTab, setGuideTab] = useState<'route' | 'details'>('route');
@@ -164,8 +193,25 @@ function HubExplorer({
     setExploded(explodedByDefault);
   }
   const [internalSelection, setInternalSelection] = useState<StationSelectionId | null>(null);
-  const [from, setFrom] = useState('');
-  const [to, setTo] = useState('');
+  const [from, setFrom] = useState(prefill?.from ?? '');
+  const [to, setTo] = useState(prefill?.to ?? '');
+  const [appliedPrefill, setAppliedPrefill] = useState(prefill?.key ?? null);
+  if (prefill !== null && appliedPrefill !== prefill.key) {
+    // A new pair of IDs from the outside (another transfer preview) replaces the route.
+    setAppliedPrefill(prefill.key);
+    setFrom(prefill.from);
+    setTo(prefill.to);
+    setGuideTab('route');
+    setGuideCollapsed(false);
+  }
+  const prefillState =
+    prefill !== null
+      ? from === prefill.from && to === prefill.to
+        ? 'applied'
+        : 'edited'
+      : routeFromId || routeToId
+        ? 'ignored'
+        : '';
   const [internalStepFree, setStepFree] = useState(false);
   const stepFree = stepFreeProp ?? internalStepFree;
   const [focusRequest, setFocusRequest] = useState<ViewportProps['focusRequest']>(null);
@@ -320,6 +366,7 @@ function HubExplorer({
       data-active-level={levelParamForFloor(dataset.levels, floor) ?? ''}
       data-theme={theme}
       data-station-theme={theme}
+      data-route-prefill={prefillState}
       lang={langTag(locale)}
       aria-label={nameText(dataset.complex.names, locale) ?? t(locale, 'station')}
       className={styles.explorer}
@@ -431,6 +478,11 @@ function HubExplorer({
           </div>
           <fieldset className={styles.routeSection}>
             <legend>{t(locale, 'route')}</legend>
+            {prefillState === 'ignored' ? (
+              <p role="status" className={styles.note} data-route-prefill-note="">
+                {t(locale, 'routePrefillIgnored')}
+              </p>
+            ) : null}
             <RoutePicker
               dataset={dataset}
               locale={locale}
