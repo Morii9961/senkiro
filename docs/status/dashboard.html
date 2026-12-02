@@ -92,13 +92,13 @@
           <span class="badge">SENKIRO</span>
           <h1>全周期开发进度总看板</h1>
           <div class="muted" style="margin-top:6px;">
-            線・記・路 — Every line, a story. · 主干基线：<span class="mono">main@cca0715（Exit Gate 1）</span> · 集成线：<span class="mono">integration/phase-2@cb88a69</span>
+            線・記・路 — Every line, a story. · 主干基线：<span class="mono">main@cca0715（Exit Gate 1）</span> · 集成线：<span class="mono">integration/phase-2@d163027</span>
           </div>
         </div>
         <div style="text-align:right;">
           <div class="muted">当前所处项目坐标</div>
-          <div class="pri" style="font-weight:700;">Phase 2 · Wave 1 收尾中</div>
-          <div class="muted mono">快照：2026-12-01 20:37 +08:00</div>
+          <div class="pri" style="font-weight:700;">Phase 2 · Wave 1 联调补丁收尾</div>
+          <div class="muted mono">快照：2026-12-02 16:30 +08:00</div>
         </div>
       </div>
 
@@ -107,7 +107,7 @@
           <div class="muted">当前阶段完成度（Phase 2）</div>
           <div class="kpi-row"><span class="kpi-num pri">71.4%</span><span class="muted mono">5 / 7 单元</span></div>
           <div class="bar"><div style="width:71.4%;background:var(--primary)"></div></div>
-          <div class="muted">契约、路由（含 M4）、运价（含补丁）、Route UI 已合入；只余 D1 M2/M3 收尾</div>
+          <div class="muted">契约、路由、运价、Route UI 与 D1 M1–M3 已合入；只余 D1 M3.1 补丁</div>
         </div>
         <div class="subcard">
           <div class="muted">距离 Web MVP（Phase 0–3）</div>
@@ -122,8 +122,8 @@
           <div class="muted">含 3 座已归档 Lab 为 20 / 39（51.3%）</div>
         </div>
         <div class="subcard">
-          <div class="muted">集成线单测健康度（integration/phase-2@cb88a69）</div>
-          <div class="kpi-row"><span class="kpi-num ok">921 / 921</span><span class="muted mono">11 个项目</span></div>
+          <div class="muted">集成线单测健康度（integration/phase-2@d163027）</div>
+          <div class="kpi-row"><span class="kpi-num ok">932 / 932</span><span class="muted mono">11 个项目</span></div>
           <div class="bar"><div style="width:100%;background:var(--success)"></div></div>
           <div class="muted">Biome 413 文件 0 错 0 警 · E2E 91 / 91（P2-S3 合入时，四种浏览器配置）</div>
         </div>
@@ -154,7 +154,7 @@
         <div class="subcard active">
           <div style="display:flex;justify-content:space-between;"><strong>▶ Phase 2 · 换乘与关西运价</strong><span class="mono pri">5/7 · 71.4%</span></div>
           <div class="bar"><div style="width:71.4%;background:var(--primary)"></div></div>
-          <div class="muted">契约、路由（含 M4）、关西运价（含补丁）、Route / Tickets UI 已合入（921/921）；仅余 D1 M2/M3 收尾后由 Gemini 执行 P2-W2。</div>
+          <div class="muted">契约、路由、关西运价、Route UI 与 D1 M1–M3 已合入（932/932）；D1 M3.1 补丁合入后由 Codex 执行 P2-W2。</div>
         </div>
         <div class="subcard">
           <div style="display:flex;justify-content:space-between;"><strong>Phase 3 · 制霸与车票 (MVP)</strong><span class="mono muted">0/4 · 0%</span></div>
@@ -187,17 +187,17 @@
           <tbody>
             <tr><td class="mono"><strong>P2-Coord</strong></td><td>规范 03（契约 / Worker 协议 / 许可矩阵 / 运价边界 / 深链 / Exit Gate 2）+ 6 份派单书</td><td class="ok">已发布</td><td class="num">Gemini · 主控（接替 Claude）</td></tr>
             <tr><td class="mono"><strong>P2-W0</strong></td><td><span class="mono">contracts</span> 路由 / 方案运价 / Worker 协议 + <span class="mono">station-3d/route</span> 子路径</td><td class="ok">已合入 · 76fd655</td><td class="num">Codex · Wave 0</td></tr>
-            <tr><td class="mono"><strong>P2-D1</strong></td><td><span class="mono">data-kansai</span> 营业キロ、发车间隔、商圈、站名三语</td><td class="pri">M1 已合入 · 3a58591 · M2/M3 进行中</td><td class="num">Codex · [REP-02]</td></tr>
+            <tr><td class="mono"><strong>P2-D1</strong></td><td><span class="mono">data-kansai</span> 营业キロ、发车间隔、商圈、站名三语</td><td class="pri">M1–M3 已合入 · d163027 · 追加 M3.1 补丁</td><td class="num">Codex / Gemini · [REP-02]</td></tr>
             <tr><td class="mono"><strong>P2-S1</strong></td><td><span class="mono">route-engine</span> RAPTOR 双时间模型、直通边界交接、商圈展开、换乘画像、Worker 处理器</td><td class="ok">已合入 · ca83558（M4 · 9976cce）</td><td class="num">Codex / Gemini · 核心算法</td></tr>
             <tr><td class="mono"><strong>P2-S2</strong></td><td><span class="mono">fare-engine</span> JR 西日本 + 6 社 + 座席附加费 + 方案运价 + ≥100 黄金对账</td><td class="ok">已合入 · 19e738e（补丁 · cb88a69）</td><td class="num">Codex / Gemini · [REP-03]</td></tr>
             <tr><td class="mono"><strong>P2-S3</strong></td><td>规划器、方案对比、费用拆解树、票价计算器、站内换乘预览</td><td class="ok">已合入 · bd9526c</td><td class="num">Claude · 核心 UI</td></tr>
-            <tr><td class="mono"><strong>P2-W2</strong></td><td>Worker 接线、真实数据联调、Exit Gate 2 多浏览器 E2E</td><td class="muted">等 D1 M2/M3</td><td class="num">Gemini · 收官</td></tr>
+            <tr><td class="mono"><strong>P2-W2</strong></td><td>Worker 接线、真实数据联调、Exit Gate 2 多浏览器 E2E</td><td class="muted">等 D1 M3.1 补丁（指南已定稿）</td><td class="num">Codex · 收官</td></tr>
           </tbody>
         </table>
       </section>
 
       <section class="card">
-        <h2>已合入正式包与单测明细（11 / 11 编译通过 · 921 / 921）</h2>
+        <h2>已合入正式包与单测明细（11 / 11 编译通过 · 932 / 932）</h2>
         <table>
           <thead><tr><th>包 / 应用</th><th>核心职责</th><th>状态</th><th class="num">Vitest</th></tr></thead>
           <tbody>
@@ -207,8 +207,8 @@
             <tr><td class="mono">@senkiro/local-db</td><td>Drizzle 6 表 + OPFS Worker（回传降级原因）+ HLC + 备份</td><td class="ok">已验证</td><td class="num">29 / 29</td></tr>
             <tr><td class="mono">@senkiro/station-3d</td><td>统一轴测沙盘 + 连续路线 + 分级标签 + 2D 独立分栏 + 寻路（+ 纯函数子路径 ./route、预填路线）</td><td class="ok">已验证</td><td class="num">139 / 139</td></tr>
             <tr><td class="mono">@senkiro/data-stations</td><td>梅田 7 站 + 新宿 10 站 + 京都 4 社（京都事实已核查，三站站台 R1 命名）</td><td class="ok">已验证</td><td class="num">23 / 23</td></tr>
-            <tr><td class="mono">@senkiro/data-pipeline</td><td>只读 KSJ 读取、650m 对齐、共轨槽位、纯 TS MVT / PMTiles v3</td><td class="ok">已验证</td><td class="num">8 / 8</td></tr>
-            <tr><td class="mono">@senkiro/data-kansai</td><td>京阪神 8 社 878 站 + 关东预览 + 3 个 .pmtiles（ODbL 隔离）+ 枢纽线路别名 + 覆盖集营业キロ 315/359</td><td class="ok">已验证</td><td class="num">48 / 48</td></tr>
+            <tr><td class="mono">@senkiro/data-pipeline</td><td>只读 KSJ 读取、650m 对齐、共轨槽位、纯 TS MVT / PMTiles v3（SENKIRO_RAW_DIR 解耦）</td><td class="ok">已验证</td><td class="num">9 / 9</td></tr>
+            <tr><td class="mono">@senkiro/data-kansai</td><td>京阪神 8 社 878 站 + 关东预览（已拆合成源）+ 3 个 .pmtiles + 覆盖集营业キロ 315/359 + 98 模式 / 73 频率 / 3 商圈 / 310 站官方三语</td><td class="ok">已验证</td><td class="num">58 / 58</td></tr>
             <tr><td class="mono">@senkiro/route-engine</td><td>RAPTOR 双时间模型、商圈展开、直通识别与边界交接、四种排序、570 条换乘画像、Worker 处理器</td><td class="ok">已验证</td><td class="num">47 / 47</td></tr>
             <tr><td class="mono">@senkiro/ui-kit</td><td>和纸浅色/石墨深色令牌 + Radix 导视组件 + 生产 base.css 导出</td><td class="ok">已验证</td><td class="num">31 / 31</td></tr>
             <tr><td class="mono">@senkiro/web</td><td>路由壳 + 三枢纽 Explorer + SQLite 探针 + 真实数据 Atlas 图鉴 + Route 规划器 / 方案对比 / 费用拆解树 / 票价计算器</td><td class="ok">已验证</td><td class="num">161 / 161</td></tr>

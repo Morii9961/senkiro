@@ -2,14 +2,15 @@
   "schema_version": "1.1",
   "project_id": "senkiro.main",
   "project_name": "SENKIRO",
-  "snapshot_at": "2026-12-01T20:37:00+08:00",
+  "snapshot_at": "2026-12-02T16:30:00+08:00",
   "source": {
     "branch": "integration/phase-2",
     "base_main_sha": "cca0715",
-    "integration_sha": "cb88a69",
+    "integration_sha": "d163027",
     "tests_rerun": true,
     "basis": [
-      "integration/phase-2@cb88a69（P2-S2 Osaka Metro 兜底补丁合入后）主控 TURBO_FORCE=true 复跑：Biome 413 文件 0 错 0 警，11 个项目 typecheck / build 通过，Vitest 921/921（fare-engine 221/221，含缺失站对返回空单位回归与真实关西数据 110 有价 + 22 未计价对账）",
+      "integration/phase-2@d163027（P2-D1 M2/M3 合入后）主控 TURBO_FORCE=true 复跑：Biome 421 文件 0 错 0 警，11 个项目 typecheck / build 通过，Vitest 932/932（86 测试文件，data-kansai 58/58，data-pipeline 9/9）",
+      "data:build（SENKIRO_RAW_DIR 只读验证）退出 0，16 项既有生成物零变化",
       "route-engine 合成基准（864 站）最近一次为 9976cce：索引构建 38.18 ms、单站 p95 1.25 ms、商圈 p95 10.82 ms（达标 §3.5）",
       "E2E 最近一次为 P2-S3 合入时的 91/91（bd9526c）；本轮未改界面"
     ]
@@ -19,7 +20,7 @@
     "note": "Chief Coordinator (P2-Coord) — took over from Claude on 2026-12-01"
   },
   "stage": "phase_2_wave_1_running",
-  "summary": "P2-W0、P2-S1（含 M4 @9976cce）、P2-S2（含 Osaka Metro 补丁 @cb88a69）、P2-S3 已合入（integration/phase-2@cb88a69，921/921）；仅余 P2-D1 M2/M3 待合入，之后由 Gemini 执行 P2-W2 收官。",
+  "summary": "P2-W0、P2-S1（含 M4）、P2-S2（含补丁）、P2-S3 及 P2-D1 M1–M3 已合入（integration/phase-2@d163027，932/932）；待 P2-D1 M3.1 补丁（京阪/ひのとり单行时刻与新干线频率）合入后，由已重置额度的 Codex 执行 P2-W2。",
   "overall_progress": null,
   "milestones": [
     {
@@ -134,11 +135,12 @@
     },
     {
       "id": "p2_d1_kansai_data",
-      "title": "Wave 0→1 (P2-D1 · [REP-02])：营业キロ、发车间隔、商圈、站名三语",
+      "title": "Wave 0→1 (P2-D1 · [REP-02])：营业キロ、发车间隔、商圈、站名三语（M1–M3 已合入；M3.1 补丁待交）",
       "status": "in_progress",
-      "evidence_level": "none",
+      "evidence_level": "verified_test",
       "evidence_refs": [
-        "docs/dispatch/phase-2/p2-d1-kansai-data-brief.md"
+        "docs/dispatch/reports/p2-d1-kansai-data.md",
+        "docs/dispatch/phase-2/README.md"
       ],
       "human_acceptance": "pending"
     },
@@ -190,16 +192,16 @@
   "blockers": [],
   "next_actions": [
     {
-      "id": "d1_m2_m3",
-      "title": "P2-D1 合入最新 integration/phase-2（含 M4 与 S2 补丁）并完成 M2 剩余数据与 M3 收尾",
+      "id": "d1_m3_1_patch",
+      "title": "P2-D1 追加 M3.1 补丁（Codex）：修正京阪/ひのとり单行时刻 [null, N] 口径，补齐东海道新干线京都—新大阪 ServiceFrequency",
       "priority": "P0",
-      "result": "Wave 1 最后一项合入后放行 P2-W2。"
+      "result": "解锁真实数据 osaka-umeda → kyoto-shijo / kyoto-station 同时出现 JR/阪急/京阪/新干线四类方案。"
     },
     {
       "id": "w2_dispatch",
-      "title": "P2-D1 M2/M3 合入后补齐细化派单指南，由 Gemini 执行 P2-W2",
+      "title": "M3.1 合入后建工作树并由 Codex 按细化指南（p2-w2-exit-gate-brief.md）执行 P2-W2",
       "priority": "P0",
-      "result": "完成 Worker 接线、真实数据联调与 Exit Gate 2 多浏览器 E2E。"
+      "result": "完成 Worker 接线、真实数据联调、深浅色截图门槛与 Exit Gate 2 多浏览器 E2E。"
     },
     {
       "id": "rep01_backlog",
@@ -216,8 +218,8 @@
   ],
   "needs_morii": [
     {
-      "id": "d1_m2_m3_delivery",
-      "decision": "等待或推进 P2-D1 完成 M2/M3 交付以便合入并启动 P2-W2。"
+      "id": "d1_m3_1_dispatch",
+      "decision": "在 Codex 窗口（E:\\Workteree\\SENKIRO\\p2-d1-kansai-data，开网页搜索）执行 P2-D1 M3.1 补丁。"
     },
     {
       "id": "golden_spot_check",
@@ -344,6 +346,16 @@
       "date": "2026-12-01",
       "by": "morii",
       "decision": "Codex 与 Claude 额度已尽，P2-W2 收官单元改由 Gemini 执行。",
+      "refs": [
+        "docs/dispatch/phase-2/README.md",
+        "docs/dispatch/phase-2/p2-w2-exit-gate-brief.md"
+      ]
+    },
+    {
+      "id": "codex_quota_reset_w2",
+      "date": "2026-12-02",
+      "by": "morii",
+      "decision": "Codex 周额度重置，P2-D1 M3.1 补丁与 P2-W2 收官单元重新指派给 Codex（附细化分步指南与截图硬门槛）。",
       "refs": [
         "docs/dispatch/phase-2/README.md",
         "docs/dispatch/phase-2/p2-w2-exit-gate-brief.md"
