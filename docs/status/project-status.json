@@ -2,17 +2,18 @@
   "schema_version": "1.1",
   "project_id": "senkiro.main",
   "project_name": "SENKIRO",
-  "snapshot_at": "2026-12-02T19:40:00+08:00",
+  "snapshot_at": "2026-12-02T21:46:00+08:00",
   "source": {
     "branch": "integration/phase-2",
     "base_main_sha": "cca0715",
-    "integration_sha": "0d15691",
+    "integration_sha": "b6a2259",
     "tests_rerun": true,
     "basis": [
-      "integration/phase-2@0d15691（P2-D1 M3.1 联调补丁合入后）主控 TURBO_FORCE=true 复跑：Biome 421 文件 0 错 0 警，11 个项目 typecheck / build 通过，Vitest 940/940（86 测试文件，data-kansai 66/66，data-pipeline 9/9）",
-      "data:build（SENKIRO_RAW_DIR 只读验证）退出 0，16 项既有生成物零变化；真实数据探针验证梅田→京都四条/京都站各返回 12 条方案且均覆盖 JR 新快速、阪急、京阪、东海道新干线四类方案",
+      "integration/phase-2@b6a2259（OPS-VIZ R2 合入后）主控 TURBO_FORCE=true 复跑：Biome 421 文件 0 错 0 警，11 个项目 typecheck / build 通过，turbo run test --concurrency=2 19/19 任务 Vitest 940/940（86 测试文件）",
+      "OPS-VIZ 核验：build-atlas.mjs --check 通过（356 个 Git 对象、44 份文档零漂移）；Chromium file:// 离线 verify-ui.mjs 通过（零报错、零请求、22 单元零碰撞、11 张截图复核）",
+      "data:build（SENKIRO_RAW_DIR 只读验证，0d15691）退出 0，16 项既有生成物零变化；真实数据探针验证梅田→京都四条/京都站各返回 12 条方案且均覆盖 JR 新快速、阪急、京阪、东海道新干线四类方案",
       "route-engine 合成基准（864 站）最近一次为 9976cce：索引构建 38.18 ms、单站 p95 1.25 ms、商圈 p95 10.82 ms（达标 §3.5）",
-      "E2E 最近一次为 P2-S3 合入时的 91/91（bd9526c）；本轮未改界面"
+      "E2E 最近一次为 P2-S3 合入时的 91/91（bd9526c）；本轮未改业务代码"
     ]
   },
   "reporter": {
@@ -20,7 +21,7 @@
     "note": "Chief Coordinator (P2-Coord) — took over from Claude on 2026-12-01"
   },
   "stage": "phase_2_wave_2_ready",
-  "summary": "Phase 2 前 6/7 单元（P2-Coord、P2-W0、P2-D1 M1–M3.1、P2-S1 含 M4、P2-S2 含补丁、P2-S3）已全部合入（integration/phase-2@0d15691，940/940），跨模型主控已独立复核 12 例黄金运价官方金额，待 Codex 执行收官单元 P2-W2。",
+  "summary": "Phase 2 前 6/7 单元与支线 OPS-VIZ Round 2 総合指令盤已全部合入（integration/phase-2@b6a2259，940/940），跨模型主控已独立复核 12 例黄金运价官方金额，待 Codex 完成收官单元 P2-W2。",
   "overall_progress": null,
   "milestones": [
     {
@@ -178,6 +179,17 @@
       "human_acceptance": "done"
     },
     {
+      "id": "ops_workflow_atlas",
+      "title": "支线 (OPS-VIZ)：SENKIRO 総合指令盤全周期多轨运行图、遥测回放与联动锁闭表（Round 2）",
+      "status": "done",
+      "evidence_level": "verified_test",
+      "evidence_refs": [
+        "docs/status/workflow-atlas.html",
+        "docs/dispatch/reports/ops-workflow-atlas.md"
+      ],
+      "human_acceptance": "done"
+    },
+    {
       "id": "exit_gate_2",
       "title": "Wave 2 (P2-W2)：Worker 接线、真实数据联调与 Exit Gate 2",
       "status": "todo",
@@ -213,7 +225,7 @@
   "needs_morii": [
     {
       "id": "w2_worktree_dispatch",
-      "decision": "建工作树 E:\\Workteree\\SENKIRO\\p2-w2-exit-gate 并发送 P2-W2 启动提示词给 Codex（可选同时在 ops-workflow-atlas 发 OPS-VIZ R2 精修提示词）。"
+      "decision": "在 E:\\Workteree\\SENKIRO\\p2-w2-exit-gate 完成收官单元 P2-W2 后交主控执行 Exit Gate 2 终验。"
     }
   ],
   "decisions": [
