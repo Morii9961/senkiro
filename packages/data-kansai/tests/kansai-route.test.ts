@@ -32,6 +32,57 @@ describe('Kansai route data', () => {
     expect(serviceGraph.stopTimes).toEqual([]);
   });
 
+  it.each([
+    'keihan-limited-express-forward',
+    'keihan-limited-express-reverse',
+    'keihan-nakanoshima-local-forward',
+    'keihan-nakanoshima-local-reverse',
+    'kintetsu-hinotori-forward',
+  ])('keeps ordinary intermediate stops boardable and alightable for %s', (key) => {
+    const frequency = frequencies.find(
+      ({ servicePatternId }) => servicePatternId === `sk:service:kansai:${key}`,
+    );
+    expect(frequency).toBeDefined();
+    const offsets = frequency?.stopOffsets ?? [];
+    expect(offsets.length).toBeGreaterThan(2);
+    expect(offsets[0]?.arrivalOffsetMinutes).toBeNull();
+    expect(offsets.at(-1)?.departureOffsetMinutes).toBeNull();
+    for (const stop of offsets.slice(1, -1)) {
+      expect(stop.arrivalOffsetMinutes, stop.stationId).not.toBeNull();
+      expect(stop.departureOffsetMinutes, stop.stationId).not.toBeNull();
+    }
+    if (key.startsWith('keihan-limited-express')) {
+      for (const id of ['keihan-gion-shijo', 'keihan-shichijo']) {
+        expect(
+          offsets.find((stop) => stop.stationId === `sk:station:kansai:${id}`)
+            ?.arrivalOffsetMinutes,
+        ).toEqual(expect.any(Number));
+      }
+    }
+  });
+
+  it.each(['nozomi', 'hikari', 'kodama'])('covers both directions of the %s at midday', (key) => {
+    for (const direction of ['forward', 'reverse']) {
+      const id = `sk:service:kansai:jr-central-${key}-${direction}`;
+      const pattern = servicePatterns.find((candidate) => candidate.id === id);
+      const frequency = frequencies.find(({ servicePatternId }) => servicePatternId === id);
+      if (!pattern || !frequency) {
+        throw new Error(`Missing Shinkansen data for ${id}`);
+      }
+      assertServiceFrequency(frequency, pattern);
+      expect(frequency.stopOffsets[0]?.departureOffsetMinutes).toBe(0);
+      expect(frequency.stopOffsets.at(-1)?.arrivalOffsetMinutes).toBeGreaterThan(0);
+      for (const dayType of ['weekday', 'saturday_holiday']) {
+        expect(
+          frequency.headways.some(
+            (band) => band.dayType === dayType && band.fromTime <= '12:00' && '12:00' < band.toTime,
+          ),
+          `${id} ${dayType}`,
+        ).toBe(true);
+      }
+    }
+  });
+
   it('connects every consecutive stop pair over its service lines', () => {
     type StationId = SkId<'station'>;
     const stations = new Map(kansaiTrackGraph.stations.map((station) => [station.id, station]));

@@ -1,11 +1,134 @@
 # 派单报告 · P2-D1 关西铁路数据
 
-- Status: READY_FOR_MERGE (M3)
+- Status: READY_FOR_MERGE (M3.1)
 - **分支**：`feat/p2-d1-kansai-data`
-- **基线**：`integration/phase-2@8c98e6c`（已通过 `7e13fc0` 无冲突合入，含 M2 已提交成果 `b56f4fa`）
-- **最新验证数据状态**：M2（`b56f4fa`）与 M3 全部工作及全工作区校验均绿灯通过（M1 已于 `3a58591` 合入，315/359，44 段获批留空；M4 与 P2-S2 四组直通联调通过；覆盖集三语站名、Phase 1 §5.8-2 与 §5.8-6 收口完成）。
-- **执行工具**：Codex（M0–M1 及 M2 初版 `ec32124`） → Gemini（M2 `b56f4fa` 与 M3 全部完成）
+- **基线**：`integration/phase-2@74f93bf`（含 M2/M3 合入点 `d163027`）
+- **最新验证数据状态**：M3.1 两条真实查询均通过四类方案联调，全仓强制验证通过。M2（`b56f4fa`）与 M3 已合入（M1 已于 `3a58591` 合入，315/359，44 段获批留空；M4 与 P2-S2 四组直通联调通过；覆盖集三语站名、Phase 1 §5.8-2 与 §5.8-6 收口完成）。
+- **执行工具**：Codex（M0–M1 及 M2 初版 `ec32124`） → Gemini（M2 `b56f4fa` 与 M3 全部完成） → Codex（M3.1）
 - **核查日期**：2026-11-30 至 2026-12-02
+
+## M3.1 联调补丁
+
+### 变更与取数
+
+- 从 `c8e3596` 快进到 `origin/integration/phase-2@74f93bf`，包含 M2/M3 合入点 `d163027`。本补丁只改关西手工路由数据、单测和本报告。
+- 五个指定模式共修正 **70 个**常规中间停靠站的单行时刻。京阪特急双向各 4 处，中之島普通顺向 31 处、逆向 30 处，ひのとり顺向大阪上本町 1 处。公开分钟偏移同时用于到达和发车。四组跨社直通裁剪起跑边界的 `[null, 0]`、首站到达与末站发车的 `null` 保持原样。ひのとり顺向鶴橋的到达偏移仍是 `null`，本次修正范围是既有 `[null, N]` 的常规中间站。
+- 新增 **6 条**东海道新干线 `ServiceFrequency`，覆盖のぞみ、ひかり、こだま双向。JR 西日本站时刻表取 2026 年 12 月 3–4 日平日与 5–6 日土休日四日样本。分别以京都和新大阪为参考站，按较早发车所在的小时整理该日相邻同类别间隔，计算同日型两张站表的逐小时最小值和最大值，跨整点的间隔计入较早发车所在小时。代表列车取 12 月 5 日中午的官方详细页，所要时分为首站发车到次站到达的分钟差。合并相邻且范围相同的小时带。
+- 11:00–15:00 内三类双向、两种日型均有可核实的间隔。其余时段未核实逐小时间隔，保持无 `HeadwayBand`。站时刻表样本用于频率估算。运行数据只保存派生分钟数与来源登记。
+
+| 方向 | 类别 | 代表所要时分 | 平日 11 / 12 / 13 / 14 时（分） | 土休日 11 / 12 / 13 / 14 时（分） |
+| --- | --- | ---: | --- | --- |
+| 京都 → 新大阪 | のぞみ | 13 | 2–13 / 3–13 / 3–15 / 3–16 | 2–13 / 2–13 / 2–15 / 3–15 |
+| 京都 → 新大阪 | ひかり | 13 | 29–31 / 29–31 / 29–30 / 30 | 29–31 / 29–31 / 29–30 / 30 |
+| 京都 → 新大阪 | こだま | 15 | 60 / 60 / 60 / 60 | 60 / 60 / 60 / 60 |
+| 新大阪 → 京都 | のぞみ | 13 | 3–21 / 3–15 / 3–15 / 6–15 | 3–15 / 3–15 / 3–15 / 3–9 |
+| 新大阪 → 京都 | ひかり | 13 | 30 / 30 / 30 / 30 | 30 / 30 / 30 / 30 |
+| 新大阪 → 京都 | こだま | 15 | 60 / 60 / 60 / 60 | 60 / 60 / 60 / 60 |
+
+新增 14 条 `SourceRecord` 的发布方均为 JR 西日本，取得日为 2026-12-02，再分发均登记为 `no`。
+
+| 来源 ID | 官方页面 |
+| --- | --- |
+| `sk:source:kansai:route-jr-west-shinkansen-west-dec03` | [京都駅発 東海道新幹線 2026-12-03](https://timetable.jr-odekake.net/station-timetable/2784005001?date=20261203) |
+| `sk:source:kansai:route-jr-west-shinkansen-west-dec04` | [京都駅発 東海道新幹線 2026-12-04](https://timetable.jr-odekake.net/station-timetable/2784005001?date=20261204) |
+| `sk:source:kansai:route-jr-west-shinkansen-west-dec05` | [京都駅発 東海道新幹線 2026-12-05](https://timetable.jr-odekake.net/station-timetable/2784005001?date=20261205) |
+| `sk:source:kansai:route-jr-west-shinkansen-west-dec06` | [京都駅発 東海道新幹線 2026-12-06](https://timetable.jr-odekake.net/station-timetable/2784005001?date=20261206) |
+| `sk:source:kansai:route-jr-west-shinkansen-west-nozomi-sample` | [東海道新幹線 京都発 のぞみ 代表列車](https://timetable.jr-odekake.net/train-timetable/230681?date=20261205) |
+| `sk:source:kansai:route-jr-west-shinkansen-west-hikari-sample` | [東海道新幹線 京都発 ひかり 代表列車](https://timetable.jr-odekake.net/train-timetable/81581?date=20261205) |
+| `sk:source:kansai:route-jr-west-shinkansen-west-kodama-sample` | [東海道新幹線 京都発 こだま 代表列車](https://timetable.jr-odekake.net/train-timetable/314851?date=20261205) |
+| `sk:source:kansai:route-jr-west-shinkansen-east-dec03` | [新大阪駅発 東海道新幹線 2026-12-03](https://timetable.jr-odekake.net/station-timetable/2815002002?date=20261203) |
+| `sk:source:kansai:route-jr-west-shinkansen-east-dec04` | [新大阪駅発 東海道新幹線 2026-12-04](https://timetable.jr-odekake.net/station-timetable/2815002002?date=20261204) |
+| `sk:source:kansai:route-jr-west-shinkansen-east-dec05` | [新大阪駅発 東海道新幹線 2026-12-05](https://timetable.jr-odekake.net/station-timetable/2815002002?date=20261205) |
+| `sk:source:kansai:route-jr-west-shinkansen-east-dec06` | [新大阪駅発 東海道新幹線 2026-12-06](https://timetable.jr-odekake.net/station-timetable/2815002002?date=20261206) |
+| `sk:source:kansai:route-jr-west-shinkansen-east-nozomi-sample` | [東海道新幹線 新大阪発 のぞみ 代表列車](https://timetable.jr-odekake.net/train-timetable/17811?date=20261205) |
+| `sk:source:kansai:route-jr-west-shinkansen-east-hikari-sample` | [東海道新幹線 新大阪発 ひかり 代表列車](https://timetable.jr-odekake.net/train-timetable/82101?date=20261205) |
+| `sk:source:kansai:route-jr-west-shinkansen-east-kodama-sample` | [東海道新幹線 新大阪発 こだま 代表列車](https://timetable.jr-odekake.net/train-timetable/315901?date=20261205) |
+
+### 真实数据联调
+
+在指定工作树用 `node --input-type=module` 从源码构建关西路由网络和运价上下文。使用 `2026-12-05 12:00` 出发、`ordinary_paper`、`maxItineraries: 12`，两次查询均从 `sk:area:kansai:osaka-umeda` 出发。类别按实际乘车段计数，个别方案同时含两类。
+
+| 目的商圈 | 状态 | 方案总数 | JR 新快速 | 阪急 | 京阪 | 东海道新干线 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| `sk:area:kansai:kyoto-shijo` | `OK` | 12 | 4 | 5 | 3 | 1 |
+| `sk:area:kansai:kyoto-station` | `OK` | 12 | 7 | 1 | 1 | 4 |
+
+- 京都四条返回京阪特急淀屋橋 → 祇園四条，**0 换乘**，期望 54 分钟，运价 `OK`、490 日元。该查询的新干线方案经のぞみ到京都，再接续至四条，运价 `OK`、1,950 日元。
+- 京都站返回新大阪 → 京都的のぞみ直达，期望 17.5 分钟，运价 `OK`、1,450 日元。另有两条经京都站后再乘车的候选保留 `NOT_APPLICABLE` 与空总价。验收所要求的四类方案均已出现。
+
+数据重建前设置 `$env:SENKIRO_RAW_DIR = 'E:\SENKIRO\.local-raw-backup\a-tokyo-atlas-fare\raw'`。全仓检查前在 PowerShell 设置 `$env:TURBO_FORCE = 'true'`。
+
+| 运行命令 | 实际结果 |
+| --- | --- |
+| `git status --short --branch`、`git fetch origin`、`git merge origin/integration/phase-2 --no-edit`、`pnpm install --offline --frozen-lockfile` | 均退出 0，快进至 `74f93bf`，12 个工作区项目的锁定依赖齐全。 |
+| `node --input-type=module` | 两条真实查询均通过四类方案断言，京都四条查询另断言京阪 0 换乘直达。 |
+| `pnpm --filter @senkiro/data-kansai check` | 退出 0，检查 41 个文件。 |
+| `pnpm --filter @senkiro/data-kansai test` | 退出 0，8 个测试文件、66 项通过。 |
+| 指定 `SENKIRO_RAW_DIR` 后运行 `pnpm --filter @senkiro/data-kansai data:build` 和 `git status --short` | 均退出 0。13 个既有生成 TypeScript 文件和 3 份 PMTiles 的 SHA-256 前后逐一相同，状态中只有三个手工文件。 |
+| `pnpm check` | 退出 0，Biome 421 个文件，11 / 11 个任务。 |
+| `pnpm build` | 退出 0，11 / 11 个任务。 |
+| `pnpm test` | 退出 0，19 / 19 个任务，11 个包合计 940 项通过。 |
+
+<details>
+<summary>真实数据探针与关键输出</summary>
+
+在工作树根目录执行：
+
+```powershell
+@'
+import assert from 'node:assert/strict';
+import { DEFAULT_ROUTE_QUERY_OPTIONS } from './packages/contracts/src/index.ts';
+import { kansaiTrackGraph } from './packages/data-kansai/src/index.ts';
+import { kansaiRouteNetwork } from './packages/data-kansai/src/route.ts';
+import { TrackGraphIndex } from './packages/domain-core/src/index.ts';
+import { calculateItineraryFare, createFareEngineContext } from './packages/fare-engine/src/index.ts';
+import { createKansaiFarePacks } from './packages/fare-engine/src/packs/kansai/index.ts';
+import { buildRouteNetwork, hubTransferProfiles, planRoute } from './packages/route-engine/src/index.ts';
+
+const graph = new TrackGraphIndex(kansaiTrackGraph);
+const fareContext = {
+  ...createFareEngineContext(graph, createKansaiFarePacks(graph)),
+  serviceFareProducts: new Map(kansaiRouteNetwork.serviceGraph.servicePatterns
+    .filter(p => p.fareProducts !== undefined).map(p => [p.id, p.fareProducts])),
+};
+const network = buildRouteNetwork({ region: 'kansai', trackGraph: kansaiTrackGraph, hubTransferProfiles, ...kansaiRouteNetwork });
+const patterns = {
+  'JR新快速': leg => leg.operatorIds.includes('sk:operator:jp:jr-west') && leg.serviceCategory === '新快速',
+  '阪急': leg => leg.operatorIds.includes('sk:operator:jp:hankyu'),
+  '京阪': leg => leg.operatorIds.includes('sk:operator:jp:keihan'),
+  '東海道新幹線': leg => leg.railLineIds.includes('sk:line:kansai:jr-central-tokaido-shinkansen'),
+};
+let ok = true;
+for (const area of ['kyoto-shijo', 'kyoto-station']) {
+  const result = planRoute(network, {
+    ...DEFAULT_ROUTE_QUERY_OPTIONS,
+    region: 'kansai',
+    origin: { kind: 'area', areaId: 'sk:area:kansai:osaka-umeda' },
+    destination: { kind: 'area', areaId: 'sk:area:kansai:' + area },
+    time: { kind: 'depart_at', date: '2026-12-05', time: '12:00' },
+    ticketType: 'ordinary_paper',
+    maxItineraries: 12,
+  }, { fareCalculator: request => calculateItineraryFare(request, fareContext) });
+  const families = Object.fromEntries(Object.entries(patterns).map(([key, match]) => [key, result.itineraries.filter(route => route.legs.some(leg => leg.kind === 'ride' && match(leg))).length]));
+  const direct = result.itineraries.find(route => route.transfers === 0 &&
+    route.originStationId === 'sk:station:kansai:keihan-yodoyabashi' &&
+    route.destinationStationId === 'sk:station:kansai:keihan-gion-shijo');
+  console.log(JSON.stringify({ area, status: result.status, count: result.itineraries.length, families, direct: direct ? { transfers: direct.transfers, expectedMinutes: direct.duration.expectedMinutes, fare: direct.fare?.status, yen: direct.fare?.totalAmountYen } : null }));
+  for (const route of result.itineraries) {
+    console.log(JSON.stringify([route.originStationId.split(':').at(-1), route.destinationStationId.split(':').at(-1), route.transfers, route.duration.expectedMinutes, route.fare?.status, route.fare?.totalAmountYen, route.legs.filter(leg=>leg.kind==='ride').map(leg=>[leg.serviceCategory,leg.operatorIds.map(id=>id.split(':').at(-1))])]));
+  }
+  if (result.status !== 'OK' || Object.values(families).some(count => count < 1) || (area === 'kyoto-shijo' && !direct)) ok = false;
+}
+assert.ok(ok, 'Both queries must retain all four families and Kyoto Shijo must include direct Keihan');
+'@ | node --input-type=module
+```
+
+```text
+{"area":"kyoto-shijo","status":"OK","count":12,"families":{"JR新快速":4,"阪急":5,"京阪":3,"東海道新幹線":1},"direct":{"transfers":0,"expectedMinutes":54,"fare":"OK","yen":490}}
+{"area":"kyoto-station","status":"OK","count":12,"families":{"JR新快速":7,"阪急":1,"京阪":1,"東海道新幹線":4},"direct":null}
+```
+
+</details>
 
 ## M3 · 站名三语、Phase 1 遗留与直通联调
 
