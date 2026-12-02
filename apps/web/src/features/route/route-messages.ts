@@ -55,6 +55,7 @@ export interface RouteCopy {
   sort: { label: string; options: Record<RouteSortStrategy, string>; stepFreeNote: string };
   card: {
     results: string;
+    areaComparison: string;
     duration: string;
     headwayAll: string;
     headwayFirst: string;
@@ -197,6 +198,7 @@ const ZH: RouteCopy = {
   },
   card: {
     results: '{n} 个方案',
+    areaComparison: '四类方案与实际乘车站',
     duration: '约 {min} 分',
     headwayAll: '每 {h} 分一班',
     headwayFirst: '首段每 {h} 分一班',
@@ -371,6 +373,7 @@ const JA: RouteCopy = {
   },
   card: {
     results: '{n} 件の経路',
+    areaComparison: '4つの経路と実際の乗降駅',
     duration: '約 {min} 分',
     headwayAll: '{h} 分間隔',
     headwayFirst: '最初の列車は {h} 分間隔',
@@ -545,6 +548,7 @@ const EN: RouteCopy = {
   },
   card: {
     results: '{n} itineraries',
+    areaComparison: 'Four services and their actual stations',
     duration: 'About {min} min',
     headwayAll: 'every {h} min',
     headwayFirst: 'first train every {h} min',

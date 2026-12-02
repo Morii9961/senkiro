@@ -22,6 +22,27 @@
   --sk-drawer-width: min(46rem, calc(100vw - 2rem));
 }
 
+/* On wide screens, keep the route panel beside the prefilled guide. */
+@media (min-width: 88rem) {
+  .shell[data-route-guide="open"] {
+    --sk-route-guide-width: 66rem;
+  }
+
+  .shell[data-route-guide="open"] .modulePanel {
+    --sk-drawer-width: min(46rem, calc(100vw - var(--sk-route-guide-width) - 3rem));
+  }
+
+  .shell[data-route-guide="open"] [data-station-explorer] {
+    --station-stage-height: clamp(24rem, calc(100dvh - 26rem), 43rem);
+  }
+}
+
+@media (max-width: 767px) {
+  .shell[data-module="route"] .modulePanel {
+    --sk-sheet-max-height: min(72dvh, calc(100dvh - var(--sk-dock-bottom) - var(--sk-space-2)));
+  }
+}
+
 /*
  * Phase 1 follow-up §5.8-4: the map's bottom-left attribution sits above the hub quick
  * entry card instead of running underneath it.

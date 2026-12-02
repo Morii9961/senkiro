@@ -76,6 +76,11 @@ export function AppShell() {
       className={styles.shell}
       data-theme={search.theme}
       data-module={search.module}
+      data-route-guide={
+        search.module === 'route' && search.hub && search.hubFrom && search.hubTo
+          ? 'open'
+          : undefined
+      }
       data-hub-entry={hubEntryHeight > 0 ? 'visible' : 'hidden'}
       style={
         {

@@ -3,7 +3,10 @@
 }
 
 .panelWide {
-  --sk-drawer-width: min(56rem, calc(100vw - var(--sk-dock-width, 22rem) - 3rem));
+  --sk-drawer-width: var(
+    --sk-route-guide-width,
+    min(56rem, calc(100vw - var(--sk-dock-width, 22rem) - 3rem))
+  );
 }
 
 .eyebrow {
