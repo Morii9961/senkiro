@@ -2,9 +2,46 @@
  * Graph 3 · ServiceGraph (contract §5.3): service patterns, trips, stop times, through
  * services and honest operational status.
  */
-import type { BaseEntity, DataNature, SchedulePrecision } from './base.ts';
-import type { SkId } from './ids.ts';
+import type { BaseEntity, DataNature, Provenance, SchedulePrecision } from './base.ts';
+import { ContractViolationError } from './errors.ts';
+import type { SurchargeType } from './fare.ts';
+import { isSkId, type SkId } from './ids.ts';
 import type { LocalizedNames } from './locale.ts';
+
+const HEADWAY_DAY_TYPES = ['weekday', 'saturday', 'holiday', 'saturday_holiday', 'daily'] as const;
+
+export interface HeadwayBand {
+  dayType: (typeof HEADWAY_DAY_TYPES)[number];
+  /** Half-open interval in service-day HH:MM, which may run past midnight. */
+  fromTime: string;
+  toTime: string;
+  headwayMinutesMin: number;
+  headwayMinutesMax: number;
+}
+
+export interface StopOffset {
+  stationId: SkId<'station'>;
+  /** Minutes relative to the first departure; null means unverified. */
+  arrivalOffsetMinutes: number | null;
+  departureOffsetMinutes: number | null;
+}
+
+export interface ServiceFrequency {
+  servicePatternId: SkId<'service'>;
+  stopOffsets: StopOffset[];
+  headways: HeadwayBand[];
+  schedulePrecision: 'frequency';
+  provenance: Provenance;
+  validFrom: string | null;
+  validTo: string | null;
+}
+
+export interface ServiceFareProducts {
+  /** Each inner array is a choice of one required product. */
+  required: SurchargeType[][];
+  optional: SurchargeType[];
+  unsupportedRequired: string[];
+}
 
 export interface ServicePattern extends BaseEntity<'service'> {
   operatorId: SkId<'operator'>;
@@ -13,6 +50,8 @@ export interface ServicePattern extends BaseEntity<'service'> {
   serviceCategory: string;
   stopStationIds: SkId<'station'>[];
   throughServiceId: SkId<'through'> | null;
+  /** Absent when the products have not been verified. */
+  fareProducts?: ServiceFareProducts;
 }
 
 export type TripDirection = 'inbound' | 'outbound' | 'clockwise' | 'counterclockwise' | 'unknown';
@@ -63,6 +102,7 @@ export interface ServiceGraph {
   trips: Trip[];
   stopTimes: StopTime[];
   throughServices: ThroughService[];
+  frequencies?: ServiceFrequency[];
 }
 
 /** The only status allowed when no authorised real-time source exists. */
@@ -98,4 +138,78 @@ export function serviceTimeToMinutes(value: string): number | null {
 
 export function isServiceTime(value: unknown): value is string {
   return typeof value === 'string' && serviceTimeToMinutes(value) !== null;
+}
+
+export function assertServiceFrequency(freq: ServiceFrequency, pattern: ServicePattern): void {
+  const issues: string[] = [];
+  if (!isSkId(freq.servicePatternId, 'service') || freq.servicePatternId !== pattern.id) {
+    issues.push('servicePatternId must match the service pattern');
+  }
+  if (freq.schedulePrecision !== 'frequency') {
+    issues.push('schedulePrecision must be frequency');
+  }
+  const { dataNature, sourceIds } = freq.provenance;
+  if (
+    (dataNature !== 'official' && dataNature !== 'manual-verified') ||
+    !Array.isArray(sourceIds) ||
+    sourceIds.length === 0 ||
+    [...sourceIds].some((id) => typeof id !== 'string' || id.trim() === '')
+  ) {
+    issues.push(
+      'frequency provenance needs official or manual-verified data and non-empty sourceIds',
+    );
+  }
+
+  if (
+    !Array.isArray(freq.stopOffsets) ||
+    freq.stopOffsets.length !== pattern.stopStationIds.length ||
+    [...freq.stopOffsets].some(
+      (stop, index) =>
+        !isSkId(stop?.stationId, 'station') || stop.stationId !== pattern.stopStationIds[index],
+    )
+  ) {
+    issues.push('stopOffsets must match the service pattern station order');
+  } else {
+    let previous = 0;
+    for (const stop of freq.stopOffsets) {
+      for (const offset of [stop.arrivalOffsetMinutes, stop.departureOffsetMinutes]) {
+        if (offset === null) {
+          continue;
+        }
+        if (!Number.isFinite(offset) || offset < previous) {
+          issues.push('stop offsets must be finite, non-negative and non-decreasing');
+        } else {
+          previous = offset;
+        }
+      }
+    }
+  }
+
+  if (!Array.isArray(freq.headways)) {
+    throw new ContractViolationError('INVALID_SERVICE_FREQUENCY', [
+      ...issues,
+      'headways must be an array',
+    ]);
+  }
+  for (const band of freq.headways) {
+    const from =
+      isServiceTime(band.fromTime) && band.fromTime.length === 5
+        ? serviceTimeToMinutes(band.fromTime)
+        : null;
+    const to =
+      isServiceTime(band.toTime) && band.toTime.length === 5
+        ? serviceTimeToMinutes(band.toTime)
+        : null;
+    if (!HEADWAY_DAY_TYPES.includes(band.dayType) || from === null || to === null || from >= to) {
+      issues.push('headway band needs a valid day type and increasing HH:MM bounds');
+    }
+    const { headwayMinutesMin: min, headwayMinutesMax: max } = band;
+    if (!Number.isFinite(min) || !Number.isFinite(max) || min <= 0 || min > max) {
+      issues.push('headway minutes must be positive, finite and ordered min <= max');
+    }
+  }
+
+  if (issues.length > 0) {
+    throw new ContractViolationError('INVALID_SERVICE_FREQUENCY', issues);
+  }
 }

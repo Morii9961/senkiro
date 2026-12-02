@@ -72,12 +72,10 @@ function defaultPricingUnits(path: ResolvedPath): FarePricingUnit[] {
   }));
 }
 
-export function calculateFareQuote(
+export function createFareQuoteFields(
   request: FareQuoteRequest,
-  { trackGraph, rulePacks }: FareEngineContext,
-): FareQuote {
-  const explanation: FareExplanationStep[] = [];
-  const fields: FareQuoteBaseFields = {
+): FareQuoteBaseFields & { explanation: FareExplanationStep[] } {
+  return {
     id: quoteId(request),
     request,
     isSyntheticTariff: false,
@@ -88,8 +86,16 @@ export function calculateFareQuote(
     validityDays: null,
     stopoverAllowed: null,
     provenance: { sourceIds: [], dataNature: 'unknown', lastVerifiedAt: null },
-    explanation,
+    explanation: [],
   };
+}
+
+export function calculateFareQuote(
+  request: FareQuoteRequest,
+  { trackGraph, rulePacks }: FareEngineContext,
+): FareQuote {
+  const fields = createFareQuoteFields(request);
+  const { explanation } = fields;
   const reject = (
     status: UnpricedFareQuoteStatus,
     reason: string,
@@ -126,15 +132,39 @@ export function calculateFareQuote(
   const scopes = [origin, destination].map(
     ({ operatorId }) => parseSkId(operatorId, 'operator').slug,
   );
+  const endpointRegion = parseSkId(origin.id, 'station').scope;
+  if (
+    endpointRegion === 'kansai' &&
+    request.ticketType !== 'ordinary_paper' &&
+    request.ticketType !== 'ic_card'
+  ) {
+    return reject(
+      'UNSUPPORTED',
+      'Only ordinary one-way paper tickets and prepaid IC fares are supported.',
+    );
+  }
   const candidates = rulePacks.filter((pack) =>
     scopes.every((scope) => pack.operatorScopes.includes(scope)),
   );
-  const [pack] = candidates;
+  // JR Central is present in both Kanto and Kansai. Station IDs disambiguate those regions.
+  const regionalCandidates =
+    endpointRegion === parseSkId(destination.id, 'station').scope
+      ? candidates.filter(({ region }) => region === endpointRegion)
+      : [];
+  const matchingPacks =
+    candidates.length > 1 && regionalCandidates.length > 0 ? regionalCandidates : candidates;
+  const [pack] = matchingPacks;
   if (!pack) {
-    return reject('NOT_APPLICABLE', 'No fare rule pack covers both endpoint operators.');
+    return reject(
+      endpointRegion === 'kansai' ? 'UNSUPPORTED' : 'NOT_APPLICABLE',
+      'No fare rule pack covers both endpoint operators.',
+    );
   }
-  if (candidates.length > 1) {
-    return reject('ERROR', `Conflicting rule packs: ${candidates.map(({ id }) => id).join(', ')}.`);
+  if (matchingPacks.length > 1) {
+    return reject(
+      'ERROR',
+      `Conflicting rule packs: ${matchingPacks.map(({ id }) => id).join(', ')}.`,
+    );
   }
 
   try {
@@ -184,12 +214,19 @@ export function calculateFareQuote(
     if (outcome.status !== 'OK') {
       return reject(outcome.status, outcome.statusReason);
     }
+    const hasPublishedPricingDistance =
+      'pricingDistance' in pack &&
+      pack.pricingDistance === 'station_pair' &&
+      pack.pricingUnits !== undefined;
     if (
-      billedPath?.totalOperatingKm == null ||
-      billedPath.legs.some(({ operatingKm }) => operatingKm === null)
+      billedPath === null ||
+      (!hasPublishedPricingDistance &&
+        (billedPath.totalOperatingKm === null ||
+          billedPath.legs.some(({ operatingKm }) => operatingKm === null)))
     ) {
       return reject('MISSING_DATA', 'Billing path operating distance is unavailable.');
     }
+
     const billing = { ...context, billedPath };
     const validity = pack.computeValidityAndStopover?.(billing);
     fields.validityDays = validity?.validityDays ?? null;

@@ -2,23 +2,25 @@
   "schema_version": "1.1",
   "project_id": "senkiro.main",
   "project_name": "SENKIRO",
-  "snapshot_at": "2026-11-30T18:50:00+08:00",
+  "snapshot_at": "2026-12-02T23:32:00+08:00",
   "source": {
-    "branch": "integration/phase-1",
-    "base_main_sha": "0f7b764f7243c864fd056844fe8f2a357bd2f662",
-    "integration_sha": "ac29690",
+    "branch": "integration/phase-2",
+    "base_main_sha": "cca0715",
+    "integration_sha": "6734e52",
     "tests_rerun": true,
     "basis": [
-      "integration/phase-1@ac29690（Phase 1 全部单元合入后）主控清缓存复跑：Biome 337 文件 0 错 0 警，10 个项目 typecheck / build 通过，Vitest 544/544，data:build 可复现",
-      "Playwright E2E 85/85（7.1 分钟）：Chromium 硬件 GPU 44、SwiftShader 软件渲染 7、Firefox 17、WebKit 17；入口 173.5 kB gzip"
+      "integration/phase-2@6734e52（P2-W2 合入后）主控 TURBO_FORCE=true 复跑：Biome 429 文件 0 错 0 警，11 个项目 typecheck / build 通过，Vitest 947/947（88 测试文件，web 167，local-db 30）",
+      "Playwright Exit Gate 2 四浏览器全绿：chromium 63 + chromium-software 9 + firefox 27 + webkit 27 = 126/126（11.2m，Exit Gate 2 34/34）；入口 + 静态依赖 180.0 kB gzip",
+      "route-engine 合成基准（864 站）实测：索引构建 63.86 ms、单站 p95 2.40 ms、商圈 p95 57.21 ms（达标 §3.5 上限 500 / 25 / 100 ms）；data:build 只读验证 16 项产物零变化",
+      "OPS-VIZ 核验：build-atlas.mjs --check 通过（357 个 Git 对象、44 份文档零漂移）；P2-W2 24 张深浅色截图及 OPS-VIZ 11 张截图全部目视通过"
     ]
   },
   "reporter": {
-    "agent": "claude",
-    "note": "Chief Coordinator (P1-Coord), taking over from Gemini — Exit Gate 1 passed; integration/phase-1 merged into main"
+    "agent": "gemini",
+    "note": "Chief Coordinator (P2-Coord) — closed Phase 2 Exit Gate 2 and handed off to Phase 3"
   },
-  "stage": "phase_1_exit_gate_passed",
-  "summary": "Phase 1 全部 6 个单元已核验合入，Exit Gate 1 五项全部通过（544/544 单测、E2E 85/85 四种浏览器配置），integration/phase-1 已以 --no-ff 合并进 main 并推送；收尾清理完成，P2-Coord 交接书已就绪。",
+  "stage": "phase_2_completed",
+  "summary": "Phase 2（7/7 单元 + OPS-VIZ 支线）已全部验收合入并并入 main（947/947 单测、126/126 四浏览器 E2E、12 例黄金运价独立复核），Phase 3 总控交接书已就绪。",
   "overall_progress": null,
   "milestones": [
     {
@@ -108,33 +110,121 @@
         "docs/dispatch/phase-1/README.md"
       ],
       "human_acceptance": "done"
+    },
+    {
+      "id": "p2_coord_spec_dispatch",
+      "title": "Phase 2 Wave 0 (P2-Coord)：规范 03 + 契约 §7.3 + README + 6 份派单书",
+      "status": "done",
+      "evidence_level": "repo_artifact",
+      "evidence_refs": [
+        "docs/03-phase2-route-fare-spec.md",
+        "docs/dispatch/phase-2/README.md"
+      ],
+      "human_acceptance": "not_required"
+    },
+    {
+      "id": "p2_w0_contracts",
+      "title": "Wave 0 (P2-W0)：Phase 2 契约代码 + station-3d/route 子路径",
+      "status": "done",
+      "evidence_level": "verified_test",
+      "evidence_refs": [
+        "docs/dispatch/reports/p2-w0-contracts.md",
+        "docs/dispatch/phase-2/README.md"
+      ],
+      "human_acceptance": "not_required"
+    },
+    {
+      "id": "p2_d1_kansai_data",
+      "title": "Wave 0→1 (P2-D1 · [REP-02])：营业キロ、发车间隔（含新干线 M3.1）、商圈、站名三语",
+      "status": "done",
+      "evidence_level": "verified_test",
+      "evidence_refs": [
+        "docs/dispatch/reports/p2-d1-kansai-data.md",
+        "docs/dispatch/phase-2/README.md"
+      ],
+      "human_acceptance": "done"
+    },
+    {
+      "id": "p2_s1_route_engine",
+      "title": "Wave 1 (P2-S1)：route-engine RAPTOR 双时间模型、直通边界交接（M4）、商圈展开、换乘画像、Worker 处理器",
+      "status": "done",
+      "evidence_level": "verified_test",
+      "evidence_refs": [
+        "docs/dispatch/reports/p2-s1-route-engine.md",
+        "docs/dispatch/phase-2/README.md"
+      ],
+      "human_acceptance": "not_required"
+    },
+    {
+      "id": "p2_s2_kansai_fares",
+      "title": "Wave 1 (P2-S2 · [REP-03])：关西运价规则包、座席附加费、方案运价、≥100 黄金对账",
+      "status": "done",
+      "evidence_level": "verified_test",
+      "evidence_refs": [
+        "docs/dispatch/reports/p2-s2-kansai-fares.md",
+        "docs/dispatch/phase-2/README.md"
+      ],
+      "human_acceptance": "done"
+    },
+    {
+      "id": "p2_s3_route_ui",
+      "title": "Wave 1 (P2-S3)：规划器、方案对比、费用拆解树、票价计算器、站内换乘预览",
+      "status": "done",
+      "evidence_level": "verified_test",
+      "evidence_refs": [
+        "docs/dispatch/reports/p2-s3-route-ui.md",
+        "docs/dispatch/phase-2/README.md"
+      ],
+      "human_acceptance": "done"
+    },
+    {
+      "id": "ops_workflow_atlas",
+      "title": "支线 (OPS-VIZ)：SENKIRO 総合指令盤全周期多轨运行图、遥测回放与联动锁闭表（Round 2）",
+      "status": "done",
+      "evidence_level": "verified_test",
+      "evidence_refs": [
+        "docs/status/workflow-atlas.html",
+        "docs/dispatch/reports/ops-workflow-atlas.md"
+      ],
+      "human_acceptance": "done"
+    },
+    {
+      "id": "exit_gate_2",
+      "title": "Wave 2 (P2-W2)：Worker 接线、真实数据联调、Phase 3 乘车草稿与 Exit Gate 2（126/126 E2E）",
+      "status": "done",
+      "evidence_level": "verified_test",
+      "evidence_refs": [
+        "docs/dispatch/reports/p2-w2-exit-gate.md",
+        "docs/dispatch/phase-2/README.md"
+      ],
+      "human_acceptance": "done"
     }
   ],
   "blockers": [],
   "next_actions": [
     {
-      "id": "p2_coord_takeover",
-      "title": "Morii 新开总控会话，粘贴 docs/dispatch/phase-2/P2-COORD-HANDOFF.md 的启动提示词，由 P2-Coord 接手 Phase 2 Wave 0",
+      "id": "phase3_kickoff",
+      "title": "启动 Phase 3（P3-Coord）：基于 origin/main 挂载 integration/phase-3，撰写规范 04 与派单书（含 P3-W0 / S1–S3 / W2）",
       "priority": "P0",
-      "result": "挂载 integration/phase-2，冻结路由 / 运价契约与数据源许可矩阵，发布 P2-W0 与 P2-S1/S2/S3 派单书。"
-    },
-    {
-      "id": "p1_leftovers",
-      "title": "Phase 1 遗留事项按归属并入 Phase 2 派单书或后续数据任务",
-      "priority": "P1",
-      "result": "见 docs/dispatch/phase-1/README.md §5.8。"
+      "result": "跑通「查线 → 规划比价 → 实乘记录 → SQLite 足迹与地图点亮 → 纪念车票」Web MVP 北极星闭环。"
     },
     {
       "id": "probe_synthetic_rides",
-      "title": "LocalDb 探针自检行（dataNature=synthetic）写入真实 ride_records；Phase 3 journey-store 统计须排除合成行",
+      "title": "LocalDb 探针自检行（dataNature=synthetic）写入真实 ride_records；Phase 3 journey-store 统计须默认排除合成行",
+      "priority": "P1",
+      "result": "作为 Phase 3 P3-S1 必测反例；同时明确 Osaka Metro 44 段 operatingKm=null 的营业里程统计口径。"
+    },
+    {
+      "id": "rep01_backlog",
+      "title": "京都未核实事实、梅田 / 新宿逐条事实核查、新宿登记线路（Phase 1 §5.8-3/6）与默认分支 Dependabot 升级",
       "priority": "P2",
-      "result": "保留写入 Phase 3 P3-S1 派单书必测反例。"
+      "result": "后续独立单元按需安排，不阻断 Phase 3 Web MVP。"
     }
   ],
   "needs_morii": [
     {
-      "id": "start_p2_coord",
-      "decision": "新开 Phase 2 总控会话并粘贴交接书中的启动提示词。"
+      "id": "pull_main_and_start_p3",
+      "decision": "在 E:\\SENKIRO 执行 git pull --ff-only 同步 main，确认后清理已合入的 Phase 2 工作树，并用 docs/dispatch/phase-3/P3-COORD-HANDOFF.md 开启 Phase 3。"
     }
   ],
   "decisions": [
@@ -165,6 +255,131 @@
       "decision": "所有 Claude 会话都不归档、不删除；两个 S3 会话占用的空文件夹保留。",
       "refs": [
         "docs/dispatch/phase-1/README.md"
+      ]
+    },
+    {
+      "id": "phase2_wave0_decisions",
+      "date": "2026-11-30",
+      "by": "coordinator",
+      "decision": "Phase 2 决策 D2-01～D2-08：P2-W0 与 P2-D1 M1 并行开局；仓库内关西时刻只用 frequency 精度；换乘时间用 sk-transfer-allowance-v1 估算并标注；多社运价按组件汇总，未核实的连络运赁组合返回 UNSUPPORTED；新增 area 商圈实体；Worker 协议入契约、route-engine 不依赖 fare-engine；≥100 黄金对账 + Morii 抽查 10 例；Phase 2 只做关西。",
+      "refs": [
+        "docs/03-phase2-route-fare-spec.md"
+      ]
+    },
+    {
+      "id": "phase2_model_assignment",
+      "date": "2026-11-30",
+      "by": "morii",
+      "decision": "Gemini 本周无额度，由主控安排：P2-W0 / P2-D1 / P2-S1 / P2-S2 用 Codex（同时最多两个窗口），P2-S3 / P2-W2 用 Claude；P2-D1 的 M0 来源清单须经主控确认后才做 M1。",
+      "refs": [
+        "docs/dispatch/phase-2/README.md"
+      ]
+    },
+    {
+      "id": "d1_m0_rulings",
+      "date": "2026-11-30",
+      "by": "coordinator",
+      "decision": "P2-D1 M0 审核放行：官方检索结果算一手；允许从官方时刻表整理代表列车停站偏移与参考站发车间隔带（只存分钟数）；新幹線京都—新大阪用在来线营业キロ（JR 东海规则第 16 条）；开放许可数据集按实际许可登记；覆盖集加入近铁大阪线上本町—布施；はるか只建京都—新大阪；中央线不含夢洲；M1 允许经批准的残留 null 清单。",
+      "refs": [
+        "docs/03-phase2-route-fare-spec.md",
+        "docs/dispatch/phase-2/README.md"
+      ]
+    },
+    {
+      "id": "s1_service_day_ruling",
+      "date": "2026-11-30",
+      "by": "coordinator",
+      "decision": "P2-S1 运行日契约请求：Phase 2 不改契约，route-engine 内部注入 resolveServiceDay(calendarId, date)，未知一律不当作运行，查询日无逐班数据时退回 frequency。",
+      "refs": [
+        "docs/03-phase2-route-fare-spec.md",
+        "docs/dispatch/phase-2/README.md"
+      ]
+    },
+    {
+      "id": "wave1_all_parallel",
+      "date": "2026-11-30",
+      "by": "morii",
+      "decision": "提前并行开 P2-S2 与 P2-S3（Codex 5h 余 71%、周已用 32%）。",
+      "refs": [
+        "docs/dispatch/phase-2/README.md"
+      ]
+    },
+    {
+      "id": "cr01_hinotori_tiers",
+      "date": "2026-11-30",
+      "by": "coordinator",
+      "decision": "P2-S2 CR-01：SurchargeType 增加 hinotori_regular / hinotori_premium，保留 hinotori 但返回 UNSUPPORTED；required 每组恰好选一项；由 P2-S2 先交仅含契约的提交（特批 fare.ts、route-worker.ts 与一个新测试文件），主控先合入。",
+      "refs": [
+        "docs/03-phase2-route-fare-spec.md",
+        "docs/dispatch/phase-2/README.md"
+      ]
+    },
+    {
+      "id": "d1_m1_residual_nulls",
+      "date": "2026-11-30",
+      "by": "coordinator",
+      "decision": "批准 P2-D1 M1 残留 null 清单：Osaka Metro 谷町、四つ橋、堺筋三线 44 个区段（运价计算キロ累加与公布营业キロ不符）；Osaka Metro 运价由规则包直接用官方站对运价计算キロ。",
+      "refs": [
+        "docs/dispatch/phase-2/README.md"
+      ]
+    },
+    {
+      "id": "through_boundary_handover",
+      "date": "2026-12-01",
+      "by": "coordinator",
+      "decision": "P2-D1 M2 直通边界：不新增轨道区段与数据字段，route-engine 按同复合体 + ThroughService 边界站 + 运营商规则识别边界交接（P2-S1 追加 M4）。",
+      "refs": [
+        "docs/03-phase2-route-fare-spec.md",
+        "docs/dispatch/phase-2/README.md"
+      ]
+    },
+    {
+      "id": "coord_to_gemini",
+      "date": "2026-12-01",
+      "by": "morii",
+      "decision": "Claude 周额度将尽，P2-Coord 交接给 Gemini。",
+      "refs": [
+        "docs/dispatch/phase-2/P2-COORD-HANDOFF-GEMINI.md"
+      ]
+    },
+    {
+      "id": "w2_model_gemini",
+      "date": "2026-12-01",
+      "by": "morii",
+      "decision": "Codex 与 Claude 额度已尽，P2-W2 收官单元改由 Gemini 执行。",
+      "refs": [
+        "docs/dispatch/phase-2/README.md",
+        "docs/dispatch/phase-2/p2-w2-exit-gate-brief.md"
+      ]
+    },
+    {
+      "id": "codex_quota_reset_w2",
+      "date": "2026-12-02",
+      "by": "morii",
+      "decision": "Codex 周额度重置，P2-D1 M3.1 补丁与 P2-W2 收官单元重新指派给 Codex（附细化分步指南与截图硬门槛）。",
+      "refs": [
+        "docs/dispatch/phase-2/README.md",
+        "docs/dispatch/phase-2/p2-w2-exit-gate-brief.md"
+      ]
+    },
+    {
+      "id": "golden_spot_check_cross_model",
+      "date": "2026-12-02",
+      "by": "morii",
+      "decision": "授权由跨模型独立主控 P2-Coord（Gemini，独立于 P2-S2 Codex）对照各社官网资料独立复核 12 条代表黄金运价用例（12/12 一致）。",
+      "refs": [
+        "docs/dispatch/phase-2/README.md"
+      ]
+    },
+    {
+      "id": "exit_gate_2_passed",
+      "date": "2026-12-02",
+      "by": "coordinator",
+      "decision": "Exit Gate 2 八项全部通过（947/947 单测、126/126 四浏览器 E2E、入口 180.0 kB gzip、基准 63.86/2.40/57.21 ms、data:build 零变化、24 张深浅色截图目视），以 --no-ff 并入 main。",
+      "refs": [
+        "docs/dispatch/phase-2/README.md",
+        "docs/dispatch/reports/p2-w2-exit-gate.md",
+        "docs/dispatch/phase-3/P3-COORD-HANDOFF.md"
       ]
     }
   ]

@@ -153,12 +153,12 @@ flowchart LR
 2. 关东 `trackGraph.sources` 带有 Lab A 的合成运价来源（`SENKIRO Lab Synthetic Tariff (Demo Only — NOT official fares)`），会出现在地图归属文字里；宜从地图数据源中拆出。
 3. 新宿站内数据按运行系统列线路，Atlas 依靠 `@senkiro/data-kansai/hub-lines` 别名表对应登记线路；将来可在 `data-stations` 同时登记所属登记线路。
 4. 地图版面：默认缩放下梅田一带站名较挤；左下角归属文字条被「Hub quick entry」卡片遮住一部分；英文界面 z15.5 附近「Kyoto Station (JR West)」与枢纽标签「Kyoto」贴近。
-5. ~~Playwright 安装 Firefox / WebKit 时删除了其自带的旧版 Chromium~~：已于 2026-11-30 由主控重装（`chromium-1248` / `chromium-1254` 及对应 headless shell 均为 `INSTALLATION_COMPLETE`）。
+5. Playwright 安装 Firefox / WebKit 时删除了其自带的旧版 Chromium。原记录称「已于 2026-11-30 由主控重装（`chromium-1248` / `chromium-1254` 及对应 headless shell 均为 `INSTALLATION_COMPLETE`）」，**有误**：重装失败，更正见 [Phase 2 README §6.4](../phase-2/README.md)。
 6. 京都未核实事实、梅田 / 新宿逐条事实核查、关西站名三语覆盖（878 站中 54 站）、`data-pipeline` 写死本机原始数据路径：见 §5.4、§5.6，随后续 `[REP-01]` / `[REP-02]` 数据任务推进。
 
 ### 5.9 Phase 1 收尾清理与交接（2026-11-30 · 主控 Claude）
 
 - 经 Morii 同意，删除已合入的 7 个工作树与对应本地分支（`feat/p1-atlas-ui`、`feat/p1-data-kansai`、`feat/p1-station-kyoto`、`claude/p1-s3-guide-r3-7e11d1`、`claude/p1-s3-r3-review-fixes-9abc8a`、`feat/p1-station-polish`、`feat/p1-w2-exit-gate`）。删除前逐个确认工作区干净、分支已完整并入 `integration/phase-1`、从未推送远端；分支用 `git branch -d` 安全删除。两个 S3 会话的工作树文件夹已注销但仍被会话占用，按 Morii 要求保留会话，文件夹暂不删除。
 - 删除 Phase 0 残留：`p0-w0-contracts`（空目录）、`p0-w2-exit-gate`（43 个源文件与已合并提交 `46df3be` 逐字节一致，其余为构建产物与 `node_modules`）、`gate-*.log`。
-- 重装 Playwright 自带 Chromium（见 §5.8 第 5 项）。
+- 重装 Playwright 自带 Chromium（见 §5.8 第 5 项；**实际未成功**，更正见 [Phase 2 README §6.4](../phase-2/README.md)）。
 - Phase 2 总控交接书：[`docs/dispatch/phase-2/P2-COORD-HANDOFF.md`](../phase-2/P2-COORD-HANDOFF.md)。

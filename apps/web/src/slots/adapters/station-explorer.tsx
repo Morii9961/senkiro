@@ -77,6 +77,8 @@ function HubStationExplorer({
   onSelectionChange,
   onStepFreeChange,
   onNavigateExternalLine,
+  routeFromId,
+  routeToId,
 }: StationExplorerSlotProps & { pending: TrackedPromise<StationHubDataset> }) {
   // Suspend only while the chunk is still loading; a loaded hub renders synchronously.
   const dataset =
@@ -95,6 +97,8 @@ function HubStationExplorer({
       stepFree={stepFree}
       onStepFreeChange={onStepFreeChange}
       {...(onNavigateExternalLine === undefined ? {} : { onNavigateExternalLine })}
+      routeFromId={routeFromId ?? null}
+      routeToId={routeToId ?? null}
     />
   );
 }

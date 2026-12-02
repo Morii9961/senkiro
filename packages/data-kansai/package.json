@@ -19,6 +19,10 @@
       "types": "./src/hub-lines.ts",
       "default": "./src/hub-lines.ts"
     },
+    "./route": {
+      "types": "./src/route.ts",
+      "default": "./src/route.ts"
+    },
     "./tiles/*.pmtiles": "./tiles/*.pmtiles",
     "./package.json": "./package.json"
   },
@@ -35,6 +39,10 @@
       "./hub-lines": {
         "types": "./dist/hub-lines.d.ts",
         "default": "./dist/hub-lines.js"
+      },
+      "./route": {
+        "types": "./dist/route.d.ts",
+        "default": "./dist/route.js"
       },
       "./tiles/*.pmtiles": "./tiles/*.pmtiles",
       "./package.json": "./package.json"

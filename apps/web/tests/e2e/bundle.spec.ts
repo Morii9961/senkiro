@@ -51,6 +51,10 @@ const PMTILES_MARKER = /Wrong magic number for PMTiles/;
 const KANSAI_DATA_MARKER = /sk:segment:kansai:/;
 const KANTO_DATA_MARKER = /sk:segment:kanto:/;
 
+const ROUTE_ENGINE_MARKER = /The route Worker request failed\./;
+const FARE_ENGINE_MARKER = /The supplied ride segments do not match its endpoints and operators\./;
+const ROUTE_DATA_MARKER = /keihan-limited-express-forward/;
+
 /** Shell entry budget (gzip). P0-W2 measured ~150 kB; Atlas UI adds ~12 kB. */
 const ENTRY_GZIP_BUDGET = 200 * 1024;
 
@@ -79,14 +83,42 @@ test.describe('production bundle', () => {
     expect(PMTILES_MARKER.test(atlas)).toBe(true);
   });
 
-  // P1-W2: the published atlas data must stay in its two lazy region chunks.
+  test('keeps route and fare engines in the Worker and route data in lazy chunks', () => {
+    const worker = lazyChunk('route.worker');
+    expect(worker).toMatch(ROUTE_ENGINE_MARKER);
+    expect(worker).toMatch(FARE_ENGINE_MARKER);
+
+    const assets = readdirSync(join(dist, 'assets')).filter((file) => file.endsWith('.js'));
+    const routeDataChunks = assets.filter((file) => /^route-\w[\w-]*\.js$/.test(file));
+    expect(routeDataChunks.some((file) => ROUTE_DATA_MARKER.test(read(`assets/${file}`)))).toBe(
+      true,
+    );
+    for (const file of assets.filter((name) => !name.startsWith('route.worker-'))) {
+      const code = read(`assets/${file}`);
+      expect(code, file).not.toMatch(ROUTE_ENGINE_MARKER);
+      expect(code, file).not.toMatch(FARE_ENGINE_MARKER);
+      if (!routeDataChunks.includes(file)) {
+        expect(code, file).not.toMatch(ROUTE_DATA_MARKER);
+      }
+    }
+    for (const chunk of staticChunks()) {
+      expect(read(chunk), chunk).not.toMatch(ROUTE_DATA_MARKER);
+    }
+  });
+
+  // P1-W2: the published atlas data must stay in the lazy region chunks.
   test('the entry chunk holds no atlas data; each region is its own lazy chunk', () => {
     for (const chunk of staticChunks()) {
       const code = read(chunk);
       expect(KANSAI_DATA_MARKER.test(code), `${chunk} contains Kansai data`).toBe(false);
       expect(KANTO_DATA_MARKER.test(code), `${chunk} contains Kanto data`).toBe(false);
     }
-    const kansai = lazyChunk('atlas-kansai');
+    const kansaiAtlas = lazyChunk('atlas-kansai');
+    // Route and Atlas share the statically imported Kansai metadata within their lazy chunks.
+    const shared = [...kansaiAtlas.matchAll(/from"\.\/(kansai-meta-[^"]+\.js)"/g)].map((match) =>
+      read(`assets/${match[1]}`),
+    );
+    const kansai = [kansaiAtlas, ...shared].join('');
     const kanto = lazyChunk('atlas-kanto');
     expect(KANSAI_DATA_MARKER.test(kansai)).toBe(true);
     expect(KANTO_DATA_MARKER.test(kansai)).toBe(false);

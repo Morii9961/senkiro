@@ -1,10 +1,10 @@
 # SENKIRO 项目状态
 
-快照时间：2026-11-30T18:50:00+08:00 · 协议 1.1 · 项目 ID `senkiro.main` · 报告：Claude（`P1-Coord` 总控调度，接替 Gemini）
+快照时间：2026-12-02T23:32:00+08:00 · 协议 1.1 · 项目 ID `senkiro.main` · 报告：Gemini（`P2-Coord` 总控调度，2026-12-01 接替 Claude）
 
-代码基线：`integration/phase-1@ac29690` → 以 `--no-ff` 合并进 `main` 并推送 `origin/main`。阶段：**Phase 1 收官，Exit Gate 1 通过**（`phase_1_exit_gate_passed`）。整体进度不估算。
+代码基线：`main@cca0715`（Phase 1 收官）→ 集成线 `integration/phase-2@6734e52`（Exit Gate 2 全部通过，即将并入 `main`）。阶段：**Phase 2 收官完成（Exit Gate 2 通过）· 待启动 Phase 3（Web MVP 冲刺）**（`phase_2_completed`）。整体进度不估算。
 
-**Phase 1 全部 6 个单元已核验合入，Exit Gate 1 五项全部通过。** 最后合入的 `P1-W2` 完成了契约 §7.2 防误并说明三语、Atlas 接入 `@senkiro/data-kansai` 正式数据与 `.pmtiles` 瓦片、京都 3D 枢纽激活与 Exit Gate 1 多浏览器 E2E。主控在 `ac29690` 清缓存复跑：Biome 337 文件 0 错 0 警，10 个项目 typecheck / build 全部通过，全仓 544/544 单测，`data:build` 可复现，Playwright 85/85（Chromium 硬件 GPU 44、SwiftShader 软件渲染 7、Firefox 17、WebKit 17）。逐项判定见 [Phase 1 README §5.7](../dispatch/phase-1/README.md)。
+**Phase 2 开局。** 主控发布 [docs/03-phase2-route-fare-spec.md](../03-phase2-route-fare-spec.md)：冻结 `RouteQuery / RouteItinerary / ItineraryFare / HubTransferProfile` 与 Worker 协议（契约增补登记于 [01-domain-contract §7.3](../01-domain-contract-v1.0.md)），定下数据源与许可矩阵（关西六家无公开 GTFS，仓库内只有官方标准所要时分 + 发车间隔的 `frequency` 精度；京都市营地铁 ODPT GTFS 许可待核）、换乘预留估算规则、关西运价覆盖边界、方案卡 ↔ 站内 3D 深链与 Exit Gate 2。Phase 2 拆为 7 个单元：`P2-W0`（契约）与 `P2-D1`（营业キロ等数据）可立即开工，`P2-W0` 合入后放行 `P2-S1 / S2 / S3`，最后 `P2-W2` 收官。派单总览见 [Phase 2 README](../dispatch/phase-2/README.md)。**`P2-W0` 已合入（`76fd655`）**：主控对照规范 §2 逐文件核对后 `TURBO_FORCE=true` 复跑，Biome 346 文件 0 错 0 警，10 个项目 typecheck / build 通过，全仓 619/619（+75）。合入记录见 [README §6.1](../dispatch/phase-2/README.md)。**随后合入 `P2-S1` 路由引擎（`ca83558`）、`P2-D1` M1 营业キロ（`3a58591`，315/359，44 个 Osaka Metro 区段经批准留空）与 `P2-S2` CR-01 契约（`c9f4f67`）**：主控 `TURBO_FORCE=true` 复跑，Biome 376 文件 0 错 0 警，11 个项目 typecheck / build 通过，全仓 692/692，`data:build` 可复现，路由基准单站 p95 1.37 ms、商圈 p95 12.28 ms（[README §6.6](../dispatch/phase-2/README.md)）。**`P2-S3` Route / Tickets UI 已合入（`bd9526c`）**：复跑 Biome 399 文件 0 错 0 警、11 个项目通过、全仓 738/738、Playwright 91/91（四种浏览器配置）（[README §6.7](../dispatch/phase-2/README.md)）。**`P2-S2` 关西运价已合入（`19e738e`）**与 **Osaka Metro 兜底补丁（`cb88a69`）**、**`P2-S1` M4 直通边界交接（`9976cce`）**：全仓 921/921（[README §6.8 / §6.10 / §6.11](../dispatch/phase-2/README.md)）。**`P2-D1` M2 / M3（`d163027`）与 M3.1 联调补丁（`0d15691`）全部合入**：98 条服务模式、79 条 `ServiceFrequency`（含四组双站实体直通边界、70 处单行时刻常规停站偏移归一化、6 条东海道新干线京都—新大阪双向频率）、3 个商圈与隔离的 `@senkiro/data-kansai/route` 子路径、310 站官方三语、关东拆出合成运价来源与 `SENKIRO_RAW_DIR` 解耦，`TURBO_FORCE=true` 复跑 Biome 421 文件 0 错 0 警、11 个项目通过、全仓 **940/940**（`data-kansai` 66/66、`data-pipeline` 9/9），`data:build` 既有 16 项产物零变化；主控真实数据探针验证 `osaka-umeda` → `kyoto-shijo` / `kyoto-station` 各返回 12 条方案且均覆盖 JR 新快速、阪急、京阪、东海道新干线四类方案；经 Morii 确认授权，跨模型主控已对照各社公开运賃・料金表独立复核 12 条黄金运价用例（12/12 一致）（[README §6.13](../dispatch/phase-2/README.md)）。**支线 `OPS-VIZ`（[SENKIRO 総合指令盤](./workflow-atlas.html)）Round 2 已合入（`b6a2259`）**：离线 `file://` 单页完整呈现 22 单元 CTC 多轨运行图、45° 渡线、信号灯柱、测试遥测自动回放、联动锁闭表与短 SHA 行路卡，经主控复核 356 个 Git 对象与 11 张截图通过（[README §6.14](../dispatch/phase-2/README.md)）。**Phase 2 收官单元 `P2-W2` 已合入（`6734e52`），Exit Gate 2 八项全通过**：真实关西路由与运价接入 Web Worker、`itineraryToRideDrafts` 纯函数交付、OPFS 跨标签页预期占用日志静默，主控在 `6734e52` 清缓存复跑 Biome 429 文件 0 错 0 警、11/11 编译通过、Vitest **947/947**（88 测试文件，含 `@senkiro/web` 167、`@senkiro/local-db` 30）、`route-engine` 基准（63.86 ms / 单站 p95 2.40 ms / 商圈 p95 57.21 ms）、`data:build` 16 项产物零漂移、Playwright 四浏览器 **126/126**（含 Exit Gate 2 **34/34**，入口 + 静态依赖 **180.0 kB gzip**，24 张深浅色截图目视通过），[README §6.15–6.17](../dispatch/phase-2/README.md) 逐项判定通过并撰写 [Phase 3 总控交接书](../dispatch/phase-3/P3-COORD-HANDOFF.md)。
 
 ## 里程碑
 
@@ -23,14 +23,21 @@
 | `p1_w2_exit_gate_1` | Wave 2 (`P1-W2`)：跨包接线、京都激活、防误并说明三语与 Exit Gate 1 多浏览器 E2E | **完成**（`ac29690`） | 主控复跑 544/544 + E2E 85/85；[报告](../dispatch/reports/p1-w2-exit-gate.md) | 已验收（截图目视） |
 | `p1_s4_station_polish` | Wave 2 (`P1-S4`)：三枢纽站内事实核查、R1 乘客命名、`isKyoto` 收口与 3D/2D 收尾 | **完成**（`30a63d9`） | 主控复跑 503/503 + 20/20 E2E，`SkId` 与接口零变化；[报告](../dispatch/reports/p1-s4-station-polish.md) | 已验收（截图目视） |
 | `exit_gate_1` | Exit Gate 1：Phase 1 全部单元合入，`integration/phase-1` 以 `--no-ff` 并入 `main` | **完成** | [README §5.7](../dispatch/phase-1/README.md) 逐项判定 | 已验收 |
+| `p2_coord_spec_dispatch` | Phase 2 Wave 0 (`P2-Coord`)：规范 03 冻结契约 / Worker 协议 / 许可矩阵 / 运价边界 / 深链，发布 6 份派单书 | **完成** | [规范](../03-phase2-route-fare-spec.md) + [README](../dispatch/phase-2/README.md) | 不需要 |
+| `p2_w0_contracts` | Wave 0 (`P2-W0`)：Phase 2 契约代码 + `station-3d/route` 子路径 | **完成**（`76fd655`） | 主控复跑 619/619；[报告](../dispatch/reports/p2-w0-contracts.md) | 不需要 |
+| `p2_d1_kansai_data` | Wave 0→1 (`P2-D1`)：营业キロ、发车间隔、商圈、站名三语 | **完成**（`3a58591` / `d163027` / `0d15691`） | 主控复跑 940/940（`data-kansai` 66/66、`data-pipeline` 9/9）+ `data:build` 不变 + 四类方案探针通过；[报告](../dispatch/reports/p2-d1-kansai-data.md) | 已验收（真实数据联调探针） |
+| `p2_s1_route_engine` | Wave 1 (`P2-S1`)：route-engine | **完成**（`ca83558`；M4 `9976cce`） | 主控复跑 920/920（`route-engine` 47/47）+ 基准；[报告](../dispatch/reports/p2-s1-route-engine.md) | 不需要 |
+| `p2_s3_route_ui` | Wave 1 (`P2-S3`)：Route / Tickets UI 与站内换乘预览 | **完成**（`bd9526c`） | 主控复跑 738/738 + E2E 91/91 + 截图目视；[报告](../dispatch/reports/p2-s3-route-ui.md) | 已验收（截图目视） |
+| `p2_s2_kansai_fares` | Wave 1 (`P2-S2`)：关西运价规则包、座席附加费、方案运价、黄金对账 | **完成**（`19e738e`；补丁 `cb88a69`） | 主控复跑 921/921（`fare-engine` 221/221）；[报告](../dispatch/reports/p2-s2-kansai-fares.md) | 已验收（经授权由跨模型主控独立抽查 12 例官方金额一致） |
+| `ops_workflow_atlas` | 支线 (`OPS-VIZ`)：SENKIRO 総合指令盤全周期多轨运行图与锁闭表 | **完成**（`b6a2259`） | 主控复跑 `build-atlas --check` + 离线 Chromium 验收 + 11 张截图目视；[指令盤](./workflow-atlas.html) · [报告](../dispatch/reports/ops-workflow-atlas.md) | 已验收（R2 截图目视） |
+| `exit_gate_2` | Exit Gate 2（`P2-W2`） | **完成**（`6734e52`） | 主控复跑 947/947 + 四浏览器 E2E 126/126 + 24 张截图目视；[README §6.16](../dispatch/phase-2/README.md) · [报告](../dispatch/reports/p2-w2-exit-gate.md) | 已验收（截图目视 + 黄金运价独立抽查） |
 
 ## 下一步
 
-1. **Phase 2 总控接手**：Morii 新开总控会话，粘贴 [`docs/dispatch/phase-2/P2-COORD-HANDOFF.md`](../dispatch/phase-2/P2-COORD-HANDOFF.md) 中的一键启动提示词。`P2-Coord` 基于 `origin/main` 挂载 `integration/phase-2`，冻结 `RouteQuery / RouteItinerary / FareBreakdown` 等契约与数据源许可矩阵，发布 `P2-W0`（契约代码）与 `P2-S1/S2/S3` 派单书。
-2. Phase 1 遗留事项见 [README §5.8](../dispatch/phase-1/README.md)，由 `P2-Coord` 按归属并入 Phase 2 派单书或后续数据任务。
-3. 收尾清理已完成（[README §5.9](../dispatch/phase-1/README.md)）：7 个已合入工作树与分支、Phase 0 残留已删除，Playwright Chromium 已重装；两个 S3 会话按 Morii 要求保留。
+1. **同步根目录 `main` 并可选清理 Phase 2 已合入工作树**：Morii 在 `E:\SENKIRO` 执行 `git pull --ff-only`，并在确认后清理已合入 `E:\Workteree\SENKIRO\p2-*` / `ops-workflow-atlas` 工作树（`labs/*` 与 Phase 1 保留目录继续不动）。
+2. **启动 Phase 3（`SENKIRO Journey` + `Tickets Museum` · Web MVP 闭环）**：新开总控会话，按 [P3-COORD-HANDOFF.md](../dispatch/phase-3/P3-COORD-HANDOFF.md) 挂载 `integration/phase-3`、编写 `04-phase3-journey-ticket-spec.md` 与 `P3-W0 / S1–S3 / W2` 派单书（务必带上 `dataNature='synthetic'` 排除与 `44` 段无 `operatingKm` 口径两条交接边界）。
 
 ## 依据与验证范围
 
-- 本轮在 `integration/phase-1@ac29690` 实跑：`pnpm install --offline --frozen-lockfile`、`pnpm check --force`、`pnpm build --force`、`pnpm test --force`（544/544）、`pnpm --filter @senkiro/data-kansai data:build`（输出与入库一致）、`pnpm --filter @senkiro/web test:e2e`（85/85，7.1 分钟，端口 27429），并目视简中地图字形、真实瓦片渲染与京都 Web 3D 截图。
-- 证据路径见 [project-status.json](./project-status.json) 与 [Phase 1 README §5](../dispatch/phase-1/README.md)。
+- `P2-W0` 合入复跑见上；Wave 0 文档发布时在 `cca0715` 读取 `contracts`、`fare-engine`、`domain-core`、`data-kansai`、`station-3d`、`apps/web` 的现有实现，核对规范引用的站点 / 线路 ID 均存在于 `kansaiTrackGraph`。未运行构建与测试；单测与 E2E 基线为 Phase 1 收官时主控复跑的结果（544/544、E2E 85/85），见 [Phase 1 README §5.7](../dispatch/phase-1/README.md)。
+- 公开时刻数据检索（2026-11-30）：京都市营地铁在公共交通オープンデータセンター有 GTFS（需注册 key，Transitland 显示有效期 2026-03-14〜2027-03-31，许可待 `P2-D1` 核查）；未找到 JR 西日本、阪急、京阪、近铁、阪神、Osaka Metro 的公开 GTFS。

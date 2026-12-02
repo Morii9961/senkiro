@@ -2,6 +2,7 @@ import { APP_MODULES, type AppModule } from '@senkiro/contracts';
 import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, type MockInstance, vi } from 'vitest';
+import { ROUTE_COPY } from '../src/features/route/route-messages.ts';
 import { MESSAGES } from '../src/i18n/messages.ts';
 import type { LocalDbStatusProbeSlotProps, StationExplorerSlotProps } from '../src/slots/slots.tsx';
 import { renderApp } from './render-app.tsx';
@@ -97,6 +98,7 @@ describe('trilingual switching (zh-CN / ja / en)', () => {
       await userEvent.setup().click(screen.getByRole('link', { name: /SENKIRO Atlas/ }));
       const dialog = await screen.findByRole('dialog', { name: 'SENKIRO Atlas' });
       expect(dialog).toHaveTextContent(messages.honesty.title);
+      expect(screen.getByText(messages.shell.phaseNotice)).toHaveTextContent('Phase 2');
       expect(
         within(dialog).getByRole('note', { name: new RegExp(messages.atlas.lines) }),
       ).toBeInTheDocument();
@@ -255,25 +257,21 @@ describe('five first-level modules', () => {
 });
 
 describe('Route entry', () => {
-  it('opens the Route panel from the dock search entry and writes from/to to the URL', async () => {
+  it('opens the Route panel from the dock search entry and focuses the origin picker', async () => {
     const user = userEvent.setup();
     const { searchStr } = await renderApp('/');
     await user.click(screen.getByRole('button', { name: zh.search.entryLabel }));
     const dialog = await screen.findByRole('dialog', { name: 'SENKIRO Route' });
-    const from = within(dialog).getByRole('textbox', { name: zh.search.from });
+    const from = await within(dialog).findByRole('combobox', { name: zh.search.from });
     await waitFor(() => expect(from).toHaveFocus());
-    await user.type(from, '梅田');
-    await user.type(within(dialog).getByRole('textbox', { name: zh.search.to }), '京都');
-    await user.click(within(dialog).getByRole('checkbox', { name: zh.search.stepFree }));
-    await user.click(within(dialog).getByRole('button', { name: zh.search.submit }));
-    await waitFor(() => expect(searchStr()).toContain('from='));
-    const params = new URLSearchParams(searchStr());
-    expect(params.get('module')).toBe('route');
-    expect(params.get('from')).toBe('梅田');
-    expect(params.get('to')).toBe('京都');
-    expect(params.get('stepFree')).toBe('true');
+    expect(new URLSearchParams(searchStr()).get('module')).toBe('route');
+    // Without a connected route service the panel says so instead of inventing routes.
+    await waitFor(() => expect(dialog).toHaveTextContent(ROUTE_COPY['zh-CN'].state.engineMissing));
+  });
+
+  it('shows a Phase 1 free-text link in the dock without treating it as a place', async () => {
+    await renderApp(`/?module=route&from=${encodeURIComponent('梅田')}`);
     expect(screen.getByRole('region', { name: zh.shell.dockLabel })).toHaveTextContent('梅田');
-    expect(dialog).toHaveTextContent(zh.search.engineNotice);
   });
 });
 
@@ -305,6 +303,30 @@ describe('hub preview and slots', () => {
     expect(seen.at(-1)).toMatchObject({ hub: 'shinjuku', lang: 'en', stepFree: true });
     await user.click(button);
     await waitFor(() => expect(searchStr()).toContain('level=2F'));
+  });
+
+  it('passes hubFrom / hubTo to the explorer and closes back to the itinerary (spec §7.2)', async () => {
+    const user = userEvent.setup();
+    seenExplorerProps.length = 0;
+    const plan = 'itin-0a1b2c3d4e5f6071';
+    const { searchStr } = await renderApp(
+      `/?module=route&hub=kyoto&hubFrom=sk:place:kyoto:jr-west-platform-4-5&hubTo=sk:place:kyoto:subway-platform&stepFree=true&plan=${plan}`,
+      { stationExplorer: FakeExplorer },
+    );
+    const dialog = await screen.findByRole('dialog', { name: '京都' });
+    expect(seenExplorerProps.at(-1)).toMatchObject({
+      hub: 'kyoto',
+      stepFree: true,
+      routeFromId: 'sk:place:kyoto:jr-west-platform-4-5',
+      routeToId: 'sk:place:kyoto:subway-platform',
+    });
+    await user.click(within(dialog).getByRole('button', { name: '关闭' }));
+    await waitFor(() => expect(new URLSearchParams(searchStr()).get('hub')).toBeNull());
+    const params = new URLSearchParams(searchStr());
+    expect(params.get('hubFrom')).toBeNull();
+    expect(params.get('hubTo')).toBeNull();
+    expect(params.get('module')).toBe('route');
+    expect(params.get('plan')).toBe(plan);
   });
 
   it('mounts the slot for Kyoto now that its in-station data is published', async () => {

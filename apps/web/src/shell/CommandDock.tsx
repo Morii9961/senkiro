@@ -10,6 +10,7 @@ import { SegmentedControl, SignCode } from '@senkiro/ui-kit';
 import { Link } from '@tanstack/react-router';
 import { type KeyboardEvent, type Ref, useId } from 'react';
 import { useAppSearch, useMessages, useUpdateSearch } from '../app/hooks.ts';
+import { usePlaceLabel } from '../features/route/route-places.ts';
 import { LANGUAGE_NAMES, LANGUAGE_SHORT } from '../i18n/messages.ts';
 import { useShellUi } from '../state/ui-store.ts';
 import styles from './CommandDock.module.css';
@@ -52,6 +53,8 @@ function onNavKeyDown(event: KeyboardEvent<HTMLElement>) {
  */
 export function CommandDock({ ref }: { ref?: Ref<HTMLElement> }) {
   const search = useAppSearch();
+  const fromLabel = usePlaceLabel(search.region, search.from, search.lang);
+  const toLabel = usePlaceLabel(search.region, search.to, search.lang);
   const m = useMessages();
   const update = useUpdateSearch();
   const prefsOpen = useShellUi((state) => state.prefsOpen);
@@ -104,15 +107,15 @@ export function CommandDock({ ref }: { ref?: Ref<HTMLElement> }) {
           <span className={styles.searchRow}>
             <span className={styles.searchDot} data-end="from" aria-hidden="true" />
             <span className={styles.searchKey}>{m.search.from}</span>
-            <span className={search.from === undefined ? styles.placeholder : styles.searchValue}>
-              {search.from ?? m.search.fromPlaceholder}
+            <span className={fromLabel === undefined ? styles.placeholder : styles.searchValue}>
+              {fromLabel ?? m.search.fromPlaceholder}
             </span>
           </span>
           <span className={styles.searchRow}>
             <span className={styles.searchDot} data-end="to" aria-hidden="true" />
             <span className={styles.searchKey}>{m.search.to}</span>
-            <span className={search.to === undefined ? styles.placeholder : styles.searchValue}>
-              {search.to ?? m.search.toPlaceholder}
+            <span className={toLabel === undefined ? styles.placeholder : styles.searchValue}>
+              {toLabel ?? m.search.toPlaceholder}
             </span>
           </span>
         </button>

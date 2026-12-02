@@ -1,9 +1,14 @@
 import type { RegionalAtlasBundle } from '../types.ts';
 import {
+  kansaiTrackGraph as generatedKansaiTrackGraph,
   kansaiThroughServices,
-  kansaiTrackGraph,
   kansaiUnalignedRecords,
 } from './generated/kansai-meta.ts';
+
+import { applyKansaiOperatingKm } from './manual/operating-km.ts';
+import { applyKansaiStationNames } from './manual/station-names.ts';
+
+const kansaiTrackGraph = applyKansaiStationNames(applyKansaiOperatingKm(generatedKansaiTrackGraph));
 
 export { kansaiThroughServices, kansaiTrackGraph, kansaiUnalignedRecords };
 

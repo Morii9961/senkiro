@@ -210,7 +210,8 @@ const zhCN: Messages = {
     languageLabel: '语言',
     themeLabel: '主题',
     mapLabel: '铁道地图底板',
-    phaseNotice: 'Phase 1 预览：票价、时刻与运行情报尚未接入；线网数据以各条目标注的数据来源为准。',
+    phaseNotice:
+      'Phase 2：已接入关西路线规划和部分票价。所需时间按公布的标准时分及已核实的班距估算，暂无逐班时刻和实时运行信息。',
   },
   modules: {
     atlas: {
@@ -448,7 +449,7 @@ const ja: Messages = {
     themeLabel: 'テーマ',
     mapLabel: '鉄道マップ',
     phaseNotice:
-      'Phase 1 プレビュー：運賃・時刻・運行情報はまだ接続されていません。路線データは各項目に示した出典に基づきます。',
+      'Phase 2：関西の経路検索と一部の運賃に対応。所要時間は公表された標準所要時間と確認済みの運転間隔から推定します。列車ごとの時刻やリアルタイムの運行情報には対応していません。',
   },
   modules: {
     atlas: {
@@ -710,7 +711,7 @@ const en: Messages = {
     themeLabel: 'Theme',
     mapLabel: 'Railway map canvas',
     phaseNotice:
-      'Phase 1 preview: no fare, timetable or service-status data is connected yet; line data follows the source shown on each entry.',
+      'Phase 2: Kansai route planning and selected fares are available. Journey times are estimated from published standard travel times and verified service intervals. No individual train times or live service updates are available.',
   },
   modules: {
     atlas: {

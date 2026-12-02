@@ -283,3 +283,15 @@ export interface AppSearchParams {
   ```
 - **展示规则**：存在 `reasonNames` 时按 §2 `resolveLocalizedName(reasonNames, locale)` 回退显示；`reasonNames` 缺省或四个字段全为 `null` 时显示 `reason` 原文。被排除站的名称优先用 `stationId` 在同一数据包中解析到的 `Station.names`，解析不到时显示 `name` 原文。
 - **诚实性**：`reasonNames` 是说明性文字，不是专有名称，可依据已核实事实（距离、方位、所属商圈 / 复合体）三语撰写；其中出现的站名仍须使用已核实译名，未核实时保留日文原名，不得机翻编造。距离、方位等数字须与 `reason` 一致。
+
+### 7.3 Phase 2 · 路由、方案运价与 Worker 协议（2026-11-30 主控冻结，由 `P2-W0` 实现）
+
+权威形状见 [03-phase2-route-fare-spec.md §2](./03-phase2-route-fare-spec.md)；本节只登记增补清单，全部向后兼容。
+
+- **§3 `SkId`**：`EntityIdPrefix` 增加 `area`（商圈，`sk:area:<scope>:<slug>`），正式校验正则同步加入。
+- **§5.3 `ServiceGraph`**：新增 `HeadwayBand`、`StopOffset`、`ServiceFrequency`、`ServiceFareProducts`；`ServicePattern.fareProducts?`、`ServiceGraph.frequencies?` 两个可选字段。`ServiceFrequency.schedulePrecision` 恒为 `'frequency'`，`provenance.sourceIds` 必须非空。
+- **§5.4 `FarePassGraph`**：`SurchargeType` 增加 `'a_seat'`，以及 CR-01 的 `'hinotori_regular'`、`'hinotori_premium'`（旧值 `'hinotori'` 保留但不表示档位，规则包对其返回 `UNSUPPORTED`）；新增方案运价 `ItineraryFareRide`、`ItineraryFareRequest`、`ItineraryFareComponent`、`FareExplanationNode`、`ItineraryFare = PricedItineraryFare | UnpricedItineraryFare` 与守卫 `assertHonestItineraryFare()`。诚实性与 §1.3 相同：全部组件 `OK` 才有总价，否则 `totalAmountYen: null`。
+- **§5.2 `StationGraph`**：新增 `HubTransferMetrics`、`HubTransferProfile`（站内寻路离线生成的换乘画像）。`@senkiro/station-3d` 增加不依赖 React / three 的子路径 `./route`。
+- **新增路由契约（`route.ts`）**：`RouteSortStrategy`、`RoutePlaceRef`、`RouteTimeConstraint`、`RouteQuery`、`RouteArea`、`RouteDuration`、`RouteRideLeg`、`RouteTransferLeg`（`walkingMinutes` 类型恒为 `null`）、`HubTransferPreview`、`RouteWarning`、`RouteItinerary`、`RoutePlanResult` 及守卫。
+- **新增 Worker 协议（`route-worker.ts`）**：`ROUTE_WORKER_PROTOCOL_VERSION = 1`、`RouteWorkerRequest`、`RouteWorkerResponse` 与不抛异常的解析器。
+- **§6 `AppSearchParams`**：新增可选 `date`、`time`、`timeMode`、`sort`、`ticket`、`plan`、`hubFrom`、`hubTo`；既有 `from` / `to` 解析规则不变，语义明确为路线起终点（写入 `SkId`，读取用 `parseRoutePlaceRef`）。

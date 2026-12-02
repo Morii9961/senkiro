@@ -1,11 +1,15 @@
 import { existsSync } from 'node:fs';
+import path from 'node:path';
 import type { SkId, TrackSegment } from '@senkiro/contracts';
 import { describe, expect, it } from 'vitest';
 import {
   alignKsjStationsToTargets,
+  DEFAULT_LOCAL_RAW_DIR,
+  DEFAULT_RAW_DIR_RELATIVE,
   KANSAI_BBOX,
   readKsjN02Archive,
   resolveKsjZipPath,
+  resolveRawDir,
   splitJrWestTokaidoSanyoLine,
 } from '../src/index.ts';
 
@@ -153,6 +157,32 @@ describe('KSJ N02-24 splitter, 650m alignment, and local archive reading', () =>
     expect(result.matched[0]?.stationId).toBe('sk:station:kansai:kyoto-subway-takeda');
     expect(result.unaligned).toHaveLength(1);
     expect(result.unaligned[0]?.reasonCode).toBe('BEYOND_SPATIAL_GUARD');
+  });
+
+  it('resolves raw dir via override or SENKIRO_RAW_DIR and rejects missing ksj-n02.zip clearly', () => {
+    expect(DEFAULT_RAW_DIR_RELATIVE).toBe('data/raw');
+    expect(DEFAULT_LOCAL_RAW_DIR.endsWith(path.join('data', 'raw'))).toBe(true);
+    expect(DEFAULT_LOCAL_RAW_DIR).not.toContain('.local-raw-backup');
+    expect(DEFAULT_LOCAL_RAW_DIR).not.toContain('E:/SENKIRO');
+
+    const prevEnv = process.env.SENKIRO_RAW_DIR;
+    try {
+      delete process.env.SENKIRO_RAW_DIR;
+      expect(resolveRawDir()).toBe(DEFAULT_LOCAL_RAW_DIR);
+      process.env.SENKIRO_RAW_DIR = 'custom/env/raw';
+      expect(resolveRawDir()).toBe('custom/env/raw');
+      expect(resolveRawDir('override/raw')).toBe('override/raw');
+    } finally {
+      if (prevEnv === undefined) {
+        delete process.env.SENKIRO_RAW_DIR;
+      } else {
+        process.env.SENKIRO_RAW_DIR = prevEnv;
+      }
+    }
+
+    expect(() => readKsjN02Archive(path.join(DEFAULT_LOCAL_RAW_DIR, '__missing_ksj.zip'))).toThrow(
+      /SENKIRO_RAW_DIR/,
+    );
   });
 
   it('reads Kansai 8-operator features from local ksj-n02.zip in read-only mode', () => {

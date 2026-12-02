@@ -1,4 +1,6 @@
+import { existsSync } from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import type { LonLat, SkId, TrackSegment } from '@senkiro/contracts';
 import { haversineMeters, normalizeStationNameJa } from '@senkiro/domain-core';
 import { openZipFile } from './zip-reader.ts';
@@ -9,7 +11,9 @@ export type GeoBBox = readonly [number, number, number, number];
 /** Default Kansai bounding box (spec §M1): excludes distant same-name stations such as Hyogo Bantan 竹田 or Shikoku 三条. */
 export const KANSAI_BBOX: GeoBBox = [134.6, 34.2, 136.35, 35.35];
 
-export const DEFAULT_LOCAL_RAW_DIR = 'E:/SENKIRO/.local-raw-backup/a-tokyo-atlas-fare/raw';
+const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
+export const DEFAULT_RAW_DIR_RELATIVE = 'data/raw';
+export const DEFAULT_LOCAL_RAW_DIR = path.join(REPO_ROOT, 'data', 'raw');
 
 export function resolveRawDir(overrideDir?: string): string {
   const fromEnv = process.env.SENKIRO_RAW_DIR;
@@ -135,6 +139,11 @@ export interface ReadKsjOptions {
  * from `ksj-n02.zip` without modifying the archive on disk.
  */
 export function readKsjN02Archive(zipPath: string, options: ReadKsjOptions = {}): KsjArchiveData {
+  if (!existsSync(zipPath)) {
+    throw new Error(
+      `KSJ N02-24 archive not found at "${zipPath}". Set SENKIRO_RAW_DIR to the directory containing ksj-n02.zip, or place the read-only archive under the gitignored default directory "${DEFAULT_LOCAL_RAW_DIR}".`,
+    );
+  }
   const archive = openZipFile(zipPath);
   const stationJson = JSON.parse(
     archive.readText('UTF-8/N02-24_Station.geojson'),
