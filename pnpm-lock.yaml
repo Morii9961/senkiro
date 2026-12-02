@@ -32,9 +32,18 @@ importers:
       '@senkiro/data-stations':
         specifier: workspace:*
         version: link:../../packages/data-stations
+      '@senkiro/domain-core':
+        specifier: workspace:*
+        version: link:../../packages/domain-core
+      '@senkiro/fare-engine':
+        specifier: workspace:*
+        version: link:../../packages/fare-engine
       '@senkiro/local-db':
         specifier: workspace:*
         version: link:../../packages/local-db
+      '@senkiro/route-engine':
+        specifier: workspace:*
+        version: link:../../packages/route-engine
       '@senkiro/station-3d':
         specifier: workspace:*
         version: link:../../packages/station-3d
