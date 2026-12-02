@@ -6,8 +6,9 @@ import {
 } from './generated/kansai-meta.ts';
 
 import { applyKansaiOperatingKm } from './manual/operating-km.ts';
+import { applyKansaiStationNames } from './manual/station-names.ts';
 
-const kansaiTrackGraph = applyKansaiOperatingKm(generatedKansaiTrackGraph);
+const kansaiTrackGraph = applyKansaiStationNames(applyKansaiOperatingKm(generatedKansaiTrackGraph));
 
 export { kansaiThroughServices, kansaiTrackGraph, kansaiUnalignedRecords };
 

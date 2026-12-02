@@ -1,11 +1,85 @@
 # 派单报告 · P2-D1 关西铁路数据
 
-- Status: READY_FOR_MERGE (M2)
+- Status: READY_FOR_MERGE (M3)
 - **分支**：`feat/p2-d1-kansai-data`
-- **基线**：`integration/phase-2@5cbb642`（已通过 `7550715` 无冲突合入）
-- **最新验证数据状态**：M2 数据、直通边界与验证已全部完成并绿灯通过（M1 已于 `3a58591` 合入，315/359，44 段获批留空；M3 待 M2 交接后按主控安排推进）。
-- **执行工具**：Codex（M0–M1 及 M2 初版 `ec32124`） → Gemini（M2 接续补齐与验证）
-- **核查日期**：2026-11-30 至 2026-12-01
+- **基线**：`integration/phase-2@8c98e6c`（已通过 `7e13fc0` 无冲突合入，含 M2 已提交成果 `b56f4fa`）
+- **最新验证数据状态**：M2（`b56f4fa`）与 M3 全部工作及全工作区校验均绿灯通过（M1 已于 `3a58591` 合入，315/359，44 段获批留空；M4 与 P2-S2 四组直通联调通过；覆盖集三语站名、Phase 1 §5.8-2 与 §5.8-6 收口完成）。
+- **执行工具**：Codex（M0–M1 及 M2 初版 `ec32124`） → Gemini（M2 `b56f4fa` 与 M3 全部完成）
+- **核查日期**：2026-11-30 至 2026-12-02
+
+## M3 · 站名三语、Phase 1 遗留与直通联调
+
+### 1. 基线同步与 M4 + P2-S2 四组直通端到端联调
+
+- **基线同步**：在 M2 提交 `b56f4fa` 之上无冲突合入 `origin/integration/phase-2@8c98e6c`（含 `P2-S1` M4 `9976cce` 与 `P2-S2` Osaka Metro 补丁 `cb88a69`，合并提交 `7e13fc0`），执行 `pnpm install --offline --frozen-lockfile` 退出 `0`，`pnpm-lock.yaml` 无变化。
+- **真实数据路由与分社计价验证**：使用 `@senkiro/route-engine` 与 `@senkiro/fare-engine` 对关西真实图与时刻表（73 组频率中 71 组进入时刻班次；`keihan-keishin-local-reverse` 与全空偏移的 `hankyu-kyoto-sakaisuji-semi-express-forward` 按引擎规则过滤）复验全部四组跨运营商直通边界：
+  - **阪急 ↔ Osaka Metro 堺筋线**（`hankyu-kyoto-senri-osaka-metro-sakaisuji`）：`hankyu-senri-sakaisuji-local-forward`（北千里 → 天下茶屋，`ordinary_paper`）返回 `status: OK`、`transfers: 0`，运价合计 `¥530`（阪急 `¥240` + Osaka Metro `¥290`，规则含 `hankyu-metro-paper-connection`）；`hankyu-kyoto-sakaisuji-local-forward`（淡路 → 堺筋本町，`ic_card`）返回 `transfers: 0`，运价合计 `¥340`（阪急 `¥160` + Osaka Metro `¥180`，含 `hankyu-metro-connection` 联络折扣）。
+  - **近铁京都线 ↔ 京都市营地铁乌丸线**（`kintetsu-kyoto-kyoto-subway-karasuma`）：`kyoto-subway-karasuma-kintetsu-kyoto-local-forward`（国際会館 → 新田辺，`ic_card`）返回 `status: OK`、`transfers: 0`，运价合计 `¥760`（京都市営地下鉄 `¥330` + 近鉄 `¥430`，规则含 `kyoto-kintetsu-takeda-connection`）。
+  - **京阪京津线 ↔ 京都市营地铁东西线**（`keihan-keishin-kyoto-subway-tozai`）：`keihan-keishin-kyoto-subway-tozai-local-reverse`（三条京阪 → びわ湖浜大津，`ic_card`）返回 `status: OK`、`transfers: 0`，运价合计 `¥470`（京都市営地下鉄 `¥210` + 京阪 `¥260`，规则含 `kyoto-keihan-misasagi-connection` 联络折扣）。
+  - **阪神なんば线 ↔ 近铁难波线・奈良线**（`hanshin-namba-kintetsu-nara`）：`hanshin-namba-kintetsu-nara-local-reverse`（東花園 → 尼崎，`ordinary_paper`）返回 `status: OK`、`transfers: 0`，运价合计 `¥700`（近鉄 `¥360` + 阪神 `¥340`，规则含 `hanshin-namba-addition`、`hanshin-kintetsu-namba-connection`）。另 `hanshin-namba-kintetsu-nara-rapid-express-reverse` 因既有图 `尼崎—大物` 平行复线拓扑原因，路由已合并为 `transfers: 0`（82 分钟），但 `segmentsCount: 0`，`fare-engine` 诚实返回 `MISSING_DATA`（属既有区段几何对齐范畴，M3 不改动既有生成物）。
+
+### 2. 覆盖集三语站名补齐（`src/kansai/manual/station-names.ts`）
+
+- 采用手动覆盖层 `applyKansaiStationNames`（仅填充为 `null` 的字段，严格保留既有生成物 `generated/kansai-stations.ts` 中已完整的 **54 站**——含覆盖集内 46 站与覆盖集外 8 站），共登记 **310 个**覆盖集车站的官方核实三语字段：
+
+| 运营商 | 覆盖集站数 | `ja_kana` 已填（新增） | `en` 已填（新增） | `zh` 已填（新增） |
+| --- | ---: | ---: | ---: | ---: |
+| JR 西日本 | 57 | 57（+49） | 57（+49） | 57（+49） |
+| JR 东海 | 2 | 2（+0） | 2（+0） | 2（+0） |
+| 阪急电铁 | 52 | 52（+45） | 52（+45） | 52（+45） |
+| 京阪电气铁道 | 53 | 53（+45） | 53（+45） | 53（+45） |
+| 近畿日本铁道 | 49 | 49（+45） | 49（+45） | 49（+45） |
+| 阪神电气铁道 | 41 | 3（+0） | 41（+38） | 40（+37） |
+| 京都市营地铁 | 31 | 31（+25） | 31（+25） | 31（+25） |
+| Osaka Metro | 71 | 10（+2） | 71（+63） | 71（+63） |
+| **覆盖集小计** | **356** | **257（+211）** | **356（+310）** | **355（+309）** |
+| **全图 878 站合计** | **878** | **265** | **364** | **363** |
+
+#### M3 三语站名未核实表
+
+| 运营商 / 车站 | 留空字段 | 数量 | 原因与已排查的一手官方来源 |
+| --- | --- | ---: | --- |
+| Osaka Metro（`あびこ`、`なかもず` 与既有 8 站除外） | `ja_kana: null` | 61 | 仅我孫子（`あびこ`）、中百舌鳥（`なかもず`）在官网日文各站列表直接印出平假名；其余 61 站排查官网 `furigana-subway`（HTTP 403）、`kensaku.osakametro.co.jp` 与 `20250119_ryokakueigyoukisoku_bessi.pdf`（TLS 握手失败）及 `om_boarding.html` / `om_m11_tt.html`（无平假名），无可靠一手平假名来源，诚实留空。 |
+| 阪神电气铁道（除既有 3 站） | `ja_kana: null` | 38 | 排查官网各站页（`hanshin/station/*.html`）、`station/list.html`、`station/service/station.html` 及 `hanshin-passenger.pdf`，均无站名平假名读音，诚实留空。 |
+| 阪神 HS13 `鳴尾・武庫川女子大前`（`sk:station:kansai:hanshin-ksj-007033`） | `zh: null` | 1 | 官方 `stopstation.pdf` 与 `global/en/pdf/map.pdf` 已采用 `Naruo-Mukogawajoshidai-Mae`，而简中官方路线图 `global/cin/pdf/map.pdf` 仍标注 2019 年更名前旧名「鸣尾」；按不臆造译名原则 `zh` 保留 `null`。 |
+
+#### M3 一手来源登记（18 条 `KANSAI_STATION_NAME_SOURCES`）
+
+全部 18 条 `SourceRecord` 的 `retrievedAt` 均为 `2026-12-01`、`license` 为 `Official operator publication. Factual station names only.`、`commercialUse: 'conditional'`、`redistribution: 'no'`、`shareAlike: false`：
+
+| SourceId（省略 `sk:source:kansai:`） | 发布方 | 官方页面 / PDF |
+| --- | --- | --- |
+| `station-names-jr-west-eki` | JR西日本 | `https://www.jr-odekake.net/railroad/eki/` |
+| `station-names-jr-west-sc-map` | JR西日本 | `https://www.westjr.co.jp/global/sc/timetable/pdf/ubn_sc.pdf` |
+| `station-names-hankyu-ja` | 阪急電鉄 | `https://www.hankyu.co.jp/station/kyoto/index.html` |
+| `station-names-hankyu-en` | 阪急電鉄 | `https://www.hankyu.co.jp/en/station/index.html` |
+| `station-names-hankyu-ch` | 阪急電鉄 | `https://www.hankyu.co.jp/ch/station/index.html` |
+| `station-names-keihan-station` | 京阪電気鉄道 | `https://www.keihan.co.jp/traffic/station/` |
+| `station-names-keihan-cn-map` | 京阪電気鉄道 | `https://www.keihan.co.jp/travel/cn/pdf/trains/information-for-travelers/routemap_and_stations.pdf` |
+| `station-names-kintetsu-ja` | 近畿日本鉄道 | `https://www.kintetsu.co.jp/station/` |
+| `station-names-kintetsu-en` | 近畿日本鉄道 | `https://eki.kintetsu.co.jp/english/T1` |
+| `station-names-kintetsu-zh` | 近畿日本鉄道 | `https://eki.kintetsu.co.jp/chinese-kan/T1` |
+| `station-names-hanshin-stops` | 阪神電気鉄道 | `https://www.hanshin.co.jp/station/pdf/stopstation.pdf` |
+| `station-names-hanshin-en` | 阪神電気鉄道 | `https://www.hanshin.co.jp/global/en/pdf/map.pdf` |
+| `station-names-hanshin-cin` | 阪神電気鉄道 | `https://www.hanshin.co.jp/global/cin/pdf/map.pdf` |
+| `station-names-kyoto-ja-en` | 京都市交通局 | `https://www2.city.kyoto.lg.jp/kotsu/webguide/ja/tika/tika_route_info.html` |
+| `station-names-kyoto-sc` | 京都市交通局 | `https://www2.city.kyoto.lg.jp/kotsu/webguide/sc/tika/travel_time.html` |
+| `station-names-osaka-metro-ja` | Osaka Metro | `https://subway.osakametro.co.jp/station_guide/` |
+| `station-names-osaka-metro-en` | Osaka Metro | `https://subway.osakametro.co.jp/en/station_guide/` |
+| `station-names-osaka-metro-cn` | Osaka Metro | `https://subway.osakametro.co.jp/cn/station_guide/` |
+
+### 3. Phase 1 遗留收口（§5.8-2、§5.8-6 / §5.4）与 ODPT 裁定
+
+- **Phase 1 §5.8-2 关东演示来源分离**：`packages/data-kansai/src/kanto-preview/index.ts` 从 `kantoTrackGraph.sources` 过滤掉 `sk:source:kanto:synthetic-fare-tariff` 并单独导出 `kantoSyntheticFareSources`；`packages/data-kansai/tests/kanto-preview.test.ts`（4 项测试）验证关东图内没有任何实体引用该 ID 且既有来源保持不变。
+- **Phase 1 §5.8-6 / §5.4 原始数据目录去硬编码**：`packages/data-pipeline/src/ksj-reader.ts` 移除旧绝对路径 `E:/SENKIRO/.local-raw-backup/a-tokyo-atlas-fare/raw`，改用相对仓库路径 `data/raw`（`.gitignore` 中 `**/data/raw/` 已忽略）与 `SENKIRO_RAW_DIR` 环境变量优先解析，并在缺失 KSJ 压缩包时抛出明确的 `SENKIRO_RAW_DIR` 提示；`packages/data-pipeline/tests/ksj-split.test.ts`（4 项测试）验证了默认路径、环境变量覆盖与缺包提示。
+- **京都市营地铁 ODPT GTFS**：依据 README §6.2 与 M0 许可裁定（`redistribution: 'no'`），本里程碑按要求继续跳过，不纳入构建输入。
+
+### 4. M3 验证记录与独占路径核查
+
+- **包级测试**：`pnpm --filter @senkiro/data-kansai test` 通过 **8 个文件、58 项测试**；`pnpm --filter @senkiro/data-pipeline test` 通过 **3 个文件、9 项测试**。
+- **构建重跑与逐字节一致性**：设置 `SENKIRO_RAW_DIR=E:\SENKIRO\.local-raw-backup\a-tokyo-atlas-fare\raw` 运行 `pnpm --filter @senkiro/data-kansai data:build` 退出 `0`，**16 个既有生成物**（13 个 TS + 3 个 PMTiles）构建前后 SHA-256 校验 **`0 / 16` 差异**，生成目录与 `tiles` `git diff --exit-code` 返回 `0`。
+- **全工作区校验**：`pnpm check`（`biome check --error-on-warnings .` 检查 421 个文件 0 错误、`turbo run typecheck` **11 / 11** 成功）、`pnpm build`（**11 / 11** 成功）、`pnpm test`（**19 / 19** 成功，全工作区 **86 个测试文件、932 项测试**全部通过，含 `@senkiro/web` 11 个文件 161 项）。
+- **独占路径检查**：M3 变更全部位于 `packages/data-kansai/**`、`packages/data-pipeline/**` 与本报告内；`pnpm-lock.yaml` 与全部既有 `SkId` 保持不变。
 
 ## M2 接续说明（Gemini）
 
@@ -217,8 +291,8 @@ M2 数据、四组跨运营商直通边界、频率补充核实与报告均已�
 
 - [x] M0 · 来源盘点与主控确认。
 - [x] M1 · 已核实营业キロ、来源登记、残留清单和验证。
-- [x] M2 · 服务模式、四组直通、发车间隔、商圈与路由子路径（`READY_FOR_MERGE (M2)`）。
-- [ ] M3 · 三语站名与 Phase 1 遗留。
+- [x] M2 · 服务模式、四组直通、发车间隔、商圈与路由子路径（`READY_FOR_MERGE (M2)`，`b56f4fa`）。
+- [x] M3 · 站名三语、Phase 1 遗留收口与直通联调（`READY_FOR_MERGE (M3)`）。
 
 ### 覆盖与取数
 

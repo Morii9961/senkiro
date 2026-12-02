@@ -4,6 +4,7 @@ import { TrackGraphIndex } from '@senkiro/domain-core';
 import { describe, expect, it } from 'vitest';
 import {
   kantoPreviewAtlasBundle,
+  kantoSyntheticFareSources,
   kantoThroughServices,
   kantoTrackGraph,
   kantoUnalignedRecords,
@@ -83,5 +84,19 @@ describe('Kanto preview TrackGraph and ODbL isolation invariants', () => {
       s.fareZoneTags.includes('suburban:tokyo'),
     );
     expect(jrStations.length).toBeGreaterThan(20);
+  });
+
+  it('splits the Lab A synthetic fare source out of Kanto map attribution sources', () => {
+    expect(
+      kantoTrackGraph.sources.some((s) => s.id === 'sk:source:kanto:synthetic-fare-tariff'),
+    ).toBe(false);
+    expect(
+      kantoPreviewAtlasBundle.trackGraph.sources.some((s) =>
+        s.attributionText.includes('Synthetic Tariff'),
+      ),
+    ).toBe(false);
+    expect(kantoSyntheticFareSources.map((s) => s.id)).toEqual([
+      'sk:source:kanto:synthetic-fare-tariff',
+    ]);
   });
 });
