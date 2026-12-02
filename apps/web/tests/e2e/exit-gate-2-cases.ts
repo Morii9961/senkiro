@@ -97,7 +97,12 @@ export async function planRoute(
 ): Promise<Locator> {
   await page.goto(routeUrl(from, to, options));
   const dialog = routeDialog(page);
-  await expect(dialog.locator('[data-route-state="results"]')).toBeVisible();
+  // Cold browser startup includes both the module Worker handshake and the first query.
+  const outcome = dialog.locator(
+    '[data-route-state="results"], [data-route-state="error"], [data-route-state="no-route"]',
+  );
+  await expect(outcome).toBeVisible({ timeout: 45_000 });
+  await expect(outcome).toHaveAttribute('data-route-state', 'results');
   await expect(
     dialog.locator('[data-demo-data], [data-schedule-precision="demo_synthetic"]'),
   ).toHaveCount(0);

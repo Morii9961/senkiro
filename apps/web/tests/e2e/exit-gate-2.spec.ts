@@ -75,24 +75,18 @@ for (const [destination, label] of [
     const cards = routeCards(dialog);
     await expect(cards).toHaveCount(12);
     await expect(cards.locator('[data-endpoint-differs="true"]').first()).toContainText(/从.+出发/);
+    const comparison = dialog.locator('[data-area-comparison]');
     const families = [
-      ['jr-west', '新快速'],
-      ['hankyu', '特急'],
-      ['keihan', '特急'],
-      ['jr-central', shinkansenCategory],
+      ['jr', /JR西日本.*新快速/],
+      ['hankyu', /阪急电铁.*特急/],
+      ['keihan', /京阪电气铁道.*特急/],
+      ['shinkansen', shinkansenCategory],
     ] as const;
-    for (const [operator, category] of families) {
-      const card = cards
-        .filter({
-          has: page.locator(`[data-operator-id="sk:operator:jp:${operator}"]`),
-        })
-        .first();
-      const detail = await openDetail(page, card);
-      await expect(
-        detail.locator('[data-service-category]').filter({ hasText: category }).first(),
-      ).toBeVisible();
-      expect(await detail.textContent()).not.toMatch(clockTime);
+    await expect(comparison.locator('[data-service-family]')).toHaveCount(families.length);
+    for (const [family, label] of families) {
+      await expect(comparison.locator(`[data-service-family="${family}"]`)).toHaveText(label);
     }
+    await expect(comparison).not.toContainText(clockTime);
 
     for (const sort of ['fastest', 'cheapest', 'fewest_transfers', 'step_free'] as const) {
       const tab = dialog.getByRole('button', { name: copy.sort.options[sort], exact: true });
@@ -200,6 +194,7 @@ test('Tickets quotes two published stations and displays fare sources @cross', a
   );
   const tickets = page.getByRole('dialog', { name: 'SENKIRO Tickets' });
   const quote = tickets.locator('[data-quote-status="OK"]');
+  await expect(quote).toBeVisible({ timeout: 45_000 });
   await expect(fareTotals(quote)).toHaveAttribute('data-fare-total', '410');
   await expect(tickets.locator('[data-demo-data]')).toHaveCount(0);
   const tree = await expandFareTree(quote);
