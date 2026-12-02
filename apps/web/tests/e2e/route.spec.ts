@@ -173,17 +173,18 @@ test('fare calculator quotes from the itinerary jump', async ({ page }) => {
   );
 });
 
-test('without the demo global, Route says the engine is not connected', async ({ browser }) => {
+test('without the demo global, Route uses the published Kansai Worker', async ({ browser }) => {
   const page = await browser.newPage();
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
-  await page.goto(`/?module=route&from=${AREAS.umeda}&to=${AREAS.shijo}`);
-  const dialog = routeDialog(page);
-  await expect(dialog.locator('[data-route-state="engine-missing"]')).toHaveText(
-    ROUTE_COPY['zh-CN'].state.engineMissing,
+  const workerReady = page.waitForEvent('worker', (worker) => /route\.worker/.test(worker.url()));
+  await page.goto(
+    `/?module=route&from=${AREAS.umeda}&to=${AREAS.shijo}&date=2026-12-05&ticket=paper`,
   );
+  await workerReady;
+  const dialog = routeDialog(page);
+  await expect(dialog.locator('article[data-itinerary-id]').first()).toBeVisible();
   await expect(dialog.locator('[data-demo-data]')).toHaveCount(0);
-  await expect(dialog.locator('article[data-itinerary-id]')).toHaveCount(0);
   expect(errors).toEqual([]);
   await page.close();
 });
