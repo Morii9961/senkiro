@@ -42,7 +42,7 @@ flowchart LR
 | Wave 1 | **P2-S1** | GPT / Codex | `feat/p2-route-engine` | `E:\Workteree\SENKIRO\p2-route-engine` | `packages/route-engine/**`（新包）；`pnpm-lock.yaml`（仅新包依赖）；`docs/dispatch/reports/p2-s1-route-engine.md` | ✅ 已合并验收（`ca83558`；M4 直通边界交接已合入 `9976cce`，全仓 920/920） | [brief](./p2-s1-route-engine-brief.md) · [报告](../reports/p2-s1-route-engine.md) |
 | Wave 1 | **P2-S2** `[REP-03]` | GPT / Codex | `feat/p2-kansai-fares` | `E:\Workteree\SENKIRO\p2-kansai-fares` | `packages/fare-engine/**`；`docs/dispatch/reports/p2-s2-kansai-fares.md`；CR-01 特批：`packages/contracts/src/fare.ts`、`packages/contracts/src/route-worker.ts`、`packages/contracts/tests/surcharge-tiers.test.ts`（仅限 §6.5 范围） | ✅ 已合并验收（`19e738e`；Osaka Metro 兜底补丁已合入 `cb88a69`，全仓 921/921） | [brief](./p2-s2-kansai-fares-brief.md) · [报告](../reports/p2-s2-kansai-fares.md) |
 | Wave 1 | **P2-S3** | Claude | `feat/p2-route-ui` | `E:\Workteree\SENKIRO\p2-route-ui` | `apps/web/**`（Worker 入口文件除外，见 brief）；`packages/ui-kit/**`；`packages/station-3d/**`（`package.json` 与 `src/route-core.ts` 除外）；`pnpm-lock.yaml`（仅自身依赖）；`docs/dispatch/reports/p2-s3-route-ui.md` | ✅ 已合并验收（`bd9526c`，全仓 738/738 + E2E 91/91） | [brief](./p2-s3-route-ui-brief.md) · [报告](../reports/p2-s3-route-ui.md) |
-| Wave 2 | **P2-W2** | GPT / Codex（2026-12-02 重置后改派） | `feat/p2-w2-exit-gate` | `E:\Workteree\SENKIRO\p2-w2-exit-gate` | `apps/web/**`；`packages/local-db/**`（仅 §3 第 1 项）；Wave 1 各包的缺陷修复须主控逐项特批；`pnpm-lock.yaml`；`docs/dispatch/reports/p2-w2-exit-gate.md` | 🟢 前置已齐备，待建工作树开工（细化指南已定稿） | [brief](./p2-w2-exit-gate-brief.md) |
+| Wave 2 | **P2-W2** | GPT / Codex（2026-12-02 重置后改派） | `feat/p2-w2-exit-gate` | `E:\Workteree\SENKIRO\p2-w2-exit-gate` | `apps/web/**`；`packages/local-db/**`（仅 §3 第 1 项）；Wave 1 各包的缺陷修复须主控逐项特批；`pnpm-lock.yaml`；`docs/dispatch/reports/p2-w2-exit-gate.md` | ✅ 已合并验收（`6734e52`，全仓 947/947 + 四浏览器 E2E 126/126） | [brief](./p2-w2-exit-gate-brief.md) · [报告](../reports/p2-w2-exit-gate.md) |
 | 支线（不阻断 Gate 2） | **OPS-VIZ** | GPT / Codex | `feat/ops-workflow-atlas` | `E:\Workteree\SENKIRO\ops-workflow-atlas` | `docs/status/workflow-atlas.html`；`docs/status/workflow-atlas/**`；`docs/dispatch/reports/ops-workflow-atlas.md`（不改 `PROJECT_STATUS.md` / `project-status.json` / `dashboard.html`） | ✅ 已合并验收（R2 `b6a2259`，离线 `file://` 零碰撞 / 356 Git 对象零漂移） | [brief](./ops-workflow-atlas-brief.md) · [报告](../reports/ops-workflow-atlas.md) · [指令盤](../../status/workflow-atlas.html) |
 
 > **模型安排（2026-11-30）**：Gemini 本周已无额度，Phase 2 不派 Gemini。Codex 承担 `P2-W0`、`P2-D1`、`P2-S1`、`P2-S2`，同一时间最多开两个 Codex 窗口：Wave 0 为 `P2-W0` + `P2-D1`；`P2-W0` 合入后开 `P2-S1`（`P2-D1` 继续）；`P2-D1` 交付后再开 `P2-S2`（若 Codex 余量充足可提前并行）。Claude 承担 `P2-S3`、`P2-W2` 与主控，`P2-S3` 在 `P2-W0` 合入后即开。
@@ -224,3 +224,40 @@ git -C "E:\SENKIRO" worktree add -b feat/p2-route-ui "E:\Workteree\SENKIRO\p2-ro
   - `node docs/status/workflow-atlas/build-atlas.mjs --check` 退出 0：核验 22 单元、**356 个 Git 对象**、**44 份归档文档**、11 包、940 Vitest、91 E2E，双产物零漂移；
   - `node docs/status/workflow-atlas/verify-ui.mjs` 退出 0：Chromium `file://` 离线零 `console.error` / `pageerror`、零 HTTP(S) 请求，双主题双视口 22 个列车标签及附加标签零碰撞、4 抽屉 / 1 道岔 / 剪贴板 / 定时与减弱动态回放 / 4 锁闭切面全过并产出 11 张截图；
   - `TURBO_FORCE=true` `pnpm check`（Biome 421 文件 0 错 0 警 + 11/11 typecheck）与 `pnpm build`（11/11）通过；`TURBO_FORCE=true pnpm exec turbo run test --concurrency=2` 19/19 任务 **940/940** 通过（首次默认并发运行因 `P2-W2` 同时占机导致 `station-3d` `floor-column.test.ts` 5000ms 超时偶发波动，限流 `--concurrency=2` 全绿）。
+
+### 6.15 `P2-W2` 合入核验（2026-12-02 · 主控 Gemini）
+
+- 合入点 `6734e52`（`--no-ff`，来源 `feat/p2-w2-exit-gate@ae2ec36`，基于 `a87e51e`）。8 个非 merge 提交（`dba13b7`..`ae2ec36`，含按规程 95% 配额暂停节点 `ebeb571`）均带项目署名行；全部 27 个改动路径严格落在 `ownedPaths` 内（`apps/web/**`、`packages/local-db/**`、`pnpm-lock.yaml` 只增 3 个内部工作区包 link、`docs/dispatch/reports/p2-w2-exit-gate.md`），与同期 `OPS-VIZ` 改动路径 100% 零交集，无二进制与外部依赖新增，24 张深浅色截图保留于忽略目录。
+- 抽查：
+  1. `apps/web/src/workers/route.worker.ts` 仅在 `region === 'kansai'` 时懒加载 `@senkiro/data-kansai` 与 `@senkiro/data-kansai/route`，注入 `calculateItineraryFare` / `calculateFareQuote` 且不引入任何演示夹具；`apps/web/src/slots/registry.ts` 保持 `lazyPreviewRouteService() ?? publishedRouteService` 优先序并以 `() => import('@senkiro/data-kansai/route').then((m) => m.kansaiRouteNetwork.areas)` 供给商圈目录；
+  2. `apps/web/src/features/route/route-query.ts` 对商圈端点设 `maxItineraries: 12`（其余保持 `8`）；`AreaComparison.tsx` 在真实数据商圈结果上并排呈现 JR 新快速 / 阪急 / 京阪 / 东海道新干线四类代表实际起终站、耗时、班距与费用；`AppShell` / `RouteResults` 宽屏支持方案与站内导览左右分栏；
+  3. `apps/web/src/features/route/ride-draft.ts` 纯函数 `itineraryToRideDrafts` 无随机性与时间戳、空区段按 `'missing-segments'` 诚实跳过、换乘方案分腿票价留空 `null`；
+  4. `packages/local-db/src/sqlite.worker.ts` 仅在 `installOpfsSAHPoolVfs` 执行期间局部过滤 `senkiro-journey-sahpool:` 的 `'pool-busy'` 预期占用日志并 `finally` 还原 `console.error`，同步移除了 `exit-gate-1.spec.ts` 第 654 行的对应控制台豁免。
+- 主控在 `6734e52` 以 `TURBO_FORCE=true` 清缓存实跑全量验证：
+  - `pnpm check`：Biome **429 文件 0 错 0 警**，**11/11** `typecheck`（0 缓存）；
+  - `pnpm build`：**11/11** 构建通过（`dist/assets/index-8rmTEeKW.js` 580.78 kB / **186.12 kB gzip**，Playwright `bundle.spec.ts` 实测入口 + 静态依赖 **180.0 kB gzip**）；
+  - `VITEST_MAX_WORKERS=1 pnpm exec turbo run test --concurrency=2`：**21/21** 任务（0 缓存），88 个测试文件 / **947/947** 通过（`@senkiro/web` 167、`@senkiro/local-db` 30、`@senkiro/route-engine` 47、`@senkiro/fare-engine` 221、`@senkiro/data-kansai` 66、`@senkiro/station-3d` 139 等）；
+  - `pnpm --filter @senkiro/route-engine bench`（i9-13900HX，864 站合成网络）：索引构建 **63.86 ms**（< 500）、单站 p95 **2.40 ms**（< 25）、商圈 p95 **57.21 ms**（< 100）；
+  - `SENKIRO_RAW_DIR=E:\SENKIRO\.local-raw-backup\a-tokyo-atlas-fare\raw pnpm --filter @senkiro/data-kansai data:build`：退出 0 且 `git status --short` 无变化（16 项产物零漂移）；
+  - `SENKIRO_E2E_PORT=27435 pnpm --filter @senkiro/web test:e2e`：11.2 分钟退出 0，四项目 **126/126** 全绿（`chromium` 63、`chromium-software` 9、`firefox` 27、`webkit` 27，含 Exit Gate 2 **34/34**），24 张深浅色截图逐张目视复核通过。
+
+### 6.16 Exit Gate 2 逐项判定（规范 §8 八项全通过）
+
+| 规范 §8 标准 | 判定与主控复核证据 |
+| --- | --- |
+| 1 · 全仓工程与编译 | **✅ 通过** — `TURBO_FORCE=true` Biome 429 文件 0 错 0 警，11/11 `typecheck` / `build`，Vitest 947/947，`@senkiro/route-engine` 纳入 Turborepo。 |
+| 2 · 多社商圈路由、防走错提示、四排序与性能 | **✅ 通过** — `osaka-umeda` → `kyoto-shijo` / `kyoto-station` 真实数据各返回 12 条且同屏呈现 JR 新快速 / 阪急 / 京阪 / 东海道新干线四类方案与 `endpoint-differs` 提示；4 种排序全过；`bench` 63.86 / 2.40 / 57.21 ms。 |
+| 3 · 四组直通与可展开费用拆解树 | **✅ 通过** — 阪急↔堺筋线（¥530）、近铁↔乌丸线（¥760）、京阪京津↔东西线（¥470）、阪神↔近铁（¥700）各 0 换乘单段跨社，拆解树分段明晰、展开见条文号/官方链接/生效期。 |
+| 4 · 黄金运价、独立抽查与座席切换 | **✅ 通过** — 132 例黄金对账（110 `OK` + 22 拒绝）全过；跨模型主控（Gemini）独立复核 12 例与官方金额 12/12 一致（§6.13）；京阪 Premium Car（490↔990）与新干线纸票自由↔指定席（1450↔3080）切换重算全过；Tickets 实站报价通过。 |
+| 5 · 梅田 / 京都站内 3D/2D 跳转 | **✅ 通过** — 梅田（JR 7·8 → 阪急 1 号，标准模式）与京都（JR 4·5 → 乌丸线 1·2 号，无台阶 `step_free` 模式）在硬件 GPU 与 SwiftShader 均一键预填打开 `<StationExplorer />` 并闭环返回保留 `plan`。 |
+| 6 · 诚实性铁律 | **✅ 通过** — 无 `\d{1,2}:\d{2}` 钟点时刻、换乘预留标「估算」、未核实班距标未知、新干线 IC 返回 `UNSUPPORTED`、阪神快速急行复线歧义返回 `MISSING_DATA` 且无金额、关东规划诚实提示不支持、双标签页 OPFS 回退控制台零红字报错。 |
+| 7 · 四浏览器 E2E 与分包预算 | **✅ 通过** — `chromium` 63 / `chromium-software` 9 / `firefox` 27 / `webkit` 27 合计 126/126；入口 + 静态依赖 **180.0 kB gzip**（≤ 200 kB），路由/运价/路由数据隔离在 Worker 与懒加载块内。 |
+| 8 · Phase 3 乘车记录衔接纯函数 | **✅ 通过** — `itineraryToRideDrafts` 在真实路线与运价引擎输出上通过单段、多段换乘与空区段跳过（`'missing-segments'`）3 项单测，无落库无随机性。 |
+
+### 6.17 Phase 2 结项与移交 Phase 3 及以后的事项
+
+1. **`LocalDb` 探针合成行排除防线（转 Phase 3 `P3-S1` 硬门槛）**：`apps/web/src/slots/adapters/local-db-probe.tsx` 写入真实 `ride_records` 表的探针自检行带 `provenance.dataNature = 'synthetic'`；Phase 3 `packages/journey-store` 四维统计 SQL **必须默认排除合成行**，并在规范 `04` 与 `P3-S1` 派单书列为必测反例。
+2. **Osaka Metro 44 段 `operatingKm: null` 完乘统计口径（转 `04-phase3-journey-ticket-spec.md`）**：继续严禁编造假营业キロ，须在规范中区分「已乘区段数占比」与「已知营业キロ完成率（分母仅统计 `operatingKm !== null` 区段）」。
+3. **非阻塞存量待办（后续独立单元按需安排）**：Phase 1 §5.8-3/6 遗留的 `[REP-01]` 新宿登记线路收敛 `hub-lines`、三枢纽逐条事实核查与关西非覆盖集站点三语；默认分支 GitHub 提示的 2 个 Dependabot 依赖告警。
+4. **`OPS-VIZ` 顺手更新**：后续在 `docs/status/workflow-atlas/atlas-sources.mjs` 中补入 `P2-W2`（`6734e52`）与 `Exit Gate 2 → main` SHA，即可在运行图上点亮 Phase 2 全部 7 车与第三盏绿灯。
+5. **工作树与交接**：Phase 2 已合入工作树保留在本地，待征得 Morii 同意后再清理；Phase 3 总控交接书已发布于 [docs/dispatch/phase-3/P3-COORD-HANDOFF.md](../phase-3/P3-COORD-HANDOFF.md)。

@@ -2,26 +2,25 @@
   "schema_version": "1.1",
   "project_id": "senkiro.main",
   "project_name": "SENKIRO",
-  "snapshot_at": "2026-12-02T21:46:00+08:00",
+  "snapshot_at": "2026-12-02T23:32:00+08:00",
   "source": {
     "branch": "integration/phase-2",
     "base_main_sha": "cca0715",
-    "integration_sha": "b6a2259",
+    "integration_sha": "6734e52",
     "tests_rerun": true,
     "basis": [
-      "integration/phase-2@b6a2259（OPS-VIZ R2 合入后）主控 TURBO_FORCE=true 复跑：Biome 421 文件 0 错 0 警，11 个项目 typecheck / build 通过，turbo run test --concurrency=2 19/19 任务 Vitest 940/940（86 测试文件）",
-      "OPS-VIZ 核验：build-atlas.mjs --check 通过（356 个 Git 对象、44 份文档零漂移）；Chromium file:// 离线 verify-ui.mjs 通过（零报错、零请求、22 单元零碰撞、11 张截图复核）",
-      "data:build（SENKIRO_RAW_DIR 只读验证，0d15691）退出 0，16 项既有生成物零变化；真实数据探针验证梅田→京都四条/京都站各返回 12 条方案且均覆盖 JR 新快速、阪急、京阪、东海道新干线四类方案",
-      "route-engine 合成基准（864 站）最近一次为 9976cce：索引构建 38.18 ms、单站 p95 1.25 ms、商圈 p95 10.82 ms（达标 §3.5）",
-      "E2E 最近一次为 P2-S3 合入时的 91/91（bd9526c）；本轮未改业务代码"
+      "integration/phase-2@6734e52（P2-W2 合入后）主控 TURBO_FORCE=true 复跑：Biome 429 文件 0 错 0 警，11 个项目 typecheck / build 通过，Vitest 947/947（88 测试文件，web 167，local-db 30）",
+      "Playwright Exit Gate 2 四浏览器全绿：chromium 63 + chromium-software 9 + firefox 27 + webkit 27 = 126/126（11.2m，Exit Gate 2 34/34）；入口 + 静态依赖 180.0 kB gzip",
+      "route-engine 合成基准（864 站）实测：索引构建 63.86 ms、单站 p95 2.40 ms、商圈 p95 57.21 ms（达标 §3.5 上限 500 / 25 / 100 ms）；data:build 只读验证 16 项产物零变化",
+      "OPS-VIZ 核验：build-atlas.mjs --check 通过（357 个 Git 对象、44 份文档零漂移）；P2-W2 24 张深浅色截图及 OPS-VIZ 11 张截图全部目视通过"
     ]
   },
   "reporter": {
     "agent": "gemini",
-    "note": "Chief Coordinator (P2-Coord) — took over from Claude on 2026-12-01"
+    "note": "Chief Coordinator (P2-Coord) — closed Phase 2 Exit Gate 2 and handed off to Phase 3"
   },
-  "stage": "phase_2_wave_2_ready",
-  "summary": "Phase 2 前 6/7 单元与支线 OPS-VIZ Round 2 総合指令盤已全部合入（integration/phase-2@b6a2259，940/940），跨模型主控已独立复核 12 例黄金运价官方金额，待 Codex 完成收官单元 P2-W2。",
+  "stage": "phase_2_completed",
+  "summary": "Phase 2（7/7 单元 + OPS-VIZ 支线）已全部验收合入并并入 main（947/947 单测、126/126 四浏览器 E2E、12 例黄金运价独立复核），Phase 3 总控交接书已就绪。",
   "overall_progress": null,
   "milestones": [
     {
@@ -191,41 +190,41 @@
     },
     {
       "id": "exit_gate_2",
-      "title": "Wave 2 (P2-W2)：Worker 接线、真实数据联调与 Exit Gate 2",
-      "status": "todo",
-      "evidence_level": "none",
+      "title": "Wave 2 (P2-W2)：Worker 接线、真实数据联调、Phase 3 乘车草稿与 Exit Gate 2（126/126 E2E）",
+      "status": "done",
+      "evidence_level": "verified_test",
       "evidence_refs": [
-        "docs/dispatch/phase-2/p2-w2-exit-gate-brief.md",
-        "docs/03-phase2-route-fare-spec.md"
+        "docs/dispatch/reports/p2-w2-exit-gate.md",
+        "docs/dispatch/phase-2/README.md"
       ],
-      "human_acceptance": "pending"
+      "human_acceptance": "done"
     }
   ],
   "blockers": [],
   "next_actions": [
     {
-      "id": "w2_dispatch",
-      "title": "建工作树 E:\\Workteree\\SENKIRO\\p2-w2-exit-gate 并由 Codex 按细化指南（p2-w2-exit-gate-brief.md）执行 P2-W2",
+      "id": "phase3_kickoff",
+      "title": "启动 Phase 3（P3-Coord）：基于 origin/main 挂载 integration/phase-3，撰写规范 04 与派单书（含 P3-W0 / S1–S3 / W2）",
       "priority": "P0",
-      "result": "完成 Worker 接线、真实数据联调、深浅色截图门槛与 Exit Gate 2 多浏览器 E2E。"
-    },
-    {
-      "id": "rep01_backlog",
-      "title": "京都未核实事实、梅田 / 新宿逐条事实核查、新宿登记线路（Phase 1 §5.8-3/6）",
-      "priority": "P2",
-      "result": "后续 [REP-01] 数据任务，不阻断 Phase 2。"
+      "result": "跑通「查线 → 规划比价 → 实乘记录 → SQLite 足迹与地图点亮 → 纪念车票」Web MVP 北极星闭环。"
     },
     {
       "id": "probe_synthetic_rides",
-      "title": "LocalDb 探针自检行（dataNature=synthetic）写入真实 ride_records；Phase 3 journey-store 统计须排除合成行",
+      "title": "LocalDb 探针自检行（dataNature=synthetic）写入真实 ride_records；Phase 3 journey-store 统计须默认排除合成行",
+      "priority": "P1",
+      "result": "作为 Phase 3 P3-S1 必测反例；同时明确 Osaka Metro 44 段 operatingKm=null 的营业里程统计口径。"
+    },
+    {
+      "id": "rep01_backlog",
+      "title": "京都未核实事实、梅田 / 新宿逐条事实核查、新宿登记线路（Phase 1 §5.8-3/6）与默认分支 Dependabot 升级",
       "priority": "P2",
-      "result": "保留写入 Phase 3 P3-S1 派单书必测反例。"
+      "result": "后续独立单元按需安排，不阻断 Phase 3 Web MVP。"
     }
   ],
   "needs_morii": [
     {
-      "id": "w2_worktree_dispatch",
-      "decision": "在 E:\\Workteree\\SENKIRO\\p2-w2-exit-gate 完成收官单元 P2-W2 后交主控执行 Exit Gate 2 终验。"
+      "id": "pull_main_and_start_p3",
+      "decision": "在 E:\\SENKIRO 执行 git pull --ff-only 同步 main，确认后清理已合入的 Phase 2 工作树，并用 docs/dispatch/phase-3/P3-COORD-HANDOFF.md 开启 Phase 3。"
     }
   ],
   "decisions": [
@@ -361,6 +360,26 @@
       "refs": [
         "docs/dispatch/phase-2/README.md",
         "docs/dispatch/phase-2/p2-w2-exit-gate-brief.md"
+      ]
+    },
+    {
+      "id": "golden_spot_check_cross_model",
+      "date": "2026-12-02",
+      "by": "morii",
+      "decision": "授权由跨模型独立主控 P2-Coord（Gemini，独立于 P2-S2 Codex）对照各社官网资料独立复核 12 条代表黄金运价用例（12/12 一致）。",
+      "refs": [
+        "docs/dispatch/phase-2/README.md"
+      ]
+    },
+    {
+      "id": "exit_gate_2_passed",
+      "date": "2026-12-02",
+      "by": "coordinator",
+      "decision": "Exit Gate 2 八项全部通过（947/947 单测、126/126 四浏览器 E2E、入口 180.0 kB gzip、基准 63.86/2.40/57.21 ms、data:build 零变化、24 张深浅色截图目视），以 --no-ff 并入 main。",
+      "refs": [
+        "docs/dispatch/phase-2/README.md",
+        "docs/dispatch/reports/p2-w2-exit-gate.md",
+        "docs/dispatch/phase-3/P3-COORD-HANDOFF.md"
       ]
     }
   ]
