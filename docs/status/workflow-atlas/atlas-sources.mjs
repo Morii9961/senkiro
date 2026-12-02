@@ -36,14 +36,14 @@ export const phases = [
   ] },
   { phase: 2, title: 'Route + Tickets Core', units: [
     ['Coord', '发布契约与主控接力', ['Claude', 'Gemini'], 'coord', [], {
-      coords: ['cdf45a0', 'c586b90', 'a4cf86c', '983073e', '6ee0bcf', '11356f1', 'b763646', '7115037', 'c52cfa7', '5d77039', '2dc6008', '2b84658', '5cbb642', 'fde8fc4', '8c98e6c', 'e84f659'],
+      coords: ['cdf45a0', 'c586b90', 'a4cf86c', '983073e', '6ee0bcf', '11356f1', 'b763646', '7115037', 'c52cfa7', '5d77039', '2dc6008', '2b84658', '5cbb642', 'fde8fc4', '8c98e6c', 'e84f659', 'a87e51e'],
       state: 'coord-running', decisionIds: ['phase2_wave0_decisions', 'phase2_model_assignment', 'wave1_all_parallel', 'coord_to_gemini'], extras: [[coordHandoff, '主控交接书']],
       relay: 'Claude 周额度将尽，按主控交接书交给 Gemini。',
     }],
     ['W0', '路由、频率与 Worker 契约', ['Codex'], 'contract', [['76fd655', 'Wave 0 合入']]],
-    ['D1', '关西营业キロ、时刻与三语', ['Codex', 'Gemini'], 'parallel-4', [['3a58591', 'M1 营业キロ先行合入'], ['d163027', 'M2 / M3 数据合入']], {
-      state: 'partial', nextCrew: 'Codex', launch: 'a4cf86c', decisionIds: ['d1_m0_rulings', 'd1_m1_residual_nulls', 'through_boundary_handover', 'codex_quota_reset_w2'],
-      relay: 'Codex 完成 M0/M1 与 M2 初版，Gemini 完成 M2/M3，M3.1 已改派 Codex。',
+    ['D1', '关西营业キロ、时刻与三语', ['Codex', 'Gemini', 'Codex'], 'parallel-4', [['3a58591', 'M1 营业キロ先行合入'], ['d163027', 'M2 / M3 数据合入'], ['0d15691', 'M3.1 真实数据联调']], {
+      milestoneRefs: [['M3.1', '1aca694']], launch: 'a4cf86c', decisionIds: ['d1_m0_rulings', 'd1_m1_residual_nulls', 'through_boundary_handover', 'codex_quota_reset_w2'],
+      relay: 'Codex 完成 M0/M1 与 M2 初版，Gemini 完成 M2/M3，Codex 接手 M3.1 并完成真实数据联调。',
     }],
     ['S1', 'RAPTOR 路由与直通边界', ['Codex', 'Gemini'], 'parallel-1', [['ca83558', 'M1–M3 路由引擎'], ['9976cce', 'M4 直通边界交接']], {
       milestoneRefs: [['M1', '58aee38'], ['M2', 'f8ee5aa'], ['M3', '38d5851']], decisionIds: ['s1_service_day_ruling', 'through_boundary_handover'], relay: 'Codex 实现 M1–M3，Gemini 执行 M4。',
@@ -53,8 +53,8 @@ export const phases = [
     }],
     ['S3', '方案比较、费用拆解与换乘', ['Claude'], 'parallel-3', [['bd9526c', 'Route / Tickets UI 合入']]],
     ['W2', 'Exit Gate 2 收官联调', ['Codex'], 'exit', [], {
-      state: 'waiting', decisionIds: ['w2_model_gemini', 'codex_quota_reset_w2'],
-      decision: '已定稿 S0–S5 细化指南，待 P2-D1 M3.1 补丁先合入后开工。',
+      state: 'ready', decisionIds: ['w2_model_gemini', 'codex_quota_reset_w2'],
+      decision: 'P2-D1 M3.1 已合入。S0–S5 前置齐备，验收仍待执行。',
     }],
   ] },
 ];
@@ -76,6 +76,7 @@ export const validationPoints = [
   ['P2-S2', '19e738e', 2, /主控在 .*TURBO_FORCE.*913\/913/],
   ['P2-S1', '9976cce', 2, /主控在 .*TURBO_FORCE.*920\/920/],
   ['P2-S2', 'cb88a69', 2, /主控在 .*TURBO_FORCE.*921\/921/],
+  ['P2-D1', '0d15691', 2, /主控在 .*TURBO_FORCE.*940\/940/],
   ['P2-D1', 'd163027', 2, /主控在 .*TURBO_FORCE.*932\/932/],
 ];
 
@@ -101,7 +102,7 @@ export const sectionRefs = {
   'P1-S3': [[1, /^### 5\.5 /]],
   'P1-W2': [[1, /^### 5\.7 /], [1, /^### 5\.8 /]],
   'P2-W0': [[2, /^### 6\.1 /]],
-  'P2-D1': [[2, /^### 6\.12 /]],
+  'P2-D1': [[2, /^### 6\.12 /], [2, /^### 6\.13 /]],
   'P2-S1': [[2, /^### 6\.10 /]],
   'P2-S2': [[2, /^### 6\.5 /], [2, /^### 6\.11 /]],
   'P2-S3': [[2, /^### 6\.7 /]],

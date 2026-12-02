@@ -129,8 +129,6 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
 .svg-event-label.open { fill: var(--signal); }
 .svg-hit { fill: transparent; stroke: transparent; }
 .svg-unit, .svg-merge, .svg-stop-action { cursor: pointer; outline: none; }
-.svg-unit:hover .svg-hit, .svg-unit:focus-visible .svg-hit { fill: var(--panel); stroke: var(--active); }
-.svg-unit.is-match .svg-hit { stroke: var(--active); }
 .svg-unit.is-future .svg-caption { fill: var(--quiet); }
 .svg-route { stroke: var(--crew, var(--quiet)); stroke-width: 3.2; fill: none; stroke-linecap: round; pointer-events: none; }
 .svg-route.alert { stroke: var(--red); stroke-dasharray: 3 3; }
@@ -143,7 +141,6 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
 .svg-merge-dot { stroke: var(--signal); fill: var(--well); stroke-width: 1.4; }
 .svg-merge:hover .svg-merge-dot, .svg-merge:focus-visible .svg-merge-dot { fill: var(--signal); }
 .svg-merge-dot.grant { stroke: var(--amber); }
-.svg-merge-dot.gate { fill: var(--signal); }
 .svg-unit .is-muted, .svg-turn.is-muted, .svg-merge.is-muted, .svg-unit.is-muted { opacity: .29; }
 .svg-future-line { fill: none; stroke: var(--strong-line); stroke-width: 1.5; stroke-dasharray: 5 5; }
 .board-footer { display: flex; justify-content: space-between; gap: 8px 15px; flex-wrap: wrap; padding: 10px 16px; color: var(--quiet); font-size: 11px; }
@@ -284,6 +281,111 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
   .matrix-controls { padding: 10px 12px; }
   .protocol-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* CTC readout, signal hardware and analogue print stock. */
+:root { --signal-case: #293744; --grid-tick: #344252; --switch-halo: var(--well); }
+:root[data-theme="light"] {
+  --codex: #146e91;
+  --claude: #a34b34;
+  --gemini: #5155a4;
+  --signal-case: #e7deca;
+  --grid-tick: #cfc2a7;
+  --mincho: "Yu Mincho", "Hiragino Mincho ProN", "Songti SC", serif;
+}
+:root[data-theme="light"] body {
+  background: repeating-linear-gradient(0deg, #aa9f7e0b 0 1px, transparent 1px 5px), var(--bg);
+}
+:root[data-theme="light"] h1,
+:root[data-theme="light"] .drawer h2,
+:root[data-theme="light"] .panel-head h2,
+:root[data-theme="light"] .svg-phase-label { font-family: var(--mincho); }
+.mast { gap: 22px; padding-bottom: 16px; }
+.mast-side { gap: 10px; }
+.mast-actions { display: flex; align-items: center; gap: 9px; }
+.global-metrics {
+  display: grid; grid-template-columns: repeat(6, minmax(70px, 1fr));
+  border: 1px solid var(--strong-line); border-radius: 5px; background: var(--line); gap: 1px; overflow: hidden;
+}
+.global-metrics > div { display: grid; gap: 2px; padding: 5px 9px 7px; background: var(--well); }
+.global-metrics span { color: var(--muted); font-size: 10px; white-space: nowrap; }
+.global-metrics b { color: var(--active); font: 700 21px/1.15 var(--mono); font-variant-numeric: tabular-nums; }
+:root[data-theme="light"] .global-metrics b { font-family: var(--mincho); font-weight: 800; }
+.diagram-frame { position: relative; }
+.svg-grid.minor { stroke: var(--line); stroke-opacity: .64; stroke-width: .6; }
+.svg-grid.major { stroke: var(--grid-tick); stroke-width: .95; }
+.svg-base { stroke-width: 1.35; }
+.svg-halo { fill: none; stroke: var(--switch-halo); stroke-width: 5.5; stroke-linecap: round; }
+.svg-switch, .svg-lab-link, .svg-feeder-line { fill: none; stroke-linecap: round; }
+.svg-switch { stroke-width: 1.65; opacity: .87; }
+.svg-lab-link { stroke: var(--active); stroke-width: 1.65; stroke-dasharray: none; opacity: .88; }
+.svg-feeder-line { stroke: var(--grid-tick); stroke-width: 1.65; }
+.svg-feeder.is-muted, .svg-feeder.replay-off { opacity: .27; }
+.svg-unit:hover .svg-hit, .svg-unit:focus-visible .svg-hit {
+  fill: color-mix(in srgb, var(--active) 11%, transparent); stroke: transparent;
+}
+.svg-unit:focus-visible .svg-unit-label { text-decoration: underline; }
+.svg-unit.is-match .svg-hit {
+  fill: color-mix(in srgb, var(--active) 17%, transparent); stroke: transparent;
+  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--active) 35%, transparent));
+}
+.svg-unit.is-match .svg-route { stroke-width: 4.6; }
+.svg-unit.is-match .svg-unit-label { fill: var(--active); }
+.svg-merge:focus-visible .svg-hit { stroke: var(--active); }
+.svg-signal-mast { stroke: var(--strong-line); stroke-width: 2; }
+.svg-signal-head, .svg-gate-plate { fill: var(--signal-case); stroke: var(--strong-line); stroke-width: 1; }
+.svg-signal-green, .svg-signal-amber { fill: var(--well); }
+.svg-gate.is-open .svg-signal-green { fill: var(--signal); }
+.svg-gate.is-hold .svg-signal-amber { fill: var(--amber); }
+.svg-gate-label { fill: var(--text); font: 700 8.5px var(--mono); pointer-events: none; }
+.svg-gate.is-hold .svg-gate-label { fill: var(--amber); }
+.signals .legend-gate { width: 8px; height: 12px; border-radius: 3px; background: var(--signal); border: 2px solid var(--strong-line); }
+#train-tooltip {
+  position: absolute; z-index: 2; pointer-events: none; width: min(252px, calc(100% - 14px)); padding: 9px 11px;
+  border-radius: 6px; border: 1px solid var(--strong-line); border-left: 3px solid var(--active);
+  background: var(--panel); color: var(--text); box-shadow: 0 6px 17px #0f141a45;
+  font-size: 11px; line-height: 1.45;
+}
+#train-tooltip strong { font-size: 12px; display: block; margin-bottom: 3px; }
+#train-tooltip p { color: var(--muted); }
+#train-tooltip small { color: var(--active); }
+.tip-stat { display: flex; justify-content: space-between; gap: 6px; font-family: var(--mono); padding: 4px 0; }
+.scrubber-track #replay-auto { min-width: 112px; font: 700 12px/1 var(--sans); white-space: nowrap; color: var(--active); }
+#replay-auto[aria-pressed="true"], #show-package {
+  border-color: var(--strong-line); background: color-mix(in srgb, var(--active) 11%, var(--well));
+}
+#show-package { color: var(--active); }
+.tag.ready { color: var(--amber); }
+.sha-chip {
+  display: inline-flex; align-items: center; margin: 2px 6px 2px 0; gap: 4px;
+  padding: 2px 2px 2px 7px; border-radius: 5px; border: 1px solid var(--line); background: var(--well);
+}
+.sha-chip code, .detail-list .sha-chip code { display: inline; color: var(--active); margin: 0; font: 700 12px var(--mono); }
+.sha-chip button { min-height: 22px; padding: 0 5px; font-size: 10px; color: var(--muted); }
+.sha-chip button.copied { color: var(--signal); }
+.copy-buffer { position: fixed; left: -200vw; top: 0; }
+.station-timeline { list-style: none; padding: 0 0 0 17px; margin: 8px 0 0 4px; border-left: 2px solid var(--strong-line); }
+.station-timeline li { position: relative; padding: 4px 0 13px; }
+.station-timeline li::before {
+  content: ""; position: absolute; top: 10px; left: -23px; width: 10px; height: 10px;
+  border-radius: 50%; border: 2px solid var(--panel); background: var(--active);
+}
+.station-timeline li:has(.waiting)::before { background: var(--panel); border-color: var(--quiet); }
+.station-timeline li:last-child { padding-bottom: 0; }
+.station-shas:empty { display: none; }
+.site-footer nav { display: flex; gap: 5px 15px; flex-wrap: wrap; }
+@media (max-width: 850px) {
+  .mast { flex-wrap: wrap; }
+  .mast-side { justify-items: start; }
+}
+@media (max-width: 570px) {
+  .mast { padding-bottom: 12px; }
+  .mast-side { display: block; }
+  .global-metrics { width: 100%; margin-top: 9px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .global-metrics > div { padding: 4px 8px 5px; }
+  .global-metrics b { font-size: 16px; }
+  .scrubber-track { gap: 5px; }
+  .scrubber-track #replay-auto { min-width: 96px; padding-inline: 6px; }
+}
   </style>
 </head>
 <body>
@@ -295,8 +397,11 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
         <p class="subtitle"><span lang="ja">列車運行図表</span> <span class="sep">/</span> 从原型到主线的协作归档</p>
       </div>
       <div class="mast-side">
-        <button id="theme" type="button" class="theme" aria-pressed="false"><span class="theme-icon" aria-hidden="true">◐</span><span>和纸浅色</span></button>
-        <div class="gate-strip" id="gates" aria-label="阶段验收信号"></div>
+        <div class="mast-actions">
+          <button id="theme" type="button" class="theme" aria-pressed="false"><span class="theme-icon" aria-hidden="true">◐</span><span>和纸浅色</span></button>
+          <div class="gate-strip" id="gates" aria-label="阶段验收信号"></div>
+        </div>
+        <div id="global-metrics" class="global-metrics" aria-label="全局调度与验收读数"></div>
       </div>
     </header>
 
@@ -338,11 +443,15 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
           </ul>
         </header>
         <p class="mobile-hint">横滑查看相邻闭塞区间，也可点选上方阶段。</p>
-        <div id="board-scroll" class="diagram-scroll" tabindex="0" aria-label="可横向滚动的运行图"></div>
+        <div class="diagram-frame">
+          <div id="board-scroll" class="diagram-scroll" tabindex="0" aria-label="可横向滚动的运行图"></div>
+          <div id="train-tooltip" role="tooltip" hidden></div>
+        </div>
         <footer class="board-footer">
           <ul class="signals" aria-label="运行图图例">
             <li><i class="legend-stop"></i>里程碑</li>
             <li><i class="legend-merge"></i>核验合入</li>
+            <li><i class="legend-gate"></i>阶段验收</li>
             <li><i class="legend-relay"></i>司乘交代</li>
             <li><i class="legend-planned"></i>待开通</li>
           </ul>
@@ -360,7 +469,8 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
         <div class="scrubber">
           <div class="scrubber-track"><button type="button" id="replay-prev" aria-label="上一个合入点">‹</button>
             <input type="range" id="replay" min="0" step="1" aria-label="历史回放">
-            <button type="button" id="replay-next" aria-label="下一个合入点">›</button></div>
+            <button type="button" id="replay-next" aria-label="下一个合入点">›</button>
+            <button type="button" id="replay-auto" aria-pressed="false">▶ 自动回放</button></div>
           <div id="replay-label" aria-live="polite"></div>
           <div id="replay-packages" class="package-chips" aria-label="该时点已加入的工作区包"></div>
         </div>
@@ -371,6 +481,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       <header class="panel-head"><div><h2 id="matrix-title">連動鎖閉表 <span class="en">/ INTERLOCKING MATRIX</span></h2><p>按并行切面查看独占白名单、只读依赖与单文件特批。</p></div></header>
       <div class="matrix-controls">
         <div id="matrix-slices" class="phase-control" aria-label="并行切面"></div>
+        <button type="button" id="show-package" hidden>在运行图中查看 ↗</button>
         <button type="button" id="clear-package" hidden>清除包追踪 ×</button>
       </div>
       <div class="matrix-scroll" tabindex="0" aria-label="可横向滚动的锁闭表" id="matrix-table"></div>
@@ -382,18 +493,19 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       <div class="protocol-content"><h3>并行隔离五大铁律</h3><ol id="protocol-rules"></ol><p id="protocol-source"></p></div>
     </section>
 
-    <footer class="site-footer"><span>Git 与调度归档 <code id="snapshot"></code></span><a href="project-status.json">打开状态快照 ↗</a></footer>
+    <footer class="site-footer"><span>Git 与调度归档 <code id="snapshot"></code></span><nav aria-label="相关归档"><a href="dashboard.html">项目仪表盘 ↗</a><a href="project-status.json">状态快照 ↗</a><a href="../dispatch/phase-2/README.md">Phase 2 调度归档 ↗</a></nav></footer>
   </main>
   <dialog id="drawer" class="drawer" aria-labelledby="drawer-title">
     <div class="drawer-toolbar"><span lang="ja">列車行路カード</span><button type="button" id="drawer-close" aria-label="关闭详情" autofocus>×</button></div>
     <div id="drawer-content"></div>
+    <span id="copy-status" class="visually-hidden" role="status"></span>
   </dialog>
   <script id="atlas-data" type="application/json">{
   "snapshot": {
-    "hash": "74f93bf485bc1e9bb3b605b897d3eeae0ec33432",
-    "date": "2026-12-02T17:02:53+08:00",
-    "at": "2026-12-02T16:30:00+08:00",
-    "summary": "P2-W0、P2-S1（含 M4）、P2-S2（含补丁）、P2-S3 及 P2-D1 M1–M3 已合入（integration/phase-2@d163027，932/932）；待 P2-D1 M3.1 补丁（京阪/ひのとり单行时刻与新干线频率）合入后，由已重置额度的 Codex 执行 P2-W2。",
+    "hash": "a87e51ef205fc3ea024d360cc9c58034d28ba286",
+    "date": "2026-12-02T19:43:42+08:00",
+    "at": "2026-12-02T19:40:00+08:00",
+    "summary": "Phase 2 前 6/7 单元（P2-Coord、P2-W0、P2-D1 M1–M3.1、P2-S1 含 M4、P2-S2 含补丁、P2-S3）已全部合入（integration/phase-2@0d15691，940/940），跨模型主控已独立复核 12 例黄金运价官方金额，待 Codex 执行收官单元 P2-W2。",
     "path": "docs/status/project-status.json"
   },
   "phases": [
@@ -5866,14 +5978,28 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
             "insertions": 174,
             "deletions": 80
           }
+        },
+        {
+          "hash": "a87e51ef205fc3ea024d360cc9c58034d28ba286",
+          "parents": [
+            "0d15691c8acc913fd55a64b42677b7e886825182"
+          ],
+          "date": "2026-12-02T19:43:42+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-2): record P2-D1 M3.1 merge (940/940), log golden fare audit and unblock P2-W2",
+          "shortstat": {
+            "files": 4,
+            "insertions": 60,
+            "deletions": 56
+          }
         }
       ],
       "signals": [],
       "milestones": [],
       "shortstat": {
-        "files": 83,
-        "insertions": 2084,
-        "deletions": 484
+        "files": 87,
+        "insertions": 2144,
+        "deletions": 540
       },
       "touched": [],
       "packages": [],
@@ -6112,7 +6238,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "phase": "P2",
       "lane": "parallel-4",
       "wave": "Wave 0→1",
-      "state": "partial",
+      "state": "merged",
       "title": "关西营业キロ、时刻与三语",
       "branch": "feat/p2-d1-kansai-data",
       "base": "a4cf86c2b427108e7d36660484e3fac6da29f2af",
@@ -6120,10 +6246,11 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "worktree": "E:\\Workteree\\SENKIRO\\p2-d1-kansai-data",
       "crew": [
         "Codex",
-        "Gemini"
+        "Gemini",
+        "Codex"
       ],
-      "nextCrew": "Codex",
-      "relay": "Codex 完成 M0/M1 与 M2 初版，Gemini 完成 M2/M3，M3.1 已改派 Codex。",
+      "nextCrew": null,
+      "relay": "Codex 完成 M0/M1 与 M2 初版，Gemini 完成 M2/M3，Codex 接手 M3.1 并完成真实数据联调。",
       "starts": "a4cf86c2b427108e7d36660484e3fac6da29f2af",
       "merges": [
         {
@@ -6155,6 +6282,21 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
           "packages": [
             "data-kansai",
             "data-pipeline"
+          ]
+        },
+        {
+          "hash": "0d15691c8acc913fd55a64b42677b7e886825182",
+          "parents": [
+            "74f93bf485bc1e9bb3b605b897d3eeae0ec33432",
+            "1aca694520413620d7aad6d585296c1c6ac13f7e"
+          ],
+          "date": "2026-12-02T19:16:43+08:00",
+          "author": "Morii9961",
+          "subject": "Merge branch 'feat/p2-d1-kansai-data' into integration/phase-2: complete P2-D1 M3.1 route frequency patch",
+          "kind": "unit",
+          "label": "M3.1 真实数据联调",
+          "packages": [
+            "data-kansai"
           ]
         }
       ],
@@ -6275,6 +6417,20 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
             "insertions": 2547,
             "deletions": 11
           }
+        },
+        {
+          "hash": "1aca694520413620d7aad6d585296c1c6ac13f7e",
+          "parents": [
+            "74f93bf485bc1e9bb3b605b897d3eeae0ec33432"
+          ],
+          "date": "2026-12-02T18:43:22+08:00",
+          "author": "Morii9961",
+          "subject": "fix(data-kansai): enable four route families for the Phase 2 exit gate",
+          "shortstat": {
+            "files": 4,
+            "insertions": 421,
+            "deletions": 86
+          }
         }
       ],
       "signals": [],
@@ -6314,16 +6470,18 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
         },
         {
           "id": "M3.1",
-          "label": "真实数据联调补丁",
-          "path": "docs/dispatch/phase-2/README.md",
-          "hashes": [],
-          "recorded": false
+          "label": "联调补丁",
+          "path": "docs/dispatch/reports/p2-d1-kansai-data.md",
+          "hashes": [
+            "1aca694520413620d7aad6d585296c1c6ac13f7e"
+          ],
+          "recorded": true
         }
       ],
       "shortstat": {
-        "files": 28,
-        "insertions": 7766,
-        "deletions": 110
+        "files": 32,
+        "insertions": 8187,
+        "deletions": 196
       },
       "touched": [
         "data-kansai",
@@ -6367,6 +6525,14 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
         {
           "text": "**主控真实数据联调探针截获两项 Exit Gate 2 前置缺口（派 `P2-D1` 追加 M3.1 补丁后再开 `P2-W2`）**：",
           "path": "docs/dispatch/phase-2/README.md"
+        },
+        {
+          "text": "主控在 `0d15691` 以 `TURBO_FORCE=true` 复跑：Biome 421 文件 0 错 0 警，11 个项目 typecheck / build 通过（`apps/web/dist/assets/index-io9lAsN2.js` 579.86 kB / 185.72 kB gzip），全仓 **940/940**（86 个测试文件，`data-kansai` 66/66、`data-pipeline` 9/9）；设置 `SENKIRO_RAW_DIR=E:\\SENKIRO\\.local-raw-backup\\a-tokyo-atlas-fare\\raw` 重跑 `pnpm --filter @senkiro/data-kansai data:build` 退出 0 且 `git status` 无变化（16 项既有生成物逐字节不变）。本轮不改界面，未跑 E2E。",
+          "path": "docs/dispatch/phase-2/README.md"
+        },
+        {
+          "text": "移交事项：Phase 2 Wave 0 + Wave 1 全部 **6 / 7 单元**收口完毕，收官单元 **`P2-W2`** 前置条件已全部解除，可按 [p2-w2-exit-gate-brief.md](./p2-w2-exit-gate-brief.md) 立即建工作树并启动 Codex。",
+          "path": "docs/dispatch/phase-2/README.md"
         }
       ],
       "evidence": [
@@ -6375,8 +6541,20 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
           "text": "- 主控在 `d163027` 以 `TURBO_FORCE=true` 复跑：Biome 421 文件 0 错 0 警，11 个项目 typecheck / build 通过（`index-*.js` 185.72 kB gzip，`@senkiro/data-kansai/route` 未打入 Atlas 块），全仓 **932/932**（86 个测试文件，`data-kansai` 58/58、`data-pipeline` 9/9）；设置 `SENKIRO_RAW_DIR=E:\\SENKIRO\\.local-raw-backup\\a-tokyo-atlas-fare\\raw` 重跑 `pnpm --filter @senkiro/data-kansai data:build` 退出 0 且 `git status` 无变化（16 项既有生成物逐字节不变）。本轮未改界面，未跑 E2E。"
         },
         {
+          "path": "docs/dispatch/phase-2/README.md",
+          "text": "- 主控在 `0d15691` 以 `TURBO_FORCE=true` 复跑：Biome 421 文件 0 错 0 警，11 个项目 typecheck / build 通过（`apps/web/dist/assets/index-io9lAsN2.js` 579.86 kB / 185.72 kB gzip），全仓 **940/940**（86 个测试文件，`data-kansai` 66/66、`data-pipeline` 9/9）；设置 `SENKIRO_RAW_DIR=E:\\SENKIRO\\.local-raw-backup\\a-tokyo-atlas-fare\\raw` 重跑 `pnpm --filter @senkiro/data-kansai data:build` 退出 0 且 `git status` 无变化（16 项既有生成物逐字节不变）。本轮不改界面，未跑 E2E。"
+        },
+        {
           "path": "docs/dispatch/reports/p2-d1-kansai-data.md",
-          "text": "**最新验证数据状态**：M2（`b56f4fa`）与 M3 全部工作及全工作区校验均绿灯通过（M1 已于 `3a58591` 合入，315/359，44 段获批留空；M4 与 P2-S2 四组直通联调通过；覆盖集三语站名、Phase 1 §5.8-2 与 §5.8-6 收口完成）。"
+          "text": "**最新验证数据状态**：M3.1 两条真实查询均通过四类方案联调，全仓强制验证通过。M2（`b56f4fa`）与 M3 已合入（M1 已于 `3a58591` 合入，315/359，44 段获批留空；M4 与 P2-S2 四组直通联调通过；覆盖集三语站名、Phase 1 §5.8-2 与 §5.8-6 收口完成）。"
+        },
+        {
+          "path": "docs/dispatch/reports/p2-d1-kansai-data.md",
+          "text": "| `pnpm --filter @senkiro/data-kansai check` | 退出 0，检查 41 个文件。 |"
+        },
+        {
+          "path": "docs/dispatch/reports/p2-d1-kansai-data.md",
+          "text": "| `pnpm check` | 退出 0，Biome 421 个文件，11 / 11 个任务。 |"
         },
         {
           "path": "docs/dispatch/reports/p2-d1-kansai-data.md",
@@ -7205,7 +7383,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "phase": "P2",
       "lane": "exit",
       "wave": "Wave 2",
-      "state": "waiting",
+      "state": "ready",
       "title": "Exit Gate 2 收官联调",
       "branch": "feat/p2-w2-exit-gate",
       "base": null,
@@ -7278,7 +7456,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "readOnly": [],
       "decisions": [
         {
-          "text": "已定稿 S0–S5 细化指南，待 P2-D1 M3.1 补丁先合入后开工。",
+          "text": "P2-D1 M3.1 已合入。S0–S5 前置齐备，验收仍待执行。",
           "path": "docs/dispatch/phase-2/README.md"
         },
         {
@@ -8345,6 +8523,58 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
         "ui-kit"
       ],
       "validation": null
+    },
+    {
+      "hash": "0d15691c8acc913fd55a64b42677b7e886825182",
+      "label": "M3.1 真实数据联调",
+      "phase": "P2",
+      "unitId": "P2-D1",
+      "date": "2026-12-02T19:16:43+08:00",
+      "workspaces": [
+        "web",
+        "contracts",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "domain-core",
+        "fare-engine",
+        "local-db",
+        "route-engine",
+        "station-3d",
+        "ui-kit"
+      ],
+      "validation": {
+        "hash": "0d15691c8acc913fd55a64b42677b7e886825182",
+        "unit": 940,
+        "biome": 421,
+        "packages": 11,
+        "e2e": null,
+        "text": "- 主控在 `0d15691` 以 `TURBO_FORCE=true` 复跑：Biome 421 文件 0 错 0 警，11 个项目 typecheck / build 通过（`apps/web/dist/assets/index-io9lAsN2.js` 579.86 kB / 185.72 kB gzip），全仓 **940/940**（86 个测试文件，`data-kansai` 66/66、`data-pipeline` 9/9）；设置 `SENKIRO_RAW_DIR=E:\\SENKIRO\\.local-raw-backup\\a-tokyo-atlas-fare\\raw` 重跑 `pnpm --filter @senkiro/data-kansai data:build` 退出 0 且 `git status` 无变化（16 项既有生成物逐字节不变）。本轮不改界面，未跑 E2E。",
+        "path": "docs/dispatch/phase-2/README.md",
+        "evidenceCommit": null,
+        "kind": "主控验收归档"
+      }
+    },
+    {
+      "hash": "a87e51ef205fc3ea024d360cc9c58034d28ba286",
+      "label": "docs(phase-2): record P2-D1 M3.1 merge (940/940), log golden fare audit and unblock P2-W2",
+      "phase": "P2",
+      "unitId": "P2-Coord",
+      "date": "2026-12-02T19:43:42+08:00",
+      "workspaces": [
+        "web",
+        "contracts",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "domain-core",
+        "fare-engine",
+        "local-db",
+        "route-engine",
+        "station-3d",
+        "ui-kit"
+      ],
+      "validation": null
     }
   ],
   "matrix": [
@@ -8535,9 +8765,9 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
     }
   ],
   "kpis": {
-    "commits": 290,
-    "merges": 23,
-    "relays": 9,
+    "commits": 292,
+    "merges": 24,
+    "relays": 10,
     "parallelMean": 3,
     "parallelPeak": 4
   }
@@ -8556,33 +8786,31 @@ const escape = (value) => String(value ?? '').replace(/[&<>"']/g, (char) =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
 const short = (hash) => hash?.slice(0, 7) ?? '—';
 const md = (text) => escape(text).replace(/\x60([^\x60]+)\x60/g, '<code class="inline-code">$1</code>')
-  .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
+  .replace(/\*\*((?:<code class="inline-code">[^<]*<\/code>|[^*\n]|\*(?!\*))*)\*\*/g, '<strong>$1</strong>').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
 const link = (path, label) => '<a href="../../' + escape(path) + '">' + escape(label) + ' ↗</a>';
 const crewVar = (model) => model ? 'var(--' + model.toLowerCase() + ')' : 'var(--quiet)';
 const crewStyle = (model) => 'style="--crew:' + crewVar(model) + '"';
 const stateNames = {
   archived: '原型已归档', published: '主控已交付', merged: '已合入验收',
-  partial: '已分段合入', waiting: '等待前置', 'coord-running': '主控接力中',
+  partial: '已分段合入', waiting: '等待前置', ready: '前置齐备 · 待发车', 'coord-running': '主控接力中',
 };
 const blockDefs = [
-  { id: 'Lab', title: '先行原型', note: '東京 / 梅田 / 新宿', width: 156 },
+  { id: 'Lab', title: '先行原型', note: '東京 / 梅田 / 新宿', width: 142 },
   ...data.phases.map((phase, i) => ({
-    ...phase, title: 'PHASE 0' + i, note: phase.title, width: [232, 255, 327][i],
+    ...phase, title: 'PHASE 0' + i, note: phase.title, width: [269, 281, 385][i],
   })),
-  { id: 'future', title: 'PHASE 03–06', note: '远景预留 · 蓝图', width: 139 },
+  { id: 'future', title: 'PHASE 03–06', note: '远景预留 · 蓝图', width: 145 },
 ];
 const tracks = [
-  ['coord', '主控', 89], ['merge', '集成线', 119], ['contract', '契约 W0', 159],
-  ['parallel-1', 'W1 / 01', 202], ['parallel-2', 'W1 / 02', 245],
-  ['parallel-3', 'W1 / 03', 288], ['parallel-4', '并行 / 04', 331],
-  ['exit', '收官 W2', 374], ['lab', 'Lab 试验道', 444],
+  ['coord', '主控', 77], ['merge', '集成线', 107], ['contract', '契约 W0', 146],
+  ['parallel-1', 'W1 / 01', 185], ['parallel-2', 'W1 / 02', 224],
+  ['parallel-3', 'W1 / 03', 263], ['parallel-4', '并行 / 04', 302], ['exit', '收官 W2', 342],
 ];
 const trackY = new Map(tracks.map(([id, , y]) => [id, y]));
 const highlights = {
   'P1-S3': [['R2 抑止', 'rescue'], ['R3 救援', 'open']],
   'P2-S2': [['CR-01 特批', '']],
-  'P2-D1': [['M1 先行', ''], ['M2/M3', 'open']],
-  'P2-W2': [['等待 M3.1', '']],
+  'P2-D1': [['M1 先行', ''], ['M3.1 验收', 'open']],
 };
 const searchable = new Map(data.units.map((unit) => [unit.id, JSON.stringify(unit).toLowerCase()]));
 const matches = (unit) => (!state.model || (state.model === 'relay' ? unit.crew.length > 1 :
@@ -8618,7 +8846,7 @@ $('#theme').addEventListener('click', () => {
 
 $('#gates').innerHTML = data.phases.map((phase, index) =>
   '<div class="gate ' + (phase.gate ? '' : 'waiting') + '"><i aria-hidden="true"></i><span>GATE '
-  + index + ' · ' + (phase.gate ? '通过' : '等待') + '</span></div>').join('');
+  + index + ' · ' + (phase.gate ? '通过' : '待验收') + '</span></div>').join('');
 $('#snapshot').textContent = data.snapshot.at.slice(0, 10) + ' / ' + short(data.snapshot.hash);
 $('#packages').insertAdjacentHTML('beforeend', data.packages.map((pkg) =>
   '<option value="' + escape(pkg.id) + '">' + escape(pkg.id) + '</option>').join(''));
@@ -8629,8 +8857,8 @@ function line(x, y, endX, endY, css) {
 function text(x, y, css, value) {
   return '<text x="' + x + '" y="' + y + '" class="' + css + '">' + escape(value) + '</text>';
 }
-function rect(x, y, width, height, css) {
-  return '<rect x="' + x + '" y="' + y + '" width="' + width + '" height="' + height + '" class="' + css + '"/>';
+function rect(x, y, width, height, css, radius = 0) {
+  return '<rect x="' + x + '" y="' + y + '" width="' + width + '" height="' + height + '" rx="' + radius + '" class="' + css + '"/>';
 }
 function curve(css, path) {
   return '<path class="' + css + '" d="' + path + '"/>';
@@ -8640,14 +8868,15 @@ function circle(x, y, radius, css, title = '') {
     + (title ? '<title>' + escape(title) + '</title>' : '') + '</circle>';
 }
 
-const axis = 95;
+
+const axis = 92;
 const compactDiagram = window.matchMedia('(max-width: 570px)');
-const yFor = (y) => compactDiagram.matches ? Math.round(62 + (y - 62) * .82) : y;
+const yFor = (y) => compactDiagram.matches ? Math.round(55 + (y - 55) * .84) : y;
 let logicalWidth = 0;
 function layoutBlocks() {
   let x = axis;
   return blockDefs.filter((block) => state.phase === 'all' || state.phase === block.id).map((block) => {
-    const width = state.phase === 'all' ? block.width : Math.max(block.width, 326);
+    const width = state.phase === 'all' ? block.width : Math.max(block.width, 320);
     const result = { ...block, x, width };
     x += width;
     return result;
@@ -8655,38 +8884,37 @@ function layoutBlocks() {
 }
 
 function chartWidth() {
-  const visible = scroll.clientWidth;
-  const single = state.phase !== 'all';
-  const base = single ? Math.min(visible, Math.max(550, logicalWidth)) : Math.max(visible, logicalWidth);
-  const target = Math.round((single ? Math.max(base, logicalWidth) : base) * state.zoom);
-  scroll.querySelector('svg').style.width = target + 'px';
+  const svg = scroll.querySelector('svg');
+  if (!svg || scroll.clientWidth === 0) return;
+  const base = state.phase === 'all' ? Math.max(scroll.clientWidth, logicalWidth) : logicalWidth;
+  svg.style.width = Math.round(base * state.zoom) + 'px';
 }
 
 function renderGrid(blocks, chartHeight) {
   const grid = [rect(0, 0, axis, chartHeight, 'svg-axis')];
-  grid.push(text(13, 36, 'svg-track-label', '股道 / TRACK'));
-  for (const [id, label, row] of tracks) {
+  grid.push(text(12, 27, 'svg-track-label', '股道 / TRACK'));
+  for (const [, label, row] of tracks) {
     const y = yFor(row);
-    grid.push(text(13, y + 4, 'svg-track-label', label));
-    if (id !== 'merge') grid.push(line(0, y + 10, axis, y + 10, 'svg-row'));
+    grid.push(text(12, y + 4, 'svg-track-label', label), line(0, y + 10, axis, y + 10, 'svg-row'));
   }
   for (const [index, block] of blocks.entries()) {
     const { x, width } = block;
     grid.push(rect(x, 0, width, chartHeight, 'svg-phase' + (index % 2 ? ' alt' : '')));
-    for (let offset = 17; offset < width; offset += 18) {
-      grid.push(line(x + offset, 61, x + offset, chartHeight, 'svg-grid'));
+    for (let offset = 12; offset < width; offset += 12) {
+      grid.push(line(x + offset, 53, x + offset, chartHeight, offset % 48 ? 'svg-grid minor' : 'svg-grid major'));
     }
-    for (const [id, , row] of tracks) {
+    for (const [, , row] of tracks) {
       const y = yFor(row);
-      if (id !== 'merge' && id !== 'lab') grid.push(line(x, y + 10, x + width, y + 10, 'svg-row'));
+      grid.push(line(x, y + 10, x + width, y + 10, 'svg-row'));
     }
-    grid.push(line(x, 0, x, chartHeight, 'svg-boundary'), line(x, 61, x + width, 61, 'svg-boundary'));
-    grid.push(text(x + 13, 28, 'svg-phase-label', block.title));
-    grid.push(text(x + 13, 46, 'svg-phase-note', block.note));
-    if (block.id === 'Lab' || block.id === 'future') {
-      grid.push(line(x + 8, yFor(119), x + width - 8, yFor(119), 'svg-future-line'));
-    } else {
-      grid.push(line(x, yFor(119), x + width, yFor(119), 'svg-base'));
+    grid.push(line(x, 0, x, chartHeight, 'svg-boundary'), line(x, 53, x + width, 53, 'svg-boundary'));
+    grid.push(text(x + 13, 24, 'svg-phase-label', block.title));
+    grid.push(text(x + 13, 42, 'svg-phase-note', block.note));
+    if (block.id !== 'Lab') {
+      for (const offset of [-2.4, 2.4]) {
+        const y = yFor(trackY.get('merge')) + offset;
+        grid.push(line(x, y, x + width, y, block.id === 'future' ? 'svg-future-line' : 'svg-base'));
+      }
     }
   }
   return grid.join('');
@@ -8694,49 +8922,121 @@ function renderGrid(blocks, chartHeight) {
 
 function blockTrains(block) {
   const units = data.units.filter((unit) => unit.phase === block.id);
-  const merges = units.flatMap((unit) => unit.merges).sort((a, b) =>
+  const waveOne = units.filter(({ lane, id }) => lane.startsWith('parallel-') && id !== 'P1-S4');
+  const arrivals = waveOne.flatMap((unit) => unit.merges).sort((a, b) =>
     timelineIndex.get(a.hash) - timelineIndex.get(b.hash));
-  const turnX = new Map(merges.map((merge, i) => [
-    merge.hash, Math.round(block.x + 99 + i * (block.width - 115) / Math.max(1, merges.length - 1)),
+  const firstTurn = block.id === 'P1' ? 104 : 144;
+  const lastTurn = block.width - (block.id === 'P1' ? 118 : block.id === 'P2' ? 104 : 89);
+  const turnX = new Map(arrivals.map((merge, i) => [
+    merge.hash, Math.round(block.x + firstTurn + i * (lastTurn - firstTurn) / Math.max(1, arrivals.length - 1)),
   ]));
-  return units.map((unit, i) => {
-    const y = yFor(unit.phase === 'Lab' ? 407 + i * 28 : trackY.get(unit.lane));
-    const turns = unit.merges.map((merge) => ({ ...merge, x: turnX.get(merge.hash) }));
-    const end = turns.at(-1)?.x ?? block.x + block.width - 17;
-    const start = Math.min(end - 70, block.x + (unit.lane === 'exit' ? 63 : 17));
+  return units.map((unit, index) => {
+    const lab = unit.phase === 'Lab';
+    const wave = Number(unit.lane.at(-1)) || 1;
+    const offset = lab || unit.lane === 'coord' ? 15 : unit.lane === 'contract' ? 43
+      : unit.lane === 'exit' ? block.width - (block.id === 'P1' ? 67 : block.id === 'P2' ? 90 : 76)
+      : unit.id === 'P1-S4' ? block.width - 102 : unit.id === 'P2-D1' ? 54
+      : (block.id === 'P1' ? 51 : 103) + (wave - 1) * 7;
+    const y = yFor(trackY.get(lab ? 'parallel-' + (index + 1) : unit.lane));
+    const turns = unit.merges.map((merge, i) => {
+      const x = turnX.get(merge.hash) ?? (block.x + (unit.lane === 'contract' ? 94
+        : unit.id === 'P1-S4' ? block.width - 78
+        : merge.hash === block.gate ? block.width - 24
+        : merge.kind === 'gate' ? block.width - 8 : block.width - 48 + i * 12));
+      return { ...merge, x };
+    });
+    const start = block.x + offset;
+    const end = turns.at(-1)?.x ?? block.x + (unit.lane === 'coord' ? 93 : block.width - 15);
     return { unit, start, end, y, turns, block };
   });
 }
 
+function ctcPath(x, y, endX, endY) {
+  if (y === endY) return 'M ' + x + ' ' + y + ' H ' + endX;
+  const turn = Math.sign(endX - x);
+  const rise = Math.sign(endY - y);
+  const height = Math.abs(endY - y);
+  const span = Math.abs(endX - x);
+  const diagonal = Math.min(height, Math.max(0, span - 10));
+  const lead = (span - diagonal) / 2;
+  const bend = diagonal / 2;
+  const elbowX = x + turn * (lead + bend);
+  const points = [
+    [x, y], [x + turn * lead, y], [elbowX, y + rise * bend],
+    [elbowX, endY - rise * bend], [endX - turn * lead, endY], [endX, endY],
+  ].filter(([px, py], index, vertices) => index === 0 || px !== vertices[index - 1][0] || py !== vertices[index - 1][1]);
+  let path = 'M ' + points[0].join(' ');
+  function trim(point, toward) {
+    const dx = toward[0] - point[0];
+    const dy = toward[1] - point[1];
+    const length = Math.hypot(dx, dy);
+    const ratio = Math.min(4, length / 3) / length;
+    return [point[0] + dx * ratio, point[1] + dy * ratio].join(' ');
+  }
+  for (let i = 1; i < points.length - 1; i++) {
+    path += ' L ' + trim(points[i], points[i - 1]) + ' Q ' + points[i].join(' ') + ' ' + trim(points[i], points[i + 1]);
+  }
+  return path + ' L ' + points.at(-1).join(' ');
+}
+
+const bridge = (path, css) => curve('svg-halo', path) + curve(css, path);
+
+function gateSignal(block, x, y, reached) {
+  const no = block.id.slice(1);
+  const label = 'EXIT GATE ' + no;
+  return '<g class="svg-gate ' + (reached ? 'is-open' : 'is-hold') + '" aria-label="' + label
+    + (reached ? ' 已通过' : ' 待验收') + '">'
+    + line(x, y - 23, x, y + 5, 'svg-signal-mast')
+    + rect(x - 5, y - 29, 10, 19, 'svg-signal-head', 4)
+    + circle(x, y - 24, 2.6, 'svg-signal-green') + circle(x, y - 15, 2.6, 'svg-signal-amber')
+    + rect(x - 78, y - 25, 68, 15, 'svg-gate-plate', 2)
+    + text(x - 73, y - 14, 'svg-gate-label', label) + '</g>';
+}
+
 function renderSwitches(train) {
-  const { unit, start, end, y, turns } = train;
-  const trunk = yFor(119);
+  const { unit, start, end, y, turns, block } = train;
+  const trunk = yFor(trackY.get('merge'));
   const visibility = visualState(unit);
   return turns.map((merge) => {
-    const reachedEnd = unit.nextCrew ? start + (end - start) * unit.crew.length / (unit.crew.length + 1) : end;
-    const origin = Math.min(reachedEnd, Math.max(start + 14, merge.x - 19));
-    const path = 'M ' + origin + ' ' + y + ' C ' + (origin + 16) + ' ' + y
-      + ' ' + (merge.x - 13) + ' ' + trunk + ' ' + merge.x + ' ' + trunk;
-    const timing = state.cursor < timelineIndex.get(merge.hash) ? ' replay-off' : '';
-    const signal = merge.label.includes('CR-01') ? ' grant' : merge.kind === 'gate' ? ' gate' : '';
+    const origin = Math.min(end, Math.max(start, merge.x - Math.min(66, (y - trunk) * .7)));
+    const path = ctcPath(origin, y, merge.x, trunk);
+    const unreached = state.cursor < timelineIndex.get(merge.hash);
+    const timing = unreached ? ' replay-off' : '';
+    const grant = merge.label.includes('CR-01') ? ' grant' : '';
     const name = unit.id + ' · ' + merge.label + ' · ' + short(merge.hash);
     return {
       bend: '<g class="svg-turn ' + visibility + timing + '" ' + crewStyle(unit.crew.at(-1)) + '>'
-        + curve('svg-switch', path) + '</g>',
+        + bridge(path, 'svg-switch') + '</g>',
       point: '<g class="svg-merge ' + visibility + timing + '" role="button" tabindex="0" data-unit="' + unit.id
-        + '" data-merge="' + merge.hash + '" aria-label="' + escape(name) + '"><title>' + escape(name) + '</title>'
-        + circle(merge.x, trunk, 8, 'svg-hit') + '<rect x="' + (merge.x - 3.2) + '" y="' + (trunk - 3.2) + '" width="6.4" height="6.4" class="svg-merge-dot'
-        + signal + '" transform="rotate(45 ' + merge.x + ' ' + trunk + ')"/></g>',
+        + '" data-merge="' + merge.hash + '" aria-label="' + escape(name) + '">'
+        + circle(merge.x, trunk, 8, 'svg-hit') + (merge.hash === block.gate ? gateSignal(block, merge.x, trunk, !unreached)
+          : '<rect x="' + (merge.x - 3.3) + '" y="' + (trunk - 3.3) + '" width="6.6" height="6.6" class="svg-merge-dot'
+            + grant + '" transform="rotate(45 ' + merge.x + ' ' + trunk + ')"/>') + '</g>',
     };
   });
 }
 
+function departurePaths(trains, block) {
+  if (!block.id.startsWith('P')) return '';
+  const local = trains.filter((train) => train.block === block);
+  const coord = local.find(({ unit }) => unit.lane === 'coord');
+  const contract = local.find(({ unit }) => unit.lane === 'contract');
+  const trunk = yFor(trackY.get('merge'));
+  return local.filter(({ unit }) => unit.lane !== 'coord').map((train) => {
+    const early = train.unit.id === 'P2-D1' || train === contract;
+    const afterWave = train.unit.lane === 'exit' || train.unit.id === 'P1-S4';
+    const dispatchX = afterWave ? train.start - 12 : early || !contract ? coord.start + 10 : contract.end;
+    const dispatchY = afterWave || (!early && contract) ? trunk : coord.y;
+    return '<g class="svg-feeder ' + visualState(train.unit) + '">'
+      + bridge(ctcPath(dispatchX, dispatchY, train.start, train.y), 'svg-feeder-line') + '</g>';
+  }).join('');
+}
 function trainPoints(train) {
   const { unit, start, end, y } = train;
   const span = end - start;
   const models = [...unit.crew, ...(unit.nextCrew ? [unit.nextCrew] : [])];
   if (!models.length) models.push(null);
-  const waiting = unit.state === 'waiting';
+  const waiting = unit.state === 'waiting' || unit.state === 'ready';
   const segments = models.map((model, index) => {
     const a = start + span * index / models.length;
     const b = start + span * (index + 1) / models.length;
@@ -8766,44 +9066,45 @@ function trainPoints(train) {
 
 function renderTrain(train) {
   const { unit, start, end, y, block } = train;
-  const labelX = block.x + 14;
+  const labelX = start;
   const caption = unit.phase === 'Lab' ? short(unit.archive) : unit.lane === 'coord'
-    ? (unit.state === 'coord-running' ? '接力中' : '已发布') : '';
+    ? (unit.state === 'coord-running' ? '接力中' : '已发布') : unit.state === 'ready' ? '待发车' : '';
   const labels = highlights[unit.id] ?? [];
-  const eventX = labelX + (unit.id === 'P1-S3' ? 61 : 68);
+  const eventX = labelX + 61;
   return '<g class="svg-unit ' + visualState(unit) + '" role="button" tabindex="0" data-unit="' + unit.id
     + '" aria-label="' + escape(unit.id + ' · ' + unit.title) + '" ' + crewStyle(unit.crew.at(-1)) + '>'
-    + '<title>' + escape(unit.title) + '</title>'
-    + rect(labelX - 4, y - 24, Math.max(end - labelX + 9, 77), 29, 'svg-hit')
+    + rect(labelX - 5, y - 25, Math.min(block.x + block.width - labelX + 2, Math.max(end - labelX + 10, 62)), 32, 'svg-hit', 6)
     + text(labelX, y - 10, 'svg-unit-label', unit.id)
-    + (caption ? text(labelX + (unit.phase === 'Lab' ? 57 : 80), y - 10, 'svg-caption', caption) : '')
+    + (caption ? text(labelX + (unit.phase === 'Lab' ? 57 : unit.state === 'ready' ? 55 : 81), y - 10, 'svg-caption', caption) : '')
     + labels.map(([label, cls], i) => text(eventX + i * 61, y - 10, 'svg-event-label ' + cls, label)).join('')
     + trainPoints(train) + '</g>';
 }
 
-function migrationCurves(trains) {
-  const tracks = new Map(trains.map((train) => [train.unit.id, train]));
-  return trains.filter((train) => train.unit.migrate).flatMap((train) => train.unit.migrate.map((id) => {
-    const b = tracks.get(id);
-    if (!b) return '';
-    const x = train.end;
-    return '<g><title>' + escape(train.unit.id + ' → ' + id) + '</title>'
-      + curve('svg-lab-link', 'M ' + x + ' ' + train.y + ' C ' + (x + 23) + ' ' + train.y
-      + ' ' + (b.start - 9) + ' ' + b.y + ' ' + b.start + ' ' + b.y) + '</g>';
-  })).join('');
-}
 
+function migrationCurves(trains) {
+  const byUnit = new Map(trains.map((train) => [train.unit.id, train]));
+  return ['Lab A', 'Lab B', 'Lab C'].map((id, i) => {
+    const a = byUnit.get(id);
+    const b = byUnit.get('P0-S' + (i + 1));
+    if (!a || !b || !a.unit.migrate.includes(b.unit.id)) return '';
+    const split = a.block.x + a.block.width;
+    const path = 'M ' + a.end + ' ' + a.y + ' H ' + (split - 5) + ' l 5 -5 h 9 l 5 5 H ' + b.start;
+    return '<g class="svg-migration" data-from="' + id + '" data-to="' + b.unit.id + '"><title>'
+      + escape(id + ' → ' + b.unit.id) + '</title>' + bridge(path, 'svg-lab-link') + '</g>';
+  }).join('');
+}
 function futureRail(block) {
   const x = block.x + 14;
   const end = block.x + block.width - 14;
-  const y = 202;
+  const y = 185;
   return data.forward.roadmap.map((item, index) =>
-    text(x, yFor(y + 42 * index) - 9, 'svg-track-label', item.id + ' · 计划')
-    + line(x, yFor(y + 42 * index), end, yFor(y + 42 * index), 'svg-future-line')).join('');
+    text(x, yFor(y + 39 * index) - 9, 'svg-track-label', item.id + ' · 计划')
+    + line(x, yFor(y + 39 * index), end, yFor(y + 39 * index), 'svg-future-line')).join('');
 }
 
 function renderDiagram() {
-  const chartHeight = yFor(479);
+  hideTrainTooltip();
+  const chartHeight = yFor(364);
   const blocks = layoutBlocks();
   const last = blocks.at(-1);
   logicalWidth = last.x + last.width;
@@ -8812,9 +9113,25 @@ function renderDiagram() {
   const future = blocks.find((block) => block.id === 'future');
   scroll.innerHTML = '<svg viewBox="0 0 ' + logicalWidth + ' ' + chartHeight
     + '" xmlns="http://www.w3.org/2000/svg" aria-label="全周期多轨列车运行图">'
-    + renderGrid(blocks, chartHeight) + migrationCurves(trains) + turnouts.map((turn) => turn.bend).join('')
+    + '<defs><mask id="switch-clearance" maskUnits="userSpaceOnUse" width="' + logicalWidth
+    + '" height="' + chartHeight + '"><rect width="' + logicalWidth + '" height="' + chartHeight
+    + '" fill="white"/></mask></defs>'
+    + renderGrid(blocks, chartHeight) + '<g mask="url(#switch-clearance)">'
+    + blocks.map((block) => departurePaths(trains, block)).join('') + migrationCurves(trains)
+    + turnouts.map((turn) => turn.bend).join('') + '</g>'
     + trains.map(renderTrain).join('') + turnouts.map((turn) => turn.point).join('')
+    + blocks.filter((block) => block.id === 'P2' && !block.gate)
+      .map((block) => gateSignal(block, block.x + block.width - 24, yFor(trackY.get('merge')), false)).join('')
     + (future ? futureRail(future) : '') + '</svg>';
+  const clearance = scroll.querySelector('#switch-clearance');
+  for (const item of scroll.querySelectorAll('.svg-unit-label, .svg-caption, .svg-event-label')) {
+    const box = item.getBBox();
+    const cutout = document.createElementNS(scroll.querySelector('svg').namespaceURI, 'rect');
+    for (const [name, value] of Object.entries({
+      x: box.x - 3, y: box.y - 1, width: box.width + 6, height: box.height + 2, fill: 'black',
+    })) cutout.setAttribute(name, value);
+    clearance.append(cutout);
+  }
   const count = trains.filter(({ unit }) => matches(unit)).length;
   $('#result').textContent = state.phase === 'future' ? '路线图 · 待开通'
     : count + ' / ' + trains.length + ' 个单元' + (filtersActive() ? '符合筛选' : ' · 点选查看列車行路カード');
@@ -8863,15 +9180,21 @@ $('#zoom-in').addEventListener('click', () => zoom(.2));
 window.addEventListener('resize', chartWidth);
 compactDiagram.addEventListener('change', renderDiagram);
 
+
+const fullHash = (hash) => '<span class="sha-chip"><code data-sha="' + escape(hash) + '" title="'
+  + escape(hash) + '">' + short(hash) + '</code><button type="button" data-copy-sha="' + escape(hash)
+  + '" aria-label="复制完整 SHA ' + short(hash) + '">复制</button></span>';
+const drawerMd = (value) => md(value).replace(/<code class="inline-code">[0-9a-f]{40}<\/code>|\b[0-9a-f]{40}\b/g,
+  (token) => fullHash(token.match(/[0-9a-f]{40}/)[0]));
+
 function evidenceList(items) {
   return '<ul class="detail-list">' + items.map(({ text, path, date }) => '<li>'
-    + (date ? '<small class="mono">' + escape(date) + '</small>' : '') + md(text)
+    + (date ? '<small class="mono">' + escape(date) + '</small>' : '') + drawerMd(text)
     + ' <small>' + link(path, '来源') + '</small></li>').join('') + '</ul>';
 }
 function detailSection(title, html) {
   return '<section><h3>' + title + '</h3>' + html + '</section>';
 }
-const fullHash = (hash) => '<code data-sha="' + escape(hash) + '">' + escape(hash) + '</code>';
 const field = (label, html) => '<dt>' + label + '</dt><dd>' + html + '</dd>';
 function valueOrEmpty(value) {
   return value ? '<code>' + escape(value) + '</code>' : '归档未记载';
@@ -8880,10 +9203,10 @@ function openDrawer(unit, selectedMerge) {
   const models = unit.crew.map((model) => '<span class="tag" ' + crewStyle(model) + '>' + model + '</span>');
   if (unit.nextCrew) models.push('<span class="tag" ' + crewStyle(unit.nextCrew) + '>' + unit.nextCrew + ' · 改派</span>');
   const intro = '<div class="drawer-meta"><span class="tag ' + unit.state + '">' + stateNames[unit.state] + '</span>'
-    + '<span>' + md(unit.wave) + '</span></div><h2 id="drawer-title">' + escape(unit.id)
+    + '<span>' + drawerMd(unit.wave) + '</span></div><h2 id="drawer-title">' + escape(unit.id)
     + '</h2><p class="detail-subtitle">' + escape(unit.title) + '</p>'
     + '<div class="detail-crew">' + (models.length ? models.join('<span aria-hidden="true">→</span>') : '归档未标明执乘模型') + '</div>'
-    + (unit.relay ? '<p>' + escape(unit.relay) + '</p>' : '');
+    + (unit.relay ? '<p>' + drawerMd(unit.relay) + '</p>' : '');
   const { files, insertions, deletions } = unit.shortstat;
   const stat = unit.commits.length
     ? '<code>' + files + ' 文件次　+' + insertions.toLocaleString('zh-CN') + '　−' + deletions.toLocaleString('zh-CN') + '</code>'
@@ -8903,12 +9226,12 @@ function openDrawer(unit, selectedMerge) {
       + escape(merge.label) + '</strong>' + fullHash(merge.hash)
       + (merge.kind ? '<small>次父 · ' + fullHash(merge.parents[1]) + '</small>' : '')
       + '<small class="mono">' + escape(merge.date) + '</small></li>').join('') + '</ul>') : '';
-  const milestones = unit.milestones.length ? detailSection('停站里程碑', '<ul class="detail-list">'
+  const milestones = unit.milestones.length ? detailSection('停站里程碑', '<ol class="station-timeline">'
     + unit.milestones.map((stage) => '<li><strong class="mono">' + stage.id + '</strong> '
       + (stage.recorded ? '' : '<span class="tag waiting">计划</span> ')
-      + md(stage.label) + stage.hashes.map(fullHash).join('') + '</li>').join('') + '</ul>') : '';
+      + drawerMd(stage.label) + '<div class="station-shas">' + stage.hashes.map(fullHash).join('') + '</div></li>').join('') + '</ol>') : '';
   const permissions = unit.owned.length ? detailSection('独占路径与依赖',
-    '<ul class="detail-list">' + (unit.phase0Details?.length ? unit.phase0Details : unit.owned).map((item) => '<li>' + md(item) + '</li>').join('') + '</ul>'
+    '<ul class="detail-list">' + (unit.phase0Details?.length ? unit.phase0Details : unit.owned).map((item) => '<li>' + drawerMd(item) + '</li>').join('') + '</ul>'
     + (unit.readOnly?.length ? '<p>只读依赖　<code>' + escape(unit.readOnly.join(' · ')) + '</code></p>' : '')) : '';
   const history = detailSection('Git 提交 · ' + unit.commits.length,
     unit.commits.length ? '<ol class="commit-list detail-list" aria-label="Git 提交列表">'
@@ -8925,9 +9248,70 @@ function openDrawer(unit, selectedMerge) {
     + (unit.decisions.length ? detailSection('调度裁定与移交', evidenceList(unit.decisions)) : '')
     + permissions + (unit.evidence.length ? detailSection('测试与核验记录', labStats + evidenceList(unit.evidence)) : '')
     + archive + history;
+  hideTrainTooltip();
+  $('#copy-status').textContent = '';
   if (!drawer.open) drawer.showModal();
   drawer.scrollTop = 0;
 }
+
+
+const tooltip = $('#train-tooltip');
+let tipTarget = null;
+function hideTrainTooltip() {
+  tipTarget?.removeAttribute('aria-describedby');
+  tipTarget = null;
+  tooltip.hidden = true;
+}
+function showTrainTooltip(trigger) {
+  if (!trigger || tipTarget === trigger || drawer.open) return;
+  hideTrainTooltip();
+  const unit = byId.get(trigger.dataset.unit);
+  const latestMerge = unit.merges.at(-1);
+  const selected = unit.merges.find(({ hash }) => hash === trigger.dataset.merge);
+  const crew = [...unit.crew, ...(unit.nextCrew ? [unit.nextCrew + '（改派）'] : [])].join(' → ');
+  const { insertions, deletions } = unit.shortstat;
+  tooltip.innerHTML = '<strong>' + escape(unit.id + ' · ' + unit.title) + '</strong>'
+    + '<p>' + escape(unit.phase === 'Lab' ? '先行原型' : unit.phase) + ' / ' + md(unit.wave) + '</p>'
+    + '<p>' + escape(crew || '归档未注明执乘模型') + '</p>'
+    + '<div class="tip-stat"><span>+' + insertions.toLocaleString('zh-CN') + ' / −'
+    + deletions.toLocaleString('zh-CN') + '</span><span>最近合入 <code>' + short(latestMerge?.hash) + '</code></span></div>'
+    + (selected ? '<p>' + escape(selected.label) + ' · <code>' + short(selected.hash) + '</code></p>' : '')
+    + '<small>点击打开行路卡 · Enter</small>';
+  tooltip.hidden = false;
+  tipTarget = trigger;
+  trigger.setAttribute('aria-describedby', tooltip.id);
+  const frame = tooltip.parentElement.getBoundingClientRect();
+  const anchor = trigger.querySelector('.svg-hit').getBoundingClientRect();
+  const width = tooltip.offsetWidth;
+  const height = tooltip.offsetHeight;
+  const clamp = (value, limit) => Math.max(7, Math.min(value, limit - 7));
+  const labels = [...scroll.querySelectorAll('.svg-unit-label, .svg-caption, .svg-event-label')]
+    .map((label) => label.getBoundingClientRect());
+  const candidates = [
+    [anchor.left, anchor.bottom + 7], [anchor.left, anchor.top - height - 7],
+    [anchor.right + 7, anchor.top - height / 2], [anchor.left - width - 7, anchor.top - height / 2],
+  ].map(([x, y]) => {
+    const left = clamp(x - frame.left, frame.width - width);
+    const top = clamp(y - frame.top, frame.height - height);
+    const overlaps = (rect) => left + frame.left < rect.right && left + frame.left + width > rect.left
+      && top + frame.top < rect.bottom && top + frame.top + height > rect.top;
+    return { left, top, collisions: labels.filter(overlaps).length + (overlaps(anchor) ? labels.length : 0) };
+  });
+  const { left, top } = candidates.sort((a, b) => a.collisions - b.collisions)[0];
+  tooltip.style.left = left + 'px';
+  tooltip.style.top = top + 'px';
+}
+const trainTrigger = (target) => target instanceof Element ? target.closest('[data-unit]') : null;
+scroll.addEventListener('pointerover', (event) => {
+  if (event.pointerType !== 'touch') showTrainTooltip(trainTrigger(event.target));
+});
+scroll.addEventListener('pointerout', (event) => {
+  if (tipTarget && trainTrigger(event.relatedTarget) !== tipTarget) hideTrainTooltip();
+});
+scroll.addEventListener('focusin', (event) => showTrainTooltip(trainTrigger(event.target)));
+scroll.addEventListener('focusout', hideTrainTooltip);
+scroll.addEventListener('scroll', hideTrainTooltip, { passive: true });
+window.addEventListener('resize', hideTrainTooltip);
 
 function activateTrain(element) {
   const trigger = element.closest('[data-unit]');
@@ -8935,11 +9319,37 @@ function activateTrain(element) {
 }
 scroll.addEventListener('click', (event) => activateTrain(event.target));
 scroll.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') hideTrainTooltip();
   if ((event.key === 'Enter' || event.key === ' ') && event.target.closest('[data-unit]')) {
     event.preventDefault();
     activateTrain(event.target);
   }
 });
+
+drawer.addEventListener('click', async (event) => {
+  const button = event.target.closest('[data-copy-sha]');
+  if (!button) return;
+  const { copySha } = button.dataset;
+  let copied = false;
+  try {
+    await navigator.clipboard.writeText(copySha);
+    copied = true;
+  } catch {
+    const buffer = document.createElement('textarea');
+    buffer.value = copySha;
+    buffer.className = 'copy-buffer';
+    buffer.readOnly = true;
+    drawer.append(buffer);
+    buffer.select();
+    try { copied = document.execCommand('copy'); } catch {}
+    buffer.remove();
+    button.focus({ preventScroll: true });
+  }
+  button.textContent = copied ? '已复制' : '复制失败';
+  button.classList.toggle('copied', copied);
+  $('#copy-status').textContent = copied ? '已复制完整 SHA ' + short(copySha) : '剪贴板暂不可用';
+});
+
 $('#drawer-close').addEventListener('click', () => drawer.close());
 drawer.addEventListener('click', (event) => {
   if (event.target === drawer && event.clientX < drawer.getBoundingClientRect().left) drawer.close();
@@ -8964,7 +9374,8 @@ function switchView(view) {
   for (const name of ['diagram', 'matrix', 'protocol']) {
     $('#' + name + '-view').hidden = name !== view;
   }
-  if (view === 'diagram') chartWidth();
+  if (view === 'diagram') renderDiagram();
+  else stopReplay();
 }
 $('#views').addEventListener('click', (event) => {
   const button = event.target.closest('[data-view]');
@@ -8985,6 +9396,12 @@ $('#matrix-table').addEventListener('click', (event) => {
     $('#matrix-table').querySelector('[data-package="' + button.dataset.package + '"]').focus();
   }
   if (button?.dataset.unit) openDrawer(byId.get(button.dataset.unit));
+});
+$('#show-package').addEventListener('click', () => {
+  switchView('diagram');
+  if (state.phase !== 'all') $('#phases [data-phase="all"]').click();
+  scroll.querySelector('.svg-unit.is-match')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  $('#packages').focus({ preventScroll: true });
 });
 $('#clear-package').addEventListener('click', () => selectPackage(''));
 
@@ -9007,6 +9424,7 @@ function renderMatrix() {
     return '<p><strong>' + id + ' 特批范围</strong>　' + md(item.owned.join(' ')) + '</p>';
   }).join('');
   $('#clear-package').hidden = !state.pkg;
+  $('#show-package').hidden = !state.pkg;
   $('#matrix-note').innerHTML = '<div class="lock-legend"><span class="lock-write">独占读写</span>'
     + '<span class="lock-read">只读开发依赖</span><span class="lock-grant">单文件特批</span></div>'
     + '<p>' + (state.pkg ? '当前追踪 <code>' + state.pkg + '</code> · 运行图已同步高亮。' : '点击包名联动运行图，点击工作树单元查看授权明细。')
@@ -9094,13 +9512,51 @@ function setReplay(index) {
   renderTelemetry();
   renderDiagram();
 }
-replay.addEventListener('input', () => setReplay(Number(replay.value)));
-$('#replay-prev').addEventListener('click', () => setReplay(state.cursor - 1));
-$('#replay-next').addEventListener('click', () => setReplay(state.cursor + 1));
+
+const autoplay = $('#replay-auto');
+const reducedReplay = window.matchMedia('(prefers-reduced-motion: reduce)');
+let replayTimer = null;
+function stopReplay() {
+  if (replayTimer !== null) window.clearInterval(replayTimer);
+  replayTimer = null;
+  autoplay.textContent = '▶ 自动回放';
+  autoplay.setAttribute('aria-pressed', 'false');
+}
+autoplay.addEventListener('click', () => {
+  if (replayTimer !== null) {
+    stopReplay();
+    return;
+  }
+  if (reducedReplay.matches) {
+    setReplay(replayLast);
+    return;
+  }
+  if (state.cursor === replayLast) setReplay(0);
+  autoplay.textContent = '⏸ 暂停';
+  autoplay.setAttribute('aria-pressed', 'true');
+  replayTimer = window.setInterval(() => {
+    setReplay(state.cursor + 1);
+    if (state.cursor === replayLast) stopReplay();
+  }, 220);
+});
+reducedReplay.addEventListener('change', (event) => {
+  if (event.matches && replayTimer !== null) {
+    stopReplay();
+    setReplay(replayLast);
+  }
+});
+function scrubTo(index) {
+  stopReplay();
+  setReplay(index);
+}
+
+replay.addEventListener('input', () => scrubTo(Number(replay.value)));
+$('#replay-prev').addEventListener('click', () => scrubTo(state.cursor - 1));
+$('#replay-next').addEventListener('click', () => scrubTo(state.cursor + 1));
 function chartSelection(event) {
   const point = event.target.closest('[data-replay-index]');
   if (!point) return;
-  setReplay(Number(point.dataset.replayIndex));
+  scrubTo(Number(point.dataset.replayIndex));
   if (event.type === 'keydown') {
     const replacement = $('#telemetry-chart').querySelector('[data-replay-index="' + point.dataset.replayIndex + '"]');
     replacement.focus();
@@ -9125,11 +9581,17 @@ rerenderLinkedViews = () => {
 renderTelemetry();
 
 const { commits, merges, relays, parallelMean, parallelPeak } = data.kpis;
+
+$('#global-metrics').innerHTML = [
+  ['单元', data.units.length], ['独立提交', commits], ['合入道岔', merges], ['跨模接力', relays],
+  ['Vitest', latest.at(-1).validation.unit], ['最近 E2E', labelPair(latest.at(-1).browser?.e2e)],
+].map(([label, value]) => '<div><span>' + label + '</span><b>' + value + '</b></div>').join('');
+
 const statistic = (label, value, scope) =>
   '<div><span>' + label + '</span><b class="mono">' + value + '</b><small>' + scope + '</small></div>';
 $('#protocol-health').textContent = data.snapshot.summary;
 $('#protocol-stats').innerHTML = [
-  statistic('累计独立提交', commits, '原型目录与 22 单元 · 去重非合并提交'),
+  statistic('累计独立提交', commits, '原型目录与 ' + data.units.length + ' 单元 · 去重非合并提交'),
   statistic('集成合入道岔', merges, '集成线、主线验收与收尾'),
   statistic('跨模型接力', relays, '已记载且已执行的模型转换'),
   statistic('平均 / 峰值并行路数', parallelMean + ' / ' + parallelPeak, '四个锁闭切面的派单路数'),

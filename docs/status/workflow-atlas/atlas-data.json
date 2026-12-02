@@ -1,9 +1,9 @@
 {
   "snapshot": {
-    "hash": "74f93bf485bc1e9bb3b605b897d3eeae0ec33432",
-    "date": "2026-12-02T17:02:53+08:00",
-    "at": "2026-12-02T16:30:00+08:00",
-    "summary": "P2-W0、P2-S1（含 M4）、P2-S2（含补丁）、P2-S3 及 P2-D1 M1–M3 已合入（integration/phase-2@d163027，932/932）；待 P2-D1 M3.1 补丁（京阪/ひのとり单行时刻与新干线频率）合入后，由已重置额度的 Codex 执行 P2-W2。",
+    "hash": "a87e51ef205fc3ea024d360cc9c58034d28ba286",
+    "date": "2026-12-02T19:43:42+08:00",
+    "at": "2026-12-02T19:40:00+08:00",
+    "summary": "Phase 2 前 6/7 单元（P2-Coord、P2-W0、P2-D1 M1–M3.1、P2-S1 含 M4、P2-S2 含补丁、P2-S3）已全部合入（integration/phase-2@0d15691，940/940），跨模型主控已独立复核 12 例黄金运价官方金额，待 Codex 执行收官单元 P2-W2。",
     "path": "docs/status/project-status.json"
   },
   "phases": [
@@ -5476,14 +5476,28 @@
             "insertions": 174,
             "deletions": 80
           }
+        },
+        {
+          "hash": "a87e51ef205fc3ea024d360cc9c58034d28ba286",
+          "parents": [
+            "0d15691c8acc913fd55a64b42677b7e886825182"
+          ],
+          "date": "2026-12-02T19:43:42+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-2): record P2-D1 M3.1 merge (940/940), log golden fare audit and unblock P2-W2",
+          "shortstat": {
+            "files": 4,
+            "insertions": 60,
+            "deletions": 56
+          }
         }
       ],
       "signals": [],
       "milestones": [],
       "shortstat": {
-        "files": 83,
-        "insertions": 2084,
-        "deletions": 484
+        "files": 87,
+        "insertions": 2144,
+        "deletions": 540
       },
       "touched": [],
       "packages": [],
@@ -5722,7 +5736,7 @@
       "phase": "P2",
       "lane": "parallel-4",
       "wave": "Wave 0→1",
-      "state": "partial",
+      "state": "merged",
       "title": "关西营业キロ、时刻与三语",
       "branch": "feat/p2-d1-kansai-data",
       "base": "a4cf86c2b427108e7d36660484e3fac6da29f2af",
@@ -5730,10 +5744,11 @@
       "worktree": "E:\\Workteree\\SENKIRO\\p2-d1-kansai-data",
       "crew": [
         "Codex",
-        "Gemini"
+        "Gemini",
+        "Codex"
       ],
-      "nextCrew": "Codex",
-      "relay": "Codex 完成 M0/M1 与 M2 初版，Gemini 完成 M2/M3，M3.1 已改派 Codex。",
+      "nextCrew": null,
+      "relay": "Codex 完成 M0/M1 与 M2 初版，Gemini 完成 M2/M3，Codex 接手 M3.1 并完成真实数据联调。",
       "starts": "a4cf86c2b427108e7d36660484e3fac6da29f2af",
       "merges": [
         {
@@ -5765,6 +5780,21 @@
           "packages": [
             "data-kansai",
             "data-pipeline"
+          ]
+        },
+        {
+          "hash": "0d15691c8acc913fd55a64b42677b7e886825182",
+          "parents": [
+            "74f93bf485bc1e9bb3b605b897d3eeae0ec33432",
+            "1aca694520413620d7aad6d585296c1c6ac13f7e"
+          ],
+          "date": "2026-12-02T19:16:43+08:00",
+          "author": "Morii9961",
+          "subject": "Merge branch 'feat/p2-d1-kansai-data' into integration/phase-2: complete P2-D1 M3.1 route frequency patch",
+          "kind": "unit",
+          "label": "M3.1 真实数据联调",
+          "packages": [
+            "data-kansai"
           ]
         }
       ],
@@ -5885,6 +5915,20 @@
             "insertions": 2547,
             "deletions": 11
           }
+        },
+        {
+          "hash": "1aca694520413620d7aad6d585296c1c6ac13f7e",
+          "parents": [
+            "74f93bf485bc1e9bb3b605b897d3eeae0ec33432"
+          ],
+          "date": "2026-12-02T18:43:22+08:00",
+          "author": "Morii9961",
+          "subject": "fix(data-kansai): enable four route families for the Phase 2 exit gate",
+          "shortstat": {
+            "files": 4,
+            "insertions": 421,
+            "deletions": 86
+          }
         }
       ],
       "signals": [],
@@ -5924,16 +5968,18 @@
         },
         {
           "id": "M3.1",
-          "label": "真实数据联调补丁",
-          "path": "docs/dispatch/phase-2/README.md",
-          "hashes": [],
-          "recorded": false
+          "label": "联调补丁",
+          "path": "docs/dispatch/reports/p2-d1-kansai-data.md",
+          "hashes": [
+            "1aca694520413620d7aad6d585296c1c6ac13f7e"
+          ],
+          "recorded": true
         }
       ],
       "shortstat": {
-        "files": 28,
-        "insertions": 7766,
-        "deletions": 110
+        "files": 32,
+        "insertions": 8187,
+        "deletions": 196
       },
       "touched": [
         "data-kansai",
@@ -5977,6 +6023,14 @@
         {
           "text": "**主控真实数据联调探针截获两项 Exit Gate 2 前置缺口（派 `P2-D1` 追加 M3.1 补丁后再开 `P2-W2`）**：",
           "path": "docs/dispatch/phase-2/README.md"
+        },
+        {
+          "text": "主控在 `0d15691` 以 `TURBO_FORCE=true` 复跑：Biome 421 文件 0 错 0 警，11 个项目 typecheck / build 通过（`apps/web/dist/assets/index-io9lAsN2.js` 579.86 kB / 185.72 kB gzip），全仓 **940/940**（86 个测试文件，`data-kansai` 66/66、`data-pipeline` 9/9）；设置 `SENKIRO_RAW_DIR=E:\\SENKIRO\\.local-raw-backup\\a-tokyo-atlas-fare\\raw` 重跑 `pnpm --filter @senkiro/data-kansai data:build` 退出 0 且 `git status` 无变化（16 项既有生成物逐字节不变）。本轮不改界面，未跑 E2E。",
+          "path": "docs/dispatch/phase-2/README.md"
+        },
+        {
+          "text": "移交事项：Phase 2 Wave 0 + Wave 1 全部 **6 / 7 单元**收口完毕，收官单元 **`P2-W2`** 前置条件已全部解除，可按 [p2-w2-exit-gate-brief.md](./p2-w2-exit-gate-brief.md) 立即建工作树并启动 Codex。",
+          "path": "docs/dispatch/phase-2/README.md"
         }
       ],
       "evidence": [
@@ -5985,8 +6039,20 @@
           "text": "- 主控在 `d163027` 以 `TURBO_FORCE=true` 复跑：Biome 421 文件 0 错 0 警，11 个项目 typecheck / build 通过（`index-*.js` 185.72 kB gzip，`@senkiro/data-kansai/route` 未打入 Atlas 块），全仓 **932/932**（86 个测试文件，`data-kansai` 58/58、`data-pipeline` 9/9）；设置 `SENKIRO_RAW_DIR=E:\\SENKIRO\\.local-raw-backup\\a-tokyo-atlas-fare\\raw` 重跑 `pnpm --filter @senkiro/data-kansai data:build` 退出 0 且 `git status` 无变化（16 项既有生成物逐字节不变）。本轮未改界面，未跑 E2E。"
         },
         {
+          "path": "docs/dispatch/phase-2/README.md",
+          "text": "- 主控在 `0d15691` 以 `TURBO_FORCE=true` 复跑：Biome 421 文件 0 错 0 警，11 个项目 typecheck / build 通过（`apps/web/dist/assets/index-io9lAsN2.js` 579.86 kB / 185.72 kB gzip），全仓 **940/940**（86 个测试文件，`data-kansai` 66/66、`data-pipeline` 9/9）；设置 `SENKIRO_RAW_DIR=E:\\SENKIRO\\.local-raw-backup\\a-tokyo-atlas-fare\\raw` 重跑 `pnpm --filter @senkiro/data-kansai data:build` 退出 0 且 `git status` 无变化（16 项既有生成物逐字节不变）。本轮不改界面，未跑 E2E。"
+        },
+        {
           "path": "docs/dispatch/reports/p2-d1-kansai-data.md",
-          "text": "**最新验证数据状态**：M2（`b56f4fa`）与 M3 全部工作及全工作区校验均绿灯通过（M1 已于 `3a58591` 合入，315/359，44 段获批留空；M4 与 P2-S2 四组直通联调通过；覆盖集三语站名、Phase 1 §5.8-2 与 §5.8-6 收口完成）。"
+          "text": "**最新验证数据状态**：M3.1 两条真实查询均通过四类方案联调，全仓强制验证通过。M2（`b56f4fa`）与 M3 已合入（M1 已于 `3a58591` 合入，315/359，44 段获批留空；M4 与 P2-S2 四组直通联调通过；覆盖集三语站名、Phase 1 §5.8-2 与 §5.8-6 收口完成）。"
+        },
+        {
+          "path": "docs/dispatch/reports/p2-d1-kansai-data.md",
+          "text": "| `pnpm --filter @senkiro/data-kansai check` | 退出 0，检查 41 个文件。 |"
+        },
+        {
+          "path": "docs/dispatch/reports/p2-d1-kansai-data.md",
+          "text": "| `pnpm check` | 退出 0，Biome 421 个文件，11 / 11 个任务。 |"
         },
         {
           "path": "docs/dispatch/reports/p2-d1-kansai-data.md",
@@ -6815,7 +6881,7 @@
       "phase": "P2",
       "lane": "exit",
       "wave": "Wave 2",
-      "state": "waiting",
+      "state": "ready",
       "title": "Exit Gate 2 收官联调",
       "branch": "feat/p2-w2-exit-gate",
       "base": null,
@@ -6888,7 +6954,7 @@
       "readOnly": [],
       "decisions": [
         {
-          "text": "已定稿 S0–S5 细化指南，待 P2-D1 M3.1 补丁先合入后开工。",
+          "text": "P2-D1 M3.1 已合入。S0–S5 前置齐备，验收仍待执行。",
           "path": "docs/dispatch/phase-2/README.md"
         },
         {
@@ -7955,6 +8021,58 @@
         "ui-kit"
       ],
       "validation": null
+    },
+    {
+      "hash": "0d15691c8acc913fd55a64b42677b7e886825182",
+      "label": "M3.1 真实数据联调",
+      "phase": "P2",
+      "unitId": "P2-D1",
+      "date": "2026-12-02T19:16:43+08:00",
+      "workspaces": [
+        "web",
+        "contracts",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "domain-core",
+        "fare-engine",
+        "local-db",
+        "route-engine",
+        "station-3d",
+        "ui-kit"
+      ],
+      "validation": {
+        "hash": "0d15691c8acc913fd55a64b42677b7e886825182",
+        "unit": 940,
+        "biome": 421,
+        "packages": 11,
+        "e2e": null,
+        "text": "- 主控在 `0d15691` 以 `TURBO_FORCE=true` 复跑：Biome 421 文件 0 错 0 警，11 个项目 typecheck / build 通过（`apps/web/dist/assets/index-io9lAsN2.js` 579.86 kB / 185.72 kB gzip），全仓 **940/940**（86 个测试文件，`data-kansai` 66/66、`data-pipeline` 9/9）；设置 `SENKIRO_RAW_DIR=E:\\SENKIRO\\.local-raw-backup\\a-tokyo-atlas-fare\\raw` 重跑 `pnpm --filter @senkiro/data-kansai data:build` 退出 0 且 `git status` 无变化（16 项既有生成物逐字节不变）。本轮不改界面，未跑 E2E。",
+        "path": "docs/dispatch/phase-2/README.md",
+        "evidenceCommit": null,
+        "kind": "主控验收归档"
+      }
+    },
+    {
+      "hash": "a87e51ef205fc3ea024d360cc9c58034d28ba286",
+      "label": "docs(phase-2): record P2-D1 M3.1 merge (940/940), log golden fare audit and unblock P2-W2",
+      "phase": "P2",
+      "unitId": "P2-Coord",
+      "date": "2026-12-02T19:43:42+08:00",
+      "workspaces": [
+        "web",
+        "contracts",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "domain-core",
+        "fare-engine",
+        "local-db",
+        "route-engine",
+        "station-3d",
+        "ui-kit"
+      ],
+      "validation": null
     }
   ],
   "matrix": [
@@ -8145,9 +8263,9 @@
     }
   ],
   "kpis": {
-    "commits": 290,
-    "merges": 23,
-    "relays": 9,
+    "commits": 292,
+    "merges": 24,
+    "relays": 10,
     "parallelMean": 3,
     "parallelPeak": 4
   }

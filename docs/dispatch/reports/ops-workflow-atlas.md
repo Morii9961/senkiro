@@ -1,10 +1,48 @@
 # OPS-VIZ 交接报告 · SENKIRO 総合指令盤
 
-- **Status: READY_FOR_MERGE**
+- **Status: READY_FOR_MERGE (R2)**
 - **分支** `feat/ops-workflow-atlas`
 - **工作树** `E:\Workteree\SENKIRO\ops-workflow-atlas`
 - **派单与数据基准** `74f93bf485bc1e9bb3b605b897d3eeae0ec33432`，开工时指向 `origin/integration/phase-2`
 - **交付入口** [workflow-atlas.html](../../status/workflow-atlas.html)，直接双击打开。页面内联样式、脚本和数据。归档链接使用仓库相对路径，随仓库目录打开时可访问。
+
+## Round 2 · 视觉与交互精修
+
+- **集成快照** `a87e51e`，通过 `git fetch origin` 与 `git merge origin/integration/phase-2 --no-edit` 同步，合并提交 `875f36e` 无冲突。R2 以该归档确认 P2-D1 M3.1 已在 `0d15691` 合入，P2-W2 前置齐备，Exit Gate 2 仍待验收。
+- **运行图** Lab A/B/C 分别移到 W1 / 01–03，并连入 P0-S1/S2/S3 对应股道。图面保留三条对位主渡线，其他原型迁移关系可在行路卡查阅。SVG 桌面逻辑高度由 479 降至 364，1440×900 内可以看到遥测标题和阶梯图起始部分。
+- **波次与信号** 主控、W0、Wave 1 与 Wave 2 按阶段的真实关系分岔与汇流，P1 按已归档裁定省去 W0，P2-D1 从 Wave 0→1 先行。CTC 渡线由水平引出、圆角及 45° 切入构成，净空不足的股道使用竖向过轨段。底色描边与标签遮罩让跨轨断口避开文字。集成双轨上分别设置 Gate 0、1、2 灯柱，普通合入仍用菱形。
+- **顶栏与主题** 全局遥测从 JSON 提取 **22 个单元、292 个独立提交、24 个合入节点、10 次跨模型接力、940 项 Vitest、最近归档 E2E 91/91**。筛选结果用圆角发光灯槽标示。和纸浅色主题使用明朝／宋体栈、主副刻度和纸纹。
+- **回放与行路卡** 自动回放每 220 ms 前进一步，到末端停止。暂停、手动定位和减少动态效果的末端直达均已核验。列车与道岔浮牌支持鼠标和键盘。行路卡短 SHA 为七位，复制实测取到原始完整 SHA，DOM 保留 `data-sha` 和 `title`。停站里程碑用纵向时间轴呈现。
+- **视图联动** 在锁闭表选包后可一键回到运行图，保留包筛选。页脚的三个相对链接指向项目仪表盘、状态快照和 Phase 2 调度归档。
+
+### R2 实跑验证
+
+| 命令 | 实际结果 |
+| --- | --- |
+| `node --check docs/status/workflow-atlas/app.js`、`node --check docs/status/workflow-atlas/panels.js` | 均退出 0。 |
+| `node docs/status/workflow-atlas/build-atlas.mjs` | 退出 0，重新生成内联页面与 JSON 快照。 |
+| `node docs/status/workflow-atlas/build-atlas.mjs --check` | 退出 0，复核 356 个 Git 对象与 44 份文档，两个生成产物零漂移。 |
+| `node docs/status/workflow-atlas/verify-ui.mjs` | 退出 0。Chromium `file://` 离线，零控制台错误、零页面异常、零 HTTP(S) 请求。双主题、双视口 22 个列车及附加标签零碰撞。验证顶栏数值、主干信号、渡线避让、波次、自动回放与减少动态效果、浮牌、短 SHA 和实际剪贴板、四切面及跨视图联动。 |
+| PowerShell 设置 `TURBO_FORCE=true` 后执行 `pnpm check` | 退出 0，421 个文件通过 Biome，11 / 11 个任务通过，0 个缓存命中。 |
+| `git diff --cached --check` 与暂存路径检查 | 仅包含派单白名单内的文件。无新增依赖，11 张 PNG 位于 Git 忽略目录。 |
+
+### R2 截图逐张复核
+
+首次浏览器验收发现 P2-W2 的「待发车」越出所属区间。为 Wave 1 汇流端和收官车留出净空后复拍，最终 11 张逐张查看。
+
+| 截图 | 视口 | 目视复核 |
+| --- | --- | --- |
+| [desktop-dark.png](../../../apps/web/playwright-report/ops-viz/desktop-dark.png) | 1440×900 | 三条 Lab 对位渡线、波次阶梯、双轨与三座信号机同屏，下方可见遥测首段。 |
+| [desktop-light.png](../../../apps/web/playwright-report/ops-viz/desktop-light.png) | 1440×900 | 明朝标题、纸纹和主副格线清晰，列车与合入信号保持对比。 |
+| [desktop-tooltip.png](../../../apps/web/playwright-report/ops-viz/desktop-tooltip.png) | 1440×900 | P2-D1 浮牌显示三段模型接力、增删行数与 M3.1 合入短 SHA，完整留在画布内。 |
+| [desktop-drawer.png](../../../apps/web/playwright-report/ops-viz/desktop-drawer.png) | 1440×900 | 开工基准与合入节点均为七位 SHA，已复制反馈可见。 |
+| [desktop-milestones.png](../../../apps/web/playwright-report/ops-viz/desktop-milestones.png) | 1440×900 | 纵向站点线连接里程碑，已记录与计划节点可区分。 |
+| [desktop-matrix.png](../../../apps/web/playwright-report/ops-viz/desktop-matrix.png) | 1440×900 | 11 个包列显示完整，包追踪高亮和运行图跳转按钮可辨。 |
+| [desktop-protocol.png](../../../apps/web/playwright-report/ops-viz/desktop-protocol.png) | 1440×900 | 主控摘要、五大铁律、遥测与三个页脚入口可读。 |
+| [desktop-telemetry.png](../../../apps/web/playwright-report/ops-viz/desktop-telemetry.png) | 1440×900 | 阶梯、游标、自动回放按钮、工作区包和运行图灯槽同屏。 |
+| [mobile-dark.png](../../../apps/web/playwright-report/ops-viz/mobile-dark.png) | 390×844 | 全宽六项遥测以及三个 Lab 标签可读，横向滚动限于图板。 |
+| [mobile-light.png](../../../apps/web/playwright-report/ops-viz/mobile-light.png) | 390×844 | 和纸对比度合适，分区铭牌与轨道标签无重叠。 |
+| [mobile-drawer.png](../../../apps/web/playwright-report/ops-viz/mobile-drawer.png) | 390×844 | 抽屉在窄屏完整展开，SHA 胶囊及复制按钮排布稳定。 |
 
 ## 交付与白名单
 

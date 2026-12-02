@@ -16,7 +16,8 @@ function switchView(view) {
   for (const name of ['diagram', 'matrix', 'protocol']) {
     $('#' + name + '-view').hidden = name !== view;
   }
-  if (view === 'diagram') chartWidth();
+  if (view === 'diagram') renderDiagram();
+  else stopReplay();
 }
 $('#views').addEventListener('click', (event) => {
   const button = event.target.closest('[data-view]');
@@ -37,6 +38,12 @@ $('#matrix-table').addEventListener('click', (event) => {
     $('#matrix-table').querySelector('[data-package="' + button.dataset.package + '"]').focus();
   }
   if (button?.dataset.unit) openDrawer(byId.get(button.dataset.unit));
+});
+$('#show-package').addEventListener('click', () => {
+  switchView('diagram');
+  if (state.phase !== 'all') $('#phases [data-phase="all"]').click();
+  scroll.querySelector('.svg-unit.is-match')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  $('#packages').focus({ preventScroll: true });
 });
 $('#clear-package').addEventListener('click', () => selectPackage(''));
 
@@ -59,6 +66,7 @@ function renderMatrix() {
     return '<p><strong>' + id + ' 特批范围</strong>　' + md(item.owned.join(' ')) + '</p>';
   }).join('');
   $('#clear-package').hidden = !state.pkg;
+  $('#show-package').hidden = !state.pkg;
   $('#matrix-note').innerHTML = '<div class="lock-legend"><span class="lock-write">独占读写</span>'
     + '<span class="lock-read">只读开发依赖</span><span class="lock-grant">单文件特批</span></div>'
     + '<p>' + (state.pkg ? '当前追踪 <code>' + state.pkg + '</code> · 运行图已同步高亮。' : '点击包名联动运行图，点击工作树单元查看授权明细。')
@@ -146,13 +154,51 @@ function setReplay(index) {
   renderTelemetry();
   renderDiagram();
 }
-replay.addEventListener('input', () => setReplay(Number(replay.value)));
-$('#replay-prev').addEventListener('click', () => setReplay(state.cursor - 1));
-$('#replay-next').addEventListener('click', () => setReplay(state.cursor + 1));
+
+const autoplay = $('#replay-auto');
+const reducedReplay = window.matchMedia('(prefers-reduced-motion: reduce)');
+let replayTimer = null;
+function stopReplay() {
+  if (replayTimer !== null) window.clearInterval(replayTimer);
+  replayTimer = null;
+  autoplay.textContent = '▶ 自动回放';
+  autoplay.setAttribute('aria-pressed', 'false');
+}
+autoplay.addEventListener('click', () => {
+  if (replayTimer !== null) {
+    stopReplay();
+    return;
+  }
+  if (reducedReplay.matches) {
+    setReplay(replayLast);
+    return;
+  }
+  if (state.cursor === replayLast) setReplay(0);
+  autoplay.textContent = '⏸ 暂停';
+  autoplay.setAttribute('aria-pressed', 'true');
+  replayTimer = window.setInterval(() => {
+    setReplay(state.cursor + 1);
+    if (state.cursor === replayLast) stopReplay();
+  }, 220);
+});
+reducedReplay.addEventListener('change', (event) => {
+  if (event.matches && replayTimer !== null) {
+    stopReplay();
+    setReplay(replayLast);
+  }
+});
+function scrubTo(index) {
+  stopReplay();
+  setReplay(index);
+}
+
+replay.addEventListener('input', () => scrubTo(Number(replay.value)));
+$('#replay-prev').addEventListener('click', () => scrubTo(state.cursor - 1));
+$('#replay-next').addEventListener('click', () => scrubTo(state.cursor + 1));
 function chartSelection(event) {
   const point = event.target.closest('[data-replay-index]');
   if (!point) return;
-  setReplay(Number(point.dataset.replayIndex));
+  scrubTo(Number(point.dataset.replayIndex));
   if (event.type === 'keydown') {
     const replacement = $('#telemetry-chart').querySelector('[data-replay-index="' + point.dataset.replayIndex + '"]');
     replacement.focus();
@@ -177,11 +223,17 @@ rerenderLinkedViews = () => {
 renderTelemetry();
 
 const { commits, merges, relays, parallelMean, parallelPeak } = data.kpis;
+
+$('#global-metrics').innerHTML = [
+  ['单元', data.units.length], ['独立提交', commits], ['合入道岔', merges], ['跨模接力', relays],
+  ['Vitest', latest.at(-1).validation.unit], ['最近 E2E', labelPair(latest.at(-1).browser?.e2e)],
+].map(([label, value]) => '<div><span>' + label + '</span><b>' + value + '</b></div>').join('');
+
 const statistic = (label, value, scope) =>
   '<div><span>' + label + '</span><b class="mono">' + value + '</b><small>' + scope + '</small></div>';
 $('#protocol-health').textContent = data.snapshot.summary;
 $('#protocol-stats').innerHTML = [
-  statistic('累计独立提交', commits, '原型目录与 22 单元 · 去重非合并提交'),
+  statistic('累计独立提交', commits, '原型目录与 ' + data.units.length + ' 单元 · 去重非合并提交'),
   statistic('集成合入道岔', merges, '集成线、主线验收与收尾'),
   statistic('跨模型接力', relays, '已记载且已执行的模型转换'),
   statistic('平均 / 峰值并行路数', parallelMean + ' / ' + parallelPeak, '四个锁闭切面的派单路数'),

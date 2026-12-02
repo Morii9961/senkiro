@@ -10,6 +10,8 @@ const fromWeb = createRequire(resolve(root, 'apps/web/package.json'));
 const { chromium } = createRequire(fromWeb.resolve('@playwright/test'))('playwright');
 const url = pathToFileURL(resolve(root, 'docs/status/workflow-atlas.html')).href;
 const data = JSON.parse(readFileSync(resolve(import.meta.dirname, 'atlas-data.json'), 'utf8'));
+const latestVitest = data.timeline.findLast((event) => event.validation).validation.unit;
+const recordedE2E = data.timeline.findLast((event) => event.validation?.e2e).validation.e2e.join('/');
 const outputPath = 'apps/web/playwright-report/ops-viz';
 execFileSync('git', ['check-ignore', '--quiet', '--', outputPath + '/desktop-dark.png'], { cwd: root });
 const output = resolve(root, outputPath);
@@ -20,6 +22,7 @@ const remoteRequests = [];
 const browser = await chromium.launch({ headless: true });
 async function open(viewport) {
   const context = await browser.newContext({ viewport, offline: true, reducedMotion: 'reduce' });
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   const page = await context.newPage();
   page.on('console', (message) => {
     if (message.type() === 'error') errors.push(message.text());
@@ -55,6 +58,29 @@ async function checkGeometry(page) {
         }
       }
     }
+
+    const cutouts = [...svg.querySelectorAll('#switch-clearance rect[fill="black"]')].map((item) => item.getBBox());
+    if (cutouts.length !== labels.length || !labels.every(({ box }) => cutouts.some((cutout) =>
+      cutout.x <= box.x && cutout.y <= box.y && cutout.x + cutout.width >= box.x + box.width &&
+      cutout.y + cutout.height >= box.y + box.height))) {
+      findings.push('CTC bridges are missing label clearance');
+    }
+    if (svg.querySelectorAll('.svg-gate').length !== 3 || svg.querySelectorAll('.svg-base').length !== 6 ||
+      svg.querySelectorAll('.svg-migration').length !== 3 || height > 364) {
+      findings.push('Lab joins, double mainline, phase signals or chart height regressed');
+    }
+    for (const pair of svg.querySelectorAll('.svg-migration')) {
+      const railY = (id) => svg.querySelector('.svg-unit[data-unit="' + id + '"] .svg-route').getAttribute('y1');
+      if (railY(pair.dataset.from) !== railY(pair.dataset.to)) findings.push('Lab and Wave 1 tracks drifted apart');
+    }
+    const trackX = (id) => Number(svg.querySelector('.svg-unit[data-unit="' + id + '"] .svg-unit-label').getAttribute('x'));
+    if (!(trackX('P2-Coord') < trackX('P2-W0') && trackX('P2-W0') < trackX('P2-S1') &&
+      trackX('P2-D1') < trackX('P2-S1') && trackX('P2-S1') < trackX('P2-W2'))) {
+      findings.push('Wave departure ordering regressed');
+    }
+    if (![...svg.querySelectorAll('.svg-switch')].every((path) => path.getAttribute('d').includes(' Q '))) {
+      findings.push('Missing rounded turnout');
+    }
     return findings;
   });
   assert.deepEqual(failures, []);
@@ -68,6 +94,9 @@ try {
   assert.equal(await theme(desktop), 'dark');
   assert.deepEqual(await desktop.locator('#atlas-data').evaluate((node) => JSON.parse(node.textContent)), data);
   await checkGeometry(desktop);
+  assert.ok((await desktop.locator('.telemetry').boundingBox()).y < 900);
+  assert.deepEqual(await desktop.locator('#global-metrics b').allTextContents(),
+    [data.units.length, data.kpis.commits, data.kpis.merges, data.kpis.relays, latestVitest, recordedE2E].map(String));
   await screenshot(desktop, 'desktop-dark');
 
   await desktop.locator('#theme').click();
@@ -78,6 +107,20 @@ try {
   await screenshot(desktop, 'desktop-light');
   await desktop.locator('#theme').click();
 
+
+  const focused = desktop.locator('.svg-unit[data-unit="P2-D1"]');
+  await focused.locator('.svg-hit').hover();
+  const tooltip = desktop.locator('#train-tooltip');
+  assert.equal(await tooltip.isVisible(), true);
+  assert.match(await tooltip.innerText(), /P2-D1.*Codex.*Gemini.*0d15691.*点击打开行路卡/s);
+  const tipBox = await tooltip.boundingBox();
+  const frameBox = await desktop.locator('.diagram-frame').boundingBox();
+  assert.ok(tipBox.x >= frameBox.x && tipBox.y >= frameBox.y &&
+    tipBox.x + tipBox.width <= frameBox.x + frameBox.width && tipBox.y + tipBox.height <= frameBox.y + frameBox.height);
+  await screenshot(desktop, 'desktop-tooltip');
+  await desktop.locator('#theme').hover();
+  assert.equal(await tooltip.isVisible(), false);
+
   for (const id of ['Lab B', 'P0-S1', 'P1-S3', 'P2-S2']) {
     const unit = data.units.find((entry) => entry.id === id);
     await desktop.locator('.svg-unit[data-unit="' + id + '"] .svg-hit').click();
@@ -87,12 +130,32 @@ try {
     const rendered = await desktop.locator('#drawer .commit-list li').evaluateAll((entries) =>
       entries.map((entry) => ({ hash: entry.dataset.commit, subject: entry.firstElementChild.textContent })));
     assert.deepEqual(rendered, [...unit.commits].reverse().sort((a, b) => Date.parse(b.date) - Date.parse(a.date)).map(({ hash, subject }) => ({ hash, subject })));
-    if (id === 'P1-S3') await screenshot(desktop, 'desktop-drawer');
+
+    const chip = desktop.locator('#drawer [data-sha="' + hash + '"]').first();
+    assert.equal(await chip.textContent(), hash.slice(0, 7));
+    assert.equal(await chip.getAttribute('title'), hash);
+    assert.doesNotMatch(await desktop.locator('#drawer-content').innerText(), /\b[0-9a-f]{40}\b/);
+    if (id === 'P1-S3') {
+      const copy = chip.locator('..').locator('[data-copy-sha]');
+      await copy.click();
+      await desktop.waitForFunction(() => document.querySelector('#copy-status').textContent.includes('已复制完整 SHA'));
+      assert.equal(await copy.textContent(), '已复制');
+      assert.equal(await desktop.evaluate(() => navigator.clipboard.readText()), hash);
+      assert.ok(await desktop.locator('.station-timeline li').count());
+      await desktop.locator('#drawer').evaluate((node) => { node.scrollTop = 0; });
+      await screenshot(desktop, 'desktop-drawer');
+      await desktop.locator('.station-timeline').evaluate((timeline) => timeline.scrollIntoView({ block: 'center' }));
+      await screenshot(desktop, 'desktop-milestones');
+    }
     await desktop.keyboard.press('Escape');
     assert.equal(await desktop.locator('#drawer').isVisible(), false);
   }
   const spliced = data.units.find((unit) => unit.id === 'P2-D1').merges[0];
-  await desktop.locator('[data-merge="' + spliced.hash + '"]').press('Enter');
+  const turnout = desktop.locator('[data-merge="' + spliced.hash + '"]');
+  await turnout.focus();
+  assert.equal(await tooltip.isVisible(), true);
+  assert.match(await tooltip.innerText(), new RegExp(spliced.hash.slice(0, 7)));
+  await turnout.press('Enter');
   assert.equal(await desktop.locator('#drawer-title').textContent(), 'P2-D1');
   assert.equal(await desktop.locator('#drawer .selected').textContent(), spliced.label);
   await desktop.keyboard.press('Escape');
@@ -121,15 +184,31 @@ try {
   await desktop.locator('#matrix-table [data-package="fare-engine"]').click();
   assert.equal(await desktop.locator('#matrix-table [data-package="fare-engine"]').getAttribute('aria-pressed'), 'true');
   await screenshot(desktop, 'desktop-matrix');
+  await desktop.locator('#show-package').click();
+  assert.equal(await desktop.locator('#diagram-view').isVisible(), true);
+  assert.equal(await desktop.locator('#packages').inputValue(), 'fare-engine');
+  assert.ok(await desktop.locator('.svg-unit.is-match[data-unit="P2-S2"]').count());
   await desktop.locator('[data-view="protocol"]').click();
   assert.equal(await desktop.locator('#protocol-rules li').count(), 5);
+  await desktop.locator('#protocol-view').scrollIntoViewIfNeeded();
+  assert.equal(await desktop.locator('#protocol-rules').evaluate((list) => {
+    const walker = document.createTreeWalker(list, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) {
+      const text = walker.currentNode;
+      if (!text.parentElement.closest('code') && text.textContent.includes('**')) return false;
+    }
+    return true;
+  }), true);
+  await screenshot(desktop, 'desktop-protocol');
+  assert.deepEqual(await desktop.locator('.site-footer a').evaluateAll((links) => links.map((anchor) => anchor.getAttribute('href'))),
+    ['dashboard.html', 'project-status.json', '../dispatch/phase-2/README.md']);
   await desktop.locator('[data-view="diagram"]').click();
   assert.equal(await desktop.locator('#packages').inputValue(), 'fare-engine');
   assert.ok(await desktop.locator('.svg-unit.is-match[data-unit="P2-S2"]').count());
 
   const slider = desktop.locator('#replay');
   await slider.scrollIntoViewIfNeeded();
-  assert.equal(await desktop.locator('[data-metric="vitest"]').textContent(), '932');
+  assert.equal(await desktop.locator('[data-metric="vitest"]').textContent(), String(latestVitest));
   assert.equal(await desktop.locator('[data-metric="packages"]').textContent(), '11');
   assert.equal(await desktop.locator('.e2e-label').count(), 4);
   const track = await slider.boundingBox();
@@ -142,11 +221,38 @@ try {
   assert.equal(await desktop.locator('[data-metric="packages"]').textContent(), '0');
   assert.equal(await desktop.locator('.svg-unit[data-unit="P0-S1"].replay-off').count(), 1);
   await slider.press('End');
-  assert.equal(await desktop.locator('[data-metric="vitest"]').textContent(), '932');
-  assert.equal(await desktop.locator('[data-metric="e2e"]').textContent(), '91/91');
+  assert.equal(await desktop.locator('[data-metric="vitest"]').textContent(), String(latestVitest));
+  assert.equal(await desktop.locator('[data-metric="e2e"]').textContent(), recordedE2E);
   assert.equal(await desktop.locator('#replay-packages button').count(), 11);
   await desktop.locator('.telemetry').scrollIntoViewIfNeeded();
   await screenshot(desktop, 'desktop-telemetry');
+
+  const play = desktop.locator('#replay-auto');
+  const position = () => slider.inputValue().then(Number);
+  const last = data.timeline.length - 1;
+  await desktop.emulateMedia({ reducedMotion: 'no-preference' });
+  await play.click();
+  assert.equal(await play.getAttribute('aria-pressed'), 'true');
+  assert.match(await play.textContent(), /暂停/);
+  await desktop.waitForFunction(() => Number(document.querySelector('#replay').value) >= 2);
+  await play.click();
+  const paused = await position();
+  assert.ok(paused < last);
+  await desktop.waitForTimeout(350);
+  assert.equal(await position(), paused);
+  assert.match(await play.textContent(), /自动回放/);
+  await slider.fill(String(last - 2));
+  await play.click();
+  await desktop.waitForFunction(() => document.querySelector('#replay').value === document.querySelector('#replay').max);
+  assert.equal(await play.getAttribute('aria-pressed'), 'false');
+  assert.equal(await desktop.locator('[data-metric="vitest"]').textContent(), String(latestVitest));
+  assert.equal(await desktop.locator('.svg-merge.replay-off').count(), 0);
+  await desktop.emulateMedia({ reducedMotion: 'reduce' });
+  await slider.press('Home');
+  await play.click();
+  assert.equal(await position(), last);
+  assert.equal(await play.getAttribute('aria-pressed'), 'false');
+
 
   const mobile = await open({ width: 390, height: 844 });
   await checkGeometry(mobile);
@@ -156,10 +262,13 @@ try {
   assert.equal(await theme(mobile), 'light');
   await checkGeometry(mobile);
   await screenshot(mobile, 'mobile-light');
+  await mobile.locator('.svg-unit[data-unit="Lab B"] .svg-hit').click();
+  assert.equal(await mobile.locator('#drawer-title').textContent(), 'Lab B');
+  await screenshot(mobile, 'mobile-drawer');
 
   assert.deepEqual(errors, []);
   assert.deepEqual(remoteRequests, []);
-  console.log('Chromium file:// offline: 22 labels, 4 unit drawers, 1 turnout, filters, 4 matrices, protocol, replay and 7 screenshots.');
+  console.log('Chromium file:// offline: 22 labels, 4 unit drawers, 1 turnout, filters, 4 matrices, protocol, clipboard, timed and reduced-motion replay, zero collisions and 11 screenshots.');
   console.log(output);
 } finally {
   await browser.close();

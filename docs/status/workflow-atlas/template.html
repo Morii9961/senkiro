@@ -15,8 +15,11 @@
         <p class="subtitle"><span lang="ja">列車運行図表</span> <span class="sep">/</span> 从原型到主线的协作归档</p>
       </div>
       <div class="mast-side">
-        <button id="theme" type="button" class="theme" aria-pressed="false"><span class="theme-icon" aria-hidden="true">◐</span><span>和纸浅色</span></button>
-        <div class="gate-strip" id="gates" aria-label="阶段验收信号"></div>
+        <div class="mast-actions">
+          <button id="theme" type="button" class="theme" aria-pressed="false"><span class="theme-icon" aria-hidden="true">◐</span><span>和纸浅色</span></button>
+          <div class="gate-strip" id="gates" aria-label="阶段验收信号"></div>
+        </div>
+        <div id="global-metrics" class="global-metrics" aria-label="全局调度与验收读数"></div>
       </div>
     </header>
 
@@ -58,11 +61,15 @@
           </ul>
         </header>
         <p class="mobile-hint">横滑查看相邻闭塞区间，也可点选上方阶段。</p>
-        <div id="board-scroll" class="diagram-scroll" tabindex="0" aria-label="可横向滚动的运行图"></div>
+        <div class="diagram-frame">
+          <div id="board-scroll" class="diagram-scroll" tabindex="0" aria-label="可横向滚动的运行图"></div>
+          <div id="train-tooltip" role="tooltip" hidden></div>
+        </div>
         <footer class="board-footer">
           <ul class="signals" aria-label="运行图图例">
             <li><i class="legend-stop"></i>里程碑</li>
             <li><i class="legend-merge"></i>核验合入</li>
+            <li><i class="legend-gate"></i>阶段验收</li>
             <li><i class="legend-relay"></i>司乘交代</li>
             <li><i class="legend-planned"></i>待开通</li>
           </ul>
@@ -80,7 +87,8 @@
         <div class="scrubber">
           <div class="scrubber-track"><button type="button" id="replay-prev" aria-label="上一个合入点">‹</button>
             <input type="range" id="replay" min="0" step="1" aria-label="历史回放">
-            <button type="button" id="replay-next" aria-label="下一个合入点">›</button></div>
+            <button type="button" id="replay-next" aria-label="下一个合入点">›</button>
+            <button type="button" id="replay-auto" aria-pressed="false">▶ 自动回放</button></div>
           <div id="replay-label" aria-live="polite"></div>
           <div id="replay-packages" class="package-chips" aria-label="该时点已加入的工作区包"></div>
         </div>
@@ -91,6 +99,7 @@
       <header class="panel-head"><div><h2 id="matrix-title">連動鎖閉表 <span class="en">/ INTERLOCKING MATRIX</span></h2><p>按并行切面查看独占白名单、只读依赖与单文件特批。</p></div></header>
       <div class="matrix-controls">
         <div id="matrix-slices" class="phase-control" aria-label="并行切面"></div>
+        <button type="button" id="show-package" hidden>在运行图中查看 ↗</button>
         <button type="button" id="clear-package" hidden>清除包追踪 ×</button>
       </div>
       <div class="matrix-scroll" tabindex="0" aria-label="可横向滚动的锁闭表" id="matrix-table"></div>
@@ -102,11 +111,12 @@
       <div class="protocol-content"><h3>并行隔离五大铁律</h3><ol id="protocol-rules"></ol><p id="protocol-source"></p></div>
     </section>
 
-    <footer class="site-footer"><span>Git 与调度归档 <code id="snapshot"></code></span><a href="project-status.json">打开状态快照 ↗</a></footer>
+    <footer class="site-footer"><span>Git 与调度归档 <code id="snapshot"></code></span><nav aria-label="相关归档"><a href="dashboard.html">项目仪表盘 ↗</a><a href="project-status.json">状态快照 ↗</a><a href="../dispatch/phase-2/README.md">Phase 2 调度归档 ↗</a></nav></footer>
   </main>
   <dialog id="drawer" class="drawer" aria-labelledby="drawer-title">
     <div class="drawer-toolbar"><span lang="ja">列車行路カード</span><button type="button" id="drawer-close" aria-label="关闭详情" autofocus>×</button></div>
     <div id="drawer-content"></div>
+    <span id="copy-status" class="visually-hidden" role="status"></span>
   </dialog>
   <script id="atlas-data" type="application/json"><!-- ATLAS_DATA --></script>
   <script><!-- ATLAS_SCRIPT --></script>

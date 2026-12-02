@@ -11,33 +11,31 @@ const escape = (value) => String(value ?? '').replace(/[&<>"']/g, (char) =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
 const short = (hash) => hash?.slice(0, 7) ?? '—';
 const md = (text) => escape(text).replace(/\x60([^\x60]+)\x60/g, '<code class="inline-code">$1</code>')
-  .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
+  .replace(/\*\*((?:<code class="inline-code">[^<]*<\/code>|[^*\n]|\*(?!\*))*)\*\*/g, '<strong>$1</strong>').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
 const link = (path, label) => '<a href="../../' + escape(path) + '">' + escape(label) + ' ↗</a>';
 const crewVar = (model) => model ? 'var(--' + model.toLowerCase() + ')' : 'var(--quiet)';
 const crewStyle = (model) => 'style="--crew:' + crewVar(model) + '"';
 const stateNames = {
   archived: '原型已归档', published: '主控已交付', merged: '已合入验收',
-  partial: '已分段合入', waiting: '等待前置', 'coord-running': '主控接力中',
+  partial: '已分段合入', waiting: '等待前置', ready: '前置齐备 · 待发车', 'coord-running': '主控接力中',
 };
 const blockDefs = [
-  { id: 'Lab', title: '先行原型', note: '東京 / 梅田 / 新宿', width: 156 },
+  { id: 'Lab', title: '先行原型', note: '東京 / 梅田 / 新宿', width: 142 },
   ...data.phases.map((phase, i) => ({
-    ...phase, title: 'PHASE 0' + i, note: phase.title, width: [232, 255, 327][i],
+    ...phase, title: 'PHASE 0' + i, note: phase.title, width: [269, 281, 385][i],
   })),
-  { id: 'future', title: 'PHASE 03–06', note: '远景预留 · 蓝图', width: 139 },
+  { id: 'future', title: 'PHASE 03–06', note: '远景预留 · 蓝图', width: 145 },
 ];
 const tracks = [
-  ['coord', '主控', 89], ['merge', '集成线', 119], ['contract', '契约 W0', 159],
-  ['parallel-1', 'W1 / 01', 202], ['parallel-2', 'W1 / 02', 245],
-  ['parallel-3', 'W1 / 03', 288], ['parallel-4', '并行 / 04', 331],
-  ['exit', '收官 W2', 374], ['lab', 'Lab 试验道', 444],
+  ['coord', '主控', 77], ['merge', '集成线', 107], ['contract', '契约 W0', 146],
+  ['parallel-1', 'W1 / 01', 185], ['parallel-2', 'W1 / 02', 224],
+  ['parallel-3', 'W1 / 03', 263], ['parallel-4', '并行 / 04', 302], ['exit', '收官 W2', 342],
 ];
 const trackY = new Map(tracks.map(([id, , y]) => [id, y]));
 const highlights = {
   'P1-S3': [['R2 抑止', 'rescue'], ['R3 救援', 'open']],
   'P2-S2': [['CR-01 特批', '']],
-  'P2-D1': [['M1 先行', ''], ['M2/M3', 'open']],
-  'P2-W2': [['等待 M3.1', '']],
+  'P2-D1': [['M1 先行', ''], ['M3.1 验收', 'open']],
 };
 const searchable = new Map(data.units.map((unit) => [unit.id, JSON.stringify(unit).toLowerCase()]));
 const matches = (unit) => (!state.model || (state.model === 'relay' ? unit.crew.length > 1 :
@@ -73,7 +71,7 @@ $('#theme').addEventListener('click', () => {
 
 $('#gates').innerHTML = data.phases.map((phase, index) =>
   '<div class="gate ' + (phase.gate ? '' : 'waiting') + '"><i aria-hidden="true"></i><span>GATE '
-  + index + ' · ' + (phase.gate ? '通过' : '等待') + '</span></div>').join('');
+  + index + ' · ' + (phase.gate ? '通过' : '待验收') + '</span></div>').join('');
 $('#snapshot').textContent = data.snapshot.at.slice(0, 10) + ' / ' + short(data.snapshot.hash);
 $('#packages').insertAdjacentHTML('beforeend', data.packages.map((pkg) =>
   '<option value="' + escape(pkg.id) + '">' + escape(pkg.id) + '</option>').join(''));
@@ -84,8 +82,8 @@ function line(x, y, endX, endY, css) {
 function text(x, y, css, value) {
   return '<text x="' + x + '" y="' + y + '" class="' + css + '">' + escape(value) + '</text>';
 }
-function rect(x, y, width, height, css) {
-  return '<rect x="' + x + '" y="' + y + '" width="' + width + '" height="' + height + '" class="' + css + '"/>';
+function rect(x, y, width, height, css, radius = 0) {
+  return '<rect x="' + x + '" y="' + y + '" width="' + width + '" height="' + height + '" rx="' + radius + '" class="' + css + '"/>';
 }
 function curve(css, path) {
   return '<path class="' + css + '" d="' + path + '"/>';
@@ -95,14 +93,15 @@ function circle(x, y, radius, css, title = '') {
     + (title ? '<title>' + escape(title) + '</title>' : '') + '</circle>';
 }
 
-const axis = 95;
+
+const axis = 92;
 const compactDiagram = window.matchMedia('(max-width: 570px)');
-const yFor = (y) => compactDiagram.matches ? Math.round(62 + (y - 62) * .82) : y;
+const yFor = (y) => compactDiagram.matches ? Math.round(55 + (y - 55) * .84) : y;
 let logicalWidth = 0;
 function layoutBlocks() {
   let x = axis;
   return blockDefs.filter((block) => state.phase === 'all' || state.phase === block.id).map((block) => {
-    const width = state.phase === 'all' ? block.width : Math.max(block.width, 326);
+    const width = state.phase === 'all' ? block.width : Math.max(block.width, 320);
     const result = { ...block, x, width };
     x += width;
     return result;
@@ -110,38 +109,37 @@ function layoutBlocks() {
 }
 
 function chartWidth() {
-  const visible = scroll.clientWidth;
-  const single = state.phase !== 'all';
-  const base = single ? Math.min(visible, Math.max(550, logicalWidth)) : Math.max(visible, logicalWidth);
-  const target = Math.round((single ? Math.max(base, logicalWidth) : base) * state.zoom);
-  scroll.querySelector('svg').style.width = target + 'px';
+  const svg = scroll.querySelector('svg');
+  if (!svg || scroll.clientWidth === 0) return;
+  const base = state.phase === 'all' ? Math.max(scroll.clientWidth, logicalWidth) : logicalWidth;
+  svg.style.width = Math.round(base * state.zoom) + 'px';
 }
 
 function renderGrid(blocks, chartHeight) {
   const grid = [rect(0, 0, axis, chartHeight, 'svg-axis')];
-  grid.push(text(13, 36, 'svg-track-label', '股道 / TRACK'));
-  for (const [id, label, row] of tracks) {
+  grid.push(text(12, 27, 'svg-track-label', '股道 / TRACK'));
+  for (const [, label, row] of tracks) {
     const y = yFor(row);
-    grid.push(text(13, y + 4, 'svg-track-label', label));
-    if (id !== 'merge') grid.push(line(0, y + 10, axis, y + 10, 'svg-row'));
+    grid.push(text(12, y + 4, 'svg-track-label', label), line(0, y + 10, axis, y + 10, 'svg-row'));
   }
   for (const [index, block] of blocks.entries()) {
     const { x, width } = block;
     grid.push(rect(x, 0, width, chartHeight, 'svg-phase' + (index % 2 ? ' alt' : '')));
-    for (let offset = 17; offset < width; offset += 18) {
-      grid.push(line(x + offset, 61, x + offset, chartHeight, 'svg-grid'));
+    for (let offset = 12; offset < width; offset += 12) {
+      grid.push(line(x + offset, 53, x + offset, chartHeight, offset % 48 ? 'svg-grid minor' : 'svg-grid major'));
     }
-    for (const [id, , row] of tracks) {
+    for (const [, , row] of tracks) {
       const y = yFor(row);
-      if (id !== 'merge' && id !== 'lab') grid.push(line(x, y + 10, x + width, y + 10, 'svg-row'));
+      grid.push(line(x, y + 10, x + width, y + 10, 'svg-row'));
     }
-    grid.push(line(x, 0, x, chartHeight, 'svg-boundary'), line(x, 61, x + width, 61, 'svg-boundary'));
-    grid.push(text(x + 13, 28, 'svg-phase-label', block.title));
-    grid.push(text(x + 13, 46, 'svg-phase-note', block.note));
-    if (block.id === 'Lab' || block.id === 'future') {
-      grid.push(line(x + 8, yFor(119), x + width - 8, yFor(119), 'svg-future-line'));
-    } else {
-      grid.push(line(x, yFor(119), x + width, yFor(119), 'svg-base'));
+    grid.push(line(x, 0, x, chartHeight, 'svg-boundary'), line(x, 53, x + width, 53, 'svg-boundary'));
+    grid.push(text(x + 13, 24, 'svg-phase-label', block.title));
+    grid.push(text(x + 13, 42, 'svg-phase-note', block.note));
+    if (block.id !== 'Lab') {
+      for (const offset of [-2.4, 2.4]) {
+        const y = yFor(trackY.get('merge')) + offset;
+        grid.push(line(x, y, x + width, y, block.id === 'future' ? 'svg-future-line' : 'svg-base'));
+      }
     }
   }
   return grid.join('');
@@ -149,49 +147,121 @@ function renderGrid(blocks, chartHeight) {
 
 function blockTrains(block) {
   const units = data.units.filter((unit) => unit.phase === block.id);
-  const merges = units.flatMap((unit) => unit.merges).sort((a, b) =>
+  const waveOne = units.filter(({ lane, id }) => lane.startsWith('parallel-') && id !== 'P1-S4');
+  const arrivals = waveOne.flatMap((unit) => unit.merges).sort((a, b) =>
     timelineIndex.get(a.hash) - timelineIndex.get(b.hash));
-  const turnX = new Map(merges.map((merge, i) => [
-    merge.hash, Math.round(block.x + 99 + i * (block.width - 115) / Math.max(1, merges.length - 1)),
+  const firstTurn = block.id === 'P1' ? 104 : 144;
+  const lastTurn = block.width - (block.id === 'P1' ? 118 : block.id === 'P2' ? 104 : 89);
+  const turnX = new Map(arrivals.map((merge, i) => [
+    merge.hash, Math.round(block.x + firstTurn + i * (lastTurn - firstTurn) / Math.max(1, arrivals.length - 1)),
   ]));
-  return units.map((unit, i) => {
-    const y = yFor(unit.phase === 'Lab' ? 407 + i * 28 : trackY.get(unit.lane));
-    const turns = unit.merges.map((merge) => ({ ...merge, x: turnX.get(merge.hash) }));
-    const end = turns.at(-1)?.x ?? block.x + block.width - 17;
-    const start = Math.min(end - 70, block.x + (unit.lane === 'exit' ? 63 : 17));
+  return units.map((unit, index) => {
+    const lab = unit.phase === 'Lab';
+    const wave = Number(unit.lane.at(-1)) || 1;
+    const offset = lab || unit.lane === 'coord' ? 15 : unit.lane === 'contract' ? 43
+      : unit.lane === 'exit' ? block.width - (block.id === 'P1' ? 67 : block.id === 'P2' ? 90 : 76)
+      : unit.id === 'P1-S4' ? block.width - 102 : unit.id === 'P2-D1' ? 54
+      : (block.id === 'P1' ? 51 : 103) + (wave - 1) * 7;
+    const y = yFor(trackY.get(lab ? 'parallel-' + (index + 1) : unit.lane));
+    const turns = unit.merges.map((merge, i) => {
+      const x = turnX.get(merge.hash) ?? (block.x + (unit.lane === 'contract' ? 94
+        : unit.id === 'P1-S4' ? block.width - 78
+        : merge.hash === block.gate ? block.width - 24
+        : merge.kind === 'gate' ? block.width - 8 : block.width - 48 + i * 12));
+      return { ...merge, x };
+    });
+    const start = block.x + offset;
+    const end = turns.at(-1)?.x ?? block.x + (unit.lane === 'coord' ? 93 : block.width - 15);
     return { unit, start, end, y, turns, block };
   });
 }
 
+function ctcPath(x, y, endX, endY) {
+  if (y === endY) return 'M ' + x + ' ' + y + ' H ' + endX;
+  const turn = Math.sign(endX - x);
+  const rise = Math.sign(endY - y);
+  const height = Math.abs(endY - y);
+  const span = Math.abs(endX - x);
+  const diagonal = Math.min(height, Math.max(0, span - 10));
+  const lead = (span - diagonal) / 2;
+  const bend = diagonal / 2;
+  const elbowX = x + turn * (lead + bend);
+  const points = [
+    [x, y], [x + turn * lead, y], [elbowX, y + rise * bend],
+    [elbowX, endY - rise * bend], [endX - turn * lead, endY], [endX, endY],
+  ].filter(([px, py], index, vertices) => index === 0 || px !== vertices[index - 1][0] || py !== vertices[index - 1][1]);
+  let path = 'M ' + points[0].join(' ');
+  function trim(point, toward) {
+    const dx = toward[0] - point[0];
+    const dy = toward[1] - point[1];
+    const length = Math.hypot(dx, dy);
+    const ratio = Math.min(4, length / 3) / length;
+    return [point[0] + dx * ratio, point[1] + dy * ratio].join(' ');
+  }
+  for (let i = 1; i < points.length - 1; i++) {
+    path += ' L ' + trim(points[i], points[i - 1]) + ' Q ' + points[i].join(' ') + ' ' + trim(points[i], points[i + 1]);
+  }
+  return path + ' L ' + points.at(-1).join(' ');
+}
+
+const bridge = (path, css) => curve('svg-halo', path) + curve(css, path);
+
+function gateSignal(block, x, y, reached) {
+  const no = block.id.slice(1);
+  const label = 'EXIT GATE ' + no;
+  return '<g class="svg-gate ' + (reached ? 'is-open' : 'is-hold') + '" aria-label="' + label
+    + (reached ? ' 已通过' : ' 待验收') + '">'
+    + line(x, y - 23, x, y + 5, 'svg-signal-mast')
+    + rect(x - 5, y - 29, 10, 19, 'svg-signal-head', 4)
+    + circle(x, y - 24, 2.6, 'svg-signal-green') + circle(x, y - 15, 2.6, 'svg-signal-amber')
+    + rect(x - 78, y - 25, 68, 15, 'svg-gate-plate', 2)
+    + text(x - 73, y - 14, 'svg-gate-label', label) + '</g>';
+}
+
 function renderSwitches(train) {
-  const { unit, start, end, y, turns } = train;
-  const trunk = yFor(119);
+  const { unit, start, end, y, turns, block } = train;
+  const trunk = yFor(trackY.get('merge'));
   const visibility = visualState(unit);
   return turns.map((merge) => {
-    const reachedEnd = unit.nextCrew ? start + (end - start) * unit.crew.length / (unit.crew.length + 1) : end;
-    const origin = Math.min(reachedEnd, Math.max(start + 14, merge.x - 19));
-    const path = 'M ' + origin + ' ' + y + ' C ' + (origin + 16) + ' ' + y
-      + ' ' + (merge.x - 13) + ' ' + trunk + ' ' + merge.x + ' ' + trunk;
-    const timing = state.cursor < timelineIndex.get(merge.hash) ? ' replay-off' : '';
-    const signal = merge.label.includes('CR-01') ? ' grant' : merge.kind === 'gate' ? ' gate' : '';
+    const origin = Math.min(end, Math.max(start, merge.x - Math.min(66, (y - trunk) * .7)));
+    const path = ctcPath(origin, y, merge.x, trunk);
+    const unreached = state.cursor < timelineIndex.get(merge.hash);
+    const timing = unreached ? ' replay-off' : '';
+    const grant = merge.label.includes('CR-01') ? ' grant' : '';
     const name = unit.id + ' · ' + merge.label + ' · ' + short(merge.hash);
     return {
       bend: '<g class="svg-turn ' + visibility + timing + '" ' + crewStyle(unit.crew.at(-1)) + '>'
-        + curve('svg-switch', path) + '</g>',
+        + bridge(path, 'svg-switch') + '</g>',
       point: '<g class="svg-merge ' + visibility + timing + '" role="button" tabindex="0" data-unit="' + unit.id
-        + '" data-merge="' + merge.hash + '" aria-label="' + escape(name) + '"><title>' + escape(name) + '</title>'
-        + circle(merge.x, trunk, 8, 'svg-hit') + '<rect x="' + (merge.x - 3.2) + '" y="' + (trunk - 3.2) + '" width="6.4" height="6.4" class="svg-merge-dot'
-        + signal + '" transform="rotate(45 ' + merge.x + ' ' + trunk + ')"/></g>',
+        + '" data-merge="' + merge.hash + '" aria-label="' + escape(name) + '">'
+        + circle(merge.x, trunk, 8, 'svg-hit') + (merge.hash === block.gate ? gateSignal(block, merge.x, trunk, !unreached)
+          : '<rect x="' + (merge.x - 3.3) + '" y="' + (trunk - 3.3) + '" width="6.6" height="6.6" class="svg-merge-dot'
+            + grant + '" transform="rotate(45 ' + merge.x + ' ' + trunk + ')"/>') + '</g>',
     };
   });
 }
 
+function departurePaths(trains, block) {
+  if (!block.id.startsWith('P')) return '';
+  const local = trains.filter((train) => train.block === block);
+  const coord = local.find(({ unit }) => unit.lane === 'coord');
+  const contract = local.find(({ unit }) => unit.lane === 'contract');
+  const trunk = yFor(trackY.get('merge'));
+  return local.filter(({ unit }) => unit.lane !== 'coord').map((train) => {
+    const early = train.unit.id === 'P2-D1' || train === contract;
+    const afterWave = train.unit.lane === 'exit' || train.unit.id === 'P1-S4';
+    const dispatchX = afterWave ? train.start - 12 : early || !contract ? coord.start + 10 : contract.end;
+    const dispatchY = afterWave || (!early && contract) ? trunk : coord.y;
+    return '<g class="svg-feeder ' + visualState(train.unit) + '">'
+      + bridge(ctcPath(dispatchX, dispatchY, train.start, train.y), 'svg-feeder-line') + '</g>';
+  }).join('');
+}
 function trainPoints(train) {
   const { unit, start, end, y } = train;
   const span = end - start;
   const models = [...unit.crew, ...(unit.nextCrew ? [unit.nextCrew] : [])];
   if (!models.length) models.push(null);
-  const waiting = unit.state === 'waiting';
+  const waiting = unit.state === 'waiting' || unit.state === 'ready';
   const segments = models.map((model, index) => {
     const a = start + span * index / models.length;
     const b = start + span * (index + 1) / models.length;
@@ -221,44 +291,45 @@ function trainPoints(train) {
 
 function renderTrain(train) {
   const { unit, start, end, y, block } = train;
-  const labelX = block.x + 14;
+  const labelX = start;
   const caption = unit.phase === 'Lab' ? short(unit.archive) : unit.lane === 'coord'
-    ? (unit.state === 'coord-running' ? '接力中' : '已发布') : '';
+    ? (unit.state === 'coord-running' ? '接力中' : '已发布') : unit.state === 'ready' ? '待发车' : '';
   const labels = highlights[unit.id] ?? [];
-  const eventX = labelX + (unit.id === 'P1-S3' ? 61 : 68);
+  const eventX = labelX + 61;
   return '<g class="svg-unit ' + visualState(unit) + '" role="button" tabindex="0" data-unit="' + unit.id
     + '" aria-label="' + escape(unit.id + ' · ' + unit.title) + '" ' + crewStyle(unit.crew.at(-1)) + '>'
-    + '<title>' + escape(unit.title) + '</title>'
-    + rect(labelX - 4, y - 24, Math.max(end - labelX + 9, 77), 29, 'svg-hit')
+    + rect(labelX - 5, y - 25, Math.min(block.x + block.width - labelX + 2, Math.max(end - labelX + 10, 62)), 32, 'svg-hit', 6)
     + text(labelX, y - 10, 'svg-unit-label', unit.id)
-    + (caption ? text(labelX + (unit.phase === 'Lab' ? 57 : 80), y - 10, 'svg-caption', caption) : '')
+    + (caption ? text(labelX + (unit.phase === 'Lab' ? 57 : unit.state === 'ready' ? 55 : 81), y - 10, 'svg-caption', caption) : '')
     + labels.map(([label, cls], i) => text(eventX + i * 61, y - 10, 'svg-event-label ' + cls, label)).join('')
     + trainPoints(train) + '</g>';
 }
 
-function migrationCurves(trains) {
-  const tracks = new Map(trains.map((train) => [train.unit.id, train]));
-  return trains.filter((train) => train.unit.migrate).flatMap((train) => train.unit.migrate.map((id) => {
-    const b = tracks.get(id);
-    if (!b) return '';
-    const x = train.end;
-    return '<g><title>' + escape(train.unit.id + ' → ' + id) + '</title>'
-      + curve('svg-lab-link', 'M ' + x + ' ' + train.y + ' C ' + (x + 23) + ' ' + train.y
-      + ' ' + (b.start - 9) + ' ' + b.y + ' ' + b.start + ' ' + b.y) + '</g>';
-  })).join('');
-}
 
+function migrationCurves(trains) {
+  const byUnit = new Map(trains.map((train) => [train.unit.id, train]));
+  return ['Lab A', 'Lab B', 'Lab C'].map((id, i) => {
+    const a = byUnit.get(id);
+    const b = byUnit.get('P0-S' + (i + 1));
+    if (!a || !b || !a.unit.migrate.includes(b.unit.id)) return '';
+    const split = a.block.x + a.block.width;
+    const path = 'M ' + a.end + ' ' + a.y + ' H ' + (split - 5) + ' l 5 -5 h 9 l 5 5 H ' + b.start;
+    return '<g class="svg-migration" data-from="' + id + '" data-to="' + b.unit.id + '"><title>'
+      + escape(id + ' → ' + b.unit.id) + '</title>' + bridge(path, 'svg-lab-link') + '</g>';
+  }).join('');
+}
 function futureRail(block) {
   const x = block.x + 14;
   const end = block.x + block.width - 14;
-  const y = 202;
+  const y = 185;
   return data.forward.roadmap.map((item, index) =>
-    text(x, yFor(y + 42 * index) - 9, 'svg-track-label', item.id + ' · 计划')
-    + line(x, yFor(y + 42 * index), end, yFor(y + 42 * index), 'svg-future-line')).join('');
+    text(x, yFor(y + 39 * index) - 9, 'svg-track-label', item.id + ' · 计划')
+    + line(x, yFor(y + 39 * index), end, yFor(y + 39 * index), 'svg-future-line')).join('');
 }
 
 function renderDiagram() {
-  const chartHeight = yFor(479);
+  hideTrainTooltip();
+  const chartHeight = yFor(364);
   const blocks = layoutBlocks();
   const last = blocks.at(-1);
   logicalWidth = last.x + last.width;
@@ -267,9 +338,25 @@ function renderDiagram() {
   const future = blocks.find((block) => block.id === 'future');
   scroll.innerHTML = '<svg viewBox="0 0 ' + logicalWidth + ' ' + chartHeight
     + '" xmlns="http://www.w3.org/2000/svg" aria-label="全周期多轨列车运行图">'
-    + renderGrid(blocks, chartHeight) + migrationCurves(trains) + turnouts.map((turn) => turn.bend).join('')
+    + '<defs><mask id="switch-clearance" maskUnits="userSpaceOnUse" width="' + logicalWidth
+    + '" height="' + chartHeight + '"><rect width="' + logicalWidth + '" height="' + chartHeight
+    + '" fill="white"/></mask></defs>'
+    + renderGrid(blocks, chartHeight) + '<g mask="url(#switch-clearance)">'
+    + blocks.map((block) => departurePaths(trains, block)).join('') + migrationCurves(trains)
+    + turnouts.map((turn) => turn.bend).join('') + '</g>'
     + trains.map(renderTrain).join('') + turnouts.map((turn) => turn.point).join('')
+    + blocks.filter((block) => block.id === 'P2' && !block.gate)
+      .map((block) => gateSignal(block, block.x + block.width - 24, yFor(trackY.get('merge')), false)).join('')
     + (future ? futureRail(future) : '') + '</svg>';
+  const clearance = scroll.querySelector('#switch-clearance');
+  for (const item of scroll.querySelectorAll('.svg-unit-label, .svg-caption, .svg-event-label')) {
+    const box = item.getBBox();
+    const cutout = document.createElementNS(scroll.querySelector('svg').namespaceURI, 'rect');
+    for (const [name, value] of Object.entries({
+      x: box.x - 3, y: box.y - 1, width: box.width + 6, height: box.height + 2, fill: 'black',
+    })) cutout.setAttribute(name, value);
+    clearance.append(cutout);
+  }
   const count = trains.filter(({ unit }) => matches(unit)).length;
   $('#result').textContent = state.phase === 'future' ? '路线图 · 待开通'
     : count + ' / ' + trains.length + ' 个单元' + (filtersActive() ? '符合筛选' : ' · 点选查看列車行路カード');
@@ -318,15 +405,21 @@ $('#zoom-in').addEventListener('click', () => zoom(.2));
 window.addEventListener('resize', chartWidth);
 compactDiagram.addEventListener('change', renderDiagram);
 
+
+const fullHash = (hash) => '<span class="sha-chip"><code data-sha="' + escape(hash) + '" title="'
+  + escape(hash) + '">' + short(hash) + '</code><button type="button" data-copy-sha="' + escape(hash)
+  + '" aria-label="复制完整 SHA ' + short(hash) + '">复制</button></span>';
+const drawerMd = (value) => md(value).replace(/<code class="inline-code">[0-9a-f]{40}<\/code>|\b[0-9a-f]{40}\b/g,
+  (token) => fullHash(token.match(/[0-9a-f]{40}/)[0]));
+
 function evidenceList(items) {
   return '<ul class="detail-list">' + items.map(({ text, path, date }) => '<li>'
-    + (date ? '<small class="mono">' + escape(date) + '</small>' : '') + md(text)
+    + (date ? '<small class="mono">' + escape(date) + '</small>' : '') + drawerMd(text)
     + ' <small>' + link(path, '来源') + '</small></li>').join('') + '</ul>';
 }
 function detailSection(title, html) {
   return '<section><h3>' + title + '</h3>' + html + '</section>';
 }
-const fullHash = (hash) => '<code data-sha="' + escape(hash) + '">' + escape(hash) + '</code>';
 const field = (label, html) => '<dt>' + label + '</dt><dd>' + html + '</dd>';
 function valueOrEmpty(value) {
   return value ? '<code>' + escape(value) + '</code>' : '归档未记载';
@@ -335,10 +428,10 @@ function openDrawer(unit, selectedMerge) {
   const models = unit.crew.map((model) => '<span class="tag" ' + crewStyle(model) + '>' + model + '</span>');
   if (unit.nextCrew) models.push('<span class="tag" ' + crewStyle(unit.nextCrew) + '>' + unit.nextCrew + ' · 改派</span>');
   const intro = '<div class="drawer-meta"><span class="tag ' + unit.state + '">' + stateNames[unit.state] + '</span>'
-    + '<span>' + md(unit.wave) + '</span></div><h2 id="drawer-title">' + escape(unit.id)
+    + '<span>' + drawerMd(unit.wave) + '</span></div><h2 id="drawer-title">' + escape(unit.id)
     + '</h2><p class="detail-subtitle">' + escape(unit.title) + '</p>'
     + '<div class="detail-crew">' + (models.length ? models.join('<span aria-hidden="true">→</span>') : '归档未标明执乘模型') + '</div>'
-    + (unit.relay ? '<p>' + escape(unit.relay) + '</p>' : '');
+    + (unit.relay ? '<p>' + drawerMd(unit.relay) + '</p>' : '');
   const { files, insertions, deletions } = unit.shortstat;
   const stat = unit.commits.length
     ? '<code>' + files + ' 文件次　+' + insertions.toLocaleString('zh-CN') + '　−' + deletions.toLocaleString('zh-CN') + '</code>'
@@ -358,12 +451,12 @@ function openDrawer(unit, selectedMerge) {
       + escape(merge.label) + '</strong>' + fullHash(merge.hash)
       + (merge.kind ? '<small>次父 · ' + fullHash(merge.parents[1]) + '</small>' : '')
       + '<small class="mono">' + escape(merge.date) + '</small></li>').join('') + '</ul>') : '';
-  const milestones = unit.milestones.length ? detailSection('停站里程碑', '<ul class="detail-list">'
+  const milestones = unit.milestones.length ? detailSection('停站里程碑', '<ol class="station-timeline">'
     + unit.milestones.map((stage) => '<li><strong class="mono">' + stage.id + '</strong> '
       + (stage.recorded ? '' : '<span class="tag waiting">计划</span> ')
-      + md(stage.label) + stage.hashes.map(fullHash).join('') + '</li>').join('') + '</ul>') : '';
+      + drawerMd(stage.label) + '<div class="station-shas">' + stage.hashes.map(fullHash).join('') + '</div></li>').join('') + '</ol>') : '';
   const permissions = unit.owned.length ? detailSection('独占路径与依赖',
-    '<ul class="detail-list">' + (unit.phase0Details?.length ? unit.phase0Details : unit.owned).map((item) => '<li>' + md(item) + '</li>').join('') + '</ul>'
+    '<ul class="detail-list">' + (unit.phase0Details?.length ? unit.phase0Details : unit.owned).map((item) => '<li>' + drawerMd(item) + '</li>').join('') + '</ul>'
     + (unit.readOnly?.length ? '<p>只读依赖　<code>' + escape(unit.readOnly.join(' · ')) + '</code></p>' : '')) : '';
   const history = detailSection('Git 提交 · ' + unit.commits.length,
     unit.commits.length ? '<ol class="commit-list detail-list" aria-label="Git 提交列表">'
@@ -380,9 +473,70 @@ function openDrawer(unit, selectedMerge) {
     + (unit.decisions.length ? detailSection('调度裁定与移交', evidenceList(unit.decisions)) : '')
     + permissions + (unit.evidence.length ? detailSection('测试与核验记录', labStats + evidenceList(unit.evidence)) : '')
     + archive + history;
+  hideTrainTooltip();
+  $('#copy-status').textContent = '';
   if (!drawer.open) drawer.showModal();
   drawer.scrollTop = 0;
 }
+
+
+const tooltip = $('#train-tooltip');
+let tipTarget = null;
+function hideTrainTooltip() {
+  tipTarget?.removeAttribute('aria-describedby');
+  tipTarget = null;
+  tooltip.hidden = true;
+}
+function showTrainTooltip(trigger) {
+  if (!trigger || tipTarget === trigger || drawer.open) return;
+  hideTrainTooltip();
+  const unit = byId.get(trigger.dataset.unit);
+  const latestMerge = unit.merges.at(-1);
+  const selected = unit.merges.find(({ hash }) => hash === trigger.dataset.merge);
+  const crew = [...unit.crew, ...(unit.nextCrew ? [unit.nextCrew + '（改派）'] : [])].join(' → ');
+  const { insertions, deletions } = unit.shortstat;
+  tooltip.innerHTML = '<strong>' + escape(unit.id + ' · ' + unit.title) + '</strong>'
+    + '<p>' + escape(unit.phase === 'Lab' ? '先行原型' : unit.phase) + ' / ' + md(unit.wave) + '</p>'
+    + '<p>' + escape(crew || '归档未注明执乘模型') + '</p>'
+    + '<div class="tip-stat"><span>+' + insertions.toLocaleString('zh-CN') + ' / −'
+    + deletions.toLocaleString('zh-CN') + '</span><span>最近合入 <code>' + short(latestMerge?.hash) + '</code></span></div>'
+    + (selected ? '<p>' + escape(selected.label) + ' · <code>' + short(selected.hash) + '</code></p>' : '')
+    + '<small>点击打开行路卡 · Enter</small>';
+  tooltip.hidden = false;
+  tipTarget = trigger;
+  trigger.setAttribute('aria-describedby', tooltip.id);
+  const frame = tooltip.parentElement.getBoundingClientRect();
+  const anchor = trigger.querySelector('.svg-hit').getBoundingClientRect();
+  const width = tooltip.offsetWidth;
+  const height = tooltip.offsetHeight;
+  const clamp = (value, limit) => Math.max(7, Math.min(value, limit - 7));
+  const labels = [...scroll.querySelectorAll('.svg-unit-label, .svg-caption, .svg-event-label')]
+    .map((label) => label.getBoundingClientRect());
+  const candidates = [
+    [anchor.left, anchor.bottom + 7], [anchor.left, anchor.top - height - 7],
+    [anchor.right + 7, anchor.top - height / 2], [anchor.left - width - 7, anchor.top - height / 2],
+  ].map(([x, y]) => {
+    const left = clamp(x - frame.left, frame.width - width);
+    const top = clamp(y - frame.top, frame.height - height);
+    const overlaps = (rect) => left + frame.left < rect.right && left + frame.left + width > rect.left
+      && top + frame.top < rect.bottom && top + frame.top + height > rect.top;
+    return { left, top, collisions: labels.filter(overlaps).length + (overlaps(anchor) ? labels.length : 0) };
+  });
+  const { left, top } = candidates.sort((a, b) => a.collisions - b.collisions)[0];
+  tooltip.style.left = left + 'px';
+  tooltip.style.top = top + 'px';
+}
+const trainTrigger = (target) => target instanceof Element ? target.closest('[data-unit]') : null;
+scroll.addEventListener('pointerover', (event) => {
+  if (event.pointerType !== 'touch') showTrainTooltip(trainTrigger(event.target));
+});
+scroll.addEventListener('pointerout', (event) => {
+  if (tipTarget && trainTrigger(event.relatedTarget) !== tipTarget) hideTrainTooltip();
+});
+scroll.addEventListener('focusin', (event) => showTrainTooltip(trainTrigger(event.target)));
+scroll.addEventListener('focusout', hideTrainTooltip);
+scroll.addEventListener('scroll', hideTrainTooltip, { passive: true });
+window.addEventListener('resize', hideTrainTooltip);
 
 function activateTrain(element) {
   const trigger = element.closest('[data-unit]');
@@ -390,11 +544,37 @@ function activateTrain(element) {
 }
 scroll.addEventListener('click', (event) => activateTrain(event.target));
 scroll.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') hideTrainTooltip();
   if ((event.key === 'Enter' || event.key === ' ') && event.target.closest('[data-unit]')) {
     event.preventDefault();
     activateTrain(event.target);
   }
 });
+
+drawer.addEventListener('click', async (event) => {
+  const button = event.target.closest('[data-copy-sha]');
+  if (!button) return;
+  const { copySha } = button.dataset;
+  let copied = false;
+  try {
+    await navigator.clipboard.writeText(copySha);
+    copied = true;
+  } catch {
+    const buffer = document.createElement('textarea');
+    buffer.value = copySha;
+    buffer.className = 'copy-buffer';
+    buffer.readOnly = true;
+    drawer.append(buffer);
+    buffer.select();
+    try { copied = document.execCommand('copy'); } catch {}
+    buffer.remove();
+    button.focus({ preventScroll: true });
+  }
+  button.textContent = copied ? '已复制' : '复制失败';
+  button.classList.toggle('copied', copied);
+  $('#copy-status').textContent = copied ? '已复制完整 SHA ' + short(copySha) : '剪贴板暂不可用';
+});
+
 $('#drawer-close').addEventListener('click', () => drawer.close());
 drawer.addEventListener('click', (event) => {
   if (event.target === drawer && event.clientX < drawer.getBoundingClientRect().left) drawer.close();

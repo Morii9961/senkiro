@@ -22,7 +22,7 @@ function requireFact(value, message) {
 }
 
 const sha = (ref) => git('rev-parse', '--verify', ref + '^{commit}');
-const snapshot = sha(git('log', '-1', '--first-parent', '--format=%H', 'HEAD', '--',
+const snapshot = sha(git('log', '-1', '--topo-order', '--format=%H', 'HEAD', '--',
   'docs/dispatch/phase-2/ops-workflow-atlas-brief.md', ...phaseFiles, statusFile));
 const docs = new Map();
 function document(path) {
@@ -153,7 +153,7 @@ function milestoneEvidence(brief, report, commits) {
     }
   }
   for (const entry of commits) {
-    const match = entry.subject.match(/\bM[0-4]\b/);
+    const match = entry.subject.match(/\bM[0-4](?:\.[0-9]+)?\b/);
     if (!match) continue;
     const id = match[0];
     const prior = stages.get(id) ?? { id, label: '', path: report ?? brief, hashes: [] };
@@ -234,7 +234,6 @@ function phaseUnit(phase, entry, isClosed) {
       if (stage) milestones.push({ id: stage[1], label: stage[2], path: brief, hashes: [], recorded: false });
     }
   }
-  if (id === 'P2-D1') milestones.push({ id: 'M3.1', label: '真实数据联调补丁', path: phaseSource, hashes: [], recorded: false });
   const signals = (meta.signals ?? []).map(([ref, label]) => ({ ...show(ref), label }));
   const state = meta.state ?? (role === 'Coord' && isClosed ? 'published' : 'merged');
   return {
@@ -377,7 +376,7 @@ for (const slice of matrix) {
       slice.id + ': duplicate write lock on ' + pkg.id);
   }
 }
-requireFact(byId.get('P2-W2').commits.length === 0 && byId.get('P2-D1').state === 'partial', 'Pending work must remain pending');
+requireFact(byId.get('P2-W2').commits.length === 0 && byId.get('P2-W2').state === 'ready' && byId.get('P2-D1').state === 'merged', 'Expected M3.1 merged and Exit Gate 2 pending');
 let tests = 0;
 let e2e = 0;
 let workspaces = 0;
