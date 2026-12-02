@@ -406,7 +406,15 @@ if (check) {
 }
 
 const json = JSON.stringify(data, null, 2) + '\n';
-const outputs = new Map([[resolve(directory, 'atlas-data.json'), json]]);
+const readSource = (name) => readFileSync(resolve(directory, name), 'utf8').replaceAll('\r\n', '\n').trimEnd();
+const html = readSource('template.html')
+  .replace('<!-- ATLAS_STYLE -->', () => '\n' + readSource('styles.css') + '\n  ')
+  .replace('<!-- ATLAS_DATA -->', () => json.trimEnd().replaceAll('<', '\\u003c'))
+  .replace('<!-- ATLAS_SCRIPT -->', () => '\n' + readSource('app.js') + '\n  ') + '\n';
+const outputs = new Map([
+  [resolve(directory, 'atlas-data.json'), json],
+  [resolve(directory, '../workflow-atlas.html'), html],
+]);
 for (const [path, contents] of outputs) {
   if (check) {
     requireFact(existsSync(path) && readFileSync(path).equals(Buffer.from(contents)), 'Snapshot drift: ' + path);

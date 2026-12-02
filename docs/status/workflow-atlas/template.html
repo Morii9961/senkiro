@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SENKIRO 総合指令盤</title>
+  <style><!-- ATLAS_STYLE --></style>
+</head>
+<body>
+  <main class="shell">
+    <header class="mast">
+      <div>
+        <div class="brand"><span class="brand-mark" aria-hidden="true"></span><b>SENKIRO</b><span>線・記・路</span></div>
+        <h1 lang="ja">総合指令盤</h1>
+        <p class="subtitle"><span lang="ja">列車運行図表</span> <span class="sep">/</span> 从原型到主线的协作归档</p>
+      </div>
+      <div class="mast-side">
+        <button id="theme" type="button" class="theme" aria-pressed="false"><span class="theme-icon" aria-hidden="true">◐</span><span>和纸浅色</span></button>
+        <div class="gate-strip" id="gates" aria-label="阶段验收信号"></div>
+      </div>
+    </header>
+
+    <nav class="view-tabs" aria-label="指令盤视图" id="views">
+      <button type="button" data-view="diagram" aria-current="true"><span class="nav-mark" aria-hidden="true">▰</span> 運行図表</button>
+      <!-- ATLAS_NAV -->
+    </nav>
+
+    <section id="diagram-view" aria-label="全周期运行图">
+      <div class="controls">
+        <div class="phase-control" id="phases" aria-label="阶段聚焦">
+          <button type="button" data-phase="all" aria-pressed="true">全线</button>
+          <button type="button" data-phase="Lab" aria-pressed="false">Labs</button>
+          <button type="button" data-phase="P0" aria-pressed="false">P0</button>
+          <button type="button" data-phase="P1" aria-pressed="false">P1</button>
+          <button type="button" data-phase="P2" aria-pressed="false">P2</button>
+          <button type="button" data-phase="future" aria-pressed="false">P3–6</button>
+        </div>
+        <div class="filters">
+          <label><span class="visually-hidden">执乘模型</span><select id="crew"><option value="">全部模型</option><option>Claude</option><option>Codex</option><option>Gemini</option><option value="relay">仅看接力</option></select></label>
+          <label><span class="visually-hidden">追踪工作区包</span><select id="packages"><option value="">全部工作区包</option></select></label>
+          <label class="search"><span class="visually-hidden">搜索运行图</span><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="搜索单元、SHA、裁定"></label>
+        </div>
+        <div class="zoom" aria-label="运行图缩放">
+          <button id="zoom-out" type="button" aria-label="缩小">−</button>
+          <output id="zoom-value">100%</output>
+          <button id="zoom-in" type="button" aria-label="放大">+</button>
+        </div>
+      </div>
+      <article class="panel board">
+        <header class="panel-head">
+          <div>
+            <h2>全线运行图 <span class="en">/ SERVICE DIAGRAM</span></h2>
+            <p id="result" aria-live="polite"></p>
+          </div>
+          <ul class="crew-legend" aria-label="模型识别色">
+            <li><i class="claude"></i>Claude</li><li><i class="codex"></i>Codex</li><li><i class="gemini"></i>Gemini</li>
+          </ul>
+        </header>
+        <p class="mobile-hint">横滑查看相邻闭塞区间，也可点选上方阶段。</p>
+        <div id="board-scroll" class="diagram-scroll" tabindex="0" aria-label="可横向滚动的运行图"></div>
+        <footer class="board-footer">
+          <ul class="signals" aria-label="运行图图例">
+            <li><i class="legend-stop"></i>里程碑</li>
+            <li><i class="legend-merge"></i>核验合入</li>
+            <li><i class="legend-relay"></i>司乘交代</li>
+            <li><i class="legend-planned"></i>待开通</li>
+          </ul>
+          <span>闭塞区间按交付顺序排布 · 区间跨度为示意</span>
+        </footer>
+        <div id="roadmap" class="roadmap" hidden></div>
+      </article>
+      <!-- ATLAS_TELEMETRY -->
+    </section>
+    <!-- ATLAS_VIEWS -->
+
+    <footer class="site-footer"><span>Git 与调度归档 <code id="snapshot"></code></span><a href="project-status.json">打开状态快照 ↗</a></footer>
+  </main>
+  <dialog id="drawer" class="drawer" aria-labelledby="drawer-title">
+    <div class="drawer-toolbar"><span lang="ja">列車行路カード</span><button type="button" id="drawer-close" aria-label="关闭详情" autofocus>×</button></div>
+    <div id="drawer-content"></div>
+  </dialog>
+  <script id="atlas-data" type="application/json"><!-- ATLAS_DATA --></script>
+  <script><!-- ATLAS_SCRIPT --></script>
+</body>
+</html>
