@@ -46,6 +46,14 @@ describe('route query from the URL (spec §2.8)', () => {
     expect(query?.ticketType).toBe('ic_card');
   });
 
+  it.each([
+    [AREAS.umeda, STATIONS.gionShijo, 12],
+    [STATIONS.jrShinOsaka, AREAS.shijo, 12],
+    [STATIONS.jrShinOsaka, 'sk:complex:kansai:kyoto', 8],
+  ])('limits %s to %s to %i itineraries', (from, to, limit) => {
+    expect(routeQueryOf(parseAppSearchParams({ from, to }), today)?.maxItineraries).toBe(limit);
+  });
+
   it('maps date, time, timeMode, sort and ticket', () => {
     const query = routeQueryOf(
       parseAppSearchParams({

@@ -76,6 +76,7 @@ export function routeQueryOf(search: AppSearchParams, today: string): RouteQuery
   }
   return {
     ...DEFAULT_ROUTE_QUERY_OPTIONS,
+    maxItineraries: origin.kind === 'area' || destination.kind === 'area' ? 12 : 8,
     region: search.region,
     origin,
     destination,

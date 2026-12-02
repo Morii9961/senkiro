@@ -1,6 +1,6 @@
 import { APP_REGIONS, type AppRegion } from '@senkiro/contracts';
 import { lazy } from 'react';
-import { lazyPreviewRouteService } from '../features/route/lazy-route-service.ts';
+import { lazyPreviewRouteService, lazyRouteService } from '../features/route/lazy-route-service.ts';
 import { publishedAtlasDataSource } from './adapters/atlas-data-source.ts';
 import type { RegionalAtlasBundle, RegionalAtlasBundleProvider, ShellSlots } from './slots.tsx';
 
@@ -58,6 +58,16 @@ export function previewAtlasSource(
   };
 }
 
+const publishedRouteService = lazyRouteService({ regions: ['kansai'] }, async () => {
+  const { routeServiceFromPort } = await import('../features/route/route-client.ts');
+  return routeServiceFromPort({
+    regions: ['kansai'],
+    createPort: () =>
+      new Worker(new URL('../workers/route.worker.ts', import.meta.url), { type: 'module' }),
+    loadAreas: () => import('@senkiro/data-kansai/route').then((m) => m.kansaiRouteNetwork.areas),
+  });
+});
+
 /**
  * Slot registry (wired in P0-W2, atlas data in P1-W2). Each adapter is a lazy chunk, so
  * `three`, the hub datasets, the SQLite Worker and the regional atlas data load only when a
@@ -72,11 +82,5 @@ export const DEFAULT_SHELL_SLOTS: ShellSlots = {
     import('./adapters/local-db-probe.tsx').then((m) => ({ default: m.LocalDbStatusProbeSlot })),
   ),
   atlasDataSource: previewAtlasSource() ?? publishedAtlasDataSource,
-  // No route engine ships until P2-W2 wires the Worker: only an injected demo scenario
-  // (`window.__SENKIRO_ROUTE_PREVIEW__`, always labelled as demo data) fills this slot.
-  ...withRouteService(lazyPreviewRouteService()),
+  routeService: lazyPreviewRouteService() ?? publishedRouteService,
 };
-
-function withRouteService(service: ShellSlots['routeService']): Pick<ShellSlots, 'routeService'> {
-  return service === undefined ? {} : { routeService: service };
-}

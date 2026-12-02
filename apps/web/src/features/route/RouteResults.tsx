@@ -16,6 +16,7 @@ import { formatTemplate } from '@senkiro/ui-kit';
 import { useEffect, useId, useRef, useState } from 'react';
 import { useAppSearch, useUpdateSearch } from '../../app/hooks.ts';
 import { useShellSlots } from '../../slots/slots.tsx';
+import { AreaComparison } from './AreaComparison.tsx';
 import { type FareView, ItineraryCard } from './ItineraryCard.tsx';
 import { ItineraryDetail } from './ItineraryDetail.tsx';
 import styles from './route.module.css';
@@ -198,6 +199,17 @@ export function RouteResults({ result }: RouteResultsProps) {
             {copy.state.dismiss}
           </button>
         </p>
+      ) : null}
+      {result.query.origin.kind === 'area' &&
+      result.query.destination.kind === 'area' &&
+      places.index !== null ? (
+        <AreaComparison
+          itineraries={result.itineraries}
+          index={places.index}
+          lang={search.lang}
+          copy={copy}
+          fareFor={seats.view}
+        />
       ) : null}
       <div className={styles.cards}>
         {result.itineraries.map((itinerary, position) => (
