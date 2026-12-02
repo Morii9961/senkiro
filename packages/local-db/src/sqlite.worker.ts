@@ -8,20 +8,45 @@ const scope = self as DedicatedWorkerGlobalScope;
 let transport: SQLiteTransport | undefined;
 let pausePool: (() => void) | undefined;
 
-async function open(): Promise<Omit<WorkerSuccess<'open'>, 'id'>> {
-  const sqlite = await sqlite3InitModule();
-  let persistenceFallbackReason: WebPersistenceFallbackReason = 'unknown';
-  const pool = await sqlite
-    .installOpfsSAHPoolVfs({
-      name: 'senkiro-journey-sahpool',
-      directory: '.senkiro-journey-sahpool',
-      preserveOnInitFailure: true,
-    })
-    .catch((error: unknown) => {
-      persistenceFallbackReason = classifyOpfsFallback(error);
-      return null;
-    });
+const POOL_NAME = 'senkiro-journey-sahpool';
 
+async function openPool() {
+  const { error: originalError } = console;
+  let installing = false;
+  // SQLite binds its logger at bootstrap. The bound wrapper only filters during installation.
+  console.error = (...args: unknown[]) => {
+    if (
+      installing &&
+      args[0] === `${POOL_NAME}:` &&
+      classifyOpfsFallback(args[1]) === 'pool-busy'
+    ) {
+      return;
+    }
+    originalError.apply(console, args);
+  };
+  try {
+    const sqlite = await sqlite3InitModule();
+    let persistenceFallbackReason: WebPersistenceFallbackReason = 'unknown';
+    installing = true;
+    const pool = await sqlite
+      .installOpfsSAHPoolVfs({
+        name: POOL_NAME,
+        directory: `.${POOL_NAME}`,
+        preserveOnInitFailure: true,
+      })
+      .catch((error: unknown) => {
+        persistenceFallbackReason = classifyOpfsFallback(error);
+        return null;
+      });
+    return { sqlite, pool, persistenceFallbackReason };
+  } finally {
+    installing = false;
+    console.error = originalError;
+  }
+}
+
+async function open(): Promise<Omit<WorkerSuccess<'open'>, 'id'>> {
+  const { sqlite, pool, persistenceFallbackReason } = await openPool();
   const db = pool ? new pool.OpfsSAHPoolDb('/journeys.sqlite') : new sqlite.oo1.DB(':memory:');
   transport = createWasmTransport(sqlite, db);
   pausePool = pool

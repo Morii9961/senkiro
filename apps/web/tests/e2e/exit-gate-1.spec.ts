@@ -647,19 +647,7 @@ test.describe('OPFS fallback reasons', () => {
       await expect(two).toContainText('held by another tab');
       await expect(two).not.toContainText('lacks OPFS');
       expect(collected.get(first)?.errors ?? []).toEqual([]);
-      // The SQLite WASM SAH-pool installer itself logs the lock conflict it then reports as
-      // 'pool-busy' (packages/local-db, follow-up in the P1-W2 report). Only that exact
-      // diagnostic is tolerated here; anything else still fails the test.
-      const expected =
-        /senkiro-journey-sahpool: NoModificationAllowedError: .*createSyncAccessHandle/;
-      const secondErrors = collected.get(second)?.errors ?? [];
-      expect(secondErrors.filter((error) => !expected.test(error))).toEqual([]);
-      if (secondErrors.length > 0) {
-        test
-          .info()
-          .annotations.push({ type: 'tolerated-console', description: secondErrors.join(' | ') });
-      }
-      secondErrors.length = 0;
+      expect(collected.get(second)?.errors ?? []).toEqual([]);
     } finally {
       await context.close();
     }
