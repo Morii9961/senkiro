@@ -2,7 +2,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import {
-  phaseFiles, labScores, statusFile, protocolFile, planFile, labs, phases,
+  phaseFiles, labScores, statusFile, protocolFile, planFile, coordHandoff, labs, phases,
   validationPoints, matrixSlices, readOnly, sectionRefs,
 } from './atlas-sources.mjs';
 
@@ -200,8 +200,10 @@ function phaseUnit(phase, entry, isClosed) {
   const worktree = meta.worktree ?? reportText.match(/E:\\Workteree\\SENKIRO\\[a-z0-9-]+/i)?.[0] ?? row?.worktree
     ?? (phase === 0 ? 'E:\\Workteree\\SENKIRO\\' + branch.split('/').at(-1) : null);
   const owned = row?.owned ? [row.owned] : ['docs/**'];
-  const phase0Details = phase === 0 && phaseSource !== brief ? linesOf(document(brief)).filter((line) =>
-    line.startsWith('|') && (/ownedPaths|独占路径|可修改路径/.test(line))) : [];
+  const dispatchHeader = phase === 0 && role !== 'Coord' ? document(brief).split('\n---')[0] : '';
+  const ownership = dispatchHeader.split(/\*\*独占路径[^\n]+\n/)[1] ?? '';
+  const phase0Details = linesOf(ownership).filter((line) => /^> - /.test(line))
+    .map((line) => line.slice(4).trim());
   const decisions = (meta.decisionIds ?? []).map((decisionId) => {
     const decision = requireFact(status.decisions.find((item) => item.id === decisionId), decisionId);
     return { text: decision.decision, date: decision.date, path: statusFile };
@@ -333,9 +335,10 @@ const roadmap = linesOf(document(planFile)).flatMap((line) => {
 });
 const forward = {
   hooks: [
-    { text: 'Phase 3 · LocalDb 探针补合成行排除反例，接收 RouteItinerary 作为一键乘车记录输入。', path: phaseFiles[1] },
+    { text: 'Phase 3 · LocalDb 探针补合成行排除反例。', path: phaseFiles[1] },
     { text: '新宿站内数据补所属线路，收敛 Atlas 现有 hub-lines 别名转接。', path: phaseFiles[2] },
-    { text: '后续单独审阅 Dependabot 工具链升级。', path: phaseFiles[1] },
+    { text: 'Phase 3 · 接收 RouteItinerary 作为一键乘车记录输入。', path: planFile },
+    { text: 'Phase 2 收官后另派 Dependabot 依赖升级。', path: coordHandoff },
   ],
   roadmap,
 };
@@ -410,7 +413,7 @@ const readSource = (name) => readFileSync(resolve(directory, name), 'utf8').repl
 const html = readSource('template.html')
   .replace('<!-- ATLAS_STYLE -->', () => '\n' + readSource('styles.css') + '\n  ')
   .replace('<!-- ATLAS_DATA -->', () => json.trimEnd().replaceAll('<', '\\u003c'))
-  .replace('<!-- ATLAS_SCRIPT -->', () => '\n' + readSource('app.js') + '\n  ') + '\n';
+  .replace('<!-- ATLAS_SCRIPT -->', () => '\n' + readSource('app.js') + '\n\n' + readSource('panels.js') + '\n  ') + '\n';
 const outputs = new Map([
   [resolve(directory, 'atlas-data.json'), json],
   [resolve(directory, '../workflow-atlas.html'), html],

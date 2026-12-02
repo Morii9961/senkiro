@@ -22,7 +22,8 @@
 
     <nav class="view-tabs" aria-label="指令盤视图" id="views">
       <button type="button" data-view="diagram" aria-current="true"><span class="nav-mark" aria-hidden="true">▰</span> 運行図表</button>
-      <!-- ATLAS_NAV -->
+      <button type="button" data-view="matrix" aria-current="false"><span class="nav-mark" aria-hidden="true">▦</span> 連動鎖閉表</button>
+      <button type="button" data-view="protocol" aria-current="false"><span class="nav-mark" aria-hidden="true">◇</span> 协同机制</button>
     </nav>
 
     <section id="diagram-view" aria-label="全周期运行图">
@@ -69,9 +70,37 @@
         </footer>
         <div id="roadmap" class="roadmap" hidden></div>
       </article>
-      <!-- ATLAS_TELEMETRY -->
+
+      <article class="panel telemetry" aria-label="测试遥测与历史回放">
+        <header class="panel-head">
+          <div><h2>测试遥测 <span class="en">/ QUALITY TELEMETRY</span></h2><p>全仓验收沿合入次序排列 · Lab 自报见行路卡</p></div>
+          <div id="replay-metrics" class="replay-metrics"></div>
+        </header>
+        <div id="telemetry-chart" class="telemetry-chart"></div>
+        <div class="scrubber">
+          <div class="scrubber-track"><button type="button" id="replay-prev" aria-label="上一个合入点">‹</button>
+            <input type="range" id="replay" min="0" step="1" aria-label="历史回放">
+            <button type="button" id="replay-next" aria-label="下一个合入点">›</button></div>
+          <div id="replay-label" aria-live="polite"></div>
+          <div id="replay-packages" class="package-chips" aria-label="该时点已加入的工作区包"></div>
+        </div>
+      </article>
     </section>
-    <!-- ATLAS_VIEWS -->
+
+    <section id="matrix-view" class="panel subview" aria-labelledby="matrix-title" hidden>
+      <header class="panel-head"><div><h2 id="matrix-title">連動鎖閉表 <span class="en">/ INTERLOCKING MATRIX</span></h2><p>按并行切面查看独占白名单、只读依赖与单文件特批。</p></div></header>
+      <div class="matrix-controls">
+        <div id="matrix-slices" class="phase-control" aria-label="并行切面"></div>
+        <button type="button" id="clear-package" hidden>清除包追踪 ×</button>
+      </div>
+      <div class="matrix-scroll" tabindex="0" aria-label="可横向滚动的锁闭表" id="matrix-table"></div>
+      <div id="matrix-note" class="matrix-note"></div>
+    </section>
+    <section id="protocol-view" class="panel subview" aria-labelledby="protocol-title" hidden>
+      <header class="panel-head"><div><h2 id="protocol-title">多 Agent 协同机制 <span class="en">/ DISPATCH PROTOCOL</span></h2><p id="protocol-health"></p></div></header>
+      <div id="protocol-stats" class="protocol-stats"></div>
+      <div class="protocol-content"><h3>并行隔离五大铁律</h3><ol id="protocol-rules"></ol><p id="protocol-source"></p></div>
+    </section>
 
     <footer class="site-footer"><span>Git 与调度归档 <code id="snapshot"></code></span><a href="project-status.json">打开状态快照 ↗</a></footer>
   </main>

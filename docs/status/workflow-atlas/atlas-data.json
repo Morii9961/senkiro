@@ -2845,7 +2845,16 @@
       "owned": [
         "根工程配置 + `packages/contracts/**`"
       ],
-      "phase0Details": [],
+      "phase0Details": [
+        "`package.json`",
+        "`pnpm-workspace.yaml`",
+        "`turbo.json`",
+        "`biome.json`",
+        "`tsconfig.base.json`",
+        "`vitest.config.ts`",
+        "`packages/contracts/**`",
+        "`docs/dispatch/reports/p0-w0-contracts.md`"
+      ],
       "readOnly": [],
       "decisions": [],
       "evidence": [
@@ -3041,7 +3050,13 @@
       "owned": [
         "`packages/{domain-core,fare-engine,local-db}/**`"
       ],
-      "phase0Details": [],
+      "phase0Details": [
+        "`packages/domain-core/**`（M1 已竣工，非必要不动；仅允许因 M2/M3 联调需要做最小导出补充）",
+        "`packages/fare-engine/**`",
+        "`packages/local-db/**`",
+        "`pnpm-lock.yaml`（仅限本包依赖安装自动更新；**严禁修改根 `package.json` 与其他根配置文件**）",
+        "`docs/dispatch/reports/p0-s1-domain-sqlite.md`"
+      ],
       "readOnly": [
         "contracts"
       ],
@@ -3223,7 +3238,12 @@
       "owned": [
         "`packages/{station-3d,data-stations}/**`"
       ],
-      "phase0Details": [],
+      "phase0Details": [
+        "`packages/station-3d/**`",
+        "`packages/data-stations/**`",
+        "`pnpm-lock.yaml`（仅限本包 workspace 链接或依赖更新时由 pnpm 自动更新；**严禁修改根 `package.json` 与其他根配置文件**）",
+        "`docs/dispatch/reports/p0-s2-station-3d.md`"
+      ],
       "readOnly": [
         "contracts"
       ],
@@ -3412,7 +3432,12 @@
       "owned": [
         "`packages/ui-kit/**` + `apps/web/**`"
       ],
-      "phase0Details": [],
+      "phase0Details": [
+        "`packages/ui-kit/**`",
+        "`apps/web/**`",
+        "`pnpm-lock.yaml`（仅限上述包/应用安装依赖时由 pnpm 自动更新；**严禁修改根 `package.json` 与其他根配置文件**）",
+        "`docs/dispatch/reports/p0-s3-ui-web-shell.md`"
+      ],
       "readOnly": [
         "contracts"
       ],
@@ -3606,7 +3631,17 @@
       "owned": [
         "契约上提 + `apps/web` 槽位接线 + Playwright E2E"
       ],
-      "phase0Details": [],
+      "phase0Details": [
+        "`packages/contracts/**`",
+        "`packages/fare-engine/**`",
+        "`packages/station-3d/**`",
+        "`packages/data-stations/**`",
+        "`packages/local-db/**`",
+        "`apps/web/**`",
+        "`package.json`（仅允许补充根级 `test:e2e` 或等价脚本，严禁改坏既有 `check / build / test`）",
+        "`pnpm-lock.yaml`",
+        "`docs/dispatch/reports/p0-w2-exit-gate.md`"
+      ],
       "readOnly": [],
       "decisions": [],
       "evidence": [
@@ -7059,7 +7094,20 @@
         "station-3d",
         "ui-kit"
       ],
-      "validation": null
+      "validation": {
+        "hash": "eb77275b020e453f6a6c49688b8884a3793edc67",
+        "unit": 307,
+        "biome": 201,
+        "packages": 8,
+        "e2e": [
+          10,
+          10
+        ],
+        "text": "Phase 0 五条分支已全部合入 `integration/phase-0`。主控在合入点 `eb77275` 清缓存复跑：Biome 201 文件 0 错误 0 警告，8 个项目 typecheck / 构建全部通过，全仓 **307 项单测**全绿，Playwright Exit Gate 0 **10/10** 通过（硬件 GPU WebGL）。`integration/phase-0` 已以 `--no-ff` 合并进 `main`。",
+        "path": "docs/dispatch/phase-0/README.md",
+        "evidenceCommit": null,
+        "kind": "主控验收归档"
+      }
     },
     {
       "hash": "0f7b764f7243c864fd056844fe8f2a357bd2f662",
@@ -7077,20 +7125,7 @@
         "station-3d",
         "ui-kit"
       ],
-      "validation": {
-        "hash": "0f7b764f7243c864fd056844fe8f2a357bd2f662",
-        "unit": 307,
-        "biome": 201,
-        "packages": 8,
-        "e2e": [
-          10,
-          10
-        ],
-        "text": "Phase 0 五条分支已全部合入 `integration/phase-0`。主控在合入点 `eb77275` 清缓存复跑：Biome 201 文件 0 错误 0 警告，8 个项目 typecheck / 构建全部通过，全仓 **307 项单测**全绿，Playwright Exit Gate 0 **10/10** 通过（硬件 GPU WebGL）。`integration/phase-0` 已以 `--no-ff` 合并进 `main`。",
-        "path": "docs/dispatch/phase-0/README.md",
-        "evidenceCommit": null,
-        "kind": "主控验收归档"
-      }
+      "validation": null
     },
     {
       "hash": "734aa5acd77e492840f637b44b2087bc9594f0f4",
@@ -7278,7 +7313,20 @@
         "station-3d",
         "ui-kit"
       ],
-      "validation": null
+      "validation": {
+        "hash": "ac296905a5de6ac27068781924d7f657874877e9",
+        "unit": 544,
+        "biome": 337,
+        "packages": 10,
+        "e2e": [
+          85,
+          85
+        ],
+        "text": "- 主控在合入点清缓存复跑：Biome 337 文件 0 错 0 警，10 个项目 typecheck / build 全部通过，全仓 **544/544** 单测（`P1-W2` 自报 527 项 + `P1-S4` 新增 17 项）；`data:build` 重跑后 `git status` 无变化；Playwright **85/85**（7.1 分钟，端口 27429）：Chromium 硬件 GPU 44、Chromium SwiftShader 软件渲染 7（日志确认 `software: true`）、Firefox 17、WebKit 17；入口 + 静态依赖 173.5 kB gzip（预算 200 kB）。",
+        "path": "docs/dispatch/phase-1/README.md",
+        "evidenceCommit": null,
+        "kind": "主控验收归档"
+      }
     },
     {
       "hash": "45156b171b481be60967247fc882ed3922c109a3",
@@ -7298,20 +7346,7 @@
         "station-3d",
         "ui-kit"
       ],
-      "validation": {
-        "hash": "45156b171b481be60967247fc882ed3922c109a3",
-        "unit": 544,
-        "biome": 337,
-        "packages": 10,
-        "e2e": [
-          85,
-          85
-        ],
-        "text": "- 主控在合入点清缓存复跑：Biome 337 文件 0 错 0 警，10 个项目 typecheck / build 全部通过，全仓 **544/544** 单测（`P1-W2` 自报 527 项 + `P1-S4` 新增 17 项）；`data:build` 重跑后 `git status` 无变化；Playwright **85/85**（7.1 分钟，端口 27429）：Chromium 硬件 GPU 44、Chromium SwiftShader 软件渲染 7（日志确认 `software: true`）、Firefox 17、WebKit 17；入口 + 静态依赖 173.5 kB gzip（预算 200 kB）。",
-        "path": "docs/dispatch/phase-1/README.md",
-        "evidenceCommit": null,
-        "kind": "主控验收归档"
-      }
+      "validation": null
     },
     {
       "hash": "cca0715dd55af9fec44ff0561c96c0982f1649f6",
@@ -8048,7 +8083,7 @@
   "forward": {
     "hooks": [
       {
-        "text": "Phase 3 · LocalDb 探针补合成行排除反例，接收 RouteItinerary 作为一键乘车记录输入。",
+        "text": "Phase 3 · LocalDb 探针补合成行排除反例。",
         "path": "docs/dispatch/phase-1/README.md"
       },
       {
@@ -8056,8 +8091,12 @@
         "path": "docs/dispatch/phase-2/README.md"
       },
       {
-        "text": "后续单独审阅 Dependabot 工具链升级。",
-        "path": "docs/dispatch/phase-1/README.md"
+        "text": "Phase 3 · 接收 RouteItinerary 作为一键乘车记录输入。",
+        "path": "docs/plan-v1.0.md"
+      },
+      {
+        "text": "Phase 2 收官后另派 Dependabot 依赖升级。",
+        "path": "docs/dispatch/phase-2/P2-COORD-HANDOFF-GEMINI.md"
       }
     ],
     "roadmap": [

@@ -219,6 +219,71 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
   .board-footer { padding-inline: 12px; }
   .drawer-toolbar, #drawer-content { padding-inline: 14px; }
 }
+
+.telemetry, .subview { margin-top: 13px; }
+.telemetry .panel-head, .subview .panel-head { border-bottom: 1px solid var(--line); }
+.replay-metrics { display: flex; flex-wrap: wrap; gap: 10px 24px; }
+.replay-metrics div { display: grid; }
+.replay-metrics b { font: 700 20px/1.1 var(--mono); color: var(--active); }
+.replay-metrics span { font-size: 11px; color: var(--muted); }
+.telemetry-chart { overflow: auto; background: var(--well); scrollbar-color: var(--strong-line) var(--well); }
+.telemetry-chart svg { display: block; width: 100%; min-width: 650px; max-height: 245px; }
+.history-track { stroke: var(--strong-line); stroke-width: 2; fill: none; }
+.history-track.current { stroke: var(--active); }
+.history-cursor { stroke: var(--active); stroke-width: 1; stroke-dasharray: 3 4; }
+.history-dot, .history-current { stroke: var(--active); stroke-width: 1.3; fill: var(--well); }
+.history-current { fill: var(--active); pointer-events: none; }
+.history-point { cursor: pointer; outline: none; }
+.history-point:hover .history-dot, .history-point:focus-visible .history-dot { fill: var(--active); }
+.e2e-badge rect { fill: var(--panel); stroke: var(--signal); stroke-width: .7; }
+.e2e-label { fill: var(--signal); font: 700 10px var(--mono); text-anchor: middle; }
+.scrubber { padding: 12px 16px 15px; border-top: 1px solid var(--line); }
+.scrubber-track { display: flex; align-items: center; gap: 10px; }
+.scrubber-track button { min-height: 32px; font: 20px var(--mono); }
+.scrubber-track input { flex: 1; min-width: 0; accent-color: var(--active); }
+#replay-label { display: flex; flex-wrap: wrap; justify-content: space-between; margin-top: 6px; gap: 6px; font-size: 12px; color: var(--muted); }
+#replay-label code { color: var(--text); }
+.package-chips { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 8px; color: var(--muted); }
+.package-chips button { font: 11px var(--mono); min-height: 28px; padding: 0 8px; }
+.package-chips [aria-pressed="true"], .matrix-scroll [data-marked="true"] { box-shadow: inset 0 -2px var(--active); }
+.svg-merge.replay-off, .svg-turn.replay-off { opacity: .15; }
+.svg-unit.replay-off .svg-route, .svg-unit.replay-off .svg-point, .svg-unit.replay-off .svg-relay { opacity: .26; }
+.svg-route.open { stroke: var(--signal); stroke-width: 1.8; stroke-dasharray: 3 4; }
+.matrix-controls { display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 16px; }
+.matrix-scroll { overflow: auto; scrollbar-color: var(--strong-line) var(--well); }
+.matrix-scroll table { width: 100%; border-collapse: collapse; font-size: 12px; white-space: nowrap; }
+.matrix-scroll th, .matrix-scroll td { padding: 8px 5px; text-align: center; border: 1px solid var(--line); min-width: 70px; height: 47px; }
+.matrix-scroll th:first-child { position: sticky; left: 0; z-index: 1; background: var(--panel); min-width: 96px; }
+.matrix-scroll th button { border: 0; padding: 0 4px; min-height: 30px; font: 11px var(--mono); background: transparent; }
+.matrix-scroll th button:hover { background: var(--line); }
+.matrix-scroll th [aria-pressed="true"] { color: var(--active); font-weight: 700; }
+.matrix-scroll th[data-marked="true"] { background: var(--well); }
+.lock-none { color: var(--quiet); background: var(--well); }
+.lock-write { color: var(--active); background: color-mix(in srgb, var(--active) 12%, var(--panel)); }
+.lock-read { color: var(--muted); background: repeating-linear-gradient(135deg, var(--well) 0 6px, var(--panel) 6px 12px); }
+.lock-grant { color: var(--amber); background: color-mix(in srgb, var(--amber) 13%, var(--panel)); }
+.matrix-note { padding: 14px 16px 20px; color: var(--muted); font-size: 12px; }
+.matrix-note p { margin-top: 8px; overflow-wrap: anywhere; }
+.lock-legend { display: flex; gap: 7px; flex-wrap: wrap; }
+.lock-legend span { padding: 3px 7px; border: 1px solid var(--line); border-radius: 3px; }
+.protocol-stats { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1px; background: var(--line); }
+.protocol-stats > div { padding: 14px; background: var(--well); display: grid; gap: 3px; }
+.protocol-stats span, .protocol-stats small { color: var(--muted); }
+.protocol-stats b { font-size: 23px; color: var(--active); }
+.protocol-content { padding: 16px 18px 21px; }
+.protocol-content ol { padding-left: 24px; }
+.protocol-content li { margin-bottom: 10px; }
+.protocol-content li::marker { color: var(--active); font-family: var(--mono); }
+@media (max-width: 850px) {
+  .protocol-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 570px) {
+  .replay-metrics { width: 100%; justify-content: space-between; gap: 6px; }
+  .replay-metrics b { font-size: 17px; }
+  .replay-metrics span { font-size: 10px; }
+  .matrix-controls { padding: 10px 12px; }
+  .protocol-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
   </style>
 </head>
 <body>
@@ -237,7 +302,8 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
 
     <nav class="view-tabs" aria-label="指令盤视图" id="views">
       <button type="button" data-view="diagram" aria-current="true"><span class="nav-mark" aria-hidden="true">▰</span> 運行図表</button>
-      <!-- ATLAS_NAV -->
+      <button type="button" data-view="matrix" aria-current="false"><span class="nav-mark" aria-hidden="true">▦</span> 連動鎖閉表</button>
+      <button type="button" data-view="protocol" aria-current="false"><span class="nav-mark" aria-hidden="true">◇</span> 协同机制</button>
     </nav>
 
     <section id="diagram-view" aria-label="全周期运行图">
@@ -284,9 +350,37 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
         </footer>
         <div id="roadmap" class="roadmap" hidden></div>
       </article>
-      <!-- ATLAS_TELEMETRY -->
+
+      <article class="panel telemetry" aria-label="测试遥测与历史回放">
+        <header class="panel-head">
+          <div><h2>测试遥测 <span class="en">/ QUALITY TELEMETRY</span></h2><p>全仓验收沿合入次序排列 · Lab 自报见行路卡</p></div>
+          <div id="replay-metrics" class="replay-metrics"></div>
+        </header>
+        <div id="telemetry-chart" class="telemetry-chart"></div>
+        <div class="scrubber">
+          <div class="scrubber-track"><button type="button" id="replay-prev" aria-label="上一个合入点">‹</button>
+            <input type="range" id="replay" min="0" step="1" aria-label="历史回放">
+            <button type="button" id="replay-next" aria-label="下一个合入点">›</button></div>
+          <div id="replay-label" aria-live="polite"></div>
+          <div id="replay-packages" class="package-chips" aria-label="该时点已加入的工作区包"></div>
+        </div>
+      </article>
     </section>
-    <!-- ATLAS_VIEWS -->
+
+    <section id="matrix-view" class="panel subview" aria-labelledby="matrix-title" hidden>
+      <header class="panel-head"><div><h2 id="matrix-title">連動鎖閉表 <span class="en">/ INTERLOCKING MATRIX</span></h2><p>按并行切面查看独占白名单、只读依赖与单文件特批。</p></div></header>
+      <div class="matrix-controls">
+        <div id="matrix-slices" class="phase-control" aria-label="并行切面"></div>
+        <button type="button" id="clear-package" hidden>清除包追踪 ×</button>
+      </div>
+      <div class="matrix-scroll" tabindex="0" aria-label="可横向滚动的锁闭表" id="matrix-table"></div>
+      <div id="matrix-note" class="matrix-note"></div>
+    </section>
+    <section id="protocol-view" class="panel subview" aria-labelledby="protocol-title" hidden>
+      <header class="panel-head"><div><h2 id="protocol-title">多 Agent 协同机制 <span class="en">/ DISPATCH PROTOCOL</span></h2><p id="protocol-health"></p></div></header>
+      <div id="protocol-stats" class="protocol-stats"></div>
+      <div class="protocol-content"><h3>并行隔离五大铁律</h3><ol id="protocol-rules"></ol><p id="protocol-source"></p></div>
+    </section>
 
     <footer class="site-footer"><span>Git 与调度归档 <code id="snapshot"></code></span><a href="project-status.json">打开状态快照 ↗</a></footer>
   </main>
@@ -3141,7 +3235,16 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "owned": [
         "根工程配置 + `packages/contracts/**`"
       ],
-      "phase0Details": [],
+      "phase0Details": [
+        "`package.json`",
+        "`pnpm-workspace.yaml`",
+        "`turbo.json`",
+        "`biome.json`",
+        "`tsconfig.base.json`",
+        "`vitest.config.ts`",
+        "`packages/contracts/**`",
+        "`docs/dispatch/reports/p0-w0-contracts.md`"
+      ],
       "readOnly": [],
       "decisions": [],
       "evidence": [
@@ -3337,7 +3440,13 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "owned": [
         "`packages/{domain-core,fare-engine,local-db}/**`"
       ],
-      "phase0Details": [],
+      "phase0Details": [
+        "`packages/domain-core/**`（M1 已竣工，非必要不动；仅允许因 M2/M3 联调需要做最小导出补充）",
+        "`packages/fare-engine/**`",
+        "`packages/local-db/**`",
+        "`pnpm-lock.yaml`（仅限本包依赖安装自动更新；**严禁修改根 `package.json` 与其他根配置文件**）",
+        "`docs/dispatch/reports/p0-s1-domain-sqlite.md`"
+      ],
       "readOnly": [
         "contracts"
       ],
@@ -3519,7 +3628,12 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "owned": [
         "`packages/{station-3d,data-stations}/**`"
       ],
-      "phase0Details": [],
+      "phase0Details": [
+        "`packages/station-3d/**`",
+        "`packages/data-stations/**`",
+        "`pnpm-lock.yaml`（仅限本包 workspace 链接或依赖更新时由 pnpm 自动更新；**严禁修改根 `package.json` 与其他根配置文件**）",
+        "`docs/dispatch/reports/p0-s2-station-3d.md`"
+      ],
       "readOnly": [
         "contracts"
       ],
@@ -3708,7 +3822,12 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "owned": [
         "`packages/ui-kit/**` + `apps/web/**`"
       ],
-      "phase0Details": [],
+      "phase0Details": [
+        "`packages/ui-kit/**`",
+        "`apps/web/**`",
+        "`pnpm-lock.yaml`（仅限上述包/应用安装依赖时由 pnpm 自动更新；**严禁修改根 `package.json` 与其他根配置文件**）",
+        "`docs/dispatch/reports/p0-s3-ui-web-shell.md`"
+      ],
       "readOnly": [
         "contracts"
       ],
@@ -3902,7 +4021,17 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "owned": [
         "契约上提 + `apps/web` 槽位接线 + Playwright E2E"
       ],
-      "phase0Details": [],
+      "phase0Details": [
+        "`packages/contracts/**`",
+        "`packages/fare-engine/**`",
+        "`packages/station-3d/**`",
+        "`packages/data-stations/**`",
+        "`packages/local-db/**`",
+        "`apps/web/**`",
+        "`package.json`（仅允许补充根级 `test:e2e` 或等价脚本，严禁改坏既有 `check / build / test`）",
+        "`pnpm-lock.yaml`",
+        "`docs/dispatch/reports/p0-w2-exit-gate.md`"
+      ],
       "readOnly": [],
       "decisions": [],
       "evidence": [
@@ -7355,7 +7484,20 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
         "station-3d",
         "ui-kit"
       ],
-      "validation": null
+      "validation": {
+        "hash": "eb77275b020e453f6a6c49688b8884a3793edc67",
+        "unit": 307,
+        "biome": 201,
+        "packages": 8,
+        "e2e": [
+          10,
+          10
+        ],
+        "text": "Phase 0 五条分支已全部合入 `integration/phase-0`。主控在合入点 `eb77275` 清缓存复跑：Biome 201 文件 0 错误 0 警告，8 个项目 typecheck / 构建全部通过，全仓 **307 项单测**全绿，Playwright Exit Gate 0 **10/10** 通过（硬件 GPU WebGL）。`integration/phase-0` 已以 `--no-ff` 合并进 `main`。",
+        "path": "docs/dispatch/phase-0/README.md",
+        "evidenceCommit": null,
+        "kind": "主控验收归档"
+      }
     },
     {
       "hash": "0f7b764f7243c864fd056844fe8f2a357bd2f662",
@@ -7373,20 +7515,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
         "station-3d",
         "ui-kit"
       ],
-      "validation": {
-        "hash": "0f7b764f7243c864fd056844fe8f2a357bd2f662",
-        "unit": 307,
-        "biome": 201,
-        "packages": 8,
-        "e2e": [
-          10,
-          10
-        ],
-        "text": "Phase 0 五条分支已全部合入 `integration/phase-0`。主控在合入点 `eb77275` 清缓存复跑：Biome 201 文件 0 错误 0 警告，8 个项目 typecheck / 构建全部通过，全仓 **307 项单测**全绿，Playwright Exit Gate 0 **10/10** 通过（硬件 GPU WebGL）。`integration/phase-0` 已以 `--no-ff` 合并进 `main`。",
-        "path": "docs/dispatch/phase-0/README.md",
-        "evidenceCommit": null,
-        "kind": "主控验收归档"
-      }
+      "validation": null
     },
     {
       "hash": "734aa5acd77e492840f637b44b2087bc9594f0f4",
@@ -7574,7 +7703,20 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
         "station-3d",
         "ui-kit"
       ],
-      "validation": null
+      "validation": {
+        "hash": "ac296905a5de6ac27068781924d7f657874877e9",
+        "unit": 544,
+        "biome": 337,
+        "packages": 10,
+        "e2e": [
+          85,
+          85
+        ],
+        "text": "- 主控在合入点清缓存复跑：Biome 337 文件 0 错 0 警，10 个项目 typecheck / build 全部通过，全仓 **544/544** 单测（`P1-W2` 自报 527 项 + `P1-S4` 新增 17 项）；`data:build` 重跑后 `git status` 无变化；Playwright **85/85**（7.1 分钟，端口 27429）：Chromium 硬件 GPU 44、Chromium SwiftShader 软件渲染 7（日志确认 `software: true`）、Firefox 17、WebKit 17；入口 + 静态依赖 173.5 kB gzip（预算 200 kB）。",
+        "path": "docs/dispatch/phase-1/README.md",
+        "evidenceCommit": null,
+        "kind": "主控验收归档"
+      }
     },
     {
       "hash": "45156b171b481be60967247fc882ed3922c109a3",
@@ -7594,20 +7736,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
         "station-3d",
         "ui-kit"
       ],
-      "validation": {
-        "hash": "45156b171b481be60967247fc882ed3922c109a3",
-        "unit": 544,
-        "biome": 337,
-        "packages": 10,
-        "e2e": [
-          85,
-          85
-        ],
-        "text": "- 主控在合入点清缓存复跑：Biome 337 文件 0 错 0 警，10 个项目 typecheck / build 全部通过，全仓 **544/544** 单测（`P1-W2` 自报 527 项 + `P1-S4` 新增 17 项）；`data:build` 重跑后 `git status` 无变化；Playwright **85/85**（7.1 分钟，端口 27429）：Chromium 硬件 GPU 44、Chromium SwiftShader 软件渲染 7（日志确认 `software: true`）、Firefox 17、WebKit 17；入口 + 静态依赖 173.5 kB gzip（预算 200 kB）。",
-        "path": "docs/dispatch/phase-1/README.md",
-        "evidenceCommit": null,
-        "kind": "主控验收归档"
-      }
+      "validation": null
     },
     {
       "hash": "cca0715dd55af9fec44ff0561c96c0982f1649f6",
@@ -8344,7 +8473,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
   "forward": {
     "hooks": [
       {
-        "text": "Phase 3 · LocalDb 探针补合成行排除反例，接收 RouteItinerary 作为一键乘车记录输入。",
+        "text": "Phase 3 · LocalDb 探针补合成行排除反例。",
         "path": "docs/dispatch/phase-1/README.md"
       },
       {
@@ -8352,8 +8481,12 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
         "path": "docs/dispatch/phase-2/README.md"
       },
       {
-        "text": "后续单独审阅 Dependabot 工具链升级。",
-        "path": "docs/dispatch/phase-1/README.md"
+        "text": "Phase 3 · 接收 RouteItinerary 作为一键乘车记录输入。",
+        "path": "docs/plan-v1.0.md"
+      },
+      {
+        "text": "Phase 2 收官后另派 Dependabot 依赖升级。",
+        "path": "docs/dispatch/phase-2/P2-COORD-HANDOFF-GEMINI.md"
       }
     ],
     "roadmap": [
@@ -8465,6 +8598,7 @@ const wasReached = (unit) => {
 const visualState = (unit) => [
   matches(unit) ? (filtersActive() ? 'is-match' : '') : 'is-muted',
   wasReached(unit) ? '' : 'is-future',
+  state.cursor < data.timeline.length - 1 && !wasReached(unit) ? 'replay-off' : '',
 ].join(' ');
 
 function theme(light) {
@@ -8507,7 +8641,8 @@ function circle(x, y, radius, css, title = '') {
 }
 
 const axis = 95;
-const chartHeight = 479;
+const compactDiagram = window.matchMedia('(max-width: 570px)');
+const yFor = (y) => compactDiagram.matches ? Math.round(62 + (y - 62) * .82) : y;
 let logicalWidth = 0;
 function layoutBlocks() {
   let x = axis;
@@ -8527,10 +8662,11 @@ function chartWidth() {
   scroll.querySelector('svg').style.width = target + 'px';
 }
 
-function renderGrid(blocks) {
+function renderGrid(blocks, chartHeight) {
   const grid = [rect(0, 0, axis, chartHeight, 'svg-axis')];
   grid.push(text(13, 36, 'svg-track-label', '股道 / TRACK'));
-  for (const [id, label, y] of tracks) {
+  for (const [id, label, row] of tracks) {
+    const y = yFor(row);
     grid.push(text(13, y + 4, 'svg-track-label', label));
     if (id !== 'merge') grid.push(line(0, y + 10, axis, y + 10, 'svg-row'));
   }
@@ -8540,16 +8676,17 @@ function renderGrid(blocks) {
     for (let offset = 17; offset < width; offset += 18) {
       grid.push(line(x + offset, 61, x + offset, chartHeight, 'svg-grid'));
     }
-    for (const [id, , y] of tracks) {
+    for (const [id, , row] of tracks) {
+      const y = yFor(row);
       if (id !== 'merge' && id !== 'lab') grid.push(line(x, y + 10, x + width, y + 10, 'svg-row'));
     }
     grid.push(line(x, 0, x, chartHeight, 'svg-boundary'), line(x, 61, x + width, 61, 'svg-boundary'));
     grid.push(text(x + 13, 28, 'svg-phase-label', block.title));
     grid.push(text(x + 13, 46, 'svg-phase-note', block.note));
     if (block.id === 'Lab' || block.id === 'future') {
-      grid.push(line(x + 8, 119, x + width - 8, 119, 'svg-future-line'));
+      grid.push(line(x + 8, yFor(119), x + width - 8, yFor(119), 'svg-future-line'));
     } else {
-      grid.push(line(x, 119, x + width, 119, 'svg-base'));
+      grid.push(line(x, yFor(119), x + width, yFor(119), 'svg-base'));
     }
   }
   return grid.join('');
@@ -8563,7 +8700,7 @@ function blockTrains(block) {
     merge.hash, Math.round(block.x + 99 + i * (block.width - 115) / Math.max(1, merges.length - 1)),
   ]));
   return units.map((unit, i) => {
-    const y = unit.phase === 'Lab' ? 407 + i * 28 : trackY.get(unit.lane);
+    const y = yFor(unit.phase === 'Lab' ? 407 + i * 28 : trackY.get(unit.lane));
     const turns = unit.merges.map((merge) => ({ ...merge, x: turnX.get(merge.hash) }));
     const end = turns.at(-1)?.x ?? block.x + block.width - 17;
     const start = Math.min(end - 70, block.x + (unit.lane === 'exit' ? 63 : 17));
@@ -8573,20 +8710,23 @@ function blockTrains(block) {
 
 function renderSwitches(train) {
   const { unit, start, end, y, turns } = train;
+  const trunk = yFor(119);
   const visibility = visualState(unit);
   return turns.map((merge) => {
-    const origin = Math.min(end, Math.max(start + 14, merge.x - 19));
+    const reachedEnd = unit.nextCrew ? start + (end - start) * unit.crew.length / (unit.crew.length + 1) : end;
+    const origin = Math.min(reachedEnd, Math.max(start + 14, merge.x - 19));
     const path = 'M ' + origin + ' ' + y + ' C ' + (origin + 16) + ' ' + y
-      + ' ' + (merge.x - 13) + ' 119 ' + merge.x + ' 119';
+      + ' ' + (merge.x - 13) + ' ' + trunk + ' ' + merge.x + ' ' + trunk;
+    const timing = state.cursor < timelineIndex.get(merge.hash) ? ' replay-off' : '';
     const signal = merge.label.includes('CR-01') ? ' grant' : merge.kind === 'gate' ? ' gate' : '';
     const name = unit.id + ' · ' + merge.label + ' · ' + short(merge.hash);
     return {
-      bend: '<g class="svg-turn ' + visibility + '" ' + crewStyle(unit.crew.at(-1)) + '>'
+      bend: '<g class="svg-turn ' + visibility + timing + '" ' + crewStyle(unit.crew.at(-1)) + '>'
         + curve('svg-switch', path) + '</g>',
-      point: '<g class="svg-merge ' + visibility + '" role="button" tabindex="0" data-unit="' + unit.id
+      point: '<g class="svg-merge ' + visibility + timing + '" role="button" tabindex="0" data-unit="' + unit.id
         + '" data-merge="' + merge.hash + '" aria-label="' + escape(name) + '"><title>' + escape(name) + '</title>'
-        + circle(merge.x, 119, 8, 'svg-hit') + '<rect x="' + (merge.x - 3.2) + '" y="115.8" width="6.4" height="6.4" class="svg-merge-dot'
-        + signal + '" transform="rotate(45 ' + merge.x + ' 119)"/></g>',
+        + circle(merge.x, trunk, 8, 'svg-hit') + '<rect x="' + (merge.x - 3.2) + '" y="' + (trunk - 3.2) + '" width="6.4" height="6.4" class="svg-merge-dot'
+        + signal + '" transform="rotate(45 ' + merge.x + ' ' + trunk + ')"/></g>',
     };
   });
 }
@@ -8607,6 +8747,7 @@ function trainPoints(train) {
     const a = start + span * .22;
     const b = start + span * .48;
     segments.push(curve('svg-route alert', 'M ' + a + ' ' + y + ' l 5 4 5 -8 5 4 L ' + b + ' ' + y));
+    segments.push(curve('svg-route open', 'M ' + b + ' ' + y + ' H ' + end));
   }
   const stops = unit.milestones.map((stage, i) => {
     const x = start + 7 + (span - 14) * i / Math.max(unit.milestones.length - 1, 1);
@@ -8635,7 +8776,7 @@ function renderTrain(train) {
     + '<title>' + escape(unit.title) + '</title>'
     + rect(labelX - 4, y - 24, Math.max(end - labelX + 9, 77), 29, 'svg-hit')
     + text(labelX, y - 10, 'svg-unit-label', unit.id)
-    + (caption ? text(labelX + 57, y - 10, 'svg-caption', caption) : '')
+    + (caption ? text(labelX + (unit.phase === 'Lab' ? 57 : 80), y - 10, 'svg-caption', caption) : '')
     + labels.map(([label, cls], i) => text(eventX + i * 61, y - 10, 'svg-event-label ' + cls, label)).join('')
     + trainPoints(train) + '</g>';
 }
@@ -8657,11 +8798,12 @@ function futureRail(block) {
   const end = block.x + block.width - 14;
   const y = 202;
   return data.forward.roadmap.map((item, index) =>
-    text(x, y + 42 * index - 9, 'svg-track-label', item.id + ' · 计划')
-    + line(x, y + 42 * index, end, y + 42 * index, 'svg-future-line')).join('');
+    text(x, yFor(y + 42 * index) - 9, 'svg-track-label', item.id + ' · 计划')
+    + line(x, yFor(y + 42 * index), end, yFor(y + 42 * index), 'svg-future-line')).join('');
 }
 
 function renderDiagram() {
+  const chartHeight = yFor(479);
   const blocks = layoutBlocks();
   const last = blocks.at(-1);
   logicalWidth = last.x + last.width;
@@ -8670,7 +8812,7 @@ function renderDiagram() {
   const future = blocks.find((block) => block.id === 'future');
   scroll.innerHTML = '<svg viewBox="0 0 ' + logicalWidth + ' ' + chartHeight
     + '" xmlns="http://www.w3.org/2000/svg" aria-label="全周期多轨列车运行图">'
-    + renderGrid(blocks) + migrationCurves(trains) + turnouts.map((turn) => turn.bend).join('')
+    + renderGrid(blocks, chartHeight) + migrationCurves(trains) + turnouts.map((turn) => turn.bend).join('')
     + trains.map(renderTrain).join('') + turnouts.map((turn) => turn.point).join('')
     + (future ? futureRail(future) : '') + '</svg>';
   const count = trains.filter(({ unit }) => matches(unit)).length;
@@ -8719,6 +8861,7 @@ function zoom(delta) {
 $('#zoom-out').addEventListener('click', () => zoom(-.2));
 $('#zoom-in').addEventListener('click', () => zoom(.2));
 window.addEventListener('resize', chartWidth);
+compactDiagram.addEventListener('change', renderDiagram);
 
 function evidenceList(items) {
   return '<ul class="detail-list">' + items.map(({ text, path, date }) => '<li>'
@@ -8743,7 +8886,7 @@ function openDrawer(unit, selectedMerge) {
     + (unit.relay ? '<p>' + escape(unit.relay) + '</p>' : '');
   const { files, insertions, deletions } = unit.shortstat;
   const stat = unit.commits.length
-    ? '<code>' + files + ' 文件次︎　+' + insertions.toLocaleString('zh-CN') + '　−' + deletions.toLocaleString('zh-CN') + '</code>'
+    ? '<code>' + files + ' 文件次　+' + insertions.toLocaleString('zh-CN') + '　−' + deletions.toLocaleString('zh-CN') + '</code>'
     : '暂无提交';
   const route = '<dl class="route-fields">'
     + field('分支', valueOrEmpty(unit.branch))
@@ -8754,7 +8897,7 @@ function openDrawer(unit, selectedMerge) {
     + field('Git shortstat', stat) + '</dl>'
     + (unit.commits.length ? '<p><small>按非合并提交累加，同一文件可计多次。'
       + (unit.phase === 'Lab' ? '仅统计原型目录。' : '') + '</small></p>' : '');
-  const stages = [...unit.merges, ...(unit.signals ?? [])];
+  const stages = [...unit.merges, ...(unit.signals ?? [])].sort((a, b) => Date.parse(a.date) - Date.parse(b.date));
   const mergeSection = stages.length ? detailSection('调度信号与合入', '<ul class="detail-list">'
     + stages.map((merge) => '<li><strong class="' + (selectedMerge === merge.hash ? 'selected' : '') + '">'
       + escape(merge.label) + '</strong>' + fullHash(merge.hash)
@@ -8765,11 +8908,11 @@ function openDrawer(unit, selectedMerge) {
       + (stage.recorded ? '' : '<span class="tag waiting">计划</span> ')
       + md(stage.label) + stage.hashes.map(fullHash).join('') + '</li>').join('') + '</ul>') : '';
   const permissions = unit.owned.length ? detailSection('独占路径与依赖',
-    '<ul class="detail-list">' + unit.owned.map((item) => '<li>' + md(item) + '</li>').join('') + '</ul>'
+    '<ul class="detail-list">' + (unit.phase0Details?.length ? unit.phase0Details : unit.owned).map((item) => '<li>' + md(item) + '</li>').join('') + '</ul>'
     + (unit.readOnly?.length ? '<p>只读依赖　<code>' + escape(unit.readOnly.join(' · ')) + '</code></p>' : '')) : '';
   const history = detailSection('Git 提交 · ' + unit.commits.length,
     unit.commits.length ? '<ol class="commit-list detail-list" aria-label="Git 提交列表">'
-      + [...unit.commits].reverse().map((entry) => '<li data-commit="' + entry.hash + '"><div>'
+      + [...unit.commits].reverse().sort((a, b) => Date.parse(b.date) - Date.parse(a.date)).map((entry) => '<li data-commit="' + entry.hash + '"><div>'
         + escape(entry.subject) + '</div>' + fullHash(entry.hash)
         + '<small class="mono">' + escape(entry.date) + ' · ' + escape(entry.author)
         + (entry.shortstat ? ' · ' + entry.shortstat.files + ' 文件 +' + entry.shortstat.insertions
@@ -8802,6 +8945,199 @@ drawer.addEventListener('click', (event) => {
   if (event.target === drawer && event.clientX < drawer.getBoundingClientRect().left) drawer.close();
 });
 renderDiagram();
+
+const modes = { write: '独占', read: '只读', grant: '特批' };
+let sliceIndex = data.matrix.length - 1;
+const keypad = $('#matrix-slices');
+const replay = $('#replay');
+replay.max = String(data.timeline.length - 1);
+replay.value = String(state.cursor);
+
+function markCurrent(parent, attribute, value) {
+  for (const item of parent.querySelectorAll('button')) {
+    item.setAttribute(attribute, String(item === value));
+  }
+}
+function switchView(view) {
+  const button = $('#views').querySelector('[data-view="' + view + '"]');
+  markCurrent($('#views'), 'aria-current', button);
+  for (const name of ['diagram', 'matrix', 'protocol']) {
+    $('#' + name + '-view').hidden = name !== view;
+  }
+  if (view === 'diagram') chartWidth();
+}
+$('#views').addEventListener('click', (event) => {
+  const button = event.target.closest('[data-view]');
+  if (button) switchView(button.dataset.view);
+});
+keypad.innerHTML = data.matrix.map((slice, i) => '<button type="button" data-slice="' + i + '">'
+  + slice.id + '</button>').join('');
+keypad.addEventListener('click', (event) => {
+  const button = event.target.closest('[data-slice]');
+  if (!button) return;
+  sliceIndex = Number(button.dataset.slice);
+  renderMatrix();
+});
+$('#matrix-table').addEventListener('click', (event) => {
+  const button = event.target.closest('button');
+  if (button?.dataset.package) {
+    selectPackage(state.pkg === button.dataset.package ? '' : button.dataset.package);
+    $('#matrix-table').querySelector('[data-package="' + button.dataset.package + '"]').focus();
+  }
+  if (button?.dataset.unit) openDrawer(byId.get(button.dataset.unit));
+});
+$('#clear-package').addEventListener('click', () => selectPackage(''));
+
+function renderMatrix() {
+  const slice = data.matrix[sliceIndex];
+  markCurrent(keypad, 'aria-pressed', keypad.children[sliceIndex]);
+  const selected = (pkg) => pkg === state.pkg ? ' data-marked="true"' : '';
+  $('#matrix-table').innerHTML = '<table><caption class="visually-hidden">' + slice.id + ' 包级锁闭权限</caption>'
+    + '<thead><tr><th scope="col">工作树单元</th>'
+    + data.packages.map((pkg) => '<th scope="col"' + selected(pkg.id) + '><button type="button" data-package="'
+      + pkg.id + '" aria-pressed="' + String(pkg.id === state.pkg) + '">' + pkg.id + '</button></th>').join('')
+    + '</tr></thead><tbody>' + slice.rows.map(({ id, cells }) => '<tr><th scope="row"><button type="button" data-unit="'
+      + id + '">' + id + '</button></th>' + data.packages.map((pkg) => {
+      const mode = cells[pkg.id];
+      return '<td' + selected(pkg.id) + ' class="lock-' + (mode ?? 'none') + '">'
+        + (mode ? '<span>' + modes[mode] + '</span>' : '<span aria-label="无授权">–</span>') + '</td>';
+    }).join('') + '</tr>').join('') + '</tbody></table>';
+  const special = slice.rows.filter((row) => Object.values(row.cells).includes('grant')).map(({ id }) => {
+    const item = byId.get(id);
+    return '<p><strong>' + id + ' 特批范围</strong>　' + md(item.owned.join(' ')) + '</p>';
+  }).join('');
+  $('#clear-package').hidden = !state.pkg;
+  $('#matrix-note').innerHTML = '<div class="lock-legend"><span class="lock-write">独占读写</span>'
+    + '<span class="lock-read">只读开发依赖</span><span class="lock-grant">单文件特批</span></div>'
+    + '<p>' + (state.pkg ? '当前追踪 <code>' + state.pkg + '</code> · 运行图已同步高亮。' : '点击包名联动运行图，点击工作树单元查看授权明细。')
+    + ' ' + link(slice.path, '调度矩阵原文') + '</p>' + special
+    + '<p>锁文件按总规程处理。各单元的精确排除路径与文件例外见行路卡。</p>';
+}
+rerenderLinkedViews = renderMatrix;
+renderMatrix();
+
+const validations = new Map();
+const latest = [];
+let lastValidation = null;
+let lastBrowser = null;
+for (const [index, event] of data.timeline.entries()) {
+  if (event.validation) {
+    lastValidation = event.validation;
+    validations.set(index, event.validation);
+    if (lastValidation.e2e) lastBrowser = lastValidation;
+  }
+  latest.push({ validation: lastValidation, browser: lastBrowser });
+}
+
+const replayLast = Number(replay.max);
+const chart = { left: 51, right: 961, top: 14, bottom: 145, height: 198, width: 1000 };
+const chartTopValue = Math.ceil(latest.at(-1).validation.unit / 200) * 200;
+const X = (eventIndex) => chart.left + eventIndex / replayLast * (chart.right - chart.left);
+const Y = (total) => chart.bottom - total / chartTopValue * (chart.bottom - chart.top);
+const labelPair = (pair) => pair ? pair.join('/') : '—';
+let trajectory = 'M ' + X(0) + ' ' + Y(0);
+let previousBrowserCount = 0;
+const browserJumps = [];
+for (const [index, point] of validations) {
+  trajectory += ' H ' + X(index) + ' V ' + Y(point.unit);
+  if (point.e2e && point.e2e[0] > previousBrowserCount) {
+    browserJumps.push({ index, label: labelPair(point.e2e) });
+    previousBrowserCount = point.e2e[0];
+  }
+}
+trajectory += ' H ' + X(replayLast);
+const boardGeometry = [0, 200, 400, 600, 800, chartTopValue].map((value) =>
+  text(10, Y(value) + 4, 'svg-track-label', value) + line(chart.left, Y(value), chart.right, Y(value), 'svg-grid')).join('');
+const phaseTicks = ['P0', 'P1', 'P2'].map((phase) => {
+  const index = data.timeline.findIndex((event) => event.phase === phase);
+  return line(X(index), chart.top, X(index), chart.bottom + 10, 'svg-boundary')
+    + text(X(index) + 4, chart.bottom + 17, 'svg-track-label', phase);
+}).join('');
+const e2eStrip = browserJumps.map(({ index, label }) =>
+  '<g class="e2e-badge" transform="translate(' + X(index) + ' 179)"><title>Playwright ' + label + '</title>'
+  + '<rect x="-24" y="-10" width="48" height="17" rx="3"/>'
+  + text(0, 2, 'e2e-label', label) + '</g>').join('');
+
+function renderTelemetry() {
+  const current = data.timeline[state.cursor];
+  const { validation, browser } = latest[state.cursor];
+  const count = validation?.unit ?? 0;
+  const scope = browser ? '最近一次运行 · ' + short(browser.hash) : '暂无执行记录';
+  $('#replay-metrics').innerHTML = '<div><b data-metric="vitest">' + count + '</b><span>Vitest</span></div>'
+    + '<div title="' + scope + '"><b data-metric="e2e">' + labelPair(browser?.e2e) + '</b><span>Playwright · 最近一次</span></div>'
+    + '<div><b data-metric="packages">' + current.workspaces.length + '</b><span>工作区包</span></div>';
+  $('#telemetry-chart').innerHTML = '<svg viewBox="0 0 ' + chart.width + ' ' + chart.height
+    + '" xmlns="http://www.w3.org/2000/svg" aria-label="Vitest 单测阶梯图和 Playwright 跃升节点">'
+    + '<defs><clipPath id="replay-clip"><rect x="0" y="0" width="' + (X(state.cursor) + 1) + '" height="' + chart.height
+    + '"/></clipPath></defs>' + boardGeometry + phaseTicks
+    + curve('history-track', trajectory) + '<g clip-path="url(#replay-clip)">'
+    + curve('history-track current', trajectory) + '</g>'
+    + line(X(state.cursor), chart.top, X(state.cursor), chart.bottom + 3, 'history-cursor')
+    + Array.from(validations, ([index, point]) => '<g class="history-point" data-replay-index="' + index
+      + '" role="button" tabindex="0" aria-label="' + point.unit + ' Vitest · ' + short(point.hash) + '">'
+      + circle(X(index), Y(point.unit), 8, 'svg-hit') + circle(X(index), Y(point.unit), 3.1, 'history-dot')
+      + '<title>' + escape(point.unit + ' · ' + short(point.hash) + (point.e2e ? ' / E2E ' + labelPair(point.e2e) : '')) + '</title></g>').join('')
+    + circle(X(state.cursor), Y(count), 5, 'history-current') + text(11, 182, 'svg-track-label', 'E2E') + e2eStrip + '</svg>';
+  $('#replay-label').innerHTML = '<span><code>' + short(current.hash) + '</code> ' + escape(current.unitId ?? '')
+    + ' · ' + escape(current.label) + '</span><span class="mono">' + escape(current.date.slice(0, 10)) + '</span>';
+  replay.setAttribute('aria-valuetext', (current.unitId ?? '基线') + ' · ' + count + ' 项 Vitest · '
+    + current.workspaces.length + ' 个包');
+  $('#replay-prev').disabled = state.cursor === 0;
+  $('#replay-next').disabled = state.cursor === replayLast;
+  $('#replay-packages').innerHTML = current.workspaces.length ? current.workspaces.map((pkg) =>
+    '<button type="button" data-package="' + pkg + '" aria-pressed="' + (state.pkg === pkg) + '">' + pkg + '</button>').join('')
+    : '<span>Monorepo 工作区尚未建立</span>';
+}
+function setReplay(index) {
+  state.cursor = index;
+  replay.value = String(index);
+  renderTelemetry();
+  renderDiagram();
+}
+replay.addEventListener('input', () => setReplay(Number(replay.value)));
+$('#replay-prev').addEventListener('click', () => setReplay(state.cursor - 1));
+$('#replay-next').addEventListener('click', () => setReplay(state.cursor + 1));
+function chartSelection(event) {
+  const point = event.target.closest('[data-replay-index]');
+  if (!point) return;
+  setReplay(Number(point.dataset.replayIndex));
+  if (event.type === 'keydown') {
+    const replacement = $('#telemetry-chart').querySelector('[data-replay-index="' + point.dataset.replayIndex + '"]');
+    replacement.focus();
+  }
+}
+$('#telemetry-chart').addEventListener('click', chartSelection);
+$('#telemetry-chart').addEventListener('keydown', (event) => {
+  if (event.key !== 'Enter' && event.key !== ' ') return;
+  event.preventDefault();
+  chartSelection(event);
+});
+$('#replay-packages').addEventListener('click', (event) => {
+  const button = event.target.closest('[data-package]');
+  if (button) selectPackage(state.pkg === button.dataset.package ? '' : button.dataset.package);
+});
+rerenderLinkedViews = () => {
+  renderMatrix();
+  for (const button of $('#replay-packages').querySelectorAll('button')) {
+    button.setAttribute('aria-pressed', String(button.dataset.package === state.pkg));
+  }
+};
+renderTelemetry();
+
+const { commits, merges, relays, parallelMean, parallelPeak } = data.kpis;
+const statistic = (label, value, scope) =>
+  '<div><span>' + label + '</span><b class="mono">' + value + '</b><small>' + scope + '</small></div>';
+$('#protocol-health').textContent = data.snapshot.summary;
+$('#protocol-stats').innerHTML = [
+  statistic('累计独立提交', commits, '原型目录与 22 单元 · 去重非合并提交'),
+  statistic('集成合入道岔', merges, '集成线、主线验收与收尾'),
+  statistic('跨模型接力', relays, '已记载且已执行的模型转换'),
+  statistic('平均 / 峰值并行路数', parallelMean + ' / ' + parallelPeak, '四个锁闭切面的派单路数'),
+  statistic('全仓单测', latest.at(-1).validation.unit, '主控最近一次复跑'),
+  statistic('最近 Playwright', labelPair(latest.at(-1).browser.e2e), '浏览器复跑 · ' + short(latest.at(-1).browser.hash)),
+].join('');
+$('#protocol-rules').innerHTML = data.rules.map((rule) => '<li>' + md(rule.text) + '</li>').join('');
+$('#protocol-source').innerHTML = link(data.rules[0].path, '交接总规程及 95% 停机流程') + ' · ' + link(data.snapshot.path, '项目状态');
   </script>
 </body>
 </html>

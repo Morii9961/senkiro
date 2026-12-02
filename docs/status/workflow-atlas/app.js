@@ -53,6 +53,7 @@ const wasReached = (unit) => {
 const visualState = (unit) => [
   matches(unit) ? (filtersActive() ? 'is-match' : '') : 'is-muted',
   wasReached(unit) ? '' : 'is-future',
+  state.cursor < data.timeline.length - 1 && !wasReached(unit) ? 'replay-off' : '',
 ].join(' ');
 
 function theme(light) {
@@ -95,7 +96,8 @@ function circle(x, y, radius, css, title = '') {
 }
 
 const axis = 95;
-const chartHeight = 479;
+const compactDiagram = window.matchMedia('(max-width: 570px)');
+const yFor = (y) => compactDiagram.matches ? Math.round(62 + (y - 62) * .82) : y;
 let logicalWidth = 0;
 function layoutBlocks() {
   let x = axis;
@@ -115,10 +117,11 @@ function chartWidth() {
   scroll.querySelector('svg').style.width = target + 'px';
 }
 
-function renderGrid(blocks) {
+function renderGrid(blocks, chartHeight) {
   const grid = [rect(0, 0, axis, chartHeight, 'svg-axis')];
   grid.push(text(13, 36, 'svg-track-label', '股道 / TRACK'));
-  for (const [id, label, y] of tracks) {
+  for (const [id, label, row] of tracks) {
+    const y = yFor(row);
     grid.push(text(13, y + 4, 'svg-track-label', label));
     if (id !== 'merge') grid.push(line(0, y + 10, axis, y + 10, 'svg-row'));
   }
@@ -128,16 +131,17 @@ function renderGrid(blocks) {
     for (let offset = 17; offset < width; offset += 18) {
       grid.push(line(x + offset, 61, x + offset, chartHeight, 'svg-grid'));
     }
-    for (const [id, , y] of tracks) {
+    for (const [id, , row] of tracks) {
+      const y = yFor(row);
       if (id !== 'merge' && id !== 'lab') grid.push(line(x, y + 10, x + width, y + 10, 'svg-row'));
     }
     grid.push(line(x, 0, x, chartHeight, 'svg-boundary'), line(x, 61, x + width, 61, 'svg-boundary'));
     grid.push(text(x + 13, 28, 'svg-phase-label', block.title));
     grid.push(text(x + 13, 46, 'svg-phase-note', block.note));
     if (block.id === 'Lab' || block.id === 'future') {
-      grid.push(line(x + 8, 119, x + width - 8, 119, 'svg-future-line'));
+      grid.push(line(x + 8, yFor(119), x + width - 8, yFor(119), 'svg-future-line'));
     } else {
-      grid.push(line(x, 119, x + width, 119, 'svg-base'));
+      grid.push(line(x, yFor(119), x + width, yFor(119), 'svg-base'));
     }
   }
   return grid.join('');
@@ -151,7 +155,7 @@ function blockTrains(block) {
     merge.hash, Math.round(block.x + 99 + i * (block.width - 115) / Math.max(1, merges.length - 1)),
   ]));
   return units.map((unit, i) => {
-    const y = unit.phase === 'Lab' ? 407 + i * 28 : trackY.get(unit.lane);
+    const y = yFor(unit.phase === 'Lab' ? 407 + i * 28 : trackY.get(unit.lane));
     const turns = unit.merges.map((merge) => ({ ...merge, x: turnX.get(merge.hash) }));
     const end = turns.at(-1)?.x ?? block.x + block.width - 17;
     const start = Math.min(end - 70, block.x + (unit.lane === 'exit' ? 63 : 17));
@@ -161,20 +165,23 @@ function blockTrains(block) {
 
 function renderSwitches(train) {
   const { unit, start, end, y, turns } = train;
+  const trunk = yFor(119);
   const visibility = visualState(unit);
   return turns.map((merge) => {
-    const origin = Math.min(end, Math.max(start + 14, merge.x - 19));
+    const reachedEnd = unit.nextCrew ? start + (end - start) * unit.crew.length / (unit.crew.length + 1) : end;
+    const origin = Math.min(reachedEnd, Math.max(start + 14, merge.x - 19));
     const path = 'M ' + origin + ' ' + y + ' C ' + (origin + 16) + ' ' + y
-      + ' ' + (merge.x - 13) + ' 119 ' + merge.x + ' 119';
+      + ' ' + (merge.x - 13) + ' ' + trunk + ' ' + merge.x + ' ' + trunk;
+    const timing = state.cursor < timelineIndex.get(merge.hash) ? ' replay-off' : '';
     const signal = merge.label.includes('CR-01') ? ' grant' : merge.kind === 'gate' ? ' gate' : '';
     const name = unit.id + ' · ' + merge.label + ' · ' + short(merge.hash);
     return {
-      bend: '<g class="svg-turn ' + visibility + '" ' + crewStyle(unit.crew.at(-1)) + '>'
+      bend: '<g class="svg-turn ' + visibility + timing + '" ' + crewStyle(unit.crew.at(-1)) + '>'
         + curve('svg-switch', path) + '</g>',
-      point: '<g class="svg-merge ' + visibility + '" role="button" tabindex="0" data-unit="' + unit.id
+      point: '<g class="svg-merge ' + visibility + timing + '" role="button" tabindex="0" data-unit="' + unit.id
         + '" data-merge="' + merge.hash + '" aria-label="' + escape(name) + '"><title>' + escape(name) + '</title>'
-        + circle(merge.x, 119, 8, 'svg-hit') + '<rect x="' + (merge.x - 3.2) + '" y="115.8" width="6.4" height="6.4" class="svg-merge-dot'
-        + signal + '" transform="rotate(45 ' + merge.x + ' 119)"/></g>',
+        + circle(merge.x, trunk, 8, 'svg-hit') + '<rect x="' + (merge.x - 3.2) + '" y="' + (trunk - 3.2) + '" width="6.4" height="6.4" class="svg-merge-dot'
+        + signal + '" transform="rotate(45 ' + merge.x + ' ' + trunk + ')"/></g>',
     };
   });
 }
@@ -195,6 +202,7 @@ function trainPoints(train) {
     const a = start + span * .22;
     const b = start + span * .48;
     segments.push(curve('svg-route alert', 'M ' + a + ' ' + y + ' l 5 4 5 -8 5 4 L ' + b + ' ' + y));
+    segments.push(curve('svg-route open', 'M ' + b + ' ' + y + ' H ' + end));
   }
   const stops = unit.milestones.map((stage, i) => {
     const x = start + 7 + (span - 14) * i / Math.max(unit.milestones.length - 1, 1);
@@ -223,7 +231,7 @@ function renderTrain(train) {
     + '<title>' + escape(unit.title) + '</title>'
     + rect(labelX - 4, y - 24, Math.max(end - labelX + 9, 77), 29, 'svg-hit')
     + text(labelX, y - 10, 'svg-unit-label', unit.id)
-    + (caption ? text(labelX + 57, y - 10, 'svg-caption', caption) : '')
+    + (caption ? text(labelX + (unit.phase === 'Lab' ? 57 : 80), y - 10, 'svg-caption', caption) : '')
     + labels.map(([label, cls], i) => text(eventX + i * 61, y - 10, 'svg-event-label ' + cls, label)).join('')
     + trainPoints(train) + '</g>';
 }
@@ -245,11 +253,12 @@ function futureRail(block) {
   const end = block.x + block.width - 14;
   const y = 202;
   return data.forward.roadmap.map((item, index) =>
-    text(x, y + 42 * index - 9, 'svg-track-label', item.id + ' · 计划')
-    + line(x, y + 42 * index, end, y + 42 * index, 'svg-future-line')).join('');
+    text(x, yFor(y + 42 * index) - 9, 'svg-track-label', item.id + ' · 计划')
+    + line(x, yFor(y + 42 * index), end, yFor(y + 42 * index), 'svg-future-line')).join('');
 }
 
 function renderDiagram() {
+  const chartHeight = yFor(479);
   const blocks = layoutBlocks();
   const last = blocks.at(-1);
   logicalWidth = last.x + last.width;
@@ -258,7 +267,7 @@ function renderDiagram() {
   const future = blocks.find((block) => block.id === 'future');
   scroll.innerHTML = '<svg viewBox="0 0 ' + logicalWidth + ' ' + chartHeight
     + '" xmlns="http://www.w3.org/2000/svg" aria-label="全周期多轨列车运行图">'
-    + renderGrid(blocks) + migrationCurves(trains) + turnouts.map((turn) => turn.bend).join('')
+    + renderGrid(blocks, chartHeight) + migrationCurves(trains) + turnouts.map((turn) => turn.bend).join('')
     + trains.map(renderTrain).join('') + turnouts.map((turn) => turn.point).join('')
     + (future ? futureRail(future) : '') + '</svg>';
   const count = trains.filter(({ unit }) => matches(unit)).length;
@@ -307,6 +316,7 @@ function zoom(delta) {
 $('#zoom-out').addEventListener('click', () => zoom(-.2));
 $('#zoom-in').addEventListener('click', () => zoom(.2));
 window.addEventListener('resize', chartWidth);
+compactDiagram.addEventListener('change', renderDiagram);
 
 function evidenceList(items) {
   return '<ul class="detail-list">' + items.map(({ text, path, date }) => '<li>'
@@ -331,7 +341,7 @@ function openDrawer(unit, selectedMerge) {
     + (unit.relay ? '<p>' + escape(unit.relay) + '</p>' : '');
   const { files, insertions, deletions } = unit.shortstat;
   const stat = unit.commits.length
-    ? '<code>' + files + ' 文件次︎　+' + insertions.toLocaleString('zh-CN') + '　−' + deletions.toLocaleString('zh-CN') + '</code>'
+    ? '<code>' + files + ' 文件次　+' + insertions.toLocaleString('zh-CN') + '　−' + deletions.toLocaleString('zh-CN') + '</code>'
     : '暂无提交';
   const route = '<dl class="route-fields">'
     + field('分支', valueOrEmpty(unit.branch))
@@ -342,7 +352,7 @@ function openDrawer(unit, selectedMerge) {
     + field('Git shortstat', stat) + '</dl>'
     + (unit.commits.length ? '<p><small>按非合并提交累加，同一文件可计多次。'
       + (unit.phase === 'Lab' ? '仅统计原型目录。' : '') + '</small></p>' : '');
-  const stages = [...unit.merges, ...(unit.signals ?? [])];
+  const stages = [...unit.merges, ...(unit.signals ?? [])].sort((a, b) => Date.parse(a.date) - Date.parse(b.date));
   const mergeSection = stages.length ? detailSection('调度信号与合入', '<ul class="detail-list">'
     + stages.map((merge) => '<li><strong class="' + (selectedMerge === merge.hash ? 'selected' : '') + '">'
       + escape(merge.label) + '</strong>' + fullHash(merge.hash)
@@ -353,11 +363,11 @@ function openDrawer(unit, selectedMerge) {
       + (stage.recorded ? '' : '<span class="tag waiting">计划</span> ')
       + md(stage.label) + stage.hashes.map(fullHash).join('') + '</li>').join('') + '</ul>') : '';
   const permissions = unit.owned.length ? detailSection('独占路径与依赖',
-    '<ul class="detail-list">' + unit.owned.map((item) => '<li>' + md(item) + '</li>').join('') + '</ul>'
+    '<ul class="detail-list">' + (unit.phase0Details?.length ? unit.phase0Details : unit.owned).map((item) => '<li>' + md(item) + '</li>').join('') + '</ul>'
     + (unit.readOnly?.length ? '<p>只读依赖　<code>' + escape(unit.readOnly.join(' · ')) + '</code></p>' : '')) : '';
   const history = detailSection('Git 提交 · ' + unit.commits.length,
     unit.commits.length ? '<ol class="commit-list detail-list" aria-label="Git 提交列表">'
-      + [...unit.commits].reverse().map((entry) => '<li data-commit="' + entry.hash + '"><div>'
+      + [...unit.commits].reverse().sort((a, b) => Date.parse(b.date) - Date.parse(a.date)).map((entry) => '<li data-commit="' + entry.hash + '"><div>'
         + escape(entry.subject) + '</div>' + fullHash(entry.hash)
         + '<small class="mono">' + escape(entry.date) + ' · ' + escape(entry.author)
         + (entry.shortstat ? ' · ' + entry.shortstat.files + ' 文件 +' + entry.shortstat.insertions
