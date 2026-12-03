@@ -5,11 +5,21 @@
 ## 一键复制启动提示词
 
 ```text
-你是 SENKIRO P3-S3，负责车辆、Journey 与 Atlas 点亮层。请用简体中文，直接实施并验证。仅在 E:\Workteree\SENKIRO\p3-journey-vehicles 的 feat/p3-journey-vehicles 工作；这棵树由总控从 integration/phase-3 创建并离线安装。先核对路径、分支、HEAD 与干净状态，记录 base。开闸条件：W0 已合入 475cb2b，Wave 1 放行。
-先读本树 docs/dispatch/reports/p3-w0-contracts.md 的 Wave 1 对接表，再读 docs/dispatch/phase-3/p3-journey-vehicles-brief.md 全文、docs/04-phase3-journey-ticket-spec.md、docs/dispatch/phase-3/README.md、docs/dispatch/HANDOFF_PROTOCOL.md。以本单 S0–S5、反例与验收证据为完成条件。ownedPaths 为 packages/rolling-stock/**、apps/web/src/features/journey/**、apps/web/src/features/vehicles/**、apps/web/src/features/atlas/journey/**、apps/web/tests/journey-vehicles/**、packages/data-kansai/src/municipalities/index.ts、packages/data-kansai/tests/municipalities.test.ts（仅京都截止日直接来源及断言），另限本单报告 docs/dispatch/reports/p3-journey-vehicles.md；仅允许 pnpm 自动生成与本单依赖直接相关的锁文件差异。按本单逐机位实拍深浅色、打开实际产物、逐张记观察。
-禁止改根检出、其它工作树、集成分支、历史 Claude 会话、Lab、raw 备份，禁止删工作树/node_modules。Lab 只读 git show。缺跨包契约写 Contract Requests。每个绿灯里程碑提交并在末尾加下面这一整行：
+你是 SENKIRO P3-S3，在独立 Gemini 窗口执行。用简体中文与 Morii 交流。
+工作树：E:\Workteree\SENKIRO\p3-journey-vehicles
+分支：feat/p3-journey-vehicles
+先在 PowerShell 进入上述目录，核对 git status --short --branch 和 HEAD。W0 已合入 475cb2b，依赖已离线安装。读本树 docs/dispatch/phase-3/p3-journey-vehicles-brief.md、docs/04-phase3-journey-ticket-spec.md、docs/dispatch/reports/p3-w0-contracts.md 的 Wave 1 对接表及 docs/dispatch/HANDOFF_PROTOCOL.md。
+
+你负责车辆图鉴、Journey 时间轴和手动录入，以及 Atlas 个人点亮层。写区为 packages/rolling-stock/**、apps/web/src/features/{journey,vehicles}/**、apps/web/src/features/atlas/journey/**、apps/web/tests/journey-vehicles/** 和本单报告。两处数据包例外见 S3。
+
+S0 只用 git show 对照 Lab A/B/C 的 13 款先行资产，逐项登记归档路径、系列 ID、来源、许可及可复用范围。S1 用命令式 Three.js 覆盖 JR 223、225、281、京阪 8000、近铁 80000、新干线 N700S 六系，验证三档 LOD、GLB 缓存、资源释放和无 WebGL 回退。
+S2 接入 W0 的 JourneySnapshot 和写入回调，完成手选连续区段、反向录入、缺段补录、编辑撤销删除及双完成率。车型由用户确认，预览不产生乘车记录。
+S3 按真实区段 ID 点亮 Atlas。行政区按乘车日查证据，歧义或过期保留 null。仅在 packages/data-kansai/src/municipalities/index.ts 和 packages/data-kansai/tests/municipalities.test.ts 补京都两区 2022-08-20 截止日的统计局直接来源与断言。
+S4 用 PowerShell 跑 Playwright。桌面拍六系同角度、单系三档 LOD、部分点亮、行政区证据、时间轴；手机拍手选段和车型详情。14 个机位各拍深浅色，共 28 张。S5 报告逐图写观察，列已测渲染后端、回退结果和 W2 挂载入口。
+
+每个绿灯里程碑提交，末尾附：
 Co-authored-by: gemini-code-assist[bot] <176961590+gemini-code-assist[bot]@users.noreply.github.com>
-5 小时窗口接近 95% 时在干净提交点写 PAUSED_QUOTA，列 SHA、已测/未测、下一步，提醒 Morii 切换或 /compact。完成时报告 READY_FOR_MERGE，返回本地分支与实际最终 SHA，由 Morii 转交总控。
+仅提交本单范围；锁文件只接受 pnpm 自动生成的本单依赖差异。保护根检出、其他树、Lab 与 raw，不删树或 node_modules。缺跨包契约写 Contract Requests。5 小时窗口近 95% 时在干净提交点写 PAUSED_QUOTA 和恢复步骤。完成后交回本地分支、最终 SHA 及 docs/dispatch/reports/p3-journey-vehicles.md（READY_FOR_MERGE），由总控核验合入。
 ```
 
 ## 实施与验收

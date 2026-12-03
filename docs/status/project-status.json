@@ -2,7 +2,7 @@
   "schema_version": "1.1",
   "project_id": "senkiro.main",
   "project_name": "SENKIRO",
-  "snapshot_at": "2026-12-03T10:18:50+08:00",
+  "snapshot_at": "2026-12-03T10:28:12+08:00",
   "source": {
     "branch": "integration/phase-3",
     "base_main_sha": "8e9f74a",
@@ -244,7 +244,7 @@
   "needs_morii": [
     {
       "id": "launch_p3_wave1",
-      "decision": "在三棵独立工作树分别启动本单会话。"
+      "decision": "分别在 S1 的 Codex 窗口、S2 和 S3 的两个独立 Gemini 窗口粘贴对应派单。"
     }
   ],
   "decisions": [
@@ -407,6 +407,15 @@
       "date": "2026-12-03",
       "by": "morii",
       "decision": "总控负责建树与离线安装，保留全部八棵旧树。",
+      "refs": [
+        "docs/dispatch/phase-3/README.md"
+      ]
+    },
+    {
+      "id": "p3_wave1_reassign_ticket_museum",
+      "date": "2026-12-03",
+      "by": "coordinator",
+      "decision": "按 Morii 告知的 Claude 配额情况将 P3-S2 改派 Gemini。P3-S1 由 Codex、P3-S3 由另一个 Gemini 窗口执行。",
       "refs": [
         "docs/dispatch/phase-3/README.md"
       ]

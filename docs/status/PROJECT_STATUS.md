@@ -1,6 +1,6 @@
 # SENKIRO 项目状态
 
-快照 2026-12-03T10:18:50+08:00 · 协议 1.1 · 项目 ID `senkiro.main` · 总控 P3-Coord（Codex）
+快照 2026-12-03T10:28:12+08:00 · 协议 1.1 · 项目 ID `senkiro.main` · 总控 P3-Coord（Codex）
 
 **Phase 3 Wave 1 三单已放行。** `main@8e9f74a` 已包含 Exit Gate 2。集成线 `integration/phase-3` 已发布[规范 04](../04-phase3-journey-ticket-spec.md)与[五份派单](../dispatch/phase-3/README.md)。W0 已合入 `475cb2b`，总控文档 1/1，工程 1/5，Exit Gate 3 八项待验。
 
@@ -38,7 +38,7 @@
 
 ## 下一步
 
-1. Morii 分别启动 S1 存储、S2 票册、S3 图鉴与点亮层。
+1. Morii 分别启动 S1 存储（Codex）、S2 票册（Gemini）、S3 图鉴与点亮层（另一个 Gemini 窗口）。
 2. S3 按派单补京都截止日的一手来源引用。三单合入后 W2 承接正式接线与四配置验收。
 3. 八棵旧树按 Morii 决定保留。
 

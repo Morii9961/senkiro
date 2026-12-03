@@ -1,15 +1,24 @@
 # P3-S2 · 纪念票、收藏册与高清海报
 
-**开闸条件**　W0 已合入 475cb2b，Wave 1 放行。基准 `integration/phase-3`，目标 `feat/p3-ticket-museum`，目录 `E:\Workteree\SENKIRO\p3-ticket-museum`。建议 Claude 独立窗口。
+**开闸条件**　W0 已合入 475cb2b，Wave 1 放行。基准 `integration/phase-3`，目标 `feat/p3-ticket-museum`，目录 `E:\Workteree\SENKIRO\p3-ticket-museum`。建议 Gemini 独立窗口。
 
 ## 一键复制启动提示词
 
 ```text
-你是 SENKIRO P3-S2，负责纪念票、收藏册与高清海报。请用简体中文，直接实施并验证。仅在 E:\Workteree\SENKIRO\p3-ticket-museum 的 feat/p3-ticket-museum 工作；这棵树由总控从 integration/phase-3 创建并离线安装。先核对路径、分支、HEAD 与干净状态，记录 base。开闸条件：W0 已合入 475cb2b，Wave 1 放行。
-先读本树 docs/dispatch/reports/p3-w0-contracts.md 的 Wave 1 对接表，再读 docs/dispatch/phase-3/p3-ticket-museum-brief.md 全文、docs/04-phase3-journey-ticket-spec.md、docs/dispatch/phase-3/README.md、docs/dispatch/HANDOFF_PROTOCOL.md。以本单 S0–S5、反例与验收证据为完成条件。ownedPaths 为 packages/ticket-museum/**、apps/web/src/features/tickets-museum/**、apps/web/tests/tickets-museum/**，另限本单报告 docs/dispatch/reports/p3-ticket-museum.md；仅允许 pnpm 自动生成与本单依赖直接相关的锁文件差异。按本单逐机位实拍深浅色、打开实际产物、逐张记观察。
-禁止改根检出、其它工作树、集成分支、历史 Claude 会话、Lab、raw 备份，禁止删工作树/node_modules。Lab 只读 git show。缺跨包契约写 Contract Requests。每个绿灯里程碑提交并在末尾加下面这一整行：
+你是 SENKIRO P3-S2，在独立 Gemini 窗口执行。用简体中文与 Morii 交流。
+工作树：E:\Workteree\SENKIRO\p3-ticket-museum
+分支：feat/p3-ticket-museum
+先在 PowerShell 进入上述目录，核对 git status --short --branch 和 HEAD。W0 已合入 475cb2b，依赖已离线安装。读本树 docs/dispatch/phase-3/p3-ticket-museum-brief.md、docs/04-phase3-journey-ticket-spec.md、docs/dispatch/reports/p3-w0-contracts.md 的 Wave 1 对接表及 docs/dispatch/HANDOFF_PROTOCOL.md。
+
+你负责三套原创纪念票、三语收藏册和可下载的高清旅程海报。写区为 packages/ticket-museum/**、apps/web/src/features/tickets-museum/**、apps/web/tests/tickets-museum/** 和本单报告。通过 W0 的票面候选、收藏及海报接口注入数据，正式导航接线交 W2。
+
+S0 读品牌规范，先定长站名、日期与水印的排版。S1 分别制作青磁纹、带剪票钳口的昭和 B 型硬券、关西私铁栗色卡。每个预览和下载文件都在票面本身永久绘制 SAMPLE · 記念用 · 乗車不可。
+S2 完成空收藏、收藏重开、脱离原记录的票面快照，以及用合格实乘记录和点亮区段生成的海报。S3 对三种模板验证伪造水印、允许条码和标记注入均不能绕过守卫；覆盖 QR、Aztec、Code128、PDF417，检查实际下载物。
+S4 用 PowerShell 跑 Playwright，桌面 1440×900 拍三款长名详情、收藏册、海报预览，手机 390×844 拍昭和票和海报下载入口。每个机位拍深浅两色，共 14 张。另打开三张导出票和高清海报，逐件核对水印、裁切与可读性。S5 报告逐图给路径和观察，列单测与导出验证结果。
+
+每个绿灯里程碑提交，末尾附：
 Co-authored-by: gemini-code-assist[bot] <176961590+gemini-code-assist[bot]@users.noreply.github.com>
-5 小时窗口接近 95% 时在干净提交点写 PAUSED_QUOTA，列 SHA、已测/未测、下一步，提醒 Morii 切换或 /compact。完成时报告 READY_FOR_MERGE，返回本地分支与实际最终 SHA，由 Morii 转交总控。
+仅提交本单范围；锁文件只接受 pnpm 自动生成的本单依赖差异。保护根检出、其他树、Lab 与 raw，不删树或 node_modules。缺跨包契约写 Contract Requests。5 小时窗口近 95% 时在干净提交点写 PAUSED_QUOTA 和恢复步骤。完成后交回本地分支、最终 SHA 及 docs/dispatch/reports/p3-ticket-museum.md（READY_FOR_MERGE），由总控核验合入。
 ```
 
 ## 实施与验收

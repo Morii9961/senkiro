@@ -8,7 +8,7 @@
 | --- | --- | --- | --- |
 | [P3-W0 · 共享投影与关西行政区数据](p3-w0-contracts-brief.md) | Codex | 已合入 475cb2b | packages/contracts/**、packages/data-kansai/**（仅行政区来源、派生数据、专用入口及验证）、docs/01-domain-contract-v1.0.md（只追加 §7.4） |
 | [P3-S1 · 同构 SQLite 制霸与备份](p3-sqlite-journey-brief.md) | Codex | Wave 1 已放行 | packages/journey-store/**、packages/local-db/**（仅复用 v1 事务、备份与证据维护所需改动） |
-| [P3-S2 · 纪念票、收藏册与高清海报](p3-ticket-museum-brief.md) | Claude | Wave 1 已放行 | packages/ticket-museum/**、apps/web/src/features/tickets-museum/**、apps/web/tests/tickets-museum/** |
+| [P3-S2 · 纪念票、收藏册与高清海报](p3-ticket-museum-brief.md) | Gemini | Wave 1 已放行 | packages/ticket-museum/**、apps/web/src/features/tickets-museum/**、apps/web/tests/tickets-museum/** |
 | [P3-S3 · 车辆、Journey 与 Atlas 点亮层](p3-journey-vehicles-brief.md) | Gemini | Wave 1 已放行 | packages/rolling-stock/**、apps/web/src/features/journey/**、apps/web/src/features/vehicles/**、apps/web/src/features/atlas/journey/**、apps/web/tests/journey-vehicles/**、packages/data-kansai/src/municipalities/index.ts、packages/data-kansai/tests/municipalities.test.ts（仅京都截止日直接来源及断言） |
 | [P3-W2 · 全链路接线与 Web MVP 验收](p3-w2-exit-gate-brief.md) | Codex | 等待 S1、S2、S3 全部合入 | apps/web/**（正式路由、模块、槽位、三语、构建与 E2E 接线） |
 
@@ -38,3 +38,5 @@
 - 主控复跑三项几何反例并用原七份 ZIP 独立重建，目录逐文件一致。274 个统计边界与 878 个索引位；固定目录可匹配 785 个站，按 2026-12-03 过滤后 758 个有效，93 个歧义、27 个京都旧界过期。
 - 京都两区的 2022-08-20 截止日以统计局《市区町村の変更情報一覧及び境界変更による組替人口の増減一覧》京都府行为依据。S3 在数据来源列表补该一手记录，令两区的 provenance.sourceIds 指向它，保留其他已核实来源，不改变有效期和归属。 [统计局变更表](https://www.stat.go.jp/data/kokusei/2025/kekka/zuhyou/ap_munis_2025.xlsx) · [e-Stat 统计边界使用说明](https://www.e-stat.go.jp/help/data-definition-information/download)
 - S1、S2、S3 从本次放行文档提交统一建树，各自使用 W0 报告列出的正式接口。W2 仍待三单合入。
+
+- 2026-12-03 Morii 告知 Claude 额度耗尽。P3-Coord 将 S2 改派第二个独立 Gemini 窗口；S1 由 Codex 执行，S3 由独立 Gemini 窗口执行。三份派单各含本树目录、任务与验收步骤。
