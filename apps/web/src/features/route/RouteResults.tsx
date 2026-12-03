@@ -15,10 +15,13 @@ import {
 import { formatTemplate } from '@senkiro/ui-kit';
 import { useEffect, useId, useRef, useState } from 'react';
 import { useAppSearch, useUpdateSearch } from '../../app/hooks.ts';
+import { JOURNEY_WEB } from '../../i18n/journey-web.ts';
 import { useShellSlots } from '../../slots/slots.tsx';
+import { useWebJourneyState } from '../journey/web-journey-state.ts';
 import { AreaComparison } from './AreaComparison.tsx';
 import { type FareView, ItineraryCard } from './ItineraryCard.tsx';
 import { ItineraryDetail } from './ItineraryDetail.tsx';
+import { itineraryToRideDrafts } from './ride-draft.ts';
 import styles from './route.module.css';
 import { isRouteServiceError } from './route-errors.ts';
 import { ROUTE_COPY } from './route-messages.ts';
@@ -26,6 +29,7 @@ import { useRoutePlaces } from './route-places.ts';
 import {
   chooseRequired,
   fareRequestOf,
+  rideLegs,
   type SeatSelection,
   sameSelection,
   selectionFromFare,
@@ -125,6 +129,7 @@ export function RouteResults({ result }: RouteResultsProps) {
   const search = useAppSearch();
   const update = useUpdateSearch();
   const copy = ROUTE_COPY[search.lang];
+  const setRouteDrafts = useWebJourneyState((state) => state.setRouteDrafts);
   const places = useRoutePlaces(search.region);
   const detailId = useId();
   const sortNoteId = useId();
@@ -157,6 +162,20 @@ export function RouteResults({ result }: RouteResultsProps) {
       level: undefined,
       selection: undefined,
     });
+
+  const recordRide = (itinerary: RouteItinerary) => {
+    const view = seats.view(itinerary);
+    const travelDate = result.query.time.date;
+    setRouteDrafts({
+      ...itineraryToRideDrafts(
+        { ...itinerary, fare: view.status === 'ready' ? view.fare : null },
+        travelDate,
+      ),
+      travelDate,
+      routeLegs: rideLegs(itinerary),
+    });
+    update({ module: 'journey', view: 'record', date: travelDate, hub: undefined });
+  };
 
   const chooseSort = (next: RouteSortStrategy) =>
     update({ sort: next === 'fastest' ? undefined : next });
@@ -245,6 +264,8 @@ export function RouteResults({ result }: RouteResultsProps) {
             seats.change(expanded, toggleOptional(seats.selection(expanded), legId, product, on))
           }
           onOpenTour={openTour}
+          recordLabel={JOURNEY_WEB[search.lang].recordRoute}
+          onRecordRide={() => recordRide(expanded)}
           onOpenCalculator={() =>
             update({
               module: 'tickets',

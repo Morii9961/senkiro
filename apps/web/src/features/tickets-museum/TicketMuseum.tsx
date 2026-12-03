@@ -59,6 +59,7 @@ export interface TicketMuseumProps {
     candidate: JourneyTicketCandidate,
   ) => Pick<CityZoneResolutionInput, 'originEvidence' | 'destinationEvidence'>;
   readonly onExportFile?: (record: TicketExportRecord) => void;
+  readonly stationLabel?: (id: SkId<'station'>) => string;
 }
 
 function makeTicketId(
@@ -82,6 +83,7 @@ export function TicketMuseum({
   initialTemplateId,
   resolveCityZoneEvidence,
   onExportFile,
+  stationLabel,
 }: TicketMuseumProps) {
   const copy = MUSEUM_MESSAGES[lang];
 
@@ -555,9 +557,12 @@ export function TicketMuseum({
                   value={selectedRideId}
                   onChange={(event) => setSelectedRideId(event.target.value as SkId<'ride'>)}
                 >
-                  {snapshot.timeline.map((entry) => (
-                    <option key={entry.ride.id} value={entry.ride.id}>
-                      {`${entry.ride.travelDate} · ${resolveLocalizedName(entry.ride.names, lang).text}`}
+                  {snapshot.timeline.map(({ ride }) => (
+                    <option key={ride.id} value={ride.id}>
+                      {ride.travelDate} ·{' '}
+                      {stationLabel
+                        ? `${stationLabel(ride.originStationId)} → ${stationLabel(ride.destinationStationId)}`
+                        : resolveLocalizedName(ride.names, lang).text}
                     </option>
                   ))}
                 </select>

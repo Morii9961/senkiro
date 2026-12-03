@@ -6,6 +6,7 @@ import {
   type Provenance,
   type RideRecord,
   type RideSegment,
+  type RouteRideLeg,
   type SkId,
   type StationMunicipalityEvidence,
   type TrackGraph,
@@ -71,6 +72,7 @@ export interface ReviewLegItem {
   readonly sourceKind: 'draft' | 'missing-segments';
   readonly include: boolean;
   readonly legId: string | null;
+  readonly routeLeg?: RouteRideLeg;
   readonly originStationId: SkId<'station'> | null;
   readonly destinationStationId: SkId<'station'> | null;
   readonly lineId: SkId<'line'> | null;
@@ -475,6 +477,7 @@ export function analyzeDirectedDraftSegments(
   segmentIds: readonly SkId<'segment'>[],
   originStationId: SkId<'station'>,
   destinationStationId: SkId<'station'>,
+  routeLeg?: RouteRideLeg,
 ): DirectedDraftAnalysisResult {
   if (segmentIds.length === 0) {
     return { ok: false, reason: 'empty-segments' };
@@ -500,6 +503,25 @@ export function analyzeDirectedDraftSegments(
   let cursor = originStationId;
 
   for (const [idx, seg] of resolved.entries()) {
+    // The Route engine has already verified the handoff on this exact journey.
+    if (
+      idx > 0 &&
+      routeLeg?.throughServiceId &&
+      seg.fromStationId !== cursor &&
+      seg.toStationId !== cursor &&
+      seg.operatorId !== resolved[idx - 1]?.operatorId
+    ) {
+      const stop = routeLeg.stopStationIds.indexOf(cursor);
+      const next = stop < 0 ? undefined : routeLeg.stopStationIds[stop + 1];
+      if (next && (next === seg.fromStationId || next === seg.toStationId)) {
+        const from = graph.stations.find(({ id }) => id === cursor);
+        const to = graph.stations.find(({ id }) => id === next);
+        if (from?.stationComplexId && to?.stationComplexId === from.stationComplexId) {
+          stationOrder.push(next);
+          cursor = next;
+        }
+      }
+    }
     if (seg.fromStationId === cursor) {
       segmentDirections.push('forward');
       cursor = seg.toStationId;
@@ -716,6 +738,7 @@ export function buildReviewedRideLeg(
     leg.segmentIds,
     leg.originStationId,
     leg.destinationStationId,
+    leg.routeLeg,
   );
   if (!directed.ok) {
     return { ok: false, reason: directed.reason };
@@ -932,15 +955,19 @@ export function stampConfirmationInput(
 export function draftsToReviewLegs(
   drafts: readonly RideDraft[],
   skipped: readonly { legId: string; reason: 'missing-segments' }[],
+  routeLegs: readonly RouteRideLeg[] = [],
 ): readonly ReviewLegItem[] {
   const items: ReviewLegItem[] = [];
+  const routed = routeLegs.filter(({ segmentIds }) => segmentIds.length > 0);
   for (const [idx, draft] of drafts.entries()) {
+    const routeLeg = routed[idx];
     const isSynthetic = draft.provenance.dataNature === 'synthetic';
     items.push({
       key: `draft-${idx}`,
       sourceKind: 'draft',
       include: !isSynthetic,
-      legId: null,
+      legId: routeLeg?.id ?? null,
+      ...(routeLeg ? { routeLeg } : {}),
       originStationId: draft.originStationId,
       destinationStationId: draft.destinationStationId,
       lineId: draft.lineId,
@@ -960,14 +987,16 @@ export function draftsToReviewLegs(
     });
   }
   for (const [idx, skip] of skipped.entries()) {
+    const routeLeg = routeLegs.find(({ id }) => id === skip.legId);
     items.push({
       key: `missing-${idx}-${skip.legId}`,
       sourceKind: 'missing-segments',
       include: false,
       legId: skip.legId,
-      originStationId: null,
-      destinationStationId: null,
-      lineId: null,
+      ...(routeLeg ? { routeLeg } : {}),
+      originStationId: routeLeg?.boardStationId ?? null,
+      destinationStationId: routeLeg?.alightStationId ?? null,
+      lineId: routeLeg?.railLineIds[0] ?? null,
       segmentIds: [],
       direction: 'forward',
       farePaidYen: null,
@@ -985,7 +1014,7 @@ export function draftsToReviewLegs(
       },
       validFrom: null,
       validTo: null,
-      isSynthetic: false,
+      isSynthetic: routeLeg?.provenance.dataNature === 'synthetic',
     });
   }
   return items;

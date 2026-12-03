@@ -67,7 +67,8 @@ export function AppShell() {
   // entity (a shared link to a station, complex or line opens its entry).
   const atlasEntity =
     search.station !== undefined || search.complex !== undefined || search.line !== undefined;
-  const panelOpen = panelOpenState ?? (search.module !== 'atlas' || atlasEntity);
+  const panelOpen =
+    panelOpenState ?? (search.module !== 'atlas' || atlasEntity || search.view === 'footprint');
   const ModuleView = MODULE_VIEWS[search.module];
   const copy = m.modules[search.module];
 
@@ -76,6 +77,7 @@ export function AppShell() {
       className={styles.shell}
       data-theme={search.theme}
       data-module={search.module}
+      data-journey-view={search.view}
       data-route-guide={
         search.module === 'route' && search.hub && search.hubFrom && search.hubTo
           ? 'open'

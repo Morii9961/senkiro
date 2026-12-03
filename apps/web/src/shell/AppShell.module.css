@@ -18,7 +18,10 @@
 }
 
 /* Route compares itineraries side by side, so its panel is wider than the dock. */
-.shell[data-module="route"] .modulePanel {
+.shell[data-module="route"] .modulePanel,
+.shell[data-module="journey"] .modulePanel,
+.shell[data-journey-view="footprint"] .modulePanel,
+.shell[data-journey-view="museum"] .modulePanel {
   --sk-drawer-width: min(46rem, calc(100vw - 2rem));
 }
 

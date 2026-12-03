@@ -67,6 +67,13 @@ export function computeAtlasLightingState(
   },
 ): AtlasLightingState {
   const scopedSegments = trackGraph.segments.filter((segment) => {
+    const { catalogDate } = snapshot.query;
+    if (
+      (segment.validFrom && segment.validFrom > catalogDate) ||
+      (segment.validTo && segment.validTo <= catalogDate)
+    ) {
+      return false;
+    }
     if (filter.mode === 'line' && filter.lineId) {
       return segment.railLineIds.includes(filter.lineId);
     }
@@ -102,6 +109,7 @@ export function computeAtlasLightingState(
   const unresolvedIndex = new Map(
     unresolvedKansaiStationMunicipalities.map((row) => [row.stationId, row]),
   );
+  const validatedCodes = new Set(snapshot.highlights.municipalityCodes);
   const litMunicipalities = new Map<string, MunicipalityLightingEvidence>();
   const unresolvedVisits: UnresolvedVisitEvidence[] = [];
 
@@ -115,7 +123,7 @@ export function computeAtlasLightingState(
         entry.ride.travelDate,
         KANSAI_MUNICIPALITY_VERSION,
       );
-      if (evidence) {
+      if (evidence && validatedCodes.has(evidence.municipalityCode)) {
         const existing = litMunicipalities.get(evidence.municipalityCode);
         const trigger = {
           rideId: entry.ride.id,
@@ -141,7 +149,7 @@ export function computeAtlasLightingState(
             triggeringRides: [...existing.triggeringRides, trigger],
           });
         }
-      } else {
+      } else if (!evidence) {
         const staticCode = kansaiStationMunicipalityCodes.get(visit.stationId);
         const entryInfo = staticCode ? kansaiMunicipalities.get(staticCode) : undefined;
         const unresolvedRow = unresolvedIndex.get(visit.stationId);

@@ -36,4 +36,4 @@ export {
   validateCommemorativeTicketStrict,
   validatePosterInputStrict,
   validateRenderOptions,
-} from '../../../../../packages/ticket-museum/src/index.ts';
+} from '@senkiro/ticket-museum';

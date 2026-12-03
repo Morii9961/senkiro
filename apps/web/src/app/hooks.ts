@@ -1,8 +1,12 @@
-import { type AppSearchParams, parseAppSearchParams } from '@senkiro/contracts';
 import { getRouteApi } from '@tanstack/react-router';
 import { useCallback, useMemo } from 'react';
 import { MESSAGES, type Messages } from '../i18n/messages.ts';
-import { applySearchPatch, type SearchPatch } from './search.ts';
+import {
+  applySearchPatch,
+  parseWebSearch,
+  type SearchPatch,
+  type WebSearchParams,
+} from './search.ts';
 
 const rootApi = getRouteApi('__root__');
 
@@ -14,9 +18,9 @@ const rootApi = getRouteApi('__root__');
  * contradicts the region, a malformed `station` — would leak back in. Re-validating here
  * guarantees components only ever see contract-clean params.
  */
-export function useAppSearch(): AppSearchParams {
+export function useAppSearch(): WebSearchParams {
   const search = rootApi.useSearch();
-  return useMemo(() => parseAppSearchParams(search), [search]);
+  return useMemo(() => parseWebSearch(search), [search]);
 }
 
 /** Messages for the current URL language. */
@@ -36,7 +40,7 @@ export function useUpdateSearch(): (patch: SearchPatch, options?: UpdateSearchOp
     (patch, options = {}) => {
       void navigate({
         to: '.',
-        search: (prev: AppSearchParams) => applySearchPatch(prev, patch),
+        search: (prev: WebSearchParams) => applySearchPatch(prev, patch),
         replace: options.replace ?? false,
       });
     },
