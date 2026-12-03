@@ -41,10 +41,6 @@ export interface MuseumMessages {
   readonly collectNoRides: string;
   readonly collectSeatLabel: string;
   readonly collectSeatPlaceholder: string;
-  readonly collectScopeLabel: string;
-  readonly collectScopeAuto: string;
-  readonly collectScopeJr: string;
-  readonly collectScopePrivate: string;
   readonly collectRuleApplied: (rule: string) => string;
   readonly collectRuleStationFallback: string;
   readonly collectSave: string;
@@ -118,12 +114,9 @@ export const MUSEUM_MESSAGES: Readonly<Record<Locale, MuseumMessages>> = {
     collectNoRides: '当前没有可用于制作纪念票的合格实乘记录。',
     collectSeatLabel: '席别 / 纪念备注（可选，留空即未指定）',
     collectSeatPlaceholder: '例如：指定席 / 自由席（可留空）',
-    collectScopeLabel: '都区市内规则校验口径',
-    collectScopeAuto: '未确认（保持实站名）',
-    collectScopeJr: 'JR 营业规则校验（仅单程 >200 km 适用都区市内）',
-    collectScopePrivate: '私铁区间（始终使用实站名）',
     collectRuleApplied: (rule) => `已适用已核实规则：${rule}（原上下车站证据保持不变）`,
-    collectRuleStationFallback: '未满足 JR 第86条特定都区市内条件，票面诚实显示实站名。',
+    collectRuleStationFallback:
+      '缺少中心站营业公里（>200 km）或区外折返核验证据，票面诚实显示实站名。',
     collectSave: '保存至收藏册',
     collectSaving: '正在保存…',
     collectCancel: '取消',
@@ -194,12 +187,9 @@ export const MUSEUM_MESSAGES: Readonly<Record<Locale, MuseumMessages>> = {
     collectNoRides: '記念きっぷを作成できる適格な実乗記録がありません。',
     collectSeatLabel: '座席・メモ（任意・空欄可）',
     collectSeatPlaceholder: '例：指定席 / 自由席（空欄可）',
-    collectScopeLabel: '都区市内ルールの適用基準',
-    collectScopeAuto: '未確認（実駅名を使用）',
-    collectScopeJr: 'JR営業規則（片道200km超のみ特定都区市内を適用）',
-    collectScopePrivate: '私鉄区間（常に実駅名を表示）',
     collectRuleApplied: (rule) => `確認済み規則を適用：${rule}（実乗駅IDは保持）`,
-    collectRuleStationFallback: 'JR第86条の条件を満たさないため、実駅名を表示します。',
+    collectRuleStationFallback:
+      '中心駅からの営業キロ（200km超）および発着経路の確認証拠がないため、実駅名を表示します。',
     collectSave: '収蔵帳に保存',
     collectSaving: '保存中…',
     collectCancel: 'キャンセル',
@@ -272,12 +262,9 @@ export const MUSEUM_MESSAGES: Readonly<Record<Locale, MuseumMessages>> = {
     collectNoRides: 'No eligible rides are available in the current journey snapshot.',
     collectSeatLabel: 'Seat / class note (optional, blank stays null)',
     collectSeatPlaceholder: 'e.g. Reserved / Non-reserved (leave blank)',
-    collectScopeLabel: 'City-zone rule basis',
-    collectScopeAuto: 'Unverified (preserve exact station names)',
-    collectScopeJr: 'JR tariff check (city zone only when >200 km one-way)',
-    collectScopePrivate: 'Private railway (always exact station names)',
     collectRuleApplied: (rule) => `Verified rule applied: ${rule} (ride station IDs unchanged)`,
-    collectRuleStationFallback: 'JR Art. 86 threshold not met; displaying exact station names.',
+    collectRuleStationFallback:
+      'No verified central-station operating km (>200 km) and routing proviso evidence attached; displaying exact station names.',
     collectSave: 'Save to Album',
     collectSaving: 'Saving…',
     collectCancel: 'Cancel',

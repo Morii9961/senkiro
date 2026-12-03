@@ -87,6 +87,47 @@ describe('TicketMuseum component & W0 callback integration', () => {
     expect(screen.queryByRole('button', { name: 'Open HD Journey Poster' })).toBeNull();
   });
 
+  it('defaults to exact station names when unverified, and applies Article 86 city zone only with verified central-station evidence', async () => {
+    const access = createFixtureTicketAccess({ empty: true });
+    render(
+      <TicketMuseum
+        access={access}
+        journeyQuery={FIXTURE_QUERY}
+        lang="zh-CN"
+        theme="light"
+        initialView="collect"
+      />,
+    );
+
+    expect(
+      await screen.findByText(/缺少中心站营业公里（>200 km）或区外折返核验证据/),
+    ).toBeInTheDocument();
+
+    const verifiedAccess = createFixtureTicketAccess({ empty: true });
+    render(
+      <TicketMuseum
+        access={verifiedAccess}
+        journeyQuery={FIXTURE_QUERY}
+        lang="ja"
+        theme="light"
+        initialView="collect"
+        resolveCityZoneEvidence={() => ({
+          destinationEvidence: {
+            isVerifiedJrOrdinaryJourney: true,
+            centralStationOperatingKm: 556.4,
+            actualRiddenKm: 552.6,
+            exitsAndReentersZone: false,
+            evidenceSourceRef: 'JR旅客営業規則 第86条第1項第5号（東京—大阪 556.4 km）',
+          },
+        })}
+      />,
+    );
+
+    expect(
+      await screen.findByText(/確認済み規則を適用：JR旅客営業規則 第86条第1項第5号/),
+    ).toBeInTheDocument();
+  });
+
   it('opens HD journey poster for linked ride with real illumination and unknown-km disclosure', async () => {
     const access = createFixtureTicketAccess();
     const exports: TicketExportRecord[] = [];

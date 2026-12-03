@@ -18,13 +18,17 @@ import { MUSEUM_MESSAGES } from './museum-messages.ts';
 import { TicketSpecimen } from './TicketSpecimen.tsx';
 import {
   buildCommemorativeTicketFromCandidate,
-  createSvgBlob,
+  type CityZoneResolutionInput,
   downloadBlob,
-  type RenderedSvgArtifact,
-  rasterizeSvgToPng,
+  exportPosterPng,
+  exportPosterSvg,
+  exportTicketPng,
+  exportTicketSvg,
+  POSTER_SPEC,
   renderPosterSvg,
   renderTicketSvg,
   resolveTicketDisplayEndpoints,
+  TICKET_TEMPLATE_SPECS,
 } from './ticket-museum-api.ts';
 
 export type TicketMuseumAccess = Pick<
@@ -51,6 +55,9 @@ export interface TicketMuseumProps {
   readonly initialView?: TicketMuseumView;
   readonly initialTicketId?: SkId<'ticket'>;
   readonly initialTemplateId?: CommemorativeTemplateId;
+  readonly resolveCityZoneEvidence?: (
+    candidate: JourneyTicketCandidate,
+  ) => Pick<CityZoneResolutionInput, 'originEvidence' | 'destinationEvidence'>;
   readonly onExportFile?: (record: TicketExportRecord) => void;
 }
 
@@ -73,6 +80,7 @@ export function TicketMuseum({
   initialView = 'album',
   initialTicketId,
   initialTemplateId,
+  resolveCityZoneEvidence,
   onExportFile,
 }: TicketMuseumProps) {
   const copy = MUSEUM_MESSAGES[lang];
@@ -98,7 +106,6 @@ export function TicketMuseum({
     initialTemplateId ?? 'jnr-seiji',
   );
   const [seatInput, setSeatInput] = useState('');
-  const [scopeChoice, setScopeChoice] = useState<'unknown' | 'jr' | 'private'>('unknown');
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
 
@@ -239,23 +246,12 @@ export function TicketMuseum({
     );
   }, [effectiveDetailTicket, linkedRideEntry, snapshot, lang, theme]);
 
-  const collectKmTotal = useMemo(() => {
-    if (selectedRideId === '' || snapshot === null) {
-      return null;
+  const collectEvidence = useMemo(() => {
+    if (candidate === null || resolveCityZoneEvidence === undefined) {
+      return {};
     }
-    const rideEntry = snapshot.timeline.find(({ ride }) => ride.id === selectedRideId);
-    if (!rideEntry || rideEntry.segments.length === 0) {
-      return null;
-    }
-    let sum = 0;
-    for (const seg of rideEntry.segments) {
-      if (seg.operatingKm === null) {
-        return null;
-      }
-      sum += seg.operatingKm;
-    }
-    return sum;
-  }, [selectedRideId, snapshot]);
+    return resolveCityZoneEvidence(candidate);
+  }, [candidate, resolveCityZoneEvidence]);
 
   const collectResolution = useMemo(() => {
     if (candidate === null) {
@@ -263,10 +259,9 @@ export function TicketMuseum({
     }
     return resolveTicketDisplayEndpoints({
       candidate,
-      operatorScope: scopeChoice,
-      oneWayOperatingKm: collectKmTotal,
+      ...collectEvidence,
     });
-  }, [candidate, scopeChoice, collectKmTotal]);
+  }, [candidate, collectEvidence]);
 
   const collectPreviewTicket = useMemo(() => {
     if (candidate === null) {
@@ -277,10 +272,9 @@ export function TicketMuseum({
       templateId: collectTemplateId,
       candidate,
       seatClassLabel: seatInput,
-      operatorScope: scopeChoice,
-      oneWayOperatingKm: collectKmTotal,
+      ...collectEvidence,
     });
-  }, [candidate, collectTemplateId, tickets.length, seatInput, scopeChoice, collectKmTotal]);
+  }, [candidate, collectTemplateId, tickets.length, seatInput, collectEvidence]);
 
   const collectPreviewArtifact = useMemo(() => {
     if (collectPreviewTicket === null) {
@@ -301,25 +295,26 @@ export function TicketMuseum({
     [copy, onExportFile],
   );
 
-  const handleExportSvg = useCallback(
-    (artifact: RenderedSvgArtifact, filename: string) => {
+  const handleExportTicketSvg = useCallback(
+    (ticket: CommemorativeTicket, filename: string) => {
       setExportError(null);
       try {
-        const blob = createSvgBlob(artifact);
-        triggerDownload(blob, filename, artifact.width, artifact.height, 'SVG');
+        const spec = TICKET_TEMPLATE_SPECS[ticket.templateId];
+        const blob = exportTicketSvg(ticket, { locale: lang, theme });
+        triggerDownload(blob, filename, spec.width, spec.height, 'SVG');
       } catch (error: unknown) {
         setExportError(`${copy.exportError}${String(error)}`);
       }
     },
-    [copy.exportError, triggerDownload],
+    [copy.exportError, lang, theme, triggerDownload],
   );
 
-  const handleExportPng = useCallback(
-    async (artifact: RenderedSvgArtifact, filename: string) => {
+  const handleExportTicketPng = useCallback(
+    async (ticket: CommemorativeTicket, filename: string) => {
       setExporting(true);
       setExportError(null);
       try {
-        const result = await rasterizeSvgToPng(artifact, { scale: 2 });
+        const result = await exportTicketPng(ticket, { locale: lang, theme }, { scale: 2 });
         triggerDownload(result.blob, filename, result.width, result.height, 'PNG');
       } catch (error: unknown) {
         setExportError(`${copy.exportError}${String(error)}`);
@@ -327,7 +322,52 @@ export function TicketMuseum({
         setExporting(false);
       }
     },
-    [copy.exportError, triggerDownload],
+    [copy.exportError, lang, theme, triggerDownload],
+  );
+
+  const handleExportPosterSvg = useCallback(
+    (ticket: CommemorativeTicket & { rideId: SkId<'ride'> }, currentSnapshot: JourneySnapshot) => {
+      setExportError(null);
+      try {
+        const blob = exportPosterSvg(
+          { ticket, snapshot: currentSnapshot },
+          { locale: lang, theme },
+        );
+        triggerDownload(
+          blob,
+          'journey-poster-hd.svg',
+          POSTER_SPEC.width,
+          POSTER_SPEC.height,
+          'SVG',
+        );
+      } catch (error: unknown) {
+        setExportError(`${copy.exportError}${String(error)}`);
+      }
+    },
+    [copy.exportError, lang, theme, triggerDownload],
+  );
+
+  const handleExportPosterPng = useCallback(
+    async (
+      ticket: CommemorativeTicket & { rideId: SkId<'ride'> },
+      currentSnapshot: JourneySnapshot,
+    ) => {
+      setExporting(true);
+      setExportError(null);
+      try {
+        const result = await exportPosterPng(
+          { ticket, snapshot: currentSnapshot },
+          { locale: lang, theme },
+          { scale: 2 },
+        );
+        triggerDownload(result.blob, 'journey-poster-hd.png', result.width, result.height, 'PNG');
+      } catch (error: unknown) {
+        setExportError(`${copy.exportError}${String(error)}`);
+      } finally {
+        setExporting(false);
+      }
+    },
+    [copy.exportError, lang, theme, triggerDownload],
   );
 
   const handleSaveCollected = useCallback(async () => {
@@ -551,21 +591,6 @@ export function TicketMuseum({
                 />
               </label>
 
-              <label className={styles.field}>
-                <span className={styles.fieldLabel}>{copy.collectScopeLabel}</span>
-                <select
-                  className={styles.select}
-                  value={scopeChoice}
-                  onChange={(event) =>
-                    setScopeChoice(event.target.value as 'unknown' | 'jr' | 'private')
-                  }
-                >
-                  <option value="unknown">{copy.collectScopeAuto}</option>
-                  <option value="jr">{copy.collectScopeJr}</option>
-                  <option value="private">{copy.collectScopePrivate}</option>
-                </select>
-              </label>
-
               {collectResolution ? (
                 <p className={styles.honestyBanner}>
                   {collectResolution.appliedRuleRef
@@ -606,7 +631,11 @@ export function TicketMuseum({
             </>
           )}
         </div>
-      ) : view === 'poster' && effectiveDetailTicket !== null && posterArtifact !== null ? (
+      ) : view === 'poster' &&
+        effectiveDetailTicket !== null &&
+        effectiveDetailTicket.rideId !== null &&
+        snapshot !== null &&
+        posterArtifact !== null ? (
         <div className={styles.museum} data-museum-poster="">
           <div className={styles.cardHeader}>
             <h3 className={styles.sectionHeading}>{copy.posterHeading}</h3>
@@ -628,7 +657,12 @@ export function TicketMuseum({
               className={styles.primaryButton}
               disabled={exporting}
               onClick={() => {
-                void handleExportPng(posterArtifact, 'journey-poster-hd.png');
+                if (effectiveDetailTicket.rideId !== null) {
+                  void handleExportPosterPng(
+                    { ...effectiveDetailTicket, rideId: effectiveDetailTicket.rideId },
+                    snapshot,
+                  );
+                }
               }}
             >
               {exporting ? copy.exporting : copy.posterExportPng}
@@ -636,7 +670,14 @@ export function TicketMuseum({
             <button
               type="button"
               className={styles.button}
-              onClick={() => handleExportSvg(posterArtifact, 'journey-poster-hd.svg')}
+              onClick={() => {
+                if (effectiveDetailTicket.rideId !== null) {
+                  handleExportPosterSvg(
+                    { ...effectiveDetailTicket, rideId: effectiveDetailTicket.rideId },
+                    snapshot,
+                  );
+                }
+              }}
             >
               {copy.posterExportSvg}
             </button>
@@ -736,8 +777,8 @@ export function TicketMuseum({
                   className={styles.primaryButton}
                   disabled={exporting}
                   onClick={() => {
-                    void handleExportPng(
-                      detailArtifact,
+                    void handleExportTicketPng(
+                      effectiveDetailTicket,
                       `ticket-${effectiveDetailTicket.templateId}.png`,
                     );
                   }}
@@ -748,8 +789,8 @@ export function TicketMuseum({
                   type="button"
                   className={styles.button}
                   onClick={() =>
-                    handleExportSvg(
-                      detailArtifact,
+                    handleExportTicketSvg(
+                      effectiveDetailTicket,
                       `ticket-${effectiveDetailTicket.templateId}.svg`,
                     )
                   }

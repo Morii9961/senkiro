@@ -11,6 +11,7 @@ import {
   validateRenderOptions,
 } from './guard.ts';
 import { buildTicketSvgInner, type RenderedSvgArtifact } from './render-ticket.ts';
+import { sealRenderedArtifact } from './sealed-artifact.ts';
 import { POSTER_SPEC } from './templates/specs.ts';
 
 const POSTER_COPY: Readonly<
@@ -348,11 +349,9 @@ export function renderPosterSvg(
     `</svg>`,
   ].join('\n');
 
-  return {
+  return sealRenderedArtifact('poster', {
     svg,
     width: w,
     height: h,
-    watermark: COMMEMORATIVE_WATERMARK,
-    allowsBarcode: false,
-  };
+  });
 }

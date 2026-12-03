@@ -231,20 +231,119 @@ export interface RenderedSvgSafetyReport {
   readonly viewBox: string | null;
 }
 
+function readSvgAttribute(attrs: string, name: string): string | null {
+  const regex = new RegExp(`\\b${name}\\s*=\\s*["']([^"']*)["']`, 'i');
+  return regex.exec(attrs)?.[1]?.trim() ?? null;
+}
+
+function readStyleProperty(attrs: string, prop: string): string | null {
+  const style = readSvgAttribute(attrs, 'style');
+  if (style === null) {
+    return null;
+  }
+  const regex = new RegExp(`(?:^|;)\\s*${prop}\\s*:\\s*([^;]+)`, 'i');
+  return regex.exec(style)?.[1]?.trim() ?? null;
+}
+
+function isHiddenOrZeroOpacity(attrs: string): boolean {
+  const display = readStyleProperty(attrs, 'display') ?? readSvgAttribute(attrs, 'display');
+  if (display?.toLowerCase() === 'none') {
+    return true;
+  }
+  const visibility =
+    readStyleProperty(attrs, 'visibility') ?? readSvgAttribute(attrs, 'visibility');
+  if (visibility?.toLowerCase() === 'hidden' || visibility?.toLowerCase() === 'collapse') {
+    return true;
+  }
+  const fill = readStyleProperty(attrs, 'fill') ?? readSvgAttribute(attrs, 'fill');
+  if (fill !== null && (fill.toLowerCase() === 'none' || fill.toLowerCase() === 'transparent')) {
+    return true;
+  }
+  for (const prop of ['opacity', 'fill-opacity'] as const) {
+    const raw = readStyleProperty(attrs, prop) ?? readSvgAttribute(attrs, prop);
+    if (raw !== null) {
+      const num = Number(raw);
+      if (!Number.isFinite(num) || num <= 0.05) {
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
+function hasVisibleWatermarkTextNode(
+  svgWithoutCommentsOrMetadata: string,
+  viewBoxParts: readonly [number, number, number, number] | null,
+): boolean {
+  if (viewBoxParts === null) {
+    return false;
+  }
+  const [minX, minY, vbW, vbH] = viewBoxParts;
+  if (vbW <= 0 || vbH <= 0) {
+    return false;
+  }
+  const escapedWatermark = escapeXml(COMMEMORATIVE_WATERMARK);
+  const textNodeRegex = /<text\b([^>]*)>([\s\S]*?)<\/text>/gi;
+  let match: RegExpExecArray | null = textNodeRegex.exec(svgWithoutCommentsOrMetadata);
+  while (match !== null) {
+    const attrs = match[1] ?? '';
+    const content = (match[2] ?? '').replace(/<[^>]*>/g, '').trim();
+    if (content === COMMEMORATIVE_WATERMARK || content === escapedWatermark) {
+      const hidden = isHiddenOrZeroOpacity(attrs);
+      const rawFontSize =
+        readStyleProperty(attrs, 'font-size') ?? readSvgAttribute(attrs, 'font-size');
+      const fontSize = rawFontSize === null ? Number.NaN : Number.parseFloat(rawFontSize);
+      const rawX = readSvgAttribute(attrs, 'x');
+      const rawY = readSvgAttribute(attrs, 'y');
+      const x = rawX === null ? Number.NaN : Number.parseFloat(rawX);
+      const y = rawY === null ? Number.NaN : Number.parseFloat(rawY);
+      const inBounds =
+        Number.isFinite(x) &&
+        Number.isFinite(y) &&
+        x >= minX &&
+        x <= minX + vbW &&
+        y >= minY &&
+        y <= minY + vbH;
+
+      if (!hidden && Number.isFinite(fontSize) && fontSize >= 12 && inBounds) {
+        return true;
+      }
+    }
+    match = textNodeRegex.exec(svgWithoutCommentsOrMetadata);
+  }
+  return false;
+}
+
 /**
- * Pure structural inspection helper for exported/rendered SVGs.
+ * Pure structural inspection helper for rendered SVGs.
+ * Strips comments and non-rendered metadata, verifies a visible, non-zero-opacity,
+ * in-bounds `<text>` node carries the exact `COMMEMORATIVE_WATERMARK`, and blocks
+ * machine-readable/external image tags.
  */
 export function inspectRenderedSvgSafety(svg: string): RenderedSvgSafetyReport {
-  const hasExactWatermark =
-    svg.includes(escapeXml(COMMEMORATIVE_WATERMARK)) || svg.includes(COMMEMORATIVE_WATERMARK);
+  const sanitized = svg
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/<(?:desc|title|metadata)\b[^>]*>[\s\S]*?<\/(?:desc|title|metadata)>/gi, '');
   const forbiddenMatches = FORBIDDEN_SVG_PATTERNS.filter(({ pattern }) => pattern.test(svg)).map(
     ({ label }) => label,
   );
-  const viewBoxMatch = /viewBox="([^"]+)"/.exec(svg);
+  const viewBoxMatch = /viewBox="([^"]+)"/.exec(sanitized);
+  const viewBoxRaw = viewBoxMatch?.[1] ?? null;
+  let viewBoxParts: [number, number, number, number] | null = null;
+  if (viewBoxRaw !== null) {
+    const nums = viewBoxRaw
+      .trim()
+      .split(/[\s,]+/)
+      .map(Number);
+    if (nums.length === 4 && nums.every((n) => Number.isFinite(n))) {
+      viewBoxParts = [nums[0] ?? 0, nums[1] ?? 0, nums[2] ?? 0, nums[3] ?? 0];
+    }
+  }
+  const hasExactWatermark = hasVisibleWatermarkTextNode(sanitized, viewBoxParts);
   return {
-    ok: hasExactWatermark && forbiddenMatches.length === 0 && viewBoxMatch !== null,
+    ok: hasExactWatermark && forbiddenMatches.length === 0 && viewBoxParts !== null,
     hasExactWatermark,
     forbiddenMatches,
-    viewBox: viewBoxMatch?.[1] ?? null,
+    viewBox: viewBoxRaw,
   };
 }

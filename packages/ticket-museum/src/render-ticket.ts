@@ -11,6 +11,7 @@ import {
   validateRenderOptions,
 } from './guard.ts';
 import { wrapTicketText } from './layout-text.ts';
+import { sealRenderedArtifact } from './sealed-artifact.ts';
 import { TICKET_TEMPLATE_SPECS, type TicketTemplateSpec } from './templates/specs.ts';
 
 export interface RenderedSvgArtifact {
@@ -362,11 +363,9 @@ export function renderTicketSvg(
     `</svg>`,
   ].join('\n');
 
-  return {
+  return sealRenderedArtifact('ticket', {
     svg,
     width: spec.width,
     height: spec.height,
-    watermark: COMMEMORATIVE_WATERMARK,
-    allowsBarcode: false,
-  };
+  });
 }

@@ -3,6 +3,7 @@ export {
   buildCommemorativeTicketFromCandidate,
   type CityZoneDefinition,
   type CityZoneResolutionInput,
+  type JrArticle86EndpointEvidence,
   resolveTicketDisplayEndpoints,
   type TicketEndpointResolution,
   VERIFIED_JR_CITY_ZONES,
@@ -10,6 +11,11 @@ export {
 export {
   createSvgBlob,
   downloadBlob,
+  exportPosterPng,
+  exportPosterSvg,
+  exportTicketPng,
+  exportTicketSvg,
+  type PngExportOptions,
   type RasterizedPngResult,
   rasterizeSvgToPng,
 } from './export.ts';
