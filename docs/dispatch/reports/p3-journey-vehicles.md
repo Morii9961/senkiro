@@ -3,7 +3,7 @@
 - **Status**: `READY_FOR_MERGE`
 - **Branch**: `feat/p3-journey-vehicles`
 - **Base Commit**: `38eb270be6e6c153c33b8c0ff6ce54d8ab076d1e` (`38eb270`)
-- **Head Commit (Product Code)**: `e2b575e8bbb14fe3bf6b3977696802fc8247a707` (`e2b575e`；本交接报告提交在其后 1 个 commit，最终 `HEAD` SHA 见交付回复)
+- **Head Commit (Product Code)**: `8d3b72da8b33c4a1af89b37fbbfcf4a6bec9b928` (`8d3b72d`；包含 R1 全部产品与测试修复，本交接报告更新在其后 1 个 commit，最终 `HEAD` SHA 见交付回复)
 - **Worktree**: `E:\Workteree\SENKIRO\p3-journey-vehicles`
 
 ---
@@ -151,29 +151,29 @@
 - **已完成实测**：`@senkiro/rolling-stock` 包内构造器/GLB 缓存/Controller 单元测试与预览服务；`@senkiro/data-kansai` 全量校验与测试；`@senkiro/web` 全量 15 个测试文件及基于受控 `JourneySnapshot` / `JourneyAccess` 夹具的 `journey-flow`、`vehicles-catalog`、`atlas-journey` 组件交互测试；Chromium Playwright 真实 WebGL2 3D 与界面双主题多视口截图审查。
 - **尚未覆盖（待 W2 完成真实装配后补测）**：`apps/web/src/modules/JourneyModule.tsx` 与真实 OPFS SQLite Worker 的端到端写库刷新；MapLibre 主地图实例内的实时交互叠加；软件光栅回退（SwiftShader/llvmpipe）与 Firefox/WebKit 跨浏览器测试；将 `RollingStockGlbCache` 接入真实 OPFS 存储而非 `MemoryGlbStore`。
 
-### 3.2 实跑命令结果（均在 Product Commit `e2b575e` 后实际运行）
+### 3.2 实跑命令结果（均在 R1 Product Commit `8d3b72d` 对应代码上实际运行）
 
 - `pnpm --filter @senkiro/rolling-stock check` → Exit `0`（`biome check --error-on-warnings .`: Checked 26 files in 16ms. No fixes applied.）
 - `pnpm --filter @senkiro/rolling-stock typecheck` → Exit `0`（`tsc -p tsconfig.json --noEmit`）
 - `pnpm --filter @senkiro/rolling-stock build` → Exit `0`（`tsc -p tsconfig.build.json && node scripts/copy-styles.mjs`）
 - `pnpm --filter @senkiro/rolling-stock test` → Exit `0`（4 test files / 11 passed: `glb-cache.test.ts` (2), `archive-inventory.test.ts` (4), `builders.test.ts` (3), `controller.test.ts` (2)）
   - 关键实测断言：`serializeObject3DToGlb` 产出合法 `'glTF'` v2 二进制并完整还原三角面数；`MemoryGlbStore` 持久化在新建 `RollingStockGlbCache` 实例模拟重开页面时命中 `'store-hit'` (`builds: 0`, `persistedHits: 1`)；无 WebGL 环境触发 `onWebglUnavailable` 且所有 setter 安全空转；`dispose()` 后 `liveGeometries: 0`, `liveMaterials: 0`, `liveTextures: 0`。
-- `pnpm --filter @senkiro/data-kansai check` → Exit `0`（`biome check --error-on-warnings .`: Checked 55 files in 172ms. No fixes applied.）
-- `pnpm --filter @senkiro/data-kansai typecheck` → Exit `0`
+- `pnpm --filter @senkiro/data-kansai check` → Exit `0`（`biome check --error-on-warnings .`: Checked 55 files in 172ms. No fixes applied；R1 未修改该包）
+- `pnpm --filter @senkiro/data-kansai typecheck` → Exit `0`（R1 未修改该包）
 - `pnpm --filter @senkiro/data-kansai test` → Exit `0`（9 test files / 72 passed，含 `municipalities.test.ts` 6 passed，验证京都南区 `26107`、伏见区 `26109` 在 `2022-08-20` 前后查询行为与统计局来源绑定）
-- `pnpm --filter @senkiro/web check` → Exit `0`（`biome check --error-on-warnings .`: Checked 122 files in 56ms. No fixes applied.）
+- `pnpm --filter @senkiro/web check` → Exit `0`（`biome check --error-on-warnings .`: Checked 122 files in 44ms. No fixes applied.）
 - `pnpm --filter @senkiro/web typecheck` → Exit `0`
-- `pnpm --filter @senkiro/web test` → Exit `0`（15 test files / 174 passed，含 S2/S3 新增 3 个文件 7 个测试：`journey-flow.test.tsx` (3), `vehicles-catalog.test.tsx` (2), `atlas-journey.test.tsx` (2)）
-- `pnpm --filter @senkiro/web build` → Exit `0`（`vite build`: ✓ 582 modules transformed，built in 886ms）
+- `pnpm --filter @senkiro/web test` → Exit `0`（15 test files / 181 passed，含 S2/S3/R1 测试：`journey-flow.test.tsx` (10), `vehicles-catalog.test.tsx` (2), `atlas-journey.test.tsx` (2)）
+- `pnpm --filter @senkiro/web build` → Exit `0`（`vite build`: ✓ 582 modules transformed，built in 860ms）
 - `git diff --stat 38eb270...HEAD -- pnpm-lock.yaml` → `pnpm-lock.yaml | 28 ++++++++++++++++++++++++++++`（+28/-0，仅 `@senkiro/rolling-stock`）
-- `git log 38eb270..HEAD` → 共 5 次提交 (`f524530`, `d5b185a`, `fd3f667`, `27fde78`, `e2b575e`)，100% 末尾附带 `Co-authored-by: gemini-code-assist[bot]` Trailer。
+- `git log 38eb270..HEAD` → 含 S0–S4 (`f524530`, `d5b185a`, `fd3f667`, `27fde78`, `e2b575e`)、初次报告 `4980bbc` 及 R1 修复 `8d3b72d`，100% 末尾附带 `Co-authored-by: gemini-code-assist[bot]` Trailer。
 
-### 3.3 Playwright 视觉验收记录（14 机位 × 2 主题 = 28 张主图 + 6 张补充图）
+### 3.3 Playwright 视觉验收记录（14 机位 × 2 主题 = 28 张主图 + 10 张补充图）
 
 - **执行脚本**：`node apps/web/tests/journey-vehicles/capture.mjs`（Exit `0`，产物目录 `apps/web/playwright-report/p3-journey-vehicles/`，已 gitignore）
 - **实际渲染后端**：`ANGLE (NVIDIA, NVIDIA GeForce RTX 4080 Laptop GPU (0x000027A0) Direct3D11 vs_5_0 ps_5_0, D3D11)`
 - **整批度量汇总**（见 `capture-metrics.json`）：
-  - 全部 34 张截图 `consoleErrorCount = 0`，`horizontalOverflow = false`（桌面 `1440/1440`，手机 `390/390`）。
+  - 全部 38 张截图 `consoleErrorCount = 0`，`horizontalOverflow = false`（桌面 `1440/1440`，手机 `390/390`）。
   - 6 系主打与 4 系归档 `showcase` 3D 截图全部 `clipped = false`（投影盒完全落在视口 `[0.26..0.91]` 内）；`09-lod-near-n700s` 为高细节特写机位，刻意放大鼻锥（`cameraDistance: 23.42`, `projectedBounds: minX=0.174..maxX=1.007, maxY=1.063`, `clipped: true`）已在视觉上逐张核对无异常截断。
 - **首轮发现并修复复拍记录（`failed/` → `retake/`）**：
   - 首轮曾标记 `18` 项（含 `01`–`06`/`14` 相机距离偏近导致的右/下边缘轻微裁切、`index.html` favicon 404 console error，以及视觉抽检发现的 JR 281 / 近铁 80000 / N700S 斜面前风挡盒体角隅微突）。
@@ -199,6 +199,27 @@
 - **附加验证截图 (`checks/`)**：
   - `webgl-fallback-{light,dark}.png`（0 err）：`forceFallback=true` 时显示本地生成 SVG 示意图与诚实无 WebGL 降级文案，双色可读。
   - `archive-{e235-0,metro1000,metro17000,hankyu9300}-light.png`（0 err, clipped=false）：Lab A/B 归档车系正常出图，其中 `metro1000` 正确无受电弓、`hankyu9300` 栗色+象牙顶清晰。
+  - `review-drafts-r1-{light,dark}.png` (1440×900) 与 `review-drafts-r1-mobile-{light,dark}.png` (390×844)（R1 新增，0 err, overflow=false）：审阅卡片展示 `#1 阪急岚山线`（`路网推导`、`松尾大社 → 嵐山`）、`#2 合成方案（禁止入个人实乘）` 告警与 `#3 missing-segments` 手动补录按钮及「改用独立手动录入」入口；R1 首次截图发现审阅头部右侧仍显示「用户自述」提示条，已修正为 `reviewDraftsNotice` 并重拍验证通过；同步重拍 `12-journey-timeline` 与 `13-manual-segment` 双主题均 0 err / 0 overflow。
+
+### 3.4 R1 修复记录与反例实证（组件 `confirmRides` / `editRide` 回调实测）
+
+1. **核心缺陷定位与根因修复 (`apps/web/src/features/journey/`)**：
+   - `draftsToReviewLegs` 与 `buildReviewedRideLeg`（替换原经 `buildManualRideLeg` 覆盖 `unknown` 的路径）：全程保留每条 `RideDraft` 的 `originStationId`、`destinationStationId`、`provenance`、`validFrom`、`validTo`、`externalIds`、`names` 与 `trainNumber`；新增 `analyzeDirectedDraftSegments` 按旅客起终站逐段步行校验并逐段赋拓扑方向，同时禁止 `provenance.dataNature === 'synthetic'` 进入个人实乘统计（独立与混合批均阻断，独立「手动记录区段」保留）。
+   - 修复 `analyzeSegmentSelection` 隐藏双反转缺陷：端点锚定原先依赖输入数组顺序，改为按主线路 `listLineOrderedSegments` / `TrackGraph.segments` 规范排序确定起点，并经 `computeSegmentDirections` 逐段判定 `'forward' | 'reverse'`，解决反序勾选或二次构腿时的双反转退回与混合拓扑漏记问题。
+   - 新增 `buildEditedRideLeg` 与 `routeGeometryEdited` 状态：已有记录仅修改 `notes` 等元数据且未修改区段/方向时，完整保留 `id`、`createdAt`、`originStationId`、`destinationStationId`、`segmentIds`、`trainNumber`、`provenance`、`validFrom`、`validTo`、逐段 `direction`、countable `visits` 与行政区证据，仅更新已改字段及 `updatedAt`。
+   - 新增 `computeConfirmationContentFingerprint` + `stampConfirmationInput` + `pendingConfirmRef`：单次确认在首次构造时固定 `confirmationKey`、`rideIds`、`createdAt` 与 `updatedAt`；`JourneyWorkspace` 新增异步写回调 `catch` 保底；内容未变时重试原样重放同键同 ID 同时间戳与同事实，内容修改时分配新确认键；任一选中腿校验失败时高亮该腿 `[data-leg-error]` 并整批拦截，0 次写入回调。
+
+2. **组件回调反例实测结果（`tests/journey-vehicles/journey-flow.test.tsx`, 10/10 passed）**：
+
+| # | R1 反例场景 | 真实输入与操作 | `confirmRides` / `editRide` 实际回调载荷验证 |
+| --- | --- | --- | --- |
+| 1 | 阪急岚山线单段反向草稿 | `draft`: `006010`（松尾大社）→ `005967`（嵐山）, `segmentIds: ['...005967-hankyu-ksj-006010']`, `derived`, `validFrom: '2026-01-01'`, `trainNumber: 'A1205'`, `fare: 170` | `confirmRides` 调用 1 次：`originStationId = ...006010`, `destinationStationId = ...005967`, `segments[0].direction = 'reverse'`, `visits = [boarded@006010, alighted@005967]`, `provenance` 完整保留为 `derived`（非 `unknown`） |
+| 2 | 混合拓扑方向三段路径 | 谷町线 `[tmSeg1 (007030→007032), tmSeg2Rev (rokuchome→007032), tmSeg3 (rokuchome→007040)]`；分别走 Route 草稿与 `buildManualRideLeg(..., 'reverse')` | Route 回调 `segments.map(s=>s.direction) = ['forward', 'reverse', 'forward']`, `visits = ['boarded', 'passed_through', 'passed_through', 'alighted']`, `provenance = derived`；手动反向为 `['reverse', 'forward', 'reverse']` 且起终站反转 |
+| 3 | 多腿 Route 草稿 | `[leg1: 岚山反向 official, leg2: JR京都线正向 derived]` 点击「确认保存实乘」 | `confirmRides` 1 次提交 2 条独立 leg，分别分配不同 `ride.id`，各自保留 `origin`/`destination`、`['reverse']`/`['forward']` 与 `'official'`/`'derived'` |
+| 4 | 合成方案 (`synthetic`) | 纯 `synthetic` 草稿；`[derived, synthetic]` 混合草稿；直接调用 `buildReviewedRideLeg` | 纯合成草稿禁用保存按钮（0 次回调），点「改用独立手动录入」正常切换手动表单；混合批仅保存 `derived` 1 条；直接调用返回 `{ ok: false, reason: 'synthetic-draft' }` |
+| 5 | 已有记录仅改备注 | 含 `derived`、`validFrom/To`、`trainNumber: '3456M'`、混合方向 `['forward','reverse','forward']`、`'transferred'` 站与 `municipalities` 的记录点「编辑」仅改 `notes` | `editRide` 回调保留全部未改事实与 `createdAt` 原值，仅 `notes` 与 `updatedAt` 更新 |
+| 6 | 写入成功但回执丢失后重试 + 改内容 | `Date.prototype.toISOString` 随调用递增；第 1 次写库后返回 `STORAGE_FAILURE`（及第 2 组抛出 Rejection）后再点确认；另测失败后修改票价 `170→200` | 无修改重试：`recordedPayloads[1]` 与 `[0]` 全字段一致（同 `confirmationKey`、同 `ride.id`、同 `createdAt/updatedAt`），幂等重放成功仅 1 条记录；修改票价后重试：生成全新 `confirmationKey` 与新 `ride.id` |
+| 7 | 任一选中腿合法性/拓扑/票价异常 | 第 1 腿合法、第 2 腿勾选且含不存在区段 ID；另一组第 2 腿票价填 `'abc'` | `confirmRides` 均 **0 次调用**，第 2 腿渲染 `[data-leg-error="draft-1"]` 明确提示「第 2 腿」及失败原因，整批阻塞无部分写入 |
 
 ---
 
