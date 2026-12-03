@@ -34,7 +34,7 @@ interface VerifiedVisit extends StationMunicipalityEvidence {
 async function readHighlights(
   connection: LocalDbConnection,
   rideIds: string,
-  activeSegmentIds: string,
+  mappedSegments: readonly [SkId<'ride'>, SkId<'segment'>, SkId<'segment'>][],
   evidence: readonly VerifiedVisit[],
 ) {
   const rows = await connection.execute(
@@ -52,8 +52,12 @@ async function readHighlights(
        WHERE ${COUNTABLE_VISIT_SQL_PREDICATE}
          AND visit.ride_id IN (SELECT id FROM eligible)
      )
-     SELECT DISTINCT 'segment' AS kind, segment_id AS id FROM ride_segments
-       WHERE ride_id IN (SELECT id FROM eligible) AND segment_id IN (SELECT value FROM json_each(?))
+     SELECT DISTINCT 'segment' AS kind, json_extract(mapped.value, '$[2]') AS id
+       FROM json_each(?) AS mapped
+       JOIN ride_segments AS ridden
+         ON ridden.ride_id = json_extract(mapped.value, '$[0]')
+         AND ridden.segment_id = json_extract(mapped.value, '$[1]')
+       WHERE ridden.ride_id IN (SELECT id FROM eligible)
      UNION ALL
      SELECT DISTINCT 'station', station_id FROM visited_stations
        WHERE ride_id IN (SELECT id FROM eligible) AND ${COUNTABLE_VISIT_SQL_PREDICATE}
@@ -64,7 +68,7 @@ async function readHighlights(
      UNION ALL
      SELECT DISTINCT 'vehicle', vehicle_series_id FROM eligible WHERE vehicle_series_id IS NOT NULL
      ORDER BY kind, id`,
-    [rideIds, JSON.stringify(evidence), activeSegmentIds],
+    [rideIds, JSON.stringify(evidence), JSON.stringify(mappedSegments)],
   );
   function keys(kind: string) {
     return rows.flatMap(([type, id]) => (type === kind && typeof id === 'string' ? [id] : []));
@@ -117,6 +121,7 @@ export async function readSnapshot(
   );
 
   const evidence: VerifiedVisit[] = [];
+  const mappedSegments: [SkId<'ride'>, SkId<'segment'>, SkId<'segment'>][] = [];
   const timeline = rides.map((ride) => {
     const stationRows = visits.get(ride.id) ?? [];
     const municipalities = new Map<SkId<'station'>, StationMunicipalityEvidence>();
@@ -132,11 +137,18 @@ export async function readSnapshot(
         area.provenance.sourceIds.length > 0 &&
         area.provenance.dataNature !== 'synthetic' &&
         area.provenance.dataNature !== 'unknown' &&
-        validOn(area, ride.travelDate) &&
-        validOn(area, query.catalogDate)
+        validOn(area, ride.travelDate)
       ) {
         municipalities.set(visit.stationId, place);
-        evidence.push({ ...place, rideId: ride.id });
+        if (validOn(area, query.catalogDate)) {
+          evidence.push({ ...place, rideId: ride.id });
+        }
+      }
+    }
+    for (const id of new Set(ride.segmentIds)) {
+      const resolved = scope.mapSegment(id, ride.travelDate);
+      if (resolved !== null) {
+        mappedSegments.push([ride.id, id, resolved]);
       }
     }
     return {
@@ -147,12 +159,7 @@ export async function readSnapshot(
     };
   });
 
-  const highlights = await readHighlights(
-    connection,
-    rideIds,
-    JSON.stringify(scope.segments.map(({ id }) => id)),
-    evidence,
-  );
+  const highlights = await readHighlights(connection, rideIds, mappedSegments, evidence);
   const coverage = computeJourneyCoverage(scope.segments, highlights.segmentIds);
   return {
     query,

@@ -10,7 +10,7 @@ import { journeyResult } from './result.ts';
 import { createJourneyTickets } from './tickets.ts';
 import { createJourneyWrites } from './writes.ts';
 
-export type { JourneyCatalog } from './catalog.ts';
+export type { JourneyCatalog, JourneySegmentMapping } from './catalog.ts';
 
 export interface JourneyStoreOptions extends JourneyRepositoryOptions {
   catalogs?: readonly JourneyCatalog[];
