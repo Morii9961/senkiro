@@ -838,7 +838,7 @@ export function ManualRideComposer({
                 disabled={busy || !analysis.contiguous || selectedSegmentIds.length === 0}
                 onClick={applyBackfillToLeg}
               >
-                {m.confirmSave}
+                {m.applyBackfill}
               </button>
             ) : (
               <button

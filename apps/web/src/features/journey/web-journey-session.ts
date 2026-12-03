@@ -9,6 +9,7 @@ import type { LocalDbDriver } from '@senkiro/local-db';
 import { kansaiAtlasBundle } from '../../slots/adapters/atlas-kansai.ts';
 import { acquireLocalDb, releaseLocalDb } from '../../slots/adapters/local-db-probe.tsx';
 import { todayInJapan } from '../route/route-query.ts';
+import { orderJourneyRide } from './journey-ride-order.ts';
 
 // The published graph in the Phase 3 W2 integration baseline. Revise with the graph.
 export const KANSAI_TRACK_VERSION = 'kansai-track-de3e26d';
@@ -57,7 +58,24 @@ async function openSession(): Promise<WebJourneySession> {
         },
       ],
     });
-    return { access, driver, graph, query };
+    const track = new Map(graph.segments.map((segment) => [segment.id, segment]));
+    const orderedAccess: JourneyAccess = {
+      ...access,
+      async readJourney(scope) {
+        const result = await access.readJourney(scope);
+        if (!result.ok) {
+          return result;
+        }
+        return {
+          ok: true,
+          value: {
+            ...result.value,
+            timeline: result.value.timeline.map((entry) => orderJourneyRide(entry, track)),
+          },
+        };
+      },
+    };
+    return { access: orderedAccess, driver, graph, query };
   } catch (error) {
     releaseLocalDb();
     throw error;
