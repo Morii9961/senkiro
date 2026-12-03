@@ -3,6 +3,7 @@ import {
   COUNTABLE_VISIT_SQL_PREDICATE,
   type CountableVisitKind,
   canTriggerMunicipalityVisit,
+  computeJourneyCoverage,
   computeLineCoverage,
   countVisitedStations,
   isCountableVisit,
@@ -108,5 +109,71 @@ describe('parseHlc', () => {
     for (const bad of ['', 'abc', '1764300000000-node1', '1764300000000--node1', '1-2-node-x']) {
       expect(parseHlc(bad), bad).toBeNull();
     }
+  });
+});
+
+describe('computeJourneyCoverage', () => {
+  const segments = [
+    { id: 'sk:segment:kansai:test-1', operatingKm: 1 },
+    { id: 'sk:segment:kansai:test-2', operatingKm: 1 },
+    { id: 'sk:segment:kansai:test-3', operatingKm: 2 },
+    { id: 'sk:segment:kansai:test-4', operatingKm: null },
+    { id: 'sk:segment:kansai:test-5', operatingKm: null },
+  ] as const;
+
+  it('deduplicates catalog and ride IDs while counting equal distances separately', () => {
+    const catalog = [...segments, segments[0]];
+    const ridden = [
+      segments[0].id,
+      segments[3].id,
+      segments[0].id,
+      'sk:segment:kansai:outdated',
+    ] as const;
+    expect(computeJourneyCoverage(catalog, ridden)).toEqual({
+      totalSegments: 5,
+      riddenSegments: 2,
+      segmentRatio: 0.4,
+      isComplete: false,
+      knownTotalKm: 4,
+      knownRiddenKm: 1,
+      unknownKmSegments: 2,
+      knownKmRatio: 0.25,
+    });
+    expect(computeLineCoverage(catalog, ridden).kmRatio).toBeNull();
+    expect(computeJourneyCoverage(catalog, [segments[0].id]).segmentRatio).toBe(0.2);
+  });
+
+  it('keeps known-km completion independent from complete segment coverage', () => {
+    expect(
+      computeJourneyCoverage(
+        segments,
+        segments.slice(0, 3).map(({ id }) => id),
+      ),
+    ).toMatchObject({ knownKmRatio: 1, segmentRatio: 0.6, isComplete: false });
+    expect(
+      computeJourneyCoverage(
+        segments,
+        segments.map(({ id }) => id),
+      ).isComplete,
+    ).toBe(true);
+  });
+
+  it('returns null for an empty, entirely unknown, or zero-km denominator', () => {
+    expect(computeJourneyCoverage([], [])).toMatchObject({
+      segmentRatio: 0,
+      isComplete: false,
+      knownKmRatio: null,
+    });
+    expect(computeJourneyCoverage([segments[3]], [segments[3].id])).toMatchObject({
+      isComplete: true,
+      knownTotalKm: 0,
+      unknownKmSegments: 1,
+      knownKmRatio: null,
+    });
+    expect(computeJourneyCoverage([{ ...segments[0], operatingKm: 0 }], [])).toMatchObject({
+      knownTotalKm: 0,
+      unknownKmSegments: 0,
+      knownKmRatio: null,
+    });
   });
 });
