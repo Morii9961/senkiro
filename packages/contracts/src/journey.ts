@@ -87,6 +87,14 @@ export interface LineCoverage {
   isComplete: boolean;
 }
 
+export interface JourneyCoverage extends Omit<LineCoverage, 'kmRatio'> {
+  knownTotalKm: number;
+  knownRiddenKm: number;
+  unknownKmSegments: number;
+  /** Known ridden / known total operating km; null when the known denominator is zero. */
+  knownKmRatio: number | null;
+}
+
 export interface LineSegmentRef {
   id: SkId<'segment'>;
   operatingKm: number | null;
@@ -100,22 +108,44 @@ export function computeLineCoverage(
   lineSegments: readonly LineSegmentRef[],
   riddenSegmentIds: Iterable<SkId<'segment'>>,
 ): LineCoverage {
+  const {
+    totalSegments,
+    riddenSegments,
+    segmentRatio,
+    isComplete,
+    unknownKmSegments,
+    knownKmRatio,
+  } = computeJourneyCoverage(lineSegments, riddenSegmentIds);
+  return {
+    totalSegments,
+    riddenSegments,
+    segmentRatio,
+    kmRatio: unknownKmSegments === 0 ? knownKmRatio : null,
+    isComplete,
+  };
+}
+
+/** Computes coverage over the caller's selected catalog, deduplicating by segment ID. */
+export function computeJourneyCoverage(
+  segments: readonly LineSegmentRef[],
+  riddenSegmentIds: Iterable<SkId<'segment'>>,
+): JourneyCoverage {
   const ridden = new Set<string>(riddenSegmentIds);
   const unique = new Map<string, LineSegmentRef>();
-  for (const segment of lineSegments) {
+  for (const segment of segments) {
     unique.set(segment.id, segment);
   }
   let riddenCount = 0;
   let totalKm = 0;
   let riddenKm = 0;
-  let kmKnown = true;
+  let unknownKmSegments = 0;
   for (const segment of unique.values()) {
     const wasRidden = ridden.has(segment.id);
     if (wasRidden) {
       riddenCount += 1;
     }
     if (segment.operatingKm === null) {
-      kmKnown = false;
+      unknownKmSegments += 1;
     } else {
       totalKm += segment.operatingKm;
       if (wasRidden) {
@@ -128,7 +158,10 @@ export function computeLineCoverage(
     totalSegments: total,
     riddenSegments: riddenCount,
     segmentRatio: total === 0 ? 0 : riddenCount / total,
-    kmRatio: kmKnown && totalKm > 0 ? riddenKm / totalKm : null,
+    knownTotalKm: totalKm,
+    knownRiddenKm: riddenKm,
+    unknownKmSegments,
+    knownKmRatio: totalKm > 0 ? riddenKm / totalKm : null,
     isComplete: total > 0 && riddenCount === total,
   };
 }
