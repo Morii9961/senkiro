@@ -41,7 +41,7 @@ export interface TicketTemplateSpec {
 
 export const POSTER_SPEC = {
   width: 1080,
-  height: 1520,
+  height: 1380,
   exportScale: 2 as const,
   marginX: 56,
   watermarkBandHeight: 54,
@@ -98,7 +98,7 @@ export const TICKET_TEMPLATE_SPECS: Readonly<Record<CommemorativeTemplateId, Tic
       height: 440,
       exportScale: 2,
       marginX: 48,
-      headerY: 40,
+      headerY: 34,
       endpointBandY: 150,
       endpointColumnWidth: 310,
       arrowX: 414,

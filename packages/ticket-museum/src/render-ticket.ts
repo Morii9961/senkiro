@@ -208,8 +208,7 @@ function renderTemplateChrome(spec: TicketTemplateSpec, uid: string): string {
     return `
       <rect width="${w}" height="${h}" fill="url(#showa-grain-${uid})" />
       <rect x="18" y="16" width="${w - 50}" height="${h - 78}" rx="3" fill="none" stroke="${p.frame}" stroke-width="1.8" />
-      <line x1="18" y1="78" x2="${w - 32}" y2="78" stroke="${p.frame}" stroke-width="1.2" />
-      <line x1="18" y1="274" x2="${w - 32}" y2="274" stroke="${p.ruleStroke}" stroke-width="1" stroke-dasharray="5 4" />
+      <line x1="18" y1="84" x2="${w - 32}" y2="84" stroke="${p.frame}" stroke-width="1.2" />
       <path d="M ${w} ${notchCy - notchR} L ${w - notchD * 0.62} ${notchCy - notchR * 0.45} Q ${w - notchD} ${notchCy} ${w - notchD * 0.62} ${notchCy + notchR * 0.45} L ${w} ${notchCy + notchR}" fill="none" stroke="${p.frame}" stroke-width="2.2" />
     `;
   }
@@ -353,7 +352,7 @@ export function renderTicketSvg(
 ): RenderedSvgArtifact {
   const ticket = validateCommemorativeTicketStrict(rawTicket);
   const { locale } = validateRenderOptions(rawOptions);
-  const uid = `t-${ticket.templateId}`;
+  const uid = `t-${ticket.templateId}-${ticket.id.replace(/[^a-z0-9]/gi, '-')}`;
   const { spec, defs, body } = buildTicketSvgInner(ticket, locale, uid);
 
   const svg = [

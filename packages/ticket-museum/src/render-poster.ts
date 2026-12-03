@@ -1,4 +1,9 @@
-import { COMMEMORATIVE_WATERMARK, type JourneyRideInput, type Locale } from '@senkiro/contracts';
+import {
+  COMMEMORATIVE_WATERMARK,
+  type JourneyRideInput,
+  type Locale,
+  resolveLocalizedName,
+} from '@senkiro/contracts';
 import {
   escapeXml,
   type TicketRenderOptions,
@@ -129,6 +134,8 @@ function shortenSlug(id: string): string {
 
 function renderIlluminationStrip(
   linkedRide: JourneyRideInput,
+  originDisplayName: string,
+  destinationDisplayName: string,
   y: number,
   width: number,
   marginX: number,
@@ -161,11 +168,19 @@ function renderIlluminationStrip(
       const countable = visit.visitKind !== 'passed_through';
       const fill = countable ? palette.accent : palette.panelBg;
       const stroke = countable ? palette.panelBg : palette.muted;
-      const label = shortenSlug(visit.stationId).slice(0, 14);
-      const labelY = index % 2 === 0 ? trackY - 20 : trackY + 24;
+      const isFirst = index === 0;
+      const isLast = index === displayedVisits.length - 1 && displayedVisits.length > 1;
+      const label = isFirst
+        ? originDisplayName
+        : isLast
+          ? destinationDisplayName
+          : shortenSlug(visit.stationId).slice(0, 14);
+      const labelX = isFirst ? trackLeft - 8 : isLast ? trackRight + 8 : cx;
+      const anchor = isFirst ? 'start' : isLast ? 'end' : 'middle';
+      const labelY = index % 2 === 0 ? trackY - 22 : trackY + 24;
       return `
         <circle cx="${cx.toFixed(1)}" cy="${trackY}" r="${countable ? 8 : 6.5}" fill="${fill}" stroke="${stroke}" stroke-width="2.5" />
-        <text x="${cx.toFixed(1)}" y="${labelY}" fill="${countable ? palette.text : palette.muted}" font-family="${FONT_MONO}" font-size="10.5" font-weight="${countable ? 700 : 500}" text-anchor="middle" dominant-baseline="central">${escapeXml(label)}</text>
+        <text x="${labelX.toFixed(1)}" y="${labelY}" fill="${countable ? palette.text : palette.muted}" font-family="${FONT_SANS}" font-size="11.5" font-weight="${countable ? 700 : 500}" text-anchor="${anchor}" dominant-baseline="central">${escapeXml(label)}</text>
       `;
     })
     .join('\n');
@@ -180,19 +195,19 @@ function renderIlluminationStrip(
       const bx = marginX + 36 + idx * (barW + 4);
       const fill = seg.operatingKm === null ? palette.muted : palette.accent;
       const dash = seg.operatingKm === null ? 'stroke-dasharray="3 2"' : '';
-      return `<rect x="${bx.toFixed(1)}" y="${y + 150}" width="${barW.toFixed(1)}" height="8" rx="3" fill="${fill}" opacity="${seg.operatingKm === null ? '0.45' : '0.9'}" ${dash} />`;
+      return `<rect x="${bx.toFixed(1)}" y="${y + 138}" width="${barW.toFixed(1)}" height="8" rx="3" fill="${fill}" opacity="${seg.operatingKm === null ? '0.45' : '0.9'}" ${dash} />`;
     })
     .join('\n');
 
   return `
-    <rect x="${marginX}" y="${y}" width="${innerW}" height="208" rx="10" fill="${palette.panelBg}" stroke="${palette.panelBorder}" stroke-width="1.2" />
-    <text x="${marginX + 24}" y="${y + 22}" fill="${palette.text}" font-family="${FONT_SANS}" font-size="15" font-weight="700" dominant-baseline="hanging">${escapeXml(copy.illuminationHeading)}</text>
-    <text x="${marginX + 24}" y="${y + 45}" fill="${palette.muted}" font-family="${FONT_SANS}" font-size="11.5" dominant-baseline="hanging">${escapeXml(copy.boardedLegend)} · ${escapeXml(copy.passedLegend)}</text>
+    <rect x="${marginX}" y="${y}" width="${innerW}" height="188" rx="10" fill="${palette.panelBg}" stroke="${palette.panelBorder}" stroke-width="1.2" />
+    <text x="${marginX + 24}" y="${y + 20}" fill="${palette.text}" font-family="${FONT_SANS}" font-size="15" font-weight="700" dominant-baseline="hanging">${escapeXml(copy.illuminationHeading)}</text>
+    <text x="${marginX + 24}" y="${y + 43}" fill="${palette.muted}" font-family="${FONT_SANS}" font-size="11.5" dominant-baseline="hanging">${escapeXml(copy.boardedLegend)} · ${escapeXml(copy.passedLegend)}</text>
     <line x1="${trackLeft}" y1="${trackY}" x2="${trackRight}" y2="${trackY}" stroke="${palette.trackBg}" stroke-width="4" stroke-linecap="round" />
     <line x1="${trackLeft}" y1="${trackY}" x2="${trackRight}" y2="${trackY}" stroke="${palette.accent}" stroke-width="2.5" stroke-linecap="round" opacity="0.8" />
     ${nodesSvg}
     ${segmentBars}
-    <text x="${marginX + 36}" y="${y + 174}" fill="${palette.muted}" font-family="${FONT_MONO}" font-size="11" dominant-baseline="hanging">${escapeXml(
+    <text x="${marginX + 36}" y="${y + 158}" fill="${palette.muted}" font-family="${FONT_MONO}" font-size="11" dominant-baseline="hanging">${escapeXml(
       `${copy.rideSegments}: ${linkedRide.segments.length}`,
     )}</text>
   `;
@@ -242,15 +257,22 @@ export function renderPosterSvg(
     throw new Error('Linked ride missing after validation');
   }
 
-  const innerTicket = buildTicketSvgInner(input.ticket, locale, 'poster-card');
+  const originDisplayName = resolveLocalizedName(input.ticket.displayOrigin, locale).text;
+  const destinationDisplayName = resolveLocalizedName(input.ticket.displayDestination, locale).text;
+
+  const innerTicket = buildTicketSvgInner(
+    input.ticket,
+    locale,
+    `poster-${input.ticket.id.replace(/[^a-z0-9]/gi, '-')}`,
+  );
   const ticketScale = (w - marginX * 2) / innerTicket.spec.width;
-  const ticketY = 152;
+  const ticketY = 128;
   const ticketRenderedHeight = innerTicket.spec.height * ticketScale;
 
-  const stripY = Math.round(ticketY + ticketRenderedHeight + 34);
-  const statsY = stripY + 232;
+  const stripY = Math.round(ticketY + ticketRenderedHeight + 24);
+  const statsY = stripY + 206;
   const statsBoxW = (w - marginX * 2 - 36) / 3;
-  const statsBoxH = 112;
+  const statsBoxH = 96;
 
   const { coverage, counts, query } = input.snapshot;
   const kmText =
@@ -258,7 +280,7 @@ export function renderPosterSvg(
       ? copy.kmUnknownZero
       : `${formatKm(coverage.knownRiddenKm)} / ${formatKm(coverage.knownTotalKm)} km (${formatPercent(coverage.knownKmRatio)})`;
 
-  const statCards: readonly { label: string; value: string; sub?: string }[] = [
+  const statCards: readonly { label: string; value: string }[] = [
     {
       label: copy.coverageLabel,
       value: `${coverage.riddenSegments} / ${coverage.totalSegments} (${formatPercent(coverage.segmentRatio)})`,
@@ -266,9 +288,6 @@ export function renderPosterSvg(
     {
       label: copy.kmLabel,
       value: kmText,
-      ...(coverage.unknownKmSegments > 0
-        ? { sub: copy.unknownSegmentsNote(coverage.unknownKmSegments) }
-        : {}),
     },
     { label: copy.stationsLabel, value: `${counts.visitedStations}` },
     { label: copy.municipalitiesLabel, value: `${counts.municipalities}` },
@@ -281,20 +300,26 @@ export function renderPosterSvg(
       const col = index % 3;
       const row = Math.floor(index / 3);
       const bx = marginX + col * (statsBoxW + 18);
-      const by = statsY + row * (statsBoxH + 16);
-      const subHtml = card.sub
-        ? `<text x="${bx + 18}" y="${by + 84}" fill="${p.muted}" font-family="${FONT_SANS}" font-size="10.2" dominant-baseline="hanging">${escapeXml(card.sub)}</text>`
-        : '';
+      const by = statsY + row * (statsBoxH + 14);
       return `
         <rect x="${bx}" y="${by}" width="${statsBoxW}" height="${statsBoxH}" rx="8" fill="${p.panelBg}" stroke="${p.panelBorder}" stroke-width="1.2" />
-        <text x="${bx + 18}" y="${by + 20}" fill="${p.muted}" font-family="${FONT_SANS}" font-size="12" font-weight="600" dominant-baseline="hanging">${escapeXml(card.label)}</text>
-        <text x="${bx + 18}" y="${by + 50}" fill="${p.text}" font-family="${FONT_MONO}" font-size="18.5" font-weight="700" dominant-baseline="hanging">${escapeXml(card.value)}</text>
-        ${subHtml}
+        <text x="${bx + 18}" y="${by + 18}" fill="${p.muted}" font-family="${FONT_SANS}" font-size="12" font-weight="600" dominant-baseline="hanging">${escapeXml(card.label)}</text>
+        <text x="${bx + 18}" y="${by + 48}" fill="${p.text}" font-family="${FONT_MONO}" font-size="18.5" font-weight="700" dominant-baseline="hanging">${escapeXml(card.value)}</text>
       `;
     })
     .join('\n');
 
-  const summaryY = statsY + 258;
+  const unknownBannerY = statsY + statsBoxH * 2 + 26;
+  const unknownBannerSvg =
+    coverage.unknownKmSegments > 0
+      ? `
+        <rect x="${marginX}" y="${unknownBannerY}" width="${w - marginX * 2}" height="36" rx="6" fill="${p.panelBg}" stroke="${p.panelBorder}" stroke-width="1" />
+        <rect x="${marginX}" y="${unknownBannerY}" width="4" height="36" rx="2" fill="${p.muted}" />
+        <text x="${marginX + 18}" y="${unknownBannerY + 18}" fill="${p.muted}" font-family="${FONT_SANS}" font-size="12" font-weight="600" dominant-baseline="central">${escapeXml(copy.unknownSegmentsNote(coverage.unknownKmSegments))}</text>
+      `
+      : '';
+
+  const summaryY = unknownBannerY + (coverage.unknownKmSegments > 0 ? 50 : 4);
   const fareText =
     linkedRide.ride.farePaidYen !== null ? `¥${linkedRide.ride.farePaidYen}` : copy.unknownValue;
   const trainText = linkedRide.ride.trainNumber ?? copy.unknownValue;
@@ -303,20 +328,21 @@ export function renderPosterSvg(
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="${escapeXml(`${copy.title} — ${COMMEMORATIVE_WATERMARK}`)}">`,
     `  <defs>${innerTicket.defs}</defs>`,
     `  <rect width="${w}" height="${h}" fill="${p.bg}" />`,
-    `  <rect x="${marginX}" y="42" width="6" height="62" rx="2" fill="${p.accent}" />`,
-    `  <text x="${marginX + 20}" y="44" fill="${p.text}" font-family="${FONT_SANS}" font-size="28" font-weight="700" dominant-baseline="hanging">${escapeXml(copy.title)}</text>`,
-    `  <text x="${marginX + 20}" y="82" fill="${p.muted}" font-family="${FONT_SANS}" font-size="14" dominant-baseline="hanging">${escapeXml(copy.subtitle)}</text>`,
-    `  <text x="${w - marginX}" y="52" fill="${p.muted}" font-family="${FONT_MONO}" font-size="12" text-anchor="end" dominant-baseline="hanging">${escapeXml(`${copy.catalogPrefix}: ${query.region.toUpperCase()} · ${query.catalogDate}`)}</text>`,
-    `  <text x="${w - marginX}" y="74" fill="${p.muted}" font-family="${FONT_MONO}" font-size="11" text-anchor="end" dominant-baseline="hanging">${escapeXml(`${query.trackVersion} / ${query.municipalityVersion}`)}</text>`,
+    `  <rect x="${marginX}" y="38" width="6" height="62" rx="2" fill="${p.accent}" />`,
+    `  <text x="${marginX + 20}" y="40" fill="${p.text}" font-family="${FONT_SANS}" font-size="28" font-weight="700" dominant-baseline="hanging">${escapeXml(copy.title)}</text>`,
+    `  <text x="${marginX + 20}" y="78" fill="${p.muted}" font-family="${FONT_SANS}" font-size="14" dominant-baseline="hanging">${escapeXml(copy.subtitle)}</text>`,
+    `  <text x="${w - marginX}" y="48" fill="${p.muted}" font-family="${FONT_MONO}" font-size="12" text-anchor="end" dominant-baseline="hanging">${escapeXml(`${copy.catalogPrefix}: ${query.region.toUpperCase()} · ${query.catalogDate}`)}</text>`,
+    `  <text x="${w - marginX}" y="70" fill="${p.muted}" font-family="${FONT_MONO}" font-size="11" text-anchor="end" dominant-baseline="hanging">${escapeXml(`${query.trackVersion} / ${query.municipalityVersion}`)}</text>`,
     `  <g transform="translate(${marginX}, ${ticketY}) scale(${ticketScale.toFixed(6)})">`,
     `    ${innerTicket.body}`,
     `  </g>`,
-    `  ${renderIlluminationStrip(linkedRide, stripY, w, marginX, p, locale)}`,
+    `  ${renderIlluminationStrip(linkedRide, originDisplayName, destinationDisplayName, stripY, w, marginX, p, locale)}`,
     `  ${statsSvg}`,
-    `  <rect x="${marginX}" y="${summaryY}" width="${w - marginX * 2}" height="96" rx="8" fill="${p.panelBg}" stroke="${p.panelBorder}" stroke-width="1.2" />`,
-    `  <text x="${marginX + 20}" y="${summaryY + 18}" fill="${p.text}" font-family="${FONT_SANS}" font-size="14" font-weight="700" dominant-baseline="hanging">${escapeXml(copy.rideHeading)}</text>`,
-    `  <text x="${marginX + 20}" y="${summaryY + 46}" fill="${p.muted}" font-family="${FONT_MONO}" font-size="12.5" dominant-baseline="hanging">${escapeXml(`${copy.rideDate}: ${linkedRide.ride.travelDate}   ·   ${copy.rideTrain}: ${trainText}   ·   ${copy.rideFare}: ${fareText}`)}</text>`,
-    `  <text x="${marginX + 20}" y="${summaryY + 70}" fill="${p.muted}" font-family="${FONT_SANS}" font-size="11" dominant-baseline="hanging">${escapeXml(copy.honestyFooter)}</text>`,
+    `  ${unknownBannerSvg}`,
+    `  <rect x="${marginX}" y="${summaryY}" width="${w - marginX * 2}" height="92" rx="8" fill="${p.panelBg}" stroke="${p.panelBorder}" stroke-width="1.2" />`,
+    `  <text x="${marginX + 20}" y="${summaryY + 16}" fill="${p.text}" font-family="${FONT_SANS}" font-size="14" font-weight="700" dominant-baseline="hanging">${escapeXml(copy.rideHeading)}</text>`,
+    `  <text x="${marginX + 20}" y="${summaryY + 44}" fill="${p.muted}" font-family="${FONT_MONO}" font-size="12.5" dominant-baseline="hanging">${escapeXml(`${copy.rideDate}: ${linkedRide.ride.travelDate}   ·   ${copy.rideTrain}: ${trainText}   ·   ${copy.rideFare}: ${fareText}`)}</text>`,
+    `  <text x="${marginX + 20}" y="${summaryY + 68}" fill="${p.muted}" font-family="${FONT_SANS}" font-size="11" dominant-baseline="hanging">${escapeXml(copy.honestyFooter)}</text>`,
     `  <rect x="0" y="${h - watermarkBandHeight}" width="${w}" height="${watermarkBandHeight}" fill="${p.watermarkBg}" />`,
     `  <text x="${w / 2}" y="${h - watermarkBandHeight / 2}" fill="${p.watermarkText}" font-family="${FONT_MONO}" font-size="18" font-weight="700" letter-spacing="0.18em" text-anchor="middle" dominant-baseline="central">${escapeXml(COMMEMORATIVE_WATERMARK)}</text>`,
     `</svg>`,

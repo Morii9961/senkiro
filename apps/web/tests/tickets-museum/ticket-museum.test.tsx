@@ -111,6 +111,6 @@ describe('TicketMuseum component & W0 callback integration', () => {
     fireEvent.click(screen.getByRole('button', { name: '下载海报 SVG' }));
     await waitFor(() => expect(exports).toHaveLength(1));
     expect(exports[0]?.width).toBe(1080);
-    expect(exports[0]?.height).toBe(1520);
+    expect(exports[0]?.height).toBe(1380);
   });
 });
