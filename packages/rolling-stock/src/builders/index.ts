@@ -287,10 +287,20 @@ function buildJr281Haruka(item: RollingStockCatalogItem, lod: LodLevel): Group {
     materials.accentSecondary,
   );
 
-  // Wraparound smoked windscreen & sloped cab nose
-  const noseVisor = new BoxGeometry(2.05, 0.72, 2.52);
-  addPart(group, 'HarukaCabGlass', noseVisor, materials.glass, [8.4, 2.58, 0], [0, 0, -0.46]);
-  addCabLamps(group, 10.18, 1.48, 1.32, 0.75, materials, lod, -0.32);
+  // Wraparound smoked windscreen flush-fitted +3.5cm proud on the nose slope (no protruding side corners)
+  const visorStations: HullStation[] = [
+    { x: 6.45, halfWidth: 1.24, yBottom: 2.45, yTop: 3.31, roofCrown: 0.27, cheekSlope: 0.25 },
+    { x: 8.45, halfWidth: 1.12, yBottom: 2.15, yTop: 3.09, roofCrown: 0.25, cheekSlope: 0.25 },
+    { x: 9.45, halfWidth: 0.92, yBottom: 1.95, yTop: 2.66, roofCrown: 0.19, cheekSlope: 0.22 },
+  ];
+  addPart(
+    group,
+    'HarukaCabGlass',
+    createLoftedHullGeometry(visorStations, detailed),
+    materials.glass,
+    [0, 0, 0],
+  );
+  addCabLamps(group, 10.05, 1.44, 1.28, 0.64, materials, lod, -0.32);
 
   addDoorsAndWindows(group, lod, {
     xStart: -9.8,
@@ -369,17 +379,20 @@ function buildKintetsu80000Hinotori(item: RollingStockCatalogItem, lod: LodLevel
     [0, 0, -0.3],
   );
 
-  // Panoramic high-decker cab & side wrap windows
-  const panoramicCab = new BoxGeometry(1.75, 0.92, 2.48);
+  // Panoramic high-decker cab & side wrap windows flush +3.5cm proud on the crimson nose
+  const panoramicStations: HullStation[] = [
+    { x: 7.45, halfWidth: 1.18, yBottom: 2.55, yTop: 3.71, roofCrown: 0.28, cheekSlope: 0.25 },
+    { x: 9.15, halfWidth: 1.06, yBottom: 2.38, yTop: 3.4, roofCrown: 0.24, cheekSlope: 0.25 },
+    { x: 10.05, halfWidth: 0.86, yBottom: 2.18, yTop: 2.84, roofCrown: 0.18, cheekSlope: 0.22 },
+  ];
   addPart(
     group,
     'HinotoriPanoramicGlass',
-    panoramicCab,
+    createLoftedHullGeometry(panoramicStations, detailed),
     materials.glass,
-    [9.18, 2.86, 0],
-    [0, 0, -0.48],
+    [0, 0, 0],
   );
-  addCabLamps(group, 10.52, 1.54, 1.38, 0.78, materials, lod, -0.25);
+  addCabLamps(group, 10.38, 1.54, 1.38, 0.72, materials, lod, -0.25);
 
   addDoorsAndWindows(group, lod, {
     xStart: -9.8,
@@ -439,17 +452,17 @@ function buildShinkansenN700s(item: RollingStockCatalogItem, lod: LodLevel): Gro
     [0, 0, 0],
   );
 
-  // Dual Supreme Wing side cheek ridges on the nose
+  // Dual Supreme Wing subtle side ridges flush along the upper nose shoulders
   if (lod !== 'low') {
     for (const [idx, side] of [-1, 1].entries()) {
-      const wing = new BoxGeometry(6.2, 0.24, 0.26);
+      const wing = new BoxGeometry(4.4, 0.14, 0.18);
       addPart(
         group,
         `SupremeWingRidge_${idx}`,
         wing,
         materials.body,
-        [8.2, 1.98, side * 1.15],
-        [0, side * -0.14, -0.2],
+        [7.4, 2.28, side * 1.05],
+        [0, side * -0.1, -0.24],
       );
     }
   }
@@ -458,8 +471,8 @@ function buildShinkansenN700s(item: RollingStockCatalogItem, lod: LodLevel): Gro
   addSymmetricStripe(
     group,
     'BlueStripeMain',
-    -3.4,
-    19.6,
+    -4.2,
+    17.8,
     1.68,
     0.19,
     1.68,
@@ -468,20 +481,46 @@ function buildShinkansenN700s(item: RollingStockCatalogItem, lod: LodLevel): Gro
   addSymmetricStripe(
     group,
     'BlueStripeSub',
-    -3.4,
-    19.6,
+    -4.2,
+    17.8,
     1.46,
     0.07,
     1.68,
     materials.accentSecondary,
   );
-  // Swept nose stripe segment
-  addSymmetricStripe(group, 'NoseBlueSweep', 8.3, 4.4, 1.56, 0.15, 1.38, materials.accentPrimary);
+  // Swept nose stripe conforming along the nose sides
+  const noseStripeMain = new BoxGeometry(5.8, 0.15, 0.03);
+  addPart(
+    group,
+    'NoseBlueSweep_L',
+    noseStripeMain,
+    materials.accentPrimary,
+    [7.3, 1.61, -1.46],
+    [0, 0.11, -0.05],
+  );
+  addPart(
+    group,
+    'NoseBlueSweep_R',
+    noseStripeMain.clone(),
+    materials.accentPrimary,
+    [7.3, 1.61, 1.46],
+    [0, -0.11, -0.05],
+  );
 
-  // Recessed cockpit canopy
-  const cockpit = new BoxGeometry(1.9, 0.48, 1.85);
-  addPart(group, 'N700S_CockpitGlass', cockpit, materials.glass, [7.9, 2.66, 0], [0, 0, -0.34]);
-  addCabLamps(group, 11.4, 1.88, 1.72, 0.92, materials, lod, -0.22);
+  // Recessed aerodynamic cockpit canopy proud +4cm on the nose slope
+  const canopyStations: HullStation[] = [
+    { x: 6.45, halfWidth: 0.9, yBottom: 2.62, yTop: 3.04, roofCrown: 0.34, cheekSlope: 0.2 },
+    { x: 8.05, halfWidth: 0.78, yBottom: 2.34, yTop: 2.74, roofCrown: 0.31, cheekSlope: 0.18 },
+    { x: 9.15, halfWidth: 0.64, yBottom: 2.1, yTop: 2.54, roofCrown: 0.28, cheekSlope: 0.14 },
+  ];
+  addPart(
+    group,
+    'N700S_CockpitGlass',
+    createLoftedHullGeometry(canopyStations, detailed),
+    materials.glass,
+    [0, 0, 0],
+  );
+  addCabLamps(group, 11.2, 1.88, 1.72, 0.84, materials, lod, -0.22);
 
   // Shinkansen small side windows (lower height than commuter EMUs)
   addDoorsAndWindows(group, lod, {

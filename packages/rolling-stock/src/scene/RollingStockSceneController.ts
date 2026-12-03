@@ -418,24 +418,58 @@ export class RollingStockSceneController {
     const vFovRad = (this.camera.fov * Math.PI) / 180;
     const hFovRad = 2 * Math.atan(Math.tan(vFovRad / 2) * aspect);
 
-    // Project car bounding box width & height onto the 3/4 view plane so nothing ever clips.
     const projectedHalfWidth =
-      (size.x * Math.abs(VIEW_DIRECTION.z) + size.z * Math.abs(VIEW_DIRECTION.x)) * 0.54;
-    const projectedHalfHeight = size.y * 0.62 + projectedHalfWidth * 0.18;
+      (size.x * Math.abs(VIEW_DIRECTION.z) + size.z * Math.abs(VIEW_DIRECTION.x)) * 0.56;
+    const projectedHalfHeight = size.y * 0.65 + projectedHalfWidth * 0.22;
 
-    const distForWidth = projectedHalfWidth / Math.max(0.08, Math.tan(hFovRad / 2) * 0.84);
-    const distForHeight = projectedHalfHeight / Math.max(0.08, Math.tan(vFovRad / 2) * 0.78);
-    this.baseDistance = Math.max(16, distForWidth, distForHeight);
-
-    const multiplier =
-      preset === 'far' ? 2.15 : preset === 'mid' ? 1.38 : preset === 'near' ? 0.72 : 1.04;
-    const distance = this.baseDistance * multiplier;
-    this.currentDistance = distance;
+    const distForWidth = projectedHalfWidth / Math.max(0.08, Math.tan(hFovRad / 2) * 0.72);
+    const distForHeight = projectedHalfHeight / Math.max(0.08, Math.tan(vFovRad / 2) * 0.68);
+    let fitDistance = Math.max(20, distForWidth, distForHeight);
 
     const target =
       preset === 'near'
-        ? new Vector3(center.x + size.x * 0.28, center.y + 0.15, 0)
-        : new Vector3(center.x + 0.4, center.y - 0.1, 0);
+        ? new Vector3(center.x + size.x * 0.1, center.y + 0.1, 0)
+        : new Vector3(center.x, center.y, 0);
+
+    // Iteratively fit showcase/mid/far so all 8 bounding-box corners stay strictly inside [0.09..0.91]
+    if (preset !== 'near') {
+      const { min, max } = this.vehicleBounds;
+      const corners = [
+        new Vector3(min.x, min.y, min.z),
+        new Vector3(min.x, min.y, max.z),
+        new Vector3(min.x, max.y, min.z),
+        new Vector3(min.x, max.y, max.z),
+        new Vector3(max.x, min.y, min.z),
+        new Vector3(max.x, min.y, max.z),
+        new Vector3(max.x, max.y, min.z),
+        new Vector3(max.x, max.y, max.z),
+      ];
+      for (let attempt = 0; attempt < 16; attempt += 1) {
+        this.camera.position.copy(target).addScaledVector(VIEW_DIRECTION, fitDistance);
+        this.camera.lookAt(target);
+        this.camera.updateMatrixWorld(true);
+        let fits = true;
+        for (const corner of corners) {
+          const p = corner.clone().project(this.camera);
+          const sx = (p.x + 1) * 0.5;
+          const sy = (1 - p.y) * 0.5;
+          if (sx < 0.09 || sx > 0.91 || sy < 0.09 || sy > 0.91) {
+            fits = false;
+            break;
+          }
+        }
+        if (fits) {
+          break;
+        }
+        fitDistance *= 1.08;
+      }
+    }
+
+    this.baseDistance = fitDistance;
+    const multiplier =
+      preset === 'far' ? 1.85 : preset === 'mid' ? 1.28 : preset === 'near' ? 0.82 : 1.0;
+    const distance = this.baseDistance * multiplier;
+    this.currentDistance = distance;
 
     this.controls.target.copy(target);
     this.camera.position.copy(target).addScaledVector(VIEW_DIRECTION, distance);
