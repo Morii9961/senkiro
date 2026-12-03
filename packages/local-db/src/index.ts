@@ -1,5 +1,5 @@
 export type { JourneyBackup, StoredStationVisit } from './backup.ts';
-export { createJourneyDb } from './db.ts';
+export { createJourneyDb, type JourneyDb } from './db.ts';
 export { initializeJourneySchema, JOURNEY_DDL, SCHEMA_VERSION } from './ddl.ts';
 export type {
   ExpoSqliteDriverContract,
@@ -10,6 +10,7 @@ export type {
   WebPersistenceFallbackReason,
   WebPersistenceMode,
 } from './driver.ts';
+export { appendSyncOperation, readHlc } from './hlc.ts';
 export {
   type JourneyFootprint,
   JourneyRepository,
@@ -17,4 +18,10 @@ export {
   type RecordRideInput,
   type StationMunicipality,
 } from './repository.ts';
+export {
+  prepareRideFacts,
+  readRideFacts,
+  refreshMunicipalityVisits,
+  writeRideFacts,
+} from './ride-facts.ts';
 export * from './schema.ts';
