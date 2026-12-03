@@ -96,12 +96,12 @@ export function createManagedDriver<M extends LocalDbPersistenceMode>(
     exportSQLite: () => withConnection(() => transport.exportSQLite()),
     ...(inspectSQLite && {
       inspectSQLite(bytes: Uint8Array) {
-        const snapshot = bytes.slice();
+        const snapshot = Uint8Array.from(bytes);
         return withConnection(() => inspectSQLite(snapshot));
       },
     }),
     importSQLite(bytes) {
-      const snapshot = bytes.slice();
+      const snapshot = Uint8Array.from(bytes);
       return withConnection(() => transport.importSQLite(snapshot));
     },
     close() {
