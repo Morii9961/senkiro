@@ -1,13 +1,13 @@
 /**
- * Browser acceptance for Exit Gates 0, 1 and 2. Runs the production
+ * Browser acceptance for Exit Gates 0–3. Runs the production
  * build under `vite preview` (COOP/COEP and `/tiles/*.pmtiles` from vite.config.ts) on a
  * dedicated port.
  *
  * Projects:
  * - `chromium`: every spec, hardware GPU when there is one (SwiftShader fallback allowed).
- * - `chromium-software`: Exit Gates 1–2 `@render` tests with the hardware GPU disabled, WebGL
+ * - `chromium-software`: Exit Gates 1–3 `@render` tests with the hardware GPU disabled, WebGL
  *   drawn by SwiftShader (software rendering path).
- * - `firefox`, `webkit`: Exit Gates 1–2 `@cross` tests, only when Playwright's own Firefox /
+ * - `firefox`, `webkit`: Exit Gates 1–3 `@cross` tests, only when Playwright's own Firefox /
  *   WebKit builds are installed. Missing browsers are reported, never faked.
  *
  * Browser lookup for Chromium: `SENKIRO_CHROMIUM`, then Playwright's own Chromium, then a
@@ -46,7 +46,7 @@ if (executablePath === undefined) {
   );
 }
 
-const EXIT_GATES = /exit-gate-[12]\.spec\.ts$/;
+const EXIT_GATES = /exit-gate-[123]\.spec\.ts$/;
 
 const crossBrowsers: Project[] = [];
 const missing: string[] = [];
@@ -87,9 +87,11 @@ export default defineConfig({
   projects: [
     {
       name: 'chromium',
-      ...(process.env.SENKIRO_CAPTURE_P2_W2 === '1'
-        ? { testMatch: /exit-gate-2\.capture\.ts$/ }
-        : {}),
+      ...(process.env.SENKIRO_CAPTURE_P3_W2 === '1'
+        ? { testMatch: /exit-gate-3\.capture\.ts$/ }
+        : process.env.SENKIRO_CAPTURE_P2_W2 === '1'
+          ? { testMatch: /exit-gate-2\.capture\.ts$/ }
+          : {}),
       use: {
         launchOptions: {
           executablePath,
