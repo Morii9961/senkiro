@@ -327,6 +327,72 @@ function PreviewApp() {
         />
       ) : null}
 
+      {scene === 'review-drafts' ? (
+        <JourneyWorkspace
+          snapshot={snapshot}
+          trackGraph={kansaiTrackGraph}
+          vehicles={ROLLING_STOCK_CATALOG}
+          lang={lang}
+          initialRouteDrafts={{
+            travelDate: '2026-12-03',
+            drafts: [
+              {
+                travelDate: '2026-12-03',
+                originStationId: 'sk:station:kansai:hankyu-ksj-006010',
+                destinationStationId: 'sk:station:kansai:hankyu-ksj-005967',
+                segmentIds: [
+                  'sk:segment:kansai:hankyu-arashiyama-hankyu-ksj-005967-hankyu-ksj-006010',
+                ],
+                lineId: 'sk:line:kansai:hankyu-arashiyama',
+                vehicleSeriesId: null,
+                trainNumber: 'A1205',
+                farePaidYen: 170,
+                notes: null,
+                externalIds: {},
+                names: { ja: '嵐山線', ja_kana: null, zh: '岚山线', en: 'Arashiyama Line' },
+                provenance: {
+                  sourceIds: ['sk:source:hankyu:timetable'],
+                  dataNature: 'derived',
+                  lastVerifiedAt: '2026-12-01',
+                },
+                validFrom: '2026-01-01',
+                validTo: null,
+              },
+              {
+                travelDate: '2026-12-03',
+                originStationId: 'sk:station:kansai:hankyu-ksj-006010',
+                destinationStationId: 'sk:station:kansai:hankyu-ksj-005967',
+                segmentIds: [
+                  'sk:segment:kansai:hankyu-arashiyama-hankyu-ksj-005967-hankyu-ksj-006010',
+                ],
+                lineId: 'sk:line:kansai:hankyu-arashiyama',
+                vehicleSeriesId: null,
+                trainNumber: 'SYN-01',
+                farePaidYen: 170,
+                notes: null,
+                externalIds: {},
+                names: { ja: '合成候補', ja_kana: null, zh: '合成方案', en: 'Synthetic' },
+                provenance: {
+                  sourceIds: ['sk:source:synthetic:demo'],
+                  dataNature: 'synthetic',
+                  lastVerifiedAt: null,
+                },
+                validFrom: null,
+                validTo: null,
+              },
+            ],
+            skipped: [{ legId: 'leg-kintetsu-through-3', reason: 'missing-segments' }],
+          }}
+          callbacks={{
+            confirmRides: async () => ({ ok: true, value: { rideIds: [] } }),
+            editRide: async () => ({ ok: true, value: { rideIds: [] } }),
+            undoRide: async () => ({ ok: true, value: { rideIds: [] } }),
+            deleteRide: async () => ({ ok: true, value: { rideIds: [] } }),
+          }}
+          onRefresh={() => {}}
+        />
+      ) : null}
+
       {scene === 'vehicle-detail' && seriesItem ? (
         <VehicleDetailPanel
           series={seriesItem}

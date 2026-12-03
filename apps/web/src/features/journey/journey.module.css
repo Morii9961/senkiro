@@ -458,6 +458,39 @@
   gap: 8px;
 }
 
+.reviewBadges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.provenanceTag {
+  padding: 2px 8px;
+  border-radius: var(--sk-radius-sm, 4px);
+  font-size: var(--sk-text-xs, 0.75rem);
+  background: var(--sk-color-surface-sunken, #ebe7dd);
+  color: var(--sk-color-text-muted, #4f5662);
+  border: 1px solid var(--sk-color-hairline, rgb(35 39 46 / 0.14));
+}
+
+.syntheticBadge {
+  padding: 2px 8px;
+  border-radius: var(--sk-radius-sm, 4px);
+  font-size: var(--sk-text-xs, 0.75rem);
+  font-weight: 600;
+  background: var(--sk-color-accent-soft, rgb(184 67 42 / 0.14));
+  color: var(--sk-color-accent, #b8432a);
+  border: 1px solid var(--sk-color-accent, #b8432a);
+}
+
+.reviewEndpoints {
+  font-size: var(--sk-text-sm, 0.8125rem);
+  font-weight: 600;
+  color: var(--sk-color-text, #23272e);
+  overflow-wrap: anywhere;
+}
+
 .reviewLegBody {
   display: grid;
   gap: 8px;

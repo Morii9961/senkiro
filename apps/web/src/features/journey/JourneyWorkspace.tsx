@@ -73,6 +73,9 @@ export function JourneyWorkspace({
       setComposerOpen(false);
       setRouteDrafts(null);
       return true;
+    } catch {
+      setErrorBanner(m.failures.STORAGE_FAILURE);
+      return false;
     } finally {
       setBusy(false);
     }
@@ -91,6 +94,9 @@ export function JourneyWorkspace({
       setEditingEntry(null);
       setComposerOpen(false);
       return true;
+    } catch {
+      setErrorBanner(m.failures.STORAGE_FAILURE);
+      return false;
     } finally {
       setBusy(false);
     }
@@ -106,6 +112,8 @@ export function JourneyWorkspace({
         return;
       }
       await onRefresh();
+    } catch {
+      setErrorBanner(m.failures.STORAGE_FAILURE);
     } finally {
       setBusy(false);
     }
@@ -121,6 +129,8 @@ export function JourneyWorkspace({
         return;
       }
       await onRefresh();
+    } catch {
+      setErrorBanner(m.failures.STORAGE_FAILURE);
     } finally {
       setBusy(false);
     }
@@ -166,6 +176,12 @@ export function JourneyWorkspace({
           initialRouteDrafts={routeDrafts}
           onConfirmRides={handleConfirmRides}
           onSaveEdit={handleSaveEdit}
+          onSwitchToManual={() => {
+            setRouteDrafts(null);
+            setEditingEntry(null);
+            setErrorBanner(null);
+            setComposerOpen(true);
+          }}
           onCancel={() => {
             setComposerOpen(false);
             setEditingEntry(null);

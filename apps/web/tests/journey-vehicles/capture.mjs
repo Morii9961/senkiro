@@ -163,6 +163,34 @@ const EXTRA_CHECKS = [
     query: 'scene=vehicle-showcase&series=sk:vehicle:jp:hankyu-9300&preset=showcase&lod=high',
     expect3d: true,
   },
+  {
+    id: 'review-drafts-r1',
+    theme: 'light',
+    viewport: { width: 1440, height: 900 },
+    query: 'scene=review-drafts',
+    expect3d: false,
+  },
+  {
+    id: 'review-drafts-r1',
+    theme: 'dark',
+    viewport: { width: 1440, height: 900 },
+    query: 'scene=review-drafts',
+    expect3d: false,
+  },
+  {
+    id: 'review-drafts-r1-mobile',
+    theme: 'light',
+    viewport: { width: 390, height: 844 },
+    query: 'scene=review-drafts',
+    expect3d: false,
+  },
+  {
+    id: 'review-drafts-r1-mobile',
+    theme: 'dark',
+    viewport: { width: 390, height: 844 },
+    query: 'scene=review-drafts',
+    expect3d: false,
+  },
 ];
 
 const port = Number(process.env.SENKIRO_P3_S3_PORT ?? 27541);

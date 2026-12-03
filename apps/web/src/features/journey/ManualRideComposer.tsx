@@ -15,12 +15,15 @@ import { JOURNEY_MESSAGES } from './journey-messages.ts';
 import {
   allocateConfirmationSession,
   analyzeSegmentSelection,
+  buildEditedRideLeg,
   buildManualRideLeg,
-  type ConfirmationSession,
+  buildReviewedRideLeg,
+  computeConfirmationContentFingerprint,
   draftsToReviewLegs,
   isValidIsoDate,
   listLineOrderedSegments,
   type ReviewLegItem,
+  stampConfirmationInput,
   type TravelDirection,
 } from './manual-segment-builder.ts';
 
@@ -38,6 +41,7 @@ export interface ManualRideComposerProps {
   } | null;
   readonly onConfirmRides: (input: ConfirmJourneyRidesInput) => Promise<boolean>;
   readonly onSaveEdit: (input: JourneyRideInput) => Promise<boolean>;
+  readonly onSwitchToManual?: () => void;
   readonly onCancel: () => void;
 }
 
@@ -61,6 +65,7 @@ export function ManualRideComposer({
   initialRouteDrafts = null,
   onConfirmRides,
   onSaveEdit,
+  onSwitchToManual,
   onCancel,
 }: ManualRideComposerProps) {
   const m = JOURNEY_MESSAGES[lang].composer;
@@ -82,6 +87,7 @@ export function ManualRideComposer({
   const [direction, setDirection] = useState<TravelDirection>(
     editingEntry?.segments[0]?.direction === 'reverse' ? 'reverse' : 'forward',
   );
+  const [routeGeometryEdited, setRouteGeometryEdited] = useState(false);
   const [fareText, setFareText] = useState(
     editingEntry?.ride.farePaidYen !== undefined && editingEntry.ride.farePaidYen !== null
       ? String(editingEntry.ride.farePaidYen)
@@ -92,6 +98,7 @@ export function ManualRideComposer({
   );
   const [notes, setNotes] = useState(editingEntry?.ride.notes ?? '');
   const [validationError, setValidationError] = useState<string | null>(null);
+  const [legErrors, setLegErrors] = useState<Record<string, string>>({});
 
   // Route multi-leg review + missing-segments backfill state
   const [reviewLegs, setReviewLegs] = useState<ReviewLegItem[]>(() =>
@@ -101,8 +108,12 @@ export function ManualRideComposer({
   );
   const [backfillTargetKey, setBackfillTargetKey] = useState<string | null>(null);
 
-  // Double-click and retry safety: keep one confirmation session per confirmation attempt
-  const sessionRef = useRef<ConfirmationSession | null>(null);
+  // Double-click and retry safety: cache the exact stamped payload by logical content fingerprint
+  // so retrying after a lost receipt submits the exact same confirmationKey, rideIds & timestamps.
+  const pendingConfirmRef = useRef<{
+    fingerprint: string;
+    input: ConfirmJourneyRidesInput;
+  } | null>(null);
   const submittingRef = useRef(false);
 
   const orderedLineSegments = useMemo(
@@ -111,8 +122,8 @@ export function ManualRideComposer({
   );
 
   const analysis = useMemo(
-    () => analyzeSegmentSelection(trackGraph, selectedSegmentIds, direction),
-    [trackGraph, selectedSegmentIds, direction],
+    () => analyzeSegmentSelection(trackGraph, selectedSegmentIds, direction, selectedLineId),
+    [trackGraph, selectedSegmentIds, direction, selectedLineId],
   );
 
   const parseFare = (): { ok: true; value: number | null } | { ok: false } => {
@@ -128,6 +139,7 @@ export function ManualRideComposer({
 
   const toggleSegment = (segId: SkId<'segment'>) => {
     setValidationError(null);
+    setRouteGeometryEdited(true);
     setSelectedSegmentIds((prev) =>
       prev.includes(segId) ? prev.filter((id) => id !== segId) : [...prev, segId],
     );
@@ -136,7 +148,35 @@ export function ManualRideComposer({
   const handleLineChange = (nextLineId: SkId<'line'>) => {
     setSelectedLineId(nextLineId);
     setSelectedSegmentIds([]);
+    setRouteGeometryEdited(true);
     setValidationError(null);
+  };
+
+  const executeAtomicConfirmation = async (templateLegs: readonly JourneyRideInput[]) => {
+    if (templateLegs.length === 0) {
+      setValidationError(m.allSkippedWarning);
+      return;
+    }
+    const fingerprint = computeConfirmationContentFingerprint(travelDate, templateLegs);
+    let payload: ConfirmJourneyRidesInput;
+    if (pendingConfirmRef.current?.fingerprint === fingerprint) {
+      payload = pendingConfirmRef.current.input;
+    } else {
+      const session = allocateConfirmationSession(templateLegs.length);
+      const nowIso = new Date().toISOString();
+      payload = stampConfirmationInput(session, travelDate, templateLegs, nowIso);
+      pendingConfirmRef.current = { fingerprint, input: payload };
+    }
+
+    submittingRef.current = true;
+    try {
+      const ok = await onConfirmRides(payload);
+      if (ok) {
+        pendingConfirmRef.current = null;
+      }
+    } finally {
+      submittingRef.current = false;
+    }
   };
 
   const submitManualOrSplit = async (splitChains: boolean) => {
@@ -153,7 +193,7 @@ export function ManualRideComposer({
       setValidationError(m.invalidFareError);
       return;
     }
-    if (selectedSegmentIds.length === 0) {
+    if ((!isEditing || routeGeometryEdited) && selectedSegmentIds.length === 0) {
       setValidationError(m.emptySegmentsError);
       return;
     }
@@ -161,9 +201,10 @@ export function ManualRideComposer({
     const chosenVehicle = vehicleSeriesId ? (vehicleSeriesId as SkId<'vehicle'>) : null;
 
     if (isEditing && editingEntry) {
-      const built = buildManualRideLeg({
+      const built = buildEditedRideLeg({
         graph: trackGraph,
-        rideId: editingEntry.ride.id,
+        existingEntry: editingEntry,
+        routeGeometryEdited,
         travelDate,
         selectedSegmentIds,
         direction,
@@ -171,13 +212,12 @@ export function ManualRideComposer({
         vehicleSeriesId: chosenVehicle,
         farePaidYen: parsedFare.value,
         notes,
-        existingRide: editingEntry.ride,
       });
       if (!built.ok) {
         setValidationError(
           built.reason === 'non-contiguous'
             ? formatTemplate(m.nonContiguousWarning, { chains: String(analysis.chains.length) })
-            : m.emptySegmentsError,
+            : m.reasonLabels[built.reason],
         );
         return;
       }
@@ -201,20 +241,18 @@ export function ManualRideComposer({
       ? [analysis.orderedSegments.map((s) => s.id)]
       : analysis.chains.map((chain) => chain.map((s) => s.id));
 
-    if (!sessionRef.current || sessionRef.current.rideIds.length !== chainsToSubmit.length) {
-      sessionRef.current = allocateConfirmationSession(chainsToSubmit.length);
+    if (chainsToSubmit.length === 0) {
+      setValidationError(m.emptySegmentsError);
+      return;
     }
-    const session = sessionRef.current;
 
-    const legs: JourneyRideInput[] = [];
+    const templateRideId = 'sk:ride:kansai:template' as SkId<'ride'>;
+    const templateTimestamp = '1970-01-01T00:00:00.000Z';
+    const templateLegs: JourneyRideInput[] = [];
     for (const [idx, segIds] of chainsToSubmit.entries()) {
-      const rideId = session.rideIds[idx];
-      if (!rideId) {
-        continue;
-      }
       const built = buildManualRideLeg({
         graph: trackGraph,
-        rideId,
+        rideId: templateRideId,
         travelDate,
         selectedSegmentIds: segIds,
         direction,
@@ -222,30 +260,22 @@ export function ManualRideComposer({
         vehicleSeriesId: chosenVehicle,
         farePaidYen: idx === 0 ? parsedFare.value : null,
         notes,
+        timestamp: templateTimestamp,
       });
-      if (built.ok) {
-        legs.push(built.input);
+      if (!built.ok) {
+        setValidationError(
+          formatTemplate(m.legErrorSummary, {
+            index: String(idx + 1),
+            label: lineLabel(trackGraph, selectedLineId, lang),
+            reason: m.reasonLabels[built.reason],
+          }),
+        );
+        return;
       }
+      templateLegs.push(built.input);
     }
 
-    const firstLeg = legs[0];
-    if (!firstLeg) {
-      setValidationError(m.emptySegmentsError);
-      return;
-    }
-    submittingRef.current = true;
-    try {
-      const ok = await onConfirmRides({
-        confirmationKey: session.confirmationKey,
-        travelDate,
-        legs: [firstLeg, ...legs.slice(1)],
-      });
-      if (ok) {
-        sessionRef.current = null;
-      }
-    } finally {
-      submittingRef.current = false;
-    }
+    await executeAtomicConfirmation(templateLegs);
   };
 
   const applyBackfillToLeg = () => {
@@ -259,6 +289,8 @@ export function ManualRideComposer({
           ? {
               ...leg,
               include: true,
+              originStationId: analysis.originStationId,
+              destinationStationId: analysis.destinationStationId,
               lineId: selectedLineId,
               segmentIds: analysis.orderedSegments.map((s) => s.id),
               direction,
@@ -266,6 +298,11 @@ export function ManualRideComposer({
           : leg,
       ),
     );
+    setLegErrors((prev) => {
+      const next = { ...prev };
+      delete next[backfillTargetKey];
+      return next;
+    });
     setBackfillTargetKey(null);
     setSelectedSegmentIds([]);
     setValidationError(null);
@@ -276,67 +313,64 @@ export function ManualRideComposer({
       return;
     }
     setValidationError(null);
+    setLegErrors({});
     if (!isValidIsoDate(travelDate)) {
       setValidationError(m.invalidDateError);
       return;
     }
-    const activeLegs = reviewLegs.filter((leg) => leg.include && leg.segmentIds.length > 0);
-    if (activeLegs.length === 0) {
+    const activeEntries = reviewLegs
+      .map((leg, idx) => ({ leg, idx }))
+      .filter(({ leg }) => leg.include);
+    if (activeEntries.length === 0) {
       setValidationError(m.allSkippedWarning);
       return;
     }
 
-    if (!sessionRef.current || sessionRef.current.rideIds.length !== activeLegs.length) {
-      sessionRef.current = allocateConfirmationSession(activeLegs.length);
-    }
-    const session = sessionRef.current;
+    const templateRideId = 'sk:ride:kansai:template' as SkId<'ride'>;
+    const templateTimestamp = '1970-01-01T00:00:00.000Z';
+    const nextLegErrors: Record<string, string> = {};
+    const templateLegs: JourneyRideInput[] = [];
 
-    const builtLegs: JourneyRideInput[] = [];
-    for (const [idx, leg] of activeLegs.entries()) {
-      const rideId = session.rideIds[idx];
-      if (!rideId) {
-        continue;
-      }
-      const res = buildManualRideLeg({
+    for (const { leg, idx } of activeEntries) {
+      const legLine = leg.lineId ? trackGraph.lines.find((l) => l.id === leg.lineId) : undefined;
+      const legName = legLine
+        ? resolveLocalizedName(legLine.names, lang).text
+        : (leg.legId ?? `Leg ${idx + 1}`);
+      const legLabel =
+        leg.originStationId && leg.destinationStationId
+          ? `${legName} · ${stationLabel(trackGraph, leg.originStationId, lang)} → ${stationLabel(trackGraph, leg.destinationStationId, lang)}`
+          : legName;
+
+      const built = buildReviewedRideLeg({
         graph: trackGraph,
-        rideId,
+        rideId: templateRideId,
         travelDate,
-        selectedSegmentIds: leg.segmentIds,
-        direction: leg.direction,
-        primaryLineId: leg.lineId,
-        vehicleSeriesId: leg.vehicleSeriesId,
-        trainNumber: leg.trainNumber,
-        farePaidYen: leg.farePaidYen,
-        notes: leg.notes,
+        leg,
+        timestamp: templateTimestamp,
       });
-      if (res.ok) {
-        builtLegs.push(res.input);
+      if (!built.ok) {
+        nextLegErrors[leg.key] = formatTemplate(m.legErrorSummary, {
+          index: String(idx + 1),
+          label: legLabel,
+          reason: m.reasonLabels[built.reason],
+        });
+      } else {
+        templateLegs.push(built.input);
       }
     }
 
-    const first = builtLegs[0];
-    if (!first) {
-      setValidationError(m.allSkippedWarning);
+    if (Object.keys(nextLegErrors).length > 0 || templateLegs.length !== activeEntries.length) {
+      setLegErrors(nextLegErrors);
+      const firstErr = Object.values(nextLegErrors)[0];
+      setValidationError(firstErr ?? m.allSkippedWarning);
       return;
     }
-    submittingRef.current = true;
-    try {
-      const ok = await onConfirmRides({
-        confirmationKey: session.confirmationKey,
-        travelDate,
-        legs: [first, ...builtLegs.slice(1)],
-      });
-      if (ok) {
-        sessionRef.current = null;
-      }
-    } finally {
-      submittingRef.current = false;
-    }
+
+    await executeAtomicConfirmation(templateLegs);
   };
 
-  const activeReviewLegCount = reviewLegs.filter(
-    (leg) => leg.include && leg.segmentIds.length > 0,
-  ).length;
+  const activeReviewLegCount = reviewLegs.filter((leg) => leg.include && !leg.isSynthetic).length;
+  const hasSyntheticDrafts = reviewLegs.some((leg) => leg.isSynthetic);
 
   return (
     <section className={styles.composerCard} data-manual-composer="">
@@ -348,7 +382,13 @@ export function ManualRideComposer({
               ? JOURNEY_MESSAGES[lang].reviewDraftsTitle
               : JOURNEY_MESSAGES[lang].addManualRide}
         </h3>
-        <span className={styles.provenanceBadge}>{m.selfReportedNotice}</span>
+        <span className={styles.provenanceBadge}>
+          {isEditing && !routeGeometryEdited
+            ? m.preservingEvidenceNotice
+            : isReviewMode && backfillTargetKey === null
+              ? m.reviewDraftsNotice
+              : m.selfReportedNotice}
+        </span>
       </div>
 
       <div className={styles.formRow}>
@@ -373,6 +413,7 @@ export function ManualRideComposer({
             const legLine = leg.lineId
               ? trackGraph.lines.find((l) => l.id === leg.lineId)
               : undefined;
+            const legErr = legErrors[leg.key];
             return (
               <div key={leg.key} className={styles.reviewLegCard} data-review-leg={leg.key}>
                 <div className={styles.reviewLegHead}>
@@ -382,14 +423,35 @@ export function ManualRideComposer({
                       ? resolveLocalizedName(legLine.names, lang).text
                       : (leg.legId ?? 'Leg')}
                   </strong>
-                  {isMissing ? (
-                    <span className={styles.missingBadge}>{m.missingSegmentsTag}</span>
-                  ) : (
-                    <span className={styles.metaPill}>{leg.segmentIds.length} seg</span>
-                  )}
+                  <div className={styles.reviewBadges}>
+                    <span
+                      className={leg.isSynthetic ? styles.syntheticBadge : styles.provenanceTag}
+                      data-leg-provenance={leg.provenance.dataNature}
+                    >
+                      {leg.isSynthetic
+                        ? m.syntheticBlockedBadge
+                        : m.dataNatureLabels[leg.provenance.dataNature]}
+                    </span>
+                    {isMissing ? (
+                      <span className={styles.missingBadge}>{m.missingSegmentsTag}</span>
+                    ) : (
+                      <span className={styles.metaPill}>{leg.segmentIds.length} seg</span>
+                    )}
+                  </div>
                 </div>
 
-                {isMissing ? (
+                {leg.originStationId && leg.destinationStationId ? (
+                  <div className={styles.reviewEndpoints} data-leg-endpoints={leg.key}>
+                    {stationLabel(trackGraph, leg.originStationId, lang)} →{' '}
+                    {stationLabel(trackGraph, leg.destinationStationId, lang)}
+                  </div>
+                ) : null}
+
+                {leg.isSynthetic ? (
+                  <p className={styles.warningBanner} data-synthetic-warning={leg.key}>
+                    {m.syntheticDisclosure}
+                  </p>
+                ) : isMissing && !leg.include ? (
                   <div className={styles.reviewActions}>
                     <button
                       type="button"
@@ -397,6 +459,7 @@ export function ManualRideComposer({
                       onClick={() => {
                         setBackfillTargetKey(leg.key);
                         setSelectedSegmentIds([]);
+                        setValidationError(null);
                       }}
                     >
                       {m.backfillButton}
@@ -410,15 +473,31 @@ export function ManualRideComposer({
                         type="text"
                         inputMode="numeric"
                         className={styles.input}
-                        value={leg.farePaidYen === null ? '' : String(leg.farePaidYen)}
+                        value={leg.fareInputText}
                         placeholder={m.farePlaceholder}
                         onChange={(e) => {
-                          const raw = e.target.value.trim();
+                          const raw = e.target.value;
+                          const trimmed = raw.trim();
                           const nextFare =
-                            raw === '' ? null : /^\d+$/.test(raw) ? Number(raw) : leg.farePaidYen;
+                            trimmed === ''
+                              ? null
+                              : /^\d+$/.test(trimmed)
+                                ? Number(trimmed)
+                                : Number.NaN;
+                          setLegErrors((prev) => {
+                            if (!prev[leg.key]) {
+                              return prev;
+                            }
+                            const next = { ...prev };
+                            delete next[leg.key];
+                            return next;
+                          });
+                          setValidationError(null);
                           setReviewLegs((prev) =>
                             prev.map((item) =>
-                              item.key === leg.key ? { ...item, farePaidYen: nextFare } : item,
+                              item.key === leg.key
+                                ? { ...item, fareInputText: raw, farePaidYen: nextFare }
+                                : item,
                             ),
                           );
                         }}
@@ -464,6 +543,12 @@ export function ManualRideComposer({
                     </button>
                   </div>
                 )}
+
+                {legErr ? (
+                  <p className={styles.errorBanner} role="alert" data-leg-error={leg.key}>
+                    {legErr}
+                  </p>
+                ) : null}
               </div>
             );
           })}
@@ -489,6 +574,16 @@ export function ManualRideComposer({
             >
               {busy ? m.saving : m.confirmSave}
             </button>
+            {hasSyntheticDrafts && onSwitchToManual ? (
+              <button
+                type="button"
+                className={styles.actionBtn}
+                disabled={busy}
+                onClick={onSwitchToManual}
+              >
+                {m.switchToManual}
+              </button>
+            ) : null}
             <button type="button" className={styles.actionBtn} disabled={busy} onClick={onCancel}>
               {m.cancel}
             </button>
@@ -522,7 +617,10 @@ export function ManualRideComposer({
                   type="button"
                   className={styles.toggleBtn}
                   aria-pressed={direction === 'forward'}
-                  onClick={() => setDirection('forward')}
+                  onClick={() => {
+                    setDirection('forward');
+                    setRouteGeometryEdited(true);
+                  }}
                 >
                   {m.forward}
                 </button>
@@ -530,7 +628,10 @@ export function ManualRideComposer({
                   type="button"
                   className={styles.toggleBtn}
                   aria-pressed={direction === 'reverse'}
-                  onClick={() => setDirection('reverse')}
+                  onClick={() => {
+                    setDirection('reverse');
+                    setRouteGeometryEdited(true);
+                  }}
                 >
                   {m.reverse}
                 </button>
@@ -544,14 +645,20 @@ export function ManualRideComposer({
               <button
                 type="button"
                 className={styles.smallBtn}
-                onClick={() => setSelectedSegmentIds(orderedLineSegments.map((s) => s.id))}
+                onClick={() => {
+                  setSelectedSegmentIds(orderedLineSegments.map((s) => s.id));
+                  setRouteGeometryEdited(true);
+                }}
               >
                 {m.selectAll}
               </button>
               <button
                 type="button"
                 className={styles.smallBtn}
-                onClick={() => setSelectedSegmentIds([])}
+                onClick={() => {
+                  setSelectedSegmentIds([]);
+                  setRouteGeometryEdited(true);
+                }}
               >
                 {m.clearAll}
               </button>
@@ -590,9 +697,11 @@ export function ManualRideComposer({
             <div className={styles.echoRow}>
               <span>{m.originToDest}:</span>
               <strong>
-                {analysis.originStationId && analysis.destinationStationId
-                  ? `${stationLabel(trackGraph, analysis.originStationId, lang)} → ${stationLabel(trackGraph, analysis.destinationStationId, lang)}`
-                  : m.unknownEndpoint}
+                {isEditing && !routeGeometryEdited && editingEntry
+                  ? `${stationLabel(trackGraph, editingEntry.ride.originStationId, lang)} → ${stationLabel(trackGraph, editingEntry.ride.destinationStationId, lang)}`
+                  : analysis.originStationId && analysis.destinationStationId
+                    ? `${stationLabel(trackGraph, analysis.originStationId, lang)} → ${stationLabel(trackGraph, analysis.destinationStationId, lang)}`
+                    : m.unknownEndpoint}
               </strong>
             </div>
             <div className={styles.echoRow}>

@@ -1,4 +1,5 @@
-import type { JourneyFailureCode, Locale } from '@senkiro/contracts';
+import type { DataNature, JourneyFailureCode, Locale } from '@senkiro/contracts';
+import type { BuildRideLegFailureReason } from './manual-segment-builder.ts';
 
 export interface JourneyStrings {
   readonly title: string;
@@ -73,6 +74,14 @@ export interface JourneyStrings {
     readonly saveEdits: string;
     readonly cancel: string;
     readonly selfReportedNotice: string;
+    readonly reviewDraftsNotice: string;
+    readonly preservingEvidenceNotice: string;
+    readonly syntheticBlockedBadge: string;
+    readonly syntheticDisclosure: string;
+    readonly switchToManual: string;
+    readonly legErrorSummary: string;
+    readonly reasonLabels: Readonly<Record<BuildRideLegFailureReason, string>>;
+    readonly dataNatureLabels: Readonly<Record<DataNature, string>>;
   };
   readonly failures: Readonly<Record<JourneyFailureCode, string>>;
 }
@@ -152,6 +161,31 @@ export const JOURNEY_MESSAGES: Readonly<Record<Locale, JourneyStrings>> = {
       saveEdits: '保存修改',
       cancel: '取消',
       selfReportedNotice: '手动录入记录以「用户自述」为来源标记，不冒充运营商核验。',
+      reviewDraftsNotice: '保留各候选腿原始来源与有效期（synthetic 方案禁止入个人实乘）。',
+      preservingEvidenceNotice: '保留原记录来源、有效期、车次与拓扑方向，仅更新修改项。',
+      syntheticBlockedBadge: '合成方案（禁止入个人实乘）',
+      syntheticDisclosure:
+        '来源为 synthetic（合成）的候选方案仅用于演示，不得确认为个人真实乘车记录。',
+      switchToManual: '改用独立手动录入',
+      legErrorSummary: '第 {index} 腿（{label}）无法构造：{reason}。已阻止整批保存。',
+      reasonLabels: {
+        'invalid-date': '乘车日期格式无效（需为 YYYY-MM-DD）',
+        'empty-segments': '缺少有效区段',
+        'unknown-segment': '包含当前目录中不存在的区段 ID',
+        'duplicate-segment': '包含重复的区段 ID',
+        'non-contiguous': '所选区段拓扑不连续',
+        'endpoint-mismatch': '区段序列与指定上下车站不相符',
+        'synthetic-draft': '合成方案（synthetic）不得计入个人实乘统计',
+        'invalid-fare': '实付金额须为非负整数或留空',
+      },
+      dataNatureLabels: {
+        official: '官方时刻',
+        'licensed-third-party': '授权第三方',
+        derived: '路网推导',
+        'manual-verified': '人工核验',
+        synthetic: '合成方案',
+        unknown: '用户自述',
+      },
     },
     failures: {
       INVALID_INPUT: '输入数据校验未通过，未写入任何记录。',
@@ -239,6 +273,33 @@ export const JOURNEY_MESSAGES: Readonly<Record<Locale, JourneyStrings>> = {
       cancel: 'キャンセル',
       selfReportedNotice:
         '手動記録は利用者自己申告として保存され、事業者公式確認とは区別されます。',
+      reviewDraftsNotice: '各候補の元の出典・有効期間を保持します（synthetic は保存不可）。',
+      preservingEvidenceNotice:
+        '元の出典・有効期間・列車番号・進行方向を保持し、編集項目のみ更新します。',
+      syntheticBlockedBadge: '合成データ（個人記録へ保存不可）',
+      syntheticDisclosure:
+        'provenance が synthetic の候補は参考用であり、個人の乗車記録として確定できません。',
+      switchToManual: '独立した手動記録へ切替',
+      legErrorSummary:
+        '第 {index} 区間（{label}）を構築できません：{reason}。一括保存を中止しました。',
+      reasonLabels: {
+        'invalid-date': '有効な YYYY-MM-DD 日付を指定してください',
+        'empty-segments': '有効な区間が選択されていません',
+        'unknown-segment': '現在のカタログに存在しない区間 ID が含まれています',
+        'duplicate-segment': '重複した区間 ID が含まれています',
+        'non-contiguous': '選択区間の接続が連続していません',
+        'endpoint-mismatch': '区間列と指定された乗降駅が一致しません',
+        'synthetic-draft': 'synthetic データは個人統計に計上できません',
+        'invalid-fare': '支払運賃は 0 以上の整数または空欄にしてください',
+      },
+      dataNatureLabels: {
+        official: '公式データ',
+        'licensed-third-party': '許諾済み第三者',
+        derived: '経路推定',
+        'manual-verified': '手動確認',
+        synthetic: '合成候補',
+        unknown: '自己申告',
+      },
     },
     failures: {
       INVALID_INPUT: '入力が不正なため保存されませんでした。',
@@ -327,6 +388,33 @@ export const JOURNEY_MESSAGES: Readonly<Record<Locale, JourneyStrings>> = {
       cancel: 'Cancel',
       selfReportedNotice:
         'Manual entries carry self-reported provenance and never impersonate operator verification.',
+      reviewDraftsNotice:
+        'Preserves each leg provenance and validity (synthetic drafts are blocked).',
+      preservingEvidenceNotice:
+        'Preserves existing provenance, validity, train number and directions; updates edited fields only.',
+      syntheticBlockedBadge: 'Synthetic plan (blocked)',
+      syntheticDisclosure:
+        'Plans with synthetic provenance are demonstration-only and cannot be confirmed as personal rides.',
+      switchToManual: 'Switch to manual entry',
+      legErrorSummary: 'Leg #{index} ({label}) failed: {reason}. Batch save was blocked.',
+      reasonLabels: {
+        'invalid-date': 'Enter a valid YYYY-MM-DD calendar date',
+        'empty-segments': 'No valid segments provided',
+        'unknown-segment': 'Contains segment ID(s) missing from catalog',
+        'duplicate-segment': 'Contains duplicate segment ID(s)',
+        'non-contiguous': 'Selected segments are not topologically contiguous',
+        'endpoint-mismatch': 'Segment sequence does not match origin and destination stations',
+        'synthetic-draft': 'Synthetic proposals cannot enter personal ride history',
+        'invalid-fare': 'Fare must be a non-negative integer or blank',
+      },
+      dataNatureLabels: {
+        official: 'Official',
+        'licensed-third-party': 'Licensed 3rd-party',
+        derived: 'Derived',
+        'manual-verified': 'Manual-verified',
+        synthetic: 'Synthetic',
+        unknown: 'Self-reported',
+      },
     },
     failures: {
       INVALID_INPUT: 'Invalid ride input; nothing was saved.',
