@@ -302,6 +302,6 @@ export interface AppSearchParams {
 - `computeJourneyCoverage(segments, riddenSegmentIds)` 使用当前范围的区段目录，按 ID 去重，与已乘 ID 交集。空目录为 0% 且未完乘。已知营业公里分别加总分子、分母，未知段计入区段分母及 `unknownKmSegments`，已知公里分母为零时 `knownKmRatio` 为 null。历史 `computeLineCoverage` 在任一距离未知时仍返回 `kmRatio: null`。
 - `JourneyAccess.confirmRides` 接收一次确认键、统一乘车日、至少一腿 `JourneyRideInput`。调用方分配稳定 ride ID，原样重试重放同序回执。确认键与原输入冲突、重复腿 ID、乘车日不一致或证据非法时整批失败。编辑保留 ID 和创建时间，撤销以 ride ID 逆转最近一次可撤销操作，删除以 ride ID 定位。每次成功写入原子维护事实、行政区证据及 HLC，失败回执由 `JourneyResult` 表示，无部分成功。找不到记录或撤销历史返回 `NOT_FOUND`。
 - `readJourney` 接收区域、目录版本与日期，可按真实区段的线路和公司过滤。一次读取在同一快照返回合格记录时间轴、覆盖率、四维计数和点亮 ID。合格事实排除合成记录，保留合法的 `unknown` 来源。空范围返回空快照。市区町村、府县按同次乘车的实访证据去重，车辆只计用户明确确认的非空系列 ID。历史区段只通过有来源、有效且唯一的映射关联目录，未匹配的记录仍保留在时间轴。
-- `readTicketCandidate(rideId)` 返回合格乘车及站名输入。不存在、已删除或合成的乘车返回成功 null。适用区域名由票面层依据已核实规则解析。保存和读取 `CommemorativeTicket` 保留固定水印、禁码和稳定 ticket ID，脱离乘车的收藏保留原样，引用为 null。`JourneyPosterInput` 同时携带收藏快照和与统计筛选一致的点亮数据。
+- `readTicketCandidate(rideId)` 返回合格乘车及站名输入。不存在、已删除或合成的乘车返回成功 null。适用区域名由票面层依据已核实规则解析。保存和读取 `CommemorativeTicket` 保留固定水印、禁码和稳定 ticket ID，脱离乘车的收藏保留原样，引用为 null。`JourneyPosterInput` 同时携带已关联的收藏快照和与统计筛选一致的点亮数据，关联 ride 必须仍在同一快照的合格时间轴中。
 - `JourneyBackupPayload` 使用 JSON/CSV 文本或 SQLite 字节。`inspectBackup` 只校验并返回格式和 schema 版本，`restoreBackup` 另需明确确认替换、重新校验并原子恢复。JSON 沿用 `schemaVersion: 1`，SQLite 沿用 v1 六表，CSV v1 须无损表达同六表、引用、日志和空值。所有格式保留原始库内探针，个人查询统一应用合格过滤。备份错误、版本不支持、未确认替换有独立错误码。
 - 行政区 `Municipality` 使用五字符字符串代码、两字符府县码、三语名称、来源和有效期。有效期起点含、终点不含，单一行政区版本不可用于其生效起点以前的归属。政令市以区计数。边界使用经度在前的 GeoJSON Polygon 或 MultiPolygon。关西行政区为独立数据入口，未知或有歧义的站点归属返回 null。

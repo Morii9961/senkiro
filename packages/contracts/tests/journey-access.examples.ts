@@ -5,7 +5,7 @@ import type {
   JourneyPosterInput,
   JourneyQuery,
   SkId,
-} from '../src/index.ts';
+} from '@senkiro/contracts';
 
 export async function nodeConsumer(
   store: JourneyAccess,
@@ -32,6 +32,9 @@ export async function webConsumer(
     return null;
   }
   const id = candidate.value.ride.id;
+  if (!snapshot.value.timeline.some(({ ride }) => ride.id === id)) {
+    return null;
+  }
   const ticket = tickets.value.find((item) => item.rideId === id);
-  return ticket ? { ticket, snapshot: snapshot.value } : null;
+  return ticket ? { ticket: { ...ticket, rideId: id }, snapshot: snapshot.value } : null;
 }

@@ -1,3 +1,4 @@
+import type { AppRegion } from './app-search-params.ts';
 import type { SkId } from './ids.ts';
 import type {
   CommemorativeTicket,
@@ -50,7 +51,7 @@ export type JourneyResult<T> =
   | { ok: false; code: JourneyFailureCode; message: string };
 
 export interface JourneyQuery {
-  region: string;
+  region: AppRegion;
   /** Exact versions of the catalogs selected for the read. */
   trackVersion: string;
   municipalityVersion: string;
@@ -92,14 +93,15 @@ export interface JourneyTicketCandidate {
 }
 
 export interface JourneyPosterInput {
-  /** The ticket may be detached after the corresponding ride is deleted. */
-  ticket: CommemorativeTicket;
+  /** The linked ride must be eligible and present in snapshot.timeline. */
+  ticket: CommemorativeTicket & { rideId: SkId<'ride'> };
   /** Same eligible ride and catalog filter as the poster's statistic and map layers. */
   snapshot: JourneySnapshot;
 }
 
 export type JourneyBackupPayload =
-  | { format: 'json' | 'csv'; text: string }
+  | { format: 'json'; text: string }
+  | { format: 'csv'; text: string }
   | { format: 'sqlite'; bytes: Uint8Array };
 
 export type JourneyBackupFormat = JourneyBackupPayload['format'];
