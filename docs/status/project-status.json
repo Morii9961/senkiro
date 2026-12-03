@@ -2,14 +2,14 @@
   "schema_version": "1.1",
   "project_id": "senkiro.main",
   "project_name": "SENKIRO",
-  "snapshot_at": "2026-12-03T14:56:54+08:00",
+  "snapshot_at": "2026-12-03T18:58:47+08:00",
   "source": {
     "branch": "integration/phase-3",
     "base_main_sha": "8e9f74a",
-    "integration_sha": "8a8341d",
+    "integration_sha": "1155a52",
     "tests_rerun": true,
     "basis": [
-      "项目 dashboard 的 12 包共 976 项。独立指令盤当前轨道对照 Phase 3 调度记录，历史遥测截至 P2-D1 M3.1。",
+      "S3 候选全仓 14 包、1037/1037 项，独立预览重拍 38 张。S2 候选 13 包、1012/1012 项，三浏览器通过，四件下载物零检出。独立指令盤当前轨道对照 Phase 3 调度记录，历史遥测截至 P2-D1 M3.1。",
       "S1 候选全仓 12/12 类型检查与构建，22/22 无缓存测试任务，94 文件、976/976 测试。Chromium 既有 SQLite/OPFS 探针 3/3。",
       "W0 合并候选 11/11 typecheck 与 build，21/21 无缓存测试任务，956/956 单测。",
       "七份 e-Stat ZIP 重建一致，三项几何反例通过；2026-12-03 查询 758 个有效、93 个歧义、27 个过期。W0 未跑 E2E。"
@@ -19,8 +19,8 @@
     "agent": "codex",
     "note": "Phase 3 总控 P3-Coord"
   },
-  "stage": "phase_3_wave_1",
-  "summary": "Phase 3 工程 2/5。S1 已合入，S2、S3 等待 R1，W2 等待两单通过。",
+  "stage": "phase_3_wave_2",
+  "summary": "Phase 3 工程 4/5。S2、S3 已合入，W2 已放行，Exit Gate 3 八项待验。",
   "overall_progress": null,
   "milestones": [
     {
@@ -228,15 +228,37 @@
       "evidence_level": "verified_test",
       "evidence_refs": ["docs/dispatch/reports/p3-sqlite-journey.md", "docs/dispatch/phase-3/README.md"],
       "human_acceptance": "not_required"
+    },
+    {
+      "id": "p3_s2_ticket_museum",
+      "title": "P3-S2 纪念票与海报（7c1718e）",
+      "status": "done",
+      "evidence_level": "verified_test",
+      "evidence_refs": [
+        "docs/dispatch/reports/p3-ticket-museum.md",
+        "docs/dispatch/phase-3/README.md"
+      ],
+      "human_acceptance": "not_required"
+    },
+    {
+      "id": "p3_s3_journey_vehicles",
+      "title": "P3-S3 Journey、Atlas 与车辆图鉴（1155a52）",
+      "status": "done",
+      "evidence_level": "verified_test",
+      "evidence_refs": [
+        "docs/dispatch/reports/p3-journey-vehicles.md",
+        "docs/dispatch/phase-3/README.md"
+      ],
+      "human_acceptance": "not_required"
     }
   ],
   "blockers": [],
   "next_actions": [
     {
-      "id": "p3_wave1",
-      "title": "S2 与 S3 在各自原工作树修复",
+      "id": "p3_wave2",
+      "title": "W2 接入正式导航与三包",
       "priority": "P0",
-      "result": "S2 补受控导出及票面区域证据，S3 修复草稿来源、方向和重试。"
+      "result": "独立 Codex 窗口执行 W2 派单，完成八项 Gate 3 验收。"
     },
     {
       "id": "p3_w2_journey_acceptance",
@@ -253,8 +275,8 @@
   ],
   "needs_morii": [
     {
-      "id": "resume_p3_s2_s3",
-      "decision": "分别在原 Gemini 窗口提交 S2 与 S3 的 R1 修复提示。"
+      "id": "start_p3_w2",
+      "decision": "在 p3-w2-exit-gate 工作树打开独立 Codex 窗口，使用 W2 启动提示词。"
     }
   ],
   "decisions": [

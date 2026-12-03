@@ -1,10 +1,10 @@
 # SENKIRO 项目状态
 
-快照 2026-12-03T14:56:54+08:00 · 协议 1.1 · 项目 ID `senkiro.main` · 总控 P3-Coord（Codex）
+快照 2026-12-03T18:58:47+08:00 · 协议 1.1 · 项目 ID `senkiro.main` · 总控 P3-Coord（Codex）
 
-**Phase 3 Wave 1 · S1 已合入，S2、S3 进入 R1。** `main@8e9f74a` 已包含 Exit Gate 2。集成线 `integration/phase-3` 已发布[规范 04](../04-phase3-journey-ticket-spec.md)与[五份派单](../dispatch/phase-3/README.md)。W0 已合入 `475cb2b`，S1 已合入 `8a8341d`，总控文档 1/1，工程 2/5，Exit Gate 3 八项待验。
+**Phase 3 Wave 2 · S2、S3 已验收合入，W2 已放行。** `main@8e9f74a` 已包含 Exit Gate 2。集成线 `integration/phase-3` 已发布[规范 04](../04-phase3-journey-ticket-spec.md)与[五份派单](../dispatch/phase-3/README.md)。W0 已合入 `475cb2b`，S1 已合入 `8a8341d`，S2 合入 `7c1718e`，S3 合入 `1155a52`，总控文档 1/1，工程 4/5，Exit Gate 3 八项待验。
 
-[项目 dashboard](dashboard.html) 可逐包核对 S1 的 976 项测试。[総合指令盤](workflow-atlas.html#current-dispatch) 顶部显示当前调度轨道，下方保留 Lab 至 P2-D1 的交互回放。
+[项目 dashboard](dashboard.html) 可逐包核对 Wave 1 集成树的 1037 项测试。[総合指令盤](workflow-atlas.html#current-dispatch) 顶部显示当前调度轨道，下方保留 Lab 至 P2-D1 的交互回放。
 
 ## Phase 2 历史验收
 
@@ -38,11 +38,13 @@
 | `p3_coord_spec_dispatch` | 规范 04、五份派单及三件套 | **已发布** | [Wave 0](../dispatch/phase-3/README.md) | 无需 |
 | `p3_w0_contracts` | W0 契约与关西统计边界 | **已合入**（`475cb2b`） | [交接报告](../dispatch/reports/p3-w0-contracts.md) · 主控 956/956 单测、重建无差异 | 无需 |
 | `p3_s1_sqlite_journey` | S1 同构 SQLite 制霸与备份 | **已合入**（`8a8341d`） | [交接报告](../dispatch/reports/p3-sqlite-journey.md) · 全仓 976/976，Chromium 既有探针 3/3 | 无需 |
+| `p3_s2_ticket_museum` | S2 纪念票、海报及导出守卫 | **已合入**（`7c1718e`） | [报告](../dispatch/reports/p3-ticket-museum.md) · 全仓 1012/1012、三浏览器与成品扫测 | 无需 |
+| `p3_s3_journey_vehicles` | S3 Journey、Atlas 点亮及车辆图鉴 | **已合入**（`1155a52`） | [报告](../dispatch/reports/p3-journey-vehicles.md) · 全仓 1037/1037、38 张截图 | 无需 |
 
 ## 下一步
 
-1. S2 与 S3 分别在原 Gemini 窗口执行各单 R1。
-2. S2、S3 验收合入后放行 W2，绑定统一轨道版本并验证正式界面的备份恢复。[调度记录](../dispatch/phase-3/README.md)
+1. 在独立 Codex 窗口执行 [W2 派单](../dispatch/phase-3/p3-w2-exit-gate-brief.md)，对接正式页面与共享 SQLite。
+2. 用四浏览器配置完成端到端、真实下载与深浅色逐图验收，再由总控核验 Gate 3。
 3. 八棵旧树按 Morii 决定保留。
 
 ## 依据与验证范围

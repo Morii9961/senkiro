@@ -1,6 +1,6 @@
 # Phase 3 调度总览
 
-2026-12-03 · P3-Coord（Codex 接替 Phase 2 Gemini）。基线 `origin/main@8e9f74a`，父提交 `cca0715` 与 `169782a`；Phase 2 最后工程合入点 `6734e52`。本批发布[规范 04](../../04-phase3-journey-ticket-spec.md)与五份派单。总控文档 1/1，工程交付 2/5。Exit Gate 3 八项待验。
+2026-12-03 · P3-Coord（Codex 接替 Phase 2 Gemini）。基线 `origin/main@8e9f74a`，父提交 `cca0715` 与 `169782a`；Phase 2 最后工程合入点 `6734e52`。本批发布[规范 04](../../04-phase3-journey-ticket-spec.md)与五份派单。总控文档 1/1，工程交付 4/5。Exit Gate 3 八项待验。
 
 ## 派单与开闸顺序
 
@@ -8,9 +8,9 @@
 | --- | --- | --- | --- |
 | [P3-W0 · 共享投影与关西行政区数据](p3-w0-contracts-brief.md) | Codex | 已合入 475cb2b | packages/contracts/**、packages/data-kansai/**（仅行政区来源、派生数据、专用入口及验证）、docs/01-domain-contract-v1.0.md（只追加 §7.4） |
 | [P3-S1 · 同构 SQLite 制霸与备份](p3-sqlite-journey-brief.md) | Codex | 已合入 8a8341d | packages/journey-store/**、packages/local-db/**（仅复用 v1 事务、备份与证据维护所需改动） |
-| [P3-S2 · 纪念票、收藏册与高清海报](p3-ticket-museum-brief.md) | Gemini | R1 待修复 | packages/ticket-museum/**、apps/web/src/features/tickets-museum/**、apps/web/tests/tickets-museum/** |
-| [P3-S3 · 车辆、Journey 与 Atlas 点亮层](p3-journey-vehicles-brief.md) | Gemini | R1 待修复 | packages/rolling-stock/**、apps/web/src/features/journey/**、apps/web/src/features/vehicles/**、apps/web/src/features/atlas/journey/**、apps/web/tests/journey-vehicles/**、packages/data-kansai/src/municipalities/index.ts、packages/data-kansai/tests/municipalities.test.ts（仅京都截止日直接来源及断言） |
-| [P3-W2 · 全链路接线与 Web MVP 验收](p3-w2-exit-gate-brief.md) | Codex | 等待 S1、S2、S3 全部合入 | apps/web/**（正式路由、模块、槽位、三语、构建与 E2E 接线） |
+| [P3-S2 · 纪念票、收藏册与高清海报](p3-ticket-museum-brief.md) | Gemini | R1 已合入 7c1718e | packages/ticket-museum/**、apps/web/src/features/tickets-museum/**、apps/web/tests/tickets-museum/** |
+| [P3-S3 · 车辆、Journey 与 Atlas 点亮层](p3-journey-vehicles-brief.md) | Gemini | R1 已合入 1155a52 | packages/rolling-stock/**、apps/web/src/features/journey/**、apps/web/src/features/vehicles/**、apps/web/src/features/atlas/journey/**、apps/web/tests/journey-vehicles/**、packages/data-kansai/src/municipalities/index.ts、packages/data-kansai/tests/municipalities.test.ts（仅京都截止日直接来源及断言） |
+| [P3-W2 · 全链路接线与 Web MVP 验收](p3-w2-exit-gate-brief.md) | Codex | Wave 2 已放行 | apps/web/**（正式路由、模块、槽位、三语、构建与 E2E 接线） |
 
 每单还独占 `docs/dispatch/reports/<slug>.md`。建树基线统一为开闸时最新的 `integration/phase-3`，路径 `E:\Workteree\SENKIRO\<slug>`、分支 `feat/<slug>`。W0 先核对旧契约、交付接口与可用行政区底座；其合入后总控从同一 SHA 创建三棵 Wave 1 树，三者并行。W2 从三单全部验收后的 SHA 切出。S2/S3 在自己目录内以组件入口或测试页面验收，夹具标明用途；真实应用入口、共享 i18n、应用依赖和正式跨包接线由 W2 独占。组件用参数注入数据与回调，Wave 1 无须互合分支。
 
@@ -64,3 +64,15 @@
 [项目 dashboard](../../status/dashboard.html) 列出 S1 集成树的 12 个包及各包测试数。打开[総合指令盤当前轨道](../../status/workflow-atlas.html#current-dispatch)可查看 P2-W2、Gate 2 与 Phase 3 的放行顺序；点选节点或展开验收证据可进入对应报告与派单。历史回放的末次工程遥测是 P2-D1 M3.1 的 940/940。
 
 本次复核使用离线 Chromium，在 1440px 和 390px 下检查包数、976 项合计、两页跳转、13 处证据链接和页面宽度。指令盤既有桌面/手机交互回归保留 11 张截图。历史回放数据按原归档 Git 上下文（Phase 2 收尾树 169782a，资料快照 53229d4）运行 build-atlas.mjs --check；当前轨道在 HTML 模板中维护。
+
+## Wave 1 R1 验收与 W2 放行（2026-12-03）
+
+| 单元 | 候选 → 双亲合并 | 总控在候选集成树的无缓存结果 |
+| --- | --- | --- |
+| S2 | `4b1b126` → `7c1718e`，首亲 `0a8be07` | 31 个授权路径、6 次署名提交。Biome 496 文件，13 包类型检查与构建，23/23 测试任务，100 文件、1012/1012 项。 |
+| S3 | `e1b8797` → `1155a52`，首亲 `7c1718e` | 56 个授权路径、8 次署名提交。Biome 548 文件，14 包类型检查与构建，24/24 测试任务，107 文件、1037/1037 项。 |
+
+- S2 已把 SVG 和 PNG 导出绑定到固定渲染器的不可变产物。总控在包含 S1 的树独立重跑 Chromium、Firefox、WebKit，复拍 14 张 UI 图。三个模板与海报的实际下载均有固定水印，四种码制的正对照均能识别，四件下载 PNG 各为 0 检出。[S2 报告](../reports/p3-ticket-museum.md)
+- 京都、大阪、神户对应第 4、5、6 号。W2 缺中心站营业公里或缺折返核验依据时，票面保留实站名。三ノ宮正例中可选的 `actualRiddenKm: 587.9` 是未参与判定的夹具输入，不作为线路事实引用。按该例东京至大阪 556.4 km 和 JR 公布的大阪至三ノ宮 30.6 km，经大阪的同径合计为 587.0 km；原单元后续可省略该可选字段。[JR 第 86 条](https://www.jreast.co.jp/ryokaku/02_hen/03_syo/02_setsu/13.html) · [JR 西日本里程表](https://www.westjr.co.jp/company/ir/library/fact/pdf/2025/fact09.pdf)
+- S3 在组件的实际写回调上复验 10/10，覆盖逆向和混合方向、合成来源、仅改备注、回执丢失后的同载荷重试、坏腿整批拦截。总控另在独立预览重拍 28 张主图与 10 张补图。软件渲染及正式 UI 连接持久库的闭环由 W2 实测。[S3 报告](../reports/p3-journey-vehicles.md)
+- W0、S1、S2、S3 全部合入。[P3-W2 派单](p3-w2-exit-gate-brief.md)交独立 Codex 窗口，从本次调度文档发布点建树。Exit Gate 3 八项保持待验。
