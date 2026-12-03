@@ -15,7 +15,7 @@ const copy = {
     loading: '正在读取本机旅程数据…',
     storageError: '无法读取本机旅程数据。',
     backups: '完整备份',
-    restore: '导入并替换',
+    localNotice: '实乘、足迹与收藏均保存在本机。地图点亮以已确认的乘车记录为准。',
     pickFile: '选择 JSON、CSV 或 SQLite 备份',
     confirmReplace: '备份验证通过。恢复会替换本机旅程、足迹、收藏和操作日志。',
     replace: '确认替换',
@@ -37,7 +37,8 @@ const copy = {
     loading: '端末の旅程データを読み込み中…',
     storageError: '端末の旅程データを読み込めませんでした。',
     backups: '完全バックアップ',
-    restore: '読み込んで置き換え',
+    localNotice:
+      '乗車記録、足あと、記念きっぷは端末内に保存されます。地図には確定した区間が表示されます。',
     pickFile: 'JSON、CSV、SQLite のバックアップを選択',
     confirmReplace:
       'バックアップを検証しました。復元すると乗車記録、足あと、記念きっぷ、操作履歴が置き換わります。',
@@ -60,7 +61,8 @@ const copy = {
     loading: 'Reading local journey data…',
     storageError: 'Local journey data could not be read.',
     backups: 'Full backup',
-    restore: 'Import and replace',
+    localNotice:
+      'Rides, footprints and tickets stay on this device. The map highlights confirmed rides.',
     pickFile: 'Choose a JSON, CSV or SQLite backup',
     confirmReplace:
       'Backup verified. Restoring replaces your rides, footprint, collection and change log.',

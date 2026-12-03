@@ -114,6 +114,7 @@
 .mapSvg {
   width: 100%;
   height: auto;
+  max-height: 14rem;
   display: block;
 }
 

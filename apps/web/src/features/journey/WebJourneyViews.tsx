@@ -204,7 +204,6 @@ function JourneyDataViews({ session }: { session: WebJourneySession }) {
             theme={theme}
             initialLineId={line ?? null}
             onLineChange={(selected) => update({ line: selected ?? undefined }, { replace: true })}
-            onRecordLine={openManual}
           />
         </>
       ) : view === 'vehicles' ? (

@@ -2,6 +2,7 @@ import type { AppModule } from '@senkiro/contracts';
 import { DrawerPanel, SignCode } from '@senkiro/ui-kit';
 import { type ComponentType, type CSSProperties, useEffect, useState } from 'react';
 import { useAppSearch, useMessages } from '../app/hooks.ts';
+import { JOURNEY_WEB } from '../i18n/journey-web.ts';
 import { AtlasModule } from '../modules/AtlasModule.tsx';
 import { JourneyModule } from '../modules/JourneyModule.tsx';
 import { ProfileModule } from '../modules/ProfileModule.tsx';
@@ -109,7 +110,11 @@ export function AppShell() {
           }
           title={copy.title}
           description={copy.description}
-          footer={m.shell.phaseNotice}
+          footer={
+            search.view || (search.module === 'journey' && search.region === 'kansai')
+              ? JOURNEY_WEB[search.lang].localNotice
+              : m.shell.phaseNotice
+          }
         >
           <ModuleView />
         </DrawerPanel>

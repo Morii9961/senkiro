@@ -1,6 +1,7 @@
 import {
   type AppTheme,
   type Locale,
+  type LonLat,
   type MunicipalityGeometry,
   resolveLocalizedName,
   type SkId,
@@ -33,15 +34,14 @@ const HEIGHT = 480;
 const PAD = 24;
 
 function computeProjection(
-  graph: TrackGraph,
+  coordinates: readonly LonLat[],
 ): (lonLat: readonly [number, number]) => [number, number] {
   let minLon = Infinity;
   let maxLon = -Infinity;
   let minLat = Infinity;
   let maxLat = -Infinity;
 
-  for (const station of graph.stations) {
-    const [lon, lat] = station.coordinates;
+  for (const [lon, lat] of coordinates) {
     if (lon < minLon) {
       minLon = lon;
     }
@@ -62,8 +62,8 @@ function computeProjection(
     maxLat = 35.2;
   }
 
-  const lonSpan = Math.max(0.1, maxLon - minLon);
-  const latSpan = Math.max(0.1, maxLat - minLat);
+  const lonSpan = Math.max(0.015, maxLon - minLon);
+  const latSpan = Math.max(0.015, maxLat - minLat);
   const cosLat = Math.cos(((minLat + maxLat) * 0.5 * Math.PI) / 180);
   const scaleX = (WIDTH - PAD * 2) / (lonSpan * cosLat);
   const scaleY = (HEIGHT - PAD * 2) / latSpan;
@@ -115,14 +115,17 @@ export function AtlasJourneyMap({
   onSelectMunicipality,
 }: AtlasJourneyMapProps) {
   const m = ATLAS_JOURNEY_MESSAGES[lang];
-  const project = useMemo(() => computeProjection(trackGraph), [trackGraph]);
+  const project = useMemo(() => {
+    const scoped = lighting.scopedSegments;
+    const coordinates =
+      scoped.length > 0 && scoped.length < trackGraph.segments.length && mode !== 'municipality'
+        ? scoped.flatMap(({ geometry }) => geometry)
+        : trackGraph.stations.map(({ coordinates }) => coordinates);
+    return computeProjection(coordinates);
+  }, [trackGraph, lighting.scopedSegments, mode]);
   const scopedIds = useMemo(
     () => new Set(lighting.scopedSegments.map((s) => s.id)),
     [lighting.scopedSegments],
-  );
-  const lineById = useMemo(
-    () => new Map(trackGraph.lines.map((l) => [l.id, l])),
-    [trackGraph.lines],
   );
 
   const litAccent = theme === 'dark' ? '#ff8a65' : '#b8432a';
@@ -152,12 +155,10 @@ export function AtlasJourneyMap({
             })
             .join(' ');
           const inScope = scopedIds.has(seg.id);
-          const lit = lighting.litSegmentIds.has(seg.id);
-          const lineColor =
-            lineById.get(seg.railLineIds[0] ?? ('' as SkId<'line'>))?.color ?? litAccent;
-          return { seg, d, inScope, lit, lineColor };
+          const lit = inScope && lighting.litSegmentIds.has(seg.id);
+          return { seg, d, inScope, lit };
         }),
-    [trackGraph.segments, project, scopedIds, lighting.litSegmentIds, lineById, litAccent],
+    [trackGraph.segments, project, scopedIds, lighting.litSegmentIds],
   );
 
   const unresolvedDots = useMemo(
@@ -191,11 +192,12 @@ export function AtlasJourneyMap({
                   ? 'rgba(255, 138, 101, 0.34)'
                   : 'rgba(184, 67, 42, 0.24)'
                 : 'transparent';
-              const stroke = isSelected
-                ? litAccent
-                : theme === 'dark'
-                  ? 'rgba(180, 188, 200, 0.25)'
-                  : 'rgba(35, 39, 46, 0.18)';
+              const stroke =
+                isSelected || lit
+                  ? litAccent
+                  : theme === 'dark'
+                    ? 'rgba(180, 188, 200, 0.25)'
+                    : 'rgba(35, 39, 46, 0.18)';
               if (!lit) {
                 return (
                   <path
@@ -271,7 +273,7 @@ export function AtlasJourneyMap({
         <g>
           {segmentPaths
             .filter((item) => item.lit)
-            .map(({ seg, d, inScope, lineColor }) => {
+            .map(({ seg, d, inScope }) => {
               const isSelected = selectedSegmentId === seg.id;
               return (
                 // biome-ignore lint/a11y/useSemanticElements: Interactive map segment group must be an SVG element.
@@ -293,6 +295,7 @@ export function AtlasJourneyMap({
                     d={d}
                     fill="none"
                     stroke={haloColor}
+                    vectorEffect="non-scaling-stroke"
                     strokeWidth={isSelected ? 7.5 : 5.5}
                     strokeLinecap="round"
                     strokeOpacity={inScope ? 0.95 : 0.5}
@@ -300,7 +303,8 @@ export function AtlasJourneyMap({
                   <path
                     d={d}
                     fill="none"
-                    stroke={mode === 'line' ? lineColor : litAccent}
+                    stroke={litAccent}
+                    vectorEffect="non-scaling-stroke"
                     strokeWidth={isSelected ? 4.6 : 3.4}
                     strokeLinecap="round"
                     strokeOpacity={inScope ? 1 : 0.45}

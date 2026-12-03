@@ -8,7 +8,6 @@ import {
 } from '@senkiro/contracts';
 import { loadKansaiMunicipalityBoundaries } from '@senkiro/data-kansai/municipalities';
 import { useEffect, useMemo, useState } from 'react';
-import { JOURNEY_WEB } from '../../../i18n/journey-web.ts';
 import { AtlasJourneyEvidenceCard } from './AtlasJourneyEvidenceCard.tsx';
 import { AtlasJourneyMap } from './AtlasJourneyMap.tsx';
 import styles from './atlas-journey.module.css';
@@ -33,7 +32,6 @@ export interface AtlasJourneyPanelProps {
   readonly loadBoundaries?: () => Promise<MunicipalityBoundaryMap>;
   readonly onModeChange?: (mode: AtlasJourneyViewMode) => void;
   readonly onLineChange?: (lineId: SkId<'line'> | null) => void;
-  readonly onRecordLine?: (lineId: SkId<'line'>) => void;
 }
 
 export function AtlasJourneyPanel({
@@ -50,7 +48,6 @@ export function AtlasJourneyPanel({
   loadBoundaries = loadKansaiMunicipalityBoundaries,
   onModeChange,
   onLineChange,
-  onRecordLine,
 }: AtlasJourneyPanelProps) {
   const m = ATLAS_JOURNEY_MESSAGES[lang];
   const [mode, setMode] = useState<AtlasJourneyViewMode>(initialMode);
@@ -188,15 +185,6 @@ export function AtlasJourneyPanel({
         ) : null}
       </div>
 
-      {selectedLineId && onRecordLine && mode === 'line' ? (
-        <button
-          type="button"
-          className={styles.modeBtn}
-          onClick={() => onRecordLine(selectedLineId)}
-        >
-          {JOURNEY_WEB[lang].record}
-        </button>
-      ) : null}
       {loadingBoundaries ? <p className={styles.loadingNote}>{m.loadingBoundaries}</p> : null}
 
       <div className={styles.layoutSplit}>
