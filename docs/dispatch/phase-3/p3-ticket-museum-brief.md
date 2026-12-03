@@ -52,3 +52,11 @@ Co-authored-by: gemini-code-assist[bot] <176961590+gemini-code-assist[bot]@users
 遵循 [第三轮视觉指南](../phase-1/p1-s3-sol-round3-guide.md) 的同机位复拍与 [Gate 2 指南](../phase-2/p2-w2-exit-gate-brief.md) 的 PowerShell 流程。截图置于本树已忽略的 `apps/web/playwright-report/p3-ticket-museum/`，每张命名含场景、视口和主题，失败图与复拍图分目录。报告每张一行列路径、操作、语言、期望、真实观察、问题/复拍结论。桌面与手机截图检查文字/水印、焦点与按钮、布局边界、亮暗对比及渲染错误。截图无实际观察或有未修复遮挡不得标 READY_FOR_MERGE。组件验收可用明确标注的本地测试入口；只有 W2 正式构建实测可计入 Web MVP。
 
 **交接物**　`docs/dispatch/reports/p3-ticket-museum.md`，按 [HANDOFF_PROTOCOL](../HANDOFF_PROTOCOL.md) 六节填写。提交报告后在回复给出最终 HEAD，避免报告自引用。
+
+## R1 · 总控退回（候选 07d1f2f）
+
+回原 Gemini 窗口、原分支 feat/p3-ticket-museum，工作树 `E:\Workteree\SENKIRO\p3-ticket-museum`。从已交付 HEAD 追加修复。原 ownedPaths、署名和报告规程继续适用。
+
+1. **导出层硬水印。** `src/index.ts` 公开的 SVG/PNG 导出函数接收结构化对象中的任意 SVG 文本。`guard.ts` 的 inspectRenderedSvgSafety 以字符串包含和少量模式检查判定可导出，未证明可见水印由受控渲染器生成。把实际导出绑定到经校验的票/海报输入与固定模板，或仅接受库内生成且内容不可篡改的产物。两个出口都要有负例：来源未验证、内容改动、无可见水印的成品均不得导出。保留三套合法票和海报的实际下载与四码制校准。
+2. **票面区域名。** TicketMuseum 用所选记录的区段公里总和以及用户所选运营商范围调用 city-zone；这不足以判定中心站营业公里和区外折返例外。京都/大阪/神户的项号应分别为第 4/5/6 号。仅在有合格路线证据时应用，证据不足回退实际站名。测试覆盖 200 km 边界、实际乘距与中心站判定不同、再入同区、未知或非有限输入，并提供可以核验的正例。报告中“新大阪到姬路 245 km”的夹具数值不能作为实线事实。[JR 旅客营业规则第 86 条](https://www.jreast.co.jp/ryokaku/02_hen/03_syo/02_setsu/13.html)
+3. 更新本单报告，列修改与实跑回归，复跑三浏览器流程、14 张界面图及四件导出物。按原提交署名交回新的完整 SHA。

@@ -55,3 +55,11 @@ Atlas 可挂载点亮层按已乘 segment ID 着色；点选查看证据，线�
 遵循 [第三轮视觉指南](../phase-1/p1-s3-sol-round3-guide.md) 的同机位复拍与 [Gate 2 指南](../phase-2/p2-w2-exit-gate-brief.md) 的 PowerShell 流程。截图置于本树已忽略的 `apps/web/playwright-report/p3-journey-vehicles/`，每张命名含场景、视口和主题，失败图与复拍图分目录。报告每张一行列路径、操作、语言、期望、真实观察、问题/复拍结论。桌面与手机截图检查文字/水印、焦点与按钮、布局边界、亮暗对比及渲染错误。截图无实际观察或有未修复遮挡不得标 READY_FOR_MERGE。组件验收可用明确标注的本地测试入口；只有 W2 正式构建实测可计入 Web MVP。
 
 **交接物**　`docs/dispatch/reports/p3-journey-vehicles.md`，按 [HANDOFF_PROTOCOL](../HANDOFF_PROTOCOL.md) 六节填写。提交报告后在回复给出最终 HEAD，避免报告自引用。
+
+## R1 · 总控退回（候选 4980bbc）
+
+回原 Gemini 窗口、原分支 feat/p3-journey-vehicles，工作树 `E:\Workteree\SENKIRO\p3-journey-vehicles`。从已交付 HEAD 追加修复。原 ownedPaths、署名和报告规程继续适用。
+
+1. **保留实乘证据。** draftsToReviewLegs 丢失草稿上下车站及 provenance，submitReviewedRouteLegs 经 buildManualRideLeg 一律写自述 unknown。主控用已有阪急岚山线单段反向草稿实测：请求 006010 → 005967，生成 005967 → 006010；synthetic 同时变成 unknown。正常草稿应按旅客起终站定向，逐段按拓扑赋方向。保留来源和已有证据；合成方案不得自动进入个人统计。独立手动补录仍允许。编辑仅改备注时应保留未经用户修改的来源、有效期、车次、方向和实访事实。
+2. **重试与原子提交。** 同一确认键与同一 ride ID 重建载荷时审计时间戳会变化。缓存同一次未改内容的完整确认输入；内容改变按契约区分新提交。用户勾选的任一腿无法构造时应点明该腿并禁止整批写入。当前 submitReviewedRouteLegs 会跳过构造失败的选中腿，存在只保存部分行程的路径。
+3. 在真正的组件确认/编辑回调上补反例，覆盖逆向单腿、混合拓扑方向、多腿、合成草稿、原记录只改备注、写入成功但未收到回执后重试，以及某一选中腿非法。报告记录实际输入、回调结果与截图；重拍涉及变化的交互机位。按原署名交回新的完整 SHA。

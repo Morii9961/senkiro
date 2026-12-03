@@ -2,7 +2,7 @@
   "schema_version": "1.1",
   "project_id": "senkiro.main",
   "project_name": "SENKIRO",
-  "snapshot_at": "2026-12-03T10:28:12+08:00",
+  "snapshot_at": "2026-12-03T14:33:59+08:00",
   "source": {
     "branch": "integration/phase-3",
     "base_main_sha": "8e9f74a",
@@ -18,7 +18,7 @@
     "note": "Phase 3 总控 P3-Coord"
   },
   "stage": "phase_3_wave_1",
-  "summary": "W0 已合入 475cb2b，工程 1/5。S1/S2/S3 并行放行，W2 等待三单。Exit Gate 3 八项待验。",
+  "summary": "Wave 1 工程 1/5；S1 等待交付，S2、S3 首轮验收退回，W2 等待。",
   "overall_progress": null,
   "milestones": [
     {
@@ -224,9 +224,9 @@
   "next_actions": [
     {
       "id": "p3_wave1",
-      "title": "三个独立窗口并行执行 S1/S2/S3",
+      "title": "S1 待交付，S2 与 S3 在原工作树修复",
       "priority": "P0",
-      "result": "交付 SQLite 存储、数字纪念票与旅程图鉴；S3 补京都原表引用。"
+      "result": "S2 补受控导出及票面区域证据，S3 修复草稿来源、方向和重试。"
     },
     {
       "id": "probe_synthetic_rides",
@@ -243,8 +243,8 @@
   ],
   "needs_morii": [
     {
-      "id": "launch_p3_wave1",
-      "decision": "分别在 S1 的 Codex 窗口、S2 和 S3 的两个独立 Gemini 窗口粘贴对应派单。"
+      "id": "resume_p3_s2_s3",
+      "decision": "分别在原 Gemini 窗口提交 S2 与 S3 的 R1 修复提示。"
     }
   ],
   "decisions": [
@@ -418,6 +418,17 @@
       "decision": "按 Morii 告知的 Claude 配额情况将 P3-S2 改派 Gemini。P3-S1 由 Codex、P3-S3 由另一个 Gemini 窗口执行。",
       "refs": [
         "docs/dispatch/phase-3/README.md"
+      ]
+    },
+    {
+      "id": "p3_s2_s3_return_r1",
+      "date": "2026-12-03",
+      "by": "coordinator",
+      "decision": "两候选通过全仓工程复跑，产品反例未过，交还原单元修复。",
+      "refs": [
+        "docs/dispatch/phase-3/README.md",
+        "docs/dispatch/phase-3/p3-ticket-museum-brief.md",
+        "docs/dispatch/phase-3/p3-journey-vehicles-brief.md"
       ]
     }
   ]

@@ -8,8 +8,8 @@
 | --- | --- | --- | --- |
 | [P3-W0 · 共享投影与关西行政区数据](p3-w0-contracts-brief.md) | Codex | 已合入 475cb2b | packages/contracts/**、packages/data-kansai/**（仅行政区来源、派生数据、专用入口及验证）、docs/01-domain-contract-v1.0.md（只追加 §7.4） |
 | [P3-S1 · 同构 SQLite 制霸与备份](p3-sqlite-journey-brief.md) | Codex | Wave 1 已放行 | packages/journey-store/**、packages/local-db/**（仅复用 v1 事务、备份与证据维护所需改动） |
-| [P3-S2 · 纪念票、收藏册与高清海报](p3-ticket-museum-brief.md) | Gemini | Wave 1 已放行 | packages/ticket-museum/**、apps/web/src/features/tickets-museum/**、apps/web/tests/tickets-museum/** |
-| [P3-S3 · 车辆、Journey 与 Atlas 点亮层](p3-journey-vehicles-brief.md) | Gemini | Wave 1 已放行 | packages/rolling-stock/**、apps/web/src/features/journey/**、apps/web/src/features/vehicles/**、apps/web/src/features/atlas/journey/**、apps/web/tests/journey-vehicles/**、packages/data-kansai/src/municipalities/index.ts、packages/data-kansai/tests/municipalities.test.ts（仅京都截止日直接来源及断言） |
+| [P3-S2 · 纪念票、收藏册与高清海报](p3-ticket-museum-brief.md) | Gemini | R1 待修复 | packages/ticket-museum/**、apps/web/src/features/tickets-museum/**、apps/web/tests/tickets-museum/** |
+| [P3-S3 · 车辆、Journey 与 Atlas 点亮层](p3-journey-vehicles-brief.md) | Gemini | R1 待修复 | packages/rolling-stock/**、apps/web/src/features/journey/**、apps/web/src/features/vehicles/**、apps/web/src/features/atlas/journey/**、apps/web/tests/journey-vehicles/**、packages/data-kansai/src/municipalities/index.ts、packages/data-kansai/tests/municipalities.test.ts（仅京都截止日直接来源及断言） |
 | [P3-W2 · 全链路接线与 Web MVP 验收](p3-w2-exit-gate-brief.md) | Codex | 等待 S1、S2、S3 全部合入 | apps/web/**（正式路由、模块、槽位、三语、构建与 E2E 接线） |
 
 每单还独占 `docs/dispatch/reports/<slug>.md`。建树基线统一为开闸时最新的 `integration/phase-3`，路径 `E:\Workteree\SENKIRO\<slug>`、分支 `feat/<slug>`。W0 先核对旧契约、交付接口与可用行政区底座；其合入后总控从同一 SHA 创建三棵 Wave 1 树，三者并行。W2 从三单全部验收后的 SHA 切出。S2/S3 在自己目录内以组件入口或测试页面验收，夹具标明用途；真实应用入口、共享 i18n、应用依赖和正式跨包接线由 W2 独占。组件用参数注入数据与回调，Wave 1 无须互合分支。
@@ -40,3 +40,14 @@
 - S1、S2、S3 从本次放行文档提交统一建树，各自使用 W0 报告列出的正式接口。W2 仍待三单合入。
 
 - 2026-12-03 Morii 告知 Claude 额度耗尽。P3-Coord 将 S2 改派第二个独立 Gemini 窗口；S1 由 Codex 执行，S3 由独立 Gemini 窗口执行。三份派单各含本树目录、任务与验收步骤。
+
+## S2 / S3 首轮验收（2026-12-03）
+
+两条候选的 merge-base 均为 `38eb270`，验收后两个工作区干净。未合入，工程计数仍为 1/5。修复由各原窗口承担，W2 等待。
+
+| 单元 | 范围与署名 | 总控强制无缓存复跑 | 退回原因 |
+| --- | --- | --- | --- |
+| S2 · 07d1f2f | 29 路径，4 个签署提交，锁文件 +30 行 | Biome 473 文件，12 包类型检查及构建，22/22 测试任务，94 文件 984/984 | 公开导出接口未锁定受控成品；第 86 条适用证据及项号需修正。[S2 修复单](p3-ticket-museum-brief.md) |
+| S3 · 4980bbc | 56 路径，5 次产品提交加 1 次报告提交，均签署；锁文件 +28 行 | Biome 498 文件，12 包类型检查及构建，22/22 测试任务，96 文件 974/974 | 逆向草稿反转、合成来源改写、重试载荷不稳定、构造失败的腿可能被省略。[S3 修复单](p3-journey-vehicles-brief.md) |
+
+总控清点 S2 14 张 UI 和 4 件导出 PNG、S3 28 张主图和 6 张补图，从中目视抽查 12 件。三款票的正常成图可见水印。此轮浏览器与条码识别结果沿用各单报告，未独立重跑 Playwright；修复后的候选须重新核验。
