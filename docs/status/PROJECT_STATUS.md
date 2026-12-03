@@ -1,8 +1,8 @@
 # SENKIRO 项目状态
 
-快照 2026-12-03T14:33:59+08:00 · 协议 1.1 · 项目 ID `senkiro.main` · 总控 P3-Coord（Codex）
+快照 2026-12-03T14:56:54+08:00 · 协议 1.1 · 项目 ID `senkiro.main` · 总控 P3-Coord（Codex）
 
-**Phase 3 Wave 1 · S2、S3 首轮退回。** `main@8e9f74a` 已包含 Exit Gate 2。集成线 `integration/phase-3` 已发布[规范 04](../04-phase3-journey-ticket-spec.md)与[五份派单](../dispatch/phase-3/README.md)。W0 已合入 `475cb2b`，总控文档 1/1，工程 1/5，Exit Gate 3 八项待验。
+**Phase 3 Wave 1 · S1 已合入，S2、S3 进入 R1。** `main@8e9f74a` 已包含 Exit Gate 2。集成线 `integration/phase-3` 已发布[规范 04](../04-phase3-journey-ticket-spec.md)与[五份派单](../dispatch/phase-3/README.md)。W0 已合入 `475cb2b`，S1 已合入 `8a8341d`，总控文档 1/1，工程 2/5，Exit Gate 3 八项待验。
 
 ## Phase 2 历史验收
 
@@ -35,11 +35,12 @@
 | `exit_gate_2` | Exit Gate 2（`P2-W2`） | **完成**（`6734e52`） | 主控复跑 947/947 + 四浏览器 E2E 126/126 + 24 张截图目视；[README §6.16](../dispatch/phase-2/README.md) · [报告](../dispatch/reports/p2-w2-exit-gate.md) | 已验收（截图目视 + 黄金运价独立抽查） |
 | `p3_coord_spec_dispatch` | 规范 04、五份派单及三件套 | **已发布** | [Wave 0](../dispatch/phase-3/README.md) | 无需 |
 | `p3_w0_contracts` | W0 契约与关西统计边界 | **已合入**（`475cb2b`） | [交接报告](../dispatch/reports/p3-w0-contracts.md) · 主控 956/956 单测、重建无差异 | 无需 |
+| `p3_s1_sqlite_journey` | S1 同构 SQLite 制霸与备份 | **已合入**（`8a8341d`） | [交接报告](../dispatch/reports/p3-sqlite-journey.md) · 全仓 976/976，Chromium 既有探针 3/3 | 无需 |
 
 ## 下一步
 
-1. S1 等待交付；S2 与 S3 在原 Gemini 窗口执行各单 R1。
-2. 两候选验收见 [Phase 3 调度记录](../dispatch/phase-3/README.md)，W2 等待三单通过。
+1. S2 与 S3 分别在原 Gemini 窗口执行各单 R1。
+2. S2、S3 验收合入后放行 W2，绑定统一轨道版本并验证正式界面的备份恢复。[调度记录](../dispatch/phase-3/README.md)
 3. 八棵旧树按 Morii 决定保留。
 
 ## 依据与验证范围

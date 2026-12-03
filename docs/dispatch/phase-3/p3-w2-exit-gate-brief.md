@@ -20,6 +20,8 @@ Co-authored-by: gemini-code-assist[bot] <176961590+gemini-code-assist[bot]@users
 
 ### S1
 
+复用 S1 的 `openJourneyStore(driver, { nodeId, catalogs })`，将同一 `JourneyAccess` 注入 Journey、Atlas 与 Ticket Museum。关西轨道目录在 Web 装配处绑定一个可复现的 `trackVersion`，查询和装配共用该值；行政区使用 `KANSAI_MUNICIPALITY_VERSION` 和按乘车日取证的接口。报告记录两个版本，保留无映射历史段的原 ID。旧 v1 记录如与当地目录无可证关联，维持地区查询边界。接口、备份预检及替换确认见 [S1 报告 §4、§6](../reports/p3-sqlite-journey.md)。
+
 在 Atlas、Route、Journey、Tickets、车辆图鉴的正式导航和深链上挂载，采用共享连接生命周期，避免同页自触发 sahpool 占用。Route 详情调用 itineraryToRideDrafts：单腿报价可确认、多腿实付留空、跳过腿列原因并能转手选。无注册完成保存并回到地图点亮，再打开收藏；刷新和返回保持真实状态。Preview/fixture 不进入生产路径。
 
 ### S2

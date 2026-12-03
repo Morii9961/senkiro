@@ -1,13 +1,13 @@
 # Phase 3 调度总览
 
-2026-12-03 · P3-Coord（Codex 接替 Phase 2 Gemini）。基线 `origin/main@8e9f74a`，父提交 `cca0715` 与 `169782a`；Phase 2 最后工程合入点 `6734e52`。本批发布[规范 04](../../04-phase3-journey-ticket-spec.md)与五份派单。总控文档 1/1，工程交付 1/5。Exit Gate 3 八项待验。
+2026-12-03 · P3-Coord（Codex 接替 Phase 2 Gemini）。基线 `origin/main@8e9f74a`，父提交 `cca0715` 与 `169782a`；Phase 2 最后工程合入点 `6734e52`。本批发布[规范 04](../../04-phase3-journey-ticket-spec.md)与五份派单。总控文档 1/1，工程交付 2/5。Exit Gate 3 八项待验。
 
 ## 派单与开闸顺序
 
 | 单元 / 可复制提示词 | 建议窗口 | 当前状态 | 唯一业务写区 |
 | --- | --- | --- | --- |
 | [P3-W0 · 共享投影与关西行政区数据](p3-w0-contracts-brief.md) | Codex | 已合入 475cb2b | packages/contracts/**、packages/data-kansai/**（仅行政区来源、派生数据、专用入口及验证）、docs/01-domain-contract-v1.0.md（只追加 §7.4） |
-| [P3-S1 · 同构 SQLite 制霸与备份](p3-sqlite-journey-brief.md) | Codex | Wave 1 已放行 | packages/journey-store/**、packages/local-db/**（仅复用 v1 事务、备份与证据维护所需改动） |
+| [P3-S1 · 同构 SQLite 制霸与备份](p3-sqlite-journey-brief.md) | Codex | 已合入 8a8341d | packages/journey-store/**、packages/local-db/**（仅复用 v1 事务、备份与证据维护所需改动） |
 | [P3-S2 · 纪念票、收藏册与高清海报](p3-ticket-museum-brief.md) | Gemini | R1 待修复 | packages/ticket-museum/**、apps/web/src/features/tickets-museum/**、apps/web/tests/tickets-museum/** |
 | [P3-S3 · 车辆、Journey 与 Atlas 点亮层](p3-journey-vehicles-brief.md) | Gemini | R1 待修复 | packages/rolling-stock/**、apps/web/src/features/journey/**、apps/web/src/features/vehicles/**、apps/web/src/features/atlas/journey/**、apps/web/tests/journey-vehicles/**、packages/data-kansai/src/municipalities/index.ts、packages/data-kansai/tests/municipalities.test.ts（仅京都截止日直接来源及断言） |
 | [P3-W2 · 全链路接线与 Web MVP 验收](p3-w2-exit-gate-brief.md) | Codex | 等待 S1、S2、S3 全部合入 | apps/web/**（正式路由、模块、槽位、三语、构建与 E2E 接线） |
@@ -51,3 +51,10 @@
 | S3 · 4980bbc | 56 路径，5 次产品提交加 1 次报告提交，均签署；锁文件 +28 行 | Biome 498 文件，12 包类型检查及构建，22/22 测试任务，96 文件 974/974 | 逆向草稿反转、合成来源改写、重试载荷不稳定、构造失败的腿可能被省略。[S3 修复单](p3-journey-vehicles-brief.md) |
 
 总控清点 S2 14 张 UI 和 4 件导出 PNG、S3 28 张主图和 6 张补图，从中目视抽查 12 件。三款票的正常成图可见水印。此轮浏览器与条码识别结果沿用各单报告，未独立重跑 Playwright；修复后的候选须重新核验。
+
+## S1 合入验收（2026-12-03）
+
+- 已将 `feat/p3-sqlite-journey@3808a4c` 合入并推送为 `8a8341d`，首亲 `0fe5ad7`。三点差异基线为 `38eb270`。35 个路径符合派单，六次提交均有指定署名。锁文件只新增本单 importer（16 行）。[S1 交接报告](../reports/p3-sqlite-journey.md)
+- PowerShell 离线锁定安装成功。总控强制无缓存通过 Biome 467 文件、12/12 类型检查及构建、22/22 测试任务，94 文件共 976/976 项。受影响两包 50 项覆盖确认幂等、第二腿回滚、首访接替、探针隔离、44 段未知公里及三格式恢复。
+- Chromium 正式构建实跑既有 SQLite 探针 3/3，覆盖 OPFS 写入与刷新、缺少同步文件句柄回退内存、第二标签页报告占用。W2 继续验证正式 Journey 界面、四配置及三种实际下载的恢复。Expo 设备留 Phase 5。
+- 工程进度 2/5。W2 的目录装配约定已写入[接线派单 S1](p3-w2-exit-gate-brief.md)，待 S2、S3 的 R1 验收合入后建树。

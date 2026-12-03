@@ -2,15 +2,16 @@
   "schema_version": "1.1",
   "project_id": "senkiro.main",
   "project_name": "SENKIRO",
-  "snapshot_at": "2026-12-03T14:33:59+08:00",
+  "snapshot_at": "2026-12-03T14:56:54+08:00",
   "source": {
     "branch": "integration/phase-3",
     "base_main_sha": "8e9f74a",
-    "integration_sha": "475cb2b",
+    "integration_sha": "8a8341d",
     "tests_rerun": true,
     "basis": [
+      "S1 候选全仓 12/12 类型检查与构建，22/22 无缓存测试任务，94 文件、976/976 测试。Chromium 既有 SQLite/OPFS 探针 3/3。",
       "W0 合并候选 11/11 typecheck 与 build，21/21 无缓存测试任务，956/956 单测。",
-      "七份 e-Stat ZIP 重建一致，三项几何反例通过；2026-12-03 查询 758 个有效、93 个歧义、27 个过期。本轮未跑 E2E。"
+      "七份 e-Stat ZIP 重建一致，三项几何反例通过；2026-12-03 查询 758 个有效、93 个歧义、27 个过期。W0 未跑 E2E。"
     ]
   },
   "reporter": {
@@ -18,7 +19,7 @@
     "note": "Phase 3 总控 P3-Coord"
   },
   "stage": "phase_3_wave_1",
-  "summary": "Wave 1 工程 1/5；S1 等待交付，S2、S3 首轮验收退回，W2 等待。",
+  "summary": "Phase 3 工程 2/5。S1 已合入，S2、S3 等待 R1，W2 等待两单通过。",
   "overall_progress": null,
   "milestones": [
     {
@@ -218,21 +219,29 @@
         "docs/dispatch/phase-3/README.md"
       ],
       "human_acceptance": "not_required"
+    },
+    {
+      "id": "p3_s1_sqlite_journey",
+      "title": "P3-S1 同构 SQLite 旅程存储与备份（8a8341d）",
+      "status": "done",
+      "evidence_level": "verified_test",
+      "evidence_refs": ["docs/dispatch/reports/p3-sqlite-journey.md", "docs/dispatch/phase-3/README.md"],
+      "human_acceptance": "not_required"
     }
   ],
   "blockers": [],
   "next_actions": [
     {
       "id": "p3_wave1",
-      "title": "S1 待交付，S2 与 S3 在原工作树修复",
+      "title": "S2 与 S3 在各自原工作树修复",
       "priority": "P0",
       "result": "S2 补受控导出及票面区域证据，S3 修复草稿来源、方向和重试。"
     },
     {
-      "id": "probe_synthetic_rides",
-      "title": "LocalDb 探针自检行（dataNature=synthetic）写入真实 ride_records；Phase 3 journey-store 统计须默认排除合成行",
+      "id": "p3_w2_journey_acceptance",
+      "title": "W2 从正式页面复验实乘闭环、探针隔离与下载恢复",
       "priority": "P0",
-      "result": "作为 Phase 3 P3-S1 必测反例；同时明确 Osaka Metro 44 段 operatingKm=null 的营业里程统计口径。"
+      "result": "S1 存储反例已通过。W2 绑定统一 trackVersion，重开 OPFS，并从三种实际下载恢复六表。"
     },
     {
       "id": "rep01_backlog",
