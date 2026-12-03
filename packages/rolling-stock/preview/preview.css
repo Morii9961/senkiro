@@ -1,0 +1,41 @@
+body {
+  margin: 0;
+  background: var(--sk-color-canvas);
+  color: var(--sk-color-text);
+  font-family: var(--sk-font-sans);
+}
+
+.fixtureShell {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 16px;
+  display: grid;
+  gap: 12px;
+  box-sizing: border-box;
+}
+
+.fixtureBanner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px dashed var(--sk-color-hairline-strong);
+  background: var(--sk-color-surface-sunken);
+  font-size: 12px;
+  color: var(--sk-color-text-muted);
+}
+
+.fixtureTag {
+  font-family: var(--sk-font-mono);
+  font-weight: 700;
+  color: var(--sk-color-text);
+}
+
+@media (max-width: 480px) {
+  .fixtureShell {
+    padding: 10px;
+  }
+}

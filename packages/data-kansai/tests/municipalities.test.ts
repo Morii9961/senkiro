@@ -79,7 +79,7 @@ describe('versioned Kansai municipality supplement', () => {
     ).toBeNull();
   });
 
-  it('expires the 2020 ward polygon on the verified Kyoto boundary change', () => {
+  it('expires the 2020 ward polygon on the verified Kyoto boundary change and cites the Statistics Bureau primary table', () => {
     const station = 'sk:station:kansai:kintetsu-takeda';
     expect(getKansaiStationMunicipality(station, '2022-08-19', version)).toMatchObject({
       municipalityCode: '26109',
@@ -87,6 +87,23 @@ describe('versioned Kansai municipality supplement', () => {
     });
     expect(getKansaiStationMunicipality(station, '2022-08-20', version)).toBeNull();
     expect(getKansaiStationMunicipality(station, date, version)).toBeNull();
+
+    const statSource = KANSAI_MUNICIPALITY_SOURCES.find(
+      (s) => s.id === 'sk:source:jp:stat-census-2025-municipality-changes',
+    );
+    expect(statSource).toBeDefined();
+    expect(statSource?.url).toBe(
+      'https://www.stat.go.jp/data/kokusei/2025/kekka/zuhyou/ap_munis_2025.xlsx',
+    );
+    for (const wardCode of ['26107', '26109'] as const) {
+      const ward = kansaiMunicipalities.get(wardCode);
+      expect(ward?.validTo).toBe('2022-08-20');
+      expect(ward?.provenance.sourceIds).toContain(
+        'sk:source:jp:stat-census-2025-municipality-changes',
+      );
+      expect(ward?.provenance.sourceIds).toContain('sk:source:kyoto:municipal-boundary-history');
+      expect(ward?.provenance.sourceIds).toContain('sk:source:jp:estat-census-small-areas-2020');
+    }
   });
 
   it('pairs every leaf code with attributed geometry on the lazy subpath', async () => {
