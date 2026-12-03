@@ -92,37 +92,37 @@
           <span class="badge">SENKIRO</span>
           <h1>全周期开发进度总看板</h1>
           <div class="muted" style="margin-top:6px;">
-            線・記・路 — Every line, a story. · 主干基线：<span class="mono">main@cca0715（Exit Gate 1）</span> · 集成线：<span class="mono">integration/phase-2@6734e52（Exit Gate 2 通过）</span> · <a href="./workflow-atlas.html" style="color:var(--primary);text-decoration:none;font-weight:600;">打开 SENKIRO 総合指令盤 ↗</a>
+            線・記・路 — Every line, a story. · 主干基线：<span class="mono">main@8e9f74a（Exit Gate 2）</span> · 集成线：<span class="mono">integration/phase-3 · Wave 0</span> · <a href="./workflow-atlas.html" style="color:var(--primary);text-decoration:none;font-weight:600;">打开 SENKIRO 総合指令盤 ↗</a>
           </div>
         </div>
         <div style="text-align:right;">
           <div class="muted">当前所处项目坐标</div>
-          <div class="ok" style="font-weight:700;">Phase 2 · Exit Gate 2 通过（7/7 收官）</div>
-          <div class="muted mono">快照：2026-12-02 23:32 +08:00</div>
+          <div class="ok" style="font-weight:700;">Phase 3 · W0 已放行</div>
+          <div class="muted mono">快照：2026-12-03 00:05 +08:00</div>
         </div>
       </div>
 
       <div class="grid-4">
         <div class="subcard">
-          <div class="muted">当前阶段完成度（Phase 2）</div>
-          <div class="kpi-row"><span class="kpi-num ok">100%</span><span class="muted mono">7 / 7 单元</span></div>
-          <div class="bar"><div style="width:100%;background:var(--success)"></div></div>
-          <div class="muted">Exit Gate 2 八项全过，已验收并并入 main</div>
+          <div class="muted">当前阶段完成度（Phase 3）</div>
+          <div class="kpi-row"><span class="kpi-num ok">16.7%</span><span class="muted mono">1 / 6 单元</span></div>
+          <div class="bar"><div style="width:16.7%;background:var(--success)"></div></div>
+          <div class="muted">规范与派单已发布；工程 0/5，Gate 3 八项待验</div>
         </div>
         <div class="subcard active">
           <div class="muted">距离 Web MVP（Phase 0–3）</div>
-          <div class="kpi-row"><span class="kpi-num pri">82.6%</span><span class="muted mono">19 / 23 单元</span></div>
-          <div class="bar"><div style="width:82.6%;background:var(--primary)"></div></div>
-          <div class="muted">只余 Phase 3 四个单元即可达成完整 Web MVP</div>
+          <div class="kpi-row"><span class="kpi-num pri">80%</span><span class="muted mono">20 / 25 单元</span></div>
+          <div class="bar"><div style="width:80%;background:var(--primary)"></div></div>
+          <div class="muted">W0 → 三个并行单元 → W2 收官</div>
         </div>
         <div class="subcard">
           <div class="muted">全路线图主线（Phase 0–6）</div>
-          <div class="kpi-row"><span class="kpi-num">52.8%</span><span class="muted mono">19 / 36 单元</span></div>
-          <div class="bar"><div style="width:52.8%;background:var(--accent)"></div></div>
-          <div class="muted">含 3 座已归档 Lab 为 22 / 39（56.4%）</div>
+          <div class="kpi-row"><span class="kpi-num">52.6%</span><span class="muted mono">20 / 38 单元</span></div>
+          <div class="bar"><div style="width:52.6%;background:var(--accent)"></div></div>
+          <div class="muted">含 3 座已归档 Lab 为 23 / 41（56.1%）</div>
         </div>
         <div class="subcard">
-          <div class="muted">集成线健康度（integration/phase-2@6734e52）</div>
+          <div class="muted">上期验收基线（Phase 2 · 6734e52）</div>
           <div class="kpi-row"><span class="kpi-num ok">947 / 947</span><span class="muted mono">11 个项目</span></div>
           <div class="bar"><div style="width:100%;background:var(--success)"></div></div>
           <div class="muted">Biome 429 文件 0 错 0 警 · 四浏览器 E2E 126 / 126（Exit Gate 2 34 / 34）</div>
@@ -157,8 +157,8 @@
           <div class="muted">Exit Gate 2 通过：947/947 单测、四浏览器 E2E 126/126、已验收并并入 main。</div>
         </div>
         <div class="subcard active">
-          <div style="display:flex;justify-content:space-between;"><strong>▶ Phase 3 · 制霸与车票 (MVP)</strong><span class="mono pri">待启动 · 0/4</span></div>
-          <div class="bar"><div style="width:0%"></div></div>
+          <div style="display:flex;justify-content:space-between;"><strong>▶ Phase 3 · 制霸与车票 (MVP)</strong><span class="mono pri">Wave 0 · 1/6</span></div>
+          <div class="bar"><div style="width:16.7%"></div></div>
           <div class="muted">SQLite 四维制霸、3 套原创纪念票、关西车辆图鉴。</div>
         </div>
         <div class="subcard">
@@ -179,6 +179,18 @@
       </div>
     </section>
 
+    <section class="card">
+      <h2>Phase 3 派单与依赖</h2>
+      <table><thead><tr><th>单元</th><th>交付</th><th>状态</th></tr></thead><tbody>
+        <tr><td><a href="../dispatch/phase-3/README.md">P3-Coord</a></td><td>规范 04 与五份派单</td><td>已发布</td></tr>
+        <tr><td><a href="../dispatch/phase-3/p3-w0-contracts-brief.md">P3-W0</a></td><td>共享契约、行政区边界与站映射</td><td>首批放行</td></tr>
+        <tr><td><a href="../dispatch/phase-3/p3-sqlite-journey-brief.md">P3-S1</a></td><td>SQLite 制霸存储与恢复</td><td>待 W0 合入</td></tr>
+        <tr><td><a href="../dispatch/phase-3/p3-ticket-museum-brief.md">P3-S2</a></td><td>纪念票、收藏册与旅程海报</td><td>待 W0 合入</td></tr>
+        <tr><td><a href="../dispatch/phase-3/p3-journey-vehicles-brief.md">P3-S3</a></td><td>车辆图鉴、手选段与点亮图</td><td>待 W0 合入</td></tr>
+        <tr><td><a href="../dispatch/phase-3/p3-w2-exit-gate-brief.md">P3-W2</a></td><td>正式接线与 Exit Gate 3</td><td>待 S1–S3 合入</td></tr>
+      </tbody></table>
+    </section>
+
     <div class="grid-2">
       <section class="card">
         <h2>Phase 2 执行单元拆解（7 / 7 完成 · 100%）</h2>
@@ -197,7 +209,7 @@
       </section>
 
       <section class="card">
-        <h2>已合入正式包与单测明细（11 / 11 编译通过 · 947 / 947）</h2>
+        <h2>Phase 2 收官包与单测明细（11 / 11 编译通过 · 947 / 947）</h2>
         <table>
           <thead><tr><th>包 / 应用</th><th>核心职责</th><th>状态</th><th class="num">Vitest</th></tr></thead>
           <tbody>
@@ -240,7 +252,8 @@
         <div class="req-item"><span><strong class="mono">R-11 / R-12</strong> 通票地图与回本</span><span class="muted">Phase 4（8 款通票包）</span></div>
         <div class="req-item"><span><strong class="mono">R-20</strong> 离线旅行包</span><span class="muted">Phase 5（Expo 离线包）</span></div>
         <div class="req-item"><span><strong class="mono">R-21</strong> 账户与 HLC 同步</span><span class="muted">Phase 4 Web · Phase 5 三端</span></div>
-        <div class="req-item"><span><strong class="mono">R-17/18/19/22</strong> 摄影·站章·历史·分享</span><span class="muted">Phase 6 文化与商业 V1</span></div>
+        <div class="req-item"><span><strong class="mono">R-22</strong> 旅程点亮与纪念票分享长图</span><span class="muted">Phase 3 · S2 / W2</span></div>
+        <div class="req-item"><span><strong class="mono">R-17/18/19</strong> 摄影·站章·历史</span><span class="muted">Phase 6 文化与商业 V1</span></div>
       </div>
     </section>
   </main>

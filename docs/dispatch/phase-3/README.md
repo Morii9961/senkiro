@@ -1,0 +1,32 @@
+# Phase 3 调度总览
+
+2026-12-03 · P3-Coord（Codex 接替 Phase 2 Gemini）。基线 `origin/main@8e9f74a`，父提交 `cca0715` 与 `169782a`；Phase 2 最后工程合入点 `6734e52`。本批发布[规范 04](../../04-phase3-journey-ticket-spec.md)与五份派单。总控文档 1/1，工程交付 0/5。Exit Gate 3 八项待验。
+
+## 派单与开闸顺序
+
+| 单元 / 可复制提示词 | 建议窗口 | 当前状态 | 唯一业务写区 |
+| --- | --- | --- | --- |
+| [P3-W0 · 共享投影与关西行政区数据](p3-w0-contracts-brief.md) | Codex | 首批放行 | packages/contracts/**、packages/data-kansai/**（仅行政区来源、派生数据、专用入口及验证）、docs/01-domain-contract-v1.0.md（只追加 §7.4） |
+| [P3-S1 · 同构 SQLite 制霸与备份](p3-sqlite-journey-brief.md) | Codex | 等待 W0 合入 | packages/journey-store/**、packages/local-db/**（仅复用 v1 事务、备份与证据维护所需改动） |
+| [P3-S2 · 纪念票、收藏册与高清海报](p3-ticket-museum-brief.md) | Claude | 等待 W0 合入 | packages/ticket-museum/**、apps/web/src/features/tickets-museum/**、apps/web/tests/tickets-museum/** |
+| [P3-S3 · 车辆、Journey 与 Atlas 点亮层](p3-journey-vehicles-brief.md) | Gemini | 等待 W0 合入 | packages/rolling-stock/**、apps/web/src/features/journey/**、apps/web/src/features/vehicles/**、apps/web/src/features/atlas/journey/**、apps/web/tests/journey-vehicles/** |
+| [P3-W2 · 全链路接线与 Web MVP 验收](p3-w2-exit-gate-brief.md) | Codex | 等待 S1、S2、S3 全部合入 | apps/web/**（正式路由、模块、槽位、三语、构建与 E2E 接线） |
+
+每单还独占 `docs/dispatch/reports/<slug>.md`。建树基线统一为开闸时最新的 `integration/phase-3`，路径 `E:\Workteree\SENKIRO\<slug>`、分支 `feat/<slug>`。W0 先核对旧契约、交付接口与可用行政区底座；其合入后总控从同一 SHA 创建三棵 Wave 1 树，三者并行。W2 从三单全部验收后的 SHA 切出。S2/S3 在自己目录内以组件入口或测试页面验收，夹具标明用途；真实应用入口、共享 i18n、应用依赖和正式跨包接线由 W2 独占。组件用参数注入数据与回调，Wave 1 无须互合分支。
+
+新增包使用包内清单和仓内已有版本。按 [HANDOFF_PROTOCOL](../HANDOFF_PROTOCOL.md) 唯一共享例外为 pnpm 自动生成的 `pnpm-lock.yaml`，只准本单 importer/现有依赖链接；交付列出差异。发生真实锁冲突由总控按协议统一重锁或派原单元修复，根级工程配置变更走 Contract Requests。总控只发布 docs、管理工作树与 Git。
+
+## 交付与合入
+
+1. 子窗口按派单分 30–45 分钟绿灯提交，末尾附固定署名；报告列 base/head、文件清单、命令/退出码、反例、数据来源、截图、未测项与下一步。交回本地分支和实际最终 SHA，主控复核前不合入。
+2. 主控先验 merge-base、实际 SHA、逐提交 trailer、三点 diff 与白名单、许可、探针/里程/票面关键路径；其他会话另开的 `claude/*` 等分支须先经 Morii 允许。复跑使用 PowerShell、`$env:TURBO_FORCE='true'`、`$env:VITEST_MAX_WORKERS='1'`，全仓 `pnpm check`、`pnpm build`、`pnpm exec turbo run test --concurrency=2`；涉及浏览器的按单重放，W2 全四配置。在临时验证树或候选合并上验证，失败交回责任单元；清缓存用强制执行，不删除 node_modules。
+3. 通过后以带规定署名的 `--no-ff` 合入，立即 `git push origin integration/phase-3`。登记验收 SHA、实际结果和后续开闸，同时更新本页及 status 三件套；每次文档发布立即推送同一分支。阶段末 fetch 并验证最新 origin/main 是集成祖先；若已分叉先协调集成新主线并复验。八项通过后按交接书用 commit-tree 生成双亲合并（首亲 origin/main、次亲集成 HEAD、含署名），非强制推送 main，通知 Morii 在个人检出快进。
+4. 各窗口接近 5 小时配额 95% 时停在干净绿点，报告标 `PAUSED_QUOTA`，附复工命令和 SHA，提醒 Morii 切换或 /compact。限制或来源实证缺失标 `BLOCKED`。总控建树并执行 `pnpm install --offline --frozen-lockfile`。旧树和 node_modules 删除须 Morii 逐项同意并确认无会话占用。保护清单以[交接书](P3-COORD-HANDOFF.md)为准。
+
+## 本轮记录
+
+- 从最新远端 main 创建集成树，pnpm 10.33.0 离线锁定安装成功，12 个 workspace 项目、199 个包复用、0 下载。
+- 开局源码核对：旧覆盖率遇未知公里即 null；当前关西生成站点 878/878 缺行政码；数据补录入口位于 `src/kansai/manual/`。W0 从这三处落地。首批仅派 W0，子窗口由 Morii 手动启动。
+- Phase 2 的 947/947 单测和 126/126 E2E 是上一阶段证据。Phase 3 截图、工程复跑和八项验收从各单真实交付后登记。
+
+- 2026-12-03 Morii 确认保留全部八棵旧树（六棵 p2-*、ops-workflow-atlas、integration-phase-2）。

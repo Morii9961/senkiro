@@ -2,25 +2,23 @@
   "schema_version": "1.1",
   "project_id": "senkiro.main",
   "project_name": "SENKIRO",
-  "snapshot_at": "2026-12-02T23:32:00+08:00",
+  "snapshot_at": "2026-12-03T00:05:07+08:00",
   "source": {
-    "branch": "integration/phase-2",
-    "base_main_sha": "cca0715",
-    "integration_sha": "6734e52",
-    "tests_rerun": true,
+    "branch": "integration/phase-3",
+    "base_main_sha": "8e9f74a",
+    "integration_sha": "8e9f74a",
+    "tests_rerun": false,
     "basis": [
-      "integration/phase-2@6734e52（P2-W2 合入后）主控 TURBO_FORCE=true 复跑：Biome 429 文件 0 错 0 警，11 个项目 typecheck / build 通过，Vitest 947/947（88 测试文件，web 167，local-db 30）",
-      "Playwright Exit Gate 2 四浏览器全绿：chromium 63 + chromium-software 9 + firefox 27 + webkit 27 = 126/126（11.2m，Exit Gate 2 34/34）；入口 + 静态依赖 180.0 kB gzip",
-      "route-engine 合成基准（864 站）实测：索引构建 63.86 ms、单站 p95 2.40 ms、商圈 p95 57.21 ms（达标 §3.5 上限 500 / 25 / 100 ms）；data:build 只读验证 16 项产物零变化",
-      "OPS-VIZ 核验：build-atlas.mjs --check 通过（357 个 Git 对象、44 份文档零漂移）；P2-W2 24 张深浅色截图及 OPS-VIZ 11 张截图全部目视通过"
+      "本批文档发布前的集成代码基线为 8e9f74a；pnpm 离线冻结安装完成，源码及派单核对。",
+      "Phase 2 清缓存复跑 947/947 单测与 126/126 E2E 见 phase-2/README §§6.15–6.17。"
     ]
   },
   "reporter": {
-    "agent": "gemini",
-    "note": "Chief Coordinator (P2-Coord) — closed Phase 2 Exit Gate 2 and handed off to Phase 3"
+    "agent": "codex",
+    "note": "Phase 3 总控 P3-Coord"
   },
-  "stage": "phase_2_completed",
-  "summary": "Phase 2（7/7 单元 + OPS-VIZ 支线）已全部验收合入并并入 main（947/947 单测、126/126 四浏览器 E2E、12 例黄金运价独立复核），Phase 3 总控交接书已就绪。",
+  "stage": "phase_3_wave_0",
+  "summary": "规范 04 和五份派单发布。W0 首批放行，工程 0/5。S1/S2/S3 等待 W0，W2 等待三单合入。Exit Gate 3 八项待验。",
   "overall_progress": null,
   "milestones": [
     {
@@ -198,20 +196,31 @@
         "docs/dispatch/phase-2/README.md"
       ],
       "human_acceptance": "done"
+    },
+    {
+      "id": "p3_coord_spec_dispatch",
+      "title": "Phase 3 规范冻结与五单发布",
+      "status": "done",
+      "evidence_level": "repo_artifact",
+      "evidence_refs": [
+        "docs/04-phase3-journey-ticket-spec.md",
+        "docs/dispatch/phase-3/README.md"
+      ],
+      "human_acceptance": "not_required"
     }
   ],
   "blockers": [],
   "next_actions": [
     {
-      "id": "phase3_kickoff",
-      "title": "启动 Phase 3（P3-Coord）：基于 origin/main 挂载 integration/phase-3，撰写规范 04 与派单书（含 P3-W0 / S1–S3 / W2）",
+      "id": "p3_w0_contracts",
+      "title": "执行 W0 契约与行政区底座",
       "priority": "P0",
-      "result": "跑通「查线 → 规划比价 → 实乘记录 → SQLite 足迹与地图点亮 → 纪念车票」Web MVP 北极星闭环。"
+      "result": "验收兼容投影、来源、边界、站映射及对接表后放行三棵 Wave 1 工作树。"
     },
     {
       "id": "probe_synthetic_rides",
       "title": "LocalDb 探针自检行（dataNature=synthetic）写入真实 ride_records；Phase 3 journey-store 统计须默认排除合成行",
-      "priority": "P1",
+      "priority": "P0",
       "result": "作为 Phase 3 P3-S1 必测反例；同时明确 Osaka Metro 44 段 operatingKm=null 的营业里程统计口径。"
     },
     {
@@ -223,8 +232,8 @@
   ],
   "needs_morii": [
     {
-      "id": "pull_main_and_start_p3",
-      "decision": "在 E:\\SENKIRO 执行 git pull --ff-only 同步 main，确认后清理已合入的 Phase 2 工作树，并用 docs/dispatch/phase-3/P3-COORD-HANDOFF.md 开启 Phase 3。"
+      "id": "launch_w0",
+      "decision": "在已派 W0 工作树的新窗口粘贴派单提示词。"
     }
   ],
   "decisions": [
@@ -380,6 +389,15 @@
         "docs/dispatch/phase-2/README.md",
         "docs/dispatch/reports/p2-w2-exit-gate.md",
         "docs/dispatch/phase-3/P3-COORD-HANDOFF.md"
+      ]
+    },
+    {
+      "id": "p3_start_retain_old_trees",
+      "date": "2026-12-03",
+      "by": "morii",
+      "decision": "总控负责建树与离线安装，保留全部八棵旧树。",
+      "refs": [
+        "docs/dispatch/phase-3/README.md"
       ]
     }
   ]
