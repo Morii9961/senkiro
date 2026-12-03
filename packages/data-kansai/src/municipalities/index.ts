@@ -32,6 +32,24 @@ const censusSource: SourceRecord = {
     'Dissolved census areas by five-digit municipality code, transformed to WGS 84 and simplified for display. Statistical boundaries may differ from legal boundaries.',
 };
 
+const statBureauChangeSource: SourceRecord = {
+  id: 'sk:source:jp:stat-census-2025-municipality-changes',
+  title: '市区町村の変更情報一覧及び境界変更による組替人口の増減一覧（令和7年国勢調査）',
+  publisher: '総務省統計局',
+  url: 'https://www.stat.go.jp/data/kokusei/2025/kekka/zuhyou/ap_munis_2025.xlsx',
+  retrievedAt: '2026-12-03',
+  sourceDate: '2022-08-20',
+  license: 'Official statistics publication; facts only',
+  licenseUrl: 'https://www.stat.go.jp/rijou.html',
+  commercialUse: 'conditional',
+  redistribution: 'conditional',
+  shareAlike: false,
+  attributionText:
+    '総務省統計局「市区町村の変更情報一覧及び境界変更による組替人口の増減一覧」（京都府行・2022-08-20 境界変更）',
+  notes:
+    'Primary Statistics Bureau table (Kyoto Prefecture rows) recording the 2022-08-20 ward boundary change between Minami-ku (26107) and Fushimi-ku (26109).',
+};
+
 const kyotoChangeSource: SourceRecord = {
   id: 'sk:source:kyoto:municipal-boundary-history',
   title: '京都市・行政区の区域',
@@ -51,6 +69,7 @@ const kyotoChangeSource: SourceRecord = {
 
 export const KANSAI_MUNICIPALITY_SOURCES: readonly SourceRecord[] = [
   censusSource,
+  statBureauChangeSource,
   kyotoChangeSource,
   ...KANSAI_SOURCES.filter(
     ({ id }) =>
@@ -77,7 +96,10 @@ export const kansaiMunicipalities: ReadonlyMap<string, Municipality> = new Map(
         prefectureCode: municipalityCode.slice(0, 2),
         names: makeLocalizedNames({ ja }),
         provenance: boundaryChanged
-          ? { ...provenance, sourceIds: [censusSource.id, kyotoChangeSource.id] }
+          ? {
+              ...provenance,
+              sourceIds: [censusSource.id, statBureauChangeSource.id, kyotoChangeSource.id],
+            }
           : provenance,
         validFrom: KANSAI_MUNICIPALITY_DATE,
         validTo: boundaryChanged ? '2022-08-20' : null,
