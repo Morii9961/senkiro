@@ -1,0 +1,198 @@
+import type {
+  ConfirmJourneyRidesInput,
+  JourneyAccess,
+  JourneyRideInput,
+  JourneySnapshot,
+  Locale,
+  SkId,
+  TrackGraph,
+} from '@senkiro/contracts';
+import { useState } from 'react';
+import type { RideDraft } from '../route/ride-draft.ts';
+import { JourneyMetricsBar } from './JourneyMetricsBar.tsx';
+import { JourneyTimeline, type JourneyVehicleSummary } from './JourneyTimeline.tsx';
+import styles from './journey.module.css';
+import { JOURNEY_MESSAGES } from './journey-messages.ts';
+import { ManualRideComposer } from './ManualRideComposer.tsx';
+
+export type JourneyWriteCallbacks = Pick<
+  JourneyAccess,
+  'confirmRides' | 'editRide' | 'undoRide' | 'deleteRide'
+>;
+
+export interface JourneyWorkspaceProps {
+  readonly snapshot: JourneySnapshot;
+  readonly trackGraph: TrackGraph;
+  readonly vehicles: readonly JourneyVehicleSummary[];
+  readonly lang: Locale;
+  readonly callbacks: JourneyWriteCallbacks;
+  readonly onRefresh: () => Promise<void> | void;
+  readonly initialComposerOpen?: boolean;
+  readonly initialRouteDrafts?: {
+    readonly drafts: readonly RideDraft[];
+    readonly skipped: readonly { legId: string; reason: 'missing-segments' }[];
+    readonly travelDate: string;
+  } | null;
+  readonly selectedRideId?: SkId<'ride'> | null;
+  readonly onSelectRide?: (entry: JourneyRideInput) => void;
+  readonly onInspectVehicle?: (vehicleSeriesId: SkId<'vehicle'>) => void;
+}
+
+export function JourneyWorkspace({
+  snapshot,
+  trackGraph,
+  vehicles,
+  lang,
+  callbacks,
+  onRefresh,
+  initialComposerOpen = false,
+  initialRouteDrafts = null,
+  selectedRideId = null,
+  onSelectRide,
+  onInspectVehicle,
+}: JourneyWorkspaceProps) {
+  const m = JOURNEY_MESSAGES[lang];
+  const [composerOpen, setComposerOpen] = useState(
+    initialComposerOpen || initialRouteDrafts !== null,
+  );
+  const [editingEntry, setEditingEntry] = useState<JourneyRideInput | null>(null);
+  const [routeDrafts, setRouteDrafts] = useState(initialRouteDrafts);
+  const [busy, setBusy] = useState(false);
+  const [errorBanner, setErrorBanner] = useState<string | null>(null);
+
+  const handleConfirmRides = async (input: ConfirmJourneyRidesInput): Promise<boolean> => {
+    setBusy(true);
+    setErrorBanner(null);
+    try {
+      const res = await callbacks.confirmRides(input);
+      if (!res.ok) {
+        setErrorBanner(m.failures[res.code]);
+        return false;
+      }
+      await onRefresh();
+      setComposerOpen(false);
+      setRouteDrafts(null);
+      return true;
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const handleSaveEdit = async (input: JourneyRideInput): Promise<boolean> => {
+    setBusy(true);
+    setErrorBanner(null);
+    try {
+      const res = await callbacks.editRide(input);
+      if (!res.ok) {
+        setErrorBanner(m.failures[res.code]);
+        return false;
+      }
+      await onRefresh();
+      setEditingEntry(null);
+      setComposerOpen(false);
+      return true;
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const handleUndo = async (rideId: SkId<'ride'>) => {
+    setBusy(true);
+    setErrorBanner(null);
+    try {
+      const res = await callbacks.undoRide(rideId);
+      if (!res.ok) {
+        setErrorBanner(m.failures[res.code]);
+        return;
+      }
+      await onRefresh();
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const handleDelete = async (rideId: SkId<'ride'>) => {
+    setBusy(true);
+    setErrorBanner(null);
+    try {
+      const res = await callbacks.deleteRide(rideId);
+      if (!res.ok) {
+        setErrorBanner(m.failures[res.code]);
+        return;
+      }
+      await onRefresh();
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <div className={styles.workspace} data-journey-workspace="">
+      <header className={styles.workspaceHeader}>
+        <h2 className={styles.workspaceTitle}>{m.title}</h2>
+        {!composerOpen ? (
+          <button
+            type="button"
+            className={styles.primaryBtn}
+            disabled={busy}
+            onClick={() => {
+              setEditingEntry(null);
+              setRouteDrafts(null);
+              setErrorBanner(null);
+              setComposerOpen(true);
+            }}
+          >
+            {m.addManualRide}
+          </button>
+        ) : null}
+      </header>
+
+      <JourneyMetricsBar snapshot={snapshot} lang={lang} />
+
+      {errorBanner ? (
+        <div className={styles.errorBanner} role="alert" data-journey-error="">
+          {errorBanner}
+        </div>
+      ) : null}
+
+      {composerOpen ? (
+        <ManualRideComposer
+          trackGraph={trackGraph}
+          vehicles={vehicles}
+          lang={lang}
+          busy={busy}
+          initialDate={snapshot.query.catalogDate}
+          editingEntry={editingEntry}
+          initialRouteDrafts={routeDrafts}
+          onConfirmRides={handleConfirmRides}
+          onSaveEdit={handleSaveEdit}
+          onCancel={() => {
+            setComposerOpen(false);
+            setEditingEntry(null);
+            setRouteDrafts(null);
+            setErrorBanner(null);
+          }}
+        />
+      ) : null}
+
+      <JourneyTimeline
+        entries={snapshot.timeline}
+        trackGraph={trackGraph}
+        vehicles={vehicles}
+        lang={lang}
+        busy={busy}
+        selectedRideId={selectedRideId}
+        {...(onSelectRide ? { onSelectRide } : {})}
+        onEditRide={(entry) => {
+          setEditingEntry(entry);
+          setRouteDrafts(null);
+          setErrorBanner(null);
+          setComposerOpen(true);
+        }}
+        onUndoRide={handleUndo}
+        onDeleteRide={handleDelete}
+        {...(onInspectVehicle ? { onInspectVehicle } : {})}
+      />
+    </div>
+  );
+}
