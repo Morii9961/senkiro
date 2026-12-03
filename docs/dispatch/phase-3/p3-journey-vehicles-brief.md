@@ -1,12 +1,12 @@
 # P3-S3 · 车辆、Journey 与 Atlas 点亮层
 
-**开闸条件**　等待 W0 合入。基准 `integration/phase-3`，目标 `feat/p3-journey-vehicles`，目录 `E:\Workteree\SENKIRO\p3-journey-vehicles`。建议 Gemini 独立窗口。
+**开闸条件**　W0 已合入 475cb2b，Wave 1 放行。基准 `integration/phase-3`，目标 `feat/p3-journey-vehicles`，目录 `E:\Workteree\SENKIRO\p3-journey-vehicles`。建议 Gemini 独立窗口。
 
 ## 一键复制启动提示词
 
 ```text
-你是 SENKIRO P3-S3，负责车辆、Journey 与 Atlas 点亮层。请用简体中文，直接实施并验证。仅在 E:\Workteree\SENKIRO\p3-journey-vehicles 的 feat/p3-journey-vehicles 工作；这棵树由总控从 integration/phase-3 创建并离线安装。先核对路径、分支、HEAD 与干净状态，记录 base。开闸条件：等待 W0 合入。
-先读本树 docs/dispatch/phase-3/p3-journey-vehicles-brief.md 全文、docs/04-phase3-journey-ticket-spec.md、docs/dispatch/phase-3/README.md、docs/dispatch/HANDOFF_PROTOCOL.md。以本单 S0–S5、反例与验收证据为完成条件。ownedPaths 为 packages/rolling-stock/**、apps/web/src/features/journey/**、apps/web/src/features/vehicles/**、apps/web/src/features/atlas/journey/**、apps/web/tests/journey-vehicles/**，另限本单报告 docs/dispatch/reports/p3-journey-vehicles.md；仅允许 pnpm 自动生成与本单依赖直接相关的锁文件差异。按本单逐机位实拍深浅色、打开实际产物、逐张记观察。
+你是 SENKIRO P3-S3，负责车辆、Journey 与 Atlas 点亮层。请用简体中文，直接实施并验证。仅在 E:\Workteree\SENKIRO\p3-journey-vehicles 的 feat/p3-journey-vehicles 工作；这棵树由总控从 integration/phase-3 创建并离线安装。先核对路径、分支、HEAD 与干净状态，记录 base。开闸条件：W0 已合入 475cb2b，Wave 1 放行。
+先读本树 docs/dispatch/reports/p3-w0-contracts.md 的 Wave 1 对接表，再读 docs/dispatch/phase-3/p3-journey-vehicles-brief.md 全文、docs/04-phase3-journey-ticket-spec.md、docs/dispatch/phase-3/README.md、docs/dispatch/HANDOFF_PROTOCOL.md。以本单 S0–S5、反例与验收证据为完成条件。ownedPaths 为 packages/rolling-stock/**、apps/web/src/features/journey/**、apps/web/src/features/vehicles/**、apps/web/src/features/atlas/journey/**、apps/web/tests/journey-vehicles/**、packages/data-kansai/src/municipalities/index.ts、packages/data-kansai/tests/municipalities.test.ts（仅京都截止日直接来源及断言），另限本单报告 docs/dispatch/reports/p3-journey-vehicles.md；仅允许 pnpm 自动生成与本单依赖直接相关的锁文件差异。按本单逐机位实拍深浅色、打开实际产物、逐张记观察。
 禁止改根检出、其它工作树、集成分支、历史 Claude 会话、Lab、raw 备份，禁止删工作树/node_modules。Lab 只读 git show。缺跨包契约写 Contract Requests。每个绿灯里程碑提交并在末尾加下面这一整行：
 Co-authored-by: gemini-code-assist[bot] <176961590+gemini-code-assist[bot]@users.noreply.github.com>
 5 小时窗口接近 95% 时在干净提交点写 PAUSED_QUOTA，列 SHA、已测/未测、下一步，提醒 Morii 切换或 /compact。完成时报告 READY_FOR_MERGE，返回本地分支与实际最终 SHA，由 Morii 转交总控。
@@ -27,6 +27,8 @@ Co-authored-by: gemini-code-assist[bot] <176961590+gemini-code-assist[bot]@users
 Journey 实现可键盘操作的日期时间轴、空库、手动连续区段/反向、多腿审阅、缺段提示、编辑撤销删除与失败反馈。四维指标绑定 W0 接口，显示区段与已知公里两套分子/分母及漏计说明。分项测日期、0 日元与未知、双击、取消和长名。
 
 ### S3
+
+京都两区的 2022-08-20 截止日以统计局《市区町村の変更情報一覧及び境界変更による組替人口の増減一覧》京都府行为依据。S3 在数据来源列表补该一手记录，令两区的 provenance.sourceIds 指向它，保留其他已核实来源，不改变有效期和归属。 新增断言覆盖两区引用及公开出处，并在 Atlas 的来源说明中可达。[统计局原表](https://www.stat.go.jp/data/kokusei/2025/kekka/zuhyou/ap_munis_2025.xlsx)
 
 Atlas 可挂载点亮层按已乘 segment ID 着色；点选查看证据，线路/公司/行政区切换、未知边界留空且可解释。完成车型详情、选择/清除与已乘徽记，显示真实/示意状态。用本单组件入口检验跨视图一致性；将模块挂载参数、状态刷新回调与事件记录给 W2。
 

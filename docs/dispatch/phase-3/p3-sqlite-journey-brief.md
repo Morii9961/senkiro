@@ -1,12 +1,12 @@
 # P3-S1 · 同构 SQLite 制霸与备份
 
-**开闸条件**　等待 W0 合入。基准 `integration/phase-3`，目标 `feat/p3-sqlite-journey`，目录 `E:\Workteree\SENKIRO\p3-sqlite-journey`。建议 Codex 独立窗口。
+**开闸条件**　W0 已合入 475cb2b，Wave 1 放行。基准 `integration/phase-3`，目标 `feat/p3-sqlite-journey`，目录 `E:\Workteree\SENKIRO\p3-sqlite-journey`。建议 Codex 独立窗口。
 
 ## 一键复制启动提示词
 
 ```text
-你是 SENKIRO P3-S1，负责同构 SQLite 制霸与备份。请用简体中文，直接实施并验证。仅在 E:\Workteree\SENKIRO\p3-sqlite-journey 的 feat/p3-sqlite-journey 工作；这棵树由总控从 integration/phase-3 创建并离线安装。先核对路径、分支、HEAD 与干净状态，记录 base。开闸条件：等待 W0 合入。
-先读本树 docs/dispatch/phase-3/p3-sqlite-journey-brief.md 全文、docs/04-phase3-journey-ticket-spec.md、docs/dispatch/phase-3/README.md、docs/dispatch/HANDOFF_PROTOCOL.md。以本单 S0–S5、反例与验收证据为完成条件。ownedPaths 为 packages/journey-store/**、packages/local-db/**（仅复用 v1 事务、备份与证据维护所需改动），另限本单报告 docs/dispatch/reports/p3-sqlite-journey.md；仅允许 pnpm 自动生成与本单依赖直接相关的锁文件差异。
+你是 SENKIRO P3-S1，负责同构 SQLite 制霸与备份。请用简体中文，直接实施并验证。仅在 E:\Workteree\SENKIRO\p3-sqlite-journey 的 feat/p3-sqlite-journey 工作；这棵树由总控从 integration/phase-3 创建并离线安装。先核对路径、分支、HEAD 与干净状态，记录 base。开闸条件：W0 已合入 475cb2b，Wave 1 放行。
+先读本树 docs/dispatch/reports/p3-w0-contracts.md 的 Wave 1 对接表，再读 docs/dispatch/phase-3/p3-sqlite-journey-brief.md 全文、docs/04-phase3-journey-ticket-spec.md、docs/dispatch/phase-3/README.md、docs/dispatch/HANDOFF_PROTOCOL.md。以本单 S0–S5、反例与验收证据为完成条件。ownedPaths 为 packages/journey-store/**、packages/local-db/**（仅复用 v1 事务、备份与证据维护所需改动），另限本单报告 docs/dispatch/reports/p3-sqlite-journey.md；仅允许 pnpm 自动生成与本单依赖直接相关的锁文件差异。
 禁止改根检出、其它工作树、集成分支、历史 Claude 会话、Lab、raw 备份，禁止删工作树/node_modules。Lab 只读 git show。缺跨包契约写 Contract Requests。每个绿灯里程碑提交并在末尾加下面这一整行：
 Co-authored-by: gemini-code-assist[bot] <176961590+gemini-code-assist[bot]@users.noreply.github.com>
 5 小时窗口接近 95% 时在干净提交点写 PAUSED_QUOTA，列 SHA、已测/未测、下一步，提醒 Morii 切换或 /compact。完成时报告 READY_FOR_MERGE，返回本地分支与实际最终 SHA，由 Morii 转交总控。

@@ -2,23 +2,23 @@
   "schema_version": "1.1",
   "project_id": "senkiro.main",
   "project_name": "SENKIRO",
-  "snapshot_at": "2026-12-03T00:05:07+08:00",
+  "snapshot_at": "2026-12-03T10:18:50+08:00",
   "source": {
     "branch": "integration/phase-3",
     "base_main_sha": "8e9f74a",
-    "integration_sha": "8e9f74a",
-    "tests_rerun": false,
+    "integration_sha": "475cb2b",
+    "tests_rerun": true,
     "basis": [
-      "本批文档发布前的集成代码基线为 8e9f74a；pnpm 离线冻结安装完成，源码及派单核对。",
-      "Phase 2 清缓存复跑 947/947 单测与 126/126 E2E 见 phase-2/README §§6.15–6.17。"
+      "W0 合并候选 11/11 typecheck 与 build，21/21 无缓存测试任务，956/956 单测。",
+      "七份 e-Stat ZIP 重建一致，三项几何反例通过；2026-12-03 查询 758 个有效、93 个歧义、27 个过期。本轮未跑 E2E。"
     ]
   },
   "reporter": {
     "agent": "codex",
     "note": "Phase 3 总控 P3-Coord"
   },
-  "stage": "phase_3_wave_0",
-  "summary": "规范 04 和五份派单发布。W0 首批放行，工程 0/5。S1/S2/S3 等待 W0，W2 等待三单合入。Exit Gate 3 八项待验。",
+  "stage": "phase_3_wave_1",
+  "summary": "W0 已合入 475cb2b，工程 1/5。S1/S2/S3 并行放行，W2 等待三单。Exit Gate 3 八项待验。",
   "overall_progress": null,
   "milestones": [
     {
@@ -207,15 +207,26 @@
         "docs/dispatch/phase-3/README.md"
       ],
       "human_acceptance": "not_required"
+    },
+    {
+      "id": "p3_w0_contracts",
+      "title": "P3-W0 契约与版本化行政区底座（475cb2b）",
+      "status": "done",
+      "evidence_level": "verified_test",
+      "evidence_refs": [
+        "docs/dispatch/reports/p3-w0-contracts.md",
+        "docs/dispatch/phase-3/README.md"
+      ],
+      "human_acceptance": "not_required"
     }
   ],
   "blockers": [],
   "next_actions": [
     {
-      "id": "p3_w0_contracts",
-      "title": "执行 W0 契约与行政区底座",
+      "id": "p3_wave1",
+      "title": "三个独立窗口并行执行 S1/S2/S3",
       "priority": "P0",
-      "result": "验收兼容投影、来源、边界、站映射及对接表后放行三棵 Wave 1 工作树。"
+      "result": "交付 SQLite 存储、数字纪念票与旅程图鉴；S3 补京都原表引用。"
     },
     {
       "id": "probe_synthetic_rides",
@@ -232,8 +243,8 @@
   ],
   "needs_morii": [
     {
-      "id": "launch_w0",
-      "decision": "在已派 W0 工作树的新窗口粘贴派单提示词。"
+      "id": "launch_p3_wave1",
+      "decision": "在三棵独立工作树分别启动本单会话。"
     }
   ],
   "decisions": [

@@ -1,15 +1,15 @@
 # Phase 3 调度总览
 
-2026-12-03 · P3-Coord（Codex 接替 Phase 2 Gemini）。基线 `origin/main@8e9f74a`，父提交 `cca0715` 与 `169782a`；Phase 2 最后工程合入点 `6734e52`。本批发布[规范 04](../../04-phase3-journey-ticket-spec.md)与五份派单。总控文档 1/1，工程交付 0/5。Exit Gate 3 八项待验。
+2026-12-03 · P3-Coord（Codex 接替 Phase 2 Gemini）。基线 `origin/main@8e9f74a`，父提交 `cca0715` 与 `169782a`；Phase 2 最后工程合入点 `6734e52`。本批发布[规范 04](../../04-phase3-journey-ticket-spec.md)与五份派单。总控文档 1/1，工程交付 1/5。Exit Gate 3 八项待验。
 
 ## 派单与开闸顺序
 
 | 单元 / 可复制提示词 | 建议窗口 | 当前状态 | 唯一业务写区 |
 | --- | --- | --- | --- |
-| [P3-W0 · 共享投影与关西行政区数据](p3-w0-contracts-brief.md) | Codex | 首批放行 | packages/contracts/**、packages/data-kansai/**（仅行政区来源、派生数据、专用入口及验证）、docs/01-domain-contract-v1.0.md（只追加 §7.4） |
-| [P3-S1 · 同构 SQLite 制霸与备份](p3-sqlite-journey-brief.md) | Codex | 等待 W0 合入 | packages/journey-store/**、packages/local-db/**（仅复用 v1 事务、备份与证据维护所需改动） |
-| [P3-S2 · 纪念票、收藏册与高清海报](p3-ticket-museum-brief.md) | Claude | 等待 W0 合入 | packages/ticket-museum/**、apps/web/src/features/tickets-museum/**、apps/web/tests/tickets-museum/** |
-| [P3-S3 · 车辆、Journey 与 Atlas 点亮层](p3-journey-vehicles-brief.md) | Gemini | 等待 W0 合入 | packages/rolling-stock/**、apps/web/src/features/journey/**、apps/web/src/features/vehicles/**、apps/web/src/features/atlas/journey/**、apps/web/tests/journey-vehicles/** |
+| [P3-W0 · 共享投影与关西行政区数据](p3-w0-contracts-brief.md) | Codex | 已合入 475cb2b | packages/contracts/**、packages/data-kansai/**（仅行政区来源、派生数据、专用入口及验证）、docs/01-domain-contract-v1.0.md（只追加 §7.4） |
+| [P3-S1 · 同构 SQLite 制霸与备份](p3-sqlite-journey-brief.md) | Codex | Wave 1 已放行 | packages/journey-store/**、packages/local-db/**（仅复用 v1 事务、备份与证据维护所需改动） |
+| [P3-S2 · 纪念票、收藏册与高清海报](p3-ticket-museum-brief.md) | Claude | Wave 1 已放行 | packages/ticket-museum/**、apps/web/src/features/tickets-museum/**、apps/web/tests/tickets-museum/** |
+| [P3-S3 · 车辆、Journey 与 Atlas 点亮层](p3-journey-vehicles-brief.md) | Gemini | Wave 1 已放行 | packages/rolling-stock/**、apps/web/src/features/journey/**、apps/web/src/features/vehicles/**、apps/web/src/features/atlas/journey/**、apps/web/tests/journey-vehicles/**、packages/data-kansai/src/municipalities/index.ts、packages/data-kansai/tests/municipalities.test.ts（仅京都截止日直接来源及断言） |
 | [P3-W2 · 全链路接线与 Web MVP 验收](p3-w2-exit-gate-brief.md) | Codex | 等待 S1、S2、S3 全部合入 | apps/web/**（正式路由、模块、槽位、三语、构建与 E2E 接线） |
 
 每单还独占 `docs/dispatch/reports/<slug>.md`。建树基线统一为开闸时最新的 `integration/phase-3`，路径 `E:\Workteree\SENKIRO\<slug>`、分支 `feat/<slug>`。W0 先核对旧契约、交付接口与可用行政区底座；其合入后总控从同一 SHA 创建三棵 Wave 1 树，三者并行。W2 从三单全部验收后的 SHA 切出。S2/S3 在自己目录内以组件入口或测试页面验收，夹具标明用途；真实应用入口、共享 i18n、应用依赖和正式跨包接线由 W2 独占。组件用参数注入数据与回调，Wave 1 无须互合分支。
@@ -30,3 +30,11 @@
 - Phase 2 的 947/947 单测和 126/126 E2E 是上一阶段证据。Phase 3 截图、工程复跑和八项验收从各单真实交付后登记。
 
 - 2026-12-03 Morii 确认保留全部八棵旧树（六棵 p2-*、ops-workflow-atlas、integration-phase-2）。
+
+## W0 合入与 Wave 1 放行（2026-12-03）
+
+- 双亲合并 `475cb2b`（第一父 `aaf11a4`，第二父 `1dd6a4c`），四个提交署名齐全，26 个路径符合白名单。SQLite v1、既有票面守卫、轨道数据与锁文件无改动。[W0 报告和对接表](../reports/p3-w0-contracts.md)
+- 同一候选树强制无缓存：Biome 446 文件、11/11 typecheck、11/11 build、21/21 测试任务、89 个文件、956/956 单测。首次 Web 测试本机回环遭沙箱 EACCES，按规程在本机重跑全仓通过。本单未跑浏览器 E2E。
+- 主控复跑三项几何反例并用原七份 ZIP 独立重建，目录逐文件一致。274 个统计边界与 878 个索引位；固定目录可匹配 785 个站，按 2026-12-03 过滤后 758 个有效，93 个歧义、27 个京都旧界过期。
+- 京都两区的 2022-08-20 截止日以统计局《市区町村の変更情報一覧及び境界変更による組替人口の増減一覧》京都府行为依据。S3 在数据来源列表补该一手记录，令两区的 provenance.sourceIds 指向它，保留其他已核实来源，不改变有效期和归属。 [统计局变更表](https://www.stat.go.jp/data/kokusei/2025/kekka/zuhyou/ap_munis_2025.xlsx) · [e-Stat 统计边界使用说明](https://www.e-stat.go.jp/help/data-definition-information/download)
+- S1、S2、S3 从本次放行文档提交统一建树，各自使用 W0 报告列出的正式接口。W2 仍待三单合入。

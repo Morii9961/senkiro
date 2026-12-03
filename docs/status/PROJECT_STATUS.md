@@ -1,8 +1,8 @@
 # SENKIRO 项目状态
 
-快照 2026-12-03T00:05:07+08:00 · 协议 1.1 · 项目 ID `senkiro.main` · 总控 P3-Coord（Codex）
+快照 2026-12-03T10:18:50+08:00 · 协议 1.1 · 项目 ID `senkiro.main` · 总控 P3-Coord（Codex）
 
-**Phase 3 Wave 0 已放行。** `main@8e9f74a` 已包含 Exit Gate 2。集成线 `integration/phase-3` 已发布[规范 04](../04-phase3-journey-ticket-spec.md)与[五份派单](../dispatch/phase-3/README.md)。总控文档 1/1，工程 0/5，Exit Gate 3 八项待验。
+**Phase 3 Wave 1 三单已放行。** `main@8e9f74a` 已包含 Exit Gate 2。集成线 `integration/phase-3` 已发布[规范 04](../04-phase3-journey-ticket-spec.md)与[五份派单](../dispatch/phase-3/README.md)。W0 已合入 `475cb2b`，总控文档 1/1，工程 1/5，Exit Gate 3 八项待验。
 
 ## Phase 2 历史验收
 
@@ -34,16 +34,17 @@
 | `ops_workflow_atlas` | 支线 (`OPS-VIZ`)：SENKIRO 総合指令盤全周期多轨运行图与锁闭表 | **完成**（`b6a2259`） | 主控复跑 `build-atlas --check` + 离线 Chromium 验收 + 11 张截图目视；[指令盤](./workflow-atlas.html) · [报告](../dispatch/reports/ops-workflow-atlas.md) | 已验收（R2 截图目视） |
 | `exit_gate_2` | Exit Gate 2（`P2-W2`） | **完成**（`6734e52`） | 主控复跑 947/947 + 四浏览器 E2E 126/126 + 24 张截图目视；[README §6.16](../dispatch/phase-2/README.md) · [报告](../dispatch/reports/p2-w2-exit-gate.md) | 已验收（截图目视 + 黄金运价独立抽查） |
 | `p3_coord_spec_dispatch` | 规范 04、五份派单及三件套 | **已发布** | [Wave 0](../dispatch/phase-3/README.md) | 无需 |
+| `p3_w0_contracts` | W0 契约与关西统计边界 | **已合入**（`475cb2b`） | [交接报告](../dispatch/reports/p3-w0-contracts.md) · 主控 956/956 单测、重建无差异 | 无需 |
 
 ## 下一步
 
-1. Morii 在首批 P3-W0 独立窗口启动契约与行政区底座。
-2. W0 合入后总控建树放行 S1/S2/S3；三单合入后 W2 承接正式接线与四配置验收。
+1. Morii 分别启动 S1 存储、S2 票册、S3 图鉴与点亮层。
+2. S3 按派单补京都截止日的一手来源引用。三单合入后 W2 承接正式接线与四配置验收。
 3. 八棵旧树按 Morii 决定保留。
 
 ## 依据与验证范围
 
-- 本轮为文档发布，已核对集成基线、离线锁定安装和派单引用。947/947、126/126 为 Phase 2 历史复跑，Phase 3 工程尚待交付。
+- W0 候选合并全仓无缓存复跑，11 个项目类型检查和构建通过，956 项单测通过。三项几何反例和同源重建通过。126/126 E2E 为 Phase 2 历史结果。
 
 - `P2-W0` 合入复跑见上；Wave 0 文档发布时在 `cca0715` 读取 `contracts`、`fare-engine`、`domain-core`、`data-kansai`、`station-3d`、`apps/web` 的现有实现，核对规范引用的站点 / 线路 ID 均存在于 `kansaiTrackGraph`。未运行构建与测试；单测与 E2E 基线为 Phase 1 收官时主控复跑的结果（544/544、E2E 85/85），见 [Phase 1 README §5.7](../dispatch/phase-1/README.md)。
 - 公开时刻数据检索（2026-11-30）：京都市营地铁在公共交通オープンデータセンター有 GTFS（需注册 key，Transitland 显示有效期 2026-03-14〜2027-03-31，许可待 `P2-D1` 核查）；未找到 JR 西日本、阪急、京阪、近铁、阪神、Osaka Metro 的公开 GTFS。
