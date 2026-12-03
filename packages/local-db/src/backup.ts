@@ -7,6 +7,7 @@ import type {
 } from '@senkiro/contracts';
 import { COUNTABLE_VISIT_SQL_PREDICATE, isCountableVisit } from '@senkiro/contracts';
 import { sql } from 'drizzle-orm';
+import { JourneyBackupError } from './backup-error.ts';
 import { insertRows, type JourneyDb } from './db.ts';
 import { MUNICIPALITY_EVIDENCE_SQL, SCHEMA_VERSION } from './ddl.ts';
 import { readHlc } from './hlc.ts';
@@ -32,6 +33,59 @@ export interface JourneyBackup {
   tickets: CommemorativeTicket[];
   opLog: SyncOpLogEntry[];
 }
+
+export const JOURNEY_BACKUP_COLUMNS = {
+  rides: [
+    'id',
+    'externalIds',
+    'names',
+    'provenance',
+    'validFrom',
+    'validTo',
+    'travelDate',
+    'originStationId',
+    'destinationStationId',
+    'segmentIds',
+    'lineId',
+    'vehicleSeriesId',
+    'trainNumber',
+    'farePaidYen',
+    'notes',
+    'createdAt',
+    'updatedAt',
+  ],
+  rideSegments: ['rideId', 'segmentId', 'direction', 'operatingKm'],
+  visitedStations: ['rideId', 'stationId', 'visitKind', 'municipalityCode'],
+  municipalityVisits: [
+    'municipalityCode',
+    'names',
+    'prefectureCode',
+    'firstVisitedAt',
+    'triggeredByRideId',
+  ],
+  tickets: [
+    'id',
+    'externalIds',
+    'names',
+    'provenance',
+    'validFrom',
+    'validTo',
+    'rideId',
+    'templateId',
+    'displayOrigin',
+    'displayDestination',
+    'travelDate',
+    'seatClassLabel',
+    'nonValidWatermark',
+    'allowsBarcode',
+  ],
+  opLog: ['opId', 'hlc', 'entityType', 'entityId', 'op', 'payloadJson', 'syncedAt', 'createdAt'],
+} as const satisfies {
+  [Table in Exclude<
+    keyof JourneyBackup,
+    'schemaVersion'
+  >]: readonly (keyof JourneyBackup[Table][number])[];
+};
 
 export const municipalityEvidence = sql.raw(MUNICIPALITY_EVIDENCE_SQL);
 
@@ -70,39 +124,85 @@ function groupByRide<T extends { rideId: string }>(rows: readonly T[]): Map<stri
   return byRide;
 }
 
-export function parseJourneyJson(json: string): JourneyBackup {
-  const input: unknown = JSON.parse(json);
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+function text(value: unknown): boolean {
+  return typeof value === 'string';
+}
+
+function nullableText(value: unknown): boolean {
+  return value === null || text(value);
+}
+
+function names(value: unknown): boolean {
+  return isRecord(value) && ['ja', 'ja_kana', 'en', 'zh'].every((key) => nullableText(value[key]));
+}
+
+function validateEntity(row: RideRecord | CommemorativeTicket) {
   if (
-    typeof input !== 'object' ||
-    input === null ||
-    !('schemaVersion' in input) ||
-    input.schemaVersion !== SCHEMA_VERSION
+    !isRecord(row.externalIds) ||
+    !Object.values(row.externalIds).every(text) ||
+    !names(row.names) ||
+    ![row.validFrom, row.validTo].every(nullableText)
   ) {
-    throw new Error('Unsupported journey JSON backup version.');
+    throw new Error('Invalid journey entity fields.');
   }
-  for (const key of [
-    'rides',
-    'rideSegments',
-    'visitedStations',
-    'municipalityVisits',
-    'tickets',
-    'opLog',
-  ] as const) {
-    if (!Array.isArray((input as Record<string, unknown>)[key])) {
-      throw new Error(`Invalid journey JSON backup array: ${key}.`);
+}
+
+function unique<T>(rows: readonly T[], key: (row: T) => string): Set<string> {
+  const keys = new Set(rows.map(key));
+  if (keys.size !== rows.length) {
+    throw new Error('Duplicate primary key in journey backup.');
+  }
+  return keys;
+}
+
+function validateSnapshot(input: unknown): JourneyBackup {
+  if (!isRecord(input) || !Object.hasOwn(input, 'schemaVersion')) {
+    throw new Error('Missing journey backup version.');
+  }
+  if (input.schemaVersion !== SCHEMA_VERSION) {
+    throw new JourneyBackupError('UNSUPPORTED_VERSION', 'Unsupported journey JSON backup version.');
+  }
+  for (const [table, columns] of Object.entries(JOURNEY_BACKUP_COLUMNS)) {
+    const rows = input[table];
+    if (
+      !Array.isArray(rows) ||
+      rows.some((row) => !isRecord(row) || columns.some((column) => !Object.hasOwn(row, column)))
+    ) {
+      throw new Error(`Invalid journey JSON backup table: ${table}.`);
     }
   }
-  const snapshot = input as JourneyBackup;
+
+  const snapshot = input as unknown as JourneyBackup;
+  const rideIds = unique(snapshot.rides, ({ id }) => id);
+  unique(snapshot.rideSegments, ({ rideId, segmentId, direction }) =>
+    JSON.stringify([rideId, segmentId, direction]),
+  );
+  unique(snapshot.visitedStations, ({ rideId, stationId, visitKind }) =>
+    JSON.stringify([rideId, stationId, visitKind]),
+  );
+  unique(snapshot.municipalityVisits, ({ municipalityCode }) => municipalityCode);
+  unique(snapshot.tickets, ({ id }) => id);
+  unique(snapshot.opLog, ({ opId }) => opId);
+
   const segmentsByRide = groupByRide(snapshot.rideSegments);
   const visitsByRide = groupByRide(snapshot.visitedStations);
+  if ([...segmentsByRide.keys(), ...visitsByRide.keys()].some((id) => !rideIds.has(id))) {
+    throw new Error('A restored segment or station references an unknown ride.');
+  }
   for (const ride of snapshot.rides) {
+    validateEntity(ride);
+    if (
+      !Array.isArray(ride.segmentIds) ||
+      ![ride.trainNumber, ride.notes].every(nullableText) ||
+      ![ride.createdAt, ride.updatedAt].every(text)
+    ) {
+      throw new Error('Invalid journey ride fields.');
+    }
     validateRide(ride, segmentsByRide.get(ride.id) ?? [], visitsByRide.get(ride.id) ?? []);
-  }
-  for (const ticket of snapshot.tickets) {
-    validateTicket(ticket);
-  }
-  for (const operation of snapshot.opLog) {
-    readHlc(operation.hlc);
   }
   for (const visit of snapshot.visitedStations) {
     if (
@@ -114,7 +214,65 @@ export function parseJourneyJson(json: string): JourneyBackup {
       throw new Error('A municipality needs a countable station visit with a municipality code.');
     }
   }
+  for (const place of snapshot.municipalityVisits) {
+    if (
+      ![place.municipalityCode, place.prefectureCode, place.firstVisitedAt].every(text) ||
+      !names(place.names) ||
+      !visitsByRide
+        .get(place.triggeredByRideId)
+        ?.some(
+          (visit) => isCountableVisit(visit) && visit.municipalityCode === place.municipalityCode,
+        )
+    ) {
+      throw new Error(
+        'A restored municipality lacks a countable station visit or valid area data.',
+      );
+    }
+  }
+  for (const ticket of snapshot.tickets) {
+    validateTicket(ticket);
+    validateEntity(ticket);
+    if (
+      !names(ticket.displayOrigin) ||
+      !names(ticket.displayDestination) ||
+      !text(ticket.travelDate) ||
+      !nullableText(ticket.seatClassLabel) ||
+      (ticket.rideId !== null && !rideIds.has(ticket.rideId))
+    ) {
+      throw new Error('A restored ticket contains invalid fields or references an unknown ride.');
+    }
+  }
+  for (const op of snapshot.opLog) {
+    if (
+      ![op.opId, op.hlc, op.entityId, op.createdAt].every(text) ||
+      ![op.syncedAt, op.payloadJson].every(nullableText) ||
+      !['ride', 'ride_segment', 'visited_station', 'municipality_visit', 'ticket'].includes(
+        op.entityType,
+      ) ||
+      !['upsert', 'delete'].includes(op.op)
+    ) {
+      throw new Error('Invalid sync operation in journey backup.');
+    }
+    readHlc(op.hlc);
+    if (op.payloadJson !== null) {
+      JSON.parse(op.payloadJson);
+    }
+  }
   return snapshot;
+}
+
+export function parseJourneyJson(json: string): JourneyBackup {
+  try {
+    return validateSnapshot(JSON.parse(json));
+  } catch (error) {
+    if (error instanceof JourneyBackupError) {
+      throw error;
+    }
+    throw new JourneyBackupError(
+      'INVALID_BACKUP',
+      error instanceof Error ? error.message : 'Invalid journey backup.',
+    );
+  }
 }
 
 export async function restoreJourneyJson(db: JourneyDb, snapshot: JourneyBackup): Promise<void> {

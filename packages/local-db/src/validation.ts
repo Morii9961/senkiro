@@ -1,6 +1,8 @@
 import {
   assertValidCommemorativeTicket,
   type CommemorativeTicketDraft,
+  type DataNature,
+  type Provenance,
   parseSkId,
   type RideRecord,
   type RideSegment,
@@ -8,12 +10,40 @@ import {
   type VisitedStation,
 } from '@senkiro/contracts';
 
+const DATA_NATURES = [
+  'official',
+  'licensed-third-party',
+  'derived',
+  'manual-verified',
+  'synthetic',
+  'unknown',
+] as const satisfies readonly DataNature[];
+
+export const ELIGIBLE_RIDE_SQL = `json_extract(provenance, '$.dataNature') IN (${DATA_NATURES.filter(
+  (nature) => nature !== 'synthetic',
+)
+  .map((nature) => `'${nature}'`)
+  .join(', ')})`;
+
+export function validateProvenance(value: Provenance): void {
+  if (
+    !value ||
+    !DATA_NATURES.includes(value.dataNature) ||
+    !Array.isArray(value.sourceIds) ||
+    value.sourceIds.some((id) => typeof id !== 'string') ||
+    (value.lastVerifiedAt !== null && typeof value.lastVerifiedAt !== 'string')
+  ) {
+    throw new Error('Invalid journey provenance.');
+  }
+}
+
 export function validateRide(
   ride: RideRecord,
   segments: readonly RideSegment[],
   visits: readonly VisitedStation[],
 ): void {
   parseSkId(ride.id, 'ride');
+  validateProvenance(ride.provenance);
   parseSkId(ride.originStationId, 'station');
   parseSkId(ride.destinationStationId, 'station');
   if (ride.lineId !== null) {
@@ -42,6 +72,9 @@ export function validateRide(
   }
   for (const segment of segments) {
     parseSkId(segment.segmentId, 'segment');
+    if (!['forward', 'reverse', 'unknown'].includes(segment.direction)) {
+      throw new Error('Invalid ride segment direction.');
+    }
     if (
       segment.operatingKm !== null &&
       (!Number.isFinite(segment.operatingKm) || segment.operatingKm < 0)
@@ -59,6 +92,7 @@ export function validateRide(
 
 export function validateTicket(ticket: CommemorativeTicketDraft) {
   assertValidCommemorativeTicket(ticket);
+  validateProvenance(ticket.provenance);
   if (ticket.rideId !== null) {
     parseSkId(ticket.rideId, 'ride');
   }

@@ -184,6 +184,22 @@ importers:
         specifier: workspace:*
         version: link:../domain-core
 
+  packages/journey-store:
+    dependencies:
+      '@senkiro/contracts':
+        specifier: workspace:*
+        version: link:../contracts
+      '@senkiro/local-db':
+        specifier: workspace:*
+        version: link:../local-db
+      drizzle-orm:
+        specifier: ^0.45.4
+        version: 0.45.4
+    devDependencies:
+      '@senkiro/data-kansai':
+        specifier: workspace:*
+        version: link:../data-kansai
+
   packages/local-db:
     dependencies:
       '@senkiro/contracts':

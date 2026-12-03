@@ -1,9 +1,11 @@
+import type { JourneyBackupError } from './backup-error.ts';
 import type { SQLiteValue, WebPersistenceFallbackReason, WebPersistenceMode } from './driver.ts';
 
 export interface WorkerOperations {
   open: { args: []; result: WebPersistenceMode };
   execute: { args: [sql: string, parameters: readonly SQLiteValue[]]; result: SQLiteValue[][] };
   exportSQLite: { args: []; result: Uint8Array };
+  inspectSQLite: { args: [Uint8Array]; result: undefined };
   importSQLite: { args: [Uint8Array]; result: undefined };
   close: { args: []; result: undefined };
 }
@@ -19,4 +21,10 @@ export interface WorkerSuccess<K extends keyof WorkerOperations = keyof WorkerOp
   persistenceFallbackReason?: WebPersistenceFallbackReason;
 }
 
-export type WorkerResponse = WorkerSuccess | { id: number; error: string };
+export type WorkerResponse =
+  | WorkerSuccess
+  | {
+      id: number;
+      error: string;
+      backupErrorCode?: JourneyBackupError['code'];
+    };
