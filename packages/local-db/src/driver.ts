@@ -14,6 +14,8 @@ export interface LocalDbDriver extends LocalDbConnection {
   /** An exclusive transaction. Use the supplied connection for all queries in the callback. */
   transaction<T>(work: (connection: LocalDbConnection) => Promise<T>): Promise<T>;
   exportSQLite(): Promise<Uint8Array>;
+  /** Validate a binary backup without modifying the open database. */
+  inspectSQLite?(bytes: Uint8Array): Promise<void>;
   /** Validate before atomically replacing this database's contents. */
   importSQLite(bytes: Uint8Array): Promise<void>;
   close(): Promise<void>;
@@ -26,7 +28,7 @@ export interface ExpoSqliteDriverContract extends LocalDbDriver {
 
 export type SQLiteTransport = Pick<
   LocalDbDriver,
-  'execute' | 'exportSQLite' | 'importSQLite' | 'close'
+  'execute' | 'exportSQLite' | 'inspectSQLite' | 'importSQLite' | 'close'
 >;
 
 export interface ManagedSQLiteDriver<M extends LocalDbPersistenceMode> extends LocalDbDriver {
@@ -41,6 +43,7 @@ export function createManagedDriver<M extends LocalDbPersistenceMode>(
 ): ManagedSQLiteDriver<M> {
   let queue = Promise.resolve();
   let closed = false;
+  const inspectSQLite = transport.inspectSQLite?.bind(transport);
 
   function enqueue<T>(work: () => Promise<T>): Promise<T> {
     const result = queue.then(work);
@@ -91,6 +94,12 @@ export function createManagedDriver<M extends LocalDbPersistenceMode>(
       });
     },
     exportSQLite: () => withConnection(() => transport.exportSQLite()),
+    ...(inspectSQLite && {
+      inspectSQLite(bytes: Uint8Array) {
+        const snapshot = bytes.slice();
+        return withConnection(() => inspectSQLite(snapshot));
+      },
+    }),
     importSQLite(bytes) {
       const snapshot = bytes.slice();
       return withConnection(() => transport.importSQLite(snapshot));

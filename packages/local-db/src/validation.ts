@@ -72,6 +72,9 @@ export function validateRide(
   }
   for (const segment of segments) {
     parseSkId(segment.segmentId, 'segment');
+    if (!['forward', 'reverse', 'unknown'].includes(segment.direction)) {
+      throw new Error('Invalid ride segment direction.');
+    }
     if (
       segment.operatingKm !== null &&
       (!Number.isFinite(segment.operatingKm) || segment.operatingKm < 0)

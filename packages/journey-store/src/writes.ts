@@ -32,7 +32,7 @@ function receipt(...rideIds: SkId<'ride'>[]): JourneyWriteReceipt {
 
 function prepareInput(input: JourneyRideInput): PreparedRide {
   return validateInput(() => {
-    const facts = prepareRideFacts(structuredClone(input));
+    const facts = prepareRideFacts(input);
     if (facts.segments.length === 0) {
       throw new Error('Select at least one ridden segment.');
     }
@@ -108,13 +108,15 @@ export function createJourneyWrites(
   nodeId: string,
   now: () => number,
 ): WriteAccess {
-  const transaction = <T>(work: (db: JourneyDb) => Promise<T>) =>
-    journeyResult(() => driver.transaction((connection) => work(createJourneyDb(connection))));
+  const transaction = <T, I>(input: I, work: (db: JourneyDb, snapshot: I) => Promise<T>) =>
+    journeyResult(() => {
+      const snapshot = validateInput(() => structuredClone(input));
+      return driver.transaction((connection) => work(createJourneyDb(connection), snapshot));
+    });
 
   return {
     confirmRides(input: ConfirmJourneyRidesInput) {
-      return transaction(async (db) => {
-        const { confirmationKey, travelDate, legs } = input;
+      return transaction(input, async (db, { confirmationKey, travelDate, legs }) => {
         if (
           typeof confirmationKey !== 'string' ||
           !confirmationKey.trim() ||
@@ -195,8 +197,8 @@ export function createJourneyWrites(
     },
 
     editRide(input) {
-      return transaction(async (db) => {
-        const facts = prepareInput(input);
+      return transaction(input, async (db, snapshot) => {
+        const facts = prepareInput(snapshot);
         const before = await requireRide(db, facts.ride.id);
         facts.ride.createdAt = before.ride.createdAt;
         const time = now();
@@ -212,13 +214,16 @@ export function createJourneyWrites(
       });
     },
 
-    undoRide(id) {
-      return transaction(async (db) => {
+    undoRide(rideId) {
+      return transaction(rideId, async (db, id) => {
         const current = await requireRide(db, id);
         const { opId, before } = await latestUndoable(db, id);
         const time = now();
         const journal = { action: 'undo', reverses: opId };
         if (before) {
+          if (before.ride.id !== id) {
+            throw new Error('Undo history refers to another ride.');
+          }
           const facts = prepareRideFacts(before);
           await writeRideFacts(db, facts, true);
           await refreshMunicipalityVisits(db, affectedCodes(current, facts));
@@ -231,8 +236,8 @@ export function createJourneyWrites(
       });
     },
 
-    deleteRide(id) {
-      return transaction(async (db) => {
+    deleteRide(rideId) {
+      return transaction(rideId, async (db, id) => {
         const current = await requireRide(db, id);
         await removeRide(db, current);
         await appendSyncOperation(db, nodeId, now(), 'ride', id, null, 'delete');

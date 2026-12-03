@@ -1,4 +1,12 @@
-export type { JourneyBackup, StoredStationVisit } from './backup.ts';
+export {
+  exportJourneyJson,
+  JOURNEY_BACKUP_COLUMNS,
+  type JourneyBackup,
+  parseJourneyJson,
+  restoreJourneyJson,
+  type StoredStationVisit,
+} from './backup.ts';
+export { JourneyBackupError } from './backup-error.ts';
 export { createJourneyDb, type JourneyDb } from './db.ts';
 export { initializeJourneySchema, JOURNEY_DDL, SCHEMA_VERSION } from './ddl.ts';
 export type {

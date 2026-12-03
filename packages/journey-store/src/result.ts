@@ -1,4 +1,5 @@
 import type { JourneyFailureCode, JourneyResult } from '@senkiro/contracts';
+import { JourneyBackupError } from '@senkiro/local-db';
 
 export class JourneyStoreError extends Error {
   constructor(
@@ -13,13 +14,11 @@ export async function journeyResult<T>(work: () => Promise<T>): Promise<JourneyR
   try {
     return { ok: true, value: await work() };
   } catch (error) {
+    const known = error instanceof JourneyStoreError || error instanceof JourneyBackupError;
     return {
       ok: false,
-      code: error instanceof JourneyStoreError ? error.code : 'STORAGE_FAILURE',
-      message:
-        error instanceof JourneyStoreError
-          ? error.message
-          : 'The journey database operation failed.',
+      code: known ? error.code : 'STORAGE_FAILURE',
+      message: known ? error.message : 'The journey database operation failed.',
     };
   }
 }
