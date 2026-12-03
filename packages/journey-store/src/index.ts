@@ -1,11 +1,35 @@
+import type { JourneyAccess } from '@senkiro/contracts';
 import {
   JourneyRepository,
   type JourneyRepositoryOptions,
   type LocalDbDriver,
 } from '@senkiro/local-db';
+import type { JourneyCatalog } from './catalog.ts';
+import { readSnapshot } from './read.ts';
+import { journeyResult } from './result.ts';
+import { createJourneyTickets } from './tickets.ts';
 import { createJourneyWrites } from './writes.ts';
 
-export async function openJourneyStore(driver: LocalDbDriver, options: JourneyRepositoryOptions) {
-  await JourneyRepository.open(driver, options);
-  return createJourneyWrites(driver, options.nodeId, options.now ?? Date.now);
+export type { JourneyCatalog } from './catalog.ts';
+
+export interface JourneyStoreOptions extends JourneyRepositoryOptions {
+  catalogs?: readonly JourneyCatalog[];
+}
+
+type CoreAccess = Omit<JourneyAccess, 'exportBackup' | 'inspectBackup' | 'restoreBackup'>;
+
+export async function openJourneyStore(
+  driver: LocalDbDriver,
+  { catalogs = [], nodeId, now = Date.now }: JourneyStoreOptions,
+): Promise<CoreAccess> {
+  await JourneyRepository.open(driver, { nodeId, now });
+  return {
+    ...createJourneyWrites(driver, nodeId, now),
+    ...createJourneyTickets(driver, catalogs, nodeId, now),
+    readJourney(query) {
+      return journeyResult(() =>
+        driver.transaction((connection) => readSnapshot(connection, catalogs, query)),
+      );
+    },
+  };
 }

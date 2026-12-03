@@ -10,7 +10,7 @@ import { and, eq, sql } from 'drizzle-orm';
 import { countableVisit } from './backup.ts';
 import { insertRows, type JourneyDb } from './db.ts';
 import { municipalityVisits, rideRecords, rideSegments, visitedStations } from './schema.ts';
-import { validateRide } from './validation.ts';
+import { ELIGIBLE_RIDE_SQL, validateRide } from './validation.ts';
 
 export function prepareRideFacts({
   ride,
@@ -130,9 +130,7 @@ export async function refreshMunicipalityVisits(
       .innerJoin(rideRecords, eq(rideRecords.id, visitedStations.rideId))
       .where(and(eq(visitedStations.municipalityCode, code), countableVisit))
       .orderBy(
-        sql`CASE json_extract(${rideRecords.provenance}, '$.dataNature')
-          WHEN 'official' THEN 0 WHEN 'licensed-third-party' THEN 0 WHEN 'derived' THEN 0
-          WHEN 'manual-verified' THEN 0 WHEN 'unknown' THEN 0 ELSE 1 END`,
+        sql`CASE WHEN ${sql.raw(ELIGIBLE_RIDE_SQL)} THEN 0 ELSE 1 END`,
         rideRecords.travelDate,
         rideRecords.id,
       )
