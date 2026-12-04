@@ -1,8 +1,8 @@
 # SENKIRO 项目状态
 
-快照 2026-12-04T17:10:00+08:00 · 协议 1.1 · 项目 ID `senkiro.main` · 总控 P3-Coord（Codex）
+快照 2026-12-04T23:22:23+08:00 · 协议 1.1 · 项目 ID `senkiro.main` · 总控 P3.5-Coord（Codex）
 
-**当前工作：Web MVP 首轮体验修订。** `main@65507f8` 为体验基线。13 项原始反馈、16 张原图已登记。九单验收 0/9，首批为车站事实、官方素材与票样、站内 3D 性能和全屏。[修订调度与各窗口启动词](../dispatch/mvp-revision/README.md)
+**当前工作：Phase 3.5 · Web MVP 体验修订，集成线 `integration/phase-3.5`。** `main@65507f8` 为体验基线。13 项原始反馈、16 张原图已登记。九单验收 0/9，首批 P3.5-W0-S1 车站事实、P3.5-W0-S2 官方素材与票样、P3.5-W0-S3 站内 3D；W1 五单和 W2 待放行。[修订调度与各窗口启动词](../dispatch/phase-3.5/README.md)
 
 **Phase 3 已收官，Exit Gate 3 八项通过。** 正式 Web 已接通关西 Route、Journey、Atlas 点亮、车辆图鉴与 Ticket Museum。W2 合入 `a4166e5`，总控文档 1/1，工程 5/5。全仓单测 1037/1037，四配置 E2E 143/143，静态入口 181.6 KiB gzip。[总控八项判定](../dispatch/phase-3/README.md#exit-gate-3-总控验收2026-12-04)
 

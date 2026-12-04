@@ -2,11 +2,11 @@
   "schema_version": "1.1",
   "project_id": "senkiro.main",
   "project_name": "SENKIRO",
-  "snapshot_at": "2026-12-04T17:10:00+08:00",
+  "snapshot_at": "2026-12-04T23:22:23+08:00",
   "source": {
-    "branch": "integration/phase-3",
+    "branch": "integration/phase-3.5",
     "base_main_sha": "65507f8",
-    "integration_sha": "65507f8",
+    "integration_sha": "2168ab4",
     "tests_rerun": false,
     "basis": [
       "体验修订派单快照。首批 facts、references、station3d 放行；13 项反馈 16 张图、工程及研究验收 0/9。Gate 3 数量沿用发布版。",
@@ -19,10 +19,10 @@
   },
   "reporter": {
     "agent": "codex",
-    "note": "Phase 3 总控 P3-Coord"
+    "note": "Phase 3.5 总控 P3.5-Coord"
   },
-  "stage": "web_mvp_revision_wave_0",
-  "summary": "Web MVP 首轮体验修订，Wave 0 三单放行，九单验收 0/9。",
+  "stage": "phase_3_5_wave_0",
+  "summary": "Phase 3.5 · W0 三单已放行；W1 五单与 W2 待放行，已验收 0/9。",
   "overall_progress": null,
   "milestones": [
     {
@@ -283,7 +283,7 @@
   "next_actions": [
     {
       "id": "mvpr_wave0",
-      "title": "核对车站及服务、素材与授权、梅田帧耗时和全屏",
+      "title": "P3.5-W0-S1 / S2 / S3 · 车站、素材与 3D",
       "priority": "P0",
       "result": "两份研究包验收后放行五个并行单元；3D 与五单全部合入后放行正式接线。"
     },
@@ -499,6 +499,75 @@
         "docs/dispatch/reports/p3-w2-exit-gate.md",
         "docs/dispatch/phase-3/README.md"
       ]
+    },
+    {
+      "id": "phase_3_5_open",
+      "date": "2026-12-04",
+      "by": "morii",
+      "decision": "13 项反馈独立立项，P3.5-Coord 接手九单。",
+      "refs": [
+        "docs/dispatch/phase-3.5/README.md"
+      ]
     }
-  ]
+  ],
+  "phase_3_5": {
+    "issues": 13,
+    "accepted_units": 0,
+    "units": [
+      {
+        "id": "P3.5-W0-S1",
+        "title": "站点与服务事实",
+        "status": "released",
+        "brief": "docs/dispatch/phase-3.5/p3.5-w0-s1-facts.md"
+      },
+      {
+        "id": "P3.5-W0-S2",
+        "title": "票样、照片与官方素材",
+        "status": "released",
+        "brief": "docs/dispatch/phase-3.5/p3.5-w0-s2-references.md"
+      },
+      {
+        "id": "P3.5-W0-S3",
+        "title": "站内 3D 性能与全屏",
+        "status": "released",
+        "brief": "docs/dispatch/phase-3.5/p3.5-w0-s3-station3d.md"
+      },
+      {
+        "id": "P3.5-W1-S1",
+        "title": "Atlas 地图与复合体",
+        "status": "waiting",
+        "brief": "docs/dispatch/phase-3.5/p3.5-w1-s1-map.md"
+      },
+      {
+        "id": "P3.5-W1-S2",
+        "title": "地图端点、规划与报价",
+        "status": "waiting",
+        "brief": "docs/dispatch/phase-3.5/p3.5-w1-s2-route.md"
+      },
+      {
+        "id": "P3.5-W1-S3",
+        "title": "个人乘车录入",
+        "status": "waiting",
+        "brief": "docs/dispatch/phase-3.5/p3.5-w1-s3-journey.md"
+      },
+      {
+        "id": "P3.5-W1-S4",
+        "title": "票种与纪念票收藏",
+        "status": "waiting",
+        "brief": "docs/dispatch/phase-3.5/p3.5-w1-s4-museum.md"
+      },
+      {
+        "id": "P3.5-W1-S5",
+        "title": "车型识别与实拍图鉴",
+        "status": "waiting",
+        "brief": "docs/dispatch/phase-3.5/p3.5-w1-s5-vehicles.md"
+      },
+      {
+        "id": "P3.5-W2",
+        "title": "全链接线与 Exit Gate 3.5",
+        "status": "waiting",
+        "brief": "docs/dispatch/phase-3.5/p3.5-w2-exit.md"
+      }
+    ]
+  }
 }
