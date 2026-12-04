@@ -2,13 +2,14 @@
   "schema_version": "1.1",
   "project_id": "senkiro.main",
   "project_name": "SENKIRO",
-  "snapshot_at": "2026-12-04T11:20:00+08:00",
+  "snapshot_at": "2026-12-04T17:10:00+08:00",
   "source": {
     "branch": "integration/phase-3",
-    "base_main_sha": "8e9f74a",
-    "integration_sha": "a4166e5",
-    "tests_rerun": true,
+    "base_main_sha": "65507f8",
+    "integration_sha": "65507f8",
+    "tests_rerun": false,
     "basis": [
+      "体验修订派单快照。首批 facts、references、station3d 放行；13 项反馈 16 张图、工程及研究验收 0/9。Gate 3 数量沿用发布版。",
       "W2 be684ab 双亲合入 a4166e5。559 文件检查、14 包类型检查和构建通过；行政区几何测试首轮 5 秒超时，20 秒上限复跑通过 1037/1037。正式 E2E 143/143，含 Gate 3 的 10/3/2/2 项。入口 181.6 KiB gzip。总控复拍 28 张，三套票与海报实物四码制扫描零命中。",
       "S3 候选全仓 14 包、1037/1037 项，独立预览重拍 38 张。S2 候选 13 包、1012/1012 项，三浏览器通过，四件下载物零检出。独立指令盤当前轨道对照 Phase 3 调度记录，历史遥测截至 P2-D1 M3.1。",
       "S1 候选全仓 12/12 类型检查与构建，22/22 无缓存测试任务，94 文件、976/976 测试。Chromium 既有 SQLite/OPFS 探针 3/3。",
@@ -20,8 +21,8 @@
     "agent": "codex",
     "note": "Phase 3 总控 P3-Coord"
   },
-  "stage": "phase_3_complete",
-  "summary": "Phase 3 工程 5/5，Exit Gate 3 八项通过。Web MVP 已完成，1037/1037 单测，143/143 四配置 E2E。",
+  "stage": "web_mvp_revision_wave_0",
+  "summary": "Web MVP 首轮体验修订，Wave 0 三单放行，九单验收 0/9。",
   "overall_progress": null,
   "milestones": [
     {
@@ -265,10 +266,27 @@
         "docs/dispatch/phase-3/README.md"
       ],
       "human_acceptance": "done"
+    },
+    {
+      "id": "mvpr_dispatch",
+      "title": "Web MVP 体验修订需求与九份派单",
+      "status": "done",
+      "evidence_level": "repo_artifact",
+      "evidence_refs": [
+        "docs/dispatch/mvp-revision/README.md",
+        "docs/dispatch/mvp-revision/original.md"
+      ],
+      "human_acceptance": "not_required"
     }
   ],
   "blockers": [],
   "next_actions": [
+    {
+      "id": "mvpr_wave0",
+      "title": "核对车站及服务、素材与授权、梅田帧耗时和全屏",
+      "priority": "P0",
+      "result": "两份研究包验收后放行五个并行单元；3D 与五单全部合入后放行正式接线。"
+    },
     {
       "id": "p3_handoff_limits",
       "title": "Worker 提交回执丢失后的连接恢复与海报中间站标签",
@@ -284,8 +302,8 @@
   ],
   "needs_morii": [
     {
-      "id": "refresh_personal_main",
-      "decision": "在个人 E:\\SENKIRO 检出执行 git pull --ff-only，取得 Phase 3 主线收官版本。"
+      "id": "open_mvpr_wave0",
+      "decision": "三个独立窗口分别打开 mvpr-facts、mvpr-references、mvpr-station3d，复制各自总控定稿启动词。"
     }
   ],
   "decisions": [
