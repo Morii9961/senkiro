@@ -1,11 +1,19 @@
 import { formatTemplate, UnknownValue } from '@senkiro/ui-kit';
-import { Fragment } from 'react';
-import { useAppSearch, useMessages } from '../app/hooks.ts';
+import { Fragment, lazy, Suspense } from 'react';
+import { useAppSearch, useMessages, useUpdateSearch } from '../app/hooks.ts';
 import { AtlasEncyclopedia } from '../features/atlas/AtlasEncyclopedia.tsx';
 import { AtlasSearch } from '../features/atlas/AtlasSearch.tsx';
 import { OperatorFilter } from '../features/atlas/OperatorFilter.tsx';
 import { useAtlasBundle } from '../features/atlas/use-atlas-bundle.ts';
+import { useWebJourneyState } from '../features/journey/web-journey-state.ts';
+import { JOURNEY_WEB } from '../i18n/journey-web.ts';
 import styles from './modules.module.css';
+
+const WebJourneyViews = lazy(() =>
+  import('../features/journey/WebJourneyViews.tsx').then(({ WebJourneyViews }) => ({
+    default: WebJourneyViews,
+  })),
+);
 
 /**
  * SENKIRO Atlas panel: region overview, trilingual search, operator filter and data
@@ -14,12 +22,23 @@ import styles from './modules.module.css';
  * placeholder; every count is shown as "not yet available" rather than guessed.
  */
 export function AtlasModule() {
-  const { lang, region, station, complex, line } = useAppSearch();
+  const { lang, region, station, complex, line, view } = useAppSearch();
   const entity = station ?? complex ?? line;
   const m = useMessages();
   const state = useAtlasBundle(region);
   const ready = state.status === 'ready' ? state : null;
   const graph = ready?.bundle.trackGraph;
+  const copy = JOURNEY_WEB[lang];
+  const update = useUpdateSearch();
+  const setRouteDrafts = useWebJourneyState((state) => state.setRouteDrafts);
+
+  if (view === 'footprint') {
+    return (
+      <Suspense fallback={<p role="status">{copy.loading}</p>}>
+        <WebJourneyViews />
+      </Suspense>
+    );
+  }
 
   const counts = [
     { label: m.atlas.lines, value: graph?.lines.length },
@@ -34,6 +53,27 @@ export function AtlasModule() {
         <h3 className={styles.heading}>{m.regions[region].name}</h3>
         <p className={styles.lead}>{m.regions[region].description}</p>
       </section>
+      {region === 'kansai' && ready && !ready.preview ? (
+        <div className={styles.actions}>
+          <button
+            type="button"
+            className={styles.button}
+            onClick={() => update({ view: 'footprint' })}
+          >
+            {copy.footprint}
+          </button>
+          <button
+            type="button"
+            className={styles.button}
+            onClick={() => {
+              setRouteDrafts(null);
+              update({ module: 'journey', view: 'record' });
+            }}
+          >
+            {copy.record}
+          </button>
+        </div>
+      ) : null}
       {ready === null ? null : (
         <>
           {ready.preview ? (

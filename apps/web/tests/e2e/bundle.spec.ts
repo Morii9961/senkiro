@@ -77,7 +77,9 @@ test.describe('production bundle', () => {
   });
 
   test('positive controls: the markers match the lazy engine chunks', () => {
-    expect(THREE_MARKER.test(lazyChunk('station-explorer'))).toBe(true);
+    const station = lazyChunk('station-explorer');
+    const engine = station.match(/from"\.\/(OrbitControls-[^"]+\.js)"/)?.[1];
+    expect(THREE_MARKER.test(station + (engine ? read(`assets/${engine}`) : ''))).toBe(true);
     const atlas = lazyChunk('AtlasMapView');
     expect(MAPLIBRE_MARKER.test(atlas)).toBe(true);
     expect(PMTILES_MARKER.test(atlas)).toBe(true);

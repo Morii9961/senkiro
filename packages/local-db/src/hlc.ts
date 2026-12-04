@@ -16,13 +16,14 @@ export function readHlc(hlc: string) {
   return { time, counter: clock.counter };
 }
 
-export async function appendSyncUpsert(
+export async function appendSyncOperation(
   db: JourneyDb,
   nodeId: string,
   now: number,
   entityType: SyncEntityType,
   entityId: string,
   payload: unknown,
+  operation: SyncOpLogEntry['op'] = 'upsert',
 ): Promise<SyncOpLogEntry> {
   if (!Number.isSafeInteger(now) || now < 0) {
     throw new Error('The sync clock must provide a non-negative epoch timestamp in milliseconds.');
@@ -46,11 +47,11 @@ export async function appendSyncUpsert(
   const hlc = `${time}-${counter + 1}-${nodeId}`;
   const entry: SyncOpLogEntry = {
     hlc,
-    opId: `upsert:${hlc}`,
+    opId: `${operation}:${hlc}`,
     entityType,
     entityId,
-    op: 'upsert',
-    payloadJson: JSON.stringify(payload),
+    op: operation,
+    payloadJson: payload === null ? null : JSON.stringify(payload),
     syncedAt: null,
     createdAt: new Date(now).toISOString(),
   };

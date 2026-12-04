@@ -23,6 +23,10 @@
       "types": "./src/route.ts",
       "default": "./src/route.ts"
     },
+    "./municipalities": {
+      "types": "./src/municipalities/index.ts",
+      "default": "./src/municipalities/index.ts"
+    },
     "./tiles/*.pmtiles": "./tiles/*.pmtiles",
     "./package.json": "./package.json"
   },
@@ -44,6 +48,10 @@
         "types": "./dist/route.d.ts",
         "default": "./dist/route.js"
       },
+      "./municipalities": {
+        "types": "./dist/municipalities/index.d.ts",
+        "default": "./dist/municipalities/index.js"
+      },
       "./tiles/*.pmtiles": "./tiles/*.pmtiles",
       "./package.json": "./package.json"
     }
@@ -51,7 +59,8 @@
   "files": [
     "dist",
     "src",
-    "tiles"
+    "tiles",
+    "MUNICIPALITIES.md"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.build.json",

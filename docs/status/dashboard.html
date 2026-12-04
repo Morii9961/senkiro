@@ -59,10 +59,10 @@
     h1 { margin: 0; font-size: 18px; display: inline; vertical-align: middle; margin-left: 8px; }
     h2 { margin: 0 0 10px 0; font-size: 14px; }
     .muted { color: var(--muted); font-size: 12px; }
-    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .mono { overflow-wrap: anywhere; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
     .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 10px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 16px; }
     .subcard {
       background: var(--sub); border: 1px solid var(--border); border-radius: 8px; padding: 12px;
     }
@@ -92,40 +92,40 @@
           <span class="badge">SENKIRO</span>
           <h1>全周期开发进度总看板</h1>
           <div class="muted" style="margin-top:6px;">
-            線・記・路 — Every line, a story. · 主干基线：<span class="mono">main@cca0715（Exit Gate 1）</span> · 集成线：<span class="mono">integration/phase-2@6734e52（Exit Gate 2 通过）</span> · <a href="./workflow-atlas.html" style="color:var(--primary);text-decoration:none;font-weight:600;">打开 SENKIRO 総合指令盤 ↗</a>
+            線・記・路 — Every line, a story. · Phase 2 基线：<span class="mono">main@8e9f74a（Exit Gate 2）</span> · 集成线：<span class="mono">a4166e5 · Exit Gate 3</span> · <a href="./workflow-atlas.html#current-dispatch" style="color:var(--primary);text-decoration:none;font-weight:600;">查看 Phase 3 调度轨道 ↗</a>
           </div>
         </div>
         <div style="text-align:right;">
           <div class="muted">当前所处项目坐标</div>
-          <div class="ok" style="font-weight:700;">Phase 2 · Exit Gate 2 通过（7/7 收官）</div>
-          <div class="muted mono">快照：2026-12-02 23:32 +08:00</div>
+          <div class="ok" style="font-weight:700;">Phase 3 · Web MVP 已达成</div>
+          <div class="muted mono">快照：2026-12-04 11:20 +08:00</div>
         </div>
       </div>
 
       <div class="grid-4">
         <div class="subcard">
-          <div class="muted">当前阶段完成度（Phase 2）</div>
-          <div class="kpi-row"><span class="kpi-num ok">100%</span><span class="muted mono">7 / 7 单元</span></div>
+          <div class="muted">当前阶段完成度（Phase 3）</div>
+          <div class="kpi-row"><span class="kpi-num ok">100%</span><span class="muted mono">6 / 6 单元</span></div>
           <div class="bar"><div style="width:100%;background:var(--success)"></div></div>
-          <div class="muted">Exit Gate 2 八项全过，已验收并并入 main</div>
+          <div class="muted">工程 5/5 · Exit Gate 3 八项通过</div>
         </div>
         <div class="subcard active">
-          <div class="muted">距离 Web MVP（Phase 0–3）</div>
-          <div class="kpi-row"><span class="kpi-num pri">82.6%</span><span class="muted mono">19 / 23 单元</span></div>
-          <div class="bar"><div style="width:82.6%;background:var(--primary)"></div></div>
-          <div class="muted">只余 Phase 3 四个单元即可达成完整 Web MVP</div>
+          <div class="muted">Web MVP 完成度（Phase 0–3）</div>
+          <div class="kpi-row"><span class="kpi-num pri">100%</span><span class="muted mono">25 / 25 单元</span></div>
+          <div class="bar"><div style="width:100%;background:var(--primary)"></div></div>
+          <div class="muted">关西查线、实乘、点亮、纪念票与海报</div>
         </div>
         <div class="subcard">
           <div class="muted">全路线图主线（Phase 0–6）</div>
-          <div class="kpi-row"><span class="kpi-num">52.8%</span><span class="muted mono">19 / 36 单元</span></div>
-          <div class="bar"><div style="width:52.8%;background:var(--accent)"></div></div>
-          <div class="muted">含 3 座已归档 Lab 为 22 / 39（56.4%）</div>
+          <div class="kpi-row"><span class="kpi-num">65.8%</span><span class="muted mono">25 / 38 单元</span></div>
+          <div class="bar"><div style="width:65.8%;background:var(--accent)"></div></div>
+          <div class="muted">含 3 座已归档 Lab 为 28 / 41（68.3%）</div>
         </div>
         <div class="subcard">
-          <div class="muted">集成线健康度（integration/phase-2@6734e52）</div>
-          <div class="kpi-row"><span class="kpi-num ok">947 / 947</span><span class="muted mono">11 个项目</span></div>
+          <div class="muted">Gate 3 集成复跑（a4166e5）</div>
+          <div class="kpi-row"><span class="kpi-num ok">1037 / 1037</span><span class="muted mono">14 个项目</span></div>
           <div class="bar"><div style="width:100%;background:var(--success)"></div></div>
-          <div class="muted">Biome 429 文件 0 错 0 警 · 四浏览器 E2E 126 / 126（Exit Gate 2 34 / 34）</div>
+          <div class="muted">14/14 构建 · 143/143 E2E · 28 张复拍</div>
         </div>
       </div>
     </section>
@@ -157,8 +157,8 @@
           <div class="muted">Exit Gate 2 通过：947/947 单测、四浏览器 E2E 126/126、已验收并并入 main。</div>
         </div>
         <div class="subcard active">
-          <div style="display:flex;justify-content:space-between;"><strong>▶ Phase 3 · 制霸与车票 (MVP)</strong><span class="mono pri">待启动 · 0/4</span></div>
-          <div class="bar"><div style="width:0%"></div></div>
+          <div style="display:flex;justify-content:space-between;"><strong>Phase 3 · 制霸与车票 (MVP)</strong><span class="mono pri">6/6 · 100%</span></div>
+          <div class="bar"><div style="width:100%"></div></div>
           <div class="muted">SQLite 四维制霸、3 套原创纪念票、关西车辆图鉴。</div>
         </div>
         <div class="subcard">
@@ -179,6 +179,18 @@
       </div>
     </section>
 
+    <section class="card">
+      <h2>Phase 3 派单与依赖</h2>
+      <table><thead><tr><th>单元</th><th>交付</th><th>状态</th></tr></thead><tbody>
+        <tr><td><a href="../dispatch/phase-3/README.md">P3-Coord</a></td><td>规范 04 与五份派单</td><td>已发布</td></tr>
+        <tr><td><a href="../dispatch/phase-3/p3-w0-contracts-brief.md">P3-W0</a></td><td>共享契约、行政区边界与站映射</td><td>已合入 · 475cb2b</td></tr>
+        <tr><td><a href="../dispatch/phase-3/p3-sqlite-journey-brief.md">P3-S1</a></td><td>SQLite 制霸存储与恢复</td><td>已合入 · 8a8341d</td></tr>
+        <tr><td><a href="../dispatch/phase-3/p3-ticket-museum-brief.md">P3-S2</a></td><td>纪念票、收藏册与旅程海报</td><td>已合入 · 7c1718e</td></tr>
+        <tr><td><a href="../dispatch/phase-3/p3-journey-vehicles-brief.md">P3-S3</a></td><td>车辆图鉴、手选段与点亮图</td><td>已合入 · 1155a52</td></tr>
+        <tr><td><a href="../dispatch/phase-3/p3-w2-exit-gate-brief.md">P3-W2</a></td><td>正式接线与 Exit Gate 3</td><td>已合入 · <a href="../dispatch/reports/p3-w2-exit-gate.md">a4166e5</a></td></tr>
+      </tbody></table>
+    </section>
+
     <div class="grid-2">
       <section class="card">
         <h2>Phase 2 执行单元拆解（7 / 7 完成 · 100%）</h2>
@@ -197,21 +209,24 @@
       </section>
 
       <section class="card">
-        <h2>已合入正式包与单测明细（11 / 11 编译通过 · 947 / 947）</h2>
+        <h2>Phase 3 集成包与单测明细（a4166e5 · 14 / 14 编译通过 · 1037 / 1037）</h2>
         <table>
           <thead><tr><th>包 / 应用</th><th>核心职责</th><th>状态</th><th class="num">Vitest</th></tr></thead>
           <tbody>
-            <tr><td class="mono">@senkiro/contracts</td><td>v1.0 SkId、三语回退、五图类型、运价钩子与诚实守卫 + Phase 2 路由 / 方案运价 / Worker 协议 + ひのとり两档</td><td class="ok">已验证</td><td class="num">167 / 167</td></tr>
+            <tr><td class="mono">@senkiro/contracts</td><td>v1.0 SkId、三语回退、五图类型、运价钩子与诚实守卫 + Phase 2 路由 / 方案运价 / Worker 协议 + ひのとり两档、JourneyAccess 与双口径覆盖率</td><td class="ok">已验证</td><td class="num">170 / 170</td></tr>
             <tr><td class="mono">@senkiro/domain-core</td><td>三图索引、650m 对齐守卫、C0 高程求解</td><td class="ok">已验证</td><td class="num">47 / 47</td></tr>
             <tr><td class="mono">@senkiro/fare-engine</td><td>6 态运价内核 + kanto-jr + 关西 JR / 6 社 / 座席附加费 + 方案运价与拆解树</td><td class="ok">已验证</td><td class="num">221 / 221</td></tr>
-            <tr><td class="mono">@senkiro/local-db</td><td>Drizzle 6 表 + OPFS Worker（静默预期占用冲突、回传降级原因）+ HLC + 备份</td><td class="ok">已验证</td><td class="num">30 / 30</td></tr>
+            <tr><td class="mono">@senkiro/local-db</td><td>Drizzle 6 表 + OPFS Worker（静默预期占用冲突、回传降级原因）+ HLC + 备份</td><td class="ok">已验证</td><td class="num">31 / 31</td></tr>
+            <tr><td class="mono">@senkiro/journey-store</td><td>实乘事务、四维统计与 JSON / CSV / SQLite 恢复</td><td class="ok">已验证</td><td class="num">19 / 19</td></tr>
             <tr><td class="mono">@senkiro/station-3d</td><td>统一轴测沙盘 + 连续路线 + 分级标签 + 2D 独立分栏 + 寻路（+ 纯函数子路径 ./route、预填路线）</td><td class="ok">已验证</td><td class="num">139 / 139</td></tr>
             <tr><td class="mono">@senkiro/data-stations</td><td>梅田 7 站 + 新宿 10 站 + 京都 4 社（京都事实已核查，三站站台 R1 命名）</td><td class="ok">已验证</td><td class="num">23 / 23</td></tr>
             <tr><td class="mono">@senkiro/data-pipeline</td><td>只读 KSJ 读取、650m 对齐、共轨槽位、纯 TS MVT / PMTiles v3（SENKIRO_RAW_DIR 解耦）</td><td class="ok">已验证</td><td class="num">9 / 9</td></tr>
-            <tr><td class="mono">@senkiro/data-kansai</td><td>京阪神 8 社 878 站 + 关东预览（已拆合成源）+ 3 个 .pmtiles + 覆盖集营业キロ 315/359 + 98 模式 / 79 频率 / 3 商圈 / 310 站官方三语</td><td class="ok">已验证</td><td class="num">66 / 66</td></tr>
+            <tr><td class="mono">@senkiro/data-kansai</td><td>京阪神 8 社 878 站 + 关东预览（已拆合成源）+ 3 个 .pmtiles + 覆盖集营业キロ 315/359 + 98 模式 / 79 频率 / 3 商圈 / 310 站官方三语、274 个行政统计边界</td><td class="ok">已验证</td><td class="num">72 / 72</td></tr>
             <tr><td class="mono">@senkiro/route-engine</td><td>RAPTOR 双时间模型、商圈展开、直通识别与边界交接、四种排序、570 条换乘画像、Worker 处理器</td><td class="ok">已验证</td><td class="num">47 / 47</td></tr>
             <tr><td class="mono">@senkiro/ui-kit</td><td>和纸浅色/石墨深色令牌 + Radix 导视组件 + 生产 base.css 导出</td><td class="ok">已验证</td><td class="num">31 / 31</td></tr>
-            <tr><td class="mono">@senkiro/web</td><td>路由壳 + 三枢纽 Explorer + SQLite 探针 + Atlas 图鉴 + 真实关西 Route / Tickets Worker + RideDraft</td><td class="ok">已验证</td><td class="num">167 / 167</td></tr>
+            <tr><td class="mono">@senkiro/ticket-museum</td><td>三套纪念票、海报及受控 SVG / PNG 导出</td><td class="ok">已验证</td><td class="num">31 / 31</td></tr>
+            <tr><td class="mono">@senkiro/rolling-stock</td><td>车辆图鉴、三档 LOD、GLB 缓存及回退</td><td class="ok">已验证</td><td class="num">11 / 11</td></tr>
+            <tr><td class="mono">@senkiro/web</td><td>路由壳 + 三枢纽 Explorer + SQLite 探针 + Atlas 图鉴 + Route Worker、Journey、Atlas 点亮及正式票册与恢复入口</td><td class="ok">已验证</td><td class="num">186 / 186</td></tr>
           </tbody>
         </table>
       </section>
@@ -226,7 +241,7 @@
         <div class="req-item"><span><strong class="mono">R-04</strong> 站内平面与 3D</span><span class="ok">梅田 + 京都 + 新宿已上线</span></div>
         <div class="req-item"><span><strong class="mono">R-08</strong> 票价拆解器</span><span class="ok">Phase 0 内核+关东已入库</span></div>
         <div class="req-item"><span><strong class="mono">R-09</strong> 高级运价规则</span><span class="ok">Phase 2 关西已上线</span></div>
-        <div class="req-item"><span><strong class="mono">R-13</strong> 足迹/铁路制霸</span><span class="pri">SQLite + RideDraft 就绪 · Phase 3 UI</span></div>
+        <div class="req-item"><span><strong class="mono">R-13</strong> 足迹/铁路制霸</span><span class="ok">双入口实乘 · 双口径完成率</span></div>
         <div class="req-item"><span><strong class="mono">R-01</strong> 铁路地图与百科</span><span class="ok">Phase 1 完成（京阪神 + 关东预览）· Phase 4 全国</span></div>
         <div class="req-item"><span><strong class="mono">R-02</strong> 直通运营关系</span><span class="ok">关西 5 组 + 4 组直通计价已上线</span></div>
         <div class="req-item"><span><strong class="mono">R-03</strong> 车站详情</span><span class="ok">Phase 1 完成（防误并 + 三语说明）</span></div>
@@ -234,13 +249,14 @@
         <div class="req-item"><span><strong class="mono">R-06</strong> 多策略路线比较</span><span class="ok">Phase 2 已上线（四排序 + 站内预填跳转）</span></div>
         <div class="req-item"><span><strong class="mono">R-07</strong> 运行信息</span><span class="muted">Phase 1/2 占位 · Phase 5 授权</span></div>
         <div class="req-item"><span><strong class="mono">R-10</strong> 多公司价格比较</span><span class="ok">Phase 2 已上线（大阪—京都四社对比）</span></div>
-        <div class="req-item"><span><strong class="mono">R-14</strong> 行政区旅行记录</span><span class="muted">Phase 3（关西市町村）</span></div>
-        <div class="req-item"><span><strong class="mono">R-15</strong> 数字车票博物馆</span><span class="muted">Phase 3（3 套原创主题）</span></div>
-        <div class="req-item"><span><strong class="mono">R-16</strong> 车辆与列车图鉴</span><span class="muted">Phase 3（关西主力车系）</span></div>
+        <div class="req-item"><span><strong class="mono">R-14</strong> 行政区旅行记录</span><span class="ok">按乘车日取证 · 地图可查</span></div>
+        <div class="req-item"><span><strong class="mono">R-15</strong> 数字车票博物馆</span><span class="ok">三套票收藏、重开与导出</span></div>
+        <div class="req-item"><span><strong class="mono">R-16</strong> 车辆与列车图鉴</span><span class="ok">三档 LOD · 用户确认已乘车型</span></div>
         <div class="req-item"><span><strong class="mono">R-11 / R-12</strong> 通票地图与回本</span><span class="muted">Phase 4（8 款通票包）</span></div>
         <div class="req-item"><span><strong class="mono">R-20</strong> 离线旅行包</span><span class="muted">Phase 5（Expo 离线包）</span></div>
         <div class="req-item"><span><strong class="mono">R-21</strong> 账户与 HLC 同步</span><span class="muted">Phase 4 Web · Phase 5 三端</span></div>
-        <div class="req-item"><span><strong class="mono">R-17/18/19/22</strong> 摄影·站章·历史·分享</span><span class="muted">Phase 6 文化与商业 V1</span></div>
+        <div class="req-item"><span><strong class="mono">R-22</strong> 旅程点亮与纪念票分享长图</span><span class="ok">本地高清海报 · 固定水印及禁码验证</span></div>
+        <div class="req-item"><span><strong class="mono">R-17/18/19</strong> 摄影·站章·历史</span><span class="muted">Phase 6 文化与商业 V1</span></div>
       </div>
     </section>
   </main>

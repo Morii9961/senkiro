@@ -1,3 +1,4 @@
+import { JourneyBackupError } from './backup-error.ts';
 import { createManagedDriver } from './driver.ts';
 import type {
   WorkerOperations,
@@ -37,7 +38,11 @@ export async function openWebLocalDb() {
     }
     pending.delete(data.id);
     if ('error' in data) {
-      request.reject(new Error(data.error));
+      request.reject(
+        data.backupErrorCode
+          ? new JourneyBackupError(data.backupErrorCode, data.error)
+          : new Error(data.error),
+      );
     } else {
       request.resolve(data);
     }
@@ -70,6 +75,7 @@ export async function openWebLocalDb() {
         execute: (sql, parameters = []) =>
           call('execute', sql, parameters).then(({ value }) => value),
         exportSQLite: () => call('exportSQLite').then(({ value }) => value),
+        inspectSQLite: (bytes) => call('inspectSQLite', bytes).then(({ value }) => value),
         importSQLite: (bytes) => call('importSQLite', bytes).then(({ value }) => value),
         async close() {
           try {

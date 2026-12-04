@@ -1,7 +1,6 @@
 import {
   type CommemorativeTicketDraft,
   computeLineCoverage,
-  isCountableVisit,
   type LineCoverage,
   type LineSegmentRef,
   type LocalizedNames,
@@ -13,7 +12,7 @@ import {
   type SyncOpLogEntry,
   type VisitedStation,
 } from '@senkiro/contracts';
-import { and, eq, isNotNull, sql } from 'drizzle-orm';
+import { eq, isNotNull } from 'drizzle-orm';
 import {
   countableVisit,
   exportJourneyJson,
@@ -21,10 +20,11 @@ import {
   parseJourneyJson,
   restoreJourneyJson,
 } from './backup.ts';
-import { createJourneyDb, insertRows, type JourneyDb } from './db.ts';
+import { createJourneyDb, type JourneyDb } from './db.ts';
 import { initializeJourneySchema } from './ddl.ts';
 import type { LocalDbDriver } from './driver.ts';
-import { appendSyncUpsert, readHlc } from './hlc.ts';
+import { appendSyncOperation, readHlc } from './hlc.ts';
+import { prepareRideFacts, writeRideFacts } from './ride-facts.ts';
 import {
   commemorativeTickets,
   municipalityVisits,
@@ -33,7 +33,7 @@ import {
   syncOpLog,
   visitedStations,
 } from './schema.ts';
-import { validateRide, validateTicket } from './validation.ts';
+import { validateTicket } from './validation.ts';
 
 export interface StationMunicipality {
   stationId: SkId<'station'>;
@@ -83,76 +83,11 @@ export class JourneyRepository {
 
   /** Add a new ride and its child records as one transaction. Ride IDs are unique. */
   async recordRide(input: RecordRideInput): Promise<SyncOpLogEntry> {
-    const { ride, segments, visits, municipalities = [] } = structuredClone(input);
-    validateRide(ride, segments, visits);
-    const byStation = new Map<SkId<'station'>, StationMunicipality>();
-    const byCode = new Map<string, StationMunicipality>();
-    for (const place of municipalities) {
-      parseSkId(place.stationId, 'station');
-      if (
-        !place.municipalityCode.trim() ||
-        !place.prefectureCode.trim() ||
-        (byStation.has(place.stationId) &&
-          byStation.get(place.stationId)?.municipalityCode !== place.municipalityCode)
-      ) {
-        throw new Error(
-          'A station municipality must have unambiguous municipality and prefecture codes.',
-        );
-      }
-      byStation.set(place.stationId, place);
-      byCode.set(place.municipalityCode, place);
-    }
-
+    const facts = prepareRideFacts(structuredClone(input));
     return this.driver.transaction(async (connection) => {
       const db = createJourneyDb(connection);
-      await db.insert(rideRecords).values(ride);
-      await insertRows(segments, (rows) => db.insert(rideSegments).values(rows));
-      const stationRows = visits.map((visit) => ({
-        ...visit,
-        municipalityCode: isCountableVisit(visit)
-          ? (byStation.get(visit.stationId)?.municipalityCode ?? null)
-          : null,
-      }));
-      await insertRows(stationRows, (rows) => db.insert(visitedStations).values(rows));
-      const areas = await db
-        .selectDistinct({ code: visitedStations.municipalityCode })
-        .from(visitedStations)
-        .where(
-          and(
-            eq(visitedStations.rideId, ride.id),
-            isNotNull(visitedStations.municipalityCode),
-            countableVisit,
-          ),
-        );
-      const qualified: MunicipalityVisit[] = [];
-      for (const { code } of areas) {
-        const place = code === null ? undefined : byCode.get(code);
-        if (!place) {
-          continue;
-        }
-        const visit: MunicipalityVisit = {
-          municipalityCode: place.municipalityCode,
-          names: place.names,
-          prefectureCode: place.prefectureCode,
-          firstVisitedAt: ride.travelDate,
-          triggeredByRideId: ride.id,
-        };
-        await db
-          .insert(municipalityVisits)
-          .values(visit)
-          .onConflictDoUpdate({
-            target: municipalityVisits.municipalityCode,
-            set: visit,
-            setWhere: sql`(excluded.first_visited_at, excluded.triggered_by_ride_id) < (${municipalityVisits.firstVisitedAt}, ${municipalityVisits.triggeredByRideId})`,
-          });
-        qualified.push(visit);
-      }
-      return appendSyncUpsert(db, this.nodeId, this.now(), 'ride', ride.id, {
-        ride,
-        segments,
-        visits: stationRows,
-        municipalityVisits: qualified,
-      });
+      await writeRideFacts(db, facts);
+      return appendSyncOperation(db, this.nodeId, this.now(), 'ride', facts.ride.id, facts);
     });
   }
 
@@ -173,7 +108,7 @@ export class JourneyRepository {
         .insert(commemorativeTickets)
         .values(ticket)
         .onConflictDoUpdate({ target: commemorativeTickets.id, set: ticket });
-      return appendSyncUpsert(db, this.nodeId, this.now(), 'ticket', ticket.id, ticket);
+      return appendSyncOperation(db, this.nodeId, this.now(), 'ticket', ticket.id, ticket);
     });
   }
 

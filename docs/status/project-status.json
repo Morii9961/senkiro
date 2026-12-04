@@ -2,25 +2,26 @@
   "schema_version": "1.1",
   "project_id": "senkiro.main",
   "project_name": "SENKIRO",
-  "snapshot_at": "2026-12-02T23:32:00+08:00",
+  "snapshot_at": "2026-12-04T11:20:00+08:00",
   "source": {
-    "branch": "integration/phase-2",
-    "base_main_sha": "cca0715",
-    "integration_sha": "6734e52",
+    "branch": "integration/phase-3",
+    "base_main_sha": "8e9f74a",
+    "integration_sha": "a4166e5",
     "tests_rerun": true,
     "basis": [
-      "integration/phase-2@6734e52（P2-W2 合入后）主控 TURBO_FORCE=true 复跑：Biome 429 文件 0 错 0 警，11 个项目 typecheck / build 通过，Vitest 947/947（88 测试文件，web 167，local-db 30）",
-      "Playwright Exit Gate 2 四浏览器全绿：chromium 63 + chromium-software 9 + firefox 27 + webkit 27 = 126/126（11.2m，Exit Gate 2 34/34）；入口 + 静态依赖 180.0 kB gzip",
-      "route-engine 合成基准（864 站）实测：索引构建 63.86 ms、单站 p95 2.40 ms、商圈 p95 57.21 ms（达标 §3.5 上限 500 / 25 / 100 ms）；data:build 只读验证 16 项产物零变化",
-      "OPS-VIZ 核验：build-atlas.mjs --check 通过（357 个 Git 对象、44 份文档零漂移）；P2-W2 24 张深浅色截图及 OPS-VIZ 11 张截图全部目视通过"
+      "W2 be684ab 双亲合入 a4166e5。559 文件检查、14 包类型检查和构建通过；行政区几何测试首轮 5 秒超时，20 秒上限复跑通过 1037/1037。正式 E2E 143/143，含 Gate 3 的 10/3/2/2 项。入口 181.6 KiB gzip。总控复拍 28 张，三套票与海报实物四码制扫描零命中。",
+      "S3 候选全仓 14 包、1037/1037 项，独立预览重拍 38 张。S2 候选 13 包、1012/1012 项，三浏览器通过，四件下载物零检出。独立指令盤当前轨道对照 Phase 3 调度记录，历史遥测截至 P2-D1 M3.1。",
+      "S1 候选全仓 12/12 类型检查与构建，22/22 无缓存测试任务，94 文件、976/976 测试。Chromium 既有 SQLite/OPFS 探针 3/3。",
+      "W0 合并候选 11/11 typecheck 与 build，21/21 无缓存测试任务，956/956 单测。",
+      "七份 e-Stat ZIP 重建一致，三项几何反例通过；2026-12-03 查询 758 个有效、93 个歧义、27 个过期。W0 未跑 E2E。"
     ]
   },
   "reporter": {
-    "agent": "gemini",
-    "note": "Chief Coordinator (P2-Coord) — closed Phase 2 Exit Gate 2 and handed off to Phase 3"
+    "agent": "codex",
+    "note": "Phase 3 总控 P3-Coord"
   },
-  "stage": "phase_2_completed",
-  "summary": "Phase 2（7/7 单元 + OPS-VIZ 支线）已全部验收合入并并入 main（947/947 单测、126/126 四浏览器 E2E、12 例黄金运价独立复核），Phase 3 总控交接书已就绪。",
+  "stage": "phase_3_complete",
+  "summary": "Phase 3 工程 5/5，Exit Gate 3 八项通过。Web MVP 已完成，1037/1037 单测，143/143 四配置 E2E。",
   "overall_progress": null,
   "milestones": [
     {
@@ -198,21 +199,81 @@
         "docs/dispatch/phase-2/README.md"
       ],
       "human_acceptance": "done"
+    },
+    {
+      "id": "p3_coord_spec_dispatch",
+      "title": "Phase 3 规范冻结与五单发布",
+      "status": "done",
+      "evidence_level": "repo_artifact",
+      "evidence_refs": [
+        "docs/04-phase3-journey-ticket-spec.md",
+        "docs/dispatch/phase-3/README.md"
+      ],
+      "human_acceptance": "not_required"
+    },
+    {
+      "id": "p3_w0_contracts",
+      "title": "P3-W0 契约与版本化行政区底座（475cb2b）",
+      "status": "done",
+      "evidence_level": "verified_test",
+      "evidence_refs": [
+        "docs/dispatch/reports/p3-w0-contracts.md",
+        "docs/dispatch/phase-3/README.md"
+      ],
+      "human_acceptance": "not_required"
+    },
+    {
+      "id": "p3_s1_sqlite_journey",
+      "title": "P3-S1 同构 SQLite 旅程存储与备份（8a8341d）",
+      "status": "done",
+      "evidence_level": "verified_test",
+      "evidence_refs": [
+        "docs/dispatch/reports/p3-sqlite-journey.md",
+        "docs/dispatch/phase-3/README.md"
+      ],
+      "human_acceptance": "not_required"
+    },
+    {
+      "id": "p3_s2_ticket_museum",
+      "title": "P3-S2 纪念票与海报（7c1718e）",
+      "status": "done",
+      "evidence_level": "verified_test",
+      "evidence_refs": [
+        "docs/dispatch/reports/p3-ticket-museum.md",
+        "docs/dispatch/phase-3/README.md"
+      ],
+      "human_acceptance": "not_required"
+    },
+    {
+      "id": "p3_s3_journey_vehicles",
+      "title": "P3-S3 Journey、Atlas 与车辆图鉴（1155a52）",
+      "status": "done",
+      "evidence_level": "verified_test",
+      "evidence_refs": [
+        "docs/dispatch/reports/p3-journey-vehicles.md",
+        "docs/dispatch/phase-3/README.md"
+      ],
+      "human_acceptance": "not_required"
+    },
+    {
+      "id": "exit_gate_3",
+      "title": "P3-W2 正式 Web 接线与 Exit Gate 3（a4166e5）",
+      "status": "done",
+      "evidence_level": "verified_test",
+      "evidence_refs": [
+        "docs/dispatch/reports/p3-w2-exit-gate.md",
+        "docs/dispatch/phase-3/README.md"
+      ],
+      "human_acceptance": "done"
     }
   ],
   "blockers": [],
   "next_actions": [
     {
-      "id": "phase3_kickoff",
-      "title": "启动 Phase 3（P3-Coord）：基于 origin/main 挂载 integration/phase-3，撰写规范 04 与派单书（含 P3-W0 / S1–S3 / W2）",
-      "priority": "P0",
-      "result": "跑通「查线 → 规划比价 → 实乘记录 → SQLite 足迹与地图点亮 → 纪念车票」Web MVP 北极星闭环。"
-    },
-    {
-      "id": "probe_synthetic_rides",
-      "title": "LocalDb 探针自检行（dataNature=synthetic）写入真实 ride_records；Phase 3 journey-store 统计须默认排除合成行",
-      "priority": "P1",
-      "result": "作为 Phase 3 P3-S1 必测反例；同时明确 Osaka Metro 44 段 operatingKm=null 的营业里程统计口径。"
+      "id": "p3_handoff_limits",
+      "title": "Worker 提交回执丢失后的连接恢复与海报中间站标签",
+      "priority": "P2",
+      "result": "应用级同键重试已验证。底层 Worker 连接关闭后的自动恢复及中间站同前缀缩写，留后续独立处理。手机与 Expo 实机在对应阶段验证。"
     },
     {
       "id": "rep01_backlog",
@@ -223,8 +284,8 @@
   ],
   "needs_morii": [
     {
-      "id": "pull_main_and_start_p3",
-      "decision": "在 E:\\SENKIRO 执行 git pull --ff-only 同步 main，确认后清理已合入的 Phase 2 工作树，并用 docs/dispatch/phase-3/P3-COORD-HANDOFF.md 开启 Phase 3。"
+      "id": "refresh_personal_main",
+      "decision": "在个人 E:\\SENKIRO 检出执行 git pull --ff-only，取得 Phase 3 主线收官版本。"
     }
   ],
   "decisions": [
@@ -380,6 +441,45 @@
         "docs/dispatch/phase-2/README.md",
         "docs/dispatch/reports/p2-w2-exit-gate.md",
         "docs/dispatch/phase-3/P3-COORD-HANDOFF.md"
+      ]
+    },
+    {
+      "id": "p3_start_retain_old_trees",
+      "date": "2026-12-03",
+      "by": "morii",
+      "decision": "总控负责建树与离线安装，保留全部八棵旧树。",
+      "refs": [
+        "docs/dispatch/phase-3/README.md"
+      ]
+    },
+    {
+      "id": "p3_wave1_reassign_ticket_museum",
+      "date": "2026-12-03",
+      "by": "coordinator",
+      "decision": "按 Morii 告知的 Claude 配额情况将 P3-S2 改派 Gemini。P3-S1 由 Codex、P3-S3 由另一个 Gemini 窗口执行。",
+      "refs": [
+        "docs/dispatch/phase-3/README.md"
+      ]
+    },
+    {
+      "id": "p3_s2_s3_return_r1",
+      "date": "2026-12-03",
+      "by": "coordinator",
+      "decision": "两候选通过全仓工程复跑，产品反例未过，交还原单元修复。",
+      "refs": [
+        "docs/dispatch/phase-3/README.md",
+        "docs/dispatch/phase-3/p3-ticket-museum-brief.md",
+        "docs/dispatch/phase-3/p3-journey-vehicles-brief.md"
+      ]
+    },
+    {
+      "id": "exit_gate_3_passed",
+      "date": "2026-12-04",
+      "by": "coordinator",
+      "decision": "Gate 3 八项通过。三格式恢复、桌面与模拟手机、四配置实测，Chromium 和 Firefox 持久化，Windows WebKit 内存回退。",
+      "refs": [
+        "docs/dispatch/reports/p3-w2-exit-gate.md",
+        "docs/dispatch/phase-3/README.md"
       ]
     }
   ]

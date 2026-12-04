@@ -403,8 +403,9 @@ describe('JourneyRepository with the Node SQLite WASM runtime', () => {
         'lacks a countable station visit',
       );
       expect(await restored.exportJSON()).toBe(json);
-      snapshot.tickets[0].allowsBarcode = true;
-      await expect(restored.importJSON(JSON.stringify(snapshot))).rejects.toThrow(
+      const invalidTicket = JSON.parse(json);
+      invalidTicket.tickets[0].allowsBarcode = true;
+      await expect(restored.importJSON(JSON.stringify(invalidTicket))).rejects.toThrow(
         'allowsBarcode must be false',
       );
       expect(await restored.exportJSON()).toBe(json);

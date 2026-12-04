@@ -1,11 +1,12 @@
 import sqlite3InitModule from '@sqlite.org/sqlite-wasm';
-import type { SQLiteTransport, WebPersistenceFallbackReason } from './driver.ts';
+import { JourneyBackupError } from './backup-error.ts';
+import type { WebPersistenceFallbackReason } from './driver.ts';
 import { classifyOpfsFallback } from './opfs-fallback.ts';
 import { createWasmTransport } from './wasm.ts';
 import type { WorkerRequest, WorkerResponse, WorkerSuccess } from './web-protocol.ts';
 
 const scope = self as DedicatedWorkerGlobalScope;
-let transport: SQLiteTransport | undefined;
+let transport: ReturnType<typeof createWasmTransport> | undefined;
 let pausePool: (() => void) | undefined;
 
 const POOL_NAME = 'senkiro-journey-sahpool';
@@ -72,6 +73,9 @@ async function invoke(request: WorkerRequest): Promise<Omit<WorkerSuccess, 'id'>
       return { value: await transport.execute(...request.args) };
     case 'exportSQLite':
       return { value: await transport.exportSQLite() };
+    case 'inspectSQLite':
+      await transport.inspectSQLite(...request.args);
+      return { value: undefined };
     case 'importSQLite':
       await transport.importSQLite(...request.args);
       return { value: undefined };
@@ -96,6 +100,7 @@ scope.addEventListener('message', ({ data }: MessageEvent<WorkerRequest>) => {
       const response: WorkerResponse = {
         id: data.id,
         error: error instanceof Error ? error.message : String(error),
+        ...(error instanceof JourneyBackupError && { backupErrorCode: error.code }),
       };
       scope.postMessage(response);
     }

@@ -55,7 +55,7 @@ const connections = new Map<OpenLocalDb, SharedConnection>();
 /** A close still in flight; the next open waits for it so handles are free again. */
 const closing = new Map<OpenLocalDb, Promise<void>>();
 
-function acquire(open: OpenLocalDb): Promise<Session> {
+export function acquireLocalDb(open: OpenLocalDb = openWebLocalDb): Promise<Session> {
   const existing = connections.get(open);
   if (existing !== undefined) {
     existing.users += 1;
@@ -86,7 +86,7 @@ function acquire(open: OpenLocalDb): Promise<Session> {
   return session;
 }
 
-function release(open: OpenLocalDb): void {
+export function releaseLocalDb(open: OpenLocalDb = openWebLocalDb): void {
   const shared = connections.get(open);
   if (shared === undefined) {
     return;
@@ -232,7 +232,7 @@ export function LocalDbStatusProbe({ open, lang }: LocalDbStatusProbeProps) {
   useEffect(() => {
     let active = true;
     // Both the open and the first status read can fail; either one ends "opening".
-    acquire(open)
+    acquireLocalDb(open)
       .then(async (opened) => {
         if (active) {
           session.current = opened;
@@ -251,7 +251,7 @@ export function LocalDbStatusProbe({ open, lang }: LocalDbStatusProbeProps) {
     return () => {
       active = false;
       session.current = null;
-      release(open);
+      releaseLocalDb(open);
     };
   }, [open]);
 
