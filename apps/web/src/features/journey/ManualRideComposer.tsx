@@ -8,8 +8,10 @@ import {
 } from '@senkiro/contracts';
 import { formatTemplate, LineBadge } from '@senkiro/ui-kit';
 import { useMemo, useRef, useState } from 'react';
-import type { RideDraft } from '../route/ride-draft.ts';
+import { ROUTE_COPY } from '../route/route-messages.ts';
+import { formatHeadway } from '../route/route-query.ts';
 import type { JourneyVehicleSummary } from './JourneyTimeline.tsx';
+import type { RouteDraftReview } from './JourneyWorkspace.tsx';
 import styles from './journey.module.css';
 import { JOURNEY_MESSAGES } from './journey-messages.ts';
 import {
@@ -33,12 +35,9 @@ export interface ManualRideComposerProps {
   readonly lang: Locale;
   readonly busy: boolean;
   readonly initialDate?: string;
+  readonly initialLineId?: SkId<'line'> | null;
   readonly editingEntry?: JourneyRideInput | null;
-  readonly initialRouteDrafts?: {
-    readonly drafts: readonly RideDraft[];
-    readonly skipped: readonly { legId: string; reason: 'missing-segments' }[];
-    readonly travelDate: string;
-  } | null;
+  readonly initialRouteDrafts?: RouteDraftReview | null;
   readonly onConfirmRides: (input: ConfirmJourneyRidesInput) => Promise<boolean>;
   readonly onSaveEdit: (input: JourneyRideInput) => Promise<boolean>;
   readonly onSwitchToManual?: () => void;
@@ -61,6 +60,7 @@ export function ManualRideComposer({
   lang,
   busy,
   initialDate = '2026-12-03',
+  initialLineId = null,
   editingEntry = null,
   initialRouteDrafts = null,
   onConfirmRides,
@@ -74,6 +74,7 @@ export function ManualRideComposer({
 
   const defaultLineId =
     editingEntry?.ride.lineId ??
+    trackGraph.lines.find(({ id }) => id === initialLineId)?.id ??
     trackGraph.lines[0]?.id ??
     ('sk:line:kansai:jr-west-kyoto' as SkId<'line'>);
 
@@ -103,7 +104,13 @@ export function ManualRideComposer({
   // Route multi-leg review + missing-segments backfill state
   const [reviewLegs, setReviewLegs] = useState<ReviewLegItem[]>(() =>
     initialRouteDrafts
-      ? [...draftsToReviewLegs(initialRouteDrafts.drafts, initialRouteDrafts.skipped)]
+      ? [
+          ...draftsToReviewLegs(
+            initialRouteDrafts.drafts,
+            initialRouteDrafts.skipped,
+            initialRouteDrafts.routeLegs,
+          ),
+        ]
       : [],
   );
   const [backfillTargetKey, setBackfillTargetKey] = useState<string | null>(null);
@@ -447,6 +454,18 @@ export function ManualRideComposer({
                   </div>
                 ) : null}
 
+                {leg.routeLeg ? (
+                  <p className={styles.metaPill}>
+                    {leg.routeLeg.headway === null
+                      ? formatTemplate(ROUTE_COPY[lang].leg.rideMinutesNoHeadway, {
+                          min: String(leg.routeLeg.rideMinutes),
+                        })
+                      : formatTemplate(ROUTE_COPY[lang].leg.rideMinutes, {
+                          min: String(leg.routeLeg.rideMinutes),
+                          h: formatHeadway(leg.routeLeg.headway),
+                        })}
+                  </p>
+                ) : null}
                 {leg.isSynthetic ? (
                   <p className={styles.warningBanner} data-synthetic-warning={leg.key}>
                     {m.syntheticDisclosure}
@@ -458,6 +477,9 @@ export function ManualRideComposer({
                       className={styles.actionBtn}
                       onClick={() => {
                         setBackfillTargetKey(leg.key);
+                        if (leg.lineId) {
+                          setSelectedLineId(leg.lineId);
+                        }
                         setSelectedSegmentIds([]);
                         setValidationError(null);
                       }}
@@ -574,7 +596,7 @@ export function ManualRideComposer({
             >
               {busy ? m.saving : m.confirmSave}
             </button>
-            {hasSyntheticDrafts && onSwitchToManual ? (
+            {(hasSyntheticDrafts || activeReviewLegCount === 0) && onSwitchToManual ? (
               <button
                 type="button"
                 className={styles.actionBtn}
@@ -816,7 +838,7 @@ export function ManualRideComposer({
                 disabled={busy || !analysis.contiguous || selectedSegmentIds.length === 0}
                 onClick={applyBackfillToLeg}
               >
-                {m.confirmSave}
+                {m.applyBackfill}
               </button>
             ) : (
               <button

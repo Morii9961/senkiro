@@ -21,6 +21,8 @@ export interface VehicleGalleryProps {
   readonly stageComponent: VehicleStageComponent;
   readonly busy?: boolean;
   readonly initialSelectedSeriesId?: SkId<'vehicle'> | null;
+  readonly selectedSeriesId?: SkId<'vehicle'> | null;
+  readonly onSelectSeries?: (id: SkId<'vehicle'> | null) => void;
   readonly onAssignVehicle?: (
     rideId: SkId<'ride'>,
     vehicleSeriesId: SkId<'vehicle'> | null,
@@ -36,12 +38,16 @@ export function VehicleGallery({
   stageComponent,
   busy = false,
   initialSelectedSeriesId = null,
+  selectedSeriesId,
+  onSelectSeries,
   onAssignVehicle,
 }: VehicleGalleryProps) {
   const m = VEHICLES_MESSAGES[lang];
   const [showArchived, setShowArchived] = useState(false);
   const [riddenOnly, setRiddenOnly] = useState(false);
-  const [selectedId, setSelectedId] = useState<SkId<'vehicle'> | null>(initialSelectedSeriesId);
+  const [internalId, setInternalId] = useState<SkId<'vehicle'> | null>(initialSelectedSeriesId);
+  const selectedId = selectedSeriesId === undefined ? internalId : selectedSeriesId;
+  const selectSeries = onSelectSeries ?? setInternalId;
 
   const riddenSet = useMemo(
     () => new Set(snapshot.highlights.vehicleSeriesIds),
@@ -109,7 +115,7 @@ export function VehicleGallery({
           stageComponent={stageComponent}
           busy={busy}
           {...(onAssignVehicle ? { onAssignVehicle } : {})}
-          onBack={() => setSelectedId(null)}
+          onBack={() => selectSeries(null)}
         />
       ) : (
         <div className={styles.cardGrid}>
@@ -123,7 +129,7 @@ export function VehicleGallery({
                 type="button"
                 className={styles.seriesCard}
                 data-series-card={item.id}
-                onClick={() => setSelectedId(item.id)}
+                onClick={() => selectSeries(item.id)}
               >
                 <div className={styles.cardLiveryStrip}>
                   <span style={{ background: item.livery.body, flex: 3 }} />

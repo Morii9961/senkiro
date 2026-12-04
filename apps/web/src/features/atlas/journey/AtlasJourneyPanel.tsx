@@ -31,6 +31,7 @@ export interface AtlasJourneyPanelProps {
   readonly initialShowSources?: boolean;
   readonly loadBoundaries?: () => Promise<MunicipalityBoundaryMap>;
   readonly onModeChange?: (mode: AtlasJourneyViewMode) => void;
+  readonly onLineChange?: (lineId: SkId<'line'> | null) => void;
 }
 
 export function AtlasJourneyPanel({
@@ -46,6 +47,7 @@ export function AtlasJourneyPanel({
   initialShowSources = false,
   loadBoundaries = loadKansaiMunicipalityBoundaries,
   onModeChange,
+  onLineChange,
 }: AtlasJourneyPanelProps) {
   const m = ATLAS_JOURNEY_MESSAGES[lang];
   const [mode, setMode] = useState<AtlasJourneyViewMode>(initialMode);
@@ -149,9 +151,11 @@ export function AtlasJourneyPanel({
             className={styles.filterSelect}
             aria-label={m.modeLine}
             value={selectedLineId ?? ''}
-            onChange={(e) =>
-              setSelectedLineId(e.target.value ? (e.target.value as SkId<'line'>) : null)
-            }
+            onChange={(e) => {
+              const next = e.target.value ? (e.target.value as SkId<'line'>) : null;
+              setSelectedLineId(next);
+              onLineChange?.(next);
+            }}
           >
             <option value="">{m.allScope}</option>
             {trackGraph.lines.map((line) => (

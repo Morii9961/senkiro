@@ -4,6 +4,7 @@ import type {
   JourneyRideInput,
   JourneySnapshot,
   Locale,
+  RouteRideLeg,
   SkId,
   TrackGraph,
 } from '@senkiro/contracts';
@@ -20,6 +21,13 @@ export type JourneyWriteCallbacks = Pick<
   'confirmRides' | 'editRide' | 'undoRide' | 'deleteRide'
 >;
 
+export interface RouteDraftReview {
+  readonly drafts: readonly RideDraft[];
+  readonly skipped: readonly { legId: string; reason: 'missing-segments' }[];
+  readonly travelDate: string;
+  readonly routeLegs?: readonly RouteRideLeg[];
+}
+
 export interface JourneyWorkspaceProps {
   readonly snapshot: JourneySnapshot;
   readonly trackGraph: TrackGraph;
@@ -28,11 +36,10 @@ export interface JourneyWorkspaceProps {
   readonly callbacks: JourneyWriteCallbacks;
   readonly onRefresh: () => Promise<void> | void;
   readonly initialComposerOpen?: boolean;
-  readonly initialRouteDrafts?: {
-    readonly drafts: readonly RideDraft[];
-    readonly skipped: readonly { legId: string; reason: 'missing-segments' }[];
-    readonly travelDate: string;
-  } | null;
+  readonly initialRouteDrafts?: RouteDraftReview | null;
+  readonly initialLineId?: SkId<'line'> | null;
+  readonly initialDate?: string;
+  readonly onDraftResolved?: () => void;
   readonly selectedRideId?: SkId<'ride'> | null;
   readonly onSelectRide?: (entry: JourneyRideInput) => void;
   readonly onInspectVehicle?: (vehicleSeriesId: SkId<'vehicle'>) => void;
@@ -47,6 +54,9 @@ export function JourneyWorkspace({
   onRefresh,
   initialComposerOpen = false,
   initialRouteDrafts = null,
+  initialLineId = null,
+  initialDate = snapshot.query.catalogDate,
+  onDraftResolved,
   selectedRideId = null,
   onSelectRide,
   onInspectVehicle,
@@ -72,6 +82,7 @@ export function JourneyWorkspace({
       await onRefresh();
       setComposerOpen(false);
       setRouteDrafts(null);
+      onDraftResolved?.();
       return true;
     } catch {
       setErrorBanner(m.failures.STORAGE_FAILURE);
@@ -171,7 +182,8 @@ export function JourneyWorkspace({
           vehicles={vehicles}
           lang={lang}
           busy={busy}
-          initialDate={snapshot.query.catalogDate}
+          initialDate={initialDate}
+          initialLineId={initialLineId}
           editingEntry={editingEntry}
           initialRouteDrafts={routeDrafts}
           onConfirmRides={handleConfirmRides}
@@ -183,6 +195,7 @@ export function JourneyWorkspace({
             setComposerOpen(true);
           }}
           onCancel={() => {
+            onDraftResolved?.();
             setComposerOpen(false);
             setEditingEntry(null);
             setRouteDrafts(null);

@@ -130,6 +130,10 @@
 }
 
 .actions {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
   display: flex;
   flex-wrap: wrap;
   gap: var(--sk-space-2);

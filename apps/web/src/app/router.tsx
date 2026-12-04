@@ -5,7 +5,7 @@
  *   ├── /            the full-screen map shell
  *   └── /$module     alias such as /route → redirects to /?module=route
  */
-import { APP_MODULES, parseAppSearchParams } from '@senkiro/contracts';
+import { APP_MODULES } from '@senkiro/contracts';
 import {
   createRootRoute,
   createRoute,
@@ -19,7 +19,7 @@ import { z } from 'zod';
 import { AppShell } from '../shell/AppShell.tsx';
 import { DocumentSync } from './DocumentSync.tsx';
 import { useMessages } from './hooks.ts';
-import { parseSearchString, stringifySearchRecord } from './search.ts';
+import { parseSearchString, parseWebSearch, stringifySearchRecord } from './search.ts';
 
 function RootLayout() {
   return (
@@ -35,7 +35,7 @@ function NotFound() {
   return (
     <main style={{ padding: '2rem' }}>
       <h1>{m.notFound.title}</h1>
-      <Link to="/" search={(prev) => parseAppSearchParams(prev)}>
+      <Link to="/" search={(prev) => parseWebSearch(prev)}>
         {m.notFound.back}
       </Link>
     </main>
@@ -43,7 +43,7 @@ function NotFound() {
 }
 
 const rootRoute = createRootRoute({
-  validateSearch: (search: Record<string, unknown>) => parseAppSearchParams(search),
+  validateSearch: (search: Record<string, unknown>) => parseWebSearch(search),
   component: RootLayout,
   notFoundComponent: NotFound,
 });
@@ -60,12 +60,20 @@ const moduleAliasRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '$module',
   beforeLoad: ({ params, search }) => {
-    const parsed = moduleParam.safeParse(params.module.toLowerCase());
+    const alias = params.module.toLowerCase();
+    const special =
+      alias === 'vehicles'
+        ? { module: 'journey', view: 'vehicles' }
+        : alias === 'ticket-museum'
+          ? { module: 'tickets', view: 'museum' }
+          : null;
+    const parsed = moduleParam.safeParse(alias);
     throw redirect({
       to: '/',
-      search: parseAppSearchParams({
+      search: parseWebSearch({
         ...search,
         module: parsed.success ? parsed.data : search.module,
+        ...special,
       }),
       replace: true,
     });

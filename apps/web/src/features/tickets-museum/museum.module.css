@@ -230,7 +230,7 @@
 }
 
 .posterStage {
-  max-width: 44rem;
+  max-width: min(100%, 19rem, 37dvh);
   margin-inline: auto;
 }
 

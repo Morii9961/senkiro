@@ -10,6 +10,8 @@ import {
   getKansaiStationMunicipalityEvidence,
   KANSAI_MUNICIPALITY_VERSION,
 } from '@senkiro/data-kansai/municipalities';
+import { openJourneyStore } from '@senkiro/journey-store';
+import { openNodeLocalDb } from '@senkiro/local-db/node';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import {
@@ -799,7 +801,9 @@ describe('R1 coordinator counterexamples: direction, provenance, retry and atomi
     expect(updated?.municipalities).toEqual(seedEntry.municipalities);
   });
 
-  it('retries safely with identical confirmationKey, rideIds & timestamps after lost receipt, and switches key when content changes', async () => {
+  it('retries safely with identical confirmationKey, rideIds & timestamps after lost receipt, and switches key when content changes', async ({
+    onTestFinished,
+  }) => {
     const draft: RideDraft = {
       travelDate: '2026-12-03',
       originStationId: st006010,
@@ -821,7 +825,22 @@ describe('R1 coordinator counterexamples: direction, provenance, retry and atomi
       validTo: null,
     };
 
-    const store = new MemoryJourneyStoreFixture(kansaiTrackGraph);
+    const driver = await openNodeLocalDb();
+    onTestFinished(() => driver.close());
+    const query = createTestQuery();
+    const store = await openJourneyStore(driver, {
+      nodeId: 'web_retry_test',
+      catalogs: [
+        {
+          ...query,
+          segments: kansaiTrackGraph.segments,
+          lines: kansaiTrackGraph.lines,
+          stations: kansaiTrackGraph.stations,
+          municipalities: new Map(),
+          stationMunicipality: () => null,
+        },
+      ],
+    });
     let isoCallCount = 0;
     const isoSpy = vi.spyOn(Date.prototype, 'toISOString').mockImplementation(() => {
       isoCallCount += 1;

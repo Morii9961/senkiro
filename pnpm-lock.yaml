@@ -38,15 +38,24 @@ importers:
       '@senkiro/fare-engine':
         specifier: workspace:*
         version: link:../../packages/fare-engine
+      '@senkiro/journey-store':
+        specifier: workspace:*
+        version: link:../../packages/journey-store
       '@senkiro/local-db':
         specifier: workspace:*
         version: link:../../packages/local-db
+      '@senkiro/rolling-stock':
+        specifier: workspace:*
+        version: link:../../packages/rolling-stock
       '@senkiro/route-engine':
         specifier: workspace:*
         version: link:../../packages/route-engine
       '@senkiro/station-3d':
         specifier: workspace:*
         version: link:../../packages/station-3d
+      '@senkiro/ticket-museum':
+        specifier: workspace:*
+        version: link:../../packages/ticket-museum
       '@senkiro/ui-kit':
         specifier: workspace:*
         version: link:../../packages/ui-kit

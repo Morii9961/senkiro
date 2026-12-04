@@ -63,6 +63,7 @@ export interface JourneyStrings {
     readonly splitIntoLegs: string;
     readonly missingSegmentsTag: string;
     readonly backfillButton: string;
+    readonly applyBackfill: string;
     readonly skipLeg: string;
     readonly includeLeg: string;
     readonly allSkippedWarning: string;
@@ -150,6 +151,7 @@ export const JOURNEY_MESSAGES: Readonly<Record<Locale, JourneyStrings>> = {
       splitIntoLegs: '拆分为 {chains} 腿并逐腿提交',
       missingSegmentsTag: '缺少区段（missing-segments）',
       backfillButton: '手动补录区段',
+      applyBackfill: '应用补录区段',
       skipLeg: '跳过本腿',
       includeLeg: '已选入',
       allSkippedWarning: '所有腿均已跳过或缺少区段，禁止空保存。',
@@ -261,6 +263,7 @@ export const JOURNEY_MESSAGES: Readonly<Record<Locale, JourneyStrings>> = {
       splitIntoLegs: '{chains} 区間に分割して確認・保存',
       missingSegmentsTag: '区間情報なし（missing-segments）',
       backfillButton: '手動で区間補完',
+      applyBackfill: '補完区間を適用',
       skipLeg: 'スキップ',
       includeLeg: '保存対象',
       allSkippedWarning: '有効な区間が選択されていません（空保存不可）。',
@@ -376,6 +379,7 @@ export const JOURNEY_MESSAGES: Readonly<Record<Locale, JourneyStrings>> = {
       splitIntoLegs: 'Split into {chains} legs and save',
       missingSegmentsTag: 'Missing segments',
       backfillButton: 'Backfill manually',
+      applyBackfill: 'Apply backfilled segment',
       skipLeg: 'Skip leg',
       includeLeg: 'Included',
       allSkippedWarning: 'Cannot save with zero valid legs.',

@@ -2,6 +2,7 @@ import type { AppModule } from '@senkiro/contracts';
 import { DrawerPanel, SignCode } from '@senkiro/ui-kit';
 import { type ComponentType, type CSSProperties, useEffect, useState } from 'react';
 import { useAppSearch, useMessages } from '../app/hooks.ts';
+import { JOURNEY_WEB } from '../i18n/journey-web.ts';
 import { AtlasModule } from '../modules/AtlasModule.tsx';
 import { JourneyModule } from '../modules/JourneyModule.tsx';
 import { ProfileModule } from '../modules/ProfileModule.tsx';
@@ -67,7 +68,8 @@ export function AppShell() {
   // entity (a shared link to a station, complex or line opens its entry).
   const atlasEntity =
     search.station !== undefined || search.complex !== undefined || search.line !== undefined;
-  const panelOpen = panelOpenState ?? (search.module !== 'atlas' || atlasEntity);
+  const panelOpen =
+    panelOpenState ?? (search.module !== 'atlas' || atlasEntity || search.view === 'footprint');
   const ModuleView = MODULE_VIEWS[search.module];
   const copy = m.modules[search.module];
 
@@ -76,6 +78,7 @@ export function AppShell() {
       className={styles.shell}
       data-theme={search.theme}
       data-module={search.module}
+      data-journey-view={search.view}
       data-route-guide={
         search.module === 'route' && search.hub && search.hubFrom && search.hubTo
           ? 'open'
@@ -107,7 +110,11 @@ export function AppShell() {
           }
           title={copy.title}
           description={copy.description}
-          footer={m.shell.phaseNotice}
+          footer={
+            search.view || (search.module === 'journey' && search.region === 'kansai')
+              ? JOURNEY_WEB[search.lang].localNotice
+              : m.shell.phaseNotice
+          }
         >
           <ModuleView />
         </DrawerPanel>
