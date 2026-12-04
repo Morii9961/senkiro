@@ -1,10 +1,10 @@
 # SENKIRO 项目状态
 
-快照 2026-12-03T18:58:47+08:00 · 协议 1.1 · 项目 ID `senkiro.main` · 总控 P3-Coord（Codex）
+快照 2026-12-04T11:20:00+08:00 · 协议 1.1 · 项目 ID `senkiro.main` · 总控 P3-Coord（Codex）
 
-**Phase 3 Wave 2 · S2、S3 已验收合入，W2 已放行。** `main@8e9f74a` 已包含 Exit Gate 2。集成线 `integration/phase-3` 已发布[规范 04](../04-phase3-journey-ticket-spec.md)与[五份派单](../dispatch/phase-3/README.md)。W0 已合入 `475cb2b`，S1 已合入 `8a8341d`，S2 合入 `7c1718e`，S3 合入 `1155a52`，总控文档 1/1，工程 4/5，Exit Gate 3 八项待验。
+**Phase 3 已收官，Exit Gate 3 八项通过。** 正式 Web 已接通关西 Route、Journey、Atlas 点亮、车辆图鉴与 Ticket Museum。W2 合入 `a4166e5`，总控文档 1/1，工程 5/5。全仓单测 1037/1037，四配置 E2E 143/143，静态入口 181.6 KiB gzip。[总控八项判定](../dispatch/phase-3/README.md#exit-gate-3-总控验收2026-12-04)
 
-[项目 dashboard](dashboard.html) 可逐包核对 Wave 1 集成树的 1037 项测试。[総合指令盤](workflow-atlas.html#current-dispatch) 顶部显示当前调度轨道，下方保留 Lab 至 P2-D1 的交互回放。
+[项目 dashboard](dashboard.html) 可逐包核对 W2 集成树的 1037 项测试。[総合指令盤](workflow-atlas.html#current-dispatch) 顶部显示当前调度轨道，下方保留 Lab 至 P2-D1 的交互回放。
 
 ## Phase 2 历史验收
 
@@ -40,12 +40,11 @@
 | `p3_s1_sqlite_journey` | S1 同构 SQLite 制霸与备份 | **已合入**（`8a8341d`） | [交接报告](../dispatch/reports/p3-sqlite-journey.md) · 全仓 976/976，Chromium 既有探针 3/3 | 无需 |
 | `p3_s2_ticket_museum` | S2 纪念票、海报及导出守卫 | **已合入**（`7c1718e`） | [报告](../dispatch/reports/p3-ticket-museum.md) · 全仓 1012/1012、三浏览器与成品扫测 | 无需 |
 | `p3_s3_journey_vehicles` | S3 Journey、Atlas 点亮及车辆图鉴 | **已合入**（`1155a52`） | [报告](../dispatch/reports/p3-journey-vehicles.md) · 全仓 1037/1037、38 张截图 | 无需 |
+| `exit_gate_3` | W2 正式接线与 Web MVP | **通过**（`a4166e5`） | [W2 实测报告](../dispatch/reports/p3-w2-exit-gate.md) · 三格式恢复、28 张复拍、四码制扫描 | 总控目视复核 |
 
-## 下一步
+## 交接边界
 
-1. 在独立 Codex 窗口执行 [W2 派单](../dispatch/phase-3/p3-w2-exit-gate-brief.md)，对接正式页面与共享 SQLite。
-2. 用四浏览器配置完成端到端、真实下载与深浅色逐图验收，再由总控核验 Gate 3。
-3. 八棵旧树按 Morii 决定保留。
+Chromium、Firefox 实证 OPFS。Windows WebKit 实证内存回退。手机尺寸为模拟视口，Expo 与手机硬件尚待实机验收。底层 Worker 的 COMMIT 回执丢失后自动恢复、海报中间站缩写重名记入后续。Morii 在个人检出执行 `git pull --ff-only` 即可取得主线收官版本。
 
 ## 依据与验证范围
 

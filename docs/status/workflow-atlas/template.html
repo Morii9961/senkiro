@@ -18,32 +18,32 @@
     <section class="panel" style="flex:1;min-width:0" id="current-dispatch" aria-labelledby="current-title">
       <div class="panel-head">
         <div><h2 id="current-title">Phase 3 · Journey、纪念票与车辆图鉴</h2>
-          <p>12 月 3 日 · 总控文档 1/1，工程 4/5 · Wave 1 全仓 1037/1037，W2 已放行</p></div>
+          <p>12 月 4 日 · 总控文档 1/1，工程 5/5 · 1037/1037 单测，143/143 E2E</p></div>
       </div>
       <div class="matrix-scroll" tabindex="0" aria-label="Phase 3 调度轨道，窄屏可横向滚动">
         <svg width="100%" viewBox="0 0 948 120" preserveAspectRatio="xMinYMid meet" style="min-width:720px;max-width:948px" role="img" aria-labelledby="current-track-title current-track-desc">
           <title id="current-track-title">从 Gate 2 到 Gate 3 的调度轨道</title>
-          <desc id="current-track-desc">Gate 2 已通过。总控冻结规范后，W0 与 S1、S2、S3 均已合入。W2 已放行，Gate 3 八项待验。</desc>
+          <desc id="current-track-desc">Gate 2 已通过。总控冻结规范后，W0 与 S1、S2、S3 均已合入。W2 已合入，Exit Gate 3 八项通过。</desc>
           <g fill="none" stroke-width="3" stroke-linecap="round">
             <path stroke="var(--signal)" d="M24 30H492"/>
             <path stroke="var(--signal)" d="M350 30l33 33h109 M350 30l66 66h76"/>
-            <path stroke="var(--quiet)" stroke-dasharray="5 6" d="M765 30h152"/><path stroke="var(--signal)" d="M645 30h115 M645 63h34l33-33 M645 96h32l66-66"/>
+            <path stroke="var(--signal)" d="M765 30h152"/><path stroke="var(--signal)" d="M645 30h115 M645 63h34l33-33 M645 96h32l66-66"/>
           </g>
           <g fill="var(--signal)"><circle cx="24" cy="30" r="5"/><circle cx="173" cy="30" r="5"/><circle cx="335" cy="30" r="5"/><circle cx="492" cy="30" r="5"/></g>
           <g fill="var(--signal)"><circle cx="492" cy="63" r="5"/><circle cx="492" cy="96" r="5"/></g>
-          <g fill="var(--panel)" stroke="var(--quiet)" stroke-width="2"><circle cx="765" cy="30" r="5" fill="var(--amber)"/><circle cx="915" cy="30" r="5"/></g>
+          <g fill="var(--signal)" stroke="var(--signal)" stroke-width="2"><circle cx="765" cy="30" r="5"/><circle cx="915" cy="30" r="5"/></g>
           <g fill="var(--text)" font-size="15">
             <text x="18" y="19"><a href="../dispatch/phase-2/README.md">Gate 2 通过</a></text><text x="165" y="19"><a href="../04-phase3-journey-ticket-spec.md">总控 · 规范冻结</a></text><text x="325" y="19"><a href="../dispatch/reports/p3-w0-contracts.md">W0 契约合入</a></text>
             <text x="505" y="35"><a href="../dispatch/reports/p3-sqlite-journey.md">S1 存储 · 已合入</a></text><text x="505" y="68"><a href="../dispatch/reports/p3-ticket-museum.md">S2 纪念票 · 已合入</a></text><text x="505" y="101"><a href="../dispatch/reports/p3-journey-vehicles.md">S3 图鉴 · 已合入</a></text>
-            <text x="745" y="19"><a href="../dispatch/phase-3/p3-w2-exit-gate-brief.md">W2 已放行</a></text><text x="936" y="54" text-anchor="end">Gate 3 待验</text>
+            <text x="745" y="19"><a href="../dispatch/reports/p3-w2-exit-gate.md">W2 已合入</a></text><text x="936" y="54" text-anchor="end"><a href="../dispatch/phase-3/README.md#exit-gate-3-总控验收2026-12-04">Gate 3 通过</a></text>
           </g>
-          <g fill="var(--muted)" font-size="12"><text x="18" y="53">main · 8e9f74a</text><text x="18" y="69">P2-W2 · 6734e52</text><text x="165" y="53">aaf11a4</text><text x="309" y="65">475cb2b</text><text x="510" y="50">8a8341d</text><text x="510" y="83">7c1718e</text><text x="510" y="116">1155a52</text></g>
+          <g fill="var(--muted)" font-size="12"><text x="18" y="53">main · 8e9f74a</text><text x="18" y="69">P2-W2 · 6734e52</text><text x="165" y="53">aaf11a4</text><text x="309" y="65">475cb2b</text><text x="510" y="50">8a8341d</text><text x="510" y="83">7c1718e</text><text x="510" y="116">1155a52</text><text x="745" y="54">a4166e5</text></g>
         </svg>
       </div>
-      <details class="matrix-note"><summary>Wave 1 验收证据与 W2 派单</summary>
+      <details class="matrix-note"><summary>Wave 1 与 Exit Gate 3 验收证据</summary>
         <p><a href="../dispatch/phase-2/README.md">P2-W2 · 6734e52</a> 完成 947/947 单测及 126/126 四配置 E2E，随后以 8e9f74a 合入 main。</p>
         <p><a href="../dispatch/reports/p3-w0-contracts.md">W0 · 契约与行政区</a> 和 <a href="../dispatch/reports/p3-sqlite-journey.md">S1 · SQLite</a> 已合入集成线。</p>
-        <p><a href="../dispatch/reports/p3-ticket-museum.md">S2 · 7c1718e</a>、<a href="../dispatch/reports/p3-journey-vehicles.md">S3 · 1155a52</a> 均已完成 R1 并验收合入。下一单由独立 Codex 窗口执行 <a href="../dispatch/phase-3/p3-w2-exit-gate-brief.md">W2</a>，完成四浏览器闭环及 Gate 3 八项验收。</p>
+        <p><a href="../dispatch/reports/p3-ticket-museum.md">S2 · 7c1718e</a>、<a href="../dispatch/reports/p3-journey-vehicles.md">S3 · 1155a52</a> 均已完成 R1 并验收合入。<a href="../dispatch/reports/p3-w2-exit-gate.md">W2 · a4166e5</a> 完成正式接线。四配置新增 17 项，全量 143 项通过；三种下载均恢复六表、足迹与票面。</p>
       </details>
     </section>
     </header>

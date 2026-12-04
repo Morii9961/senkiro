@@ -1,6 +1,6 @@
 # Phase 3 调度总览
 
-2026-12-03 · P3-Coord（Codex 接替 Phase 2 Gemini）。基线 `origin/main@8e9f74a`，父提交 `cca0715` 与 `169782a`；Phase 2 最后工程合入点 `6734e52`。本批发布[规范 04](../../04-phase3-journey-ticket-spec.md)与五份派单。总控文档 1/1，工程交付 4/5。Exit Gate 3 八项待验。
+2026-12-03 · P3-Coord（Codex 接替 Phase 2 Gemini）。基线 `origin/main@8e9f74a`，父提交 `cca0715` 与 `169782a`；Phase 2 最后工程合入点 `6734e52`。本批发布[规范 04](../../04-phase3-journey-ticket-spec.md)与五份派单。总控文档 1/1，工程交付 5/5。Exit Gate 3 八项通过，W2 合入点 `a4166e5`。
 
 ## 派单与开闸顺序
 
@@ -10,7 +10,7 @@
 | [P3-S1 · 同构 SQLite 制霸与备份](p3-sqlite-journey-brief.md) | Codex | 已合入 8a8341d | packages/journey-store/**、packages/local-db/**（仅复用 v1 事务、备份与证据维护所需改动） |
 | [P3-S2 · 纪念票、收藏册与高清海报](p3-ticket-museum-brief.md) | Gemini | R1 已合入 7c1718e | packages/ticket-museum/**、apps/web/src/features/tickets-museum/**、apps/web/tests/tickets-museum/** |
 | [P3-S3 · 车辆、Journey 与 Atlas 点亮层](p3-journey-vehicles-brief.md) | Gemini | R1 已合入 1155a52 | packages/rolling-stock/**、apps/web/src/features/journey/**、apps/web/src/features/vehicles/**、apps/web/src/features/atlas/journey/**、apps/web/tests/journey-vehicles/**、packages/data-kansai/src/municipalities/index.ts、packages/data-kansai/tests/municipalities.test.ts（仅京都截止日直接来源及断言） |
-| [P3-W2 · 全链路接线与 Web MVP 验收](p3-w2-exit-gate-brief.md) | Codex | Wave 2 已放行 | apps/web/**（正式路由、模块、槽位、三语、构建与 E2E 接线） |
+| [P3-W2 · 全链路接线与 Web MVP 验收](p3-w2-exit-gate-brief.md) | Codex | 已合入 a4166e5 | apps/web/**（正式路由、模块、槽位、三语、构建与 E2E 接线） |
 
 每单还独占 `docs/dispatch/reports/<slug>.md`。建树基线统一为开闸时最新的 `integration/phase-3`，路径 `E:\Workteree\SENKIRO\<slug>`、分支 `feat/<slug>`。W0 先核对旧契约、交付接口与可用行政区底座；其合入后总控从同一 SHA 创建三棵 Wave 1 树，三者并行。W2 从三单全部验收后的 SHA 切出。S2/S3 在自己目录内以组件入口或测试页面验收，夹具标明用途；真实应用入口、共享 i18n、应用依赖和正式跨包接线由 W2 独占。组件用参数注入数据与回调，Wave 1 无须互合分支。
 
@@ -76,3 +76,22 @@
 - 京都、大阪、神户对应第 4、5、6 号。W2 缺中心站营业公里或缺折返核验依据时，票面保留实站名。三ノ宮正例中可选的 `actualRiddenKm: 587.9` 是未参与判定的夹具输入，不作为线路事实引用。按该例东京至大阪 556.4 km 和 JR 公布的大阪至三ノ宮 30.6 km，经大阪的同径合计为 587.0 km；原单元后续可省略该可选字段。[JR 第 86 条](https://www.jreast.co.jp/ryokaku/02_hen/03_syo/02_setsu/13.html) · [JR 西日本里程表](https://www.westjr.co.jp/company/ir/library/fact/pdf/2025/fact09.pdf)
 - S3 在组件的实际写回调上复验 10/10，覆盖逆向和混合方向、合成来源、仅改备注、回执丢失后的同载荷重试、坏腿整批拦截。总控另在独立预览重拍 28 张主图与 10 张补图。软件渲染及正式 UI 连接持久库的闭环由 W2 实测。[S3 报告](../reports/p3-journey-vehicles.md)
 - W0、S1、S2、S3 全部合入。[P3-W2 派单](p3-w2-exit-gate-brief.md)交独立 Codex 窗口，从本次调度文档发布点建树。Exit Gate 3 八项保持待验。
+
+## Exit Gate 3 总控验收（2026-12-04）
+
+W2 从 `de3e26d` 交回 `be684ab`，总控双亲合并为 `a4166e5`。41 个路径均在派单范围内，锁文件只增加三个 Web workspace 链接，6 次提交均有指定署名。以下结论对应生产构建。逐项操作、四配置明细、下载物和截图见 [W2 报告](../reports/p3-w2-exit-gate.md)。
+
+| 项 | 总控判定与证据 |
+| --- | --- |
+| 1 工程与回归 | 通过。离线锁定安装、559 文件检查、14 包类型检查和构建通过。行政区几何加载首轮触及 5 秒超时，改用 20 秒上限后无缓存通过 107 文件、1037 项单测。入口及静态 JS 合计 181.6 KiB gzip。 |
+| 2 双入口与事务 | 通过。Route 单腿、多腿、缺段补录及 Atlas 线路反向手选均能确认。第二腿失败整批回滚，应用层回执丢失时按原键原载荷重试只落一批。 |
+| 3 区段与公里 | 通过。京阪样例 38/39 段、48.6/49.3 km。往返去重，44 个未知公里段仍计段数，已知公里分母为零时返回 null。历史映射反例使用专用测试目录。 |
+| 4 实访与反污染 | 通过。探针留在完整备份，统计和地图只计合格实乘。京阪样例经过 38 段，实访 2 站和 2 个行政区，未确认车型计 0。 |
+| 5 持久化与恢复 | 通过。Chromium、Firefox 实证 OPFS，Windows WebKit 走内存回退。三份真实 JSON、CSV、SQLite 下载分别恢复后六表、足迹和三张票面一致，坏文件保住原库。 |
+| 6 纪念票与海报 | 通过。三款票与高清海报均有永久水印，四份 PNG 的四码制扫描零命中，四个阳性对照均识别。第 86 条适用正例为规则测试证据，正式关西页面在证据不足时显示实站名。 |
+| 7 车辆与地图 | 通过。13 项先行资产对账、指定六系构造及 GLB 缓存由包测覆盖。正式页面以 225 系验证三档 LOD、软件渲染、显式确认和静态回退。Atlas 可由点亮区段或行政区查看乘车依据。 |
+| 8 Web MVP 闭环 | 通过。全量 E2E 143 项含既有 126 项和 Gate 3 的 17 项。新增项在 Chromium、SwiftShader、Firefox、WebKit 分别为 10、3、2、2。总控在集成树完成 14 个机位的深浅色复拍，含 390×844 模拟手机视口。 |
+
+正式海报核对了京阪起终站和上下车标记。中间站标签使用 14 字符缩写，同前缀站点可能重名。底层 Worker 在 COMMIT 回执丢失后关闭连接，自动重连恢复待后续。手机硬件、Expo 实机及正式历史轨道映射仍缺实证。阶段成果以本地 Web MVP 为界。
+
+两个离线看板均经 Chromium 在 1440px 和 390px 宽度核对。项目看板 14 行包统计合计 1037 项，两页当前状态区域的 8 个与 14 个相对链接均有目标，页面无横向溢出。指令盘历史回放按原归档上下文重建校验通过（22 单元、357 个 Git 对象）。

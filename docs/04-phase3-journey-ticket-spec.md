@@ -67,7 +67,9 @@
 
 Atlas、Journey、Ticket Museum、车辆图鉴共用一份个人状态。查看路线或车型不落库；返回 Atlas 保留区域和已选线路。覆盖键盘操作、窄屏、长站名、深浅色、OPFS 不可用、WebGL 不可用及真实空状态。无云账号或外部上传依赖，沿用入口及静态依赖 ≤200 kB gzip 预算，几何/车辆/数据库按需加载。分单截图和报告规则见[派单总览](dispatch/phase-3/README.md)。
 
-## 8. Exit Gate 3（八项均待验）
+## 8. Exit Gate 3
+
+2026-12-04，八项通过。生产接线合入 `a4166e5`。[总控逐项判定](dispatch/phase-3/README.md#exit-gate-3-总控验收2026-12-04) · [W2 实测报告](dispatch/reports/p3-w2-exit-gate.md)
 
 | 项 | 放行证据 |
 | --- | --- |
