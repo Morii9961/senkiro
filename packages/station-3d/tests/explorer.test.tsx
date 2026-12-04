@@ -147,8 +147,8 @@ describe('StationExplorer', () => {
     expect(container.querySelector('a[href="https://example.test/map"]')?.textContent).toBe(
       'Fixture map',
     );
-    click(container, 'dialog button');
-    expect(container.querySelector('dialog')).toBeNull();
+    click(container, 'dialog[aria-label="Sources"] button');
+    expect(container.querySelector('dialog[aria-label="Sources"]')).toBeNull();
     unmount();
   });
 });

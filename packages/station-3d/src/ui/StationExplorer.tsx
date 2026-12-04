@@ -7,7 +7,15 @@ import type {
   StationRouteFound,
   StationRouteStep,
 } from '@senkiro/contracts';
-import { useEffect, useEffectEvent, useId, useMemo, useRef, useState } from 'react';
+import {
+  useEffect,
+  useEffectEvent,
+  useId,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 import { buildIndoorGraph } from '../graph/build.ts';
 import { langTag, nameText, t } from '../i18n.ts';
 import { floorForLevelParam, floorsTopDown, levelParamForFloor } from '../plan2d/layout.ts';
@@ -178,6 +186,20 @@ function HubExplorer({
   const sceneRef = useRef<StationSceneController>(null);
   const prefill = routePrefill(dataset, routeFromId, routeToId);
   const guideId = useId();
+  const titleId = useId();
+  const dialog = useRef<HTMLDialogElement>(null);
+  const entry = useRef<HTMLButtonElement>(null);
+  const exit = useRef<HTMLButtonElement>(null);
+  const restoreEntryFocus = useRef(false);
+  const [cameraToRestore, setCameraToRestore] =
+    useState<ReturnType<StationSceneController['captureView']>>(null);
+  const [fullView, setFullView] = useState<{
+    floor: number | null;
+    selection: StationSelectionId | null;
+    exploded: boolean;
+    view: '3d' | '2d';
+  } | null>(null);
+  const fullscreen = fullView !== null;
   const [guideCollapsed, setGuideCollapsed] = useState(false);
   const [guideTab, setGuideTab] = useState<'route' | 'details'>('route');
   const [view, setView] = useState<'3d' | '2d'>('3d');
@@ -222,24 +244,29 @@ function HubExplorer({
   } | null>(null);
   const planFloor =
     floorForLevelParam(dataset.levels, '1F') ?? floorsTopDown(dataset.levels)[0] ?? 0;
-  const sceneVisible = view === '3d' && !unavailable;
+  const sceneVisible = (fullView?.view ?? view) === '3d' && !unavailable;
   const graph = useMemo(() => buildIndoorGraph(dataset), [dataset]);
   const floors = useMemo(() => floorsTopDown(dataset.levels), [dataset.levels]);
   const controlledFloor = floorForLevelParam(dataset.levels, level);
-  const ordinal = level !== undefined ? controlledFloor : internalOrdinal;
+  const ordinal = fullView
+    ? fullView.floor
+    : level !== undefined
+      ? controlledFloor
+      : internalOrdinal;
   const floor = ordinal !== null && floors.includes(ordinal) ? ordinal : null;
   useEffect(() => {
     if (controlledFloor !== null) {
       setExploded(explodedByDefault);
     }
   }, [controlledFloor, explodedByDefault]);
-  const exploded = explodedState && floor === null;
+  const exploded = (fullView?.exploded ?? explodedState) && floor === null;
   const facilities = useMemo(
     () => new Map([...dataset.places, ...dataset.links].map((item) => [item.id as string, item])),
     [dataset],
   );
   const selected = facilities.get(
-    (selectedId !== undefined ? selectedId : internalSelection) ?? '',
+    (fullView ? fullView.selection : selectedId !== undefined ? selectedId : internalSelection) ??
+      '',
   );
   const route = useMemo(() => {
     if (!from || !to) {
@@ -258,19 +285,104 @@ function HubExplorer({
       ? found.steps[routeFocus.index]
       : undefined;
   const stepTarget = activeStep && graph.nodes.get(activeStep.toPlaceId);
+  const origin = useRef<{
+    camera: ReturnType<StationSceneController['captureView']>;
+    place: typeof focusRequest;
+    step: typeof routeFocus;
+  } | null>(null);
+
+  const enterFullscreen = () => {
+    if (!dialog.current || fullscreen) {
+      return;
+    }
+    const camera = sceneRef.current?.captureView() ?? null;
+    origin.current = { camera, place: focusRequest, step: routeFocus };
+    setCameraToRestore(camera && { ...camera, atHome: false });
+    dialog.current.showModal();
+    dialog.current.scrollTop = 0;
+    setFullView({ floor, selection: selected?.id ?? null, exploded, view });
+  };
+  const exitFullscreen = () => {
+    const previous = origin.current;
+    if (!previous) {
+      return;
+    }
+    origin.current = null;
+    setCameraToRestore(previous.camera);
+    setFocusRequest(previous.place);
+    setRouteFocus(previous.step);
+    dialog.current?.close();
+    setFullView(null);
+    restoreEntryFocus.current = true;
+  };
+  useLayoutEffect(() => {
+    if (fullscreen) {
+      exit.current?.focus();
+    } else if (restoreEntryFocus.current) {
+      restoreEntryFocus.current = false;
+      entry.current?.focus({ preventScroll: true });
+    }
+  }, [fullscreen]);
+  // Apply after StationViewport has received the restored floor and focused step.
+  useEffect(() => {
+    if (cameraToRestore) {
+      sceneRef.current?.restoreView(cameraToRestore);
+    }
+  }, [cameraToRestore]);
+  const closeOnEscape = useEffectEvent(exitFullscreen);
+  useEffect(() => {
+    if (!fullscreen) {
+      return;
+    }
+    const owner = dialog.current?.ownerDocument.defaultView;
+    const keydown = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') {
+        return;
+      }
+      // Keep the host drawer open. Let the browser cancel a nested sources dialog first.
+      event.stopImmediatePropagation();
+      const top = owner?.document.activeElement?.closest('dialog[open]');
+      if (top && top !== dialog.current) {
+        return;
+      }
+      event.preventDefault();
+      if (!event.repeat) {
+        closeOnEscape();
+      }
+    };
+    owner?.addEventListener('keydown', keydown, true);
+    return () => owner?.removeEventListener('keydown', keydown, true);
+  }, [fullscreen]);
+
+  const chooseView = (next: '3d' | '2d') => {
+    if (fullView) {
+      setFullView((current) => current && { ...current, view: next });
+    } else {
+      setView(next);
+    }
+  };
   const choose = (id: StationSelectionId | null) => {
+    if (fullView) {
+      setFullView((current) => current && { ...current, selection: id });
+      return;
+    }
     if (selectedId === undefined) {
       setInternalSelection(id);
     }
     onSelect?.(id);
   };
   const chooseFloor = (next: number | null, unfold: boolean) => {
+    setFocusRequest(null);
+    setRouteFocus(null);
+    const nextExploded = next === null ? unfold : explodedByDefault;
+    if (fullView) {
+      setFullView((current) => current && { ...current, floor: next, exploded: nextExploded });
+      return;
+    }
     if (level === undefined) {
       setOrdinal(next);
     }
-    setFocusRequest(null);
-    setRouteFocus(null);
-    setExploded(next === null ? unfold : explodedByDefault);
+    setExploded(nextExploded);
     if (next !== floor) {
       onLevelChange?.(levelParamForFloor(dataset.levels, next));
     }
@@ -359,7 +471,7 @@ function HubExplorer({
         .join(' → ')
     : floorName(floor) + (exploded ? ` (${t(locale, 'explodedState')})` : '');
 
-  return (
+  const explorer = (
     <section
       data-station-explorer=""
       data-view={sceneVisible ? '3d' : '2d'}
@@ -372,16 +484,37 @@ function HubExplorer({
       className={styles.explorer}
     >
       <header className={styles.header}>
-        <h1>{nameText(dataset.complex.names, locale) ?? t(locale, 'station')}</h1>
-        <button
-          type="button"
-          className={styles.guideCollapse}
-          aria-expanded={!guideCollapsed}
-          aria-controls={guideId}
-          onClick={() => setGuideCollapsed((collapsed) => !collapsed)}
-        >
-          {t(locale, guideCollapsed ? 'showGuide' : 'hideGuide')}
-        </button>
+        <h1 id={titleId}>{nameText(dataset.complex.names, locale) ?? t(locale, 'station')}</h1>
+        <div className={styles.headerActions}>
+          <button
+            ref={entry}
+            type="button"
+            data-station-enter-fullscreen=""
+            hidden={fullscreen}
+            onClick={enterFullscreen}
+          >
+            {t(locale, 'enterFullscreen')}
+          </button>
+          {fullscreen ? (
+            <button
+              ref={exit}
+              type="button"
+              data-station-exit-fullscreen=""
+              onClick={exitFullscreen}
+            >
+              {t(locale, 'exitFullscreen')}
+            </button>
+          ) : null}
+          <button
+            type="button"
+            className={styles.guideCollapse}
+            aria-expanded={!guideCollapsed}
+            aria-controls={guideId}
+            onClick={() => setGuideCollapsed((collapsed) => !collapsed)}
+          >
+            {t(locale, guideCollapsed ? 'showGuide' : 'hideGuide')}
+          </button>
+        </div>
       </header>
       <p className={styles.note}>
         {nameText(dataset.disclaimer, locale) ?? t(locale, 'schematicNote')}
@@ -397,7 +530,7 @@ function HubExplorer({
             exploded={exploded}
             compactFloors={presentation.compactFloors}
             onFloor={(next) => chooseFloor(next, next === null && explodedByDefault)}
-            onView={setView}
+            onView={chooseView}
             onExplode={() => chooseFloor(null, !exploded)}
           />
           {unavailable ? (
@@ -519,5 +652,22 @@ function HubExplorer({
         </aside>
       </div>
     </section>
+  );
+  return (
+    <dialog
+      ref={dialog}
+      className={styles.fullscreen}
+      role={fullscreen ? undefined : 'presentation'}
+      aria-labelledby={fullscreen ? titleId : undefined}
+      style={fullscreen ? undefined : { display: 'contents' }}
+      onCancel={(event) => {
+        if (event.target === event.currentTarget) {
+          event.preventDefault();
+          exitFullscreen();
+        }
+      }}
+    >
+      {explorer}
+    </dialog>
   );
 }

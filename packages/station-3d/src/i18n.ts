@@ -20,6 +20,12 @@ const STRINGS = {
   floor: { 'zh-CN': '楼层', ja: 'フロア', en: 'Floor' },
   floors: { 'zh-CN': '楼层', ja: 'フロア', en: 'Floors' },
   allFloors: { 'zh-CN': '全部楼层', ja: '全フロア', en: 'All floors' },
+  enterFullscreen: {
+    'zh-CN': '全屏探索车站',
+    ja: '駅を全画面で探索',
+    en: 'Explore station in full screen',
+  },
+  exitFullscreen: { 'zh-CN': '退出全屏', ja: '全画面を終了', en: 'Exit full screen' },
   exploded: { 'zh-CN': '分层展开', ja: '階層を展開', en: 'Explode levels' },
   view2d: { 'zh-CN': '平面图', ja: '平面図', en: 'Plan' },
   view3d: { 'zh-CN': '3D', ja: '3D', en: '3D' },
