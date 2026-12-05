@@ -216,6 +216,12 @@ export interface ExtractedKsjStationNode {
   groupCodes: string[];
   coordinates: LonLat;
   endpointKeys: string[];
+  /**
+   * KSJ `Station` platform polylines of this node. Sections end at a platform vertex; the
+   * platform itself carries no section, so segment geometry is extended along it to the
+   * platform's middle vertex (see {@link platformJoin}).
+   */
+  platforms: LonLat[][];
 }
 
 export interface ExtractedKsjSegmentEdge {
@@ -265,6 +271,60 @@ function simplifyPolyline(coords: readonly LonLat[], minMeters = 45): LonLat[] {
   return out;
 }
 
+/**
+ * Path along a KSJ platform polyline from its middle vertex (the same vertex `midpointOf`
+ * picks for station coordinates) to the vertex where a section ends, both inclusive.
+ * Two segments that end on the same platform from either side then share the middle
+ * vertex, so the drawn line runs through the station instead of stopping at the platform
+ * ends (P3.5-W1-S1, feedback 1 / figure 1). `null` when no platform holds the endpoint
+ * (e.g. the 300 m fallback snap): the geometry is then left as it is.
+ */
+export function platformJoin(
+  platforms: readonly (readonly LonLat[])[],
+  endpoint: LonLat,
+): LonLat[] | null {
+  const key = coordKey(endpoint);
+  for (const platform of platforms) {
+    const at = platform.findIndex((pt) => coordKey(pt) === key);
+    if (at < 0) {
+      continue;
+    }
+    const mid = Math.floor(platform.length / 2);
+    const path: LonLat[] = [];
+    const step = at >= mid ? 1 : -1;
+    for (let i = mid; i !== at + step; i += step) {
+      const pt = platform[i];
+      if (pt !== undefined) {
+        path.push(pt);
+      }
+    }
+    return path;
+  }
+  return null;
+}
+
+function joinThroughPlatforms(
+  from: ExtractedKsjStationNode,
+  to: ExtractedKsjStationNode,
+  coords: readonly LonLat[],
+): LonLat[] {
+  const first = coords[0];
+  const last = coords[coords.length - 1];
+  if (first === undefined || last === undefined) {
+    return [...coords];
+  }
+  const head = platformJoin(from.platforms, first) ?? [first];
+  const tail = (platformJoin(to.platforms, last) ?? [last]).reverse();
+  const out: LonLat[] = [];
+  for (const pt of [...head, ...coords, ...tail]) {
+    const prev = out[out.length - 1];
+    if (prev === undefined || coordKey(prev) !== coordKey(pt)) {
+      out.push(pt);
+    }
+  }
+  return out;
+}
+
 function polylineLengthMeters(pts: readonly LonLat[]): number {
   let total = 0;
   for (let i = 1; i < pts.length; i++) {
@@ -308,6 +368,7 @@ export function extractLineTopologyFromKsj(
         groupCodes: [],
         coordinates: roundCoord(feat.midpoint),
         endpointKeys: [],
+        platforms: [],
       };
       groupedStations.push(target);
     }
@@ -316,6 +377,9 @@ export function extractLineTopologyFromKsj(
     }
     if (feat.groupCode.length > 0 && !target.groupCodes.includes(feat.groupCode)) {
       target.groupCodes.push(feat.groupCode);
+    }
+    if (feat.geometryPoints.length >= 2) {
+      target.platforms.push([...feat.geometryPoints]);
     }
     for (const pt of feat.geometryPoints) {
       const k = coordKey(pt);
@@ -502,6 +566,14 @@ export function extractLineTopologyFromKsj(
   const lineMetaStation = groupedStations[0];
   const operatorName = lineMetaStation?.operatorName ?? '';
   const lineName = lineMetaStation?.lineName ?? '';
+  const stationByKey = new Map(groupedStations.map((st) => [st.key, st]));
+  const joinedGeometry = (entry: { fromKey: string; toKey: string; coords: LonLat[] }) => {
+    const from = stationByKey.get(entry.fromKey);
+    const to = stationByKey.get(entry.toKey);
+    return from === undefined || to === undefined
+      ? entry.coords
+      : joinThroughPlatforms(from, to, entry.coords);
+  };
   const segments: ExtractedKsjSegmentEdge[] = [];
   for (const entry of [...bestPairGeometry.values()].sort((a, b) =>
     `${a.fromKey}--${a.toKey}`.localeCompare(`${b.fromKey}--${b.toKey}`),
@@ -511,7 +583,7 @@ export function extractLineTopologyFromKsj(
       lineName,
       fromKey: entry.fromKey,
       toKey: entry.toKey,
-      geometry: simplifyPolyline(entry.coords, 45),
+      geometry: simplifyPolyline(joinedGeometry(entry), 45),
     });
   }
 
