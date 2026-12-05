@@ -4,9 +4,11 @@ import { resolve } from 'node:path';
 import { chromium, expect } from '@playwright/test';
 import { guideCases, openGuide, search } from '../e2e/exit-gate-2-cases.ts';
 import { instrumentStation, sceneSnapshot, waitForScene } from './probe.mjs';
+import { verifyRouteIsolation } from './route-r1.mjs';
 
 const [variant = 'after', mode = 'normal', port = '27539'] = process.argv.slice(2);
-const full = variant === 'after';
+const full = variant === 'after' || variant.startsWith('r1-');
+const routeOnly = process.env.SENKIRO_R1 === '1';
 const hardware = mode !== 'no-webgl';
 const out = resolve('../../artifacts/mvpr-station3d/screens', variant, mode);
 await mkdir(out, { recursive: true });
@@ -28,7 +30,7 @@ const record = async (page, name, theme) => {
     path: resolve(out, `${name}-${theme}.png`),
     animations: 'disabled',
   });
-  const snapshot = hardware ? await sceneSnapshot(page) : null;
+  const snapshot = (await canvasAt(page).count()) ? await sceneSnapshot(page) : null;
   data.push({ name, theme, url: page.url(), snapshot });
 };
 const canvasAt = (page) => page.locator('[data-station-viewport] canvas');
@@ -118,7 +120,20 @@ async function restore(page) {
   await expect(explorerAt(page)).toBeVisible();
 }
 try {
-  for (const theme of ['light', 'dark']) {
+  if (routeOnly) {
+    await verifyRouteIsolation({
+      setup,
+      enter,
+      exit,
+      restore,
+      rotate,
+      floor,
+      record,
+      closeTo,
+      data,
+    });
+  }
+  for (const theme of routeOnly ? [] : ['light', 'dark']) {
     const { page, context } = await setup(theme, { width: 1440, height: 900 });
     if (!hardware) {
       await page.goto(hubUrl('kyoto', theme));
@@ -137,6 +152,16 @@ try {
     await page.goto(hubUrl('umeda', theme));
     await prepare(page);
     await record(page, '01-umeda-side', theme);
+    if (mode === 'software') {
+      const explorer = explorerAt(page);
+      await explorer.getByRole('button', { name: '平面图', exact: true }).click();
+      await expect(explorer).toHaveAttribute('data-view', '2d');
+      await expect(explorer.locator('[data-station-plan-2d]')).toBeVisible();
+      await expect(canvasAt(page)).toHaveCount(0);
+      await record(page, '13-umeda-manual-plan', theme);
+      await explorer.getByRole('button', { name: '3D', exact: true }).click();
+      await prepare(page);
+    }
     const initial = await sceneSnapshot(page);
     if (full) {
       await enter(page);
@@ -233,7 +258,7 @@ try {
     await phone.context.close();
   }
 
-  if (full && hardware) {
+  if (!routeOnly && full && hardware) {
     const { page, context } = await setup('light', { width: 1440, height: 900 });
     await page.goto(`${hubUrl('umeda', 'light')}&level=B1F`);
     await prepare(page);

@@ -2,6 +2,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { guideCases, openGuide } from '../e2e/exit-gate-2-cases.ts';
 import { instrumentStation, sceneSnapshot, waitForScene } from './probe.mjs';
 
 const requireWeb = createRequire(pathToFileURL(resolve('apps/web/package.json')));
@@ -21,6 +22,7 @@ const browser = await chromium.launch({
   ],
 });
 const context = await browser.newContext({
+  baseURL: `http://127.0.0.1:${startPort}`,
   viewport: { width: 1440, height: 900 },
   deviceScaleFactor: 1,
   reducedMotion: 'reduce',
@@ -69,9 +71,14 @@ const trace = process.env.SENKIRO_TRACE === '1';
 const runs = [];
 const count = Number(process.env.SENKIRO_RUNS ?? 3);
 const zoom = process.env.SENKIRO_ZOOM === '1';
+const prefilled = process.env.SENKIRO_PREFILLED === '1';
 for (let round = 1; round <= count; round++) {
   const begin = Date.now();
-  await page.goto(url);
+  if (prefilled) {
+    await openGuide(page, guideCases[0], { theme: 'light' });
+  } else {
+    await page.goto(url);
+  }
   await ready();
   const opened = Date.now() - begin;
   if (mode === 'no-webgl') {
@@ -97,6 +104,7 @@ for (let round = 1; round <= count; round++) {
     await explode.click();
   }
   await page.waitForTimeout(1000);
+  const pageUrl = page.url();
   const initial = await probe();
   if (round === 1) {
     await page.screenshot({ path: resolve(out, 'orbit-start.png') });
@@ -220,6 +228,8 @@ for (let round = 1; round <= count; round++) {
     round,
     opened,
     initial,
+    prefilled,
+    pageUrl,
     end,
     idleFrames,
     floorMs,

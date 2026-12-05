@@ -61,6 +61,17 @@ function segmentsCross(a: ScreenPoint, b: ScreenPoint, c: ScreenPoint, d: Screen
   return cross(c, d, a) * cross(c, d, b) < 0 && cross(a, b, c) * cross(a, b, d) < 0;
 }
 
+function crossesOutline(a: ScreenPoint, b: ScreenPoint, polygon: readonly ScreenPoint[]) {
+  let previous = polygon.at(-1);
+  for (const point of polygon) {
+    if (previous && segmentsCross(a, b, previous, point)) {
+      return true;
+    }
+    previous = point;
+  }
+  return false;
+}
+
 export function pointInPolygon(point: ScreenPoint, polygon: readonly ScreenPoint[]) {
   let hit = false;
   for (let i = 0, j = polygon.length - 1; i < polygon.length; j = i, i += 1) {
@@ -111,7 +122,10 @@ export function boxHitsPolygon(box: Box, polygon: readonly ScreenPoint[], pad = 
   if (polygon.some(within)) {
     return true;
   }
-  return edges(square).some(([a, b]) => edges(polygon).some(([c, d]) => segmentsCross(a, b, c, d)));
+  return square.some((corner, index) => {
+    const next = square[(index + 1) % square.length];
+    return next !== undefined && crossesOutline(corner, next, polygon);
+  });
 }
 
 /** The leader passes through the slab outline (its end on the slab corner itself does not count). */

@@ -131,11 +131,11 @@ function StationViewport({
     sceneRef.current?.setActiveLevel(floor);
     sceneRef.current?.setSelection(selected);
     sceneRef.current?.setRoute(route);
-  }, [dataset, floor, selected, route, sceneRef]);
+    sceneRef.current?.focusStep(focusedStep);
+  }, [dataset, floor, selected, route, focusedStep, sceneRef]);
   useEffect(() => sceneRef.current?.setExploded(exploded), [exploded, sceneRef]);
   useEffect(() => sceneRef.current?.setTheme(theme), [theme, sceneRef]);
   useEffect(() => sceneRef.current?.setLocale(locale), [locale, sceneRef]);
-  useEffect(() => sceneRef.current?.focusStep(focusedStep), [focusedStep, sceneRef]);
   useEffect(() => {
     if (focusRequest && (focusRequest.floor === null || focusRequest.floor === floor)) {
       sceneRef.current?.focusPlace(focusRequest.id);
@@ -198,6 +198,9 @@ function HubExplorer({
     selection: StationSelectionId | null;
     exploded: boolean;
     view: '3d' | '2d';
+    from: string;
+    to: string;
+    stepFree: boolean;
   } | null>(null);
   const fullscreen = fullView !== null;
   const [guideCollapsed, setGuideCollapsed] = useState(false);
@@ -215,17 +218,25 @@ function HubExplorer({
     setExploded(explodedByDefault);
   }
   const [internalSelection, setInternalSelection] = useState<StationSelectionId | null>(null);
-  const [from, setFrom] = useState(prefill?.from ?? '');
-  const [to, setTo] = useState(prefill?.to ?? '');
+  const [previewFrom, setPreviewFrom] = useState(prefill?.from ?? '');
+  const [previewTo, setPreviewTo] = useState(prefill?.to ?? '');
+  const [routeFocus, setRouteFocus] = useState<{
+    routeKey: string;
+    step: Pick<StationRouteStep, 'index' | 'linkId' | 'fromPlaceId' | 'toPlaceId'>;
+    floor: number | null;
+  } | null>(null);
   const [appliedPrefill, setAppliedPrefill] = useState(prefill?.key ?? null);
   if (prefill !== null && appliedPrefill !== prefill.key) {
     // A new pair of IDs from the outside (another transfer preview) replaces the route.
     setAppliedPrefill(prefill.key);
-    setFrom(prefill.from);
-    setTo(prefill.to);
+    setPreviewFrom(prefill.from);
+    setPreviewTo(prefill.to);
+    setRouteFocus(null);
     setGuideTab('route');
     setGuideCollapsed(false);
   }
+  const from = fullView?.from ?? previewFrom;
+  const to = fullView?.to ?? previewTo;
   const prefillState =
     prefill !== null
       ? from === prefill.from && to === prefill.to
@@ -235,13 +246,8 @@ function HubExplorer({
         ? 'ignored'
         : '';
   const [internalStepFree, setStepFree] = useState(false);
-  const stepFree = stepFreeProp ?? internalStepFree;
+  const stepFree = fullView?.stepFree ?? stepFreeProp ?? internalStepFree;
   const [focusRequest, setFocusRequest] = useState<ViewportProps['focusRequest']>(null);
-  const [routeFocus, setRouteFocus] = useState<{
-    route: StationRouteFound;
-    index: number;
-    floor: number | null;
-  } | null>(null);
   const planFloor =
     floorForLevelParam(dataset.levels, '1F') ?? floorsTopDown(dataset.levels)[0] ?? 0;
   const sceneVisible = (fullView?.view ?? view) === '3d' && !unavailable;
@@ -280,15 +286,26 @@ function HubExplorer({
     });
   }, [dataset.complex.id, from, to, stepFree, graph]);
   const found = route?.reachable ? route : null;
+  // A round trip through another route can recompute the same preview path.
+  const routeKey = JSON.stringify([from, to, stepFree]);
+  const focused =
+    routeFocus?.routeKey === routeKey && routeFocus.floor === floor
+      ? found?.steps[routeFocus.step.index]
+      : undefined;
   const activeStep =
-    found && routeFocus?.route === found && routeFocus.floor === floor
-      ? found.steps[routeFocus.index]
+    focused &&
+    focused.linkId === routeFocus?.step.linkId &&
+    focused.fromPlaceId === routeFocus.step.fromPlaceId &&
+    focused.toPlaceId === routeFocus.step.toPlaceId
+      ? focused
       : undefined;
   const stepTarget = activeStep && graph.nodes.get(activeStep.toPlaceId);
   const origin = useRef<{
     camera: ReturnType<StationSceneController['captureView']>;
     place: typeof focusRequest;
     step: typeof routeFocus;
+    guideTab: typeof guideTab;
+    guideCollapsed: boolean;
   } | null>(null);
 
   const enterFullscreen = () => {
@@ -296,11 +313,11 @@ function HubExplorer({
       return;
     }
     const camera = sceneRef.current?.captureView() ?? null;
-    origin.current = { camera, place: focusRequest, step: routeFocus };
+    origin.current = { camera, place: focusRequest, step: routeFocus, guideTab, guideCollapsed };
     setCameraToRestore(camera && { ...camera, atHome: false });
     dialog.current.showModal();
     dialog.current.scrollTop = 0;
-    setFullView({ floor, selection: selected?.id ?? null, exploded, view });
+    setFullView({ floor, selection: selected?.id ?? null, exploded, view, from, to, stepFree });
   };
   const exitFullscreen = () => {
     const previous = origin.current;
@@ -311,6 +328,8 @@ function HubExplorer({
     setCameraToRestore(previous.camera);
     setFocusRequest(previous.place);
     setRouteFocus(previous.step);
+    setGuideTab(previous.guideTab);
+    setGuideCollapsed(previous.guideCollapsed);
     dialog.current?.close();
     setFullView(null);
     restoreEntryFocus.current = true;
@@ -387,7 +406,24 @@ function HubExplorer({
       onLevelChange?.(levelParamForFloor(dataset.levels, next));
     }
   };
+  const chooseEndpoint = (end: 'from' | 'to', id: string) => {
+    if (id !== (end === 'from' ? from : to)) {
+      setRouteFocus(null);
+    }
+    if (fullView) {
+      setFullView((current) => current && { ...current, [end]: id });
+    } else {
+      (end === 'from' ? setPreviewFrom : setPreviewTo)(id);
+    }
+  };
   const chooseStepFree = (next: boolean) => {
+    if (next !== stepFree) {
+      setRouteFocus(null);
+    }
+    if (fullView) {
+      setFullView((current) => current && { ...current, stepFree: next });
+      return;
+    }
     if (stepFreeProp === undefined) {
       setStepFree(next);
     }
@@ -396,7 +432,7 @@ function HubExplorer({
   const navigateToStep = (step: StationRouteStep) => {
     if (sceneVisible && found) {
       setFocusRequest(null);
-      setRouteFocus({ route: found, index: step.index, floor });
+      setRouteFocus({ routeKey, step, floor });
     } else {
       chooseFloor(graph.nodes.get(step.toPlaceId)?.level.ordinal ?? null, false);
     }
@@ -441,8 +477,8 @@ function HubExplorer({
       setGuideTab('details');
     }
   };
-  const setEndpoint = (place: StationPlace, setter: (id: string) => void) => {
-    setter(place.id);
+  const setEndpoint = (place: StationPlace, end: 'from' | 'to') => {
+    chooseEndpoint(end, place.id);
     setGuideTab('route');
   };
   const place = selected && 'levelId' in selected ? selected : null;
@@ -622,8 +658,8 @@ function HubExplorer({
               from={from}
               to={to}
               stepFree={stepFree}
-              onFrom={setFrom}
-              onTo={setTo}
+              onFrom={(id) => chooseEndpoint('from', id)}
+              onTo={(id) => chooseEndpoint('to', id)}
               onMode={chooseStepFree}
             />
             <RoutePanel
@@ -643,8 +679,8 @@ function HubExplorer({
             onFloor={
               facilityFloor === undefined ? undefined : () => chooseFloor(facilityFloor, false)
             }
-            onFrom={place && canRouteFrom(place) ? () => setEndpoint(place, setFrom) : undefined}
-            onTo={place && canRouteFrom(place) ? () => setEndpoint(place, setTo) : undefined}
+            onFrom={place && canRouteFrom(place) ? () => setEndpoint(place, 'from') : undefined}
+            onTo={place && canRouteFrom(place) ? () => setEndpoint(place, 'to') : undefined}
             onNavigateExternalLine={onNavigateExternalLine}
             transfers={transfers}
             onSelectFacility={selectFacility}

@@ -1,4 +1,4 @@
-# P3.5-W0-S3 · 梅田站内 3D 帧率与全屏
+# P3.5-W0-S3 R1 · 梅田站内 3D 帧率与全屏
 
 - **Status**: READY_FOR_MERGE
 - **Branch**: feat/mvpr-station3d
@@ -8,6 +8,54 @@
 - **实现提交**: 3067f2826f3627ae33e715159659ab95cb7c6c22。
 - **接续基线**: 2026-12-05 在干净的 b5a9604a077fc503d5799e249c9fbf89eb34141e 接续。上轮因 5 小时额度达到 93% 暂停。
 - **执行**: Sol。证据根目录为 E:\Workteree\SENKIRO\mvpr-station3d\artifacts\mvpr-station3d，Git 已忽略。
+
+## R1 · 全屏路线与新宿复验
+
+- 接续基线为 0c7d948e25ae5ef22aa95f64deeded0a0940b251，分支 feat/mvpr-station3d，工作树干净。集成线接续时为 fa5d5fc5c441961bbb04ac3a05e0bb8693136abf。
+- 生产基线从正式 Route 的新大阪 → 京都河原町进入梅田。起点清空和交换端点会让侧栏变成 edited，切换无台阶会写入宿主 stepFree。独立复现 node artifacts/mvpr-station3d/r1-baseline-repro.mjs 退出 0，三项均观察到泄漏，原始 JSON 为 r1-baseline-repro.json。改前浏览器截图保存在 screens/r1-before/normal。
+- 进入全屏复制两端和模式。下拉、交换、设施详情与无台阶共享这份局部路线，宿主可继续沿用原来的 URL 和回调。退出后用路线输入、步骤索引与有向连接校验聚焦身份，场景按恢复后的路线重新应用步骤，再恢复原镜位。楼层、选中、导视页签和入口焦点随退出恢复。侧栏继续允许编辑，且无台阶改动继续调用宿主回调。已有手改路线保持 edited，无预填保持空状态。
+- 新宿的 CPU profile 在 10.24 秒采样权重中记录 floorColumn 5.03 秒，其中反复构造边列表约 1.16 秒。徽标与楼板相交检测现在顺序遍历边，保留同一相交规则。5,000 个相交用例、40 个十层布局逐值一致，楼层包专项 8 项退出 0。
+
+### R1 性能复测
+
+Windows 上的 Chromium 156 实际 WebGL 后端为 NVIDIA RTX 4080 Laptop、ANGLE D3D11、DPR 1、浅色。1440×900，固定轨迹旋转与交替缩放 10 秒，每轮静置 10 秒，12 轮均 0 帧。以 p95 排序取中位和最差原轮，首次显示、切层和 3D 重开列按采样顺序，单位 ms。梅田在真实 Route 预填后开始测量。新宿画布 606×557，六轮均为 4 draw calls / 133,380 triangles，标签阶段 p95 从 47.175、52.160、46.955 降到 33.585、32.030、29.790 ms。
+
+| 机位 | 物理画布 / 层数 / calls / 面数 | 三轮 p50 / p95（ms） | 中位轮 | 最差轮 | 三轮交互帧数 | 首次显示 / 切层 / 3D 重开 |
+|---|---|---|---|---|---|---|
+| 梅田正式 Route 预填 改前 | 614×483 / 6 层 / 9 / 36416 | 19.800 / 31.885，18.280 / 30.585，17.715 / 30.645 | 17.715 / 30.645 | 19.800 / 31.885 | 493、514、517 | 1960、2472、2495 / 119、114、114 / 258、261、213 |
+| 梅田正式 Route 预填 改后 | 614×483 / 6 层 / 9 / 36416 | 16.280 / 23.480，15.835 / 23.080，15.575 / 22.815 | 15.835 / 23.080 | 16.280 / 23.480 | 601、618、628 | 1771、2975、2414 / 155、113、114 / 272、239、250 |
+| 新宿独立十层展开 改前 | 606×557 / 10 层 / 4 / 133380 | 20.300 / 52.415，21.765 / 57.755，20.750 / 51.705 | 20.300 / 52.415 | 21.765 / 57.755 | 419、381、407 | 1299、1103、1013 / 133、77、102 / 488、346、431 |
+| 新宿独立十层展开 改后 | 606×557 / 10 层 / 4 / 133380 | 20.570 / 39.200，18.770 / 36.755，17.765 / 34.390 | 18.770 / 36.755 | 20.570 / 39.200 | 442、476、485 | 4509、1249、1194 / 107、95、75 / 452、354、340 |
+
+新宿改后三轮达到 p50 ≤25 ms、p95 ≤40 ms。改后冷开有一轮为 4509 ms，另两轮 1249、1194 ms，见原始样本。热态结果与冷开耗时分别记录。
+
+- 梅田原始数据在 r1-route-{before,after}/normal/web/umeda，新宿在 r1-perf-{before,after}/normal/standalone/shinjuku。各组含 samples.json、performance.trace.json 及 orbit-start.png。新宿独立 CPU profile 在 r1-profile-baseline/normal/standalone/shinjuku/renderer.cpuprofile，下方旧版本样本原样保留。
+- 软渲染与无 WebGL 的最终候选另验收。SwiftShader 通过可见「平面图」手动切换，回到 3D 后可继续全屏与恢复。禁用 WebGL 时京都自动进入 2D 并可全屏退出。下方历史软件三轮帧时独立保留。
+
+### R1 图像索引与复拍观察
+
+路线原图位于 screens/r1-final-route/normal。每组按 preview、full、restored 三个时点保留。改前原图及失败状态留在 screens/r1-before/normal。进入与退出的相机、步骤和 URL 断言见各组 observations.json。
+
+| 路线机位 | 文件前缀、主题 | 逐图观察 |
+|---|---|---|
+| 1440×900 清空起点 | r1-clear，浅色 | 预览有原端点和第 3 步。全屏起点清空，局部路径消失，1F 设施仍可辨。Esc 后侧栏原步骤、镜位及入口焦点圈恢复。 |
+| 1440×900 交换 | r1-swap，深色 | 预览第 3 步在原路线。全屏两端互换，同编号步骤在反向路径上，红线与轨道可辨。退出后恢复原路径、2F 按钮、原镜位和入口焦点圈。 |
+| 390×844 无台阶 | r1-step-free，深色 | 预览保留原普通路径和第 3 步。全屏滚动到路线控件时「只走电梯」已选，顶部退出仍可操作。返回后抽屉回到入口，原步骤与模式由 DOM 断言确认。 |
+| 390×844 设施设两端 | r1-facility，浅色 | 预览是先前手改的路径和无台阶第 3 步。全屏显示 JR 9·10 → JR 5·6 的新路径。触控退出恢复原 2F、选中和镜位，按钮无横向截断。 |
+
+- screens/r1-final/normal 的 01／02 检查了侧栏与同镜位全屏，03 的六层结构及 04 的单层设施可辨，05 新宿层标和图例可辨，07 红色 Route 线和步骤可见，08 恢复入口焦点圈。09／11 保留窄抽屉的滚动布局，10 竖屏控件正常换行，12 横屏首屏可见退出与图例。全部机位核阅浅深色。
+- screens/r1-final/software 同样核阅两色侧栏、全屏、单层、新宿、恢复和窄屏。13-umeda-manual-plan-{light,dark} 明确显示人工选中的平面图，付费区与设施色块可读。screens/r1-final/no-webgl 的 06／06b 两色京都图显示自动回退提示，3D 按钮禁用，平面图、站台编号和全屏退出可辨。
+- screens/r1-perf-shinjuku/{before,after}/shinjuku-{initial,rotated}-{light,dark}.png 八张为默认叠放机位。成对姿态一致，十层徽标与图例可读，低角度深层引线较长，中心站名仍较密。十层展开的深浅成对正视和旋转八张位于 screens/r1-perf-shinjuku-expanded/{before,after}/shinjuku-{initial,rotated}-{light,dark}.png，性能窗口逐张核阅。初始十枚徽标和楼板可辨，旋转后站台、垂直连接及楼层标清楚，中央与右侧站名仍密集。图例和入口位置一致。计时浅色首帧另存 r1-perf-{before,after}/normal/standalone/shinjuku/orbit-start.png。
+
+### R1 实跑命令与退出码
+
+- pnpm --filter @senkiro/station-3d check、typecheck、test --maxWorkers=2、build 分项退出 0，测试 19 文件、140 项。
+- pnpm --filter @senkiro/web exec biome check --error-on-warnings tests/mvpr-station3d 退出 0，pnpm --filter @senkiro/web test tests/slots-integration.test.tsx tests/shell.test.tsx tests/route-results.test.tsx --maxWorkers=2 退出 0，3 文件、49 项。jsdom 有已知 scrollTo 提示。
+- pnpm --filter @senkiro/web build --outDir ../../artifacts/mvpr-station3d/r1-final-web-dist 退出 0。apps/web 中以 SENKIRO_R1=1 运行 node tests/mvpr-station3d/verify.mjs r1-final-route normal 27549，五组路线场景退出 0。随后用同脚本对 r1-final 分别运行 normal、software、no-webgl 三项，均退出 0。software 使用 SENKIRO_SKIP_ROUTE=1，独立验证手动 2D，no-webgl 验证自动回退。
+- 根目录设置 SENKIRO_PREFILLED=1、SENKIRO_ZOOM=1、SENKIRO_TRACE=1，node apps/web/tests/mvpr-station3d/measure.mjs r1-route-before normal 27543 umeda web 与 r1-route-after normal 27549 umeda web 均退出 0。新宿以 SENKIRO_ZOOM=1、SENKIRO_TRACE=1 执行同脚本 r1-perf-before normal 27613 shinjuku standalone 与 r1-perf-after normal 27614 shinjuku standalone，均退出 0。
+- node artifacts/mvpr-station3d/r1-shinjuku-shots.mjs 与 node artifacts/mvpr-station3d/r1-shinjuku-expanded-shots.mjs 各退出 0，相机四参数在 1e-8 容差内。日志索引为 r1-commands，截图控制台与 pageerror 在各 observations.json，四组最终浏览器脚本 pageerror 为 0。
+- 未测实体手机、Expo WebView、系统级独占全屏和跨浏览器。桌面与窄屏验收均来自 Chromium。外部宿主继续使用既有 props，合并与推送交总控。
+- 共同贡献核查：两个获授权 Codex 窗口分别完成路线隔离／验收和新宿性能优化／取证。提交保留 Git 作者和提交者身份，按现行规程记录一条 Codex 共同作者署名。
 
 ## S0 · 固定场景和原始数据
 
