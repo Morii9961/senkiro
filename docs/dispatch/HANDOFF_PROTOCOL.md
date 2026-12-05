@@ -29,9 +29,12 @@
 2. **契约变更申请走报告通道**：若实现中发现 `packages/contracts` 缺少字段或根 `package.json` 需要增补共享依赖，**不得擅自修改**，必须写入交接报告 `docs/dispatch/reports/<session-id>.md` 的 `## Contract Requests` 小节并停下，交由主控统一升级契约并合入 `integration/phase-X` 后再 `git merge integration/phase-X`。
 3. **只读读取历史 Lab 基准**：迁入 Lab A/B/C 资产时，仅使用 `git show <lab-branch>:<path>` 只读查看或复制提取至正式 `packages/*`；**严禁切分支、严禁修改 `labs/` 或 `labs/_worktrees/*` 内任何文件**。
 4. **Zero-Codegen（零代码生成）红线**：禁止引入需要生成临时源码文件才能通过 `typecheck` 的工具链（如 GraphQL/Prisma/路由文件生成器）；所有依赖安装后必须直接通过 `pnpm check && pnpm build && pnpm test`。
-5. **统一 Git 提交署名**：每次里程碑 `git commit` 必须保留清晰的提交信息，并在末尾附带项目规定的 Trailer（若所在工具要求标注自身 Co-authored-by 可并列附带）：
+5. **按实际贡献署名**。Morii 于 2026-12-05 撤销统一加署 Gemini 的要求。本条覆盖旧派单、旧工作树、历史指南和已复制启动词中的固定署名要求。保留 Git 的作者和提交者身份。共同作者须对本次提交有实质贡献，按实际执行者逐一核实，正文后空一行，每人一条。仅派单、复核或原样合并他人的提交无需追加共同作者。无法确认身份时在报告中说明，不猜填账号。素材许可和来源署名另按原要求执行。
+
+   Codex 实质参与本次提交时使用下行。Claude 或 Gemini 实质参与时使用各自经核实的身份。提交后检查实际记录，避免工具自动附加无关署名。
+
    ```text
-   Co-authored-by: gemini-code-assist[bot] <176961590+gemini-code-assist[bot]@users.noreply.github.com>
+   Co-authored-by: Codex <267193182+codex@users.noreply.github.com>
    ```
 
 ---

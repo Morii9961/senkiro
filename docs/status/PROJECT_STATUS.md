@@ -1,6 +1,6 @@
 # SENKIRO 项目状态
 
-快照 2026-12-05T16:26:28+08:00 · 协议 1.1 · 项目 ID `senkiro.main` · 总控 P3.5-Coord · Codex → [Claude 待接班](../dispatch/phase-3.5/P3.5-COORD-HANDOFF.md)
+快照 2026-12-05T16:42:26+08:00 · 协议 1.1 · 项目 ID `senkiro.main` · 总控 P3.5-Coord · Codex → [Claude 待接班](../dispatch/phase-3.5/P3.5-COORD-HANDOFF.md) · [提交署名更正](../dispatch/phase-3.5/README.md#提交署名更正)
 
 **当前工作：Phase 3.5 · Web MVP 体验修订，集成线 `integration/phase-3.5`。** `main@65507f8` 为体验基线。13 项原始反馈、16 张原图已登记。九单验收 2/9。W0 两份研究已合入，W1 五树已自 `626cc85` 完成离线冻结安装。W0-S3 候选 05f6a0d 退回 R1，待修全屏退出后的换乘路径与无台阶模式。W2 等待。梅田侧栏 p95 中位 24.545 ms，最差 26.920 ms。新宿独立预览 p95 47.3–52.2 ms 超过 40 ms。[返修单](../dispatch/phase-3.5/p3.5-w0-s3-station3d.md#原窗口返修启动词) · [修订调度与各窗口启动词](../dispatch/phase-3.5/README.md)
 
