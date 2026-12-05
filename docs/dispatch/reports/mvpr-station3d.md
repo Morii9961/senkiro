@@ -2,11 +2,11 @@
 
 - **Status**: READY_FOR_MERGE
 - **Branch**: feat/mvpr-station3d
-- **开工 HEAD**: 2168ab48d7e0751b732c22e29a4a9779a6d8e9ee。核对路径为 E:\Workteree\SENKIRO\mvpr-station3d，工作树干净。
-- **集成目标**: integration/phase-3.5，开工时为 7b0fd93a1920b8036079df5ee4711b0559e08507。
-- **发布对照**: origin/main@65507f8196b01f964b47c08c6d624cb306d9d7ae。与开工 HEAD 的 Git 差异全部位于 docs，应用及其依赖的源码相同。
-- **实现提交**: 3067f2826f3627ae33e715159659ab95cb7c6c22。
-- **接续基线**: 2026-12-05 在干净的 b5a9604a077fc503d5799e249c9fbf89eb34141e 接续。上轮因 5 小时额度达到 93% 暂停。
+- **首轮开工 HEAD**: 065146cc01d64e4256b67c9af8f2ac1b6b3c6709。核对路径为 E:\Workteree\SENKIRO\mvpr-station3d，工作树干净。
+- **集成目标**: integration/phase-3.5，开工时为 74df2904a9981138cae4cbc0ad737bb1657b77b8。
+- **发布对照**: origin/main@a1a4eb687fe0104e9a16ecd32dfc860e15aa7225。与开工 HEAD 的 Git 差异全部位于 docs，应用及其依赖的源码相同。
+- **首轮实现提交**: 621d7f96ef306ac05c081bf5d87ba50d7370d1d1。
+- **首轮额度接续基线**: 2026-12-05 在干净的 a9d730bd9623dbf9d6bf96f0ab19461831d00166 接续。上轮因 5 小时额度达到 93% 暂停。
 - **执行**: Sol。证据根目录为 E:\Workteree\SENKIRO\mvpr-station3d\artifacts\mvpr-station3d，Git 已忽略。
 
 ## R1 · 全屏路线与新宿复验
