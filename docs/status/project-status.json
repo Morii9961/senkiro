@@ -2,14 +2,14 @@
   "schema_version": "1.1",
   "project_id": "senkiro.main",
   "project_name": "SENKIRO",
-  "snapshot_at": "2026-12-05T11:12:24+08:00",
+  "snapshot_at": "2026-12-05T16:15:25+08:00",
   "source": {
     "branch": "integration/phase-3.5",
     "base_main_sha": "65507f8",
-    "integration_sha": "626cc8505ac93e03fa978de44809d1ac46c9f85b",
-    "tests_rerun": false,
+    "integration_sha": "961f6370e4a8c042da328a21de4b8c2cc4b4583f",
+    "tests_rerun": true,
     "basis": [
-      "W0 两份研究以双亲合并推送。验收 2/9，本轮未运行应用测试。",
+      "W0 两份研究已合入。候选 05f6a0d 定向复跑 188 项及三组 Chromium 专项通过，补测发现换乘恢复缺陷。Gate 3 全仓数字为历史基线。",
       "W2 be684ab 双亲合入 a4166e5。559 文件检查、14 包类型检查和构建通过；行政区几何测试首轮 5 秒超时，20 秒上限复跑通过 1037/1037。正式 E2E 143/143，含 Gate 3 的 10/3/2/2 项。入口 181.6 KiB gzip。总控复拍 28 张，三套票与海报实物四码制扫描零命中。",
       "S3 候选全仓 14 包、1037/1037 项，独立预览重拍 38 张。S2 候选 13 包、1012/1012 项，三浏览器通过，四件下载物零检出。独立指令盤当前轨道对照 Phase 3 调度记录，历史遥测截至 P2-D1 M3.1。",
       "S1 候选全仓 12/12 类型检查与构建，22/22 无缓存测试任务，94 文件、976/976 测试。Chromium 既有 SQLite/OPFS 探针 3/3。",
@@ -22,7 +22,7 @@
     "note": "Phase 3.5 总控 P3.5-Coord"
   },
   "stage": "phase_3_5_wave_1",
-  "summary": "W0 两份研究已合入，W1 五树已自 626cc85 完成离线冻结安装。W0-S3 暂停于配额交接点，W2 等待。 已验收 2/9。",
+  "summary": "W0 两份研究已合入，W1 五树已自 626cc85 完成离线冻结安装。W0-S3 候选 05f6a0d 退回 R1，待修全屏退出后的换乘路径与无台阶模式。W2 等待。已验收 2/9。",
   "overall_progress": null,
   "milestones": [
     {
@@ -534,8 +534,10 @@
       {
         "id": "P3.5-W0-S3",
         "title": "站内 3D 性能与全屏",
-        "status": "PAUSED_QUOTA",
-        "brief": "docs/dispatch/phase-3.5/p3.5-w0-s3-station3d.md"
+        "status": "changes_requested",
+        "brief": "docs/dispatch/phase-3.5/p3.5-w0-s3-station3d.md",
+        "candidate_sha": "05f6a0d89dba5d05d82ce739f04e4d494be3a2d0",
+        "review": "W0-S3 候选 05f6a0d 退回 R1，待修全屏退出后的换乘路径与无台阶模式。W2 等待。梅田侧栏 p95 中位 24.545 ms，最差 26.920 ms。新宿独立预览 p95 47.3–52.2 ms 超过 40 ms。"
       },
       {
         "id": "P3.5-W1-S1",

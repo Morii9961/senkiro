@@ -32,7 +32,7 @@
 |---|---|---|
 | 0 | [P3.5-W0-S1 · 站与服务事实](p3.5-w0-s1-facts.md) | 已放行。产出供 Map、Route、Journey、Vehicles 使用的证据表。 |
 | 0 | [P3.5-W0-S2 · 券面、照片与官方素材](p3.5-w0-s2-references.md) | 已放行。逐项授权与替代交 Map、Museum、Vehicles、Route。 |
-| 0 | [P3.5-W0-S3 · 性能与全屏](p3.5-w0-s3-station3d.md) | 已放行。可独立剖析性能并交付 explorer 内部入口。 |
+| 0 | [P3.5-W0-S3 · 性能与全屏](p3.5-w0-s3-station3d.md) | R1 待返修。原窗口继续，见派单末尾。 |
 | 1 | [P3.5-W1-S1 · 地图与复合体](p3.5-w1-s1-map.md) | 两份研究已合入，五单放行。 |
 | 1 | [P3.5-W1-S2 · 选站与票价](p3.5-w1-s2-route.md) | 同上；给 Journey 一份可调用的报价及适用席别示例。 |
 | 1 | [P3.5-W1-S3 · 乘车录入](p3.5-w1-s3-journey.md) | 同上；同波按已有 JourneyAccess 与注入样例开发，真实接线在 Exit 验收。 |
@@ -53,7 +53,7 @@
 | 批次 | 当前状态 | 下一次更新依据 |
 |---|---|---|
 | W0-S1 / S2 | 已合入，2/9 | 两份研究的抽验、合并提交与未测边界见下文 |
-| W0-S3 | PAUSED_QUOTA，原树 b5a9604 | 原窗口按报告补京都、新宿与软件渲染复核 |
+| W0-S3 | 05f6a0d 退回 R1 | [原窗口修复全屏换乘路径恢复](p3.5-w0-s3-station3d.md#原窗口返修启动词) |
 | W1-S1 至 S5 | 五树已就绪，共同 HEAD `626cc8505ac93e03fa978de44809d1ac46c9f85b` | map、route、journey、museum、vehicles 的离线冻结安装均退出 0。pnpm 10.33.0 各复用 201 包，零下载，安装后各树干净。按各单 S0–S5 回交 |
 | W2 | 等 W0-S3 和 W1 全部合入 | 建正式验收树，逐条填入 13 项结果 |
 
@@ -73,3 +73,11 @@
 **W1 共用边界。** Map 用站 ID、线路 ID、运营商区分多站号，保留旧单值。相同坐标的 A01 与 HS 41 仍能分别选取。外部站暂无目录 ID 时只显示有来源的换乘信息。Route 使用正式成员端点，机场两段里程由 Route 独占既有手工里程表和对应测试；大阪 Metro 的 44 段继续为 null。Journey 输入带来源的报价和车型候选，实际乘坐另行确认；Museum 缺区域证据回显实际端点，永久水印覆盖每件导出。额外公共字段走 Contract Requests。各单从本次放行提交独立开工，W2 负责正式接线。
 
 [站点与服务台账](../../mvp-revision-data/facts/README.md) · [券种](../../mvp-revision-data/references/tickets.md) · [JR 判定反例](../../mvp-revision-data/references/jr-rules.md) · [官方素材许可](../../mvp-revision-data/references/official-assets.md) · [车型照片](../../mvp-revision-data/references/vehicles.md)
+
+## 2026-12-05 · W0-S3 首轮验收 · 反馈 4
+
+候选 `05f6a0d89dba5d05d82ce739f04e4d494be3a2d0`，merge-base 为 `2168ab48d7e0751b732c22e29a4a9779a6d8e9ee`。收件树干净，三次提交末行署名、11 个授权路径与三点差异空白检查通过。**退回 R1，待合入。** [三项生产反例与返修启动词](p3.5-w0-s3-station3d.md#r1--全屏换乘路径恢复)
+
+- 总控从候选的 42 轮交互原始时间戳重算 p50、p95，均与报告一致，静置均为零帧。RTX 4080 Laptop、DPR 1，梅田正式侧栏三轮 p95 中位从 519.060 降至 24.545 ms，最差 26.920 ms。新宿正式侧栏达标，独立预览三轮 47.3–52.2 ms 超标。梅田 SwiftShader 中位 235.545 ms，手动 2D 证据来自原窗口。此轮总控未重新采集帧时。
+- 复跑 station-3d 的 check、typecheck、139 项单测、build，Web 三文件 49 项和 Vite 生产构建，均退出 0。原预览占用项目锁，另用 27569 和独立构建目录。Chromium 硬件、SwiftShader、禁用 WebGL 三组 verify.mjs 均退出 0，pageerror 均为 0，警告分别为 9、7、0。京都禁用 WebGL 自动进入 2D。46 张复拍按机位逐图核对缩览，手机侧栏仍需滚动，横屏退出可见，新宿中心标签密集。
+- 独立操作真实 Route 后确认清空、交换端点及无台阶模式会污染返回的换乘路径或宿主 URL。总控实物位于本机 `%TEMP%\senkiro-coord-05f6a0d-review`，包括 `route-return-{clear,swap,mode}.png` 和 `artifacts/mvpr-station3d/screens/after`。原始采样留在候选树的 `artifacts/mvpr-station3d`。实体手机、Expo 和系统独占全屏未测。W1 可继续，W2 等待六份工程单全部合入。
