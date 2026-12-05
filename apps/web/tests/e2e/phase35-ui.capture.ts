@@ -280,11 +280,6 @@ for (const theme of themes) {
       await expect(page.getByTestId('detail-specimen')).toBeVisible();
       await shot('17b-mobile-ticket');
     });
-    await step('20-mobile-hub', async () => {
-      await page.goto(url({ hub: 'kyoto' }));
-      await expect(page.locator('[data-station-explorer]')).toBeVisible({ timeout: 45_000 });
-      await shot('20-mobile-hub-kyoto', page, 2500);
-    });
     let otherErrors: string[] = [];
     await step('18-mobile-fallback', async () => {
       const other = await page.context().newPage();
@@ -297,6 +292,11 @@ for (const theme of themes) {
       await other.close();
     });
 
+    await step('20-mobile-hub', async () => {
+      await page.goto(url({ hub: 'kyoto' }));
+      await expect(page.locator('[data-station-explorer]')).toBeVisible({ timeout: 45_000 });
+      await shot('20-mobile-hub-kyoto', page, 2500);
+    });
     await writeFile(
       resolve(shotDirectory, `observations-${theme}.json`),
       JSON.stringify(
