@@ -47,14 +47,6 @@ const url =
     : `/?hub=${hub}&width=640`);
 const explorer = page.locator('[data-station-explorer]');
 const canvas = explorer.locator('[data-station-viewport] canvas');
-const findFloor = () =>
-  explorer
-    .getByRole('group', { name: '楼层' })
-    .getByRole('button')
-    .nth(1)
-    .or(explorer.locator('details[open] button').first())
-    .filter({ visible: true })
-    .first();
 const ready = async () => {
   await explorer.waitFor({ timeout: 45000 });
   if (mode === 'no-webgl') {
@@ -196,10 +188,14 @@ for (let round = 1; round <= count; round++) {
     .locator('summary')
     .filter({ hasText: /^楼层 ·/ })
     .filter({ visible: true });
-  if (await menu.count()) {
+  const compactFloors = (await menu.count()) > 0;
+  if (compactFloors) {
     await menu.click();
   }
-  const floor = findFloor();
+  const floorControls = compactFloors
+    ? menu.locator('..')
+    : explorer.getByRole('group', { name: '楼层' });
+  const floor = floorControls.getByRole('button', { pressed: false }).first();
   let floorMs = null;
   if (await floor.count()) {
     const at = Date.now();
