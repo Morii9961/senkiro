@@ -6,7 +6,7 @@
   "source": {
     "branch": "integration/phase-3.5",
     "base_main_sha": "65507f8",
-    "integration_sha": "062cedd925b81716f51de9e84371e4bdf0afbd36",
+    "integration_sha": "626cc8505ac93e03fa978de44809d1ac46c9f85b",
     "tests_rerun": false,
     "basis": [
       "W0 两份研究以双亲合并推送。验收 2/9，本轮未运行应用测试。",
@@ -22,7 +22,7 @@
     "note": "Phase 3.5 总控 P3.5-Coord"
   },
   "stage": "phase_3_5_wave_1",
-  "summary": "W0 两份研究已合入，W1 五单放行。W0-S3 暂停于配额交接点，W2 等待。 已验收 2/9。",
+  "summary": "W0 两份研究已合入，W1 五树已自 626cc85 完成离线冻结安装。W0-S3 暂停于配额交接点，W2 等待。 已验收 2/9。",
   "overall_progress": null,
   "milestones": [
     {
@@ -513,6 +513,7 @@
   "phase_3_5": {
     "issues": 13,
     "accepted_units": 2,
+    "wave_1_base": "626cc8505ac93e03fa978de44809d1ac46c9f85b",
     "units": [
       {
         "id": "P3.5-W0-S1",
