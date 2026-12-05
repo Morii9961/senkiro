@@ -2,11 +2,11 @@
   "schema_version": "1.1",
   "project_id": "senkiro.main",
   "project_name": "SENKIRO",
-  "snapshot_at": "2026-12-05T16:57:28+08:00",
+  "snapshot_at": "2026-12-05T21:24:00+08:00",
   "source": {
     "branch": "integration/phase-3.5",
     "base_main_sha": "a1a4eb6",
-    "integration_sha": "50364e2bf34c6b522c3a346b35dceca24d495cfa",
+    "integration_sha": "fa5d5fc5c441961bbb04ac3a05e0bb8693136abf",
     "tests_rerun": false,
     "basis": [
       "已改写历史署名。262 笔 SHA 对照见 docs/dispatch/mvp-revision/commit-sha-map.csv。以下验收为旧号快照，本次未复跑工程测试。",
@@ -19,11 +19,11 @@
     ]
   },
   "reporter": {
-    "agent": "codex",
-    "note": "Morii 指定 Claude 接任 P3.5-Coord，待窗口接班。启动词见 docs/dispatch/phase-3.5/P3.5-COORD-HANDOFF.md。"
+    "agent": "claude",
+    "note": "Claude 于 2026-12-05 接任 P3.5-Coord。接班核对见 docs/dispatch/phase-3.5/README.md 末节，八树无新候选。"
   },
   "stage": "phase_3_5_wave_1",
-  "summary": "W0 两份研究已合入，W1 五树已自 a471ffe 完成离线冻结安装。W0-S3 候选 0c7d948 退回 R1，待修全屏退出后的换乘路径与无台阶模式。W2 等待。已验收 2/9。 W1-S4/S5 已暂停待续。",
+  "summary": "W0 两份研究已合入，W1 五树已自 a471ffe 完成离线冻结安装。W0-S3 候选 0c7d948 退回 R1，待修全屏退出后的换乘路径与无台阶模式。W2 等待。已验收 2/9。 W1-S1/S4/S5 额度暂停待续，S2/S3 尚无报告。",
   "overall_progress": null,
   "milestones": [
     {
@@ -543,8 +543,10 @@
       {
         "id": "P3.5-W1-S1",
         "title": "Atlas 地图与复合体",
-        "status": "released",
-        "brief": "docs/dispatch/phase-3.5/p3.5-w1-s1-map.md"
+        "status": "paused_quota",
+        "brief": "docs/dispatch/phase-3.5/p3.5-w1-s1-map.md",
+        "head_sha": "a471ffe7352ff64664e348b0a02742cd4fa27baf",
+        "review": "暂停报告在工作树内未提交，无代码改动。"
       },
       {
         "id": "P3.5-W1-S2",
