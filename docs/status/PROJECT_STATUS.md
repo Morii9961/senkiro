@@ -1,8 +1,8 @@
 # SENKIRO 项目状态
 
-快照 2026-12-05T16:51:00+08:00 · 协议 1.1 · 项目 ID `senkiro.main` · 总控 P3.5-Coord · Codex → [Claude 待接班](../dispatch/phase-3.5/P3.5-COORD-HANDOFF.md) · [258 笔提交归属](../dispatch/mvp-revision/commit-attribution.md)
+快照 2026-12-05T16:57:28+08:00 · 协议 1.1 · 项目 ID `senkiro.main` · 总控 P3.5-Coord · Codex → [Claude 待接班](../dispatch/phase-3.5/P3.5-COORD-HANDOFF.md) · [署名更正与新旧 SHA](../dispatch/mvp-revision/commit-attribution.md)
 
-**当前工作：Phase 3.5 · Web MVP 体验修订，集成线 `integration/phase-3.5`。** `main@65507f8` 为体验基线。13 项原始反馈、16 张原图已登记。九单验收 2/9。W0 两份研究已合入，W1 五树已自 `626cc85` 完成离线冻结安装。W0-S3 候选 05f6a0d 退回 R1，待修全屏退出后的换乘路径与无台阶模式。W2 等待。梅田侧栏 p95 中位 24.545 ms，最差 26.920 ms。新宿独立预览 p95 47.3–52.2 ms 超过 40 ms。[返修单](../dispatch/phase-3.5/p3.5-w0-s3-station3d.md#原窗口返修启动词) · [修订调度与各窗口启动词](../dispatch/phase-3.5/README.md)
+**当前工作：Phase 3.5 · Web MVP 体验修订，集成线 `integration/phase-3.5`。** `main@a1a4eb6` 为体验基线。13 项原始反馈、16 张原图已登记。九单验收 2/9。W0 两份研究已合入，W1 五树已自 `a471ffe` 完成离线冻结安装。W0-S3 候选 0c7d948 退回 R1，待修全屏退出后的换乘路径与无台阶模式。W2 等待。梅田侧栏 p95 中位 24.545 ms，最差 26.920 ms。新宿独立预览 p95 47.3–52.2 ms 超过 40 ms。[返修单](../dispatch/phase-3.5/p3.5-w0-s3-station3d.md#原窗口返修启动词) · [修订调度与各窗口启动词](../dispatch/phase-3.5/README.md) W1-S4/S5 原 Claude 窗口额度暂停。历史验收记录中的旧号见[对照表](../dispatch/mvp-revision/commit-sha-map.csv)。
 
 **Phase 3 已收官，Exit Gate 3 八项通过。** 正式 Web 已接通关西 Route、Journey、Atlas 点亮、车辆图鉴与 Ticket Museum。W2 合入 `a4166e5`，总控文档 1/1，工程 5/5。全仓单测 1037/1037，四配置 E2E 143/143，静态入口 181.6 KiB gzip。[总控八项判定](../dispatch/phase-3/README.md#exit-gate-3-总控验收2026-12-04)
 

@@ -2,14 +2,14 @@
   "schema_version": "1.1",
   "project_id": "senkiro.main",
   "project_name": "SENKIRO",
-  "snapshot_at": "2026-12-05T16:51:00+08:00",
+  "snapshot_at": "2026-12-05T16:57:28+08:00",
   "source": {
     "branch": "integration/phase-3.5",
-    "base_main_sha": "65507f8",
-    "integration_sha": "5d67b7d352b7d22596df8992c8709a61056fb44d",
+    "base_main_sha": "a1a4eb6",
+    "integration_sha": "50364e2bf34c6b522c3a346b35dceca24d495cfa",
     "tests_rerun": false,
     "basis": [
-      "本次逐笔核对 258 笔历史归属，见 docs/dispatch/mvp-revision/commit-attribution.md。未改写历史。以下均为此前验收记录，本次未复跑工程测试。",
+      "已改写历史署名。262 笔 SHA 对照见 docs/dispatch/mvp-revision/commit-sha-map.csv。以下验收为旧号快照，本次未复跑工程测试。",
       "W0 两份研究已合入。候选 05f6a0d 定向复跑 188 项及三组 Chromium 专项通过，补测发现换乘恢复缺陷。Gate 3 全仓数字为历史基线。",
       "W2 be684ab 双亲合入 a4166e5。559 文件检查、14 包类型检查和构建通过；行政区几何测试首轮 5 秒超时，20 秒上限复跑通过 1037/1037。正式 E2E 143/143，含 Gate 3 的 10/3/2/2 项。入口 181.6 KiB gzip。总控复拍 28 张，三套票与海报实物四码制扫描零命中。",
       "S3 候选全仓 14 包、1037/1037 项，独立预览重拍 38 张。S2 候选 13 包、1012/1012 项，三浏览器通过，四件下载物零检出。独立指令盤当前轨道对照 Phase 3 调度记录，历史遥测截至 P2-D1 M3.1。",
@@ -23,7 +23,7 @@
     "note": "Morii 指定 Claude 接任 P3.5-Coord，待窗口接班。启动词见 docs/dispatch/phase-3.5/P3.5-COORD-HANDOFF.md。"
   },
   "stage": "phase_3_5_wave_1",
-  "summary": "W0 两份研究已合入，W1 五树已自 626cc85 完成离线冻结安装。W0-S3 候选 05f6a0d 退回 R1，待修全屏退出后的换乘路径与无台阶模式。W2 等待。已验收 2/9。",
+  "summary": "W0 两份研究已合入，W1 五树已自 a471ffe 完成离线冻结安装。W0-S3 候选 0c7d948 退回 R1，待修全屏退出后的换乘路径与无台阶模式。W2 等待。已验收 2/9。 W1-S4/S5 已暂停待续。",
   "overall_progress": null,
   "milestones": [
     {
@@ -514,14 +514,14 @@
   "phase_3_5": {
     "issues": 13,
     "accepted_units": 2,
-    "wave_1_base": "626cc8505ac93e03fa978de44809d1ac46c9f85b",
+    "wave_1_base": "a471ffe7352ff64664e348b0a02742cd4fa27baf",
     "units": [
       {
         "id": "P3.5-W0-S1",
         "title": "站点与服务事实",
         "status": "merged",
         "brief": "docs/dispatch/phase-3.5/p3.5-w0-s1-facts.md",
-        "merge_sha": "062cedd925b81716f51de9e84371e4bdf0afbd36",
+        "merge_sha": "2e0f0890046ed5af269ccf381668f19f893c9b01",
         "report": "docs/dispatch/reports/mvpr-facts.md"
       },
       {
@@ -529,7 +529,7 @@
         "title": "票样、照片与官方素材",
         "status": "merged",
         "brief": "docs/dispatch/phase-3.5/p3.5-w0-s2-references.md",
-        "merge_sha": "9a9cec6bdc6cd27d365fd50561e9a7bed8f0b1b8",
+        "merge_sha": "f0f5632a4d1f3d75157e8c4b10ab44510744f361",
         "report": "docs/dispatch/reports/mvpr-references.md"
       },
       {
@@ -537,8 +537,8 @@
         "title": "站内 3D 性能与全屏",
         "status": "changes_requested",
         "brief": "docs/dispatch/phase-3.5/p3.5-w0-s3-station3d.md",
-        "candidate_sha": "05f6a0d89dba5d05d82ce739f04e4d494be3a2d0",
-        "review": "W0-S3 候选 05f6a0d 退回 R1，待修全屏退出后的换乘路径与无台阶模式。W2 等待。梅田侧栏 p95 中位 24.545 ms，最差 26.920 ms。新宿独立预览 p95 47.3–52.2 ms 超过 40 ms。"
+        "candidate_sha": "0c7d948e25ae5ef22aa95f64deeded0a0940b251",
+        "review": "W0-S3 候选 0c7d948 退回 R1，待修全屏退出后的换乘路径与无台阶模式。W2 等待。梅田侧栏 p95 中位 24.545 ms，最差 26.920 ms。新宿独立预览 p95 47.3–52.2 ms 超过 40 ms。"
       },
       {
         "id": "P3.5-W1-S1",
@@ -561,14 +561,16 @@
       {
         "id": "P3.5-W1-S4",
         "title": "票种与纪念票收藏",
-        "status": "released",
-        "brief": "docs/dispatch/phase-3.5/p3.5-w1-s4-museum.md"
+        "status": "paused_quota",
+        "brief": "docs/dispatch/phase-3.5/p3.5-w1-s4-museum.md",
+        "head_sha": "9a3af95347c6396adb324f8caa22f508839dea27"
       },
       {
         "id": "P3.5-W1-S5",
         "title": "车型识别与实拍图鉴",
-        "status": "released",
-        "brief": "docs/dispatch/phase-3.5/p3.5-w1-s5-vehicles.md"
+        "status": "paused_quota",
+        "brief": "docs/dispatch/phase-3.5/p3.5-w1-s5-vehicles.md",
+        "head_sha": "256addec334554f08640fe7134e48a423d963fc5"
       },
       {
         "id": "P3.5-W2",
