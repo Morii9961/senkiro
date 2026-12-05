@@ -87,11 +87,13 @@ export default defineConfig({
   projects: [
     {
       name: 'chromium',
-      ...(process.env.SENKIRO_CAPTURE_P3_W2 === '1'
-        ? { testMatch: /exit-gate-3\.capture\.ts$/ }
-        : process.env.SENKIRO_CAPTURE_P2_W2 === '1'
-          ? { testMatch: /exit-gate-2\.capture\.ts$/ }
-          : {}),
+      ...(process.env.SENKIRO_CAPTURE_P35 === '1'
+        ? { testMatch: /phase35-ui\.capture\.ts$/ }
+        : process.env.SENKIRO_CAPTURE_P3_W2 === '1'
+          ? { testMatch: /exit-gate-3\.capture\.ts$/ }
+          : process.env.SENKIRO_CAPTURE_P2_W2 === '1'
+            ? { testMatch: /exit-gate-2\.capture\.ts$/ }
+            : {}),
       use: {
         launchOptions: {
           executablePath,
