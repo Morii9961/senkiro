@@ -2,14 +2,14 @@
   "schema_version": "1.1",
   "project_id": "senkiro.main",
   "project_name": "SENKIRO",
-  "snapshot_at": "2026-12-05T16:42:26+08:00",
+  "snapshot_at": "2026-12-05T16:51:00+08:00",
   "source": {
     "branch": "integration/phase-3.5",
     "base_main_sha": "65507f8",
-    "integration_sha": "5ca629e9c1921cc4db6a82d77206b71147ed769e",
+    "integration_sha": "5d67b7d352b7d22596df8992c8709a61056fb44d",
     "tests_rerun": false,
     "basis": [
-      "本次核对提交署名，撤销固定 Gemini 署名，勘误见 Phase 3.5 README。以下均为此前验收记录，本次未复跑工程测试。",
+      "本次逐笔核对 258 笔历史归属，见 docs/dispatch/mvp-revision/commit-attribution.md。未改写历史。以下均为此前验收记录，本次未复跑工程测试。",
       "W0 两份研究已合入。候选 05f6a0d 定向复跑 188 项及三组 Chromium 专项通过，补测发现换乘恢复缺陷。Gate 3 全仓数字为历史基线。",
       "W2 be684ab 双亲合入 a4166e5。559 文件检查、14 包类型检查和构建通过；行政区几何测试首轮 5 秒超时，20 秒上限复跑通过 1037/1037。正式 E2E 143/143，含 Gate 3 的 10/3/2/2 项。入口 181.6 KiB gzip。总控复拍 28 张，三套票与海报实物四码制扫描零命中。",
       "S3 候选全仓 14 包、1037/1037 项，独立预览重拍 38 张。S2 候选 13 包、1012/1012 项，三浏览器通过，四件下载物零检出。独立指令盤当前轨道对照 Phase 3 调度记录，历史遥测截至 P2-D1 M3.1。",

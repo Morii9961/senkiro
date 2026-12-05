@@ -26,6 +26,8 @@
 
 ## 提交署名更正
 
+[258 笔归属与换手依据](../mvp-revision/commit-attribution.md) · [完整 SHA 清单](../mvp-revision/commit-attribution.csv)。本轮旧署名涉及 12 笔 Codex 内容和 2 笔纯合并。
+
 2026-12-05 起，[按实际贡献署名](../HANDOFF_PROTOCOL.md)。旧工作树和已粘贴启动词中的固定 Gemini 署名要求撤销。各窗口提交前读集成树最新版。下文此前的“末行署名通过”只记录旧格式检查，不能证明参与。
 
 Codex 总控确认，放行与资料校正 `626cc85`、安装记录 `961f637`、3D 退回与看板 `63efaea`、Claude 接班文档 `5ca629e` 由 Codex 完成，误署 Gemini 并漏署 Codex。`9a9cec6`、`062cedd` 由 Codex 总控执行合并，误加 Gemini。原单贡献按各窗口记录单独核实。此处勘误保留原 SHA，未修改历史提交或 GitHub 归属。
