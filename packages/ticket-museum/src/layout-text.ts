@@ -127,8 +127,13 @@ function packLines(text: string, maxUnits: number): string[] {
  * Deterministic multi-line text wrapper with dynamic font-size stepping.
  * Never truncates station names with an ellipsis (`…`).
  */
-export function wrapTicketText(text: string, maxWidthPx: number, maxLines = 3): WrappedTicketText {
-  for (const fontSize of FONT_SIZE_TIERS) {
+export function wrapTicketText(
+  text: string,
+  maxWidthPx: number,
+  maxLines = 3,
+  fontSizeTiers: readonly number[] = FONT_SIZE_TIERS,
+): WrappedTicketText {
+  for (const fontSize of fontSizeTiers) {
     const maxUnits = maxWidthPx / fontSize;
     const lines = packLines(text, maxUnits);
     if (lines.length <= maxLines) {
