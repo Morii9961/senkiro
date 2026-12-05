@@ -2,13 +2,14 @@
   "schema_version": "1.1",
   "project_id": "senkiro.main",
   "project_name": "SENKIRO",
-  "snapshot_at": "2026-12-05T16:15:25+08:00",
+  "snapshot_at": "2026-12-05T16:26:28+08:00",
   "source": {
     "branch": "integration/phase-3.5",
     "base_main_sha": "65507f8",
-    "integration_sha": "961f6370e4a8c042da328a21de4b8c2cc4b4583f",
-    "tests_rerun": true,
+    "integration_sha": "63efaea4db52c75e23c0c99bcd22982c9ec00277",
+    "tests_rerun": false,
     "basis": [
+      "交接前核对远端及八棵已派树。以下均为此前验收记录，本次未复跑工程测试。",
       "W0 两份研究已合入。候选 05f6a0d 定向复跑 188 项及三组 Chromium 专项通过，补测发现换乘恢复缺陷。Gate 3 全仓数字为历史基线。",
       "W2 be684ab 双亲合入 a4166e5。559 文件检查、14 包类型检查和构建通过；行政区几何测试首轮 5 秒超时，20 秒上限复跑通过 1037/1037。正式 E2E 143/143，含 Gate 3 的 10/3/2/2 项。入口 181.6 KiB gzip。总控复拍 28 张，三套票与海报实物四码制扫描零命中。",
       "S3 候选全仓 14 包、1037/1037 项，独立预览重拍 38 张。S2 候选 13 包、1012/1012 项，三浏览器通过，四件下载物零检出。独立指令盤当前轨道对照 Phase 3 调度记录，历史遥测截至 P2-D1 M3.1。",
@@ -19,7 +20,7 @@
   },
   "reporter": {
     "agent": "codex",
-    "note": "Phase 3.5 总控 P3.5-Coord"
+    "note": "Morii 指定 Claude 接任 P3.5-Coord，待窗口接班。启动词见 docs/dispatch/phase-3.5/P3.5-COORD-HANDOFF.md。"
   },
   "stage": "phase_3_5_wave_1",
   "summary": "W0 两份研究已合入，W1 五树已自 626cc85 完成离线冻结安装。W0-S3 候选 05f6a0d 退回 R1，待修全屏退出后的换乘路径与无台阶模式。W2 等待。已验收 2/9。",
