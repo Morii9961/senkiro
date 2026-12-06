@@ -379,8 +379,7 @@ for (const slice of matrix) {
       slice.id + ': duplicate write lock on ' + pkg.id);
   }
 }
-requireFact(phases.filter(({ gate }) => gate).every(({ phase }) => byId.get('P' + phase + '-W2').state === 'merged')
-  && byId.get('P3.5-W2').state === 'ready', 'Expected every gated W2 merged and P3.5-W2 released');
+requireFact(phases.every(({ phase }) => byId.get('P' + phase + '-W2').state === 'merged'), 'Expected every W2 merged');
 let tests = 0;
 let e2e = 0;
 let workspaces = 0;

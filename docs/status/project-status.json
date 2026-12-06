@@ -2,13 +2,14 @@
   "schema_version": "1.1",
   "project_id": "senkiro.main",
   "project_name": "SENKIRO",
-  "snapshot_at": "2026-12-06T17:42:31+08:00",
+  "snapshot_at": "2026-12-06T19:36:24+08:00",
   "source": {
     "branch": "integration/phase-3.5",
     "base_main_sha": "a1a4eb6",
-    "integration_sha": "b413d4de0b1d84990d32225bcc2502649f10c4f6",
+    "integration_sha": "2e6784b81f72369843b3d993df45dc32ea7d4b01",
     "tests_rerun": true,
     "basis": [
+      "2026-12-06 合入 W2（2e6784b）后全仓 pnpm check / test / build 退出 0，27/27 个测试任务、1127 项全部通过；全量 E2E 144/144。Exit Gate 3.5 通过，13 项反馈 11 项通过、#9 #10 有条件通过。",
       "2026-12-06 合入 W1-S3（1adb02d）与 W1-S1（b413d4d）后全仓 pnpm check / test / build 退出 0，27/27 个测试任务、1111 项全部通过；未复跑 E2E。W2 放行。",
       "2026-12-06 合入 W1-S5（9f6358c）后全仓 pnpm check / test / build 退出 0，27/27 个测试任务、1075 项全部通过；未复跑 E2E。",
       "2026-12-06 合入 W1-S2 R1（e7e3c5f）后全仓 pnpm check / test / build 退出 0，27/27 个测试任务、1061 项全部通过；未复跑 E2E。",
@@ -26,8 +27,8 @@
     "agent": "claude",
     "note": "2026-12-06 Morii 决定由原 Claude 总控窗口继续。验收与退回记录见 docs/dispatch/phase-3.5/README.md 末节。"
   },
-  "stage": "phase_3_5_wave_2",
-  "summary": "验收 8/9：W0 三单与 W1 五单全部合入，W2 已放行（mvpr-exit），回交后判定 13 项反馈并发布 Exit Gate 3.5。",
+  "stage": "phase_3_5_exit_gate",
+  "summary": "验收 9/9，Exit Gate 3.5 通过：13 项反馈 11 项通过，#9 录入、#10 票面有条件通过；后续 F1–F3 不阻塞。",
   "overall_progress": null,
   "milestones": [
     {
@@ -282,15 +283,32 @@
         "docs/dispatch/mvp-revision/original.md"
       ],
       "human_acceptance": "not_required"
+    },
+    {
+      "id": "exit_gate_3_5",
+      "title": "Exit Gate 3.5：Web MVP 体验修订九单合入，13 项反馈 11 项通过、#9 #10 有条件通过（1127 项单测，E2E 144/144）",
+      "status": "done",
+      "evidence_level": "verified_test",
+      "evidence_refs": [
+        "docs/dispatch/reports/mvpr-exit.md",
+        "docs/dispatch/phase-3.5/README.md"
+      ],
+      "human_acceptance": "pending"
     }
   ],
   "blockers": [],
   "next_actions": [
     {
-      "id": "mvpr_wave0",
-      "title": "P3.5-W0-S1 / S2 / S3 · 车站、素材与 3D",
-      "priority": "P0",
-      "result": "两份研究包验收后放行五个并行单元；3D 与五单全部合入后放行正式接线。"
+      "id": "p35_f1_museum_face",
+      "title": "F1 · 票册券面持久化（CR-1 三字段）",
+      "priority": "P1",
+      "result": "按 W2 报告 §4 冻结方案改契约版本、加 SQLite 可空列迁移、做三种备份往返，票册标题改为“纪念票收藏册”。"
+    },
+    {
+      "id": "p35_f2_f3_followups",
+      "title": "F2 录入类型可选 · F3 Atlas 镜位恢复",
+      "priority": "P2",
+      "result": "W1-S3 把 destinationStationId 改可选并删除强转；W1-S1 给 AtlasMapView 加 initialCamera / onCameraChange，窄屏站条目加动作区跳转。"
     },
     {
       "id": "p3_handoff_limits",
@@ -517,7 +535,7 @@
   ],
   "phase_3_5": {
     "issues": 13,
-    "accepted_units": 8,
+    "accepted_units": 9,
     "wave_1_base": "a471ffe7352ff64664e348b0a02742cd4fa27baf",
     "units": [
       {
@@ -593,10 +611,11 @@
       {
         "id": "P3.5-W2",
         "title": "全链接线与 Exit Gate 3.5",
-        "status": "released",
+        "status": "merged",
         "brief": "docs/dispatch/phase-3.5/p3.5-w2-exit.md",
-        "worktree": "E:/Workteree/SENKIRO/mvpr-exit",
-        "review": "2026-12-06 放行，起点为放行文档提交；六项未结事项见派单 W2 放行节。"
+        "review": "52eaffb 合入（Claude 执行，9 笔只署 Claude）。CR-2 收入，CR-1 冻结待 F1 落地；13 项反馈 11 项通过，#9 #10 有条件通过。",
+        "merge_sha": "2e6784b81f72369843b3d993df45dc32ea7d4b01",
+        "report": "docs/dispatch/reports/mvpr-exit.md"
       }
     ]
   }
