@@ -90,3 +90,18 @@
 
 - **Owned Paths** 全部差异落在 Route、Tickets 计算器、路线 Worker、Web 授权定向测试、路线和票价引擎、关西授权服务及机场里程文件、以及本报告。完整清单由 `git diff --name-only a471ffe...HEAD` 核对。
 - 图像和日志均在证据目录。合成金额仅用于测例。提交包含源码、测试和交接报告。
+
+## R1 · 站名覆盖计数（2026-12-06）
+
+- **Status** `READY_FOR_MERGE`
+- **开工基线** `3b6aaada39cc8287558278dd173db308c6a4d537`。核对实际工作树 `E:\Workteree\SENKIRO\mvpr-route`、分支 `feat/mvpr-route`、HEAD 与干净状态。
+- 日根野、临空城、関西空港因 `operating-km.ts` 的 `jrWestAirport` 核实里程进入覆盖集。覆盖计数由 356 改为 359。用例名与注释均写明三站及来源，三语叠加仍为 310 条，其余断言照旧。
+
+| PowerShell 命令 | 退出码 | 结果 |
+| --- | ---: | --- |
+| `pnpm --filter @senkiro/data-kansai test` | 0 | 9 个测试文件，74 项通过 |
+| `pnpm check` | 0 | 14/14 个任务成功，10 个缓存命中 |
+| `pnpm test` | 0 | 27/27 个任务成功，23 个缓存命中 |
+| `pnpm build` | 0 | 14/14 个任务成功，10 个缓存命中。Vite 提示长块体积 |
+
+行政区几何用例未触发 5 秒超时，无需单独复跑。本次由 Codex 修改、验证及写交接，按集成树 `HANDOFF_PROTOCOL.md` §2 第 5 条署名。集成目标为 `integration/phase-3.5`。
