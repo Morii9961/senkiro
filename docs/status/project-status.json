@@ -9,6 +9,7 @@
     "integration_sha": "2e6784b81f72369843b3d993df45dc32ea7d4b01",
     "tests_rerun": true,
     "basis": [
+      "2026-12-06 Exit Gate 3.5 以双亲合并 1cd9458 发布到 origin/main（父 a1a4eb6、17a5100），集成线快进到同一提交。",
       "2026-12-06 合入 W2（2e6784b）后全仓 pnpm check / test / build 退出 0，27/27 个测试任务、1127 项全部通过；全量 E2E 144/144。Exit Gate 3.5 通过，13 项反馈 11 项通过、#9 #10 有条件通过。",
       "2026-12-06 合入 W1-S3（1adb02d）与 W1-S1（b413d4d）后全仓 pnpm check / test / build 退出 0，27/27 个测试任务、1111 项全部通过；未复跑 E2E。W2 放行。",
       "2026-12-06 合入 W1-S5（9f6358c）后全仓 pnpm check / test / build 退出 0，27/27 个测试任务、1075 项全部通过；未复跑 E2E。",
@@ -21,7 +22,8 @@
       "S1 候选全仓 12/12 类型检查与构建，22/22 无缓存测试任务，94 文件、976/976 测试。Chromium 既有 SQLite/OPFS 探针 3/3。",
       "W0 合并候选 11/11 typecheck 与 build，21/21 无缓存测试任务，956/956 单测。",
       "七份 e-Stat ZIP 重建一致，三项几何反例通过；2026-12-03 查询 758 个有效、93 个歧义、27 个过期。W0 未跑 E2E。"
-    ]
+    ],
+    "published_main_sha": "1cd9458"
   },
   "reporter": {
     "agent": "claude",
@@ -286,7 +288,7 @@
     },
     {
       "id": "exit_gate_3_5",
-      "title": "Exit Gate 3.5：Web MVP 体验修订九单合入，13 项反馈 11 项通过、#9 #10 有条件通过（1127 项单测，E2E 144/144）",
+      "title": "Exit Gate 3.5：main@1cd9458，Web MVP 体验修订九单合入，13 项反馈 11 项通过、#9 #10 有条件通过（1127 项单测，E2E 144/144）",
       "status": "done",
       "evidence_level": "verified_test",
       "evidence_refs": [

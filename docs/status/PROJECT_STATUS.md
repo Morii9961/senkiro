@@ -2,7 +2,7 @@
 
 快照 2026-12-06T19:36:24+08:00 · 协议 1.1 · 项目 ID `senkiro.main` · 总控 P3.5-Coord · [Claude](../dispatch/phase-3.5/P3.5-COORD-HANDOFF.md) · [署名更正与新旧 SHA](../dispatch/mvp-revision/commit-attribution.md)
 
-**当前工作：Phase 3.5 · Web MVP 体验修订，集成线 `integration/phase-3.5`，验收 9/9，Exit Gate 3.5 通过。** `main@a1a4eb6` 为体验基线，13 项原始反馈、16 张原图已登记。总控为 Claude，[派单、验收记录与启动词](../dispatch/phase-3.5/README.md)。署名按实际执行者，规则见 [HANDOFF_PROTOCOL §2 第 5 条](../dispatch/HANDOFF_PROTOCOL.md)；历史旧号见[对照表](../dispatch/mvp-revision/commit-sha-map.csv)。
+**当前工作：Phase 3.5 · Web MVP 体验修订，集成线 `integration/phase-3.5`，验收 9/9，Exit Gate 3.5 通过，已发布到 `main@1cd9458`。** 体验基线是 `main@a1a4eb6`，13 项原始反馈、16 张原图已登记。总控为 Claude，[派单、验收记录与启动词](../dispatch/phase-3.5/README.md)。署名按实际执行者，规则见 [HANDOFF_PROTOCOL §2 第 5 条](../dispatch/HANDOFF_PROTOCOL.md)；历史旧号见[对照表](../dispatch/mvp-revision/commit-sha-map.csv)。
 
 | 单元 | 内容 | 执行者 | 状态 |
 | --- | --- | --- | --- |

@@ -79,10 +79,10 @@ export const phases = [
       extras: [['docs/dispatch/phase-3/p3-w2-exit-gate-brief.md', '派单书'], ['docs/dispatch/reports/p3-w2-exit-gate.md', '交接报告']],
     }],
   ] },
-  { phase: '3.5', title: 'Web MVP 体验修订', units: [
+  { phase: '3.5', gate: '1cd9458', title: 'Web MVP 体验修订', units: [
     ['Coord', '13 项反馈派单与主控接力', ['Codex', 'Claude'], 'coord', [], {
       coords: ['065146c', '74df290', 'a471ffe', 'b87f165', 'c85a320', 'b8a6103', '4540739', '50364e2', 'fa5d5fc',
-        '9698b7a', '27e29d4', 'fe11bb2', '2fd3cbf', '15a5333', '89f4451', '5be1637', '1f1316f', '8ff2c3f'],
+        '9698b7a', '27e29d4', 'fe11bb2', '2fd3cbf', '15a5333', '89f4451', '5be1637', '1f1316f', '8ff2c3f', '6110d4b', '17a5100'],
       brief: 'docs/05-phase3.5-web-mvp-revision-spec.md', state: 'coord-running',
       relay: 'Codex 发布派单并完成署名改写，2026-12-05 交 Claude 接任总控。',
     }],
@@ -110,7 +110,7 @@ export const phases = [
     ['W1-S5', '车型识别与实拍图鉴', ['Claude', 'Gemini'], 'parallel-5', [['9f6358c', 'Wave 1 合入']], {
       extras: [['docs/dispatch/phase-3.5/p3.5-w1-s5-vehicles.md', '派单书'], ['docs/dispatch/reports/mvpr-vehicles.md', '交接报告']], branch: 'feat/mvpr-vehicles', worktree: 'E:\\Workteree\\SENKIRO\\mvpr-vehicles', relay: 'Claude 先做前几步，额度暂停后交 Gemini 4 Neon 续做并回交。',
     }],
-    ['W2', '全链接线与 Exit Gate 3.5', ['Claude'], 'exit', [['2e6784b', '验收合入集成线']], {
+    ['W2', '全链接线与 Exit Gate 3.5', ['Claude'], 'exit', [['2e6784b', '验收合入集成线'], ['1cd9458', 'Exit Gate 3.5 → main', 'gate']], {
       extras: [['docs/dispatch/phase-3.5/p3.5-w2-exit.md', '派单书'], ['docs/dispatch/reports/mvpr-exit.md', '交接报告']], branch: 'feat/mvpr-exit', worktree: 'E:\\Workteree\\SENKIRO\\mvpr-exit',
       relay: '派单写 Codex Sol，实际由 Claude 执行并按实际执行者署名。', decision: 'CR-2 收入，CR-1 冻结待 F1；13 项反馈 11 项通过，#9 #10 有条件通过。',
     }],
