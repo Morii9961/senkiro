@@ -4,6 +4,16 @@ import { useAppSearch, useMessages } from '../app/hooks.ts';
 import { MODULE_CODES } from './CommandDock.tsx';
 import styles from './ModulePage.module.css';
 
+/** Set once the shell has rendered, so a page opened by the first load keeps focus where it is. */
+let shellBooted = false;
+
+/** Called by the shell after its first render. */
+export function useShellBooted(): void {
+  useEffect(() => {
+    shellBooted = true;
+  }, []);
+}
+
 export interface ModulePageProps {
   footer: ReactNode;
   children: ReactNode;
@@ -26,8 +36,12 @@ export function ModulePage({ footer, children, ref }: ModulePageProps) {
 
   // Arriving from another module, move focus to the page title unless a control inside
   // the page already asked for it (Route focuses its origin field from the dock search).
+  // A page opened by the first load leaves focus to the browser.
   const module = search.module;
   useEffect(() => {
+    if (!shellBooted) {
+      return;
+    }
     const active = document.activeElement;
     const page = heading.current?.closest(`[data-module-page="${module}"]`);
     if (page && active !== null && page.contains(active)) {

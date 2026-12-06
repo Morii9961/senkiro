@@ -4,7 +4,7 @@
  * Usage (PowerShell, from the repository root, after `pnpm --filter @senkiro/web build`):
  *   node apps/web/tests/mvpr-exit/capture.mjs --tag after
  *
- * Serves `apps/web/dist` with `vite preview` on port 27471 (SENKIRO_MVPR_EXIT_PORT), takes
+ * Serves `apps/web/dist` (or SENKIRO_MVPR_EXIT_DIST) with `vite preview` on port 27471 (SENKIRO_MVPR_EXIT_PORT), takes
  * every camera at 1440×900 and 390×844 in light and dark, and writes `checks.json` with the
  * page facts each shot is reviewed against: whether the resident map is mounted, horizontal
  * overflow, the focused element and console errors. Output goes to the ignored
@@ -114,6 +114,10 @@ const server = await preview({
   root: webRoot,
   configFile: fileURLToPath(new URL('apps/web/vite.config.ts', root)),
   preview: { host: '127.0.0.1', port, strictPort: true },
+  // A separate build directory keeps captures off a `dist` another run is serving.
+  ...(process.env.SENKIRO_MVPR_EXIT_DIST
+    ? { build: { outDir: process.env.SENKIRO_MVPR_EXIT_DIST } }
+    : {}),
   logLevel: 'warn',
 });
 const base = `http://127.0.0.1:${port}`;

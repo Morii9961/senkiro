@@ -16,7 +16,7 @@ import { CommandDock, MODULE_CODES } from './CommandDock.tsx';
 import { HubPanel } from './HubPanel.tsx';
 import { HubQuickEntry } from './HubQuickEntry.tsx';
 import { MapCanvas } from './MapCanvas.tsx';
-import { ModulePage } from './ModulePage.tsx';
+import { ModulePage, useShellBooted } from './ModulePage.tsx';
 
 const MODULE_VIEWS: Readonly<Record<AppModule, ComponentType>> = {
   atlas: AtlasModule,
@@ -71,6 +71,7 @@ export function AppShell() {
   const [layer, setLayer] = useState<HTMLElement | null>(null);
   const [hubEntryHeight, setHubEntryHeight] = useState(0);
   const dockBottom = useDockBottom(dock);
+  useShellBooted();
   // Leaving Route ends an old fare link's hand-over; a later visit starts from Route's state.
   const clearLegacyFares = useLegacyArrival((state) => state.setFares);
   useEffect(() => {
