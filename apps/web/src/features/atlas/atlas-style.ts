@@ -23,7 +23,8 @@ import type {
   SourceSpecification,
   StyleSpecification,
 } from 'maplibre-gl';
-import { type AtlasGeoJson, HUB_COMPLEX_IDS } from './atlas-geojson.ts';
+import { type AtlasGeoJson, MAX_COMPLEX_OPERATOR_SLOTS } from './atlas-geojson.ts';
+import { MEMBER_ZOOM } from './atlas-pick.ts';
 
 export interface AtlasPalette {
   canvas: string;
@@ -96,6 +97,7 @@ export const ATLAS_LAYERS = [
   'rail_stations',
   'station_complexes',
   'through_boundaries',
+  'rail_line_labels',
 ] as const;
 export type AtlasLayerName = (typeof ATLAS_LAYERS)[number];
 
@@ -109,6 +111,11 @@ export interface AtlasSelection {
   complexId?: string;
 }
 
+export interface AtlasBasemapOptions {
+  url: string;
+  attribution: string;
+}
+
 export interface AtlasStyleOptions {
   theme: AppTheme;
   lang: Locale;
@@ -117,20 +124,35 @@ export interface AtlasStyleOptions {
   selection: AtlasSelection;
   /** Attribution text from the bundle's source records. */
   attribution: string;
+  /** Optional isolated ODbL vector basemap archive (`*-basemap.odbl.pmtiles`). */
+  basemap?: AtlasBasemapOptions | null;
 }
 
 /** Vector source ID (PMTiles); GeoJSON mode uses one source per layer name. */
 export const ATLAS_VECTOR_SOURCE = 'sk-rail';
+export const ATLAS_BASEMAP_SOURCE = 'sk-basemap';
 
 export function absoluteTileUrl(url: string, base: string): string {
   return new URL(url, base).href;
 }
 
-function sources(source: AtlasSource, attribution: string): Record<string, SourceSpecification> {
+function sources(
+  source: AtlasSource,
+  attribution: string,
+  basemap?: AtlasBasemapOptions | null,
+): Record<string, SourceSpecification> {
   if (source.kind === 'pmtiles') {
-    return {
+    const out: Record<string, SourceSpecification> = {
       [ATLAS_VECTOR_SOURCE]: { type: 'vector', url: `pmtiles://${source.url}`, attribution },
     };
+    if (basemap !== undefined && basemap !== null) {
+      out[ATLAS_BASEMAP_SOURCE] = {
+        type: 'vector',
+        url: `pmtiles://${basemap.url}`,
+        attribution: basemap.attribution,
+      };
+    }
+    return out;
   }
   const out: Record<string, SourceSpecification> = {};
   for (const [i, layer] of ATLAS_LAYERS.entries()) {
@@ -287,21 +309,18 @@ function stationLabel(lang: Locale, palette: AtlasPalette): ExpressionSpecificat
   ];
 }
 
-/** Hub complexes, whose member stations the hub label already names at overview zooms. */
-const HUB_COMPLEXES: readonly string[] = Object.values(HUB_COMPLEX_IDS);
-
-/** Below this zoom a hub member station is not labelled (the hub label names the place). */
-export const HUB_MEMBER_LABEL_MINZOOM = 12;
+/** Below this zoom a complex member station is not labelled (the complex label names the place). */
+export const HUB_MEMBER_LABEL_MINZOOM = MEMBER_ZOOM;
 
 /**
- * Rank-1 station label that stays empty for members of a 3D hub below
- * {@link HUB_MEMBER_LABEL_MINZOOM}, unless the station is selected. At the overview zoom
- * the seven Umeda stations otherwise pile up around the hub badge (§5.8-4).
+ * Station label that stays hidden for members of any station complex below
+ * {@link MEMBER_ZOOM} (15), unless that specific station is selected. At z >= 15 every
+ * member station reveals its own name and code.
  */
-function hubAwareStationLabel(
+function complexAwareStationLabel(
   lang: Locale,
   palette: AtlasPalette,
-  selected: ExpressionSpecification,
+  selectedStationOnly: ExpressionSpecification,
 ): ExpressionSpecification {
   const label = stationLabel(lang, palette);
   return [
@@ -309,17 +328,214 @@ function hubAwareStationLabel(
     ['zoom'],
     [
       'case',
-      ['all', ['in', ['get', 'complex_id'], ['literal', HUB_COMPLEXES]], ['!', selected]],
+      ['all', ['!=', ['get', 'complex_id'], ''], ['!', selectedStationOnly]],
       ['format', '', {}],
       label,
     ],
-    HUB_MEMBER_LABEL_MINZOOM,
+    MEMBER_ZOOM,
     label,
   ];
 }
 
+function lineLabelField(lang: Locale): ExpressionSpecification {
+  const full = labelExpression(lang);
+  const prefixed: ExpressionSpecification = [
+    'case',
+    ['all', ['!=', ['get', 'line_code'], ''], ['==', ['index-of', ['get', 'line_code'], full], -1]],
+    ['concat', ['get', 'line_code'], ' ', full],
+    full,
+  ];
+  return [
+    'step',
+    ['zoom'],
+    ['case', ['!=', ['get', 'line_code'], ''], ['get', 'line_code'], full],
+    11.5,
+    prefixed,
+  ];
+}
+
+function complexLabel(lang: Locale, palette: AtlasPalette): ExpressionSpecification {
+  const opField = lang === 'zh-CN' ? 'zh_cn' : lang === 'ja' ? 'ja' : 'en';
+  const parts: unknown[] = [labelExpression(lang), {}];
+  for (let i = 0; i < MAX_COMPLEX_OPERATOR_SLOTS; i++) {
+    const colorKey = `op${i}_color`;
+    const nameKey = `op${i}_${opField}`;
+    const hasOp: ExpressionSpecification = ['!=', ['get', colorKey], ''];
+    parts.push(
+      ['case', hasOp, i === 0 ? '\n■' : '  ■', ''],
+      {
+        'font-scale': 0.78,
+        'text-color': [
+          'case',
+          hasOp,
+          ['to-color', ['get', colorKey], palette.textSubtle],
+          palette.textSubtle,
+        ],
+      },
+      ['case', hasOp, ['concat', ' ', ['get', nameKey]], ''],
+      { 'font-scale': 0.78, 'text-color': palette.textMuted },
+    );
+  }
+  return ['format', ...parts] as ExpressionSpecification;
+}
+
+interface BasemapPalette {
+  waterFill: string;
+  waterLine: string;
+  coastline: string;
+  roadMajor: string;
+  roadPrimary: string;
+  roadSecondary: string;
+  placeText: string;
+}
+
+const BASEMAP_PALETTES: Readonly<Record<AppTheme, BasemapPalette>> = {
+  light: {
+    waterFill: '#e1e8ec',
+    waterLine: '#cfdde4',
+    coastline: '#c2d0d8',
+    roadMajor: '#dfd9ce',
+    roadPrimary: '#e6e1d7',
+    roadSecondary: '#ece8df',
+    placeText: '#7a828e',
+  },
+  dark: {
+    waterFill: '#1e2530',
+    waterLine: '#26303d',
+    coastline: '#303c4c',
+    roadMajor: '#262d37',
+    roadPrimary: '#222831',
+    roadSecondary: '#1e242c',
+    placeText: '#6f7886',
+  },
+};
+
+export const BASEMAP_LAYER_IDS = [
+  'sk-basemap-water-poly',
+  'sk-basemap-waterway',
+  'sk-basemap-coastline',
+  'sk-basemap-road-secondary',
+  'sk-basemap-road-primary',
+  'sk-basemap-road-major',
+  'sk-basemap-place-label',
+] as const;
+
+function basemapLayers(theme: AppTheme, lang: Locale, palette: AtlasPalette): LayerSpecification[] {
+  const bm = BASEMAP_PALETTES[theme];
+  return [
+    {
+      id: 'sk-basemap-water-poly',
+      type: 'fill',
+      source: ATLAS_BASEMAP_SOURCE,
+      'source-layer': 'water_polygons',
+      minzoom: 8,
+      paint: { 'fill-color': bm.waterFill, 'fill-opacity': 0.85 },
+    },
+    {
+      id: 'sk-basemap-waterway',
+      type: 'line',
+      source: ATLAS_BASEMAP_SOURCE,
+      'source-layer': 'waterways',
+      minzoom: 9,
+      layout: { 'line-cap': 'round', 'line-join': 'round' },
+      paint: {
+        'line-color': bm.waterLine,
+        'line-width': byZoom([
+          [9, 0.8],
+          [12, 1.8],
+          [15, 3],
+        ]),
+      },
+    },
+    {
+      id: 'sk-basemap-coastline',
+      type: 'line',
+      source: ATLAS_BASEMAP_SOURCE,
+      'source-layer': 'coastline',
+      minzoom: 6,
+      layout: { 'line-cap': 'round', 'line-join': 'round' },
+      paint: {
+        'line-color': bm.coastline,
+        'line-width': byZoom([
+          [6, 0.8],
+          [12, 1.4],
+        ]),
+      },
+    },
+    {
+      id: 'sk-basemap-road-secondary',
+      type: 'line',
+      source: ATLAS_BASEMAP_SOURCE,
+      'source-layer': 'roads',
+      minzoom: 12,
+      filter: ['==', ['get', 'road_class'], 'secondary'],
+      layout: { 'line-cap': 'round', 'line-join': 'round' },
+      paint: {
+        'line-color': bm.roadSecondary,
+        'line-width': byZoom([
+          [12, 0.8],
+          [15, 2.2],
+        ]),
+      },
+    },
+    {
+      id: 'sk-basemap-road-primary',
+      type: 'line',
+      source: ATLAS_BASEMAP_SOURCE,
+      'source-layer': 'roads',
+      minzoom: 9,
+      filter: ['==', ['get', 'road_class'], 'primary'],
+      layout: { 'line-cap': 'round', 'line-join': 'round' },
+      paint: {
+        'line-color': bm.roadPrimary,
+        'line-width': byZoom([
+          [9, 0.7],
+          [12, 1.4],
+          [15, 3],
+        ]),
+      },
+    },
+    {
+      id: 'sk-basemap-road-major',
+      type: 'line',
+      source: ATLAS_BASEMAP_SOURCE,
+      'source-layer': 'roads',
+      minzoom: 7,
+      filter: ['in', ['get', 'road_class'], ['literal', ['motorway', 'trunk']]],
+      layout: { 'line-cap': 'round', 'line-join': 'round' },
+      paint: {
+        'line-color': bm.roadMajor,
+        'line-width': byZoom([
+          [7, 0.8],
+          [10, 1.5],
+          [14, 3.4],
+        ]),
+      },
+    },
+    {
+      id: 'sk-basemap-place-label',
+      type: 'symbol',
+      source: ATLAS_BASEMAP_SOURCE,
+      'source-layer': 'places',
+      minzoom: 8,
+      layout: {
+        'text-field': labelExpression(lang),
+        'text-font': ATLAS_FONT_STACK,
+        'text-size': ['match', ['get', 'place_class'], 'city', 12, 'town', 10.5, 9.5],
+        'text-optional': true,
+        'text-padding': 8,
+      },
+      paint: {
+        'text-color': bm.placeText,
+        'text-halo-color': palette.canvas,
+        'text-halo-width': 1.2,
+      },
+    },
+  ];
+}
+
 export function buildAtlasStyle(options: AtlasStyleOptions): StyleSpecification {
-  const { theme, lang, source, hiddenOperatorIds, selection, attribution } = options;
+  const { theme, lang, source, hiddenOperatorIds, selection, attribution, basemap } = options;
   const palette = ATLAS_PALETTES[theme];
   const visible = operatorVisible(hiddenOperatorIds);
   const lineSelected = selection.lineId === undefined ? null : onLineExpression(selection.lineId);
@@ -328,16 +544,25 @@ export function buildAtlasStyle(options: AtlasStyleOptions): StyleSpecification 
   const sta = sourceRef(source, 'rail_stations');
   const cpx = sourceRef(source, 'station_complexes');
   const thr = sourceRef(source, 'through_boundaries');
+  const lineLabels = sourceRef(source, 'rail_line_labels');
   const width = byZoom(RAIL_WIDTH);
   const offset = offsetByZoom();
+  const selectedStationOnly: ExpressionSpecification = [
+    '==',
+    ['get', 'id'],
+    selection.stationId ?? '\u0000',
+  ];
   const selectedStation: ExpressionSpecification = [
     'any',
-    ['==', ['get', 'id'], selection.stationId ?? '\u0000'],
+    selectedStationOnly,
     ['==', ['get', 'complex_id'], selection.complexId ?? '\u0000'],
   ];
 
   const layers: LayerSpecification[] = [
     { id: 'sk-background', type: 'background', paint: { 'background-color': palette.canvas } },
+    ...(source.kind === 'pmtiles' && basemap !== undefined && basemap !== null
+      ? basemapLayers(theme, lang, palette)
+      : []),
     {
       id: 'sk-rail-selected-halo',
       type: 'line',
@@ -401,6 +626,35 @@ export function buildAtlasStyle(options: AtlasStyleOptions): StyleSpecification 
         'line-width': byZoom(scaled(RAIL_WIDTH, (w) => w * 0.7)),
         'line-offset': offset,
         'line-dasharray': [2.4, 1.2],
+      },
+    },
+    {
+      id: 'sk-rail-line-label',
+      type: 'symbol',
+      ...lineLabels,
+      minzoom: 10,
+      filter: all(visible),
+      layout: {
+        'symbol-placement': 'line',
+        'symbol-spacing': 320,
+        'text-max-angle': 35,
+        'text-keep-upright': true,
+        'text-field': lineLabelField(lang),
+        'text-font': ATLAS_BOLD_FONT_STACK,
+        'text-size': byZoom([
+          [10, 10],
+          [13, 11.5],
+          [15, 12.5],
+        ]),
+        'text-allow-overlap': false,
+        'text-optional': true,
+        'text-padding': 6,
+      },
+      paint: {
+        'text-color': palette.text,
+        'text-halo-color': palette.canvas,
+        'text-halo-width': 2,
+        'text-opacity': dim as DataDrivenPropertyValueSpecification<number>,
       },
     },
     {
@@ -487,10 +741,7 @@ export function buildAtlasStyle(options: AtlasStyleOptions): StyleSpecification 
         minzoom: rank === 1 ? 9 : rank === 2 ? 11 : 13,
         filter: all(visible, ['==', ['to-number', ['get', 'importance_rank'], 3], rank]),
         layout: {
-          'text-field':
-            rank === 1
-              ? hubAwareStationLabel(lang, palette, selectedStation)
-              : stationLabel(lang, palette),
+          'text-field': complexAwareStationLabel(lang, palette, selectedStationOnly),
           'text-font': rank === 1 ? ATLAS_BOLD_FONT_STACK : ATLAS_FONT_STACK,
           'text-size': rank === 1 ? 12.5 : rank === 2 ? 11.5 : 10.5,
           // Prefer the right-hand side, but move instead of colliding with a hub label
@@ -508,6 +759,30 @@ export function buildAtlasStyle(options: AtlasStyleOptions): StyleSpecification 
         },
       }),
     ),
+    {
+      id: 'sk-complex-label',
+      type: 'symbol',
+      ...cpx,
+      minzoom: 10,
+      filter: ['==', ['get', 'hub_key'], ''],
+      layout: {
+        'text-field': complexLabel(lang, palette),
+        'text-font': ATLAS_BOLD_FONT_STACK,
+        'text-size': 12,
+        'text-variable-anchor': ['top', 'bottom', 'left', 'right'],
+        'text-radial-offset': 0.9,
+        'text-justify': 'auto',
+        'text-max-width': 15,
+        'text-line-height': 1.2,
+        'text-padding': 4,
+        'text-optional': true,
+      },
+      paint: {
+        'text-color': palette.text,
+        'text-halo-color': palette.canvas,
+        'text-halo-width': 1.5,
+      },
+    },
     {
       id: 'sk-hub-badge-text',
       type: 'symbol',
@@ -531,11 +806,13 @@ export function buildAtlasStyle(options: AtlasStyleOptions): StyleSpecification 
       ...cpx,
       filter: ['!=', ['get', 'hub_key'], ''],
       layout: {
-        'text-field': labelExpression(lang),
+        'text-field': complexLabel(lang, palette),
         'text-font': ATLAS_BOLD_FONT_STACK,
         'text-size': 13,
         'text-anchor': 'top',
         'text-offset': [0, 1.2],
+        'text-max-width': 16,
+        'text-line-height': 1.2,
         'text-allow-overlap': true,
         'text-padding': 6,
       },
@@ -550,7 +827,7 @@ export function buildAtlasStyle(options: AtlasStyleOptions): StyleSpecification 
   return {
     version: 8,
     name: 'SENKIRO Atlas',
-    sources: sources(source, attribution),
+    sources: sources(source, attribution, basemap),
     layers,
   };
 }
@@ -558,6 +835,8 @@ export function buildAtlasStyle(options: AtlasStyleOptions): StyleSpecification 
 /** Layers a click can hit, highest priority first. */
 export const ATLAS_CLICK_LAYERS = [
   'sk-hub-badge',
+  'sk-hub-label',
+  'sk-complex-label',
   'sk-station-selected',
   'sk-station-r1',
   'sk-station-r2',

@@ -2,6 +2,8 @@ import type { AppModule } from '@senkiro/contracts';
 import { DrawerPanel, SignCode } from '@senkiro/ui-kit';
 import { type ComponentType, type CSSProperties, useEffect, useState } from 'react';
 import { useAppSearch, useMessages } from '../app/hooks.ts';
+import { useLegacyArrival } from '../app/legacy-arrival.ts';
+import { isFullPageModule } from '../app/search.ts';
 import { JOURNEY_WEB } from '../i18n/journey-web.ts';
 import { AtlasModule } from '../modules/AtlasModule.tsx';
 import { JourneyModule } from '../modules/JourneyModule.tsx';
@@ -14,6 +16,7 @@ import { CommandDock, MODULE_CODES } from './CommandDock.tsx';
 import { HubPanel } from './HubPanel.tsx';
 import { HubQuickEntry } from './HubQuickEntry.tsx';
 import { MapCanvas } from './MapCanvas.tsx';
+import { ModulePage, useShellBooted } from './ModulePage.tsx';
 
 const MODULE_VIEWS: Readonly<Record<AppModule, ComponentType>> = {
   atlas: AtlasModule,
@@ -51,9 +54,13 @@ function useDockBottom(dock: HTMLElement | null): number {
 }
 
 /**
- * The SENKIRO home shell (decision D-02): a full-screen railway map canvas with the
- * floating command dock top-left, the module panel below it, hub quick entry and the
- * hub preview panel on the right.
+ * The SENKIRO home shell (decision D-02, revised by P3.5-W2).
+ *
+ * Atlas keeps the full-screen railway map with the floating command dock top-left, the
+ * module drawer below it, hub quick entry and the hub preview on the right. Route and
+ * Journey (and Profile) are full pages: the dock becomes the page's side rail, the map is
+ * not mounted, and the module owns the viewport. Map picking and the in-station 3D open
+ * on demand inside those pages; leaving them returns to the map with its URL state.
  */
 export function AppShell() {
   const search = useAppSearch();
@@ -64,20 +71,33 @@ export function AppShell() {
   const [layer, setLayer] = useState<HTMLElement | null>(null);
   const [hubEntryHeight, setHubEntryHeight] = useState(0);
   const dockBottom = useDockBottom(dock);
-  // Automatic: open for every module except Atlas, and for Atlas once the URL names an
-  // entity (a shared link to a station, complex or line opens its entry).
+  useShellBooted();
+  // Leaving Route ends an old fare link's hand-over; a later visit starts from Route's state.
+  const clearLegacyFares = useLegacyArrival((state) => state.setFares);
+  useEffect(() => {
+    if (search.module !== 'route') {
+      clearLegacyFares(null);
+    }
+  }, [search.module, clearLegacyFares]);
+  const fullPage = isFullPageModule(search.module);
+  // Automatic: Atlas opens its drawer once the URL names an entity (a shared link to a
+  // station, complex or line opens its entry).
   const atlasEntity =
     search.station !== undefined || search.complex !== undefined || search.line !== undefined;
-  const panelOpen =
-    panelOpenState ?? (search.module !== 'atlas' || atlasEntity || search.view === 'footprint');
+  const panelOpen = panelOpenState ?? (search.module !== 'atlas' || atlasEntity);
   const ModuleView = MODULE_VIEWS[search.module];
   const copy = m.modules[search.module];
+  const footer =
+    search.module === 'journey' && search.region === 'kansai'
+      ? JOURNEY_WEB[search.lang].localNotice
+      : m.shell.phaseNotice;
 
   return (
     <div
       className={styles.shell}
       data-theme={search.theme}
       data-module={search.module}
+      data-layout={fullPage ? 'page' : 'map'}
       data-journey-view={search.view}
       data-route-guide={
         search.module === 'route' && search.hub && search.hubFrom && search.hubTo
@@ -92,9 +112,14 @@ export function AppShell() {
         } as CSSProperties
       }
     >
-      <MapCanvas region={search.region} />
+      {fullPage ? null : <MapCanvas region={search.region} />}
       <CommandDock ref={setDock} />
-      {layer !== null && panelOpen && (
+      {fullPage ? (
+        <ModulePage footer={footer}>
+          <ModuleView />
+        </ModulePage>
+      ) : null}
+      {!fullPage && layer !== null && panelOpen && (
         <DrawerPanel
           open
           onOpenChange={setPanelOpen}
@@ -110,20 +135,20 @@ export function AppShell() {
           }
           title={copy.title}
           description={copy.description}
-          footer={
-            search.view || (search.module === 'journey' && search.region === 'kansai')
-              ? JOURNEY_WEB[search.lang].localNotice
-              : m.shell.phaseNotice
-          }
+          footer={footer}
         >
           <ModuleView />
         </DrawerPanel>
       )}
-      {!panelOpen && <HubQuickEntry onHeightChange={setHubEntryHeight} />}
+      {!fullPage && !panelOpen && <HubQuickEntry onHeightChange={setHubEntryHeight} />}
       {layer !== null && <HubPanel container={layer} />}
-      {/* Portal target for both drawers, so they sit inside the main landmark and inherit
-          the shell's theme and layout variables. */}
-      <main ref={setLayer} className={styles.layer} aria-label={copy.title} />
+      {/* Portal target for the drawers, so they inherit the shell's theme and layout
+          variables. On the map it is the main landmark; on a full page the page is. */}
+      {fullPage ? (
+        <div ref={setLayer} className={styles.layer} />
+      ) : (
+        <main ref={setLayer} className={styles.layer} aria-label={copy.title} />
+      )}
     </div>
   );
 }

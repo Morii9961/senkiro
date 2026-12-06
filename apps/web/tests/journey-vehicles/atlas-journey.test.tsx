@@ -199,6 +199,11 @@ describe('S3 Atlas lighting layer, municipality evidence, and cross-view consist
           callbacks={store}
           onRefresh={refresh}
           initialComposerOpen
+          initialLineId={kyotoLineId}
+          initialEndpoints={{
+            originStationId: seg0.fromStationId,
+            destinationStationId: seg0.toStationId,
+          }}
         />
         <AtlasJourneyPanel
           trackGraph={kansaiTrackGraph}
@@ -209,11 +214,8 @@ describe('S3 Atlas lighting layer, municipality evidence, and cross-view consist
       </div>,
     );
 
-    // Select Kyoto line & first segment, save
-    fireEvent.change(screen.getByLabelText('选择线路'), { target: { value: kyotoLineId } });
-    fireEvent.click(screen.getAllByRole('checkbox')[0] as HTMLElement);
     await act(async () => {
-      fireEvent.click(screen.getByRole('button', { name: '确认保存实乘' }));
+      fireEvent.click(screen.getByRole('button', { name: '确认并保存乘车' }));
     });
 
     rerender(

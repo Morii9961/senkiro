@@ -8,25 +8,35 @@
  * a region switch flies the camera to the new region while the data source is swapped.
  */
 import type { AppRegion, AppTheme, Locale } from '@senkiro/contracts';
+import kansaiBasemapUrl from '@senkiro/data-kansai/tiles/kansai-basemap.odbl.pmtiles?url';
+import kantoBasemapUrl from '@senkiro/data-kansai/tiles/kanto-basemap.odbl.pmtiles?url';
 import maplibregl from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { Protocol } from 'pmtiles';
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { REGION_PRESETS } from '../../data/regions.ts';
 import type { RegionalAtlasBundle } from '../../slots/slots.tsx';
 import styles from './atlas.module.css';
 import { type AtlasGeoJson, buildAtlasGeoJson } from './atlas-geojson.ts';
 import { type AtlasIndex, lineBounds } from './atlas-index.ts';
-import { type AtlasPick, pickFromFeature } from './atlas-pick.ts';
-import type { AtlasMapStatus } from './atlas-store.ts';
+import { ATLAS_EXTRA_MESSAGES } from './atlas-messages.ts';
+import { type AtlasHit, type AtlasPick, resolveHits } from './atlas-pick.ts';
+import type { AtlasMapStatus, AtlasPendingChoice } from './atlas-store.ts';
 import {
+  ATLAS_BASEMAP_SOURCE,
   ATLAS_CJK_FONT_FAMILIES,
   ATLAS_CLICK_LAYERS,
   type AtlasSelection,
   type AtlasSource,
   absoluteTileUrl,
+  BASEMAP_LAYER_IDS,
   buildAtlasStyle,
 } from './atlas-style.ts';
+
+const BASEMAP_URLS: Readonly<Record<AppRegion, string>> = {
+  kansai: kansaiBasemapUrl,
+  kanto: kantoBasemapUrl,
+};
 
 export interface AtlasMapViewProps {
   /** `null` while the region's bundle is loading or unavailable: the map stays, empty. */
@@ -39,6 +49,8 @@ export interface AtlasMapViewProps {
   selection: AtlasSelection;
   onStatus: (status: AtlasMapStatus, error?: string) => void;
   onPick: (pick: AtlasPick) => void;
+  onChoose?: (choice: AtlasPendingChoice) => void;
+  onClearChoice?: () => void;
 }
 
 const EMPTY_GEOJSON: AtlasGeoJson = {
@@ -46,6 +58,7 @@ const EMPTY_GEOJSON: AtlasGeoJson = {
   rail_stations: { type: 'FeatureCollection', features: [] },
   station_complexes: { type: 'FeatureCollection', features: [] },
   through_boundaries: { type: 'FeatureCollection', features: [] },
+  rail_line_labels: { type: 'FeatureCollection', features: [] },
 };
 
 /** Opt-in flag a test sets before load; the map instance is then put on {@link ATLAS_MAP_GLOBAL}. */
@@ -84,12 +97,18 @@ export default function AtlasMapView({
   selection,
   onStatus,
   onPick,
+  onChoose,
+  onClearChoice,
 }: AtlasMapViewProps) {
   const container = useRef<HTMLDivElement>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
   const loaded = useRef(false);
-  const callbacks = useRef({ onStatus, onPick });
-  callbacks.current = { onStatus, onPick };
+  const indexRef = useRef(index);
+  indexRef.current = index;
+  const [keyboardFocused, setKeyboardFocused] = useState(false);
+  const lastPointerDownRef = useRef(false);
+  const callbacks = useRef({ onStatus, onPick, onChoose, onClearChoice });
+  callbacks.current = { onStatus, onPick, onChoose, onClearChoice };
 
   const source = useMemo<AtlasSource>(() => {
     if (bundle !== null && index !== null && bundle.pmtilesUrl !== '') {
@@ -110,6 +129,17 @@ export default function AtlasMapView({
     [bundle],
   );
 
+  const basemap = useMemo(
+    () =>
+      source.kind === 'pmtiles'
+        ? {
+            url: absoluteTileUrl(BASEMAP_URLS[region], document.baseURI),
+            attribution: '© OpenStreetMap contributors',
+          }
+        : null,
+    [source.kind, region],
+  );
+
   const { lineId, stationId, complexId } = selection;
   const style = useMemo(
     () =>
@@ -124,8 +154,9 @@ export default function AtlasMapView({
           ...(complexId === undefined ? {} : { complexId }),
         },
         attribution,
+        basemap,
       }),
-    [theme, lang, source, hiddenOperatorIds, lineId, stationId, complexId, attribution],
+    [theme, lang, source, hiddenOperatorIds, lineId, stationId, complexId, attribution, basemap],
   );
   const latestStyle = useRef(style);
   latestStyle.current = style;
@@ -161,7 +192,27 @@ export default function AtlasMapView({
       return undefined;
     }
     map.touchZoomRotate.disableRotation();
-    map.addControl(new maplibregl.AttributionControl({ compact: true }), 'bottom-left');
+    map.addControl(new maplibregl.AttributionControl({ compact: true }), 'top-right');
+    let userExpandedAttribution = false;
+    const attribButton = element.querySelector<HTMLButtonElement>('.maplibregl-ctrl-attrib-button');
+    const onAttribClick = () => {
+      userExpandedAttribution = true;
+    };
+    attribButton?.addEventListener('click', onAttribClick);
+    const collapseAttribution = () => {
+      if (userExpandedAttribution) {
+        return;
+      }
+      const ctrl = element.querySelector('.maplibregl-ctrl-attrib');
+      if (ctrl !== null) {
+        ctrl.classList.remove('maplibregl-compact-show');
+      }
+      const btn = element.querySelector('.maplibregl-ctrl-attrib-button');
+      if (btn !== null) {
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    };
+    collapseAttribution();
     mapRef.current = map;
     // E2E seam: only when a test opted in before the page loaded (Playwright
     // `addInitScript`) is the live map exposed, so it can be queried by geography
@@ -171,11 +222,27 @@ export default function AtlasMapView({
     }
     map.on('load', () => {
       loaded.current = true;
+      collapseAttribution();
       callbacks.current.onStatus('ready');
     });
+    map.on('styledata', collapseAttribution);
     // A listener also stops MapLibre from logging the error to the console itself.
     map.on('error', (event) => {
-      callbacks.current.onStatus('error', errorText(event.error));
+      const sourceId = (event as { sourceId?: string }).sourceId;
+      const msg = errorText(event.error);
+      if (sourceId === ATLAS_BASEMAP_SOURCE || msg.includes('basemap.odbl.pmtiles')) {
+        // Isolate basemap errors: drop optional basemap layers/source without breaking rail.
+        for (const layerId of BASEMAP_LAYER_IDS) {
+          if (map.getLayer(layerId) !== undefined) {
+            map.removeLayer(layerId);
+          }
+        }
+        if (map.getSource(ATLAS_BASEMAP_SOURCE) !== undefined) {
+          map.removeSource(ATLAS_BASEMAP_SOURCE);
+        }
+        return;
+      }
+      callbacks.current.onStatus('error', msg);
     });
     const layersAt = (point: maplibregl.Point) => {
       const pad = 6;
@@ -188,22 +255,37 @@ export default function AtlasMapView({
         { layers: [...layers] },
       );
     };
-    map.on('click', (event) => {
-      const features = layersAt(event.point);
-      for (const layer of ATLAS_CLICK_LAYERS) {
-        const feature = features.find((candidate) => candidate.layer.id === layer);
-        const pick =
-          feature === undefined ? null : pickFromFeature(layer, feature.properties ?? {});
-        if (pick !== null) {
-          callbacks.current.onPick(pick);
-          return;
-        }
+    const pickAtPoint = (point: maplibregl.Point) => {
+      const features = layersAt(point);
+      const hits: AtlasHit[] = features.map((feature) => ({
+        layerId: feature.layer.id,
+        properties: (feature.properties ?? {}) as Record<string, unknown>,
+      }));
+      const currentIndex = indexRef.current;
+      const resolution = resolveHits(hits, {
+        zoom: map.getZoom(),
+        complexOf: (stationId) => currentIndex?.stations.get(stationId)?.stationComplexId ?? null,
+      });
+      if (resolution.kind === 'pick') {
+        callbacks.current.onClearChoice?.();
+        callbacks.current.onPick(resolution.pick);
+      } else if (resolution.kind === 'choose') {
+        callbacks.current.onChoose?.({
+          reason: resolution.reason,
+          candidates: resolution.candidates,
+        });
+      } else {
+        callbacks.current.onClearChoice?.();
       }
+    };
+    map.on('click', (event) => {
+      pickAtPoint(event.point);
     });
     map.on('mousemove', (event) => {
       map.getCanvas().style.cursor = layersAt(event.point).length > 0 ? 'pointer' : '';
     });
     return () => {
+      attribButton?.removeEventListener('click', onAttribClick);
       loaded.current = false;
       mapRef.current = null;
       if (Reflect.get(globalThis, ATLAS_MAP_GLOBAL) === map) {
@@ -251,7 +333,11 @@ export default function AtlasMapView({
           : (index.complexes.get(complexId)?.coordinates ?? null)
         : (index.stations.get(stationId)?.coordinates ?? null);
     if (target !== null) {
-      map.easeTo({ center: target, zoom: Math.max(map.getZoom(), 13), duration: 800 });
+      const bounds = map.getBounds();
+      const inView = bounds.contains(target) && map.getZoom() >= 13;
+      if (!inView) {
+        map.easeTo({ center: target, zoom: Math.max(map.getZoom(), 13), duration: 800 });
+      }
       return;
     }
     if (lineId !== undefined) {
@@ -268,13 +354,86 @@ export default function AtlasMapView({
     }
   }, [index, stationId, complexId, lineId]);
 
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    const map = mapRef.current;
+    if (event.key === 'Escape') {
+      callbacks.current.onClearChoice?.();
+      return;
+    }
+    if (event.key === 'Tab' || event.key.startsWith('Arrow')) {
+      lastPointerDownRef.current = false;
+      setKeyboardFocused(true);
+    }
+    if (event.key !== 'Enter' || map === null) {
+      return;
+    }
+    // Only pick center when focus is on the map wrapper or MapLibre canvas itself.
+    const target = event.target as HTMLElement | null;
+    if (
+      target !== event.currentTarget &&
+      target?.classList.contains('maplibregl-canvas') !== true
+    ) {
+      return;
+    }
+    event.preventDefault();
+    const canvas = map.getCanvas();
+    const center = new maplibregl.Point(canvas.clientWidth / 2, canvas.clientHeight / 2);
+    const pad = 8;
+    const layers = ATLAS_CLICK_LAYERS.filter((id) => map.getLayer(id) !== undefined);
+    const features = map.queryRenderedFeatures(
+      [
+        [center.x - pad, center.y - pad],
+        [center.x + pad, center.y + pad],
+      ],
+      { layers: [...layers] },
+    );
+    const hits: AtlasHit[] = features.map((feature) => ({
+      layerId: feature.layer.id,
+      properties: (feature.properties ?? {}) as Record<string, unknown>,
+    }));
+    const resolution = resolveHits(hits, {
+      zoom: map.getZoom(),
+      complexOf: (stationId) => indexRef.current?.stations.get(stationId)?.stationComplexId ?? null,
+    });
+    if (resolution.kind === 'pick') {
+      callbacks.current.onClearChoice?.();
+      callbacks.current.onPick(resolution.pick);
+    } else if (resolution.kind === 'choose') {
+      callbacks.current.onChoose?.({
+        reason: resolution.reason,
+        candidates: resolution.candidates,
+      });
+    }
+  };
+
   return (
     <div
-      ref={container}
       className={styles.mapView}
+      role="application"
       data-atlas-map=""
       data-atlas-source={source.kind}
       data-atlas-region={region}
-    />
+      aria-label={ATLAS_EXTRA_MESSAGES[lang].chooser.reticleLabel}
+      onPointerDown={() => {
+        lastPointerDownRef.current = true;
+        setKeyboardFocused(false);
+      }}
+      onFocus={() => {
+        if (!lastPointerDownRef.current) {
+          setKeyboardFocused(true);
+        }
+      }}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) {
+          setKeyboardFocused(false);
+        }
+      }}
+      onKeyDown={handleKeyDown}
+    >
+      <div ref={container} className={styles.mapCanvasHost} />
+      {keyboardFocused ? (
+        <div className={styles.reticle} data-atlas-reticle="" aria-hidden="true" />
+      ) : null}
+    </div>
   );
 }

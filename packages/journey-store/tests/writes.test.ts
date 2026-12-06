@@ -64,6 +64,47 @@ it('serializes concurrent confirms and replays the original receipt after editin
   expect(await legacy.readSyncOpLog()).toHaveLength(4);
 });
 
+it('saves each leg on its own date and replays a mixed-date batch after a lost receipt', async () => {
+  const first = rideInput('outbound', 'main', '11111', '2026-12-04');
+  const second = rideInput('return', 'other', '22222', '2026-12-05');
+  // The first result never reaches the caller, but SQLite already committed it.
+  await confirm('mixed', first, second);
+  const backup = await legacy.exportJSON();
+  expect(await confirm('mixed', first, second)).toEqual({
+    ok: true,
+    value: { rideIds: [first.ride.id, second.ride.id] },
+  });
+  expect(await legacy.getRide(first.ride.id)).toEqual(first.ride);
+  expect(await legacy.getRide(second.ride.id)).toEqual(second.ride);
+  expect(
+    await driver.execute(
+      'SELECT municipality_code, first_visited_at, triggered_by_ride_id FROM municipality_visits ORDER BY municipality_code',
+    ),
+  ).toEqual([
+    ['11111', '2026-12-04', first.ride.id],
+    ['22222', '2026-12-05', second.ride.id],
+  ]);
+  expect(
+    await confirm('mixed', first, { ...second, ride: { ...second.ride, travelDate: date } }),
+  ).toMatchObject({ ok: false, code: 'CONFLICT' });
+  expect(await legacy.readSyncOpLog()).toHaveLength(2);
+  expect(await legacy.exportJSON()).toBe(backup);
+});
+
+it('rolls back a mixed-date batch when its second ride ID already exists', async () => {
+  const first = rideInput('outbound', 'main', '11111', '2026-12-04');
+  const second = rideInput('return', 'other', '22222', '2026-12-05');
+  expect(await confirm('prior', second)).toMatchObject({ ok: true });
+  const before = await legacy.exportJSON();
+
+  expect(await confirm('mixed-conflict', first, second)).toMatchObject({
+    ok: false,
+    code: 'CONFLICT',
+  });
+  expect(await legacy.getRide(first.ride.id)).toBeUndefined();
+  expect(await legacy.exportJSON()).toBe(before);
+});
+
 it('rolls back the first leg, all child rows, and its HLC after SQLite aborts the second leg', async () => {
   const first = rideInput('good');
   const second = rideInput('fail');
@@ -120,8 +161,16 @@ it('reads a v1 ride and undoes edits, then re-elects same-area evidence as the e
 
 it('reports invalid confirmations without writing', async () => {
   const first = rideInput('first');
-  const wrongDate = rideInput('wrong-date', 'main', '11111', '2026-11-17');
-  expect(await confirm('key', first, wrongDate)).toMatchObject({
+  const second = rideInput('second', 'other', '22222', '2026-12-05');
+  expect(
+    await store.confirmRides({
+      confirmationKey: 'wrong-batch-date',
+      travelDate: second.ride.travelDate,
+      legs: [first, second],
+    }),
+  ).toMatchObject({ ok: false, code: 'INVALID_INPUT' });
+  const invalidDate = rideInput('invalid-date', 'other', '22222', '2026-02-30');
+  expect(await confirm('key', first, invalidDate)).toMatchObject({
     ok: false,
     code: 'INVALID_INPUT',
   });

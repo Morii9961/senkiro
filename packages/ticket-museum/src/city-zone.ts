@@ -7,6 +7,7 @@ import {
   makeLocalizedNames,
   type SkId,
 } from '@senkiro/contracts';
+import type { MuseumFareProductKind } from './fare-products.ts';
 
 export interface CityZoneDefinition {
   readonly zoneKey: 'kyoto' | 'osaka' | 'kobe';
@@ -18,9 +19,12 @@ export interface CityZoneDefinition {
 }
 
 /**
- * Verified JR Passenger Operating Rules (旅客営業規則 第2編第3章 第86条第1項)
- * specific city-zone definitions and station memberships present in the Kansai track graph.
- * Official reference: https://www.jreast.co.jp/ryokaku/02_hen/03_syo/02_setsu/13.html
+ * Verified JR Passenger Operating Rules (旅客営業規則 第86条) specific city-zone definitions
+ * and station memberships present in the Kansai track graph.
+ * Rule source (W0-S2 jr-rules.md): JR West covenant chapter 3, 2026-10-01 current list,
+ * PDF pages 24–27 (printed 68–71), Art. 86/87 and the zone maps (JR-MAP-86, reference only).
+ * Ticket wording: Art. 187 §3 (chapter 5 PDF pages 2–3). Only an ordinary fare ticket may
+ * carry the zone name; limited-express tickets and integrated products echo real stations.
  *   - 第4号: 京都市内 (central station: 京都)
  *   - 第5号: 大阪市内 (central station: 大阪)
  *   - 第6号: 神戸市内 (central station: 神戸)
@@ -103,7 +107,28 @@ export interface CityZoneResolutionInput {
   readonly candidate: JourneyTicketCandidate;
   readonly originEvidence?: JrArticle86EndpointEvidence | null;
   readonly destinationEvidence?: JrArticle86EndpointEvidence | null;
+  /**
+   * Explicitly selected product. Any value other than `'jr-fare'` (express tickets, private
+   * railway tickets) always echoes the real stations. Omitted = legacy v1 callers, which still
+   * need `isVerifiedJrOrdinaryJourney === true` in the evidence.
+   */
+  readonly productKind?: MuseumFareProductKind | null;
 }
+
+/**
+ * Why an endpoint shows what it shows:
+ * - `applied`: zone name printed (ordinary JR fare ticket, > 200 km, no re-entry, sourced).
+ * - `not-in-zone`: the real station is not a member of a verified zone.
+ * - `same-zone`: both ends in one zone; real stations kept.
+ * - `not-fare-ticket`: express / private / integrated product; real station kept.
+ * - `insufficient-evidence`: zone member, but km, re-entry or source is missing or fails.
+ */
+export type EndpointZoneStatus =
+  | 'applied'
+  | 'not-in-zone'
+  | 'same-zone'
+  | 'not-fare-ticket'
+  | 'insufficient-evidence';
 
 export interface TicketEndpointResolution {
   readonly displayOrigin: LocalizedNames;
@@ -111,6 +136,11 @@ export interface TicketEndpointResolution {
   readonly appliedRuleRef: string | null;
   readonly originZoneApplied: boolean;
   readonly destinationZoneApplied: boolean;
+  readonly originStatus: EndpointZoneStatus;
+  readonly destinationStatus: EndpointZoneStatus;
+  /** The real station IDs are always kept, whatever name is printed. */
+  readonly originStationId: SkId<'station'>;
+  readonly destinationStationId: SkId<'station'>;
 }
 
 function findVerifiedCityZone(stationId: SkId<'station'>): CityZoneDefinition | null {
@@ -160,24 +190,39 @@ function isEvidenceEligible(evidence: JrArticle86EndpointEvidence | null | undef
 export function resolveTicketDisplayEndpoints(
   input: CityZoneResolutionInput,
 ): TicketEndpointResolution {
-  const { candidate, originEvidence, destinationEvidence } = input;
+  const { candidate, originEvidence, destinationEvidence, productKind } = input;
   const { ride, originNames, destinationNames } = candidate;
 
   const originZone = findVerifiedCityZone(ride.originStationId);
   const destinationZone = findVerifiedCityZone(ride.destinationStationId);
+  const base = {
+    originStationId: ride.originStationId,
+    destinationStationId: ride.destinationStationId,
+  };
+  const echo = (originStatus: EndpointZoneStatus, destinationStatus: EndpointZoneStatus) => ({
+    ...base,
+    displayOrigin: originNames,
+    displayDestination: destinationNames,
+    appliedRuleRef: null,
+    originZoneApplied: false,
+    destinationZoneApplied: false,
+    originStatus,
+    destinationStatus,
+  });
+
+  if (productKind !== undefined && productKind !== null && productKind !== 'jr-fare') {
+    return echo(
+      originZone === null ? 'not-in-zone' : 'not-fare-ticket',
+      destinationZone === null ? 'not-in-zone' : 'not-fare-ticket',
+    );
+  }
 
   if (
     originZone !== null &&
     destinationZone !== null &&
     originZone.zoneKey === destinationZone.zoneKey
   ) {
-    return {
-      displayOrigin: originNames,
-      displayDestination: destinationNames,
-      appliedRuleRef: null,
-      originZoneApplied: false,
-      destinationZoneApplied: false,
-    };
+    return echo('same-zone', 'same-zone');
   }
 
   const originApplies = originZone !== null && isEvidenceEligible(originEvidence);
@@ -190,15 +235,37 @@ export function resolveTicketDisplayEndpoints(
   if (destinationApplies && destinationZone !== null) {
     rules.add(destinationZone.ruleRef);
   }
+  const statusOf = (zone: CityZoneDefinition | null, applies: boolean): EndpointZoneStatus =>
+    zone === null ? 'not-in-zone' : applies ? 'applied' : 'insufficient-evidence';
 
   return {
+    ...base,
     displayOrigin: originApplies && originZone !== null ? originZone.names : originNames,
     displayDestination:
       destinationApplies && destinationZone !== null ? destinationZone.names : destinationNames,
     appliedRuleRef: rules.size > 0 ? [...rules].join(' / ') : null,
     originZoneApplied: originApplies,
     destinationZoneApplied: destinationApplies,
+    originStatus: statusOf(originZone, originApplies),
+    destinationStatus: statusOf(destinationZone, destinationApplies),
   };
+}
+
+/** Field-layout handoff for W2: zone name ↔ real station ID table (read-only view). */
+export function listZoneStationTable(): readonly {
+  readonly zoneKey: CityZoneDefinition['zoneKey'];
+  readonly zoneNameJa: string;
+  readonly centralStationId: SkId<'station'>;
+  readonly memberStationIds: readonly SkId<'station'>[];
+  readonly ruleRef: string;
+}[] {
+  return VERIFIED_JR_CITY_ZONES.map((zone) => ({
+    zoneKey: zone.zoneKey,
+    zoneNameJa: zone.names.ja ?? zone.zoneKey,
+    centralStationId: zone.centralStationId,
+    memberStationIds: [...zone.stationIds].sort(),
+    ruleRef: zone.ruleRef,
+  }));
 }
 
 export interface BuildTicketFromCandidateInput {
@@ -208,6 +275,7 @@ export interface BuildTicketFromCandidateInput {
   readonly seatClassLabel?: string | null;
   readonly originEvidence?: JrArticle86EndpointEvidence | null;
   readonly destinationEvidence?: JrArticle86EndpointEvidence | null;
+  readonly productKind?: MuseumFareProductKind | null;
 }
 
 /**
@@ -223,6 +291,7 @@ export function buildCommemorativeTicketFromCandidate(
     ...(input.destinationEvidence !== undefined
       ? { destinationEvidence: input.destinationEvidence }
       : {}),
+    ...(input.productKind !== undefined ? { productKind: input.productKind } : {}),
   });
   const trimmedSeat = input.seatClassLabel?.trim() ?? '';
   const nowDate = input.candidate.ride.travelDate;

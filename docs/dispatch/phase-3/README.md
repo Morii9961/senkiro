@@ -2,6 +2,10 @@
 
 2026-12-03 · P3-Coord（Codex 接替 Phase 2 Gemini）。基线 `origin/main@8e9f74a`，父提交 `cca0715` 与 `169782a`；Phase 2 最后工程合入点 `6734e52`。本批发布[规范 04](../../04-phase3-journey-ticket-spec.md)与五份派单。总控文档 1/1，工程交付 5/5。Exit Gate 3 八项通过，W2 合入点 `a4166e5`。
 
+## Web MVP 体验修订（2026-12-04）
+
+后续工作在[Phase 3.5 正式调度](../phase-3.5/README.md)登记。发布基线 `main@65507f8`，首批三单，原 Phase 3 收官记录如下。
+
 ## 派单与开闸顺序
 
 | 单元 / 可复制提示词 | 建议窗口 | 当前状态 | 唯一业务写区 |

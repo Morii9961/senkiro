@@ -1,14 +1,19 @@
 import { type JourneySnapshot, resolveLocalizedName, type SkId } from '@senkiro/contracts';
 import { ROLLING_STOCK_CATALOG } from '@senkiro/rolling-stock/catalog';
-import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
 import { useAppSearch, useUpdateSearch } from '../../app/hooks.ts';
 import { JOURNEY_WEB } from '../../i18n/journey-web.ts';
 import styles from '../../modules/modules.module.css';
-import { useShellUi } from '../../state/ui-store.ts';
+import { useShellSlots } from '../../slots/slots.tsx';
 import { JourneyWorkspace } from './JourneyWorkspace.tsx';
 import { JOURNEY_MESSAGES } from './journey-messages.ts';
+import type { RideEntryStart } from './ride-entry-composer.tsx';
 import { WebJourneyStorage } from './WebJourneyStorage.tsx';
-import { getWebJourneySession, type WebJourneySession } from './web-journey-session.ts';
+import {
+  createRideEntryDependencies,
+  getWebJourneySession,
+  type WebJourneySession,
+} from './web-journey-session.ts';
 import { useWebJourneyState } from './web-journey-state.ts';
 
 const AtlasJourneyPanel = lazy(() =>
@@ -100,9 +105,21 @@ function JourneyDataViews({ session }: { session: WebJourneySession }) {
   const { lang, theme, view, vehicle, line, date } = useAppSearch();
   const copy = JOURNEY_WEB[lang];
   const update = useUpdateSearch();
-  const setPanelOpen = useShellUi((state) => state.setPanelOpen);
   const routeDrafts = useWebJourneyState((state) => state.routeDrafts);
   const setRouteDrafts = useWebJourneyState((state) => state.setRouteDrafts);
+  const setEntryPrefill = useWebJourneyState((state) => state.setEntryPrefill);
+  // One-shot context from the page that opened the composer (an Atlas station entry).
+  const [prefill] = useState(() => useWebJourneyState.getState().entryPrefill);
+  useEffect(() => {
+    if (prefill !== null) {
+      setEntryPrefill(null);
+    }
+  }, [prefill, setEntryPrefill]);
+  const { routeService } = useShellSlots();
+  const rideEntryDependencies = useMemo(
+    () => createRideEntryDependencies(routeService),
+    [routeService],
+  );
   const [snapshot, setSnapshot] = useState<JourneySnapshot | null>(null);
   const [error, setError] = useState('');
   const [assigning, setAssigning] = useState(false);
@@ -140,14 +157,12 @@ function JourneyDataViews({ session }: { session: WebJourneySession }) {
     return error ? <p role="alert">{error}</p> : <p role="status">{copy.loading}</p>;
   }
 
-  const openFootprint = () => {
-    setPanelOpen(true);
-    update({ module: 'atlas', view: 'footprint' });
-  };
-  const openManual = (lineId?: SkId<'line'>) => {
-    setRouteDrafts(null);
-    update({ module: 'journey', view: 'record', line: lineId });
-  };
+  // The composer takes both endpoints; a station context supplies only the boarding one and
+  // the composer reads a missing alighting station as empty (`?? null`).
+  const initialEndpoints =
+    prefill === null
+      ? undefined
+      : ({ originStationId: prefill.originStationId } as unknown as RideEntryStart);
   const assignVehicle = async (rideId: SkId<'ride'>, vehicleSeriesId: SkId<'vehicle'> | null) => {
     const entry = snapshot.timeline.find(({ ride }) => ride.id === rideId);
     if (!entry) {
@@ -179,22 +194,17 @@ function JourneyDataViews({ session }: { session: WebJourneySession }) {
       {view === 'footprint' ? (
         <>
           <div className={styles.actions}>
+            {/* The footprint's own context: log a ride on the line it is showing. */}
             <button
               type="button"
               className={styles.button}
-              onClick={() => update({ view: undefined })}
+              data-footprint-record=""
+              onClick={() => {
+                setRouteDrafts(null);
+                update({ view: 'record', line });
+              }}
             >
-              {copy.backToAtlas}
-            </button>
-            <button type="button" className={styles.button} onClick={() => openManual(line)}>
               {copy.record}
-            </button>
-            <button
-              type="button"
-              className={styles.button}
-              onClick={() => update({ module: 'tickets', view: 'museum' })}
-            >
-              {copy.museum}
             </button>
           </div>
           <AtlasJourneyPanel
@@ -207,48 +217,20 @@ function JourneyDataViews({ session }: { session: WebJourneySession }) {
           />
         </>
       ) : view === 'vehicles' ? (
-        <>
-          <button
-            type="button"
-            className={styles.button}
-            onClick={() => update({ view: undefined })}
-          >
-            {copy.journey}
-          </button>
-          <VehicleGallery
-            catalog={ROLLING_STOCK_CATALOG}
-            snapshot={snapshot}
-            trackGraph={graph}
-            theme={theme}
-            lang={lang}
-            stageComponent={RollingStockStage}
-            busy={assigning}
-            selectedSeriesId={vehicle ?? null}
-            onSelectSeries={(id) => update({ vehicle: id ?? undefined })}
-            onAssignVehicle={assignVehicle}
-          />
-        </>
+        <VehicleGallery
+          catalog={ROLLING_STOCK_CATALOG}
+          snapshot={snapshot}
+          trackGraph={graph}
+          theme={theme}
+          lang={lang}
+          stageComponent={RollingStockStage}
+          busy={assigning}
+          selectedSeriesId={vehicle ?? null}
+          onSelectSeries={(id) => update({ vehicle: id ?? undefined })}
+          onAssignVehicle={assignVehicle}
+        />
       ) : (
         <>
-          <div className={styles.actions}>
-            <button type="button" className={styles.button} onClick={openFootprint}>
-              {copy.footprint}
-            </button>
-            <button
-              type="button"
-              className={styles.button}
-              onClick={() => update({ view: 'vehicles' })}
-            >
-              {copy.vehicles}
-            </button>
-            <button
-              type="button"
-              className={styles.button}
-              onClick={() => update({ module: 'tickets', view: 'museum' })}
-            >
-              {copy.museum}
-            </button>
-          </div>
           <JourneyWorkspace
             key={view ?? 'log'}
             snapshot={snapshot}
@@ -257,10 +239,12 @@ function JourneyDataViews({ session }: { session: WebJourneySession }) {
             lang={lang}
             callbacks={access}
             onRefresh={refresh}
-            initialComposerOpen={view === 'record'}
+            initialComposerOpen={view === 'record' || prefill !== null}
             initialRouteDrafts={routeDrafts}
-            initialLineId={line ?? null}
+            initialLineId={prefill?.lineId ?? line ?? null}
             initialDate={date ?? query.catalogDate}
+            {...(initialEndpoints ? { initialEndpoints } : {})}
+            rideEntryDependencies={rideEntryDependencies}
             onDraftResolved={() => setRouteDrafts(null)}
             onInspectVehicle={(id) => update({ view: 'vehicles', vehicle: id })}
           />

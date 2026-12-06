@@ -186,13 +186,17 @@ for (const [label, route, option, initial, selected] of [
   });
 }
 
-test('Tickets quotes two published stations and displays fare sources @cross', async ({ page }) => {
+test('an old Tickets link quotes two published stations in Route with fare sources @cross', async ({
+  page,
+}) => {
   await page.goto(
     routeUrl(station('hankyu-osaka-umeda'), station('hankyu-kyoto-kawaramachi'), {
       module: 'tickets',
     }),
   );
-  const tickets = page.getByRole('dialog', { name: 'SENKIRO Tickets' });
+  // P3.5-W2: fares moved to Route; the old link opens the lookup seeded with its stations.
+  await expect.poll(() => search(page).get('module')).toBe('route');
+  const tickets = routeDialog(page).locator('[data-legacy-fares]');
   const quote = tickets.locator('[data-quote-status="OK"]');
   await expect(quote).toBeVisible({ timeout: 45_000 });
   await expect(fareTotals(quote)).toHaveAttribute('data-fare-total', '410');

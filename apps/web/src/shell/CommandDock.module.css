@@ -127,7 +127,7 @@
 
 .nav {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: var(--sk-space-1);
   margin: 0;
   padding: 0;
@@ -170,7 +170,36 @@
   display: none;
 }
 
+/* On a full page the dock is the page's side rail rather than a floating card. */
+.dock[data-layout="page"] {
+  position: sticky;
+  top: var(--sk-space-4);
+  left: auto;
+  width: auto;
+  box-shadow: none;
+}
+
+.profileLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sk-space-2);
+  min-height: var(--sk-control-height);
+  color: var(--sk-color-text-muted);
+  font-size: var(--sk-text-xs);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.profileLink:hover,
+.profileLink[aria-current="page"] {
+  color: var(--sk-color-text);
+}
+
 @media (max-width: 767px) {
+  .dock[data-layout="page"] {
+    position: static;
+  }
+
   .dock {
     top: var(--sk-space-3);
     right: var(--sk-space-3);

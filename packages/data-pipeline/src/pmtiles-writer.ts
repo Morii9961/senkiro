@@ -12,6 +12,7 @@ import { Compression, TileType, zxyToTileId } from 'pmtiles';
 import { assignCorridorSlots } from './corridor-slots.ts';
 import geojsonvt, { type GeoJsonVtFeatureCompat } from './geojson-vt-bridge.ts';
 import type { GeoBBox } from './ksj-reader.ts';
+import { stitchLineSegments } from './line-stitcher.ts';
 import {
   encodeMvtTile,
   type MvtFeatureGeometry,
@@ -25,7 +26,8 @@ export interface GeoJsonFeature {
   properties: Record<string, MvtPropertyValue | null | undefined>;
   geometry:
     | { type: 'Point'; coordinates: readonly [number, number] }
-    | { type: 'LineString'; coordinates: ReadonlyArray<readonly [number, number]> };
+    | { type: 'LineString'; coordinates: ReadonlyArray<readonly [number, number]> }
+    | { type: 'Polygon'; coordinates: ReadonlyArray<ReadonlyArray<readonly [number, number]>> };
 }
 
 export interface GeoJsonFeatureCollection {
@@ -470,12 +472,66 @@ function buildStationImportanceLookup(
   return result;
 }
 
+const MAX_COMPLEX_OPERATOR_SLOTS = 6;
+
+const CONCISE_OPERATOR_LABELS: Readonly<Record<string, { zh: string; ja: string; en: string }>> = {
+  'sk:operator:jp:jr-west': { zh: 'JR西日本', ja: 'JR西日本', en: 'JR West' },
+  'sk:operator:jp:jr-central': { zh: 'JR东海', ja: 'JR東海', en: 'JR Central' },
+  'sk:operator:jp:jr-east': { zh: 'JR东日本', ja: 'JR東日本', en: 'JR East' },
+  'sk:operator:jp:hankyu': { zh: '阪急', ja: '阪急', en: 'Hankyu' },
+  'sk:operator:jp:keihan': { zh: '京阪', ja: '京阪', en: 'Keihan' },
+  'sk:operator:jp:kintetsu': { zh: '近铁', ja: '近鉄', en: 'Kintetsu' },
+  'sk:operator:jp:hanshin': { zh: '阪神', ja: '阪神', en: 'Hanshin' },
+  'sk:operator:jp:osaka-metro': { zh: 'Osaka Metro', ja: 'Osaka Metro', en: 'Osaka Metro' },
+  'sk:operator:jp:kyoto-subway': { zh: '京都市地铁', ja: '京都市地下鉄', en: 'Kyoto Subway' },
+  'sk:operator:jp:tokyo-metro': { zh: '东京Metro', ja: '東京メトロ', en: 'Tokyo Metro' },
+  'sk:operator:jp:toei': { zh: '都营', ja: '都営', en: 'Toei' },
+  'sk:operator:jp:odakyu': { zh: '小田急', ja: '小田急', en: 'Odakyu' },
+  'sk:operator:jp:keio': { zh: '京王', ja: '京王', en: 'Keio' },
+  'sk:operator:jp:seibu': { zh: '西武', ja: '西武', en: 'Seibu' },
+  'sk:operator:jp:tokyu': { zh: '东急', ja: '東急', en: 'Tokyu' },
+  'sk:operator:jp:keikyu': { zh: '京急', ja: '京急', en: 'Keikyu' },
+  'sk:operator:jp:tobu': { zh: '东武', ja: '東武', en: 'Tobu' },
+  'sk:operator:jp:keisei': { zh: '京成', ja: '京成', en: 'Keisei' },
+};
+
+function complexOperatorSlotProps(
+  complex: StationComplex,
+  stationById: ReadonlyMap<SkId<'station'>, TrackGraph['stations'][number]>,
+  operatorById: ReadonlyMap<SkId<'operator'>, TrackGraph['operators'][number]>,
+): Record<string, MvtPropertyValue> {
+  const seen = new Set<string>();
+  const ops: TrackGraph['operators'][number][] = [];
+  for (const stationId of complex.stationIds) {
+    const station = stationById.get(stationId);
+    const op = station === undefined ? undefined : operatorById.get(station.operatorId);
+    if (op !== undefined && !seen.has(op.id)) {
+      seen.add(op.id);
+      ops.push(op);
+    }
+  }
+  const props: Record<string, MvtPropertyValue> = {};
+  for (let i = 0; i < MAX_COMPLEX_OPERATOR_SLOTS; i++) {
+    const op = ops[i];
+    const concise = op === undefined ? undefined : CONCISE_OPERATOR_LABELS[op.id];
+    props[`op${i}_color`] = op?.brandColor ?? '';
+    props[`op${i}_zh_cn`] =
+      concise?.zh ?? (op === undefined ? '' : resolveLocalizedName(op.names, 'zh-CN').text);
+    props[`op${i}_ja`] =
+      concise?.ja ?? (op === undefined ? '' : resolveLocalizedName(op.names, 'ja').text);
+    props[`op${i}_en`] =
+      concise?.en ?? (op === undefined ? '' : resolveLocalizedName(op.names, 'en').text);
+  }
+  return props;
+}
+
 /**
  * Build a main (non-ODbL) PMTiles v3 archive strictly matching `docs/02-phase1-atlas-spec.md` §3.2:
  * `rail_segments`, `rail_stations`, `station_complexes`, `through_boundaries`.
  */
 export function buildAtlasPmtiles(input: BuildAtlasPmtilesInput): Buffer {
   const { trackGraph, throughServices } = input;
+  const operatorById = new Map(trackGraph.operators.map((o) => [o.id, o]));
   const lineById = new Map(trackGraph.lines.map((l) => [l.id, l]));
   const stationById = new Map(trackGraph.stations.map((s) => [s.id, s]));
   const complexById = new Map(trackGraph.complexes.map((c) => [c.id, c]));
@@ -551,6 +607,7 @@ export function buildAtlasPmtiles(input: BuildAtlasPmtilesInput): Buffer {
       label_zh_cn: resolveLocalizedName(cx.names, 'zh-CN').text,
       label_ja: resolveLocalizedName(cx.names, 'ja').text,
       label_en: resolveLocalizedName(cx.names, 'en').text,
+      ...complexOperatorSlotProps(cx, stationById, operatorById),
     },
     geometry: {
       type: 'Point',
@@ -578,6 +635,56 @@ export function buildAtlasPmtiles(input: BuildAtlasPmtilesInput): Buffer {
         coordinates: boundary.coordinates,
       },
     });
+  }
+
+  const segmentsByLine = new Map<SkId<'line'>, TrackGraph['segments'][number][]>();
+  for (const seg of trackGraph.segments) {
+    if (seg.geometry.length < 2) {
+      continue;
+    }
+    const primaryLineId = seg.railLineIds[0];
+    if (primaryLineId === undefined) {
+      continue;
+    }
+    const group = segmentsByLine.get(primaryLineId) ?? [];
+    group.push(seg);
+    segmentsByLine.set(primaryLineId, group);
+  }
+  const lineLabelFeatures: GeoJsonFeature[] = [];
+  for (const [primaryLineId, segs] of [...segmentsByLine.entries()].sort(([a], [b]) =>
+    a.localeCompare(b),
+  )) {
+    const line = lineById.get(primaryLineId);
+    if (line === undefined) {
+      continue;
+    }
+    const chains = stitchLineSegments(
+      segs.map((s) => ({
+        fromId: s.fromStationId,
+        toId: s.toStationId,
+        coords: s.geometry,
+      })),
+    );
+    for (const [idx, coords] of chains.entries()) {
+      lineLabelFeatures.push({
+        type: 'Feature',
+        properties: {
+          id: `${primaryLineId}#${idx}`,
+          operator_id: line.operatorId,
+          primary_line_id: primaryLineId,
+          color: line.color,
+          line_code: line.stationCodePrefix ?? '',
+          is_shinkansen: line.lineClass === 'shinkansen',
+          label_zh_cn: resolveLocalizedName(line.names, 'zh-CN').text,
+          label_ja: resolveLocalizedName(line.names, 'ja').text,
+          label_en: resolveLocalizedName(line.names, 'en').text,
+        },
+        geometry: {
+          type: 'LineString',
+          coordinates: coords,
+        },
+      });
+    }
   }
 
   const minZoom = input.minZoom ?? 6;
@@ -626,6 +733,12 @@ export function buildAtlasPmtiles(input: BuildAtlasPmtilesInput): Buffer {
         name: 'through_boundaries',
         featureCollection: { type: 'FeatureCollection', features: throughFeatures },
         minZoom: Math.max(minZoom, 8),
+        maxZoom,
+      },
+      {
+        name: 'rail_line_labels',
+        featureCollection: { type: 'FeatureCollection', features: lineLabelFeatures },
+        minZoom: Math.max(minZoom, 10),
         maxZoom,
       },
     ],

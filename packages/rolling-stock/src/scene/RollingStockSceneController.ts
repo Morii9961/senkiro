@@ -21,7 +21,7 @@ import { disposeObject3DResources, RollingStockGlbCache } from '../glb-cache.ts'
 import type { LodLevel } from '../types.ts';
 
 export type LodMode = 'auto' | LodLevel;
-export type CameraPreset = 'showcase' | 'far' | 'mid' | 'near';
+export type CameraPreset = 'showcase' | 'front' | 'far' | 'mid' | 'near';
 
 export interface ProjectedBounds {
   readonly minX: number;
@@ -57,7 +57,7 @@ export interface RollingStockControllerOptions {
   readonly onWebglUnavailable?: () => void;
 }
 
-const THEME_STAGE = {
+export const THEME_STAGE = {
   light: {
     backdrop: '#f4f1ea',
     plinth: '#e4dfd3',
@@ -81,7 +81,84 @@ const THEME_STAGE = {
 } as const;
 
 // Consistent 3/4 front-right viewing direction across all 6 series
-const VIEW_DIRECTION = new Vector3(0.76, 0.28, 0.585).normalize();
+export const VIEW_DIRECTION = new Vector3(0.76, 0.28, 0.585).normalize();
+// Front-quarter direction (~26 deg off nose, low pitch) so cab faces read clearly in thumbnails
+export const FRONT_VIEW_DIRECTION = new Vector3(0.88, 0.2, 0.43).normalize();
+
+export function computePresetCameraPose(
+  bounds: Box3,
+  preset: CameraPreset,
+  camera: PerspectiveCamera,
+): { target: Vector3; position: Vector3; fitDistance: number; distance: number } {
+  const center = new Vector3();
+  const size = new Vector3();
+  bounds.getCenter(center);
+  bounds.getSize(size);
+
+  const dir = preset === 'front' ? FRONT_VIEW_DIRECTION : VIEW_DIRECTION;
+  const aspect = Math.max(0.4, camera.aspect);
+  const vFovRad = (camera.fov * Math.PI) / 180;
+  const hFovRad = 2 * Math.atan(Math.tan(vFovRad / 2) * aspect);
+
+  const projectedHalfWidth = (size.x * Math.abs(dir.z) + size.z * Math.abs(dir.x)) * 0.56;
+  const projectedHalfHeight = size.y * 0.65 + projectedHalfWidth * 0.22;
+
+  const fillW = preset === 'front' ? 0.8 : 0.72;
+  const fillH = preset === 'front' ? 0.76 : 0.68;
+  const minDist = preset === 'front' ? 14 : 20;
+  const distForWidth = projectedHalfWidth / Math.max(0.08, Math.tan(hFovRad / 2) * fillW);
+  const distForHeight = projectedHalfHeight / Math.max(0.08, Math.tan(vFovRad / 2) * fillH);
+  let fitDistance = Math.max(minDist, distForWidth, distForHeight);
+
+  const target =
+    preset === 'front'
+      ? new Vector3(center.x + size.x * 0.12, center.y + 0.05, 0)
+      : preset === 'near'
+        ? new Vector3(center.x + size.x * 0.1, center.y + 0.1, 0)
+        : new Vector3(center.x, center.y, 0);
+
+  // Iteratively fit showcase/front/mid/far so all 8 bounding-box corners stay inside viewport margin
+  if (preset !== 'near') {
+    const marginMin = preset === 'front' ? 0.05 : 0.09;
+    const marginMax = 1 - marginMin;
+    const { min, max } = bounds;
+    const corners = [
+      new Vector3(min.x, min.y, min.z),
+      new Vector3(min.x, min.y, max.z),
+      new Vector3(min.x, max.y, min.z),
+      new Vector3(min.x, max.y, max.z),
+      new Vector3(max.x, min.y, min.z),
+      new Vector3(max.x, min.y, max.z),
+      new Vector3(max.x, max.y, min.z),
+      new Vector3(max.x, max.y, max.z),
+    ];
+    for (let attempt = 0; attempt < 20; attempt += 1) {
+      camera.position.copy(target).addScaledVector(dir, fitDistance);
+      camera.lookAt(target);
+      camera.updateMatrixWorld(true);
+      let fits = true;
+      for (const corner of corners) {
+        const p = corner.clone().project(camera);
+        const sx = (p.x + 1) * 0.5;
+        const sy = (1 - p.y) * 0.5;
+        if (sx < marginMin || sx > marginMax || sy < marginMin || sy > marginMax) {
+          fits = false;
+          break;
+        }
+      }
+      if (fits) {
+        break;
+      }
+      fitDistance *= 1.07;
+    }
+  }
+
+  const multiplier =
+    preset === 'far' ? 1.85 : preset === 'mid' ? 1.28 : preset === 'near' ? 0.82 : 1.0;
+  const distance = fitDistance * multiplier;
+  const position = target.clone().addScaledVector(dir, distance);
+  return { target, position, fitDistance, distance };
+}
 
 function probeWebglRenderer(
   host: HTMLElement,
@@ -233,9 +310,8 @@ export class RollingStockSceneController {
     this.updateAriaLabel();
 
     if (changed) {
-      this.cameraPreset = 'showcase';
-      this.loadActiveMesh(this.resolveLodForPreset('showcase'));
-      this.applyCameraPreset('showcase');
+      this.loadActiveMesh(this.resolveLodForPreset(this.cameraPreset));
+      this.applyCameraPreset(this.cameraPreset);
     }
     this.invalidate();
   }
@@ -376,6 +452,7 @@ export class RollingStockSceneController {
       case 'mid':
         return 'medium';
       case 'near':
+      case 'front':
       case 'showcase':
         return 'high';
     }
@@ -409,71 +486,12 @@ export class RollingStockSceneController {
     if (!this.controls || this.vehicleBounds.isEmpty()) {
       return;
     }
-    const center = new Vector3();
-    const size = new Vector3();
-    this.vehicleBounds.getCenter(center);
-    this.vehicleBounds.getSize(size);
-
-    const aspect = Math.max(0.4, this.camera.aspect);
-    const vFovRad = (this.camera.fov * Math.PI) / 180;
-    const hFovRad = 2 * Math.atan(Math.tan(vFovRad / 2) * aspect);
-
-    const projectedHalfWidth =
-      (size.x * Math.abs(VIEW_DIRECTION.z) + size.z * Math.abs(VIEW_DIRECTION.x)) * 0.56;
-    const projectedHalfHeight = size.y * 0.65 + projectedHalfWidth * 0.22;
-
-    const distForWidth = projectedHalfWidth / Math.max(0.08, Math.tan(hFovRad / 2) * 0.72);
-    const distForHeight = projectedHalfHeight / Math.max(0.08, Math.tan(vFovRad / 2) * 0.68);
-    let fitDistance = Math.max(20, distForWidth, distForHeight);
-
-    const target =
-      preset === 'near'
-        ? new Vector3(center.x + size.x * 0.1, center.y + 0.1, 0)
-        : new Vector3(center.x, center.y, 0);
-
-    // Iteratively fit showcase/mid/far so all 8 bounding-box corners stay strictly inside [0.09..0.91]
-    if (preset !== 'near') {
-      const { min, max } = this.vehicleBounds;
-      const corners = [
-        new Vector3(min.x, min.y, min.z),
-        new Vector3(min.x, min.y, max.z),
-        new Vector3(min.x, max.y, min.z),
-        new Vector3(min.x, max.y, max.z),
-        new Vector3(max.x, min.y, min.z),
-        new Vector3(max.x, min.y, max.z),
-        new Vector3(max.x, max.y, min.z),
-        new Vector3(max.x, max.y, max.z),
-      ];
-      for (let attempt = 0; attempt < 16; attempt += 1) {
-        this.camera.position.copy(target).addScaledVector(VIEW_DIRECTION, fitDistance);
-        this.camera.lookAt(target);
-        this.camera.updateMatrixWorld(true);
-        let fits = true;
-        for (const corner of corners) {
-          const p = corner.clone().project(this.camera);
-          const sx = (p.x + 1) * 0.5;
-          const sy = (1 - p.y) * 0.5;
-          if (sx < 0.09 || sx > 0.91 || sy < 0.09 || sy > 0.91) {
-            fits = false;
-            break;
-          }
-        }
-        if (fits) {
-          break;
-        }
-        fitDistance *= 1.08;
-      }
-    }
-
-    this.baseDistance = fitDistance;
-    const multiplier =
-      preset === 'far' ? 1.85 : preset === 'mid' ? 1.28 : preset === 'near' ? 0.82 : 1.0;
-    const distance = this.baseDistance * multiplier;
-    this.currentDistance = distance;
-
-    this.controls.target.copy(target);
-    this.camera.position.copy(target).addScaledVector(VIEW_DIRECTION, distance);
-    this.camera.lookAt(target);
+    const pose = computePresetCameraPose(this.vehicleBounds, preset, this.camera);
+    this.baseDistance = pose.fitDistance;
+    this.currentDistance = pose.distance;
+    this.controls.target.copy(pose.target);
+    this.camera.position.copy(pose.position);
+    this.camera.lookAt(pose.target);
     this.controls.update();
   }
 
@@ -579,8 +597,8 @@ export class RollingStockSceneController {
     this.camera.updateProjectionMatrix();
     this.renderer.setPixelRatio(Math.min(this.win.devicePixelRatio || 1, 2));
     this.renderer.setSize(width, height, false);
-    if (this.seriesId && this.cameraPreset === 'showcase') {
-      this.applyCameraPreset('showcase');
+    if (this.seriesId && (this.cameraPreset === 'showcase' || this.cameraPreset === 'front')) {
+      this.applyCameraPreset(this.cameraPreset);
     }
     this.invalidate();
   };

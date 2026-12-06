@@ -668,3 +668,17 @@ export function disposeObject3DResources(root: Object3D): {
     disposedTextures,
   };
 }
+
+let sharedGlbCache: RollingStockGlbCache | null = null;
+
+export function getSharedRollingStockGlbCache(): RollingStockGlbCache {
+  if (!sharedGlbCache) {
+    sharedGlbCache = new RollingStockGlbCache();
+  }
+  return sharedGlbCache;
+}
+
+export function resetSharedRollingStockGlbCache(): void {
+  sharedGlbCache?.clear();
+  sharedGlbCache = null;
+}

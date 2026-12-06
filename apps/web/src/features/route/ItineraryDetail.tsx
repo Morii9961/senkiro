@@ -11,29 +11,37 @@ import {
   type RouteTransferLeg,
   resolveLocalizedName,
   type SurchargeType,
+  type TicketType,
 } from '@senkiro/contracts';
 import { formatTemplate, safeLineColor } from '@senkiro/ui-kit';
 import { type CSSProperties, useId } from 'react';
 import { type AtlasIndex, nameOf } from '../atlas/atlas-index.ts';
 import { FareTree } from './FareTree.tsx';
-import { FareSummary, type FareView, stepFreeText } from './ItineraryCard.tsx';
+import { type FareView, stepFreeText } from './ItineraryCard.tsx';
 import styles from './route.module.css';
 import { type RouteCopy, surchargeLabel } from './route-messages.ts';
 import { stationName } from './route-places.ts';
 import { formatHeadway, type SeatSelection } from './route-query.ts';
+import { TicketFareComparison } from './ticket-fare-comparison.tsx';
 
 export interface ItineraryDetailProps {
   id: string;
   itinerary: RouteItinerary;
   rank: number;
   fare: FareView;
+  alternativeFare: FareView;
+  travelDate: string;
+  initialTicket: TicketType;
+  ticket: TicketType;
+  onTicketChange: (ticket: TicketType) => void;
   selection: SeatSelection;
   onRequired: (legId: string, group: readonly SurchargeType[], product: SurchargeType) => void;
   onOptional: (legId: string, product: SurchargeType, on: boolean) => void;
+  onClose: () => void;
   onOpenTour: (preview: HubTransferPreview) => void;
   onOpenCalculator: () => void;
   recordLabel?: string;
-  onRecordRide?: () => void;
+  onRecordRide?: (view: FareView) => void;
   index: AtlasIndex | null;
   lang: Locale;
   copy: RouteCopy;
@@ -44,9 +52,15 @@ export function ItineraryDetail({
   itinerary,
   rank,
   fare,
+  alternativeFare,
+  travelDate,
+  initialTicket,
+  ticket,
+  onTicketChange,
   selection,
   onRequired,
   onOptional,
+  onClose,
   onOpenTour,
   onOpenCalculator,
   recordLabel,
@@ -55,9 +69,17 @@ export function ItineraryDetail({
   lang,
   copy,
 }: ItineraryDetailProps) {
-  const headingId = useId();
-  const otherWarnings = itinerary.warnings.filter((warning) => warning.code !== 'endpoint-differs');
-  const shownFare = fare.status === 'ready' ? fare.fare : null;
+  const headingId = `${id}-heading`;
+  const fareHeadingId = `${id}-fare`;
+  const otherWarnings = itinerary.warnings.filter(
+    (warning) => warning.code !== 'endpoint-differs' && warning.code !== 'fare-unavailable',
+  );
+  const views = {
+    ic_card: initialTicket === 'ic_card' ? fare : alternativeFare,
+    ordinary_paper: initialTicket === 'ordinary_paper' ? fare : alternativeFare,
+  };
+  const view = views[ticket];
+  const shownFare = view.status === 'ready' ? view.fare : null;
   return (
     <section
       id={id}
@@ -65,9 +87,22 @@ export function ItineraryDetail({
       aria-labelledby={headingId}
       data-itinerary-detail={itinerary.id}
     >
-      <h3 id={headingId} className={styles.detailHeading}>
-        {formatTemplate(copy.card.rank, { n: String(rank) })} · {copy.leg.timeline}
-      </h3>
+      <div className={styles.fareHead}>
+        <h3 id={headingId} tabIndex={-1} className={styles.detailHeading}>
+          {formatTemplate(copy.card.rank, { n: String(rank) })} · {copy.leg.timeline}
+        </h3>
+        <button
+          type="button"
+          className={styles.linkButton}
+          onClick={() => {
+            const heading = document.getElementById(fareHeadingId);
+            heading?.focus({ preventScroll: true });
+            heading?.scrollIntoView?.({ block: 'start' });
+          }}
+        >
+          {copy.fare.heading}
+        </button>
+      </div>
       <ol className={styles.timeline}>
         {itinerary.legs.map((leg) =>
           leg.kind === 'ride' ? (
@@ -107,9 +142,20 @@ export function ItineraryDetail({
       ) : null}
       <section className={styles.fareSection} data-fare-section="">
         <div className={styles.fareHead}>
-          <h4 className={styles.heading}>{copy.fare.heading}</h4>
-          <FareSummary view={fare} lang={lang} copy={copy} />
+          <h4 id={fareHeadingId} tabIndex={-1} className={styles.heading}>
+            {copy.fare.heading}
+          </h4>
+          <time className={styles.muted} dateTime={travelDate}>
+            {travelDate}
+          </time>
         </div>
+        <TicketFareComparison
+          views={views}
+          choice={ticket}
+          onChoice={onTicketChange}
+          lang={lang}
+          copy={copy}
+        />
         {shownFare === null ? null : (
           <>
             <FareTree nodes={shownFare.tree} lang={lang} copy={copy} label={copy.fare.heading} />
@@ -133,12 +179,15 @@ export function ItineraryDetail({
             type="button"
             className={styles.linkButton}
             data-record-route=""
-            onClick={onRecordRide}
+            onClick={() => onRecordRide(view)}
           >
             {recordLabel}
           </button>
         ) : null}
       </section>
+      <button type="button" className={styles.button} onClick={onClose}>
+        {copy.card.collapse}
+      </button>
     </section>
   );
 }

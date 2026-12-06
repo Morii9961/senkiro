@@ -28,6 +28,7 @@ import {
   stampConfirmationInput,
   type TravelDirection,
 } from './manual-segment-builder.ts';
+import { RIDE_ENTRY_COPY } from './ride-entry-copy.ts';
 
 export interface ManualRideComposerProps {
   readonly trackGraph: TrackGraph;
@@ -69,6 +70,7 @@ export function ManualRideComposer({
   onCancel,
 }: ManualRideComposerProps) {
   const m = JOURNEY_MESSAGES[lang].composer;
+  const quoteCopy = RIDE_ENTRY_COPY[lang];
   const isEditing = editingEntry !== null;
   const isReviewMode = initialRouteDrafts !== null && !isEditing;
 
@@ -315,6 +317,36 @@ export function ManualRideComposer({
     setValidationError(null);
   };
 
+  const setReviewFare = (key: string, raw: string, fromQuote = false) => {
+    const trimmed = raw.trim();
+    const amount = trimmed === '' ? null : /^\d+$/.test(trimmed) ? Number(trimmed) : Number.NaN;
+    setLegErrors((prev) => {
+      if (!prev[key]) {
+        return prev;
+      }
+      const next = { ...prev };
+      delete next[key];
+      return next;
+    });
+    setValidationError(null);
+    setReviewLegs((prev) =>
+      prev.map((item) =>
+        item.key === key
+          ? {
+              ...item,
+              fareInputText: raw,
+              farePaidYen: amount,
+              externalIds: {
+                ...item.externalIds,
+                'senkiro:ride-entry:payment':
+                  amount === null ? 'unknown' : fromQuote ? 'quote' : 'manual',
+              },
+            }
+          : item,
+      ),
+    );
+  };
+
   const submitReviewedRouteLegs = async () => {
     if (busy || submittingRef.current) {
       return;
@@ -352,7 +384,15 @@ export function ManualRideComposer({
         graph: trackGraph,
         rideId: templateRideId,
         travelDate,
-        leg,
+        leg:
+          leg.externalIds['senkiro:ride-entry:payment'] === 'quote' &&
+          travelDate !== initialRouteDrafts?.travelDate
+            ? {
+                ...leg,
+                farePaidYen: null,
+                externalIds: { ...leg.externalIds, 'senkiro:ride-entry:payment': 'unknown' },
+              }
+            : leg,
         timestamp: templateTimestamp,
       });
       if (!built.ok) {
@@ -489,40 +529,40 @@ export function ManualRideComposer({
                   </div>
                 ) : (
                   <div className={styles.reviewLegBody}>
+                    {leg.quotedFareYen !== undefined &&
+                    travelDate === initialRouteDrafts?.travelDate ? (
+                      <div className={styles.entryQuote}>
+                        <strong>
+                          {quoteCopy.quote} ·{' '}
+                          {new Intl.NumberFormat(lang, {
+                            style: 'currency',
+                            currency: 'JPY',
+                          }).format(leg.quotedFareYen)}
+                        </strong>
+                        <small>{travelDate}</small>
+                        <button
+                          type="button"
+                          className={styles.secondaryBtn}
+                          onClick={() => setReviewFare(leg.key, String(leg.quotedFareYen), true)}
+                        >
+                          {quoteCopy.useQuote}
+                        </button>
+                      </div>
+                    ) : null}
                     <label className={styles.inlineField}>
                       <span>{m.fareLabel}</span>
                       <input
                         type="text"
                         inputMode="numeric"
                         className={styles.input}
-                        value={leg.fareInputText}
+                        value={
+                          leg.externalIds['senkiro:ride-entry:payment'] === 'quote' &&
+                          travelDate !== initialRouteDrafts?.travelDate
+                            ? ''
+                            : leg.fareInputText
+                        }
                         placeholder={m.farePlaceholder}
-                        onChange={(e) => {
-                          const raw = e.target.value;
-                          const trimmed = raw.trim();
-                          const nextFare =
-                            trimmed === ''
-                              ? null
-                              : /^\d+$/.test(trimmed)
-                                ? Number(trimmed)
-                                : Number.NaN;
-                          setLegErrors((prev) => {
-                            if (!prev[leg.key]) {
-                              return prev;
-                            }
-                            const next = { ...prev };
-                            delete next[leg.key];
-                            return next;
-                          });
-                          setValidationError(null);
-                          setReviewLegs((prev) =>
-                            prev.map((item) =>
-                              item.key === leg.key
-                                ? { ...item, fareInputText: raw, farePaidYen: nextFare }
-                                : item,
-                            ),
-                          );
-                        }}
+                        onChange={(e) => setReviewFare(leg.key, e.target.value)}
                       />
                     </label>
                     <label className={styles.inlineField}>

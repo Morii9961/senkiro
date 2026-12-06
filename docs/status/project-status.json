@@ -2,13 +2,20 @@
   "schema_version": "1.1",
   "project_id": "senkiro.main",
   "project_name": "SENKIRO",
-  "snapshot_at": "2026-12-04T11:20:00+08:00",
+  "snapshot_at": "2026-12-06T19:36:24+08:00",
   "source": {
-    "branch": "integration/phase-3",
-    "base_main_sha": "8e9f74a",
-    "integration_sha": "a4166e5",
+    "branch": "integration/phase-3.5",
+    "base_main_sha": "a1a4eb6",
+    "integration_sha": "2e6784b81f72369843b3d993df45dc32ea7d4b01",
     "tests_rerun": true,
     "basis": [
+      "2026-12-06 合入 W2（2e6784b）后全仓 pnpm check / test / build 退出 0，27/27 个测试任务、1127 项全部通过；全量 E2E 144/144。Exit Gate 3.5 通过，13 项反馈 11 项通过、#9 #10 有条件通过。",
+      "2026-12-06 合入 W1-S3（1adb02d）与 W1-S1（b413d4d）后全仓 pnpm check / test / build 退出 0，27/27 个测试任务、1111 项全部通过；未复跑 E2E。W2 放行。",
+      "2026-12-06 合入 W1-S5（9f6358c）后全仓 pnpm check / test / build 退出 0，27/27 个测试任务、1075 项全部通过；未复跑 E2E。",
+      "2026-12-06 合入 W1-S2 R1（e7e3c5f）后全仓 pnpm check / test / build 退出 0，27/27 个测试任务、1061 项全部通过；未复跑 E2E。",
+      "2026-12-06 合入 W0-S3 R1（6c7224d）与 W1-S4（d9afcee）后全仓 pnpm check / test / build 退出 0，27/27 个测试任务、1055 项全部通过；未复跑 E2E。W1-S2 合入试跑时 data-kansai 站名覆盖计数 359≠356，退回 R1。",
+      "已改写历史署名。262 笔 SHA 对照见 docs/dispatch/mvp-revision/commit-sha-map.csv。以下验收为旧号快照，本次未复跑工程测试。",
+      "W0 两份研究已合入。候选 05f6a0d 定向复跑 188 项及三组 Chromium 专项通过，补测发现换乘恢复缺陷。Gate 3 全仓数字为历史基线。",
       "W2 be684ab 双亲合入 a4166e5。559 文件检查、14 包类型检查和构建通过；行政区几何测试首轮 5 秒超时，20 秒上限复跑通过 1037/1037。正式 E2E 143/143，含 Gate 3 的 10/3/2/2 项。入口 181.6 KiB gzip。总控复拍 28 张，三套票与海报实物四码制扫描零命中。",
       "S3 候选全仓 14 包、1037/1037 项，独立预览重拍 38 张。S2 候选 13 包、1012/1012 项，三浏览器通过，四件下载物零检出。独立指令盤当前轨道对照 Phase 3 调度记录，历史遥测截至 P2-D1 M3.1。",
       "S1 候选全仓 12/12 类型检查与构建，22/22 无缓存测试任务，94 文件、976/976 测试。Chromium 既有 SQLite/OPFS 探针 3/3。",
@@ -17,11 +24,11 @@
     ]
   },
   "reporter": {
-    "agent": "codex",
-    "note": "Phase 3 总控 P3-Coord"
+    "agent": "claude",
+    "note": "2026-12-06 Morii 决定由原 Claude 总控窗口继续。验收与退回记录见 docs/dispatch/phase-3.5/README.md 末节。"
   },
-  "stage": "phase_3_complete",
-  "summary": "Phase 3 工程 5/5，Exit Gate 3 八项通过。Web MVP 已完成，1037/1037 单测，143/143 四配置 E2E。",
+  "stage": "phase_3_5_exit_gate",
+  "summary": "验收 9/9，Exit Gate 3.5 通过：13 项反馈 11 项通过，#9 录入、#10 票面有条件通过；后续 F1–F3 不阻塞。",
   "overall_progress": null,
   "milestones": [
     {
@@ -265,10 +272,44 @@
         "docs/dispatch/phase-3/README.md"
       ],
       "human_acceptance": "done"
+    },
+    {
+      "id": "mvpr_dispatch",
+      "title": "Web MVP 体验修订需求与九份派单",
+      "status": "done",
+      "evidence_level": "repo_artifact",
+      "evidence_refs": [
+        "docs/dispatch/mvp-revision/README.md",
+        "docs/dispatch/mvp-revision/original.md"
+      ],
+      "human_acceptance": "not_required"
+    },
+    {
+      "id": "exit_gate_3_5",
+      "title": "Exit Gate 3.5：Web MVP 体验修订九单合入，13 项反馈 11 项通过、#9 #10 有条件通过（1127 项单测，E2E 144/144）",
+      "status": "done",
+      "evidence_level": "verified_test",
+      "evidence_refs": [
+        "docs/dispatch/reports/mvpr-exit.md",
+        "docs/dispatch/phase-3.5/README.md"
+      ],
+      "human_acceptance": "pending"
     }
   ],
   "blockers": [],
   "next_actions": [
+    {
+      "id": "p35_f1_museum_face",
+      "title": "F1 · 票册券面持久化（CR-1 三字段）",
+      "priority": "P1",
+      "result": "按 W2 报告 §4 冻结方案改契约版本、加 SQLite 可空列迁移、做三种备份往返，票册标题改为“纪念票收藏册”。"
+    },
+    {
+      "id": "p35_f2_f3_followups",
+      "title": "F2 录入类型可选 · F3 Atlas 镜位恢复",
+      "priority": "P2",
+      "result": "W1-S3 把 destinationStationId 改可选并删除强转；W1-S1 给 AtlasMapView 加 initialCamera / onCameraChange，窄屏站条目加动作区跳转。"
+    },
     {
       "id": "p3_handoff_limits",
       "title": "Worker 提交回执丢失后的连接恢复与海报中间站标签",
@@ -284,8 +325,8 @@
   ],
   "needs_morii": [
     {
-      "id": "refresh_personal_main",
-      "decision": "在个人 E:\\SENKIRO 检出执行 git pull --ff-only，取得 Phase 3 主线收官版本。"
+      "id": "open_mvpr_wave0",
+      "decision": "三个独立窗口分别打开 mvpr-facts、mvpr-references、mvpr-station3d，复制各自总控定稿启动词。"
     }
   ],
   "decisions": [
@@ -481,6 +522,101 @@
         "docs/dispatch/reports/p3-w2-exit-gate.md",
         "docs/dispatch/phase-3/README.md"
       ]
+    },
+    {
+      "id": "phase_3_5_open",
+      "date": "2026-12-04",
+      "by": "morii",
+      "decision": "13 项反馈独立立项，P3.5-Coord 接手九单。",
+      "refs": [
+        "docs/dispatch/phase-3.5/README.md"
+      ]
     }
-  ]
+  ],
+  "phase_3_5": {
+    "issues": 13,
+    "accepted_units": 9,
+    "wave_1_base": "a471ffe7352ff64664e348b0a02742cd4fa27baf",
+    "units": [
+      {
+        "id": "P3.5-W0-S1",
+        "title": "站点与服务事实",
+        "status": "merged",
+        "brief": "docs/dispatch/phase-3.5/p3.5-w0-s1-facts.md",
+        "merge_sha": "2e0f0890046ed5af269ccf381668f19f893c9b01",
+        "report": "docs/dispatch/reports/mvpr-facts.md"
+      },
+      {
+        "id": "P3.5-W0-S2",
+        "title": "票样、照片与官方素材",
+        "status": "merged",
+        "brief": "docs/dispatch/phase-3.5/p3.5-w0-s2-references.md",
+        "merge_sha": "f0f5632a4d1f3d75157e8c4b10ab44510744f361",
+        "report": "docs/dispatch/reports/mvpr-references.md"
+      },
+      {
+        "id": "P3.5-W0-S3",
+        "title": "站内 3D 性能与全屏",
+        "status": "merged",
+        "brief": "docs/dispatch/phase-3.5/p3.5-w0-s3-station3d.md",
+        "review": "R1 4202a5c 合入。梅田正式 Route 预填 p95 中位 23.080 ms，新宿独立十层 36.755 ms（最差 39.200 ms），三轮均达 p50 ≤25 / p95 ≤40 ms。",
+        "merge_sha": "6c7224da099baef2ca361b55b44a28c5b5876c75",
+        "report": "docs/dispatch/reports/mvpr-station3d.md"
+      },
+      {
+        "id": "P3.5-W1-S1",
+        "title": "Atlas 地图与复合体",
+        "status": "merged",
+        "brief": "docs/dispatch/phase-3.5/p3.5-w1-s1-map.md",
+        "review": "1211e84 合入（Claude 至 b269b8b，Gemini 4 Neon 自 67e123a）。两个 ODbL 底图独立输出，5 个 pmtiles 两次重建一致。",
+        "merge_sha": "b413d4de0b1d84990d32225bcc2502649f10c4f6",
+        "report": "docs/dispatch/reports/mvpr-map.md"
+      },
+      {
+        "id": "P3.5-W1-S2",
+        "title": "地图端点、规划与报价",
+        "status": "merged",
+        "brief": "docs/dispatch/phase-3.5/p3.5-w1-s2-route.md",
+        "review": "R1 3926a6b 合入：站名覆盖计数 356→359。旧 E2E 的 Tickets 跳转断言交 W2 迁移。",
+        "merge_sha": "e7e3c5ff648cff36a742fddd9854593abb0db1f4",
+        "report": "docs/dispatch/reports/mvpr-route.md"
+      },
+      {
+        "id": "P3.5-W1-S3",
+        "title": "个人乘车录入",
+        "status": "merged",
+        "brief": "docs/dispatch/phase-3.5/p3.5-w1-s3-journey.md",
+        "review": "9595b4e 合入：跨日批次前置补丁与 Atlas 联动用例 R2。",
+        "merge_sha": "1adb02d9e984ab354e144878c6c3457ee63ab88a",
+        "report": "docs/dispatch/reports/mvpr-journey.md"
+      },
+      {
+        "id": "P3.5-W1-S4",
+        "title": "票种与纪念票收藏",
+        "status": "merged",
+        "brief": "docs/dispatch/phase-3.5/p3.5-w1-s4-museum.md",
+        "review": "c4b03a4 合入（Claude M0–M2，Gemini 4 Neon M3–M5）。fareProductKind / face / partSet 持久化交 W2 随契约落地。",
+        "merge_sha": "d9afcee3c6065e1e4bdae05bb37fadcf241b0115",
+        "report": "docs/dispatch/reports/mvpr-museum.md"
+      },
+      {
+        "id": "P3.5-W1-S5",
+        "title": "车型识别与实拍图鉴",
+        "status": "merged",
+        "brief": "docs/dispatch/phase-3.5/p3.5-w1-s5-vehicles.md",
+        "review": "fd5537d 合入（Claude 至 043e3ee，Gemini 4 Neon 自 763a35d）。离屏预览单上下文空闲释放，实拍照片带完整署名。",
+        "merge_sha": "9f6358c51470053d4ba857729b9d951e7a75dc4b",
+        "report": "docs/dispatch/reports/mvpr-vehicles.md"
+      },
+      {
+        "id": "P3.5-W2",
+        "title": "全链接线与 Exit Gate 3.5",
+        "status": "merged",
+        "brief": "docs/dispatch/phase-3.5/p3.5-w2-exit.md",
+        "review": "52eaffb 合入（Claude 执行，9 笔只署 Claude）。CR-2 收入，CR-1 冻结待 F1 落地；13 项反馈 11 项通过，#9 #10 有条件通过。",
+        "merge_sha": "2e6784b81f72369843b3d993df45dc32ea7d4b01",
+        "report": "docs/dispatch/reports/mvpr-exit.md"
+      }
+    ]
+  }
 }

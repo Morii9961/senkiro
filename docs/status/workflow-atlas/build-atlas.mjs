@@ -23,14 +23,15 @@ function requireFact(value, message) {
 
 const sha = (ref) => git('rev-parse', '--verify', ref + '^{commit}');
 const snapshot = sha(git('log', '-1', '--topo-order', '--format=%H', 'HEAD', '--',
-  'docs/dispatch/phase-2/ops-workflow-atlas-brief.md', ...phaseFiles, statusFile));
+  'docs/dispatch/phase-2/ops-workflow-atlas-brief.md', ...Object.values(phaseFiles), statusFile));
 const docs = new Map();
 function document(path) {
   if (!docs.has(path)) docs.set(path, git('show', snapshot + ':' + path).replaceAll('\r\n', '\n'));
   return docs.get(path);
 }
 
-const markdown = phaseFiles.map(document);
+const markdown = Object.fromEntries(Object.entries(phaseFiles).map(([phase, path]) => [phase, document(path)]));
+const phaseKey = (id) => requireFact(id.match(/^P([\d.]+)-/)?.[1], 'Phase of ' + id);
 const status = JSON.parse(document(statusFile));
 const hashFormat = '%H%x1f%P%x1f%aI%x1f%an%x1f%s';
 function commit(line) {
@@ -174,7 +175,7 @@ function phaseUnit(phase, entry, isClosed) {
   const report = links.find(({ path }) => path.startsWith('docs/dispatch/reports/'))?.path;
   const reportText = report ? document(report) : '';
   const brief = links[0]?.path;
-  const branch = row?.branch ?? ('integration/phase-' + phase);
+  const branch = meta.branch ?? row?.branch ?? ('integration/phase-' + phase);
 
   const changes = [];
   const merges = entries.map(([ref, label, kind = 'unit']) => {
@@ -260,8 +261,8 @@ function runMetrics() {
   for (const [id, ref, source, match, options] of validationPoints) {
     const unit = byId.get(id);
     const hash = sha(ref);
-    const record = typeof source === 'number' ? null : show(source);
-    const path = phaseFiles[record ? Number(id[1]) : source];
+    const record = source in phaseFiles ? null : show(source);
+    const path = phaseFiles[record ? phaseKey(id) : source];
     const text = requireFact(record?.subject.match(match)?.input ??
       linesOf(document(path)).find((line) => match.test(line)), 'Missing validation record ' + ref);
     const unitCount = text.match(/(\d+)\/\1|(\d+) 项单测/);
@@ -272,7 +273,7 @@ function runMetrics() {
     const projects = workspacePaths(hash).map((entry) => entry.split('/')[1]);
     const metrics = {
       hash, unit: Number(requireFact(unitCount?.[1] ?? unitCount?.[2], ref + ' unit count')),
-      biome: files, packages: projects.length, e2e: browser ? [Number(browser[1]), Number(browser[2])] : null,
+      biome: files, packages: projects.length, e2e: browser ? [Number(browser[1]), Number(browser[2])] : options?.e2e ?? null,
       text, path, evidenceCommit: record?.hash ?? null,
       kind: options?.reportCheck ? '调度验收记录 · Biome 为交付自报' : '主控验收归档',
     };
@@ -284,13 +285,14 @@ function runMetrics() {
 }
 
 const points = runMetrics();
-const chronological = [
-  ...firstParent(byId.get('P0-Coord').base + '..' + sha('0f7b764') + '^2'),
-  sha('0f7b764'),
-  ...firstParent(sha('0f7b764') + '..' + sha('45156b1') + '^2'),
-  sha('45156b1'),
-  ...firstParent(sha('45156b1') + '..' + snapshot),
-];
+// Replay order: the snapshot's first-parent line, with each phase merge into main
+// preceded by the integration line it brought in.
+const mainMerges = new Set(phases.flatMap(({ gate, units }) => [
+  ...(gate ? [sha(gate)] : []),
+  ...units.flatMap(([, , , , entries]) => entries.filter(([, , kind]) => kind === 'gate').map(([ref]) => sha(ref))),
+]));
+const chronological = firstParent(byId.get('P0-Coord').base + '..' + snapshot).flatMap((hash) =>
+  mainMerges.has(hash) ? [...firstParent(hash + '^1..' + hash + '^2'), hash] : [hash]);
 const rank = new Map(chronological.map((hash, index) => [hash, index]));
 const timeline = [{
   hash: byId.get('P0-Coord').base, label: 'Monorepo 建立前', phase: 'Lab', unitId: null,
@@ -313,7 +315,7 @@ requireFact([...points.keys()].every((hash) => rank.has(hash)), 'Telemetry missi
 
 const matrix = matrixSlices.map((slice) => ({
   id: slice.id,
-  path: phaseFiles[Number(slice.id[1])],
+  path: phaseFiles[phaseKey(slice.id)],
   rows: slice.units.map((id) => {
     const unit = byId.get(id);
     const whitelist = unit.owned.join(' ').replace(/(?<=packages\/)\{([^}]+)\}\/\*\*/g,
@@ -329,7 +331,7 @@ const matrix = matrixSlices.map((slice) => ({
 }));
 
 const roadmap = linesOf(document(planFile)).flatMap((line) => {
-  const item = line.match(/^\s*P[2-5] --> P[3-6]\["Phase ([3-6]): (.+)"\]/);
+  const item = line.match(/^\s*P\d+ --> P[4-6]\["Phase ([4-6]): (.+)"\]/);
   return item ? [{ id: 'Phase ' + item[1], title: item[2], path: planFile }] : [];
 });
 const forward = {
@@ -367,8 +369,9 @@ function validate(value, hashes = new Set(), paths = new Set()) {
   return { hashes, paths };
 }
 
-requireFact(units.length === 22 && byId.size === units.length, 'Expected 22 unique dispatch units');
-requireFact(roadmap.length === 4 && rules.length === 5, 'Roadmap or protocol is incomplete');
+const expectedUnits = labs.length + phases.reduce((sum, { units }) => sum + units.length, 0);
+requireFact(units.length === expectedUnits && byId.size === units.length, 'Expected ' + expectedUnits + ' unique dispatch units');
+requireFact(roadmap.length === 3 && rules.length === 5, 'Roadmap or protocol is incomplete');
 requireFact(matrix.every((slice) => slice.rows.every((row) => Object.values(row.cells).includes('write'))), 'Missing matrix ownership');
 for (const slice of matrix) {
   for (const pkg of packages) {
@@ -376,7 +379,7 @@ for (const slice of matrix) {
       slice.id + ': duplicate write lock on ' + pkg.id);
   }
 }
-requireFact(byId.get('P2-W2').commits.length === 0 && byId.get('P2-W2').state === 'ready' && byId.get('P2-D1').state === 'merged', 'Expected M3.1 merged and Exit Gate 2 pending');
+requireFact(phases.every(({ phase }) => byId.get('P' + phase + '-W2').state === 'merged'), 'Expected every W2 merged');
 let tests = 0;
 let e2e = 0;
 let workspaces = 0;

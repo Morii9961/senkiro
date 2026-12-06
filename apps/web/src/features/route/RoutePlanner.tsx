@@ -3,31 +3,57 @@
  * place `SkId`s, the §2.8 time, sort and ticket parameters, and the plan results. The URL is
  * the single source of truth: a refresh or a shared link re-plans the same query.
  */
-import type { RoutePlanResult } from '@senkiro/contracts';
+import { type AppRegion, isSkId, type RoutePlanResult, type SkId } from '@senkiro/contracts';
 import { formatTemplate, SegmentedControl } from '@senkiro/ui-kit';
-import { type FormEvent, useEffect, useMemo, useRef, useState } from 'react';
+import {
+  type ComponentType,
+  type FormEvent,
+  type MouseEvent,
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 import { useAppSearch, useMessages, useUpdateSearch } from '../../app/hooks.ts';
 import { useShellSlots } from '../../slots/slots.tsx';
 import { useShellUi } from '../../state/ui-store.ts';
+import { type CalculatorInputs, TicketsCalculator } from '../tickets-calc/TicketsCalculator.tsx';
+import {
+  AtlasRouteMap,
+  MapEndpointPicker,
+  type RouteEndpoint,
+  type RouteMapSurfaceProps,
+} from './MapEndpointPicker.tsx';
 import { PlacePicker } from './PlacePicker.tsx';
 import { RouteResults } from './RouteResults.tsx';
 import styles from './route.module.css';
+import { ENDPOINT_COPY } from './route-endpoint-copy.ts';
 import { ROUTE_COPY, type RouteCopy } from './route-messages.ts';
 import { useRoutePlaces } from './route-places.ts';
 import {
   queryKey,
   routeQueryOf,
-  ticketTypeOf,
   timeModeOf,
   todayInJapan,
   type UrlTimeMode,
-  urlTicketOf,
 } from './route-query.ts';
 import { useRoutePlan } from './use-route-plan.ts';
 
 const DEFAULT_TIME = '09:00';
 
-export function RoutePlanner() {
+interface MapSession {
+  endpoint: RouteEndpoint;
+  region: AppRegion;
+  trigger: HTMLButtonElement;
+}
+
+export function RoutePlanner({
+  MapSurface = AtlasRouteMap,
+}: {
+  MapSurface?: ComponentType<RouteMapSurfaceProps>;
+} = {}) {
   const search = useAppSearch();
   const m = useMessages();
   const copy = ROUTE_COPY[search.lang];
@@ -35,8 +61,28 @@ export function RoutePlanner() {
   const { routeService } = useShellSlots();
   const places = useRoutePlaces(search.region);
   const fromRef = useRef<HTMLInputElement>(null);
+  const toRef = useRef<HTMLInputElement>(null);
+  const mapHeading = useId();
+  const activeMap = useRef<MapSession | null>(null);
+  const [map, setMap] = useState<MapSession | null>(null);
+  const [draftReset, setDraftReset] = useState({ from: 0, to: 0 });
+  const endpointCopy = ENDPOINT_COPY[search.lang];
+  const mapSession = map?.region === search.region ? map : null;
   const focusRequested = useShellUi((state) => state.routeFocusRequested);
   const requestRouteFocus = useShellUi((state) => state.requestRouteFocus);
+  const calcHeading = useId();
+  const calcTrigger = useRef<HTMLButtonElement>(null);
+  const [calculator, setCalculator] = useState<{ seed: CalculatorInputs } | null>(null);
+  useLayoutEffect(() => {
+    if (calculator !== null) {
+      document.getElementById(calcHeading)?.focus();
+    }
+  }, [calculator, calcHeading]);
+  const openCalculator = (seed: CalculatorInputs) => setCalculator({ seed });
+  const closeCalculator = () => {
+    setCalculator(null);
+    calcTrigger.current?.focus();
+  };
   const [nonce, setNonce] = useState(0);
   const today = useMemo(() => todayInJapan(), []);
   const connected = routeService?.regions.includes(search.region) === true;
@@ -50,6 +96,76 @@ export function RoutePlanner() {
       requestRouteFocus(false);
     }
   }, [focusRequested, requestRouteFocus]);
+
+  useLayoutEffect(() => {
+    if (mapSession !== null) {
+      document.getElementById(mapHeading)?.focus();
+    }
+  }, [mapSession, mapHeading]);
+
+  useEffect(() => {
+    if (map === null) {
+      return undefined;
+    }
+    if (mapSession === null) {
+      activeMap.current = null;
+      setMap(null);
+      return undefined;
+    }
+    const onEscape = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') {
+        return;
+      }
+      event.preventDefault();
+      event.stopPropagation();
+      activeMap.current = null;
+      setMap(null);
+      map.trigger.focus();
+    };
+    window.addEventListener('keydown', onEscape, true);
+    return () => window.removeEventListener('keydown', onEscape, true);
+  }, [map, mapSession]);
+
+  const finishMap = (session: MapSession, station?: SkId<'station'>) => {
+    if (activeMap.current !== session) {
+      return;
+    }
+    activeMap.current = null;
+    setMap(null);
+    if (station === undefined) {
+      session.trigger.focus();
+      return;
+    }
+    const { endpoint } = session;
+    setDraftReset((current) => ({ ...current, [endpoint]: current[endpoint] + 1 }));
+    if (search[endpoint] !== station) {
+      update({ [endpoint]: station, plan: undefined });
+    }
+    (endpoint === 'from' ? fromRef : toRef).current?.focus();
+  };
+
+  const mapAction = (endpoint: RouteEndpoint) => (
+    <button
+      type="button"
+      className={styles.linkButton}
+      data-map-start={endpoint}
+      aria-expanded={mapSession?.endpoint === endpoint}
+      onClick={(event: MouseEvent<HTMLButtonElement>) => {
+        if (mapSession?.endpoint === endpoint) {
+          finishMap(mapSession);
+          return;
+        }
+        const session = { endpoint, region: search.region, trigger: event.currentTarget };
+        activeMap.current = session;
+        setMap(session);
+      }}
+    >
+      {endpointCopy[endpoint]}
+    </button>
+  );
+
+  const near =
+    mapSession?.endpoint === 'to' ? (search.to ?? search.from) : (search.from ?? search.to);
 
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -83,6 +199,8 @@ export function RoutePlanner() {
             lang={search.lang}
             copy={copy}
             inputRef={fromRef}
+            resetDraft={draftReset.from}
+            mapAction={mapAction('from')}
           />
           <button
             type="button"
@@ -90,7 +208,11 @@ export function RoutePlanner() {
             aria-label={m.search.swap}
             title={m.search.swap}
             disabled={search.from === undefined && search.to === undefined}
-            onClick={() => update({ from: search.to, to: search.from, plan: undefined })}
+            onClick={() => {
+              activeMap.current = null;
+              setMap(null);
+              update({ from: search.to, to: search.from, plan: undefined });
+            }}
           >
             <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
               <path
@@ -112,8 +234,33 @@ export function RoutePlanner() {
             places={places}
             lang={search.lang}
             copy={copy}
+            inputRef={toRef}
+            resetDraft={draftReset.to}
+            mapAction={mapAction('to')}
           />
         </div>
+        {mapSession === null ? null : (
+          <MapEndpointPicker
+            key={mapSession.endpoint}
+            Surface={MapSurface}
+            surface={{
+              endpoint: mapSession.endpoint,
+              region: search.region,
+              theme: search.theme,
+              lang: search.lang,
+              near: isSkId(near, 'station') ? near : undefined,
+              label: endpointCopy[mapSession.endpoint],
+              loadingLabel: endpointCopy.loading,
+              unavailableLabel: endpointCopy.unavailable,
+              onCancel: () => finishMap(mapSession),
+            }}
+            places={places}
+            copy={copy}
+            endpointCopy={endpointCopy}
+            onConfirm={(station) => finishMap(mapSession, station)}
+            headingId={mapHeading}
+          />
+        )}
         <div className={styles.when}>
           <label className={styles.smallField}>
             <span className={styles.fieldLabel}>{copy.form.date}</span>
@@ -157,21 +304,6 @@ export function RoutePlanner() {
               }
             />
           </label>
-          <div className={styles.smallField}>
-            <span className={styles.fieldLabel}>{copy.form.ticket}</span>
-            <SegmentedControl
-              label={copy.form.ticket}
-              size="sm"
-              value={ticketTypeOf(search.ticket)}
-              options={[
-                { value: 'ic_card', label: copy.form.tickets.ic },
-                { value: 'ordinary_paper', label: copy.form.tickets.paper },
-              ]}
-              onValueChange={(ticketType) =>
-                update({ ticket: urlTicketOf(ticketType), plan: undefined })
-              }
-            />
-          </div>
         </div>
         <div className={styles.formActions}>
           <button
@@ -183,6 +315,32 @@ export function RoutePlanner() {
           </button>
         </div>
       </form>
+      <button
+        ref={calcTrigger}
+        type="button"
+        className={styles.button}
+        aria-expanded={calculator !== null}
+        onClick={() => {
+          if (calculator !== null) {
+            closeCalculator();
+          } else {
+            openCalculator({ from: search.from, to: search.to, date: search.date });
+          }
+        }}
+      >
+        {copy.tickets.heading}
+      </button>
+      {calculator === null ? null : (
+        <section className={styles.pickPane} data-route-calculator="" aria-labelledby={calcHeading}>
+          <h3 id={calcHeading} tabIndex={-1} className={styles.srOnly}>
+            {copy.tickets.heading}
+          </h3>
+          <TicketsCalculator key={JSON.stringify(calculator.seed)} seed={calculator.seed} />
+          <button type="button" className={styles.button} onClick={closeCalculator}>
+            {copy.state.dismiss}
+          </button>
+        </section>
+      )}
       <PlannerBody
         copy={copy}
         connected={connected}
@@ -191,7 +349,7 @@ export function RoutePlanner() {
         samePlace={query !== null && search.from === search.to}
         plan={plan}
         planKey={queryKey(query)}
-        today={today}
+        onOpenCalculator={openCalculator}
       />
     </div>
   );
@@ -206,7 +364,7 @@ interface PlannerBodyProps {
   plan: ReturnType<typeof useRoutePlan>;
   /** Key of the query on screen; a result for an older query is never shown. */
   planKey: string;
-  today: string;
+  onOpenCalculator: (seed: CalculatorInputs) => void;
 }
 
 function PlannerBody({
@@ -217,7 +375,7 @@ function PlannerBody({
   samePlace,
   plan,
   planKey,
-  today,
+  onOpenCalculator,
 }: PlannerBodyProps) {
   const { routeService } = useShellSlots();
   if (!connected) {
@@ -257,17 +415,17 @@ function PlannerBody({
       </p>
     );
   }
-  return <PlanOutcome result={plan.result} copy={copy} today={today} />;
+  return <PlanOutcome result={plan.result} copy={copy} onOpenCalculator={onOpenCalculator} />;
 }
 
 function PlanOutcome({
   result,
   copy,
-  today,
+  onOpenCalculator,
 }: {
   result: RoutePlanResult;
   copy: RouteCopy;
-  today: string;
+  onOpenCalculator: (seed: CalculatorInputs) => void;
 }) {
   if (result.status !== 'OK' || result.itineraries.length === 0) {
     const status = result.status === 'OK' ? 'NO_ROUTE' : result.status;
@@ -280,5 +438,5 @@ function PlanOutcome({
       </div>
     );
   }
-  return <RouteResults result={result} today={today} />;
+  return <RouteResults result={result} onOpenCalculator={onOpenCalculator} />;
 }

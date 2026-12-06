@@ -65,8 +65,8 @@ async function checkGeometry(page) {
       cutout.y + cutout.height >= box.y + box.height))) {
       findings.push('CTC bridges are missing label clearance');
     }
-    if (svg.querySelectorAll('.svg-gate').length !== 3 || svg.querySelectorAll('.svg-base').length !== 6 ||
-      svg.querySelectorAll('.svg-migration').length !== 3 || height > 364) {
+    if (svg.querySelectorAll('.svg-gate').length !== 5 || svg.querySelectorAll('.svg-base').length !== 10 ||
+      svg.querySelectorAll('.svg-migration').length !== 3 || height > 481) {
       findings.push('Lab joins, double mainline, phase signals or chart height regressed');
     }
     for (const pair of svg.querySelectorAll('.svg-migration')) {
@@ -94,7 +94,11 @@ try {
   assert.equal(await theme(desktop), 'dark');
   assert.deepEqual(await desktop.locator('#atlas-data').evaluate((node) => JSON.parse(node.textContent)), data);
   await checkGeometry(desktop);
-  assert.ok((await desktop.locator('.telemetry').boundingBox()).y < 900);
+  // The current-dispatch header above the chart pushes telemetry below the first screen;
+  // keep it directly under the run diagram instead.
+  const chartBox = await desktop.locator('svg[aria-label="全周期多轨列车运行图"]').boundingBox();
+  const telemetryBox = await desktop.locator('.telemetry').boundingBox();
+  assert.ok(telemetryBox.y > chartBox.y + chartBox.height && telemetryBox.y < chartBox.y + chartBox.height + 200);
   assert.deepEqual(await desktop.locator('#global-metrics b').allTextContents(),
     [data.units.length, data.kpis.commits, data.kpis.merges, data.kpis.relays, latestVitest, recordedE2E].map(String));
   await screenshot(desktop, 'desktop-dark');
@@ -112,7 +116,7 @@ try {
   await focused.locator('.svg-hit').hover();
   const tooltip = desktop.locator('#train-tooltip');
   assert.equal(await tooltip.isVisible(), true);
-  assert.match(await tooltip.innerText(), /P2-D1.*Codex.*Gemini.*0d15691.*点击打开行路卡/s);
+  assert.match(await tooltip.innerText(), /P2-D1.*Codex.*Gemini.*5058e7b.*点击打开行路卡/s);
   const tipBox = await tooltip.boundingBox();
   const frameBox = await desktop.locator('.diagram-frame').boundingBox();
   assert.ok(tipBox.x >= frameBox.x && tipBox.y >= frameBox.y &&
@@ -152,6 +156,8 @@ try {
   }
   const spliced = data.units.find((unit) => unit.id === 'P2-D1').merges[0];
   const turnout = desktop.locator('[data-merge="' + spliced.hash + '"]');
+  // Park the pointer so a focus scroll cannot re-hover the last clicked train.
+  await desktop.mouse.move(0, 0);
   await turnout.focus();
   assert.equal(await tooltip.isVisible(), true);
   assert.match(await tooltip.innerText(), new RegExp(spliced.hash.slice(0, 7)));
@@ -163,7 +169,7 @@ try {
   await desktop.locator('#crew').selectOption('relay');
   assert.ok(await desktop.locator('.svg-unit.is-match[data-unit="P2-D1"]').count());
   await desktop.locator('#crew').selectOption('');
-  await desktop.locator('#search').fill('c9f4f67');
+  await desktop.locator('#search').fill('0430c75');
   assert.ok(await desktop.locator('.svg-unit.is-match[data-unit="P2-S2"]').count());
   await desktop.locator('#search').fill('');
   await desktop.locator('[data-phase="P1"]').click();
@@ -172,7 +178,7 @@ try {
   assert.equal(await desktop.locator('#zoom-value').textContent(), '120%');
   await desktop.locator('#zoom-out').click();
   await desktop.locator('[data-phase="future"]').click();
-  assert.equal(await desktop.locator('#roadmap li').count(), 8);
+  assert.equal(await desktop.locator('#roadmap li').count(), data.forward.roadmap.length + data.forward.hooks.length);
   await desktop.locator('[data-phase="all"]').click();
 
   await desktop.locator('[data-view="matrix"]').click();
@@ -209,8 +215,9 @@ try {
   const slider = desktop.locator('#replay');
   await slider.scrollIntoViewIfNeeded();
   assert.equal(await desktop.locator('[data-metric="vitest"]').textContent(), String(latestVitest));
-  assert.equal(await desktop.locator('[data-metric="packages"]').textContent(), '11');
-  assert.equal(await desktop.locator('.e2e-label').count(), 4);
+  assert.equal(await desktop.locator('[data-metric="packages"]').textContent(), String(data.packages.length));
+  assert.equal(await desktop.locator('.e2e-label').count(), data.timeline.map((event) => event.validation?.e2e?.[0]).filter(Boolean)
+    .filter((count, i, all) => i === 0 || count > all[i - 1]).length);
   const track = await slider.boundingBox();
   await desktop.mouse.move(track.x + track.width - 8, track.y + track.height / 2);
   await desktop.mouse.down();
@@ -223,7 +230,7 @@ try {
   await slider.press('End');
   assert.equal(await desktop.locator('[data-metric="vitest"]').textContent(), String(latestVitest));
   assert.equal(await desktop.locator('[data-metric="e2e"]').textContent(), recordedE2E);
-  assert.equal(await desktop.locator('#replay-packages button').count(), 11);
+  assert.equal(await desktop.locator('#replay-packages button').count(), data.packages.length);
   await desktop.locator('.telemetry').scrollIntoViewIfNeeded();
   await screenshot(desktop, 'desktop-telemetry');
 
@@ -268,7 +275,7 @@ try {
 
   assert.deepEqual(errors, []);
   assert.deepEqual(remoteRequests, []);
-  console.log('Chromium file:// offline: 22 labels, 4 unit drawers, 1 turnout, filters, 4 matrices, protocol, clipboard, timed and reduced-motion replay, zero collisions and 11 screenshots.');
+  console.log('Chromium file:// offline: ' + data.units.length + ' labels, 4 unit drawers, 1 turnout, filters, 4 matrices, protocol, clipboard, timed and reduced-motion replay, zero collisions and 11 screenshots.');
   console.log(output);
 } finally {
   await browser.close();

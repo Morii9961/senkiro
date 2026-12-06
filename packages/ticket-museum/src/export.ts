@@ -1,6 +1,7 @@
 import { ContractViolationError } from '@senkiro/contracts';
 import type { TicketRenderOptions } from './guard.ts';
-import { renderPosterSvg } from './render-poster.ts';
+import { renderTicketFaceSvg } from './render-face.ts';
+import { renderPosterSvg, renderPosterWithFaceSvg } from './render-poster.ts';
 import { type RenderedSvgArtifact, renderTicketSvg } from './render-ticket.ts';
 import { assertSealedArtifact } from './sealed-artifact.ts';
 
@@ -127,6 +128,44 @@ export async function exportPosterPng(
   exportOptions?: PngExportOptions,
 ): Promise<RasterizedPngResult> {
   return rasterizeSvgToPng(renderPosterSvg(rawInput, rawOptions), exportOptions);
+}
+
+/** Product-specific face → sealed SVG Blob (fixed render entry only). */
+export function exportTicketFaceSvg(
+  rawTicket: unknown,
+  rawFace: unknown,
+  rawOptions: TicketRenderOptions,
+): Blob {
+  return createSvgBlob(renderTicketFaceSvg(rawTicket, rawFace, rawOptions));
+}
+
+/** Product-specific face → sealed high-DPI PNG (fixed render entry only). */
+export async function exportTicketFacePng(
+  rawTicket: unknown,
+  rawFace: unknown,
+  rawOptions: TicketRenderOptions,
+  exportOptions?: PngExportOptions,
+): Promise<RasterizedPngResult> {
+  return rasterizeSvgToPng(renderTicketFaceSvg(rawTicket, rawFace, rawOptions), exportOptions);
+}
+
+/** Poster with the ticket drawn by its product face → sealed SVG Blob. */
+export function exportPosterWithFaceSvg(
+  rawInput: unknown,
+  rawFace: unknown,
+  rawOptions: TicketRenderOptions,
+): Blob {
+  return createSvgBlob(renderPosterWithFaceSvg(rawInput, rawFace, rawOptions));
+}
+
+/** Poster with the ticket drawn by its product face → sealed high-DPI PNG. */
+export async function exportPosterWithFacePng(
+  rawInput: unknown,
+  rawFace: unknown,
+  rawOptions: TicketRenderOptions,
+  exportOptions?: PngExportOptions,
+): Promise<RasterizedPngResult> {
+  return rasterizeSvgToPng(renderPosterWithFaceSvg(rawInput, rawFace, rawOptions), exportOptions);
 }
 
 export function downloadBlob(blob: Blob, filename: string): void {

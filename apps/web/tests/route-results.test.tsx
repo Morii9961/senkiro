@@ -23,7 +23,7 @@ const param = (searchStr: string, key: string) => new URLSearchParams(searchStr)
 
 async function openPlan(url = PLAN_URL) {
   const app = await renderApp(url, slots());
-  const dialog = await screen.findByRole('dialog', { name: 'SENKIRO Route' });
+  const dialog = await screen.findByRole('main', { name: 'SENKIRO Route' });
   await waitFor(() =>
     expect(dialog.querySelectorAll('article[data-itinerary-id]')).toHaveLength(4),
   );
@@ -89,12 +89,19 @@ describe('itinerary comparison', () => {
     const detail = dialog.querySelector<HTMLElement>(`[data-itinerary-detail="${IDS.jrSubway}"]`);
     expect(detail).not.toBeNull();
     const view = within(detail as HTMLElement);
+    expect(detail?.previousElementSibling).toBe(card(dialog, IDS.jrSubway));
+    expect(view.getByRole('heading', { level: 3 })).toHaveFocus();
     expect(view.getByText('新快速')).toBeInTheDocument();
     expect(detail).toHaveTextContent('约 29 分（每 15 分一班）');
     expect(detail).toHaveTextContent('换乘预留约 11 分（估算，非实测步行时间）');
     expect(detail).toHaveTextContent('过闸 2 次');
     expect(detail?.textContent ?? '').not.toMatch(CLOCK_TIME);
     expect(view.getByRole('button', { name: copy.leg.openTour })).toBeInTheDocument();
+    await user.click(view.getByRole('button', { name: copy.card.collapse }));
+    await waitFor(() => expect(param(searchStr(), 'plan')).toBeNull());
+    expect(
+      within(card(dialog, IDS.jrSubway)).getByRole('button', { name: copy.card.expand }),
+    ).toHaveFocus();
   });
 
   it('clears a remembered itinerary that is no longer in the result', async () => {
@@ -180,35 +187,110 @@ describe('itinerary comparison', () => {
     expect(param(searchStr(), 'plan')).toBe(IDS.jrSubway);
   });
 
-  it('jumps to the fare calculator with the itinerary stations', async () => {
+  it('opens the Route fare calculator with itinerary stations and preserves the plan', async () => {
     const user = userEvent.setup();
     const { dialog, searchStr } = await openPlan(`${PLAN_URL}&plan=${IDS.hankyu}`);
     await user.click(await within(dialog).findByRole('button', { name: copy.fare.openCalculator }));
-    await waitFor(() => expect(param(searchStr(), 'module')).toBe('tickets'));
-    expect(param(searchStr(), 'from')).toBe(STATIONS.hankyuUmeda);
-    expect(param(searchStr(), 'to')).toBe(STATIONS.kawaramachi);
+    const calculator = await screen.findByRole('region', { name: copy.tickets.heading });
+    const total = calculator.querySelector('[data-end="to"] input');
+    await waitFor(() => expect(total).toHaveAttribute('data-place-id', STATIONS.kawaramachi));
+    // The atlas fixture omits Osaka-Umeda. A successful exact-pair quote proves that
+    // the omitted station's identity was still prefilled, without rewriting the route.
+    await waitFor(() =>
+      expect(calculator.querySelector('[data-fare-total]')).toHaveAttribute(
+        'data-fare-total',
+        '410',
+      ),
+    );
+    expect(param(searchStr(), 'module')).toBe('route');
+    expect(param(searchStr(), 'from')).toBe(AREAS.umeda);
+    expect(param(searchStr(), 'to')).toBe(AREAS.shijo);
+    expect(param(searchStr(), 'plan')).toBe(IDS.hankyu);
   });
 });
 
+/**
+ * P3.5-W2: an old `module=tickets` link opens Route with the ordinary-fare lookup seeded
+ * from the link; the planner below it may show its own demo note.
+ */
+async function findLegacyFares(): Promise<HTMLElement> {
+  const page = await screen.findByRole('main', { name: 'SENKIRO Route' });
+  return waitFor(() => {
+    const section = page.querySelector<HTMLElement>('[data-legacy-fares]');
+    if (section === null) {
+      throw new Error('legacy fare lookup not rendered yet');
+    }
+    return section;
+  });
+}
+
 describe('Tickets fare calculator', () => {
-  it('quotes two stations and re-quotes with an add-on', async () => {
+  it('quotes both media and abbreviates an equal fare on the old Tickets link', async () => {
     const user = userEvent.setup();
     await renderApp(
       `/?module=tickets&from=${STATIONS.hankyuUmeda}&to=${STATIONS.kawaramachi}`,
       slots(),
     );
-    const dialog = await screen.findByRole('dialog', { name: 'SENKIRO Tickets' });
+    const dialog = await findLegacyFares();
     // The calculator is a lazy chunk: wait for it before querying.
     expect(await within(dialog).findByRole('note')).toHaveTextContent(copy.state.demoBanner);
     const total = () => dialog.querySelector('[data-tickets-calc] [data-fare-total]');
     await waitFor(() => expect(total()).toHaveTextContent('410 日元'));
-    await user.selectOptions(
-      within(dialog).getByRole('combobox', { name: copy.tickets.surcharge }),
-      'privace',
+    expect(dialog.querySelector('[data-ticket-comparison="same"]')).toHaveTextContent(
+      'IC 卡 / 纸质车票同价',
     );
-    await waitFor(() => expect(total()).toHaveTextContent('910 日元'));
+    expect(dialog.querySelectorAll('[data-fare-total]')).toHaveLength(1);
     await user.click(within(dialog).getByRole('button', { name: copy.fare.expandAll }));
-    expect(dialog).toHaveTextContent('条文 Demo §6');
+    expect(
+      within(dialog).getAllByRole('link', { name: copy.fare.official }).length,
+    ).toBeGreaterThan(0);
+  });
+
+  it('keeps unequal totals selectable on the same route and identifies demo evidence', async () => {
+    const solution = slots();
+    const base = scenarioRouteService(DEMO_ROUTE_SCENARIO);
+    const changed: ShellSlots = {
+      ...solution,
+      routeService: {
+        ...base,
+        quote(request) {
+          const call = base.quote(request);
+          return {
+            ...call,
+            result: call.result.then((quote) => {
+              if (quote.status !== 'OK' || request.ticketType !== 'ordinary_paper') {
+                return quote;
+              }
+              return {
+                ...quote,
+                totalAmountYen: quote.totalAmountYen + 10,
+                breakdown: quote.breakdown.map((part, index) =>
+                  index === 0 ? { ...part, amountYen: (part.amountYen ?? 0) + 10 } : part,
+                ),
+              };
+            }),
+          };
+        },
+      },
+    };
+    const user = userEvent.setup();
+    await renderApp(
+      `/?module=tickets&from=${STATIONS.hankyuUmeda}&to=${STATIONS.kawaramachi}`,
+      changed,
+    );
+    const dialog = await findLegacyFares();
+    await waitFor(() =>
+      expect(
+        dialog.querySelector('[data-ticket-method="ic_card"] [data-fare-total]'),
+      ).toHaveTextContent('410 日元'),
+    );
+    expect(
+      dialog.querySelector('[data-ticket-method="ordinary_paper"] [data-fare-total]'),
+    ).toHaveTextContent('420 日元');
+    const paper = within(dialog).getByRole('radio', { name: copy.form.tickets.paper });
+    await user.click(paper);
+    expect(paper).toBeChecked();
+    expect(within(dialog).getByRole('note')).toHaveTextContent(copy.state.demoBanner);
   });
 
   it('shows an unpriced quote without any amount, and refuses a non-station place', async () => {
@@ -216,7 +298,7 @@ describe('Tickets fare calculator', () => {
       `/?module=tickets&from=${STATIONS.keihanYodoyabashi}&to=${STATIONS.gionShijo}`,
       slots(),
     );
-    const dialog = await screen.findByRole('dialog', { name: 'SENKIRO Tickets' });
+    const dialog = await findLegacyFares();
     await waitFor(() =>
       expect(dialog.querySelector('[data-quote-status="MISSING_DATA"]')).not.toBeNull(),
     );
@@ -226,14 +308,14 @@ describe('Tickets fare calculator', () => {
 
   it('asks for stations when the URL names an area', async () => {
     await renderApp(`/?module=tickets&from=${AREAS.umeda}&to=${STATIONS.gionShijo}`, slots());
-    const dialog = await screen.findByRole('dialog', { name: 'SENKIRO Tickets' });
+    const dialog = await findLegacyFares();
     expect(await within(dialog).findByText(copy.tickets.needStations)).toBeInTheDocument();
     expect(dialog).toHaveTextContent(copy.picker.stationOnly);
   });
 
   it('says the engine is not connected without a route service', async () => {
     await renderApp('/?module=tickets', { atlasDataSource: KANSAI_FIXTURE_PROVIDER });
-    const dialog = await screen.findByRole('dialog', { name: 'SENKIRO Tickets' });
+    const dialog = await findLegacyFares();
     await waitFor(() => expect(dialog).toHaveTextContent(copy.state.engineMissing));
   });
 });

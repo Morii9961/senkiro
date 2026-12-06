@@ -1,14 +1,16 @@
 import { mkdir, readFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
-import { expect, type Page } from '@playwright/test';
+import { expect, type Locator, type Page } from '@playwright/test';
 import type { CommemorativeTemplateId, JourneyBackupFormat } from '@senkiro/contracts';
 import { ATLAS_JOURNEY_MESSAGES } from '../../src/features/atlas/journey/atlas-journey-messages.ts';
 import { JOURNEY_MESSAGES } from '../../src/features/journey/journey-messages.ts';
+import { RIDE_ENTRY_COPY } from '../../src/features/journey/ride-entry-copy.ts';
 import { MUSEUM_MESSAGES } from '../../src/features/tickets-museum/museum-messages.ts';
 import { JOURNEY_WEB } from '../../src/i18n/journey-web.ts';
 import { directCards, keihan, openDetail, planRoute, station } from './exit-gate-2-cases.ts';
 
 export const journey = JOURNEY_MESSAGES['zh-CN'];
+export const entry = RIDE_ENTRY_COPY['zh-CN'];
 export const museum = MUSEUM_MESSAGES['zh-CN'];
 export const nav = JOURNEY_WEB['zh-CN'];
 export const atlas = ATLAS_JOURNEY_MESSAGES['zh-CN'];
@@ -55,10 +57,54 @@ export async function recordRoute(page: Page) {
 }
 
 export async function confirmRide(page: Page) {
-  await page.getByRole('button', { name: journey.composer.confirmSave, exact: true }).click();
+  // The Route draft review keeps its own button; station entry (W1-S3) has one or two legs.
+  const names = [journey.composer.confirmSave, entry.confirmOne, entry.confirmTwo];
+  await page
+    .getByRole('button', { name: new RegExp(`^(${names.join('|')})$`) })
+    .first()
+    .click();
   await expect(page.locator('[data-manual-composer]')).toHaveCount(0);
 }
 
+/**
+ * First published segment of each line the gates record by station entry (P3.5-W1-S3
+ * replaced the segment checkboxes): Kansai graph IDs, boarding then alighting station.
+ */
+export const FIRST_SEGMENT: Readonly<Record<string, readonly [string, string]>> = {
+  'sk:line:kansai:jr-west-kyoto': [
+    'sk:station:kansai:jr-west-ksj-006096',
+    'sk:station:kansai:jr-west-ksj-006152',
+  ],
+  'sk:line:kansai:osaka-metro-yotsubashi': [
+    'sk:station:kansai:osaka-metro-ksj-007143',
+    'sk:station:kansai:osaka-metro-ksj-007195',
+  ],
+};
+
+async function pickEntry(scope: Locator, label: string, query: string) {
+  const input = scope.getByRole('combobox', { name: label, exact: true });
+  await input.fill(query);
+  await input.press('Enter');
+}
+
+/** Station entry (W1-S3): line, boarding and alighting station, then the ride date. */
+export async function enterRide(page: Page, line = trackLine, reverse = false) {
+  const composer = page.locator('[data-ride-entry]');
+  await expect(composer).toBeVisible();
+  const segment = FIRST_SEGMENT[line];
+  if (segment === undefined) {
+    throw new Error(`no first segment recorded for ${line}`);
+  }
+  const [from, to] = reverse ? [segment[1], segment[0]] : segment;
+  await pickEntry(composer, entry.scope, line);
+  await pickEntry(composer, entry.board, from);
+  await pickEntry(composer, entry.alight, to);
+  await composer.locator('[data-ride-entry-leg]').first().getByLabel(entry.editDate).fill(date);
+  await expect(composer.locator('[data-ride-entry-route]')).toBeVisible();
+  return composer;
+}
+
+/** The segment-based composer still used to backfill a Route draft. */
 export async function openManual(page: Page, line = trackLine) {
   const composer = page.locator('[data-manual-composer]');
   await composer.getByLabel(journey.composer.lineLabel).selectOption(line);

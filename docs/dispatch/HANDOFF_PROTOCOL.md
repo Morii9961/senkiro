@@ -29,10 +29,20 @@
 2. **契约变更申请走报告通道**：若实现中发现 `packages/contracts` 缺少字段或根 `package.json` 需要增补共享依赖，**不得擅自修改**，必须写入交接报告 `docs/dispatch/reports/<session-id>.md` 的 `## Contract Requests` 小节并停下，交由主控统一升级契约并合入 `integration/phase-X` 后再 `git merge integration/phase-X`。
 3. **只读读取历史 Lab 基准**：迁入 Lab A/B/C 资产时，仅使用 `git show <lab-branch>:<path>` 只读查看或复制提取至正式 `packages/*`；**严禁切分支、严禁修改 `labs/` 或 `labs/_worktrees/*` 内任何文件**。
 4. **Zero-Codegen（零代码生成）红线**：禁止引入需要生成临时源码文件才能通过 `typecheck` 的工具链（如 GraphQL/Prisma/路由文件生成器）；所有依赖安装后必须直接通过 `pnpm check && pnpm build && pnpm test`。
-5. **统一 Git 提交署名**：每次里程碑 `git commit` 必须保留清晰的提交信息，并在末尾附带项目规定的 Trailer（若所在工具要求标注自身 Co-authored-by 可并列附带）：
-   ```text
-   Co-authored-by: gemini-code-assist[bot] <176961590+gemini-code-assist[bot]@users.noreply.github.com>
-   ```
+5. **按实际执行者署名（全局规则）**。谁实质做了这笔提交就署谁：Codex 做的写 Codex，Gemini 做的写 Gemini，Claude 做的写 Claude。Morii 于 2026-12-05 撤销统一加署 Gemini，2026-12-06 重申本条为项目全局规则。本条覆盖旧派单、旧工作树、历史指南、交接报告和已复制启动词中的一切署名写法。保留 Git 的作者和提交者身份。共同作者行放在正文后空一行，每位实际参与者一行。只做派单、复核或原样合并他人提交（纯 `--no-ff` 合并）时不加共同作者。素材许可和来源署名另按原要求执行。
+
+   | 实际执行者 | 共同作者行（原样复制） |
+   | --- | --- |
+   | Codex：Sol 工程窗口、Terra/Luna 资料窗口、Codex 总控 | `Co-authored-by: Codex <267193182+codex@users.noreply.github.com>` |
+   | Gemini：Gemini 4 Neon 等 Gemini 窗口 | `Co-authored-by: gemini-code-assist[bot] <176961590+gemini-code-assist[bot]@users.noreply.github.com>` |
+   | Claude：按窗口实际模型填写型号 | `Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>`（Sonnet 等其他型号改型号名） |
+
+   **写启动词、返修词、接手词和交接书时必须做到：**
+   - 写明接手窗口的执行者，并原样给出上表中对应的那一行。不得写「用你自己经核实的身份」之类要接手方自行判断的表述，不得残留其他执行者的署名行。
+   - 换手时（例如 Claude 窗口交给 Gemini 窗口）写明：交出方已有提交保留原署名；接手后的新提交只署接手者，不复制交出方的行，也不改写交出方的提交。
+   - 一笔提交确有多方实质参与时，每方一行；不能确认某方参与就不写，并在报告中说明。
+   - 工具可能自动附加自身署名（例如 Claude Code 默认加 Claude 行）。纯合并或替他人提交时，删掉不属于实际执行者的行。每次提交后用 `git log -1 --format=%(trailers)` 检查。
+   - 总控验收时逐笔核对共同作者行与报告的 Model Used、实际贡献及窗口记录。不一致时退回原窗口，在推送前改正提交信息，不合入署名错误的候选。
 
 ---
 

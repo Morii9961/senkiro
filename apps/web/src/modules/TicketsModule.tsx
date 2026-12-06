@@ -1,50 +1,11 @@
-import { lazy, Suspense } from 'react';
-import { useAppSearch, useMessages, useUpdateSearch } from '../app/hooks.ts';
-import { JOURNEY_WEB } from '../i18n/journey-web.ts';
-import styles from './modules.module.css';
+import { Navigate } from '@tanstack/react-router';
+import { parseWebSearch } from '../app/search.ts';
 
-const TicketsCalculator = lazy(() =>
-  import('../features/tickets-calc/TicketsCalculator.tsx').then((m) => ({
-    default: m.TicketsCalculator,
-  })),
-);
-const WebJourneyViews = lazy(() =>
-  import('../features/journey/WebJourneyViews.tsx').then(({ WebJourneyViews }) => ({
-    default: WebJourneyViews,
-  })),
-);
-
+/**
+ * `module=tickets` survives only in old links (P3.5-W2): fares moved to Route and the
+ * Ticket Museum to Journey. The router rewrites such links before render; should a
+ * component still navigate here, this forwards it the same way.
+ */
 export function TicketsModule() {
-  const { lang, region, view } = useAppSearch();
-  const m = useMessages();
-  const copy = JOURNEY_WEB[lang];
-  const update = useUpdateSearch();
-  const museum = view === 'museum';
-  return (
-    <div className={styles.stack}>
-      {region === 'kansai' ? (
-        <div className={styles.actions}>
-          <button
-            type="button"
-            className={styles.button}
-            onClick={() => update({ view: museum ? undefined : 'museum' })}
-          >
-            {museum ? copy.fares : copy.museum}
-          </button>
-          {museum ? (
-            <button
-              type="button"
-              className={styles.button}
-              onClick={() => update({ module: 'atlas', view: 'footprint' })}
-            >
-              {copy.footprint}
-            </button>
-          ) : null}
-        </div>
-      ) : null}
-      <Suspense fallback={<p className={styles.notice}>{m.hubs.loading}</p>}>
-        {museum ? <WebJourneyViews /> : <TicketsCalculator />}
-      </Suspense>
-    </div>
-  );
+  return <Navigate to="/" search={(prev) => parseWebSearch({ ...prev })} replace />;
 }

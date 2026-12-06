@@ -116,7 +116,8 @@ flowchart LR
     P0["Phase 0: Lab 归档与 Alpha Monorepo 筑基"] --> P1["Phase 1: 京阪神数据脊梁与双尺度 Atlas"]
     P1 --> P2["Phase 2: 多社可解释换乘与关西票价闭环"]
     P2 --> P3["Phase 3: 同构 SQLite 足迹制霸与纪念车票 (MVP 完成)"]
-    P3 --> P4["Phase 4: Hono/PostGIS/R2 全国化 · 通票回本 · 同步 (Beta)"]
+    P3 --> P35["Phase 3.5: Web MVP 体验修订（13 项反馈）"]
+    P35 --> P4["Phase 4: Hono/PostGIS/R2 全国化 · 通票回本 · 同步 (Beta)"]
     P4 --> P5["Phase 5: Expo 新架构 App · 离线包 · 授权运行情报"]
     P5 --> P6["Phase 6: 商业 API 接入 · SENKIRO Pro · 文化扩展 (V1)"]
 ```
@@ -244,6 +245,10 @@ flowchart LR
 - **Exit Gate 3（Web MVP 里程碑达成！）**：部分区间完乘率、途经站不误计、SQLite 持久化与导出恢复、非有效纪念车票标识等全部必测反例 100% 通过；用户无需注册即可在桌面与手机浏览器完整体验「線・記・路」核心价值闭环。
 
 ---
+
+### Phase 3.5 · Web MVP 体验修订
+
+以 Phase 3 发布版为起点，W0 三单核实事实、素材及站内性能，W1 五单修订乘客工作流，W2 验收正式 Web。关卡与原始问题逐项可追溯。[阶段规范](05-phase3.5-web-mvp-revision-spec.md) · [调度与接班](dispatch/phase-3.5/README.md)
 
 ### Phase 4 · 全日本 `PMTiles` 扩展、通票回本计算与 `Hono + PostGIS` 多端同步（Public Beta）
 **—— 零流量费点亮全日本 9,000+ 车站，上线通票回本实验室与本地 SQLite ↔ 云端无损同步**

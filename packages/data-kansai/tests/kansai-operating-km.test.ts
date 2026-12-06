@@ -42,6 +42,11 @@ const coverage: readonly Coverage[] = [
     segmentCount: 8,
   },
   {
+    lineId: 'sk:line:kansai:jr-west-kansai-airport',
+    publishedKm: 11.1,
+    segmentCount: 2,
+  },
+  {
     lineId: 'sk:line:kansai:jr-central-tokaido-shinkansen',
     endpoints: ['sk:station:kansai:jr-central-kyoto', 'sk:station:kansai:jr-central-shinosaka'],
     publishedKm: 39,
@@ -236,7 +241,7 @@ describe('Phase 2 Kansai operating kilometres', () => {
       expect(segments, spec.lineId).toHaveLength(spec.segmentCount);
       return segments;
     });
-    expect(new Set(covered.map(({ id }) => id)).size).toBe(359);
+    expect(new Set(covered.map(({ id }) => id)).size).toBe(361);
     expect(
       covered
         .filter(({ operatingKm }) => operatingKm === null)
@@ -299,6 +304,17 @@ describe('Phase 2 Kansai operating kilometres', () => {
       39,
       2,
     );
+  });
+
+  it('records each airport leg with the official operating-line source', () => {
+    const segments = segmentsInCoverage({
+      lineId: 'sk:line:kansai:jr-west-kansai-airport',
+      segmentCount: 2,
+    });
+    expect(segments.map(({ operatingKm }) => operatingKm).sort()).toEqual([4.2, 6.9]);
+    for (const segment of segments) {
+      expect(segment.provenance.sourceIds).toContain('sk:source:jp:jr-west-airport-operating-km');
+    }
   });
 
   it('records both Shinkansen bases and the Kyoto open-data licence', () => {

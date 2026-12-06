@@ -108,7 +108,7 @@ for (const [index, point] of validations) {
 trajectory += ' H ' + X(replayLast);
 const boardGeometry = [0, 200, 400, 600, 800, chartTopValue].map((value) =>
   text(10, Y(value) + 4, 'svg-track-label', value) + line(chart.left, Y(value), chart.right, Y(value), 'svg-grid')).join('');
-const phaseTicks = ['P0', 'P1', 'P2'].map((phase) => {
+const phaseTicks = data.phases.map(({ id }) => id).map((phase) => {
   const index = data.timeline.findIndex((event) => event.phase === phase);
   return line(X(index), chart.top, X(index), chart.bottom + 10, 'svg-boundary')
     + text(X(index) + 4, chart.bottom + 17, 'svg-track-label', phase);

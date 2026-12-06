@@ -1,0 +1,280 @@
+# Phase 3.5 · Web MVP 体验修订
+
+2026-12-04，起点为已发布的 `origin/main@a1a4eb6`。前期派单点为 `065146c`。独立集成线为 `integration/phase-3.5`，总控为 `P3.5-Coord`。阶段 3 的 1037 项单测和 143 项 E2E 属于上一版本。本轮接收 13 项反馈，九个单元，当前验收 8/9。全站美术重构由 Morii 另开会话。本轮仍需解决图上读不出线路、认不出车型、点不到站和实际操作卡顿等影响使用的问题。
+
+[Morii 原话与图 1–16 摘要](../mvp-revision/original.md) · [票样、照片与官方标识来源](../mvp-revision/sources.md) · [项目看板](../../status/dashboard.html) · [独立指令盘](../../status/workflow-atlas.html#current-dispatch)
+
+[GitHub 可达性与旧树归档清单](../mvp-revision/git-audit.md)
+
+## 每条反馈由谁闭环
+
+| 原编号 / 图 | 乘客能观察到什么变化 | 交付 / 复核 |
+|---|---|---|
+| 1 / 1 | 连续实线无渲染缺口，线上可读名称，水系与道路给出地理参照。保留真实终点、共轨、立交与未收录区段的语义。 | P3.5-W1-S1 / P3.5-W2 |
+| 2 / 2–3 | 总览一处复合体一个可操作名称，旁列实际运营商；下钻能选成员及查看真实位置。 | P3.5-W0-S1 → P3.5-W1-S1 |
+| 3 / 4 | 在 Atlas 浏览站点时，乘客能解释每个动作；查看自己的足迹与记录乘车从 Journey 进入，站点上下文可带入记录。 | P3.5-W2 |
+| 4 / 5 | 梅田 3D 顺畅旋转、独立全屏、Esc 返回原楼层和镜位。按相同硬件、DPR 和镜头测帧时间。 | P3.5-W0-S3 / P3.5-W2 |
+| 5 / 6 | 天王寺分别显示所属铁路、停靠服务、通过或换乘关系；未知站号和事实有核查台账。 | P3.5-W0-S1 → P3.5-W1-S1、P3.5-W1-S2 |
+| 6 / 7–9 | 九段下同点多社可选；饭田桥、神保町的成员关系可解释。点击交叉点不会凭空间相交造换乘。 | P3.5-W0-S1 → P3.5-W1-S1 / P3.5-W2 |
+| 7 / 10 | 地图选起终点，展开后直接读到本方案详情。同价简写、异价可比较；席别和适用的附加费可选择且不重复计费。 | P3.5-W1-S1 + P3.5-W1-S2 / P3.5-W2 |
+| 8 / 10、12、15 | 报价归 Route，纪念票收藏归 Journey，既有链接按用途进入新位置。 | P3.5-W1-S2 + P3.5-W1-S4 / P3.5-W2 |
+| 9 / 11 | 输入上下车站推导区段，分岔可选经由，一次确认往返两腿，引用有据报价并确认实付。车型按服务筛选，也能主动搜索。 | P3.5-W0-S1 + P3.5-W1-S2 + P3.5-W1-S5 → P3.5-W1-S3 / P3.5-W2 |
+| 10 / 12–14 | 票种字段、版式及区域站名能对应来源；一体式商品与另购附加券可区分，原始实乘和永久水印可核实。 | P3.5-W0-S2 → P3.5-W1-S4 / P3.5-W2 |
+| 11 / 15 | 足迹、记录与票册使用完整视口，支持直达、返回与恢复，下方不会同时运行无用的大地图。 | P3.5-W2 |
+| 12 / 16 | 首页凭模型即可区分主力六系，详情可看同型实拍及来源；兼顾低配设备。 | P3.5-W0-S2 → P3.5-W1-S5 / P3.5-W2 |
+| 13 / 追加 | 优先使用运营商提供且允许该用途的符号、站号标与照片；核对颜色/版本/使用场景、授权、署名；无复用许可时保留准确的官方名称和站号。 | P3.5-W0-S2 + P3.5-W0-S1 → P3.5-W1-S1、P3.5-W1-S2、P3.5-W1-S4、P3.5-W1-S5 / P3.5-W2 |
+
+## 提交署名更正
+
+历史已按 Morii 授权改写。[执行结果](../mvp-revision/commit-attribution.md) · [262 笔新旧 SHA](../mvp-revision/commit-sha-map.csv)。开工和验收使用新 SHA。下列勘误及文末 W0 验收记录保留原号以便查找证据。W1-S4、S5 的 Claude 窗口分别暂停在 9a3af95、256adde，按原报告接续。
+
+### 改写前的勘误
+
+[258 笔归属与换手依据](../mvp-revision/commit-attribution.md) · [完整 SHA 清单](../mvp-revision/commit-attribution.csv)。本轮旧署名涉及 12 笔 Codex 内容和 2 笔纯合并。
+
+2026-12-05 起，[按实际贡献署名](../HANDOFF_PROTOCOL.md)。旧工作树和已粘贴启动词中的固定 Gemini 署名要求撤销。各窗口提交前读集成树最新版。下文此前的“末行署名通过”只记录旧格式检查，不能证明参与。
+
+Codex 总控确认，放行与资料校正 `626cc85`、安装记录 `961f637`、3D 退回与看板 `63efaea`、Claude 接班文档 `5ca629e` 由 Codex 完成，误署 Gemini 并漏署 Codex。`9a9cec6`、`062cedd` 由 Codex 总控执行合并，误加 Gemini。原单贡献按各窗口记录单独核实。此处勘误保留原 SHA，未修改历史提交或 GitHub 归属。
+
+## 放行与启动词
+
+每份派单末尾只有该窗口的启动词，包含绝对目录和分支。Morii 在对应 GUI 窗口粘贴。总控负责启动词、写区和验收。资料核查用 Terra，逐行整理与复核链接可用 Luna；工程默认 Sol。2026-12-06 Morii 决定由原 Claude 总控窗口继续，[交接书](P3.5-COORD-HANDOFF.md)留作下次换手的底稿。总控只做调度、交接、验收、文档与 Git 管理。
+
+| 波次 | 独立窗口 / 启动词 | 开工条件、交付给谁 |
+|---|---|---|
+| 0 | [P3.5-W0-S1 · 站与服务事实](p3.5-w0-s1-facts.md) | 已放行。产出供 Map、Route、Journey、Vehicles 使用的证据表。 |
+| 0 | [P3.5-W0-S2 · 券面、照片与官方素材](p3.5-w0-s2-references.md) | 已放行。逐项授权与替代交 Map、Museum、Vehicles、Route。 |
+| 0 | [P3.5-W0-S3 · 性能与全屏](p3.5-w0-s3-station3d.md) | R1 `4202a5c` 已合入 `6c7224d`。 |
+| 1 | [P3.5-W1-S1 · 地图与复合体](p3.5-w1-s1-map.md) | 两份研究已合入，五单放行。 |
+| 1 | [P3.5-W1-S2 · 选站与票价](p3.5-w1-s2-route.md) | 同上；给 Journey 一份可调用的报价及适用席别示例。 |
+| 1 | [P3.5-W1-S3 · 乘车录入](p3.5-w1-s3-journey.md) | 同上；同波按已有 JourneyAccess 与注入样例开发，真实接线在 Exit 验收。 |
+| 1 | [P3.5-W1-S4 · 票种与纪念票](p3.5-w1-s4-museum.md) | 同上；交付旧票恢复与实物导出反例。 |
+| 1 | [P3.5-W1-S5 · 模型与实拍](p3.5-w1-s5-vehicles.md) | 同上；交付稳定 series ID、适用服务、许可记录及预览入口。 |
+| 2 | [P3.5-W2 · 信息架构与全链路回归](p3.5-w2-exit.md) | 2026-12-06 已放行，树 `mvpr-exit`。从正式页面按上表复核 13 条。 |
+
+**交界约定。** Map 提供带对象类型和稳定 ID 的候选，Route 发起选端点并消费结果，Exit 独占共享路由、壳及返回状态。Facts 查证后由 Map 落地车站/复合体、Route 落地服务与票价、Vehicles 落地线路服务与实车适配。Journey 采用的报价和票种同源，正式装配由 Exit 统一。References 记录事实来源及复用许可；使用素材的单元负责对应产物和归属展示。若确需先改共享契约，总控先冻结字段、空值和旧记录语义，单独放行前置补丁后再建依赖树。
+
+**验收。** 每窗口按本单 S0–S5 留报告。总控核对分支起点、实际贡献与署名、ownedPaths、证据，按风险复跑，再以 `--no-ff` 合入并立即推送集成线。Wave 2 逐张对照原图，除了 DOM 断言还要试真实点击、触屏、桌面键盘与返回；从预览到导出均须看实物。图 5 的约 20 FPS 与图 10 的按钮失效属于现场反馈，须分别记录独立复现条件。已合入的旧关卡作为回归基线。发布时复查远端 main 祖先及个人数据兼容。
+
+本轮工作树路径为 `E:\Workteree\SENKIRO\mvpr-<单元>`，分支 `feat/mvpr-<单元>`。总控按波次从放行文档提交创建，执行离线冻结安装。原图与历史验收证据位于仓库外，图像只读对照。
+
+## 总控接班与放行记录
+
+[Claude 总控交接与启动词](P3.5-COORD-HANDOFF.md) · [Phase 3.5 范围与退出条件](../../05-phase3.5-web-mvp-revision-spec.md)
+
+| 批次 | 当前状态 | 下一次更新依据 |
+|---|---|---|
+| W0-S1 / S2 | 已合入 | 两份研究的抽验、合并提交与未测边界见下文 |
+| W0-S3 | 已合入 `6c7224d`，4/9 | W2 在正式页复核反馈 4 |
+| W1-S1 至 S5 | 五树已就绪，共同起点 `a471ffe7352ff64664e348b0a02742cd4fa27baf` | map、route、journey、museum、vehicles 的离线冻结安装均退出 0。pnpm 10.33.0 各复用 201 包，零下载，安装后各树干净。S4 已合入 `d9afcee`；S2 R1 已合入 `e7e3c5f`；S3 跨日补丁已做，[R2](p3.5-w1-s3-journey.md#r2--atlas-联动旧用例2026-12-06-放行)修 Atlas 联动旧用例；S5 已合入 `9f6358c`；S1 由 Gemini 4 Neon 续做中 |
+| W2 | 已放行，[放行节](p3.5-w2-exit.md#w2-放行总控-2026-12-06) | 回交后逐条填入 13 项结果 |
+
+首批旧树读取本集成树中的正式派单即可继续。报告保留原 mvpr 名称，标题带正式单号。总控收件后逐次追加日期、单号、候选 SHA、复跑证据、退回理由或合并 SHA，并同步两块看板。
+
+## 2026-12-05 · W0 研究验收与 W1 放行
+
+两棵候选树均干净，merge-base 同为 `2168ab48d7e0751b732c22e29a4a9779a6d8e9ee`。三次候选提交逐一核对末行署名，两单各改五份授权 Markdown，三点差异的 `git diff --check` 通过，报告及台账内 28 个本地文件链接均有目标。应用构建、单测和 E2E 留待工程单。阶段 3.5 的 13 条用户反馈仍待正式页面验收。
+
+| 单元 | 候选 → 已推送的双亲合并 | 总控复核 |
+| --- | --- | --- |
+| [W0-S2 素材](../reports/mvpr-references.md) | `f3a46b0da138f440870d3bb7b62fb08a1b0bee3d` → `9a9cec6bdc6cd27d365fd50561e9a7bed8f0b1b8` | 京阪第 87 条第 5 页普通券的 180 円为金额区间。图 13 下券为京都至天王寺自由席特急券，1,200 円仅属于该张实物，票册采用自绘版。逐张看过六系实拍并回查文件页许可。JR 第 86 条缺里程或缺径路时显示实站。已按原条文校正第 156 条第 2、3 号的引文。东京 Metro 用途仍限文字回退。 |
+| [W0-S1 事实](../reports/mvpr-facts.md) | `eda674b722b6e682b2e5fca5005e94efff053d8d` → `062cedd925b81716f51de9e84371e4bdf0afbd36` | 回查 12 月 4 日 JR 八张方向表。5101M 天王寺 3 番 05:25 发，HARUKA 1、2 号在临空城均标通过。大和路线下行已补固定日期链接。JR 营业线区表第 2 页确认日根野至临空城 4.2 km、临空城至机场 6.9 km。九段下、神保町、饭田桥与难波按成员和闸机关系读取。28 → 16 仅指台账字段，实绩、当班编组、步时和全程无台阶仍待证。 |
+
+**来源边界。** 两单共核对 147 个去重后的外部地址（忽略页码锚点），其中六张 JPEG 用本地图像目检。部分东京站页或条款直接请求返回 403，另从原站的检索副本或 PDF 正文核对。东京旧编号图与 JR 指南第 47 页的独立图面沿用交接限制。照片的实际发布归属、纪念票导出与真实乘车绑定均由对应 W1 单及 W2 验证。
+
+**W1 共用边界。** Map 用站 ID、线路 ID、运营商区分多站号，保留旧单值。相同坐标的 A01 与 HS 41 仍能分别选取。外部站暂无目录 ID 时只显示有来源的换乘信息。Route 使用正式成员端点，机场两段里程由 Route 独占既有手工里程表和对应测试；大阪 Metro 的 44 段继续为 null。Journey 输入带来源的报价和车型候选，实际乘坐另行确认；Museum 缺区域证据回显实际端点，永久水印覆盖每件导出。额外公共字段走 Contract Requests。各单从本次放行提交独立开工，W2 负责正式接线。
+
+[站点与服务台账](../../mvp-revision-data/facts/README.md) · [券种](../../mvp-revision-data/references/tickets.md) · [JR 判定反例](../../mvp-revision-data/references/jr-rules.md) · [官方素材许可](../../mvp-revision-data/references/official-assets.md) · [车型照片](../../mvp-revision-data/references/vehicles.md)
+
+## 2026-12-05 · W0-S3 首轮验收 · 反馈 4
+
+候选 `05f6a0d89dba5d05d82ce739f04e4d494be3a2d0`，merge-base 为 `2168ab48d7e0751b732c22e29a4a9779a6d8e9ee`。收件树干净，三次提交末行署名、11 个授权路径与三点差异空白检查通过。**退回 R1，待合入。** [三项生产反例与返修启动词](p3.5-w0-s3-station3d.md#r1--全屏换乘路径恢复)
+
+- 总控从候选的 42 轮交互原始时间戳重算 p50、p95，均与报告一致，静置均为零帧。RTX 4080 Laptop、DPR 1，梅田正式侧栏三轮 p95 中位从 519.060 降至 24.545 ms，最差 26.920 ms。新宿正式侧栏达标，独立预览三轮 47.3–52.2 ms 超标。梅田 SwiftShader 中位 235.545 ms，手动 2D 证据来自原窗口。此轮总控未重新采集帧时。
+- 复跑 station-3d 的 check、typecheck、139 项单测、build，Web 三文件 49 项和 Vite 生产构建，均退出 0。原预览占用项目锁，另用 27569 和独立构建目录。Chromium 硬件、SwiftShader、禁用 WebGL 三组 verify.mjs 均退出 0，pageerror 均为 0，警告分别为 9、7、0。京都禁用 WebGL 自动进入 2D。46 张复拍按机位逐图核对缩览，手机侧栏仍需滚动，横屏退出可见，新宿中心标签密集。
+- 独立操作真实 Route 后确认清空、交换端点及无台阶模式会污染返回的换乘路径或宿主 URL。总控实物位于本机 `%TEMP%\senkiro-coord-05f6a0d-review`，包括 `route-return-{clear,swap,mode}.png` 和 `artifacts/mvpr-station3d/screens/after`。原始采样留在候选树的 `artifacts/mvpr-station3d`。实体手机、Expo 和系统独占全屏未测。W1 可继续，W2 等待六份工程单全部合入。
+
+## 2026-12-05 · Claude 接班核对
+
+Claude 接任 P3.5-Coord，现场以集成线 `fa5d5fc5c441961bbb04ac3a05e0bb8693136abf`、`origin/main@a1a4eb687fe0104e9a16ecd32dfc860e15aa7225` 为准，两者与远端一致。接班期间 Codex 按 Morii 授权完成署名改写并推送，本次核对全部使用新 SHA。八棵已派树均无新候选，本次无验收判定，仍为 2/9。
+
+| 单元 | 工作树 HEAD | 现场 | 下一步 |
+|---|---|---|---|
+| W0-S3 station3d | `0c7d948` | 工作树干净，无 R1 提交，报告未更新 | 原 Sol 窗口按[返修启动词](p3.5-w0-s3-station3d.md#原窗口返修启动词)续做 |
+| W1-S1 map | `a471ffe` | Claude 窗口 PAUSED_QUOTA。报告在工作树内未提交，无代码改动；S0 已定位瓦片边界与单要素点选两条线索 | 原窗口按[启动词](p3.5-w1-s1-map.md#独立窗口启动词总控定稿)末段续做 |
+| W1-S2 route | `a471ffe` | 无报告，无改动 | 按[启动词](p3.5-w1-s2-route.md#独立窗口启动词总控定稿)开工 |
+| W1-S3 journey | `a471ffe` | 无报告，无改动 | 按[启动词](p3.5-w1-s3-journey.md#独立窗口启动词总控定稿)开工 |
+| W1-S4 museum | `9a3af95` | Claude 窗口 PAUSED_QUOTA，仅暂停报告，S0 未写 | 原窗口按[启动词](p3.5-w1-s4-museum.md#独立窗口启动词总控定稿)末段续做 |
+| W1-S5 vehicles | `256adde` | Claude 窗口 PAUSED_QUOTA，仅暂停报告，S0 判别表未写 | 原窗口按[启动词](p3.5-w1-s5-vehicles.md#独立窗口启动词总控定稿)末段续做 |
+
+三份暂停报告仍写旧起点 `626cc85` 和固定 Gemini 署名，续做时以本集成树启动词和 [HANDOFF_PROTOCOL](../HANDOFF_PROTOCOL.md) 为准。W0-S1、S2 树停在已合入的 `e112cb4`、`485fc86`，无需动作。W2 仍等六份工程单全部合入。
+
+## 2026-12-06 · 收件盘点与总控换手
+
+集成线 `9698b7a` 与远端一致，`origin/main@a1a4eb6` 未变。本节只盘点，不做验收判定，仍为 2/9。Morii 指定新的 Claude 窗口接任总控，启动词见 [P3.5-COORD-HANDOFF.md](P3.5-COORD-HANDOFF.md)。
+
+| 单元 | 执行者 | 候选或 HEAD | 回交状态 | 总控待办 |
+|---|---|---|---|---|
+| W0-S3 station3d | Codex Sol | `4202a5cf80dc8cc1ba4d82847e652cbdb9b8bce8` | READY_FOR_MERGE。R1 隔离全屏局部路线并恢复焦点；新宿独立十层 p95 中位 36.755 ms，最差 39.200 ms | 同机重放 R1 三项生产反例，复跑并抽验帧时 |
+| W1-S2 route | Codex | `3b6aaada39cc8287558278dd173db308c6a4d537` | READY_FOR_MERGE。地图选两端、展开票价分项，无共享契约新增字段 | 核 ownedPaths 与图 10，留意与 map 的合并顺序 |
+| W1-S3 journey | Codex | `c9d0dbae9016a0a09a64cbfb1624c453959524bc` | BLOCKED。往返跨日需改 `packages/journey-store/src/writes.ts` | 冻结跨日批次语义，单独放行契约前置补丁 |
+| W1-S1 map | Claude Opus 5.5 → Gemini 4 Neon | `b269b8b790930a7f1e6bf19af4f639f4eeae5139` | 暂停换手。KSJ 线段经站台连接，指针下全部命中可消歧 | 原窗口已交接，等 Gemini 回交 |
+| W1-S4 museum | Claude Opus 5.5 → Gemini 4 Neon | `1cd65744188f23f110af7f9fc84a37e91df90eac` | 暂停换手。券面与按券种判定区域名已做；三项契约字段待冻结 | 原窗口已交接，等 Gemini 回交 |
+| W1-S5 vehicles | Claude Opus 5.5 → Gemini 4 Neon | `043e3eefcbd6194a1e8bad96ac082ef29227b4ef` | 暂停换手。判别表、许可照片、服务候选，223/225 头型已区分 | 原窗口已交接，等 Gemini 回交 |
+
+**署名。** 已在各候选和交接提交上读取共同作者行：Codex 单元只署 Codex，Claude 单元只署 Claude，与报告一致；正式验收时还要逐笔复核。Morii 2026-12-06 要求按实际执行者署名（Codex 做的写 Codex，Gemini 做的写 Gemini），并写进全局规则，现已写入 [HANDOFF_PROTOCOL](../HANDOFF_PROTOCOL.md) §2 第 5 条的对照表。Codex 单元派单启动词里的模糊署名已改为 Codex 的具体行。S1/S4/S5 的 Gemini 回交要核对只署 Gemini 行。
+
+## 2026-12-06 · 验收 W0-S3 R1、W1-S4，退回 W1-S2
+
+Morii 决定由原 Claude 总控窗口继续，不另开总控。集成线起点 `27e29d4`，与远端一致；`origin/main@a1a4eb6` 未变。三份候选都核对了：收件树干净；逐笔共同作者行与报告的 Model Used 一致；改动都在 ownedPaths 内（W1-S2 的 `operating-km` 两个文件属 A-K01/A-K02 单独授权）；`git merge-tree` 对集成线无冲突，三单之间无共用文件。
+
+三单一起合入后跑全仓，检查、构建都退出 0。测试有 2 项失败：
+- `data-kansai` 站名覆盖计数 `expected 359 to be 356`，来自 W1-S2，原因见其 R1 节。
+- 行政区几何 5 秒冷启动超时，是 Gate 3 已登记的抖动。
+
+撤掉本地未推送的 W1-S2 合并，重新合 W1-S4 后复跑：`pnpm check` 退出 0，共 14 个任务；`pnpm test` 退出 0，27/27 个任务、1055 项全部通过，含 `station-3d` 140、`web` 191、`ticket-museum` 43、`data-kansai` 72；`pnpm build` 退出 0。本次没有复跑 E2E 和各单的浏览器专项，以原窗口报告的实拍与专项为准，由 W2 在正式页复核。
+
+| 单元 | 执行者与署名 | 候选 | 判定 |
+|---|---|---|---|
+| W0-S3 station3d R1 | Codex Sol，5 笔只署 Codex | `4202a5cf80dc8cc1ba4d82847e652cbdb9b8bce8` | **合入 `6c7224da099baef2ca361b55b44a28c5b5876c75`**。全屏内改动只限局部路线，退出后恢复原路径与焦点。梅田正式 Route 预填 p95 中位 23.080 ms，新宿独立十层 36.755 ms，最差 39.200 ms，三轮均达门槛。新宿冷启动一轮 4509 ms 单列。实体手机、Expo WebView、系统独占全屏未测。 |
+| W1-S4 museum | Claude Opus 5.5 做 M0–M2，4 笔署 Claude；Gemini 4 Neon 做 M3–M5 与定稿，3 笔署 Gemini | `c4b03a48cb8b55e5e38d08166df0843581e6b8ac` | **合入 `d9afcee3c6065e1e4bdae05bb37fadcf241b0115`**。按券种生成票面，逐字段标明证据状态。SVG 与 PNG 真实导出 6 组，四码扫描零命中；双主题共 22 张。`fareProductKind`、`face`、`partSet` 三项持久化仍是 Contract Request，交 W2 随契约落地；落地前正式页不保存券面。 |
+| W1-S2 route | Codex，2 笔只署 Codex | `3b6aaada39cc8287558278dd173db308c6a4d537` | **退回 R1**，只改一处测试计数。[返修启动词](p3.5-w1-s2-route.md#原窗口返修启动词) |
+
+**W1-S3 跨日批次。** 总控按其报告第 5.1 条冻结语义：
+- 契约字段不改，各腿日期为权威。
+- 批次日期必须等于首腿日期。
+- 一次事务，同键幂等。
+- 旧数据不迁移。
+
+前置补丁交由原 Codex 窗口在本单内实施，写区追加 `journey-store` 的 `writes.ts` 与 `writes.test.ts`。[冻结表与续做启动词](p3.5-w1-s3-journey.md#原窗口续做启动词)
+
+**W1-S1、S5。** 两单都由 Gemini 4 Neon 续做中。map 已推进到 `af64923`，报告尚未改状态。vehicles 已推进到 `ef44400`，树上还有未提交改动。两单只署 Gemini 行，与规则一致。
+
+**进度。** 验收 4/9。W2 仍等 S1、S2、S3、S5 合入。
+
+## 2026-12-06 · W1-S2 R1 合入，W1-S3 放行 R2
+
+**W1-S2 route R1 合入 `e7e3c5ff648cff36a742fddd9854593abb0db1f4`。** 候选 `3926a6b94d8d8f1a463ccbf8134e94071c3854fe` 只有一笔提交，只署 Codex。改动只有两处：获批测试文件里的覆盖计数 356→359 和用例名，以及报告。合入后全仓 `pnpm check` 和 `pnpm build` 都退出 0。`pnpm test` 退出 0，27/27 个任务、1061 项全部通过，其中 `data-kansai` 74、`web` 192、`fare-engine` 224。本次仍未复跑 E2E。报告里还有一条旧 E2E 断言期待跳往 Tickets，交 W2 随正式路由一起迁移。
+
+**W1-S3 journey 放行 R2。** 前置补丁候选 `c38cf9ff52acb4794c74df342fab05665d1bebfa` 共三笔，只署 Codex，写区相符：
+- 跨日批次已接通。正式生产预览里，12-04 去程和 12-05 回程一次保存，导出只有一份批次回执。
+- 回滚、重试幂等和旧同日批次都已复验。
+- 根目录测试剩 `atlas-journey.test.tsx` 一条旧用例失败，它还在操作旧的线路下拉框。该文件不归任何在制单元，已追加给本单，只改这一条。[R2 启动词](p3.5-w1-s3-journey.md#原窗口续做启动词r2)
+
+**进度。** 验收 5/9。W2 仍等 S1 地图、S3 录入、S5 车型。
+
+## 2026-12-06 · W1-S5 合入，九单一览
+
+**W1-S5 vehicles 合入 `9f6358c51470053d4ba857729b9d951e7a75dc4b`。** 候选是 `fd5537d1cb5473811d801476b322d0fef59326f0`。
+- 署名：Claude 3 笔只署 Claude（至 `043e3ee`），Gemini 4 Neon 6 笔只署 Gemini（`763a35d` 起），与报告的 Model Used 一致。
+- 写区：26 个文件都在 ownedPaths 内，收件树干净，对集成线无冲突。
+- 全仓：`pnpm check`、`pnpm test`（27/27 个任务、1075 项，`rolling-stock` 20、`web` 197）、`pnpm build` 都退出 0。本次没有复跑 E2E。原窗口报告说，最后一笔微调后没有重跑 Firefox、WebKit 全量；之前只有 WebKit 梅田那一条偶发失败，单独复跑已通过。
+- 报告里登记的跨区问题：深色模式下地图右下角的版权框是白底，不在本单写区，交 W1-S1 或 W2。
+
+**九单一览（验收 6/9）**
+
+| 单元 | 内容 | 执行者 | 状态 |
+|---|---|---|---|
+| [P3.5-W0-S1](p3.5-w0-s1-facts.md) | 车站与服务事实 | Codex | 已合入 2e0f089 |
+| [P3.5-W0-S2](p3.5-w0-s2-references.md) | 票样、照片与官方素材 | Codex | 已合入 f0f5632 |
+| [P3.5-W0-S3](p3.5-w0-s3-station3d.md) | 站内 3D 帧率与全屏 | Codex Sol | 已合入 6c7224d |
+| [P3.5-W1-S2](p3.5-w1-s2-route.md) | 地图选两端与票价分项 | Codex | 已合入 e7e3c5f |
+| [P3.5-W1-S4](p3.5-w1-s4-museum.md) | 票种、票面与纪念票收藏 | Claude → Gemini 4 Neon | 已合入 d9afcee |
+| [P3.5-W1-S5](p3.5-w1-s5-vehicles.md) | 车型识别与实拍图鉴 | Claude → Gemini 4 Neon | 已合入 9f6358c |
+| [P3.5-W1-S3](p3.5-w1-s3-journey.md#原窗口续做启动词r2) | 从上下车站录入乘车 | Codex | R2 在做：跨日补丁已通过，只剩一条 Atlas 旧用例要改 |
+| [P3.5-W1-S1](p3.5-w1-s1-map.md) | Atlas 地图与复合体 | Claude → Gemini 4 Neon | 在做：3dfad09，未回交 |
+| [P3.5-W2](p3.5-w2-exit.md) | 全链接线与 Exit Gate 3.5 | 未派 | 等 W1-S1、W1-S3 合入后放行 |
+
+下一步：等 W1-S3 R2 和 W1-S1 地图回交，两单合入后放行 W2。
+
+## 2026-12-06 · W1-S3、W1-S1 合入，W2 放行
+
+**W1-S3 journey R2 合入 `1adb02d9e984ab354e144878c6c3457ee63ab88a`。** 候选 `9595b4e1a6a4ebcb35b09abd61c71c5e0c3f3d75`，R2 只有一笔提交，只署 Codex。全单的署名都只有 Codex。R2 只改了获批的那条 Atlas 用例：换成预填两端，点亮和撤销点亮的断言原样保留。全单改动在写区内，加上前置补丁追加的 `journey-store` 两个文件和 R2 那个测试文件。
+
+**W1-S1 map 合入 `b413d4de0b1d84990d32225bcc2502649f10c4f6`。** 候选 `1211e84a30ed4c0fac4c0aa1fb8ead997137e446`。
+- 署名：Claude 2 笔只署 Claude（`72290bc`、`b269b8b`），Gemini 4 Neon 6 笔只署 Gemini（`67e123a` 起），与报告的 Model Used 一致。
+- 写区：47 个文件都在 ownedPaths 内。新增两个 ODbL 底图共约 20 MB，派单要求独立输出这两个文件。
+- 原窗口复验：连续两次构建出的 5 个 pmtiles，SHA-256 完全一致。
+
+**全仓。** 两单依次合入后，`pnpm check`、`pnpm test`、`pnpm build` 都退出 0。测试 27/27 个任务、1111 项，其中 `web` 216、`data-kansai` 82、`data-pipeline` 16、`journey-store` 21。本次没有复跑 E2E。地图窗口自己跑的 E2E 首跑 141/143，WebKit 有 2 项偶发 pmtiles 报错，单独复跑通过。
+
+**W2 放行。** 六份工程单全部合入，按退出条件放行 W2。树为 `E:\Workteree\SENKIRO\mvpr-exit`，分支 `feat/mvpr-exit`，起点就是本节所在的集成线提交。上游 SHA 和六项未结事项见 [W2 放行节](p3.5-w2-exit.md#w2-放行总控-2026-12-06)。启动词用该派单原有的[总控定稿](p3.5-w2-exit.md#独立窗口启动词总控定稿)，执行者是 Codex Sol。
+
+**九单一览（验收 8/9）**
+
+| 单元 | 内容 | 执行者 | 状态 |
+|---|---|---|---|
+| [P3.5-W0-S1](p3.5-w0-s1-facts.md) | 车站与服务事实 | Codex | 已合入 2e0f089 |
+| [P3.5-W0-S2](p3.5-w0-s2-references.md) | 票样、照片与官方素材 | Codex | 已合入 f0f5632 |
+| [P3.5-W0-S3](p3.5-w0-s3-station3d.md) | 站内 3D 帧率与全屏 | Codex Sol | 已合入 6c7224d |
+| [P3.5-W1-S1](p3.5-w1-s1-map.md) | Atlas 地图与复合体 | Claude → Gemini 4 Neon | 已合入 b413d4d |
+| [P3.5-W1-S2](p3.5-w1-s2-route.md) | 地图选两端与票价分项 | Codex | 已合入 e7e3c5f |
+| [P3.5-W1-S3](p3.5-w1-s3-journey.md) | 从上下车站录入乘车 | Codex | 已合入 1adb02d |
+| [P3.5-W1-S4](p3.5-w1-s4-museum.md) | 票种、票面与纪念票收藏 | Claude → Gemini 4 Neon | 已合入 d9afcee |
+| [P3.5-W1-S5](p3.5-w1-s5-vehicles.md) | 车型识别与实拍图鉴 | Claude → Gemini 4 Neon | 已合入 9f6358c |
+| [P3.5-W2](p3.5-w2-exit.md#w2-放行总控-2026-12-06) | 全链接线与 Exit Gate 3.5 | Codex Sol | 已放行，等 Morii 打开窗口 |
+
+下一步：W2 在 mvpr-exit 开工，回交后总控逐条判定 13 项反馈，通过即发布 Exit Gate 3.5。
+
+## 2026-12-06 · W2 合入，Exit Gate 3.5 判定
+
+**W2 exit 合入 `2e6784b81f72369843b3d993df45dc32ea7d4b01`。** 候选 `52eaffb91949b45ef4df3aeb222226583787be57`，共 9 笔提交。
+- 执行者：派单写 Codex Sol，实际由 Claude Opus 5.5 执行，Morii 在该窗口确认按实际执行者署名。9 笔都只署 Claude。
+- 写区：32 个文件在 ownedPaths 内，另有 CR-2 的 4 个旧单测文件在写区外，见下方裁定。收件树干净，对集成线无冲突。
+- 全仓：`pnpm check`、`pnpm build` 退出 0；`pnpm test` 无缓存一次通过，27/27 个任务、1127 项，`web` 232。
+- E2E：首跑 144/144 全部通过，四配置，10 分钟，退出码 0。WebKit 没有出现 pmtiles 报错；W2 迁移了 11 项 W1-S3 合入后坏掉的 Gate 3 旧录入用例。
+
+**裁定。**
+- CR-2 收入。`3796ea0` 只把 4 个旧单测的查找从弹出面板改成整页，导航断言改为三项，没有删除行为断言。
+- CR-1 冻结。票册三字段 `fareProductKind`、`face`、`partSet` 按 [W2 报告 §4](../reports/mvpr-exit.md#4-contract-requests停下待总控冻结--裁定) 的类型、空值、旧票显示和备份映射冻结。落地需要改契约版本、加 SQLite 可空列迁移、做三种备份往返测试，不在本关卡内做，列为后续 F1。
+- CR-3、CR-4 和两条跨区建议都不阻塞关卡，归入后续清单。
+
+**13 项反馈判定。** 11 项通过，#9、#10 有条件通过。证据都来自正式生产构建；截图、命令和机位见 [W2 报告 §6–§7](../reports/mvpr-exit.md#7-13-行验收判定)。
+
+| 原反馈 | 结论 | 依据与限制 |
+|---|---|---|
+| 1 线路断点、线名、底图 | 通过 | 深色主图连续线、线上线名、道路与区名（S5 `10-*`）；Firefox、WebKit 以四配置 E2E 为准 |
+| 2 复合体一处一名 | 通过 | 难波 4 成员带运营商；Route 地图点梅田一带给出 7 个候选 |
+| 3 Atlas 按钮逻辑 | 通过 | 站条目只给“从这里出发”“到这里去”“记录在这里上车 · 线名”；关东站不给 Route 动作 |
+| 4 3D 卡顿与全屏 | 通过 | 梅田三轮 p95 21.7–23.2 ms，静止零帧；全屏 Esc 焦点回入口。实体手机与系统独占全屏未测 |
+| 5 天王寺 | 通过 | 3 线 3 站号，停靠服务带时刻表证据 |
+| 6 九段下等 | 通过 | 关东检索给出“2 站 · 2 社”分列可选；地图多命中沿用 W1-S1 证据，关东不做 Route |
+| 7 地图选站、详情、席别 | 通过 | 选站、多命中、Esc 返回实测；异价双产品仍无真实样例，W1-S2 已登记 |
+| 8 功能归属 | 通过 | 一级导航三项；旧票价进 Route，票册、足迹、车型进 Journey。票册自带标题残留“SENKIRO Tickets”，列入后续 F1 |
+| 9 手动录入 | 有条件通过 | 从站条目录入、Route 报价 ¥580 带来源、保存后刷新仍在。机场子集没有核实过的服务模式，所以不列席别；跨社真实录入以 W1-S3 测试为准 |
+| 10 票面 | 有条件通过 | 票册、导出、三种备份恢复在四配置 E2E 实跑。券面持久化等 F1 落地，现阶段按 `templateId` 显示 |
+| 11 个人记录全屏 | 通过 | Route、Journey、Profile 整页不挂主图（32 张截图），后退回 Atlas 恢复站条目；缩放与中心不精确恢复，列入 F3 |
+| 12 车型 | 通过 | 车型详情整页，`/vehicles?vehicle=` 别名丢参已修 |
+| 13 官方素材 | 通过（文字替代） | 官方线路符号与标志全部待授权，正式页一律用文字线名与站号 |
+
+**Exit Gate 3.5 通过。** 九单全部合入，13 项反馈没有不通过项。两项有条件通过的缺口都已写明原因，并列入下方后续清单。阶段成果仍以本地 Web MVP 为界；实体手机、系统输入法和 Expo 实机继续缺实证。
+
+**后续清单（不阻塞本关卡）。**
+
+| 编号 | 内容 | 归属写区 |
+|---|---|---|
+| F1 | 票册券面持久化：落地 CR-1 三字段（契约版本、SQLite 迁移、三种备份往返、`TicketMuseum` 接 `faceStore`），同时把票册标题改为“纪念票收藏册” | W1-S4 museum、`packages/contracts`、`packages/local-db` |
+| F2 | `RideEntryStart.destinationStationId` 改为可选，删掉 W2 里的类型强转 | W1-S3 journey |
+| F3 | Atlas 返回时恢复缩放和中心（`initialCamera`、`onCameraChange`）；窄屏站条目给动作区一个跳转 | W1-S1 map |
+
+**九单一览（验收 9/9）**
+
+| 单元 | 内容 | 执行者 | 状态 |
+|---|---|---|---|
+| [P3.5-W0-S1](p3.5-w0-s1-facts.md) | 车站与服务事实 | Codex | 已合入 2e0f089 |
+| [P3.5-W0-S2](p3.5-w0-s2-references.md) | 票样、照片与官方素材 | Codex | 已合入 f0f5632 |
+| [P3.5-W0-S3](p3.5-w0-s3-station3d.md) | 站内 3D 帧率与全屏 | Codex Sol | 已合入 6c7224d |
+| [P3.5-W1-S1](p3.5-w1-s1-map.md) | Atlas 地图与复合体 | Claude → Gemini 4 Neon | 已合入 b413d4d |
+| [P3.5-W1-S2](p3.5-w1-s2-route.md) | 地图选两端与票价分项 | Codex | 已合入 e7e3c5f |
+| [P3.5-W1-S3](p3.5-w1-s3-journey.md) | 从上下车站录入乘车 | Codex | 已合入 1adb02d |
+| [P3.5-W1-S4](p3.5-w1-s4-museum.md) | 票种、票面与纪念票收藏 | Claude → Gemini 4 Neon | 已合入 d9afcee |
+| [P3.5-W1-S5](p3.5-w1-s5-vehicles.md) | 车型识别与实拍图鉴 | Claude → Gemini 4 Neon | 已合入 9f6358c |
+| [P3.5-W2](p3.5-w2-exit.md#w2-验收与-exit-gate-35总控-2026-12-06) | 全链接线与 Exit Gate 3.5 | Claude | 已合入 2e6784b |
+
+**总控全仓读数（Phase 3.5）。** 每次合入后，在集成线上跑根目录 `pnpm check`、`pnpm test`、`pnpm build`，结果如下：
+- 合入点 `d9afcee`（W0-S3 R1 与 W1-S4）：1055 项单测通过，检查与构建退出 0。
+- 合入点 `e7e3c5f`（W1-S2 R1）：1061 项单测通过，检查与构建退出 0。
+- 合入点 `9f6358c`（W1-S5）：1075 项单测通过，检查与构建退出 0。
+- 合入点 `1adb02d`（W1-S3 R2）：1084 项单测通过，检查与构建退出 0。
+- 合入点 `b413d4d`（W1-S1）：1111 项单测通过，检查与构建退出 0。
+- 合入点 `2e6784b`（W2）：1127 项单测通过，检查与构建退出 0；全量 E2E 144/144。

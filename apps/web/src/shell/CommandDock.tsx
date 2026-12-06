@@ -1,5 +1,4 @@
 import {
-  APP_MODULES,
   APP_REGIONS,
   APP_THEMES,
   type AppModule,
@@ -10,6 +9,7 @@ import { SegmentedControl, SignCode } from '@senkiro/ui-kit';
 import { Link } from '@tanstack/react-router';
 import { type KeyboardEvent, type Ref, useId } from 'react';
 import { useAppSearch, useMessages, useUpdateSearch } from '../app/hooks.ts';
+import { isFullPageModule } from '../app/search.ts';
 import { usePlaceLabel } from '../features/route/route-places.ts';
 import { LANGUAGE_NAMES, LANGUAGE_SHORT } from '../i18n/messages.ts';
 import { useShellUi } from '../state/ui-store.ts';
@@ -22,6 +22,18 @@ export const MODULE_CODES: Readonly<Record<AppModule, string>> = {
   journey: 'J',
   profile: 'P',
 };
+
+/**
+ * The visible navigation (P3.5-W2): Atlas explores, Route plans and prices, Journey keeps
+ * the passenger's own rides, footprint and collection. `tickets` stays a contract value
+ * only for old links, which the router maps onto Route or Journey; Profile (language,
+ * theme, local data) sits with the display preferences.
+ */
+export const PRIMARY_MODULES = [
+  'atlas',
+  'route',
+  'journey',
+] as const satisfies readonly AppModule[];
 
 /** Arrow keys / Home / End move focus between the module links (Tab still works). */
 function onNavKeyDown(event: KeyboardEvent<HTMLElement>) {
@@ -65,7 +77,12 @@ export function CommandDock({ ref }: { ref?: Ref<HTMLElement> }) {
   const { lang } = search;
 
   return (
-    <section ref={ref} className={styles.dock} aria-label={m.shell.dockLabel}>
+    <section
+      ref={ref}
+      className={styles.dock}
+      aria-label={m.shell.dockLabel}
+      data-layout={isFullPageModule(search.module) ? 'page' : 'map'}
+    >
       <div className={styles.sign}>
         <p className={styles.brand}>
           <span className={styles.wordmark}>SENKIRO</span>
@@ -122,7 +139,7 @@ export function CommandDock({ ref }: { ref?: Ref<HTMLElement> }) {
 
         <nav aria-label={m.shell.moduleNavLabel} onKeyDown={onNavKeyDown}>
           <ul className={styles.nav}>
-            {APP_MODULES.map((module) => {
+            {PRIMARY_MODULES.map((module) => {
               const active = search.module === module;
               return (
                 <li key={module}>
@@ -176,6 +193,16 @@ export function CommandDock({ ref }: { ref?: Ref<HTMLElement> }) {
             options={APP_THEMES.map((theme) => ({ value: theme, label: m.themes[theme] }))}
             onValueChange={(theme) => update({ theme }, { replace: true })}
           />
+          <Link
+            to="/"
+            search={(prev) => parseAppSearchParams({ ...prev, module: 'profile' })}
+            className={styles.profileLink}
+            data-module-link="profile"
+            aria-current={search.module === 'profile' ? 'page' : undefined}
+          >
+            <SignCode code={MODULE_CODES.profile} active={search.module === 'profile'} />
+            {m.modules.profile.title} · {m.modules.profile.subtitle}
+          </Link>
         </div>
       </div>
     </section>

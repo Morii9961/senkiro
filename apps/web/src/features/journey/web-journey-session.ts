@@ -1,4 +1,9 @@
-import type { JourneyAccess, JourneyQuery, TrackGraph } from '@senkiro/contracts';
+import {
+  type JourneyAccess,
+  type JourneyQuery,
+  makeLocalizedNames,
+  type TrackGraph,
+} from '@senkiro/contracts';
 import {
   getKansaiStationMunicipalityEvidence,
   KANSAI_MUNICIPALITY_VERSION,
@@ -6,10 +11,19 @@ import {
 } from '@senkiro/data-kansai/municipalities';
 import { openJourneyStore } from '@senkiro/journey-store';
 import type { LocalDbDriver } from '@senkiro/local-db';
+import { resolveVehicleChoices } from '@senkiro/rolling-stock/catalog';
 import { kansaiAtlasBundle } from '../../slots/adapters/atlas-kansai.ts';
 import { acquireLocalDb, releaseLocalDb } from '../../slots/adapters/local-db-probe.tsx';
+import type { RouteService } from '../../slots/slots.tsx';
 import { todayInJapan } from '../route/route-query.ts';
 import { orderJourneyRide } from './journey-ride-order.ts';
+import {
+  baselineRideEntry,
+  type RideEntryContext,
+  type RideEntryDependencies,
+  type RideEntryQuote,
+  type RideEntryVehicleCandidate,
+} from './ride-entry-data.ts';
 
 // The published graph in the Phase 3 W2 integration baseline. Revise with the graph.
 export const KANSAI_TRACK_VERSION = 'kansai-track-de3e26d';
@@ -80,4 +94,107 @@ async function openSession(): Promise<WebJourneySession> {
     releaseLocalDb();
     throw error;
   }
+}
+
+/**
+ * Ride-entry services (W1-S3) carry W0's evidenced airport subset; their keys map onto the
+ * Vehicles ledger rules (W1-S5). A service without a mapping gets no candidates.
+ */
+const VEHICLE_RULE_FOR_SERVICE: Readonly<Record<string, string>> = {
+  'w0-airport-rapid': 'jr-west:kanku-rapid',
+  'w0-haruka': 'jr-west:haruka',
+};
+
+/** Vehicles W1-S5: catalogue candidates for the confirmed service on the ride date. */
+export function rideVehicleCandidates(context: RideEntryContext): RideEntryVehicleCandidate[] {
+  const serviceKey =
+    context.serviceKey === null ? null : (VEHICLE_RULE_FOR_SERVICE[context.serviceKey] ?? null);
+  if (serviceKey === null && context.routeServiceId === null) {
+    return [];
+  }
+  const { rule, candidates } = resolveVehicleChoices({
+    serviceKey,
+    serviceId: context.routeServiceId,
+  });
+  if (rule === null || !rule.lineIds.some((id) => context.lineIds.includes(id))) {
+    return [];
+  }
+  return candidates.flatMap((choice) => {
+    const evidence = rule.candidates.find(({ seriesId }) => seriesId === choice.seriesId);
+    // A series that entered service after the ride date is not a candidate for it.
+    if (evidence?.validFrom != null && context.travelDate < evidence.validFrom) {
+      return [];
+    }
+    return [
+      {
+        id: choice.seriesId,
+        sourceRefs: [
+          `${choice.claimId ?? rule.serviceClaimId}${evidence ? ` ${evidence.evidenceUrl}` : ''}`,
+        ],
+      },
+    ];
+  });
+}
+
+/**
+ * Route W1-S2: the published Worker quotes the ordinary fare over the exact segments the
+ * passenger rode. Only an `OK` quote becomes a verified amount; anything else returns
+ * `null`, so the passenger confirms the paid amount themselves. Seat products need a
+ * verified service pattern; the airport subset has none, so none are offered.
+ */
+export function routeRideQuote(
+  routeService: RouteService,
+): NonNullable<RideEntryDependencies['quote']> {
+  return async (context) => {
+    if (context.product !== null && context.product.surcharges.length > 0) {
+      return null;
+    }
+    const call = routeService.quote({
+      originStationId: context.originStationId,
+      destinationStationId: context.destinationStationId,
+      actualSegmentIds: [...context.segmentIds],
+      travelDate: context.travelDate,
+      ticketType: 'ordinary_paper',
+    });
+    const quote = await call.result;
+    if (quote.status !== 'OK') {
+      return null;
+    }
+    const sourceRefs = [
+      ...quote.provenance.sourceIds,
+      ...(quote.ruleVersionUsed === null ? [] : [quote.ruleVersionUsed]),
+    ];
+    const result: RideEntryQuote = {
+      status: 'verified',
+      amountYen: quote.totalAmountYen,
+      components: quote.breakdown.map((item, index) => ({
+        id: `${quote.id}#${index}`,
+        // The engine labels parts in English; the ordinary fare gets its three-language name.
+        names:
+          item.productKind === 'base_fare'
+            ? makeLocalizedNames({ zh: '普通运价', ja: '普通運賃', en: 'Base fare' })
+            : makeLocalizedNames({ ja: item.label, zh: item.label, en: item.label }),
+        amountYen: item.amountYen,
+      })),
+      sourceRefs: sourceRefs.length > 0 ? sourceRefs : [quote.id],
+    };
+    return result;
+  };
+}
+
+/**
+ * The formal ride-entry wiring (journey report §5.2–5.4): W0 services, the Route quote and
+ * the Vehicles candidates; the mounted store writes mixed-date round trips atomically.
+ */
+export function createRideEntryDependencies(
+  routeService: RouteService | undefined,
+): RideEntryDependencies {
+  const quote = routeService?.regions.includes('kansai') ? routeRideQuote(routeService) : undefined;
+  return {
+    ...baselineRideEntry,
+    supportsMixedDates: true,
+    products: () => [],
+    ...(quote === undefined ? {} : { quote }),
+    vehicleCandidates: rideVehicleCandidates,
+  };
 }

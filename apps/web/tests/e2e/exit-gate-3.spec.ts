@@ -19,12 +19,13 @@ import {
   confirmRide,
   date,
   downloadFile,
+  enterRide,
+  entry,
   journey,
   metric,
   mode,
   museum,
   nav,
-  openManual,
   openSingleRoute,
   recordRoute,
   renderer,
@@ -48,16 +49,19 @@ test('formal single-leg quote → confirmation → footprint → Ticket Museum o
   expect(amount).toMatch(/^\d+$/);
   await recordRoute(page);
   await expect(page.locator('[data-review-leg]')).toHaveCount(1);
+  // W1-S3: the Route quote is offered, and recorded only once the passenger accepts it.
+  await expect(page.getByLabel(journey.composer.fareLabel)).toHaveValue('');
+  await page.getByRole('button', { name: entry.useQuote, exact: true }).click();
   await expect(page.getByLabel(journey.composer.fareLabel)).toHaveValue(amount ?? '');
   await expect(rides(page)).toHaveCount(0);
   await confirmRide(page);
   await expect(rides(page)).toHaveCount(1);
   await expect(metric(page, 'known-km')).not.toHaveText('');
-  await page.getByRole('button', { name: nav.footprint, exact: true }).click();
+  await page.getByRole('link', { name: nav.footprint, exact: true }).click();
   await expect(page.locator('[data-segment-id][data-lit="true"]').first()).toBeVisible();
   await page.getByRole('button', { name: atlas.modeMunicipality, exact: true }).click();
   await expect(page.locator('[data-muni-code][data-muni-lit="true"]').first()).toBeVisible();
-  await page.getByRole('button', { name: nav.museum, exact: true }).click();
+  await page.getByRole('link', { name: nav.museum, exact: true }).click();
   await expect(page.locator('[data-fixture-notice]')).toHaveCount(0);
   await collectTicket(page, 'jnr-seiji');
   await expect(page.getByTestId('detail-specimen')).toContainText(watermark);
@@ -69,7 +73,7 @@ test('formal single-leg quote → confirmation → footprint → Ticket Museum o
     await page.reload();
     await expect(page.locator('[data-ticket-card]')).toHaveCount(1);
   } else {
-    await page.getByRole('button', { name: nav.footprint, exact: true }).click();
+    await page.getByRole('link', { name: nav.footprint, exact: true }).click();
     await expect(page.locator('[data-segment-id][data-lit="true"]').first()).toBeVisible();
     await page.getByRole('button', { name: nav.record, exact: true }).first().click();
     await expect(storage(page)).toHaveAttribute('data-journey-storage', 'memory-fallback');
@@ -94,16 +98,14 @@ test('mobile Atlas entry → reverse segment → save and collect @cross @render
   await page.goto(`/atlas?${params}`);
   await expect(page.locator('[data-atlas-journey-map]')).toBeVisible();
   await page.getByRole('button', { name: nav.record, exact: true }).first().click();
-  const composer = await openManual(page);
-  await composer.getByRole('button', { name: journey.composer.reverse, exact: true }).click();
-  await composer.getByRole('checkbox').first().check();
-  await expect(page.locator('[data-entry-echo]')).toContainText('→');
+  const composer = await enterRide(page, trackLine, true);
+  await expect(composer.locator('[data-ride-entry-route]')).toContainText('→');
   await confirmRide(page);
   await expect(rides(page)).toHaveCount(1);
   await expect(metric(page, 'stations')).toContainText('2');
-  await page.getByRole('button', { name: nav.footprint, exact: true }).click();
+  await page.getByRole('link', { name: nav.footprint, exact: true }).click();
   await expect(page.locator('[data-segment-id][data-lit="true"]')).toHaveCount(1);
-  await page.getByRole('button', { name: nav.museum, exact: true }).click();
+  await page.getByRole('link', { name: nav.museum, exact: true }).click();
   await collectTicket(page, 'kansai-maroon');
   const overflow = await page.evaluate(() => {
     const dialog = document.querySelector('[role="dialog"]');
@@ -208,7 +210,7 @@ test('real SQLite restores actual JSON CSV and SQLite downloads and protects the
   await expect(probe).toHaveAttribute('data-persistence-mode', 'opfs-sahpool');
   await probe.locator('[data-probe-action="write"]').click();
   await expect(probe).toHaveAttribute('data-probe-rows', '1');
-  await page.getByRole('button', { name: nav.museum, exact: true }).click();
+  await page.getByRole('link', { name: nav.museum, exact: true }).click();
   for (const template of COMMEMORATIVE_TEMPLATE_IDS) {
     await collectTicket(page, template);
   }
@@ -324,7 +326,7 @@ test('real SQLite restores actual JSON CSV and SQLite downloads and protects the
         info.outputPath(`restored-${format}.json`),
       );
       expect(JSON.parse(roundtrip.toString())).toEqual(json);
-      await restored.getByRole('button', { name: nav.museum, exact: true }).click();
+      await restored.getByRole('link', { name: nav.museum, exact: true }).click();
       await expect(restored.locator('[data-ticket-card]')).toHaveCount(3);
       for (const [templateIndex, template] of COMMEMORATIVE_TEMPLATE_IDS.entries()) {
         await restored
@@ -372,7 +374,7 @@ test('real SQLite restores actual JSON CSV and SQLite downloads and protects the
   await reopened.goto('/journey');
   await expect(storage(reopened)).toHaveAttribute('data-journey-storage', 'opfs-sahpool');
   await expect(rides(reopened)).toHaveCount(1);
-  await reopened.getByRole('button', { name: nav.museum, exact: true }).click();
+  await reopened.getByRole('link', { name: nav.museum, exact: true }).click();
   await expect(reopened.locator('[data-ticket-card]')).toHaveCount(3);
   const allErrors = [...errors, ...otherErrors, ...reopenErrors];
   process.stdout.write(
@@ -386,11 +388,10 @@ test('formal rolling stock renders three detail levels and assigns one confirmed
 }, info) => {
   const errors = watchErrors(page);
   await page.goto(`/journey?view=record&line=${trackLine}&date=${date}`);
-  const composer = await openManual(page);
-  await composer.getByRole('checkbox').first().check();
+  await enterRide(page);
   await confirmRide(page);
   await expect(metric(page, 'vehicles').locator('strong')).toHaveText('0');
-  await page.getByRole('button', { name: nav.vehicles, exact: true }).click();
+  await page.getByRole('link', { name: nav.vehicles, exact: true }).click();
   await page.locator('[data-series-card="sk:vehicle:jp:jr-west-225"]').click();
   const stage = page.locator('[data-rolling-stock-stage]');
   await expect(stage).toHaveAttribute('data-webgl', 'true');
@@ -411,7 +412,8 @@ test('formal rolling stock renders three detail levels and assigns one confirmed
   await page.getByRole('button', { name: vehicles.confirmRiddenBtn, exact: true }).click();
   await expect(page.locator('[data-ridden-badge]')).toHaveText(vehicles.riddenBadge);
   const persistence = await mode(page).getAttribute('data-journey-mode');
-  await page.getByRole('button', { name: nav.journey, exact: true }).click();
+  // P3.5-W2: the ride log is a Journey section link, no longer a back button.
+  await page.getByRole('link', { name: nav.journey, exact: true }).click();
   await expect(metric(page, 'vehicles').locator('strong')).toHaveText('1');
   process.stdout.write(
     `[gate3] ${info.project.name} rolling stock mode=${persistence} renderer=${backend} errors=${errors.length}\n`,

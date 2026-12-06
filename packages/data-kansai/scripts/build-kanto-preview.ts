@@ -452,6 +452,23 @@ export function buildKantoPreviewDataset(): KantoPreviewBuildOutput {
     });
   }
 
+  const VERIFIED_KANTO_INTERCHANGES: Readonly<
+    Record<string, { gateType: Interchange['gateType']; notes: string }>
+  > = {
+    'sk:interchange:kanto:tokyo-metro-003650--toei-003657': {
+      gateType: 'in_gate',
+      notes: 'K-C02: 東京メトロ東西線・半蔵門線と都営新宿線の共用改札（2020-03-14 供用開始）。',
+    },
+    'sk:interchange:kanto:tokyo-metro-003652--toei-003660': {
+      gateType: 'out_of_gate',
+      notes: 'J-C01/J-C02: 東京メトロ半蔵門線と都営三田線・新宿線の改札外乗換。',
+    },
+    'sk:interchange:kanto:tokyo-metro-iidabashi--toei-iidabashi': {
+      gateType: 'out_of_gate',
+      notes: 'I-C01/I-C02: 東京メトロ東西線・有楽町線・南北線と都営大江戸線の改札外乗換。',
+    },
+  };
+
   const interchanges: Interchange[] = rawAtlas.interchanges.map((ic) => {
     const rawCxId = parseLegacyLabId(ic.stationComplexId, 'kanto', {
       entity: 'complex',
@@ -459,20 +476,29 @@ export function buildKantoPreviewDataset(): KantoPreviewBuildOutput {
     const finalCxId = supersededComplexIds.has(rawCxId)
       ? ('sk:complex:kanto:shinjuku' as SkId<'complex'>)
       : rawCxId;
+    const id = parseLegacyLabId(ic.id, 'kanto', { entity: 'interchange' }) as SkId<'interchange'>;
+    const verified = VERIFIED_KANTO_INTERCHANGES[id];
     return {
-      id: parseLegacyLabId(ic.id, 'kanto', { entity: 'interchange' }) as SkId<'interchange'>,
+      id,
       externalIds: ic.externalIds,
       names: toLocalizedNames(ic.names),
-      provenance: mapProvenance(ic.provenance),
+      provenance:
+        verified === undefined
+          ? mapProvenance(ic.provenance)
+          : {
+              sourceIds: ['sk:source:kanto:manual-verified-tokyo-ref'],
+              dataNature: 'manual-verified',
+              lastVerifiedAt: '2026-12-04',
+            },
       validFrom: ic.validFrom ?? null,
       validTo: ic.validTo ?? null,
       fromStationId: mapStationId(ic.fromStationId),
       toStationId: mapStationId(ic.toStationId),
       stationComplexId: finalCxId,
-      gateType: ic.gateType,
-      walkingMinutes: ic.walkingMinutes,
+      gateType: verified?.gateType ?? ic.gateType,
+      walkingMinutes: verified === undefined ? ic.walkingMinutes : null,
       stepFree: null,
-      notes: ic.notes,
+      notes: verified?.notes ?? ic.notes,
     };
   });
 

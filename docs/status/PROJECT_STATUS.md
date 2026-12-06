@@ -1,10 +1,26 @@
 # SENKIRO 项目状态
 
-快照 2026-12-04T11:20:00+08:00 · 协议 1.1 · 项目 ID `senkiro.main` · 总控 P3-Coord（Codex）
+快照 2026-12-06T19:36:24+08:00 · 协议 1.1 · 项目 ID `senkiro.main` · 总控 P3.5-Coord · [Claude](../dispatch/phase-3.5/P3.5-COORD-HANDOFF.md) · [署名更正与新旧 SHA](../dispatch/mvp-revision/commit-attribution.md)
+
+**当前工作：Phase 3.5 · Web MVP 体验修订，集成线 `integration/phase-3.5`，验收 9/9，Exit Gate 3.5 通过。** `main@a1a4eb6` 为体验基线，13 项原始反馈、16 张原图已登记。总控为 Claude，[派单、验收记录与启动词](../dispatch/phase-3.5/README.md)。署名按实际执行者，规则见 [HANDOFF_PROTOCOL §2 第 5 条](../dispatch/HANDOFF_PROTOCOL.md)；历史旧号见[对照表](../dispatch/mvp-revision/commit-sha-map.csv)。
+
+| 单元 | 内容 | 执行者 | 状态 |
+| --- | --- | --- | --- |
+| [P3.5-W0-S1](../dispatch/phase-3.5/p3.5-w0-s1-facts.md) | 车站与服务事实 | Codex | **已合入 2e0f089** |
+| [P3.5-W0-S2](../dispatch/phase-3.5/p3.5-w0-s2-references.md) | 票样、照片与官方素材 | Codex | **已合入 f0f5632** |
+| [P3.5-W0-S3](../dispatch/phase-3.5/p3.5-w0-s3-station3d.md) | 站内 3D 帧率与全屏 | Codex Sol | **已合入 6c7224d** |
+| [P3.5-W1-S1](../dispatch/phase-3.5/p3.5-w1-s1-map.md) | Atlas 地图与复合体 | Claude → Gemini 4 Neon | **已合入 b413d4d** |
+| [P3.5-W1-S2](../dispatch/phase-3.5/p3.5-w1-s2-route.md) | 地图选两端与票价分项 | Codex | **已合入 e7e3c5f** |
+| [P3.5-W1-S3](../dispatch/phase-3.5/p3.5-w1-s3-journey.md) | 从上下车站录入乘车 | Codex | **已合入 1adb02d** |
+| [P3.5-W1-S4](../dispatch/phase-3.5/p3.5-w1-s4-museum.md) | 票种、票面与纪念票收藏 | Claude → Gemini 4 Neon | **已合入 d9afcee** |
+| [P3.5-W1-S5](../dispatch/phase-3.5/p3.5-w1-s5-vehicles.md) | 车型识别与实拍图鉴 | Claude → Gemini 4 Neon | **已合入 9f6358c** |
+| [P3.5-W2](../dispatch/phase-3.5/p3.5-w2-exit.md#w2-验收与-exit-gate-35总控-2026-12-06) | 全链接线与 Exit Gate 3.5 | Claude | **已合入 2e6784b** |
+
+Exit Gate 3.5 通过：13 项反馈 11 项通过，#9 录入、#10 票面有条件通过。W2 合入后全仓检查、构建通过，单测 27/27 个任务、1127 项，全量 E2E 144/144。后续 F1 票面持久化、F2 录入类型、F3 地图镜位不阻塞关卡，见[判定与后续清单](../dispatch/phase-3.5/README.md#2026-12-06--w2-合入exit-gate-35-判定)。
 
 **Phase 3 已收官，Exit Gate 3 八项通过。** 正式 Web 已接通关西 Route、Journey、Atlas 点亮、车辆图鉴与 Ticket Museum。W2 合入 `a4166e5`，总控文档 1/1，工程 5/5。全仓单测 1037/1037，四配置 E2E 143/143，静态入口 181.6 KiB gzip。[总控八项判定](../dispatch/phase-3/README.md#exit-gate-3-总控验收2026-12-04)
 
-[项目 dashboard](dashboard.html) 可逐包核对 W2 集成树的 1037 项测试。[総合指令盤](workflow-atlas.html#current-dispatch) 顶部显示当前调度轨道，下方保留 Lab 至 P2-D1 的交互回放。
+[项目 dashboard](dashboard.html) 的逐包测试表仍是 Phase 3 收官时的 1037 项。[総合指令盤](workflow-atlas.html#current-dispatch) 顶部显示当前调度轨道，下方是 Lab 至 P3.5 的交互回放。
 
 ## Phase 2 历史验收
 
