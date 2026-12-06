@@ -1,6 +1,6 @@
 # Phase 3.5 · Web MVP 体验修订
 
-2026-12-04，起点为已发布的 `origin/main@a1a4eb6`。前期派单点为 `065146c`。独立集成线为 `integration/phase-3.5`，总控为 `P3.5-Coord`。阶段 3 的 1037 项单测和 143 项 E2E 属于上一版本。本轮接收 13 项反馈，九个单元，当前验收 6/9。全站美术重构由 Morii 另开会话。本轮仍需解决图上读不出线路、认不出车型、点不到站和实际操作卡顿等影响使用的问题。
+2026-12-04，起点为已发布的 `origin/main@a1a4eb6`。前期派单点为 `065146c`。独立集成线为 `integration/phase-3.5`，总控为 `P3.5-Coord`。阶段 3 的 1037 项单测和 143 项 E2E 属于上一版本。本轮接收 13 项反馈，九个单元，当前验收 8/9。全站美术重构由 Morii 另开会话。本轮仍需解决图上读不出线路、认不出车型、点不到站和实际操作卡顿等影响使用的问题。
 
 [Morii 原话与图 1–16 摘要](../mvp-revision/original.md) · [票样、照片与官方标识来源](../mvp-revision/sources.md) · [项目看板](../../status/dashboard.html) · [独立指令盘](../../status/workflow-atlas.html#current-dispatch)
 
@@ -50,7 +50,7 @@ Codex 总控确认，放行与资料校正 `626cc85`、安装记录 `961f637`、
 | 1 | [P3.5-W1-S3 · 乘车录入](p3.5-w1-s3-journey.md) | 同上；同波按已有 JourneyAccess 与注入样例开发，真实接线在 Exit 验收。 |
 | 1 | [P3.5-W1-S4 · 票种与纪念票](p3.5-w1-s4-museum.md) | 同上；交付旧票恢复与实物导出反例。 |
 | 1 | [P3.5-W1-S5 · 模型与实拍](p3.5-w1-s5-vehicles.md) | 同上；交付稳定 series ID、适用服务、许可记录及预览入口。 |
-| 2 | [P3.5-W2 · 信息架构与全链路回归](p3.5-w2-exit.md) | Station3D 和 Wave 1 全部验收后建树。从正式页面按上表复核 13 条。 |
+| 2 | [P3.5-W2 · 信息架构与全链路回归](p3.5-w2-exit.md) | 2026-12-06 已放行，树 `mvpr-exit`。从正式页面按上表复核 13 条。 |
 
 **交界约定。** Map 提供带对象类型和稳定 ID 的候选，Route 发起选端点并消费结果，Exit 独占共享路由、壳及返回状态。Facts 查证后由 Map 落地车站/复合体、Route 落地服务与票价、Vehicles 落地线路服务与实车适配。Journey 采用的报价和票种同源，正式装配由 Exit 统一。References 记录事实来源及复用许可；使用素材的单元负责对应产物和归属展示。若确需先改共享契约，总控先冻结字段、空值和旧记录语义，单独放行前置补丁后再建依赖树。
 
@@ -67,7 +67,7 @@ Codex 总控确认，放行与资料校正 `626cc85`、安装记录 `961f637`、
 | W0-S1 / S2 | 已合入 | 两份研究的抽验、合并提交与未测边界见下文 |
 | W0-S3 | 已合入 `6c7224d`，4/9 | W2 在正式页复核反馈 4 |
 | W1-S1 至 S5 | 五树已就绪，共同起点 `a471ffe7352ff64664e348b0a02742cd4fa27baf` | map、route、journey、museum、vehicles 的离线冻结安装均退出 0。pnpm 10.33.0 各复用 201 包，零下载，安装后各树干净。S4 已合入 `d9afcee`；S2 R1 已合入 `e7e3c5f`；S3 跨日补丁已做，[R2](p3.5-w1-s3-journey.md#r2--atlas-联动旧用例2026-12-06-放行)修 Atlas 联动旧用例；S5 已合入 `9f6358c`；S1 由 Gemini 4 Neon 续做中 |
-| W2 | 等 W1-S1、W1-S3 合入 | 建正式验收树，逐条填入 13 项结果 |
+| W2 | 已放行，[放行节](p3.5-w2-exit.md#w2-放行总控-2026-12-06) | 回交后逐条填入 13 项结果 |
 
 首批旧树读取本集成树中的正式派单即可继续。报告保留原 mvpr 名称，标题带正式单号。总控收件后逐次追加日期、单号、候选 SHA、复跑证据、退回理由或合并 SHA，并同步两块看板。
 
@@ -186,3 +186,32 @@ Morii 决定由原 Claude 总控窗口继续，不另开总控。集成线起点
 | [P3.5-W2](p3.5-w2-exit.md) | 全链接线与 Exit Gate 3.5 | 未派 | 等 W1-S1、W1-S3 合入后放行 |
 
 下一步：等 W1-S3 R2 和 W1-S1 地图回交，两单合入后放行 W2。
+
+## 2026-12-06 · W1-S3、W1-S1 合入，W2 放行
+
+**W1-S3 journey R2 合入 `1adb02d9e984ab354e144878c6c3457ee63ab88a`。** 候选 `9595b4e1a6a4ebcb35b09abd61c71c5e0c3f3d75`，R2 只有一笔提交，只署 Codex。全单的署名都只有 Codex。R2 只改了获批的那条 Atlas 用例：换成预填两端，点亮和撤销点亮的断言原样保留。全单改动在写区内，加上前置补丁追加的 `journey-store` 两个文件和 R2 那个测试文件。
+
+**W1-S1 map 合入 `b413d4de0b1d84990d32225bcc2502649f10c4f6`。** 候选 `1211e84a30ed4c0fac4c0aa1fb8ead997137e446`。
+- 署名：Claude 2 笔只署 Claude（`72290bc`、`b269b8b`），Gemini 4 Neon 6 笔只署 Gemini（`67e123a` 起），与报告的 Model Used 一致。
+- 写区：47 个文件都在 ownedPaths 内。新增两个 ODbL 底图共约 20 MB，派单要求独立输出这两个文件。
+- 原窗口复验：连续两次构建出的 5 个 pmtiles，SHA-256 完全一致。
+
+**全仓。** 两单依次合入后，`pnpm check`、`pnpm test`、`pnpm build` 都退出 0。测试 27/27 个任务、1111 项，其中 `web` 216、`data-kansai` 82、`data-pipeline` 16、`journey-store` 21。本次没有复跑 E2E。地图窗口自己跑的 E2E 首跑 141/143，WebKit 有 2 项偶发 pmtiles 报错，单独复跑通过。
+
+**W2 放行。** 六份工程单全部合入，按退出条件放行 W2。树为 `E:\Workteree\SENKIRO\mvpr-exit`，分支 `feat/mvpr-exit`，起点就是本节所在的集成线提交。上游 SHA 和六项未结事项见 [W2 放行节](p3.5-w2-exit.md#w2-放行总控-2026-12-06)。启动词用该派单原有的[总控定稿](p3.5-w2-exit.md#独立窗口启动词总控定稿)，执行者是 Codex Sol。
+
+**九单一览（验收 8/9）**
+
+| 单元 | 内容 | 执行者 | 状态 |
+|---|---|---|---|
+| [P3.5-W0-S1](p3.5-w0-s1-facts.md) | 车站与服务事实 | Codex | 已合入 2e0f089 |
+| [P3.5-W0-S2](p3.5-w0-s2-references.md) | 票样、照片与官方素材 | Codex | 已合入 f0f5632 |
+| [P3.5-W0-S3](p3.5-w0-s3-station3d.md) | 站内 3D 帧率与全屏 | Codex Sol | 已合入 6c7224d |
+| [P3.5-W1-S1](p3.5-w1-s1-map.md) | Atlas 地图与复合体 | Claude → Gemini 4 Neon | 已合入 b413d4d |
+| [P3.5-W1-S2](p3.5-w1-s2-route.md) | 地图选两端与票价分项 | Codex | 已合入 e7e3c5f |
+| [P3.5-W1-S3](p3.5-w1-s3-journey.md) | 从上下车站录入乘车 | Codex | 已合入 1adb02d |
+| [P3.5-W1-S4](p3.5-w1-s4-museum.md) | 票种、票面与纪念票收藏 | Claude → Gemini 4 Neon | 已合入 d9afcee |
+| [P3.5-W1-S5](p3.5-w1-s5-vehicles.md) | 车型识别与实拍图鉴 | Claude → Gemini 4 Neon | 已合入 9f6358c |
+| [P3.5-W2](p3.5-w2-exit.md#w2-放行总控-2026-12-06) | 全链接线与 Exit Gate 3.5 | Codex Sol | 已放行，等 Morii 打开窗口 |
+
+下一步：W2 在 mvpr-exit 开工，回交后总控逐条判定 13 项反馈，通过即发布 Exit Gate 3.5。
