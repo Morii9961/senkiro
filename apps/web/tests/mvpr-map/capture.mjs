@@ -45,7 +45,10 @@ function tileCorner([lon, lat], z) {
   const y = Math.round(yf);
   const cLon = (x / n) * 360 - 180;
   const cLat = (Math.atan(Math.sinh(Math.PI * (1 - (2 * y) / n))) * 180) / Math.PI;
-  return { center: [cLon, cLat], tiles: [`${z}/${x - 1}/${y - 1}`, `${z}/${x}/${y - 1}`, `${z}/${x - 1}/${y}`, `${z}/${x}/${y}`] };
+  return {
+    center: [cLon, cLat],
+    tiles: [`${z}/${x - 1}/${y - 1}`, `${z}/${x}/${y - 1}`, `${z}/${x - 1}/${y}`, `${z}/${x}/${y}`],
+  };
 }
 
 const DESKTOP = { width: 1440, height: 900 };
@@ -57,19 +60,95 @@ const PHONE = { width: 390, height: 844 };
  * offers a list. `keys` are typed after focusing the map (keyboard path).
  */
 const SCENES = [
-  { id: '01-osaka-z11-seam', region: 'kansai', at: [135.5, 34.68], zoom: 11, snap: 11, viewport: DESKTOP },
-  { id: '02-osaka-z13-seam', region: 'kansai', at: [135.5, 34.675], zoom: 13, snap: 13, viewport: DESKTOP },
-  { id: '03-namba-z14.6-seam', region: 'kansai', at: [135.5, 34.666], zoom: 14.6, snap: 14, viewport: DESKTOP },
-  { id: '04-namba-overview-z14', region: 'kansai', at: [135.5005, 34.6655], zoom: 14, viewport: DESKTOP },
-  { id: '05-namba-click', region: 'kansai', at: [135.5005, 34.6655], zoom: 15.2, viewport: DESKTOP, click: 'complex:sk:complex:kansai:osaka-namba' },
-  { id: '06-tennoji-z14', region: 'kansai', at: [135.5145, 34.6465], zoom: 14.5, viewport: DESKTOP, click: 'station:sk:station:kansai:jr-west-tennoji' },
-  { id: '07-kudanshita-click', region: 'kanto', at: [139.7515, 35.6955], zoom: 15.5, viewport: DESKTOP, click: 'station:sk:station:kanto:tokyo-metro-003650' },
-  { id: '08-iidabashi-click', region: 'kanto', at: [139.7449, 35.7021], zoom: 15, viewport: DESKTOP, click: 'station:sk:station:kanto:tokyo-metro-iidabashi' },
-  { id: '09-jimbocho-click', region: 'kanto', at: [139.7577, 35.6959], zoom: 15.5, viewport: DESKTOP, click: 'station:sk:station:kanto:toei-003660' },
+  {
+    id: '01-osaka-z11-seam',
+    region: 'kansai',
+    at: [135.5, 34.68],
+    zoom: 11,
+    snap: 11,
+    viewport: DESKTOP,
+  },
+  {
+    id: '02-osaka-z13-seam',
+    region: 'kansai',
+    at: [135.5, 34.675],
+    zoom: 13,
+    snap: 13,
+    viewport: DESKTOP,
+  },
+  {
+    id: '03-namba-z14.6-seam',
+    region: 'kansai',
+    at: [135.5, 34.666],
+    zoom: 14.6,
+    snap: 14,
+    viewport: DESKTOP,
+  },
+  {
+    id: '04-namba-overview-z14',
+    region: 'kansai',
+    at: [135.5005, 34.6655],
+    zoom: 14,
+    viewport: DESKTOP,
+  },
+  {
+    id: '05-namba-click',
+    region: 'kansai',
+    at: [135.5005, 34.6655],
+    zoom: 15.2,
+    viewport: DESKTOP,
+    click: 'complex:sk:complex:kansai:osaka-namba',
+  },
+  {
+    id: '06-tennoji-z14',
+    region: 'kansai',
+    at: [135.5145, 34.6465],
+    zoom: 14.5,
+    viewport: DESKTOP,
+    click: 'station:sk:station:kansai:jr-west-tennoji',
+  },
+  {
+    id: '07-kudanshita-click',
+    region: 'kanto',
+    at: [139.7515, 35.6955],
+    zoom: 15.5,
+    viewport: DESKTOP,
+    click: 'station:sk:station:kanto:tokyo-metro-003650',
+  },
+  {
+    id: '08-iidabashi-click',
+    region: 'kanto',
+    at: [139.7449, 35.7021],
+    zoom: 15,
+    viewport: DESKTOP,
+    click: 'station:sk:station:kanto:tokyo-metro-iidabashi',
+  },
+  {
+    id: '09-jimbocho-click',
+    region: 'kanto',
+    at: [139.7577, 35.6959],
+    zoom: 15.5,
+    viewport: DESKTOP,
+    click: 'station:sk:station:kanto:toei-003660',
+  },
   // Hanshin Main Line crosses the JR Osaka Loop Line here; nearest station 461 m: no transfer.
-  { id: '10-crossing-no-transfer', region: 'kansai', at: [135.4816, 34.69414], zoom: 15.5, viewport: DESKTOP, click: 'point:135.4816,34.69414' },
+  {
+    id: '10-crossing-no-transfer',
+    region: 'kansai',
+    at: [135.4816, 34.69414],
+    zoom: 15.5,
+    viewport: DESKTOP,
+    click: 'point:135.4816,34.69414',
+  },
   { id: '11-phone-osaka-labels', region: 'kansai', at: [135.5, 34.69], zoom: 13, viewport: PHONE },
-  { id: '12-phone-kudanshita-tap', region: 'kanto', at: [139.7515, 35.6955], zoom: 15.5, viewport: PHONE, click: 'station:sk:station:kanto:tokyo-metro-003650' },
+  {
+    id: '12-phone-kudanshita-tap',
+    region: 'kanto',
+    at: [139.7515, 35.6955],
+    zoom: 15.5,
+    viewport: PHONE,
+    click: 'station:sk:station:kanto:tokyo-metro-003650',
+  },
 ];
 
 const browser = await chromium.launch({
@@ -172,7 +251,11 @@ for (const theme of ['light', 'dark']) {
         const list = page.locator('[data-atlas-candidates]');
         record.candidates = (await list.count())
           ? await list.locator('[data-candidate-id]').evaluateAll((nodes) =>
-              nodes.map((n) => ({ id: n.getAttribute('data-candidate-id'), kind: n.getAttribute('data-candidate-kind'), text: n.textContent })),
+              nodes.map((n) => ({
+                id: n.getAttribute('data-candidate-id'),
+                kind: n.getAttribute('data-candidate-kind'),
+                text: n.textContent,
+              })),
             )
           : null;
         record.urlAfterClick = new URL(page.url()).search;
