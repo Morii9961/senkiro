@@ -80,6 +80,7 @@ export interface ReviewLegItem {
   readonly direction: TravelDirection;
   readonly farePaidYen: number | null;
   readonly fareInputText: string;
+  readonly quotedFareYen?: number;
   readonly vehicleSeriesId: SkId<'vehicle'> | null;
   readonly trainNumber: string | null;
   readonly notes: string | null;
@@ -477,7 +478,7 @@ export function analyzeDirectedDraftSegments(
   segmentIds: readonly SkId<'segment'>[],
   originStationId: SkId<'station'>,
   destinationStationId: SkId<'station'>,
-  routeLeg?: RouteRideLeg,
+  routeLeg?: Pick<RouteRideLeg, 'throughServiceId' | 'stopStationIds'>,
 ): DirectedDraftAnalysisResult {
   if (segmentIds.length === 0) {
     return { ok: false, reason: 'empty-segments' };
@@ -688,6 +689,7 @@ export interface BuildReviewedRideLegParams {
   readonly travelDate: string;
   readonly leg: ReviewLegItem;
   readonly timestamp?: string;
+  readonly through?: Parameters<typeof analyzeDirectedDraftSegments>[4];
 }
 
 export type BuildReviewedRideLegResult =
@@ -738,7 +740,7 @@ export function buildReviewedRideLeg(
     leg.segmentIds,
     leg.originStationId,
     leg.destinationStationId,
-    leg.routeLeg,
+    params.through ?? leg.routeLeg,
   );
   if (!directed.ok) {
     return { ok: false, reason: directed.reason };
@@ -973,12 +975,23 @@ export function draftsToReviewLegs(
       lineId: draft.lineId,
       segmentIds: [...draft.segmentIds],
       direction: 'forward',
-      farePaidYen: draft.farePaidYen,
-      fareInputText: draft.farePaidYen === null ? '' : String(draft.farePaidYen),
+      farePaidYen: null,
+      fareInputText: '',
+      ...(draft.farePaidYen === null ? {} : { quotedFareYen: draft.farePaidYen }),
       vehicleSeriesId: draft.vehicleSeriesId,
       trainNumber: draft.trainNumber,
       notes: draft.notes,
-      externalIds: { ...draft.externalIds },
+      externalIds: {
+        ...draft.externalIds,
+        ...(draft.farePaidYen === null
+          ? {}
+          : {
+              'senkiro:ride-entry:route-draft-quote': JSON.stringify({
+                travelDate: draft.travelDate,
+                amountYen: draft.farePaidYen,
+              }),
+            }),
+      },
       names: { ...draft.names },
       provenance: cloneProvenance(draft.provenance),
       validFrom: draft.validFrom,
