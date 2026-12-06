@@ -2,13 +2,14 @@
   "schema_version": "1.1",
   "project_id": "senkiro.main",
   "project_name": "SENKIRO",
-  "snapshot_at": "2026-12-06T11:47:34+08:00",
+  "snapshot_at": "2026-12-06T16:59:21+08:00",
   "source": {
     "branch": "integration/phase-3.5",
     "base_main_sha": "a1a4eb6",
-    "integration_sha": "d9afcee3c6065e1e4bdae05bb37fadcf241b0115",
+    "integration_sha": "e7e3c5ff648cff36a742fddd9854593abb0db1f4",
     "tests_rerun": true,
     "basis": [
+      "2026-12-06 合入 W1-S2 R1（e7e3c5f）后全仓 pnpm check / test / build 退出 0，27/27 个测试任务、1061 项全部通过；未复跑 E2E。",
       "2026-12-06 合入 W0-S3 R1（6c7224d）与 W1-S4（d9afcee）后全仓 pnpm check / test / build 退出 0，27/27 个测试任务、1055 项全部通过；未复跑 E2E。W1-S2 合入试跑时 data-kansai 站名覆盖计数 359≠356，退回 R1。",
       "已改写历史署名。262 笔 SHA 对照见 docs/dispatch/mvp-revision/commit-sha-map.csv。以下验收为旧号快照，本次未复跑工程测试。",
       "W0 两份研究已合入。候选 05f6a0d 定向复跑 188 项及三组 Chromium 专项通过，补测发现换乘恢复缺陷。Gate 3 全仓数字为历史基线。",
@@ -24,7 +25,7 @@
     "note": "2026-12-06 Morii 决定由原 Claude 总控窗口继续。验收与退回记录见 docs/dispatch/phase-3.5/README.md 末节。"
   },
   "stage": "phase_3_5_wave_1",
-  "summary": "验收 4/9：W0 两份研究、W0-S3 R1 与 W1-S4 已合入。W1-S2 退回 R1（站名覆盖计数），W1-S3 跨日批次语义已冻结，前置补丁交原窗口，W1-S1/S5 由 Gemini 4 Neon 续做。W2 等待。",
+  "summary": "验收 5/9：W0 两份研究、W0-S3 R1、W1-S2 与 W1-S4 已合入。W1-S3 跨日补丁已做，R2 修 Atlas 联动旧用例；W1-S1/S5 由 Gemini 4 Neon 续做。W2 等待。",
   "overall_progress": null,
   "milestones": [
     {
@@ -514,7 +515,7 @@
   ],
   "phase_3_5": {
     "issues": 13,
-    "accepted_units": 4,
+    "accepted_units": 5,
     "wave_1_base": "a471ffe7352ff64664e348b0a02742cd4fa27baf",
     "units": [
       {
@@ -553,18 +554,19 @@
       {
         "id": "P3.5-W1-S2",
         "title": "地图端点、规划与报价",
-        "status": "rework",
+        "status": "merged",
         "brief": "docs/dispatch/phase-3.5/p3.5-w1-s2-route.md",
-        "candidate_sha": "3b6aaada39cc8287558278dd173db308c6a4d537",
-        "review": "3b6aaad 退回 R1：机场线营业里程使 data-kansai 站名覆盖计数 356→359，测试未同步。"
+        "review": "R1 3926a6b 合入：站名覆盖计数 356→359。旧 E2E 的 Tickets 跳转断言交 W2 迁移。",
+        "merge_sha": "e7e3c5ff648cff36a742fddd9854593abb0db1f4",
+        "report": "docs/dispatch/reports/mvpr-route.md"
       },
       {
         "id": "P3.5-W1-S3",
         "title": "个人乘车录入",
         "status": "rework",
         "brief": "docs/dispatch/phase-3.5/p3.5-w1-s3-journey.md",
-        "head_sha": "c9d0dbae9016a0a09a64cbfb1624c453959524bc",
-        "review": "跨日批次语义已冻结，journey-store writes 前置补丁交原 Codex 窗口。"
+        "head_sha": "c38cf9ff52acb4794c74df342fab05665d1bebfa",
+        "review": "跨日批次补丁完成并经真实 SQLite 复验；R2 只改 atlas-journey.test.tsx 一条旧用例。"
       },
       {
         "id": "P3.5-W1-S4",
