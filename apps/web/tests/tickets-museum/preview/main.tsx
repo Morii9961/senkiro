@@ -76,6 +76,9 @@ function PreviewApp() {
     document.documentElement.lang = lang;
   }, [theme, lang]);
 
+  const activeBg = theme === 'dark' ? 'var(--sk-color-text)' : 'var(--sk-color-sign)';
+  const activeFg = theme === 'dark' ? 'var(--sk-color-text-inverse)' : 'var(--sk-color-sign-text)';
+
   return (
     <main
       style={{
@@ -107,9 +110,9 @@ function PreviewApp() {
               minHeight: '34px',
               padding: '0 10px',
               borderRadius: '4px',
-              border: '1px solid var(--sk-color-hairline-strong)',
-              background: lang === code ? 'var(--sk-color-sign)' : 'var(--sk-color-surface-raised)',
-              color: lang === code ? 'var(--sk-color-sign-text)' : 'var(--sk-color-text)',
+              border: `1px solid ${lang === code ? activeBg : 'var(--sk-color-hairline-strong)'}`,
+              background: lang === code ? activeBg : 'var(--sk-color-surface-raised)',
+              color: lang === code ? activeFg : 'var(--sk-color-text)',
               cursor: 'pointer',
               fontSize: '12px',
               fontWeight: 600,
@@ -129,10 +132,9 @@ function PreviewApp() {
               minHeight: '34px',
               padding: '0 10px',
               borderRadius: '4px',
-              border: '1px solid var(--sk-color-hairline-strong)',
-              background:
-                theme === mode ? 'var(--sk-color-sign)' : 'var(--sk-color-surface-raised)',
-              color: theme === mode ? 'var(--sk-color-sign-text)' : 'var(--sk-color-text)',
+              border: `1px solid ${theme === mode ? activeBg : 'var(--sk-color-hairline-strong)'}`,
+              background: theme === mode ? activeBg : 'var(--sk-color-surface-raised)',
+              color: theme === mode ? activeFg : 'var(--sk-color-text)',
               cursor: 'pointer',
               fontSize: '12px',
               fontWeight: 600,

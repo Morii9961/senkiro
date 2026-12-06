@@ -133,6 +133,93 @@ async function runInteractiveJourney(browser, browserName) {
     );
     await page.locator('[data-museum-detail]').waitFor();
     await page.getByText('已脱离原乘车记录的票面快照无法关联实时行程点亮数据。').waitFor();
+    assert.equal(
+      await page.getByRole('button', { name: '生成一键高清旅程海报' }).count(),
+      0,
+      'Detached snapshot must not expose poster button',
+    );
+
+    // 3. P3.5-W1-S4 typed products: collect JR + reserved -> save -> reopen -> switch parts -> switch lang -> album
+    await page.goto(`${origin}?view=collect&lang=zh-CN&theme=light`);
+    await page.locator('[data-museum-collect]').waitFor();
+    await page
+      .locator('[data-museum-collect] select')
+      .selectOption('sk:ride:kansai:fixture-shinosaka-tokyo');
+    await page.locator('[data-collect-base="jr-fare"]').click();
+    await page.locator('[data-collect-addon="jr-ltd-exp-reserved"]').click();
+
+    const farePart = page.locator('[data-collect-part="jr-fare"]');
+    await farePart.waitFor();
+    await farePart
+      .locator('svg')
+      .getByText(/大阪市内/)
+      .first()
+      .waitFor();
+    const reservedPart = page.locator('[data-collect-part="jr-ltd-exp-reserved"]');
+    await reservedPart.getByText(/特急券或私铁券不印区域名/).waitFor();
+    await reservedPart
+      .locator('svg')
+      .getByText(/新大阪/)
+      .first()
+      .waitFor();
+    await reservedPart.locator('[data-face-field="car"]').getByText('留空').waitFor();
+
+    await page.getByRole('button', { name: '保存至收藏册' }).click();
+    await page.locator('[data-museum-detail]').waitFor();
+    await page.locator('[data-sibling-parts]').waitFor();
+    const siblingButtons = page.locator('[data-sibling-parts] button');
+    assert.equal(await siblingButtons.count(), 2, 'Expected 2 sibling parts after saving pair');
+    await siblingButtons.nth(1).click();
+    await page.locator('[data-detail-face="jr-ltd-exp-reserved"]').waitFor();
+    const actualStationsText = await page.locator('[data-actual-stations]').textContent();
+    assert(
+      actualStationsText?.includes('sk:station:kansai:jr-central-shinosaka'),
+      'Actual origin station ID must stay intact',
+    );
+
+    await page.locator('[data-preview-lang="ja"]').click();
+    await page.getByText('券種', { exact: true }).first().waitFor();
+    await page.locator('[data-preview-lang="en"]').click();
+    await page.getByText('Ticket type', { exact: true }).first().waitFor();
+    await page.locator('[data-preview-lang="zh-CN"]').click();
+    await page.getByRole('button', { name: '返回收藏册' }).click();
+    await page.locator('[data-ticket-card]').first().waitFor();
+
+    // 4. Missing faceStore fallback (faces=0) -> warns & reopens in legacy look
+    await page.goto(`${origin}?view=collect&faces=0&lang=zh-CN&theme=light`);
+    await page.locator('[data-museum-collect]').waitFor();
+    await page.locator('[data-collect-base="jr-fare"]').click();
+    await page.locator('[data-face-store-missing]').waitFor();
+    await page.getByRole('button', { name: '保存至收藏册' }).click();
+    await page.locator('[data-museum-detail]').waitFor();
+    await page.locator('[data-legacy-face]').waitFor();
+    assert.equal(await page.locator('[data-detail-face]').count(), 0);
+
+    // 5. Insufficient-evidence zone fallback (Kyoto -> Tennoji) & long-name private ticket
+    await page.goto(`${origin}?view=collect&lang=zh-CN&theme=light`);
+    await page.locator('[data-museum-collect]').waitFor();
+    await page
+      .locator('[data-museum-collect] select')
+      .selectOption('sk:ride:kansai:fixture-kyoto-tennoji');
+    await page.locator('[data-collect-base="jr-fare"]').click();
+    await page
+      .locator('[data-collect-part="jr-fare"]')
+      .getByText(/营业公里、出入区或来源不足/)
+      .first()
+      .waitFor();
+
+    await page.goto(
+      `${origin}?view=detail&ticket=sk:ticket:kansai:fixture-hanshin-private&lang=ja&theme=light`,
+    );
+    await page.locator('[data-detail-face="private-fare"]').waitFor();
+    await page.locator('[data-testid="detail-specimen"] svg').waitFor();
+    const privateSvgText = await page.locator('[data-testid="detail-specimen"] svg').textContent();
+    const compactPrivateText = (privateSvgText ?? '').replace(/\s+/g, '');
+    assert(compactPrivateText.includes('鳴尾・武庫川女子大前'), 'Long station name missing');
+    assert(
+      !compactPrivateText.includes('…'),
+      'Long station name must not be truncated with ellipsis',
+    );
 
     assert.equal(errors.length, 0, `${browserName} encountered errors: ${errors.join('; ')}`);
     return { browser: browserName, version: browser.version(), passed: true, errors };
@@ -150,36 +237,59 @@ async function exportAndAuditDownloads(browser) {
   const exportsReport = [];
 
   try {
-    const templateCases = [
+    const faceCases = [
       {
-        template: 'jnr-seiji',
-        ticket: 'sk:ticket:kansai:fixture-seiji-1',
-        lang: 'zh-CN',
-        theme: 'light',
-        expectedWidth: 1720,
-        expectedHeight: 920,
-      },
-      {
-        template: 'showa-b-ticket',
-        ticket: 'sk:ticket:kansai:fixture-showa-2',
+        name: 'jr-fare',
+        ticket: 'sk:ticket:kansai:fixture-jr-fare-zone',
         lang: 'ja',
         theme: 'light',
         expectedWidth: 1720,
-        expectedHeight: 880,
+        expectedHeight: 1000,
+        expectedText: '大阪市内',
       },
       {
-        template: 'kansai-maroon',
+        name: 'jr-ltd-exp-unreserved',
+        ticket: 'sk:ticket:kansai:fixture-kyoto-tennoji-unreserved',
+        lang: 'ja',
+        theme: 'light',
+        expectedWidth: 1720,
+        expectedHeight: 1000,
+        expectedText: '京都',
+      },
+      {
+        name: 'jr-ltd-exp-reserved',
+        ticket: 'sk:ticket:kansai:fixture-tennoji-kix-reserved',
+        lang: 'ja',
+        theme: 'light',
+        expectedWidth: 1720,
+        expectedHeight: 1000,
+        expectedText: '関西空港',
+      },
+      {
+        name: 'private-fare',
+        ticket: 'sk:ticket:kansai:fixture-hanshin-private',
+        lang: 'ja',
+        theme: 'light',
+        expectedWidth: 1720,
+        expectedHeight: 1000,
+        expectedText: '鳴尾・武庫川女子大前',
+      },
+      {
+        name: 'legacy-detached',
         ticket: 'sk:ticket:kansai:fixture-maroon-detached',
+        template: 'kansai-maroon',
         lang: 'en',
         theme: 'light',
         expectedWidth: 1720,
         expectedHeight: 1000,
+        expectedText: 'Tenjimbashisuji',
       },
     ];
 
-    for (const item of templateCases) {
+    for (const item of faceCases) {
+      const templateQuery = item.template ? `&template=${item.template}` : '';
       await page.goto(
-        `${origin}?view=detail&ticket=${item.ticket}&template=${item.template}&lang=${item.lang}&theme=${item.theme}`,
+        `${origin}?view=detail&ticket=${item.ticket}${templateQuery}&lang=${item.lang}&theme=${item.theme}`,
       );
       await page.locator('[data-museum-detail]').waitFor();
 
@@ -192,7 +302,7 @@ async function exportAndAuditDownloads(browser) {
             : 'Download HD PNG (2x)';
       await page.getByRole('button', { name: pngLabel }).click();
       const pngDownload = await pngDownloadPromise;
-      const pngPath = fileURLToPath(new URL(`ticket-${item.template}.png`, exportsDir));
+      const pngPath = fileURLToPath(new URL(`ticket-${item.name}.png`, exportsDir));
       await pngDownload.saveAs(pngPath);
 
       const svgDownloadPromise = page.waitForEvent('download');
@@ -204,7 +314,7 @@ async function exportAndAuditDownloads(browser) {
             : 'Download SVG';
       await page.getByRole('button', { name: svgLabel }).click();
       const svgDownload = await svgDownloadPromise;
-      const svgPath = fileURLToPath(new URL(`ticket-${item.template}.svg`, exportsDir));
+      const svgPath = fileURLToPath(new URL(`ticket-${item.name}.svg`, exportsDir));
       await svgDownload.saveAs(svgPath);
 
       exportsReport.push(
@@ -214,13 +324,14 @@ async function exportAndAuditDownloads(browser) {
           svgPath,
           item.expectedWidth,
           item.expectedHeight,
+          item.expectedText,
         ),
       );
     }
 
-    // Export HD poster
+    // Export HD poster with typed face (jr-fare zone example)
     await page.goto(
-      `${origin}?view=poster&ticket=sk:ticket:kansai:fixture-seiji-1&lang=ja&theme=light`,
+      `${origin}?view=poster&ticket=sk:ticket:kansai:fixture-jr-fare-zone&lang=ja&theme=light`,
     );
     await page.locator('[data-museum-poster]').waitFor();
 
@@ -237,7 +348,7 @@ async function exportAndAuditDownloads(browser) {
     await posterSvg.saveAs(posterSvgPath);
 
     exportsReport.push(
-      await inspectExportedPair(browser, posterPngPath, posterSvgPath, 2160, 2760),
+      await inspectExportedPair(browser, posterPngPath, posterSvgPath, 2160, 2760, '大阪市内'),
     );
   } finally {
     await page.close();
@@ -246,14 +357,32 @@ async function exportAndAuditDownloads(browser) {
   return exportsReport;
 }
 
-async function inspectExportedPair(browser, pngPath, svgPath, expectedWidth, expectedHeight) {
+async function inspectExportedPair(
+  browser,
+  pngPath,
+  svgPath,
+  expectedWidth,
+  expectedHeight,
+  expectedText,
+) {
   const pngBytes = await readFile(pngPath);
   const svgText = await readFile(svgPath, 'utf8');
 
   assert(svgText.includes(WATERMARK), `SVG missing watermark: ${svgPath}`);
+  const plainSvgText = svgText.replace(/<[^>]+>/g, '').replace(/\s+/g, '');
   assert(
-    !/<image\b|<foreignObject\b|<script\b|data:image\//i.test(svgText),
-    `Forbidden SVG tag in ${svgPath}`,
+    plainSvgText.includes(expectedText.replace(/\s+/g, '')),
+    `SVG missing expected text "${expectedText}": ${svgPath}`,
+  );
+  assert(
+    !svgText.includes('1,200') && !svgText.includes('¥1200'),
+    `Forbidden ¥1,200 in ${svgPath}`,
+  );
+  assert(
+    !/<image\b|<foreignObject\b|<script\b|data:image\/|xlink:href\b|https?:\/\/(?!www\.w3\.org\/2000\/svg\b)/i.test(
+      svgText,
+    ),
+    `Forbidden SVG tag or external link in ${svgPath}`,
   );
 
   const viewer = await browser.newPage({ viewport: { width: 1280, height: 960 } });
@@ -288,6 +417,7 @@ async function inspectExportedPair(browser, pngPath, svgPath, expectedWidth, exp
       naturalWidth: dimensions.naturalWidth,
       naturalHeight: dimensions.naturalHeight,
       svgWatermarkPresent: true,
+      expectedTextPresent: true,
       barcodeScanFormats: SCAN_FORMATS,
       barcodeHits: decodedFromPng.length,
     };
@@ -299,47 +429,92 @@ async function inspectExportedPair(browser, pngPath, svgPath, expectedWidth, exp
 async function captureUiMatrix(browser) {
   const matrix = [
     {
-      id: '01-detail-jnr-seiji-desktop-1440x900',
+      id: '01-jr-fare-zone-desktop-1440x900',
       viewport: { width: 1440, height: 900 },
-      query: 'view=detail&ticket=sk:ticket:kansai:fixture-seiji-1&template=jnr-seiji&lang=zh-CN',
-      lang: 'zh-CN',
-    },
-    {
-      id: '02-detail-showa-b-desktop-1440x900',
-      viewport: { width: 1440, height: 900 },
-      query: 'view=detail&ticket=sk:ticket:kansai:fixture-showa-2&template=showa-b-ticket&lang=ja',
+      query: 'view=detail&ticket=sk:ticket:kansai:fixture-jr-fare-zone&lang=ja',
       lang: 'ja',
     },
     {
-      id: '03-detail-kansai-maroon-desktop-1440x900',
+      id: '02-jr-unreserved-desktop-1440x900',
       viewport: { width: 1440, height: 900 },
-      query:
-        'view=detail&ticket=sk:ticket:kansai:fixture-maroon-detached&template=kansai-maroon&lang=en',
-      lang: 'en',
+      query: 'view=detail&ticket=sk:ticket:kansai:fixture-kyoto-tennoji-unreserved&lang=ja',
+      lang: 'ja',
     },
     {
-      id: '04-album-desktop-1440x900',
+      id: '03-jr-reserved-desktop-1440x900',
+      viewport: { width: 1440, height: 900 },
+      query: 'view=detail&ticket=sk:ticket:kansai:fixture-tennoji-kix-reserved&lang=ja',
+      lang: 'ja',
+    },
+    {
+      id: '04-private-fare-desktop-1440x900',
+      viewport: { width: 1440, height: 900 },
+      query: 'view=detail&ticket=sk:ticket:kansai:fixture-hanshin-private&lang=ja',
+      lang: 'ja',
+    },
+    {
+      id: '05-album-desktop-1440x900',
       viewport: { width: 1440, height: 900 },
       query: 'view=album&lang=zh-CN',
       lang: 'zh-CN',
     },
     {
-      id: '05-poster-preview-desktop-1440x900',
+      id: '06-poster-preview-desktop-1440x900',
       viewport: { width: 1440, height: 900 },
-      query: 'view=poster&ticket=sk:ticket:kansai:fixture-seiji-1&lang=ja',
+      query: 'view=poster&ticket=sk:ticket:kansai:fixture-jr-fare-zone&lang=ja',
       lang: 'ja',
     },
     {
-      id: '06-detail-showa-b-mobile-390x844',
+      id: '07-collect-parts-desktop-1440x900',
+      viewport: { width: 1440, height: 900 },
+      query: 'view=collect&base=jr-fare&addon=jr-ltd-exp-reserved&lang=zh-CN',
+      lang: 'zh-CN',
+      action: async (page) => {
+        await page
+          .locator('[data-museum-collect] select')
+          .selectOption('sk:ride:kansai:fixture-shinosaka-tokyo');
+        await page
+          .locator('[data-collect-part="jr-fare"]')
+          .locator('svg')
+          .getByText(/大阪市内/)
+          .first()
+          .waitFor();
+      },
+    },
+    {
+      id: '08-long-station-detail-mobile-390x844',
       viewport: { width: 390, height: 844 },
-      query: 'view=detail&ticket=sk:ticket:kansai:fixture-showa-2&template=showa-b-ticket&lang=ja',
+      query: 'view=detail&ticket=sk:ticket:kansai:fixture-hanshin-private&lang=ja',
       lang: 'ja',
     },
     {
-      id: '07-poster-download-mobile-390x844',
+      id: '09-sibling-parts-mobile-390x844',
       viewport: { width: 390, height: 844 },
-      query: 'view=poster&ticket=sk:ticket:kansai:fixture-seiji-1&lang=en',
-      lang: 'en',
+      query: 'view=detail&ticket=sk:ticket:kansai:fixture-tennoji-kix-reserved&lang=zh-CN',
+      lang: 'zh-CN',
+    },
+    {
+      id: '10-download-mobile-390x844',
+      viewport: { width: 390, height: 844 },
+      query: 'view=detail&ticket=sk:ticket:kansai:fixture-jr-fare-zone&lang=zh-CN',
+      lang: 'zh-CN',
+      acceptDownloads: true,
+      action: async (page) => {
+        const dlPromise = page.waitForEvent('download');
+        await page.getByRole('button', { name: '下载矢量 SVG' }).click();
+        await dlPromise;
+        await page.getByText(/已本地导出 SVG/).waitFor();
+      },
+    },
+    {
+      id: '11-return-album-mobile-390x844',
+      viewport: { width: 390, height: 844 },
+      query: 'view=detail&ticket=sk:ticket:kansai:fixture-kyoto-tennoji-unreserved&lang=zh-CN',
+      lang: 'zh-CN',
+      action: async (page) => {
+        await page.getByRole('button', { name: '返回收藏册' }).click();
+        await page.locator('[data-ticket-card]').first().waitFor();
+      },
     },
   ];
 
@@ -349,6 +524,7 @@ async function captureUiMatrix(browser) {
       const page = await browser.newPage({
         viewport: item.viewport,
         deviceScaleFactor: 1,
+        acceptDownloads: Boolean(item.acceptDownloads),
       });
       const errors = [];
       page.on('pageerror', (e) => errors.push(`pageerror: ${e.message}`));
@@ -361,6 +537,9 @@ async function captureUiMatrix(browser) {
       try {
         await page.goto(`${origin}?${item.query}&theme=${theme}`);
         await page.locator('[data-tickets-museum] svg').first().waitFor();
+        if (item.action) {
+          await item.action(page);
+        }
         await page.evaluate(async () => {
           await document.fonts.ready;
           await new Promise((resolve) =>
@@ -370,20 +549,30 @@ async function captureUiMatrix(browser) {
 
         const layout = await page.evaluate((watermark) => {
           const docWidth = document.documentElement.scrollWidth;
+          const scrollHeight = document.documentElement.scrollHeight;
           const innerW = window.innerWidth;
-          const svgTexts = [...document.querySelectorAll('[data-tickets-museum] svg text')].map(
-            (n) => n.textContent ?? '',
-          );
+          const svgs = [...document.querySelectorAll('[data-tickets-museum] svg')];
+          const svgTexts = svgs.flatMap((svg) => [...svg.querySelectorAll('text')]);
+          const fontSizes = svgTexts
+            .map((node) => Number.parseFloat(node.getAttribute('font-size') ?? ''))
+            .filter((n) => Number.isFinite(n));
+          const hasWatermarkInSvg = svgTexts.some((n) => (n.textContent ?? '').includes(watermark));
+          const hasEllipsisInSvg = svgTexts.some((n) => (n.textContent ?? '').includes('…'));
           return {
             scrollWidth: docWidth,
+            scrollHeight,
             innerWidth: innerW,
             overflowPx: Math.max(0, docWidth - innerW),
-            hasWatermarkInSvg: svgTexts.some((t) => t.includes(watermark)),
+            svgCount: svgs.length,
+            minSvgFontSize: fontSizes.length > 0 ? Math.min(...fontSizes) : null,
+            hasWatermarkInSvg,
+            hasEllipsisInSvg,
           };
         }, WATERMARK);
 
         assert.equal(layout.overflowPx, 0, `Horizontal overflow on ${item.id}-${theme}`);
         assert(layout.hasWatermarkInSvg, `Missing SVG watermark on ${item.id}-${theme}`);
+        assert(!layout.hasEllipsisInSvg, `Unexpected ellipsis in SVG on ${item.id}-${theme}`);
         assert.equal(errors.length, 0, `Console/page errors on ${item.id}-${theme}: ${errors}`);
 
         const fileName = `${item.id}-${theme}.png`;
@@ -397,7 +586,11 @@ async function captureUiMatrix(browser) {
           theme,
           lang: item.lang,
           overflowPx: layout.overflowPx,
+          scrollHeight: layout.scrollHeight,
+          svgCount: layout.svgCount,
+          minSvgFontSize: layout.minSvgFontSize,
           hasWatermarkInSvg: layout.hasWatermarkInSvg,
+          hasEllipsisInSvg: layout.hasEllipsisInSvg,
           errors: errors.length,
         });
         process.stdout.write(`captured ${fileName}\n`);

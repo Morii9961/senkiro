@@ -61,6 +61,8 @@ function tokenizePreservingSeparators(text: string): string[] {
   return tokens;
 }
 
+const NO_LINE_START = /^[ーぁぃぅぇぉっゃゅょゎァィゥェォッャュョヮヶヵ・·、。）」』】]/;
+
 function splitLongToken(token: string, maxUnits: number): string[] {
   const pieces: string[] = [];
   let current = '';
@@ -75,6 +77,26 @@ function splitLongToken(token: string, maxUnits: number): string[] {
   }
   if (current.length > 0) {
     pieces.push(current);
+  }
+  for (let i = 0; i < pieces.length - 1; i += 1) {
+    const prev = pieces[i];
+    const next = pieces[i + 1];
+    if (prev === undefined || next === undefined) {
+      continue;
+    }
+    let left = prev;
+    let right = next;
+    const isLast = i + 1 === pieces.length - 1;
+    while (left.length > 2 && (NO_LINE_START.test(right) || (isLast && right.length === 1))) {
+      const shifted = `${left.slice(-1)}${right}`;
+      if (estimateTextUnits(shifted) > maxUnits) {
+        break;
+      }
+      left = left.slice(0, -1);
+      right = shifted;
+    }
+    pieces[i] = left;
+    pieces[i + 1] = right;
   }
   return pieces;
 }

@@ -79,6 +79,11 @@
   font-size: var(--sk-text-sm);
 }
 
+.input::placeholder {
+  color: var(--sk-color-text-muted);
+  opacity: 0.85;
+}
+
 .button,
 .primaryButton {
   display: inline-flex;
@@ -121,6 +126,13 @@
 .button:hover:not(:disabled),
 .primaryButton:hover:not(:disabled) {
   border-color: var(--sk-color-text-muted);
+}
+
+.museum[data-theme="dark"] .primaryButton,
+.museum[data-theme="dark"] .button[aria-pressed="true"] {
+  background: var(--sk-color-text);
+  color: var(--sk-color-text-inverse);
+  border-color: var(--sk-color-text);
 }
 
 .summaryRow {
@@ -230,7 +242,7 @@
 }
 
 .posterStage {
-  max-width: min(100%, 19rem, 37dvh);
+  max-width: min(100%, 34rem);
   margin-inline: auto;
 }
 

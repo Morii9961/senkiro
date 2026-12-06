@@ -257,7 +257,7 @@ function renderPosterInternal(
         panelBg: '#232830',
         panelBorder: 'rgba(238, 241, 245, 0.16)',
         text: '#eef1f5',
-        muted: '#b4bcc8',
+        muted: '#c6ceda',
         accent: '#ff8a65',
         trackBg: 'rgba(180, 188, 200, 0.2)',
         watermarkBg: '#0e1014',

@@ -26,6 +26,7 @@ import {
   renderTicketSvg,
   resolveTicketDisplayEndpoints,
   validateMuseumTicketFace,
+  wrapTicketText,
 } from '../src/index.ts';
 
 const PROVENANCE: Provenance = {
@@ -398,6 +399,14 @@ describe('product faces (S3/S4)', () => {
     const svg = renderTicketFaceSvg(detached, face, { locale: 'en' }).svg;
     expect(svg).not.toContain('…');
     expect(svg).toContain('Detached snapshot');
+
+    const jaLong = wrapTicketText('尼崎センタープール前', 300, 2, [40, 34, 28, 23, 19, 16]);
+    expect(jaLong.lines.join('')).toBe('尼崎センタープール前');
+    expect(jaLong.lines[1]).not.toMatch(/^ー/);
+
+    const zhLong = wrapTicketText('尼崎汽艇比赛场前', 300, 2, [40, 34, 28, 23, 19, 16]);
+    expect(zhLong.lines.join('')).toBe('尼崎汽艇比赛场前');
+    expect(zhLong.lines.at(-1)?.length ?? 0).toBeGreaterThan(1);
     for (const templateId of ['jnr-seiji', 'showa-b-ticket', 'kansai-maroon'] as const) {
       const legacy = renderTicketSvg({ ...detached, templateId }, { locale: 'ja' });
       expect(inspectRenderedSvgSafety(legacy.svg).ok).toBe(true);
