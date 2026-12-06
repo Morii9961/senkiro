@@ -6,7 +6,13 @@ import {
   type SkId,
 } from '@senkiro/contracts';
 import { ROLLING_STOCK_CATALOG } from './catalog.ts';
-import type { RollingStockCatalogItem } from './types.ts';
+
+export interface SearchableRollingStockItem {
+  readonly id: SkId<'vehicle'>;
+  readonly seriesCode: string;
+  readonly names: LocalizedNames;
+  readonly nickname: LocalizedNames | null;
+}
 
 /**
  * Service → series candidates handed to Journey (P3.5-W1-S3) and Exit (P3.5-W2).
@@ -227,7 +233,7 @@ function normalise(text: string): string {
     .replace(/[\s·・「」『』（）()\-_/]+/g, '');
 }
 
-function searchTexts(item: RollingStockCatalogItem): string[] {
+function searchTexts(item: SearchableRollingStockItem): string[] {
   const out: string[] = [item.seriesCode, item.id];
   for (const names of [item.names, item.nickname]) {
     if (names) {
@@ -244,8 +250,8 @@ function searchTexts(item: RollingStockCatalogItem): string[] {
 /** Free-text search over the whole catalogue, independent of any service. */
 export function searchRollingStock(
   query: string,
-  catalog: readonly RollingStockCatalogItem[] = ROLLING_STOCK_CATALOG,
-): readonly RollingStockCatalogItem[] {
+  catalog: readonly SearchableRollingStockItem[] = ROLLING_STOCK_CATALOG,
+): readonly SearchableRollingStockItem[] {
   const needle = normalise(query);
   if (needle.length === 0) {
     return [];
@@ -262,7 +268,7 @@ export function resolveVehicleChoices(input: {
   readonly serviceKey?: string | null;
   readonly serviceId?: string | null;
   readonly query?: string | null;
-  readonly catalog?: readonly RollingStockCatalogItem[];
+  readonly catalog?: readonly SearchableRollingStockItem[];
 }): VehicleChoiceResult {
   const catalog = input.catalog ?? ROLLING_STOCK_CATALOG;
   const rule =

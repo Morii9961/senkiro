@@ -30,6 +30,7 @@ export {
   getServiceCandidateRuleByServiceId,
   resolveVehicleChoices,
   SERVICE_CANDIDATE_RULES,
+  type SearchableRollingStockItem,
   type ServiceCandidateRule,
   type ServiceKey,
   type ServiceSeriesCandidate,
