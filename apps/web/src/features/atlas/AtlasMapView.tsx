@@ -49,6 +49,7 @@ const EMPTY_GEOJSON: AtlasGeoJson = {
   rail_stations: { type: 'FeatureCollection', features: [] },
   station_complexes: { type: 'FeatureCollection', features: [] },
   through_boundaries: { type: 'FeatureCollection', features: [] },
+  rail_line_labels: { type: 'FeatureCollection', features: [] },
 };
 
 /** Opt-in flag a test sets before load; the map instance is then put on {@link ATLAS_MAP_GLOBAL}. */

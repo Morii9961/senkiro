@@ -12,6 +12,7 @@ import { Compression, TileType, zxyToTileId } from 'pmtiles';
 import { assignCorridorSlots } from './corridor-slots.ts';
 import geojsonvt, { type GeoJsonVtFeatureCompat } from './geojson-vt-bridge.ts';
 import type { GeoBBox } from './ksj-reader.ts';
+import { stitchLineSegments } from './line-stitcher.ts';
 import {
   encodeMvtTile,
   type MvtFeatureGeometry,
@@ -635,6 +636,56 @@ export function buildAtlasPmtiles(input: BuildAtlasPmtilesInput): Buffer {
     });
   }
 
+  const segmentsByLine = new Map<SkId<'line'>, TrackGraph['segments'][number][]>();
+  for (const seg of trackGraph.segments) {
+    if (seg.geometry.length < 2) {
+      continue;
+    }
+    const primaryLineId = seg.railLineIds[0];
+    if (primaryLineId === undefined) {
+      continue;
+    }
+    const group = segmentsByLine.get(primaryLineId) ?? [];
+    group.push(seg);
+    segmentsByLine.set(primaryLineId, group);
+  }
+  const lineLabelFeatures: GeoJsonFeature[] = [];
+  for (const [primaryLineId, segs] of [...segmentsByLine.entries()].sort(([a], [b]) =>
+    a.localeCompare(b),
+  )) {
+    const line = lineById.get(primaryLineId);
+    if (line === undefined) {
+      continue;
+    }
+    const chains = stitchLineSegments(
+      segs.map((s) => ({
+        fromId: s.fromStationId,
+        toId: s.toStationId,
+        coords: s.geometry,
+      })),
+    );
+    for (const [idx, coords] of chains.entries()) {
+      lineLabelFeatures.push({
+        type: 'Feature',
+        properties: {
+          id: `${primaryLineId}#${idx}`,
+          operator_id: line.operatorId,
+          primary_line_id: primaryLineId,
+          color: line.color,
+          line_code: line.stationCodePrefix ?? '',
+          is_shinkansen: line.lineClass === 'shinkansen',
+          label_zh_cn: resolveLocalizedName(line.names, 'zh-CN').text,
+          label_ja: resolveLocalizedName(line.names, 'ja').text,
+          label_en: resolveLocalizedName(line.names, 'en').text,
+        },
+        geometry: {
+          type: 'LineString',
+          coordinates: coords,
+        },
+      });
+    }
+  }
+
   const minZoom = input.minZoom ?? 6;
   const maxZoom = input.maxZoom ?? 15;
 
@@ -681,6 +732,12 @@ export function buildAtlasPmtiles(input: BuildAtlasPmtilesInput): Buffer {
         name: 'through_boundaries',
         featureCollection: { type: 'FeatureCollection', features: throughFeatures },
         minZoom: Math.max(minZoom, 8),
+        maxZoom,
+      },
+      {
+        name: 'rail_line_labels',
+        featureCollection: { type: 'FeatureCollection', features: lineLabelFeatures },
+        minZoom: Math.max(minZoom, 10),
         maxZoom,
       },
     ],

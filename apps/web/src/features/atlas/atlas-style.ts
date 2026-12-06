@@ -97,6 +97,7 @@ export const ATLAS_LAYERS = [
   'rail_stations',
   'station_complexes',
   'through_boundaries',
+  'rail_line_labels',
 ] as const;
 export type AtlasLayerName = (typeof ATLAS_LAYERS)[number];
 
@@ -316,6 +317,23 @@ function complexAwareStationLabel(
   ];
 }
 
+function lineLabelField(lang: Locale): ExpressionSpecification {
+  const full = labelExpression(lang);
+  const prefixed: ExpressionSpecification = [
+    'case',
+    ['all', ['!=', ['get', 'line_code'], ''], ['==', ['index-of', ['get', 'line_code'], full], -1]],
+    ['concat', ['get', 'line_code'], ' ', full],
+    full,
+  ];
+  return [
+    'step',
+    ['zoom'],
+    ['case', ['!=', ['get', 'line_code'], ''], ['get', 'line_code'], full],
+    11.5,
+    prefixed,
+  ];
+}
+
 function complexLabel(lang: Locale, palette: AtlasPalette): ExpressionSpecification {
   const opField = lang === 'zh-CN' ? 'zh_cn' : lang === 'ja' ? 'ja' : 'en';
   const parts: unknown[] = [labelExpression(lang), {}];
@@ -351,6 +369,7 @@ export function buildAtlasStyle(options: AtlasStyleOptions): StyleSpecification 
   const sta = sourceRef(source, 'rail_stations');
   const cpx = sourceRef(source, 'station_complexes');
   const thr = sourceRef(source, 'through_boundaries');
+  const lineLabels = sourceRef(source, 'rail_line_labels');
   const width = byZoom(RAIL_WIDTH);
   const offset = offsetByZoom();
   const selectedStationOnly: ExpressionSpecification = [
@@ -429,6 +448,35 @@ export function buildAtlasStyle(options: AtlasStyleOptions): StyleSpecification 
         'line-width': byZoom(scaled(RAIL_WIDTH, (w) => w * 0.7)),
         'line-offset': offset,
         'line-dasharray': [2.4, 1.2],
+      },
+    },
+    {
+      id: 'sk-rail-line-label',
+      type: 'symbol',
+      ...lineLabels,
+      minzoom: 10,
+      filter: all(visible),
+      layout: {
+        'symbol-placement': 'line',
+        'symbol-spacing': 320,
+        'text-max-angle': 35,
+        'text-keep-upright': true,
+        'text-field': lineLabelField(lang),
+        'text-font': ATLAS_BOLD_FONT_STACK,
+        'text-size': byZoom([
+          [10, 10],
+          [13, 11.5],
+          [15, 12.5],
+        ]),
+        'text-allow-overlap': false,
+        'text-optional': true,
+        'text-padding': 6,
+      },
+      paint: {
+        'text-color': palette.text,
+        'text-halo-color': palette.canvas,
+        'text-halo-width': 2,
+        'text-opacity': dim as DataDrivenPropertyValueSpecification<number>,
       },
     },
     {

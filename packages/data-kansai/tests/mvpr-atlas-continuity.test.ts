@@ -151,6 +151,26 @@ describe('tile edge trace (source → tile → screen chain, S0)', () => {
     const expectedY = (tileY(lat0, Z) - y) * 4096;
     expect(Number.isFinite(expectedX) && Number.isFinite(expectedY)).toBe(true);
   });
+
+  it('emits continuous rail_line_labels in both kansai-rail and kanto-rail PMTiles', async () => {
+    for (const [file, lon, lat] of [
+      ['kansai-rail.pmtiles', 135.5005, 34.6655],
+      ['kanto-rail.pmtiles', 139.7515, 35.6955],
+    ] as const) {
+      const pm = new PMTiles(fileSource(path.join(TILES, file)));
+      const x = Math.floor(tileX(lon, 12));
+      const y = Math.floor(tileY(lat, 12));
+      const res = await pm.getZxy(12, x, y);
+      expect(res).toBeDefined();
+      const decoded = decodeMvtTile(new Uint8Array(res?.data ?? new ArrayBuffer(0)));
+      const labels = decoded.layers.rail_line_labels?.features ?? [];
+      expect(labels.length, file).toBeGreaterThan(0);
+      const first = labels[0]?.properties;
+      expect(typeof first?.primary_line_id).toBe('string');
+      expect(String(first?.label_zh_cn ?? '').length).toBeGreaterThan(0);
+      expect(String(first?.label_ja ?? '').length).toBeGreaterThan(0);
+    }
+  });
 });
 
 describe('lines that only cross in plan (S1 counterexample)', () => {

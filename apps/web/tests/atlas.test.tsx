@@ -266,8 +266,19 @@ describe('offline MapLibre style', () => {
       style.layers.flatMap((layer) => ('source-layer' in layer ? [layer['source-layer']] : [])),
     );
     expect([...sourceLayers].sort()).toEqual(
-      ['rail_segments', 'rail_stations', 'station_complexes', 'through_boundaries'].sort(),
+      [
+        'rail_line_labels',
+        'rail_segments',
+        'rail_stations',
+        'station_complexes',
+        'through_boundaries',
+      ].sort(),
     );
+    const lineLabelLayer = style.layers.find((l) => l.id === 'sk-rail-line-label') as
+      | { layout?: Record<string, unknown> }
+      | undefined;
+    expect(lineLabelLayer?.layout?.['symbol-placement']).toBe('line');
+    expect(JSON.stringify(lineLabelLayer?.layout?.['text-field'])).toContain('line_code');
   });
 
   it('offsets parallel lines by corridor_slot and draws shinkansen as a dashed double line', () => {

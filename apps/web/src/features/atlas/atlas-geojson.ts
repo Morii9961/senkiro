@@ -94,11 +94,21 @@ export interface ThroughBoundaryProps extends LabelProps {
   boundary_station_id: string;
 }
 
+export interface RailLineLabelProps extends LabelProps {
+  id: string;
+  operator_id: string;
+  primary_line_id: string;
+  color: string;
+  line_code: string;
+  is_shinkansen: boolean;
+}
+
 export interface AtlasGeoJson {
   rail_segments: FeatureCollection<LineFeature<RailSegmentProps>>;
   rail_stations: FeatureCollection<PointFeature<RailStationProps>>;
   station_complexes: FeatureCollection<PointFeature<StationComplexProps>>;
   through_boundaries: FeatureCollection<PointFeature<ThroughBoundaryProps>>;
+  rail_line_labels: FeatureCollection<LineFeature<RailLineLabelProps>>;
 }
 
 /** Complexes with a published (or in-progress) in-station model, by frozen complex ID. */
@@ -273,10 +283,77 @@ export function buildAtlasGeoJson(index: AtlasIndex): AtlasGeoJson {
     },
   );
 
+  const segsByLine = new Map<string, typeof trackGraph.segments>();
+  for (const segment of trackGraph.segments) {
+    if (segment.geometry.length < 2) {
+      continue;
+    }
+    const primary = segment.railLineIds[0] ?? '';
+    const list = segsByLine.get(primary) ?? [];
+    list.push(segment);
+    segsByLine.set(primary, list);
+  }
+  const rail_line_labels: LineFeature<RailLineLabelProps>[] = [];
+  let labelSeq = 0;
+  for (const [primaryLineId, segs] of [...segsByLine.entries()].sort(([a], [b]) =>
+    a.localeCompare(b),
+  )) {
+    const line = index.lines.get(primaryLineId);
+    if (line === undefined) {
+      continue;
+    }
+    const used = new Array<boolean>(segs.length).fill(false);
+    for (let i = 0; i < segs.length; i++) {
+      if (used[i]) {
+        continue;
+      }
+      used[i] = true;
+      const seed = segs[i];
+      if (seed === undefined) {
+        continue;
+      }
+      const coords: [number, number][] = seed.geometry.map(([lon, lat]) => [lon, lat]);
+      let endId = seed.toStationId;
+      for (let step = 0; step < segs.length; step++) {
+        const nextIdx = segs.findIndex(
+          (cand, j) => !used[j] && (cand.fromStationId === endId || cand.toStationId === endId),
+        );
+        if (nextIdx === -1) {
+          break;
+        }
+        used[nextIdx] = true;
+        const next = segs[nextIdx];
+        if (next === undefined) {
+          break;
+        }
+        const seq = next.fromStationId === endId ? next.geometry : [...next.geometry].reverse();
+        for (const [lon, lat] of seq.slice(1)) {
+          coords.push([lon, lat]);
+        }
+        endId = next.fromStationId === endId ? next.toStationId : next.fromStationId;
+      }
+      rail_line_labels.push({
+        type: 'Feature',
+        id: labelSeq++,
+        properties: {
+          id: `${primaryLineId}#${labelSeq}`,
+          operator_id: line.operatorId,
+          primary_line_id: primaryLineId,
+          color: line.color,
+          line_code: line.stationCodePrefix ?? '',
+          is_shinkansen: line.lineClass === 'shinkansen',
+          ...labels(line.names),
+        },
+        geometry: { type: 'LineString', coordinates: coords },
+      });
+    }
+  }
+
   return {
     rail_segments: { type: 'FeatureCollection', features: rail_segments },
     rail_stations: { type: 'FeatureCollection', features: rail_stations },
     station_complexes: { type: 'FeatureCollection', features: station_complexes },
     through_boundaries: { type: 'FeatureCollection', features: through_boundaries },
+    rail_line_labels: { type: 'FeatureCollection', features: rail_line_labels },
   };
 }
