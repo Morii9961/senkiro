@@ -50,3 +50,9 @@ export type {
   RollingStockLiveryPalette,
   RollingStockProvenanceBundle,
 } from './types.ts';
+export {
+  type PreviewVehicleItem,
+  type PreviewVehicleLivery,
+  VehicleSilhouetteSvg,
+  type VehicleSilhouetteSvgProps,
+} from './ui/VehicleSilhouetteSvg.tsx';

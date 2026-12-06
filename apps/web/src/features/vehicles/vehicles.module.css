@@ -61,13 +61,14 @@
 
 .cardGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr));
   gap: var(--sk-space-3, 0.75rem);
 }
 
 .seriesCard {
   display: grid;
   gap: 6px;
+  min-width: 0;
   padding: var(--sk-space-3, 0.75rem);
   text-align: left;
   background: var(--sk-color-surface, #fbfaf6);
@@ -75,6 +76,26 @@
   border: 1px solid var(--sk-color-hairline, rgb(35 39 46 / 0.14));
   border-radius: var(--sk-radius-md, 8px);
   cursor: pointer;
+}
+
+.cardPreviewSlot {
+  width: 100%;
+  min-width: 0;
+}
+
+.cardPreviewFallback {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--sk-radius-sm, 4px);
+  overflow: hidden;
+  background: var(--sk-color-canvas, #f4f1ea);
+  border: 1px solid var(--sk-color-hairline, rgb(35 39 46 / 0.14));
+}
+
+.cardPreviewSvg {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .seriesCard:hover {
@@ -110,6 +131,12 @@
 .cardConfidence {
   font-size: var(--sk-text-xs, 0.75rem);
   color: var(--sk-color-text-muted, #4f5662);
+}
+
+.cardCue {
+  font-size: var(--sk-text-xs, 0.75rem);
+  color: var(--sk-color-text, #23272e);
+  line-height: 1.4;
 }
 
 .detailPanel {

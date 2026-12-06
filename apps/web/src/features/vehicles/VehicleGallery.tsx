@@ -6,11 +6,22 @@ import {
   type SkId,
   type TrackGraph,
 } from '@senkiro/contracts';
-import { useMemo, useState } from 'react';
-import type { VehicleCatalogItem, VehicleStageComponent } from './types.ts';
+import { getSeriesIdentification, VehicleSilhouetteSvg } from '@senkiro/rolling-stock/catalog';
+import { lazy, Suspense, useMemo, useState } from 'react';
+import type {
+  VehicleCatalogItem,
+  VehiclePreviewComponent,
+  VehicleStageComponent,
+} from './types.ts';
 import { VehicleDetailPanel } from './VehicleDetailPanel.tsx';
 import styles from './vehicles.module.css';
 import { VEHICLES_MESSAGES } from './vehicles-messages.ts';
+
+const LazyRollingStockPreview = lazy(() =>
+  import('@senkiro/rolling-stock').then(({ RollingStockPreview }) => ({
+    default: RollingStockPreview,
+  })),
+);
 
 export interface VehicleGalleryProps {
   readonly catalog: readonly VehicleCatalogItem[];
@@ -19,6 +30,7 @@ export interface VehicleGalleryProps {
   readonly theme: AppTheme;
   readonly lang: Locale;
   readonly stageComponent: VehicleStageComponent;
+  readonly previewComponent?: VehiclePreviewComponent;
   readonly busy?: boolean;
   readonly initialSelectedSeriesId?: SkId<'vehicle'> | null;
   readonly selectedSeriesId?: SkId<'vehicle'> | null;
@@ -36,6 +48,7 @@ export function VehicleGallery({
   theme,
   lang,
   stageComponent,
+  previewComponent: PreviewOverride,
   busy = false,
   initialSelectedSeriesId = null,
   selectedSeriesId,
@@ -123,6 +136,19 @@ export function VehicleGallery({
             const ridden = riddenSet.has(item.id);
             const title = resolveLocalizedName(item.names, lang).text;
             const nickname = item.nickname ? resolveLocalizedName(item.nickname, lang).text : null;
+            const identification = getSeriesIdentification(item.id);
+            const quickCue = identification
+              ? resolveLocalizedName(identification.quickCue, lang).text
+              : null;
+            const previewFallback = (
+              <div
+                className={styles.cardPreviewFallback}
+                data-series-preview={item.id}
+                data-preview-mode="silhouette"
+              >
+                <VehicleSilhouetteSvg item={item} lang={lang} className={styles.cardPreviewSvg} />
+              </div>
+            );
             return (
               <button
                 key={item.id}
@@ -131,6 +157,15 @@ export function VehicleGallery({
                 data-series-card={item.id}
                 onClick={() => selectSeries(item.id)}
               >
+                <div className={styles.cardPreviewSlot}>
+                  {PreviewOverride ? (
+                    <PreviewOverride item={item} theme={theme} lang={lang} />
+                  ) : (
+                    <Suspense fallback={previewFallback}>
+                      <LazyRollingStockPreview item={item} theme={theme} lang={lang} />
+                    </Suspense>
+                  )}
+                </div>
                 <div className={styles.cardLiveryStrip}>
                   <span style={{ background: item.livery.body, flex: 3 }} />
                   <span style={{ background: item.livery.accentPrimary, flex: 1 }} />
@@ -149,6 +184,7 @@ export function VehicleGallery({
                 </div>
                 <strong className={styles.cardTitle}>{title}</strong>
                 {nickname ? <span className={styles.cardSub}>{nickname}</span> : null}
+                {quickCue ? <span className={styles.cardCue}>{quickCue}</span> : null}
                 <span className={styles.cardConfidence}>
                   {item.factConfidence === 'verified'
                     ? m.confidenceVerified
