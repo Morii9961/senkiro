@@ -1,4 +1,8 @@
 import type { Locale } from '@senkiro/contracts';
+import type {
+  IdentificationCoverage,
+  IdentificationFeatureKey,
+} from '@senkiro/rolling-stock/catalog';
 
 export interface VehiclesStrings {
   readonly heading: string;
@@ -28,6 +32,43 @@ export interface VehiclesStrings {
   readonly alreadyAssignedHint: string;
   readonly backToList: string;
   readonly carsUnit: string;
+  readonly prevSeries: string;
+  readonly nextSeries: string;
+  readonly modelFigureBadge: string;
+  readonly modelFigureCaptionPrefix: string;
+  readonly photoSectionTitle: string;
+  readonly photoFigureBadge: string;
+  readonly photoLoadFailed: string;
+  readonly noPhotoNotice: string;
+  readonly photoAuthorLabel: string;
+  readonly photoAttributionLabel: string;
+  readonly photoLicenseLabel: string;
+  readonly photoVariantLabel: string;
+  readonly photoDateLabel: string;
+  readonly photoModificationLabel: string;
+  readonly photoViewFilePage: string;
+  readonly identificationTitle: string;
+  readonly featureKeys: Readonly<Record<IdentificationFeatureKey, string>>;
+  readonly coverageLabels: Readonly<Record<IdentificationCoverage, string>>;
+  readonly basisLabel: string;
+  readonly contrast223225Title: string;
+  readonly contrastFeatureLabel: string;
+  readonly contrast223Label: string;
+  readonly contrast225Label: string;
+  readonly serviceFilterLabel: string;
+  readonly serviceFilterAll: string;
+  readonly searchLabel: string;
+  readonly searchPlaceholder: string;
+  readonly clearSearch: string;
+  readonly serviceCandidatesTitle: string;
+  readonly externalCandidatesLabel: string;
+  readonly evidenceGapTitle: string;
+  readonly manualSearchTitle: string;
+  readonly manualSearchEmpty: string;
+  readonly badgeServiceCandidate: string;
+  readonly badgeManualOutside: string;
+  readonly badgeManualInside: string;
+  readonly badgeManualPlain: string;
 }
 
 export const VEHICLES_MESSAGES: Readonly<Record<Locale, VehiclesStrings>> = {
@@ -59,6 +100,54 @@ export const VEHICLES_MESSAGES: Readonly<Record<Locale, VehiclesStrings>> = {
     alreadyAssignedHint: '所选乘车记录当前已绑定此车型。',
     backToList: '返回图鉴列表',
     carsUnit: '辆',
+    prevSeries: '上一系',
+    nextSeries: '下一系',
+    modelFigureBadge: '3D 示意模型（非实拍）',
+    modelFigureCaptionPrefix: '3D 模型范围：',
+    photoSectionTitle: '已许可实拍照片',
+    photoFigureBadge: '实拍照片（非 3D 模型）',
+    photoLoadFailed: '实拍缩略图当前无法加载，可通过下方文件页链接查看原件。',
+    noPhotoNotice: '该归档车系暂无已纳入许可的实拍照片，请参考下方官方车型资料链接。',
+    photoAuthorLabel: '作者与平台',
+    photoAttributionLabel: '署名原文',
+    photoLicenseLabel: '许可与出处',
+    photoVariantLabel: '匹配番台与涂装',
+    photoDateLabel: '拍摄 / 上传日期',
+    photoModificationLabel: '修改说明',
+    photoViewFilePage: 'Commons 文件页',
+    identificationTitle: '外观判别特征表',
+    featureKeys: {
+      nose: '车头与鼻型',
+      cabWindows: '驾驶室前窗',
+      lamps: '前灯位',
+      bands: '涂装与色带',
+      doorsWindows: '门数与侧窗',
+      proportion: '车身比例',
+    },
+    coverageLabels: {
+      modeled: '模型已表现',
+      approximate: '近似示意',
+      'not-modeled': '未建模（如商标）',
+    },
+    basisLabel: '依据',
+    contrast223225Title: '223 系 vs 225 系快速辨认要点',
+    contrastFeatureLabel: '对比项',
+    contrast223Label: 'JR 223 系',
+    contrast225Label: 'JR 225 系',
+    serviceFilterLabel: '按关西机场线服务筛选候选',
+    serviceFilterAll: '全部图鉴（不限服务）',
+    searchLabel: '手动检索车型',
+    searchPlaceholder: '输入车系号或名称（如 281、N700S、ひのとり）',
+    clearSearch: '清空检索',
+    serviceCandidatesTitle: '服务候选车系',
+    externalCandidatesLabel: '目录未收录的外部候选',
+    evidenceGapTitle: '证据边界 / 缺失说明',
+    manualSearchTitle: '手动检索结果（独立于服务候选）',
+    manualSearchEmpty: '没有匹配该关键词的收录车系。',
+    badgeServiceCandidate: '服务候选',
+    badgeManualOutside: '手动检索 · 不在该服务候选内',
+    badgeManualInside: '手动检索 · 亦属当前服务候选',
+    badgeManualPlain: '手动检索',
   },
   ja: {
     heading: '車両 3D 図鑑',
@@ -89,6 +178,55 @@ export const VEHICLES_MESSAGES: Readonly<Record<Locale, VehiclesStrings>> = {
     alreadyAssignedHint: '選択した乗車記録には既にこの系列が設定されています。',
     backToList: '図鑑一覧へ戻る',
     carsUnit: '両',
+    prevSeries: '前の系列',
+    nextSeries: '次の系列',
+    modelFigureBadge: '3D 示意モデル（実写ではない）',
+    modelFigureCaptionPrefix: '3D モデルの扱い：',
+    photoSectionTitle: 'ライセンス確認済の実写写真',
+    photoFigureBadge: '実写写真（3D モデルではない）',
+    photoLoadFailed: '実写サムネイルを表示できません。下のファイルページをご確認ください。',
+    noPhotoNotice:
+      'このアーカイブ系列には許可確認済みの実写写真がありません。下の公式資料をご参照ください。',
+    photoAuthorLabel: '作者・公開元',
+    photoAttributionLabel: '帰属表記',
+    photoLicenseLabel: 'ライセンス・出典',
+    photoVariantLabel: '対象番台・塗装',
+    photoDateLabel: '撮影 / 公開日',
+    photoModificationLabel: '改変の有無',
+    photoViewFilePage: 'Commons ファイルページ',
+    identificationTitle: '外観判別ポイント表',
+    featureKeys: {
+      nose: '先頭形状',
+      cabWindows: '運転台前面窓',
+      lamps: '前照灯配置',
+      bands: '塗装・帯',
+      doorsWindows: '扉数・側窓',
+      proportion: '車体比率',
+    },
+    coverageLabels: {
+      modeled: 'モデル表現あり',
+      approximate: '近似表現',
+      'not-modeled': '未表現（商標等）',
+    },
+    basisLabel: '根拠',
+    contrast223225Title: '223系と225系の見分け方',
+    contrastFeatureLabel: '比較項目',
+    contrast223Label: 'JR 223系',
+    contrast225Label: 'JR 225系',
+    serviceFilterLabel: '関西空港線の列車種別で候補を絞る',
+    serviceFilterAll: '全図鑑（種別指定なし）',
+    searchLabel: '車種を手動検索',
+    searchPlaceholder: '系列番号や名称を入力（例: 281, N700S, ひのとり）',
+    clearSearch: '検索をクリア',
+    serviceCandidatesTitle: '種別の運用候補',
+    externalCandidatesLabel: 'カタログ未収録の外部候補',
+    evidenceGapTitle: '一次資料・証拠の範囲',
+    manualSearchTitle: '手動検索の結果（運用候補とは別枠）',
+    manualSearchEmpty: '一致する車両系列が見つかりません。',
+    badgeServiceCandidate: '種別候補',
+    badgeManualOutside: '手動検索・当該種別の候補外',
+    badgeManualInside: '手動検索・種別候補にも該当',
+    badgeManualPlain: '手動検索',
   },
   en: {
     heading: '3D Rolling Stock Catalog',
@@ -119,5 +257,54 @@ export const VEHICLES_MESSAGES: Readonly<Record<Locale, VehiclesStrings>> = {
     alreadyAssignedHint: 'This ride already confirms the selected series.',
     backToList: 'Back to catalog',
     carsUnit: 'cars',
+    prevSeries: 'Previous',
+    nextSeries: 'Next',
+    modelFigureBadge: '3D Schematic Model (not a photo)',
+    modelFigureCaptionPrefix: 'Model scope: ',
+    photoSectionTitle: 'Licensed Reference Photograph',
+    photoFigureBadge: 'Real Photograph (not 3D model)',
+    photoLoadFailed: 'Unable to load the scaled photo here. Open the Commons file page below.',
+    noPhotoNotice:
+      'No licensed photograph is linked for this archived series. Refer to the official sources below.',
+    photoAuthorLabel: 'Author & platform',
+    photoAttributionLabel: 'Attribution',
+    photoLicenseLabel: 'Licence & source',
+    photoVariantLabel: 'Matched sub-series & livery',
+    photoDateLabel: 'Taken / uploaded',
+    photoModificationLabel: 'Modifications',
+    photoViewFilePage: 'Commons file page',
+    identificationTitle: 'Visual Identification Table',
+    featureKeys: {
+      nose: 'Nose & front profile',
+      cabWindows: 'Cab windscreen',
+      lamps: 'Headlamps',
+      bands: 'Livery & bands',
+      doorsWindows: 'Doors & side windows',
+      proportion: 'Proportions',
+    },
+    coverageLabels: {
+      modeled: 'Modeled',
+      approximate: 'Approximate',
+      'not-modeled': 'Not modeled (trademark)',
+    },
+    basisLabel: 'Basis',
+    contrast223225Title: '223 vs 225 Quick Visual Contrast',
+    contrastFeatureLabel: 'Cue',
+    contrast223Label: 'JR 223',
+    contrast225Label: 'JR 225',
+    serviceFilterLabel: 'Filter by Kansai Airport service',
+    serviceFilterAll: 'Full catalog (no service filter)',
+    searchLabel: 'Manual series search',
+    searchPlaceholder: 'Search series code or name (e.g. 281, N700S, Hinotori)',
+    clearSearch: 'Clear search',
+    serviceCandidatesTitle: 'Service Candidates',
+    externalCandidatesLabel: 'External candidates not in catalog',
+    evidenceGapTitle: 'Evidence gap',
+    manualSearchTitle: 'Manual Search Results (separate from candidates)',
+    manualSearchEmpty: 'No catalog series matches this query.',
+    badgeServiceCandidate: 'Service candidate',
+    badgeManualOutside: 'Manual search · outside service candidates',
+    badgeManualInside: 'Manual search · also in candidates',
+    badgeManualPlain: 'Manual search',
   },
 };

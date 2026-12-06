@@ -14,6 +14,8 @@ export interface VehicleLiveryView {
   readonly underframe: string;
   readonly accentPrimary: string;
   readonly accentSecondary: string | null;
+  readonly windowGlass?: string;
+  readonly cabMask?: string;
 }
 
 export interface VehicleDimensionsView {
@@ -51,8 +53,20 @@ export interface VehicleStageProps {
   readonly theme: AppTheme;
   readonly lang: Locale;
   readonly initialLodMode?: 'auto' | 'high' | 'medium' | 'low';
-  readonly initialPreset?: 'showcase' | 'far' | 'mid' | 'near';
+  readonly initialPreset?: 'showcase' | 'front' | 'far' | 'mid' | 'near';
   readonly forceFallback?: boolean;
 }
 
 export type VehicleStageComponent = ComponentType<VehicleStageProps>;
+
+export interface VehiclePreviewProps {
+  readonly item: VehicleCatalogItem;
+  readonly theme: AppTheme;
+  readonly lang: Locale;
+  readonly width?: number;
+  readonly height?: number;
+  readonly preset?: 'showcase' | 'front' | 'far' | 'mid' | 'near';
+  readonly forceFallback?: boolean;
+}
+
+export type VehiclePreviewComponent = ComponentType<VehiclePreviewProps>;

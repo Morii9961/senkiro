@@ -7,6 +7,11 @@ import {
   type SkId,
   type TrackGraph,
 } from '@senkiro/contracts';
+import {
+  getSeriesIdentification,
+  getVehiclePhotos,
+  JR_223_225_CONTRAST,
+} from '@senkiro/rolling-stock/catalog';
 import { LineBadge, UnknownValue } from '@senkiro/ui-kit';
 import { useEffect, useState } from 'react';
 import type { VehicleCatalogItem, VehicleStageComponent } from './types.ts';
@@ -22,6 +27,10 @@ export interface VehicleDetailPanelProps {
   readonly stageComponent: VehicleStageComponent;
   readonly busy?: boolean;
   readonly forceFallback?: boolean;
+  readonly prevSeriesName?: string | null | undefined;
+  readonly nextSeriesName?: string | null | undefined;
+  readonly onSelectPrev?: (() => void) | undefined;
+  readonly onSelectNext?: (() => void) | undefined;
   readonly onAssignVehicle?: (
     rideId: SkId<'ride'>,
     vehicleSeriesId: SkId<'vehicle'> | null,
@@ -48,12 +57,17 @@ export function VehicleDetailPanel({
   stageComponent: StageComponent,
   busy = false,
   forceFallback = false,
+  prevSeriesName,
+  nextSeriesName,
+  onSelectPrev,
+  onSelectNext,
   onAssignVehicle,
   onBack,
 }: VehicleDetailPanelProps) {
   const m = VEHICLES_MESSAGES[lang];
   const isRidden = snapshot.highlights.vehicleSeriesIds.includes(series.id);
   const [selectedRideId, setSelectedRideId] = useState<string>(snapshot.timeline[0]?.ride.id ?? '');
+  const [failedPhotos, setFailedPhotos] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
     const exists = snapshot.timeline.some((entry) => entry.ride.id === selectedRideId);
@@ -62,11 +76,21 @@ export function VehicleDetailPanel({
     }
   }, [snapshot.timeline, selectedRideId]);
 
+  useEffect(() => {
+    if (series.id) {
+      setFailedPhotos({});
+    }
+  }, [series.id]);
+
   const selectedEntry = snapshot.timeline.find((e) => e.ride.id === selectedRideId) ?? null;
   const lineById = new Map(trackGraph.lines.map((l) => [l.id, l]));
   const operator = trackGraph.operators.find((o) => o.id === series.operatorId);
   const displayName = resolveLocalizedName(series.names, lang).text;
   const nickname = series.nickname ? resolveLocalizedName(series.nickname, lang).text : null;
+  const photos = getVehiclePhotos(series.id);
+  const identification = getSeriesIdentification(series.id);
+  const showContrast =
+    series.id === 'sk:vehicle:jp:jr-west-223' || series.id === 'sk:vehicle:jp:jr-west-225';
 
   const confidenceLabel =
     series.factConfidence === 'verified'
@@ -78,11 +102,42 @@ export function VehicleDetailPanel({
   return (
     <article className={styles.detailPanel} data-vehicle-detail={series.id}>
       <div className={styles.detailTopBar}>
-        {onBack ? (
-          <button type="button" className={styles.secondaryBtn} onClick={onBack}>
-            ← {m.backToList}
-          </button>
-        ) : null}
+        <div className={styles.detailNavGroup}>
+          {onBack ? (
+            <button
+              type="button"
+              className={styles.secondaryBtn}
+              data-vehicle-back=""
+              onClick={onBack}
+            >
+              ← {m.backToList}
+            </button>
+          ) : null}
+          {onSelectPrev ? (
+            <button
+              type="button"
+              className={styles.secondaryBtn}
+              data-series-prev=""
+              aria-label={prevSeriesName ? `${m.prevSeries}: ${prevSeriesName}` : m.prevSeries}
+              title={prevSeriesName ?? undefined}
+              onClick={onSelectPrev}
+            >
+              ‹ {m.prevSeries}
+            </button>
+          ) : null}
+          {onSelectNext ? (
+            <button
+              type="button"
+              className={styles.secondaryBtn}
+              data-series-next=""
+              aria-label={nextSeriesName ? `${m.nextSeries}: ${nextSeriesName}` : m.nextSeries}
+              title={nextSeriesName ?? undefined}
+              onClick={onSelectNext}
+            >
+              {m.nextSeries} ›
+            </button>
+          ) : null}
+        </div>
         <div className={styles.badgeGroup}>
           <span
             className={isRidden ? styles.riddenBadge : styles.unriddenBadge}
@@ -107,12 +162,23 @@ export function VehicleDetailPanel({
         <p className={styles.detailSummary}>{resolveLocalizedName(series.summary, lang).text}</p>
       </header>
 
-      <StageComponent
-        seriesId={series.id}
-        theme={theme}
-        lang={lang}
-        forceFallback={forceFallback}
-      />
+      {/* 3D schematic model (explicitly labelled distinct from real photos) */}
+      <figure className={styles.mediaFigure} data-vehicle-model-figure="">
+        <div className={styles.figureHeader}>
+          <span className={styles.modelFigureTag}>{m.modelFigureBadge}</span>
+        </div>
+        <StageComponent
+          seriesId={series.id}
+          theme={theme}
+          lang={lang}
+          initialPreset="front"
+          forceFallback={forceFallback}
+        />
+        <figcaption className={styles.figureCaption}>
+          <strong>{m.modelFigureCaptionPrefix}</strong>
+          {resolveLocalizedName(series.modelNote, lang).text}
+        </figcaption>
+      </figure>
 
       {/* Livery swatch strip */}
       <div className={styles.swatchBar}>
@@ -130,10 +196,146 @@ export function VehicleDetailPanel({
           />
         ) : null}
         <span className={styles.swatch} style={{ background: series.livery.roof }} title="Roof" />
-        <span className={styles.modelNote}>
-          {resolveLocalizedName(series.modelNote, lang).text}
-        </span>
       </div>
+
+      {/* Licensed Wikimedia Commons photographs */}
+      <section className={styles.infoBlock} aria-label={m.photoSectionTitle}>
+        <h4 className={styles.sectionHeading}>{m.photoSectionTitle}</h4>
+        {photos.length > 0 ? (
+          photos.map((photo) => {
+            const hasFailed = failedPhotos[photo.assetId] === true;
+            return (
+              <figure
+                key={photo.assetId}
+                className={styles.photoFigure}
+                data-vehicle-photo={photo.assetId}
+              >
+                <div className={styles.figureHeader}>
+                  <span className={styles.photoFigureTag}>{m.photoFigureBadge}</span>
+                  <code className={styles.photoAssetId}>{photo.assetId}</code>
+                </div>
+                {hasFailed ? (
+                  <div className={styles.photoFallbackBox}>
+                    <p className={styles.mutedNote}>{m.photoLoadFailed}</p>
+                    <a
+                      href={photo.filePageUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className={styles.sourceLink}
+                    >
+                      {m.photoViewFilePage}
+                    </a>
+                  </div>
+                ) : (
+                  <img
+                    src={photo.displayUrl}
+                    alt={resolveLocalizedName(photo.alt, lang).text}
+                    referrerPolicy="no-referrer"
+                    className={styles.photoImg}
+                    onError={() => setFailedPhotos((prev) => ({ ...prev, [photo.assetId]: true }))}
+                  />
+                )}
+                <figcaption className={styles.photoCaption}>
+                  <p className={styles.photoCaptionMain}>
+                    {resolveLocalizedName(photo.caption, lang).text}
+                  </p>
+                  <dl className={styles.attributionGrid} data-photo-attribution="">
+                    <dt>{m.photoVariantLabel}</dt>
+                    <dd>{resolveLocalizedName(photo.matchedVariant, lang).text}</dd>
+
+                    <dt>{m.photoAuthorLabel}</dt>
+                    <dd>
+                      {photo.author} · {photo.platform}
+                    </dd>
+
+                    <dt>{m.photoAttributionLabel}</dt>
+                    <dd>{photo.attribution}</dd>
+
+                    <dt>{m.photoLicenseLabel}</dt>
+                    <dd>
+                      <a
+                        href={photo.licenseUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className={styles.sourceLink}
+                      >
+                        {photo.licenseName}
+                      </a>
+                      {' · '}
+                      <a
+                        href={photo.filePageUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className={styles.sourceLink}
+                      >
+                        {m.photoViewFilePage}
+                      </a>
+                    </dd>
+
+                    {photo.takenOn || photo.uploadedOn ? (
+                      <>
+                        <dt>{m.photoDateLabel}</dt>
+                        <dd>{[photo.takenOn, photo.uploadedOn].filter(Boolean).join(' / ')}</dd>
+                      </>
+                    ) : null}
+
+                    <dt>{m.photoModificationLabel}</dt>
+                    <dd>{resolveLocalizedName(photo.modification, lang).text}</dd>
+                  </dl>
+                </figcaption>
+              </figure>
+            );
+          })
+        ) : (
+          <div className={styles.emptyPhotoBox} data-vehicle-photo-empty="">
+            <span className={styles.photoFigureTag}>{m.photoFigureBadge}</span>
+            <p className={styles.mutedNote}>{m.noPhotoNotice}</p>
+          </div>
+        )}
+      </section>
+
+      {/* Six-row identification cue table */}
+      {identification ? (
+        <section className={styles.infoBlock} data-identification-table="">
+          <h4 className={styles.sectionHeading}>{m.identificationTitle}</h4>
+          <ul className={styles.identificationList}>
+            {identification.features.map((feat) => (
+              <li key={feat.key} className={styles.identificationRow} data-feature-key={feat.key}>
+                <div className={styles.identificationTop}>
+                  <strong>{m.featureKeys[feat.key]}</strong>
+                  <span className={styles.coverageBadge} data-coverage={feat.model}>
+                    {m.coverageLabels[feat.model]}
+                  </span>
+                </div>
+                <p className={styles.identificationObs}>
+                  {resolveLocalizedName(feat.observed, lang).text}
+                </p>
+                <span className={styles.identificationBasis}>
+                  {m.basisLabel}: <code>{feat.basis}</code>
+                </span>
+              </li>
+            ))}
+          </ul>
+
+          {showContrast ? (
+            <div className={styles.contrastBox} data-contrast-223-225="">
+              <h5 className={styles.contrastHeading}>{m.contrast223225Title}</h5>
+              <div className={styles.contrastGrid}>
+                <span className={styles.contrastHead}>{m.contrastFeatureLabel}</span>
+                <span className={styles.contrastHead}>{m.contrast223Label}</span>
+                <span className={styles.contrastHead}>{m.contrast225Label}</span>
+                {JR_223_225_CONTRAST.map((row) => (
+                  <div key={row.key} className={styles.contrastRow}>
+                    <span className={styles.contrastKey}>{m.featureKeys[row.key]}</span>
+                    <span>{resolveLocalizedName(row.jr223, lang).text}</span>
+                    <span>{resolveLocalizedName(row.jr225, lang).text}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ) : null}
+        </section>
+      ) : null}
 
       <dl className={styles.specGrid}>
         <dt>{m.seriesCodeLabel}</dt>
