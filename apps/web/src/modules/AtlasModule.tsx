@@ -8,6 +8,7 @@ import { OperatorFilter } from '../features/atlas/OperatorFilter.tsx';
 import { useAtlasBundle } from '../features/atlas/use-atlas-bundle.ts';
 import { useWebJourneyState } from '../features/journey/web-journey-state.ts';
 import { JOURNEY_WEB } from '../i18n/journey-web.ts';
+import { useShellSlots } from '../slots/slots.tsx';
 import styles from './modules.module.css';
 
 /**
@@ -31,6 +32,8 @@ export function AtlasModule() {
   const update = useUpdateSearch();
   const setRouteDrafts = useWebJourneyState((state) => state.setRouteDrafts);
   const setEntryPrefill = useWebJourneyState((state) => state.setEntryPrefill);
+  // Only offer what works here: Route plans only the regions its service publishes.
+  const routePlans = useShellSlots().routeService?.regions.includes(region) === true;
 
   const counts = [
     { label: m.atlas.lines, value: graph?.lines.length },
@@ -64,22 +67,28 @@ export function AtlasModule() {
                 <section className={styles.contextActions} data-station-actions={station}>
                   <h3 className={styles.heading}>{copy.stationActions}</h3>
                   <div className={styles.actions}>
-                    <button
-                      type="button"
-                      className={styles.button}
-                      data-station-action="route-from"
-                      onClick={() => update({ module: 'route', from: station, plan: undefined })}
-                    >
-                      {copy.planFrom}
-                    </button>
-                    <button
-                      type="button"
-                      className={styles.button}
-                      data-station-action="route-to"
-                      onClick={() => update({ module: 'route', to: station, plan: undefined })}
-                    >
-                      {copy.planTo}
-                    </button>
+                    {routePlans ? (
+                      <>
+                        <button
+                          type="button"
+                          className={styles.button}
+                          data-station-action="route-from"
+                          onClick={() =>
+                            update({ module: 'route', from: station, plan: undefined })
+                          }
+                        >
+                          {copy.planFrom}
+                        </button>
+                        <button
+                          type="button"
+                          className={styles.button}
+                          data-station-action="route-to"
+                          onClick={() => update({ module: 'route', to: station, plan: undefined })}
+                        >
+                          {copy.planTo}
+                        </button>
+                      </>
+                    ) : null}
                     {region === 'kansai' && !ready.preview
                       ? (ready.index.linesByStation.get(station) ?? []).map((stationLine) => (
                           // Ride entry starts from a line or service, so each line serving

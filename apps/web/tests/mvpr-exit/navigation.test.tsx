@@ -6,7 +6,11 @@ import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, type MockInstance, vi } from 'vitest';
 import { migrateLegacySearch, parseWebSearch } from '../../src/app/search.ts';
+import { scenarioRouteService } from '../../src/features/route/preview-port.ts';
+import { JOURNEY_WEB } from '../../src/i18n/journey-web.ts';
 import { MESSAGES } from '../../src/i18n/messages.ts';
+import { KANSAI_FIXTURE_PROVIDER } from '../fixtures/atlas-bundle.ts';
+import { DEMO_ROUTE_SCENARIO } from '../fixtures/route-scenario.ts';
 import { renderApp } from '../render-app.tsx';
 
 const zh = MESSAGES['zh-CN'];
@@ -120,5 +124,48 @@ describe('full pages', () => {
     await waitFor(() => expect(searchStr()).toBe('?line=sk%3Aline%3Akansai%3Ajr-west-osaka-loop'));
     expect(await screen.findByRole('dialog', { name: 'SENKIRO Atlas' })).toBeInTheDocument();
     expect(document.querySelector('[data-map-mount]')).not.toBeNull();
+  });
+});
+
+describe('Atlas station entry offers only station actions (feedback #3)', () => {
+  it('plans from or to the station and logs a ride per line, each saying where it leads', async () => {
+    const user = userEvent.setup();
+    const { searchStr } = await renderApp(`/?station=${KYOTO}`, {
+      atlasDataSource: KANSAI_FIXTURE_PROVIDER,
+      routeService: scenarioRouteService(DEMO_ROUTE_SCENARIO),
+    });
+    const actions = await waitFor(() => {
+      const section = document.querySelector<HTMLElement>(`[data-station-actions="${KYOTO}"]`);
+      if (section === null) {
+        throw new Error('station actions not rendered yet');
+      }
+      return section;
+    });
+    const copy = JOURNEY_WEB['zh-CN'];
+    expect(within(actions).getByRole('button', { name: copy.planFrom })).toBeInTheDocument();
+    expect(within(actions).getByRole('button', { name: copy.planTo })).toBeInTheDocument();
+    const records = actions.querySelectorAll('[data-station-action="record"]');
+    expect(records.length).toBeGreaterThan(0);
+    for (const button of records) {
+      expect(button).toHaveAttribute('aria-describedby', 'sk-atlas-record-hint');
+      expect(button.textContent).toMatch(/·/);
+    }
+    // The generic personal buttons of Phase 3 are gone from the Atlas panel.
+    expect(screen.queryByRole('button', { name: copy.footprint })).toBeNull();
+    await user.click(within(actions).getByRole('button', { name: copy.planFrom }));
+    await waitFor(() => expect(new URLSearchParams(searchStr()).get('module')).toBe('route'));
+    expect(new URLSearchParams(searchStr()).get('from')).toBe(KYOTO);
+  });
+
+  it('hides Route actions where no route service publishes the region', async () => {
+    await renderApp(`/?station=${KYOTO}`, { atlasDataSource: KANSAI_FIXTURE_PROVIDER });
+    const actions = await waitFor(() => {
+      const section = document.querySelector<HTMLElement>(`[data-station-actions="${KYOTO}"]`);
+      if (section === null) {
+        throw new Error('station actions not rendered yet');
+      }
+      return section;
+    });
+    expect(actions.querySelector('[data-station-action^="route"]')).toBeNull();
   });
 });
