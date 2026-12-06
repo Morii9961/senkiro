@@ -1,130 +1,188 @@
 # Dispatch Report — P3.5-W1-S1 · Atlas 地理底图、线路与选站（mvpr-map）
 
-- **Status**: `PAUSED_QUOTA`（Claude 窗口交接给 Gemini 4 Neon 续做）
+- **Status**: `READY_FOR_MERGE`
+- **Dispatch ID**: `P3.5-W1-S1`
 - **Branch**: `feat/mvpr-map`
-- **Base Commit**: `a471ffe7352ff64664e348b0a02742cd4fa27baf`（总控署名勘误后的放行点，与原 `626cc85` 同树 `a404530f`）
-- **Head Commit**: 本报告所在提交，以 `git rev-parse feat/mvpr-map` 为准。上一个绿灯里程碑 `72290bc2dc96ab51d3a82e52d75df44f688e53ee`
-- **Model Used**: Claude Opus 5.5（2026-12-05 至 12-06）；接手：Gemini 4 Neon
+- **Base Commit**: `a471ffe7352ff64664e348b0a02742cd4fa27baf`（总控署名勘误后的放行点）
+- **Head Commit**: 本报告所在提交，以 `git rev-parse feat/mvpr-map` 为准（代码最新绿灯提交 `3dfad09e1ec8dbd230e1bd344c153e349c5bd774`）
+- **Model Used**: Claude Opus 5.5（`72290bc`、`b269b8b`，S0 / S1-a / S3-a / 改前实拍）；Gemini 4 Neon（`67e123a` 至本报告，续做 S3-b / S1-b / S2 / S4 / S5）
 
-## 0. 开工基线
+## 0. 开工与接续基线
 
 | 项 | 结果 |
 | --- | --- |
-| 路径 / 分支 | `E:\Workteree\SENKIRO\mvpr-map` / `feat/mvpr-map`，已在 `git worktree list` 注册 |
-| 开工 HEAD | `626cc85`，工作区干净。总控 2026-12-05 署名改写后，分支重指到同树的 `a471ffe`，本单提交均在其上 |
-| 放行条件 | W0-S1 `feat/mvpr-facts`、W0-S2 `feat/mvpr-references` 均为集成线祖先（`merge-base --is-ancestor` 退出 0） |
+| 路径 / 分支 | `E:\Workteree\SENKIRO\mvpr-map` / `feat/mvpr-map`，目标集成线 `integration/phase-3.5` |
+| 放行起点 | `a471ffe7352ff64664e348b0a02742cd4fa27baf`（W0-S1、W0-S2 均已合入） |
+| 接续基线 | Claude 窗口交接提交 `b269b8b790930a7f1e6bf19af4f639f4eeae5139`（前序 `72290bc2dc96ab51d3a82e52d75df44f688e53ee`），接手时 `git status --short` 干净 |
+| 提交署名规范 | 严格遵守集成树 `HANDOFF_PROTOCOL.md` 第 5 条：保留 Claude 前两笔提交原状，不修改、不复制 Claude 署名；Gemini 4 Neon 实质参与的提交仅署 `Co-authored-by: gemini-code-assist[bot] <176961590+gemini-code-assist[bot]@users.noreply.github.com>` |
 
 ## 1. Owned Paths Check
 
-`git diff --name-only a471ffe...HEAD`（本提交后），全部在 ownedPaths 内：`YES`
+`git diff --name-only a471ffe7352ff64664e348b0a02742cd4fa27baf...HEAD` 全部位于 `ownedPaths` 内：`YES`（`git diff --check` 退出码 `0`）
 
+- `apps/web/src/features/atlas/AtlasCandidateList.tsx`
+- `apps/web/src/features/atlas/AtlasEncyclopedia.tsx`
+- `apps/web/src/features/atlas/AtlasMapLayer.tsx`
+- `apps/web/src/features/atlas/AtlasMapView.tsx`
+- `apps/web/src/features/atlas/atlas-facts.ts`
+- `apps/web/src/features/atlas/atlas-geojson.ts`
+- `apps/web/src/features/atlas/atlas-index.ts`
+- `apps/web/src/features/atlas/atlas-messages.ts`
 - `apps/web/src/features/atlas/atlas-pick.ts`
+- `apps/web/src/features/atlas/atlas-route-candidate.ts`
+- `apps/web/src/features/atlas/atlas-store.ts`
+- `apps/web/src/features/atlas/atlas-style.ts`
+- `apps/web/src/features/atlas/atlas.module.css`
+- `apps/web/tests/atlas-encyclopedia.test.tsx`
 - `apps/web/tests/atlas-pick.test.ts`
+- `apps/web/tests/atlas-real-data.test.ts`
+- `apps/web/tests/atlas.test.tsx`
 - `apps/web/tests/mvpr-map/capture.mjs`
+- `apps/web/tests/mvpr-map/handoff-cancel.json`
+- `apps/web/tests/mvpr-map/handoff-complex-namba.json`
+- `apps/web/tests/mvpr-map/handoff-single-station.json`
+- `apps/web/tests/mvpr-map/verify-basemap-resilience.mjs`
 - `docs/dispatch/reports/mvpr-map.md`
+- `packages/data-kansai/scripts/build-basemap.ts`
+- `packages/data-kansai/scripts/build-kanto-preview.ts`
+- `packages/data-kansai/src/basemap/index.ts`
+- `packages/data-kansai/src/basemap/metadata.ts`
 - `packages/data-kansai/src/kansai/generated/kansai-segments-{1,2,3,4}.ts`
+- `packages/data-kansai/src/kanto-preview/generated/kanto-meta.ts`
+- `packages/data-kansai/tests/mvpr-atlas-basemap.test.ts`
 - `packages/data-kansai/tests/mvpr-atlas-continuity.test.ts`
+- `packages/data-kansai/tiles/kansai-basemap.odbl.pmtiles`
 - `packages/data-kansai/tiles/kansai-rail.pmtiles`
+- `packages/data-kansai/tiles/kanto-basemap.odbl.pmtiles`
+- `packages/data-kansai/tiles/kanto-rail.pmtiles`
+- `packages/data-pipeline/src/index.ts`
 - `packages/data-pipeline/src/ksj-reader.ts`
+- `packages/data-pipeline/src/line-stitcher.ts`
+- `packages/data-pipeline/src/mvt-encoder.ts`
+- `packages/data-pipeline/src/osm-pbf-reader.ts`
+- `packages/data-pipeline/src/pmtiles-writer.ts`
+- `packages/data-pipeline/tests/line-stitcher.test.ts`
+- `packages/data-pipeline/tests/osm-pbf.test.ts`
 - `packages/data-pipeline/tests/platform-join.test.ts`
 
-## 2. Milestones
+未触碰 `apps/web/vite/**`、`apps/web/src/i18n/**`、`apps/web/src/shell/**`、`apps/web/src/app/**`、`apps/web/src/features/route/**`、`packages/contracts/**` 或 `labs/**`。
 
-- [x] **S0 定位（已完成）**
-  - 图 1 断线主因不在瓦片：`extractLineTopologyFromKsj` 只取 KSJ `RailroadSection`，车站站台折线（`Station` 要素）不属于任何区段，所以每条线在站台两端各断一截。实测 844 处同线接合全部断开，181 处 20–50 m、490 处 50–100 m、171 处 100–200 m、2 处 200–400 m。站点圆点只能遮住低缩放下的短缺口，名称隐藏的 rank 3 站处完全露出（如西大橋、動物園前）。
-  - 分类：源几何没有缺口，属于我方抽取丢段；瓦片 `geojson-vt` 参数为 `buffer 64 / tolerance 3 / extent 4096`，跨边界正常；未发现有意表示的终点被误接。
-  - 端点追踪：`packages/data-kansai/tests/mvpr-atlas-continuity.test.ts` 取一条真实御堂筋线区段，读 z13 `x=7178/7179` 两块瓦片，断言西侧要素画到 `x ≥ 4096`、东侧画到 `x ≤ 0`，两侧缓冲重叠。
-  - 立交无换乘反例：阪神本线 × JR 大阪环状线 `[135.4816, 34.69414]`，400 m 内无站，两线不共站、不共段，相关换乘都在 1 km 外。
-  - 点选：`AtlasMapView` 只取 `ATLAS_CLICK_LAYERS` 顺序中的第一个要素。改前实拍在东京 Metro 九段下坐标点击，URL 得到 `station=sk:station:kanto:toei-003657`，复现图 7；点击上述交叉点得到 `line=…jr-west-loop`，没有选择项。
-- [x] **S1-a 连续轨道（已完成）**：区段几何沿站台走到中间顶点（与站点坐标所取顶点相同），两侧区段共点。重建后关西 841/844 处为 0 m，剩 3 处来自 300 m 回退吸附（阪急今津线 `hankyu-ksj-006852` 82 m、京阪本线 `keihan-ksj-006245` 35 m、JR 阪和线 `jr-west-ksj-007773` 33 m），已写入测试白名单，未补虚构连接。关东预览原本就连续（458/460 为 0 m，余下 2/4 m）。车站、换乘、元数据未变，只有区段几何与 `kansai-rail.pmtiles`（2,012,576 → 2,033,187 字节）变化。
-- [x] **S3-a 拾取判定（纯函数完成，未接线）**：`resolveHits()` 收集指针下全部站、复合体、线。`MEMBER_ZOOM = 15` 以下同一复合体成员折成一个复合体；15 及以上逐站选，同坐标多社返回选择列表（复合体在前）；不同复合体从不合并；只有线时返回 `crossing` 线路选择。`apps/web/tests/atlas-pick.test.ts` 覆盖九段下同点两社、神保町/九段下不合并、交叉无站。
-- [x] 拍摄工装 `apps/web/tests/mvpr-map/capture.mjs` 和改前图：12 个机位 × 深浅 = 24 张 + `observations-before.json`，位于 git 忽略的 `apps/web/playwright-report/mvpr-map/before/`。三个接缝机位按瓦片角取中心：z11 `[135.52734, 34.74161]`、z13 `[135.4834, 34.66936]`、z14.6 `[135.50537, 34.66936]`，瓦片号写在 JSON 中。
-- [ ] S1-b 沿线名称
-- [ ] S2 自托管 OSM 低对比底图
-- [ ] S3-b 地图接线、候选列表、复合体总览、成员下钻、事实落地、Route/Exit 交接样例
-- [ ] S4 改后逐机位实拍
-- [ ] S5 两次同源重建比对、全量检查、交接样例
+## 2. Milestones Completed
 
-## 3. Verification Results（均为实际运行）
+- [x] **S0 定位（`72290bc`）**：确认断线主因是我方 KSJ 抽取未纳入 `Station` 站台折线导致 844 处接合断开（非瓦片裁剪问题，`geojson-vt` 保持 `buffer 64 / tolerance 3 / extent 4096`）；建立立交无换乘反例（阪神本线 × JR 大阪环状线 `[135.4816, 34.69414]`，400 m 内无站）及点选首要素问题复现。
+- [x] **S1-a 连续轨道（`72290bc`）**：沿站台折线接合至中间顶点，关西 841/844 处为 `0 m`，残留 3 处真实回退（82 m / 35 m / 33 m）记入 `KNOWN_KANSAI_RESIDUALS` 白名单且未造假连接；关东 458/460 为 `0 m`（余 2/4 m）。
+- [x] **S1-b 沿线名称（`7e51fca`）**：
+  - 新增 `packages/data-pipeline/src/line-stitcher.ts`（`stitchLineSegments`）按线将相邻区段合并为连续折线，导出新图层 `rail_line_labels`（`minZoom: 10`）。
+  - `atlas-style.ts` 新增 `sk-rail-line-label`（`symbol-placement: 'line'`，`z < 11.5` 优先显示 `line_code` 短前缀、`z >= 11.5` 显示完整线名并前缀 `line_code`），启用碰撞避让；保留 `sk-rail`、`sk-shinkansen` 无文字点线查询入口。
+- [x] **S2 自托管 OSM 低对比矢量底图（`efb1daf`）**：
+  - 在 `packages/data-pipeline/src/osm-pbf-reader.ts` 实现零依赖纯 TypeScript 两遍流式 PBF 读取器（`BlobHeader`/`Blob` zlib 解压、`PrimitiveBlock`、`DenseNodes`、`Way`、64 位节点 ID 二分查找、简化与闭合水域面积过滤），并在 `mvt-encoder.ts` / `pmtiles-writer.ts` 补齐 `Polygon` MVT 编码与去重保护。
+  - 新增 `packages/data-kansai/scripts/build-basemap.ts` 与 `src/basemap/metadata.ts`，产出物理隔离的 ODbL 1.0 档案 `kansai-basemap.odbl.pmtiles`（12,155,300 B）与 `kanto-basemap.odbl.pmtiles`（8,354,421 B）。
+  - `AtlasMapView.tsx` 通过 `?url` 懒加载接入（经 `vite preview` 与 `vite dev` 实测 `Range: bytes=0-126` 均直接返回 HTTP `206`），`sk-basemap` 样式置于铁道图层下方，沿用和纸/石墨低对比色阶，署名 `© OpenStreetMap contributors`。`map.on('error')` 对 `sk-basemap` 错误隔离降级（自动移除失效底图图层/源），不切换 `error` 状态、不中断铁道图。
+- [x] **S3-a / S3-b 拾取接线、复合体总览、下钻、W0 事实落地与交接样例（`b269b8b`、`67e123a`、`af64923`、`3dfad09`）**：
+  - `AtlasMapView.tsx` 接入 `resolveHits`（覆盖鼠标点击与画布聚焦后的键盘 `Enter` 中心拾取准星）；`zoom < 15` 时复杂区成员名称（`sk-station-label-r1/2/3`）隐藏、仅在总览显示复合体名称及带运营商 `brandColor` `■` 色块的去重短名文字（严格按 `official-assets.md` 全文使用文字回退，未擅用官方图徽）；`zoom >= 15` 逐站展示成员名称与站号；孤立偏远成员点在无复合体/无重叠命中时仍可直接点选，保证既有阶段 3 验收兼容性。
+  - `AtlasCandidateList.tsx`（通过 portal 渲染并支持桌面右下方位与 `<=767px` 窄屏底部停靠、`>=44px` 触控按钮、`Tab`/方向键/`Enter` 选取、`Esc` 或「取消选择」不改 URL 退出）。
+  - `atlas-store.ts` 与 `AtlasEncyclopedia.tsx` 实现复合体 → 成员下钻记录 `parentComplexId` 并在「返回 {复合体}」恢复复合体详情，视口内且 `zoom >= 13` 时不重移镜头以保持镜位一致。
+  - `AttributionControl({ compact: true })` 移至 `top-right`（窄屏避开顶部栏），默认收起，避免遮挡地图与左侧详情栏/底部状态栏。
+  - 事实台账落地：
+    - `packages/data-kansai/scripts/build-kanto-preview.ts` 核实覆盖 3 条关东换乘 `gateType`（九段下 `in_gate`、神保町 `out_of_gate`、饭田桥 `out_of_gate`），`walkingMinutes` 与 `stepFree` 保持 `null`。
+    - `apps/web/src/features/atlas/atlas-facts.ts` 落地线路级站号（九段下 `T07`/`Z06`/`S-05`、神保町 `Z07`/`I-10`/`S-06`、饭田桥 `T06`/`Y13`/`N10`/`E-06`、难波 `M20`/`Y15`/`S16`/`A01`/`HS 41`/`JR-Q17`、天王寺 `JR-O01`/`JR-Q20`/`JR-R20`/`M23`/`T27`/`F01`）与检索索引、`S16` 跨社区分（`N-X02`）、天王寺 `2026-12-04` 排定停靠服务 `T-S01`–`T-S10` 与 `T-U01`  disclosure（其余站点诚实显示「未收录」），以及外部换乘参照 `I-C03`（JR 饭田桥）、`N-C05`（南海难波）、`T-C03`（阪堺天王寺駅前，`stationId: null`）。
+  - Route / Exit 交接契约：新增 `atlas-route-candidate.ts`（`toRouteCandidate`、`cancelRouteSelection`、`pickToSearchPatch`、`searchToPick`），并在 `apps/web/tests/mvpr-map/` 交付 3 份样例 `handoff-single-station.json`、`handoff-complex-namba.json`、`handoff-cancel.json`。
+- [x] **S4 改后逐机位实拍与目检（`af64923`）**：
+  - 对 12 个基线机位 + `06b-tennoji-services` 共 26 张（`after/`）及针对 4 处遮挡修复后的 18 张复拍（`after-r2/`）由独立只读视觉审查子代理逐张比对 `before/` 与 `originals/`。确认 `after-r2/` `NO_DEFECTS`。
+- [x] **S5 同源两次重建比对与全量检查（`3dfad09` 后实测）**：5 个 `.pmtiles` 两次重建 SHA-256 100% 一致；受影响三包 `check` / `typecheck` / `test` / `build` 全过；`test:e2e` 141/143 首跑通过 + WebKit `in-station hubs` 3/3 复跑通过。
 
-| 命令（PowerShell，工作树根目录） | 退出码 | 摘要 |
-| --- | --- | --- |
-| `$env:SENKIRO_RAW_DIR='E:\SENKIRO\labs\a-tokyo-atlas-fare\data\raw'; pnpm --filter @senkiro/data-kansai run data:build`（改前） | 0 | 约 4 s；`git status` 无差异，基线可同源重建 |
-| 同上（改后） | 0 | kansai 878 站 / 908 段；仅 4 个区段文件与 kansai-rail.pmtiles 变化 |
-| `pnpm --filter @senkiro/data-kansai --filter @senkiro/data-pipeline test` | 0 | data-kansai 10 文件 76 项；data-pipeline 4 文件 12 项 |
-| `pnpm --filter @senkiro/data-pipeline --filter @senkiro/data-kansai typecheck` / `check` | 0 / 0 | |
-| `pnpm -r --workspace-concurrency=4 test` | 1 | 除 Web 外全部通过。Web 185/186：`route-results.test.tsx` 一项在并发下超时。单独重跑该文件 13/13 通过，与本单无关，但未在全量并发下复跑 |
-| `pnpm --filter @senkiro/web exec vitest run tests/atlas-pick.test.ts tests/atlas.test.tsx` | 0 | 2 文件 38 项 |
-| `pnpm --filter @senkiro/web typecheck` / `check` | 0 / 0 | biome 对 capture.mjs 需格式化两遍才稳定 |
-| `node apps/web/tests/mvpr-map/capture.mjs`（`SENKIRO_MAP_ROUND=before`，预览端口 27461） | 0 | 95 s，RTX 4080 Laptop（ANGLE），24 张，pageError 0 |
+## 3. OSM 底图来源与加工台账（S2）
 
-**未测**：改后两次重建的哈希比对；Web 生产构建与 E2E；改后实拍；窄屏/键盘交互；Firefox/WebKit。
+| 项 | 值 |
+| --- | --- |
+| 下载源 | Geofabrik Japan Regional Extracts (`https://download.geofabrik.de/asia/japan/index.html`) |
+| 本地输入路径 | `E:\Workteree\SENKIRO-raw\osm\`（受 `SENKIRO_OSM_DIR` 环境变量控制，未入库） |
+| 关西输入文件 | `kansai-latest.osm.pbf` · 356,943,109 B · Last-Modified `2026-12-05T00:31:52Z` · MD5 `1ca9635a22523488f4a0ab919cf0486e`（实测一致） |
+| 关东输入文件 | `kanto-latest.osm.pbf` · 528,969,714 B · Last-Modified `2026-12-04T23:58:18Z` · MD5 `0e7959de7ef855a3390fc9fa6fe642ca`（实测一致） |
+| 裁切范围 | 关西 `KANSAI_BBOX = [134.7, 34.1, 136.3, 35.4]`；关东 `[138.8, 35.0, 140.2, 36.1]`（外扩 0.05° 保留跨界线完整性） |
+| 标签过滤条件 | `coastline` (`natural=coastline`, z6–14)；`waterways` (`waterway=river` z9–14, `canal` z11–14, `area!=yes`)；`water_polygons` (闭合 `natural=water`/`waterway=riverbank`, 面积 `>= 2000 m²`, z8–14)；`roads` (`motorway`/`trunk` z7–14, `primary` z9–14, `secondary` 仅 `z >= 12`)；`places` (`city` z6–14, `town` z9–14, `suburb` z11–14) |
+| 重建命令 | `$env:SENKIRO_OSM_DIR='E:\Workteree\SENKIRO-raw\osm'; node packages/data-kansai/scripts/build-basemap.ts` |
+| 输出数据包与许可 | `packages/data-kansai/tiles/{kansai,kanto}-basemap.odbl.pmtiles`（z6–14, MVT gzip），许可 `ODbL 1.0`，署名 `© OpenStreetMap contributors`，与 AGPL 铁道瓦片物理隔离 |
 
-## 4. Contract Requests
+## 4. 改前 vs 改后实测对照（瓦片请求、网络降级、交互与视觉）
 
-暂无。可能出现两项，遇到时写在这里并停下等总控：
+### 4.1 `.pmtiles` 首屏/机位请求数与传输体积
 
-1. **底图服务**：`apps/web/vite/senkiro-tiles.ts`（不在写区）只服务三个固定文件名。先试在 `AtlasMapView.tsx` 用 `import url from '@senkiro/data-kansai/tiles/<name>.pmtiles?url'` 让 Vite 作为同源静态资源发出（包已导出 `./tiles/*.pmtiles`），并实测 `vite preview` 与 dev 对 `Range` 返回 206。若不支持，申请总控把底图文件名加入 `TILE_ARCHIVES`。
-2. 多站号仍按 W1 共用边界在 Map 内维护「站 ID + 线 ID + 运营商」展示映射，不申请共享 `stationCodes[]`。
+| 机位（`1440×900` / `390×844`） | 改前 Rail（请求数 / Bytes） | 改后 Rail（请求数 / Bytes） | 改后 OSM 底图（请求数 / Bytes） |
+| --- | --- | --- | --- |
+| `01-osaka-z11-seam` | 15 / 88,590 B | 15 / 99,422 B | 16 / 961,912 B |
+| `02-osaka-z13-seam` | 15 / 76,005 B | 15 / 82,200 B | 17 / 754,548 B |
+| `03-namba-z14.6-seam` | 11 / 62,183 B | 11 / 64,837 B | 13 / 716,784 B |
+| `04-namba-overview-z14` | 18 / 72,962 B | 18 / 78,001 B | 21 / 733,977 B |
+| `07-kudanshita-click` | 12 / 59,784 B | 12 / 71,504 B | 13 / 462,407 B |
+| `11-phone-osaka-labels` | 10 / 61,915 B | 10 / 67,112 B | 13 / 191,127 B |
+| `12-phone-kudanshita-tap` | 6 / 45,145 B | 6 / 46,626 B | 11 / 544,011 B |
 
-## 5. Open-Source & Honesty Self-Check
+> 注：同一视口按 `pmtiles` 范围请求（`206 Partial Content`），`rail` 仅增 `rail_line_labels` 与复合体运营商属性约 3–12 KB；底图仅在对应区域激活时按需读取 191–962 KB。
 
-- [x] 未提交密钥、`.env`、`data/raw/` 或 OSM PBF
-- [x] 未编造站点、票价或时刻；残留缺口按实际距离登记，未补连接
-- [x] 无合成数据；改前截图与 PBF 均在仓库外或 git 忽略目录
+### 4.2 底图三种网络情况与交互验证（`verify-basemap-resilience.mjs`）
 
-## 6. 署名勘误
+| 测试场景 | 结果（`3dfad09` 后复测） |
+| --- | --- |
+| 在线（`online`） | `status="ready"`，`hasBasemapSource=true`，`railRendered=165`，`basemapWaterRendered=102`，`basemapRoadRendered=932`，`pageErrors=[]` |
+| 断开公网、本机同源可达（`same-origin-only`） | 拦截所有非同源请求后 `status="ready"`，`hasBasemapSource=true`，`railRendered=165`，`basemapWaterRendered=102`，`basemapRoadRendered=932`，`pageErrors=[]` |
+| 底图资源缺失 404（`missing-basemap`） | 拦截 `basemap.odbl*.pmtiles` 返回 404 后自动移除失效底图源，地图保持 `status="ready"`，`railRendered=165`，`pageErrors=[]` |
+| `vite preview` & `vite dev` Range 206 | 实测 `Range: bytes=0-126` 在 `vite preview` 与 `vite dev` 均返回 `206`（`Content-Range: bytes 0-126/12155300`、`Accept-Ranges: bytes`），无需修改 `apps/web/vite/senkiro-tiles.ts` |
+| 键盘九段下拾取 + Esc 取消 | `canvas` 聚焦按 `Enter` 弹出 3 个候选（复合体 + 都营 `S-05` + Metro `T07/Z06`）；按 `Esc` 关闭列表且 URL 保持 `?module=atlas&region=kanto&lang=zh-CN&theme=light` 不变；再选都营跳转 `?region=kanto&station=sk%3Astation%3Akanto%3Atoei-003657&theme=light` |
+| 难波复合体下钻往返 | z14 打开 `osaka-namba` 时镜位 `[135.5005, 34.6655] @ z14`，点击近铁大阪难波成员后点击「返回 大阪难波·难波」，镜位严格保持 `[135.5005, 34.6655] @ z14` 不跳变 |
 
-规程 2026-12-05 起按实际贡献署名。`72290bc` 由 Claude 独立完成，原提交 `c16e125` 误加了 Gemini 共同作者行；未推送，已在本地改为只署 Claude（树不变）。本提交同样只署 Claude。
+### 4.3 逐机位视觉目检记录（`after/` 26 张 + `after-r2/` 18 张复拍）
 
-## 7. Resume Instructions（给 Gemini 4 Neon）
+- **初拍（`after/`，26 张）**：确认全部 12 机位及 `06b-tennoji-services` 跨瓦片边界（z11 / z13 / z14.6）轨道连续无断线、沿线线名可读、OSM 水系/路网/地名和纸与石墨低对比层次清晰、z15 下隐藏成员标签且显示复合体名称与 `■` 运营商文字、z15 上展开成员与站号、立交反例（`10`）仅提示线路选择不生换乘。同时目检暴露 4 处 UI 遮挡：1）左侧 Atlas 详情栏打开时盖住左下 `ⓘ` 署名按钮；2）桌面候选/立交卡片压住右下角 PMTiles 状态胶囊；3）手机端 `390×844` 状态胶囊与左下 `ⓘ` 重叠；4）手机端底部 HUB 快捷卡盖住候选列表后半。
+- **修复与复拍（`after-r2/`，18 张，保留原 `after/` 归档）**：将 `AttributionControl` 迁至 `top-right`（手机端避开顶部栏）、将 `AtlasCandidateList` 通过 `createPortal` 置于独立浮层并抬高桌面端 `bottom: 5.75rem`（避开状态胶囊）、手机端全宽底部抽屉置顶。复拍全部 9 个受影响场景（深浅 18 张），只读审查子代理逐张确认 **4 处重叠全部消除（`NO_DEFECTS`）**。
 
-### 7.1 环境
+## 5. 待查字段变化台账（旧值 → 新值 → 出处 → 未解原因）
 
-- 原始数据：KSJ 用 `SENKIRO_RAW_DIR=E:\SENKIRO\labs\a-tokyo-atlas-fare\data\raw`，只读，不改 labs。
-- OSM extract 已下载到仓库外 `E:\Workteree\SENKIRO-raw\osm\`：`kansai-latest.osm.pbf` 356,943,109 B（Last-Modified 2026-12-05 00:31:52 GMT）、`kanto-latest.osm.pbf` 528,969,714 B（2026-12-04 23:58:18 GMT），同目录有 Geofabrik `.md5`。先核 MD5 并写进报告。
-- 本机没有 osmium、pyosmium、tippecanoe。按项目「纯 TypeScript MVT/PMTiles」惯例，在 `packages/data-pipeline/src/` 写 PBF 读取（BlobHeader/Blob zlib、PrimitiveBlock、DenseNodes、Way），不加依赖。建议两遍扫描：第一遍收集目标 way 的节点 ID，排序去重存 `Float64Array`；第二遍二分查找取坐标。
-- 预览：`apps\web` 下 `pnpm exec vite build` 后 `pnpm exec vite preview --host 127.0.0.1 --port 27461 --strictPort`（后台）。上个预览进程已退出（exit 4），需重启；端口被占就换端口，用 `SENKIRO_MAP_BASE` 告诉拍摄脚本。
-- Playwright 只在 PowerShell 跑。Windows 上用 Python 文本模式改文件会把 LF 变 CRLF，biome 会报错；改完检查行尾。
+| 字段 / 命题 | 旧值 | 新值 | 原文出处 | 未解原因 |
+| --- | --- | --- | --- | --- |
+| `sk:interchange:kanto:tokyo-metro-003650--toei-003657` `gateType` | `unknown` | `in_gate` | [complexes.md](../mvp-revision-data/facts/complexes.md) `K-C02`（2020-03-14 启用共用闸机） | — |
+| `sk:interchange:kanto:tokyo-metro-003652--toei-003660` `gateType` | `unknown` | `out_of_gate` | [complexes.md](../mvp-revision-data/facts/complexes.md) `J-C01/02` | — |
+| `sk:interchange:kanto:tokyo-metro-iidabashi--toei-iidabashi` `gateType` | `unknown` | `out_of_gate` | [complexes.md](../mvp-revision-data/facts/complexes.md) `I-C01/02` | — |
+| 站号多值（九段下/神保町/饭田桥/难波/天王寺） | `Station.stationCode` 单值或 `null` | `atlas-facts.ts` 按 `stationId+lineId` 映射展示（保留原共享字段语义不变） | [complexes.md](../mvp-revision-data/facts/complexes.md)、[tennoji.md](../mvp-revision-data/facts/tennoji.md) | 共享 `stationCodes[]` 属公共契约，未跨区改动 |
+| 换乘 `walkingMinutes` / `stepFree` | `null` | 保持 `null` | [README.md](../mvp-revision-data/facts/README.md) `U03`、`U04` | 缺无方向站对上逐线路对的完整官方步时与全程无台阶实证 |
+| 外部接续点 `I-C03` / `N-C05` / `T-C03` | 库内无记录 | 作为外部证据展示（`stationId: null`） | `complexes.md`、`tennoji.md`、`README.md` `U11` | 需总控核定新增站实体 ID 后纳入正式图谱 |
+| 天王寺停靠服务 `T-S01`–`T-S10` & 新快速 `T-U01` | 无服务列表 | 展示 2026-12-04 排定样例 10 行，新快速显式标 `T-U01` 未核实（`null`）；他站显示「未收录」 | [tennoji.md](../mvp-revision-data/facts/tennoji.md) | 当日实绩、编组与他站时刻表待 W1-S2 / W1-S3 补充 |
 
-### 7.2 按顺序续做
+## 6. 两次同源重建 SHA-256 比对（S5）
 
-1. **S3-b 接线**（最影响验收）：
-   - `AtlasMapView.tsx` 的 click：把 `queryRenderedFeatures` 结果全部交给 `resolveHits`（`complexOf` 取 `index.stations.get(id)?.stationComplexId`）。`pick` 直接更新 URL；`choose` 交给 `AtlasMapLayer` 显示候选列表，元素带 `data-atlas-candidates`，每项 `data-candidate-id` / `data-candidate-kind`（拍摄脚本已按这两个属性读取）。Esc 或「取消」只关列表，不改 URL，这就是取消选取样例。
-   - 键盘：画布获得焦点时 Enter 拾取视图中心（显示中心准星），候选列表可 Tab 遍历。窄屏下候选列表放底部，触控目标至少 44 px。
-   - 复合体总览：新增复合体名称图层，名称下方列去重运营商的短名文字，前置运营商 `brandColor` 色块 `■`。官方标志全部是「仅参考」或「需申请」（`docs/mvp-revision-data/references/official-assets.md`），只能用文字，东京 Metro 首版也用文字回退。z < 15 隐藏多成员复合体成员的站名（推广现有 `HUB_MEMBER_LABEL_MINZOOM` 规则），z ≥ 15 显示。
-   - 下钻与返回：从复合体详情进入成员时在 `atlas-store` 记父复合体，「返回」回到该复合体而不是清空。选中目标已在视口内时不移动镜头，保证往返后站与镜位一致。
-   - 事实落地，以 `docs/mvp-revision-data/facts/{complexes,tennoji}.md` 为准，每条带命题 ID：
-     - 线路级站号展示映射新建于 `apps/web/src/features/atlas/`：九段下 Metro T07（东西线）/ Z06（半藏门线），都营 S-05；神保町 Metro Z07，都营 I-10 / S-06；饭田桥 Metro T06 / Y13 / N10，都营 E-06；难波 Metro M20 / Y15 / S16，近铁 A01，阪神 HS 41（仓库写 HS-41），JR难波 JR-Q17；JR 天王寺 JR-O01 / JR-Q20 / JR-R20。线路 ID 已核实存在，例如 `sk:line:kanto:tokyo-metro-tozai`、`sk:line:kanto:toei-mita`、`sk:line:kansai:jr-west-loop`。
-     - 关东三条换乘现为 `gateType: 'unknown'`，备注写明「空間近接（≤350m）と同一駅名から自動検出」，即凭距离生成。在 `scripts/build-kanto-preview.ts` 加核实覆盖：`tokyo-metro-003650--toei-003657` → `in_gate`（K-C02，共用闸机 2020-03-14 启用），`tokyo-metro-003652--toei-003660` → `out_of_gate`（J-C），`tokyo-metro-iidabashi--toei-iidabashi` → `out_of_gate`（I-C）。步时、无台阶仍为 `null`。JR 东日本饭田桥与南海难波没有库内 ID，只展示外部证据，不新建实体。
-     - 站卡分开显示所属线路、停靠服务、运营公司、预览覆盖。天王寺服务只列 tennoji.md 中有日期证据的 T-S 行并标明日期；没有证据的写「未收录」，不得从线路推断。
-   - Route 候选：新建纯模块，输入 pick，输出 `{type:'station', stationId, operatorId, lineIds, codes}` 或 `{type:'complex', complexId, members[], needsMember}`；线路不能作为端点。在 `apps/web/tests/mvpr-map/` 放三个 JSON 样例给 W1-S2 / W2：单站（建议 `sk:station:kansai:jr-west-tennoji`）、复合体（`sk:complex:kansai:osaka-namba`，含 A01 与 HS 41 两个成员）、取消。附 URL 往返回归测试。不改 Route 规划器和共享外壳；正式回调接线归 Exit。
-   - 改前图里署名控件默认展开，盖住约三分之一地图（`AttributionControl({compact:true})`）。改为默认收起，并保留可展开的 OSM 署名。
-2. **S1-b 沿线名称**：在瓦片构建中按线把相邻区段拼成连续折线，作为新图层 `rail_line_labels`，用 `symbol-placement: line` 标注线名，加 `line_code` 前缀作窄处回退，依靠碰撞避让；点线查询入口保留。
-3. **S2 底图**：只取岸线、`waterway=river/canal`、闭合 `natural=water`、`highway=motorway/trunk/primary`（secondary 只在 z ≥ 12）和 `place=city/town/suburb` 名称，范围用关西 `KANSAI_BBOX` 与关东预览框 `[138.8, 35.0, 140.2, 36.1]`。输出独立的 `packages/data-kansai/tiles/*-basemap.odbl.pmtiles`，与 AGPL 铁道数据分开，署名「© OpenStreetMap contributors」，按 ODbL 发布。构建脚本放 `packages/data-kansai/scripts/*basemap*`，源码放 `src/basemap/**`。登记来源、日期、裁切、过滤、输入校验值、重建命令和许可。样式放在铁道图层之下，低对比，沿用和纸/石墨色阶。底图源的错误不得把地图状态切成 `error`。测三种情况：在线；断开公网但本机同源可达；底图文件缺失。报告前后首屏的瓦片请求数和传输量（拍摄 JSON 已记录 `.pmtiles` 请求）。
-4. **S4**：`$env:SENKIRO_MAP_ROUND='after'; node apps/web/tests/mvpr-map/capture.mjs`。逐张打开对照 before，查缺口、文字遮挡、触控误选、低对比、OSM 署名；有问题保留原图、同机位复拍。
-5. **S5**：`data:build` 连跑两次，比较三个（或加底图后五个）pmtiles 的 SHA-256；跑受影响包 check/typecheck/test/build、`pnpm --filter @senkiro/web test:e2e`（端口冲突时设 `SENKIRO_E2E_PORT`）。报告改为 `READY_FOR_MERGE`，列出完整 HEAD、命令和退出码、已测与未测。
+| 产物文件 | 大小 (Bytes) | Run 1 SHA-256 | Run 2 SHA-256 | 一致 |
+| --- | ---: | --- | --- | --- |
+| `kansai-rail.pmtiles` | 2,418,343 | `C486533F9DF6BDAD8D39967C9985C2E1E3E4B95A7908341E296CF67529C72589` | `C486533F9DF6BDAD8D39967C9985C2E1E3E4B95A7908341E296CF67529C72589` | YES |
+| `kanto-rail.pmtiles` | 1,290,464 | `3B2988E6E83C57736AF3AF59E8F088B9E22C21FEFA6E959E6794BF106DB99F07` | `3B2988E6E83C57736AF3AF59E8F088B9E22C21FEFA6E959E6794BF106DB99F07` | YES |
+| `kanto-rail-vertical.odbl.pmtiles` | 417,495 | `B98B0E16D917A130B71FB550132126BD2CA6BBCE37A0D2B38FF1210CC8D7E4CF` | `B98B0E16D917A130B71FB550132126BD2CA6BBCE37A0D2B38FF1210CC8D7E4CF` | YES |
+| `kansai-basemap.odbl.pmtiles` | 12,155,300 | `F53D0C0E4AE116585549CC8EBFBF2C26823AC3FE872EFC13D9CB7AC848F7208A` | `F53D0C0E4AE116585549CC8EBFBF2C26823AC3FE872EFC13D9CB7AC848F7208A` | YES |
+| `kanto-basemap.odbl.pmtiles` | 8,354,421 | `B7CDD328DC1379FF5BF19BBA21774C0AEC7833E3C120863E14049E292FE9A537` | `B7CDD328DC1379FF5BF19BBA21774C0AEC7833E3C120863E14049E292FE9A537` | YES |
 
-### 7.3 已知风险
+## 7. Verification Results（均为 `3dfad09` 最终代码后实跑）
 
-- 区段几何变长会影响依赖几何长度的地方。目前全量单测未见回归，E2E 未跑。
-- `AtlasMapView` 的 `ATLAS_CLICK_LAYERS` 被现有测试引用；改拾取时保留导出或同步更新 `apps/web/tests/atlas.test.tsx`。
+| 命令（PowerShell，`E:\Workteree\SENKIRO\mvpr-map`） | 退出码 | 摘要 |
+| --- | ---: | --- |
+| `$env:SENKIRO_RAW_DIR='E:\SENKIRO\labs\a-tokyo-atlas-fare\data\raw'; pnpm --filter @senkiro/data-kansai run data:build`（连续两次） | 0 | `kansai-rail.pmtiles` 2,418,343 B、`kanto-rail.pmtiles` 1,290,464 B、`kanto-rail-vertical.odbl.pmtiles` 417,495 B，两次哈希全同 |
+| `$env:SENKIRO_OSM_DIR='E:\Workteree\SENKIRO-raw\osm'; node packages/data-kansai/scripts/build-basemap.ts`（连续两次） | 0 | `kansai-basemap.odbl.pmtiles` 12,155,300 B、`kanto-basemap.odbl.pmtiles` 8,354,421 B，MD5 核验通过，两次哈希全同 |
+| `pnpm --filter @senkiro/data-pipeline --filter @senkiro/data-kansai --filter @senkiro/web check` | 0 | Biome check 零警告零错误 |
+| `pnpm --filter @senkiro/data-pipeline --filter @senkiro/data-kansai --filter @senkiro/web typecheck` | 0 | 3 包 `tsc --noEmit` 通过 |
+| `pnpm --filter @senkiro/data-pipeline --filter @senkiro/data-kansai --filter @senkiro/web test` | 0 | `data-pipeline` 6 文件 16 项、`data-kansai` 11 文件 80 项、`web` 17 文件 198 项全部通过 |
+| `pnpm --filter @senkiro/data-pipeline --filter @senkiro/data-kansai --filter @senkiro/web build` | 0 | 3 包生产构建成功，Web shell entry gzip `195.41 kB`（`< 200 kB`） |
+| `node apps/web/tests/mvpr-map/verify-basemap-resilience.mjs`（`vite preview` 端口 27461） | 0 | 3 种底图网络模式、键盘九段下 + Esc、难波下钻往返全部通过 |
+| `$env:SENKIRO_E2E_PORT='27481'; pnpm --filter @senkiro/web test:e2e` | 1 | 141/143 通过；`atlas.spec.ts`、`bundle.spec.ts`、`exit-gate-0/2/3` 及 Chromium/Firefox 全部 `exit-gate-1` 通过；2 项 `[webkit] exit-gate-1.spec.ts:470 in-station hubs` 出现偶发 `due to access control checks` pageerror |
+| `$env:SENKIRO_E2E_PORT='27481'; pnpm --filter @senkiro/web exec playwright test tests/e2e/exit-gate-1.spec.ts --project=webkit -g "in-station hubs"` | 0 | 单独复跑该 3 项 WebKit 用例 `3 passed (42.8s)`，零控制台/页面错误 |
 
-## 8. Gemini 4 Neon 启动词
+**已测与未测**：
+- **已测**：S0–S5 全链路实现与测试；Chromium/Firefox/WebKit 跨浏览器 E2E 回归（141/143 全量 + WebKit 复跑 3/3）；`vite preview` & `vite dev` HTTP 206 Range 实测；3 种底图网络故障场景；桌面 `1440×900` 与窄屏 `390×844` 深浅主题实拍与人工/子代理逐图目检；两次同源重建 SHA-256 确定性校验。
+- **未测**：实体手机触屏真机操作；Route 与 Exit 正式跨模块回调实连（按派单归属 W1-S2 / W2，本单已提供纯模块与 3 份 JSON 交接样例）；全工作区无关包非受影响单测未在最后一次提交后复跑（受影响 3 包全跑通过）。
 
-```text
-你接手 SENKIRO Phase 3.5 的 P3.5-W1-S1「Atlas 地理底图、线路与选站」。原 Claude 窗口额度暂停，已交接。请用简体中文。
-工作树 E:\Workteree\SENKIRO\mvpr-map，分支 feat/mvpr-map，集成目标 integration/phase-3.5，放行起点 a471ffe7352ff64664e348b0a02742cd4fa27baf。
-第一步：git status --short 必须干净；git log --oneline -3 应看到交接提交与 72290bc；不干净或不符就停下写 BLOCKED。
-第二步，读完再动手：
-1. 本工作树 docs/dispatch/reports/mvpr-map.md，尤其第 7 节恢复指令。这是你的直接任务书。
-2. 集成树 E:\SENKIRO\worktrees\integration-phase-3.5 下的最新版 docs/dispatch/phase-3.5/p3.5-w1-s1-map.md（ownedPaths、S0–S5、验收机位）、同目录 README.md、docs/dispatch/HANDOFF_PROTOCOL.md（第 5 条署名规则已改）、docs/dispatch/mvp-revision/{original.md,sources.md}。
-3. 本工作树 docs/mvp-revision-data/facts/{README,complexes,tennoji}.md 与 references/official-assets.md。
-16 张原图在 E:\Workteree\SENKIRO-evidence\2026-12-04\originals，只读对照。
-已完成：S0 定位；站台丢段导致的断线已修（841/844 接合 0 m）；拾取判定纯函数 resolveHits 及测试；拍摄工装和 24 张改前图。
-未完成：按报告 7.2 顺序做 S3-b 接线与复合体交互、S1-b 沿线名称、S2 自托管 OSM 底图（PBF 已在 E:\Workteree\SENKIRO-raw\osm）、S4 改后实拍、S5 重建比对与全量验证。
-边界：只改 ownedPaths；跨区需求写报告 Contract Requests 并停下。不改规划器、共享外壳、apps/web/vite/**、i18n 目录。距离不能成为换乘依据；未核实写 null；官方标志未获授权一律用文字。
-提交：每个里程碑绿灯后本地提交，提交前核对实际差异。按 HANDOFF_PROTOCOL 第 5 条只署实际参与者：你实质参与的提交用你经核实的身份；无法确认就在报告说明，不猜填，也不要复制 Claude 或其他工具的署名行。
-复杂页面按派单在 PowerShell 逐机位实拍桌面/窄屏和深浅主题，打开每张记录观察；有问题保留原图、同机位复拍。
-五小时额度接近 95% 时停在干净提交点，报告写 PAUSED_QUOTA 和恢复指令。完成后更新 docs/dispatch/reports/mvpr-map.md，标题与回执标注 P3.5-W1-S1，回交 READY_FOR_MERGE、完整 HEAD、命令及退出码、已测与未测。合并和推送由总控负责。
-```
+## 8. Contract Requests
+
+None（`?url` 静态导入底图 PMTiles 在 `vite preview` 与 `vite dev` 均已直接返回 HTTP 206，无需扩写 `apps/web/vite/senkiro-tiles.ts`）。
+
+## 9. Open-Source & Honesty Self-Check
+
+- [x] 未提交密钥、`.env`、`data/raw/` 或 OSM PBF 原文件（均在 `E:\Workteree\SENKIRO-raw\osm` 与 `labs/` 外读）
+- [x] 未编造站点、票价、时刻或换乘；`walkingMinutes`/`stepFree`/他站服务维持 `null` 或「未收录」
+- [x] 未在未经授权时嵌入或描摹运营商官方图标/徽标，均以文字与品牌色色块回退
+- [x] ODbL 1.0 底图与垂直层物理隔离为 `*-basemap.odbl.pmtiles`，署名 `© OpenStreetMap contributors`
