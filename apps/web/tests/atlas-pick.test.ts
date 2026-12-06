@@ -36,6 +36,14 @@ describe('resolveHits', () => {
     expect(result).toEqual({ kind: 'pick', pick: { kind: 'complex', id: KUDANSHITA, hub: null } });
   });
 
+  it('overview zoom: an isolated member clicked away from its complex badge picks that station', () => {
+    const result = resolveHits([station(METRO_KUDANSHITA)], {
+      zoom: 13.5,
+      complexOf,
+    });
+    expect(result).toEqual({ kind: 'pick', pick: { kind: 'station', id: METRO_KUDANSHITA } });
+  });
+
   it('member zoom: same-coordinate members of different operators are both offered (figure 7)', () => {
     const result = resolveHits([station(TOEI_KUDANSHITA), station(METRO_KUDANSHITA)], {
       zoom: MEMBER_ZOOM,

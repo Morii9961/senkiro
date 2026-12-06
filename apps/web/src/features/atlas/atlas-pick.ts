@@ -152,6 +152,12 @@ export function resolveHits(hits: readonly AtlasHit[], ctx: AtlasPickContext): A
   const standalone = stations.filter((id) => ctx.complexOf(id) === null);
 
   if (ctx.zoom < MEMBER_ZOOM) {
+    // An isolated, spatially separated member dot clicked far from its complex badge/ring
+    // (with no complex hit and no overlapping station) still selects that station directly.
+    const [onlyStation] = stations;
+    if (complexes.length === 0 && stations.length === 1 && onlyStation !== undefined) {
+      return { kind: 'pick', pick: { kind: 'station', id: onlyStation } };
+    }
     const folded: AtlasPick[] = [
       ...allComplexes,
       ...standalone.map((id): AtlasPick => ({ kind: 'station', id })),
