@@ -1,5 +1,5 @@
 import { formatTemplate, UnknownValue } from '@senkiro/ui-kit';
-import { Fragment, lazy, Suspense } from 'react';
+import { Fragment } from 'react';
 import { useAppSearch, useMessages, useUpdateSearch } from '../app/hooks.ts';
 import { AtlasEncyclopedia } from '../features/atlas/AtlasEncyclopedia.tsx';
 import { AtlasSearch } from '../features/atlas/AtlasSearch.tsx';
@@ -9,20 +9,18 @@ import { useWebJourneyState } from '../features/journey/web-journey-state.ts';
 import { JOURNEY_WEB } from '../i18n/journey-web.ts';
 import styles from './modules.module.css';
 
-const WebJourneyViews = lazy(() =>
-  import('../features/journey/WebJourneyViews.tsx').then(({ WebJourneyViews }) => ({
-    default: WebJourneyViews,
-  })),
-);
-
 /**
  * SENKIRO Atlas panel: region overview, trilingual search, operator filter and data
  * status; when the URL names a station, complex or line, its encyclopedia entry takes the
  * place of search and filter. Without an `atlasDataSource` slot (Wave 1 default) it stays an honest
  * placeholder; every count is shown as "not yet available" rather than guessed.
+ *
+ * Feedback #3 (P3.5-W2): Atlas explores. It offers no personal-record buttons of its own;
+ * a station entry lists only actions about that station, each saying where it leads
+ * (Route for planning and fares, Journey for logging a ride boarded there).
  */
 export function AtlasModule() {
-  const { lang, region, station, complex, line, view } = useAppSearch();
+  const { lang, region, station, complex, line } = useAppSearch();
   const entity = station ?? complex ?? line;
   const m = useMessages();
   const state = useAtlasBundle(region);
@@ -31,14 +29,7 @@ export function AtlasModule() {
   const copy = JOURNEY_WEB[lang];
   const update = useUpdateSearch();
   const setRouteDrafts = useWebJourneyState((state) => state.setRouteDrafts);
-
-  if (view === 'footprint') {
-    return (
-      <Suspense fallback={<p role="status">{copy.loading}</p>}>
-        <WebJourneyViews />
-      </Suspense>
-    );
-  }
+  const setEntryPrefill = useWebJourneyState((state) => state.setEntryPrefill);
 
   const counts = [
     { label: m.atlas.lines, value: graph?.lines.length },
@@ -53,27 +44,6 @@ export function AtlasModule() {
         <h3 className={styles.heading}>{m.regions[region].name}</h3>
         <p className={styles.lead}>{m.regions[region].description}</p>
       </section>
-      {region === 'kansai' && ready && !ready.preview ? (
-        <div className={styles.actions}>
-          <button
-            type="button"
-            className={styles.button}
-            onClick={() => update({ view: 'footprint' })}
-          >
-            {copy.footprint}
-          </button>
-          <button
-            type="button"
-            className={styles.button}
-            onClick={() => {
-              setRouteDrafts(null);
-              update({ module: 'journey', view: 'record' });
-            }}
-          >
-            {copy.record}
-          </button>
-        </div>
-      ) : null}
       {ready === null ? null : (
         <>
           {ready.preview ? (
@@ -87,7 +57,52 @@ export function AtlasModule() {
               <OperatorFilter index={ready.index} region={region} />
             </>
           ) : (
-            <AtlasEncyclopedia index={ready.index} />
+            <>
+              <AtlasEncyclopedia index={ready.index} />
+              {station !== undefined && ready.index.stations.has(station) ? (
+                <section className={styles.contextActions} data-station-actions={station}>
+                  <h3 className={styles.heading}>{copy.stationActions}</h3>
+                  <div className={styles.actions}>
+                    <button
+                      type="button"
+                      className={styles.button}
+                      data-station-action="route-from"
+                      onClick={() => update({ module: 'route', from: station, plan: undefined })}
+                    >
+                      {copy.planFrom}
+                    </button>
+                    <button
+                      type="button"
+                      className={styles.button}
+                      data-station-action="route-to"
+                      onClick={() => update({ module: 'route', to: station, plan: undefined })}
+                    >
+                      {copy.planTo}
+                    </button>
+                    {region === 'kansai' && !ready.preview ? (
+                      <button
+                        type="button"
+                        className={styles.button}
+                        data-station-action="record"
+                        aria-describedby="sk-atlas-record-hint"
+                        onClick={() => {
+                          setRouteDrafts(null);
+                          setEntryPrefill({ originStationId: station });
+                          update({ module: 'journey', view: 'record' });
+                        }}
+                      >
+                        {copy.recordHere}
+                      </button>
+                    ) : null}
+                  </div>
+                  {region === 'kansai' && !ready.preview ? (
+                    <p id="sk-atlas-record-hint" className={styles.lead}>
+                      {copy.recordHereHint}
+                    </p>
+                  ) : null}
+                </section>
+              ) : null}
+            </>
           )}
         </>
       )}

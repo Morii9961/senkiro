@@ -68,7 +68,8 @@ export const keihan = {
 };
 
 export const search = (page: Page) => new URL(page.url()).searchParams;
-export const routeDialog = (page: Page) => page.getByRole('dialog', { name: 'SENKIRO Route' });
+// P3.5-W2: Route is a full page (`main`), no longer the map drawer.
+export const routeDialog = (page: Page) => page.getByRole('main', { name: 'SENKIRO Route' });
 export const routeCards = (dialog: Locator) => dialog.locator('article[data-itinerary-id]');
 export const directCards = (dialog: Locator) =>
   routeCards(dialog).filter({ has: dialog.page().getByText(copy.card.direct, { exact: true }) });

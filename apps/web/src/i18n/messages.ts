@@ -223,8 +223,8 @@ const zhCN: Messages = {
     route: {
       title: 'SENKIRO Route',
       short: 'Route',
-      subtitle: '换乘规划',
-      description: '输入出发与到达，比较多社换乘方案。',
+      subtitle: '规划与票价',
+      description: '输入或在地图上选出发与到达，比较多社换乘方案，查看票价分项与普通运价。',
     },
     tickets: {
       title: 'SENKIRO Tickets',
@@ -235,8 +235,8 @@ const zhCN: Messages = {
     journey: {
       title: 'SENKIRO Journey',
       short: 'Journey',
-      subtitle: '足迹与制霸',
-      description: '乘车记录、到访车站与线路完成度。',
+      subtitle: '记录、足迹与收藏',
+      description: '记录自己的乘车，查看足迹与线路完成度，收藏纪念车票，翻看车型图鉴。',
     },
     profile: {
       title: 'SENKIRO Profile',
@@ -461,8 +461,8 @@ const ja: Messages = {
     route: {
       title: 'SENKIRO Route',
       short: 'Route',
-      subtitle: '乗換案内',
-      description: '出発地と目的地を入力し、各社の乗換を比較します。',
+      subtitle: '経路と運賃',
+      description: '出発地と目的地を入力または地図で選び、各社の乗換と運賃の内訳を比べます。',
     },
     tickets: {
       title: 'SENKIRO Tickets',
@@ -473,8 +473,8 @@ const ja: Messages = {
     journey: {
       title: 'SENKIRO Journey',
       short: 'Journey',
-      subtitle: '乗車記録と制覇',
-      description: '乗車記録、訪れた駅、路線の完乗率。',
+      subtitle: '記録・足あと・コレクション',
+      description: '乗車を記録し、足あとと完乗率を見て、記念きっぷを集め、車両図鑑を開きます。',
     },
     profile: {
       title: 'SENKIRO Profile',
@@ -723,8 +723,9 @@ const en: Messages = {
     route: {
       title: 'SENKIRO Route',
       short: 'Route',
-      subtitle: 'Route planning',
-      description: 'Enter an origin and destination to compare routes across operators.',
+      subtitle: 'Routes & fares',
+      description:
+        'Type or pick an origin and destination on the map, compare routes across operators and read the fare breakdown.',
     },
     tickets: {
       title: 'SENKIRO Tickets',
@@ -735,8 +736,9 @@ const en: Messages = {
     journey: {
       title: 'SENKIRO Journey',
       short: 'Journey',
-      subtitle: 'Footprints & completion',
-      description: 'Ride records, visited stations and line completion.',
+      subtitle: 'Rides, footprint & collection',
+      description:
+        'Log your rides, see your footprint and line completion, collect keepsake tickets and browse rolling stock.',
     },
     profile: {
       title: 'SENKIRO Profile',

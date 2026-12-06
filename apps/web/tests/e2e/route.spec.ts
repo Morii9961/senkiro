@@ -47,7 +47,8 @@ test.afterEach(({ page }) => {
 });
 
 const search = (page: Page) => new URL(page.url()).searchParams;
-const routeDialog = (page: Page) => page.getByRole('dialog', { name: ROUTE_TITLE });
+// P3.5-W2: Route is a full page (`main`), no longer the map drawer.
+const routeDialog = (page: Page) => page.getByRole('main', { name: ROUTE_TITLE });
 const card = (page: Page, id: string) => page.locator(`article[data-itinerary-id="${id}"]`);
 
 async function pick(dialog: Locator, label: string, query: string, kind: string): Promise<void> {
@@ -165,9 +166,23 @@ test('fare calculator quotes from the itinerary jump', async ({ page }) => {
   const copy = ROUTE_COPY['zh-CN'];
   await page.goto(`/?module=route&from=${AREAS.umeda}&to=${AREAS.shijo}&plan=${IDS.hankyu}`);
   await routeDialog(page).getByRole('button', { name: copy.fare.openCalculator }).click();
-  await expect.poll(() => search(page).get('module')).toBe('tickets');
-  const tickets = page.getByRole('dialog', { name: 'SENKIRO Tickets' });
+  // P3.5-W2: the lookup opens inside Route and keeps the plan.
+  const tickets = routeDialog(page).locator('[data-route-calculator]');
   await expect(tickets.locator('[data-tickets-calc] [data-fare-total]')).toHaveAttribute(
+    'data-fare-total',
+    '410',
+  );
+  expect(search(page).get('module')).toBe('route');
+  expect(search(page).get('plan')).toBe(IDS.hankyu);
+});
+
+test('an old Tickets deep link lands in Route with its stations quoted', async ({ page }) => {
+  await page.goto(`/?module=tickets&from=${STATIONS.hankyuUmeda}&to=${STATIONS.kawaramachi}`);
+  await expect.poll(() => search(page).get('module')).toBe('route');
+  expect(search(page).get('from')).toBe(STATIONS.hankyuUmeda);
+  expect(search(page).get('to')).toBe(STATIONS.kawaramachi);
+  const lookup = routeDialog(page).locator('[data-legacy-fares]');
+  await expect(lookup.locator('[data-tickets-calc] [data-fare-total]')).toHaveAttribute(
     'data-fare-total',
     '410',
   );
