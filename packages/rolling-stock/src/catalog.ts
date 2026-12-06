@@ -337,7 +337,7 @@ export const ROLLING_STOCK_CATALOG: readonly RollingStockCatalogItem[] = [
     }),
     livery: {
       body: '#f3f5f8',
-      roof: '#1d3a78',
+      roof: '#aeb6c0',
       underframe: '#2c3545',
       accentPrimary: '#1d3a78',
       accentSecondary: null,

@@ -51,7 +51,7 @@ export interface VehicleStageProps {
   readonly theme: AppTheme;
   readonly lang: Locale;
   readonly initialLodMode?: 'auto' | 'high' | 'medium' | 'low';
-  readonly initialPreset?: 'showcase' | 'far' | 'mid' | 'near';
+  readonly initialPreset?: 'showcase' | 'front' | 'far' | 'mid' | 'near';
   readonly forceFallback?: boolean;
 }
 

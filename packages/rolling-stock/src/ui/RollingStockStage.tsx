@@ -25,6 +25,7 @@ export interface RollingStockStageProps {
 const LABELS = {
   'zh-CN': {
     auto: '自动',
+    front: '车头',
     far: '远景',
     mid: '中景',
     near: '近景',
@@ -37,6 +38,7 @@ const LABELS = {
   },
   ja: {
     auto: '自動',
+    front: '先頭',
     far: '遠景',
     mid: '中景',
     near: '近景',
@@ -49,6 +51,7 @@ const LABELS = {
   },
   en: {
     auto: 'Auto',
+    front: 'Front',
     far: 'Far',
     mid: 'Mid',
     near: 'Near',
@@ -251,6 +254,14 @@ export function RollingStockStage({
           <button
             type="button"
             className={styles.toolBtn}
+            aria-pressed={preset === 'front' && lodMode === 'auto'}
+            onClick={() => applyPreset('front', 'auto')}
+          >
+            {t.front}
+          </button>
+          <button
+            type="button"
+            className={styles.toolBtn}
             aria-pressed={preset === 'far'}
             onClick={() => applyPreset('far', 'low')}
           >
@@ -276,7 +287,7 @@ export function RollingStockStage({
         <button
           type="button"
           className={styles.toolBtn}
-          onClick={() => applyPreset('showcase', 'auto')}
+          onClick={() => applyPreset(initialPreset, 'auto')}
         >
           {t.reset}
         </button>

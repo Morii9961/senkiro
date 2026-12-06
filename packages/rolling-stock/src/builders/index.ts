@@ -470,7 +470,31 @@ function buildKintetsu80000Hinotori(item: RollingStockCatalogItem, lod: LodLevel
     materials.glass,
     [0, 0, 0],
   );
-  addCabLamps(group, 10.38, 1.54, 1.38, 0.72, materials, lod, -0.25);
+  if (lod !== 'low') {
+    for (const [label, side] of [
+      ['L', -1],
+      ['R', 1],
+    ] as const) {
+      addPart(
+        group,
+        `HinotoriLampStrip_${label}`,
+        new BoxGeometry(0.06, 0.055, 0.58),
+        materials.headlight,
+        [10.52, 1.62, side * 0.62],
+        [0, side * -0.18, -0.32],
+      );
+      if (lod === 'high') {
+        addPart(
+          group,
+          `HinotoriTailStrip_${label}`,
+          new BoxGeometry(0.05, 0.035, 0.34),
+          materials.taillight,
+          [10.56, 1.48, side * 0.68],
+          [0, side * -0.18, -0.32],
+        );
+      }
+    }
+  }
 
   addDoorsAndWindows(group, lod, {
     xStart: -9.8,
