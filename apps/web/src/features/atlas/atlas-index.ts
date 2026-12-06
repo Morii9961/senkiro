@@ -22,6 +22,7 @@ import {
   type TrackSegment,
 } from '@senkiro/contracts';
 import type { RegionalAtlasBundle } from '../../slots/slots.tsx';
+import { stationLineCodes } from './atlas-facts.ts';
 
 export interface AtlasIndex {
   bundle: RegionalAtlasBundle;
@@ -304,6 +305,12 @@ export function searchAtlas(
     const candidates = namesOf(station.names);
     if (station.stationCode !== null) {
       candidates.push(station.stationCode);
+    }
+    for (const lineCode of stationLineCodes(station.id)) {
+      candidates.push(lineCode.code);
+      if (lineCode.repoCode !== undefined) {
+        candidates.push(lineCode.repoCode);
+      }
     }
     const match = bestMatch(query, candidates);
     if (match !== null) {

@@ -6,11 +6,14 @@
  * graticule stays, with an honest status line (see `MapCanvas`).
  */
 import { type AppRegion, HUB_REGION } from '@senkiro/contracts';
-import { lazy, useEffect, useMemo } from 'react';
+import { lazy, useEffect, useMemo, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { useAppSearch, useUpdateSearch } from '../../app/hooks.ts';
 import { SlotBoundary, useShellSlots } from '../../slots/slots.tsx';
 import { useShellUi } from '../../state/ui-store.ts';
+import { AtlasCandidateList } from './AtlasCandidateList.tsx';
 import type { AtlasPick } from './atlas-pick.ts';
+import { pickToSearchPatch } from './atlas-route-candidate.ts';
 import { useAtlasUi } from './atlas-store.ts';
 import { useAtlasBundle } from './use-atlas-bundle.ts';
 
@@ -43,7 +46,19 @@ export function AtlasMapLayer({ region }: { region: AppRegion }) {
   const state = useAtlasBundle(region);
   const hidden = useAtlasUi((ui) => ui.hiddenOperators[region]);
   const setMapStatus = useAtlasUi((ui) => ui.setMapStatus);
+  const pendingChoice = useAtlasUi((ui) => ui.pendingChoice);
+  const setPendingChoice = useAtlasUi((ui) => ui.setPendingChoice);
+  const setParentComplexId = useAtlasUi((ui) => ui.setParentComplexId);
   const webgl = useMemo(() => provider !== undefined && hasWebGL(), [provider]);
+
+  const prevRegion = useRef(region);
+  useEffect(() => {
+    if (prevRegion.current !== region) {
+      prevRegion.current = region;
+      setPendingChoice(null);
+      setParentComplexId(null);
+    }
+  }, [region, setPendingChoice, setParentComplexId]);
 
   useEffect(() => {
     if (provider === undefined) {
@@ -59,10 +74,10 @@ export function AtlasMapLayer({ region }: { region: AppRegion }) {
 
   const ready = state.status === 'ready' ? state : null;
   const onPick = (pick: AtlasPick) => {
+    setPendingChoice(null);
+    setParentComplexId(null);
     setPanelOpen(true);
-    if (pick.kind === 'station') {
-      update({ station: pick.id, complex: undefined, line: undefined });
-    } else if (pick.kind === 'complex' && pick.hub !== null) {
+    if (pick.kind === 'complex' && pick.hub !== null) {
       // Spec §5.2.2: a 3D hub badge opens the hub preview and the complex entry together.
       update({
         region: HUB_REGION[pick.hub],
@@ -71,10 +86,8 @@ export function AtlasMapLayer({ region }: { region: AppRegion }) {
         station: undefined,
         line: undefined,
       });
-    } else if (pick.kind === 'complex') {
-      update({ complex: pick.id, station: undefined, line: undefined });
     } else {
-      update({ line: pick.id, station: undefined, complex: undefined });
+      update(pickToSearchPatch(pick));
     }
   };
 
@@ -100,7 +113,21 @@ export function AtlasMapLayer({ region }: { region: AppRegion }) {
         }}
         onStatus={setMapStatus}
         onPick={onPick}
+        onChoose={(choice) => setPendingChoice(choice)}
+        onClearChoice={() => setPendingChoice(null)}
       />
+      {pendingChoice !== null && ready !== null
+        ? createPortal(
+            <AtlasCandidateList
+              choice={pendingChoice}
+              index={ready.index}
+              lang={search.lang}
+              onSelect={onPick}
+              onCancel={() => setPendingChoice(null)}
+            />,
+            document.body,
+          )
+        : null}
     </SlotBoundary>
   );
 }

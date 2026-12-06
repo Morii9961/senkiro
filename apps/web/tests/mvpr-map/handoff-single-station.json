@@ -1,0 +1,17 @@
+{
+  "event": "select",
+  "candidate": {
+    "type": "station",
+    "stationId": "sk:station:kansai:jr-west-tennoji",
+    "operatorId": "sk:operator:jp:jr-west",
+    "lineIds": [
+      "sk:line:kansai:jr-west-hanwa",
+      "sk:line:kansai:jr-west-loop",
+      "sk:line:kansai:jr-west-yamatoji"
+    ],
+    "codes": ["JR-O01", "JR-Q20", "JR-R20"]
+  },
+  "searchPatch": {
+    "station": "sk:station:kansai:jr-west-tennoji"
+  }
+}

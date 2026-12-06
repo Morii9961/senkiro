@@ -194,9 +194,30 @@ describe('complex entry', () => {
     await user.click(within(view).getByRole('button', { name: '京都河原町' }));
     await waitFor(() => expect(param(searchStr(), 'station')).toBe(KAWARAMACHI));
     expect(param(searchStr(), 'complex')).toBeNull();
-    expect((await entry('station')).querySelector('[data-complex-link]')).toHaveTextContent(
-      '四条河原町',
+    const stationView = await entry('station');
+    expect(stationView.querySelector('[data-complex-link]')).toHaveTextContent('四条河原町');
+    // Excluded station is not a member of Kyoto, so back goes to search rather than Kyoto.
+    expect(stationView.querySelector('[data-back-to-complex]')).toBeNull();
+  });
+
+  it('remembers parent complex when drilling down to a member and returns to it', async () => {
+    const user = userEvent.setup();
+    const { searchStr } = await renderApp(`/?complex=${KYOTO}`, SLOTS);
+    const view = await entry('complex');
+    expect(view.querySelector('[data-complex-operators]')).toHaveTextContent('JR西日本');
+    await user.click(
+      view.querySelector('[data-station-link="sk:station:kansai:jr-west-kyoto"]') as HTMLElement,
     );
+    await waitFor(() =>
+      expect(param(searchStr(), 'station')).toBe('sk:station:kansai:jr-west-kyoto'),
+    );
+    const stationView = await entry('station');
+    expect(stationView.querySelector('[data-services-unrecorded]')).toHaveTextContent('未收录');
+    const backBtn = stationView.querySelector('[data-back-to-complex]') as HTMLElement;
+    expect(backBtn).toHaveAttribute('data-back-to-complex', KYOTO);
+    await user.click(backBtn);
+    await waitFor(() => expect(param(searchStr(), 'complex')).toBe(KYOTO));
+    expect(param(searchStr(), 'station')).toBeNull();
   });
 });
 

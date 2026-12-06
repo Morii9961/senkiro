@@ -188,16 +188,24 @@ function encodeGeometryCommands(geom: MvtFeatureGeometry): {
     if (ring.length < 3) {
       continue;
     }
-    const pts = ring.map(([rx, ry]) => [Math.round(rx), Math.round(ry)] as const);
-    const first = pts[0];
+    const deduped: Array<readonly [number, number]> = [];
+    for (const [rx, ry] of ring) {
+      const x = Math.round(rx);
+      const y = Math.round(ry);
+      const prev = deduped[deduped.length - 1];
+      if (prev === undefined || prev[0] !== x || prev[1] !== y) {
+        deduped.push([x, y]);
+      }
+    }
+    const first = deduped[0];
     if (first === undefined) {
       continue;
     }
-    const last = pts[pts.length - 1];
+    const last = deduped[deduped.length - 1];
     const endIdx =
       last !== undefined && last[0] === first[0] && last[1] === first[1]
-        ? pts.length - 1
-        : pts.length;
+        ? deduped.length - 1
+        : deduped.length;
     if (endIdx < 3) {
       continue;
     }
@@ -207,7 +215,7 @@ function encodeGeometryCommands(geom: MvtFeatureGeometry): {
     cursorY = first[1];
     commands.push(commandInteger(CMD_LINE_TO, endIdx - 1));
     for (let i = 1; i < endIdx; i++) {
-      const pt = pts[i];
+      const pt = deduped[i];
       if (pt === undefined) {
         continue;
       }

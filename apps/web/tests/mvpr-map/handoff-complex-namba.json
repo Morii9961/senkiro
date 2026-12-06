@@ -1,0 +1,45 @@
+{
+  "event": "select",
+  "candidate": {
+    "type": "complex",
+    "complexId": "sk:complex:kansai:osaka-namba",
+    "members": [
+      {
+        "type": "station",
+        "stationId": "sk:station:kansai:osaka-metro-namba",
+        "operatorId": "sk:operator:jp:osaka-metro",
+        "lineIds": [
+          "sk:line:kansai:osaka-metro-midosuji",
+          "sk:line:kansai:osaka-metro-sennichimae",
+          "sk:line:kansai:osaka-metro-yotsubashi"
+        ],
+        "codes": ["M20", "Y15", "S16"]
+      },
+      {
+        "type": "station",
+        "stationId": "sk:station:kansai:kintetsu-osaka-namba",
+        "operatorId": "sk:operator:jp:kintetsu",
+        "lineIds": ["sk:line:kansai:kintetsu-namba"],
+        "codes": ["A01"]
+      },
+      {
+        "type": "station",
+        "stationId": "sk:station:kansai:hanshin-osaka-namba",
+        "operatorId": "sk:operator:jp:hanshin",
+        "lineIds": ["sk:line:kansai:hanshin-namba"],
+        "codes": ["HS 41"]
+      },
+      {
+        "type": "station",
+        "stationId": "sk:station:kansai:jr-west-jr-namba",
+        "operatorId": "sk:operator:jp:jr-west",
+        "lineIds": ["sk:line:kansai:jr-west-yamatoji"],
+        "codes": ["JR-Q17"]
+      }
+    ],
+    "needsMember": true
+  },
+  "searchPatch": {
+    "complex": "sk:complex:kansai:osaka-namba"
+  }
+}
