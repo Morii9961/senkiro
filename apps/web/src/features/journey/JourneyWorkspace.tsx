@@ -15,6 +15,8 @@ import { JourneyTimeline, type JourneyVehicleSummary } from './JourneyTimeline.t
 import styles from './journey.module.css';
 import { JOURNEY_MESSAGES } from './journey-messages.ts';
 import { ManualRideComposer } from './ManualRideComposer.tsx';
+import { RideEntryComposer, type RideEntryStart } from './ride-entry-composer.tsx';
+import type { RideEntryDependencies } from './ride-entry-data.ts';
 
 export type JourneyWriteCallbacks = Pick<
   JourneyAccess,
@@ -39,6 +41,8 @@ export interface JourneyWorkspaceProps {
   readonly initialRouteDrafts?: RouteDraftReview | null;
   readonly initialLineId?: SkId<'line'> | null;
   readonly initialDate?: string;
+  readonly initialEndpoints?: RideEntryStart;
+  readonly rideEntryDependencies?: RideEntryDependencies;
   readonly onDraftResolved?: () => void;
   readonly selectedRideId?: SkId<'ride'> | null;
   readonly onSelectRide?: (entry: JourneyRideInput) => void;
@@ -56,6 +60,8 @@ export function JourneyWorkspace({
   initialRouteDrafts = null,
   initialLineId = null,
   initialDate = snapshot.query.catalogDate,
+  initialEndpoints,
+  rideEntryDependencies,
   onDraftResolved,
   selectedRideId = null,
   onSelectRide,
@@ -147,6 +153,15 @@ export function JourneyWorkspace({
     }
   };
 
+  const stationEntryOpen = composerOpen && editingEntry === null && routeDrafts === null;
+  const cancelComposer = () => {
+    onDraftResolved?.();
+    setComposerOpen(false);
+    setEditingEntry(null);
+    setRouteDrafts(null);
+    setErrorBanner(null);
+  };
+
   return (
     <div className={styles.workspace} data-journey-workspace="">
       <header className={styles.workspaceHeader}>
@@ -170,13 +185,27 @@ export function JourneyWorkspace({
 
       <JourneyMetricsBar snapshot={snapshot} lang={lang} />
 
-      {errorBanner ? (
+      {errorBanner && !stationEntryOpen ? (
         <div className={styles.errorBanner} role="alert" data-journey-error="">
           {errorBanner}
         </div>
       ) : null}
 
-      {composerOpen ? (
+      {stationEntryOpen ? (
+        <RideEntryComposer
+          trackGraph={trackGraph}
+          vehicles={vehicles}
+          lang={lang}
+          busy={busy}
+          date={initialDate}
+          initialLineId={initialLineId}
+          {...(initialEndpoints ? { initialEndpoints } : {})}
+          {...(rideEntryDependencies ? { dependencies: rideEntryDependencies } : {})}
+          error={errorBanner}
+          onConfirm={handleConfirmRides}
+          onCancel={cancelComposer}
+        />
+      ) : composerOpen ? (
         <ManualRideComposer
           trackGraph={trackGraph}
           vehicles={vehicles}
@@ -194,13 +223,7 @@ export function JourneyWorkspace({
             setErrorBanner(null);
             setComposerOpen(true);
           }}
-          onCancel={() => {
-            onDraftResolved?.();
-            setComposerOpen(false);
-            setEditingEntry(null);
-            setRouteDrafts(null);
-            setErrorBanner(null);
-          }}
+          onCancel={cancelComposer}
         />
       ) : null}
 

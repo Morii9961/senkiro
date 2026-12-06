@@ -90,7 +90,7 @@ export interface JourneyStrings {
 export const JOURNEY_MESSAGES: Readonly<Record<Locale, JourneyStrings>> = {
   'zh-CN': {
     title: '个人乘车足迹与时间轴',
-    addManualRide: '手动记录区段',
+    addManualRide: '记录乘车',
     reviewDraftsTitle: 'Route 方案逐腿审阅与补录',
     editRideTitle: '编辑已保存的乘车记录',
     metrics: {
@@ -110,7 +110,7 @@ export const JOURNEY_MESSAGES: Readonly<Record<Locale, JourneyStrings>> = {
       heading: '乘车时间轴',
       keyboardHint: '支持方向键 ↑/↓、Home/End 浏览并按 Enter 定位路线',
       emptyTitle: '暂无实乘记录',
-      emptyBody: '从 Route 方案保存或点击「手动记录区段」，即可在本地记录你的真实乘车轨迹。',
+      emptyBody: '可从 Route 方案保存，或用「记录乘车」录入上下车站。',
       freeFare: '¥0（免费）',
       fareUnknown: '票价未知',
       noVehicleConfirmed: '未确认车型',
@@ -201,7 +201,7 @@ export const JOURNEY_MESSAGES: Readonly<Record<Locale, JourneyStrings>> = {
   },
   ja: {
     title: '乗車記録・タイムライン',
-    addManualRide: '区間を手動記録',
+    addManualRide: '乗車を記録',
     reviewDraftsTitle: 'Route 候補の確認と欠損区間の補完',
     editRideTitle: '保存済み乗車記録を編集',
     metrics: {
@@ -216,13 +216,13 @@ export const JOURNEY_MESSAGES: Readonly<Record<Locale, JourneyStrings>> = {
       noKnownKm: '既知営業キロなし',
       unknownKmCount: '営業キロ未公表 {count} 区間を含む',
       unknownKmDisclosure:
-        '未披露営業里程的区段不计入公里分母（営業キロ未公表の区間はキロ分母から除外されます）。',
+        '営業キロが未公表の区間は、営業キロの集計から除外し、完乗率の区間数には含めます。',
     },
     timeline: {
       heading: '乗車タイムライン',
       keyboardHint: '矢印キー ↑/↓・Home/End で移動、Enter で地図にフォーカス',
       emptyTitle: '乗車記録はまだありません',
-      emptyBody: 'Route 検索から記録するか「区間を手動記録」で乗車履歴を追加できます。',
+      emptyBody: 'Route の経路から保存するか、「乗車を記録」で乗降駅を入力できます。',
       freeFare: '¥0（無料）',
       fareUnknown: '運賃不明',
       noVehicleConfirmed: '車種未確認',
@@ -316,7 +316,7 @@ export const JOURNEY_MESSAGES: Readonly<Record<Locale, JourneyStrings>> = {
   },
   en: {
     title: 'Journey Log & Timeline',
-    addManualRide: 'Log segments manually',
+    addManualRide: 'Log a ride',
     reviewDraftsTitle: 'Review route legs & backfill missing segments',
     editRideTitle: 'Edit saved ride',
     metrics: {
@@ -338,7 +338,7 @@ export const JOURNEY_MESSAGES: Readonly<Record<Locale, JourneyStrings>> = {
       keyboardHint: 'Use ↑/↓, Home/End to navigate, Enter to focus on map',
       emptyTitle: 'No rides recorded yet',
       emptyBody:
-        'Save a trip from Route or click "Log segments manually" to start your personal railway log.',
+        'Save a trip from Route or enter boarding and alighting stations with “Log a ride”.',
       freeFare: '¥0 (free)',
       fareUnknown: 'Fare unknown',
       noVehicleConfirmed: 'Series unconfirmed',

@@ -155,35 +155,29 @@ describe('S2 Journey workspace, manual contiguous/reverse entry, backfill & cove
         callbacks={store}
         onRefresh={onRefresh}
         initialComposerOpen
+        initialLineId={kyotoLineId}
+        initialEndpoints={{
+          originStationId: built.input.ride.originStationId,
+          destinationStationId: built.input.ride.destinationStationId,
+        }}
       />,
     );
-
-    // Select JR Kyoto Line
-    const lineSelect = screen.getByLabelText('选择线路');
-    fireEvent.change(lineSelect, { target: { value: kyotoLineId } });
-
-    // Check first two segments
-    const checkboxes = screen.getAllByRole('checkbox');
-    fireEvent.click(checkboxes[0] as HTMLElement);
-    fireEvent.click(checkboxes[1] as HTMLElement);
-
-    // Toggle reverse
-    fireEvent.click(screen.getByRole('button', { name: '反向' }));
 
     // Invalid date must be rejected
     const dateInput = screen.getByLabelText('乘车日期');
     fireEvent.change(dateInput, { target: { value: '2026-02-30' } });
-    fireEvent.click(screen.getByRole('button', { name: '确认保存实乘' }));
-    expect(await screen.findByRole('alert')).toHaveTextContent('YYYY-MM-DD');
+    expect(screen.getByRole('button', { name: '确认并保存乘车' })).toBeDisabled();
+    expect(screen.getByText(/YYYY-MM-DD/)).toBeInTheDocument();
     expect(confirmSpy).not.toHaveBeenCalled();
 
     // Fix date, enter 0 yen (free)
     fireEvent.change(dateInput, { target: { value: '2026-12-03' } });
-    fireEvent.change(screen.getByLabelText(/实际付款/), { target: { value: '0' } });
-    expect(screen.getByText(/0 日元（记为免费）/)).toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText('实付方式'), { target: { value: 'manual' } });
+    fireEvent.change(screen.getByLabelText('确认实付（日元）'), { target: { value: '0' } });
+    expect(screen.getByText(/已确认实付.*0/)).toBeInTheDocument();
 
     // Double-click confirm quickly -> only 1 call
-    const saveBtn = screen.getByRole('button', { name: '确认保存实乘' });
+    const saveBtn = screen.getByRole('button', { name: '确认并保存乘车' });
     await act(async () => {
       fireEvent.click(saveBtn);
       fireEvent.click(saveBtn);
@@ -379,6 +373,8 @@ describe('R1 coordinator counterexamples: direction, provenance, retry and atomi
 
     expect(screen.getByText(/路网推导/)).toBeInTheDocument();
     expect(screen.getByText(/松尾大社 → 嵐山/)).toBeInTheDocument();
+    expect(screen.getByLabelText(/实际付款/)).toHaveValue('');
+    fireEvent.click(screen.getByRole('button', { name: '按此金额记录' }));
 
     await act(async () => {
       fireEvent.click(screen.getByRole('button', { name: '确认保存实乘' }));
@@ -394,7 +390,11 @@ describe('R1 coordinator counterexamples: direction, provenance, retry and atomi
     expect(submittedLeg?.ride.farePaidYen).toBe(170);
     expect(submittedLeg?.ride.validFrom).toBe('2026-01-01');
     expect(submittedLeg?.ride.validTo).toBe('2027-01-01');
-    expect(submittedLeg?.ride.externalIds).toEqual({ gtfs: 'hankyu-arashiyama-rev' });
+    expect(submittedLeg?.ride.externalIds).toEqual({
+      gtfs: 'hankyu-arashiyama-rev',
+      'senkiro:ride-entry:payment': 'quote',
+      'senkiro:ride-entry:route-draft-quote': '{"travelDate":"2026-12-03","amountYen":170}',
+    });
     expect(submittedLeg?.ride.provenance).toEqual(draft.provenance);
     expect(submittedLeg?.segments).toHaveLength(1);
     expect(submittedLeg?.segments[0]?.segmentId).toBe(arashiyamaSegId);
@@ -652,9 +652,9 @@ describe('R1 coordinator counterexamples: direction, provenance, retry and atomi
     expect(screen.getByRole('button', { name: '确认保存实乘' })).toBeDisabled();
     expect(confirmSpy).not.toHaveBeenCalled();
 
-    // Clicking switch-to-manual opens clean manual segment composer
+    // Clicking switch-to-manual opens clean endpoint entry.
     fireEvent.click(screen.getByRole('button', { name: '改用独立手动录入' }));
-    expect(screen.getByLabelText('选择线路')).toBeInTheDocument();
+    expect(screen.getByRole('combobox', { name: '线路或服务' })).toBeInTheDocument();
 
     // Mixed [derived, synthetic] batch: only derived is saved
     const derivedDraft: RideDraft = {
