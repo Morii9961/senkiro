@@ -33,8 +33,12 @@ export default function RoutePage() {
   return (
     <>
       {legacy === null ? null : (
-        <section className={styles.contextActions} data-legacy-fares="">
-          <h2 className={styles.heading}>{copy.tickets.heading}</h2>
+        <section
+          className={styles.contextActions}
+          data-legacy-fares=""
+          aria-label={copy.tickets.heading}
+        >
+          {/* The calculator carries its own heading. */}
           <TicketsCalculator seed={legacy} />
           <div className={styles.actions}>
             <button type="button" className={styles.button} onClick={() => setLegacy(null)}>
