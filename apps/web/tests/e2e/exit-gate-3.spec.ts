@@ -412,7 +412,8 @@ test('formal rolling stock renders three detail levels and assigns one confirmed
   await page.getByRole('button', { name: vehicles.confirmRiddenBtn, exact: true }).click();
   await expect(page.locator('[data-ridden-badge]')).toHaveText(vehicles.riddenBadge);
   const persistence = await mode(page).getAttribute('data-journey-mode');
-  await page.getByRole('button', { name: nav.journey, exact: true }).click();
+  // P3.5-W2: the ride log is a Journey section link, no longer a back button.
+  await page.getByRole('link', { name: nav.journey, exact: true }).click();
   await expect(metric(page, 'vehicles').locator('strong')).toHaveText('1');
   process.stdout.write(
     `[gate3] ${info.project.name} rolling stock mode=${persistence} renderer=${backend} errors=${errors.length}\n`,
