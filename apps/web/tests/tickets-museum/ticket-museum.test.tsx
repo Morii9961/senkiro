@@ -1,12 +1,20 @@
 import { COMMEMORATIVE_WATERMARK } from '@senkiro/contracts';
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import {
+  createMemoryTicketFaceStore,
   inspectRenderedSvgSafety,
   type TicketExportRecord,
+  type TicketFaceRecord,
   TicketMuseum,
 } from '../../src/features/tickets-museum/index.ts';
-import { createFixtureTicketAccess, FIXTURE_QUERY } from './fixture-access.ts';
+import {
+  createFixtureTicketAccess,
+  FIXTURE_QUERY,
+  fixtureStationLabel,
+  resolveFixtureCityZoneEvidence,
+  resolveFixtureFaceContext,
+} from './fixture-access.ts';
 
 describe('TicketMuseum component & W0 callback integration', () => {
   it('renders honest empty state and allows cancelling without saving', async () => {
@@ -153,5 +161,246 @@ describe('TicketMuseum component & W0 callback integration', () => {
     await waitFor(() => expect(exports).toHaveLength(1));
     expect(exports[0]?.width).toBe(1080);
     expect(exports[0]?.height).toBe(1380);
+  });
+
+  it('shows two parts with field tables when JR + reserved add-on are chosen, keeping not-fare-ticket fallback and blank rows', async () => {
+    const access = createFixtureTicketAccess({ empty: true });
+    const faceStore = createMemoryTicketFaceStore();
+
+    const { container } = render(
+      <TicketMuseum
+        access={access}
+        journeyQuery={FIXTURE_QUERY}
+        lang="zh-CN"
+        theme="light"
+        initialView="collect"
+        faceStore={faceStore}
+        resolveCityZoneEvidence={resolveFixtureCityZoneEvidence}
+        resolveFaceContext={resolveFixtureFaceContext}
+        stationLabel={(id) => fixtureStationLabel(id, 'zh-CN')}
+      />,
+    );
+
+    const select = (await screen.findByRole('combobox')) as HTMLSelectElement;
+    fireEvent.change(select, { target: { value: 'sk:ride:kansai:fixture-shinosaka-tokyo' } });
+
+    const jrBaseBtn = container.querySelector('[data-collect-base="jr-fare"]');
+    expect(jrBaseBtn).not.toBeNull();
+    fireEvent.click(jrBaseBtn as Element);
+
+    const reservedAddonBtn = container.querySelector('[data-collect-addon="jr-ltd-exp-reserved"]');
+    expect(reservedAddonBtn).not.toBeNull();
+    fireEvent.click(reservedAddonBtn as Element);
+
+    const farePart = await waitFor(() => {
+      const el = container.querySelector('[data-collect-part="jr-fare"]');
+      expect(el).not.toBeNull();
+      expect(el?.querySelector('svg')?.textContent).toContain('大阪市内');
+      return el as HTMLElement;
+    });
+    const reservedPart = container.querySelector(
+      '[data-collect-part="jr-ltd-exp-reserved"]',
+    ) as HTMLElement;
+    expect(reservedPart).not.toBeNull();
+
+    expect(
+      within(farePart).getByText(/印区域名（普通乘车券，中心站营业公里 > 200 km，有来源）/),
+    ).toBeInTheDocument();
+
+    await waitFor(() => {
+      expect(reservedPart.querySelector('svg')?.textContent).toContain('新大阪');
+    });
+    expect(
+      within(reservedPart).getByText(/起点 · 印实站名（特急券或私铁券不印区域名）/),
+    ).toBeInTheDocument();
+
+    const reservedTable = reservedPart.querySelector('[data-face-fields]') as HTMLElement;
+    expect(reservedTable).not.toBeNull();
+    for (const key of ['departureTime', 'arrivalTime', 'car', 'seat', 'amount']) {
+      const row = reservedTable.querySelector(`[data-face-field="${key}"]`) as HTMLElement;
+      expect(row).not.toBeNull();
+      expect(row.getAttribute('data-status')).toBe('missing');
+      expect(within(row).getByText('留空')).toBeInTheDocument();
+    }
+  });
+
+  it('saves multi-part tickets into faceStore, switches parts on reopen, keeps real station IDs, and exports sealed SVG', async () => {
+    const access = createFixtureTicketAccess({ empty: true });
+    const faceStore = createMemoryTicketFaceStore();
+    const exports: TicketExportRecord[] = [];
+
+    const { container, unmount } = render(
+      <TicketMuseum
+        access={access}
+        journeyQuery={FIXTURE_QUERY}
+        lang="zh-CN"
+        theme="light"
+        initialView="collect"
+        faceStore={faceStore}
+        resolveCityZoneEvidence={resolveFixtureCityZoneEvidence}
+        resolveFaceContext={resolveFixtureFaceContext}
+        stationLabel={(id) => fixtureStationLabel(id, 'zh-CN')}
+      />,
+    );
+
+    const select = (await screen.findByRole('combobox')) as HTMLSelectElement;
+    fireEvent.change(select, { target: { value: 'sk:ride:kansai:fixture-shinosaka-tokyo' } });
+    fireEvent.click(container.querySelector('[data-collect-base="jr-fare"]') as Element);
+    fireEvent.click(
+      container.querySelector('[data-collect-addon="jr-ltd-exp-reserved"]') as Element,
+    );
+
+    await waitFor(() => {
+      const farePart = container.querySelector('[data-collect-part="jr-fare"]');
+      expect(farePart?.textContent).toContain('印区域名');
+    });
+
+    fireEvent.change(container.querySelector('[data-reserved-input="car"]') as Element, {
+      target: { value: '8' },
+    });
+    fireEvent.change(container.querySelector('[data-reserved-input="seat"]') as Element, {
+      target: { value: '5A' },
+    });
+
+    fireEvent.click(screen.getByRole('button', { name: '保存至收藏册' }));
+    await screen.findByTestId('detail-specimen');
+
+    const savedTickets = await access.listTickets();
+    expect(savedTickets.ok && savedTickets.value).toHaveLength(2);
+    const savedFaces = await faceStore.listFaces();
+    expect(savedFaces).toHaveLength(2);
+    expect(new Set(savedFaces.map((f) => f.setId)).size).toBe(1);
+
+    const firstId = savedTickets.ok ? savedTickets.value[1]?.id : undefined;
+    unmount();
+
+    const reopened = render(
+      <TicketMuseum
+        access={access}
+        journeyQuery={FIXTURE_QUERY}
+        lang="zh-CN"
+        theme="light"
+        initialView="detail"
+        {...(firstId ? { initialTicketId: firstId } : {})}
+        faceStore={faceStore}
+        resolveFaceContext={resolveFixtureFaceContext}
+        stationLabel={(id) => fixtureStationLabel(id, 'zh-CN')}
+        onExportFile={(record) => exports.push(record)}
+      />,
+    );
+
+    await reopened.findByTestId('detail-specimen');
+    const siblingBar = reopened.container.querySelector('[data-sibling-parts]') as HTMLElement;
+    expect(siblingBar).not.toBeNull();
+    const partButtons = within(siblingBar).getAllByRole('button');
+    expect(partButtons).toHaveLength(2);
+
+    fireEvent.click(partButtons[1] as HTMLElement);
+    expect(
+      reopened.container.querySelector('[data-detail-face="jr-ltd-exp-reserved"]'),
+    ).not.toBeNull();
+    expect(reopened.container.querySelector('[data-actual-stations]')?.textContent).toContain(
+      'sk:station:kansai:jr-central-shinosaka',
+    );
+
+    fireEvent.click(reopened.getByRole('button', { name: '下载矢量 SVG' }));
+    await waitFor(() => expect(exports).toHaveLength(1));
+    const svgText = await exports[0]?.blob.text();
+    expect(svgText).toContain(COMMEMORATIVE_WATERMARK);
+    expect(inspectRenderedSvgSafety(svgText ?? '').ok).toBe(true);
+  });
+
+  it('warns when faceStore is omitted and reopens saved ticket in legacy look', async () => {
+    const access = createFixtureTicketAccess({ empty: true });
+    const { container } = render(
+      <TicketMuseum
+        access={access}
+        journeyQuery={FIXTURE_QUERY}
+        lang="zh-CN"
+        theme="light"
+        initialView="collect"
+        initialCollectBase="jr-fare"
+        initialCollectAddOn="jr-ltd-exp-unreserved"
+      />,
+    );
+
+    await waitFor(() => {
+      expect(container.querySelector('[data-face-store-missing]')).not.toBeNull();
+    });
+
+    fireEvent.click(screen.getByRole('button', { name: '保存至收藏册' }));
+    await screen.findByTestId('detail-specimen');
+    expect(container.querySelector('[data-legacy-face]')).not.toBeNull();
+    expect(container.querySelector('[data-detail-face]')).toBeNull();
+  });
+
+  it('shows insufficient-evidence fallback for Kyoto -> Tennoji without ¥1,200 and notes private add-on omission', async () => {
+    const access = createFixtureTicketAccess({ empty: true });
+    const faceStore = createMemoryTicketFaceStore();
+    const { container } = render(
+      <TicketMuseum
+        access={access}
+        journeyQuery={FIXTURE_QUERY}
+        lang="zh-CN"
+        theme="light"
+        initialView="collect"
+        faceStore={faceStore}
+        resolveCityZoneEvidence={resolveFixtureCityZoneEvidence}
+        resolveFaceContext={resolveFixtureFaceContext}
+        stationLabel={(id) => fixtureStationLabel(id, 'zh-CN')}
+      />,
+    );
+
+    const select = (await screen.findByRole('combobox')) as HTMLSelectElement;
+    fireEvent.change(select, { target: { value: 'sk:ride:kansai:fixture-kyoto-tennoji' } });
+    fireEvent.click(container.querySelector('[data-collect-base="jr-fare"]') as Element);
+
+    const part = await waitFor(() => {
+      const el = container.querySelector('[data-collect-part="jr-fare"]');
+      expect(el).not.toBeNull();
+      return el as HTMLElement;
+    });
+    expect(
+      within(part).getByText(/起点 · 印实站名（营业公里、出入区或来源不足）/),
+    ).toBeInTheDocument();
+    expect(
+      within(part).getByText(/终点 · 印实站名（营业公里、出入区或来源不足）/),
+    ).toBeInTheDocument();
+
+    const amountRow = part.querySelector('[data-face-field="amount"]') as HTMLElement;
+    expect(amountRow.getAttribute('data-status')).toBe('missing');
+    expect(within(amountRow).getByText('留空')).toBeInTheDocument();
+    expect(part.innerHTML).not.toContain('1,200');
+
+    fireEvent.click(container.querySelector('[data-collect-base="private-fare"]') as Element);
+    expect(await screen.findByText(/私铁附加券.*本版不生成票面/)).toBeInTheDocument();
+  });
+
+  it('degrades safely to legacy look when faceStore contains a corrupted face record', async () => {
+    const access = createFixtureTicketAccess();
+    const badRecord = {
+      ticketId: 'sk:ticket:kansai:fixture-jr-fare-zone',
+      setId: 'bad-set',
+      part: 1,
+      partCount: 1,
+      face: { kind: 'jr-fare', qrPayload: 'forbidden' },
+    } as unknown as TicketFaceRecord;
+    const faceStore = createMemoryTicketFaceStore([badRecord]);
+
+    const { container } = render(
+      <TicketMuseum
+        access={access}
+        journeyQuery={FIXTURE_QUERY}
+        lang="zh-CN"
+        theme="light"
+        initialView="detail"
+        initialTicketId="sk:ticket:kansai:fixture-jr-fare-zone"
+        faceStore={faceStore}
+      />,
+    );
+
+    await screen.findByTestId('detail-specimen');
+    expect(container.querySelector('[data-legacy-face]')).not.toBeNull();
+    expect(container.querySelector('[data-detail-face]')).toBeNull();
   });
 });

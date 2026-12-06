@@ -4,12 +4,14 @@ import {
   type Locale,
   resolveLocalizedName,
 } from '@senkiro/contracts';
+import { type MuseumTicketFace, validateMuseumTicketFace } from './fare-products.ts';
 import {
   escapeXml,
   type TicketRenderOptions,
   validatePosterInputStrict,
   validateRenderOptions,
 } from './guard.ts';
+import { buildFaceSvgInner } from './render-face.ts';
 import { buildTicketSvgInner, type RenderedSvgArtifact } from './render-ticket.ts';
 import { sealRenderedArtifact } from './sealed-artifact.ts';
 import { POSTER_SPEC } from './templates/specs.ts';
@@ -222,6 +224,26 @@ export function renderPosterSvg(
   rawInput: unknown,
   rawOptions: TicketRenderOptions,
 ): RenderedSvgArtifact {
+  return renderPosterInternal(rawInput, null, rawOptions);
+}
+
+/**
+ * Same poster, with the ticket drawn by its product-specific face (P3.5-W1-S4).
+ * The face must belong to the poster's ticket kind; it is validated like any face input.
+ */
+export function renderPosterWithFaceSvg(
+  rawInput: unknown,
+  rawFace: unknown,
+  rawOptions: TicketRenderOptions,
+): RenderedSvgArtifact {
+  return renderPosterInternal(rawInput, validateMuseumTicketFace(rawFace), rawOptions);
+}
+
+function renderPosterInternal(
+  rawInput: unknown,
+  face: MuseumTicketFace | null,
+  rawOptions: TicketRenderOptions,
+): RenderedSvgArtifact {
   const input = validatePosterInputStrict(rawInput);
   const { locale, theme } = validateRenderOptions(rawOptions);
   const copy = POSTER_COPY[locale];
@@ -235,7 +257,7 @@ export function renderPosterSvg(
         panelBg: '#232830',
         panelBorder: 'rgba(238, 241, 245, 0.16)',
         text: '#eef1f5',
-        muted: '#b4bcc8',
+        muted: '#c6ceda',
         accent: '#ff8a65',
         trackBg: 'rgba(180, 188, 200, 0.2)',
         watermarkBg: '#0e1014',
@@ -261,11 +283,11 @@ export function renderPosterSvg(
   const originDisplayName = resolveLocalizedName(input.ticket.displayOrigin, locale).text;
   const destinationDisplayName = resolveLocalizedName(input.ticket.displayDestination, locale).text;
 
-  const innerTicket = buildTicketSvgInner(
-    input.ticket,
-    locale,
-    `poster-${input.ticket.id.replace(/[^a-z0-9]/gi, '-')}`,
-  );
+  const posterUid = `poster-${input.ticket.id.replace(/[^a-z0-9]/gi, '-')}`;
+  const innerTicket =
+    face === null
+      ? buildTicketSvgInner(input.ticket, locale, posterUid)
+      : buildFaceSvgInner(input.ticket, face, locale, posterUid);
   const ticketScale = (w - marginX * 2) / innerTicket.spec.width;
   const ticketY = 128;
   const ticketRenderedHeight = innerTicket.spec.height * ticketScale;

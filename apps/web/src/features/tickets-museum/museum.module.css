@@ -79,6 +79,11 @@
   font-size: var(--sk-text-sm);
 }
 
+.input::placeholder {
+  color: var(--sk-color-text-muted);
+  opacity: 0.85;
+}
+
 .button,
 .primaryButton {
   display: inline-flex;
@@ -121,6 +126,13 @@
 .button:hover:not(:disabled),
 .primaryButton:hover:not(:disabled) {
   border-color: var(--sk-color-text-muted);
+}
+
+.museum[data-theme="dark"] .primaryButton,
+.museum[data-theme="dark"] .button[aria-pressed="true"] {
+  background: var(--sk-color-text);
+  color: var(--sk-color-text-inverse);
+  border-color: var(--sk-color-text);
 }
 
 .summaryRow {
@@ -230,7 +242,7 @@
 }
 
 .posterStage {
-  max-width: min(100%, 19rem, 37dvh);
+  max-width: min(100%, 34rem);
   margin-inline: auto;
 }
 
@@ -346,4 +358,95 @@
   color: var(--sk-color-text);
   font-size: var(--sk-text-xs);
   line-height: var(--sk-leading-body);
+}
+
+.kindGroup {
+  display: grid;
+  gap: var(--sk-space-2);
+  padding: var(--sk-space-3);
+  border: var(--sk-hairline) solid var(--sk-color-hairline);
+  border-radius: var(--sk-radius-md);
+  background: var(--sk-color-surface-raised);
+  min-width: 0;
+}
+
+.inputGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 1fr));
+  gap: var(--sk-space-2);
+}
+
+.partList {
+  display: grid;
+  gap: var(--sk-space-4);
+  min-width: 0;
+}
+
+.partBlock {
+  display: grid;
+  gap: var(--sk-space-2);
+  min-width: 0;
+}
+
+.partHeading {
+  margin: 0;
+  font-size: var(--sk-text-sm);
+  font-weight: 700;
+}
+
+.fieldTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--sk-text-xs);
+  table-layout: fixed;
+}
+
+.fieldTable th,
+.fieldTable td {
+  padding: var(--sk-space-1) var(--sk-space-2);
+  border-bottom: var(--sk-hairline) solid var(--sk-color-hairline);
+  text-align: start;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.fieldTable th {
+  color: var(--sk-color-text-subtle);
+  font-weight: 700;
+}
+
+.statusChip {
+  display: inline-block;
+  padding: 1px var(--sk-space-2);
+  border-radius: 999px;
+  border: var(--sk-hairline) solid var(--sk-color-hairline-strong);
+  font-size: var(--sk-text-2xs);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.statusChip[data-status="missing"] {
+  border-style: dashed;
+  color: var(--sk-color-text-muted);
+}
+
+.statusChip[data-status="ride-confirmed"],
+.statusChip[data-status="quote-verified"] {
+  border-color: var(--sk-color-verified);
+  color: var(--sk-color-verified);
+  background: var(--sk-color-verified-soft);
+}
+
+.emptyValue {
+  color: var(--sk-color-text-muted);
+}
+
+.zoneList {
+  display: grid;
+  gap: var(--sk-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--sk-text-xs);
+  overflow-wrap: anywhere;
 }
