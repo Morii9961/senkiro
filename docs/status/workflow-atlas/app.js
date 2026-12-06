@@ -22,14 +22,17 @@ const stateNames = {
 const blockDefs = [
   { id: 'Lab', title: '先行原型', note: '東京 / 梅田 / 新宿', width: 142 },
   ...data.phases.map((phase, i) => ({
-    ...phase, title: 'PHASE 0' + i, note: phase.title, width: [269, 281, 385][i],
+    ...phase, title: 'PHASE ' + phase.id.slice(1).padStart(2, '0'), note: phase.title,
+    width: [269, 281, 385, 300, 430][i] ?? 320,
   })),
-  { id: 'future', title: 'PHASE 03–06', note: '远景预留 · 蓝图', width: 145 },
+  { id: 'future', title: 'PHASE 04–06', note: '远景预留 · 蓝图', width: 145 },
 ];
 const tracks = [
   ['coord', '主控', 77], ['merge', '集成线', 107], ['contract', '契约 W0', 146],
   ['parallel-1', 'W1 / 01', 185], ['parallel-2', 'W1 / 02', 224],
-  ['parallel-3', 'W1 / 03', 263], ['parallel-4', '并行 / 04', 302], ['exit', '收官 W2', 342],
+  ['parallel-3', 'W1 / 03', 263], ['parallel-4', '并行 / 04', 302],
+  ['parallel-5', '并行 / 05', 341], ['parallel-6', '并行 / 06', 380], ['parallel-7', '并行 / 07', 419],
+  ['exit', '收官 W2', 459],
 ];
 const trackY = new Map(tracks.map(([id, , y]) => [id, y]));
 const highlights = {
@@ -71,7 +74,7 @@ $('#theme').addEventListener('click', () => {
 
 $('#gates').innerHTML = data.phases.map((phase, index) =>
   '<div class="gate ' + (phase.gate ? '' : 'waiting') + '"><i aria-hidden="true"></i><span>GATE '
-  + index + ' · ' + (phase.gate ? '通过' : '待验收') + '</span></div>').join('');
+  + phase.id.slice(1) + ' · ' + (phase.gate ? '通过' : '待验收') + '</span></div>').join('');
 $('#snapshot').textContent = data.snapshot.at.slice(0, 10) + ' / ' + short(data.snapshot.hash);
 $('#packages').insertAdjacentHTML('beforeend', data.packages.map((pkg) =>
   '<option value="' + escape(pkg.id) + '">' + escape(pkg.id) + '</option>').join(''));
@@ -159,7 +162,7 @@ function blockTrains(block) {
     const lab = unit.phase === 'Lab';
     const wave = Number(unit.lane.at(-1)) || 1;
     const offset = lab || unit.lane === 'coord' ? 15 : unit.lane === 'contract' ? 43
-      : unit.lane === 'exit' ? block.width - (block.id === 'P1' ? 67 : block.id === 'P2' ? 90 : 76)
+      : unit.lane === 'exit' ? block.width - (block.id === 'P1' ? 67 : block.id === 'P2' ? 90 : unit.merges.length ? 76 : 150)
       : unit.id === 'P1-S4' ? block.width - 102 : unit.id === 'P2-D1' ? 54
       : (block.id === 'P1' ? 51 : 103) + (wave - 1) * 7;
     const y = yFor(trackY.get(lab ? 'parallel-' + (index + 1) : unit.lane));
@@ -300,7 +303,8 @@ function renderTrain(train) {
     + '" aria-label="' + escape(unit.id + ' · ' + unit.title) + '" ' + crewStyle(unit.crew.at(-1)) + '>'
     + rect(labelX - 5, y - 25, Math.min(block.x + block.width - labelX + 2, Math.max(end - labelX + 10, 62)), 32, 'svg-hit', 6)
     + text(labelX, y - 10, 'svg-unit-label', unit.id)
-    + (caption ? text(labelX + (unit.phase === 'Lab' ? 57 : unit.state === 'ready' ? 55 : 81), y - 10, 'svg-caption', caption) : '')
+    + (caption ? text(labelX + (unit.phase === 'Lab' ? 57 : unit.state === 'ready' ? 55 : 81)
+      + Math.max(0, unit.id.length - (unit.state === 'ready' ? 5 : 8)) * 10, y - 10, 'svg-caption', caption) : '')
     + labels.map(([label, cls], i) => text(eventX + i * 61, y - 10, 'svg-event-label ' + cls, label)).join('')
     + trainPoints(train) + '</g>';
 }
@@ -329,7 +333,7 @@ function futureRail(block) {
 
 function renderDiagram() {
   hideTrainTooltip();
-  const chartHeight = yFor(364);
+  const chartHeight = yFor(481);
   const blocks = layoutBlocks();
   const last = blocks.at(-1);
   logicalWidth = last.x + last.width;
@@ -345,9 +349,11 @@ function renderDiagram() {
     + blocks.map((block) => departurePaths(trains, block)).join('') + migrationCurves(trains)
     + turnouts.map((turn) => turn.bend).join('') + '</g>'
     + trains.map(renderTrain).join('') + turnouts.map((turn) => turn.point).join('')
-    + blocks.filter((block) => block.id === 'P2' && !block.gate)
+    + blocks.filter((block) => /^P\d/.test(block.id) && !block.gate)
       .map((block) => gateSignal(block, block.x + block.width - 24, yFor(trackY.get('merge')), false)).join('')
     + (future ? futureRail(future) : '') + '</svg>';
+  // Size the chart first: Chromium measures SVG text at the rendered scale.
+  chartWidth();
   const clearance = scroll.querySelector('#switch-clearance');
   for (const item of scroll.querySelectorAll('.svg-unit-label, .svg-caption, .svg-event-label')) {
     const box = item.getBBox();

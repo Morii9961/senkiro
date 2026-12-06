@@ -1,4 +1,4 @@
-export const phaseFiles = [0, 1, 2].map((phase) => 'docs/dispatch/phase-' + phase + '/README.md');
+export const phaseFiles = Object.fromEntries([0, 1, 2, 3, '3.5'].map((phase) => [phase, 'docs/dispatch/phase-' + phase + '/README.md']));
 export const labScores = 'docs/lab-reports/scores.md';
 export const statusFile = 'docs/status/project-status.json';
 export const protocolFile = 'docs/dispatch/HANDOFF_PROTOCOL.md';
@@ -14,70 +14,134 @@ export const labs = [
 
 // Dispatch metadata interprets the cited records. Git owns all hashes, times, parents and paths.
 export const phases = [
-  { phase: 0, gate: '0f7b764', title: 'Monorepo 筑基', units: [
+  { phase: 0, gate: 'c5ab27b', title: 'Monorepo 筑基', units: [
     ['Coord', '归档与冻结契约', ['Claude'], 'coord', [], { coords: ['a7d94cb'], worktree: 'E:\\SENKIRO\\worktrees\\integration-phase-0', brief: 'docs/01-domain-contract-v1.0.md' }],
-    ['W0', '根工程与领域契约', ['Claude'], 'contract', [['0c2a18a', 'Wave 0 合入']]],
-    ['S1', '领域内核、运价与 SQLite', ['Claude', 'Codex'], 'parallel-1', [['d8f67cf', '并线验收']], { relay: 'Claude 完成 M1，Codex 接手 M2/M3。' }],
-    ['S2', '梅田／新宿与 3D 引擎', ['Claude', 'Codex'], 'parallel-2', [['6416d5e', '并线验收']], { relay: 'Claude 启动 M1，Codex 完成 M1 收尾至 M3。' }],
-    ['S3', '三语 Web 壳与导视', ['Claude'], 'parallel-3', [['65a9af6', '并线验收']]],
-    ['W2', '接线与 Exit Gate 0', ['Claude'], 'exit', [['eb77275', '验收合入集成线'], ['0f7b764', 'Exit Gate 0 → main', 'gate']]],
+    ['W0', '根工程与领域契约', ['Claude'], 'contract', [['169a5bc', 'Wave 0 合入']]],
+    ['S1', '领域内核、运价与 SQLite', ['Claude', 'Codex'], 'parallel-1', [['749c7d1', '并线验收']], { relay: 'Claude 完成 M1，Codex 接手 M2/M3。' }],
+    ['S2', '梅田／新宿与 3D 引擎', ['Claude', 'Codex'], 'parallel-2', [['86d3470', '并线验收']], { relay: 'Claude 启动 M1，Codex 完成 M1 收尾至 M3。' }],
+    ['S3', '三语 Web 壳与导视', ['Claude'], 'parallel-3', [['717cd17', '并线验收']]],
+    ['W2', '接线与 Exit Gate 0', ['Claude'], 'exit', [['fe6faf5', '验收合入集成线'], ['c5ab27b', 'Exit Gate 0 → main', 'gate']]],
   ] },
-  { phase: 1, gate: '45156b1', title: '京阪神 Atlas', units: [
-    ['Coord', '冻结关西 ID 与瓦片规范', ['Gemini'], 'coord', [], { coords: ['734aa5a'], decision: '已有契约与车站接口覆盖需求，裁定跳过 P1-W0。' }],
-    ['S1', '八社数据与离线 PMTiles', ['Gemini'], 'parallel-1', [['0f1e70e', '并线验收']]],
-    ['S2', '交互图鉴与铁道百科', ['Claude'], 'parallel-2', [['82ea02a', '并线验收']]],
-    ['S3', '京都四社枢纽与 R3 救援', ['Codex', 'Claude', 'Codex', 'Claude'], 'parallel-3', [['f71c62e', 'R3 指南救援合入'], ['8d94f82', 'Opus 验收开通']], {
-      launch: '734aa5a', relay: 'Codex 前两轮交付 → Claude Opus 审查并发布指南 → Codex Sol 第三轮复做 → Claude Opus 验收修复。',
+  { phase: 1, gate: 'f899f91', title: '京阪神 Atlas', units: [
+    ['Coord', '冻结关西 ID 与瓦片规范', ['Gemini'], 'coord', [], { coords: ['c82793c'], decision: '已有契约与车站接口覆盖需求，裁定跳过 P1-W0。' }],
+    ['S1', '八社数据与离线 PMTiles', ['Gemini'], 'parallel-1', [['ab33146', '并线验收']]],
+    ['S2', '交互图鉴与铁道百科', ['Claude'], 'parallel-2', [['4e7fd8d', '并线验收']]],
+    ['S3', '京都四社枢纽与 R3 救援', ['Codex', 'Claude', 'Codex', 'Claude'], 'parallel-3', [['bcc04d0', 'R3 指南救援合入'], ['3ad443d', 'Opus 验收开通']], {
+      launch: 'c82793c', relay: 'Codex 前两轮交付 → Claude Opus 审查并发布指南 → Codex Sol 第三轮复做 → Claude Opus 验收修复。',
       extras: [[rescueGuide, '第三轮救援指南'], ['docs/design/station-style-v1.md', '三站统一风格定稿']],
-      signals: [['f2511dc', 'R2 抑止退回'], ['bb118dd', 'Sol 第三轮交付']],
+      signals: [['8c75d39', 'R2 抑止退回'], ['d5811fd', 'Sol 第三轮交付']],
     }],
-    ['S4', '三枢纽事实核查与打磨', ['Claude'], 'parallel-4', [['30a63d9', 'Wave 2 并线验收']]],
-    ['W2', '京都接线与 Exit Gate 1', ['Claude'], 'exit', [['ac29690', '验收合入集成线'], ['45156b1', 'Exit Gate 1 → main', 'gate'], ['cca0715', '收尾与 Phase 2 移交', 'gate']]],
+    ['S4', '三枢纽事实核查与打磨', ['Claude'], 'parallel-4', [['79d15e5', 'Wave 2 并线验收']]],
+    ['W2', '京都接线与 Exit Gate 1', ['Claude'], 'exit', [['4618ba3', '验收合入集成线'], ['f899f91', 'Exit Gate 1 → main', 'gate'], ['5b11889', '收尾与 Phase 2 移交', 'gate']]],
   ] },
-  { phase: 2, title: 'Route + Tickets Core', units: [
+  { phase: 2, gate: '060242c', title: 'Route + Tickets Core', units: [
     ['Coord', '发布契约与主控接力', ['Claude', 'Gemini'], 'coord', [], {
-      coords: ['cdf45a0', 'c586b90', 'a4cf86c', '983073e', '6ee0bcf', '11356f1', 'b763646', '7115037', 'c52cfa7', '5d77039', '2dc6008', '2b84658', '5cbb642', 'fde8fc4', '8c98e6c', 'e84f659', 'a87e51e'],
-      state: 'coord-running', decisionIds: ['phase2_wave0_decisions', 'phase2_model_assignment', 'wave1_all_parallel', 'coord_to_gemini'], extras: [[coordHandoff, '主控交接书']],
+      coords: ['e95ff73', '1e8e78d', 'c83f74f', 'f7c2e5e', 'e2e2170', 'ca6d3db', '3072c7c', '433b32a', 'e403b81', '6258699', 'fc96031', 'edab92b', '202177a', '8c3868a', 'b4ceb33', '0b638e2', 'ce6d3e1'],
+      decisionIds: ['phase2_wave0_decisions', 'phase2_model_assignment', 'wave1_all_parallel', 'coord_to_gemini'], extras: [[coordHandoff, '主控交接书']],
       relay: 'Claude 周额度将尽，按主控交接书交给 Gemini。',
     }],
-    ['W0', '路由、频率与 Worker 契约', ['Codex'], 'contract', [['76fd655', 'Wave 0 合入']]],
-    ['D1', '关西营业キロ、时刻与三语', ['Codex', 'Gemini', 'Codex'], 'parallel-4', [['3a58591', 'M1 营业キロ先行合入'], ['d163027', 'M2 / M3 数据合入'], ['0d15691', 'M3.1 真实数据联调']], {
-      milestoneRefs: [['M3.1', '1aca694']], launch: 'a4cf86c', decisionIds: ['d1_m0_rulings', 'd1_m1_residual_nulls', 'through_boundary_handover', 'codex_quota_reset_w2'],
+    ['W0', '路由、频率与 Worker 契约', ['Codex'], 'contract', [['9348e1c', 'Wave 0 合入']]],
+    ['D1', '关西营业キロ、时刻与三语', ['Codex', 'Gemini', 'Codex'], 'parallel-4', [['acc01f2', 'M1 营业キロ先行合入'], ['70abefc', 'M2 / M3 数据合入'], ['5058e7b', 'M3.1 真实数据联调']], {
+      milestoneRefs: [['M3.1', 'bb516ba']], launch: 'c83f74f', decisionIds: ['d1_m0_rulings', 'd1_m1_residual_nulls', 'through_boundary_handover', 'codex_quota_reset_w2'],
       relay: 'Codex 完成 M0/M1 与 M2 初版，Gemini 完成 M2/M3，Codex 接手 M3.1 并完成真实数据联调。',
     }],
-    ['S1', 'RAPTOR 路由与直通边界', ['Codex', 'Gemini'], 'parallel-1', [['ca83558', 'M1–M3 路由引擎'], ['9976cce', 'M4 直通边界交接']], {
-      milestoneRefs: [['M1', '58aee38'], ['M2', 'f8ee5aa'], ['M3', '38d5851']], decisionIds: ['s1_service_day_ruling', 'through_boundary_handover'], relay: 'Codex 实现 M1–M3，Gemini 执行 M4。',
+    ['S1', 'RAPTOR 路由与直通边界', ['Codex', 'Gemini'], 'parallel-1', [['3ccb247', 'M1–M3 路由引擎'], ['08563b1', 'M4 直通边界交接']], {
+      milestoneRefs: [['M1', '76fac6c'], ['M2', '18f6cc4'], ['M3', 'c731870']], decisionIds: ['s1_service_day_ruling', 'through_boundary_handover'], relay: 'Codex 实现 M1–M3，Gemini 执行 M4。',
     }],
-    ['S2', '关西票价、座席与对账', ['Codex', 'Gemini'], 'parallel-2', [['c9f4f67', 'CR-01 座席档位特批'], ['19e738e', '关西运价合入'], ['cb88a69', 'Osaka Metro 漏项补丁']], {
+    ['S2', '关西票价、座席与对账', ['Codex', 'Gemini'], 'parallel-2', [['0430c75', 'CR-01 座席档位特批'], ['ab5809e', '关西运价合入'], ['d528d5d', 'Osaka Metro 漏项补丁']], {
       decisionIds: ['cr01_hinotori_tiers'], relay: 'Codex 完成 M1–M3，Gemini 接手 Osaka Metro 补丁。',
     }],
-    ['S3', '方案比较、费用拆解与换乘', ['Claude'], 'parallel-3', [['bd9526c', 'Route / Tickets UI 合入']]],
-    ['W2', 'Exit Gate 2 收官联调', ['Codex'], 'exit', [], {
-      state: 'ready', decisionIds: ['w2_model_gemini', 'codex_quota_reset_w2'],
-      decision: 'P2-D1 M3.1 已合入。S0–S5 前置齐备，验收仍待执行。',
+    ['S3', '方案比较、费用拆解与换乘', ['Claude'], 'parallel-3', [['0276011', 'Route / Tickets UI 合入']]],
+    ['W2', 'Exit Gate 2 收官联调', ['Codex'], 'exit', [['b3c0e48', '验收合入集成线'], ['060242c', 'Exit Gate 2 → main', 'gate']], {
+      decisionIds: ['w2_model_gemini', 'codex_quota_reset_w2'],
+    }],
+  ] },
+  { phase: 3, gate: 'a1a4eb6', title: 'Journey + Tickets Web MVP', units: [
+    ['Coord', '规范 04 与五份派单', ['Codex'], 'coord', [], {
+      coords: ['0e4b8f7', '37cd91d', '92a5b17', '3a3716e', 'f5227d2', '565bfc3', '51f6865', '3383c27'],
+      brief: 'docs/04-phase3-journey-ticket-spec.md', extras: [['docs/dispatch/phase-3/P3-COORD-HANDOFF.md', '主控交接书']],
+    }],
+    ['W0', '共享契约、行政区边界与站映射', ['Codex'], 'contract', [['1237bb1', 'Wave 0 合入']], {
+      extras: [['docs/dispatch/phase-3/p3-w0-contracts-brief.md', '派单书'], ['docs/dispatch/reports/p3-w0-contracts.md', '交接报告']],
+    }],
+    ['S1', 'SQLite 制霸存储与恢复', ['Codex'], 'parallel-1', [['75928e7', '并线验收']], {
+      extras: [['docs/dispatch/phase-3/p3-sqlite-journey-brief.md', '派单书'], ['docs/dispatch/reports/p3-sqlite-journey.md', '交接报告']],
+    }],
+    ['S2', '纪念票、收藏册与旅程海报', ['Gemini'], 'parallel-2', [['4dfdbd1', 'R1 合入']], {
+      extras: [['docs/dispatch/phase-3/p3-ticket-museum-brief.md', '派单书'], ['docs/dispatch/reports/p3-ticket-museum.md', '交接报告']],
+      signals: [['3a3716e', '首轮退回 R1']],
+    }],
+    ['S3', '车辆图鉴、手选段与点亮图', ['Gemini'], 'parallel-3', [['faaedc8', 'R1 合入']], {
+      extras: [['docs/dispatch/phase-3/p3-journey-vehicles-brief.md', '派单书'], ['docs/dispatch/reports/p3-journey-vehicles.md', '交接报告']],
+      signals: [['3a3716e', '首轮退回 R1']],
+    }],
+    ['W2', '正式接线与 Exit Gate 3', ['Codex'], 'exit', [['b9c4970', '验收合入集成线'], ['a1a4eb6', 'Exit Gate 3 → main', 'gate']], {
+      extras: [['docs/dispatch/phase-3/p3-w2-exit-gate-brief.md', '派单书'], ['docs/dispatch/reports/p3-w2-exit-gate.md', '交接报告']],
+    }],
+  ] },
+  { phase: '3.5', title: 'Web MVP 体验修订', units: [
+    ['Coord', '13 项反馈派单与主控接力', ['Codex', 'Claude'], 'coord', [], {
+      coords: ['065146c', '74df290', 'a471ffe', 'b87f165', 'c85a320', 'b8a6103', '4540739', '50364e2', 'fa5d5fc',
+        '9698b7a', '27e29d4', 'fe11bb2', '2fd3cbf', '15a5333', '89f4451', '5be1637'],
+      brief: 'docs/05-phase3.5-web-mvp-revision-spec.md', state: 'coord-running',
+      relay: 'Codex 发布派单并完成署名改写，2026-12-05 交 Claude 接任总控。',
+    }],
+    ['W0-S1', '车站与服务事实', ['Codex'], 'contract', [['2e0f089', 'W0 研究合入']], {
+      extras: [['docs/dispatch/phase-3.5/p3.5-w0-s1-facts.md', '派单书'], ['docs/dispatch/reports/mvpr-facts.md', '交接报告']], branch: 'feat/mvpr-facts', worktree: 'E:\\Workteree\\SENKIRO\\mvpr-facts',
+    }],
+    ['W0-S2', '票样、照片与官方素材', ['Codex'], 'parallel-6', [['f0f5632', 'W0 研究合入']], {
+      extras: [['docs/dispatch/phase-3.5/p3.5-w0-s2-references.md', '派单书'], ['docs/dispatch/reports/mvpr-references.md', '交接报告']], branch: 'feat/mvpr-references', worktree: 'E:\\Workteree\\SENKIRO\\mvpr-references',
+    }],
+    ['W0-S3', '站内 3D 帧率与全屏', ['Codex'], 'parallel-7', [['6c7224d', 'R1 合入']], {
+      extras: [['docs/dispatch/phase-3.5/p3.5-w0-s3-station3d.md', '派单书'], ['docs/dispatch/reports/mvpr-station3d.md', '交接报告']], branch: 'feat/mvpr-station3d', worktree: 'E:\\Workteree\\SENKIRO\\mvpr-station3d', signals: [['c85a320', '首轮退回 R1']],
+    }],
+    ['W1-S1', 'Atlas 多命中、复合体与底图', ['Claude', 'Gemini'], 'parallel-1', [['b413d4d', 'Wave 1 合入']], {
+      extras: [['docs/dispatch/phase-3.5/p3.5-w1-s1-map.md', '派单书'], ['docs/dispatch/reports/mvpr-map.md', '交接报告']], branch: 'feat/mvpr-map', worktree: 'E:\\Workteree\\SENKIRO\\mvpr-map', relay: 'Claude 先做前几步，额度暂停后交 Gemini 4 Neon 续做并回交。',
+    }],
+    ['W1-S2', '地图选端点与票价分项', ['Codex'], 'parallel-2', [['e7e3c5f', 'R1 合入']], {
+      extras: [['docs/dispatch/phase-3.5/p3.5-w1-s2-route.md', '派单书'], ['docs/dispatch/reports/mvpr-route.md', '交接报告']], branch: 'feat/mvpr-route', worktree: 'E:\\Workteree\\SENKIRO\\mvpr-route', signals: [['fe11bb2', '站名计数退回 R1']],
+    }],
+    ['W1-S3', '上下车站录入与跨日往返', ['Codex'], 'parallel-3', [['1adb02d', 'R2 合入']], {
+      extras: [['docs/dispatch/phase-3.5/p3.5-w1-s3-journey.md', '派单书'], ['docs/dispatch/reports/mvpr-journey.md', '交接报告']], branch: 'feat/mvpr-journey', worktree: 'E:\\Workteree\\SENKIRO\\mvpr-journey', signals: [['fe11bb2', '跨日批次前置补丁'], ['2fd3cbf', 'Atlas 旧用例 R2']],
+    }],
+    ['W1-S4', '票种票面与纪念票收藏', ['Claude', 'Gemini'], 'parallel-4', [['d9afcee', 'Wave 1 合入']], {
+      extras: [['docs/dispatch/phase-3.5/p3.5-w1-s4-museum.md', '派单书'], ['docs/dispatch/reports/mvpr-museum.md', '交接报告']], branch: 'feat/mvpr-museum', worktree: 'E:\\Workteree\\SENKIRO\\mvpr-museum', relay: 'Claude 先做前几步，额度暂停后交 Gemini 4 Neon 续做并回交。',
+    }],
+    ['W1-S5', '车型识别与实拍图鉴', ['Claude', 'Gemini'], 'parallel-5', [['9f6358c', 'Wave 1 合入']], {
+      extras: [['docs/dispatch/phase-3.5/p3.5-w1-s5-vehicles.md', '派单书'], ['docs/dispatch/reports/mvpr-vehicles.md', '交接报告']], branch: 'feat/mvpr-vehicles', worktree: 'E:\\Workteree\\SENKIRO\\mvpr-vehicles', relay: 'Claude 先做前几步，额度暂停后交 Gemini 4 Neon 续做并回交。',
+    }],
+    ['W2', '全链接线与 Exit Gate 3.5', ['Codex'], 'exit', [], {
+      extras: [['docs/dispatch/phase-3.5/p3.5-w2-exit.md', '派单书']], branch: 'feat/mvpr-exit', worktree: 'E:\\Workteree\\SENKIRO\\mvpr-exit', state: 'ready', decision: 'W0 与 W1 八单已合入，2026-12-06 放行。',
     }],
   ] },
 ];
 
 export const validationPoints = [
-  ['P0-W0', '0c2a18a', 0, /\|.*P0-W0.*已合并验收/, { reportCheck: true }],
-  ['P0-S2', '6416d5e', '6502354', /merge verification/],
-  ['P0-S1', 'd8f67cf', '98cd371', /merge verification/],
-  ['P0-S3', '65a9af6', '249e932', /Wave 1 complete/],
-  ['P0-W2', 'eb77275', 0, /主控在合入点.*307 项/],
-  ['P1-S2', '82ea02a', 1, /主控在合入点清缓存复跑.*364\/364/],
-  ['P1-S1', '0f1e70e', 1, /主控在合入点清缓存复跑.*384\/384/],
-  ['P1-S3', '8d94f82', 1, /主控在 .*清缓存复跑.*486\/486/],
-  ['P1-S4', '30a63d9', 1, /主控在合入点清缓存复跑.*503\/503/],
-  ['P1-W2', 'ac29690', 1, /主控在合入点清缓存复跑.*544\/544/],
-  ['P2-W0', '76fd655', 2, /主控在合入点.*619\/619/],
-  ['P2-S2', 'c9f4f67', 2, /主控在 .*TURBO_FORCE.*692\/692/],
-  ['P2-S3', 'bd9526c', 2, /主控在 .*TURBO_FORCE.*738\/738/],
-  ['P2-S2', '19e738e', 2, /主控在 .*TURBO_FORCE.*913\/913/],
-  ['P2-S1', '9976cce', 2, /主控在 .*TURBO_FORCE.*920\/920/],
-  ['P2-S2', 'cb88a69', 2, /主控在 .*TURBO_FORCE.*921\/921/],
-  ['P2-D1', '0d15691', 2, /主控在 .*TURBO_FORCE.*940\/940/],
-  ['P2-D1', 'd163027', 2, /主控在 .*TURBO_FORCE.*932\/932/],
+  ['P0-W0', '169a5bc', 0, /\|.*P0-W0.*已合并验收/, { reportCheck: true }],
+  ['P0-S2', '86d3470', 'c0ae433', /merge verification/],
+  ['P0-S1', '749c7d1', '2b22d76', /merge verification/],
+  ['P0-S3', '717cd17', 'd0f432b', /Wave 1 complete/],
+  ['P0-W2', 'fe6faf5', 0, /主控在合入点.*307 项/],
+  ['P1-S2', '4e7fd8d', 1, /主控在合入点清缓存复跑.*364\/364/],
+  ['P1-S1', 'ab33146', 1, /主控在合入点清缓存复跑.*384\/384/],
+  ['P1-S3', '3ad443d', 1, /主控在 .*清缓存复跑.*486\/486/],
+  ['P1-S4', '79d15e5', 1, /主控在合入点清缓存复跑.*503\/503/],
+  ['P1-W2', '4618ba3', 1, /主控在合入点清缓存复跑.*544\/544/],
+  ['P2-W0', '9348e1c', 2, /主控在合入点.*619\/619/],
+  ['P2-S2', '0430c75', 2, /主控在 .*TURBO_FORCE.*692\/692/],
+  ['P2-S3', '0276011', 2, /主控在 .*TURBO_FORCE.*738\/738/],
+  ['P2-S2', 'ab5809e', 2, /主控在 .*TURBO_FORCE.*913\/913/],
+  ['P2-S1', '08563b1', 2, /主控在 .*TURBO_FORCE.*920\/920/],
+  ['P2-S2', 'd528d5d', 2, /主控在 .*TURBO_FORCE.*921\/921/],
+  ['P2-D1', '5058e7b', 2, /主控在 .*TURBO_FORCE.*940\/940/],
+  ['P2-D1', '70abefc', 2, /主控在 .*TURBO_FORCE.*932\/932/],
+  // Gate 3 E2E total comes from the README's row 8 (全量 E2E 143 项), which has no N/N form.
+  ['P3-W2', 'b9c4970', 3, /^\| 1 工程与回归 \| 通过/, { e2e: [143, 143] }],
+  ['P3.5-W1-S4', 'd9afcee', '3.5', /合入点 `d9afcee`.*1055 项单测/],
+  ['P3.5-W1-S2', 'e7e3c5f', '3.5', /合入点 `e7e3c5f`.*1061 项单测/],
+  ['P3.5-W1-S5', '9f6358c', '3.5', /合入点 `9f6358c`.*1075 项单测/],
+  ['P3.5-W1-S3', '1adb02d', '3.5', /合入点 `1adb02d`.*1084 项单测/],
+  ['P3.5-W1-S1', 'b413d4d', '3.5', /合入点 `b413d4d`.*1111 项单测/],
 ];
 
 export const matrixSlices = [

@@ -122,7 +122,7 @@
           <div class="muted">含 3 座已归档 Lab 为 28 / 41（68.3%）</div>
         </div>
         <div class="subcard">
-          <div class="muted">Gate 3 集成复跑（a4166e5）</div>
+          <div class="muted">Gate 3 集成复跑（b9c4970）</div>
           <div class="kpi-row"><span class="kpi-num ok">1037 / 1037</span><span class="muted mono">14 个项目</span></div>
           <div class="bar"><div style="width:100%;background:var(--success)"></div></div>
           <div class="muted">14/14 构建 · 143/143 E2E · 28 张复拍</div>
@@ -196,11 +196,11 @@
       <h2>Phase 3 已完成派单</h2>
       <table><thead><tr><th>单元</th><th>交付</th><th>状态</th></tr></thead><tbody>
         <tr><td><a href="../dispatch/phase-3/README.md">P3-Coord</a></td><td>规范 04 与五份派单</td><td>已发布</td></tr>
-        <tr><td><a href="../dispatch/phase-3/p3-w0-contracts-brief.md">P3-W0</a></td><td>共享契约、行政区边界与站映射</td><td>已合入 · 475cb2b</td></tr>
-        <tr><td><a href="../dispatch/phase-3/p3-sqlite-journey-brief.md">P3-S1</a></td><td>SQLite 制霸存储与恢复</td><td>已合入 · 8a8341d</td></tr>
-        <tr><td><a href="../dispatch/phase-3/p3-ticket-museum-brief.md">P3-S2</a></td><td>纪念票、收藏册与旅程海报</td><td>已合入 · 7c1718e</td></tr>
-        <tr><td><a href="../dispatch/phase-3/p3-journey-vehicles-brief.md">P3-S3</a></td><td>车辆图鉴、手选段与点亮图</td><td>已合入 · 1155a52</td></tr>
-        <tr><td><a href="../dispatch/phase-3/p3-w2-exit-gate-brief.md">P3-W2</a></td><td>正式接线与 Exit Gate 3</td><td>已合入 · <a href="../dispatch/reports/p3-w2-exit-gate.md">a4166e5</a></td></tr>
+        <tr><td><a href="../dispatch/phase-3/p3-w0-contracts-brief.md">P3-W0</a></td><td>共享契约、行政区边界与站映射</td><td>已合入 · 1237bb1</td></tr>
+        <tr><td><a href="../dispatch/phase-3/p3-sqlite-journey-brief.md">P3-S1</a></td><td>SQLite 制霸存储与恢复</td><td>已合入 · 75928e7</td></tr>
+        <tr><td><a href="../dispatch/phase-3/p3-ticket-museum-brief.md">P3-S2</a></td><td>纪念票、收藏册与旅程海报</td><td>已合入 · 4dfdbd1</td></tr>
+        <tr><td><a href="../dispatch/phase-3/p3-journey-vehicles-brief.md">P3-S3</a></td><td>车辆图鉴、手选段与点亮图</td><td>已合入 · faaedc8</td></tr>
+        <tr><td><a href="../dispatch/phase-3/p3-w2-exit-gate-brief.md">P3-W2</a></td><td>正式接线与 Exit Gate 3</td><td>已合入 · <a href="../dispatch/reports/p3-w2-exit-gate.md">b9c4970</a></td></tr>
       </tbody></table>
     </section>
 
@@ -211,18 +211,18 @@
           <thead><tr><th>单元</th><th>交付范围</th><th>状态</th><th class="num">模型 / 流水线</th></tr></thead>
           <tbody>
             <tr><td class="mono"><strong>P2-Coord</strong></td><td>规范 03（契约 / Worker 协议 / 许可矩阵 / 运价边界 / 深链 / Exit Gate 2）+ 6 份派单书</td><td class="ok">已发布</td><td class="num">Gemini · 主控（接替 Claude）</td></tr>
-            <tr><td class="mono"><strong>P2-W0</strong></td><td><span class="mono">contracts</span> 路由 / 方案运价 / Worker 协议 + <span class="mono">station-3d/route</span> 子路径</td><td class="ok">已合入 · 76fd655</td><td class="num">Codex · Wave 0</td></tr>
-            <tr><td class="mono"><strong>P2-D1</strong></td><td><span class="mono">data-kansai</span> 营业キロ、发车间隔（含新干线）、商圈、站名三语</td><td class="ok">已合入 · 3a58591 / d163027 / 0d15691</td><td class="num">Codex / Gemini · [REP-02]</td></tr>
-            <tr><td class="mono"><strong>P2-S1</strong></td><td><span class="mono">route-engine</span> RAPTOR 双时间模型、直通边界交接、商圈展开、换乘画像、Worker 处理器</td><td class="ok">已合入 · ca83558（M4 · 9976cce）</td><td class="num">Codex / Gemini · 核心算法</td></tr>
-            <tr><td class="mono"><strong>P2-S2</strong></td><td><span class="mono">fare-engine</span> JR 西日本 + 6 社 + 座席附加费 + 方案运价 + ≥100 黄金对账</td><td class="ok">已合入 · 19e738e（补丁 · cb88a69）</td><td class="num">Codex / Gemini · [REP-03]</td></tr>
-            <tr><td class="mono"><strong>P2-S3</strong></td><td>规划器、方案对比、费用拆解树、票价计算器、站内换乘预览</td><td class="ok">已合入 · bd9526c</td><td class="num">Claude · 核心 UI</td></tr>
-            <tr><td class="mono"><strong>P2-W2</strong></td><td>Worker 接线、真实数据联调、RideDraft、Exit Gate 2 四浏览器 E2E</td><td class="ok">已合入 · 6734e52</td><td class="num">Codex · 收官</td></tr>
+            <tr><td class="mono"><strong>P2-W0</strong></td><td><span class="mono">contracts</span> 路由 / 方案运价 / Worker 协议 + <span class="mono">station-3d/route</span> 子路径</td><td class="ok">已合入 · 9348e1c</td><td class="num">Codex · Wave 0</td></tr>
+            <tr><td class="mono"><strong>P2-D1</strong></td><td><span class="mono">data-kansai</span> 营业キロ、发车间隔（含新干线）、商圈、站名三语</td><td class="ok">已合入 · acc01f2 / 70abefc / 5058e7b</td><td class="num">Codex / Gemini · [REP-02]</td></tr>
+            <tr><td class="mono"><strong>P2-S1</strong></td><td><span class="mono">route-engine</span> RAPTOR 双时间模型、直通边界交接、商圈展开、换乘画像、Worker 处理器</td><td class="ok">已合入 · ca83558（M4 · 08563b1）</td><td class="num">Codex / Gemini · 核心算法</td></tr>
+            <tr><td class="mono"><strong>P2-S2</strong></td><td><span class="mono">fare-engine</span> JR 西日本 + 6 社 + 座席附加费 + 方案运价 + ≥100 黄金对账</td><td class="ok">已合入 · 19e738e（补丁 · d528d5d）</td><td class="num">Codex / Gemini · [REP-03]</td></tr>
+            <tr><td class="mono"><strong>P2-S3</strong></td><td>规划器、方案对比、费用拆解树、票价计算器、站内换乘预览</td><td class="ok">已合入 · 0276011</td><td class="num">Claude · 核心 UI</td></tr>
+            <tr><td class="mono"><strong>P2-W2</strong></td><td>Worker 接线、真实数据联调、RideDraft、Exit Gate 2 四浏览器 E2E</td><td class="ok">已合入 · b3c0e48</td><td class="num">Codex · 收官</td></tr>
           </tbody>
         </table>
       </section>
 
       <section class="card">
-        <h2>Phase 3 集成包与单测明细（a4166e5 · 14 / 14 编译通过 · 1037 / 1037）</h2>
+        <h2>Phase 3 集成包与单测明细（b9c4970 · 14 / 14 编译通过 · 1037 / 1037）</h2>
         <table>
           <thead><tr><th>包 / 应用</th><th>核心职责</th><th>状态</th><th class="num">Vitest</th></tr></thead>
           <tbody>
