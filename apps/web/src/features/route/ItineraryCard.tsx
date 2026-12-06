@@ -66,7 +66,7 @@ export function FareSummary({
   }
   if (view.status === 'error') {
     return (
-      <p className={styles.fareLine} data-fare-state="error">
+      <p className={styles.fareLine} data-fare-state="error" role="alert">
         <strong>{copy.card.fareUnknown}</strong>
         <span className={styles.fareReason}>
           {formatTemplate(copy.seats.error, { error: view.error })}
@@ -229,7 +229,8 @@ export function ItineraryCard({
           type="button"
           className={styles.button}
           aria-expanded={expanded}
-          aria-controls={detailId}
+          id={`${detailId}-toggle`}
+          aria-controls={expanded ? detailId : undefined}
           onClick={onToggle}
         >
           {expanded ? copy.card.collapse : copy.card.expand}

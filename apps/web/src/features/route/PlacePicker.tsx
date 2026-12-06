@@ -35,6 +35,8 @@ export interface PlacePickerProps {
   copy: RouteCopy;
   kinds?: readonly RoutePlaceKind[];
   inputRef?: Ref<HTMLInputElement>;
+  resetDraft?: number;
+  mapAction?: React.ReactNode;
   /** `data-end` hook for styling / tests (`from`, `to`). */
   end: 'from' | 'to';
 }
@@ -49,6 +51,8 @@ export function PlacePicker({
   copy,
   kinds,
   inputRef,
+  resetDraft,
+  mapAction,
   end,
 }: PlacePickerProps) {
   const inputId = useId();
@@ -67,12 +71,12 @@ export function PlacePicker({
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
 
-  // Follow the URL (swap, back / forward, a shared link) while the user is not typing.
+  // A map confirmation also replaces the draft when the confirmed station stayed the same.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: resetDraft is the explicit map confirmation revision.
   useEffect(() => {
-    if (!open) {
-      setText(committedText);
-    }
-  }, [committedText, open]);
+    setText(committedText);
+    setOpen(false);
+  }, [committedText, resetDraft]);
 
   const results = useMemo(
     () => (open ? searchRoutePlaces(places, text, lang, copy.picker, kinds ? { kinds } : {}) : []),
@@ -157,6 +161,7 @@ export function PlacePicker({
             aria-label={formatTemplate(copy.picker.clear, { label })}
             onClick={() => {
               setText('');
+              setOpen(false);
               onChange(undefined);
             }}
           >
@@ -204,6 +209,7 @@ export function PlacePicker({
             : null}
         </div>
       </div>
+      {mapAction}
       <p id={hintId} className={styles.pickerMeta}>
         {allowed && selected !== null ? (
           <>

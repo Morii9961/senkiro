@@ -9,6 +9,8 @@ import {
   type RouteQuery,
   type RouteRideLeg,
   type RouteWarningCode,
+  type ServiceFareProducts,
+  type ServicePattern,
 } from '@senkiro/contracts';
 import { japaneseHolidaySource } from './calendar.ts';
 import { stableHash } from './hash.ts';
@@ -17,6 +19,10 @@ import type { RideTrack } from './ride-path.ts';
 import type { Arrival, RideChoice } from './search.ts';
 
 export type FareCalculator = (request: ItineraryFareRequest) => ItineraryFare;
+export type ResolveFareProducts = (
+  pattern: ServicePattern,
+  travelDate: string,
+) => ServiceFareProducts | undefined;
 
 const warningMessages = {
   'frequency-schedule': makeLocalizedNames({
@@ -72,6 +78,7 @@ function buildRide(
   network: RouteNetwork,
   choice: RideChoice,
   query: RouteQuery,
+  resolveFareProducts: ResolveFareProducts,
 ): { leg: Omit<RouteRideLeg, 'id'>; usesShinkansen: boolean } | null {
   const { board, alight, headway } = choice;
   const run = network.runs[choice.run];
@@ -176,7 +183,7 @@ function buildRide(
       rideMinutes: (network.arrivals[alight] ?? 0) - (network.departures[board] ?? 0),
       headway,
       schedulePrecision: exact ? 'timetable' : 'frequency',
-      fareProducts: pattern.fareProducts ?? null,
+      fareProducts: resolveFareProducts(pattern, query.time.date) ?? null,
       provenance,
     },
   };
@@ -187,11 +194,12 @@ export function toItinerary(
   query: RouteQuery,
   arrival: Arrival,
   fareCalculator: FareCalculator | undefined,
+  resolveFareProducts: ResolveFareProducts = (pattern) => pattern.fareProducts,
 ): RouteItinerary | null {
   const legs: RouteLeg[] = [];
   let usesShinkansen = false;
   for (let current: Arrival | null = arrival; current?.choice; current = current.previous) {
-    const ride = buildRide(network, current.choice, query);
+    const ride = buildRide(network, current.choice, query, resolveFareProducts);
     if (ride === null) {
       return null;
     }

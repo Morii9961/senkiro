@@ -35,6 +35,16 @@ const source = {
     'https://www.jr-odekake.net/railroad/mydia/',
     'Adjacent station pairs queried individually on 2026-11-30. Conventional train, 21:22 JST departure search, station names and readings confirmed on the JR営業キロ results. The query pairs are the successive stops below.',
   ),
+  jrWestAirport: {
+    ...factualSource(
+      'sk:source:jp:jr-west-airport-operating-km',
+      'データで見るJR西日本2025：営業線区',
+      'JR西日本',
+      'https://www.westjr.co.jp/company/info/issue/data/pdf/data2025_07.pdf#page=2',
+      'Kansai-airport Line, page 2: Hineno–Rinku-town 4.2 km and Rinku-town–Kansai-airport 6.9 km (Type II railway business).',
+    ),
+    retrievedAt: '2026-12-05',
+  },
   jrWestSections: factualSource(
     'sk:source:jp:jr-west-operating-km',
     'データで見るJR西日本2025：区間平均通過人員',
@@ -250,6 +260,15 @@ const operatingKmLines: readonly OperatingKmLine[] = [
       ['sk:station:kansai:jr-west-ksj-007011', 2.6], // 御幣島
       ['sk:station:kansai:jr-west-ksj-006935', 1.7], // 加島
       ['sk:station:kansai:jr-west-ksj-006918', 2.2], // 尼崎
+    ],
+  },
+  {
+    lineId: 'sk:line:kansai:jr-west-kansai-airport',
+    sourceIds: [source.jrWestAirport.id],
+    start: 'sk:station:kansai:jr-west-ksj-008072',
+    stops: [
+      ['sk:station:kansai:jr-west-ksj-007996', 4.2],
+      ['sk:station:kansai:jr-west-ksj-007958', 6.9],
     ],
   },
   {

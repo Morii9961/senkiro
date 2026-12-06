@@ -15,8 +15,8 @@ type ServiceSpec = {
 };
 
 const limitedExpress: ServiceFareProducts = {
-  required: [['limited_express_non_reserved', 'limited_express_reserved']],
-  optional: ['green_car'],
+  required: [['limited_express_non_reserved', 'limited_express_reserved', 'green_car']],
+  optional: [],
   unsupportedRequired: [],
 };
 const privace: ServiceFareProducts = {
@@ -176,7 +176,7 @@ const specs: readonly ServiceSpec[] = [
   },
   {
     key: 'jr-west-haruka',
-    category: '特急',
+    category: '特急はるか',
     name: '特急はるか',
     operator: 'sk:operator:jp:jr-west',
     lines: ['jr-west-kyoto'],

@@ -15,7 +15,7 @@ const KANSAI_COVERAGE_METRO_LINES = new Set([
 ]);
 
 describe('Kansai M3 trilingual station name overlay', () => {
-  it('covers only existing stations within the 356-station coverage set', () => {
+  it('covers 359 stations, incl. 日根野・临空城・関西空港 (operating-km.ts jrWestAirport)', () => {
     const coverageStationIds = new Set<string>();
     for (const seg of kansaiTrackGraph.segments) {
       if (
@@ -26,7 +26,8 @@ describe('Kansai M3 trilingual station name overlay', () => {
         coverageStationIds.add(seg.toStationId);
       }
     }
-    expect(coverageStationIds.size).toBe(356);
+    // operating-km.ts jrWestAirport covers 日根野, 临空城 and 関西空港.
+    expect(coverageStationIds.size).toBe(359);
 
     const stationIds = new Set(kansaiTrackGraph.stations.map((s) => s.id));
     const overlayIds = Object.keys(KANSAI_COVERAGE_STATION_NAMES);

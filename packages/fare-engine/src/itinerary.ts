@@ -3,6 +3,7 @@ import {
   createUnpricedFareQuote,
   createUnpricedItineraryFare,
   type FareExplanationNode,
+  type FareExplanationStep,
   type FareQuote,
   type FareQuoteRequest,
   type FareRule,
@@ -271,6 +272,12 @@ function surchargeComponents(
       reason,
     ),
   });
+  const requiredGroups = products?.required ?? [];
+  const conflictingProducts = new Set(
+    requiredGroups
+      .filter((group) => ride.surcharges.filter((type) => group.includes(type)).length > 1)
+      .flat(),
+  );
   const seen = new Set<SurchargeType>();
   for (const [index, type] of ride.surcharges.entries()) {
     const fareRequest = requestFor(request, portion, type);
@@ -281,14 +288,22 @@ function surchargeComponents(
       legIds: [ride.legId],
       operatorIds: ride.operatorIds,
     };
-    const reject = (status: UnpricedFareQuoteStatus, reason: string): void => {
-      components.push({ ...base, quote: createUnpricedFareQuote(fields, status, reason) });
+    const reject = (
+      status: UnpricedFareQuoteStatus,
+      reason: string,
+      explanation: FareExplanationStep[] = [],
+    ): void => {
+      components.push({
+        ...base,
+        quote: createUnpricedFareQuote({ ...fields, explanation }, status, reason),
+      });
     };
     if (type === 'hinotori') {
       reject('UNSUPPORTED', '未指定ひのとり座席档位');
       continue;
     }
     if (
+      conflictingProducts.has(type) ||
       seen.has(type) ||
       type === 'none' ||
       (products &&
@@ -323,7 +338,7 @@ function surchargeComponents(
       if (charge.status === 'OK') {
         reject('MISSING_DATA', 'The selected product has no verified amount.');
       } else {
-        reject(charge.status, charge.reason);
+        reject(charge.status, charge.reason, charge.steps);
       }
       continue;
     }
@@ -360,7 +375,7 @@ function surchargeComponents(
       ),
     );
   }
-  for (const [index, group] of products?.required.entries() ?? []) {
+  for (const [index, group] of requiredGroups.entries()) {
     if (ride.surcharges.filter((type) => group.includes(type)).length !== 1) {
       components.push(
         contractComponent(
@@ -376,8 +391,12 @@ function surchargeComponents(
 
 const surchargeLabels: Partial<Record<SurchargeType, readonly [string, string, string]>> = {
   limited_express_non_reserved: ['自由席特急料金', '自由席特急费', 'Unreserved limited express'],
-  limited_express_reserved: ['指定席特急料金', '指定席特急费', 'Reserved limited express'],
-  green_car: ['グリーン車料金', '绿色车厢费用', 'Green Car'],
+  limited_express_reserved: [
+    '特急料金（指定席を含む）',
+    '特急费（已含指定席）',
+    'Limited express fee (seat reservation included)',
+  ],
+  green_car: ['グリーン車用の追加料金', 'Green Car 附加费', 'Green Car supplements'],
   a_seat: ['Aシート', 'A 座席', 'A-seat'],
   privace: ['PRiVACE', 'PRiVACE', 'PRiVACE'],
   premium_car: ['プレミアムカー', 'Premium Car', 'Premium Car'],
@@ -444,14 +463,27 @@ function explanationTree(
       label,
       status: quote.status,
       amountYen: quote.totalAmountYen,
-      rule: metadata(itemRule),
+      rule: metadata(itemRule ?? quote.explanation[0]?.ruleId ?? null),
       children:
         quote.status !== 'OK'
           ? []
           : [
               ...quote.breakdown.map((item, index) => ({
                 id: `${component.id}:amount:${index}`,
-                label,
+                label:
+                  quote.request.surchargeType === 'green_car' && quote.breakdown.length === 2
+                    ? index === 0
+                      ? makeLocalizedNames({
+                          ja: 'グリーン車適用の特急料金（指定席を含む）',
+                          zh: 'Green Car 适用特急费（已含指定席）',
+                          en: 'Green Car express fee (seat reservation included)',
+                        })
+                      : makeLocalizedNames({
+                          ja: 'グリーン料金',
+                          zh: '另计 Green Car 费用',
+                          en: 'Green Car accommodation',
+                        })
+                    : label,
                 status: 'OK' as const,
                 amountYen: item.amountYen,
                 rule: metadata(item.notes),
