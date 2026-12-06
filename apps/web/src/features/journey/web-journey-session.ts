@@ -169,7 +169,11 @@ export function routeRideQuote(
       amountYen: quote.totalAmountYen,
       components: quote.breakdown.map((item, index) => ({
         id: `${quote.id}#${index}`,
-        names: makeLocalizedNames({ ja: item.label, zh: item.label, en: item.label }),
+        // The engine labels parts in English; the ordinary fare gets its three-language name.
+        names:
+          item.productKind === 'base_fare'
+            ? makeLocalizedNames({ zh: '普通运价', ja: '普通運賃', en: 'Base fare' })
+            : makeLocalizedNames({ ja: item.label, zh: item.label, en: item.label }),
         amountYen: item.amountYen,
       })),
       sourceRefs: sourceRefs.length > 0 ? sourceRefs : [quote.id],

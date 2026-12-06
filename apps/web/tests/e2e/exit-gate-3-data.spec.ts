@@ -15,9 +15,9 @@ import {
   backupFile,
   collectTicket,
   confirmRide,
+  enterRide,
   journey,
   nav,
-  openManual,
   openMissingRouteReview,
   recordRoute,
   rides,
@@ -136,13 +136,10 @@ test('outbound and return count once while the unknown-km line retains its denom
   const errors = watchErrors(page);
   const line = 'sk:line:kansai:osaka-metro-yotsubashi';
   await page.goto(`/journey?view=record&line=${line}`);
-  let composer = await openManual(page, line);
-  await composer.getByRole('checkbox').first().check();
+  await enterRide(page, line);
   await confirmRide(page);
   await page.getByRole('button', { name: journey.addManualRide, exact: true }).click();
-  composer = await openManual(page, line);
-  await composer.getByRole('button', { name: journey.composer.reverse, exact: true }).click();
-  await composer.getByRole('checkbox').first().check();
+  await enterRide(page, line, true);
   await confirmRide(page);
   await expect(rides(page)).toHaveCount(2);
   const data: JourneyBackup = JSON.parse(

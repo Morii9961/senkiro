@@ -1,3 +1,4 @@
+import { resolveLocalizedName } from '@senkiro/contracts';
 import { formatTemplate, UnknownValue } from '@senkiro/ui-kit';
 import { Fragment } from 'react';
 import { useAppSearch, useMessages, useUpdateSearch } from '../app/hooks.ts';
@@ -79,21 +80,29 @@ export function AtlasModule() {
                     >
                       {copy.planTo}
                     </button>
-                    {region === 'kansai' && !ready.preview ? (
-                      <button
-                        type="button"
-                        className={styles.button}
-                        data-station-action="record"
-                        aria-describedby="sk-atlas-record-hint"
-                        onClick={() => {
-                          setRouteDrafts(null);
-                          setEntryPrefill({ originStationId: station });
-                          update({ module: 'journey', view: 'record' });
-                        }}
-                      >
-                        {copy.recordHere}
-                      </button>
-                    ) : null}
+                    {region === 'kansai' && !ready.preview
+                      ? (ready.index.linesByStation.get(station) ?? []).map((stationLine) => (
+                          // Ride entry starts from a line or service, so each line serving
+                          // this station is its own entry with the station already filled.
+                          <button
+                            key={stationLine.id}
+                            type="button"
+                            className={styles.button}
+                            data-station-action="record"
+                            data-line-id={stationLine.id}
+                            aria-describedby="sk-atlas-record-hint"
+                            onClick={() => {
+                              setRouteDrafts(null);
+                              setEntryPrefill({ originStationId: station, lineId: stationLine.id });
+                              update({ module: 'journey', view: 'record' });
+                            }}
+                          >
+                            {formatTemplate(copy.recordHere, {
+                              line: resolveLocalizedName(stationLine.names, lang).text,
+                            })}
+                          </button>
+                        ))
+                      : null}
                   </div>
                   {region === 'kansai' && !ready.preview ? (
                     <p id="sk-atlas-record-hint" className={styles.lead}>

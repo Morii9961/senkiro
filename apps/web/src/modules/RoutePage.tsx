@@ -4,13 +4,9 @@ import { useLegacyArrival } from '../app/legacy-arrival.ts';
 import type { RouteMapSurfaceProps } from '../features/route/MapEndpointPicker.tsx';
 import { RoutePlanner } from '../features/route/RoutePlanner.tsx';
 import { ROUTE_COPY } from '../features/route/route-messages.ts';
+import { TicketsCalculator } from '../features/tickets-calc/TicketsCalculator.tsx';
 import styles from './modules.module.css';
 
-const TicketsCalculator = lazy(() =>
-  import('../features/tickets-calc/TicketsCalculator.tsx').then((m) => ({
-    default: m.TicketsCalculator,
-  })),
-);
 const ShellRouteMapSurface = lazy(() =>
   import('./RouteMapSurface.tsx').then((m) => ({ default: m.ShellRouteMapSurface })),
 );
@@ -39,9 +35,7 @@ export default function RoutePage() {
       {legacy === null ? null : (
         <section className={styles.contextActions} data-legacy-fares="">
           <h2 className={styles.heading}>{copy.tickets.heading}</h2>
-          <Suspense fallback={<p role="status">{copy.tickets.heading}</p>}>
-            <TicketsCalculator seed={legacy} />
-          </Suspense>
+          <TicketsCalculator seed={legacy} />
           <div className={styles.actions}>
             <button type="button" className={styles.button} onClick={() => setLegacy(null)}>
               {copy.state.dismiss}

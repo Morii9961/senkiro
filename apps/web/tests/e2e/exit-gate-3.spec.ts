@@ -19,12 +19,13 @@ import {
   confirmRide,
   date,
   downloadFile,
+  enterRide,
+  entry,
   journey,
   metric,
   mode,
   museum,
   nav,
-  openManual,
   openSingleRoute,
   recordRoute,
   renderer,
@@ -48,6 +49,9 @@ test('formal single-leg quote → confirmation → footprint → Ticket Museum o
   expect(amount).toMatch(/^\d+$/);
   await recordRoute(page);
   await expect(page.locator('[data-review-leg]')).toHaveCount(1);
+  // W1-S3: the Route quote is offered, and recorded only once the passenger accepts it.
+  await expect(page.getByLabel(journey.composer.fareLabel)).toHaveValue('');
+  await page.getByRole('button', { name: entry.useQuote, exact: true }).click();
   await expect(page.getByLabel(journey.composer.fareLabel)).toHaveValue(amount ?? '');
   await expect(rides(page)).toHaveCount(0);
   await confirmRide(page);
@@ -94,10 +98,8 @@ test('mobile Atlas entry → reverse segment → save and collect @cross @render
   await page.goto(`/atlas?${params}`);
   await expect(page.locator('[data-atlas-journey-map]')).toBeVisible();
   await page.getByRole('button', { name: nav.record, exact: true }).first().click();
-  const composer = await openManual(page);
-  await composer.getByRole('button', { name: journey.composer.reverse, exact: true }).click();
-  await composer.getByRole('checkbox').first().check();
-  await expect(page.locator('[data-entry-echo]')).toContainText('→');
+  const composer = await enterRide(page, trackLine, true);
+  await expect(composer.locator('[data-ride-entry-route]')).toContainText('→');
   await confirmRide(page);
   await expect(rides(page)).toHaveCount(1);
   await expect(metric(page, 'stations')).toContainText('2');
@@ -386,8 +388,7 @@ test('formal rolling stock renders three detail levels and assigns one confirmed
 }, info) => {
   const errors = watchErrors(page);
   await page.goto(`/journey?view=record&line=${trackLine}&date=${date}`);
-  const composer = await openManual(page);
-  await composer.getByRole('checkbox').first().check();
+  await enterRide(page);
   await confirmRide(page);
   await expect(metric(page, 'vehicles').locator('strong')).toHaveText('0');
   await page.getByRole('link', { name: nav.vehicles, exact: true }).click();
