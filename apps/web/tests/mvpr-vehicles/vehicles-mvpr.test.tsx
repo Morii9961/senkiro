@@ -1,0 +1,335 @@
+// @vitest-environment jsdom
+import type { SkId } from '@senkiro/contracts';
+import { kansaiTrackGraph } from '@senkiro/data-kansai';
+import {
+  clearPreviewImageCache,
+  FEATURED_VEHICLE_SERIES_IDS,
+  ROLLING_STOCK_CATALOG,
+  RollingStockPreview,
+  RollingStockStage,
+} from '@senkiro/rolling-stock';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { VehicleGallery, type VehicleStageProps } from '../../src/features/vehicles/index.ts';
+import {
+  createTestQuery,
+  MemoryJourneyStoreFixture,
+} from '../journey-vehicles/journey-test-harness.ts';
+
+function MockStage({ seriesId, theme, forceFallback }: VehicleStageProps) {
+  return (
+    <div
+      data-mock-stage={seriesId}
+      data-theme={theme}
+      data-force-fallback={forceFallback ? 'true' : 'false'}
+    >
+      Mock Stage ({seriesId})
+    </div>
+  );
+}
+
+describe('P3.5-W1-S5 S4 Vehicle gallery preview, attribution, focus and service boundaries', () => {
+  beforeEach(() => {
+    clearPreviewImageCache();
+  });
+
+  it('never calls onAssignVehicle while browsing, searching, switching series or viewing details', async () => {
+    const store = new MemoryJourneyStoreFixture(kansaiTrackGraph);
+    const snapRes = await store.readJourney(createTestQuery());
+    if (!snapRes.ok) {
+      throw new Error('Failed to read journey snapshot');
+    }
+    const assignSpy = vi.fn();
+
+    render(
+      <VehicleGallery
+        catalog={ROLLING_STOCK_CATALOG}
+        snapshot={snapRes.value}
+        trackGraph={kansaiTrackGraph}
+        theme="light"
+        lang="zh-CN"
+        stageComponent={MockStage}
+        previewComponent={RollingStockPreview}
+        onAssignVehicle={assignSpy}
+      />,
+    );
+
+    const filter = screen.getByLabelText(/按关西机场线服务筛选候选/);
+    fireEvent.change(filter, { target: { value: 'jr-west:kanku-rapid' } });
+
+    const search = screen.getByLabelText(/手动检索车型/);
+    fireEvent.change(search, { target: { value: '281' } });
+    fireEvent.change(search, { target: { value: '' } });
+    fireEvent.change(filter, { target: { value: '' } });
+
+    const card223 = document.querySelector<HTMLButtonElement>(
+      '[data-series-card="sk:vehicle:jp:jr-west-223"]',
+    );
+    expect(card223).not.toBeNull();
+    if (card223) {
+      fireEvent.click(card223);
+    }
+
+    const nextBtn = document.querySelector<HTMLButtonElement>('[data-series-next]');
+    expect(nextBtn).not.toBeNull();
+    if (nextBtn) {
+      fireEvent.click(nextBtn);
+    }
+    const prevBtn = document.querySelector<HTMLButtonElement>('[data-series-prev]');
+    expect(prevBtn).not.toBeNull();
+    if (prevBtn) {
+      fireEvent.click(prevBtn);
+    }
+
+    const backBtn = document.querySelector<HTMLButtonElement>('[data-vehicle-back]');
+    expect(backBtn).not.toBeNull();
+    if (backBtn) {
+      fireEvent.click(backBtn);
+    }
+
+    expect(assignSpy).not.toHaveBeenCalled();
+  });
+
+  it('renders licensed Wikimedia Commons photo, attribution, distinct model caption and 6-row identification table for all 6 featured series', async () => {
+    const store = new MemoryJourneyStoreFixture(kansaiTrackGraph);
+    const snapRes = await store.readJourney(createTestQuery());
+    if (!snapRes.ok) {
+      throw new Error('Failed to read journey snapshot');
+    }
+
+    render(
+      <VehicleGallery
+        catalog={ROLLING_STOCK_CATALOG}
+        snapshot={snapRes.value}
+        trackGraph={kansaiTrackGraph}
+        theme="dark"
+        lang="zh-CN"
+        stageComponent={MockStage}
+        previewComponent={RollingStockPreview}
+      />,
+    );
+
+    const firstCard = document.querySelector<HTMLButtonElement>(
+      '[data-series-card="sk:vehicle:jp:jr-west-223"]',
+    );
+    expect(firstCard).not.toBeNull();
+    if (firstCard) {
+      fireEvent.click(firstCard);
+    }
+
+    const seen = new Set<string>();
+    for (let i = 0; i < FEATURED_VEHICLE_SERIES_IDS.length; i += 1) {
+      const detail = document.querySelector('[data-vehicle-detail]');
+      const seriesId = detail?.getAttribute('data-vehicle-detail') ?? '';
+      seen.add(seriesId);
+
+      // Model vs photo separation
+      const modelFig = document.querySelector('[data-vehicle-model-figure]');
+      expect(modelFig?.textContent).toContain('3D 示意模型（非实拍）');
+      const photoFig = document.querySelector('[data-vehicle-photo]');
+      expect(photoFig).not.toBeNull();
+      expect(photoFig?.textContent).toContain('实拍照片（非 3D 模型）');
+
+      const img = photoFig?.querySelector('img');
+      expect(img?.getAttribute('src')).toMatch(
+        /^https:\/\/upload\.wikimedia\.org\/wikipedia\/commons\//,
+      );
+
+      const attribution = photoFig?.querySelector('[data-photo-attribution]');
+      expect(attribution?.textContent).toContain('Wikimedia Commons');
+      const links = attribution?.querySelectorAll('a') ?? [];
+      expect(links.length).toBeGreaterThanOrEqual(2);
+      expect(links[0]?.getAttribute('href')).toMatch(/^https:\/\/creativecommons\.org\/licenses\//);
+      expect(links[1]?.getAttribute('href')).toMatch(
+        /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/,
+      );
+
+      // Six-row identification table
+      const idTable = document.querySelector('[data-identification-table]');
+      expect(idTable?.querySelectorAll('[data-feature-key]')).toHaveLength(6);
+
+      if (seriesId === 'sk:vehicle:jp:jr-west-223' || seriesId === 'sk:vehicle:jp:jr-west-225') {
+        expect(document.querySelector('[data-contrast-223-225]')).not.toBeNull();
+      } else {
+        expect(document.querySelector('[data-contrast-223-225]')).toBeNull();
+      }
+
+      const nextBtn = document.querySelector<HTMLButtonElement>('[data-series-next]');
+      if (nextBtn) {
+        fireEvent.click(nextBtn);
+      }
+    }
+
+    expect(seen.size).toBe(6);
+
+    // Archived series shows honest empty photo state
+    const backBtn = document.querySelector<HTMLButtonElement>('[data-vehicle-back]');
+    if (backBtn) {
+      fireEvent.click(backBtn);
+    }
+    fireEvent.click(screen.getByRole('button', { name: '含归档全系列' }));
+    const archivedCard = document.querySelector<HTMLButtonElement>(
+      '[data-series-card="sk:vehicle:jp:jr-east-e235-0"]',
+    );
+    expect(archivedCard).not.toBeNull();
+    if (archivedCard) {
+      fireEvent.click(archivedCard);
+    }
+    expect(document.querySelector('[data-vehicle-photo-empty]')).not.toBeNull();
+  });
+
+  it('restores focus to the originating card and restores scroll position when returning from detail', async () => {
+    const store = new MemoryJourneyStoreFixture(kansaiTrackGraph);
+    const snapRes = await store.readJourney(createTestQuery());
+    if (!snapRes.ok) {
+      throw new Error('Failed to read journey snapshot');
+    }
+
+    const scroller = document.createElement('div');
+    scroller.style.overflowY = 'auto';
+    Object.defineProperty(scroller, 'scrollHeight', { value: 1200, configurable: true });
+    Object.defineProperty(scroller, 'clientHeight', { value: 500, configurable: true });
+    scroller.scrollTop = 260;
+    document.body.appendChild(scroller);
+
+    render(
+      <VehicleGallery
+        catalog={ROLLING_STOCK_CATALOG}
+        snapshot={snapRes.value}
+        trackGraph={kansaiTrackGraph}
+        theme="light"
+        lang="zh-CN"
+        stageComponent={MockStage}
+        previewComponent={RollingStockPreview}
+      />,
+      { container: scroller },
+    );
+
+    const card80000 = document.querySelector<HTMLButtonElement>(
+      '[data-series-card="sk:vehicle:jp:kintetsu-80000"]',
+    );
+    expect(card80000).not.toBeNull();
+    if (card80000) {
+      fireEvent.click(card80000);
+    }
+
+    expect(scroller.scrollTop).toBe(0);
+    const nextBtn = document.querySelector<HTMLButtonElement>('[data-series-next]');
+    if (nextBtn) {
+      fireEvent.click(nextBtn);
+    }
+
+    const backBtn = document.querySelector<HTMLButtonElement>('[data-vehicle-back]');
+    expect(backBtn).not.toBeNull();
+    if (backBtn) {
+      fireEvent.click(backBtn);
+    }
+
+    const restoredCard = document.querySelector<HTMLButtonElement>(
+      '[data-series-card="sk:vehicle:jp:kintetsu-80000"]',
+    );
+    expect(restoredCard).not.toBeNull();
+    expect(document.activeElement).toBe(restoredCard);
+    expect(scroller.scrollTop).toBe(260);
+    scroller.remove();
+  });
+
+  it('separates service candidates from manual search results and displays evidence gaps', async () => {
+    const store = new MemoryJourneyStoreFixture(kansaiTrackGraph);
+    const snapRes = await store.readJourney(createTestQuery());
+    if (!snapRes.ok) {
+      throw new Error('Failed to read journey snapshot');
+    }
+
+    render(
+      <VehicleGallery
+        catalog={ROLLING_STOCK_CATALOG}
+        snapshot={snapRes.value}
+        trackGraph={kansaiTrackGraph}
+        theme="light"
+        lang="zh-CN"
+        stageComponent={MockStage}
+        previewComponent={RollingStockPreview}
+      />,
+    );
+
+    const filter = screen.getByLabelText(/按关西机场线服务筛选候选/);
+    const search = screen.getByLabelText(/手动检索车型/);
+
+    fireEvent.change(filter, { target: { value: 'jr-west:kanku-rapid' } });
+    fireEvent.change(search, { target: { value: '281' } });
+
+    const candidateSection = document.querySelector<HTMLElement>(
+      '[data-service-candidates-section]',
+    );
+    const searchSection = document.querySelector<HTMLElement>('[data-manual-search-section]');
+    expect(candidateSection).not.toBeNull();
+    expect(searchSection).not.toBeNull();
+
+    if (candidateSection && searchSection) {
+      const candidateCards = candidateSection.querySelectorAll('[data-series-card]');
+      expect(Array.from(candidateCards).map((el) => el.getAttribute('data-series-card'))).toEqual([
+        'sk:vehicle:jp:jr-west-223',
+        'sk:vehicle:jp:jr-west-225',
+      ]);
+
+      const card281 = searchSection.querySelector('[data-series-card="sk:vehicle:jp:jr-west-281"]');
+      expect(card281).not.toBeNull();
+      expect(card281?.getAttribute('data-choice-basis')).toBe('manual-search');
+      expect(card281?.getAttribute('data-in-service-candidates')).toBe('false');
+      expect(within(searchSection).getByText(/手动检索 · 不在该服务候选内/)).toBeInTheDocument();
+    }
+
+    fireEvent.change(search, { target: { value: '' } });
+    fireEvent.change(filter, { target: { value: 'jr-west:haruka' } });
+    expect(document.querySelector('[data-external-candidates]')?.textContent).toContain('271');
+
+    fireEvent.change(filter, { target: { value: 'jr-west:airport-local' } });
+    const gapCandidateSection = document.querySelector('[data-service-candidates-section]');
+    expect(gapCandidateSection?.querySelectorAll('[data-series-card]')).toHaveLength(0);
+    expect(document.querySelector('[data-evidence-gap]')?.textContent).toContain('A-U01');
+  });
+
+  it('renders distinct static silhouettes and stays clickable when WebGL is unavailable', async () => {
+    const store = new MemoryJourneyStoreFixture(kansaiTrackGraph);
+    const snapRes = await store.readJourney(createTestQuery());
+    if (!snapRes.ok) {
+      throw new Error('Failed to read journey snapshot');
+    }
+
+    render(
+      <VehicleGallery
+        catalog={ROLLING_STOCK_CATALOG}
+        snapshot={snapRes.value}
+        trackGraph={kansaiTrackGraph}
+        theme="light"
+        lang="zh-CN"
+        stageComponent={RollingStockStage}
+        previewComponent={RollingStockPreview}
+      />,
+    );
+
+    await waitFor(() => {
+      const previews = document.querySelectorAll('[data-series-preview]');
+      expect(previews).toHaveLength(6);
+      for (const p of previews) {
+        expect(p.getAttribute('data-preview-mode')).toBe('silhouette');
+      }
+    });
+
+    const profiles = Array.from(document.querySelectorAll('[data-silhouette-profile]')).map((el) =>
+      el.getAttribute('data-silhouette-profile'),
+    );
+    expect(profiles).toEqual(['flat', 'stepped', 'rounded', 'flat', 'wedge', 'beak']);
+
+    // Clicking a card in non-WebGL mode still opens detail with static SVG stage fallback
+    const cardN700s = document.querySelector<HTMLButtonElement>(
+      `[data-series-card="${'sk:vehicle:jp:shinkansen-n700s' as SkId<'vehicle'>}"]`,
+    );
+    expect(cardN700s).not.toBeNull();
+    if (cardN700s) {
+      fireEvent.click(cardN700s);
+    }
+    expect(document.querySelector('[data-webgl-fallback] svg')).not.toBeNull();
+  });
+});
