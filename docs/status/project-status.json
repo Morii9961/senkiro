@@ -2,13 +2,14 @@
   "schema_version": "1.1",
   "project_id": "senkiro.main",
   "project_name": "SENKIRO",
-  "snapshot_at": "2026-12-06T16:59:21+08:00",
+  "snapshot_at": "2026-12-06T17:26:43+08:00",
   "source": {
     "branch": "integration/phase-3.5",
     "base_main_sha": "a1a4eb6",
-    "integration_sha": "e7e3c5ff648cff36a742fddd9854593abb0db1f4",
+    "integration_sha": "9f6358c51470053d4ba857729b9d951e7a75dc4b",
     "tests_rerun": true,
     "basis": [
+      "2026-12-06 合入 W1-S5（9f6358c）后全仓 pnpm check / test / build 退出 0，27/27 个测试任务、1075 项全部通过；未复跑 E2E。",
       "2026-12-06 合入 W1-S2 R1（e7e3c5f）后全仓 pnpm check / test / build 退出 0，27/27 个测试任务、1061 项全部通过；未复跑 E2E。",
       "2026-12-06 合入 W0-S3 R1（6c7224d）与 W1-S4（d9afcee）后全仓 pnpm check / test / build 退出 0，27/27 个测试任务、1055 项全部通过；未复跑 E2E。W1-S2 合入试跑时 data-kansai 站名覆盖计数 359≠356，退回 R1。",
       "已改写历史署名。262 笔 SHA 对照见 docs/dispatch/mvp-revision/commit-sha-map.csv。以下验收为旧号快照，本次未复跑工程测试。",
@@ -25,7 +26,7 @@
     "note": "2026-12-06 Morii 决定由原 Claude 总控窗口继续。验收与退回记录见 docs/dispatch/phase-3.5/README.md 末节。"
   },
   "stage": "phase_3_5_wave_1",
-  "summary": "验收 5/9：W0 两份研究、W0-S3 R1、W1-S2 与 W1-S4 已合入。W1-S3 跨日补丁已做，R2 修 Atlas 联动旧用例；W1-S1/S5 由 Gemini 4 Neon 续做。W2 等待。",
+  "summary": "验收 6/9：W0 三单与 W1-S2 规划、S4 票册、S5 车型已合入。W1-S3 录入 R2 只剩一条 Atlas 旧用例，W1-S1 地图由 Gemini 4 Neon 在做。两单合入后放行 W2。",
   "overall_progress": null,
   "milestones": [
     {
@@ -515,7 +516,7 @@
   ],
   "phase_3_5": {
     "issues": 13,
-    "accepted_units": 5,
+    "accepted_units": 6,
     "wave_1_base": "a471ffe7352ff64664e348b0a02742cd4fa27baf",
     "units": [
       {
@@ -548,8 +549,8 @@
         "title": "Atlas 地图与复合体",
         "status": "in_progress",
         "brief": "docs/dispatch/phase-3.5/p3.5-w1-s1-map.md",
-        "head_sha": "af649232115148312cc159617fa6b8b665791b5c",
-        "review": "Gemini 4 Neon 续做中（af64923），未回交。"
+        "head_sha": "3dfad09e1ec8dbd230e1bd344c153e349c5bd774",
+        "review": "Gemini 4 Neon 续做中（3dfad09），未回交。"
       },
       {
         "id": "P3.5-W1-S2",
@@ -580,10 +581,11 @@
       {
         "id": "P3.5-W1-S5",
         "title": "车型识别与实拍图鉴",
-        "status": "in_progress",
+        "status": "merged",
         "brief": "docs/dispatch/phase-3.5/p3.5-w1-s5-vehicles.md",
-        "head_sha": "ef4440002976f66c7f6a69a90700e6b2daf6b4d5",
-        "review": "Gemini 4 Neon 续做中（ef44400），未回交。"
+        "review": "fd5537d 合入（Claude 至 043e3ee，Gemini 4 Neon 自 763a35d）。离屏预览单上下文空闲释放，实拍照片带完整署名。",
+        "merge_sha": "9f6358c51470053d4ba857729b9d951e7a75dc4b",
+        "report": "docs/dispatch/reports/mvpr-vehicles.md"
       },
       {
         "id": "P3.5-W2",

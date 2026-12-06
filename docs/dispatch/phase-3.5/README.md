@@ -1,6 +1,6 @@
 # Phase 3.5 · Web MVP 体验修订
 
-2026-12-04，起点为已发布的 `origin/main@a1a4eb6`。前期派单点为 `065146c`。独立集成线为 `integration/phase-3.5`，总控为 `P3.5-Coord`。阶段 3 的 1037 项单测和 143 项 E2E 属于上一版本。本轮接收 13 项反馈，九个单元，当前验收 5/9。全站美术重构由 Morii 另开会话。本轮仍需解决图上读不出线路、认不出车型、点不到站和实际操作卡顿等影响使用的问题。
+2026-12-04，起点为已发布的 `origin/main@a1a4eb6`。前期派单点为 `065146c`。独立集成线为 `integration/phase-3.5`，总控为 `P3.5-Coord`。阶段 3 的 1037 项单测和 143 项 E2E 属于上一版本。本轮接收 13 项反馈，九个单元，当前验收 6/9。全站美术重构由 Morii 另开会话。本轮仍需解决图上读不出线路、认不出车型、点不到站和实际操作卡顿等影响使用的问题。
 
 [Morii 原话与图 1–16 摘要](../mvp-revision/original.md) · [票样、照片与官方标识来源](../mvp-revision/sources.md) · [项目看板](../../status/dashboard.html) · [独立指令盘](../../status/workflow-atlas.html#current-dispatch)
 
@@ -66,8 +66,8 @@ Codex 总控确认，放行与资料校正 `626cc85`、安装记录 `961f637`、
 |---|---|---|
 | W0-S1 / S2 | 已合入 | 两份研究的抽验、合并提交与未测边界见下文 |
 | W0-S3 | 已合入 `6c7224d`，4/9 | W2 在正式页复核反馈 4 |
-| W1-S1 至 S5 | 五树已就绪，共同起点 `a471ffe7352ff64664e348b0a02742cd4fa27baf` | map、route、journey、museum、vehicles 的离线冻结安装均退出 0。pnpm 10.33.0 各复用 201 包，零下载，安装后各树干净。S4 已合入 `d9afcee`；S2 R1 已合入 `e7e3c5f`；S3 跨日补丁已做，[R2](p3.5-w1-s3-journey.md#r2--atlas-联动旧用例2026-12-06-放行)修 Atlas 联动旧用例；S1、S5 由 Gemini 4 Neon 续做中 |
-| W2 | 等 W0-S3 和 W1 全部合入 | 建正式验收树，逐条填入 13 项结果 |
+| W1-S1 至 S5 | 五树已就绪，共同起点 `a471ffe7352ff64664e348b0a02742cd4fa27baf` | map、route、journey、museum、vehicles 的离线冻结安装均退出 0。pnpm 10.33.0 各复用 201 包，零下载，安装后各树干净。S4 已合入 `d9afcee`；S2 R1 已合入 `e7e3c5f`；S3 跨日补丁已做，[R2](p3.5-w1-s3-journey.md#r2--atlas-联动旧用例2026-12-06-放行)修 Atlas 联动旧用例；S5 已合入 `9f6358c`；S1 由 Gemini 4 Neon 续做中 |
+| W2 | 等 W1-S1、W1-S3 合入 | 建正式验收树，逐条填入 13 项结果 |
 
 首批旧树读取本集成树中的正式派单即可继续。报告保留原 mvpr 名称，标题带正式单号。总控收件后逐次追加日期、单号、候选 SHA、复跑证据、退回理由或合并 SHA，并同步两块看板。
 
@@ -162,3 +162,27 @@ Morii 决定由原 Claude 总控窗口继续，不另开总控。集成线起点
 - 根目录测试剩 `atlas-journey.test.tsx` 一条旧用例失败，它还在操作旧的线路下拉框。该文件不归任何在制单元，已追加给本单，只改这一条。[R2 启动词](p3.5-w1-s3-journey.md#原窗口续做启动词r2)
 
 **进度。** 验收 5/9。W2 仍等 S1 地图、S3 录入、S5 车型。
+
+## 2026-12-06 · W1-S5 合入，九单一览
+
+**W1-S5 vehicles 合入 `9f6358c51470053d4ba857729b9d951e7a75dc4b`。** 候选是 `fd5537d1cb5473811d801476b322d0fef59326f0`。
+- 署名：Claude 3 笔只署 Claude（至 `043e3ee`），Gemini 4 Neon 6 笔只署 Gemini（`763a35d` 起），与报告的 Model Used 一致。
+- 写区：26 个文件都在 ownedPaths 内，收件树干净，对集成线无冲突。
+- 全仓：`pnpm check`、`pnpm test`（27/27 个任务、1075 项，`rolling-stock` 20、`web` 197）、`pnpm build` 都退出 0。本次没有复跑 E2E。原窗口报告说，最后一笔微调后没有重跑 Firefox、WebKit 全量；之前只有 WebKit 梅田那一条偶发失败，单独复跑已通过。
+- 报告里登记的跨区问题：深色模式下地图右下角的版权框是白底，不在本单写区，交 W1-S1 或 W2。
+
+**九单一览（验收 6/9）**
+
+| 单元 | 内容 | 执行者 | 状态 |
+|---|---|---|---|
+| [P3.5-W0-S1](p3.5-w0-s1-facts.md) | 车站与服务事实 | Codex | 已合入 2e0f089 |
+| [P3.5-W0-S2](p3.5-w0-s2-references.md) | 票样、照片与官方素材 | Codex | 已合入 f0f5632 |
+| [P3.5-W0-S3](p3.5-w0-s3-station3d.md) | 站内 3D 帧率与全屏 | Codex Sol | 已合入 6c7224d |
+| [P3.5-W1-S2](p3.5-w1-s2-route.md) | 地图选两端与票价分项 | Codex | 已合入 e7e3c5f |
+| [P3.5-W1-S4](p3.5-w1-s4-museum.md) | 票种、票面与纪念票收藏 | Claude → Gemini 4 Neon | 已合入 d9afcee |
+| [P3.5-W1-S5](p3.5-w1-s5-vehicles.md) | 车型识别与实拍图鉴 | Claude → Gemini 4 Neon | 已合入 9f6358c |
+| [P3.5-W1-S3](p3.5-w1-s3-journey.md#原窗口续做启动词r2) | 从上下车站录入乘车 | Codex | R2 在做：跨日补丁已通过，只剩一条 Atlas 旧用例要改 |
+| [P3.5-W1-S1](p3.5-w1-s1-map.md) | Atlas 地图与复合体 | Claude → Gemini 4 Neon | 在做：3dfad09，未回交 |
+| [P3.5-W2](p3.5-w2-exit.md) | 全链接线与 Exit Gate 3.5 | 未派 | 等 W1-S1、W1-S3 合入后放行 |
+
+下一步：等 W1-S3 R2 和 W1-S1 地图回交，两单合入后放行 W2。

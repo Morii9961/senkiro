@@ -1,8 +1,22 @@
 # SENKIRO 项目状态
 
-快照 2026-12-06T16:59:21+08:00 · 协议 1.1 · 项目 ID `senkiro.main` · 总控 P3.5-Coord · [Claude](../dispatch/phase-3.5/P3.5-COORD-HANDOFF.md) · [署名更正与新旧 SHA](../dispatch/mvp-revision/commit-attribution.md)
+快照 2026-12-06T17:26:43+08:00 · 协议 1.1 · 项目 ID `senkiro.main` · 总控 P3.5-Coord · [Claude](../dispatch/phase-3.5/P3.5-COORD-HANDOFF.md) · [署名更正与新旧 SHA](../dispatch/mvp-revision/commit-attribution.md)
 
-**当前工作：Phase 3.5 · Web MVP 体验修订，集成线 `integration/phase-3.5`。** `main@a1a4eb6` 为体验基线。13 项原始反馈、16 张原图已登记。九单验收 5/9。W0 两份研究、W0-S3 R1（`6c7224d`）、W1-S4 票册（`d9afcee`）与 W1-S2 规划（`e7e3c5f`）已合入，合入后全仓检查、1061 项单测与构建通过。新宿独立十层 p95 中位 36.755 ms，梅田正式预填 23.080 ms。W1-S3 跨日批次补丁已做，R2 修一条 Atlas 联动旧用例，W1-S1/S5 由 Gemini 4 Neon 续做。W2 等待。[验收记录与启动词](../dispatch/phase-3.5/README.md#2026-12-06--验收-w0-s3-r1w1-s4退回-w1-s2) · 署名按实际执行者写入全局规则。历史验收记录中的旧号见[对照表](../dispatch/mvp-revision/commit-sha-map.csv)。
+**当前工作：Phase 3.5 · Web MVP 体验修订，集成线 `integration/phase-3.5`，验收 6/9。** `main@a1a4eb6` 为体验基线，13 项原始反馈、16 张原图已登记。总控为 Claude，[派单、验收记录与启动词](../dispatch/phase-3.5/README.md)。署名按实际执行者，规则见 [HANDOFF_PROTOCOL §2 第 5 条](../dispatch/HANDOFF_PROTOCOL.md)；历史旧号见[对照表](../dispatch/mvp-revision/commit-sha-map.csv)。
+
+| 单元 | 内容 | 执行者 | 状态 |
+| --- | --- | --- | --- |
+| [P3.5-W0-S1](../dispatch/phase-3.5/p3.5-w0-s1-facts.md) | 车站与服务事实 | Codex | **已合入 2e0f089** |
+| [P3.5-W0-S2](../dispatch/phase-3.5/p3.5-w0-s2-references.md) | 票样、照片与官方素材 | Codex | **已合入 f0f5632** |
+| [P3.5-W0-S3](../dispatch/phase-3.5/p3.5-w0-s3-station3d.md) | 站内 3D 帧率与全屏 | Codex Sol | **已合入 6c7224d** |
+| [P3.5-W1-S2](../dispatch/phase-3.5/p3.5-w1-s2-route.md) | 地图选两端与票价分项 | Codex | **已合入 e7e3c5f** |
+| [P3.5-W1-S4](../dispatch/phase-3.5/p3.5-w1-s4-museum.md) | 票种、票面与纪念票收藏 | Claude → Gemini 4 Neon | **已合入 d9afcee** |
+| [P3.5-W1-S5](../dispatch/phase-3.5/p3.5-w1-s5-vehicles.md) | 车型识别与实拍图鉴 | Claude → Gemini 4 Neon | **已合入 9f6358c** |
+| [P3.5-W1-S3](../dispatch/phase-3.5/p3.5-w1-s3-journey.md#原窗口续做启动词r2) | 从上下车站录入乘车 | Codex | R2 在做：跨日补丁已通过，只剩一条 Atlas 旧用例要改 |
+| [P3.5-W1-S1](../dispatch/phase-3.5/p3.5-w1-s1-map.md) | Atlas 地图与复合体 | Claude → Gemini 4 Neon | 在做：3dfad09，未回交 |
+| [P3.5-W2](../dispatch/phase-3.5/p3.5-w2-exit.md) | 全链接线与 Exit Gate 3.5 | 未派 | 等 W1-S1、W1-S3 合入后放行 |
+
+下一步：等 W1-S3 R2 和 W1-S1 地图回交，两单合入后放行 W2。当前集成线 9f6358c 全仓检查、构建通过，单测 27/27 个任务、1075 项；E2E 留给 W2 四配置回归。
 
 **Phase 3 已收官，Exit Gate 3 八项通过。** 正式 Web 已接通关西 Route、Journey、Atlas 点亮、车辆图鉴与 Ticket Museum。W2 合入 `a4166e5`，总控文档 1/1，工程 5/5。全仓单测 1037/1037，四配置 E2E 143/143，静态入口 181.6 KiB gzip。[总控八项判定](../dispatch/phase-3/README.md#exit-gate-3-总控验收2026-12-04)
 

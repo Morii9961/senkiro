@@ -399,12 +399,11 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       </div>
     <section class="panel" style="flex:1;min-width:0" id="current-dispatch" aria-labelledby="current-title">
       <div class="panel-head">
-        <div><h2 id="current-title">Phase 3.5 · 当前调度</h2><p><strong>Phase 3.5 · Web MVP 体验修订 · W1</strong>　<a href="../dispatch/mvp-revision/original.md">13 项反馈、16 张原图</a> · 验收 5/9</p>
-        <p>总控　<a href="../dispatch/phase-3.5/README.md#2026-12-06--验收-w0-s3-r1w1-s4退回-w1-s2">Claude · 原窗口续任 · 验收记录</a>　<a href="../dispatch/mvp-revision/commit-attribution.md">署名更正与新旧 SHA</a></p>
-        <p>W0 收件　<a href="../dispatch/phase-3.5/p3.5-w0-s1-facts.md">P3.5-W0-S1 车站事实 · 已合入</a>　<a href="../dispatch/phase-3.5/p3.5-w0-s2-references.md">P3.5-W0-S2 官方素材 · 已合入</a>　<a href="../dispatch/phase-3.5/p3.5-w0-s3-station3d.md">P3.5-W0-S3 站内 3D · 已合入 6c7224d</a></p>
-        <p>反馈 4 · R1 已合入　全屏只改局部路线，退出恢复原路径与焦点；新宿独立十层 p95 中位 36.755 ms，梅田正式预填 23.080 ms。合入后全仓 1061 项单测通过。</p>
-        <p>W1 · a471ffe　<a href="../dispatch/phase-3.5/p3.5-w1-s4-museum.md">S4 票册 · 已合入 d9afcee</a>　<a href="../dispatch/phase-3.5/p3.5-w1-s2-route.md">S2 规划 · 已合入 e7e3c5f</a>　<a href="../dispatch/phase-3.5/p3.5-w1-s3-journey.md#原窗口续做启动词r2">S3 录入 · R2 旧用例</a>　S1 地图 / S5 车型 · Gemini 4 Neon 续做 → P3.5-W2 正式接线与四配置回归。<a href="../dispatch/phase-3.5/README.md">查看全部派单与开工条件</a></p>
-          <svg role="img" aria-label="体验修订三波放行，两份研究与站内 3D 已验收，W1 规划与票册已合入，其余三单在制" viewBox="0 0 760 88" width="100%" style="max-width:760px">
+        <div><h2 id="current-title">Phase 3.5 · 当前调度</h2><p><strong>Phase 3.5 · Web MVP 体验修订</strong>　<a href="../dispatch/mvp-revision/original.md">13 项反馈、16 张原图</a> · 验收 6/9 · 总控 Claude</p>
+        <p>已合入 6 单　<a href="../dispatch/phase-3.5/p3.5-w0-s1-facts.md">W0-S1 车站与服务事实</a>　<a href="../dispatch/phase-3.5/p3.5-w0-s2-references.md">W0-S2 票样、照片与官方素材</a>　<a href="../dispatch/phase-3.5/p3.5-w0-s3-station3d.md">W0-S3 站内 3D 帧率与全屏</a>　<a href="../dispatch/phase-3.5/p3.5-w1-s2-route.md">W1-S2 地图选两端与票价分项</a>　<a href="../dispatch/phase-3.5/p3.5-w1-s4-museum.md">W1-S4 票种、票面与纪念票收藏</a>　<a href="../dispatch/phase-3.5/p3.5-w1-s5-vehicles.md">W1-S5 车型识别与实拍图鉴</a></p>
+        <p>未完成 3 单　<a href="../dispatch/phase-3.5/p3.5-w1-s3-journey.md#原窗口续做启动词r2">W1-S3 从上下车站录入乘车 · R2 在做：跨日补丁已通过，只剩一条 Atlas 旧用例要改</a>　<a href="../dispatch/phase-3.5/p3.5-w1-s1-map.md">W1-S1 Atlas 地图与复合体 · 在做：3dfad09，未回交</a>　<a href="../dispatch/phase-3.5/p3.5-w2-exit.md">W2 全链接线与 Exit Gate 3.5 · 等 W1-S1、W1-S3 合入后放行</a></p>
+        <p>下一步：等 W1-S3 R2 和 W1-S1 地图回交，两单合入后放行 W2。当前集成线 9f6358c 全仓检查、构建通过，单测 27/27 个任务、1075 项；E2E 留给 W2 四配置回归。<a href="../dispatch/phase-3.5/README.md">查看全部派单与验收记录</a></p>
+          <svg role="img" aria-label="体验修订三波放行，两份研究与站内 3D 已验收，W1 规划、票册、车型已合入，地图、录入与 W2 未完成" viewBox="0 0 760 88" width="100%" style="max-width:760px">
           <g stroke="var(--quiet)" stroke-width="3" fill="none"><path d="M32 34H710" stroke-dasharray="5 5"/></g>
           <g stroke-width="3"><circle cx="32" cy="34" r="7" fill="var(--amber)" stroke="var(--amber)"/><circle cx="335" cy="34" r="7" fill="var(--panel)" stroke="var(--quiet)"/><circle cx="710" cy="34" r="7" fill="var(--panel)" stroke="var(--quiet)"/></g>
           <g fill="var(--text)" font-size="15"><text x="24" y="18">W0 · 2/3 合入</text><text x="335" y="18" text-anchor="middle">W1 · 已放行</text><text x="734" y="18" text-anchor="end">W2 · 待验</text></g>
