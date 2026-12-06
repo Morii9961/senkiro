@@ -1,7 +1,7 @@
 {
   "snapshot": {
-    "hash": "c9ce98e69bbb9a93f5efb9db45a993a1c42bd2ee",
-    "date": "2026-12-06T19:39:07+08:00",
+    "hash": "7c9645badc3f6ec522eb47d8e04fb50df472eeea",
+    "date": "2026-12-06T20:47:58+08:00",
     "at": "2026-12-06T19:36:24+08:00",
     "summary": "验收 9/9，Exit Gate 3.5 通过：13 项反馈 11 项通过，#9 录入、#10 票面有条件通过；后续 F1–F3 不阻塞。",
     "path": "docs/status/project-status.json"
