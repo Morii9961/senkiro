@@ -33,14 +33,18 @@ import {
 /**
  * The root validator already reads Phase 3 links (`module=tickets`,
  * `module=atlas&view=footprint`) as the page that now owns them. This rewrites the address
- * bar to match, in place, so a copied link, Back and a refresh name the current page.
+ * bar to match, in place, so a copied link, Back and a refresh name the current page. Any
+ * other address is left exactly as typed or shared.
  */
 function CanonicalAddress() {
   const router = useRouter();
   const href = useRouterState({ select: (state) => state.location.href });
   useEffect(() => {
     const shown = router.history.location;
-    if (`${shown.pathname}${shown.search}` !== href) {
+    if (
+      migrateLegacySearch(parseSearchString(shown.search)) !== null &&
+      `${shown.pathname}${shown.search}` !== href
+    ) {
       router.history.replace(href);
     }
   }, [router, href]);
