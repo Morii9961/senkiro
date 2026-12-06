@@ -111,6 +111,11 @@ export interface AtlasSelection {
   complexId?: string;
 }
 
+export interface AtlasBasemapOptions {
+  url: string;
+  attribution: string;
+}
+
 export interface AtlasStyleOptions {
   theme: AppTheme;
   lang: Locale;
@@ -119,20 +124,35 @@ export interface AtlasStyleOptions {
   selection: AtlasSelection;
   /** Attribution text from the bundle's source records. */
   attribution: string;
+  /** Optional isolated ODbL vector basemap archive (`*-basemap.odbl.pmtiles`). */
+  basemap?: AtlasBasemapOptions | null;
 }
 
 /** Vector source ID (PMTiles); GeoJSON mode uses one source per layer name. */
 export const ATLAS_VECTOR_SOURCE = 'sk-rail';
+export const ATLAS_BASEMAP_SOURCE = 'sk-basemap';
 
 export function absoluteTileUrl(url: string, base: string): string {
   return new URL(url, base).href;
 }
 
-function sources(source: AtlasSource, attribution: string): Record<string, SourceSpecification> {
+function sources(
+  source: AtlasSource,
+  attribution: string,
+  basemap?: AtlasBasemapOptions | null,
+): Record<string, SourceSpecification> {
   if (source.kind === 'pmtiles') {
-    return {
+    const out: Record<string, SourceSpecification> = {
       [ATLAS_VECTOR_SOURCE]: { type: 'vector', url: `pmtiles://${source.url}`, attribution },
     };
+    if (basemap !== undefined && basemap !== null) {
+      out[ATLAS_BASEMAP_SOURCE] = {
+        type: 'vector',
+        url: `pmtiles://${basemap.url}`,
+        attribution: basemap.attribution,
+      };
+    }
+    return out;
   }
   const out: Record<string, SourceSpecification> = {};
   for (const [i, layer] of ATLAS_LAYERS.entries()) {
@@ -359,8 +379,163 @@ function complexLabel(lang: Locale, palette: AtlasPalette): ExpressionSpecificat
   return ['format', ...parts] as ExpressionSpecification;
 }
 
+interface BasemapPalette {
+  waterFill: string;
+  waterLine: string;
+  coastline: string;
+  roadMajor: string;
+  roadPrimary: string;
+  roadSecondary: string;
+  placeText: string;
+}
+
+const BASEMAP_PALETTES: Readonly<Record<AppTheme, BasemapPalette>> = {
+  light: {
+    waterFill: '#e1e8ec',
+    waterLine: '#cfdde4',
+    coastline: '#c2d0d8',
+    roadMajor: '#dfd9ce',
+    roadPrimary: '#e6e1d7',
+    roadSecondary: '#ece8df',
+    placeText: '#7a828e',
+  },
+  dark: {
+    waterFill: '#1e2530',
+    waterLine: '#26303d',
+    coastline: '#303c4c',
+    roadMajor: '#262d37',
+    roadPrimary: '#222831',
+    roadSecondary: '#1e242c',
+    placeText: '#6f7886',
+  },
+};
+
+export const BASEMAP_LAYER_IDS = [
+  'sk-basemap-water-poly',
+  'sk-basemap-waterway',
+  'sk-basemap-coastline',
+  'sk-basemap-road-secondary',
+  'sk-basemap-road-primary',
+  'sk-basemap-road-major',
+  'sk-basemap-place-label',
+] as const;
+
+function basemapLayers(theme: AppTheme, lang: Locale, palette: AtlasPalette): LayerSpecification[] {
+  const bm = BASEMAP_PALETTES[theme];
+  return [
+    {
+      id: 'sk-basemap-water-poly',
+      type: 'fill',
+      source: ATLAS_BASEMAP_SOURCE,
+      'source-layer': 'water_polygons',
+      minzoom: 8,
+      paint: { 'fill-color': bm.waterFill, 'fill-opacity': 0.85 },
+    },
+    {
+      id: 'sk-basemap-waterway',
+      type: 'line',
+      source: ATLAS_BASEMAP_SOURCE,
+      'source-layer': 'waterways',
+      minzoom: 9,
+      layout: { 'line-cap': 'round', 'line-join': 'round' },
+      paint: {
+        'line-color': bm.waterLine,
+        'line-width': byZoom([
+          [9, 0.8],
+          [12, 1.8],
+          [15, 3],
+        ]),
+      },
+    },
+    {
+      id: 'sk-basemap-coastline',
+      type: 'line',
+      source: ATLAS_BASEMAP_SOURCE,
+      'source-layer': 'coastline',
+      minzoom: 6,
+      layout: { 'line-cap': 'round', 'line-join': 'round' },
+      paint: {
+        'line-color': bm.coastline,
+        'line-width': byZoom([
+          [6, 0.8],
+          [12, 1.4],
+        ]),
+      },
+    },
+    {
+      id: 'sk-basemap-road-secondary',
+      type: 'line',
+      source: ATLAS_BASEMAP_SOURCE,
+      'source-layer': 'roads',
+      minzoom: 12,
+      filter: ['==', ['get', 'road_class'], 'secondary'],
+      layout: { 'line-cap': 'round', 'line-join': 'round' },
+      paint: {
+        'line-color': bm.roadSecondary,
+        'line-width': byZoom([
+          [12, 0.8],
+          [15, 2.2],
+        ]),
+      },
+    },
+    {
+      id: 'sk-basemap-road-primary',
+      type: 'line',
+      source: ATLAS_BASEMAP_SOURCE,
+      'source-layer': 'roads',
+      minzoom: 9,
+      filter: ['==', ['get', 'road_class'], 'primary'],
+      layout: { 'line-cap': 'round', 'line-join': 'round' },
+      paint: {
+        'line-color': bm.roadPrimary,
+        'line-width': byZoom([
+          [9, 0.7],
+          [12, 1.4],
+          [15, 3],
+        ]),
+      },
+    },
+    {
+      id: 'sk-basemap-road-major',
+      type: 'line',
+      source: ATLAS_BASEMAP_SOURCE,
+      'source-layer': 'roads',
+      minzoom: 7,
+      filter: ['in', ['get', 'road_class'], ['literal', ['motorway', 'trunk']]],
+      layout: { 'line-cap': 'round', 'line-join': 'round' },
+      paint: {
+        'line-color': bm.roadMajor,
+        'line-width': byZoom([
+          [7, 0.8],
+          [10, 1.5],
+          [14, 3.4],
+        ]),
+      },
+    },
+    {
+      id: 'sk-basemap-place-label',
+      type: 'symbol',
+      source: ATLAS_BASEMAP_SOURCE,
+      'source-layer': 'places',
+      minzoom: 8,
+      layout: {
+        'text-field': labelExpression(lang),
+        'text-font': ATLAS_FONT_STACK,
+        'text-size': ['match', ['get', 'place_class'], 'city', 12, 'town', 10.5, 9.5],
+        'text-optional': true,
+        'text-padding': 8,
+      },
+      paint: {
+        'text-color': bm.placeText,
+        'text-halo-color': palette.canvas,
+        'text-halo-width': 1.2,
+      },
+    },
+  ];
+}
+
 export function buildAtlasStyle(options: AtlasStyleOptions): StyleSpecification {
-  const { theme, lang, source, hiddenOperatorIds, selection, attribution } = options;
+  const { theme, lang, source, hiddenOperatorIds, selection, attribution, basemap } = options;
   const palette = ATLAS_PALETTES[theme];
   const visible = operatorVisible(hiddenOperatorIds);
   const lineSelected = selection.lineId === undefined ? null : onLineExpression(selection.lineId);
@@ -385,6 +560,9 @@ export function buildAtlasStyle(options: AtlasStyleOptions): StyleSpecification 
 
   const layers: LayerSpecification[] = [
     { id: 'sk-background', type: 'background', paint: { 'background-color': palette.canvas } },
+    ...(source.kind === 'pmtiles' && basemap !== undefined && basemap !== null
+      ? basemapLayers(theme, lang, palette)
+      : []),
     {
       id: 'sk-rail-selected-halo',
       type: 'line',
@@ -649,7 +827,7 @@ export function buildAtlasStyle(options: AtlasStyleOptions): StyleSpecification 
   return {
     version: 8,
     name: 'SENKIRO Atlas',
-    sources: sources(source, attribution),
+    sources: sources(source, attribution, basemap),
     layers,
   };
 }

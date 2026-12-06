@@ -279,6 +279,29 @@ describe('offline MapLibre style', () => {
       | undefined;
     expect(lineLabelLayer?.layout?.['symbol-placement']).toBe('line');
     expect(JSON.stringify(lineLabelLayer?.layout?.['text-field'])).toContain('line_code');
+
+    const withBasemap = buildAtlasStyle({
+      theme: 'light',
+      lang: 'zh-CN',
+      source: { kind: 'pmtiles', url: 'http://127.0.0.1/tiles/kansai-rail.pmtiles' },
+      hiddenOperatorIds: [],
+      selection: {},
+      attribution: 'x',
+      basemap: {
+        url: 'http://127.0.0.1/assets/kansai-basemap.odbl.pmtiles',
+        attribution: '© OpenStreetMap contributors',
+      },
+    });
+    expect(withBasemap.sources['sk-basemap']).toEqual({
+      type: 'vector',
+      url: 'pmtiles://http://127.0.0.1/assets/kansai-basemap.odbl.pmtiles',
+      attribution: '© OpenStreetMap contributors',
+    });
+    const bmIds = withBasemap.layers.map((l) => l.id);
+    expect(bmIds.indexOf('sk-basemap-road-secondary')).toBeLessThan(bmIds.indexOf('sk-rail'));
+    expect(bmIds.indexOf('sk-basemap-place-label')).toBeLessThan(
+      bmIds.indexOf('sk-rail-line-label'),
+    );
   });
 
   it('offsets parallel lines by corridor_slot and draws shinkansen as a dashed double line', () => {

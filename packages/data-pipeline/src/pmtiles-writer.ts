@@ -26,7 +26,8 @@ export interface GeoJsonFeature {
   properties: Record<string, MvtPropertyValue | null | undefined>;
   geometry:
     | { type: 'Point'; coordinates: readonly [number, number] }
-    | { type: 'LineString'; coordinates: ReadonlyArray<readonly [number, number]> };
+    | { type: 'LineString'; coordinates: ReadonlyArray<readonly [number, number]> }
+    | { type: 'Polygon'; coordinates: ReadonlyArray<ReadonlyArray<readonly [number, number]>> };
 }
 
 export interface GeoJsonFeatureCollection {

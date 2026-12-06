@@ -8,6 +8,8 @@
  * a region switch flies the camera to the new region while the data source is swapped.
  */
 import type { AppRegion, AppTheme, Locale } from '@senkiro/contracts';
+import kansaiBasemapUrl from '@senkiro/data-kansai/tiles/kansai-basemap.odbl.pmtiles?url';
+import kantoBasemapUrl from '@senkiro/data-kansai/tiles/kanto-basemap.odbl.pmtiles?url';
 import maplibregl from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { Protocol } from 'pmtiles';
@@ -21,13 +23,20 @@ import { ATLAS_EXTRA_MESSAGES } from './atlas-messages.ts';
 import { type AtlasHit, type AtlasPick, resolveHits } from './atlas-pick.ts';
 import type { AtlasMapStatus, AtlasPendingChoice } from './atlas-store.ts';
 import {
+  ATLAS_BASEMAP_SOURCE,
   ATLAS_CJK_FONT_FAMILIES,
   ATLAS_CLICK_LAYERS,
   type AtlasSelection,
   type AtlasSource,
   absoluteTileUrl,
+  BASEMAP_LAYER_IDS,
   buildAtlasStyle,
 } from './atlas-style.ts';
+
+const BASEMAP_URLS: Readonly<Record<AppRegion, string>> = {
+  kansai: kansaiBasemapUrl,
+  kanto: kantoBasemapUrl,
+};
 
 export interface AtlasMapViewProps {
   /** `null` while the region's bundle is loading or unavailable: the map stays, empty. */
@@ -120,6 +129,17 @@ export default function AtlasMapView({
     [bundle],
   );
 
+  const basemap = useMemo(
+    () =>
+      source.kind === 'pmtiles'
+        ? {
+            url: absoluteTileUrl(BASEMAP_URLS[region], document.baseURI),
+            attribution: '© OpenStreetMap contributors',
+          }
+        : null,
+    [source.kind, region],
+  );
+
   const { lineId, stationId, complexId } = selection;
   const style = useMemo(
     () =>
@@ -134,8 +154,9 @@ export default function AtlasMapView({
           ...(complexId === undefined ? {} : { complexId }),
         },
         attribution,
+        basemap,
       }),
-    [theme, lang, source, hiddenOperatorIds, lineId, stationId, complexId, attribution],
+    [theme, lang, source, hiddenOperatorIds, lineId, stationId, complexId, attribution, basemap],
   );
   const latestStyle = useRef(style);
   latestStyle.current = style;
@@ -207,7 +228,21 @@ export default function AtlasMapView({
     map.on('styledata', collapseAttribution);
     // A listener also stops MapLibre from logging the error to the console itself.
     map.on('error', (event) => {
-      callbacks.current.onStatus('error', errorText(event.error));
+      const sourceId = (event as { sourceId?: string }).sourceId;
+      const msg = errorText(event.error);
+      if (sourceId === ATLAS_BASEMAP_SOURCE || msg.includes('basemap.odbl.pmtiles')) {
+        // Isolate basemap errors: drop optional basemap layers/source without breaking rail.
+        for (const layerId of BASEMAP_LAYER_IDS) {
+          if (map.getLayer(layerId) !== undefined) {
+            map.removeLayer(layerId);
+          }
+        }
+        if (map.getSource(ATLAS_BASEMAP_SOURCE) !== undefined) {
+          map.removeSource(ATLAS_BASEMAP_SOURCE);
+        }
+        return;
+      }
+      callbacks.current.onStatus('error', msg);
     });
     const layersAt = (point: maplibregl.Point) => {
       const pad = 6;
