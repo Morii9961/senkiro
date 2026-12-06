@@ -334,7 +334,7 @@ it('uses a proven through handoff and rejects an otherwise identical discontinuo
   expect(haruka && findServicePaths(kansaiTrackGraph, haruka, airport, rinku, null)).toEqual([]);
 });
 
-it('rolls back on the second SQLite leg, replays a lost receipt once, and restores an edited old ride', async ({
+it('rolls back a mixed-date SQLite batch, replays a lost receipt once, and restores an edited old ride', async ({
   onTestFinished,
 }) => {
   const driver = await openNodeLocalDb();
@@ -412,10 +412,11 @@ it('rolls back on the second SQLite leg, replays a lost receipt once, and restor
   const mounted = await mount({
     line: loopLine,
     endpoints: { originStationId: loopOrigin, destinationStationId: loopDestination },
-    deps: fixtureDependencies,
+    deps: { ...fixtureDependencies, supportsMixedDates: true },
     callbacks,
   });
   const { go, back } = chooseLoop();
+  fireEvent.change(back.getByLabelText('乘车日期'), { target: { value: '2026-12-05' } });
   select(go.getByLabelText('实际乘坐服务'), 'fixture-outbound');
   select(back.getByLabelText('实际乘坐服务'), 'fixture-return');
   select(go.getByLabelText('席别与附加券'), 'fixture-reserved');
@@ -432,22 +433,8 @@ it('rolls back on the second SQLite leg, replays a lost receipt once, and restor
   await save();
   expect(failure).toBe('CONFLICT');
   expect(value(await store.exportBackup('json'))).toEqual(before);
-  const attempted = payloads[0];
-  const returnLeg = attempted?.legs[1];
-  if (!attempted || !returnLeg) {
-    throw new Error('expected a two-leg confirmation');
-  }
-  const mixed = await store.confirmRides({
-    ...attempted,
-    confirmationKey: 'mvpr-mixed-date-probe',
-    legs: [
-      attempted.legs[0],
-      { ...returnLeg, ride: { ...returnLeg.ride, travelDate: '2026-12-05' } },
-    ],
-  });
-  expect(mixed).toMatchObject({ ok: false, code: 'INVALID_INPUT' });
-  expect(value(await store.exportBackup('json'))).toEqual(before);
   expect(screen.getByRole('alert')).toBeInTheDocument();
+  expect(back.getByLabelText('乘车日期')).toHaveValue('2026-12-05');
   expect(back.getByLabelText('席别与附加券')).toHaveValue('fixture-green');
   await save();
   const written = value(await store.exportBackup('json'));
@@ -457,14 +444,17 @@ it('rolls back on the second SQLite leg, replays a lost receipt once, and restor
   expect(payloads[1]).toEqual(payloads[0]);
   expect(payloads[2]).toEqual(payloads[1]);
   const facts = value(await store.readJourney({ ...query, lineIds: [loopLine] }));
-  expect(facts.timeline).toHaveLength(2);
+  expect(facts.timeline.map(({ ride }) => ride.travelDate)).toEqual(['2026-12-05', fixtureDate]);
+  expect(payloads[0]?.travelDate).toBe(fixtureDate);
   const [goRide, backRide] = payloads[0]?.legs ?? [];
   expect(goRide?.ride).toMatchObject({
+    travelDate: fixtureDate,
     farePaidYen: 760,
     vehicleSeriesId: series223,
     externalIds: { 'senkiro:ride-entry:seat': 'fixture-reserved' },
   });
   expect(backRide?.ride).toMatchObject({
+    travelDate: '2026-12-05',
     farePaidYen: null,
     vehicleSeriesId: series281,
     externalIds: {
@@ -505,7 +495,7 @@ it('rolls back on the second SQLite leg, replays a lost receipt once, and restor
   expect(restored).toEqual({ ...old, ride: { ...old.ride, updatedAt: restored?.ride.updatedAt } });
 });
 
-it('retains per-leg dates in one payload when enabled and guards the old write contract', async () => {
+it('retains per-leg dates in one payload and respects an adapter without mixed-date support', async () => {
   const endpoints = { originStationId: loopOrigin, destinationStationId: loopDestination };
   const confirm = vi
     .fn<JourneyWriteCallbacks['confirmRides']>()

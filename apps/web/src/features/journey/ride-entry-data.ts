@@ -49,7 +49,7 @@ export interface RideEntryDependencies {
     context: RideEntryContext & { readonly product: RideEntryProduct | null },
   ) => Promise<RideEntryQuote | null>;
   readonly vehicleCandidates?: (context: RideEntryContext) => readonly RideEntryVehicleCandidate[];
-  /** Enable after the JourneyAccess implementation accepts mixed ride dates atomically. */
+  /** Set when the mounted JourneyAccess accepts mixed ride dates atomically. */
   readonly supportsMixedDates?: boolean;
 }
 
@@ -82,6 +82,7 @@ function airportPattern(reverse: boolean, allStops: boolean, ref: string): RideE
 
 // Published W0 evidence supplies this day's subset while W1-S2 and W1-S5 are in flight.
 export const baselineRideEntry: RideEntryDependencies = {
+  supportsMixedDates: true,
   stationSearchTerms: {
     [airport]: ['関西空港', 'かんさいくうこう', 'Kansai-airport', '关西机场', 'JR-S47', 'KIX'],
     [hineno]: ['日根野', 'ひねの', 'Hineno', 'JR-S45', 'JR-R45'],
