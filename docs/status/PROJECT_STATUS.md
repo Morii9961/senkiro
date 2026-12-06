@@ -16,7 +16,7 @@
 | [P3.5-W1-S5](../dispatch/phase-3.5/p3.5-w1-s5-vehicles.md) | 车型识别与实拍图鉴 | Claude → Gemini 4 Neon | **已合入 9f6358c** |
 | [P3.5-W2](../dispatch/phase-3.5/p3.5-w2-exit.md#w2-验收与-exit-gate-35总控-2026-12-06) | 全链接线与 Exit Gate 3.5 | Claude | **已合入 2e6784b** |
 
-Exit Gate 3.5 通过：13 项反馈 11 项通过，#9 录入、#10 票面有条件通过。W2 合入后全仓检查、构建通过，单测 27/27 个任务、1127 项，全量 E2E 144/144。后续 F1 票面持久化、F2 录入类型、F3 地图镜位不阻塞关卡，见[判定与后续清单](../dispatch/phase-3.5/README.md#2026-12-06--w2-合入exit-gate-35-判定)。
+Exit Gate 3.5 通过：13 项反馈 11 项通过，#9 录入、#10 票面有条件通过。W2 合入后全仓检查、构建通过，单测 27/27 个任务、1127 项，全量 E2E 144/144。F1 票面持久化已派给 Codex（[派单](../dispatch/phase-3.5/p3.5-f1-museum-face.md)），F2 录入类型、F3 地图镜位暂不派。后续清单见[判定与后续清单](../dispatch/phase-3.5/README.md#2026-12-06--w2-合入exit-gate-35-判定)。
 
 **Phase 3 已收官，Exit Gate 3 八项通过。** 正式 Web 已接通关西 Route、Journey、Atlas 点亮、车辆图鉴与 Ticket Museum。W2 合入 `a4166e5`，总控文档 1/1，工程 5/5。全仓单测 1037/1037，四配置 E2E 143/143，静态入口 181.6 KiB gzip。[总控八项判定](../dispatch/phase-3/README.md#exit-gate-3-总控验收2026-12-04)
 

@@ -302,9 +302,9 @@
   "next_actions": [
     {
       "id": "p35_f1_museum_face",
-      "title": "F1 · 票册券面持久化（CR-1 三字段）",
+      "title": "P3.5-F1 · 票册券面持久化（已派 Codex，mvpr-museum-face）",
       "priority": "P1",
-      "result": "按 W2 报告 §4 冻结方案改契约版本、加 SQLite 可空列迁移、做三种备份往返，票册标题改为“纪念票收藏册”。"
+      "result": "契约 v1.1、SQLite v2 与 v1→v2 迁移、三种备份导出 v2 并兼容导入 v1，正式票册接上持久化并改标题。派单 docs/dispatch/phase-3.5/p3.5-f1-museum-face.md。"
     },
     {
       "id": "p35_f2_f3_followups",
@@ -618,6 +618,14 @@
         "review": "52eaffb 合入（Claude 执行，9 笔只署 Claude）。CR-2 收入，CR-1 冻结待 F1 落地；13 项反馈 11 项通过，#9 #10 有条件通过。",
         "merge_sha": "2e6784b81f72369843b3d993df45dc32ea7d4b01",
         "report": "docs/dispatch/reports/mvpr-exit.md"
+      },
+      {
+        "id": "P3.5-F1",
+        "title": "票册券面持久化",
+        "status": "released",
+        "brief": "docs/dispatch/phase-3.5/p3.5-f1-museum-face.md",
+        "worktree": "E:/Workteree/SENKIRO/mvpr-museum-face",
+        "review": "2026-12-06 放行，Codex 执行；落地 CR-1 冻结三字段。"
       }
     ]
   }

@@ -282,3 +282,10 @@ Morii 决定由原 Claude 总控窗口继续，不另开总控。集成线起点
 ## 2026-12-06 · Exit Gate 3.5 发布到 main
 
 总控用 `git commit-tree` 生成双亲合并 `1cd9458`，父提交为 `main@a1a4eb6` 和集成线 `17a5100`，推送到 `origin/main`。合并树与集成线一致。集成线随后快进到 `1cd9458`，本节和指令盘的关卡信号在其后提交。根目录 `E:\SENKIRO` 仍停在 `a1a4eb6`，需要在那里执行 `git pull --ff-only`。
+
+## 2026-12-06 · F1 派单
+
+**P3.5-F1 票册券面持久化放行。** 落地 CR-1 冻结的三字段：契约升到 v1.1，SQLite 升到 v2 并写 v1→v2 迁移，三种备份都能导出 v2、导入 v1 和 v2，正式票册接上持久化，同时改掉“SENKIRO Tickets”标题。[派单与启动词](p3.5-f1-museum-face.md#独立窗口启动词总控定稿)
+- 执行者：Codex。树为 `E:\Workteree\SENKIRO\mvpr-museum-face`，分支 `feat/mvpr-museum-face`，起点是本节所在的集成线提交。
+- 总控核读时发现：本地库目前只认版本 0 和 1，没有升级路径，三种备份也只认当前版本。所以本单必须写真正的迁移，不能只改建表语句。
+- F2、F3 暂不派。
