@@ -38,13 +38,13 @@ Codex 总控确认，放行与资料校正 `626cc85`、安装记录 `961f637`、
 
 ## 放行与启动词
 
-每份派单末尾只有该窗口的启动词，包含绝对目录和分支。Morii 在对应 GUI 窗口粘贴。总控负责启动词、写区和验收。资料核查用 Terra，逐行整理与复核链接可用 Luna；工程默认 Sol。Claude 已于 2026-12-05 接任总控。总控只做调度、交接、验收、文档与 Git 管理。
+每份派单末尾只有该窗口的启动词，包含绝对目录和分支。Morii 在对应 GUI 窗口粘贴。总控负责启动词、写区和验收。资料核查用 Terra，逐行整理与复核链接可用 Luna；工程默认 Sol。总控 2026-12-06 起由新的 Claude 窗口接任，见 [交接书](P3.5-COORD-HANDOFF.md)。总控只做调度、交接、验收、文档与 Git 管理。
 
 | 波次 | 独立窗口 / 启动词 | 开工条件、交付给谁 |
 |---|---|---|
 | 0 | [P3.5-W0-S1 · 站与服务事实](p3.5-w0-s1-facts.md) | 已放行。产出供 Map、Route、Journey、Vehicles 使用的证据表。 |
 | 0 | [P3.5-W0-S2 · 券面、照片与官方素材](p3.5-w0-s2-references.md) | 已放行。逐项授权与替代交 Map、Museum、Vehicles、Route。 |
-| 0 | [P3.5-W0-S3 · 性能与全屏](p3.5-w0-s3-station3d.md) | R1 待返修。原窗口继续，见派单末尾。 |
+| 0 | [P3.5-W0-S3 · 性能与全屏](p3.5-w0-s3-station3d.md) | R1 已回交 `4202a5c`，待总控验收。 |
 | 1 | [P3.5-W1-S1 · 地图与复合体](p3.5-w1-s1-map.md) | 两份研究已合入，五单放行。 |
 | 1 | [P3.5-W1-S2 · 选站与票价](p3.5-w1-s2-route.md) | 同上；给 Journey 一份可调用的报价及适用席别示例。 |
 | 1 | [P3.5-W1-S3 · 乘车录入](p3.5-w1-s3-journey.md) | 同上；同波按已有 JourneyAccess 与注入样例开发，真实接线在 Exit 验收。 |
@@ -65,8 +65,8 @@ Codex 总控确认，放行与资料校正 `626cc85`、安装记录 `961f637`、
 | 批次 | 当前状态 | 下一次更新依据 |
 |---|---|---|
 | W0-S1 / S2 | 已合入，2/9 | 两份研究的抽验、合并提交与未测边界见下文 |
-| W0-S3 | 0c7d948 退回 R1 | [原窗口修复全屏换乘路径恢复](p3.5-w0-s3-station3d.md#原窗口返修启动词) |
-| W1-S1 至 S5 | 五树已就绪，共同起点 `a471ffe7352ff64664e348b0a02742cd4fa27baf` | map、route、journey、museum、vehicles 的离线冻结安装均退出 0。pnpm 10.33.0 各复用 201 包，零下载，安装后各树干净。按各单 S0–S5 回交。S1、S4、S5 原 Claude 窗口额度暂停，均无代码改动；S2、S3 尚无报告 |
+| W0-S3 | R1 候选 `4202a5c` READY_FOR_MERGE，待验收 | 按 [R1 表](p3.5-w0-s3-station3d.md#r1--全屏换乘路径恢复)同机重放三项生产反例 |
+| W1-S1 至 S5 | 五树已就绪，共同起点 `a471ffe7352ff64664e348b0a02742cd4fa27baf` | map、route、journey、museum、vehicles 的离线冻结安装均退出 0。pnpm 10.33.0 各复用 201 包，零下载，安装后各树干净。S2 `3b6aaad` 待验收；S3 `c9d0dba` 因跨日批次契约阻塞；S1 `b269b8b`、S4 `1cd6574`、S5 `043e3ee` 由 Claude 交 Gemini 4 Neon 续做 |
 | W2 | 等 W0-S3 和 W1 全部合入 | 建正式验收树，逐条填入 13 项结果 |
 
 首批旧树读取本集成树中的正式派单即可继续。报告保留原 mvpr 名称，标题带正式单号。总控收件后逐次追加日期、单号、候选 SHA、复跑证据、退回理由或合并 SHA，并同步两块看板。
@@ -108,3 +108,18 @@ Claude 接任 P3.5-Coord，现场以集成线 `fa5d5fc5c441961bbb04ac3a05e0bb869
 | W1-S5 vehicles | `256adde` | Claude 窗口 PAUSED_QUOTA，仅暂停报告，S0 判别表未写 | 原窗口按[启动词](p3.5-w1-s5-vehicles.md#独立窗口启动词总控定稿)末段续做 |
 
 三份暂停报告仍写旧起点 `626cc85` 和固定 Gemini 署名，续做时以本集成树启动词和 [HANDOFF_PROTOCOL](../HANDOFF_PROTOCOL.md) 为准。W0-S1、S2 树停在已合入的 `e112cb4`、`485fc86`，无需动作。W2 仍等六份工程单全部合入。
+
+## 2026-12-06 · 收件盘点与总控换手
+
+集成线 `9698b7a` 与远端一致，`origin/main@a1a4eb6` 未变。本节只盘点，不做验收判定，仍为 2/9。Morii 指定新的 Claude 窗口接任总控，启动词见 [P3.5-COORD-HANDOFF.md](P3.5-COORD-HANDOFF.md)。
+
+| 单元 | 执行者 | 候选或 HEAD | 回交状态 | 总控待办 |
+|---|---|---|---|---|
+| W0-S3 station3d | Codex Sol | `4202a5cf80dc8cc1ba4d82847e652cbdb9b8bce8` | READY_FOR_MERGE。R1 隔离全屏局部路线并恢复焦点；新宿独立十层 p95 中位 36.755 ms，最差 39.200 ms | 同机重放 R1 三项生产反例，复跑并抽验帧时 |
+| W1-S2 route | Codex | `3b6aaada39cc8287558278dd173db308c6a4d537` | READY_FOR_MERGE。地图选两端、展开票价分项，无共享契约新增字段 | 核 ownedPaths 与图 10，留意与 map 的合并顺序 |
+| W1-S3 journey | Codex | `c9d0dbae9016a0a09a64cbfb1624c453959524bc` | BLOCKED。往返跨日需改 `packages/journey-store/src/writes.ts` | 冻结跨日批次语义，单独放行契约前置补丁 |
+| W1-S1 map | Claude Opus 5.5 → Gemini 4 Neon | `b269b8b790930a7f1e6bf19af4f639f4eeae5139` | 暂停换手。KSJ 线段经站台连接，指针下全部命中可消歧 | 原窗口已交接，等 Gemini 回交 |
+| W1-S4 museum | Claude Opus 5.5 → Gemini 4 Neon | `1cd65744188f23f110af7f9fc84a37e91df90eac` | 暂停换手。券面与按券种判定区域名已做；三项契约字段待冻结 | 原窗口已交接，等 Gemini 回交 |
+| W1-S5 vehicles | Claude Opus 5.5 → Gemini 4 Neon | `043e3eefcbd6194a1e8bad96ac082ef29227b4ef` | 暂停换手。判别表、许可照片、服务候选，223/225 头型已区分 | 原窗口已交接，等 Gemini 回交 |
+
+**署名。** 已在各候选和交接提交上读取共同作者行：Codex 单元只署 Codex，Claude 单元只署 Claude，与报告一致；正式验收时还要逐笔复核。Morii 2026-12-06 要求按实际执行者署名（Codex 做的写 Codex，Gemini 做的写 Gemini），并写进全局规则，现已写入 [HANDOFF_PROTOCOL](../HANDOFF_PROTOCOL.md) §2 第 5 条的对照表。Codex 单元派单启动词里的模糊署名已改为 Codex 的具体行。S1/S4/S5 的 Gemini 回交要核对只署 Gemini 行。

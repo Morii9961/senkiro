@@ -2,11 +2,11 @@
   "schema_version": "1.1",
   "project_id": "senkiro.main",
   "project_name": "SENKIRO",
-  "snapshot_at": "2026-12-05T21:24:00+08:00",
+  "snapshot_at": "2026-12-06T11:10:10+08:00",
   "source": {
     "branch": "integration/phase-3.5",
     "base_main_sha": "a1a4eb6",
-    "integration_sha": "fa5d5fc5c441961bbb04ac3a05e0bb8693136abf",
+    "integration_sha": "9698b7a7f21f1c0a5d8a54780446de8cf0b5b599",
     "tests_rerun": false,
     "basis": [
       "已改写历史署名。262 笔 SHA 对照见 docs/dispatch/mvp-revision/commit-sha-map.csv。以下验收为旧号快照，本次未复跑工程测试。",
@@ -20,10 +20,10 @@
   },
   "reporter": {
     "agent": "claude",
-    "note": "Claude 于 2026-12-05 接任 P3.5-Coord。接班核对见 docs/dispatch/phase-3.5/README.md 末节，八树无新候选。"
+    "note": "2026-12-06 总控换由新的 Claude 窗口接任，交接书 docs/dispatch/phase-3.5/P3.5-COORD-HANDOFF.md。收件盘点见 README 末节。"
   },
   "stage": "phase_3_5_wave_1",
-  "summary": "W0 两份研究已合入，W1 五树已自 a471ffe 完成离线冻结安装。W0-S3 候选 0c7d948 退回 R1，待修全屏退出后的换乘路径与无台阶模式。W2 等待。已验收 2/9。 W1-S1/S4/S5 额度暂停待续，S2/S3 尚无报告。",
+  "summary": "W0 两份研究已合入，W1 五树已自 a471ffe 完成离线冻结安装。W0-S3 R1 候选 4202a5c 与 W1-S2 候选 3b6aaad 待验收，W1-S3 契约阻塞，W1-S1/S4/S5 转 Gemini 4 Neon。W2 等待。已验收 2/9。",
   "overall_progress": null,
   "milestones": [
     {
@@ -535,44 +535,50 @@
       {
         "id": "P3.5-W0-S3",
         "title": "站内 3D 性能与全屏",
-        "status": "changes_requested",
+        "status": "submitted",
         "brief": "docs/dispatch/phase-3.5/p3.5-w0-s3-station3d.md",
-        "candidate_sha": "0c7d948e25ae5ef22aa95f64deeded0a0940b251",
-        "review": "W0-S3 候选 0c7d948 退回 R1，待修全屏退出后的换乘路径与无台阶模式。W2 等待。梅田侧栏 p95 中位 24.545 ms，最差 26.920 ms。新宿独立预览 p95 47.3–52.2 ms 超过 40 ms。"
+        "candidate_sha": "4202a5cf80dc8cc1ba4d82847e652cbdb9b8bce8",
+        "review": "R1 候选 4202a5c READY_FOR_MERGE，待总控验收；原窗口自测新宿独立十层 p95 中位 36.755 ms。前一候选 0c7d948 曾退回 R1。W2 等待。梅田侧栏 p95 中位 24.545 ms，最差 26.920 ms。新宿独立预览 p95 47.3–52.2 ms 超过 40 ms。"
       },
       {
         "id": "P3.5-W1-S1",
         "title": "Atlas 地图与复合体",
-        "status": "paused_quota",
+        "status": "handoff",
         "brief": "docs/dispatch/phase-3.5/p3.5-w1-s1-map.md",
-        "head_sha": "a471ffe7352ff64664e348b0a02742cd4fa27baf",
-        "review": "暂停报告在工作树内未提交，无代码改动。"
+        "head_sha": "b269b8b790930a7f1e6bf19af4f639f4eeae5139",
+        "review": "Claude Opus 5.5 交 Gemini 4 Neon 续做。"
       },
       {
         "id": "P3.5-W1-S2",
         "title": "地图端点、规划与报价",
-        "status": "released",
-        "brief": "docs/dispatch/phase-3.5/p3.5-w1-s2-route.md"
+        "status": "submitted",
+        "brief": "docs/dispatch/phase-3.5/p3.5-w1-s2-route.md",
+        "candidate_sha": "3b6aaada39cc8287558278dd173db308c6a4d537",
+        "review": "READY_FOR_MERGE，待总控验收。"
       },
       {
         "id": "P3.5-W1-S3",
         "title": "个人乘车录入",
-        "status": "released",
-        "brief": "docs/dispatch/phase-3.5/p3.5-w1-s3-journey.md"
+        "status": "blocked",
+        "brief": "docs/dispatch/phase-3.5/p3.5-w1-s3-journey.md",
+        "head_sha": "c9d0dbae9016a0a09a64cbfb1624c453959524bc",
+        "review": "往返跨日批次需 journey-store 契约前置补丁。"
       },
       {
         "id": "P3.5-W1-S4",
         "title": "票种与纪念票收藏",
-        "status": "paused_quota",
+        "status": "handoff",
         "brief": "docs/dispatch/phase-3.5/p3.5-w1-s4-museum.md",
-        "head_sha": "9a3af95347c6396adb324f8caa22f508839dea27"
+        "head_sha": "1cd65744188f23f110af7f9fc84a37e91df90eac",
+        "review": "Claude Opus 5.5 交 Gemini 4 Neon 续做；三项契约字段待冻结。"
       },
       {
         "id": "P3.5-W1-S5",
         "title": "车型识别与实拍图鉴",
-        "status": "paused_quota",
+        "status": "handoff",
         "brief": "docs/dispatch/phase-3.5/p3.5-w1-s5-vehicles.md",
-        "head_sha": "256addec334554f08640fe7134e48a423d963fc5"
+        "head_sha": "043e3eefcbd6194a1e8bad96ac082ef29227b4ef",
+        "review": "Claude Opus 5.5 交 Gemini 4 Neon 续做。"
       },
       {
         "id": "P3.5-W2",
