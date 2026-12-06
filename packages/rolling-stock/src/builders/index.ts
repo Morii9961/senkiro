@@ -1,6 +1,7 @@
 import { BoxGeometry, Group } from 'three';
 import { getRollingStockById } from '../catalog.ts';
 import type { LodLevel, RollingStockCatalogItem } from '../types.ts';
+import { addJr223Face, addJr225Face, addKeihan8000Face, type FaceFrame } from './faces.ts';
 import {
   addBogies,
   addDoorsAndWindows,
@@ -85,6 +86,9 @@ function buildCommuterOrSubwayBody(
     continuousWindows?: boolean;
     doorsPerSide?: number;
     streamlinedHvac?: boolean;
+    /** `custom`: skip the generic cab face so a series-specific face can be added. */
+    face?: 'generic' | 'custom';
+    belts?: boolean;
   },
 ): Group {
   const group = new Group();
@@ -147,6 +151,67 @@ function buildCommuterOrSubwayBody(
 
   // Side livery stripes
   const stripeLen = options.lengthM - 1.4;
+  const belts = options.belts ?? true;
+  if (belts) {
+    addSideBelts(group, item, options, stripeLen, halfW, materials);
+  }
+
+  if ((options.face ?? 'generic') === 'generic') {
+    addGenericCabFace(group, lod, options, halfL, halfW, materials);
+  }
+
+  addDoorsAndWindows(group, lod, {
+    xStart: -halfL + 0.4,
+    xEnd: halfL - 1.6,
+    halfWidth: halfW,
+    floorY: options.floorY,
+    windowY: options.floorY + 1.56,
+    windowHeight: 0.76,
+    doorsPerSide: options.doorsPerSide ?? item.dimensionsMm.doorsPerSide ?? 3,
+    doorHeight: 1.86,
+    doorWidth: 1.25,
+    materials,
+    continuousWindowBand: options.continuousWindows ?? false,
+  });
+
+  addBogies(group, lod, {
+    bogieCentersX: [-(halfL - 3.1), halfL - 3.1],
+    trackGaugeM: (item.dimensionsMm.trackGaugeMm ?? 1067) / 1000,
+    yBase: 0,
+    wheelRadius: 0.43,
+    materials,
+  });
+
+  addRoofEquipment(group, lod, {
+    xCenter: -0.5,
+    roofTopY: options.bodyTopY + 0.26,
+    hasPantograph: item.hasPantograph,
+    pantographX: -(halfL - 2.6),
+    streamlinedHvac: options.streamlinedHvac ?? false,
+    materials,
+  });
+
+  return group;
+}
+
+interface CommuterOptions {
+  lengthM: number;
+  widthM: number;
+  floorY: number;
+  bodyTopY: number;
+  cabSlopeM: number;
+  highHeadlight?: boolean;
+  gangwayFrame?: boolean;
+}
+
+function addSideBelts(
+  group: Group,
+  item: RollingStockCatalogItem,
+  options: CommuterOptions,
+  stripeLen: number,
+  halfW: number,
+  materials: MaterialBank,
+): void {
   addSymmetricStripe(
     group,
     'BeltPrimary',
@@ -169,8 +234,16 @@ function buildCommuterOrSubwayBody(
       materials.accentSecondary,
     );
   }
+}
 
-  // Cab front face & windscreen
+function addGenericCabFace(
+  group: Group,
+  lod: LodLevel,
+  options: CommuterOptions,
+  halfL: number,
+  halfW: number,
+  materials: MaterialBank,
+): void {
   const frontX = halfL - 0.04;
   const tilt = -Math.atan2(options.cabSlopeM, 2.2);
   const cabMaskGeo = new BoxGeometry(0.14, 1.85, halfW * 1.72);
@@ -216,39 +289,6 @@ function buildCommuterOrSubwayBody(
     lod,
     tilt,
   );
-
-  addDoorsAndWindows(group, lod, {
-    xStart: -halfL + 0.4,
-    xEnd: halfL - 1.6,
-    halfWidth: halfW,
-    floorY: options.floorY,
-    windowY: options.floorY + 1.56,
-    windowHeight: 0.76,
-    doorsPerSide: options.doorsPerSide ?? item.dimensionsMm.doorsPerSide ?? 3,
-    doorHeight: 1.86,
-    doorWidth: 1.25,
-    materials,
-    continuousWindowBand: options.continuousWindows ?? false,
-  });
-
-  addBogies(group, lod, {
-    bogieCentersX: [-(halfL - 3.1), halfL - 3.1],
-    trackGaugeM: (item.dimensionsMm.trackGaugeMm ?? 1067) / 1000,
-    yBase: 0,
-    wheelRadius: 0.43,
-    materials,
-  });
-
-  addRoofEquipment(group, lod, {
-    xCenter: -0.5,
-    roofTopY: options.bodyTopY + 0.26,
-    hasPantograph: item.hasPantograph,
-    pantographX: -(halfL - 2.6),
-    streamlinedHvac: options.streamlinedHvac ?? false,
-    materials,
-  });
-
-  return group;
 }
 
 function buildJr281Haruka(item: RollingStockCatalogItem, lod: LodLevel): Group {
@@ -272,26 +312,23 @@ function buildJr281Haruka(item: RollingStockCatalogItem, lod: LodLevel): Group {
     [0, 0, 0],
   );
 
-  // Deep navy roof cap & lower skirt band characteristic of Haruka 281
-  const roofCap = new BoxGeometry(16.6, 0.18, 2.55);
-  addPart(group, 'NavyRoofStripe', roofCap, materials.accentPrimary, [-1.9, 3.55, 0]);
+  // Photo VEH-281-01 (2016 livery): navy lower edge and split navy front skirt; no gold line.
   addSymmetricStripe(group, 'NavySkirt', -1.2, 17.6, 1.16, 0.38, 1.46, materials.accentPrimary);
-  addSymmetricStripe(
-    group,
-    'GoldPinstripe',
-    -1.2,
-    17.6,
-    1.42,
-    0.08,
-    1.46,
-    materials.accentSecondary,
-  );
+  for (const side of [-1, 1]) {
+    addPart(
+      group,
+      `NavyFrontSkirt_${side}`,
+      new BoxGeometry(0.7, 0.5, 0.95),
+      materials.accentPrimary,
+      [10.05, 0.82, side * 0.62],
+    );
+  }
 
-  // Wraparound smoked windscreen flush-fitted +3.5cm proud on the nose slope (no protruding side corners)
+  // Wide dark wraparound windscreen on the rounded nose
   const visorStations: HullStation[] = [
-    { x: 6.45, halfWidth: 1.24, yBottom: 2.45, yTop: 3.31, roofCrown: 0.27, cheekSlope: 0.25 },
-    { x: 8.45, halfWidth: 1.12, yBottom: 2.15, yTop: 3.09, roofCrown: 0.25, cheekSlope: 0.25 },
-    { x: 9.45, halfWidth: 0.92, yBottom: 1.95, yTop: 2.66, roofCrown: 0.19, cheekSlope: 0.22 },
+    { x: 6.45, halfWidth: 1.26, yBottom: 2.4, yTop: 3.31, roofCrown: 0.27, cheekSlope: 0.25 },
+    { x: 8.45, halfWidth: 1.14, yBottom: 2.08, yTop: 3.09, roofCrown: 0.25, cheekSlope: 0.25 },
+    { x: 9.6, halfWidth: 0.96, yBottom: 1.86, yTop: 2.62, roofCrown: 0.19, cheekSlope: 0.22 },
   ];
   addPart(
     group,
@@ -300,7 +337,48 @@ function buildJr281Haruka(item: RollingStockCatalogItem, lod: LodLevel): Group {
     materials.glass,
     [0, 0, 0],
   );
-  addCabLamps(group, 10.05, 1.44, 1.28, 0.64, materials, lod, -0.32);
+  // Navy cap over the cab, wrapping the top of the windscreen
+  const capStations: HullStation[] = [
+    { x: 5.6, halfWidth: 1.5, yBottom: 3.12, yTop: 3.38, roofCrown: 0.31, cheekSlope: 0.25 },
+    { x: 8.2, halfWidth: 1.44, yBottom: 2.92, yTop: 3.16, roofCrown: 0.27, cheekSlope: 0.25 },
+    { x: 9.3, halfWidth: 1.24, yBottom: 2.62, yTop: 2.86, roofCrown: 0.22, cheekSlope: 0.22 },
+  ];
+  addPart(
+    group,
+    'HarukaNavyCap',
+    createLoftedHullGeometry(capStations, detailed),
+    materials.accentPrimary,
+    [0, 0, 0],
+  );
+  // White centre gangway door splitting the windscreen and running down the nose
+  addPart(
+    group,
+    'HarukaCentreDoor',
+    new BoxGeometry(3.2, 0.12, 0.46),
+    materials.body,
+    [8.15, 2.86, 0],
+    [0, 0, -0.27],
+  );
+  addPart(
+    group,
+    'HarukaCentreDoorLower',
+    new BoxGeometry(0.12, 1.1, 0.46),
+    materials.body,
+    [10.0, 1.95, 0],
+    [0, 0, -0.45],
+  );
+  if (lod !== 'low') {
+    for (const side of [-1, 1]) {
+      addPart(
+        group,
+        `HarukaLamp_${side}`,
+        new BoxGeometry(0.08, 0.17, 0.4),
+        materials.headlight,
+        [10.22, 1.62, side * 0.7],
+        [0, 0, -0.4],
+      );
+    }
+  }
 
   addDoorsAndWindows(group, lod, {
     xStart: -9.8,
@@ -590,30 +668,30 @@ export function buildVehicleModel(
   let group: Group;
   switch (seriesId) {
     case 'sk:vehicle:jp:jr-west-223':
+    case 'sk:vehicle:jp:jr-west-225': {
+      // Same 20 m three-door body; the cab faces differ (see identification.ts).
+      const body = { lengthM: 20, widthM: 2.95, floorY: 0.96, bodyTopY: 3.36 };
       group = buildCommuterOrSubwayBody(item, lod, {
-        lengthM: 20,
-        widthM: 2.95,
-        floorY: 0.96,
-        bodyTopY: 3.36,
-        cabSlopeM: 0.32,
-        gangwayFrame: true,
+        ...body,
+        cabSlopeM: 0.12,
         metallicBody: true,
         doorsPerSide: 3,
+        face: 'custom',
       });
+      const frame: FaceFrame = {
+        frontX: body.lengthM / 2,
+        floorY: body.floorY,
+        topY: body.bodyTopY,
+        halfWidth: (body.widthM / 2) * 0.9,
+      };
+      const faceMaterials = createMaterialBank({ ...item.livery, metallicBody: true });
+      if (seriesId === 'sk:vehicle:jp:jr-west-223') {
+        addJr223Face(group, lod, frame, faceMaterials);
+      } else {
+        addJr225Face(group, lod, frame, faceMaterials);
+      }
       break;
-    case 'sk:vehicle:jp:jr-west-225':
-      group = buildCommuterOrSubwayBody(item, lod, {
-        lengthM: 20,
-        widthM: 2.95,
-        floorY: 0.96,
-        bodyTopY: 3.36,
-        cabSlopeM: 0.58,
-        highHeadlight: true,
-        gangwayFrame: true,
-        metallicBody: true,
-        doorsPerSide: 3,
-      });
-      break;
+    }
     case 'sk:vehicle:jp:jr-west-281':
       group = buildJr281Haruka(item, lod);
       break;
@@ -623,12 +701,19 @@ export function buildVehicleModel(
         widthM: 2.78,
         floorY: 0.95,
         bodyTopY: 3.34,
-        cabSlopeM: 0.24,
+        cabSlopeM: 0.1,
         twoToneSplitY: 2.02,
-        gangwayFrame: true,
         continuousWindows: true,
         doorsPerSide: 2,
+        face: 'custom',
+        belts: false,
       });
+      addKeihan8000Face(
+        group,
+        lod,
+        { frontX: 18.7 / 2, floorY: 0.95, topY: 3.34, halfWidth: (2.78 / 2) * 0.9 },
+        createMaterialBank(item.livery),
+      );
       break;
     case 'sk:vehicle:jp:kintetsu-80000':
       group = buildKintetsu80000Hinotori(item, lod);
