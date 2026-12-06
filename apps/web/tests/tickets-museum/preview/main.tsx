@@ -3,8 +3,20 @@ import '@senkiro/ui-kit/base.css';
 import type { AppTheme, CommemorativeTemplateId, Locale, SkId } from '@senkiro/contracts';
 import { StrictMode, useEffect, useMemo, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { TicketMuseum, type TicketMuseumView } from '../../../src/features/tickets-museum/index.ts';
-import { createFixtureTicketAccess, FIXTURE_QUERY } from '../fixture-access.ts';
+import {
+  type CollectAddOnChoice,
+  type CollectBaseChoice,
+  TicketMuseum,
+  type TicketMuseumView,
+} from '../../../src/features/tickets-museum/index.ts';
+import {
+  createFixtureFaceStore,
+  createFixtureTicketAccess,
+  FIXTURE_QUERY,
+  fixtureStationLabel,
+  resolveFixtureCityZoneEvidence,
+  resolveFixtureFaceContext,
+} from '../fixture-access.ts';
 
 function readInitialParams() {
   const params = new URLSearchParams(window.location.search);
@@ -23,14 +35,27 @@ function readInitialParams() {
       ? rawTemplate
       : undefined;
   const empty = params.get('empty') === '1';
-  return { theme, lang, view, ticket, template, empty } as const;
+  const faces = params.get('faces') !== '0';
+  const rawBase = params.get('base');
+  const base: CollectBaseChoice | undefined =
+    rawBase === 'legacy' || rawBase === 'jr-fare' || rawBase === 'private-fare'
+      ? rawBase
+      : undefined;
+  const rawAddon = params.get('addon');
+  const addon: CollectAddOnChoice | undefined =
+    rawAddon === 'none' ||
+    rawAddon === 'jr-ltd-exp-unreserved' ||
+    rawAddon === 'jr-ltd-exp-reserved'
+      ? rawAddon
+      : undefined;
+  return { theme, lang, view, ticket, template, empty, faces, base, addon } as const;
 }
 
 const FIXTURE_DISCLOSURE: Readonly<Record<Locale, string>> = {
   'zh-CN':
-    '测试预览入口 · 以下乘车记录与统计数值为 P3-S2 测试夹具数据（站名采用真实关西站名，非持久化生产库）',
-  ja: 'テスト用プレビュー入口 · 以下の乗車記録・統計値は P3-S2 テストフィクスチャです（実在の関西駅名を使用・永続DB未接続）',
-  en: 'TEST PREVIEW HARNESS · Rides & snapshot stats below are P3-S2 test fixture data using verified Kansai station names (not production SQLite).',
+    '测试预览入口 · 以下乘车记录、556.4 km 区域名证据与票种内存存储为 P3.5-W1-S4 测试夹具数据（站名采用真实关西站名，非持久化生产库）',
+  ja: 'テスト用プレビュー入口 · 以下の乗車記録・556.4 km 区域判定証拠・券種メモリストアは P3.5-W1-S4 テストフィクスチャです（実在の関西駅名を使用・永続DB未接続）',
+  en: 'TEST PREVIEW HARNESS · Rides, 556.4 km zone evidence & in-memory face store below are P3.5-W1-S4 test fixture data using verified Kansai station names (not production SQLite).',
 };
 
 function PreviewApp() {
@@ -40,6 +65,10 @@ function PreviewApp() {
   const access = useMemo(
     () => createFixtureTicketAccess({ empty: initial.empty }),
     [initial.empty],
+  );
+  const faceStore = useMemo(
+    () => (initial.faces ? createFixtureFaceStore({ empty: initial.empty }) : undefined),
+    [initial.faces, initial.empty],
   );
 
   useEffect(() => {
@@ -121,6 +150,12 @@ function PreviewApp() {
         theme={theme}
         fixtureNotice={FIXTURE_DISCLOSURE[lang]}
         initialView={initial.view}
+        resolveCityZoneEvidence={resolveFixtureCityZoneEvidence}
+        resolveFaceContext={resolveFixtureFaceContext}
+        stationLabel={(id) => fixtureStationLabel(id, lang)}
+        {...(faceStore ? { faceStore } : {})}
+        {...(initial.base ? { initialCollectBase: initial.base } : {})}
+        {...(initial.addon ? { initialCollectAddOn: initial.addon } : {})}
         {...(initial.ticket ? { initialTicketId: initial.ticket as SkId<'ticket'> } : {})}
         {...(initial.template ? { initialTemplateId: initial.template } : {})}
       />
