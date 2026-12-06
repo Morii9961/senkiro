@@ -399,7 +399,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       </div>
     <section class="panel" style="flex:1;min-width:0" id="current-dispatch" aria-labelledby="current-title">
       <div class="panel-head">
-        <div><h2 id="current-title">Phase 3.5 · 当前调度</h2><p><strong>Phase 3.5 · Web MVP 体验修订</strong>　<a href="../dispatch/mvp-revision/original.md">13 项反馈、16 张原图</a> · 验收 9/9 · Exit Gate 3.5 通过 · 总控 Claude</p>
+        <div><h2 id="current-title">Phase 3.5 · 当前调度</h2><p><strong>Phase 3.5 · Web MVP 体验修订</strong>　<a href="../dispatch/mvp-revision/original.md">13 项反馈、16 张原图</a> · 验收 9/9 · Exit Gate 3.5 通过 · main@1cd9458 · 总控 Claude</p>
         <p>已合入 9 单　<a href="../dispatch/phase-3.5/p3.5-w0-s1-facts.md">W0-S1 车站与服务事实</a>　<a href="../dispatch/phase-3.5/p3.5-w0-s2-references.md">W0-S2 票样、照片与官方素材</a>　<a href="../dispatch/phase-3.5/p3.5-w0-s3-station3d.md">W0-S3 站内 3D 帧率与全屏</a>　<a href="../dispatch/phase-3.5/p3.5-w1-s1-map.md">W1-S1 Atlas 地图与复合体</a>　<a href="../dispatch/phase-3.5/p3.5-w1-s2-route.md">W1-S2 地图选两端与票价分项</a>　<a href="../dispatch/phase-3.5/p3.5-w1-s3-journey.md">W1-S3 从上下车站录入乘车</a>　<a href="../dispatch/phase-3.5/p3.5-w1-s4-museum.md">W1-S4 票种、票面与纪念票收藏</a>　<a href="../dispatch/phase-3.5/p3.5-w1-s5-vehicles.md">W1-S5 车型识别与实拍图鉴</a>　<a href="../dispatch/phase-3.5/p3.5-w2-exit.md#w2-验收与-exit-gate-35总控-2026-12-06">W2 全链接线与 Exit Gate 3.5</a></p>
         <p>Exit Gate 3.5 通过：13 项反馈 11 项通过，#9 录入、#10 票面有条件通过。W2 合入后全仓检查、构建通过，单测 27/27 个任务、1127 项，全量 E2E 144/144。后续 F1–F3 不阻塞关卡。<a href="../dispatch/phase-3.5/README.md">查看全部派单与验收记录</a></p>
           <svg role="img" aria-label="Phase 3.5 三波全部合入，Exit Gate 3.5 通过。验收 9/9" viewBox="0 0 760 88" width="100%" style="max-width:760px">
@@ -538,8 +538,8 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
   </dialog>
   <script id="atlas-data" type="application/json">{
   "snapshot": {
-    "hash": "6110d4b7a82c4551dfeb5ef3f1c04440ca4b93be",
-    "date": "2026-12-06T19:36:43+08:00",
+    "hash": "c9ce98e69bbb9a93f5efb9db45a993a1c42bd2ee",
+    "date": "2026-12-06T19:39:07+08:00",
     "at": "2026-12-06T19:36:24+08:00",
     "summary": "验收 9/9，Exit Gate 3.5 通过：13 项反馈 11 项通过，#9 录入、#10 票面有条件通过；后续 F1–F3 不阻塞。",
     "path": "docs/status/project-status.json"
@@ -568,7 +568,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
     {
       "id": "P3.5",
       "title": "Web MVP 体验修订",
-      "gate": null
+      "gate": "1cd9458bc5591765d34b401985c37d3c8d8c3f35"
     }
   ],
   "units": [
@@ -9001,14 +9001,42 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
             "insertions": 9767,
             "deletions": 2024
           }
+        },
+        {
+          "hash": "6110d4b7a82c4551dfeb5ef3f1c04440ca4b93be",
+          "parents": [
+            "2e6784b81f72369843b3d993df45dc32ea7d4b01"
+          ],
+          "date": "2026-12-06T19:36:43+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-3.5): accept P3.5-W2 and record the Exit Gate 3.5 verdicts",
+          "shortstat": {
+            "files": 8,
+            "insertions": 119,
+            "deletions": 35
+          }
+        },
+        {
+          "hash": "17a51001bf4e5ca8beb87b5b447d95bb802f4006",
+          "parents": [
+            "6110d4b7a82c4551dfeb5ef3f1c04440ca4b93be"
+          ],
+          "date": "2026-12-06T19:38:14+08:00",
+          "author": "Morii9961",
+          "subject": "docs(status): replay the workflow atlas through P3.5-W2",
+          "shortstat": {
+            "files": 2,
+            "insertions": 635,
+            "deletions": 54
+          }
         }
       ],
       "signals": [],
       "milestones": [],
       "shortstat": {
-        "files": 179,
-        "insertions": 12226,
-        "deletions": 2789
+        "files": 189,
+        "insertions": 12980,
+        "deletions": 2878
       },
       "touched": [],
       "packages": [],
@@ -10363,6 +10391,29 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
           "label": "验收合入集成线",
           "packages": [
             "web"
+          ]
+        },
+        {
+          "hash": "1cd9458bc5591765d34b401985c37d3c8d8c3f35",
+          "parents": [
+            "a1a4eb687fe0104e9a16ecd32dfc860e15aa7225",
+            "17a51001bf4e5ca8beb87b5b447d95bb802f4006"
+          ],
+          "date": "2026-12-06T19:38:26+08:00",
+          "author": "Morii9961",
+          "subject": "Merge Phase 3.5 Web MVP revision and Exit Gate 3.5 into main",
+          "kind": "gate",
+          "label": "Exit Gate 3.5 → main",
+          "packages": [
+            "web",
+            "data-kansai",
+            "data-pipeline",
+            "fare-engine",
+            "journey-store",
+            "rolling-stock",
+            "route-engine",
+            "station-3d",
+            "ticket-museum"
           ]
         }
       ],
@@ -12746,6 +12797,78 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
         "evidenceCommit": null,
         "kind": "主控验收归档"
       }
+    },
+    {
+      "hash": "6110d4b7a82c4551dfeb5ef3f1c04440ca4b93be",
+      "label": "docs(phase-3.5): accept P3.5-W2 and record the Exit Gate 3.5 verdicts",
+      "phase": "P3.5",
+      "unitId": "P3.5-Coord",
+      "date": "2026-12-06T19:36:43+08:00",
+      "workspaces": [
+        "web",
+        "contracts",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "17a51001bf4e5ca8beb87b5b447d95bb802f4006",
+      "label": "docs(status): replay the workflow atlas through P3.5-W2",
+      "phase": "P3.5",
+      "unitId": "P3.5-Coord",
+      "date": "2026-12-06T19:38:14+08:00",
+      "workspaces": [
+        "web",
+        "contracts",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "1cd9458bc5591765d34b401985c37d3c8d8c3f35",
+      "label": "Exit Gate 3.5 → main",
+      "phase": "P3.5",
+      "unitId": "P3.5-W2",
+      "date": "2026-12-06T19:38:26+08:00",
+      "workspaces": [
+        "web",
+        "contracts",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit"
+      ],
+      "validation": null
     }
   ],
   "matrix": [
@@ -12931,8 +13054,8 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
     }
   ],
   "kpis": {
-    "commits": 406,
-    "merges": 41,
+    "commits": 408,
+    "merges": 42,
     "relays": 14,
     "parallelMean": 3,
     "parallelPeak": 4

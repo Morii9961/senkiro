@@ -1,7 +1,7 @@
 {
   "snapshot": {
-    "hash": "6110d4b7a82c4551dfeb5ef3f1c04440ca4b93be",
-    "date": "2026-12-06T19:36:43+08:00",
+    "hash": "c9ce98e69bbb9a93f5efb9db45a993a1c42bd2ee",
+    "date": "2026-12-06T19:39:07+08:00",
     "at": "2026-12-06T19:36:24+08:00",
     "summary": "验收 9/9，Exit Gate 3.5 通过：13 项反馈 11 项通过，#9 录入、#10 票面有条件通过；后续 F1–F3 不阻塞。",
     "path": "docs/status/project-status.json"
@@ -30,7 +30,7 @@
     {
       "id": "P3.5",
       "title": "Web MVP 体验修订",
-      "gate": null
+      "gate": "1cd9458bc5591765d34b401985c37d3c8d8c3f35"
     }
   ],
   "units": [
@@ -8463,14 +8463,42 @@
             "insertions": 9767,
             "deletions": 2024
           }
+        },
+        {
+          "hash": "6110d4b7a82c4551dfeb5ef3f1c04440ca4b93be",
+          "parents": [
+            "2e6784b81f72369843b3d993df45dc32ea7d4b01"
+          ],
+          "date": "2026-12-06T19:36:43+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-3.5): accept P3.5-W2 and record the Exit Gate 3.5 verdicts",
+          "shortstat": {
+            "files": 8,
+            "insertions": 119,
+            "deletions": 35
+          }
+        },
+        {
+          "hash": "17a51001bf4e5ca8beb87b5b447d95bb802f4006",
+          "parents": [
+            "6110d4b7a82c4551dfeb5ef3f1c04440ca4b93be"
+          ],
+          "date": "2026-12-06T19:38:14+08:00",
+          "author": "Morii9961",
+          "subject": "docs(status): replay the workflow atlas through P3.5-W2",
+          "shortstat": {
+            "files": 2,
+            "insertions": 635,
+            "deletions": 54
+          }
         }
       ],
       "signals": [],
       "milestones": [],
       "shortstat": {
-        "files": 179,
-        "insertions": 12226,
-        "deletions": 2789
+        "files": 189,
+        "insertions": 12980,
+        "deletions": 2878
       },
       "touched": [],
       "packages": [],
@@ -9825,6 +9853,29 @@
           "label": "验收合入集成线",
           "packages": [
             "web"
+          ]
+        },
+        {
+          "hash": "1cd9458bc5591765d34b401985c37d3c8d8c3f35",
+          "parents": [
+            "a1a4eb687fe0104e9a16ecd32dfc860e15aa7225",
+            "17a51001bf4e5ca8beb87b5b447d95bb802f4006"
+          ],
+          "date": "2026-12-06T19:38:26+08:00",
+          "author": "Morii9961",
+          "subject": "Merge Phase 3.5 Web MVP revision and Exit Gate 3.5 into main",
+          "kind": "gate",
+          "label": "Exit Gate 3.5 → main",
+          "packages": [
+            "web",
+            "data-kansai",
+            "data-pipeline",
+            "fare-engine",
+            "journey-store",
+            "rolling-stock",
+            "route-engine",
+            "station-3d",
+            "ticket-museum"
           ]
         }
       ],
@@ -12208,6 +12259,78 @@
         "evidenceCommit": null,
         "kind": "主控验收归档"
       }
+    },
+    {
+      "hash": "6110d4b7a82c4551dfeb5ef3f1c04440ca4b93be",
+      "label": "docs(phase-3.5): accept P3.5-W2 and record the Exit Gate 3.5 verdicts",
+      "phase": "P3.5",
+      "unitId": "P3.5-Coord",
+      "date": "2026-12-06T19:36:43+08:00",
+      "workspaces": [
+        "web",
+        "contracts",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "17a51001bf4e5ca8beb87b5b447d95bb802f4006",
+      "label": "docs(status): replay the workflow atlas through P3.5-W2",
+      "phase": "P3.5",
+      "unitId": "P3.5-Coord",
+      "date": "2026-12-06T19:38:14+08:00",
+      "workspaces": [
+        "web",
+        "contracts",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "1cd9458bc5591765d34b401985c37d3c8d8c3f35",
+      "label": "Exit Gate 3.5 → main",
+      "phase": "P3.5",
+      "unitId": "P3.5-W2",
+      "date": "2026-12-06T19:38:26+08:00",
+      "workspaces": [
+        "web",
+        "contracts",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit"
+      ],
+      "validation": null
     }
   ],
   "matrix": [
@@ -12393,8 +12516,8 @@
     }
   ],
   "kpis": {
-    "commits": 406,
-    "merges": 41,
+    "commits": 408,
+    "merges": 42,
     "relays": 14,
     "parallelMean": 3,
     "parallelPeak": 4
