@@ -25,7 +25,7 @@ const param = (searchStr: string, key: string) => new URLSearchParams(searchStr)
 
 /** The Route dialog once its lazily loaded planner has rendered. */
 async function routeDialog(): Promise<HTMLElement> {
-  const dialog = await screen.findByRole('dialog', { name: 'SENKIRO Route' });
+  const dialog = await screen.findByRole('main', { name: 'SENKIRO Route' });
   await waitFor(() => expect(dialog.querySelector('[data-route-planner]')).not.toBeNull());
   return dialog;
 }
