@@ -14,17 +14,48 @@ import {
   Outlet,
   type RouterHistory,
   redirect,
+  useRouter,
+  useRouterState,
 } from '@tanstack/react-router';
+import { useEffect } from 'react';
 import { z } from 'zod';
 import { AppShell } from '../shell/AppShell.tsx';
 import { DocumentSync } from './DocumentSync.tsx';
 import { useMessages } from './hooks.ts';
-import { parseSearchString, parseWebSearch, stringifySearchRecord } from './search.ts';
+import { noteLegacyFareArrival } from './legacy-arrival.ts';
+import {
+  migrateLegacySearch,
+  parseSearchString,
+  parseWebSearch,
+  stringifySearchRecord,
+} from './search.ts';
+
+/**
+ * The root validator already reads Phase 3 links (`module=tickets`,
+ * `module=atlas&view=footprint`) as the page that now owns them. This rewrites the address
+ * bar to match, in place, so a copied link, Back and a refresh name the current page. Any
+ * other address is left exactly as typed or shared.
+ */
+function CanonicalAddress() {
+  const router = useRouter();
+  const href = useRouterState({ select: (state) => state.location.href });
+  useEffect(() => {
+    const shown = router.history.location;
+    if (
+      migrateLegacySearch(parseSearchString(shown.search)) !== null &&
+      `${shown.pathname}${shown.search}` !== href
+    ) {
+      router.history.replace(href);
+    }
+  }, [router, href]);
+  return null;
+}
 
 function RootLayout() {
   return (
     <>
       <DocumentSync />
+      <CanonicalAddress />
       <Outlet />
     </>
   );
@@ -52,29 +83,43 @@ const indexRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/',
   component: AppShell,
+  // `location.search` is the raw query; `CanonicalAddress` rewrites the address bar. An old
+  // fare link also leaves Route a note to open the ordinary-fare lookup with its stations.
+  beforeLoad: ({ location }) => {
+    noteLegacyFareArrival(location.search as Record<string, unknown>);
+  },
 });
 
 const moduleParam = z.enum(APP_MODULES);
 
+/** Path aliases that name a Journey view or a page that moved (P3.5-W2). */
+const PATH_ALIASES: Readonly<Record<string, Record<string, string>>> = {
+  vehicles: { module: 'journey', view: 'vehicles' },
+  'ticket-museum': { module: 'journey', view: 'museum' },
+  museum: { module: 'journey', view: 'museum' },
+  footprint: { module: 'journey', view: 'footprint' },
+  record: { module: 'journey', view: 'record' },
+  // `/tickets` itself parses as `module=tickets`; `migrateLegacySearch` then picks Route or,
+  // with `view=museum`, the Journey collection.
+  fares: { module: 'route' },
+};
+
 const moduleAliasRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '$module',
-  beforeLoad: ({ params, search }) => {
+  beforeLoad: ({ params, location }) => {
     const alias = params.module.toLowerCase();
-    const special =
-      alias === 'vehicles'
-        ? { module: 'journey', view: 'vehicles' }
-        : alias === 'ticket-museum'
-          ? { module: 'tickets', view: 'museum' }
-          : null;
+    const raw = location.search as Record<string, unknown>;
     const parsed = moduleParam.safeParse(alias);
+    const target: Record<string, unknown> = {
+      ...raw,
+      ...(parsed.success ? { module: parsed.data } : {}),
+      ...PATH_ALIASES[alias],
+    };
+    noteLegacyFareArrival(target);
     throw redirect({
       to: '/',
-      search: parseWebSearch({
-        ...search,
-        module: parsed.success ? parsed.data : search.module,
-        ...special,
-      }),
+      search: parseWebSearch(migrateLegacySearch(target) ?? target),
       replace: true,
     });
   },

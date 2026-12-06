@@ -23,7 +23,7 @@ const param = (searchStr: string, key: string) => new URLSearchParams(searchStr)
 
 async function openPlan(url = PLAN_URL) {
   const app = await renderApp(url, slots());
-  const dialog = await screen.findByRole('dialog', { name: 'SENKIRO Route' });
+  const dialog = await screen.findByRole('main', { name: 'SENKIRO Route' });
   await waitFor(() =>
     expect(dialog.querySelectorAll('article[data-itinerary-id]')).toHaveLength(4),
   );
@@ -209,6 +209,21 @@ describe('itinerary comparison', () => {
   });
 });
 
+/**
+ * P3.5-W2: an old `module=tickets` link opens Route with the ordinary-fare lookup seeded
+ * from the link; the planner below it may show its own demo note.
+ */
+async function findLegacyFares(): Promise<HTMLElement> {
+  const page = await screen.findByRole('main', { name: 'SENKIRO Route' });
+  return waitFor(() => {
+    const section = page.querySelector<HTMLElement>('[data-legacy-fares]');
+    if (section === null) {
+      throw new Error('legacy fare lookup not rendered yet');
+    }
+    return section;
+  });
+}
+
 describe('Tickets fare calculator', () => {
   it('quotes both media and abbreviates an equal fare on the old Tickets link', async () => {
     const user = userEvent.setup();
@@ -216,7 +231,7 @@ describe('Tickets fare calculator', () => {
       `/?module=tickets&from=${STATIONS.hankyuUmeda}&to=${STATIONS.kawaramachi}`,
       slots(),
     );
-    const dialog = await screen.findByRole('dialog', { name: 'SENKIRO Tickets' });
+    const dialog = await findLegacyFares();
     // The calculator is a lazy chunk: wait for it before querying.
     expect(await within(dialog).findByRole('note')).toHaveTextContent(copy.state.demoBanner);
     const total = () => dialog.querySelector('[data-tickets-calc] [data-fare-total]');
@@ -263,7 +278,7 @@ describe('Tickets fare calculator', () => {
       `/?module=tickets&from=${STATIONS.hankyuUmeda}&to=${STATIONS.kawaramachi}`,
       changed,
     );
-    const dialog = await screen.findByRole('dialog', { name: 'SENKIRO Tickets' });
+    const dialog = await findLegacyFares();
     await waitFor(() =>
       expect(
         dialog.querySelector('[data-ticket-method="ic_card"] [data-fare-total]'),
@@ -283,7 +298,7 @@ describe('Tickets fare calculator', () => {
       `/?module=tickets&from=${STATIONS.keihanYodoyabashi}&to=${STATIONS.gionShijo}`,
       slots(),
     );
-    const dialog = await screen.findByRole('dialog', { name: 'SENKIRO Tickets' });
+    const dialog = await findLegacyFares();
     await waitFor(() =>
       expect(dialog.querySelector('[data-quote-status="MISSING_DATA"]')).not.toBeNull(),
     );
@@ -293,14 +308,14 @@ describe('Tickets fare calculator', () => {
 
   it('asks for stations when the URL names an area', async () => {
     await renderApp(`/?module=tickets&from=${AREAS.umeda}&to=${STATIONS.gionShijo}`, slots());
-    const dialog = await screen.findByRole('dialog', { name: 'SENKIRO Tickets' });
+    const dialog = await findLegacyFares();
     expect(await within(dialog).findByText(copy.tickets.needStations)).toBeInTheDocument();
     expect(dialog).toHaveTextContent(copy.picker.stationOnly);
   });
 
   it('says the engine is not connected without a route service', async () => {
     await renderApp('/?module=tickets', { atlasDataSource: KANSAI_FIXTURE_PROVIDER });
-    const dialog = await screen.findByRole('dialog', { name: 'SENKIRO Tickets' });
+    const dialog = await findLegacyFares();
     await waitFor(() => expect(dialog).toHaveTextContent(copy.state.engineMissing));
   });
 });

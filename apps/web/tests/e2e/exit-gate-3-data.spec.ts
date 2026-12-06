@@ -15,9 +15,9 @@ import {
   backupFile,
   collectTicket,
   confirmRide,
+  enterRide,
   journey,
   nav,
-  openManual,
   openMissingRouteReview,
   recordRoute,
   rides,
@@ -136,13 +136,10 @@ test('outbound and return count once while the unknown-km line retains its denom
   const errors = watchErrors(page);
   const line = 'sk:line:kansai:osaka-metro-yotsubashi';
   await page.goto(`/journey?view=record&line=${line}`);
-  let composer = await openManual(page, line);
-  await composer.getByRole('checkbox').first().check();
+  await enterRide(page, line);
   await confirmRide(page);
   await page.getByRole('button', { name: journey.addManualRide, exact: true }).click();
-  composer = await openManual(page, line);
-  await composer.getByRole('button', { name: journey.composer.reverse, exact: true }).click();
-  await composer.getByRole('checkbox').first().check();
+  await enterRide(page, line, true);
   await confirmRide(page);
   await expect(rides(page)).toHaveCount(2);
   const data: JourneyBackup = JSON.parse(
@@ -154,7 +151,7 @@ test('outbound and return count once while the unknown-km line retains its denom
     'reverse',
   ]);
   expect(data.rideSegments.every(({ operatingKm }) => operatingKm === null)).toBe(true);
-  await page.getByRole('button', { name: nav.footprint, exact: true }).click();
+  await page.getByRole('link', { name: nav.footprint, exact: true }).click();
   await expect(page.locator('[data-atlas-seg-ratio]')).toContainText('1 / 10');
   await expect(page.locator('[data-atlas-km-ratio]')).toContainText(atlas.noKnownKm);
   await expect(page.locator('[data-segment-id][data-lit="true"]')).toHaveCount(1);
@@ -172,7 +169,7 @@ test('actual long station names stay distinct in all three Ticket Museum locales
   await openDetail(page, directCards(dialog).first());
   await recordRoute(page);
   await confirmRide(page);
-  await page.getByRole('button', { name: nav.museum, exact: true }).click();
+  await page.getByRole('link', { name: nav.museum, exact: true }).click();
   await collectTicket(page, 'jnr-seiji');
   for (const [lang, name] of [
     ['zh-CN', '京都站（东海道新干线）'],

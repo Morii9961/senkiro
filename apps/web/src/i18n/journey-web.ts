@@ -22,6 +22,12 @@ const copy = {
     cancel: '取消',
     restored: '已恢复旅程数据。',
     failedBackup: '备份操作未完成',
+    sectionsLabel: 'Journey 分区',
+    stationActions: '与这座车站有关的操作',
+    planFrom: '从这里出发：规划路线与票价',
+    planTo: '到这里去：规划路线与票价',
+    recordHere: '记录在这里上车的乘车 · {line}',
+    recordHereHint: '打开 Journey 的乘车录入，线路和上车站已填好；记录只保存在本机。',
   },
   ja: {
     footprint: '乗車の足あと',
@@ -46,6 +52,13 @@ const copy = {
     cancel: 'キャンセル',
     restored: '旅程データを復元しました。',
     failedBackup: 'バックアップ操作を完了できませんでした',
+    sectionsLabel: 'Journey のセクション',
+    stationActions: 'この駅でできること',
+    planFrom: 'ここから出発：経路と運賃を調べる',
+    planTo: 'ここへ行く：経路と運賃を調べる',
+    recordHere: 'この駅から乗った記録をつける · {line}',
+    recordHereHint:
+      'Journey の乗車入力を開き、路線と乗車駅を入れます。記録は端末内だけに保存されます。',
   },
   en: {
     footprint: 'Rail footprint',
@@ -70,6 +83,13 @@ const copy = {
     cancel: 'Cancel',
     restored: 'Journey data restored.',
     failedBackup: 'The backup operation could not be completed',
+    sectionsLabel: 'Journey sections',
+    stationActions: 'What you can do at this station',
+    planFrom: 'Start here: plan a route and fare',
+    planTo: 'Go here: plan a route and fare',
+    recordHere: 'Log a ride boarded here · {line}',
+    recordHereHint:
+      'Opens Journey ride entry with the line and this boarding station filled in; rides stay on this device.',
   },
 } satisfies Record<Locale, Record<string, string>>;
 

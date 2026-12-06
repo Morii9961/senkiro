@@ -63,7 +63,7 @@ for (const theme of ['light', 'dark'] as const) {
 
     await page.goto(url('journey'));
     await capture('03-dual-coverage', metric(page, 'segments'));
-    await page.getByRole('button', { name: nav.vehicles, exact: true }).click();
+    await page.getByRole('link', { name: nav.vehicles, exact: true }).click();
     await page.locator('[data-series-card="sk:vehicle:jp:jr-west-225"]').click();
     const vehicle = page.locator('[data-rolling-stock-stage]');
     await expect(vehicle).toHaveAttribute('data-webgl', 'true');
@@ -93,13 +93,13 @@ for (const theme of ['light', 'dark'] as const) {
     await capture('11-mobile-manual', page.locator('[data-entry-echo]'));
     await applyBackfill(page);
     await confirmRide(page);
-    await page.getByRole('button', { name: nav.footprint, exact: true }).click();
+    await page.getByRole('link', { name: nav.footprint, exact: true }).click();
     await page
       .getByLabel(atlas.modeLine, { exact: true })
       .selectOption('sk:line:kansai:kintetsu-nara');
     await expect(page.locator('[data-segment-id][data-lit="true"]').first()).toBeVisible();
     await capture('12-mobile-footprint', page.locator('[data-atlas-journey-map]'));
-    await page.getByRole('button', { name: nav.museum, exact: true }).click();
+    await page.getByRole('link', { name: nav.museum, exact: true }).click();
     await page
       .locator('[data-ticket-card*="-kansai-maroon-"]')
       .getByRole('button', { name: museum.openDetail })

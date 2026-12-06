@@ -1,5 +1,7 @@
+import { Link } from '@tanstack/react-router';
 import { lazy, Suspense } from 'react';
 import { useAppSearch, useMessages } from '../app/hooks.ts';
+import { type JourneyView, parseWebSearch } from '../app/search.ts';
 import { JOURNEY_WEB } from '../i18n/journey-web.ts';
 import { SlotBoundary, useShellSlots } from '../slots/slots.tsx';
 import styles from './modules.module.css';
@@ -10,18 +12,55 @@ const WebJourneyViews = lazy(() =>
   })),
 );
 
+/** `undefined` is the ride log; `record` opens it with the composer. */
+const TABS: readonly {
+  view: JourneyView | undefined;
+  key: 'journey' | 'footprint' | 'museum' | 'vehicles';
+}[] = [
+  { view: undefined, key: 'journey' },
+  { view: 'footprint', key: 'footprint' },
+  { view: 'museum', key: 'museum' },
+  { view: 'vehicles', key: 'vehicles' },
+];
+
+/**
+ * SENKIRO Journey, a full page (P3.5-W2): the passenger's own rides, footprint, ticket
+ * collection and rolling-stock guide. Each section is a URL view, so links, Back and a
+ * refresh land on the same section; nothing here draws the Atlas map.
+ */
 export function JourneyModule() {
-  const { lang, view } = useAppSearch();
+  const { lang, region, view } = useAppSearch();
   const m = useMessages();
+  const copy = JOURNEY_WEB[lang];
   const { localDbStatusProbe: LocalDbStatusProbe } = useShellSlots();
+  const current = view === 'record' ? undefined : view;
   return (
     <div className={styles.stack}>
-      <Suspense fallback={<p role="status">{JOURNEY_WEB[lang].loading}</p>}>
+      {region === 'kansai' ? (
+        <nav aria-label={copy.sectionsLabel}>
+          <ul className={styles.tabs}>
+            {TABS.map((tab) => (
+              <li key={tab.key}>
+                <Link
+                  to="/"
+                  search={(prev) => parseWebSearch({ ...prev, view: tab.view, vehicle: undefined })}
+                  className={styles.tab}
+                  data-journey-tab={tab.view ?? 'log'}
+                  aria-current={current === tab.view ? 'page' : undefined}
+                >
+                  {copy[tab.key]}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      ) : null}
+      <Suspense fallback={<p role="status">{copy.loading}</p>}>
         <WebJourneyViews />
       </Suspense>
-      {view !== 'vehicles' ? (
+      {view === undefined || view === 'record' ? (
         <section className={styles.section}>
-          <h3 className={styles.heading}>{m.profile.localDb}</h3>
+          <h2 className={styles.heading}>{m.profile.localDb}</h2>
           <div className={styles.slot} data-slot="local-db-status-probe">
             {LocalDbStatusProbe === undefined ? (
               m.slots.localDbPending

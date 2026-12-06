@@ -1,4 +1,4 @@
-import { APP_MODULES, type AppModule } from '@senkiro/contracts';
+import type { AppModule } from '@senkiro/contracts';
 import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, type MockInstance, vi } from 'vitest';
@@ -29,6 +29,14 @@ function Probe({ lang }: LocalDbStatusProbeSlotProps) {
 
 function Broken(): never {
   throw new Error('boom');
+}
+
+/** P3.5-W2: Atlas keeps its map drawer; Route, Journey and Profile are full pages. */
+function findModule(module: AppModule) {
+  const name = zh.modules[module].title;
+  return module === 'atlas'
+    ? screen.findByRole('dialog', { name })
+    : screen.findByRole('main', { name });
 }
 
 let consoleError: MockInstance<typeof console.error>;
@@ -176,10 +184,12 @@ describe('AppSearchParams validation and safe fallback', () => {
   });
 
   it('keeps valid fields when others are broken', async () => {
-    await renderApp('/?lang=en&theme=neon&module=tickets');
+    // `module=tickets` is a Phase 3 link: its fare calculator now lives in Route.
+    const { searchStr } = await renderApp('/?lang=en&theme=neon&module=tickets');
     expect(document.documentElement.lang).toBe('en');
     expect(document.documentElement.dataset.theme).toBe('dark');
-    expect(await screen.findByRole('dialog', { name: 'SENKIRO Tickets' })).toBeInTheDocument();
+    expect(await screen.findByRole('main', { name: 'SENKIRO Route' })).toBeInTheDocument();
+    await waitFor(() => expect(searchStr()).toBe('?module=route&lang=en'));
   });
 
   it('drops a hub that contradicts an explicit region', async () => {
@@ -206,41 +216,50 @@ describe('AppSearchParams validation and safe fallback', () => {
     await renderApp(href);
     expect(document.documentElement.lang).toBe('en');
     expect(document.documentElement.dataset.theme).toBe('light');
-    expect(await screen.findByRole('dialog', { name: 'SENKIRO Journey' })).toBeInTheDocument();
+    expect(await screen.findByRole('main', { name: 'SENKIRO Journey' })).toBeInTheDocument();
   });
 });
 
-describe('five first-level modules', () => {
-  it('switches between Atlas / Route / Tickets / Journey / Profile via the dock', async () => {
+describe('three first-level modules (P3.5-W2)', () => {
+  it('switches between Atlas / Route / Journey via the dock, Profile from preferences', async () => {
     const user = userEvent.setup();
     const { searchStr } = await renderApp('/');
-    for (const module of [...APP_MODULES].reverse() as AppModule[]) {
+    const nav = screen.getByRole('navigation', { name: zh.shell.moduleNavLabel });
+    expect(within(nav).getAllByRole('link')).toHaveLength(3);
+    for (const module of ['journey', 'route', 'atlas'] as const) {
       const title = zh.modules[module].title;
-      await user.click(screen.getByRole('link', { name: new RegExp(title) }));
-      expect(await screen.findByRole('dialog', { name: title })).toBeInTheDocument();
-      expect(screen.getByRole('link', { name: new RegExp(title) })).toHaveAttribute(
+      await user.click(within(nav).getByRole('link', { name: new RegExp(title) }));
+      expect(await findModule(module)).toBeInTheDocument();
+      expect(within(nav).getByRole('link', { name: new RegExp(title) })).toHaveAttribute(
         'aria-current',
         'page',
       );
       expect(searchStr()).toBe(module === 'atlas' ? '' : `?module=${module}`);
+      // Full pages never mount the resident map behind them.
+      expect(document.querySelector('[data-map-mount]') === null).toBe(module !== 'atlas');
     }
+    await user.click(screen.getByRole('button', { name: zh.shell.preferences }));
+    await user.click(screen.getByRole('link', { name: /SENKIRO Profile/ }));
+    expect(await findModule('profile')).toBeInTheDocument();
+    expect(searchStr()).toBe('?module=profile');
   });
 
-  it('closes the module panel and reopens it from the nav', async () => {
+  it('closes the Atlas drawer and reopens it from the nav', async () => {
     const user = userEvent.setup();
-    await renderApp('/?module=profile');
-    const dialog = await screen.findByRole('dialog', { name: 'SENKIRO Profile' });
+    await renderApp('/');
+    await user.click(screen.getByRole('link', { name: /SENKIRO Atlas/ }));
+    const dialog = await findModule('atlas');
     await user.click(within(dialog).getByRole('button', { name: '关闭' }));
     expect(screen.queryByRole('dialog')).toBeNull();
-    await user.click(screen.getByRole('link', { name: /SENKIRO Profile/ }));
-    expect(await screen.findByRole('dialog', { name: 'SENKIRO Profile' })).toBeInTheDocument();
+    await user.click(screen.getByRole('link', { name: /SENKIRO Atlas/ }));
+    expect(await findModule('atlas')).toBeInTheDocument();
   });
 
   it('redirects path aliases such as /route to the module query', async () => {
     const { searchStr, router } = await renderApp('/route');
     await waitFor(() => expect(router.state.location.pathname).toBe('/'));
     expect(searchStr()).toBe('?module=route');
-    expect(await screen.findByRole('dialog', { name: 'SENKIRO Route' })).toBeInTheDocument();
+    expect(await findModule('route')).toBeInTheDocument();
   });
 
   it('supports arrow-key navigation between module links', async () => {
@@ -250,7 +269,7 @@ describe('five first-level modules', () => {
     await user.keyboard('{ArrowRight}');
     expect(screen.getByRole('link', { name: /SENKIRO Route/ })).toHaveFocus();
     await user.keyboard('{End}');
-    expect(screen.getByRole('link', { name: /SENKIRO Profile/ })).toHaveFocus();
+    expect(screen.getByRole('link', { name: /SENKIRO Journey/ })).toHaveFocus();
     await user.keyboard('{ArrowRight}');
     expect(screen.getByRole('link', { name: /SENKIRO Atlas/ })).toHaveFocus();
   });
@@ -261,7 +280,7 @@ describe('Route entry', () => {
     const user = userEvent.setup();
     const { searchStr } = await renderApp('/');
     await user.click(screen.getByRole('button', { name: zh.search.entryLabel }));
-    const dialog = await screen.findByRole('dialog', { name: 'SENKIRO Route' });
+    const dialog = await findModule('route');
     const from = await within(dialog).findByRole('combobox', { name: zh.search.from });
     await waitFor(() => expect(from).toHaveFocus());
     expect(new URLSearchParams(searchStr()).get('module')).toBe('route');
@@ -339,7 +358,7 @@ describe('hub preview and slots', () => {
 
   it('shows the local-db probe placeholder, then the provided probe', async () => {
     const first = await renderApp('/?module=profile');
-    expect(await screen.findByRole('dialog')).toHaveTextContent('@senkiro/local-db');
+    expect(await findModule('profile')).toHaveTextContent('@senkiro/local-db');
     first.unmount();
     await renderApp('/?module=profile&lang=ja', { localDbStatusProbe: Probe });
     expect(await screen.findByText('probe ja')).toBeInTheDocument();
@@ -364,9 +383,9 @@ describe('desktop and narrow layouts', () => {
     window.dispatchEvent(new Event('resize'));
     const user = userEvent.setup();
     await renderApp('/?hub=umeda');
-    for (const module of APP_MODULES) {
+    for (const module of ['atlas', 'route', 'journey'] as const) {
       await user.click(screen.getByRole('link', { name: new RegExp(zh.modules[module].title) }));
-      expect(await screen.findByRole('dialog', { name: zh.modules[module].title })).toBeVisible();
+      expect(await findModule(module)).toBeVisible();
     }
     expect(screen.getByRole('dialog', { name: '梅田' })).toBeInTheDocument();
   });
