@@ -1,7 +1,7 @@
 import type { AppTheme, Locale } from '@senkiro/contracts';
 import { resolveLocalizedName } from '@senkiro/contracts';
 import { useEffect, useRef, useState } from 'react';
-import { requestVehiclePreviewImage } from '../scene/preview-renderer.ts';
+import { getPreviewRendererStats, requestVehiclePreviewImage } from '../scene/preview-renderer.ts';
 import type { CameraPreset } from '../scene/RollingStockSceneController.ts';
 import styles from './RollingStockStage.module.css';
 import { type PreviewVehicleItem, VehicleSilhouetteSvg } from './VehicleSilhouetteSvg.tsx';
@@ -29,7 +29,7 @@ export function RollingStockPreview({
   const [visible, setVisible] = useState(() => typeof IntersectionObserver !== 'function');
   const [imageUrl, setImageUrl] = useState<string | null>(null);
   const [mode, setMode] = useState<'loading' | 'webgl' | 'silhouette'>(() =>
-    forceFallback ? 'silhouette' : 'loading',
+    forceFallback || getPreviewRendererStats().webglAvailable === false ? 'silhouette' : 'loading',
   );
 
   useEffect(() => {
@@ -48,7 +48,7 @@ export function RollingStockPreview({
           observer.disconnect();
         }
       },
-      { rootMargin: '120px' },
+      { rootMargin: '640px 0px' },
     );
     observer.observe(el);
     return () => observer.disconnect();

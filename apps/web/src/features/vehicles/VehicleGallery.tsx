@@ -308,38 +308,40 @@ export function VehicleGallery({
 
   return (
     <section ref={galleryRef} className={styles.galleryRoot} data-vehicle-gallery="">
-      <header className={styles.galleryHeader}>
-        <div>
-          <h2 className={styles.galleryTitle}>{m.heading}</h2>
-          <p className={styles.previewNotice}>{m.previewNotice}</p>
-        </div>
-        <div className={styles.filterGroup}>
-          <button
-            type="button"
-            className={styles.filterBtn}
-            aria-pressed={!showArchived}
-            onClick={() => setShowArchived(false)}
-          >
-            {m.filterFeatured}
-          </button>
-          <button
-            type="button"
-            className={styles.filterBtn}
-            aria-pressed={showArchived}
-            onClick={() => setShowArchived(true)}
-          >
-            {m.filterAll}
-          </button>
-          <button
-            type="button"
-            className={styles.filterBtn}
-            aria-pressed={riddenOnly}
-            onClick={() => setRiddenOnly((v) => !v)}
-          >
-            {m.filterRiddenOnly}
-          </button>
-        </div>
-      </header>
+      {!activeSeries ? (
+        <header className={styles.galleryHeader}>
+          <div>
+            <h2 className={styles.galleryTitle}>{m.heading}</h2>
+            <p className={styles.previewNotice}>{m.previewNotice}</p>
+          </div>
+          <div className={styles.filterGroup}>
+            <button
+              type="button"
+              className={styles.filterBtn}
+              aria-pressed={!showArchived}
+              onClick={() => setShowArchived(false)}
+            >
+              {m.filterFeatured}
+            </button>
+            <button
+              type="button"
+              className={styles.filterBtn}
+              aria-pressed={showArchived}
+              onClick={() => setShowArchived(true)}
+            >
+              {m.filterAll}
+            </button>
+            <button
+              type="button"
+              className={styles.filterBtn}
+              aria-pressed={riddenOnly}
+              onClick={() => setRiddenOnly((v) => !v)}
+            >
+              {m.filterRiddenOnly}
+            </button>
+          </div>
+        </header>
+      ) : null}
 
       {activeSeries ? (
         <VehicleDetailPanel

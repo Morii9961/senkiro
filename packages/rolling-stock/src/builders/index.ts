@@ -350,31 +350,56 @@ function buildJr281Haruka(item: RollingStockCatalogItem, lod: LodLevel): Group {
     materials.accentPrimary,
     [0, 0, 0],
   );
-  // White centre gangway door splitting the windscreen and running down the nose
+  // White centre gangway door splitting the windscreen and running down the nose,
+  // backed by a thin dark seam frame so the door outline stays legible on the white hull.
   addPart(
     group,
-    'HarukaCentreDoor',
-    new BoxGeometry(3.2, 0.12, 0.46),
-    materials.body,
-    [8.15, 2.86, 0],
+    'HarukaCentreDoorFrameUpper',
+    new BoxGeometry(3.22, 0.11, 0.56),
+    materials.underframe,
+    [8.14, 2.84, 0],
     [0, 0, -0.27],
   );
   addPart(
     group,
-    'HarukaCentreDoorLower',
-    new BoxGeometry(0.12, 1.1, 0.46),
+    'HarukaCentreDoor',
+    new BoxGeometry(3.2, 0.13, 0.44),
     materials.body,
-    [10.0, 1.95, 0],
+    [8.16, 2.86, 0],
+    [0, 0, -0.27],
+  );
+  addPart(
+    group,
+    'HarukaCentreDoorFrameLower',
+    new BoxGeometry(0.12, 1.14, 0.56),
+    materials.underframe,
+    [10.02, 1.95, 0],
+    [0, 0, -0.45],
+  );
+  addPart(
+    group,
+    'HarukaCentreDoorLower',
+    new BoxGeometry(0.14, 1.1, 0.44),
+    materials.body,
+    [10.05, 1.96, 0],
     [0, 0, -0.45],
   );
   if (lod !== 'low') {
     for (const side of [-1, 1]) {
       addPart(
         group,
+        `HarukaLampBezel_${side}`,
+        new BoxGeometry(0.08, 0.22, 0.48),
+        materials.cabMask,
+        [10.3, 1.62, side * 0.7],
+        [0, 0, -0.4],
+      );
+      addPart(
+        group,
         `HarukaLamp_${side}`,
-        new BoxGeometry(0.08, 0.17, 0.4),
+        new BoxGeometry(0.09, 0.14, 0.38),
         materials.headlight,
-        [10.22, 1.62, side * 0.7],
+        [10.34, 1.62, side * 0.7],
         [0, 0, -0.4],
       );
     }
@@ -447,13 +472,13 @@ function buildKintetsu80000Hinotori(item: RollingStockCatalogItem, lod: LodLevel
     1.4,
     materials.accentPrimary,
   );
-  const frontGoldBrow = new BoxGeometry(0.18, 0.09, 2.36);
+  const frontGoldBrow = new BoxGeometry(0.16, 0.08, 2.12);
   addPart(
     group,
     'HinotoriGoldBrow',
     frontGoldBrow,
     materials.accentPrimary,
-    [10.42, 2.28, 0],
+    [10.52, 2.26, 0],
     [0, 0, -0.3],
   );
 
@@ -477,20 +502,28 @@ function buildKintetsu80000Hinotori(item: RollingStockCatalogItem, lod: LodLevel
     ] as const) {
       addPart(
         group,
+        `HinotoriLampBezel_${label}`,
+        new BoxGeometry(0.08, 0.11, 0.78),
+        materials.cabMask,
+        [10.6, 1.56, side * 0.58],
+        [0, side * -0.14, -0.22],
+      );
+      addPart(
+        group,
         `HinotoriLampStrip_${label}`,
-        new BoxGeometry(0.06, 0.055, 0.58),
+        new BoxGeometry(0.09, 0.065, 0.72),
         materials.headlight,
-        [10.52, 1.62, side * 0.62],
-        [0, side * -0.18, -0.32],
+        [10.65, 1.56, side * 0.58],
+        [0, side * -0.14, -0.22],
       );
       if (lod === 'high') {
         addPart(
           group,
           `HinotoriTailStrip_${label}`,
-          new BoxGeometry(0.05, 0.035, 0.34),
+          new BoxGeometry(0.07, 0.04, 0.42),
           materials.taillight,
-          [10.56, 1.48, side * 0.68],
-          [0, side * -0.18, -0.32],
+          [10.65, 1.44, side * 0.64],
+          [0, side * -0.14, -0.22],
         );
       }
     }

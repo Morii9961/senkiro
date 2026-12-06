@@ -144,78 +144,86 @@ export function RollingStockStage({
     >
       <div className={styles.stageViewport}>
         {webglReady ? (
-          <div ref={hostRef} className={styles.canvasHost} />
+          <>
+            <div ref={hostRef} className={styles.canvasHost} />
+            <div className={styles.badgeTopLeft}>
+              <span className={styles.natureBadge}>
+                {item?.modelNature === 'verified-dimensions' ? t.verifiedDim : t.representative}
+              </span>
+              {stats ? (
+                <span className={styles.metricBadge}>
+                  {t.lodLabel}: {stats.activeLod.toUpperCase()} · {stats.triangles}△
+                </span>
+              ) : null}
+            </div>
+          </>
         ) : item ? (
           <div className={styles.fallbackBox} data-webgl-fallback="">
+            <div className={styles.fallbackHeader}>
+              <span className={styles.natureBadge}>
+                {item.modelNature === 'verified-dimensions' ? t.verifiedDim : t.representative}
+              </span>
+            </div>
             <div className={styles.fallbackTitle}>{t.fallbackTitle}</div>
             <VehicleSilhouetteSvg item={item} lang={lang} className={styles.fallbackSvg} />
             <p className={styles.fallbackNote}>{t.fallbackNote}</p>
           </div>
         ) : null}
-
-        <div className={styles.badgeTopLeft}>
-          <span className={styles.natureBadge}>
-            {item?.modelNature === 'verified-dimensions' ? t.verifiedDim : t.representative}
-          </span>
-          {stats ? (
-            <span className={styles.metricBadge}>
-              {t.lodLabel}: {stats.activeLod.toUpperCase()} · {stats.triangles}△
-            </span>
-          ) : null}
-        </div>
       </div>
 
-      <div className={styles.toolbar} role="toolbar" aria-label="3D view controls">
-        <div className={styles.presetGroup}>
+      {webglReady ? (
+        <div className={styles.toolbar} role="toolbar" aria-label="3D view controls">
+          <div className={styles.presetGroup}>
+            <button
+              type="button"
+              className={styles.toolBtn}
+              aria-pressed={preset === 'showcase' && lodMode === 'auto'}
+              onClick={() => applyPreset('showcase', 'auto')}
+            >
+              {t.auto}
+            </button>
+            <button
+              type="button"
+              className={styles.toolBtn}
+              aria-pressed={preset === 'front' && lodMode === 'auto'}
+              onClick={() => applyPreset('front', 'auto')}
+            >
+              {t.front}
+            </button>
+            <button
+              type="button"
+              className={styles.toolBtn}
+              aria-pressed={preset === 'far'}
+              onClick={() => applyPreset('far', 'low')}
+            >
+              {t.far}
+            </button>
+            <button
+              type="button"
+              className={styles.toolBtn}
+              aria-pressed={preset === 'mid'}
+              onClick={() => applyPreset('mid', 'medium')}
+            >
+              {t.mid}
+            </button>
+            <button
+              type="button"
+              className={styles.toolBtn}
+              aria-pressed={preset === 'near'}
+              onClick={() => applyPreset('near', 'high')}
+            >
+              {t.near}
+            </button>
+          </div>
           <button
             type="button"
             className={styles.toolBtn}
-            aria-pressed={preset === 'showcase' && lodMode === 'auto'}
-            onClick={() => applyPreset('showcase', 'auto')}
+            onClick={() => applyPreset(initialPreset, 'auto')}
           >
-            {t.auto}
-          </button>
-          <button
-            type="button"
-            className={styles.toolBtn}
-            aria-pressed={preset === 'front' && lodMode === 'auto'}
-            onClick={() => applyPreset('front', 'auto')}
-          >
-            {t.front}
-          </button>
-          <button
-            type="button"
-            className={styles.toolBtn}
-            aria-pressed={preset === 'far'}
-            onClick={() => applyPreset('far', 'low')}
-          >
-            {t.far}
-          </button>
-          <button
-            type="button"
-            className={styles.toolBtn}
-            aria-pressed={preset === 'mid'}
-            onClick={() => applyPreset('mid', 'medium')}
-          >
-            {t.mid}
-          </button>
-          <button
-            type="button"
-            className={styles.toolBtn}
-            aria-pressed={preset === 'near'}
-            onClick={() => applyPreset('near', 'high')}
-          >
-            {t.near}
+            {t.reset}
           </button>
         </div>
-        <button
-          type="button"
-          className={styles.toolBtn}
-          onClick={() => applyPreset(initialPreset, 'auto')}
-        >
-          {t.reset}
-        </button>
-      </div>
+      ) : null}
     </div>
   );
 }

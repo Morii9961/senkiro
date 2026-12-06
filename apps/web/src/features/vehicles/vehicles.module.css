@@ -1,6 +1,7 @@
 .galleryRoot {
   display: grid;
-  gap: var(--sk-space-4, 1rem);
+  gap: 10px;
+  min-width: 0;
   color: var(--sk-color-text, #23272e);
 }
 
@@ -9,7 +10,7 @@
   flex-wrap: wrap;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
 }
 
 .galleryTitle {
@@ -61,15 +62,15 @@
 
 .cardGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr));
-  gap: var(--sk-space-3, 0.75rem);
+  grid-template-columns: repeat(auto-fill, minmax(min(180px, 100%), 1fr));
+  gap: 8px;
 }
 
 .seriesCard {
   display: grid;
-  gap: 6px;
+  gap: 4px;
   min-width: 0;
-  padding: var(--sk-space-3, 0.75rem);
+  padding: 8px;
   text-align: left;
   background: var(--sk-color-surface, #fbfaf6);
   color: var(--sk-color-text, #23272e);
@@ -312,9 +313,9 @@
 
 .searchControls {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
-  gap: 10px;
-  padding: var(--sk-space-3, 0.75rem);
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+  gap: 8px;
+  padding: 8px 10px;
   background: var(--sk-color-surface, #fbfaf6);
   border: 1px solid var(--sk-color-hairline, rgb(35 39 46 / 0.14));
   border-radius: var(--sk-radius-md, 8px);
