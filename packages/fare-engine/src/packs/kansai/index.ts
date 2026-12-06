@@ -1,8 +1,11 @@
-import type { RegionalFareRulePack } from '@senkiro/contracts';
+import type { RegionalFareRulePack, ServiceFareProducts, ServicePattern } from '@senkiro/contracts';
 import type { TrackGraphIndex } from '@senkiro/domain-core';
+import { createFareEngineContext } from '../../engine.ts';
+import type { ItineraryFareContext } from '../../itinerary.ts';
 import { kansaiConnectionRules, kansaiConnectionSources } from './connections.ts';
 import { createKansaiJrRulePack, kansaiJrSources } from './jr.ts';
 import { createKansaiPrivateRulePacks, kansaiPrivateSources } from './private.ts';
+import { nozomiHasUnreservedSeats } from './season-calendar.ts';
 import {
   kansaiSurchargeRules,
   kansaiSurchargeSources,
@@ -75,4 +78,41 @@ export function createKansaiFarePacks(graph: TrackGraphIndex): RegionalFareRuleP
     },
     lookupSurcharge: ({ request, actualPath }) => lookupKansaiSurcharge(request, actualPath, graph),
   }));
+}
+
+/** The published peak calendar removes unreserved seats from affected Nozomi services. */
+export function kansaiFareProductsForDate(
+  pattern: ServicePattern,
+  travelDate: string,
+): ServiceFareProducts | undefined {
+  const products = pattern.fareProducts;
+  if (
+    products === undefined ||
+    pattern.operatorId !== 'sk:operator:jp:jr-central' ||
+    pattern.serviceCategory !== 'のぞみ' ||
+    nozomiHasUnreservedSeats(travelDate) !== false
+  ) {
+    return products;
+  }
+  return {
+    ...products,
+    required: products.required.map((group) =>
+      group.filter((type) => type !== 'limited_express_non_reserved'),
+    ),
+  };
+}
+
+/** A shared context for the Worker and any caller that already has a verified ride path. */
+export function createKansaiItineraryFareContext(
+  graph: TrackGraphIndex,
+  servicePatterns: readonly ServicePattern[],
+): ItineraryFareContext {
+  return {
+    ...createFareEngineContext(graph, createKansaiFarePacks(graph)),
+    serviceFareProducts: new Map(
+      servicePatterns.flatMap(({ id, fareProducts }) =>
+        fareProducts === undefined ? [] : [[id, fareProducts] as const],
+      ),
+    ),
+  };
 }

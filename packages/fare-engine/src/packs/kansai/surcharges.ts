@@ -384,6 +384,7 @@ export function lookupKansaiSurcharge(
           : {
               status: 'MISSING_DATA',
               reason: 'Nozomi seating availability is outside the published calendar.',
+              steps: [explain(rules.centralReservedOnly, 'REJECTED')],
             };
       }
       if (service && !nozomi && !hikariKodama) {

@@ -13,7 +13,7 @@ import {
   type RouteWorkerResponse,
 } from '@senkiro/contracts';
 import { stableHash } from './hash.ts';
-import type { FareCalculator } from './itinerary.ts';
+import type { FareCalculator, ResolveFareProducts } from './itinerary.ts';
 import { buildRouteNetwork, type RouteNetwork, type RouteNetworkInput } from './network.ts';
 import { planRoute } from './plan.ts';
 
@@ -24,6 +24,7 @@ export interface RouteWorkerOptions {
     region: AppRegion,
   ) => RouteNetworkInput | RouteNetwork | Promise<RouteNetworkInput | RouteNetwork>;
   fareCalculator?: FareCalculator;
+  resolveFareProducts?: ResolveFareProducts;
   quoteCalculator?: QuoteCalculator;
 }
 
@@ -87,6 +88,7 @@ export function createRouteWorkerHandler({
   loadNetwork,
   fareCalculator,
   quoteCalculator,
+  resolveFareProducts,
 }: RouteWorkerOptions): (value: unknown) => Promise<RouteWorkerResponse> {
   let network: RouteNetwork | undefined;
   let initSequence = 0;
@@ -142,11 +144,10 @@ export function createRouteWorkerHandler({
         return {
           type: 'plan-result',
           requestId,
-          result: planRoute(
-            network,
-            request.query,
-            fareCalculator === undefined ? {} : { fareCalculator },
-          ),
+          result: planRoute(network, request.query, {
+            ...(fareCalculator === undefined ? {} : { fareCalculator }),
+            ...(resolveFareProducts === undefined ? {} : { resolveFareProducts }),
+          }),
         };
       case 'fare': {
         const fare =

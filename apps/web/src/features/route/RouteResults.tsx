@@ -11,13 +11,15 @@ import {
   type RoutePlanResult,
   type RouteSortStrategy,
   type SurchargeType,
+  type TicketType,
 } from '@senkiro/contracts';
 import { formatTemplate } from '@senkiro/ui-kit';
-import { useEffect, useId, useRef, useState } from 'react';
+import { Fragment, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useAppSearch, useUpdateSearch } from '../../app/hooks.ts';
 import { JOURNEY_WEB } from '../../i18n/journey-web.ts';
 import { useShellSlots } from '../../slots/slots.tsx';
 import { useWebJourneyState } from '../journey/web-journey-state.ts';
+import type { CalculatorInputs } from '../tickets-calc/TicketsCalculator.tsx';
 import { AreaComparison } from './AreaComparison.tsx';
 import { type FareView, ItineraryCard } from './ItineraryCard.tsx';
 import { ItineraryDetail } from './ItineraryDetail.tsx';
@@ -36,11 +38,12 @@ import {
   sortOf,
   toggleOptional,
 } from './route-query.ts';
+import { otherTicket } from './ticket-fare-comparison.tsx';
 import { errorText } from './use-route-plan.ts';
 
 export interface RouteResultsProps {
   result: RoutePlanResult;
-  today: string;
+  onOpenCalculator: (seed: CalculatorInputs) => void;
 }
 
 interface Override {
@@ -116,16 +119,70 @@ function useSeatFares(result: RoutePlanResult) {
     );
   };
 
+  const defaults = useMemo(
+    () =>
+      new Map(
+        result.itineraries.map((itinerary) => [
+          itinerary.id,
+          selectionFromFare(itinerary, itinerary.fare),
+        ]),
+      ),
+    [result],
+  );
   return {
     view: (itinerary: RouteItinerary): FareView =>
       current.overrides[itinerary.id]?.view ?? { status: 'ready', fare: itinerary.fare },
     selection: (itinerary: RouteItinerary): SeatSelection =>
-      current.overrides[itinerary.id]?.selection ?? selectionFromFare(itinerary, itinerary.fare),
+      current.overrides[itinerary.id]?.selection ?? defaults.get(itinerary.id) ?? {},
     change,
   };
 }
 
-export function RouteResults({ result }: RouteResultsProps) {
+function useAlternativeFare(
+  itinerary: RouteItinerary | undefined,
+  selection: SeatSelection | undefined,
+  date: string,
+  primary: TicketType,
+): FareView {
+  const { routeService } = useShellSlots();
+  const request = useMemo(
+    () =>
+      itinerary === undefined || selection === undefined
+        ? null
+        : fareRequestOf(itinerary, selection, date, otherTicket(primary)),
+    [itinerary, selection, date, primary],
+  );
+  const [answer, setAnswer] = useState<{ request: typeof request; fare: FareView } | null>(null);
+  useEffect(() => {
+    if (routeService === undefined || request === null) {
+      return undefined;
+    }
+    let live = true;
+    const call = routeService.fare(request);
+    call.result.then(
+      (fare) => {
+        if (live) {
+          setAnswer({ request, fare: { status: 'ready', fare } });
+        }
+      },
+      (error: unknown) => {
+        if (live && !isRouteServiceError(error, 'cancelled')) {
+          setAnswer({ request, fare: { status: 'error', error: errorText(error) } });
+        }
+      },
+    );
+    return () => {
+      live = false;
+      routeService.cancel(call.id);
+    };
+  }, [routeService, request]);
+  if (answer !== null && answer.request === request) {
+    return answer.fare;
+  }
+  return routeService === undefined ? { status: 'ready', fare: null } : { status: 'repricing' };
+}
+
+export function RouteResults({ result, onOpenCalculator }: RouteResultsProps) {
   const search = useAppSearch();
   const update = useUpdateSearch();
   const copy = ROUTE_COPY[search.lang];
@@ -137,7 +194,40 @@ export function RouteResults({ result }: RouteResultsProps) {
   const [planChanged, setPlanChanged] = useState(false);
   const sort = sortOf(search);
   const expanded = result.itineraries.find((itinerary) => itinerary.id === search.plan);
-  const rank = (itinerary: RouteItinerary) => result.itineraries.indexOf(itinerary) + 1;
+  const initialTicket = result.query.ticketType;
+  const [ticketChoices, setTicketChoices] = useState<{
+    result: RoutePlanResult;
+    byItinerary: Record<string, TicketType>;
+  }>({ result, byItinerary: {} });
+  if (ticketChoices.result !== result) {
+    setTicketChoices({ result, byItinerary: {} });
+  }
+  const alternativeFare = useAlternativeFare(
+    expanded,
+    expanded === undefined ? undefined : seats.selection(expanded),
+    result.query.time.date,
+    initialTicket,
+  );
+  const focusRequest = useRef<string | null>(null);
+
+  useLayoutEffect(() => {
+    if (expanded === undefined || focusRequest.current !== expanded.id) {
+      return;
+    }
+    focusRequest.current = null;
+    const heading = document.getElementById(`${detailId}-${expanded.id}-heading`);
+    heading?.focus({ preventScroll: true });
+    heading?.scrollIntoView?.({ block: 'nearest' });
+  }, [detailId, expanded]);
+
+  const toggle = (itinerary: RouteItinerary) => {
+    const open = expanded?.id !== itinerary.id;
+    focusRequest.current = open ? itinerary.id : null;
+    if (!open) {
+      document.getElementById(`${detailId}-${itinerary.id}-toggle`)?.focus();
+    }
+    update({ plan: open ? itinerary.id : undefined });
+  };
 
   // Spec §7.1: a remembered itinerary that the re-planned result no longer contains is
   // cleared, and the user is told why.
@@ -163,8 +253,7 @@ export function RouteResults({ result }: RouteResultsProps) {
       selection: undefined,
     });
 
-  const recordRide = (itinerary: RouteItinerary) => {
-    const view = seats.view(itinerary);
+  const recordRide = (itinerary: RouteItinerary, view: FareView) => {
     const travelDate = result.query.time.date;
     setRouteDrafts({
       ...itineraryToRideDrafts(
@@ -231,54 +320,73 @@ export function RouteResults({ result }: RouteResultsProps) {
         />
       ) : null}
       <div className={styles.cards}>
-        {result.itineraries.map((itinerary, position) => (
-          <ItineraryCard
-            key={itinerary.id}
-            itinerary={itinerary}
-            rank={position + 1}
-            fare={seats.view(itinerary)}
-            expanded={expanded?.id === itinerary.id}
-            detailId={detailId}
-            onToggle={() =>
-              update({ plan: expanded?.id === itinerary.id ? undefined : itinerary.id })
-            }
-            index={places.index}
-            lang={search.lang}
-            copy={copy}
-            pickedOrigin={pickedOrigin}
-            pickedDestination={pickedDestination}
-          />
-        ))}
+        {result.itineraries.map((itinerary, position) => {
+          const id = `${detailId}-${itinerary.id}`;
+          const isOpen = expanded?.id === itinerary.id;
+          return (
+            <Fragment key={itinerary.id}>
+              <ItineraryCard
+                itinerary={itinerary}
+                rank={position + 1}
+                fare={seats.view(itinerary)}
+                expanded={isOpen}
+                detailId={id}
+                onToggle={() => toggle(itinerary)}
+                index={places.index}
+                lang={search.lang}
+                copy={copy}
+                pickedOrigin={pickedOrigin}
+                pickedDestination={pickedDestination}
+              />
+              {isOpen ? (
+                <ItineraryDetail
+                  id={id}
+                  itinerary={itinerary}
+                  rank={position + 1}
+                  fare={seats.view(itinerary)}
+                  alternativeFare={alternativeFare}
+                  travelDate={result.query.time.date}
+                  initialTicket={initialTicket}
+                  ticket={ticketChoices.byItinerary[itinerary.id] ?? initialTicket}
+                  onTicketChange={(ticket) =>
+                    setTicketChoices((current) => ({
+                      result,
+                      byItinerary: { ...current.byItinerary, [itinerary.id]: ticket },
+                    }))
+                  }
+                  selection={seats.selection(itinerary)}
+                  onRequired={(legId, group: readonly SurchargeType[], product) =>
+                    seats.change(
+                      itinerary,
+                      chooseRequired(seats.selection(itinerary), legId, group, product),
+                    )
+                  }
+                  onOptional={(legId, product, on) =>
+                    seats.change(
+                      itinerary,
+                      toggleOptional(seats.selection(itinerary), legId, product, on),
+                    )
+                  }
+                  onClose={() => toggle(itinerary)}
+                  onOpenTour={openTour}
+                  recordLabel={JOURNEY_WEB[search.lang].recordRoute}
+                  onRecordRide={(view) => recordRide(itinerary, view)}
+                  onOpenCalculator={() =>
+                    onOpenCalculator({
+                      from: itinerary.originStationId,
+                      to: itinerary.destinationStationId,
+                      date: result.query.time.date,
+                    })
+                  }
+                  index={places.index}
+                  lang={search.lang}
+                  copy={copy}
+                />
+              ) : null}
+            </Fragment>
+          );
+        })}
       </div>
-      {expanded === undefined ? null : (
-        <ItineraryDetail
-          id={detailId}
-          itinerary={expanded}
-          rank={rank(expanded)}
-          fare={seats.view(expanded)}
-          selection={seats.selection(expanded)}
-          onRequired={(legId, group: readonly SurchargeType[], product) =>
-            seats.change(expanded, chooseRequired(seats.selection(expanded), legId, group, product))
-          }
-          onOptional={(legId, product, on) =>
-            seats.change(expanded, toggleOptional(seats.selection(expanded), legId, product, on))
-          }
-          onOpenTour={openTour}
-          recordLabel={JOURNEY_WEB[search.lang].recordRoute}
-          onRecordRide={() => recordRide(expanded)}
-          onOpenCalculator={() =>
-            update({
-              module: 'tickets',
-              from: expanded.originStationId,
-              to: expanded.destinationStationId,
-              plan: undefined,
-            })
-          }
-          index={places.index}
-          lang={search.lang}
-          copy={copy}
-        />
-      )}
     </section>
   );
 }

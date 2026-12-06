@@ -138,10 +138,10 @@ describe('Route planner', () => {
     expect(param(searchStr(), 'to')).toBe(AREAS.umeda);
   });
 
-  it('plans the URL query and writes time mode and ticket choices', async () => {
+  it('keeps the legacy ticket preference when the time mode changes', async () => {
     const user = userEvent.setup();
     const { searchStr } = await renderApp(
-      `/?module=route&from=${AREAS.umeda}&to=${AREAS.shijo}`,
+      `/?module=route&from=${AREAS.umeda}&to=${AREAS.shijo}&ticket=paper`,
       slots(),
     );
     const dialog = await routeDialog();
@@ -149,7 +149,6 @@ describe('Route planner', () => {
     await user.click(within(dialog).getByRole('radio', { name: copy.form.modes.depart }));
     await waitFor(() => expect(param(searchStr(), 'timeMode')).toBe('depart'));
     expect(param(searchStr(), 'time')).toBe('09:00');
-    await user.click(within(dialog).getByRole('radio', { name: copy.form.tickets.paper }));
     await waitFor(() => expect(param(searchStr(), 'ticket')).toBe('paper'));
   });
 

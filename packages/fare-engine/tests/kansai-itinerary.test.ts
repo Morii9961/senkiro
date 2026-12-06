@@ -8,8 +8,13 @@ import {
 import { TrackGraphIndex } from '@senkiro/domain-core';
 import { describe, expect, it } from 'vitest';
 import { kansaiTrackGraph } from '../../data-kansai/src/kansai/index.ts';
+import { kansaiRouteNetwork } from '../../data-kansai/src/route.ts';
 import { calculateItineraryFare, createFareEngineContext } from '../src/index.ts';
-import { createKansaiFarePacks } from '../src/packs/kansai/index.ts';
+import {
+  createKansaiFarePacks,
+  createKansaiItineraryFareContext,
+  kansaiFareProductsForDate,
+} from '../src/packs/kansai/index.ts';
 
 const graph = new TrackGraphIndex(kansaiTrackGraph);
 const context = createFareEngineContext(graph, createKansaiFarePacks(graph));
@@ -212,6 +217,91 @@ describe('Kansai itinerary fares', () => {
       expect(() => assertHonestItineraryFare(result)).not.toThrow();
     },
   );
+
+  const patterns = kansaiRouteNetwork.serviceGraph.servicePatterns;
+  const publishedContext = createKansaiItineraryFareContext(graph, patterns);
+  const nozomiId = service('jr-central-nozomi-forward');
+  const nozomi = (surcharges: ItineraryFareRide['surcharges'], travelDate = '2026-12-05') =>
+    calculateItineraryFare(
+      {
+        itineraryId: 'itin-00000000',
+        travelDate,
+        ticketType: 'ordinary_paper',
+        rides: [
+          ride('jr-central-kyoto', 'jr-central-shinosaka', {
+            servicePatternId: nozomiId,
+            serviceCategory: 'のぞみ',
+            surcharges,
+          }),
+        ],
+      },
+      publishedContext,
+    );
+
+  it('charges the reserved seat once and splits the Green alternative', () => {
+    expect(nozomi(['limited_express_reserved'])).toMatchObject({
+      status: 'OK',
+      totalAmountYen: 3080,
+      components: [
+        { kind: 'base_fare', quote: { totalAmountYen: 580 } },
+        { kind: 'surcharge', quote: { totalAmountYen: 2500 } },
+      ],
+    });
+    expect(nozomi(['green_car'])).toMatchObject({
+      status: 'OK',
+      totalAmountYen: 3850,
+      components: [
+        { kind: 'base_fare', quote: { totalAmountYen: 580 } },
+        {
+          kind: 'surcharge',
+          quote: {
+            totalAmountYen: 3270,
+            breakdown: [{ amountYen: 1970 }, { amountYen: 1300 }],
+          },
+        },
+      ],
+    });
+    for (const choices of [
+      ['limited_express_reserved', 'green_car'],
+      ['limited_express_reserved', 'limited_express_reserved'],
+    ] satisfies ItineraryFareRide['surcharges'][]) {
+      const rejected = nozomi(choices);
+      expect(rejected).toMatchObject({ status: 'UNSUPPORTED', totalAmountYen: null });
+      expect(
+        rejected.components
+          .filter(({ kind }) => kind === 'surcharge')
+          .map(({ quote }) => quote.totalAmountYen),
+      ).toEqual([null, null, null]);
+    }
+  });
+
+  it('preserves the base component when the Nozomi availability calendar runs out', () => {
+    const result = nozomi(['limited_express_non_reserved'], '2027-04-01');
+    expect(result).toMatchObject({
+      status: 'MISSING_DATA',
+      totalAmountYen: null,
+      components: [
+        { kind: 'base_fare', quote: { totalAmountYen: 580 } },
+        { kind: 'surcharge', quote: { totalAmountYen: null } },
+      ],
+    });
+  });
+
+  it('offers neither GranClass on Nozomi nor Green on an inapplicable service', () => {
+    const pattern = patterns.find(({ id }) => id === nozomiId);
+    if (pattern === undefined) {
+      throw new Error('Nozomi pattern missing');
+    }
+    expect(kansaiFareProductsForDate(pattern, '2026-12-25')?.required).toEqual([
+      ['limited_express_reserved', 'green_car'],
+    ]);
+    const rejected = fare([
+      ride('jr-west-kyoto', 'jr-west-shinosaka', {
+        surcharges: ['green_car'],
+      }),
+    ]);
+    expect(rejected).toMatchObject({ status: 'UNSUPPORTED', totalAmountYen: null });
+  });
 
   it('emits an unpriced component for unsupportedRequired', () => {
     const result = fare(

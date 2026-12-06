@@ -7,12 +7,13 @@ import {
   serviceTimeToMinutes,
 } from '@senkiro/contracts';
 import { serviceDate } from './calendar.ts';
-import { type FareCalculator, toItinerary } from './itinerary.ts';
+import { type FareCalculator, type ResolveFareProducts, toItinerary } from './itinerary.ts';
 import type { RouteNetwork } from './network.ts';
 import { type Arrival, activeRuns, searchRoutes, stepFreeRank } from './search.ts';
 
 export interface RoutePlanOptions {
   fareCalculator?: FareCalculator;
+  resolveFareProducts?: ResolveFareProducts;
 }
 
 function expand(network: RouteNetwork, place: RoutePlaceRef): SkId<'station'>[] {
@@ -132,7 +133,13 @@ export function planRoute(
     }
     for (const found of byTarget.values()) {
       for (const candidate of found) {
-        const itinerary = toItinerary(network, query, candidate, options.fareCalculator);
+        const itinerary = toItinerary(
+          network,
+          query,
+          candidate,
+          options.fareCalculator,
+          options.resolveFareProducts,
+        );
         if (itinerary !== null && !itineraries.has(itinerary.id)) {
           itineraries.set(itinerary.id, itinerary);
         }
