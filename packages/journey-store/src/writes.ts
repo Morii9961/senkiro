@@ -156,13 +156,10 @@ export function createJourneyWrites(
         }
         const facts = legs.map(prepareInput);
         const rideIds = facts.map(({ ride }) => ride.id);
-        if (
-          new Set(rideIds).size !== rideIds.length ||
-          facts.some(({ ride }) => ride.travelDate !== travelDate)
-        ) {
+        if (new Set(rideIds).size !== rideIds.length || facts[0]?.ride.travelDate !== travelDate) {
           throw new JourneyStoreError(
             'INVALID_INPUT',
-            'Each leg needs a unique ride ID and the confirmation date.',
+            'Each leg needs a unique ride ID, and the confirmation date must match the first leg.',
           );
         }
 
