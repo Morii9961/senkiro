@@ -1,8 +1,8 @@
 # SENKIRO 项目状态
 
-快照 2026-12-05T16:57:28+08:00 · 协议 1.1 · 项目 ID `senkiro.main` · 总控 P3.5-Coord · Codex → [Claude 待接班](../dispatch/phase-3.5/P3.5-COORD-HANDOFF.md) · [署名更正与新旧 SHA](../dispatch/mvp-revision/commit-attribution.md)
+快照 2026-12-06T11:47:34+08:00 · 协议 1.1 · 项目 ID `senkiro.main` · 总控 P3.5-Coord · [Claude](../dispatch/phase-3.5/P3.5-COORD-HANDOFF.md) · [署名更正与新旧 SHA](../dispatch/mvp-revision/commit-attribution.md)
 
-**当前工作：Phase 3.5 · Web MVP 体验修订，集成线 `integration/phase-3.5`。** `main@a1a4eb6` 为体验基线。13 项原始反馈、16 张原图已登记。九单验收 2/9。W0 两份研究已合入，W1 五树已自 `a471ffe` 完成离线冻结安装。W0-S3 R1 候选 4202a5c 已回交，待验收。W2 等待。梅田侧栏 p95 中位 24.545 ms，最差 26.920 ms。新宿独立预览 p95 47.3–52.2 ms 超过 40 ms。[返修单](../dispatch/phase-3.5/p3.5-w0-s3-station3d.md#原窗口返修启动词) · [修订调度与各窗口启动词](../dispatch/phase-3.5/README.md) W1-S2 候选 3b6aaad 待验收，S3 因跨日批次契约阻塞，S1/S4/S5 由 Claude 交 Gemini 4 Neon 续做。2026-12-06 总控换由新的 Claude 窗口接任，署名按实际执行者写入全局规则。历史验收记录中的旧号见[对照表](../dispatch/mvp-revision/commit-sha-map.csv)。
+**当前工作：Phase 3.5 · Web MVP 体验修订，集成线 `integration/phase-3.5`。** `main@a1a4eb6` 为体验基线。13 项原始反馈、16 张原图已登记。九单验收 4/9。W0 两份研究、W0-S3 R1（`6c7224d`）与 W1-S4 票册（`d9afcee`）已合入，合入后全仓检查、1055 项单测与构建通过。新宿独立十层 p95 中位 36.755 ms，梅田正式预填 23.080 ms。W1-S2 退回 R1 改站名覆盖计数，W1-S3 跨日批次语义已冻结并交原窗口补丁，W1-S1/S5 由 Gemini 4 Neon 续做。W2 等待。[验收记录与启动词](../dispatch/phase-3.5/README.md#2026-12-06--验收-w0-s3-r1w1-s4退回-w1-s2) · 署名按实际执行者写入全局规则。历史验收记录中的旧号见[对照表](../dispatch/mvp-revision/commit-sha-map.csv)。
 
 **Phase 3 已收官，Exit Gate 3 八项通过。** 正式 Web 已接通关西 Route、Journey、Atlas 点亮、车辆图鉴与 Ticket Museum。W2 合入 `a4166e5`，总控文档 1/1，工程 5/5。全仓单测 1037/1037，四配置 E2E 143/143，静态入口 181.6 KiB gzip。[总控八项判定](../dispatch/phase-3/README.md#exit-gate-3-总控验收2026-12-04)
 

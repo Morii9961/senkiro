@@ -1,6 +1,6 @@
 # Phase 3.5 · Web MVP 体验修订
 
-2026-12-04，起点为已发布的 `origin/main@a1a4eb6`。前期派单点为 `065146c`。独立集成线为 `integration/phase-3.5`，总控为 `P3.5-Coord`。阶段 3 的 1037 项单测和 143 项 E2E 属于上一版本。本轮接收 13 项反馈，九个单元，当前验收 2/9。全站美术重构由 Morii 另开会话。本轮仍需解决图上读不出线路、认不出车型、点不到站和实际操作卡顿等影响使用的问题。
+2026-12-04，起点为已发布的 `origin/main@a1a4eb6`。前期派单点为 `065146c`。独立集成线为 `integration/phase-3.5`，总控为 `P3.5-Coord`。阶段 3 的 1037 项单测和 143 项 E2E 属于上一版本。本轮接收 13 项反馈，九个单元，当前验收 4/9。全站美术重构由 Morii 另开会话。本轮仍需解决图上读不出线路、认不出车型、点不到站和实际操作卡顿等影响使用的问题。
 
 [Morii 原话与图 1–16 摘要](../mvp-revision/original.md) · [票样、照片与官方标识来源](../mvp-revision/sources.md) · [项目看板](../../status/dashboard.html) · [独立指令盘](../../status/workflow-atlas.html#current-dispatch)
 
@@ -38,13 +38,13 @@ Codex 总控确认，放行与资料校正 `626cc85`、安装记录 `961f637`、
 
 ## 放行与启动词
 
-每份派单末尾只有该窗口的启动词，包含绝对目录和分支。Morii 在对应 GUI 窗口粘贴。总控负责启动词、写区和验收。资料核查用 Terra，逐行整理与复核链接可用 Luna；工程默认 Sol。总控 2026-12-06 起由新的 Claude 窗口接任，见 [交接书](P3.5-COORD-HANDOFF.md)。总控只做调度、交接、验收、文档与 Git 管理。
+每份派单末尾只有该窗口的启动词，包含绝对目录和分支。Morii 在对应 GUI 窗口粘贴。总控负责启动词、写区和验收。资料核查用 Terra，逐行整理与复核链接可用 Luna；工程默认 Sol。2026-12-06 Morii 决定由原 Claude 总控窗口继续，[交接书](P3.5-COORD-HANDOFF.md)留作下次换手的底稿。总控只做调度、交接、验收、文档与 Git 管理。
 
 | 波次 | 独立窗口 / 启动词 | 开工条件、交付给谁 |
 |---|---|---|
 | 0 | [P3.5-W0-S1 · 站与服务事实](p3.5-w0-s1-facts.md) | 已放行。产出供 Map、Route、Journey、Vehicles 使用的证据表。 |
 | 0 | [P3.5-W0-S2 · 券面、照片与官方素材](p3.5-w0-s2-references.md) | 已放行。逐项授权与替代交 Map、Museum、Vehicles、Route。 |
-| 0 | [P3.5-W0-S3 · 性能与全屏](p3.5-w0-s3-station3d.md) | R1 已回交 `4202a5c`，待总控验收。 |
+| 0 | [P3.5-W0-S3 · 性能与全屏](p3.5-w0-s3-station3d.md) | R1 `4202a5c` 已合入 `6c7224d`。 |
 | 1 | [P3.5-W1-S1 · 地图与复合体](p3.5-w1-s1-map.md) | 两份研究已合入，五单放行。 |
 | 1 | [P3.5-W1-S2 · 选站与票价](p3.5-w1-s2-route.md) | 同上；给 Journey 一份可调用的报价及适用席别示例。 |
 | 1 | [P3.5-W1-S3 · 乘车录入](p3.5-w1-s3-journey.md) | 同上；同波按已有 JourneyAccess 与注入样例开发，真实接线在 Exit 验收。 |
@@ -64,9 +64,9 @@ Codex 总控确认，放行与资料校正 `626cc85`、安装记录 `961f637`、
 
 | 批次 | 当前状态 | 下一次更新依据 |
 |---|---|---|
-| W0-S1 / S2 | 已合入，2/9 | 两份研究的抽验、合并提交与未测边界见下文 |
-| W0-S3 | R1 候选 `4202a5c` READY_FOR_MERGE，待验收 | 按 [R1 表](p3.5-w0-s3-station3d.md#r1--全屏换乘路径恢复)同机重放三项生产反例 |
-| W1-S1 至 S5 | 五树已就绪，共同起点 `a471ffe7352ff64664e348b0a02742cd4fa27baf` | map、route、journey、museum、vehicles 的离线冻结安装均退出 0。pnpm 10.33.0 各复用 201 包，零下载，安装后各树干净。S2 `3b6aaad` 待验收；S3 `c9d0dba` 因跨日批次契约阻塞；S1 `b269b8b`、S4 `1cd6574`、S5 `043e3ee` 由 Claude 交 Gemini 4 Neon 续做 |
+| W0-S1 / S2 | 已合入 | 两份研究的抽验、合并提交与未测边界见下文 |
+| W0-S3 | 已合入 `6c7224d`，4/9 | W2 在正式页复核反馈 4 |
+| W1-S1 至 S5 | 五树已就绪，共同起点 `a471ffe7352ff64664e348b0a02742cd4fa27baf` | map、route、journey、museum、vehicles 的离线冻结安装均退出 0。pnpm 10.33.0 各复用 201 包，零下载，安装后各树干净。S4 已合入 `d9afcee`；S2 退回 [R1](p3.5-w1-s2-route.md#r1--站名覆盖计数2026-12-06-退回)；S3 [跨日前置补丁](p3.5-w1-s3-journey.md#前置补丁--跨日批次总控冻结-2026-12-06)已冻结放行；S1、S5 由 Gemini 4 Neon 续做中 |
 | W2 | 等 W0-S3 和 W1 全部合入 | 建正式验收树，逐条填入 13 项结果 |
 
 首批旧树读取本集成树中的正式派单即可继续。报告保留原 mvpr 名称，标题带正式单号。总控收件后逐次追加日期、单号、候选 SHA、复跑证据、退回理由或合并 SHA，并同步两块看板。
@@ -123,3 +123,31 @@ Claude 接任 P3.5-Coord，现场以集成线 `fa5d5fc5c441961bbb04ac3a05e0bb869
 | W1-S5 vehicles | Claude Opus 5.5 → Gemini 4 Neon | `043e3eefcbd6194a1e8bad96ac082ef29227b4ef` | 暂停换手。判别表、许可照片、服务候选，223/225 头型已区分 | 原窗口已交接，等 Gemini 回交 |
 
 **署名。** 已在各候选和交接提交上读取共同作者行：Codex 单元只署 Codex，Claude 单元只署 Claude，与报告一致；正式验收时还要逐笔复核。Morii 2026-12-06 要求按实际执行者署名（Codex 做的写 Codex，Gemini 做的写 Gemini），并写进全局规则，现已写入 [HANDOFF_PROTOCOL](../HANDOFF_PROTOCOL.md) §2 第 5 条的对照表。Codex 单元派单启动词里的模糊署名已改为 Codex 的具体行。S1/S4/S5 的 Gemini 回交要核对只署 Gemini 行。
+
+## 2026-12-06 · 验收 W0-S3 R1、W1-S4，退回 W1-S2
+
+Morii 决定由原 Claude 总控窗口继续，不另开总控。集成线起点 `27e29d4`，与远端一致；`origin/main@a1a4eb6` 未变。三份候选都核对了：收件树干净；逐笔共同作者行与报告的 Model Used 一致；改动都在 ownedPaths 内（W1-S2 的 `operating-km` 两个文件属 A-K01/A-K02 单独授权）；`git merge-tree` 对集成线无冲突，三单之间无共用文件。
+
+三单一起合入后跑全仓，检查、构建都退出 0。测试有 2 项失败：
+- `data-kansai` 站名覆盖计数 `expected 359 to be 356`，来自 W1-S2，原因见其 R1 节。
+- 行政区几何 5 秒冷启动超时，是 Gate 3 已登记的抖动。
+
+撤掉本地未推送的 W1-S2 合并，重新合 W1-S4 后复跑：`pnpm check` 退出 0，共 14 个任务；`pnpm test` 退出 0，27/27 个任务、1055 项全部通过，含 `station-3d` 140、`web` 191、`ticket-museum` 43、`data-kansai` 72；`pnpm build` 退出 0。本次没有复跑 E2E 和各单的浏览器专项，以原窗口报告的实拍与专项为准，由 W2 在正式页复核。
+
+| 单元 | 执行者与署名 | 候选 | 判定 |
+|---|---|---|---|
+| W0-S3 station3d R1 | Codex Sol，5 笔只署 Codex | `4202a5cf80dc8cc1ba4d82847e652cbdb9b8bce8` | **合入 `6c7224da099baef2ca361b55b44a28c5b5876c75`**。全屏内改动只限局部路线，退出后恢复原路径与焦点。梅田正式 Route 预填 p95 中位 23.080 ms，新宿独立十层 36.755 ms，最差 39.200 ms，三轮均达门槛。新宿冷启动一轮 4509 ms 单列。实体手机、Expo WebView、系统独占全屏未测。 |
+| W1-S4 museum | Claude Opus 5.5 做 M0–M2，4 笔署 Claude；Gemini 4 Neon 做 M3–M5 与定稿，3 笔署 Gemini | `c4b03a48cb8b55e5e38d08166df0843581e6b8ac` | **合入 `d9afcee3c6065e1e4bdae05bb37fadcf241b0115`**。按券种生成票面，逐字段标明证据状态。SVG 与 PNG 真实导出 6 组，四码扫描零命中；双主题共 22 张。`fareProductKind`、`face`、`partSet` 三项持久化仍是 Contract Request，交 W2 随契约落地；落地前正式页不保存券面。 |
+| W1-S2 route | Codex，2 笔只署 Codex | `3b6aaada39cc8287558278dd173db308c6a4d537` | **退回 R1**，只改一处测试计数。[返修启动词](p3.5-w1-s2-route.md#原窗口返修启动词) |
+
+**W1-S3 跨日批次。** 总控按其报告第 5.1 条冻结语义：
+- 契约字段不改，各腿日期为权威。
+- 批次日期必须等于首腿日期。
+- 一次事务，同键幂等。
+- 旧数据不迁移。
+
+前置补丁交由原 Codex 窗口在本单内实施，写区追加 `journey-store` 的 `writes.ts` 与 `writes.test.ts`。[冻结表与续做启动词](p3.5-w1-s3-journey.md#原窗口续做启动词)
+
+**W1-S1、S5。** 两单都由 Gemini 4 Neon 续做中。map 已推进到 `af64923`，报告尚未改状态。vehicles 已推进到 `ef44400`，树上还有未提交改动。两单只署 Gemini 行，与规则一致。
+
+**进度。** 验收 4/9。W2 仍等 S1、S2、S3、S5 合入。

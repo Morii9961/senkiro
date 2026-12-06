@@ -2,13 +2,14 @@
   "schema_version": "1.1",
   "project_id": "senkiro.main",
   "project_name": "SENKIRO",
-  "snapshot_at": "2026-12-06T11:10:10+08:00",
+  "snapshot_at": "2026-12-06T11:47:34+08:00",
   "source": {
     "branch": "integration/phase-3.5",
     "base_main_sha": "a1a4eb6",
-    "integration_sha": "9698b7a7f21f1c0a5d8a54780446de8cf0b5b599",
-    "tests_rerun": false,
+    "integration_sha": "d9afcee3c6065e1e4bdae05bb37fadcf241b0115",
+    "tests_rerun": true,
     "basis": [
+      "2026-12-06 合入 W0-S3 R1（6c7224d）与 W1-S4（d9afcee）后全仓 pnpm check / test / build 退出 0，27/27 个测试任务、1055 项全部通过；未复跑 E2E。W1-S2 合入试跑时 data-kansai 站名覆盖计数 359≠356，退回 R1。",
       "已改写历史署名。262 笔 SHA 对照见 docs/dispatch/mvp-revision/commit-sha-map.csv。以下验收为旧号快照，本次未复跑工程测试。",
       "W0 两份研究已合入。候选 05f6a0d 定向复跑 188 项及三组 Chromium 专项通过，补测发现换乘恢复缺陷。Gate 3 全仓数字为历史基线。",
       "W2 be684ab 双亲合入 a4166e5。559 文件检查、14 包类型检查和构建通过；行政区几何测试首轮 5 秒超时，20 秒上限复跑通过 1037/1037。正式 E2E 143/143，含 Gate 3 的 10/3/2/2 项。入口 181.6 KiB gzip。总控复拍 28 张，三套票与海报实物四码制扫描零命中。",
@@ -20,10 +21,10 @@
   },
   "reporter": {
     "agent": "claude",
-    "note": "2026-12-06 总控换由新的 Claude 窗口接任，交接书 docs/dispatch/phase-3.5/P3.5-COORD-HANDOFF.md。收件盘点见 README 末节。"
+    "note": "2026-12-06 Morii 决定由原 Claude 总控窗口继续。验收与退回记录见 docs/dispatch/phase-3.5/README.md 末节。"
   },
   "stage": "phase_3_5_wave_1",
-  "summary": "W0 两份研究已合入，W1 五树已自 a471ffe 完成离线冻结安装。W0-S3 R1 候选 4202a5c 与 W1-S2 候选 3b6aaad 待验收，W1-S3 契约阻塞，W1-S1/S4/S5 转 Gemini 4 Neon。W2 等待。已验收 2/9。",
+  "summary": "验收 4/9：W0 两份研究、W0-S3 R1 与 W1-S4 已合入。W1-S2 退回 R1（站名覆盖计数），W1-S3 跨日批次语义已冻结，前置补丁交原窗口，W1-S1/S5 由 Gemini 4 Neon 续做。W2 等待。",
   "overall_progress": null,
   "milestones": [
     {
@@ -513,7 +514,7 @@
   ],
   "phase_3_5": {
     "issues": 13,
-    "accepted_units": 2,
+    "accepted_units": 4,
     "wave_1_base": "a471ffe7352ff64664e348b0a02742cd4fa27baf",
     "units": [
       {
@@ -535,50 +536,52 @@
       {
         "id": "P3.5-W0-S3",
         "title": "站内 3D 性能与全屏",
-        "status": "submitted",
+        "status": "merged",
         "brief": "docs/dispatch/phase-3.5/p3.5-w0-s3-station3d.md",
-        "candidate_sha": "4202a5cf80dc8cc1ba4d82847e652cbdb9b8bce8",
-        "review": "R1 候选 4202a5c READY_FOR_MERGE，待总控验收；原窗口自测新宿独立十层 p95 中位 36.755 ms。前一候选 0c7d948 曾退回 R1。W2 等待。梅田侧栏 p95 中位 24.545 ms，最差 26.920 ms。新宿独立预览 p95 47.3–52.2 ms 超过 40 ms。"
+        "review": "R1 4202a5c 合入。梅田正式 Route 预填 p95 中位 23.080 ms，新宿独立十层 36.755 ms（最差 39.200 ms），三轮均达 p50 ≤25 / p95 ≤40 ms。",
+        "merge_sha": "6c7224da099baef2ca361b55b44a28c5b5876c75",
+        "report": "docs/dispatch/reports/mvpr-station3d.md"
       },
       {
         "id": "P3.5-W1-S1",
         "title": "Atlas 地图与复合体",
-        "status": "handoff",
+        "status": "in_progress",
         "brief": "docs/dispatch/phase-3.5/p3.5-w1-s1-map.md",
-        "head_sha": "b269b8b790930a7f1e6bf19af4f639f4eeae5139",
-        "review": "Claude Opus 5.5 交 Gemini 4 Neon 续做。"
+        "head_sha": "af649232115148312cc159617fa6b8b665791b5c",
+        "review": "Gemini 4 Neon 续做中（af64923），未回交。"
       },
       {
         "id": "P3.5-W1-S2",
         "title": "地图端点、规划与报价",
-        "status": "submitted",
+        "status": "rework",
         "brief": "docs/dispatch/phase-3.5/p3.5-w1-s2-route.md",
         "candidate_sha": "3b6aaada39cc8287558278dd173db308c6a4d537",
-        "review": "READY_FOR_MERGE，待总控验收。"
+        "review": "3b6aaad 退回 R1：机场线营业里程使 data-kansai 站名覆盖计数 356→359，测试未同步。"
       },
       {
         "id": "P3.5-W1-S3",
         "title": "个人乘车录入",
-        "status": "blocked",
+        "status": "rework",
         "brief": "docs/dispatch/phase-3.5/p3.5-w1-s3-journey.md",
         "head_sha": "c9d0dbae9016a0a09a64cbfb1624c453959524bc",
-        "review": "往返跨日批次需 journey-store 契约前置补丁。"
+        "review": "跨日批次语义已冻结，journey-store writes 前置补丁交原 Codex 窗口。"
       },
       {
         "id": "P3.5-W1-S4",
         "title": "票种与纪念票收藏",
-        "status": "handoff",
+        "status": "merged",
         "brief": "docs/dispatch/phase-3.5/p3.5-w1-s4-museum.md",
-        "head_sha": "1cd65744188f23f110af7f9fc84a37e91df90eac",
-        "review": "Claude Opus 5.5 交 Gemini 4 Neon 续做；三项契约字段待冻结。"
+        "review": "c4b03a4 合入（Claude M0–M2，Gemini 4 Neon M3–M5）。fareProductKind / face / partSet 持久化交 W2 随契约落地。",
+        "merge_sha": "d9afcee3c6065e1e4bdae05bb37fadcf241b0115",
+        "report": "docs/dispatch/reports/mvpr-museum.md"
       },
       {
         "id": "P3.5-W1-S5",
         "title": "车型识别与实拍图鉴",
-        "status": "handoff",
+        "status": "in_progress",
         "brief": "docs/dispatch/phase-3.5/p3.5-w1-s5-vehicles.md",
-        "head_sha": "043e3eefcbd6194a1e8bad96ac082ef29227b4ef",
-        "review": "Claude Opus 5.5 交 Gemini 4 Neon 续做。"
+        "head_sha": "ef4440002976f66c7f6a69a90700e6b2daf6b4d5",
+        "review": "Gemini 4 Neon 续做中（ef44400），未回交。"
       },
       {
         "id": "P3.5-W2",
