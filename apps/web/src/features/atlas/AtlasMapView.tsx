@@ -192,7 +192,7 @@ export default function AtlasMapView({
       return undefined;
     }
     map.touchZoomRotate.disableRotation();
-    map.addControl(new maplibregl.AttributionControl({ compact: true }), 'bottom-left');
+    map.addControl(new maplibregl.AttributionControl({ compact: true }), 'top-right');
     let userExpandedAttribution = false;
     const attribButton = element.querySelector<HTMLButtonElement>('.maplibregl-ctrl-attrib-button');
     const onAttribClick = () => {

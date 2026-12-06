@@ -7,6 +7,7 @@
  */
 import { type AppRegion, HUB_REGION } from '@senkiro/contracts';
 import { lazy, useEffect, useMemo, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { useAppSearch, useUpdateSearch } from '../../app/hooks.ts';
 import { SlotBoundary, useShellSlots } from '../../slots/slots.tsx';
 import { useShellUi } from '../../state/ui-store.ts';
@@ -115,15 +116,18 @@ export function AtlasMapLayer({ region }: { region: AppRegion }) {
         onChoose={(choice) => setPendingChoice(choice)}
         onClearChoice={() => setPendingChoice(null)}
       />
-      {pendingChoice !== null && ready !== null ? (
-        <AtlasCandidateList
-          choice={pendingChoice}
-          index={ready.index}
-          lang={search.lang}
-          onSelect={onPick}
-          onCancel={() => setPendingChoice(null)}
-        />
-      ) : null}
+      {pendingChoice !== null && ready !== null
+        ? createPortal(
+            <AtlasCandidateList
+              choice={pendingChoice}
+              index={ready.index}
+              lang={search.lang}
+              onSelect={onPick}
+              onCancel={() => setPendingChoice(null)}
+            />,
+            document.body,
+          )
+        : null}
     </SlotBoundary>
   );
 }

@@ -57,8 +57,8 @@
 .candidates {
   position: fixed;
   right: var(--sk-space-4);
-  bottom: 3.5rem;
-  z-index: 30;
+  bottom: 5.75rem;
+  z-index: 90;
   display: grid;
   gap: var(--sk-space-2);
   width: min(22rem, calc(100vw - 2rem));
@@ -146,13 +146,18 @@
   font-weight: 600;
 }
 
-@media (max-width: 720px) {
+@media (max-width: 767px) {
+  .mapView :global(.maplibregl-ctrl-top-right) {
+    top: calc(var(--sk-dock-bottom, 9rem) + var(--sk-space-1));
+    right: var(--sk-space-2);
+  }
+
   .candidates {
     left: var(--sk-space-2);
     right: var(--sk-space-2);
     bottom: var(--sk-space-2);
     width: auto;
-    max-height: 52vh;
+    max-height: 55vh;
   }
 }
 

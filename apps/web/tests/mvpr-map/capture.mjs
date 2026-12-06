@@ -108,6 +108,14 @@ const SCENES = [
     click: 'station:sk:station:kansai:jr-west-tennoji',
   },
   {
+    id: '06b-tennoji-services',
+    region: 'kansai',
+    at: [135.5133, 34.6468],
+    zoom: 15.5,
+    viewport: DESKTOP,
+    click: 'station:sk:station:kansai:jr-west-tennoji',
+  },
+  {
     id: '07-kudanshita-click',
     region: 'kanto',
     at: [139.7515, 35.6955],
