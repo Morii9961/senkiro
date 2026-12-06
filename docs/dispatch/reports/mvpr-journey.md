@@ -1,13 +1,13 @@
 # P3.5-W1-S3 · 从上下车站录入乘车
 
-- **Status**: `BLOCKED`
+- **Status**: `READY_FOR_MERGE`
 - **Branch**: `feat/mvpr-journey`
 - **Base Commit**: `a471ffe7352ff64664e348b0a02742cd4fa27baf`
-- **Head Commit**: 本报告提交。已验证的跨日存储提交为 `116efdc8052ee79d6125f83171c22f3a049b8399`，正式入口及验收脚本提交为 `bdecf0e6d227297e91ad7c72978a0c7391fe8acd`。
+- **Head Commit**: 本报告与 R2 用例修订同笔提交。已验证的跨日存储提交为 `116efdc8052ee79d6125f83171c22f3a049b8399`，正式入口及验收脚本提交为 `bdecf0e6d227297e91ad7c72978a0c7391fe8acd`。
 - **Model Used**: Codex，本窗口实际编写并验证。各提交只加 Codex 共同作者。
 - **集成目标** `integration/phase-3.5`，跨日续作时核对为 `fe11bb229ac8dd38c163f558a748577b7a3433b2`。
 
-跨日 SQLite 补丁和正式表单已经接通。正式页一次确认保存了 12 月 4 日去程、5 日回程，刷新后两日足迹各有一条。当前唯一验收阻塞是根目录 `pnpm test`，写区外的 Atlas 联动用例仍操作旧版的线路下拉框和区段复选框。总控可按第 5.1 条更新用例的录入步骤，再复跑根测试。
+跨日 SQLite 补丁和正式表单已经接通。正式页一次确认保存了 12 月 4 日去程、5 日回程，刷新后两日足迹各有一条。R2 将 Atlas 联动用例接入端点录入，复验结果见第 8 节。
 
 ## 1. 开工基线与写区
 
@@ -20,6 +20,7 @@
 - `apps/web/src/features/journey/` 中的 `JourneyWorkspace.tsx`、`ManualRideComposer.tsx`、`manual-segment-builder.ts`、`journey-messages.ts`、`journey.module.css`
 - 同目录 `ride-entry-{composer.tsx,confirmation.ts,copy.ts,data.ts,leg.tsx,paths.ts,review.ts,search.tsx}`
 - `apps/web/tests/journey-vehicles/journey-flow.test.tsx`
+- R2 追加的 `apps/web/tests/journey-vehicles/atlas-journey.test.tsx` 中的「keeps Timeline and Atlas highlights consistent across confirm and delete」用例
 - `apps/web/tests/mvpr-journey/{capture.mjs,capture-mixed-dates.mjs,fixtures.ts,preview.html,preview.tsx,ride-entry.test.tsx}`
 - 总控追加的 `packages/journey-store/{src/writes.ts,tests/writes.test.ts}`
 - `docs/dispatch/reports/mvpr-journey.md`
@@ -83,7 +84,7 @@
 
 ## 5. Contract Requests 与 Exit 复验
 
-1. **根测试的 Atlas 联动用例，当前阻塞。** `apps/web/tests/journey-vehicles/atlas-journey.test.tsx:212` 以下按 `选择线路`、首个区段复选框和 `确认保存实乘` 操作，现行录入页在首步即找不到旧控件。该文件在本单写区外，首轮改为端点录入后仍存在旧用例。建议该文件所有者在这条用例中用 `initialLineId` 和 `initialEndpoints` 预填 `seg0` 对应的两端，点击 `确认并保存乘车`，保留原有 Atlas 点亮与撤销点亮的断言，再复跑 `pnpm test`。
+1. **根测试的 Atlas 联动用例，R2 已修复。** 跨日续作时，旧用例在查找 `选择线路` 控件时失败。R2 获得这条用例的写区授权，通过 `initialLineId` 和 `initialEndpoints` 预填 `seg0` 对应的线路和端点，再点击 `确认并保存乘车`。原有区段点亮与删除后取消点亮的断言原样保留。
 2. **W1-S2 Route 接口。** 在正式宿主给 `JourneyWorkspace.rideEntryDependencies` 注入有日期和方向的 `services`。每个服务模式提供线路 ID、按方向排列的站及区段、允许上下车的站、有效期、可用时的正式 `routeServiceId`、来源，跨社时还需已验证的直通交界。`products(context)` 返回适用席别与附加券 ID。`quote(context + product)` 复用 Route 正式计价入口，输入两个成员站 ID、区段顺序、日期、实际线路和服务。输出源引用、带稳定 ID 的分项与经核实总额，部分报价总额为 `null`，无报价返回 `null`。不适用的附加券不能出现在产品列表。换日、路线、服务或席别后需要重新匹配。用真实输入复验 A-X02（临空城无 HARUKA 上下车）、A-X04（旧 HARUKA 京阪范围不能拿来报价机场线）、跨公司合计与不能分摊、重复附加费和现有 Route 草稿。
 3. **W1-S5 Vehicles 接口。** `vehicleCandidates(context)` 返回正式目录 ID 与来源，输入沿用 Route 端点、段序、日期、线路和已确认服务。无证据返回空数组，未登记车系的目录 ID 保持未知。复验同线关空快速与 HARUKA 分开、跨社直通允许经证实的非本社车型、271 系缺 ID 时省略候选、历史日期和主动目录手选。线路或运营商单独出现不足以推荐车型。
 4. **W2 Exit 挂载。** 保留 `JourneyAccess` 四个写回调，以及 `onRefresh`。默认页入口 `?module=journey` 已实测，Route 草稿入口仍走 `initialRouteDrafts`。Atlas 上下文预填使用 `initialComposerOpen`、`initialLineId`、`initialEndpoints` 与 `initialDate`。正式装配 `rideEntryDependencies` 时带上 `supportsMixedDates: true`。对外 URL、返回、全屏与导航恢复由 Exit 负责。三语键见 `ride-entry-copy.ts`，真实记录样例见正式生产页载荷。新建实乘表单在写失败时保留本次输入，跨页面恢复由 Exit 宿主决定。
@@ -120,4 +121,23 @@
 
 - 自有提交包含前端、已获追加授权的两项存储文件、测试和本报告。截图、隔离本地库导出、构建产物均在 Git 忽略目录。未带入密钥、原始数据或未经授权素材。
 - 正式数据使用项目已有轨道图及 W0 台账，样例金额与跨社反例只在验收夹具。经过站仍只记通过，合成数据不能进入个人实乘统计。
-- 总控放行第 5.1 条的单文件测试修订后，先复跑该用例与根 `pnpm test`，通过后再更新整单状态。跨日 SQLite、真实入口和照片证据均已留存。W2 按第 5.2–5.4 条接入真实依赖并复验。未运行全量 Playwright E2E，未验证实体手机、系统软键盘、系统日文 IME 与 W2 正式接线。
+- 跨日 SQLite、真实入口和照片证据均已留存。W2 按第 5.2–5.4 条接入真实依赖并复验。未运行全量 Playwright E2E，未验证实体手机、系统软键盘、系统日文 IME 与 W2 正式接线。
+
+## 8. R2 · Atlas 联动旧用例
+
+续作路径为 `E:\Workteree\SENKIRO\mvpr-journey`，分支 `feat/mvpr-journey`，起点 `c38cf9ff52acb4794c74df342fab05665d1bebfa`。`git rev-parse --show-toplevel`、`git branch --show-current`、`git rev-parse HEAD`、`git status --porcelain=v1` 均退出 0，工作树干净。派单来自集成树 `9f6358c51470053d4ba857729b9d951e7a75dc4b` 的 R2 末节。
+
+用京都线的 `seg0.fromStationId` 和 `seg0.toStationId` 预填上下车站。确认后仍断言该区段点亮、比例为 `1 /`，删除后仍断言取消点亮、比例为 `0 /`。本文件其他用例与应用代码保留原样。
+
+| PowerShell 命令 | 退出码和结果 |
+| --- | --- |
+| `pnpm --filter @senkiro/web exec vitest run tests/journey-vehicles/atlas-journey.test.tsx` | `0`，1 个文件、2 项通过 |
+| `pnpm --filter @senkiro/web test` | 默认并发首跑 `1`，出现多条 5 秒超时及随后的失败。设置 `$env:VITEST_MAX_WORKERS = '2'` 后以同一命令复跑退出 `0`，17 个文件、193 项通过。 |
+| 根目录 `pnpm check` | `0`，14/14 个任务成功，13 个命中缓存 |
+| 根目录 `pnpm test` | 默认并发首跑 `1`，26/27 个任务成功，Web 出现多条 5 秒超时及随后的失败。 |
+| 设置 `$env:VITEST_MAX_WORKERS = '2'` 后在根目录运行 `pnpm test --env-mode=loose --concurrency=2` | `0`，27/27 个任务成功，0 个命中缓存。Web 193 项、data-kansai 72 项全部通过。 |
+| 根目录 `pnpm build` | `0`，14/14 个任务成功，14 个命中缓存 |
+
+两次复跑只调整命令的运行并发，保留测试超时和所有断言。根复跑透传 Vitest 的 worker 设置。行政区几何用例在根复跑中通过，未触发单独复跑。命令日志见工作树的 `apps/web/playwright-report/mvpr-journey/r2/commands/`。
+
+本轮复验覆盖 Atlas 确认点亮、删除后取消点亮与完整 Web 用例。未重新进行浏览器生产页实录、全量 Playwright E2E、实体手机或 W2 真实依赖接线。此前的跨日实录证据见第 6 节。
