@@ -3,22 +3,25 @@
 - **Status**: `BLOCKED`
 - **Branch**: `feat/mvpr-journey`
 - **Base Commit**: `a471ffe7352ff64664e348b0a02742cd4fa27baf`
-- **Head Commit**: 本报告提交。已验证的代码与验收脚本提交为 `9946cc546c7f2facd0a075845f83eec0b85d4a41`。
-- **Model Used**: Codex，本窗口实际编写并验证。两笔提交各只加 Codex 共同作者。
-- **集成目标** `integration/phase-3.5`。2026-12-06 回交时见到 `9698b7a7f21f1c0a5d8a54780446de8cf0b5b599`。
+- **Head Commit**: 本报告提交。已验证的跨日存储提交为 `116efdc8052ee79d6125f83171c22f3a049b8399`，正式入口及验收脚本提交为 `bdecf0e6d227297e91ad7c72978a0c7391fe8acd`。
+- **Model Used**: Codex，本窗口实际编写并验证。各提交只加 Codex 共同作者。
+- **集成目标** `integration/phase-3.5`，跨日续作时核对为 `fe11bb229ac8dd38c163f558a748577b7a3433b2`。
 
-现有 SQLite 批次接口拒绝不同日期的乘车腿。两腿可独立填写日期，启用能力后前端提交一个含各腿真实日期的批次。正式页当前保护输入并阻止跨日提交。同日批次已通过正式入口和 SQLite 回归。第 5 节给出总控需要另行放行的共享改动和 W2 接线。
+跨日 SQLite 补丁和正式表单已经接通。正式页一次确认保存了 12 月 4 日去程、5 日回程，刷新后两日足迹各有一条。当前唯一验收阻塞是根目录 `pnpm test`，写区外的 Atlas 联动用例仍操作旧版的线路下拉框和区段复选框。总控可按第 5.1 条更新用例的录入步骤，再复跑根测试。
 
 ## 1. 开工基线与写区
 
 开工时 `git rev-parse --show-toplevel` 返回 `E:/Workteree/SENKIRO/mvpr-journey`，`git branch --show-current` 返回 `feat/mvpr-journey`，`git rev-parse HEAD` 返回放行提交 `a471ffe7352ff64664e348b0a02742cd4fa27baf`，`git status --porcelain=v1` 为空。四条命令和对 `2e0f089`、`f0f5632` 的两次 `git merge-base --is-ancestor <合并提交> HEAD` 均退出 0。独立树是总控登记的已安装工作树。
+
+跨日续作重新核对路径、分支与干净状态，四条检查均退出 0，续作起点为 `c9d0dbae9016a0a09a64cbfb1624c453959524bc`。依据集成树派单末节「前置补丁 · 跨日批次」实施。 [P3.5-W1-S3 派单](../phase-3.5/p3.5-w1-s3-journey.md#前置补丁--跨日批次总控冻结-2026-12-06)
 
 `git diff --name-only a471ffe7352ff64664e348b0a02742cd4fa27baf...HEAD` 的范围符合 ownedPaths。分组如下，目录前缀与派单一致。
 
 - `apps/web/src/features/journey/` 中的 `JourneyWorkspace.tsx`、`ManualRideComposer.tsx`、`manual-segment-builder.ts`、`journey-messages.ts`、`journey.module.css`
 - 同目录 `ride-entry-{composer.tsx,confirmation.ts,copy.ts,data.ts,leg.tsx,paths.ts,review.ts,search.tsx}`
 - `apps/web/tests/journey-vehicles/journey-flow.test.tsx`
-- `apps/web/tests/mvpr-journey/{capture.mjs,fixtures.ts,preview.html,preview.tsx,ride-entry.test.tsx}`
+- `apps/web/tests/mvpr-journey/{capture.mjs,capture-mixed-dates.mjs,fixtures.ts,preview.html,preview.tsx,ride-entry.test.tsx}`
+- 总控追加的 `packages/journey-store/{src/writes.ts,tests/writes.test.ts}`
 - `docs/dispatch/reports/mvpr-journey.md`
 
 ## 2. S0–S4 实证与事实来源
@@ -39,9 +42,9 @@
 
 **S4 · 回滚、重试与旧数据。** 在真正的 SQLite WASM 中，首腿暂写后，第二腿以已存在 ID 触发 `CONFLICT`，失败后整个 JSON 备份与写前逐字段相同。再发原始有效载荷成功写入；模拟回执丢失后重发，三次表单载荷的键、两条 ID、时间戳与事实一致，二次成功回执不会重复写入。改备注后的重试会产生新键。环状线同日往返有 2 条记录，去程 5 段反向复用后覆盖仍为 5 段，实访只计端点 2 站。旧样例仅改备注后，其 ID、原付款、车型、来历、区段方向和到访仍在，撤销恢复原内容，审计更新时间按存储惯例变化。前置的 10 项回归保留草稿补段、方向、混合拓扑、来源、合成隔离、校验失败、批次、撤销和删除。新增 7 项同时覆盖通票、0、未知、分摊、车型检索、跨社、跨日阻断和报价更新。
 
-**正式应用留证。** 最终生产包在 `?module=journey&date=2026-12-04&theme=dark&lang=zh-CN` 里实录机场同日往返。刷新后 `opfs-sahpool` 导出 2 条乘车、2 条操作日志、4 条区段行、6 条到访行，去重后 2 个区段、2 个实访站。临空城的两条证据都是 `passed_through`，正反两腿分别保存 281 与 223 目录 ID、`null` 与 `0`。跨日时正式页保存按钮禁用，恢复同日后仍保留有效输入。全过程 0 条 Chromium `pageerror`。
+**首轮正式应用留证。** 生产包在 `?module=journey&date=2026-12-04&theme=dark&lang=zh-CN` 里实录机场同日往返。刷新后 `opfs-sahpool` 导出 2 条乘车、2 条操作日志、4 条区段行、6 条到访行，去重后 2 个区段、2 个实访站。临空城的两条证据都是 `passed_through`，正反两腿分别保存 281 与 223 目录 ID、`null` 与 `0`。首轮正式页曾拦截跨日提交，续作结果见第 6 节。全过程 0 条 Chromium `pageerror`。
 
-## 3. 实际执行的验证
+## 3. 首轮实际执行的验证
 
 | 命令 | 退出码与结果 |
 | --- | --- |
@@ -55,7 +58,7 @@
 | 放行树 PowerShell here-string 管道执行 `node --input-type=module` + Chromium 图 11 实录 | `0`，旧表单实录一次，保存 `00-figure11-before.png`、候选清单和原 SQLite 导出 |
 | `git diff --check`、`git diff --cached --check`、`git status --porcelain=v1` | `0`，通过空白校验。代码提交后工作树为空。 |
 
-早期类型检查发现模式 ID 与测试夹具类型不匹配。首轮视觉及定向测试发现机场站读音缺失。修复后上述命令通过。未运行全仓测试与全量 E2E。实体手机、系统软键盘与系统日文 IME 未实测。触屏输入用 Chromium `hasTouch`、真实 `tap` 和同尺寸视口，验证了输入焦点、无横溢、长路径换行、错误与确认可点。
+早期类型检查发现模式 ID 与测试夹具类型不匹配。首轮视觉及定向测试发现机场站读音缺失。修复后上述命令通过。续作的根目录检查、测试及构建退出码见第 6 节。实体手机、系统软键盘与系统日文 IME 未实测。触屏输入用 Chromium `hasTouch`、`tap` 和同尺寸视口，验证了输入焦点、无横溢、长路径换行、错误与确认可点。
 
 ## 4. S5 逐图观察
 
@@ -80,15 +83,41 @@
 
 ## 5. Contract Requests 与 Exit 复验
 
-1. **JourneyAccess / SQLite 跨日批次，当前阻塞。** 请总控另行放行共享补丁。调用传入一个 `ConfirmJourneyRidesInput`。批次 `travelDate` 保留首腿日期用于兼容，`legs[n].ride.travelDate` 是各条权威日期并各自校验。存储仍用一次事务，保留同键同载荷重放与不同载荷的冲突语义，旧同日批次与已存记录继续读取。当前 `packages/journey-store/src/writes.ts` 要求所有腿与批次日期相等。测试在第一轮回滚后用同一未写入的两腿 ID，把回程改为 `2026-12-05`、去程保持 `2026-12-04`，返回 `INVALID_INPUT`，备份仍与写前一致。接通后在 `JourneyWorkspace.rideEntryDependencies.supportsMixedDates` 启用并用真实 SQLite 复跑不同日期、第二腿失败回滚、回执丢失重试及两日足迹。
+1. **根测试的 Atlas 联动用例，当前阻塞。** `apps/web/tests/journey-vehicles/atlas-journey.test.tsx:212` 以下按 `选择线路`、首个区段复选框和 `确认保存实乘` 操作，现行录入页在首步即找不到旧控件。该文件在本单写区外，首轮改为端点录入后仍存在旧用例。建议该文件所有者在这条用例中用 `initialLineId` 和 `initialEndpoints` 预填 `seg0` 对应的两端，点击 `确认并保存乘车`，保留原有 Atlas 点亮与撤销点亮的断言，再复跑 `pnpm test`。
 2. **W1-S2 Route 接口。** 在正式宿主给 `JourneyWorkspace.rideEntryDependencies` 注入有日期和方向的 `services`。每个服务模式提供线路 ID、按方向排列的站及区段、允许上下车的站、有效期、可用时的正式 `routeServiceId`、来源，跨社时还需已验证的直通交界。`products(context)` 返回适用席别与附加券 ID。`quote(context + product)` 复用 Route 正式计价入口，输入两个成员站 ID、区段顺序、日期、实际线路和服务。输出源引用、带稳定 ID 的分项与经核实总额，部分报价总额为 `null`，无报价返回 `null`。不适用的附加券不能出现在产品列表。换日、路线、服务或席别后需要重新匹配。用真实输入复验 A-X02（临空城无 HARUKA 上下车）、A-X04（旧 HARUKA 京阪范围不能拿来报价机场线）、跨公司合计与不能分摊、重复附加费和现有 Route 草稿。
 3. **W1-S5 Vehicles 接口。** `vehicleCandidates(context)` 返回正式目录 ID 与来源，输入沿用 Route 端点、段序、日期、线路和已确认服务。无证据返回空数组，未登记车系的目录 ID 保持未知。复验同线关空快速与 HARUKA 分开、跨社直通允许经证实的非本社车型、271 系缺 ID 时省略候选、历史日期和主动目录手选。线路或运营商单独出现不足以推荐车型。
-4. **W2 Exit 挂载。** 保留 `JourneyAccess` 四个写回调，以及 `onRefresh`。默认页入口 `?module=journey` 已实测，Route 草稿入口仍走 `initialRouteDrafts`。Atlas 上下文预填使用 `initialComposerOpen`、`initialLineId`、`initialEndpoints` 与 `initialDate`；对外 URL、返回、全屏与导航恢复由 Exit 负责。三语键见 `ride-entry-copy.ts`，真实记录样例见正式生产页载荷。新建实乘表单在写失败时保留本次输入，跨页面恢复由 Exit 宿主决定。
+4. **W2 Exit 挂载。** 保留 `JourneyAccess` 四个写回调，以及 `onRefresh`。默认页入口 `?module=journey` 已实测，Route 草稿入口仍走 `initialRouteDrafts`。Atlas 上下文预填使用 `initialComposerOpen`、`initialLineId`、`initialEndpoints` 与 `initialDate`。正式装配 `rideEntryDependencies` 时带上 `supportsMixedDates: true`。对外 URL、返回、全屏与导航恢复由 Exit 负责。三语键见 `ride-entry-copy.ts`，真实记录样例见正式生产页载荷。新建实乘表单在写失败时保留本次输入，跨页面恢复由 Exit 宿主决定。
 
-截至交接，Route 分支仍在放行提交，Vehicles 分支仍在 `256adde334554f08640fe7134e48a423d963fc5` 的配额交接点。同波金额和服务 A/B 是标注的注入样例，生产页实际使用 W0 有据机场子集和已有 Route 草稿。待联测的真实 Route 适用席别、正式报价、Vehicles 候选、W2 URL 和实体手机验收在本单范围外。共用契约、存储包、正式壳以及共享测试夹具由原所有者维护。
+同波金额和服务 A/B 是标注的注入样例，生产页实际使用 W0 有据机场子集和已有 Route 草稿。真实 Route 适用席别及正式报价、Vehicles 候选和 W2 URL 由 W2 联测。共用契约、SQLite 结构、正式壳和共享测试夹具由原所有者维护。
 
-## 6. 开源与恢复核对
+## 6. 跨日续作验证
 
-- 自有提交包含前端、测试和本报告。截图、隔离本地库导出、构建产物均在 Git 忽略目录。未带入密钥、原始数据或未经授权素材。
+存储仍调用逐条日期校验，批次 `travelDate` 必须等于第一腿日期。一批记录使用一次事务，回执按原提交顺序返回。同键同载荷比较包含各腿日期，旧同日批次与备份格式照常使用。包级测试验证两个行政区使用各自的行程日期、首腿日期不符和无效日被拒、第二腿 ID 冲突回滚、同键同载荷重试，以及旧批次已有编辑和删除后仍能重放回执。Web 定向测试用真实 SQLite 保存了 4 日与 5 日的环线两腿，并验证冲突回滚、回执丢失后的准确重发与两日顺序。
+
+正式入口在深浅主题各用全新 Chromium 上下文完成一次机场跨日录入。去程 2026-12-04 関西空港→日根野，从候选确认 HARUKA 281 系，使用通票，实付 `null`。回程 2026-12-05 日根野→関西空港，服务保留未知，主动搜索目录后确认 223 系，实付数值 `0`。刷新后时间轴按 5 日、4 日显示两条。每份 OPFS 导出的原始日志有 2 行和 1 个批次回执，正反段序各两段，唯一段与实访站均为 2，临空城两次均只记通过。两次分别有 0 条 `pageerror`。
+
+| PowerShell 实际命令 | 退出码与结果 |
+| --- | --- |
+| `pnpm --filter @senkiro/journey-store test` | `0`，5 个测试文件、21 项通过 |
+| `pnpm --filter @senkiro/web typecheck` | `0` |
+| `pnpm --filter @senkiro/web exec vitest run tests/journey-vehicles/journey-flow.test.tsx tests/mvpr-journey/ride-entry.test.tsx --reporter=dot` | `0`，2 个测试文件、17 项通过 |
+| 根目录 `pnpm check` | `0`，14/14 个任务成功，12 个命中缓存 |
+| 根目录 `pnpm test` | `1`，26/27 个任务成功，25 个命中缓存。Web 192/193 项通过，唯一失败见第 5.1 条。行政区几何所在文件的 6 项记录为通过，未触发 5 秒冷启动超时或单独复跑。 |
+| 根目录 `pnpm build` | `0`，14/14 个任务成功，12 个命中缓存。既有大产物仍触发 Vite 体积提示。 |
+| 从工作树根启动 `pnpm --filter @senkiro/web exec vite preview --host 127.0.0.1 --port 27675 --strictPort`，从 `apps/web` 运行 `node tests/mvpr-journey/capture-mixed-dates.mjs` | 生产预览就绪，采集 `0`，2 份真实 OPFS 备份、4 张生产实拍。 |
+| 从工作树根启动 `pnpm --filter @senkiro/web exec vite --host 127.0.0.1 --port 27674 --strictPort`，从 `apps/web` 设置 `$env:SENKIRO_MVPR_JOURNEY_URL = 'http://127.0.0.1:27674'` 和 `$env:SENKIRO_MVPR_JOURNEY_SHOTS = 'playwright-report/mvpr-journey/cross-day/fixtures'` 后运行 `node tests/mvpr-journey/capture.mjs` | 验收服务器就绪，采集 `0`，14 张复拍。 |
+
+续作证据位于 `apps/web/playwright-report/mvpr-journey/cross-day/`。`fixtures/` 的 14 张桌面和窄屏图均逐张打开，结论见第 4 节。同波双腿和付款机位已看见 4/5 日分列与未分摊状态，所有机位均无横溢、无 `pageerror`。生产机位逐张记录如下。
+
+| `production/` 中的截图 | 逐张观察 |
+| --- | --- |
+| `cross-day-review-light.png` | 侧栏并排显示 4 日和 5 日，去程通票、回程 0 与日历可辨。完整复核与一次确认通过滚动到达。 |
+| `cross-day-review-dark.png` | 两腿日期、服务和付款对比清晰，回程金额输入焦点可见。 |
+| `cross-day-timeline-light.png` | 刷新后同屏显示 5 日回程、4 日去程两组时间轴，0 日元与未知分开。 |
+| `cross-day-timeline-dark.png` | 回程 223 系、去程 281 系以及两组条目的编辑、撤销和删除控件可辨。 |
+
+## 7. 开源与恢复核对
+
+- 自有提交包含前端、已获追加授权的两项存储文件、测试和本报告。截图、隔离本地库导出、构建产物均在 Git 忽略目录。未带入密钥、原始数据或未经授权素材。
 - 正式数据使用项目已有轨道图及 W0 台账，样例金额与跨社反例只在验收夹具。经过站仍只记通过，合成数据不能进入个人实乘统计。
-- 总控放行第 5.1 条后，先用报告中跨日载荷复验 SQLite 与真实入口，再更新整单状态。W2 按第 5.2–5.4 条接入实际服务并重新拍派单指定机位。
+- 总控放行第 5.1 条的单文件测试修订后，先复跑该用例与根 `pnpm test`，通过后再更新整单状态。跨日 SQLite、真实入口和照片证据均已留存。W2 按第 5.2–5.4 条接入真实依赖并复验。未运行全量 Playwright E2E，未验证实体手机、系统软键盘、系统日文 IME 与 W2 正式接线。
