@@ -114,3 +114,58 @@ describe('StationExplorer route prefill (routeFromId / routeToId)', () => {
     unmount();
   });
 });
+
+describe('StationExplorer fullscreen route drafts', () => {
+  it('isolates a controlled mode and publishes changes from the sidebar', () => {
+    const onStepFreeChange = vi.fn();
+    const onLevelChange = vi.fn();
+    const onSelect = vi.fn();
+    const { container, unmount } = render(
+      <StationExplorer
+        dataset={umedaHubDataset}
+        locale="en"
+        routeFromId={UMEDA_JR}
+        routeToId={UMEDA_HANKYU}
+        stepFree={false}
+        onStepFreeChange={onStepFreeChange}
+        onLevelChange={onLevelChange}
+        onSelect={onSelect}
+      />,
+    );
+    const dialog = container.querySelector('dialog');
+    const enter = container.querySelector<HTMLButtonElement>('[data-station-enter-fullscreen]');
+    const mode = container.querySelector<HTMLInputElement>('input[type=checkbox]');
+    if (!dialog || !enter || !mode) {
+      throw new Error('missing route controls');
+    }
+    dialog.showModal = () => {
+      dialog.open = true;
+    };
+    dialog.close = () => {
+      dialog.open = false;
+    };
+    act(() => enter.click());
+    act(() => mode.click());
+    expect(result(container)?.getAttribute('data-station-route-mode')).toBe('step_free');
+    const [from] = selects(container);
+    if (!from) {
+      throw new Error('missing departure select');
+    }
+    from.value = '';
+    act(() => from.dispatchEvent(new Event('change', { bubbles: true })));
+    expect(explorer(container)?.getAttribute('data-route-prefill')).toBe('edited');
+    expect(onStepFreeChange).not.toHaveBeenCalled();
+    expect(onLevelChange).not.toHaveBeenCalled();
+    expect(onSelect).not.toHaveBeenCalled();
+    act(() =>
+      container.querySelector<HTMLButtonElement>('[data-station-exit-fullscreen]')?.click(),
+    );
+    expect(selects(container).map((select) => select.value)).toEqual([UMEDA_JR, UMEDA_HANKYU]);
+    expect(result(container)?.getAttribute('data-station-route-mode')).toBe('standard');
+    expect(explorer(container)?.getAttribute('data-route-prefill')).toBe('applied');
+    expect(document.activeElement).toBe(enter);
+    act(() => mode.click());
+    expect(onStepFreeChange.mock.calls).toEqual([[true]]);
+    unmount();
+  });
+});

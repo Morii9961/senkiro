@@ -61,6 +61,17 @@ function segmentsCross(a: ScreenPoint, b: ScreenPoint, c: ScreenPoint, d: Screen
   return cross(c, d, a) * cross(c, d, b) < 0 && cross(a, b, c) * cross(a, b, d) < 0;
 }
 
+function crossesOutline(a: ScreenPoint, b: ScreenPoint, polygon: readonly ScreenPoint[]) {
+  let previous = polygon.at(-1);
+  for (const point of polygon) {
+    if (previous && segmentsCross(a, b, previous, point)) {
+      return true;
+    }
+    previous = point;
+  }
+  return false;
+}
+
 export function pointInPolygon(point: ScreenPoint, polygon: readonly ScreenPoint[]) {
   let hit = false;
   for (let i = 0, j = polygon.length - 1; i < polygon.length; j = i, i += 1) {
@@ -111,7 +122,10 @@ export function boxHitsPolygon(box: Box, polygon: readonly ScreenPoint[], pad = 
   if (polygon.some(within)) {
     return true;
   }
-  return edges(square).some(([a, b]) => edges(polygon).some(([c, d]) => segmentsCross(a, b, c, d)));
+  return square.some((corner, index) => {
+    const next = square[(index + 1) % square.length];
+    return next !== undefined && crossesOutline(corner, next, polygon);
+  });
 }
 
 /** The leader passes through the slab outline (its end on the slab corner itself does not count). */
@@ -215,19 +229,44 @@ export function crossedLength(
   to: ScreenPoint,
   slabs: readonly (readonly ScreenPoint[])[],
 ): number {
-  const length = Math.hypot(to.x - from.x, to.y - from.y) - 3;
-  if (length <= 0) {
+  return measureCrossing(
+    from,
+    to,
+    slabs.map((outline) => ({ outline, bounds: boundsOf(outline) })),
+  );
+}
+
+function measureCrossing(
+  from: ScreenPoint,
+  to: ScreenPoint,
+  slabs: readonly { outline: readonly ScreenPoint[]; bounds: Bounds }[],
+): number {
+  const total = Math.hypot(to.x - from.x, to.y - from.y);
+  const length = total - 3;
+  if (length <= 1) {
     return 0;
   }
-  const near = slabs.filter((slab) => !apart(boundsOf(slab), boundsOf([from, to])));
+  const segment = boundsOf([from, to]);
+  const near = slabs.filter(({ bounds }) => !apart(bounds, segment));
+  if (near.length === 0) {
+    return 0;
+  }
   let over = 0;
-  const total = Math.hypot(to.x - from.x, to.y - from.y);
   for (let d = 1; d < length; d += 2) {
     const point = {
       x: from.x + ((to.x - from.x) * d) / total,
       y: from.y + ((to.y - from.y) * d) / total,
     };
-    if (near.some((slab) => pointInPolygon(point, slab))) {
+    if (
+      near.some(
+        ({ bounds, outline }) =>
+          point.x >= bounds.x0 &&
+          point.x <= bounds.x1 &&
+          point.y >= bounds.y0 &&
+          point.y <= bounds.y1 &&
+          pointInPolygon(point, outline),
+      )
+    ) {
       over += 2;
     }
   }
@@ -266,7 +305,6 @@ export function floorColumn(
   const obstacles = visible.flatMap(({ key, slabs }) =>
     (slabs ?? []).map((outline) => ({ key, outline, bounds: boundsOf(outline) })),
   );
-  const outlines = obstacles.map(({ outline }) => outline);
   const widest = Math.max(...visible.map(({ width }) => width));
   const modelLeft = Math.min(...visible.flatMap(({ corners }) => corners.map(({ x }) => x)));
   const right = Math.max(border + widest, modelLeft - gap * 2);
@@ -334,40 +372,59 @@ export function floorColumn(
         column: true,
       });
     }
-    const scored = candidates.map((candidate) => {
-      const start = leaderStart(candidate.box, candidate.anchor);
-      const length = Math.hypot(candidate.anchor.x - start.x, candidate.anchor.y - start.y);
-      const { box } = candidate;
-      const boxBounds = { x0: box.x - 2, y0: box.y - 2, x1: box.x + w + 2, y1: box.y + h + 2 };
-      const hit = obstacles.filter(
-        ({ outline, bounds }) => !apart(bounds, boxBounds) && boxHitsPolygon(box, outline, 2),
-      );
-      // Covering another floor hides it; sitting on the floor's own slab only labels it.
-      const covered = hit.filter(({ key }) => key !== mark.key).length;
-      const onOwnSlab = hit.length > covered;
-      const crossed = length < 4 ? 0 : crossedLength(start, candidate.anchor, outlines);
+    let best:
+      | { box: Box; anchor: ScreenPoint; start: ScreenPoint; length: number; score: number }
+      | undefined;
+    for (const { box, anchor, column } of candidates) {
+      const start = leaderStart(box, anchor);
+      const length = Math.hypot(anchor.x - start.x, anchor.y - start.y);
       const pushed = lowest
         .slice(i + 1)
         .reduce((sum, y) => sum + Math.max(0, box.y + h + gap - y), 0);
-      const tangled =
-        length >= 4 && wires.some((wire) => leadersTouch(wire, [start, candidate.anchor], 8));
-      // Cost in px: a badge over another floor is all but ruled out; on its own slab it costs a
-      // short leader; a leader past 80 px costs triple; over the model it counts triple again;
-      // badges pushed out of reach count once;
-      // the floor's own left end (Lab C) wins ties.
+      const longLeader = Math.max(0, length - 80) * 2;
+      const leftPenalty = (anchor.x - leftmost) * 0.05;
+      const columnPenalty = column ? 4 : 0;
+      // Obstacle and crossing penalties are nonnegative. Keep the first candidate on ties,
+      // and skip geometry work if the cheapest possible score already loses.
+      if (best && length + longLeader + pushed + leftPenalty + columnPenalty >= best.score) {
+        continue;
+      }
+      const boxBounds = { x0: box.x - 2, y0: box.y - 2, x1: box.x + w + 2, y1: box.y + h + 2 };
+      let covered = 0;
+      let onOwnSlab = false;
+      for (const { key, outline, bounds } of obstacles) {
+        if (apart(bounds, boxBounds) || !boxHitsPolygon(box, outline, 2)) {
+          continue;
+        }
+        if (key === mark.key) {
+          onOwnSlab = true;
+        } else {
+          covered += 1;
+        }
+      }
+      // A badge over another floor costs more than a short leader or an own-floor badge.
+      const badgePenalty = covered * 400 + (onOwnSlab ? 45 : 0);
+      const tangled = length >= 4 && wires.some((wire) => leadersTouch(wire, [start, anchor], 8));
+      const tanglePenalty = tangled ? 60 : 0;
+      const minimum =
+        badgePenalty + length + longLeader + pushed + tanglePenalty + leftPenalty + columnPenalty;
+      if (best && minimum >= best.score) {
+        continue;
+      }
+      const crossed = length < 4 ? 0 : measureCrossing(start, anchor, obstacles);
       const score =
-        covered * 400 +
-        (onOwnSlab ? 45 : 0) +
+        badgePenalty +
         length +
-        Math.max(0, length - 80) * 2 +
+        longLeader +
         crossed * 3 +
         pushed +
-        (tangled ? 60 : 0) +
-        (candidate.anchor.x - leftmost) * 0.05 +
-        (candidate.column ? 4 : 0);
-      return { ...candidate, start, length, score };
-    });
-    const best = scored.toSorted((a, b) => a.score - b.score)[0];
+        tanglePenalty +
+        leftPenalty +
+        columnPenalty;
+      if (!best || score < best.score) {
+        best = { box, anchor, start, length, score };
+      }
+    }
     if (!best) {
       continue;
     }

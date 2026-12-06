@@ -51,6 +51,12 @@ interface SceneOptions {
   onSelect?: (id: StationSelectionId | null) => void;
 }
 
+interface SceneCameraView {
+  pose: CameraPose;
+  homeZoom: number;
+  atHome: boolean;
+}
+
 const FOCUS_MS = 320;
 
 function createRenderer(host: HTMLElement): WebGLRenderer | null {
@@ -81,6 +87,9 @@ export class StationSceneController {
   private readonly scene = new Scene();
   private readonly camera = new OrthographicCamera(-60, 60, 60, -60, 0.1, 5000);
   private aspect = 1;
+  private width = 0;
+  private height = 0;
+  private pixelRatio = 0;
   private extent: ReturnType<typeof sceneExtent> = [];
   private panBounds = new Box3();
   private homeZoom = 1;
@@ -389,6 +398,24 @@ export class StationSceneController {
     this.invalidate();
   }
 
+  captureView(): SceneCameraView | null {
+    return this.controls
+      ? { pose: this.currentPose(), homeZoom: this.homeZoom, atHome: this.atHome }
+      : null;
+  }
+
+  restoreView({ pose, homeZoom, atHome }: SceneCameraView): void {
+    this.cancelFocus();
+    this.atHome = false;
+    this.resize();
+    // Apply the saved pose verbatim, including a target from a focused route step.
+    this.atHome = true;
+    this.applyPose(pose);
+    this.atHome = atHome;
+    this.homeZoom = homeZoom;
+    this.invalidate();
+  }
+
   resetView(): void {
     if (!this.controls || !this.dataset || this.disposed) {
       return;
@@ -648,9 +675,18 @@ export class StationSceneController {
     }
     const width = Math.max(1, this.host.clientWidth);
     const height = Math.max(1, this.host.clientHeight);
+    const ratio = Math.min(this.window.devicePixelRatio, 2);
+    if (width === this.width && height === this.height && ratio === this.pixelRatio) {
+      return;
+    }
+    this.width = width;
+    this.height = height;
     this.aspect = width / height;
     this.updateLens(this.camera.top - this.camera.bottom);
-    this.renderer.setPixelRatio(Math.min(this.window.devicePixelRatio, 2));
+    if (ratio !== this.pixelRatio) {
+      this.pixelRatio = ratio;
+      this.renderer.setPixelRatio(ratio);
+    }
     this.renderer.setSize(width, height, false);
     if (this.atHome) {
       this.resetView();
