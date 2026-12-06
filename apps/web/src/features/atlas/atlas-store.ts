@@ -3,11 +3,17 @@
  * restore — region, station, complex, line, hub. The operator filter and the map engine
  * status are view chrome that is fine to lose on refresh, so they live here.
  */
-import type { AppRegion } from '@senkiro/contracts';
+import type { AppRegion, SkId } from '@senkiro/contracts';
 import { create } from 'zustand';
+import type { AtlasPick } from './atlas-pick.ts';
 
 /** `idle`: nothing to draw (no data source / no bundle for the region). */
 export type AtlasMapStatus = 'idle' | 'loading' | 'ready' | 'no-webgl' | 'error';
+
+export interface AtlasPendingChoice {
+  reason: 'overlap' | 'crossing';
+  candidates: readonly AtlasPick[];
+}
 
 export interface AtlasUiState {
   /** Operator IDs hidden by the filter, per region. Empty = every operator shown. */
@@ -15,10 +21,16 @@ export interface AtlasUiState {
   mapStatus: AtlasMapStatus;
   /** Engine error text when `mapStatus === 'error'`. */
   mapError: string | null;
+  /** Parent complex remembered when drilling down into a member station. */
+  parentComplexId: SkId<'complex'> | null;
+  /** Disambiguation candidate list when multiple hits sit under the pointer. */
+  pendingChoice: AtlasPendingChoice | null;
   toggleOperator: (region: AppRegion, operatorId: string) => void;
   showOnly: (region: AppRegion, operatorIds: readonly string[], keep: string) => void;
   showAll: (region: AppRegion) => void;
   setMapStatus: (status: AtlasMapStatus, error?: string) => void;
+  setParentComplexId: (complexId: SkId<'complex'> | null) => void;
+  setPendingChoice: (choice: AtlasPendingChoice | null) => void;
   reset: () => void;
 }
 
@@ -26,6 +38,8 @@ const INITIAL = {
   hiddenOperators: { kansai: [], kanto: [] },
   mapStatus: 'idle',
   mapError: null,
+  parentComplexId: null,
+  pendingChoice: null,
 } satisfies Partial<AtlasUiState>;
 
 export const useAtlasUi = create<AtlasUiState>()((set) => ({
@@ -48,6 +62,8 @@ export const useAtlasUi = create<AtlasUiState>()((set) => ({
   showAll: (region) =>
     set((state) => ({ hiddenOperators: { ...state.hiddenOperators, [region]: [] } })),
   setMapStatus: (mapStatus, error) => set({ mapStatus, mapError: error ?? null }),
+  setParentComplexId: (parentComplexId) => set({ parentComplexId }),
+  setPendingChoice: (pendingChoice) => set({ pendingChoice }),
   reset: () => set(INITIAL),
 }));
 

@@ -22,8 +22,17 @@ import { getHub } from '../../data/hubs.ts';
 import type { Messages } from '../../i18n/messages.ts';
 import { useShellUi } from '../../state/ui-store.ts';
 import styles from './atlas.module.css';
+import {
+  externalTransferRefsForComplex,
+  stationCodeForLine,
+  stationDisplayCodes,
+  stationLineCodes,
+  stationStoppingServices,
+} from './atlas-facts.ts';
 import { hubForComplex } from './atlas-geojson.ts';
 import { type AtlasIndex, complexOperators, exclusionDisplay, nameOf } from './atlas-index.ts';
+import { ATLAS_EXTRA_MESSAGES, shortOperatorLabel } from './atlas-messages.ts';
+import { useAtlasUi } from './atlas-store.ts';
 
 type Update = ReturnType<typeof useUpdateSearch>;
 
@@ -32,6 +41,7 @@ interface EntryContext {
   lang: Locale;
   m: Messages;
   update: Update;
+  setParentComplexId: (complexId: SkId<'complex'> | null) => void;
 }
 
 function stationName(ctx: EntryContext, id: string): string {
@@ -52,10 +62,18 @@ function lineName(ctx: EntryContext, line: RailLine): string {
 
 /** Digits after the line prefix, for the badge (`HK-86` → `86`); `null` if it does not fit. */
 function codeNumber(code: string | null, prefix: string | null): string | null {
-  if (code === null || prefix === null || !code.startsWith(prefix)) {
+  if (code === null || prefix === null) {
     return null;
   }
-  return code.slice(prefix.length).replace(/^-/, '') || null;
+  const normalized = code.startsWith(prefix)
+    ? code
+    : code.startsWith(`JR-${prefix}`)
+      ? code.slice(3)
+      : null;
+  if (normalized === null) {
+    return null;
+  }
+  return normalized.slice(prefix.length).replace(/^[\s-]+/, '') || null;
 }
 
 /** `lang` attribute for an exclusion reason; the original `reason` has no declared language. */
@@ -63,15 +81,22 @@ function reasonLangAttr(locale: Locale | 'original'): string | undefined {
   return locale === 'original' ? undefined : locale;
 }
 
-function goStation(ctx: EntryContext, id: SkId<'station'>) {
+function goStation(
+  ctx: EntryContext,
+  id: SkId<'station'>,
+  parentComplexId: SkId<'complex'> | null = null,
+) {
+  ctx.setParentComplexId(parentComplexId);
   ctx.update({ station: id, complex: undefined, line: undefined });
 }
 
 function goLine(ctx: EntryContext, id: SkId<'line'>) {
+  ctx.setParentComplexId(null);
   ctx.update({ line: id, station: undefined, complex: undefined });
 }
 
 function goComplex(ctx: EntryContext, id: SkId<'complex'>) {
+  ctx.setParentComplexId(null);
   ctx.update({ complex: id, station: undefined, line: undefined });
 }
 
@@ -338,9 +363,44 @@ function LineEntry({ ctx, line }: { ctx: EntryContext; line: RailLine }) {
   );
 }
 
+function ExternalTransfersSection({ ctx, complexId }: { ctx: EntryContext; complexId: string }) {
+  const refs = externalTransferRefsForComplex(complexId);
+  if (refs.length === 0) {
+    return null;
+  }
+  const extra = ATLAS_EXTRA_MESSAGES[ctx.lang].facts;
+  return (
+    <Section title={extra.externalTransfers} section="external-transfers">
+      <p className={styles.hint}>{extra.externalNoIdNote}</p>
+      <ul className={styles.entryList}>
+        {refs.map((ref) => (
+          <li
+            key={ref.propositionId}
+            className={styles.throughItem}
+            data-external-ref={ref.propositionId}
+          >
+            <span className={styles.throughName}>
+              {ref.names[ctx.lang]} · <code className={styles.code}>{ref.code}</code>
+            </span>
+            <span className={styles.meta}>
+              {ref.operatorNames[ctx.lang]} · {ref.lineSummary[ctx.lang]}
+              {ref.externalKey === null ? '' : ` · ${ref.externalKey}`}
+            </span>
+            <span className={styles.hint}>{ref.note[ctx.lang]}</span>
+          </li>
+        ))}
+      </ul>
+    </Section>
+  );
+}
+
 function StationEntry({ ctx, station }: { ctx: EntryContext; station: Station }) {
   const e = ctx.m.atlas.entry;
+  const extra = ATLAS_EXTRA_MESSAGES[ctx.lang].facts;
   const lines = ctx.index.linesByStation.get(station.id) ?? [];
+  const lineCodes = stationLineCodes(station.id);
+  const displayCodes = stationDisplayCodes(station);
+  const services = stationStoppingServices(station.id);
   const complex =
     station.stationComplexId === null
       ? undefined
@@ -367,29 +427,94 @@ function StationEntry({ ctx, station }: { ctx: EntryContext; station: Station })
       <dl className={styles.miniFacts}>
         <dt>{e.operator}</dt>
         <dd>{operatorName(ctx, station.operatorId)}</dd>
+        <dt>{extra.regionCoverage}</dt>
+        <dd data-station-coverage={ctx.index.bundle.region}>
+          {extra.regions[ctx.index.bundle.region]}
+        </dd>
         <dt>{e.stationCode}</dt>
-        <dd data-station-code={station.stationCode ?? 'unknown'}>
-          {station.stationCode === null ? (
+        <dd data-station-code={displayCodes.length === 0 ? 'unknown' : displayCodes.join(' / ')}>
+          {displayCodes.length === 0 ? (
             <UnknownValue lang={ctx.lang} kind="unverified" label={e.stationCode} />
           ) : (
-            <code className={styles.stationCode}>{station.stationCode}</code>
+            <span className={styles.codeList}>
+              {displayCodes.map((code) => (
+                <code key={code} className={styles.stationCode}>
+                  {code}
+                </code>
+              ))}
+            </span>
           )}
         </dd>
       </dl>
+      {lineCodes.length > 0 ? (
+        <Section title={extra.lineCodes} section="line-codes">
+          <ul className={styles.entryList}>
+            {lineCodes.map((entry) => {
+              const line = ctx.index.lines.get(entry.lineId);
+              return (
+                <li
+                  key={`${entry.lineId}:${entry.code}`}
+                  className={styles.lineCodeRow}
+                  data-line-code-id={entry.lineId}
+                  data-proposition-id={entry.propositionId}
+                >
+                  <span>{line === undefined ? entry.lineId : lineName(ctx, line)}</span>
+                  <code className={styles.stationCode}>{entry.code}</code>
+                </li>
+              );
+            })}
+          </ul>
+        </Section>
+      ) : null}
       {lines.length > 0 ? (
         <Section title={e.lines} section="lines">
           <div className={styles.badges}>
-            {lines.map((line) => (
-              <LineButton
-                key={line.id}
-                ctx={ctx}
-                line={line}
-                number={codeNumber(station.stationCode, line.stationCodePrefix)}
-              />
-            ))}
+            {lines.map((line) => {
+              const lineCode = stationCodeForLine(station.id, line.id);
+              return (
+                <LineButton
+                  key={line.id}
+                  ctx={ctx}
+                  line={line}
+                  number={codeNumber(lineCode ?? station.stationCode, line.stationCodePrefix)}
+                />
+              );
+            })}
           </div>
         </Section>
       ) : null}
+      <Section title={extra.services} section="services">
+        {services === null ? (
+          <p className={styles.hint} data-services-unrecorded="">
+            {extra.servicesUnrecorded}
+          </p>
+        ) : (
+          <>
+            <p className={styles.hint} data-services-date={services.serviceDate}>
+              {formatTemplate(extra.servicesDateNote, { date: services.serviceDate })}
+            </p>
+            <ul className={styles.entryList}>
+              {services.rows.map((row) => (
+                <li
+                  key={row.propositionId}
+                  className={styles.throughItem}
+                  data-service-row={row.propositionId}
+                >
+                  <span className={styles.throughName}>
+                    <code className={styles.code}>{row.propositionId}</code> · {row.names[ctx.lang]}
+                  </span>
+                  <span className={styles.meta}>{row.evidence[ctx.lang]}</span>
+                </li>
+              ))}
+            </ul>
+            {services.unverifiedNotes.map((note) => (
+              <p key={note.en} className={styles.notice} data-service-unverified="">
+                {note[ctx.lang]}
+              </p>
+            ))}
+          </>
+        )}
+      </Section>
       <Section title={e.complex} section="complex">
         {complex === undefined ? (
           <p className={styles.hint} data-station-standalone="">
@@ -408,6 +533,7 @@ function StationEntry({ ctx, station }: { ctx: EntryContext; station: Station })
       </Section>
       {complex === undefined ? null : <HubButton ctx={ctx} complex={complex} />}
       <InterchangeList ctx={ctx} items={interchanges} />
+      {complex === undefined ? null : <ExternalTransfersSection ctx={ctx} complexId={complex.id} />}
       <ThroughList ctx={ctx} items={ctx.index.throughByStation.get(station.id) ?? []} />
     </>
   );
@@ -415,6 +541,7 @@ function StationEntry({ ctx, station }: { ctx: EntryContext; station: Station })
 
 function ComplexEntry({ ctx, complex }: { ctx: EntryContext; complex: StationComplex }) {
   const e = ctx.m.atlas.entry;
+  const extra = ATLAS_EXTRA_MESSAGES[ctx.lang].facts;
   const name = nameOf(complex.names, ctx.lang) ?? complex.id;
   const operators = complexOperators(ctx.index, complex);
   return (
@@ -436,6 +563,22 @@ function ComplexEntry({ ctx, complex }: { ctx: EntryContext; complex: StationCom
           operators: String(operators.length),
         })}
       </p>
+      <Section title={extra.operators} section="operators">
+        <ul className={styles.operatorChips} data-complex-operators="">
+          {operators.map((op) => (
+            <li key={op.id} className={styles.operatorBadge}>
+              <span
+                className={styles.operatorSwatch}
+                style={{ color: op.brandColor }}
+                aria-hidden="true"
+              >
+                ■
+              </span>
+              <span>{shortOperatorLabel(op.id, operatorName(ctx, op.id), ctx.lang)}</span>
+            </li>
+          ))}
+        </ul>
+      </Section>
       <HubButton ctx={ctx} complex={complex} />
       <Section
         title={formatTemplate(e.members, { count: String(complex.stationIds.length) })}
@@ -444,21 +587,22 @@ function ComplexEntry({ ctx, complex }: { ctx: EntryContext; complex: StationCom
         <ul className={styles.entryList}>
           {complex.stationIds.map((stationId) => {
             const station = ctx.index.stations.get(stationId);
+            const codes = station === undefined ? [] : stationDisplayCodes(station);
             return (
               <li key={stationId}>
                 <button
                   type="button"
                   className={styles.memberButton}
                   data-station-link={stationId}
-                  onClick={() => goStation(ctx, stationId)}
+                  onClick={() => goStation(ctx, stationId, complex.id)}
                 >
                   <span>{stationName(ctx, stationId)}</span>
                   <span className={styles.meta}>
                     {station === undefined ? null : operatorName(ctx, station.operatorId)}
-                    {station?.stationCode ? (
+                    {codes.length > 0 ? (
                       <>
                         {' · '}
-                        <code className={styles.code}>{station.stationCode}</code>
+                        <code className={styles.code}>{codes.join(' / ')}</code>
                       </>
                     ) : null}
                   </span>
@@ -514,6 +658,7 @@ function ComplexEntry({ ctx, complex }: { ctx: EntryContext; complex: StationCom
         </section>
       ) : null}
       <InterchangeList ctx={ctx} items={ctx.index.interchangesByComplex.get(complex.id) ?? []} />
+      <ExternalTransfersSection ctx={ctx} complexId={complex.id} />
     </>
   );
 }
@@ -523,7 +668,9 @@ export function AtlasEncyclopedia({ index }: { index: AtlasIndex }) {
   const m = useMessages();
   const update = useUpdateSearch();
   const setPanelOpen = useShellUi((state) => state.setPanelOpen);
-  const ctx: EntryContext = { index, lang, m, update };
+  const parentComplexId = useAtlasUi((ui) => ui.parentComplexId);
+  const setParentComplexId = useAtlasUi((ui) => ui.setParentComplexId);
+  const ctx: EntryContext = { index, lang, m, update, setParentComplexId };
   const selected = station ?? complex ?? line;
   if (selected === undefined) {
     return null;
@@ -545,18 +692,35 @@ export function AtlasEncyclopedia({ index }: { index: AtlasIndex }) {
     body = found === undefined ? null : <LineEntry ctx={ctx} line={found} />;
   }
 
+  const backComplex =
+    kind === 'station' &&
+    parentComplexId !== null &&
+    index.stations.get(selected)?.stationComplexId === parentComplexId
+      ? index.complexes.get(parentComplexId)
+      : undefined;
+
   return (
     <article className={styles.entry} data-atlas-entry={kind} data-entry-id={selected}>
       <button
         type="button"
         className={styles.backButton}
+        data-back-to-complex={backComplex?.id}
         onClick={() => {
-          // The panel may only be open because of the selection; keep it open for search.
           setPanelOpen(true);
-          update({ station: undefined, complex: undefined, line: undefined });
+          if (backComplex !== undefined) {
+            setParentComplexId(null);
+            update({ complex: backComplex.id, station: undefined, line: undefined });
+          } else {
+            setParentComplexId(null);
+            update({ station: undefined, complex: undefined, line: undefined });
+          }
         }}
       >
-        ← {m.atlas.entry.back}
+        {backComplex === undefined
+          ? `← ${m.atlas.entry.back}`
+          : `← ${formatTemplate(ATLAS_EXTRA_MESSAGES[lang].drilldown.backToComplex, {
+              complex: nameOf(backComplex.names, lang) ?? backComplex.id,
+            })}`}
       </button>
       {body ?? (
         <p className={styles.notice} role="note" data-entry-missing="">

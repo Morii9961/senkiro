@@ -9,10 +9,12 @@ import { fileURLToPath } from 'node:url';
 import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, type MockInstance, vi } from 'vitest';
+import { AtlasCandidateList } from '../src/features/atlas/AtlasCandidateList.tsx';
 import {
   buildAtlasGeoJson,
   corridorSlot,
   HUB_COMPLEX_IDS,
+  MAX_COMPLEX_OPERATOR_SLOTS,
 } from '../src/features/atlas/atlas-geojson.ts';
 import {
   buildAtlasIndex,
@@ -20,7 +22,7 @@ import {
   normalizeSearchText,
   searchAtlas,
 } from '../src/features/atlas/atlas-index.ts';
-import { pickFromFeature } from '../src/features/atlas/atlas-pick.ts';
+import { MEMBER_ZOOM, pickFromFeature } from '../src/features/atlas/atlas-pick.ts';
 import {
   ATLAS_PALETTES,
   buildAtlasStyle,
@@ -162,8 +164,22 @@ describe('§3.2 layers from trackGraph', () => {
         'station_code',
       ].sort(),
     );
+    const complexKeys = [
+      'hub_key',
+      'id',
+      'label_en',
+      'label_ja',
+      'label_zh_cn',
+      'station_count',
+      ...Array.from({ length: MAX_COMPLEX_OPERATOR_SLOTS }, (_, i) => [
+        `op${i}_color`,
+        `op${i}_en`,
+        `op${i}_ja`,
+        `op${i}_zh_cn`,
+      ]).flat(),
+    ].sort();
     expect(Object.keys(geo.station_complexes.features[0]?.properties ?? {}).sort()).toEqual(
-      ['hub_key', 'id', 'label_en', 'label_ja', 'label_zh_cn', 'station_count'].sort(),
+      complexKeys,
     );
     expect(Object.keys(geo.through_boundaries.features[0]?.properties ?? {}).sort()).toEqual(
       ['boundary_station_id', 'id', 'label_en', 'label_ja', 'label_zh_cn'].sort(),
@@ -302,12 +318,18 @@ describe('offline MapLibre style', () => {
       'top',
       'bottom',
     ]);
-    // Hub members (e.g. the seven Umeda stations) are unlabelled below z12 unless selected.
+    // Station labels for complex members stay hidden below MEMBER_ZOOM (15) unless selected.
+    expect(HUB_MEMBER_LABEL_MINZOOM).toBe(MEMBER_ZOOM);
     const r1 = JSON.stringify(layout('sk-station-label-r1')['text-field']);
     expect(r1).toContain('"step",["zoom"]');
-    expect(r1).toContain(HUB_COMPLEX_IDS.umeda);
-    expect(r1).toContain(`,${HUB_MEMBER_LABEL_MINZOOM},`);
-    expect(JSON.stringify(layout('sk-station-label-r2')['text-field'])).not.toContain('complex_id');
+    expect(r1).toContain('["get","complex_id"]');
+    expect(r1).toContain(`,${MEMBER_ZOOM},`);
+    expect(JSON.stringify(layout('sk-station-label-r2')['text-field'])).toContain('complex_id');
+    expect(JSON.stringify(layout('sk-station-label-r3')['text-field'])).toContain('complex_id');
+    // Non-hub complexes also get an overview label with operator swatches above station labels.
+    expect(ids.indexOf('sk-complex-label')).toBeGreaterThan(ids.indexOf('sk-station-label-r3'));
+    expect(ids.indexOf('sk-hub-label')).toBeGreaterThan(ids.indexOf('sk-complex-label'));
+    expect(JSON.stringify(layout('sk-complex-label')['text-field'])).toContain('op0_color');
   });
 
   it('resolves labels with the contract fallback order', () => {
@@ -469,5 +491,34 @@ describe('Atlas panel', () => {
     await renderApp('/?lang=en', { atlasDataSource: { ...FIXTURE_PROVIDER, preview: true } });
     const panel = await openAtlasPanel(user);
     expect(panel.querySelector('[data-atlas-preview]')).toHaveTextContent(en.atlas.previewNotice);
+  });
+
+  it('candidate chooser supports keyboard selection and cancel without altering URL', async () => {
+    const user = userEvent.setup();
+    const { render } = await import('@testing-library/react');
+    const onSelect = vi.fn();
+    const onCancel = vi.fn();
+    render(
+      <AtlasCandidateList
+        choice={{
+          reason: 'overlap',
+          candidates: [
+            { kind: 'complex', id: KYOTO, hub: null },
+            { kind: 'station', id: KAWARAMACHI },
+          ],
+        }}
+        index={index}
+        lang="zh-CN"
+        onSelect={onSelect}
+        onCancel={onCancel}
+      />,
+    );
+    const list = document.querySelector('[data-atlas-candidates]');
+    expect(list).toHaveAttribute('data-choice-reason', 'overlap');
+    expect(list?.querySelectorAll('[data-candidate-id]')).toHaveLength(2);
+    await user.keyboard('{Escape}');
+    expect(onCancel).toHaveBeenCalledTimes(1);
+    await user.click(document.querySelector('[data-candidate-id]') as HTMLElement);
+    expect(onSelect).toHaveBeenCalledWith({ kind: 'complex', id: KYOTO, hub: null });
   });
 });

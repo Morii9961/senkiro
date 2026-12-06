@@ -4,6 +4,9 @@
  * in-station datasets of `@senkiro/data-stations`, so every atlas ↔ hub deep link resolves.
  */
 // @vitest-environment node
+import { readFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import type { SkId, StationHubDataset } from '@senkiro/contracts';
 import { kansaiAtlasBundle } from '@senkiro/data-kansai';
 import { atlasLineForHubLine, HUB_LINE_ALIASES } from '@senkiro/data-kansai/hub-lines';
@@ -12,8 +15,19 @@ import { kyotoHubDataset } from '@senkiro/data-stations/kyoto';
 import { shinjukuHubDataset } from '@senkiro/data-stations/shinjuku';
 import { umedaHubDataset } from '@senkiro/data-stations/umeda';
 import { describe, expect, it } from 'vitest';
+import {
+  stationDisplayCodes,
+  stationLineCodes,
+  stationStoppingServices,
+} from '../src/features/atlas/atlas-facts.ts';
 import { HUB_COMPLEX_IDS } from '../src/features/atlas/atlas-geojson.ts';
 import { buildAtlasIndex, searchAtlas } from '../src/features/atlas/atlas-index.ts';
+import {
+  cancelRouteSelection,
+  pickToSearchPatch,
+  searchToPick,
+  toRouteCandidate,
+} from '../src/features/atlas/atlas-route-candidate.ts';
 
 const kansai = buildAtlasIndex(kansaiAtlasBundle);
 const kanto = buildAtlasIndex(kantoPreviewAtlasBundle);
@@ -154,5 +168,76 @@ describe.each([
       // Kansai hubs match by ID with no alias at all.
       expect(dataset.lines.filter((line) => HUB_LINE_ALIASES[line.id] !== undefined)).toEqual([]);
     }
+  });
+});
+
+describe('P3.5-W1-S1 verified facts, Kanto gate overrides and Route/Exit handoff', () => {
+  const dir = resolve(dirname(fileURLToPath(import.meta.url)), 'mvpr-map');
+
+  it('applies verified Kanto gateType overrides while keeping walkingMinutes and stepFree null', () => {
+    const icById = new Map(kanto.bundle.trackGraph.interchanges.map((ic) => [ic.id, ic]));
+    const kudanshita = icById.get('sk:interchange:kanto:tokyo-metro-003650--toei-003657');
+    const jimbocho = icById.get('sk:interchange:kanto:tokyo-metro-003652--toei-003660');
+    const iidabashi = icById.get('sk:interchange:kanto:tokyo-metro-iidabashi--toei-iidabashi');
+    expect(kudanshita?.gateType).toBe('in_gate');
+    expect(jimbocho?.gateType).toBe('out_of_gate');
+    expect(iidabashi?.gateType).toBe('out_of_gate');
+    for (const ic of [kudanshita, jimbocho, iidabashi]) {
+      expect(ic?.walkingMinutes).toBeNull();
+      expect(ic?.stepFree).toBeNull();
+    }
+  });
+
+  it('resolves line-level station codes and distinguishes S16 Osaka Metro vs Toei (N-X02)', () => {
+    const metroNamba = kansai.stations.get('sk:station:kansai:osaka-metro-namba');
+    expect(metroNamba).toBeDefined();
+    if (metroNamba === undefined) {
+      throw new Error('missing metro namba');
+    }
+    expect(stationDisplayCodes(metroNamba)).toEqual(['M20', 'Y15', 'S16']);
+    expect(stationLineCodes('sk:station:kansai:jr-west-tennoji').map((c) => c.code)).toEqual([
+      'JR-O01',
+      'JR-Q20',
+      'JR-R20',
+    ]);
+    expect(searchAtlas(kansai, 'S16').stations.map((s) => s.id)).toContain(
+      'sk:station:kansai:osaka-metro-namba',
+    );
+    expect(searchAtlas(kanto, 'S-06').stations.map((s) => s.id)).toContain(
+      'sk:station:kanto:toei-003660',
+    );
+    expect(stationStoppingServices('sk:station:kansai:jr-west-tennoji')?.rows).toHaveLength(10);
+    expect(stationStoppingServices('sk:station:kansai:hankyu-kyoto-kawaramachi')).toBeNull();
+  });
+
+  it('produces exact Route/Exit handoff JSON samples and supports URL round-trip', () => {
+    const singleSample = JSON.parse(
+      readFileSync(resolve(dir, 'handoff-single-station.json'), 'utf8'),
+    );
+    const complexSample = JSON.parse(
+      readFileSync(resolve(dir, 'handoff-complex-namba.json'), 'utf8'),
+    );
+    const cancelSample = JSON.parse(readFileSync(resolve(dir, 'handoff-cancel.json'), 'utf8'));
+
+    const tennojiPick = {
+      kind: 'station',
+      id: 'sk:station:kansai:jr-west-tennoji',
+    } as const;
+    const nambaPick = {
+      kind: 'complex',
+      id: 'sk:complex:kansai:osaka-namba',
+      hub: null,
+    } as const;
+    expect(toRouteCandidate(tennojiPick, kansai)).toEqual(singleSample.candidate);
+    expect(toRouteCandidate(nambaPick, kansai)).toEqual(complexSample.candidate);
+    expect(
+      toRouteCandidate({ kind: 'line', id: 'sk:line:kansai:jr-west-loop' }, kansai),
+    ).toBeNull();
+    expect(cancelRouteSelection()).toEqual(cancelSample);
+
+    expect(searchToPick(pickToSearchPatch(tennojiPick))).toEqual(tennojiPick);
+    expect(searchToPick(pickToSearchPatch(nambaPick))).toEqual(nambaPick);
+    const linePick = { kind: 'line', id: 'sk:line:kansai:jr-west-loop' } as const;
+    expect(searchToPick(pickToSearchPatch(linePick))).toEqual(linePick);
   });
 });

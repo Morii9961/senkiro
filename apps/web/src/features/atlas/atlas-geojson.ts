@@ -10,6 +10,7 @@
 import type { AppHub, LocalizedNames } from '@senkiro/contracts';
 import { HUB_REGION } from '@senkiro/contracts';
 import type { AtlasIndex } from './atlas-index.ts';
+import { shortOperatorLabel } from './atlas-messages.ts';
 
 export interface PointFeature<P> {
   type: 'Feature';
@@ -56,10 +57,36 @@ export interface RailStationProps extends LabelProps {
   importance_rank: 1 | 2 | 3;
 }
 
+export const MAX_COMPLEX_OPERATOR_SLOTS = 6;
+
 export interface StationComplexProps extends LabelProps {
   id: string;
   hub_key: AppHub | '';
   station_count: number;
+  op0_color: string;
+  op0_zh_cn: string;
+  op0_ja: string;
+  op0_en: string;
+  op1_color: string;
+  op1_zh_cn: string;
+  op1_ja: string;
+  op1_en: string;
+  op2_color: string;
+  op2_zh_cn: string;
+  op2_ja: string;
+  op2_en: string;
+  op3_color: string;
+  op3_zh_cn: string;
+  op3_ja: string;
+  op3_en: string;
+  op4_color: string;
+  op4_zh_cn: string;
+  op4_ja: string;
+  op4_en: string;
+  op5_color: string;
+  op5_zh_cn: string;
+  op5_ja: string;
+  op5_en: string;
 }
 
 export interface ThroughBoundaryProps extends LabelProps {
@@ -184,6 +211,32 @@ export function buildAtlasGeoJson(index: AtlasIndex): AtlasGeoJson {
   const station_complexes = trackGraph.complexes.map(
     (complex, i): PointFeature<StationComplexProps> => {
       const hub = hubForComplex(complex.id);
+      const seenOps = new Set<string>();
+      const ops: Array<{ color: string; zh: string; ja: string; en: string }> = [];
+      for (const stationId of complex.stationIds) {
+        const st = index.stations.get(stationId);
+        const op = st === undefined ? undefined : index.operators.get(st.operatorId);
+        if (op !== undefined && !seenOps.has(op.id)) {
+          seenOps.add(op.id);
+          ops.push({
+            color: op.brandColor,
+            zh: shortOperatorLabel(op.id, op.names.zh ?? op.names.ja ?? op.id, 'zh-CN'),
+            ja: shortOperatorLabel(op.id, op.names.ja ?? op.names.en ?? op.id, 'ja'),
+            en: shortOperatorLabel(op.id, op.names.en ?? op.names.ja ?? op.id, 'en'),
+          });
+        }
+      }
+      const opProps = Object.fromEntries(
+        Array.from({ length: MAX_COMPLEX_OPERATOR_SLOTS }, (_, idx) => {
+          const entry = ops[idx];
+          return [
+            [`op${idx}_color`, entry?.color ?? ''],
+            [`op${idx}_zh_cn`, entry?.zh ?? ''],
+            [`op${idx}_ja`, entry?.ja ?? ''],
+            [`op${idx}_en`, entry?.en ?? ''],
+          ];
+        }).flat(),
+      ) as Omit<StationComplexProps, 'id' | 'hub_key' | 'station_count' | keyof LabelProps>;
       return {
         type: 'Feature',
         id: i,
@@ -192,6 +245,7 @@ export function buildAtlasGeoJson(index: AtlasIndex): AtlasGeoJson {
           hub_key: hub !== null && HUB_REGION[hub] === region ? hub : '',
           station_count: complex.stationIds.length,
           ...labels(complex.names),
+          ...opProps,
         },
         geometry: { type: 'Point', coordinates: complex.coordinates },
       };

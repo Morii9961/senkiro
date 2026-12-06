@@ -23,7 +23,8 @@ import type {
   SourceSpecification,
   StyleSpecification,
 } from 'maplibre-gl';
-import { type AtlasGeoJson, HUB_COMPLEX_IDS } from './atlas-geojson.ts';
+import { type AtlasGeoJson, MAX_COMPLEX_OPERATOR_SLOTS } from './atlas-geojson.ts';
+import { MEMBER_ZOOM } from './atlas-pick.ts';
 
 export interface AtlasPalette {
   canvas: string;
@@ -287,21 +288,18 @@ function stationLabel(lang: Locale, palette: AtlasPalette): ExpressionSpecificat
   ];
 }
 
-/** Hub complexes, whose member stations the hub label already names at overview zooms. */
-const HUB_COMPLEXES: readonly string[] = Object.values(HUB_COMPLEX_IDS);
-
-/** Below this zoom a hub member station is not labelled (the hub label names the place). */
-export const HUB_MEMBER_LABEL_MINZOOM = 12;
+/** Below this zoom a complex member station is not labelled (the complex label names the place). */
+export const HUB_MEMBER_LABEL_MINZOOM = MEMBER_ZOOM;
 
 /**
- * Rank-1 station label that stays empty for members of a 3D hub below
- * {@link HUB_MEMBER_LABEL_MINZOOM}, unless the station is selected. At the overview zoom
- * the seven Umeda stations otherwise pile up around the hub badge (§5.8-4).
+ * Station label that stays hidden for members of any station complex below
+ * {@link MEMBER_ZOOM} (15), unless that specific station is selected. At z >= 15 every
+ * member station reveals its own name and code.
  */
-function hubAwareStationLabel(
+function complexAwareStationLabel(
   lang: Locale,
   palette: AtlasPalette,
-  selected: ExpressionSpecification,
+  selectedStationOnly: ExpressionSpecification,
 ): ExpressionSpecification {
   const label = stationLabel(lang, palette);
   return [
@@ -309,13 +307,38 @@ function hubAwareStationLabel(
     ['zoom'],
     [
       'case',
-      ['all', ['in', ['get', 'complex_id'], ['literal', HUB_COMPLEXES]], ['!', selected]],
+      ['all', ['!=', ['get', 'complex_id'], ''], ['!', selectedStationOnly]],
       ['format', '', {}],
       label,
     ],
-    HUB_MEMBER_LABEL_MINZOOM,
+    MEMBER_ZOOM,
     label,
   ];
+}
+
+function complexLabel(lang: Locale, palette: AtlasPalette): ExpressionSpecification {
+  const opField = lang === 'zh-CN' ? 'zh_cn' : lang === 'ja' ? 'ja' : 'en';
+  const parts: unknown[] = [labelExpression(lang), {}];
+  for (let i = 0; i < MAX_COMPLEX_OPERATOR_SLOTS; i++) {
+    const colorKey = `op${i}_color`;
+    const nameKey = `op${i}_${opField}`;
+    const hasOp: ExpressionSpecification = ['!=', ['get', colorKey], ''];
+    parts.push(
+      ['case', hasOp, i === 0 ? '\n■' : '  ■', ''],
+      {
+        'font-scale': 0.78,
+        'text-color': [
+          'case',
+          hasOp,
+          ['to-color', ['get', colorKey], palette.textSubtle],
+          palette.textSubtle,
+        ],
+      },
+      ['case', hasOp, ['concat', ' ', ['get', nameKey]], ''],
+      { 'font-scale': 0.78, 'text-color': palette.textMuted },
+    );
+  }
+  return ['format', ...parts] as ExpressionSpecification;
 }
 
 export function buildAtlasStyle(options: AtlasStyleOptions): StyleSpecification {
@@ -330,9 +353,14 @@ export function buildAtlasStyle(options: AtlasStyleOptions): StyleSpecification 
   const thr = sourceRef(source, 'through_boundaries');
   const width = byZoom(RAIL_WIDTH);
   const offset = offsetByZoom();
+  const selectedStationOnly: ExpressionSpecification = [
+    '==',
+    ['get', 'id'],
+    selection.stationId ?? '\u0000',
+  ];
   const selectedStation: ExpressionSpecification = [
     'any',
-    ['==', ['get', 'id'], selection.stationId ?? '\u0000'],
+    selectedStationOnly,
     ['==', ['get', 'complex_id'], selection.complexId ?? '\u0000'],
   ];
 
@@ -487,10 +515,7 @@ export function buildAtlasStyle(options: AtlasStyleOptions): StyleSpecification 
         minzoom: rank === 1 ? 9 : rank === 2 ? 11 : 13,
         filter: all(visible, ['==', ['to-number', ['get', 'importance_rank'], 3], rank]),
         layout: {
-          'text-field':
-            rank === 1
-              ? hubAwareStationLabel(lang, palette, selectedStation)
-              : stationLabel(lang, palette),
+          'text-field': complexAwareStationLabel(lang, palette, selectedStationOnly),
           'text-font': rank === 1 ? ATLAS_BOLD_FONT_STACK : ATLAS_FONT_STACK,
           'text-size': rank === 1 ? 12.5 : rank === 2 ? 11.5 : 10.5,
           // Prefer the right-hand side, but move instead of colliding with a hub label
@@ -508,6 +533,30 @@ export function buildAtlasStyle(options: AtlasStyleOptions): StyleSpecification 
         },
       }),
     ),
+    {
+      id: 'sk-complex-label',
+      type: 'symbol',
+      ...cpx,
+      minzoom: 10,
+      filter: ['==', ['get', 'hub_key'], ''],
+      layout: {
+        'text-field': complexLabel(lang, palette),
+        'text-font': ATLAS_BOLD_FONT_STACK,
+        'text-size': 12,
+        'text-variable-anchor': ['top', 'bottom', 'left', 'right'],
+        'text-radial-offset': 0.9,
+        'text-justify': 'auto',
+        'text-max-width': 15,
+        'text-line-height': 1.2,
+        'text-padding': 4,
+        'text-optional': true,
+      },
+      paint: {
+        'text-color': palette.text,
+        'text-halo-color': palette.canvas,
+        'text-halo-width': 1.5,
+      },
+    },
     {
       id: 'sk-hub-badge-text',
       type: 'symbol',
@@ -531,11 +580,13 @@ export function buildAtlasStyle(options: AtlasStyleOptions): StyleSpecification 
       ...cpx,
       filter: ['!=', ['get', 'hub_key'], ''],
       layout: {
-        'text-field': labelExpression(lang),
+        'text-field': complexLabel(lang, palette),
         'text-font': ATLAS_BOLD_FONT_STACK,
         'text-size': 13,
         'text-anchor': 'top',
         'text-offset': [0, 1.2],
+        'text-max-width': 16,
+        'text-line-height': 1.2,
         'text-allow-overlap': true,
         'text-padding': 6,
       },
@@ -558,6 +609,8 @@ export function buildAtlasStyle(options: AtlasStyleOptions): StyleSpecification 
 /** Layers a click can hit, highest priority first. */
 export const ATLAS_CLICK_LAYERS = [
   'sk-hub-badge',
+  'sk-hub-label',
+  'sk-complex-label',
   'sk-station-selected',
   'sk-station-r1',
   'sk-station-r2',
