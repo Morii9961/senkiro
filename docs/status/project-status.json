@@ -2,7 +2,7 @@
   "schema_version": "1.1",
   "project_id": "senkiro.main",
   "project_name": "SENKIRO",
-  "snapshot_at": "2026-12-07T17:53:20+08:00",
+  "snapshot_at": "2026-12-07T18:20:07+08:00",
   "source": {
     "branch": "integration/phase-3.5",
     "base_main_sha": "a1a4eb6",
@@ -302,7 +302,7 @@
   "next_actions": [
     {
       "id": "p35_f1_museum_face",
-      "title": "P3.5-F1 · 票册券面持久化（已合入集成线 dc2089b，main 发布等 F2、F3 与 UI 合入后）",
+      "title": "P3.5-F1 · 票册券面持久化（已合入集成线 dc2089b，main 发布等 UI 问题修完）",
       "priority": "P1",
       "result": "2026-12-07 验收合入 dc2089b：契约 v1.1、SQLite v2 与 v1→v2 迁移、三种备份导出 v2 并导入 v1/v2，正式票册持久化三字段并去掉旧标题。单测 1134 项，E2E 146/146。尚未发布到 main。"
     },
@@ -314,9 +314,9 @@
     },
     {
       "id": "p35_ui_redesign_merge",
-      "title": "UI 重构 redesign/final 合入（F2、F3 已合入，待派单）",
+      "title": "UI 重构 redesign/final 已合入 bf9f3ad · 问题清单分批派修",
       "priority": "P1",
-      "result": "redesign/final（605f3c0）长在改写前的旧 main 65507f8 上，先 rebase --onto a1a4eb6 65507f8，再合入集成线，解决与 Phase 3.5 重叠的 19 个文件，在新界面上重跑单测、全量 E2E 与 13 项反馈实拍。F2、F3 合入后单独派单。"
+      "result": "2026-12-07 总控把 4 笔提交接到 a1a4eb6（f70c6db）后合入集成线 bf9f3ad，11 个冲突按 P3.5 结构优先解决。1144 项单测通过；全量 E2E 首跑 146/149（3 项 Firefox 字体分片中止，复跑通过）；W2 44 张机位无失败。问题清单 A1–A5、B1–B7、C1 见 docs/dispatch/phase-3.5/p3.5-ui-merge.md，先定 C1，再派 A、B 两批。"
     },
     {
       "id": "p3_handoff_limits",
@@ -548,6 +548,15 @@
       "refs": [
         "docs/dispatch/phase-3.5/README.md"
       ]
+    },
+    {
+      "id": "p35_ui_merged_by_coordinator",
+      "date": "2026-12-07",
+      "by": "morii",
+      "decision": "UI 重构由总控直接合入集成线；新界面上的问题先汇总成清单，再分批派给其他执行者修复。",
+      "refs": [
+        "docs/dispatch/phase-3.5/p3.5-ui-merge.md"
+      ]
     }
   ],
   "phase_3_5": {
@@ -669,6 +678,17 @@
         "head": "7235742",
         "executor": "Gemini 4 Neon",
         "report": "docs/dispatch/reports/mvpr-atlas-camera.md"
+      },
+      {
+        "id": "P3.5-UI",
+        "title": "UI 重构合入（Exhibition Timetable）",
+        "status": "merged",
+        "brief": "docs/dispatch/phase-3.5/p3.5-ui-merge.md",
+        "worktree": "E:/SENKIRO-wt/final",
+        "merge": "bf9f3ad",
+        "head": "605f3c0",
+        "executor": "Gemini（设计）· Claude 总控（合并）",
+        "review": "2026-12-07 合入集成线 bf9f3ad；问题清单 13 项待分批派修。"
       }
     ]
   }

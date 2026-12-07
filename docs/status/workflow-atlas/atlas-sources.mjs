@@ -126,6 +126,10 @@ export const phases = [
       extras: [['docs/dispatch/phase-3.5/p3.5-f2-entry-type.md', '派单书'], ['docs/dispatch/reports/mvpr-entry-type.md', '交接报告']], branch: 'feat/mvpr-entry-type', worktree: 'E:\\Workteree\\SENKIRO\\mvpr-entry-type',
       decision: '落实 W2 的 CR-3，删除站条目预填的类型强转。',
     }],
+    ['UI', 'UI 重构合入（Exhibition Timetable）', ['Claude', 'Gemini'], 'parallel-3', [['bf9f3ad', '总控合入集成线']], {
+      extras: [['docs/dispatch/phase-3.5/p3.5-ui-merge.md', '合入与问题清单'], ['DESIGN.md', '设计定稿']], branch: 'redesign/final', worktree: 'E:\\\\SENKIRO-wt\\\\final',
+      relay: 'Claude 起设计探索基线，Gemini 收敛定稿；总控把 4 笔提交接到新历史后合入。', decision: '11 个冲突按 P3.5 结构优先解决；问题清单 A1–A5、B1–B7、C1 待分批派修。',
+    }],
   ] },
 ];
 
