@@ -401,7 +401,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       <div class="panel-head">
         <div><h2 id="current-title">Phase 3.5 · 当前调度</h2><p><strong>Phase 3.5 · Web MVP 体验修订</strong>　<a href="../dispatch/mvp-revision/original.md">13 项反馈、16 张原图</a> · 验收 9/9 · Exit Gate 3.5 通过 · main@1cd9458 · 总控 Claude</p>
         <p>已合入 9 单　<a href="../dispatch/phase-3.5/p3.5-w0-s1-facts.md">W0-S1 车站与服务事实</a>　<a href="../dispatch/phase-3.5/p3.5-w0-s2-references.md">W0-S2 票样、照片与官方素材</a>　<a href="../dispatch/phase-3.5/p3.5-w0-s3-station3d.md">W0-S3 站内 3D 帧率与全屏</a>　<a href="../dispatch/phase-3.5/p3.5-w1-s1-map.md">W1-S1 Atlas 地图与复合体</a>　<a href="../dispatch/phase-3.5/p3.5-w1-s2-route.md">W1-S2 地图选两端与票价分项</a>　<a href="../dispatch/phase-3.5/p3.5-w1-s3-journey.md">W1-S3 从上下车站录入乘车</a>　<a href="../dispatch/phase-3.5/p3.5-w1-s4-museum.md">W1-S4 票种、票面与纪念票收藏</a>　<a href="../dispatch/phase-3.5/p3.5-w1-s5-vehicles.md">W1-S5 车型识别与实拍图鉴</a>　<a href="../dispatch/phase-3.5/p3.5-w2-exit.md#w2-验收与-exit-gate-35总控-2026-12-06">W2 全链接线与 Exit Gate 3.5</a></p>
-        <p>Exit Gate 3.5 通过：13 项反馈 11 项通过，#9 录入、#10 票面有条件通过。W2 合入后全仓检查、构建通过，单测 27/27 个任务、1127 项，全量 E2E 144/144。F1 票面持久化已合入集成线 dc2089b（单测 1134 项，E2E 146/146，<a href="../dispatch/reports/mvpr-museum-face.md">报告</a>），F2、F3 已合入 ffde4a4（单测 1144 项，E2E 149/149），下一步合入 UI 重构。<a href="../dispatch/phase-3.5/README.md">查看全部派单与验收记录</a></p>
+        <p>Exit Gate 3.5 通过：13 项反馈 11 项通过，#9 录入、#10 票面有条件通过。W2 合入后全仓检查、构建通过，单测 27/27 个任务、1127 项，全量 E2E 144/144。F1 票面持久化已合入集成线 dc2089b（单测 1134 项，E2E 146/146，<a href="../dispatch/reports/mvpr-museum-face.md">报告</a>），F2、F3 已合入 ffde4a4（单测 1144 项，E2E 149/149），UI 重构已合入 bf9f3ad，问题清单 13 项待派修（<a href="../dispatch/phase-3.5/p3.5-ui-merge.md">清单</a>）。<a href="../dispatch/phase-3.5/README.md">查看全部派单与验收记录</a></p>
           <svg role="img" aria-label="Phase 3.5 三波全部合入，Exit Gate 3.5 通过。验收 9/9" viewBox="0 0 760 88" width="100%" style="max-width:760px">
           <g stroke-width="3" fill="none"><path d="M32 34H710" stroke="var(--amber)"/></g>
           <g stroke-width="3"><circle cx="32" cy="34" r="7" fill="var(--amber)" stroke="var(--amber)"/><circle cx="335" cy="34" r="7" fill="var(--amber)" stroke="var(--amber)"/><circle cx="710" cy="34" r="7" fill="var(--amber)" stroke="var(--amber)"/></g>
@@ -538,9 +538,9 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
   </dialog>
   <script id="atlas-data" type="application/json">{
   "snapshot": {
-    "hash": "465dd16d048ca7bbbed6a8e2ddf090ec8da3674e",
-    "date": "2026-12-07T17:53:31+08:00",
-    "at": "2026-12-07T17:53:20+08:00",
+    "hash": "50af1b4e546c9a51a0a72b65947e6d8b8f57a155",
+    "date": "2026-12-07T18:28:23+08:00",
+    "at": "2026-12-07T18:20:07+08:00",
     "summary": "验收 9/9，Exit Gate 3.5 通过：13 项反馈 11 项通过，#9 录入、#10 票面有条件通过；后续 F1–F3 不阻塞。",
     "path": "docs/status/project-status.json"
   },
@@ -11048,6 +11048,141 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
           "label": "阶段调度归档"
         }
       ]
+    },
+    {
+      "id": "P3.5-UI",
+      "phase": "P3.5",
+      "lane": "parallel-3",
+      "wave": "UI",
+      "state": "merged",
+      "title": "UI 重构合入（Exhibition Timetable）",
+      "branch": "redesign/final",
+      "base": "a1a4eb687fe0104e9a16ecd32dfc860e15aa7225",
+      "declaredBase": null,
+      "worktree": "E:\\\\SENKIRO-wt\\\\final",
+      "crew": [
+        "Claude",
+        "Gemini"
+      ],
+      "nextCrew": null,
+      "relay": "Claude 起设计探索基线，Gemini 收敛定稿；总控把 4 笔提交接到新历史后合入。",
+      "starts": "da8803a888b6ead81b312029f637df99a490861c",
+      "merges": [
+        {
+          "hash": "bf9f3ade921246636575235a2fef485cde3bd990",
+          "parents": [
+            "1dbe455555841db1e3f0ec2ca7de103ef661d317",
+            "f70c6dbaf75fac60aa200d7ba0c65d5a71f6399b"
+          ],
+          "date": "2026-12-07T18:18:44+08:00",
+          "author": "Morii9961",
+          "subject": "Merge the Exhibition Timetable UI redesign into integration/phase-3.5",
+          "kind": "unit",
+          "label": "总控合入集成线",
+          "packages": [
+            "web",
+            "station-3d",
+            "ui-kit"
+          ]
+        }
+      ],
+      "commits": [
+        {
+          "hash": "da8803a888b6ead81b312029f637df99a490861c",
+          "parents": [
+            "a1a4eb687fe0104e9a16ecd32dfc860e15aa7225"
+          ],
+          "date": "2026-12-05T16:15:38+08:00",
+          "author": "Morii9961",
+          "subject": "chore(design): Phase 3.5 UI exploration baseline",
+          "shortstat": {
+            "files": 16,
+            "insertions": 1265,
+            "deletions": 5
+          }
+        },
+        {
+          "hash": "1fadf9004db6275d167d8aea7c64da23e8ed9a57",
+          "parents": [
+            "da8803a888b6ead81b312029f637df99a490861c"
+          ],
+          "date": "2026-12-05T16:15:55+08:00",
+          "author": "Morii9961",
+          "subject": "docs(design): fix recon path in AGENTS.md",
+          "shortstat": {
+            "files": 1,
+            "insertions": 0,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "906addab5fe69130961ea4007ad32c17becc16af",
+          "parents": [
+            "1fadf9004db6275d167d8aea7c64da23e8ed9a57"
+          ],
+          "date": "2026-12-05T16:18:49+08:00",
+          "author": "Morii9961",
+          "subject": "test(design): capture the OPFS fallback before the mobile hub",
+          "shortstat": {
+            "files": 1,
+            "insertions": 5,
+            "deletions": 5
+          }
+        },
+        {
+          "hash": "f70c6dbaf75fac60aa200d7ba0c65d5a71f6399b",
+          "parents": [
+            "906addab5fe69130961ea4007ad32c17becc16af"
+          ],
+          "date": "2026-12-07T13:08:20+08:00",
+          "author": "Morii9961",
+          "subject": "feat(ui): converge Phase 3.5 Exhibition Timetable design (01x03 + D3b)",
+          "shortstat": {
+            "files": 45,
+            "insertions": 1687,
+            "deletions": 634
+          }
+        }
+      ],
+      "signals": [],
+      "milestones": [],
+      "shortstat": {
+        "files": 63,
+        "insertions": 2957,
+        "deletions": 644
+      },
+      "touched": [
+        "web",
+        "station-3d",
+        "ui-kit"
+      ],
+      "packages": [],
+      "owned": [
+        "docs/**"
+      ],
+      "phase0Details": [],
+      "readOnly": [],
+      "decisions": [
+        {
+          "text": "11 个冲突按 P3.5 结构优先解决；问题清单 A1–A5、B1–B7、C1 待分批派修。",
+          "path": "docs/dispatch/phase-3.5/README.md"
+        }
+      ],
+      "evidence": [],
+      "links": [
+        {
+          "path": "docs/dispatch/phase-3.5/p3.5-ui-merge.md",
+          "label": "合入与问题清单"
+        },
+        {
+          "path": "DESIGN.md",
+          "label": "设计定稿"
+        },
+        {
+          "path": "docs/dispatch/phase-3.5/README.md",
+          "label": "阶段调度归档"
+        }
+      ]
     }
   ],
   "packages": [
@@ -13404,6 +13539,30 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
         "evidenceCommit": null,
         "kind": "主控验收归档"
       }
+    },
+    {
+      "hash": "bf9f3ade921246636575235a2fef485cde3bd990",
+      "label": "总控合入集成线",
+      "phase": "P3.5",
+      "unitId": "P3.5-UI",
+      "date": "2026-12-07T18:18:44+08:00",
+      "workspaces": [
+        "web",
+        "contracts",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit"
+      ],
+      "validation": null
     }
   ],
   "matrix": [
@@ -13589,9 +13748,9 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
     }
   ],
   "kpis": {
-    "commits": 418,
-    "merges": 45,
-    "relays": 14,
+    "commits": 422,
+    "merges": 46,
+    "relays": 15,
     "parallelMean": 3,
     "parallelPeak": 4
   }
@@ -13635,7 +13794,7 @@ const tracks = [
 ];
 const trackY = new Map(tracks.map(([id, , y]) => [id, y]));
 // Units dispatched after their wave merged: drawn late on a shared lane, outside the wave's turnouts.
-const lateUnits = new Set(['P1-S4', 'P3.5-F1', 'P3.5-F2', 'P3.5-F3']);
+const lateUnits = new Set(['P1-S4', 'P3.5-F1', 'P3.5-F2', 'P3.5-F3', 'P3.5-UI']);
 const highlights = {
   'P1-S3': [['R2 抑止', 'rescue'], ['R3 救援', 'open']],
   'P2-S2': [['CR-01 特批', '']],

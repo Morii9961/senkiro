@@ -1,8 +1,8 @@
 {
   "snapshot": {
-    "hash": "465dd16d048ca7bbbed6a8e2ddf090ec8da3674e",
-    "date": "2026-12-07T17:53:31+08:00",
-    "at": "2026-12-07T17:53:20+08:00",
+    "hash": "50af1b4e546c9a51a0a72b65947e6d8b8f57a155",
+    "date": "2026-12-07T18:28:23+08:00",
+    "at": "2026-12-07T18:20:07+08:00",
     "summary": "验收 9/9，Exit Gate 3.5 通过：13 项反馈 11 项通过，#9 录入、#10 票面有条件通过；后续 F1–F3 不阻塞。",
     "path": "docs/status/project-status.json"
   },
@@ -10510,6 +10510,141 @@
           "label": "阶段调度归档"
         }
       ]
+    },
+    {
+      "id": "P3.5-UI",
+      "phase": "P3.5",
+      "lane": "parallel-3",
+      "wave": "UI",
+      "state": "merged",
+      "title": "UI 重构合入（Exhibition Timetable）",
+      "branch": "redesign/final",
+      "base": "a1a4eb687fe0104e9a16ecd32dfc860e15aa7225",
+      "declaredBase": null,
+      "worktree": "E:\\\\SENKIRO-wt\\\\final",
+      "crew": [
+        "Claude",
+        "Gemini"
+      ],
+      "nextCrew": null,
+      "relay": "Claude 起设计探索基线，Gemini 收敛定稿；总控把 4 笔提交接到新历史后合入。",
+      "starts": "da8803a888b6ead81b312029f637df99a490861c",
+      "merges": [
+        {
+          "hash": "bf9f3ade921246636575235a2fef485cde3bd990",
+          "parents": [
+            "1dbe455555841db1e3f0ec2ca7de103ef661d317",
+            "f70c6dbaf75fac60aa200d7ba0c65d5a71f6399b"
+          ],
+          "date": "2026-12-07T18:18:44+08:00",
+          "author": "Morii9961",
+          "subject": "Merge the Exhibition Timetable UI redesign into integration/phase-3.5",
+          "kind": "unit",
+          "label": "总控合入集成线",
+          "packages": [
+            "web",
+            "station-3d",
+            "ui-kit"
+          ]
+        }
+      ],
+      "commits": [
+        {
+          "hash": "da8803a888b6ead81b312029f637df99a490861c",
+          "parents": [
+            "a1a4eb687fe0104e9a16ecd32dfc860e15aa7225"
+          ],
+          "date": "2026-12-05T16:15:38+08:00",
+          "author": "Morii9961",
+          "subject": "chore(design): Phase 3.5 UI exploration baseline",
+          "shortstat": {
+            "files": 16,
+            "insertions": 1265,
+            "deletions": 5
+          }
+        },
+        {
+          "hash": "1fadf9004db6275d167d8aea7c64da23e8ed9a57",
+          "parents": [
+            "da8803a888b6ead81b312029f637df99a490861c"
+          ],
+          "date": "2026-12-05T16:15:55+08:00",
+          "author": "Morii9961",
+          "subject": "docs(design): fix recon path in AGENTS.md",
+          "shortstat": {
+            "files": 1,
+            "insertions": 0,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "906addab5fe69130961ea4007ad32c17becc16af",
+          "parents": [
+            "1fadf9004db6275d167d8aea7c64da23e8ed9a57"
+          ],
+          "date": "2026-12-05T16:18:49+08:00",
+          "author": "Morii9961",
+          "subject": "test(design): capture the OPFS fallback before the mobile hub",
+          "shortstat": {
+            "files": 1,
+            "insertions": 5,
+            "deletions": 5
+          }
+        },
+        {
+          "hash": "f70c6dbaf75fac60aa200d7ba0c65d5a71f6399b",
+          "parents": [
+            "906addab5fe69130961ea4007ad32c17becc16af"
+          ],
+          "date": "2026-12-07T13:08:20+08:00",
+          "author": "Morii9961",
+          "subject": "feat(ui): converge Phase 3.5 Exhibition Timetable design (01x03 + D3b)",
+          "shortstat": {
+            "files": 45,
+            "insertions": 1687,
+            "deletions": 634
+          }
+        }
+      ],
+      "signals": [],
+      "milestones": [],
+      "shortstat": {
+        "files": 63,
+        "insertions": 2957,
+        "deletions": 644
+      },
+      "touched": [
+        "web",
+        "station-3d",
+        "ui-kit"
+      ],
+      "packages": [],
+      "owned": [
+        "docs/**"
+      ],
+      "phase0Details": [],
+      "readOnly": [],
+      "decisions": [
+        {
+          "text": "11 个冲突按 P3.5 结构优先解决；问题清单 A1–A5、B1–B7、C1 待分批派修。",
+          "path": "docs/dispatch/phase-3.5/README.md"
+        }
+      ],
+      "evidence": [],
+      "links": [
+        {
+          "path": "docs/dispatch/phase-3.5/p3.5-ui-merge.md",
+          "label": "合入与问题清单"
+        },
+        {
+          "path": "DESIGN.md",
+          "label": "设计定稿"
+        },
+        {
+          "path": "docs/dispatch/phase-3.5/README.md",
+          "label": "阶段调度归档"
+        }
+      ]
     }
   ],
   "packages": [
@@ -12866,6 +13001,30 @@
         "evidenceCommit": null,
         "kind": "主控验收归档"
       }
+    },
+    {
+      "hash": "bf9f3ade921246636575235a2fef485cde3bd990",
+      "label": "总控合入集成线",
+      "phase": "P3.5",
+      "unitId": "P3.5-UI",
+      "date": "2026-12-07T18:18:44+08:00",
+      "workspaces": [
+        "web",
+        "contracts",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit"
+      ],
+      "validation": null
     }
   ],
   "matrix": [
@@ -13051,9 +13210,9 @@
     }
   ],
   "kpis": {
-    "commits": 418,
-    "merges": 45,
-    "relays": 14,
+    "commits": 422,
+    "merges": 46,
+    "relays": 15,
     "parallelMean": 3,
     "parallelPeak": 4
   }
