@@ -32,7 +32,7 @@ import { RideEntrySearch } from './ride-entry-search.tsx';
 
 export interface RideEntryStart {
   readonly originStationId: StationId;
-  readonly destinationStationId: StationId;
+  readonly destinationStationId?: StationId | null;
 }
 
 interface Props {

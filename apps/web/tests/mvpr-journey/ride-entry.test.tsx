@@ -17,6 +17,7 @@ import {
   type JourneyWriteCallbacks,
 } from '../../src/features/journey/JourneyWorkspace.tsx';
 import { buildManualRideLeg } from '../../src/features/journey/manual-segment-builder.ts';
+import type { RideEntryStart } from '../../src/features/journey/ride-entry-composer.tsx';
 import {
   baselineRideEntry,
   type RideEntryDependencies,
@@ -64,7 +65,7 @@ async function mount({
   lang = 'zh-CN',
 }: {
   line?: SkId<'line'>;
-  endpoints?: { originStationId: SkId<'station'>; destinationStationId: SkId<'station'> };
+  endpoints?: RideEntryStart;
   deps?: RideEntryDependencies;
   callbacks?: JourneyWriteCallbacks;
   lang?: Locale;
@@ -554,4 +555,113 @@ it('requires fresh confirmation when a provider revises the amount for the same 
     paidAmount(settings, { ...review, quote: { ...review.quote, amountYen: 800 } }),
   ).toBeNull();
   expect(paidAmount(settings, { ...review, key: 'different-request' })).toBeNull();
+});
+
+it('prefills only the boarding station when destinationStationId is omitted or null, then quotes and saves after choosing alighting station', async () => {
+  const cases: readonly RideEntryStart[] = [
+    { originStationId: hineno },
+    { originStationId: hineno, destinationStationId: null },
+  ];
+  for (const endpoints of cases) {
+    const quote = vi.fn<NonNullable<RideEntryDependencies['quote']>>(async () => ({
+      status: 'verified',
+      amountYen: 380,
+      components: [
+        {
+          id: 'base',
+          names: makeLocalizedNames({ zh: '基础运价', ja: '普通運賃', en: 'Base fare' }),
+          amountYen: 380,
+        },
+      ],
+      sourceRefs: ['fixture-quote'],
+    }));
+    const confirm = vi
+      .fn<JourneyWriteCallbacks['confirmRides']>()
+      .mockImplementation(async (input) => ({
+        ok: true,
+        value: { rideIds: input.legs.map(({ ride }) => ride.id) },
+      }));
+    const mounted = await mount({
+      line: airportLine,
+      endpoints,
+      deps: { ...baselineRideEntry, quote },
+      callbacks: {
+        confirmRides: confirm,
+        editRide: fixtureStore.editRide,
+        undoRide: fixtureStore.undoRide,
+        deleteRide: fixtureStore.deleteRide,
+      },
+    });
+    expect(screen.getByRole('combobox', { name: '上车站' })).toHaveValue('日根野');
+    expect(screen.getByRole('combobox', { name: '下车站' })).toHaveValue('');
+    expect(screen.queryByRole('region', { name: '单程' })).toBeNull();
+    expect(screen.getByRole('button', { name: '确认并保存乘车' })).toBeDisabled();
+    expect(quote).not.toHaveBeenCalled();
+
+    search('下车站', 'Kansai-airport');
+    fireEvent.click(screen.getByRole('option', { name: /関西空港/ }));
+    expect(screen.getByText(/日根野 → りんくうタウン → 関西空港/)).toBeInTheDocument();
+    await waitFor(() =>
+      expect(quote).toHaveBeenCalledWith(
+        expect.objectContaining({
+          originStationId: hineno,
+          destinationStationId: airport,
+        }),
+      ),
+    );
+    fireEvent.click(await screen.findByRole('button', { name: '按此金额记录' }));
+    await act(async () => fireEvent.click(screen.getByRole('button', { name: '确认并保存乘车' })));
+    expect(confirm).toHaveBeenCalledTimes(1);
+    expect(confirm.mock.calls[0]?.[0].legs[0]?.ride).toMatchObject({
+      originStationId: hineno,
+      destinationStationId: airport,
+      farePaidYen: 380,
+    });
+    mounted.unmount();
+  }
+});
+
+it('keeps immediate path, quote and save behavior unchanged when both endpoints are prefilled', async () => {
+  const endpoints: RideEntryStart = { originStationId: hineno, destinationStationId: airport };
+  const quote = vi.fn<NonNullable<RideEntryDependencies['quote']>>(async () => ({
+    status: 'verified',
+    amountYen: 380,
+    components: [
+      {
+        id: 'base',
+        names: makeLocalizedNames({ zh: '基础运价', ja: '普通運賃', en: 'Base fare' }),
+        amountYen: 380,
+      },
+    ],
+    sourceRefs: ['fixture-quote'],
+  }));
+  const confirm = vi
+    .fn<JourneyWriteCallbacks['confirmRides']>()
+    .mockImplementation(async (input) => ({
+      ok: true,
+      value: { rideIds: input.legs.map(({ ride }) => ride.id) },
+    }));
+  await mount({
+    line: airportLine,
+    endpoints,
+    deps: { ...baselineRideEntry, quote },
+    callbacks: {
+      confirmRides: confirm,
+      editRide: fixtureStore.editRide,
+      undoRide: fixtureStore.undoRide,
+      deleteRide: fixtureStore.deleteRide,
+    },
+  });
+  expect(screen.getByRole('combobox', { name: '上车站' })).toHaveValue('日根野');
+  expect(screen.getByRole('combobox', { name: '下车站' })).toHaveValue('関西空港');
+  expect(screen.getByText(/日根野 → りんくうタウン → 関西空港/)).toBeInTheDocument();
+  expect(screen.getByRole('region', { name: '单程' })).toBeInTheDocument();
+  fireEvent.click(await screen.findByRole('button', { name: '按此金额记录' }));
+  await act(async () => fireEvent.click(screen.getByRole('button', { name: '确认并保存乘车' })));
+  expect(confirm).toHaveBeenCalledTimes(1);
+  expect(confirm.mock.calls[0]?.[0].legs[0]?.ride).toMatchObject({
+    originStationId: hineno,
+    destinationStationId: airport,
+    farePaidYen: 380,
+  });
 });
