@@ -8,6 +8,7 @@
  */
 import { expect, type Page, test } from '@playwright/test';
 import type { Map as MaplibreMap } from 'maplibre-gl';
+import { collectPageErrors } from './console-errors.ts';
 
 interface CameraReading {
   lng: number;
@@ -18,14 +19,7 @@ interface CameraReading {
 const errorsByPage = new WeakMap<Page, string[]>();
 
 test.beforeEach(async ({ page }) => {
-  const errors: string[] = [];
-  page.on('console', (message) => {
-    if (message.type() === 'error' && !message.text().includes('chrome://juggler/')) {
-      errors.push(`console: ${message.text()}`);
-    }
-  });
-  page.on('pageerror', (error) => errors.push(`pageerror: ${error.message}`));
-  errorsByPage.set(page, errors);
+  errorsByPage.set(page, collectPageErrors(page));
   await page.addInitScript(() => {
     Reflect.set(globalThis, '__SENKIRO_ATLAS_DEBUG__', true);
   });

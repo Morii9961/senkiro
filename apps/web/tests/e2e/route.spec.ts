@@ -13,6 +13,7 @@
 import { expect, type Locator, type Page, test } from '@playwright/test';
 import { ROUTE_COPY, surchargeLabel } from '../../src/features/route/route-messages.ts';
 import { AREAS, DEMO_ROUTE_SCENARIO, IDS, STATIONS } from '../fixtures/route-scenario.ts';
+import { collectPageErrors } from './console-errors.ts';
 
 type Lang = 'zh-CN' | 'ja' | 'en';
 
@@ -29,14 +30,7 @@ const YEN: Record<Lang, RegExp> = { 'zh-CN': /日元/, ja: /円/, en: /¥/ };
 const collected = new WeakMap<Page, string[]>();
 
 test.beforeEach(async ({ page }) => {
-  const errors: string[] = [];
-  page.on('console', (message) => {
-    if (message.type() === 'error' && !message.text().includes('chrome://juggler/')) {
-      errors.push(`console: ${message.text()}`);
-    }
-  });
-  page.on('pageerror', (error) => errors.push(`pageerror: ${error.message}`));
-  collected.set(page, errors);
+  collected.set(page, collectPageErrors(page));
   await page.addInitScript((scenario) => {
     Reflect.set(globalThis, '__SENKIRO_ROUTE_PREVIEW__', scenario);
   }, DEMO_ROUTE_SCENARIO);
@@ -190,8 +184,7 @@ test('an old Tickets deep link lands in Route with its stations quoted', async (
 
 test('without the demo global, Route uses the published Kansai Worker', async ({ browser }) => {
   const page = await browser.newPage();
-  const errors: string[] = [];
-  page.on('pageerror', (error) => errors.push(error.message));
+  const errors = collectPageErrors(page);
   const workerReady = page.waitForEvent('worker', (worker) => /route\.worker/.test(worker.url()));
   await page.goto(
     `/?module=route&from=${AREAS.umeda}&to=${AREAS.shijo}&date=2026-12-05&ticket=paper`,
