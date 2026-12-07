@@ -1,6 +1,7 @@
 import {
   type JourneyAccess,
   type JourneyQuery,
+  type JourneyTicketCandidate,
   makeLocalizedNames,
   type TrackGraph,
 } from '@senkiro/contracts';
@@ -16,6 +17,7 @@ import { kansaiAtlasBundle } from '../../slots/adapters/atlas-kansai.ts';
 import { acquireLocalDb, releaseLocalDb } from '../../slots/adapters/local-db-probe.tsx';
 import type { RouteService } from '../../slots/slots.tsx';
 import { todayInJapan } from '../route/route-query.ts';
+import type { MuseumFaceContext } from '../tickets-museum/ticket-museum-api.ts';
 import { orderJourneyRide } from './journey-ride-order.ts';
 import {
   baselineRideEntry,
@@ -180,6 +182,46 @@ export function routeRideQuote(
     };
     return result;
   };
+}
+
+/**
+ * Resolves the factual issuing operator label from the published track graph when the
+ * confirmed ride specifies a single line or segments belonging to one operator.
+ */
+export function resolveJourneyFaceContext(
+  graph: TrackGraph,
+  candidate: JourneyTicketCandidate,
+): MuseumFaceContext | null {
+  let operatorId = candidate.ride.lineId
+    ? (graph.lines.find((line) => line.id === candidate.ride.lineId)?.operatorId ?? null)
+    : null;
+  if (operatorId === null && candidate.ride.segmentIds.length > 0) {
+    const segmentOperators = new Set<string>();
+    for (const segId of candidate.ride.segmentIds) {
+      const seg = graph.segments.find((item) => item.id === segId);
+      if (!seg) {
+        segmentOperators.clear();
+        break;
+      }
+      segmentOperators.add(seg.operatorId);
+    }
+    if (segmentOperators.size === 1) {
+      operatorId = [...segmentOperators][0] as NonNullable<typeof operatorId>;
+    }
+  }
+  if (operatorId === null) {
+    return null;
+  }
+  const operator = graph.operators.find((item) => item.id === operatorId);
+  if (!operator) {
+    return null;
+  }
+  const rawLabel = operator.names.ja ?? operator.names.en ?? operator.names.zh ?? '';
+  const issuerLabel = rawLabel.trim();
+  if (issuerLabel.length === 0 || issuerLabel.length > 16) {
+    return null;
+  }
+  return { issuerLabel, issuerSourceRef: operator.id };
 }
 
 /**

@@ -12,6 +12,7 @@ import { WebJourneyStorage } from './WebJourneyStorage.tsx';
 import {
   createRideEntryDependencies,
   getWebJourneySession,
+  resolveJourneyFaceContext,
   type WebJourneySession,
 } from './web-journey-session.ts';
 import { useWebJourneyState } from './web-journey-state.ts';
@@ -88,6 +89,7 @@ export function WebJourneyViews() {
             journeyQuery={session.query}
             lang={lang}
             theme={theme}
+            resolveFaceContext={(candidate) => resolveJourneyFaceContext(session.graph, candidate)}
             stationLabel={(id) => {
               const station = session.graph.stations.find((item) => item.id === id);
               return station ? resolveLocalizedName(station.names, lang).text : id;

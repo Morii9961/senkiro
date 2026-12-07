@@ -1,11 +1,10 @@
-import { COMMEMORATIVE_WATERMARK } from '@senkiro/contracts';
+import { COMMEMORATIVE_WATERMARK, type CommemorativeTicket } from '@senkiro/contracts';
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import {
-  createMemoryTicketFaceStore,
   inspectRenderedSvgSafety,
+  MUSEUM_MESSAGES,
   type TicketExportRecord,
-  type TicketFaceRecord,
   TicketMuseum,
 } from '../../src/features/tickets-museum/index.ts';
 import {
@@ -165,7 +164,6 @@ describe('TicketMuseum component & W0 callback integration', () => {
 
   it('shows two parts with field tables when JR + reserved add-on are chosen, keeping not-fare-ticket fallback and blank rows', async () => {
     const access = createFixtureTicketAccess({ empty: true });
-    const faceStore = createMemoryTicketFaceStore();
 
     const { container } = render(
       <TicketMuseum
@@ -174,7 +172,6 @@ describe('TicketMuseum component & W0 callback integration', () => {
         lang="zh-CN"
         theme="light"
         initialView="collect"
-        faceStore={faceStore}
         resolveCityZoneEvidence={resolveFixtureCityZoneEvidence}
         resolveFaceContext={resolveFixtureFaceContext}
         stationLabel={(id) => fixtureStationLabel(id, 'zh-CN')}
@@ -224,9 +221,8 @@ describe('TicketMuseum component & W0 callback integration', () => {
     }
   });
 
-  it('saves multi-part tickets into faceStore, switches parts on reopen, keeps real station IDs, and exports sealed SVG', async () => {
+  it('saves multi-part tickets directly on CommemorativeTicket without faceStore, switches parts on reopen, keeps real station IDs, and exports sealed SVG', async () => {
     const access = createFixtureTicketAccess({ empty: true });
-    const faceStore = createMemoryTicketFaceStore();
     const exports: TicketExportRecord[] = [];
 
     const { container, unmount } = render(
@@ -236,7 +232,6 @@ describe('TicketMuseum component & W0 callback integration', () => {
         lang="zh-CN"
         theme="light"
         initialView="collect"
-        faceStore={faceStore}
         resolveCityZoneEvidence={resolveFixtureCityZoneEvidence}
         resolveFaceContext={resolveFixtureFaceContext}
         stationLabel={(id) => fixtureStationLabel(id, 'zh-CN')}
@@ -267,9 +262,10 @@ describe('TicketMuseum component & W0 callback integration', () => {
 
     const savedTickets = await access.listTickets();
     expect(savedTickets.ok && savedTickets.value).toHaveLength(2);
-    const savedFaces = await faceStore.listFaces();
-    expect(savedFaces).toHaveLength(2);
-    expect(new Set(savedFaces.map((f) => f.setId)).size).toBe(1);
+    if (savedTickets.ok) {
+      expect(savedTickets.value.every((t) => t.face !== null && t.partSet !== null)).toBe(true);
+      expect(new Set(savedTickets.value.map((t) => t.partSet?.setId)).size).toBe(1);
+    }
 
     const firstId = savedTickets.ok ? savedTickets.value[1]?.id : undefined;
     unmount();
@@ -282,7 +278,6 @@ describe('TicketMuseum component & W0 callback integration', () => {
         theme="light"
         initialView="detail"
         {...(firstId ? { initialTicketId: firstId } : {})}
-        faceStore={faceStore}
         resolveFaceContext={resolveFixtureFaceContext}
         stationLabel={(id) => fixtureStationLabel(id, 'zh-CN')}
         onExportFile={(record) => exports.push(record)}
@@ -310,7 +305,11 @@ describe('TicketMuseum component & W0 callback integration', () => {
     expect(inspectRenderedSvgSafety(svgText ?? '').ok).toBe(true);
   });
 
-  it('warns when faceStore is omitted and reopens saved ticket in legacy look', async () => {
+  it('persists typed faces on CommemorativeTicket without faceStore and removes SENKIRO Tickets title in all locales', async () => {
+    for (const locale of ['zh-CN', 'ja', 'en'] as const) {
+      expect(MUSEUM_MESSAGES[locale].moduleTitle).not.toContain('SENKIRO Tickets');
+    }
+
     const access = createFixtureTicketAccess({ empty: true });
     const { container } = render(
       <TicketMuseum
@@ -325,18 +324,62 @@ describe('TicketMuseum component & W0 callback integration', () => {
     );
 
     await waitFor(() => {
-      expect(container.querySelector('[data-face-store-missing]')).not.toBeNull();
+      expect(container.querySelector('[data-collect-part="jr-fare"]')).not.toBeNull();
     });
+    expect(container.querySelector('[data-face-store-missing]')).toBeNull();
 
     fireEvent.click(screen.getByRole('button', { name: '保存至收藏册' }));
     await screen.findByTestId('detail-specimen');
-    expect(container.querySelector('[data-legacy-face]')).not.toBeNull();
-    expect(container.querySelector('[data-detail-face]')).toBeNull();
+    expect(container.querySelector('[data-detail-face="jr-fare"]')).not.toBeNull();
+    expect(container.querySelector('[data-legacy-face]')).toBeNull();
+  });
+
+  it('renders a legacy v1 ticket with templateId fallback and 未记录票种 note, and renders missing-part set independently', async () => {
+    const access = createFixtureTicketAccess();
+    const { container, unmount } = render(
+      <TicketMuseum
+        access={access}
+        journeyQuery={FIXTURE_QUERY}
+        lang="zh-CN"
+        theme="light"
+        initialView="detail"
+        initialTicketId="sk:ticket:kansai:fixture-seiji-1"
+      />,
+    );
+
+    await screen.findByTestId('detail-specimen');
+    expect(container.querySelector('[data-legacy-face]')?.textContent).toContain('未记录票种');
+    unmount();
+
+    // Missing sibling part: save only part 2 of 2 directly, ensure no sibling switcher or fabricated part 1.
+    const partialAccess = createFixtureTicketAccess({ empty: true });
+    const partialList = await createFixtureTicketAccess().listTickets();
+    const reservedTicket = partialList.ok
+      ? partialList.value.find((t) => t.id === 'sk:ticket:kansai:fixture-tennoji-kix-reserved')
+      : undefined;
+    expect(reservedTicket).toBeDefined();
+    if (reservedTicket) {
+      await partialAccess.saveTicket(reservedTicket);
+    }
+    const partialRender = render(
+      <TicketMuseum
+        access={partialAccess}
+        journeyQuery={FIXTURE_QUERY}
+        lang="zh-CN"
+        theme="light"
+        initialView="detail"
+        initialTicketId="sk:ticket:kansai:fixture-tennoji-kix-reserved"
+      />,
+    );
+    await partialRender.findByTestId('detail-specimen');
+    expect(partialRender.container.querySelector('[data-sibling-parts]')).toBeNull();
+    expect(
+      partialRender.container.querySelector('[data-detail-face="jr-ltd-exp-reserved"]'),
+    ).not.toBeNull();
   });
 
   it('shows insufficient-evidence fallback for Kyoto -> Tennoji without ¥1,200 and notes private add-on omission', async () => {
     const access = createFixtureTicketAccess({ empty: true });
-    const faceStore = createMemoryTicketFaceStore();
     const { container } = render(
       <TicketMuseum
         access={access}
@@ -344,7 +387,6 @@ describe('TicketMuseum component & W0 callback integration', () => {
         lang="zh-CN"
         theme="light"
         initialView="collect"
-        faceStore={faceStore}
         resolveCityZoneEvidence={resolveFixtureCityZoneEvidence}
         resolveFaceContext={resolveFixtureFaceContext}
         stationLabel={(id) => fixtureStationLabel(id, 'zh-CN')}
@@ -376,16 +418,20 @@ describe('TicketMuseum component & W0 callback integration', () => {
     expect(await screen.findByText(/私铁附加券.*本版不生成票面/)).toBeInTheDocument();
   });
 
-  it('degrades safely to legacy look when faceStore contains a corrupted face record', async () => {
-    const access = createFixtureTicketAccess();
-    const badRecord = {
-      ticketId: 'sk:ticket:kansai:fixture-jr-fare-zone',
-      setId: 'bad-set',
-      part: 1,
-      partCount: 1,
-      face: { kind: 'jr-fare', qrPayload: 'forbidden' },
-    } as unknown as TicketFaceRecord;
-    const faceStore = createMemoryTicketFaceStore([badRecord]);
+  it('degrades safely to templateId look when persisted ticket carries a corrupted face payload', async () => {
+    const access = createFixtureTicketAccess({ empty: true });
+    const listRes = await createFixtureTicketAccess().listTickets();
+    const valid = listRes.ok
+      ? listRes.value.find((t) => t.id === 'sk:ticket:kansai:fixture-jr-fare-zone')
+      : undefined;
+    expect(valid).toBeDefined();
+    if (valid) {
+      const corrupted = {
+        ...valid,
+        face: { kind: 'jr-fare', qrPayload: 'forbidden' },
+      } as unknown as CommemorativeTicket;
+      await access.saveTicket(corrupted);
+    }
 
     const { container } = render(
       <TicketMuseum
@@ -395,12 +441,10 @@ describe('TicketMuseum component & W0 callback integration', () => {
         theme="light"
         initialView="detail"
         initialTicketId="sk:ticket:kansai:fixture-jr-fare-zone"
-        faceStore={faceStore}
       />,
     );
 
     await screen.findByTestId('detail-specimen');
-    expect(container.querySelector('[data-legacy-face]')).not.toBeNull();
     expect(container.querySelector('[data-detail-face]')).toBeNull();
   });
 });

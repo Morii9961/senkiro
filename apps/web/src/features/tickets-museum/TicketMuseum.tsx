@@ -4,6 +4,7 @@ import {
   COMMEMORATIVE_WATERMARK,
   type CommemorativeTemplateId,
   type CommemorativeTicket,
+  type CommemorativeTicketPartSet,
   type JourneyAccess,
   type JourneyQuery,
   type JourneySnapshot,
@@ -52,6 +53,7 @@ import {
   resolveTicketDisplayEndpoints,
   TICKET_TEMPLATE_SPECS,
   type TicketEndpointResolution,
+  validateMuseumTicketFace,
 } from './ticket-museum-api.ts';
 
 export type TicketMuseumAccess = Pick<
@@ -128,6 +130,41 @@ function makeFaceTicketId(
   seq: number,
 ): SkId<'ticket'> {
   return `sk:ticket:kansai:${rideSlugOf(rideId)}-${kind}-${seq}`;
+}
+
+function resolveTicketFace(
+  ticket: CommemorativeTicket,
+  fallbackRecord: TicketFaceRecord | null,
+): MuseumTicketFace | null {
+  const candidate = ticket.face ?? fallbackRecord?.face ?? null;
+  if (candidate === null) {
+    return null;
+  }
+  if (ticket.fareProductKind !== null && candidate.kind !== ticket.fareProductKind) {
+    return null;
+  }
+  try {
+    return validateMuseumTicketFace(candidate);
+  } catch {
+    return null;
+  }
+}
+
+function resolveTicketPartSet(
+  ticket: CommemorativeTicket,
+  fallbackRecord: TicketFaceRecord | null,
+): CommemorativeTicketPartSet | null {
+  if (ticket.partSet !== null) {
+    return ticket.partSet;
+  }
+  if (fallbackRecord !== null) {
+    return {
+      setId: fallbackRecord.setId,
+      part: fallbackRecord.part,
+      partCount: fallbackRecord.partCount,
+    };
+  }
+  return null;
 }
 
 export function TicketMuseum({
@@ -288,7 +325,14 @@ export function TicketMuseum({
     () => (selectedTicket === null ? null : (faces.get(selectedTicket.id) ?? null)),
     [faces, selectedTicket],
   );
-  const detailFace = detailFaceRecord?.face ?? null;
+  const detailFace = useMemo(
+    () => (selectedTicket === null ? null : resolveTicketFace(selectedTicket, detailFaceRecord)),
+    [selectedTicket, detailFaceRecord],
+  );
+  const detailPartSet = useMemo(
+    () => (selectedTicket === null ? null : resolveTicketPartSet(selectedTicket, detailFaceRecord)),
+    [selectedTicket, detailFaceRecord],
+  );
 
   const detailArtifact = useMemo(() => {
     if (effectiveDetailTicket === null) {
@@ -297,21 +341,34 @@ export function TicketMuseum({
     if (detailFace !== null && selectedTicket !== null) {
       return renderTicketFaceSvg(selectedTicket, detailFace, { locale: lang, theme });
     }
-    return renderTicketSvg(effectiveDetailTicket, { locale: lang, theme });
+    const fallbackTicket =
+      effectiveDetailTicket.face !== null
+        ? { ...effectiveDetailTicket, face: null }
+        : effectiveDetailTicket;
+    return renderTicketSvg(fallbackTicket, { locale: lang, theme });
   }, [effectiveDetailTicket, detailFace, selectedTicket, lang, theme]);
 
-  const siblingRecords = useMemo(() => {
-    if (detailFaceRecord === null) {
+  const siblingTickets = useMemo(() => {
+    if (detailPartSet === null) {
       return [];
     }
-    return [...faces.values()]
+    return tickets
+      .map((ticket) => ({
+        ticket,
+        partSet: resolveTicketPartSet(ticket, faces.get(ticket.id) ?? null),
+        face: resolveTicketFace(ticket, faces.get(ticket.id) ?? null),
+      }))
       .filter(
-        (record) =>
-          record.setId === detailFaceRecord.setId &&
-          tickets.some((ticket) => ticket.id === record.ticketId),
+        (
+          entry,
+        ): entry is {
+          ticket: CommemorativeTicket;
+          partSet: CommemorativeTicketPartSet;
+          face: MuseumTicketFace | null;
+        } => entry.partSet !== null && entry.partSet.setId === detailPartSet.setId,
       )
-      .sort((a, b) => a.part - b.part);
-  }, [detailFaceRecord, faces, tickets]);
+      .sort((a, b) => a.partSet.part - b.partSet.part);
+  }, [detailPartSet, faces, tickets]);
 
   const linkedRideEntry = useMemo(() => {
     if (
@@ -339,7 +396,12 @@ export function TicketMuseum({
     };
     return detailFace !== null
       ? renderPosterWithFaceSvg(posterInput, detailFace, { locale: lang, theme })
-      : renderPosterSvg(posterInput, { locale: lang, theme });
+      : renderPosterSvg(
+          posterInput.ticket.face !== null
+            ? { ...posterInput, ticket: { ...posterInput.ticket, face: null } }
+            : posterInput,
+          { locale: lang, theme },
+        );
   }, [effectiveDetailTicket, detailFace, linkedRideEntry, snapshot, lang, theme]);
 
   const collectEvidence = useMemo(() => {
@@ -387,18 +449,18 @@ export function TicketMuseum({
       return [];
     }
     const context = resolveFaceContext?.(candidate) ?? null;
-    const seq = tickets.length + 1;
-    return collectKinds.map((kind) => {
+    let seq = tickets.length + 1;
+    while (
+      collectKinds.some((kind) =>
+        tickets.some((item) => item.id === makeFaceTicketId(candidate.ride.id, kind, seq)),
+      )
+    ) {
+      seq += 1;
+    }
+    const setId = collectKinds.length > 1 ? `${rideSlugOf(candidate.ride.id)}-${seq}` : null;
+    return collectKinds.map((kind, index) => {
       const resolution = resolveTicketDisplayEndpoints({
         candidate,
-        ...collectEvidence,
-        productKind: kind,
-      });
-      const ticket = buildCommemorativeTicketFromCandidate({
-        ticketId: makeFaceTicketId(candidate.ride.id, kind, seq),
-        templateId: FARE_PRODUCT_SPECS[kind].fallbackTemplateId,
-        candidate,
-        seatClassLabel: seatInput,
         ...collectEvidence,
         productKind: kind,
       });
@@ -408,6 +470,18 @@ export function TicketMuseum({
         context,
         userInput: reservedInput,
         soleProductForRide: collectKinds.length === 1,
+      });
+      const partSet: CommemorativeTicketPartSet | null =
+        setId !== null ? { setId, part: index + 1, partCount: collectKinds.length } : null;
+      const ticket = buildCommemorativeTicketFromCandidate({
+        ticketId: makeFaceTicketId(candidate.ride.id, kind, seq),
+        templateId: FARE_PRODUCT_SPECS[kind].fallbackTemplateId,
+        candidate,
+        seatClassLabel: seatInput,
+        ...collectEvidence,
+        productKind: kind,
+        face,
+        partSet,
       });
       return {
         kind,
@@ -424,7 +498,7 @@ export function TicketMuseum({
     resolveFaceContext,
     reservedInput,
     seatInput,
-    tickets.length,
+    tickets,
     lang,
     theme,
   ]);
@@ -453,10 +527,12 @@ export function TicketMuseum({
       setExportError(null);
       try {
         const dims = face !== null ? FACE_CANVAS : TICKET_TEMPLATE_SPECS[ticket.templateId];
+        const sanitizedTicket =
+          face === null && ticket.face !== null ? { ...ticket, face: null } : ticket;
         const blob =
           face !== null
             ? exportTicketFaceSvg(ticket, face, { locale: lang, theme })
-            : exportTicketSvg(ticket, { locale: lang, theme });
+            : exportTicketSvg(sanitizedTicket, { locale: lang, theme });
         triggerDownload(blob, filename, dims.width, dims.height, 'SVG');
       } catch (error: unknown) {
         setExportError(`${copy.exportError}${String(error)}`);
@@ -470,10 +546,12 @@ export function TicketMuseum({
       setExporting(true);
       setExportError(null);
       try {
+        const sanitizedTicket =
+          face === null && ticket.face !== null ? { ...ticket, face: null } : ticket;
         const result =
           face !== null
             ? await exportTicketFacePng(ticket, face, { locale: lang, theme }, { scale: 2 })
-            : await exportTicketPng(ticket, { locale: lang, theme }, { scale: 2 });
+            : await exportTicketPng(sanitizedTicket, { locale: lang, theme }, { scale: 2 });
         triggerDownload(result.blob, filename, result.width, result.height, 'PNG');
       } catch (error: unknown) {
         setExportError(`${copy.exportError}${String(error)}`);
@@ -492,13 +570,18 @@ export function TicketMuseum({
     ) => {
       setExportError(null);
       try {
+        const sanitizedTicket =
+          face === null && ticket.face !== null ? { ...ticket, face: null } : ticket;
         const blob =
           face !== null
             ? exportPosterWithFaceSvg({ ticket, snapshot: currentSnapshot }, face, {
                 locale: lang,
                 theme,
               })
-            : exportPosterSvg({ ticket, snapshot: currentSnapshot }, { locale: lang, theme });
+            : exportPosterSvg(
+                { ticket: sanitizedTicket, snapshot: currentSnapshot },
+                { locale: lang, theme },
+              );
         triggerDownload(
           blob,
           'journey-poster-hd.svg',
@@ -522,6 +605,8 @@ export function TicketMuseum({
       setExporting(true);
       setExportError(null);
       try {
+        const sanitizedTicket =
+          face === null && ticket.face !== null ? { ...ticket, face: null } : ticket;
         const result =
           face !== null
             ? await exportPosterWithFacePng(
@@ -531,7 +616,7 @@ export function TicketMuseum({
                 { scale: 2 },
               )
             : await exportPosterPng(
-                { ticket, snapshot: currentSnapshot },
+                { ticket: sanitizedTicket, snapshot: currentSnapshot },
                 { locale: lang, theme },
                 { scale: 2 },
               );
@@ -565,13 +650,15 @@ export function TicketMuseum({
         saved.push(res.value);
       }
       if (faceStore) {
-        const setId = `${rideSlugOf(candidate.ride.id)}-${tickets.length + 1}`;
+        const setId =
+          collectParts[0]?.ticket.partSet?.setId ??
+          `${rideSlugOf(candidate.ride.id)}-${tickets.length + 1}`;
         await faceStore.saveFaces(
           collectParts.map((part, index) => ({
             ticketId: part.ticket.id,
             setId,
-            part: index + 1,
-            partCount: collectParts.length,
+            part: part.ticket.partSet?.part ?? index + 1,
+            partCount: part.ticket.partSet?.partCount ?? collectParts.length,
             face: part.face,
           })),
         );
@@ -724,27 +811,42 @@ export function TicketMuseum({
             <div className={styles.albumGrid}>
               {tickets.map((ticket) => {
                 const record = faces.get(ticket.id) ?? null;
+                const face = resolveTicketFace(ticket, record);
+                const partSet = resolveTicketPartSet(ticket, record);
+                const siblingCount =
+                  partSet === null
+                    ? 0
+                    : tickets.filter((other) => {
+                        const otherPartSet = resolveTicketPartSet(
+                          other,
+                          faces.get(other.id) ?? null,
+                        );
+                        return otherPartSet?.setId === partSet.setId;
+                      }).length;
                 const artifact =
-                  record !== null
-                    ? renderTicketFaceSvg(ticket, record.face, { locale: lang, theme })
-                    : renderTicketSvg(ticket, { locale: lang, theme });
+                  face !== null
+                    ? renderTicketFaceSvg(ticket, face, { locale: lang, theme })
+                    : renderTicketSvg(ticket.face !== null ? { ...ticket, face: null } : ticket, {
+                        locale: lang,
+                        theme,
+                      });
                 const isDetached = ticket.rideId === null;
+                const kindLabel =
+                  face !== null
+                    ? faceCopy.kindNames[face.kind]
+                    : ticket.fareProductKind !== null
+                      ? faceCopy.kindNames[ticket.fareProductKind]
+                      : copy.templateNames[ticket.templateId];
                 const cardTitle =
-                  record !== null
-                    ? record.partCount > 1
-                      ? faceCopy.partHeading(
-                          record.part,
-                          record.partCount,
-                          faceCopy.kindNames[record.face.kind],
-                        )
-                      : faceCopy.kindNames[record.face.kind]
-                    : copy.templateNames[ticket.templateId];
+                  partSet !== null && siblingCount > 1
+                    ? faceCopy.partHeading(partSet.part, partSet.partCount, kindLabel)
+                    : kindLabel;
                 return (
                   <article
                     key={ticket.id}
                     className={styles.albumCard}
                     data-ticket-card={ticket.id}
-                    data-face-kind={record?.face.kind ?? 'legacy-unrecorded'}
+                    data-face-kind={face?.kind ?? ticket.fareProductKind ?? 'legacy-unrecorded'}
                   >
                     <div className={styles.cardHeader}>
                       <span className={styles.templateTitle}>{cardTitle}</span>
@@ -932,12 +1034,6 @@ export function TicketMuseum({
                 />
               ) : null}
 
-              {collectBase !== 'legacy' && faceStore === undefined ? (
-                <p className={styles.detachedNotice} data-face-store-missing="">
-                  {faceCopy.faceStoreMissing}
-                </p>
-              ) : null}
-
               {collectParts.length > 0 ? (
                 <div className={styles.partList}>
                   {collectParts.map((part, index) => {
@@ -1101,32 +1197,37 @@ export function TicketMuseum({
                 label={`${detailFace !== null ? faceCopy.kindNames[detailFace.kind] : copy.templateNames[effectiveDetailTicket.templateId]} — ${COMMEMORATIVE_WATERMARK}`}
                 testId="detail-specimen"
               />
-              {detailFace !== null && siblingRecords.length > 1 ? (
+              {siblingTickets.length > 1 ? (
                 <div className={styles.templateSwitchGrid} data-sibling-parts="">
                   <span className={styles.fieldLabel}>{faceCopy.siblingParts}</span>
                   <div className={styles.actionsRow}>
-                    {siblingRecords.map((record) => {
-                      const sibling = tickets.find((ticket) => ticket.id === record.ticketId);
-                      return sibling ? (
+                    {siblingTickets.map((entry) => {
+                      const entryLabel =
+                        entry.face !== null
+                          ? faceCopy.kindNames[entry.face.kind]
+                          : entry.ticket.fareProductKind !== null
+                            ? faceCopy.kindNames[entry.ticket.fareProductKind]
+                            : copy.templateNames[entry.ticket.templateId];
+                      return (
                         <button
-                          key={record.ticketId}
+                          key={entry.ticket.id}
                           type="button"
                           className={styles.button}
-                          aria-pressed={record.ticketId === selectedTicket?.id}
-                          onClick={() => openTicketDetail(sibling)}
+                          aria-pressed={entry.ticket.id === selectedTicket?.id}
+                          onClick={() => openTicketDetail(entry.ticket)}
                         >
                           {faceCopy.partHeading(
-                            record.part,
-                            record.partCount,
-                            faceCopy.kindNames[record.face.kind],
+                            entry.partSet.part,
+                            entry.partSet.partCount,
+                            entryLabel,
                           )}
                         </button>
-                      ) : null;
+                      );
                     })}
                   </div>
                 </div>
               ) : null}
-              {detailFace === null ? (
+              {detailFace === null && selectedTicket?.fareProductKind === null ? (
                 <p className={styles.honestyBanner} data-legacy-face="">
                   {faceCopy.legacyFaceNote}
                 </p>
@@ -1162,6 +1263,12 @@ export function TicketMuseum({
                 </div>
               ) : (
                 <div className={styles.templateSwitchGrid}>
+                  {selectedTicket?.fareProductKind != null ? (
+                    <>
+                      <span className={styles.fieldLabel}>{faceCopy.kindLabel}</span>
+                      <strong>{faceCopy.kindNames[selectedTicket.fareProductKind]}</strong>
+                    </>
+                  ) : null}
                   <span className={styles.fieldLabel}>{copy.previewTemplateSwitch}</span>
                   <div className={styles.actionsRow}>
                     {COMMEMORATIVE_TEMPLATE_IDS.map((tid) => (
