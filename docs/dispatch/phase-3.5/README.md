@@ -304,3 +304,18 @@ F1 开工后停在 S0 请示，没有改文件。实际执行者是 Gemini 4 Neo
 - 落地后 #10 票面一项的条件已满足：券面、票种、缺联随票存入本地库和三种备份，标题不再出现“SENKIRO Tickets”。
 - 未测：实体手机与 Expo WebView 原生端。
 - F1 目前只在集成线上，`main` 仍是 `1cd9458`。F2、F3 仍未派。
+
+## 2026-12-07 · F2、F3 派单，UI 重构排在其后
+
+**合入顺序（Morii 2026-12-07 定）。** 先做完 F2、F3 并合入集成线，再合入 Gemini 的 UI 重构分支。F1 暂不单独发布到 `main`。
+
+**F2、F3 放行。** 两单都是前端小单，写区不相交，可以并行。执行者由 Morii 指派，按实际执行者署名，启动词里列了三种署名行。工作树由总控从本节所在的集成线提交建好。
+- [P3.5-F2 录入起点类型可选](p3.5-f2-entry-type.md#独立窗口启动词总控定稿)：`RideEntryStart.destinationStationId` 改成可选，删掉 W2 留下的强转。树 `E:\Workteree\SENKIRO\mvpr-entry-type`，分支 `feat/mvpr-entry-type`。
+- [P3.5-F3 Atlas 镜位恢复与站条目跳转](p3.5-f3-atlas-camera.md#独立窗口启动词总控定稿)：从整页后退回 Atlas 时恢复缩放和中心，窄屏站条目开头加跳到操作区的入口。树 `E:\Workteree\SENKIRO\mvpr-atlas-camera`，分支 `feat/mvpr-atlas-camera`。
+- 两单都只做必要的最小样式改动，不整理现有样式，方便之后合入 UI 重构。
+
+**UI 重构分支现状（总控 2026-12-07 实读，未合入）。**
+- 分支 `redesign/final`，树 `E:\SENKIRO-wt\final`，头 `605f3c0`。最后一笔“converge Phase 3.5 Exhibition Timetable design”署 Gemini，前三笔署 Claude。
+- 它长在改写前的旧历史上：起点是旧 `main` `65507f8`，和现在的 `main@a1a4eb6` 树完全相同，但提交号不同，和集成线的共同祖先要追到 Phase 0 的 `a7d94cb`。所以不能直接合并，否则会把整段旧历史带回来。合入前要先把这 4 笔提交移到 `a1a4eb6` 上（`git rebase --onto a1a4eb6 65507f8`）。
+- 它在 `65507f8` 之上改了 59 个文件，其中 19 个 Phase 3.5 也改过，集中在 Atlas、Journey、Route、票册的样式和组件，以及 `AppShell`、`CommandDock`、`messages.ts`、`exit-gate-3.spec.ts`。Phase 3.5 的全部改动和测试都没在新界面上跑过。
+- 所以 UI 合入要单独派一单：移到新历史，再合进 F2、F3 之后的集成线，逐个解决这 19 个文件的冲突，最后在新界面上重跑全部单测、全量 E2E 和 13 项反馈的实拍。F2、F3 合入后再写这单。
