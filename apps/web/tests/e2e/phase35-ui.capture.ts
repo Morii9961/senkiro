@@ -1,8 +1,6 @@
 /**
- * Phase 3.5 UI exploration: one real-data capture of every Web MVP screen, used to compare
- * redesign directions side by side. Runs against the production build like the Exit Gate
- * captures (real Kansai bundle, SQLite in OPFS, MapLibre PMTiles, station-3d, rolling-stock,
- * ticket-museum). Nothing here asserts on looks; it only drives the app and takes pictures.
+ * Phase 3.5 UI capture (P3.5-R3 / A4): real-data production capture across every P3.5 Web MVP
+ * screen at 1440×900 (desktop) and 390×844 (mobile) in light and dark themes.
  *
  *   SENKIRO_CAPTURE_P35=1 SENKIRO_SHOT_DIR=<abs dir> pnpm --filter @senkiro/web test:e2e
  *
@@ -53,6 +51,7 @@ interface Observation {
 for (const theme of themes) {
   test(`phase 3.5 · every MVP screen · ${theme}`, async ({ page }) => {
     test.setTimeout(600_000);
+    page.setDefaultTimeout(20_000);
     await mkdir(shotDirectory, { recursive: true });
     const errors = watchErrors(page);
     const observations: Observation[] = [];
@@ -76,7 +75,7 @@ for (const theme of themes) {
       });
     }
 
-    /** One screen failing must not cost the other screens: record it and carry on. */
+    /** One screen failing must not stall the other screens: record it and carry on. */
     async function step(name: string, body: () => Promise<void>) {
       try {
         await body();
@@ -100,7 +99,7 @@ for (const theme of themes) {
       await shot('01-atlas-home', page, 1500);
     });
 
-    // 02 · Atlas search, then the encyclopedia entry of the Kyoto complex.
+    // 02 · Atlas search, complex entry, and station entry with actions.
     await step('02-atlas-search', async () => {
       await page.getByRole('link', { name: /SENKIRO Atlas/ }).click();
       const panel = page.locator('[data-atlas-panel="ready"]');
@@ -112,9 +111,13 @@ for (const theme of themes) {
       await complex.first().click();
       await expect(page.locator('[data-atlas-entry="complex"]')).toBeVisible();
       await shot('02b-atlas-encyclopedia', page, 1500);
+      await page.goto(url({ station: 'sk:station:kansai:jr-west-osaka' }));
+      await mapReady();
+      await expect(page.locator('[data-station-actions]')).toBeVisible();
+      await shot('02c-atlas-station', page, 1500);
     });
 
-    // 03 · Kyoto hub, real station-3d model (3D), then the 2D plan with a step-free route.
+    // 03–04 · Kyoto / Umeda hubs (3D + 2D step-free route).
     await step('03-hub-kyoto-3d', async () => {
       await page.goto(url({ hub: 'kyoto' }));
       const explorer = page.locator('[data-station-explorer]');
@@ -156,7 +159,7 @@ for (const theme of themes) {
       await shot('03b-hub-umeda-3d', page, 2500);
     });
 
-    // 05 · Route: Umeda → Shijo multi-operator comparison, then one plan with its fare tree.
+    // 05 · Route full-page: multi-operator comparison, detail fare tree, map picker & calculator.
     await step('05-route-compare', async () => {
       const dialog = await planRoute(page, area('osaka-umeda'), area('kyoto-shijo'), { theme });
       await expect(routeCards(dialog).first()).toBeVisible();
@@ -176,18 +179,26 @@ for (const theme of themes) {
       await shot('05b-route-detail-fare');
     });
 
-    // 11 · Tickets fare calculator, opened from the itinerary's fare.
-    await step('11-tickets-calculator', async () => {
-      await routeDialog(page)
-        .getByRole('button', { name: routeCopy.fare.openCalculator })
-        .first()
-        .click();
-      const tickets = page.getByRole('dialog', { name: 'SENKIRO Tickets' });
-      await expect(tickets.locator('[data-tickets-calc] [data-fare-total]').first()).toBeVisible();
-      await shot('11-tickets-calculator');
+    await step('05c-route-map-picker', async () => {
+      await page.goto(url({ module: 'route' }));
+      const route = routeDialog(page);
+      await route.locator('[data-map-start="from"]').click();
+      await route.locator('[data-map-pick="from"] canvas').waitFor({ timeout: 45_000 });
+      await shot('05c-route-map-picker', page, 1500);
+      await route.locator('[data-map-cancel]').click();
     });
 
-    // 06 · Route → ride draft review (real Keihan Yodoyabashi → Gion-Shijo), then save it.
+    await step('05d-route-calculator', async () => {
+      await openSingleRoute(page, theme);
+      const route = routeDialog(page);
+      await route.getByRole('button', { name: routeCopy.tickets.heading, exact: true }).click();
+      const calc = route.locator('[data-route-calculator]');
+      await expect(calc.locator('[data-tickets-calc] [data-fare-total]').first()).toBeVisible();
+      await shot('05d-route-calculator');
+      await calc.getByRole('button', { name: routeCopy.state.dismiss, exact: true }).click();
+    });
+
+    // 06 · Route → ride draft review (Keihan Yodoyabashi → Gion-Shijo), then save it.
     await step('06-route-review', async () => {
       await openSingleRoute(page, theme);
       await recordRoute(page);
@@ -196,107 +207,133 @@ for (const theme of themes) {
       await confirmRide(page);
     });
 
-    // 07 / 08 · Atlas footprint: lit Keihan main line, then municipalities.
-    await step('07-atlas-footprint', async () => {
-      await page.goto(
-        url({ module: 'atlas', view: 'footprint', line: 'sk:line:kansai:keihan-main' }),
-      );
-      await expect(page.locator('[data-segment-id][data-lit="true"]').first()).toBeVisible();
-      await shot('07-atlas-footprint', page, 1500);
-      await page.getByRole('button', { name: atlas.modeMunicipality, exact: true }).click();
-      await expect(page.locator('[data-muni-lit="true"]').first()).toBeVisible();
-      await shot('08-atlas-municipalities', page, 1500);
+    // 07 · Journey: 4 tabs, 50-tick coverage, and station ride entry composer.
+    await step('07-journey-record', async () => {
+      await page.goto(url({ module: 'journey', view: 'record' }));
+      await expect(page.locator('[data-metric="segments"]')).toBeVisible();
+      await expect(page.locator('[data-ride-entry]')).toBeVisible();
+      await shot('07-journey-record');
     });
 
-    // 09 · Journey dual coverage and timeline; 10 · JR West 225 in WebGL.
-    await step('09-journey', async () => {
-      await page.goto(url({ module: 'journey' }));
-      await expect(page.locator('[data-metric="segments"]')).toBeVisible();
-      await shot('09-journey-coverage');
+    // 08 · Journey footprint tab: lit line segments, then municipalities.
+    await step('08-journey-footprint', async () => {
+      await page.getByRole('link', { name: nav.footprint, exact: true }).click();
+      await expect(page.locator('[data-segment-id][data-lit="true"]').first()).toBeVisible();
+      await shot('08a-journey-footprint', page, 1200);
+      await page.getByRole('button', { name: atlas.modeMunicipality, exact: true }).click();
+      await expect(page.locator('[data-muni-lit="true"]').first()).toBeVisible();
+      await shot('08b-journey-municipalities', page, 1200);
     });
-    await step('10-vehicles', async () => {
-      await page.getByRole('button', { name: nav.vehicles, exact: true }).click();
+
+    // 09 · Journey vehicles tab: JR West 225 in WebGL.
+    await step('09-journey-vehicles', async () => {
+      await page.getByRole('link', { name: nav.vehicles, exact: true }).click();
       await page.locator('[data-series-card="sk:vehicle:jp:jr-west-225"]').click();
       const vehicle = page.locator('[data-rolling-stock-stage]');
       await expect(vehicle).toHaveAttribute('data-webgl', 'true');
-      await shot('10-vehicles-225', page, 2500);
+      await shot('09-journey-vehicles-225', page, 2500);
     });
 
-    // 12–14 · Ticket museum: three collected tickets, album, poster.
-    await step('13-tickets', async () => {
-      await page.goto(url({ module: 'tickets', view: 'museum' }));
+    // 10 · Journey museum tab: three collected tickets, album, poster.
+    await step('10-journey-museum', async () => {
+      await page.getByRole('link', { name: nav.museum, exact: true }).click();
+      await expect(page.locator('[data-journey-mode]')).toBeVisible();
       for (const [index, template] of COMMEMORATIVE_TEMPLATE_IDS.entries()) {
         await collectTicket(page, template);
         await expect(page.getByTestId('detail-specimen')).toBeVisible();
-        await shot(`13${'abc'[index]}-ticket-${template}`);
+        await shot(`10${'abc'[index]}-museum-ticket-${template}`);
       }
       await page.getByRole('button', { name: museum.navAlbum, exact: true }).click();
       await expect(page.locator('[data-ticket-card]')).toHaveCount(3);
-      await shot('12-museum-album');
+      await shot('10d-museum-album');
       await page
         .locator('[data-ticket-card*="-jnr-seiji-"]')
         .getByRole('button', { name: museum.openDetail })
         .click();
       await page.getByRole('button', { name: museum.openPoster, exact: true }).click();
       await expect(page.getByTestId('poster-specimen')).toBeVisible();
-      await shot('14-museum-poster', page, 1200);
+      await shot('10e-museum-poster', page, 1200);
     });
 
-    // 15 · Profile, settings and storage diagnostics.
-    await step('15-profile', async () => {
+    // 11 · Profile: full page, settings and storage diagnostics.
+    await step('11-profile', async () => {
       await page.goto(url({ module: 'profile' }));
       await expect(page.locator('[data-slot="local-db-status-probe"]')).toBeAttached();
-      await shot('15-profile', page, 1500);
+      await shot('11-profile', page, 1200);
     });
 
     // Mobile 390 × 844.
     await page.setViewportSize({ width: 390, height: 844 });
-    await step('19-mobile-atlas', async () => {
+    await step('12-mobile-atlas-home', async () => {
       await page.goto(url());
       await mapReady();
-      await shot('19-mobile-atlas-home', page, 1500);
+      await shot('12-mobile-atlas-home', page, 1500);
     });
-    await step('16-mobile-manual', async () => {
+
+    await step('13-mobile-atlas-station', async () => {
+      await page.goto(url({ station: 'sk:station:kansai:jr-west-osaka' }));
+      await mapReady();
+      await expect(page.locator('[data-station-actions]')).toBeVisible();
+      await shot('13-mobile-atlas-station', page, 1500);
+    });
+
+    await step('14-mobile-route-calculator', async () => {
+      await openSingleRoute(page, theme);
+      await shot('14a-mobile-route-compare');
+      const route = routeDialog(page);
+      await route.getByRole('button', { name: routeCopy.tickets.heading, exact: true }).click();
+      const calc = route.locator('[data-route-calculator]');
+      await expect(calc.locator('[data-tickets-calc] [data-fare-total]').first()).toBeVisible();
+      await shot('14b-mobile-route-calculator');
+    });
+
+    await step('15-mobile-journey-record', async () => {
       await openMissingRouteReview(page, theme);
       const composer = await startBackfill(page);
       await composer.getByRole('checkbox').first().check();
       await page.locator('[data-entry-echo]').scrollIntoViewIfNeeded();
-      await shot('16-mobile-manual');
+      await shot('15a-mobile-manual');
       await applyBackfill(page);
       await confirmRide(page);
+      await page.goto(url({ module: 'journey', view: 'record' }));
+      await expect(page.locator('[data-ride-entry]')).toBeVisible();
+      await shot('15b-mobile-journey-record');
     });
-    await step('17-mobile-footprint', async () => {
-      await page.getByRole('button', { name: nav.footprint, exact: true }).click();
+
+    await step('16-mobile-footprint-museum', async () => {
+      await page.getByRole('link', { name: nav.footprint, exact: true }).click();
       await page
         .getByLabel(atlas.modeLine, { exact: true })
         .selectOption('sk:line:kansai:kintetsu-nara');
       await expect(page.locator('[data-segment-id][data-lit="true"]').first()).toBeVisible();
-      await shot('17a-mobile-footprint', page, 1200);
-      await page.getByRole('button', { name: nav.museum, exact: true }).click();
+      await shot('16a-mobile-footprint', page, 1200);
+      await page.getByRole('link', { name: nav.museum, exact: true }).click();
       await page
         .locator('[data-ticket-card*="-kansai-maroon-"]')
         .getByRole('button', { name: museum.openDetail })
         .click();
       await expect(page.getByTestId('detail-specimen')).toBeVisible();
-      await shot('17b-mobile-ticket');
+      await shot('16b-mobile-ticket');
     });
+
     let otherErrors: string[] = [];
-    await step('18-mobile-fallback', async () => {
+    await step('17-mobile-fallback', async () => {
       const other = await page.context().newPage();
       await other.setViewportSize({ width: 390, height: 844 });
       otherErrors = watchErrors(other);
       await other.goto(url({ module: 'journey' }));
       await expect(storage(other)).toHaveAttribute('data-journey-storage', 'memory-fallback');
       await other.locator('[data-journey-fallback]').scrollIntoViewIfNeeded();
-      await shot('18-mobile-fallback', other);
+      await shot('17-mobile-fallback', other);
       await other.close();
     });
 
-    await step('20-mobile-hub', async () => {
+    await step('18-mobile-hub-kyoto', async () => {
       await page.goto(url({ hub: 'kyoto' }));
       await expect(page.locator('[data-station-explorer]')).toBeVisible({ timeout: 45_000 });
-      await shot('20-mobile-hub-kyoto', page, 2500);
+      await shot('18-mobile-hub-kyoto', page, 2500);
     });
+
     await writeFile(
       resolve(shotDirectory, `observations-${theme}.json`),
       JSON.stringify(
