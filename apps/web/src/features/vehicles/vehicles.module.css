@@ -15,7 +15,9 @@
 
 .galleryTitle {
   margin: 0;
+  font-family: var(--sk-font-serif);
   font-size: var(--sk-text-lg, 1.125rem);
+  font-weight: 700;
 }
 
 .previewNotice {
@@ -125,7 +127,9 @@
 }
 
 .cardTitle {
+  font-family: var(--sk-font-serif);
   font-size: var(--sk-text-md, 0.9375rem);
+  font-weight: 700;
 }
 
 .cardSub,
@@ -191,7 +195,9 @@
 
 .detailTitle {
   margin: 0;
+  font-family: var(--sk-font-serif);
   font-size: var(--sk-text-lg, 1.125rem);
+  font-weight: 700;
 }
 
 .detailSub,
@@ -375,6 +381,7 @@
 
 .sectionHeading {
   margin: 0;
+  font-family: var(--sk-font-serif);
   font-size: var(--sk-text-sm, 0.875rem);
   font-weight: 700;
   color: var(--sk-color-text, #23272e);

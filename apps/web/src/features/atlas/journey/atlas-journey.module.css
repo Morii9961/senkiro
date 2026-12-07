@@ -14,7 +14,9 @@
 
 .title {
   margin: 0;
+  font-family: var(--sk-font-serif);
   font-size: var(--sk-text-lg, 1.125rem);
+  font-weight: 700;
 }
 
 .subTitle {
@@ -172,7 +174,9 @@
 
 .evidenceHeading {
   margin: 0;
+  font-family: var(--sk-font-serif);
   font-size: var(--sk-text-md, 0.9375rem);
+  font-weight: 700;
 }
 
 .subHeading {

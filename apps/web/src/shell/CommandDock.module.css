@@ -180,13 +180,22 @@
   display: none;
 }
 
-/* On a full page the dock is the page's side rail rather than a floating card. */
+/* On a full page the dock is a flush full-height exhibition rail rather than a floating box. */
 .dock[data-layout="page"] {
   position: sticky;
-  top: var(--sk-space-4);
+  top: 0;
   left: auto;
   width: auto;
+  height: 100dvh;
+  overflow-y: auto;
+  border-right: var(--sk-hairline) solid var(--sk-color-rule);
+  background: var(--sk-color-surface);
   box-shadow: none;
+}
+
+.dock[data-layout="page"] .body {
+  padding-bottom: var(--sk-space-4);
+  border-bottom: var(--sk-hairline) solid var(--sk-color-hairline);
 }
 
 .profileLink {
@@ -235,6 +244,10 @@
 @media (max-width: 767px) {
   .dock[data-layout="page"] {
     position: static;
+    height: auto;
+    overflow-y: visible;
+    border-right: 0;
+    border-bottom: var(--sk-hairline) solid var(--sk-color-rule);
   }
 
   .dock {
@@ -245,7 +258,7 @@
   }
 
   .sign {
-    padding: var(--sk-space-3) var(--sk-space-5) 0;
+    padding: var(--sk-space-2) var(--sk-space-4) 0;
   }
 
   .prefsLabel {
@@ -259,13 +272,35 @@
   }
 
   .body {
-    gap: var(--sk-space-2);
-    padding: var(--sk-space-1) var(--sk-space-5) var(--sk-space-2);
+    gap: var(--sk-space-1);
+    padding: var(--sk-space-1) var(--sk-space-4) var(--sk-space-2);
+  }
+
+  .dock[data-layout="page"] .body {
+    border-bottom: 0;
+  }
+
+  .searchEntry {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: var(--sk-space-3);
   }
 
   .searchRow {
     min-height: 2rem;
-    padding-top: var(--sk-space-1);
+    gap: var(--sk-space-2);
+    padding: 2px 0;
+    min-width: 0;
+    font-size: var(--sk-text-sm);
+  }
+
+  .searchKey {
+    min-width: auto;
+  }
+
+  .placeholder {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .nav {
@@ -276,7 +311,7 @@
   }
 
   .navLink {
-    min-height: var(--sk-touch-target);
+    min-height: 2.25rem;
     align-items: center;
   }
 }

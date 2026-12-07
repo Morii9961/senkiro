@@ -842,6 +842,7 @@
 
 .workspaceTitle,
 .sectionHeading,
+.emptyTitle,
 .routeTitle {
   font-family: var(--sk-font-serif);
 }

@@ -36,6 +36,7 @@
 
 .title {
   margin: 0;
+  font-family: var(--sk-font-serif);
   font-size: var(--sk-text-lg);
   font-weight: 700;
   line-height: var(--sk-leading-tight);
@@ -157,6 +158,7 @@
 
 .emptyTitle {
   margin: 0;
+  font-family: var(--sk-font-serif);
   font-size: var(--sk-text-md);
   font-weight: 700;
 }
@@ -271,6 +273,7 @@
 
 .sectionHeading {
   margin: 0;
+  font-family: var(--sk-font-serif);
   font-size: var(--sk-text-md);
   font-weight: 700;
 }
