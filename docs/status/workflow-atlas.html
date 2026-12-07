@@ -401,7 +401,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       <div class="panel-head">
         <div><h2 id="current-title">Phase 3.5 · 当前调度</h2><p><strong>Phase 3.5 · Web MVP 体验修订</strong>　<a href="../dispatch/mvp-revision/original.md">13 项反馈、16 张原图</a> · 验收 9/9 · Exit Gate 3.5 通过 · main@1cd9458 · 总控 Claude</p>
         <p>已合入 9 单　<a href="../dispatch/phase-3.5/p3.5-w0-s1-facts.md">W0-S1 车站与服务事实</a>　<a href="../dispatch/phase-3.5/p3.5-w0-s2-references.md">W0-S2 票样、照片与官方素材</a>　<a href="../dispatch/phase-3.5/p3.5-w0-s3-station3d.md">W0-S3 站内 3D 帧率与全屏</a>　<a href="../dispatch/phase-3.5/p3.5-w1-s1-map.md">W1-S1 Atlas 地图与复合体</a>　<a href="../dispatch/phase-3.5/p3.5-w1-s2-route.md">W1-S2 地图选两端与票价分项</a>　<a href="../dispatch/phase-3.5/p3.5-w1-s3-journey.md">W1-S3 从上下车站录入乘车</a>　<a href="../dispatch/phase-3.5/p3.5-w1-s4-museum.md">W1-S4 票种、票面与纪念票收藏</a>　<a href="../dispatch/phase-3.5/p3.5-w1-s5-vehicles.md">W1-S5 车型识别与实拍图鉴</a>　<a href="../dispatch/phase-3.5/p3.5-w2-exit.md#w2-验收与-exit-gate-35总控-2026-12-06">W2 全链接线与 Exit Gate 3.5</a></p>
-        <p>Exit Gate 3.5 通过：13 项反馈 11 项通过，#9 录入、#10 票面有条件通过。W2 合入后全仓检查、构建通过，单测 27/27 个任务、1127 项，全量 E2E 144/144。F1 票面持久化已合入集成线 dc2089b（单测 1134 项，E2E 146/146，<a href="../dispatch/reports/mvpr-museum-face.md">报告</a>），F2、F3 已派（<a href="../dispatch/phase-3.5/p3.5-f2-entry-type.md">F2</a>、<a href="../dispatch/phase-3.5/p3.5-f3-atlas-camera.md">F3</a>），之后合入 UI 重构。<a href="../dispatch/phase-3.5/README.md">查看全部派单与验收记录</a></p>
+        <p>Exit Gate 3.5 通过：13 项反馈 11 项通过，#9 录入、#10 票面有条件通过。W2 合入后全仓检查、构建通过，单测 27/27 个任务、1127 项，全量 E2E 144/144。F1 票面持久化已合入集成线 dc2089b（单测 1134 项，E2E 146/146，<a href="../dispatch/reports/mvpr-museum-face.md">报告</a>），F2、F3 已合入 ffde4a4（单测 1144 项，E2E 149/149），下一步合入 UI 重构。<a href="../dispatch/phase-3.5/README.md">查看全部派单与验收记录</a></p>
           <svg role="img" aria-label="Phase 3.5 三波全部合入，Exit Gate 3.5 通过。验收 9/9" viewBox="0 0 760 88" width="100%" style="max-width:760px">
           <g stroke-width="3" fill="none"><path d="M32 34H710" stroke="var(--amber)"/></g>
           <g stroke-width="3"><circle cx="32" cy="34" r="7" fill="var(--amber)" stroke="var(--amber)"/><circle cx="335" cy="34" r="7" fill="var(--amber)" stroke="var(--amber)"/><circle cx="710" cy="34" r="7" fill="var(--amber)" stroke="var(--amber)"/></g>
@@ -538,9 +538,9 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
   </dialog>
   <script id="atlas-data" type="application/json">{
   "snapshot": {
-    "hash": "550b884bcb1d592ad5c2470c830674005c4e3356",
-    "date": "2026-12-07T16:04:04+08:00",
-    "at": "2026-12-07T16:04:03+08:00",
+    "hash": "465dd16d048ca7bbbed6a8e2ddf090ec8da3674e",
+    "date": "2026-12-07T17:53:31+08:00",
+    "at": "2026-12-07T17:53:20+08:00",
     "summary": "验收 9/9，Exit Gate 3.5 通过：13 项反馈 11 项通过，#9 录入、#10 票面有条件通过；后续 F1–F3 不阻塞。",
     "path": "docs/status/project-status.json"
   },
@@ -10796,6 +10796,258 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
           "label": "阶段调度归档"
         }
       ]
+    },
+    {
+      "id": "P3.5-F3",
+      "phase": "P3.5",
+      "lane": "parallel-5",
+      "wave": "F3",
+      "state": "merged",
+      "title": "Atlas 镜位恢复与站条目跳转",
+      "branch": "feat/mvpr-atlas-camera",
+      "base": "550b884bcb1d592ad5c2470c830674005c4e3356",
+      "declaredBase": "550b884bcb1d592ad5c2470c830674005c4e3356",
+      "worktree": "E:\\Workteree\\SENKIRO\\mvpr-atlas-camera",
+      "crew": [
+        "Gemini"
+      ],
+      "nextCrew": null,
+      "relay": null,
+      "starts": "a7dc28900aed00e7a81139c09eee23760dd521ba",
+      "merges": [
+        {
+          "hash": "debe329f3fc9af572e26e0b725b63836d5d66ff4",
+          "parents": [
+            "e3c36344aba39b10a5caf0d670cce7e28581bf06",
+            "72357426d1c8bb42c1ebb8ca0e3a0d528e3c83b8"
+          ],
+          "date": "2026-12-07T17:43:39+08:00",
+          "author": "Morii9961",
+          "subject": "Merge P3.5-F3 Atlas camera restore into integration/phase-3.5",
+          "kind": "unit",
+          "label": "验收合入集成线",
+          "packages": [
+            "web"
+          ]
+        }
+      ],
+      "commits": [
+        {
+          "hash": "a7dc28900aed00e7a81139c09eee23760dd521ba",
+          "parents": [
+            "550b884bcb1d592ad5c2470c830674005c4e3356"
+          ],
+          "date": "2026-12-07T17:05:19+08:00",
+          "author": "Morii9961",
+          "subject": "feat(atlas): restore map camera on back navigation and add narrow-screen station action jump",
+          "shortstat": {
+            "files": 6,
+            "insertions": 138,
+            "deletions": 16
+          }
+        },
+        {
+          "hash": "09f1e429a7ba3393cccc62b84eca4e1e372ab937",
+          "parents": [
+            "a7dc28900aed00e7a81139c09eee23760dd521ba"
+          ],
+          "date": "2026-12-07T17:05:19+08:00",
+          "author": "Morii9961",
+          "subject": "test(atlas): add P3.5-F3 camera restoration and station jump unit, E2E, and capture rig",
+          "shortstat": {
+            "files": 3,
+            "insertions": 952,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "72357426d1c8bb42c1ebb8ca0e3a0d528e3c83b8",
+          "parents": [
+            "09f1e429a7ba3393cccc62b84eca4e1e372ab937"
+          ],
+          "date": "2026-12-07T17:05:45+08:00",
+          "author": "Morii9961",
+          "subject": "docs(dispatch): add P3.5-F3 atlas camera restoration report",
+          "shortstat": {
+            "files": 1,
+            "insertions": 111,
+            "deletions": 0
+          }
+        }
+      ],
+      "signals": [],
+      "milestones": [],
+      "shortstat": {
+        "files": 10,
+        "insertions": 1201,
+        "deletions": 16
+      },
+      "touched": [
+        "web"
+      ],
+      "packages": [],
+      "owned": [
+        "docs/**"
+      ],
+      "phase0Details": [],
+      "readOnly": [],
+      "decisions": [
+        {
+          "text": "落实 W2 的 CR-4 与 S-2；恢复镜位后无条件跳过首次居中的边界情况留给 UI 合入单。",
+          "path": "docs/dispatch/phase-3.5/README.md"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/dispatch/reports/mvpr-atlas-camera.md",
+          "text": "| `pnpm check`（根，最终代码后） | `0` | Biome `631` 文件 0 error / 0 warning；`turbo run typecheck` **14/14** 任务通过 |"
+        },
+        {
+          "path": "docs/dispatch/reports/mvpr-atlas-camera.md",
+          "text": "| `pnpm test`（根，默认并发） | `1` | 26/27 任务通过；`@senkiro/web` 在 Vitest 22 worker 全核并发抢占 CPU 时偶发既有 Route 懒加载 1000ms `waitFor` 抖动（`navigation.test.tsx:66` 等 1–3 项超时，与 `mvpr-exit.md` §5.1 登记一致；`atlas-camera.test.tsx` 8/8 通过） |"
+        },
+        {
+          "path": "docs/dispatch/reports/mvpr-atlas-camera.md",
+          "text": "| `SENKIRO_E2E_PORT=27463 pnpm test:e2e`（改线名前全量四配置首跑） | `1` | 148/149 通过（11.3m）；仅 `[webkit] exit-gate-1.spec.ts:470` 新宿 pmtiles 已知 `access control checks` 抖动（单独复跑 `exit 0`）。随后实拍目检发现 `jr-west-osaka-loop` 不在 `@senkiro/data-kansai` 中，遂改用真实线路 `jr-west-kyoto` 并重跑全量 E2E |"
+        },
+        {
+          "path": "docs/dispatch/reports/mvpr-atlas-camera.md",
+          "text": "| `SENKIRO_E2E_PORT=27463 pnpm test:e2e`（最终代码全量四配置**首跑**） | `1` | **147/149** 通过（11.3m，四配置：`chromium`、`chromium-software`、`firefox`、`webkit`；`atlas-camera.spec.ts` 3/3 全部通过）。2 项瞬时环境失败：`[chromium] exit-gate-3-data.spec.ts:194`（`net::ERR_NETWORK_CHANGED`）与 `[webkit] exit-gate-1.spec.ts:470`（`kanto-basemap.odbl-...pmtiles due to access control checks`） |"
+        }
+      ],
+      "links": [
+        {
+          "path": "docs/dispatch/phase-3.5/p3.5-f3-atlas-camera.md",
+          "label": "派单书"
+        },
+        {
+          "path": "docs/dispatch/reports/mvpr-atlas-camera.md",
+          "label": "交接报告"
+        },
+        {
+          "path": "docs/dispatch/phase-3.5/README.md",
+          "label": "阶段调度归档"
+        }
+      ]
+    },
+    {
+      "id": "P3.5-F2",
+      "phase": "P3.5",
+      "lane": "parallel-7",
+      "wave": "F2",
+      "state": "merged",
+      "title": "录入起点类型可选",
+      "branch": "feat/mvpr-entry-type",
+      "base": "550b884bcb1d592ad5c2470c830674005c4e3356",
+      "declaredBase": "550b884bcb1d592ad5c2470c830674005c4e3356",
+      "worktree": "E:\\Workteree\\SENKIRO\\mvpr-entry-type",
+      "crew": [
+        "Gemini"
+      ],
+      "nextCrew": null,
+      "relay": null,
+      "starts": "2b3ae669fcaf62741973b30b518333b284490810",
+      "merges": [
+        {
+          "hash": "ffde4a4a0ad0ae3f6b6c48602eab7bbd370316f2",
+          "parents": [
+            "debe329f3fc9af572e26e0b725b63836d5d66ff4",
+            "4b43fb579f131e869e80c85d6dcd8623430e72dd"
+          ],
+          "date": "2026-12-07T17:43:39+08:00",
+          "author": "Morii9961",
+          "subject": "Merge P3.5-F2 optional ride entry destination into integration/phase-3.5",
+          "kind": "unit",
+          "label": "验收合入集成线",
+          "packages": [
+            "web"
+          ]
+        }
+      ],
+      "commits": [
+        {
+          "hash": "2b3ae669fcaf62741973b30b518333b284490810",
+          "parents": [
+            "550b884bcb1d592ad5c2470c830674005c4e3356"
+          ],
+          "date": "2026-12-07T16:39:03+08:00",
+          "author": "Morii9961",
+          "subject": "feat(web): make RideEntryStart.destinationStationId optional",
+          "shortstat": {
+            "files": 3,
+            "insertions": 114,
+            "deletions": 8
+          }
+        },
+        {
+          "hash": "4b43fb579f131e869e80c85d6dcd8623430e72dd",
+          "parents": [
+            "2b3ae669fcaf62741973b30b518333b284490810"
+          ],
+          "date": "2026-12-07T16:39:46+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-3.5): add P3.5-F2 handoff report",
+          "shortstat": {
+            "files": 1,
+            "insertions": 113,
+            "deletions": 0
+          }
+        }
+      ],
+      "signals": [],
+      "milestones": [],
+      "shortstat": {
+        "files": 4,
+        "insertions": 227,
+        "deletions": 8
+      },
+      "touched": [
+        "web"
+      ],
+      "packages": [],
+      "owned": [
+        "docs/**"
+      ],
+      "phase0Details": [],
+      "readOnly": [],
+      "decisions": [
+        {
+          "text": "落实 W2 的 CR-3，删除站条目预填的类型强转。",
+          "path": "docs/dispatch/phase-3.5/README.md"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/dispatch/phase-3.5/README.md",
+          "text": "- 合入点 `ffde4a4`：1144 项单测全部通过（27/27 个任务，`web` 这次实际重跑，默认并发下没有出现执行者遇到的懒加载超时），全仓检查 14/14、构建 14/14 通过，全量 E2E 149/149（四配置，端口 27452）。"
+        },
+        {
+          "path": "docs/dispatch/reports/mvpr-entry-type.md",
+          "text": "新增 2 项单测（L560–667）："
+        },
+        {
+          "path": "docs/dispatch/reports/mvpr-entry-type.md",
+          "text": "| `pnpm check`（根） | 首跑 | `0` | Biome 628 文件 0 错；`turbo run typecheck` 14/14 任务全部通过（`web` 无缓存实跑） |"
+        },
+        {
+          "path": "docs/dispatch/reports/mvpr-entry-type.md",
+          "text": "| `pnpm build`（根） | 首跑 | `0` | `turbo run build` 14/14 任务全部通过，`apps/web` 首包 `index-CFvioQVt.js` gzip 197.13 kB（\u003c 200 kB 预算） |"
+        }
+      ],
+      "links": [
+        {
+          "path": "docs/dispatch/phase-3.5/p3.5-f2-entry-type.md",
+          "label": "派单书"
+        },
+        {
+          "path": "docs/dispatch/reports/mvpr-entry-type.md",
+          "label": "交接报告"
+        },
+        {
+          "path": "docs/dispatch/phase-3.5/README.md",
+          "label": "阶段调度归档"
+        }
+      ]
     }
   ],
   "packages": [
@@ -13091,6 +13343,67 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
         "evidenceCommit": null,
         "kind": "主控验收归档"
       }
+    },
+    {
+      "hash": "debe329f3fc9af572e26e0b725b63836d5d66ff4",
+      "label": "验收合入集成线",
+      "phase": "P3.5",
+      "unitId": "P3.5-F3",
+      "date": "2026-12-07T17:43:39+08:00",
+      "workspaces": [
+        "web",
+        "contracts",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "ffde4a4a0ad0ae3f6b6c48602eab7bbd370316f2",
+      "label": "验收合入集成线",
+      "phase": "P3.5",
+      "unitId": "P3.5-F2",
+      "date": "2026-12-07T17:43:39+08:00",
+      "workspaces": [
+        "web",
+        "contracts",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit"
+      ],
+      "validation": {
+        "hash": "ffde4a4a0ad0ae3f6b6c48602eab7bbd370316f2",
+        "unit": 1144,
+        "biome": null,
+        "packages": 14,
+        "e2e": [
+          149,
+          149
+        ],
+        "text": "- 合入点 `ffde4a4`：1144 项单测全部通过（27/27 个任务，`web` 这次实际重跑，默认并发下没有出现执行者遇到的懒加载超时），全仓检查 14/14、构建 14/14 通过，全量 E2E 149/149（四配置，端口 27452）。",
+        "path": "docs/dispatch/phase-3.5/README.md",
+        "evidenceCommit": null,
+        "kind": "主控验收归档"
+      }
     }
   ],
   "matrix": [
@@ -13276,8 +13589,8 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
     }
   ],
   "kpis": {
-    "commits": 413,
-    "merges": 43,
+    "commits": 418,
+    "merges": 45,
     "relays": 14,
     "parallelMean": 3,
     "parallelPeak": 4
@@ -13322,7 +13635,7 @@ const tracks = [
 ];
 const trackY = new Map(tracks.map(([id, , y]) => [id, y]));
 // Units dispatched after their wave merged: drawn late on a shared lane, outside the wave's turnouts.
-const lateUnits = new Set(['P1-S4', 'P3.5-F1']);
+const lateUnits = new Set(['P1-S4', 'P3.5-F1', 'P3.5-F2', 'P3.5-F3']);
 const highlights = {
   'P1-S3': [['R2 抑止', 'rescue'], ['R3 救援', 'open']],
   'P2-S2': [['CR-01 特批', '']],
