@@ -121,7 +121,7 @@ export const FACE_MESSAGES: Readonly<Record<Locale, FaceMessages>> = {
     actualStationsDetached: '原乘车记录已不存在，实乘站 ID 无法回查；票面快照照旧保留。',
     faceStoreMissing:
       '当前页面未接入票种存储（共享契约尚无票种字段），保存后重开将按旧版样式显示。',
-    legacyFaceNote: '此票未记录票种（旧版 v1，或票种记录缺失），按保存时的版式显示。',
+    legacyFaceNote: '未记录票种（旧版 v1 或票种记录缺失），按保存时的版式显示。',
     fixedFaceNote: '票种版式随票种固定，不提供改色或换版。',
     siblingParts: '同程分联',
     kindLabel: '票种',

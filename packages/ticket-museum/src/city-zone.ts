@@ -2,8 +2,10 @@ import {
   COMMEMORATIVE_WATERMARK,
   type CommemorativeTemplateId,
   type CommemorativeTicket,
+  type CommemorativeTicketPartSet,
   type JourneyTicketCandidate,
   type LocalizedNames,
+  type MuseumTicketFace,
   makeLocalizedNames,
   type SkId,
 } from '@senkiro/contracts';
@@ -276,6 +278,8 @@ export interface BuildTicketFromCandidateInput {
   readonly originEvidence?: JrArticle86EndpointEvidence | null;
   readonly destinationEvidence?: JrArticle86EndpointEvidence | null;
   readonly productKind?: MuseumFareProductKind | null;
+  readonly face?: MuseumTicketFace | null;
+  readonly partSet?: CommemorativeTicketPartSet | null;
 }
 
 /**
@@ -317,6 +321,9 @@ export function buildCommemorativeTicketFromCandidate(
     displayDestination: endpoints.displayDestination,
     travelDate: nowDate,
     seatClassLabel: trimmedSeat.length > 0 ? trimmedSeat : null,
+    fareProductKind: input.productKind ?? null,
+    face: input.face ?? null,
+    partSet: input.partSet ?? null,
     nonValidWatermark: COMMEMORATIVE_WATERMARK,
     allowsBarcode: false,
   };

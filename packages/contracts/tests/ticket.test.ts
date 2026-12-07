@@ -64,6 +64,58 @@ describe('assertValidCommemorativeTicket', () => {
     );
   });
 
+  it('validates fareProductKind, face and partSet structures', () => {
+    const missingField = { value: null, status: 'missing', sourceRef: null } as const;
+    const validFace = {
+      kind: 'jr-ltd-exp-reserved',
+      issuerLabel: { value: 'JR西日本', status: 'ride-confirmed', sourceRef: 'sk:operator:jp:jrw' },
+      trainName: { value: 'はるか 11号', status: 'ride-confirmed', sourceRef: 'sk:ride:jp:1' },
+      departureTime: { value: '09:15', status: 'ride-confirmed', sourceRef: 'traveller-input' },
+      arrivalTime: { value: '09:50', status: 'ride-confirmed', sourceRef: 'traveller-input' },
+      car: { value: '4', status: 'ride-confirmed', sourceRef: 'traveller-input' },
+      seat: { value: '7A', status: 'ride-confirmed', sourceRef: 'traveller-input' },
+      amountYen: missingField,
+    } as const;
+    expect(() =>
+      assertValidCommemorativeTicket(
+        ticket({
+          fareProductKind: 'jr-ltd-exp-reserved',
+          face: validFace,
+          partSet: { setId: 'set-1', part: 2, partCount: 2 },
+        }),
+      ),
+    ).not.toThrow();
+
+    expect(() =>
+      assertValidCommemorativeTicket(draft({ fareProductKind: 'shinkansen-green' })),
+    ).toThrow(/sk:ticket:jp:test-ticket.*unknown fareProductKind/);
+    expect(() =>
+      assertValidCommemorativeTicket(draft({ fareProductKind: null, face: validFace })),
+    ).toThrow(/does not match fareProductKind/);
+    expect(() =>
+      assertValidCommemorativeTicket(
+        draft({
+          fareProductKind: 'jr-ltd-exp-reserved',
+          face: { ...validFace, qrPayload: 'x' },
+        }),
+      ),
+    ).toThrow(/machine-readable/);
+    expect(() =>
+      assertValidCommemorativeTicket(
+        draft({
+          fareProductKind: 'jr-ltd-exp-reserved',
+          face: { ...validFace, amountYen: { value: 1200, status: 'missing', sourceRef: null } },
+        }),
+      ),
+    ).toThrow(/carries a value while marked missing/);
+    expect(() =>
+      assertValidCommemorativeTicket(draft({ partSet: { setId: 'set-1', part: 3, partCount: 2 } })),
+    ).toThrow(/partSet\.part must not exceed/);
+    expect(() =>
+      assertValidCommemorativeTicket(draft({ partSet: { setId: '   ', part: 1, partCount: 1 } })),
+    ).toThrow(/partSet\.setId/);
+  });
+
   it('locks the watermark and barcode flag at the type level', () => {
     const base = ticket();
     // @ts-expect-error — allowsBarcode is the literal type `false`

@@ -394,47 +394,96 @@ const KYOTO_TENNOJI_CANDIDATE = candidateFromRide(RIDE_KYOTO_TENNOJI);
 const TENNOJI_KIX_CANDIDATE = candidateFromRide(RIDE_TENNOJI_KIX);
 const HANSHIN_LONG_CANDIDATE = candidateFromRide(RIDE_HANSHIN_LONG);
 
+const FIXTURE_JR_FARE_ZONE_FACE = buildMuseumTicketFace({
+  kind: 'jr-fare',
+  candidate: SHINOSAKA_TOKYO_CANDIDATE,
+  context: resolveFixtureFaceContext(SHINOSAKA_TOKYO_CANDIDATE),
+  soleProductForRide: true,
+});
 const FIXTURE_JR_FARE_ZONE_TICKET = buildCommemorativeTicketFromCandidate({
   ticketId: 'sk:ticket:kansai:fixture-jr-fare-zone',
   templateId: FARE_PRODUCT_SPECS['jr-fare'].fallbackTemplateId,
   candidate: SHINOSAKA_TOKYO_CANDIDATE,
   ...resolveFixtureCityZoneEvidence(SHINOSAKA_TOKYO_CANDIDATE),
   productKind: 'jr-fare',
+  face: FIXTURE_JR_FARE_ZONE_FACE,
+  partSet: null,
 });
 
+const FIXTURE_KYOTO_TENNOJI_FARE_FACE = buildMuseumTicketFace({
+  kind: 'jr-fare',
+  candidate: KYOTO_TENNOJI_CANDIDATE,
+  context: resolveFixtureFaceContext(KYOTO_TENNOJI_CANDIDATE),
+  soleProductForRide: false,
+});
 const FIXTURE_KYOTO_TENNOJI_FARE_TICKET = buildCommemorativeTicketFromCandidate({
   ticketId: 'sk:ticket:kansai:fixture-kyoto-tennoji-fare',
   templateId: FARE_PRODUCT_SPECS['jr-fare'].fallbackTemplateId,
   candidate: KYOTO_TENNOJI_CANDIDATE,
   productKind: 'jr-fare',
+  face: FIXTURE_KYOTO_TENNOJI_FARE_FACE,
+  partSet: { setId: 'set-kyoto-tennoji', part: 1, partCount: 2 },
 });
 
+const FIXTURE_KYOTO_TENNOJI_UNRESERVED_FACE = buildMuseumTicketFace({
+  kind: 'jr-ltd-exp-unreserved',
+  candidate: KYOTO_TENNOJI_CANDIDATE,
+  context: resolveFixtureFaceContext(KYOTO_TENNOJI_CANDIDATE),
+  soleProductForRide: false,
+});
 const FIXTURE_KYOTO_TENNOJI_UNRESERVED_TICKET = buildCommemorativeTicketFromCandidate({
   ticketId: 'sk:ticket:kansai:fixture-kyoto-tennoji-unreserved',
   templateId: FARE_PRODUCT_SPECS['jr-ltd-exp-unreserved'].fallbackTemplateId,
   candidate: KYOTO_TENNOJI_CANDIDATE,
   productKind: 'jr-ltd-exp-unreserved',
+  face: FIXTURE_KYOTO_TENNOJI_UNRESERVED_FACE,
+  partSet: { setId: 'set-kyoto-tennoji', part: 2, partCount: 2 },
 });
 
+const FIXTURE_TENNOJI_KIX_FARE_FACE = buildMuseumTicketFace({
+  kind: 'jr-fare',
+  candidate: TENNOJI_KIX_CANDIDATE,
+  context: resolveFixtureFaceContext(TENNOJI_KIX_CANDIDATE),
+  soleProductForRide: false,
+});
 const FIXTURE_TENNOJI_KIX_FARE_TICKET = buildCommemorativeTicketFromCandidate({
   ticketId: 'sk:ticket:kansai:fixture-tennoji-kix-fare',
   templateId: FARE_PRODUCT_SPECS['jr-fare'].fallbackTemplateId,
   candidate: TENNOJI_KIX_CANDIDATE,
   productKind: 'jr-fare',
+  face: FIXTURE_TENNOJI_KIX_FARE_FACE,
+  partSet: { setId: 'set-tennoji-kix', part: 1, partCount: 2 },
 });
 
+const FIXTURE_TENNOJI_KIX_RESERVED_FACE = buildMuseumTicketFace({
+  kind: 'jr-ltd-exp-reserved',
+  candidate: TENNOJI_KIX_CANDIDATE,
+  context: resolveFixtureFaceContext(TENNOJI_KIX_CANDIDATE),
+  userInput: { departureTime: '09:15', arrivalTime: '09:50', car: '4', seat: '7A' },
+  soleProductForRide: false,
+});
 const FIXTURE_TENNOJI_KIX_RESERVED_TICKET = buildCommemorativeTicketFromCandidate({
   ticketId: 'sk:ticket:kansai:fixture-tennoji-kix-reserved',
   templateId: FARE_PRODUCT_SPECS['jr-ltd-exp-reserved'].fallbackTemplateId,
   candidate: TENNOJI_KIX_CANDIDATE,
   productKind: 'jr-ltd-exp-reserved',
+  face: FIXTURE_TENNOJI_KIX_RESERVED_FACE,
+  partSet: { setId: 'set-tennoji-kix', part: 2, partCount: 2 },
 });
 
+const FIXTURE_HANSHIN_PRIVATE_FACE = buildMuseumTicketFace({
+  kind: 'private-fare',
+  candidate: HANSHIN_LONG_CANDIDATE,
+  context: resolveFixtureFaceContext(HANSHIN_LONG_CANDIDATE),
+  soleProductForRide: true,
+});
 const FIXTURE_HANSHIN_PRIVATE_TICKET = buildCommemorativeTicketFromCandidate({
   ticketId: 'sk:ticket:kansai:fixture-hanshin-private',
   templateId: FARE_PRODUCT_SPECS['private-fare'].fallbackTemplateId,
   candidate: HANSHIN_LONG_CANDIDATE,
   productKind: 'private-fare',
+  face: FIXTURE_HANSHIN_PRIVATE_FACE,
+  partSet: null,
 });
 
 export const DEFAULT_FIXTURE_FACE_RECORDS: readonly TicketFaceRecord[] = [
@@ -443,73 +492,42 @@ export const DEFAULT_FIXTURE_FACE_RECORDS: readonly TicketFaceRecord[] = [
     setId: 'set-shinosaka-tokyo',
     part: 1,
     partCount: 1,
-    face: buildMuseumTicketFace({
-      kind: 'jr-fare',
-      candidate: SHINOSAKA_TOKYO_CANDIDATE,
-      context: resolveFixtureFaceContext(SHINOSAKA_TOKYO_CANDIDATE),
-      soleProductForRide: true,
-    }),
+    face: FIXTURE_JR_FARE_ZONE_FACE,
   },
   {
     ticketId: FIXTURE_KYOTO_TENNOJI_FARE_TICKET.id,
     setId: 'set-kyoto-tennoji',
     part: 1,
     partCount: 2,
-    face: buildMuseumTicketFace({
-      kind: 'jr-fare',
-      candidate: KYOTO_TENNOJI_CANDIDATE,
-      context: resolveFixtureFaceContext(KYOTO_TENNOJI_CANDIDATE),
-      soleProductForRide: false,
-    }),
+    face: FIXTURE_KYOTO_TENNOJI_FARE_FACE,
   },
   {
     ticketId: FIXTURE_KYOTO_TENNOJI_UNRESERVED_TICKET.id,
     setId: 'set-kyoto-tennoji',
     part: 2,
     partCount: 2,
-    face: buildMuseumTicketFace({
-      kind: 'jr-ltd-exp-unreserved',
-      candidate: KYOTO_TENNOJI_CANDIDATE,
-      context: resolveFixtureFaceContext(KYOTO_TENNOJI_CANDIDATE),
-      soleProductForRide: false,
-    }),
+    face: FIXTURE_KYOTO_TENNOJI_UNRESERVED_FACE,
   },
   {
     ticketId: FIXTURE_TENNOJI_KIX_FARE_TICKET.id,
     setId: 'set-tennoji-kix',
     part: 1,
     partCount: 2,
-    face: buildMuseumTicketFace({
-      kind: 'jr-fare',
-      candidate: TENNOJI_KIX_CANDIDATE,
-      context: resolveFixtureFaceContext(TENNOJI_KIX_CANDIDATE),
-      soleProductForRide: false,
-    }),
+    face: FIXTURE_TENNOJI_KIX_FARE_FACE,
   },
   {
     ticketId: FIXTURE_TENNOJI_KIX_RESERVED_TICKET.id,
     setId: 'set-tennoji-kix',
     part: 2,
     partCount: 2,
-    face: buildMuseumTicketFace({
-      kind: 'jr-ltd-exp-reserved',
-      candidate: TENNOJI_KIX_CANDIDATE,
-      context: resolveFixtureFaceContext(TENNOJI_KIX_CANDIDATE),
-      userInput: { departureTime: '09:15', arrivalTime: '09:50', car: '4', seat: '7A' },
-      soleProductForRide: false,
-    }),
+    face: FIXTURE_TENNOJI_KIX_RESERVED_FACE,
   },
   {
     ticketId: FIXTURE_HANSHIN_PRIVATE_TICKET.id,
     setId: 'set-hanshin-private',
     part: 1,
     partCount: 1,
-    face: buildMuseumTicketFace({
-      kind: 'private-fare',
-      candidate: HANSHIN_LONG_CANDIDATE,
-      context: resolveFixtureFaceContext(HANSHIN_LONG_CANDIDATE),
-      soleProductForRide: true,
-    }),
+    face: FIXTURE_HANSHIN_PRIVATE_FACE,
   },
 ];
 
@@ -536,6 +554,9 @@ export const DEFAULT_FIXTURE_TICKETS: readonly CommemorativeTicket[] = [
       STATION_NAMES['sk:station:kansai:jr-central-shinosaka'] ?? makeLocalizedNames(),
     travelDate: '2026-12-03',
     seatClassLabel: '普通車指定席',
+    fareProductKind: null,
+    face: null,
+    partSet: null,
     nonValidWatermark: COMMEMORATIVE_WATERMARK,
     allowsBarcode: false,
   },
@@ -557,6 +578,9 @@ export const DEFAULT_FIXTURE_TICKETS: readonly CommemorativeTicket[] = [
       STATION_NAMES['sk:station:kansai:hanshin-ksj-006988'] ?? makeLocalizedNames(),
     travelDate: '2026-12-02',
     seatClassLabel: null,
+    fareProductKind: null,
+    face: null,
+    partSet: null,
     nonValidWatermark: COMMEMORATIVE_WATERMARK,
     allowsBarcode: false,
   },
@@ -579,6 +603,9 @@ export const DEFAULT_FIXTURE_TICKETS: readonly CommemorativeTicket[] = [
       STATION_NAMES['sk:station:kansai:osaka-metro-namba'] ?? makeLocalizedNames(),
     travelDate: '2026-11-28',
     seatClassLabel: null,
+    fareProductKind: null,
+    face: null,
+    partSet: null,
     nonValidWatermark: COMMEMORATIVE_WATERMARK,
     allowsBarcode: false,
   },

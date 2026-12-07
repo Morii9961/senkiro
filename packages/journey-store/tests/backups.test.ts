@@ -1,4 +1,11 @@
-import type { JourneyBackupFormat, JourneyBackupPayload, JourneyResult } from '@senkiro/contracts';
+import {
+  COMMEMORATIVE_WATERMARK,
+  COUNTABLE_VISIT_SQL_PREDICATE,
+  type CommemorativeTicket,
+  type JourneyBackupFormat,
+  type JourneyBackupPayload,
+  type JourneyResult,
+} from '@senkiro/contracts';
 import { type JourneyBackup, JourneyRepository } from '@senkiro/local-db';
 import { openNodeLocalDb } from '@senkiro/local-db/node';
 import { afterAll, afterEach, beforeAll, beforeEach, expect, it, vi } from 'vitest';
@@ -19,6 +26,23 @@ const current = {
 };
 const probe = rideInput('normal-probe', 'probe', '33333', date, 'synthetic');
 const ticket = ticketFor(legacyRide.ride.id);
+const faceTicket: CommemorativeTicket = {
+  ...ticketFor(legacyRide.ride.id),
+  id: 'sk:ticket:testville:reserved-orphan-part',
+  fareProductKind: 'jr-ltd-exp-reserved',
+  face: {
+    kind: 'jr-ltd-exp-reserved',
+    issuerLabel: { value: 'JR西日本', status: 'ride-confirmed', sourceRef: 'sk:operator:jp:jrw' },
+    trainName: { value: 'はるか 11号', status: 'ride-confirmed', sourceRef: legacyRide.ride.id },
+    departureTime: { value: '09:15', status: 'ride-confirmed', sourceRef: 'traveller-input' },
+    arrivalTime: { value: '09:50', status: 'ride-confirmed', sourceRef: 'traveller-input' },
+    car: { value: '4', status: 'ride-confirmed', sourceRef: 'traveller-input' },
+    seat: { value: '7A', status: 'ride-confirmed', sourceRef: 'traveller-input' },
+    amountYen: { value: 1730, status: 'quote-verified', sourceRef: 'quote-1' },
+  },
+  // Part 2 of 2 saved without Part 1: must preserve as independent ticket without fabricating part 1.
+  partSet: { setId: 'set-orphan-1', part: 2, partCount: 2 },
+};
 const catalogs = [catalogFor(legacyRide, current, probe)];
 type Driver = Awaited<ReturnType<typeof openNodeLocalDb>>;
 let source: Driver;
@@ -66,6 +90,7 @@ beforeEach(async () => {
   value(await original.confirmRides({ confirmationKey: 'new', travelDate: date, legs: [current] }));
   value(await original.editRide({ ...current, ride: { ...current.ride, notes: '' } }));
   value(await original.saveTicket(ticket));
+  value(await original.saveTicket(faceTicket));
   value(
     await restored.confirmRides({
       confirmationKey: 'keep',
@@ -86,7 +111,7 @@ it.each(formats)(
   async (format) => {
     const backup = value(await original.exportBackup(format));
     const before = await jsonOf(restored);
-    expect(value(await restored.inspectBackup(backup))).toEqual({ format, schemaVersion: 1 });
+    expect(value(await restored.inspectBackup(backup))).toEqual({ format, schemaVersion: 2 });
     expect(await jsonOf(restored)).toEqual(before);
     expect(await restored.restoreBackup({ backup, confirmReplace: false })).toMatchObject({
       ok: false,
@@ -96,11 +121,11 @@ it.each(formats)(
 
     expect(value(await restored.restoreBackup({ backup, confirmReplace: true }))).toEqual({
       format,
-      schemaVersion: 1,
+      schemaVersion: 2,
     });
     expect(value(await restored.restoreBackup({ backup, confirmReplace: true }))).toEqual({
       format,
-      schemaVersion: 1,
+      schemaVersion: 2,
     });
     const snapshot = await jsonOf(restored);
     expect(snapshot).toEqual(await jsonOf(original));
@@ -115,15 +140,15 @@ it.each(formats)(
     ]);
     expect(snapshot.visitedStations).toHaveLength(9);
     expect(snapshot.municipalityVisits).toHaveLength(3);
-    expect(snapshot.tickets).toEqual([ticket]);
-    expect(snapshot.opLog).toHaveLength(5);
+    expect(snapshot.tickets).toEqual([ticket, faceTicket]);
+    expect(snapshot.opLog).toHaveLength(6);
     expect(value(await restored.readJourney(query))).toEqual(
       value(await original.readJourney(query)),
     );
     expect(value(await restored.readTicketCandidate(legacyRide.ride.id))).toEqual(
       value(await original.readTicketCandidate(legacyRide.ride.id)),
     );
-    expect(value(await restored.listTickets())).toEqual([ticket]);
+    expect(value(await restored.listTickets())).toEqual([ticket, faceTicket]);
 
     expect(
       value(
@@ -136,7 +161,7 @@ it.each(formats)(
     value(await restored.undoRide(current.ride.id));
     const undone = await jsonOf(restored);
     expect(undone.rides.find(({ id }) => id === current.ride.id)?.notes).toBeNull();
-    expect(undone.opLog.at(-1)?.hlc).toBe(`${now()}-5-target`);
+    expect(undone.opLog.at(-1)?.hlc).toBe(`${now()}-6-target`);
   },
 );
 
@@ -194,8 +219,8 @@ it.each(['json', 'csv'] as const)(
         format,
         text:
           format === 'json'
-            ? JSON.stringify({ ...data, schemaVersion: 2 })
-            : good.text.replace('senkiro-journey,1', 'senkiro-journey,2'),
+            ? JSON.stringify({ ...data, schemaVersion: 3 })
+            : good.text.replace('senkiro-journey,2', 'senkiro-journey,3'),
       };
       expect(await restored.inspectBackup(unsupported)).toMatchObject({
         ok: false,
@@ -227,7 +252,7 @@ it.each(['json', 'csv'] as const)(
     await target.execute(
       "CREATE TEMP TRIGGER fail_log BEFORE INSERT ON sync_oplog BEGIN SELECT RAISE(ABORT, 'forced restore failure'); END",
     );
-    expect(value(await restored.inspectBackup(backup))).toEqual({ format, schemaVersion: 1 });
+    expect(value(await restored.inspectBackup(backup))).toEqual({ format, schemaVersion: 2 });
     expect(await restored.restoreBackup({ backup, confirmReplace: true })).toMatchObject({
       ok: false,
       code: 'STORAGE_FAILURE',
@@ -280,7 +305,7 @@ it('preserves the target on a SQLite destination write failure after successful 
   const backup = value(await original.exportBackup('sqlite'));
   expect(value(await restored.inspectBackup(backup))).toEqual({
     format: 'sqlite',
-    schemaVersion: 1,
+    schemaVersion: 2,
   });
   await target.execute('BEGIN IMMEDIATE');
   try {
@@ -292,4 +317,340 @@ it('preserves the target on a SQLite destination write failure after successful 
     await target.execute('ROLLBACK');
   }
   expect(await jsonOf(restored)).toEqual(before);
+});
+
+it('imports v1 JSON, CSV, and SQLite backups into v2 with null face fields', async () => {
+  const v1TicketRecord = {
+    id: ticket.id,
+    externalIds: ticket.externalIds,
+    names: ticket.names,
+    provenance: ticket.provenance,
+    validFrom: ticket.validFrom,
+    validTo: ticket.validTo,
+    rideId: null,
+    templateId: ticket.templateId,
+    displayOrigin: ticket.displayOrigin,
+    displayDestination: ticket.displayDestination,
+    travelDate: ticket.travelDate,
+    seatClassLabel: ticket.seatClassLabel,
+    nonValidWatermark: ticket.nonValidWatermark,
+    allowsBarcode: ticket.allowsBarcode,
+  };
+  const v1JsonText = JSON.stringify({
+    schemaVersion: 1,
+    rides: [],
+    rideSegments: [],
+    visitedStations: [],
+    municipalityVisits: [],
+    tickets: [v1TicketRecord],
+    opLog: [],
+  });
+  const v1TicketCols = [
+    'id',
+    'externalIds',
+    'names',
+    'provenance',
+    'validFrom',
+    'validTo',
+    'rideId',
+    'templateId',
+    'displayOrigin',
+    'displayDestination',
+    'travelDate',
+    'seatClassLabel',
+    'nonValidWatermark',
+    'allowsBarcode',
+  ] as const;
+  const escapeCsv = (cell: string) =>
+    /[",\r\n]/.test(cell) ? `"${cell.replaceAll('"', '""')}"` : cell;
+  const v1CsvText = `${[
+    ['senkiro-journey', '1'],
+    [
+      'table',
+      'rides',
+      'id',
+      'externalIds',
+      'names',
+      'provenance',
+      'validFrom',
+      'validTo',
+      'travelDate',
+      'originStationId',
+      'destinationStationId',
+      'segmentIds',
+      'lineId',
+      'vehicleSeriesId',
+      'trainNumber',
+      'farePaidYen',
+      'notes',
+      'createdAt',
+      'updatedAt',
+    ],
+    ['table', 'rideSegments', 'rideId', 'segmentId', 'direction', 'operatingKm'],
+    ['table', 'visitedStations', 'rideId', 'stationId', 'visitKind', 'municipalityCode'],
+    [
+      'table',
+      'municipalityVisits',
+      'municipalityCode',
+      'names',
+      'prefectureCode',
+      'firstVisitedAt',
+      'triggeredByRideId',
+    ],
+    ['table', 'tickets', ...v1TicketCols],
+    ['row', 'tickets', ...v1TicketCols.map((col) => JSON.stringify(v1TicketRecord[col]))],
+    [
+      'table',
+      'opLog',
+      'opId',
+      'hlc',
+      'entityType',
+      'entityId',
+      'op',
+      'payloadJson',
+      'syncedAt',
+      'createdAt',
+    ],
+  ]
+    .map((row) => row.map(escapeCsv).join(','))
+    .join('\r\n')}\r\n`;
+
+  const v1Db = await openNodeLocalDb();
+  let v1SqliteBytes: Uint8Array;
+  const v1Ddl = [
+    `CREATE TABLE ride_records (
+      id TEXT NOT NULL PRIMARY KEY,
+      external_ids TEXT NOT NULL CHECK (json_valid(external_ids)),
+      names TEXT NOT NULL CHECK (json_valid(names)),
+      provenance TEXT NOT NULL CHECK (json_valid(provenance)),
+      valid_from TEXT,
+      valid_to TEXT,
+      travel_date TEXT NOT NULL,
+      origin_station_id TEXT NOT NULL,
+      destination_station_id TEXT NOT NULL,
+      segment_ids TEXT NOT NULL CHECK (json_valid(segment_ids)),
+      line_id TEXT,
+      vehicle_series_id TEXT,
+      train_number TEXT,
+      fare_paid_yen INTEGER,
+      notes TEXT,
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL
+    ) STRICT`,
+    `CREATE TABLE ride_segments (
+      ride_id TEXT NOT NULL REFERENCES ride_records(id) ON DELETE CASCADE,
+      segment_id TEXT NOT NULL,
+      direction TEXT NOT NULL CONSTRAINT ride_direction CHECK (direction IN ('forward','reverse','unknown')),
+      operating_km REAL,
+      PRIMARY KEY (ride_id, segment_id, direction)
+    ) STRICT`,
+    `CREATE TABLE visited_stations (
+      ride_id TEXT NOT NULL REFERENCES ride_records(id) ON DELETE CASCADE,
+      station_id TEXT NOT NULL,
+      visit_kind TEXT NOT NULL CONSTRAINT visit_kind_allowed CHECK (visit_kind IN ('boarded','alighted','transferred','passed_through')),
+      municipality_code TEXT,
+      CONSTRAINT municipality_countable_visit CHECK (municipality_code IS NULL OR (${COUNTABLE_VISIT_SQL_PREDICATE})),
+      PRIMARY KEY (ride_id, station_id, visit_kind)
+    ) STRICT`,
+    `CREATE TABLE municipality_visits (
+      municipality_code TEXT NOT NULL PRIMARY KEY,
+      names TEXT NOT NULL CHECK (json_valid(names)),
+      prefecture_code TEXT NOT NULL,
+      first_visited_at TEXT NOT NULL,
+      triggered_by_ride_id TEXT NOT NULL REFERENCES ride_records(id)
+    ) STRICT`,
+    `CREATE TABLE commemorative_tickets (
+      id TEXT NOT NULL PRIMARY KEY,
+      external_ids TEXT NOT NULL CHECK (json_valid(external_ids)),
+      names TEXT NOT NULL CHECK (json_valid(names)),
+      provenance TEXT NOT NULL CHECK (json_valid(provenance)),
+      valid_from TEXT,
+      valid_to TEXT,
+      ride_id TEXT REFERENCES ride_records(id) ON DELETE SET NULL,
+      template_id TEXT NOT NULL CONSTRAINT ticket_template CHECK (template_id IN ('jnr-seiji','showa-b-ticket','kansai-maroon')),
+      display_origin TEXT NOT NULL CHECK (json_valid(display_origin)),
+      display_destination TEXT NOT NULL CHECK (json_valid(display_destination)),
+      travel_date TEXT NOT NULL,
+      seat_class_label TEXT,
+      non_valid_watermark TEXT NOT NULL CONSTRAINT ticket_watermark CHECK (non_valid_watermark = '${COMMEMORATIVE_WATERMARK}'),
+      allows_barcode INTEGER NOT NULL CONSTRAINT ticket_no_barcode CHECK (allows_barcode = 0)
+    ) STRICT`,
+    `CREATE TABLE sync_oplog (
+      op_id TEXT NOT NULL PRIMARY KEY,
+      hlc TEXT NOT NULL,
+      entity_type TEXT NOT NULL CONSTRAINT sync_entity_type CHECK (entity_type IN ('ride','ride_segment','visited_station','municipality_visit','ticket')),
+      entity_id TEXT NOT NULL,
+      op TEXT NOT NULL CONSTRAINT sync_op_allowed CHECK (op IN ('upsert','delete')),
+      payload_json TEXT CHECK (payload_json IS NULL OR json_valid(payload_json)),
+      synced_at TEXT,
+      created_at TEXT NOT NULL
+    ) STRICT`,
+  ];
+  try {
+    for (const ddl of v1Ddl) {
+      await v1Db.execute(ddl);
+    }
+    await v1Db.execute(
+      `INSERT INTO commemorative_tickets (
+        id, external_ids, names, provenance, valid_from, valid_to, ride_id,
+        template_id, display_origin, display_destination, travel_date,
+        seat_class_label, non_valid_watermark, allows_barcode
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      [
+        v1TicketRecord.id,
+        JSON.stringify(v1TicketRecord.externalIds),
+        JSON.stringify(v1TicketRecord.names),
+        JSON.stringify(v1TicketRecord.provenance),
+        v1TicketRecord.validFrom,
+        v1TicketRecord.validTo,
+        v1TicketRecord.rideId,
+        v1TicketRecord.templateId,
+        JSON.stringify(v1TicketRecord.displayOrigin),
+        JSON.stringify(v1TicketRecord.displayDestination),
+        v1TicketRecord.travelDate,
+        v1TicketRecord.seatClassLabel,
+        v1TicketRecord.nonValidWatermark,
+        0,
+      ],
+    );
+    await v1Db.execute('PRAGMA user_version = 1');
+    v1SqliteBytes = await v1Db.exportSQLite();
+  } finally {
+    await v1Db.close();
+  }
+
+  const samples: readonly JourneyBackupPayload[] = [
+    { format: 'json', text: v1JsonText },
+    { format: 'csv', text: v1CsvText },
+    { format: 'sqlite', bytes: v1SqliteBytes },
+  ];
+  for (const backup of samples) {
+    const fresh = await openNodeLocalDb();
+    try {
+      const store = await openJourneyStore(fresh, {
+        ...options,
+        nodeId: `v1_${backup.format}`,
+        catalogs,
+      });
+      expect(value(await store.inspectBackup(backup))).toEqual({
+        format: backup.format,
+        schemaVersion: 1,
+      });
+      expect(value(await store.restoreBackup({ backup, confirmReplace: true }))).toEqual({
+        format: backup.format,
+        schemaVersion: 2,
+      });
+      expect(value(await store.listTickets())).toEqual([
+        { ...ticket, rideId: null, fareProductKind: null, face: null, partSet: null },
+      ]);
+      expect(await fresh.execute('PRAGMA user_version')).toEqual([[2]]);
+    } finally {
+      await fresh.close();
+    }
+  }
+});
+
+it('drops invalid faces while keeping tickets and rejects unknown fareProductKind atomically across all 3 formats', async () => {
+  const data = await jsonOf(original);
+  const before = await jsonOf(restored);
+
+  const badFaceData: JourneyBackup = {
+    ...data,
+    tickets: data.tickets.map((row) =>
+      row.id === faceTicket.id && row.face !== null
+        ? {
+            ...row,
+            face: {
+              ...row.face,
+              departureTime: { value: '25:99', status: 'ride-confirmed', sourceRef: 'bad' },
+            },
+          }
+        : row,
+    ),
+  };
+  for (const format of ['json', 'csv'] as const) {
+    const payload = textPayload(format, badFaceData);
+    expect(value(await restored.restoreBackup({ backup: payload, confirmReplace: true }))).toEqual({
+      format,
+      schemaVersion: 2,
+    });
+    const list = value(await restored.listTickets());
+    expect(list.find((row) => row.id === faceTicket.id)).toEqual({
+      ...faceTicket,
+      face: null,
+    });
+  }
+
+  // SQLite bad face drops face, keeps ticket.
+  const scratchDb = await openNodeLocalDb();
+  try {
+    await JourneyRepository.open(scratchDb, { nodeId: 'scratch' });
+    await scratchDb.importSQLite(await source.exportSQLite());
+    await scratchDb.execute(
+      `UPDATE commemorative_tickets SET face = '{"kind":"jr-fare","issuerLabel":{"value":"<script>","status":"ride-confirmed","sourceRef":null}}' WHERE id = ?`,
+      [faceTicket.id],
+    );
+    const badFaceSqlite: JourneyBackupPayload = {
+      format: 'sqlite',
+      bytes: await scratchDb.exportSQLite(),
+    };
+    expect(
+      value(await restored.restoreBackup({ backup: badFaceSqlite, confirmReplace: true })),
+    ).toEqual({ format: 'sqlite', schemaVersion: 2 });
+    const list = value(await restored.listTickets());
+    expect(list.find((row) => row.id === faceTicket.id)).toEqual({
+      ...faceTicket,
+      face: null,
+    });
+
+    // Reset restored back to `before`, then test unknown fareProductKind across JSON, CSV, SQLite.
+    await target.importSQLite(
+      await (async () => {
+        const resetDb = await openNodeLocalDb();
+        try {
+          const s = await openJourneyStore(resetDb, { ...options, nodeId: 'reset', catalogs });
+          value(
+            await s.restoreBackup({ backup: textPayload('json', before), confirmReplace: true }),
+          );
+          return await resetDb.exportSQLite();
+        } finally {
+          await resetDb.close();
+        }
+      })(),
+    );
+
+    const badKindData = {
+      ...data,
+      tickets: data.tickets.map((row) =>
+        row.id === faceTicket.id ? { ...row, fareProductKind: 'mystery-pass' } : row,
+      ),
+    } as unknown as JourneyBackup;
+
+    await scratchDb.importSQLite(await source.exportSQLite());
+    await scratchDb.execute('PRAGMA ignore_check_constraints = ON');
+    await scratchDb.execute(
+      "UPDATE commemorative_tickets SET fare_product_kind = 'mystery-pass' WHERE id = ?",
+      [faceTicket.id],
+    );
+    const badKindPayloads: readonly JourneyBackupPayload[] = [
+      textPayload('json', badKindData),
+      textPayload('csv', badKindData),
+      { format: 'sqlite', bytes: await scratchDb.exportSQLite() },
+    ];
+    for (const payload of badKindPayloads) {
+      const inspected = await restored.inspectBackup(payload);
+      expect(inspected).toMatchObject({ ok: false, code: 'INVALID_BACKUP' });
+      if (!inspected.ok) {
+        expect(inspected.message).toContain(faceTicket.id);
+      }
+      const rejected = await restored.restoreBackup({ backup: payload, confirmReplace: true });
+      expect(rejected).toMatchObject({ ok: false, code: 'INVALID_BACKUP' });
+      if (!rejected.ok) {
+        expect(rejected.message).toContain(faceTicket.id);
+      }
+      expect(await jsonOf(restored)).toEqual(before);
+    }
+  } finally {
+    await scratchDb.close();
+  }
 });

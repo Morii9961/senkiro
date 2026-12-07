@@ -117,7 +117,7 @@ it('rolls back the first leg, all child rows, and its HLC after SQLite aborts th
   });
   expect(sqliteWarnings.shift()).toEqual(expect.arrayContaining(['SQLITE_CONSTRAINT_TRIGGER']));
   expect(JSON.parse(await legacy.exportJSON())).toEqual({
-    schemaVersion: 1,
+    schemaVersion: 2,
     rides: [],
     rideSegments: [],
     visitedStations: [],

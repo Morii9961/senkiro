@@ -85,7 +85,7 @@ test('SQLite rolls back a second-leg failure and an unchanged confirmation retri
   await expect(page.locator('[data-journey-error]')).toBeVisible();
   const rolledBack = await snapshot('rolled-back.json');
   expect(rolledBack).toEqual({
-    schemaVersion: 1,
+    schemaVersion: 2,
     rides: [],
     rideSegments: [],
     visitedStations: [],

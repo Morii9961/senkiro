@@ -1,5 +1,6 @@
 import {
   assertValidCommemorativeTicket,
+  type CommemorativeTicket,
   type CommemorativeTicketDraft,
   type DataNature,
   type Provenance,
@@ -90,7 +91,7 @@ export function validateRide(
   }
 }
 
-export function validateTicket(ticket: CommemorativeTicketDraft) {
+export function validateTicket(ticket: CommemorativeTicketDraft): CommemorativeTicket {
   assertValidCommemorativeTicket(ticket);
   validateProvenance(ticket.provenance);
   if (ticket.rideId !== null) {

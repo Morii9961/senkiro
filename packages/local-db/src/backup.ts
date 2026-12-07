@@ -1,11 +1,16 @@
-import type {
-  CommemorativeTicket,
-  MunicipalityVisit,
-  RideRecord,
-  RideSegment,
-  SyncOpLogEntry,
+import {
+  COUNTABLE_VISIT_SQL_PREDICATE,
+  type CommemorativeTicket,
+  FACE_FIELD_STATUSES,
+  isCountableVisit,
+  isMuseumFareProductKind,
+  type MunicipalityVisit,
+  type MuseumFareProductKind,
+  type MuseumTicketFace,
+  type RideRecord,
+  type RideSegment,
+  type SyncOpLogEntry,
 } from '@senkiro/contracts';
-import { COUNTABLE_VISIT_SQL_PREDICATE, isCountableVisit } from '@senkiro/contracts';
 import { sql } from 'drizzle-orm';
 import { JourneyBackupError } from './backup-error.ts';
 import { insertRows, type JourneyDb } from './db.ts';
@@ -76,6 +81,9 @@ export const JOURNEY_BACKUP_COLUMNS = {
     'displayDestination',
     'travelDate',
     'seatClassLabel',
+    'fareProductKind',
+    'face',
+    'partSet',
     'nonValidWatermark',
     'allowsBarcode',
   ],
@@ -86,6 +94,117 @@ export const JOURNEY_BACKUP_COLUMNS = {
     'schemaVersion'
   >]: readonly (keyof JourneyBackup[Table][number])[];
 };
+
+const V2_ONLY_TICKET_COLUMNS = new Set<string>(['fareProductKind', 'face', 'partSet']);
+const V1_TICKET_COLUMNS = JOURNEY_BACKUP_COLUMNS.tickets.filter(
+  (column) => !V2_ONLY_TICKET_COLUMNS.has(column),
+);
+
+const FACE_KEYS = new Set([
+  'kind',
+  'issuerLabel',
+  'trainName',
+  'departureTime',
+  'arrivalTime',
+  'car',
+  'seat',
+  'amountYen',
+]);
+const FIELD_KEYS = new Set(['value', 'status', 'sourceRef']);
+const FACE_STATUSES = new Set<string>(FACE_FIELD_STATUSES);
+const FACE_TIME_PATTERN = /^(?:[01]\d|2[0-3]):[0-5]\d$/;
+const FACE_CAR_PATTERN = /^\d{1,2}$/;
+const FACE_SEAT_PATTERN = /^\d{1,2}[A-E]$/;
+const FACE_MARKUP = /[<>]|javascript:|data:|https?:\/\//i;
+const FACE_MACHINE_KEY = /qr|bar_?code|magnetic|mag_?stripe|nfc|aztec|data_?matrix|pdf_?417/i;
+const RECORDED_FACE_FIELDS: Readonly<Record<MuseumFareProductKind, ReadonlySet<string>>> = {
+  'jr-fare': new Set(['issuerLabel', 'amountYen']),
+  'jr-ltd-exp-unreserved': new Set(['issuerLabel', 'amountYen']),
+  'jr-ltd-exp-reserved': new Set([
+    'issuerLabel',
+    'trainName',
+    'departureTime',
+    'arrivalTime',
+    'car',
+    'seat',
+    'amountYen',
+  ]),
+  'private-fare': new Set(['issuerLabel', 'amountYen']),
+};
+
+function isValidBackupFace(
+  raw: unknown,
+  expectedKind: MuseumFareProductKind | null,
+): raw is MuseumTicketFace {
+  if (expectedKind === null || !isRecord(raw)) {
+    return false;
+  }
+  for (const key of Object.keys(raw)) {
+    if (!FACE_KEYS.has(key) || FACE_MACHINE_KEY.test(key)) {
+      return false;
+    }
+  }
+  if (raw.kind !== expectedKind) {
+    return false;
+  }
+  const recorded = RECORDED_FACE_FIELDS[expectedKind];
+  const rules: readonly [string, 'string' | 'number', RegExp | null, number][] = [
+    ['issuerLabel', 'string', null, 16],
+    ['trainName', 'string', null, 24],
+    ['departureTime', 'string', FACE_TIME_PATTERN, 5],
+    ['arrivalTime', 'string', FACE_TIME_PATTERN, 5],
+    ['car', 'string', FACE_CAR_PATTERN, 2],
+    ['seat', 'string', FACE_SEAT_PATTERN, 3],
+    ['amountYen', 'number', null, 0],
+  ];
+  for (const [key, valueType, pattern, maxLen] of rules) {
+    const field = raw[key];
+    if (!isRecord(field)) {
+      return false;
+    }
+    for (const fieldKey of Object.keys(field)) {
+      if (!FIELD_KEYS.has(fieldKey)) {
+        return false;
+      }
+    }
+    if (typeof field.status !== 'string' || !FACE_STATUSES.has(field.status)) {
+      return false;
+    }
+    if (field.sourceRef !== null && typeof field.sourceRef !== 'string') {
+      return false;
+    }
+    if (typeof field.sourceRef === 'string' && FACE_MARKUP.test(field.sourceRef)) {
+      return false;
+    }
+    if (field.value === null) {
+      if (field.status !== 'missing') {
+        return false;
+      }
+      continue;
+    }
+    if (field.status === 'missing' || !recorded.has(key)) {
+      return false;
+    }
+    if (valueType === 'number') {
+      if (
+        typeof field.value !== 'number' ||
+        !Number.isInteger(field.value) ||
+        field.value < 0 ||
+        field.value > 999_999
+      ) {
+        return false;
+      }
+      continue;
+    }
+    if (typeof field.value !== 'string' || FACE_MARKUP.test(field.value)) {
+      return false;
+    }
+    if (field.value.length > maxLen || (pattern !== null && !pattern.test(field.value))) {
+      return false;
+    }
+  }
+  return true;
+}
 
 export const municipalityEvidence = sql.raw(MUNICIPALITY_EVIDENCE_SQL);
 
@@ -163,20 +282,48 @@ function validateSnapshot(input: unknown): JourneyBackup {
   if (!isRecord(input) || !Object.hasOwn(input, 'schemaVersion')) {
     throw new Error('Missing journey backup version.');
   }
-  if (input.schemaVersion !== SCHEMA_VERSION) {
+  const version = input.schemaVersion;
+  if (version !== 1 && version !== SCHEMA_VERSION) {
     throw new JourneyBackupError('UNSUPPORTED_VERSION', 'Unsupported journey JSON backup version.');
   }
   for (const [table, columns] of Object.entries(JOURNEY_BACKUP_COLUMNS)) {
+    const requiredColumns = table === 'tickets' ? V1_TICKET_COLUMNS : columns;
     const rows = input[table];
     if (
       !Array.isArray(rows) ||
-      rows.some((row) => !isRecord(row) || columns.some((column) => !Object.hasOwn(row, column)))
+      rows.some(
+        (row) => !isRecord(row) || requiredColumns.some((column) => !Object.hasOwn(row, column)),
+      )
     ) {
       throw new Error(`Invalid journey JSON backup table: ${table}.`);
     }
   }
 
-  const snapshot = input as unknown as JourneyBackup;
+  const rawTickets = input.tickets as Record<string, unknown>[];
+  const normalizedTickets: CommemorativeTicket[] = rawTickets.map((row) => {
+    const rawKind = Object.hasOwn(row, 'fareProductKind') ? row.fareProductKind : null;
+    if (rawKind !== null && !isMuseumFareProductKind(rawKind)) {
+      throw new JourneyBackupError(
+        'INVALID_BACKUP',
+        `Unknown fareProductKind ${JSON.stringify(rawKind)} for ticket ${String(row.id)}.`,
+      );
+    }
+    const rawFace = Object.hasOwn(row, 'face') ? row.face : null;
+    const face = rawFace !== null && isValidBackupFace(rawFace, rawKind) ? rawFace : null;
+    const partSet = Object.hasOwn(row, 'partSet') ? row.partSet : null;
+    return {
+      ...(row as unknown as CommemorativeTicket),
+      fareProductKind: rawKind,
+      face,
+      partSet: partSet as CommemorativeTicket['partSet'],
+    };
+  });
+
+  const snapshot: JourneyBackup = {
+    ...(input as unknown as JourneyBackup),
+    schemaVersion: SCHEMA_VERSION,
+    tickets: normalizedTickets,
+  };
   const rideIds = unique(snapshot.rides, ({ id }) => id);
   unique(snapshot.rideSegments, ({ rideId, segmentId, direction }) =>
     JSON.stringify([rideId, segmentId, direction]),

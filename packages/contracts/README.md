@@ -1,7 +1,7 @@
 # @senkiro/contracts
 
 Authoritative TypeScript implementation of the
-[SENKIRO Domain Contract v1.0](../../docs/01-domain-contract-v1.0.md).
+[SENKIRO Domain Contract v1.1](../../docs/01-domain-contract-v1.0.md).
 Every cross-package type, ID validator, trilingual fallback and honesty guard lives here.
 
 - **Runtime dependencies:** only `zod`. No React, Three.js or Node-only APIs, so the package

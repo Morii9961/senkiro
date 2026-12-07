@@ -132,6 +132,9 @@ function makeTicket(rideId: `sk:ride:${string}:${string}` | null): Commemorative
     }),
     travelDate: '2026-12-03',
     seatClassLabel: null,
+    fareProductKind: null,
+    face: null,
+    partSet: null,
     nonValidWatermark: COMMEMORATIVE_WATERMARK,
     allowsBarcode: false,
   };

@@ -89,6 +89,9 @@ export function ticketFor(rideId: SkId<'ride'> | null): CommemorativeTicket {
     displayDestination: names,
     travelDate: date,
     seatClassLabel: null,
+    fareProductKind: null,
+    face: null,
+    partSet: null,
     nonValidWatermark: COMMEMORATIVE_WATERMARK,
     allowsBarcode: false,
   };

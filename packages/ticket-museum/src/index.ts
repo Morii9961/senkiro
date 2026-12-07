@@ -1,3 +1,4 @@
+export type { CommemorativeTicketPartSet } from '@senkiro/contracts';
 export {
   type BuildTicketFromCandidateInput,
   buildCommemorativeTicketFromCandidate,
