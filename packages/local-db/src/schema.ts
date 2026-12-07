@@ -2,7 +2,10 @@ import {
   COMMEMORATIVE_WATERMARK,
   COUNTABLE_VISIT_SQL_PREDICATE,
   type CommemorativeTemplateId,
+  type CommemorativeTicketPartSet,
   type LocalizedNames,
+  type MuseumFareProductKind,
+  type MuseumTicketFace,
   type Provenance,
   type RideSegment,
   type SkId,
@@ -110,6 +113,9 @@ export const commemorativeTickets = sqliteTable(
       .$type<typeof COMMEMORATIVE_WATERMARK>()
       .notNull(),
     allowsBarcode: integer('allows_barcode', { mode: 'boolean' }).$type<false>().notNull(),
+    fareProductKind: text('fare_product_kind').$type<MuseumFareProductKind | null>(),
+    face: text('face', { mode: 'json' }).$type<MuseumTicketFace | null>(),
+    partSet: text('part_set', { mode: 'json' }).$type<CommemorativeTicketPartSet | null>(),
   },
   (t) => [
     check(
@@ -121,6 +127,12 @@ export const commemorativeTickets = sqliteTable(
       'ticket_template',
       sql`${t.templateId} IN ('jnr-seiji','showa-b-ticket','kansai-maroon')`,
     ),
+    check(
+      'ticket_fare_product_kind',
+      sql`${t.fareProductKind} IS NULL OR ${t.fareProductKind} IN ('jr-fare','jr-ltd-exp-unreserved','jr-ltd-exp-reserved','private-fare')`,
+    ),
+    check('ticket_face_json', sql`${t.face} IS NULL OR json_valid(${t.face})`),
+    check('ticket_part_set_json', sql`${t.partSet} IS NULL OR json_valid(${t.partSet})`),
   ],
 );
 

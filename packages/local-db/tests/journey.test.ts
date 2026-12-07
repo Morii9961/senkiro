@@ -10,6 +10,7 @@ import {
 import { getTableName } from 'drizzle-orm';
 import { getTableConfig } from 'drizzle-orm/sqlite-core';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { JOURNEY_DDL_V1 } from '../src/ddl.ts';
 import {
   commemorativeTickets,
   createJourneyDb,
@@ -91,6 +92,36 @@ function ticketFor(rideId: SkId<'ride'> | null): CommemorativeTicket {
     displayDestination: names,
     travelDate: '2026-11-15',
     seatClassLabel: null,
+    fareProductKind: null,
+    face: null,
+    partSet: null,
+    nonValidWatermark: COMMEMORATIVE_WATERMARK,
+    allowsBarcode: false,
+  };
+}
+
+function reservedTicketFor(rideId: SkId<'ride'> | null): CommemorativeTicket {
+  return {
+    ...common,
+    id: 'sk:ticket:testville:reserved-part-2',
+    rideId,
+    templateId: 'jnr-seiji',
+    displayOrigin: names,
+    displayDestination: names,
+    travelDate: '2026-11-15',
+    seatClassLabel: null,
+    fareProductKind: 'jr-ltd-exp-reserved',
+    face: {
+      kind: 'jr-ltd-exp-reserved',
+      issuerLabel: { value: 'JR西日本', status: 'ride-confirmed', sourceRef: 'sk:operator:jp:jrw' },
+      trainName: { value: 'はるか 11号', status: 'ride-confirmed', sourceRef: rideId },
+      departureTime: { value: '09:15', status: 'ride-confirmed', sourceRef: 'traveller-input' },
+      arrivalTime: { value: '09:50', status: 'ride-confirmed', sourceRef: 'traveller-input' },
+      car: { value: '4', status: 'ride-confirmed', sourceRef: 'traveller-input' },
+      seat: { value: '7A', status: 'ride-confirmed', sourceRef: 'traveller-input' },
+      amountYen: { value: 1730, status: 'quote-verified', sourceRef: 'quote-1' },
+    },
+    partSet: { setId: 'set-test-1', part: 2, partCount: 2 },
     nonValidWatermark: COMMEMORATIVE_WATERMARK,
     allowsBarcode: false,
   };
@@ -155,7 +186,7 @@ describe('JourneyRepository with the Node SQLite WASM runtime', () => {
       expect(rows.map((r) => [r[1], r[2], r[3], r[5]])).toEqual(expected);
     }
     expect(await driver.execute('PRAGMA foreign_keys')).toEqual([[1]]);
-    expect(await driver.execute('PRAGMA user_version')).toEqual([[1]]);
+    expect(await driver.execute('PRAGMA user_version')).toEqual([[2]]);
   });
 
   it('enforces visit and sync-operation enums in direct SQLite writes', async () => {
@@ -207,7 +238,28 @@ describe('JourneyRepository with the Node SQLite WASM runtime', () => {
       'CHECK constraint failed',
       'SQLITE_CONSTRAINT_CHECK',
     );
+    await expectSQLiteRejection(
+      driver.execute("UPDATE commemorative_tickets SET fare_product_kind = 'shinkansen'"),
+      'CHECK constraint failed',
+      'SQLITE_CONSTRAINT_CHECK',
+    );
+    await expectSQLiteRejection(
+      driver.execute("UPDATE commemorative_tickets SET face = 'not-json'"),
+      'CHECK constraint failed',
+      'SQLITE_CONSTRAINT_CHECK',
+    );
+    await expectSQLiteRejection(
+      driver.execute("UPDATE commemorative_tickets SET part_set = 'not-json'"),
+      'CHECK constraint failed',
+      'SQLITE_CONSTRAINT_CHECK',
+    );
     expect(await createJourneyDb(driver).select().from(commemorativeTickets)).toEqual([ticket]);
+
+    const reserved = reservedTicketFor(null);
+    const op = await repo.saveCommemorativeTicket(reserved);
+    expect(JSON.parse(op.payloadJson ?? '')).toEqual(reserved);
+    const stored = await createJourneyDb(driver).select().from(commemorativeTickets);
+    expect(stored.find((row) => row.id === reserved.id)).toEqual(reserved);
   });
 
   it('aggregates partial line coverage, station visits, municipalities and vehicle IDs independently', async () => {
@@ -411,6 +463,158 @@ describe('JourneyRepository with the Node SQLite WASM runtime', () => {
       expect(await restored.exportJSON()).toBe(json);
     } finally {
       await target.close();
+    }
+  });
+
+  it('migrates a v1 database to v2 atomically and rolls back on failure', async () => {
+    const v1Driver = await openNodeLocalDb();
+    try {
+      for (const ddl of JOURNEY_DDL_V1) {
+        await v1Driver.execute(ddl);
+      }
+      await v1Driver.execute(
+        `INSERT INTO commemorative_tickets (
+          id, external_ids, names, provenance, valid_from, valid_to, ride_id,
+          template_id, display_origin, display_destination, travel_date,
+          seat_class_label, non_valid_watermark, allows_barcode
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        [
+          'sk:ticket:testville:v1-legacy',
+          '{}',
+          JSON.stringify(names),
+          JSON.stringify(common.provenance),
+          null,
+          null,
+          null,
+          'kansai-maroon',
+          JSON.stringify(names),
+          JSON.stringify(names),
+          '2026-11-15',
+          null,
+          COMMEMORATIVE_WATERMARK,
+          0,
+        ],
+      );
+      await v1Driver.execute('PRAGMA user_version = 1');
+      const v1Bytes = await v1Driver.exportSQLite();
+
+      // Test atomic rollback when migration fails mid-way (simulate conflict on 3rd column).
+      const failingDriver = await openNodeLocalDb();
+      try {
+        for (const ddl of JOURNEY_DDL_V1) {
+          await failingDriver.execute(ddl);
+        }
+        await failingDriver.execute('PRAGMA user_version = 1');
+        await failingDriver.execute('ALTER TABLE commemorative_tickets ADD COLUMN part_set TEXT');
+        await expect(JourneyRepository.open(failingDriver, { nodeId: 'fail_mig' })).rejects.toThrow(
+          /duplicate column name/i,
+        );
+        expect(await failingDriver.execute('PRAGMA user_version')).toEqual([[1]]);
+        const colsAfterRollback = await failingDriver.execute(
+          'PRAGMA table_info(commemorative_tickets)',
+        );
+        expect(colsAfterRollback.some((col) => col[1] === 'fare_product_kind')).toBe(false);
+        expect(colsAfterRollback.some((col) => col[1] === 'face')).toBe(false);
+      } finally {
+        await failingDriver.close();
+      }
+
+      // Normal v1 -> v2 upgrade succeeds with NULL columns and user_version = 2.
+      const upgradedRepo = await JourneyRepository.open(v1Driver, { nodeId: 'upgraded' });
+      expect(await v1Driver.execute('PRAGMA user_version')).toEqual([[2]]);
+      expect(
+        await v1Driver.execute(
+          'SELECT fare_product_kind, face, part_set FROM commemorative_tickets WHERE id = ?',
+          ['sk:ticket:testville:v1-legacy'],
+        ),
+      ).toEqual([[null, null, null]]);
+      const upgradedJson = JSON.parse(await upgradedRepo.exportJSON());
+      expect(upgradedJson.schemaVersion).toBe(2);
+      expect(upgradedJson.tickets[0]).toMatchObject({
+        id: 'sk:ticket:testville:v1-legacy',
+        fareProductKind: null,
+        face: null,
+        partSet: null,
+      });
+
+      // Importing a v1 SQLite backup migrates it to v2 as well.
+      await repo.importSQLite(v1Bytes);
+      expect(await driver.execute('PRAGMA user_version')).toEqual([[2]]);
+      expect(JSON.parse(await repo.exportJSON()).tickets[0]).toMatchObject({
+        id: 'sk:ticket:testville:v1-legacy',
+        fareProductKind: null,
+        face: null,
+        partSet: null,
+      });
+
+      // Reject schema versions > 2.
+      const futureDriver = await openNodeLocalDb();
+      try {
+        await JourneyRepository.open(futureDriver, { nodeId: 'future' });
+        await futureDriver.execute('PRAGMA user_version = 3');
+        await expect(JourneyRepository.open(futureDriver, { nodeId: 'future' })).rejects.toThrow(
+          'Unsupported journey database schema version: 3',
+        );
+      } finally {
+        await futureDriver.close();
+      }
+    } finally {
+      await v1Driver.close();
+    }
+  });
+
+  it('drops invalid face while preserving ticket and rejects unknown fareProductKind with ticket ID', async () => {
+    const journey = input();
+    const reserved = reservedTicketFor(journey.ride.id);
+    await repo.recordRide(journey);
+    await repo.saveCommemorativeTicket(reserved);
+    const goodJson = await repo.exportJSON();
+    const goodBytes = await repo.exportSQLite();
+
+    // Bad face in JSON: face becomes null, ticket & fareProductKind kept.
+    const badFaceSnapshot = JSON.parse(goodJson);
+    badFaceSnapshot.tickets[0].face = { ...reserved.face, qrPayload: 'bad' };
+    await repo.importJSON(JSON.stringify(badFaceSnapshot));
+    expect(JSON.parse(await repo.exportJSON()).tickets[0]).toMatchObject({
+      id: reserved.id,
+      fareProductKind: 'jr-ltd-exp-reserved',
+      face: null,
+      partSet: reserved.partSet,
+    });
+
+    // Restore good, then test unknown fareProductKind rejection pointing out ticket ID.
+    await repo.importSQLite(goodBytes);
+    const badKindSnapshot = JSON.parse(goodJson);
+    badKindSnapshot.tickets[0].fareProductKind = 'green-car-invented';
+    await expect(repo.importJSON(JSON.stringify(badKindSnapshot))).rejects.toThrow(reserved.id);
+    expect(await repo.exportJSON()).toBe(goodJson);
+
+    // SQLite with corrupted face JSON payload drops face while keeping ticket; unknown kind rejects.
+    const tampered = await openNodeLocalDb();
+    try {
+      await JourneyRepository.open(tampered, { nodeId: 'tamper' });
+      await tampered.importSQLite(goodBytes);
+      await tampered.execute(
+        `UPDATE commemorative_tickets SET face = '{"kind":"jr-fare","extra":"bad"}' WHERE id = ?`,
+        [reserved.id],
+      );
+      await repo.importSQLite(await tampered.exportSQLite());
+      expect(JSON.parse(await repo.exportJSON()).tickets[0]).toMatchObject({
+        id: reserved.id,
+        fareProductKind: 'jr-ltd-exp-reserved',
+        face: null,
+      });
+
+      await repo.importSQLite(goodBytes);
+      await tampered.execute('PRAGMA ignore_check_constraints = ON');
+      await tampered.execute(
+        "UPDATE commemorative_tickets SET fare_product_kind = 'invalid-enum' WHERE id = ?",
+        [reserved.id],
+      );
+      await expect(repo.importSQLite(await tampered.exportSQLite())).rejects.toThrow(reserved.id);
+      expect(await repo.exportJSON()).toBe(goodJson);
+    } finally {
+      await tampered.close();
     }
   });
 });
