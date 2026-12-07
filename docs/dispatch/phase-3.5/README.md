@@ -346,3 +346,10 @@ F1 开工后停在 S0 请示，没有改文件。实际执行者是 Gemini 4 Neo
 - [P3.5-R2 Atlas 镜位恢复的换选边界](p3.5-r2-camera-edge.md#独立窗口启动词总控定稿)（A5）：树 `E:\Workteree\SENKIRO\mvpr-camera-edge`，分支 `feat/mvpr-camera-edge`。
 - [P3.5-R3 新界面设计收尾](p3.5-r3-design-refine.md#独立窗口启动词总控定稿)（B1–B7、A4）：建议交原 UI 执行者。树 `E:\Workteree\SENKIRO\mvpr-design-refine`，分支 `feat/mvpr-design-refine`。
 - 版权框位置由总控裁定保留右上角（B5）。问题 A2 是总控初稿算错了余量，已更正为低级别。
+
+## 2026-12-07 · R2 合入集成线
+
+**[P3.5-R2](../reports/mvpr-camera-edge.md) 验收通过，合入 `86aea8e`。** 执行者 Gemini 4 Neon，头 `dccb75d`，2 笔提交只署 Gemini 行；5 个文件都在派单写区内，没有冲突。
+- 改法：镜位和离开时的选中对象一起按地区存在内存里，重新挂载后只有 URL 里的选中对象和它相同才跳过第一次居中；换车站、换复合体、换线路或从无选中到有选中都照常居中。Route 的两处使用和版权框没动。
+- 合入点 `86aea8e`：1146 项单测全部通过（27/27 个任务），全仓检查、构建通过，全量 E2E 151/151（四配置，端口 27452，首跑全过，这一轮 Firefox 没有出现字体偶发）。检查、单测、构建与执行者末跑输入一致，命中缓存。
+- 问题清单 A5 关闭。R1、R3 仍在做。

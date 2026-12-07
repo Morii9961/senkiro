@@ -130,6 +130,10 @@ export const phases = [
       extras: [['docs/dispatch/phase-3.5/p3.5-ui-merge.md', '合入与问题清单'], ['DESIGN.md', '设计定稿']], branch: 'redesign/final', worktree: 'E:\\\\SENKIRO-wt\\\\final',
       relay: 'Claude 起设计探索基线，Gemini 收敛定稿；总控把 4 笔提交接到新历史后合入。', decision: '11 个冲突按 P3.5 结构优先解决；问题清单 A1–A5、B1–B7、C1 待分批派修。',
     }],
+    ['R2', 'Atlas 镜位恢复的换选边界', ['Gemini'], 'parallel-2', [['86aea8e', '验收合入集成线']], {
+      extras: [['docs/dispatch/phase-3.5/p3.5-r2-camera-edge.md', '派单书'], ['docs/dispatch/reports/mvpr-camera-edge.md', '交接报告']], branch: 'feat/mvpr-camera-edge', worktree: 'E:\\Workteree\\SENKIRO\\mvpr-camera-edge',
+      decision: '关闭 UI 合入清单 A5：只有选中对象与离开时相同才跳过首次居中。',
+    }],
   ] },
 ];
 
@@ -162,6 +166,7 @@ export const validationPoints = [
   ['P3.5-W2', '2e6784b', '3.5', /合入点 `2e6784b`.*1127 项单测/, { e2e: [144, 144] }],
   ['P3.5-F1', 'dc2089b', '3.5', /合入点 `dc2089b`.*1134 项单测/, { e2e: [146, 146] }],
   ['P3.5-F2', 'ffde4a4', '3.5', /合入点 `ffde4a4`.*1144 项单测/, { e2e: [149, 149] }],
+  ['P3.5-R2', '86aea8e', '3.5', /合入点 `86aea8e`.*1146 项单测/, { e2e: [151, 151] }],
 ];
 
 export const matrixSlices = [
