@@ -134,6 +134,10 @@ export const phases = [
       extras: [['docs/dispatch/phase-3.5/p3.5-r2-camera-edge.md', '派单书'], ['docs/dispatch/reports/mvpr-camera-edge.md', '交接报告']], branch: 'feat/mvpr-camera-edge', worktree: 'E:\\Workteree\\SENKIRO\\mvpr-camera-edge',
       decision: '关闭 UI 合入清单 A5：只有选中对象与离开时相同才跳过首次居中。',
     }],
+    ['R1', '字体加载与包体', ['Gemini'], 'parallel-1', [['59bfe24', '验收合入集成线']], {
+      extras: [['docs/dispatch/phase-3.5/p3.5-r1-fonts.md', '派单书'], ['docs/dispatch/reports/mvpr-fonts.md', '交接报告']], branch: 'feat/mvpr-fonts', worktree: 'E:\\Workteree\\SENKIRO\\mvpr-fonts',
+      decision: '关闭 A1、A2：测试侧只放过 Firefox 本地字体分片中止；9 个 CJK 字重都在用，A3 暂不处理。',
+    }],
   ] },
 ];
 
@@ -167,6 +171,7 @@ export const validationPoints = [
   ['P3.5-F1', 'dc2089b', '3.5', /合入点 `dc2089b`.*1134 项单测/, { e2e: [146, 146] }],
   ['P3.5-F2', 'ffde4a4', '3.5', /合入点 `ffde4a4`.*1144 项单测/, { e2e: [149, 149] }],
   ['P3.5-R2', '86aea8e', '3.5', /合入点 `86aea8e`.*1146 项单测/, { e2e: [151, 151] }],
+  ['P3.5-R1', '59bfe24', '3.5', /合入点 `59bfe24`.*1146 项单测/, { e2e: [152, 152] }],
 ];
 
 export const matrixSlices = [
