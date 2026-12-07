@@ -155,8 +155,10 @@
 }
 
 .mapView :global(.maplibregl-ctrl-attrib.maplibregl-compact) {
+  box-sizing: border-box;
   margin: 0;
-  min-height: 24px;
+  min-height: 26px;
+  padding: 0 24px 0 0;
   border: var(--sk-hairline) solid var(--sk-color-hairline-strong);
   border-radius: 0;
   background: var(--sk-color-surface);
@@ -179,19 +181,24 @@
   border-top: var(--sk-hairline) solid var(--sk-color-rule);
 }
 
-.mapView :global(.maplibregl-ctrl-attrib-button) {
+.mapView :global(.maplibregl-ctrl-attrib.maplibregl-compact .maplibregl-ctrl-attrib-button) {
   display: grid;
   place-items: center;
+  top: 0;
+  right: 0;
   width: 24px;
   height: 24px;
+  padding: 0;
   border-radius: 0;
   background-color: transparent;
   background-image: none;
   color: var(--sk-color-text-muted);
 }
 
-.mapView :global(.maplibregl-ctrl-attrib-button::before) {
+.mapView
+  :global(.maplibregl-ctrl-attrib.maplibregl-compact .maplibregl-ctrl-attrib-button::before) {
   content: "i";
+  display: block;
   font-family: var(--sk-font-serif);
   font-style: italic;
   font-weight: 700;
@@ -199,7 +206,7 @@
   line-height: 1;
 }
 
-.mapView :global(.maplibregl-ctrl-attrib-button:hover) {
+.mapView :global(.maplibregl-ctrl-attrib.maplibregl-compact .maplibregl-ctrl-attrib-button:hover) {
   color: var(--sk-color-text);
 }
 

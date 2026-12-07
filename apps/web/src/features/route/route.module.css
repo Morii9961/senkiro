@@ -1376,14 +1376,15 @@
 }
 
 .pickChoices {
-  padding: var(--sk-space-2) 0 0;
+  padding: 0;
   border: 0;
-  border-top: var(--sk-hairline) solid var(--sk-color-hairline);
 }
 
 .pickChoices legend {
-  padding: 0;
+  width: 100%;
+  padding: var(--sk-space-2) 0 0;
   margin-bottom: var(--sk-space-1);
+  border-top: var(--sk-hairline) solid var(--sk-color-hairline);
   color: var(--sk-color-text-subtle);
   font-size: var(--sk-text-xs);
   font-weight: 600;
@@ -1417,15 +1418,16 @@
 }
 
 .ticketChoices {
-  padding: var(--sk-space-2) 0 0;
+  padding: 0;
   border: 0;
-  border-top: var(--sk-hairline) solid var(--sk-color-hairline);
   border-radius: 0;
 }
 
 .ticketChoices legend {
-  padding: 0;
+  width: 100%;
+  padding: var(--sk-space-2) 0 0;
   margin-bottom: var(--sk-space-1);
+  border-top: var(--sk-hairline) solid var(--sk-color-hairline);
   color: var(--sk-color-text-subtle);
   font-size: var(--sk-text-xs);
   font-weight: 600;

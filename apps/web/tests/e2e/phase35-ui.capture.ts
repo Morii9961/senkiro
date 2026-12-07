@@ -194,6 +194,7 @@ for (const theme of themes) {
       await route.getByRole('button', { name: routeCopy.tickets.heading, exact: true }).click();
       const calc = route.locator('[data-route-calculator]');
       await expect(calc.locator('[data-tickets-calc] [data-fare-total]').first()).toBeVisible();
+      await calc.scrollIntoViewIfNeeded();
       await shot('05d-route-calculator');
       await calc.getByRole('button', { name: routeCopy.state.dismiss, exact: true }).click();
     });
@@ -284,6 +285,7 @@ for (const theme of themes) {
       await route.getByRole('button', { name: routeCopy.tickets.heading, exact: true }).click();
       const calc = route.locator('[data-route-calculator]');
       await expect(calc.locator('[data-tickets-calc] [data-fare-total]').first()).toBeVisible();
+      await calc.scrollIntoViewIfNeeded();
       await shot('14b-mobile-route-calculator');
     });
 
@@ -296,7 +298,9 @@ for (const theme of themes) {
       await applyBackfill(page);
       await confirmRide(page);
       await page.goto(url({ module: 'journey', view: 'record' }));
-      await expect(page.locator('[data-ride-entry]')).toBeVisible();
+      const entry = page.locator('[data-ride-entry]');
+      await expect(entry).toBeVisible();
+      await entry.scrollIntoViewIfNeeded();
       await shot('15b-mobile-journey-record');
     });
 
