@@ -118,6 +118,14 @@ export const phases = [
       extras: [['docs/dispatch/phase-3.5/p3.5-f1-museum-face.md', '派单书'], ['docs/dispatch/reports/mvpr-museum-face.md', '交接报告']], branch: 'feat/mvpr-museum-face', worktree: 'E:\\Workteree\\SENKIRO\\mvpr-museum-face',
       relay: '派单写 Codex，实际由 Gemini 4 Neon 执行并按实际执行者署名。', decision: 'S0 批复追加 city-zone.ts 与 exit-gate-3-data.spec.ts 各一处；落实 CR-1 冻结的三字段。',
     }],
+    ['F3', 'Atlas 镜位恢复与站条目跳转', ['Gemini'], 'parallel-5', [['debe329', '验收合入集成线']], {
+      extras: [['docs/dispatch/phase-3.5/p3.5-f3-atlas-camera.md', '派单书'], ['docs/dispatch/reports/mvpr-atlas-camera.md', '交接报告']], branch: 'feat/mvpr-atlas-camera', worktree: 'E:\\Workteree\\SENKIRO\\mvpr-atlas-camera',
+      decision: '落实 W2 的 CR-4 与 S-2；恢复镜位后无条件跳过首次居中的边界情况留给 UI 合入单。',
+    }],
+    ['F2', '录入起点类型可选', ['Gemini'], 'parallel-7', [['ffde4a4', '验收合入集成线']], {
+      extras: [['docs/dispatch/phase-3.5/p3.5-f2-entry-type.md', '派单书'], ['docs/dispatch/reports/mvpr-entry-type.md', '交接报告']], branch: 'feat/mvpr-entry-type', worktree: 'E:\\Workteree\\SENKIRO\\mvpr-entry-type',
+      decision: '落实 W2 的 CR-3，删除站条目预填的类型强转。',
+    }],
   ] },
 ];
 
@@ -149,6 +157,7 @@ export const validationPoints = [
   ['P3.5-W1-S1', 'b413d4d', '3.5', /合入点 `b413d4d`.*1111 项单测/],
   ['P3.5-W2', '2e6784b', '3.5', /合入点 `2e6784b`.*1127 项单测/, { e2e: [144, 144] }],
   ['P3.5-F1', 'dc2089b', '3.5', /合入点 `dc2089b`.*1134 项单测/, { e2e: [146, 146] }],
+  ['P3.5-F2', 'ffde4a4', '3.5', /合入点 `ffde4a4`.*1144 项单测/, { e2e: [149, 149] }],
 ];
 
 export const matrixSlices = [
