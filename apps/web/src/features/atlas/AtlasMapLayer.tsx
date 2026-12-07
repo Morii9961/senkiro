@@ -6,7 +6,7 @@
  * graticule stays, with an honest status line (see `MapCanvas`).
  */
 import { type AppRegion, HUB_REGION } from '@senkiro/contracts';
-import { lazy, useEffect, useMemo, useRef } from 'react';
+import { lazy, useCallback, useEffect, useMemo, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { useAppSearch, useUpdateSearch } from '../../app/hooks.ts';
 import { SlotBoundary, useShellSlots } from '../../slots/slots.tsx';
@@ -14,7 +14,7 @@ import { useShellUi } from '../../state/ui-store.ts';
 import { AtlasCandidateList } from './AtlasCandidateList.tsx';
 import type { AtlasPick } from './atlas-pick.ts';
 import { pickToSearchPatch } from './atlas-route-candidate.ts';
-import { useAtlasUi } from './atlas-store.ts';
+import { type AtlasCamera, useAtlasUi } from './atlas-store.ts';
 import { useAtlasBundle } from './use-atlas-bundle.ts';
 
 const AtlasMapView = lazy(() => import('./AtlasMapView.tsx'));
@@ -49,6 +49,12 @@ export function AtlasMapLayer({ region }: { region: AppRegion }) {
   const pendingChoice = useAtlasUi((ui) => ui.pendingChoice);
   const setPendingChoice = useAtlasUi((ui) => ui.setPendingChoice);
   const setParentComplexId = useAtlasUi((ui) => ui.setParentComplexId);
+  const setCamera = useAtlasUi((ui) => ui.setCamera);
+  const initialCamera = useMemo(() => useAtlasUi.getState().cameras[region], [region]);
+  const onCameraChange = useCallback(
+    (camera: AtlasCamera) => setCamera(region, camera),
+    [region, setCamera],
+  );
   const webgl = useMemo(() => provider !== undefined && hasWebGL(), [provider]);
 
   const prevRegion = useRef(region);
@@ -115,6 +121,8 @@ export function AtlasMapLayer({ region }: { region: AppRegion }) {
         onPick={onPick}
         onChoose={(choice) => setPendingChoice(choice)}
         onClearChoice={() => setPendingChoice(null)}
+        initialCamera={initialCamera}
+        onCameraChange={onCameraChange}
       />
       {pendingChoice !== null && ready !== null
         ? createPortal(

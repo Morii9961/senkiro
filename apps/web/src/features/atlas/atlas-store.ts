@@ -10,6 +10,11 @@ import type { AtlasPick } from './atlas-pick.ts';
 /** `idle`: nothing to draw (no data source / no bundle for the region). */
 export type AtlasMapStatus = 'idle' | 'loading' | 'ready' | 'no-webgl' | 'error';
 
+export interface AtlasCamera {
+  center: readonly [number, number];
+  zoom: number;
+}
+
 export interface AtlasPendingChoice {
   reason: 'overlap' | 'crossing';
   candidates: readonly AtlasPick[];
@@ -25,12 +30,15 @@ export interface AtlasUiState {
   parentComplexId: SkId<'complex'> | null;
   /** Disambiguation candidate list when multiple hits sit under the pointer. */
   pendingChoice: AtlasPendingChoice | null;
+  /** Ephemeral camera per region (in memory only) so back-navigation restores zoom/center. */
+  cameras: Readonly<Record<AppRegion, AtlasCamera | null>>;
   toggleOperator: (region: AppRegion, operatorId: string) => void;
   showOnly: (region: AppRegion, operatorIds: readonly string[], keep: string) => void;
   showAll: (region: AppRegion) => void;
   setMapStatus: (status: AtlasMapStatus, error?: string) => void;
   setParentComplexId: (complexId: SkId<'complex'> | null) => void;
   setPendingChoice: (choice: AtlasPendingChoice | null) => void;
+  setCamera: (region: AppRegion, camera: AtlasCamera | null) => void;
   reset: () => void;
 }
 
@@ -40,6 +48,7 @@ const INITIAL = {
   mapError: null,
   parentComplexId: null,
   pendingChoice: null,
+  cameras: { kansai: null, kanto: null },
 } satisfies Partial<AtlasUiState>;
 
 export const useAtlasUi = create<AtlasUiState>()((set) => ({
@@ -64,6 +73,10 @@ export const useAtlasUi = create<AtlasUiState>()((set) => ({
   setMapStatus: (mapStatus, error) => set({ mapStatus, mapError: error ?? null }),
   setParentComplexId: (parentComplexId) => set({ parentComplexId }),
   setPendingChoice: (pendingChoice) => set({ pendingChoice }),
+  setCamera: (region, camera) =>
+    set((state) => ({
+      cameras: { ...state.cameras, [region]: camera },
+    })),
   reset: () => set(INITIAL),
 }));
 

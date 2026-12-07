@@ -185,3 +185,25 @@
   border: var(--sk-hairline) solid var(--sk-color-hairline-strong);
   border-radius: var(--sk-radius-md);
 }
+
+.jumpToActions {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sk-space-1);
+  min-height: var(--sk-control-height);
+  padding: 0 var(--sk-space-3);
+  border: var(--sk-hairline) solid var(--sk-color-hairline-strong);
+  border-radius: var(--sk-radius-md);
+  background: var(--sk-color-surface-raised);
+  color: var(--sk-color-accent);
+  font-size: var(--sk-text-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@media (min-width: 768px) {
+  .jumpToActions {
+    display: none;
+  }
+}

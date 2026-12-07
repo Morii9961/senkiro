@@ -1,6 +1,6 @@
 import { resolveLocalizedName } from '@senkiro/contracts';
 import { formatTemplate, UnknownValue } from '@senkiro/ui-kit';
-import { Fragment } from 'react';
+import { Fragment, useRef } from 'react';
 import { useAppSearch, useMessages, useUpdateSearch } from '../app/hooks.ts';
 import { AtlasEncyclopedia } from '../features/atlas/AtlasEncyclopedia.tsx';
 import { AtlasSearch } from '../features/atlas/AtlasSearch.tsx';
@@ -32,8 +32,11 @@ export function AtlasModule() {
   const update = useUpdateSearch();
   const setRouteDrafts = useWebJourneyState((state) => state.setRouteDrafts);
   const setEntryPrefill = useWebJourneyState((state) => state.setEntryPrefill);
+  const stationActionsHeadingRef = useRef<HTMLHeadingElement>(null);
   // Only offer what works here: Route plans only the regions its service publishes.
   const routePlans = useShellSlots().routeService?.regions.includes(region) === true;
+  const activeStation =
+    station !== undefined && ready?.index.stations.has(station) === true ? station : null;
 
   const counts = [
     { label: m.atlas.lines, value: graph?.lines.length },
@@ -62,10 +65,28 @@ export function AtlasModule() {
             </>
           ) : (
             <>
+              {activeStation !== null ? (
+                <button
+                  type="button"
+                  className={styles.jumpToActions}
+                  data-station-actions-jump=""
+                  onClick={() => {
+                    const heading = stationActionsHeadingRef.current;
+                    if (heading !== null) {
+                      heading.scrollIntoView?.({ block: 'start' });
+                      heading.focus({ preventScroll: true });
+                    }
+                  }}
+                >
+                  {copy.jumpToStationActions}
+                </button>
+              ) : null}
               <AtlasEncyclopedia index={ready.index} />
-              {station !== undefined && ready.index.stations.has(station) ? (
-                <section className={styles.contextActions} data-station-actions={station}>
-                  <h3 className={styles.heading}>{copy.stationActions}</h3>
+              {activeStation !== null ? (
+                <section className={styles.contextActions} data-station-actions={activeStation}>
+                  <h3 ref={stationActionsHeadingRef} tabIndex={-1} className={styles.heading}>
+                    {copy.stationActions}
+                  </h3>
                   <div className={styles.actions}>
                     {routePlans ? (
                       <>
@@ -74,7 +95,7 @@ export function AtlasModule() {
                           className={styles.button}
                           data-station-action="route-from"
                           onClick={() =>
-                            update({ module: 'route', from: station, plan: undefined })
+                            update({ module: 'route', from: activeStation, plan: undefined })
                           }
                         >
                           {copy.planFrom}
@@ -83,14 +104,16 @@ export function AtlasModule() {
                           type="button"
                           className={styles.button}
                           data-station-action="route-to"
-                          onClick={() => update({ module: 'route', to: station, plan: undefined })}
+                          onClick={() =>
+                            update({ module: 'route', to: activeStation, plan: undefined })
+                          }
                         >
                           {copy.planTo}
                         </button>
                       </>
                     ) : null}
                     {region === 'kansai' && !ready.preview
-                      ? (ready.index.linesByStation.get(station) ?? []).map((stationLine) => (
+                      ? (ready.index.linesByStation.get(activeStation) ?? []).map((stationLine) => (
                           // Ride entry starts from a line or service, so each line serving
                           // this station is its own entry with the station already filled.
                           <button
@@ -102,7 +125,10 @@ export function AtlasModule() {
                             aria-describedby="sk-atlas-record-hint"
                             onClick={() => {
                               setRouteDrafts(null);
-                              setEntryPrefill({ originStationId: station, lineId: stationLine.id });
+                              setEntryPrefill({
+                                originStationId: activeStation,
+                                lineId: stationLine.id,
+                              });
                               update({ module: 'journey', view: 'record' });
                             }}
                           >
