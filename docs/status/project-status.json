@@ -2,7 +2,7 @@
   "schema_version": "1.1",
   "project_id": "senkiro.main",
   "project_name": "SENKIRO",
-  "snapshot_at": "2026-12-07T18:20:07+08:00",
+  "snapshot_at": "2026-12-07T19:10:41+08:00",
   "source": {
     "branch": "integration/phase-3.5",
     "base_main_sha": "a1a4eb6",
@@ -314,9 +314,9 @@
     },
     {
       "id": "p35_ui_redesign_merge",
-      "title": "UI 重构 redesign/final 已合入 bf9f3ad · 问题清单分批派修",
+      "title": "UI 重构已合入 bf9f3ad · 修复单 R1–R3 并行在派",
       "priority": "P1",
-      "result": "2026-12-07 总控把 4 笔提交接到 a1a4eb6（f70c6db）后合入集成线 bf9f3ad，11 个冲突按 P3.5 结构优先解决。1144 项单测通过；全量 E2E 首跑 146/149（3 项 Firefox 字体分片中止，复跑通过）；W2 44 张机位无失败。问题清单 A1–A5、B1–B7、C1 见 docs/dispatch/phase-3.5/p3.5-ui-merge.md，先定 C1，再派 A、B 两批。"
+      "result": "2026-12-07 总控把 4 笔提交接到 a1a4eb6（f70c6db）后合入集成线 bf9f3ad，11 个冲突按 P3.5 结构优先解决。1144 项单测通过；全量 E2E 首跑 146/149（3 项 Firefox 字体分片中止，复跑通过）；W2 44 张机位无失败。问题清单 A1–A5、B1–B7、C1 见 docs/dispatch/phase-3.5/p3.5-ui-merge.md，先定 C1，再派 A、B 两批。 2026-12-07 C1 执行（83497e3 删除根目录 AGENTS.md、CLAUDE.md），B5 裁定保留右上角，A2 更正为低级别；拆成 R1 字体、R2 镜位、R3 设计收尾三单并行。"
     },
     {
       "id": "p3_handoff_limits",
@@ -557,6 +557,15 @@
       "refs": [
         "docs/dispatch/phase-3.5/p3.5-ui-merge.md"
       ]
+    },
+    {
+      "id": "p35_retire_design_agents_md",
+      "date": "2026-12-07",
+      "by": "morii",
+      "decision": "UI 分支带入的根目录 AGENTS.md、CLAUDE.md 作废，修复阶段执行者按各自全局配置与 HANDOFF_PROTOCOL 工作；A、B 两批修复并行。",
+      "refs": [
+        "docs/dispatch/phase-3.5/p3.5-ui-merge.md"
+      ]
     }
   ],
   "phase_3_5": {
@@ -689,6 +698,30 @@
         "head": "605f3c0",
         "executor": "Gemini（设计）· Claude 总控（合并）",
         "review": "2026-12-07 合入集成线 bf9f3ad；问题清单 13 项待分批派修。"
+      },
+      {
+        "id": "P3.5-R1",
+        "title": "字体加载与包体",
+        "status": "released",
+        "brief": "docs/dispatch/phase-3.5/p3.5-r1-fonts.md",
+        "worktree": "E:/Workteree/SENKIRO/mvpr-fonts",
+        "review": "2026-12-07 放行，与另两单并行，写区互不重叠；执行者由 Morii 指派，按实际执行者署名。"
+      },
+      {
+        "id": "P3.5-R2",
+        "title": "Atlas 镜位恢复的换选边界",
+        "status": "released",
+        "brief": "docs/dispatch/phase-3.5/p3.5-r2-camera-edge.md",
+        "worktree": "E:/Workteree/SENKIRO/mvpr-camera-edge",
+        "review": "2026-12-07 放行，与另两单并行，写区互不重叠；执行者由 Morii 指派，按实际执行者署名。"
+      },
+      {
+        "id": "P3.5-R3",
+        "title": "新界面设计收尾",
+        "status": "released",
+        "brief": "docs/dispatch/phase-3.5/p3.5-r3-design-refine.md",
+        "worktree": "E:/Workteree/SENKIRO/mvpr-design-refine",
+        "review": "2026-12-07 放行，与另两单并行，写区互不重叠；执行者由 Morii 指派，按实际执行者署名。"
       }
     ]
   }

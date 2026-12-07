@@ -336,3 +336,13 @@ F1 开工后停在 S0 请示，没有改文件。实际执行者是 Gemini 4 Neo
 - 合并树验证：1144 项单测全部通过（27/27 个任务），检查与构建退出 0；全量 E2E 首跑 146/149，失败的 3 项都是 Firefox 字体分片下载中止被记成控制台错误，单独复跑通过；W2 的 44 张机位实拍没有失败、控制台错误和横向溢出。
 - 问题清单共 13 项：工程 A1–A5，设计收尾 B1–B7，需要 Morii 决定的 C1（根目录的 `AGENTS.md`、`CLAUDE.md` 是设计探索期约定，会被所有执行窗口读到）。
 - `main` 仍是 `1cd9458`。建议先定 C1，再派 A 批和 B 批，A1 修完、B1 和 B2 落地后复跑全量并发布。
+
+## 2026-12-07 · 修复单派单
+
+**C1：根目录的设计约定作废。** Morii 定：UI 分支带进来的 `AGENTS.md`、`CLAUDE.md` 是设计探索期的约定，修复阶段不再适用，执行者按各自的全局配置和交接协议工作。总控在 `83497e3` 删掉这两个文件，`DESIGN.md` 和 `docs/design-kit/` 保留。
+
+**A、B 两批并行，拆成三单。** 写区互不重叠，执行者由 Morii 指派，按实际执行者署名，启动词里列了三种署名行。工作树由总控从本节所在的集成线提交建好。详见 [p3.5-ui-merge.md 第 4 节](p3.5-ui-merge.md#4-裁定与派单2026-12-07)。
+- [P3.5-R1 字体加载与包体](p3.5-r1-fonts.md#独立窗口启动词总控定稿)（A1–A3）：树 `E:\Workteree\SENKIRO\mvpr-fonts`，分支 `feat/mvpr-fonts`。
+- [P3.5-R2 Atlas 镜位恢复的换选边界](p3.5-r2-camera-edge.md#独立窗口启动词总控定稿)（A5）：树 `E:\Workteree\SENKIRO\mvpr-camera-edge`，分支 `feat/mvpr-camera-edge`。
+- [P3.5-R3 新界面设计收尾](p3.5-r3-design-refine.md#独立窗口启动词总控定稿)（B1–B7、A4）：建议交原 UI 执行者。树 `E:\Workteree\SENKIRO\mvpr-design-refine`，分支 `feat/mvpr-design-refine`。
+- 版权框位置由总控裁定保留右上角（B5）。问题 A2 是总控初稿算错了余量，已更正为低级别。
