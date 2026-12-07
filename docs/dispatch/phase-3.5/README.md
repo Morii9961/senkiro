@@ -289,3 +289,7 @@ Morii 决定由原 Claude 总控窗口继续，不另开总控。集成线起点
 - 执行者：Codex。树为 `E:\Workteree\SENKIRO\mvpr-museum-face`，分支 `feat/mvpr-museum-face`，起点是本节所在的集成线提交。
 - 总控核读时发现：本地库目前只认版本 0 和 1，没有升级路径，三种备份也只认当前版本。所以本单必须写真正的迁移，不能只改建表语句。
 - F2、F3 暂不派。
+
+## 2026-12-07 · F1 S0 批复
+
+F1 开工后停在 S0 请示，没有改文件。实际执行者是 Gemini 4 Neon，按实际执行者改署 Gemini。追加两个写区外文件，各限一处改动：`ticket-museum/src/city-zone.ts` 的建票函数，以及 `exit-gate-3-data.spec.ts` 的回滚快照版本号。备份版本号的返回值采用执行者方案：检查时返回文件本身的版本，恢复后返回 2。[批复与续做启动词](p3.5-f1-museum-face.md#s0-批复总控-2026-12-07)
