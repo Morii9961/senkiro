@@ -159,12 +159,8 @@ function JourneyDataViews({ session }: { session: WebJourneySession }) {
     return error ? <p role="alert">{error}</p> : <p role="status">{copy.loading}</p>;
   }
 
-  // The composer takes both endpoints; a station context supplies only the boarding one and
-  // the composer reads a missing alighting station as empty (`?? null`).
-  const initialEndpoints =
-    prefill === null
-      ? undefined
-      : ({ originStationId: prefill.originStationId } as unknown as RideEntryStart);
+  const initialEndpoints: RideEntryStart | undefined =
+    prefill === null ? undefined : { originStationId: prefill.originStationId };
   const assignVehicle = async (rideId: SkId<'ride'>, vehicleSeriesId: SkId<'vehicle'> | null) => {
     const entry = snapshot.timeline.find(({ ride }) => ride.id === rideId);
     if (!entry) {
