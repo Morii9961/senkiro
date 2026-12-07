@@ -305,3 +305,29 @@ export interface AppSearchParams {
 - `readTicketCandidate(rideId)` 返回合格乘车及站名输入。不存在、已删除或合成的乘车返回成功 null。适用区域名由票面层依据已核实规则解析。保存和读取 `CommemorativeTicket` 保留固定水印、禁码和稳定 ticket ID，脱离乘车的收藏保留原样，引用为 null。`JourneyPosterInput` 同时携带已关联的收藏快照和与统计筛选一致的点亮数据，关联 ride 必须仍在同一快照的合格时间轴中。
 - `JourneyBackupPayload` 使用 JSON/CSV 文本或 SQLite 字节。`inspectBackup` 只校验并返回格式和 schema 版本，`restoreBackup` 另需明确确认替换、重新校验并原子恢复。JSON 沿用 `schemaVersion: 1`，SQLite 沿用 v1 六表，CSV v1 须无损表达同六表、引用、日志和空值。所有格式保留原始库内探针，个人查询统一应用合格过滤。备份错误、版本不支持、未确认替换有独立错误码。
 - 行政区 `Municipality` 使用五字符字符串代码、两字符府县码、三语名称、来源和有效期。有效期起点含、终点不含，单一行政区版本不可用于其生效起点以前的归属。政令市以区计数。边界使用经度在前的 GeoJSON Polygon 或 MultiPolygon。关西行政区为独立数据入口，未知或有歧义的站点归属返回 null。
+
+---
+
+## 8. v1.1 增补记录（`DOMAIN_CONTRACT_VERSION = '1.1'`，`P3.5-F1` 票册券面持久化）
+
+本节增补由 `P3.5-F1` 冻结并实施，权威定义以 `@senkiro/contracts` 源码为准。
+
+### 8.1 `CommemorativeTicket` 增补三个必填可空字段
+
+- **`fareProductKind: MuseumFareProductKind | null`**：取值 `'jr-fare' | 'jr-ltd-exp-unreserved' | 'jr-ltd-exp-reserved' | 'private-fare' | null`。
+  - **`null` 的含义**：v1 旧票或未选择票种的纪念样式。
+  - **旧票显示**：按原 `templateId` 渲染，详情注明“未记录票种”。
+  - **备份恢复**：v1 备份缺少此键时取 `null`；遇到未知枚举值时整份拒收（不静默改写、不单行跳过、原库不动），并在错误信息中指出票 ID。
+- **`face: MuseumTicketFace | null`**：包含 `kind` 与 7 个券面字段（`issuerLabel`、`trainName`、`departureTime`、`arrivalTime`、`car`、`seat`、`amountYen`），每项为 `{ value, status, sourceRef }`，其中 `status` 为 `'ride-confirmed' | 'quote-verified' | 'product-rule' | 'missing'`，且 `value === null` 与 `status === 'missing'` 须一致，`face.kind` 须与 `fareProductKind` 一致。
+  - **`null` 的含义**：无持久化券面（旧票、未选择票种、或恢复时券面校验被丢弃）。
+  - **旧票显示**：按 `templateId` 回退渲染（JR 券种用 `jnr-seiji`，私铁券种用 `kansai-maroon`）。
+  - **备份恢复**：缺键取 `null`；券面结构或语义校验失败时丢弃该 `face` 置为 `null`，票本身与 `fareProductKind` 保留。
+- **`partSet: CommemorativeTicketPartSet | null`**：结构为 `{ setId: string; part: number; partCount: number }`（`1 <= part <= partCount`）。
+  - **`null` 的含义**：单张纪念票（含单张保存的普通券/私铁券或 v1 旧票）。
+  - **旧票显示**：按单张显示。
+  - **备份恢复**：缺键取 `null`；同一 `setId` 缺联时，剩下的各联独立显示，不补造缺失联。
+
+### 8.2 `JourneyBackupInfo.schemaVersion`（`1 | 2`）
+
+- **`inspectBackup(backup)`**：返回备份文件本身的 schema 版本——v1 备份文件（JSON `schemaVersion: 1`、CSV 首行 `senkiro-journey,1`、SQLite 文件头 `PRAGMA user_version = 1`）返回 `schemaVersion: 1`；v2 备份返回 `schemaVersion: 2`。
+- **`restoreBackup({ backup, confirmReplace })`**：在校验（含 v1 SQLite 事务升级与 JSON/CSV 归一化）并原子替换当前库后，一律返回迁移完成后的当前库版本 `schemaVersion: 2`。

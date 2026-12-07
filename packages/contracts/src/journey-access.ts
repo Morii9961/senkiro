@@ -108,7 +108,8 @@ export type JourneyBackupFormat = JourneyBackupPayload['format'];
 
 export interface JourneyBackupInfo {
   format: JourneyBackupFormat;
-  schemaVersion: 1;
+  /** `inspectBackup` returns the source backup version (`1 | 2`); `restoreBackup` returns the migrated database version (`2`). */
+  schemaVersion: 1 | 2;
 }
 
 export interface RestoreJourneyBackupInput {
