@@ -85,8 +85,8 @@ function statusText(
       });
     case 'ready': {
       const ready = bundle.status === 'ready' ? bundle : null;
-      const source = ready?.bundle.pmtilesUrl === '' ? m.map.sourceInline : m.map.sourcePmtiles;
-      return `${m.map.states.ready} · ${source}${ready?.preview === true ? ` · ${m.map.preview}` : ''}`;
+      const inlineSuffix = ready?.bundle.pmtilesUrl === '' ? ` · ${m.map.sourceInline}` : '';
+      return `${m.map.states.ready}${inlineSuffix}${ready?.preview === true ? ` · ${m.map.preview}` : ''}`;
     }
   }
 }

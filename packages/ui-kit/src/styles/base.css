@@ -15,11 +15,33 @@ body {
 body {
   background: var(--sk-color-canvas);
   color: var(--sk-color-text);
+  accent-color: var(--sk-color-seal);
   font-family: var(--sk-font-sans);
   font-size: var(--sk-text-md);
+  /* 350: Hanken Grotesk reads light, and CJK resolves to the Noto 300 cut. */
+  font-weight: 350;
   line-height: var(--sk-leading-body);
+  font-variant-numeric: tabular-nums lining-nums;
+  font-synthesis: none;
+  text-autospace: normal;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+}
+
+/* Japanese runs prefer the Japanese Noto / Shippori cuts (kana and JIS glyph forms). */
+:lang(ja) {
+  --sk-font-sans:
+    "Hanken Grotesk Variable", "Noto Sans JP", "Noto Sans SC", system-ui, "Segoe UI",
+    "Hiragino Sans", "Yu Gothic UI", sans-serif;
+  --sk-font-serif:
+    "Shippori Mincho", "Noto Serif SC", "Hanken Grotesk Variable", "Hiragino Mincho ProN", Georgia,
+    serif;
+}
+
+strong,
+b,
+th {
+  font-weight: 600;
 }
 
 :focus-visible {

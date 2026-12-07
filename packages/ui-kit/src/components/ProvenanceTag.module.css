@@ -6,7 +6,6 @@
   height: 1.5rem;
   padding: 0 var(--sk-space-2);
   border: var(--sk-hairline) solid var(--sk-color-hairline-strong);
-  border-radius: 999px;
   background: transparent;
   color: var(--sk-color-text-muted);
   font-size: var(--sk-text-2xs);
@@ -20,15 +19,26 @@
   background: var(--sk-color-surface-raised);
 }
 
-.trigger[data-tone="verified"] {
-  --tone: var(--sk-color-verified);
-}
-
 .trigger[data-tone="synthetic"] {
   --tone: var(--sk-color-synthetic);
-  border-color: var(--sk-color-synthetic);
-  background: var(--sk-color-synthetic-soft);
-  color: var(--sk-color-synthetic);
+  border-color: var(--sk-color-text-muted);
+  background: repeating-linear-gradient(
+    -45deg,
+    transparent 0 3px,
+    var(--sk-color-hairline) 3px 4px
+  );
+  color: var(--sk-color-text);
+}
+
+/* 確認: solid ink with inverse text. */
+.trigger[data-tone="verified"] {
+  border-color: var(--sk-color-text);
+  background: var(--sk-color-text);
+  color: var(--sk-color-text-inverse);
+}
+
+.trigger[data-tone="verified"]:hover {
+  background: var(--sk-color-text-muted);
 }
 
 .trigger[data-tone="unknown"] {
@@ -37,10 +47,9 @@
 }
 
 .dot {
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 50%;
-  background: var(--tone);
+  width: 0.45rem;
+  height: 0.45rem;
+  background: currentColor;
 }
 
 .content {
@@ -145,7 +154,7 @@
 }
 
 .link {
-  color: var(--sk-color-accent);
+  color: var(--sk-color-text);
   font-size: var(--sk-text-xs);
 }
 

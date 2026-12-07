@@ -635,11 +635,14 @@ test.describe('OPFS fallback reasons', () => {
       watch(first);
       watch(second);
       await first.goto('/?module=profile&lang=en');
+      // Phase 3.5: storage diagnostics are folded by default.
+      await first.locator('details[data-diagnostics] > summary').click();
       const one = first.locator('[data-local-db-probe="ready"]');
       await expect(one).toBeVisible({ timeout: 45_000 });
       await expect(one).toHaveAttribute('data-persistence-mode', 'opfs-sahpool');
 
       await second.goto('/?module=profile&lang=en');
+      await second.locator('details[data-diagnostics] > summary').click();
       const two = second.locator('[data-local-db-probe="ready"]');
       await expect(two).toBeVisible({ timeout: 45_000 });
       await expect(two).toHaveAttribute('data-persistence-mode', 'memory-fallback');

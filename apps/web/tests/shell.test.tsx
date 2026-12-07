@@ -106,7 +106,8 @@ describe('trilingual switching (zh-CN / ja / en)', () => {
       await userEvent.setup().click(screen.getByRole('link', { name: /SENKIRO Atlas/ }));
       const dialog = await screen.findByRole('dialog', { name: 'SENKIRO Atlas' });
       expect(dialog).toHaveTextContent(messages.honesty.title);
-      expect(screen.getByText(messages.shell.phaseNotice)).toHaveTextContent('Phase 2');
+      // Phase 3.5: the drawer foot is a product-level provenance line, not a phase note.
+      expect(screen.getByText(messages.shell.phaseNotice)).toBeInTheDocument();
       expect(
         within(dialog).getByRole('note', { name: new RegExp(messages.atlas.lines) }),
       ).toBeInTheDocument();

@@ -59,8 +59,9 @@ export function JourneyModule() {
         <WebJourneyViews />
       </Suspense>
       {view === undefined || view === 'record' ? (
-        <section className={styles.section}>
-          <h2 className={styles.heading}>{m.profile.localDb}</h2>
+        // Phase 3.5 UI: diagnostics fold by default; shown only on the log and record views.
+        <details className={styles.about} data-diagnostics="">
+          <summary className={styles.aboutSummary}>{m.profile.localDb}</summary>
           <div className={styles.slot} data-slot="local-db-status-probe">
             {LocalDbStatusProbe === undefined ? (
               m.slots.localDbPending
@@ -70,7 +71,7 @@ export function JourneyModule() {
               </SlotBoundary>
             )}
           </div>
-        </section>
+        </details>
       ) : null}
     </div>
   );

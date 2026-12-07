@@ -792,3 +792,147 @@
     min-height: 44px;
   }
 }
+
+/* ── Phase 3.5 · 展台与展签 ─────────────────────────────────────────────────────── */
+
+/* The label's signature number: segment coverage at 88px / 200, unit and basis beside it. */
+.metricsGrid {
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 0;
+  border-top: var(--sk-hairline) solid var(--sk-color-hairline);
+}
+
+.metricCard {
+  gap: var(--sk-space-1);
+  padding: var(--sk-space-3) var(--sk-space-4) var(--sk-space-4) 0;
+  border: 0;
+  border-bottom: var(--sk-hairline) solid var(--sk-color-hairline);
+  background: transparent;
+}
+
+.metricValue {
+  font-size: var(--sk-text-lg);
+  font-weight: 300;
+  line-height: 1.2;
+}
+
+.metricLabel {
+  color: var(--sk-color-text-subtle);
+}
+
+.metricCard[data-metric="segments"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  grid-column: 1 / -1;
+  column-gap: var(--sk-space-4);
+  padding: var(--sk-space-4) 0 var(--sk-space-5);
+  border-bottom-color: var(--sk-color-rule);
+}
+
+.metricCard[data-metric="segments"] .metricLabel {
+  flex-basis: 100%;
+  margin-bottom: var(--sk-space-2);
+  font-size: var(--sk-text-xs);
+}
+
+.metricCard[data-metric="segments"] .metricSub {
+  display: contents;
+}
+
+.workspaceTitle,
+.sectionHeading,
+.routeTitle {
+  font-family: var(--sk-font-serif);
+}
+
+.metricPct {
+  order: 1;
+  color: var(--sk-color-text);
+  font-family: var(--sk-font-num);
+  font-size: clamp(3rem, 7vw, var(--sk-text-hero));
+  font-stretch: 70%;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+}
+
+.metricCard[data-metric="segments"] .metricValue {
+  order: 2;
+  font-family: var(--sk-font-num);
+  font-stretch: 70%;
+  font-size: var(--sk-text-lg);
+  font-weight: 500;
+}
+
+.metricState {
+  order: 3;
+  color: var(--sk-color-text-muted);
+  font-size: var(--sk-text-sm);
+}
+
+.scaleRow {
+  order: 4;
+  display: block;
+  flex-basis: 100%;
+  height: 8px;
+  margin: var(--sk-space-2) 0 2px;
+  border: var(--sk-hairline) solid var(--sk-color-hairline-strong);
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 calc(2% - 1px),
+      var(--sk-color-hairline) calc(2% - 1px) 2%
+    ),
+    linear-gradient(
+      90deg,
+      var(--sk-color-rule) 0 calc(var(--sk-scale-filled, 0) * 2%),
+      transparent calc(var(--sk-scale-filled, 0) * 2%)
+    );
+}
+
+/* biome-ignore-start lint/style/noDescendingSpecificity: Exhibition Timetable ruled journey rows */
+.disclosure {
+  padding: 0;
+  border-left: 0;
+  background: none;
+}
+
+.disclosure::before {
+  margin-right: 0.35em;
+  content: "※";
+}
+
+.dateStamp {
+  padding-bottom: 2px;
+  border-bottom: var(--sk-hairline) solid var(--sk-color-rule);
+  color: var(--sk-color-text);
+  font-family: var(--sk-font-num);
+  font-stretch: 70%;
+  font-weight: 700;
+}
+
+.dateItems {
+  gap: 0;
+}
+
+.rideCard {
+  padding: var(--sk-space-2) 0 var(--sk-space-2) var(--sk-space-3);
+  border: 0;
+  border-bottom: var(--sk-hairline) solid var(--sk-color-hairline);
+  border-left: var(--sk-strip) solid transparent;
+  background: transparent;
+}
+
+.rideCardSelected {
+  border-left-color: var(--sk-color-seal);
+  box-shadow: none;
+  background: var(--sk-color-accent-soft);
+}
+
+.input {
+  border: 0;
+  border-bottom: var(--sk-hairline) solid var(--sk-color-rule);
+  background: var(--sk-color-surface-sunken);
+}
+/* biome-ignore-end lint/style/noDescendingSpecificity: end of Exhibition Timetable ruled journey rows */

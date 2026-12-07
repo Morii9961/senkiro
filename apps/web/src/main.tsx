@@ -4,6 +4,10 @@
 // Exit Gate 0 E2E run) and no base.css (8px body margin, content-box, no focus ring).
 import '@senkiro/ui-kit/tokens.css';
 import '@senkiro/ui-kit/base.css';
+// Self-hosted OFL-1.1 faces (Exhibition Timetable): Hanken Grotesk + Archivo Variable for
+// Latin and numerals in the entry CSS; CJK faces load lazily via fonts-cjk.ts.
+import '@fontsource-variable/hanken-grotesk/wght.css';
+import '@fontsource-variable/archivo/wdth.css';
 import { RouterProvider } from '@tanstack/react-router';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
@@ -15,6 +19,8 @@ const container = document.getElementById('root');
 if (container === null) {
   throw new Error('SENKIRO: #root element missing from index.html');
 }
+
+void import('./fonts-cjk.ts');
 
 const router = createAppRouter();
 

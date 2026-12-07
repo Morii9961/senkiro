@@ -1,5 +1,11 @@
+/*
+ * 展台与展签: one label column pinned to the left edge, full height. The command dock is
+ * its head; the module panel continues it underneath at exactly the same width, so the
+ * whole column widens together (no 22rem → 46rem step).
+ */
 .shell {
-  --sk-dock-width: 22rem;
+  --sk-dock-width: 25rem;
+  --sk-column-wide: min(47.5rem, calc(100vw - 22.5rem));
   position: relative;
   min-height: 100dvh;
   background: var(--sk-color-canvas);
@@ -33,26 +39,25 @@
 }
 
 .modulePanel {
-  --sk-drawer-top: calc(var(--sk-dock-bottom) + var(--sk-space-3));
+  --sk-drawer-top: var(--sk-dock-bottom);
+  --sk-drawer-bottom: 0;
+  --sk-drawer-inset: 0;
   --sk-drawer-width: var(--sk-dock-width);
+  /* Inside a label, "accent" is ink; only `--sk-color-seal` is vermilion. */
+  --sk-color-accent: var(--sk-color-text);
+  --sk-color-accent-ink: var(--sk-color-text-inverse);
+  --sk-color-accent-soft: var(--sk-color-surface-sunken);
+  border-top: var(--sk-hairline) solid var(--sk-color-hairline);
 }
 
-/* Route compares itineraries side by side, so its panel is wider than the dock. */
-.shell[data-module="route"] .modulePanel,
-.shell[data-module="journey"] .modulePanel,
-.shell[data-journey-view="footprint"] .modulePanel,
-.shell[data-journey-view="museum"] .modulePanel {
-  --sk-drawer-width: min(46rem, calc(100vw - 2rem));
-}
-
-/* On wide screens, keep the route panel beside the prefilled guide. */
+/* On wide screens, keep the route column beside the prefilled guide. */
 @media (min-width: 88rem) {
   .shell[data-route-guide="open"] {
     --sk-route-guide-width: 66rem;
   }
 
-  .shell[data-route-guide="open"] .modulePanel {
-    --sk-drawer-width: min(46rem, calc(100vw - var(--sk-route-guide-width) - 3rem));
+  .shell[data-route-guide="open"]:has(.modulePanel) {
+    --sk-dock-width: min(47.5rem, calc(100vw - var(--sk-route-guide-width)));
   }
 
   .shell[data-route-guide="open"] [data-station-explorer] {
@@ -60,25 +65,38 @@
   }
 }
 
+/* MapLibre's attribution sits just right of the column, never under it. */
+.shell :global(.maplibregl-ctrl-bottom-left) {
+  left: var(--sk-dock-width);
+  transition: left var(--sk-duration-base) var(--sk-ease-out);
+}
+
 @media (max-width: 767px) {
+  .modulePanel {
+    border-top: 0;
+  }
+
   .shell[data-module="route"] .modulePanel {
-    --sk-sheet-max-height: min(72dvh, calc(100dvh - var(--sk-dock-bottom) - var(--sk-space-2)));
+    --sk-sheet-max-height: min(72dvh, calc(100dvh - var(--sk-dock-bottom)));
+  }
+
+  .shell :global(.maplibregl-ctrl-bottom-left) {
+    left: 0;
+  }
+
+  /* Phone: the attribution sits above the hub quick entry instead of under it. */
+  .shell[data-hub-entry="visible"] :global(.maplibregl-ctrl-bottom-left) {
+    bottom: var(--sk-hub-entry-height);
   }
 }
 
-/*
- * Phase 1 follow-up §5.8-4: the map's bottom-left attribution sits above the hub quick
- * entry card instead of running underneath it.
- */
-.shell[data-hub-entry="visible"] :global(.maplibregl-ctrl-bottom-left) {
-  bottom: calc(var(--sk-hub-entry-height) + var(--sk-space-4));
-}
-
+/* The label's first line: module code, then the module's plain-language name. */
 .eyebrow {
   display: inline-flex;
-  align-items: center;
+  align-items: baseline;
   gap: var(--sk-space-2);
-  color: var(--sk-color-text-subtle);
+  color: var(--sk-color-text-muted);
   font-size: var(--sk-text-xs);
-  font-weight: 600;
+  font-weight: 500;
+  letter-spacing: 0.04em;
 }

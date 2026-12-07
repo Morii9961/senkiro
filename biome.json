@@ -17,6 +17,7 @@
       "!labs",
       "!worktrees",
       "!docs",
+      "!tools/shot.mjs",
       "!pnpm-lock.yaml",
       "!**/*.md"
     ]

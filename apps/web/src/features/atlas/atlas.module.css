@@ -358,7 +358,7 @@
   min-height: var(--sk-control-height);
   padding: 0 var(--sk-space-2);
   border: var(--sk-hairline) solid var(--sk-color-hairline-strong);
-  border-radius: 999px;
+  border-radius: 0;
   background: var(--sk-color-surface-raised);
   font-size: var(--sk-text-xs);
   cursor: pointer;
@@ -695,4 +695,12 @@
 .operatorSwatch {
   font-size: 0.75rem;
   line-height: 1;
+}
+
+/* ── Phase 3.5 · 展台与展签 ─────────────────────────────────────────────────────── */
+
+/* The entry's one primary action carries the seal. */
+.primaryButton {
+  background: var(--sk-color-seal);
+  color: var(--sk-color-seal-ink);
 }

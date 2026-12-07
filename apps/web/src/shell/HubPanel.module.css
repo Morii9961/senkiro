@@ -1,30 +1,36 @@
+/* The right-hand hub drawer: full height, flush to the right edge, same label language. */
 .panel {
-  --sk-drawer-width: min(32rem, calc(100vw - var(--sk-dock-width, 22rem) - 3rem));
+  --sk-drawer-width: min(32rem, calc(100vw - var(--sk-dock-width, 25rem)));
 }
 
 .panelWide {
   --sk-drawer-width: var(
     --sk-route-guide-width,
-    min(56rem, calc(100vw - var(--sk-dock-width, 22rem) - 3rem))
+    min(56rem, calc(100vw - var(--sk-dock-width, 25rem)))
   );
 }
 
 .eyebrow {
   color: var(--sk-color-text-subtle);
   font-size: var(--sk-text-2xs);
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: var(--sk-tracking-sign);
 }
 
+/* Status: one quiet line under the label, not a dashed box. */
 .status {
-  display: inline-block;
-  margin: 0 0 var(--sk-space-3);
-  padding: 2px var(--sk-space-2);
-  border: var(--sk-hairline) dashed var(--sk-color-unknown-border);
-  border-radius: var(--sk-radius-sm);
-  color: var(--sk-color-unknown);
+  margin: calc(var(--sk-space-2) * -1) 0 var(--sk-space-4);
+  color: var(--sk-color-text-muted);
   font-size: var(--sk-text-xs);
-  font-weight: 600;
+}
+
+.status[data-status="phase-1-placeholder"] {
+  color: var(--sk-color-unknown);
+}
+
+.status::before {
+  content: "— ";
+  color: var(--sk-color-text-subtle);
 }
 
 .stage {
@@ -32,7 +38,6 @@
   place-items: center;
   min-height: 16rem;
   border: var(--sk-hairline) solid var(--sk-color-hairline);
-  border-radius: var(--sk-radius-md);
   background:
     linear-gradient(var(--sk-color-grid-minor) 1px, transparent 1px) 0 0 / 24px 24px,
     linear-gradient(90deg, var(--sk-color-grid-minor) 1px, transparent 1px) 0 0 / 24px 24px,
@@ -41,9 +46,10 @@
 
 .stageMounted {
   min-width: 0;
+  margin: 0 calc(var(--sk-column-pad) * -1);
   overflow: hidden;
-  border: var(--sk-hairline) solid var(--sk-color-hairline);
-  border-radius: var(--sk-radius-md);
+  border-top: var(--sk-hairline) solid var(--sk-color-hairline);
+  border-bottom: var(--sk-hairline) solid var(--sk-color-hairline);
 }
 
 .placeholder {
@@ -56,7 +62,20 @@
 }
 
 @media (max-width: 767px) {
+  .panel,
+  .panelWide {
+    --sk-sheet-max-height: 84dvh;
+  }
+
+  .status {
+    margin: 0 0 var(--sk-space-2);
+  }
+
   .stage {
     min-height: 12rem;
+  }
+
+  .stageMounted {
+    margin: 0 calc(var(--sk-space-4) * -1);
   }
 }

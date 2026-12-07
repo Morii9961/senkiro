@@ -1,5 +1,6 @@
 import type { JourneySnapshot, Locale } from '@senkiro/contracts';
 import { formatTemplate } from '@senkiro/ui-kit';
+import type { CSSProperties } from 'react';
 import styles from './journey.module.css';
 import { JOURNEY_MESSAGES } from './journey-messages.ts';
 
@@ -10,6 +11,17 @@ export interface JourneyMetricsBarProps {
 
 function formatPct(ratio: number): string {
   return `${(ratio * 100).toFixed(1)}%`;
+}
+
+function ScaleRow({ ratio }: { ratio: number }) {
+  const filled = Math.max(0, Math.min(50, Math.round(ratio * 50)));
+  return (
+    <span
+      className={styles.scaleRow}
+      aria-hidden="true"
+      style={{ '--sk-scale-filled': filled } as CSSProperties}
+    />
+  );
 }
 
 export function JourneyMetricsBar({ snapshot, lang }: JourneyMetricsBarProps) {
@@ -24,8 +36,13 @@ export function JourneyMetricsBar({ snapshot, lang }: JourneyMetricsBarProps) {
           <strong className={styles.metricValue}>
             {coverage.riddenSegments} / {coverage.totalSegments}
           </strong>
+          <ScaleRow ratio={coverage.segmentRatio} />
           <span className={styles.metricSub}>
-            {formatPct(coverage.segmentRatio)} · {coverage.isComplete ? m.complete : m.incomplete}
+            <span className={styles.metricPct}>{formatPct(coverage.segmentRatio)}</span>
+            <span className={styles.metricState}>
+              {' · '}
+              {coverage.isComplete ? m.complete : m.incomplete}
+            </span>
           </span>
         </div>
 
@@ -40,6 +57,7 @@ export function JourneyMetricsBar({ snapshot, lang }: JourneyMetricsBarProps) {
               {coverage.knownRiddenKm.toFixed(1)} / {coverage.knownTotalKm.toFixed(1)} km
             </strong>
           )}
+          {coverage.knownKmRatio === null ? null : <ScaleRow ratio={coverage.knownKmRatio} />}
           <span className={styles.metricSub}>
             {coverage.knownKmRatio === null ? '—' : formatPct(coverage.knownKmRatio)}
             {coverage.unknownKmSegments > 0

@@ -30,5 +30,9 @@ export default defineConfig({
     // limit cannot catch a shell regression on its own; tests/e2e/bundle.spec.ts asserts that
     // the entry chunk holds neither engine nor atlas data and stays inside its gzip budget.
     chunkSizeWarningLimit: 1800,
+    // Phase 3.5 fonts: never base64-inline the small unicode-range font slices into the
+    // entry CSS (hundreds of @font-face rules would otherwise inflate it ~25×); each slice
+    // stays a separate file that the browser fetches only when a page uses its glyphs.
+    assetsInlineLimit: (file) => (/\.woff2?$/.test(file) ? false : undefined),
   },
 });

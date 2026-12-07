@@ -1,9 +1,11 @@
+/* Foot of the label column: three hubs as a row of exhibit names. */
 .anchor {
   position: fixed;
-  bottom: var(--sk-space-4);
-  left: var(--sk-space-4);
+  bottom: 0;
+  left: 0;
   z-index: var(--sk-z-float);
-  width: var(--sk-dock-width, 22rem);
+  width: var(--sk-dock-width, 25rem);
+  border-right: var(--sk-hairline) solid var(--sk-color-rule);
 }
 
 .card {
@@ -13,10 +15,13 @@
 .list {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: var(--sk-space-2);
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+.list > li + li {
+  border-left: var(--sk-hairline) solid var(--sk-color-hairline);
 }
 
 .hub {
@@ -24,33 +29,31 @@
   gap: 2px;
   width: 100%;
   height: 100%;
-  padding: var(--sk-space-2);
-  border: var(--sk-hairline) solid var(--sk-color-hairline-strong);
-  border-top: 3px solid var(--sk-color-hairline-strong);
-  border-radius: var(--sk-radius-sm);
-  background: var(--sk-color-surface-raised);
+  padding: var(--sk-space-1) var(--sk-space-3) var(--sk-space-1);
+  border: 0;
+  border-top: 2px solid transparent;
+  background: transparent;
   text-align: left;
   cursor: pointer;
 }
 
+.name {
+  font-family: var(--sk-font-serif);
+  font-size: var(--sk-text-lg);
+  font-weight: 600;
+  line-height: var(--sk-leading-tight);
+}
+
 .hub:hover {
-  border-color: var(--sk-color-accent);
+  border-top-color: var(--sk-color-hairline-strong);
 }
 
 .hub[data-active="true"] {
-  border-top-color: var(--sk-color-accent);
-  background: var(--sk-color-accent-soft);
+  border-top-color: var(--sk-color-rule);
 }
 
-.hub[data-status="phase-1-placeholder"] {
-  border-style: dashed;
-  border-top-style: solid;
-}
-
-.name {
-  font-size: var(--sk-text-lg);
-  font-weight: 800;
-  line-height: var(--sk-leading-tight);
+.hub[data-status="phase-1-placeholder"] .name {
+  color: var(--sk-color-text-muted);
 }
 
 .region,
@@ -64,12 +67,15 @@
   color: var(--sk-color-text-muted);
 }
 
+.list > li:first-child .hub {
+  padding-left: 0;
+}
+
 @media (max-width: 767px) {
   .anchor {
-    right: var(--sk-space-3);
-    bottom: var(--sk-space-3);
-    left: var(--sk-space-3);
+    right: 0;
     width: auto;
+    border-right: 0;
   }
 
   .card header {

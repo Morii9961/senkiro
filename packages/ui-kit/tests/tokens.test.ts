@@ -9,9 +9,9 @@ function colorTokenNames(css: string | undefined): string[] {
 }
 
 describe('design tokens', () => {
-  it('ships the graphite dark palette and a light theme', () => {
-    expect(tokens).toContain('--sk-color-canvas: #181c22;');
-    expect(tokens).toContain('--sk-color-surface: #262b33;');
+  it('ships the D3b tetsukon dark palette and timetable-paper light theme', () => {
+    expect(tokens).toContain('--sk-color-canvas: #101216;');
+    expect(tokens).toContain('--sk-color-surface: #171a20;');
     expect(tokens).toMatch(/\[data-theme="light"\]\s*\{/);
   });
 

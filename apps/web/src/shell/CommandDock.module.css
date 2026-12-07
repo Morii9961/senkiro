@@ -1,49 +1,49 @@
+/* Head of the label column: flush to the top-left corner, no radius, no shadow. */
 .dock {
   position: fixed;
-  top: var(--sk-space-4);
-  left: var(--sk-space-4);
+  top: 0;
+  left: 0;
   z-index: var(--sk-z-float);
-  width: var(--sk-dock-width, 22rem);
-  border: var(--sk-hairline) solid var(--sk-color-hairline-strong);
-  border-radius: var(--sk-radius-lg);
+  width: var(--sk-dock-width, 25rem);
+  border-right: var(--sk-hairline) solid var(--sk-color-rule);
   background: var(--sk-color-surface);
-  box-shadow: var(--sk-shadow-float);
-  overflow: hidden;
+  container: dock / inline-size;
+  transition: width var(--sk-duration-base) var(--sk-ease-out);
 }
 
-/* Station-sign band: dark board, white wordmark, vermilion strip below. */
+/* Brand line: thin wide wordmark, kana as the second voice, settings as plain text. */
 .sign {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   justify-content: space-between;
   gap: var(--sk-space-2);
-  padding: var(--sk-space-2) var(--sk-space-2) var(--sk-space-2) var(--sk-space-4);
-  background: var(--sk-color-sign);
-  color: var(--sk-color-sign-text);
+  padding: var(--sk-space-5) var(--sk-column-pad) 0;
+  color: var(--sk-color-text);
 }
 
 .signStrip {
-  display: block;
-  height: 3px;
-  background: var(--sk-color-accent);
+  display: none;
 }
 
 .brand {
   display: flex;
   align-items: baseline;
-  gap: var(--sk-space-2);
+  gap: var(--sk-space-3);
   margin: 0;
 }
 
 .wordmark {
   font-size: var(--sk-text-lg);
-  font-weight: 800;
-  letter-spacing: var(--sk-tracking-sign);
+  font-weight: 300;
+  letter-spacing: 0.32em;
+  line-height: 1;
 }
 
 .kana {
+  color: var(--sk-color-text-muted);
   font-size: var(--sk-text-xs);
-  opacity: 0.72;
+  font-weight: 300;
+  letter-spacing: 0.2em;
 }
 
 .prefsButton {
@@ -51,60 +51,68 @@
   align-items: center;
   gap: var(--sk-space-1);
   min-height: var(--sk-control-height);
+  margin-right: calc(var(--sk-space-2) * -1);
   padding: 0 var(--sk-space-2);
-  border: var(--sk-hairline) solid rgb(255 255 255 / 0.22);
-  border-radius: var(--sk-radius-sm);
+  border: 0;
   background: transparent;
-  color: inherit;
+  color: var(--sk-color-text-muted);
   font-size: var(--sk-text-xs);
   cursor: pointer;
 }
 
+.prefsButton:hover,
 .prefsButton[aria-expanded="true"] {
-  background: rgb(255 255 255 / 0.12);
+  color: var(--sk-color-text);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.35em;
 }
 
 .body {
   display: grid;
   gap: var(--sk-space-3);
-  padding: var(--sk-space-3);
+  padding: var(--sk-space-4) var(--sk-column-pad) var(--sk-space-3);
 }
 
+/* Origin / destination: two ruled lines, like the「区間」lines of a museum label. */
 .searchEntry {
   display: grid;
-  gap: 2px;
   width: 100%;
-  padding: var(--sk-space-2) var(--sk-space-3);
-  border: var(--sk-hairline) solid var(--sk-color-hairline-strong);
-  border-radius: var(--sk-radius-md);
-  background: var(--sk-color-surface-sunken);
+  padding: 0;
+  border: 0;
+  border-top: var(--sk-hairline) solid var(--sk-color-hairline);
+  background: transparent;
   text-align: left;
   cursor: text;
 }
 
-.searchEntry:hover {
-  border-color: var(--sk-color-accent);
-}
-
 .searchRow {
   display: flex;
-  align-items: center;
-  gap: var(--sk-space-2);
-  min-height: 1.6rem;
-  font-size: var(--sk-text-sm);
+  align-items: baseline;
+  gap: var(--sk-space-3);
+  min-height: 2rem;
+  padding-top: var(--sk-space-1);
+  border-bottom: var(--sk-hairline) solid var(--sk-color-hairline);
+  font-size: var(--sk-text-md);
+}
+
+.searchEntry:hover .searchRow {
+  border-bottom-color: var(--sk-color-hairline-strong);
 }
 
 .searchDot {
   flex: none;
-  width: 0.55rem;
-  height: 0.55rem;
+  align-self: center;
+  width: 0.45rem;
+  height: 0.45rem;
+  border: 1.5px solid var(--sk-color-text-muted);
   border-radius: 50%;
-  border: 2px solid var(--sk-color-text-muted);
 }
 
 .searchDot[data-end="to"] {
-  border-color: var(--sk-color-accent);
-  background: var(--sk-color-accent);
+  border-color: var(--sk-color-text);
+  border-radius: 0;
+  background: var(--sk-color-text);
 }
 
 .searchKey {
@@ -112,10 +120,11 @@
   min-width: 2.5em;
   color: var(--sk-color-text-subtle);
   font-size: var(--sk-text-xs);
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .searchValue {
+  font-family: var(--sk-font-serif);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -125,36 +134,37 @@
   color: var(--sk-color-text-subtle);
 }
 
+/* Modules are a line of words; the current one is underlined by the vermilion seal. */
 .nav {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--sk-space-1);
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sk-space-2);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .navLink {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 3px;
-  padding: var(--sk-space-2) 2px;
-  border-radius: var(--sk-radius-md);
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.3em;
+  padding: var(--sk-space-1) 0 calc(var(--sk-space-1) + 2px);
+  border-bottom: 2px solid transparent;
   color: var(--sk-color-text-muted);
-  font-size: var(--sk-text-2xs);
-  font-weight: 600;
+  font-size: var(--sk-text-sm);
+  font-weight: 400;
   text-decoration: none;
 }
 
 .navLink:hover {
-  background: var(--sk-color-surface-raised);
   color: var(--sk-color-text);
+  border-bottom-color: var(--sk-color-hairline-strong);
 }
 
 .navLink[data-active="true"] {
-  background: var(--sk-color-accent-soft);
+  border-bottom-color: var(--sk-color-seal);
   color: var(--sk-color-text);
+  font-weight: 600;
 }
 
 .navText {
@@ -195,28 +205,78 @@
   color: var(--sk-color-text);
 }
 
+/*
+ * Wide column (Route, Journey, footprint, museum): the head folds into fewer lines so the
+ * label below gets the height — origin and destination side by side, modules and region
+ * on one line.
+ */
+@container dock (min-width: 36rem) {
+  .body {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: var(--sk-space-8);
+  }
+
+  .searchEntry,
+  .prefs {
+    grid-column: 1 / -1;
+  }
+
+  .searchEntry {
+    grid-template-columns: 1fr 1fr;
+    column-gap: var(--sk-space-6);
+  }
+
+  .nav {
+    justify-content: flex-start;
+    gap: var(--sk-space-5);
+  }
+}
+
 @media (max-width: 767px) {
   .dock[data-layout="page"] {
     position: static;
   }
 
   .dock {
-    top: var(--sk-space-3);
-    right: var(--sk-space-3);
-    left: var(--sk-space-3);
+    right: 0;
     width: auto;
+    border-right: 0;
+    border-bottom: var(--sk-hairline) solid var(--sk-color-rule);
+  }
+
+  .sign {
+    padding: var(--sk-space-3) var(--sk-space-5) 0;
   }
 
   .prefsLabel {
     display: none;
   }
 
+  .prefsButton {
+    min-width: var(--sk-touch-target);
+    min-height: var(--sk-touch-target);
+    justify-content: center;
+  }
+
   .body {
     gap: var(--sk-space-2);
-    padding: var(--sk-space-2);
+    padding: var(--sk-space-1) var(--sk-space-5) var(--sk-space-2);
+  }
+
+  .searchRow {
+    min-height: 2rem;
+    padding-top: var(--sk-space-1);
+  }
+
+  .nav {
+    justify-content: flex-start;
+    gap: var(--sk-space-4);
+    overflow-x: auto;
+    scrollbar-width: none;
   }
 
   .navLink {
     min-height: var(--sk-touch-target);
+    align-items: center;
   }
 }

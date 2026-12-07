@@ -157,7 +157,7 @@
 
 .swatchMuniNull {
   height: 10px;
-  border-radius: 999px;
+  border-radius: 0;
   border: 2px dashed var(--sk-color-synthetic, #8a5a00);
 }
 

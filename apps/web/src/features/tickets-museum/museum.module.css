@@ -202,7 +202,7 @@
   display: inline-flex;
   align-items: center;
   padding: 2px var(--sk-space-2);
-  border-radius: 999px;
+  border-radius: 0;
   font-size: var(--sk-text-2xs);
   font-weight: 700;
 }
