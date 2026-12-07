@@ -15,6 +15,7 @@ import { type FormEvent, useEffect, useId, useMemo, useState } from 'react';
 import { useAppSearch, useMessages, useUpdateSearch } from '../../app/hooks.ts';
 import { useShellSlots } from '../../slots/slots.tsx';
 import { FareTree, formatYen } from '../route/FareTree.tsx';
+import { Figures } from '../route/ItineraryCard.tsx';
 import { PlacePicker } from '../route/PlacePicker.tsx';
 import styles from '../route/route.module.css';
 import { isRouteServiceError } from '../route/route-errors.ts';
@@ -228,7 +229,7 @@ function QuoteResult({ quote }: { quote: FareQuote }) {
         {quote.status === 'OK' ? (
           <p className={styles.fareLine} data-fare-state="priced">
             <span className={styles.fareTotal} data-fare-total={quote.totalAmountYen}>
-              {formatYen(quote.totalAmountYen, lang, copy)}
+              <Figures text={formatYen(quote.totalAmountYen, lang, copy)} />
             </span>
           </p>
         ) : (

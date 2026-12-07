@@ -20,8 +20,9 @@ export function JourneyModule() {
         <WebJourneyViews />
       </Suspense>
       {view !== 'vehicles' ? (
-        <section className={styles.section}>
-          <h3 className={styles.heading}>{m.profile.localDb}</h3>
+        // Phase 3.5: diagnostics no longer sit in the main Journey view; folded by default.
+        <details className={styles.about} data-diagnostics="">
+          <summary className={styles.aboutSummary}>{m.profile.localDb}</summary>
           <div className={styles.slot} data-slot="local-db-status-probe">
             {LocalDbStatusProbe === undefined ? (
               m.slots.localDbPending
@@ -31,7 +32,7 @@ export function JourneyModule() {
               </SlotBoundary>
             )}
           </div>
-        </section>
+        </details>
       ) : null}
     </div>
   );

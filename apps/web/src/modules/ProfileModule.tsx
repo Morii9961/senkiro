@@ -33,8 +33,9 @@ export function ProfileModule() {
         <h3 className={styles.heading}>{m.profile.dataSovereignty}</h3>
         <p className={styles.lead}>{m.profile.dataSovereigntyBody}</p>
       </section>
-      <section className={styles.section}>
-        <h3 className={styles.heading}>{m.profile.localDb}</h3>
+      {/* Phase 3.5: storage diagnostics are folded by default. */}
+      <details className={styles.about} data-diagnostics="">
+        <summary className={styles.aboutSummary}>{m.profile.localDb}</summary>
         <div className={styles.slot} data-slot="local-db-status-probe">
           {LocalDbStatusProbe === undefined ? (
             m.slots.localDbPending
@@ -44,7 +45,7 @@ export function ProfileModule() {
             </SlotBoundary>
           )}
         </div>
-      </section>
+      </details>
       <p className={styles.notice}>{m.brand.notOfficial}</p>
     </div>
   );

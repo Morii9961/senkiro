@@ -1,10 +1,14 @@
+/*
+ * A row of words on a hairline. The chosen word is ink at 600 with a 2px underline — the
+ * same language as the module navigation.
+ */
 .root {
   display: inline-flex;
-  padding: 2px;
-  gap: 2px;
-  border: var(--sk-hairline) solid var(--sk-color-hairline-strong);
-  border-radius: var(--sk-radius-md);
-  background: var(--sk-color-surface-sunken);
+  gap: var(--sk-space-4);
+  padding: 0;
+  border: 0;
+  border-bottom: var(--sk-hairline) solid var(--sk-color-hairline);
+  background: transparent;
 }
 
 .item {
@@ -14,39 +18,29 @@
   justify-content: center;
   gap: var(--sk-space-1);
   min-height: var(--sk-control-height);
-  padding: 0 var(--sk-space-3);
+  margin-bottom: -1px;
+  padding: 0;
   border: 0;
-  border-radius: calc(var(--sk-radius-md) - 2px);
+  border-bottom: 2px solid transparent;
   background: transparent;
   color: var(--sk-color-text-muted);
-  font-weight: 600;
+  font-weight: 400;
   white-space: nowrap;
   cursor: pointer;
   transition:
-    background var(--sk-duration-fast) var(--sk-ease-out),
+    border-color var(--sk-duration-fast) var(--sk-ease-out),
     color var(--sk-duration-fast) var(--sk-ease-out);
 }
 
 .item:hover {
   color: var(--sk-color-text);
+  border-bottom-color: var(--sk-color-hairline-strong);
 }
 
 .item[data-state="on"] {
-  background: var(--sk-color-surface-raised);
+  border-bottom-color: var(--sk-color-rule);
   color: var(--sk-color-text);
-  box-shadow: 0 0 0 var(--sk-hairline) var(--sk-color-hairline-strong);
-}
-
-/* Active marker: a short vermilion underline, like a platform-edge stripe. */
-.item[data-state="on"]::after {
-  content: "";
-  position: absolute;
-  left: 30%;
-  right: 30%;
-  bottom: 2px;
-  height: 2px;
-  border-radius: 1px;
-  background: var(--sk-color-accent);
+  font-weight: 600;
 }
 
 .item:disabled {
@@ -56,7 +50,6 @@
 
 .sm .item {
   min-height: 1.75rem;
-  padding: 0 var(--sk-space-2);
   font-size: var(--sk-text-xs);
 }
 
@@ -76,5 +69,5 @@
 }
 
 .block .item {
-  flex: 1 1 0;
+  flex: 0 1 auto;
 }

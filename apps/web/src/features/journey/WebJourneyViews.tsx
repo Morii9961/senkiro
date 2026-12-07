@@ -178,7 +178,10 @@ function JourneyDataViews({ session }: { session: WebJourneySession }) {
       ) : null}
       {view === 'footprint' ? (
         <>
-          <div className={styles.actions}>
+          <div className={styles.tabs}>
+            <span className={styles.tabCurrent} aria-current="true">
+              {copy.footprint}
+            </span>
             <button
               type="button"
               className={styles.button}
@@ -208,13 +211,18 @@ function JourneyDataViews({ session }: { session: WebJourneySession }) {
         </>
       ) : view === 'vehicles' ? (
         <>
-          <button
-            type="button"
-            className={styles.button}
-            onClick={() => update({ view: undefined })}
-          >
-            {copy.journey}
-          </button>
+          <div className={styles.tabs}>
+            <button
+              type="button"
+              className={styles.tab}
+              onClick={() => update({ view: undefined })}
+            >
+              {copy.journey}
+            </button>
+            <span className={styles.tabCurrent} aria-current="true">
+              {copy.vehicles}
+            </span>
+          </div>
           <VehicleGallery
             catalog={ROLLING_STOCK_CATALOG}
             snapshot={snapshot}
@@ -230,7 +238,10 @@ function JourneyDataViews({ session }: { session: WebJourneySession }) {
         </>
       ) : (
         <>
-          <div className={styles.actions}>
+          <div className={styles.tabs}>
+            <span className={styles.tabCurrent} aria-current="true">
+              {copy.journey}
+            </span>
             <button type="button" className={styles.button} onClick={openFootprint}>
               {copy.footprint}
             </button>

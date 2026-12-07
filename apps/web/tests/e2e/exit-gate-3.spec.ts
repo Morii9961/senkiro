@@ -204,6 +204,8 @@ test('real SQLite restores actual JSON CSV and SQLite downloads and protects the
       metric(page, key).textContent(),
     ),
   );
+  // Phase 3.5: storage diagnostics are folded by default in Journey.
+  await page.locator('details[data-diagnostics] > summary').click();
   const probe = page.locator('[data-local-db-probe="ready"]');
   await expect(probe).toHaveAttribute('data-persistence-mode', 'opfs-sahpool');
   await probe.locator('[data-probe-action="write"]').click();

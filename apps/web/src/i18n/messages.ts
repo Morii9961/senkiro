@@ -210,8 +210,7 @@ const zhCN: Messages = {
     languageLabel: '语言',
     themeLabel: '主题',
     mapLabel: '铁道地图底板',
-    phaseNotice:
-      'Phase 2：已接入关西路线规划和部分票价。所需时间按公布的标准时分及已核实的班距估算，暂无逐班时刻和实时运行信息。',
+    phaseNotice: '非官方资料 · 所需时间按公布的标准时分估算，不含实时运行 · 数据出处见各条目',
   },
   modules: {
     atlas: {
@@ -272,7 +271,7 @@ const zhCN: Messages = {
       unconnected: 'Atlas 线网数据源尚未接入（Wave 2 接线），当前仅显示经纬网格。',
       unavailable: '{region}暂无已发布的线网数据，仅显示经纬网格。',
       loading: '正在加载{region}线网数据…',
-      ready: 'MapLibre 矢量线网已加载',
+      ready: '线网已就绪',
       noWebgl: '此浏览器无法使用 WebGL，矢量地图未启动；仍可在 Atlas 面板检索线路与车站。',
       error: '线网地图加载失败：{error}。未显示任何替代数据。',
     },
@@ -449,7 +448,7 @@ const ja: Messages = {
     themeLabel: 'テーマ',
     mapLabel: '鉄道マップ',
     phaseNotice:
-      'Phase 2：関西の経路検索と一部の運賃に対応。所要時間は公表された標準所要時間と確認済みの運転間隔から推定します。列車ごとの時刻やリアルタイムの運行情報には対応していません。',
+      '非公式の資料 · 所要時間は公表の標準時分による推定で、リアルタイムの運行は含みません · 出典は各項目に記載',
   },
   modules: {
     atlas: {
@@ -513,7 +512,7 @@ const ja: Messages = {
       unavailable:
         '{region}の路線データはまだ公開されていません。経緯度グリッドのみ表示しています。',
       loading: '{region}の路線データを読み込み中…',
-      ready: 'MapLibre ベクター路線図を読み込みました',
+      ready: '路線網 準備完了',
       noWebgl:
         'このブラウザでは WebGL が使えないため、ベクター地図は起動していません。Atlas パネルから路線や駅は検索できます。',
       error: '路線図を読み込めませんでした：{error}。代わりのデータは表示していません。',
@@ -711,7 +710,7 @@ const en: Messages = {
     themeLabel: 'Theme',
     mapLabel: 'Railway map canvas',
     phaseNotice:
-      'Phase 2: Kansai route planning and selected fares are available. Journey times are estimated from published standard travel times and verified service intervals. No individual train times or live service updates are available.',
+      'Unofficial reference · Journey times are estimates from published standard times, not live running · Sources are listed with each entry',
   },
   modules: {
     atlas: {
@@ -781,7 +780,7 @@ const en: Messages = {
         'The Atlas line-network source is not connected yet (wired in Wave 2); only the latitude/longitude grid is shown.',
       unavailable: 'No line-network data is published for {region} yet; only the grid is shown.',
       loading: 'Loading the {region} line network…',
-      ready: 'MapLibre vector line network loaded',
+      ready: 'Line network ready',
       noWebgl:
         'WebGL is not available in this browser, so the vector map did not start. Lines and stations can still be searched in the Atlas panel.',
       error: 'The line map failed to load: {error}. No substitute data is shown.',

@@ -18,6 +18,24 @@ import type { RouteCopy } from './route-messages.ts';
 import { stationName } from './route-places.ts';
 import { formatHeadway, headlineMinutes, rideLegs } from './route-query.ts';
 
+/** Sets numeric parts of a figure in the tunable display numeral face while preserving textContent. */
+export function Figures({ text }: { text: string }) {
+  return (
+    <>
+      {text.split(/([\d][\d,.]*)/).map((part, i) =>
+        /^\d/.test(part) ? (
+          // biome-ignore lint/suspicious/noArrayIndexKey: parts of one fixed string
+          <span key={i} className={styles.figure}>
+            {part}
+          </span>
+        ) : (
+          part
+        ),
+      )}
+    </>
+  );
+}
+
 export type FareView =
   | { status: 'ready'; fare: ItineraryFare | null }
   | { status: 'repricing' }
@@ -86,7 +104,7 @@ export function FareSummary({
     return (
       <p className={styles.fareLine} data-fare-state="priced">
         <span className={styles.fareTotal} data-fare-total={fare.totalAmountYen}>
-          {formatYen(fare.totalAmountYen, lang, copy)}
+          <Figures text={formatYen(fare.totalAmountYen, lang, copy)} />
         </span>
       </p>
     );
@@ -151,7 +169,9 @@ export function ItineraryCard({
       <header className={styles.cardHead}>
         <span className={styles.rank}>{rank}</span>
         <div className={styles.cardDuration}>
-          <strong data-duration="">{durationText(itinerary, copy)}</strong>
+          <strong data-duration="">
+            <Figures text={durationText(itinerary, copy)} />
+          </strong>
           <span className={styles.headway}>
             {lang === 'en'
               ? `(${headwayText(itinerary, copy)})`

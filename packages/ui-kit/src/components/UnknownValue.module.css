@@ -1,24 +1,35 @@
+/*
+ * Honesty stamp「未詳」: a square vermilion-outlined seal with the word always present.
+ * `unverified` and `pending` keep the same square but use ink, so the vermilion means
+ * only "this fact is unknown".
+ */
 .root {
   display: inline-flex;
   align-items: center;
   gap: var(--sk-space-1);
-  padding: 0 var(--sk-space-2) 0 var(--sk-space-1);
-  border: var(--sk-hairline) dashed var(--sk-color-unknown-border);
-  border-radius: var(--sk-radius-sm);
-  color: var(--sk-color-unknown);
+  padding: 0 var(--sk-space-2) 0 3px;
+  border: var(--sk-hairline) solid var(--sk-color-seal);
+  color: var(--sk-color-seal);
   font-size: var(--sk-text-xs);
+  font-weight: 500;
   line-height: 1.6;
   white-space: nowrap;
+}
+
+.root[data-honesty="unverified"],
+.root[data-honesty="pending"] {
+  border-color: var(--sk-color-unknown-border);
+  border-style: dashed;
+  color: var(--sk-color-unknown);
 }
 
 .mark {
   display: inline-grid;
   place-items: center;
-  width: 1.1em;
-  height: 1.1em;
-  border-radius: 50%;
+  width: 1.15em;
+  height: 1.15em;
   border: var(--sk-hairline) solid currentColor;
-  font-family: var(--sk-font-mono);
-  font-size: 0.85em;
+  font-size: 0.8em;
+  font-weight: 600;
   line-height: 1;
 }

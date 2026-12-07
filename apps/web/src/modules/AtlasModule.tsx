@@ -91,44 +91,50 @@ export function AtlasModule() {
           )}
         </>
       )}
-      <section className={styles.section}>
-        <h3 className={styles.heading}>{m.atlas.dataStatus}</h3>
-        <dl className={styles.facts}>
-          {counts.map(({ label, value }) => (
-            <Fragment key={label}>
-              <dt>{label}</dt>
-              <dd>
-                {value === undefined ? (
-                  <UnknownValue lang={lang} kind="pending" label={label} />
-                ) : (
-                  <span data-count={value}>{value}</span>
-                )}
-              </dd>
-            </Fragment>
-          ))}
-        </dl>
-        {state.status === 'unconnected' ? (
-          <p className={styles.notice}>{m.atlas.notConnected}</p>
-        ) : state.status === 'unavailable' ? (
-          <p className={styles.notice}>{m.atlas.unavailable}</p>
-        ) : state.status === 'loading' ? (
-          <p className={styles.notice} role="status">
-            {m.atlas.loading}
-          </p>
-        ) : state.status === 'error' ? (
-          <p className={styles.notice} role="alert">
-            {formatTemplate(m.atlas.loadError, { error: state.error })}
-          </p>
-        ) : null}
-      </section>
-      <section className={styles.section}>
-        <h3 className={styles.heading}>{m.honesty.title}</h3>
-        <ul className={styles.rules}>
-          {m.honesty.rules.map((rule) => (
-            <li key={rule}>{rule}</li>
-          ))}
-        </ul>
-      </section>
+      {state.status === 'unconnected' ? (
+        <p className={styles.notice}>{m.atlas.notConnected}</p>
+      ) : state.status === 'unavailable' ? (
+        <p className={styles.notice}>{m.atlas.unavailable}</p>
+      ) : state.status === 'loading' ? (
+        <p className={styles.notice} role="status">
+          {m.atlas.loading}
+        </p>
+      ) : state.status === 'error' ? (
+        <p className={styles.notice} role="alert">
+          {formatTemplate(m.atlas.loadError, { error: state.error })}
+        </p>
+      ) : null}
+      {/* Phase 3.5: the data counts and honesty rules stay, folded at the foot of the label. */}
+      <details className={styles.about}>
+        <summary className={styles.aboutSummary}>
+          {m.atlas.dataStatus} · {m.honesty.title}
+        </summary>
+        <section className={styles.section}>
+          <h3 className={styles.heading}>{m.atlas.dataStatus}</h3>
+          <dl className={styles.facts}>
+            {counts.map(({ label, value }) => (
+              <Fragment key={label}>
+                <dt>{label}</dt>
+                <dd>
+                  {value === undefined ? (
+                    <UnknownValue lang={lang} kind="pending" label={label} />
+                  ) : (
+                    <span data-count={value}>{value}</span>
+                  )}
+                </dd>
+              </Fragment>
+            ))}
+          </dl>
+        </section>
+        <section className={styles.section}>
+          <h3 className={styles.heading}>{m.honesty.title}</h3>
+          <ul className={styles.rules}>
+            {m.honesty.rules.map((rule) => (
+              <li key={rule}>{rule}</li>
+            ))}
+          </ul>
+        </section>
+      </details>
     </div>
   );
 }

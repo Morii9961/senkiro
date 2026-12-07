@@ -23,18 +23,36 @@ export function TicketsModule() {
   return (
     <div className={styles.stack}>
       {region === 'kansai' ? (
-        <div className={styles.actions}>
-          <button
-            type="button"
-            className={styles.button}
-            onClick={() => update({ view: museum ? undefined : 'museum' })}
-          >
-            {museum ? copy.fares : copy.museum}
-          </button>
+        // Phase 3.5: a text tab row. The current view is plain text (aria-current); the other
+        // view stays the same button as before, so names and behaviour are unchanged.
+        <div className={styles.tabs}>
           {museum ? (
             <button
               type="button"
-              className={styles.button}
+              className={styles.tab}
+              onClick={() => update({ view: undefined })}
+            >
+              {copy.fares}
+            </button>
+          ) : (
+            <span className={styles.tabCurrent} aria-current="true">
+              {copy.fares}
+            </span>
+          )}
+          {museum ? (
+            <span className={styles.tabCurrent} aria-current="true">
+              {copy.museum}
+            </span>
+          ) : (
+            <button type="button" className={styles.tab} onClick={() => update({ view: 'museum' })}>
+              {copy.museum}
+            </button>
+          )}
+          {museum ? (
+            <button
+              type="button"
+              className={styles.tab}
+              data-tab-link=""
               onClick={() => update({ module: 'atlas', view: 'footprint' })}
             >
               {copy.footprint}

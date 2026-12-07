@@ -162,6 +162,17 @@ export default function AtlasMapView({
     }
     map.touchZoomRotate.disableRotation();
     map.addControl(new maplibregl.AttributionControl({ compact: true }), 'bottom-left');
+    // MapLibre opens a compact attribution once on desktop widths, covering the lower map.
+    // Start it folded to its ⓘ button instead; the full credit text is unchanged and one
+    // click / Enter away.
+    const foldAttribution = () => {
+      const attribution = map.getContainer().querySelector('.maplibregl-ctrl-attrib');
+      if (attribution?.classList.contains('maplibregl-compact')) {
+        attribution.classList.remove('maplibregl-compact-show');
+        map.off('idle', foldAttribution);
+      }
+    };
+    map.on('idle', foldAttribution);
     mapRef.current = map;
     // E2E seam: only when a test opted in before the page loaded (Playwright
     // `addInitScript`) is the live map exposed, so it can be queried by geography
