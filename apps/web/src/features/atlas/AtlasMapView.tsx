@@ -21,7 +21,7 @@ import { type AtlasGeoJson, buildAtlasGeoJson } from './atlas-geojson.ts';
 import { type AtlasIndex, lineBounds } from './atlas-index.ts';
 import { ATLAS_EXTRA_MESSAGES } from './atlas-messages.ts';
 import { type AtlasHit, type AtlasPick, resolveHits } from './atlas-pick.ts';
-import type { AtlasMapStatus, AtlasPendingChoice } from './atlas-store.ts';
+import type { AtlasCamera, AtlasMapStatus, AtlasPendingChoice } from './atlas-store.ts';
 import {
   ATLAS_BASEMAP_SOURCE,
   ATLAS_CJK_FONT_FAMILIES,
@@ -32,6 +32,8 @@ import {
   BASEMAP_LAYER_IDS,
   buildAtlasStyle,
 } from './atlas-style.ts';
+
+export type { AtlasCamera };
 
 const BASEMAP_URLS: Readonly<Record<AppRegion, string>> = {
   kansai: kansaiBasemapUrl,
@@ -51,6 +53,8 @@ export interface AtlasMapViewProps {
   onPick: (pick: AtlasPick) => void;
   onChoose?: (choice: AtlasPendingChoice) => void;
   onClearChoice?: () => void;
+  initialCamera?: AtlasCamera | null;
+  onCameraChange?: (camera: AtlasCamera) => void;
 }
 
 const EMPTY_GEOJSON: AtlasGeoJson = {
@@ -99,6 +103,8 @@ export default function AtlasMapView({
   onPick,
   onChoose,
   onClearChoice,
+  initialCamera,
+  onCameraChange,
 }: AtlasMapViewProps) {
   const container = useRef<HTMLDivElement>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
@@ -107,8 +113,11 @@ export default function AtlasMapView({
   indexRef.current = index;
   const [keyboardFocused, setKeyboardFocused] = useState(false);
   const lastPointerDownRef = useRef(false);
-  const callbacks = useRef({ onStatus, onPick, onChoose, onClearChoice });
-  callbacks.current = { onStatus, onPick, onChoose, onClearChoice };
+  const callbacks = useRef({ onStatus, onPick, onChoose, onClearChoice, onCameraChange });
+  callbacks.current = { onStatus, onPick, onChoose, onClearChoice, onCameraChange };
+  const initialCameraRef = useRef(initialCamera ?? null);
+  const skipInitialSelectionRef = useRef(initialCameraRef.current !== null);
+  const suppressCameraReportRef = useRef(false);
 
   const source = useMemo<AtlasSource>(() => {
     if (bundle !== null && index !== null && bundle.pmtilesUrl !== '') {
@@ -171,13 +180,27 @@ export default function AtlasMapView({
     }
     ensurePmtilesProtocol();
     callbacks.current.onStatus('loading');
+    const startCamera = initialCameraRef.current;
+    skipInitialSelectionRef.current = startCamera !== null;
+    const initialView: Pick<
+      maplibregl.MapOptions,
+      'center' | 'zoom' | 'bounds' | 'fitBoundsOptions'
+    > =
+      startCamera !== null
+        ? {
+            center: [startCamera.center[0], startCamera.center[1]],
+            zoom: startCamera.zoom,
+          }
+        : {
+            bounds: regionBounds(initialRegion.current),
+            fitBoundsOptions: { padding: 32 },
+          };
     let map: maplibregl.Map;
     try {
       map = new maplibregl.Map({
         container: element,
         style: latestStyle.current,
-        bounds: regionBounds(initialRegion.current),
-        fitBoundsOptions: { padding: 32 },
+        ...initialView,
         minZoom: 5,
         maxZoom: 17,
         maxPitch: 0,
@@ -284,7 +307,21 @@ export default function AtlasMapView({
     map.on('mousemove', (event) => {
       map.getCanvas().style.cursor = layersAt(event.point).length > 0 ? 'pointer' : '';
     });
+    const reportCamera = () => {
+      if (suppressCameraReportRef.current) {
+        return;
+      }
+      const center = map.getCenter();
+      const zoom = map.getZoom();
+      if (Number.isFinite(center.lng) && Number.isFinite(center.lat) && Number.isFinite(zoom)) {
+        callbacks.current.onCameraChange?.({ center: [center.lng, center.lat], zoom });
+      }
+    };
+    map.on('moveend', reportCamera);
     return () => {
+      if (loaded.current) {
+        reportCamera();
+      }
       attribButton?.removeEventListener('click', onAttribClick);
       loaded.current = false;
       mapRef.current = null;
@@ -317,13 +354,26 @@ export default function AtlasMapView({
       return;
     }
     lastRegion.current = region;
-    mapRef.current?.fitBounds(regionBounds(region), { padding: 32, duration: 1200 });
+    const map = mapRef.current;
+    if (map === null) {
+      return;
+    }
+    if (map.isMoving?.() === true) {
+      suppressCameraReportRef.current = true;
+      map.stop?.();
+      suppressCameraReportRef.current = false;
+    }
+    map.fitBounds(regionBounds(region), { padding: 32, duration: 1200 });
   }, [region]);
 
   // Bring a URL selection into view (also restores the view from a shared link).
   useEffect(() => {
     const map = mapRef.current;
     if (map === null || index === null) {
+      return;
+    }
+    if (skipInitialSelectionRef.current) {
+      skipInitialSelectionRef.current = false;
       return;
     }
     const target =
