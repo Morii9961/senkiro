@@ -6,6 +6,7 @@
 import type { AppRegion, SkId } from '@senkiro/contracts';
 import { create } from 'zustand';
 import type { AtlasPick } from './atlas-pick.ts';
+import type { AtlasSelection } from './atlas-style.ts';
 
 /** `idle`: nothing to draw (no data source / no bundle for the region). */
 export type AtlasMapStatus = 'idle' | 'loading' | 'ready' | 'no-webgl' | 'error';
@@ -13,6 +14,29 @@ export type AtlasMapStatus = 'idle' | 'loading' | 'ready' | 'no-webgl' | 'error'
 export interface AtlasCamera {
   center: readonly [number, number];
   zoom: number;
+  /** Selection active when this camera was recorded (omitted or `{}` = nothing selected). */
+  selection?: AtlasSelection;
+}
+
+/** Return a clean `AtlasSelection` containing only defined IDs (empty `{}` when none). */
+export function normalizeAtlasSelection(selection?: AtlasSelection): AtlasSelection {
+  return {
+    ...(selection?.lineId === undefined ? {} : { lineId: selection.lineId }),
+    ...(selection?.stationId === undefined ? {} : { stationId: selection.stationId }),
+    ...(selection?.complexId === undefined ? {} : { complexId: selection.complexId }),
+  };
+}
+
+/** Whether two Atlas selections refer to the exact same object (including both empty). */
+export function sameAtlasSelection(
+  a: AtlasSelection | undefined,
+  b: AtlasSelection | undefined,
+): boolean {
+  return (
+    (a?.stationId ?? undefined) === (b?.stationId ?? undefined) &&
+    (a?.complexId ?? undefined) === (b?.complexId ?? undefined) &&
+    (a?.lineId ?? undefined) === (b?.lineId ?? undefined)
+  );
 }
 
 export interface AtlasPendingChoice {
@@ -30,7 +54,7 @@ export interface AtlasUiState {
   parentComplexId: SkId<'complex'> | null;
   /** Disambiguation candidate list when multiple hits sit under the pointer. */
   pendingChoice: AtlasPendingChoice | null;
-  /** Ephemeral camera per region (in memory only) so back-navigation restores zoom/center. */
+  /** Ephemeral camera and leaving selection per region (in memory only) so back-navigation restores zoom/center when returning to the same entity. */
   cameras: Readonly<Record<AppRegion, AtlasCamera | null>>;
   toggleOperator: (region: AppRegion, operatorId: string) => void;
   showOnly: (region: AppRegion, operatorIds: readonly string[], keep: string) => void;
