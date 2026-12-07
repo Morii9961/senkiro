@@ -11,6 +11,7 @@
  */
 import { expect, type Locator, type Page, type TestInfo, test } from '@playwright/test';
 import type { Map as MaplibreMap } from 'maplibre-gl';
+import { collectPageErrors } from './console-errors.ts';
 
 interface Collected {
   errors: string[];
@@ -21,15 +22,7 @@ interface Collected {
 const collected = new WeakMap<Page, Collected>();
 
 function watch(page: Page): Collected {
-  const state: Collected = { errors: [], requests: [], tiles: [] };
-  page.on('console', (message) => {
-    // Playwright's own Firefox automation layer ("juggler", a chrome:// script, not page
-    // code) logs NS_BINDING_ABORTED when a reload cancels an in-flight worker load.
-    if (message.type() === 'error' && !message.text().includes('chrome://juggler/')) {
-      state.errors.push(`console: ${message.text()}`);
-    }
-  });
-  page.on('pageerror', (error) => state.errors.push(`pageerror: ${error.message}`));
+  const state: Collected = { errors: collectPageErrors(page), requests: [], tiles: [] };
   page.on('request', (request) => state.requests.push(request.url()));
   page.on('response', (response) => {
     if (/\/tiles\/[^/]+\.pmtiles/.test(response.url())) {

@@ -7,6 +7,7 @@ import { JOURNEY_MESSAGES } from '../../src/features/journey/journey-messages.ts
 import { RIDE_ENTRY_COPY } from '../../src/features/journey/ride-entry-copy.ts';
 import { MUSEUM_MESSAGES } from '../../src/features/tickets-museum/museum-messages.ts';
 import { JOURNEY_WEB } from '../../src/i18n/journey-web.ts';
+import { collectPageErrors } from './console-errors.ts';
 import { directCards, keihan, openDetail, planRoute, station } from './exit-gate-2-cases.ts';
 
 export const journey = JOURNEY_MESSAGES['zh-CN'];
@@ -24,14 +25,7 @@ export const reportPath = resolve('playwright-report/p3-w2-exit-gate');
 export const watermark = 'SAMPLE · 記念用 · 乗車不可';
 
 export function watchErrors(page: Page) {
-  const errors: string[] = [];
-  page.on('pageerror', (error) => errors.push(error.message));
-  page.on('console', (message) => {
-    if (message.type() === 'error') {
-      errors.push(message.text());
-    }
-  });
-  return errors;
+  return collectPageErrors(page);
 }
 
 export async function renderer(page: Page) {

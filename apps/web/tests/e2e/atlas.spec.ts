@@ -9,6 +9,7 @@
  */
 import { expect, type Page, test } from '@playwright/test';
 import { KANSAI_FIXTURE_BUNDLE } from '../fixtures/atlas-bundle.ts';
+import { collectPageErrors } from './console-errors.ts';
 
 interface Collected {
   errors: string[];
@@ -18,13 +19,7 @@ interface Collected {
 const collected = new WeakMap<Page, Collected>();
 
 test.beforeEach(({ page }) => {
-  const state: Collected = { errors: [], requests: [] };
-  page.on('console', (message) => {
-    if (message.type() === 'error') {
-      state.errors.push(`console: ${message.text()}`);
-    }
-  });
-  page.on('pageerror', (error) => state.errors.push(`pageerror: ${error.message}`));
+  const state: Collected = { errors: collectPageErrors(page), requests: [] };
   page.on('request', (request) => state.requests.push(request.url()));
   collected.set(page, state);
 });
