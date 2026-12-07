@@ -11,6 +11,7 @@ export interface RideSearchOption<T extends string = string> {
 
 interface RideSearchProps<T extends string> {
   readonly label: string;
+  readonly placeholder?: string;
   readonly options: readonly RideSearchOption<T>[];
   readonly selected: T | null;
   readonly onSelect: (id: T | null) => void;
@@ -20,6 +21,7 @@ interface RideSearchProps<T extends string> {
 
 export function RideEntrySearch<T extends string>({
   label,
+  placeholder,
   options,
   selected,
   onSelect,
@@ -108,6 +110,7 @@ export function RideEntrySearch<T extends string>({
             showList && active >= 0 && matches[active] ? `${listId}-${active}` : undefined
           }
           value={query ?? selectedOption?.title ?? ''}
+          placeholder={placeholder}
           autoComplete="off"
           spellCheck={false}
           onFocus={(event) => event.currentTarget.select()}

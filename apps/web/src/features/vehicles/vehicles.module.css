@@ -37,29 +37,44 @@
 .primaryBtn {
   min-height: 32px;
   padding: 0 12px;
-  border-radius: var(--sk-radius-sm, 4px);
-  border: 1px solid var(--sk-color-hairline-strong, rgb(35 39 46 / 0.32));
+  border-radius: 0;
+  border: var(--sk-hairline) solid var(--sk-color-hairline-strong);
   font-size: var(--sk-text-sm, 0.8125rem);
+  font-weight: 500;
   cursor: pointer;
 }
 
 .filterBtn,
 .secondaryBtn {
-  background: var(--sk-color-surface-raised, #ffffff);
-  color: var(--sk-color-text, #23272e);
+  background: transparent;
+  color: var(--sk-color-text);
 }
 
-.filterBtn[aria-pressed="true"],
 .primaryBtn {
-  background: var(--sk-color-text, #23272e);
-  color: var(--sk-color-text-inverse, #fbfaf6);
-  border-color: var(--sk-color-text, #23272e);
+  background: var(--sk-color-seal);
+  color: var(--sk-color-seal-ink);
+  border-color: var(--sk-color-seal);
+  font-weight: 600;
+}
+
+.filterBtn[aria-pressed="true"] {
+  background: var(--sk-color-text);
+  color: var(--sk-color-text-inverse);
+  border-color: var(--sk-color-text);
 }
 
 .primaryBtn:disabled,
 .secondaryBtn:disabled {
-  opacity: 0.55;
+  border-color: var(--sk-color-hairline-strong);
+  background: var(--sk-color-surface-sunken);
+  color: var(--sk-color-text-subtle);
+  opacity: 1;
   cursor: not-allowed;
+}
+
+.filterBtn:hover:not(:disabled),
+.secondaryBtn:hover:not(:disabled) {
+  border-color: var(--sk-color-rule);
 }
 
 .cardGrid {
@@ -72,12 +87,14 @@
   display: grid;
   gap: 4px;
   min-width: 0;
-  padding: 8px;
+  padding: var(--sk-space-3) var(--sk-space-2);
   text-align: left;
-  background: var(--sk-color-surface, #fbfaf6);
-  color: var(--sk-color-text, #23272e);
-  border: 1px solid var(--sk-color-hairline, rgb(35 39 46 / 0.14));
-  border-radius: var(--sk-radius-md, 8px);
+  background: transparent;
+  color: var(--sk-color-text);
+  border: 0;
+  border-top: var(--sk-hairline) solid var(--sk-color-hairline-strong);
+  border-bottom: var(--sk-hairline) solid var(--sk-color-hairline);
+  border-radius: 0;
   cursor: pointer;
 }
 
@@ -89,10 +106,10 @@
 .cardPreviewFallback {
   width: 100%;
   aspect-ratio: 16 / 9;
-  border-radius: var(--sk-radius-sm, 4px);
+  border-radius: 0;
   overflow: hidden;
-  background: var(--sk-color-canvas, #f4f1ea);
-  border: 1px solid var(--sk-color-hairline, rgb(35 39 46 / 0.14));
+  background: var(--sk-color-canvas);
+  border: var(--sk-hairline) solid var(--sk-color-hairline);
 }
 
 .cardPreviewSvg {
@@ -102,15 +119,16 @@
 }
 
 .seriesCard:hover {
-  border-color: var(--sk-color-accent, #b8432a);
+  border-top-color: var(--sk-color-seal);
+  background: var(--sk-color-surface-sunken);
 }
 
 .cardLiveryStrip {
   display: flex;
   height: 8px;
-  border-radius: 3px;
+  border-radius: 0;
   overflow: hidden;
-  border: 1px solid var(--sk-color-hairline, rgb(35 39 46 / 0.14));
+  border: var(--sk-hairline) solid var(--sk-color-hairline);
 }
 
 .cardTopRow {
@@ -147,10 +165,10 @@
 .detailPanel {
   display: grid;
   gap: var(--sk-space-3, 0.75rem);
-  padding: var(--sk-space-3, 0.75rem);
-  background: var(--sk-color-surface, #fbfaf6);
-  border: 1px solid var(--sk-color-hairline, rgb(35 39 46 / 0.14));
-  border-radius: var(--sk-radius-md, 8px);
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
 }
 
 .detailTopBar,
@@ -166,26 +184,30 @@
 .unriddenBadge,
 .confidenceBadge,
 .modelBadge {
-  padding: 2px 8px;
-  border-radius: var(--sk-radius-sm, 4px);
-  font-size: var(--sk-text-xs, 0.75rem);
+  padding: 2px var(--sk-space-2);
+  border-radius: 0;
+  font-size: var(--sk-text-2xs);
+  font-weight: 600;
+  letter-spacing: 0.04em;
 }
 
 .riddenBadge {
-  background: var(--sk-color-verified-soft, rgb(31 122 77 / 0.1));
-  color: var(--sk-color-verified, #1f7a4d);
-  font-weight: 600;
+  border: var(--sk-hairline) solid var(--sk-color-verified);
+  background: var(--sk-color-verified-soft);
+  color: var(--sk-color-verified);
 }
 
 .unriddenBadge {
-  background: var(--sk-color-surface-sunken, #ebe7dd);
-  color: var(--sk-color-text-muted, #4f5662);
+  border: var(--sk-hairline) dashed var(--sk-color-unknown-border);
+  background: transparent;
+  color: var(--sk-color-unknown);
 }
 
 .confidenceBadge,
 .modelBadge {
-  border: 1px solid var(--sk-color-hairline-strong, rgb(35 39 46 / 0.32));
-  color: var(--sk-color-text-muted, #4f5662);
+  border: var(--sk-hairline) solid var(--sk-color-hairline-strong);
+  background: transparent;
+  color: var(--sk-color-text-muted);
 }
 
 .detailHeader {
@@ -217,8 +239,8 @@
 .swatch {
   width: 22px;
   height: 14px;
-  border-radius: 3px;
-  border: 1px solid var(--sk-color-hairline-strong, rgb(35 39 46 / 0.32));
+  border-radius: 0;
+  border: var(--sk-hairline) solid var(--sk-color-hairline-strong);
 }
 
 .modelNote {
@@ -258,9 +280,11 @@
 .confirmBox {
   display: grid;
   gap: 8px;
-  padding: var(--sk-space-3, 0.75rem);
-  background: var(--sk-color-surface-sunken, #ebe7dd);
-  border-radius: var(--sk-radius-sm, 4px);
+  padding: var(--sk-space-3) 0;
+  border-top: var(--sk-hairline) solid var(--sk-color-hairline);
+  border-bottom: var(--sk-hairline) solid var(--sk-color-hairline);
+  background: transparent;
+  border-radius: 0;
 }
 
 .confirmTitle {
@@ -277,10 +301,11 @@
 .select {
   min-height: 36px;
   padding: 4px 10px;
-  border-radius: var(--sk-radius-sm, 4px);
-  border: 1px solid var(--sk-color-hairline-strong, rgb(35 39 46 / 0.32));
-  background: var(--sk-color-surface-raised, #ffffff);
-  color: var(--sk-color-text, #23272e);
+  border-radius: 0;
+  border: 0;
+  border-bottom: var(--sk-hairline) solid var(--sk-color-rule);
+  background: var(--sk-color-surface-sunken);
+  color: var(--sk-color-text);
   width: 100%;
   box-sizing: border-box;
 }
@@ -321,10 +346,12 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
   gap: 8px;
-  padding: 8px 10px;
-  background: var(--sk-color-surface, #fbfaf6);
-  border: 1px solid var(--sk-color-hairline, rgb(35 39 46 / 0.14));
-  border-radius: var(--sk-radius-md, 8px);
+  padding: var(--sk-space-2) 0;
+  background: transparent;
+  border: 0;
+  border-top: var(--sk-hairline) solid var(--sk-color-hairline);
+  border-bottom: var(--sk-hairline) solid var(--sk-color-hairline);
+  border-radius: 0;
 }
 
 .controlField {
@@ -332,7 +359,7 @@
   gap: 4px;
   min-width: 0;
   font-size: var(--sk-text-xs, 0.75rem);
-  color: var(--sk-color-text-muted, #4f5662);
+  color: var(--sk-color-text-muted);
 }
 
 .searchInputRow {
@@ -347,10 +374,11 @@
   min-width: 0;
   min-height: 36px;
   padding: 4px 10px;
-  border-radius: var(--sk-radius-sm, 4px);
-  border: 1px solid var(--sk-color-hairline-strong, rgb(35 39 46 / 0.32));
-  background: var(--sk-color-surface-raised, #ffffff);
-  color: var(--sk-color-text, #23272e);
+  border-radius: 0;
+  border: 0;
+  border-bottom: var(--sk-hairline) solid var(--sk-color-rule);
+  background: var(--sk-color-surface-sunken);
+  color: var(--sk-color-text);
   font-size: var(--sk-text-sm, 0.8125rem);
   box-sizing: border-box;
 }
@@ -392,23 +420,24 @@
   display: inline-block;
   width: fit-content;
   max-width: 100%;
-  padding: 2px 7px;
-  border-radius: var(--sk-radius-sm, 4px);
-  font-size: 11px;
+  padding: 2px var(--sk-space-2);
+  border-radius: 0;
+  font-size: var(--sk-text-2xs);
   font-weight: 600;
+  letter-spacing: 0.04em;
   overflow-wrap: anywhere;
 }
 
 .candidateBadge {
-  background: var(--sk-color-verified-soft, rgb(31 122 77 / 0.12));
-  color: var(--sk-color-verified, #1f7a4d);
-  border: 1px solid var(--sk-color-verified, #1f7a4d);
+  background: var(--sk-color-verified-soft);
+  color: var(--sk-color-verified);
+  border: var(--sk-hairline) solid var(--sk-color-verified);
 }
 
 .manualSearchBadge {
-  background: var(--sk-color-surface-sunken, #ebe7dd);
-  color: var(--sk-color-text, #23272e);
-  border: 1px solid var(--sk-color-hairline-strong, rgb(35 39 46 / 0.32));
+  background: transparent;
+  color: var(--sk-color-text-muted);
+  border: var(--sk-hairline) solid var(--sk-color-hairline-strong);
 }
 
 .externalCandidateBox,
@@ -416,9 +445,9 @@
   display: grid;
   gap: 6px;
   padding: var(--sk-space-3, 0.75rem);
-  border-radius: var(--sk-radius-sm, 4px);
-  border: 1px dashed var(--sk-color-hairline-strong, rgb(35 39 46 / 0.32));
-  background: var(--sk-color-surface-sunken, #ebe7dd);
+  border-radius: 0;
+  border: var(--sk-hairline) dashed var(--sk-color-unknown-border);
+  background: var(--sk-color-surface-sunken);
   font-size: var(--sk-text-xs, 0.75rem);
 }
 
@@ -428,10 +457,12 @@
   display: grid;
   gap: 8px;
   min-width: 0;
-  padding: var(--sk-space-3, 0.75rem);
-  border: 1px solid var(--sk-color-hairline, rgb(35 39 46 / 0.14));
-  border-radius: var(--sk-radius-md, 8px);
-  background: var(--sk-color-surface-raised, #ffffff);
+  padding: var(--sk-space-3, 0.75rem) 0;
+  border: 0;
+  border-top: var(--sk-hairline) solid var(--sk-color-rule);
+  border-bottom: var(--sk-hairline) solid var(--sk-color-hairline);
+  border-radius: 0;
+  background: transparent;
 }
 
 .figureHeader {
@@ -445,21 +476,23 @@
 .modelFigureTag,
 .photoFigureTag {
   display: inline-block;
-  padding: 2px 8px;
-  border-radius: var(--sk-radius-sm, 4px);
-  font-size: 11px;
-  font-weight: 700;
+  padding: 2px var(--sk-space-2);
+  border-radius: 0;
+  font-size: var(--sk-text-2xs);
+  font-weight: 600;
+  letter-spacing: 0.04em;
 }
 
 .modelFigureTag {
-  background: var(--sk-color-surface-sunken, #ebe7dd);
-  color: var(--sk-color-text, #23272e);
-  border: 1px solid var(--sk-color-hairline-strong, rgb(35 39 46 / 0.32));
+  background: transparent;
+  color: var(--sk-color-text-muted);
+  border: var(--sk-hairline) solid var(--sk-color-hairline-strong);
 }
 
 .photoFigureTag {
-  background: var(--sk-color-text, #23272e);
-  color: var(--sk-color-text-inverse, #fbfaf6);
+  border: var(--sk-hairline) solid var(--sk-color-rule);
+  background: var(--sk-color-rule);
+  color: var(--sk-color-text-inverse);
 }
 
 .photoAssetId {
@@ -490,8 +523,8 @@
   height: auto;
   max-height: 360px;
   object-fit: contain;
-  border-radius: var(--sk-radius-sm, 4px);
-  background: var(--sk-color-canvas, #f4f1ea);
+  border-radius: 0;
+  background: var(--sk-color-canvas);
 }
 
 .photoFallbackBox,
@@ -499,8 +532,8 @@
   display: grid;
   gap: 6px;
   padding: var(--sk-space-3, 0.75rem);
-  border-radius: var(--sk-radius-sm, 4px);
-  background: var(--sk-color-surface-sunken, #ebe7dd);
+  border-radius: 0;
+  background: var(--sk-color-surface-sunken);
 }
 
 .attributionGrid {
@@ -533,10 +566,11 @@
 .identificationRow {
   display: grid;
   gap: 4px;
-  padding: 8px 10px;
-  border-radius: var(--sk-radius-sm, 4px);
-  border: 1px solid var(--sk-color-hairline, rgb(35 39 46 / 0.14));
-  background: var(--sk-color-surface-raised, #ffffff);
+  padding: 8px 0;
+  border-radius: 0;
+  border: 0;
+  border-bottom: var(--sk-hairline) solid var(--sk-color-hairline);
+  background: transparent;
 }
 
 .identificationTop {
@@ -560,24 +594,26 @@
 
 .coverageBadge {
   padding: 1px 6px;
-  border-radius: var(--sk-radius-sm, 4px);
-  font-size: 11px;
-  border: 1px solid var(--sk-color-hairline-strong, rgb(35 39 46 / 0.32));
-  color: var(--sk-color-text-muted, #4f5662);
+  border-radius: 0;
+  font-size: var(--sk-text-2xs);
+  border: var(--sk-hairline) solid var(--sk-color-hairline-strong);
+  color: var(--sk-color-text-muted);
 }
 
 .coverageBadge[data-coverage="modeled"] {
-  color: var(--sk-color-verified, #1f7a4d);
-  border-color: var(--sk-color-verified, #1f7a4d);
+  color: var(--sk-color-verified);
+  border-color: var(--sk-color-verified);
 }
 
 .contrastBox {
   display: grid;
   gap: 6px;
   margin-top: 4px;
-  padding: var(--sk-space-3, 0.75rem);
-  border-radius: var(--sk-radius-sm, 4px);
-  background: var(--sk-color-surface-sunken, #ebe7dd);
+  padding: var(--sk-space-3, 0.75rem) 0;
+  border-top: var(--sk-hairline) solid var(--sk-color-hairline);
+  border-bottom: var(--sk-hairline) solid var(--sk-color-hairline);
+  border-radius: 0;
+  background: transparent;
 }
 
 .contrastHeading {

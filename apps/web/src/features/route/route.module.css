@@ -305,6 +305,7 @@
   margin: 0;
   color: var(--sk-color-text-muted);
   font-size: var(--sk-text-xs);
+  text-wrap: pretty;
 }
 
 .kindChip {
@@ -1325,5 +1326,109 @@
   font-family: var(--sk-font-num);
   font-stretch: 70%;
   font-weight: 600;
+}
+
+/* ── R3 B4 / B5 / B7 Exhibition Timetable controls & calculator ───────────────── */
+
+.button,
+.primaryButton {
+  border-radius: 0;
+}
+
+.button {
+  background: transparent;
+}
+
+.primaryButton:disabled,
+.button:disabled {
+  border-color: var(--sk-color-hairline-strong);
+  background: var(--sk-color-surface-sunken);
+  color: var(--sk-color-text-subtle);
+  opacity: 1;
+}
+
+.planner > .button,
+[data-route-calculator] > .button {
+  justify-self: start;
+}
+
+.pickPane {
+  padding: var(--sk-space-3) 0;
+  border: 0;
+  border-top: var(--sk-rule, 2px) solid var(--sk-color-rule);
+  border-bottom: var(--sk-hairline) solid var(--sk-color-hairline-strong);
+  border-radius: 0;
+  background: transparent;
+}
+
+.pickMap {
+  border: var(--sk-hairline) solid var(--sk-color-hairline-strong);
+  border-radius: 0;
+}
+
+.pickMap :global(.maplibregl-ctrl-top-right) {
+  top: var(--sk-space-2);
+  right: var(--sk-space-2);
+}
+
+.pickMap :global(.maplibregl-ctrl-attrib.maplibregl-compact-show) {
+  max-width: calc(100% - 1rem);
+}
+
+.pickChoices {
+  padding: var(--sk-space-2) 0 0;
+  border: 0;
+  border-top: var(--sk-hairline) solid var(--sk-color-hairline);
+}
+
+.pickChoices legend {
+  padding: 0;
+  margin-bottom: var(--sk-space-1);
+  color: var(--sk-color-text-subtle);
+  font-size: var(--sk-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.pickChoice {
+  padding: var(--sk-space-1) 0;
+  border-bottom: var(--sk-hairline) solid var(--sk-color-hairline);
+}
+
+.pickChoice strong {
+  font-family: var(--sk-font-serif);
+  font-weight: 600;
+}
+
+.calc .smallField {
+  max-width: 16rem;
+}
+
+.calc .fareLine {
+  grid-area: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: flex-start;
+  justify-items: start;
+  max-width: none;
+  text-align: left;
+  gap: var(--sk-space-2);
+}
+
+.ticketChoices {
+  padding: var(--sk-space-2) 0 0;
+  border: 0;
+  border-top: var(--sk-hairline) solid var(--sk-color-hairline);
+  border-radius: 0;
+}
+
+.ticketChoices legend {
+  padding: 0;
+  margin-bottom: var(--sk-space-1);
+  color: var(--sk-color-text-subtle);
+  font-size: var(--sk-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.04em;
 }
 /* biome-ignore-end lint/style/noDescendingSpecificity: end of Exhibition Timetable ruled table layer */

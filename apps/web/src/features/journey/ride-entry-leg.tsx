@@ -274,6 +274,7 @@ export function RideEntryLeg({
         {catalogOpen ? (
           <RideEntrySearch
             label={m.catalog}
+            placeholder={m.catalog}
             options={vehicleOptions}
             selected={settings.vehicle?.source === 'catalog' ? settings.vehicle.id : null}
             onSelect={(id) => onChange({ vehicle: id ? { id, source: 'catalog' } : null })}
