@@ -35,6 +35,8 @@ const tracks = [
   ['exit', '收官 W2', 459],
 ];
 const trackY = new Map(tracks.map(([id, , y]) => [id, y]));
+// Units dispatched after their wave merged: drawn late on a shared lane, outside the wave's turnouts.
+const lateUnits = new Set(['P1-S4', 'P3.5-F1']);
 const highlights = {
   'P1-S3': [['R2 抑止', 'rescue'], ['R3 救援', 'open']],
   'P2-S2': [['CR-01 特批', '']],
@@ -150,7 +152,7 @@ function renderGrid(blocks, chartHeight) {
 
 function blockTrains(block) {
   const units = data.units.filter((unit) => unit.phase === block.id);
-  const waveOne = units.filter(({ lane, id }) => lane.startsWith('parallel-') && id !== 'P1-S4');
+  const waveOne = units.filter(({ lane, id }) => lane.startsWith('parallel-') && !lateUnits.has(id));
   const arrivals = waveOne.flatMap((unit) => unit.merges).sort((a, b) =>
     timelineIndex.get(a.hash) - timelineIndex.get(b.hash));
   const firstTurn = block.id === 'P1' ? 104 : 144;
@@ -163,12 +165,12 @@ function blockTrains(block) {
     const wave = Number(unit.lane.at(-1)) || 1;
     const offset = lab || unit.lane === 'coord' ? 15 : unit.lane === 'contract' ? 43
       : unit.lane === 'exit' ? block.width - (block.id === 'P1' ? 67 : block.id === 'P2' ? 90 : unit.merges.length ? 76 : 150)
-      : unit.id === 'P1-S4' ? block.width - 102 : unit.id === 'P2-D1' ? 54
+      : lateUnits.has(unit.id) ? block.width - 102 : unit.id === 'P2-D1' ? 54
       : (block.id === 'P1' ? 51 : 103) + (wave - 1) * 7;
     const y = yFor(trackY.get(lab ? 'parallel-' + (index + 1) : unit.lane));
     const turns = unit.merges.map((merge, i) => {
       const x = turnX.get(merge.hash) ?? (block.x + (unit.lane === 'contract' ? 94
-        : unit.id === 'P1-S4' ? block.width - 78
+        : lateUnits.has(unit.id) ? block.width - 78
         : merge.hash === block.gate ? block.width - 24
         : merge.kind === 'gate' ? block.width - 8 : block.width - 48 + i * 12));
       return { ...merge, x };
@@ -252,7 +254,7 @@ function departurePaths(trains, block) {
   const trunk = yFor(trackY.get('merge'));
   return local.filter(({ unit }) => unit.lane !== 'coord').map((train) => {
     const early = train.unit.id === 'P2-D1' || train === contract;
-    const afterWave = train.unit.lane === 'exit' || train.unit.id === 'P1-S4';
+    const afterWave = train.unit.lane === 'exit' || lateUnits.has(train.unit.id);
     const dispatchX = afterWave ? train.start - 12 : early || !contract ? coord.start + 10 : contract.end;
     const dispatchY = afterWave || (!early && contract) ? trunk : coord.y;
     return '<g class="svg-feeder ' + visualState(train.unit) + '">'

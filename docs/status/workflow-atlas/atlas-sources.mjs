@@ -114,6 +114,10 @@ export const phases = [
       extras: [['docs/dispatch/phase-3.5/p3.5-w2-exit.md', '派单书'], ['docs/dispatch/reports/mvpr-exit.md', '交接报告']], branch: 'feat/mvpr-exit', worktree: 'E:\\Workteree\\SENKIRO\\mvpr-exit',
       relay: '派单写 Codex Sol，实际由 Claude 执行并按实际执行者署名。', decision: 'CR-2 收入，CR-1 冻结待 F1；13 项反馈 11 项通过，#9 #10 有条件通过。',
     }],
+    ['F1', '票册券面持久化', ['Gemini'], 'parallel-6', [['dc2089b', '验收合入集成线']], {
+      extras: [['docs/dispatch/phase-3.5/p3.5-f1-museum-face.md', '派单书'], ['docs/dispatch/reports/mvpr-museum-face.md', '交接报告']], branch: 'feat/mvpr-museum-face', worktree: 'E:\\Workteree\\SENKIRO\\mvpr-museum-face',
+      relay: '派单写 Codex，实际由 Gemini 4 Neon 执行并按实际执行者署名。', decision: 'S0 批复追加 city-zone.ts 与 exit-gate-3-data.spec.ts 各一处；落实 CR-1 冻结的三字段。',
+    }],
   ] },
 ];
 
@@ -144,6 +148,7 @@ export const validationPoints = [
   ['P3.5-W1-S3', '1adb02d', '3.5', /合入点 `1adb02d`.*1084 项单测/],
   ['P3.5-W1-S1', 'b413d4d', '3.5', /合入点 `b413d4d`.*1111 项单测/],
   ['P3.5-W2', '2e6784b', '3.5', /合入点 `2e6784b`.*1127 项单测/, { e2e: [144, 144] }],
+  ['P3.5-F1', 'dc2089b', '3.5', /合入点 `dc2089b`.*1134 项单测/, { e2e: [146, 146] }],
 ];
 
 export const matrixSlices = [
