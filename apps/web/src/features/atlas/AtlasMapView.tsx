@@ -21,7 +21,13 @@ import { type AtlasGeoJson, buildAtlasGeoJson } from './atlas-geojson.ts';
 import { type AtlasIndex, lineBounds } from './atlas-index.ts';
 import { ATLAS_EXTRA_MESSAGES } from './atlas-messages.ts';
 import { type AtlasHit, type AtlasPick, resolveHits } from './atlas-pick.ts';
-import type { AtlasCamera, AtlasMapStatus, AtlasPendingChoice } from './atlas-store.ts';
+import {
+  type AtlasCamera,
+  type AtlasMapStatus,
+  type AtlasPendingChoice,
+  normalizeAtlasSelection,
+  sameAtlasSelection,
+} from './atlas-store.ts';
 import {
   ATLAS_BASEMAP_SOURCE,
   ATLAS_CJK_FONT_FAMILIES,
@@ -118,6 +124,13 @@ export default function AtlasMapView({
   const initialCameraRef = useRef(initialCamera ?? null);
   const skipInitialSelectionRef = useRef(initialCameraRef.current !== null);
   const suppressCameraReportRef = useRef(false);
+  const { lineId, stationId, complexId } = selection;
+  const selectionRef = useRef<AtlasSelection>({});
+  selectionRef.current = normalizeAtlasSelection({
+    ...(lineId === undefined ? {} : { lineId }),
+    ...(stationId === undefined ? {} : { stationId }),
+    ...(complexId === undefined ? {} : { complexId }),
+  });
 
   const source = useMemo<AtlasSource>(() => {
     if (bundle !== null && index !== null && bundle.pmtilesUrl !== '') {
@@ -149,7 +162,6 @@ export default function AtlasMapView({
     [source.kind, region],
   );
 
-  const { lineId, stationId, complexId } = selection;
   const style = useMemo(
     () =>
       buildAtlasStyle({
@@ -314,7 +326,11 @@ export default function AtlasMapView({
       const center = map.getCenter();
       const zoom = map.getZoom();
       if (Number.isFinite(center.lng) && Number.isFinite(center.lat) && Number.isFinite(zoom)) {
-        callbacks.current.onCameraChange?.({ center: [center.lng, center.lat], zoom });
+        callbacks.current.onCameraChange?.({
+          center: [center.lng, center.lat],
+          zoom,
+          selection: normalizeAtlasSelection(selectionRef.current),
+        });
       }
     };
     map.on('moveend', reportCamera);
@@ -374,7 +390,14 @@ export default function AtlasMapView({
     }
     if (skipInitialSelectionRef.current) {
       skipInitialSelectionRef.current = false;
-      return;
+      const currentSelection = normalizeAtlasSelection({
+        ...(lineId === undefined ? {} : { lineId }),
+        ...(stationId === undefined ? {} : { stationId }),
+        ...(complexId === undefined ? {} : { complexId }),
+      });
+      if (sameAtlasSelection(initialCameraRef.current?.selection, currentSelection)) {
+        return;
+      }
     }
     const target =
       stationId === undefined
