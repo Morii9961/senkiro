@@ -1,8 +1,8 @@
 {
   "snapshot": {
-    "hash": "ceea48cf2e8e8d9795907629fd977257506a1c38",
-    "date": "2026-12-07T19:10:42+08:00",
-    "at": "2026-12-07T19:10:41+08:00",
+    "hash": "c03a52ecfdd02fc8caaee1e690ffe23770d5ed14",
+    "date": "2026-12-07T20:01:54+08:00",
+    "at": "2026-12-07T20:01:53+08:00",
     "summary": "验收 9/9，Exit Gate 3.5 通过：13 项反馈 11 项通过，#9 录入、#10 票面有条件通过；后续 F1–F3 不阻塞。",
     "path": "docs/status/project-status.json"
   },
@@ -10645,6 +10645,121 @@
           "label": "阶段调度归档"
         }
       ]
+    },
+    {
+      "id": "P3.5-R2",
+      "phase": "P3.5",
+      "lane": "parallel-2",
+      "wave": "R2",
+      "state": "merged",
+      "title": "Atlas 镜位恢复的换选边界",
+      "branch": "feat/mvpr-camera-edge",
+      "base": "ceea48cf2e8e8d9795907629fd977257506a1c38",
+      "declaredBase": "ceea48cf2e8e8d9795907629fd977257506a1c38",
+      "worktree": "E:\\Workteree\\SENKIRO\\mvpr-camera-edge",
+      "crew": [
+        "Gemini"
+      ],
+      "nextCrew": null,
+      "relay": null,
+      "starts": "b2399ead9ff82ec5b602910edb92cbb604abac85",
+      "merges": [
+        {
+          "hash": "86aea8e3f212baca140c36d50b9c0e4e2d59f5df",
+          "parents": [
+            "f487f878e87c63f628561a4e48fbbd94b40e8168",
+            "dccb75d8215499505aef4f73762f64a8f8cda240"
+          ],
+          "date": "2026-12-07T19:51:27+08:00",
+          "author": "Morii9961",
+          "subject": "Merge P3.5-R2 Atlas camera reselect edge into integration/phase-3.5",
+          "kind": "unit",
+          "label": "验收合入集成线",
+          "packages": [
+            "web"
+          ]
+        }
+      ],
+      "commits": [
+        {
+          "hash": "b2399ead9ff82ec5b602910edb92cbb604abac85",
+          "parents": [
+            "ceea48cf2e8e8d9795907629fd977257506a1c38"
+          ],
+          "date": "2026-12-07T19:41:26+08:00",
+          "author": "Morii9961",
+          "subject": "fix(web): only skip initial Atlas selection centering for same entity (P3.5-R2)",
+          "shortstat": {
+            "files": 4,
+            "insertions": 520,
+            "deletions": 23
+          }
+        },
+        {
+          "hash": "dccb75d8215499505aef4f73762f64a8f8cda240",
+          "parents": [
+            "b2399ead9ff82ec5b602910edb92cbb604abac85"
+          ],
+          "date": "2026-12-07T19:42:13+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-3.5): publish P3.5-R2 Atlas camera edge handoff report",
+          "shortstat": {
+            "files": 1,
+            "insertions": 85,
+            "deletions": 0
+          }
+        }
+      ],
+      "signals": [],
+      "milestones": [],
+      "shortstat": {
+        "files": 5,
+        "insertions": 605,
+        "deletions": 23
+      },
+      "touched": [
+        "web"
+      ],
+      "packages": [],
+      "owned": [
+        "docs/**"
+      ],
+      "phase0Details": [],
+      "readOnly": [],
+      "decisions": [
+        {
+          "text": "关闭 UI 合入清单 A5：只有选中对象与离开时相同才跳过首次居中。",
+          "path": "docs/dispatch/phase-3.5/README.md"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/dispatch/phase-3.5/README.md",
+          "text": "- 合入点 `86aea8e`：1146 项单测全部通过（27/27 个任务），全仓检查、构建通过，全量 E2E 151/151（四配置，端口 27452，首跑全过，这一轮 Firefox 没有出现字体偶发）。检查、单测、构建与执行者末跑输入一致，命中缓存。"
+        },
+        {
+          "path": "docs/dispatch/reports/mvpr-camera-edge.md",
+          "text": "| `pnpm --filter @senkiro/web exec vitest run tests/mvpr-map/atlas-camera.test.tsx` | `0` | 定向单测 **10/10** 通过（3.44s） |"
+        },
+        {
+          "path": "docs/dispatch/reports/mvpr-camera-edge.md",
+          "text": "| `pnpm check` | `0` | Biome 检查 `634` 文件 0 error / 0 warning；`turbo run typecheck` **14/14** 任务通过 |"
+        }
+      ],
+      "links": [
+        {
+          "path": "docs/dispatch/phase-3.5/p3.5-r2-camera-edge.md",
+          "label": "派单书"
+        },
+        {
+          "path": "docs/dispatch/reports/mvpr-camera-edge.md",
+          "label": "交接报告"
+        },
+        {
+          "path": "docs/dispatch/phase-3.5/README.md",
+          "label": "阶段调度归档"
+        }
+      ]
     }
   ],
   "packages": [
@@ -13025,6 +13140,43 @@
         "ui-kit"
       ],
       "validation": null
+    },
+    {
+      "hash": "86aea8e3f212baca140c36d50b9c0e4e2d59f5df",
+      "label": "验收合入集成线",
+      "phase": "P3.5",
+      "unitId": "P3.5-R2",
+      "date": "2026-12-07T19:51:27+08:00",
+      "workspaces": [
+        "web",
+        "contracts",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit"
+      ],
+      "validation": {
+        "hash": "86aea8e3f212baca140c36d50b9c0e4e2d59f5df",
+        "unit": 1146,
+        "biome": null,
+        "packages": 14,
+        "e2e": [
+          151,
+          151
+        ],
+        "text": "- 合入点 `86aea8e`：1146 项单测全部通过（27/27 个任务），全仓检查、构建通过，全量 E2E 151/151（四配置，端口 27452，首跑全过，这一轮 Firefox 没有出现字体偶发）。检查、单测、构建与执行者末跑输入一致，命中缓存。",
+        "path": "docs/dispatch/phase-3.5/README.md",
+        "evidenceCommit": null,
+        "kind": "主控验收归档"
+      }
     }
   ],
   "matrix": [
@@ -13210,8 +13362,8 @@
     }
   ],
   "kpis": {
-    "commits": 422,
-    "merges": 46,
+    "commits": 424,
+    "merges": 47,
     "relays": 15,
     "parallelMean": 3,
     "parallelPeak": 4

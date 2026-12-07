@@ -401,7 +401,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       <div class="panel-head">
         <div><h2 id="current-title">Phase 3.5 · 当前调度</h2><p><strong>Phase 3.5 · Web MVP 体验修订</strong>　<a href="../dispatch/mvp-revision/original.md">13 项反馈、16 张原图</a> · 验收 9/9 · Exit Gate 3.5 通过 · main@1cd9458 · 总控 Claude</p>
         <p>已合入 9 单　<a href="../dispatch/phase-3.5/p3.5-w0-s1-facts.md">W0-S1 车站与服务事实</a>　<a href="../dispatch/phase-3.5/p3.5-w0-s2-references.md">W0-S2 票样、照片与官方素材</a>　<a href="../dispatch/phase-3.5/p3.5-w0-s3-station3d.md">W0-S3 站内 3D 帧率与全屏</a>　<a href="../dispatch/phase-3.5/p3.5-w1-s1-map.md">W1-S1 Atlas 地图与复合体</a>　<a href="../dispatch/phase-3.5/p3.5-w1-s2-route.md">W1-S2 地图选两端与票价分项</a>　<a href="../dispatch/phase-3.5/p3.5-w1-s3-journey.md">W1-S3 从上下车站录入乘车</a>　<a href="../dispatch/phase-3.5/p3.5-w1-s4-museum.md">W1-S4 票种、票面与纪念票收藏</a>　<a href="../dispatch/phase-3.5/p3.5-w1-s5-vehicles.md">W1-S5 车型识别与实拍图鉴</a>　<a href="../dispatch/phase-3.5/p3.5-w2-exit.md#w2-验收与-exit-gate-35总控-2026-12-06">W2 全链接线与 Exit Gate 3.5</a></p>
-        <p>Exit Gate 3.5 通过：13 项反馈 11 项通过，#9 录入、#10 票面有条件通过。W2 合入后全仓检查、构建通过，单测 27/27 个任务、1127 项，全量 E2E 144/144。F1 票面持久化已合入集成线 dc2089b（单测 1134 项，E2E 146/146，<a href="../dispatch/reports/mvpr-museum-face.md">报告</a>），F2、F3 已合入 ffde4a4（单测 1144 项，E2E 149/149），UI 重构已合入 bf9f3ad，问题清单 13 项已拆成 R1–R3 三张修复单并行派出（<a href="../dispatch/phase-3.5/p3.5-ui-merge.md">清单</a>）。<a href="../dispatch/phase-3.5/README.md">查看全部派单与验收记录</a></p>
+        <p>Exit Gate 3.5 通过：13 项反馈 11 项通过，#9 录入、#10 票面有条件通过。W2 合入后全仓检查、构建通过，单测 27/27 个任务、1127 项，全量 E2E 144/144。F1 票面持久化已合入集成线 dc2089b（单测 1134 项，E2E 146/146，<a href="../dispatch/reports/mvpr-museum-face.md">报告</a>），F2、F3 已合入 ffde4a4（单测 1144 项，E2E 149/149），UI 重构已合入 bf9f3ad，问题清单 13 项已拆成 R1–R3 三张修复单并行派出，R2 已合入 86aea8e（<a href="../dispatch/phase-3.5/p3.5-ui-merge.md">清单</a>）。<a href="../dispatch/phase-3.5/README.md">查看全部派单与验收记录</a></p>
           <svg role="img" aria-label="Phase 3.5 三波全部合入，Exit Gate 3.5 通过。验收 9/9" viewBox="0 0 760 88" width="100%" style="max-width:760px">
           <g stroke-width="3" fill="none"><path d="M32 34H710" stroke="var(--amber)"/></g>
           <g stroke-width="3"><circle cx="32" cy="34" r="7" fill="var(--amber)" stroke="var(--amber)"/><circle cx="335" cy="34" r="7" fill="var(--amber)" stroke="var(--amber)"/><circle cx="710" cy="34" r="7" fill="var(--amber)" stroke="var(--amber)"/></g>
@@ -538,9 +538,9 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
   </dialog>
   <script id="atlas-data" type="application/json">{
   "snapshot": {
-    "hash": "ceea48cf2e8e8d9795907629fd977257506a1c38",
-    "date": "2026-12-07T19:10:42+08:00",
-    "at": "2026-12-07T19:10:41+08:00",
+    "hash": "c03a52ecfdd02fc8caaee1e690ffe23770d5ed14",
+    "date": "2026-12-07T20:01:54+08:00",
+    "at": "2026-12-07T20:01:53+08:00",
     "summary": "验收 9/9，Exit Gate 3.5 通过：13 项反馈 11 项通过，#9 录入、#10 票面有条件通过；后续 F1–F3 不阻塞。",
     "path": "docs/status/project-status.json"
   },
@@ -11183,6 +11183,121 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
           "label": "阶段调度归档"
         }
       ]
+    },
+    {
+      "id": "P3.5-R2",
+      "phase": "P3.5",
+      "lane": "parallel-2",
+      "wave": "R2",
+      "state": "merged",
+      "title": "Atlas 镜位恢复的换选边界",
+      "branch": "feat/mvpr-camera-edge",
+      "base": "ceea48cf2e8e8d9795907629fd977257506a1c38",
+      "declaredBase": "ceea48cf2e8e8d9795907629fd977257506a1c38",
+      "worktree": "E:\\Workteree\\SENKIRO\\mvpr-camera-edge",
+      "crew": [
+        "Gemini"
+      ],
+      "nextCrew": null,
+      "relay": null,
+      "starts": "b2399ead9ff82ec5b602910edb92cbb604abac85",
+      "merges": [
+        {
+          "hash": "86aea8e3f212baca140c36d50b9c0e4e2d59f5df",
+          "parents": [
+            "f487f878e87c63f628561a4e48fbbd94b40e8168",
+            "dccb75d8215499505aef4f73762f64a8f8cda240"
+          ],
+          "date": "2026-12-07T19:51:27+08:00",
+          "author": "Morii9961",
+          "subject": "Merge P3.5-R2 Atlas camera reselect edge into integration/phase-3.5",
+          "kind": "unit",
+          "label": "验收合入集成线",
+          "packages": [
+            "web"
+          ]
+        }
+      ],
+      "commits": [
+        {
+          "hash": "b2399ead9ff82ec5b602910edb92cbb604abac85",
+          "parents": [
+            "ceea48cf2e8e8d9795907629fd977257506a1c38"
+          ],
+          "date": "2026-12-07T19:41:26+08:00",
+          "author": "Morii9961",
+          "subject": "fix(web): only skip initial Atlas selection centering for same entity (P3.5-R2)",
+          "shortstat": {
+            "files": 4,
+            "insertions": 520,
+            "deletions": 23
+          }
+        },
+        {
+          "hash": "dccb75d8215499505aef4f73762f64a8f8cda240",
+          "parents": [
+            "b2399ead9ff82ec5b602910edb92cbb604abac85"
+          ],
+          "date": "2026-12-07T19:42:13+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-3.5): publish P3.5-R2 Atlas camera edge handoff report",
+          "shortstat": {
+            "files": 1,
+            "insertions": 85,
+            "deletions": 0
+          }
+        }
+      ],
+      "signals": [],
+      "milestones": [],
+      "shortstat": {
+        "files": 5,
+        "insertions": 605,
+        "deletions": 23
+      },
+      "touched": [
+        "web"
+      ],
+      "packages": [],
+      "owned": [
+        "docs/**"
+      ],
+      "phase0Details": [],
+      "readOnly": [],
+      "decisions": [
+        {
+          "text": "关闭 UI 合入清单 A5：只有选中对象与离开时相同才跳过首次居中。",
+          "path": "docs/dispatch/phase-3.5/README.md"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/dispatch/phase-3.5/README.md",
+          "text": "- 合入点 `86aea8e`：1146 项单测全部通过（27/27 个任务），全仓检查、构建通过，全量 E2E 151/151（四配置，端口 27452，首跑全过，这一轮 Firefox 没有出现字体偶发）。检查、单测、构建与执行者末跑输入一致，命中缓存。"
+        },
+        {
+          "path": "docs/dispatch/reports/mvpr-camera-edge.md",
+          "text": "| `pnpm --filter @senkiro/web exec vitest run tests/mvpr-map/atlas-camera.test.tsx` | `0` | 定向单测 **10/10** 通过（3.44s） |"
+        },
+        {
+          "path": "docs/dispatch/reports/mvpr-camera-edge.md",
+          "text": "| `pnpm check` | `0` | Biome 检查 `634` 文件 0 error / 0 warning；`turbo run typecheck` **14/14** 任务通过 |"
+        }
+      ],
+      "links": [
+        {
+          "path": "docs/dispatch/phase-3.5/p3.5-r2-camera-edge.md",
+          "label": "派单书"
+        },
+        {
+          "path": "docs/dispatch/reports/mvpr-camera-edge.md",
+          "label": "交接报告"
+        },
+        {
+          "path": "docs/dispatch/phase-3.5/README.md",
+          "label": "阶段调度归档"
+        }
+      ]
     }
   ],
   "packages": [
@@ -13563,6 +13678,43 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
         "ui-kit"
       ],
       "validation": null
+    },
+    {
+      "hash": "86aea8e3f212baca140c36d50b9c0e4e2d59f5df",
+      "label": "验收合入集成线",
+      "phase": "P3.5",
+      "unitId": "P3.5-R2",
+      "date": "2026-12-07T19:51:27+08:00",
+      "workspaces": [
+        "web",
+        "contracts",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit"
+      ],
+      "validation": {
+        "hash": "86aea8e3f212baca140c36d50b9c0e4e2d59f5df",
+        "unit": 1146,
+        "biome": null,
+        "packages": 14,
+        "e2e": [
+          151,
+          151
+        ],
+        "text": "- 合入点 `86aea8e`：1146 项单测全部通过（27/27 个任务），全仓检查、构建通过，全量 E2E 151/151（四配置，端口 27452，首跑全过，这一轮 Firefox 没有出现字体偶发）。检查、单测、构建与执行者末跑输入一致，命中缓存。",
+        "path": "docs/dispatch/phase-3.5/README.md",
+        "evidenceCommit": null,
+        "kind": "主控验收归档"
+      }
     }
   ],
   "matrix": [
@@ -13748,8 +13900,8 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
     }
   ],
   "kpis": {
-    "commits": 422,
-    "merges": 46,
+    "commits": 424,
+    "merges": 47,
     "relays": 15,
     "parallelMean": 3,
     "parallelPeak": 4
@@ -13794,7 +13946,7 @@ const tracks = [
 ];
 const trackY = new Map(tracks.map(([id, , y]) => [id, y]));
 // Units dispatched after their wave merged: drawn late on a shared lane, outside the wave's turnouts.
-const lateUnits = new Set(['P1-S4', 'P3.5-F1', 'P3.5-F2', 'P3.5-F3', 'P3.5-UI']);
+const lateUnits = new Set(['P1-S4', 'P3.5-F1', 'P3.5-F2', 'P3.5-F3', 'P3.5-UI', 'P3.5-R2']);
 const highlights = {
   'P1-S3': [['R2 抑止', 'rescue'], ['R3 救援', 'open']],
   'P2-S2': [['CR-01 特批', '']],
