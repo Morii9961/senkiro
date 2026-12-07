@@ -1,8 +1,8 @@
 {
   "snapshot": {
-    "hash": "c03a52ecfdd02fc8caaee1e690ffe23770d5ed14",
-    "date": "2026-12-07T20:01:54+08:00",
-    "at": "2026-12-07T20:01:53+08:00",
+    "hash": "0d0242f17536b4fcfde7147598d0b74fbe945c5c",
+    "date": "2026-12-07T20:37:22+08:00",
+    "at": "2026-12-07T20:37:22+08:00",
     "summary": "验收 9/9，Exit Gate 3.5 通过：13 项反馈 11 项通过，#9 录入、#10 票面有条件通过；后续 F1–F3 不阻塞。",
     "path": "docs/status/project-status.json"
   },
@@ -10760,6 +10760,165 @@
           "label": "阶段调度归档"
         }
       ]
+    },
+    {
+      "id": "P3.5-R1",
+      "phase": "P3.5",
+      "lane": "parallel-1",
+      "wave": "R1",
+      "state": "merged",
+      "title": "字体加载与包体",
+      "branch": "feat/mvpr-fonts",
+      "base": "ceea48cf2e8e8d9795907629fd977257506a1c38",
+      "declaredBase": "ceea48cf2e8e8d9795907629fd977257506a1c38",
+      "worktree": "E:\\Workteree\\SENKIRO\\mvpr-fonts",
+      "crew": [
+        "Gemini"
+      ],
+      "nextCrew": null,
+      "relay": null,
+      "starts": "5c5f247a8820e430a9395e46c6003ad4b8b96ea8",
+      "merges": [
+        {
+          "hash": "59bfe24945a1cac488adac4e683a640728c21911",
+          "parents": [
+            "cbe023b1a742490b14120d45e6ef70433462e805",
+            "ff6e5e65b061b16cd0ba524a4bd16df18132adfb"
+          ],
+          "date": "2026-12-07T20:27:54+08:00",
+          "author": "Morii9961",
+          "subject": "Merge P3.5-R1 font loading and bundle checks into integration/phase-3.5",
+          "kind": "unit",
+          "label": "验收合入集成线",
+          "packages": [
+            "web"
+          ]
+        }
+      ],
+      "commits": [
+        {
+          "hash": "5c5f247a8820e430a9395e46c6003ad4b8b96ea8",
+          "parents": [
+            "ceea48cf2e8e8d9795907629fd977257506a1c38"
+          ],
+          "date": "2026-12-07T20:19:12+08:00",
+          "author": "Morii9961",
+          "subject": "fix(web): isolate Firefox aborted font errors and guard CJK font chunks",
+          "shortstat": {
+            "files": 10,
+            "insertions": 143,
+            "deletions": 64
+          }
+        },
+        {
+          "hash": "ff6e5e65b061b16cd0ba524a4bd16df18132adfb",
+          "parents": [
+            "5c5f247a8820e430a9395e46c6003ad4b8b96ea8"
+          ],
+          "date": "2026-12-07T20:20:07+08:00",
+          "author": "Morii9961",
+          "subject": "docs(dispatch): add P3.5-R1 font loading and bundle report",
+          "shortstat": {
+            "files": 1,
+            "insertions": 155,
+            "deletions": 0
+          }
+        }
+      ],
+      "signals": [],
+      "milestones": [],
+      "shortstat": {
+        "files": 11,
+        "insertions": 298,
+        "deletions": 64
+      },
+      "touched": [
+        "web"
+      ],
+      "packages": [],
+      "owned": [
+        "docs/**"
+      ],
+      "phase0Details": [],
+      "readOnly": [],
+      "decisions": [
+        {
+          "text": "关闭 A1、A2：测试侧只放过 Firefox 本地字体分片中止；9 个 CJK 字重都在用，A3 暂不处理。",
+          "path": "docs/dispatch/phase-3.5/README.md"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/dispatch/phase-3.5/README.md",
+          "text": "- 合入点 `59bfe24`：1146 项单测全部通过（27/27 个任务，`web` 实际重跑），全仓检查、构建通过，全量 E2E 152/152（四配置，端口 27452，首跑全过）。"
+        },
+        {
+          "path": "docs/dispatch/reports/mvpr-fonts.md",
+          "text": "[x] **M3（A3 字重盘点、A2 包体防回归与全量验证）**：确认 9 个 CJK 字重全部被现有 CSS 匹配且 0 删减；更新 `fonts-cjk.ts` 注释与 `bundle.spec.ts`；通过全仓 `check` / `test` / `build` 与三轮全量四配置 E2E。"
+        },
+        {
+          "path": "docs/dispatch/reports/mvpr-fonts.md",
+          "text": "| `[bundle] entry + static chunks` | `191.0 kB gzip`（195,569 B；Vite kB1000=197.42 kB） | `191.0 kB gzip`（195,569 B） | 上限 `200 kB`（204,800 B），余量 `9.0 KiB` |"
+        },
+        {
+          "path": "docs/dispatch/reports/mvpr-fonts.md",
+          "text": "| `[bundle] entry CSS`（`index-*.css`） | `9.0 kB gzip`（raw 48,414 B / gzip 9,184 B） | `9.0 kB gzip` | 仅含设计 token、基础样式与 7 条拉丁可变字体 `@font-face` |"
+        },
+        {
+          "path": "docs/dispatch/reports/mvpr-fonts.md",
+          "text": "| `[bundle] fonts-cjk CSS`（懒加载） | `298.8 kB gzip`（raw 914,320 B / gzip 305,940 B） | `298.8 kB gzip` | 不进入首屏阻塞 CSS，仅由 `main.tsx` 异步 `import('./fonts-cjk.ts')` 触发 |"
+        },
+        {
+          "path": "docs/dispatch/reports/mvpr-fonts.md",
+          "text": "| `[bundle] atlas-kansai` | `1588 kB, 201.8 kB gzip` | `1588 kB, 201.8 kB gzip` | 懒加载区域包 |"
+        },
+        {
+          "path": "docs/dispatch/reports/mvpr-fonts.md",
+          "text": "| `[bundle] atlas-kanto` | `1012 kB, 122.9 kB gzip` | `1012 kB, 122.9 kB gzip` | 懒加载区域包 |"
+        },
+        {
+          "path": "docs/dispatch/reports/mvpr-fonts.md",
+          "text": "| `[bundle] AtlasMapView` | `1042 kB, 277.9 kB gzip` | `1042 kB, 277.9 kB gzip` | 懒加载地图视图 |"
+        },
+        {
+          "path": "docs/dispatch/reports/mvpr-fonts.md",
+          "text": "| `pnpm check` | 最后一次代码改动后（`biome check --error-on-warnings . && turbo run typecheck`） | Biome 634 文件通过，typecheck 14/14 通过 | `0` |"
+        },
+        {
+          "path": "docs/dispatch/reports/mvpr-fonts.md",
+          "text": "| `pnpm test`（最终复跑） | 无任何修改原命令直接全仓重跑 | 27/27 任务、1144 项单测全部通过（含 `@senkiro/web` 22 文件 243/243） | `0` |"
+        },
+        {
+          "path": "docs/dispatch/reports/mvpr-fonts.md",
+          "text": "| `pnpm build` | 最后一次代码改动后 | 14/14 构建通过；`@senkiro/web` 698 modules，`index-FGxLqKfe.js` 614.30 kB / gzip 197.42 kB（kB1000），1004 woff2 / 27,335,828 B | `0` |"
+        },
+        {
+          "path": "docs/dispatch/reports/mvpr-fonts.md",
+          "text": "| 改后 `bundle.spec.ts` 预跑（参考） | `27461` | `pnpm --filter @senkiro/web exec playwright test tests/e2e/bundle.spec.ts --project=chromium` | 7/7 | — | — | — | 7 passed (2.3s) | `0` | 同下 |"
+        },
+        {
+          "path": "docs/dispatch/reports/mvpr-fonts.md",
+          "text": "| **第 2 轮** | `27462` | `pnpm test:e2e` | 80/80 | 12/12 | **29/29（0 错误）** | 28/29 | **149/150 (10.9m)** | `1` | 同上；失败 1 项为 WebKit `exit-gate-1.spec.ts:463`（Umeda hub）已知 `pmtiles` 跨域 `pageerror` 抖动：`pageerror: /127.0.0.1:27462/tiles/kansai-rail.pmtiles due to access control checks.` |"
+        },
+        {
+          "path": "docs/dispatch/reports/mvpr-fonts.md",
+          "text": "| 第 2 轮失败项复跑 | `27462` | `pnpm --filter @senkiro/web exec playwright test tests/e2e/exit-gate-1.spec.ts:463 --project=webkit` | — | — | — | 3/3 | 3 passed (44.3s) | `0` | 单独复跑全过（Umeda/Kyoto/Shinjuku） |"
+        }
+      ],
+      "links": [
+        {
+          "path": "docs/dispatch/phase-3.5/p3.5-r1-fonts.md",
+          "label": "派单书"
+        },
+        {
+          "path": "docs/dispatch/reports/mvpr-fonts.md",
+          "label": "交接报告"
+        },
+        {
+          "path": "docs/dispatch/phase-3.5/README.md",
+          "label": "阶段调度归档"
+        }
+      ]
     }
   ],
   "packages": [
@@ -13177,6 +13336,43 @@
         "evidenceCommit": null,
         "kind": "主控验收归档"
       }
+    },
+    {
+      "hash": "59bfe24945a1cac488adac4e683a640728c21911",
+      "label": "验收合入集成线",
+      "phase": "P3.5",
+      "unitId": "P3.5-R1",
+      "date": "2026-12-07T20:27:54+08:00",
+      "workspaces": [
+        "web",
+        "contracts",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit"
+      ],
+      "validation": {
+        "hash": "59bfe24945a1cac488adac4e683a640728c21911",
+        "unit": 1146,
+        "biome": null,
+        "packages": 14,
+        "e2e": [
+          152,
+          152
+        ],
+        "text": "- 合入点 `59bfe24`：1146 项单测全部通过（27/27 个任务，`web` 实际重跑），全仓检查、构建通过，全量 E2E 152/152（四配置，端口 27452，首跑全过）。",
+        "path": "docs/dispatch/phase-3.5/README.md",
+        "evidenceCommit": null,
+        "kind": "主控验收归档"
+      }
     }
   ],
   "matrix": [
@@ -13362,8 +13558,8 @@
     }
   ],
   "kpis": {
-    "commits": 424,
-    "merges": 47,
+    "commits": 426,
+    "merges": 48,
     "relays": 15,
     "parallelMean": 3,
     "parallelPeak": 4
