@@ -401,7 +401,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       <div class="panel-head">
         <div><h2 id="current-title">Phase 3.5 · 当前调度</h2><p><strong>Phase 3.5 · Web MVP 体验修订</strong>　<a href="../dispatch/mvp-revision/original.md">13 项反馈、16 张原图</a> · 验收 9/9 · Exit Gate 3.5 通过 · main@1cd9458 · 总控 Claude</p>
         <p>已合入 9 单　<a href="../dispatch/phase-3.5/p3.5-w0-s1-facts.md">W0-S1 车站与服务事实</a>　<a href="../dispatch/phase-3.5/p3.5-w0-s2-references.md">W0-S2 票样、照片与官方素材</a>　<a href="../dispatch/phase-3.5/p3.5-w0-s3-station3d.md">W0-S3 站内 3D 帧率与全屏</a>　<a href="../dispatch/phase-3.5/p3.5-w1-s1-map.md">W1-S1 Atlas 地图与复合体</a>　<a href="../dispatch/phase-3.5/p3.5-w1-s2-route.md">W1-S2 地图选两端与票价分项</a>　<a href="../dispatch/phase-3.5/p3.5-w1-s3-journey.md">W1-S3 从上下车站录入乘车</a>　<a href="../dispatch/phase-3.5/p3.5-w1-s4-museum.md">W1-S4 票种、票面与纪念票收藏</a>　<a href="../dispatch/phase-3.5/p3.5-w1-s5-vehicles.md">W1-S5 车型识别与实拍图鉴</a>　<a href="../dispatch/phase-3.5/p3.5-w2-exit.md#w2-验收与-exit-gate-35总控-2026-12-06">W2 全链接线与 Exit Gate 3.5</a></p>
-        <p>Exit Gate 3.5 通过：13 项反馈 11 项通过，#9 录入、#10 票面有条件通过。W2 合入后全仓检查、构建通过，单测 27/27 个任务、1127 项，全量 E2E 144/144。F1 票面持久化已合入集成线 dc2089b（单测 1134 项，E2E 146/146，<a href="../dispatch/reports/mvpr-museum-face.md">报告</a>），F2、F3 已合入 ffde4a4（单测 1144 项，E2E 149/149），UI 重构已合入 bf9f3ad，问题清单 13 项待派修（<a href="../dispatch/phase-3.5/p3.5-ui-merge.md">清单</a>）。<a href="../dispatch/phase-3.5/README.md">查看全部派单与验收记录</a></p>
+        <p>Exit Gate 3.5 通过：13 项反馈 11 项通过，#9 录入、#10 票面有条件通过。W2 合入后全仓检查、构建通过，单测 27/27 个任务、1127 项，全量 E2E 144/144。F1 票面持久化已合入集成线 dc2089b（单测 1134 项，E2E 146/146，<a href="../dispatch/reports/mvpr-museum-face.md">报告</a>），F2、F3 已合入 ffde4a4（单测 1144 项，E2E 149/149），UI 重构已合入 bf9f3ad，问题清单 13 项已拆成 R1–R3 三张修复单并行派出，R2、R1 已合入，R3 在做（<a href="../dispatch/phase-3.5/p3.5-ui-merge.md">清单</a>）。<a href="../dispatch/phase-3.5/README.md">查看全部派单与验收记录</a></p>
           <svg role="img" aria-label="Phase 3.5 三波全部合入，Exit Gate 3.5 通过。验收 9/9" viewBox="0 0 760 88" width="100%" style="max-width:760px">
           <g stroke-width="3" fill="none"><path d="M32 34H710" stroke="var(--amber)"/></g>
           <g stroke-width="3"><circle cx="32" cy="34" r="7" fill="var(--amber)" stroke="var(--amber)"/><circle cx="335" cy="34" r="7" fill="var(--amber)" stroke="var(--amber)"/><circle cx="710" cy="34" r="7" fill="var(--amber)" stroke="var(--amber)"/></g>
@@ -538,9 +538,9 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
   </dialog>
   <script id="atlas-data" type="application/json">{
   "snapshot": {
-    "hash": "50af1b4e546c9a51a0a72b65947e6d8b8f57a155",
-    "date": "2026-12-07T18:28:23+08:00",
-    "at": "2026-12-07T18:20:07+08:00",
+    "hash": "0d0242f17536b4fcfde7147598d0b74fbe945c5c",
+    "date": "2026-12-07T20:37:22+08:00",
+    "at": "2026-12-07T20:37:22+08:00",
     "summary": "验收 9/9，Exit Gate 3.5 通过：13 项反馈 11 项通过，#9 录入、#10 票面有条件通过；后续 F1–F3 不阻塞。",
     "path": "docs/status/project-status.json"
   },
@@ -11183,6 +11183,280 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
           "label": "阶段调度归档"
         }
       ]
+    },
+    {
+      "id": "P3.5-R2",
+      "phase": "P3.5",
+      "lane": "parallel-2",
+      "wave": "R2",
+      "state": "merged",
+      "title": "Atlas 镜位恢复的换选边界",
+      "branch": "feat/mvpr-camera-edge",
+      "base": "ceea48cf2e8e8d9795907629fd977257506a1c38",
+      "declaredBase": "ceea48cf2e8e8d9795907629fd977257506a1c38",
+      "worktree": "E:\\Workteree\\SENKIRO\\mvpr-camera-edge",
+      "crew": [
+        "Gemini"
+      ],
+      "nextCrew": null,
+      "relay": null,
+      "starts": "b2399ead9ff82ec5b602910edb92cbb604abac85",
+      "merges": [
+        {
+          "hash": "86aea8e3f212baca140c36d50b9c0e4e2d59f5df",
+          "parents": [
+            "f487f878e87c63f628561a4e48fbbd94b40e8168",
+            "dccb75d8215499505aef4f73762f64a8f8cda240"
+          ],
+          "date": "2026-12-07T19:51:27+08:00",
+          "author": "Morii9961",
+          "subject": "Merge P3.5-R2 Atlas camera reselect edge into integration/phase-3.5",
+          "kind": "unit",
+          "label": "验收合入集成线",
+          "packages": [
+            "web"
+          ]
+        }
+      ],
+      "commits": [
+        {
+          "hash": "b2399ead9ff82ec5b602910edb92cbb604abac85",
+          "parents": [
+            "ceea48cf2e8e8d9795907629fd977257506a1c38"
+          ],
+          "date": "2026-12-07T19:41:26+08:00",
+          "author": "Morii9961",
+          "subject": "fix(web): only skip initial Atlas selection centering for same entity (P3.5-R2)",
+          "shortstat": {
+            "files": 4,
+            "insertions": 520,
+            "deletions": 23
+          }
+        },
+        {
+          "hash": "dccb75d8215499505aef4f73762f64a8f8cda240",
+          "parents": [
+            "b2399ead9ff82ec5b602910edb92cbb604abac85"
+          ],
+          "date": "2026-12-07T19:42:13+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-3.5): publish P3.5-R2 Atlas camera edge handoff report",
+          "shortstat": {
+            "files": 1,
+            "insertions": 85,
+            "deletions": 0
+          }
+        }
+      ],
+      "signals": [],
+      "milestones": [],
+      "shortstat": {
+        "files": 5,
+        "insertions": 605,
+        "deletions": 23
+      },
+      "touched": [
+        "web"
+      ],
+      "packages": [],
+      "owned": [
+        "docs/**"
+      ],
+      "phase0Details": [],
+      "readOnly": [],
+      "decisions": [
+        {
+          "text": "关闭 UI 合入清单 A5：只有选中对象与离开时相同才跳过首次居中。",
+          "path": "docs/dispatch/phase-3.5/README.md"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/dispatch/phase-3.5/README.md",
+          "text": "- 合入点 `86aea8e`：1146 项单测全部通过（27/27 个任务），全仓检查、构建通过，全量 E2E 151/151（四配置，端口 27452，首跑全过，这一轮 Firefox 没有出现字体偶发）。检查、单测、构建与执行者末跑输入一致，命中缓存。"
+        },
+        {
+          "path": "docs/dispatch/reports/mvpr-camera-edge.md",
+          "text": "| `pnpm --filter @senkiro/web exec vitest run tests/mvpr-map/atlas-camera.test.tsx` | `0` | 定向单测 **10/10** 通过（3.44s） |"
+        },
+        {
+          "path": "docs/dispatch/reports/mvpr-camera-edge.md",
+          "text": "| `pnpm check` | `0` | Biome 检查 `634` 文件 0 error / 0 warning；`turbo run typecheck` **14/14** 任务通过 |"
+        }
+      ],
+      "links": [
+        {
+          "path": "docs/dispatch/phase-3.5/p3.5-r2-camera-edge.md",
+          "label": "派单书"
+        },
+        {
+          "path": "docs/dispatch/reports/mvpr-camera-edge.md",
+          "label": "交接报告"
+        },
+        {
+          "path": "docs/dispatch/phase-3.5/README.md",
+          "label": "阶段调度归档"
+        }
+      ]
+    },
+    {
+      "id": "P3.5-R1",
+      "phase": "P3.5",
+      "lane": "parallel-1",
+      "wave": "R1",
+      "state": "merged",
+      "title": "字体加载与包体",
+      "branch": "feat/mvpr-fonts",
+      "base": "ceea48cf2e8e8d9795907629fd977257506a1c38",
+      "declaredBase": "ceea48cf2e8e8d9795907629fd977257506a1c38",
+      "worktree": "E:\\Workteree\\SENKIRO\\mvpr-fonts",
+      "crew": [
+        "Gemini"
+      ],
+      "nextCrew": null,
+      "relay": null,
+      "starts": "5c5f247a8820e430a9395e46c6003ad4b8b96ea8",
+      "merges": [
+        {
+          "hash": "59bfe24945a1cac488adac4e683a640728c21911",
+          "parents": [
+            "cbe023b1a742490b14120d45e6ef70433462e805",
+            "ff6e5e65b061b16cd0ba524a4bd16df18132adfb"
+          ],
+          "date": "2026-12-07T20:27:54+08:00",
+          "author": "Morii9961",
+          "subject": "Merge P3.5-R1 font loading and bundle checks into integration/phase-3.5",
+          "kind": "unit",
+          "label": "验收合入集成线",
+          "packages": [
+            "web"
+          ]
+        }
+      ],
+      "commits": [
+        {
+          "hash": "5c5f247a8820e430a9395e46c6003ad4b8b96ea8",
+          "parents": [
+            "ceea48cf2e8e8d9795907629fd977257506a1c38"
+          ],
+          "date": "2026-12-07T20:19:12+08:00",
+          "author": "Morii9961",
+          "subject": "fix(web): isolate Firefox aborted font errors and guard CJK font chunks",
+          "shortstat": {
+            "files": 10,
+            "insertions": 143,
+            "deletions": 64
+          }
+        },
+        {
+          "hash": "ff6e5e65b061b16cd0ba524a4bd16df18132adfb",
+          "parents": [
+            "5c5f247a8820e430a9395e46c6003ad4b8b96ea8"
+          ],
+          "date": "2026-12-07T20:20:07+08:00",
+          "author": "Morii9961",
+          "subject": "docs(dispatch): add P3.5-R1 font loading and bundle report",
+          "shortstat": {
+            "files": 1,
+            "insertions": 155,
+            "deletions": 0
+          }
+        }
+      ],
+      "signals": [],
+      "milestones": [],
+      "shortstat": {
+        "files": 11,
+        "insertions": 298,
+        "deletions": 64
+      },
+      "touched": [
+        "web"
+      ],
+      "packages": [],
+      "owned": [
+        "docs/**"
+      ],
+      "phase0Details": [],
+      "readOnly": [],
+      "decisions": [
+        {
+          "text": "关闭 A1、A2：测试侧只放过 Firefox 本地字体分片中止；9 个 CJK 字重都在用，A3 暂不处理。",
+          "path": "docs/dispatch/phase-3.5/README.md"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/dispatch/phase-3.5/README.md",
+          "text": "- 合入点 `59bfe24`：1146 项单测全部通过（27/27 个任务，`web` 实际重跑），全仓检查、构建通过，全量 E2E 152/152（四配置，端口 27452，首跑全过）。"
+        },
+        {
+          "path": "docs/dispatch/reports/mvpr-fonts.md",
+          "text": "[x] **M3（A3 字重盘点、A2 包体防回归与全量验证）**：确认 9 个 CJK 字重全部被现有 CSS 匹配且 0 删减；更新 `fonts-cjk.ts` 注释与 `bundle.spec.ts`；通过全仓 `check` / `test` / `build` 与三轮全量四配置 E2E。"
+        },
+        {
+          "path": "docs/dispatch/reports/mvpr-fonts.md",
+          "text": "| `[bundle] entry + static chunks` | `191.0 kB gzip`（195,569 B；Vite kB1000=197.42 kB） | `191.0 kB gzip`（195,569 B） | 上限 `200 kB`（204,800 B），余量 `9.0 KiB` |"
+        },
+        {
+          "path": "docs/dispatch/reports/mvpr-fonts.md",
+          "text": "| `[bundle] entry CSS`（`index-*.css`） | `9.0 kB gzip`（raw 48,414 B / gzip 9,184 B） | `9.0 kB gzip` | 仅含设计 token、基础样式与 7 条拉丁可变字体 `@font-face` |"
+        },
+        {
+          "path": "docs/dispatch/reports/mvpr-fonts.md",
+          "text": "| `[bundle] fonts-cjk CSS`（懒加载） | `298.8 kB gzip`（raw 914,320 B / gzip 305,940 B） | `298.8 kB gzip` | 不进入首屏阻塞 CSS，仅由 `main.tsx` 异步 `import('./fonts-cjk.ts')` 触发 |"
+        },
+        {
+          "path": "docs/dispatch/reports/mvpr-fonts.md",
+          "text": "| `[bundle] atlas-kansai` | `1588 kB, 201.8 kB gzip` | `1588 kB, 201.8 kB gzip` | 懒加载区域包 |"
+        },
+        {
+          "path": "docs/dispatch/reports/mvpr-fonts.md",
+          "text": "| `[bundle] atlas-kanto` | `1012 kB, 122.9 kB gzip` | `1012 kB, 122.9 kB gzip` | 懒加载区域包 |"
+        },
+        {
+          "path": "docs/dispatch/reports/mvpr-fonts.md",
+          "text": "| `[bundle] AtlasMapView` | `1042 kB, 277.9 kB gzip` | `1042 kB, 277.9 kB gzip` | 懒加载地图视图 |"
+        },
+        {
+          "path": "docs/dispatch/reports/mvpr-fonts.md",
+          "text": "| `pnpm check` | 最后一次代码改动后（`biome check --error-on-warnings . && turbo run typecheck`） | Biome 634 文件通过，typecheck 14/14 通过 | `0` |"
+        },
+        {
+          "path": "docs/dispatch/reports/mvpr-fonts.md",
+          "text": "| `pnpm test`（最终复跑） | 无任何修改原命令直接全仓重跑 | 27/27 任务、1144 项单测全部通过（含 `@senkiro/web` 22 文件 243/243） | `0` |"
+        },
+        {
+          "path": "docs/dispatch/reports/mvpr-fonts.md",
+          "text": "| `pnpm build` | 最后一次代码改动后 | 14/14 构建通过；`@senkiro/web` 698 modules，`index-FGxLqKfe.js` 614.30 kB / gzip 197.42 kB（kB1000），1004 woff2 / 27,335,828 B | `0` |"
+        },
+        {
+          "path": "docs/dispatch/reports/mvpr-fonts.md",
+          "text": "| 改后 `bundle.spec.ts` 预跑（参考） | `27461` | `pnpm --filter @senkiro/web exec playwright test tests/e2e/bundle.spec.ts --project=chromium` | 7/7 | — | — | — | 7 passed (2.3s) | `0` | 同下 |"
+        },
+        {
+          "path": "docs/dispatch/reports/mvpr-fonts.md",
+          "text": "| **第 2 轮** | `27462` | `pnpm test:e2e` | 80/80 | 12/12 | **29/29（0 错误）** | 28/29 | **149/150 (10.9m)** | `1` | 同上；失败 1 项为 WebKit `exit-gate-1.spec.ts:463`（Umeda hub）已知 `pmtiles` 跨域 `pageerror` 抖动：`pageerror: /127.0.0.1:27462/tiles/kansai-rail.pmtiles due to access control checks.` |"
+        },
+        {
+          "path": "docs/dispatch/reports/mvpr-fonts.md",
+          "text": "| 第 2 轮失败项复跑 | `27462` | `pnpm --filter @senkiro/web exec playwright test tests/e2e/exit-gate-1.spec.ts:463 --project=webkit` | — | — | — | 3/3 | 3 passed (44.3s) | `0` | 单独复跑全过（Umeda/Kyoto/Shinjuku） |"
+        }
+      ],
+      "links": [
+        {
+          "path": "docs/dispatch/phase-3.5/p3.5-r1-fonts.md",
+          "label": "派单书"
+        },
+        {
+          "path": "docs/dispatch/reports/mvpr-fonts.md",
+          "label": "交接报告"
+        },
+        {
+          "path": "docs/dispatch/phase-3.5/README.md",
+          "label": "阶段调度归档"
+        }
+      ]
     }
   ],
   "packages": [
@@ -13563,6 +13837,80 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
         "ui-kit"
       ],
       "validation": null
+    },
+    {
+      "hash": "86aea8e3f212baca140c36d50b9c0e4e2d59f5df",
+      "label": "验收合入集成线",
+      "phase": "P3.5",
+      "unitId": "P3.5-R2",
+      "date": "2026-12-07T19:51:27+08:00",
+      "workspaces": [
+        "web",
+        "contracts",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit"
+      ],
+      "validation": {
+        "hash": "86aea8e3f212baca140c36d50b9c0e4e2d59f5df",
+        "unit": 1146,
+        "biome": null,
+        "packages": 14,
+        "e2e": [
+          151,
+          151
+        ],
+        "text": "- 合入点 `86aea8e`：1146 项单测全部通过（27/27 个任务），全仓检查、构建通过，全量 E2E 151/151（四配置，端口 27452，首跑全过，这一轮 Firefox 没有出现字体偶发）。检查、单测、构建与执行者末跑输入一致，命中缓存。",
+        "path": "docs/dispatch/phase-3.5/README.md",
+        "evidenceCommit": null,
+        "kind": "主控验收归档"
+      }
+    },
+    {
+      "hash": "59bfe24945a1cac488adac4e683a640728c21911",
+      "label": "验收合入集成线",
+      "phase": "P3.5",
+      "unitId": "P3.5-R1",
+      "date": "2026-12-07T20:27:54+08:00",
+      "workspaces": [
+        "web",
+        "contracts",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit"
+      ],
+      "validation": {
+        "hash": "59bfe24945a1cac488adac4e683a640728c21911",
+        "unit": 1146,
+        "biome": null,
+        "packages": 14,
+        "e2e": [
+          152,
+          152
+        ],
+        "text": "- 合入点 `59bfe24`：1146 项单测全部通过（27/27 个任务，`web` 实际重跑），全仓检查、构建通过，全量 E2E 152/152（四配置，端口 27452，首跑全过）。",
+        "path": "docs/dispatch/phase-3.5/README.md",
+        "evidenceCommit": null,
+        "kind": "主控验收归档"
+      }
     }
   ],
   "matrix": [
@@ -13748,8 +14096,8 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
     }
   ],
   "kpis": {
-    "commits": 422,
-    "merges": 46,
+    "commits": 426,
+    "merges": 48,
     "relays": 15,
     "parallelMean": 3,
     "parallelPeak": 4
@@ -13794,7 +14142,7 @@ const tracks = [
 ];
 const trackY = new Map(tracks.map(([id, , y]) => [id, y]));
 // Units dispatched after their wave merged: drawn late on a shared lane, outside the wave's turnouts.
-const lateUnits = new Set(['P1-S4', 'P3.5-F1', 'P3.5-F2', 'P3.5-F3', 'P3.5-UI']);
+const lateUnits = new Set(['P1-S4', 'P3.5-F1', 'P3.5-F2', 'P3.5-F3', 'P3.5-UI', 'P3.5-R2', 'P3.5-R1']);
 const highlights = {
   'P1-S3': [['R2 抑止', 'rescue'], ['R3 救援', 'open']],
   'P2-S2': [['CR-01 特批', '']],

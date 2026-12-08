@@ -6,6 +6,7 @@
 import { act, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { applySearchPatch, parseWebSearch } from '../../src/app/search.ts';
 import { JOURNEY_WEB } from '../../src/i18n/journey-web.ts';
 import { MESSAGES } from '../../src/i18n/messages.ts';
 import { KANSAI_FIXTURE_BUNDLE, KANSAI_FIXTURE_PROVIDER } from '../fixtures/atlas-bundle.ts';
@@ -175,6 +176,8 @@ import { buildAtlasIndex } from '../../src/features/atlas/atlas-index.ts';
 import { useAtlasUi } from '../../src/features/atlas/atlas-store.ts';
 
 const index = buildAtlasIndex(KANSAI_FIXTURE_BUNDLE);
+const COMPLEX_KYOTO = 'sk:complex:kansai:kyoto';
+const COMPLEX_KAWARAMACHI = 'sk:complex:kansai:shijo-kawaramachi';
 const LINE_HANKYU = 'sk:line:kansai:hankyu-kyoto';
 const LINE_KARASUMA = 'sk:line:kansai:kyoto-subway-karasuma';
 const STATION_JR_KYOTO = 'sk:station:kansai:jr-west-kyoto';
@@ -245,10 +248,14 @@ describe('AtlasMapView camera props', () => {
     );
   });
 
-  it('opens with initialCamera and prevents initial line selection fitBounds from overwriting it', () => {
+  it('opens with initialCamera and skips initial line fitBounds only when returning to the same line', () => {
     const onStatus = vi.fn();
     const onPick = vi.fn();
-    const restored = { center: [135.6123, 34.7456] as const, zoom: 12.4 };
+    const restored = {
+      center: [135.6123, 34.7456] as const,
+      zoom: 12.4,
+      selection: { lineId: LINE_HANKYU },
+    };
 
     // Simulate async bundle load: index starts null on mount, then resolves with lineId in URL.
     const { rerender } = render(
@@ -287,7 +294,7 @@ describe('AtlasMapView camera props', () => {
       />,
     );
 
-    // First selection centering after remount must NOT overwrite the restored camera.
+    // First selection centering after remount must NOT overwrite the restored camera for the same entity.
     expect(map?.fitBounds).not.toHaveBeenCalled();
     expect(map?.easeTo).not.toHaveBeenCalled();
 
@@ -310,12 +317,16 @@ describe('AtlasMapView camera props', () => {
     expect(map?.fitBounds).toHaveBeenCalledTimes(1);
   });
 
-  it('skips initial station easeTo when restored with initialCamera, then centers subsequent picks', () => {
+  it('skips initial station or complex easeTo when returning to the same entity, then centers subsequent picks', () => {
     const onStatus = vi.fn();
     const onPick = vi.fn();
-    const restored = { center: [135.42, 34.61] as const, zoom: 11.2 };
+    const restoredStation = {
+      center: [135.42, 34.61] as const,
+      zoom: 11.2,
+      selection: { stationId: STATION_JR_KYOTO },
+    };
 
-    const { rerender } = render(
+    const { rerender, unmount } = render(
       <AtlasMapView
         bundle={KANSAI_FIXTURE_BUNDLE}
         index={index}
@@ -326,12 +337,12 @@ describe('AtlasMapView camera props', () => {
         selection={{ stationId: STATION_JR_KYOTO }}
         onStatus={onStatus}
         onPick={onPick}
-        initialCamera={restored}
+        initialCamera={restoredStation}
       />,
     );
 
-    const map = mapMocks.instances[0];
-    expect(map?.easeTo).not.toHaveBeenCalled();
+    const stationMap = mapMocks.instances[0];
+    expect(stationMap?.easeTo).not.toHaveBeenCalled();
 
     rerender(
       <AtlasMapView
@@ -344,11 +355,173 @@ describe('AtlasMapView camera props', () => {
         selection={{ stationId: STATION_KAWARAMACHI }}
         onStatus={onStatus}
         onPick={onPick}
-        initialCamera={restored}
+        initialCamera={restoredStation}
       />,
     );
 
-    expect(map?.easeTo).toHaveBeenCalledTimes(1);
+    expect(stationMap?.easeTo).toHaveBeenCalledTimes(1);
+    unmount();
+
+    const restoredComplex = {
+      center: [135.42, 34.61] as const,
+      zoom: 11.2,
+      selection: { complexId: COMPLEX_KYOTO },
+    };
+    render(
+      <AtlasMapView
+        bundle={KANSAI_FIXTURE_BUNDLE}
+        index={index}
+        region="kansai"
+        theme="light"
+        lang="zh-CN"
+        hiddenOperatorIds={[]}
+        selection={{ complexId: COMPLEX_KYOTO }}
+        onStatus={onStatus}
+        onPick={onPick}
+        initialCamera={restoredComplex}
+      />,
+    );
+
+    const complexMap = mapMocks.instances[1];
+    expect(complexMap?.easeTo).not.toHaveBeenCalled();
+  });
+
+  it('centers on initial mount when initialCamera selection differs (station, complex, line, or none to selected)', () => {
+    const onStatus = vi.fn();
+    const onPick = vi.fn();
+
+    // 1. Station A on leave -> Station B on return.
+    const { unmount: u1 } = render(
+      <AtlasMapView
+        bundle={KANSAI_FIXTURE_BUNDLE}
+        index={index}
+        region="kansai"
+        theme="light"
+        lang="zh-CN"
+        hiddenOperatorIds={[]}
+        selection={{ stationId: STATION_KAWARAMACHI }}
+        onStatus={onStatus}
+        onPick={onPick}
+        initialCamera={{
+          center: [135.42, 34.61],
+          zoom: 11.2,
+          selection: { stationId: STATION_JR_KYOTO },
+        }}
+      />,
+    );
+    expect(mapMocks.instances[0]?.easeTo).toHaveBeenCalledTimes(1);
+    expect(mapMocks.instances[0]?.easeTo).toHaveBeenCalledWith(
+      expect.objectContaining({
+        center: index.stations.get(STATION_KAWARAMACHI)?.coordinates,
+        zoom: 13,
+      }),
+    );
+    u1();
+
+    // 2. Complex A on leave -> Complex B on return.
+    const { unmount: u2 } = render(
+      <AtlasMapView
+        bundle={KANSAI_FIXTURE_BUNDLE}
+        index={index}
+        region="kansai"
+        theme="light"
+        lang="zh-CN"
+        hiddenOperatorIds={[]}
+        selection={{ complexId: COMPLEX_KAWARAMACHI }}
+        onStatus={onStatus}
+        onPick={onPick}
+        initialCamera={{
+          center: [135.42, 34.61],
+          zoom: 11.2,
+          selection: { complexId: COMPLEX_KYOTO },
+        }}
+      />,
+    );
+    expect(mapMocks.instances[1]?.easeTo).toHaveBeenCalledTimes(1);
+    expect(mapMocks.instances[1]?.easeTo).toHaveBeenCalledWith(
+      expect.objectContaining({
+        center: index.complexes.get(COMPLEX_KAWARAMACHI)?.coordinates,
+        zoom: 13,
+      }),
+    );
+    u2();
+
+    // 3. Line A on leave -> Line B on return.
+    const { unmount: u3 } = render(
+      <AtlasMapView
+        bundle={KANSAI_FIXTURE_BUNDLE}
+        index={index}
+        region="kansai"
+        theme="light"
+        lang="zh-CN"
+        hiddenOperatorIds={[]}
+        selection={{ lineId: LINE_KARASUMA }}
+        onStatus={onStatus}
+        onPick={onPick}
+        initialCamera={{
+          center: [135.61, 34.74],
+          zoom: 11.5,
+          selection: { lineId: LINE_HANKYU },
+        }}
+      />,
+    );
+    expect(mapMocks.instances[2]?.fitBounds).toHaveBeenCalledTimes(1);
+    u3();
+
+    // 4. Empty selection on leave -> station selected on return (async bundle load).
+    const { rerender, unmount: u4 } = render(
+      <AtlasMapView
+        bundle={null}
+        index={null}
+        region="kansai"
+        theme="light"
+        lang="zh-CN"
+        hiddenOperatorIds={[]}
+        selection={{ stationId: STATION_JR_KYOTO }}
+        onStatus={onStatus}
+        onPick={onPick}
+        initialCamera={{ center: [135.42, 34.61], zoom: 11.2, selection: {} }}
+      />,
+    );
+    rerender(
+      <AtlasMapView
+        bundle={KANSAI_FIXTURE_BUNDLE}
+        index={index}
+        region="kansai"
+        theme="light"
+        lang="zh-CN"
+        hiddenOperatorIds={[]}
+        selection={{ stationId: STATION_JR_KYOTO }}
+        onStatus={onStatus}
+        onPick={onPick}
+        initialCamera={{ center: [135.42, 34.61], zoom: 11.2, selection: {} }}
+      />,
+    );
+    expect(mapMocks.instances[3]?.easeTo).toHaveBeenCalledTimes(1);
+    expect(mapMocks.instances[3]?.easeTo).toHaveBeenCalledWith(
+      expect.objectContaining({
+        center: index.stations.get(STATION_JR_KYOTO)?.coordinates,
+        zoom: 13,
+      }),
+    );
+    u4();
+
+    // 5. Omitted selection on leave -> line selected on return.
+    render(
+      <AtlasMapView
+        bundle={KANSAI_FIXTURE_BUNDLE}
+        index={index}
+        region="kansai"
+        theme="light"
+        lang="zh-CN"
+        hiddenOperatorIds={[]}
+        selection={{ lineId: LINE_HANKYU }}
+        onStatus={onStatus}
+        onPick={onPick}
+        initialCamera={{ center: [135.42, 34.61], zoom: 11.2 }}
+      />,
+    );
+    expect(mapMocks.instances[4]?.fitBounds).toHaveBeenCalledTimes(1);
   });
 
   it('reports camera on moveend and loaded unmount, and still flies to region preset on region switch', () => {
@@ -378,7 +551,11 @@ describe('AtlasMapView camera props', () => {
       map?.trigger('moveend');
     });
 
-    expect(onCameraChange).toHaveBeenLastCalledWith({ center: [135.75, 34.98], zoom: 13.5 });
+    expect(onCameraChange).toHaveBeenLastCalledWith({
+      center: [135.75, 34.98],
+      zoom: 13.5,
+      selection: {},
+    });
 
     // Moving during region switch stops the old animation without reporting old coordinates.
     map?.setMoving(true);
@@ -412,17 +589,37 @@ describe('AtlasMapView camera props', () => {
       unmount();
     });
 
-    expect(onCameraChange).toHaveBeenLastCalledWith({ center: [139.76, 35.68], zoom: 12.1 });
+    expect(onCameraChange).toHaveBeenLastCalledWith({
+      center: [139.76, 35.68],
+      zoom: 12.1,
+      selection: {},
+    });
   });
 });
 
 describe('atlas-store and AtlasMapLayer memory camera', () => {
-  it('stores cameras per region in memory only without writing web storage', () => {
-    useAtlasUi.getState().setCamera('kansai', { center: [135.51, 34.68], zoom: 14.2 });
-    useAtlasUi.getState().setCamera('kanto', { center: [139.77, 35.69], zoom: 13.1 });
+  it('stores cameras and leaving selections per region in memory only without writing web storage', () => {
+    useAtlasUi.getState().setCamera('kansai', {
+      center: [135.51, 34.68],
+      zoom: 14.2,
+      selection: { stationId: STATION_JR_KYOTO },
+    });
+    useAtlasUi.getState().setCamera('kanto', {
+      center: [139.77, 35.69],
+      zoom: 13.1,
+      selection: {},
+    });
 
-    expect(useAtlasUi.getState().cameras.kansai).toEqual({ center: [135.51, 34.68], zoom: 14.2 });
-    expect(useAtlasUi.getState().cameras.kanto).toEqual({ center: [139.77, 35.69], zoom: 13.1 });
+    expect(useAtlasUi.getState().cameras.kansai).toEqual({
+      center: [135.51, 34.68],
+      zoom: 14.2,
+      selection: { stationId: STATION_JR_KYOTO },
+    });
+    expect(useAtlasUi.getState().cameras.kanto).toEqual({
+      center: [139.77, 35.69],
+      zoom: 13.1,
+      selection: {},
+    });
     expect(localStorage.length).toBe(0);
     expect(sessionStorage.length).toBe(0);
 
@@ -458,6 +655,7 @@ describe('atlas-store and AtlasMapLayer memory camera', () => {
     expect(useAtlasUi.getState().cameras.kansai).toEqual({
       center: [135.5888, 34.7222],
       zoom: 13.75,
+      selection: { lineId: LINE_HANKYU },
     });
 
     // Navigate to full-page Route (unmounts AtlasMapLayer), then go Back.
@@ -476,6 +674,66 @@ describe('atlas-store and AtlasMapLayer memory camera', () => {
     expect(map2?.options.zoom).toBe(13.75);
     expect(map2?.options.bounds).toBeUndefined();
     expect(map2?.fitBounds).not.toHaveBeenCalled();
+  });
+
+  it('centers on the returning station when history goes back to a different Atlas URL after Route', async () => {
+    vi.stubGlobal('WebGL2RenderingContext', FakeWebGL2RenderingContext);
+    const getContextSpy = vi.fn(() => ({}) as WebGL2RenderingContext);
+    const origCreateElement = document.createElement.bind(document);
+    vi.spyOn(document, 'createElement').mockImplementation((tagName: string) => {
+      const el = origCreateElement(tagName);
+      if (tagName.toLowerCase() === 'canvas') {
+        Object.defineProperty(el, 'getContext', { value: getContextSpy, configurable: true });
+      }
+      return el;
+    });
+
+    const user = userEvent.setup();
+    const { router } = await renderApp(`/?station=${STATION_KAWARAMACHI}`, {
+      atlasDataSource: KANSAI_FIXTURE_PROVIDER,
+    });
+
+    await waitFor(() => expect(mapMocks.instances.length).toBeGreaterThanOrEqual(1));
+    await act(async () => {
+      await router.navigate({
+        to: '.',
+        search: (prev) => applySearchPatch(parseWebSearch(prev), { station: STATION_JR_KYOTO }),
+      });
+    });
+
+    const map1 = mapMocks.instances[0];
+    act(() => {
+      map1?.trigger('load');
+      map1?.setCameraState(135.42, 34.61, 11.2);
+      map1?.trigger('moveend');
+    });
+
+    expect(useAtlasUi.getState().cameras.kansai).toEqual({
+      center: [135.42, 34.61],
+      zoom: 11.2,
+      selection: { stationId: STATION_JR_KYOTO },
+    });
+
+    const nav = screen.getByRole('navigation', { name: MESSAGES['zh-CN'].shell.moduleNavLabel });
+    await user.click(within(nav).getByRole('link', { name: /SENKIRO Route/ }));
+    await screen.findByRole('main', { name: 'SENKIRO Route' });
+    expect(document.querySelector('[data-map-mount]')).toBeNull();
+
+    act(() => {
+      router.history.go(-2);
+    });
+
+    await waitFor(() => expect(mapMocks.instances).toHaveLength(2));
+    const map2 = mapMocks.instances[1];
+    expect(map2?.options.center).toEqual([135.42, 34.61]);
+    expect(map2?.options.zoom).toBe(11.2);
+    await waitFor(() => expect(map2?.easeTo).toHaveBeenCalledTimes(1));
+    expect(map2?.easeTo).toHaveBeenCalledWith(
+      expect.objectContaining({
+        center: index.stations.get(STATION_KAWARAMACHI)?.coordinates,
+        zoom: 13,
+      }),
+    );
   });
 });
 
