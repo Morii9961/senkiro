@@ -2,7 +2,7 @@
   "schema_version": "1.1",
   "project_id": "senkiro.main",
   "project_name": "SENKIRO",
-  "snapshot_at": "2026-12-07T21:48:07+08:00",
+  "snapshot_at": "2026-12-08T14:43:43+08:00",
   "source": {
     "branch": "integration/phase-3.5",
     "base_main_sha": "a1a4eb6",
@@ -314,9 +314,9 @@
     },
     {
       "id": "p35_ui_redesign_merge",
-      "title": "UI 重构已合入 bf9f3ad · R2、R1 已合入，R3 第一轮退回修 WebKit 回归",
+      "title": "UI 重构与修复单 R1–R3 都已合入（8a2863e）· main 待发布",
       "priority": "P1",
-      "result": "2026-12-07 总控把 4 笔提交接到 a1a4eb6（f70c6db）后合入集成线 bf9f3ad，11 个冲突按 P3.5 结构优先解决。1144 项单测通过；全量 E2E 首跑 146/149（3 项 Firefox 字体分片中止，复跑通过）；W2 44 张机位无失败。问题清单 A1–A5、B1–B7、C1 见 docs/dispatch/phase-3.5/p3.5-ui-merge.md，先定 C1，再派 A、B 两批。 2026-12-07 C1 执行（83497e3 删除根目录 AGENTS.md、CLAUDE.md），B5 裁定保留右上角，A2 更正为低级别；拆成 R1 字体、R2 镜位、R3 设计收尾三单并行。"
+      "result": "2026-12-07 总控把 4 笔提交接到 a1a4eb6（f70c6db）后合入集成线 bf9f3ad，11 个冲突按 P3.5 结构优先解决。1144 项单测通过；全量 E2E 首跑 146/149（3 项 Firefox 字体分片中止，复跑通过）；W2 44 张机位无失败。问题清单 A1–A5、B1–B7、C1 见 docs/dispatch/phase-3.5/p3.5-ui-merge.md，先定 C1，再派 A、B 两批。 2026-12-07 C1 执行（83497e3 删除根目录 AGENTS.md、CLAUDE.md），B5 裁定保留右上角，A2 更正为低级别；拆成 R1 字体、R2 镜位、R3 设计收尾三单并行。 2026-12-08 R3 第二轮合入 8a2863e；三轮全量 151/152、152/152、151/152，失败均为既有 WebKit 偶发 A6（A/B 已排除 R3）；两套机位 44 + 64 张无失败。剩余 A3、A6、A7、A8、B8 不阻塞。"
     },
     {
       "id": "p3_handoff_limits",
@@ -726,13 +726,14 @@
       {
         "id": "P3.5-R3",
         "title": "新界面设计收尾",
-        "status": "returned",
+        "status": "merged",
         "brief": "docs/dispatch/phase-3.5/p3.5-r3-design-refine.md",
         "worktree": "E:/Workteree/SENKIRO/mvpr-design-refine",
-        "review": "2026-12-07 第一轮：视觉收尾通过；合入后三轮全量 151/152、152/152、151/152，WebKit 手机端 Atlas 流程稳定抛 ResizeObserver 循环错误，A/B 对照确认由 R3 引入，撤回合并并退回修。",
-        "head": "2f97608",
+        "review": "2026-12-07 第一轮因 WebKit ResizeObserver 循环退回；2026-12-08 第二轮合入 8a2863e（修复 2a0a69d），WebKit 重复 10 次全过，三轮全量失败均为既有 A6。",
+        "head": "53eef04",
         "executor": "Gemini 4 Neon",
-        "report": "docs/dispatch/reports/mvpr-design-refine.md"
+        "report": "docs/dispatch/reports/mvpr-design-refine.md",
+        "merge": "8a2863e"
       }
     ]
   }

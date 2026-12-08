@@ -138,6 +138,10 @@ export const phases = [
       extras: [['docs/dispatch/phase-3.5/p3.5-r1-fonts.md', '派单书'], ['docs/dispatch/reports/mvpr-fonts.md', '交接报告']], branch: 'feat/mvpr-fonts', worktree: 'E:\\Workteree\\SENKIRO\\mvpr-fonts',
       decision: '关闭 A1、A2：测试侧只放过 Firefox 本地字体分片中止；9 个 CJK 字重都在用，A3 暂不处理。',
     }],
+    ['R3', '新界面设计收尾', ['Gemini'], 'parallel-4', [['8a2863e', '第二轮合入集成线']], {
+      extras: [['docs/dispatch/phase-3.5/p3.5-r3-design-refine.md', '派单书'], ['docs/dispatch/reports/mvpr-design-refine.md', '交接报告']], branch: 'feat/mvpr-design-refine', worktree: 'E:\\Workteree\\SENKIRO\\mvpr-design-refine',
+      decision: '第一轮因 WebKit ResizeObserver 循环退回；第二轮锁定手机导航栏行高后合入，关闭 A4、B1–B7。',
+    }],
   ] },
 ];
 
@@ -172,6 +176,7 @@ export const validationPoints = [
   ['P3.5-F2', 'ffde4a4', '3.5', /合入点 `ffde4a4`.*1144 项单测/, { e2e: [149, 149] }],
   ['P3.5-R2', '86aea8e', '3.5', /合入点 `86aea8e`.*1146 项单测/, { e2e: [151, 151] }],
   ['P3.5-R1', '59bfe24', '3.5', /合入点 `59bfe24`.*1146 项单测/, { e2e: [152, 152] }],
+  ['P3.5-R3', '8a2863e', '3.5', /合入点 `8a2863e`.*1146 项单测/],
 ];
 
 export const matrixSlices = [
