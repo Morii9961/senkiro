@@ -31,6 +31,8 @@
 @media (max-width: 767px) {
   .shell[data-layout="page"] {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    align-items: start;
     gap: 0;
     padding: 0;
   }
