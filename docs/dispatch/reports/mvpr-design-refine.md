@@ -4,7 +4,7 @@
 - **Unit**: `P3.5-R3`（新界面设计收尾，集成目标 `integration/phase-3.5`）
 - **Branch**: `feat/mvpr-design-refine`
 - **Base Commit**: `ceea48cf2e8e8d9795907629fd977257506a1c38`
-- **Head Commit**: 代码基线 `0f4114eaaaf78d3aa65a104d7d8716980a8af014`（本报告与 `DESIGN.md`、`docs/design-decisions.md` 在其上紧随提交，最终 HEAD SHA 见回执）
+- **Head Commit**: 代码基线 `2a0a69d333415cb6169e085045a4e3f5a9b9db7f`（已纯合并 `a259ec2`，本报告紧随其上提交，最终 HEAD SHA 见回执）
 - **Model Used**: `Gemini 4 Neon`（依据 `HANDOFF_PROTOCOL.md §2 第 5 条`，全部提交仅署 Gemini 共同作者行）
 
 ## 1. Owned Paths Check
@@ -94,3 +94,41 @@
 - [x] No API keys, tokens, `.env` or `data/raw/` committed
 - [x] No fabricated station/fare/schedule facts; unknowns use `null`
 - [x] Synthetic data / non-valid tickets explicitly guarded
+
+## 第一轮退回修复
+
+### 1. 合入集成基线
+
+- 在本分支执行纯合并：`git merge --no-ff a259ec2 -m "Merge integration/phase-3.5 (a259ec2: P3.5-R1, P3.5-R2) into feat/mvpr-design-refine"` → 合并提交 `1346ced99b76a1573c1e9c8e9ebff42860f2ef85`（无共同作者行），将 P3.5-R1、P3.5-R2 纳入本地基线后统一修复并全量验证。
+- 修复后 `git diff --name-only a259ec2...HEAD` 仍为上述 20 个 `ownedPaths` 文件，零越界修改。
+
+### 2. 根因定位
+
+- 在原候选头 `2f97608` 下以 `390×844` WebKit 复测 `exit-gate-3.spec.ts:92`（`--repeat-each=2`），2/2 次稳定复现 `pageerror: ResizeObserver loop completed with undelivered notifications.`。
+- 对 `window.ResizeObserver` 加桩追踪各步骤尺寸，定位报错精确发生在从 `footprint` 点击进入 `museum` 页签的瞬间（URL `/?module=journey&line=sk%3Aline%3Akansai%3Ajr-west-kyoto&view=museum`）：此时 `<CommandDock>`（`position: static; width: 390px`）的高度在同一帧内连续跳变为 `178.0px` → `336.0px` → `255.3px` → `274.3px` → `178.0px`。
+- 机理：R3 初版（`411e07f`）在 [apps/web/src/shell/AppShell.module.css](../../apps/web/src/shell/AppShell.module.css) 将整页容器 `.shell[data-layout="page"]` 的 `align-items` 由 `start` 改为 `stretch`（以配合桌面端双列 `100dvh` 满高粘滞左侧栏），但在 `@media (max-width: 767px)` 下未重置行高与垂直对齐。由于 `.shell` 具有 `min-height: 100dvh`（`844px`），且网格两行默认为 `auto`，当手机端切换到内容总高短于视口的整页界面（如纪念票收藏册空态与新建表单切换过程）时，CSS Grid 按 `align-items: stretch` 拉伸第一行 `<CommandDock>` 以填补剩余高度；该高度变化立刻触发 `AppShell.tsx` 中 `useDockBottom` 的 `ResizeObserver` 在同帧回调里向网格容器 `.shell` 写回 `--sk-dock-bottom`，从而在 WebKit 中抛出 `ResizeObserver loop completed with undelivered notifications.`。
+
+### 3. 改动说明（纯 CSS 修复）
+
+- **唯一代码改动**：[apps/web/src/shell/AppShell.module.css](../../apps/web/src/shell/AppShell.module.css) 第 31–39 行（`@media (max-width: 767px)` 下的 `.shell[data-layout="page"]`）追加 `grid-template-rows: auto 1fr;` 与 `align-items: start;`，使手机端整页顶部栏始终保持内容固有高度 `auto`（约 `178px`），剩余视口交给内容区 `1fr`。
+- 未改动 `AppShell.tsx`，未过滤任何 `pageerror`/`ResizeObserver` 错误；桌面端（`>= 768px`）B1 满高左栏与地图模式（`data-layout="map"`）B2 手机端 Atlas 抽屉高度分配均保持原样。
+- 修复提交：`2a0a69d333415cb6169e085045a4e3f5a9b9db7f`（`fix(web): lock mobile full-page dock row to auto height to stop WebKit ResizeObserver loop`，仅署 Gemini 共同作者行）。
+
+### 4. 修复后验证结果（真实运行记录，未放宽超时与断言）
+
+- `pnpm check` → Exit `0`（Biome 检查 635 个文件 0 错误 0 警告；`turbo run typecheck` 14/14 包通过）。
+- `pnpm test` → Exit `0`（27/27 任务，**1,146** 项测试全过；合入 R1/R2 后 `@senkiro/web` 由 243 增至 245 项）。
+- `pnpm build` → Exit `0`（14/14 包通过）。
+- **WebKit 专项回归 10 次连续复测**：
+  - 命令：`$env:SENKIRO_E2E_PORT='27485'; pnpm --filter @senkiro/web exec playwright test tests/e2e/exit-gate-3.spec.ts -g "mobile Atlas entry" --project=webkit --repeat-each=10`
+  - 结果：Exit `0`，**10/10 全部通过（2.0m）**，10 次均记录 `errors=0`。
+- **全量 E2E 四配置（152 项，首跑与复跑分开记录）**：
+  - **首跑（First run）**：`$env:SENKIRO_E2E_PORT='27486'; pnpm test:e2e` → Exit `1`，**151/152 通过（12.0m）**；WebKit 全量（含 `exit-gate-3.spec.ts:92` 12.3s、`errors=0`）全部通过。唯一失败项为 `[chromium] exit-gate-3.spec.ts:193`（导出 SQLite 备份步骤等待 `download` 事件触及 180s 超时）；立即单跑复核该用例（`$env:SENKIRO_E2E_PORT='27487'; pnpm --filter @senkiro/web exec playwright test tests/e2e/exit-gate-3.spec.ts -g "real SQLite" --project=chromium`）→ Exit `0`，`13.6s` 通过（`errors=0`），确认为偶发超时波动。
+  - **复跑（Rerun）**：`$env:SENKIRO_E2E_PORT='27488'; pnpm test:e2e` → Exit `0`，**152/152 全部通过（9.1m）**，覆盖 `chromium`、`chromium-software`、`firefox`、`webkit` 全部四套配置，0 失败。
+- **生产构建双套复拍与目视核查**：
+  - W2 复拍：`SENKIRO_MVPR_EXIT_PORT=27475 node apps/web/tests/mvpr-exit/capture.mjs --tag r3-refine-fix` → Exit `0`，**44/44 张成功**（`overflow=0 errors=0`）。
+  - P3.5 复拍：`SENKIRO_CAPTURE_P35=1 SENKIRO_E2E_PORT=27466 SENKIRO_SHOT_DIR=E:\Workteree\SENKIRO\mvpr-design-refine\apps\web\playwright-report\phase35-r3-fix pnpm --filter @senkiro/web exec playwright test --project=chromium` → Exit `0`（2.0m），**64/64 张成功**（浅色 32 张 + 深色 32 张，`failures: []`、`errors: []`、`overflowX: false`）。
+  - 目视核查（已逐张打开确认）：
+    - 手机端 Atlas 机位 `r3-refine-fix/10-atlas-station-actions-m-{light,dark}.png` 与 `phase35-r3-fix/13-mobile-atlas-station-390x844-{light,dark}.png`：顶部栏紧凑（约 `178px`），上方露出约 `240–250px` 地图，右上角 `i` 版权贴纸完整无遮挡，F3 `跳到车站操作`、站名 `大阪`、运营商及站号清晰可见，B2 无任何退化。
+    - 手机端整页短页与路线页 `r3-refine-fix/06-journey-museum-m-{light,dark}.png`、`01-route-page-m-light.png` 与 `phase35-r3-fix/16a-mobile-footprint-390x844-light.png`：顶部栏固定约 `178px` 不再拉伸；桌面端 `r3-refine-fix/01-route-page-d-light.png` 左栏仍保持满高贴合（B1 无退化）。
+- **未测项**：实体手机真机（iOS/Android 触控与系统输入法）、Expo WebView 原生容器、系统独占全屏。
