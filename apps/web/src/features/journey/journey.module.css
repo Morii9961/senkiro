@@ -842,6 +842,7 @@
 
 .workspaceTitle,
 .sectionHeading,
+.emptyTitle,
 .routeTitle {
   font-family: var(--sk-font-serif);
 }
@@ -933,6 +934,129 @@
 .input {
   border: 0;
   border-bottom: var(--sk-hairline) solid var(--sk-color-rule);
+  border-radius: 0;
   background: var(--sk-color-surface-sunken);
+}
+
+.input::placeholder {
+  color: var(--sk-color-text-subtle);
+  opacity: 1;
+}
+
+.input:focus {
+  border-bottom-color: var(--sk-color-seal);
+  box-shadow: inset 0 -1px 0 var(--sk-color-seal);
+}
+
+.composerCard {
+  padding: var(--sk-space-4) 0;
+  border: 0;
+  border-top: var(--sk-rule, 2px) solid var(--sk-color-rule);
+  border-bottom: var(--sk-hairline) solid var(--sk-color-hairline-strong);
+  border-radius: 0;
+  background: transparent;
+}
+
+.provenanceBadge {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  color: var(--sk-color-text-subtle);
+}
+
+.provenanceBadge::before {
+  margin-right: 0.25em;
+  content: "※";
+}
+
+.primaryBtn,
+.actionBtn,
+.toggleBtn,
+.smallBtn,
+.dangerBtn,
+.entryForm .secondaryBtn {
+  border-radius: 0;
+}
+
+.primaryBtn {
+  border-color: var(--sk-color-seal);
+  background: var(--sk-color-seal);
+  color: var(--sk-color-seal-ink);
+}
+
+.actionBtn,
+.toggleBtn,
+.smallBtn,
+.entryForm .secondaryBtn {
+  border-color: var(--sk-color-hairline-strong);
+  background: transparent;
+  color: var(--sk-color-text);
+}
+
+.toggleBtn[aria-pressed="true"],
+.entryForm .secondaryBtn[aria-pressed="true"] {
+  border-color: var(--sk-color-text);
+  background: var(--sk-color-text);
+  color: var(--sk-color-text-inverse);
+}
+
+.dangerBtn {
+  border-color: var(--sk-color-seal);
+  background: transparent;
+  color: var(--sk-color-seal);
+}
+
+.primaryBtn:disabled,
+.actionBtn:disabled,
+.dangerBtn:disabled,
+.entryForm .secondaryBtn:disabled {
+  border-color: var(--sk-color-hairline-strong);
+  background: var(--sk-color-surface-sunken);
+  color: var(--sk-color-text-subtle);
+  opacity: 1;
+}
+
+.emptyBox {
+  padding: var(--sk-space-5) 0;
+  border: 0;
+  border-top: var(--sk-hairline) solid var(--sk-color-hairline);
+  border-bottom: var(--sk-hairline) solid var(--sk-color-hairline);
+  border-radius: 0;
+  background: transparent;
+  text-align: left;
+}
+
+.entryOptions:not([hidden]),
+.entryPathChoice,
+.entryLeg,
+.entryQuote,
+.entryRoute,
+.entryWarning,
+.reviewLegCard,
+.segmentList,
+.segmentOption,
+.echoCard,
+.warningBanner,
+.errorBanner,
+.metaPill,
+.unconfirmedPill,
+.vehiclePill,
+.provenanceTag,
+.syntheticBadge,
+.missingBadge,
+.freeFareBadge {
+  border-radius: 0;
+}
+
+.entryLeg,
+.reviewLegCard,
+.segmentList {
+  background: transparent;
+}
+
+.entryAmount {
+  font-family: var(--sk-font-num);
+  font-stretch: 70%;
+  font-weight: 500;
 }
 /* biome-ignore-end lint/style/noDescendingSpecificity: end of Exhibition Timetable ruled journey rows */

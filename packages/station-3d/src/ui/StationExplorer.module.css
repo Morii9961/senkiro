@@ -1029,7 +1029,7 @@
     display: none;
   }
   .viewport {
-    height: min(62vh, 560px);
+    height: clamp(20rem, calc(100dvh - 24rem), 31rem);
   }
 }
 @container station-explorer (width < 640px) {

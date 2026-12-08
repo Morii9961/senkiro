@@ -16,6 +16,19 @@
 
 ---
 
+## 2026-12-07 · P3.5-R3 整页布局、手机端 Atlas 高度分配与新界面 Exhibition Timetable 收尾
+
+- **决定**：
+  - **整页模式（B1）**：保留 P3.5 的 `[data-layout="page"]`（Route / Journey / Profile 主图卸载），将左栏收束为全高粘性展签轨（`clamp(18rem, 24vw, 22rem)`，`height: 100dvh`，`1px solid --sk-color-rule` 竖向压条），右侧取消外框卡片与视口外边距，直接铺陈连续 `--sk-color-surface` 纸面（`max-width: 64rem`）与 `2px` 页头主墨线，Route 单方案行表采用 `auto-fit` 铺满表宽。
+  - **手机端 Atlas 条目（B2）**：390×844 下将顶部 Dock 的起终点入口改为单行两列、收紧内边距使 Dock 总高降至约 `165px`，同时将 Atlas 底部抽屉限制为 `min(50dvh, calc(100dvh - var(--sk-dock-bottom) - 10rem))`，确保首屏同时看见约 `235px` 地图与站点条目开头及 F3「跳到车站操作」按钮。
+  - **标题字体与 P3.5 新界面（B3 / B4 / B6 / B7）**：统一 `ModulePage`、`AtlasEncyclopedia`、Footprint、票册、车型图鉴与空白状态标题为 `var(--sk-font-serif)` 700；全量清零残余圆角与嵌套框线，乘车录入空白输入补齐既有本地化占位符，票册与录入主操作统一为朱印 `--sk-color-seal`，禁态按钮改用高对比凹槽灰字，`<fieldset>` 标题横线移至 `<legend>` 自身顶缘避免穿字，`TicketsCalculator` 在 Route 内取消 `12rem` 右对齐限制改为左齐大数字；Journey 四页签保持单行发丝线文字页签并在窄屏横向可滑。
+  - **版权框（B5）**：依总控裁定保留右上角位置，仅用 CSS 移除 `MapCanvas.module.css` 暗色 `invert(0.9)` 滤镜并改为 `26×26px` 零圆角主题自适应方框与居中衬线斜体 `i`。
+  - **Hub 3D 视口裁切**：在 `StationExplorer.module.css` `@container (width < 960px)` 下将 `.viewport` 高度调为 `clamp(20rem, calc(100dvh - 24rem), 31rem)`，避免 1440×900 抽屉底部图例与缩放条被粘性页脚裁半。
+- **理由**：在不改动任何 P3.5 业务逻辑、路由契约、文案、`data-*` 与 ARIA 名称的前提下，将合入后遗留的旧卡片/圆角/双套结构缝隙统一收敛至 `DESIGN.md` 定义的「展厅里的时刻表」单一语法。
+- **影响**：`DESIGN.md`、`packages/ui-kit/src/components/DrawerPanel.module.css`、`packages/station-3d/src/ui/StationExplorer.module.css`、`apps/web/src/shell/{AppShell,CommandDock,ModulePage,MapCanvas}.module.css`、`apps/web/src/modules/modules.module.css`、`apps/web/src/features/{atlas,atlas/journey,journey,route,tickets-museum,vehicles}/*.module.css` 及纯表现 `ride-entry-{search,composer,leg}.tsx`、`apps/web/tests/e2e/phase35-ui.capture.ts`。
+- **依据**：对比基线 `mvpr-ui-merge` 44 张实拍与本单生产构建实拍 `mvpr-exit/r3-refine/`（44 张，0 失败/0 报错/0 溢出）及重写后的 `phase35-r3/`（64 张，0 失败/0 报错/0 溢出）全部 108 张截图逐张目检确认。
+- **状态**：定稿
+
 ## 2026-12-07 · 选定 01 展签 × 03 时刻表融合方案与 D3b 低饱和鉄紺深色
 
 - **决定**：

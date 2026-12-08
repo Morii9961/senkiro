@@ -14,22 +14,27 @@
 }
 
 /*
- * Full-page modules (Route, Journey, Profile): the dock becomes a sticky side rail and the
- * page takes the rest of the viewport. No map is mounted behind it.
+ * Full-page modules (Route, Journey, Profile): the dock becomes a full-height sticky
+ * exhibition rail and the page takes the rest of the viewport on continuous paper. No map
+ * is mounted behind it.
  */
 .shell[data-layout="page"] {
+  --sk-page-rail-width: clamp(18rem, 24vw, 22rem);
   display: grid;
-  grid-template-columns: var(--sk-dock-width) minmax(0, 1fr);
-  align-items: start;
-  gap: var(--sk-space-4);
-  padding: var(--sk-space-4);
+  grid-template-columns: var(--sk-page-rail-width) minmax(0, 1fr);
+  align-items: stretch;
+  gap: 0;
+  padding: 0;
+  background: var(--sk-color-surface);
 }
 
 @media (max-width: 767px) {
   .shell[data-layout="page"] {
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--sk-space-3);
-    padding: var(--sk-space-3);
+    grid-template-rows: auto 1fr;
+    align-items: start;
+    gap: 0;
+    padding: 0;
   }
 }
 
@@ -53,7 +58,11 @@
 /* On wide screens, keep the route column beside the prefilled guide. */
 @media (min-width: 88rem) {
   .shell[data-route-guide="open"] {
-    --sk-route-guide-width: 66rem;
+    --sk-route-guide-width: min(52rem, calc(100vw - 38rem));
+  }
+
+  .shell[data-layout="page"][data-route-guide="open"] {
+    padding-right: var(--sk-route-guide-width);
   }
 
   .shell[data-route-guide="open"]:has(.modulePanel) {
@@ -65,28 +74,17 @@
   }
 }
 
-/* MapLibre's attribution sits just right of the column, never under it. */
-.shell :global(.maplibregl-ctrl-bottom-left) {
-  left: var(--sk-dock-width);
-  transition: left var(--sk-duration-base) var(--sk-ease-out);
-}
-
 @media (max-width: 767px) {
   .modulePanel {
     border-top: 0;
   }
 
+  .shell[data-module="atlas"] .modulePanel {
+    --sk-sheet-max-height: min(50dvh, calc(100dvh - var(--sk-dock-bottom) - 10rem));
+  }
+
   .shell[data-module="route"] .modulePanel {
     --sk-sheet-max-height: min(72dvh, calc(100dvh - var(--sk-dock-bottom)));
-  }
-
-  .shell :global(.maplibregl-ctrl-bottom-left) {
-    left: 0;
-  }
-
-  /* Phone: the attribution sits above the hub quick entry instead of under it. */
-  .shell[data-hub-entry="visible"] :global(.maplibregl-ctrl-bottom-left) {
-    bottom: var(--sk-hub-entry-height);
   }
 }
 

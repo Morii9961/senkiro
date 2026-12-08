@@ -59,16 +59,21 @@
 
 ## 5. 布局
 
-- **结构骨架**：全屏 MapLibre 线网底板 + 贴左缘全高一体化展签柱（`CommandDock` 居顶、模块面板无缝紧接其下同宽展开，消除宽台阶）+ 右侧全高贴边 `HubPanel` 3D/2D 抽屉。
+- **双模式结构骨架（Phase 3.5 收敛）**：
+  - **地图模式（`[data-layout="map"]`：Atlas 与站内 Hub）**：全屏 MapLibre 线网底板 + 贴左缘全高一体化展签柱（`CommandDock` 居顶、模块面板无缝紧接其下同宽展开）+ 右侧全高贴边 `HubPanel` 3D/2D 抽屉。
+  - **整页模式（`[data-layout="page"]`：Route、Journey、Profile）**：主地图卸载；桌面端为全高贴边双栏印刷页——左侧粘性全高展签导航柱（`--sk-page-rail-width: clamp(18rem, 24vw, 22rem)`，右侧 `1px solid --sk-color-rule` 通高竖线压条，消除 Dock 下方空白）+ 右侧连续无外框零卡片纸面（`max-width: 64rem`，`--sk-color-accent` 指向主墨色以约束朱印仅用于三处，`2px solid --sk-color-rule` 页头底线与明朝 `var(--sk-font-serif)` 标题）。
 - **列宽与对齐线**：
-  - 窄柱（Atlas / Profile）：`400px`（`25rem`）；
-  - 宽柱（Route / Tickets / Journey / Footprint / Museum）：`min(760px, calc(100vw - 360px))`（将 Tickets 纳入宽柱，确保总价居首屏折线之上）；
-  - 宽屏叠加 Route 换乘向导（`min-width: 88rem` 且 `data-route-guide="open"`）：右侧给 Hub 留 `66rem`，左柱自适应 `min(47.5rem, calc(100vw - 66rem))`；
-  - 首页闭合态（Atlas 首页未开面板）：保留 `01` 标准两行发丝线起终点 Dock，下方展示无框枢纽快速入口展牌，右下仅留一行线网就绪微字与紧凑 `ⓘ` 署名按钮。
+  - 地图模式窄柱（Atlas）：`400px`（`25rem`）；
+  - 整页模式左轨：`clamp(18rem, 24vw, 22rem)`（`288px–352px`），右页正文最大 `64rem`，单列与多列方案卡片采用 `auto-fit` 铺满表宽；
+  - 宽屏叠加 Route 换乘向导（`min-width: 88rem` 且 `data-route-guide="open"`）：右侧给 Hub 留 `min(52rem, calc(100vw - 38rem))`，`[data-layout="page"]` 右侧留出等宽内边距避免遮挡；
+  - 首页闭合态（Atlas 首页未开面板）：保留 `01` 标准两行发丝线起终点 Dock，下方展示无框枢纽快速入口展牌，右下保留线网就绪微字；地图版权 `ⓘ` 按钮固定于地图**右上角**（CSS 纯样式 `26×26px` 零圆角方框 + 居中衬线斜体 `i`，暗色随 `--sk-color-surface` 自适应，不使用 `invert` 滤镜）。
 - **宽度档位**：
-  - `1440px`：左全高柱（400/760px）+ 中间地图 + 右全高 Hub（512–896px）；宽柱下 Dock 内部容器查询（`@container dock (min-width: 36rem)`）自动折叠起终点为左右两列、导航与地域并排一行，把高度还给内页。
-  - `820px`：左柱与右 Hub 自适应收缩，宽柱按 `calc(100vw - 360px)` 保留右侧地图缝隙。
-  - `390px`（手机）：Dock 贴顶全宽（两行起终点 + 横向可滑文字导航），面板为自下而上零圆角 1px 墨线顶边 Bottom Sheet，MapLibre `ⓘ` 自动抬升至枢纽入口上方。
+  - `1440px`：地图模式下左全高柱（`400px`）+ 地图 + 右全高 Hub（`512–896px`）；整页模式下左全高轨（`345px`）+ 右展签正文纸面（无外框）。
+  - `820px`：地图模式右 Hub 自适应收缩；整页模式左轨收缩至 `clamp(18rem, 24vw, 22rem)`，右页流式排布。
+  - `390px`（手机）：
+    - 顶部 Dock 贴顶全宽且紧凑化（`出发`/`到达` 折叠为单行两列 + 横向可滑文字导航，总高约 `160–170px`）；
+    - Atlas 站条目 Bottom Sheet 限制初始高度为 `min(50dvh, calc(100dvh - var(--sk-dock-bottom) - 10rem))`，保证上方留出约 `235–260px` 可视地图与右上角 `ⓘ` 方框，同时首屏可见 F3「跳到车站操作」按钮与站名/运营商/站号开头；
+    - 整页模式下 Dock 转为静态顶栏，Journey 四页签保持单行横向可滑不折行。
 
 ## 6. 招牌时刻（每页最多一个）
 

@@ -160,7 +160,7 @@
   flex-wrap: wrap;
   align-items: flex-end;
   gap: 0 var(--sk-space-5);
-  margin: calc(var(--sk-space-2) * -1) 0 0;
+  margin: 0;
   padding: 0;
   border-bottom: var(--sk-hairline) solid var(--sk-color-hairline);
   list-style: none;
@@ -171,7 +171,7 @@
 .tabCurrent {
   display: inline-flex;
   align-items: center;
-  min-height: 2.25rem;
+  min-height: 2.5rem;
   margin-bottom: -1px;
   padding: 0;
   border: 0;
@@ -180,6 +180,7 @@
   color: var(--sk-color-text-muted);
   font-size: var(--sk-text-sm);
   font-weight: 400;
+  white-space: nowrap;
   text-decoration: none;
   cursor: pointer;
 }
@@ -210,9 +211,10 @@
 .contextActions {
   display: grid;
   gap: var(--sk-space-2);
-  padding: var(--sk-space-3);
-  border: var(--sk-hairline) solid var(--sk-color-hairline-strong);
-  border-radius: var(--sk-radius-md);
+  padding: var(--sk-space-3) 0 0;
+  border: 0;
+  border-top: var(--sk-rule, 2px) solid var(--sk-color-rule);
+  border-radius: 0;
 }
 
 .jumpToActions {
@@ -220,15 +222,45 @@
   display: inline-flex;
   align-items: center;
   gap: var(--sk-space-1);
-  min-height: var(--sk-control-height);
+  min-height: 2.25rem;
   padding: 0 var(--sk-space-3);
   border: var(--sk-hairline) solid var(--sk-color-hairline-strong);
-  border-radius: var(--sk-radius-md);
-  background: var(--sk-color-surface-raised);
-  color: var(--sk-color-accent);
-  font-size: var(--sk-text-sm);
-  font-weight: 600;
+  border-radius: 0;
+  background: transparent;
+  color: var(--sk-color-text);
+  font-size: var(--sk-text-xs);
+  font-weight: 500;
   cursor: pointer;
+}
+
+.jumpToActions:hover {
+  border-color: var(--sk-color-rule);
+}
+
+@media (max-width: 767px) {
+  .tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 0 var(--sk-space-4);
+    scrollbar-width: none;
+  }
+
+  .tab {
+    min-height: var(--sk-touch-target);
+  }
+
+  .stack {
+    gap: var(--sk-space-3);
+  }
+
+  .section {
+    gap: var(--sk-space-1);
+  }
+
+  .lead {
+    font-size: var(--sk-text-xs);
+    line-height: 1.45;
+  }
 }
 
 @media (min-width: 768px) {
