@@ -401,7 +401,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       <div class="panel-head">
         <div><h2 id="current-title">Phase 3.5 · 当前调度</h2><p><strong>Phase 3.5 · Web MVP 体验修订</strong>　<a href="../dispatch/mvp-revision/original.md">13 项反馈、16 张原图</a> · 验收 9/9 · Exit Gate 3.5 通过 · main@1cd9458 · 总控 Claude</p>
         <p>已合入 9 单　<a href="../dispatch/phase-3.5/p3.5-w0-s1-facts.md">W0-S1 车站与服务事实</a>　<a href="../dispatch/phase-3.5/p3.5-w0-s2-references.md">W0-S2 票样、照片与官方素材</a>　<a href="../dispatch/phase-3.5/p3.5-w0-s3-station3d.md">W0-S3 站内 3D 帧率与全屏</a>　<a href="../dispatch/phase-3.5/p3.5-w1-s1-map.md">W1-S1 Atlas 地图与复合体</a>　<a href="../dispatch/phase-3.5/p3.5-w1-s2-route.md">W1-S2 地图选两端与票价分项</a>　<a href="../dispatch/phase-3.5/p3.5-w1-s3-journey.md">W1-S3 从上下车站录入乘车</a>　<a href="../dispatch/phase-3.5/p3.5-w1-s4-museum.md">W1-S4 票种、票面与纪念票收藏</a>　<a href="../dispatch/phase-3.5/p3.5-w1-s5-vehicles.md">W1-S5 车型识别与实拍图鉴</a>　<a href="../dispatch/phase-3.5/p3.5-w2-exit.md#w2-验收与-exit-gate-35总控-2026-12-06">W2 全链接线与 Exit Gate 3.5</a></p>
-        <p>Exit Gate 3.5 通过：13 项反馈 11 项通过，#9 录入、#10 票面有条件通过。W2 合入后全仓检查、构建通过，单测 27/27 个任务、1127 项，全量 E2E 144/144。F1 票面持久化已合入集成线 dc2089b（单测 1134 项，E2E 146/146，<a href="../dispatch/reports/mvpr-museum-face.md">报告</a>），F2、F3 已合入 ffde4a4（单测 1144 项，E2E 149/149），UI 重构已合入 bf9f3ad，问题清单 13 项已拆成 R1–R3 三张修复单并行派出，R2、R1 已合入，R3 第一轮退回（<a href="../dispatch/phase-3.5/p3.5-ui-merge.md">清单</a>）。<a href="../dispatch/phase-3.5/README.md">查看全部派单与验收记录</a></p>
+        <p>Exit Gate 3.5 通过：13 项反馈 11 项通过，#9 录入、#10 票面有条件通过。W2 合入后全仓检查、构建通过，单测 27/27 个任务、1127 项，全量 E2E 144/144。F1 票面持久化已合入集成线 dc2089b（单测 1134 项，E2E 146/146，<a href="../dispatch/reports/mvpr-museum-face.md">报告</a>），F2、F3 已合入 ffde4a4（单测 1144 项，E2E 149/149），UI 重构已合入 bf9f3ad，问题清单 13 项已拆成 R1–R3 三张修复单并行派出，R1–R3 都已合入（R3 第二轮 8a2863e），main 待发布（<a href="../dispatch/phase-3.5/p3.5-ui-merge.md">清单</a>）。<a href="../dispatch/phase-3.5/README.md">查看全部派单与验收记录</a></p>
           <svg role="img" aria-label="Phase 3.5 三波全部合入，Exit Gate 3.5 通过。验收 9/9" viewBox="0 0 760 88" width="100%" style="max-width:760px">
           <g stroke-width="3" fill="none"><path d="M32 34H710" stroke="var(--amber)"/></g>
           <g stroke-width="3"><circle cx="32" cy="34" r="7" fill="var(--amber)" stroke="var(--amber)"/><circle cx="335" cy="34" r="7" fill="var(--amber)" stroke="var(--amber)"/><circle cx="710" cy="34" r="7" fill="var(--amber)" stroke="var(--amber)"/></g>
@@ -538,9 +538,9 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
   </dialog>
   <script id="atlas-data" type="application/json">{
   "snapshot": {
-    "hash": "ed944cfc13638cdf86b16dab3ee2f85d0164693c",
-    "date": "2026-12-07T21:48:08+08:00",
-    "at": "2026-12-07T21:48:07+08:00",
+    "hash": "cc23dfd0119f503d37c4ec02be5cde3d546dbf3f",
+    "date": "2026-12-08T14:43:49+08:00",
+    "at": "2026-12-08T14:43:43+08:00",
     "summary": "验收 9/9，Exit Gate 3.5 通过：13 项反馈 11 项通过，#9 录入、#10 票面有条件通过；后续 F1–F3 不阻塞。",
     "path": "docs/status/project-status.json"
   },
@@ -11457,6 +11457,214 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
           "label": "阶段调度归档"
         }
       ]
+    },
+    {
+      "id": "P3.5-R3",
+      "phase": "P3.5",
+      "lane": "parallel-4",
+      "wave": "R3",
+      "state": "merged",
+      "title": "新界面设计收尾",
+      "branch": "feat/mvpr-design-refine",
+      "base": "ceea48cf2e8e8d9795907629fd977257506a1c38",
+      "declaredBase": "ceea48cf2e8e8d9795907629fd977257506a1c38",
+      "worktree": "E:\\Workteree\\SENKIRO\\mvpr-design-refine",
+      "crew": [
+        "Gemini"
+      ],
+      "nextCrew": null,
+      "relay": null,
+      "starts": "411e07f427d1c814c69c7319eb64d3d38efc215a",
+      "merges": [
+        {
+          "hash": "8a2863e1b9125bc423bc60f66fe32b46a32df209",
+          "parents": [
+            "5c1b7ccc2125889b6b381636242f978e2c0b7fa4",
+            "53eef041de4db05b5230a957bd01aa4f9b31ee0d"
+          ],
+          "date": "2026-12-08T13:41:01+08:00",
+          "author": "Morii9961",
+          "subject": "Merge P3.5-R3 design refine into integration/phase-3.5",
+          "kind": "unit",
+          "label": "第二轮合入集成线",
+          "packages": [
+            "web",
+            "station-3d",
+            "ui-kit"
+          ]
+        }
+      ],
+      "commits": [
+        {
+          "hash": "411e07f427d1c814c69c7319eb64d3d38efc215a",
+          "parents": [
+            "ceea48cf2e8e8d9795907629fd977257506a1c38"
+          ],
+          "date": "2026-12-07T19:35:55+08:00",
+          "author": "Morii9961",
+          "subject": "style(web,ui-kit): unify full-page layout, mobile Atlas height, and serif headings (B1-B3)",
+          "shortstat": {
+            "files": 11,
+            "insertions": 147,
+            "deletions": 61
+          }
+        },
+        {
+          "hash": "8468f04145cb96f17d2d5e3f32fc04650b605181",
+          "parents": [
+            "411e07f427d1c814c69c7319eb64d3d38efc215a"
+          ],
+          "date": "2026-12-07T19:39:43+08:00",
+          "author": "Morii9961",
+          "subject": "style(web): apply Exhibition Timetable finish to P3.5 surfaces, attribution, tabs, and calculator (B4-B7)",
+          "shortstat": {
+            "files": 11,
+            "insertions": 585,
+            "deletions": 227
+          }
+        },
+        {
+          "hash": "039bf8978821e724ef7d58f5636867d9527e32bf",
+          "parents": [
+            "8468f04145cb96f17d2d5e3f32fc04650b605181"
+          ],
+          "date": "2026-12-07T19:42:06+08:00",
+          "author": "Morii9961",
+          "subject": "test(e2e): rewrite phase35-ui.capture.ts cameras for P3.5 URLs and layout (A4)",
+          "shortstat": {
+            "files": 1,
+            "insertions": 93,
+            "deletions": 56
+          }
+        },
+        {
+          "hash": "0f4114eaaaf78d3aa65a104d7d8716980a8af014",
+          "parents": [
+            "039bf8978821e724ef7d58f5636867d9527e32bf"
+          ],
+          "date": "2026-12-07T20:11:09+08:00",
+          "author": "Morii9961",
+          "subject": "style(web,station-3d): center attribution icon, fix legend rule, and fit 3D viewport above footer",
+          "shortstat": {
+            "files": 4,
+            "insertions": 25,
+            "deletions": 12
+          }
+        },
+        {
+          "hash": "2f97608d7d57fff53e5d4ad3f6c65d3303f2d162",
+          "parents": [
+            "0f4114eaaaf78d3aa65a104d7d8716980a8af014"
+          ],
+          "date": "2026-12-07T20:28:53+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-3.5): update design rules and submit P3.5-R3 handoff report",
+          "shortstat": {
+            "files": 3,
+            "insertions": 122,
+            "deletions": 8
+          }
+        },
+        {
+          "hash": "1346ced99b76a1573c1e9c8e9ebff42860f2ef85",
+          "parents": [
+            "2f97608d7d57fff53e5d4ad3f6c65d3303f2d162",
+            "a259ec262cb4ba2082263a574447a7f5dcb2a6c2"
+          ],
+          "date": "2026-12-08T12:39:59+08:00",
+          "author": "Morii9961",
+          "subject": "Merge integration/phase-3.5 (a259ec2: P3.5-R1, P3.5-R2) into feat/mvpr-design-refine",
+          "shortstat": null
+        },
+        {
+          "hash": "2a0a69d333415cb6169e085045a4e3f5a9b9db7f",
+          "parents": [
+            "1346ced99b76a1573c1e9c8e9ebff42860f2ef85"
+          ],
+          "date": "2026-12-08T12:42:50+08:00",
+          "author": "Morii9961",
+          "subject": "fix(web): lock mobile full-page dock row to auto height to stop WebKit ResizeObserver loop",
+          "shortstat": {
+            "files": 1,
+            "insertions": 2,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "53eef041de4db05b5230a957bd01aa4f9b31ee0d",
+          "parents": [
+            "2a0a69d333415cb6169e085045a4e3f5a9b9db7f"
+          ],
+          "date": "2026-12-08T13:09:56+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-3.5): record P3.5-R3 round-1 rejection fix and verification",
+          "shortstat": {
+            "files": 1,
+            "insertions": 39,
+            "deletions": 1
+          }
+        }
+      ],
+      "signals": [],
+      "milestones": [],
+      "shortstat": {
+        "files": 32,
+        "insertions": 1013,
+        "deletions": 365
+      },
+      "touched": [
+        "web",
+        "station-3d",
+        "ui-kit"
+      ],
+      "packages": [],
+      "owned": [
+        "docs/**"
+      ],
+      "phase0Details": [],
+      "readOnly": [],
+      "decisions": [
+        {
+          "text": "第一轮因 WebKit ResizeObserver 循环退回；第二轮锁定手机导航栏行高后合入，关闭 A4、B1–B7。",
+          "path": "docs/dispatch/phase-3.5/README.md"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/dispatch/phase-3.5/README.md",
+          "text": "- 合入点 `8a2863e`：1146 项单测全部通过（27/27 个任务），全仓检查、构建通过。退回的那一项在 WebKit 下重复 10 次，10/10 通过。"
+        },
+        {
+          "path": "docs/dispatch/reports/mvpr-design-refine.md",
+          "text": "| **B7 · 票价计算器** | `.calc .fareLine` 继承 `.card` 的 `max-width: 12rem; text-align: right;`，导致 `410 日元` 悬浮于卡片中偏右；且此前未拍到 `Route` 内可展开的计算器状态。见 `ui-merge/11-legacy-tickets-{d,m}-light.png`。 | 桌面改回起点/终点双列、手机单列，取消误继承的右对齐限宽，恢复左对齐 Archivo 大号数字加小号单位（`410 日元` / `490 日元`），修齐日期宽度与 `\u003clegend>` 横线；在 `1440×900` 与 `390×844` 深浅四态均已展开实拍验证。见 `r3-refine/11-legacy-tickets-{d,m}-{light,dark}.png`；`phase35-r3/05d-route-calculator-1440x900-{light,dark}.png`、`14b-mobile-route-calculator-390x844-{light,dark}.png`。 |"
+        },
+        {
+          "path": "docs/dispatch/reports/mvpr-design-refine.md",
+          "text": "`pnpm check`（最终代码定稿后运行） → Exit `0`（Biome 检查 633 个文件 0 错误 0 警告；`turbo run typecheck` 14/14 包全部通过）。"
+        },
+        {
+          "path": "docs/dispatch/reports/mvpr-design-refine.md",
+          "text": "`pnpm build`（最终代码定稿后运行） → Exit `0`（14/14 包构建通过；`index-*.js` 614.30 kB / gzip 197.41 kB；E2E `bundle.spec.ts` 实测首屏 entry + static chunks 合计 `191.0 kB gzip`，与合入基线一致）。"
+        },
+        {
+          "path": "docs/dispatch/reports/mvpr-design-refine.md",
+          "text": "`pnpm check` → Exit `0`（Biome 检查 635 个文件 0 错误 0 警告；`turbo run typecheck` 14/14 包通过）。"
+        }
+      ],
+      "links": [
+        {
+          "path": "docs/dispatch/phase-3.5/p3.5-r3-design-refine.md",
+          "label": "派单书"
+        },
+        {
+          "path": "docs/dispatch/reports/mvpr-design-refine.md",
+          "label": "交接报告"
+        },
+        {
+          "path": "docs/dispatch/phase-3.5/README.md",
+          "label": "阶段调度归档"
+        }
+      ]
     }
   ],
   "packages": [
@@ -13911,6 +14119,40 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
         "evidenceCommit": null,
         "kind": "主控验收归档"
       }
+    },
+    {
+      "hash": "8a2863e1b9125bc423bc60f66fe32b46a32df209",
+      "label": "第二轮合入集成线",
+      "phase": "P3.5",
+      "unitId": "P3.5-R3",
+      "date": "2026-12-08T13:41:01+08:00",
+      "workspaces": [
+        "web",
+        "contracts",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit"
+      ],
+      "validation": {
+        "hash": "8a2863e1b9125bc423bc60f66fe32b46a32df209",
+        "unit": 1146,
+        "biome": null,
+        "packages": 14,
+        "e2e": null,
+        "text": "- 合入点 `8a2863e`：1146 项单测全部通过（27/27 个任务），全仓检查、构建通过。退回的那一项在 WebKit 下重复 10 次，10/10 通过。",
+        "path": "docs/dispatch/phase-3.5/README.md",
+        "evidenceCommit": null,
+        "kind": "主控验收归档"
+      }
     }
   ],
   "matrix": [
@@ -14096,8 +14338,8 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
     }
   ],
   "kpis": {
-    "commits": 426,
-    "merges": 48,
+    "commits": 433,
+    "merges": 49,
     "relays": 15,
     "parallelMean": 3,
     "parallelPeak": 4
@@ -14142,7 +14384,7 @@ const tracks = [
 ];
 const trackY = new Map(tracks.map(([id, , y]) => [id, y]));
 // Units dispatched after their wave merged: drawn late on a shared lane, outside the wave's turnouts.
-const lateUnits = new Set(['P1-S4', 'P3.5-F1', 'P3.5-F2', 'P3.5-F3', 'P3.5-UI', 'P3.5-R2', 'P3.5-R1']);
+const lateUnits = new Set(['P1-S4', 'P3.5-F1', 'P3.5-F2', 'P3.5-F3', 'P3.5-UI', 'P3.5-R2', 'P3.5-R1', 'P3.5-R3']);
 const highlights = {
   'P1-S3': [['R2 抑止', 'rescue'], ['R3 救援', 'open']],
   'P2-S2': [['CR-01 特批', '']],
