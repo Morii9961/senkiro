@@ -2,7 +2,7 @@
   "schema_version": "1.1",
   "project_id": "senkiro.main",
   "project_name": "SENKIRO",
-  "snapshot_at": "2026-12-08T14:43:43+08:00",
+  "snapshot_at": "2026-12-08T16:04:44+08:00",
   "source": {
     "branch": "integration/phase-3.5",
     "base_main_sha": "a1a4eb6",
@@ -314,7 +314,7 @@
     },
     {
       "id": "p35_ui_redesign_merge",
-      "title": "UI 重构与修复单 R1–R3 都已合入（8a2863e）· main 待发布",
+      "title": "UI 与 R1–R3 已合入 · 剩余 A3、A6、A7、A8、B8 派 R4、R5，修完再发布 main",
       "priority": "P1",
       "result": "2026-12-07 总控把 4 笔提交接到 a1a4eb6（f70c6db）后合入集成线 bf9f3ad，11 个冲突按 P3.5 结构优先解决。1144 项单测通过；全量 E2E 首跑 146/149（3 项 Firefox 字体分片中止，复跑通过）；W2 44 张机位无失败。问题清单 A1–A5、B1–B7、C1 见 docs/dispatch/phase-3.5/p3.5-ui-merge.md，先定 C1，再派 A、B 两批。 2026-12-07 C1 执行（83497e3 删除根目录 AGENTS.md、CLAUDE.md），B5 裁定保留右上角，A2 更正为低级别；拆成 R1 字体、R2 镜位、R3 设计收尾三单并行。 2026-12-08 R3 第二轮合入 8a2863e；三轮全量 151/152、152/152、151/152，失败均为既有 WebKit 偶发 A6（A/B 已排除 R3）；两套机位 44 + 64 张无失败。剩余 A3、A6、A7、A8、B8 不阻塞。"
     },
@@ -566,6 +566,15 @@
       "refs": [
         "docs/dispatch/phase-3.5/p3.5-ui-merge.md"
       ]
+    },
+    {
+      "id": "p35_fix_all_before_main",
+      "date": "2026-12-08",
+      "by": "morii",
+      "decision": "问题清单剩余各项（A3、A6、A7、A8、B8）全部修完再发布 main。",
+      "refs": [
+        "docs/dispatch/phase-3.5/p3.5-ui-merge.md"
+      ]
     }
   ],
   "phase_3_5": {
@@ -734,6 +743,22 @@
         "executor": "Gemini 4 Neon",
         "report": "docs/dispatch/reports/mvpr-design-refine.md",
         "merge": "8a2863e"
+      },
+      {
+        "id": "P3.5-R4",
+        "title": "测试稳定性与平面图圆角",
+        "status": "released",
+        "brief": "docs/dispatch/phase-3.5/p3.5-r4-stability.md",
+        "worktree": "E:/Workteree/SENKIRO/mvpr-stability",
+        "review": "2026-12-08 放行，与另一单并行，写区不重叠；执行者由 Morii 指派，按实际执行者署名。"
+      },
+      {
+        "id": "P3.5-R5",
+        "title": "中文字体瘦身",
+        "status": "released",
+        "brief": "docs/dispatch/phase-3.5/p3.5-r5-font-subset.md",
+        "worktree": "E:/Workteree/SENKIRO/mvpr-font-subset",
+        "review": "2026-12-08 放行，与另一单并行，写区不重叠；执行者由 Morii 指派，按实际执行者署名。"
       }
     ]
   }
