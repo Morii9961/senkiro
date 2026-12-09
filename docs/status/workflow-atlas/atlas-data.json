@@ -1,8 +1,8 @@
 {
   "snapshot": {
-    "hash": "07cf51850bdcab4758a4a078c60bbf0f80d410f1",
-    "date": "2026-12-09T21:21:28+08:00",
-    "at": "2026-12-09T21:21:28+08:00",
+    "hash": "2edafdb0a95dbb2421944c54f8d298cb6e2da6b1",
+    "date": "2026-12-09T22:07:53+08:00",
+    "at": "2026-12-09T22:07:53+08:00",
     "summary": "验收 9/9，Exit Gate 3.5 通过：13 项反馈 11 项通过，#9 录入、#10 票面有条件通过；后续 F1–F3 不阻塞。",
     "path": "docs/status/project-status.json"
   },
@@ -11400,6 +11400,129 @@
           "label": "阶段调度归档"
         }
       ]
+    },
+    {
+      "id": "P3.5-R6",
+      "phase": "P3.5",
+      "lane": "parallel-7",
+      "wave": "R6",
+      "state": "merged",
+      "title": "行政区几何单测冷启动超时",
+      "branch": "feat/mvpr-municipal-timeout",
+      "base": "07cf51850bdcab4758a4a078c60bbf0f80d410f1",
+      "declaredBase": "07cf51850bdcab4758a4a078c60bbf0f80d410f1",
+      "worktree": "E:\\Workteree\\SENKIRO\\mvpr-municipal-timeout",
+      "crew": [
+        "Claude"
+      ],
+      "nextCrew": null,
+      "relay": null,
+      "starts": "22914a7e79c0df5eab351125acd5962b6876f565",
+      "merges": [
+        {
+          "hash": "18088080a896f126697c5b47c49afa502d07551c",
+          "parents": [
+            "6996b6e5204395c3d233f02f8997aa364d5f1110",
+            "137fa323bc8f7159344d5762a8f8813347d3f274"
+          ],
+          "date": "2026-12-09T22:04:14+08:00",
+          "author": "Morii9961",
+          "subject": "Merge P3.5-R6 municipality test timeout into integration/phase-3.5",
+          "kind": "unit",
+          "label": "验收合入集成线",
+          "packages": [
+            "data-kansai"
+          ]
+        }
+      ],
+      "commits": [
+        {
+          "hash": "22914a7e79c0df5eab351125acd5962b6876f565",
+          "parents": [
+            "07cf51850bdcab4758a4a078c60bbf0f80d410f1"
+          ],
+          "date": "2026-12-09T22:01:50+08:00",
+          "author": "Morii9961",
+          "subject": "test(data-kansai): load municipality boundaries in a bounded beforeAll (P3.5-R6)",
+          "shortstat": {
+            "files": 1,
+            "insertions": 16,
+            "deletions": 3
+          }
+        },
+        {
+          "hash": "137fa323bc8f7159344d5762a8f8813347d3f274",
+          "parents": [
+            "22914a7e79c0df5eab351125acd5962b6876f565"
+          ],
+          "date": "2026-12-09T22:02:58+08:00",
+          "author": "Morii9961",
+          "subject": "docs(dispatch): add P3.5-R6 municipality timeout handoff report",
+          "shortstat": {
+            "files": 1,
+            "insertions": 159,
+            "deletions": 0
+          }
+        }
+      ],
+      "signals": [],
+      "milestones": [],
+      "shortstat": {
+        "files": 2,
+        "insertions": 175,
+        "deletions": 3
+      },
+      "touched": [
+        "data-kansai"
+      ],
+      "packages": [],
+      "owned": [
+        "docs/**"
+      ],
+      "phase0Details": [],
+      "readOnly": [],
+      "decisions": [
+        {
+          "text": "先量后修：几何加载挪进 beforeAll，钩子上限 30 秒；关闭 A9。",
+          "path": "docs/dispatch/phase-3.5/README.md"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/dispatch/phase-3.5/README.md",
+          "text": "- 合入点 `1808808`：1151 项单测全部通过（27/27 个任务），总控在集成线上 `pnpm test --force` 连跑四次都过，`municipalities.test.ts` 末次 1.4 秒；全仓检查、构建通过。R6 不动 Web 代码，`7bea6bb` 上的三轮全量 E2E 153/153 仍然有效。"
+        },
+        {
+          "path": "docs/dispatch/reports/mvpr-municipal-timeout.md",
+          "text": "机器：Windows 11，Intel i9-13900HX（8 个性能核 + 16 个能效核，32 个逻辑处理器），Node 24.15.0，pnpm 10.33.0，Vitest 5.1.2，Vite 8.4.0。"
+        },
+        {
+          "path": "docs/dispatch/reports/mvpr-municipal-timeout.md",
+          "text": "**全并发**：在根目录执行 `pnpm test --force`（Turborepo 扇出，27 个任务：各包 `test` 加上游 `typecheck`）。拆分读数的那几轮在后面加 `-- --testTimeout=60000`，让超时的用例也能跑完、打出读数（这个参数会传给所有包，只用于量测）。"
+        },
+        {
+          "path": "docs/dispatch/reports/mvpr-municipal-timeout.md",
+          "text": "`pnpm check` → 退出 `0`（Biome 全仓检查通过；`turbo run typecheck` 14/14，其中 13 个命中缓存）"
+        },
+        {
+          "path": "docs/dispatch/reports/mvpr-municipal-timeout.md",
+          "text": "为排除缓存影响补跑：`pnpm typecheck --force` → 退出 `0`（14/14，0 cached）；`pnpm build --force` → 退出 `0`（14/14，0 cached）"
+        }
+      ],
+      "links": [
+        {
+          "path": "docs/dispatch/phase-3.5/p3.5-r6-municipal-timeout.md",
+          "label": "派单书"
+        },
+        {
+          "path": "docs/dispatch/reports/mvpr-municipal-timeout.md",
+          "label": "交接报告"
+        },
+        {
+          "path": "docs/dispatch/phase-3.5/README.md",
+          "label": "阶段调度归档"
+        }
+      ]
     }
   ],
   "packages": [
@@ -13962,6 +14085,40 @@
         "evidenceCommit": null,
         "kind": "主控验收归档"
       }
+    },
+    {
+      "hash": "18088080a896f126697c5b47c49afa502d07551c",
+      "label": "验收合入集成线",
+      "phase": "P3.5",
+      "unitId": "P3.5-R6",
+      "date": "2026-12-09T22:04:14+08:00",
+      "workspaces": [
+        "web",
+        "contracts",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit"
+      ],
+      "validation": {
+        "hash": "18088080a896f126697c5b47c49afa502d07551c",
+        "unit": 1151,
+        "biome": null,
+        "packages": 14,
+        "e2e": null,
+        "text": "- 合入点 `1808808`：1151 项单测全部通过（27/27 个任务），总控在集成线上 `pnpm test --force` 连跑四次都过，`municipalities.test.ts` 末次 1.4 秒；全仓检查、构建通过。R6 不动 Web 代码，`7bea6bb` 上的三轮全量 E2E 153/153 仍然有效。",
+        "path": "docs/dispatch/phase-3.5/README.md",
+        "evidenceCommit": null,
+        "kind": "主控验收归档"
+      }
     }
   ],
   "matrix": [
@@ -14147,8 +14304,8 @@
     }
   ],
   "kpis": {
-    "commits": 437,
-    "merges": 51,
+    "commits": 439,
+    "merges": 52,
     "relays": 16,
     "parallelMean": 3,
     "parallelPeak": 4
