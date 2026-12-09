@@ -150,6 +150,10 @@ export const phases = [
       extras: [['docs/dispatch/phase-3.5/p3.5-r4-stability.md', '派单书'], ['docs/dispatch/reports/mvpr-stability.md', '交接报告']], branch: 'feat/mvpr-stability', worktree: 'E:\\Workteree\\SENKIRO\\mvpr-stability',
       relay: 'Gemini 4 Neon 留下未提交改动后额度用尽，总控另开 Claude 会话审读接手，只署 Claude。', decision: 'A6 查清为 WebKit 加载器日志，测试侧精确放过；关闭 A6、A7、A8、B8。',
     }],
+    ['R6', '行政区几何单测冷启动超时', ['Claude'], 'parallel-7', [['1808808', '验收合入集成线']], {
+      extras: [['docs/dispatch/phase-3.5/p3.5-r6-municipal-timeout.md', '派单书'], ['docs/dispatch/reports/mvpr-municipal-timeout.md', '交接报告']], branch: 'feat/mvpr-municipal-timeout', worktree: 'E:\\Workteree\\SENKIRO\\mvpr-municipal-timeout',
+      decision: '先量后修：几何加载挪进 beforeAll，钩子上限 30 秒；关闭 A9。',
+    }],
   ] },
 ];
 
@@ -187,6 +191,7 @@ export const validationPoints = [
   ['P3.5-R3', '8a2863e', '3.5', /合入点 `8a2863e`.*1146 项单测/],
   ['P3.5-R5', '7ee4bf7', '3.5', /合入点 `7ee4bf7`.*1146 项单测/, { e2e: [153, 153] }],
   ['P3.5-R4', '7bea6bb', '3.5', /合入点 `7bea6bb`.*1151 项单测/, { e2e: [153, 153] }],
+  ['P3.5-R6', '1808808', '3.5', /合入点 `1808808`.*1151 项单测/],
 ];
 
 export const matrixSlices = [

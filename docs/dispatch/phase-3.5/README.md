@@ -426,3 +426,11 @@ F1 开工后停在 S0 请示，没有改文件。实际执行者是 Gemini 4 Neo
 ## 2026-12-09 · A9 派单
 
 **Morii 定：先修 A9，再发布 `main`。** [P3.5-R6 行政区几何单测冷启动超时](p3.5-r6-municipal-timeout.md)：`data-kansai` 的 `municipalities.test.ts` 懒加载约 5.3 MB 的生成几何模块，冷启动并发时偶尔超过 Vitest 默认的 5 秒。先量清耗时再修，不改断言和全局配置。Gemini 额度用尽，由总控另开 Claude 会话执行，树 `E:\Workteree\SENKIRO\mvpr-municipal-timeout`，分支 `feat/mvpr-municipal-timeout`。
+
+## 2026-12-09 · R6 合入，问题清单清零
+
+**[P3.5-R6](../reports/mvpr-municipal-timeout.md) 验收通过，合入 `1808808`。** 执行者 Claude（总控另开会话），头 `137fa32`，2 笔提交只署 Claude 行；只改了 `packages/data-kansai/tests/municipalities.test.ts` 和报告，没有冲突。
+- 执行者先量：清掉缓存后单跑这个文件，几何加载 2.0–2.8 秒；在根目录 `pnpm test --force` 全并发下 7.5–10.2 秒，超过 Vitest 默认的 5 秒，这就是偶发原因。几何模块是生成产物，没有动。
+- 改法：把 `loadKansaiMunicipalityBoundaries()` 挪进这个 `describe` 的 `beforeAll`，只给这个钩子设 30 秒上限（最坏读数约 3 倍余量），断言、其他测试和全局配置都没改。执行者清缓存后 `pnpm test --force` 连跑五次全过。
+- 合入点 `1808808`：1151 项单测全部通过（27/27 个任务），总控在集成线上 `pnpm test --force` 连跑四次都过，`municipalities.test.ts` 末次 1.4 秒；全仓检查、构建通过。R6 不动 Web 代码，`7bea6bb` 上的三轮全量 E2E 153/153 仍然有效。
+- 问题清单 A1–A9、B1–B8、C1 全部关闭。按 Morii“全部修完再发布”的要求，总控随即把集成线发布到 `main`。

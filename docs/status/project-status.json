@@ -2,7 +2,7 @@
   "schema_version": "1.1",
   "project_id": "senkiro.main",
   "project_name": "SENKIRO",
-  "snapshot_at": "2026-12-09T21:21:28+08:00",
+  "snapshot_at": "2026-12-09T22:07:53+08:00",
   "source": {
     "branch": "integration/phase-3.5",
     "base_main_sha": "a1a4eb6",
@@ -780,11 +780,14 @@
       {
         "id": "P3.5-R6",
         "title": "行政区几何单测冷启动超时",
-        "status": "in_progress",
+        "status": "merged",
         "brief": "docs/dispatch/phase-3.5/p3.5-r6-municipal-timeout.md",
         "worktree": "E:/Workteree/SENKIRO/mvpr-municipal-timeout",
         "executor": "Claude Opus 5.5",
-        "review": "2026-12-09 放行，Gemini 额度用尽，总控另开 Claude 会话执行。"
+        "review": "2026-12-09 合入 1808808（只署 Claude）。几何加载挪进 beforeAll，钩子上限 30 秒；执行者五次、总控四次强制单测全过。",
+        "merge": "1808808",
+        "head": "137fa32",
+        "report": "docs/dispatch/reports/mvpr-municipal-timeout.md"
       }
     ]
   }

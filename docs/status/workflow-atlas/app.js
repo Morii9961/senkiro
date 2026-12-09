@@ -39,7 +39,7 @@ const trackY = new Map(tracks.map(([id, , y]) => [id, y]));
 // Value: how far left of the block's right edge the unit starts (its merge turns 24px later).
 const lateUnits = new Map([
   ['P1-S4', 102], ['P3.5-F1', 102], ['P3.5-F2', 102], ['P3.5-F3', 102], ['P3.5-UI', 102],
-  ['P3.5-R2', 102], ['P3.5-R1', 102], ['P3.5-R3', 102], ['P3.5-R5', 102], ['P3.5-R4', 190],
+  ['P3.5-R2', 102], ['P3.5-R1', 102], ['P3.5-R3', 102], ['P3.5-R5', 102], ['P3.5-R4', 190], ['P3.5-R6', 190],
 ]);
 const highlights = {
   'P1-S3': [['R2 抑止', 'rescue'], ['R3 救援', 'open']],
