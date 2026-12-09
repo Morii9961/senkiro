@@ -10,12 +10,26 @@ import {
   loadKansaiMunicipalityBoundaries,
   unresolvedKansaiStationMunicipalities,
 } from '@senkiro/data-kansai/municipalities';
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
 
 const date = '2026-12-03';
 const version = KANSAI_MUNICIPALITY_VERSION;
 
+/**
+ * Upper bound for the one hook that lazy-loads the ~5.3 MB of generated boundary modules.
+ * With the Vitest module cache cleared, the load measured 2.0–2.8 s for this file alone and
+ * 7.5–10.2 s under the root `pnpm test --force` fan-out (P3.5-R6 report); 30 s keeps about
+ * 3× headroom over the worst reading. The assertions stay under the default test timeout.
+ */
+const BOUNDARY_LOAD_TIMEOUT_MS = 30_000;
+
 describe('versioned Kansai municipality supplement', () => {
+  let geometries: Awaited<ReturnType<typeof loadKansaiMunicipalityBoundaries>>;
+
+  beforeAll(async () => {
+    geometries = await loadKansaiMunicipalityBoundaries();
+  }, BOUNDARY_LOAD_TIMEOUT_MS);
+
   it('maps ride endpoints using real Osaka, Kyoto and Kobe station IDs', () => {
     const endpoints = [
       ['sk:station:kansai:jr-west-osaka', '27127', '27', '大阪市北区'],
@@ -106,8 +120,7 @@ describe('versioned Kansai municipality supplement', () => {
     }
   });
 
-  it('pairs every leaf code with attributed geometry on the lazy subpath', async () => {
-    const geometries = await loadKansaiMunicipalityBoundaries();
+  it('pairs every leaf code with attributed geometry on the lazy subpath', () => {
     expect(atlas).not.toHaveProperty('loadKansaiMunicipalityBoundaries');
     expect(Object.keys(geometries)).toHaveLength(kansaiMunicipalities.size);
     expect(Object.values(geometries).some(({ type }) => type === 'MultiPolygon')).toBe(true);
