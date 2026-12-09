@@ -36,7 +36,11 @@ const tracks = [
 ];
 const trackY = new Map(tracks.map(([id, , y]) => [id, y]));
 // Units dispatched after their wave merged: drawn late on a shared lane, outside the wave's turnouts.
-const lateUnits = new Set(['P1-S4', 'P3.5-F1', 'P3.5-F2', 'P3.5-F3', 'P3.5-UI', 'P3.5-R2', 'P3.5-R1', 'P3.5-R3', 'P3.5-R5']);
+// Value: how far left of the block's right edge the unit starts (its merge turns 24px later).
+const lateUnits = new Map([
+  ['P1-S4', 102], ['P3.5-F1', 102], ['P3.5-F2', 102], ['P3.5-F3', 102], ['P3.5-UI', 102],
+  ['P3.5-R2', 102], ['P3.5-R1', 102], ['P3.5-R3', 102], ['P3.5-R5', 102], ['P3.5-R4', 190],
+]);
 const highlights = {
   'P1-S3': [['R2 抑止', 'rescue'], ['R3 救援', 'open']],
   'P2-S2': [['CR-01 特批', '']],
@@ -163,14 +167,13 @@ function blockTrains(block) {
   return units.map((unit, index) => {
     const lab = unit.phase === 'Lab';
     const wave = Number(unit.lane.at(-1)) || 1;
-    const offset = lateUnits.has(unit.id) ? block.width - 102 : lab || unit.lane === 'coord' ? 15 : unit.lane === 'contract' ? 43
+    const offset = lateUnits.has(unit.id) ? block.width - lateUnits.get(unit.id) : lab || unit.lane === 'coord' ? 15 : unit.lane === 'contract' ? 43
       : unit.lane === 'exit' ? block.width - (block.id === 'P1' ? 67 : block.id === 'P2' ? 90 : unit.merges.length ? 76 : 150)
-      : lateUnits.has(unit.id) ? block.width - 102 : unit.id === 'P2-D1' ? 54
+      : unit.id === 'P2-D1' ? 54
       : (block.id === 'P1' ? 51 : 103) + (wave - 1) * 7;
     const y = yFor(trackY.get(lab ? 'parallel-' + (index + 1) : unit.lane));
     const turns = unit.merges.map((merge, i) => {
-      const x = turnX.get(merge.hash) ?? (block.x + (lateUnits.has(unit.id) ? block.width - 78 : unit.lane === 'contract' ? 94
-        : lateUnits.has(unit.id) ? block.width - 78
+      const x = turnX.get(merge.hash) ?? (block.x + (lateUnits.has(unit.id) ? block.width - lateUnits.get(unit.id) + 24 : unit.lane === 'contract' ? 94
         : merge.hash === block.gate ? block.width - 24
         : merge.kind === 'gate' ? block.width - 8 : block.width - 48 + i * 12));
       return { ...merge, x };

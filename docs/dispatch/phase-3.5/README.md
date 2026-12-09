@@ -402,3 +402,23 @@ F1 开工后停在 S0 请示，没有改文件。实际执行者是 Gemini 4 Neo
 - 问题清单 A3 关闭。
 
 **R4 改由 Claude 接手。** Gemini 额度用尽，Morii 要求总控另开会话做 R4。原工作树里留有 Gemini 未提交的改动（5 个测试文件、`PlanPanel.tsx` 和一个新单测），新会话先审读这些改动，再决定沿用还是重做；署名改为 Claude 那一行。
+
+## 2026-12-09 · R4 合入，发布前验证全绿
+
+**[P3.5-R4](../reports/mvpr-stability.md) 验收通过，合入 `7bea6bb`。** Gemini 额度用尽后由总控另开的 Claude 会话接手，头 `3f60dfb`，2 笔提交只署 Claude 行；8 个文件都在派单写区内，没有冲突。报告第 2 节逐项写明 Gemini 未提交改动的去留：A8、A7、B8 沿用，A6 的过滤规则在查清根因后收紧，单测改用实测原文。
+- A6：执行者查清，跳转挂起期间旧页面新发的请求（MapLibre 创建 blob 工作线程、pmtiles 范围请求）会被 WebKit 加载器拒绝并记成一条控制台日志，Playwright 的 WebKit 后端再把它转成 `pageerror`；页面代码里没有可以接住的异常或 Promise 拒绝，所以只能在测试侧处理。`console-errors.ts` 只在 WebKit 下、只放过两种精确形态：本地 blob UUID 且调用栈指向 `AtlasMapView-*.js` 里 MapLibre 的 `acquire`，以及本地 `.pmtiles` 地址。真正抛出的异常、未处理的 Promise 拒绝和其他错误照常判失败，新单测 `apps/web/tests/e2e-console-errors.test.ts` 5 项覆盖正反例。强制复现（把第二次导航扣住 3 秒）9 次，原始 6 条报错经收集器后剩 0 条。pmtiles 形态没能在本会话复现，规则按 R1 报告里的原文写。
+- A7：三个 Route 单测在 `beforeAll` 里预先加载 `RoutePage.tsx`，不改全局默认值和断言。
+- A8：`atlas-camera-reselect.spec.ts` 改用 `collectPageErrors`。B8：`PlanPanel.tsx` 圆角改为 0。
+- 合入点 `7bea6bb`：1151 项单测全部通过（27/27 个任务，`--force` 不走缓存），全仓检查、构建通过，全量 E2E 153/153（四配置，端口 27452，连跑三轮全绿）。
+
+**发布前验证（集成线 `7bea6bb`）。**
+
+| 检查 | 结果 |
+|---|---|
+| 站内 Hub 三个用例 WebKit `--repeat-each=10` | 30/30 |
+| 全量 E2E 四配置三轮（端口 27452） | 153/153、153/153、153/153 |
+| `pnpm test --force` 三次 | 第 1 次 `data-kansai` 的 `municipalities.test.ts` 冷启动超过 5 秒失败 1 项；第 2、3 次 1151/1151 |
+| W2 机位 `capture.mjs --tag release` | 44 张，失败、控制台错误、横向溢出都是 0 |
+| `phase35-ui.capture.ts` | 64 张，两轮通过；总控抽看京都站内 2D 路线（无圆角）和深色 Atlas 站条目 |
+
+**新发现 A9。** `packages/data-kansai/tests/municipalities.test.ts` 的“pairs every leaf code with attributed geometry on the lazy subpath”在冷启动并发下偶发超过 5 秒上限。它在 Phase 2 就记录过，但一直没进本阶段的问题清单。问题清单 A6、A7、A8、B8 关闭；A9 是否在发布前修，待 Morii 定。

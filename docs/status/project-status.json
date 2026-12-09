@@ -2,7 +2,7 @@
   "schema_version": "1.1",
   "project_id": "senkiro.main",
   "project_name": "SENKIRO",
-  "snapshot_at": "2026-12-09T17:01:50+08:00",
+  "snapshot_at": "2026-12-09T18:21:26+08:00",
   "source": {
     "branch": "integration/phase-3.5",
     "base_main_sha": "a1a4eb6",
@@ -314,9 +314,9 @@
     },
     {
       "id": "p35_ui_redesign_merge",
-      "title": "UI 与 R1–R3、R5 已合入 · R4（Claude 接手）修完后发布 main",
+      "title": "UI 与 R1–R5 全部合入（7bea6bb）· 发布前验证全绿 · A9 待定后发布 main",
       "priority": "P1",
-      "result": "2026-12-07 总控把 4 笔提交接到 a1a4eb6（f70c6db）后合入集成线 bf9f3ad，11 个冲突按 P3.5 结构优先解决。1144 项单测通过；全量 E2E 首跑 146/149（3 项 Firefox 字体分片中止，复跑通过）；W2 44 张机位无失败。问题清单 A1–A5、B1–B7、C1 见 docs/dispatch/phase-3.5/p3.5-ui-merge.md，先定 C1，再派 A、B 两批。 2026-12-07 C1 执行（83497e3 删除根目录 AGENTS.md、CLAUDE.md），B5 裁定保留右上角，A2 更正为低级别；拆成 R1 字体、R2 镜位、R3 设计收尾三单并行。 2026-12-08 R3 第二轮合入 8a2863e；三轮全量 151/152、152/152、151/152，失败均为既有 WebKit 偶发 A6（A/B 已排除 R3）；两套机位 44 + 64 张无失败。剩余 A3、A6、A7、A8、B8 不阻塞。"
+      "result": "2026-12-07 总控把 4 笔提交接到 a1a4eb6（f70c6db）后合入集成线 bf9f3ad，11 个冲突按 P3.5 结构优先解决。1144 项单测通过；全量 E2E 首跑 146/149（3 项 Firefox 字体分片中止，复跑通过）；W2 44 张机位无失败。问题清单 A1–A5、B1–B7、C1 见 docs/dispatch/phase-3.5/p3.5-ui-merge.md，先定 C1，再派 A、B 两批。 2026-12-07 C1 执行（83497e3 删除根目录 AGENTS.md、CLAUDE.md），B5 裁定保留右上角，A2 更正为低级别；拆成 R1 字体、R2 镜位、R3 设计收尾三单并行。 2026-12-08 R3 第二轮合入 8a2863e；三轮全量 151/152、152/152、151/152，失败均为既有 WebKit 偶发 A6（A/B 已排除 R3）；两套机位 44 + 64 张无失败。剩余 A3、A6、A7、A8、B8 不阻塞。 2026-12-09 R5 合入 7ee4bf7、R4 合入 7bea6bb；问题清单 A1–A8、B1–B8、C1 全部关闭。发布前验证：Hub WebKit 重复 30/30，三轮全量 153/153，两套机位 44 + 64 张无问题。新发现 A9（municipalities 单测冷启动超时）待 Morii 定。"
     },
     {
       "id": "p3_handoff_limits",
@@ -747,11 +747,14 @@
       {
         "id": "P3.5-R4",
         "title": "测试稳定性与平面图圆角",
-        "status": "in_progress",
+        "status": "merged",
         "brief": "docs/dispatch/phase-3.5/p3.5-r4-stability.md",
         "worktree": "E:/Workteree/SENKIRO/mvpr-stability",
-        "review": "2026-12-08 放行；2026-12-09 Gemini 额度用尽，Morii 要求总控另开 Claude 会话接手，先审读 Gemini 未提交改动。",
-        "executor": "Claude Opus 5.5（接手 Gemini 4 Neon 未提交改动）"
+        "review": "2026-12-09 Claude 接手 Gemini 未提交改动后合入 7bea6bb（头 3f60dfb，只署 Claude）。A6 查清为 WebKit 加载器日志，测试侧精确放过；A7 预加载 RoutePage；A8、B8 完成。1151 项单测，三轮全量 153/153。",
+        "executor": "Claude Opus 5.5（接手 Gemini 4 Neon 未提交改动）",
+        "merge": "7bea6bb",
+        "head": "3f60dfb",
+        "report": "docs/dispatch/reports/mvpr-stability.md"
       },
       {
         "id": "P3.5-R5",

@@ -146,6 +146,10 @@ export const phases = [
       extras: [['docs/dispatch/phase-3.5/p3.5-r5-font-subset.md', '派单书'], ['docs/dispatch/reports/mvpr-font-subset.md', '交接报告']], branch: 'feat/mvpr-font-subset', worktree: 'E:\\Workteree\\SENKIRO\\mvpr-font-subset',
       decision: '方案先报后批；按实际用字子集化并合并，字体 26.07 MiB → 2.82 MiB，关闭 A3。',
     }],
+    ['R4', '测试稳定性与平面图圆角', ['Gemini', 'Claude'], 'parallel-6', [['7bea6bb', '验收合入集成线']], {
+      extras: [['docs/dispatch/phase-3.5/p3.5-r4-stability.md', '派单书'], ['docs/dispatch/reports/mvpr-stability.md', '交接报告']], branch: 'feat/mvpr-stability', worktree: 'E:\\Workteree\\SENKIRO\\mvpr-stability',
+      relay: 'Gemini 4 Neon 留下未提交改动后额度用尽，总控另开 Claude 会话审读接手，只署 Claude。', decision: 'A6 查清为 WebKit 加载器日志，测试侧精确放过；关闭 A6、A7、A8、B8。',
+    }],
   ] },
 ];
 
@@ -182,6 +186,7 @@ export const validationPoints = [
   ['P3.5-R1', '59bfe24', '3.5', /合入点 `59bfe24`.*1146 项单测/, { e2e: [152, 152] }],
   ['P3.5-R3', '8a2863e', '3.5', /合入点 `8a2863e`.*1146 项单测/],
   ['P3.5-R5', '7ee4bf7', '3.5', /合入点 `7ee4bf7`.*1146 项单测/, { e2e: [153, 153] }],
+  ['P3.5-R4', '7bea6bb', '3.5', /合入点 `7bea6bb`.*1151 项单测/, { e2e: [153, 153] }],
 ];
 
 export const matrixSlices = [
