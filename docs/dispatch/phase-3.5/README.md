@@ -390,3 +390,15 @@ F1 开工后停在 S0 请示，没有改文件。实际执行者是 Gemini 4 Neo
 
 - R4、R5 两个空工作树在开工前被自动清理掉了（分支还在），总控已从原分支补建，起点仍是 `f498f41`，并授权执行者以后遇到同样情况可自行挂出。
 - R5 先报方案：按全仓实际用到的 1,891 个字做子集，每个字重合并成 1 个 woff2，产物入库。实测字体从 1,004 个文件、26.07 MiB 降到 16 个、2.82 MiB；还发现产物里另有 997 个 `.woff`（32.10 MiB），一并去掉。总控批准，附加条件是 Atlas 首页和 Route 页的首屏字体下载量不能涨到 2 倍以上。[批复与续做启动词](p3.5-r5-font-subset.md#方案批复总控-2026-12-09)
+
+## 2026-12-09 · R5 合入集成线，R4 改由 Claude 接手
+
+**[P3.5-R5](../reports/mvpr-font-subset.md) 验收通过，合入 `7ee4bf7`。** 执行者 Gemini 4 Neon，头 `7dc59ca`，2 笔提交只署 Gemini 行；19 个文件都在派单写区和方案批复范围内，没有冲突。三语截图脚本只在本地跑，没有提交。
+- 做法与批复一致：`apps/web/scripts/fonts/build-cjk-subsets.py` 按 1,891 个实际用到的字从锁定版本的 `@fontsource` 包生成 9 个合并后的 woff2，连同 `OFL-1.1.txt`、`manifest.json` 和生成的 `fonts-cjk.css` 放在 `apps/web/src/assets/fonts/`；`@fontsource` 包移到 `devDependencies`；`pnpm --filter @senkiro/web run fonts:subset` 复现，`fonts:check` 校验覆盖。
+- 体积：woff2 从 1,004 个、26.07 MiB 降到 16 个、2.82 MiB，`.woff` 从 997 个、32.10 MiB 降到 0。总控实际重新构建核对过同样的数字。
+- 首屏字体下载量（执行者实测，无缓存 Chromium）：Atlas 中文 2.93 MB / 120 个请求 → 1.85 MB / 7 个；Atlas 日文 1.20 MB / 81 个 → 1.42 MB / 6 个；Route 中文 1.42 MB / 43 个 → 1.70 MB / 7 个；Route 日文 0.87 MB / 58 个 → 1.23 MB / 6 个。最高是原来的 1.40 倍，在 2 倍的条件之内，请求数降了一个数量级。
+- 合入点 `7ee4bf7`：1146 项单测全部通过（27/27 个任务），全仓检查、构建通过，全量 E2E 153/153（四配置，端口 27452，首跑全过）。`bundle.spec.ts` 读数：入口加静态分片 191.1 KiB，`fonts-cjk` CSS 5.9 KiB gzip，woff2 16 个、2.82 MiB，`.woff` 0。
+- 提醒：turbo 从缓存还原构建产物时不会清空 `apps/web/dist`，旧字体文件会留下。`test:e2e` 自己先跑 `vite build` 清空目录，所以正常流程不受影响；手工在旧 `dist` 上跑 `playwright test` 时，`bundle.spec.ts` 的字体上限可能误报。
+- 问题清单 A3 关闭。
+
+**R4 改由 Claude 接手。** Gemini 额度用尽，Morii 要求总控另开会话做 R4。原工作树里留有 Gemini 未提交的改动（5 个测试文件、`PlanPanel.tsx` 和一个新单测），新会话先审读这些改动，再决定沿用还是重做；署名改为 Claude 那一行。

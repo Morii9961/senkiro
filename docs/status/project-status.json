@@ -2,7 +2,7 @@
   "schema_version": "1.1",
   "project_id": "senkiro.main",
   "project_name": "SENKIRO",
-  "snapshot_at": "2026-12-09T15:00:43+08:00",
+  "snapshot_at": "2026-12-09T17:01:50+08:00",
   "source": {
     "branch": "integration/phase-3.5",
     "base_main_sha": "a1a4eb6",
@@ -314,7 +314,7 @@
     },
     {
       "id": "p35_ui_redesign_merge",
-      "title": "UI 与 R1–R3 已合入 · 剩余 A3、A6、A7、A8、B8 派 R4、R5，修完再发布 main",
+      "title": "UI 与 R1–R3、R5 已合入 · R4（Claude 接手）修完后发布 main",
       "priority": "P1",
       "result": "2026-12-07 总控把 4 笔提交接到 a1a4eb6（f70c6db）后合入集成线 bf9f3ad，11 个冲突按 P3.5 结构优先解决。1144 项单测通过；全量 E2E 首跑 146/149（3 项 Firefox 字体分片中止，复跑通过）；W2 44 张机位无失败。问题清单 A1–A5、B1–B7、C1 见 docs/dispatch/phase-3.5/p3.5-ui-merge.md，先定 C1，再派 A、B 两批。 2026-12-07 C1 执行（83497e3 删除根目录 AGENTS.md、CLAUDE.md），B5 裁定保留右上角，A2 更正为低级别；拆成 R1 字体、R2 镜位、R3 设计收尾三单并行。 2026-12-08 R3 第二轮合入 8a2863e；三轮全量 151/152、152/152、151/152，失败均为既有 WebKit 偶发 A6（A/B 已排除 R3）；两套机位 44 + 64 张无失败。剩余 A3、A6、A7、A8、B8 不阻塞。"
     },
@@ -750,15 +750,20 @@
         "status": "in_progress",
         "brief": "docs/dispatch/phase-3.5/p3.5-r4-stability.md",
         "worktree": "E:/Workteree/SENKIRO/mvpr-stability",
-        "review": "2026-12-08 放行；2026-12-09 工作树被自动清理后由总控补建，执行者开工。"
+        "review": "2026-12-08 放行；2026-12-09 Gemini 额度用尽，Morii 要求总控另开 Claude 会话接手，先审读 Gemini 未提交改动。",
+        "executor": "Claude Opus 5.5（接手 Gemini 4 Neon 未提交改动）"
       },
       {
         "id": "P3.5-R5",
         "title": "中文字体瘦身",
-        "status": "in_progress",
+        "status": "merged",
         "brief": "docs/dispatch/phase-3.5/p3.5-r5-font-subset.md",
         "worktree": "E:/Workteree/SENKIRO/mvpr-font-subset",
-        "review": "2026-12-08 放行；2026-12-09 方案批复：子集化加合并、只引用 woff2、产物入库，实测 1,004 个 / 26.07 MiB → 16 个 / 2.82 MiB，附首屏字体下载量条件。"
+        "review": "2026-12-09 方案批复后实施，同日合入 7ee4bf7（头 7dc59ca，只署 Gemini）。字体 1,004 个 / 26.07 MiB → 16 个 / 2.82 MiB，.woff 归零；首屏字体最高 1.40 倍；1146 项单测，全量 E2E 153/153。",
+        "merge": "7ee4bf7",
+        "head": "7dc59ca",
+        "executor": "Gemini 4 Neon",
+        "report": "docs/dispatch/reports/mvpr-font-subset.md"
       }
     ]
   }

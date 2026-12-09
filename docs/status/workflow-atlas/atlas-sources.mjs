@@ -142,6 +142,10 @@ export const phases = [
       extras: [['docs/dispatch/phase-3.5/p3.5-r3-design-refine.md', '派单书'], ['docs/dispatch/reports/mvpr-design-refine.md', '交接报告']], branch: 'feat/mvpr-design-refine', worktree: 'E:\\Workteree\\SENKIRO\\mvpr-design-refine',
       decision: '第一轮因 WebKit ResizeObserver 循环退回；第二轮锁定手机导航栏行高后合入，关闭 A4、B1–B7。',
     }],
+    ['R5', '中文字体瘦身', ['Gemini'], 'contract', [['7ee4bf7', '验收合入集成线']], {
+      extras: [['docs/dispatch/phase-3.5/p3.5-r5-font-subset.md', '派单书'], ['docs/dispatch/reports/mvpr-font-subset.md', '交接报告']], branch: 'feat/mvpr-font-subset', worktree: 'E:\\Workteree\\SENKIRO\\mvpr-font-subset',
+      decision: '方案先报后批；按实际用字子集化并合并，字体 26.07 MiB → 2.82 MiB，关闭 A3。',
+    }],
   ] },
 ];
 
@@ -177,6 +181,7 @@ export const validationPoints = [
   ['P3.5-R2', '86aea8e', '3.5', /合入点 `86aea8e`.*1146 项单测/, { e2e: [151, 151] }],
   ['P3.5-R1', '59bfe24', '3.5', /合入点 `59bfe24`.*1146 项单测/, { e2e: [152, 152] }],
   ['P3.5-R3', '8a2863e', '3.5', /合入点 `8a2863e`.*1146 项单测/],
+  ['P3.5-R5', '7ee4bf7', '3.5', /合入点 `7ee4bf7`.*1146 项单测/, { e2e: [153, 153] }],
 ];
 
 export const matrixSlices = [
