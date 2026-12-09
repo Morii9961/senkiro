@@ -29,18 +29,6 @@ importers:
       '@fontsource-variable/hanken-grotesk':
         specifier: ^5.3.0
         version: 5.3.0
-      '@fontsource/noto-sans-jp':
-        specifier: ^5.3.1
-        version: 5.3.1
-      '@fontsource/noto-sans-sc':
-        specifier: ^5.3.1
-        version: 5.3.1
-      '@fontsource/noto-serif-sc':
-        specifier: ^5.3.1
-        version: 5.3.1
-      '@fontsource/shippori-mincho':
-        specifier: ^5.3.0
-        version: 5.3.0
       '@senkiro/contracts':
         specifier: workspace:*
         version: link:../../packages/contracts
@@ -102,6 +90,18 @@ importers:
         specifier: ^5.1.0
         version: 5.1.0(@types/react@19.3.3)(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))
     devDependencies:
+      '@fontsource/noto-sans-jp':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource/noto-sans-sc':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource/noto-serif-sc':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource/shippori-mincho':
+        specifier: ^5.3.0
+        version: 5.3.0
       '@playwright/test':
         specifier: ^1.64.1
         version: 1.64.1
