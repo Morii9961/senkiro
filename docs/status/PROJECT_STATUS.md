@@ -1,8 +1,10 @@
 # SENKIRO 项目状态
 
-快照 2026-12-06T19:36:24+08:00 · 协议 1.1 · 项目 ID `senkiro.main` · 总控 P3.5-Coord · [Claude](../dispatch/phase-3.5/P3.5-COORD-HANDOFF.md) · [署名更正与新旧 SHA](../dispatch/mvp-revision/commit-attribution.md)
+快照 2026-12-09T22:45:18+08:00 · 协议 1.1 · 项目 ID `senkiro.main` · 总控 P3.5-Coord · [Claude](../dispatch/phase-3.5/P3.5-COORD-HANDOFF.md) · [署名更正与新旧 SHA](../dispatch/mvp-revision/commit-attribution.md)
 
-**当前工作：Phase 3.5 · Web MVP 体验修订，集成线 `integration/phase-3.5`，验收 9/9，Exit Gate 3.5 通过；后续 F1–F3、UI 重构与修复单 R1–R6 已于 2026-12-09 发布到 `main@a489c20`。** 体验基线是 `main@a1a4eb6`，13 项原始反馈、16 张原图已登记。总控为 Claude，[派单、验收记录与启动词](../dispatch/phase-3.5/README.md)。署名按实际执行者，规则见 [HANDOFF_PROTOCOL §2 第 5 条](../dispatch/HANDOFF_PROTOCOL.md)；历史旧号见[对照表](../dispatch/mvp-revision/commit-sha-map.csv)。
+**当前工作：Phase 3.5 · Web MVP 体验修订已全部完成，2026-12-09 发布到 `main@a489c20`。** 集成线 `integration/phase-3.5` 与 `main` 代码一致。19 个单元全部合入：原定 9 单（Exit Gate 3.5）、后续 F1–F3、Exhibition Timetable UI 重构，以及清理 UI 合并问题清单的修复单 R1–R6。总控为 Claude，[派单、验收记录与启动词](../dispatch/phase-3.5/README.md)。署名按实际执行者，规则见 [HANDOFF_PROTOCOL §2 第 5 条](../dispatch/HANDOFF_PROTOCOL.md)；历史旧号见[对照表](../dispatch/mvp-revision/commit-sha-map.csv)。
+
+**下一步：Phase 4（全国·通票·云同步）尚未开局，等 Morii 决定何时开、先做哪部分。** 遗留的小项见文末“交接边界”。
 
 | 单元 | 内容 | 执行者 | 状态 |
 | --- | --- | --- | --- |
@@ -14,13 +16,28 @@
 | [P3.5-W1-S3](../dispatch/phase-3.5/p3.5-w1-s3-journey.md) | 从上下车站录入乘车 | Codex | **已合入 1adb02d** |
 | [P3.5-W1-S4](../dispatch/phase-3.5/p3.5-w1-s4-museum.md) | 票种、票面与纪念票收藏 | Claude → Gemini 4 Neon | **已合入 d9afcee** |
 | [P3.5-W1-S5](../dispatch/phase-3.5/p3.5-w1-s5-vehicles.md) | 车型识别与实拍图鉴 | Claude → Gemini 4 Neon | **已合入 9f6358c** |
-| [P3.5-W2](../dispatch/phase-3.5/p3.5-w2-exit.md#w2-验收与-exit-gate-35总控-2026-12-06) | 全链接线与 Exit Gate 3.5 | Claude | **已合入 2e6784b** |
+| [P3.5-W2](../dispatch/phase-3.5/p3.5-w2-exit.md) | 全链接线与 Exit Gate 3.5 | Claude | **已合入 2e6784b** |
+| [P3.5-F1](../dispatch/phase-3.5/p3.5-f1-museum-face.md) | 票册券面持久化 | Gemini 4 Neon | **已合入 dc2089b** |
+| [P3.5-F2](../dispatch/phase-3.5/p3.5-f2-entry-type.md) | 录入起点类型可选 | Gemini 4 Neon | **已合入 ffde4a4** |
+| [P3.5-F3](../dispatch/phase-3.5/p3.5-f3-atlas-camera.md) | Atlas 镜位恢复与站条目跳转 | Gemini 4 Neon | **已合入 debe329** |
+| [P3.5-UI](../dispatch/phase-3.5/p3.5-ui-merge.md) | Exhibition Timetable UI 重构合入 | Gemini 设计 · 总控合并 | **已合入 bf9f3ad** |
+| [P3.5-R1](../dispatch/phase-3.5/p3.5-r1-fonts.md) | 字体加载与包体 | Gemini 4 Neon | **已合入 59bfe24** |
+| [P3.5-R2](../dispatch/phase-3.5/p3.5-r2-camera-edge.md) | 镜位恢复的换选边界 | Gemini 4 Neon | **已合入 86aea8e** |
+| [P3.5-R3](../dispatch/phase-3.5/p3.5-r3-design-refine.md) | 新界面设计收尾 | Gemini 4 Neon | **已合入 8a2863e** |
+| [P3.5-R4](../dispatch/phase-3.5/p3.5-r4-stability.md) | 测试稳定性与平面图圆角 | Gemini → Claude | **已合入 7bea6bb** |
+| [P3.5-R5](../dispatch/phase-3.5/p3.5-r5-font-subset.md) | 中文字体瘦身 | Gemini 4 Neon | **已合入 7ee4bf7** |
+| [P3.5-R6](../dispatch/phase-3.5/p3.5-r6-municipal-timeout.md) | 行政区几何单测冷启动超时 | Claude | **已合入 1808808** |
 
-Exit Gate 3.5 通过：13 项反馈 11 项通过，#9 录入、#10 票面有条件通过。W2 合入后全仓检查、构建通过，单测 27/27 个任务、1127 项，全量 E2E 144/144。F1 票面持久化已验收合入集成线 `dc2089b`（Gemini 4 Neon，单测 1134 项，E2E 146/146，[报告](../dispatch/reports/mvpr-museum-face.md)），尚未发布到 main；F2 录入类型、F3 地图镜位也已合入集成线 `ffde4a4`（单测 1144 项，E2E 149/149，[F2 报告](../dispatch/reports/mvpr-entry-type.md)、[F3 报告](../dispatch/reports/mvpr-atlas-camera.md)）。UI 重构 `redesign/final` 已合入集成线 `bf9f3ad`（全量 E2E 首跑 146/149，3 项 Firefox 字体偶发，复跑通过），问题清单 13 项见 [p3.5-ui-merge.md](../dispatch/phase-3.5/p3.5-ui-merge.md)，已拆成三张修复单并行派出，R1、R2、R3 三张修复单都已合入（R3 第二轮 `8a2863e`），三轮全量 151/152、152/152、151/152，失败的都是既有的 WebKit 偶发 A6。Morii 定剩余 5 项全部修完再发布 `main`，R1–R6 全部合入，问题清单 A1–A9、B1–B8、C1 全部关闭，三轮全量 E2E 153/153，已发布到 `main@a489c20`（[R1 字体](../dispatch/phase-3.5/p3.5-r1-fonts.md)、[R2 镜位](../dispatch/phase-3.5/p3.5-r2-camera-edge.md)、[R3 设计收尾](../dispatch/phase-3.5/p3.5-r3-design-refine.md)）；`main` 等修完再发布。后续清单见[判定与后续清单](../dispatch/phase-3.5/README.md#2026-12-06--w2-合入exit-gate-35-判定)。
+**Phase 3.5 经过。**
+- **Exit Gate 3.5（2026-12-06，`main@1cd9458`）**：13 项原始反馈 11 项通过，#9 录入、#10 票面有条件通过；单测 1127 项，全量 E2E 144/144。[判定](../dispatch/phase-3.5/README.md#2026-12-06--w2-合入exit-gate-35判定)
+- **后续 F1–F3**：票册券面持久化（契约 v1.1、SQLite v2 迁移、三种备份兼容 v1），录入起点可选，Atlas 从整页返回时恢复镜位。#10 的条件由 F1 满足。
+- **UI 重构**：Gemini 的 `redesign/final` 先接到新历史，再由总控合入（`bf9f3ad`），合并时整理出问题清单 A1–A9、B1–B8、C1。[合入与问题清单](../dispatch/phase-3.5/p3.5-ui-merge.md)
+- **修复单 R1–R6**：Firefox 字体中止与包体（R1）、镜位换选边界（R2）、新界面设计收尾（R3，第一轮因 WebKit 回归退回）、测试稳定性与平面图圆角（R4，Gemini 额度用尽后由 Claude 接手）、中文字体从 26.07 MiB 降到 2.82 MiB（R5）、行政区几何单测冷启动超时（R6）。问题清单全部关闭。
+- **发布前验证**：四配置全量 E2E 三轮 153/153，站内 Hub WebKit 重复 30/30，强制单测四次 1151/1151，两套机位实拍 44 + 64 张无问题。
 
 **Phase 3 已收官，Exit Gate 3 八项通过。** 正式 Web 已接通关西 Route、Journey、Atlas 点亮、车辆图鉴与 Ticket Museum。W2 合入 `a4166e5`，总控文档 1/1，工程 5/5。全仓单测 1037/1037，四配置 E2E 143/143，静态入口 181.6 KiB gzip。[总控八项判定](../dispatch/phase-3/README.md#exit-gate-3-总控验收2026-12-04)
 
-[项目 dashboard](dashboard.html) 的逐包测试表仍是 Phase 3 收官时的 1037 项。[総合指令盤](workflow-atlas.html#current-dispatch) 顶部显示当前调度轨道，下方是 Lab 至 P3.5 的交互回放。
+[项目 dashboard](dashboard.html) 的逐包测试表仍是 Phase 3 收官时的 1037 项，当前全仓为 1151 项。[総合指令盤](workflow-atlas.html#current-dispatch) 顶部显示当前调度轨道，下方是 Lab 至 P3.5 的交互回放。
 
 ## Phase 2 历史验收
 
@@ -57,10 +74,14 @@ Exit Gate 3.5 通过：13 项反馈 11 项通过，#9 录入、#10 票面有条�
 | `p3_s2_ticket_museum` | S2 纪念票、海报及导出守卫 | **已合入**（`7c1718e`） | [报告](../dispatch/reports/p3-ticket-museum.md) · 全仓 1012/1012、三浏览器与成品扫测 | 无需 |
 | `p3_s3_journey_vehicles` | S3 Journey、Atlas 点亮及车辆图鉴 | **已合入**（`1155a52`） | [报告](../dispatch/reports/p3-journey-vehicles.md) · 全仓 1037/1037、38 张截图 | 无需 |
 | `exit_gate_3` | W2 正式接线与 Web MVP | **通过**（`a4166e5`） | [W2 实测报告](../dispatch/reports/p3-w2-exit-gate.md) · 三格式恢复、28 张复拍、四码制扫描 | 总控目视复核 |
+| `exit_gate_3_5` | Phase 3.5 九单与 Exit Gate 3.5 | **通过**（`main@1cd9458`） | [W2 报告](../dispatch/reports/mvpr-exit.md) · 13 项反馈 11 通过 2 有条件 · E2E 144/144 | 总控逐图复核 |
+| `p35_release` | Phase 3.5 后续、UI 重构与修复单 R1–R6 | **已发布**（`main@a489c20`） | [UI 合入与问题清单](../dispatch/phase-3.5/p3.5-ui-merge.md) · E2E 三轮 153/153 · 单测 1151 | 总控实拍抽查 |
 
 ## 交接边界
 
 Chromium、Firefox 实证 OPFS。Windows WebKit 实证内存回退。手机尺寸为模拟视口，Expo 与手机硬件尚待实机验收。底层 Worker 的 COMMIT 回执丢失后自动恢复、海报中间站缩写重名记入后续。Morii 在个人检出执行 `git pull --ff-only` 即可取得主线收官版本。
+
+Phase 3.5 收尾后仍待后续处理：底层 Worker 回执丢失后的连接恢复与海报中间站标签（Phase 3 留下）；京都、梅田、新宿逐条事实核查与默认分支依赖升级；字体子集外的字（如用户自填文字）回落系统字体；实体手机、系统输入法与 Expo WebView 仍未实测。
 
 ## 依据与验证范围
 

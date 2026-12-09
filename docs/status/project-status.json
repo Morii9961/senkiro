@@ -2,11 +2,11 @@
   "schema_version": "1.1",
   "project_id": "senkiro.main",
   "project_name": "SENKIRO",
-  "snapshot_at": "2026-12-09T22:10:34+08:00",
+  "snapshot_at": "2026-12-09T22:45:18+08:00",
   "source": {
     "branch": "integration/phase-3.5",
     "base_main_sha": "a1a4eb6",
-    "integration_sha": "2e6784b81f72369843b3d993df45dc32ea7d4b01",
+    "integration_sha": "a489c20",
     "tests_rerun": true,
     "basis": [
       "2026-12-09 Phase 3.5 收尾（F1–F3、UI 重构、R1–R6）以双亲合并 a489c20 发布到 origin/main（父 1cd9458、7da059c），集成线快进到同一提交。",
@@ -30,8 +30,8 @@
     "agent": "claude",
     "note": "2026-12-06 Morii 决定由原 Claude 总控窗口继续。验收与退回记录见 docs/dispatch/phase-3.5/README.md 末节。"
   },
-  "stage": "phase_3_5_exit_gate",
-  "summary": "验收 9/9，Exit Gate 3.5 通过：13 项反馈 11 项通过，#9 录入、#10 票面有条件通过；后续 F1–F3 不阻塞。",
+  "stage": "phase_3_5_released",
+  "summary": "Phase 3.5 全部完成：19 单合入，Exit Gate 3.5 通过，后续 F1–F3、UI 重构与修复单 R1–R6 已于 2026-12-09 发布到 main@a489c20；问题清单清零。下一步 Phase 4 待 Morii 决定开局。",
   "overall_progress": null,
   "milestones": [
     {
@@ -297,27 +297,26 @@
         "docs/dispatch/phase-3.5/README.md"
       ],
       "human_acceptance": "pending"
+    },
+    {
+      "id": "p35_release",
+      "title": "Phase 3.5 收尾发布：F1–F3、UI 重构、R1–R6（main@a489c20）",
+      "status": "done",
+      "evidence_level": "verified_test",
+      "evidence_refs": [
+        "docs/dispatch/phase-3.5/p3.5-ui-merge.md",
+        "docs/dispatch/phase-3.5/README.md"
+      ],
+      "human_acceptance": "pending"
     }
   ],
   "blockers": [],
   "next_actions": [
     {
-      "id": "p35_f1_museum_face",
-      "title": "P3.5-F1 · 票册券面持久化（已合入集成线 dc2089b，main 发布等 UI 问题修完）",
+      "id": "phase_4_kickoff",
+      "title": "Phase 4 · 全国·通票·云同步：等 Morii 决定开局时间与先做的部分",
       "priority": "P1",
-      "result": "2026-12-07 验收合入 dc2089b：契约 v1.1、SQLite v2 与 v1→v2 迁移、三种备份导出 v2 并导入 v1/v2，正式票册持久化三字段并去掉旧标题。单测 1134 项，E2E 146/146。尚未发布到 main。"
-    },
-    {
-      "id": "p35_f2_f3_followups",
-      "title": "P3.5-F2 录入起点类型可选 · P3.5-F3 Atlas 镜位恢复（已合入 ffde4a4）",
-      "priority": "P1",
-      "result": "2026-12-07 先合 F3（debe329），再合 F2（ffde4a4），均由 Gemini 4 Neon 执行。单测 1144 项，E2E 149/149。F3 恢复镜位后无条件跳过首次选中居中的边界情况留给 UI 合入单处理。"
-    },
-    {
-      "id": "p35_ui_redesign_merge",
-      "title": "Phase 3.5 收尾已发布 main@a489c20",
-      "priority": "P1",
-      "result": "2026-12-07 总控把 4 笔提交接到 a1a4eb6（f70c6db）后合入集成线 bf9f3ad，11 个冲突按 P3.5 结构优先解决。1144 项单测通过；全量 E2E 首跑 146/149（3 项 Firefox 字体分片中止，复跑通过）；W2 44 张机位无失败。问题清单 A1–A5、B1–B7、C1 见 docs/dispatch/phase-3.5/p3.5-ui-merge.md，先定 C1，再派 A、B 两批。 2026-12-07 C1 执行（83497e3 删除根目录 AGENTS.md、CLAUDE.md），B5 裁定保留右上角，A2 更正为低级别；拆成 R1 字体、R2 镜位、R3 设计收尾三单并行。 2026-12-08 R3 第二轮合入 8a2863e；三轮全量 151/152、152/152、151/152，失败均为既有 WebKit 偶发 A6（A/B 已排除 R3）；两套机位 44 + 64 张无失败。剩余 A3、A6、A7、A8、B8 不阻塞。 2026-12-09 R5 合入 7ee4bf7、R4 合入 7bea6bb；问题清单 A1–A8、B1–B8、C1 全部关闭。发布前验证：Hub WebKit 重复 30/30，三轮全量 153/153，两套机位 44 + 64 张无问题。新发现 A9（municipalities 单测冷启动超时）待 Morii 定。 2026-12-09 R6 合入 1808808，问题清单清零，发布 main@a489c20。"
+      "result": "Phase 3.5 已发布 main@a489c20；Phase 4 尚未写规范和派单。"
     },
     {
       "id": "p3_handoff_limits",
@@ -334,8 +333,8 @@
   ],
   "needs_morii": [
     {
-      "id": "open_mvpr_wave0",
-      "decision": "三个独立窗口分别打开 mvpr-facts、mvpr-references、mvpr-station3d，复制各自总控定稿启动词。"
+      "id": "decide_phase_4",
+      "decision": "决定 Phase 4 何时开局、先做哪部分（全国数据、通票回本、云同步），总控据此写规范与派单。"
     }
   ],
   "decisions": [
