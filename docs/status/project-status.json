@@ -2,7 +2,7 @@
   "schema_version": "1.1",
   "project_id": "senkiro.main",
   "project_name": "SENKIRO",
-  "snapshot_at": "2026-12-08T16:04:44+08:00",
+  "snapshot_at": "2026-12-09T15:00:43+08:00",
   "source": {
     "branch": "integration/phase-3.5",
     "base_main_sha": "a1a4eb6",
@@ -747,18 +747,18 @@
       {
         "id": "P3.5-R4",
         "title": "测试稳定性与平面图圆角",
-        "status": "released",
+        "status": "in_progress",
         "brief": "docs/dispatch/phase-3.5/p3.5-r4-stability.md",
         "worktree": "E:/Workteree/SENKIRO/mvpr-stability",
-        "review": "2026-12-08 放行，与另一单并行，写区不重叠；执行者由 Morii 指派，按实际执行者署名。"
+        "review": "2026-12-08 放行；2026-12-09 工作树被自动清理后由总控补建，执行者开工。"
       },
       {
         "id": "P3.5-R5",
         "title": "中文字体瘦身",
-        "status": "released",
+        "status": "in_progress",
         "brief": "docs/dispatch/phase-3.5/p3.5-r5-font-subset.md",
         "worktree": "E:/Workteree/SENKIRO/mvpr-font-subset",
-        "review": "2026-12-08 放行，与另一单并行，写区不重叠；执行者由 Morii 指派，按实际执行者署名。"
+        "review": "2026-12-08 放行；2026-12-09 方案批复：子集化加合并、只引用 woff2、产物入库，实测 1,004 个 / 26.07 MiB → 16 个 / 2.82 MiB，附首屏字体下载量条件。"
       }
     ]
   }
