@@ -1,12 +1,25 @@
+import { MUSEUM_FARE_PRODUCT_KINDS } from '@senkiro/contracts';
 import type { Database, Sqlite3Static } from '@sqlite.org/sqlite-wasm';
 import { exportJourneyJson, parseJourneyJson } from './backup.ts';
 import { JourneyBackupError } from './backup-error.ts';
 import { createJourneyDb } from './db.ts';
-import { JOURNEY_DDL, SCHEMA_VERSION } from './ddl.ts';
+import { JOURNEY_DDL, JOURNEY_DDL_V1, MIGRATE_V1_TO_V2_SQL, SCHEMA_VERSION } from './ddl.ts';
 import type { LocalDbConnection, SQLiteTransport, SQLiteValue } from './driver.ts';
 
-const schemaDefinitions = new Set<string>(
-  JOURNEY_DDL.map((ddl) => ddl.replace(' IF NOT EXISTS', '')),
+function canonicalizeSql(ddl: string): string {
+  return ddl
+    .replace(/\s+/g, ' ')
+    .replace(/\s*\(\s*/g, '(')
+    .replace(/\s*\)\s*/g, ')')
+    .replace(/\s*,\s*/g, ',')
+    .trim();
+}
+
+const schemaDefinitionsV1 = new Set<string>(
+  JOURNEY_DDL_V1.map((ddl) => canonicalizeSql(ddl.replace(' IF NOT EXISTS', ''))),
+);
+const schemaDefinitionsV2 = new Set<string>(
+  JOURNEY_DDL.map((ddl) => canonicalizeSql(ddl.replace(' IF NOT EXISTS', ''))),
 );
 
 async function withValidatedSQLite(
@@ -26,14 +39,15 @@ async function withValidatedSQLite(
     throw new Error('SQLite could not allocate the backup buffer.');
   }
   try {
-    const source = new sqlite.oo1.DB(':memory:');
+    const rawSource = new sqlite.oo1.DB(':memory:');
+    const staged = new sqlite.oo1.DB(':memory:');
     try {
       try {
         const heap = wasm.heap8u();
         heap.set(bytes, buffer);
         heap.fill(0, buffer + bytes.byteLength, buffer + bufferSize);
         const deserialize = capi.sqlite3_deserialize(
-          source,
+          rawSource,
           'main',
           buffer,
           bytes.byteLength,
@@ -43,32 +57,90 @@ async function withValidatedSQLite(
         if (deserialize !== capi.SQLITE_OK) {
           throw new Error(`SQLite could not read the backup (${deserialize}).`);
         }
-        source.exec('PRAGMA trusted_schema = OFF');
-        const version = source.selectValue('PRAGMA user_version');
-        if (version !== SCHEMA_VERSION) {
+        rawSource.exec('PRAGMA trusted_schema = OFF');
+        const version = rawSource.selectValue('PRAGMA user_version');
+        if (version !== 1 && version !== SCHEMA_VERSION) {
           throw new JourneyBackupError(
             'UNSUPPORTED_VERSION',
             'Unsupported journey SQLite backup version.',
           );
         }
-        const schema = source.selectValues(
+        const expectedSchema = version === 1 ? schemaDefinitionsV1 : schemaDefinitionsV2;
+        const schema = rawSource.selectValues(
           "SELECT sql FROM sqlite_schema WHERE name NOT GLOB 'sqlite_*'",
         );
         if (
-          schema.length !== schemaDefinitions.size ||
-          !schema.every((ddl) => typeof ddl === 'string' && schemaDefinitions.has(ddl))
+          schema.length !== expectedSchema.size ||
+          !schema.every(
+            (ddl) => typeof ddl === 'string' && expectedSchema.has(canonicalizeSql(ddl)),
+          )
         ) {
           throw new Error('The backup has an unsupported journey database schema.');
         }
+        if (version === SCHEMA_VERSION) {
+          const invalidKinds = await createExecute(rawSource)(
+            `SELECT id, fare_product_kind FROM commemorative_tickets WHERE fare_product_kind IS NOT NULL AND fare_product_kind NOT IN (${MUSEUM_FARE_PRODUCT_KINDS.map((kind) => `'${kind}'`).join(',')})`,
+          );
+          if (invalidKinds.length > 0) {
+            const [ticketId, kind] = invalidKinds[0] ?? [];
+            throw new JourneyBackupError(
+              'INVALID_BACKUP',
+              `Unknown fareProductKind ${JSON.stringify(kind)} for ticket ${String(ticketId)}.`,
+            );
+          }
+        }
         if (
-          source.selectValue('PRAGMA integrity_check') !== 'ok' ||
-          source.selectValue('PRAGMA foreign_key_check') !== undefined
+          rawSource.selectValue('PRAGMA integrity_check') !== 'ok' ||
+          rawSource.selectValue('PRAGMA foreign_key_check') !== undefined
         ) {
           throw new Error('The backup failed SQLite integrity validation.');
         }
-        parseJourneyJson(
-          await exportJourneyJson(createJourneyDb({ execute: createExecute(source) })),
+
+        staged.exec(
+          'PRAGMA foreign_keys = ON; PRAGMA trusted_schema = OFF; PRAGMA temp_store = MEMORY',
         );
+        replaceSQLite(sqlite, staged, rawSource);
+
+        if (version === 1) {
+          staged.exec('BEGIN IMMEDIATE');
+          try {
+            for (const sql of MIGRATE_V1_TO_V2_SQL) {
+              staged.exec(sql);
+            }
+            staged.exec(`PRAGMA user_version = ${SCHEMA_VERSION}`);
+            staged.exec('COMMIT');
+          } catch (migrationError) {
+            try {
+              staged.exec('ROLLBACK');
+            } catch {
+              // Ignore rollback failure on an in-memory staging database.
+            }
+            throw migrationError;
+          }
+        }
+
+        const normalized = parseJourneyJson(
+          await exportJourneyJson(createJourneyDb({ execute: createExecute(staged) })),
+        );
+        for (const ticket of normalized.tickets) {
+          if (ticket.face === null) {
+            const stmt = staged.prepare(
+              'UPDATE commemorative_tickets SET face = NULL WHERE id = ? AND face IS NOT NULL',
+            );
+            try {
+              stmt.bind([ticket.id]);
+              stmt.step();
+            } finally {
+              stmt.finalize();
+            }
+          }
+        }
+        if (
+          staged.selectValue('PRAGMA integrity_check') !== 'ok' ||
+          staged.selectValue('PRAGMA foreign_key_check') !== undefined
+        ) {
+          throw new Error('The migrated backup failed SQLite integrity validation.');
+        }
       } catch (error) {
         if (error instanceof JourneyBackupError) {
           throw error;
@@ -78,9 +150,10 @@ async function withValidatedSQLite(
           error instanceof Error ? error.message : 'Invalid SQLite backup.',
         );
       }
-      use(source);
+      use(staged);
     } finally {
-      source.close();
+      staged.close();
+      rawSource.close();
     }
   } finally {
     capi.sqlite3_free(buffer);

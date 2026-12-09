@@ -1,5 +1,11 @@
+/*
+ * 展台与展签: one label column pinned to the left edge, full height. The command dock is
+ * its head; the module panel continues it underneath at exactly the same width, so the
+ * whole column widens together (no 22rem → 46rem step).
+ */
 .shell {
-  --sk-dock-width: 22rem;
+  --sk-dock-width: 25rem;
+  --sk-column-wide: min(47.5rem, calc(100vw - 22.5rem));
   position: relative;
   min-height: 100dvh;
   background: var(--sk-color-canvas);
@@ -8,22 +14,27 @@
 }
 
 /*
- * Full-page modules (Route, Journey, Profile): the dock becomes a sticky side rail and the
- * page takes the rest of the viewport. No map is mounted behind it.
+ * Full-page modules (Route, Journey, Profile): the dock becomes a full-height sticky
+ * exhibition rail and the page takes the rest of the viewport on continuous paper. No map
+ * is mounted behind it.
  */
 .shell[data-layout="page"] {
+  --sk-page-rail-width: clamp(18rem, 24vw, 22rem);
   display: grid;
-  grid-template-columns: var(--sk-dock-width) minmax(0, 1fr);
-  align-items: start;
-  gap: var(--sk-space-4);
-  padding: var(--sk-space-4);
+  grid-template-columns: var(--sk-page-rail-width) minmax(0, 1fr);
+  align-items: stretch;
+  gap: 0;
+  padding: 0;
+  background: var(--sk-color-surface);
 }
 
 @media (max-width: 767px) {
   .shell[data-layout="page"] {
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--sk-space-3);
-    padding: var(--sk-space-3);
+    grid-template-rows: auto 1fr;
+    align-items: start;
+    gap: 0;
+    padding: 0;
   }
 }
 
@@ -33,26 +44,29 @@
 }
 
 .modulePanel {
-  --sk-drawer-top: calc(var(--sk-dock-bottom) + var(--sk-space-3));
+  --sk-drawer-top: var(--sk-dock-bottom);
+  --sk-drawer-bottom: 0;
+  --sk-drawer-inset: 0;
   --sk-drawer-width: var(--sk-dock-width);
+  /* Inside a label, "accent" is ink; only `--sk-color-seal` is vermilion. */
+  --sk-color-accent: var(--sk-color-text);
+  --sk-color-accent-ink: var(--sk-color-text-inverse);
+  --sk-color-accent-soft: var(--sk-color-surface-sunken);
+  border-top: var(--sk-hairline) solid var(--sk-color-hairline);
 }
 
-/* Route compares itineraries side by side, so its panel is wider than the dock. */
-.shell[data-module="route"] .modulePanel,
-.shell[data-module="journey"] .modulePanel,
-.shell[data-journey-view="footprint"] .modulePanel,
-.shell[data-journey-view="museum"] .modulePanel {
-  --sk-drawer-width: min(46rem, calc(100vw - 2rem));
-}
-
-/* On wide screens, keep the route panel beside the prefilled guide. */
+/* On wide screens, keep the route column beside the prefilled guide. */
 @media (min-width: 88rem) {
   .shell[data-route-guide="open"] {
-    --sk-route-guide-width: 66rem;
+    --sk-route-guide-width: min(52rem, calc(100vw - 38rem));
   }
 
-  .shell[data-route-guide="open"] .modulePanel {
-    --sk-drawer-width: min(46rem, calc(100vw - var(--sk-route-guide-width) - 3rem));
+  .shell[data-layout="page"][data-route-guide="open"] {
+    padding-right: var(--sk-route-guide-width);
+  }
+
+  .shell[data-route-guide="open"]:has(.modulePanel) {
+    --sk-dock-width: min(47.5rem, calc(100vw - var(--sk-route-guide-width)));
   }
 
   .shell[data-route-guide="open"] [data-station-explorer] {
@@ -61,24 +75,26 @@
 }
 
 @media (max-width: 767px) {
+  .modulePanel {
+    border-top: 0;
+  }
+
+  .shell[data-module="atlas"] .modulePanel {
+    --sk-sheet-max-height: min(50dvh, calc(100dvh - var(--sk-dock-bottom) - 10rem));
+  }
+
   .shell[data-module="route"] .modulePanel {
-    --sk-sheet-max-height: min(72dvh, calc(100dvh - var(--sk-dock-bottom) - var(--sk-space-2)));
+    --sk-sheet-max-height: min(72dvh, calc(100dvh - var(--sk-dock-bottom)));
   }
 }
 
-/*
- * Phase 1 follow-up §5.8-4: the map's bottom-left attribution sits above the hub quick
- * entry card instead of running underneath it.
- */
-.shell[data-hub-entry="visible"] :global(.maplibregl-ctrl-bottom-left) {
-  bottom: calc(var(--sk-hub-entry-height) + var(--sk-space-4));
-}
-
+/* The label's first line: module code, then the module's plain-language name. */
 .eyebrow {
   display: inline-flex;
-  align-items: center;
+  align-items: baseline;
   gap: var(--sk-space-2);
-  color: var(--sk-color-text-subtle);
+  color: var(--sk-color-text-muted);
   font-size: var(--sk-text-xs);
-  font-weight: 600;
+  font-weight: 500;
+  letter-spacing: 0.04em;
 }

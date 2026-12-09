@@ -428,4 +428,33 @@ describe('product faces (S3/S4)', () => {
       renderTicketFaceSvg(ticket, face, { locale: 'zh-CN', hideWatermark: true } as never),
     ).toThrow(ContractViolationError);
   });
+
+  it('persists fareProductKind, face and partSet on CommemorativeTicket when provided and defaults to null', () => {
+    const face = buildMuseumTicketFace({
+      kind: 'jr-fare',
+      candidate: kyotoTennoji,
+      soleProductForRide: false,
+    });
+    const partSet = { setId: 'set-1', part: 1, partCount: 2 } as const;
+    const withFace = buildCommemorativeTicketFromCandidate({
+      ticketId: 'sk:ticket:kansai:with-face',
+      templateId: 'jnr-seiji',
+      candidate: kyotoTennoji,
+      productKind: 'jr-fare',
+      face,
+      partSet,
+    });
+    expect(withFace.fareProductKind).toBe('jr-fare');
+    expect(withFace.face).toEqual(face);
+    expect(withFace.partSet).toEqual(partSet);
+
+    const legacy = buildCommemorativeTicketFromCandidate({
+      ticketId: 'sk:ticket:kansai:legacy-nulls',
+      templateId: 'kansai-maroon',
+      candidate: kyotoTennoji,
+    });
+    expect(legacy.fareProductKind).toBeNull();
+    expect(legacy.face).toBeNull();
+    expect(legacy.partSet).toBeNull();
+  });
 });

@@ -5,6 +5,7 @@ import {
   type TrackGraph,
 } from '@senkiro/contracts';
 import { useMemo, useState } from 'react';
+import { MESSAGES } from '../../i18n/messages.ts';
 import { buildAtlasIndex } from '../atlas/atlas-index.ts';
 import type { JourneyVehicleSummary } from './JourneyTimeline.tsx';
 import styles from './journey.module.css';
@@ -32,7 +33,7 @@ import { RideEntrySearch } from './ride-entry-search.tsx';
 
 export interface RideEntryStart {
   readonly originStationId: StationId;
-  readonly destinationStationId: StationId;
+  readonly destinationStationId?: StationId | null;
 }
 
 interface Props {
@@ -283,6 +284,7 @@ export function RideEntryComposer({
         <fieldset className={`${styles.fieldsetReset} ${styles.entryForm}`} disabled={busy}>
           <RideEntrySearch
             label={m.scope}
+            placeholder={existing.lineLabel}
             options={scopeOptions}
             selected={scope}
             noMatch={m.noMatch}
@@ -305,6 +307,7 @@ export function RideEntryComposer({
             <div className={styles.entryStops}>
               <RideEntrySearch
                 label={m.board}
+                placeholder={MESSAGES[lang].atlas.search.placeholder}
                 options={stationOptions.stops}
                 selected={origin}
                 onSelect={(id) => setEnd(setOrigin, id)}
@@ -313,6 +316,7 @@ export function RideEntryComposer({
               />
               <RideEntrySearch
                 label={m.alight}
+                placeholder={MESSAGES[lang].atlas.search.placeholder}
                 options={stationOptions.stops}
                 selected={destination}
                 onSelect={(id) => setEnd(setDestination, id)}
@@ -321,6 +325,7 @@ export function RideEntryComposer({
               />
               <RideEntrySearch
                 label={m.via}
+                placeholder={MESSAGES[lang].atlas.search.placeholder}
                 options={stationOptions.vias}
                 selected={via}
                 onSelect={(id) => setEnd(setVia, id)}

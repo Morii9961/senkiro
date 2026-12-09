@@ -1,9 +1,24 @@
 import {
   type CommemorativeTemplateId,
   ContractViolationError,
+  type FaceFieldStatus,
+  type FaceFieldValue,
+  isMuseumFareProductKind,
   type JourneyTicketCandidate,
   type Locale,
+  MUSEUM_FARE_PRODUCT_KINDS,
+  type MuseumFareProductKind,
+  type MuseumTicketFace,
 } from '@senkiro/contracts';
+
+export {
+  type FaceFieldStatus,
+  type FaceFieldValue,
+  isMuseumFareProductKind,
+  MUSEUM_FARE_PRODUCT_KINDS,
+  type MuseumFareProductKind,
+  type MuseumTicketFace,
+};
 
 /**
  * P3.5-W1-S4 · Fare products the museum can draw, keyed by what the traveller explicitly
@@ -12,22 +27,8 @@ import {
  *
  * Evidence IDs refer to docs/mvp-revision-data/references/tickets.md (W0-S2).
  */
-export const MUSEUM_FARE_PRODUCT_KINDS = [
-  'jr-fare',
-  'jr-ltd-exp-unreserved',
-  'jr-ltd-exp-reserved',
-  'private-fare',
-] as const;
-export type MuseumFareProductKind = (typeof MUSEUM_FARE_PRODUCT_KINDS)[number];
-
 /** Old v1 tickets (and tickets whose face record is missing) keep their templateId look. */
 export type MuseumFaceKind = MuseumFareProductKind | 'legacy-unrecorded';
-
-export function isMuseumFareProductKind(value: unknown): value is MuseumFareProductKind {
-  return (
-    typeof value === 'string' && (MUSEUM_FARE_PRODUCT_KINDS as readonly string[]).includes(value)
-  );
-}
 
 /** Facts a printed face can carry. Order follows the evidence field order per product. */
 export const FACE_FIELD_KEYS = [
@@ -44,14 +45,6 @@ export const FACE_FIELD_KEYS = [
   'conditions',
 ] as const;
 export type FaceFieldKey = (typeof FACE_FIELD_KEYS)[number];
-
-/**
- * - `ride-confirmed`: from the saved ride record or typed by the traveller when collecting.
- * - `quote-verified`: amount from a sourced fare quote handed in by Route.
- * - `product-rule`: printed product wording taken from the evidence face (not ride data).
- * - `missing`: unknown; the face leaves the slot blank.
- */
-export type FaceFieldStatus = 'ride-confirmed' | 'quote-verified' | 'product-rule' | 'missing';
 
 export type EvidenceLevel = 'sample-seen' | 'photo-seen' | 'text-only';
 
@@ -264,27 +257,6 @@ export const OPERATOR_COVERAGE: readonly {
     museumFace: 'private-fare 通用版式',
   },
 ];
-
-export interface FaceFieldValue<T> {
-  readonly value: T | null;
-  readonly status: FaceFieldStatus;
-  readonly sourceRef: string | null;
-}
-
-/**
- * Non-persisted face facts for one printed ticket ("one 联"). Persistence needs a contract
- * field (see Contract Requests in docs/dispatch/reports/mvpr-museum.md).
- */
-export interface MuseumTicketFace {
-  readonly kind: MuseumFareProductKind;
-  readonly issuerLabel: FaceFieldValue<string>;
-  readonly trainName: FaceFieldValue<string>;
-  readonly departureTime: FaceFieldValue<string>;
-  readonly arrivalTime: FaceFieldValue<string>;
-  readonly car: FaceFieldValue<string>;
-  readonly seat: FaceFieldValue<string>;
-  readonly amountYen: FaceFieldValue<number>;
-}
 
 export interface FareQuoteEvidence {
   readonly amountYen: number;

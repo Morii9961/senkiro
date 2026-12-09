@@ -2,13 +2,14 @@
   "schema_version": "1.1",
   "project_id": "senkiro.main",
   "project_name": "SENKIRO",
-  "snapshot_at": "2026-12-06T19:36:24+08:00",
+  "snapshot_at": "2026-12-09T22:07:53+08:00",
   "source": {
     "branch": "integration/phase-3.5",
     "base_main_sha": "a1a4eb6",
     "integration_sha": "2e6784b81f72369843b3d993df45dc32ea7d4b01",
     "tests_rerun": true,
     "basis": [
+      "2026-12-06 Exit Gate 3.5 以双亲合并 1cd9458 发布到 origin/main（父 a1a4eb6、17a5100），集成线快进到同一提交。",
       "2026-12-06 合入 W2（2e6784b）后全仓 pnpm check / test / build 退出 0，27/27 个测试任务、1127 项全部通过；全量 E2E 144/144。Exit Gate 3.5 通过，13 项反馈 11 项通过、#9 #10 有条件通过。",
       "2026-12-06 合入 W1-S3（1adb02d）与 W1-S1（b413d4d）后全仓 pnpm check / test / build 退出 0，27/27 个测试任务、1111 项全部通过；未复跑 E2E。W2 放行。",
       "2026-12-06 合入 W1-S5（9f6358c）后全仓 pnpm check / test / build 退出 0，27/27 个测试任务、1075 项全部通过；未复跑 E2E。",
@@ -21,7 +22,8 @@
       "S1 候选全仓 12/12 类型检查与构建，22/22 无缓存测试任务，94 文件、976/976 测试。Chromium 既有 SQLite/OPFS 探针 3/3。",
       "W0 合并候选 11/11 typecheck 与 build，21/21 无缓存测试任务，956/956 单测。",
       "七份 e-Stat ZIP 重建一致，三项几何反例通过；2026-12-03 查询 758 个有效、93 个歧义、27 个过期。W0 未跑 E2E。"
-    ]
+    ],
+    "published_main_sha": "1cd9458"
   },
   "reporter": {
     "agent": "claude",
@@ -286,7 +288,7 @@
     },
     {
       "id": "exit_gate_3_5",
-      "title": "Exit Gate 3.5：Web MVP 体验修订九单合入，13 项反馈 11 项通过、#9 #10 有条件通过（1127 项单测，E2E 144/144）",
+      "title": "Exit Gate 3.5：main@1cd9458，Web MVP 体验修订九单合入，13 项反馈 11 项通过、#9 #10 有条件通过（1127 项单测，E2E 144/144）",
       "status": "done",
       "evidence_level": "verified_test",
       "evidence_refs": [
@@ -300,15 +302,21 @@
   "next_actions": [
     {
       "id": "p35_f1_museum_face",
-      "title": "F1 · 票册券面持久化（CR-1 三字段）",
+      "title": "P3.5-F1 · 票册券面持久化（已合入集成线 dc2089b，main 发布等 UI 问题修完）",
       "priority": "P1",
-      "result": "按 W2 报告 §4 冻结方案改契约版本、加 SQLite 可空列迁移、做三种备份往返，票册标题改为“纪念票收藏册”。"
+      "result": "2026-12-07 验收合入 dc2089b：契约 v1.1、SQLite v2 与 v1→v2 迁移、三种备份导出 v2 并导入 v1/v2，正式票册持久化三字段并去掉旧标题。单测 1134 项，E2E 146/146。尚未发布到 main。"
     },
     {
       "id": "p35_f2_f3_followups",
-      "title": "F2 录入类型可选 · F3 Atlas 镜位恢复",
-      "priority": "P2",
-      "result": "W1-S3 把 destinationStationId 改可选并删除强转；W1-S1 给 AtlasMapView 加 initialCamera / onCameraChange，窄屏站条目加动作区跳转。"
+      "title": "P3.5-F2 录入起点类型可选 · P3.5-F3 Atlas 镜位恢复（已合入 ffde4a4）",
+      "priority": "P1",
+      "result": "2026-12-07 先合 F3（debe329），再合 F2（ffde4a4），均由 Gemini 4 Neon 执行。单测 1144 项，E2E 149/149。F3 恢复镜位后无条件跳过首次选中居中的边界情况留给 UI 合入单处理。"
+    },
+    {
+      "id": "p35_ui_redesign_merge",
+      "title": "UI 与 R1–R5 全部合入 · A9 派 R6 修完后发布 main",
+      "priority": "P1",
+      "result": "2026-12-07 总控把 4 笔提交接到 a1a4eb6（f70c6db）后合入集成线 bf9f3ad，11 个冲突按 P3.5 结构优先解决。1144 项单测通过；全量 E2E 首跑 146/149（3 项 Firefox 字体分片中止，复跑通过）；W2 44 张机位无失败。问题清单 A1–A5、B1–B7、C1 见 docs/dispatch/phase-3.5/p3.5-ui-merge.md，先定 C1，再派 A、B 两批。 2026-12-07 C1 执行（83497e3 删除根目录 AGENTS.md、CLAUDE.md），B5 裁定保留右上角，A2 更正为低级别；拆成 R1 字体、R2 镜位、R3 设计收尾三单并行。 2026-12-08 R3 第二轮合入 8a2863e；三轮全量 151/152、152/152、151/152，失败均为既有 WebKit 偶发 A6（A/B 已排除 R3）；两套机位 44 + 64 张无失败。剩余 A3、A6、A7、A8、B8 不阻塞。 2026-12-09 R5 合入 7ee4bf7、R4 合入 7bea6bb；问题清单 A1–A8、B1–B8、C1 全部关闭。发布前验证：Hub WebKit 重复 30/30，三轮全量 153/153，两套机位 44 + 64 张无问题。新发现 A9（municipalities 单测冷启动超时）待 Morii 定。"
     },
     {
       "id": "p3_handoff_limits",
@@ -531,6 +539,51 @@
       "refs": [
         "docs/dispatch/phase-3.5/README.md"
       ]
+    },
+    {
+      "id": "p35_merge_order_ui_after_followups",
+      "date": "2026-12-07",
+      "by": "morii",
+      "decision": "先做完并合入 F2、F3，再合入 UI 重构分支；F1 暂不单独发布到 main。",
+      "refs": [
+        "docs/dispatch/phase-3.5/README.md"
+      ]
+    },
+    {
+      "id": "p35_ui_merged_by_coordinator",
+      "date": "2026-12-07",
+      "by": "morii",
+      "decision": "UI 重构由总控直接合入集成线；新界面上的问题先汇总成清单，再分批派给其他执行者修复。",
+      "refs": [
+        "docs/dispatch/phase-3.5/p3.5-ui-merge.md"
+      ]
+    },
+    {
+      "id": "p35_retire_design_agents_md",
+      "date": "2026-12-07",
+      "by": "morii",
+      "decision": "UI 分支带入的根目录 AGENTS.md、CLAUDE.md 作废，修复阶段执行者按各自全局配置与 HANDOFF_PROTOCOL 工作；A、B 两批修复并行。",
+      "refs": [
+        "docs/dispatch/phase-3.5/p3.5-ui-merge.md"
+      ]
+    },
+    {
+      "id": "p35_fix_all_before_main",
+      "date": "2026-12-08",
+      "by": "morii",
+      "decision": "问题清单剩余各项（A3、A6、A7、A8、B8）全部修完再发布 main。",
+      "refs": [
+        "docs/dispatch/phase-3.5/p3.5-ui-merge.md"
+      ]
+    },
+    {
+      "id": "p35_fix_a9_before_main",
+      "date": "2026-12-09",
+      "by": "morii",
+      "decision": "新发现的 A9（municipalities 单测冷启动超时）也在发布 main 前修掉。",
+      "refs": [
+        "docs/dispatch/phase-3.5/p3.5-r6-municipal-timeout.md"
+      ]
     }
   ],
   "phase_3_5": {
@@ -616,6 +669,125 @@
         "review": "52eaffb 合入（Claude 执行，9 笔只署 Claude）。CR-2 收入，CR-1 冻结待 F1 落地；13 项反馈 11 项通过，#9 #10 有条件通过。",
         "merge_sha": "2e6784b81f72369843b3d993df45dc32ea7d4b01",
         "report": "docs/dispatch/reports/mvpr-exit.md"
+      },
+      {
+        "id": "P3.5-F1",
+        "title": "票册券面持久化",
+        "status": "merged",
+        "brief": "docs/dispatch/phase-3.5/p3.5-f1-museum-face.md",
+        "worktree": "E:/Workteree/SENKIRO/mvpr-museum-face",
+        "review": "2026-12-06 放行；2026-12-07 S0 批复后续做，同日验收合入 dc2089b（头 687087e，5 笔只署 Gemini）。全仓检查、构建通过，单测 1134 项，E2E 146/146。",
+        "merge": "dc2089b",
+        "head": "687087e",
+        "executor": "Gemini 4 Neon",
+        "report": "docs/dispatch/reports/mvpr-museum-face.md"
+      },
+      {
+        "id": "P3.5-F2",
+        "title": "录入起点类型可选",
+        "status": "merged",
+        "brief": "docs/dispatch/phase-3.5/p3.5-f2-entry-type.md",
+        "worktree": "E:/Workteree/SENKIRO/mvpr-entry-type",
+        "review": "2026-12-07 放行并于同日验收合入 ffde4a4（头 4b43fb5，只署 Gemini）。合入后单测 1144 项，E2E 149/149。",
+        "merge": "ffde4a4",
+        "head": "4b43fb5",
+        "executor": "Gemini 4 Neon",
+        "report": "docs/dispatch/reports/mvpr-entry-type.md"
+      },
+      {
+        "id": "P3.5-F3",
+        "title": "Atlas 镜位恢复与站条目跳转",
+        "status": "merged",
+        "brief": "docs/dispatch/phase-3.5/p3.5-f3-atlas-camera.md",
+        "worktree": "E:/Workteree/SENKIRO/mvpr-atlas-camera",
+        "review": "2026-12-07 放行并于同日验收合入 debe329（头 7235742，只署 Gemini）。合入后单测 1144 项，E2E 149/149。",
+        "merge": "debe329",
+        "head": "7235742",
+        "executor": "Gemini 4 Neon",
+        "report": "docs/dispatch/reports/mvpr-atlas-camera.md"
+      },
+      {
+        "id": "P3.5-UI",
+        "title": "UI 重构合入（Exhibition Timetable）",
+        "status": "merged",
+        "brief": "docs/dispatch/phase-3.5/p3.5-ui-merge.md",
+        "worktree": "E:/SENKIRO-wt/final",
+        "merge": "bf9f3ad",
+        "head": "605f3c0",
+        "executor": "Gemini（设计）· Claude 总控（合并）",
+        "review": "2026-12-07 合入集成线 bf9f3ad；问题清单 13 项待分批派修。"
+      },
+      {
+        "id": "P3.5-R1",
+        "title": "字体加载与包体",
+        "status": "merged",
+        "brief": "docs/dispatch/phase-3.5/p3.5-r1-fonts.md",
+        "worktree": "E:/Workteree/SENKIRO/mvpr-fonts",
+        "review": "2026-12-07 放行并于同日验收合入 59bfe24（头 ff6e5e6，只署 Gemini）。A1、A2 关闭，A3 核实后暂不处理。1146 项单测，全量 E2E 152/152（四配置，端口 27452，首跑全过）。",
+        "merge": "59bfe24",
+        "head": "ff6e5e6",
+        "executor": "Gemini 4 Neon",
+        "report": "docs/dispatch/reports/mvpr-fonts.md"
+      },
+      {
+        "id": "P3.5-R2",
+        "title": "Atlas 镜位恢复的换选边界",
+        "status": "merged",
+        "brief": "docs/dispatch/phase-3.5/p3.5-r2-camera-edge.md",
+        "worktree": "E:/Workteree/SENKIRO/mvpr-camera-edge",
+        "review": "2026-12-07 放行并于同日验收合入 86aea8e（头 dccb75d，只署 Gemini）。1146 项单测，全量 E2E 151/151（四配置，端口 27452，首跑全过，这一轮 Firefox 没有出现字体偶发）。",
+        "merge": "86aea8e",
+        "head": "dccb75d",
+        "executor": "Gemini 4 Neon",
+        "report": "docs/dispatch/reports/mvpr-camera-edge.md"
+      },
+      {
+        "id": "P3.5-R3",
+        "title": "新界面设计收尾",
+        "status": "merged",
+        "brief": "docs/dispatch/phase-3.5/p3.5-r3-design-refine.md",
+        "worktree": "E:/Workteree/SENKIRO/mvpr-design-refine",
+        "review": "2026-12-07 第一轮因 WebKit ResizeObserver 循环退回；2026-12-08 第二轮合入 8a2863e（修复 2a0a69d），WebKit 重复 10 次全过，三轮全量失败均为既有 A6。",
+        "head": "53eef04",
+        "executor": "Gemini 4 Neon",
+        "report": "docs/dispatch/reports/mvpr-design-refine.md",
+        "merge": "8a2863e"
+      },
+      {
+        "id": "P3.5-R4",
+        "title": "测试稳定性与平面图圆角",
+        "status": "merged",
+        "brief": "docs/dispatch/phase-3.5/p3.5-r4-stability.md",
+        "worktree": "E:/Workteree/SENKIRO/mvpr-stability",
+        "review": "2026-12-09 Claude 接手 Gemini 未提交改动后合入 7bea6bb（头 3f60dfb，只署 Claude）。A6 查清为 WebKit 加载器日志，测试侧精确放过；A7 预加载 RoutePage；A8、B8 完成。1151 项单测，三轮全量 153/153。",
+        "executor": "Claude Opus 5.5（接手 Gemini 4 Neon 未提交改动）",
+        "merge": "7bea6bb",
+        "head": "3f60dfb",
+        "report": "docs/dispatch/reports/mvpr-stability.md"
+      },
+      {
+        "id": "P3.5-R5",
+        "title": "中文字体瘦身",
+        "status": "merged",
+        "brief": "docs/dispatch/phase-3.5/p3.5-r5-font-subset.md",
+        "worktree": "E:/Workteree/SENKIRO/mvpr-font-subset",
+        "review": "2026-12-09 方案批复后实施，同日合入 7ee4bf7（头 7dc59ca，只署 Gemini）。字体 1,004 个 / 26.07 MiB → 16 个 / 2.82 MiB，.woff 归零；首屏字体最高 1.40 倍；1146 项单测，全量 E2E 153/153。",
+        "merge": "7ee4bf7",
+        "head": "7dc59ca",
+        "executor": "Gemini 4 Neon",
+        "report": "docs/dispatch/reports/mvpr-font-subset.md"
+      },
+      {
+        "id": "P3.5-R6",
+        "title": "行政区几何单测冷启动超时",
+        "status": "merged",
+        "brief": "docs/dispatch/phase-3.5/p3.5-r6-municipal-timeout.md",
+        "worktree": "E:/Workteree/SENKIRO/mvpr-municipal-timeout",
+        "executor": "Claude Opus 5.5",
+        "review": "2026-12-09 合入 1808808（只署 Claude）。几何加载挪进 beforeAll，钩子上限 30 秒；执行者五次、总控四次强制单测全过。",
+        "merge": "1808808",
+        "head": "137fa32",
+        "report": "docs/dispatch/reports/mvpr-municipal-timeout.md"
       }
     ]
   }

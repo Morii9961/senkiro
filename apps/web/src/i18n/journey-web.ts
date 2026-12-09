@@ -28,6 +28,7 @@ const copy = {
     planTo: '到这里去：规划路线与票价',
     recordHere: '记录在这里上车的乘车 · {line}',
     recordHereHint: '打开 Journey 的乘车录入，线路和上车站已填好；记录只保存在本机。',
+    jumpToStationActions: '跳到车站操作',
   },
   ja: {
     footprint: '乗車の足あと',
@@ -59,6 +60,7 @@ const copy = {
     recordHere: 'この駅から乗った記録をつける · {line}',
     recordHereHint:
       'Journey の乗車入力を開き、路線と乗車駅を入れます。記録は端末内だけに保存されます。',
+    jumpToStationActions: 'この駅でできることへ移動',
   },
   en: {
     footprint: 'Rail footprint',
@@ -90,6 +92,7 @@ const copy = {
     recordHere: 'Log a ride boarded here · {line}',
     recordHereHint:
       'Opens Journey ride entry with the line and this boarding station filled in; rides stay on this device.',
+    jumpToStationActions: 'Jump to station actions',
   },
 } satisfies Record<Locale, Record<string, string>>;
 

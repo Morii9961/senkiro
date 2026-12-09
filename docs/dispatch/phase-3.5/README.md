@@ -278,3 +278,159 @@ Morii 决定由原 Claude 总控窗口继续，不另开总控。集成线起点
 - 合入点 `1adb02d`（W1-S3 R2）：1084 项单测通过，检查与构建退出 0。
 - 合入点 `b413d4d`（W1-S1）：1111 项单测通过，检查与构建退出 0。
 - 合入点 `2e6784b`（W2）：1127 项单测通过，检查与构建退出 0；全量 E2E 144/144。
+
+## 2026-12-06 · Exit Gate 3.5 发布到 main
+
+总控用 `git commit-tree` 生成双亲合并 `1cd9458`，父提交为 `main@a1a4eb6` 和集成线 `17a5100`，推送到 `origin/main`。合并树与集成线一致。集成线随后快进到 `1cd9458`，本节和指令盘的关卡信号在其后提交。根目录 `E:\SENKIRO` 仍停在 `a1a4eb6`，需要在那里执行 `git pull --ff-only`。
+
+## 2026-12-06 · F1 派单
+
+**P3.5-F1 票册券面持久化放行。** 落地 CR-1 冻结的三字段：契约升到 v1.1，SQLite 升到 v2 并写 v1→v2 迁移，三种备份都能导出 v2、导入 v1 和 v2，正式票册接上持久化，同时改掉“SENKIRO Tickets”标题。[派单与启动词](p3.5-f1-museum-face.md#独立窗口启动词总控定稿)
+- 执行者：Codex。树为 `E:\Workteree\SENKIRO\mvpr-museum-face`，分支 `feat/mvpr-museum-face`，起点是本节所在的集成线提交。
+- 总控核读时发现：本地库目前只认版本 0 和 1，没有升级路径，三种备份也只认当前版本。所以本单必须写真正的迁移，不能只改建表语句。
+- F2、F3 暂不派。
+
+## 2026-12-07 · F1 S0 批复
+
+F1 开工后停在 S0 请示，没有改文件。实际执行者是 Gemini 4 Neon，按实际执行者改署 Gemini。追加两个写区外文件，各限一处改动：`ticket-museum/src/city-zone.ts` 的建票函数，以及 `exit-gate-3-data.spec.ts` 的回滚快照版本号。备份版本号的返回值采用执行者方案：检查时返回文件本身的版本，恢复后返回 2。[批复与续做启动词](p3.5-f1-museum-face.md#s0-批复总控-2026-12-07)
+
+## 2026-12-07 · F1 合入集成线
+
+**P3.5-F1 票册券面持久化验收通过，合入 `dc2089b`。** 执行者 Gemini 4 Neon，分支 `feat/mvpr-museum-face` 头 `687087e`，5 笔提交都只署 Gemini 行。[交接报告](../reports/mvpr-museum-face.md)
+- 写区：39 个文件全部在派单 ownedPaths 和 S0 批复的两处限改内。`city-zone.ts` 只加了 `face`、`partSet` 两个可选输入和三个输出字段；`exit-gate-3-data.spec.ts` 只改了第 88 行的版本号。契约文档只在末尾追加 v1.1 一节。
+- 合入方式：`git merge-tree` 无冲突，`--no-ff` 合入。
+- 合入点 `dc2089b`：1134 项单测全部通过（27/27 个任务），全仓检查 14/14、构建 14/14 通过，全量 E2E 146/146（四配置，端口 27452）。检查、单测、构建的输入和执行者末跑一致，命中 turbo 缓存；E2E 由总控实跑。
+- 执行者另外实测了真实升级：在 `main@1cd9458` 的构建里存两张旧票并导出 v1 的 JSON、CSV、SQLite 备份，换本单构建后旧票保留，库版本为 2，三份 v1 备份都能导入。总控没有重跑这项实测。
+- 落地后 #10 票面一项的条件已满足：券面、票种、缺联随票存入本地库和三种备份，标题不再出现“SENKIRO Tickets”。
+- 未测：实体手机与 Expo WebView 原生端。
+- F1 目前只在集成线上，`main` 仍是 `1cd9458`。F2、F3 仍未派。
+
+## 2026-12-07 · F2、F3 派单，UI 重构排在其后
+
+**合入顺序（Morii 2026-12-07 定）。** 先做完 F2、F3 并合入集成线，再合入 Gemini 的 UI 重构分支。F1 暂不单独发布到 `main`。
+
+**F2、F3 放行。** 两单都是前端小单，写区不相交，可以并行。执行者由 Morii 指派，按实际执行者署名，启动词里列了三种署名行。工作树由总控从本节所在的集成线提交建好。
+- [P3.5-F2 录入起点类型可选](p3.5-f2-entry-type.md#独立窗口启动词总控定稿)：`RideEntryStart.destinationStationId` 改成可选，删掉 W2 留下的强转。树 `E:\Workteree\SENKIRO\mvpr-entry-type`，分支 `feat/mvpr-entry-type`。
+- [P3.5-F3 Atlas 镜位恢复与站条目跳转](p3.5-f3-atlas-camera.md#独立窗口启动词总控定稿)：从整页后退回 Atlas 时恢复缩放和中心，窄屏站条目开头加跳到操作区的入口。树 `E:\Workteree\SENKIRO\mvpr-atlas-camera`，分支 `feat/mvpr-atlas-camera`。
+- 两单都只做必要的最小样式改动，不整理现有样式，方便之后合入 UI 重构。
+
+**UI 重构分支现状（总控 2026-12-07 实读，未合入）。**
+- 分支 `redesign/final`，树 `E:\SENKIRO-wt\final`，头 `605f3c0`。最后一笔“converge Phase 3.5 Exhibition Timetable design”署 Gemini，前三笔署 Claude。
+- 它长在改写前的旧历史上：起点是旧 `main` `65507f8`，和现在的 `main@a1a4eb6` 树完全相同，但提交号不同，和集成线的共同祖先要追到 Phase 0 的 `a7d94cb`。所以不能直接合并，否则会把整段旧历史带回来。合入前要先把这 4 笔提交移到 `a1a4eb6` 上（`git rebase --onto a1a4eb6 65507f8`）。
+- 它在 `65507f8` 之上改了 59 个文件，其中 19 个 Phase 3.5 也改过，集中在 Atlas、Journey、Route、票册的样式和组件，以及 `AppShell`、`CommandDock`、`messages.ts`、`exit-gate-3.spec.ts`。Phase 3.5 的全部改动和测试都没在新界面上跑过。
+- 所以 UI 合入要单独派一单：移到新历史，再合进 F2、F3 之后的集成线，逐个解决这 19 个文件的冲突，最后在新界面上重跑全部单测、全量 E2E 和 13 项反馈的实拍。F2、F3 合入后再写这单。
+
+## 2026-12-07 · F3、F2 合入集成线
+
+**两单验收通过，先合 F3（`debe329`），再合 F2（`ffde4a4`）。** 都由 Gemini 4 Neon 执行，提交只署 Gemini 行，收件树干净，写区都在派单 ownedPaths 内，对集成线和彼此都没有冲突。
+- [P3.5-F3](../reports/mvpr-atlas-camera.md)：头 `7235742`，3 笔提交、10 个文件。`AtlasMapView` 加了可选的 `initialCamera`、`onCameraChange`，主图按地区把镜位存在 `atlas-store` 的内存里，重新挂载时用它开图，并跳过第一次选中居中；Route 的两处使用没改。窄屏站条目开头加了“跳到车站操作”，点了滚到操作区并把焦点给标题，宽屏隐藏。执行者首跑全量 E2E 147/149，失败的两项是网络切换和 WebKit 跨域抖动，单独复跑通过。
+- [P3.5-F2](../reports/mvpr-entry-type.md)：头 `4b43fb5`，2 笔提交、4 个文件。`RideEntryStart.destinationStationId` 改成 `StationId | null` 的可选字段，`WebJourneyViews.tsx` 的强转删掉了，补了两项单测。
+- 合入点 `ffde4a4`：1144 项单测全部通过（27/27 个任务，`web` 这次实际重跑，默认并发下没有出现执行者遇到的懒加载超时），全仓检查 14/14、构建 14/14 通过，全量 E2E 149/149（四配置，端口 27452）。
+- 留一处边界情况，不阻塞：F3 在恢复镜位后无条件跳过第一次选中居中。如果离开 Atlas 期间 URL 里的车站或线路换了（比如浏览器后退到另一个 Atlas 地址），新选中的对象不会被移到视野里。更稳的做法是只在选中对象和离开时相同时才跳过。这处在 UI 合入单里一并处理。
+- F2、F3 合入后，按 Morii 定的顺序合入 UI 重构分支 `redesign/final`。Morii 同日要求总控直接合并，新界面上发现的问题先汇总，再分批派给其他执行者修复。`main` 仍是 `1cd9458`。
+
+## 2026-12-07 · UI 重构合入集成线
+
+**Gemini 的 UI 重构 `redesign/final` 合入 `bf9f3ad`。** Morii 要求总控直接合并，确认 P3.5 的功能在新界面上都能用，问题先汇总再分批派修。合并方法、验证结果和问题清单见 [p3.5-ui-merge.md](p3.5-ui-merge.md)。
+- 分支长在改写前的旧 `main` 上，总控先把 4 笔提交原样接到 `a1a4eb6`（`f70c6db`，树不变），再合入。11 个文件冲突，按“P3.5 的结构和行为优先，UI 的外观尽量套上”解决，合并提交署 Claude。
+- 合并树验证：1144 项单测全部通过（27/27 个任务），检查与构建退出 0；全量 E2E 首跑 146/149，失败的 3 项都是 Firefox 字体分片下载中止被记成控制台错误，单独复跑通过；W2 的 44 张机位实拍没有失败、控制台错误和横向溢出。
+- 问题清单共 13 项：工程 A1–A5，设计收尾 B1–B7，需要 Morii 决定的 C1（根目录的 `AGENTS.md`、`CLAUDE.md` 是设计探索期约定，会被所有执行窗口读到）。
+- `main` 仍是 `1cd9458`。建议先定 C1，再派 A 批和 B 批，A1 修完、B1 和 B2 落地后复跑全量并发布。
+
+## 2026-12-07 · 修复单派单
+
+**C1：根目录的设计约定作废。** Morii 定：UI 分支带进来的 `AGENTS.md`、`CLAUDE.md` 是设计探索期的约定，修复阶段不再适用，执行者按各自的全局配置和交接协议工作。总控在 `83497e3` 删掉这两个文件，`DESIGN.md` 和 `docs/design-kit/` 保留。
+
+**A、B 两批并行，拆成三单。** 写区互不重叠，执行者由 Morii 指派，按实际执行者署名，启动词里列了三种署名行。工作树由总控从本节所在的集成线提交建好。详见 [p3.5-ui-merge.md 第 4 节](p3.5-ui-merge.md#4-裁定与派单2026-12-07)。
+- [P3.5-R1 字体加载与包体](p3.5-r1-fonts.md#独立窗口启动词总控定稿)（A1–A3）：树 `E:\Workteree\SENKIRO\mvpr-fonts`，分支 `feat/mvpr-fonts`。
+- [P3.5-R2 Atlas 镜位恢复的换选边界](p3.5-r2-camera-edge.md#独立窗口启动词总控定稿)（A5）：树 `E:\Workteree\SENKIRO\mvpr-camera-edge`，分支 `feat/mvpr-camera-edge`。
+- [P3.5-R3 新界面设计收尾](p3.5-r3-design-refine.md#独立窗口启动词总控定稿)（B1–B7、A4）：建议交原 UI 执行者。树 `E:\Workteree\SENKIRO\mvpr-design-refine`，分支 `feat/mvpr-design-refine`。
+- 版权框位置由总控裁定保留右上角（B5）。问题 A2 是总控初稿算错了余量，已更正为低级别。
+
+## 2026-12-07 · R2 合入集成线
+
+**[P3.5-R2](../reports/mvpr-camera-edge.md) 验收通过，合入 `86aea8e`。** 执行者 Gemini 4 Neon，头 `dccb75d`，2 笔提交只署 Gemini 行；5 个文件都在派单写区内，没有冲突。
+- 改法：镜位和离开时的选中对象一起按地区存在内存里，重新挂载后只有 URL 里的选中对象和它相同才跳过第一次居中；换车站、换复合体、换线路或从无选中到有选中都照常居中。Route 的两处使用和版权框没动。
+- 合入点 `86aea8e`：1146 项单测全部通过（27/27 个任务），全仓检查、构建通过，全量 E2E 151/151（四配置，端口 27452，首跑全过，这一轮 Firefox 没有出现字体偶发）。检查、单测、构建与执行者末跑输入一致，命中缓存。
+- 问题清单 A5 关闭。R1、R3 仍在做。
+
+## 2026-12-07 · R1 合入集成线
+
+**[P3.5-R1](../reports/mvpr-fonts.md) 验收通过，合入 `59bfe24`。** 执行者 Gemini 4 Neon，头 `ff6e5e6`，2 笔提交只署 Gemini 行；11 个文件都在派单写区内，没有冲突。
+- A1：执行者实测，快速换页时 149 个已完成的 woff2 都是 200 或 304，被中止的是 73 个进行中的请求，不是 404 或解码失败。因为每页都会渲染日文品牌字和站名，产品侧没法避开 CJK 分片，所以改在测试侧：新建共用的 `apps/web/tests/e2e/console-errors.ts`，只在 Firefox 下、只对本地 `/assets/*.woff2`、状态码 2152398850 精确放过，其余字体错误和所有别的控制台错误照样判失败。7 个用例文件的收集器都收拢到它。原有 4 个文件已经放过的 `chrome://juggler/`（Playwright 自己的 Firefox 自动化层）也统一放过。执行者三轮全量里 Firefox 共 87 项，没有一次字体错误。
+- A3：9 个 CJK 字重全部被 CSS 实际用到（`base.css` 关掉了字体合成），一个没删，产物仍是 1004 个 woff2、26.1 MB。体积问题没有解决，留给离线打包和 Expo 阶段评估。
+- A2：`bundle.spec.ts` 新增断言，确认 997 条 CJK `@font-face` 都在动态加载的 `fonts-cjk-*.css` 里，入口 CSS 只有两套拉丁字体。入口加静态分片 191.0 KiB，改前改后一致。
+- 合入点 `59bfe24`：1146 项单测全部通过（27/27 个任务，`web` 实际重跑），全仓检查、构建通过，全量 E2E 152/152（四配置，端口 27452，首跑全过）。
+- 执行者报告里出现两类与 UI 无关的既有偶发：WebKit 下 pmtiles 跨域检查偶发报错（F3 也遇到过），以及并发冷启动时 `RoutePage` 单测的 1000ms 等待超时（F3 也遇到过）。另外 R2 新建的 `atlas-camera-reselect.spec.ts` 还用自己的收集器。三项记入问题清单 A6–A8。
+- 问题清单 A1、A2 关闭，A3 改为“已核实，暂不处理”。R3 仍在做。
+
+## 2026-12-07 · R3 第一轮退回
+
+**R3 视觉收尾通过，WebKit 回归退回修。** 候选头 `2f97608`，写区和署名都没问题，B1–B7 的效果总控抽看过。合入集成线后连跑三轮四配置全量：151/152、152/152、151/152，失败的都是 WebKit 下手机端 Atlas 流程抛出 `ResizeObserver loop completed with undelivered notifications.`。同一项重复 5 次：不含 R3 的 `ff6e5e6` 全过，只含 R3 的 `2f97608` 全挂，确认是 R3 引入的。总控撤回了未推送的合并，集成线仍是 `a259ec2`。[退回说明与续做启动词](p3.5-r3-design-refine.md#第一轮验收退回总控-2026-12-07)
+- 三轮全量里其余 151 项全部通过，Firefox 没有再出现字体错误，R1 的修复有效。
+- R3 报告如实记下一处写区外遗留：`packages/station-3d/src/plan2d/PlanPanel.tsx:133` 的 2D 平面图外框仍有内联 8px 圆角，记为问题清单 B8。
+
+## 2026-12-08 · R3 第二轮合入，三张修复单全部完成
+
+**[P3.5-R3](../reports/mvpr-design-refine.md) 第二轮验收通过，合入 `8a2863e`。** 候选头 `53eef04`。执行者先纯合并了集成线 `a259ec2`（`1346ced`，不带共同作者行），再用 `2a0a69d` 修掉退回的问题：手机端整页布局把导航栏那一行锁成按内容高度（`grid-template-rows: auto 1fr; align-items: start`），短页面里导航栏不再被拉伸，也就不再触发 `AppShell.tsx` 的测量循环。R3 自己的 7 笔提交只署 Gemini，相对集成线仍是那 20 个写区内文件。
+- 合入点 `8a2863e`：1146 项单测全部通过（27/27 个任务），全仓检查、构建通过。退回的那一项在 WebKit 下重复 10 次，10/10 通过。
+- 三轮四配置全量：151/152、152/152、151/152。两次失败都是 WebKit 下新宿站内 Hub 用例（`exit-gate-1.spec.ts:463`）报 `… due to access control checks`，即问题清单里已有的 A6。对照：这一项重复 5 次，合入 R3 后 5/5 通过，不含 R3 的 `ff6e5e6` 反而 1/5 失败，所以不是 R3 引起的。这几轮机器较忙，每轮 15–16 分钟（平时 8 分钟左右），A6 出现得比以前频繁。
+- 两套机位在合并后的生产构建上实拍：W2 `capture.mjs --tag final` 44 张，没有失败、控制台错误和横向溢出；R3 重写的 `phase35-ui.capture.ts` 64 张，两轮通过。总控抽看了 Journey 实乘记录、深色票册、手机端票价计算器等，整页布局、标题字体、朱印主按钮、计算器排版都在。
+- 问题清单 A4、B1–B7 关闭。剩下的 A3（字体体积，已核实暂不处理）、A6（WebKit 跨域检查偶发）、A7（RoutePage 单测冷启动超时）、A8（R2 新用例没接共用收集器）、B8（2D 平面图 8px 圆角）都不是新界面带来的阻塞问题。R3 回执里还提到一次 Chromium SQLite 备份导出等下载超时，单跑通过，总控三轮里没有复现，先记录不立项。
+- 集成线上 P3.5 的后续（F1–F3）、UI 重构和修复单（R1–R3）都已合入。`main` 仍是 `1cd9458`，待 Morii 定何时发布。
+
+## 2026-12-08 · 剩余问题派单
+
+**Morii 定：问题清单剩下的项全部修完再发布 `main`。** 包括原先列为“暂不处理”的 A3。剩下 5 项拆成两单，写区不重叠，可以并行；执行者由 Morii 指派，按实际执行者署名。工作树由总控从本节所在的集成线提交建好。
+- [P3.5-R4 测试稳定性与平面图圆角](p3.5-r4-stability.md#独立窗口启动词总控定稿)：A6 WebKit 站内 Hub 用例偶发“跨域检查失败”页面错误，A7 RoutePage 单测冷启动超时，A8 R2 新用例接共用收集器，B8 平面图 8px 圆角。树 `E:\Workteree\SENKIRO\mvpr-stability`，分支 `feat/mvpr-stability`。
+- [P3.5-R5 中文字体瘦身](p3.5-r5-font-subset.md#独立窗口启动词总控定稿)：A3，1004 个 woff2、26.1 MB，目标至少减半，建议按实际用到的字做构建期子集；方案先报总控确认再实施。树 `E:\Workteree\SENKIRO\mvpr-font-subset`，分支 `feat/mvpr-font-subset`。
+- 两单都合入后，总控在集成线上连跑三轮四配置全量 E2E，要求全绿，再跑两套机位实拍，通过后发布到 `main`。
+
+## 2026-12-09 · R5 方案批复，R4、R5 工作树补建
+
+- R4、R5 两个空工作树在开工前被自动清理掉了（分支还在），总控已从原分支补建，起点仍是 `f498f41`，并授权执行者以后遇到同样情况可自行挂出。
+- R5 先报方案：按全仓实际用到的 1,891 个字做子集，每个字重合并成 1 个 woff2，产物入库。实测字体从 1,004 个文件、26.07 MiB 降到 16 个、2.82 MiB；还发现产物里另有 997 个 `.woff`（32.10 MiB），一并去掉。总控批准，附加条件是 Atlas 首页和 Route 页的首屏字体下载量不能涨到 2 倍以上。[批复与续做启动词](p3.5-r5-font-subset.md#方案批复总控-2026-12-09)
+
+## 2026-12-09 · R5 合入集成线，R4 改由 Claude 接手
+
+**[P3.5-R5](../reports/mvpr-font-subset.md) 验收通过，合入 `7ee4bf7`。** 执行者 Gemini 4 Neon，头 `7dc59ca`，2 笔提交只署 Gemini 行；19 个文件都在派单写区和方案批复范围内，没有冲突。三语截图脚本只在本地跑，没有提交。
+- 做法与批复一致：`apps/web/scripts/fonts/build-cjk-subsets.py` 按 1,891 个实际用到的字从锁定版本的 `@fontsource` 包生成 9 个合并后的 woff2，连同 `OFL-1.1.txt`、`manifest.json` 和生成的 `fonts-cjk.css` 放在 `apps/web/src/assets/fonts/`；`@fontsource` 包移到 `devDependencies`；`pnpm --filter @senkiro/web run fonts:subset` 复现，`fonts:check` 校验覆盖。
+- 体积：woff2 从 1,004 个、26.07 MiB 降到 16 个、2.82 MiB，`.woff` 从 997 个、32.10 MiB 降到 0。总控实际重新构建核对过同样的数字。
+- 首屏字体下载量（执行者实测，无缓存 Chromium）：Atlas 中文 2.93 MB / 120 个请求 → 1.85 MB / 7 个；Atlas 日文 1.20 MB / 81 个 → 1.42 MB / 6 个；Route 中文 1.42 MB / 43 个 → 1.70 MB / 7 个；Route 日文 0.87 MB / 58 个 → 1.23 MB / 6 个。最高是原来的 1.40 倍，在 2 倍的条件之内，请求数降了一个数量级。
+- 合入点 `7ee4bf7`：1146 项单测全部通过（27/27 个任务），全仓检查、构建通过，全量 E2E 153/153（四配置，端口 27452，首跑全过）。`bundle.spec.ts` 读数：入口加静态分片 191.1 KiB，`fonts-cjk` CSS 5.9 KiB gzip，woff2 16 个、2.82 MiB，`.woff` 0。
+- 提醒：turbo 从缓存还原构建产物时不会清空 `apps/web/dist`，旧字体文件会留下。`test:e2e` 自己先跑 `vite build` 清空目录，所以正常流程不受影响；手工在旧 `dist` 上跑 `playwright test` 时，`bundle.spec.ts` 的字体上限可能误报。
+- 问题清单 A3 关闭。
+
+**R4 改由 Claude 接手。** Gemini 额度用尽，Morii 要求总控另开会话做 R4。原工作树里留有 Gemini 未提交的改动（5 个测试文件、`PlanPanel.tsx` 和一个新单测），新会话先审读这些改动，再决定沿用还是重做；署名改为 Claude 那一行。
+
+## 2026-12-09 · R4 合入，发布前验证全绿
+
+**[P3.5-R4](../reports/mvpr-stability.md) 验收通过，合入 `7bea6bb`。** Gemini 额度用尽后由总控另开的 Claude 会话接手，头 `3f60dfb`，2 笔提交只署 Claude 行；8 个文件都在派单写区内，没有冲突。报告第 2 节逐项写明 Gemini 未提交改动的去留：A8、A7、B8 沿用，A6 的过滤规则在查清根因后收紧，单测改用实测原文。
+- A6：执行者查清，跳转挂起期间旧页面新发的请求（MapLibre 创建 blob 工作线程、pmtiles 范围请求）会被 WebKit 加载器拒绝并记成一条控制台日志，Playwright 的 WebKit 后端再把它转成 `pageerror`；页面代码里没有可以接住的异常或 Promise 拒绝，所以只能在测试侧处理。`console-errors.ts` 只在 WebKit 下、只放过两种精确形态：本地 blob UUID 且调用栈指向 `AtlasMapView-*.js` 里 MapLibre 的 `acquire`，以及本地 `.pmtiles` 地址。真正抛出的异常、未处理的 Promise 拒绝和其他错误照常判失败，新单测 `apps/web/tests/e2e-console-errors.test.ts` 5 项覆盖正反例。强制复现（把第二次导航扣住 3 秒）9 次，原始 6 条报错经收集器后剩 0 条。pmtiles 形态没能在本会话复现，规则按 R1 报告里的原文写。
+- A7：三个 Route 单测在 `beforeAll` 里预先加载 `RoutePage.tsx`，不改全局默认值和断言。
+- A8：`atlas-camera-reselect.spec.ts` 改用 `collectPageErrors`。B8：`PlanPanel.tsx` 圆角改为 0。
+- 合入点 `7bea6bb`：1151 项单测全部通过（27/27 个任务，`--force` 不走缓存），全仓检查、构建通过，全量 E2E 153/153（四配置，端口 27452，连跑三轮全绿）。
+
+**发布前验证（集成线 `7bea6bb`）。**
+
+| 检查 | 结果 |
+|---|---|
+| 站内 Hub 三个用例 WebKit `--repeat-each=10` | 30/30 |
+| 全量 E2E 四配置三轮（端口 27452） | 153/153、153/153、153/153 |
+| `pnpm test --force` 三次 | 第 1 次 `data-kansai` 的 `municipalities.test.ts` 冷启动超过 5 秒失败 1 项；第 2、3 次 1151/1151 |
+| W2 机位 `capture.mjs --tag release` | 44 张，失败、控制台错误、横向溢出都是 0 |
+| `phase35-ui.capture.ts` | 64 张，两轮通过；总控抽看京都站内 2D 路线（无圆角）和深色 Atlas 站条目 |
+
+**新发现 A9。** `packages/data-kansai/tests/municipalities.test.ts` 的“pairs every leaf code with attributed geometry on the lazy subpath”在冷启动并发下偶发超过 5 秒上限。它在 Phase 2 就记录过，但一直没进本阶段的问题清单。问题清单 A6、A7、A8、B8 关闭；A9 是否在发布前修，待 Morii 定。
+
+## 2026-12-09 · A9 派单
+
+**Morii 定：先修 A9，再发布 `main`。** [P3.5-R6 行政区几何单测冷启动超时](p3.5-r6-municipal-timeout.md)：`data-kansai` 的 `municipalities.test.ts` 懒加载约 5.3 MB 的生成几何模块，冷启动并发时偶尔超过 Vitest 默认的 5 秒。先量清耗时再修，不改断言和全局配置。Gemini 额度用尽，由总控另开 Claude 会话执行，树 `E:\Workteree\SENKIRO\mvpr-municipal-timeout`，分支 `feat/mvpr-municipal-timeout`。
+
+## 2026-12-09 · R6 合入，问题清单清零
+
+**[P3.5-R6](../reports/mvpr-municipal-timeout.md) 验收通过，合入 `1808808`。** 执行者 Claude（总控另开会话），头 `137fa32`，2 笔提交只署 Claude 行；只改了 `packages/data-kansai/tests/municipalities.test.ts` 和报告，没有冲突。
+- 执行者先量：清掉缓存后单跑这个文件，几何加载 2.0–2.8 秒；在根目录 `pnpm test --force` 全并发下 7.5–10.2 秒，超过 Vitest 默认的 5 秒，这就是偶发原因。几何模块是生成产物，没有动。
+- 改法：把 `loadKansaiMunicipalityBoundaries()` 挪进这个 `describe` 的 `beforeAll`，只给这个钩子设 30 秒上限（最坏读数约 3 倍余量），断言、其他测试和全局配置都没改。执行者清缓存后 `pnpm test --force` 连跑五次全过。
+- 合入点 `1808808`：1151 项单测全部通过（27/27 个任务），总控在集成线上 `pnpm test --force` 连跑四次都过，`municipalities.test.ts` 末次 1.4 秒；全仓检查、构建通过。R6 不动 Web 代码，`7bea6bb` 上的三轮全量 E2E 153/153 仍然有效。
+- 问题清单 A1–A9、B1–B8、C1 全部关闭。按 Morii“全部修完再发布”的要求，总控随即把集成线发布到 `main`。

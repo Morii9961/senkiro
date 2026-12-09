@@ -1,21 +1,16 @@
+/* Exhibit code: a small letter set before a name, not a boxed badge. */
 .root {
-  display: inline-grid;
+  display: inline-block;
   flex: none;
-  place-items: center;
-  width: 1.5rem;
-  height: 1.5rem;
-  border: 1.5px solid var(--sk-color-hairline-strong);
-  border-radius: var(--sk-radius-sm);
-  background: var(--sk-color-surface-raised);
-  color: var(--sk-color-text-muted);
-  font-family: var(--sk-font-mono);
-  font-size: var(--sk-text-xs);
-  font-weight: 700;
+  min-width: 0.9em;
+  color: var(--sk-color-text-subtle);
+  font-family: var(--sk-font-sans);
+  font-size: var(--sk-text-2xs);
+  font-weight: 600;
+  letter-spacing: var(--sk-tracking-sign);
   line-height: 1;
 }
 
 .root[data-active="true"] {
-  border-color: var(--sk-color-accent);
-  background: var(--sk-color-accent);
-  color: var(--sk-color-accent-ink);
+  color: var(--sk-color-seal);
 }

@@ -1,7 +1,7 @@
 import { parseAppSearchParams } from '@senkiro/contracts';
 import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
 import { scenarioRouteService } from '../src/features/route/preview-port.ts';
 import { ROUTE_COPY } from '../src/features/route/route-messages.ts';
 import { routeQueryOf } from '../src/features/route/route-query.ts';
@@ -29,6 +29,12 @@ async function routeDialog(): Promise<HTMLElement> {
   await waitFor(() => expect(dialog.querySelector('[data-route-planner]')).not.toBeNull());
   return dialog;
 }
+
+// Preload the lazy RoutePage module graph before tests run so concurrent cold Vitest
+// workers do not pay first-transform latency inside Testing Library's 1000ms waitFor().
+beforeAll(async () => {
+  await import('../src/modules/RoutePage.tsx');
+});
 
 describe('route query from the URL (spec §2.8)', () => {
   const today = '2026-12-01';

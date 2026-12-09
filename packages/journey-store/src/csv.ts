@@ -9,6 +9,10 @@ import {
 type Table = Exclude<keyof JourneyBackup, 'schemaVersion'>;
 const tables = Object.keys(JOURNEY_BACKUP_COLUMNS) as Table[];
 const magic = 'senkiro-journey';
+const V2_ONLY_TICKET_COLUMNS = new Set<string>(['fareProductKind', 'face', 'partSet']);
+const V1_TICKET_COLUMNS = JOURNEY_BACKUP_COLUMNS.tickets.filter(
+  (column) => !V2_ONLY_TICKET_COLUMNS.has(column),
+);
 
 function escapeCell(value: string): string {
   return /[",\r\n]/.test(value) ? `"${value.replaceAll('"', '""')}"` : value;
@@ -64,26 +68,35 @@ function* csvRows(source: string): Generator<string[]> {
   }
 }
 
-export function decodeJourneyCsv(source: string): JourneyBackup {
+export function decodeJourneyCsvWithVersion(source: string): {
+  snapshot: JourneyBackup;
+  sourceVersion: 1 | 2;
+} {
   try {
     const rows = csvRows(source);
     const preamble = rows.next().value;
     if (preamble?.length !== 2 || preamble[0] !== magic || !/^\d+$/.test(preamble[1] ?? '')) {
       throw new Error('Invalid journey CSV backup header.');
     }
-    if (preamble[1] !== String(SCHEMA_VERSION)) {
+    const rawVersion = Number(preamble[1]);
+    if (rawVersion !== 1 && rawVersion !== SCHEMA_VERSION) {
       throw new JourneyBackupError(
         'UNSUPPORTED_VERSION',
         'Unsupported journey CSV backup version.',
       );
     }
-    const output: Record<string, unknown> = { schemaVersion: SCHEMA_VERSION };
+    const sourceVersion = rawVersion as 1 | 2;
+    const output: Record<string, unknown> = { schemaVersion: sourceVersion };
     let active: Table | undefined;
     let entries: unknown[] = [];
+    const expectedColumns = (table: Table): readonly string[] =>
+      table === 'tickets' && sourceVersion === 1
+        ? V1_TICKET_COLUMNS
+        : JOURNEY_BACKUP_COLUMNS[table];
     for (const [kind, table, ...cells] of rows) {
       if (kind === 'table' && table && Object.hasOwn(JOURNEY_BACKUP_COLUMNS, table)) {
         active = table as Table;
-        const columns = JOURNEY_BACKUP_COLUMNS[active];
+        const columns = expectedColumns(active);
         if (
           Object.hasOwn(output, active) ||
           columns.length !== cells.length ||
@@ -94,7 +107,7 @@ export function decodeJourneyCsv(source: string): JourneyBackup {
         entries = [];
         output[active] = entries;
       } else if (kind === 'row' && active && table === active) {
-        const columns = JOURNEY_BACKUP_COLUMNS[active];
+        const columns = expectedColumns(active);
         if (columns.length !== cells.length) {
           throw new Error('Invalid journey CSV row width.');
         }
@@ -107,7 +120,10 @@ export function decodeJourneyCsv(source: string): JourneyBackup {
         throw new Error('Unknown journey CSV record type or table.');
       }
     }
-    return parseJourneyJson(JSON.stringify(output));
+    return {
+      snapshot: parseJourneyJson(JSON.stringify(output)),
+      sourceVersion,
+    };
   } catch (error) {
     if (error instanceof JourneyBackupError) {
       throw error;
@@ -117,4 +133,8 @@ export function decodeJourneyCsv(source: string): JourneyBackup {
       error instanceof Error ? error.message : 'Invalid journey CSV backup.',
     );
   }
+}
+
+export function decodeJourneyCsv(source: string): JourneyBackup {
+  return decodeJourneyCsvWithVersion(source).snapshot;
 }

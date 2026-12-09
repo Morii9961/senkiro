@@ -2,25 +2,25 @@
 
 .planner {
   display: grid;
-  gap: var(--sk-space-4);
+  gap: var(--sk-space-3);
   min-width: 0;
 }
 
 .demoBanner {
   margin: 0;
-  padding: var(--sk-space-2) var(--sk-space-3);
+  padding: var(--sk-space-1) var(--sk-space-3);
   border: var(--sk-hairline) solid var(--sk-color-synthetic);
   border-left-width: var(--sk-strip);
   border-radius: var(--sk-radius-sm);
   background: var(--sk-color-synthetic-soft);
   color: var(--sk-color-text);
-  font-size: var(--sk-text-sm);
+  font-size: var(--sk-text-xs);
   font-weight: 600;
 }
 
 .form {
   display: grid;
-  gap: var(--sk-space-3);
+  gap: var(--sk-space-2);
   min-width: 0;
 }
 
@@ -38,7 +38,7 @@
   height: var(--sk-touch-target);
   margin-top: 1.25rem;
   border: var(--sk-hairline) solid var(--sk-color-hairline-strong);
-  border-radius: 999px;
+  border-radius: 0;
   background: var(--sk-color-surface-raised);
   color: var(--sk-color-text);
   cursor: pointer;
@@ -75,7 +75,7 @@
   width: 0.55rem;
   height: 0.55rem;
   border: 2px solid var(--sk-color-accent);
-  border-radius: 999px;
+  border-radius: 0;
 }
 
 .endDot[data-end="to"] {
@@ -124,9 +124,10 @@
 }
 
 .primaryButton {
-  border-color: var(--sk-color-accent);
-  background: var(--sk-color-accent);
-  color: var(--sk-color-accent-ink);
+  /* Phase 3.5: the planner's one primary action carries the seal. */
+  border-color: var(--sk-color-seal);
+  background: var(--sk-color-seal);
+  color: var(--sk-color-seal-ink);
 }
 
 .primaryButton:disabled,
@@ -179,7 +180,7 @@
 
 .results {
   display: grid;
-  gap: var(--sk-space-3);
+  gap: var(--sk-space-2);
   min-width: 0;
 }
 
@@ -207,7 +208,7 @@
   width: 2rem;
   height: 2rem;
   border: 0;
-  border-radius: 999px;
+  border-radius: 0;
   background: transparent;
   color: var(--sk-color-text-muted);
   font-size: var(--sk-text-lg);
@@ -301,10 +302,10 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--sk-space-1);
-  min-height: 1.2rem;
   margin: 0;
   color: var(--sk-color-text-muted);
   font-size: var(--sk-text-xs);
+  text-wrap: pretty;
 }
 
 .kindChip {
@@ -355,7 +356,7 @@
 
 .resultsHead {
   display: grid;
-  gap: var(--sk-space-2);
+  gap: var(--sk-space-1);
 }
 
 .sortTabs {
@@ -372,7 +373,7 @@
   min-height: var(--sk-control-height);
   padding: 0 var(--sk-space-3);
   border: var(--sk-hairline) solid var(--sk-color-hairline-strong);
-  border-radius: 999px;
+  border-radius: 0;
   background: var(--sk-color-surface-raised);
   color: var(--sk-color-text);
   font: inherit;
@@ -395,14 +396,14 @@
 
 .areaComparison {
   display: grid;
-  gap: var(--sk-space-2);
+  gap: var(--sk-space-1);
   min-width: 0;
 }
 
 .familyList {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
-  gap: var(--sk-space-2);
+  gap: var(--sk-space-1) var(--sk-space-2);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -410,9 +411,9 @@
 
 .family {
   display: grid;
-  gap: var(--sk-space-1);
+  gap: 2px;
   min-width: 0;
-  padding: var(--sk-space-2) var(--sk-space-3);
+  padding: var(--sk-space-1) var(--sk-space-2);
   border: var(--sk-hairline) solid var(--sk-color-hairline-strong);
   border-inline-start: 4px solid var(--sk-op, var(--sk-color-hairline-strong));
   border-radius: var(--sk-radius-sm);
@@ -438,7 +439,7 @@
 
 .cards {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
   gap: var(--sk-space-3);
   min-width: 0;
 }
@@ -534,7 +535,7 @@
 
 .fareTotal {
   font-size: var(--sk-text-lg);
-  font-weight: 800;
+  font-weight: 400;
   font-variant-numeric: tabular-nums;
 }
 
@@ -560,7 +561,7 @@
   width: 0.6rem;
   height: 0.6rem;
   border: 2px dashed var(--sk-color-unknown-border);
-  border-radius: 999px;
+  border-radius: 0;
 }
 
 .stepFree[data-step-free="true"] .stepFreeMark {
@@ -919,13 +920,34 @@
 
 .calc {
   display: grid;
-  gap: var(--sk-space-3);
+  gap: var(--sk-space-2);
   min-width: 0;
 }
 
 .calcEnds {
   display: grid;
-  gap: var(--sk-space-2);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--sk-space-2) var(--sk-space-3);
+}
+
+@media (max-width: 640px) {
+  .calcEnds {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 768px) {
+  .input,
+  .select {
+    min-height: var(--sk-control-height);
+  }
+
+  .swap {
+    width: var(--sk-control-height);
+    height: var(--sk-control-height);
+    margin-top: 1.15rem;
+  }
 }
 
 .select {
@@ -1035,3 +1057,380 @@
   align-items: center;
   gap: var(--sk-space-1);
 }
+/* ── Phase 3.5 · 展台与展签 ─────────────────────────────────────────────────────── */
+
+/* The plan's (and the calculator's) total is the label's signature number: 88px / 200. */
+.fareHead {
+  display: grid;
+  justify-content: start;
+  gap: var(--sk-space-1);
+}
+
+.fareHead .fareLine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--sk-space-3);
+  max-width: none;
+  justify-items: start;
+  text-align: left;
+}
+
+.figure {
+  font-family: var(--sk-font-num);
+  font-size: var(--sk-text-figure, 2.4rem);
+  font-stretch: 70%;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums lining-nums;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.fareHead .fareTotal,
+.calc .fareTotal {
+  font-size: var(--sk-text-md);
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.fareHead .fareTotal .figure,
+.calc .fareTotal .figure {
+  font-family: var(--sk-font-num);
+  font-size: clamp(2.5rem, 6vw, var(--sk-text-hero));
+  font-stretch: 70%;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums lining-nums;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+}
+
+.heading,
+.familyHeadline,
+.detailHeading,
+.category,
+.legStations {
+  font-family: var(--sk-font-serif);
+}
+
+@media (max-width: 767px) {
+  .fareHead .fareTotal .figure,
+  .calc .fareTotal .figure {
+    font-size: var(--sk-text-display);
+  }
+}
+
+/* biome-ignore-start lint/style/noDescendingSpecificity: Exhibition Timetable zero-card ruled table layer */
+.input,
+.select {
+  border: 0;
+  border-bottom: var(--sk-hairline) solid var(--sk-color-rule);
+  border-radius: 0;
+  background: var(--sk-color-surface-sunken);
+}
+
+.input:focus,
+.select:focus {
+  border-bottom-color: var(--sk-color-accent);
+  box-shadow: inset 0 -1px 0 var(--sk-color-accent);
+}
+
+.heading {
+  padding-bottom: var(--sk-space-1);
+  border-bottom: var(--sk-hairline) solid var(--sk-color-rule);
+  color: var(--sk-color-text);
+  font-size: var(--sk-text-sm);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+.familyList {
+  gap: 0 var(--sk-space-4);
+  border-top: var(--sk-hairline) solid var(--sk-color-rule);
+}
+
+.family {
+  padding: var(--sk-space-2) 0 var(--sk-space-2) var(--sk-space-3);
+  border: 0;
+  border-bottom: var(--sk-hairline) solid var(--sk-color-hairline);
+  border-inline-start: var(--sk-strip) solid var(--sk-op, var(--sk-color-hairline-strong));
+  background: transparent;
+}
+
+.cards {
+  gap: 0;
+  overflow: hidden;
+  border-top: var(--sk-rule, 2px) solid var(--sk-color-rule);
+  border-bottom: var(--sk-hairline) solid var(--sk-color-hairline-strong);
+}
+
+.card {
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "head fare"
+    "facts facts"
+    "step step"
+    "end end"
+    "foot foot";
+  gap: var(--sk-space-2) var(--sk-space-3);
+  margin-left: -1px;
+  padding: var(--sk-space-3) var(--sk-space-4);
+  border: 0;
+  border-left: var(--sk-hairline) solid var(--sk-color-hairline-strong);
+  border-bottom: var(--sk-hairline) solid var(--sk-color-hairline);
+  background: transparent;
+}
+
+.card[data-expanded="true"] {
+  border-color: var(--sk-color-hairline-strong);
+  box-shadow: inset 0 var(--sk-strip) 0 var(--sk-color-seal);
+  background: var(--sk-color-accent-soft);
+}
+
+.cardHead {
+  grid-area: head;
+  align-items: baseline;
+}
+
+.rank {
+  align-self: start;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-top: 0.35rem;
+  border: 1.5px solid var(--sk-color-rule);
+  background: transparent;
+  color: var(--sk-color-text);
+  font-family: var(--sk-font-num);
+  font-size: var(--sk-text-sm);
+  font-stretch: 70%;
+}
+
+.cardDuration strong {
+  flex-basis: 100%;
+  font-size: var(--sk-text-md);
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.fareLine {
+  grid-area: fare;
+  justify-items: end;
+  max-width: 12rem;
+  text-align: right;
+}
+
+.fareTotal {
+  font-size: var(--sk-text-md);
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.fareUnknown::before,
+.endpoints[data-endpoint-differs="true"] p::before,
+.statusChip::before {
+  margin-right: 0.25em;
+  content: "※";
+}
+
+.facts {
+  grid-area: facts;
+  align-items: center;
+  gap: 0;
+  padding-top: var(--sk-space-2);
+  border-top: var(--sk-hairline) solid var(--sk-color-hairline);
+}
+
+.fact,
+.operator {
+  padding: 0 var(--sk-space-2) 0 0;
+  border: 0;
+  background: transparent;
+}
+
+.fact:first-child {
+  padding-right: var(--sk-space-3);
+  border-right: var(--sk-hairline) solid var(--sk-color-hairline-strong);
+  font-family: var(--sk-font-serif);
+  font-weight: 700;
+}
+
+.operator {
+  margin-left: var(--sk-space-2);
+  padding-left: var(--sk-space-2);
+  border-left: var(--sk-strip) solid var(--sk-op, var(--sk-color-hairline-strong));
+  font-weight: 500;
+}
+
+.stepFree {
+  grid-area: step;
+}
+
+.endpoints {
+  grid-area: end;
+  padding: var(--sk-space-1) 0 0;
+  border-top: var(--sk-hairline) solid var(--sk-color-hairline);
+  border-left: 0;
+  background: transparent;
+}
+
+.endpoints[data-endpoint-differs="true"] {
+  background: transparent;
+}
+
+.cardFoot {
+  grid-area: foot;
+  margin-top: 0;
+}
+
+.detail {
+  padding: var(--sk-space-3) 0 0;
+  border: 0;
+  border-top: var(--sk-rule, 2px) solid var(--sk-color-rule);
+  background: transparent;
+}
+
+.ride,
+.transfer {
+  padding: var(--sk-space-2) 0 var(--sk-space-2) var(--sk-space-4);
+  border-bottom: var(--sk-hairline) solid var(--sk-color-hairline);
+}
+
+.ride::before {
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: var(--sk-strip);
+}
+
+.transfer::before {
+  left: 1px;
+}
+
+.fareSection,
+.treeRow {
+  border-color: var(--sk-color-hairline);
+}
+
+.fareSection {
+  border-top: var(--sk-rule, 2px) solid var(--sk-color-rule);
+}
+
+.treeRow {
+  border-bottom: var(--sk-hairline) solid var(--sk-color-hairline);
+}
+
+.amount {
+  font-family: var(--sk-font-num);
+  font-stretch: 70%;
+  font-weight: 600;
+}
+
+/* ── R3 B4 / B5 / B7 Exhibition Timetable controls & calculator ───────────────── */
+
+.button,
+.primaryButton {
+  border-radius: 0;
+}
+
+.button {
+  background: transparent;
+}
+
+.primaryButton:disabled,
+.button:disabled {
+  border-color: var(--sk-color-hairline-strong);
+  background: var(--sk-color-surface-sunken);
+  color: var(--sk-color-text-subtle);
+  opacity: 1;
+}
+
+.planner > .button,
+[data-route-calculator] > .button {
+  justify-self: start;
+}
+
+.pickPane {
+  padding: var(--sk-space-3) 0;
+  border: 0;
+  border-top: var(--sk-rule, 2px) solid var(--sk-color-rule);
+  border-bottom: var(--sk-hairline) solid var(--sk-color-hairline-strong);
+  border-radius: 0;
+  background: transparent;
+}
+
+.pickMap {
+  border: var(--sk-hairline) solid var(--sk-color-hairline-strong);
+  border-radius: 0;
+}
+
+.pickMap :global(.maplibregl-ctrl-top-right) {
+  top: var(--sk-space-2);
+  right: var(--sk-space-2);
+}
+
+.pickMap :global(.maplibregl-ctrl-attrib.maplibregl-compact-show) {
+  max-width: calc(100% - 1rem);
+}
+
+.pickChoices {
+  padding: 0;
+  border: 0;
+}
+
+.pickChoices legend {
+  width: 100%;
+  padding: var(--sk-space-2) 0 0;
+  margin-bottom: var(--sk-space-1);
+  border-top: var(--sk-hairline) solid var(--sk-color-hairline);
+  color: var(--sk-color-text-subtle);
+  font-size: var(--sk-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.pickChoice {
+  padding: var(--sk-space-1) 0;
+  border-bottom: var(--sk-hairline) solid var(--sk-color-hairline);
+}
+
+.pickChoice strong {
+  font-family: var(--sk-font-serif);
+  font-weight: 600;
+}
+
+.calc .smallField {
+  max-width: 16rem;
+}
+
+.calc .fareLine {
+  grid-area: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: flex-start;
+  justify-items: start;
+  max-width: none;
+  text-align: left;
+  gap: var(--sk-space-2);
+}
+
+.ticketChoices {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+}
+
+.ticketChoices legend {
+  width: 100%;
+  padding: var(--sk-space-2) 0 0;
+  margin-bottom: var(--sk-space-1);
+  border-top: var(--sk-hairline) solid var(--sk-color-hairline);
+  color: var(--sk-color-text-subtle);
+  font-size: var(--sk-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+/* biome-ignore-end lint/style/noDescendingSpecificity: end of Exhibition Timetable ruled table layer */

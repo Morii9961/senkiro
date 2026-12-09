@@ -11,6 +11,7 @@
  */
 import { expect, type Locator, type Page, type TestInfo, test } from '@playwright/test';
 import type { Map as MaplibreMap } from 'maplibre-gl';
+import { collectPageErrors } from './console-errors.ts';
 
 interface Collected {
   errors: string[];
@@ -21,15 +22,7 @@ interface Collected {
 const collected = new WeakMap<Page, Collected>();
 
 function watch(page: Page): Collected {
-  const state: Collected = { errors: [], requests: [], tiles: [] };
-  page.on('console', (message) => {
-    // Playwright's own Firefox automation layer ("juggler", a chrome:// script, not page
-    // code) logs NS_BINDING_ABORTED when a reload cancels an in-flight worker load.
-    if (message.type() === 'error' && !message.text().includes('chrome://juggler/')) {
-      state.errors.push(`console: ${message.text()}`);
-    }
-  });
-  page.on('pageerror', (error) => state.errors.push(`pageerror: ${error.message}`));
+  const state: Collected = { errors: collectPageErrors(page), requests: [], tiles: [] };
   page.on('request', (request) => state.requests.push(request.url()));
   page.on('response', (response) => {
     if (/\/tiles\/[^/]+\.pmtiles/.test(response.url())) {
@@ -635,11 +628,14 @@ test.describe('OPFS fallback reasons', () => {
       watch(first);
       watch(second);
       await first.goto('/?module=profile&lang=en');
+      // Phase 3.5: storage diagnostics are folded by default.
+      await first.locator('details[data-diagnostics] > summary').click();
       const one = first.locator('[data-local-db-probe="ready"]');
       await expect(one).toBeVisible({ timeout: 45_000 });
       await expect(one).toHaveAttribute('data-persistence-mode', 'opfs-sahpool');
 
       await second.goto('/?module=profile&lang=en');
+      await second.locator('details[data-diagnostics] > summary').click();
       const two = second.locator('[data-local-db-probe="ready"]');
       await expect(two).toBeVisible({ timeout: 45_000 });
       await expect(two).toHaveAttribute('data-persistence-mode', 'memory-fallback');

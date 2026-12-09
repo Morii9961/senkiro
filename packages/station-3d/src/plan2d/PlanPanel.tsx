@@ -130,7 +130,7 @@ export function PlanPanel({
       style={{
         background,
         overflow: 'hidden',
-        borderRadius: 8,
+        borderRadius: 0,
         border: '1px solid var(--station-plan-outline)',
       }}
     >

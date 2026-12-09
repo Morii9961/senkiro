@@ -181,6 +181,56 @@ export const COMMEMORATIVE_WATERMARK = 'SAMPLE · 記念用 · 乗車不可' as 
 export const COMMEMORATIVE_TEMPLATE_IDS = ['jnr-seiji', 'showa-b-ticket', 'kansai-maroon'] as const;
 export type CommemorativeTemplateId = (typeof COMMEMORATIVE_TEMPLATE_IDS)[number];
 
+export const MUSEUM_FARE_PRODUCT_KINDS = [
+  'jr-fare',
+  'jr-ltd-exp-unreserved',
+  'jr-ltd-exp-reserved',
+  'private-fare',
+] as const;
+export type MuseumFareProductKind = (typeof MUSEUM_FARE_PRODUCT_KINDS)[number];
+
+export function isMuseumFareProductKind(value: unknown): value is MuseumFareProductKind {
+  return (
+    typeof value === 'string' && (MUSEUM_FARE_PRODUCT_KINDS as readonly string[]).includes(value)
+  );
+}
+
+export const FACE_FIELD_STATUSES = [
+  'ride-confirmed',
+  'quote-verified',
+  'product-rule',
+  'missing',
+] as const;
+export type FaceFieldStatus = (typeof FACE_FIELD_STATUSES)[number];
+
+export interface FaceFieldValue<T> {
+  readonly value: T | null;
+  readonly status: FaceFieldStatus;
+  readonly sourceRef: string | null;
+}
+
+/**
+ * Printed face facts for one ticket ("one 联"), persisted on {@link CommemorativeTicket}
+ * when collected with an explicit fare product.
+ */
+export interface MuseumTicketFace {
+  readonly kind: MuseumFareProductKind;
+  readonly issuerLabel: FaceFieldValue<string>;
+  readonly trainName: FaceFieldValue<string>;
+  readonly departureTime: FaceFieldValue<string>;
+  readonly arrivalTime: FaceFieldValue<string>;
+  readonly car: FaceFieldValue<string>;
+  readonly seat: FaceFieldValue<string>;
+  readonly amountYen: FaceFieldValue<number>;
+}
+
+/** Groups multiple printed parts ("联") collected together for a single ride. */
+export interface CommemorativeTicketPartSet {
+  readonly setId: string;
+  readonly part: number;
+  readonly partCount: number;
+}
+
 /** Non-valid collectible card. Never machine-readable (no QR, barcode or magnetic stripe). */
 export interface CommemorativeTicket extends BaseEntity<'ticket'> {
   rideId: SkId<'ride'> | null;
@@ -189,6 +239,9 @@ export interface CommemorativeTicket extends BaseEntity<'ticket'> {
   displayDestination: LocalizedNames;
   travelDate: string;
   seatClassLabel: string | null;
+  fareProductKind: MuseumFareProductKind | null;
+  face: MuseumTicketFace | null;
+  partSet: CommemorativeTicketPartSet | null;
   nonValidWatermark: typeof COMMEMORATIVE_WATERMARK;
   allowsBarcode: false;
 }

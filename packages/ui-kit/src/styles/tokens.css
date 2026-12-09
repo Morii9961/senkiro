@@ -1,114 +1,137 @@
 /*
- * SENKIRO design tokens — original Japanese-wayfinding visual language.
+ * SENKIRO design tokens — Exhibition Timetable (01-tenji × 03-jikokuhyo + D3b Tetsukon).
  *
- * Light: washi-paper base, sumi-grey ink, precise hairlines.
- * Dark: graphite base (#181c22 / #262b33) with high-contrast body text.
- * Line identity colours are NEVER tokens for large surfaces: components apply them only
- * as thin strips or station-number badge borders (see LineBadge).
+ * Light (primary): 03 timetable white paper (#eeece4 / #fffef8, ink #141414) + 01 vermilion
+ * seal (#b23a26).
+ * Dark (D3b · 鉄紺 · 克制, S≈14%): restrained indigo-black sumi (#101216 / #171a20 / #20242b,
+ * ivory ink #f2f0eb) + crisp vermilion seal (#ee6852).
  *
- * Theme is selected with `data-theme="light" | "dark"` on <html>; dark is the default to
- * match DEFAULT_APP_SEARCH_PARAMS.theme in @senkiro/contracts.
+ * One accent only — the vermilion seal — and only for: the current module mark, the single
+ * primary action of a screen, and the「未詳」/ selected indicators. Line identity colours are
+ * NEVER tokens for large surfaces: components apply them only as 4px strips or station badges.
  */
 
 :root,
 [data-theme="dark"] {
   color-scheme: dark;
 
-  /* Surfaces */
-  --sk-color-canvas: #181c22;
-  --sk-color-surface: #262b33;
-  --sk-color-surface-raised: #2e343d;
-  --sk-color-surface-sunken: #13161b;
-  --sk-color-overlay: rgb(10 12 16 / 0.62);
+  /* Surfaces (D3b · 鉄紺 · 克制 S≈14%) */
+  --sk-color-canvas: #101216;
+  --sk-color-surface: #171a20;
+  --sk-color-surface-raised: #20242b;
+  --sk-color-surface-sunken: #0c0e11;
+  --sk-color-overlay: rgb(8 10 14 / 0.66);
 
   /* Ink */
-  --sk-color-text: #eef1f5;
-  --sk-color-text-muted: #b4bcc8;
-  --sk-color-text-subtle: #8c95a3;
-  --sk-color-text-inverse: #15181d;
+  --sk-color-text: #f2f0eb;
+  --sk-color-text-muted: #a7adb7;
+  --sk-color-text-subtle: #89909b;
+  --sk-color-text-inverse: #101216;
 
   /* Lines and grid */
-  --sk-color-hairline: rgb(238 241 245 / 0.14);
-  --sk-color-hairline-strong: rgb(238 241 245 / 0.3);
-  --sk-color-grid-minor: rgb(180 188 200 / 0.08);
-  --sk-color-grid-major: rgb(180 188 200 / 0.2);
+  --sk-color-hairline: #292e37;
+  --sk-color-hairline-strong: #4e5562;
+  --sk-color-rule: #e3e5ea;
+  --sk-color-grid-minor: rgb(227 229 234 / 0.06);
+  --sk-color-grid-major: rgb(227 229 234 / 0.16);
 
-  /* Brand signal (original SENKIRO vermilion, used for focus/active marks only) */
-  --sk-color-accent: #ff8a65;
-  --sk-color-accent-ink: #15181d;
-  --sk-color-accent-soft: rgb(255 138 101 / 0.16);
-  --sk-color-focus: #ffb199;
+  /*
+   * The one accent: a vermilion seal. `--sk-color-seal` never changes; the shell re-points
+   * `--sk-color-accent` to ink inside module panels so only the seal's three uses stay red.
+   */
+  --sk-color-accent: #ee6852;
+  --sk-color-accent-ink: #101216;
+  --sk-color-accent-soft: rgb(238 104 82 / 0.14);
+  --sk-color-focus: #f2f0eb;
+  --sk-color-seal: #ee6852;
+  --sk-color-seal-ink: #101216;
 
-  /* Station-sign band (brand bar) */
-  --sk-color-sign: #0e1014;
-  --sk-color-sign-text: #f5f6f8;
+  /* Ink label band (3D view labels) */
+  --sk-color-sign: #0c0e11;
+  --sk-color-sign-text: #f2f0eb;
 
-  /* Honesty semantics */
-  --sk-color-unknown: #c3cad4;
-  --sk-color-unknown-border: rgb(195 202 212 / 0.5);
-  --sk-color-synthetic: #ffc46b;
-  --sk-color-synthetic-soft: rgb(255 196 107 / 0.14);
-  --sk-color-verified: #7fd6a8;
-  --sk-color-verified-soft: rgb(127 214 168 / 0.12);
+  /* Honesty semantics: near-achromatic; shape and text carry the meaning */
+  --sk-color-unknown: #c4bfb5;
+  --sk-color-unknown-border: rgb(196 191 181 / 0.55);
+  --sk-color-synthetic: #d2c3a0;
+  --sk-color-synthetic-soft: rgb(210 195 160 / 0.12);
+  --sk-color-verified: #a9c4b2;
+  --sk-color-verified-soft: rgb(169 196 178 / 0.12);
 
-  --sk-shadow-float: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 12px 32px rgb(0 0 0 / 0.42);
+  --sk-shadow-float: none;
 }
 
 [data-theme="light"] {
   color-scheme: light;
 
-  --sk-color-canvas: #f4f1ea;
-  --sk-color-surface: #fbfaf6;
+  /* Surfaces (03 · 时刻表白纸) */
+  --sk-color-canvas: #eeece4;
+  --sk-color-surface: #fffef8;
   --sk-color-surface-raised: #ffffff;
-  --sk-color-surface-sunken: #ebe7dd;
-  --sk-color-overlay: rgb(40 36 30 / 0.28);
+  --sk-color-surface-sunken: #f1efe6;
+  --sk-color-overlay: rgb(20 20 20 / 0.28);
 
-  --sk-color-text: #23272e;
-  --sk-color-text-muted: #4f5662;
-  --sk-color-text-subtle: #6b7280;
-  --sk-color-text-inverse: #fbfaf6;
+  --sk-color-text: #141414;
+  --sk-color-text-muted: #4b4943;
+  --sk-color-text-subtle: #66635b;
+  --sk-color-text-inverse: #fffef8;
 
-  --sk-color-hairline: rgb(35 39 46 / 0.14);
-  --sk-color-hairline-strong: rgb(35 39 46 / 0.32);
-  --sk-color-grid-minor: rgb(35 39 46 / 0.06);
-  --sk-color-grid-major: rgb(35 39 46 / 0.16);
+  --sk-color-hairline: #cfcbbe;
+  --sk-color-hairline-strong: #9f9b8d;
+  --sk-color-rule: #141414;
+  --sk-color-grid-minor: rgb(20 20 20 / 0.05);
+  --sk-color-grid-major: rgb(20 20 20 / 0.14);
 
-  --sk-color-accent: #b8432a;
+  --sk-color-accent: #b23a26;
   --sk-color-accent-ink: #ffffff;
-  --sk-color-accent-soft: rgb(184 67 42 / 0.1);
-  --sk-color-focus: #b8432a;
+  --sk-color-accent-soft: rgb(178 58 38 / 0.08);
+  --sk-color-focus: #141414;
+  --sk-color-seal: #b23a26;
+  --sk-color-seal-ink: #ffffff;
 
-  --sk-color-sign: #23272e;
-  --sk-color-sign-text: #fbfaf6;
+  --sk-color-sign: #141414;
+  --sk-color-sign-text: #fffef8;
 
-  --sk-color-unknown: #4f5662;
-  --sk-color-unknown-border: rgb(79 86 98 / 0.45);
-  --sk-color-synthetic: #8a5a00;
-  --sk-color-synthetic-soft: rgb(196 140 30 / 0.14);
-  --sk-color-verified: #1f7a4d;
-  --sk-color-verified-soft: rgb(31 122 77 / 0.1);
+  --sk-color-unknown: #54514b;
+  --sk-color-unknown-border: rgb(84 81 75 / 0.5);
+  --sk-color-synthetic: #5f5440;
+  --sk-color-synthetic-soft: rgb(95 84 64 / 0.08);
+  --sk-color-verified: #2f4d3d;
+  --sk-color-verified-soft: rgb(47 77 61 / 0.08);
 
-  --sk-shadow-float: 0 1px 2px rgb(35 39 46 / 0.08), 0 10px 28px rgb(35 39 46 / 0.12);
+  --sk-shadow-float: none;
 }
 
 :root {
-  /* Typography: system stacks only (no network fonts), per-script fallbacks. */
+  /*
+   * Self-hosted OFL-1.1 typography:
+   * - Archivo Variable (70% width, 500 weight): signature numerals (Route / Journey / Tickets)
+   * - Noto Serif SC / Shippori Mincho: station names & module titles (async lazy-loaded)
+   * - Hanken Grotesk Variable + Noto Sans SC / JP: UI body and controls
+   */
   --sk-font-sans:
-    system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Hiragino Kaku Gothic ProN",
-    "Noto Sans JP", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "Yu Gothic UI", sans-serif;
-  --sk-font-mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", Consolas, monospace;
+    "Hanken Grotesk Variable", "Noto Sans SC", "Noto Sans JP", system-ui, -apple-system, "Segoe UI",
+    "PingFang SC", "Microsoft YaHei", "Hiragino Sans", "Yu Gothic UI", sans-serif;
+  --sk-font-serif:
+    "Noto Serif SC", "Shippori Mincho", "Hanken Grotesk Variable", "Songti SC", Georgia, serif;
+  --sk-font-num: "Archivo Variable", "Hanken Grotesk Variable", sans-serif;
+  --sk-font-mono:
+    "Hanken Grotesk Variable", "Noto Sans SC", "Noto Sans JP", system-ui, "Segoe UI", sans-serif;
 
   --sk-text-2xs: 0.6875rem;
   --sk-text-xs: 0.75rem;
   --sk-text-sm: 0.8125rem;
   --sk-text-md: 0.9375rem;
-  --sk-text-lg: 1.125rem;
-  --sk-text-xl: 1.375rem;
-  --sk-leading-tight: 1.25;
-  --sk-leading-body: 1.55;
-  --sk-tracking-sign: 0.14em;
+  --sk-text-lg: 1.25rem;
+  --sk-text-xl: 1.75rem;
+  --sk-text-figure: 2.4rem;
+  --sk-text-display: 3.5rem;
+  --sk-text-hero: 4.75rem;
+  --sk-leading-tight: 1.35;
+  --sk-leading-body: 1.7;
+  --sk-tracking-sign: 0.12em;
 
-  /* 4px spacing grid */
+  /* 4px spacing grid (8px rhythm) */
   --sk-space-1: 0.25rem;
   --sk-space-2: 0.5rem;
   --sk-space-3: 0.75rem;
@@ -116,13 +139,16 @@
   --sk-space-5: 1.25rem;
   --sk-space-6: 1.5rem;
   --sk-space-8: 2rem;
+  --sk-column-pad: 1.75rem;
 
-  --sk-radius-xs: 2px;
-  --sk-radius-sm: 4px;
-  --sk-radius-md: 8px;
-  --sk-radius-lg: 12px;
+  /* Zero radius everywhere: exhibition plinths and timetable sheets are cut, not rounded. */
+  --sk-radius-xs: 0;
+  --sk-radius-sm: 0;
+  --sk-radius-md: 0;
+  --sk-radius-lg: 0;
 
   --sk-hairline: 1px;
+  --sk-rule: 2px;
   --sk-strip: 4px;
   --sk-control-height: 2rem;
   --sk-touch-target: 2.75rem;

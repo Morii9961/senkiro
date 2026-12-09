@@ -79,10 +79,10 @@ export const phases = [
       extras: [['docs/dispatch/phase-3/p3-w2-exit-gate-brief.md', '派单书'], ['docs/dispatch/reports/p3-w2-exit-gate.md', '交接报告']],
     }],
   ] },
-  { phase: '3.5', title: 'Web MVP 体验修订', units: [
+  { phase: '3.5', gate: '1cd9458', title: 'Web MVP 体验修订', units: [
     ['Coord', '13 项反馈派单与主控接力', ['Codex', 'Claude'], 'coord', [], {
       coords: ['065146c', '74df290', 'a471ffe', 'b87f165', 'c85a320', 'b8a6103', '4540739', '50364e2', 'fa5d5fc',
-        '9698b7a', '27e29d4', 'fe11bb2', '2fd3cbf', '15a5333', '89f4451', '5be1637', '1f1316f', '8ff2c3f'],
+        '9698b7a', '27e29d4', 'fe11bb2', '2fd3cbf', '15a5333', '89f4451', '5be1637', '1f1316f', '8ff2c3f', '6110d4b', '17a5100'],
       brief: 'docs/05-phase3.5-web-mvp-revision-spec.md', state: 'coord-running',
       relay: 'Codex 发布派单并完成署名改写，2026-12-05 交 Claude 接任总控。',
     }],
@@ -110,9 +110,49 @@ export const phases = [
     ['W1-S5', '车型识别与实拍图鉴', ['Claude', 'Gemini'], 'parallel-5', [['9f6358c', 'Wave 1 合入']], {
       extras: [['docs/dispatch/phase-3.5/p3.5-w1-s5-vehicles.md', '派单书'], ['docs/dispatch/reports/mvpr-vehicles.md', '交接报告']], branch: 'feat/mvpr-vehicles', worktree: 'E:\\Workteree\\SENKIRO\\mvpr-vehicles', relay: 'Claude 先做前几步，额度暂停后交 Gemini 4 Neon 续做并回交。',
     }],
-    ['W2', '全链接线与 Exit Gate 3.5', ['Claude'], 'exit', [['2e6784b', '验收合入集成线']], {
+    ['W2', '全链接线与 Exit Gate 3.5', ['Claude'], 'exit', [['2e6784b', '验收合入集成线'], ['1cd9458', 'Exit Gate 3.5 → main', 'gate']], {
       extras: [['docs/dispatch/phase-3.5/p3.5-w2-exit.md', '派单书'], ['docs/dispatch/reports/mvpr-exit.md', '交接报告']], branch: 'feat/mvpr-exit', worktree: 'E:\\Workteree\\SENKIRO\\mvpr-exit',
       relay: '派单写 Codex Sol，实际由 Claude 执行并按实际执行者署名。', decision: 'CR-2 收入，CR-1 冻结待 F1；13 项反馈 11 项通过，#9 #10 有条件通过。',
+    }],
+    ['F1', '票册券面持久化', ['Gemini'], 'parallel-6', [['dc2089b', '验收合入集成线']], {
+      extras: [['docs/dispatch/phase-3.5/p3.5-f1-museum-face.md', '派单书'], ['docs/dispatch/reports/mvpr-museum-face.md', '交接报告']], branch: 'feat/mvpr-museum-face', worktree: 'E:\\Workteree\\SENKIRO\\mvpr-museum-face',
+      relay: '派单写 Codex，实际由 Gemini 4 Neon 执行并按实际执行者署名。', decision: 'S0 批复追加 city-zone.ts 与 exit-gate-3-data.spec.ts 各一处；落实 CR-1 冻结的三字段。',
+    }],
+    ['F3', 'Atlas 镜位恢复与站条目跳转', ['Gemini'], 'parallel-5', [['debe329', '验收合入集成线']], {
+      extras: [['docs/dispatch/phase-3.5/p3.5-f3-atlas-camera.md', '派单书'], ['docs/dispatch/reports/mvpr-atlas-camera.md', '交接报告']], branch: 'feat/mvpr-atlas-camera', worktree: 'E:\\Workteree\\SENKIRO\\mvpr-atlas-camera',
+      decision: '落实 W2 的 CR-4 与 S-2；恢复镜位后无条件跳过首次居中的边界情况留给 UI 合入单。',
+    }],
+    ['F2', '录入起点类型可选', ['Gemini'], 'parallel-7', [['ffde4a4', '验收合入集成线']], {
+      extras: [['docs/dispatch/phase-3.5/p3.5-f2-entry-type.md', '派单书'], ['docs/dispatch/reports/mvpr-entry-type.md', '交接报告']], branch: 'feat/mvpr-entry-type', worktree: 'E:\\Workteree\\SENKIRO\\mvpr-entry-type',
+      decision: '落实 W2 的 CR-3，删除站条目预填的类型强转。',
+    }],
+    ['UI', 'UI 重构合入（Exhibition Timetable）', ['Claude', 'Gemini'], 'parallel-3', [['bf9f3ad', '总控合入集成线']], {
+      extras: [['docs/dispatch/phase-3.5/p3.5-ui-merge.md', '合入与问题清单'], ['DESIGN.md', '设计定稿']], branch: 'redesign/final', worktree: 'E:\\\\SENKIRO-wt\\\\final',
+      relay: 'Claude 起设计探索基线，Gemini 收敛定稿；总控把 4 笔提交接到新历史后合入。', decision: '11 个冲突按 P3.5 结构优先解决；问题清单 A1–A5、B1–B7、C1 待分批派修。',
+    }],
+    ['R2', 'Atlas 镜位恢复的换选边界', ['Gemini'], 'parallel-2', [['86aea8e', '验收合入集成线']], {
+      extras: [['docs/dispatch/phase-3.5/p3.5-r2-camera-edge.md', '派单书'], ['docs/dispatch/reports/mvpr-camera-edge.md', '交接报告']], branch: 'feat/mvpr-camera-edge', worktree: 'E:\\Workteree\\SENKIRO\\mvpr-camera-edge',
+      decision: '关闭 UI 合入清单 A5：只有选中对象与离开时相同才跳过首次居中。',
+    }],
+    ['R1', '字体加载与包体', ['Gemini'], 'parallel-1', [['59bfe24', '验收合入集成线']], {
+      extras: [['docs/dispatch/phase-3.5/p3.5-r1-fonts.md', '派单书'], ['docs/dispatch/reports/mvpr-fonts.md', '交接报告']], branch: 'feat/mvpr-fonts', worktree: 'E:\\Workteree\\SENKIRO\\mvpr-fonts',
+      decision: '关闭 A1、A2：测试侧只放过 Firefox 本地字体分片中止；9 个 CJK 字重都在用，A3 暂不处理。',
+    }],
+    ['R3', '新界面设计收尾', ['Gemini'], 'parallel-4', [['8a2863e', '第二轮合入集成线']], {
+      extras: [['docs/dispatch/phase-3.5/p3.5-r3-design-refine.md', '派单书'], ['docs/dispatch/reports/mvpr-design-refine.md', '交接报告']], branch: 'feat/mvpr-design-refine', worktree: 'E:\\Workteree\\SENKIRO\\mvpr-design-refine',
+      decision: '第一轮因 WebKit ResizeObserver 循环退回；第二轮锁定手机导航栏行高后合入，关闭 A4、B1–B7。',
+    }],
+    ['R5', '中文字体瘦身', ['Gemini'], 'contract', [['7ee4bf7', '验收合入集成线']], {
+      extras: [['docs/dispatch/phase-3.5/p3.5-r5-font-subset.md', '派单书'], ['docs/dispatch/reports/mvpr-font-subset.md', '交接报告']], branch: 'feat/mvpr-font-subset', worktree: 'E:\\Workteree\\SENKIRO\\mvpr-font-subset',
+      decision: '方案先报后批；按实际用字子集化并合并，字体 26.07 MiB → 2.82 MiB，关闭 A3。',
+    }],
+    ['R4', '测试稳定性与平面图圆角', ['Gemini', 'Claude'], 'parallel-6', [['7bea6bb', '验收合入集成线']], {
+      extras: [['docs/dispatch/phase-3.5/p3.5-r4-stability.md', '派单书'], ['docs/dispatch/reports/mvpr-stability.md', '交接报告']], branch: 'feat/mvpr-stability', worktree: 'E:\\Workteree\\SENKIRO\\mvpr-stability',
+      relay: 'Gemini 4 Neon 留下未提交改动后额度用尽，总控另开 Claude 会话审读接手，只署 Claude。', decision: 'A6 查清为 WebKit 加载器日志，测试侧精确放过；关闭 A6、A7、A8、B8。',
+    }],
+    ['R6', '行政区几何单测冷启动超时', ['Claude'], 'parallel-7', [['1808808', '验收合入集成线']], {
+      extras: [['docs/dispatch/phase-3.5/p3.5-r6-municipal-timeout.md', '派单书'], ['docs/dispatch/reports/mvpr-municipal-timeout.md', '交接报告']], branch: 'feat/mvpr-municipal-timeout', worktree: 'E:\\Workteree\\SENKIRO\\mvpr-municipal-timeout',
+      decision: '先量后修：几何加载挪进 beforeAll，钩子上限 30 秒；关闭 A9。',
     }],
   ] },
 ];
@@ -144,6 +184,14 @@ export const validationPoints = [
   ['P3.5-W1-S3', '1adb02d', '3.5', /合入点 `1adb02d`.*1084 项单测/],
   ['P3.5-W1-S1', 'b413d4d', '3.5', /合入点 `b413d4d`.*1111 项单测/],
   ['P3.5-W2', '2e6784b', '3.5', /合入点 `2e6784b`.*1127 项单测/, { e2e: [144, 144] }],
+  ['P3.5-F1', 'dc2089b', '3.5', /合入点 `dc2089b`.*1134 项单测/, { e2e: [146, 146] }],
+  ['P3.5-F2', 'ffde4a4', '3.5', /合入点 `ffde4a4`.*1144 项单测/, { e2e: [149, 149] }],
+  ['P3.5-R2', '86aea8e', '3.5', /合入点 `86aea8e`.*1146 项单测/, { e2e: [151, 151] }],
+  ['P3.5-R1', '59bfe24', '3.5', /合入点 `59bfe24`.*1146 项单测/, { e2e: [152, 152] }],
+  ['P3.5-R3', '8a2863e', '3.5', /合入点 `8a2863e`.*1146 项单测/],
+  ['P3.5-R5', '7ee4bf7', '3.5', /合入点 `7ee4bf7`.*1146 项单测/, { e2e: [153, 153] }],
+  ['P3.5-R4', '7bea6bb', '3.5', /合入点 `7bea6bb`.*1151 项单测/, { e2e: [153, 153] }],
+  ['P3.5-R6', '1808808', '3.5', /合入点 `1808808`.*1151 项单测/],
 ];
 
 export const matrixSlices = [

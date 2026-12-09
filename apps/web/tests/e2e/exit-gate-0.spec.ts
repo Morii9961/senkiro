@@ -7,6 +7,7 @@
  */
 import { type Browser, expect, type Page, type TestInfo, test } from '@playwright/test';
 import { KANSAI_FIXTURE_BUNDLE } from '../fixtures/atlas-bundle.ts';
+import { collectPageErrors } from './console-errors.ts';
 
 interface Collected {
   errors: string[];
@@ -16,13 +17,7 @@ interface Collected {
 const collected = new WeakMap<Page, Collected>();
 
 function watch(page: Page): Collected {
-  const state: Collected = { errors: [], requests: [] };
-  page.on('console', (message) => {
-    if (message.type() === 'error') {
-      state.errors.push(`console: ${message.text()}`);
-    }
-  });
-  page.on('pageerror', (error) => state.errors.push(`pageerror: ${error.message}`));
+  const state: Collected = { errors: collectPageErrors(page), requests: [] };
   page.on('request', (request) => state.requests.push(request.url()));
   collected.set(page, state);
   return state;
@@ -83,7 +78,7 @@ test.describe('trilingual shell and themes', () => {
     const html = page.locator('html');
     await expect(html).toHaveAttribute('lang', 'zh-CN');
     await expect(html).toHaveAttribute('data-theme', 'dark');
-    expect(await canvasToken(page)).toBe('#181c22');
+    expect(await canvasToken(page)).toBe('#101216');
 
     await page.getByRole('button', { name: '显示设置' }).click();
     await page.getByRole('radio', { name: '日本語' }).click();
@@ -96,14 +91,14 @@ test.describe('trilingual shell and themes', () => {
     await page.getByRole('radio', { name: 'Light' }).click();
     await expect(html).toHaveAttribute('data-theme', 'light');
     expect(search(page).get('theme')).toBe('light');
-    expect(await canvasToken(page)).toBe('#f4f1ea');
+    expect(await canvasToken(page)).toBe('#eeece4');
 
     await page.reload();
     await expect(html).toHaveAttribute('lang', 'en');
     await expect(html).toHaveAttribute('data-theme', 'light');
     await expect(page).toHaveTitle(/SENKIRO/);
     // P0-W2 follow-up #10: after the reload the tokens and the URL are re-checked too.
-    expect(await canvasToken(page)).toBe('#f4f1ea');
+    expect(await canvasToken(page)).toBe('#eeece4');
     expect(search(page).get('lang')).toBe('en');
     expect(search(page).get('theme')).toBe('light');
 
@@ -112,7 +107,7 @@ test.describe('trilingual shell and themes', () => {
     await page.getByRole('radio', { name: '深色' }).click();
     await expect(html).toHaveAttribute('lang', 'zh-CN');
     await expect(html).toHaveAttribute('data-theme', 'dark');
-    expect(await canvasToken(page)).toBe('#181c22');
+    expect(await canvasToken(page)).toBe('#101216');
     // Defaults are omitted: the canonical home URL has no query again.
     await expect.poll(() => new URL(page.url()).search).toBe('');
   });
@@ -263,7 +258,19 @@ test.describe('Kyoto (4-operator hub)', () => {
   });
 });
 
+/** Phase 3.5: storage diagnostics are folded by default; unfold them before reading. */
+async function openDiagnostics(page: Page) {
+  const folded = page.locator('details[data-diagnostics]:not([open]) > summary');
+  await expect(folded.or(page.locator('details[data-diagnostics][open]')).first()).toBeVisible({
+    timeout: 30_000,
+  });
+  if ((await folded.count()) > 0) {
+    await folded.first().click();
+  }
+}
+
 async function probe(page: Page) {
+  await openDiagnostics(page);
   const ready = page.locator('[data-local-db-probe="ready"]');
   await expect(ready).toBeVisible({ timeout: 30_000 });
   return ready;

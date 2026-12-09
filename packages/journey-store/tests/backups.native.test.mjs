@@ -44,7 +44,7 @@ it('restores a SQLite WASM backup copied by native Node SQLite', async () => {
     const payload = { format: 'sqlite', bytes: readFileSync(nativeFile) };
     expect(value(await after.inspectBackup(payload))).toEqual({
       format: 'sqlite',
-      schemaVersion: 1,
+      schemaVersion: 2,
     });
     value(await after.restoreBackup({ backup: payload, confirmReplace: true }));
     expect(value(await after.exportBackup('json'))).toEqual(

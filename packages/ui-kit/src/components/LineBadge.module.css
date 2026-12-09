@@ -30,10 +30,9 @@
   margin: var(--sk-space-1) 0;
   padding: 1px 3px;
   border: 2px solid var(--sk-line-color-resolved);
-  border-radius: var(--sk-radius-sm);
   background: var(--sk-color-surface-raised);
   font-family: var(--sk-font-mono);
-  font-weight: 700;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
   line-height: 1;
 }

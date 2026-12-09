@@ -45,3 +45,6 @@ labs/_worktrees/
 .local-raw-backup/
 artifacts/
 .turbo/
+
+# Moriium Design Kit：探索产物、截图和 fixtures
+.design/

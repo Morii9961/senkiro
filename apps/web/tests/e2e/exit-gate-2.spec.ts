@@ -4,6 +4,7 @@
  */
 import { expect, type Locator, type Page, test } from '@playwright/test';
 import { surchargeLabel } from '../../src/features/route/route-messages.ts';
+import { collectPageErrors } from './console-errors.ts';
 import {
   copy,
   directCards,
@@ -28,14 +29,7 @@ import {
 const errorsByPage = new WeakMap<Page, string[]>();
 
 test.beforeEach(({ page }) => {
-  const errors: string[] = [];
-  errorsByPage.set(page, errors);
-  page.on('console', (message) => {
-    if (message.type() === 'error' && !message.text().includes('chrome://juggler/')) {
-      errors.push(message.text());
-    }
-  });
-  page.on('pageerror', (error) => errors.push(error.message));
+  errorsByPage.set(page, collectPageErrors(page));
 });
 
 test.afterEach(({ page }) => {

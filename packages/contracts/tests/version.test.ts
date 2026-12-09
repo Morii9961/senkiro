@@ -3,6 +3,6 @@ import { DOMAIN_CONTRACT_VERSION } from '../src/index.ts';
 
 describe('package entry', () => {
   it('declares the implemented domain contract version', () => {
-    expect(DOMAIN_CONTRACT_VERSION).toBe('1.0');
+    expect(DOMAIN_CONTRACT_VERSION).toBe('1.1');
   });
 });

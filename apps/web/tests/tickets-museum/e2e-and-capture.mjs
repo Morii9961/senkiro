@@ -185,15 +185,15 @@ async function runInteractiveJourney(browser, browserName) {
     await page.getByRole('button', { name: '返回收藏册' }).click();
     await page.locator('[data-ticket-card]').first().waitFor();
 
-    // 4. Missing faceStore fallback (faces=0) -> warns & reopens in legacy look
+    // 4. Without external faceStore (faces=0) -> TicketMuseum still persists face directly on CommemorativeTicket
     await page.goto(`${origin}?view=collect&faces=0&lang=zh-CN&theme=light`);
     await page.locator('[data-museum-collect]').waitFor();
     await page.locator('[data-collect-base="jr-fare"]').click();
-    await page.locator('[data-face-store-missing]').waitFor();
+    assert.equal(await page.locator('[data-face-store-missing]').count(), 0);
     await page.getByRole('button', { name: '保存至收藏册' }).click();
     await page.locator('[data-museum-detail]').waitFor();
-    await page.locator('[data-legacy-face]').waitFor();
-    assert.equal(await page.locator('[data-detail-face]').count(), 0);
+    await page.locator('[data-detail-face="jr-fare"]').waitFor();
+    assert.equal(await page.locator('[data-legacy-face]').count(), 0);
 
     // 5. Insufficient-evidence zone fallback (Kyoto -> Tennoji) & long-name private ticket
     await page.goto(`${origin}?view=collect&lang=zh-CN&theme=light`);
