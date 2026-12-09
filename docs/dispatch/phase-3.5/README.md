@@ -422,3 +422,7 @@ F1 开工后停在 S0 请示，没有改文件。实际执行者是 Gemini 4 Neo
 | `phase35-ui.capture.ts` | 64 张，两轮通过；总控抽看京都站内 2D 路线（无圆角）和深色 Atlas 站条目 |
 
 **新发现 A9。** `packages/data-kansai/tests/municipalities.test.ts` 的“pairs every leaf code with attributed geometry on the lazy subpath”在冷启动并发下偶发超过 5 秒上限。它在 Phase 2 就记录过，但一直没进本阶段的问题清单。问题清单 A6、A7、A8、B8 关闭；A9 是否在发布前修，待 Morii 定。
+
+## 2026-12-09 · A9 派单
+
+**Morii 定：先修 A9，再发布 `main`。** [P3.5-R6 行政区几何单测冷启动超时](p3.5-r6-municipal-timeout.md)：`data-kansai` 的 `municipalities.test.ts` 懒加载约 5.3 MB 的生成几何模块，冷启动并发时偶尔超过 Vitest 默认的 5 秒。先量清耗时再修，不改断言和全局配置。Gemini 额度用尽，由总控另开 Claude 会话执行，树 `E:\Workteree\SENKIRO\mvpr-municipal-timeout`，分支 `feat/mvpr-municipal-timeout`。

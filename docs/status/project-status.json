@@ -2,7 +2,7 @@
   "schema_version": "1.1",
   "project_id": "senkiro.main",
   "project_name": "SENKIRO",
-  "snapshot_at": "2026-12-09T18:21:26+08:00",
+  "snapshot_at": "2026-12-09T21:21:28+08:00",
   "source": {
     "branch": "integration/phase-3.5",
     "base_main_sha": "a1a4eb6",
@@ -314,7 +314,7 @@
     },
     {
       "id": "p35_ui_redesign_merge",
-      "title": "UI 与 R1–R5 全部合入（7bea6bb）· 发布前验证全绿 · A9 待定后发布 main",
+      "title": "UI 与 R1–R5 全部合入 · A9 派 R6 修完后发布 main",
       "priority": "P1",
       "result": "2026-12-07 总控把 4 笔提交接到 a1a4eb6（f70c6db）后合入集成线 bf9f3ad，11 个冲突按 P3.5 结构优先解决。1144 项单测通过；全量 E2E 首跑 146/149（3 项 Firefox 字体分片中止，复跑通过）；W2 44 张机位无失败。问题清单 A1–A5、B1–B7、C1 见 docs/dispatch/phase-3.5/p3.5-ui-merge.md，先定 C1，再派 A、B 两批。 2026-12-07 C1 执行（83497e3 删除根目录 AGENTS.md、CLAUDE.md），B5 裁定保留右上角，A2 更正为低级别；拆成 R1 字体、R2 镜位、R3 设计收尾三单并行。 2026-12-08 R3 第二轮合入 8a2863e；三轮全量 151/152、152/152、151/152，失败均为既有 WebKit 偶发 A6（A/B 已排除 R3）；两套机位 44 + 64 张无失败。剩余 A3、A6、A7、A8、B8 不阻塞。 2026-12-09 R5 合入 7ee4bf7、R4 合入 7bea6bb；问题清单 A1–A8、B1–B8、C1 全部关闭。发布前验证：Hub WebKit 重复 30/30，三轮全量 153/153，两套机位 44 + 64 张无问题。新发现 A9（municipalities 单测冷启动超时）待 Morii 定。"
     },
@@ -575,6 +575,15 @@
       "refs": [
         "docs/dispatch/phase-3.5/p3.5-ui-merge.md"
       ]
+    },
+    {
+      "id": "p35_fix_a9_before_main",
+      "date": "2026-12-09",
+      "by": "morii",
+      "decision": "新发现的 A9（municipalities 单测冷启动超时）也在发布 main 前修掉。",
+      "refs": [
+        "docs/dispatch/phase-3.5/p3.5-r6-municipal-timeout.md"
+      ]
     }
   ],
   "phase_3_5": {
@@ -767,6 +776,15 @@
         "head": "7dc59ca",
         "executor": "Gemini 4 Neon",
         "report": "docs/dispatch/reports/mvpr-font-subset.md"
+      },
+      {
+        "id": "P3.5-R6",
+        "title": "行政区几何单测冷启动超时",
+        "status": "in_progress",
+        "brief": "docs/dispatch/phase-3.5/p3.5-r6-municipal-timeout.md",
+        "worktree": "E:/Workteree/SENKIRO/mvpr-municipal-timeout",
+        "executor": "Claude Opus 5.5",
+        "review": "2026-12-09 放行，Gemini 额度用尽，总控另开 Claude 会话执行。"
       }
     ]
   }
