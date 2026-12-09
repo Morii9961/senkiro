@@ -110,7 +110,7 @@ export const phases = [
     ['W1-S5', '车型识别与实拍图鉴', ['Claude', 'Gemini'], 'parallel-5', [['9f6358c', 'Wave 1 合入']], {
       extras: [['docs/dispatch/phase-3.5/p3.5-w1-s5-vehicles.md', '派单书'], ['docs/dispatch/reports/mvpr-vehicles.md', '交接报告']], branch: 'feat/mvpr-vehicles', worktree: 'E:\\Workteree\\SENKIRO\\mvpr-vehicles', relay: 'Claude 先做前几步，额度暂停后交 Gemini 4 Neon 续做并回交。',
     }],
-    ['W2', '全链接线与 Exit Gate 3.5', ['Claude'], 'exit', [['2e6784b', '验收合入集成线'], ['1cd9458', 'Exit Gate 3.5 → main', 'gate']], {
+    ['W2', '全链接线与 Exit Gate 3.5', ['Claude'], 'exit', [['2e6784b', '验收合入集成线'], ['1cd9458', 'Exit Gate 3.5 → main', 'gate'], ['a489c20', 'Phase 3.5 收尾 → main', 'gate']], {
       extras: [['docs/dispatch/phase-3.5/p3.5-w2-exit.md', '派单书'], ['docs/dispatch/reports/mvpr-exit.md', '交接报告']], branch: 'feat/mvpr-exit', worktree: 'E:\\Workteree\\SENKIRO\\mvpr-exit',
       relay: '派单写 Codex Sol，实际由 Claude 执行并按实际执行者署名。', decision: 'CR-2 收入，CR-1 冻结待 F1；13 项反馈 11 项通过，#9 #10 有条件通过。',
     }],

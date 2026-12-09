@@ -434,3 +434,10 @@ F1 开工后停在 S0 请示，没有改文件。实际执行者是 Gemini 4 Neo
 - 改法：把 `loadKansaiMunicipalityBoundaries()` 挪进这个 `describe` 的 `beforeAll`，只给这个钩子设 30 秒上限（最坏读数约 3 倍余量），断言、其他测试和全局配置都没改。执行者清缓存后 `pnpm test --force` 连跑五次全过。
 - 合入点 `1808808`：1151 项单测全部通过（27/27 个任务），总控在集成线上 `pnpm test --force` 连跑四次都过，`municipalities.test.ts` 末次 1.4 秒；全仓检查、构建通过。R6 不动 Web 代码，`7bea6bb` 上的三轮全量 E2E 153/153 仍然有效。
 - 问题清单 A1–A9、B1–B8、C1 全部关闭。按 Morii“全部修完再发布”的要求，总控随即把集成线发布到 `main`。
+
+## 2026-12-09 · Phase 3.5 收尾发布到 main
+
+问题清单清零后，总控按 Morii“全部修完再发布”的要求，用 `git commit-tree` 生成双亲合并 `a489c20`，父提交为 `main@1cd9458` 和集成线 `7da059c`，合并树与集成线逐字节一致，推送到 `origin/main`。集成线随后快进到 `a489c20`，本节和指令盘的发布信号在其后提交。
+- 这次发布带上 Exit Gate 3.5 之后的全部工作：F1 票册券面持久化、F2 录入起点可选、F3 Atlas 镜位恢复、Exhibition Timetable UI 重构，以及修复单 R1–R6。
+- 发布前验证：三轮四配置全量 E2E 153/153（`7bea6bb`，R6 不动 Web 代码），站内 Hub WebKit 重复 30/30，四次强制单测 1151/1151（`1808808`），两套机位 44 + 64 张无问题。
+- 根目录 `E:\SENKIRO` 仍停在 `a1a4eb6`，需要 Morii 在那里执行 `git pull --ff-only`（该检出有两个未跟踪文件 `city-zone.ts`、`sheet-stage-light.png`，拉取不会动它们）。

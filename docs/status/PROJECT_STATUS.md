@@ -2,7 +2,7 @@
 
 快照 2026-12-06T19:36:24+08:00 · 协议 1.1 · 项目 ID `senkiro.main` · 总控 P3.5-Coord · [Claude](../dispatch/phase-3.5/P3.5-COORD-HANDOFF.md) · [署名更正与新旧 SHA](../dispatch/mvp-revision/commit-attribution.md)
 
-**当前工作：Phase 3.5 · Web MVP 体验修订，集成线 `integration/phase-3.5`，验收 9/9，Exit Gate 3.5 通过，已发布到 `main@1cd9458`。** 体验基线是 `main@a1a4eb6`，13 项原始反馈、16 张原图已登记。总控为 Claude，[派单、验收记录与启动词](../dispatch/phase-3.5/README.md)。署名按实际执行者，规则见 [HANDOFF_PROTOCOL §2 第 5 条](../dispatch/HANDOFF_PROTOCOL.md)；历史旧号见[对照表](../dispatch/mvp-revision/commit-sha-map.csv)。
+**当前工作：Phase 3.5 · Web MVP 体验修订，集成线 `integration/phase-3.5`，验收 9/9，Exit Gate 3.5 通过；后续 F1–F3、UI 重构与修复单 R1–R6 已于 2026-12-09 发布到 `main@a489c20`。** 体验基线是 `main@a1a4eb6`，13 项原始反馈、16 张原图已登记。总控为 Claude，[派单、验收记录与启动词](../dispatch/phase-3.5/README.md)。署名按实际执行者，规则见 [HANDOFF_PROTOCOL §2 第 5 条](../dispatch/HANDOFF_PROTOCOL.md)；历史旧号见[对照表](../dispatch/mvp-revision/commit-sha-map.csv)。
 
 | 单元 | 内容 | 执行者 | 状态 |
 | --- | --- | --- | --- |
@@ -16,7 +16,7 @@
 | [P3.5-W1-S5](../dispatch/phase-3.5/p3.5-w1-s5-vehicles.md) | 车型识别与实拍图鉴 | Claude → Gemini 4 Neon | **已合入 9f6358c** |
 | [P3.5-W2](../dispatch/phase-3.5/p3.5-w2-exit.md#w2-验收与-exit-gate-35总控-2026-12-06) | 全链接线与 Exit Gate 3.5 | Claude | **已合入 2e6784b** |
 
-Exit Gate 3.5 通过：13 项反馈 11 项通过，#9 录入、#10 票面有条件通过。W2 合入后全仓检查、构建通过，单测 27/27 个任务、1127 项，全量 E2E 144/144。F1 票面持久化已验收合入集成线 `dc2089b`（Gemini 4 Neon，单测 1134 项，E2E 146/146，[报告](../dispatch/reports/mvpr-museum-face.md)），尚未发布到 main；F2 录入类型、F3 地图镜位也已合入集成线 `ffde4a4`（单测 1144 项，E2E 149/149，[F2 报告](../dispatch/reports/mvpr-entry-type.md)、[F3 报告](../dispatch/reports/mvpr-atlas-camera.md)）。UI 重构 `redesign/final` 已合入集成线 `bf9f3ad`（全量 E2E 首跑 146/149，3 项 Firefox 字体偶发，复跑通过），问题清单 13 项见 [p3.5-ui-merge.md](../dispatch/phase-3.5/p3.5-ui-merge.md)，已拆成三张修复单并行派出，R1、R2、R3 三张修复单都已合入（R3 第二轮 `8a2863e`），三轮全量 151/152、152/152、151/152，失败的都是既有的 WebKit 偶发 A6。Morii 定剩余 5 项全部修完再发布 `main`，R5、R4 都已合入（`7ee4bf7`、`7bea6bb`），问题清单 A1–A8、B1–B8、C1 全部关闭；发布前验证三轮全量 E2E 153/153、两套机位无问题，新发现的单测偶发 A9 派 [R6](../dispatch/phase-3.5/p3.5-r6-municipal-timeout.md) 修完后发布 `main`（[R1 字体](../dispatch/phase-3.5/p3.5-r1-fonts.md)、[R2 镜位](../dispatch/phase-3.5/p3.5-r2-camera-edge.md)、[R3 设计收尾](../dispatch/phase-3.5/p3.5-r3-design-refine.md)）；`main` 等修完再发布。后续清单见[判定与后续清单](../dispatch/phase-3.5/README.md#2026-12-06--w2-合入exit-gate-35-判定)。
+Exit Gate 3.5 通过：13 项反馈 11 项通过，#9 录入、#10 票面有条件通过。W2 合入后全仓检查、构建通过，单测 27/27 个任务、1127 项，全量 E2E 144/144。F1 票面持久化已验收合入集成线 `dc2089b`（Gemini 4 Neon，单测 1134 项，E2E 146/146，[报告](../dispatch/reports/mvpr-museum-face.md)），尚未发布到 main；F2 录入类型、F3 地图镜位也已合入集成线 `ffde4a4`（单测 1144 项，E2E 149/149，[F2 报告](../dispatch/reports/mvpr-entry-type.md)、[F3 报告](../dispatch/reports/mvpr-atlas-camera.md)）。UI 重构 `redesign/final` 已合入集成线 `bf9f3ad`（全量 E2E 首跑 146/149，3 项 Firefox 字体偶发，复跑通过），问题清单 13 项见 [p3.5-ui-merge.md](../dispatch/phase-3.5/p3.5-ui-merge.md)，已拆成三张修复单并行派出，R1、R2、R3 三张修复单都已合入（R3 第二轮 `8a2863e`），三轮全量 151/152、152/152、151/152，失败的都是既有的 WebKit 偶发 A6。Morii 定剩余 5 项全部修完再发布 `main`，R1–R6 全部合入，问题清单 A1–A9、B1–B8、C1 全部关闭，三轮全量 E2E 153/153，已发布到 `main@a489c20`（[R1 字体](../dispatch/phase-3.5/p3.5-r1-fonts.md)、[R2 镜位](../dispatch/phase-3.5/p3.5-r2-camera-edge.md)、[R3 设计收尾](../dispatch/phase-3.5/p3.5-r3-design-refine.md)）；`main` 等修完再发布。后续清单见[判定与后续清单](../dispatch/phase-3.5/README.md#2026-12-06--w2-合入exit-gate-35-判定)。
 
 **Phase 3 已收官，Exit Gate 3 八项通过。** 正式 Web 已接通关西 Route、Journey、Atlas 点亮、车辆图鉴与 Ticket Museum。W2 合入 `a4166e5`，总控文档 1/1，工程 5/5。全仓单测 1037/1037，四配置 E2E 143/143，静态入口 181.6 KiB gzip。[总控八项判定](../dispatch/phase-3/README.md#exit-gate-3-总控验收2026-12-04)
 

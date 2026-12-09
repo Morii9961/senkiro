@@ -88,6 +88,14 @@ for (const phase of phases.filter((item) => item.gate)) {
   requireFact(ancestry.has(gate), 'Exit gate must be on the snapshot first-parent chain: ' + phase.gate);
   for (const hash of firstParent(gate + '^1..' + gate + '^2')) ancestry.add(hash);
 }
+// Later releases of a closed phase (e.g. P3.5 follow-ups after its exit gate) are unit-level
+// 'gate' merges into main; bring in the integration line each one published as well.
+for (const ref of phases.flatMap(({ units }) => units.flatMap(([, , , , entries]) =>
+  entries.filter(([, , kind]) => kind === 'gate').map(([gateRef]) => gateRef)))) {
+  const gate = sha(ref);
+  if (!ancestry.has(gate)) continue;
+  for (const hash of firstParent(gate + '^1..' + gate + '^2')) ancestry.add(hash);
+}
 const labRows = linesOf(document(labScores));
 
 function labUnit(meta) {

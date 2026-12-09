@@ -2,13 +2,14 @@
   "schema_version": "1.1",
   "project_id": "senkiro.main",
   "project_name": "SENKIRO",
-  "snapshot_at": "2026-12-09T22:07:53+08:00",
+  "snapshot_at": "2026-12-09T22:10:34+08:00",
   "source": {
     "branch": "integration/phase-3.5",
     "base_main_sha": "a1a4eb6",
     "integration_sha": "2e6784b81f72369843b3d993df45dc32ea7d4b01",
     "tests_rerun": true,
     "basis": [
+      "2026-12-09 Phase 3.5 收尾（F1–F3、UI 重构、R1–R6）以双亲合并 a489c20 发布到 origin/main（父 1cd9458、7da059c），集成线快进到同一提交。",
       "2026-12-06 Exit Gate 3.5 以双亲合并 1cd9458 发布到 origin/main（父 a1a4eb6、17a5100），集成线快进到同一提交。",
       "2026-12-06 合入 W2（2e6784b）后全仓 pnpm check / test / build 退出 0，27/27 个测试任务、1127 项全部通过；全量 E2E 144/144。Exit Gate 3.5 通过，13 项反馈 11 项通过、#9 #10 有条件通过。",
       "2026-12-06 合入 W1-S3（1adb02d）与 W1-S1（b413d4d）后全仓 pnpm check / test / build 退出 0，27/27 个测试任务、1111 项全部通过；未复跑 E2E。W2 放行。",
@@ -23,7 +24,7 @@
       "W0 合并候选 11/11 typecheck 与 build，21/21 无缓存测试任务，956/956 单测。",
       "七份 e-Stat ZIP 重建一致，三项几何反例通过；2026-12-03 查询 758 个有效、93 个歧义、27 个过期。W0 未跑 E2E。"
     ],
-    "published_main_sha": "1cd9458"
+    "published_main_sha": "a489c20"
   },
   "reporter": {
     "agent": "claude",
@@ -314,9 +315,9 @@
     },
     {
       "id": "p35_ui_redesign_merge",
-      "title": "UI 与 R1–R5 全部合入 · A9 派 R6 修完后发布 main",
+      "title": "Phase 3.5 收尾已发布 main@a489c20",
       "priority": "P1",
-      "result": "2026-12-07 总控把 4 笔提交接到 a1a4eb6（f70c6db）后合入集成线 bf9f3ad，11 个冲突按 P3.5 结构优先解决。1144 项单测通过；全量 E2E 首跑 146/149（3 项 Firefox 字体分片中止，复跑通过）；W2 44 张机位无失败。问题清单 A1–A5、B1–B7、C1 见 docs/dispatch/phase-3.5/p3.5-ui-merge.md，先定 C1，再派 A、B 两批。 2026-12-07 C1 执行（83497e3 删除根目录 AGENTS.md、CLAUDE.md），B5 裁定保留右上角，A2 更正为低级别；拆成 R1 字体、R2 镜位、R3 设计收尾三单并行。 2026-12-08 R3 第二轮合入 8a2863e；三轮全量 151/152、152/152、151/152，失败均为既有 WebKit 偶发 A6（A/B 已排除 R3）；两套机位 44 + 64 张无失败。剩余 A3、A6、A7、A8、B8 不阻塞。 2026-12-09 R5 合入 7ee4bf7、R4 合入 7bea6bb；问题清单 A1–A8、B1–B8、C1 全部关闭。发布前验证：Hub WebKit 重复 30/30，三轮全量 153/153，两套机位 44 + 64 张无问题。新发现 A9（municipalities 单测冷启动超时）待 Morii 定。"
+      "result": "2026-12-07 总控把 4 笔提交接到 a1a4eb6（f70c6db）后合入集成线 bf9f3ad，11 个冲突按 P3.5 结构优先解决。1144 项单测通过；全量 E2E 首跑 146/149（3 项 Firefox 字体分片中止，复跑通过）；W2 44 张机位无失败。问题清单 A1–A5、B1–B7、C1 见 docs/dispatch/phase-3.5/p3.5-ui-merge.md，先定 C1，再派 A、B 两批。 2026-12-07 C1 执行（83497e3 删除根目录 AGENTS.md、CLAUDE.md），B5 裁定保留右上角，A2 更正为低级别；拆成 R1 字体、R2 镜位、R3 设计收尾三单并行。 2026-12-08 R3 第二轮合入 8a2863e；三轮全量 151/152、152/152、151/152，失败均为既有 WebKit 偶发 A6（A/B 已排除 R3）；两套机位 44 + 64 张无失败。剩余 A3、A6、A7、A8、B8 不阻塞。 2026-12-09 R5 合入 7ee4bf7、R4 合入 7bea6bb；问题清单 A1–A8、B1–B8、C1 全部关闭。发布前验证：Hub WebKit 重复 30/30，三轮全量 153/153，两套机位 44 + 64 张无问题。新发现 A9（municipalities 单测冷启动超时）待 Morii 定。 2026-12-09 R6 合入 1808808，问题清单清零，发布 main@a489c20。"
     },
     {
       "id": "p3_handoff_limits",
