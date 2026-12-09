@@ -401,7 +401,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       <div class="panel-head">
         <div><h2 id="current-title">Phase 3.5 · 当前调度</h2><p><strong>Phase 3.5 · Web MVP 体验修订</strong>　<a href="../dispatch/mvp-revision/original.md">13 项反馈、16 张原图</a> · 验收 9/9 · Exit Gate 3.5 通过 · main@1cd9458 · 总控 Claude</p>
         <p>已合入 9 单　<a href="../dispatch/phase-3.5/p3.5-w0-s1-facts.md">W0-S1 车站与服务事实</a>　<a href="../dispatch/phase-3.5/p3.5-w0-s2-references.md">W0-S2 票样、照片与官方素材</a>　<a href="../dispatch/phase-3.5/p3.5-w0-s3-station3d.md">W0-S3 站内 3D 帧率与全屏</a>　<a href="../dispatch/phase-3.5/p3.5-w1-s1-map.md">W1-S1 Atlas 地图与复合体</a>　<a href="../dispatch/phase-3.5/p3.5-w1-s2-route.md">W1-S2 地图选两端与票价分项</a>　<a href="../dispatch/phase-3.5/p3.5-w1-s3-journey.md">W1-S3 从上下车站录入乘车</a>　<a href="../dispatch/phase-3.5/p3.5-w1-s4-museum.md">W1-S4 票种、票面与纪念票收藏</a>　<a href="../dispatch/phase-3.5/p3.5-w1-s5-vehicles.md">W1-S5 车型识别与实拍图鉴</a>　<a href="../dispatch/phase-3.5/p3.5-w2-exit.md#w2-验收与-exit-gate-35总控-2026-12-06">W2 全链接线与 Exit Gate 3.5</a></p>
-        <p>Exit Gate 3.5 通过：13 项反馈 11 项通过，#9 录入、#10 票面有条件通过。W2 合入后全仓检查、构建通过，单测 27/27 个任务、1127 项，全量 E2E 144/144。F1 票面持久化已合入集成线 dc2089b（单测 1134 项，E2E 146/146，<a href="../dispatch/reports/mvpr-museum-face.md">报告</a>），F2、F3 已合入 ffde4a4（单测 1144 项，E2E 149/149），UI 重构已合入 bf9f3ad，问题清单 13 项已拆成 R1–R3 三张修复单并行派出，R1–R3 都已合入（R3 第二轮 8a2863e），剩余 5 项派 R4、R5 修完再发布 main（<a href="../dispatch/phase-3.5/p3.5-ui-merge.md">清单</a>）。<a href="../dispatch/phase-3.5/README.md">查看全部派单与验收记录</a></p>
+        <p>Exit Gate 3.5 通过：13 项反馈 11 项通过，#9 录入、#10 票面有条件通过。W2 合入后全仓检查、构建通过，单测 27/27 个任务、1127 项，全量 E2E 144/144。F1 票面持久化已合入集成线 dc2089b（单测 1134 项，E2E 146/146，<a href="../dispatch/reports/mvpr-museum-face.md">报告</a>），F2、F3 已合入 ffde4a4（单测 1144 项，E2E 149/149），UI 重构已合入 bf9f3ad，问题清单 13 项已拆成 R1–R3 三张修复单并行派出，R1–R3 都已合入（R3 第二轮 8a2863e），R5 已合入 7ee4bf7，R4 改由 Claude 接手，修完再发布 main（<a href="../dispatch/phase-3.5/p3.5-ui-merge.md">清单</a>）。<a href="../dispatch/phase-3.5/README.md">查看全部派单与验收记录</a></p>
           <svg role="img" aria-label="Phase 3.5 三波全部合入，Exit Gate 3.5 通过。验收 9/9" viewBox="0 0 760 88" width="100%" style="max-width:760px">
           <g stroke-width="3" fill="none"><path d="M32 34H710" stroke="var(--amber)"/></g>
           <g stroke-width="3"><circle cx="32" cy="34" r="7" fill="var(--amber)" stroke="var(--amber)"/><circle cx="335" cy="34" r="7" fill="var(--amber)" stroke="var(--amber)"/><circle cx="710" cy="34" r="7" fill="var(--amber)" stroke="var(--amber)"/></g>
@@ -538,9 +538,9 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
   </dialog>
   <script id="atlas-data" type="application/json">{
   "snapshot": {
-    "hash": "bcdcc95c8ed36803dc2d53abdde64a85e3e6c5c6",
-    "date": "2026-12-09T15:00:43+08:00",
-    "at": "2026-12-09T15:00:43+08:00",
+    "hash": "1ac87c1d2f2aa79452704127112306e88acf4def",
+    "date": "2026-12-09T17:01:50+08:00",
+    "at": "2026-12-09T17:01:50+08:00",
     "summary": "验收 9/9，Exit Gate 3.5 通过：13 项反馈 11 项通过，#9 录入、#10 票面有条件通过；后续 F1–F3 不阻塞。",
     "path": "docs/status/project-status.json"
   },
@@ -11665,6 +11665,153 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
           "label": "阶段调度归档"
         }
       ]
+    },
+    {
+      "id": "P3.5-R5",
+      "phase": "P3.5",
+      "lane": "contract",
+      "wave": "R5",
+      "state": "merged",
+      "title": "中文字体瘦身",
+      "branch": "feat/mvpr-font-subset",
+      "base": "f498f418ef597b653f7bdace61e45204663f32db",
+      "declaredBase": "f498f418ef597b653f7bdace61e45204663f32db",
+      "worktree": "E:\\Workteree\\SENKIRO\\mvpr-font-subset",
+      "crew": [
+        "Gemini"
+      ],
+      "nextCrew": null,
+      "relay": null,
+      "starts": "9108bf9ed4a24bcac4cc67891b91a1e173407dc3",
+      "merges": [
+        {
+          "hash": "7ee4bf752a9eacc6822d0430a0d2fd1a4c757284",
+          "parents": [
+            "55853f62899a3efdb3171c28e71a26fde67151cd",
+            "7dc59caf8d21984e777e40620a47bbc63ebcab8d"
+          ],
+          "date": "2026-12-09T16:52:46+08:00",
+          "author": "Morii9961",
+          "subject": "Merge P3.5-R5 CJK font subsetting into integration/phase-3.5",
+          "kind": "unit",
+          "label": "验收合入集成线",
+          "packages": [
+            "web"
+          ]
+        }
+      ],
+      "commits": [
+        {
+          "hash": "9108bf9ed4a24bcac4cc67891b91a1e173407dc3",
+          "parents": [
+            "f498f418ef597b653f7bdace61e45204663f32db"
+          ],
+          "date": "2026-12-09T15:22:40+08:00",
+          "author": "Morii9961",
+          "subject": "feat(web): subset CJK web fonts to project glyphs (P3.5-R5)",
+          "shortstat": {
+            "files": 18,
+            "insertions": 1370,
+            "deletions": 32
+          }
+        },
+        {
+          "hash": "7dc59caf8d21984e777e40620a47bbc63ebcab8d",
+          "parents": [
+            "9108bf9ed4a24bcac4cc67891b91a1e173407dc3"
+          ],
+          "date": "2026-12-09T15:44:23+08:00",
+          "author": "Morii9961",
+          "subject": "docs(dispatch): add P3.5-R5 font subsetting handoff report",
+          "shortstat": {
+            "files": 1,
+            "insertions": 171,
+            "deletions": 0
+          }
+        }
+      ],
+      "signals": [],
+      "milestones": [],
+      "shortstat": {
+        "files": 19,
+        "insertions": 1541,
+        "deletions": 32
+      },
+      "touched": [
+        "web"
+      ],
+      "packages": [],
+      "owned": [
+        "docs/**"
+      ],
+      "phase0Details": [],
+      "readOnly": [],
+      "decisions": [
+        {
+          "text": "方案先报后批；按实际用字子集化并合并，字体 26.07 MiB → 2.82 MiB，关闭 A3。",
+          "path": "docs/dispatch/phase-3.5/README.md"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/dispatch/phase-3.5/README.md",
+          "text": "- 合入点 `7ee4bf7`：1146 项单测全部通过（27/27 个任务），全仓检查、构建通过，全量 E2E 153/153（四配置，端口 27452，首跑全过）。`bundle.spec.ts` 读数：入口加静态分片 191.1 KiB，`fonts-cjk` CSS 5.9 KiB gzip，woff2 16 个、2.82 MiB，`.woff` 0。"
+        },
+        {
+          "path": "docs/dispatch/reports/mvpr-font-subset.md",
+          "text": "| `fonts-cjk-*.css`（异步分包，9 条 `@font-face`） | 914.32 kB raw / `298.8 kB` gzip | **95.55 kB raw / `5.9 kB` gzip**（注：Vite 按 KiB/kB1000 报 `10.02 kB`） | **-98.0% gzip** |"
+        },
+        {
+          "path": "docs/dispatch/reports/mvpr-font-subset.md",
+          "text": "| `[bundle] entry + static chunks` | `191.1 kB` gzip | `191.1 kB` gzip | 不变（上限 200 kB） |"
+        },
+        {
+          "path": "docs/dispatch/reports/mvpr-font-subset.md",
+          "text": "| `[bundle] entry CSS` | `9.3 kB` gzip | `9.3 kB` gzip | 不变 |"
+        },
+        {
+          "path": "docs/dispatch/reports/mvpr-font-subset.md",
+          "text": "| `pnpm --filter @senkiro/web run fonts:check` | Python 校验子集 `cmap` 与 `manifest.json` SHA-256 | 9 个子集、1,797 CJK 码位 100% 覆盖 | `0` |"
+        },
+        {
+          "path": "docs/dispatch/reports/mvpr-font-subset.md",
+          "text": "| `pnpm check` | 代码改动完成后（Biome + Turbo typecheck） | Biome 638 文件 0 错误 0 告警，typecheck 14/14 | `0` |"
+        },
+        {
+          "path": "docs/dispatch/reports/mvpr-font-subset.md",
+          "text": "| `pnpm --filter @senkiro/web exec vitest run tests/route-planner.test.tsx tests/route-results.test.tsx tests/mvpr-exit/navigation.test.tsx` | 单跑受 A7 影响的三份 `RoutePage` 单测文件 | **3/3 文件、36/36 用例全部通过** | `0` |"
+        },
+        {
+          "path": "docs/dispatch/reports/mvpr-font-subset.md",
+          "text": "| `pnpm --filter @senkiro/web exec vitest run --maxWorkers=2` | 限并发跑 `@senkiro/web` 全量单测 | **22/22 文件、245/245 用例全部通过** | `0` |"
+        },
+        {
+          "path": "docs/dispatch/reports/mvpr-font-subset.md",
+          "text": "| `pnpm test`（全仓默认并发，5 次均见同一既有抖动 A7） | 根目录全仓单测（27/27 包任务，未修改任何属于 R4 的测试文件） | 26/27 任务通过；`@senkiro/web` 242/245 通过，仅 3 项命中既有并发懒加载超时 A7（`route-planner.test.tsx`、`route-results.test.tsx`、`navigation.test.tsx` 的 `waitFor` 1000ms 超时，归 P3.5-R4 修复，与字体子集无关） | `1` |"
+        },
+        {
+          "path": "docs/dispatch/reports/mvpr-font-subset.md",
+          "text": "| **首跑** | `$env:SENKIRO_E2E_PORT='27485'; pnpm test:e2e` | **83/83** | **12/12** | **29/29（0 字体错误）** | **28/29** | **152/153 (12.2m)**；唯一失败为已知既有问题 A6：`[webkit] exit-gate-1.spec.ts:463`（Umeda hub）偶发 `pageerror: /127.0.0.1:27485/tiles/kansai-rail.pmtiles due to access control checks`（归 R4 处理） | `1` |"
+        },
+        {
+          "path": "docs/dispatch/reports/mvpr-font-subset.md",
+          "text": "**已测**：生产构建下 16 个 `.woff2` 资产与 0 `.woff` 验证；`bundle.spec.ts` 8 项防回退（含全仓 1,797 个 CJK 码位覆盖与 SHA-256 校验）；`pnpm check` 全仓通过；`@senkiro/web` `--maxWorkers=2` 245/245 全过及全量四配置 E2E（152/153 首跑 + WebKit 复跑 3/3 通过，Firefox 29/29 零字体错误）；4 页首屏字体网络字节数与请求数实测；W2（44 张）+ P3.5 UI（64 张）+ 三语抽查（45 张）共 12 组 24 张改前/改后目检对照。"
+        }
+      ],
+      "links": [
+        {
+          "path": "docs/dispatch/phase-3.5/p3.5-r5-font-subset.md",
+          "label": "派单书"
+        },
+        {
+          "path": "docs/dispatch/reports/mvpr-font-subset.md",
+          "label": "交接报告"
+        },
+        {
+          "path": "docs/dispatch/phase-3.5/README.md",
+          "label": "阶段调度归档"
+        }
+      ]
     }
   ],
   "packages": [
@@ -14153,6 +14300,43 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
         "evidenceCommit": null,
         "kind": "主控验收归档"
       }
+    },
+    {
+      "hash": "7ee4bf752a9eacc6822d0430a0d2fd1a4c757284",
+      "label": "验收合入集成线",
+      "phase": "P3.5",
+      "unitId": "P3.5-R5",
+      "date": "2026-12-09T16:52:46+08:00",
+      "workspaces": [
+        "web",
+        "contracts",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit"
+      ],
+      "validation": {
+        "hash": "7ee4bf752a9eacc6822d0430a0d2fd1a4c757284",
+        "unit": 1146,
+        "biome": null,
+        "packages": 14,
+        "e2e": [
+          153,
+          153
+        ],
+        "text": "- 合入点 `7ee4bf7`：1146 项单测全部通过（27/27 个任务），全仓检查、构建通过，全量 E2E 153/153（四配置，端口 27452，首跑全过）。`bundle.spec.ts` 读数：入口加静态分片 191.1 KiB，`fonts-cjk` CSS 5.9 KiB gzip，woff2 16 个、2.82 MiB，`.woff` 0。",
+        "path": "docs/dispatch/phase-3.5/README.md",
+        "evidenceCommit": null,
+        "kind": "主控验收归档"
+      }
     }
   ],
   "matrix": [
@@ -14338,8 +14522,8 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
     }
   ],
   "kpis": {
-    "commits": 433,
-    "merges": 49,
+    "commits": 435,
+    "merges": 50,
     "relays": 15,
     "parallelMean": 3,
     "parallelPeak": 4
@@ -14384,7 +14568,7 @@ const tracks = [
 ];
 const trackY = new Map(tracks.map(([id, , y]) => [id, y]));
 // Units dispatched after their wave merged: drawn late on a shared lane, outside the wave's turnouts.
-const lateUnits = new Set(['P1-S4', 'P3.5-F1', 'P3.5-F2', 'P3.5-F3', 'P3.5-UI', 'P3.5-R2', 'P3.5-R1', 'P3.5-R3']);
+const lateUnits = new Set(['P1-S4', 'P3.5-F1', 'P3.5-F2', 'P3.5-F3', 'P3.5-UI', 'P3.5-R2', 'P3.5-R1', 'P3.5-R3', 'P3.5-R5']);
 const highlights = {
   'P1-S3': [['R2 抑止', 'rescue'], ['R3 救援', 'open']],
   'P2-S2': [['CR-01 特批', '']],
@@ -14511,13 +14695,13 @@ function blockTrains(block) {
   return units.map((unit, index) => {
     const lab = unit.phase === 'Lab';
     const wave = Number(unit.lane.at(-1)) || 1;
-    const offset = lab || unit.lane === 'coord' ? 15 : unit.lane === 'contract' ? 43
+    const offset = lateUnits.has(unit.id) ? block.width - 102 : lab || unit.lane === 'coord' ? 15 : unit.lane === 'contract' ? 43
       : unit.lane === 'exit' ? block.width - (block.id === 'P1' ? 67 : block.id === 'P2' ? 90 : unit.merges.length ? 76 : 150)
       : lateUnits.has(unit.id) ? block.width - 102 : unit.id === 'P2-D1' ? 54
       : (block.id === 'P1' ? 51 : 103) + (wave - 1) * 7;
     const y = yFor(trackY.get(lab ? 'parallel-' + (index + 1) : unit.lane));
     const turns = unit.merges.map((merge, i) => {
-      const x = turnX.get(merge.hash) ?? (block.x + (unit.lane === 'contract' ? 94
+      const x = turnX.get(merge.hash) ?? (block.x + (lateUnits.has(unit.id) ? block.width - 78 : unit.lane === 'contract' ? 94
         : lateUnits.has(unit.id) ? block.width - 78
         : merge.hash === block.gate ? block.width - 24
         : merge.kind === 'gate' ? block.width - 8 : block.width - 48 + i * 12));

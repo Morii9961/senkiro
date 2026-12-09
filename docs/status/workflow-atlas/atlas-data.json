@@ -1,8 +1,8 @@
 {
   "snapshot": {
-    "hash": "bcdcc95c8ed36803dc2d53abdde64a85e3e6c5c6",
-    "date": "2026-12-09T15:00:43+08:00",
-    "at": "2026-12-09T15:00:43+08:00",
+    "hash": "1ac87c1d2f2aa79452704127112306e88acf4def",
+    "date": "2026-12-09T17:01:50+08:00",
+    "at": "2026-12-09T17:01:50+08:00",
     "summary": "验收 9/9，Exit Gate 3.5 通过：13 项反馈 11 项通过，#9 录入、#10 票面有条件通过；后续 F1–F3 不阻塞。",
     "path": "docs/status/project-status.json"
   },
@@ -11127,6 +11127,153 @@
           "label": "阶段调度归档"
         }
       ]
+    },
+    {
+      "id": "P3.5-R5",
+      "phase": "P3.5",
+      "lane": "contract",
+      "wave": "R5",
+      "state": "merged",
+      "title": "中文字体瘦身",
+      "branch": "feat/mvpr-font-subset",
+      "base": "f498f418ef597b653f7bdace61e45204663f32db",
+      "declaredBase": "f498f418ef597b653f7bdace61e45204663f32db",
+      "worktree": "E:\\Workteree\\SENKIRO\\mvpr-font-subset",
+      "crew": [
+        "Gemini"
+      ],
+      "nextCrew": null,
+      "relay": null,
+      "starts": "9108bf9ed4a24bcac4cc67891b91a1e173407dc3",
+      "merges": [
+        {
+          "hash": "7ee4bf752a9eacc6822d0430a0d2fd1a4c757284",
+          "parents": [
+            "55853f62899a3efdb3171c28e71a26fde67151cd",
+            "7dc59caf8d21984e777e40620a47bbc63ebcab8d"
+          ],
+          "date": "2026-12-09T16:52:46+08:00",
+          "author": "Morii9961",
+          "subject": "Merge P3.5-R5 CJK font subsetting into integration/phase-3.5",
+          "kind": "unit",
+          "label": "验收合入集成线",
+          "packages": [
+            "web"
+          ]
+        }
+      ],
+      "commits": [
+        {
+          "hash": "9108bf9ed4a24bcac4cc67891b91a1e173407dc3",
+          "parents": [
+            "f498f418ef597b653f7bdace61e45204663f32db"
+          ],
+          "date": "2026-12-09T15:22:40+08:00",
+          "author": "Morii9961",
+          "subject": "feat(web): subset CJK web fonts to project glyphs (P3.5-R5)",
+          "shortstat": {
+            "files": 18,
+            "insertions": 1370,
+            "deletions": 32
+          }
+        },
+        {
+          "hash": "7dc59caf8d21984e777e40620a47bbc63ebcab8d",
+          "parents": [
+            "9108bf9ed4a24bcac4cc67891b91a1e173407dc3"
+          ],
+          "date": "2026-12-09T15:44:23+08:00",
+          "author": "Morii9961",
+          "subject": "docs(dispatch): add P3.5-R5 font subsetting handoff report",
+          "shortstat": {
+            "files": 1,
+            "insertions": 171,
+            "deletions": 0
+          }
+        }
+      ],
+      "signals": [],
+      "milestones": [],
+      "shortstat": {
+        "files": 19,
+        "insertions": 1541,
+        "deletions": 32
+      },
+      "touched": [
+        "web"
+      ],
+      "packages": [],
+      "owned": [
+        "docs/**"
+      ],
+      "phase0Details": [],
+      "readOnly": [],
+      "decisions": [
+        {
+          "text": "方案先报后批；按实际用字子集化并合并，字体 26.07 MiB → 2.82 MiB，关闭 A3。",
+          "path": "docs/dispatch/phase-3.5/README.md"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/dispatch/phase-3.5/README.md",
+          "text": "- 合入点 `7ee4bf7`：1146 项单测全部通过（27/27 个任务），全仓检查、构建通过，全量 E2E 153/153（四配置，端口 27452，首跑全过）。`bundle.spec.ts` 读数：入口加静态分片 191.1 KiB，`fonts-cjk` CSS 5.9 KiB gzip，woff2 16 个、2.82 MiB，`.woff` 0。"
+        },
+        {
+          "path": "docs/dispatch/reports/mvpr-font-subset.md",
+          "text": "| `fonts-cjk-*.css`（异步分包，9 条 `@font-face`） | 914.32 kB raw / `298.8 kB` gzip | **95.55 kB raw / `5.9 kB` gzip**（注：Vite 按 KiB/kB1000 报 `10.02 kB`） | **-98.0% gzip** |"
+        },
+        {
+          "path": "docs/dispatch/reports/mvpr-font-subset.md",
+          "text": "| `[bundle] entry + static chunks` | `191.1 kB` gzip | `191.1 kB` gzip | 不变（上限 200 kB） |"
+        },
+        {
+          "path": "docs/dispatch/reports/mvpr-font-subset.md",
+          "text": "| `[bundle] entry CSS` | `9.3 kB` gzip | `9.3 kB` gzip | 不变 |"
+        },
+        {
+          "path": "docs/dispatch/reports/mvpr-font-subset.md",
+          "text": "| `pnpm --filter @senkiro/web run fonts:check` | Python 校验子集 `cmap` 与 `manifest.json` SHA-256 | 9 个子集、1,797 CJK 码位 100% 覆盖 | `0` |"
+        },
+        {
+          "path": "docs/dispatch/reports/mvpr-font-subset.md",
+          "text": "| `pnpm check` | 代码改动完成后（Biome + Turbo typecheck） | Biome 638 文件 0 错误 0 告警，typecheck 14/14 | `0` |"
+        },
+        {
+          "path": "docs/dispatch/reports/mvpr-font-subset.md",
+          "text": "| `pnpm --filter @senkiro/web exec vitest run tests/route-planner.test.tsx tests/route-results.test.tsx tests/mvpr-exit/navigation.test.tsx` | 单跑受 A7 影响的三份 `RoutePage` 单测文件 | **3/3 文件、36/36 用例全部通过** | `0` |"
+        },
+        {
+          "path": "docs/dispatch/reports/mvpr-font-subset.md",
+          "text": "| `pnpm --filter @senkiro/web exec vitest run --maxWorkers=2` | 限并发跑 `@senkiro/web` 全量单测 | **22/22 文件、245/245 用例全部通过** | `0` |"
+        },
+        {
+          "path": "docs/dispatch/reports/mvpr-font-subset.md",
+          "text": "| `pnpm test`（全仓默认并发，5 次均见同一既有抖动 A7） | 根目录全仓单测（27/27 包任务，未修改任何属于 R4 的测试文件） | 26/27 任务通过；`@senkiro/web` 242/245 通过，仅 3 项命中既有并发懒加载超时 A7（`route-planner.test.tsx`、`route-results.test.tsx`、`navigation.test.tsx` 的 `waitFor` 1000ms 超时，归 P3.5-R4 修复，与字体子集无关） | `1` |"
+        },
+        {
+          "path": "docs/dispatch/reports/mvpr-font-subset.md",
+          "text": "| **首跑** | `$env:SENKIRO_E2E_PORT='27485'; pnpm test:e2e` | **83/83** | **12/12** | **29/29（0 字体错误）** | **28/29** | **152/153 (12.2m)**；唯一失败为已知既有问题 A6：`[webkit] exit-gate-1.spec.ts:463`（Umeda hub）偶发 `pageerror: /127.0.0.1:27485/tiles/kansai-rail.pmtiles due to access control checks`（归 R4 处理） | `1` |"
+        },
+        {
+          "path": "docs/dispatch/reports/mvpr-font-subset.md",
+          "text": "**已测**：生产构建下 16 个 `.woff2` 资产与 0 `.woff` 验证；`bundle.spec.ts` 8 项防回退（含全仓 1,797 个 CJK 码位覆盖与 SHA-256 校验）；`pnpm check` 全仓通过；`@senkiro/web` `--maxWorkers=2` 245/245 全过及全量四配置 E2E（152/153 首跑 + WebKit 复跑 3/3 通过，Firefox 29/29 零字体错误）；4 页首屏字体网络字节数与请求数实测；W2（44 张）+ P3.5 UI（64 张）+ 三语抽查（45 张）共 12 组 24 张改前/改后目检对照。"
+        }
+      ],
+      "links": [
+        {
+          "path": "docs/dispatch/phase-3.5/p3.5-r5-font-subset.md",
+          "label": "派单书"
+        },
+        {
+          "path": "docs/dispatch/reports/mvpr-font-subset.md",
+          "label": "交接报告"
+        },
+        {
+          "path": "docs/dispatch/phase-3.5/README.md",
+          "label": "阶段调度归档"
+        }
+      ]
     }
   ],
   "packages": [
@@ -13615,6 +13762,43 @@
         "evidenceCommit": null,
         "kind": "主控验收归档"
       }
+    },
+    {
+      "hash": "7ee4bf752a9eacc6822d0430a0d2fd1a4c757284",
+      "label": "验收合入集成线",
+      "phase": "P3.5",
+      "unitId": "P3.5-R5",
+      "date": "2026-12-09T16:52:46+08:00",
+      "workspaces": [
+        "web",
+        "contracts",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit"
+      ],
+      "validation": {
+        "hash": "7ee4bf752a9eacc6822d0430a0d2fd1a4c757284",
+        "unit": 1146,
+        "biome": null,
+        "packages": 14,
+        "e2e": [
+          153,
+          153
+        ],
+        "text": "- 合入点 `7ee4bf7`：1146 项单测全部通过（27/27 个任务），全仓检查、构建通过，全量 E2E 153/153（四配置，端口 27452，首跑全过）。`bundle.spec.ts` 读数：入口加静态分片 191.1 KiB，`fonts-cjk` CSS 5.9 KiB gzip，woff2 16 个、2.82 MiB，`.woff` 0。",
+        "path": "docs/dispatch/phase-3.5/README.md",
+        "evidenceCommit": null,
+        "kind": "主控验收归档"
+      }
     }
   ],
   "matrix": [
@@ -13800,8 +13984,8 @@
     }
   ],
   "kpis": {
-    "commits": 433,
-    "merges": 49,
+    "commits": 435,
+    "merges": 50,
     "relays": 15,
     "parallelMean": 3,
     "parallelPeak": 4
