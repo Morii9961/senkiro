@@ -4,7 +4,16 @@
  */
 import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { afterEach, beforeEach, describe, expect, it, type MockInstance, vi } from 'vitest';
+import {
+  afterEach,
+  beforeAll,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  type MockInstance,
+  vi,
+} from 'vitest';
 import { migrateLegacySearch, parseWebSearch } from '../../src/app/search.ts';
 import { scenarioRouteService } from '../../src/features/route/preview-port.ts';
 import { JOURNEY_WEB } from '../../src/i18n/journey-web.ts';
@@ -16,6 +25,12 @@ import { renderApp } from '../render-app.tsx';
 const zh = MESSAGES['zh-CN'];
 const OSAKA = 'sk:station:kansai:jr-west-osaka';
 const KYOTO = 'sk:station:kansai:jr-west-kyoto';
+
+// Preload the lazy RoutePage module graph before tests run so concurrent cold Vitest
+// workers do not pay first-transform latency inside Testing Library's 1000ms waitFor().
+beforeAll(async () => {
+  await import('../../src/modules/RoutePage.tsx');
+});
 
 let consoleError: MockInstance<typeof console.error>;
 beforeEach(() => {
