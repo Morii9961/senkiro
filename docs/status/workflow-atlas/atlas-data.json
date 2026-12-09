@@ -1,8 +1,8 @@
 {
   "snapshot": {
-    "hash": "2edafdb0a95dbb2421944c54f8d298cb6e2da6b1",
-    "date": "2026-12-09T22:07:53+08:00",
-    "at": "2026-12-09T22:07:53+08:00",
+    "hash": "11aa8de4d8260ecf55a994768fdc7b4c1cc0cd56",
+    "date": "2026-12-09T22:10:34+08:00",
+    "at": "2026-12-09T22:10:34+08:00",
     "summary": "验收 9/9，Exit Gate 3.5 通过：13 项反馈 11 项通过，#9 录入、#10 票面有条件通过；后续 F1–F3 不阻塞。",
     "path": "docs/status/project-status.json"
   },
@@ -9877,6 +9877,28 @@
             "station-3d",
             "ticket-museum"
           ]
+        },
+        {
+          "hash": "a489c20a2068380046145d0b0c59469848e26502",
+          "parents": [
+            "1cd9458bc5591765d34b401985c37d3c8d8c3f35",
+            "7da059cbdc65e53fc26f0e98d0d5f5d4139ac940"
+          ],
+          "date": "2026-12-09T22:09:58+08:00",
+          "author": "Morii9961",
+          "subject": "Merge Phase 3.5 follow-ups, UI redesign and repairs into main",
+          "kind": "gate",
+          "label": "Phase 3.5 收尾 → main",
+          "packages": [
+            "web",
+            "contracts",
+            "data-kansai",
+            "journey-store",
+            "local-db",
+            "station-3d",
+            "ticket-museum",
+            "ui-kit"
+          ]
         }
       ],
       "commits": [
@@ -14119,6 +14141,30 @@
         "evidenceCommit": null,
         "kind": "主控验收归档"
       }
+    },
+    {
+      "hash": "a489c20a2068380046145d0b0c59469848e26502",
+      "label": "Phase 3.5 收尾 → main",
+      "phase": "P3.5",
+      "unitId": "P3.5-W2",
+      "date": "2026-12-09T22:09:58+08:00",
+      "workspaces": [
+        "web",
+        "contracts",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit"
+      ],
+      "validation": null
     }
   ],
   "matrix": [
@@ -14305,7 +14351,7 @@
   ],
   "kpis": {
     "commits": 439,
-    "merges": 52,
+    "merges": 53,
     "relays": 16,
     "parallelMean": 3,
     "parallelPeak": 4
