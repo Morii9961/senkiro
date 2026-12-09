@@ -1,6 +1,6 @@
 import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
 import { scenarioRouteService } from '../src/features/route/preview-port.ts';
 import { ROUTE_COPY, surchargeLabel } from '../src/features/route/route-messages.ts';
 import type { ShellSlots } from '../src/slots/slots.tsx';
@@ -37,6 +37,12 @@ function card(dialog: HTMLElement, id: string): HTMLElement {
   }
   return found;
 }
+
+// Preload the lazy RoutePage module graph before tests run so concurrent cold Vitest
+// workers do not pay first-transform latency inside Testing Library's 1000ms waitFor().
+beforeAll(async () => {
+  await import('../src/modules/RoutePage.tsx');
+});
 
 describe('itinerary comparison', () => {
   it('shows frequency durations without any clock time, and honest fares', async () => {
