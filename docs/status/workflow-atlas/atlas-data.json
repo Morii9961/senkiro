@@ -1,8 +1,8 @@
 {
   "snapshot": {
-    "hash": "1ac87c1d2f2aa79452704127112306e88acf4def",
-    "date": "2026-12-09T17:01:50+08:00",
-    "at": "2026-12-09T17:01:50+08:00",
+    "hash": "5e4171963ae1ff719105def18bf9c633df43d631",
+    "date": "2026-12-09T18:21:26+08:00",
+    "at": "2026-12-09T18:21:26+08:00",
     "summary": "验收 9/9，Exit Gate 3.5 通过：13 项反馈 11 项通过，#9 录入、#10 票面有条件通过；后续 F1–F3 不阻塞。",
     "path": "docs/status/project-status.json"
   },
@@ -11274,6 +11274,132 @@
           "label": "阶段调度归档"
         }
       ]
+    },
+    {
+      "id": "P3.5-R4",
+      "phase": "P3.5",
+      "lane": "parallel-6",
+      "wave": "R4",
+      "state": "merged",
+      "title": "测试稳定性与平面图圆角",
+      "branch": "feat/mvpr-stability",
+      "base": "f498f418ef597b653f7bdace61e45204663f32db",
+      "declaredBase": "f498f418ef597b653f7bdace61e45204663f32db",
+      "worktree": "E:\\Workteree\\SENKIRO\\mvpr-stability",
+      "crew": [
+        "Gemini",
+        "Claude"
+      ],
+      "nextCrew": null,
+      "relay": "Gemini 4 Neon 留下未提交改动后额度用尽，总控另开 Claude 会话审读接手，只署 Claude。",
+      "starts": "22bfef0098f997e057052d680920d9ac08fb8911",
+      "merges": [
+        {
+          "hash": "7bea6bbb037bd401b233ee04b9d135ba623d0a91",
+          "parents": [
+            "0546f34953d445145a0d3d666d7aece88d27184b",
+            "3f60dfbcb4906797cd00ef48b72d7df40c6d70b5"
+          ],
+          "date": "2026-12-09T17:46:05+08:00",
+          "author": "Morii9961",
+          "subject": "Merge P3.5-R4 test stability and plan radius into integration/phase-3.5",
+          "kind": "unit",
+          "label": "验收合入集成线",
+          "packages": [
+            "web",
+            "station-3d"
+          ]
+        }
+      ],
+      "commits": [
+        {
+          "hash": "22bfef0098f997e057052d680920d9ac08fb8911",
+          "parents": [
+            "f498f418ef597b653f7bdace61e45204663f32db"
+          ],
+          "date": "2026-12-09T17:14:24+08:00",
+          "author": "Morii9961",
+          "subject": "fix(web-tests): settle WebKit hub flake, Route cold start and plan radius (P3.5-R4)",
+          "shortstat": {
+            "files": 7,
+            "insertions": 200,
+            "deletions": 13
+          }
+        },
+        {
+          "hash": "3f60dfbcb4906797cd00ef48b72d7df40c6d70b5",
+          "parents": [
+            "22bfef0098f997e057052d680920d9ac08fb8911"
+          ],
+          "date": "2026-12-09T17:44:58+08:00",
+          "author": "Morii9961",
+          "subject": "docs(dispatch): add P3.5-R4 stability handoff report",
+          "shortstat": {
+            "files": 1,
+            "insertions": 107,
+            "deletions": 0
+          }
+        }
+      ],
+      "signals": [],
+      "milestones": [],
+      "shortstat": {
+        "files": 8,
+        "insertions": 307,
+        "deletions": 13
+      },
+      "touched": [
+        "web",
+        "station-3d"
+      ],
+      "packages": [],
+      "owned": [
+        "docs/**"
+      ],
+      "phase0Details": [],
+      "readOnly": [],
+      "decisions": [
+        {
+          "text": "A6 查清为 WebKit 加载器日志，测试侧精确放过；关闭 A6、A7、A8、B8。",
+          "path": "docs/dispatch/phase-3.5/README.md"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/dispatch/phase-3.5/README.md",
+          "text": "- 合入点 `7bea6bb`：1151 项单测全部通过（27/27 个任务，`--force` 不走缓存），全仓检查、构建通过，全量 E2E 153/153（四配置，端口 27452，连跑三轮全绿）。"
+        },
+        {
+          "path": "docs/dispatch/reports/mvpr-stability.md",
+          "text": "`e2e-console-errors.test.ts` 放在 `apps/web/tests/` 根下，会被 `apps/web/vitest.config.ts` 的 `tests/**/*.test.{ts,tsx}` 收进 `@senkiro/web` 单测（5 项），不在 `tests/e2e/` 里，所以不会被 Playwright 当用例跑。它只导入 `console-errors.ts`，后者对 `@playwright/test` 只有类型导入。"
+        },
+        {
+          "path": "docs/dispatch/reports/mvpr-stability.md",
+          "text": "| `pnpm test --force`（第 1 次） | 根目录，turbo 0/27 命中缓存 | 27/27 任务，单测共 1151 项全过；`@senkiro/web` 23 个文件 250 项 | `0` |"
+        },
+        {
+          "path": "docs/dispatch/reports/mvpr-stability.md",
+          "text": "| `pnpm check` | 根目录 | Biome 636 个文件通过，typecheck 14/14 | `0` |"
+        },
+        {
+          "path": "docs/dispatch/reports/mvpr-stability.md",
+          "text": "三轮 `[bundle]` 读数一致：入口加静态分片 191.1 kB gzip，入口 CSS 9.3 kB gzip（本分支不含 R5）。"
+        }
+      ],
+      "links": [
+        {
+          "path": "docs/dispatch/phase-3.5/p3.5-r4-stability.md",
+          "label": "派单书"
+        },
+        {
+          "path": "docs/dispatch/reports/mvpr-stability.md",
+          "label": "交接报告"
+        },
+        {
+          "path": "docs/dispatch/phase-3.5/README.md",
+          "label": "阶段调度归档"
+        }
+      ]
     }
   ],
   "packages": [
@@ -13799,6 +13925,43 @@
         "evidenceCommit": null,
         "kind": "主控验收归档"
       }
+    },
+    {
+      "hash": "7bea6bbb037bd401b233ee04b9d135ba623d0a91",
+      "label": "验收合入集成线",
+      "phase": "P3.5",
+      "unitId": "P3.5-R4",
+      "date": "2026-12-09T17:46:05+08:00",
+      "workspaces": [
+        "web",
+        "contracts",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit"
+      ],
+      "validation": {
+        "hash": "7bea6bbb037bd401b233ee04b9d135ba623d0a91",
+        "unit": 1151,
+        "biome": null,
+        "packages": 14,
+        "e2e": [
+          153,
+          153
+        ],
+        "text": "- 合入点 `7bea6bb`：1151 项单测全部通过（27/27 个任务，`--force` 不走缓存），全仓检查、构建通过，全量 E2E 153/153（四配置，端口 27452，连跑三轮全绿）。",
+        "path": "docs/dispatch/phase-3.5/README.md",
+        "evidenceCommit": null,
+        "kind": "主控验收归档"
+      }
     }
   ],
   "matrix": [
@@ -13984,9 +14147,9 @@
     }
   ],
   "kpis": {
-    "commits": 435,
-    "merges": 50,
-    "relays": 15,
+    "commits": 437,
+    "merges": 51,
+    "relays": 16,
     "parallelMean": 3,
     "parallelPeak": 4
   }

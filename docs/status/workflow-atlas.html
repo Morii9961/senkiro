@@ -401,7 +401,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       <div class="panel-head">
         <div><h2 id="current-title">Phase 3.5 · 当前调度</h2><p><strong>Phase 3.5 · Web MVP 体验修订</strong>　<a href="../dispatch/mvp-revision/original.md">13 项反馈、16 张原图</a> · 验收 9/9 · Exit Gate 3.5 通过 · main@1cd9458 · 总控 Claude</p>
         <p>已合入 9 单　<a href="../dispatch/phase-3.5/p3.5-w0-s1-facts.md">W0-S1 车站与服务事实</a>　<a href="../dispatch/phase-3.5/p3.5-w0-s2-references.md">W0-S2 票样、照片与官方素材</a>　<a href="../dispatch/phase-3.5/p3.5-w0-s3-station3d.md">W0-S3 站内 3D 帧率与全屏</a>　<a href="../dispatch/phase-3.5/p3.5-w1-s1-map.md">W1-S1 Atlas 地图与复合体</a>　<a href="../dispatch/phase-3.5/p3.5-w1-s2-route.md">W1-S2 地图选两端与票价分项</a>　<a href="../dispatch/phase-3.5/p3.5-w1-s3-journey.md">W1-S3 从上下车站录入乘车</a>　<a href="../dispatch/phase-3.5/p3.5-w1-s4-museum.md">W1-S4 票种、票面与纪念票收藏</a>　<a href="../dispatch/phase-3.5/p3.5-w1-s5-vehicles.md">W1-S5 车型识别与实拍图鉴</a>　<a href="../dispatch/phase-3.5/p3.5-w2-exit.md#w2-验收与-exit-gate-35总控-2026-12-06">W2 全链接线与 Exit Gate 3.5</a></p>
-        <p>Exit Gate 3.5 通过：13 项反馈 11 项通过，#9 录入、#10 票面有条件通过。W2 合入后全仓检查、构建通过，单测 27/27 个任务、1127 项，全量 E2E 144/144。F1 票面持久化已合入集成线 dc2089b（单测 1134 项，E2E 146/146，<a href="../dispatch/reports/mvpr-museum-face.md">报告</a>），F2、F3 已合入 ffde4a4（单测 1144 项，E2E 149/149），UI 重构已合入 bf9f3ad，问题清单 13 项已拆成 R1–R3 三张修复单并行派出，R1–R3 都已合入（R3 第二轮 8a2863e），R5 已合入 7ee4bf7，R4 改由 Claude 接手，修完再发布 main（<a href="../dispatch/phase-3.5/p3.5-ui-merge.md">清单</a>）。<a href="../dispatch/phase-3.5/README.md">查看全部派单与验收记录</a></p>
+        <p>Exit Gate 3.5 通过：13 项反馈 11 项通过，#9 录入、#10 票面有条件通过。W2 合入后全仓检查、构建通过，单测 27/27 个任务、1127 项，全量 E2E 144/144。F1 票面持久化已合入集成线 dc2089b（单测 1134 项，E2E 146/146，<a href="../dispatch/reports/mvpr-museum-face.md">报告</a>），F2、F3 已合入 ffde4a4（单测 1144 项，E2E 149/149），UI 重构已合入 bf9f3ad，问题清单 13 项已拆成 R1–R3 三张修复单并行派出，R1–R3 都已合入（R3 第二轮 8a2863e），R1–R5 全部合入，三轮全量 153/153，A9 待定后发布 main（<a href="../dispatch/phase-3.5/p3.5-ui-merge.md">清单</a>）。<a href="../dispatch/phase-3.5/README.md">查看全部派单与验收记录</a></p>
           <svg role="img" aria-label="Phase 3.5 三波全部合入，Exit Gate 3.5 通过。验收 9/9" viewBox="0 0 760 88" width="100%" style="max-width:760px">
           <g stroke-width="3" fill="none"><path d="M32 34H710" stroke="var(--amber)"/></g>
           <g stroke-width="3"><circle cx="32" cy="34" r="7" fill="var(--amber)" stroke="var(--amber)"/><circle cx="335" cy="34" r="7" fill="var(--amber)" stroke="var(--amber)"/><circle cx="710" cy="34" r="7" fill="var(--amber)" stroke="var(--amber)"/></g>
@@ -538,9 +538,9 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
   </dialog>
   <script id="atlas-data" type="application/json">{
   "snapshot": {
-    "hash": "1ac87c1d2f2aa79452704127112306e88acf4def",
-    "date": "2026-12-09T17:01:50+08:00",
-    "at": "2026-12-09T17:01:50+08:00",
+    "hash": "5e4171963ae1ff719105def18bf9c633df43d631",
+    "date": "2026-12-09T18:21:26+08:00",
+    "at": "2026-12-09T18:21:26+08:00",
     "summary": "验收 9/9，Exit Gate 3.5 通过：13 项反馈 11 项通过，#9 录入、#10 票面有条件通过；后续 F1–F3 不阻塞。",
     "path": "docs/status/project-status.json"
   },
@@ -11812,6 +11812,132 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
           "label": "阶段调度归档"
         }
       ]
+    },
+    {
+      "id": "P3.5-R4",
+      "phase": "P3.5",
+      "lane": "parallel-6",
+      "wave": "R4",
+      "state": "merged",
+      "title": "测试稳定性与平面图圆角",
+      "branch": "feat/mvpr-stability",
+      "base": "f498f418ef597b653f7bdace61e45204663f32db",
+      "declaredBase": "f498f418ef597b653f7bdace61e45204663f32db",
+      "worktree": "E:\\Workteree\\SENKIRO\\mvpr-stability",
+      "crew": [
+        "Gemini",
+        "Claude"
+      ],
+      "nextCrew": null,
+      "relay": "Gemini 4 Neon 留下未提交改动后额度用尽，总控另开 Claude 会话审读接手，只署 Claude。",
+      "starts": "22bfef0098f997e057052d680920d9ac08fb8911",
+      "merges": [
+        {
+          "hash": "7bea6bbb037bd401b233ee04b9d135ba623d0a91",
+          "parents": [
+            "0546f34953d445145a0d3d666d7aece88d27184b",
+            "3f60dfbcb4906797cd00ef48b72d7df40c6d70b5"
+          ],
+          "date": "2026-12-09T17:46:05+08:00",
+          "author": "Morii9961",
+          "subject": "Merge P3.5-R4 test stability and plan radius into integration/phase-3.5",
+          "kind": "unit",
+          "label": "验收合入集成线",
+          "packages": [
+            "web",
+            "station-3d"
+          ]
+        }
+      ],
+      "commits": [
+        {
+          "hash": "22bfef0098f997e057052d680920d9ac08fb8911",
+          "parents": [
+            "f498f418ef597b653f7bdace61e45204663f32db"
+          ],
+          "date": "2026-12-09T17:14:24+08:00",
+          "author": "Morii9961",
+          "subject": "fix(web-tests): settle WebKit hub flake, Route cold start and plan radius (P3.5-R4)",
+          "shortstat": {
+            "files": 7,
+            "insertions": 200,
+            "deletions": 13
+          }
+        },
+        {
+          "hash": "3f60dfbcb4906797cd00ef48b72d7df40c6d70b5",
+          "parents": [
+            "22bfef0098f997e057052d680920d9ac08fb8911"
+          ],
+          "date": "2026-12-09T17:44:58+08:00",
+          "author": "Morii9961",
+          "subject": "docs(dispatch): add P3.5-R4 stability handoff report",
+          "shortstat": {
+            "files": 1,
+            "insertions": 107,
+            "deletions": 0
+          }
+        }
+      ],
+      "signals": [],
+      "milestones": [],
+      "shortstat": {
+        "files": 8,
+        "insertions": 307,
+        "deletions": 13
+      },
+      "touched": [
+        "web",
+        "station-3d"
+      ],
+      "packages": [],
+      "owned": [
+        "docs/**"
+      ],
+      "phase0Details": [],
+      "readOnly": [],
+      "decisions": [
+        {
+          "text": "A6 查清为 WebKit 加载器日志，测试侧精确放过；关闭 A6、A7、A8、B8。",
+          "path": "docs/dispatch/phase-3.5/README.md"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/dispatch/phase-3.5/README.md",
+          "text": "- 合入点 `7bea6bb`：1151 项单测全部通过（27/27 个任务，`--force` 不走缓存），全仓检查、构建通过，全量 E2E 153/153（四配置，端口 27452，连跑三轮全绿）。"
+        },
+        {
+          "path": "docs/dispatch/reports/mvpr-stability.md",
+          "text": "`e2e-console-errors.test.ts` 放在 `apps/web/tests/` 根下，会被 `apps/web/vitest.config.ts` 的 `tests/**/*.test.{ts,tsx}` 收进 `@senkiro/web` 单测（5 项），不在 `tests/e2e/` 里，所以不会被 Playwright 当用例跑。它只导入 `console-errors.ts`，后者对 `@playwright/test` 只有类型导入。"
+        },
+        {
+          "path": "docs/dispatch/reports/mvpr-stability.md",
+          "text": "| `pnpm test --force`（第 1 次） | 根目录，turbo 0/27 命中缓存 | 27/27 任务，单测共 1151 项全过；`@senkiro/web` 23 个文件 250 项 | `0` |"
+        },
+        {
+          "path": "docs/dispatch/reports/mvpr-stability.md",
+          "text": "| `pnpm check` | 根目录 | Biome 636 个文件通过，typecheck 14/14 | `0` |"
+        },
+        {
+          "path": "docs/dispatch/reports/mvpr-stability.md",
+          "text": "三轮 `[bundle]` 读数一致：入口加静态分片 191.1 kB gzip，入口 CSS 9.3 kB gzip（本分支不含 R5）。"
+        }
+      ],
+      "links": [
+        {
+          "path": "docs/dispatch/phase-3.5/p3.5-r4-stability.md",
+          "label": "派单书"
+        },
+        {
+          "path": "docs/dispatch/reports/mvpr-stability.md",
+          "label": "交接报告"
+        },
+        {
+          "path": "docs/dispatch/phase-3.5/README.md",
+          "label": "阶段调度归档"
+        }
+      ]
     }
   ],
   "packages": [
@@ -14337,6 +14463,43 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
         "evidenceCommit": null,
         "kind": "主控验收归档"
       }
+    },
+    {
+      "hash": "7bea6bbb037bd401b233ee04b9d135ba623d0a91",
+      "label": "验收合入集成线",
+      "phase": "P3.5",
+      "unitId": "P3.5-R4",
+      "date": "2026-12-09T17:46:05+08:00",
+      "workspaces": [
+        "web",
+        "contracts",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit"
+      ],
+      "validation": {
+        "hash": "7bea6bbb037bd401b233ee04b9d135ba623d0a91",
+        "unit": 1151,
+        "biome": null,
+        "packages": 14,
+        "e2e": [
+          153,
+          153
+        ],
+        "text": "- 合入点 `7bea6bb`：1151 项单测全部通过（27/27 个任务，`--force` 不走缓存），全仓检查、构建通过，全量 E2E 153/153（四配置，端口 27452，连跑三轮全绿）。",
+        "path": "docs/dispatch/phase-3.5/README.md",
+        "evidenceCommit": null,
+        "kind": "主控验收归档"
+      }
     }
   ],
   "matrix": [
@@ -14522,9 +14685,9 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
     }
   ],
   "kpis": {
-    "commits": 435,
-    "merges": 50,
-    "relays": 15,
+    "commits": 437,
+    "merges": 51,
+    "relays": 16,
     "parallelMean": 3,
     "parallelPeak": 4
   }
@@ -14568,7 +14731,11 @@ const tracks = [
 ];
 const trackY = new Map(tracks.map(([id, , y]) => [id, y]));
 // Units dispatched after their wave merged: drawn late on a shared lane, outside the wave's turnouts.
-const lateUnits = new Set(['P1-S4', 'P3.5-F1', 'P3.5-F2', 'P3.5-F3', 'P3.5-UI', 'P3.5-R2', 'P3.5-R1', 'P3.5-R3', 'P3.5-R5']);
+// Value: how far left of the block's right edge the unit starts (its merge turns 24px later).
+const lateUnits = new Map([
+  ['P1-S4', 102], ['P3.5-F1', 102], ['P3.5-F2', 102], ['P3.5-F3', 102], ['P3.5-UI', 102],
+  ['P3.5-R2', 102], ['P3.5-R1', 102], ['P3.5-R3', 102], ['P3.5-R5', 102], ['P3.5-R4', 190],
+]);
 const highlights = {
   'P1-S3': [['R2 抑止', 'rescue'], ['R3 救援', 'open']],
   'P2-S2': [['CR-01 特批', '']],
@@ -14695,14 +14862,13 @@ function blockTrains(block) {
   return units.map((unit, index) => {
     const lab = unit.phase === 'Lab';
     const wave = Number(unit.lane.at(-1)) || 1;
-    const offset = lateUnits.has(unit.id) ? block.width - 102 : lab || unit.lane === 'coord' ? 15 : unit.lane === 'contract' ? 43
+    const offset = lateUnits.has(unit.id) ? block.width - lateUnits.get(unit.id) : lab || unit.lane === 'coord' ? 15 : unit.lane === 'contract' ? 43
       : unit.lane === 'exit' ? block.width - (block.id === 'P1' ? 67 : block.id === 'P2' ? 90 : unit.merges.length ? 76 : 150)
-      : lateUnits.has(unit.id) ? block.width - 102 : unit.id === 'P2-D1' ? 54
+      : unit.id === 'P2-D1' ? 54
       : (block.id === 'P1' ? 51 : 103) + (wave - 1) * 7;
     const y = yFor(trackY.get(lab ? 'parallel-' + (index + 1) : unit.lane));
     const turns = unit.merges.map((merge, i) => {
-      const x = turnX.get(merge.hash) ?? (block.x + (lateUnits.has(unit.id) ? block.width - 78 : unit.lane === 'contract' ? 94
-        : lateUnits.has(unit.id) ? block.width - 78
+      const x = turnX.get(merge.hash) ?? (block.x + (lateUnits.has(unit.id) ? block.width - lateUnits.get(unit.id) + 24 : unit.lane === 'contract' ? 94
         : merge.hash === block.gate ? block.width - 24
         : merge.kind === 'gate' ? block.width - 8 : block.width - 48 + i * 12));
       return { ...merge, x };
