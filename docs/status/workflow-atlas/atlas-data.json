@@ -1,9 +1,9 @@
 {
   "snapshot": {
-    "hash": "11aa8de4d8260ecf55a994768fdc7b4c1cc0cd56",
-    "date": "2026-12-09T22:10:34+08:00",
-    "at": "2026-12-09T22:10:34+08:00",
-    "summary": "验收 9/9，Exit Gate 3.5 通过：13 项反馈 11 项通过，#9 录入、#10 票面有条件通过；后续 F1–F3 不阻塞。",
+    "hash": "4e922a43311a4e971e5009fe6f313321672b1d80",
+    "date": "2026-12-09T22:45:30+08:00",
+    "at": "2026-12-09T22:45:18+08:00",
+    "summary": "Phase 3.5 全部完成：19 单合入，Exit Gate 3.5 通过，后续 F1–F3、UI 重构与修复单 R1–R6 已于 2026-12-09 发布到 main@a489c20；问题清单清零。下一步 Phase 4 待 Morii 决定开局。",
     "path": "docs/status/project-status.json"
   },
   "phases": [
