@@ -1,27 +1,27 @@
 # SENKIRO 项目状态
 
-快照 2026-12-12T18:18:35+08:00 · 协议 1.1 · 项目 ID `senkiro.main` · 总控 P3.5-Coord · [Claude](../dispatch/phase-3.5/P3.5-COORD-HANDOFF.md) · [署名更正与新旧 SHA](../dispatch/mvp-revision/commit-attribution.md)
+快照 2026-12-12T18:27:59+08:00 · 协议 1.1 · 项目 ID `senkiro.main` · 总控 P3.5-Coord · [Claude](../dispatch/phase-3.5/P3.5-COORD-HANDOFF.md) · [署名更正与新旧 SHA](../dispatch/mvp-revision/commit-attribution.md)
 
 **当前工作：Phase 3.5 · Web MVP 体验修订已全部完成，2026-12-09 发布到 `main@a489c20`。** 集成线 `integration/phase-3.5` 与 `main` 代码一致。19 个单元全部合入：原定 9 单（Exit Gate 3.5）、后续 F1–F3、Exhibition Timetable UI 重构，以及清理 UI 合并问题清单的修复单 R1–R6。总控为 Claude，[派单、验收记录与启动词](../dispatch/phase-3.5/README.md)。署名按实际执行者，规则见 [HANDOFF_PROTOCOL §2 第 5 条](../dispatch/HANDOFF_PROTOCOL.md)；历史旧号见[对照表](../dispatch/mvp-revision/commit-sha-map.csv)。
 
 **进行中：Phase 3.5 第二轮修订（2026-12-12 开局）。** Morii 体验发布版后提出 9 条问题，[原话与原图](../dispatch/mvp-revision/original-round-2.md)，[计划与派单总览](../dispatch/phase-3.5/round-2/README.md)。W3 调研 4 单与 W4 实施 7 单已派，[启动词合集](../dispatch/phase-3.5/round-2/启动词合集.md)按开窗顺序排好；D1–D5 已按默认做法裁定；Blender 由 Claude Haiku 5.5 小会话安装中。W5 收官后再发布 `main`。Phase 4 在第二轮之后。
 
 <!-- R2-BOARD:BEGIN（由 project-status.json 生成，勿手改） -->
-**第二轮会话状态**（更新于 2026-12-12 18:18）：共 11 单 · 已合入 4 · 进行中 5 · 待总控批复 1 · 未开窗 1
+**第二轮会话状态**（更新于 2026-12-12 18:27）：共 11 单 · 已合入 4 · 进行中 5 · 待总控批复 1 · 未开窗 1
 
 | 单号 / 会话 | 内容 | 执行模型 | 状态 | 最近一次回执 | 下一步 |
 | --- | --- | --- | --- | --- | --- |
 | [P3.5-W3-S1](../dispatch/phase-3.5/round-2/w3-s1-symbols.md) | 官方线路记号与站号规格、授权调研 | Claude Haiku 5.5 | **已合入** | 补查合入（18 家、103 条官方素材网址） | 无 |
 | [P3.5-W3-S2](../dispatch/phase-3.5/round-2/w3-s2-tickets.md) | 各公司真实乘车券版式调研 | Claude Haiku 5.5 | **已合入** | 补查合入（八家与连络券真实票面） | 无 |
 | [P3.5-W3-S3](../dispatch/phase-3.5/round-2/w3-s3-national.md) | 全国铁道底图与分层区域数据调研 | Claude Haiku 5.5 | **已合入** | 合入 0fe712e；Q1–Q5 已裁定 | 无 |
-| [P3.5-W3-S4](../dispatch/phase-3.5/round-2/w3-s4-models.md) | Blender 建模管线与参考资料调研 | Claude Haiku 5.5 | **已合入** | 合入；试点京阪 8000，Draco | 无 |
-| [P3.5-W4-S1](../dispatch/phase-3.5/round-2/w4-s1-layout.md) | 半屏 / 全屏布局统一 | Claude Opus 5.5 | **进行中** | 6988c82；单测已批，Atlas 全屏定为方案 A | 执行者提交单测、改 Atlas 全屏、补看截图后直接汇报 |
-| [P3.5-W4-S2](../dispatch/phase-3.5/round-2/w4-s2-atlas.md) | Atlas 空栏隐藏、低缩放密度、官方徽标 | Claude Opus 5.5 | **进行中** | 批复已发，额度重置后续做 | 执行者续做第一段，完成后直接汇报 |
+| [P3.5-W3-S4](../dispatch/phase-3.5/round-2/w3-s4-models.md) | Blender 建模管线与参考资料调研 | Claude Haiku 5.5 | **已合入** | 合入；试点京阪 8000，Draco；多余的复跑会话已由总控停止 | 无 |
+| [P3.5-W4-S1](../dispatch/phase-3.5/round-2/w4-s1-layout.md) | 半屏 / 全屏布局统一 | Claude Haiku 5.5（派单为 Opus） | **进行中** | 65761c8；单测已提交，Atlas 全屏方案 A 改动中，全量 E2E 运行中 | E2E 跑完、补截图后直接汇报 |
+| [P3.5-W4-S2](../dispatch/phase-3.5/round-2/w4-s2-atlas.md) | Atlas 空栏隐藏、低缩放密度、官方徽标 | Claude Opus 5.5 | **进行中** | 第一段改动中（6 个文件未提交） | 完成第一段后直接汇报，第二段用官方素材 |
 | [P3.5-W4-S3](../dispatch/phase-3.5/round-2/w4-s3-route.md) | 路线规划与票价一体化 | Codex Sol | **未开窗** | — | Morii 开窗（第 6 节） |
 | [P3.5-W4-S4](../dispatch/phase-3.5/round-2/w4-s4-entry.md) | 乘车录入重做 | Codex Sol | **待总控批复** | bfbaca6；E2E 158 全过，单测余 1 条（已批） | 执行者迁移 journey-flow 第 657 行后回交 |
-| [P3.5-W4-S5](../dispatch/phase-3.5/round-2/w4-s5-footprint.md) | 全屏足迹大地图与分层完成度 | Claude Opus 5.5 | **进行中** | 批复已发，续做验收 | 执行者完成第一段验收后直接汇报 |
-| [P3.5-W4-S6](../dispatch/phase-3.5/round-2/w4-s6-tickets.md) | 仿真乘车券与按运营方自动匹配 | Claude Opus 5.5 | **进行中** | S0 已批（styleId，契约 v1.2） | 执行者推进，完成直接汇报 |
-| [P3.5-W4-S7](../dispatch/phase-3.5/round-2/w4-s7-vehicles.md) | 去掉特征表；Blender 精模 | Codex GPT-6.3 Astra | **进行中** | 检查点 4cb2989；单测已批复 | 执行者续做第一段（Morii 贴批复启动词）；Blender 5.3.1 已就绪 |
+| [P3.5-W4-S5](../dispatch/phase-3.5/round-2/w4-s5-footprint.md) | 全屏足迹大地图与分层完成度 | Claude Opus 5.5 | **进行中** | 7b37115；四项请示已落实，全量 E2E 运行中 | E2E 跑完、复跑根检查后直接汇报第一段 |
+| [P3.5-W4-S6](../dispatch/phase-3.5/round-2/w4-s6-tickets.md) | 仿真乘车券与按运营方自动匹配 | Claude Opus 5.5 | **进行中** | c9ddb81；styleId 契约 v1.2 已提交，票面实现中 | 完成后直接汇报 |
+| [P3.5-W4-S7](../dispatch/phase-3.5/round-2/w4-s7-vehicles.md) | 去掉特征表；Blender 精模 | Codex GPT-6.3 Astra | **进行中** | 检查点 4cb2989；第一段改动中（4 个文件未提交） | 执行者续做第一段（Morii 贴批复启动词）；Blender 5.3.1 已就绪 |
 | Blender 安装 | 安装 Blender 4.5 LTS | Claude Haiku 5.5（总控小会话） | **已合入** | Blender 5.3.1 已装好并核对（E:\Program Files\Blender Foundation\Blender 5.3） | 无 |
 <!-- R2-BOARD:END -->
 

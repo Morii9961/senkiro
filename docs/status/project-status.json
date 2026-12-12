@@ -2,7 +2,7 @@
   "schema_version": "1.1",
   "project_id": "senkiro.main",
   "project_name": "SENKIRO",
-  "snapshot_at": "2026-12-12T18:18:35+08:00",
+  "snapshot_at": "2026-12-12T18:27:58+08:00",
   "source": {
     "branch": "integration/phase-3.5",
     "base_main_sha": "a1a4eb6",
@@ -911,7 +911,7 @@
         "review": "2026-12-12 放行",
         "state_note": "已派，待开窗",
         "window_state": "merged",
-        "last_handback": "合入；试点京阪 8000，Draco",
+        "last_handback": "合入；试点京阪 8000，Draco；多余的复跑会话已由总控停止",
         "next_step": "无",
         "head": "0e7e4e7"
       },
@@ -919,14 +919,14 @@
         "id": "P3.5-W4-S1",
         "title": "半屏 / 全屏布局统一",
         "status": "released",
-        "executor": "Claude Opus 5.5",
+        "executor": "Claude Haiku 5.5（派单为 Opus）",
         "brief": "docs/dispatch/phase-3.5/round-2/w4-s1-layout.md",
         "worktree": "E:/Workteree/SENKIRO/p35v2-layout",
         "review": "2026-12-12 放行",
         "state_note": "已派，待开窗",
         "window_state": "in_progress",
-        "last_handback": "6988c82；单测已批，Atlas 全屏定为方案 A",
-        "next_step": "执行者提交单测、改 Atlas 全屏、补看截图后直接汇报"
+        "last_handback": "65761c8；单测已提交，Atlas 全屏方案 A 改动中，全量 E2E 运行中",
+        "next_step": "E2E 跑完、补截图后直接汇报"
       },
       {
         "id": "P3.5-W4-S2",
@@ -938,8 +938,8 @@
         "review": "2026-12-12 放行",
         "state_note": "已派，第一段可开工",
         "window_state": "in_progress",
-        "last_handback": "批复已发，额度重置后续做",
-        "next_step": "执行者续做第一段，完成后直接汇报"
+        "last_handback": "第一段改动中（6 个文件未提交）",
+        "next_step": "完成第一段后直接汇报，第二段用官方素材"
       },
       {
         "id": "P3.5-W4-S3",
@@ -977,8 +977,8 @@
         "review": "2026-12-12 放行",
         "state_note": "已派，第一段可开工",
         "window_state": "in_progress",
-        "last_handback": "批复已发，续做验收",
-        "next_step": "执行者完成第一段验收后直接汇报"
+        "last_handback": "7b37115；四项请示已落实，全量 E2E 运行中",
+        "next_step": "E2E 跑完、复跑根检查后直接汇报第一段"
       },
       {
         "id": "P3.5-W4-S6",
@@ -990,8 +990,8 @@
         "review": "2026-12-12 放行，等 W3-S2 调研与 D2 裁定后开工",
         "state_note": "等 W3-S2 调研",
         "window_state": "in_progress",
-        "last_handback": "S0 已批（styleId，契约 v1.2）",
-        "next_step": "执行者推进，完成直接汇报"
+        "last_handback": "c9ddb81；styleId 契约 v1.2 已提交，票面实现中",
+        "next_step": "完成后直接汇报"
       },
       {
         "id": "P3.5-W4-S7",
@@ -1003,7 +1003,7 @@
         "review": "2026-12-12 放行",
         "state_note": "单测已批复，第一段续做；Blender 未装上，待 Morii 手动安装",
         "window_state": "in_progress",
-        "last_handback": "检查点 4cb2989；单测已批复",
+        "last_handback": "检查点 4cb2989；第一段改动中（4 个文件未提交）",
         "next_step": "执行者续做第一段（Morii 贴批复启动词）；Blender 5.3.1 已就绪"
       }
     ],
@@ -1019,6 +1019,6 @@
         "next_step": "无"
       }
     ],
-    "board_updated_at": "2026-12-12T18:18:35+08:00"
+    "board_updated_at": "2026-12-12T18:27:59+08:00"
   }
 }
