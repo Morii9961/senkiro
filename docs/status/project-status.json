@@ -2,7 +2,7 @@
   "schema_version": "1.1",
   "project_id": "senkiro.main",
   "project_name": "SENKIRO",
-  "snapshot_at": "2026-12-12T18:32:17+08:00",
+  "snapshot_at": "2026-12-12T23:09:22+08:00",
   "source": {
     "branch": "integration/phase-3.5",
     "base_main_sha": "a1a4eb6",
@@ -935,7 +935,7 @@
         "state_note": "已派，待开窗",
         "window_state": "in_progress",
         "last_handback": "打回：原 Haiku 版本 6988c82…65761c8 作废，已备份",
-        "next_step": "Opus 从集成线重置后从零重做，完成后直接汇报"
+        "next_step": "会话五小时额度已满（23:00 重置），重置后由 Opus 从零重做"
       },
       {
         "id": "P3.5-W4-S2",
@@ -946,9 +946,9 @@
         "worktree": "E:/Workteree/SENKIRO/p35v2-atlas",
         "review": "2026-12-12 放行",
         "state_note": "已派，第一段可开工",
-        "window_state": "in_progress",
+        "window_state": "paused",
         "last_handback": "第一段改动中（6 个文件未提交）",
-        "next_step": "完成第一段后直接汇报，第二段用官方素材"
+        "next_step": "Morii 指示暂停，查明 S1 模型问题后再恢复"
       },
       {
         "id": "P3.5-W4-S3",
@@ -998,9 +998,9 @@
         "worktree": "E:/Workteree/SENKIRO/p35v2-tickets",
         "review": "2026-12-12 放行，等 W3-S2 调研与 D2 裁定后开工",
         "state_note": "等 W3-S2 调研",
-        "window_state": "in_progress",
+        "window_state": "paused",
         "last_handback": "c9ddb81；styleId 契约 v1.2 已提交，票面实现中",
-        "next_step": "完成后直接汇报"
+        "next_step": "Morii 指示暂停，查明 S1 模型问题后再恢复"
       },
       {
         "id": "P3.5-W4-S7",
@@ -1028,6 +1028,6 @@
         "next_step": "无"
       }
     ],
-    "board_updated_at": "2026-12-12T18:32:18+08:00"
+    "board_updated_at": "2026-12-12T23:09:22+08:00"
   }
 }
