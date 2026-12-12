@@ -65,3 +65,7 @@ P3.5-W4-S7 单测请示已批，见集成树 docs/dispatch/phase-3.5/round-2/w4-
 继续第一段：删掉特征表整节、独立保留对照表，跑单测、根目录 pnpm check / test / build、四配置全量 E2E，PowerShell 实拍车型详情深浅各一张并逐张看过。做完第一段提交并回报，停在检查点，等总控按 W3-S4 调研发第二段续做词（Blender 由另一个会话安装，第二段开工时先 blender --version 核对）。
 署名照常每笔只加 Co-authored-by: Codex <267193182+codex@users.noreply.github.com>，报告 Model Used 写你实际看到的模型标识。合并和推送由总控负责。
 ```
+
+## Blender 已就绪（总控 2026-12-12）
+
+Morii 手动安装了 Blender 5.3.1（非 LTS，比原定 4.5 LTS 新），总控接受。路径 `E:\Program Files\Blender Foundation\Blender 5.3\blender.exe`，不在 PATH 里，脚本里用完整路径调用。已核对 `--version` 与 `--background --python-expr` 下的 `bpy` 都能用（退出码 0）。

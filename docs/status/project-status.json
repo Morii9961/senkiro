@@ -2,7 +2,7 @@
   "schema_version": "1.1",
   "project_id": "senkiro.main",
   "project_name": "SENKIRO",
-  "snapshot_at": "2026-12-12T18:08:44+08:00",
+  "snapshot_at": "2026-12-12T18:10:40+08:00",
   "source": {
     "branch": "integration/phase-3.5",
     "base_main_sha": "a1a4eb6",
@@ -851,15 +851,16 @@
       {
         "id": "P3.5-W3-S1",
         "title": "官方线路记号与站号规格、授权调研",
-        "status": "released",
+        "status": "merged",
         "executor": "Claude Haiku 5.5",
         "brief": "docs/dispatch/phase-3.5/round-2/w3-s1-symbols.md",
         "worktree": "E:/Workteree/SENKIRO/p35v2-symbols",
         "review": "2026-12-12 放行",
         "state_note": "首轮回交 f038b8c；D1 改为直接用官方素材，补查改做官方素材下载清单",
-        "window_state": "in_progress",
-        "last_handback": "已直接发补查要求（官方素材清单）",
-        "next_step": "执行者补查，完成后直接向总控汇报"
+        "window_state": "merged",
+        "last_handback": "补查合入（18 家、103 条官方素材网址）",
+        "next_step": "无",
+        "head": "93a704f"
       },
       {
         "id": "P3.5-W3-S2",
@@ -979,8 +980,8 @@
         "review": "2026-12-12 放行，等 W3-S2 调研与 D2 裁定后开工",
         "state_note": "等 W3-S2 调研",
         "window_state": "in_progress",
-        "last_handback": "已开工（W3-S2 已合入）",
-        "next_step": "执行者推进，请示或完成直接汇报"
+        "last_handback": "S0 已批（styleId，契约 v1.2）",
+        "next_step": "执行者推进，完成直接汇报"
       },
       {
         "id": "P3.5-W4-S7",
@@ -993,21 +994,21 @@
         "state_note": "单测已批复，第一段续做；Blender 未装上，待 Morii 手动安装",
         "window_state": "in_progress",
         "last_handback": "检查点 4cb2989；单测已批复",
-        "next_step": "执行者续做第一段（Morii 贴批复启动词）；第二段等 W3-S4 与 Blender"
+        "next_step": "执行者续做第一段（Morii 贴批复启动词）；Blender 5.3.1 已就绪"
       }
     ],
     "launch_prompts": "docs/dispatch/phase-3.5/round-2/启动词合集.md",
-    "blender": "Haiku 小会话的 winget 下载 4.5 LTS 多次卡在 333–358 MB，已停止，未安装。待 Morii 从 blender.org 手动安装 4.5 LTS，或改用 Microsoft Store 5.2 LTS。仅 W4-S7 第二段使用。",
+    "blender": "Blender 5.3.1（Morii 手动安装，非 LTS），E:\\Program Files\\Blender Foundation\\Blender 5.3\\blender.exe，不在 PATH，bpy 无界面可用。",
     "sessions": [
       {
         "id": "Blender 安装",
         "title": "安装 Blender 4.5 LTS",
         "executor": "Claude Haiku 5.5（总控小会话）",
-        "window_state": "in_progress",
-        "last_handback": "Morii 已手动安装",
-        "next_step": "小会话核对版本与 bpy"
+        "window_state": "merged",
+        "last_handback": "Blender 5.3.1 已装好并核对（E:\\Program Files\\Blender Foundation\\Blender 5.3）",
+        "next_step": "无"
       }
     ],
-    "board_updated_at": "2026-12-12T18:08:44+08:00"
+    "board_updated_at": "2026-12-12T18:11:02+08:00"
   }
 }
