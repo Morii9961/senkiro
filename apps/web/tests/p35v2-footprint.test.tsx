@@ -26,8 +26,27 @@ import {
 } from '../src/features/atlas/journey/footprint-scopes.ts';
 
 vi.mock('../src/features/atlas/journey/FootprintMapView.tsx', () => ({
-  default: ({ camera }: { camera: { key: number; bounds: unknown } }) => (
-    <div data-mock-footprint-map={camera.key} data-bounds={JSON.stringify(camera.bounds)} />
+  default: ({
+    camera,
+    collectedPrefectureCodes,
+    onSelectArea,
+  }: {
+    camera: { key: number; bounds: unknown };
+    collectedPrefectureCodes: readonly string[];
+    onSelectArea: (code: string | null) => void;
+  }) => (
+    <div
+      data-mock-footprint-map={camera.key}
+      data-bounds={JSON.stringify(camera.bounds)}
+      data-collected={collectedPrefectureCodes.join(',')}
+    >
+      <button type="button" onClick={() => onSelectArea('01')}>
+        mock-click-hokkaido
+      </button>
+      <button type="button" onClick={() => onSelectArea('13')}>
+        mock-click-tokyo
+      </button>
+    </div>
   ),
 }));
 vi.mock('@tanstack/react-router', () => ({
@@ -112,8 +131,8 @@ describe('P3.5-W4-S5 layered completion', () => {
       unknownKmSegments: 1,
     });
     // s4 has no prefecture at either end: region total only.
-    expect(at('kansai')?.unassignedSegments).toBe(1);
-    expect(at('kansai')?.coverage).toMatchObject({ totalSegments: 4, riddenSegments: 2 });
+    expect(at('kinki')?.unassignedSegments).toBe(1);
+    expect(at('kinki')?.coverage).toMatchObject({ totalSegments: 4, riddenSegments: 2 });
     // A Kansai prefecture without catalogued segments has data but no rides.
     expect(at('pref-30')?.coverage).toBeNull();
     expect(at('kanto')?.coverage).toMatchObject({
@@ -143,7 +162,7 @@ describe('P3.5-W4-S5 layered completion', () => {
       lit,
       DATE,
     );
-    const kansai = result.byScope.get('kansai')?.coverage;
+    const kansai = result.byScope.get('kinki')?.coverage;
     const kanto = result.byScope.get('kanto')?.coverage;
     const japan = result.byScope.get('japan')?.coverage;
     expect(kansai && kanto && japan).toBeTruthy();
@@ -156,11 +175,11 @@ describe('P3.5-W4-S5 layered completion', () => {
     expect(japan.knownTotalKm).toBeCloseTo(kansai.knownTotalKm + kanto.knownTotalKm, 6);
     expect(kanto.riddenSegments).toBe(0);
     // Every Kansai prefecture with stations has figures; prefecture totals cover the region.
-    const prefTotals = childScopes('kansai').map(
+    const prefTotals = childScopes('kinki').map(
       ({ id }) => result.byScope.get(id)?.coverage?.totalSegments ?? 0,
     );
     expect(prefTotals.every((total) => total > 0)).toBe(true);
-    const unassigned = result.byScope.get('kansai')?.unassignedSegments ?? 0;
+    const unassigned = result.byScope.get('kinki')?.unassignedSegments ?? 0;
     expect(prefTotals.reduce((sum, total) => sum + total, 0) + unassigned).toBeGreaterThanOrEqual(
       kansai.totalSegments,
     );
@@ -202,11 +221,11 @@ describe('P3.5-W4-S5 jump frames', () => {
         expect(inside(footprintJumpBounds(pref.id), footprintJumpBounds(region.id))).toBe(true);
       }
     }
-    expect(FOOTPRINT_SCOPES.filter((item) => item.level === 'prefecture')).toHaveLength(14);
+    expect(FOOTPRINT_SCOPES.filter((item) => item.level === 'prefecture')).toHaveLength(47);
   });
 
   it('frames nearly all of each Kansai prefecture’s catalogued stations', () => {
-    for (const pref of childScopes('kansai')) {
+    for (const pref of childScopes('kinki')) {
       const [[west, south], [east, north]] = footprintJumpBounds(pref.id);
       const stations = kansaiTrackGraph.stations.filter(
         ({ id }) => resolveKansai(id) === pref.prefectureCode,
@@ -220,13 +239,13 @@ describe('P3.5-W4-S5 jump frames', () => {
   });
 
   it('frames the Kanto preview track and the whole Kansai catalogue in their regions', () => {
-    const frameHas = (id: 'kansai' | 'kanto', graph: TrackGraph) => {
+    const frameHas = (id: 'kinki' | 'kanto', graph: TrackGraph) => {
       const [[west, south], [east, north]] = footprintJumpBounds(id);
       return graph.stations.every(
         ({ coordinates: [lon, lat] }) => lon >= west && lon <= east && lat >= south && lat <= north,
       );
     };
-    expect(frameHas('kansai', kansaiTrackGraph)).toBe(true);
+    expect(frameHas('kinki', kansaiTrackGraph)).toBe(true);
     expect(frameHas('kanto', kantoTrackGraph)).toBe(true);
   });
 
@@ -337,5 +356,73 @@ describe('P3.5-W4-S5 full-screen panel', () => {
     ).not.toBeNull();
     fireEvent.click(screen.getByRole('button', { name: m.closeEvidence }));
     expect(container.querySelector('[data-footprint-evidence]')).toBeNull();
+  });
+
+  it('greys out the six regions without station data and explains “not collected” on the map', async () => {
+    const { FootprintAtlas } = await import('../src/features/atlas/journey/FootprintAtlas.tsx');
+    const m = FOOTPRINT_MESSAGES['zh-CN'];
+    const { container } = render(
+      <FootprintAtlas
+        trackGraph={kansaiTrackGraph}
+        snapshot={snapshotWith([])}
+        lang="zh-CN"
+        theme="dark"
+        loadKantoGraph={async () => kantoTrackGraph}
+      />,
+    );
+    // All Japan plus the eight regions are jump targets.
+    const jumps = [...container.querySelectorAll('[data-footprint-jump]')].map(
+      (item) => (item as HTMLElement).dataset.footprintJump,
+    );
+    expect(jumps).toEqual([
+      'japan',
+      'hokkaido',
+      'tohoku',
+      'kanto',
+      'chubu',
+      'kinki',
+      'chugoku',
+      'shikoku',
+      'kyushu',
+    ]);
+    expect(screen.getByRole('button', { name: '近畿（关西）' })).toBeInTheDocument();
+    await waitFor(() =>
+      expect(
+        (container.querySelector('[data-mock-footprint-map]') as HTMLElement).dataset.collected,
+      ).toBe(
+        [...childScopes('kanto'), ...childScopes('kinki')]
+          .map((item) => item.prefectureCode)
+          .sort()
+          .join(','),
+      ),
+    );
+    // Regions without data: no figures, every prefecture still a jump target.
+    for (const region of ['hokkaido', 'tohoku', 'chubu', 'chugoku', 'shikoku', 'kyushu'] as const) {
+      const row = container.querySelector(`[data-footprint-scope="${region}"]`) as HTMLElement;
+      expect(within(row).getByText(m.notCollected)).toBeInTheDocument();
+      for (const pref of childScopes(region)) {
+        const chip = container.querySelector(`[data-footprint-scope="${pref.id}"]`) as HTMLElement;
+        expect(chip.dataset.footprintFigures).toBe('none');
+      }
+    }
+    expect(container.querySelectorAll('[data-footprint-scope^="pref-"]')).toHaveLength(47);
+
+    // Clicking a grey prefecture explains it is not collected.
+    fireEvent.click(screen.getByRole('button', { name: 'mock-click-hokkaido' }));
+    const card = container.querySelector('[data-footprint-area="01"]') as HTMLElement;
+    expect(card.dataset.collected).toBe('false');
+    expect(within(card).getByText(m.areaNotCollected)).toBeInTheDocument();
+    fireEvent.click(within(card).getByRole('button', { name: m.jumpHere }));
+    const map = container.querySelector('[data-mock-footprint-map]') as HTMLElement;
+    expect(JSON.parse(map.dataset.bounds ?? '')).toEqual(footprintJumpBounds('pref-01'));
+    // A Kanto prefecture is in a collected region but has no per-prefecture data yet.
+    fireEvent.click(screen.getByRole('button', { name: 'mock-click-tokyo' }));
+    const tokyo = container.querySelector('[data-footprint-area="13"]') as HTMLElement;
+    expect(tokyo.dataset.collected).toBe('true');
+    expect(within(tokyo).getByText(m.areaNoPrefectureData)).toBeInTheDocument();
+    // Both national sources are credited in the panel.
+    const sources = container.querySelector('[data-footprint-sources]') as HTMLElement;
+    expect(sources.textContent).toContain('国土数値情報（鉄道データ）');
+    expect(sources.textContent).toContain('国土数値情報（行政区域データ）');
   });
 });

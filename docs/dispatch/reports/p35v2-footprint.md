@@ -1,3 +1,14 @@
+# 第二段状态：PAUSED_QUOTA（2026-12-12 23:55 +08:00，5 小时额度 99%）
+
+- 第一段检查点 `dcad4ce` 不变（READY_FOR_MERGE，见下文原报告）。第二段从 `dcad4ce` 继续，本笔是未完成的中间提交，**不可合入**。
+- 已完成：`packages/data-japan/`（包骨架、出典与八地方/47 府县表、构建脚本 `scripts/build-japan.ts`、包内单测、`SOURCES.md`）；`packages/data-pipeline/src/ksj-national-reader.ts`（新文件：N02 全国线形读取、N03 分县 GeoJSON 读取与共享边融合）；足迹改为 全国→八地方→都道府县、全国灰色底图与“未收录”区域卡、出典区；web 单测与 E2E 已按新层级改写。总控批准的 `apps/web/package.json` 一行与 lockfile 两处变更已做，`pnpm install --frozen-lockfile` 退出 0。
+- 未完成：`src/raw-archives.ts` 与 `src/generated/national.ts` 仍是占位，`tiles/japan-national.pmtiles` 未生成，因此包内单测与足迹单测目前会失败；未跑任何验收命令。
+- 阻塞：N03-2026 分县包下载极慢（nlftp 只给一条连接，约 30 KB/s）。已下 02（青森），其余在后台按 03→47→01 顺序断点续传到 `E:\Workteree\SENKIRO-raw\n03`（脚本 scratchpad `download-n03.ps1`，日志 `download-n03.log`）。N02-25 已在 `E:\Workteree\SENKIRO-raw\n02`（SHA-256 `AAF76AF133B2E771E538FABC4646D2E443DC1D5A67B221382A28D744E706CC9F`）。
+- 恢复步骤：① 等 47 个 N03 包齐全（若后台中断，重跑下载脚本，已完成的会跳过）；② 生成 `src/raw-archives.ts`（48 项：文件、官方 URL、字节数、SHA-256；N02 URL `https://nlftp.mlit.go.jp/ksj/gml/data/N02/N02-25/N02-25_GML.zip` 需先核对页面上的实际链接）；③ `pnpm --filter @senkiro/data-japan run data:build`；④ 跑包内单测、足迹单测与 Chromium E2E、根目录 check/test/build、四配置全量；⑤ 实拍（全国 / 八地方之一 / 都道府县之一 / 未收录说明，深浅 × 1440×900 与 390×844）；⑥ 报告改 READY_FOR_MERGE 并向总控汇报。
+- 另记：本窗口曾因 PowerShell `[IO.File]` 相对路径误写主检出 `E:\SENKIRO\apps\web\package.json`，已立即用 `git checkout --` 还原，主检出现状只有 Morii 原有的两个未跟踪文件。
+
+---
+
 # Dispatch Report — P3.5-W4-S5 全屏足迹大地图与分层完成度（第一段检查点）
 
 - **Status**: `READY_FOR_MERGE`（第一段检查点；第二段等 W3-S3 与续做词）

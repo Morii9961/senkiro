@@ -18,6 +18,7 @@ import {
   type TrackGraph,
   type TrackSegment,
 } from '@senkiro/contracts';
+import { getJapanPrefecture, JAPAN_NATIONAL_SOURCES, JAPAN_REGIONS } from '@senkiro/data-japan';
 import {
   kansaiStationMunicipalityCodes,
   unresolvedKansaiStationMunicipalities,
@@ -34,6 +35,7 @@ import type { FootprintCameraTarget } from './FootprintMapView.tsx';
 import styles from './footprint.module.css';
 import { FOOTPRINT_MESSAGES } from './footprint-messages.ts';
 import {
+  CATALOG_SCOPE,
   childScopes,
   computeFootprintCompletion,
   type FootprintRegionCatalog,
@@ -128,6 +130,7 @@ export function FootprintAtlas({
   const [panelOpen, setPanelOpen] = useState(true);
   const [lineId, setLineId] = useState<SkId<'line'> | null>(initialLineId);
   const [segmentId, setSegmentId] = useState<SkId<'segment'> | null>(null);
+  const [areaCode, setAreaCode] = useState<string | null>(null);
   const [scopeId, setScopeId] = useState<FootprintScopeId>('japan');
   const [camera, setCamera] = useState<FootprintCameraTarget>(() => ({
     key: 0,
@@ -162,6 +165,19 @@ export function FootprintAtlas({
     }
     return list;
   }, [trackGraph, kanto]);
+
+  // Regions whose station catalogue is loaded: the only ones with figures (decision D4).
+  const collectedRegions = useMemo(
+    () => new Set<FootprintScopeId>(graphs.map(({ region }) => CATALOG_SCOPE[region])),
+    [graphs],
+  );
+  const collectedPrefectureCodes = useMemo(
+    () =>
+      JAPAN_REGIONS.filter((region) => collectedRegions.has(region.id)).flatMap(
+        (region) => region.prefectureCodes,
+      ),
+    [collectedRegions],
+  );
 
   const completion = useMemo(() => {
     const catalogs: FootprintRegionCatalog[] = [
@@ -310,11 +326,21 @@ export function FootprintAtlas({
     );
   };
 
-  const regionNotes = (region: FootprintRegionId) => {
-    const entry = completion.byScope.get(region);
-    if (region === 'kanto') {
+  const regionNotes = (region: FootprintScope) => {
+    if (region.id === 'kanto' && kanto === null) {
+      return (
+        <p className={styles.note} role="status">
+          {kantoFailed ? m.mapError : m.loadingKanto}
+        </p>
+      );
+    }
+    if (!collectedRegions.has(region.id)) {
+      return <p className={styles.note}>{m.regionNotCollected}</p>;
+    }
+    if (region.id === 'kanto') {
       return <p className={styles.note}>{m.kantoNote}</p>;
     }
+    const entry = completion.byScope.get(region.id);
     return (
       <p className={styles.note}>
         {m.crossNote}
@@ -324,6 +350,16 @@ export function FootprintAtlas({
       </p>
     );
   };
+
+  const areaPrefecture = areaCode === null ? undefined : getJapanPrefecture(areaCode);
+  const areaScope =
+    areaPrefecture === undefined ? undefined : getFootprintScope(`pref-${areaPrefecture.code}`);
+  const areaRegion =
+    areaPrefecture === undefined
+      ? undefined
+      : JAPAN_REGIONS.find((item) => item.id === areaPrefecture.region);
+  const areaCoverage =
+    areaScope === undefined ? null : (completion.byScope.get(areaScope.id)?.coverage ?? null);
 
   const selectedEvidence = segmentId !== null && lighting.segmentEvidence.has(segmentId);
 
@@ -347,7 +383,14 @@ export function FootprintAtlas({
             camera={camera}
             padding={padding}
             label={m.mapLabel}
-            onSelectSegment={(id) => selectSegment(id)}
+            collectedPrefectureCodes={collectedPrefectureCodes}
+            onSelectSegment={(id) => {
+              selectSegment(id);
+              if (id !== null) {
+                setAreaCode(null);
+              }
+            }}
+            onSelectArea={setAreaCode}
             onStatus={setMapStatus}
           />
         </Suspense>
@@ -400,7 +443,7 @@ export function FootprintAtlas({
         <div className={styles.panelBody} hidden={!panelOpen}>
           <fieldset className={styles.jumps}>
             <legend className={styles.label}>{m.jumpLabel}</legend>
-            {(['japan', 'kansai', 'kanto'] as const).map((id) => (
+            {(['japan', ...JAPAN_REGIONS.map((region) => region.id)] as const).map((id) => (
               <button
                 key={id}
                 type="button"
@@ -428,7 +471,9 @@ export function FootprintAtlas({
               {graphs.map(({ region, graph }) => (
                 <optgroup
                   key={region}
-                  label={resolveLocalizedName(getFootprintScope(region).names, lang).text}
+                  label={
+                    resolveLocalizedName(getFootprintScope(CATALOG_SCOPE[region]).names, lang).text
+                  }
                 >
                   {graph.lines.map((line) => (
                     <option key={line.id} value={line.id}>
@@ -471,24 +516,38 @@ export function FootprintAtlas({
                   {childScopes('japan').map((region) => (
                     <li key={region.id}>
                       {scopeRow(region)}
-                      {region.id === 'kanto' && kanto === null ? (
-                        <p className={styles.note} role="status">
-                          {kantoFailed ? m.mapError : m.loadingKanto}
-                        </p>
+                      {regionNotes(region)}
+                      {collectedRegions.has(region.id) ? (
+                        <ul className={styles.prefectures}>
+                          {childScopes(region.id).map((pref) => (
+                            <li key={pref.id}>{scopeRow(pref)}</li>
+                          ))}
+                        </ul>
                       ) : (
-                        regionNotes(region.id as FootprintRegionId)
+                        <div className={styles.prefChips}>
+                          {childScopes(region.id).map((pref) => (
+                            <button
+                              key={pref.id}
+                              type="button"
+                              className={styles.prefChip}
+                              data-footprint-scope={pref.id}
+                              data-scope-level="prefecture"
+                              data-footprint-figures="none"
+                              aria-pressed={scopeId === pref.id}
+                              onClick={() => jumpTo(pref.id)}
+                            >
+                              {resolveLocalizedName(pref.names, lang).text}
+                            </button>
+                          ))}
+                        </div>
                       )}
-                      <ul className={styles.prefectures}>
-                        {childScopes(region.id).map((pref) => (
-                          <li key={pref.id}>{scopeRow(pref)}</li>
-                        ))}
-                      </ul>
                     </li>
                   ))}
                 </ul>
               </li>
             </ul>
             <p className={styles.note}>{m.extentNote}</p>
+            <p className={styles.note}>{m.regionSchemeNote}</p>
           </section>
 
           <section className={styles.litList} data-footprint-lit="">
@@ -518,6 +577,19 @@ export function FootprintAtlas({
               </ul>
             )}
           </section>
+
+          <section className={styles.sources} data-footprint-sources="">
+            <h3 className={styles.heading}>{m.sourcesHeading}</h3>
+            <ul className={styles.sourceList}>
+              {JAPAN_NATIONAL_SOURCES.map((record) => (
+                <li key={record.id}>
+                  {record.attributionText}
+                  <span className={styles.muted}> · {record.license}</span>
+                </li>
+              ))}
+            </ul>
+            <p className={styles.note}>{m.sourcesNote}</p>
+          </section>
         </div>
       </aside>
 
@@ -539,6 +611,43 @@ export function FootprintAtlas({
             selectedSegmentId={segmentId}
             selectedMunicipalityCode={null}
           />
+          <p className={styles.evidenceNote}>{m.evidenceSourcesNote}</p>
+        </div>
+      ) : areaPrefecture !== undefined && areaScope !== undefined ? (
+        <div
+          className={styles.evidence}
+          data-footprint-area={areaPrefecture.code}
+          data-collected={collectedRegions.has(areaPrefecture.region) ? 'true' : 'false'}
+        >
+          <button
+            type="button"
+            className={styles.close}
+            aria-label={m.closeEvidence}
+            onClick={() => setAreaCode(null)}
+          >
+            ×
+          </button>
+          <div className={styles.areaCard}>
+            <p className={styles.label}>
+              {areaRegion === undefined ? '' : resolveLocalizedName(areaRegion.names, lang).text}
+            </p>
+            <h4 className={styles.areaTitle}>
+              {resolveLocalizedName(areaPrefecture.names, lang).text}
+            </h4>
+            {!collectedRegions.has(areaPrefecture.region) ? (
+              <>
+                <p className={styles.areaStatus}>{m.notCollected}</p>
+                <p className={styles.note}>{m.areaNotCollected}</p>
+              </>
+            ) : areaCoverage === null ? (
+              <p className={styles.note}>{m.areaNoPrefectureData}</p>
+            ) : (
+              figures(areaCoverage)
+            )}
+            <button type="button" className={styles.chip} onClick={() => jumpTo(areaScope.id)}>
+              {m.jumpHere}
+            </button>
+          </div>
         </div>
       ) : null}
 

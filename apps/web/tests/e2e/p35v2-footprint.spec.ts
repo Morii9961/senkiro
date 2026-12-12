@@ -6,6 +6,7 @@
  * them with the same `JourneyAccess.confirmRides` the composer uses (no composer screens).
  */
 import { expect, type Page, test } from '@playwright/test';
+import { getJapanPrefecture } from '@senkiro/data-japan';
 import { footprintJumpBounds } from '../../src/features/atlas/journey/footprint-scopes.ts';
 
 const RIDES = [
@@ -91,7 +92,7 @@ test('footprint opens full screen, jumps areas, lights rides and floats evidence
   ).toBeVisible();
 
   // Area jumps move the camera into each frame.
-  for (const id of ['kansai', 'kanto', 'japan'] as const) {
+  for (const id of ['kinki', 'kanto', 'japan'] as const) {
     await page.locator(`[data-footprint-jump="${id}"]`).click();
     await expect(page.locator(`[data-footprint-jump="${id}"]`)).toHaveAttribute(
       'aria-pressed',
@@ -127,6 +128,38 @@ test('footprint opens full screen, jumps areas, lights rides and floats evidence
   await page.getByRole('button', { name: '关闭证据浮层' }).click();
   await expect(evidence).toHaveCount(0);
 
+  // All Japan: grey national lines and prefectures under the catalogued track; a grey
+  // prefecture explains that it is not collected.
+  await page.locator('[data-footprint-jump="hokkaido"]').click();
+  await settled(page);
+  expect(within(await mapCenter(page), 'hokkaido')).toBe(true);
+  const national = await page.evaluate(() => {
+    const map = Reflect.get(globalThis, '__SENKIRO_FOOTPRINT_MAP__') as {
+      querySourceFeatures: (source: string, options: { sourceLayer: string }) => unknown[];
+    };
+    return {
+      rail: map.querySourceFeatures('fp-national', { sourceLayer: 'rail' }).length,
+      prefectures: map.querySourceFeatures('fp-national', { sourceLayer: 'prefectures' }).length,
+    };
+  });
+  expect(national.rail).toBeGreaterThan(0);
+  expect(national.prefectures).toBeGreaterThan(0);
+  const sapporoArea = getJapanPrefecture('01')?.labelPoint ?? [142.8, 43.4];
+  const [x, y] = await page.evaluate(([lon, lat]) => {
+    const map = Reflect.get(globalThis, '__SENKIRO_FOOTPRINT_MAP__') as {
+      project: (lngLat: [number, number]) => { x: number; y: number };
+      getCanvas: () => HTMLCanvasElement;
+    };
+    const point = map.project([lon, lat]);
+    const rect = map.getCanvas().getBoundingClientRect();
+    return [rect.left + point.x, rect.top + point.y];
+  }, sapporoArea);
+  await page.mouse.click(x, y);
+  const area = page.locator('[data-footprint-area="01"]');
+  await expect(area).toHaveAttribute('data-collected', 'false');
+  await expect(area).toContainText('未收录');
+  await page.getByRole('button', { name: '关闭证据浮层' }).click();
+
   // The footprint's own section links leave it.
   await page.locator('[data-footprint-section="log"]').click();
   await expect(page.locator('[data-footprint-fullscreen]')).toHaveCount(0);
@@ -144,9 +177,9 @@ test('footprint works as a bottom sheet on a phone @cross', async ({ page }) => 
     expect(box.y + box.height).toBeLessThanOrEqual(844);
     expect(box.y).toBeGreaterThan(844 * 0.4);
   }
-  await page.locator('[data-footprint-jump="kansai"]').click();
+  await page.locator('[data-footprint-jump="kinki"]').click();
   await settled(page);
-  expect(within(await mapCenter(page), 'kansai')).toBe(true);
+  expect(within(await mapCenter(page), 'kinki')).toBe(true);
   await page.locator('[data-footprint-lit] [data-segment-id]').first().click();
   await expect(page.locator('[data-footprint-evidence] [data-segment-evidence]')).toBeVisible();
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
