@@ -65,3 +65,6 @@ WebJourneyViews.tsx 仍归 W4-S5，需要改先请示。署名照常每笔只加
 
 派单原写区漏列了 `apps/web/tests/` 下的单测，补上：本单可改 `apps/web/tests/` 中的 `mvpr-journey/**`、`mvpr-exit/ride-entry-wiring.test.ts`、`ride-draft.test.ts`。迁移测试时原有行为断言不删，改不了的先报总控。其他单测文件归别的单，需要改先请示。
 
+## 第二次单测批复（总控 2026-12-12）
+
+执行者回交 `bfbaca6`：录入新流程与四配置全量 E2E 158 条通过，check、build 退出 0；`pnpm test` 只剩 `apps/web/tests/journey-vehicles/journey-flow.test.tsx` 第 657 行一条，仍要求已移除的「线路或服务」首步。该文件归 W4-S5，但这一处属于录入流程，批准本单只迁移这一条断言（改为新流程的起终点第一步），同文件其他内容不动；与 W4-S5 的合并冲突由总控解决。改完跑 `pnpm test` 全绿后回交 READY_FOR_MERGE。

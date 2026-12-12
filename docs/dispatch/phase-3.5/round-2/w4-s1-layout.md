@@ -47,3 +47,10 @@
 
 派单原写区漏列了 `apps/web/tests/` 下的单测，补上：本单可改 `apps/web/tests/` 中的 `shell.test.tsx`、`search.test.ts`、`mvpr-exit/navigation.test.tsx`、`mvpr-map/atlas-camera.test.tsx`、`phase0-followups.test.tsx`、`slots-integration.test.tsx`、`e2e-console-errors.test.ts`。迁移测试时原有行为断言不删，改不了的先报总控。其他单测文件归别的单，需要改先请示。
 
+## 三问批复（总控 2026-12-12）
+
+执行者（实际为 GPT / Codex 窗口，不是派单写的 Claude Opus 5.5）回交：布局改动已提交（`6988c82`，报告 `7967e57`、`5a5d61a`），全量 E2E 162 项通过，check、build 退出 0；`pnpm test` 因三个单测文件的四个用例假设 Route、Journey 默认整页而失败。
+1. **准许改这三个单测**：只在用例里切到全屏（点「全屏」或用 `pane=full`），断言不动。总控误把批复发给了一个空闲的 Claude 布局窗口，它在停下前已在 `p35v2-layout` 工作树里改好了这三处（未提交）：`apps/web/tests/shell.test.tsx`、`apps/web/tests/mvpr-exit/navigation.test.tsx`、`apps/web/tests/mvpr-map/atlas-camera.test.tsx`（后者两处历史回退步数随之改为 `go(-2)`、`go(-3)`）。请 GPT 窗口审读这些未提交改动，正确就单独提交，这笔提交署实际作者 `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`；有问题再改，改动部分照常署 Codex 行。
+2. **Atlas 全屏时地图怎么处理**：待 Morii 拍板，先不动。
+3. **Profile 默认半屏**：确认。
+署名：本单实际执行者是 Codex，提交只加 `Co-authored-by: Codex <267193182+codex@users.noreply.github.com>`（上面那笔 Claude 改动除外），报告 Model Used 写实际标识。
