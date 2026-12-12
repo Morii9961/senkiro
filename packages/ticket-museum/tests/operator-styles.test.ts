@@ -181,6 +181,8 @@ describe('P3.5-W4-S6 operator face styles · rendering', () => {
     expect(reservedSvg).toContain('（09:15発）');
     expect(reservedSvg).toContain('4号車 7番A席');
     expect(reservedSvg).toContain('はるか 11号');
+    // Smoking rules are not a recorded fact of the ride, so no 禁煙 mark is printed.
+    expect(reservedSvg).not.toContain('禁煙');
     // Reserved add-ons never take the ride total as their price.
     expect(reserved.face.amountYen.value).toBeNull();
   });

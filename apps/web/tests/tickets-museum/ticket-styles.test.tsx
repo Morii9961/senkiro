@@ -148,21 +148,22 @@ describe('P3.5-W4-S6 · operator face styles in the Ticket Museum', () => {
     const missing = { value: null, status: 'missing', sourceRef: null } as const;
     const access = createFixtureTicketAccess({ empty: true });
     const candidate = await access.readTicketCandidate(RIDE);
-    if (!candidate.ok) {
+    if (!candidate.ok || candidate.value === null) {
       throw new Error('fixture ride missing');
     }
+    const ride = candidate.value;
     const oldTicket: CommemorativeTicket = {
       id: 'sk:ticket:kansai:old-f1-face',
       externalIds: {},
-      names: candidate.value.ride.names,
-      provenance: candidate.value.ride.provenance,
-      validFrom: candidate.value.ride.travelDate,
+      names: ride.ride.names,
+      provenance: ride.ride.provenance,
+      validFrom: ride.ride.travelDate,
       validTo: null,
-      rideId: candidate.value.ride.id,
+      rideId: ride.ride.id,
       templateId: 'kansai-maroon',
-      displayOrigin: candidate.value.originNames,
-      displayDestination: candidate.value.destinationNames,
-      travelDate: candidate.value.ride.travelDate,
+      displayOrigin: ride.originNames,
+      displayDestination: ride.destinationNames,
+      travelDate: ride.ride.travelDate,
       seatClassLabel: null,
       fareProductKind: 'private-fare',
       face: {

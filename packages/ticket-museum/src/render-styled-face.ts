@@ -346,7 +346,7 @@ function passEdmondsonBody(c: FaceContext): string {
     .map((line, i) => t(48 + i * 240, validityY, line, { size: 15, fill: c.p.ink, weight: 700 }))
     .join('\n      ');
   return `
-      ${t(48, 26, `No.${serialOf(c.ticket).slice(-6)}`, { size: 13, fill: c.p.muted, family: FONT_LATIN, weight: 700 })}
+      ${t(48, 26, `記念 No.${serialOf(c.ticket).slice(-6)}`, { size: 13, fill: c.p.muted, family: FONT_LATIN, weight: 700 })}
       ${issuerLine === null ? '' : t(w - 48, 26, issuerLine, { size: 16, fill: c.p.ink, weight: 700, anchor: 'end' })}
       ${t(48, 56, titleFor(c.face), { size: 30, fill: c.p.ink, weight: 700, spacing: '0.1em' })}
       ${c.spec.bilingual ? t(200, 66, 'Ticket', { size: 16, fill: c.p.accent, family: FONT_LATIN, weight: 700, spacing: '0.06em' }) : ''}
@@ -441,7 +441,6 @@ function marsReservedBody(c: FaceContext): string {
       ${f.trainName.value === null ? '' : t(220, rowY, f.trainName.value, { size: 26, fill: c.p.ink, weight: 700 })}
       ${seatText === null ? '' : t(w - 44, rowY + 48, seatText, { size: 28, fill: c.p.ink, weight: 700, anchor: 'end' })}
       ${amountMark(c, w - 44, rowY + 100, 'yen-mark', 36)}
-      ${t(44, rowY + 106, '禁煙', { size: 15, fill: c.p.muted, weight: 700 })}
       ${footer(c, h - 46, 44, w - 44)}`;
 }
 
