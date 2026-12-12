@@ -81,12 +81,17 @@ async function goToRouteAndBack(page: Page): Promise<void> {
     .getByRole('navigation')
     .getByRole('link', { name: /SENKIRO Route/ })
     .click();
+  // Route opens in its half pane beside the live map (P3.5-W4-S1); its full page is the one
+  // that unmounts the map, which is what these camera checks need.
+  await page.locator('[data-pane-toggle="full"]').click();
   await expect(page.getByRole('main', { name: 'SENKIRO Route' })).toBeVisible();
   await expect(page.locator('[data-map-mount]')).toHaveCount(0);
   await expect
     .poll(() => page.evaluate(() => Reflect.get(globalThis, '__SENKIRO_ATLAS_MAP__') === undefined))
     .toBe(true);
 
+  // Back over the pane switch (Route half), then back to Atlas.
+  await page.goBack();
   await page.goBack();
   await waitForAtlasSettled(page);
   // Allow enough time for any stray 800-900ms selection easeTo/fitBounds to reveal itself.

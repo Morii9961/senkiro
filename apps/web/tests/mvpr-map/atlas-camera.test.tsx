@@ -662,10 +662,14 @@ describe('atlas-store and AtlasMapLayer memory camera', () => {
     const nav = screen.getByRole('navigation', { name: MESSAGES['zh-CN'].shell.moduleNavLabel });
     await user.click(within(nav).getByRole('link', { name: /SENKIRO Route/ }));
     await screen.findByRole('main', { name: 'SENKIRO Route' });
+    // Route opens in its half pane (P3.5-W4-S1); its full page is what unmounts the map. The
+    // switch is a history entry of its own, so Back to Atlas is two steps.
+    await user.click(screen.getByRole('button', { name: MESSAGES['zh-CN'].shell.paneFull }));
+    await screen.findByRole('button', { name: MESSAGES['zh-CN'].shell.paneHalf });
     expect(document.querySelector('[data-map-mount]')).toBeNull();
 
     act(() => {
-      router.history.back();
+      router.history.go(-2);
     });
 
     await waitFor(() => expect(mapMocks.instances).toHaveLength(2));
@@ -717,10 +721,14 @@ describe('atlas-store and AtlasMapLayer memory camera', () => {
     const nav = screen.getByRole('navigation', { name: MESSAGES['zh-CN'].shell.moduleNavLabel });
     await user.click(within(nav).getByRole('link', { name: /SENKIRO Route/ }));
     await screen.findByRole('main', { name: 'SENKIRO Route' });
+    // Route opens in its half pane (P3.5-W4-S1); its full page is what unmounts the map. The
+    // switch is a history entry of its own, so going back past it takes one step more.
+    await user.click(screen.getByRole('button', { name: MESSAGES['zh-CN'].shell.paneFull }));
+    await screen.findByRole('button', { name: MESSAGES['zh-CN'].shell.paneHalf });
     expect(document.querySelector('[data-map-mount]')).toBeNull();
 
     act(() => {
-      router.history.go(-2);
+      router.history.go(-3);
     });
 
     await waitFor(() => expect(mapMocks.instances).toHaveLength(2));
