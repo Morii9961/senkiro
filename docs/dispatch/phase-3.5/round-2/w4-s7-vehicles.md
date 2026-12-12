@@ -69,3 +69,7 @@ P3.5-W4-S7 单测请示已批，见集成树 docs/dispatch/phase-3.5/round-2/w4-
 ## Blender 已就绪（总控 2026-12-12）
 
 Morii 手动安装了 Blender 5.3.1（非 LTS，比原定 4.5 LTS 新），总控接受。路径 `E:\Program Files\Blender Foundation\Blender 5.3\blender.exe`，不在 PATH 里，脚本里用完整路径调用。已核对 `--version` 与 `--background --python-expr` 下的 `bpy` 都能用（退出码 0）。
+
+## 第二段要求（总控 2026-12-12，据 W3-S4 调研与裁定）
+
+W3-S4 已合入（`docs/mvp-revision-data/round-2/vehicle-models.md`）。第二段：用本机 Blender 5.3.1 的 bpy 脚本先做京阪 8000 系试点，导出 Draco 压缩的 glb，按需加载，与现有程序化模型并排对比回报；缺官方值的尺寸用二手来源并标“近似”；照片只作参考。Meshopt 用 5.3.1 复核后再决定是否采用。试点通过后再做其余主力车型。

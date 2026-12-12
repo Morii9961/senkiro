@@ -2,7 +2,7 @@
   "schema_version": "1.1",
   "project_id": "senkiro.main",
   "project_name": "SENKIRO",
-  "snapshot_at": "2026-12-12T18:10:40+08:00",
+  "snapshot_at": "2026-12-12T18:16:38+08:00",
   "source": {
     "branch": "integration/phase-3.5",
     "base_main_sha": "a1a4eb6",
@@ -895,15 +895,16 @@
       {
         "id": "P3.5-W3-S4",
         "title": "Blender 建模管线与参考资料调研",
-        "status": "released",
+        "status": "merged",
         "executor": "Claude Haiku 5.5",
         "brief": "docs/dispatch/phase-3.5/round-2/w3-s4-models.md",
         "worktree": "E:/Workteree/SENKIRO/p35v2-model-research",
         "review": "2026-12-12 放行",
         "state_note": "已派，待开窗",
-        "window_state": "in_progress",
-        "last_handback": "总控已起 Haiku 会话",
-        "next_step": "执行者调研，完成后直接向总控汇报"
+        "window_state": "merged",
+        "last_handback": "合入；试点京阪 8000，Draco",
+        "next_step": "无",
+        "head": "0e7e4e7"
       },
       {
         "id": "P3.5-W4-S1",
@@ -1009,6 +1010,6 @@
         "next_step": "无"
       }
     ],
-    "board_updated_at": "2026-12-12T18:11:02+08:00"
+    "board_updated_at": "2026-12-12T18:16:39+08:00"
   }
 }

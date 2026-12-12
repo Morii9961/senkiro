@@ -37,3 +37,12 @@
 署名：每笔提交正文后空一行，只加 Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>，不加其他执行者的行；若实际执行模型与派单不同，按实际执行者署名并在报告写明。提交后用 git log -1 --format=%(trailers) 核对。
 五小时额度近 95% 时停在干净提交点并写 PAUSED_QUOTA。完成后提交 docs/dispatch/reports/p35v2-model-research.md，标题及回执标注 P3.5-W3-S4，回交 READY_FOR_MERGE、完整 HEAD、命令及退出码、已测与未测。合并和推送由总控负责。
 ```
+
+## 验收与裁定（总控 2026-12-12）
+
+候选头 `0e7e4e7`，只署 Haiku，只改三份文档，合入集成线。用 bpy 5.0.0 做了最小建模与 GLB、Draco 导出试验。裁定：
+1. Q1：不另装 5.2 LTS，用 Morii 已装的 Blender 5.3.1（`E:\Program Files\Blender Foundation\Blender 5.3\blender.exe`）。
+2. Q2：第一版用 Draco；Meshopt 待 W4-S7 用本机 5.3.1 复核后再定。
+3. Q3：试点车型京阪 8000 系（有官方尺寸）。
+4. Q4：照片只作参考，不入库、不描线。
+5. Q5：缺官方值的尺寸先用二手来源，在模型元数据和报告里标“近似（二手来源）”，不阻塞；Morii 有官方数据册时再补。
