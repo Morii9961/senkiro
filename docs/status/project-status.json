@@ -2,7 +2,7 @@
   "schema_version": "1.1",
   "project_id": "senkiro.main",
   "project_name": "SENKIRO",
-  "snapshot_at": "2026-12-12T13:56:37+08:00",
+  "snapshot_at": "2026-12-12T14:01:38+08:00",
   "source": {
     "branch": "integration/phase-3.5",
     "base_main_sha": "a1a4eb6",
@@ -952,10 +952,10 @@
         "brief": "docs/dispatch/phase-3.5/round-2/w4-s7-vehicles.md",
         "worktree": "E:/Workteree/SENKIRO/p35v2-vehicles",
         "review": "2026-12-12 放行",
-        "state_note": "单测已批复（vehicles-mvpr.test.tsx 改为无特征表），第一段续做；Blender 4.5 LTS 安装中"
+        "state_note": "单测已批复，第一段续做；Blender 未装上，待 Morii 手动安装"
       }
     ],
     "launch_prompts": "docs/dispatch/phase-3.5/round-2/启动词合集.md",
-    "blender": "Claude Haiku 5.5 小会话用 winget 安装 Blender 4.5 LTS（4.5.10），进行中；仅 W4-S7 第二段使用。"
+    "blender": "Haiku 小会话的 winget 下载 4.5 LTS 多次卡在 333–358 MB，已停止，未安装。待 Morii 从 blender.org 手动安装 4.5 LTS，或改用 Microsoft Store 5.2 LTS。仅 W4-S7 第二段使用。"
   }
 }

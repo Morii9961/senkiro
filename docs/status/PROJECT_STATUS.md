@@ -18,7 +18,7 @@
 | [P3.5-W4-S4](../dispatch/phase-3.5/round-2/w4-s4-entry.md) | 乘车录入重做 | Codex Sol | 写区已批复，续做中 |
 | [P3.5-W4-S5](../dispatch/phase-3.5/round-2/w4-s5-footprint.md) | 全屏足迹大地图 | Claude Opus 5.5 | 已派，第一段可开工 |
 | [P3.5-W4-S6](../dispatch/phase-3.5/round-2/w4-s6-tickets.md) | 仿真乘车券 | Claude Opus 5.5 | 等 W3-S2 调研 |
-| [P3.5-W4-S7](../dispatch/phase-3.5/round-2/w4-s7-vehicles.md) | 去掉特征表；Blender 精模 | Codex GPT-6.3 Astra | 单测已批复，第一段续做；Blender 4.5 LTS 安装中 |
+| [P3.5-W4-S7](../dispatch/phase-3.5/round-2/w4-s7-vehicles.md) | 去掉特征表；Blender 精模 | Codex GPT-6.3 Astra | 单测已批复，第一段续做；Blender 未装上（winget 下载卡住），待 Morii 手动安装 |
 
 | 单元 | 内容 | 执行者 | 状态 |
 | --- | --- | --- | --- |
