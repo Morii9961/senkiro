@@ -70,3 +70,10 @@ W3-S3 已合入（`docs/mvp-revision-data/round-2/national-map.md`、`national-m
 3. `bundle.spec.ts`：本单可只在引擎分块标记名单里加上新的地图懒加载分块。中日文字体子集覆盖失败是因为新文案用了子集外的字：请运行 `pnpm --filter @senkiro/web run fonts:subset` 重新生成，只提交 `apps/web/src/assets/fonts/**` 的生成结果；合并时若与他单冲突，由总控重新生成。
 4. 新建 `apps/web/tests/p35v2-footprint.test.tsx` 批准。测试接缝与 CSS 隐藏重复链接的做法接受，W5 接上 S1 模式参数时改正式做法。
 额度重置后继续，按派单完成验收，之后直接用 SendMessage 向总控会话汇报。
+
+## 第二段请示批复（总控 2026-12-12）
+
+执行者请示两处写区外改动，都批，走包边界，不用相对路径直接 import：
+1. `apps/web/package.json` 的 dependencies 只加 `"@senkiro/data-japan": "workspace:*"` 一行。
+2. `pnpm-lock.yaml` 随 `pnpm install` 更新，diff 只能是新增 `packages/data-japan` importer 和 `apps/web` 对它的 link；出现任何外部新包都先停下请示。改完再跑一次 `pnpm install --frozen-lockfile`，退出码须为 0。与其他单的 lockfile 冲突由总控合并时重新 install 解决。
+N02-25 复用 W3-S3 已下载的 zip，N03-2026 的 47 个分县包由 Morii 同意下载，都放在 `SENKIRO_RAW_DIR` 下，不入库。构建脚本和包内出典文件要写明官方地址、版本和完整 SHA-256，脚本里校验哈希。
