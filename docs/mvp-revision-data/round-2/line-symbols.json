@@ -1,0 +1,2674 @@
+{
+  "task": "P3.5-W3-S1",
+  "accessDate": "2026-12-12",
+  "note": "color/shape 字段在本单全部为未找到（见 line-symbols.md 第二节）；data 字段为数据包现有值，未经官方核对。",
+  "operators": [
+    {
+      "operatorId": "sk:operator:jp:hankyu",
+      "lineCount": 10,
+      "authorization": "第一轮台账：仅参考，署名待批复（官网条款）"
+    },
+    {
+      "operatorId": "sk:operator:jp:hanshin",
+      "lineCount": 4,
+      "authorization": "第一轮台账：仅参考，署名待批复（条款第 4、6 节）"
+    },
+    {
+      "operatorId": "sk:operator:jp:jr-central",
+      "lineCount": 3,
+      "authorization": "第一轮台账：需许可，署名待批复"
+    },
+    {
+      "operatorId": "sk:operator:jp:jr-east",
+      "lineCount": 12,
+      "authorization": "未在本单调研（第一轮与本单均未覆盖）"
+    },
+    {
+      "operatorId": "sk:operator:jp:jr-west",
+      "lineCount": 20,
+      "authorization": "第一轮台账：仅参考，署名待批复（站点条款限制未许可复制）"
+    },
+    {
+      "operatorId": "sk:operator:jp:keihan",
+      "lineCount": 7,
+      "authorization": "第一轮台账：仅参考，署名待批复（使用条款）"
+    },
+    {
+      "operatorId": "sk:operator:jp:keikyu",
+      "lineCount": 2,
+      "authorization": "未在本单调研（第一轮与本单均未覆盖）"
+    },
+    {
+      "operatorId": "sk:operator:jp:keio",
+      "lineCount": 2,
+      "authorization": "未在本单调研（第一轮与本单均未覆盖）"
+    },
+    {
+      "operatorId": "sk:operator:jp:keisei",
+      "lineCount": 2,
+      "authorization": "未在本单调研（第一轮与本单均未覆盖）"
+    },
+    {
+      "operatorId": "sk:operator:jp:kintetsu",
+      "lineCount": 10,
+      "authorization": "第一轮台账：仅参考，署名待批复（站点条款）"
+    },
+    {
+      "operatorId": "sk:operator:jp:kyoto-subway",
+      "lineCount": 2,
+      "authorization": "第一轮台账：仅参考，署名待批复（网站规定）"
+    },
+    {
+      "operatorId": "sk:operator:jp:odakyu",
+      "lineCount": 1,
+      "authorization": "未在本单调研（第一轮与本单均未覆盖）"
+    },
+    {
+      "operatorId": "sk:operator:jp:osaka-metro",
+      "lineCount": 9,
+      "authorization": "第一轮台账：仅参考，署名待批复（中文站点条款）"
+    },
+    {
+      "operatorId": "sk:operator:jp:seibu",
+      "lineCount": 2,
+      "authorization": "未在本单调研（第一轮与本单均未覆盖）"
+    },
+    {
+      "operatorId": "sk:operator:jp:tobu",
+      "lineCount": 2,
+      "authorization": "未在本单调研（第一轮与本单均未覆盖）"
+    },
+    {
+      "operatorId": "sk:operator:jp:toei",
+      "lineCount": 4,
+      "authorization": "第一轮台账：路线图与照片需申请；标志许可未覆盖"
+    },
+    {
+      "operatorId": "sk:operator:jp:tokyo-metro",
+      "lineCount": 9,
+      "authorization": "第一轮台账：列明可下载原件的许可范围不覆盖整张图；本单读取条款全文失败（403），授权结论未定，首版用文字回退"
+    },
+    {
+      "operatorId": "sk:operator:jp:tokyu",
+      "lineCount": 2,
+      "authorization": "未在本单调研（第一轮与本单均未覆盖）"
+    }
+  ],
+  "lines": [
+    {
+      "lineId": "sk:line:kansai:osaka-metro-midosuji",
+      "operatorId": "sk:operator:jp:osaka-metro",
+      "names": {
+        "ja": "御堂筋線",
+        "zh": "御堂筋线"
+      },
+      "data": {
+        "color": "#c92136",
+        "stationCodePrefix": "M",
+        "lineClass": "metro",
+        "source": "kansai/catalog.ts"
+      },
+      "official": {
+        "letter": "M",
+        "letterSource": "https://www.osakametro.co.jp/safety/library/anzenhoukokusho/2022/12%20rosenzu.pdf（第一轮台账，2022 图例；天王寺 M23）",
+        "letterStatus": "已核（历史图）",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kansai:osaka-metro-tanimachi",
+      "operatorId": "sk:operator:jp:osaka-metro",
+      "names": {
+        "ja": "谷町線",
+        "zh": "谷町线"
+      },
+      "data": {
+        "color": "#602384",
+        "stationCodePrefix": "T",
+        "lineClass": "metro",
+        "source": "kansai/catalog.ts"
+      },
+      "official": {
+        "letter": "T",
+        "letterSource": "docs/mvp-revision-data/references/official-assets.md（第一轮台账，2026-12-04 查阅），谷町线天王寺 T27",
+        "letterStatus": "已核（第一轮）",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kansai:osaka-metro-yotsubashi",
+      "operatorId": "sk:operator:jp:osaka-metro",
+      "names": {
+        "ja": "四つ橋線",
+        "zh": "四桥线"
+      },
+      "data": {
+        "color": "#006bac",
+        "stationCodePrefix": "Y",
+        "lineClass": "metro",
+        "source": "kansai/catalog.ts"
+      },
+      "official": {
+        "letter": null,
+        "letterSource": null,
+        "letterStatus": "未找到",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kansai:hankyu-kyoto",
+      "operatorId": "sk:operator:jp:hankyu",
+      "names": {
+        "ja": "阪急京都本線",
+        "zh": "阪急京都本线"
+      },
+      "data": {
+        "color": "#00834c",
+        "stationCodePrefix": "HK",
+        "lineClass": "private",
+        "source": "kansai/catalog.ts"
+      },
+      "official": {
+        "letter": null,
+        "letterSource": "https://www.hankyu.co.jp/files/upload/pdf/2019-07-30.pdf（检索摘要，未打开原文）；HK-01 大阪梅田见 docs/mvp-revision-data/references/official-assets.md（第一轮台账，2026-12-04 查阅）",
+        "letterStatus": "运营商层级已核；线路层级未核",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kansai:hankyu-takarazuka",
+      "operatorId": "sk:operator:jp:hankyu",
+      "names": {
+        "ja": "阪急宝塚本線",
+        "zh": "阪急宝冢本线"
+      },
+      "data": {
+        "color": "#dc7700",
+        "stationCodePrefix": "HK",
+        "lineClass": "private",
+        "source": "kansai/catalog.ts"
+      },
+      "official": {
+        "letter": null,
+        "letterSource": null,
+        "letterStatus": "运营商层级已核（HK）；线路层级未核",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kansai:hankyu-kobe",
+      "operatorId": "sk:operator:jp:hankyu",
+      "names": {
+        "ja": "阪急神戸本線",
+        "zh": "阪急神户本线"
+      },
+      "data": {
+        "color": "#006aa7",
+        "stationCodePrefix": "HK",
+        "lineClass": "private",
+        "source": "kansai/catalog.ts"
+      },
+      "official": {
+        "letter": null,
+        "letterSource": null,
+        "letterStatus": "运营商层级已核（HK）；线路层级未核",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kansai:hanshin-main",
+      "operatorId": "sk:operator:jp:hanshin",
+      "names": {
+        "ja": "阪神本線",
+        "zh": "阪神本线"
+      },
+      "data": {
+        "color": "#0075c2",
+        "stationCodePrefix": "HS",
+        "lineClass": "private",
+        "source": "kansai/catalog.ts"
+      },
+      "official": {
+        "letter": "HS",
+        "letterSource": "docs/mvp-revision-data/references/official-assets.md（第一轮台账，2026-12-04 查阅），HS 01 / HS 41",
+        "letterStatus": "已核（第一轮）",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kansai:jr-west-tozai",
+      "operatorId": "sk:operator:jp:jr-west",
+      "names": {
+        "ja": "JR東西線",
+        "zh": "JR东西线"
+      },
+      "data": {
+        "color": "#a92e82",
+        "stationCodePrefix": "H",
+        "lineClass": "trunk",
+        "source": "kansai/catalog.ts"
+      },
+      "official": {
+        "letter": null,
+        "letterSource": null,
+        "letterStatus": "未找到",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kansai:jr-west-loop",
+      "operatorId": "sk:operator:jp:jr-west",
+      "names": {
+        "ja": "大阪環状線",
+        "zh": "大阪环状线"
+      },
+      "data": {
+        "color": "#d62638",
+        "stationCodePrefix": "O",
+        "lineClass": "trunk",
+        "source": "kansai/catalog.ts"
+      },
+      "official": {
+        "letter": "O",
+        "letterSource": "docs/mvp-revision-data/references/official-assets.md（第一轮台账，2026-12-04 查阅），JR 西日本站号路网图（2020-03-14 版）可见 O",
+        "letterStatus": "已核（2020 版图，现行未核）",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kansai:jr-west-kobe",
+      "operatorId": "sk:operator:jp:jr-west",
+      "names": {
+        "ja": "JR神戸線",
+        "zh": "JR神户线"
+      },
+      "data": {
+        "color": "#0071bb",
+        "stationCodePrefix": "A",
+        "lineClass": "trunk",
+        "source": "kansai/catalog.ts"
+      },
+      "official": {
+        "letter": "A",
+        "letterSource": null,
+        "letterStatus": "未核（仅知 A 线在 2020 版图上可见）",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kansai:jr-west-kyoto",
+      "operatorId": "sk:operator:jp:jr-west",
+      "names": {
+        "ja": "JR京都線",
+        "zh": "JR京都线"
+      },
+      "data": {
+        "color": "#0071bb",
+        "stationCodePrefix": "A",
+        "lineClass": "trunk",
+        "source": "kansai/catalog.ts"
+      },
+      "official": {
+        "letter": "A",
+        "letterSource": "docs/mvp-revision-data/references/official-assets.md（第一轮台账，2026-12-04 查阅），「A/京都线」",
+        "letterStatus": "已核（2020 版图，现行未核）",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kansai:jr-west-takarazuka",
+      "operatorId": "sk:operator:jp:jr-west",
+      "names": {
+        "ja": "JR宝塚線",
+        "zh": "JR宝冢线"
+      },
+      "data": {
+        "color": "#e7ac00",
+        "stationCodePrefix": "G",
+        "lineClass": "trunk",
+        "source": "kansai/catalog.ts"
+      },
+      "official": {
+        "letter": null,
+        "letterSource": null,
+        "letterStatus": "未找到",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kansai:jr-west-yumesaki",
+      "operatorId": "sk:operator:jp:jr-west",
+      "names": {
+        "ja": "JRゆめ咲線",
+        "zh": "JR梦咲线"
+      },
+      "data": {
+        "color": "#164a91",
+        "stationCodePrefix": "P",
+        "lineClass": "local_line",
+        "source": "kansai/catalog.ts"
+      },
+      "official": {
+        "letter": null,
+        "letterSource": null,
+        "letterStatus": "未找到",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kansai:jr-west-kansai-airport",
+      "operatorId": "sk:operator:jp:jr-west",
+      "names": {
+        "ja": "関西空港線",
+        "zh": "关西机场线"
+      },
+      "data": {
+        "color": "#0877a8",
+        "stationCodePrefix": "S",
+        "lineClass": "trunk",
+        "source": "kansai/catalog.ts"
+      },
+      "official": {
+        "letter": null,
+        "letterSource": null,
+        "letterStatus": "未找到",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kansai:jr-west-hanwa",
+      "operatorId": "sk:operator:jp:jr-west",
+      "names": {
+        "ja": "阪和線",
+        "zh": "阪和线"
+      },
+      "data": {
+        "color": "#e1691b",
+        "stationCodePrefix": "R",
+        "lineClass": "trunk",
+        "source": "kansai/catalog.ts"
+      },
+      "official": {
+        "letter": null,
+        "letterSource": null,
+        "letterStatus": "未找到",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kansai:jr-west-yamatoji",
+      "operatorId": "sk:operator:jp:jr-west",
+      "names": {
+        "ja": "大和路線",
+        "zh": "大和路线"
+      },
+      "data": {
+        "color": "#00834a",
+        "stationCodePrefix": "Q",
+        "lineClass": "trunk",
+        "source": "kansai/catalog.ts"
+      },
+      "official": {
+        "letter": null,
+        "letterSource": null,
+        "letterStatus": "未找到",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kansai:jr-west-bantan",
+      "operatorId": "sk:operator:jp:jr-west",
+      "names": {
+        "ja": "播但線",
+        "zh": "播但线"
+      },
+      "data": {
+        "color": "#ad3978",
+        "stationCodePrefix": "J",
+        "lineClass": "local_line",
+        "source": "kansai/catalog.ts"
+      },
+      "official": {
+        "letter": null,
+        "letterSource": null,
+        "letterStatus": "未找到",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kansai:jr-west-tokaido-express",
+      "operatorId": "sk:operator:jp:jr-west",
+      "names": {
+        "ja": "JR西日本 特急系統（東海道・北陸・阪和連絡）",
+        "zh": "JR西日本特急直通系统"
+      },
+      "data": {
+        "color": "#718096",
+        "stationCodePrefix": null,
+        "lineClass": "trunk",
+        "source": "kansai/catalog.ts"
+      },
+      "official": {
+        "letter": null,
+        "letterSource": null,
+        "letterStatus": "不适用（虚拟的特急系统，非独立线路）",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kansai:jr-west-east",
+      "operatorId": "sk:operator:jp:jr-west",
+      "names": {
+        "ja": "おおさか東線",
+        "zh": "大阪东线"
+      },
+      "data": {
+        "color": "#507984",
+        "stationCodePrefix": "F",
+        "lineClass": "trunk",
+        "source": "kansai/catalog.ts"
+      },
+      "official": {
+        "letter": null,
+        "letterSource": null,
+        "letterStatus": "未找到",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kansai:jr-west-biwako",
+      "operatorId": "sk:operator:jp:jr-west",
+      "names": {
+        "ja": "琵琶湖線",
+        "zh": "琵琶湖线"
+      },
+      "data": {
+        "color": "#0071bb",
+        "stationCodePrefix": "A",
+        "lineClass": "trunk",
+        "source": "kansai/catalog.ts"
+      },
+      "official": {
+        "letter": null,
+        "letterSource": null,
+        "letterStatus": "未找到",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kansai:jr-west-sagano",
+      "operatorId": "sk:operator:jp:jr-west",
+      "names": {
+        "ja": "嵯峨野線",
+        "zh": "嵯峨野线"
+      },
+      "data": {
+        "color": "#7c63a6",
+        "stationCodePrefix": "E",
+        "lineClass": "trunk",
+        "source": "kansai/catalog.ts"
+      },
+      "official": {
+        "letter": null,
+        "letterSource": null,
+        "letterStatus": "未找到",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kansai:jr-west-nara",
+      "operatorId": "sk:operator:jp:jr-west",
+      "names": {
+        "ja": "奈良線",
+        "zh": "奈良线"
+      },
+      "data": {
+        "color": "#a66e2e",
+        "stationCodePrefix": "D",
+        "lineClass": "trunk",
+        "source": "kansai/catalog.ts"
+      },
+      "official": {
+        "letter": null,
+        "letterSource": null,
+        "letterStatus": "未找到",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kansai:jr-west-kosei",
+      "operatorId": "sk:operator:jp:jr-west",
+      "names": {
+        "ja": "湖西線",
+        "zh": "湖西线"
+      },
+      "data": {
+        "color": "#00a2df",
+        "stationCodePrefix": "B",
+        "lineClass": "trunk",
+        "source": "kansai/catalog.ts"
+      },
+      "official": {
+        "letter": null,
+        "letterSource": null,
+        "letterStatus": "未找到",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kansai:jr-west-katamachi",
+      "operatorId": "sk:operator:jp:jr-west",
+      "names": {
+        "ja": "学研都市線（片町線）",
+        "zh": "学研都市线（片町线）"
+      },
+      "data": {
+        "color": "#eb587e",
+        "stationCodePrefix": "H",
+        "lineClass": "trunk",
+        "source": "kansai/catalog.ts"
+      },
+      "official": {
+        "letter": null,
+        "letterSource": null,
+        "letterStatus": "未找到",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kansai:jr-west-sakurai",
+      "operatorId": "sk:operator:jp:jr-west",
+      "names": {
+        "ja": "万葉まほろば線（桜井線）",
+        "zh": "万叶まほろば线（樱井线）"
+      },
+      "data": {
+        "color": "#b81c3e",
+        "stationCodePrefix": "U",
+        "lineClass": "local_line",
+        "source": "kansai/catalog.ts"
+      },
+      "official": {
+        "letter": null,
+        "letterSource": null,
+        "letterStatus": "未找到",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kansai:jr-west-wakayama",
+      "operatorId": "sk:operator:jp:jr-west",
+      "names": {
+        "ja": "和歌山線",
+        "zh": "和歌山线"
+      },
+      "data": {
+        "color": "#eb7d97",
+        "stationCodePrefix": "T",
+        "lineClass": "local_line",
+        "source": "kansai/catalog.ts"
+      },
+      "official": {
+        "letter": null,
+        "letterSource": null,
+        "letterStatus": "未找到",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kansai:jr-west-sanyo-shinkansen",
+      "operatorId": "sk:operator:jp:jr-west",
+      "names": {
+        "ja": "山陽新幹線",
+        "zh": "山阳新干线"
+      },
+      "data": {
+        "color": "#00529b",
+        "stationCodePrefix": null,
+        "lineClass": "shinkansen",
+        "source": "kansai/catalog.ts"
+      },
+      "official": {
+        "letter": null,
+        "letterSource": null,
+        "letterStatus": "不适用（新干线不使用站号）",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kansai:jr-central-tokaido-shinkansen",
+      "operatorId": "sk:operator:jp:jr-central",
+      "names": {
+        "ja": "東海道新幹線",
+        "zh": "东海道新干线"
+      },
+      "data": {
+        "color": "#f58220",
+        "stationCodePrefix": null,
+        "lineClass": "shinkansen",
+        "source": "kansai/catalog.ts"
+      },
+      "official": {
+        "letter": null,
+        "letterSource": null,
+        "letterStatus": "不适用（新干线不使用站号；在来线 CA 不可借用，见第一轮台账）",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kansai:hankyu-senri",
+      "operatorId": "sk:operator:jp:hankyu",
+      "names": {
+        "ja": "阪急千里線",
+        "zh": "阪急千里线"
+      },
+      "data": {
+        "color": "#00834c",
+        "stationCodePrefix": "HK",
+        "lineClass": "private",
+        "source": "kansai/catalog.ts"
+      },
+      "official": {
+        "letter": null,
+        "letterSource": null,
+        "letterStatus": "未找到",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kansai:hankyu-arashiyama",
+      "operatorId": "sk:operator:jp:hankyu",
+      "names": {
+        "ja": "阪急嵐山線",
+        "zh": "阪急岚山线"
+      },
+      "data": {
+        "color": "#00834c",
+        "stationCodePrefix": "HK",
+        "lineClass": "private",
+        "source": "kansai/catalog.ts"
+      },
+      "official": {
+        "letter": null,
+        "letterSource": null,
+        "letterStatus": "未找到",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kansai:hankyu-itami",
+      "operatorId": "sk:operator:jp:hankyu",
+      "names": {
+        "ja": "阪急伊丹線",
+        "zh": "阪急伊丹线"
+      },
+      "data": {
+        "color": "#006aa7",
+        "stationCodePrefix": "HK",
+        "lineClass": "private",
+        "source": "kansai/catalog.ts"
+      },
+      "official": {
+        "letter": null,
+        "letterSource": null,
+        "letterStatus": "未找到",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kansai:hankyu-imazu",
+      "operatorId": "sk:operator:jp:hankyu",
+      "names": {
+        "ja": "阪急今津線",
+        "zh": "阪急今津线"
+      },
+      "data": {
+        "color": "#006aa7",
+        "stationCodePrefix": "HK",
+        "lineClass": "private",
+        "source": "kansai/catalog.ts"
+      },
+      "official": {
+        "letter": null,
+        "letterSource": null,
+        "letterStatus": "未找到",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kansai:hankyu-mino",
+      "operatorId": "sk:operator:jp:hankyu",
+      "names": {
+        "ja": "阪急箕面線",
+        "zh": "阪急箕面线"
+      },
+      "data": {
+        "color": "#dc7700",
+        "stationCodePrefix": "HK",
+        "lineClass": "private",
+        "source": "kansai/catalog.ts"
+      },
+      "official": {
+        "letter": null,
+        "letterSource": null,
+        "letterStatus": "未找到",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kansai:hankyu-koyo",
+      "operatorId": "sk:operator:jp:hankyu",
+      "names": {
+        "ja": "阪急甲陽線",
+        "zh": "阪急甲阳线"
+      },
+      "data": {
+        "color": "#006aa7",
+        "stationCodePrefix": "HK",
+        "lineClass": "private",
+        "source": "kansai/catalog.ts"
+      },
+      "official": {
+        "letter": null,
+        "letterSource": null,
+        "letterStatus": "未找到",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kansai:hankyu-kobe-kosoku",
+      "operatorId": "sk:operator:jp:hankyu",
+      "names": {
+        "ja": "阪急神戸高速線",
+        "zh": "阪急神户高速线"
+      },
+      "data": {
+        "color": "#006aa7",
+        "stationCodePrefix": "HK",
+        "lineClass": "private",
+        "source": "kansai/catalog.ts"
+      },
+      "official": {
+        "letter": null,
+        "letterSource": null,
+        "letterStatus": "未找到",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kansai:keihan-main",
+      "operatorId": "sk:operator:jp:keihan",
+      "names": {
+        "ja": "京阪本線",
+        "zh": "京阪本线"
+      },
+      "data": {
+        "color": "#00523c",
+        "stationCodePrefix": "KH",
+        "lineClass": "private",
+        "source": "kansai/catalog.ts"
+      },
+      "official": {
+        "letter": "KH",
+        "letterSource": "https://www.keihan.co.jp/traffic/qr.html（本線 KH01–KH40）；https://www.keihan.co.jp/traffic/station/index.html",
+        "letterStatus": "已核（2026-12-12 读取）",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kansai:keihan-oto",
+      "operatorId": "sk:operator:jp:keihan",
+      "names": {
+        "ja": "京阪鴨東線",
+        "zh": "京阪鸭东线"
+      },
+      "data": {
+        "color": "#00523c",
+        "stationCodePrefix": "KH",
+        "lineClass": "private",
+        "source": "kansai/catalog.ts"
+      },
+      "official": {
+        "letter": "KH",
+        "letterSource": "https://www.keihan.co.jp/traffic/qr.html（鴨東線 KH41–KH42）",
+        "letterStatus": "已核（2026-12-12 读取）",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kansai:keihan-nakanoshima",
+      "operatorId": "sk:operator:jp:keihan",
+      "names": {
+        "ja": "京阪中之島線",
+        "zh": "京阪中之岛线"
+      },
+      "data": {
+        "color": "#0076a3",
+        "stationCodePrefix": "KH",
+        "lineClass": "private",
+        "source": "kansai/catalog.ts"
+      },
+      "official": {
+        "letter": "KH",
+        "letterSource": "https://www.keihan.co.jp/traffic/qr.html（中之島線 KH51–KH54）",
+        "letterStatus": "已核（2026-12-12 读取）",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kansai:keihan-uji",
+      "operatorId": "sk:operator:jp:keihan",
+      "names": {
+        "ja": "京阪宇治線",
+        "zh": "京阪宇治线"
+      },
+      "data": {
+        "color": "#00523c",
+        "stationCodePrefix": "KH",
+        "lineClass": "private",
+        "source": "kansai/catalog.ts"
+      },
+      "official": {
+        "letter": "KH",
+        "letterSource": "https://www.keihan.co.jp/traffic/qr.html（宇治線 KH71–KH77）",
+        "letterStatus": "已核（2026-12-12 读取）",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kansai:keihan-katano",
+      "operatorId": "sk:operator:jp:keihan",
+      "names": {
+        "ja": "京阪交野線",
+        "zh": "京阪交野线"
+      },
+      "data": {
+        "color": "#00523c",
+        "stationCodePrefix": "KH",
+        "lineClass": "private",
+        "source": "kansai/catalog.ts"
+      },
+      "official": {
+        "letter": "KH",
+        "letterSource": "https://www.keihan.co.jp/traffic/qr.html（交野線 KH61–KH67）",
+        "letterStatus": "已核（2026-12-12 读取）",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kansai:keihan-keishin",
+      "operatorId": "sk:operator:jp:keihan",
+      "names": {
+        "ja": "京阪京津線",
+        "zh": "京阪京津线"
+      },
+      "data": {
+        "color": "#65a30d",
+        "stationCodePrefix": "OT",
+        "lineClass": "private",
+        "source": "kansai/catalog.ts"
+      },
+      "official": {
+        "letter": "OT",
+        "letterSource": "https://www.keihan.co.jp/traffic/station/index.html（京津線 OT31–OT35）",
+        "letterStatus": "已核（2026-12-12 读取）",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kansai:keihan-ishiyama-sakamoto",
+      "operatorId": "sk:operator:jp:keihan",
+      "names": {
+        "ja": "京阪石山坂本線",
+        "zh": "京阪石山坂本线"
+      },
+      "data": {
+        "color": "#16a34a",
+        "stationCodePrefix": "OT",
+        "lineClass": "private",
+        "source": "kansai/catalog.ts"
+      },
+      "official": {
+        "letter": "OT",
+        "letterSource": "https://www.keihan.co.jp/traffic/station/index.html（石山坂本線 OT01–OT21）",
+        "letterStatus": "已核（2026-12-12 读取）",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kansai:kintetsu-kyoto",
+      "operatorId": "sk:operator:jp:kintetsu",
+      "names": {
+        "ja": "近鉄京都線",
+        "zh": "近铁京都线"
+      },
+      "data": {
+        "color": "#b8860b",
+        "stationCodePrefix": "B",
+        "lineClass": "private",
+        "source": "kansai/catalog.ts"
+      },
+      "official": {
+        "letter": null,
+        "letterSource": null,
+        "letterStatus": "未找到",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kansai:kintetsu-nara",
+      "operatorId": "sk:operator:jp:kintetsu",
+      "names": {
+        "ja": "近鉄奈良線",
+        "zh": "近铁奈良线"
+      },
+      "data": {
+        "color": "#b81d24",
+        "stationCodePrefix": "A",
+        "lineClass": "private",
+        "source": "kansai/catalog.ts"
+      },
+      "official": {
+        "letter": "A",
+        "letterSource": "https://www.kintetsu.co.jp/station/?route=a（难波线・奈良线 A01–A28，A22–A25 页面未列）",
+        "letterStatus": "已核（2026-12-12 读取）",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kansai:kintetsu-namba",
+      "operatorId": "sk:operator:jp:kintetsu",
+      "names": {
+        "ja": "近鉄難波線",
+        "zh": "近铁难波线"
+      },
+      "data": {
+        "color": "#b81d24",
+        "stationCodePrefix": "A",
+        "lineClass": "private",
+        "source": "kansai/catalog.ts"
+      },
+      "official": {
+        "letter": "A",
+        "letterSource": "https://www.kintetsu.co.jp/station/?route=a（同 A 线）",
+        "letterStatus": "已核（2026-12-12 读取）",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kansai:kintetsu-osaka",
+      "operatorId": "sk:operator:jp:kintetsu",
+      "names": {
+        "ja": "近鉄大阪線",
+        "zh": "近铁大阪线"
+      },
+      "data": {
+        "color": "#0072bc",
+        "stationCodePrefix": "D",
+        "lineClass": "private",
+        "source": "kansai/catalog.ts"
+      },
+      "official": {
+        "letter": null,
+        "letterSource": null,
+        "letterStatus": "未找到",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kansai:kintetsu-kashihara",
+      "operatorId": "sk:operator:jp:kintetsu",
+      "names": {
+        "ja": "近鉄橿原線",
+        "zh": "近铁橿原线"
+      },
+      "data": {
+        "color": "#b8860b",
+        "stationCodePrefix": "B",
+        "lineClass": "private",
+        "source": "kansai/catalog.ts"
+      },
+      "official": {
+        "letter": null,
+        "letterSource": null,
+        "letterStatus": "未找到",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kansai:kintetsu-minamiosaka",
+      "operatorId": "sk:operator:jp:kintetsu",
+      "names": {
+        "ja": "近鉄南大阪線",
+        "zh": "近铁南大阪线"
+      },
+      "data": {
+        "color": "#008c45",
+        "stationCodePrefix": "F",
+        "lineClass": "private",
+        "source": "kansai/catalog.ts"
+      },
+      "official": {
+        "letter": "F",
+        "letterSource": "https://www.kintetsu.co.jp/station/?route=a（摘要，未核对原文）",
+        "letterStatus": "摘要，未核对",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kansai:kintetsu-keihanna",
+      "operatorId": "sk:operator:jp:kintetsu",
+      "names": {
+        "ja": "近鉄けいはんな線",
+        "zh": "近铁京阪奈线"
+      },
+      "data": {
+        "color": "#7ac142",
+        "stationCodePrefix": "C",
+        "lineClass": "private",
+        "source": "kansai/catalog.ts"
+      },
+      "official": {
+        "letter": null,
+        "letterSource": null,
+        "letterStatus": "未找到",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kansai:kintetsu-ikoma",
+      "operatorId": "sk:operator:jp:kintetsu",
+      "names": {
+        "ja": "近鉄生駒線",
+        "zh": "近铁生驹线"
+      },
+      "data": {
+        "color": "#0072bc",
+        "stationCodePrefix": "G",
+        "lineClass": "private",
+        "source": "kansai/catalog.ts"
+      },
+      "official": {
+        "letter": "G",
+        "letterSource": "https://www.kintetsu.co.jp/station/?route=a（摘要，未核对原文）",
+        "letterStatus": "摘要，未核对",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kansai:kintetsu-tenri",
+      "operatorId": "sk:operator:jp:kintetsu",
+      "names": {
+        "ja": "近鉄天理線",
+        "zh": "近铁天理线"
+      },
+      "data": {
+        "color": "#9a3412",
+        "stationCodePrefix": "H",
+        "lineClass": "private",
+        "source": "kansai/catalog.ts"
+      },
+      "official": {
+        "letter": "H",
+        "letterSource": "https://www.kintetsu.co.jp/station/?route=a（摘要，未核对原文）",
+        "letterStatus": "摘要，未核对",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kansai:kintetsu-shigi",
+      "operatorId": "sk:operator:jp:kintetsu",
+      "names": {
+        "ja": "近鉄信貴線",
+        "zh": "近铁信贵线"
+      },
+      "data": {
+        "color": "#0072bc",
+        "stationCodePrefix": "J",
+        "lineClass": "private",
+        "source": "kansai/catalog.ts"
+      },
+      "official": {
+        "letter": "J",
+        "letterSource": "https://www.kintetsu.co.jp/station/?route=a（摘要，未核对原文）",
+        "letterStatus": "摘要，未核对",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kansai:hanshin-namba",
+      "operatorId": "sk:operator:jp:hanshin",
+      "names": {
+        "ja": "阪神なんば線",
+        "zh": "阪神难波线"
+      },
+      "data": {
+        "color": "#e85d04",
+        "stationCodePrefix": "HS",
+        "lineClass": "private",
+        "source": "kansai/catalog.ts"
+      },
+      "official": {
+        "letter": null,
+        "letterSource": null,
+        "letterStatus": "未找到",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kansai:hanshin-mukogawa",
+      "operatorId": "sk:operator:jp:hanshin",
+      "names": {
+        "ja": "阪神武庫川線",
+        "zh": "阪神武库川线"
+      },
+      "data": {
+        "color": "#1c3f94",
+        "stationCodePrefix": "HS",
+        "lineClass": "private",
+        "source": "kansai/catalog.ts"
+      },
+      "official": {
+        "letter": null,
+        "letterSource": null,
+        "letterStatus": "未找到",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kansai:hanshin-kobe-kosoku",
+      "operatorId": "sk:operator:jp:hanshin",
+      "names": {
+        "ja": "阪神神戸高速線",
+        "zh": "阪神神户高速线"
+      },
+      "data": {
+        "color": "#1c3f94",
+        "stationCodePrefix": "HS",
+        "lineClass": "private",
+        "source": "kansai/catalog.ts"
+      },
+      "official": {
+        "letter": null,
+        "letterSource": null,
+        "letterStatus": "未找到",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kansai:osaka-metro-chuo",
+      "operatorId": "sk:operator:jp:osaka-metro",
+      "names": {
+        "ja": "中央線",
+        "zh": "中央线"
+      },
+      "data": {
+        "color": "#00a650",
+        "stationCodePrefix": "C",
+        "lineClass": "metro",
+        "source": "kansai/catalog.ts"
+      },
+      "official": {
+        "letter": null,
+        "letterSource": null,
+        "letterStatus": "未找到",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kansai:osaka-metro-sennichimae",
+      "operatorId": "sk:operator:jp:osaka-metro",
+      "names": {
+        "ja": "千日前線",
+        "zh": "千日前线"
+      },
+      "data": {
+        "color": "#e56db1",
+        "stationCodePrefix": "S",
+        "lineClass": "metro",
+        "source": "kansai/catalog.ts"
+      },
+      "official": {
+        "letter": null,
+        "letterSource": null,
+        "letterStatus": "未找到",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kansai:osaka-metro-sakaisuji",
+      "operatorId": "sk:operator:jp:osaka-metro",
+      "names": {
+        "ja": "堺筋線",
+        "zh": "堺筋线"
+      },
+      "data": {
+        "color": "#8a532f",
+        "stationCodePrefix": "K",
+        "lineClass": "metro",
+        "source": "kansai/catalog.ts"
+      },
+      "official": {
+        "letter": null,
+        "letterSource": null,
+        "letterStatus": "未找到",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kansai:osaka-metro-nagahori-tsurumiryokuchi",
+      "operatorId": "sk:operator:jp:osaka-metro",
+      "names": {
+        "ja": "長堀鶴見緑地線",
+        "zh": "长堀鹤见绿地线"
+      },
+      "data": {
+        "color": "#a9cf38",
+        "stationCodePrefix": "N",
+        "lineClass": "metro",
+        "source": "kansai/catalog.ts"
+      },
+      "official": {
+        "letter": null,
+        "letterSource": null,
+        "letterStatus": "未找到",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kansai:osaka-metro-imazatosuji",
+      "operatorId": "sk:operator:jp:osaka-metro",
+      "names": {
+        "ja": "今里筋線",
+        "zh": "今里筋线"
+      },
+      "data": {
+        "color": "#ee7623",
+        "stationCodePrefix": "I",
+        "lineClass": "metro",
+        "source": "kansai/catalog.ts"
+      },
+      "official": {
+        "letter": null,
+        "letterSource": null,
+        "letterStatus": "未找到",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kansai:osaka-metro-nanko-port-town",
+      "operatorId": "sk:operator:jp:osaka-metro",
+      "names": {
+        "ja": "南港ポートタウン線（ニュートラム）",
+        "zh": "南港港城线"
+      },
+      "data": {
+        "color": "#00a4db",
+        "stationCodePrefix": "P",
+        "lineClass": "metro",
+        "source": "kansai/catalog.ts"
+      },
+      "official": {
+        "letter": null,
+        "letterSource": null,
+        "letterStatus": "未找到",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kansai:kyoto-subway-karasuma",
+      "operatorId": "sk:operator:jp:kyoto-subway",
+      "names": {
+        "ja": "烏丸線",
+        "zh": "乌丸线"
+      },
+      "data": {
+        "color": "#2b8c4b",
+        "stationCodePrefix": "K",
+        "lineClass": "metro",
+        "source": "kansai/catalog.ts"
+      },
+      "official": {
+        "letter": null,
+        "letterSource": null,
+        "letterStatus": "未找到",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kansai:kyoto-subway-tozai",
+      "operatorId": "sk:operator:jp:kyoto-subway",
+      "names": {
+        "ja": "東西線",
+        "zh": "东西线"
+      },
+      "data": {
+        "color": "#ea580c",
+        "stationCodePrefix": "T",
+        "lineClass": "metro",
+        "source": "kansai/catalog.ts"
+      },
+      "official": {
+        "letter": null,
+        "letterSource": null,
+        "letterStatus": "未找到",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kanto:jr-east-yamanote",
+      "operatorId": "sk:operator:jp:jr-east",
+      "names": {
+        "ja": "山手線（正式区間：品川〜田端）",
+        "zh": null
+      },
+      "data": {
+        "color": "#9ACD32",
+        "stationCodePrefix": "JY",
+        "lineClass": "trunk",
+        "source": "kanto-preview/generated/kanto-meta.ts"
+      },
+      "official": {
+        "letter": null,
+        "letterSource": null,
+        "letterStatus": "未找到",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kanto:jr-east-tokaido",
+      "operatorId": "sk:operator:jp:jr-east",
+      "names": {
+        "ja": "東海道本線（JR東日本：東京〜熱海）",
+        "zh": null
+      },
+      "data": {
+        "color": "#F68B1E",
+        "stationCodePrefix": "JT",
+        "lineClass": "trunk",
+        "source": "kanto-preview/generated/kanto-meta.ts"
+      },
+      "official": {
+        "letter": null,
+        "letterSource": null,
+        "letterStatus": "未找到",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kanto:jr-east-tokaido-hinkaku",
+      "operatorId": "sk:operator:jp:jr-east",
+      "names": {
+        "ja": "東海道本線支線（品鶴線・横須賀線：西大井経由）",
+        "zh": null
+      },
+      "data": {
+        "color": "#0068B7",
+        "stationCodePrefix": "JO",
+        "lineClass": "trunk",
+        "source": "kanto-preview/generated/kanto-meta.ts"
+      },
+      "official": {
+        "letter": null,
+        "letterSource": null,
+        "letterStatus": "未找到",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kanto:jr-east-tohoku",
+      "operatorId": "sk:operator:jp:jr-east",
+      "names": {
+        "ja": "東北本線（東京〜大宮：王子・浦和経由）",
+        "zh": null
+      },
+      "data": {
+        "color": "#00B2E5",
+        "stationCodePrefix": "JK",
+        "lineClass": "trunk",
+        "source": "kanto-preview/generated/kanto-meta.ts"
+      },
+      "official": {
+        "letter": null,
+        "letterSource": null,
+        "letterStatus": "未找到",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kanto:jr-east-tohoku-oku",
+      "operatorId": "sk:operator:jp:jr-east",
+      "names": {
+        "ja": "東北本線（尾久経由：日暮里〜赤羽）",
+        "zh": null
+      },
+      "data": {
+        "color": "#F68B1E",
+        "stationCodePrefix": "JU",
+        "lineClass": "trunk",
+        "source": "kanto-preview/generated/kanto-meta.ts"
+      },
+      "official": {
+        "letter": null,
+        "letterSource": null,
+        "letterStatus": "未找到",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kanto:jr-east-tohoku-saikyo",
+      "operatorId": "sk:operator:jp:jr-east",
+      "names": {
+        "ja": "東北本線支線（埼京線：赤羽〜大宮 戸田公園経由）",
+        "zh": null
+      },
+      "data": {
+        "color": "#00AC9A",
+        "stationCodePrefix": "JA",
+        "lineClass": "trunk",
+        "source": "kanto-preview/generated/kanto-meta.ts"
+      },
+      "official": {
+        "letter": null,
+        "letterSource": null,
+        "letterStatus": "未找到",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kanto:jr-east-akabane",
+      "operatorId": "sk:operator:jp:jr-east",
+      "names": {
+        "ja": "赤羽線（埼京線：池袋〜赤羽）",
+        "zh": null
+      },
+      "data": {
+        "color": "#00AC9A",
+        "stationCodePrefix": "JA",
+        "lineClass": "trunk",
+        "source": "kanto-preview/generated/kanto-meta.ts"
+      },
+      "official": {
+        "letter": null,
+        "letterSource": null,
+        "letterStatus": "未找到",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kanto:jr-east-chuo",
+      "operatorId": "sk:operator:jp:jr-east",
+      "names": {
+        "ja": "中央本線（東京〜八王子）",
+        "zh": null
+      },
+      "data": {
+        "color": "#F15A22",
+        "stationCodePrefix": "JC",
+        "lineClass": "trunk",
+        "source": "kanto-preview/generated/kanto-meta.ts"
+      },
+      "official": {
+        "letter": null,
+        "letterSource": null,
+        "letterStatus": "未找到",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kanto:jr-east-sobu",
+      "operatorId": "sk:operator:jp:jr-east",
+      "names": {
+        "ja": "総武本線支線（御茶ノ水〜錦糸町）",
+        "zh": null
+      },
+      "data": {
+        "color": "#FFD400",
+        "stationCodePrefix": "JB",
+        "lineClass": "trunk",
+        "source": "kanto-preview/generated/kanto-meta.ts"
+      },
+      "official": {
+        "letter": null,
+        "letterSource": null,
+        "letterStatus": "未找到",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kanto:jr-east-hachiko",
+      "operatorId": "sk:operator:jp:jr-east",
+      "names": {
+        "ja": "八高線（八王子〜拝島・地方交通線）",
+        "zh": null
+      },
+      "data": {
+        "color": "#A8A39D",
+        "stationCodePrefix": null,
+        "lineClass": "local_line",
+        "source": "kanto-preview/generated/kanto-meta.ts"
+      },
+      "official": {
+        "letter": null,
+        "letterSource": null,
+        "letterStatus": "未找到",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kanto:jr-east-joban",
+      "operatorId": "sk:operator:jp:jr-east",
+      "names": {
+        "ja": "常磐線（日暮里〜金町・運賃スライス外）",
+        "zh": null
+      },
+      "data": {
+        "color": "#00B261",
+        "stationCodePrefix": "JJ",
+        "lineClass": "trunk",
+        "source": "kanto-preview/generated/kanto-meta.ts"
+      },
+      "official": {
+        "letter": null,
+        "letterSource": null,
+        "letterStatus": "未找到",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kanto:jr-east-tohoku-shinkansen",
+      "operatorId": "sk:operator:jp:jr-east",
+      "names": {
+        "ja": "東北新幹線（JR東日本：東京〜大宮）",
+        "zh": null
+      },
+      "data": {
+        "color": "#008941",
+        "stationCodePrefix": null,
+        "lineClass": "shinkansen",
+        "source": "kanto-preview/generated/kanto-meta.ts"
+      },
+      "official": {
+        "letter": null,
+        "letterSource": null,
+        "letterStatus": "未找到",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kanto:jr-central-tokaido-shinkansen",
+      "operatorId": "sk:operator:jp:jr-central",
+      "names": {
+        "ja": "東海道新幹線（JR東海：東京〜三島）",
+        "zh": null
+      },
+      "data": {
+        "color": "#0066B3",
+        "stationCodePrefix": null,
+        "lineClass": "shinkansen",
+        "source": "kanto-preview/generated/kanto-meta.ts"
+      },
+      "official": {
+        "letter": null,
+        "letterSource": null,
+        "letterStatus": "未找到",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kanto:jr-central-tokaido",
+      "operatorId": "sk:operator:jp:jr-central",
+      "names": {
+        "ja": "東海道本線（JR東海：熱海〜三島・近郊区間外）",
+        "zh": null
+      },
+      "data": {
+        "color": "#F26522",
+        "stationCodePrefix": "CA",
+        "lineClass": "trunk",
+        "source": "kanto-preview/generated/kanto-meta.ts"
+      },
+      "official": {
+        "letter": null,
+        "letterSource": null,
+        "letterStatus": "未找到",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kanto:tokyo-metro-ginza",
+      "operatorId": "sk:operator:jp:tokyo-metro",
+      "names": {
+        "ja": "銀座線",
+        "zh": null
+      },
+      "data": {
+        "color": "#FF9500",
+        "stationCodePrefix": "G",
+        "lineClass": "metro",
+        "source": "kanto-preview/generated/kanto-meta.ts"
+      },
+      "official": {
+        "letter": null,
+        "letterSource": null,
+        "letterStatus": "未找到",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kanto:tokyo-metro-marunouchi",
+      "operatorId": "sk:operator:jp:tokyo-metro",
+      "names": {
+        "ja": "丸ノ内線",
+        "zh": null
+      },
+      "data": {
+        "color": "#F62E36",
+        "stationCodePrefix": "M",
+        "lineClass": "metro",
+        "source": "kanto-preview/generated/kanto-meta.ts"
+      },
+      "official": {
+        "letter": null,
+        "letterSource": null,
+        "letterStatus": "未找到",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kanto:tokyo-metro-hibiya",
+      "operatorId": "sk:operator:jp:tokyo-metro",
+      "names": {
+        "ja": "日比谷線",
+        "zh": null
+      },
+      "data": {
+        "color": "#B5B5AC",
+        "stationCodePrefix": "H",
+        "lineClass": "metro",
+        "source": "kanto-preview/generated/kanto-meta.ts"
+      },
+      "official": {
+        "letter": null,
+        "letterSource": null,
+        "letterStatus": "未找到",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kanto:tokyo-metro-tozai",
+      "operatorId": "sk:operator:jp:tokyo-metro",
+      "names": {
+        "ja": "東西線",
+        "zh": null
+      },
+      "data": {
+        "color": "#009BBF",
+        "stationCodePrefix": "T",
+        "lineClass": "metro",
+        "source": "kanto-preview/generated/kanto-meta.ts"
+      },
+      "official": {
+        "letter": null,
+        "letterSource": null,
+        "letterStatus": "未找到",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kanto:tokyo-metro-chiyoda",
+      "operatorId": "sk:operator:jp:tokyo-metro",
+      "names": {
+        "ja": "千代田線",
+        "zh": null
+      },
+      "data": {
+        "color": "#00BB85",
+        "stationCodePrefix": "C",
+        "lineClass": "metro",
+        "source": "kanto-preview/generated/kanto-meta.ts"
+      },
+      "official": {
+        "letter": null,
+        "letterSource": null,
+        "letterStatus": "未找到",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kanto:tokyo-metro-yurakucho",
+      "operatorId": "sk:operator:jp:tokyo-metro",
+      "names": {
+        "ja": "有楽町線",
+        "zh": null
+      },
+      "data": {
+        "color": "#C1A470",
+        "stationCodePrefix": "Y",
+        "lineClass": "metro",
+        "source": "kanto-preview/generated/kanto-meta.ts"
+      },
+      "official": {
+        "letter": null,
+        "letterSource": null,
+        "letterStatus": "未找到",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kanto:tokyo-metro-hanzomon",
+      "operatorId": "sk:operator:jp:tokyo-metro",
+      "names": {
+        "ja": "半蔵門線",
+        "zh": null
+      },
+      "data": {
+        "color": "#8F76D6",
+        "stationCodePrefix": "Z",
+        "lineClass": "metro",
+        "source": "kanto-preview/generated/kanto-meta.ts"
+      },
+      "official": {
+        "letter": null,
+        "letterSource": null,
+        "letterStatus": "未找到",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kanto:tokyo-metro-namboku",
+      "operatorId": "sk:operator:jp:tokyo-metro",
+      "names": {
+        "ja": "南北線",
+        "zh": null
+      },
+      "data": {
+        "color": "#00AC9B",
+        "stationCodePrefix": "N",
+        "lineClass": "metro",
+        "source": "kanto-preview/generated/kanto-meta.ts"
+      },
+      "official": {
+        "letter": null,
+        "letterSource": null,
+        "letterStatus": "未找到",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kanto:tokyo-metro-fukutoshin",
+      "operatorId": "sk:operator:jp:tokyo-metro",
+      "names": {
+        "ja": "副都心線",
+        "zh": null
+      },
+      "data": {
+        "color": "#9C5E31",
+        "stationCodePrefix": "F",
+        "lineClass": "metro",
+        "source": "kanto-preview/generated/kanto-meta.ts"
+      },
+      "official": {
+        "letter": null,
+        "letterSource": null,
+        "letterStatus": "未找到",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kanto:toei-asakusa",
+      "operatorId": "sk:operator:jp:toei",
+      "names": {
+        "ja": "都営浅草線",
+        "zh": null
+      },
+      "data": {
+        "color": "#E85298",
+        "stationCodePrefix": "A",
+        "lineClass": "metro",
+        "source": "kanto-preview/generated/kanto-meta.ts"
+      },
+      "official": {
+        "letter": null,
+        "letterSource": null,
+        "letterStatus": "未找到",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kanto:toei-mita",
+      "operatorId": "sk:operator:jp:toei",
+      "names": {
+        "ja": "都営三田線",
+        "zh": null
+      },
+      "data": {
+        "color": "#0079C2",
+        "stationCodePrefix": "I",
+        "lineClass": "metro",
+        "source": "kanto-preview/generated/kanto-meta.ts"
+      },
+      "official": {
+        "letter": "I",
+        "letterSource": "docs/mvp-revision-data/references/official-assets.md（第一轮台账，2026-12-04 查阅），都营交通指南 2022（历史图面）",
+        "letterStatus": "已核（历史图）",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kanto:toei-shinjuku",
+      "operatorId": "sk:operator:jp:toei",
+      "names": {
+        "ja": "都営新宿線",
+        "zh": null
+      },
+      "data": {
+        "color": "#6CBB5A",
+        "stationCodePrefix": "S",
+        "lineClass": "metro",
+        "source": "kanto-preview/generated/kanto-meta.ts"
+      },
+      "official": {
+        "letter": "S",
+        "letterSource": "docs/mvp-revision-data/references/official-assets.md（第一轮台账，2026-12-04 查阅），都营交通指南 2022（历史图面）",
+        "letterStatus": "已核（历史图）",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kanto:toei-oedo",
+      "operatorId": "sk:operator:jp:toei",
+      "names": {
+        "ja": "都営大江戸線",
+        "zh": null
+      },
+      "data": {
+        "color": "#B6007A",
+        "stationCodePrefix": "E",
+        "lineClass": "metro",
+        "source": "kanto-preview/generated/kanto-meta.ts"
+      },
+      "official": {
+        "letter": "E",
+        "letterSource": "docs/mvp-revision-data/references/official-assets.md（第一轮台账，2026-12-04 查阅），都营交通指南 2022（历史图面）",
+        "letterStatus": "已核（历史图）",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kanto:odakyu-odawara",
+      "operatorId": "sk:operator:jp:odakyu",
+      "names": {
+        "ja": "小田急小田原線（23区区間）",
+        "zh": null
+      },
+      "data": {
+        "color": "#007ED5",
+        "stationCodePrefix": "OH",
+        "lineClass": "private",
+        "source": "kanto-preview/generated/kanto-meta.ts"
+      },
+      "official": {
+        "letter": null,
+        "letterSource": null,
+        "letterStatus": "未找到",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kanto:keio-keio",
+      "operatorId": "sk:operator:jp:keio",
+      "names": {
+        "ja": "京王線（23区区間）",
+        "zh": null
+      },
+      "data": {
+        "color": "#DD0077",
+        "stationCodePrefix": "KO",
+        "lineClass": "private",
+        "source": "kanto-preview/generated/kanto-meta.ts"
+      },
+      "official": {
+        "letter": null,
+        "letterSource": null,
+        "letterStatus": "未找到",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kanto:keio-inokashira",
+      "operatorId": "sk:operator:jp:keio",
+      "names": {
+        "ja": "京王井の頭線（23区区間）",
+        "zh": null
+      },
+      "data": {
+        "color": "#1D2088",
+        "stationCodePrefix": "IN",
+        "lineClass": "private",
+        "source": "kanto-preview/generated/kanto-meta.ts"
+      },
+      "official": {
+        "letter": null,
+        "letterSource": null,
+        "letterStatus": "未找到",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kanto:seibu-shinjuku",
+      "operatorId": "sk:operator:jp:seibu",
+      "names": {
+        "ja": "西武新宿線（23区区間）",
+        "zh": null
+      },
+      "data": {
+        "color": "#00A6BF",
+        "stationCodePrefix": "SS",
+        "lineClass": "private",
+        "source": "kanto-preview/generated/kanto-meta.ts"
+      },
+      "official": {
+        "letter": null,
+        "letterSource": null,
+        "letterStatus": "未找到",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kanto:seibu-ikebukuro",
+      "operatorId": "sk:operator:jp:seibu",
+      "names": {
+        "ja": "西武池袋線（23区区間）",
+        "zh": null
+      },
+      "data": {
+        "color": "#FF6600",
+        "stationCodePrefix": "SI",
+        "lineClass": "private",
+        "source": "kanto-preview/generated/kanto-meta.ts"
+      },
+      "official": {
+        "letter": null,
+        "letterSource": null,
+        "letterStatus": "未找到",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kanto:tokyu-toyoko",
+      "operatorId": "sk:operator:jp:tokyu",
+      "names": {
+        "ja": "東急東横線（23区区間）",
+        "zh": null
+      },
+      "data": {
+        "color": "#DA0442",
+        "stationCodePrefix": "TY",
+        "lineClass": "private",
+        "source": "kanto-preview/generated/kanto-meta.ts"
+      },
+      "official": {
+        "letter": null,
+        "letterSource": null,
+        "letterStatus": "未找到",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kanto:tokyu-denentoshi",
+      "operatorId": "sk:operator:jp:tokyu",
+      "names": {
+        "ja": "東急田園都市線（23区区間）",
+        "zh": null
+      },
+      "data": {
+        "color": "#20A288",
+        "stationCodePrefix": "DT",
+        "lineClass": "private",
+        "source": "kanto-preview/generated/kanto-meta.ts"
+      },
+      "official": {
+        "letter": null,
+        "letterSource": null,
+        "letterStatus": "未找到",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kanto:keikyu-main",
+      "operatorId": "sk:operator:jp:keikyu",
+      "names": {
+        "ja": "京急本線（23区区間）",
+        "zh": null
+      },
+      "data": {
+        "color": "#E8334A",
+        "stationCodePrefix": "KK",
+        "lineClass": "private",
+        "source": "kanto-preview/generated/kanto-meta.ts"
+      },
+      "official": {
+        "letter": null,
+        "letterSource": null,
+        "letterStatus": "未找到",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kanto:keikyu-airport",
+      "operatorId": "sk:operator:jp:keikyu",
+      "names": {
+        "ja": "京急空港線",
+        "zh": null
+      },
+      "data": {
+        "color": "#E8334A",
+        "stationCodePrefix": "KK",
+        "lineClass": "private",
+        "source": "kanto-preview/generated/kanto-meta.ts"
+      },
+      "official": {
+        "letter": null,
+        "letterSource": null,
+        "letterStatus": "未找到",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kanto:tobu-skytree",
+      "operatorId": "sk:operator:jp:tobu",
+      "names": {
+        "ja": "東武スカイツリーライン（23区区間）",
+        "zh": null
+      },
+      "data": {
+        "color": "#0F6CC3",
+        "stationCodePrefix": "TS",
+        "lineClass": "private",
+        "source": "kanto-preview/generated/kanto-meta.ts"
+      },
+      "official": {
+        "letter": null,
+        "letterSource": null,
+        "letterStatus": "未找到",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kanto:tobu-tojo",
+      "operatorId": "sk:operator:jp:tobu",
+      "names": {
+        "ja": "東武東上線（23区区間）",
+        "zh": null
+      },
+      "data": {
+        "color": "#004098",
+        "stationCodePrefix": "TJ",
+        "lineClass": "private",
+        "source": "kanto-preview/generated/kanto-meta.ts"
+      },
+      "official": {
+        "letter": null,
+        "letterSource": null,
+        "letterStatus": "未找到",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kanto:keisei-main",
+      "operatorId": "sk:operator:jp:keisei",
+      "names": {
+        "ja": "京成本線（23区区間）",
+        "zh": null
+      },
+      "data": {
+        "color": "#005AAA",
+        "stationCodePrefix": "KS",
+        "lineClass": "private",
+        "source": "kanto-preview/generated/kanto-meta.ts"
+      },
+      "official": {
+        "letter": null,
+        "letterSource": null,
+        "letterStatus": "未找到",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    },
+    {
+      "lineId": "sk:line:kanto:keisei-oshiage",
+      "operatorId": "sk:operator:jp:keisei",
+      "names": {
+        "ja": "京成押上線（23区区間）",
+        "zh": null
+      },
+      "data": {
+        "color": "#005AAA",
+        "stationCodePrefix": "KS",
+        "lineClass": "private",
+        "source": "kanto-preview/generated/kanto-meta.ts"
+      },
+      "official": {
+        "letter": null,
+        "letterSource": null,
+        "letterStatus": "未找到",
+        "color": null,
+        "colorStatus": "未找到（官方页面为图片，未取得色号）",
+        "shape": null,
+        "shapeStatus": "未找到（页面无文字规定）",
+        "stationCodeFormat": null,
+        "stationCodeStatus": "未找到"
+      }
+    }
+  ]
+}
