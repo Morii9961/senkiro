@@ -59,3 +59,8 @@
 
 上一节把执行者写成“GPT / Codex 窗口”是总控误判：W4-S1 的执行者就是派单指定的 Claude Opus 5.5 窗口，三个单测文件也是它自己改的，提交照常只署 Claude 行。上一节中关于 GPT 窗口和署名的安排作废。
 **Atlas 全屏（Morii 定为方案 A）**：Atlas 的全屏是地图铺满屏幕、左侧展签栏收起（可再展开），不隐藏地图；Route、Journey、Profile 的全屏仍是整页。
+
+## 打回重做（Morii 指示，总控 2026-12-12）
+
+核查发现本单窗口此前运行的是 Claude Haiku 5.5，与派单指定的 Claude Opus 5.5 不符。Haiku 完成的全部工作作废：提交 6988c82、7967e57、5a5d61a、65761c8，以及工作区里 6 个未提交文件（AppShell、CommandDock、messages、p35v2-layout 用例等）。总控已备份为分支 `backup/p35v2-layout-haiku` 与 `E:\Workteree\SENKIRO-evidence\2026-12-12\w4-s1-haiku\uncommitted.patch`，仅供追溯，不得照搬。
+Morii 已把同一窗口切到 Claude Opus 5.5。执行者将 `feat/p35v2-layout` 重置到 `origin/integration/phase-3.5` 后从零重做，提交只署 Claude Opus 行。产品裁定继续有效：Profile 默认半屏；Atlas 全屏为地图铺满、左栏收起；其他模块全屏为整页。三个单测文件的改动许可，须执行者自行核实确有必要才适用。

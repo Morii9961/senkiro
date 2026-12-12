@@ -2,7 +2,7 @@
   "schema_version": "1.1",
   "project_id": "senkiro.main",
   "project_name": "SENKIRO",
-  "snapshot_at": "2026-12-12T18:30:03+08:00",
+  "snapshot_at": "2026-12-12T18:32:17+08:00",
   "source": {
     "branch": "integration/phase-3.5",
     "base_main_sha": "a1a4eb6",
@@ -648,6 +648,15 @@
       "refs": [
         "docs/dispatch/phase-3.5/round-2/w4-s1-layout.md"
       ]
+    },
+    {
+      "id": "p35_round2_w4s1_redo_opus",
+      "date": "2026-12-12",
+      "by": "morii",
+      "decision": "W4-S1 此前由 Haiku 执行，全部打回，由 Claude Opus 5.5 从零重做。",
+      "refs": [
+        "docs/dispatch/phase-3.5/round-2/w4-s1-layout.md"
+      ]
     }
   ],
   "phase_3_5": {
@@ -919,14 +928,14 @@
         "id": "P3.5-W4-S1",
         "title": "半屏 / 全屏布局统一",
         "status": "released",
-        "executor": "Claude Haiku 5.5（派单为 Opus）",
+        "executor": "Claude Opus 5.5（重做）",
         "brief": "docs/dispatch/phase-3.5/round-2/w4-s1-layout.md",
         "worktree": "E:/Workteree/SENKIRO/p35v2-layout",
         "review": "2026-12-12 放行",
         "state_note": "已派，待开窗",
         "window_state": "in_progress",
-        "last_handback": "65761c8；单测已提交，Atlas 全屏方案 A 改动中，全量 E2E 运行中",
-        "next_step": "E2E 跑完、补截图后直接汇报"
+        "last_handback": "打回：原 Haiku 版本 6988c82…65761c8 作废，已备份",
+        "next_step": "Opus 从集成线重置后从零重做，完成后直接汇报"
       },
       {
         "id": "P3.5-W4-S2",
@@ -1019,6 +1028,6 @@
         "next_step": "无"
       }
     ],
-    "board_updated_at": "2026-12-12T18:30:04+08:00"
+    "board_updated_at": "2026-12-12T18:32:18+08:00"
   }
 }
