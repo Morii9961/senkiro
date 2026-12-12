@@ -2,7 +2,7 @@
   "schema_version": "1.1",
   "project_id": "senkiro.main",
   "project_name": "SENKIRO",
-  "snapshot_at": "2026-12-12T13:11:05+08:00",
+  "snapshot_at": "2026-12-12T13:29:01+08:00",
   "source": {
     "branch": "integration/phase-3.5",
     "base_main_sha": "a1a4eb6",
@@ -31,7 +31,7 @@
     "note": "2026-12-06 Morii 决定由原 Claude 总控窗口继续。验收与退回记录见 docs/dispatch/phase-3.5/README.md 末节。"
   },
   "stage": "phase_3_5_round_2",
-  "summary": "Phase 3.5 第一轮 19 单已发布 main@a489c20。2026-12-12 Morii 提出第二轮 9 条反馈，拆成 W3 调研 4 单、W4 实施 7 单、W5 收官；待 Morii 决定 D1–D5。",
+  "summary": "Phase 3.5 第一轮 19 单已发布 main@a489c20。2026-12-12 第二轮 9 条反馈拆成 W3 调研 4 单、W4 实施 7 单、W5 收官；D1–D5 已按默认做法裁定。",
   "overall_progress": null,
   "milestones": [
     {
@@ -337,28 +337,7 @@
       "result": "尚未写规范和派单。"
     }
   ],
-  "needs_morii": [
-    {
-      "id": "d1_official_symbols",
-      "decision": "D1 官方线路记号与站号：默认按公开规格自绘 SVG，不嵌入官方原图文件。"
-    },
-    {
-      "id": "d2_ticket_boundary",
-      "decision": "D2 仿真车票边界：默认版式贴近真实，保留永久水印，不画条码、二维码、磁条，不用官方商标图形。"
-    },
-    {
-      "id": "d3_blender",
-      "decision": "D3 是否在本机安装 Blender：默认安装，执行者脚本化建模并导出 glb。"
-    },
-    {
-      "id": "d4_national_map",
-      "decision": "D4 全国足迹数据范围：默认全国底图与线形，完成度分母只算关西、关东。"
-    },
-    {
-      "id": "d5_pane_defaults",
-      "decision": "D5 半屏/全屏默认值：默认 Atlas、Route、Journey 半屏，足迹全屏，模式写进 URL。"
-    }
-  ],
+  "needs_morii": [],
   "decisions": [
     {
       "id": "exclusion_reason_i18n",
@@ -614,6 +593,15 @@
       "decision": "第二轮 9 条反馈仍归 Phase 3.5；派单要指定执行模型，纯调研用低档模型，可试用 Codex GPT-6.3 Astra。",
       "refs": [
         "docs/dispatch/mvp-revision/original-round-2.md",
+        "docs/dispatch/phase-3.5/round-2/README.md"
+      ]
+    },
+    {
+      "id": "p35_round2_d1_d5",
+      "date": "2026-12-12",
+      "by": "morii",
+      "decision": "D1–D5 全部按默认做法执行；普通任务用 Claude Opus 5.5 或 Codex Sol，只有特别复杂的（车型 3D）用 Codex GPT-6.3 Astra。",
+      "refs": [
         "docs/dispatch/phase-3.5/round-2/README.md"
       ]
     }
@@ -874,7 +862,7 @@
         "id": "P3.5-W4-S2",
         "title": "Atlas 空栏隐藏、低缩放密度、官方徽标",
         "status": "released",
-        "executor": "Codex GPT-6.3 Astra",
+        "executor": "Codex Sol",
         "brief": "docs/dispatch/phase-3.5/round-2/w4-s2-atlas.md",
         "worktree": "E:/Workteree/SENKIRO/p35v2-atlas",
         "review": "2026-12-12 放行"
@@ -883,7 +871,7 @@
         "id": "P3.5-W4-S3",
         "title": "路线规划与票价一体化",
         "status": "released",
-        "executor": "Codex GPT-6.3 Astra",
+        "executor": "Codex Sol",
         "brief": "docs/dispatch/phase-3.5/round-2/w4-s3-route.md",
         "worktree": "E:/Workteree/SENKIRO/p35v2-route",
         "review": "2026-12-12 放行"
@@ -892,7 +880,7 @@
         "id": "P3.5-W4-S4",
         "title": "乘车录入重做",
         "status": "released",
-        "executor": "Codex GPT-6.3 Astra",
+        "executor": "Claude Opus 5.5",
         "brief": "docs/dispatch/phase-3.5/round-2/w4-s4-entry.md",
         "worktree": "E:/Workteree/SENKIRO/p35v2-entry",
         "review": "2026-12-12 放行"
@@ -901,7 +889,7 @@
         "id": "P3.5-W4-S5",
         "title": "全屏足迹大地图与分层完成度",
         "status": "released",
-        "executor": "Codex GPT-6.3 Astra",
+        "executor": "Codex Sol",
         "brief": "docs/dispatch/phase-3.5/round-2/w4-s5-footprint.md",
         "worktree": "E:/Workteree/SENKIRO/p35v2-footprint",
         "review": "2026-12-12 放行"

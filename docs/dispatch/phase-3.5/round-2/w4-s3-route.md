@@ -2,7 +2,7 @@
 
 | 正式单号 | 对应反馈 | 执行模型 | 工作树 / 分支 |
 |---|---|---|---|
-| P3.5-W4-S3 | 第二轮第 4 条 | Codex GPT-6.3 Astra | `E:\Workteree\SENKIRO\p35v2-route` / `feat/p35v2-route` |
+| P3.5-W4-S3 | 第二轮第 4 条 | Codex Sol | `E:\Workteree\SENKIRO\p35v2-route` / `feat/p35v2-route` |
 
 **来由**　Morii 第一轮就要求票价和路线合并，上一轮只是把“票价计算器”挂到了 Route 页下面，起终点要再填一遍，和 Phase 3 MVP 时方案卡直接带票价的体验不一样。
 
@@ -35,7 +35,7 @@
 ## 独立窗口启动词（总控定稿）
 
 ```text
-你负责 SENKIRO Phase 3.5 第二轮修订单 P3.5-W4-S3「路线规划与票价一体化」，执行模型 Codex GPT-6.3 Astra。在 E:\Workteree\SENKIRO\p35v2-route 打开独立窗口，分支 feat/p35v2-route。请用简体中文。先核对路径、分支、HEAD 与干净状态，记录开工基线，再 pnpm install --frozen-lockfile。若目录不存在，执行 git -C "E:\SENKIRO\worktrees\integration-phase-3.5" worktree add "E:\Workteree\SENKIRO\p35v2-route" feat/p35v2-route 自行挂出。不要在 E:\SENKIRO（main 检出，含 Morii 的未跟踪文件）里写入。集成目标为 integration/phase-3.5。
+你负责 SENKIRO Phase 3.5 第二轮修订单 P3.5-W4-S3「路线规划与票价一体化」，执行模型 Codex Sol。在 E:\Workteree\SENKIRO\p35v2-route 打开独立窗口，分支 feat/p35v2-route。请用简体中文。先核对路径、分支、HEAD 与干净状态，记录开工基线，再 pnpm install --frozen-lockfile。若目录不存在，执行 git -C "E:\SENKIRO\worktrees\integration-phase-3.5" worktree add "E:\Workteree\SENKIRO\p35v2-route" feat/p35v2-route 自行挂出。不要在 E:\SENKIRO（main 检出，含 Morii 的未跟踪文件）里写入。集成目标为 integration/phase-3.5。
 先读集成树 E:\SENKIRO\worktrees\integration-phase-3.5 下 docs/dispatch/phase-3.5/round-2/w4-s3-route.md 全文、同目录 README.md、docs/dispatch/mvp-revision/original-round-2.md（Morii 原话）与 docs/dispatch/HANDOFF_PROTOCOL.md。
 按派单「要做的事」推进，只改 ownedPaths 内的文件；写区外改动、现状与派单不符、需要新增依赖或改契约时，先停下报总控。验收按派单逐条做，命令首跑与复跑分开记录，不放宽超时和断言；涉及界面的改动要在 PowerShell 里实拍并打开每张核看。
 署名：每笔提交正文后空一行，只加 Co-authored-by: Codex <267193182+codex@users.noreply.github.com>，不加其他执行者的行；若实际执行模型与派单不同，按实际执行者署名并在报告写明。提交后用 git log -1 --format=%(trailers) 核对。

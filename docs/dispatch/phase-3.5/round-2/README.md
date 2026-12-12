@@ -31,9 +31,9 @@
 | D4 | 全国足迹地图的数据范围 | 底图和铁道线形覆盖全国；完成度分母只算有站点数据的关西、关东，其他地区先显示为灰色“未收录”，等 Phase 4 补数据 | W4-S5 第二段 |
 | D5 | 半屏和全屏的默认值 | Atlas、Route、Journey 默认半屏，右上角按钮切全屏；足迹大地图默认全屏；模式写进 URL | W4-S1 |
 
-D5 在 W4-S1 开工前定；D1–D4 在对应调研回来后定，不影响先开工的部分。
+**2026-12-12 Morii 裁定：D1–D5 全部按上表默认做法执行。** 各单里写“等裁定 D1–D4”的地方，裁定已定，只需等对应调研回交；总控核读调研后据此发续做启动词。
 
-## 3. 各单一览（执行模型按工作量指定）
+## 3. 各单一览（执行模型按工作量指定：调研用 Haiku，普通任务用 Claude Opus 5.5 或 Codex Sol，只有 3D 这类特别复杂的用 Codex GPT-6.3 Astra）
 
 | 单号 | 内容 | 执行模型 | 工作树 / 分支 | 依赖 |
 |---|---|---|---|---|
@@ -42,10 +42,10 @@ D5 在 W4-S1 开工前定；D1–D4 在对应调研回来后定，不影响先�
 | [P3.5-W3-S3](w3-s3-national.md) | 全国铁道底图与分层区域数据调研 | Claude Haiku 5.5 | `p35v2-national-research` | 无 |
 | [P3.5-W3-S4](w3-s4-models.md) | Blender 建模管线与参考资料调研 | Claude Haiku 5.5 | `p35v2-model-research` | 无 |
 | [P3.5-W4-S1](w4-s1-layout.md) | 半屏 / 全屏布局统一 | Claude Opus 5.5 | `p35v2-layout` | D5 |
-| [P3.5-W4-S2](w4-s2-atlas.md) | Atlas 空栏隐藏、低缩放密度、官方徽标 | Codex GPT-6.3 Astra | `p35v2-atlas` | 第二段等 W3-S1 与 D1 |
-| [P3.5-W4-S3](w4-s3-route.md) | 路线规划与票价一体化 | Codex GPT-6.3 Astra | `p35v2-route` | 无 |
-| [P3.5-W4-S4](w4-s4-entry.md) | 乘车录入重做（起终点 → 候选线路 → 分段） | Codex GPT-6.3 Astra | `p35v2-entry` | 无 |
-| [P3.5-W4-S5](w4-s5-footprint.md) | 全屏足迹大地图与分层完成度 | Codex GPT-6.3 Astra | `p35v2-footprint` | 第二段等 W3-S3 与 D4 |
+| [P3.5-W4-S2](w4-s2-atlas.md) | Atlas 空栏隐藏、低缩放密度、官方徽标 | Codex Sol | `p35v2-atlas` | 第二段等 W3-S1 与 D1 |
+| [P3.5-W4-S3](w4-s3-route.md) | 路线规划与票价一体化 | Codex Sol | `p35v2-route` | 无 |
+| [P3.5-W4-S4](w4-s4-entry.md) | 乘车录入重做（起终点 → 候选线路 → 分段） | Claude Opus 5.5 | `p35v2-entry` | 无 |
+| [P3.5-W4-S5](w4-s5-footprint.md) | 全屏足迹大地图与分层完成度 | Codex Sol | `p35v2-footprint` | 第二段等 W3-S3 与 D4 |
 | [P3.5-W4-S6](w4-s6-tickets.md) | 仿真乘车券与按运营方自动匹配 | Claude Opus 5.5 | `p35v2-tickets` | W3-S2 与 D2 |
 | [P3.5-W4-S7](w4-s7-vehicles.md) | 去掉特征表；Blender 精模 | Codex GPT-6.3 Astra | `p35v2-vehicles` | 第二段等 W3-S4 与 D3 |
 | P3.5-W5 | 全链接线与第二轮验收 | Claude Opus 5.5 | `p35v2-exit` | W4 全部合入，派单届时发布 |
@@ -68,7 +68,7 @@ D5 在 W4-S1 开工前定；D1–D4 在对应调研回来后定，不影响先�
 
 ## 5. 一步一步的流程
 
-1. **第 0 步（现在）**：Morii 确认 D5（布局默认值），其余 D1–D4 可以先按默认做法往下走，调研回来再定。
+1. **第 0 步**：D1–D5 已于 2026-12-12 按默认做法裁定。
 2. **第 1 步：同时开 9 个窗口。**
    - W3 四个调研窗口（Haiku），只写文档，各自 1–2 天内回交。
    - W4-S1、S3、S4 三单直接全程开工。
