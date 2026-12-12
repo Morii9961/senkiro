@@ -20,12 +20,13 @@
 3. 做完第一段停在检查点，提交并回报，等总控按 W3-S1 调研和裁定 D1 发第二段续做词。
 
 **第二段（等 W3-S1 与 D1）**
-4. 在 `packages/ui-kit/src/components/` 新建线路记号组件和站号徽标组件，按 W3-S1 的规格表绘制。
+4. D1 已改为直接使用官方素材（Morii 2026-12-12）：按 W3-S1 的 `official-assets-manifest.json` 下载官方线路记号和站号徽标文件，放进 `apps/web/public/official-symbols/`（每个文件旁记出处，另附一份汇总的 `SOURCES.md`）；在 `packages/ui-kit/src/components/` 新建线路记号组件和站号徽标组件，引用这些官方文件，站号编号按官方样式叠加。
 5. 地图线名标签与条目里的线路列表改用线路记号；条目标题旁显示站号徽标。站号缺失的站不显示徽标，不写“未核实”。
 
 **ownedPaths**
 - `apps/web/src/features/atlas/**`（不含 `journey/**`，那是 W4-S5 的足迹）
 - `packages/ui-kit/src/components/` 下新建的线路记号与站号徽标组件文件（不改现有组件和 token）
+- 第二段：`apps/web/public/official-symbols/**`（官方素材文件与出处）
 - E2E：`exit-gate-1.spec.ts`、`atlas.spec.ts`；新建 `p35v2-atlas.spec.ts`
 - 报告：`docs/dispatch/reports/p35v2-atlas.md`
 

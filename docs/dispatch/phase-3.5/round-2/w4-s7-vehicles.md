@@ -49,3 +49,19 @@
 
 派单原写区漏列了 `apps/web/tests/` 下的单测，补上：本单可改 `apps/web/tests/` 中的 `journey-vehicles/vehicles-catalog.test.tsx`、`mvpr-vehicles/**`。迁移测试时原有行为断言不删，改不了的先报总控。其他单测文件归别的单，需要改先请示。
 
+## 单测批复（总控 2026-12-12）
+
+执行者停在开工检查点（提交 `4cb2989`，只含报告），请示 `apps/web/tests/mvpr-vehicles/vehicles-mvpr.test.tsx` 第 93、147–149 行：它们要求六个车系都有 6 行特征，与删除特征表冲突。这个文件已在本单的“单测写区补充”里，直接批：
+1. 把要求六系各有 6 行特征的断言改为“车型详情里没有外观判别特征表”，这是本单的需求本身，不算放宽。
+2. 第 151–155 行 223 与 225 的快速辨认对照断言保留；对照表从特征表里独立出来，只在 223、225 上显示。
+3. 同文件其他断言不动。
+
+回执说实际模型标识为 GPT-6，无法确认 Astra 子版本：署名照常用 Codex 那一行，报告的 Model Used 写实际看到的标识。
+
+### 原窗口续做启动词（单测批复）
+
+```text
+P3.5-W4-S7 单测请示已批，见集成树 docs/dispatch/phase-3.5/round-2/w4-s7-vehicles.md 末节「单测批复」。apps/web/tests/mvpr-vehicles/** 已划入本单写区：把 vehicles-mvpr.test.tsx 第 93、147–149 行要求六系各有 6 行特征的断言改为“车型详情里没有外观判别特征表”；第 151–155 行 223 与 225 快速辨认对照的断言保留，对照表独立出来只在 223、225 上显示；其他断言不动。
+继续第一段：删掉特征表整节、独立保留对照表，跑单测、根目录 pnpm check / test / build、四配置全量 E2E，PowerShell 实拍车型详情深浅各一张并逐张看过。做完第一段提交并回报，停在检查点，等总控按 W3-S4 调研发第二段续做词（Blender 由另一个会话安装，第二段开工时先 blender --version 核对）。
+署名照常每笔只加 Co-authored-by: Codex <267193182+codex@users.noreply.github.com>，报告 Model Used 写你实际看到的模型标识。合并和推送由总控负责。
+```

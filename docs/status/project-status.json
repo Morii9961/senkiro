@@ -2,7 +2,7 @@
   "schema_version": "1.1",
   "project_id": "senkiro.main",
   "project_name": "SENKIRO",
-  "snapshot_at": "2026-12-12T13:50:26+08:00",
+  "snapshot_at": "2026-12-12T13:53:18+08:00",
   "source": {
     "branch": "integration/phase-3.5",
     "base_main_sha": "a1a4eb6",
@@ -613,6 +613,16 @@
       "refs": [
         "docs/dispatch/phase-3.5/round-2/README.md"
       ]
+    },
+    {
+      "id": "p35_round2_d1_official_assets",
+      "date": "2026-12-12",
+      "by": "morii",
+      "decision": "D1 改为直接使用官方线路记号、站号图标等官方素材（“这里是不存在纠纷的”），不再按规格自绘；每个文件仍记出处。",
+      "refs": [
+        "docs/dispatch/phase-3.5/round-2/w3-s1-symbols.md",
+        "docs/dispatch/phase-3.5/round-2/w4-s2-atlas.md"
+      ]
     }
   ],
   "phase_3_5": {
@@ -830,7 +840,7 @@
         "brief": "docs/dispatch/phase-3.5/round-2/w3-s1-symbols.md",
         "worktree": "E:/Workteree/SENKIRO/p35v2-symbols",
         "review": "2026-12-12 放行",
-        "state_note": "已派，待开窗"
+        "state_note": "首轮回交 f038b8c；D1 改为直接用官方素材，补查改做官方素材下载清单"
       },
       {
         "id": "P3.5-W3-S2",
@@ -930,7 +940,7 @@
         "brief": "docs/dispatch/phase-3.5/round-2/w4-s7-vehicles.md",
         "worktree": "E:/Workteree/SENKIRO/p35v2-vehicles",
         "review": "2026-12-12 放行",
-        "state_note": "已派，第一段可开工；Blender 4.5 LTS 安装中"
+        "state_note": "单测已批复（vehicles-mvpr.test.tsx 改为无特征表），第一段续做；Blender 4.5 LTS 安装中"
       }
     ],
     "launch_prompts": "docs/dispatch/phase-3.5/round-2/启动词合集.md",

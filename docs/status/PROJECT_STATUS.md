@@ -8,7 +8,7 @@
 
 | 第二轮单元 | 内容 | 执行模型 | 状态 |
 | --- | --- | --- | --- |
-| [P3.5-W3-S1](../dispatch/phase-3.5/round-2/w3-s1-symbols.md) | 官方线路记号与站号调研 | Claude Haiku 5.5 | 已派，待开窗 |
+| [P3.5-W3-S1](../dispatch/phase-3.5/round-2/w3-s1-symbols.md) | 官方线路记号与站号调研 | Claude Haiku 5.5 | 首轮回交，改做官方素材清单 |
 | [P3.5-W3-S2](../dispatch/phase-3.5/round-2/w3-s2-tickets.md) | 真实乘车券版式调研 | Claude Haiku 5.5 | 首轮回交，退回补查 |
 | [P3.5-W3-S3](../dispatch/phase-3.5/round-2/w3-s3-national.md) | 全国底图与分层区域调研 | Claude Haiku 5.5 | 已派，待开窗 |
 | [P3.5-W3-S4](../dispatch/phase-3.5/round-2/w3-s4-models.md) | Blender 建模管线调研 | Claude Haiku 5.5 | 已派，待开窗 |
@@ -18,7 +18,7 @@
 | [P3.5-W4-S4](../dispatch/phase-3.5/round-2/w4-s4-entry.md) | 乘车录入重做 | Codex Sol | 写区已批复，续做中 |
 | [P3.5-W4-S5](../dispatch/phase-3.5/round-2/w4-s5-footprint.md) | 全屏足迹大地图 | Claude Opus 5.5 | 已派，第一段可开工 |
 | [P3.5-W4-S6](../dispatch/phase-3.5/round-2/w4-s6-tickets.md) | 仿真乘车券 | Claude Opus 5.5 | 等 W3-S2 调研 |
-| [P3.5-W4-S7](../dispatch/phase-3.5/round-2/w4-s7-vehicles.md) | 去掉特征表；Blender 精模 | Codex GPT-6.3 Astra | 已派，第一段可开工；Blender 4.5 LTS 安装中 |
+| [P3.5-W4-S7](../dispatch/phase-3.5/round-2/w4-s7-vehicles.md) | 去掉特征表；Blender 精模 | Codex GPT-6.3 Astra | 单测已批复，第一段续做；Blender 4.5 LTS 安装中 |
 
 | 单元 | 内容 | 执行者 | 状态 |
 | --- | --- | --- | --- |
