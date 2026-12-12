@@ -5,6 +5,7 @@ import { useAppSearch, useUpdateSearch } from '../../app/hooks.ts';
 import { JOURNEY_WEB } from '../../i18n/journey-web.ts';
 import styles from '../../modules/modules.module.css';
 import { useShellSlots } from '../../slots/slots.tsx';
+import { installFootprintSeed } from '../atlas/journey/footprint-debug.ts';
 import { JourneyWorkspace } from './JourneyWorkspace.tsx';
 import { JOURNEY_MESSAGES } from './journey-messages.ts';
 import type { RideEntryStart } from './ride-entry-composer.tsx';
@@ -17,9 +18,9 @@ import {
 } from './web-journey-session.ts';
 import { useWebJourneyState } from './web-journey-state.ts';
 
-const AtlasJourneyPanel = lazy(() =>
-  import('../atlas/journey/AtlasJourneyPanel.tsx').then(({ AtlasJourneyPanel }) => ({
-    default: AtlasJourneyPanel,
+const FootprintAtlas = lazy(() =>
+  import('../atlas/journey/FootprintAtlas.tsx').then(({ FootprintAtlas }) => ({
+    default: FootprintAtlas,
   })),
 );
 const VehicleGallery = lazy(() =>
@@ -138,6 +139,18 @@ function JourneyDataViews({ session }: { session: WebJourneySession }) {
     }
   };
 
+  // E2E seam (opt-in before load only): seed confirmed rides for the footprint tests.
+  useEffect(
+    () =>
+      installFootprintSeed(access, graph, async () => {
+        const result = await readSnapshot();
+        if (result.ok) {
+          setSnapshot(result.value);
+        }
+      }),
+    [access, graph, readSnapshot],
+  );
+
   useEffect(() => {
     let active = true;
     void readSnapshot().then((result) => {
@@ -190,30 +203,20 @@ function JourneyDataViews({ session }: { session: WebJourneySession }) {
         </p>
       ) : null}
       {view === 'footprint' ? (
-        <>
-          <div className={styles.actions}>
-            {/* The footprint's own context: log a ride on the line it is showing. */}
-            <button
-              type="button"
-              className={styles.button}
-              data-footprint-record=""
-              onClick={() => {
-                setRouteDrafts(null);
-                update({ view: 'record', line });
-              }}
-            >
-              {copy.record}
-            </button>
-          </div>
-          <AtlasJourneyPanel
-            trackGraph={graph}
-            snapshot={snapshot}
-            lang={lang}
-            theme={theme}
-            initialLineId={line ?? null}
-            onLineChange={(selected) => update({ line: selected ?? undefined }, { replace: true })}
-          />
-        </>
+        // P3.5-W4-S5: the footprint opens full screen; its record button logs a ride on
+        // the line it is showing.
+        <FootprintAtlas
+          trackGraph={graph}
+          snapshot={snapshot}
+          lang={lang}
+          theme={theme}
+          initialLineId={line ?? null}
+          onLineChange={(selected) => update({ line: selected ?? undefined }, { replace: true })}
+          onRecord={() => {
+            setRouteDrafts(null);
+            update({ view: 'record', line });
+          }}
+        />
       ) : view === 'vehicles' ? (
         <VehicleGallery
           catalog={ROLLING_STOCK_CATALOG}

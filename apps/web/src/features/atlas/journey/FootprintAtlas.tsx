@@ -1,0 +1,557 @@
+/**
+ * Full-screen footprint (P3.5-W4-S5, Morii round-2 item 6): one large map of Japan that
+ * lights ridden segments by line only, jumps to the country, a region or a prefecture, and
+ * lists completion layered country → region → prefecture. The evidence inspector floats
+ * over the map. Areas without station data show no figures.
+ *
+ * The page opens full screen; the half/full mode switch arrives from W4-S1 and is wired in
+ * W5. Company and municipality lighting stay in `AtlasJourneyPanel` (not shown here).
+ */
+import {
+  type AppTheme,
+  computeJourneyCoverage,
+  type JourneyCoverage,
+  type JourneySnapshot,
+  type Locale,
+  resolveLocalizedName,
+  type SkId,
+  type TrackGraph,
+  type TrackSegment,
+} from '@senkiro/contracts';
+import {
+  kansaiStationMunicipalityCodes,
+  unresolvedKansaiStationMunicipalities,
+} from '@senkiro/data-kansai/municipalities';
+import { formatTemplate } from '@senkiro/ui-kit';
+import { Link } from '@tanstack/react-router';
+import { lazy, Suspense, useEffect, useId, useMemo, useState } from 'react';
+import { type JourneyView, parseWebSearch } from '../../../app/search.ts';
+import { JOURNEY_WEB } from '../../../i18n/journey-web.ts';
+import { AtlasJourneyEvidenceCard } from './AtlasJourneyEvidenceCard.tsx';
+import { computeAtlasLightingState } from './atlas-journey-layers.ts';
+import { ATLAS_JOURNEY_MESSAGES } from './atlas-journey-messages.ts';
+import type { FootprintCameraTarget } from './FootprintMapView.tsx';
+import styles from './footprint.module.css';
+import { FOOTPRINT_MESSAGES } from './footprint-messages.ts';
+import {
+  childScopes,
+  computeFootprintCompletion,
+  type FootprintRegionCatalog,
+  type FootprintRegionId,
+  type FootprintScope,
+  type FootprintScopeId,
+  footprintJumpBounds,
+  getFootprintScope,
+  lineGeometryBounds,
+  makeStationPrefectureResolver,
+  segmentsOnDate,
+} from './footprint-scopes.ts';
+
+const FootprintMapView = lazy(() => import('./FootprintMapView.tsx'));
+
+const kansaiPrefecture = makeStationPrefectureResolver(
+  kansaiStationMunicipalityCodes,
+  unresolvedKansaiStationMunicipalities,
+);
+
+const SECTIONS: readonly {
+  view: JourneyView | undefined;
+  key: 'journey' | 'footprint' | 'museum' | 'vehicles';
+}[] = [
+  { view: undefined, key: 'journey' },
+  { view: 'footprint', key: 'footprint' },
+  { view: 'museum', key: 'museum' },
+  { view: 'vehicles', key: 'vehicles' },
+];
+
+export interface FootprintAtlasProps {
+  /** The Journey catalog (Kansai): the only region rides can be recorded in. */
+  readonly trackGraph: TrackGraph;
+  readonly snapshot: JourneySnapshot;
+  readonly lang: Locale;
+  readonly theme: AppTheme;
+  readonly initialLineId?: SkId<'line'> | null;
+  readonly onLineChange?: (lineId: SkId<'line'> | null) => void;
+  readonly onRecord?: () => void;
+  /** Kanto preview track; loaded on demand by default. */
+  readonly loadKantoGraph?: () => Promise<TrackGraph>;
+}
+
+async function loadKantoPreview(): Promise<TrackGraph> {
+  const { kantoPreviewAtlasBundle } = await import('../../../slots/adapters/atlas-kanto.ts');
+  return kantoPreviewAtlasBundle.trackGraph;
+}
+
+function useNarrow(): boolean {
+  const query = '(max-width: 767px)';
+  const [narrow, setNarrow] = useState(() => window.matchMedia?.(query).matches ?? false);
+  useEffect(() => {
+    const list = window.matchMedia?.(query);
+    if (list === undefined) {
+      return undefined;
+    }
+    const onChange = () => setNarrow(list.matches);
+    list.addEventListener('change', onChange);
+    return () => list.removeEventListener('change', onChange);
+  }, []);
+  return narrow;
+}
+
+function segmentBounds(segment: TrackSegment): [[number, number], [number, number]] {
+  const lons = segment.geometry.map(([lon]) => lon);
+  const lats = segment.geometry.map(([, lat]) => lat);
+  const pad = 0.02;
+  return [
+    [Math.min(...lons) - pad, Math.min(...lats) - pad],
+    [Math.max(...lons) + pad, Math.max(...lats) + pad],
+  ];
+}
+
+export function FootprintAtlas({
+  trackGraph,
+  snapshot,
+  lang,
+  theme,
+  initialLineId = null,
+  onLineChange,
+  onRecord,
+  loadKantoGraph = loadKantoPreview,
+}: FootprintAtlasProps) {
+  const m = FOOTPRINT_MESSAGES[lang];
+  const legacy = ATLAS_JOURNEY_MESSAGES[lang];
+  const nav = JOURNEY_WEB[lang];
+  const titleId = useId();
+  const narrow = useNarrow();
+  const [kanto, setKanto] = useState<TrackGraph | null>(null);
+  const [kantoFailed, setKantoFailed] = useState(false);
+  const [mapStatus, setMapStatus] = useState<'loading' | 'ready' | 'error'>('loading');
+  const [panelOpen, setPanelOpen] = useState(true);
+  const [lineId, setLineId] = useState<SkId<'line'> | null>(initialLineId);
+  const [segmentId, setSegmentId] = useState<SkId<'segment'> | null>(null);
+  const [scopeId, setScopeId] = useState<FootprintScopeId>('japan');
+  const [camera, setCamera] = useState<FootprintCameraTarget>(() => ({
+    key: 0,
+    bounds:
+      (initialLineId === null ? null : lineGeometryBounds(trackGraph.segments, initialLineId)) ??
+      footprintJumpBounds('japan'),
+  }));
+
+  useEffect(() => {
+    let active = true;
+    void loadKantoGraph().then(
+      (graph) => active && setKanto(graph),
+      () => active && setKantoFailed(true),
+    );
+    return () => {
+      active = false;
+    };
+  }, [loadKantoGraph]);
+
+  const litSegmentIds = useMemo(
+    () => new Set<SkId<'segment'>>(snapshot.highlights.segmentIds),
+    [snapshot.highlights.segmentIds],
+  );
+  const catalogDate = snapshot.query.catalogDate;
+
+  const graphs = useMemo(() => {
+    const list: { region: FootprintRegionId; graph: TrackGraph }[] = [
+      { region: 'kansai', graph: trackGraph },
+    ];
+    if (kanto !== null) {
+      list.push({ region: 'kanto', graph: kanto });
+    }
+    return list;
+  }, [trackGraph, kanto]);
+
+  const completion = useMemo(() => {
+    const catalogs: FootprintRegionCatalog[] = [
+      { region: 'kansai', graph: trackGraph, stationPrefecture: kansaiPrefecture },
+    ];
+    if (kanto !== null) {
+      catalogs.push({ region: 'kanto', graph: kanto });
+    }
+    return computeFootprintCompletion(catalogs, litSegmentIds, catalogDate);
+  }, [trackGraph, kanto, litSegmentIds, catalogDate]);
+
+  // Evidence spans both catalogs, so a Kanto segment opens its own (unlit) card.
+  const evidenceGraph = useMemo<TrackGraph>(
+    () =>
+      kanto === null
+        ? trackGraph
+        : {
+            ...trackGraph,
+            segments: [...trackGraph.segments, ...kanto.segments],
+            lines: [...trackGraph.lines, ...kanto.lines],
+            stations: [...trackGraph.stations, ...kanto.stations],
+          },
+    [trackGraph, kanto],
+  );
+  const lighting = useMemo(
+    () => computeAtlasLightingState(evidenceGraph, snapshot, { mode: 'line', lineId }),
+    [evidenceGraph, snapshot, lineId],
+  );
+
+  const allSegments = useMemo(
+    () => graphs.flatMap(({ graph }) => segmentsOnDate(graph.segments, catalogDate)),
+    [graphs, catalogDate],
+  );
+  const lineCoverage = useMemo<JourneyCoverage | null>(
+    () =>
+      lineId === null
+        ? null
+        : computeJourneyCoverage(
+            allSegments.filter((segment) => segment.railLineIds.includes(lineId)),
+            litSegmentIds,
+          ),
+    [lineId, allSegments, litSegmentIds],
+  );
+  const focus =
+    lineId !== null ? lineCoverage : (completion.byScope.get(scopeId)?.coverage ?? null);
+
+  const litSegments = useMemo(() => {
+    const stationName = new Map(
+      evidenceGraph.stations.map((station) => [
+        station.id,
+        resolveLocalizedName(station.names, lang).text,
+      ]),
+    );
+    const lineById = new Map(evidenceGraph.lines.map((line) => [line.id, line]));
+    return evidenceGraph.segments
+      .filter((segment) => litSegmentIds.has(segment.id))
+      .map((segment) => {
+        const line = lineById.get(segment.railLineIds[0] as SkId<'line'>);
+        return {
+          segment,
+          label: `${stationName.get(segment.fromStationId) ?? segment.fromStationId} → ${
+            stationName.get(segment.toStationId) ?? segment.toStationId
+          }`,
+          lineName: line ? resolveLocalizedName(line.names, lang).text : '',
+          color: line?.color ?? '#4f5662',
+        };
+      });
+  }, [evidenceGraph, litSegmentIds, lang]);
+
+  const jumpTo = (id: FootprintScopeId) => {
+    setScopeId(id);
+    // Keep the chosen area's row in view in the panel (it may be far down the list).
+    document
+      .querySelector(`[data-footprint-scope="${id}"]`)
+      ?.scrollIntoView?.({ block: 'nearest' });
+    setCamera((previous) => ({ key: previous.key + 1, bounds: footprintJumpBounds(id) }));
+  };
+  const chooseLine = (next: SkId<'line'> | null) => {
+    setLineId(next);
+    onLineChange?.(next);
+    const bounds = next === null ? null : lineGeometryBounds(allSegments, next);
+    if (bounds !== null) {
+      setCamera((previous) => ({ key: previous.key + 1, bounds }));
+    }
+  };
+  const selectSegment = (id: SkId<'segment'> | null, fly = false) => {
+    setSegmentId(id);
+    const segment = id === null ? undefined : allSegments.find((item) => item.id === id);
+    if (fly && segment !== undefined && segment.geometry.length > 0) {
+      setCamera((previous) => ({ key: previous.key + 1, bounds: segmentBounds(segment) }));
+    }
+  };
+
+  const padding = narrow
+    ? {
+        top: 128,
+        right: 24,
+        bottom: panelOpen ? Math.round(window.innerHeight * 0.48) : 72,
+        left: 24,
+      }
+    : { top: 96, right: 48, bottom: 48, left: panelOpen ? 416 : 48 };
+
+  const figures = (coverage: JourneyCoverage | null) =>
+    coverage === null ? (
+      <span className={styles.muted} data-footprint-figures="none">
+        {m.notCollected}
+      </span>
+    ) : (
+      <span className={styles.figures} data-footprint-figures="">
+        <span>
+          {m.segments} {coverage.riddenSegments} / {coverage.totalSegments}
+        </span>
+        <span>
+          {m.km}{' '}
+          {coverage.knownKmRatio === null
+            ? legacy.noKnownKm
+            : `${coverage.knownRiddenKm.toFixed(1)} / ${coverage.knownTotalKm.toFixed(1)} km`}
+        </span>
+      </span>
+    );
+
+  const scopeRow = (scope: FootprintScope) => {
+    const entry = completion.byScope.get(scope.id);
+    const coverage = entry?.coverage ?? null;
+    const ratio =
+      coverage === null || coverage.totalSegments === 0
+        ? null
+        : coverage.riddenSegments / coverage.totalSegments;
+    return (
+      <button
+        type="button"
+        className={styles.scopeRow}
+        data-footprint-scope={scope.id}
+        data-scope-level={scope.level}
+        aria-pressed={scopeId === scope.id}
+        onClick={() => jumpTo(scope.id)}
+      >
+        <span className={styles.scopeName}>{resolveLocalizedName(scope.names, lang).text}</span>
+        {figures(coverage)}
+        {ratio === null ? null : (
+          <span className={styles.meter} aria-hidden="true">
+            <span style={{ width: `${Math.max(ratio * 100, ratio > 0 ? 1.5 : 0)}%` }} />
+          </span>
+        )}
+      </button>
+    );
+  };
+
+  const regionNotes = (region: FootprintRegionId) => {
+    const entry = completion.byScope.get(region);
+    if (region === 'kanto') {
+      return <p className={styles.note}>{m.kantoNote}</p>;
+    }
+    return (
+      <p className={styles.note}>
+        {m.crossNote}
+        {entry !== undefined && entry.unassignedSegments > 0
+          ? ` ${formatTemplate(m.unassignedNote, { n: String(entry.unassignedSegments) })}`
+          : ''}
+      </p>
+    );
+  };
+
+  const selectedEvidence = segmentId !== null && lighting.segmentEvidence.has(segmentId);
+
+  return (
+    <section
+      className={styles.screen}
+      data-footprint-fullscreen=""
+      data-theme={theme}
+      data-panel={panelOpen ? 'open' : 'closed'}
+      aria-labelledby={titleId}
+    >
+      <div className={styles.mapFrame} data-atlas-journey-map="" data-map-status={mapStatus}>
+        <Suspense fallback={<p className={styles.mapNotice}>{m.loadingMap}</p>}>
+          <FootprintMapView
+            graphs={graphs}
+            litSegmentIds={litSegmentIds}
+            selectedLineId={lineId}
+            selectedSegmentId={segmentId}
+            theme={theme}
+            lang={lang}
+            camera={camera}
+            padding={padding}
+            label={m.mapLabel}
+            onSelectSegment={(id) => selectSegment(id)}
+            onStatus={setMapStatus}
+          />
+        </Suspense>
+        {mapStatus === 'error' ? (
+          <p className={styles.mapNotice} role="alert">
+            {m.mapError}
+          </p>
+        ) : null}
+      </div>
+
+      <header className={styles.bar}>
+        <h2 id={titleId} className={styles.title}>
+          {m.title}
+        </h2>
+        <nav aria-label={nav.sectionsLabel} className={styles.sections}>
+          {SECTIONS.map((section) => (
+            <Link
+              key={section.key}
+              to="/"
+              search={(prev) => parseWebSearch({ ...prev, view: section.view, vehicle: undefined })}
+              className={styles.section}
+              data-footprint-section={section.view ?? 'log'}
+              aria-current={section.view === 'footprint' ? 'page' : undefined}
+            >
+              {nav[section.key]}
+            </Link>
+          ))}
+        </nav>
+        {onRecord === undefined ? null : (
+          <button
+            type="button"
+            className={styles.record}
+            data-footprint-record=""
+            onClick={onRecord}
+          >
+            {nav.record}
+          </button>
+        )}
+      </header>
+
+      <aside className={styles.panel} data-footprint-panel="" aria-label={m.layersHeading}>
+        <button
+          type="button"
+          className={styles.panelToggle}
+          aria-expanded={panelOpen}
+          onClick={() => setPanelOpen((open) => !open)}
+        >
+          {panelOpen ? m.hidePanel : m.showPanel}
+        </button>
+        <div className={styles.panelBody} hidden={!panelOpen}>
+          <fieldset className={styles.jumps}>
+            <legend className={styles.label}>{m.jumpLabel}</legend>
+            {(['japan', 'kansai', 'kanto'] as const).map((id) => (
+              <button
+                key={id}
+                type="button"
+                className={styles.chip}
+                data-footprint-jump={id}
+                aria-pressed={scopeId === id}
+                onClick={() => jumpTo(id)}
+              >
+                {resolveLocalizedName(getFootprintScope(id).names, lang).text}
+              </button>
+            ))}
+          </fieldset>
+
+          <label className={styles.field}>
+            <span className={styles.label}>{legacy.modeLine}</span>
+            <select
+              className={styles.select}
+              aria-label={legacy.modeLine}
+              value={lineId ?? ''}
+              onChange={(event) =>
+                chooseLine(event.target.value ? (event.target.value as SkId<'line'>) : null)
+              }
+            >
+              <option value="">{m.allLines}</option>
+              {graphs.map(({ region, graph }) => (
+                <optgroup
+                  key={region}
+                  label={resolveLocalizedName(getFootprintScope(region).names, lang).text}
+                >
+                  {graph.lines.map((line) => (
+                    <option key={line.id} value={line.id}>
+                      {resolveLocalizedName(line.names, lang).text}
+                    </option>
+                  ))}
+                </optgroup>
+              ))}
+            </select>
+          </label>
+
+          <div className={styles.focus} data-footprint-focus={lineId === null ? 'area' : 'line'}>
+            <span className={styles.label}>{lineId === null ? m.focusArea : m.focusLine}</span>
+            {focus === null ? (
+              <span className={styles.muted} data-footprint-figures="none">
+                {m.notCollected}
+              </span>
+            ) : (
+              <div className={styles.focusStats}>
+                <span className={styles.stat} data-atlas-seg-ratio="">
+                  {m.segments}: {focus.riddenSegments} / {focus.totalSegments}
+                </span>
+                <span className={styles.stat} data-atlas-km-ratio="">
+                  {m.km}:{' '}
+                  {focus.knownKmRatio === null
+                    ? legacy.noKnownKm
+                    : `${focus.knownRiddenKm.toFixed(1)} / ${focus.knownTotalKm.toFixed(1)} km`}
+                </span>
+              </div>
+            )}
+          </div>
+
+          <section className={styles.layers} data-footprint-layers="">
+            <h3 className={styles.heading}>{m.layersHeading}</h3>
+            <ul className={styles.tree}>
+              <li>
+                {scopeRow(getFootprintScope('japan'))}
+                <p className={styles.note}>{m.countryNote}</p>
+                <ul className={styles.tree}>
+                  {childScopes('japan').map((region) => (
+                    <li key={region.id}>
+                      {scopeRow(region)}
+                      {region.id === 'kanto' && kanto === null ? (
+                        <p className={styles.note} role="status">
+                          {kantoFailed ? m.mapError : m.loadingKanto}
+                        </p>
+                      ) : (
+                        regionNotes(region.id as FootprintRegionId)
+                      )}
+                      <ul className={styles.prefectures}>
+                        {childScopes(region.id).map((pref) => (
+                          <li key={pref.id}>{scopeRow(pref)}</li>
+                        ))}
+                      </ul>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            </ul>
+            <p className={styles.note}>{m.extentNote}</p>
+          </section>
+
+          <section className={styles.litList} data-footprint-lit="">
+            <h3 className={styles.heading}>
+              {m.litHeading} ({litSegments.length})
+            </h3>
+            {litSegments.length === 0 ? (
+              <p className={styles.muted}>{m.noRides}</p>
+            ) : (
+              <ul className={styles.litItems}>
+                {litSegments.map(({ segment, label, lineName, color }) => (
+                  <li key={segment.id}>
+                    <button
+                      type="button"
+                      className={styles.litItem}
+                      data-segment-id={segment.id}
+                      data-lit="true"
+                      aria-pressed={segmentId === segment.id}
+                      onClick={() => selectSegment(segment.id, true)}
+                    >
+                      <span className={styles.swatch} style={{ background: color }} />
+                      <span>{label}</span>
+                      <span className={styles.muted}>{lineName}</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        </div>
+      </aside>
+
+      {selectedEvidence ? (
+        <div className={styles.evidence} data-footprint-evidence="">
+          <button
+            type="button"
+            className={styles.close}
+            aria-label={m.closeEvidence}
+            onClick={() => setSegmentId(null)}
+          >
+            ×
+          </button>
+          <AtlasJourneyEvidenceCard
+            trackGraph={evidenceGraph}
+            lighting={lighting}
+            mode="line"
+            lang={lang}
+            selectedSegmentId={segmentId}
+            selectedMunicipalityCode={null}
+          />
+        </div>
+      ) : null}
+
+      <div className={styles.legend} aria-hidden="true">
+        <span>
+          <span className={styles.swatchLit} />
+          {legacy.legendLit}
+        </span>
+        <span>
+          <span className={styles.swatchUnlit} />
+          {legacy.legendUnlit}
+        </span>
+      </div>
+    </section>
+  );
+}
