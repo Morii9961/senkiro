@@ -47,3 +47,17 @@
 
 派单原写区漏列了 `apps/web/tests/` 下的单测，补上：本单可改 `apps/web/tests/` 中的 `route-planner.test.tsx`、`route-results.test.tsx`、`route-client.test.ts`。迁移测试时原有行为断言不删，改不了的先报总控。其他单测文件归别的单，需要改先请示。
 
+## 两问批复（总控 2026-12-12）
+
+执行者在开工基线 `5094a31` 停下请示（报告未提交）。裁定：
+1. **未计价原因的粒度**：按契约现有的五个状态码（`NOT_APPLICABLE`、`MISSING_DATA`、`UNSUPPORTED`、`STALE_RULE`、`ERROR`）各写一段完整的三语说明，讲清原因和用户能做什么。`statusReason` 的自由文本作为次要细节原样附在说明下面，不翻译、不解析。本单不改契约；细分原因码记入后续待办，不在第二轮做。
+2. **旧链接单测**：`apps/web/tests/mvpr-exit/navigation.test.tsx` 归 S1，本单不改。把 `data-legacy-fares` 标记移到统一后承接旧链接的普通运价视图上，让这条单测继续验证旧链接跳转和参数保留、不改一字。若做不到，先停下报总控。
+署名照常只用 Codex 一行。报告的 Model Used 写窗口里实际看到的模型标识，同时请 Morii 在窗口的模型选择处确认是否为 Sol。
+
+### 原窗口续做启动词（两问批复）
+```text
+P3.5-W4-S3 两问已批，见集成树 docs/dispatch/phase-3.5/round-2/w4-s3-route.md 末节「两问批复」。
+1. 未计价原因按契约现有五个状态码各写完整三语说明（原因加用户可做什么），statusReason 自由文本作为次要细节原样附后，不翻译不解析；不改契约。
+2. navigation.test.tsx 归 S1，本单不改；把 data-legacy-fares 标记移到统一后承接旧链接的普通运价视图上，让该单测原样继续验证旧链接跳转和参数保留，做不到先停下报总控。
+署名照常每笔只加 Co-authored-by: Codex <267193182+codex@users.noreply.github.com>。现在从派单「要做的事」第 1 步开始推进，按派单验收全部做完（含四配置全量 E2E 与实拍），提交报告后回交 READY_FOR_MERGE、完整 HEAD、命令及退出码、已测与未测。合并和推送由总控负责。
+```

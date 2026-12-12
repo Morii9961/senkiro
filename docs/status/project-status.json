@@ -2,7 +2,7 @@
   "schema_version": "1.1",
   "project_id": "senkiro.main",
   "project_name": "SENKIRO",
-  "snapshot_at": "2026-12-12T23:10:28+08:00",
+  "snapshot_at": "2026-12-12T23:15:07+08:00",
   "source": {
     "branch": "integration/phase-3.5",
     "base_main_sha": "a1a4eb6",
@@ -946,9 +946,9 @@
         "worktree": "E:/Workteree/SENKIRO/p35v2-atlas",
         "review": "2026-12-12 放行",
         "state_note": "已派，第一段可开工",
-        "window_state": "paused",
+        "window_state": "in_progress",
         "last_handback": "第一段改动中（6 个文件未提交）",
-        "next_step": "Morii 指示暂停，查明 S1 模型问题后再恢复"
+        "next_step": "Morii 指示恢复，完成第一段后直接汇报"
       },
       {
         "id": "P3.5-W4-S3",
@@ -959,9 +959,9 @@
         "worktree": "E:/Workteree/SENKIRO/p35v2-route",
         "review": "2026-12-12 放行",
         "state_note": "已派，待开窗",
-        "window_state": "not_opened",
-        "last_handback": "—",
-        "next_step": "Morii 开窗（第 6 节）"
+        "window_state": "in_progress",
+        "last_handback": "5094a31 BLOCKED 两问：原因粒度、旧链接单测；已批",
+        "next_step": "Morii 贴「两问批复」续做词，并确认窗口为 Sol"
       },
       {
         "id": "P3.5-W4-S4",
@@ -972,9 +972,9 @@
         "worktree": "E:/Workteree/SENKIRO/p35v2-entry",
         "review": "2026-12-12 放行",
         "state_note": "写区已批复（JourneyWorkspace.tsx、tests/mvpr-journey/**），续做中",
-        "window_state": "in_progress",
-        "last_handback": "bfbaca6；E2E 158 全过；第 657 行单测迁移已批",
-        "next_step": "等 Morii 把批复（②）贴给 Codex 窗口，迁移后回交"
+        "window_state": "ready",
+        "last_handback": "c6fa24e READY；pnpm test 复跑 0",
+        "next_step": "总控本地合并 b66138d，check/test/build 与全量 E2E 运行中"
       },
       {
         "id": "P3.5-W4-S5",
@@ -985,9 +985,9 @@
         "worktree": "E:/Workteree/SENKIRO/p35v2-footprint",
         "review": "2026-12-12 放行",
         "state_note": "已派，第一段可开工",
-        "window_state": "in_progress",
-        "last_handback": "7b37115；四项请示已落实，全量 E2E 运行中",
-        "next_step": "E2E 跑完、复跑根检查后直接汇报第一段"
+        "window_state": "ready",
+        "last_handback": "dcad4ce 第一段 READY；E2E 155 全过，实拍 16 张",
+        "next_step": "S4 合入后总控验收合并第一段，再发第二段续做"
       },
       {
         "id": "P3.5-W4-S6",
@@ -998,9 +998,9 @@
         "worktree": "E:/Workteree/SENKIRO/p35v2-tickets",
         "review": "2026-12-12 放行，等 W3-S2 调研与 D2 裁定后开工",
         "state_note": "等 W3-S2 调研",
-        "window_state": "paused",
+        "window_state": "in_progress",
         "last_handback": "c9ddb81；styleId 契约 v1.2 已提交，票面实现中",
-        "next_step": "Morii 指示暂停，查明 S1 模型问题后再恢复"
+        "next_step": "Morii 指示恢复，完成后直接汇报"
       },
       {
         "id": "P3.5-W4-S7",
@@ -1012,8 +1012,8 @@
         "review": "2026-12-12 放行",
         "state_note": "单测已批复，第一段续做；Blender 未装上，待 Morii 手动安装",
         "window_state": "in_progress",
-        "last_handback": "检查点 4cb2989；第一段改动中（4 个文件未提交）",
-        "next_step": "执行者续做第一段（Morii 贴批复启动词）；Blender 5.3.1 已就绪"
+        "last_handback": "c885925 第一段检查点；E2E 153/153，窗口仅见 GPT-6",
+        "next_step": "Morii 确认窗口为 Astra 后贴第二段续做词"
       }
     ],
     "launch_prompts": "docs/dispatch/phase-3.5/round-2/启动词合集.md",
@@ -1028,6 +1028,6 @@
         "next_step": "无"
       }
     ],
-    "board_updated_at": "2026-12-12T23:10:28+08:00"
+    "board_updated_at": "2026-12-12T23:15:07+08:00"
   }
 }

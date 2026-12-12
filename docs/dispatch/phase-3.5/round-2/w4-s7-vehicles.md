@@ -73,3 +73,18 @@ Morii 手动安装了 Blender 5.3.1（非 LTS，比原定 4.5 LTS 新），总�
 ## 第二段要求（总控 2026-12-12，据 W3-S4 调研与裁定）
 
 W3-S4 已合入（`docs/mvp-revision-data/round-2/vehicle-models.md`）。第二段：用本机 Blender 5.3.1 的 bpy 脚本先做京阪 8000 系试点，导出 Draco 压缩的 glb，按需加载，与现有程序化模型并排对比回报；缺官方值的尺寸用二手来源并标“近似”；照片只作参考。Meshopt 用 5.3.1 复核后再决定是否采用。试点通过后再做其余主力车型。
+
+## 第一段验收与第二段开工（总控 2026-12-12）
+
+第一段检查点 `c885925` 收到：特征表、专用样式和三语文案已删，快速辨认对照表只在 223、225 系显示，只迁移了获批的断言；check、test、build 和四配置 E2E 153/153 首跑全过，两张实拍已核看。第一段随整单一起合入，现在不单独合。
+报告写明窗口可见的模型标识是 GPT-6，未能确认 Astra。第二段是 3D 精模，派单指定 GPT-6.3 Astra：Morii 在窗口的模型选择处确认是 Astra 后，再贴下面的续做词。
+
+### 原窗口续做启动词（第二段）
+```text
+P3.5-W4-S7 第一段检查点 c885925 已收，第二段开工，要求见集成树 docs/dispatch/phase-3.5/round-2/w4-s7-vehicles.md 的「Blender 已就绪」「第二段要求」两节和 docs/mvp-revision-data/round-2/vehicle-models.md。
+1. 用 E:\Program Files\Blender Foundation\Blender 5.3\blender.exe（不在 PATH，用完整路径）的 bpy 脚本先做京阪 8000 系试点：导出 Draco 压缩的 glb，按需加载，加载失败时回退到现有程序化模型。
+2. 缺官方值的尺寸用二手来源并在数据里标「近似」；照片只作参考，不入库、不描线。
+3. Meshopt 用 5.3.1 复核后再决定是否采用，结论写进报告。
+4. 新增依赖、改契约或写区外的文件先停下报总控。试点做完先停在检查点，与现有程序化模型并排实拍（深浅、1440×900 与 390×844）、写明 glb 体积和加载耗时后回交，等总控和 Morii 看过再做其余主力车型。
+署名照常每笔只加 Co-authored-by: Codex <267193182+codex@users.noreply.github.com>，报告的 Model Used 写实际看到的模型标识。
+```
