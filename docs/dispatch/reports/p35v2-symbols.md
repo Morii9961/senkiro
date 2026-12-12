@@ -25,9 +25,18 @@
 - 推荐：W4-S2 第二段对所有运营商标志仍用文字；线路记号只在授权结论为「仅参考、署名待批复」或更宽的情况下，才由总控逐家确认后启用。本单未发现任何运营商明确允许使用图形。
 
 **Q4 数据层的两处疑点（只报告，不改代码）。**
-- 关西 `kintetsu-kyoto` 与 `kintetsu-kashihara` 的 `stationCodePrefix` 同为 `B`。
-- 关东预览 `toei-asakusa` 的站号 `A-01` 等存在，但字母 `A` 未在官方页核到。
-- 推荐：W4-S2 映射时以 JSON 的 `official.letterStatus` 为准，未核的一律回退为文字，不在数据层改。
+- 关西 `kintetsu-kyoto` 与 `kintetsu-kashihara` 的 `stationCodePrefix` 同为 `B`。**已更正：** 近铁官方驿站页 `index.html?route=b`（2026-12-12 逐字）的区段标题为「B.京都線・橿原線」，即官方实际编号，数据无误。
+- 关东预览 `toei-asakusa` 的字母 `A`。**未能证实：** 都营官方站页读取返回空正文（JS 渲染）；第三方站与 OSM 一致（A、A01 西馬込），但非官方来源。维持「第三方一致、官方未核」，不据此改数据。
+- 推荐：W4-S2 映射时以 JSON 的 `official.letterStatus` 与 manifest 的 `verified` 为准，未核的回退为文字，不在数据层改。
+
+## 补查：官方素材下载清单（2026-12-12）
+
+- 产出：`docs/mvp-revision-data/round-2/official-assets-manifest.json`，18 家运营商、103 条线路，只记网址。
+- 逐字核实的文件：Commons `Osaka_Metro_Midosuji_line_symbol.svg`（SVG，224×224，268 bytes；来源 Own work，作者 TilmannR，许可证区块未逐字核，摘要称公有领域）。
+- 有线路图标文件页或官方页原文的线路：仅 3 条（御堂筋线，近铁 B 线两条）。其余为「未找到」或「文件名由检索得到、未打开」。
+- JR 西日本的线路记号与站号徽标在同一 PDF（`ubn.pdf`）中，未拆出独立 SVG。
+- 都营官方站页读取失败（空正文），都营站号未能由官方证实。
+- 东京 Metro 与都营的 PDF 只在第一轮台账中记载，本单未能读取。
 
 **Q5 站号：大部分站点无站号，本单不做推测补全。**
 - 关西 `stationCode` 878 个字段中 835 个为 null；关东预览 482 个中 318 个为 null。数据里无序号字段，推不出来。

@@ -1,0 +1,1320 @@
+{
+  "task": "P3.5-W3-S1 补查",
+  "accessDate": "2026-12-12",
+  "scope": "仅记网址，不下载、不入库。字段 null 表示未找到；verified=true 表示已逐字读到文件页或页面原文。",
+  "operators": [
+    {
+      "operatorId": "sk:operator:jp:hankyu",
+      "stationBadge": {
+        "fileUrl": null,
+        "note": "未找到官方线路记号或站号徽标文件 URL。"
+      },
+      "operatorPageUrl": null,
+      "lines": [
+        {
+          "lineId": "sk:line:kansai:hankyu-kyoto",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": null,
+          "format": "未找到",
+          "size": null,
+          "stationBadgeFileUrl": null,
+          "verified": false,
+          "provenance": "未找到官方线路记号或站号徽标文件 URL。"
+        },
+        {
+          "lineId": "sk:line:kansai:hankyu-takarazuka",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": null,
+          "format": "未找到",
+          "size": null,
+          "stationBadgeFileUrl": null,
+          "verified": false,
+          "provenance": "未找到官方线路记号或站号徽标文件 URL。"
+        },
+        {
+          "lineId": "sk:line:kansai:hankyu-kobe",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": null,
+          "format": "未找到",
+          "size": null,
+          "stationBadgeFileUrl": null,
+          "verified": false,
+          "provenance": "未找到官方线路记号或站号徽标文件 URL。"
+        },
+        {
+          "lineId": "sk:line:kansai:hankyu-senri",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": null,
+          "format": "未找到",
+          "size": null,
+          "stationBadgeFileUrl": null,
+          "verified": false,
+          "provenance": "未找到官方线路记号或站号徽标文件 URL。"
+        },
+        {
+          "lineId": "sk:line:kansai:hankyu-arashiyama",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": null,
+          "format": "未找到",
+          "size": null,
+          "stationBadgeFileUrl": null,
+          "verified": false,
+          "provenance": "未找到官方线路记号或站号徽标文件 URL。"
+        },
+        {
+          "lineId": "sk:line:kansai:hankyu-itami",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": null,
+          "format": "未找到",
+          "size": null,
+          "stationBadgeFileUrl": null,
+          "verified": false,
+          "provenance": "未找到官方线路记号或站号徽标文件 URL。"
+        },
+        {
+          "lineId": "sk:line:kansai:hankyu-imazu",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": null,
+          "format": "未找到",
+          "size": null,
+          "stationBadgeFileUrl": null,
+          "verified": false,
+          "provenance": "未找到官方线路记号或站号徽标文件 URL。"
+        },
+        {
+          "lineId": "sk:line:kansai:hankyu-mino",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": null,
+          "format": "未找到",
+          "size": null,
+          "stationBadgeFileUrl": null,
+          "verified": false,
+          "provenance": "未找到官方线路记号或站号徽标文件 URL。"
+        },
+        {
+          "lineId": "sk:line:kansai:hankyu-koyo",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": null,
+          "format": "未找到",
+          "size": null,
+          "stationBadgeFileUrl": null,
+          "verified": false,
+          "provenance": "未找到官方线路记号或站号徽标文件 URL。"
+        },
+        {
+          "lineId": "sk:line:kansai:hankyu-kobe-kosoku",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": null,
+          "format": "未找到",
+          "size": null,
+          "stationBadgeFileUrl": null,
+          "verified": false,
+          "provenance": "未找到官方线路记号或站号徽标文件 URL。"
+        }
+      ]
+    },
+    {
+      "operatorId": "sk:operator:jp:hanshin",
+      "stationBadge": {
+        "fileUrl": null,
+        "note": "未找到官方线路记号或站号徽标文件 URL；Commons 检索结果中的阪神相关 SVG 为道路标识，不适用。"
+      },
+      "operatorPageUrl": null,
+      "lines": [
+        {
+          "lineId": "sk:line:kansai:hanshin-main",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": null,
+          "format": "未找到",
+          "size": null,
+          "stationBadgeFileUrl": null,
+          "verified": false,
+          "provenance": "未找到官方线路记号或站号徽标文件 URL；Commons 检索结果中的阪神相关 SVG 为道路标识，不适用。"
+        },
+        {
+          "lineId": "sk:line:kansai:hanshin-namba",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": null,
+          "format": "未找到",
+          "size": null,
+          "stationBadgeFileUrl": null,
+          "verified": false,
+          "provenance": "未找到官方线路记号或站号徽标文件 URL；Commons 检索结果中的阪神相关 SVG 为道路标识，不适用。"
+        },
+        {
+          "lineId": "sk:line:kansai:hanshin-mukogawa",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": null,
+          "format": "未找到",
+          "size": null,
+          "stationBadgeFileUrl": null,
+          "verified": false,
+          "provenance": "未找到官方线路记号或站号徽标文件 URL；Commons 检索结果中的阪神相关 SVG 为道路标识，不适用。"
+        },
+        {
+          "lineId": "sk:line:kansai:hanshin-kobe-kosoku",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": null,
+          "format": "未找到",
+          "size": null,
+          "stationBadgeFileUrl": null,
+          "verified": false,
+          "provenance": "未找到官方线路记号或站号徽标文件 URL；Commons 检索结果中的阪神相关 SVG 为道路标识，不适用。"
+        }
+      ]
+    },
+    {
+      "operatorId": "sk:operator:jp:jr-central",
+      "stationBadge": {
+        "fileUrl": null,
+        "note": "第一轮台账记载的官方站号路线图（2025.10）。文件内容本单未复读，只记网址。"
+      },
+      "operatorPageUrl": "https://railway.jr-central.co.jp/route-map/_pdf/numbering.pdf",
+      "lines": [
+        {
+          "lineId": "sk:line:kansai:jr-central-tokaido-shinkansen",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": "https://railway.jr-central.co.jp/route-map/_pdf/numbering.pdf",
+          "format": "未找到",
+          "size": null,
+          "stationBadgeFileUrl": null,
+          "verified": false,
+          "provenance": "第一轮台账记载的官方站号路线图（2025.10）。文件内容本单未复读，只记网址。"
+        },
+        {
+          "lineId": "sk:line:kanto:jr-central-tokaido-shinkansen",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": "https://railway.jr-central.co.jp/route-map/_pdf/numbering.pdf",
+          "format": "未找到",
+          "size": null,
+          "stationBadgeFileUrl": null,
+          "verified": false,
+          "provenance": "第一轮台账记载的官方站号路线图（2025.10）。文件内容本单未复读，只记网址。"
+        },
+        {
+          "lineId": "sk:line:kanto:jr-central-tokaido",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": "https://railway.jr-central.co.jp/route-map/_pdf/numbering.pdf",
+          "format": "未找到",
+          "size": null,
+          "stationBadgeFileUrl": null,
+          "verified": false,
+          "provenance": "第一轮台账记载的官方站号路线图（2025.10）。文件内容本单未复读，只记网址。"
+        }
+      ]
+    },
+    {
+      "operatorId": "sk:operator:jp:jr-east",
+      "stationBadge": {
+        "fileUrl": null,
+        "note": "Commons 分类 JR East icons 的镜像列表中未确认山手线 JY 的 SVG 文件名；未找到。"
+      },
+      "operatorPageUrl": null,
+      "lines": [
+        {
+          "lineId": "sk:line:kanto:jr-east-yamanote",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": null,
+          "format": "未找到",
+          "size": null,
+          "stationBadgeFileUrl": null,
+          "verified": false,
+          "provenance": "Commons 分类 JR East icons 的镜像列表中未确认山手线 JY 的 SVG 文件名；未找到。"
+        },
+        {
+          "lineId": "sk:line:kanto:jr-east-tokaido",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": null,
+          "format": "未找到",
+          "size": null,
+          "stationBadgeFileUrl": null,
+          "verified": false,
+          "provenance": "Commons 分类 JR East icons 的镜像列表中未确认山手线 JY 的 SVG 文件名；未找到。"
+        },
+        {
+          "lineId": "sk:line:kanto:jr-east-tokaido-hinkaku",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": null,
+          "format": "未找到",
+          "size": null,
+          "stationBadgeFileUrl": null,
+          "verified": false,
+          "provenance": "Commons 分类 JR East icons 的镜像列表中未确认山手线 JY 的 SVG 文件名；未找到。"
+        },
+        {
+          "lineId": "sk:line:kanto:jr-east-tohoku",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": null,
+          "format": "未找到",
+          "size": null,
+          "stationBadgeFileUrl": null,
+          "verified": false,
+          "provenance": "Commons 分类 JR East icons 的镜像列表中未确认山手线 JY 的 SVG 文件名；未找到。"
+        },
+        {
+          "lineId": "sk:line:kanto:jr-east-tohoku-oku",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": null,
+          "format": "未找到",
+          "size": null,
+          "stationBadgeFileUrl": null,
+          "verified": false,
+          "provenance": "Commons 分类 JR East icons 的镜像列表中未确认山手线 JY 的 SVG 文件名；未找到。"
+        },
+        {
+          "lineId": "sk:line:kanto:jr-east-tohoku-saikyo",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": null,
+          "format": "未找到",
+          "size": null,
+          "stationBadgeFileUrl": null,
+          "verified": false,
+          "provenance": "Commons 分类 JR East icons 的镜像列表中未确认山手线 JY 的 SVG 文件名；未找到。"
+        },
+        {
+          "lineId": "sk:line:kanto:jr-east-akabane",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": null,
+          "format": "未找到",
+          "size": null,
+          "stationBadgeFileUrl": null,
+          "verified": false,
+          "provenance": "Commons 分类 JR East icons 的镜像列表中未确认山手线 JY 的 SVG 文件名；未找到。"
+        },
+        {
+          "lineId": "sk:line:kanto:jr-east-chuo",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": null,
+          "format": "未找到",
+          "size": null,
+          "stationBadgeFileUrl": null,
+          "verified": false,
+          "provenance": "Commons 分类 JR East icons 的镜像列表中未确认山手线 JY 的 SVG 文件名；未找到。"
+        },
+        {
+          "lineId": "sk:line:kanto:jr-east-sobu",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": null,
+          "format": "未找到",
+          "size": null,
+          "stationBadgeFileUrl": null,
+          "verified": false,
+          "provenance": "Commons 分类 JR East icons 的镜像列表中未确认山手线 JY 的 SVG 文件名；未找到。"
+        },
+        {
+          "lineId": "sk:line:kanto:jr-east-hachiko",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": null,
+          "format": "未找到",
+          "size": null,
+          "stationBadgeFileUrl": null,
+          "verified": false,
+          "provenance": "Commons 分类 JR East icons 的镜像列表中未确认山手线 JY 的 SVG 文件名；未找到。"
+        },
+        {
+          "lineId": "sk:line:kanto:jr-east-joban",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": null,
+          "format": "未找到",
+          "size": null,
+          "stationBadgeFileUrl": null,
+          "verified": false,
+          "provenance": "Commons 分类 JR East icons 的镜像列表中未确认山手线 JY 的 SVG 文件名；未找到。"
+        },
+        {
+          "lineId": "sk:line:kanto:jr-east-tohoku-shinkansen",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": null,
+          "format": "未找到",
+          "size": null,
+          "stationBadgeFileUrl": null,
+          "verified": false,
+          "provenance": "Commons 分类 JR East icons 的镜像列表中未确认山手线 JY 的 SVG 文件名；未找到。"
+        }
+      ]
+    },
+    {
+      "operatorId": "sk:operator:jp:jr-west",
+      "stationBadge": {
+        "fileUrl": "https://www.westjr.co.jp/global/en/howto/howtosign/ubn.pdf",
+        "note": "近畿路线记号与站号的官方路线图 PDF（ubn.pdf）。线路记号与站号徽标都在同一 PDF 中（图片形式），未拆出单独文件；大阪站示例为 JR・A・47。"
+      },
+      "operatorPageUrl": "https://www.westjr.co.jp/travel-information/en/train-usage-guide/howto/howtosign/",
+      "lines": [
+        {
+          "lineId": "sk:line:kansai:jr-west-tozai",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": "https://www.westjr.co.jp/travel-information/en/train-usage-guide/howto/howtosign/",
+          "format": "未找到",
+          "size": null,
+          "stationBadgeFileUrl": "https://www.westjr.co.jp/global/en/howto/howtosign/ubn.pdf",
+          "verified": false,
+          "provenance": "近畿路线记号与站号的官方路线图 PDF（ubn.pdf）。线路记号与站号徽标都在同一 PDF 中（图片形式），未拆出单独文件；大阪站示例为 JR・A・47。"
+        },
+        {
+          "lineId": "sk:line:kansai:jr-west-loop",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": "https://www.westjr.co.jp/travel-information/en/train-usage-guide/howto/howtosign/",
+          "format": "未找到",
+          "size": null,
+          "stationBadgeFileUrl": "https://www.westjr.co.jp/global/en/howto/howtosign/ubn.pdf",
+          "verified": false,
+          "provenance": "近畿路线记号与站号的官方路线图 PDF（ubn.pdf）。线路记号与站号徽标都在同一 PDF 中（图片形式），未拆出单独文件；大阪站示例为 JR・A・47。"
+        },
+        {
+          "lineId": "sk:line:kansai:jr-west-kobe",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": "https://www.westjr.co.jp/travel-information/en/train-usage-guide/howto/howtosign/",
+          "format": "未找到",
+          "size": null,
+          "stationBadgeFileUrl": "https://www.westjr.co.jp/global/en/howto/howtosign/ubn.pdf",
+          "verified": false,
+          "provenance": "近畿路线记号与站号的官方路线图 PDF（ubn.pdf）。线路记号与站号徽标都在同一 PDF 中（图片形式），未拆出单独文件；大阪站示例为 JR・A・47。"
+        },
+        {
+          "lineId": "sk:line:kansai:jr-west-kyoto",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": "https://www.westjr.co.jp/travel-information/en/train-usage-guide/howto/howtosign/",
+          "format": "未找到",
+          "size": null,
+          "stationBadgeFileUrl": "https://www.westjr.co.jp/global/en/howto/howtosign/ubn.pdf",
+          "verified": false,
+          "provenance": "近畿路线记号与站号的官方路线图 PDF（ubn.pdf）。线路记号与站号徽标都在同一 PDF 中（图片形式），未拆出单独文件；大阪站示例为 JR・A・47。"
+        },
+        {
+          "lineId": "sk:line:kansai:jr-west-takarazuka",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": "https://www.westjr.co.jp/travel-information/en/train-usage-guide/howto/howtosign/",
+          "format": "未找到",
+          "size": null,
+          "stationBadgeFileUrl": "https://www.westjr.co.jp/global/en/howto/howtosign/ubn.pdf",
+          "verified": false,
+          "provenance": "近畿路线记号与站号的官方路线图 PDF（ubn.pdf）。线路记号与站号徽标都在同一 PDF 中（图片形式），未拆出单独文件；大阪站示例为 JR・A・47。"
+        },
+        {
+          "lineId": "sk:line:kansai:jr-west-yumesaki",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": "https://www.westjr.co.jp/travel-information/en/train-usage-guide/howto/howtosign/",
+          "format": "未找到",
+          "size": null,
+          "stationBadgeFileUrl": "https://www.westjr.co.jp/global/en/howto/howtosign/ubn.pdf",
+          "verified": false,
+          "provenance": "近畿路线记号与站号的官方路线图 PDF（ubn.pdf）。线路记号与站号徽标都在同一 PDF 中（图片形式），未拆出单独文件；大阪站示例为 JR・A・47。"
+        },
+        {
+          "lineId": "sk:line:kansai:jr-west-kansai-airport",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": "https://www.westjr.co.jp/travel-information/en/train-usage-guide/howto/howtosign/",
+          "format": "未找到",
+          "size": null,
+          "stationBadgeFileUrl": "https://www.westjr.co.jp/global/en/howto/howtosign/ubn.pdf",
+          "verified": false,
+          "provenance": "近畿路线记号与站号的官方路线图 PDF（ubn.pdf）。线路记号与站号徽标都在同一 PDF 中（图片形式），未拆出单独文件；大阪站示例为 JR・A・47。"
+        },
+        {
+          "lineId": "sk:line:kansai:jr-west-hanwa",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": "https://www.westjr.co.jp/travel-information/en/train-usage-guide/howto/howtosign/",
+          "format": "未找到",
+          "size": null,
+          "stationBadgeFileUrl": "https://www.westjr.co.jp/global/en/howto/howtosign/ubn.pdf",
+          "verified": false,
+          "provenance": "近畿路线记号与站号的官方路线图 PDF（ubn.pdf）。线路记号与站号徽标都在同一 PDF 中（图片形式），未拆出单独文件；大阪站示例为 JR・A・47。"
+        },
+        {
+          "lineId": "sk:line:kansai:jr-west-yamatoji",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": "https://www.westjr.co.jp/travel-information/en/train-usage-guide/howto/howtosign/",
+          "format": "未找到",
+          "size": null,
+          "stationBadgeFileUrl": "https://www.westjr.co.jp/global/en/howto/howtosign/ubn.pdf",
+          "verified": false,
+          "provenance": "近畿路线记号与站号的官方路线图 PDF（ubn.pdf）。线路记号与站号徽标都在同一 PDF 中（图片形式），未拆出单独文件；大阪站示例为 JR・A・47。"
+        },
+        {
+          "lineId": "sk:line:kansai:jr-west-bantan",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": "https://www.westjr.co.jp/travel-information/en/train-usage-guide/howto/howtosign/",
+          "format": "未找到",
+          "size": null,
+          "stationBadgeFileUrl": "https://www.westjr.co.jp/global/en/howto/howtosign/ubn.pdf",
+          "verified": false,
+          "provenance": "近畿路线记号与站号的官方路线图 PDF（ubn.pdf）。线路记号与站号徽标都在同一 PDF 中（图片形式），未拆出单独文件；大阪站示例为 JR・A・47。"
+        },
+        {
+          "lineId": "sk:line:kansai:jr-west-tokaido-express",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": "https://www.westjr.co.jp/travel-information/en/train-usage-guide/howto/howtosign/",
+          "format": "未找到",
+          "size": null,
+          "stationBadgeFileUrl": "https://www.westjr.co.jp/global/en/howto/howtosign/ubn.pdf",
+          "verified": false,
+          "provenance": "近畿路线记号与站号的官方路线图 PDF（ubn.pdf）。线路记号与站号徽标都在同一 PDF 中（图片形式），未拆出单独文件；大阪站示例为 JR・A・47。"
+        },
+        {
+          "lineId": "sk:line:kansai:jr-west-east",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": "https://www.westjr.co.jp/travel-information/en/train-usage-guide/howto/howtosign/",
+          "format": "未找到",
+          "size": null,
+          "stationBadgeFileUrl": "https://www.westjr.co.jp/global/en/howto/howtosign/ubn.pdf",
+          "verified": false,
+          "provenance": "近畿路线记号与站号的官方路线图 PDF（ubn.pdf）。线路记号与站号徽标都在同一 PDF 中（图片形式），未拆出单独文件；大阪站示例为 JR・A・47。"
+        },
+        {
+          "lineId": "sk:line:kansai:jr-west-biwako",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": "https://www.westjr.co.jp/travel-information/en/train-usage-guide/howto/howtosign/",
+          "format": "未找到",
+          "size": null,
+          "stationBadgeFileUrl": "https://www.westjr.co.jp/global/en/howto/howtosign/ubn.pdf",
+          "verified": false,
+          "provenance": "近畿路线记号与站号的官方路线图 PDF（ubn.pdf）。线路记号与站号徽标都在同一 PDF 中（图片形式），未拆出单独文件；大阪站示例为 JR・A・47。"
+        },
+        {
+          "lineId": "sk:line:kansai:jr-west-sagano",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": "https://www.westjr.co.jp/travel-information/en/train-usage-guide/howto/howtosign/",
+          "format": "未找到",
+          "size": null,
+          "stationBadgeFileUrl": "https://www.westjr.co.jp/global/en/howto/howtosign/ubn.pdf",
+          "verified": false,
+          "provenance": "近畿路线记号与站号的官方路线图 PDF（ubn.pdf）。线路记号与站号徽标都在同一 PDF 中（图片形式），未拆出单独文件；大阪站示例为 JR・A・47。"
+        },
+        {
+          "lineId": "sk:line:kansai:jr-west-nara",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": "https://www.westjr.co.jp/travel-information/en/train-usage-guide/howto/howtosign/",
+          "format": "未找到",
+          "size": null,
+          "stationBadgeFileUrl": "https://www.westjr.co.jp/global/en/howto/howtosign/ubn.pdf",
+          "verified": false,
+          "provenance": "近畿路线记号与站号的官方路线图 PDF（ubn.pdf）。线路记号与站号徽标都在同一 PDF 中（图片形式），未拆出单独文件；大阪站示例为 JR・A・47。"
+        },
+        {
+          "lineId": "sk:line:kansai:jr-west-kosei",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": "https://www.westjr.co.jp/travel-information/en/train-usage-guide/howto/howtosign/",
+          "format": "未找到",
+          "size": null,
+          "stationBadgeFileUrl": "https://www.westjr.co.jp/global/en/howto/howtosign/ubn.pdf",
+          "verified": false,
+          "provenance": "近畿路线记号与站号的官方路线图 PDF（ubn.pdf）。线路记号与站号徽标都在同一 PDF 中（图片形式），未拆出单独文件；大阪站示例为 JR・A・47。"
+        },
+        {
+          "lineId": "sk:line:kansai:jr-west-katamachi",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": "https://www.westjr.co.jp/travel-information/en/train-usage-guide/howto/howtosign/",
+          "format": "未找到",
+          "size": null,
+          "stationBadgeFileUrl": "https://www.westjr.co.jp/global/en/howto/howtosign/ubn.pdf",
+          "verified": false,
+          "provenance": "近畿路线记号与站号的官方路线图 PDF（ubn.pdf）。线路记号与站号徽标都在同一 PDF 中（图片形式），未拆出单独文件；大阪站示例为 JR・A・47。"
+        },
+        {
+          "lineId": "sk:line:kansai:jr-west-sakurai",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": "https://www.westjr.co.jp/travel-information/en/train-usage-guide/howto/howtosign/",
+          "format": "未找到",
+          "size": null,
+          "stationBadgeFileUrl": "https://www.westjr.co.jp/global/en/howto/howtosign/ubn.pdf",
+          "verified": false,
+          "provenance": "近畿路线记号与站号的官方路线图 PDF（ubn.pdf）。线路记号与站号徽标都在同一 PDF 中（图片形式），未拆出单独文件；大阪站示例为 JR・A・47。"
+        },
+        {
+          "lineId": "sk:line:kansai:jr-west-wakayama",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": "https://www.westjr.co.jp/travel-information/en/train-usage-guide/howto/howtosign/",
+          "format": "未找到",
+          "size": null,
+          "stationBadgeFileUrl": "https://www.westjr.co.jp/global/en/howto/howtosign/ubn.pdf",
+          "verified": false,
+          "provenance": "近畿路线记号与站号的官方路线图 PDF（ubn.pdf）。线路记号与站号徽标都在同一 PDF 中（图片形式），未拆出单独文件；大阪站示例为 JR・A・47。"
+        },
+        {
+          "lineId": "sk:line:kansai:jr-west-sanyo-shinkansen",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": "https://www.westjr.co.jp/travel-information/en/train-usage-guide/howto/howtosign/",
+          "format": "未找到",
+          "size": null,
+          "stationBadgeFileUrl": "https://www.westjr.co.jp/global/en/howto/howtosign/ubn.pdf",
+          "verified": false,
+          "provenance": "近畿路线记号与站号的官方路线图 PDF（ubn.pdf）。线路记号与站号徽标都在同一 PDF 中（图片形式），未拆出单独文件；大阪站示例为 JR・A・47。"
+        }
+      ]
+    },
+    {
+      "operatorId": "sk:operator:jp:keihan",
+      "stationBadge": {
+        "fileUrl": null,
+        "note": "官方页为文字站号，未找到线路记号或站号徽标的文件 URL。"
+      },
+      "operatorPageUrl": "https://www.keihan.co.jp/traffic/station/index.html",
+      "lines": [
+        {
+          "lineId": "sk:line:kansai:keihan-main",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": "https://www.keihan.co.jp/traffic/station/index.html",
+          "format": "未找到",
+          "size": null,
+          "stationBadgeFileUrl": null,
+          "verified": false,
+          "provenance": "京阪驿站页为文字站号，未找到线路记号文件。"
+        },
+        {
+          "lineId": "sk:line:kansai:keihan-oto",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": "https://www.keihan.co.jp/traffic/station/index.html",
+          "format": "未找到",
+          "size": null,
+          "stationBadgeFileUrl": null,
+          "verified": false,
+          "provenance": "官方页为文字站号，未找到线路记号或站号徽标的文件 URL。"
+        },
+        {
+          "lineId": "sk:line:kansai:keihan-nakanoshima",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": "https://www.keihan.co.jp/traffic/station/index.html",
+          "format": "未找到",
+          "size": null,
+          "stationBadgeFileUrl": null,
+          "verified": false,
+          "provenance": "官方页为文字站号，未找到线路记号或站号徽标的文件 URL。"
+        },
+        {
+          "lineId": "sk:line:kansai:keihan-uji",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": "https://www.keihan.co.jp/traffic/station/index.html",
+          "format": "未找到",
+          "size": null,
+          "stationBadgeFileUrl": null,
+          "verified": false,
+          "provenance": "官方页为文字站号，未找到线路记号或站号徽标的文件 URL。"
+        },
+        {
+          "lineId": "sk:line:kansai:keihan-katano",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": "https://www.keihan.co.jp/traffic/station/index.html",
+          "format": "未找到",
+          "size": null,
+          "stationBadgeFileUrl": null,
+          "verified": false,
+          "provenance": "官方页为文字站号，未找到线路记号或站号徽标的文件 URL。"
+        },
+        {
+          "lineId": "sk:line:kansai:keihan-keishin",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": "https://www.keihan.co.jp/traffic/station/index.html",
+          "format": "未找到",
+          "size": null,
+          "stationBadgeFileUrl": null,
+          "verified": false,
+          "provenance": "官方页为文字站号，未找到线路记号或站号徽标的文件 URL。"
+        },
+        {
+          "lineId": "sk:line:kansai:keihan-ishiyama-sakamoto",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": "https://www.keihan.co.jp/traffic/station/index.html",
+          "format": "未找到",
+          "size": null,
+          "stationBadgeFileUrl": null,
+          "verified": false,
+          "provenance": "官方页为文字站号，未找到线路记号或站号徽标的文件 URL。"
+        }
+      ]
+    },
+    {
+      "operatorId": "sk:operator:jp:keikyu",
+      "stationBadge": {
+        "fileUrl": null,
+        "note": "未找到"
+      },
+      "operatorPageUrl": null,
+      "lines": [
+        {
+          "lineId": "sk:line:kanto:keikyu-main",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": null,
+          "format": "未找到",
+          "size": null,
+          "stationBadgeFileUrl": null,
+          "verified": false,
+          "provenance": "未找到"
+        },
+        {
+          "lineId": "sk:line:kanto:keikyu-airport",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": null,
+          "format": "未找到",
+          "size": null,
+          "stationBadgeFileUrl": null,
+          "verified": false,
+          "provenance": "未找到"
+        }
+      ]
+    },
+    {
+      "operatorId": "sk:operator:jp:keio",
+      "stationBadge": {
+        "fileUrl": null,
+        "note": "未找到"
+      },
+      "operatorPageUrl": null,
+      "lines": [
+        {
+          "lineId": "sk:line:kanto:keio-keio",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": null,
+          "format": "未找到",
+          "size": null,
+          "stationBadgeFileUrl": null,
+          "verified": false,
+          "provenance": "未找到"
+        },
+        {
+          "lineId": "sk:line:kanto:keio-inokashira",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": null,
+          "format": "未找到",
+          "size": null,
+          "stationBadgeFileUrl": null,
+          "verified": false,
+          "provenance": "未找到"
+        }
+      ]
+    },
+    {
+      "operatorId": "sk:operator:jp:keisei",
+      "stationBadge": {
+        "fileUrl": null,
+        "note": "未找到"
+      },
+      "operatorPageUrl": null,
+      "lines": [
+        {
+          "lineId": "sk:line:kanto:keisei-main",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": null,
+          "format": "未找到",
+          "size": null,
+          "stationBadgeFileUrl": null,
+          "verified": false,
+          "provenance": "未找到"
+        },
+        {
+          "lineId": "sk:line:kanto:keisei-oshiage",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": null,
+          "format": "未找到",
+          "size": null,
+          "stationBadgeFileUrl": null,
+          "verified": false,
+          "provenance": "未找到"
+        }
+      ]
+    },
+    {
+      "operatorId": "sk:operator:jp:kintetsu",
+      "stationBadge": {
+        "fileUrl": null,
+        "note": "官方驿站页按路线分区段（A.難波線・奈良線、B.京都線・橿原線 等），线路图标为页面内 icon_line_*.svg，文件 URL 未取得；站号为纯文字，无独立徽标文件。"
+      },
+      "operatorPageUrl": "https://www.kintetsu.co.jp/station/?route=a",
+      "lines": [
+        {
+          "lineId": "sk:line:kansai:kintetsu-kyoto",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": "https://www.kintetsu.co.jp/station/index.html?route=b",
+          "format": "页面内 icon_line_b.svg（文件 URL 未取得）",
+          "size": null,
+          "stationBadgeFileUrl": null,
+          "verified": true,
+          "provenance": "近铁驿站页 route=b（2026-12-12 逐字）：区段标题“B.京都線・橿原線”，B01 京都至 B42 橿原神宮前。"
+        },
+        {
+          "lineId": "sk:line:kansai:kintetsu-nara",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": "https://www.kintetsu.co.jp/station/?route=a",
+          "format": "页面内 icon_line_a.svg（文件 URL 未取得）",
+          "size": null,
+          "stationBadgeFileUrl": null,
+          "verified": false,
+          "provenance": "近铁驿站页 A.難波線・奈良線 区段（2026-12-12 逐字读到区段标题）。"
+        },
+        {
+          "lineId": "sk:line:kansai:kintetsu-namba",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": "https://www.kintetsu.co.jp/station/?route=a",
+          "format": "同 A 线（icon_line_a.svg，文件 URL 未取得）",
+          "size": null,
+          "stationBadgeFileUrl": null,
+          "verified": false,
+          "provenance": "同 kintetsu-nara：A 区段包含難波線。"
+        },
+        {
+          "lineId": "sk:line:kansai:kintetsu-osaka",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": "https://www.kintetsu.co.jp/station/?route=a",
+          "format": "未找到",
+          "size": null,
+          "stationBadgeFileUrl": null,
+          "verified": false,
+          "provenance": "官方驿站页按路线分区段（A.難波線・奈良線、B.京都線・橿原線 等），线路图标为页面内 icon_line_*.svg，文件 URL 未取得；站号为纯文字，无独立徽标文件。"
+        },
+        {
+          "lineId": "sk:line:kansai:kintetsu-kashihara",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": "https://www.kintetsu.co.jp/station/index.html?route=b",
+          "format": "同 B 线（icon_line_b.svg，文件 URL 未取得）",
+          "size": null,
+          "stationBadgeFileUrl": null,
+          "verified": true,
+          "provenance": "同 kintetsu-kyoto：区段标题“B.京都線・橿原線”。"
+        },
+        {
+          "lineId": "sk:line:kansai:kintetsu-minamiosaka",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": "https://www.kintetsu.co.jp/station/index.html",
+          "format": "未取得",
+          "size": null,
+          "stationBadgeFileUrl": null,
+          "verified": false,
+          "provenance": "区段标题“F.南大阪線”在 route=b 页逐字可见；该线路页未单独打开。"
+        },
+        {
+          "lineId": "sk:line:kansai:kintetsu-keihanna",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": "https://www.kintetsu.co.jp/station/?route=a",
+          "format": "未找到",
+          "size": null,
+          "stationBadgeFileUrl": null,
+          "verified": false,
+          "provenance": "官方驿站页按路线分区段（A.難波線・奈良線、B.京都線・橿原線 等），线路图标为页面内 icon_line_*.svg，文件 URL 未取得；站号为纯文字，无独立徽标文件。"
+        },
+        {
+          "lineId": "sk:line:kansai:kintetsu-ikoma",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": "https://www.kintetsu.co.jp/station/?route=a",
+          "format": "未找到",
+          "size": null,
+          "stationBadgeFileUrl": null,
+          "verified": false,
+          "provenance": "官方驿站页按路线分区段（A.難波線・奈良線、B.京都線・橿原線 等），线路图标为页面内 icon_line_*.svg，文件 URL 未取得；站号为纯文字，无独立徽标文件。"
+        },
+        {
+          "lineId": "sk:line:kansai:kintetsu-tenri",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": "https://www.kintetsu.co.jp/station/?route=a",
+          "format": "未找到",
+          "size": null,
+          "stationBadgeFileUrl": null,
+          "verified": false,
+          "provenance": "官方驿站页按路线分区段（A.難波線・奈良線、B.京都線・橿原線 等），线路图标为页面内 icon_line_*.svg，文件 URL 未取得；站号为纯文字，无独立徽标文件。"
+        },
+        {
+          "lineId": "sk:line:kansai:kintetsu-shigi",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": "https://www.kintetsu.co.jp/station/?route=a",
+          "format": "未找到",
+          "size": null,
+          "stationBadgeFileUrl": null,
+          "verified": false,
+          "provenance": "官方驿站页按路线分区段（A.難波線・奈良線、B.京都線・橿原線 等），线路图标为页面内 icon_line_*.svg，文件 URL 未取得；站号为纯文字，无独立徽标文件。"
+        }
+      ]
+    },
+    {
+      "operatorId": "sk:operator:jp:kyoto-subway",
+      "stationBadge": {
+        "fileUrl": null,
+        "note": "第一轮台账记载的路线图 PDF（2026-03-20 起有效）。本单未复读。"
+      },
+      "operatorPageUrl": "https://www.city.kyoto.lg.jp/kotsu/page/0000019770.html",
+      "lines": [
+        {
+          "lineId": "sk:line:kansai:kyoto-subway-karasuma",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": "https://www.city.kyoto.lg.jp/kotsu/page/0000019770.html",
+          "format": "未找到",
+          "size": null,
+          "stationBadgeFileUrl": null,
+          "verified": false,
+          "provenance": "第一轮台账记载的路线图 PDF（2026-03-20 起有效）。本单未复读。"
+        },
+        {
+          "lineId": "sk:line:kansai:kyoto-subway-tozai",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": "https://www.city.kyoto.lg.jp/kotsu/page/0000019770.html",
+          "format": "未找到",
+          "size": null,
+          "stationBadgeFileUrl": null,
+          "verified": false,
+          "provenance": "第一轮台账记载的路线图 PDF（2026-03-20 起有效）。本单未复读。"
+        }
+      ]
+    },
+    {
+      "operatorId": "sk:operator:jp:odakyu",
+      "stationBadge": {
+        "fileUrl": null,
+        "note": "未找到"
+      },
+      "operatorPageUrl": null,
+      "lines": [
+        {
+          "lineId": "sk:line:kanto:odakyu-odawara",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": null,
+          "format": "未找到",
+          "size": null,
+          "stationBadgeFileUrl": null,
+          "verified": false,
+          "provenance": "未找到"
+        }
+      ]
+    },
+    {
+      "operatorId": "sk:operator:jp:osaka-metro",
+      "stationBadge": {
+        "fileUrl": null,
+        "note": "站号徽标文件未找到；线路记号见线路层级。"
+      },
+      "operatorPageUrl": null,
+      "lines": [
+        {
+          "lineId": "sk:line:kansai:osaka-metro-midosuji",
+          "lineSymbolFileUrl": "https://commons.wikimedia.org/wiki/File:Osaka_Metro_Midosuji_line_symbol.svg",
+          "filePageUrl": "https://commons.wikimedia.org/wiki/File:Osaka_Metro_Midosuji_line_symbol.svg",
+          "pageUrl": null,
+          "format": "SVG",
+          "size": "名义 224×224 px，268 bytes",
+          "stationBadgeFileUrl": null,
+          "verified": true,
+          "provenance": "Commons 文件页（2026-12-12 读取），来源 Own work，作者 TilmannR，2018-08-19 上传，由 PNG 矢量化。许可证：摘要称为 Public domain，许可证区块未逐字核对。"
+        },
+        {
+          "lineId": "sk:line:kansai:osaka-metro-tanimachi",
+          "lineSymbolFileUrl": "https://commons.wikimedia.org/wiki/File:Osaka_Metro_Tanimachi_line_symbol.svg",
+          "filePageUrl": "https://commons.wikimedia.org/wiki/File:Osaka_Metro_Tanimachi_line_symbol.svg",
+          "pageUrl": null,
+          "format": "SVG",
+          "size": "未核",
+          "stationBadgeFileUrl": null,
+          "verified": false,
+          "provenance": "检索结果给出的文件名（镜像站）；Commons 规范地址按文件名推定，未打开。"
+        },
+        {
+          "lineId": "sk:line:kansai:osaka-metro-yotsubashi",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": null,
+          "format": "未找到",
+          "size": null,
+          "stationBadgeFileUrl": null,
+          "verified": false,
+          "provenance": "站号徽标文件未找到；线路记号见线路层级。"
+        },
+        {
+          "lineId": "sk:line:kansai:osaka-metro-chuo",
+          "lineSymbolFileUrl": "https://commons.wikimedia.org/wiki/File:Osaka_Metro_Chuo_line_symbol.svg",
+          "filePageUrl": "https://commons.wikimedia.org/wiki/File:Osaka_Metro_Chuo_line_symbol.svg",
+          "pageUrl": null,
+          "format": "SVG",
+          "size": "未核",
+          "stationBadgeFileUrl": null,
+          "verified": false,
+          "provenance": "检索结果给出的文件名；地址按文件名推定，未打开。"
+        },
+        {
+          "lineId": "sk:line:kansai:osaka-metro-sennichimae",
+          "lineSymbolFileUrl": "https://commons.wikimedia.org/wiki/File:Osaka_Metro_Sennichimae_line_symbol.svg",
+          "filePageUrl": "https://commons.wikimedia.org/wiki/File:Osaka_Metro_Sennichimae_line_symbol.svg",
+          "pageUrl": null,
+          "format": "SVG",
+          "size": "未核",
+          "stationBadgeFileUrl": null,
+          "verified": false,
+          "provenance": "检索结果给出的文件名；地址按文件名推定，未打开。"
+        },
+        {
+          "lineId": "sk:line:kansai:osaka-metro-sakaisuji",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": null,
+          "format": "未找到",
+          "size": null,
+          "stationBadgeFileUrl": null,
+          "verified": false,
+          "provenance": "站号徽标文件未找到；线路记号见线路层级。"
+        },
+        {
+          "lineId": "sk:line:kansai:osaka-metro-nagahori-tsurumiryokuchi",
+          "lineSymbolFileUrl": "https://commons.wikimedia.org/wiki/File:Osaka_Metro_Nagahori_Tsurumi-ryokuchi_line_symbol.svg",
+          "filePageUrl": "https://commons.wikimedia.org/wiki/File:Osaka_Metro_Nagahori_Tsurumi-ryokuchi_line_symbol.svg",
+          "pageUrl": null,
+          "format": "SVG",
+          "size": "未核",
+          "stationBadgeFileUrl": null,
+          "verified": false,
+          "provenance": "检索结果给出的文件名；地址按文件名推定，未打开。"
+        },
+        {
+          "lineId": "sk:line:kansai:osaka-metro-imazatosuji",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": null,
+          "format": "未找到",
+          "size": null,
+          "stationBadgeFileUrl": null,
+          "verified": false,
+          "provenance": "站号徽标文件未找到；线路记号见线路层级。"
+        },
+        {
+          "lineId": "sk:line:kansai:osaka-metro-nanko-port-town",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": null,
+          "format": "未找到",
+          "size": null,
+          "stationBadgeFileUrl": null,
+          "verified": false,
+          "provenance": "站号徽标文件未找到；线路记号见线路层级。"
+        }
+      ]
+    },
+    {
+      "operatorId": "sk:operator:jp:seibu",
+      "stationBadge": {
+        "fileUrl": null,
+        "note": "未找到"
+      },
+      "operatorPageUrl": null,
+      "lines": [
+        {
+          "lineId": "sk:line:kanto:seibu-shinjuku",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": null,
+          "format": "未找到",
+          "size": null,
+          "stationBadgeFileUrl": null,
+          "verified": false,
+          "provenance": "未找到"
+        },
+        {
+          "lineId": "sk:line:kanto:seibu-ikebukuro",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": null,
+          "format": "未找到",
+          "size": null,
+          "stationBadgeFileUrl": null,
+          "verified": false,
+          "provenance": "未找到"
+        }
+      ]
+    },
+    {
+      "operatorId": "sk:operator:jp:tobu",
+      "stationBadge": {
+        "fileUrl": null,
+        "note": "未找到"
+      },
+      "operatorPageUrl": null,
+      "lines": [
+        {
+          "lineId": "sk:line:kanto:tobu-skytree",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": null,
+          "format": "未找到",
+          "size": null,
+          "stationBadgeFileUrl": null,
+          "verified": false,
+          "provenance": "未找到"
+        },
+        {
+          "lineId": "sk:line:kanto:tobu-tojo",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": null,
+          "format": "未找到",
+          "size": null,
+          "stationBadgeFileUrl": null,
+          "verified": false,
+          "provenance": "未找到"
+        }
+      ]
+    },
+    {
+      "operatorId": "sk:operator:jp:toei",
+      "stationBadge": {
+        "fileUrl": null,
+        "note": "第一轮记载的 2022 都营交通指南（历史图）。路线图与照片需申请，不能作为可下载素材。本单官方站页读取失败。"
+      },
+      "operatorPageUrl": "https://www.kotsu.metro.tokyo.jp/toei-guide/guide2022/original.pdf",
+      "lines": [
+        {
+          "lineId": "sk:line:kanto:toei-asakusa",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": "https://www.kotsu.metro.tokyo.jp/sp/subway/stations/",
+          "format": "未找到",
+          "size": null,
+          "stationBadgeFileUrl": null,
+          "verified": false,
+          "provenance": "官方站页读取失败（页面 JS 渲染，正文为空）；Commons 未检到。"
+        },
+        {
+          "lineId": "sk:line:kanto:toei-mita",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": "https://www.kotsu.metro.tokyo.jp/toei-guide/guide2022/original.pdf",
+          "format": "未找到",
+          "size": null,
+          "stationBadgeFileUrl": null,
+          "verified": false,
+          "provenance": "第一轮记载的 2022 都营交通指南（历史图）。路线图与照片需申请，不能作为可下载素材。本单官方站页读取失败。"
+        },
+        {
+          "lineId": "sk:line:kanto:toei-shinjuku",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": "https://www.kotsu.metro.tokyo.jp/toei-guide/guide2022/original.pdf",
+          "format": "未找到",
+          "size": null,
+          "stationBadgeFileUrl": null,
+          "verified": false,
+          "provenance": "第一轮记载的 2022 都营交通指南（历史图）。路线图与照片需申请，不能作为可下载素材。本单官方站页读取失败。"
+        },
+        {
+          "lineId": "sk:line:kanto:toei-oedo",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": "https://www.kotsu.metro.tokyo.jp/toei-guide/guide2022/original.pdf",
+          "format": "未找到",
+          "size": null,
+          "stationBadgeFileUrl": null,
+          "verified": false,
+          "provenance": "第一轮记载的 2022 都营交通指南（历史图）。路线图与照片需申请，不能作为可下载素材。本单官方站页读取失败。"
+        }
+      ]
+    },
+    {
+      "operatorId": "sk:operator:jp:tokyo-metro",
+      "stationBadge": {
+        "fileUrl": null,
+        "note": "第一轮记载的 2020 站号图 PDF 二进制请求返回 HTTP 403，不计为可用文件。东京 Metro 条款未读到。"
+      },
+      "operatorPageUrl": "https://www.tokyometro.jp/lang_en/station/202006_number_en.pdf",
+      "lines": [
+        {
+          "lineId": "sk:line:kanto:tokyo-metro-ginza",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": "https://www.tokyometro.jp/lang_en/station/202006_number_en.pdf",
+          "format": "未找到",
+          "size": null,
+          "stationBadgeFileUrl": null,
+          "verified": false,
+          "provenance": "第一轮记载的 2020 站号图 PDF 二进制请求返回 HTTP 403，不计为可用文件。东京 Metro 条款未读到。"
+        },
+        {
+          "lineId": "sk:line:kanto:tokyo-metro-marunouchi",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": "https://www.tokyometro.jp/lang_en/station/202006_number_en.pdf",
+          "format": "未找到",
+          "size": null,
+          "stationBadgeFileUrl": null,
+          "verified": false,
+          "provenance": "第一轮记载的 2020 站号图 PDF 二进制请求返回 HTTP 403，不计为可用文件。东京 Metro 条款未读到。"
+        },
+        {
+          "lineId": "sk:line:kanto:tokyo-metro-hibiya",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": "https://www.tokyometro.jp/lang_en/station/202006_number_en.pdf",
+          "format": "未找到",
+          "size": null,
+          "stationBadgeFileUrl": null,
+          "verified": false,
+          "provenance": "第一轮记载的 2020 站号图 PDF 二进制请求返回 HTTP 403，不计为可用文件。东京 Metro 条款未读到。"
+        },
+        {
+          "lineId": "sk:line:kanto:tokyo-metro-tozai",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": "https://www.tokyometro.jp/lang_en/station/202006_number_en.pdf",
+          "format": "未找到",
+          "size": null,
+          "stationBadgeFileUrl": null,
+          "verified": false,
+          "provenance": "第一轮记载的 2020 站号图 PDF 二进制请求返回 HTTP 403，不计为可用文件。东京 Metro 条款未读到。"
+        },
+        {
+          "lineId": "sk:line:kanto:tokyo-metro-chiyoda",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": "https://www.tokyometro.jp/lang_en/station/202006_number_en.pdf",
+          "format": "未找到",
+          "size": null,
+          "stationBadgeFileUrl": null,
+          "verified": false,
+          "provenance": "第一轮记载的 2020 站号图 PDF 二进制请求返回 HTTP 403，不计为可用文件。东京 Metro 条款未读到。"
+        },
+        {
+          "lineId": "sk:line:kanto:tokyo-metro-yurakucho",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": "https://www.tokyometro.jp/lang_en/station/202006_number_en.pdf",
+          "format": "未找到",
+          "size": null,
+          "stationBadgeFileUrl": null,
+          "verified": false,
+          "provenance": "第一轮记载的 2020 站号图 PDF 二进制请求返回 HTTP 403，不计为可用文件。东京 Metro 条款未读到。"
+        },
+        {
+          "lineId": "sk:line:kanto:tokyo-metro-hanzomon",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": "https://www.tokyometro.jp/lang_en/station/202006_number_en.pdf",
+          "format": "未找到",
+          "size": null,
+          "stationBadgeFileUrl": null,
+          "verified": false,
+          "provenance": "第一轮记载的 2020 站号图 PDF 二进制请求返回 HTTP 403，不计为可用文件。东京 Metro 条款未读到。"
+        },
+        {
+          "lineId": "sk:line:kanto:tokyo-metro-namboku",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": "https://www.tokyometro.jp/lang_en/station/202006_number_en.pdf",
+          "format": "未找到",
+          "size": null,
+          "stationBadgeFileUrl": null,
+          "verified": false,
+          "provenance": "第一轮记载的 2020 站号图 PDF 二进制请求返回 HTTP 403，不计为可用文件。东京 Metro 条款未读到。"
+        },
+        {
+          "lineId": "sk:line:kanto:tokyo-metro-fukutoshin",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": "https://www.tokyometro.jp/lang_en/station/202006_number_en.pdf",
+          "format": "未找到",
+          "size": null,
+          "stationBadgeFileUrl": null,
+          "verified": false,
+          "provenance": "第一轮记载的 2020 站号图 PDF 二进制请求返回 HTTP 403，不计为可用文件。东京 Metro 条款未读到。"
+        }
+      ]
+    },
+    {
+      "operatorId": "sk:operator:jp:tokyu",
+      "stationBadge": {
+        "fileUrl": null,
+        "note": "未找到"
+      },
+      "operatorPageUrl": null,
+      "lines": [
+        {
+          "lineId": "sk:line:kanto:tokyu-toyoko",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": null,
+          "format": "未找到",
+          "size": null,
+          "stationBadgeFileUrl": null,
+          "verified": false,
+          "provenance": "未找到"
+        },
+        {
+          "lineId": "sk:line:kanto:tokyu-denentoshi",
+          "lineSymbolFileUrl": null,
+          "filePageUrl": null,
+          "pageUrl": null,
+          "format": "未找到",
+          "size": null,
+          "stationBadgeFileUrl": null,
+          "verified": false,
+          "provenance": "未找到"
+        }
+      ]
+    }
+  ]
+}
