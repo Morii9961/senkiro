@@ -80,4 +80,4 @@ N02-25 复用 W3-S3 已下载的 zip，N03-2026 的 47 个分县包由 Morii 同
 
 ## 第一段验收：合入（总控 2026-12-12）
 
-检查点 `dcad4ce`（Opus 窗口，7 笔提交只署 Opus）。核对：改动全在写区和第一段批复内，包括 `bundle.spec.ts` 的正向对照（原因是两张地图共用 vendor 分块）、`exit-gate-3.spec.ts` 删去的两行和随之不用的导入，以及重新生成的字体子集。与已合入的 W4-S4 无冲突，`exit-gate-3.spec.ts` 自动合并；S4 的新文案没有造成缺字。合并后根目录 install、check、test（Web ）、build 退出 0；`vite build` 后四配置全量 E2E 首跑 160/160。第二段在同一分支继续。
+检查点 `dcad4ce`（Opus 窗口，7 笔提交只署 Opus）。核对：改动全在写区和第一段批复内，包括 `bundle.spec.ts` 的正向对照（原因是两张地图共用 vendor 分块）、`exit-gate-3.spec.ts` 删去的两行和随之不用的导入，以及重新生成的字体子集。与已合入的 W4-S4 无冲突，`exit-gate-3.spec.ts` 自动合并；S4 的新文案没有造成缺字。合并后根目录 install、check、test（Web 262 条）、build 退出 0；`vite build` 后四配置全量 E2E 首跑 160/160。第二段在同一分支继续。
