@@ -25,10 +25,10 @@
 
 | 编号 | 事项 | 默认做法 | 影响 |
 |---|---|---|---|
-| D1 | 官方线路记号和站号徽标怎么用 | 按各公司公开的规格（字母、颜色、形状）用 SVG 自己绘制，不嵌入官方原图文件；公司标志仍用文字。东京 Metro 有官方商标下载页，但要先同意条款，第一轮调研没有下载 | W4-S2 第二段 |
+| D1 | 官方线路记号和站号徽标怎么用 | **2026-12-12 Morii 改为直接使用官方素材**（“这里是不存在纠纷的”）：W3-S1 做官方文件下载清单，W4-S2 第二段下载入库并记出处。原默认的“按规格自绘”作废 | W4-S2 第二段 |
 | D2 | 仿真车票做到什么程度 | 版式、字段、字体气质、地纹、配色尽量贴近真实乘车券；保留“SAMPLE · 記念用 · 乗車不可”永久水印，不画条码、二维码、磁条，不用官方商标图形 | W4-S6 |
 | D3 | 是否在本机安装 Blender | 安装 Blender（免费开源）。由执行者写 Python 脚本建模并导出 glb，模型可复现；平时构建不依赖 Blender | W4-S7 第二段 |
-| D4 | 全国足迹地图的数据范围 | 底图和铁道线形覆盖全国；完成度分母只算有站点数据的关西、关东，其他地区先显示为灰色“未收录”，等 Phase 4 补数据 | W4-S5 第二段 |
+| D4 | 全国足迹地图的数据范围 | 底图和铁道线形覆盖全国；完成度分母只算有站点数据的关西、关东，其他地区先显示为灰色“未收录”，等 Phase 4 补数据 | W4-S5 第二段（W3-S3 已合入，Q1–Q5 已裁定：全国底图 N02-25 加 N03-2026 都道府县，新建 `packages/data-japan`，上限 25 MiB，常见八地方） |
 | D5 | 半屏和全屏的默认值 | Atlas、Route、Journey 默认半屏，右上角按钮切全屏；足迹大地图默认全屏；模式写进 URL | W4-S1 |
 
 **2026-12-12 Morii 裁定：D1–D5 全部按上表默认做法执行。** 各单里写“等裁定 D1–D4”的地方，裁定已定，只需等对应调研回交；总控核读调研后据此发续做启动词。
@@ -63,6 +63,8 @@
 | S5 足迹 | `apps/web/src/features/atlas/journey/**`、`apps/web/src/features/journey/WebJourneyViews.tsx`、新建全国底图数据包（第二段） | 无（新建自己的用例） |
 | S6 纪念票 | `packages/ticket-museum/**`、`apps/web/src/features/tickets-museum/**`；契约与本地库改动先请示（同 F1 的做法） | `exit-gate-3-data.spec.ts`、`museum-face.spec.ts` |
 | S7 车型 | `packages/rolling-stock/**`、`apps/web/src/features/vehicles/**`、模型资产目录 | 无 |
+
+**单测（`apps/web/tests/`，2026-12-12 补充）**：S1 `shell`、`search`、`mvpr-exit/navigation`、`mvpr-map/atlas-camera`、`phase0-followups`、`slots-integration`、`e2e-console-errors`；S2 `atlas*`、`tiles-plugin`；S3 `route-*`；S4 `mvpr-journey/**`、`mvpr-exit/ride-entry-wiring`、`ride-draft`；S5 `journey-vehicles/{atlas-journey,journey-flow}`；S6 `tickets-museum/**`；S7 `journey-vehicles/vehicles-catalog`、`mvpr-vehicles/**`。各包自己的 `packages/*/tests` 随包归属。
 
 各单新增的 E2E 一律新建文件 `apps/web/tests/e2e/p35v2-<单名>.spec.ts`。`bundle.spec.ts` 归 W5；包体超预算时先请示。写区外的改动一律先停下请示。
 

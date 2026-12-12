@@ -42,3 +42,26 @@
 署名：每笔提交正文后空一行，只加 Co-authored-by: Codex <267193182+codex@users.noreply.github.com>，不加其他执行者的行；若实际执行模型与派单不同，按实际执行者署名并在报告写明。提交后用 git log -1 --format=%(trailers) 核对。
 五小时额度近 95% 时停在干净提交点并写 PAUSED_QUOTA。完成后提交 docs/dispatch/reports/p35v2-entry.md，标题及回执标注 P3.5-W4-S4，回交 READY_FOR_MERGE、完整 HEAD、命令及退出码、已测与未测。合并和推送由总控负责。
 ```
+
+## 写区批复（总控 2026-12-12）
+
+执行者在开工基线 `5094a31` 停下请示（阻塞报告提交 `b564d0a`，只含报告）。两处都批：
+1. **`apps/web/src/features/journey/JourneyWorkspace.tsx`**：只改 Route 草稿和站条目预填的走向，把现在送进旧审核器的 Route 分段接到新流程第 3 步，把只有上车站的预填接到第 1 步。工作区其他行为（编辑已有记录、保存、取消、错误提示）不动。这个文件不归其他单。
+2. **`apps/web/tests/mvpr-journey/**`**：派单漏写了录入相关的单测写区，现在补上。迁移这些测试的交互，去掉对“线路或服务”第一步的操作，原有的行为断言（保存结果、跨日、往返、车型等）一条不删，改不了的先报总控。
+
+`WebJourneyViews.tsx` 仍归 W4-S5，需要改再请示。回执里说当前会话标识为 Codex GPT-6、Sol 档未能核验：署名照常用 Codex 那一行，报告的 Model Used 写实际看到的标识。
+
+### 原窗口续做启动词（写区批复）
+
+```text
+P3.5-W4-S4 写区请示已批，见集成树 docs/dispatch/phase-3.5/round-2/w4-s4-entry.md 末节「写区批复」。
+1. JourneyWorkspace.tsx 可改，但只改草稿与预填的走向：Route 分段接到新流程第 3 步，只有上车站的预填接到第 1 步；编辑、保存、取消、错误提示等其他行为不动。
+2. 写区补上 apps/web/tests/mvpr-journey/**：迁移交互、去掉对「线路或服务」第一步的操作，原有行为断言一条不删，改不了先报总控。
+WebJourneyViews.tsx 仍归 W4-S5，需要改先请示。署名照常每笔只加 Co-authored-by: Codex <267193182+codex@users.noreply.github.com>，报告 Model Used 写你实际看到的模型标识。
+现在从派单「要做的事」第 1 步开始推进，按派单验收全部做完（含四配置全量 E2E 与实拍），提交报告后回交 READY_FOR_MERGE、完整 HEAD、命令及退出码、已测与未测。合并和推送由总控负责。
+```
+
+## 单测写区补充（总控 2026-12-12）
+
+派单原写区漏列了 `apps/web/tests/` 下的单测，补上：本单可改 `apps/web/tests/` 中的 `mvpr-journey/**`、`mvpr-exit/ride-entry-wiring.test.ts`、`ride-draft.test.ts`。迁移测试时原有行为断言不删，改不了的先报总控。其他单测文件归别的单，需要改先请示。
+

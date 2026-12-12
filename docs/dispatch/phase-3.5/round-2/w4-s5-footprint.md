@@ -48,3 +48,25 @@
 署名：每笔提交正文后空一行，只加 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>，不加其他执行者的行；若实际执行模型与派单不同，按实际执行者署名并在报告写明。提交后用 git log -1 --format=%(trailers) 核对。
 五小时额度近 95% 时停在干净提交点并写 PAUSED_QUOTA。完成后提交 docs/dispatch/reports/p35v2-footprint.md，标题及回执标注 P3.5-W4-S5，回交 READY_FOR_MERGE、完整 HEAD、命令及退出码、已测与未测。合并和推送由总控负责。
 ```
+
+## 单测写区补充（总控 2026-12-12）
+
+派单原写区漏列了 `apps/web/tests/` 下的单测，补上：本单可改 `apps/web/tests/` 中的 `journey-vehicles/atlas-journey.test.tsx`、`journey-vehicles/journey-flow.test.tsx`。迁移测试时原有行为断言不删，改不了的先报总控。其他单测文件归别的单，需要改先请示。
+
+## 第二段要求（总控 2026-12-12，据 W3-S3 调研与裁定）
+
+W3-S3 已合入（`docs/mvp-revision-data/round-2/national-map.md`、`national-map.json`），Q1–Q5 的裁定见 [w3-s3-national.md](w3-s3-national.md#验收与裁定总控-2026-12-12)。第一段回交后，总控会据此发第二段续做词，要点先写在这里：
+1. **新建数据包 `packages/data-japan/`**：全国铁道线形取 N02-25，全国都道府县边界取 N03-2026，都是 CC BY 4.0，产物与界面都要标出典。原始数据放 `SENKIRO_RAW_DIR`，不入库；构建脚本可复现。
+2. **体积**：全国产物上限 25 MiB（本包自带测试），按缩放分级简化，尽量压到 15 MiB 左右；只在足迹大地图按需加载，不进 Atlas 首屏。
+3. **显示**：全国线形作为灰色底图画在最下面；关西、关东的精细数据（仍是 N02-24）画在上面，点亮只发生在精细数据上。未收录地区灰色显示，点开说明“未收录”。
+4. **分层**：全国 → 八地方（北海道、东北、关东、中部含北陆、近畿（关西）、中国、四国、九州·冲绳）→ 都道府县；完成度分母只算关西、关东（D4）。
+5. **读取器**：用 N03 包内的 GeoJSON 或 Shapefile，配合现有 zip 读取与纯 TypeScript 解析；`packages/data-pipeline/src/` 下只能新增文件，改现有读取器或加依赖先请示。
+6. **第二段写区**：`packages/data-japan/**`（新建）、`packages/data-pipeline/src/` 下新增的读取器文件，以及本单原写区。
+
+## 第一段请示批复（总控 2026-12-12）
+
+1. `exit-gate-3.spec.ts` 第 61–62 行（点“市区町村边界”）：本单可只改这两行，去掉该步骤，其余不动；W4-S4 也在改这个文件，合并冲突由总控解决。
+2. `playwright.config.ts` 里其他三个配置只跑 `exit-gate-[123]`：W4 各单新增的 `p35v2-*.spec.ts` 在本单验收只需 Chromium，“四配置全量”指现有全套；把 `p35v2-*` 加进其他三个配置由 W5 统一做。
+3. `bundle.spec.ts`：本单可只在引擎分块标记名单里加上新的地图懒加载分块。中日文字体子集覆盖失败是因为新文案用了子集外的字：请运行 `pnpm --filter @senkiro/web run fonts:subset` 重新生成，只提交 `apps/web/src/assets/fonts/**` 的生成结果；合并时若与他单冲突，由总控重新生成。
+4. 新建 `apps/web/tests/p35v2-footprint.test.tsx` 批准。测试接缝与 CSS 隐藏重复链接的做法接受，W5 接上 S1 模式参数时改正式做法。
+额度重置后继续，按派单完成验收，之后直接用 SendMessage 向总控会话汇报。

@@ -20,12 +20,13 @@
 3. 做完第一段停在检查点，提交并回报，等总控按 W3-S1 调研和裁定 D1 发第二段续做词。
 
 **第二段（等 W3-S1 与 D1）**
-4. 在 `packages/ui-kit/src/components/` 新建线路记号组件和站号徽标组件，按 W3-S1 的规格表绘制。
+4. D1 已改为直接使用官方素材（Morii 2026-12-12）：按 W3-S1 的 `official-assets-manifest.json` 下载官方线路记号和站号徽标文件，放进 `apps/web/public/official-symbols/`（每个文件旁记出处，另附一份汇总的 `SOURCES.md`）；在 `packages/ui-kit/src/components/` 新建线路记号组件和站号徽标组件，引用这些官方文件，站号编号按官方样式叠加。
 5. 地图线名标签与条目里的线路列表改用线路记号；条目标题旁显示站号徽标。站号缺失的站不显示徽标，不写“未核实”。
 
 **ownedPaths**
 - `apps/web/src/features/atlas/**`（不含 `journey/**`，那是 W4-S5 的足迹）
 - `packages/ui-kit/src/components/` 下新建的线路记号与站号徽标组件文件（不改现有组件和 token）
+- 第二段：`apps/web/public/official-symbols/**`（官方素材文件与出处）
 - E2E：`exit-gate-1.spec.ts`、`atlas.spec.ts`；新建 `p35v2-atlas.spec.ts`
 - 报告：`docs/dispatch/reports/p35v2-atlas.md`
 
@@ -45,3 +46,11 @@
 署名：每笔提交正文后空一行，只加 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>，不加其他执行者的行；若实际执行模型与派单不同，按实际执行者署名并在报告写明。提交后用 git log -1 --format=%(trailers) 核对。
 五小时额度近 95% 时停在干净提交点并写 PAUSED_QUOTA。完成后提交 docs/dispatch/reports/p35v2-atlas.md，标题及回执标注 P3.5-W4-S2，回交 READY_FOR_MERGE、完整 HEAD、命令及退出码、已测与未测。合并和推送由总控负责。
 ```
+
+## 单测写区补充（总控 2026-12-12）
+
+派单原写区漏列了 `apps/web/tests/` 下的单测，补上：本单可改 `apps/web/tests/` 中的 `atlas.test.tsx`、`atlas-encyclopedia.test.tsx`、`atlas-pick.test.ts`、`atlas-real-data.test.ts`、`tiles-plugin.test.ts`。迁移测试时原有行为断言不删，改不了的先报总控。其他单测文件归别的单，需要改先请示。
+
+## 第一段单测批复（总控 2026-12-12）
+
+`apps/web/tests/atlas-encyclopedia.test.tsx` 已在本单单测写区内：把断言旧空栏（独立车站、站号 unknown、里程 unknown、运行情报 unavailable、停靠未收录）的 5 条改为断言这些行不存在，其余不动。新建 `apps/web/tests/p35v2-atlas.test.tsx` 批准（新建文件不算越界）。空栏随之消失的 `data-services-unrecorded`、`data-station-standalone`、`data-station-code="unknown"`、`data-operating-km="unknown"`、`data-operational-status` 可以去掉，报告列明。`LineBadge` 的“?”留给第二段。改完按派单跑全套验收，提交第一段检查点后直接用 SendMessage 向总控会话汇报，不必经 Morii。

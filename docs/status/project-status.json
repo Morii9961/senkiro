@@ -2,7 +2,7 @@
   "schema_version": "1.1",
   "project_id": "senkiro.main",
   "project_name": "SENKIRO",
-  "snapshot_at": "2026-12-12T13:33:45+08:00",
+  "snapshot_at": "2026-12-12T14:08:39+08:00",
   "source": {
     "branch": "integration/phase-3.5",
     "base_main_sha": "a1a4eb6",
@@ -613,6 +613,32 @@
       "refs": [
         "docs/dispatch/phase-3.5/round-2/README.md"
       ]
+    },
+    {
+      "id": "p35_round2_d1_official_assets",
+      "date": "2026-12-12",
+      "by": "morii",
+      "decision": "D1 改为直接使用官方线路记号、站号图标等官方素材（“这里是不存在纠纷的”），不再按规格自绘；每个文件仍记出处。",
+      "refs": [
+        "docs/dispatch/phase-3.5/round-2/w3-s1-symbols.md",
+        "docs/dispatch/phase-3.5/round-2/w4-s2-atlas.md"
+      ]
+    },
+    {
+      "id": "p35_round2_w3s3_q1_q5",
+      "date": "2026-12-12",
+      "by": "coordinator",
+      "decision": "全国底图用 N02-25（关西关东精细数据本轮保持 N02-24）；全国只取 N03-2026 都道府县边界；新建 packages/data-japan 自带 25 MiB 上限；常见八地方；不引入 GML 库。",
+      "refs": [
+        "docs/dispatch/phase-3.5/round-2/w3-s3-national.md"
+      ]
+    },
+    {
+      "id": "p35_round2_claude_report_direct",
+      "date": "2026-12-12",
+      "by": "morii",
+      "decision": "Claude 执行的会话直接向总控汇报（SendMessage），不经 Morii 转贴；Codex 窗口仍由 Morii 转贴。",
+      "refs": []
     }
   ],
   "phase_3_5": {
@@ -829,25 +855,41 @@
         "executor": "Claude Haiku 5.5",
         "brief": "docs/dispatch/phase-3.5/round-2/w3-s1-symbols.md",
         "worktree": "E:/Workteree/SENKIRO/p35v2-symbols",
-        "review": "2026-12-12 放行"
+        "review": "2026-12-12 放行",
+        "state_note": "首轮回交 f038b8c；D1 改为直接用官方素材，补查改做官方素材下载清单",
+        "window_state": "returned",
+        "last_handback": "首轮回交 f038b8c；D1 改为直接用官方素材",
+        "next_step": "Morii 把补查启动词贴回窗口，执行者做官方素材下载清单"
       },
       {
         "id": "P3.5-W3-S2",
         "title": "各公司真实乘车券版式调研",
-        "status": "released",
+        "status": "merged",
         "executor": "Claude Haiku 5.5",
         "brief": "docs/dispatch/phase-3.5/round-2/w3-s2-tickets.md",
         "worktree": "E:/Workteree/SENKIRO/p35v2-ticket-research",
-        "review": "2026-12-12 放行"
+        "review": "2026-12-12 放行",
+        "state_note": "首轮回交 7827c99，退回补查（Commons 真实票面、日文维基）",
+        "window_state": "merged",
+        "last_handback": "补查合入（八家与连络券真实票面）",
+        "next_step": "无",
+        "head": "422a9f3"
       },
       {
         "id": "P3.5-W3-S3",
         "title": "全国铁道底图与分层区域数据调研",
-        "status": "released",
+        "status": "merged",
         "executor": "Claude Haiku 5.5",
         "brief": "docs/dispatch/phase-3.5/round-2/w3-s3-national.md",
         "worktree": "E:/Workteree/SENKIRO/p35v2-national-research",
-        "review": "2026-12-12 放行"
+        "review": "2026-12-12 放行",
+        "state_note": "已合入 0fe712e；Q1–Q5 已裁定，写入 W4-S5 第二段要求",
+        "merge": "0fe712e",
+        "head": "13c2b0d",
+        "report": "docs/dispatch/reports/p35v2-national-research.md",
+        "window_state": "merged",
+        "last_handback": "合入 0fe712e；Q1–Q5 已裁定",
+        "next_step": "无"
       },
       {
         "id": "P3.5-W3-S4",
@@ -856,7 +898,11 @@
         "executor": "Claude Haiku 5.5",
         "brief": "docs/dispatch/phase-3.5/round-2/w3-s4-models.md",
         "worktree": "E:/Workteree/SENKIRO/p35v2-model-research",
-        "review": "2026-12-12 放行"
+        "review": "2026-12-12 放行",
+        "state_note": "已派，待开窗",
+        "window_state": "not_opened",
+        "last_handback": "—",
+        "next_step": "Morii 开窗（启动词合集第 4 节）"
       },
       {
         "id": "P3.5-W4-S1",
@@ -865,7 +911,11 @@
         "executor": "Claude Opus 5.5",
         "brief": "docs/dispatch/phase-3.5/round-2/w4-s1-layout.md",
         "worktree": "E:/Workteree/SENKIRO/p35v2-layout",
-        "review": "2026-12-12 放行"
+        "review": "2026-12-12 放行",
+        "state_note": "已派，待开窗",
+        "window_state": "in_progress",
+        "last_handback": "窗口已开（Opus）",
+        "next_step": "执行者推进；完成后直接向总控汇报"
       },
       {
         "id": "P3.5-W4-S2",
@@ -874,7 +924,11 @@
         "executor": "Claude Opus 5.5",
         "brief": "docs/dispatch/phase-3.5/round-2/w4-s2-atlas.md",
         "worktree": "E:/Workteree/SENKIRO/p35v2-atlas",
-        "review": "2026-12-12 放行"
+        "review": "2026-12-12 放行",
+        "state_note": "已派，第一段可开工",
+        "window_state": "blocked",
+        "last_handback": "第一段改完待批 → 已批（单测 5 条、新建单测）",
+        "next_step": "执行者改单测、跑验收、提交检查点"
       },
       {
         "id": "P3.5-W4-S3",
@@ -883,7 +937,11 @@
         "executor": "Codex Sol",
         "brief": "docs/dispatch/phase-3.5/round-2/w4-s3-route.md",
         "worktree": "E:/Workteree/SENKIRO/p35v2-route",
-        "review": "2026-12-12 放行"
+        "review": "2026-12-12 放行",
+        "state_note": "已派，待开窗",
+        "window_state": "not_opened",
+        "last_handback": "—",
+        "next_step": "Morii 开窗（第 6 节）"
       },
       {
         "id": "P3.5-W4-S4",
@@ -892,7 +950,11 @@
         "executor": "Codex Sol",
         "brief": "docs/dispatch/phase-3.5/round-2/w4-s4-entry.md",
         "worktree": "E:/Workteree/SENKIRO/p35v2-entry",
-        "review": "2026-12-12 放行"
+        "review": "2026-12-12 放行",
+        "state_note": "写区已批复（JourneyWorkspace.tsx、tests/mvpr-journey/**），续做中",
+        "window_state": "in_progress",
+        "last_handback": "阻塞报告 b564d0a；写区已批复",
+        "next_step": "执行者按批复续做（Morii 贴批复启动词）"
       },
       {
         "id": "P3.5-W4-S5",
@@ -901,7 +963,11 @@
         "executor": "Claude Opus 5.5",
         "brief": "docs/dispatch/phase-3.5/round-2/w4-s5-footprint.md",
         "worktree": "E:/Workteree/SENKIRO/p35v2-footprint",
-        "review": "2026-12-12 放行"
+        "review": "2026-12-12 放行",
+        "state_note": "已派，第一段可开工",
+        "window_state": "in_progress",
+        "last_handback": "PAUSED_QUOTA 150a88b；4 项请示已批",
+        "next_step": "Claude 额度重置后续做验收"
       },
       {
         "id": "P3.5-W4-S6",
@@ -910,7 +976,11 @@
         "executor": "Claude Opus 5.5",
         "brief": "docs/dispatch/phase-3.5/round-2/w4-s6-tickets.md",
         "worktree": "E:/Workteree/SENKIRO/p35v2-tickets",
-        "review": "2026-12-12 放行，等 W3-S2 调研与 D2 裁定后开工"
+        "review": "2026-12-12 放行，等 W3-S2 调研与 D2 裁定后开工",
+        "state_note": "等 W3-S2 调研",
+        "window_state": "waiting",
+        "last_handback": "窗口已开；W3-S2 已合入，可开工",
+        "next_step": "Claude 额度重置后开工"
       },
       {
         "id": "P3.5-W4-S7",
@@ -919,8 +989,25 @@
         "executor": "Codex GPT-6.3 Astra",
         "brief": "docs/dispatch/phase-3.5/round-2/w4-s7-vehicles.md",
         "worktree": "E:/Workteree/SENKIRO/p35v2-vehicles",
-        "review": "2026-12-12 放行"
+        "review": "2026-12-12 放行",
+        "state_note": "单测已批复，第一段续做；Blender 未装上，待 Morii 手动安装",
+        "window_state": "in_progress",
+        "last_handback": "检查点 4cb2989；单测已批复",
+        "next_step": "执行者续做第一段（Morii 贴批复启动词）；第二段等 W3-S4 与 Blender"
       }
-    ]
+    ],
+    "launch_prompts": "docs/dispatch/phase-3.5/round-2/启动词合集.md",
+    "blender": "Haiku 小会话的 winget 下载 4.5 LTS 多次卡在 333–358 MB，已停止，未安装。待 Morii 从 blender.org 手动安装 4.5 LTS，或改用 Microsoft Store 5.2 LTS。仅 W4-S7 第二段使用。",
+    "sessions": [
+      {
+        "id": "Blender 安装",
+        "title": "安装 Blender 4.5 LTS",
+        "executor": "Claude Haiku 5.5（总控小会话）",
+        "window_state": "waiting",
+        "last_handback": "winget 下载卡在 333–358 MB，已停止，未安装",
+        "next_step": "Morii 手动安装后告诉总控，小会话只做核对"
+      }
+    ],
+    "board_updated_at": "2026-12-12T14:08:39+08:00"
   }
 }
