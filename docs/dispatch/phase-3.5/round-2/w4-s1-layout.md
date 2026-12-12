@@ -1,0 +1,44 @@
+# P3.5-W4-S1 · 半屏 / 全屏布局统一
+
+| 正式单号 | 对应反馈 | 执行模型 | 工作树 / 分支 |
+|---|---|---|---|
+| P3.5-W4-S1 | 第二轮第 3 条 | Claude Opus 5.5 | `E:\Workteree\SENKIRO\p35v2-layout` / `feat/p35v2-layout` |
+
+**来由**　Morii 要求 Route、Journey 也有像 Atlas 那样的侧边（半屏）版本，再加按钮展开全屏；Atlas 也要能在半屏和全屏之间切换。他觉得现在的效果和 Gemini 最初做的不一样，确实如此：UI 合并时总控保留了 P3.5 的“整页”布局，没有合入 Gemini 设计的“左栏加宽”（见 `p3.5-ui-merge.md` 问题 B1 与合并记录）。
+
+**现状（总控 2026-12-12 实读，集成线 `a43f756`，即 `main@a489c20` 的代码）**
+- `apps/web/src/shell/AppShell.tsx` 用 `isFullPageModule(search.module)` 写死：Route、Journey、Profile 一律整页（`data-layout="page"`，不挂主图），Atlas 一律地图布局（`data-layout="map"`）。
+- Gemini 原设计在 `redesign/final-on-a1a4eb6`（`f70c6db`）的 `apps/web/src/shell/AppShell.module.css`：左侧展签栏窄列 400px、宽列 760px，Route、Tickets、Journey、足迹、票册同宽，地图在后。`DESIGN.md` 记着这套规则。
+- URL 是唯一事实源（`apps/web/src/app/search.ts`），目前没有表示半屏或全屏的参数。F3 的镜位恢复依赖主图卸载与重挂。
+
+**要做的事**
+1. 所有模块（Atlas、Route、Journey 及其子视图、Profile）都支持两种模式：半屏（Gemini 的展签栏，Route、Journey 用宽列，地图在后可见可操作）和全屏（现在的整页，主图卸载）。
+2. 面板右上角放切换按钮，模式写进 URL（建议参数 `pane=half|full`），前进后退能还原。默认值按裁定 D5：Atlas、Route、Journey 默认半屏，足迹大地图默认全屏（足迹页内容由 W4-S5 做，本单只提供模式）。
+3. 窄屏（390×844）下半屏是地图上的底部抽屉，全屏是整页；抽屉高度沿用 R3 的规则，F3 的“跳到车站操作”保留。
+4. 切换模式不丢表单内容和选中状态；F3、R2 的镜位恢复在模式切换后仍成立。
+5. `data-layout` 现有取值保留给测试，另加 `data-pane`。`DESIGN.md` 补上两种模式的规则。
+
+**ownedPaths**
+- `apps/web/src/shell/**`、`apps/web/src/app/**`（新增模式参数）
+- `apps/web/src/modules/*.module.css`，以及 `apps/web/src/modules/{AtlasModule,JourneyModule,ProfileModule}.tsx` 的布局外壳（不改模块内的业务内容）
+- `apps/web/src/i18n/{messages,journey-web}.ts`（只加按钮文案）
+- `DESIGN.md` 布局章节、`docs/design-decisions.md`
+- E2E：`exit-gate-0.spec.ts`、`atlas-camera.spec.ts`、`atlas-camera-reselect.spec.ts`、`console-errors.ts`；新建 `p35v2-layout.spec.ts`
+- 报告：`docs/dispatch/reports/p35v2-layout.md`
+
+写区外的文件一律先停下请示。现状和派单不符时先报总控。
+
+**验收**
+- 新用例覆盖：每个模块两种模式都能进入、切换、前进后退还原，切换后表单与选中保留，镜位恢复仍成立。
+- 根目录 `pnpm check`、`pnpm test`、`pnpm build` 退出 0；全量 E2E 四配置一次，端口用 `SENKIRO_E2E_PORT` 另指。
+- 实拍：Atlas、Route、Journey（四个页签）、Profile 各在半屏和全屏、1440×900 与 390×844、深浅两套下各一张，逐张看过，报告列出文件名。截图不入库。
+
+## 独立窗口启动词（总控定稿）
+
+```text
+你负责 SENKIRO Phase 3.5 第二轮修订单 P3.5-W4-S1「半屏 / 全屏布局统一」，执行模型 Claude Opus 5.5。在 E:\Workteree\SENKIRO\p35v2-layout 打开独立窗口，分支 feat/p35v2-layout。请用简体中文。先核对路径、分支、HEAD 与干净状态，记录开工基线，再 pnpm install --frozen-lockfile。若目录不存在，执行 git -C "E:\SENKIRO\worktrees\integration-phase-3.5" worktree add "E:\Workteree\SENKIRO\p35v2-layout" feat/p35v2-layout 自行挂出。不要在 E:\SENKIRO（main 检出，含 Morii 的未跟踪文件）里写入。集成目标为 integration/phase-3.5。
+先读集成树 E:\SENKIRO\worktrees\integration-phase-3.5 下 docs/dispatch/phase-3.5/round-2/w4-s1-layout.md 全文、同目录 README.md、docs/dispatch/mvp-revision/original-round-2.md（Morii 原话）与 docs/dispatch/HANDOFF_PROTOCOL.md、DESIGN.md、docs/dispatch/phase-3.5/p3.5-ui-merge.md 第 1 节，以及 git show f70c6db:apps/web/src/shell/AppShell.module.css（Gemini 原设计）。
+按派单「要做的事」推进，只改 ownedPaths 内的文件；写区外改动、现状与派单不符、需要新增依赖或改契约时，先停下报总控。验收按派单逐条做，命令首跑与复跑分开记录，不放宽超时和断言；涉及界面的改动要在 PowerShell 里实拍并打开每张核看。
+署名：每笔提交正文后空一行，只加 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>，不加其他执行者的行；若实际执行模型与派单不同，按实际执行者署名并在报告写明。提交后用 git log -1 --format=%(trailers) 核对。
+五小时额度近 95% 时停在干净提交点并写 PAUSED_QUOTA。完成后提交 docs/dispatch/reports/p35v2-layout.md，标题及回执标注 P3.5-W4-S1，回交 READY_FOR_MERGE、完整 HEAD、命令及退出码、已测与未测。合并和推送由总控负责。
+```

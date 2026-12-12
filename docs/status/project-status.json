@@ -2,7 +2,7 @@
   "schema_version": "1.1",
   "project_id": "senkiro.main",
   "project_name": "SENKIRO",
-  "snapshot_at": "2026-12-09T22:45:18+08:00",
+  "snapshot_at": "2026-12-12T13:11:05+08:00",
   "source": {
     "branch": "integration/phase-3.5",
     "base_main_sha": "a1a4eb6",
@@ -30,8 +30,8 @@
     "agent": "claude",
     "note": "2026-12-06 Morii 决定由原 Claude 总控窗口继续。验收与退回记录见 docs/dispatch/phase-3.5/README.md 末节。"
   },
-  "stage": "phase_3_5_released",
-  "summary": "Phase 3.5 全部完成：19 单合入，Exit Gate 3.5 通过，后续 F1–F3、UI 重构与修复单 R1–R6 已于 2026-12-09 发布到 main@a489c20；问题清单清零。下一步 Phase 4 待 Morii 决定开局。",
+  "stage": "phase_3_5_round_2",
+  "summary": "Phase 3.5 第一轮 19 单已发布 main@a489c20。2026-12-12 Morii 提出第二轮 9 条反馈，拆成 W3 调研 4 单、W4 实施 7 单、W5 收官；待 Morii 决定 D1–D5。",
   "overall_progress": null,
   "milestones": [
     {
@@ -313,10 +313,10 @@
   "blockers": [],
   "next_actions": [
     {
-      "id": "phase_4_kickoff",
-      "title": "Phase 4 · 全国·通票·云同步：等 Morii 决定开局时间与先做的部分",
+      "id": "p35_round2",
+      "title": "Phase 3.5 第二轮修订：W3 调研 4 单、W4 实施 7 单并行",
       "priority": "P1",
-      "result": "Phase 3.5 已发布 main@a489c20；Phase 4 尚未写规范和派单。"
+      "result": "计划见 docs/dispatch/phase-3.5/round-2/README.md；W5 收官后发布 main。"
     },
     {
       "id": "p3_handoff_limits",
@@ -329,12 +329,34 @@
       "title": "京都未核实事实、梅田 / 新宿逐条事实核查、新宿登记线路（Phase 1 §5.8-3/6）与默认分支 Dependabot 升级",
       "priority": "P2",
       "result": "后续独立单元按需安排，不阻断 Phase 3 Web MVP。"
+    },
+    {
+      "id": "phase_4_kickoff",
+      "title": "Phase 4 · 全国·通票·云同步（第二轮修订之后）",
+      "priority": "P2",
+      "result": "尚未写规范和派单。"
     }
   ],
   "needs_morii": [
     {
-      "id": "decide_phase_4",
-      "decision": "决定 Phase 4 何时开局、先做哪部分（全国数据、通票回本、云同步），总控据此写规范与派单。"
+      "id": "d1_official_symbols",
+      "decision": "D1 官方线路记号与站号：默认按公开规格自绘 SVG，不嵌入官方原图文件。"
+    },
+    {
+      "id": "d2_ticket_boundary",
+      "decision": "D2 仿真车票边界：默认版式贴近真实，保留永久水印，不画条码、二维码、磁条，不用官方商标图形。"
+    },
+    {
+      "id": "d3_blender",
+      "decision": "D3 是否在本机安装 Blender：默认安装，执行者脚本化建模并导出 glb。"
+    },
+    {
+      "id": "d4_national_map",
+      "decision": "D4 全国足迹数据范围：默认全国底图与线形，完成度分母只算关西、关东。"
+    },
+    {
+      "id": "d5_pane_defaults",
+      "decision": "D5 半屏/全屏默认值：默认 Atlas、Route、Journey 半屏，足迹全屏，模式写进 URL。"
     }
   ],
   "decisions": [
@@ -584,6 +606,16 @@
       "refs": [
         "docs/dispatch/phase-3.5/p3.5-r6-municipal-timeout.md"
       ]
+    },
+    {
+      "id": "p35_round2_open",
+      "date": "2026-12-12",
+      "by": "morii",
+      "decision": "第二轮 9 条反馈仍归 Phase 3.5；派单要指定执行模型，纯调研用低档模型，可试用 Codex GPT-6.3 Astra。",
+      "refs": [
+        "docs/dispatch/mvp-revision/original-round-2.md",
+        "docs/dispatch/phase-3.5/round-2/README.md"
+      ]
     }
   ],
   "phase_3_5": {
@@ -788,6 +820,109 @@
         "merge": "1808808",
         "head": "137fa32",
         "report": "docs/dispatch/reports/mvpr-municipal-timeout.md"
+      }
+    ]
+  },
+  "phase_3_5_round_2": {
+    "units": [
+      {
+        "id": "P3.5-W3-S1",
+        "title": "官方线路记号与站号规格、授权调研",
+        "status": "released",
+        "executor": "Claude Haiku 5.5",
+        "brief": "docs/dispatch/phase-3.5/round-2/w3-s1-symbols.md",
+        "worktree": "E:/Workteree/SENKIRO/p35v2-symbols",
+        "review": "2026-12-12 放行"
+      },
+      {
+        "id": "P3.5-W3-S2",
+        "title": "各公司真实乘车券版式调研",
+        "status": "released",
+        "executor": "Claude Haiku 5.5",
+        "brief": "docs/dispatch/phase-3.5/round-2/w3-s2-tickets.md",
+        "worktree": "E:/Workteree/SENKIRO/p35v2-ticket-research",
+        "review": "2026-12-12 放行"
+      },
+      {
+        "id": "P3.5-W3-S3",
+        "title": "全国铁道底图与分层区域数据调研",
+        "status": "released",
+        "executor": "Claude Haiku 5.5",
+        "brief": "docs/dispatch/phase-3.5/round-2/w3-s3-national.md",
+        "worktree": "E:/Workteree/SENKIRO/p35v2-national-research",
+        "review": "2026-12-12 放行"
+      },
+      {
+        "id": "P3.5-W3-S4",
+        "title": "Blender 建模管线与参考资料调研",
+        "status": "released",
+        "executor": "Claude Haiku 5.5",
+        "brief": "docs/dispatch/phase-3.5/round-2/w3-s4-models.md",
+        "worktree": "E:/Workteree/SENKIRO/p35v2-model-research",
+        "review": "2026-12-12 放行"
+      },
+      {
+        "id": "P3.5-W4-S1",
+        "title": "半屏 / 全屏布局统一",
+        "status": "released",
+        "executor": "Claude Opus 5.5",
+        "brief": "docs/dispatch/phase-3.5/round-2/w4-s1-layout.md",
+        "worktree": "E:/Workteree/SENKIRO/p35v2-layout",
+        "review": "2026-12-12 放行"
+      },
+      {
+        "id": "P3.5-W4-S2",
+        "title": "Atlas 空栏隐藏、低缩放密度、官方徽标",
+        "status": "released",
+        "executor": "Codex GPT-6.3 Astra",
+        "brief": "docs/dispatch/phase-3.5/round-2/w4-s2-atlas.md",
+        "worktree": "E:/Workteree/SENKIRO/p35v2-atlas",
+        "review": "2026-12-12 放行"
+      },
+      {
+        "id": "P3.5-W4-S3",
+        "title": "路线规划与票价一体化",
+        "status": "released",
+        "executor": "Codex GPT-6.3 Astra",
+        "brief": "docs/dispatch/phase-3.5/round-2/w4-s3-route.md",
+        "worktree": "E:/Workteree/SENKIRO/p35v2-route",
+        "review": "2026-12-12 放行"
+      },
+      {
+        "id": "P3.5-W4-S4",
+        "title": "乘车录入重做",
+        "status": "released",
+        "executor": "Codex GPT-6.3 Astra",
+        "brief": "docs/dispatch/phase-3.5/round-2/w4-s4-entry.md",
+        "worktree": "E:/Workteree/SENKIRO/p35v2-entry",
+        "review": "2026-12-12 放行"
+      },
+      {
+        "id": "P3.5-W4-S5",
+        "title": "全屏足迹大地图与分层完成度",
+        "status": "released",
+        "executor": "Codex GPT-6.3 Astra",
+        "brief": "docs/dispatch/phase-3.5/round-2/w4-s5-footprint.md",
+        "worktree": "E:/Workteree/SENKIRO/p35v2-footprint",
+        "review": "2026-12-12 放行"
+      },
+      {
+        "id": "P3.5-W4-S6",
+        "title": "仿真乘车券与按运营方自动匹配",
+        "status": "waiting",
+        "executor": "Claude Opus 5.5",
+        "brief": "docs/dispatch/phase-3.5/round-2/w4-s6-tickets.md",
+        "worktree": "E:/Workteree/SENKIRO/p35v2-tickets",
+        "review": "2026-12-12 放行，等 W3-S2 调研与 D2 裁定后开工"
+      },
+      {
+        "id": "P3.5-W4-S7",
+        "title": "去掉特征表；Blender 精模",
+        "status": "released",
+        "executor": "Codex GPT-6.3 Astra",
+        "brief": "docs/dispatch/phase-3.5/round-2/w4-s7-vehicles.md",
+        "worktree": "E:/Workteree/SENKIRO/p35v2-vehicles",
+        "review": "2026-12-12 放行"
       }
     ]
   }

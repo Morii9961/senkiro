@@ -441,3 +441,13 @@ F1 开工后停在 S0 请示，没有改文件。实际执行者是 Gemini 4 Neo
 - 这次发布带上 Exit Gate 3.5 之后的全部工作：F1 票册券面持久化、F2 录入起点可选、F3 Atlas 镜位恢复、Exhibition Timetable UI 重构，以及修复单 R1–R6。
 - 发布前验证：三轮四配置全量 E2E 153/153（`7bea6bb`，R6 不动 Web 代码），站内 Hub WebKit 重复 30/30，四次强制单测 1151/1151（`1808808`），两套机位 44 + 64 张无问题。
 - 根目录 `E:\SENKIRO` 仍停在 `a1a4eb6`，需要 Morii 在那里执行 `git pull --ff-only`（该检出有两个未跟踪文件 `city-zone.ts`、`sheet-stage-light.png`，拉取不会动它们）。
+
+## 2026-12-12 · 第二轮修订开局
+
+Morii 体验 `main@a489c20` 后提出 9 条新问题，仍归 Phase 3.5。[原话与 10 张原图](../mvp-revision/original-round-2.md)，[第二轮计划与派单总览](round-2/README.md)。
+- 结构：W3 调研 4 单（官方线路记号与站号、真实乘车券版式、全国底图与分层区域、Blender 建模管线），W4 实施 7 单（半屏/全屏布局、Atlas 空栏与密度及官方徽标、路线与票价一体化、录入重做、全屏足迹大地图、仿真乘车券、车型精模），W5 全链接线与验收，之后发布 `main`。
+- 执行模型按工作量指定：调研用 Claude Haiku 5.5，重工程用 Codex GPT-6.3 Astra，设计判断重的布局和车票用 Claude Opus 5.5。
+- everycitymap.com 已由总控调研：付费地图海报站，数据来自 OpenStreetMap，不提供瓦片、样式、API 或源码，条款只授权导出图片，不接入，只作画风参考。
+- 待 Morii 决定 D1–D5：官方图标用法、仿真车票边界、是否安装 Blender、全国足迹数据范围、半屏/全屏默认值。
+- 第 4、5、7 条在第一轮已经提过，本轮验收写成可以逐条对照原话的形式。
+

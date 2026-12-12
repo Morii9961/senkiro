@@ -1,0 +1,50 @@
+# P3.5-W4-S5 · 全屏足迹大地图与分层完成度
+
+| 正式单号 | 对应反馈 | 执行模型 | 工作树 / 分支 |
+|---|---|---|---|
+| P3.5-W4-S5 | 第二轮第 6 条 | Codex GPT-6.3 Astra | `E:\Workteree\SENKIRO\p35v2-footprint` / `feat/p35v2-footprint` |
+
+**来由**　Morii 要求实乘足迹做成全屏大地图，只保留按线路点亮；大地图覆盖日本全境，加跳转到关东、关西的按钮；完成度要分层，比如全国 / 关东 / 东京都。
+
+**分段**　第一段用现有关西、关东数据立即开工；第二段（全国底图）等 W3-S3 调研与裁定 D4。
+
+**现状（总控 2026-12-12 实读，集成线 `a43f756`，即 `main@a489c20` 的代码）**
+- 足迹在 `apps/web/src/features/atlas/journey/`（`AtlasJourneyPanel.tsx`、`AtlasJourneyMap.tsx`、`atlas-journey-layers.ts`），嵌在 Journey 页里的小地图，有“按线路点亮 / 按公司点亮 / 市区町村边界”三种模式和“全关西目录”下拉。
+- 完成度统计在 Journey 记录页（区段完乘、已知营业里程、实访车站、市区町村），只按关西算。
+- 数据只有关西与关东预览；关西有站到市区町村的映射。
+
+**要做的事**
+**第一段（立即开工）**
+1. 足迹改成全屏大地图（MapLibre），默认全屏（模式参数由 W4-S1 提供，本单先按全屏实现，W5 统一接线）。
+2. 只保留按线路点亮，去掉按公司和市区町村模式的界面（数据与代码可保留）。
+3. 加地区跳转：全国、关西、关东，以及各都府县。
+4. 分层完成度：全国 → 地方（关西、关东）→ 都道府县，有数据的层级显示区段完乘与营业里程；没有数据的层级不显示数字。
+5. 核对证据面板改为地图上的浮层。
+6. 做完第一段停在检查点回报，等 W3-S3 调研与裁定 D4。
+
+**第二段（等 W3-S3 与 D4）**
+7. 按裁定补全国底图与铁道线形（只作显示，未收录地区灰色），必要时新建数据包，并说明数据管线改动。
+
+**ownedPaths**
+- `apps/web/src/features/atlas/journey/**`、`apps/web/src/features/journey/WebJourneyViews.tsx`
+- 第二段：新建的全国底图数据包（路径在续做词里定）
+- 新建 `p35v2-footprint.spec.ts`
+- 报告：`docs/dispatch/reports/p35v2-footprint.md`
+
+写区外的文件一律先停下请示。现状和派单不符时先报总控。
+
+**验收**
+- 单测：分层完成度的计算（全国、地方、都道府县）、地区跳转的范围。
+- E2E：进入全屏足迹、跳转地区、点亮区段、查看证据浮层，四配置通过。
+- 实拍：有若干条实乘记录时的全国、关西、关东、大阪府视角，1440×900 与 390×844、深浅各一张，逐张看过。
+- 根目录 `pnpm check`、`pnpm test`、`pnpm build` 退出 0；全量 E2E 四配置一次。
+
+## 独立窗口启动词（总控定稿）
+
+```text
+你负责 SENKIRO Phase 3.5 第二轮修订单 P3.5-W4-S5「全屏足迹大地图与分层完成度」，执行模型 Codex GPT-6.3 Astra。在 E:\Workteree\SENKIRO\p35v2-footprint 打开独立窗口，分支 feat/p35v2-footprint。请用简体中文。先核对路径、分支、HEAD 与干净状态，记录开工基线，再 pnpm install --frozen-lockfile。若目录不存在，执行 git -C "E:\SENKIRO\worktrees\integration-phase-3.5" worktree add "E:\Workteree\SENKIRO\p35v2-footprint" feat/p35v2-footprint 自行挂出。不要在 E:\SENKIRO（main 检出，含 Morii 的未跟踪文件）里写入。集成目标为 integration/phase-3.5。
+先读集成树 E:\SENKIRO\worktrees\integration-phase-3.5 下 docs/dispatch/phase-3.5/round-2/w4-s5-footprint.md 全文、同目录 README.md、docs/dispatch/mvp-revision/original-round-2.md（Morii 原话）与 docs/dispatch/HANDOFF_PROTOCOL.md。
+按派单「要做的事」推进，只改 ownedPaths 内的文件；写区外改动、现状与派单不符、需要新增依赖或改契约时，先停下报总控。验收按派单逐条做，命令首跑与复跑分开记录，不放宽超时和断言；涉及界面的改动要在 PowerShell 里实拍并打开每张核看。
+署名：每笔提交正文后空一行，只加 Co-authored-by: Codex <267193182+codex@users.noreply.github.com>，不加其他执行者的行；若实际执行模型与派单不同，按实际执行者署名并在报告写明。提交后用 git log -1 --format=%(trailers) 核对。
+五小时额度近 95% 时停在干净提交点并写 PAUSED_QUOTA。完成后提交 docs/dispatch/reports/p35v2-footprint.md，标题及回执标注 P3.5-W4-S5，回交 READY_FOR_MERGE、完整 HEAD、命令及退出码、已测与未测。合并和推送由总控负责。
+```

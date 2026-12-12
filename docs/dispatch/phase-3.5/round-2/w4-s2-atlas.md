@@ -1,0 +1,47 @@
+# P3.5-W4-S2 · Atlas 空栏隐藏、低缩放密度、官方徽标
+
+| 正式单号 | 对应反馈 | 执行模型 | 工作树 / 分支 |
+|---|---|---|---|
+| P3.5-W4-S2 | 第二轮第 1、2 条 | Codex GPT-6.3 Astra | `E:\Workteree\SENKIRO\p35v2-atlas` / `feat/p35v2-atlas` |
+
+**来由**　Morii 指出站条目里写着“未收录”“独立车站，不属于任何车站复合体”这类没有内容的栏，没有的东西不该显示；地图缩小后站名、运营商标签和线名挤在一起很难受；线路和站号要用官方图标。
+
+**分段**　第一段（空栏、密度）立即开工；第二段（官方徽标）等 W3-S1 调研与裁定 D1。
+
+**现状（总控 2026-12-12 实读，集成线 `a43f756`，即 `main@a489c20` 的代码）**
+- 站条目在 `apps/web/src/features/atlas/AtlasEncyclopedia.tsx`，文案在 `atlas-messages.ts`（如 `servicesUnrecorded: '未收录（不从所属线路推断具体停靠种别）'`）。
+- 地图样式在 `atlas-style.ts`：站名、运营商小标签、线名等符号图层，低缩放时没有按重要程度取舍。
+- 线路在条目里以文字线名加颜色方块显示，站号多为“未核实”。
+
+**要做的事**
+**第一段（立即开工）**
+1. 站条目、复合体条目、线路条目里没有数据的栏整行不显示（停靠服务未收录、独立车站、站号未核实等）。真正需要提醒的诚实说明（如数据来源）保留，但不要用“未收录”占一整栏。
+2. 低缩放取舍：按缩放级别分层显示。低缩放只显示主要枢纽和线路本身，运营商小标签和次要站名在放大后才出现；线名标签加间距，避免和站名打架。重要程度可用“经过线路数”“是否复合体”等现有字段。可参考 everycitymap 的“Metro”“Ink”画风取舍（只作参考，不复用它的任何资产）。
+3. 做完第一段停在检查点，提交并回报，等总控按 W3-S1 调研和裁定 D1 发第二段续做词。
+
+**第二段（等 W3-S1 与 D1）**
+4. 在 `packages/ui-kit/src/components/` 新建线路记号组件和站号徽标组件，按 W3-S1 的规格表绘制。
+5. 地图线名标签与条目里的线路列表改用线路记号；条目标题旁显示站号徽标。站号缺失的站不显示徽标，不写“未核实”。
+
+**ownedPaths**
+- `apps/web/src/features/atlas/**`（不含 `journey/**`，那是 W4-S5 的足迹）
+- `packages/ui-kit/src/components/` 下新建的线路记号与站号徽标组件文件（不改现有组件和 token）
+- E2E：`exit-gate-1.spec.ts`、`atlas.spec.ts`；新建 `p35v2-atlas.spec.ts`
+- 报告：`docs/dispatch/reports/p35v2-atlas.md`
+
+写区外的文件一律先停下请示。现状和派单不符时先报总控。
+
+**验收**
+- 单测：空栏不渲染；各缩放级别显示的图层与标签符合分层规则。
+- 实拍：关西、关东全图（低缩放）和放大后的梅田、新宿一带，各在 1440×900 与 390×844、深浅两套下对比改前改后；心斋桥、大阪、梅田复合体等条目逐个看过。
+- 根目录 `pnpm check`、`pnpm test`、`pnpm build` 退出 0；全量 E2E 四配置一次。
+
+## 独立窗口启动词（总控定稿）
+
+```text
+你负责 SENKIRO Phase 3.5 第二轮修订单 P3.5-W4-S2「Atlas 空栏隐藏、低缩放密度、官方徽标」，执行模型 Codex GPT-6.3 Astra。在 E:\Workteree\SENKIRO\p35v2-atlas 打开独立窗口，分支 feat/p35v2-atlas。请用简体中文。先核对路径、分支、HEAD 与干净状态，记录开工基线，再 pnpm install --frozen-lockfile。若目录不存在，执行 git -C "E:\SENKIRO\worktrees\integration-phase-3.5" worktree add "E:\Workteree\SENKIRO\p35v2-atlas" feat/p35v2-atlas 自行挂出。不要在 E:\SENKIRO（main 检出，含 Morii 的未跟踪文件）里写入。集成目标为 integration/phase-3.5。
+先读集成树 E:\SENKIRO\worktrees\integration-phase-3.5 下 docs/dispatch/phase-3.5/round-2/w4-s2-atlas.md 全文、同目录 README.md、docs/dispatch/mvp-revision/original-round-2.md（Morii 原话）与 docs/dispatch/HANDOFF_PROTOCOL.md。
+按派单「要做的事」推进，只改 ownedPaths 内的文件；写区外改动、现状与派单不符、需要新增依赖或改契约时，先停下报总控。验收按派单逐条做，命令首跑与复跑分开记录，不放宽超时和断言；涉及界面的改动要在 PowerShell 里实拍并打开每张核看。
+署名：每笔提交正文后空一行，只加 Co-authored-by: Codex <267193182+codex@users.noreply.github.com>，不加其他执行者的行；若实际执行模型与派单不同，按实际执行者署名并在报告写明。提交后用 git log -1 --format=%(trailers) 核对。
+五小时额度近 95% 时停在干净提交点并写 PAUSED_QUOTA。完成后提交 docs/dispatch/reports/p35v2-atlas.md，标题及回执标注 P3.5-W4-S2，回交 READY_FOR_MERGE、完整 HEAD、命令及退出码、已测与未测。合并和推送由总控负责。
+```
