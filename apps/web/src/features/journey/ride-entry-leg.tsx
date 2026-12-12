@@ -1,5 +1,5 @@
 import { type Locale, resolveLocalizedName } from '@senkiro/contracts';
-import { useMemo, useState } from 'react';
+import { type ReactNode, useMemo, useState } from 'react';
 import type { JourneyVehicleSummary } from './JourneyTimeline.tsx';
 import styles from './journey.module.css';
 import { JOURNEY_MESSAGES } from './journey-messages.ts';
@@ -16,6 +16,9 @@ import { RideEntrySearch } from './ride-entry-search.tsx';
 interface LegProps {
   readonly title: string;
   readonly endpoints: string;
+  readonly line: string;
+  readonly transfer: string | null;
+  readonly lineControl: ReactNode;
   readonly lang: Locale;
   readonly settings: RideEntrySettings;
   readonly review: RideEntryBasis;
@@ -26,6 +29,9 @@ interface LegProps {
 export function RideEntryLeg({
   title,
   endpoints,
+  line,
+  transfer,
+  lineControl,
   lang,
   settings,
   review,
@@ -70,7 +76,14 @@ export function RideEntryLeg({
       <header className={styles.entryLegHead}>
         <h4>{title}</h4>
         <strong>{endpoints}</strong>
+        <small>{line}</small>
+        {transfer ? (
+          <small>
+            {m.transferAt} {transfer}
+          </small>
+        ) : null}
       </header>
+      {lineControl}
       <div className={styles.entryFields}>
         <label className={styles.field}>
           <span>{m.editDate}</span>

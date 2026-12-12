@@ -654,7 +654,8 @@ describe('R1 coordinator counterexamples: direction, provenance, retry and atomi
 
     // Clicking switch-to-manual opens clean endpoint entry.
     fireEvent.click(screen.getByRole('button', { name: '改用独立手动录入' }));
-    expect(screen.getByRole('combobox', { name: '线路或服务' })).toBeInTheDocument();
+    expect(screen.getByRole('combobox', { name: '上车站' })).toHaveValue('');
+    expect(screen.getByRole('combobox', { name: '下车站' })).toHaveValue('');
 
     // Mixed [derived, synthetic] batch: only derived is saved
     const derivedDraft: RideDraft = {

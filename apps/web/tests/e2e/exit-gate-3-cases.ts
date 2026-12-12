@@ -47,6 +47,8 @@ export async function openSingleRoute(page: Page, theme = 'light') {
 
 export async function recordRoute(page: Page) {
   await page.locator('[data-record-route]').click();
+  await expect(page.locator('[data-ride-entry-stage="segments"]')).toBeVisible();
+  await expect(page.locator('[data-ride-entry-stage="endpoints"]')).toHaveCount(0);
   await expect(page.locator('[data-manual-composer]')).toBeVisible();
 }
 
@@ -75,13 +77,27 @@ export const FIRST_SEGMENT: Readonly<Record<string, readonly [string, string]>> 
   ],
 };
 
-async function pickEntry(scope: Locator, label: string, query: string) {
+export async function pickEntry(scope: Locator, label: string, query: string) {
   const input = scope.getByRole('combobox', { name: label, exact: true });
   await input.fill(query);
   await input.press('Enter');
 }
 
-/** Station entry (W1-S3): line, boarding and alighting station, then the ride date. */
+export async function openEntry(page: Page, theme = 'light') {
+  await page.goto(`/journey?view=record&lang=zh-CN&theme=${theme}&date=${date}`);
+  const form = page.locator('[data-ride-entry]');
+  await expect(form).toBeVisible();
+  return form;
+}
+
+export async function selectEntryCandidate(form: Locator, ...lines: string[]) {
+  const query = lines.map((line) => `[data-entry-line-ids~="${line}"]`).join('');
+  const candidate = form.locator(query).getByRole('radio').first();
+  await candidate.check();
+  await expect(candidate).toBeChecked();
+}
+
+/** Enter endpoints and then select the candidate covering the expected line. */
 export async function enterRide(page: Page, line = trackLine, reverse = false) {
   const composer = page.locator('[data-ride-entry]');
   await expect(composer).toBeVisible();
@@ -90,10 +106,13 @@ export async function enterRide(page: Page, line = trackLine, reverse = false) {
     throw new Error(`no first segment recorded for ${line}`);
   }
   const [from, to] = reverse ? [segment[1], segment[0]] : segment;
-  await pickEntry(composer, entry.scope, line);
+  await composer.getByLabel(entry.departureDate).fill(date);
   await pickEntry(composer, entry.board, from);
   await pickEntry(composer, entry.alight, to);
-  await composer.locator('[data-ride-entry-leg]').first().getByLabel(entry.editDate).fill(date);
+  await selectEntryCandidate(composer, line);
+  await expect(
+    composer.locator('[data-ride-entry-leg]').first().getByLabel(entry.editDate),
+  ).toHaveValue(date);
   await expect(composer.locator('[data-ride-entry-route]')).toBeVisible();
   return composer;
 }

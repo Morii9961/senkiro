@@ -1,0 +1,100 @@
+import { join } from 'node:path';
+import { expect, test } from '@playwright/test';
+import { kansaiTrackGraph } from '@senkiro/data-kansai';
+import type { Map as MaplibreMap } from 'maplibre-gl';
+import {
+  entry,
+  openEntry,
+  pickEntry,
+  selectEntryCandidate,
+  watchErrors,
+} from './exit-gate-3-cases.ts';
+
+const kyoto = 'sk:station:kansai:jr-west-kyoto';
+const osaka = 'sk:station:kansai:jr-west-osaka';
+const yodoyabashi = 'sk:station:kansai:osaka-metro-yodoyabashi';
+const airport = 'sk:station:kansai:jr-west-ksj-007958';
+const kyotoLine = 'sk:line:kansai:jr-west-kyoto';
+const airportLine = 'sk:line:kansai:jr-west-kansai-airport';
+
+test('a station picked on the Route map is used as the entry endpoint', async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.addInitScript(() => {
+    Reflect.set(globalThis, '__SENKIRO_ATLAS_DEBUG__', true);
+  });
+  const form = await openEntry(page);
+  await form.getByRole('button', { name: '从地图选起点' }).click();
+  const picker = form.locator('[data-map-pick="from"]');
+  const canvas = picker.locator('canvas.maplibregl-canvas');
+  await expect(canvas).toBeVisible();
+  const station = kansaiTrackGraph.stations.find(({ id }) => id === kyoto);
+  if (!station) {
+    throw new Error('Published Kyoto Station is missing.');
+  }
+  const center = station.coordinates;
+  const point = await page.evaluate(async ([lon, lat]) => {
+    const map = Reflect.get(globalThis, '__SENKIRO_ATLAS_MAP__') as MaplibreMap;
+    map.jumpTo({ center: [lon, lat], zoom: 15.5 });
+    await new Promise<void>((ready) => {
+      map.once('idle', () => ready());
+      map.triggerRepaint();
+    });
+    const { x, y } = map.project([lon, lat]);
+    return { x, y };
+  }, center);
+  await canvas.click({ position: point });
+  await expect(picker.getByRole('radio', { name: /京都.*JR/ })).toHaveCount(1);
+  await picker.getByRole('radio', { name: /京都.*JR/ }).check();
+  await picker.locator('[data-map-confirm]').click();
+  await expect(picker).toHaveCount(0);
+  await expect(form.getByRole('combobox', { name: entry.board })).toHaveValue(/京都/);
+  await pickEntry(form, entry.alight, osaka);
+  await selectEntryCandidate(form, kyotoLine);
+  await expect(form.locator('[data-ride-entry-leg]')).toHaveCount(1);
+  expect(errors).toEqual([]);
+});
+
+const output = process.env.SENKIRO_ENTRY_CAPTURE_DIR;
+if (output) {
+  const routes = [
+    { id: 'kyoto-osaka', from: kyoto, to: osaka, line: kyotoLine, legs: 1 },
+    { id: 'yodoyabashi-kix', from: yodoyabashi, to: airport, line: airportLine, legs: 3 },
+  ] as const;
+  for (const route of routes) {
+    for (const theme of ['light', 'dark'] as const) {
+      for (const viewport of [
+        { width: 1440, height: 900 },
+        { width: 390, height: 844 },
+      ]) {
+        test(`capture ${route.id} ${viewport.width}x${viewport.height} ${theme}`, async ({
+          page,
+        }) => {
+          const errors = watchErrors(page);
+          await page.setViewportSize(viewport);
+          const form = await openEntry(page, theme);
+          await form.getByLabel(entry.departureTime).fill('09:00');
+          await pickEntry(form, entry.board, route.from);
+          await pickEntry(form, entry.alight, route.to);
+          await expect(form.getByText(entry.planning, { exact: true })).toHaveCount(0);
+          await selectEntryCandidate(form, route.line);
+          if (route.id === 'yodoyabashi-kix') {
+            await expect(form.locator('[data-ride-entry-paths]')).toContainText(entry.trackOnly);
+          }
+          await expect(form.locator('[data-ride-entry-leg]')).toHaveCount(route.legs);
+          await expect(form.getByText(entry.quoting, { exact: true })).toHaveCount(0);
+          await form
+            .locator('[data-ride-entry-paths]')
+            .evaluate(
+              (element, block: ScrollLogicalPosition) => element.scrollIntoView({ block }),
+              viewport.width === 390 ? 'start' : 'center',
+            );
+          await page.screenshot({
+            path: join(output, `${route.id}-${viewport.width}x${viewport.height}-${theme}.png`),
+            animations: 'disabled',
+          });
+          expect(errors).toEqual([]);
+        });
+      }
+    }
+  }
+}
