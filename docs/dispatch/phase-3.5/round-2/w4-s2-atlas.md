@@ -2,7 +2,7 @@
 
 | 正式单号 | 对应反馈 | 执行模型 | 工作树 / 分支 |
 |---|---|---|---|
-| P3.5-W4-S2 | 第二轮第 1、2 条 | Codex Sol | `E:\Workteree\SENKIRO\p35v2-atlas` / `feat/p35v2-atlas` |
+| P3.5-W4-S2 | 第二轮第 1、2 条 | Claude Opus 5.5 | `E:\Workteree\SENKIRO\p35v2-atlas` / `feat/p35v2-atlas` |
 
 **来由**　Morii 指出站条目里写着“未收录”“独立车站，不属于任何车站复合体”这类没有内容的栏，没有的东西不该显示；地图缩小后站名、运营商标签和线名挤在一起很难受；线路和站号要用官方图标。
 
@@ -39,9 +39,9 @@
 ## 独立窗口启动词（总控定稿）
 
 ```text
-你负责 SENKIRO Phase 3.5 第二轮修订单 P3.5-W4-S2「Atlas 空栏隐藏、低缩放密度、官方徽标」，执行模型 Codex Sol。在 E:\Workteree\SENKIRO\p35v2-atlas 打开独立窗口，分支 feat/p35v2-atlas。请用简体中文。先核对路径、分支、HEAD 与干净状态，记录开工基线，再 pnpm install --frozen-lockfile。若目录不存在，执行 git -C "E:\SENKIRO\worktrees\integration-phase-3.5" worktree add "E:\Workteree\SENKIRO\p35v2-atlas" feat/p35v2-atlas 自行挂出。不要在 E:\SENKIRO（main 检出，含 Morii 的未跟踪文件）里写入。集成目标为 integration/phase-3.5。
+你负责 SENKIRO Phase 3.5 第二轮修订单 P3.5-W4-S2「Atlas 空栏隐藏、低缩放密度、官方徽标」，执行模型 Claude Opus 5.5。在 E:\Workteree\SENKIRO\p35v2-atlas 打开独立窗口，分支 feat/p35v2-atlas。请用简体中文。先核对路径、分支、HEAD 与干净状态，记录开工基线，再 pnpm install --frozen-lockfile。若目录不存在，执行 git -C "E:\SENKIRO\worktrees\integration-phase-3.5" worktree add "E:\Workteree\SENKIRO\p35v2-atlas" feat/p35v2-atlas 自行挂出。不要在 E:\SENKIRO（main 检出，含 Morii 的未跟踪文件）里写入。集成目标为 integration/phase-3.5。
 先读集成树 E:\SENKIRO\worktrees\integration-phase-3.5 下 docs/dispatch/phase-3.5/round-2/w4-s2-atlas.md 全文、同目录 README.md、docs/dispatch/mvp-revision/original-round-2.md（Morii 原话）与 docs/dispatch/HANDOFF_PROTOCOL.md。
 按派单「要做的事」推进，只改 ownedPaths 内的文件；写区外改动、现状与派单不符、需要新增依赖或改契约时，先停下报总控。验收按派单逐条做，命令首跑与复跑分开记录，不放宽超时和断言；涉及界面的改动要在 PowerShell 里实拍并打开每张核看。
-署名：每笔提交正文后空一行，只加 Co-authored-by: Codex <267193182+codex@users.noreply.github.com>，不加其他执行者的行；若实际执行模型与派单不同，按实际执行者署名并在报告写明。提交后用 git log -1 --format=%(trailers) 核对。
+署名：每笔提交正文后空一行，只加 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>，不加其他执行者的行；若实际执行模型与派单不同，按实际执行者署名并在报告写明。提交后用 git log -1 --format=%(trailers) 核对。
 五小时额度近 95% 时停在干净提交点并写 PAUSED_QUOTA。完成后提交 docs/dispatch/reports/p35v2-atlas.md，标题及回执标注 P3.5-W4-S2，回交 READY_FOR_MERGE、完整 HEAD、命令及退出码、已测与未测。合并和推送由总控负责。
 ```

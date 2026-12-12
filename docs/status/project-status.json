@@ -2,7 +2,7 @@
   "schema_version": "1.1",
   "project_id": "senkiro.main",
   "project_name": "SENKIRO",
-  "snapshot_at": "2026-12-12T13:29:01+08:00",
+  "snapshot_at": "2026-12-12T13:33:45+08:00",
   "source": {
     "branch": "integration/phase-3.5",
     "base_main_sha": "a1a4eb6",
@@ -604,6 +604,15 @@
       "refs": [
         "docs/dispatch/phase-3.5/round-2/README.md"
       ]
+    },
+    {
+      "id": "p35_round2_no_art_on_sol",
+      "date": "2026-12-12",
+      "by": "morii",
+      "decision": "涉及美术的单不交给 Codex Sol：W4-S2、W4-S5 改 Claude Opus 5.5，W4-S4 改 Codex Sol；Sol 单界面沿用现有样式。",
+      "refs": [
+        "docs/dispatch/phase-3.5/round-2/README.md"
+      ]
     }
   ],
   "phase_3_5": {
@@ -862,7 +871,7 @@
         "id": "P3.5-W4-S2",
         "title": "Atlas 空栏隐藏、低缩放密度、官方徽标",
         "status": "released",
-        "executor": "Codex Sol",
+        "executor": "Claude Opus 5.5",
         "brief": "docs/dispatch/phase-3.5/round-2/w4-s2-atlas.md",
         "worktree": "E:/Workteree/SENKIRO/p35v2-atlas",
         "review": "2026-12-12 放行"
@@ -880,7 +889,7 @@
         "id": "P3.5-W4-S4",
         "title": "乘车录入重做",
         "status": "released",
-        "executor": "Claude Opus 5.5",
+        "executor": "Codex Sol",
         "brief": "docs/dispatch/phase-3.5/round-2/w4-s4-entry.md",
         "worktree": "E:/Workteree/SENKIRO/p35v2-entry",
         "review": "2026-12-12 放行"
@@ -889,7 +898,7 @@
         "id": "P3.5-W4-S5",
         "title": "全屏足迹大地图与分层完成度",
         "status": "released",
-        "executor": "Codex Sol",
+        "executor": "Claude Opus 5.5",
         "brief": "docs/dispatch/phase-3.5/round-2/w4-s5-footprint.md",
         "worktree": "E:/Workteree/SENKIRO/p35v2-footprint",
         "review": "2026-12-12 放行"

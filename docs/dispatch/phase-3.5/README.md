@@ -453,3 +453,4 @@ Morii 体验 `main@a489c20` 后提出 9 条新问题，仍归 Phase 3.5。[原�
 
 **2026-12-12 补充裁定。** Morii 确认 D1–D5 全部按默认做法执行：官方线路记号与站号按公开规格自绘 SVG；仿真车票保留永久水印、不画条码二维码磁条、不用官方商标图形；本机安装 Blender，脚本化建模导出 glb；全国足迹底图覆盖全国，完成度只算关西、关东；Atlas、Route、Journey 默认半屏、足迹默认全屏，模式写进 URL。执行模型调整为：普通任务用 Claude Opus 5.5 或 Codex Sol，只有车型 3D 精模（W4-S7）用 Codex GPT-6.3 Astra；调研仍用 Claude Haiku 5.5。
 
+**再调整（同日）。** Morii 要求涉及美术的单不交给 Codex Sol：Atlas 密度与官方徽标（W4-S2）、全屏足迹大地图（W4-S5）改由 Claude Opus 5.5 执行；录入重做（W4-S4）改由 Codex Sol 执行。Codex Sol 的两单（W4-S3、W4-S4）只做逻辑和流程，界面沿用现有样式与组件，新视觉需求交 W5。
