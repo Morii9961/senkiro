@@ -10,7 +10,7 @@
 | --- | --- | --- | --- |
 | [P3.5-W3-S1](../dispatch/phase-3.5/round-2/w3-s1-symbols.md) | 官方线路记号与站号调研 | Claude Haiku 5.5 | 首轮回交，改做官方素材清单 |
 | [P3.5-W3-S2](../dispatch/phase-3.5/round-2/w3-s2-tickets.md) | 真实乘车券版式调研 | Claude Haiku 5.5 | 首轮回交，退回补查 |
-| [P3.5-W3-S3](../dispatch/phase-3.5/round-2/w3-s3-national.md) | 全国底图与分层区域调研 | Claude Haiku 5.5 | 已派，待开窗 |
+| [P3.5-W3-S3](../dispatch/phase-3.5/round-2/w3-s3-national.md) | 全国底图与分层区域调研 | Claude Haiku 5.5 | **已合入 0fe712e** |
 | [P3.5-W3-S4](../dispatch/phase-3.5/round-2/w3-s4-models.md) | Blender 建模管线调研 | Claude Haiku 5.5 | 已派，待开窗 |
 | [P3.5-W4-S1](../dispatch/phase-3.5/round-2/w4-s1-layout.md) | 半屏 / 全屏布局 | Claude Opus 5.5 | 已派，待开窗 |
 | [P3.5-W4-S2](../dispatch/phase-3.5/round-2/w4-s2-atlas.md) | Atlas 空栏、低缩放密度、官方徽标 | Claude Opus 5.5 | 已派，第一段可开工 |

@@ -53,3 +53,12 @@
 
 派单原写区漏列了 `apps/web/tests/` 下的单测，补上：本单可改 `apps/web/tests/` 中的 `journey-vehicles/atlas-journey.test.tsx`、`journey-vehicles/journey-flow.test.tsx`。迁移测试时原有行为断言不删，改不了的先报总控。其他单测文件归别的单，需要改先请示。
 
+## 第二段要求（总控 2026-12-12，据 W3-S3 调研与裁定）
+
+W3-S3 已合入（`docs/mvp-revision-data/round-2/national-map.md`、`national-map.json`），Q1–Q5 的裁定见 [w3-s3-national.md](w3-s3-national.md#验收与裁定总控-2026-12-12)。第一段回交后，总控会据此发第二段续做词，要点先写在这里：
+1. **新建数据包 `packages/data-japan/`**：全国铁道线形取 N02-25，全国都道府县边界取 N03-2026，都是 CC BY 4.0，产物与界面都要标出典。原始数据放 `SENKIRO_RAW_DIR`，不入库；构建脚本可复现。
+2. **体积**：全国产物上限 25 MiB（本包自带测试），按缩放分级简化，尽量压到 15 MiB 左右；只在足迹大地图按需加载，不进 Atlas 首屏。
+3. **显示**：全国线形作为灰色底图画在最下面；关西、关东的精细数据（仍是 N02-24）画在上面，点亮只发生在精细数据上。未收录地区灰色显示，点开说明“未收录”。
+4. **分层**：全国 → 八地方（北海道、东北、关东、中部含北陆、近畿（关西）、中国、四国、九州·冲绳）→ 都道府县；完成度分母只算关西、关东（D4）。
+5. **读取器**：用 N03 包内的 GeoJSON 或 Shapefile，配合现有 zip 读取与纯 TypeScript 解析；`packages/data-pipeline/src/` 下只能新增文件，改现有读取器或加依赖先请示。
+6. **第二段写区**：`packages/data-japan/**`（新建）、`packages/data-pipeline/src/` 下新增的读取器文件，以及本单原写区。

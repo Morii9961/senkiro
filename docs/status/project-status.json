@@ -2,7 +2,7 @@
   "schema_version": "1.1",
   "project_id": "senkiro.main",
   "project_name": "SENKIRO",
-  "snapshot_at": "2026-12-12T13:53:18+08:00",
+  "snapshot_at": "2026-12-12T13:56:37+08:00",
   "source": {
     "branch": "integration/phase-3.5",
     "base_main_sha": "a1a4eb6",
@@ -623,6 +623,15 @@
         "docs/dispatch/phase-3.5/round-2/w3-s1-symbols.md",
         "docs/dispatch/phase-3.5/round-2/w4-s2-atlas.md"
       ]
+    },
+    {
+      "id": "p35_round2_w3s3_q1_q5",
+      "date": "2026-12-12",
+      "by": "coordinator",
+      "decision": "全国底图用 N02-25（关西关东精细数据本轮保持 N02-24）；全国只取 N03-2026 都道府县边界；新建 packages/data-japan 自带 25 MiB 上限；常见八地方；不引入 GML 库。",
+      "refs": [
+        "docs/dispatch/phase-3.5/round-2/w3-s3-national.md"
+      ]
     }
   ],
   "phase_3_5": {
@@ -855,12 +864,15 @@
       {
         "id": "P3.5-W3-S3",
         "title": "全国铁道底图与分层区域数据调研",
-        "status": "released",
+        "status": "merged",
         "executor": "Claude Haiku 5.5",
         "brief": "docs/dispatch/phase-3.5/round-2/w3-s3-national.md",
         "worktree": "E:/Workteree/SENKIRO/p35v2-national-research",
         "review": "2026-12-12 放行",
-        "state_note": "已派，待开窗"
+        "state_note": "已合入 0fe712e；Q1–Q5 已裁定，写入 W4-S5 第二段要求",
+        "merge": "0fe712e",
+        "head": "13c2b0d",
+        "report": "docs/dispatch/reports/p35v2-national-research.md"
       },
       {
         "id": "P3.5-W3-S4",
