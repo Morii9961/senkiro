@@ -2,7 +2,7 @@
   "schema_version": "1.1",
   "project_id": "senkiro.main",
   "project_name": "SENKIRO",
-  "snapshot_at": "2026-12-12T23:15:07+08:00",
+  "snapshot_at": "2026-12-12T23:17:52+08:00",
   "source": {
     "branch": "integration/phase-3.5",
     "base_main_sha": "a1a4eb6",
@@ -961,7 +961,7 @@
         "state_note": "已派，待开窗",
         "window_state": "in_progress",
         "last_handback": "5094a31 BLOCKED 两问：原因粒度、旧链接单测；已批",
-        "next_step": "Morii 贴「两问批复」续做词，并确认窗口为 Sol"
+        "next_step": "Morii 已确认窗口为 Sol 并贴续做词；执行者实现中"
       },
       {
         "id": "P3.5-W4-S4",
@@ -985,9 +985,9 @@
         "worktree": "E:/Workteree/SENKIRO/p35v2-footprint",
         "review": "2026-12-12 放行",
         "state_note": "已派，第一段可开工",
-        "window_state": "ready",
+        "window_state": "in_progress",
         "last_handback": "dcad4ce 第一段 READY；E2E 155 全过，实拍 16 张",
-        "next_step": "S4 合入后总控验收合并第一段，再发第二段续做"
+        "next_step": "第一段待总控在 S4 后合并；第二段 data-japan 已开工"
       },
       {
         "id": "P3.5-W4-S6",
@@ -1013,7 +1013,7 @@
         "state_note": "单测已批复，第一段续做；Blender 未装上，待 Morii 手动安装",
         "window_state": "in_progress",
         "last_handback": "c885925 第一段检查点；E2E 153/153，窗口仅见 GPT-6",
-        "next_step": "Morii 确认窗口为 Astra 后贴第二段续做词"
+        "next_step": "Morii 已确认窗口为 Astra 并贴第二段续做词；京阪 8000 试点中"
       }
     ],
     "launch_prompts": "docs/dispatch/phase-3.5/round-2/启动词合集.md",
@@ -1028,6 +1028,6 @@
         "next_step": "无"
       }
     ],
-    "board_updated_at": "2026-12-12T23:15:07+08:00"
+    "board_updated_at": "2026-12-12T23:17:53+08:00"
   }
 }

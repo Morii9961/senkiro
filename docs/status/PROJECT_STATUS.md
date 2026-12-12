@@ -1,13 +1,13 @@
 # SENKIRO 项目状态
 
-快照 2026-12-12T23:15:07+08:00 · 协议 1.1 · 项目 ID `senkiro.main` · 总控 P3.5-Coord · [Claude](../dispatch/phase-3.5/P3.5-COORD-HANDOFF.md) · [署名更正与新旧 SHA](../dispatch/mvp-revision/commit-attribution.md)
+快照 2026-12-12T23:17:53+08:00 · 协议 1.1 · 项目 ID `senkiro.main` · 总控 P3.5-Coord · [Claude](../dispatch/phase-3.5/P3.5-COORD-HANDOFF.md) · [署名更正与新旧 SHA](../dispatch/mvp-revision/commit-attribution.md)
 
 **当前工作：Phase 3.5 · Web MVP 体验修订已全部完成，2026-12-09 发布到 `main@a489c20`。** 集成线 `integration/phase-3.5` 与 `main` 代码一致。19 个单元全部合入：原定 9 单（Exit Gate 3.5）、后续 F1–F3、Exhibition Timetable UI 重构，以及清理 UI 合并问题清单的修复单 R1–R6。总控为 Claude，[派单、验收记录与启动词](../dispatch/phase-3.5/README.md)。署名按实际执行者，规则见 [HANDOFF_PROTOCOL §2 第 5 条](../dispatch/HANDOFF_PROTOCOL.md)；历史旧号见[对照表](../dispatch/mvp-revision/commit-sha-map.csv)。
 
 **进行中：Phase 3.5 第二轮修订（2026-12-12 开局）。** Morii 体验发布版后提出 9 条问题，[原话与原图](../dispatch/mvp-revision/original-round-2.md)，[计划与派单总览](../dispatch/phase-3.5/round-2/README.md)。W3 调研 4 单与 W4 实施 7 单已派，[启动词合集](../dispatch/phase-3.5/round-2/启动词合集.md)按开窗顺序排好；D1–D5 已按默认做法裁定；Blender 由 Claude Haiku 5.5 小会话安装中。W5 收官后再发布 `main`。Phase 4 在第二轮之后。
 
 <!-- R2-BOARD:BEGIN（由 project-status.json 生成，勿手改） -->
-**第二轮会话状态**（更新于 2026-12-12 23:15）：共 11 单 · 已合入 4 · 待验收 2 · 进行中 5
+**第二轮会话状态**（更新于 2026-12-12 23:17）：共 11 单 · 已合入 4 · 待验收 1 · 进行中 6
 
 | 单号 / 会话 | 内容 | 执行模型 | 状态 | 最近一次回执 | 下一步 |
 | --- | --- | --- | --- | --- | --- |
@@ -17,11 +17,11 @@
 | [P3.5-W3-S4](../dispatch/phase-3.5/round-2/w3-s4-models.md) | Blender 建模管线与参考资料调研 | Claude Haiku 5.5 | **已合入** | 合入；试点京阪 8000，Draco；多余的复跑会话已由总控停止 | 无 |
 | [P3.5-W4-S1](../dispatch/phase-3.5/round-2/w4-s1-layout.md) | 半屏 / 全屏布局统一 | Claude Opus 5.5（重做） | **进行中** | 打回：原 Haiku 版本 6988c82…65761c8 作废，已备份 | Opus 已确认停掉旧 E2E，正在重置并从零重做，完成后直接汇报 |
 | [P3.5-W4-S2](../dispatch/phase-3.5/round-2/w4-s2-atlas.md) | Atlas 空栏隐藏、低缩放密度、官方徽标 | Claude Opus 5.5 | **进行中** | 第一段改动中（6 个文件未提交） | Morii 指示恢复，完成第一段后直接汇报 |
-| [P3.5-W4-S3](../dispatch/phase-3.5/round-2/w4-s3-route.md) | 路线规划与票价一体化 | Codex Sol | **进行中** | 5094a31 BLOCKED 两问：原因粒度、旧链接单测；已批 | Morii 贴「两问批复」续做词，并确认窗口为 Sol |
+| [P3.5-W4-S3](../dispatch/phase-3.5/round-2/w4-s3-route.md) | 路线规划与票价一体化 | Codex Sol | **进行中** | 5094a31 BLOCKED 两问：原因粒度、旧链接单测；已批 | Morii 已确认窗口为 Sol 并贴续做词；执行者实现中 |
 | [P3.5-W4-S4](../dispatch/phase-3.5/round-2/w4-s4-entry.md) | 乘车录入重做 | Codex Sol | **待验收** | c6fa24e READY；pnpm test 复跑 0 | 总控本地合并 b66138d，check/test/build 与全量 E2E 运行中 |
-| [P3.5-W4-S5](../dispatch/phase-3.5/round-2/w4-s5-footprint.md) | 全屏足迹大地图与分层完成度 | Claude Opus 5.5 | **待验收** | dcad4ce 第一段 READY；E2E 155 全过，实拍 16 张 | S4 合入后总控验收合并第一段，再发第二段续做 |
+| [P3.5-W4-S5](../dispatch/phase-3.5/round-2/w4-s5-footprint.md) | 全屏足迹大地图与分层完成度 | Claude Opus 5.5 | **进行中** | dcad4ce 第一段 READY；E2E 155 全过，实拍 16 张 | 第一段待总控在 S4 后合并；第二段 data-japan 已开工 |
 | [P3.5-W4-S6](../dispatch/phase-3.5/round-2/w4-s6-tickets.md) | 仿真乘车券与按运营方自动匹配 | Claude Opus 5.5 | **进行中** | c9ddb81；styleId 契约 v1.2 已提交，票面实现中 | Morii 指示恢复，完成后直接汇报 |
-| [P3.5-W4-S7](../dispatch/phase-3.5/round-2/w4-s7-vehicles.md) | 去掉特征表；Blender 精模 | Codex GPT-6.3 Astra | **进行中** | c885925 第一段检查点；E2E 153/153，窗口仅见 GPT-6 | Morii 确认窗口为 Astra 后贴第二段续做词 |
+| [P3.5-W4-S7](../dispatch/phase-3.5/round-2/w4-s7-vehicles.md) | 去掉特征表；Blender 精模 | Codex GPT-6.3 Astra | **进行中** | c885925 第一段检查点；E2E 153/153，窗口仅见 GPT-6 | Morii 已确认窗口为 Astra 并贴第二段续做词；京阪 8000 试点中 |
 | Blender 安装 | 安装 Blender 4.5 LTS | Claude Haiku 5.5（总控小会话） | **已合入** | Blender 5.3.1 已装好并核对（E:\Program Files\Blender Foundation\Blender 5.3） | 无 |
 <!-- R2-BOARD:END -->
 
