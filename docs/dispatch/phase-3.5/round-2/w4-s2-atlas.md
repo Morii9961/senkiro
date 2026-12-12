@@ -45,3 +45,8 @@
 署名：每笔提交正文后空一行，只加 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>，不加其他执行者的行；若实际执行模型与派单不同，按实际执行者署名并在报告写明。提交后用 git log -1 --format=%(trailers) 核对。
 五小时额度近 95% 时停在干净提交点并写 PAUSED_QUOTA。完成后提交 docs/dispatch/reports/p35v2-atlas.md，标题及回执标注 P3.5-W4-S2，回交 READY_FOR_MERGE、完整 HEAD、命令及退出码、已测与未测。合并和推送由总控负责。
 ```
+
+## 单测写区补充（总控 2026-12-12）
+
+派单原写区漏列了 `apps/web/tests/` 下的单测，补上：本单可改 `apps/web/tests/` 中的 `atlas.test.tsx`、`atlas-encyclopedia.test.tsx`、`atlas-pick.test.ts`、`atlas-real-data.test.ts`、`tiles-plugin.test.ts`。迁移测试时原有行为断言不删，改不了的先报总控。其他单测文件归别的单，需要改先请示。
+

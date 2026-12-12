@@ -2,7 +2,7 @@
   "schema_version": "1.1",
   "project_id": "senkiro.main",
   "project_name": "SENKIRO",
-  "snapshot_at": "2026-12-12T13:46:37+08:00",
+  "snapshot_at": "2026-12-12T13:50:26+08:00",
   "source": {
     "branch": "integration/phase-3.5",
     "base_main_sha": "a1a4eb6",
@@ -840,7 +840,7 @@
         "brief": "docs/dispatch/phase-3.5/round-2/w3-s2-tickets.md",
         "worktree": "E:/Workteree/SENKIRO/p35v2-ticket-research",
         "review": "2026-12-12 放行",
-        "state_note": "已派，待开窗"
+        "state_note": "首轮回交 7827c99，退回补查（Commons 真实票面、日文维基）"
       },
       {
         "id": "P3.5-W3-S3",
@@ -900,7 +900,7 @@
         "brief": "docs/dispatch/phase-3.5/round-2/w4-s4-entry.md",
         "worktree": "E:/Workteree/SENKIRO/p35v2-entry",
         "review": "2026-12-12 放行",
-        "state_note": "已派，待开窗"
+        "state_note": "写区已批复（JourneyWorkspace.tsx、tests/mvpr-journey/**），续做中"
       },
       {
         "id": "P3.5-W4-S5",
@@ -930,10 +930,10 @@
         "brief": "docs/dispatch/phase-3.5/round-2/w4-s7-vehicles.md",
         "worktree": "E:/Workteree/SENKIRO/p35v2-vehicles",
         "review": "2026-12-12 放行",
-        "state_note": "已派，第一段可开工；Blender 安装中"
+        "state_note": "已派，第一段可开工；Blender 4.5 LTS 安装中"
       }
     ],
     "launch_prompts": "docs/dispatch/phase-3.5/round-2/启动词合集.md",
-    "blender": "Claude Haiku 5.5 小会话安装中（2026-12-12），仅 W4-S7 第二段使用。"
+    "blender": "Claude Haiku 5.5 小会话用 winget 安装 Blender 4.5 LTS（4.5.10），进行中；仅 W4-S7 第二段使用。"
   }
 }

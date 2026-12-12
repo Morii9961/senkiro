@@ -454,3 +454,11 @@ Morii 体验 `main@a489c20` 后提出 9 条新问题，仍归 Phase 3.5。[原�
 **2026-12-12 补充裁定。** Morii 确认 D1–D5 全部按默认做法执行：官方线路记号与站号按公开规格自绘 SVG；仿真车票保留永久水印、不画条码二维码磁条、不用官方商标图形；本机安装 Blender，脚本化建模导出 glb；全国足迹底图覆盖全国，完成度只算关西、关东；Atlas、Route、Journey 默认半屏、足迹默认全屏，模式写进 URL。执行模型调整为：普通任务用 Claude Opus 5.5 或 Codex Sol，只有车型 3D 精模（W4-S7）用 Codex GPT-6.3 Astra；调研仍用 Claude Haiku 5.5。
 
 **再调整（同日）。** Morii 要求涉及美术的单不交给 Codex Sol：Atlas 密度与官方徽标（W4-S2）、全屏足迹大地图（W4-S5）改由 Claude Opus 5.5 执行；录入重做（W4-S4）改由 Codex Sol 执行。Codex Sol 的两单（W4-S3、W4-S4）只做逻辑和流程，界面沿用现有样式与组件，新视觉需求交 W5。
+
+## 2026-12-12 · 第二轮首批回执
+
+- **W4-S4 写区批复。** 执行者在开工基线停下请示两处写区：`JourneyWorkspace.tsx`（把 Route 草稿接到新流程第 3 步）和 `apps/web/tests/mvpr-journey/**`（迁移旧交互）。两处都批，[批复与续做启动词](round-2/w4-s4-entry.md#写区批复总控-2026-12-12)。
+- **单测写区补充。** S4 的请示暴露出派单漏列了 `apps/web/tests/` 下的单测，总控已按功能给 W4 七单逐一补上，见[计划第 4 节](round-2/README.md#4-写区划分w4-七单互不重叠)。
+- **W3-S2 补查。** 候选头 `7827c99` 没有凭记忆补写，但 36 处“未找到”、只核实四家，不够 W4-S6 用。暂不合入，要求改用 Wikimedia Commons 的真实票面照片和日文维基补查八家主要运营方，[补查要求与续做启动词](round-2/w3-s2-tickets.md#第一轮验收补查总控-2026-12-12)。仍拿不到的官方文件再请 Morii 手动下载。
+- **Blender。** Claude Haiku 5.5 小会话正在用 winget 安装 Blender 4.5 LTS（4.5.10，winget 的 LTS 专用 ID 目前到 4.5）。
+

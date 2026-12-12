@@ -64,6 +64,8 @@
 | S6 纪念票 | `packages/ticket-museum/**`、`apps/web/src/features/tickets-museum/**`；契约与本地库改动先请示（同 F1 的做法） | `exit-gate-3-data.spec.ts`、`museum-face.spec.ts` |
 | S7 车型 | `packages/rolling-stock/**`、`apps/web/src/features/vehicles/**`、模型资产目录 | 无 |
 
+**单测（`apps/web/tests/`，2026-12-12 补充）**：S1 `shell`、`search`、`mvpr-exit/navigation`、`mvpr-map/atlas-camera`、`phase0-followups`、`slots-integration`、`e2e-console-errors`；S2 `atlas*`、`tiles-plugin`；S3 `route-*`；S4 `mvpr-journey/**`、`mvpr-exit/ride-entry-wiring`、`ride-draft`；S5 `journey-vehicles/{atlas-journey,journey-flow}`；S6 `tickets-museum/**`；S7 `journey-vehicles/vehicles-catalog`、`mvpr-vehicles/**`。各包自己的 `packages/*/tests` 随包归属。
+
 各单新增的 E2E 一律新建文件 `apps/web/tests/e2e/p35v2-<单名>.spec.ts`。`bundle.spec.ts` 归 W5；包体超预算时先请示。写区外的改动一律先停下请示。
 
 ## 5. 一步一步的流程
