@@ -32,6 +32,7 @@
     }
   },
   "files": [
+    "assets/models",
     "dist",
     "src"
   ],

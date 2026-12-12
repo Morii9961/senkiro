@@ -1,0 +1,26 @@
+{
+  "official": {
+    "maxMm": [18900, 2780, 4205],
+    "source": "https://www.keihan.co.jp/traffic/railfan/vehicle/8000.html",
+    "note": "2023 年 8 月，先头车最大长、宽、高，非车体长或屋顶高"
+  },
+  "bogie": {
+    "type": "KW-88",
+    "gaugeMm": 1435,
+    "wheelbaseMm": 2100,
+    "wheelDiameterMm": 860,
+    "accuracy": "近似（二手）",
+    "source": "https://rail.hobidas.com/library/7512/"
+  },
+  "door": {
+    "widthMm": 1100,
+    "accuracy": "近似（二手）",
+    "source": "https://ja.wikipedia.org/wiki/京阪8000系電車#車体"
+  },
+  "note": "先头车最大外廓取自京阪。轴距、轨距、轮径和门宽采用二手资料近似值。其他局部形状和位置是美术近似，非实测或工程尺寸。",
+  "roof": {
+    "reference": "8001 Mc",
+    "pantographs": 2,
+    "source": "https://railfile.jp/keihan/car/2017/06/8001.html"
+  }
+}

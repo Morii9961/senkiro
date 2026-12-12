@@ -226,6 +226,7 @@ export class RollingStockSceneController {
   private activeLod: LodLevel = 'high';
   private cacheSource: 'memory-hit' | 'store-hit' | 'generated' | null = null;
   private vehicleGroup: Group | null = null;
+  private detailedGroup: Group | null = null;
   private vehicleBounds = new Box3();
   private vehicleTriangles = 0;
   private theme: AppTheme = 'light';
@@ -310,6 +311,7 @@ export class RollingStockSceneController {
     this.updateAriaLabel();
 
     if (changed) {
+      this.releaseDetail();
       this.loadActiveMesh(this.resolveLodForPreset(this.cameraPreset));
       this.applyCameraPreset(this.cameraPreset);
     }
@@ -428,6 +430,7 @@ export class RollingStockSceneController {
     canvas?.removeEventListener('keydown', this.onKeyDown);
 
     this.clearVehicle();
+    this.releaseDetail();
     if (!this.disposedStaticResources) {
       this.plinthGeo.dispose();
       this.plinthMat.dispose();
@@ -462,21 +465,63 @@ export class RollingStockSceneController {
     if (!this.seriesId) {
       return;
     }
-    this.clearVehicle();
+    this.activeLod = lod;
+    if (lod === 'high' && this.detailedGroup) {
+      this.showMesh(this.detailedGroup, null);
+      return;
+    }
     const { group, source } = this.cache.instantiateFromCache(this.seriesId, lod);
+    this.showMesh(group, source);
+
+    if (this.renderer && lod === 'high' && this.seriesId === 'sk:vehicle:jp:keihan-8000') {
+      void this.loadDetail(group);
+    }
+  }
+
+  private async loadDetail(fallback: Group): Promise<void> {
+    let detail: Group;
+    try {
+      const { loadKeihan8000 } = await import('./keihan-8000.ts');
+      detail = await loadKeihan8000();
+    } catch {
+      // The procedural model is already visible and remains fully interactive.
+      return;
+    }
+    // A different series, LOD or unmount can supersede this request.
+    if (this.vehicleGroup !== fallback) {
+      disposeObject3DResources(detail);
+      return;
+    }
+    this.detailedGroup = detail;
+    this.showMesh(detail, null);
+    this.invalidate();
+  }
+
+  private showMesh(group: Group, source: RollingStockControllerStats['cacheSource']): void {
+    this.clearVehicle();
     const measured = measureObjectTrianglesAndBounds(group);
     this.vehicleGroup = group;
     this.vehicleBounds = measured.boundingBox;
     this.vehicleTriangles = measured.triangles;
-    this.activeLod = lod;
     this.cacheSource = source;
     this.scene.add(group);
+  }
+
+  private releaseDetail(): void {
+    if (this.detailedGroup) {
+      if (this.vehicleGroup !== this.detailedGroup) {
+        disposeObject3DResources(this.detailedGroup);
+      }
+      this.detailedGroup = null;
+    }
   }
 
   private clearVehicle(): void {
     if (this.vehicleGroup) {
       this.scene.remove(this.vehicleGroup);
-      disposeObject3DResources(this.vehicleGroup);
+      if (this.vehicleGroup !== this.detailedGroup) {
+        disposeObject3DResources(this.vehicleGroup);
+      }
       this.vehicleGroup = null;
       this.vehicleTriangles = 0;
     }
