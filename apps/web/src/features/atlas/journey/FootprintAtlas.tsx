@@ -233,6 +233,10 @@ export function FootprintAtlas({
 
   const jumpTo = (id: FootprintScopeId) => {
     setScopeId(id);
+    // Keep the chosen area's row in view in the panel (it may be far down the list).
+    document
+      .querySelector(`[data-footprint-scope="${id}"]`)
+      ?.scrollIntoView?.({ block: 'nearest' });
     setCamera((previous) => ({ key: previous.key + 1, bounds: footprintJumpBounds(id) }));
   };
   const chooseLine = (next: SkId<'line'> | null) => {
@@ -253,7 +257,7 @@ export function FootprintAtlas({
 
   const padding = narrow
     ? {
-        top: 96,
+        top: 128,
         right: 24,
         bottom: panelOpen ? Math.round(window.innerHeight * 0.48) : 72,
         left: 24,

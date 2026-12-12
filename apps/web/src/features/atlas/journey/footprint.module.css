@@ -56,7 +56,7 @@
   padding: var(--sk-space-2) var(--sk-space-4);
   border: var(--sk-hairline) solid var(--sk-color-hairline);
   border-radius: var(--sk-radius-md);
-  background: color-mix(in srgb, var(--sk-color-surface) 94%, transparent);
+  background: var(--sk-color-surface);
   box-shadow: var(--sk-shadow-float);
   pointer-events: auto;
 }
@@ -120,7 +120,7 @@
   width: min(24rem, calc(100vw - 2 * var(--sk-space-3)));
   border: var(--sk-hairline) solid var(--sk-color-hairline);
   border-radius: var(--sk-radius-md);
-  background: color-mix(in srgb, var(--sk-color-surface) 96%, transparent);
+  background: var(--sk-color-surface);
   box-shadow: var(--sk-shadow-float);
 }
 
@@ -497,6 +497,12 @@
 
   .legend {
     display: none;
+  }
+
+  /* Zoom and sources move under the top bar, clear of the bottom sheet. */
+  .mapFrame :global(.maplibregl-ctrl-bottom-right) {
+    top: 7.5rem;
+    bottom: auto;
   }
 }
 
