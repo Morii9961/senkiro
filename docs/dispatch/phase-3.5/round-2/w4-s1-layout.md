@@ -54,3 +54,8 @@
 2. **Atlas 全屏时地图怎么处理**：待 Morii 拍板，先不动。
 3. **Profile 默认半屏**：确认。
 署名：本单实际执行者是 Codex，提交只加 `Co-authored-by: Codex <267193182+codex@users.noreply.github.com>`（上面那笔 Claude 改动除外），报告 Model Used 写实际标识。
+
+## 更正与 Atlas 全屏裁定（总控 2026-12-12）
+
+上一节把执行者写成“GPT / Codex 窗口”是总控误判：W4-S1 的执行者就是派单指定的 Claude Opus 5.5 窗口，三个单测文件也是它自己改的，提交照常只署 Claude 行。上一节中关于 GPT 窗口和署名的安排作废。
+**Atlas 全屏（Morii 定为方案 A）**：Atlas 的全屏是地图铺满屏幕、左侧展签栏收起（可再展开），不隐藏地图；Route、Journey、Profile 的全屏仍是整页。

@@ -2,7 +2,7 @@
   "schema_version": "1.1",
   "project_id": "senkiro.main",
   "project_name": "SENKIRO",
-  "snapshot_at": "2026-12-12T18:16:38+08:00",
+  "snapshot_at": "2026-12-12T18:18:35+08:00",
   "source": {
     "branch": "integration/phase-3.5",
     "base_main_sha": "a1a4eb6",
@@ -639,6 +639,15 @@
       "by": "morii",
       "decision": "Claude 执行的会话直接向总控汇报（SendMessage），不经 Morii 转贴；Codex 窗口仍由 Morii 转贴。",
       "refs": []
+    },
+    {
+      "id": "p35_round2_atlas_fullscreen_a",
+      "date": "2026-12-12",
+      "by": "morii",
+      "decision": "Atlas 全屏为地图铺满、展签栏收起；Route、Journey、Profile 全屏仍是整页。",
+      "refs": [
+        "docs/dispatch/phase-3.5/round-2/w4-s1-layout.md"
+      ]
     }
   ],
   "phase_3_5": {
@@ -910,14 +919,14 @@
         "id": "P3.5-W4-S1",
         "title": "半屏 / 全屏布局统一",
         "status": "released",
-        "executor": "Codex（GPT 窗口，派单原写 Claude Opus 5.5）",
+        "executor": "Claude Opus 5.5",
         "brief": "docs/dispatch/phase-3.5/round-2/w4-s1-layout.md",
         "worktree": "E:/Workteree/SENKIRO/p35v2-layout",
         "review": "2026-12-12 放行",
         "state_note": "已派，待开窗",
-        "window_state": "blocked",
-        "last_handback": "6988c82；pnpm test 4 例待改（已批）；Atlas 全屏待 Morii",
-        "next_step": "GPT 窗口提交单测改动；等 Morii 定 Atlas 全屏"
+        "window_state": "in_progress",
+        "last_handback": "6988c82；单测已批，Atlas 全屏定为方案 A",
+        "next_step": "执行者提交单测、改 Atlas 全屏、补看截图后直接汇报"
       },
       {
         "id": "P3.5-W4-S2",
@@ -1010,6 +1019,6 @@
         "next_step": "无"
       }
     ],
-    "board_updated_at": "2026-12-12T18:16:39+08:00"
+    "board_updated_at": "2026-12-12T18:18:35+08:00"
   }
 }
