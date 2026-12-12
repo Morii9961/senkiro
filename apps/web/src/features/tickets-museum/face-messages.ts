@@ -122,7 +122,7 @@ export const FACE_MESSAGES: Readonly<Record<Locale, FaceMessages>> = {
     faceStoreMissing:
       '当前页面未接入票种存储（共享契约尚无票种字段），保存后重开将按旧版样式显示。',
     legacyFaceNote: '未记录票种（旧版 v1 或票种记录缺失），按保存时的版式显示。',
-    fixedFaceNote: '票种决定印哪些字段；版式（纸色、地纹、排列）见下方，可预览其他公司的版式。',
+    fixedFaceNote: '票种规定印出的字段；版式（纸色、地纹、排列）见下方，可预览其他公司的版式。',
     siblingParts: '同程分联',
     kindLabel: '票种',
     evidenceLabel: '版式依据',

@@ -59,7 +59,7 @@ export interface FaceStylePalette {
 export interface FaceStyleEvidence {
   /** Reference code in real-tickets.md (C01…) or tickets.md (TKT-…). */
   readonly ref: string;
-  /** What the reference shows, in one line. */
+  /** What the reference shows, in one line (English: kept out of the CJK font subset). */
   readonly note: string;
 }
 
@@ -169,8 +169,14 @@ export const FACE_STYLE_SPECS: Readonly<Record<TicketFaceStyleId, FaceStyleSpec>
     sideColumns: false,
     routeArrow: 'triangle',
     evidence: [
-      { ref: 'C02', note: '乗車券（小児）東京→神田：白地、淡色带、当日限り有効・下車前途無効' },
-      { ref: 'C01', note: 'マルス特急券 銚子→東京：白灰色纸地、⇒、発着時刻、号車・席、金額' },
+      {
+        ref: 'C02',
+        note: 'Fare ticket (child) Tokyo to Kanda: white stock, pale blue-green band, valid on day of issue, no stopover',
+      },
+      {
+        ref: 'C01',
+        note: 'Mars limited-express ticket Choshi to Tokyo: white-grey stock, double arrow, dep/arr times, car and seat, amount',
+      },
     ],
     uiName: { 'zh-CN': 'JR 东日本样式', ja: 'JR東日本様式', en: 'JR East style' },
   },
@@ -190,9 +196,15 @@ export const FACE_STYLE_SPECS: Readonly<Record<TicketFaceStyleId, FaceStyleSpec>
     sideColumns: false,
     routeArrow: 'triangle',
     evidence: [
-      { ref: 'C03', note: '名古屋 170 円：淡橙纸、细格子地纹、東海会社線、発売当日限り有効' },
-      { ref: 'C04', note: '弁天島 140 円区間：橙色满版几何（织纹状）地纹' },
-      { ref: 'C05', note: '新幹線特急券 東京▶名古屋：淡黄绿纸地、号車・席、金額' },
+      {
+        ref: 'C03',
+        note: 'Nagoya 170 yen: pale orange stock, fine lattice ground, Tokai company line, valid on day of issue',
+      },
+      { ref: 'C04', note: 'Bentenjima 140 yen zone: orange full-bleed geometric woven ground' },
+      {
+        ref: 'C05',
+        note: 'Shinkansen limited-express Tokyo to Nagoya: pale yellow-green stock, car and seat, amount',
+      },
     ],
     uiName: { 'zh-CN': 'JR 东海样式', ja: 'JR東海様式', en: 'JR Central style' },
   },
@@ -214,13 +226,16 @@ export const FACE_STYLE_SPECS: Readonly<Record<TicketFaceStyleId, FaceStyleSpec>
     evidence: [
       {
         ref: 'TKT-JRW-BASE',
-        note: '第 189 条图式：横 5.75 × 纵 3 cm，発→着、経由、有効期間、金額、発売駅',
+        note: 'Art. 189 diagram: 5.75 x 3 cm, from/to, route, validity, amount, issuing station',
       },
       {
         ref: 'TKT-JRW-RES',
-        note: '第 223 条图式：第 1 行票种、第 2 行区间、第 3 行乘车日・列车・座席',
+        note: 'Art. 223 diagram: line 1 product, line 2 section, line 3 date, train and seat',
       },
-      { ref: 'TKT-LOCAL-13A/13B', note: '橙色纸、JR 系列底纹（不复制），自由席特急券条款' },
+      {
+        ref: 'TKT-LOCAL-13A/13B',
+        note: 'Orange stock with JR series ground (not copied); non-reserved express conditions',
+      },
     ],
     uiName: { 'zh-CN': 'JR 西日本样式', ja: 'JR西日本様式', en: 'JR West style' },
   },
@@ -242,9 +257,9 @@ export const FACE_STYLE_SPECS: Readonly<Record<TicketFaceStyleId, FaceStyleSpec>
     evidence: [
       {
         ref: 'C07',
-        note: '武庫之荘 170 円区間：白纸、红色细小满版地纹、阪急電鉄与英字站名并列、発売当日限有効',
+        note: 'Mukonoso 170 yen zone: white stock, fine red full-bleed ground, company name beside romanised station, valid on day of issue',
       },
-      { ref: 'C06', note: '大阪梅田 入場券：白灰纸、黑字' },
+      { ref: 'C06', note: 'Osaka-umeda platform ticket: white-grey stock, black print' },
     ],
     uiName: { 'zh-CN': '阪急样式', ja: '阪急様式', en: 'Hankyu style' },
   },
@@ -266,7 +281,7 @@ export const FACE_STYLE_SPECS: Readonly<Record<TicketFaceStyleId, FaceStyleSpec>
     evidence: [
       {
         ref: 'TKT-HSN-BASE',
-        note: '第 73、74 条图式：顶行运营方、中段发站→金额区间、右侧时刻、两侧日期/号码（颜色无证据）',
+        note: 'Art. 73-74 diagram: operator top line, origin to fare zone, time right, date and number at the sides (colour not evidenced)',
       },
     ],
     uiName: { 'zh-CN': '阪神样式', ja: '阪神様式', en: 'Hanshin style' },
@@ -289,7 +304,7 @@ export const FACE_STYLE_SPECS: Readonly<Record<TicketFaceStyleId, FaceStyleSpec>
     evidence: [
       {
         ref: 'TKT-KHN-BASE',
-        note: '第 87 条图式：左列日期、顶行运营方与时间、中间发站→金额区间、右侧号码，3.0 × 5.75 cm（颜色无证据）',
+        note: 'Art. 87 diagram: date column left, operator and time on top, origin to fare zone, number right, 3.0 x 5.75 cm (colour not evidenced)',
       },
     ],
     uiName: { 'zh-CN': '京阪样式', ja: '京阪様式', en: 'Keihan style' },
@@ -312,7 +327,7 @@ export const FACE_STYLE_SPECS: Readonly<Record<TicketFaceStyleId, FaceStyleSpec>
     evidence: [
       {
         ref: 'C08',
-        note: '特別急行券 近鉄難波⇒松阪：白地黑字、上部近畿日本鉄道、发车栏横向分隔',
+        note: 'Limited-express ticket Kintetsu-Namba to Matsusaka: white stock, black print, company name on top, ruled departure rows',
       },
     ],
     uiName: { 'zh-CN': '近铁样式', ja: '近鉄様式', en: 'Kintetsu style' },
@@ -335,9 +350,12 @@ export const FACE_STYLE_SPECS: Readonly<Record<TicketFaceStyleId, FaceStyleSpec>
     evidence: [
       {
         ref: 'C09',
-        note: '乗車券・割引特別急行券 難波⇒関西空港：白地、淡红细纹底纹、日英并记、当日限り有効・下車前途無効',
+        note: 'Fare and discount express ticket Namba to Kansai Airport: white stock, pale red fine ground, Japanese and English',
       },
-      { ref: 'C10', note: '座席指定券（1977）：黄色满版地纹（仅参考，不复制）' },
+      {
+        ref: 'C10',
+        note: 'Reserved-seat ticket (1977): yellow full-bleed ground (reference only, not copied)',
+      },
     ],
     uiName: { 'zh-CN': '南海样式', ja: '南海様式', en: 'Nankai style' },
   },
@@ -359,7 +377,7 @@ export const FACE_STYLE_SPECS: Readonly<Record<TicketFaceStyleId, FaceStyleSpec>
     evidence: [
       {
         ref: 'TKT-OSM-BASE',
-        note: '第 90 条图式：横 5.75 × 纵 3.0 cm，顶行运营方及时间、发站→金额区间、左右日期・号码（颜色无证据）',
+        note: 'Art. 90 diagram: 5.75 x 3.0 cm, operator and time on top, origin to fare zone, date and number at the sides (colour not evidenced)',
       },
     ],
     uiName: { 'zh-CN': 'Osaka Metro 样式', ja: 'Osaka Metro様式', en: 'Osaka Metro style' },
@@ -382,7 +400,7 @@ export const FACE_STYLE_SPECS: Readonly<Record<TicketFaceStyleId, FaceStyleSpec>
     evidence: [
       {
         ref: 'C14',
-        note: '地下鉄 1 日券：淡紫底、日英并记、京都市交通局（官方页仅链接；线路图、二维码、角色不照搬）',
+        note: 'Subway 1-day pass: pale purple stock, Japanese and English (official page link only; route map, QR code and character not reproduced)',
       },
     ],
     uiName: { 'zh-CN': '京都市营样式', ja: '京都市営様式', en: 'Kyoto City Subway style' },
@@ -405,7 +423,7 @@ export const FACE_STYLE_SPECS: Readonly<Record<TicketFaceStyleId, FaceStyleSpec>
     evidence: [
       {
         ref: 'C11',
-        note: '24 時間券：白色硬纸、黑字无地纹、(東京地下鉄) 括号行、日英标题、券番与発行駅',
+        note: '24-hour ticket: white card, black print, no ground, issuer in parentheses, bilingual title, number and issuing station',
       },
     ],
     uiName: { 'zh-CN': '东京 Metro 样式', ja: '東京メトロ様式', en: 'Tokyo Metro style' },
@@ -428,7 +446,7 @@ export const FACE_STYLE_SPECS: Readonly<Record<TicketFaceStyleId, FaceStyleSpec>
     evidence: [
       {
         ref: 'C12',
-        note: 'ワンデーパス磁気券：黄色满版点状地纹、(東京都交通局)、券番左上（银杏形符号不复制，磁条不画）',
+        note: 'One-day pass: yellow full-bleed dot ground, issuer in parentheses, number top left (symbol and magnetic stripe not drawn)',
       },
     ],
     uiName: { 'zh-CN': '都营样式', ja: '都営様式', en: 'Toei style' },
@@ -451,7 +469,7 @@ export const FACE_STYLE_SPECS: Readonly<Record<TicketFaceStyleId, FaceStyleSpec>
     evidence: [
       {
         ref: 'C13',
-        note: '連絡乗車券 小田急 栢山→小田原→JR 140 円区間（1989）：米色纸、淡粉红地纹、两家区间上下并列',
+        note: 'Connection ticket Odakyu Kayama to Odawara to JR 140 yen zone (1989): beige stock, pale pink ground, two companies stacked',
       },
     ],
     uiName: {
@@ -476,7 +494,7 @@ export const FACE_STYLE_SPECS: Readonly<Record<TicketFaceStyleId, FaceStyleSpec>
     sideColumns: false,
     routeArrow: 'line',
     evidence: [],
-    uiName: { 'zh-CN': '通用原创样式', ja: '汎用オリジナル様式', en: 'Generic original style' },
+    uiName: { 'zh-CN': '通用原创样式', ja: '共通オリジナル様式', en: 'Generic original style' },
   },
 };
 

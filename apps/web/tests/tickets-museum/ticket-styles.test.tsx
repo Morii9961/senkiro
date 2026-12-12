@@ -94,7 +94,7 @@ describe('P3.5-W4-S6 · operator face styles in the Ticket Museum', () => {
       }),
     );
     expect(hanshin.part.getAttribute('data-face-style')).toBe('hanshin');
-    expect(hanshin.part.textContent).toContain('纸色为中性选择');
+    expect(hanshin.part.textContent).toContain('这里用中性纸色');
     hanshin.unmount();
 
     const keio = await openCollect(
