@@ -19,7 +19,7 @@
 2. 做完第一段停在检查点回报，等 W3-S4 调研与裁定 D3。
 
 **第二段（等 W3-S4 与 D3）**
-3. 按裁定的管线，用 Blender 脚本先给一系（试点车型在续做词里定）建模并导出压缩后的 glb，按需加载；与现有程序化模型并排对比，回报总控和 Morii 看效果。
+3. Blender 由总控另开的 Claude Haiku 5.5 小会话预先安装（Morii 2026-12-12 批准）。第二段开工时先运行 `blender --version` 核对；若未装好，本单可自行用 `winget install BlenderFoundation.Blender` 安装当前 LTS。报告记下版本和安装路径；仓库与平时构建不依赖 Blender。然后按裁定的管线，用 Blender 脚本先给一系（试点车型在续做词里定）建模并导出压缩后的 glb，按需加载；与现有程序化模型并排对比，回报总控和 Morii 看效果。
 4. 试点通过后再做其余主力车型。没有 WebGL 时的回退保留。
 
 **ownedPaths**
