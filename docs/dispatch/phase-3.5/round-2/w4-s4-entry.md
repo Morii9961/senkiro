@@ -68,3 +68,7 @@ WebJourneyViews.tsx 仍归 W4-S5，需要改先请示。署名照常每笔只加
 ## 第二次单测批复（总控 2026-12-12）
 
 执行者回交 `bfbaca6`：录入新流程与四配置全量 E2E 158 条通过，check、build 退出 0；`pnpm test` 只剩 `apps/web/tests/journey-vehicles/journey-flow.test.tsx` 第 657 行一条，仍要求已移除的「线路或服务」首步。该文件归 W4-S5，但这一处属于录入流程，批准本单只迁移这一条断言（改为新流程的起终点第一步），同文件其他内容不动；与 W4-S5 的合并冲突由总控解决。改完跑 `pnpm test` 全绿后回交 READY_FOR_MERGE。
+
+## 验收：合入（总控 2026-12-12）
+
+回交 `c6fa24e` READY_FOR_MERGE。核对：16 个文件全在写区与两次批复内，`journey-flow.test.tsx` 只改第 657 行那一条断言；5 笔提交只署 Codex。窗口模型 Morii 已确认。合入为 `b66138d`，无冲突。合并后根目录 install、check、test（Web 254 条）、build 退出 0；`vite build` 后四配置全量 E2E 首跑 158/158。

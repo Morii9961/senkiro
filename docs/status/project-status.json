@@ -2,7 +2,7 @@
   "schema_version": "1.1",
   "project_id": "senkiro.main",
   "project_name": "SENKIRO",
-  "snapshot_at": "2026-12-12T23:17:52+08:00",
+  "snapshot_at": "2026-12-12T23:23:16+08:00",
   "source": {
     "branch": "integration/phase-3.5",
     "base_main_sha": "a1a4eb6",
@@ -972,9 +972,9 @@
         "worktree": "E:/Workteree/SENKIRO/p35v2-entry",
         "review": "2026-12-12 放行",
         "state_note": "写区已批复（JourneyWorkspace.tsx、tests/mvpr-journey/**），续做中",
-        "window_state": "ready",
-        "last_handback": "c6fa24e READY；pnpm test 复跑 0",
-        "next_step": "总控本地合并 b66138d，check/test/build 与全量 E2E 运行中"
+        "window_state": "merged",
+        "last_handback": "合入 b66138d（c6fa24e）；check/test/build 0，全量 E2E 158/158 首跑",
+        "next_step": "无"
       },
       {
         "id": "P3.5-W4-S5",
@@ -1028,6 +1028,6 @@
         "next_step": "无"
       }
     ],
-    "board_updated_at": "2026-12-12T23:17:53+08:00"
+    "board_updated_at": "2026-12-12T23:23:16+08:00"
   }
 }
