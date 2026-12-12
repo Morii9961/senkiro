@@ -1,0 +1,36 @@
+/*
+ * Pane switch (P3.5-W4-S1): a plain ink-ruled square button, like the label's other controls.
+ * Where it sits is set by the pane that renders it.
+ */
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sk-space-2);
+  min-height: var(--sk-control-height);
+  padding: 0 var(--sk-space-3);
+  border: var(--sk-hairline) solid var(--sk-color-rule);
+  border-radius: 0;
+  background: var(--sk-color-surface);
+  color: var(--sk-color-text);
+  font: inherit;
+  font-size: var(--sk-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.toggle:hover {
+  background: var(--sk-color-surface-sunken);
+}
+
+.toggle:focus-visible {
+  outline: 2px solid var(--sk-color-text);
+  outline-offset: 2px;
+}
+
+@media (max-width: 767px) {
+  .toggle {
+    min-height: var(--sk-touch-target);
+  }
+}

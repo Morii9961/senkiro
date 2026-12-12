@@ -315,3 +315,8 @@
     align-items: center;
   }
 }
+
+/* Atlas full with the label column folded away (P3.5-W4-S1): the map has the screen. */
+.dock[hidden] {
+  display: none;
+}

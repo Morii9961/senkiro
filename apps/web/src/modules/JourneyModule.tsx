@@ -24,9 +24,10 @@ const TABS: readonly {
 ];
 
 /**
- * SENKIRO Journey, a full page (P3.5-W2): the passenger's own rides, footprint, ticket
- * collection and rolling-stock guide. Each section is a URL view, so links, Back and a
- * refresh land on the same section; nothing here draws the Atlas map.
+ * SENKIRO Journey (P3.5-W2): the passenger's own rides, footprint, ticket collection and
+ * rolling-stock guide. Each section is a URL view, so links, Back and a refresh land on the
+ * same section. The shell shows it in the wide column beside the map or as a full page
+ * (P3.5-W4-S1); nothing here draws the Atlas map itself.
  */
 export function JourneyModule() {
   const { lang, region, view } = useAppSearch();
