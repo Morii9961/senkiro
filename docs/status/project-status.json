@@ -2,7 +2,7 @@
   "schema_version": "1.1",
   "project_id": "senkiro.main",
   "project_name": "SENKIRO",
-  "snapshot_at": "2026-12-12T14:01:38+08:00",
+  "snapshot_at": "2026-12-12T14:08:39+08:00",
   "source": {
     "branch": "integration/phase-3.5",
     "base_main_sha": "a1a4eb6",
@@ -632,6 +632,13 @@
       "refs": [
         "docs/dispatch/phase-3.5/round-2/w3-s3-national.md"
       ]
+    },
+    {
+      "id": "p35_round2_claude_report_direct",
+      "date": "2026-12-12",
+      "by": "morii",
+      "decision": "Claude 执行的会话直接向总控汇报（SendMessage），不经 Morii 转贴；Codex 窗口仍由 Morii 转贴。",
+      "refs": []
     }
   ],
   "phase_3_5": {
@@ -857,15 +864,16 @@
       {
         "id": "P3.5-W3-S2",
         "title": "各公司真实乘车券版式调研",
-        "status": "released",
+        "status": "merged",
         "executor": "Claude Haiku 5.5",
         "brief": "docs/dispatch/phase-3.5/round-2/w3-s2-tickets.md",
         "worktree": "E:/Workteree/SENKIRO/p35v2-ticket-research",
         "review": "2026-12-12 放行",
         "state_note": "首轮回交 7827c99，退回补查（Commons 真实票面、日文维基）",
-        "window_state": "returned",
-        "last_handback": "首轮回交 7827c99；只核实四家",
-        "next_step": "Morii 把补查启动词贴回窗口，执行者改从 Commons、日文维基补查"
+        "window_state": "merged",
+        "last_handback": "补查合入（八家与连络券真实票面）",
+        "next_step": "无",
+        "head": "422a9f3"
       },
       {
         "id": "P3.5-W3-S3",
@@ -905,9 +913,9 @@
         "worktree": "E:/Workteree/SENKIRO/p35v2-layout",
         "review": "2026-12-12 放行",
         "state_note": "已派，待开窗",
-        "window_state": "not_opened",
-        "last_handback": "—",
-        "next_step": "Morii 开窗（第 5 节）"
+        "window_state": "in_progress",
+        "last_handback": "窗口已开（Opus）",
+        "next_step": "执行者推进；完成后直接向总控汇报"
       },
       {
         "id": "P3.5-W4-S2",
@@ -918,9 +926,9 @@
         "worktree": "E:/Workteree/SENKIRO/p35v2-atlas",
         "review": "2026-12-12 放行",
         "state_note": "已派，第一段可开工",
-        "window_state": "not_opened",
-        "last_handback": "—",
-        "next_step": "Morii 开窗（第 8 节），先做第一段"
+        "window_state": "blocked",
+        "last_handback": "第一段改完待批 → 已批（单测 5 条、新建单测）",
+        "next_step": "执行者改单测、跑验收、提交检查点"
       },
       {
         "id": "P3.5-W4-S3",
@@ -957,9 +965,9 @@
         "worktree": "E:/Workteree/SENKIRO/p35v2-footprint",
         "review": "2026-12-12 放行",
         "state_note": "已派，第一段可开工",
-        "window_state": "not_opened",
-        "last_handback": "—",
-        "next_step": "Morii 开窗（第 9 节），先做第一段"
+        "window_state": "in_progress",
+        "last_handback": "PAUSED_QUOTA 150a88b；4 项请示已批",
+        "next_step": "Claude 额度重置后续做验收"
       },
       {
         "id": "P3.5-W4-S6",
@@ -971,8 +979,8 @@
         "review": "2026-12-12 放行，等 W3-S2 调研与 D2 裁定后开工",
         "state_note": "等 W3-S2 调研",
         "window_state": "waiting",
-        "last_handback": "—",
-        "next_step": "等 W3-S2 补查回交，总控通知后开窗"
+        "last_handback": "窗口已开；W3-S2 已合入，可开工",
+        "next_step": "Claude 额度重置后开工"
       },
       {
         "id": "P3.5-W4-S7",
@@ -1000,6 +1008,6 @@
         "next_step": "Morii 手动安装后告诉总控，小会话只做核对"
       }
     ],
-    "board_updated_at": "2026-12-12T14:05:13+08:00"
+    "board_updated_at": "2026-12-12T14:08:39+08:00"
   }
 }

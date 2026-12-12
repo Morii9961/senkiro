@@ -51,3 +51,6 @@
 
 派单原写区漏列了 `apps/web/tests/` 下的单测，补上：本单可改 `apps/web/tests/` 中的 `atlas.test.tsx`、`atlas-encyclopedia.test.tsx`、`atlas-pick.test.ts`、`atlas-real-data.test.ts`、`tiles-plugin.test.ts`。迁移测试时原有行为断言不删，改不了的先报总控。其他单测文件归别的单，需要改先请示。
 
+## 第一段单测批复（总控 2026-12-12）
+
+`apps/web/tests/atlas-encyclopedia.test.tsx` 已在本单单测写区内：把断言旧空栏（独立车站、站号 unknown、里程 unknown、运行情报 unavailable、停靠未收录）的 5 条改为断言这些行不存在，其余不动。新建 `apps/web/tests/p35v2-atlas.test.tsx` 批准（新建文件不算越界）。空栏随之消失的 `data-services-unrecorded`、`data-station-standalone`、`data-station-code="unknown"`、`data-operating-km="unknown"`、`data-operational-status` 可以去掉，报告列明。`LineBadge` 的“?”留给第二段。改完按派单跑全套验收，提交第一段检查点后直接用 SendMessage 向总控会话汇报，不必经 Morii。

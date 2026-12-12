@@ -62,3 +62,11 @@ W3-S3 已合入（`docs/mvp-revision-data/round-2/national-map.md`、`national-m
 4. **分层**：全国 → 八地方（北海道、东北、关东、中部含北陆、近畿（关西）、中国、四国、九州·冲绳）→ 都道府县；完成度分母只算关西、关东（D4）。
 5. **读取器**：用 N03 包内的 GeoJSON 或 Shapefile，配合现有 zip 读取与纯 TypeScript 解析；`packages/data-pipeline/src/` 下只能新增文件，改现有读取器或加依赖先请示。
 6. **第二段写区**：`packages/data-japan/**`（新建）、`packages/data-pipeline/src/` 下新增的读取器文件，以及本单原写区。
+
+## 第一段请示批复（总控 2026-12-12）
+
+1. `exit-gate-3.spec.ts` 第 61–62 行（点“市区町村边界”）：本单可只改这两行，去掉该步骤，其余不动；W4-S4 也在改这个文件，合并冲突由总控解决。
+2. `playwright.config.ts` 里其他三个配置只跑 `exit-gate-[123]`：W4 各单新增的 `p35v2-*.spec.ts` 在本单验收只需 Chromium，“四配置全量”指现有全套；把 `p35v2-*` 加进其他三个配置由 W5 统一做。
+3. `bundle.spec.ts`：本单可只在引擎分块标记名单里加上新的地图懒加载分块。中日文字体子集覆盖失败是因为新文案用了子集外的字：请运行 `pnpm --filter @senkiro/web run fonts:subset` 重新生成，只提交 `apps/web/src/assets/fonts/**` 的生成结果；合并时若与他单冲突，由总控重新生成。
+4. 新建 `apps/web/tests/p35v2-footprint.test.tsx` 批准。测试接缝与 CSS 隐藏重复链接的做法接受，W5 接上 S1 模式参数时改正式做法。
+额度重置后继续，按派单完成验收，之后直接用 SendMessage 向总控会话汇报。
