@@ -195,6 +195,34 @@ export function isMuseumFareProductKind(value: unknown): value is MuseumFareProd
   );
 }
 
+/**
+ * v1.2 · Operator-modelled face styles (P3.5-W4-S6). A style only decides paper colour, ground
+ * pattern, type feel and field order modelled on a real ticket of that operator; it never adds
+ * facts, logos or machine-readable marks. `generic-original` is SENKIRO's own layout for
+ * operators (or operator mixes) without a reference face.
+ */
+export const TICKET_FACE_STYLE_IDS = [
+  'jr-east',
+  'jr-central',
+  'jr-west',
+  'hankyu',
+  'hanshin',
+  'keihan',
+  'kintetsu',
+  'nankai',
+  'osaka-metro',
+  'kyoto-subway',
+  'tokyo-metro',
+  'toei',
+  'renraku-jr-private',
+  'generic-original',
+] as const;
+export type TicketFaceStyleId = (typeof TICKET_FACE_STYLE_IDS)[number];
+
+export function isTicketFaceStyleId(value: unknown): value is TicketFaceStyleId {
+  return typeof value === 'string' && (TICKET_FACE_STYLE_IDS as readonly string[]).includes(value);
+}
+
 export const FACE_FIELD_STATUSES = [
   'ride-confirmed',
   'quote-verified',
@@ -222,6 +250,11 @@ export interface MuseumTicketFace {
   readonly car: FaceFieldValue<string>;
   readonly seat: FaceFieldValue<string>;
   readonly amountYen: FaceFieldValue<number>;
+  /**
+   * v1.2 · Operator face style. Absent on v1.1 faces: those keep the P3.5-F1 look. Never
+   * inferred when reading old data; only written for new tickets or an explicit user switch.
+   */
+  readonly styleId?: TicketFaceStyleId;
 }
 
 /** Groups multiple printed parts ("联") collected together for a single ride. */

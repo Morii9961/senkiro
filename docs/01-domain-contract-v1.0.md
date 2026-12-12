@@ -331,3 +331,15 @@ export interface AppSearchParams {
 
 - **`inspectBackup(backup)`**：返回备份文件本身的 schema 版本——v1 备份文件（JSON `schemaVersion: 1`、CSV 首行 `senkiro-journey,1`、SQLite 文件头 `PRAGMA user_version = 1`）返回 `schemaVersion: 1`；v2 备份返回 `schemaVersion: 2`。
 - **`restoreBackup({ backup, confirmReplace })`**：在校验（含 v1 SQLite 事务升级与 JSON/CSV 归一化）并原子替换当前库后，一律返回迁移完成后的当前库版本 `schemaVersion: 2`。
+
+## 9. v1.2 增补记录（`DOMAIN_CONTRACT_VERSION = '1.2'`，`P3.5-W4-S6` 仿真乘车券版式）
+
+本节由总控 2026-12-12 批复 `P3.5-W4-S6` S0 请示 CR-1 后实施，权威定义以 `@senkiro/contracts` 源码为准。
+
+### 9.1 `MuseumTicketFace.styleId`（可选键）
+
+- **类型**：`styleId?: TicketFaceStyleId`，枚举 `TICKET_FACE_STYLE_IDS`：`'jr-east' | 'jr-central' | 'jr-west' | 'hankyu' | 'hanshin' | 'keihan' | 'kintetsu' | 'nankai' | 'osaka-metro' | 'kyoto-subway' | 'tokyo-metro' | 'toei' | 'renraku-jr-private' | 'generic-original'`；判定函数 `isTicketFaceStyleId`。
+- **语义**：只决定券面的纸色、地纹、字体气质与字段顺序（参照各运营方真实票面，见 `docs/mvp-revision-data/round-2/real-tickets.md`）；不增加任何事实字段，不引入标志图形或机读要素。`generic-original` 是 SENKIRO 原创版式，用于没有参考票面的运营方及多家私铁之间的乘车。
+- **缺键的含义**：v1.1 写入的券面。按 `P3.5-F1` 的券面渲染，不在读取时推断补写。新版式只写入新票，或用户主动切换后保存。
+- **结构校验**：`assertValidCommemorativeTicket` 接受该键；键存在但不是枚举值时报 `unknown face.styleId`。
+- **存储与备份**：`face` 本就是 JSON 列，SQLite 表结构与 `SCHEMA_VERSION`（2）不变，备份格式版本仍为 2，无迁移。导入时 `styleId` 不合法视同券面校验失败：丢弃该 `face`、保留票；没有 `styleId` 的 v2 券面照常导入。

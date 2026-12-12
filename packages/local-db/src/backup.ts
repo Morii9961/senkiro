@@ -4,6 +4,7 @@ import {
   FACE_FIELD_STATUSES,
   isCountableVisit,
   isMuseumFareProductKind,
+  isTicketFaceStyleId,
   type MunicipalityVisit,
   type MuseumFareProductKind,
   type MuseumTicketFace,
@@ -109,6 +110,7 @@ const FACE_KEYS = new Set([
   'car',
   'seat',
   'amountYen',
+  'styleId',
 ]);
 const FIELD_KEYS = new Set(['value', 'status', 'sourceRef']);
 const FACE_STATUSES = new Set<string>(FACE_FIELD_STATUSES);
@@ -145,6 +147,9 @@ function isValidBackupFace(
     }
   }
   if (raw.kind !== expectedKind) {
+    return false;
+  }
+  if (Object.hasOwn(raw, 'styleId') && !isTicketFaceStyleId(raw.styleId)) {
     return false;
   }
   const recorded = RECORDED_FACE_FIELDS[expectedKind];
