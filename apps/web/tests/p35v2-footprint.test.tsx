@@ -83,7 +83,7 @@ describe('P3.5-W4-S5 layered completion', () => {
       seg('s4', 'd', 'e', 5),
     ]);
     const kanto = graphOf([seg('k1', 'x', 'y', 4), seg('k2', 'y', 'z', 6)]);
-    const lit = new Set(['s1', 's2', 'k2'] as SkId<'segment'>[]);
+    const lit = new Set(['s1', 's2', 'k2'] as unknown as SkId<'segment'>[]);
     const result = computeFootprintCompletion(
       [
         {
