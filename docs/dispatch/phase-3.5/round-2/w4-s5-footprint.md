@@ -77,3 +77,7 @@ W3-S3 已合入（`docs/mvp-revision-data/round-2/national-map.md`、`national-m
 1. `apps/web/package.json` 的 dependencies 只加 `"@senkiro/data-japan": "workspace:*"` 一行。
 2. `pnpm-lock.yaml` 随 `pnpm install` 更新，diff 只能是新增 `packages/data-japan` importer 和 `apps/web` 对它的 link；出现任何外部新包都先停下请示。改完再跑一次 `pnpm install --frozen-lockfile`，退出码须为 0。与其他单的 lockfile 冲突由总控合并时重新 install 解决。
 N02-25 复用 W3-S3 已下载的 zip，N03-2026 的 47 个分县包由 Morii 同意下载，都放在 `SENKIRO_RAW_DIR` 下，不入库。构建脚本和包内出典文件要写明官方地址、版本和完整 SHA-256，脚本里校验哈希。
+
+## 第一段验收：合入（总控 2026-12-12）
+
+检查点 `dcad4ce`（Opus 窗口，7 笔提交只署 Opus）。核对：改动全在写区和第一段批复内，包括 `bundle.spec.ts` 的正向对照（原因是两张地图共用 vendor 分块）、`exit-gate-3.spec.ts` 删去的两行和随之不用的导入，以及重新生成的字体子集。与已合入的 W4-S4 无冲突，`exit-gate-3.spec.ts` 自动合并；S4 的新文案没有造成缺字。合并后根目录 install、check、test（Web ）、build 退出 0；`vite build` 后四配置全量 E2E 首跑 160/160。第二段在同一分支继续。

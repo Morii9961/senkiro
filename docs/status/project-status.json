@@ -2,7 +2,7 @@
   "schema_version": "1.1",
   "project_id": "senkiro.main",
   "project_name": "SENKIRO",
-  "snapshot_at": "2026-12-12T23:23:16+08:00",
+  "snapshot_at": "2026-12-12T23:38:50+08:00",
   "source": {
     "branch": "integration/phase-3.5",
     "base_main_sha": "a1a4eb6",
@@ -986,8 +986,8 @@
         "review": "2026-12-12 放行",
         "state_note": "已派，第一段可开工",
         "window_state": "in_progress",
-        "last_handback": "dcad4ce 第一段 READY；E2E 155 全过，实拍 16 张",
-        "next_step": "第一段待总控在 S4 后合并；第二段 data-japan 已开工"
+        "last_handback": "第一段 dcad4ce 已合入；全量 E2E 160/160；第二段写区外两处已批",
+        "next_step": "执行者做 data-japan 与分层，完成后直接汇报"
       },
       {
         "id": "P3.5-W4-S6",
@@ -1028,6 +1028,6 @@
         "next_step": "无"
       }
     ],
-    "board_updated_at": "2026-12-12T23:23:16+08:00"
+    "board_updated_at": "2026-12-12T23:38:50+08:00"
   }
 }
