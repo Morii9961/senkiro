@@ -1,12 +1,12 @@
 # P3.5-W4-S4 · 乘车录入重做交接报告
 
-- **Status** · `BLOCKED`
+- **Status** · `READY_FOR_MERGE`
 - **Model Used** · Codex GPT-6
 - **Branch** · `feat/p35v2-entry`
 - **Worktree** · `E:\Workteree\SENKIRO\p35v2-entry`
 - **集成目标** · `integration/phase-3.5`
 - **Base Commit** · `5094a31345b80da6f20d49b4f75fd256abc85523`
-- **Head Commit** · 报告前的代码提交 `e007bdc75902ad5d592b17e5d9fe952748d58796`。包含本报告的完整 HEAD 见回执。
+- **Head Commit** · 最近的应用代码提交 `e007bdc75902ad5d592b17e5d9fe952748d58796`。包含本报告的完整 HEAD 见回执。
 
 ## 1. 开工基线和写入范围
 
@@ -25,6 +25,7 @@
 - `apps/web/tests/e2e/exit-gate-3-cases.ts`
 - `apps/web/tests/e2e/exit-gate-3.spec.ts`
 - `apps/web/tests/e2e/p35v2-entry.spec.ts`
+- `apps/web/tests/journey-vehicles/journey-flow.test.tsx`（第二次批复，仅迁移原第 657 行断言）
 - `apps/web/tests/mvpr-journey/capture-mixed-dates.mjs`
 - `apps/web/tests/mvpr-journey/ride-entry-candidates.test.ts`
 - `apps/web/tests/mvpr-journey/ride-entry.test.tsx`
@@ -57,6 +58,9 @@
 | `pnpm build` | 复跑 1 | `0`，14 项通过，包含线网补选 |
 | `pnpm build` | 实拍修正后复跑 | `0`，14 项通过 |
 | `pnpm test` | 首跑 | `1`，Web 253 条通过，唯一失败是写区外 [journey-flow.test.tsx](../../../apps/web/tests/journey-vehicles/journey-flow.test.tsx#L657) 仍要求「线路或服务」首步。保留该文件原样，按 Morii 裁定由总控处理 |
+| `pnpm test` | 第二次批复后首跑 | `1`，工作树缺少 Turbo 启动器，单测未启动 |
+| `pnpm install --frozen-lockfile` | 恢复依赖 | `0`，复用锁定依赖并恢复 Turbo |
+| `pnpm test` | 恢复依赖后复跑 | `0`，27 个任务全绿，Web 24 个文件共 254 条通过 |
 | `pnpm --filter @senkiro/web exec playwright test tests/e2e/exit-gate-3.spec.ts tests/e2e/p35v2-entry.spec.ts --grep 'endpoint entry changes\|picked on the Route map'` | 定向首跑 | `1`，地图实点通过。四配置都写入了两条记录，测试误将日期分组标题当成记录正文 |
 | 同一组 Playwright，筛选增加 `capture (kyoto\|yodoyabashi)`，设置 `SENKIRO_ENTRY_CAPTURE_DIR` | 定向复跑 | `0`，四配置跨日改线、Chromium 地图实点和八张首轮实拍共 13 条通过 |
 | `pnpm --filter @senkiro/web exec playwright test tests/e2e/p35v2-entry.spec.ts --project chromium --grep '^capture'` | 最终实拍首跑 | `1`，标题锚定未匹配 Playwright 完整标题 |
@@ -80,8 +84,8 @@ PowerShell 使用 `PLAYWRIGHT_BROWSERS_PATH=C:\Users\Morii\AppData\Local\ms-play
 
 依赖与存储契约沿用仓库现有实现。提交不含密钥、环境文件、受限原始数据或实拍文件。线网补选由发布区段及换乘关系产生，班次与直通未核实。测试写入使用本地隔离数据环境。
 
-## 6. 待总控收口
+## 6. 回交总控
 
-唯一未通过的门槛是根目录 `pnpm test`。按 Morii 的写区裁定，请总控把 `journey-flow.test.tsx` 第 657 行迁移为验证空的上车站和下车站输入，保留合成草稿禁存、回退入口及其余断言，再复跑根单测确认。
+第二次批复后已迁移 `journey-flow.test.tsx` 原第 657 行断言，验证切回手动录入时上车站和下车站均为空，根目录 `pnpm test` 已全绿。与 W4-S5 的合并冲突由总控处理。
 
 物理手机真机和部署环境未测。合并后的集成分支仍由总控复验。已对开工报告、录入实现和实拍修正逐笔运行 `git log -1 --format=%(trailers)`，退出 `0`，均为唯一 Codex 共同作者行。
