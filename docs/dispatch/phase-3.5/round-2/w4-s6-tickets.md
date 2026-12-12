@@ -44,3 +44,10 @@
 
 派单原写区漏列了 `apps/web/tests/` 下的单测，补上：本单可改 `apps/web/tests/` 中的 `tickets-museum/**`。迁移测试时原有行为断言不删，改不了的先报总控。其他单测文件归别的单，需要改先请示。
 
+## S0 批复（总控 2026-12-12，已直接发给执行窗口）
+
+执行者把集成线 `d491881` 纯合并进本分支（`d036b70`）后请示三项，全部批准：
+1. **CR-1**：`MuseumTicketFace` 加可选 `styleId`（`TICKET_FACE_STYLE_IDS`），契约 v1.1 → v1.2；`face` 本是 JSON 列，不改表结构、不升 `SCHEMA_VERSION`、备份格式仍为 2、不写迁移，缺 `styleId` 即旧券面。写区追加 `packages/contracts/src/{journey.ts,guards.ts,index.ts}`、`packages/contracts/tests/**`、契约文档 v1.2 一节、`packages/local-db/src/backup.ts`（只改 `isValidBackupFace`）、`packages/journey-store/src/csv.ts`（确有白名单才改那一处）及对应测试。
+2. **CR-2**：`apps/web/src/features/journey/web-journey-session.ts` 的 `resolveJourneyFaceContext` 只加返回按分段顺序的 `operators`；`MuseumFaceContext` 加可选 `operators`。
+3. 京阪、阪神、Osaka Metro 只取版式、用中性纸色，纳入自动匹配，报告注明颜色无证据。其余运营方与多家私铁之间用通用原创样式并注明。
+
