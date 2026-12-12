@@ -2,7 +2,7 @@
   "schema_version": "1.1",
   "project_id": "senkiro.main",
   "project_name": "SENKIRO",
-  "snapshot_at": "2026-12-12T13:33:45+08:00",
+  "snapshot_at": "2026-12-12T13:46:37+08:00",
   "source": {
     "branch": "integration/phase-3.5",
     "base_main_sha": "a1a4eb6",
@@ -829,7 +829,8 @@
         "executor": "Claude Haiku 5.5",
         "brief": "docs/dispatch/phase-3.5/round-2/w3-s1-symbols.md",
         "worktree": "E:/Workteree/SENKIRO/p35v2-symbols",
-        "review": "2026-12-12 放行"
+        "review": "2026-12-12 放行",
+        "state_note": "已派，待开窗"
       },
       {
         "id": "P3.5-W3-S2",
@@ -838,7 +839,8 @@
         "executor": "Claude Haiku 5.5",
         "brief": "docs/dispatch/phase-3.5/round-2/w3-s2-tickets.md",
         "worktree": "E:/Workteree/SENKIRO/p35v2-ticket-research",
-        "review": "2026-12-12 放行"
+        "review": "2026-12-12 放行",
+        "state_note": "已派，待开窗"
       },
       {
         "id": "P3.5-W3-S3",
@@ -847,7 +849,8 @@
         "executor": "Claude Haiku 5.5",
         "brief": "docs/dispatch/phase-3.5/round-2/w3-s3-national.md",
         "worktree": "E:/Workteree/SENKIRO/p35v2-national-research",
-        "review": "2026-12-12 放行"
+        "review": "2026-12-12 放行",
+        "state_note": "已派，待开窗"
       },
       {
         "id": "P3.5-W3-S4",
@@ -856,7 +859,8 @@
         "executor": "Claude Haiku 5.5",
         "brief": "docs/dispatch/phase-3.5/round-2/w3-s4-models.md",
         "worktree": "E:/Workteree/SENKIRO/p35v2-model-research",
-        "review": "2026-12-12 放行"
+        "review": "2026-12-12 放行",
+        "state_note": "已派，待开窗"
       },
       {
         "id": "P3.5-W4-S1",
@@ -865,7 +869,8 @@
         "executor": "Claude Opus 5.5",
         "brief": "docs/dispatch/phase-3.5/round-2/w4-s1-layout.md",
         "worktree": "E:/Workteree/SENKIRO/p35v2-layout",
-        "review": "2026-12-12 放行"
+        "review": "2026-12-12 放行",
+        "state_note": "已派，待开窗"
       },
       {
         "id": "P3.5-W4-S2",
@@ -874,7 +879,8 @@
         "executor": "Claude Opus 5.5",
         "brief": "docs/dispatch/phase-3.5/round-2/w4-s2-atlas.md",
         "worktree": "E:/Workteree/SENKIRO/p35v2-atlas",
-        "review": "2026-12-12 放行"
+        "review": "2026-12-12 放行",
+        "state_note": "已派，第一段可开工"
       },
       {
         "id": "P3.5-W4-S3",
@@ -883,7 +889,8 @@
         "executor": "Codex Sol",
         "brief": "docs/dispatch/phase-3.5/round-2/w4-s3-route.md",
         "worktree": "E:/Workteree/SENKIRO/p35v2-route",
-        "review": "2026-12-12 放行"
+        "review": "2026-12-12 放行",
+        "state_note": "已派，待开窗"
       },
       {
         "id": "P3.5-W4-S4",
@@ -892,7 +899,8 @@
         "executor": "Codex Sol",
         "brief": "docs/dispatch/phase-3.5/round-2/w4-s4-entry.md",
         "worktree": "E:/Workteree/SENKIRO/p35v2-entry",
-        "review": "2026-12-12 放行"
+        "review": "2026-12-12 放行",
+        "state_note": "已派，待开窗"
       },
       {
         "id": "P3.5-W4-S5",
@@ -901,7 +909,8 @@
         "executor": "Claude Opus 5.5",
         "brief": "docs/dispatch/phase-3.5/round-2/w4-s5-footprint.md",
         "worktree": "E:/Workteree/SENKIRO/p35v2-footprint",
-        "review": "2026-12-12 放行"
+        "review": "2026-12-12 放行",
+        "state_note": "已派，第一段可开工"
       },
       {
         "id": "P3.5-W4-S6",
@@ -910,7 +919,8 @@
         "executor": "Claude Opus 5.5",
         "brief": "docs/dispatch/phase-3.5/round-2/w4-s6-tickets.md",
         "worktree": "E:/Workteree/SENKIRO/p35v2-tickets",
-        "review": "2026-12-12 放行，等 W3-S2 调研与 D2 裁定后开工"
+        "review": "2026-12-12 放行，等 W3-S2 调研与 D2 裁定后开工",
+        "state_note": "等 W3-S2 调研"
       },
       {
         "id": "P3.5-W4-S7",
@@ -919,8 +929,11 @@
         "executor": "Codex GPT-6.3 Astra",
         "brief": "docs/dispatch/phase-3.5/round-2/w4-s7-vehicles.md",
         "worktree": "E:/Workteree/SENKIRO/p35v2-vehicles",
-        "review": "2026-12-12 放行"
+        "review": "2026-12-12 放行",
+        "state_note": "已派，第一段可开工；Blender 安装中"
       }
-    ]
+    ],
+    "launch_prompts": "docs/dispatch/phase-3.5/round-2/启动词合集.md",
+    "blender": "Claude Haiku 5.5 小会话安装中（2026-12-12），仅 W4-S7 第二段使用。"
   }
 }
