@@ -1,0 +1,154 @@
+/**
+ * P3.5-W4-S5 full-screen footprint: open it full screen, jump between areas, light
+ * segments from confirmed rides, and inspect the floating evidence overlay.
+ *
+ * Rides are seeded through the opt-in `__SENKIRO_FOOTPRINT_SEED__` seam, which confirms
+ * them with the same `JourneyAccess.confirmRides` the composer uses (no composer screens).
+ */
+import { expect, type Page, test } from '@playwright/test';
+import { footprintJumpBounds } from '../../src/features/atlas/journey/footprint-scopes.ts';
+
+const RIDES = [
+  { lineId: 'sk:line:kansai:osaka-metro-midosuji', from: 0, count: 6, travelDate: '2026-11-02' },
+  { lineId: 'sk:line:kansai:jr-west-kyoto', from: 0, count: 4, travelDate: '2026-11-03' },
+];
+
+async function openFootprint(page: Page): Promise<void> {
+  await page.addInitScript(() => {
+    Reflect.set(globalThis, '__SENKIRO_FOOTPRINT_DEBUG__', true);
+  });
+  await page.goto('/?module=journey&view=footprint&lang=zh-CN');
+  await expect(page.locator('[data-footprint-fullscreen]')).toBeVisible();
+  await page.waitForFunction(
+    () => typeof Reflect.get(globalThis, '__SENKIRO_FOOTPRINT_SEED__') === 'function',
+  );
+}
+
+async function seed(page: Page): Promise<number> {
+  return page.evaluate(async (rides) => {
+    const fn = Reflect.get(globalThis, '__SENKIRO_FOOTPRINT_SEED__') as (
+      list: typeof rides,
+    ) => Promise<number>;
+    return fn(rides);
+  }, RIDES);
+}
+
+async function mapCenter(page: Page): Promise<[number, number]> {
+  return page.evaluate(() => {
+    const map = Reflect.get(globalThis, '__SENKIRO_FOOTPRINT_MAP__') as {
+      getCenter: () => { lng: number; lat: number };
+    };
+    const { lng, lat } = map.getCenter();
+    return [lng, lat] as [number, number];
+  });
+}
+
+async function settled(page: Page): Promise<void> {
+  await page.waitForFunction(() => {
+    const map = Reflect.get(globalThis, '__SENKIRO_FOOTPRINT_MAP__') as
+      | { isMoving: () => boolean; loaded: () => boolean }
+      | undefined;
+    return map?.loaded() === true && !map.isMoving();
+  });
+}
+
+function within([lon, lat]: [number, number], id: Parameters<typeof footprintJumpBounds>[0]) {
+  const [[west, south], [east, north]] = footprintJumpBounds(id);
+  return lon >= west && lon <= east && lat >= south && lat <= north;
+}
+
+test('footprint opens full screen, jumps areas, lights rides and floats evidence @cross', async ({
+  page,
+}) => {
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await openFootprint(page);
+
+  // Full screen: the footprint covers the viewport.
+  const box = await page.locator('[data-footprint-fullscreen]').boundingBox();
+  const viewport = page.viewportSize();
+  expect(box && viewport).toBeTruthy();
+  if (box && viewport) {
+    expect(box.width).toBeGreaterThanOrEqual(viewport.width - 1);
+    expect(box.height).toBeGreaterThanOrEqual(viewport.height - 1);
+  }
+  await expect(page.locator('[data-atlas-journey-map]')).toHaveAttribute(
+    'data-map-status',
+    'ready',
+  );
+  // Only line lighting: no company or municipality modes.
+  await expect(page.getByRole('button', { name: '按公司点亮' })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: '市区町村边界' })).toHaveCount(0);
+
+  expect(await seed(page)).toBe(RIDES.length);
+  const lit = page.locator('[data-footprint-lit] [data-segment-id][data-lit="true"]');
+  await expect(lit).toHaveCount(10);
+  await expect(
+    page.locator('[data-footprint-scope="pref-27"] [data-footprint-figures]'),
+  ).toContainText(/区段完乘 \d+ \//);
+  await expect(
+    page.locator('[data-footprint-scope="pref-13"] [data-footprint-figures="none"]'),
+  ).toBeVisible();
+
+  // Area jumps move the camera into each frame.
+  for (const id of ['kansai', 'kanto', 'japan'] as const) {
+    await page.locator(`[data-footprint-jump="${id}"]`).click();
+    await expect(page.locator(`[data-footprint-jump="${id}"]`)).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    await settled(page);
+    expect(within(await mapCenter(page), id)).toBe(true);
+  }
+  await page.locator('[data-footprint-scope="pref-27"]').click();
+  await settled(page);
+  expect(within(await mapCenter(page), 'pref-27')).toBe(true);
+
+  // Lit segments are drawn on the map from the seeded rides.
+  const rendered = await page.evaluate(() => {
+    const map = Reflect.get(globalThis, '__SENKIRO_FOOTPRINT_MAP__') as {
+      querySourceFeatures: (
+        source: string,
+        options: { filter: unknown },
+      ) => { properties: { id: string } }[];
+    };
+    return new Set(
+      map
+        .querySourceFeatures('fp-rail', { filter: ['==', ['get', 'lit'], true] })
+        .map((feature) => feature.properties.id),
+    ).size;
+  });
+  expect(rendered).toBe(10);
+
+  // Evidence floats over the map and closes.
+  await lit.first().click();
+  const evidence = page.locator('[data-footprint-evidence]');
+  await expect(evidence.locator('[data-segment-evidence]')).toBeVisible();
+  await page.getByRole('button', { name: '关闭证据浮层' }).click();
+  await expect(evidence).toHaveCount(0);
+
+  // The footprint's own section links leave it.
+  await page.locator('[data-footprint-section="log"]').click();
+  await expect(page.locator('[data-footprint-fullscreen]')).toHaveCount(0);
+  expect(errors).toEqual([]);
+});
+
+test('footprint works as a bottom sheet on a phone @cross', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await openFootprint(page);
+  expect(await seed(page)).toBe(RIDES.length);
+  const panel = page.locator('[data-footprint-panel]');
+  const box = await panel.boundingBox();
+  expect(box).not.toBeNull();
+  if (box) {
+    expect(box.y + box.height).toBeLessThanOrEqual(844);
+    expect(box.y).toBeGreaterThan(844 * 0.4);
+  }
+  await page.locator('[data-footprint-jump="kansai"]').click();
+  await settled(page);
+  expect(within(await mapCenter(page), 'kansai')).toBe(true);
+  await page.locator('[data-footprint-lit] [data-segment-id]').first().click();
+  await expect(page.locator('[data-footprint-evidence] [data-segment-evidence]')).toBeVisible();
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+  expect(overflow).toBeLessThanOrEqual(1);
+});
