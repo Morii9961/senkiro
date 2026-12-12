@@ -1,5 +1,5 @@
 /**
- * Trilingual copy for SENKIRO Route and the Tickets fare calculator (D-05, spec §6.6).
+ * Trilingual copy for SENKIRO Route and ordinary fares (D-05, spec §6.6).
  * Every locale satisfies {@link RouteCopy}, so a missing string is a type error. Wording
  * follows spec §6: frequency durations never show a clock time, transfer allowances are
  * always «estimates, not measured walking times», and an unknown total never shows money.
@@ -10,6 +10,7 @@ import type {
   RouteSortStrategy,
   RouteTransferLeg,
   SurchargeType,
+  UnpricedFareQuoteStatus,
 } from '@senkiro/contracts';
 
 export interface RouteCopy {
@@ -23,6 +24,7 @@ export interface RouteCopy {
     complexMembers: string;
     legacyText: string;
     unresolved: string;
+    regionCleared: string;
     stationOnly: string;
   };
   form: {
@@ -33,6 +35,8 @@ export interface RouteCopy {
     ticket: string;
     tickets: { ic: string; paper: string };
     replan: string;
+    lookup: string;
+    plan: string;
   };
   state: {
     engineMissing: string;
@@ -121,6 +125,7 @@ export interface RouteCopy {
     total: string;
     yen: string;
     status: Record<FareQuoteStatus, string>;
+    unpriced: Record<UnpricedFareQuoteStatus, string>;
     article: string;
     official: string;
     version: string;
@@ -128,19 +133,16 @@ export interface RouteCopy {
     validFrom: string;
     validFromUnknown: string;
     disclaimers: string;
-    openCalculator: string;
+    openOrdinaryFare: string;
     expandAll: string;
     noTree: string;
     component: string;
   };
   tickets: {
     heading: string;
-    lead: string;
-    surcharge: string;
     submit: string;
     quoting: string;
     needStations: string;
-    result: string;
     paths: string;
   };
 }
@@ -155,8 +157,9 @@ const ZH: RouteCopy = {
     areaMembers: '{n} 个车站 · 只表示可选起终点，不表示站间可步行',
     complexMembers: '{n} 个车站',
     legacyText: '链接里的「{text}」不是站点标识，请从列表中重新选择。',
-    unresolved: '未知地点（{id}）',
-    stationOnly: '票价计算器只接受具体车站。',
+    unresolved: '找不到此地点，请重新选择。',
+    regionCleared: '已清除其他地区的地点，请在当前地区重新选择。',
+    stationOnly: '普通运价仅支持具体车站。',
   },
   form: {
     date: '日期',
@@ -166,6 +169,8 @@ const ZH: RouteCopy = {
     ticket: '票种',
     tickets: { ic: 'IC 卡', paper: '纸质车票' },
     replan: '重新规划',
+    lookup: '查询内容',
+    plan: '路线与票价',
   },
   state: {
     engineMissing: '路线引擎尚未接入。接线完成前，这里不显示任何路线、时刻或票价，也不会编造。',
@@ -293,6 +298,13 @@ const ZH: RouteCopy = {
       STALE_RULE: '规则已过期',
       ERROR: '计算出错',
     },
+    unpriced: {
+      NOT_APPLICABLE: '所选车票不适用于这段行程。请选择其他票种或方案。',
+      MISSING_DATA: '缺少这段行程所需的运价资料。请查看其他方案，或向运营方确认。',
+      UNSUPPORTED: '当前规则未覆盖这段行程或所选车票。请换用其他票种或方案，或向运营方确认。',
+      STALE_RULE: '已收录的规则不适用于所选日期。请核对出行日期，或向运营方确认当日票价。',
+      ERROR: '这次未能完成运价计算。请重试，或查看其他方案。',
+    },
     article: '条文 {ref}',
     official: '官方规则页面',
     version: '规则版本 {version}',
@@ -300,19 +312,16 @@ const ZH: RouteCopy = {
     validFrom: '生效日 {date}',
     validFromUnknown: '生效日未登记',
     disclaimers: '说明',
-    openCalculator: '在票价计算器中查看',
+    openOrdinaryFare: '查看普通运价',
     expandAll: '全部展开',
     noTree: '没有可展开的计价明细。',
     component: '运价组件',
   },
   tickets: {
-    heading: '票价计算器',
-    lead: '选择两个车站、票种与附加产品，查看可核对的运价拆解。',
-    surcharge: '附加产品',
+    heading: '普通运价',
     submit: '计算票价',
     quoting: '正在计算…',
     needStations: '请选择起点车站和终点车站。',
-    result: '计算结果',
     paths: '实际经路与计费经路不同：{summary}',
   },
 };
@@ -327,8 +336,9 @@ const JA: RouteCopy = {
     areaMembers: '{n} 駅 · 出発地・目的地の候補であり、駅間の徒歩連絡を意味しません',
     complexMembers: '{n} 駅',
     legacyText: 'リンクの「{text}」は駅 ID ではありません。一覧から選び直してください。',
-    unresolved: '不明な場所（{id}）',
-    stationOnly: '運賃計算は個別の駅のみ指定できます。',
+    unresolved: '場所が見つかりません。選び直してください。',
+    regionCleared: '別の地域の地点を解除しました。現在の地域で選び直してください。',
+    stationOnly: '普通運賃は個別の駅のみ指定できます。',
   },
   form: {
     date: '日付',
@@ -338,6 +348,8 @@ const JA: RouteCopy = {
     ticket: '券種',
     tickets: { ic: 'IC カード', paper: '紙のきっぷ' },
     replan: '再検索',
+    lookup: '検索内容',
+    plan: '経路と運賃',
   },
   state: {
     engineMissing:
@@ -467,6 +479,16 @@ const JA: RouteCopy = {
       STALE_RULE: '規則の期限切れ',
       ERROR: '計算エラー',
     },
+    unpriced: {
+      NOT_APPLICABLE: '選んだきっぷはこの区間に適用されません。別の券種や経路を選んでください。',
+      MISSING_DATA:
+        'この経路の計算に必要な運賃資料が不足しています。別の経路を探すか、鉄道会社にご確認ください。',
+      UNSUPPORTED:
+        '現在の運賃規則ではこの経路や券種に対応していません。別の券種や経路を試すか、鉄道会社にご確認ください。',
+      STALE_RULE:
+        '収録済みの運賃規則は指定日に適用されません。乗車日を確認するか、当日の運賃を鉄道会社にご確認ください。',
+      ERROR: '運賃を計算できませんでした。もう一度試すか、別の経路を選んでください。',
+    },
     article: '条文 {ref}',
     official: '公式の規則ページ',
     version: '規則版 {version}',
@@ -474,19 +496,16 @@ const JA: RouteCopy = {
     validFrom: '施行日 {date}',
     validFromUnknown: '施行日は未登録',
     disclaimers: '注記',
-    openCalculator: '運賃計算で見る',
+    openOrdinaryFare: '普通運賃を見る',
     expandAll: 'すべて開く',
     noTree: '展開できる内訳はありません。',
     component: '運賃の構成要素',
   },
   tickets: {
-    heading: '運賃計算',
-    lead: '2 つの駅・券種・追加料金を選ぶと、確認できる運賃の内訳を表示します。',
-    surcharge: '追加料金',
+    heading: '普通運賃',
     submit: '運賃を計算',
     quoting: '計算中…',
     needStations: '出発駅と到着駅を選んでください。',
-    result: '計算結果',
     paths: '実際の経路と運賃計算経路が異なります：{summary}',
   },
 };
@@ -501,8 +520,10 @@ const EN: RouteCopy = {
     areaMembers: '{n} stations · candidate start or end points only, not a walking link',
     complexMembers: '{n} stations',
     legacyText: '"{text}" in the link is not a station ID. Choose a place from the list.',
-    unresolved: 'Unknown place ({id})',
-    stationOnly: 'The fare calculator only accepts individual stations.',
+    unresolved: 'Place unavailable. Choose it again.',
+    regionCleared:
+      'Places outside this region were cleared. Choose new places in the current region.',
+    stationOnly: 'Ordinary fares require individual stations.',
   },
   form: {
     date: 'Date',
@@ -512,6 +533,8 @@ const EN: RouteCopy = {
     ticket: 'Ticket',
     tickets: { ic: 'IC card', paper: 'Paper ticket' },
     replan: 'Search again',
+    lookup: 'Search for',
+    plan: 'Routes and fares',
   },
   state: {
     engineMissing:
@@ -647,6 +670,17 @@ const EN: RouteCopy = {
       STALE_RULE: 'Rule expired',
       ERROR: 'Calculation error',
     },
+    unpriced: {
+      NOT_APPLICABLE:
+        'This fare does not apply to the selected journey. Try another ticket type or itinerary.',
+      MISSING_DATA:
+        'Some fare data for this journey is missing. Check another itinerary or confirm the fare with the operator.',
+      UNSUPPORTED:
+        'The available rules do not cover this journey or ticket type. Try another ticket or itinerary, or check with the operator.',
+      STALE_RULE:
+        'The available fare rules do not cover the travel date. Check the date or confirm the fare with the operator.',
+      ERROR: 'The fare calculation failed. Try again or check another itinerary.',
+    },
     article: 'Article {ref}',
     official: 'Official rule page',
     version: 'Rule version {version}',
@@ -654,19 +688,16 @@ const EN: RouteCopy = {
     validFrom: 'In force from {date}',
     validFromUnknown: 'Start date not recorded',
     disclaimers: 'Notes',
-    openCalculator: 'Open in the fare calculator',
+    openOrdinaryFare: 'View ordinary fare',
     expandAll: 'Expand all',
     noTree: 'No priced details to expand.',
     component: 'Fare component',
   },
   tickets: {
-    heading: 'Fare calculator',
-    lead: 'Choose two stations, a ticket type and add-ons to see a checkable fare breakdown.',
-    surcharge: 'Add-on',
+    heading: 'Ordinary fare',
     submit: 'Calculate fare',
     quoting: 'Calculating…',
     needStations: 'Choose an origin station and a destination station.',
-    result: 'Result',
     paths: 'The billed route differs from the route travelled: {summary}',
   },
 };

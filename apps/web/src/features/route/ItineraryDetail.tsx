@@ -39,7 +39,7 @@ export interface ItineraryDetailProps {
   onOptional: (legId: string, product: SurchargeType, on: boolean) => void;
   onClose: () => void;
   onOpenTour: (preview: HubTransferPreview) => void;
-  onOpenCalculator: () => void;
+  onOpenOrdinaryFare: () => void;
   recordLabel?: string;
   onRecordRide?: (view: FareView) => void;
   index: AtlasIndex | null;
@@ -62,7 +62,7 @@ export function ItineraryDetail({
   onOptional,
   onClose,
   onOpenTour,
-  onOpenCalculator,
+  onOpenOrdinaryFare,
   recordLabel,
   onRecordRide,
   index,
@@ -171,8 +171,8 @@ export function ItineraryDetail({
             ) : null}
           </>
         )}
-        <button type="button" className={styles.linkButton} onClick={onOpenCalculator}>
-          {copy.fare.openCalculator}
+        <button type="button" className={styles.linkButton} onClick={onOpenOrdinaryFare}>
+          {copy.fare.openOrdinaryFare}
         </button>
         {onRecordRide ? (
           <button

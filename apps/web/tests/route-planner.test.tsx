@@ -158,6 +158,26 @@ describe('Route planner', () => {
     await waitFor(() => expect(param(searchStr(), 'ticket')).toBe('paper'));
   });
 
+  it('clears out-of-region endpoints and shows a notice without internal IDs', async () => {
+    const user = userEvent.setup();
+    const { searchStr } = await renderApp(
+      `/?module=route&from=${STATIONS.kawaramachi}&to=${AREAS.shijo}`,
+      slots(),
+    );
+    const dialog = await routeDialog();
+    const from = within(dialog).getByRole('combobox', { name: zh.search.from });
+    await waitFor(() => expect(from).toHaveAttribute('data-place-id', STATIONS.kawaramachi));
+    await user.click(screen.getByRole('radio', { name: zh.regions.kanto.name }));
+    await waitFor(() => {
+      expect(param(searchStr(), 'from')).toBeNull();
+      expect(param(searchStr(), 'to')).toBeNull();
+    });
+    expect(within(dialog).getByRole('combobox', { name: zh.search.from })).toHaveValue('');
+    expect(within(dialog).getByRole('combobox', { name: zh.search.to })).toHaveValue('');
+    expect(dialog).toHaveTextContent(copy.picker.regionCleared);
+    expect(dialog).not.toHaveTextContent('sk:');
+  });
+
   it('reports an unmatched demo query honestly', async () => {
     await renderApp(`/?module=route&from=${AREAS.shijo}&to=${AREAS.kyotoStation}`, slots());
     const dialog = await routeDialog();

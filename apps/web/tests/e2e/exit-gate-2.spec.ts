@@ -180,17 +180,54 @@ for (const [label, route, option, initial, selected] of [
   });
 }
 
-test('an old Tickets link quotes two published stations in Route with fare sources @cross', async ({
+const ordinaryFrom = station('hankyu-osaka-umeda');
+const ordinaryTo = station('hankyu-kyoto-kawaramachi');
+
+test('plans from the shared fields with the ticket type and complete fare breakdown @cross @render', async ({
   page,
 }) => {
-  await page.goto(
-    routeUrl(station('hankyu-osaka-umeda'), station('hankyu-kyoto-kawaramachi'), {
-      module: 'tickets',
-    }),
+  await page.goto(routeUrl('', ''));
+  const dialog = routeDialog(page);
+  const inputs = dialog.getByRole('combobox');
+  await expect(inputs).toHaveCount(2);
+  await inputs.nth(0).fill('大阪梅田');
+  await dialog
+    .getByRole('option')
+    .and(dialog.locator(`[data-place-id="${ordinaryFrom}"]`))
+    .click();
+  await inputs.nth(1).fill('京都河原町');
+  await dialog
+    .getByRole('option')
+    .and(dialog.locator(`[data-place-id="${ordinaryTo}"]`))
+    .click();
+  await expect.poll(() => search(page).get('from')).toBe(ordinaryFrom);
+  await expect.poll(() => search(page).get('to')).toBe(ordinaryTo);
+  const card = directCards(dialog).filter({ hasText: copy.form.tickets.paper }).first();
+  await expect(card).toBeVisible({ timeout: 45_000 });
+  await expect(fareTotals(card)).toHaveAttribute('data-fare-total', '410');
+  const detail = await openDetail(page, card);
+  await expandFareTree(detail);
+  await dialog.getByRole('radio', { name: copy.tickets.heading }).click();
+  await expect(inputs).toHaveCount(2);
+  await expect(inputs.nth(0)).toHaveAttribute('data-place-id', ordinaryFrom);
+  await expect(inputs.nth(1)).toHaveAttribute('data-place-id', ordinaryTo);
+  await expect(fareTotals(dialog.locator('[data-ordinary-fare]'))).toHaveAttribute(
+    'data-fare-total',
+    '410',
   );
-  // P3.5-W2: fares moved to Route; the old link opens the lookup seeded with its stations.
+  await expect(routeCards(dialog)).toHaveCount(0);
+});
+
+test('an old Tickets link quotes two published stations in Route with fare sources @cross @render', async ({
+  page,
+}) => {
+  await page.goto(routeUrl(ordinaryFrom, ordinaryTo, { module: 'tickets' }));
   await expect.poll(() => search(page).get('module')).toBe('route');
-  const tickets = routeDialog(page).locator('[data-legacy-fares]');
+  expect(search(page).get('from')).toBe(ordinaryFrom);
+  expect(search(page).get('to')).toBe(ordinaryTo);
+  const dialog = routeDialog(page);
+  await expect(dialog.getByRole('combobox')).toHaveCount(2);
+  const tickets = dialog.locator('[data-ordinary-fare][data-legacy-fares]');
   const quote = tickets.locator('[data-quote-status="OK"]');
   await expect(quote).toBeVisible({ timeout: 45_000 });
   await expect(fareTotals(quote)).toHaveAttribute('data-fare-total', '410');

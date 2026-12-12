@@ -33,7 +33,7 @@ export interface PlacePickerProps {
   places: RoutePlaces;
   lang: Locale;
   copy: RouteCopy;
-  kinds?: readonly RoutePlaceKind[];
+  kinds?: readonly RoutePlaceKind[] | undefined;
   inputRef?: Ref<HTMLInputElement>;
   resetDraft?: number;
   mapAction?: React.ReactNode;
@@ -225,9 +225,7 @@ export function PlacePicker({
         ) : selected !== null && !allowed ? (
           <span className={styles.warnText}>{copy.picker.stationOnly}</span>
         ) : unresolved ? (
-          <span className={styles.warnText}>
-            {formatTemplate(copy.picker.unresolved, { id: value ?? '' })}
-          </span>
+          <span className={styles.warnText}>{copy.picker.unresolved}</span>
         ) : (
           copy.picker.hint
         )}

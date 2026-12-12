@@ -3,7 +3,15 @@
  * place `SkId`s, the §2.8 time, sort and ticket parameters, and the plan results. The URL is
  * the single source of truth: a refresh or a shared link re-plans the same query.
  */
-import { type AppRegion, isSkId, type RoutePlanResult, type SkId } from '@senkiro/contracts';
+import {
+  APP_REGIONS,
+  type AppRegion,
+  isSkId,
+  parseRoutePlaceRef,
+  parseSkId,
+  type RoutePlanResult,
+  type SkId,
+} from '@senkiro/contracts';
 import { formatTemplate, SegmentedControl } from '@senkiro/ui-kit';
 import {
   type ComponentType,
@@ -17,9 +25,14 @@ import {
   useState,
 } from 'react';
 import { useAppSearch, useMessages, useUpdateSearch } from '../../app/hooks.ts';
+import type { LegacyFareArrival } from '../../app/legacy-arrival.ts';
 import { useShellSlots } from '../../slots/slots.tsx';
 import { useShellUi } from '../../state/ui-store.ts';
-import { type CalculatorInputs, TicketsCalculator } from '../tickets-calc/TicketsCalculator.tsx';
+import {
+  canQuoteOrdinaryFare,
+  type OrdinaryFareInputs,
+  OrdinaryFareResults,
+} from '../tickets-calc/OrdinaryFareResults.tsx';
 import {
   AtlasRouteMap,
   MapEndpointPicker,
@@ -41,6 +54,17 @@ import {
 } from './route-query.ts';
 import { useRoutePlan } from './use-route-plan.ts';
 
+type LookupMode = 'plan' | 'ordinary';
+const STATION_ONLY = ['station'] as const;
+
+function isOutsideRegion(id: string | undefined, region: AppRegion): boolean {
+  if (id === undefined || parseRoutePlaceRef(id) === null) {
+    return false;
+  }
+  const { scope } = parseSkId(id);
+  return scope !== region && APP_REGIONS.some((candidate) => candidate === scope);
+}
+
 const DEFAULT_TIME = '09:00';
 
 interface MapSession {
@@ -51,8 +75,10 @@ interface MapSession {
 
 export function RoutePlanner({
   MapSurface = AtlasRouteMap,
+  legacyArrival = null,
 }: {
   MapSurface?: ComponentType<RouteMapSurfaceProps>;
+  legacyArrival?: LegacyFareArrival | null;
 } = {}) {
   const search = useAppSearch();
   const m = useMessages();
@@ -70,25 +96,73 @@ export function RoutePlanner({
   const mapSession = map?.region === search.region ? map : null;
   const focusRequested = useShellUi((state) => state.routeFocusRequested);
   const requestRouteFocus = useShellUi((state) => state.requestRouteFocus);
-  const calcHeading = useId();
-  const calcTrigger = useRef<HTMLButtonElement>(null);
-  const [calculator, setCalculator] = useState<{ seed: CalculatorInputs } | null>(null);
-  useLayoutEffect(() => {
-    if (calculator !== null) {
-      document.getElementById(calcHeading)?.focus();
+  const [lookup, setLookup] = useState<{ arrival: typeof legacyArrival; mode: LookupMode }>(() => ({
+    arrival: legacyArrival,
+    mode: legacyArrival === null ? 'plan' : 'ordinary',
+  }));
+  // An itinerary may use particular member stations of an area. Show them in the same
+  // fields while the ordinary fare is active, then restore the plan and its shared URL.
+  const [itineraryInputs, setItineraryInputs] = useState<{
+    region: AppRegion;
+    inputs: OrdinaryFareInputs;
+  } | null>(null);
+  if (lookup.arrival !== legacyArrival) {
+    setLookup({ arrival: legacyArrival, mode: legacyArrival === null ? 'plan' : 'ordinary' });
+    setItineraryInputs(null);
+  } else if (itineraryInputs !== null && itineraryInputs.region !== search.region) {
+    setItineraryInputs(null);
+  }
+  const ordinary = lookup.mode === 'ordinary';
+  const seed =
+    ordinary && itineraryInputs?.region === search.region ? itineraryInputs.inputs : null;
+  const input = seed ?? search;
+  const clearFrom = isOutsideRegion(search.from, search.region);
+  const clearTo = isOutsideRegion(search.to, search.region);
+  const [clearedRegion, setClearedRegion] = useState<AppRegion | null>(null);
+  const from = isOutsideRegion(input.from, search.region) ? undefined : input.from;
+  const to = isOutsideRegion(input.to, search.region) ? undefined : input.to;
+  const patchInputs = (patch: Partial<OrdinaryFareInputs>) => {
+    if (seed === null) {
+      update({ ...patch, plan: undefined });
+    } else {
+      setItineraryInputs({ region: search.region, inputs: { ...seed, ...patch } });
     }
-  }, [calculator, calcHeading]);
-  const openCalculator = (seed: CalculatorInputs) => setCalculator({ seed });
-  const closeCalculator = () => {
-    setCalculator(null);
-    calcTrigger.current?.focus();
+  };
+  const chooseLookup = (mode: LookupMode) => {
+    setItineraryInputs(null);
+    setLookup({ arrival: legacyArrival, mode });
+  };
+  const openOrdinaryFare = (inputs: OrdinaryFareInputs) => {
+    setItineraryInputs({ region: search.region, inputs });
+    setLookup({ arrival: legacyArrival, mode: 'ordinary' });
+    fromRef.current?.focus();
   };
   const [nonce, setNonce] = useState(0);
   const today = useMemo(() => todayInJapan(), []);
   const connected = routeService?.regions.includes(search.region) === true;
-  const query = useMemo(() => routeQueryOf(search, today), [search, today]);
+  const query = useMemo(
+    () => (ordinary || clearFrom || clearTo ? null : routeQueryOf(search, today)),
+    [search, today, ordinary, clearFrom, clearTo],
+  );
+  const fareInputs = { from, to, date: input.date ?? today };
   const plan = useRoutePlan(connected ? routeService : undefined, query, nonce);
   const timeMode = timeModeOf(search);
+
+  useEffect(() => {
+    if (clearFrom || clearTo) {
+      setClearedRegion(search.region);
+      update(
+        {
+          ...(clearFrom ? { from: undefined } : {}),
+          ...(clearTo ? { to: undefined } : {}),
+          plan: undefined,
+        },
+        { replace: true },
+      );
+    } else {
+      setClearedRegion((current) => (current === search.region ? current : null));
+    }
+  }, [clearFrom, clearTo, search.region, update]);
 
   useEffect(() => {
     if (focusRequested) {
@@ -138,8 +212,8 @@ export function RoutePlanner({
     }
     const { endpoint } = session;
     setDraftReset((current) => ({ ...current, [endpoint]: current[endpoint] + 1 }));
-    if (search[endpoint] !== station) {
-      update({ [endpoint]: station, plan: undefined });
+    if ((endpoint === 'from' ? from : to) !== station) {
+      patchInputs({ [endpoint]: station });
     }
     (endpoint === 'from' ? fromRef : toRef).current?.focus();
   };
@@ -164,8 +238,7 @@ export function RoutePlanner({
     </button>
   );
 
-  const near =
-    mapSession?.endpoint === 'to' ? (search.to ?? search.from) : (search.from ?? search.to);
+  const near = mapSession?.endpoint === 'to' ? (to ?? from) : (from ?? to);
 
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -188,13 +261,32 @@ export function RoutePlanner({
         </p>
       ) : null}
       <form className={styles.form} onSubmit={submit} aria-label={m.route.heading}>
-        <div className={styles.ends}>
+        <div className={styles.smallField}>
+          <span className={styles.fieldLabel}>{copy.form.lookup}</span>
+          <SegmentedControl
+            label={copy.form.lookup}
+            size="sm"
+            value={lookup.mode}
+            options={[
+              { value: 'plan', label: copy.form.plan },
+              { value: 'ordinary', label: copy.tickets.heading },
+            ]}
+            onValueChange={chooseLookup}
+          />
+        </div>
+        {clearedRegion === search.region && (from === undefined || to === undefined) ? (
+          <p className={styles.notice} role="status">
+            {copy.picker.regionCleared}
+          </p>
+        ) : null}
+        <div key={search.region} className={styles.ends}>
           <PlacePicker
             end="from"
             label={m.search.from}
             placeholder={m.search.fromPlaceholder}
-            value={search.from}
-            onChange={(id) => update({ from: id, plan: undefined })}
+            value={from}
+            onChange={(id) => patchInputs({ from: id })}
+            kinds={ordinary ? STATION_ONLY : undefined}
             places={places}
             lang={search.lang}
             copy={copy}
@@ -207,11 +299,11 @@ export function RoutePlanner({
             className={styles.swap}
             aria-label={m.search.swap}
             title={m.search.swap}
-            disabled={search.from === undefined && search.to === undefined}
+            disabled={from === undefined && to === undefined}
             onClick={() => {
               activeMap.current = null;
               setMap(null);
-              update({ from: search.to, to: search.from, plan: undefined });
+              patchInputs({ from: to, to: from });
             }}
           >
             <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
@@ -229,8 +321,9 @@ export function RoutePlanner({
             end="to"
             label={m.search.to}
             placeholder={m.search.toPlaceholder}
-            value={search.to}
-            onChange={(id) => update({ to: id, plan: undefined })}
+            value={to}
+            onChange={(id) => patchInputs({ to: id })}
+            kinds={ordinary ? STATION_ONLY : undefined}
             places={places}
             lang={search.lang}
             copy={copy}
@@ -267,90 +360,67 @@ export function RoutePlanner({
             <input
               type="date"
               className={styles.input}
-              value={search.date ?? today}
-              onChange={(event) =>
-                update({
-                  date: event.target.value === '' ? undefined : event.target.value,
-                  plan: undefined,
-                })
-              }
+              value={fareInputs.date}
+              onChange={(event) => patchInputs({ date: event.target.value || undefined })}
             />
           </label>
-          <div className={styles.smallField}>
-            <span className={styles.fieldLabel}>{copy.form.timeMode}</span>
-            <SegmentedControl
-              label={copy.form.timeMode}
-              size="sm"
-              value={timeMode}
-              options={(['depart', 'arrive', 'any'] as const).map((value) => ({
-                value,
-                label: copy.form.modes[value],
-              }))}
-              onValueChange={setTimeMode}
-            />
-          </div>
-          <label className={styles.smallField}>
-            <span className={styles.fieldLabel}>{copy.form.time}</span>
-            <input
-              type="time"
-              className={styles.input}
-              value={search.time ?? ''}
-              disabled={timeMode === 'any'}
-              onChange={(event) =>
-                update({
-                  time: event.target.value === '' ? undefined : event.target.value,
-                  plan: undefined,
-                })
-              }
-            />
-          </label>
+          {ordinary ? null : (
+            <>
+              <div className={styles.smallField}>
+                <span className={styles.fieldLabel}>{copy.form.timeMode}</span>
+                <SegmentedControl
+                  label={copy.form.timeMode}
+                  size="sm"
+                  value={timeMode}
+                  options={(['depart', 'arrive', 'any'] as const).map((value) => ({
+                    value,
+                    label: copy.form.modes[value],
+                  }))}
+                  onValueChange={setTimeMode}
+                />
+              </div>
+              <label className={styles.smallField}>
+                <span className={styles.fieldLabel}>{copy.form.time}</span>
+                <input
+                  type="time"
+                  className={styles.input}
+                  value={search.time ?? ''}
+                  disabled={timeMode === 'any'}
+                  onChange={(event) =>
+                    update({
+                      time: event.target.value === '' ? undefined : event.target.value,
+                      plan: undefined,
+                    })
+                  }
+                />
+              </label>
+            </>
+          )}
         </div>
         <div className={styles.formActions}>
           <button
             type="submit"
             className={styles.primaryButton}
-            disabled={!connected || query === null}
+            disabled={!connected || (ordinary ? !canQuoteOrdinaryFare(fareInputs) : query === null)}
           >
-            {copy.form.replan}
+            {ordinary ? copy.tickets.submit : copy.form.replan}
           </button>
         </div>
       </form>
-      <button
-        ref={calcTrigger}
-        type="button"
-        className={styles.button}
-        aria-expanded={calculator !== null}
-        onClick={() => {
-          if (calculator !== null) {
-            closeCalculator();
-          } else {
-            openCalculator({ from: search.from, to: search.to, date: search.date });
-          }
-        }}
-      >
-        {copy.tickets.heading}
-      </button>
-      {calculator === null ? null : (
-        <section className={styles.pickPane} data-route-calculator="" aria-labelledby={calcHeading}>
-          <h3 id={calcHeading} tabIndex={-1} className={styles.srOnly}>
-            {copy.tickets.heading}
-          </h3>
-          <TicketsCalculator key={JSON.stringify(calculator.seed)} seed={calculator.seed} />
-          <button type="button" className={styles.button} onClick={closeCalculator}>
-            {copy.state.dismiss}
-          </button>
-        </section>
+      {ordinary ? (
+        <OrdinaryFareResults {...fareInputs} refresh={nonce} legacy={legacyArrival !== null} />
+      ) : (
+        <PlannerBody
+          copy={copy}
+          connected={connected}
+          regionName={m.regions[search.region].name}
+          hasQuery={query !== null}
+          samePlace={query !== null && search.from === search.to}
+          plan={plan}
+          planKey={queryKey(query)}
+          onOpenOrdinaryFare={openOrdinaryFare}
+        />
       )}
-      <PlannerBody
-        copy={copy}
-        connected={connected}
-        regionName={m.regions[search.region].name}
-        hasQuery={query !== null}
-        samePlace={query !== null && search.from === search.to}
-        plan={plan}
-        planKey={queryKey(query)}
-        onOpenCalculator={openCalculator}
-      />
     </div>
   );
 }
@@ -364,7 +434,7 @@ interface PlannerBodyProps {
   plan: ReturnType<typeof useRoutePlan>;
   /** Key of the query on screen; a result for an older query is never shown. */
   planKey: string;
-  onOpenCalculator: (seed: CalculatorInputs) => void;
+  onOpenOrdinaryFare: (seed: OrdinaryFareInputs) => void;
 }
 
 function PlannerBody({
@@ -375,7 +445,7 @@ function PlannerBody({
   samePlace,
   plan,
   planKey,
-  onOpenCalculator,
+  onOpenOrdinaryFare,
 }: PlannerBodyProps) {
   const { routeService } = useShellSlots();
   if (!connected) {
@@ -415,17 +485,17 @@ function PlannerBody({
       </p>
     );
   }
-  return <PlanOutcome result={plan.result} copy={copy} onOpenCalculator={onOpenCalculator} />;
+  return <PlanOutcome result={plan.result} copy={copy} onOpenOrdinaryFare={onOpenOrdinaryFare} />;
 }
 
 function PlanOutcome({
   result,
   copy,
-  onOpenCalculator,
+  onOpenOrdinaryFare,
 }: {
   result: RoutePlanResult;
   copy: RouteCopy;
-  onOpenCalculator: (seed: CalculatorInputs) => void;
+  onOpenOrdinaryFare: (seed: OrdinaryFareInputs) => void;
 }) {
   if (result.status !== 'OK' || result.itineraries.length === 0) {
     const status = result.status === 'OK' ? 'NO_ROUTE' : result.status;
@@ -438,5 +508,5 @@ function PlanOutcome({
       </div>
     );
   }
-  return <RouteResults result={result} onOpenCalculator={onOpenCalculator} />;
+  return <RouteResults result={result} onOpenOrdinaryFare={onOpenOrdinaryFare} />;
 }

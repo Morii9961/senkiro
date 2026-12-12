@@ -4,12 +4,30 @@
  * the official link, the rule version and its start date. A node that is not `OK` shows
  * its status and reason but never an amount (spec §6.3).
  */
-import type { FareExplanationNode, Locale } from '@senkiro/contracts';
+import type { FareExplanationNode, Locale, UnpricedFareQuoteStatus } from '@senkiro/contracts';
 import { formatTemplate, UnknownValue } from '@senkiro/ui-kit';
 import { useId, useState } from 'react';
 import { nameOf } from '../atlas/atlas-index.ts';
 import styles from './route.module.css';
 import type { RouteCopy } from './route-messages.ts';
+
+export function UnpricedFareReason({
+  status,
+  detail,
+  copy,
+}: {
+  status: UnpricedFareQuoteStatus;
+  detail: string;
+  copy: RouteCopy;
+}) {
+  return (
+    <span className={styles.fareReason}>
+      <span>{copy.fare.unpriced[status]}</span>
+      <br />
+      <small>{detail}</small>
+    </span>
+  );
+}
 
 export function formatYen(amount: number, lang: Locale, copy: RouteCopy): string {
   return formatTemplate(copy.fare.yen, { yen: new Intl.NumberFormat(lang).format(amount) });

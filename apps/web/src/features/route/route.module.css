@@ -916,25 +916,12 @@
   color: var(--sk-color-accent);
 }
 
-/* ── Tickets fare calculator ──────────────────────────────────────────────────── */
+/* ── Ordinary fare results  ──────────────────────────────────────────────────── */
 
 .calc {
   display: grid;
   gap: var(--sk-space-2);
   min-width: 0;
-}
-
-.calcEnds {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: start;
-  gap: var(--sk-space-2) var(--sk-space-3);
-}
-
-@media (max-width: 640px) {
-  .calcEnds {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }
 
 @media (min-width: 768px) {
@@ -1399,10 +1386,6 @@
 .pickChoice strong {
   font-family: var(--sk-font-serif);
   font-weight: 600;
-}
-
-.calc .smallField {
-  max-width: 16rem;
 }
 
 .calc .fareLine {
