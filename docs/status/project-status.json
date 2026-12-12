@@ -2,7 +2,7 @@
   "schema_version": "1.1",
   "project_id": "senkiro.main",
   "project_name": "SENKIRO",
-  "snapshot_at": "2026-12-12T23:38:50+08:00",
+  "snapshot_at": "2026-12-12T23:41:53+08:00",
   "source": {
     "branch": "integration/phase-3.5",
     "base_main_sha": "a1a4eb6",
@@ -947,8 +947,8 @@
         "review": "2026-12-12 放行",
         "state_note": "已派，第一段可开工",
         "window_state": "in_progress",
-        "last_handback": "第一段改动中（6 个文件未提交）",
-        "next_step": "Morii 指示恢复，完成第一段后直接汇报"
+        "last_handback": "第一段 6571427 READY；总控本地合并复跑中",
+        "next_step": "第二段官方素材已开工，完成后直接汇报"
       },
       {
         "id": "P3.5-W4-S3",
@@ -1028,6 +1028,6 @@
         "next_step": "无"
       }
     ],
-    "board_updated_at": "2026-12-12T23:38:50+08:00"
+    "board_updated_at": "2026-12-12T23:41:54+08:00"
   }
 }

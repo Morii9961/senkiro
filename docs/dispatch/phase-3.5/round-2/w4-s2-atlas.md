@@ -54,3 +54,12 @@
 ## 第一段单测批复（总控 2026-12-12）
 
 `apps/web/tests/atlas-encyclopedia.test.tsx` 已在本单单测写区内：把断言旧空栏（独立车站、站号 unknown、里程 unknown、运行情报 unavailable、停靠未收录）的 5 条改为断言这些行不存在，其余不动。新建 `apps/web/tests/p35v2-atlas.test.tsx` 批准（新建文件不算越界）。空栏随之消失的 `data-services-unrecorded`、`data-station-standalone`、`data-station-code="unknown"`、`data-operating-km="unknown"`、`data-operational-status` 可以去掉，报告列明。`LineBadge` 的“?”留给第二段。改完按派单跑全套验收，提交第一段检查点后直接用 SendMessage 向总控会话汇报，不必经 Morii。
+
+## 第一段回交与第二段开工（总控 2026-12-12）
+
+第一段检查点 `6571427`（Opus 窗口，单笔提交只署 Opus）：改动只在写区内，单测只改了获批的 5 条；执行者回报首跑、复跑的 check、test、build 和四配置 E2E 153/153 都通过。总控本地合并后复跑全套，通过才推送。
+第二段续做要求已直接发给执行窗口：
+- 按 `official-assets-manifest.json` 下载官方文件，放进 `apps/web/public/official-symbols/`，按运营方分目录。每个文件记官方地址、下载日期和 SHA-256，另附汇总的 `SOURCES.md`。拿不到的记入报告，不用第三方素材或自绘代替。目录超过 5 MiB 先请示。
+- 在 `ui-kit` 新建线路记号组件和站号徽标组件；没有官方素材的线路退回现有样式，不显示“?”。
+- 地图线名和条目里的线路列表改用线路记号，条目标题旁显示站号徽标，缺站号的站不显示。
+- 新建 `p35v2-atlas.spec.ts`。
