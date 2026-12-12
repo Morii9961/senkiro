@@ -75,11 +75,13 @@ if (output) {
           await form.getByLabel(entry.departureTime).fill('09:00');
           await pickEntry(form, entry.board, route.from);
           await pickEntry(form, entry.alight, route.to);
+          await expect(form.getByText(entry.planning, { exact: true })).toHaveCount(0);
           await selectEntryCandidate(form, route.line);
           if (route.id === 'yodoyabashi-kix') {
             await expect(form.locator('[data-ride-entry-paths]')).toContainText(entry.trackOnly);
           }
           await expect(form.locator('[data-ride-entry-leg]')).toHaveCount(route.legs);
+          await expect(form.getByText(entry.quoting, { exact: true })).toHaveCount(0);
           await form
             .locator('[data-ride-entry-paths]')
             .evaluate(

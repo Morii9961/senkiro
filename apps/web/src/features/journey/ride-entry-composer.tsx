@@ -303,7 +303,7 @@ export function RideEntryComposer({
             </p>
           ) : null}
 
-          {candidates.length ? (
+          {!planning && candidates.length ? (
             <fieldset
               className={`${styles.fieldsetReset} ${styles.entryPaths}`}
               data-ride-entry-paths=""
@@ -351,7 +351,17 @@ export function RideEntryComposer({
             <RideEntryReviewStage>
               <details className={styles.entryRoute} data-ride-entry-route="">
                 <summary>
-                  <strong>{m.stationOrder}</strong> {outbound.map(pathLabel).join(' · ')}
+                  <strong>{m.stationOrder}</strong>{' '}
+                  {outbound
+                    .map((leg) => {
+                      if (outbound.length === 1) {
+                        return pathLabel(leg);
+                      }
+                      const first = leg.path.stationIds[0];
+                      const last = leg.path.stationIds.at(-1);
+                      return first && last ? `${stationLabel(first)} → ${stationLabel(last)}` : '';
+                    })
+                    .join(' · ')}
                 </summary>
                 <ol>
                   {outbound.flatMap((leg) => {
