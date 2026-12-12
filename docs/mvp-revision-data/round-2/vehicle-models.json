@@ -1,0 +1,142 @@
+{
+  "task": "P3.5-W3-S4",
+  "accessed": "2026-12-12",
+  "scope": "Blender 建模管线与车型参考资料调研（只读调研，不入库照片，不下载模型文件）",
+  "status_legend": {
+    "official": "运营方或官方站点直接给出",
+    "secondary": "维基百科或新闻等二手来源，需要官方核对",
+    "unverified": "未能核实，只写明已尝试的入口",
+    "not_found": "未找到，写明已找过的地方"
+  },
+  "blender": {
+    "current_lts": {"version": "5.2 LTS", "released": "2026-07-14", "support_until": "2028-07", "status": "secondary", "sources": ["https://digitalproduction.com/2026/07/21/blender-5-2-lts-lands-with-node-physics/", "https://www.phoronix.com/news/Blender-5.2-Released"], "note": "blender.org 官方页 403，未直接核对"},
+    "previous_lts": {"version": "4.5 LTS", "maintenance_end": "2027-07 (单一来源，未核实)", "status": "secondary", "sources": ["https://portableapps.com/news/2026-05-25--blender-portable-lts-4.5.10-released"]},
+    "winget_package_id": {"value": "BlenderFoundation.Blender", "status": "unverified", "note": "派单提示的 id，未经 winget search 核对；安装前先运行 winget search Blender"},
+    "local_install": {"checked_paths": ["PATH (where blender)", "C:\\Program Files\\Blender Foundation", "常见 Program Files / LocalAppData\\Programs / Downloads 深度 4 查找 blender.exe"], "result": "not_found", "note": "2026-12-12 检查时未找到 blender.exe，另一会话 install-blender 仍在核对安装"}
+  },
+  "bpy": {
+    "pypi_latest": {"version": "5.3.1", "date": "2026-12-08", "requires_python": "==3.13.*", "status": "official", "source": "https://pypi.org/project/bpy/"},
+    "pypi_5_0_0": {"version": "5.0.0", "requires_python": "==3.11.*", "wheel": "cp311 win_amd64", "status": "official", "source": "https://pypi.org/project/bpy/5.0.0/"},
+    "api_docs": {"status": "not_found", "note": "docs.blender.org 403，未读到 bpy 模块官方说明"},
+    "experiment": {"environment": "scratchpad 下 uv 0.13.14 + CPython 3.11.18 venv，bpy==5.0.0", "result": "bpy 5.0.0 导入与 GLB 导出成功（约 14 KB，魔数 glTF）；Draco 导出可用（立方体 1128 字节）；meshopt 导出选项在该版本不存在（keyword unrecognized）","script": "scratchpad/bpy-exp/model_test.py（不入库）"}
+  },
+  "gltf_export": {
+    "source": "https://github.com/KhronosGroup/glTF-Blender-IO/blob/main/addons/io_scene_gltf2/__init__.py（main 分支，bl_info version 5.4.24，经 gh api 读取）",
+    "status": "official",
+    "caveat": "这是 main 分支源码，不一定与 Blender 5.2 LTS 内置版本一致，需用本机 Blender 复核",
+    "draco": {
+      "property": "export_draco_mesh_compression_enable (默认 False)",
+      "level": "export_draco_mesh_compression_level 默认 6，范围 0–10",
+      "quantization_defaults": {"position": 14, "normal": 10, "texcoord": 12, "color": 10}
+    },
+    "meshopt": {
+      "property": "export_meshopt_compression_enable (默认 False)",
+      "extension": "export_meshopt_extension，默认 EXT_meshopt_compression，可选 KHR_meshopt_compression",
+      "gate": "只有 is_meshopt_available() 为真（构建中含 bf_intern_meshopt_bridge）时才会写入 gltf_meshopt_compression；否则强制 False，UI 面板也不显示",
+      "official_windows_build": "unverified"
+    },
+    "other_options": ["export_yup", "export_apply", "export_format (GLB / GLTF_SEPARATE / GLTF_EMBEDDED)", "export_materials", "export_keep_originals"]
+  },
+  "threejs_loader": {
+    "gltf_loader": {"setDRACOLoader": "required for KHR_draco_mesh_compression", "setMeshoptDecoder": "required for EXT_meshopt_compression", "setKTX2Loader": "present", "source": "https://threejs.org/docs/pages/GLTFLoader.html", "status": "official"},
+    "draco_loader": {"setDecoderPath": "present", "source": "https://threejs.org/docs/pages/DRACOLoader.html", "status": "official"},
+    "meshopt_decoder_path": {"value": "examples/jsm/libs/meshopt_decoder.module.js", "source": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/jsm/libs/meshopt_decoder.module.js（dev 分支）", "three_addons_import_path": "unverified"},
+    "three_version_on_docs": "not_found"
+  },
+  "vehicles": [
+    {
+      "series": "京阪8000系",
+      "pilot_candidate": true,
+      "body_length_mm": {"head_car": 18900, "middle_car": 18700, "note": "官方页的“最大寸法”行，字样不是车体长，需复核"},
+      "body_width_mm": 2780,
+      "height_mm": {"total": 4205, "note": "官方页“最大寸法”全高"},
+      "sources": [
+        {"url": "https://www.keihan.co.jp/traffic/railfan/vehicle/8000.html", "type": "official", "location": "最大寸法行，页面注明 2023年8月现在"},
+        {"url": "https://ja.wikipedia.org/wiki/京阪8000系電車", "type": "secondary", "location": "主要諸元信息框"}
+      ],
+      "photos": [
+        {"file": "https://commons.wikimedia.org/wiki/File:Keihan8000-newcolor.JPG", "license": "CC BY-SA 3.0 (+GFDL)", "author": "jr223", "view": "外观照，视角未核实", "use": "参考，不入库"},
+        {"file": "https://commons.wikimedia.org/wiki/File:Keihan_8000_series_2017-01-01.jpg", "license": "CC BY 2.0", "author": "yagi-s (Flickr)", "view": "外观照，视角未核实", "use": "参考，不入库"},
+        {"file": "https://commons.wikimedia.org/wiki/File:Keihan_8000_8007.jpg", "license": "CC BY-SA 3.0 (+GFDL)", "author": "Rsa", "view": "外观照，视角未核实", "use": "参考，不入库"}
+      ],
+      "category": "https://commons.wikimedia.org/wiki/Category:Keihan_8000_series（页面列出 107 个文件，未逐一核对）"
+    },
+    {
+      "series": "近鉄80000系",
+      "pilot_candidate": false,
+      "body_length_mm": {"head_car": 21350, "middle_car": 20000},
+      "body_width_mm": {"value": 2790, "note": "全幅 2800 mm 另见维基"},
+      "height_mm": {"total": 4135, "body_height": "not_found", "roof_height": 3740, "note": "全高与屋根高さ来自维基"},
+      "sources": [
+        {"url": "https://ja.wikipedia.org/wiki/近鉄80000系電車", "type": "secondary", "location": "主要諸元信息框"},
+        {"url": "https://www.kintetsu.co.jp/", "type": "official", "location": "已读，无尺寸"},
+        {"url": "https://www.kintetsu.co.jp/gyoumu/Express/A10002.html", "type": "official", "location": "车型一览，仅链接无尺寸"}
+      ],
+      "photos": [
+        {"file": "https://commons.wikimedia.org/wiki/File:KINTETSU80000-Hinotori_side1.jpg", "license": "CC BY-SA 4.0", "author": "Hinotori 80000（Own work）", "view": "侧面，横向 2994×730", "use": "参考，不入库"},
+        {"file": "https://commons.wikimedia.org/wiki/File:Kintetsu_80000_series_side_view_(49703547941).jpg", "license": "CC BY-SA 2.0", "author": "Hiroaki Sakuma（Flickr）", "view": "侧面（文件名与描述）", "use": "参考，不入库"}
+      ],
+      "category": "https://commons.wikimedia.org/wiki/Category:Kintetsu_80000_series（36 个文件）"
+    },
+    {
+      "series": "JR西日本223系（0番台）",
+      "pilot_candidate": false,
+      "body_length_mm": {"head_car": 19670, "middle_car": 19500},
+      "body_width_mm": 2950,
+      "height_mm": {"body_height": "not_found", "roof_height": 3640, "total": 4140},
+      "sources": [{"url": "https://ja.wikipedia.org/wiki/JR西日本223系電車", "type": "secondary", "location": "0番台主要諸元"}],
+      "photos": [],
+      "category": "https://commons.wikimedia.org/wiki/Category:223_series 返回 404，未找到分类；Commons 上的文件授权未核实"
+    },
+    {
+      "series": "JR西日本225系（0番台）",
+      "pilot_candidate": false,
+      "body_length_mm": {"head_car": 19570, "middle_car": 19500},
+      "body_width_mm": 2950,
+      "height_mm": {"body_height": "not_found", "roof_height_head": 3680, "roof_height_middle": 3630},
+      "sources": [{"url": "https://ja.wikipedia.org/wiki/JR西日本225系電車", "type": "secondary", "location": "共通事項信息框及0番台主要諸元"}],
+      "photos": [],
+      "category": "https://commons.wikimedia.org/wiki/Category:225_series 返回 404"
+    },
+    {
+      "series": "JR西日本281系",
+      "pilot_candidate": false,
+      "body_length_mm": {"value": "not_found", "note": "信息框只有全長 20000，先頭車 20740，不能当车体长使用"},
+      "body_width_mm": 2915,
+      "height_mm": {"body_height": "not_found", "roof_height": 3550, "total_air_conditioner_case": 3935, "total_pantograph_folded": 4140},
+      "sources": [{"url": "https://ja.wikipedia.org/wiki/JR西日本281系電車", "type": "secondary", "location": "信息框、車両概説、形式・編成"}],
+      "photos": [],
+      "category": "https://commons.wikimedia.org/wiki/Category:281_series 返回 404"
+    },
+    {
+      "series": "新幹線N700S",
+      "pilot_candidate": false,
+      "body_length_mm": "not_found",
+      "body_width_mm": "not_found",
+      "height_mm": "not_found",
+      "sources": [
+        {"url": "https://www.jr-central.co.jp/", "type": "official", "location": "证书主机名不匹配，取得失败"},
+        {"url": "https://www.westjr.co.jp/", "type": "official", "location": "首页无车辆规格，导航乱码"},
+        {"url": "https://ja.wikipedia.org/wiki/N700系電車", "type": "secondary", "location": "HTTP 404，未找到页面"}
+      ],
+      "photos": [],
+      "category": "https://commons.wikimedia.org/wiki/Category:Shinkansen_N700S_series 返回 404"
+    }
+  ],
+  "official_data_book": {
+    "url": "https://www.westjr.co.jp/company/info/issue/data/pdf/data2026_15.pdf",
+    "status": "unverified",
+    "note": "HTTP 200，约 1.47 MB。文字层为 Adobe-Japan1 字体且无 ToUnicode，pdftotext 输出乱码；本机没有 pdftoppm，无法渲染页面。车体数值未从该文件取得"
+  },
+  "commercial_or_mod_models": [
+    {"item": "Steam Workshop: Keihan 8000 by Kaluté", "status": "unverified", "license": "未说明", "use": "游戏模组，不用"},
+    {"item": "CGTrader / RenderHub Tobu Series 8000", "status": "official", "license": "Royalty Free / Extended Use（付费）", "use": "非京阪车型，不用"}
+  ],
+  "budget_proposal": {
+    "status": "proposal",
+    "note": "下列数值是调研建议，不是来源事实，需总控裁定",
+    "per_model_glb_max_mb": 1.5,
+    "per_model_triangles_max": 40000,
+    "all_six_models_lazy_total_max_mb": 8
+  }
+}
