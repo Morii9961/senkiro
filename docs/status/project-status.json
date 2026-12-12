@@ -849,7 +849,10 @@
         "brief": "docs/dispatch/phase-3.5/round-2/w3-s1-symbols.md",
         "worktree": "E:/Workteree/SENKIRO/p35v2-symbols",
         "review": "2026-12-12 放行",
-        "state_note": "首轮回交 f038b8c；D1 改为直接用官方素材，补查改做官方素材下载清单"
+        "state_note": "首轮回交 f038b8c；D1 改为直接用官方素材，补查改做官方素材下载清单",
+        "window_state": "returned",
+        "last_handback": "首轮回交 f038b8c；D1 改为直接用官方素材",
+        "next_step": "Morii 把补查启动词贴回窗口，执行者做官方素材下载清单"
       },
       {
         "id": "P3.5-W3-S2",
@@ -859,7 +862,10 @@
         "brief": "docs/dispatch/phase-3.5/round-2/w3-s2-tickets.md",
         "worktree": "E:/Workteree/SENKIRO/p35v2-ticket-research",
         "review": "2026-12-12 放行",
-        "state_note": "首轮回交 7827c99，退回补查（Commons 真实票面、日文维基）"
+        "state_note": "首轮回交 7827c99，退回补查（Commons 真实票面、日文维基）",
+        "window_state": "returned",
+        "last_handback": "首轮回交 7827c99；只核实四家",
+        "next_step": "Morii 把补查启动词贴回窗口，执行者改从 Commons、日文维基补查"
       },
       {
         "id": "P3.5-W3-S3",
@@ -872,7 +878,10 @@
         "state_note": "已合入 0fe712e；Q1–Q5 已裁定，写入 W4-S5 第二段要求",
         "merge": "0fe712e",
         "head": "13c2b0d",
-        "report": "docs/dispatch/reports/p35v2-national-research.md"
+        "report": "docs/dispatch/reports/p35v2-national-research.md",
+        "window_state": "merged",
+        "last_handback": "合入 0fe712e；Q1–Q5 已裁定",
+        "next_step": "无"
       },
       {
         "id": "P3.5-W3-S4",
@@ -882,7 +891,10 @@
         "brief": "docs/dispatch/phase-3.5/round-2/w3-s4-models.md",
         "worktree": "E:/Workteree/SENKIRO/p35v2-model-research",
         "review": "2026-12-12 放行",
-        "state_note": "已派，待开窗"
+        "state_note": "已派，待开窗",
+        "window_state": "not_opened",
+        "last_handback": "—",
+        "next_step": "Morii 开窗（启动词合集第 4 节）"
       },
       {
         "id": "P3.5-W4-S1",
@@ -892,7 +904,10 @@
         "brief": "docs/dispatch/phase-3.5/round-2/w4-s1-layout.md",
         "worktree": "E:/Workteree/SENKIRO/p35v2-layout",
         "review": "2026-12-12 放行",
-        "state_note": "已派，待开窗"
+        "state_note": "已派，待开窗",
+        "window_state": "not_opened",
+        "last_handback": "—",
+        "next_step": "Morii 开窗（第 5 节）"
       },
       {
         "id": "P3.5-W4-S2",
@@ -902,7 +917,10 @@
         "brief": "docs/dispatch/phase-3.5/round-2/w4-s2-atlas.md",
         "worktree": "E:/Workteree/SENKIRO/p35v2-atlas",
         "review": "2026-12-12 放行",
-        "state_note": "已派，第一段可开工"
+        "state_note": "已派，第一段可开工",
+        "window_state": "not_opened",
+        "last_handback": "—",
+        "next_step": "Morii 开窗（第 8 节），先做第一段"
       },
       {
         "id": "P3.5-W4-S3",
@@ -912,7 +930,10 @@
         "brief": "docs/dispatch/phase-3.5/round-2/w4-s3-route.md",
         "worktree": "E:/Workteree/SENKIRO/p35v2-route",
         "review": "2026-12-12 放行",
-        "state_note": "已派，待开窗"
+        "state_note": "已派，待开窗",
+        "window_state": "not_opened",
+        "last_handback": "—",
+        "next_step": "Morii 开窗（第 6 节）"
       },
       {
         "id": "P3.5-W4-S4",
@@ -922,7 +943,10 @@
         "brief": "docs/dispatch/phase-3.5/round-2/w4-s4-entry.md",
         "worktree": "E:/Workteree/SENKIRO/p35v2-entry",
         "review": "2026-12-12 放行",
-        "state_note": "写区已批复（JourneyWorkspace.tsx、tests/mvpr-journey/**），续做中"
+        "state_note": "写区已批复（JourneyWorkspace.tsx、tests/mvpr-journey/**），续做中",
+        "window_state": "in_progress",
+        "last_handback": "阻塞报告 b564d0a；写区已批复",
+        "next_step": "执行者按批复续做（Morii 贴批复启动词）"
       },
       {
         "id": "P3.5-W4-S5",
@@ -932,7 +956,10 @@
         "brief": "docs/dispatch/phase-3.5/round-2/w4-s5-footprint.md",
         "worktree": "E:/Workteree/SENKIRO/p35v2-footprint",
         "review": "2026-12-12 放行",
-        "state_note": "已派，第一段可开工"
+        "state_note": "已派，第一段可开工",
+        "window_state": "not_opened",
+        "last_handback": "—",
+        "next_step": "Morii 开窗（第 9 节），先做第一段"
       },
       {
         "id": "P3.5-W4-S6",
@@ -942,7 +969,10 @@
         "brief": "docs/dispatch/phase-3.5/round-2/w4-s6-tickets.md",
         "worktree": "E:/Workteree/SENKIRO/p35v2-tickets",
         "review": "2026-12-12 放行，等 W3-S2 调研与 D2 裁定后开工",
-        "state_note": "等 W3-S2 调研"
+        "state_note": "等 W3-S2 调研",
+        "window_state": "waiting",
+        "last_handback": "—",
+        "next_step": "等 W3-S2 补查回交，总控通知后开窗"
       },
       {
         "id": "P3.5-W4-S7",
@@ -952,10 +982,24 @@
         "brief": "docs/dispatch/phase-3.5/round-2/w4-s7-vehicles.md",
         "worktree": "E:/Workteree/SENKIRO/p35v2-vehicles",
         "review": "2026-12-12 放行",
-        "state_note": "单测已批复，第一段续做；Blender 未装上，待 Morii 手动安装"
+        "state_note": "单测已批复，第一段续做；Blender 未装上，待 Morii 手动安装",
+        "window_state": "in_progress",
+        "last_handback": "检查点 4cb2989；单测已批复",
+        "next_step": "执行者续做第一段（Morii 贴批复启动词）；第二段等 W3-S4 与 Blender"
       }
     ],
     "launch_prompts": "docs/dispatch/phase-3.5/round-2/启动词合集.md",
-    "blender": "Haiku 小会话的 winget 下载 4.5 LTS 多次卡在 333–358 MB，已停止，未安装。待 Morii 从 blender.org 手动安装 4.5 LTS，或改用 Microsoft Store 5.2 LTS。仅 W4-S7 第二段使用。"
+    "blender": "Haiku 小会话的 winget 下载 4.5 LTS 多次卡在 333–358 MB，已停止，未安装。待 Morii 从 blender.org 手动安装 4.5 LTS，或改用 Microsoft Store 5.2 LTS。仅 W4-S7 第二段使用。",
+    "sessions": [
+      {
+        "id": "Blender 安装",
+        "title": "安装 Blender 4.5 LTS",
+        "executor": "Claude Haiku 5.5（总控小会话）",
+        "window_state": "waiting",
+        "last_handback": "winget 下载卡在 333–358 MB，已停止，未安装",
+        "next_step": "Morii 手动安装后告诉总控，小会话只做核对"
+      }
+    ],
+    "board_updated_at": "2026-12-12T14:05:13+08:00"
   }
 }

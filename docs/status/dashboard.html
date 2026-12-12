@@ -98,7 +98,7 @@
         <div style="text-align:right;">
           <div class="muted">当前所处项目坐标</div>
           <div class="ok" style="font-weight:700;">Phase 3.5 第二轮修订进行中 · 发布基线 main@a489c20</div>
-          <div class="muted mono">快照：2026-12-12 13:46 +08:00</div>
+          <div class="muted mono">快照：2026-12-12 14:05</div>
         </div>
       </div>
 
@@ -129,6 +129,30 @@
         </div>
       </div>
     </section>
+
+    <!-- R2-BOARD:BEGIN -->
+    <section class="card" id="round2-sessions">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h2 style="margin:0;">Phase 3.5 第二轮 · 会话状态</h2>
+        <span class="muted mono">更新于 2026-12-12 14:05</span>
+      </div>
+      <p><strong>共 11 单 · 已合入 1 · 进行中 2 · 退回补查 2 · 等待中 1 · 未开窗 5</strong> · <a href="../dispatch/phase-3.5/round-2/README.md">计划</a> · <a href="../dispatch/phase-3.5/round-2/启动词合集.md">启动词合集</a> · <a href="../dispatch/mvp-revision/original-round-2.md">原话与原图</a></p>
+      <table><thead><tr><th>单号 / 会话</th><th>内容</th><th>执行模型</th><th>状态</th><th>最近一次回执</th><th>下一步</th></tr></thead><tbody>
+          <tr><td><a href="../dispatch/phase-3.5/round-2/w3-s1-symbols.md">P3.5-W3-S1</a></td><td>官方线路记号与站号规格、授权调研</td><td>Claude Haiku 5.5</td><td class="warn"><strong>退回补查</strong></td><td>首轮回交 f038b8c；D1 改为直接用官方素材</td><td>Morii 把补查启动词贴回窗口，执行者做官方素材下载清单</td></tr>
+          <tr><td><a href="../dispatch/phase-3.5/round-2/w3-s2-tickets.md">P3.5-W3-S2</a></td><td>各公司真实乘车券版式调研</td><td>Claude Haiku 5.5</td><td class="warn"><strong>退回补查</strong></td><td>首轮回交 7827c99；只核实四家</td><td>Morii 把补查启动词贴回窗口，执行者改从 Commons、日文维基补查</td></tr>
+          <tr><td><a href="../dispatch/phase-3.5/round-2/w3-s3-national.md">P3.5-W3-S3</a></td><td>全国铁道底图与分层区域数据调研</td><td>Claude Haiku 5.5</td><td class="ok"><strong>已合入</strong></td><td>合入 0fe712e；Q1–Q5 已裁定</td><td>无</td></tr>
+          <tr><td><a href="../dispatch/phase-3.5/round-2/w3-s4-models.md">P3.5-W3-S4</a></td><td>Blender 建模管线与参考资料调研</td><td>Claude Haiku 5.5</td><td class="muted"><strong>未开窗</strong></td><td>—</td><td>Morii 开窗（启动词合集第 4 节）</td></tr>
+          <tr><td><a href="../dispatch/phase-3.5/round-2/w4-s1-layout.md">P3.5-W4-S1</a></td><td>半屏 / 全屏布局统一</td><td>Claude Opus 5.5</td><td class="muted"><strong>未开窗</strong></td><td>—</td><td>Morii 开窗（第 5 节）</td></tr>
+          <tr><td><a href="../dispatch/phase-3.5/round-2/w4-s2-atlas.md">P3.5-W4-S2</a></td><td>Atlas 空栏隐藏、低缩放密度、官方徽标</td><td>Claude Opus 5.5</td><td class="muted"><strong>未开窗</strong></td><td>—</td><td>Morii 开窗（第 8 节），先做第一段</td></tr>
+          <tr><td><a href="../dispatch/phase-3.5/round-2/w4-s3-route.md">P3.5-W4-S3</a></td><td>路线规划与票价一体化</td><td>Codex Sol</td><td class="muted"><strong>未开窗</strong></td><td>—</td><td>Morii 开窗（第 6 节）</td></tr>
+          <tr><td><a href="../dispatch/phase-3.5/round-2/w4-s4-entry.md">P3.5-W4-S4</a></td><td>乘车录入重做</td><td>Codex Sol</td><td class="pri"><strong>进行中</strong></td><td>阻塞报告 b564d0a；写区已批复</td><td>执行者按批复续做（Morii 贴批复启动词）</td></tr>
+          <tr><td><a href="../dispatch/phase-3.5/round-2/w4-s5-footprint.md">P3.5-W4-S5</a></td><td>全屏足迹大地图与分层完成度</td><td>Claude Opus 5.5</td><td class="muted"><strong>未开窗</strong></td><td>—</td><td>Morii 开窗（第 9 节），先做第一段</td></tr>
+          <tr><td><a href="../dispatch/phase-3.5/round-2/w4-s6-tickets.md">P3.5-W4-S6</a></td><td>仿真乘车券与按运营方自动匹配</td><td>Claude Opus 5.5</td><td class="muted"><strong>等待中</strong></td><td>—</td><td>等 W3-S2 补查回交，总控通知后开窗</td></tr>
+          <tr><td><a href="../dispatch/phase-3.5/round-2/w4-s7-vehicles.md">P3.5-W4-S7</a></td><td>去掉特征表；Blender 精模</td><td>Codex GPT-6.3 Astra</td><td class="pri"><strong>进行中</strong></td><td>检查点 4cb2989；单测已批复</td><td>执行者续做第一段（Morii 贴批复启动词）；第二段等 W3-S4 与 Blender</td></tr>
+          <tr><td>Blender 安装</td><td>安装 Blender 4.5 LTS</td><td>Claude Haiku 5.5（总控小会话）</td><td class="muted"><strong>等待中</strong></td><td>winget 下载卡在 333–358 MB，已停止，未安装</td><td>Morii 手动安装后告诉总控，小会话只做核对</td></tr>
+      </tbody></table>
+    </section>
+    <!-- R2-BOARD:END -->
 
     <section class="card">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
@@ -207,22 +231,6 @@
           <tr><td><a href="../dispatch/phase-3.5/p3.5-r5-font-subset.md">P3.5-R5</a></td><td>中文字体瘦身</td><td>Gemini 4 Neon</td><td class="ok">已合入 7ee4bf7</td></tr>
           <tr><td><a href="../dispatch/phase-3.5/p3.5-r6-municipal-timeout.md">P3.5-R6</a></td><td>行政区几何单测冷启动超时</td><td>Claude</td><td class="ok">已合入 1808808</td></tr>
         </tbody></table>
-        <p><strong>第二轮修订（2026-12-12 开局）</strong> · 9 条反馈 · 调研 4 单、实施 7 单 · <a href="../dispatch/phase-3.5/round-2/README.md">计划</a> · <a href="../dispatch/phase-3.5/round-2/启动词合集.md">启动词合集</a> · <a href="../dispatch/mvp-revision/original-round-2.md">原话与原图</a></p>
-        <table><thead><tr><th>第二轮单元</th><th>内容</th><th>执行模型</th><th>状态</th></tr></thead><tbody>
-          <tr><td><a href="../dispatch/phase-3.5/round-2/w3-s1-symbols.md">P3.5-W3-S1</a></td><td>官方线路记号与站号调研</td><td>Claude Haiku 5.5</td><td class="muted">首轮回交，改做官方素材清单</td></tr>
-          <tr><td><a href="../dispatch/phase-3.5/round-2/w3-s2-tickets.md">P3.5-W3-S2</a></td><td>真实乘车券版式调研</td><td>Claude Haiku 5.5</td><td class="muted">首轮回交，退回补查</td></tr>
-          <tr><td><a href="../dispatch/phase-3.5/round-2/w3-s3-national.md">P3.5-W3-S3</a></td><td>全国底图与分层区域调研</td><td>Claude Haiku 5.5</td><td class="ok">已合入 0fe712e</td></tr>
-          <tr><td><a href="../dispatch/phase-3.5/round-2/w3-s4-models.md">P3.5-W3-S4</a></td><td>Blender 建模管线调研</td><td>Claude Haiku 5.5</td><td class="ok">已派，待开窗</td></tr>
-          <tr><td><a href="../dispatch/phase-3.5/round-2/w4-s1-layout.md">P3.5-W4-S1</a></td><td>半屏 / 全屏布局</td><td>Claude Opus 5.5</td><td class="ok">已派，待开窗</td></tr>
-          <tr><td><a href="../dispatch/phase-3.5/round-2/w4-s2-atlas.md">P3.5-W4-S2</a></td><td>Atlas 空栏、低缩放密度、官方徽标</td><td>Claude Opus 5.5</td><td class="ok">已派，第一段可开工</td></tr>
-          <tr><td><a href="../dispatch/phase-3.5/round-2/w4-s3-route.md">P3.5-W4-S3</a></td><td>路线与票价一体化</td><td>Codex Sol</td><td class="ok">已派，待开窗</td></tr>
-          <tr><td><a href="../dispatch/phase-3.5/round-2/w4-s4-entry.md">P3.5-W4-S4</a></td><td>乘车录入重做</td><td>Codex Sol</td><td class="ok">写区已批复，续做中</td></tr>
-          <tr><td><a href="../dispatch/phase-3.5/round-2/w4-s5-footprint.md">P3.5-W4-S5</a></td><td>全屏足迹大地图</td><td>Claude Opus 5.5</td><td class="ok">已派，第一段可开工</td></tr>
-          <tr><td><a href="../dispatch/phase-3.5/round-2/w4-s6-tickets.md">P3.5-W4-S6</a></td><td>仿真乘车券</td><td>Claude Opus 5.5</td><td class="muted">等 W3-S2 调研</td></tr>
-          <tr><td><a href="../dispatch/phase-3.5/round-2/w4-s7-vehicles.md">P3.5-W4-S7</a></td><td>去掉特征表；Blender 精模</td><td>Codex GPT-6.3 Astra</td><td class="ok">单测已批复，第一段续做；Blender 未装上（winget 下载卡住），待 Morii 手动安装</td></tr>
-        </tbody></table>
-        <p class="muted">执行模型：调研用 Haiku；涉及美术和视觉的用 Opus；纯逻辑的用 Codex Sol（界面沿用现有样式）；只有车型 3D 用 Astra。D1–D5 已按默认做法裁定。Blender 由 Haiku 小会话安装中，只有车型单第二段要用。</p>
-        <p class="muted">第一轮：</p>
         <p>Exit Gate 3.5（2026-12-06，main@1cd9458）：13 项反馈 11 项通过，#9、#10 有条件通过，#10 的条件后由 F1 满足。之后合入 F1–F3、Exhibition Timetable UI 重构，并用 R1–R6 清掉 <a href="../dispatch/phase-3.5/p3.5-ui-merge.md">UI 合并问题清单</a>（A1–A9、B1–B8、C1 全部关闭），中文字体从 26.07 MiB 降到 2.82 MiB。发布前验证：四配置全量 E2E 三轮 153/153，站内 Hub WebKit 重复 30/30，强制单测四次 1151/1151，两套机位 44 + 64 张无问题。<strong>进行中：第二轮修订（9 条反馈，调研 4 单、实施 7 单），<a href="../dispatch/phase-3.5/round-2/README.md">计划与派单</a>；D1–D5 已按默认做法裁定。</strong></p>
     </section>
 
