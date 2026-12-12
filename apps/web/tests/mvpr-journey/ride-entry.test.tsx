@@ -15,6 +15,7 @@ import { expect, it, vi } from 'vitest';
 import {
   JourneyWorkspace,
   type JourneyWriteCallbacks,
+  type RouteDraftReview,
 } from '../../src/features/journey/JourneyWorkspace.tsx';
 import { buildManualRideLeg } from '../../src/features/journey/manual-segment-builder.ts';
 import type { RideEntryStart } from '../../src/features/journey/ride-entry-composer.tsx';
@@ -60,12 +61,14 @@ function value<T>(result: JourneyResult<T>): T {
 async function mount({
   line = airportLine,
   endpoints,
+  drafts,
   deps,
   callbacks = fixtureStore,
   lang = 'zh-CN',
 }: {
   line?: SkId<'line'>;
   endpoints?: RideEntryStart;
+  drafts?: RouteDraftReview;
   deps?: RideEntryDependencies;
   callbacks?: JourneyWriteCallbacks;
   lang?: Locale;
@@ -80,6 +83,7 @@ async function mount({
       callbacks={callbacks}
       onRefresh={() => {}}
       initialComposerOpen
+      {...(drafts ? { initialRouteDrafts: drafts } : {})}
       initialDate={fixtureDate}
       initialLineId={line}
       {...(endpoints ? { initialEndpoints: endpoints } : {})}
@@ -222,8 +226,7 @@ it('shows two distinct loop routes, requires via for a full loop, and identifies
     endpoints: { originStationId: loopOrigin, destinationStationId: loopDestination },
   });
   expect(screen.getAllByRole('radio')).toHaveLength(2);
-  const scope = search('线路或服务', '京阪本線');
-  fireEvent.keyDown(scope, { key: 'Enter' });
+  fireEvent.click(screen.getByRole('button', { name: '清除 上车站' }));
   expect(screen.getByRole('combobox', { name: '上车站' })).toHaveValue('');
   const sameNames = ['sk:station:kansai:test-one', 'sk:station:kansai:test-two'] as const;
   const station = kansaiTrackGraph.stations.find(({ id }) => id === airport);
@@ -664,4 +667,76 @@ it('keeps immediate path, quote and save behavior unchanged when both endpoints 
     destinationStationId: airport,
     farePaidYen: 380,
   });
+});
+
+it('opens a Route draft at leg review and preserves the same directed ride evidence', async () => {
+  const confirmed = vi.fn<JourneyWriteCallbacks['confirmRides']>().mockResolvedValue({
+    ok: true,
+    value: { rideIds: [] },
+  });
+  const path = findLinePaths(
+    kansaiTrackGraph.segments.filter(({ railLineIds }) => railLineIds.includes(airportLine)),
+    hineno,
+    airport,
+    null,
+  )[0];
+  if (!path) {
+    throw new Error('Expected the published airport track section.');
+  }
+  const provenance = {
+    sourceIds: ['sk:source:fixture:route'],
+    dataNature: 'derived' as const,
+    lastVerifiedAt: null,
+    note: 'Route draft fixture.',
+  };
+  await mount({
+    drafts: {
+      drafts: [
+        {
+          travelDate: fixtureDate,
+          originStationId: hineno,
+          destinationStationId: airport,
+          lineId: airportLine,
+          segmentIds: [...path.segmentIds],
+          vehicleSeriesId: null,
+          trainNumber: null,
+          farePaidYen: null,
+          notes: null,
+          externalIds: {},
+          names: makeLocalizedNames(),
+          provenance,
+          validFrom: null,
+          validTo: null,
+        },
+      ],
+      skipped: [],
+      travelDate: fixtureDate,
+    },
+    callbacks: {
+      confirmRides: confirmed,
+      editRide: fixtureStore.editRide,
+      undoRide: fixtureStore.undoRide,
+      deleteRide: fixtureStore.deleteRide,
+    },
+  });
+  expect(screen.queryByRole('combobox', { name: '上车站' })).toBeNull();
+  expect(
+    document.querySelector('[data-ride-entry-stage="segments"] [data-review-leg]'),
+  ).toBeVisible();
+  await act(async () => fireEvent.click(screen.getByRole('button', { name: '确认保存实乘' })));
+  const saved = confirmed.mock.calls[0]?.[0].legs[0];
+  expect(saved?.ride).toMatchObject({
+    originStationId: hineno,
+    destinationStationId: airport,
+    lineId: airportLine,
+    travelDate: fixtureDate,
+    segmentIds: path.segmentIds,
+    provenance,
+  });
+  expect(saved?.segments.map(({ direction }) => direction)).toEqual(['reverse', 'reverse']);
+  expect(saved?.visits.map(({ visitKind }) => visitKind)).toEqual([
+    'boarded',
+    'passed_through',
+    'alighted',
+  ]);
 });

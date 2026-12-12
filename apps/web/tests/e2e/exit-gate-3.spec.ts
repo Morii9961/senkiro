@@ -26,12 +26,15 @@ import {
   mode,
   museum,
   nav,
+  openEntry,
   openSingleRoute,
+  pickEntry,
   recordRoute,
   renderer,
   reportPath,
   restoreFile,
   rides,
+  selectEntryCandidate,
   storage,
   trackLine,
   watchErrors,
@@ -420,5 +423,53 @@ test('formal rolling stock renders three detail levels and assigns one confirmed
   process.stdout.write(
     `[gate3] ${info.project.name} rolling stock mode=${persistence} renderer=${backend} errors=${errors.length}\n`,
   );
+  expect(errors).toEqual([]);
+});
+
+test('endpoint entry changes one transfer leg and saves two dates @cross @render', async ({
+  page,
+}) => {
+  const errors = watchErrors(page);
+  const form = await openEntry(page);
+  const yotsubashi = 'sk:line:kansai:osaka-metro-yotsubashi';
+  const midosuji = 'sk:line:kansai:osaka-metro-midosuji';
+  const chuo = 'sk:line:kansai:osaka-metro-chuo';
+  await pickEntry(form, entry.board, 'sk:station:kansai:osaka-metro-ksj-007395');
+  await pickEntry(form, entry.alight, 'sk:station:kansai:osaka-metro-ksj-007464');
+  await selectEntryCandidate(form, yotsubashi, chuo);
+
+  const legs = form.locator('[data-ride-entry-leg]');
+  await expect(legs).toHaveCount(2);
+  await expect(legs.first()).toContainText('四桥线');
+  await expect(legs.first()).toContainText('换乘站 本町');
+  await legs.first().getByText(entry.changePath, { exact: true }).click();
+  const line = legs.first().getByLabel(entry.segmentLine);
+  const alt = line.getByRole('option').filter({ hasText: /^御堂筋线/ });
+  await expect(alt).toHaveCount(1);
+  const replacement = await alt.getAttribute('value');
+  expect(replacement).toContain(midosuji);
+  await line.selectOption(replacement ?? '');
+  await expect(legs.first().locator('header')).toContainText('御堂筋线');
+  await expect(legs.nth(1).locator('header')).toContainText('中央线');
+
+  await legs.nth(1).getByLabel(entry.editDate).fill('2026-12-06');
+  await legs.first().getByRole('button', { name: entry.catalog, exact: true }).click();
+  await pickEntry(legs.first(), entry.catalog, 'sk:vehicle:jp:osaka-metro-30000');
+  await expect(legs.first()).toContainText('30000系');
+  await expect(legs.nth(1)).toContainText(entry.noVehicle);
+  await expect(rides(page)).toHaveCount(0);
+  await confirmRide(page);
+  await expect(rides(page)).toHaveCount(2);
+  const timeline = page.getByRole('region', { name: '乘车时间轴' });
+  const rideForDate = (day: string) =>
+    timeline.getByText(day, { exact: true }).locator('xpath=..').locator('[data-ride-id]');
+  const first = rideForDate(date);
+  const second = rideForDate('2026-12-06');
+  await expect(first).toHaveCount(1);
+  await expect(second).toHaveCount(1);
+  await expect(first.getByRole('img', { name: /^御堂筋线/ })).toBeVisible();
+  await expect(first).toContainText('30000系');
+  await expect(second.getByRole('img', { name: /^中央线/ })).toBeVisible();
+  await expect(second).not.toContainText('30000系');
   expect(errors).toEqual([]);
 });

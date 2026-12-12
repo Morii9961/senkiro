@@ -48,103 +48,123 @@ export function startRideEntrySettings(date: string): RideEntrySettings {
   };
 }
 
-export function useRideEntryBasis(
+interface RideEntryReviewItem {
+  readonly path: RideEntryPath;
+  readonly lineId: LineId | null;
+  readonly settings: RideEntrySettings;
+}
+
+function prepareReview(
   graph: TrackGraph,
   dependencies: RideEntryDependencies,
-  path: RideEntryPath | null,
-  lineId: LineId | null,
-  date: string,
-  serviceId: string | null,
-  productId: string | null,
+  { path, lineId, settings }: RideEntryReviewItem,
 ) {
-  const basis = useMemo(() => {
-    const origin = path?.stationIds[0];
-    const destination = path?.stationIds.at(-1);
-    if (!path || !origin || !destination || !isValidIsoDate(date)) {
-      return null;
-    }
-    const lineIds = [
-      ...new Set([
-        ...(lineId ? [lineId] : []),
-        ...path.segmentIds.flatMap(
-          (id) => graph.segments.find((segment) => segment.id === id)?.railLineIds ?? [],
-        ),
-      ]),
-    ];
-    const choices = dependencies.services.flatMap((service) => {
-      if (!service.lineIds.some((id) => lineIds.includes(id))) {
-        return [];
+  const { date, serviceId, productId } = settings;
+  const origin = path.stationIds[0];
+  const destination = path.stationIds.at(-1);
+  const valid = origin && destination && isValidIsoDate(date);
+  const lineIds = [
+    ...new Set([
+      ...(lineId ? [lineId] : []),
+      ...path.segmentIds.flatMap(
+        (id) => graph.segments.find((segment) => segment.id === id)?.railLineIds ?? [],
+      ),
+    ]),
+  ];
+  const choices = valid
+    ? dependencies.services.flatMap((service) => {
+        if (!service.lineIds.some((id) => lineIds.includes(id))) {
+          return [];
+        }
+        const found = findServicePaths(graph, service, origin, destination, null).find(
+          ({ path: candidate, pattern }) =>
+            pathKey(candidate) === pathKey(path) &&
+            inDateRange(date, pattern.validFrom, pattern.validTo),
+        );
+        return found ? [{ service, pattern: found.pattern }] : [];
+      })
+    : [];
+  const chosen = choices.find(({ service }) => service.id === serviceId);
+  const context: RideEntryContext | null = valid
+    ? {
+        travelDate: date,
+        originStationId: origin,
+        destinationStationId: destination,
+        lineIds,
+        segmentIds: path.segmentIds,
+        serviceKey: chosen?.service.id ?? null,
+        routeServiceId: chosen?.pattern.routeServiceId ?? null,
       }
-      const found = findServicePaths(graph, service, origin, destination, null).find(
-        ({ path: candidate, pattern }) =>
-          pathKey(candidate) === pathKey(path) &&
-          inDateRange(date, pattern.validFrom, pattern.validTo),
-      );
-      return found ? [{ service, pattern: found.pattern }] : [];
-    });
-    const chosen = choices.find(({ service }) => service.id === serviceId);
-    const context: RideEntryContext = {
-      travelDate: date,
-      originStationId: origin,
-      destinationStationId: destination,
-      lineIds,
-      segmentIds: path.segmentIds,
-      serviceKey: chosen?.service.id ?? null,
-      routeServiceId: chosen?.pattern.routeServiceId ?? null,
-    };
-    return { choices, chosen, context, invalidService: serviceId !== null && !chosen };
-  }, [graph, dependencies.services, path, lineId, date, serviceId]);
-
-  const context = basis?.context;
-  const invalidService = basis?.invalidService ?? false;
-  const products = useMemo(
-    () => (context && !invalidService ? (dependencies.products?.(context) ?? []) : []),
-    [context, invalidService, dependencies.products],
-  );
+    : null;
+  const invalidService = serviceId != null && !chosen;
+  const basis = context ? { choices, chosen, context, invalidService } : null;
+  const products = context && !invalidService ? (dependencies.products?.(context) ?? []) : [];
   const product = products.find(({ id }) => id === productId) ?? null;
-  const request = useMemo(
-    () => (context && !invalidService ? { ...context, product } : null),
-    [context, invalidService, product],
-  );
+  const request = context && !invalidService ? { ...context, product } : null;
   const key = request ? JSON.stringify(request) : null;
-  const [received, setReceived] = useState<{ key: string; quote: RideEntryQuote | null } | null>(
-    null,
+  const vehicles = context?.serviceKey ? (dependencies.vehicleCandidates?.(context) ?? []) : [];
+  return { basis, products, product, request, key, vehicles };
+}
+
+export function useRideEntryReviews(
+  graph: TrackGraph,
+  dependencies: RideEntryDependencies,
+  legs: readonly RideEntryReviewItem[],
+) {
+  const prepared = useMemo(
+    () => legs.map((leg) => prepareReview(graph, dependencies, leg)),
+    [graph, dependencies, legs],
   );
+  const signature = JSON.stringify(prepared.map(({ key }) => key));
+  const [received, setReceived] = useState<{
+    quote: RideEntryDependencies['quote'];
+    amounts: ReadonlyMap<string, RideEntryQuote | null>;
+  } | null>(null);
+
+  const quote = dependencies.quote;
+  // biome-ignore lint/correctness/useExhaustiveDependencies: The signature contains every request and its position.
   useEffect(() => {
-    const quote = dependencies.quote;
-    if (!request || !key || !quote) {
+    if (!quote) {
       return;
     }
-    let current = true;
-    const save = (result: RideEntryQuote | null) => {
-      if (current) {
-        setReceived({ key, quote: result });
-      }
-    };
-    Promise.resolve()
-      .then(() => quote(request))
-      .then(save, () => save(null));
+    let live = true;
+    const requests = new Map(
+      prepared.flatMap(({ key, request }) => (key && request ? [[key, request] as const] : [])),
+    );
+    for (const [key, request] of requests) {
+      const save = (result: RideEntryQuote | null) => {
+        if (live) {
+          setReceived((previous) => {
+            const amounts =
+              previous?.quote === quote
+                ? new Map(previous.amounts)
+                : new Map<string, RideEntryQuote | null>();
+            amounts.set(key, result);
+            return { quote, amounts };
+          });
+        }
+      };
+      Promise.resolve()
+        .then(() => quote(request))
+        .then(save, () => save(null));
+    }
     return () => {
-      current = false;
+      live = false;
     };
-  }, [dependencies.quote, request, key]);
-
-  const vehicles = useMemo(
-    () => (context?.serviceKey ? (dependencies.vehicleCandidates?.(context) ?? []) : []),
-    [context, dependencies.vehicleCandidates],
-  );
-  return {
+  }, [quote, signature]);
+  const amounts = received && received.quote === quote ? received.amounts : null;
+  return prepared.map(({ key, basis, products, product, vehicles }) => ({
     basis,
     products,
     product,
     key,
     vehicles,
-    quote: received?.key === key ? (received?.quote ?? null) : null,
-    quoting: Boolean(dependencies.quote && key && received?.key !== key),
-  };
+    quote: key ? (amounts?.get(key) ?? null) : null,
+    quoting: Boolean(quote && key && !amounts?.has(key)),
+  }));
 }
 
-export type RideEntryBasis = ReturnType<typeof useRideEntryBasis>;
+export type RideEntryBasis = ReturnType<typeof useRideEntryReviews>[number];
 
 export function verifiedAmount(quote: RideEntryQuote | null): number | null {
   const value = quote?.amountYen;

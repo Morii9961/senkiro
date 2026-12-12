@@ -15,7 +15,11 @@ import { JourneyTimeline, type JourneyVehicleSummary } from './JourneyTimeline.t
 import styles from './journey.module.css';
 import { JOURNEY_MESSAGES } from './journey-messages.ts';
 import { ManualRideComposer } from './ManualRideComposer.tsx';
-import { RideEntryComposer, type RideEntryStart } from './ride-entry-composer.tsx';
+import {
+  RideEntryComposer,
+  RideEntryReviewStage,
+  type RideEntryStart,
+} from './ride-entry-composer.tsx';
 import type { RideEntryDependencies } from './ride-entry-data.ts';
 
 export type JourneyWriteCallbacks = Pick<
@@ -162,6 +166,28 @@ export function JourneyWorkspace({
     setErrorBanner(null);
   };
 
+  const draftOrEdit = (
+    <ManualRideComposer
+      trackGraph={trackGraph}
+      vehicles={vehicles}
+      lang={lang}
+      busy={busy}
+      initialDate={initialDate}
+      initialLineId={initialLineId}
+      editingEntry={editingEntry}
+      initialRouteDrafts={routeDrafts}
+      onConfirmRides={handleConfirmRides}
+      onSaveEdit={handleSaveEdit}
+      onSwitchToManual={() => {
+        setRouteDrafts(null);
+        setEditingEntry(null);
+        setErrorBanner(null);
+        setComposerOpen(true);
+      }}
+      onCancel={cancelComposer}
+    />
+  );
+
   return (
     <div className={styles.workspace} data-journey-workspace="">
       <header className={styles.workspaceHeader}>
@@ -206,25 +232,11 @@ export function JourneyWorkspace({
           onCancel={cancelComposer}
         />
       ) : composerOpen ? (
-        <ManualRideComposer
-          trackGraph={trackGraph}
-          vehicles={vehicles}
-          lang={lang}
-          busy={busy}
-          initialDate={initialDate}
-          initialLineId={initialLineId}
-          editingEntry={editingEntry}
-          initialRouteDrafts={routeDrafts}
-          onConfirmRides={handleConfirmRides}
-          onSaveEdit={handleSaveEdit}
-          onSwitchToManual={() => {
-            setRouteDrafts(null);
-            setEditingEntry(null);
-            setErrorBanner(null);
-            setComposerOpen(true);
-          }}
-          onCancel={cancelComposer}
-        />
+        routeDrafts ? (
+          <RideEntryReviewStage>{draftOrEdit}</RideEntryReviewStage>
+        ) : (
+          draftOrEdit
+        )
       ) : null}
 
       <JourneyTimeline

@@ -106,9 +106,12 @@ try {
       await open.click({ timeout: 45_000 });
       const form = page.locator('[data-ride-entry]');
       await page.locator('[data-journey-mode="opfs-sahpool"]').waitFor();
-      await choose(form, '线路或服务', '关西机场', /关西机场线/);
       await choose(form, '上车站', 'かんさいくうこう', /関西空港/, true);
       await choose(form, '下车站', 'ひねの', /日根野/);
+      await form
+        .getByRole('radio', { name: /关西机场线/ })
+        .first()
+        .check();
       await form.getByRole('button', { name: '往返' }).click();
       const go = form.getByRole('region', { name: '去程' });
       const back = form.getByRole('region', { name: '回程' });
