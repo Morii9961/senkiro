@@ -45,7 +45,7 @@ async function entry(kind: 'line' | 'station' | 'complex'): Promise<HTMLElement>
 const param = (searchStr: string, key: string) => new URLSearchParams(searchStr).get(key);
 
 describe('line entry', () => {
-  it('opens from a shared link with operator, class, distance, honest status and stops', async () => {
+  it('opens from a shared link with operator, class, distance and stops, and no empty status section', async () => {
     const user = userEvent.setup();
     const { searchStr } = await renderApp(`/?lang=en&line=${SHINKANSEN}`, SLOTS);
     const view = await entry('line');
@@ -58,11 +58,10 @@ describe('line entry', () => {
     expect(view).toHaveTextContent(en.atlas.entry.lineClasses.shinkansen);
     expect(view.querySelector('[data-operating-km]')).toHaveAttribute('data-operating-km', '39');
     expect(view).toHaveTextContent('39 km (sum of 1 sections)');
-    expect(view.querySelector('[data-operational-status]')).toHaveAttribute(
-      'data-operational-status',
-      'unavailable',
-    );
-    expect(view).toHaveTextContent(en.atlas.entry.operationalUnavailable);
+    // No live status data exists, so the section is left out (P3.5-W4-S2), not shown empty.
+    expect(view.querySelector('[data-operational-status]')).toBeNull();
+    expect(view.querySelector('[data-entry-section="status"]')).toBeNull();
+    expect(view).not.toHaveTextContent(en.atlas.entry.operationalUnavailable);
     expect(
       within(view).getByRole('button', { name: /Data nature: Synthetic/ }),
     ).toBeInTheDocument();
@@ -81,17 +80,12 @@ describe('line entry', () => {
     expect(param(searchStr(), 'line')).toBeNull();
   });
 
-  it('shows an unknown distance when any section lacks one, and the through service', async () => {
+  it('leaves out the distance when any section lacks one, and shows the through service', async () => {
     const user = userEvent.setup();
     const { searchStr } = await renderApp(`/?lang=ja&line=${KARASUMA}`, SLOTS);
     const view = await entry('line');
-    expect(view.querySelector('[data-operating-km]')).toHaveAttribute(
-      'data-operating-km',
-      'unknown',
-    );
-    expect(
-      within(view).getByRole('note', { name: `${ja.atlas.entry.operatingKm}：不明` }),
-    ).toBeInTheDocument();
+    expect(view.querySelector('[data-operating-km]')).toBeNull();
+    expect(view).not.toHaveTextContent(ja.atlas.entry.operatingKm);
     const through = view.querySelector<HTMLElement>('[data-entry-section="through"]');
     expect(through).toHaveTextContent('近鉄京都線・烏丸線 直通');
     expect(through).toHaveTextContent('近畿日本鉄道 / 京都市営地下鉄');
@@ -122,28 +116,25 @@ describe('station entry', () => {
     expect(param(searchStr(), 'station')).toBeNull();
   });
 
-  it('says a standalone station belongs to no complex and lists its through service', async () => {
+  it('shows no complex row for a standalone station and lists its through service', async () => {
     await renderApp(`/?lang=en&station=${TAKEDA}`, SLOTS);
     const view = await entry('station');
-    expect(view.querySelector('[data-station-standalone]')).toHaveTextContent(
-      en.atlas.entry.standalone,
-    );
+    expect(view.querySelector('[data-station-standalone]')).toBeNull();
+    expect(view.querySelector('[data-entry-section="complex"]')).toBeNull();
+    expect(view).not.toHaveTextContent(en.atlas.entry.standalone);
     expect(view.querySelector('[data-through-id]')).toHaveAttribute(
       'data-through-id',
       'sk:through:kansai:kintetsu-kyoto-kyoto-subway-karasuma',
     );
   });
 
-  it('shows an unverified station number instead of guessing one', async () => {
+  it('leaves out an unverified station number instead of guessing one', async () => {
     await renderApp('/?lang=en&station=sk:station:kansai:jr-west-kyoto', SLOTS);
     const view = await entry('station');
-    expect(view.querySelector('[data-station-code]')).toHaveAttribute(
-      'data-station-code',
-      'unknown',
-    );
+    expect(view.querySelector('[data-station-code]')).toBeNull();
     expect(
-      within(view).getByRole('note', { name: 'Station number: unverified' }),
-    ).toBeInTheDocument();
+      within(view).queryByRole('note', { name: 'Station number: unverified' }),
+    ).not.toBeInTheDocument();
     expect(view.querySelector('[data-enter-hub="kyoto"]')).not.toBeNull();
   });
 });
@@ -212,7 +203,8 @@ describe('complex entry', () => {
       expect(param(searchStr(), 'station')).toBe('sk:station:kansai:jr-west-kyoto'),
     );
     const stationView = await entry('station');
-    expect(stationView.querySelector('[data-services-unrecorded]')).toHaveTextContent('未收录');
+    expect(stationView.querySelector('[data-services-unrecorded]')).toBeNull();
+    expect(stationView.querySelector('[data-entry-section="services"]')).toBeNull();
     const backBtn = stationView.querySelector('[data-back-to-complex]') as HTMLElement;
     expect(backBtn).toHaveAttribute('data-back-to-complex', KYOTO);
     await user.click(backBtn);

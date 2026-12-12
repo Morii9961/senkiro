@@ -7,8 +7,12 @@
  * - Colours mirror `@senkiro/ui-kit` tokens for the washi-light and graphite-dark themes
  *   (kept in sync by a unit test). Line identity colours colour the line strokes only.
  * - Parallel lines are offset by `corridor_slot`; shinkansen draws as a double line with a
- *   dashed core; station labels appear by `importance_rank` (z8 / z10 / z12); complexes
- *   with an in-station model get a 3D hub badge.
+ *   dashed core; complexes with an in-station model get a 3D hub badge.
+ * - Labels are thinned by zoom tier ({@link ATLAS_LABEL_TIERS}, P3.5-W4-S2): the overview
+ *   shows the lines, the hubs and the major complexes (three or more member stations) by
+ *   name only; minor complexes, line labels and secondary station names come in as you zoom
+ *   in, and operator chips under a complex name only once the map is close enough to read
+ *   them. Only properties already in the published tiles are used.
  *
  * Only `import type` from `maplibre-gl` here, so this module never pulls the engine into
  * the shell chunk.
@@ -313,6 +317,78 @@ function stationLabel(lang: Locale, palette: AtlasPalette): ExpressionSpecificat
 export const HUB_MEMBER_LABEL_MINZOOM = MEMBER_ZOOM;
 
 /**
+ * Zoom tiers for label density (P3.5-W4-S2). The default region cameras land at about
+ * z9.4 (Kansai) and z10.6 (Kanto) on a 1440×900 screen, z7.9 / z9.2 on a phone.
+ *
+ * - overview: lines, hub badges and hub names, major complex names (no operator chips),
+ *   city names from z10;
+ * - district: minor complex names, line codes along the lines, multi-line station names;
+ * - detail: operator chips under complex and hub names, every station name, full line names.
+ */
+export const ATLAS_LABEL_TIERS = {
+  /** A complex with at least this many member stations counts as a major hub. */
+  majorComplexStations: 3,
+  /** Major (3+ station) complex names. */
+  majorComplexLabel: 10,
+  /** Minor (2 station) complex names. */
+  minorComplexLabel: 12,
+  /** Operator chips (■ JR西日本 …) under complex and hub names. */
+  operatorChips: 12.5,
+  /** Line labels along the lines (code only below {@link lineFullName}). */
+  lineLabel: 11,
+  /** Line labels switch from the code (`HK`) to code + name (`HK 京都線`). */
+  lineFullName: 13,
+  /** Station circles by `importance_rank`. */
+  stationDot: { 1: 10, 2: 11, 3: 12.5 },
+  /** Station names by `importance_rank` (complex members wait for {@link MEMBER_ZOOM}). */
+  stationLabel: { 1: 10, 2: 12, 3: 13.5 },
+  /** Through-service boundary markers. */
+  throughMarker: 11,
+  /** Basemap place names: cities from `placeCity`, towns from `placeTown`, the rest from `placeAll`. */
+  placeCity: 10,
+  placeTown: 11,
+  placeAll: 12.5,
+} as const;
+
+export type AtlasLabelKind =
+  | 'hub-name'
+  | 'operator-chips'
+  | 'major-complex-name'
+  | 'minor-complex-name'
+  | 'line-code'
+  | 'line-full-name'
+  | 'station-name-r1'
+  | 'station-name-r2'
+  | 'station-name-r3'
+  | 'place-city'
+  | 'place-town'
+  | 'place-other';
+
+/** Which label kinds the style draws at `zoom` (the same thresholds the layers use). */
+export function atlasLabelsAt(zoom: number): ReadonlySet<AtlasLabelKind> {
+  const t = ATLAS_LABEL_TIERS;
+  const shown = new Set<AtlasLabelKind>(['hub-name']);
+  const add = (kind: AtlasLabelKind, from: number) => {
+    if (zoom >= from) {
+      shown.add(kind);
+    }
+  };
+  add('operator-chips', t.operatorChips);
+  add('major-complex-name', t.majorComplexLabel);
+  add('minor-complex-name', t.minorComplexLabel);
+  if (zoom >= t.lineLabel) {
+    shown.add(zoom >= t.lineFullName ? 'line-full-name' : 'line-code');
+  }
+  add('station-name-r1', t.stationLabel[1]);
+  add('station-name-r2', t.stationLabel[2]);
+  add('station-name-r3', t.stationLabel[3]);
+  add('place-city', t.placeCity);
+  add('place-town', t.placeTown);
+  add('place-other', t.placeAll);
+  return shown;
+}
+
+/**
  * Station label that stays hidden for members of any station complex below
  * {@link MEMBER_ZOOM} (15), unless that specific station is selected. At z >= 15 every
  * member station reveals its own name and code.
@@ -349,8 +425,63 @@ function lineLabelField(lang: Locale): ExpressionSpecification {
     'step',
     ['zoom'],
     ['case', ['!=', ['get', 'line_code'], ''], ['get', 'line_code'], full],
-    11.5,
+    ATLAS_LABEL_TIERS.lineFullName,
     prefixed,
+  ];
+}
+
+const IS_MAJOR_COMPLEX: ExpressionSpecification = [
+  '>=',
+  ['to-number', ['get', 'station_count'], 0],
+  ATLAS_LABEL_TIERS.majorComplexStations,
+];
+
+/**
+ * Complex / hub label by zoom tier: the name alone until {@link ATLAS_LABEL_TIERS}
+ * `operatorChips`, then the name with its operator chips. With `minorFrom`, a minor complex
+ * (fewer than three stations) gets no text at all below that zoom, so it is neither drawn
+ * nor collides with anything.
+ */
+function tieredComplexLabel(
+  lang: Locale,
+  palette: AtlasPalette,
+  minorFrom: number | null,
+): ExpressionSpecification {
+  const nameOnly: ExpressionSpecification = ['format', labelExpression(lang), {}];
+  const withChips = complexLabel(lang, palette);
+  const t = ATLAS_LABEL_TIERS;
+  if (minorFrom === null) {
+    return ['step', ['zoom'], nameOnly, t.operatorChips, withChips];
+  }
+  const hidden: ExpressionSpecification = ['format', '', {}];
+  const at = (zoom: number): ExpressionSpecification => {
+    const field = zoom >= t.operatorChips ? withChips : nameOnly;
+    return zoom >= minorFrom ? field : ['case', IS_MAJOR_COMPLEX, field, hidden];
+  };
+  const stops: unknown[] = [at(-1)];
+  for (const zoom of [...new Set([minorFrom, t.operatorChips])].sort((a, b) => a - b)) {
+    stops.push(zoom, at(zoom));
+  }
+  return ['step', ['zoom'], ...stops] as ExpressionSpecification;
+}
+
+/**
+ * Basemap place names by tier: none in the zoomed-out overview (the lines and hubs are
+ * the map), cities from `placeCity`, towns from `placeTown`, every place from `placeAll`.
+ */
+function tieredPlaceLabel(lang: Locale): ExpressionSpecification {
+  const name = labelExpression(lang);
+  const placeClass: ExpressionSpecification = ['get', 'place_class'];
+  return [
+    'step',
+    ['zoom'],
+    '',
+    ATLAS_LABEL_TIERS.placeCity,
+    ['case', ['==', placeClass, 'city'], name, ''],
+    ATLAS_LABEL_TIERS.placeTown,
+    ['case', ['in', placeClass, ['literal', ['city', 'town']]], name, ''],
+    ATLAS_LABEL_TIERS.placeAll,
+    name,
   ];
 }
 
@@ -519,11 +650,11 @@ function basemapLayers(theme: AppTheme, lang: Locale, palette: AtlasPalette): La
       'source-layer': 'places',
       minzoom: 8,
       layout: {
-        'text-field': labelExpression(lang),
+        'text-field': tieredPlaceLabel(lang),
         'text-font': ATLAS_FONT_STACK,
         'text-size': ['match', ['get', 'place_class'], 'city', 12, 'town', 10.5, 9.5],
         'text-optional': true,
-        'text-padding': 8,
+        'text-padding': 12,
       },
       paint: {
         'text-color': bm.placeText,
@@ -632,11 +763,17 @@ export function buildAtlasStyle(options: AtlasStyleOptions): StyleSpecification 
       id: 'sk-rail-line-label',
       type: 'symbol',
       ...lineLabels,
-      minzoom: 10,
+      minzoom: ATLAS_LABEL_TIERS.lineLabel,
       filter: all(visible),
       layout: {
         'symbol-placement': 'line',
-        'symbol-spacing': 320,
+        // Sparse along the line, so a code never sits next to a station name every few
+        // stations; closer once the map is zoomed in and there is room.
+        'symbol-spacing': byZoom([
+          [ATLAS_LABEL_TIERS.lineLabel, 560],
+          [ATLAS_LABEL_TIERS.lineFullName, 440],
+          [15, 340],
+        ]),
         'text-max-angle': 35,
         'text-keep-upright': true,
         'text-field': lineLabelField(lang),
@@ -648,7 +785,8 @@ export function buildAtlasStyle(options: AtlasStyleOptions): StyleSpecification 
         ]),
         'text-allow-overlap': false,
         'text-optional': true,
-        'text-padding': 6,
+        // Keeps clear of station and complex names (those layers are placed first).
+        'text-padding': 14,
       },
       paint: {
         'text-color': palette.text,
@@ -677,7 +815,7 @@ export function buildAtlasStyle(options: AtlasStyleOptions): StyleSpecification 
       id: 'sk-through',
       type: 'circle',
       ...thr,
-      minzoom: 10,
+      minzoom: ATLAS_LABEL_TIERS.throughMarker,
       paint: {
         'circle-color': palette.canvas,
         'circle-radius': 6,
@@ -690,7 +828,7 @@ export function buildAtlasStyle(options: AtlasStyleOptions): StyleSpecification 
         id: `sk-station-r${rank}`,
         type: 'circle',
         ...sta,
-        minzoom: rank === 1 ? 8 : rank === 2 ? 10 : 12,
+        minzoom: ATLAS_LABEL_TIERS.stationDot[rank],
         filter: all(visible, ['==', ['to-number', ['get', 'importance_rank'], 3], rank]),
         paint: {
           'circle-color': palette.surfaceRaised,
@@ -738,7 +876,7 @@ export function buildAtlasStyle(options: AtlasStyleOptions): StyleSpecification 
         id: `sk-station-label-r${rank}`,
         type: 'symbol',
         ...sta,
-        minzoom: rank === 1 ? 9 : rank === 2 ? 11 : 13,
+        minzoom: ATLAS_LABEL_TIERS.stationLabel[rank],
         filter: all(visible, ['==', ['to-number', ['get', 'importance_rank'], 3], rank]),
         layout: {
           'text-field': complexAwareStationLabel(lang, palette, selectedStationOnly),
@@ -751,6 +889,7 @@ export function buildAtlasStyle(options: AtlasStyleOptions): StyleSpecification 
           'text-justify': 'auto',
           'text-line-height': 1.15,
           'text-optional': true,
+          'text-padding': 3,
         },
         paint: {
           'text-color': rank === 3 ? palette.textMuted : palette.text,
@@ -763,10 +902,10 @@ export function buildAtlasStyle(options: AtlasStyleOptions): StyleSpecification 
       id: 'sk-complex-label',
       type: 'symbol',
       ...cpx,
-      minzoom: 10,
+      minzoom: ATLAS_LABEL_TIERS.majorComplexLabel,
       filter: ['==', ['get', 'hub_key'], ''],
       layout: {
-        'text-field': complexLabel(lang, palette),
+        'text-field': tieredComplexLabel(lang, palette, ATLAS_LABEL_TIERS.minorComplexLabel),
         'text-font': ATLAS_BOLD_FONT_STACK,
         'text-size': 12,
         'text-variable-anchor': ['top', 'bottom', 'left', 'right'],
@@ -774,7 +913,7 @@ export function buildAtlasStyle(options: AtlasStyleOptions): StyleSpecification 
         'text-justify': 'auto',
         'text-max-width': 15,
         'text-line-height': 1.2,
-        'text-padding': 4,
+        'text-padding': 6,
         'text-optional': true,
       },
       paint: {
@@ -806,7 +945,7 @@ export function buildAtlasStyle(options: AtlasStyleOptions): StyleSpecification 
       ...cpx,
       filter: ['!=', ['get', 'hub_key'], ''],
       layout: {
-        'text-field': complexLabel(lang, palette),
+        'text-field': tieredComplexLabel(lang, palette, null),
         'text-font': ATLAS_BOLD_FONT_STACK,
         'text-size': 13,
         'text-anchor': 'top',

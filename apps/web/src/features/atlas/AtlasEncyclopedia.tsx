@@ -1,8 +1,9 @@
 /**
  * SENKIRO Atlas encyclopedia entry for the URL selection (`station` › `complex` › `line`,
  * read with `useAppSearch()`). Every fact comes from the bundle; unknown values render as
- * `<UnknownValue />`, service status is the R-07 honest "unavailable", and a station
- * complex always lists what it explicitly does NOT include.
+ * nothing: a row or section with no recorded data is left out entirely rather than shown
+ * as "unrecorded" / "unverified" (P3.5-W4-S2; nothing is ever guessed to fill it). A
+ * station complex always lists what it explicitly does NOT include.
  */
 import {
   HUB_REGION,
@@ -13,9 +14,8 @@ import {
   type Station,
   type StationComplex,
   type ThroughService,
-  unavailableOperationalStatus,
 } from '@senkiro/contracts';
-import { formatTemplate, LineBadge, ProvenanceTag, UnknownValue } from '@senkiro/ui-kit';
+import { formatTemplate, LineBadge, ProvenanceTag } from '@senkiro/ui-kit';
 import type { ReactNode } from 'react';
 import { useAppSearch, useMessages, useUpdateSearch } from '../../app/hooks.ts';
 import { getHub } from '../../data/hubs.ts';
@@ -241,41 +241,43 @@ function InterchangeList({ ctx, items }: { ctx: EntryContext; items: readonly In
   return (
     <Section title={e.interchanges} section="interchanges">
       <ul className={styles.entryList}>
-        {items.map((interchange) => (
-          <li
-            key={interchange.id}
-            className={styles.interchange}
-            data-gate-type={interchange.gateType}
-          >
-            <span className={styles.interchangePair}>
-              {stationName(ctx, interchange.fromStationId)} ⇄{' '}
-              {stationName(ctx, interchange.toStationId)}
-            </span>
-            <span className={styles.gate} data-gate={interchange.gateType}>
-              {e.gate[interchange.gateType]}
-            </span>
-            <dl className={styles.miniFacts}>
-              <dt>{e.walking}</dt>
-              <dd>
-                {interchange.walkingMinutes === null ? (
-                  <UnknownValue lang={ctx.lang} label={e.walking} />
-                ) : (
-                  formatTemplate(e.minutes, { minutes: String(interchange.walkingMinutes) })
-                )}
-              </dd>
-              <dt>{e.stepFree}</dt>
-              <dd>
-                {interchange.stepFree === null ? (
-                  <UnknownValue lang={ctx.lang} label={e.stepFree} />
-                ) : interchange.stepFree ? (
-                  e.stepFreeValues.yes
-                ) : (
-                  e.stepFreeValues.no
-                )}
-              </dd>
-            </dl>
-          </li>
-        ))}
+        {items.map((interchange) => {
+          const walking = interchange.walkingMinutes;
+          const stepFree = interchange.stepFree;
+          return (
+            <li
+              key={interchange.id}
+              className={styles.interchange}
+              data-gate-type={interchange.gateType}
+            >
+              <span className={styles.interchangePair}>
+                {stationName(ctx, interchange.fromStationId)} ⇄{' '}
+                {stationName(ctx, interchange.toStationId)}
+              </span>
+              {interchange.gateType === 'unknown' ? null : (
+                <span className={styles.gate} data-gate={interchange.gateType}>
+                  {e.gate[interchange.gateType]}
+                </span>
+              )}
+              {walking === null && stepFree === null ? null : (
+                <dl className={styles.miniFacts}>
+                  {walking === null ? null : (
+                    <>
+                      <dt>{e.walking}</dt>
+                      <dd>{formatTemplate(e.minutes, { minutes: String(walking) })}</dd>
+                    </>
+                  )}
+                  {stepFree === null ? null : (
+                    <>
+                      <dt>{e.stepFree}</dt>
+                      <dd>{stepFree ? e.stepFreeValues.yes : e.stepFreeValues.no}</dd>
+                    </>
+                  )}
+                </dl>
+              )}
+            </li>
+          );
+        })}
       </ul>
     </Section>
   );
@@ -286,7 +288,7 @@ function LineEntry({ ctx, line }: { ctx: EntryContext; line: RailLine }) {
   const segments = ctx.index.segmentsByLine.get(line.id) ?? [];
   const known = segments.every((segment) => segment.operatingKm !== null);
   const total = segments.reduce((sum, segment) => sum + (segment.operatingKm ?? 0), 0);
-  const status = unavailableOperationalStatus(line.id);
+  const kmKnown = known && segments.length > 0;
   return (
     <>
       <header className={styles.entryHead}>
@@ -310,25 +312,24 @@ function LineEntry({ ctx, line }: { ctx: EntryContext; line: RailLine }) {
         <dd>{operatorName(ctx, line.operatorId)}</dd>
         <dt>{e.lineClass}</dt>
         <dd>{e.lineClasses[line.lineClass]}</dd>
-        <dt>{e.coverage}</dt>
-        <dd>{e.coverageStatus[line.coverageStatus]}</dd>
-        <dt>{e.operatingKm}</dt>
-        <dd data-operating-km={known && segments.length > 0 ? total : 'unknown'}>
-          {known && segments.length > 0 ? (
-            formatTemplate(e.operatingKmTotal, {
-              km: String(Math.round(total * 10) / 10),
-              count: String(segments.length),
-            })
-          ) : (
-            <UnknownValue lang={ctx.lang} label={e.operatingKm} />
-          )}
-        </dd>
+        {line.coverageStatus === 'none' ? null : (
+          <>
+            <dt>{e.coverage}</dt>
+            <dd>{e.coverageStatus[line.coverageStatus]}</dd>
+          </>
+        )}
+        {kmKnown ? (
+          <>
+            <dt>{e.operatingKm}</dt>
+            <dd data-operating-km={total}>
+              {formatTemplate(e.operatingKmTotal, {
+                km: String(Math.round(total * 10) / 10),
+                count: String(segments.length),
+              })}
+            </dd>
+          </>
+        ) : null}
       </dl>
-      <Section title={e.operationalStatus} section="status">
-        <p className={styles.statusNote} data-operational-status={status.status}>
-          {e.operationalUnavailable}
-        </p>
-      </Section>
       <Section title={e.stationSequence} section="sequence">
         <ol className={styles.sequence}>
           {line.stationIds.map((stationId) => {
@@ -431,20 +432,20 @@ function StationEntry({ ctx, station }: { ctx: EntryContext; station: Station })
         <dd data-station-coverage={ctx.index.bundle.region}>
           {extra.regions[ctx.index.bundle.region]}
         </dd>
-        <dt>{e.stationCode}</dt>
-        <dd data-station-code={displayCodes.length === 0 ? 'unknown' : displayCodes.join(' / ')}>
-          {displayCodes.length === 0 ? (
-            <UnknownValue lang={ctx.lang} kind="unverified" label={e.stationCode} />
-          ) : (
-            <span className={styles.codeList}>
-              {displayCodes.map((code) => (
-                <code key={code} className={styles.stationCode}>
-                  {code}
-                </code>
-              ))}
-            </span>
-          )}
-        </dd>
+        {displayCodes.length === 0 ? null : (
+          <>
+            <dt>{e.stationCode}</dt>
+            <dd data-station-code={displayCodes.join(' / ')}>
+              <span className={styles.codeList}>
+                {displayCodes.map((code) => (
+                  <code key={code} className={styles.stationCode}>
+                    {code}
+                  </code>
+                ))}
+              </span>
+            </dd>
+          </>
+        )}
       </dl>
       {lineCodes.length > 0 ? (
         <Section title={extra.lineCodes} section="line-codes">
@@ -483,44 +484,34 @@ function StationEntry({ ctx, station }: { ctx: EntryContext; station: Station })
           </div>
         </Section>
       ) : null}
-      <Section title={extra.services} section="services">
-        {services === null ? (
-          <p className={styles.hint} data-services-unrecorded="">
-            {extra.servicesUnrecorded}
+      {services === null ? null : (
+        <Section title={extra.services} section="services">
+          <p className={styles.hint} data-services-date={services.serviceDate}>
+            {formatTemplate(extra.servicesDateNote, { date: services.serviceDate })}
           </p>
-        ) : (
-          <>
-            <p className={styles.hint} data-services-date={services.serviceDate}>
-              {formatTemplate(extra.servicesDateNote, { date: services.serviceDate })}
-            </p>
-            <ul className={styles.entryList}>
-              {services.rows.map((row) => (
-                <li
-                  key={row.propositionId}
-                  className={styles.throughItem}
-                  data-service-row={row.propositionId}
-                >
-                  <span className={styles.throughName}>
-                    <code className={styles.code}>{row.propositionId}</code> · {row.names[ctx.lang]}
-                  </span>
-                  <span className={styles.meta}>{row.evidence[ctx.lang]}</span>
-                </li>
-              ))}
-            </ul>
-            {services.unverifiedNotes.map((note) => (
-              <p key={note.en} className={styles.notice} data-service-unverified="">
-                {note[ctx.lang]}
-              </p>
+          <ul className={styles.entryList}>
+            {services.rows.map((row) => (
+              <li
+                key={row.propositionId}
+                className={styles.throughItem}
+                data-service-row={row.propositionId}
+              >
+                <span className={styles.throughName}>
+                  <code className={styles.code}>{row.propositionId}</code> · {row.names[ctx.lang]}
+                </span>
+                <span className={styles.meta}>{row.evidence[ctx.lang]}</span>
+              </li>
             ))}
-          </>
-        )}
-      </Section>
-      <Section title={e.complex} section="complex">
-        {complex === undefined ? (
-          <p className={styles.hint} data-station-standalone="">
-            {e.standalone}
-          </p>
-        ) : (
+          </ul>
+          {services.unverifiedNotes.map((note) => (
+            <p key={note.en} className={styles.notice} data-service-unverified="">
+              {note[ctx.lang]}
+            </p>
+          ))}
+        </Section>
+      )}
+      {complex === undefined ? null : (
+        <Section title={e.complex} section="complex">
           <button
             type="button"
             className={styles.textButton}
@@ -529,8 +520,8 @@ function StationEntry({ ctx, station }: { ctx: EntryContext; station: Station })
           >
             {nameOf(complex.names, ctx.lang) ?? complex.id}
           </button>
-        )}
-      </Section>
+        </Section>
+      )}
       {complex === undefined ? null : <HubButton ctx={ctx} complex={complex} />}
       <InterchangeList ctx={ctx} items={interchanges} />
       {complex === undefined ? null : <ExternalTransfersSection ctx={ctx} complexId={complex.id} />}

@@ -22,7 +22,6 @@ export interface AtlasExtraMessages {
     lineCodes: string;
     services: string;
     servicesDateNote: string;
-    servicesUnrecorded: string;
     serviceEvidence: string;
     externalTransfers: string;
     externalNoIdNote: string;
@@ -50,7 +49,6 @@ export const ATLAS_EXTRA_MESSAGES: Readonly<Record<Locale, AtlasExtraMessages>> 
       lineCodes: '线路站号',
       services: '停靠服务',
       servicesDateNote: '以下停靠基于 {date} 运营商区间时刻表核实：',
-      servicesUnrecorded: '未收录（不从所属线路推断具体停靠种别）',
       serviceEvidence: '核实命题',
       externalTransfers: '外部换乘参照（仅证据，库内暂无实体）',
       externalNoIdNote: '当前数据包未收录该站实体 ID，仅列已核实换乘来源。',
@@ -76,7 +74,6 @@ export const ATLAS_EXTRA_MESSAGES: Readonly<Record<Locale, AtlasExtraMessages>> 
       lineCodes: '路線別駅番号',
       services: '停車種別・サービス',
       servicesDateNote: '{date} の事業者区間時刻表で停車を確認した代表列車：',
-      servicesUnrecorded: '未収録（所属路線から種別を推測しません）',
       serviceEvidence: '根拠ID',
       externalTransfers: '外部乗換参照（証拠のみ・未収録）',
       externalNoIdNote: '現行データに駅IDが存在しないため、確認済み参照のみを表示します。',
@@ -102,7 +99,6 @@ export const ATLAS_EXTRA_MESSAGES: Readonly<Record<Locale, AtlasExtraMessages>> 
       lineCodes: 'Station numbers by line',
       services: 'Stopping services',
       servicesDateNote: 'Verified against {date} operator line timetables:',
-      servicesUnrecorded: 'Unrecorded (never inferred from line membership)',
       serviceEvidence: 'Evidence',
       externalTransfers: 'External transfer references (evidence only)',
       externalNoIdNote: 'No internal station ID in this bundle; verified source reference only.',
