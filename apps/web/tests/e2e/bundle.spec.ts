@@ -296,9 +296,20 @@ test.describe('production bundle', () => {
     const station = lazyChunk('station-explorer');
     const engine = station.match(/from"\.\/(OrbitControls-[^"]+\.js)"/)?.[1];
     expect(THREE_MARKER.test(station + (engine ? read(`assets/${engine}`) : ''))).toBe(true);
-    const atlas = lazyChunk('AtlasMapView');
-    expect(MAPLIBRE_MARKER.test(atlas)).toBe(true);
-    expect(PMTILES_MARKER.test(atlas)).toBe(true);
+    // MapLibre and pmtiles sit in a vendor chunk shared by both lazy map views (P3.5-W4-S5),
+    // so each map chunk is checked together with the chunks it imports (not the entry).
+    const withImports = (code: string) =>
+      code +
+      [...code.matchAll(/from"\.\/([^"]+\.js)"/g)]
+        .map(([, file]) => file ?? '')
+        .filter((file) => file !== '' && !file.startsWith('index-'))
+        .map((file) => read(`assets/${file}`))
+        .join('');
+    for (const prefix of ['AtlasMapView', 'FootprintMapView']) {
+      const map = withImports(lazyChunk(prefix));
+      expect(MAPLIBRE_MARKER.test(map), `${prefix} reaches MapLibre`).toBe(true);
+      expect(PMTILES_MARKER.test(map), `${prefix} reaches pmtiles`).toBe(true);
+    }
   });
 
   test('keeps route and fare engines in the Worker and route data in lazy chunks', () => {

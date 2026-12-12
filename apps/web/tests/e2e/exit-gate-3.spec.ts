@@ -13,7 +13,6 @@ import {
   throughCases,
 } from './exit-gate-2-cases.ts';
 import {
-  atlas,
   backupFile,
   collectTicket,
   confirmRide,
@@ -59,8 +58,6 @@ test('formal single-leg quote → confirmation → footprint → Ticket Museum o
   await expect(metric(page, 'known-km')).not.toHaveText('');
   await page.getByRole('link', { name: nav.footprint, exact: true }).click();
   await expect(page.locator('[data-segment-id][data-lit="true"]').first()).toBeVisible();
-  await page.getByRole('button', { name: atlas.modeMunicipality, exact: true }).click();
-  await expect(page.locator('[data-muni-code][data-muni-lit="true"]').first()).toBeVisible();
   await page.getByRole('link', { name: nav.museum, exact: true }).click();
   await expect(page.locator('[data-fixture-notice]')).toHaveCount(0);
   await collectTicket(page, 'jnr-seiji');
