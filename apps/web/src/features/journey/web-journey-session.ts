@@ -187,11 +187,14 @@ export function routeRideQuote(
 /**
  * Resolves the factual issuing operator label from the published track graph when the
  * confirmed ride specifies a single line or segments belonging to one operator.
+ * P3.5-W4-S6 adds `operators`: the ride's operators in segment order, consecutive repeats
+ * merged, which the ticket museum uses to pick an operator face style.
  */
 export function resolveJourneyFaceContext(
   graph: TrackGraph,
   candidate: JourneyTicketCandidate,
 ): MuseumFaceContext | null {
+  const operators = resolveRideOperators(graph, candidate);
   let operatorId = candidate.ride.lineId
     ? (graph.lines.find((line) => line.id === candidate.ride.lineId)?.operatorId ?? null)
     : null;
@@ -210,18 +213,50 @@ export function resolveJourneyFaceContext(
     }
   }
   if (operatorId === null) {
-    return null;
+    return operators.length > 0 ? { operators } : null;
   }
   const operator = graph.operators.find((item) => item.id === operatorId);
   if (!operator) {
-    return null;
+    return operators.length > 0 ? { operators } : null;
   }
   const rawLabel = operator.names.ja ?? operator.names.en ?? operator.names.zh ?? '';
   const issuerLabel = rawLabel.trim();
   if (issuerLabel.length === 0 || issuerLabel.length > 16) {
-    return null;
+    return operators.length > 0 ? { operators } : null;
   }
-  return { issuerLabel, issuerSourceRef: operator.id };
+  return { issuerLabel, issuerSourceRef: operator.id, operators };
+}
+
+/** Ride operators in segment order (line operator when no segment is known), repeats merged. */
+function resolveRideOperators(
+  graph: TrackGraph,
+  candidate: JourneyTicketCandidate,
+): { readonly id: string; readonly label: string }[] {
+  const ids: string[] = [];
+  for (const segId of candidate.ride.segmentIds) {
+    const seg = graph.segments.find((item) => item.id === segId);
+    if (!seg) {
+      ids.length = 0;
+      break;
+    }
+    ids.push(seg.operatorId);
+  }
+  if (ids.length === 0 && candidate.ride.lineId) {
+    const line = graph.lines.find((item) => item.id === candidate.ride.lineId);
+    if (line) {
+      ids.push(line.operatorId);
+    }
+  }
+  const out: { id: string; label: string }[] = [];
+  for (const id of ids) {
+    if (out.at(-1)?.id === id) {
+      continue;
+    }
+    const operator = graph.operators.find((item) => item.id === id);
+    const label = (operator?.names.ja ?? operator?.names.en ?? '').trim();
+    out.push({ id, label: label.length <= 16 ? label : '' });
+  }
+  return out;
 }
 
 /**

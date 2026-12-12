@@ -8,7 +8,13 @@ import {
   type Provenance,
 } from '@senkiro/contracts';
 import { describe, expect, it } from 'vitest';
-import { inspectRenderedSvgSafety, POSTER_SPEC, renderPosterSvg } from '../src/index.ts';
+import {
+  inspectRenderedSvgSafety,
+  POSTER_SPEC,
+  renderPosterSvg,
+  renderPosterWithFaceSvg,
+  styledFaceCanvas,
+} from '../src/index.ts';
 
 const PROVENANCE: Provenance = {
   sourceIds: ['sk:source:kansai:osaka-metro-ja'],
@@ -217,5 +223,53 @@ describe('HD journey poster renderer', () => {
         { locale: 'en' },
       ),
     ).toThrow(ContractViolationError);
+  });
+});
+
+describe('P3.5-W4-S6 · poster with a styled face', () => {
+  it('scales Mars stock into the ticket slot and keeps the original slot for A-type stock', () => {
+    const missing = { value: null, status: 'missing', sourceRef: null } as const;
+    const face = {
+      kind: 'jr-ltd-exp-reserved',
+      issuerLabel: {
+        value: 'JR東海',
+        status: 'ride-confirmed',
+        sourceRef: 'sk:operator:jp:jr-central',
+      },
+      trainName: missing,
+      departureTime: { value: '09:15', status: 'ride-confirmed', sourceRef: 'traveller-input' },
+      arrivalTime: missing,
+      car: missing,
+      seat: missing,
+      amountYen: missing,
+      styleId: 'jr-central',
+    } as const;
+    const ticket = {
+      ...makeTicket('sk:ride:kansai:metro-ride-1'),
+      fareProductKind: 'jr-ltd-exp-reserved',
+      face,
+    } as CommemorativeTicket & { rideId: `sk:ride:${string}:${string}` };
+    const rendered = renderPosterWithFaceSvg({ ticket, snapshot: makeSnapshot() }, face, {
+      locale: 'ja',
+      theme: 'dark',
+    });
+    expect(rendered.height).toBe(POSTER_SPEC.height);
+    expect(rendered.svg).toContain('data-face-style="jr-central"');
+    expect(inspectRenderedSvgSafety(rendered.svg).ok).toBe(true);
+    const match = /<g transform="translate\(([\d.]+), 128\) scale\(([\d.]+)\)">/.exec(rendered.svg);
+    expect(match).not.toBeNull();
+    const scale = Number(match?.[2]);
+    const mars = styledFaceCanvas('jr-ltd-exp-reserved');
+    expect(mars.height * scale).toBeLessThanOrEqual(580.001);
+    expect(Number(match?.[1])).toBeGreaterThan(POSTER_SPEC.marginX);
+
+    const legacy = renderPosterSvg(
+      {
+        ticket: makeTicket('sk:ride:kansai:metro-ride-1') as typeof ticket,
+        snapshot: makeSnapshot(),
+      },
+      { locale: 'ja' },
+    );
+    expect(legacy.svg).toContain(`translate(${POSTER_SPEC.marginX.toFixed(2)}, 128)`);
   });
 });

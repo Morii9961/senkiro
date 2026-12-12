@@ -6,6 +6,7 @@ export {
   type FaceMessages,
 } from './face-messages.ts';
 export { MUSEUM_MESSAGES, type MuseumMessages } from './museum-messages.ts';
+export { STYLE_MESSAGES, type StyleMessages } from './style-messages.ts';
 export {
   type TicketExportRecord,
   TicketMuseum,
