@@ -1,15 +1,15 @@
-# P3.5-W4-S7 · 去掉特征表与 Blender 精模 · 第一段检查点
+# P3.5-W4-S7 · 去掉特征表与 Blender 精模 · 京阪 8000 系试点检查点
 
-- **Status**: `CHECKPOINT`（第一段验收通过，按要求停在此处，整单待第二段）
+- **Status**: `CHECKPOINT`（第一段与第二段试点已验证，等总控和 Morii 审阅对照图，整单尚未合入）
 - **Branch**: `feat/p35v2-vehicles` → `integration/phase-3.5`
 - **Worktree**: `E:\Workteree\SENKIRO\p35v2-vehicles`
 - **Base Commit**: `5094a31345b80da6f20d49b4f75fd256abc85523`（开工干净）
-- **Head Commit**: `110075a6105378bfa82ec0da19a16a1d0d4dcdca`（第一段代码与单测，随后仅更新本报告）
+- **Head Commit**: `a06b6b3dc33deb2e43ee84bc0f11f0901a2e7b11`（试点代码与资产，随后仅更新本报告）
 - **Model Used**: Codex（会话可见 GPT-6，未独立确认 GPT-6.3 Astra 子版本）
 
 ## 1. Owned Paths Check
 
-YES。集成树 `w4-s7-vehicles.md` 末节已批准迁移六系特征表断言。相对开工基线，`git diff --name-only 5094a31345b80da6f20d49b4f75fd256abc85523...HEAD` 仅列出以下五个文件。
+YES。集成树 `w4-s7-vehicles.md` 末节已批准迁移六系特征表断言。相对开工基线，`git diff --name-only 5094a31345b80da6f20d49b4f75fd256abc85523...HEAD` 仅列出以下十一个文件。
 
 - `apps/web/src/features/vehicles/VehicleDetailPanel.tsx`
 - `apps/web/src/features/vehicles/vehicles-messages.ts`
@@ -17,16 +17,25 @@ YES。集成树 `w4-s7-vehicles.md` 末节已批准迁移六系特征表断言�
 - `apps/web/tests/mvpr-vehicles/vehicles-mvpr.test.tsx`
 - `docs/dispatch/reports/p35v2-vehicles.md`
 
+- `packages/rolling-stock/assets/models/keihan-8000.glb`
+- `packages/rolling-stock/models-src/keihan-8000.json`
+- `packages/rolling-stock/models-src/keihan-8000.py`
+- `packages/rolling-stock/package.json`
+- `packages/rolling-stock/src/scene/RollingStockSceneController.ts`
+- `packages/rolling-stock/src/scene/keihan-8000.ts`
+
 ## 2. Milestones Completed
 
 - [x] 开工时核对工作树、分支、HEAD 和干净状态，读集成树派单、总览、原话和交接规程，完成冻结安装。旧测试冲突在 `4cb2989a60f1b57911b1a6a79ab160b4c6158623` 记录。收到单测批复后从该干净提交续做。
 - [x] 删除详情特征表及其专用样式、中日英文文案。保留底层数据和列表辨认提示。223、225 系独立显示原快速辨认对照，其他车系不显示。
 - [x] 单测仅改第 93 行用例名及原 147–149 行，逐系检查表容器、特征行和标题均不存在。原 151–155 行条件断言、其余断言和超时未改。
-- [ ] 第二段尚未开始。未变更模型、加载管线、依赖或 WebGL 回退。
+- [x] 第一段代码 `110075a6105378bfa82ec0da19a16a1d0d4dcdca`，第一段检查点 `c885925` 已收。
+- [x] 第二段仅做京阪 8000 系先头车，已导出、接入和实拍。
+- [ ] 其余主力车型等试点获批。
 
 ## 3. Verification Results (Real Runs Only)
 
-### 首跑
+### 第一段首跑
 
 | 命令或操作 | 退出码 | 结果 |
 | --- | --- | --- |
@@ -41,16 +50,68 @@ YES。集成树 `w4-s7-vehicles.md` 末节已批准迁移六系特征表断言�
 | `$env:SENKIRO_E2E_PORT='27577'` 后 `pnpm --filter @senkiro/web exec playwright test` | 0 | 完整四配置一次，153/153，17.1 分钟。Chromium 83，Chromium 软件渲染 12，Firefox 29，WebKit 29 |
 | `git diff --cached --check`、`git log -1 --format="%(trailers)"` | 各 0 | 代码提交仅一行 Codex 共同作者 |
 
-### 复跑
+### 第一段复跑
 
 安装后及续做前复核 HEAD、分支和状态均退出 0。专项单测、根目录三项、实拍与全量 E2E 均无复跑。
 
-### 实拍核读
+### 第一段实拍核读
 
 本地证据在工作树 `apps/web/playwright-report/p35v2-vehicles/`，按仓库规则忽略，未提交图片。两页照片均加载成功，无页面异常，详情横向溢出 0 px。
 
 - `225-light.png` 浅色，照片署名后独立显示 223 与 225 系三行对照，随后为规格、线路和实乘确认。
 - `281-dark.png` 深色，照片署名后直接显示规格、线路和实乘确认，无特征表和快速辨认对照。
+
+### 第二段 · 京阪 8000 系试点
+
+从 `c885925f58769a0ee0ec1dee9c416d48b0edbaac` 干净续做。开工核对路径、分支、HEAD、状态及下列 Blender 版本命令均退出 0。已读集成树派单与 W3-S4 调研。Blender 5.3.1（Windows，构建 6dba84d904e6），内置 Khronos glTF Blender I/O 5.3.43。重建时从独立工作树根目录执行以下 PowerShell 命令，日常开发和生产构建直接使用已提交的 GLB。
+
+```powershell
+$blender = 'E:\Program Files\Blender Foundation\Blender 5.3\blender.exe'
+& $blender --version
+& $blender --background --factory-startup --python-exit-code 1 --python packages/rolling-stock/models-src/keihan-8000.py
+& $blender --background --factory-startup --python-exit-code 1 --python packages/rolling-stock/models-src/keihan-8000.py -- --meshopt-probe
+```
+
+#### 建模范围和依据
+
+- 代表性单节先头车，未做内饰或整列编组。车头有弧形面罩、三片玻璃、雨刷、两组灯、分片裙板与车钩。侧面区分乘务门、两扇单开客门、固定窗及窗框。底部建转向架、轮对和设备箱，屋顶有空调、风扇和两组收折受电弓。方向幕为抽象点阵，中央标牌留空。
+- [京阪官方资料](https://www.keihan.co.jp/traffic/railfan/vehicle/8000.html)的 2023 年 8 月最大外廓为 18,900 × 2,780 × 4,205 mm。脚本校验导出前外廓，GLB 位置访问器边界换算后相同。保留目录里未核实的车体长与屋顶高空值。
+- [铁道 Hobidas 的 KW-88 资料](https://rail.hobidas.com/library/7512/)给出轨距 1,435 mm、轴距 2,100 mm、轮径 860 mm。[日文维基的车体说明](https://ja.wikipedia.org/wiki/京阪8000系電車#車体)给出单开客门宽 1,100 mm。参数表中分别标记「近似（二手）」，GLB extras 也有说明。其余局部比例和位置均为美术近似。
+- 车号与双受电弓配置参考 [RailFile 8001 Mc](https://railfile.jp/keihan/car/2017/06/8001.html)。图鉴现有参考照 VEH-KEIHAN-8000-01 是 8054 号车，仅目视核对系列外观。没有描线、提取照片纹理或复制鸽形标，GLB 无图像、无纹理。脚本、参数整理与几何为本项目原创，随 rolling-stock 采用 AGPL-3.0-only。
+
+#### 压缩和加载
+
+| 同一最终几何 | GLB 字节 | 三角面 | 扩展 |
+| --- | ---: | ---: | --- |
+| Draco，级别 8，位置 16 位 | 161,684 | 25,124 | `KHR_draco_mesh_compression` |
+| Meshopt，内置默认设置 | 662,832 | 25,124 | `EXT_meshopt_compression` |
+
+5.3.1 的实际导出证明 Meshopt 可用。本次保留 Draco，成品小 501,148 字节，15 个图元均压缩，满足 W3-S4 的单车 1.5 MB 和 40,000 三角面建议预算。Meshopt 只在临时目录试导出，未测其浏览器解码速度。上述表格仅比较 GLB，本次浏览器另按需请求 Three.js 自带的解码脚本 58,456 字节及 WASM 192,420 字节，资源大小按解压后计。未引入外部 CDN。
+
+仅京阪 8000 详情的 WebGL 高精度档动态导入加载器。先显示原程序化模型（高精度 1,068 三角面），解码完成后替换。中远景沿用原模型，切回高精度复用已解码网格。离开车型或销毁控制器时释放资源，丢弃迟到的结果。解码结束后释放 worker。图鉴列表不请求试点资源。无 WebGL 时保留原 SVG。
+
+#### 生产预览实拍与时间
+
+PowerShell 启动 `apps/web` 内的 `node --input-type=module`，用 Vite preview（127.0.0.1 端口 27587）和 Playwright Chromium，每组用全新浏览器上下文，DPR 2，ANGLE D3D11 / RTX 4080 Laptop GPU。窄屏为桌面模拟视口。各一份冷上下文样本，使用本地服务器。首帧以渲染完成后的 HIGH 25124△ 统计文本第一次更新为准，包括加载、解码和渲染调度，不代表线上或手机实机性能。
+
+| 机位与主题 | GLB 请求耗时 | GLB 请求起至首帧 | 加载器模块请求起至首帧 | 对照图 |
+| --- | ---: | ---: | ---: | --- |
+| 1440×900 浅色 | 3.66 ms | 111.38 ms | 166.22 ms | `compare-1440-light.png` |
+| 1440×900 深色 | 2.36 ms | 62.78 ms | 86.61 ms | `compare-1440-dark.png` |
+| 390×844 浅色 | 2.29 ms | 62.13 ms | 90.08 ms | `compare-390-light.png` |
+| 390×844 深色 | 3.27 ms | 66.07 ms | 88.61 ms | `compare-390-dark.png` |
+
+本机证据目录 `E:\Workteree\SENKIRO\p35v2-vehicles\apps\web\playwright-report\p35v2-vehicles\`。取相同车头预设，旧版通过仅拦截 GLB 返回 503 显示现有模型，新版正常加载。8 张原始视图、四组合成对照和排版调整版均已逐张核看。桌面并排显示全车和车头，窄屏上下展示全车、左右对比车头。灯组、前窗、车钩和车身窗框在两种主题下均可辨。原始计时见 `timings.json`。
+
+#### 第二段首跑与复跑
+
+- 上述两条 Blender 导出命令首跑各 0（首版 24,432 面，Draco 118,804 字节，Meshopt 345,996 字节）。首版实拍核看发现车号镜像，修正并调整细部与玻璃明暗后两条命令各复跑一次，均为 0，最终值见表。Node 读取 GLB 头、扩展、外廓、预算、图元与无贴图检查退出 0。
+- `pnpm --filter @senkiro/rolling-stock typecheck` 首跑 0。`pnpm --filter @senkiro/web build` 首跑 0，资产调整后复跑 0。两次阶段预览截图检查均退出 0。
+- 浏览器专项均由 PowerShell 内联脚本运行，首跑各 0。生产环境验证列表零请求、高低档切换只请求一次 GLB、切换车型、GLB 与 WASM 分别返回 503 时保留可交互模型、无 WebGL 时 SVG 且无试点资源请求。另测迟到的响应不覆盖已切换车型、损坏的 GLB 保留回退。开发预览验证 GLB、JS、WASM 各 200，显示 25,124 面。四组采集首跑 0，排版首跑 0，修正图版裁边后复跑 0，未重新采样计时。
+- 自动审批拒绝了新建 `apps/web/tests/e2e/p35v2-vehicles.spec.ts` 与格式化的组合命令，理由是超出已批单测写区。该命令未执行，未新增测试文件。上述浏览器专项独立于仓库全量 E2E。
+- 根目录 `pnpm check` 首跑 0（Biome 641 个文件，类型检查 14/14，12 项缓存）。`pnpm test` 首跑 0（27/27，25 项缓存，含缓存共 1,151 项，本次执行车辆包 20 项和 Web 250 项）。`pnpm build` 首跑 0（14/14，12 项缓存，Web 分块体积提示）。未调整警告阈值。
+- `$env:SENKIRO_E2E_PORT='27577'` 后运行 `pnpm --filter @senkiro/web exec playwright test`，首跑退出 0，153/153（Chromium 83、软件渲染 12、Firefox 29、WebKit 29），15.0 分钟，未复跑。四配置为仓库各自的默认用例集，试点专项只在 Chromium 运行。
+- `git diff --cached --check` 与 `git log -1 --format="%(trailers)"` 均退出 0，试点代码提交仅 Codex 共同作者。
 
 ## 4. Contract Requests
 
@@ -58,8 +119,8 @@ YES。集成树 `w4-s7-vehicles.md` 末节已批准迁移六系特征表断言�
 
 ## 5. Open-Source & Honesty Self-Check
 
-未提交密钥、原始数据、截图或第三方资产。未改变车辆事实、许可署名或票据逻辑。
+未提交密钥、原始数据、截图或第三方资产。仅新增原创模型、来源参数与建模脚本，包清单仅增加模型目录。未改变车辆事实、许可署名或票据逻辑。
 
 ## 6. Resume Instructions
 
-等总控发第二段续做词后，先用 PowerShell 运行 `& 'E:\Program Files\Blender Foundation\Blender 5.3\blender.exe' --version`。总控记录为 5.3.1，本段未调用 Blender。按 W3-S4 调研与续做词确认资产写区、京阪 8000 系试点及预算，试点对比获批后再扩展。未合并或推送。
+等总控与 Morii 确认四张试点对照图。获批前不扩展其他主力车型，不合并、不推送。本次未做移动真机、线上网络、其余车型精模或人工验收。
