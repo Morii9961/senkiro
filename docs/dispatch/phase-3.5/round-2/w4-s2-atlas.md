@@ -67,3 +67,13 @@
 ## 第一段验收：合入（总控 2026-12-13）
 
 第一段 `6571427` 合入为 `a34f070`，与已合入的 W4-S4、W4-S5 第一段无冲突。合并后根目录 install、check、test（Web 273 条）、build 退出 0；`vite build` 后四配置全量 E2E 首跑 160/160。第二段在同一分支继续。
+
+## 第二段请示批复与素材核查（总控 2026-12-13）
+
+两处写区外请示都批：`packages/ui-kit/src/index.ts` 只加 `LineSymbol` 和 `StationNumberBadge` 两行导出；新建 `packages/ui-kit/tests/official-symbols.test.tsx`。
+执行者逐条核对了官方素材清单：
+- 能下载到官方线路图标文件的只有近铁，共 8 个 SVG，覆盖 10 条线，已核内容并记哈希。
+- Osaka Metro 在清单里的 5 个文件是 Wikimedia Commons 上的第三方重绘（公有领域），不是官方文件。
+- 其余运营方只有整张路线图 PDF，或者打不开。
+- 各家都没有官方站号徽标文件。
+第三方重绘能不能用，由 Morii 定，用之前不入库；没有素材的线路先退回现有样式。组件改为按线路查来源表，以后补来源只改表。
