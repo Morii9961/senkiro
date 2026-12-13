@@ -9,11 +9,32 @@ export {
   diffBuildKeyMaps,
 } from './build-key.ts';
 export {
+  buildRailClearanceEnvelope,
+  type ClearanceEvaluationResult,
+  type ConflictCategory,
+  type ConflictSeverity,
+  type ConflictsManifest,
+  evaluateRailClearanceAndConflicts,
+  isProceduralObstacle,
+  type ObstacleKind,
+  type RailClearanceEnvelope,
+  type RailEnvelopeOptions,
+  type RailEnvelopeSegment,
+  type SpatialConflictRecord,
+  type SpatialObstacleCandidate,
+} from './clearance.ts';
+export {
   CORRIDOR_ORIGIN_LAT_DEG,
   CORRIDOR_ORIGIN_LON_DEG,
+  type CoreSpatialTransformerOptions,
   type CorridorLocalPoint,
+  type CorridorTileSizeM,
+  computeTileCenter,
+  computeTileIndex,
+  createCoreSpatialTransformer,
   createDecoupledReferenceTransformer,
   type DecoupledReferenceTransformerOptions,
+  decodeFromTile,
   type EcefPoint,
   type ElevationColumns,
   ecefSurfaceUpNormal,
@@ -23,9 +44,36 @@ export {
   grs80GeodeticToEcef,
   HeightConversionInvariantError,
   type HeightKind,
+  quantizeForTile,
   type SpatialCoordinateTransformer,
+  SUPPORTED_TILE_SIZES_M,
   type Zone9Point,
 } from './coords.ts';
+export {
+  CORRIDOR_MANIFEST_SCHEMA_VERSION,
+  type CompileCorridorInput,
+  type CompiledCorridorChunk,
+  type CompiledCorridorPackage,
+  type CompileTelemetry,
+  type CorridorBuildingSpec,
+  type CorridorPackageManifest,
+  type CorridorTreeSpec,
+  compileCorridorPackage,
+  type ManifestChunkDescriptor,
+  measureCrossChunkSeamErrorM,
+  PIPELINE_TOOLCHAIN_VERSION,
+  type QuantizedBuildingChunkRecord,
+  type QuantizedSurfaceTriangle,
+  type QuantizedTreeInstance,
+  type TerrainGridSpec,
+} from './corridor-compiler.ts';
+export {
+  type CompiledCorridorWithBuffer,
+  type CorridorTrackWithBufferOptions,
+  compileCorridorTrackWithNorthBuffer,
+  DEFAULT_NORTH_STAGING_BUFFER_M,
+  MIN_NORTH_STAGING_BUFFER_M,
+} from './corridor-envelope.ts';
 export {
   CORRIDOR_WARD_CODES,
   type CorridorWardCode,
@@ -37,6 +85,24 @@ export {
   deduplicateCorridorFeatures,
   type WardFeatureCandidate,
 } from './dedup.ts';
+export {
+  type BuildingSkirtInput,
+  type BuildingSkirtResult,
+  type CutoutShellBoundary,
+  type CutoutShellEdge,
+  clipTriangleToChunkRect,
+  type DrapeResult,
+  drapeOverlaysOntoTerrain,
+  evaluateTriangleElevationY,
+  generateBuildingSkirt,
+  type OverlayKind,
+  type SurfaceClass,
+  type SurfaceOverlayPolygon,
+  type SurfaceTriangle3D,
+  sampleTerrainTrianglesY,
+  triangulatePolygon2D,
+  type Vec2XZ,
+} from './drape.ts';
 export {
   buildSharedBorderGrid,
   DEM_SOURCE_DEM5A,
@@ -77,6 +143,17 @@ export {
   validateSpatialSourcesRegistry,
 } from './license-gate.ts';
 export { type DecodedPng, decodePng, encodePngRgb } from './png.ts';
+export {
+  type Bbox2D,
+  bboxesIntersect,
+  buildRTree,
+  mergeBboxes,
+  queryRTreeBbox,
+  queryRTreeRadius,
+  type RTreeEntry,
+  type RTreeNode,
+  type SerializedRTree,
+} from './rtree.ts';
 export { isB3dmBuffer, type ParsedB3dmContainer, parseB3dmContainer } from './tiles3d/b3dm.ts';
 export { createThreeDracoAdapter } from './tiles3d/draco.ts';
 export { type EmbeddedGlbContext, isGlbBuffer, parseGlbTilePayload } from './tiles3d/glb.ts';

@@ -253,6 +253,9 @@ importers:
       '@senkiro/contracts':
         specifier: workspace:*
         version: link:../contracts
+      '@senkiro/rail-3d-core':
+        specifier: workspace:*
+        version: link:../rail-3d-core
       three:
         specifier: 0.187.0
         version: 0.187.0
