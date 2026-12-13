@@ -16,7 +16,7 @@ import {
 } from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { measureObjectTrianglesAndBounds } from '../builders/primitives.ts';
-import { getRollingStockById } from '../catalog.ts';
+import { FEATURED_VEHICLE_SERIES_IDS, getRollingStockById } from '../catalog.ts';
 import { disposeObject3DResources, RollingStockGlbCache } from '../glb-cache.ts';
 import type { LodLevel } from '../types.ts';
 
@@ -473,16 +473,23 @@ export class RollingStockSceneController {
     const { group, source } = this.cache.instantiateFromCache(this.seriesId, lod);
     this.showMesh(group, source);
 
-    if (this.renderer && lod === 'high' && this.seriesId === 'sk:vehicle:jp:keihan-8000') {
-      void this.loadDetail(group);
+    if (
+      this.renderer &&
+      lod === 'high' &&
+      FEATURED_VEHICLE_SERIES_IDS.some((id) => id === this.seriesId)
+    ) {
+      void this.loadDetail(this.seriesId, group);
     }
   }
 
-  private async loadDetail(fallback: Group): Promise<void> {
-    let detail: Group;
+  private async loadDetail(seriesId: SkId<'vehicle'>, fallback: Group): Promise<void> {
+    let detail: Group | null;
     try {
-      const { loadKeihan8000 } = await import('./keihan-8000.ts');
-      detail = await loadKeihan8000();
+      const { loadVehicleDetail } = await import('./vehicle-detail.ts');
+      detail = await loadVehicleDetail(seriesId);
+      if (!detail) {
+        return;
+      }
     } catch {
       // The procedural model is already visible and remains fully interactive.
       return;
