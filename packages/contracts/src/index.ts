@@ -24,3 +24,4 @@ export * from './route-worker.ts';
 export * from './service.ts';
 export * from './station.ts';
 export * from './track.ts';
+export * from './scene3d.ts';

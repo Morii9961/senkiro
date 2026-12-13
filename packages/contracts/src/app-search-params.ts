@@ -9,6 +9,7 @@ import { z } from 'zod';
 import { isSkId, type SkId } from './ids.ts';
 import { LOCALES, type Locale } from './locale.ts';
 import { isItineraryId, ROUTE_SORT_STRATEGIES, type RouteSortStrategy } from './route.ts';
+import { type RailSceneCamera, railSceneCameraSchema } from './scene3d.ts';
 import { isServiceTime } from './service.ts';
 
 export const APP_REGIONS = ['kansai', 'kanto'] as const;
@@ -52,6 +53,9 @@ export interface AppSearchParams {
   plan?: string;
   hubFrom?: SkId<'place'>;
   hubTo?: SkId<'place'>;
+  corridor?: string;
+  sceneVersion?: string;
+  camera?: RailSceneCamera;
   lang: Locale;
   theme: AppTheme;
 }
@@ -75,6 +79,11 @@ function skIdParam<T extends 'station' | 'complex' | 'line' | 'place'>(entity: T
     message: `expected a v1.0 SkId<'${entity}'>`,
   });
 }
+
+const sceneKey = z
+  .string()
+  .max(80)
+  .regex(/^[a-z0-9][a-z0-9._-]*$/);
 
 const booleanParam = z
   .union([z.boolean(), z.enum(['true', 'false', '1', '0'])])
@@ -110,6 +119,9 @@ export function createAppSearchParamsSchema(defaults: Partial<AppSearchParamDefa
     plan: z.string().refine(isItineraryId).optional().catch(undefined),
     hubFrom: skIdParam('place').optional().catch(undefined),
     hubTo: skIdParam('place').optional().catch(undefined),
+    corridor: sceneKey.optional().catch(undefined),
+    sceneVersion: sceneKey.optional().catch(undefined),
+    camera: railSceneCameraSchema.optional().catch(undefined),
     lang: z.enum(LOCALES).catch(fallback.lang),
     theme: z.enum(APP_THEMES).catch(fallback.theme),
   });
@@ -176,6 +188,15 @@ export function createAppSearchParamsSchema(defaults: Partial<AppSearchParamDefa
       if (raw.hubTo !== undefined) {
         out.hubTo = raw.hubTo;
       }
+      if (region === 'kanto' && raw.module === 'atlas' && raw.corridor !== undefined) {
+        out.corridor = raw.corridor;
+        if (raw.sceneVersion !== undefined) {
+          out.sceneVersion = raw.sceneVersion;
+        }
+        if (raw.camera !== undefined) {
+          out.camera = raw.camera;
+        }
+      }
       return out;
     });
 }
@@ -232,6 +253,9 @@ export function serializeAppSearchParams(
     'plan',
     'hubFrom',
     'hubTo',
+    'corridor',
+    'sceneVersion',
+    'camera',
   ] as const;
   for (const key of optionalKeys) {
     const value = params[key];
