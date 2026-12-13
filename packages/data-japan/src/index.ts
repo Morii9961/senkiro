@@ -185,8 +185,10 @@ const regionOf = new Map(
   JAPAN_REGIONS.flatMap((region) => region.prefectureCodes.map((code) => [code, region.id])),
 );
 
-export const JAPAN_PREFECTURES: readonly JapanPrefecture[] = Object.entries(PREFECTURE_NAMES).map(
-  ([code, [ja, en, zh]]) => {
+// Object.entries puts integer-like keys ('10'…'47') before '01'…'09': sort by code.
+export const JAPAN_PREFECTURES: readonly JapanPrefecture[] = Object.entries(PREFECTURE_NAMES)
+  .sort(([a], [b]) => a.localeCompare(b))
+  .map(([code, [ja, en, zh]]) => {
     const geometry = GENERATED_PREFECTURE_GEOMETRY[code];
     if (geometry === undefined) {
       throw new Error(`No generated geometry for prefecture ${code}`);
@@ -198,8 +200,7 @@ export const JAPAN_PREFECTURES: readonly JapanPrefecture[] = Object.entries(PREF
       frame: geometry.frame,
       labelPoint: geometry.labelPoint,
     };
-  },
-);
+  });
 
 function unionBounds(list: readonly JapanBounds[]): JapanBounds {
   return [
