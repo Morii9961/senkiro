@@ -25,7 +25,7 @@ def canopy():
     p.beam(steel, (.14,.1,0), (.14,3.83,0), .105, sides=12)
     for y in (.3, 1.7, 3.18):
         p.box(enamel, .115,y,0, .175,.052,.135,.02)
-    p.box(steel, 0,3.48,0, .38,.12,7.1)
+    p.box(steel, 0,3.49,0, .38,.10,7.1)
     p.box(enamel, 0,3.56,0, .23,.06,7.1)
     for s in SIDES:
         # Butterfly roof. Raised seams run across the slope.
