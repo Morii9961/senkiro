@@ -196,6 +196,22 @@ importers:
         specifier: workspace:*
         version: link:../station-3d
 
+  packages/data-tokyo-3d:
+    dependencies:
+      '@senkiro/contracts':
+        specifier: workspace:*
+        version: link:../contracts
+      '@senkiro/rail-3d-core':
+        specifier: workspace:*
+        version: link:../rail-3d-core
+    devDependencies:
+      '@senkiro/rail-3d-pipeline':
+        specifier: workspace:*
+        version: link:../rail-3d-pipeline
+      '@types/node':
+        specifier: ^24.19.4
+        version: 24.19.4
+
   packages/domain-core:
     dependencies:
       '@senkiro/contracts':
@@ -249,6 +265,22 @@ importers:
       zod:
         specifier: ^4.6.7
         version: 4.6.7
+
+  packages/rail-3d-pipeline:
+    dependencies:
+      '@senkiro/contracts':
+        specifier: workspace:*
+        version: link:../contracts
+      '@senkiro/rail-3d-core':
+        specifier: workspace:*
+        version: link:../rail-3d-core
+      three:
+        specifier: 0.187.0
+        version: 0.187.0
+    devDependencies:
+      '@types/node':
+        specifier: ^24.19.4
+        version: 24.19.4
 
   packages/rolling-stock:
     dependencies:

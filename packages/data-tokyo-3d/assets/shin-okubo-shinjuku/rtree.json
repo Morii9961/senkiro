@@ -1,0 +1,312 @@
+{
+  "schemaVersion": "1.0.0",
+  "maxEntriesPerNode": 8,
+  "entryCount": 28,
+  "root": {
+    "bbox": {
+      "minX": -512,
+      "minZ": -1024,
+      "maxX": 512,
+      "maxZ": 768
+    },
+    "leaf": false,
+    "children": [
+      {
+        "bbox": {
+          "minX": -512,
+          "minZ": -1024,
+          "maxX": 256,
+          "maxZ": -256
+        },
+        "leaf": true,
+        "entries": [
+          {
+            "id": "chunk_256_-1_-4",
+            "bbox": {
+              "minX": -256,
+              "minZ": -1024,
+              "maxX": 0,
+              "maxZ": -768
+            }
+          },
+          {
+            "id": "chunk_256_-2_-4",
+            "bbox": {
+              "minX": -512,
+              "minZ": -1024,
+              "maxX": -256,
+              "maxZ": -768
+            }
+          },
+          {
+            "id": "chunk_256_0_-4",
+            "bbox": {
+              "minX": 0,
+              "minZ": -1024,
+              "maxX": 256,
+              "maxZ": -768
+            }
+          },
+          {
+            "id": "chunk_256_-1_-3",
+            "bbox": {
+              "minX": -256,
+              "minZ": -768,
+              "maxX": 0,
+              "maxZ": -512
+            }
+          },
+          {
+            "id": "chunk_256_-2_-3",
+            "bbox": {
+              "minX": -512,
+              "minZ": -768,
+              "maxX": -256,
+              "maxZ": -512
+            }
+          },
+          {
+            "id": "chunk_256_0_-3",
+            "bbox": {
+              "minX": 0,
+              "minZ": -768,
+              "maxX": 256,
+              "maxZ": -512
+            }
+          },
+          {
+            "id": "chunk_256_-1_-2",
+            "bbox": {
+              "minX": -256,
+              "minZ": -512,
+              "maxX": 0,
+              "maxZ": -256
+            }
+          },
+          {
+            "id": "chunk_256_-2_-2",
+            "bbox": {
+              "minX": -512,
+              "minZ": -512,
+              "maxX": -256,
+              "maxZ": -256
+            }
+          }
+        ]
+      },
+      {
+        "bbox": {
+          "minX": -512,
+          "minZ": -256,
+          "maxX": 0,
+          "maxZ": 768
+        },
+        "leaf": true,
+        "entries": [
+          {
+            "id": "chunk_256_-1_-1",
+            "bbox": {
+              "minX": -256,
+              "minZ": -256,
+              "maxX": 0,
+              "maxZ": 0
+            }
+          },
+          {
+            "id": "chunk_256_-2_-1",
+            "bbox": {
+              "minX": -512,
+              "minZ": -256,
+              "maxX": -256,
+              "maxZ": 0
+            }
+          },
+          {
+            "id": "chunk_256_-1_0",
+            "bbox": {
+              "minX": -256,
+              "minZ": 0,
+              "maxX": 0,
+              "maxZ": 256
+            }
+          },
+          {
+            "id": "chunk_256_-2_0",
+            "bbox": {
+              "minX": -512,
+              "minZ": 0,
+              "maxX": -256,
+              "maxZ": 256
+            }
+          },
+          {
+            "id": "chunk_256_-1_1",
+            "bbox": {
+              "minX": -256,
+              "minZ": 256,
+              "maxX": 0,
+              "maxZ": 512
+            }
+          },
+          {
+            "id": "chunk_256_-2_1",
+            "bbox": {
+              "minX": -512,
+              "minZ": 256,
+              "maxX": -256,
+              "maxZ": 512
+            }
+          },
+          {
+            "id": "chunk_256_-1_2",
+            "bbox": {
+              "minX": -256,
+              "minZ": 512,
+              "maxX": 0,
+              "maxZ": 768
+            }
+          },
+          {
+            "id": "chunk_256_-2_2",
+            "bbox": {
+              "minX": -512,
+              "minZ": 512,
+              "maxX": -256,
+              "maxZ": 768
+            }
+          }
+        ]
+      },
+      {
+        "bbox": {
+          "minX": 0,
+          "minZ": -1024,
+          "maxX": 512,
+          "maxZ": 256
+        },
+        "leaf": true,
+        "entries": [
+          {
+            "id": "chunk_256_1_-4",
+            "bbox": {
+              "minX": 256,
+              "minZ": -1024,
+              "maxX": 512,
+              "maxZ": -768
+            }
+          },
+          {
+            "id": "chunk_256_1_-3",
+            "bbox": {
+              "minX": 256,
+              "minZ": -768,
+              "maxX": 512,
+              "maxZ": -512
+            }
+          },
+          {
+            "id": "chunk_256_0_-2",
+            "bbox": {
+              "minX": 0,
+              "minZ": -512,
+              "maxX": 256,
+              "maxZ": -256
+            }
+          },
+          {
+            "id": "chunk_256_1_-2",
+            "bbox": {
+              "minX": 256,
+              "minZ": -512,
+              "maxX": 512,
+              "maxZ": -256
+            }
+          },
+          {
+            "id": "chunk_256_0_-1",
+            "bbox": {
+              "minX": 0,
+              "minZ": -256,
+              "maxX": 256,
+              "maxZ": 0
+            }
+          },
+          {
+            "id": "chunk_256_1_-1",
+            "bbox": {
+              "minX": 256,
+              "minZ": -256,
+              "maxX": 512,
+              "maxZ": 0
+            }
+          },
+          {
+            "id": "chunk_256_0_0",
+            "bbox": {
+              "minX": 0,
+              "minZ": 0,
+              "maxX": 256,
+              "maxZ": 256
+            }
+          },
+          {
+            "id": "chunk_256_1_0",
+            "bbox": {
+              "minX": 256,
+              "minZ": 0,
+              "maxX": 512,
+              "maxZ": 256
+            }
+          }
+        ]
+      },
+      {
+        "bbox": {
+          "minX": 0,
+          "minZ": 256,
+          "maxX": 512,
+          "maxZ": 768
+        },
+        "leaf": true,
+        "entries": [
+          {
+            "id": "chunk_256_0_1",
+            "bbox": {
+              "minX": 0,
+              "minZ": 256,
+              "maxX": 256,
+              "maxZ": 512
+            }
+          },
+          {
+            "id": "chunk_256_1_1",
+            "bbox": {
+              "minX": 256,
+              "minZ": 256,
+              "maxX": 512,
+              "maxZ": 512
+            }
+          },
+          {
+            "id": "chunk_256_0_2",
+            "bbox": {
+              "minX": 0,
+              "minZ": 512,
+              "maxX": 256,
+              "maxZ": 768
+            }
+          },
+          {
+            "id": "chunk_256_1_2",
+            "bbox": {
+              "minX": 256,
+              "minZ": 512,
+              "maxX": 512,
+              "maxZ": 768
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
