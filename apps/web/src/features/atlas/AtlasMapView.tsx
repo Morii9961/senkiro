@@ -38,6 +38,8 @@ import {
   BASEMAP_LAYER_IDS,
   buildAtlasStyle,
 } from './atlas-style.ts';
+import { isOfficialSymbolImage, provideOfficialSymbolImage } from './official-symbol-images.ts';
+import { symbolAttributionText } from './official-symbols.ts';
 
 export type { AtlasCamera };
 
@@ -146,6 +148,7 @@ export default function AtlasMapView({
     () =>
       (bundle?.trackGraph.sources ?? [])
         .map((record) => record.attributionText)
+        .concat(symbolAttributionText())
         .filter((text) => text.trim() !== '')
         .join(' | '),
     [bundle],
@@ -261,6 +264,13 @@ export default function AtlasMapView({
       callbacks.current.onStatus('ready');
     });
     map.on('styledata', collapseAttribution);
+    // Official line symbols (P3.5-W4-S2): registered on demand, so every style the map
+    // switches to (theme, language) gets them again.
+    map.on('styleimagemissing', (event) => {
+      if (isOfficialSymbolImage(event.id)) {
+        provideOfficialSymbolImage(map, event.id, () => mapRef.current === map);
+      }
+    });
     // A listener also stops MapLibre from logging the error to the console itself.
     map.on('error', (event) => {
       const sourceId = (event as { sourceId?: string }).sourceId;

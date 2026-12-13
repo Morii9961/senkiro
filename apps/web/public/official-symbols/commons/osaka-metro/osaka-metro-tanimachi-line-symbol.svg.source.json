@@ -1,0 +1,22 @@
+{
+  "file": "osaka-metro-tanimachi-line-symbol.svg",
+  "kind": "commons",
+  "operator": "Osaka Metro",
+  "senkiroLineIds": [
+    "sk:line:kansai:osaka-metro-tanimachi"
+  ],
+  "commonsTitle": "File:Osaka Metro Tanimachi line symbol.svg",
+  "commonsPage": "https://commons.wikimedia.org/wiki/File:Osaka_Metro_Tanimachi_line_symbol.svg",
+  "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Osaka_Metro_Tanimachi_line_symbol.svg",
+  "author": "TilmannR",
+  "license": "Public domain",
+  "licenseUrl": null,
+  "attributionRequired": false,
+  "commonsRestrictions": null,
+  "downloadedAt": "2026-12-13T03:36Z",
+  "bytes": 226,
+  "sha256": "d7cc32bf3428d8f10897d7f040eba5b7610b4fc7477f0be0c5aa099036a27687",
+  "sha1VerifiedAgainstCommons": "c1d8ab7dd2b9d8b31496efdbff7320bf2881965d",
+  "modified": false,
+  "note": "Wikimedia Commons 上忠实重画官方样式的线路记号，原样入库、未改动。外观已与官方现场标识核对。"
+}

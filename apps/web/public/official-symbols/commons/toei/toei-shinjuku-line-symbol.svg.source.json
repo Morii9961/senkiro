@@ -1,0 +1,22 @@
+{
+  "file": "toei-shinjuku-line-symbol.svg",
+  "kind": "commons",
+  "operator": "都営地下鉄",
+  "senkiroLineIds": [
+    "sk:line:kanto:toei-shinjuku"
+  ],
+  "commonsTitle": "File:Toei Shinjuku line symbol.svg",
+  "commonsPage": "https://commons.wikimedia.org/wiki/File:Toei_Shinjuku_line_symbol.svg",
+  "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Toei_Shinjuku_line_symbol.svg",
+  "author": "TilmannR",
+  "license": "Public domain",
+  "licenseUrl": null,
+  "attributionRequired": false,
+  "commonsRestrictions": null,
+  "downloadedAt": "2026-12-13T03:41Z",
+  "bytes": 328,
+  "sha256": "7ae634bdd1fcb4f5885f8f3dd0f121e74d6d35ea409095f793f23f15c71485fa",
+  "sha1VerifiedAgainstCommons": "9c3e6a8419d36855760138714832605b8fcad441",
+  "modified": false,
+  "note": "Wikimedia Commons 上忠实重画官方样式的线路记号，原样入库、未改动。外观已与官方现场标识核对。"
+}

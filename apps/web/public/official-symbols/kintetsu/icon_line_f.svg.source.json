@@ -1,0 +1,15 @@
+{
+  "file": "icon_line_f.svg",
+  "operator": "近畿日本鉄道（近鉄） / Kintetsu Railway",
+  "officialLineName": "南大阪線・吉野線",
+  "letter": "F",
+  "senkiroLineIds": ["sk:line:kansai:kintetsu-minamiosaka"],
+  "fileUrl": "https://www.kintetsu.co.jp/common/rn/image/icon/icon_line_f.svg",
+  "foundOn": "https://www.kintetsu.co.jp/station/index.html?route=a",
+  "downloadedAt": "2026-12-13T02:56:25Z",
+  "serverLastModified": "Wed, 22 Jul 2026 08:46:30 GMT",
+  "bytes": 801,
+  "sha256": "2f3b7a1cc3f09864d05049e5802dc73a836e9abf4de024803b477d24dd85787d",
+  "modified": false,
+  "note": "官方原文件，未改动。W3-S1 清单 official-assets-manifest.json 记为近铁驿站页内 icon_line_*.svg。"
+}

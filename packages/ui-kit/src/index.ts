@@ -17,6 +17,11 @@ import './styles/base.css';
 export { DrawerPanel, type DrawerPanelProps } from './components/DrawerPanel.tsx';
 export { FloatingCard, type FloatingCardProps } from './components/FloatingCard.tsx';
 export { LineBadge, type LineBadgeProps, safeLineColor } from './components/LineBadge.tsx';
+export {
+  LineSymbol,
+  type LineSymbolProps,
+  type OfficialSymbol,
+} from './components/LineSymbol.tsx';
 export { ProvenanceTag, type ProvenanceTagProps } from './components/ProvenanceTag.tsx';
 export {
   SegmentedControl,
@@ -24,6 +29,10 @@ export {
   type SegmentedOption,
 } from './components/SegmentedControl.tsx';
 export { SignCode, type SignCodeProps } from './components/SignCode.tsx';
+export {
+  StationNumberBadge,
+  type StationNumberBadgeProps,
+} from './components/StationNumberBadge.tsx';
 export { UnknownValue, type UnknownValueProps } from './components/UnknownValue.tsx';
 export { VisuallyHidden } from './components/VisuallyHidden.tsx';
 export {

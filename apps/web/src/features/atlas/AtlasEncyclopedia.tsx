@@ -15,7 +15,7 @@ import {
   type StationComplex,
   type ThroughService,
 } from '@senkiro/contracts';
-import { formatTemplate, LineBadge, ProvenanceTag } from '@senkiro/ui-kit';
+import { formatTemplate, LineSymbol, ProvenanceTag, StationNumberBadge } from '@senkiro/ui-kit';
 import type { ReactNode } from 'react';
 import { useAppSearch, useMessages, useUpdateSearch } from '../../app/hooks.ts';
 import { getHub } from '../../data/hubs.ts';
@@ -33,6 +33,7 @@ import { hubForComplex } from './atlas-geojson.ts';
 import { type AtlasIndex, complexOperators, exclusionDisplay, nameOf } from './atlas-index.ts';
 import { ATLAS_EXTRA_MESSAGES, shortOperatorLabel } from './atlas-messages.ts';
 import { useAtlasUi } from './atlas-store.ts';
+import { lineSymbolFor, symbolCreditsFor } from './official-symbols.ts';
 
 type Update = ReturnType<typeof useUpdateSearch>;
 
@@ -116,11 +117,12 @@ function LineButton({
       data-line-link={line.id}
       onClick={() => goLine(ctx, line.id)}
     >
-      <LineBadge
+      <LineSymbol
         lineName={lineName(ctx, line)}
         color={line.color}
         prefix={line.stationCodePrefix}
         number={number ?? null}
+        symbol={lineSymbolFor(line.id)}
         lang={ctx.lang}
         size="sm"
       />
@@ -198,6 +200,34 @@ function ThroughList({ ctx, items }: { ctx: EntryContext; items: readonly Throug
         })}
       </ul>
     </Section>
+  );
+}
+
+/** Lines shown (as symbols) by a through-service list. */
+function throughLineIds(items: readonly ThroughService[]): string[] {
+  return items.flatMap((through) => [through.fromRailLineId, through.toRailLineId]);
+}
+
+/**
+ * Credit for CC BY / CC BY-SA line symbols shown in this entry (Wikimedia Commons redrawings);
+ * public-domain and CC0 symbols and the operators' own files need none.
+ */
+function SymbolCredits({ ctx, lineIds }: { ctx: EntryContext; lineIds: readonly string[] }) {
+  const credits = symbolCreditsFor(lineIds);
+  if (credits.length === 0) {
+    return null;
+  }
+  const template = ATLAS_EXTRA_MESSAGES[ctx.lang].facts.symbolCredit;
+  return (
+    <div className={styles.symbolCredits}>
+      {credits.map((credit) => (
+        <p key={credit.file} className={styles.hint} data-symbol-credit={credit.file}>
+          <a href={credit.commonsPage} target="_blank" rel="noreferrer">
+            {formatTemplate(template, { author: credit.author, license: credit.license })}
+          </a>
+        </p>
+      ))}
+    </div>
   );
 }
 
@@ -295,10 +325,11 @@ function LineEntry({ ctx, line }: { ctx: EntryContext; line: RailLine }) {
         <span className={styles.kind} data-kind="line">
           {e.kinds.line}
         </span>
-        <LineBadge
+        <LineSymbol
           lineName={lineName(ctx, line)}
           color={line.color}
           prefix={line.stationCodePrefix}
+          symbol={lineSymbolFor(line.id)}
           lang={ctx.lang}
         />
         <ProvenanceTag
@@ -360,6 +391,10 @@ function LineEntry({ ctx, line }: { ctx: EntryContext; line: RailLine }) {
         </p>
       </Section>
       <ThroughList ctx={ctx} items={ctx.index.throughByLine.get(line.id) ?? []} />
+      <SymbolCredits
+        ctx={ctx}
+        lineIds={[line.id, ...throughLineIds(ctx.index.throughByLine.get(line.id) ?? [])]}
+      />
     </>
   );
 }
@@ -395,12 +430,67 @@ function ExternalTransfersSection({ ctx, complexId }: { ctx: EntryContext; compl
   );
 }
 
+interface StationNumber {
+  code: string;
+  line: RailLine | undefined;
+}
+
+/**
+ * Verified station numbers with the line each belongs to: the per-line verified codes when
+ * recorded, else the station's own code matched to the line whose prefix it carries.
+ */
+function stationNumbers(
+  ctx: EntryContext,
+  station: Station,
+  lines: readonly RailLine[],
+): StationNumber[] {
+  const perLine = stationLineCodes(station.id);
+  if (perLine.length > 0) {
+    return perLine.map((entry) => ({ code: entry.code, line: ctx.index.lines.get(entry.lineId) }));
+  }
+  return stationDisplayCodes(station).map((code) => ({
+    code,
+    line:
+      lines.find((line) => codeNumber(code, line.stationCodePrefix) !== null) ??
+      (lines.length === 1 ? lines[0] : undefined),
+  }));
+}
+
+function StationNumberBadges({
+  ctx,
+  numbers,
+}: {
+  ctx: EntryContext;
+  numbers: readonly StationNumber[];
+}) {
+  if (numbers.length === 0) {
+    return null;
+  }
+  return (
+    <span
+      className={styles.titleBadges}
+      data-station-code={numbers.map((entry) => entry.code).join(' / ')}
+    >
+      {numbers.map(({ code, line }) => (
+        <StationNumberBadge
+          key={code}
+          code={code}
+          number={line === undefined ? null : codeNumber(code, line.stationCodePrefix)}
+          color={line?.color ?? ''}
+          symbol={line === undefined ? null : lineSymbolFor(line.id)}
+          label={`${ctx.m.atlas.entry.stationCode} ${code}`}
+        />
+      ))}
+    </span>
+  );
+}
+
 function StationEntry({ ctx, station }: { ctx: EntryContext; station: Station }) {
   const e = ctx.m.atlas.entry;
   const extra = ATLAS_EXTRA_MESSAGES[ctx.lang].facts;
   const lines = ctx.index.linesByStation.get(station.id) ?? [];
   const lineCodes = stationLineCodes(station.id);
-  const displayCodes = stationDisplayCodes(station);
+  const numbers = stationNumbers(ctx, station, lines);
   const services = stationStoppingServices(station.id);
   const complex =
     station.stationComplexId === null
@@ -419,6 +509,7 @@ function StationEntry({ ctx, station }: { ctx: EntryContext; station: Station })
           {e.kinds.station}
         </span>
         <h3 className={styles.entryTitle}>{nameOf(station.names, ctx.lang) ?? station.id}</h3>
+        <StationNumberBadges ctx={ctx} numbers={numbers} />
         <ProvenanceTag
           provenance={station.provenance}
           lang={ctx.lang}
@@ -432,20 +523,6 @@ function StationEntry({ ctx, station }: { ctx: EntryContext; station: Station })
         <dd data-station-coverage={ctx.index.bundle.region}>
           {extra.regions[ctx.index.bundle.region]}
         </dd>
-        {displayCodes.length === 0 ? null : (
-          <>
-            <dt>{e.stationCode}</dt>
-            <dd data-station-code={displayCodes.join(' / ')}>
-              <span className={styles.codeList}>
-                {displayCodes.map((code) => (
-                  <code key={code} className={styles.stationCode}>
-                    {code}
-                  </code>
-                ))}
-              </span>
-            </dd>
-          </>
-        )}
       </dl>
       {lineCodes.length > 0 ? (
         <Section title={extra.lineCodes} section="line-codes">
@@ -526,6 +603,14 @@ function StationEntry({ ctx, station }: { ctx: EntryContext; station: Station })
       <InterchangeList ctx={ctx} items={interchanges} />
       {complex === undefined ? null : <ExternalTransfersSection ctx={ctx} complexId={complex.id} />}
       <ThroughList ctx={ctx} items={ctx.index.throughByStation.get(station.id) ?? []} />
+      <SymbolCredits
+        ctx={ctx}
+        lineIds={[
+          ...lines.map((line) => line.id),
+          ...numbers.flatMap((entry) => (entry.line === undefined ? [] : [entry.line.id])),
+          ...throughLineIds(ctx.index.throughByStation.get(station.id) ?? []),
+        ]}
+      />
     </>
   );
 }

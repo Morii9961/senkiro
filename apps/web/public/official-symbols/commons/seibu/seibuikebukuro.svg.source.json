@@ -1,0 +1,22 @@
+{
+  "file": "seibuikebukuro.svg",
+  "kind": "commons",
+  "operator": "西武",
+  "senkiroLineIds": [
+    "sk:line:kanto:seibu-ikebukuro"
+  ],
+  "commonsTitle": "File:SeibuIkebukuro.svg",
+  "commonsPage": "https://commons.wikimedia.org/wiki/File:SeibuIkebukuro.svg",
+  "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e1/SeibuIkebukuro.svg",
+  "author": "Hide1228, Syohei Arai",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "attributionRequired": true,
+  "commonsRestrictions": "trademarked",
+  "downloadedAt": "2026-12-13",
+  "bytes": 2926,
+  "sha256": "53fe6f49fe707acee465e4cf92726752d3f2816690235a1a23db1233f473cd22",
+  "sha1VerifiedAgainstCommons": "d2a4306d032c2eddd0d41a8cb3045af9b95ac136",
+  "modified": false,
+  "note": "Wikimedia Commons 上忠实重画官方样式的线路记号，原样入库、未改动。外观已与官方现场标识核对。"
+}

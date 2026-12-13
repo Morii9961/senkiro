@@ -1,0 +1,22 @@
+{
+  "file": "toei-asakusa-line-symbol.svg",
+  "kind": "commons",
+  "operator": "都営地下鉄",
+  "senkiroLineIds": [
+    "sk:line:kanto:toei-asakusa"
+  ],
+  "commonsTitle": "File:Toei Asakusa line symbol.svg",
+  "commonsPage": "https://commons.wikimedia.org/wiki/File:Toei_Asakusa_line_symbol.svg",
+  "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Toei_Asakusa_line_symbol.svg",
+  "author": "TilmannR",
+  "license": "Public domain",
+  "licenseUrl": null,
+  "attributionRequired": false,
+  "commonsRestrictions": null,
+  "downloadedAt": "2026-12-13T03:40Z",
+  "bytes": 270,
+  "sha256": "7aeb36d6b7a44edb2154ff932405695ab81cf8f438b550d7b60efe112092544d",
+  "sha1VerifiedAgainstCommons": "f6b811c4c41de0f4595ebb5e80179d686fed1957",
+  "modified": false,
+  "note": "Wikimedia Commons 上忠实重画官方样式的线路记号，原样入库、未改动。外观已与官方现场标识核对。"
+}

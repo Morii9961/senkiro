@@ -1,0 +1,22 @@
+{
+  "file": "osaka-metro-yotsubashi-line-symbol.svg",
+  "kind": "commons",
+  "operator": "Osaka Metro",
+  "senkiroLineIds": [
+    "sk:line:kansai:osaka-metro-yotsubashi"
+  ],
+  "commonsTitle": "File:Osaka Metro Yotsubashi line symbol.svg",
+  "commonsPage": "https://commons.wikimedia.org/wiki/File:Osaka_Metro_Yotsubashi_line_symbol.svg",
+  "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/d/de/Osaka_Metro_Yotsubashi_line_symbol.svg",
+  "author": "TilmannR",
+  "license": "Public domain",
+  "licenseUrl": null,
+  "attributionRequired": false,
+  "commonsRestrictions": null,
+  "downloadedAt": "2026-12-13T03:36Z",
+  "bytes": 240,
+  "sha256": "82973fc048a69a75697352e5731830019694f8bb4888e702ce3b0de130e1ee03",
+  "sha1VerifiedAgainstCommons": "8c7792baf43b4d243b042550cccae5af92cf06bd",
+  "modified": false,
+  "note": "Wikimedia Commons 上忠实重画官方样式的线路记号，原样入库、未改动。外观已与官方现场标识核对。"
+}
