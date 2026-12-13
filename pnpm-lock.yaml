@@ -239,6 +239,19 @@ importers:
         specifier: ^0.45.4
         version: 0.45.4
 
+  packages/rail-3d-pipeline:
+    dependencies:
+      '@senkiro/contracts':
+        specifier: workspace:*
+        version: link:../contracts
+      three:
+        specifier: 0.187.0
+        version: 0.187.0
+    devDependencies:
+      '@types/node':
+        specifier: ^24.19.4
+        version: 24.19.4
+
   packages/rolling-stock:
     dependencies:
       '@senkiro/contracts':
