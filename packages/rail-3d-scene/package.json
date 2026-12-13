@@ -1,0 +1,33 @@
+{
+  "name": "@senkiro/rail-3d-scene",
+  "version": "0.0.0",
+  "private": true,
+  "description": "SENKIRO WebGL2 rail scene runtime: dedicated decode worker, streaming scheduler, four-period lighting, E235 consist assembly and fixed passenger cameras.",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    },
+    "./worker": {
+      "types": "./src/worker/decode.worker.ts",
+      "default": "./src/worker/decode.worker.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@senkiro/contracts": "workspace:*",
+    "@senkiro/rail-3d-assets": "workspace:*",
+    "@senkiro/rail-3d-core": "workspace:*",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@types/three": "0.187.0"
+  }
+}
