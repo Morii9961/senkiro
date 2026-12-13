@@ -10,6 +10,8 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from geometry import ROOT, CONTRACT
 from exterior import exterior
+from cabin import cabin
+from distance import middle_distance, distant
 
 
 def export(key, root):
@@ -45,6 +47,9 @@ def export(key, root):
 
 if __name__ == "__main__":
     assert bpy.app.version == (5, 3, 1)
-    for key, build in [("leadLod0", lambda: exterior(True)), ("midLod0", lambda: exterior(False))]:
+    for key, build in [("leadLod0", lambda: exterior(True)), ("midLod0", lambda: exterior(False)),
+                       ("leadLod1", lambda: middle_distance(True)), ("midLod1", lambda: middle_distance(False)),
+                       ("consistLod2", distant), ("cabinBay", cabin)]:
         bpy.ops.wm.read_factory_settings(use_empty=True)
         export(key, build())
+    assert sum(p.stat().st_size for p in (ROOT/CONTRACT["outputDir"]).glob("*.glb")) <= CONTRACT["totalSuiteBudgetBytes"]
