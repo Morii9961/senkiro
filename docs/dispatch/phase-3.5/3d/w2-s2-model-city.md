@@ -2,7 +2,7 @@
 
 | 正式单号 | 波次 | 执行模型 | 工作树 / 分支 | 放行前提 |
 |---|---|---|---|---|
-| `P3.5-3D-W2-S2` | Wave 2（程序化 3D 建模主力） | **Gemini 4 Neon** | `E:\Workteree\SENKIRO\p35-3d-model-city` / `feat/p35-3d-model-city` | **已放行（2026-12-13，`W1-S1` `176b280` + `W1-S2` `c137a52` 已合入，工作树已建）** |
+| `P3.5-3D-W2-S2` | Wave 2（程序化 3D 建模主力） | **Gemini 4 Neon** | `E:\Workteree\SENKIRO\p35-3d-model-city` / `feat/p35-3d-model-city` | **已合入 `76ec67e`（候选 `f136dc5`）** |
 
 **来由**　[技术预研](technical-research.md) §2.1–§2.2、§3.5、§4 明确指出：新大久保→新宿沿线要摆脱旧 Lab A 的「白地表、单调立面、地面闪烁、蓝调偏弱」，既不能为几百栋街区楼全做手模，也不能靠未核权的斜拍墙面拉花。本单由 **Gemini 4 Neon** 主导程序化城市 3D 建模与定制着色器，把 `W1-S2` 编译出的 256 m 空间分块转化为可辨认、层次分明、四时段光影可信的东京街区。
 
@@ -56,3 +56,10 @@
 署名：每笔提交正文后空一行，只加 Co-authored-by: gemini-code-assist[bot] <176961590+gemini-code-assist[bot]@users.noreply.github.com>，不加其他执行者的行；每次提交后用 git log -1 --format=%(trailers) 核对。
 五小时额度近 95% 时停在干净提交点并写 PAUSED_QUOTA。完成后跑根目录 pnpm check、pnpm --filter @senkiro/rail-3d-assets test 与 pnpm build，提交 docs/dispatch/reports/p35-3d-model-city.md，标题及回执标注 P3.5-3D-W2-S2，回交 READY_FOR_MERGE、完整 HEAD、命令及退出码、单块 256 m 面数/实例化 Draw Call/显存 byteLength 与四症状解决对照表。合并和推送由主控 P3.5-3D-Coord 负责。
 ```
+
+## 验收与合入记录（总控 2026-12-13）
+
+- **合入提交**：`76ec67ed81f9bcf34946b931670d984b9c3c155c`（纯 `--no-ff`，零多余 trailer，并干净同步 20 个 workspace 项目的 `pnpm-lock.yaml`），候选 `HEAD`：`f136dc53f636f520f4d04629cf1d69cfbbb57dd4`，基线 `1fc190cd720f0b9cb5674f404275a22e451a6ac0`。
+- **合规核验**：全部 4 笔提交（M1 `6c255ec` / M2 `476f7ca` / M3 `0ee3877` / 报告 `f136dc5`）均仅含 `Co-authored-by: gemini-code-assist[bot] <176961590+gemini-code-assist[bot]@users.noreply.github.com>`；全部 20 个改动文件均在 `ownedPaths` 与白名单内，`blender-src/**`、`assets/glb/**`、`src/manifests/**`、`src/rail/**`、`src/station/**` 及 `tests/e235-glb.test.ts` 零改动，零外部 npm 下载。
+- **核心指标**：28 块实编译走廊默认档（LOD0 · 128²）平均 507 面 / 5.89 Draw Call / 39.5 KB，共享 PBR 纹理库 2.00 MiB（兼容档 0.50 MiB），900 m（39 块）外推总显存 3.47 MiB；旧 Lab A 四症状（白地表、单调立面、地面闪烁、蓝调偏弱与大ガード串光）全部通过自动化单测守卫。
+- **集成线独立复跑**：`pnpm install --frozen-lockfile --ignore-scripts`（0）、`pnpm check`（19/19，0）、`pnpm --filter @senkiro/rail-3d-assets test`（2 文件 23/23，0）、`pnpm --filter @senkiro/rail-3d-scene test`（3 文件 14/14，0）、`pnpm --filter @senkiro/data-tokyo-3d test`（1 文件 8/8，0）、`pnpm build`（19/19，0，`@senkiro/web` 入口 `191.05 KiB gzip` < 200 KiB）。

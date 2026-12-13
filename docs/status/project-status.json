@@ -2,11 +2,11 @@
   "schema_version": "1.1",
   "project_id": "senkiro.main",
   "project_name": "SENKIRO",
-  "snapshot_at": "2026-12-13T20:05:00+08:00",
+  "snapshot_at": "2026-12-13T21:38:00+08:00",
   "source": {
     "branch": "integration/phase-3.5-3d",
     "base_main_sha": "a1a4eb6",
-    "integration_sha": "8a167ef",
+    "integration_sha": "76ec67e",
     "round_2_integration_sha": "a938370",
     "tests_rerun": true,
     "basis": [
@@ -32,7 +32,7 @@
     "note": "2026-12-06 Morii 决定由原 Claude 总控窗口继续。验收与退回记录见 docs/dispatch/phase-3.5/README.md 末节。"
   },
   "stage": "phase_3_5_round_2",
-  "summary": "Phase 3.5 第一轮 19 单（含 Exhibition Timetable UI 重构 P3.5-UI）已发布 main@a489c20。第二轮功能修订（W3–W5，integration/phase-3.5）与 SENKIRO 3D 并行线（P3.5-3D-W0..W4，integration/phase-3.5-3d，总控 Gemini 4 Neon）双线推进；3D 线已合入 6/13（Wave 0 全波 + W1-S1/S2/S3）及 W2-S3 第一段（8a167ef），正推进 W1-S4 与 W2-S2。",
+  "summary": "Phase 3.5 第一轮 19 单（含 Exhibition Timetable UI 重构 P3.5-UI）已发布 main@a489c20。第二轮功能修订（W3–W5，integration/phase-3.5）与 SENKIRO 3D 并行线（P3.5-3D-W0..W4，integration/phase-3.5-3d，总控 Gemini 4 Neon）双线推进；3D 线已合入 7/13（Wave 0 全波 + W1-S1/S2/S3 + W2-S2）及 W2-S3 第一段（8a167ef），正推进 W1-S4。",
   "overall_progress": null,
   "milestones": [
     {
@@ -317,7 +317,7 @@
       "id": "p35_3d_parallel",
       "title": "Phase 3.5 SENKIRO 3D 并行线：新大久保→新宿内环 14 番线垂直切片（W0–W4 共 13 单）",
       "priority": "P1",
-      "result": "独立集成线 integration/phase-3.5-3d（起点 a938370，最新合入 W2-S3 第一段 8a167ef），总控 Gemini 4 Neon；已合入 6/13 + W2-S3 第一段，进行中 2（W1-S4、W2-S2），详见 docs/dispatch/phase-3.5/3d/README.md。"
+      "result": "独立集成线 integration/phase-3.5-3d（起点 a938370，最新合入 W2-S2 76ec67e），总控 Gemini 4 Neon；已合入 7/13 + W2-S3 第一段，进行中 1（W1-S4），详见 docs/dispatch/phase-3.5/3d/README.md。"
     },
     {
       "id": "p35_round2",
@@ -1074,7 +1074,7 @@
     "launch_prompts": "docs/dispatch/phase-3.5/3d/启动词合集.md",
     "board": "docs/dispatch/phase-3.5/3d/BOARD.md",
     "corridor": "新大久保 JY16 → 新宿 JY17（山手线内环 · 14 番线）",
-    "board_updated_at": "2026-12-13T20:05:00+08:00",
+    "board_updated_at": "2026-12-13T21:38:00+08:00",
     "units": [
       {
         "id": "P3.5-3D-W0-S1",
@@ -1187,11 +1187,14 @@
         "wave": "W2",
         "title": "程序化东京街区 3D 建模与材质着色器（立面、窗光、屋顶）",
         "executor": "Gemini 4 Neon",
-        "window_state": "in_progress",
+        "window_state": "merged",
+        "head": "f136dc5",
+        "merge": "76ec67e",
         "worktree": "E:/Workteree/SENKIRO/p35-3d-model-city",
         "brief": "docs/dispatch/phase-3.5/3d/w2-s2-model-city.md",
-        "last_handback": "W1-S1/S2 已合入，裁定写入并建树放行",
-        "next_step": "开窗粘贴启动词，等回交 READY_FOR_MERGE"
+        "report": "docs/dispatch/reports/p35-3d-model-city.md",
+        "last_handback": "合入 76ec67e（f136dc5）；23/23 单测、四症状全过、900 m 显存 3.47 MiB、19/19 check & build 过",
+        "next_step": "无"
       },
       {
         "id": "P3.5-3D-W2-S3",
@@ -1205,7 +1208,7 @@
         "brief": "docs/dispatch/phase-3.5/3d/w2-s3-scene-engine.md",
         "report": "docs/dispatch/reports/p35-3d-scene-engine.md",
         "last_handback": "第一段合入 8a167ef（40e09a5）；14/14 单测、19/19 check & build 过",
-        "next_step": "留树待命，等 W2-S1/W2-S2 合入后接实景总装"
+        "next_step": "留树待命，等 W2-S1 合入后接实景总装"
       },
       {
         "id": "P3.5-3D-W3-S1",
