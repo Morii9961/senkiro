@@ -2,7 +2,7 @@
   "schema_version": "1.1",
   "project_id": "senkiro.main",
   "project_name": "SENKIRO",
-  "snapshot_at": "2026-12-13T11:33:31+08:00",
+  "snapshot_at": "2026-12-13T11:35:32+08:00",
   "source": {
     "branch": "integration/phase-3.5",
     "base_main_sha": "a1a4eb6",
@@ -961,8 +961,8 @@
         "review": "2026-12-12 放行",
         "state_note": "已派，待开窗",
         "window_state": "in_progress",
-        "last_handback": "打回：原 Haiku 版本 6988c82…65761c8 作废，已备份",
-        "next_step": "Opus 已确认停掉旧 E2E，正在重置并从零重做，完成后直接汇报"
+        "last_handback": "Opus 重做 092a0b6；最终全量 E2E 运行中",
+        "next_step": "跑完后直接汇报 READY"
       },
       {
         "id": "P3.5-W4-S2",
@@ -986,9 +986,9 @@
         "worktree": "E:/Workteree/SENKIRO/p35v2-route",
         "review": "2026-12-12 放行",
         "state_note": "已派，待开窗",
-        "window_state": "ready",
-        "last_handback": "d7aa3ee 本地合并 b5a55e1；全量 E2E 171 过 1 败（WebKit 京都偶发）",
-        "next_step": "合并前后各重复 10 次对照中，查明后决定推送"
+        "window_state": "merged",
+        "last_handback": "合入 b5a55e1（d7aa3ee）；E2E 171 过，WebKit 京都偶发 1 条另立待修",
+        "next_step": "无"
       },
       {
         "id": "P3.5-W4-S4",
@@ -1055,6 +1055,6 @@
         "next_step": "无"
       }
     ],
-    "board_updated_at": "2026-12-13T11:33:32+08:00"
+    "board_updated_at": "2026-12-13T11:35:32+08:00"
   }
 }

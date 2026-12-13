@@ -61,3 +61,7 @@ P3.5-W4-S3 两问已批，见集成树 docs/dispatch/phase-3.5/round-2/w4-s3-rou
 2. navigation.test.tsx 归 S1，本单不改；把 data-legacy-fares 标记移到统一后承接旧链接的普通运价视图上，让该单测原样继续验证旧链接跳转和参数保留，做不到先停下报总控。
 署名照常每笔只加 Co-authored-by: Codex <267193182+codex@users.noreply.github.com>。现在从派单「要做的事」第 1 步开始推进，按派单验收全部做完（含四配置全量 E2E 与实拍），提交报告后回交 READY_FOR_MERGE、完整 HEAD、命令及退出码、已测与未测。合并和推送由总控负责。
 ```
+
+## 验收：合入（总控 2026-12-13）
+
+回交 `d7aa3ee` READY_FOR_MERGE。核对：16 个文件全在写区和单测补充内，`navigation.test.tsx` 未动；2 笔提交只署 Codex；窗口模型 Morii 已确认为 Sol。合入为 `b5a55e1`，无冲突。合并后根目录 install、check、test（Web 287 条）、build 退出 0；`vite build` 后四配置全量 E2E 首跑 171 过、2 跳过、1 败。失败的是 WebKit 的 `exit-gate-1` 京都站内用例：页面报 blob 地址被访问控制拦截，与本单改动无关。对照：S3 合并后的树上重复 5 次失败 1 次；再在合并前（`693a27e`）和合并后各重复 10 次，都是 10/10 通过。判定为 WebKit 罕见偶发，不归因于本单，合入；这个偶发另立待修。
