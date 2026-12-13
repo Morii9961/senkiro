@@ -1,0 +1,620 @@
+{
+  "$schema": "https://senkiro.local/schemas/rolling-stock-3d-dimensions-v1.json",
+  "schemaVersion": "1.0.0",
+  "dispatchId": "P3.5-3D-W0-S3",
+  "generatedAt": "2026-12-13",
+  "vehicleId": "sk:vehicle:jp:jr-east-e235-0",
+  "seriesCode": "E235-0",
+  "operatorId": "sk:operator:jp:jr-east",
+  "lineId": "sk:line:kanto:jr-east-yamanote",
+  "honestyNotice": "Dimensions marked 'approximate' come from secondary technical references or geometric derivation and MUST NOT be used alone to unlock synchronous platform-door closeups without independent station door survey (D3D-1).",
+  "coordinateSystem": {
+    "runtime": {
+      "handedness": "right-handed",
+      "unit": "meter",
+      "xAxis": "+X forward along canonical car heading",
+      "yAxis": "+Y up from railhead (Y=0 at top of rail)",
+      "zAxis": "+Z right side when facing +X (-Z is left side)",
+      "origin": "Longitudinal center of the 20.000m coupler pitch projected onto railhead centerline"
+    },
+    "blenderExport": {
+      "blenderVersionVerified": "5.3.1",
+      "blenderUp": "+Z",
+      "blenderForward": "+X",
+      "blenderLeft": "+Y",
+      "exportYup": true,
+      "draco": {
+        "enabled": true,
+        "compressionLevel": 8,
+        "positionQuantizationBits": 16
+      }
+    }
+  },
+  "commonDimensions": {
+    "trackGaugeMm": {
+      "value": 1067,
+      "sourceLevel": "official",
+      "source": "JR East E235-0 rolling stock specifications"
+    },
+    "couplerLengthMm": {
+      "value": 20000,
+      "sourceLevel": "official",
+      "source": "JR East E235-0 press release (2014-07-02) & vehicle guide"
+    },
+    "leadBodyLengthMm": {
+      "value": 19570,
+      "sourceLevel": "official",
+      "source": "JR East E235-0 rolling stock specifications (KuHa E235/E234)"
+    },
+    "intermediateBodyLengthMm": {
+      "value": 19500,
+      "sourceLevel": "official",
+      "source": "JR East E235-0 rolling stock specifications (MoHa/SaHa E235/E234)"
+    },
+    "interCarGapMm": {
+      "value": 500,
+      "sourceLevel": "official",
+      "source": "Derived directly from couplerLengthMm (20000) - intermediateBodyLengthMm (19500)"
+    },
+    "leadFrontToCouplerMm": {
+      "value": 180,
+      "sourceLevel": "approximate",
+      "source": "Derived from 20000 - 19570 - 250 (rear coupling half-gap)"
+    },
+    "bodyWidthMm": {
+      "value": 2950,
+      "sourceLevel": "official",
+      "source": "JR East E235-0 wide-body barrel cross-section (sustina S24)"
+    },
+    "lowerSkirtWidthMm": {
+      "value": 2790,
+      "sourceLevel": "approximate",
+      "source": "Typical JR East wide-body lower taper clearance above platform edge"
+    },
+    "roofHeightMm": {
+      "value": 3620,
+      "sourceLevel": "official",
+      "source": "JR East E235-0 body roof crown above railhead"
+    },
+    "eaveHeightMm": {
+      "value": 3320,
+      "sourceLevel": "approximate",
+      "source": "Cantrail shoulder transition height for sustina S24 barrel section"
+    },
+    "hvacTopHeightMm": {
+      "value": 4036,
+      "sourceLevel": "approximate",
+      "source": "Mitsubishi Electric AU737 single centralized roof HVAC top above railhead"
+    },
+    "pantographFoldedHeightMm": {
+      "value": 3950,
+      "sourceLevel": "approximate",
+      "source": "PS33H single-arm pantograph folded height (3950-3980mm in published notes)"
+    },
+    "floorHeightMm": {
+      "value": 1130,
+      "sourceLevel": "official",
+      "source": "JR East E235-0 / J-TREC sustina S24 floor surface above railhead"
+    },
+    "referencePlatformHeightMm": {
+      "value": 1100,
+      "sourceLevel": "approximate",
+      "source": "JR East Tokyo commuter standard platform height (+30mm car floor step)"
+    },
+    "bogieCenterDistanceMm": {
+      "value": 13800,
+      "sourceLevel": "official",
+      "source": "JR East E235-0 bogie bolster pitch; MUST replace generic 0.348*L chord heuristic"
+    },
+    "bogieWheelbaseMm": {
+      "value": 2100,
+      "sourceLevel": "official",
+      "source": "DT80 (motor) / TR264 (trailer) bolsterless axle-beam bogies"
+    },
+    "wheelDiameterMm": {
+      "value": 860,
+      "sourceLevel": "official",
+      "source": "New wheel tread diameter (radius 430mm)"
+    },
+    "doorsPerSide": {
+      "value": 4,
+      "sourceLevel": "official",
+      "source": "4 double-leaf sliding doors per side"
+    },
+    "doorClearWidthMm": {
+      "value": 1300,
+      "sourceLevel": "official",
+      "source": "JR East standard 4-door commuter clear opening width"
+    },
+    "doorClearHeightMm": {
+      "value": 1850,
+      "sourceLevel": "approximate",
+      "source": "Standard JR East commuter side door opening height (railhead 1130..2980mm)"
+    },
+    "doorLeafStrokeMm": {
+      "value": 650,
+      "sourceLevel": "official",
+      "source": "Half of 1300mm clear width; leaf_a slides +X, leaf_b slides -X into pocket"
+    },
+    "doorLeafRecessMm": {
+      "value": 22,
+      "sourceLevel": "approximate",
+      "source": "Outer leaf surface recessed inside outer body skin for pocket sliding clearance"
+    },
+    "seatPitchMm": {
+      "value": 460,
+      "sourceLevel": "official",
+      "source": "JR East E235-0 widened 460mm longitudinal seat width per passenger"
+    }
+  },
+  "carTemplates": {
+    "lead_tc_e235": {
+      "designationJa": "クハE235-0",
+      "role": "lead_inner_front",
+      "bodyLengthMm": 19570,
+      "couplerLengthMm": 20000,
+      "bodyFrontXMm": 9820,
+      "bodyRearXMm": -9750,
+      "bogieCentersXMm": [6900, -6900],
+      "bogieCentersSourceLevel": "approximate",
+      "hvacCount": 1,
+      "hvacCenterXMm": 0,
+      "pantographCount": 0,
+      "doorCentersXMm": [6720, 2470, -2470, -7410],
+      "doorCentersSourceLevel": "approximate",
+      "doorCentersNote": "Cab-side D1 shifted ~690mm inward for crashworthy cab crumple zone; rear D2-D4 align with standard intermediate bays.",
+      "windowBays": [
+        {
+          "bayId": "cab_side",
+          "kind": "cab_and_crew_door",
+          "xRangeMm": [7370, 9550],
+          "sourceLevel": "approximate"
+        },
+        {
+          "bayId": "bay_1_2",
+          "kind": "asymmetric_split_narrow",
+          "xCenterMm": 4595,
+          "widthMm": 1560,
+          "sillYMm": 1930,
+          "topYMm": 2910,
+          "sourceLevel": "approximate"
+        },
+        {
+          "bayId": "bay_2_3",
+          "kind": "asymmetric_split_standard",
+          "xCenterMm": 0,
+          "widthMm": 2060,
+          "sillYMm": 1930,
+          "topYMm": 2910,
+          "sourceLevel": "approximate"
+        },
+        {
+          "bayId": "bay_3_4",
+          "kind": "asymmetric_split_standard",
+          "xCenterMm": -4940,
+          "widthMm": 2060,
+          "sillYMm": 1930,
+          "topYMm": 2910,
+          "sourceLevel": "approximate"
+        },
+        {
+          "bayId": "rear_end",
+          "kind": "fixed_end_single",
+          "xCenterMm": -8640,
+          "widthMm": 1060,
+          "sillYMm": 1930,
+          "topYMm": 2910,
+          "sourceLevel": "approximate"
+        }
+      ]
+    },
+    "lead_tc_e234": {
+      "designationJa": "クハE234-0",
+      "role": "lead_outer_front",
+      "inheritsGeometryFrom": "lead_tc_e235",
+      "innerLoopYawRad": 3.141592653589793,
+      "bodyLengthMm": 19570,
+      "couplerLengthMm": 20000,
+      "bodyFrontXMm": 9820,
+      "bodyRearXMm": -9750,
+      "bogieCentersXMm": [6900, -6900],
+      "bogieCentersSourceLevel": "approximate",
+      "hvacCount": 1,
+      "hvacCenterXMm": 0,
+      "pantographCount": 0,
+      "doorCentersXMm": [6720, 2470, -2470, -7410],
+      "doorCentersSourceLevel": "approximate",
+      "doorCentersNote": "Canonical +X faces cab nose; rotate 180 deg around Y when assembled as Car 1 rear of Inner Loop consist."
+    },
+    "mid_standard": {
+      "designationJa": "モハE235-0 / モハE234-0 / サハE235-0 / サハE234-0",
+      "role": "intermediate_standard",
+      "bodyLengthMm": 19500,
+      "couplerLengthMm": 20000,
+      "bodyFrontXMm": 9750,
+      "bodyRearXMm": -9750,
+      "bogieCentersXMm": [6900, -6900],
+      "bogieCentersSourceLevel": "official",
+      "hvacCount": 1,
+      "hvacCenterXMm": 0,
+      "doorCentersXMm": [7410, 2470, -2470, -7410],
+      "doorCentersSourceLevel": "approximate",
+      "doorCentersNote": "4940mm standard JR East 20m 4-door pitch; 2590mm from end door center to coupler face.",
+      "windowBays": [
+        {
+          "bayId": "front_end",
+          "kind": "fixed_end_single",
+          "xCenterMm": 8640,
+          "widthMm": 1060,
+          "sillYMm": 1930,
+          "topYMm": 2910,
+          "sourceLevel": "approximate"
+        },
+        {
+          "bayId": "bay_1_2",
+          "kind": "asymmetric_split_standard",
+          "xCenterMm": 4940,
+          "widthMm": 2060,
+          "sillYMm": 1930,
+          "topYMm": 2910,
+          "sourceLevel": "approximate"
+        },
+        {
+          "bayId": "bay_2_3",
+          "kind": "asymmetric_split_standard",
+          "xCenterMm": 0,
+          "widthMm": 2060,
+          "sillYMm": 1930,
+          "topYMm": 2910,
+          "sourceLevel": "approximate"
+        },
+        {
+          "bayId": "bay_3_4",
+          "kind": "asymmetric_split_standard",
+          "xCenterMm": -4940,
+          "widthMm": 2060,
+          "sillYMm": 1930,
+          "topYMm": 2910,
+          "sourceLevel": "approximate"
+        },
+        {
+          "bayId": "rear_end",
+          "kind": "fixed_end_single",
+          "xCenterMm": -8640,
+          "widthMm": 1060,
+          "sillYMm": 1930,
+          "topYMm": 2910,
+          "sourceLevel": "approximate"
+        }
+      ]
+    },
+    "mid_t_car10": {
+      "designationJa": "サハE235-4600 / サハE235-500",
+      "role": "intermediate_car10_offset",
+      "bodyLengthMm": 19500,
+      "couplerLengthMm": 20000,
+      "bodyFrontXMm": 9750,
+      "bodyRearXMm": -9750,
+      "bogieCentersXMm": [6900, -6900],
+      "bogieCentersSourceLevel": "official",
+      "hvacCount": 1,
+      "hvacCenterXMm": 0,
+      "pantographCount": 0,
+      "doorCentersXMm": [6720, 2470, -2470, -7410],
+      "doorCentersSourceLevel": "approximate",
+      "doorCentersNote": "Car-11-side (+X) door shifted ~690mm inward to align with Keihin-Tohoku Line 10-car lead car PSD positions; yields distinctive twin narrow fixed windows on +X end.",
+      "windowBays": [
+        {
+          "bayId": "front_end_twin_a",
+          "kind": "fixed_end_narrow",
+          "xCenterMm": 8960,
+          "widthMm": 740,
+          "sillYMm": 1930,
+          "topYMm": 2910,
+          "sourceLevel": "approximate"
+        },
+        {
+          "bayId": "front_end_twin_b",
+          "kind": "fixed_end_narrow",
+          "xCenterMm": 8040,
+          "widthMm": 740,
+          "sillYMm": 1930,
+          "topYMm": 2910,
+          "sourceLevel": "approximate"
+        },
+        {
+          "bayId": "bay_1_2",
+          "kind": "asymmetric_split_narrow",
+          "xCenterMm": 4595,
+          "widthMm": 1560,
+          "sillYMm": 1930,
+          "topYMm": 2910,
+          "sourceLevel": "approximate"
+        },
+        {
+          "bayId": "bay_2_3",
+          "kind": "asymmetric_split_standard",
+          "xCenterMm": 0,
+          "widthMm": 2060,
+          "sillYMm": 1930,
+          "topYMm": 2910,
+          "sourceLevel": "approximate"
+        },
+        {
+          "bayId": "bay_3_4",
+          "kind": "asymmetric_split_standard",
+          "xCenterMm": -4940,
+          "widthMm": 2060,
+          "sillYMm": 1930,
+          "topYMm": 2910,
+          "sourceLevel": "approximate"
+        },
+        {
+          "bayId": "rear_end",
+          "kind": "fixed_end_single",
+          "xCenterMm": -8640,
+          "widthMm": 1060,
+          "sillYMm": 1930,
+          "topYMm": 2910,
+          "sourceLevel": "approximate"
+        }
+      ]
+    }
+  },
+  "yamanote11CarConsist": {
+    "formationClass": "6M5T",
+    "totalCouplerLengthMm": 220000,
+    "bodyEndToEndLengthMm": 219640,
+    "innerLoopHeadingNote": "Shin-Okubo JY16 -> Shinjuku JY17 Track 14 (southbound): Car 11 KuHa E235-0 leads; Car 1 KuHa E234-0 trails.",
+    "carsFrontToRearInnerLoop": [
+      {
+        "orderIndex": 0,
+        "carNumber": 11,
+        "designationJa": "クハE235-0",
+        "templateId": "lead_tc_e235",
+        "yawOffsetRad": 0,
+        "pantographs": { "main": false, "reserve": false },
+        "centerOffsetFromLeadCouplerMm": -10000
+      },
+      {
+        "orderIndex": 1,
+        "carNumber": 10,
+        "designationJa": "サハE235-4600",
+        "templateId": "mid_t_car10",
+        "yawOffsetRad": 0,
+        "pantographs": { "main": false, "reserve": false },
+        "centerOffsetFromLeadCouplerMm": -30000
+      },
+      {
+        "orderIndex": 2,
+        "carNumber": 9,
+        "designationJa": "モハE235-0",
+        "templateId": "mid_standard",
+        "yawOffsetRad": 0,
+        "pantographs": { "main": true, "reserve": false },
+        "centerOffsetFromLeadCouplerMm": -50000
+      },
+      {
+        "orderIndex": 3,
+        "carNumber": 8,
+        "designationJa": "モハE234-0",
+        "templateId": "mid_standard",
+        "yawOffsetRad": 0,
+        "pantographs": { "main": false, "reserve": false },
+        "centerOffsetFromLeadCouplerMm": -70000
+      },
+      {
+        "orderIndex": 4,
+        "carNumber": 7,
+        "designationJa": "サハE234-0",
+        "templateId": "mid_standard",
+        "yawOffsetRad": 0,
+        "pantographs": { "main": false, "reserve": false },
+        "centerOffsetFromLeadCouplerMm": -90000
+      },
+      {
+        "orderIndex": 5,
+        "carNumber": 6,
+        "designationJa": "モハE235-0",
+        "templateId": "mid_standard",
+        "yawOffsetRad": 0,
+        "pantographs": { "main": true, "reserve": true },
+        "centerOffsetFromLeadCouplerMm": -110000
+      },
+      {
+        "orderIndex": 6,
+        "carNumber": 5,
+        "designationJa": "モハE234-0",
+        "templateId": "mid_standard",
+        "yawOffsetRad": 0,
+        "pantographs": { "main": false, "reserve": false },
+        "centerOffsetFromLeadCouplerMm": -130000
+      },
+      {
+        "orderIndex": 7,
+        "carNumber": 4,
+        "designationJa": "サハE235-0",
+        "templateId": "mid_standard",
+        "yawOffsetRad": 0,
+        "pantographs": { "main": false, "reserve": false },
+        "centerOffsetFromLeadCouplerMm": -150000
+      },
+      {
+        "orderIndex": 8,
+        "carNumber": 3,
+        "designationJa": "モハE235-0",
+        "templateId": "mid_standard",
+        "yawOffsetRad": 0,
+        "pantographs": { "main": true, "reserve": false },
+        "centerOffsetFromLeadCouplerMm": -170000
+      },
+      {
+        "orderIndex": 9,
+        "carNumber": 2,
+        "designationJa": "モハE234-0",
+        "templateId": "mid_standard",
+        "yawOffsetRad": 0,
+        "pantographs": { "main": false, "reserve": false },
+        "centerOffsetFromLeadCouplerMm": -190000
+      },
+      {
+        "orderIndex": 10,
+        "carNumber": 1,
+        "designationJa": "クハE234-0",
+        "templateId": "lead_tc_e234",
+        "yawOffsetRad": 3.141592653589793,
+        "pantographs": { "main": false, "reserve": false },
+        "centerOffsetFromLeadCouplerMm": -210000
+      }
+    ]
+  },
+  "corridorDoorSideReference": {
+    "shinOkuboInnerLoop": {
+      "stationId": "sk:station:kanto:jr-east-shin-okubo",
+      "openingSide": "right",
+      "doorNodePrefix": "door_R",
+      "platformDoorsVerified": false,
+      "note": "Island platform on west/right side for southbound Inner Loop; PSD coordinates pending W0-S2."
+    },
+    "shinjukuTrack14InnerLoop": {
+      "stationId": "sk:station:kanto:jr-east-shinjuku",
+      "placeId": "sk:place:shinjuku:jr-east-shinjuku-13-14",
+      "trackNumber": "14",
+      "openingSide": "left",
+      "doorNodePrefix": "door_L",
+      "platformDoorsStatusInRepo": "none",
+      "note": "Island platform 13/14 on east/left side for southbound Track 14; shinjuku-places.ts records platformDoors.status='none' as of 2026-03."
+    }
+  },
+  "blenderContract": {
+    "outputDir": "packages/rail-3d-assets/assets/glb/e235",
+    "totalSuiteBudgetBytes": 1572864,
+    "singleGlbMaxBytes": 409600,
+    "requiredDoorNodes": [
+      "door_L1_a",
+      "door_L1_b",
+      "door_L2_a",
+      "door_L2_b",
+      "door_L3_a",
+      "door_L3_b",
+      "door_L4_a",
+      "door_L4_b",
+      "door_R1_a",
+      "door_R1_b",
+      "door_R2_a",
+      "door_R2_b",
+      "door_R3_a",
+      "door_R3_b",
+      "door_R4_a",
+      "door_R4_b"
+    ],
+    "requiredBogieNodes": ["bogie_front", "bogie_rear"],
+    "doorMotion": {
+      "axis": "X",
+      "leafADeltaM": 0.65,
+      "leafBDeltaM": -0.65,
+      "openDurationSec": 2.4,
+      "closeDurationSec": 2.8
+    },
+    "lodBudgets": {
+      "leadLod0": {
+        "file": "e235-lead-lod0.glb",
+        "distanceRangeM": [0, 20],
+        "maxTriangles": 22000,
+        "maxBytes": 368640
+      },
+      "midLod0": {
+        "file": "e235-mid-lod0.glb",
+        "distanceRangeM": [0, 20],
+        "maxTriangles": 18000,
+        "maxBytes": 327680
+      },
+      "leadLod1": {
+        "file": "e235-lead-lod1.glb",
+        "distanceRangeM": [20, 100],
+        "maxTriangles": 6000,
+        "maxBytes": 122880
+      },
+      "midLod1": {
+        "file": "e235-mid-lod1.glb",
+        "distanceRangeM": [20, 100],
+        "maxTriangles": 4500,
+        "maxBytes": 97280
+      },
+      "consistLod2": {
+        "file": "e235-consist-lod2.glb",
+        "distanceRangeM": [100, 10000],
+        "maxTrianglesPerCar": 1800,
+        "maxBytes": 81920
+      },
+      "cabinBay": {
+        "file": "e235-cabin-bay.glb",
+        "loadCondition": "side_window_camera_only",
+        "spanLengthM": 7.2,
+        "maxTriangles": 14000,
+        "maxBytes": 266240
+      }
+    },
+    "materialSlots": [
+      "mat_e235_stainless_body",
+      "mat_e235_stainless_matte",
+      "mat_e235_yamanote_green",
+      "mat_e235_cab_mask_black",
+      "mat_e235_glass_ext",
+      "mat_e235_roof_grey",
+      "mat_e235_hvac_shell",
+      "mat_e235_skirt_silver",
+      "mat_e235_rubber_seal",
+      "mat_e235_bogie_dark",
+      "mat_e235_wheel_steel",
+      "mat_e235_lamp_head",
+      "mat_e235_lamp_tail",
+      "mat_e235_led_dest",
+      "mat_cabin_wall_ivory",
+      "mat_cabin_floor_grey",
+      "mat_cabin_seat_fabric",
+      "mat_cabin_pole_steel",
+      "mat_cabin_strap_green",
+      "mat_cabin_glass_inner",
+      "mat_cabin_light_emissive",
+      "mat_cabin_sign_screen"
+    ],
+    "inspectionCameras": [
+      {
+        "id": "V1_door_window_closeup",
+        "distanceM": 1.5,
+        "positionM": [2.47, 2.05, 2.98],
+        "targetM": [2.47, 2.0, 1.475],
+        "fovDeg": 42
+      },
+      {
+        "id": "V2_cab_oblique",
+        "distanceM": 5.0,
+        "positionM": [13.8, 2.25, 3.3],
+        "targetM": [9.4, 2.05, 0.0],
+        "fovDeg": 38
+      },
+      {
+        "id": "V3_platform_overview",
+        "distanceM": 20.0,
+        "positionM": [4.5, 2.4, 19.5],
+        "targetM": [0.0, 2.1, 0.0],
+        "fovDeg": 35
+      },
+      {
+        "id": "V4_far_lod",
+        "distanceM": 100.0,
+        "positionM": [45.0, 24.0, 88.0],
+        "targetM": [0.0, 2.0, 0.0],
+        "fovDeg": 32
+      },
+      {
+        "id": "V5_cabin_side_window",
+        "distanceM": 1.9,
+        "positionM": [0.0, 2.48, 0.42],
+        "targetM": [0.0, 2.38, -5.0],
+        "fovDeg": 54
+      }
+    ]
+  }
+}
