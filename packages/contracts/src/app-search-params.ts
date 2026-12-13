@@ -56,6 +56,7 @@ export interface AppSearchParams {
   corridor?: string;
   sceneVersion?: string;
   camera?: RailSceneCamera;
+  trackNumber?: '13' | '14';
   lang: Locale;
   theme: AppTheme;
 }
@@ -122,6 +123,7 @@ export function createAppSearchParamsSchema(defaults: Partial<AppSearchParamDefa
     corridor: sceneKey.optional().catch(undefined),
     sceneVersion: sceneKey.optional().catch(undefined),
     camera: railSceneCameraSchema.optional().catch(undefined),
+    trackNumber: z.enum(['13', '14']).optional().catch(undefined),
     lang: z.enum(LOCALES).catch(fallback.lang),
     theme: z.enum(APP_THEMES).catch(fallback.theme),
   });
@@ -197,6 +199,14 @@ export function createAppSearchParamsSchema(defaults: Partial<AppSearchParamDefa
           out.camera = raw.camera;
         }
       }
+      if (
+        region === 'kanto' &&
+        raw.module === 'atlas' &&
+        raw.hub === 'shinjuku' &&
+        raw.trackNumber !== undefined
+      ) {
+        out.trackNumber = raw.trackNumber;
+      }
       return out;
     });
 }
@@ -256,6 +266,7 @@ export function serializeAppSearchParams(
     'corridor',
     'sceneVersion',
     'camera',
+    'trackNumber',
   ] as const;
   for (const key of optionalKeys) {
     const value = params[key];

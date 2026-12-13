@@ -40,6 +40,18 @@ describe('Zone IX and Tokyo Peil frame', () => {
     }
   });
 
+  it('agrees with independently calculated absolute easting and northing', () => {
+    // Redfearn longitude series with directly integrated GRS80 meridian arc.
+    for (const [lon, lat, eastM, northM] of [
+      [139.7005, 35.695, -12021.491538, -33830.119062],
+      [139.70061, 35.68976, -12012.322149, -34411.470222],
+      [139.79, 35.76, -3918.505342, -26626.097864],
+    ] as const) {
+      const xy = wgs84ToZone9({ lon, lat });
+      expect(Math.hypot(xy.eastM - eastM, xy.northM - northM)).toBeLessThanOrEqual(0.01);
+    }
+  });
+
   it('samples the chosen geoid once and refuses unknown or duplicate subtraction', () => {
     const position = { lon: 139.7005, lat: 35.695 };
     const h = { heightKind: 'ellipsoidal_h', heightM: 74.5, geoidModelApplied: null } as const;

@@ -16,6 +16,7 @@ describe('rail scene search parameters', () => {
       corridor: 'shin-okubo-shinjuku',
       sceneVersion: '1.0.0',
       camera: 'side_window',
+      trackNumber: '14',
     };
     const parsed = parseAppSearchParams(view);
     expect(parsed).toMatchObject(view);
