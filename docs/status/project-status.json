@@ -2,7 +2,7 @@
   "schema_version": "1.1",
   "project_id": "senkiro.main",
   "project_name": "SENKIRO",
-  "snapshot_at": "2026-12-13T11:07:58+08:00",
+  "snapshot_at": "2026-12-13T11:33:31+08:00",
   "source": {
     "branch": "integration/phase-3.5",
     "base_main_sha": "a1a4eb6",
@@ -987,8 +987,8 @@
         "review": "2026-12-12 放行",
         "state_note": "已派，待开窗",
         "window_state": "ready",
-        "last_handback": "d7aa3ee READY；全量 E2E 161，实拍 15 张",
-        "next_step": "总控本地合并复跑中"
+        "last_handback": "d7aa3ee 本地合并 b5a55e1；全量 E2E 171 过 1 败（WebKit 京都偶发）",
+        "next_step": "合并前后各重复 10 次对照中，查明后决定推送"
       },
       {
         "id": "P3.5-W4-S4",
@@ -1012,9 +1012,9 @@
         "worktree": "E:/Workteree/SENKIRO/p35v2-footprint",
         "review": "2026-12-12 放行",
         "state_note": "已派，第一段可开工",
-        "window_state": "in_progress",
-        "last_handback": "第二段 PAUSED_QUOTA 7259ccf（中间提交，不可合入）；N03 47 包下载约 30 KB/s",
-        "next_step": "续做第二段；N03 过慢时改用地球地図日本，完成后直接汇报"
+        "window_state": "ready",
+        "last_handback": "第二段 d485a18 READY；data-japan 5.21 MiB；全量 E2E 155",
+        "next_step": "额度重置后总控验收合并（另问关东府县为何显示未收录）"
       },
       {
         "id": "P3.5-W4-S6",
@@ -1055,6 +1055,6 @@
         "next_step": "无"
       }
     ],
-    "board_updated_at": "2026-12-13T11:07:59+08:00"
+    "board_updated_at": "2026-12-13T11:33:32+08:00"
   }
 }
