@@ -64,3 +64,7 @@
 
 核查发现本单窗口此前运行的是 Claude Haiku 5.5，与派单指定的 Claude Opus 5.5 不符。Haiku 完成的全部工作作废：提交 6988c82、7967e57、5a5d61a、65761c8，以及工作区里 6 个未提交文件（AppShell、CommandDock、messages、p35v2-layout 用例等）。总控已备份为分支 `backup/p35v2-layout-haiku` 与 `E:\Workteree\SENKIRO-evidence\2026-12-12\w4-s1-haiku\uncommitted.patch`，仅供追溯，不得照搬。
 Morii 已把同一窗口切到 Claude Opus 5.5。执行者将 `feat/p35v2-layout` 重置到 `origin/integration/phase-3.5` 后从零重做，提交只署 Claude Opus 行。产品裁定继续有效：Profile 默认半屏；Atlas 全屏为地图铺满、左栏收起；其他模块全屏为整页。三个单测文件的改动许可，须执行者自行核实确有必要才适用。
+
+## 验收：合入（总控 2026-12-13）
+
+Opus 重做回交 `ee69313` READY_FOR_MERGE。`get_session` 确认窗口模型为 `claude-opus-5-5`；5 笔提交只署 Opus，没有沿用 Haiku 版的任何内容。核对：21 个文件都在写区与单测补充写区内，`DESIGN.md` 只改 §5，`messages.ts` 只加 4 个按钮文案，契约、依赖、ui-kit 未改。执行者在 `092a0b6` 上的全量 E2E 为 166/166。与集成线（含 W4-S5 第二段、W4-S7）无冲突，合入为 `b8f7452`，与 W4-S2 第二段一起跑门禁：根目录 install、check、test（Web 304 条）、build 退出 0；`vite build` 后四配置全量 E2E 首跑 194 过、2 跳过（25.1 分钟）。转 W5：ui-kit `DrawerPanel` 加载时自动聚焦关闭按钮，Route、Journey 半屏也会显示焦点框；日文、英文界面与关东区域未实拍。
