@@ -1,4 +1,30 @@
 export {
+  buildCorridorSamplePoints,
+  type CityAdapterBuildContext,
+  type CityAdapterStats,
+  createGreyboxCityAdapter,
+  createGreyboxRailAdapter,
+  type ProceduralCityAdapter,
+  type ProceduralRailAdapter,
+  type RailAdapterBuildContext,
+  type RailAdapterStats,
+  type WorldAdapterSourceKind,
+} from './adapters/world-adapters.ts';
+export {
+  CAMERA_OPTICAL_SPECS,
+  CAMERA_TRANSITION_MAX_MS,
+  type CameraOpticalSpec,
+  type CameraRigOptions,
+  type CameraSnapshot,
+  RailCameraRig,
+} from './camera/camera-rig.ts';
+export {
+  createRailSceneEngine,
+  type RailSceneEngineController,
+  type RailSceneEngineOptions,
+  type RailSceneStateSnapshot,
+} from './engine.ts';
+export {
   createUnsupportedCapabilities,
   detectWebGL2Capabilities,
   type WebGL2ContextProbe,
@@ -61,6 +87,25 @@ export {
   type TilePriorityScore,
   tileKey,
 } from './streaming/scheduler.ts';
+export {
+  computePercentiles,
+  type DeterministicRegressionConfig,
+  type PercentileStats,
+  type RailSceneRegressionHook,
+  type RenderTelemetryStats,
+  TelemetryCollector,
+} from './testing/regression-hook.ts';
+export { CabinBayController, type CabinBayState } from './train/cabin-bay-controller.ts';
+export {
+  type AssembledE235Car,
+  createE235FallbackTemplates,
+  type DoorLeafBinding,
+  type E235AssetLoaderOptions,
+  E235ConsistRenderer,
+  type E235LodLevel,
+  type E235TemplateSet,
+  loadE235GltfTemplates,
+} from './train/e235-assembler.ts';
 export {
   type DegradationStep,
   type GpuResourceCounts,
