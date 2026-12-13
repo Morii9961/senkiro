@@ -2,7 +2,7 @@
 
 | 正式单号 | 波次 | 执行模型 | 工作树 / 分支 | 放行前提 |
 |---|---|---|---|---|
-| `P3.5-3D-W1-S3` | Wave 1（Blender 精模专项） | **Codex GPT-6.3 Astra** | `E:\Workteree\SENKIRO\p35-3d-blender-e235` / `feat/p35-3d-blender-e235` | **已放行（2026-12-13，`W0-S3` 已合入 `f93af36`）** |
+| `P3.5-3D-W1-S3` | Wave 1（Blender 精模专项） | **Codex GPT-6.3 Astra** | `E:\Workteree\SENKIRO\p35-3d-blender-e235` / `feat/p35-3d-blender-e235` | **已合入 `953d62c`（R1 候选 `387b561`）** |
 
 **来由**　Morii 明确要求：**凡涉及精细 3D 建模与使用 Blender 的任务统一交给 Codex GPT-6.3 Astra**。[技术预研](technical-research.md) §1.2 与 §6 指出：功能线 W4-S7 已完成的 6 款关西精模不含 E235 且没有独立可动画车门层级；旧 Lab A 的 E235 未经近景、门轴与客舱验收。本单用本机已验证的 **Blender 5.3.1**（`E:\Program Files\Blender Foundation\Blender 5.3\blender.exe`，不在 PATH，用完整路径）脚本化打造 E235-000 精模套件，既服务外观近景，也服务 `D3D-2` 的固定侧窗简化客舱机位。
 
@@ -55,3 +55,10 @@
 署名：每笔提交正文后空一行，只加 Co-authored-by: Codex <267193182+codex@users.noreply.github.com>，不加其他执行者的行；报告 Model Used 写你实际看到的 GPT-6.3 Astra 标识。每次提交后用 git log -1 --format=%(trailers) 核对。
 五小时额度近 95% 时停在干净提交点并写 PAUSED_QUOTA。完成后提交 docs/dispatch/reports/p35-3d-blender-e235.md，标题及回执标注 P3.5-3D-W1-S3，回交 READY_FOR_MERGE、完整 HEAD、命令及退出码、每件 GLB 面数/体积/节点自检与四机位+客舱核看结论。合并和推送由主控 P3.5-3D-Coord 负责。
 ```
+
+## 验收与合入记录（总控 2026-12-13）
+
+- **合入提交**：`953d62c1b86b74213ea7abb62e7e8413883984ee`（`--no-ff`，零多余 trailer），候选 R1 `HEAD`：`387b561dc9c1858f9ddc43ad345f9f3c2e645788`，基线 `06e76dd569ff3dc92ac4a671f2fb51e650980492`。
+- **合规核验**：全部 6 笔提交均仅含 `Co-authored-by: Codex <267193182+codex@users.noreply.github.com>`；21 个新增文件 100% 位于 `ownedPaths` 内，`packages/rolling-stock/**` 零改动，无原始照片或受限素材入库。
+- **体积与资产质量**：6 件 Draco L8/Q16 GLB 合计 **433,024 B**（占 1.5 MiB 预算 27.5%），最大单件 `126,008 B`（≤ 400 KB）；Khronos `gltf-validator` 零错误、零警告；R1 对照实车照片与 J-TREC 技报的 5 项视觉纠偏（窄绿框、风挡下黑绿点阵、灯具雨刷、无通长檐口绿带的独立门上绿块、深灰排障器保留 `mat_e235_skirt_silver` 槽名及客舱配色）予以采纳并锁定。
+- **集成线独立复跑**：主控刷新根 `pnpm-lock.yaml` 后实测 `pnpm install --frozen-lockfile --ignore-scripts`（0）、`pnpm check`（16/16，0）、`pnpm --filter @senkiro/rail-3d-assets test`（9/9，0）、`pnpm --filter @senkiro/rail-3d-core test`（24/24，0）、`pnpm build`（16/16，0，`@senkiro/web` 入口 `191.05 KiB gzip` < 200 KiB）。下游 `P3.5-3D-W1-S4` 与 `P3.5-3D-W2-S3`（第一段）随即放行。

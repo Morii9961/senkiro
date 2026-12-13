@@ -2,11 +2,11 @@
   "schema_version": "1.1",
   "project_id": "senkiro.main",
   "project_name": "SENKIRO",
-  "snapshot_at": "2026-12-13T17:38:00+08:00",
+  "snapshot_at": "2026-12-13T18:15:00+08:00",
   "source": {
     "branch": "integration/phase-3.5-3d",
     "base_main_sha": "a1a4eb6",
-    "integration_sha": "176b280",
+    "integration_sha": "953d62c",
     "round_2_integration_sha": "a938370",
     "tests_rerun": true,
     "basis": [
@@ -32,7 +32,7 @@
     "note": "2026-12-06 Morii 决定由原 Claude 总控窗口继续。验收与退回记录见 docs/dispatch/phase-3.5/README.md 末节。"
   },
   "stage": "phase_3_5_round_2",
-  "summary": "Phase 3.5 第一轮 19 单（含 Exhibition Timetable UI 重构 P3.5-UI）已发布 main@a489c20。第二轮功能修订（W3–W5，integration/phase-3.5）与 SENKIRO 3D 并行线（P3.5-3D-W0..W4，integration/phase-3.5-3d，总控 Gemini 4 Neon）双线推进；3D 线 Wave 0 三单已建树放行。",
+  "summary": "Phase 3.5 第一轮 19 单（含 Exhibition Timetable UI 重构 P3.5-UI）已发布 main@a489c20。第二轮功能修订（W3–W5，integration/phase-3.5）与 SENKIRO 3D 并行线（P3.5-3D-W0..W4，integration/phase-3.5-3d，总控 Gemini 4 Neon）双线推进；3D 线已合入 5/13（Wave 0 全波 + W1-S1 + W1-S3），正推进 W1-S2 M2/M3、W1-S4 与 W2-S3 第一段。",
   "overall_progress": null,
   "milestones": [
     {
@@ -317,7 +317,7 @@
       "id": "p35_3d_parallel",
       "title": "Phase 3.5 SENKIRO 3D 并行线：新大久保→新宿内环 14 番线垂直切片（W0–W4 共 13 单）",
       "priority": "P1",
-      "result": "独立集成线 integration/phase-3.5-3d（起点 a938370，派单 417f158），总控 Gemini 4 Neon；Wave 0 三树已建并放行，详见 docs/dispatch/phase-3.5/3d/README.md。"
+      "result": "独立集成线 integration/phase-3.5-3d（起点 a938370，最新合入 W1-S3 953d62c），总控 Gemini 4 Neon；已合入 5/13，进行中 3（W1-S2 M2/M3、W1-S4、W2-S3 第一段），详见 docs/dispatch/phase-3.5/3d/README.md。"
     },
     {
       "id": "p35_round2",
@@ -1074,7 +1074,7 @@
     "launch_prompts": "docs/dispatch/phase-3.5/3d/启动词合集.md",
     "board": "docs/dispatch/phase-3.5/3d/BOARD.md",
     "corridor": "新大久保 JY16 → 新宿 JY17（山手线内环 · 14 番线）",
-    "board_updated_at": "2026-12-13T17:38:00+08:00",
+    "board_updated_at": "2026-12-13T18:15:00+08:00",
     "units": [
       {
         "id": "P3.5-3D-W0-S1",
@@ -1150,22 +1150,25 @@
         "wave": "W1",
         "title": "Blender 精模（车辆与客舱）：E235-000 编组与单窗段简化客舱",
         "executor": "Codex GPT-6.3 Astra",
-        "window_state": "in_progress",
+        "window_state": "merged",
+        "head": "387b561",
+        "merge": "953d62c",
         "worktree": "E:/Workteree/SENKIRO/p35-3d-blender-e235",
         "brief": "docs/dispatch/phase-3.5/3d/w1-s3-blender-e235.md",
-        "last_handback": "W0-S3 已合入，裁定写入并建树放行",
-        "next_step": "等回交 READY_FOR_MERGE"
+        "report": "docs/dispatch/reports/p35-3d-blender-e235.md",
+        "last_handback": "合入 953d62c（R1 387b561）；6 件 433 KB、Khronos 0 错 0 警、9/9 单测、16/16 check & build 过",
+        "next_step": "无（已放行 W1-S4 与 W2-S3 第一段）"
       },
       {
         "id": "P3.5-3D-W1-S4",
         "wave": "W1",
         "title": "Blender 精模（重点站场与桥构）：新宿 14 番线雨棚、站牌与大ガード",
         "executor": "Codex GPT-6.3 Astra",
-        "window_state": "waiting",
+        "window_state": "in_progress",
         "worktree": "E:/Workteree/SENKIRO/p35-3d-blender-station",
         "brief": "docs/dispatch/phase-3.5/3d/w1-s4-blender-station.md",
-        "last_handback": "W0-S2/S3 裁定已写入（14 番线禁摆屏蔽门）",
-        "next_step": "等 W1-S3 合入包骨架后建树放行"
+        "last_handback": "W1-S3 已合入，裁定写入并建树放行（14 番线禁摆屏蔽门）",
+        "next_step": "开窗粘贴启动词，等回交 READY_FOR_MERGE"
       },
       {
         "id": "P3.5-3D-W2-S1",
@@ -1175,8 +1178,8 @@
         "window_state": "waiting",
         "worktree": "E:/Workteree/SENKIRO/p35-3d-model-rail",
         "brief": "docs/dispatch/phase-3.5/3d/w2-s1-model-rail.md",
-        "last_handback": "派单已定稿",
-        "next_step": "等 W1-S1/S4 合入后建树放行"
+        "last_handback": "派单已定稿；W1-S1 已合入",
+        "next_step": "等 W1-S4 合入后建树放行"
       },
       {
         "id": "P3.5-3D-W2-S2",
@@ -1186,19 +1189,19 @@
         "window_state": "waiting",
         "worktree": "E:/Workteree/SENKIRO/p35-3d-model-city",
         "brief": "docs/dispatch/phase-3.5/3d/w2-s2-model-city.md",
-        "last_handback": "派单已定稿",
-        "next_step": "等 W1-S1/S2 合入后建树放行"
+        "last_handback": "派单已定稿；W1-S1 已合入",
+        "next_step": "等 W1-S2 合入后建树放行"
       },
       {
         "id": "P3.5-3D-W2-S3",
         "wave": "W2",
         "title": "WebGL2 列车场景引擎、四时段光照与流式调度",
         "executor": "Gemini 4 Neon",
-        "window_state": "waiting",
+        "window_state": "in_progress",
         "worktree": "E:/Workteree/SENKIRO/p35-3d-scene-engine",
         "brief": "docs/dispatch/phase-3.5/3d/w2-s3-scene-engine.md",
-        "last_handback": "派单已定稿",
-        "next_step": "等 W1-S1/S3 合入后建树放行"
+        "last_handback": "W1-S1/S3 已合入，建树第一段并行放行",
+        "next_step": "开窗粘贴启动词，等回交"
       },
       {
         "id": "P3.5-3D-W3-S1",

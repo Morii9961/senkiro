@@ -2,7 +2,7 @@
 
 | 正式单号 | 波次 | 执行模型 | 工作树 / 分支 | 放行前提 |
 |---|---|---|---|---|
-| `P3.5-3D-W2-S3` | Wave 2（核心渲染引擎） | **Gemini 4 Neon** | `E:\Workteree\SENKIRO\p35-3d-scene-engine` / `feat/p35-3d-scene-engine` | 等 `W1-S1`、`W1-S3` 合入后可先用灰模开工，`W2-S1`/`W2-S2` 合入后完成总装 |
+| `P3.5-3D-W2-S3` | Wave 2（核心渲染引擎） | **Gemini 4 Neon** | `E:\Workteree\SENKIRO\p35-3d-scene-engine` / `feat/p35-3d-scene-engine` | **已放行 · 第一段并行开工（2026-12-13，`W1-S1` `176b280` + `W1-S3` `953d62c` 已合入，工作树已建）** |
 
 **来由**　[技术预研](technical-research.md) §3.1、§3.3.7、§4、§6、§10.2–§10.3 规划了一套独立懒加载的 Three.js `0.187.0` WebGL2 列车场景运行时。它必须将流式解码放在独立 Worker（绝不与关西 Route Worker 竞争）、实现四时段真实日轨与蓝调光比、支撑「前望 + 固定侧窗简化客舱 + 站台侧」三机位无缝切换、并在丢上下文/缺扩展/退场时完整释放全部 GPU 资源。
 
@@ -31,12 +31,23 @@
 - 根目录 `pnpm check`、`pnpm --filter @senkiro/rail-3d-scene test`、`pnpm build` 退出 0。
 - 单测覆盖：请求世代丢弃、10 次 mount/dispose 资源清零计数、四时段太阳高度/方位数值核对、切机位时钟连续性、缺失 WebGL2/资源 404 降级回退。
 
-## 独立窗口启动词（待 W1-S1/S3 合入后由主控更新基线并放行）
+## Wave 0 + W1-S1 / W1-S3 裁定细项（总控 2026-12-13 冻结）
+
+1. **两段式并行推进**：本轮（第一段）基于已合入的 `@senkiro/rail-3d-core`（`176b280`）与 `@senkiro/rail-3d-assets` E235 套件（`953d62c`），完整落地 **M1**（独立解码 Worker + 前向视锥/速度/制动区流送调度 + 请求世代号丢弃 + 10 次 mount/dispose 零泄漏 GPU 回收 + WebGL2 能力检测/上下文丢失优雅回退）、**M2**（`2026-10-15` 新宿四时段天文日轨、AgX 线性 PBR、PMREM IBL、近阴影、高度编码街灯照地防串光、入棚曝光钳位 `[0.88, 1.38]`、三档画质）以及 **M3 核心**（E235 11 节实车装配 + 单窗段客舱按需加载 + 三机位与 `K0` 状态机 + 确定性测试注入钩子 + 面向 `W2-S1`/`W2-S2` 的可插拔程序化铁路/街区装配接口与灰模占位夹具）；`W2-S1`/`W2-S2` 合入后再无缝接实景模块完成终装。
+2. **严守 E235 R1 资产装配契约（`packages/rail-3d-assets/src/manifests/e235.ts`）**：
+   - 单车原点在车钩中点轨顶（`+X` 前、`+Y` 上、`+Z` 右），内环 11→1 编组，1 号车绕 Y 轴旋转 `π` 且门侧跟随换向；
+   - 10 号车须取中间车 `scenes[1]` 的 `side_car10` 替换默认 `side_standard`，且 LOD0 两侧 D1 四扇门闭合位各减 `0.69 m`；按 `e235Formation` 控制 3/6/9 号车 `pantograph_main`、6 号车 `pantograph_reserve` 与首尾头尾灯；
+   - 车门平移严格按 `父坐标 position.x + extras.slideX * openRatio` 且默认受 `doorSyncAllowed === false`（`D3D-1`）闸控；
+   - 切入 `side_window` 时按需挂载单份 `e235-cabin-bay.glb`，隐藏宿主 `mat_e235_glass_ext`，对 `cabin_glass_inner_L/R`（`mat_cabin_glass_inner`, `opacity: 0.14`）设置 `depthWrite: false`、`depthTest: true`、`renderOrder: 10`，提供左右窗单键切换（默认左窗/新宿 14 番线站台侧）；
+   - WebGL2 侧对重复材质与部件做好合批/实例化，使全通道默认档满足 `draw calls ≤ 400`、`可见三角形 ≤ 100 万`。
+3. **锁文件与依赖规约**：新建 `packages/rail-3d-scene/package.json` 复用锁文件既有依赖版本（`three@0.187.0`、`@senkiro/contracts`、`@senkiro/rail-3d-core`、`@senkiro/rail-3d-assets`），不新增外部 npm 包、**不要改动根 `pnpm-lock.yaml`**（由主控在集成合入时统一刷新并复跑冻结安装）。
+
+## 独立窗口启动词（总控定稿 · 2026-12-13 第一段并行放行）
 
 ```text
-你负责 SENKIRO Phase 3.5 3D 并行线核心引擎任务 P3.5-3D-W2-S3「WebGL2 列车场景引擎、四时段光照与流式调度」，执行模型 Gemini 4 Neon。在 E:\Workteree\SENKIRO\p35-3d-scene-engine 打开独立窗口，分支 feat/p35-3d-scene-engine。请用简体中文。先核对路径、分支、HEAD 与干净状态，再 pnpm install --frozen-lockfile。严禁在 E:\SENKIRO 或 E:\SENKIRO\worktrees\integration-phase-3.5 中写入。本线集成目标为 integration/phase-3.5-3d。
-先读集成树 E:\SENKIRO\worktrees\integration-phase-3.5-3d 下 docs/dispatch/phase-3.5/3d/w2-s3-scene-engine.md、README.md、technical-research.md（§3.1、§3.3.7、§4、§6、§10.2–§10.3）、docs/3d-research/visual-lighting-camera-spec.md 与 docs/dispatch/HANDOFF_PROTOCOL.md。
-按 M1/M2/M3 推进，只改 ownedPaths 内文件；生产后端锁定 Three 0.187.0 WebGL2，解码 Worker 彻底独立于 Route Worker，绝不做自由飞行或驾驶操作，门联动严守 doorSyncAllowed 闸控。每完成一里程碑绿灯 commit。
+你负责 SENKIRO Phase 3.5 3D 并行线核心引擎任务 P3.5-3D-W2-S3「WebGL2 列车场景引擎、四时段光照与流式调度」，执行模型 Gemini 4 Neon。在 E:\Workteree\SENKIRO\p35-3d-scene-engine 打开独立窗口，分支 feat/p35-3d-scene-engine。请用简体中文。先核对路径、分支、HEAD 与干净状态，记录开工基线，再 pnpm install --frozen-lockfile。若目录不存在，执行 git -C "E:\SENKIRO\worktrees\integration-phase-3.5-3d" worktree add "E:\Workteree\SENKIRO\p35-3d-scene-engine" feat/p35-3d-scene-engine 自行挂出。严禁在 E:\SENKIRO（main 检出）或 E:\SENKIRO\worktrees\integration-phase-3.5（功能线集成树）中写入，也不得修改 apps/web/src/workers/route.worker.ts 或 @senkiro/station-3d。本线集成目标为 integration/phase-3.5-3d。
+先读集成树 E:\SENKIRO\worktrees\integration-phase-3.5-3d 下 docs/dispatch/phase-3.5/3d/w2-s3-scene-engine.md 全文（含「Wave 0 + W1-S1 / W1-S3 裁定细项」）、README.md、technical-research.md（§3.1、§3.3.7、§4、§6、§10.2–§10.3）、docs/3d-research/visual-lighting-camera-spec.md、packages/rail-3d-core/src/index.ts、packages/rail-3d-assets/src/manifests/e235.ts 与 docs/dispatch/HANDOFF_PROTOCOL.md。
+按 M1/M2/M3（第一段：消费真实 @senkiro/rail-3d-core 与 E235 精模，为尚未合入的 W2-S1/W2-S2 铁路与街区模块预留清晰适配器与灰模夹具）推进，只改 ownedPaths 内文件；生产后端锁定 Three 0.187.0 WebGL2（复用锁文件既有依赖，不改根 pnpm-lock.yaml），解码 Worker 彻底独立于 Route Worker，绝不做自由飞行或驾驶操作，门联动严守 doorSyncAllowed 闸控，切客舱时隐藏 mat_e235_glass_ext 并对 cabin_glass_inner_* 设 depthWrite: false / renderOrder: 10，曝光钳位 [0.88, 1.38]。每完成一里程碑跑本包单测并在绿灯下 commit。
 署名：每笔提交正文后空一行，只加 Co-authored-by: gemini-code-assist[bot] <176961590+gemini-code-assist[bot]@users.noreply.github.com>，不加其他执行者的行；每次提交后用 git log -1 --format=%(trailers) 核对。
-五小时额度近 95% 时写 PAUSED_QUOTA。完成后提交 docs/dispatch/reports/p35-3d-scene-engine.md，标注 P3.5-3D-W2-S3，回交 READY_FOR_MERGE、完整 HEAD、命令及退出码。合并和推送由主控 P3.5-3D-Coord 负责。
+五小时额度近 95% 时停在干净提交点并写 PAUSED_QUOTA。完成后跑根目录 pnpm check、pnpm --filter @senkiro/rail-3d-scene test 与 pnpm build，提交 docs/dispatch/reports/p35-3d-scene-engine.md，标题及回执标注 P3.5-3D-W2-S3，回交 READY_FOR_MERGE（或第一段检查点）、完整 HEAD、命令及退出码。合并和推送由主控 P3.5-3D-Coord 负责。
 ```

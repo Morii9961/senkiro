@@ -239,6 +239,8 @@ importers:
         specifier: ^0.45.4
         version: 0.45.4
 
+  packages/rail-3d-assets: {}
+
   packages/rail-3d-core:
     dependencies:
       '@senkiro/contracts':
