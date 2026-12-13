@@ -282,6 +282,25 @@ importers:
         specifier: ^24.19.4
         version: 24.19.4
 
+  packages/rail-3d-scene:
+    dependencies:
+      '@senkiro/contracts':
+        specifier: workspace:*
+        version: link:../contracts
+      '@senkiro/rail-3d-assets':
+        specifier: workspace:*
+        version: link:../rail-3d-assets
+      '@senkiro/rail-3d-core':
+        specifier: workspace:*
+        version: link:../rail-3d-core
+      three:
+        specifier: 0.187.0
+        version: 0.187.0
+    devDependencies:
+      '@types/three':
+        specifier: 0.187.0
+        version: 0.187.0
+
   packages/rolling-stock:
     dependencies:
       '@senkiro/contracts':

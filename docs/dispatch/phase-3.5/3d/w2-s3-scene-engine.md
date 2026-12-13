@@ -2,7 +2,7 @@
 
 | 正式单号 | 波次 | 执行模型 | 工作树 / 分支 | 放行前提 |
 |---|---|---|---|---|
-| `P3.5-3D-W2-S3` | Wave 2（核心渲染引擎） | **Gemini 4 Neon** | `E:\Workteree\SENKIRO\p35-3d-scene-engine` / `feat/p35-3d-scene-engine` | **已放行 · 第一段并行开工（2026-12-13，`W1-S1` `176b280` + `W1-S3` `953d62c` 已合入，工作树已建）** |
+| `P3.5-3D-W2-S3` | Wave 2（核心渲染引擎） | **Gemini 4 Neon** | `E:\Workteree\SENKIRO\p35-3d-scene-engine` / `feat/p35-3d-scene-engine` | **第一段已合入 `8a167ef`（候选 `40e09a5`）；待 `W2-S1`/`W2-S2` 合入后接实景总装** |
 
 **来由**　[技术预研](technical-research.md) §3.1、§3.3.7、§4、§6、§10.2–§10.3 规划了一套独立懒加载的 Three.js `0.187.0` WebGL2 列车场景运行时。它必须将流式解码放在独立 Worker（绝不与关西 Route Worker 竞争）、实现四时段真实日轨与蓝调光比、支撑「前望 + 固定侧窗简化客舱 + 站台侧」三机位无缝切换、并在丢上下文/缺扩展/退场时完整释放全部 GPU 资源。
 
@@ -51,3 +51,10 @@
 署名：每笔提交正文后空一行，只加 Co-authored-by: gemini-code-assist[bot] <176961590+gemini-code-assist[bot]@users.noreply.github.com>，不加其他执行者的行；每次提交后用 git log -1 --format=%(trailers) 核对。
 五小时额度近 95% 时停在干净提交点并写 PAUSED_QUOTA。完成后跑根目录 pnpm check、pnpm --filter @senkiro/rail-3d-scene test 与 pnpm build，提交 docs/dispatch/reports/p35-3d-scene-engine.md，标题及回执标注 P3.5-3D-W2-S3，回交 READY_FOR_MERGE（或第一段检查点）、完整 HEAD、命令及退出码。合并和推送由主控 P3.5-3D-Coord 负责。
 ```
+
+## 第一段验收与合入记录（总控 2026-12-13）
+
+- **合入提交**：`8a167efcf773efdfd832d58727f6386a2f161c6d`（纯 `--no-ff`，零多余 trailer），第一段候选 `HEAD`：`40e09a51f31291e04e44d508d799db5653410ab3`，基线 `a445b72511a1dbaaeec1f38354e28e4265fe6a42`。
+- **合规核验**：全部 4 笔提交（M1 `4697cb2` / M2 `44917bd` / M3 `6f9109a` / Report `40e09a5`）均仅含 `Co-authored-by: gemini-code-assist[bot] <176961590+gemini-code-assist[bot]@users.noreply.github.com>`；26 个新增文件 100% 落于 `ownedPaths`，未改动根 `pnpm-lock.yaml`、`apps/web/src/workers/route.worker.ts` 或 `@senkiro/station-3d`，零新增外部 npm 依赖。
+- **集成线独立复跑**：主控刷新根 `pnpm-lock.yaml`（20 workspace projects，0 downloads）后实测 `pnpm install --frozen-lockfile --ignore-scripts`（0）、`pnpm check`（19/19，0）、`pnpm --filter @senkiro/rail-3d-scene test`（3 文件 14/14，0）、`pnpm --filter @senkiro/rail-3d-core test`（24/24，0）、`pnpm --filter @senkiro/rail-3d-assets test`（9/9，0）、`pnpm build`（19/19，0，`@senkiro/web` 入口 `191.05 KiB gzip` < 200 KiB）。
+- **第二段终装前提**：保留原工作树 `E:\Workteree\SENKIRO\p35-3d-scene-engine` 待命；待 `W2-S1` 与 `W2-S2` 全部合入 `integration/phase-3.5-3d` 后，再下发第二段续做词把实景铁路/街区适配器接入默认装配并补齐联调单测，完成本单闭环。
