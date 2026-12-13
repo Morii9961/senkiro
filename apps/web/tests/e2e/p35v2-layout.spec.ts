@@ -139,13 +139,23 @@ test.describe('every module: half beside the map, full as a page (1440×900)', (
     expect(paneParam(page)).toBeNull();
     await expect(page.locator('[data-map-mount]')).toHaveCount(0);
 
+    // Journey tabs keep the pane the user is in, so the map is not mounted and unmounted on
+    // every tab; coming back to the footprint opens it full again (D5).
+    await page.locator('[data-journey-tab="museum"]').click();
+    await expect.poll(() => new URL(page.url()).searchParams.get('view')).toBe('museum');
+    await expectPane(page, 'full', 'page');
+    await expect(page.locator('[data-map-mount]')).toHaveCount(0);
+    await page.locator('[data-journey-tab="footprint"]').click();
+    await expectPane(page, 'full', 'page');
+    expect(paneParam(page)).toBeNull();
+
     await page.locator('[data-pane-toggle="half"]').click();
     await expectPane(page, 'half', 'map');
     expect(paneParam(page)).toBe('half');
     const box = await drawer(page).boundingBox();
     expect(Math.round(box?.width ?? 0)).toBe(760);
 
-    // Another Journey tab keeps the chosen pane; another module starts from its own default.
+    // The chosen half pane stays on another tab; another module starts from its own default.
     await page.locator('[data-journey-tab="museum"]').click();
     await expect.poll(() => new URL(page.url()).searchParams.get('view')).toBe('museum');
     await expectPane(page, 'half', 'map');

@@ -19,7 +19,7 @@
 ## 2026-12-12 · P3.5-W4-S1 半屏 / 全屏两种窗格（取代 P3.5-R3 条目中“Route / Journey / Profile 一律整页”的部分）
 
 - **决定**：
-  - 每个模块都有半屏与全屏两种窗格，写进 URL 参数 `pane=half|full`（只在 web 层，不进共享契约）。默认值按裁定 D5：Atlas、Route、Journey、Profile 半屏，足迹大地图全屏。经 Dock 换模块时丢弃 `pane`，Journey 页签之间沿用。
+  - 每个模块都有半屏与全屏两种窗格，写进 URL 参数 `pane=half|full`（只在 web 层，不进共享契约）。默认值按裁定 D5：Atlas、Route、Journey、Profile 半屏，足迹大地图全屏。经 Dock 换模块时丢弃 `pane`；Journey 页签之间沿用当前所在的窗格，进入足迹时按其默认打开全屏。这样换页签不会反复挂载、卸载主地图（WebKit 手机实测反复挂载会触发 ResizeObserver 循环报错）。
   - 半屏：地图在后可见可操作，Route、Journey 的整根展签柱加宽到 Gemini 的 `--sk-column-wide`（1440 下 760px），Atlas、Profile 为 400px；手机上是地图上的底部抽屉。
   - 全屏：Route、Journey、Profile 为原整页（主图卸载）；Atlas 为方案 A，地图铺满、展签柱收起（`--sk-dock-width: 0px`），柱外侧按钮可再展开，每次进入都从收起开始。
   - 切换按钮放在抽屉头部行关闭按钮左侧，或整页页头右上角；文字写去向。

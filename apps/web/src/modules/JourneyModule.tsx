@@ -1,7 +1,7 @@
 import { Link } from '@tanstack/react-router';
 import { lazy, Suspense } from 'react';
 import { useAppSearch, useMessages } from '../app/hooks.ts';
-import { type JourneyView, parseWebSearch } from '../app/search.ts';
+import { applySearchPatch, type JourneyView, parseWebSearch } from '../app/search.ts';
 import { JOURNEY_WEB } from '../i18n/journey-web.ts';
 import { SlotBoundary, useShellSlots } from '../slots/slots.tsx';
 import styles from './modules.module.css';
@@ -44,7 +44,9 @@ export function JourneyModule() {
               <li key={tab.key}>
                 <Link
                   to="/"
-                  search={(prev) => parseWebSearch({ ...prev, view: tab.view, vehicle: undefined })}
+                  search={(prev) =>
+                    applySearchPatch(parseWebSearch(prev), { view: tab.view, vehicle: undefined })
+                  }
                   className={styles.tab}
                   data-journey-tab={tab.view ?? 'log'}
                   aria-current={current === tab.view ? 'page' : undefined}

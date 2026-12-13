@@ -108,10 +108,17 @@ export type SearchPatch = { [K in keyof WebSearchParams]?: WebSearchParams[K] | 
 
 export function applySearchPatch(prev: WebSearchParams, patch: SearchPatch): WebSearchParams {
   const next: SearchPatch = { ...prev, ...patch };
-  // Like the dock's module links, moving to another module opens it in its own default
-  // pane unless the patch chooses one.
-  if (patch.module !== undefined && patch.module !== prev.module && !('pane' in patch)) {
-    next.pane = undefined;
+  if (!('pane' in patch)) {
+    if (patch.module !== undefined && patch.module !== prev.module) {
+      // Like the dock's module links, another module opens in its own default pane.
+      next.pane = undefined;
+    } else if (prev.module === 'journey' && 'view' in patch && patch.view !== prev.view) {
+      // Between Journey views the user stays in the pane they are in, so a tab change does
+      // not mount or unmount the map. Arriving at the footprint big map opens it full (D5).
+      const kept = paneOf(prev);
+      const target = paneOf(parseWebSearch({ ...next, pane: undefined }));
+      next.pane = patch.view === 'footprint' || kept === target ? undefined : kept;
+    }
   }
   return parseWebSearch(next);
 }

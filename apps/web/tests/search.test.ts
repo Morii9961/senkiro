@@ -102,4 +102,20 @@ describe('pane (P3.5-W4-S1)', () => {
     const journeyFull = url('?module=journey&pane=full');
     expect(applySearchPatch(journeyFull, { view: 'museum' }).pane).toBe('full');
   });
+
+  it('keeps the current pane across Journey views, opening the footprint full (D5)', () => {
+    const footprint = url('?module=journey&view=footprint');
+    const record = applySearchPatch(footprint, { view: 'record' });
+    expect(record.pane).toBe('full');
+    expect(paneOf(record)).toBe('full');
+    const log = url('?module=journey');
+    expect(applySearchPatch(log, { view: 'museum' }).pane).toBeUndefined();
+    const intoFootprint = applySearchPatch(url('?module=journey&pane=half'), {
+      view: 'footprint',
+    });
+    expect(intoFootprint.pane).toBeUndefined();
+    expect(paneOf(intoFootprint)).toBe('full');
+    const footprintHalf = url('?module=journey&view=footprint&pane=half');
+    expect(paneOf(applySearchPatch(footprintHalf, { view: 'museum' }))).toBe('half');
+  });
 });
