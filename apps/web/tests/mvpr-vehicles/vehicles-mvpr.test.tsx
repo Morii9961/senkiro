@@ -90,7 +90,7 @@ describe('P3.5-W1-S5 S4 Vehicle gallery preview, attribution, focus and service 
     expect(assignSpy).not.toHaveBeenCalled();
   });
 
-  it('renders licensed Wikimedia Commons photo, attribution, distinct model caption and 6-row identification table for all 6 featured series', async () => {
+  it('renders licensed Wikimedia Commons photo, attribution and distinct model caption without the identification table for all 6 featured series', async () => {
     const store = new MemoryJourneyStoreFixture(kansaiTrackGraph);
     const snapRes = await store.readJourney(createTestQuery());
     if (!snapRes.ok) {
@@ -144,9 +144,9 @@ describe('P3.5-W1-S5 S4 Vehicle gallery preview, attribution, focus and service 
         /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/,
       );
 
-      // Six-row identification table
-      const idTable = document.querySelector('[data-identification-table]');
-      expect(idTable?.querySelectorAll('[data-feature-key]')).toHaveLength(6);
+      expect(detail?.querySelector('[data-identification-table]')).toBeNull();
+      expect(detail?.querySelector('[data-feature-key]')).toBeNull();
+      expect(detail?.textContent).not.toContain('外观判别特征表');
 
       if (seriesId === 'sk:vehicle:jp:jr-west-223' || seriesId === 'sk:vehicle:jp:jr-west-225') {
         expect(document.querySelector('[data-contrast-223-225]')).not.toBeNull();

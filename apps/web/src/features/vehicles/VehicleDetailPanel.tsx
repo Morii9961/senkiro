@@ -7,11 +7,7 @@ import {
   type SkId,
   type TrackGraph,
 } from '@senkiro/contracts';
-import {
-  getSeriesIdentification,
-  getVehiclePhotos,
-  JR_223_225_CONTRAST,
-} from '@senkiro/rolling-stock/catalog';
+import { getVehiclePhotos, JR_223_225_CONTRAST } from '@senkiro/rolling-stock/catalog';
 import { LineBadge, UnknownValue } from '@senkiro/ui-kit';
 import { useEffect, useState } from 'react';
 import type { VehicleCatalogItem, VehicleStageComponent } from './types.ts';
@@ -88,7 +84,6 @@ export function VehicleDetailPanel({
   const displayName = resolveLocalizedName(series.names, lang).text;
   const nickname = series.nickname ? resolveLocalizedName(series.nickname, lang).text : null;
   const photos = getVehiclePhotos(series.id);
-  const identification = getSeriesIdentification(series.id);
   const showContrast =
     series.id === 'sk:vehicle:jp:jr-west-223' || series.id === 'sk:vehicle:jp:jr-west-225';
 
@@ -294,46 +289,21 @@ export function VehicleDetailPanel({
         )}
       </section>
 
-      {/* Six-row identification cue table */}
-      {identification ? (
-        <section className={styles.infoBlock} data-identification-table="">
-          <h4 className={styles.sectionHeading}>{m.identificationTitle}</h4>
-          <ul className={styles.identificationList}>
-            {identification.features.map((feat) => (
-              <li key={feat.key} className={styles.identificationRow} data-feature-key={feat.key}>
-                <div className={styles.identificationTop}>
-                  <strong>{m.featureKeys[feat.key]}</strong>
-                  <span className={styles.coverageBadge} data-coverage={feat.model}>
-                    {m.coverageLabels[feat.model]}
-                  </span>
-                </div>
-                <p className={styles.identificationObs}>
-                  {resolveLocalizedName(feat.observed, lang).text}
-                </p>
-                <span className={styles.identificationBasis}>
-                  {m.basisLabel}: <code>{feat.basis}</code>
-                </span>
-              </li>
-            ))}
-          </ul>
-
-          {showContrast ? (
-            <div className={styles.contrastBox} data-contrast-223-225="">
-              <h5 className={styles.contrastHeading}>{m.contrast223225Title}</h5>
-              <div className={styles.contrastGrid}>
-                <span className={styles.contrastHead}>{m.contrastFeatureLabel}</span>
-                <span className={styles.contrastHead}>{m.contrast223Label}</span>
-                <span className={styles.contrastHead}>{m.contrast225Label}</span>
-                {JR_223_225_CONTRAST.map((row) => (
-                  <div key={row.key} className={styles.contrastRow}>
-                    <span className={styles.contrastKey}>{m.featureKeys[row.key]}</span>
-                    <span>{resolveLocalizedName(row.jr223, lang).text}</span>
-                    <span>{resolveLocalizedName(row.jr225, lang).text}</span>
-                  </div>
-                ))}
+      {showContrast ? (
+        <section className={styles.contrastBox} data-contrast-223-225="">
+          <h4 className={styles.contrastHeading}>{m.contrast223225Title}</h4>
+          <div className={styles.contrastGrid}>
+            <span className={styles.contrastHead}>{m.contrastFeatureLabel}</span>
+            <span className={styles.contrastHead}>{m.contrast223Label}</span>
+            <span className={styles.contrastHead}>{m.contrast225Label}</span>
+            {JR_223_225_CONTRAST.map((row) => (
+              <div key={row.key} className={styles.contrastRow}>
+                <span className={styles.contrastKey}>{m.featureKeys[row.key]}</span>
+                <span>{resolveLocalizedName(row.jr223, lang).text}</span>
+                <span>{resolveLocalizedName(row.jr225, lang).text}</span>
               </div>
-            </div>
-          ) : null}
+            ))}
+          </div>
         </section>
       ) : null}
 

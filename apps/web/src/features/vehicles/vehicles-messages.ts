@@ -1,8 +1,5 @@
 import type { Locale } from '@senkiro/contracts';
-import type {
-  IdentificationCoverage,
-  IdentificationFeatureKey,
-} from '@senkiro/rolling-stock/catalog';
+import type { IdentificationFeatureKey } from '@senkiro/rolling-stock/catalog';
 
 export interface VehiclesStrings {
   readonly heading: string;
@@ -47,10 +44,7 @@ export interface VehiclesStrings {
   readonly photoDateLabel: string;
   readonly photoModificationLabel: string;
   readonly photoViewFilePage: string;
-  readonly identificationTitle: string;
   readonly featureKeys: Readonly<Record<IdentificationFeatureKey, string>>;
-  readonly coverageLabels: Readonly<Record<IdentificationCoverage, string>>;
-  readonly basisLabel: string;
   readonly contrast223225Title: string;
   readonly contrastFeatureLabel: string;
   readonly contrast223Label: string;
@@ -115,7 +109,6 @@ export const VEHICLES_MESSAGES: Readonly<Record<Locale, VehiclesStrings>> = {
     photoDateLabel: '拍摄 / 上传日期',
     photoModificationLabel: '修改说明',
     photoViewFilePage: 'Commons 文件页',
-    identificationTitle: '外观判别特征表',
     featureKeys: {
       nose: '车头与鼻型',
       cabWindows: '驾驶室前窗',
@@ -124,12 +117,6 @@ export const VEHICLES_MESSAGES: Readonly<Record<Locale, VehiclesStrings>> = {
       doorsWindows: '门数与侧窗',
       proportion: '车身比例',
     },
-    coverageLabels: {
-      modeled: '模型已表现',
-      approximate: '近似示意',
-      'not-modeled': '未建模（如商标）',
-    },
-    basisLabel: '依据',
     contrast223225Title: '223 系 vs 225 系快速辨认要点',
     contrastFeatureLabel: '对比项',
     contrast223Label: 'JR 223 系',
@@ -194,7 +181,6 @@ export const VEHICLES_MESSAGES: Readonly<Record<Locale, VehiclesStrings>> = {
     photoDateLabel: '撮影 / 公開日',
     photoModificationLabel: '改変の有無',
     photoViewFilePage: 'Commons ファイルページ',
-    identificationTitle: '外観判別ポイント表',
     featureKeys: {
       nose: '先頭形状',
       cabWindows: '運転台前面窓',
@@ -203,12 +189,6 @@ export const VEHICLES_MESSAGES: Readonly<Record<Locale, VehiclesStrings>> = {
       doorsWindows: '扉数・側窓',
       proportion: '車体比率',
     },
-    coverageLabels: {
-      modeled: 'モデル表現あり',
-      approximate: '近似表現',
-      'not-modeled': '未表現（商標等）',
-    },
-    basisLabel: '根拠',
     contrast223225Title: '223系と225系の見分け方',
     contrastFeatureLabel: '比較項目',
     contrast223Label: 'JR 223系',
@@ -273,7 +253,6 @@ export const VEHICLES_MESSAGES: Readonly<Record<Locale, VehiclesStrings>> = {
     photoDateLabel: 'Taken / uploaded',
     photoModificationLabel: 'Modifications',
     photoViewFilePage: 'Commons file page',
-    identificationTitle: 'Visual Identification Table',
     featureKeys: {
       nose: 'Nose & front profile',
       cabWindows: 'Cab windscreen',
@@ -282,12 +261,6 @@ export const VEHICLES_MESSAGES: Readonly<Record<Locale, VehiclesStrings>> = {
       doorsWindows: 'Doors & side windows',
       proportion: 'Proportions',
     },
-    coverageLabels: {
-      modeled: 'Modeled',
-      approximate: 'Approximate',
-      'not-modeled': 'Not modeled (trademark)',
-    },
-    basisLabel: 'Basis',
     contrast223225Title: '223 vs 225 Quick Visual Contrast',
     contrastFeatureLabel: 'Cue',
     contrast223Label: 'JR 223',
