@@ -70,7 +70,7 @@ export const FOOTPRINT_PALETTES: Readonly<Record<AppTheme, FootprintPalette>> = 
     road: '#dfd9ce',
     frame: '#9f9b8d',
     uncollected: '#d9d5ca',
-    nationalRail: '#b8b4a8',
+    nationalRail: '#a29e92',
   },
   dark: {
     canvas: '#101216',
@@ -84,7 +84,7 @@ export const FOOTPRINT_PALETTES: Readonly<Record<AppTheme, FootprintPalette>> = 
     road: '#262d37',
     frame: '#4e5562',
     uncollected: '#1a1e25',
-    nationalRail: '#3b424e',
+    nationalRail: '#5a6474',
   },
 };
 
@@ -156,6 +156,9 @@ export function buildFootprintRailGeoJson(
   return { type: 'FeatureCollection', features };
 }
 
+/** Full-width brackets drawn half-width on the map (TinySDF clips `（`, as in atlas-style). */
+const mapLabel = (text: string): string => text.replace('（', ' (').replace('）', ')');
+
 /** Where each region's name sits at low zoom: inside a central prefecture of the region. */
 const REGION_LABEL_PREFECTURE: Readonly<Record<JapanRegionId, string>> = {
   hokkaido: '01',
@@ -181,7 +184,10 @@ export function buildFootprintLabelGeoJson(
     features: [
       ...JAPAN_REGIONS.map((region) => ({
         type: 'Feature' as const,
-        properties: { name: resolveLocalizedName(region.names, lang).text, level: 'region' },
+        properties: {
+          name: mapLabel(resolveLocalizedName(region.names, lang).text),
+          level: 'region',
+        },
         geometry: {
           type: 'Point' as const,
           coordinates: point(REGION_LABEL_PREFECTURE[region.id]),
@@ -269,9 +275,10 @@ function nationalLayers(
         'line-color': palette.frame,
         'line-width': byZoom([
           [4, 0.4],
-          [9, 1],
+          [9, 0.9],
         ]),
-        'line-opacity': 0.6,
+        'line-dasharray': [3, 2],
+        'line-opacity': 0.55,
       },
     },
     {
@@ -401,6 +408,7 @@ export function buildFootprintStyle(options: FootprintStyleOptions): StyleSpecif
         'text-font': FOOTPRINT_FONT_STACK,
         'text-size': ['match', ['get', 'level'], 'region', 14, 12],
         'text-letter-spacing': 0.1,
+        'text-max-width': 20,
         'text-optional': true,
         'text-allow-overlap': false,
       },
