@@ -97,6 +97,38 @@ test('the map draws the official Kintetsu symbol on its line labels', async ({ p
     .toBeGreaterThan(0);
 });
 
+test('round Commons symbols (Tokyo Metro) are drawn on Kanto line labels', async ({ page }) => {
+  await page.goto('/?lang=zh-CN&region=kanto');
+  await mapReady(page);
+  await jumpToIdle(page, [139.7005, 35.6905], 13.5);
+  await expect
+    .poll(
+      () =>
+        page.evaluate(() => {
+          const map = Reflect.get(globalThis, '__SENKIRO_ATLAS_MAP__') as MaplibreMap;
+          const ids = (map.listImages() as string[]).filter((id) =>
+            id.startsWith('sk-sym:commons/tokyo-metro/'),
+          );
+          let drawn = 0;
+          for (const id of ids) {
+            const data = map.getImage(id)?.data.data ?? new Uint8Array();
+            let opaque = 0;
+            for (let i = 3; i < data.length; i += 4) {
+              if ((data[i] ?? 0) > 0) {
+                opaque += 1;
+              }
+            }
+            if (opaque > 100) {
+              drawn += 1;
+            }
+          }
+          return drawn;
+        }),
+      { timeout: 15_000 },
+    )
+    .toBeGreaterThan(0);
+});
+
 test('a station with a verified number shows the official symbol beside its title', async ({
   page,
 }) => {
@@ -132,15 +164,36 @@ test('a station with a verified number shows the official symbol beside its titl
   }
 });
 
-test('no badge without a verified number, and fallback symbols show no "?"', async ({ page }) => {
+test('no badge without a verified number; Commons symbols and fallbacks show no "?"', async ({
+  page,
+}) => {
   await page.goto(`/?lang=zh-CN&station=${JR_OSAKA}`);
   const entry = page.locator('[data-atlas-entry="station"]');
   await expect(entry).toBeVisible({ timeout: 45_000 });
   await expect(entry.locator('[data-station-number]')).toHaveCount(0);
-  const symbols = entry.locator('[data-line-link] [data-symbol-source]');
-  await expect(symbols.first()).toBeVisible();
-  for (const symbol of await symbols.all()) {
-    await expect(symbol).toHaveAttribute('data-symbol-source', 'fallback');
+  // JR Kobe Line: the Commons redrawing of the JR West "A" mark, decoded.
+  const kobe = entry
+    .locator(
+      '[data-entry-section="lines"] [data-line-link="sk:line:kansai:jr-west-kobe"] [role="img"]',
+    )
+    .first();
+  await expect(kobe).toHaveAttribute('data-symbol-source', 'official');
+  const mark = kobe.locator('img');
+  await expect(mark).toHaveAttribute(
+    'src',
+    /\/official-symbols\/commons\/jr-west\/jrw-kinki-a\.svg$/,
+  );
+  await expect
+    .poll(() => mark.evaluate((img: HTMLImageElement) => img.naturalWidth))
+    .toBeGreaterThan(0);
+  // The limited-express corridor is a registered fallback: strip and name only.
+  const corridor = entry
+    .locator(
+      '[data-entry-section="lines"] [data-line-link="sk:line:kansai:jr-west-tokaido-express"] [role="img"]',
+    )
+    .first();
+  await expect(corridor).toHaveAttribute('data-symbol-source', 'fallback');
+  for (const symbol of await entry.locator('[data-line-link] [data-symbol-source]').all()) {
     await expect(symbol).not.toContainText('?');
   }
   await expect(entry).not.toContainText('未核实');

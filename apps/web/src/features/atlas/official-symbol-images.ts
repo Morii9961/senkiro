@@ -34,17 +34,40 @@ function blank(): Bitmap {
   };
 }
 
+/**
+ * The file's markup with its root sized to the raster square (in memory only). A file that
+ * gives only `width`/`height` gets the matching `viewBox` first, so it scales instead of
+ * being cropped; one that already has a `viewBox` keeps it.
+ */
+export function sizedSvg(markup: string): string | null {
+  const doc = new DOMParser().parseFromString(markup, 'image/svg+xml');
+  const root = doc.documentElement;
+  if (root.nodeName.toLowerCase() !== 'svg' || doc.querySelector('parsererror') !== null) {
+    return null;
+  }
+  if (!root.hasAttribute('viewBox')) {
+    const width = Number.parseFloat(root.getAttribute('width') ?? '');
+    const height = Number.parseFloat(root.getAttribute('height') ?? '');
+    if (!(width > 0 && height > 0)) {
+      return null;
+    }
+    root.setAttribute('viewBox', `0 0 ${width} ${height}`);
+  }
+  root.setAttribute('width', String(SYMBOL_IMAGE_SIZE));
+  root.setAttribute('height', String(SYMBOL_IMAGE_SIZE));
+  return new XMLSerializer().serializeToString(doc);
+}
+
 async function rasterise(url: string): Promise<Bitmap | null> {
   try {
     const response = await fetch(url);
     if (!response.ok) {
       return null;
     }
-    const svg = await response.text();
-    const sized = svg.replace(
-      /<svg\b/,
-      `<svg width="${SYMBOL_IMAGE_SIZE}" height="${SYMBOL_IMAGE_SIZE}"`,
-    );
+    const sized = sizedSvg(await response.text());
+    if (sized === null) {
+      return null;
+    }
     const blobUrl = URL.createObjectURL(new Blob([sized], { type: 'image/svg+xml' }));
     try {
       const image = new Image(SYMBOL_IMAGE_SIZE, SYMBOL_IMAGE_SIZE);

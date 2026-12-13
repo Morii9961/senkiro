@@ -26,6 +26,7 @@ import {
   buildAtlasStyle,
   lineSymbolIconExpression,
 } from '../src/features/atlas/atlas-style.ts';
+import { sizedSvg } from '../src/features/atlas/official-symbol-images.ts';
 import {
   LINE_SYMBOL_FALLBACKS,
   LINE_SYMBOL_SOURCES,
@@ -542,6 +543,33 @@ describe('P3.5-W4-S2 stage 2 · source table and files', () => {
     const images = officialSymbolImages();
     expect(new Set(images.map((image) => image.id)).size).toBe(images.length);
     expect(images).toContainEqual({ id: 'sk-sym:kintetsu/icon_line_b.svg', url: KINTETSU_B });
+  });
+});
+
+describe('P3.5-W4-S2 stage 2 · map rasterising', () => {
+  it('every symbol file can be sized for the map without being cropped', () => {
+    const files = new Set(Object.values(LINE_SYMBOL_SOURCES).map((row) => row.file));
+    for (const file of files) {
+      const sized = sizedSvg(readFileSync(symbolPath(file), 'utf8'));
+      expect(sized, file).not.toBeNull();
+      const root = new DOMParser().parseFromString(
+        sized as string,
+        'image/svg+xml',
+      ).documentElement;
+      expect(root.getAttribute('width'), file).toBe('44');
+      expect(root.getAttribute('height'), file).toBe('44');
+      expect(root.getAttribute('viewBox'), file).toMatch(/^[\d.\s-]+$/);
+    }
+  });
+
+  it('keeps an existing viewBox and derives one from width/height otherwise', () => {
+    const kept = sizedSvg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"/>');
+    expect(kept).toContain('viewBox="0 0 20 20"');
+    const derived = sizedSvg(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" version="1.1"/>',
+    );
+    expect(derived).toContain('viewBox="0 0 400 400"');
+    expect(sizedSvg('<html/>')).toBeNull();
   });
 });
 
