@@ -2,11 +2,11 @@
   "schema_version": "1.1",
   "project_id": "senkiro.main",
   "project_name": "SENKIRO",
-  "snapshot_at": "2026-12-13T16:00:00+08:00",
+  "snapshot_at": "2026-12-13T16:15:00+08:00",
   "source": {
     "branch": "integration/phase-3.5-3d",
     "base_main_sha": "a1a4eb6",
-    "integration_sha": "f93af36",
+    "integration_sha": "1f9bc19",
     "round_2_integration_sha": "a938370",
     "tests_rerun": true,
     "basis": [
@@ -1074,7 +1074,7 @@
     "launch_prompts": "docs/dispatch/phase-3.5/3d/启动词合集.md",
     "board": "docs/dispatch/phase-3.5/3d/BOARD.md",
     "corridor": "新大久保 JY16 → 新宿 JY17（山手线内环 · 14 番线）",
-    "board_updated_at": "2026-12-13T16:00:00+08:00",
+    "board_updated_at": "2026-12-13T16:15:00+08:00",
     "units": [
       {
         "id": "P3.5-3D-W0-S1",
@@ -1092,11 +1092,14 @@
         "wave": "W0",
         "title": "新大久保→新宿 14 番线方向轨、纵断控制点与站内锚点核查",
         "executor": "Gemini 4 Hydrogen",
-        "window_state": "in_progress",
+        "window_state": "merged",
+        "head": "35ba05f",
+        "merge": "1f9bc19",
         "worktree": "E:/Workteree/SENKIRO/p35-3d-track-research",
         "brief": "docs/dispatch/phase-3.5/3d/w0-s2-track-research.md",
-        "last_handback": "已建树并同步至 4042a8c",
-        "next_step": "等回交 READY_FOR_MERGE"
+        "report": "docs/dispatch/reports/p35-3d-track-research.md",
+        "last_handback": "合入 1f9bc19（35ba05f）；D3D-1 锁定示意进站与禁同步开门",
+        "next_step": "无"
       },
       {
         "id": "P3.5-3D-W0-S3",
@@ -1153,8 +1156,8 @@
         "window_state": "waiting",
         "worktree": "E:/Workteree/SENKIRO/p35-3d-blender-station",
         "brief": "docs/dispatch/phase-3.5/3d/w1-s4-blender-station.md",
-        "last_handback": "派单已定稿",
-        "next_step": "等 W0-S2/S3 合入裁定后建树放行"
+        "last_handback": "W0-S2/S3 裁定已写入（14 番线禁摆屏蔽门）",
+        "next_step": "等 W1-S3 合入包骨架后建树放行"
       },
       {
         "id": "P3.5-3D-W2-S1",

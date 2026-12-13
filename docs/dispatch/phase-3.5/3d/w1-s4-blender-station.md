@@ -2,7 +2,7 @@
 
 | 正式单号 | 波次 | 执行模型 | 工作树 / 分支 | 放行前提 |
 |---|---|---|---|---|
-| `P3.5-3D-W1-S4` | Wave 1（Blender 精模专项） | **Codex GPT-6.3 Astra** | `E:\Workteree\SENKIRO\p35-3d-blender-station` / `feat/p35-3d-blender-station` | 等 `W0-S2`、`W0-S3`（及 `W1-S3` 包骨架）合入后建树放行 |
+| `P3.5-3D-W1-S4` | Wave 1（Blender 精模专项） | **Codex GPT-6.3 Astra** | `E:\Workteree\SENKIRO\p35-3d-blender-station` / `feat/p35-3d-blender-station` | `W0-S2`/`W0-S3` 已合入；等 `W1-S3` 合入 `rail-3d-assets` 包骨架后立即放行 |
 
 **来由**　Morii 明确要求：**凡涉及精细 3D 建模与使用 Blender 的任务统一交给 Codex GPT-6.3 Astra**。[技术预研](technical-research.md) §2.3、§6、§9 指出：站外近景的辨识度核心在于「站台雨棚结构、清晰可读的站牌/14 番线导视、屏蔽门/安全边、以及大ガード（O-Guard）钢桥下穿特征」。本单用 Blender 5.3.1 脚本化产出一套高复用、低 Draw Call 的模块化站场与桥构精模 GLB，交由 `W2-S1`（Gemini 4 Neon 程序化站场装配）沿真实轨迹实例化。
 
@@ -34,7 +34,12 @@
 - 根目录 `pnpm check`、`pnpm --filter @senkiro/rail-3d-assets test`、`pnpm build` 退出 0。
 - 报告列出每件模块 GLB 的面数、字节数、安装原点、材质槽及 Blender 复现命令。
 
-## 独立窗口启动词（待 W0-S2/S3 与 W1-S3 骨架合入后由主控更新基线并放行）
+## W0-S2 / W0-S3 裁定细项（总控 2026-12-13 冻结）
+
+1. **屏蔽门模块仅作通用预留，新宿 14 番线禁止摆放**：`W0-S2` 与 `W0-S3` 交叉证实截至 `2026-12-13` 新宿 14 番线 `platformDoors.status = 'none'`（2028 年度末前整备）；本单按规范产出可复用的单门单元 GLB 供通用模板与未来已核实站台按需启用，但 `manifests/corridor-hero.ts` 必须显式标明新宿 14 番线禁用。
+2. **坐标、材质槽与几何基准**：严格遵循 `W0-S3` 资产契约（`1 unit = 1 m`、Y-Up、Draco L8/Q16、材质槽前缀 `mat_stn_*` / `mat_bridge_*`，单件 `≤ 250 KB`、套件 `≤ 1.5 MiB`）；站台组件原点 = 站台面 `Y=0`（适配新宿 14 番线 `172.6° SSE` 航向与东侧站台）；大ガード钢桥主梁原点 = 轨顶 `Y=0`（净空兼容路面 `31.5 m` vs 示意轨顶 `~37.2–38.2 m`、限高 `3.8 m`，桥墩向下预留 `-8 m` 埋深）。
+
+## 独立窗口启动词（待 W1-S3 合入包骨架后由主控建树放行）
 
 ```text
 你负责 SENKIRO Phase 3.5 3D 并行线 Blender 精模任务 P3.5-3D-W1-S4「Blender 精模（重点站场与桥构）：新宿 14 番线雨棚、站牌、屏蔽门与大ガード桥构」，执行模型 Codex GPT-6.3 Astra。在 E:\Workteree\SENKIRO\p35-3d-blender-station 打开独立窗口，分支 feat/p35-3d-blender-station。请用简体中文。先核对路径、分支、HEAD 与干净状态，再 pnpm install --frozen-lockfile，并核对 E:\Program Files\Blender Foundation\Blender 5.3\blender.exe --version。严禁在 E:\SENKIRO 或 E:\SENKIRO\worktrees\integration-phase-3.5 中写入，也不得修改 @senkiro/station-3d 或 e235/**。本线集成目标为 integration/phase-3.5-3d。

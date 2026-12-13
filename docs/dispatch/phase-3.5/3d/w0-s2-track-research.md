@@ -43,3 +43,13 @@
 署名：每笔提交正文后空一行，只加 Co-authored-by: gemini-code-assist[bot] <176961590+gemini-code-assist[bot]@users.noreply.github.com>，不加其他执行者的行；报告 Model Used 写 Gemini 4 Hydrogen（若实际执行模型与派单不同，按实际执行者署名并在报告写明）。每次提交后用 git log -1 --format=%(trailers) 核对。
 五小时额度近 95% 时停在干净提交点并写 PAUSED_QUOTA。完成后提交 docs/dispatch/reports/p35-3d-track-research.md，标题及回执标注 P3.5-3D-W0-S2，回交 READY_FOR_MERGE、完整 HEAD、命令及退出码、D3D-1 判定建议、已核与未核边界。合并和推送由主控 P3.5-3D-Coord 负责。
 ```
+
+## 验收与裁定（主控 P3.5-3D-Coord · 2026-12-13）
+
+- **候选与合并**：候选 `35ba05fbe1cc5de8bf6e70805cebc66a67faa1f9`（base `4042a8c`），已以纯 `--no-ff` 合入 `integration/phase-3.5-3d`（合并提交 `1f9bc19`）。4 笔提交（`1a02735`、`8775500`、`041855b`、`35ba05f`）均仅含单一 Gemini 共同作者行，与 `Model Used: Gemini 4 Hydrogen` 一致；3 个产出文件 100% 落于 `ownedPaths`，`git diff --check`、`merge-tree`、JSON 解析与原窗口无缓存 `pnpm check`（662 文件 / 14 包）全部通过。
+- **核心裁定（正式锁定 `D3D-1` 及下游轨道/站内锚点规范）**：
+  1. **`D3D-1` 正式锁定（分层放行）**：首版切片明确标注「示意进站（非实测停车位）」并严格禁用同步开门特写（`doorSyncAllowed: false`）。理由：走廊 9 点 `CP-01..CP-09` 仅有 GSI 1m 激光 DEM（`railTopElevationM: null`），缺官方停车标与逐门坐标，且新宿 14 番线截至 `2026-12-13` 无站台门（`none`，预计 2028 年度末前整备；新大久保 2 番线有站台门但缺门柱坐标）。
+  2. **拓扑硬拒绝判据（交 `W1-S1`）**：相邻 `< 0.10 m` 去重；非折返段转角 `> 45°/60°` 硬拒 `TOPOLOGY_HAIRPIN_REVERSAL`（拦截 169°/173°/177°/180° 越站回折）；越站退回 `> 5.0 m` 拦截；弧长/营业里程差 `> 25%` 告警；严禁把 `rev[11]→rev[12]` 东偏至站中心锚点的 `166.3°` 当 14 番线切向。
+  3. **编组/门侧/航向与并行断面（交 `W1-S1` / `W1-S4` / `W2-S1`）**：与 `W0-S3` 交叉印证一致——内环南行 11 号车在南端先头、1 号车北端尾车；新大久保 2 番线右门开、新宿 14 番线左门开；新宿 14 番线世界航向约 `172.6° SSE`（`z+` 股道在岛台西侧，`z-` 岛台在列车左侧）；走廊纵断经淀桥跨线桥最高点（DEM `41.1 m`，上跨中央线 3 线）下至大ガード（路面 `31.5 m`）与新宿站场（地坪 `37.5 m`）。
+  4. **站内语义切换与无障碍守卫（交 `W1-S1` / `W3-S1`）**：因 `shinjuku.ts` 在 JR 主体区呈 `1.72:1` 东西压缩（相似残差 31–70 m、西武段 `> 300 m`），站外→站内严禁全局刚性拟合，统一走**语义切换**；13/14→B1F 北通道仅 `jr-elevator-l`（4 号车 2 门）为 `stepFree: true`，楼梯与扶梯均 `stepFree: false`；`west-exit-underground-plaza` 与 `subnade-underground-mall` 列入地下街连通禁区。
+- **下游状态**：`W1-S4` 前置调研已全部就绪（待 `W1-S3` 合入 `packages/rail-3d-assets` 骨架后顺次放行以防写区冲突并节约 Codex 额度）；`W1-S1` 与 `W1-S2` 仅待最后一单 `W0-S1`（Hydrogen）回交即可同步放行。
