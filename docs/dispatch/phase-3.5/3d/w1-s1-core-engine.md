@@ -1,0 +1,38 @@
+# P3.5-3D-W1-S1 · 3D 共享契约、双精度空间框架与轨道运动/时钟纯引擎
+
+| 正式单号 | 波次 | 执行模型 | 工作树 / 分支 | 放行前提 |
+|---|---|---|---|---|
+| `P3.5-3D-W1-S1` | Wave 1（核心基座） | **Codex** | `E:\Workteree\SENKIRO\p35-3d-core` / `feat/p35-3d-core` | 等 `W0-S1`、`W0-S2` 合入与主控裁定后建树放行 |
+
+**来由**　[技术预研](technical-research.md) §3.2、§5.3–§5.4、§9（原型 P）、§10.1 要求把空间参考框架、方向物理轨编译与校验、刚体转向架弦长姿态、门位/站台匹配及可定位模拟时钟沉淀为纯 TypeScript 无 DOM 引擎，确保 30/60/120 Hz 一致性、拒绝 169°/180° 异常拓扑，并严防渲染状态反写领域事实。
+
+**要做的事（M1 / M2 / M3 原子里程碑）**
+- **M1 · 最小 3D 共享契约与双精度坐标框架**
+  1. 在 `packages/contracts/src/scene3d.ts` 新增零破坏扩展（不改动现有 v1.2 业务字段），定义：空间参考框架 `SpatialFrameSpec`、物理方向轨 `PhysicalTrack`、停车锚点 `StoppingAnchor`（含 `stationId`/`complexId`/`levelId`/`placeId`/`trackNumber`/`stopRefType`/`openingSide`/`doorAlignmentStatus`）、3D 运行对象 `RailRunSnapshot`（`runId`、显式诚实标签 `demo_synthetic` / `timetable_estimated` / `live_interpolated`）、只读场景覆盖清单 `CorridorCoverageEntry`、返回快照 `AtlasReturnSnapshot`，并在 `app-search-params.ts` 中以兼容方式增补经 W0 裁定的可选场景查询参数。
+  2. 新建 `packages/rail-3d-core`（零 Three.js、零 DOM 依赖，仅依赖 `@senkiro/contracts` / `zod`）：实现双精度投影与高程换算（`WGS84 ↔ JGD IX ↔ Local Metric X-East Y-Up Z-South`，含 `H = h - N` 防重扣校验、8 km 换原点支持、tile-local Float32 量化与反解），单测验证往返数值误差 `≤ 0.01 m`、跨块共边 `≤ 0.02 m`。
+- **M2 · 方向轨迹编译、拓扑守卫与逐车刚体姿态**
+  1. 实现方向轨迹规范化器：去重、识别并拒绝折返（如代代木 169°、新宿—中野 177° 及 180° 人工反例夹具）、跨区断边检查、硬控制点锁定（站台/桥头/隧道口不被平滑移位）、重新积算单调弧长 `s` 并与营业里程分离存储。
+  2. 实现逐车刚体姿态解算：按 `W0-S3` 的真实车型转向架中心距（禁止硬编码泛用 `0.348×L`）求弦计算偏航/俯仰，结合可核验超高（缺省为 0、不虚构倾角）输出每节车体位姿、端部外扫与中段内切净空、联结器间隙及车尾余量。
+  3. 实现停车与门位独立校核器：将逐车门中心投影到真实站台边缘，并与独立站台门表逐一比对；门侧未知、门表缺失或对齐超差（纵向 `> 0.30 m` 或门中心差 `> 0.15 m`）时输出 `doorSyncAllowed: false`（按 `D3D-1` 自动禁用同步开门特写）。
+- **M3 · 可定位运行时钟与站内锚点映射校验**
+  1. 实现可定位分段单调 `s(t)` 运行时钟（含停车零速平台段、门相位时间窗、检查点 seek、暂停、后台冻结、减弱动效支持；若需积分则用固定整数 tick + 余量插值），单测验证 30 / 60 / 120 Hz、抖动、暂停、跳时在同一 `t` 的 `s` 差 `≤ 0.01 m`；日照时钟完全解耦。
+  2. 实现世界坐标 ↔ `shinjuku.ts` 站内示意图的锚点映射与残差校验器（读入 `W0-S2` 的 `shinjuku-anchor-control-points.json`），支持 `14` 番线与 `13` 番线分离、出口锚点校验及「仅已核实 `stepFree` 才标记无障碍」守卫。
+
+**ownedPaths**
+- `packages/rail-3d-core/**`
+- `packages/contracts/src/scene3d.ts`、`packages/contracts/src/index.ts`（仅追加导出）、`packages/contracts/src/app-search-params.ts`（仅追加经裁定可选字段）、`packages/contracts/tests/scene3d.test.ts`
+- 报告：`docs/dispatch/reports/p35-3d-core.md`
+
+**验收**
+- 根目录 `pnpm check`、`pnpm --filter @senkiro/contracts test`、`pnpm --filter @senkiro/rail-3d-core test`、`pnpm build` 退出 0。
+- 单测必须覆盖：投影往返 `≤ 0.01 m`、169°/180° 异常轨迹拒绝、30/60/120 Hz + seek `Δs ≤ 0.01 m`、缺门表/错门侧禁开门、13/14 番线不串、楼梯不误标无障碍。
+
+## 独立窗口启动词（待 W0 合入后由主控更新基线并放行）
+
+```text
+你负责 SENKIRO Phase 3.5 3D 并行线任务 P3.5-3D-W1-S1「3D 共享契约、双精度空间框架与轨道运动/时钟纯引擎」，执行模型 Codex。在 E:\Workteree\SENKIRO\p35-3d-core 打开独立窗口，分支 feat/p35-3d-core。请用简体中文。先核对路径、分支、HEAD 与干净状态，再 pnpm install --frozen-lockfile。严禁在 E:\SENKIRO 或 E:\SENKIRO\worktrees\integration-phase-3.5 中写入。本线集成目标为 integration/phase-3.5-3d。
+先读集成树 E:\SENKIRO\worktrees\integration-phase-3.5-3d 下 docs/dispatch/phase-3.5/3d/w1-s1-core-engine.md、README.md、technical-research.md（§3.2、§5、§10.1）、docs/3d-research/ 全部 W0 产物及 docs/dispatch/HANDOFF_PROTOCOL.md。
+按 M1/M2/M3 推进，只改 ownedPaths 内文件；packages/rail-3d-core 严禁引入 three 或 DOM 依赖；每完成一里程碑绿灯 commit。
+署名：每笔提交正文后空一行，只加 Co-authored-by: Codex <267193182+codex@users.noreply.github.com>，不加其他执行者的行；每次提交后用 git log -1 --format=%(trailers) 核对。
+五小时额度近 95% 时写 PAUSED_QUOTA。完成后提交 docs/dispatch/reports/p35-3d-core.md，标注 P3.5-3D-W1-S1，回交 READY_FOR_MERGE、完整 HEAD、命令及退出码。合并和推送由主控 P3.5-3D-Coord 负责。
+```
