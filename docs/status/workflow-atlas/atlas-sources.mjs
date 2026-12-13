@@ -7,7 +7,7 @@ export const rescueGuide = 'docs/dispatch/phase-1/p1-s3-sol-round3-guide.md';
 export const coordHandoff = 'docs/dispatch/phase-2/P2-COORD-HANDOFF-GEMINI.md';
 
 export const labs = [
-  { id: 'Lab A', folder: 'a-tokyo-atlas-fare', crew: [], worktree: 'E:\\SENKIRO（归档时）', migrate: ['P0-S1', 'P0-S3'] },
+  { id: 'Lab A', folder: 'a-tokyo-atlas-fare', crew: ['Gemini'], worktree: 'E:\\SENKIRO（归档时）', migrate: ['P0-S1', 'P0-S3'], modelEvidence: 'Morii 2026-12-13 确认由 Gemini 执行' },
   { id: 'Lab B', folder: 'b-umeda-3d', crew: ['Codex'], worktree: 'E:\\SENKIRO\\labs\\_worktrees\\umeda-b', migrate: ['P0-S2', 'P0-S3'], modelEvidence: '梅田交接记录与 Codex Sol 实施历史' },
   { id: 'Lab C', folder: 'c-shinjuku-3d', crew: ['Claude'], migrate: ['P0-S2', 'P0-S3'], modelEvidence: '归档记录中的 Claude 联调分支' },
 ];
