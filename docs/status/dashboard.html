@@ -98,7 +98,7 @@
         <div style="text-align:right;">
           <div class="muted">当前所处项目坐标</div>
           <div class="ok" style="font-weight:700;">Phase 3.5 第二轮修订 &amp; 3D 并行线推进中 · main@a489c20</div>
-          <div class="muted mono">快照：2026-12-13 16:15</div>
+          <div class="muted mono">快照：2026-12-13 16:28</div>
         </div>
       </div>
 
@@ -158,16 +158,16 @@
     <section class="card" id="p35-3d-sessions">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
         <h2 style="margin:0;">Phase 3.5 · SENKIRO 3D 并行开发线（P3.5-3D）</h2>
-        <span class="muted mono">更新于 2026-12-13 16:15 · integration/phase-3.5-3d</span>
+        <span class="muted mono">更新于 2026-12-13 16:28 · integration/phase-3.5-3d</span>
       </div>
-      <p><strong>共 13 单（5 波） · 已合入 2（W0-S3 f93af36、W0-S2 1f9bc19） · 进行中/已放行 2（W0-S1、W1-S3） · 待前置合入 9</strong> · 主控 Gemini 4 Neon · 目标走廊：新大久保 JY16 → 新宿 JY17（山手线内环 14 番线） · <a href="../dispatch/phase-3.5/3d/README.md">总计划</a> · <a href="../dispatch/phase-3.5/3d/启动词合集.md">启动词合集</a> · <a href="../dispatch/phase-3.5/3d/technical-research.md">技术预研</a></p>
+      <p><strong>共 13 单（5 波） · 已合入 3（Wave 0 全波收官） · 进行中/已放行 3（W1-S1、W1-S2 M1、W1-S3） · 待前置合入 7</strong> · 主控 Gemini 4 Neon · 目标走廊：新大久保 JY16 → 新宿 JY17（山手线内环 14 番线） · <a href="../dispatch/phase-3.5/3d/README.md">总计划</a> · <a href="../dispatch/phase-3.5/3d/启动词合集.md">启动词合集</a> · <a href="../dispatch/phase-3.5/3d/technical-research.md">技术预研</a></p>
       <table><thead><tr><th>单号 / 波次</th><th>内容</th><th>执行模型</th><th>状态</th><th>最近一次回执</th><th>下一步</th></tr></thead><tbody>
-          <tr><td><a href="../dispatch/phase-3.5/3d/w0-s1-spatial-research.md">P3.5-3D-W0-S1</a></td><td>数据源授权、PLATEAU/GSI 空间基准与样本片勘测</td><td>Gemini 4 Hydrogen</td><td class="pri"><strong>进行中 / 已放行</strong></td><td>已建树并同步至 4042a8c</td><td>等回交 READY_FOR_MERGE</td></tr>
+          <tr><td><a href="../dispatch/phase-3.5/3d/w0-s1-spatial-research.md">P3.5-3D-W0-S1</a></td><td>数据源授权、PLATEAU/GSI 空间基准与样本片勘测</td><td>Gemini 4 Hydrogen</td><td class="ok"><strong>已合入 0be0a52</strong></td><td>合入 0be0a52（64b6790）；Q1–Q5 已裁定，Wave 0 收官</td><td>无（已放行 W1-S1 与 W1-S2 M1）</td></tr>
           <tr><td><a href="../dispatch/phase-3.5/3d/w0-s2-track-research.md">P3.5-3D-W0-S2</a></td><td>新大久保→新宿 14 番线方向轨、纵断控制点与站内锚点核查</td><td>Gemini 4 Hydrogen</td><td class="ok"><strong>已合入 1f9bc19</strong></td><td>合入 1f9bc19（35ba05f）；D3D-1 锁定示意进站与禁同步开门</td><td>无</td></tr>
           <tr><td><a href="../dispatch/phase-3.5/3d/w0-s3-visual-research.md">P3.5-3D-W0-S3</a></td><td>E235-000 尺寸门表、四时段光照与双机位美术尺度调研</td><td>Gemini 4 Neon</td><td class="ok"><strong>已合入 f93af36</strong></td><td>合入 f93af36（5e199fd）；D3D-2a–2d 与资产契约已裁定</td><td>无（已放行 W1-S3）</td></tr>
-          <tr><td><a href="../dispatch/phase-3.5/3d/w1-s1-core-engine.md">P3.5-3D-W1-S1</a></td><td>3D 共享契约、双精度空间框架与轨道运动/时钟纯引擎</td><td>Codex GPT-6.2 Sol</td><td class="muted"><strong>待放行</strong></td><td>W0-S2 已合入，仅待 W0-S1</td><td>等 W0-S1 合入裁定后建树</td></tr>
-          <tr><td><a href="../dispatch/phase-3.5/3d/w1-s2-spatial-pipeline.md">P3.5-3D-W1-S2</a></td><td>PLATEAU/GSI 离线空间编译器、共面贴地与走廊分块产线</td><td>Gemini 4 Neon</td><td class="muted"><strong>待放行</strong></td><td>派单已定稿</td><td>等 W0-S1 与 W1-S1 合入后建树</td></tr>
-          <tr><td><a href="../dispatch/phase-3.5/3d/w1-s3-blender-e235.md">P3.5-3D-W1-S3</a></td><td>Blender 精模：E235-000 编组、独立门层级与单窗段简化客舱</td><td>Codex GPT-6.3 Astra</td><td class="pri"><strong>已放行 · 待开窗</strong></td><td>W0-S3 已合入，裁定写入并建树</td><td>立即开 Codex GPT-6.3 Astra 窗口粘贴启动词</td></tr>
+          <tr><td><a href="../dispatch/phase-3.5/3d/w1-s1-core-engine.md">P3.5-3D-W1-S1</a></td><td>3D 共享契约、双精度空间框架与轨道运动/时钟纯引擎</td><td>Codex GPT-6.2 Sol</td><td class="pri"><strong>已放行 · 待开窗</strong></td><td>Wave 0 全部合入，裁定写入并建树</td><td>立即开 Codex GPT-6.2 Sol 窗口粘贴启动词</td></tr>
+          <tr><td><a href="../dispatch/phase-3.5/3d/w1-s2-spatial-pipeline.md">P3.5-3D-W1-S2</a></td><td>PLATEAU/GSI 离线空间编译器、共面贴地与走廊分块产线</td><td>Gemini 4 Neon</td><td class="pri"><strong>M1 已放行 · 待开窗</strong></td><td>Q1–Q5 裁定写入并建树</td><td>立即开 Gemini 4 Neon 窗口先做 M1 检查点</td></tr>
+          <tr><td><a href="../dispatch/phase-3.5/3d/w1-s3-blender-e235.md">P3.5-3D-W1-S3</a></td><td>Blender 精模：E235-000 编组、独立门层级与单窗段简化客舱</td><td>Codex GPT-6.3 Astra</td><td class="pri"><strong>进行中 / 已放行</strong></td><td>W0-S3 已合入，裁定写入并建树</td><td>等回交 READY_FOR_MERGE</td></tr>
           <tr><td><a href="../dispatch/phase-3.5/3d/w1-s4-blender-station.md">P3.5-3D-W1-S4</a></td><td>Blender 精模：新宿 14 番线雨棚、站牌、屏蔽门与大ガード桥构</td><td>Codex GPT-6.3 Astra</td><td class="muted"><strong>待放行</strong></td><td>W0-S2/S3 裁定已写入（14 番线禁摆屏蔽门）</td><td>等 W1-S3 合入包骨架后建树</td></tr>
           <tr><td><a href="../dispatch/phase-3.5/3d/w2-s1-model-rail.md">P3.5-3D-W2-S1</a></td><td>程序化铁路与站场 3D 建模（道床、高架、站台与合批）</td><td>Gemini 4 Neon</td><td class="muted"><strong>待放行</strong></td><td>派单已定稿</td><td>等 W1-S1/S4 合入后建树</td></tr>
           <tr><td><a href="../dispatch/phase-3.5/3d/w2-s2-model-city.md">P3.5-3D-W2-S2</a></td><td>程序化东京街区 3D 建模与着色器（立面、窗光、屋顶）</td><td>Gemini 4 Neon</td><td class="muted"><strong>待放行</strong></td><td>派单已定稿</td><td>等 W1-S1/S2 合入后建树</td></tr>
@@ -211,7 +211,7 @@
           <div class="muted">SQLite 四维制霸、3 套原创纪念票、关西车辆图鉴；Exit Gate 3 通过，已并入 main。</div>
         </div>
         <div class="subcard active">
-          <div style="display:flex;justify-content:space-between;"><strong>Phase 3.5 · Web MVP 体验修订</strong><span class="mono pri">第二轮 7/11 · 3D 线 2/13</span></div>
+          <div style="display:flex;justify-content:space-between;"><strong>Phase 3.5 · Web MVP 体验修订</strong><span class="mono pri">第二轮 7/11 · 3D 线 3/13（W0 完结）</span></div>
           <div class="bar"><div style="width:63.6%;background:var(--primary)"></div></div>
           <div class="muted">第一轮 19 单（含 P3.5-UI 重构）已发布 main@a489c20；功能线第二轮 <a href="../dispatch/phase-3.5/round-2/README.md">W3–W5</a> 与 <a href="../dispatch/phase-3.5/3d/README.md">SENKIRO 3D 并行线（W0–W4）</a> 双线推进。</div>
         </div>

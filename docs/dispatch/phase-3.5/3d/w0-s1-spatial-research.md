@@ -46,3 +46,14 @@
 署名：每笔提交正文后空一行，只加 Co-authored-by: gemini-code-assist[bot] <176961590+gemini-code-assist[bot]@users.noreply.github.com>，不加其他执行者的行；报告 Model Used 写 Gemini 4 Hydrogen（若实际执行模型与派单不同，按实际执行者署名并在报告写明）。每次提交后用 git log -1 --format=%(trailers) 核对。
 五小时额度近 95% 时停在干净提交点并写 PAUSED_QUOTA。完成后提交 docs/dispatch/reports/p35-3d-spatial-research.md，标题及回执标注 P3.5-3D-W0-S1，回交 READY_FOR_MERGE、完整 HEAD、命令及退出码、Q1–Q5 裁定建议、已核与未核边界。合并和推送由主控 P3.5-3D-Coord 负责。
 ```
+
+## 验收与裁定（主控 P3.5-3D-Coord · 2026-12-13）
+
+- **候选与合并**：候选 `64b6790929c0a3b71941714cfdeb725ea22681d3`（base `4042a8c`），已以纯 `--no-ff` 合入 `integration/phase-3.5-3d`（合并提交 `0be0a52`）。3 笔提交（`c6e0520`、`88ecd09`、`64b6790`）均仅含单一 Gemini 共同作者行，与 `Model Used: Gemini 4 Hydrogen` 一致；4 个产出文件 100% 落于 `ownedPaths`，`git diff --check`、`merge-tree`、`spatial-sources.json`（22 条 sources / 4 条 forbiddenSources）与原窗口 `pnpm check`（662 文件 / 14 包）全部通过。**至此 Wave 0 三单全部验收合入（3/3，零 Codex 额度消耗）。**
+- **Q1–Q5 正式裁定（全数采纳并冻结至 `W1-S1` / `W1-S2` / `W2`）**：
+  1. **`Q1`（垂直基准与防重扣）**：工程唯一渲染高度锁定 **Tokyo Peil（TP）正高 `H`**；`SpatialFrameSpec` 强制携带 `heightKind`（`ellipsoidal_h` / `orthometric_tp` / `unknown`）与 `geoidModelApplied`；仅对椭球高源（如 PLATEAU 3D Tiles）执行一次 `H = h - N`（默认 `GSIGEO2011`，契约保留 `JPGEO2024` 切换枚举），严禁对 GSI DEM 再扣 `N`。
+  2. **`Q2`（3D Tiles 1.0/1.1 双轨解析）**：严禁按年份或目录 `format_version` 分流，`W1-S2` 按 `tileset.json` `asset.version` 与叶子扩展名（`.b3dm` / `.glb`）双轨解码；同时支持 `KHR_draco_mesh_compression`、`EXT_texture_webp`、`EXT_mesh_features` / `EXT_structural_metadata`，并兼容 `FeatureTable.RTC_CENTER` 与 `extensions.CESIUM_RTC.center`（Float64 叠加 `root.transform`）。
+  3. **`Q3`（混合立面与纹理瘦身）**：鉴于新大久保北侧 LOD2 缺图率 `100%`、稠密商区斜拍 WebP 单块达 `625 KB`，`W1-S2` 取 `bldg_lod2` / `bldg_lod2_no_texture` 轮廓与屋顶形体并剥离全量斜拍墙面图集，建筑立面统一交 `W2-S2` 米制程序化立面与夜窗视差着色器接管。
+  4. **`Q4`（三区缓冲与 DEM 空值修补）**：±900 m 走廊裁剪覆盖 **`13104`（新宿）+ `13113`（渋谷）+ `13114`（中野）** 并按 `gml:id` 去重；地形优先 `dem5a_png`，`0x800000 (NA)` 像素由 `dem_png` (DEM10B) 插补并单建 `waterSurfaceMask`，严禁置 `0 m`。
+  5. **`Q5`（WebGL2 / Basis 降级）**：禁用无 Basis 的裸 BC5/BC7 KTX2；共享纹理统一 KTX2 + Basis Universal（颜色 `ETC1S`、数据 `UASTC`）；缺 `bptc`/`rgtc` 切 `compat` 低分通道（≤512² RGBA8/程序材质）；缺 `EXT_color_buffer_float` 退 LDR；缺 `EXT_disjoint_timer_query_webgl2` 或 `disjoint` 记 `null`。
+- **放行动作**：**正式放行 `P3.5-3D-W1-S1`（Codex GPT-6.2 Sol · 全量推进）** 与 **`P3.5-3D-W1-S2` 第一段 M1（Gemini 4 Neon · 授权门禁 + 双容器解析 + DEM 空值修补，做完 M1 停在检查点等 `W1-S1` 合入）**。

@@ -2,7 +2,7 @@
 
 | 正式单号 | 波次 | 执行模型 | 工作树 / 分支 | 放行前提 |
 |---|---|---|---|---|
-| `P3.5-3D-W1-S1` | Wave 1（核心基座） | **Codex GPT-6.2 Sol** | `E:\Workteree\SENKIRO\p35-3d-core` / `feat/p35-3d-core` | 等 `W0-S1`、`W0-S2` 合入与主控裁定后建树放行 |
+| `P3.5-3D-W1-S1` | Wave 1（核心基座） | **Codex GPT-6.2 Sol** | `E:\Workteree\SENKIRO\p35-3d-core` / `feat/p35-3d-core` | **已放行（2026-12-13，Wave 0 全部 3 单已合入）** |
 
 **来由**　[技术预研](technical-research.md) §3.2、§5.3–§5.4、§9（原型 P）、§10.1 要求把空间参考框架、方向物理轨编译与校验、刚体转向架弦长姿态、门位/站台匹配及可定位模拟时钟沉淀为纯 TypeScript 无 DOM 引擎，确保 30/60/120 Hz 一致性、拒绝 169°/180° 异常拓扑，并严防渲染状态反写领域事实。
 
@@ -27,12 +27,21 @@
 - 根目录 `pnpm check`、`pnpm --filter @senkiro/contracts test`、`pnpm --filter @senkiro/rail-3d-core test`、`pnpm build` 退出 0。
 - 单测必须覆盖：投影往返 `≤ 0.01 m`、169°/180° 异常轨迹拒绝、30/60/120 Hz + seek `Δs ≤ 0.01 m`、缺门表/错门侧禁开门、13/14 番线不串、楼梯不误标无障碍。
 
-## 独立窗口启动词（待 W0 合入后由主控更新基线并放行）
+## Wave 0 裁定细项（总控 2026-12-13 冻结，本单必须严格落实）
+
+1. **`Q1`（空间框架与防重扣）**：水平工程基准为日本平面直角坐标 IX 系（`EPSG:6677`，双精度 Krüger 5 阶正反算，验证误差 `≤ 0.01 m`）；唯一渲染高度为 Tokyo Peil（TP）正高 `H`；`SpatialFrameSpec` 必须含 `heightKind: 'ellipsoidal_h' | 'orthometric_tp' | 'unknown'` 与 `geoidModelApplied`（支持 `GSIGEO2011` 默认与 `JPGEO2024` 切换枚举），对 `orthometric_tp` 二次扣减 `N` 必须抛错断言。
+2. **`D3D-1` 与拓扑硬拒绝判据（据 `W0-S2`）**：
+   - 相邻点 `< 0.10 m` 去重（不跳硬控制点）；非折返段转角 `> 45°/60°` 硬拒 `TOPOLOGY_HAIRPIN_REVERSAL`（覆盖 169.01°/173.25°/177.44°/180° 夹具）；越站退回 `> 5.0 m` 报 `STATION_OVERSHOOT_BACKTRACK`；弧长/营业里程差 `> 25%` 报 `ARC_OPERATING_KM_DIVERGENCE`；禁止将 `kanto-segments-1.ts:379` 末段 `rev[11]→rev[12]`（166.3° 东偏站中心）当 14 番线切向。
+   - 走廊 9 点 `CP-01..CP-09` 全部 `railTopElevationM: null`，仅允许基于 `ground_dem`/`road_surface` 输出带标签的示意纵断；首版 `StoppingAnchor` 默认 `arrivalFidelity: 'schematic'`、`doorSyncAllowed: false`（新宿 14 番线 `platformDoors: 'none'`、左门开；新大久保 2 番线 `installed` 缺门柱坐标、右门开）。
+3. **E235 刚体尺寸（据 `W0-S3` `e235-dimensions.json`）**：直接消费单车车钩距 `20,000 mm`（11 辆总长 `220,000 mm`）、转向架中心距 **`13,800 mm`**（严禁 `0.348×L`）、内环 `11→1` 号车序（11 号车 `クハE235-0` 南端先头、1 号车北端尾车）及先头/10 号车 690 mm 端门偏移。
+4. **站内锚点语义切换与无障碍守卫**：`shinjuku.ts` 仅走语义切换（禁止全局刚性拟合）；13/14→B1F 北通道仅 `jr-elevator-l`（4 号车 2 门）为 `stepFree: true`，`stairs`/`escalator` 为 `false`，`west-exit-underground-plaza` 与 `subnade-underground-mall` 标为地下街禁区。
+
+## 独立窗口启动词（总控定稿 · 2026-12-13 正式放行）
 
 ```text
-你负责 SENKIRO Phase 3.5 3D 并行线任务 P3.5-3D-W1-S1「3D 共享契约、双精度空间框架与轨道运动/时钟纯引擎」，执行模型 Codex GPT-6.2 Sol。在 E:\Workteree\SENKIRO\p35-3d-core 打开独立窗口，分支 feat/p35-3d-core。请用简体中文。先核对路径、分支、HEAD 与干净状态，再 pnpm install --frozen-lockfile。严禁在 E:\SENKIRO 或 E:\SENKIRO\worktrees\integration-phase-3.5 中写入。本线集成目标为 integration/phase-3.5-3d。
-先读集成树 E:\SENKIRO\worktrees\integration-phase-3.5-3d 下 docs/dispatch/phase-3.5/3d/w1-s1-core-engine.md、README.md、technical-research.md（§3.2、§5、§10.1）、docs/3d-research/ 全部 W0 产物及 docs/dispatch/HANDOFF_PROTOCOL.md。
-按 M1/M2/M3 推进，只改 ownedPaths 内文件；packages/rail-3d-core 严禁引入 three 或 DOM 依赖；每完成一里程碑绿灯 commit。
-署名：每笔提交正文后空一行，只加 Co-authored-by: Codex <267193182+codex@users.noreply.github.com>，不加其他执行者的行；每次提交后用 git log -1 --format=%(trailers) 核对。
-五小时额度近 95% 时写 PAUSED_QUOTA。完成后提交 docs/dispatch/reports/p35-3d-core.md，标注 P3.5-3D-W1-S1，回交 READY_FOR_MERGE、完整 HEAD、命令及退出码。合并和推送由主控 P3.5-3D-Coord 负责。
+你负责 SENKIRO Phase 3.5 3D 并行线任务 P3.5-3D-W1-S1「3D 共享契约、双精度空间框架与轨道运动/时钟纯引擎」，执行模型 Codex GPT-6.2 Sol。在 E:\Workteree\SENKIRO\p35-3d-core 打开独立窗口，分支 feat/p35-3d-core。请用简体中文。先核对路径、分支、HEAD 与干净状态，记录开工基线，再 pnpm install --frozen-lockfile。若目录不存在，执行 git -C "E:\SENKIRO\worktrees\integration-phase-3.5-3d" worktree add "E:\Workteree\SENKIRO\p35-3d-core" feat/p35-3d-core 自行挂出。严禁在 E:\SENKIRO（main 检出）或 E:\SENKIRO\worktrees\integration-phase-3.5（功能线集成树）中写入。本线集成目标为 integration/phase-3.5-3d。
+先读集成树 E:\SENKIRO\worktrees\integration-phase-3.5-3d 下 docs/dispatch/phase-3.5/3d/w1-s1-core-engine.md 全文（含「Wave 0 裁定细项」）、README.md、docs/3d-research/ 全部 6 份 Wave 0 产出（spatial-frame-spec.md、corridor-track-evidence.md、shinjuku-anchor-control-points.json、e235-spec-and-doors.md、e235-dimensions.json）与 docs/dispatch/HANDOFF_PROTOCOL.md。
+按 M1/M2/M3 全量推进，只改 ownedPaths 内文件；packages/rail-3d-core 严禁引入 three 或 DOM 依赖，packages/contracts 严禁破坏既有 v1.2 语义与单测；写区外改动或新增根依赖先停下请示。每完成一里程碑跑本包单测并在绿灯下 commit。
+署名：每笔提交正文后空一行，只加 Co-authored-by: Codex <267193182+codex@users.noreply.github.com>，不加其他执行者的行；报告 Model Used 写实际看到的 GPT-6.2 Sol 标识。每次提交后用 git log -1 --format=%(trailers) 核对。
+五小时额度近 95% 时停在干净提交点并写 PAUSED_QUOTA。完成后提交 docs/dispatch/reports/p35-3d-core.md，标题及回执标注 P3.5-3D-W1-S1，回交 READY_FOR_MERGE、完整 HEAD、命令及退出码（含根目录 pnpm check / contracts 与 rail-3d-core test / build）。合并和推送由主控 P3.5-3D-Coord 负责。
 ```
