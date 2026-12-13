@@ -1,3 +1,74 @@
+# Dispatch Report — P3.5-W4-S5 全屏足迹大地图与分层完成度（第二段：全国底图）
+
+- **Status**: `READY_FOR_MERGE`（第二段完成；第一段检查点 `dcad4ce` 的报告保留在下文）
+- **Branch**: `feat/p35v2-footprint`
+- **Head Commit**: 本报告所在提交；验收所用代码为 `4ab7033`（本笔只改报告）
+- **第二段提交**: `7259ccf` wip（额度暂停点）→ `c183736` data-japan 构建 → `fdffae2` 实拍修正 → `4ab7033` 字体 → 本报告
+- **Model Used**: Claude Opus 5.5；每笔只带 `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`，已逐笔用 `git log -1 --format=%(trailers)` 核对
+
+## S2-1 写区
+
+`git diff --stat dcad4ce..4ab7033`：34 个文件，+2344 / −324。
+- 新包 `packages/data-japan/**`（package.json、tsconfig×2、vitest.config、`scripts/build-japan.ts`、`src/index.ts`、`src/raw-archives.ts`、`src/generated/national.ts`、`tests/japan-national.test.ts`、`tiles/japan-national.pmtiles` 5.21 MiB、`SOURCES.md`）
+- 新读取器 `packages/data-pipeline/src/ksj-national-reader.ts`（只新增文件；沿用现有 zip 读取，纯 TS 解析 N02 GeoJSON 与 N03 分县 GeoJSON，市区町村按共享边融合成府县轮廓；现有读取器未改）
+- 原写区：`apps/web/src/features/atlas/journey/*`、`apps/web/tests/p35v2-footprint.test.tsx`、`apps/web/tests/e2e/p35v2-footprint.spec.ts`、`apps/web/src/assets/fonts/**`（`fonts:subset` 生成）
+- 总控批准项：`apps/web/package.json` 只加一行 `"@senkiro/data-japan": "workspace:*"`；`pnpm-lock.yaml` +16 行，只有两处：apps/web 的 `link:../../packages/data-japan`，以及新 importer `packages/data-japan`（contracts、data-pipeline 两个 workspace 链接，`@types/node` 24.19.4，仓库已有版本）。无外部新包。`pnpm install --frozen-lockfile` 退出 0。
+
+## S2-2 功能
+
+1. 全国底图：N02-25 全国铁道线形（灰）与 N03-2026 府县轮廓放在最底层；关西、关东精细数据（N02-24）在上，点亮只发生在精细数据上。未收录地区填灰。
+2. 层级：全国 → 八地方（北海道、东北、关东、中部、近畿（关西）、中国、四国、九州）→ 47 都道府县。完成度分母只计关西与关东（D4）；未收录地方显示为灰色按钮，不出数字。
+3. 点击未收录地区（地图上或列表里）弹出区域卡：说明“未收录”，可跳转到该地区。
+4. 出典：图上署名与足迹面板“数据来源”区、核对证据卡下方都写明 KSJ N02-25 / N03-2026（CC BY 4.0，国土交通省，URL，「をもとに SENKIRO 作成」）；pmtiles 元数据也带同样的署名。
+5. 体积：`japan-national.pmtiles` 5,462,976 B（5.21 MiB，上限 25 MiB 在包内单测里检查），z3–12 按缩放简化。只由足迹地图懒加载；Atlas 首屏不加载（`bundle.spec.ts` 通过）。
+
+## S2-3 原始数据（不提交，放在 SENKIRO_RAW_DIR，默认 `E:\Workteree\SENKIRO-raw`）
+
+- N02-25：`https://nlftp.mlit.go.jp/ksj/gml/data/N02/N02-25/N02-25_GML.zip`，14,903,774 B，SHA-256 `AAF76AF133B2E771E538FABC4646D2E443DC1D5A67B221382A28D744E706CC9F`。按批准复用 W3-S3 的副本，大小与官方 Content-Length 一致。
+- N03-2026：47 个分县包 `https://nlftp.mlit.go.jp/ksj/gml/data/N03/N03-2026/N03-20260101_PP_GML.zip`（PP=01–47），每包的字节数与 SHA-256 记录在 `packages/data-japan/src/raw-archives.ts` 和 `SOURCES.md`。48 个文件合计 481,623,918 B。
+- `build-japan.ts` 开跑前逐个核对字节数与 SHA-256，不符即退出；再核对包内府县代码与清单一致。
+- 下载：按总控续做词实测 10 分钟吞吐，约 601.6 KB/s（590 s），估计远低于 2 小时，所以没有切到地球地図日本；47 包全部下完。
+
+## S2-4 验收命令（首跑与复跑分开）
+
+| 命令 | HEAD | 退出码 | 摘要 |
+|---|---|---|---|
+| `pnpm install --frozen-lockfile` | 7259ccf | 0 | lockfile 变更如上 |
+| `pnpm --filter @senkiro/data-japan run data:build` | c183736 前 | 0 | 170.9 s；21,933 条线段、1,097 个轮廓块 |
+| `vitest run`（packages/data-japan）首跑 | c183736 前 | **1** | 2/8 失败：`JAPAN_PREFECTURES` 顺序被 `Object.entries` 打乱（整数键优先），改为按代码排序 |
+| 同上 复跑 | c183736 | 0 | 8/8（体积上限、头部、四城市 z3/5/8/12 两层都在、署名、48 项清单、八地方覆盖 47 府县、框嵌套） |
+| `vitest run tests/p35v2-footprint.test.tsx`（apps/web） | c183736 前 | 0 | 9/9；终版由下方根 `pnpm test` 覆盖 |
+| `vite build` + `playwright test tests/e2e/p35v2-footprint.spec.ts --project=chromium`（端口 27532） | c183736 | 0 | 2/2；终版由下方四配置全量覆盖 |
+| `pnpm --filter @senkiro/web run fonts:subset` | fdffae2 | 0 | 9 个 woff2，2.58 MiB，1812 个 CJK + 94 |
+| `pnpm check` | 4ab7033 | 0 | |
+| `pnpm build` | 4ab7033 | 0 | |
+| `pnpm test` 首跑 | 4ab7033 | **1** | `route-engine` `tests/benchmark.test.ts` 超时（5859 ms > 5000 ms，机器负载高）；本单未改 route-engine |
+| `pnpm test` 复跑 | 4ab7033 | 0 | 15 个包，1168 项；benchmark 4245 ms；未放宽超时 |
+| `pnpm run test:e2e`（apps/web，端口 27532，**四配置全量**）首跑 | 4ab7033 | 0 | **155 passed / 0 failed**，12.5 min；chromium 85、chromium-software 12、firefox 29、webkit 29 |
+
+日志在本机 scratchpad：`s2-check1.txt`、`s2-build1.txt`、`s2-test1.txt`、`s2-test2.txt`、`s2-e2e-full-1.txt`、`build-japan-1.txt`、`download-n03.log`。
+
+## S2-5 实拍（16 张，逐张打开看过）
+
+`E:\Workteree\SENKIRO-evidence\2026-12-13\p35v2-footprint-stage2\{desktop,mobile}-{dark,light}-{japan,kinki,osaka,hokkaido-not-collected}.png`（生产构建 `vite preview`，E2E 接缝种 5 条乘车）。
+- 全国：全国灰色铁道与府县虚线轮廓，只有关西、关东有精细线路；八地方名字标在地图上。
+- 近畿（关西）、大阪府：点亮线路叠在灰色全国线之上。
+- 北海道：点地图上的北海道，弹出“未收录”区域卡。
+- 首轮实拍发现两处问题：“近畿（关西）”标签被拆成两行，全国铁道与府县界线分不清。在 `fdffae2` 修正（府县界改虚线，铁道改深一档灰，括号转半角）后重拍。
+
+## S2-6 未测
+
+- W4-S1 半屏模式下的足迹（W5 接线）。
+- 本单新用例在 firefox、webkit、chromium-software 上的运行（`playwright.config.ts` 归 W5）。
+- 关东车站仍无市区町村数据，关东 7 都县显示“未收录”、不出府县数字（与第一段相同）。
+- 全国底图只用于显示；N02-25 线形未与精细数据逐段对齐，两者重叠处以精细数据为准。
+
+## S2-7 事件记录
+
+本窗口曾用 PowerShell `[IO.File]::WriteAllText` 写相对路径，误写到主检出 `E:\SENKIRO\apps\web\package.json`。发现后立即 `git checkout -- apps/web/package.json` 还原；主检出现只有 Morii 原有的两个未跟踪文件。之后一律用绝对路径。
+
+---
+
 # Dispatch Report — P3.5-W4-S5 全屏足迹大地图与分层完成度（第一段检查点）
 
 - **Status**: `READY_FOR_MERGE`（第一段检查点；第二段等 W3-S3 与续做词）

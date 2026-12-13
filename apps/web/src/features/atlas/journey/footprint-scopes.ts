@@ -1,10 +1,10 @@
 /**
- * Full-screen footprint (P3.5-W4-S5): the area tree Japan → region → prefecture, the
- * camera frame each area jumps to, and the layered completion computed over it.
+ * Full-screen footprint (P3.5-W4-S5): the area tree all Japan → eight regions → 47
+ * prefectures, the camera frame each area jumps to, and the layered completion over it.
  *
- * View frames are approximate UI extents rounded to 0.05°, chosen for orientation like
- * `data/regions.ts`. They are not boundaries or any other geographic fact and decide no
- * count: a segment belongs to a prefecture only through its stations' municipality codes.
+ * Frames come from `@senkiro/data-japan` (measured from the KSJ N03-2026 outlines); they
+ * are camera views and decide no count. A segment belongs to a prefecture only through its
+ * stations' municipality codes; completion counts only the Kansai and Kanto catalogues (D4).
  */
 import {
   computeJourneyCoverage,
@@ -15,9 +15,24 @@ import {
   type TrackGraph,
   type TrackSegment,
 } from '@senkiro/contracts';
+import {
+  JAPAN_FRAME,
+  JAPAN_PREFECTURES,
+  JAPAN_REGIONS,
+  type JapanBounds,
+  type JapanRegionId,
+  regionFrame,
+} from '@senkiro/data-japan';
 
+/** The station catalogues the footprint can count. */
 export type FootprintRegionId = 'kansai' | 'kanto';
-export type FootprintScopeId = 'japan' | FootprintRegionId | `pref-${string}`;
+export type FootprintScopeId = 'japan' | JapanRegionId | `pref-${string}`;
+
+/** The eight-region scope each counted catalogue fills. */
+export const CATALOG_SCOPE: Readonly<Record<FootprintRegionId, JapanRegionId>> = {
+  kansai: 'kinki',
+  kanto: 'kanto',
+};
 
 export interface FootprintBounds {
   readonly west: number;
@@ -36,141 +51,40 @@ export interface FootprintScope {
   readonly prefectureCode: string | null;
 }
 
-function scope(
-  id: FootprintScopeId,
-  level: FootprintScope['level'],
-  parent: FootprintScopeId | null,
-  names: { ja: string; en: string; zh: string },
-  bounds: readonly [number, number, number, number],
-  prefectureCode: string | null = null,
-): FootprintScope {
-  const [west, south, east, north] = bounds;
-  return {
-    id,
-    level,
-    parent,
-    names: makeLocalizedNames({ ja: names.ja, en: names.en, zh: names.zh }),
-    bounds: { west, south, east, north },
-    prefectureCode,
-  };
-}
-
-function prefecture(
-  code: string,
-  region: FootprintRegionId,
-  names: { ja: string; en: string; zh: string },
-  bounds: readonly [number, number, number, number],
-): FootprintScope {
-  return scope(`pref-${code}`, 'prefecture', region, names, bounds, code);
+function toBounds([west, south, east, north]: JapanBounds): FootprintBounds {
+  return { west, south, east, north };
 }
 
 /** Country first, then each region followed by its prefectures in JIS code order. */
 export const FOOTPRINT_SCOPES: readonly FootprintScope[] = [
-  scope(
-    'japan',
-    'country',
-    null,
-    { ja: '全国', en: 'All Japan', zh: '全国' },
-    [122.9, 24.0, 146.0, 45.6],
-  ),
-  scope(
-    'kansai',
-    'region',
-    'japan',
-    { ja: '関西', en: 'Kansai', zh: '关西' },
-    [134.25, 33.4, 137.0, 35.8],
-  ),
-  prefecture(
-    '24',
-    'kansai',
-    { ja: '三重県', en: 'Mie', zh: '三重县' },
-    [135.85, 33.7, 137.0, 35.25],
-  ),
-  prefecture(
-    '25',
-    'kansai',
-    { ja: '滋賀県', en: 'Shiga', zh: '滋贺县' },
-    [135.75, 34.8, 136.45, 35.7],
-  ),
-  prefecture(
-    '26',
-    'kansai',
-    { ja: '京都府', en: 'Kyoto', zh: '京都府' },
-    [134.85, 34.7, 136.05, 35.8],
-  ),
-  prefecture(
-    '27',
-    'kansai',
-    { ja: '大阪府', en: 'Osaka', zh: '大阪府' },
-    [135.1, 34.25, 135.75, 35.05],
-  ),
-  prefecture(
-    '28',
-    'kansai',
-    { ja: '兵庫県', en: 'Hyogo', zh: '兵库县' },
-    [134.25, 34.15, 135.5, 35.7],
-  ),
-  prefecture(
-    '29',
-    'kansai',
-    { ja: '奈良県', en: 'Nara', zh: '奈良县' },
-    [135.55, 33.85, 136.25, 34.8],
-  ),
-  prefecture(
-    '30',
-    'kansai',
-    { ja: '和歌山県', en: 'Wakayama', zh: '和歌山县' },
-    [135.0, 33.4, 136.05, 34.4],
-  ),
-  scope(
-    'kanto',
-    'region',
-    'japan',
-    { ja: '関東', en: 'Kanto', zh: '关东' },
-    [138.4, 34.9, 140.9, 37.15],
-  ),
-  prefecture(
-    '08',
-    'kanto',
-    { ja: '茨城県', en: 'Ibaraki', zh: '茨城县' },
-    [139.65, 35.7, 140.9, 36.95],
-  ),
-  prefecture(
-    '09',
-    'kanto',
-    { ja: '栃木県', en: 'Tochigi', zh: '栃木县' },
-    [139.3, 36.2, 140.3, 37.15],
-  ),
-  prefecture(
-    '10',
-    'kanto',
-    { ja: '群馬県', en: 'Gunma', zh: '群马县' },
-    [138.4, 35.95, 139.7, 37.05],
-  ),
-  prefecture(
-    '11',
-    'kanto',
-    { ja: '埼玉県', en: 'Saitama', zh: '埼玉县' },
-    [138.7, 35.75, 139.9, 36.3],
-  ),
-  prefecture(
-    '12',
-    'kanto',
-    { ja: '千葉県', en: 'Chiba', zh: '千叶县' },
-    [139.7, 34.9, 140.9, 36.1],
-  ),
-  prefecture(
-    '13',
-    'kanto',
-    { ja: '東京都', en: 'Tokyo', zh: '东京都' },
-    [138.9, 35.5, 139.95, 35.9],
-  ),
-  prefecture(
-    '14',
-    'kanto',
-    { ja: '神奈川県', en: 'Kanagawa', zh: '神奈川县' },
-    [138.9, 35.1, 139.8, 35.7],
-  ),
+  {
+    id: 'japan',
+    level: 'country',
+    names: makeLocalizedNames({ ja: '全国', en: 'All Japan', zh: '全国' }),
+    parent: null,
+    bounds: toBounds(JAPAN_FRAME),
+    prefectureCode: null,
+  },
+  ...JAPAN_REGIONS.flatMap((region): FootprintScope[] => [
+    {
+      id: region.id,
+      level: 'region',
+      names: region.names,
+      parent: 'japan',
+      bounds: toBounds(regionFrame(region.id)),
+      prefectureCode: null,
+    },
+    ...JAPAN_PREFECTURES.filter((item) => item.region === region.id).map(
+      (item): FootprintScope => ({
+        id: `pref-${item.code}`,
+        level: 'prefecture',
+        names: item.names,
+        parent: region.id,
+        bounds: toBounds(item.frame),
+        prefectureCode: item.code,
+      }),
+    ),
+  ]),
 ];
 
 const SCOPE_BY_ID = new Map(FOOTPRINT_SCOPES.map((item) => [item.id, item]));
@@ -279,12 +193,13 @@ export function computeFootprintCompletion(
         }
       }
     }
-    byScope.set(catalog.region, {
-      scopeId: catalog.region,
+    const regionScope = CATALOG_SCOPE[catalog.region];
+    byScope.set(regionScope, {
+      scopeId: regionScope,
       coverage: computeJourneyCoverage(segments, lit),
       unassignedSegments: unassigned,
     });
-    for (const child of childScopes(catalog.region)) {
+    for (const child of childScopes(regionScope)) {
       const list =
         catalog.stationPrefecture === undefined || child.prefectureCode === null
           ? undefined

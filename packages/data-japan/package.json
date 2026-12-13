@@ -1,0 +1,48 @@
+{
+  "name": "@senkiro/data-japan",
+  "version": "0.1.0",
+  "private": true,
+  "description": "SENKIRO national display layer for the footprint map: all-Japan railway lines (KSJ N02-25) and prefecture outlines (KSJ N03-2026) as one PMTiles archive, with the eight-region / prefecture table. CC BY 4.0 sources; display only, no counts.",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    },
+    "./tiles/*.pmtiles": "./tiles/*.pmtiles",
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "./tiles/*.pmtiles": "./tiles/*.pmtiles",
+      "./package.json": "./package.json"
+    }
+  },
+  "files": [
+    "dist",
+    "src",
+    "tiles",
+    "SOURCES.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "biome lint --error-on-warnings .",
+    "check": "biome check --error-on-warnings .",
+    "test": "vitest run",
+    "data:build": "node --max-old-space-size=8192 scripts/build-japan.ts && pnpm exec biome format --write src/generated"
+  },
+  "dependencies": {
+    "@senkiro/contracts": "workspace:*"
+  },
+  "devDependencies": {
+    "@senkiro/data-pipeline": "workspace:*",
+    "@types/node": "^24.19.4"
+  }
+}
