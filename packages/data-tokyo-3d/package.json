@@ -1,0 +1,62 @@
+{
+  "name": "@senkiro/data-tokyo-3d",
+  "version": "0.1.0",
+  "private": true,
+  "description": "SENKIRO 3D spatial asset pack: (a) offline zero-network synthetic stress fixtures for Prototype P and tests; (b) license-verified compiled 256 m corridor chunks for Shin-Okubo to Shinjuku.",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    },
+    "./fixtures": {
+      "types": "./src/fixtures.ts",
+      "default": "./src/fixtures.ts"
+    },
+    "./corridor": {
+      "types": "./src/corridor-pack.ts",
+      "default": "./src/corridor-pack.ts"
+    },
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "./fixtures": {
+        "types": "./dist/fixtures.d.ts",
+        "default": "./dist/fixtures.js"
+      },
+      "./corridor": {
+        "types": "./dist/corridor-pack.d.ts",
+        "default": "./dist/corridor-pack.js"
+      },
+      "./package.json": "./package.json"
+    }
+  },
+  "files": [
+    "dist",
+    "src",
+    "assets"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "biome lint --error-on-warnings .",
+    "check": "biome check --error-on-warnings .",
+    "test": "vitest run",
+    "compile:corridor": "node --experimental-transform-types scripts/compile-corridor.ts"
+  },
+  "dependencies": {
+    "@senkiro/contracts": "workspace:*",
+    "@senkiro/rail-3d-core": "workspace:*"
+  },
+  "devDependencies": {
+    "@senkiro/rail-3d-pipeline": "workspace:*",
+    "@types/node": "^24.19.4"
+  }
+}
