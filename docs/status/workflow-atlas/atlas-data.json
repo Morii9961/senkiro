@@ -1,8 +1,8 @@
 {
   "snapshot": {
-    "hash": "22bcc51b7c285c265e45f3d393594ff1a7f89f16",
-    "date": "2026-12-13T10:55:55+08:00",
-    "at": "2026-12-13T10:55:53+08:00",
+    "hash": "998ddc6466d48e0d11a0ba6a21ee8bd5f0231f2f",
+    "date": "2026-12-13T10:58:31+08:00",
+    "at": "2026-12-13T10:58:30+08:00",
     "summary": "Phase 3.5 第一轮 19 单已发布 main@a489c20。2026-12-12 第二轮 9 条反馈拆成 W3 调研 4 单、W4 实施 7 单、W5 收官；D1–D5 已按默认做法裁定。",
     "path": "docs/status/project-status.json"
   },
@@ -46,8 +46,10 @@
       "archive": "924419666282da19046c6832cd604d898b70cbd6",
       "starts": "ac81ea1dfa88a2b9eb114591fdec74b60d012fd2",
       "worktree": "E:\\SENKIRO（归档时）",
-      "crew": [],
-      "relay": null,
+      "crew": [
+        "Gemini"
+      ],
+      "relay": "Morii 2026-12-13 确认由 Gemini 执行",
       "merges": [],
       "commits": [
         {
