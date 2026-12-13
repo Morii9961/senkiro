@@ -2,7 +2,7 @@
   "schema_version": "1.1",
   "project_id": "senkiro.main",
   "project_name": "SENKIRO",
-  "snapshot_at": "2026-12-13T10:55:53+08:00",
+  "snapshot_at": "2026-12-13T10:56:51+08:00",
   "source": {
     "branch": "integration/phase-3.5",
     "base_main_sha": "a1a4eb6",
@@ -998,9 +998,9 @@
         "worktree": "E:/Workteree/SENKIRO/p35v2-tickets",
         "review": "2026-12-12 放行，等 W3-S2 调研与 D2 裁定后开工",
         "state_note": "等 W3-S2 调研",
-        "window_state": "in_progress",
-        "last_handback": "c9ddb81；styleId 契约 v1.2 已提交，票面实现中",
-        "next_step": "Morii 指示恢复，完成后直接汇报"
+        "window_state": "ready",
+        "last_handback": "40f9e7d READY；E2E 157 过 2 跳过；契约 v1.2",
+        "next_step": "总控本地合并复跑中；执行者补 contracts README 一行"
       },
       {
         "id": "P3.5-W4-S7",
@@ -1028,6 +1028,6 @@
         "next_step": "无"
       }
     ],
-    "board_updated_at": "2026-12-13T10:55:54+08:00"
+    "board_updated_at": "2026-12-13T10:56:51+08:00"
   }
 }
