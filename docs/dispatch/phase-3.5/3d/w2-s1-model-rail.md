@@ -2,7 +2,7 @@
 
 | 正式单号 | 波次 | 执行模型 | 工作树 / 分支 | 放行前提 |
 |---|---|---|---|---|
-| `P3.5-3D-W2-S1` | Wave 2（程序化 3D 建模主力） | **Gemini 4 Neon** | `E:\Workteree\SENKIRO\p35-3d-model-rail` / `feat/p35-3d-model-rail` | 等 `W1-S1`、`W1-S4` 合入后建树放行 |
+| `P3.5-3D-W2-S1` | Wave 2（程序化 3D 建模主力） | **Gemini 4 Neon** | `E:\Workteree\SENKIRO\p35-3d-model-rail` / `feat/p35-3d-model-rail` | **已放行（2026-12-13，Wave 1 全波已合入，工作树已建）** |
 
 **来由**　按 Morii 指示，除 Blender 精模由 Astra 专项制作外，**更大体量的程序化 3D 建模由 Gemini 4 Neon 承担**。[技术预研](technical-research.md) §2.1、§2.3、§7 指出：连续走廊的轨道、轨枕、道床/路堤、高架桥、接触网导线、站台边沿/铺装/盲道必须沿 `@senkiro/rail-3d-core` 同一套弧长采样帧扫掠生成，并按块共用端环，才能做到跨块无缝、米制 UV 不跳变、且将 `W1-S4` 的精模构件按精确锚点实例化装配。
 
@@ -34,12 +34,26 @@
 - 根目录 `pnpm check`、`pnpm --filter @senkiro/rail-3d-assets test`、`pnpm build` 退出 0。
 - 报告附轨床/桥段/新大久保与新宿站外装配的网格与 Draw Call 统计，确认跨块接缝误差与 UV 连续性达标。
 
-## 独立窗口启动词（待 W1-S1/S4 合入后由主控更新基线并放行）
+## Wave 0 + W1-S1 / W1-S4 / W2-S3 裁定细项（总控 2026-12-13 冻结）
+
+1. **零新增依赖直接消费已合入基座**：
+   - `packages/rail-3d-assets/package.json` 已具备 `@senkiro/contracts`、`@senkiro/data-tokyo-3d`、`@senkiro/rail-3d-core`、`three@0.187.0` 与 `@types/three@0.187.0`，本单**无需且不得改动 `package.json` 或 `pnpm-lock.yaml`**。
+   - 沿 `@senkiro/rail-3d-core` 弧长采样帧扫掠 1,067 mm 窄轨双钢轨、道床/路堤边坡、实例化混凝土轨枕与扣件、接触网导线（**接触线高度须匹配 E235 R1 受电弓升弓高度 `5.18 m`**）、高架桥护栏/隔音墙/桥面边梁及山手线外环/并行线轻量化背景股道（严禁伪造未核实道岔）；与 `W1-S2` 新大久保 `CP-02` 北延 `240 m` 起步缓冲保持连续无断口。
+2. **消费 `W1-S4` 精模清单与严守站台门禁令**：
+   - 直接消费 `packages/rail-3d-assets/src/manifests/corridor-hero.ts` 导出的 `corridorHeroAssets`（14 件 GLB：`canopy` 6 m 节距 / 吊点 `Y=3.42 m, Z=±2.3 m`、`station-sign`、`track-sign`、`wayfinding`、`bench`、`information`、`stair-guard`、`oguard` 16 m 跨 / 墩 `X=±7.6 m`、`okubo` 12 m 跨、`pier` 埋深 `-8 m`、`portal`、`signal`、`stop-marker`、`platform-door`）；
+   - 按 `W0-S2` 与 `corridorHeroAssets.platformDoor` 硬约束：**新宿 14 番线（`none`）与新大久保 2 番线（缺逐门核测坐标）在首发走廊装配中均严禁摆放屏蔽门模块**，仅保留通用三档站台模板对未来已核实站台的可选挂点；
+   - 新宿 14 番线站台居东侧（`+Z` 朝西侧股道，南行航向约 `172.6° SSE`）、新大久保 2 番线站台居西侧（旋转朝轨，禁用负缩放）；站牌 `*_canvas` 材质槽输出独立于色调映射（`toneMapped: false`）的高对比三语/日英文字与山手绿条（`#80C241`），确保立柱/灯具不遮牌。
+3. **材质前缀与对接 `W2-S3` 适配器**：
+   - 本单程序化铁路与站台底盘材质前缀统一 `mat_rail_*`（Astra 精模实例保留 `mat_stn_*` / `mat_bridge_*`）；
+   - 只读参考 `packages/rail-3d-scene/src/adapters/world-adapters.ts` 中的 `ProceduralRailAdapter` 契约，使导出装配函数在 `W2-S3` 第二段总装时可零摩擦直接接入；
+   - 在 `packages/rail-3d-assets/src/index.ts` 仅按 Biome 字母序追加 `rail` 与 `station` 导出行，严禁触碰 `city/**`、`shaders/**`、`blender-src/**`、`assets/glb/**`、`src/manifests/**` 或 `@senkiro/station-3d`。
+
+## 独立窗口启动词（总控定稿 · 2026-12-13 正式放行）
 
 ```text
-你负责 SENKIRO Phase 3.5 3D 并行线程序化 3D 建模任务 P3.5-3D-W2-S1「程序化铁路与站场 3D 建模（道床、高架、站台与合批装配）」，执行模型 Gemini 4 Neon。在 E:\Workteree\SENKIRO\p35-3d-model-rail 打开独立窗口，分支 feat/p35-3d-model-rail。请用简体中文。先核对路径、分支、HEAD 与干净状态，再 pnpm install --frozen-lockfile。严禁在 E:\SENKIRO 或 E:\SENKIRO\worktrees\integration-phase-3.5 中写入。本线集成目标为 integration/phase-3.5-3d。
-先读集成树 E:\SENKIRO\worktrees\integration-phase-3.5-3d 下 docs/dispatch/phase-3.5/3d/w2-s1-model-rail.md、README.md、technical-research.md（§2.1、§2.3、§5.4、§7）、docs/3d-research/corridor-track-evidence.md、visual-lighting-camera-spec.md 与 docs/dispatch/HANDOFF_PROTOCOL.md。
-按 M1/M2/M3 推进，只改 ownedPaths 内文件；所有铁路/站台扫掠严格消费 @senkiro/rail-3d-core 采样帧并装配 W1-S4 精模，不改 blender-src/** 与 @senkiro/station-3d。每完成一里程碑绿灯 commit。
+你负责 SENKIRO Phase 3.5 3D 并行线程序化 3D 建模任务 P3.5-3D-W2-S1「程序化铁路与站场 3D 建模（道床、高架、站台与合批装配）」，执行模型 Gemini 4 Neon。在 E:\Workteree\SENKIRO\p35-3d-model-rail 打开独立窗口，分支 feat/p35-3d-model-rail。请用简体中文。先核对路径、分支、HEAD 与干净状态，记录开工基线，再 pnpm install --frozen-lockfile。若目录不存在，执行 git -C "E:\SENKIRO\worktrees\integration-phase-3.5-3d" worktree add "E:\Workteree\SENKIRO\p35-3d-model-rail" feat/p35-3d-model-rail 自行挂出。严禁在 E:\SENKIRO（main 检出）或 E:\SENKIRO\worktrees\integration-phase-3.5（功能线集成树）中写入，也不得改动 packages/rail-3d-assets 下 city/**、shaders/**、blender-src/**、assets/glb/**、src/manifests/**、package.json、根 pnpm-lock.yaml 或 @senkiro/station-3d。本线集成目标为 integration/phase-3.5-3d。
+先读集成树 E:\SENKIRO\worktrees\integration-phase-3.5-3d 下 docs/dispatch/phase-3.5/3d/w2-s1-model-rail.md 全文（含「Wave 0 + W1-S1 / W1-S4 / W2-S3 裁定细项」）、README.md、technical-research.md（§2.1、§2.3、§5.4、§7）、docs/3d-research/corridor-track-evidence.md、shinjuku-anchor-control-points.json、visual-lighting-camera-spec.md、packages/rail-3d-assets/src/manifests/corridor-hero.ts、packages/rail-3d-scene/src/adapters/world-adapters.ts 与 docs/dispatch/HANDOFF_PROTOCOL.md。
+按 M1/M2/M3 推进，只改 ownedPaths 内文件；所有铁路/高架/接触网（接触线高 5.18 m 匹配 E235 升弓）与三档站台扫掠严格消费 @senkiro/rail-3d-core 双精度采样帧并按 corridorHeroAssets 锚点实例化装配 W1-S4 精模，严守新宿 14 番线与新大久保 2 番线不摆未核实屏蔽门、mat_rail_* 材质槽与站牌去色调映射可读性。每完成一里程碑跑本包单测并在绿灯下 commit。
 署名：每笔提交正文后空一行，只加 Co-authored-by: gemini-code-assist[bot] <176961590+gemini-code-assist[bot]@users.noreply.github.com>，不加其他执行者的行；每次提交后用 git log -1 --format=%(trailers) 核对。
-五小时额度近 95% 时写 PAUSED_QUOTA。完成后提交 docs/dispatch/reports/p35-3d-model-rail.md，标注 P3.5-3D-W2-S1，回交 READY_FOR_MERGE、完整 HEAD、命令及退出码与合批/Draw Call 统计。合并和推送由主控 P3.5-3D-Coord 负责。
+五小时额度近 95% 时停在干净提交点并写 PAUSED_QUOTA。完成后跑根目录 pnpm check、pnpm --filter @senkiro/rail-3d-assets test 与 pnpm build，提交 docs/dispatch/reports/p35-3d-model-rail.md，标题及回执标注 P3.5-3D-W2-S1，回交 READY_FOR_MERGE、完整 HEAD、命令及退出码与轨床/桥段/站外合批及 Draw Call 统计。合并和推送由主控 P3.5-3D-Coord 负责。
 ```

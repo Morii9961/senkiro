@@ -2,7 +2,7 @@
 
 | 正式单号 | 波次 | 执行模型 | 工作树 / 分支 | 放行前提 |
 |---|---|---|---|---|
-| `P3.5-3D-W1-S4` | Wave 1（Blender 精模专项） | **Codex GPT-6.3 Astra** | `E:\Workteree\SENKIRO\p35-3d-blender-station` / `feat/p35-3d-blender-station` | **已放行（2026-12-13，`W1-S3` 已合入 `953d62c`，工作树已建）** |
+| `P3.5-3D-W1-S4` | Wave 1（Blender 精模专项） | **Codex GPT-6.3 Astra** | `E:\Workteree\SENKIRO\p35-3d-blender-station` / `feat/p35-3d-blender-station` | **已合入 `4e13468`（候选 `01bbb23`）** |
 
 **来由**　Morii 明确要求：**凡涉及精细 3D 建模与使用 Blender 的任务统一交给 Codex GPT-6.3 Astra**。[技术预研](technical-research.md) §2.3、§6、§9 指出：站外近景的辨识度核心在于「站台雨棚结构、清晰可读的站牌/14 番线导视、屏蔽门/安全边、以及大ガード（O-Guard）钢桥下穿特征」。本单用 Blender 5.3.1 脚本化产出一套高复用、低 Draw Call 的模块化站场与桥构精模 GLB，交由 `W2-S1`（Gemini 4 Neon 程序化站场装配）沿真实轨迹实例化。
 
@@ -48,3 +48,10 @@
 署名：每笔提交正文后空一行，只加 Co-authored-by: Codex <267193182+codex@users.noreply.github.com>，不加其他执行者的行；报告 Model Used 写你实际看到的 GPT-6.3 Astra 标识。每次提交后用 git log -1 --format=%(trailers) 核对。
 五小时额度近 95% 时停在干净提交点并写 PAUSED_QUOTA。完成后提交 docs/dispatch/reports/p35-3d-blender-station.md，标题及回执标注 P3.5-3D-W1-S4，回交 READY_FOR_MERGE、完整 HEAD、命令及退出码、每件模块面数/字节/原点/材质槽自检与实拍核看结论。合并和推送由主控 P3.5-3D-Coord 负责。
 ```
+
+## 验收与合入记录（总控 2026-12-13）
+
+- **合入提交**：`4e134688f931685ef6aa85ba81ad2d5dc1fd802b`（纯 `--no-ff`，零多余 trailer，合并时按 Biome 字母序干净合并 `packages/rail-3d-assets/src/index.ts`），候选 `HEAD`：`01bbb2376c94e688022b8db479060e06110b770f`，基线 `a445b72511a1dbaaeec1f38354e28e4265fe6a42`。
+- **合规核验**：全部 5 笔提交均仅含 `Co-authored-by: Codex <267193182+codex@users.noreply.github.com>`；37 个改动文件 100% 落在 `ownedPaths` 内，`e235/**`、`@senkiro/station-3d`、根依赖与锁文件零改动。
+- **体积与资产质量**：14 件 Draco L8/Q16 GLB 合计 19,528 三角面、**144,548 B**（占 1.5 MiB 预算 9.2%），最大单件 23,320 B（≤ 250 KB）；Khronos `gltf-validator` 14/14 零错误零警告；新宿 14 番线与新大久保 2 番线屏蔽门均在 `corridorHeroAssets.platformDoor` 显式禁用。
+- **集成线独立复跑**：`pnpm check`（19/19，0）、`pnpm --filter @senkiro/rail-3d-assets test`（3 文件 40/40，0）、`pnpm --filter @senkiro/rail-3d-scene test`（3 文件 14/14，0）、`pnpm build`（19/19，0，`@senkiro/web` 入口 `191.05 KiB gzip` < 200 KiB）。至此 **Wave 1 4/4 全部收官**，下游 `P3.5-3D-W2-S1` 随即建树放行。
