@@ -13,5 +13,14 @@
     "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run"
+  },
+  "dependencies": {
+    "@senkiro/contracts": "workspace:*",
+    "@senkiro/data-tokyo-3d": "workspace:*",
+    "@senkiro/rail-3d-core": "workspace:*",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@types/three": "0.187.0"
   }
 }

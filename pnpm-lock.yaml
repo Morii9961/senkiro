@@ -255,7 +255,24 @@ importers:
         specifier: ^0.45.4
         version: 0.45.4
 
-  packages/rail-3d-assets: {}
+  packages/rail-3d-assets:
+    dependencies:
+      '@senkiro/contracts':
+        specifier: workspace:*
+        version: link:../contracts
+      '@senkiro/data-tokyo-3d':
+        specifier: workspace:*
+        version: link:../data-tokyo-3d
+      '@senkiro/rail-3d-core':
+        specifier: workspace:*
+        version: link:../rail-3d-core
+      three:
+        specifier: 0.187.0
+        version: 0.187.0
+    devDependencies:
+      '@types/three':
+        specifier: 0.187.0
+        version: 0.187.0
 
   packages/rail-3d-core:
     dependencies:
