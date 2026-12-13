@@ -122,7 +122,7 @@ export const FACE_MESSAGES: Readonly<Record<Locale, FaceMessages>> = {
     faceStoreMissing:
       '当前页面未接入票种存储（共享契约尚无票种字段），保存后重开将按旧版样式显示。',
     legacyFaceNote: '未记录票种（旧版 v1 或票种记录缺失），按保存时的版式显示。',
-    fixedFaceNote: '票种版式随票种固定，不提供改色或换版。',
+    fixedFaceNote: '票种规定印出的字段；版式（纸色、地纹、排列）见下方，可预览其他公司的版式。',
     siblingParts: '同程分联',
     kindLabel: '票种',
     evidenceLabel: '版式依据',
@@ -202,7 +202,8 @@ export const FACE_MESSAGES: Readonly<Record<Locale, FaceMessages>> = {
       'この画面には券種の保存先が接続されていません（共有契約に券種項目なし）。保存後に開き直すと旧様式で表示されます。',
     legacyFaceNote:
       '券種が記録されていないきっぷです（旧 v1 または券種記録なし）。保存時の様式で表示します。',
-    fixedFaceNote: '券種ごとの様式は固定で、色替えや様式変更はできません。',
+    fixedFaceNote:
+      '券種で印字項目が決まります。様式（紙色・地紋・配置）は下で他社の様式もプレビューできます。',
     siblingParts: '同じ乗車の券',
     kindLabel: '券種',
     evidenceLabel: '様式の根拠',
@@ -284,7 +285,7 @@ export const FACE_MESSAGES: Readonly<Record<Locale, FaceMessages>> = {
     legacyFaceNote:
       'No ticket type is recorded for this ticket (legacy v1, or the type record is missing). It is shown in its saved look.',
     fixedFaceNote:
-      'Each ticket type has a fixed layout; recolouring or switching layouts is not offered.',
+      'The ticket type sets which fields print; the face style (paper, ground, layout) is below and can be previewed in other operators’ styles.',
     siblingParts: 'Tickets for the same ride',
     kindLabel: 'Ticket type',
     evidenceLabel: 'Layout basis',

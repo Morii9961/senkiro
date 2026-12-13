@@ -5,6 +5,7 @@ import {
   type LocalizedNames,
   resolveLocalizedName,
 } from '@senkiro/contracts';
+import { FACE_STYLE_SPECS, styledFaceCanvas } from './face-styles.ts';
 import {
   FARE_PRODUCT_SPECS,
   type MuseumFareProductKind,
@@ -18,6 +19,7 @@ import {
   validateRenderOptions,
 } from './guard.ts';
 import { wrapTicketText } from './layout-text.ts';
+import { buildStyledFaceSvgInner } from './render-styled-face.ts';
 import type { RenderedSvgArtifact } from './render-ticket.ts';
 import { sealRenderedArtifact } from './sealed-artifact.ts';
 
@@ -434,8 +436,21 @@ function privateFareBody(
       ${amount === null ? '' : t(800, Math.max(bottom + 20, 300), amount, { size: 34, fill: p.ink, family: FONT_PRINT, weight: 700, anchor: 'end' })}`;
 }
 
+/** Canvas of a face: v1.1 faces keep {@link FACE_CANVAS}; styled faces follow their stock. */
+export function faceCanvasOf(face: Pick<MuseumTicketFace, 'kind' | 'styleId'>): {
+  readonly width: number;
+  readonly height: number;
+} {
+  if (face.styleId === undefined) {
+    return { width: FACE_CANVAS.width, height: FACE_CANVAS.height };
+  }
+  const canvas = styledFaceCanvas(face.kind);
+  return { width: canvas.width, height: canvas.height };
+}
+
 /**
  * Internal face generator shared by face exports and the poster. Assumes validated inputs.
+ * Faces carrying a v1.2 `styleId` use the operator style; others keep the P3.5-F1 look.
  */
 export function buildFaceSvgInner(
   ticket: CommemorativeTicket,
@@ -447,6 +462,9 @@ export function buildFaceSvgInner(
   readonly defs: string;
   readonly body: string;
 } {
+  if (face.styleId !== undefined) {
+    return buildStyledFaceSvgInner(ticket, face, face.styleId, uid);
+  }
   const p = paletteFor(face.kind);
   const { width: w, height: h } = FACE_CANVAS;
   const content =
@@ -482,7 +500,10 @@ export function renderTicketFaceSvg(
   const { locale } = validateRenderOptions(rawOptions);
   const uid = `f-${face.kind}-${ticket.id.replace(/[^a-z0-9]/gi, '-')}`;
   const inner = buildFaceSvgInner(ticket, face, locale, uid);
-  const title = FARE_PRODUCT_SPECS[face.kind].uiName[locale];
+  const title =
+    face.styleId === undefined
+      ? FARE_PRODUCT_SPECS[face.kind].uiName[locale]
+      : `${FARE_PRODUCT_SPECS[face.kind].uiName[locale]} · ${FACE_STYLE_SPECS[face.styleId].uiName[locale]}`;
   const svg = [
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${inner.spec.width} ${inner.spec.height}" width="${inner.spec.width}" height="${inner.spec.height}" role="img" aria-label="${escapeXml(`${title} — ${COMMEMORATIVE_WATERMARK}`)}">`,
     `  <defs>${inner.defs}</defs>`,

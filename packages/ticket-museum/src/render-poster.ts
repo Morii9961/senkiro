@@ -288,7 +288,13 @@ function renderPosterInternal(
     face === null
       ? buildTicketSvgInner(input.ticket, locale, posterUid)
       : buildFaceSvgInner(input.ticket, face, locale, posterUid);
-  const ticketScale = (w - marginX * 2) / innerTicket.spec.width;
+  // Taller styled stock (Mars, 5.75 × 8.5) is scaled down to keep the poster's lower panels.
+  const POSTER_TICKET_MAX_HEIGHT = 580;
+  const ticketScale = Math.min(
+    (w - marginX * 2) / innerTicket.spec.width,
+    POSTER_TICKET_MAX_HEIGHT / innerTicket.spec.height,
+  );
+  const ticketX = (w - innerTicket.spec.width * ticketScale) / 2;
   const ticketY = 128;
   const ticketRenderedHeight = innerTicket.spec.height * ticketScale;
 
@@ -356,7 +362,7 @@ function renderPosterInternal(
     `  <text x="${marginX + 20}" y="78" fill="${p.muted}" font-family="${FONT_SANS}" font-size="14" dominant-baseline="hanging">${escapeXml(copy.subtitle)}</text>`,
     `  <text x="${w - marginX}" y="48" fill="${p.muted}" font-family="${FONT_MONO}" font-size="12" text-anchor="end" dominant-baseline="hanging">${escapeXml(`${copy.catalogPrefix}: ${query.region.toUpperCase()} · ${query.catalogDate}`)}</text>`,
     `  <text x="${w - marginX}" y="70" fill="${p.muted}" font-family="${FONT_MONO}" font-size="11" text-anchor="end" dominant-baseline="hanging">${escapeXml(`${query.trackVersion} / ${query.municipalityVersion}`)}</text>`,
-    `  <g transform="translate(${marginX}, ${ticketY}) scale(${ticketScale.toFixed(6)})">`,
+    `  <g transform="translate(${ticketX.toFixed(2)}, ${ticketY}) scale(${ticketScale.toFixed(6)})">`,
     `    ${innerTicket.body}`,
     `  </g>`,
     `  ${renderIlluminationStrip(linkedRide, originDisplayName, destinationDisplayName, stripY, w, marginX, p, locale)}`,

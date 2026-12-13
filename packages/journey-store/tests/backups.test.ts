@@ -654,3 +654,65 @@ it('drops invalid faces while keeping tickets and rejects unknown fareProductKin
     await scratchDb.close();
   }
 });
+
+it('v1.2 · round-trips a styled face through all 3 formats, keeps unstyled v2 faces and drops unknown styleId', async () => {
+  const styledTicket: CommemorativeTicket = {
+    ...ticketFor(legacyRide.ride.id),
+    id: 'sk:ticket:testville:styled-hankyu',
+    fareProductKind: 'private-fare',
+    face: {
+      kind: 'private-fare',
+      issuerLabel: {
+        value: '阪急電鉄',
+        status: 'ride-confirmed',
+        sourceRef: 'sk:operator:jp:hankyu',
+      },
+      trainName: { value: null, status: 'missing', sourceRef: null },
+      departureTime: { value: null, status: 'missing', sourceRef: null },
+      arrivalTime: { value: null, status: 'missing', sourceRef: null },
+      car: { value: null, status: 'missing', sourceRef: null },
+      seat: { value: null, status: 'missing', sourceRef: null },
+      amountYen: { value: 170, status: 'ride-confirmed', sourceRef: legacyRide.ride.id },
+      styleId: 'hankyu',
+    },
+    partSet: null,
+  };
+  value(await original.saveTicket(styledTicket));
+  for (const format of formats) {
+    const backup = value(await original.exportBackup(format));
+    expect(value(await restored.restoreBackup({ backup, confirmReplace: true }))).toEqual({
+      format,
+      schemaVersion: 2,
+    });
+    const list = value(await restored.listTickets());
+    expect(list.find((row) => row.id === styledTicket.id)).toEqual(styledTicket);
+    // A v2 face written before v1.2 has no styleId and still imports unchanged.
+    const unstyled = list.find((row) => row.id === faceTicket.id);
+    expect(unstyled).toEqual(faceTicket);
+    expect(
+      unstyled?.face !== null && unstyled?.face !== undefined && 'styleId' in unstyled.face,
+    ).toBe(false);
+  }
+
+  const data = await jsonOf(original);
+  const badStyle: JourneyBackup = {
+    ...data,
+    tickets: data.tickets.map((row) =>
+      row.id === styledTicket.id && row.face !== null
+        ? ({ ...row, face: { ...row.face, styleId: 'jr-logo-replica' } } as unknown as typeof row)
+        : row,
+    ),
+  };
+  for (const format of ['json', 'csv'] as const) {
+    expect(
+      value(
+        await restored.restoreBackup({
+          backup: textPayload(format, badStyle),
+          confirmReplace: true,
+        }),
+      ),
+    ).toEqual({ format, schemaVersion: 2 });
+    const list = value(await restored.listTickets());
+    expect(list.find((row) => row.id === styledTicket.id)).toEqual({ ...styledTicket, face: null });
+  }
+});

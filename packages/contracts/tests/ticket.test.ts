@@ -5,6 +5,8 @@ import {
   type CommemorativeTicket,
   type CommemorativeTicketDraft,
   ContractViolationError,
+  isTicketFaceStyleId,
+  TICKET_FACE_STYLE_IDS,
 } from '../src/index.ts';
 import { ticket } from './fixtures.ts';
 
@@ -114,6 +116,55 @@ describe('assertValidCommemorativeTicket', () => {
     expect(() =>
       assertValidCommemorativeTicket(draft({ partSet: { setId: '   ', part: 1, partCount: 1 } })),
     ).toThrow(/partSet\.setId/);
+  });
+
+  it('v1.2 · accepts an optional known face styleId and keeps v1.1 faces without it', () => {
+    const missingField = { value: null, status: 'missing', sourceRef: null } as const;
+    const fareFace = {
+      kind: 'private-fare',
+      issuerLabel: {
+        value: '阪急電鉄',
+        status: 'ride-confirmed',
+        sourceRef: 'sk:operator:jp:hankyu',
+      },
+      trainName: missingField,
+      departureTime: missingField,
+      arrivalTime: missingField,
+      car: missingField,
+      seat: missingField,
+      amountYen: { value: 170, status: 'ride-confirmed', sourceRef: 'sk:ride:jp:1' },
+    } as const;
+    expect(() =>
+      assertValidCommemorativeTicket(ticket({ fareProductKind: 'private-fare', face: fareFace })),
+    ).not.toThrow();
+    for (const styleId of TICKET_FACE_STYLE_IDS) {
+      expect(isTicketFaceStyleId(styleId)).toBe(true);
+      expect(
+        () =>
+          assertValidCommemorativeTicket(
+            ticket({ fareProductKind: 'private-fare', face: { ...fareFace, styleId } }),
+          ),
+        styleId,
+      ).not.toThrow();
+    }
+    for (const styleId of ['jnr-seiji', 'JR-EAST', '', null, 3]) {
+      expect(isTicketFaceStyleId(styleId)).toBe(false);
+      expect(
+        () =>
+          assertValidCommemorativeTicket(
+            draft({ fareProductKind: 'private-fare', face: { ...fareFace, styleId } }),
+          ),
+        String(styleId),
+      ).toThrow(/unknown face\.styleId/);
+    }
+    expect(() =>
+      assertValidCommemorativeTicket(
+        draft({
+          fareProductKind: 'private-fare',
+          face: { ...fareFace, styleId: 'hankyu', barcodeStyle: 'x' },
+        }),
+      ),
+    ).toThrow(/machine-readable/);
   });
 
   it('locks the watermark and barcode flag at the type level', () => {

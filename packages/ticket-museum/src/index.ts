@@ -27,6 +27,27 @@ export {
   rasterizeSvgToPng,
 } from './export.ts';
 export {
+  collapseOperatorSequence,
+  FACE_SIZE_BASIS,
+  FACE_STYLE_SPECS,
+  type FaceLayoutFamily,
+  type FaceStyleEvidence,
+  type FaceStyleMatch,
+  type FaceStyleMatchReason,
+  type FaceStylePalette,
+  type FaceStyleSpec,
+  type GroundPattern,
+  isJrOperatorId,
+  isTicketFaceStyleId,
+  matchFaceStyle,
+  referenceStyleFor,
+  SELECTABLE_FACE_STYLE_IDS,
+  type StyledFaceCanvas,
+  styledFaceCanvas,
+  TICKET_FACE_STYLE_IDS,
+  type TicketFaceStyleId,
+} from './face-styles.ts';
+export {
   buildMuseumTicketFace,
   describeFaceFields,
   type EvidenceLevel,
@@ -60,8 +81,9 @@ export {
   validateRenderOptions,
 } from './guard.ts';
 export { estimateTextUnits, type WrappedTicketText, wrapTicketText } from './layout-text.ts';
-export { FACE_CANVAS, renderTicketFaceSvg } from './render-face.ts';
+export { FACE_CANVAS, faceCanvasOf, renderTicketFaceSvg } from './render-face.ts';
 export { renderPosterSvg, renderPosterWithFaceSvg } from './render-poster.ts';
+export { japaneseEraDate, STYLED_VALIDITY_LINES } from './render-styled-face.ts';
 export { type RenderedSvgArtifact, renderTicketSvg } from './render-ticket.ts';
 export {
   POSTER_SPEC,

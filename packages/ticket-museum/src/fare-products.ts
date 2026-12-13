@@ -4,12 +4,15 @@ import {
   type FaceFieldStatus,
   type FaceFieldValue,
   isMuseumFareProductKind,
+  isTicketFaceStyleId,
   type JourneyTicketCandidate,
   type Locale,
   MUSEUM_FARE_PRODUCT_KINDS,
   type MuseumFareProductKind,
   type MuseumTicketFace,
+  type TicketFaceStyleId,
 } from '@senkiro/contracts';
+import { FACE_STYLE_SPECS } from './face-styles.ts';
 
 export {
   type FaceFieldStatus,
@@ -268,6 +271,11 @@ export interface MuseumFaceContext {
   readonly issuerLabel?: string | null;
   readonly issuerSourceRef?: string | null;
   readonly quotes?: Partial<Record<MuseumFareProductKind, FareQuoteEvidence | null>>;
+  /**
+   * P3.5-W4-S6 · Operators of the ride in segment order, consecutive repeats merged, as
+   * resolved by the host from the published track graph. Drives the automatic face style.
+   */
+  readonly operators?: readonly { readonly id: string; readonly label: string }[];
 }
 
 /** Values typed by the traveller while collecting (passenger-confirmed ride facts). */
@@ -316,6 +324,8 @@ export function buildMuseumTicketFace(input: {
   readonly context?: MuseumFaceContext | null;
   readonly userInput?: MuseumFaceUserInput | null;
   readonly soleProductForRide: boolean;
+  /** v1.2 operator style; omitted → a v1.1 face (P3.5-F1 look). */
+  readonly styleId?: TicketFaceStyleId | null;
 }): MuseumTicketFace {
   const { kind, candidate } = input;
   const context = input.context ?? {};
@@ -362,7 +372,10 @@ export function buildMuseumTicketFace(input: {
     amountYen = { value: ride.farePaidYen, status: 'ride-confirmed', sourceRef: ride.id };
   }
 
-  return { kind, issuerLabel, trainName, departureTime, arrivalTime, car, seat, amountYen };
+  const base = { kind, issuerLabel, trainName, departureTime, arrivalTime, car, seat, amountYen };
+  return input.styleId === undefined || input.styleId === null
+    ? base
+    : { ...base, styleId: input.styleId };
 }
 
 const FACE_KEYS = new Set([
@@ -374,6 +387,7 @@ const FACE_KEYS = new Set([
   'car',
   'seat',
   'amountYen',
+  'styleId',
 ]);
 const FIELD_KEYS = new Set(['value', 'status', 'sourceRef']);
 const STATUSES = new Set<FaceFieldStatus>([
@@ -404,6 +418,9 @@ export function validateMuseumTicketFace(raw: unknown): MuseumTicketFace {
     issues.push(`unknown fare product kind ${JSON.stringify(raw.kind)}`);
   }
   const kind = isMuseumFareProductKind(raw.kind) ? raw.kind : null;
+  if (Object.hasOwn(raw, 'styleId') && !isTicketFaceStyleId(raw.styleId)) {
+    issues.push(`unknown face styleId ${JSON.stringify(raw.styleId)}`);
+  }
 
   const checks: readonly [string, FaceFieldKey, 'string' | 'number', RegExp | null, number][] = [
     ['issuerLabel', 'issuer', 'string', null, 16],
@@ -485,7 +502,18 @@ export function describeFaceFields(
   travelDate: string,
 ): readonly FaceFieldRow[] {
   const spec = FARE_PRODUCT_SPECS[face.kind];
-  return spec.recordedFacts.map((field): FaceFieldRow => {
+  const styled = face.styleId === undefined ? null : FACE_STYLE_SPECS[face.styleId];
+  // Styled A-type faces print the validity lines seen on their reference faces.
+  const fields: FaceFieldKey[] = [...spec.recordedFacts];
+  if (styled !== null) {
+    if (!fields.includes('productTitle')) {
+      fields.splice(1, 0, 'productTitle');
+    }
+    if (face.kind !== 'jr-ltd-exp-reserved' && !fields.includes('conditions')) {
+      fields.push('conditions');
+    }
+  }
+  return fields.map((field): FaceFieldRow => {
     switch (field) {
       case 'issuer':
         return { field, ...stringRow(face.issuerLabel) };
@@ -518,11 +546,19 @@ export function describeFaceFields(
           sourceRef: face.amountYen.sourceRef,
         };
       case 'conditions':
+        if (face.kind === 'jr-ltd-exp-unreserved' || styled === null) {
+          return {
+            field,
+            status: 'product-rule',
+            value: '発売当日限り有効 · 同一列車の自由席に1回限り有効',
+            sourceRef: 'TKT-LOCAL-13B',
+          };
+        }
         return {
           field,
           status: 'product-rule',
-          value: '発売当日限り有効 · 同一列車の自由席に1回限り有効',
-          sourceRef: 'TKT-LOCAL-13B',
+          value: '発売当日限り有効 · 下車前途無効',
+          sourceRef: styled.evidence[0]?.ref ?? null,
         };
     }
     return { field, status: 'missing', value: null, sourceRef: null };

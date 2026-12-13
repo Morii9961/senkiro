@@ -11,6 +11,7 @@ import {
   type CommemorativeTicket,
   FACE_FIELD_STATUSES,
   isMuseumFareProductKind,
+  isTicketFaceStyleId,
 } from './journey.ts';
 
 export { assertHonestFareQuote } from './fare.ts';
@@ -40,6 +41,7 @@ const FACE_KEYS = new Set([
   'car',
   'seat',
   'amountYen',
+  'styleId',
 ]);
 const FACE_FIELD_KEYS = new Set(['value', 'status', 'sourceRef']);
 const FACE_STRING_FIELDS = [
@@ -77,6 +79,10 @@ function validateFaceStructure(raw: unknown, expectedKind: unknown, issues: stri
     issues.push(
       `face.kind ${JSON.stringify(raw.kind)} does not match fareProductKind ${JSON.stringify(expectedKind)}`,
     );
+  }
+
+  if (Object.hasOwn(raw, 'styleId') && !isTicketFaceStyleId(raw.styleId)) {
+    issues.push(`unknown face.styleId ${JSON.stringify(raw.styleId)}`);
   }
 
   const checkField = (key: string, kind: 'string' | 'number') => {

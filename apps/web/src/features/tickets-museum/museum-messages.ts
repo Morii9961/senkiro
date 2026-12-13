@@ -60,7 +60,7 @@ export interface MuseumMessages {
 export const MUSEUM_MESSAGES: Readonly<Record<Locale, MuseumMessages>> = {
   'zh-CN': {
     moduleTitle: '纪念票收藏册',
-    moduleSubtitle: '三套原创非有效纪念车票模板与本地高清旅程海报',
+    moduleSubtitle: '仿照各公司真实乘车券版式的非有效纪念车票与本地高清旅程海报',
     honestyBanner:
       '纪念车票永久绘制「SAMPLE · 記念用 · 乗車不可」，仅作个人纪念与足迹收藏，不包含任何条码或可乘车凭证。',
     navAlbum: '收藏册',
@@ -132,7 +132,7 @@ export const MUSEUM_MESSAGES: Readonly<Record<Locale, MuseumMessages>> = {
   },
   ja: {
     moduleTitle: '記念きっぷ収蔵帳',
-    moduleSubtitle: '3種のオリジナル記念きっぷ様式とローカル高精細ポスター',
+    moduleSubtitle: '各社の実際の乗車券様式にならった無効な記念きっぷとローカル高精細ポスター',
     honestyBanner:
       '記念きっぷには常に「SAMPLE · 記念用 · 乗車不可」を描画します。乗車券としては使えず、バーコード等は一切含みません。',
     navAlbum: '収蔵帳',
@@ -205,7 +205,8 @@ export const MUSEUM_MESSAGES: Readonly<Record<Locale, MuseumMessages>> = {
   },
   en: {
     moduleTitle: 'Keepsake Album',
-    moduleSubtitle: 'Three original non-valid ticket editions & local HD journey posters',
+    moduleSubtitle:
+      'Non-valid keepsake tickets modelled on real operator faces & local HD journey posters',
     honestyBanner:
       'Every keepsake permanently draws "SAMPLE · 記念用 · 乗車不可" into its artwork and disables all barcodes, QR, Aztec, Code128, and PDF417.',
     navAlbum: 'Album',
