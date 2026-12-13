@@ -2,7 +2,7 @@
   "schema_version": "1.1",
   "project_id": "senkiro.main",
   "project_name": "SENKIRO",
-  "snapshot_at": "2026-12-13T10:58:30+08:00",
+  "snapshot_at": "2026-12-13T11:04:53+08:00",
   "source": {
     "branch": "integration/phase-3.5",
     "base_main_sha": "a1a4eb6",
@@ -675,6 +675,15 @@
       "refs": [
         "docs/status/workflow-atlas/atlas-sources.mjs"
       ]
+    },
+    {
+      "id": "p35_round2_commons_redraws",
+      "date": "2026-12-13",
+      "by": "morii",
+      "decision": "线路记号可用 Wikimedia Commons 上忠实于官方样式的重画版补官方文件空缺，其他公司逐家查。",
+      "refs": [
+        "docs/dispatch/phase-3.5/round-2/w4-s2-atlas.md"
+      ]
     }
   ],
   "phase_3_5": {
@@ -966,7 +975,7 @@
         "state_note": "已派，第一段可开工",
         "window_state": "in_progress",
         "last_handback": "第一段已合入；第二段写区外两处已批，官方素材只有近铁可用",
-        "next_step": "等 Morii 定第三方重绘能否使用，其余继续"
+        "next_step": "Morii 已允许 Commons 重画版；逐家查后完成第二段，直接汇报"
       },
       {
         "id": "P3.5-W4-S3",
@@ -1046,6 +1055,6 @@
         "next_step": "无"
       }
     ],
-    "board_updated_at": "2026-12-13T10:58:31+08:00"
+    "board_updated_at": "2026-12-13T11:04:54+08:00"
   }
 }
