@@ -1,4 +1,18 @@
 export {
+  CITY_WORKING_SET_BUDGET_LIMITS,
+  type CityChunkBudgetMetrics,
+  type CityChunkDrawCallBreakdown,
+  type CityChunkLodTexturePolicy,
+  type CityChunkTriangleBreakdown,
+  type CorridorWorkingSetBudgetSummary,
+  computeGeometryByteLength,
+  computeInstancedMeshByteLength,
+  computeSharedTextureLibraryByteLength,
+  computeTextureByteLength,
+  selectCityChunkLodAndTexturePolicy,
+  summarizeCorridorWorkingSetBudget,
+} from './budget.ts';
+export {
   type BuildingClassificationRecord,
   type BuiltChunkBuildings,
   type BuiltFacadeBatch,
@@ -6,6 +20,16 @@ export {
   buildChunkBuildings,
   classifyBuildingArchetype,
 } from './building-builder.ts';
+export {
+  type BuildProceduralCityChunkOptions,
+  buildCorridorCityWorkingSet,
+  buildProceduralCityChunk,
+  type CorridorCityWorkingSet,
+  type CreateCityMaterialLibraryOptions,
+  createSharedCityMaterialLibrary,
+  type ProceduralCityChunkAssembly,
+  type SharedCityMaterialLibrary,
+} from './chunk-assembler.ts';
 export {
   anisotropyForTier,
   createProceduralPbrTextureSet,

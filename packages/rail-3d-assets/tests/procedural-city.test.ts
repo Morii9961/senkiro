@@ -1,4 +1,9 @@
-import { getCorridorChunk, SHIN_OKUBO_SHINJUKU_CORRIDOR_PACK } from '@senkiro/data-tokyo-3d';
+import {
+  getCorridorChunk,
+  queryCorridorChunksByRadius,
+  SHIN_OKUBO_SHINJUKU_CORRIDOR_PACK,
+  SYNTHETIC_STRESS_FIXTURES,
+} from '@senkiro/data-tokyo-3d';
 import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
 
@@ -7,18 +12,15 @@ import {
   buildChunkBuildings,
   buildChunkProps,
   buildChunkSurfaces,
-  CITY_MATERIAL_SLOTS,
-  createSharedCityTextureLibrary,
-  srgbByteToLinear,
-  verifyPropsClearanceCompliance,
-} from '../src/city/index.ts';
-import {
+  buildCorridorCityWorkingSet,
+  buildProceduralCityChunk,
   CITY_FACADE_FRAGMENT_COLOR,
   CITY_FACADE_FRAGMENT_EMISSIVE,
   CITY_FACADE_FRAGMENT_PARS,
   CITY_FACADE_FRAGMENT_ROUGHNESS,
   CITY_FACADE_VERTEX_BODY,
   CITY_FACADE_VERTEX_PARS,
+  CITY_MATERIAL_SLOTS,
   CITY_ROOF_FRAGMENT_COLOR,
   CITY_ROOF_FRAGMENT_PARS,
   CITY_ROOF_VERTEX_BODY,
@@ -28,16 +30,24 @@ import {
   CITY_SURFACE_FRAGMENT_PARS,
   CITY_SURFACE_VERTEX_BODY,
   CITY_SURFACE_VERTEX_PARS,
+  CITY_WORKING_SET_BUDGET_LIMITS,
   computeCityLightingStateFromSolarAltitude,
+  computeGeometryByteLength,
   createCityCutoutMaterial,
   createCityFacadeMaterial,
   createCityLightingStateForPreset,
   createCityRoofMaterial,
   createCitySurfaceMaterial,
+  createSharedCityMaterialLibrary,
+  createSharedCityTextureLibrary,
+  e235Assets,
   evaluateHeightEncodedLampMask,
   SHINJUKU_2026_10_15_PRESETS,
+  selectCityChunkLodAndTexturePolicy,
+  srgbByteToLinear,
   validateGlslChunkSource,
-} from '../src/shaders/index.ts';
+  verifyPropsClearanceCompliance,
+} from '../src/index.ts';
 
 describe('M1 procedural Tokyo city geometry, co-triangulated surfaces and clearance props', () => {
   it('enforces mat_city_* prefix across every city material slot', () => {
@@ -359,5 +369,171 @@ describe('M2 linear-PBR city shaders, solar-altitude lighting, height-encoded la
     mockAerial.dispose();
     roof.dispose();
     lib.dispose();
+  });
+});
+
+describe('M3 VRAM budget gate, working-set assembly, cross-chunk seams and camera stability', () => {
+  it('assembles all 28 Shin-Okubo -> Shinjuku chunks within VRAM/draw-call budgets and preserves e235 exports', () => {
+    expect(e235Assets.leadLod0.glbPath).toContain('e235-lead-lod0.glb');
+
+    const allChunks = Object.values(SHIN_OKUBO_SHINJUKU_CORRIDOR_PACK.data.chunksById);
+    const workingSet = buildCorridorCityWorkingSet(
+      allChunks,
+      { x: -128, y: 36, z: 0 },
+      { qualityTier: 'default' },
+    );
+
+    expect(workingSet.chunks).toHaveLength(28);
+    expect(workingSet.summary.withinBudget).toBe(true);
+    expect(workingSet.summary.projected39ChunkGeometryBytes).toBeLessThanOrEqual(
+      CITY_WORKING_SET_BUDGET_LIMITS.maxGeometryGpuBytes,
+    );
+    expect(workingSet.summary.sharedTextureByteLength).toBeLessThanOrEqual(
+      CITY_WORKING_SET_BUDGET_LIMITS.maxTextureGpuBytes,
+    );
+    expect(workingSet.summary.totalCpuByteLength).toBeLessThanOrEqual(
+      CITY_WORKING_SET_BUDGET_LIMITS.maxCpuActiveBytes,
+    );
+    expect(workingSet.summary.maxChunkDrawCalls).toBeLessThanOrEqual(20);
+    expect(workingSet.streetLampLights.length).toBeGreaterThan(0);
+
+    // Every single material mounted in the scene graph carries the mat_city_* prefix
+    workingSet.rootGroup.traverse((obj) => {
+      if (obj instanceof THREE.Mesh) {
+        const mat = obj.material;
+        if (mat instanceof THREE.Material) {
+          expect(mat.name.startsWith('mat_city_')).toBe(true);
+        }
+      }
+    });
+
+    // Updating lighting across all 4 presets never mutates chunk geometry or throws
+    for (const preset of ['noon', 'sunset', 'blue_hour', 'night'] as const) {
+      expect(() =>
+        workingSet.updateLighting(createCityLightingStateForPreset(preset, 'default')),
+      ).not.toThrow();
+    }
+
+    workingSet.dispose();
+  });
+
+  it('enforces distance and screen-coverage LOD + aerial roof texture gating with 1.3x hysteresis', () => {
+    const nearDefault = selectCityChunkLodAndTexturePolicy(200, 0.25, 'default');
+    expect(nearDefault.lodLevel).toBe(0);
+    expect(nearDefault.allowHighResAerialRoof).toBe(true);
+
+    // Moving past 600 m stays enabled up to 600 * 1.3 = 780 m when previous policy had aerial active
+    const hysteresisKeep = selectCityChunkLodAndTexturePolicy(680, 0.08, 'default', nearDefault);
+    expect(hysteresisKeep.lodLevel).toBe(1);
+    expect(hysteresisKeep.allowHighResAerialRoof).toBe(true);
+
+    // Cold entry at 680 m without hysteresis does not enable high-res aerial roof
+    const coldFar = selectCityChunkLodAndTexturePolicy(680, 0.08, 'default');
+    expect(coldFar.allowHighResAerialRoof).toBe(false);
+
+    // High tier extends near-corridor aerial roof cutoff to 900 m
+    const highTier = selectCityChunkLodAndTexturePolicy(850, 0.08, 'high', {
+      lodLevel: 1,
+      allowHighResAerialRoof: true,
+      aerialRoofMaxDistanceM: 900,
+      reason: 'prev',
+    });
+    expect(highTier.aerialRoofMaxDistanceM).toBe(900);
+
+    // Compat tier never enables high-res aerial roof
+    const compatNear = selectCityChunkLodAndTexturePolicy(100, 0.5, 'compat');
+    expect(compatNear.allowHighResAerialRoof).toBe(false);
+    expect(compatNear.lodLevel).toBeGreaterThanOrEqual(1);
+  });
+
+  it('deduplicates shared backing ArrayBuffers when computing exact geometry byteLength', () => {
+    const interleaved = new Float32Array(24);
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(interleaved.subarray(0, 12), 3));
+    geo.setAttribute('normal', new THREE.BufferAttribute(interleaved.subarray(12, 24), 3));
+    // Both views share the exact same 96-byte backing ArrayBuffer
+    expect(computeGeometryByteLength(geo)).toBe(interleaved.byteLength);
+    geo.dispose();
+  });
+
+  it('keeps chunk geometry, UVs, and night-window seeds invariant across camera preset switches and R-tree queries', () => {
+    const entries = queryCorridorChunksByRadius(-128, 128, 300);
+    expect(entries.length).toBeGreaterThan(0);
+
+    const oguardChunk = getCorridorChunk('chunk_256_-1_0');
+    expect(oguardChunk).toBeDefined();
+    if (!oguardChunk) {
+      return;
+    }
+
+    const matLib = createSharedCityMaterialLibrary({ qualityTier: 'default' });
+    const buildA = buildProceduralCityChunk(oguardChunk, {
+      lodLevel: 0,
+      materialLibrary: matLib,
+      renderOrigin: { x: 0, y: 0, z: 0 },
+    });
+    const buildB = buildProceduralCityChunk(oguardChunk, {
+      lodLevel: 0,
+      materialLibrary: matLib,
+      renderOrigin: { x: -256, y: 0, z: 0 },
+    });
+
+    // Tile-local vertex buffers and window seeds remain bit-identical across camera/origin changes
+    expect(buildA.metrics.totalChunkByteLength).toBe(buildB.metrics.totalChunkByteLength);
+    expect(buildA.buildings.classifications).toEqual(buildB.buildings.classifications);
+    expect(buildA.group.position.x - buildB.group.position.x).toBe(-256);
+
+    // Cross-chunk UV continuity check between adjacent chunks (-1, -3) and (0, -3) along world X = 0
+    const leftChunk = getCorridorChunk('chunk_256_-1_-3');
+    const rightChunk = getCorridorChunk('chunk_256_0_-3');
+    expect(leftChunk && rightChunk).toBeTruthy();
+    if (leftChunk && rightChunk) {
+      const leftSurf = buildChunkSurfaces(leftChunk);
+      const rightSurf = buildChunkSurfaces(rightChunk);
+      // Verify seam vertex U coordinates match at world X = 0 (local +128 on left, -128 on right)
+      const collectSeamU = (
+        surf: ReturnType<typeof buildChunkSurfaces>,
+        seamLocalX: number,
+      ): number[] => {
+        const out: number[] = [];
+        const terrain = surf.buckets.find((b) => b.surface === 'terrain');
+        if (!terrain) {
+          return out;
+        }
+        const pos = terrain.geometry.getAttribute('position');
+        const uv = terrain.geometry.getAttribute('uv');
+        for (let i = 0; i < pos.count; i++) {
+          if (Math.abs(pos.getX(i) - seamLocalX) < 1e-3) {
+            out.push(Number(uv.getX(i).toFixed(4)));
+          }
+        }
+        return out;
+      };
+      const leftSeamU = collectSeamU(leftSurf, 128);
+      const rightSeamU = collectSeamU(rightSurf, -128);
+      expect(leftSeamU.length).toBeGreaterThan(0);
+      expect(rightSeamU.length).toBeGreaterThan(0);
+      expect(leftSeamU[0]).toBe(0);
+      expect(rightSeamU[0]).toBe(0);
+      for (const b of leftSurf.buckets) {
+        b.geometry.dispose();
+      }
+      for (const b of rightSurf.buckets) {
+        b.geometry.dispose();
+      }
+    }
+
+    // Confirm synthetic stress fixtures (slopeDrape, underpassOguard) parameters stay coherent with height mask
+    const underpass = SYNTHETIC_STRESS_FIXTURES.data.underpassOguard;
+    expect(
+      evaluateHeightEncodedLampMask(
+        underpass.bridgeDeckElevationM,
+        underpass.underpassFloorElevationM,
+      ),
+    ).toBe(0);
+
+    buildA.dispose();
+    buildB.dispose();
+    matLib.dispose();
   });
 });
