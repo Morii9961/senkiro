@@ -18,7 +18,12 @@ import {
   type TrackGraph,
   type TrackSegment,
 } from '@senkiro/contracts';
-import { getJapanPrefecture, JAPAN_NATIONAL_SOURCES, JAPAN_REGIONS } from '@senkiro/data-japan';
+import {
+  getJapanPrefecture,
+  getKantoStationPrefecture,
+  JAPAN_NATIONAL_SOURCES,
+  JAPAN_REGIONS,
+} from '@senkiro/data-japan';
 import {
   kansaiStationMunicipalityCodes,
   unresolvedKansaiStationMunicipalities,
@@ -184,7 +189,11 @@ export function FootprintAtlas({
       { region: 'kansai', graph: trackGraph, stationPrefecture: kansaiPrefecture },
     ];
     if (kanto !== null) {
-      catalogs.push({ region: 'kanto', graph: kanto });
+      catalogs.push({
+        region: 'kanto',
+        graph: kanto,
+        stationPrefecture: getKantoStationPrefecture,
+      });
     }
     return computeFootprintCompletion(catalogs, litSegmentIds, catalogDate);
   }, [trackGraph, kanto, litSegmentIds, catalogDate]);
@@ -337,12 +346,10 @@ export function FootprintAtlas({
     if (!collectedRegions.has(region.id)) {
       return <p className={styles.note}>{m.regionNotCollected}</p>;
     }
-    if (region.id === 'kanto') {
-      return <p className={styles.note}>{m.kantoNote}</p>;
-    }
     const entry = completion.byScope.get(region.id);
     return (
       <p className={styles.note}>
+        {region.id === 'kanto' ? `${m.kantoNote} ` : ''}
         {m.crossNote}
         {entry !== undefined && entry.unassignedSegments > 0
           ? ` ${formatTemplate(m.unassignedNote, { n: String(entry.unassignedSegments) })}`

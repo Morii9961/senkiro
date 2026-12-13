@@ -7,16 +7,22 @@ import { readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gunzipSync } from 'node:zlib';
+import { kantoTrackGraph } from '@senkiro/data-kansai/kanto-preview';
 import { decodeMvtTile } from '@senkiro/data-pipeline';
 import { describe, expect, it } from 'vitest';
 import {
   getJapanPrefecture,
+  getKantoStationPrefecture,
   JAPAN_FRAME,
   JAPAN_NATIONAL_ARCHIVE,
   JAPAN_NATIONAL_SOURCES,
   JAPAN_PREFECTURES,
   JAPAN_RAW_ARCHIVES,
   JAPAN_REGIONS,
+  KANTO_STATION_PREFECTURE_EXCEPTIONS,
+  KANTO_STATION_PREFECTURE_RULE,
+  KANTO_STATION_PREFECTURE_STATS,
+  KANTO_STATION_PREFECTURES,
   regionFrame,
 } from '../src/index.ts';
 
@@ -268,5 +274,53 @@ describe('area table: all Japan → eight regions → 47 prefectures', () => {
     expect(tokyo?.[1]).toBeGreaterThan(35);
     expect(tokyo?.[0]).toBeGreaterThan(138.8);
     expect(tokyo?.[2]).toBeLessThan(140.2);
+  });
+});
+
+describe('Kanto preview stations → prefectures (N03-2026 point-in-polygon)', () => {
+  it('covers every Kanto preview station exactly once with 08–14 or null', () => {
+    const ids = kantoTrackGraph.stations.map((station) => station.id as string).sort();
+    expect(Object.keys(KANTO_STATION_PREFECTURES).sort()).toEqual(ids);
+    const kanto = JAPAN_REGIONS.find((region) => region.id === 'kanto')?.prefectureCodes ?? [];
+    expect([...KANTO_STATION_PREFECTURE_RULE.prefectureCodes]).toEqual([...kanto]);
+    for (const code of Object.values(KANTO_STATION_PREFECTURES)) {
+      expect(code === null || kanto.includes(code)).toBe(true);
+    }
+    expect(KANTO_STATION_PREFECTURE_RULE.borderBufferMeters).toBe(50);
+  });
+
+  it('places the sample stations in their prefectures', () => {
+    const samples: Record<string, string> = {
+      'sk:station:kanto:jr-east-shinjuku': '13',
+      'sk:station:kanto:jr-east-yokohama': '14',
+      'sk:station:kanto:jr-east-omiya': '11',
+      // The preview catalogue has no 千葉 station; 浦安 and 市川真間 stand in for Chiba.
+      'sk:station:kanto:tokyo-metro-003875': '12',
+      'sk:station:kanto:keisei-003380': '12',
+      'sk:station:kanto:jr-east-kawasaki': '14',
+      'sk:station:kanto:jr-east-kawaguchi': '11',
+      'sk:station:kanto:tokyu-futako-tamagawa': '13',
+    };
+    for (const [id, code] of Object.entries(samples)) {
+      expect(getKantoStationPrefecture(id), id).toBe(code);
+    }
+  });
+
+  it('leaves stations outside 08–14 or near a border unassigned and lists them', () => {
+    const nulls = Object.entries(KANTO_STATION_PREFECTURES)
+      .filter(([, code]) => code === null)
+      .map(([id]) => id)
+      .sort();
+    expect(KANTO_STATION_PREFECTURE_EXCEPTIONS.map((item) => item.stationId).sort()).toEqual(nulls);
+    const stats = KANTO_STATION_PREFECTURE_STATS;
+    expect(stats.stations).toBe(kantoTrackGraph.stations.length);
+    expect(stats.assigned + stats.border + stats.outside).toBe(stats.stations);
+    expect(
+      Object.values(stats.byPrefecture as Record<string, number>).reduce((sum, n) => sum + n, 0),
+    ).toBe(stats.assigned);
+    // 熱海・函南・三島 lie in Shizuoka (22), outside the Kanto outlines.
+    expect(getKantoStationPrefecture('sk:station:kanto:jr-east-atami')).toBeNull();
+    expect(getKantoStationPrefecture('sk:station:kanto:jr-central-mishima')).toBeNull();
+    expect(getKantoStationPrefecture('sk:station:kanto:no-such-station')).toBeNull();
   });
 });

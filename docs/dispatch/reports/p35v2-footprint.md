@@ -1,3 +1,24 @@
+# 第三段状态：PAUSED_QUOTA（2026-12-13，5 小时额度 100%，12:50Z 重置）
+
+关东车站→都道府县（总控批复的方案）。代码已完成，本笔是**检查点，不可合入**；还差关东实拍、四配置全量 E2E，以及 READY 报告。
+
+- 基线：从集成线 `8e7a8a6` 快进（`git merge --ff-only integration/phase-3.5`）。
+- 改动只在批复范围内：build-japan.ts、新的 `src/generated/kanto-station-prefectures.ts`、data-japan 的 index.ts / tests / package.json（devDependencies 只加 `@senkiro/data-kansai`）、pnpm-lock.yaml（只多 data-japan importer 里一个 `link:../data-kansai`，+3 行）、FootprintAtlas.tsx、footprint-messages.ts、两份足迹测试。
+- 规则：用全精度 N03-2026 08–14 轮廓（不简化）做点在多边形判断（奇偶规则，含飞地）。车站落在某都县内、但离另一都县轮廓不到 50 m，或不落在 08–14 任何一个内，一律输出 null。
+- 结果：482 站中 478 站有归属（埼玉 11、千叶 6、东京 432、神奈川 29；茨城、栃木、群马为 0，预览目录里本来就没有这三县的站）。没有站落在 50 m 县界缓冲内。4 站在 08–14 之外（JR 东海 熱海、函南、三島，JR 东日本 熱海，都在静冈县），输出 null，计入“未归属”。
+- 样例站：新宿 13、横浜 14、大宮 11；预览目录里**没有“千葉”站**，千叶用浦安、市川真间（都是 12）代替；另有川崎 14、川口 11、二子玉川 13。
+- 已跑：
+  - data:build：首跑 0（pmtiles 与 national.ts 字节不变）；修正后复跑 0（结果相同）。
+  - data-japan vitest：11/11，退出 0。
+  - 足迹单测：9/9，退出 0。
+  - 根目录 check：首跑 **1**（data-japan typecheck 有 2 处，test 因此一并失败；build 0）。修正后复跑 check 0、build 0、test 0。
+- 恢复步骤：
+  1. `vite build` 后跑足迹 E2E（chromium）与四配置全量。
+  2. 用 scratchpad `capture-kanto.mjs <outDir>` 对 `vite preview` 27533 实拍 全国/关东/东京都/神奈川 × 深浅 × 1440×900/390×844，逐张核看。
+  3. 报告改 READY，回报总控。
+
+---
+
 # Dispatch Report — P3.5-W4-S5 全屏足迹大地图与分层完成度（第二段：全国底图）
 
 - **Status**: `READY_FOR_MERGE`（第二段完成；第一段检查点 `dcad4ce` 的报告保留在下文）

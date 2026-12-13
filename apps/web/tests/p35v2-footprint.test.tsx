@@ -327,8 +327,14 @@ describe('P3.5-W4-S5 full-screen panel', () => {
         container.querySelector('[data-footprint-scope="kanto"] [data-footprint-figures=""]'),
       ).not.toBeNull(),
     );
+    // Kanto stations now resolve to prefectures (N03-2026): Tokyo shows figures, unlit.
     const tokyo = container.querySelector('[data-footprint-scope="pref-13"]') as HTMLElement;
-    expect(within(tokyo).getByText(m.notCollected)).toBeInTheDocument();
+    expect(tokyo.textContent).toContain(`${m.segments} 0 /`);
+    const kanagawa = container.querySelector('[data-footprint-scope="pref-14"]') as HTMLElement;
+    expect(kanagawa.textContent).toContain(`${m.segments} 0 /`);
+    // Gunma has no station in the Kanto preview catalogue: still no figures.
+    const gunma = container.querySelector('[data-footprint-scope="pref-10"]') as HTMLElement;
+    expect(within(gunma).getByText(m.notCollected)).toBeInTheDocument();
     const osaka = container.querySelector('[data-footprint-scope="pref-27"]') as HTMLElement;
     expect(osaka.textContent).toContain(`${m.segments} 3 /`);
     expect(container.querySelectorAll('[data-segment-id][data-lit="true"]')).toHaveLength(3);
@@ -415,11 +421,12 @@ describe('P3.5-W4-S5 full-screen panel', () => {
     fireEvent.click(within(card).getByRole('button', { name: m.jumpHere }));
     const map = container.querySelector('[data-mock-footprint-map]') as HTMLElement;
     expect(JSON.parse(map.dataset.bounds ?? '')).toEqual(footprintJumpBounds('pref-01'));
-    // A Kanto prefecture is in a collected region but has no per-prefecture data yet.
+    // A Kanto prefecture now has per-prefecture figures from the N03-2026 station table.
     fireEvent.click(screen.getByRole('button', { name: 'mock-click-tokyo' }));
     const tokyo = container.querySelector('[data-footprint-area="13"]') as HTMLElement;
     expect(tokyo.dataset.collected).toBe('true');
-    expect(within(tokyo).getByText(m.areaNoPrefectureData)).toBeInTheDocument();
+    expect(within(tokyo).queryByText(m.areaNoPrefectureData)).toBeNull();
+    expect(tokyo.textContent).toContain(`${m.segments} 0 /`);
     // Both national sources are credited in the panel.
     const sources = container.querySelector('[data-footprint-sources]') as HTMLElement;
     expect(sources.textContent).toContain('国土数値情報（鉄道データ）');

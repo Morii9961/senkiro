@@ -160,6 +160,16 @@ test('footprint opens full screen, jumps areas, lights rides and floats evidence
   await expect(area).toContainText('未收录');
   await page.getByRole('button', { name: '关闭证据浮层' }).click();
 
+  // Kanto stations resolve to prefectures (N03-2026): Tokyo and Kanagawa show figures.
+  for (const code of ['13', '14']) {
+    await expect(
+      page.locator(`[data-footprint-scope="pref-${code}"] [data-footprint-figures=""]`),
+    ).toContainText('区段完乘 0 /');
+  }
+  await expect(
+    page.locator('[data-footprint-scope="pref-10"] [data-footprint-figures="none"]'),
+  ).toHaveCount(1);
+
   // The footprint's own section links leave it.
   await page.locator('[data-footprint-section="log"]').click();
   await expect(page.locator('[data-footprint-fullscreen]')).toHaveCount(0);
