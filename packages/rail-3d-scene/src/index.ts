@@ -12,6 +12,46 @@ export {
   type TimerQueryHandle,
 } from './gpu/lifecycle.ts';
 export {
+  computeHeightBleedMask,
+  HeightEncodedLamplightMap,
+  LAMPLIGHT_GLSL_CHUNK,
+  LAMPLIGHT_HEIGHT_FADE_END_M,
+  LAMPLIGHT_HEIGHT_FADE_START_M,
+  type LamplightMapConfig,
+  type StreetLampSource,
+} from './lighting/lamplight-map.ts';
+export {
+  CANOPY_EXPOSURE_TAU_SEC,
+  type CanopyZone,
+  clampExposure,
+  computeCanopyFactor,
+  DEFAULT_SHINJUKU_CANOPY_ZONES,
+  EXPOSURE_MAX,
+  EXPOSURE_MIN,
+  ExposureController,
+  type ExposureState,
+  evaluateLightingFromSolar,
+  LIGHTING_LOOKBOOK_PRESETS,
+  type LightingLookbookParams,
+  QUALITY_PROFILES,
+  type QualityTierProfile,
+} from './lighting/presets-and-exposure.ts';
+export {
+  configureLinearWebGLRenderer,
+  enforceLinearPbrMaterial,
+  type LightingRigOptions,
+  type LightingUpdateResult,
+  SceneLightingRig,
+} from './lighting/sky-ibl-shadow.ts';
+export {
+  computePresetSolarEphemeris,
+  computeSolarEphemeris,
+  SHINJUKU_PRESET_JST_ISO,
+  SHINJUKU_REFERENCE_OBSERVER,
+  type SolarEphemerisResult,
+  type SolarObserver,
+} from './lighting/solar-ephemeris.ts';
+export {
   type CachedTileEntry,
   CorridorStreamScheduler,
   type StreamCameraInput,
