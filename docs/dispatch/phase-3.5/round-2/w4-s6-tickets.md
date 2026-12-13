@@ -51,3 +51,7 @@
 2. **CR-2**：`apps/web/src/features/journey/web-journey-session.ts` 的 `resolveJourneyFaceContext` 只加返回按分段顺序的 `operators`；`MuseumFaceContext` 加可选 `operators`。
 3. 京阪、阪神、Osaka Metro 只取版式、用中性纸色，纳入自动匹配，报告注明颜色无证据。其余运营方与多家私铁之间用通用原创样式并注明。
 
+## 验收：合入（总控 2026-12-13）
+
+回交 `40f9e7d` READY_FOR_MERGE（Opus 窗口，5 笔提交只署 Opus）。核对：27 个文件全在写区和 S0 批复内；`backup.ts` 只在 `isValidBackupFace` 里加了 `styleId` 校验，`web-journey-session.ts` 只加了 `operators`；为了留在字形子集内改的措辞读起来自然，接受。与已合入的 S4、S5 第一段、S2 第一段都无冲突。合并后根目录 install、check、test（Web 281 条）、build 退出 0；`vite build` 后四配置全量 E2E 首跑 164 过、2 跳过（只在设了 `SENKIRO_TICKET_SHOTS` 时运行的实拍用例）。补提交 `0202ede` 只把 `packages/contracts/README.md` 第 4 行改为 v1.2，随后合入。
+未测项转后续：连络券在真实录入界面上的 E2E（交 W5）；详情页改版式不写回已保存的票（另开一单）；南海版式目前只能手动选。
