@@ -2,7 +2,7 @@
   "schema_version": "1.1",
   "project_id": "senkiro.main",
   "project_name": "SENKIRO",
-  "snapshot_at": "2026-12-13T11:35:32+08:00",
+  "snapshot_at": "2026-12-13T11:37:24+08:00",
   "source": {
     "branch": "integration/phase-3.5",
     "base_main_sha": "a1a4eb6",
@@ -960,9 +960,9 @@
         "worktree": "E:/Workteree/SENKIRO/p35v2-layout",
         "review": "2026-12-12 放行",
         "state_note": "已派，待开窗",
-        "window_state": "in_progress",
+        "window_state": "paused",
         "last_handback": "Opus 重做 092a0b6；最终全量 E2E 运行中",
-        "next_step": "跑完后直接汇报 READY"
+        "next_step": "Morii 指示全部暂停，等候恢复"
       },
       {
         "id": "P3.5-W4-S2",
@@ -973,9 +973,9 @@
         "worktree": "E:/Workteree/SENKIRO/p35v2-atlas",
         "review": "2026-12-12 放行",
         "state_note": "已派，第一段可开工",
-        "window_state": "in_progress",
+        "window_state": "paused",
         "last_handback": "第一段已合入；第二段写区外两处已批，官方素材只有近铁可用",
-        "next_step": "Morii 已允许 Commons 重画版；逐家查后完成第二段，直接汇报"
+        "next_step": "Morii 指示全部暂停，等候恢复"
       },
       {
         "id": "P3.5-W4-S3",
@@ -1014,7 +1014,7 @@
         "state_note": "已派，第一段可开工",
         "window_state": "ready",
         "last_handback": "第二段 d485a18 READY；data-japan 5.21 MiB；全量 E2E 155",
-        "next_step": "额度重置后总控验收合并（另问关东府县为何显示未收录）"
+        "next_step": "Morii 指示暂停；恢复后总控验收第二段"
       },
       {
         "id": "P3.5-W4-S6",
@@ -1055,6 +1055,6 @@
         "next_step": "无"
       }
     ],
-    "board_updated_at": "2026-12-13T11:35:32+08:00"
+    "board_updated_at": "2026-12-13T11:37:24+08:00"
   }
 }
