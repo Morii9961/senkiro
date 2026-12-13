@@ -66,10 +66,10 @@ export const FOOTPRINT_MESSAGES: Readonly<Record<Locale, FootprintStrings>> = {
     sourcesNote:
       '灰色全国线路与都道府县边界经简化，只作显示，不计入完成度；关西、关东的区段与车站仍用 N02-24 目录。',
     evidenceSourcesNote:
-      '府县归属：关西车站按 e-Stat 2020 年国势调查的市区町村；全国都道府县边界取国土数値情報 N03-2026。',
+      '府县归属：关西车站按 e-Stat 2020 年国势调查的市区町村；关东车站按国土数値情報 N03-2026 都县边界（离县界 50 m 内或在关东七都县以外的不归属）；全国都道府县边界同取 N03-2026。',
     areaNotCollected:
       '本期只收录近畿（关西）与关东的车站数据。这里的灰色线路来自国土数値情報 N02-25，只作显示，不能点亮，也不计入完成度。',
-    areaNoPrefectureData: '关东预览目录的车站还没有按都县归属，这一层暂不显示数字。',
+    areaNoPrefectureData: '已收录的车站目录在这里没有车站，所以这一层不显示数字。',
     jumpHere: '跳到这里',
   },
   ja: {
@@ -104,11 +104,10 @@ export const FOOTPRINT_MESSAGES: Readonly<Record<Locale, FootprintStrings>> = {
     sourcesNote:
       '灰色の全国路線と都道府県界は簡略化した表示専用で、完乗率には数えません。関西・関東の区間と駅は N02-24 のままです。',
     evidenceSourcesNote:
-      '府県の帰属：関西の駅は e-Stat 2020 年国勢調査の市区町村、全国の都道府県界は国土数値情報 N03-2026。',
+      '府県の帰属：関西の駅は e-Stat 2020 年国勢調査の市区町村、関東の駅は国土数値情報 N03-2026 の都県界（県境から 50 m 以内と関東 1 都 6 県の外の駅は未確定）、全国の都道府県界も N03-2026。',
     areaNotCollected:
       '今回は近畿（関西）と関東の駅データだけを収録しています。ここの灰色の路線は国土数値情報 N02-25 による表示専用で、点灯も集計もしません。',
-    areaNoPrefectureData:
-      '関東プレビューの駅はまだ都県に振り分けていないため、この階層は数字を出しません。',
+    areaNoPrefectureData: '収録済みの駅目録にはここの駅がないため、この階層は数字を出しません。',
     jumpHere: 'ここへ移動',
   },
   en: {
@@ -145,11 +144,11 @@ export const FOOTPRINT_MESSAGES: Readonly<Record<Locale, FootprintStrings>> = {
     sourcesNote:
       'The grey all-Japan lines and prefecture borders are simplified, for display only, and never counted. Kansai and Kanto segments and stations stay on the N02-24 catalogue.',
     evidenceSourcesNote:
-      'Prefecture attribution: Kansai stations by e-Stat 2020 census municipalities; all-Japan prefecture borders from KSJ N03-2026.',
+      'Prefecture attribution: Kansai stations by e-Stat 2020 census municipalities; Kanto stations by KSJ N03-2026 prefecture borders (stations within 50 m of a border or outside the seven Kanto prefectures stay unassigned); all-Japan prefecture borders from KSJ N03-2026 too.',
     areaNotCollected:
       'Only Kinki (Kansai) and Kanto station data are collected so far. The grey lines here come from KSJ N02-25 for display only: they cannot be lit and are not counted.',
     areaNoPrefectureData:
-      'Kanto preview stations are not yet assigned to prefectures, so this level shows no figures.',
+      'The collected station catalogues have no stations here, so this level shows no figures.',
     jumpHere: 'Go here',
   },
 };

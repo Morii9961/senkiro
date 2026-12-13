@@ -1,3 +1,80 @@
+# Dispatch Report — P3.5-W4-S5 第三段：关东车站→都道府县
+
+- **Status**: `READY_FOR_MERGE`（第三段完成；第二段与第一段报告保留在下文）
+- **Branch**: `feat/p35v2-footprint`，基于集成线 `8e7a8a6`（`git merge --ff-only integration/phase-3.5`）
+- **Head Commit**: 本报告所在提交。代码检查点 `8febb76`，本笔另含 E2E 断言修正（只改测试）
+- **Model Used**: Claude Opus 5.5；每笔只带 `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`，已用 `git log -1 --format=%(trailers)` 核对
+
+## S3-1 写区（与批复一致）
+
+- `packages/data-japan/scripts/build-japan.ts`
+- 新文件 `packages/data-japan/src/generated/kanto-station-prefectures.ts`
+- `packages/data-japan/src/index.ts`：导出四个常量，加 `getKantoStationPrefecture`
+- `packages/data-japan/tests/japan-national.test.ts`
+- `packages/data-japan/package.json`：devDependencies 只加 `"@senkiro/data-kansai": "workspace:*"`
+- `pnpm-lock.yaml`：+3 行，只是 data-japan importer 里的 `link:../data-kansai`，无外部包
+- `apps/web/src/features/atlas/journey/FootprintAtlas.tsx`
+- `apps/web/src/features/atlas/journey/footprint-messages.ts`
+- `apps/web/tests/p35v2-footprint.test.tsx`
+- `apps/web/tests/e2e/p35v2-footprint.spec.ts`
+- 本报告
+
+## S3-2 做法
+
+- 只补“车站→都道府县”，不补市区町村。数据只用已核哈希的 N03-2026 08–14 分县包。
+- 判定用全精度轮廓（融合后、不简化），按奇偶规则做点在多边形，飞地也照样判断。
+- 车站落在一个都县内，且离其他 08–14 轮廓都在 50 m 以上，才给出代码。不在任何一个内、在多个内、或离别县不到 50 m，一律输出 `null`，界面计入“未归属”。
+- 足迹把 `getKantoStationPrefecture` 作为关东目录的 `stationPrefecture`。跨都县区段两侧都计；两端都未归属的区段只计入地方合计，界面写明数量。
+- 茨城、栃木、群马在预览目录里没有车站，仍显示“未收录”。区域卡文案改为“已收录的车站目录在这里没有车站”。
+- 证据卡下方的来源说明补充了关东车站的归属依据。
+
+## S3-3 结果
+
+- 482 站中 478 站有归属：埼玉 11、千叶 6、东京 432、神奈川 29；茨城、栃木、群马为 0。
+- 落在 50 m 县界缓冲内的歧义站：**0** 个。
+- 在 08–14 以外：**4** 站，都在静冈县：
+  - JR 东海 熱海
+  - JR 东日本 熱海
+  - 函南
+  - 三島
+- 关东地方因此有 3 个区段两端都未归属，只计入地方合计。
+- 样例站：新宿 13、横浜 14、大宮 11。预览目录里**没有“千葉”站**，千叶用浦安、市川真间验证（都是 12，总控已接受）。另核对了川崎 14、川口 11、二子玉川 13。
+- 都县分母：东京 0/464、神奈川 0/32、埼玉 0/13、千叶 0/6。跨都县区段两侧都计，所以合计大于地方的 503。千叶这 6 段在目录里没有营业里程，显示“无已知营业里程”。
+
+## S3-4 验收命令（首跑与复跑分开）
+
+| 命令 | HEAD | 退出码 | 摘要 |
+|---|---|---|---|
+| `pnpm install`（加 devDependency 后） | 8e7a8a6+ | 0 | lockfile +3 行，如上 |
+| `pnpm --filter @senkiro/data-japan run data:build` 首跑 | 8e7a8a6+ | 0 | 131.5 s；pmtiles 与 national.ts 字节不变 |
+| 同上 复跑（类型修正后） | 8febb76 前 | 0 | 结果相同 |
+| `vitest run`（packages/data-japan） | 8febb76 前 | 0 | 11/11 |
+| `vitest run tests/p35v2-footprint.test.tsx`（apps/web） | 8febb76 前 | 0 | 9/9 |
+| `pnpm check` 首跑 | 8febb76 前 | **1** | data-japan typecheck 2 处：`names.ja` 可能为 null；`as const` 统计值的 reduce |
+| `pnpm build` 首跑 | 同上 | 0 | |
+| `pnpm test` 首跑 | 同上 | **1** | 由同一处 typecheck 连带 |
+| `pnpm check` / `pnpm build` / `pnpm test` 复跑 | 8febb76 | 0 / 0 / 0 | test 29 个任务全部成功 |
+| `vite build` + `pnpm run test:e2e`（**四配置全量**，端口 27532）首跑 | 8febb76 | **1** | 171 passed / **1 failed** / 2 skipped，19.6 min。失败项是 chromium `p35v2-footprint.spec.ts:61`：第 90–92 行的旧断言仍期望东京“无数字”（第二段时的假设） |
+| `playwright test tests/e2e/p35v2-footprint.spec.ts --project=chromium` 复跑（断言改为东京显示“区段完乘 0 /”） | 本笔 | 0 | 2/2 |
+
+按总控要求（每周额度 74%）没有重跑全量。修正只动了这份 spec，这份 spec 的复跑已通过。web 的 `tsc --noEmit` 与 biome 也对修改后的 spec 跑过，退出 0。
+
+## S3-5 实拍（16 张，逐张打开看过）
+
+`E:\Workteree\SENKIRO-evidence\2026-12-13\p35v2-footprint-stage3\{desktop,mobile}-{dark,light}-{japan,kanto,tokyo,kanagawa}.png`。生产构建，`vite preview` 端口 27533，用 E2E 接缝种 5 条关西乘车。
+- 全国：43 / 1411。
+- 关东：0 / 503，七都县标签都在。
+- 东京都、神奈川：列表里埼玉、千叶、东京、神奈川都显示数字，茨城、栃木、群马显示“未收录”；关东一行注明“另有 3 个区段两端车站未归属府县”。
+- 深浅两套主题、桌面与手机布局都正常。
+
+## S3-6 未测
+
+- 关东乘车点亮：关东仍是预览目录，不能记录乘车，所以实拍和 E2E 中关东都是 0。
+- 与 08–14 以外县的边界缓冲：只加载了 08–14，所以离静冈、山梨等县界 50 m 内的站不会标成歧义。判定仍用 N03 全精度轮廓，静冈 4 站因此为 null。
+- 本单新用例在 firefox、webkit、chromium-software 上的运行（配置归 W5，与前两段相同）。
+
+---
+
 # Dispatch Report — P3.5-W4-S5 全屏足迹大地图与分层完成度（第二段：全国底图）
 
 - **Status**: `READY_FOR_MERGE`（第二段完成；第一段检查点 `dcad4ce` 的报告保留在下文）

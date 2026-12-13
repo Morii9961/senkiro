@@ -11,8 +11,15 @@
  * (decision D4). Both sources are CC BY 4.0 and must be credited wherever they are shown.
  */
 import { type LocalizedNames, makeLocalizedNames, type SourceRecord } from '@senkiro/contracts';
+import { KANTO_STATION_PREFECTURES } from './generated/kanto-station-prefectures.ts';
 import { GENERATED_PREFECTURE_GEOMETRY, JAPAN_NATIONAL_ARCHIVE } from './generated/national.ts';
 
+export {
+  KANTO_STATION_PREFECTURE_EXCEPTIONS,
+  KANTO_STATION_PREFECTURE_RULE,
+  KANTO_STATION_PREFECTURE_STATS,
+  KANTO_STATION_PREFECTURES,
+} from './generated/kanto-station-prefectures.ts';
 export { JAPAN_RAW_ARCHIVES, type JapanRawArchive } from './raw-archives.ts';
 export { JAPAN_NATIONAL_ARCHIVE };
 
@@ -230,3 +237,11 @@ export function regionFrame(id: JapanRegionId): JapanBounds {
 
 /** All Japan: the union of every prefecture frame. */
 export const JAPAN_FRAME: JapanBounds = unionBounds(JAPAN_PREFECTURES.map((item) => item.frame));
+
+/**
+ * Prefecture of a Kanto preview station (N03-2026 point-in-polygon, P3.5-W4-S5 stage 3), or
+ * `null` when the station is within the border buffer or outside 08–14.
+ */
+export function getKantoStationPrefecture(stationId: string): string | null {
+  return KANTO_STATION_PREFECTURES[stationId] ?? null;
+}
