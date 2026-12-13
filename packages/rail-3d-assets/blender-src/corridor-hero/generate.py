@@ -9,6 +9,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.dont_write_bytecode = True
 from station import STATION
+from bridge import BRIDGE
 
 OUT = HERE.parents[1] / "assets/glb/corridor-hero"
 OUT.mkdir(parents=True, exist_ok=True)
@@ -43,5 +44,5 @@ def export(name, build):
     return len(data)
 
 
-assets = STATION
+assets = STATION | BRIDGE
 assert sum(export(name, build) for name, build in assets.items()) <= 1572864
