@@ -308,6 +308,10 @@ test.describe('narrow screen (390×844)', () => {
     await page.locator('[data-pane-toggle="full"]').click();
     await expect(shell(page)).toHaveAttribute('data-column', 'folded');
     await expect(page.getByRole('region', { name: /SENKIRO/ })).toBeHidden();
+    // With no top bar, the map's own controls move up to the screen edge.
+    const controls = page.locator('.maplibregl-ctrl-top-right');
+    await expect(controls).toBeVisible({ timeout: 45_000 });
+    expect((await controls.boundingBox())?.y ?? Number.POSITIVE_INFINITY).toBeLessThan(40);
     await expectNoSideways(page);
     await page.locator('[data-column-toggle="show"]').click();
     await expect(page.getByRole('region', { name: /SENKIRO/ })).toBeVisible();

@@ -205,7 +205,9 @@ export function AppShell() {
       data-hub-entry={hubEntryHeight > 0 ? 'visible' : 'hidden'}
       style={
         {
-          '--sk-dock-bottom': `${dockBottom}px`,
+          // With the column folded away there is no top bar, so what is measured from its
+          // bottom edge (the map controls on a phone) moves up to the screen edge.
+          '--sk-dock-bottom': folded ? '0px' : `${dockBottom}px`,
           '--sk-hub-entry-height': `${hubEntryHeight}px`,
         } as CSSProperties
       }
