@@ -2,7 +2,7 @@
 
 | 正式单号 | 波次 | 执行模型 | 工作树 / 分支 | 放行前提 |
 |---|---|---|---|---|
-| `P3.5-3D-W2-S2` | Wave 2（程序化 3D 建模主力） | **Gemini 4 Neon** | `E:\Workteree\SENKIRO\p35-3d-model-city` / `feat/p35-3d-model-city` | 等 `W1-S1`、`W1-S2` 合入后建树放行 |
+| `P3.5-3D-W2-S2` | Wave 2（程序化 3D 建模主力） | **Gemini 4 Neon** | `E:\Workteree\SENKIRO\p35-3d-model-city` / `feat/p35-3d-model-city` | **已放行（2026-12-13，`W1-S1` `176b280` + `W1-S2` `c137a52` 已合入，工作树已建）** |
 
 **来由**　[技术预研](technical-research.md) §2.1–§2.2、§3.5、§4 明确指出：新大久保→新宿沿线要摆脱旧 Lab A 的「白地表、单调立面、地面闪烁、蓝调偏弱」，既不能为几百栋街区楼全做手模，也不能靠未核权的斜拍墙面拉花。本单由 **Gemini 4 Neon** 主导程序化城市 3D 建模与定制着色器，把 `W1-S2` 编译出的 256 m 空间分块转化为可辨认、层次分明、四时段光影可信的东京街区。
 
@@ -34,12 +34,25 @@
 - 根目录 `pnpm check`、`pnpm --filter @senkiro/rail-3d-assets test`、`pnpm build` 退出 0。
 - 报告附程序化街区每块 256 m 典型三角面数、实例化 Draw Call 数与着色器参数表（对照旧 Lab A 四症状逐条说明解决机制）。
 
-## 独立窗口启动词（待 W1-S1/S2 合入后由主控更新基线并放行）
+## Wave 0 + W1-S1 / W1-S2 裁定细项（总控 2026-12-13 冻结）
+
+1. **直接消费已合入的数据与空间基座**：
+   - 从 `@senkiro/data-tokyo-3d` 消费 `SHIN_OKUBO_SHINJUKU_CORRIDOR_PACK`、`getCorridorChunk`、`queryCorridorChunksByBbox`/`Radius` 与 `SYNTHETIC_STRESS_FIXTURES`，使用其真实数据结构 `CompiledCorridorChunk`、`QuantizedBuildingChunkRecord`、`QuantizedSurfaceTriangle`（已共三角面贴地切分，含 `SurfaceClass` 与 `waterSurfaceMask`）、`CutoutShellBoundary`（第一大久保 / 新宿大ガード下穿口）与 `QuantizedTreeInstance`（已完成铁路净空避让）。
+   - 从 `@senkiro/rail-3d-core` 消费双精度与 `tile-local` 坐标/时段契约；**严禁再将路面/人行道/路缘作为第二层共面网格硬叠在地表上**，必须直接按 `QuantizedSurfaceTriangle.surfaceClass` 着色/分配材质，彻底根除旧 Lab A 的白地表与地面闪烁。
+2. **Q3 全面程序化立面 + Q5 兼容档回退 + 材质槽前缀**：
+   - `W1-S2` 已按 `Q3` 剥离全部斜拍墙面 WebP 图集，本单全面接管建筑立面与夜窗视差着色器，材质槽前缀严格遵循 `W0-S3` 规范 `mat_city_*`；
+   - 按 `Q5` 与 `W0-S3` 视觉规格，支持 `compat` / `default` / `high` 三档画质与缺图/无 BPTC/RGTC 扩展时的纯程序化零报错回退；
+   - 配合 `W2-S3` 的高度编码街灯照地图与四时段太阳高度（`2026-10-15` 新宿：正午 / 落日 `+2°` / 蓝调 `-5°` / 夜景 `-15°`），确保高架上下层零串光、夜窗亮灯由稳定建筑/楼层种子驱动且切镜不重抽。
+3. **写区与包依赖白名单（防止与 `W1-S4` 冲突）**：
+   - 为在 pnpm 严格工作区下合法导入 `@senkiro/data-tokyo-3d`、`@senkiro/rail-3d-core`、`@senkiro/contracts` 与锁文件既有 `three@0.187.0`（及 `@types/three` 若锁文件已有），**允许在 `packages/rail-3d-assets/package.json` 仅补充上述既有工作区/锁文件依赖**并执行 `pnpm install --lockfile-only --ignore-scripts && pnpm install --frozen-lockfile --ignore-scripts` 干净重锁（严禁新增任何外部 npm 下载）；
+   - 严禁触碰 `packages/rail-3d-assets` 下 `blender-src/**`、`assets/glb/**`、`src/manifests/**`、`src/rail/**`、`src/station/**` 及既有 `tests/e235-glb.test.ts`；在 `packages/rail-3d-assets/src/index.ts` 仅追加 `city` 与 `shaders` 导出行。
+
+## 独立窗口启动词（总控定稿 · 2026-12-13 正式放行）
 
 ```text
-你负责 SENKIRO Phase 3.5 3D 并行线程序化 3D 建模任务 P3.5-3D-W2-S2「程序化东京街区 3D 建模与材质着色器（立面、窗光、屋顶与植被）」，执行模型 Gemini 4 Neon。在 E:\Workteree\SENKIRO\p35-3d-model-city 打开独立窗口，分支 feat/p35-3d-model-city。请用简体中文。先核对路径、分支、HEAD 与干净状态，再 pnpm install --frozen-lockfile。严禁在 E:\SENKIRO 或 E:\SENKIRO\worktrees\integration-phase-3.5 中写入。本线集成目标为 integration/phase-3.5-3d。
-先读集成树 E:\SENKIRO\worktrees\integration-phase-3.5-3d 下 docs/dispatch/phase-3.5/3d/w2-s2-model-city.md、README.md、technical-research.md（§2.1–§2.2、§3.4–§3.5、§4）、docs/3d-research/visual-lighting-camera-spec.md 与 docs/dispatch/HANDOFF_PROTOCOL.md。
-按 M1/M2/M3 推进，只改 ownedPaths 内文件；着色器与程序化材质严守线性 PBR 工作流、稳定种子与缺图降级，不挪用外部样本 A/B/E 的受限贴图或代码。每完成一里程碑绿灯 commit。
+你负责 SENKIRO Phase 3.5 3D 并行线程序化 3D 建模任务 P3.5-3D-W2-S2「程序化东京街区 3D 建模与材质着色器（立面、窗光、屋顶与植被）」，执行模型 Gemini 4 Neon。在 E:\Workteree\SENKIRO\p35-3d-model-city 打开独立窗口，分支 feat/p35-3d-model-city。请用简体中文。先核对路径、分支、HEAD 与干净状态，记录开工基线，再 pnpm install --frozen-lockfile。若目录不存在，执行 git -C "E:\SENKIRO\worktrees\integration-phase-3.5-3d" worktree add "E:\Workteree\SENKIRO\p35-3d-model-city" feat/p35-3d-model-city 自行挂出。严禁在 E:\SENKIRO（main 检出）或 E:\SENKIRO\worktrees\integration-phase-3.5（功能线集成树）中写入，也不得改动 packages/rail-3d-assets 下 blender-src/**、assets/glb/**、src/manifests/**、src/rail/** 或 src/station/**。本线集成目标为 integration/phase-3.5-3d。
+先读集成树 E:\SENKIRO\worktrees\integration-phase-3.5-3d 下 docs/dispatch/phase-3.5/3d/w2-s2-model-city.md 全文（含「Wave 0 + W1-S1 / W1-S2 裁定细项」）、README.md、technical-research.md（§2.1–§2.2、§3.4–§3.5、§4）、docs/3d-research/visual-lighting-camera-spec.md、packages/data-tokyo-3d/src/index.ts、packages/data-tokyo-3d/src/types.ts 与 docs/dispatch/HANDOFF_PROTOCOL.md。
+按 M1/M2/M3 推进，只改 ownedPaths 内文件（可按裁定细项第 3 条在 packages/rail-3d-assets/package.json 仅补充既有工作区与锁文件依赖，零新增外部下载）；直接消费 @senkiro/data-tokyo-3d 共三角面贴地分块与避让树实例，严守线性 PBR 工作流、mat_city_* 材质槽、稳定夜窗种子、高度编码照地与缺图程序降级，严禁挪用外部样本 A/B/E 的受限贴图或代码。每完成一里程碑跑本包单测并在绿灯下 commit。
 署名：每笔提交正文后空一行，只加 Co-authored-by: gemini-code-assist[bot] <176961590+gemini-code-assist[bot]@users.noreply.github.com>，不加其他执行者的行；每次提交后用 git log -1 --format=%(trailers) 核对。
-五小时额度近 95% 时写 PAUSED_QUOTA。完成后提交 docs/dispatch/reports/p35-3d-model-city.md，标注 P3.5-3D-W2-S2，回交 READY_FOR_MERGE、完整 HEAD、命令及退出码与显存/面数估算表。合并和推送由主控 P3.5-3D-Coord 负责。
+五小时额度近 95% 时停在干净提交点并写 PAUSED_QUOTA。完成后跑根目录 pnpm check、pnpm --filter @senkiro/rail-3d-assets test 与 pnpm build，提交 docs/dispatch/reports/p35-3d-model-city.md，标题及回执标注 P3.5-3D-W2-S2，回交 READY_FOR_MERGE、完整 HEAD、命令及退出码、单块 256 m 面数/实例化 Draw Call/显存 byteLength 与四症状解决对照表。合并和推送由主控 P3.5-3D-Coord 负责。
 ```

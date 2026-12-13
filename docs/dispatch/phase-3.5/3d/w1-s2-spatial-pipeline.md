@@ -2,7 +2,7 @@
 
 | 正式单号 | 波次 | 执行模型 | 工作树 / 分支 | 放行前提 |
 |---|---|---|---|---|
-| `P3.5-3D-W1-S2` | Wave 1（空间产线） | **Gemini 4 Neon** | `E:\Workteree\SENKIRO\p35-3d-pipeline` / `feat/p35-3d-pipeline` | **M1 检查点（`839fd7c`）已收；第二段（M2/M3）已于 2026-12-13 正式放行** |
+| `P3.5-3D-W1-S2` | Wave 1（空间产线） | **Gemini 4 Neon** | `E:\Workteree\SENKIRO\p35-3d-pipeline` / `feat/p35-3d-pipeline` | **已合入 `c137a52`（终版候选 `46377af`）** |
 
 **来由**　[技术预研](technical-research.md) §2.2、§2.5、§3.3–§3.4、§8 指出：新大久保→新宿走廊不能直接挪用 B 项目的私有 TKY1 派生库（ODbL 边界与北界覆盖不足），也不能把未切分的路面硬叠在地形上导致闪烁。本单建立 SENKIRO 自有的离线空间编译管线与新大久保→新宿增量分块数据包，供 `W2-S2`/`W2-S3` 消费。
 
@@ -68,3 +68,10 @@ P3.5-3D-W1-S2 第一段 M1 检查点 839fd7c 已验收通过，且上游 P3.5-3D
 4. 验收：根目录 pnpm check、pnpm --filter @senkiro/rail-3d-pipeline test、pnpm --filter @senkiro/data-tokyo-3d test、pnpm build 全部退出 0；验证重复编译逐字节一致与跨块共边 ≤ 0.02 m；每完成一里程碑绿灯 commit。
 署名：你的新提交正文后空一行只加 Co-authored-by: gemini-code-assist[bot] <176961590+gemini-code-assist[bot]@users.noreply.github.com>（纯 merge integration/phase-3.5-3d 提交不加共同作者行）；每次提交后用 git log -1 --format=%(trailers) 核对。完成后更新 docs/dispatch/reports/p35-3d-pipeline.md 为 READY_FOR_MERGE，回交完整 HEAD、命令退出码、单块与走廊实测体积/编译耗时/冲突与归因清单摘要。合并和推送由主控 P3.5-3D-Coord 负责。
 ```
+
+## 终版验收与合入记录（总控 2026-12-13）
+
+- **合入提交**：`c137a529a11df391613c517b277e89e58e15692d`（纯 `--no-ff`，零多余 trailer，并干净同步 19 个 workspace 项目的 `pnpm-lock.yaml`），终版候选 `HEAD`：`46377afe256347b9000aa1cbc85a1a2bb361dcff`。
+- **合规核验**：全部 5 笔自有提交均仅含 `Co-authored-by: gemini-code-assist[bot] <176961590+gemini-code-assist[bot]@users.noreply.github.com>`，纯合并提交 `8bc4e73` 零 trailer；71 个新增文件 100% 位于 `ownedPaths`（`packages/rail-3d-pipeline/**`、`packages/data-tokyo-3d/**`、报告）加允许的根 `pnpm-lock.yaml`，零新增外部 npm 依赖、零 ODbL 或受限原始数据入库。
+- **核心指标验收**：28 块 `256 m` 分块规范 JSON 总计 821,143 B（平均 29,327 B / 最大 137,388 B）、编译耗时 366.86 ms / 峰值 RSS 117.0 MiB；`maxDrapeResidualM = 0 m`、`maxCrossChunkSeamErrorM = 0 m`（≤ 0.02 m）、`CP-02` 北延起步缓冲 240.0 m（≥ 220 m）、`railTopElevationM: null`、`coordinatesMutatedCount: 0`、两次独立重编译逐字节一致。
+- **集成线独立复跑**：`pnpm install --frozen-lockfile --ignore-scripts`（0）、`pnpm check`（18/18，0）、`pnpm --filter @senkiro/rail-3d-pipeline test`（4 文件 19/19，0）、`pnpm --filter @senkiro/data-tokyo-3d test`（1 文件 8/8，0）、`pnpm --filter @senkiro/rail-3d-assets test`（1 文件 9/9，0）、`pnpm build`（18/18，0，`@senkiro/web` 入口 `191.05 KiB gzip` < 200 KiB）。下游 `P3.5-3D-W2-S2` 随即建树放行。

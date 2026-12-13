@@ -4,7 +4,7 @@
 
 > 本看板独立维护 3D 并行线状态，不侵入功能线第二轮（`integration/phase-3.5`）的 `docs/status/PROJECT_STATUS.md`；待 W4 双线汇合时统一并入全仓指令盘。
 
-**总览**：共 13 单（5 波） · 已合入 5（Wave 0 全波 + `W1-S1` `176b280` + `W1-S3` `953d62c`） · 进行中 3（`W1-S2` M2/M3、`W1-S4`、`W2-S3` 第一段） · 待前置合入 5
+**总览**：共 13 单（5 波） · 已合入 6（Wave 0 全波 + `W1-S1` `176b280` + `W1-S2` `c137a52` + `W1-S3` `953d62c`） · 进行中 3（`W1-S4`、`W2-S2`、`W2-S3` 第一段） · 待前置合入 4
 
 | 波次 | 单号 | 内容 | 指定模型 | 署名行 | 工作树 | 状态 | 下一步 |
 |---|---|---|---|---|---|---|---|
@@ -12,11 +12,11 @@
 | W0 | [P3.5-3D-W0-S2](w0-s2-track-research.md) | 新大久保→新宿 14 番线方向轨、纵断控制点与站内锚点核查 | **Gemini 4 Hydrogen** | Gemini | `p35-3d-track-research` | **已合入 `1f9bc19`** | 无（`D3D-1` 已锁定） |
 | W0 | [P3.5-3D-W0-S3](w0-s3-visual-research.md) | E235-000 尺寸门表、四时段光照与双机位美术尺度调研 | **Gemini 4 Neon** | Gemini | `p35-3d-visual-research` | **已合入 `f93af36`** | 无（`D3D-2a–2d` 已裁定） |
 | W1 | [P3.5-3D-W1-S1](w1-s1-core-engine.md) | 3D 共享契约、双精度空间框架与轨道运动/时钟纯引擎 | **Codex GPT-6.2 Sol** | Codex | `p35-3d-core` | **已合入 `176b280`** | 无（已放行 `W1-S2` 第二段 M2/M3） |
-| W1 | [P3.5-3D-W1-S2](w1-s2-spatial-pipeline.md) | PLATEAU/GSI 离线空间编译器与走廊分块产线 | **Gemini 4 Neon** | Gemini | `p35-3d-pipeline` | **M1 已收 · 续做 M2/M3** | 在原窗口粘贴第二段续做词 |
+| W1 | [P3.5-3D-W1-S2](w1-s2-spatial-pipeline.md) | PLATEAU/GSI 离线空间编译器与走廊分块产线 | **Gemini 4 Neon** | Gemini | `p35-3d-pipeline` | **已合入 `c137a52`** | 无（28 块 256 m 0 m 接缝，已放行 `W2-S2`） |
 | W1 | [P3.5-3D-W1-S3](w1-s3-blender-e235.md) | **Blender 精模**：E235-000 编组、独立门层级与单窗段简化客舱 | **Codex GPT-6.3 Astra** | Codex | `p35-3d-blender-e235` | **已合入 `953d62c`** | 无（R1 6 件 433 KB，已放行 `W1-S4` 与 `W2-S3`） |
 | W1 | [P3.5-3D-W1-S4](w1-s4-blender-station.md) | **Blender 精模**：新宿 14 番线雨棚、站牌、屏蔽门与大ガード桥构 | **Codex GPT-6.3 Astra** | Codex | `p35-3d-blender-station` | **进行中 / 已放行** | 建树放行，开窗粘贴启动词 |
 | W2 | [P3.5-3D-W2-S1](w2-s1-model-rail.md) | **程序化 3D 建模**：铁路轨道、高架桥、站台面与合批装配 | **Gemini 4 Neon** | Gemini | `p35-3d-model-rail`（待建） | 待 W1-S4 合入 | W1-S1 已合入；等 W1-S4 合入后建树放行 |
-| W2 | [P3.5-3D-W2-S2](w2-s2-model-city.md) | **程序化 3D 建模与着色器**：东京街区立面、窗光、屋顶与植被 | **Gemini 4 Neon** | Gemini | `p35-3d-model-city`（待建） | 待 W1-S2 合入 | W1-S1 已合入；等 W1-S2 合入后建树放行 |
+| W2 | [P3.5-3D-W2-S2](w2-s2-model-city.md) | **程序化 3D 建模与着色器**：东京街区立面、窗光、屋顶与植被 | **Gemini 4 Neon** | Gemini | `p35-3d-model-city` | **进行中 / 已放行** | 建树放行，开窗粘贴启动词 |
 | W2 | [P3.5-3D-W2-S3](w2-s3-scene-engine.md) | **WebGL2 列车场景引擎**：独立 Worker 流送、四时段光照与三机位 | **Gemini 4 Neon** | Gemini | `p35-3d-scene-engine` | **进行中 / 第一段放行** | 建树放行，开窗粘贴启动词 |
 | W3 | [P3.5-3D-W3-S1](w3-s1-web-slice.md) | 垂直切片 V 前端集成、双向站内联动与返回快照 | **Gemini 4 Neon** | Gemini | `p35-3d-web-slice`（待建） | 待 W2 全部合入 | W2 全部合入后建树放行 |
 | W3 | [P3.5-3D-W3-S2](w3-s2-qa-harness.md) | K0–K5 四时段巡游、性能门控与故障隔离 QA 基建 | **Codex GPT-6.2 Sol** | Codex | `p35-3d-qa-harness`（待建） | 待 W2 全部合入 | W2 全部合入后建树放行 |
