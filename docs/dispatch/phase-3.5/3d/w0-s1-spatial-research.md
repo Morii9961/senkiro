@@ -2,7 +2,7 @@
 
 | 正式单号 | 波次 | 执行模型 | 工作树 / 分支 | 集成目标 |
 |---|---|---|---|---|
-| `P3.5-3D-W0-S1` | Wave 0（立项前调研） | **Codex** | `E:\Workteree\SENKIRO\p35-3d-spatial-research` / `feat/p35-3d-spatial-research` | `integration/phase-3.5-3d` |
+| `P3.5-3D-W0-S1` | Wave 0（立项前调研） | **Gemini 4 Hydrogen** | `E:\Workteree\SENKIRO\p35-3d-spatial-research` / `feat/p35-3d-spatial-research` | `integration/phase-3.5-3d` |
 
 **来由**　[技术预研](technical-research.md) §2.5、§3.2、§3.4、§8、§9 指出：开工离线空间编译器与城市流送前，必须先固化「源与授权清单」「双精度空间参考框架（CRS/高程/大地水准面）」「新大久保→新宿加视距缓冲的 PLATEAU/GSI 样本覆盖与体积实测」「WebGL2 压缩纹理回退矩阵」。任何未核实权利的外部资产（特别是外部样本 E 代码/角色、A 项目媒体、B 派生 ODbL 库）严禁混入产品线。
 
@@ -40,9 +40,9 @@
 ## 独立窗口启动词（总控定稿）
 
 ```text
-你负责 SENKIRO Phase 3.5 3D 并行线调研单 P3.5-3D-W0-S1「数据源授权、PLATEAU/GSI 空间基准与样本片勘测」，执行模型 Codex。在 E:\Workteree\SENKIRO\p35-3d-spatial-research 打开独立窗口，分支 feat/p35-3d-spatial-research。请用简体中文。先核对路径、分支、HEAD 与干净状态，记录开工基线，再 pnpm install --frozen-lockfile。若目录不存在，执行 git -C "E:\SENKIRO\worktrees\integration-phase-3.5-3d" worktree add "E:\Workteree\SENKIRO\p35-3d-spatial-research" feat/p35-3d-spatial-research 自行挂出。严禁在 E:\SENKIRO（main 检出）或 E:\SENKIRO\worktrees\integration-phase-3.5（功能线集成树）里写入。本线集成目标为 integration/phase-3.5-3d。
+你负责 SENKIRO Phase 3.5 3D 并行线调研单 P3.5-3D-W0-S1「数据源授权、PLATEAU/GSI 空间基准与样本片勘测」，执行模型 Gemini 4 Hydrogen。在 E:\Workteree\SENKIRO\p35-3d-spatial-research 打开独立窗口，分支 feat/p35-3d-spatial-research。请用简体中文。先核对路径、分支、HEAD 与干净状态，记录开工基线，再 pnpm install --frozen-lockfile。若目录不存在，执行 git -C "E:\SENKIRO\worktrees\integration-phase-3.5-3d" worktree add "E:\Workteree\SENKIRO\p35-3d-spatial-research" feat/p35-3d-spatial-research 自行挂出。严禁在 E:\SENKIRO（main 检出）或 E:\SENKIRO\worktrees\integration-phase-3.5（功能线集成树）里写入。本线集成目标为 integration/phase-3.5-3d。
 先读集成树 E:\SENKIRO\worktrees\integration-phase-3.5-3d 下 docs/dispatch/phase-3.5/3d/w0-s1-spatial-research.md 全文、同目录 README.md、technical-research.md（重点 §2.5、§3.2–§3.4、§8、§9、§10.1）与 docs/dispatch/HANDOFF_PROTOCOL.md。
 按派单 M1/M2/M3 推进，只改 ownedPaths 内的 4 个文件；纯调研不写应用代码、不增依赖；写区外改动或现状与派单不符时先停下报总控。每完成一个里程碑立即绿灯 commit。
-署名：每笔提交正文后空一行，只加 Co-authored-by: Codex <267193182+codex@users.noreply.github.com>，不加其他执行者的行；若实际执行模型与派单不同，按实际执行者署名并在报告写明。每次提交后用 git log -1 --format=%(trailers) 核对。
+署名：每笔提交正文后空一行，只加 Co-authored-by: gemini-code-assist[bot] <176961590+gemini-code-assist[bot]@users.noreply.github.com>，不加其他执行者的行；报告 Model Used 写 Gemini 4 Hydrogen（若实际执行模型与派单不同，按实际执行者署名并在报告写明）。每次提交后用 git log -1 --format=%(trailers) 核对。
 五小时额度近 95% 时停在干净提交点并写 PAUSED_QUOTA。完成后提交 docs/dispatch/reports/p35-3d-spatial-research.md，标题及回执标注 P3.5-3D-W0-S1，回交 READY_FOR_MERGE、完整 HEAD、命令及退出码、Q1–Q5 裁定建议、已核与未核边界。合并和推送由主控 P3.5-3D-Coord 负责。
 ```

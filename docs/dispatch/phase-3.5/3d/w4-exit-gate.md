@@ -2,7 +2,7 @@
 
 | 正式单号 | 波次 | 执行模型 | 工作树 / 分支 | 放行前提 |
 |---|---|---|---|---|
-| `P3.5-3D-W4` | Wave 4（收官终验） | **Codex**（工程终验与汇合）+ **Gemini 4 Neon**（视觉审定 / 主控） | `E:\Workteree\SENKIRO\p35-3d-exit` / `feat/p35-3d-exit` | 等 `W3-S1`、`W3-S2` 全部验收合入后放行 |
+| `P3.5-3D-W4` | Wave 4（收官终验） | **Codex GPT-6.2 Sol**（工程终验与汇合）+ **Gemini 4 Neon**（视觉审定 / 主控） | `E:\Workteree\SENKIRO\p35-3d-exit` / `feat/p35-3d-exit` | 等 `W3-S1`、`W3-S2` 全部验收合入后放行 |
 
 **来由**　在 `W0–W3` 全部合入 `integration/phase-3.5-3d` 后，执行 **Exit Gate 3.5-3D** 终验：同步最新功能线 `integration/phase-3.5`（含功能线第二轮 W4/W5 成果），零退化验证新旧全部测试，跑满 24+ 组视觉回归与性能分位门槛，核验全部外部资产授权与归因清单，形成可供 Morii 审定并合入主线的发布候选。
 

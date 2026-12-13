@@ -2,7 +2,7 @@
 
 | 正式单号 | 波次 | 执行模型 | 工作树 / 分支 | 放行前提 |
 |---|---|---|---|---|
-| `P3.5-3D-W1-S2` | Wave 1（空间产线） | **Codex** | `E:\Workteree\SENKIRO\p35-3d-pipeline` / `feat/p35-3d-pipeline` | 等 `W0-S1`、`W0-S2` 与 `W1-S1` 合入后建树放行 |
+| `P3.5-3D-W1-S2` | Wave 1（空间产线） | **Gemini 4 Neon** | `E:\Workteree\SENKIRO\p35-3d-pipeline` / `feat/p35-3d-pipeline` | 等 `W0-S1`、`W0-S2` 与 `W1-S1` 合入后建树放行 |
 
 **来由**　[技术预研](technical-research.md) §2.2、§2.5、§3.3–§3.4、§8 指出：新大久保→新宿走廊不能直接挪用 B 项目的私有 TKY1 派生库（ODbL 边界与北界覆盖不足），也不能把未切分的路面硬叠在地形上导致闪烁。本单建立 SENKIRO 自有的离线空间编译管线与新大久保→新宿增量分块数据包，供 `W2-S2`/`W2-S3` 消费。
 
@@ -32,9 +32,9 @@
 ## 独立窗口启动词（待 W1-S1 合入后由主控更新基线并放行）
 
 ```text
-你负责 SENKIRO Phase 3.5 3D 并行线任务 P3.5-3D-W1-S2「PLATEAU/GSI 离线空间编译器、共面贴地与走廊分块产线」，执行模型 Codex。在 E:\Workteree\SENKIRO\p35-3d-pipeline 打开独立窗口，分支 feat/p35-3d-pipeline。请用简体中文。先核对路径、分支、HEAD 与干净状态，再 pnpm install --frozen-lockfile。严禁在 E:\SENKIRO 或 E:\SENKIRO\worktrees\integration-phase-3.5 中写入。本线集成目标为 integration/phase-3.5-3d。
+你负责 SENKIRO Phase 3.5 3D 并行线任务 P3.5-3D-W1-S2「PLATEAU/GSI 离线空间编译器、共面贴地与走廊分块产线」，执行模型 Gemini 4 Neon。在 E:\Workteree\SENKIRO\p35-3d-pipeline 打开独立窗口，分支 feat/p35-3d-pipeline。请用简体中文。先核对路径、分支、HEAD 与干净状态，再 pnpm install --frozen-lockfile。严禁在 E:\SENKIRO 或 E:\SENKIRO\worktrees\integration-phase-3.5 中写入。本线集成目标为 integration/phase-3.5-3d。
 先读集成树 E:\SENKIRO\worktrees\integration-phase-3.5-3d 下 docs/dispatch/phase-3.5/3d/w1-s2-spatial-pipeline.md、README.md、technical-research.md（§2.2、§2.5、§3.3–§3.4、§8）、docs/3d-research/spatial-*.md 与 docs/dispatch/HANDOFF_PROTOCOL.md。
 按 M1/M2/M3 推进，只改 ownedPaths 内文件；绝不提交原始大数据或未核权外部派生库；每完成一里程碑绿灯 commit。
-署名：每笔提交正文后空一行，只加 Co-authored-by: Codex <267193182+codex@users.noreply.github.com>，不加其他执行者的行；每次提交后用 git log -1 --format=%(trailers) 核对。
+署名：每笔提交正文后空一行，只加 Co-authored-by: gemini-code-assist[bot] <176961590+gemini-code-assist[bot]@users.noreply.github.com>，不加其他执行者的行；每次提交后用 git log -1 --format=%(trailers) 核对。
 五小时额度近 95% 时写 PAUSED_QUOTA。完成后提交 docs/dispatch/reports/p35-3d-pipeline.md，标注 P3.5-3D-W1-S2，回交 READY_FOR_MERGE、完整 HEAD、命令及退出码与实测体积/耗时数据。合并和推送由主控 P3.5-3D-Coord 负责。
 ```

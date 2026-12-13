@@ -2,7 +2,7 @@
 
 | 正式单号 | 波次 | 执行模型 | 工作树 / 分支 | 放行前提 |
 |---|---|---|---|---|
-| `P3.5-3D-W1-S1` | Wave 1（核心基座） | **Codex** | `E:\Workteree\SENKIRO\p35-3d-core` / `feat/p35-3d-core` | 等 `W0-S1`、`W0-S2` 合入与主控裁定后建树放行 |
+| `P3.5-3D-W1-S1` | Wave 1（核心基座） | **Codex GPT-6.2 Sol** | `E:\Workteree\SENKIRO\p35-3d-core` / `feat/p35-3d-core` | 等 `W0-S1`、`W0-S2` 合入与主控裁定后建树放行 |
 
 **来由**　[技术预研](technical-research.md) §3.2、§5.3–§5.4、§9（原型 P）、§10.1 要求把空间参考框架、方向物理轨编译与校验、刚体转向架弦长姿态、门位/站台匹配及可定位模拟时钟沉淀为纯 TypeScript 无 DOM 引擎，确保 30/60/120 Hz 一致性、拒绝 169°/180° 异常拓扑，并严防渲染状态反写领域事实。
 
@@ -30,7 +30,7 @@
 ## 独立窗口启动词（待 W0 合入后由主控更新基线并放行）
 
 ```text
-你负责 SENKIRO Phase 3.5 3D 并行线任务 P3.5-3D-W1-S1「3D 共享契约、双精度空间框架与轨道运动/时钟纯引擎」，执行模型 Codex。在 E:\Workteree\SENKIRO\p35-3d-core 打开独立窗口，分支 feat/p35-3d-core。请用简体中文。先核对路径、分支、HEAD 与干净状态，再 pnpm install --frozen-lockfile。严禁在 E:\SENKIRO 或 E:\SENKIRO\worktrees\integration-phase-3.5 中写入。本线集成目标为 integration/phase-3.5-3d。
+你负责 SENKIRO Phase 3.5 3D 并行线任务 P3.5-3D-W1-S1「3D 共享契约、双精度空间框架与轨道运动/时钟纯引擎」，执行模型 Codex GPT-6.2 Sol。在 E:\Workteree\SENKIRO\p35-3d-core 打开独立窗口，分支 feat/p35-3d-core。请用简体中文。先核对路径、分支、HEAD 与干净状态，再 pnpm install --frozen-lockfile。严禁在 E:\SENKIRO 或 E:\SENKIRO\worktrees\integration-phase-3.5 中写入。本线集成目标为 integration/phase-3.5-3d。
 先读集成树 E:\SENKIRO\worktrees\integration-phase-3.5-3d 下 docs/dispatch/phase-3.5/3d/w1-s1-core-engine.md、README.md、technical-research.md（§3.2、§5、§10.1）、docs/3d-research/ 全部 W0 产物及 docs/dispatch/HANDOFF_PROTOCOL.md。
 按 M1/M2/M3 推进，只改 ownedPaths 内文件；packages/rail-3d-core 严禁引入 three 或 DOM 依赖；每完成一里程碑绿灯 commit。
 署名：每笔提交正文后空一行，只加 Co-authored-by: Codex <267193182+codex@users.noreply.github.com>，不加其他执行者的行；每次提交后用 git log -1 --format=%(trailers) 核对。

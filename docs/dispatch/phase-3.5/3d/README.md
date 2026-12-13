@@ -42,27 +42,26 @@
 ## 3. 五波十三单总表与模型分工
 
 > **模型与署名总规（按 Morii 指示 + `HANDOFF_PROTOCOL.md` §2 第 5 条）**：
-> - 本项 3D 开发全部由 **Gemini** 与 **Codex** 协作承担，不指派 Claude。
-> - **Codex（工程/调研/管线/验收）**：`Co-authored-by: Codex <267193182+codex@users.noreply.github.com>`
-> - **Codex GPT-6.3 Astra（Blender 精模专项）**：`Co-authored-by: Codex <267193182+codex@users.noreply.github.com>`（报告 `Model Used` 注明实际 GPT-6.3 Astra 标识）
-> - **Gemini 4 Neon（程序化 3D 建模主力 / 光照着色器 / WebGL2 引擎 / 视觉调研 / 前端切片）**：`Co-authored-by: gemini-code-assist[bot] <176961590+gemini-code-assist[bot]@users.noreply.github.com>`
+> - **配额原则**：Codex 额度有限，仅在**必须使用 Blender 精细 3D 建模（Codex GPT-6.3 Astra）**，或**确定性纯数学/核心引擎/跨模型独立 QA 与终验（Codex GPT-6.2 Sol）**时分配给 Codex；纯资料调研与事实整理交给 **Gemini 4 Hydrogen**，主力程序化 3D 建模、空间产线、光照引擎与前端切片交给 **Gemini 4 Neon**。不指派 Claude。
+> - **Codex GPT-6.2 Sol / Codex GPT-6.3 Astra**：`Co-authored-by: Codex <267193182+codex@users.noreply.github.com>`（报告 `Model Used` 注明实际 `GPT-6.2 Sol` 或 `GPT-6.3 Astra` 标识）
+> - **Gemini 4 Hydrogen / Gemini 4 Neon**：`Co-authored-by: gemini-code-assist[bot] <176961590+gemini-code-assist[bot]@users.noreply.github.com>`（报告 `Model Used` 注明实际 `Gemini 4 Hydrogen` 或 `Gemini 4 Neon` 标识）
 > - 每笔提交正文后空一行，**只加实际执行者对应的一行**；若窗口实际模型与派单不同，按实际执行者署名并在报告注明。提交后必须以 `git log -1 --format=%(trailers)` 自检。
 
 | 波次 | 单号 | 内容 | 执行模型 | 工作树 / 分支 | 放行条件 |
 |---|---|---|---|---|---|
-| **W0** | [P3.5-3D-W0-S1](w0-s1-spatial-research.md) | 数据源授权、PLATEAU/GSI 空间基准与样本片勘测 | **Codex** | `p35-3d-spatial-research` / `feat/p35-3d-spatial-research` | **立即开窗** |
-| **W0** | [P3.5-3D-W0-S2](w0-s2-track-research.md) | 新大久保→新宿内环 14 番线方向轨、纵断控制点与站内锚点核查 | **Codex** | `p35-3d-track-research` / `feat/p35-3d-track-research` | **立即开窗** |
+| **W0** | [P3.5-3D-W0-S1](w0-s1-spatial-research.md) | 数据源授权、PLATEAU/GSI 空间基准与样本片勘测 | **Gemini 4 Hydrogen** | `p35-3d-spatial-research` / `feat/p35-3d-spatial-research` | **立即开窗** |
+| **W0** | [P3.5-3D-W0-S2](w0-s2-track-research.md) | 新大久保→新宿内环 14 番线方向轨、纵断控制点与站内锚点核查 | **Gemini 4 Hydrogen** | `p35-3d-track-research` / `feat/p35-3d-track-research` | **立即开窗** |
 | **W0** | [P3.5-3D-W0-S3](w0-s3-visual-research.md) | E235-000 尺寸门表、四时段光照与双机位美术尺度调研 | **Gemini 4 Neon** | `p35-3d-visual-research` / `feat/p35-3d-visual-research` | **立即开窗** |
-| **W1** | [P3.5-3D-W1-S1](w1-s1-core-engine.md) | 3D 共享契约、双精度空间框架、轨道运动与可定位时钟纯引擎 | **Codex** | `p35-3d-core` / `feat/p35-3d-core` | 等 W0-S1、W0-S2 合入与裁定 |
-| **W1** | [P3.5-3D-W1-S2](w1-s2-spatial-pipeline.md) | PLATEAU/GSI 离线空间编译器、共面贴地与走廊分块产线 | **Codex** | `p35-3d-pipeline` / `feat/p35-3d-pipeline` | 等 W0-S1、W0-S2 与 W1-S1 契约 |
+| **W1** | [P3.5-3D-W1-S1](w1-s1-core-engine.md) | 3D 共享契约、双精度空间框架、轨道运动与可定位时钟纯引擎 | **Codex GPT-6.2 Sol** | `p35-3d-core` / `feat/p35-3d-core` | 等 W0-S1、W0-S2 合入与裁定 |
+| **W1** | [P3.5-3D-W1-S2](w1-s2-spatial-pipeline.md) | PLATEAU/GSI 离线空间编译器、共面贴地与走廊分块产线 | **Gemini 4 Neon** | `p35-3d-pipeline` / `feat/p35-3d-pipeline` | 等 W0-S1、W0-S2 与 W1-S1 契约 |
 | **W1** | [P3.5-3D-W1-S3](w1-s3-blender-e235.md) | **Blender 精模（车辆与客舱）**：E235-000 头车/中间车、门层级、单窗段简化客舱与 3 档 LOD | **Codex GPT-6.3 Astra** | `p35-3d-blender-e235` / `feat/p35-3d-blender-e235` | 等 W0-S3 合入与裁定 |
 | **W1** | [P3.5-3D-W1-S4](w1-s4-blender-station.md) | **Blender 精模（重点站场与桥构）**：新宿 14 番线雨棚、站牌、屏蔽门模块与大ガード钢桥构件 | **Codex GPT-6.3 Astra** | `p35-3d-blender-station` / `feat/p35-3d-blender-station` | 等 W0-S2、W0-S3 合入与裁定 |
 | **W2** | [P3.5-3D-W2-S1](w2-s1-model-rail.md) | **程序化铁路与站场 3D 建模**：扫掠轨床/钢轨/轨枕/接触网、高架桥、站台面与合批装配 | **Gemini 4 Neon** | `p35-3d-model-rail` / `feat/p35-3d-model-rail` | 等 W1-S1、W1-S4 合入 |
 | **W2** | [P3.5-3D-W2-S2](w2-s2-model-city.md) | **程序化东京街区 3D 建模与着色器**：分用途立面/窗格视差/夜窗发光、屋顶退级与植被避让 | **Gemini 4 Neon** | `p35-3d-model-city` / `feat/p35-3d-model-city` | 等 W1-S1、W1-S2 合入 |
 | **W2** | [P3.5-3D-W2-S3](w2-s3-scene-engine.md) | **WebGL2 列车场景引擎**：独立解码 Worker、分帧流送、四时段光照与前望/侧窗/站台三机位 | **Gemini 4 Neon** | `p35-3d-scene-engine` / `feat/p35-3d-scene-engine` | 等 W1-S1、W1-S3 合入（可先用灰模并行，W2-S1/S2 合入后总装） |
 | **W3** | [P3.5-3D-W3-S1](w3-s1-web-slice.md) | **垂直切片 V 前端集成**：Atlas 新大久保入口、懒加载 3D HUD、新宿 14 番线双向跳转与返回快照 | **Gemini 4 Neon** | `p35-3d-web-slice` / `feat/p35-3d-web-slice` | 等 W2 全部合入 |
-| **W3** | [P3.5-3D-W3-S2](w3-s2-qa-harness.md) | **自动化 QA 与性能回归基建**：K0–K5 四时段 24+ 组截图、帧时 P50/P95/P99、故障注入与业务隔离 | **Codex** | `p35-3d-qa-harness` / `feat/p35-3d-qa-harness` | 等 W2 全部合入（与 W3-S1 写区互斥） |
-| **W4** | [P3.5-3D-W4](w4-exit-gate.md) | **Exit Gate 3.5-3D 终验与双线汇合准备**：合并最新功能线、全仓与包体门控、视觉与授权终审 | **Codex**（工程）+ **Gemini 4 Neon**（视觉/总控） | `p35-3d-exit` / `feat/p35-3d-exit` | 等 W3 全部合入 |
+| **W3** | [P3.5-3D-W3-S2](w3-s2-qa-harness.md) | **自动化 QA 与性能回归基建**：K0–K5 四时段 24+ 组截图、帧时 P50/P95/P99、故障注入与业务隔离 | **Codex GPT-6.2 Sol** | `p35-3d-qa-harness` / `feat/p35-3d-qa-harness` | 等 W2 全部合入（与 W3-S1 写区互斥） |
+| **W4** | [P3.5-3D-W4](w4-exit-gate.md) | **Exit Gate 3.5-3D 终验与双线汇合准备**：合并最新功能线、全仓与包体门控、视觉与授权终审 | **Codex GPT-6.2 Sol**（工程）+ **Gemini 4 Neon**（视觉/总控） | `p35-3d-exit` / `feat/p35-3d-exit` | 等 W3 全部合入 |
 
 > **工作树路径约定**：所有子工作树统一挂在 `E:\Workteree\SENKIRO\<名称>`，分支为 `feat/<名称>`，从当时最新的 `integration/phase-3.5-3d` 切出。Wave 0 三棵工作树已由主控预先建好；Wave 1–4 工作树待对应前置波次验收合入并写入裁定后由主控统一建树放行。
 
@@ -92,11 +91,11 @@
 
 ## 5. 推进节拍与放行顺序
 
-1. **第 1 步（当前）**：立即开启 **Wave 0 全部 3 个窗口**（`W0-S1` Codex、`W0-S2` Codex、`W0-S3` Gemini 4 Neon），纯文档与只读验证，零代码写入，最快 1 轮回交。
+1. **第 1 步（当前）**：立即开启 **Wave 0 全部 3 个窗口**（`W0-S1` Gemini 4 Hydrogen、`W0-S2` Gemini 4 Hydrogen、`W0-S3` Gemini 4 Neon，零 Codex 额度消耗），纯文档与只读验证，零代码写入，最快 1 轮回交。
 2. **第 2 步（W0 验收与裁定）**：主控逐条核查 3 份调研（URL、授权、控制点残差、E235 尺寸与门表），连同 `D3D-1` / `D3D-2` 提请 Morii 最终拍板；将裁定写入 `W1-S1..S4` 派单，从最新 `integration/phase-3.5-3d` 建出 Wave 1 四棵工作树并放行。
-3. **第 3 步（W1 基座与精模并行）**：`W1-S1`（Codex 纯核心）与 `W1-S3`（Astra E235 精模）率先冲线，`W1-S2`（Codex 空间编译器）与 `W1-S4`（Astra 新宿站场精模）跟进；逐单按 `ownedPaths` + 署名 + 单测/校验验收后 `--no-ff` 合入 `integration/phase-3.5-3d`。
+3. **第 3 步（W1 基座与精模并行）**：`W1-S1`（Codex GPT-6.2 Sol 纯核心）与 `W1-S3`（Codex GPT-6.3 Astra E235 精模）率先冲线，`W1-S2`（Gemini 4 Neon 空间编译器）与 `W1-S4`（Codex GPT-6.3 Astra 新宿站场精模）跟进；逐单按 `ownedPaths` + 署名 + 单测/校验验收后 `--no-ff` 合入 `integration/phase-3.5-3d`。
 4. **第 4 步（W2 程序化 3D 主力与引擎并行）**：放行 **Gemini 4 Neon** 三路并行——`W2-S1`（程序化铁路/站场建模）、`W2-S2`（程序化东京街区建模与着色器）、`W2-S3`（WebGL2 场景引擎/四时段光照/流式调度/双机位）；完成技术预研 §9「验证原型 P」全部数值与视觉门控。
-5. **第 5 步（W3 垂直切片 V 与 QA 基建并行）**：`W3-S1`（Gemini 4 Neon 前端切片与双向站内跳转）与 `W3-S2`（Codex K0–K5 24+ 组回归/性能/故障隔离套件）同步落地。
+5. **第 5 步（W3 垂直切片 V 与 QA 基建并行）**：`W3-S1`（Gemini 4 Neon 前端切片与双向站内跳转）与 `W3-S2`（Codex GPT-6.2 Sol 跨模型独立 K0–K5 24+ 组回归/性能/故障隔离套件）同步落地。
 6. **第 6 步（W4 Exit Gate 3.5-3D 与双线汇合）**：合并最新 `integration/phase-3.5`（含功能线第二轮成果），通过技术预研 §10 全部地理、运动、状态、业务隔离、视觉与性能门槛，经 Morii 审定后进入发布流程。
 
 ---

@@ -2,7 +2,7 @@
 
 | 正式单号 | 波次 | 执行模型 | 工作树 / 分支 | 放行前提 |
 |---|---|---|---|---|
-| `P3.5-3D-W3-S2` | Wave 3（自动化验收基建） | **Codex** | `E:\Workteree\SENKIRO\p35-3d-qa-harness` / `feat/p35-3d-qa-harness` | 等 `W2` 全部合入后建树放行（与 `W3-S1` 写区完全互斥） |
+| `P3.5-3D-W3-S2` | Wave 3（自动化验收基建） | **Codex GPT-6.2 Sol** | `E:\Workteree\SENKIRO\p35-3d-qa-harness` / `feat/p35-3d-qa-harness` | 等 `W2` 全部合入后建树放行（与 `W3-S1` 写区完全互斥） |
 
 **来由**　[技术预研](technical-research.md) §10.1–§10.3 制定了硬核验收协议：绝不能凭主观肉眼或平均帧率宣称达标，必须建立锁定时间/相机/种子的 **K0–K5 × 四时段 ≥24 组回归截图**、**同轨慢速移动逐帧闪烁差分**、**冷暖启动 5+5 轮与 60 s 连续采样 P50/P95/P99 分位统计**、以及 **全套故障注入与关西业务零污染 E2E**。
 
@@ -37,7 +37,7 @@
 ## 独立窗口启动词（待 W2 全部合入后由主控更新基线并放行）
 
 ```text
-你负责 SENKIRO Phase 3.5 3D 并行线验收基建任务 P3.5-3D-W3-S2「K0–K5 四时段巡游、性能门控与故障隔离 QA 基建」，执行模型 Codex。在 E:\Workteree\SENKIRO\p35-3d-qa-harness 打开独立窗口，分支 feat/p35-3d-qa-harness。请用简体中文。先核对路径、分支、HEAD 与干净状态，再 pnpm install --frozen-lockfile。严禁在 E:\SENKIRO 或 E:\SENKIRO\worktrees\integration-phase-3.5 中写入。本线集成目标为 integration/phase-3.5-3d。
+你负责 SENKIRO Phase 3.5 3D 并行线验收基建任务 P3.5-3D-W3-S2「K0–K5 四时段巡游、性能门控与故障隔离 QA 基建」，执行模型 Codex GPT-6.2 Sol。在 E:\Workteree\SENKIRO\p35-3d-qa-harness 打开独立窗口，分支 feat/p35-3d-qa-harness。请用简体中文。先核对路径、分支、HEAD 与干净状态，再 pnpm install --frozen-lockfile。严禁在 E:\SENKIRO 或 E:\SENKIRO\worktrees\integration-phase-3.5 中写入。本线集成目标为 integration/phase-3.5-3d。
 先读集成树 E:\SENKIRO\worktrees\integration-phase-3.5-3d 下 docs/dispatch/phase-3.5/3d/w3-s2-qa-harness.md、README.md、technical-research.md（§8、§10）与 docs/dispatch/HANDOFF_PROTOCOL.md。
 按 M1/M2/M3 推进，只改 ownedPaths 内文件；严禁改产品代码，严禁用 1000/平均帧率替代真实分位，严禁放宽 bundle.spec.ts 200 KiB 预算。每完成一里程碑绿灯 commit。
 署名：每笔提交正文后空一行，只加 Co-authored-by: Codex <267193182+codex@users.noreply.github.com>，不加其他执行者的行；每次提交后用 git log -1 --format=%(trailers) 核对。
