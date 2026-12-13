@@ -45,3 +45,16 @@
 署名：每笔提交正文后空一行，只加 Co-authored-by: Codex <267193182+codex@users.noreply.github.com>，不加其他执行者的行；报告 Model Used 写实际看到的 GPT-6.2 Sol 标识。每次提交后用 git log -1 --format=%(trailers) 核对。
 五小时额度近 95% 时停在干净提交点并写 PAUSED_QUOTA。完成后提交 docs/dispatch/reports/p35-3d-core.md，标题及回执标注 P3.5-3D-W1-S1，回交 READY_FOR_MERGE、完整 HEAD、命令及退出码（含根目录 pnpm check / contracts 与 rail-3d-core test / build）。合并和推送由主控 P3.5-3D-Coord 负责。
 ```
+
+## 验收记录（主控 P3.5-3D-Coord · 2026-12-13）
+
+- **候选与合并**：候选 `bafa86346a55776159b0f1dce18b2b40e7b69819`（base `a9ec15f`），已以纯 `--no-ff` 合入 `integration/phase-3.5-3d`（合并提交 `176b280`，无共同作者行）。4 笔提交（`528cc10`、`6106406`、`03359aa`、`bafa863`）均仅含单一 Codex 共同作者行，与 `Model Used: Codex GPT-6.2 Sol` 一致；23 个文件 100% 落于 `ownedPaths`；`packages/rail-3d-core/package.json` 零 Three.js/DOM 依赖（仅 `@senkiro/contracts` 与 `zod`）。
+- **主控独立复跑（集成线补齐根 `pnpm-lock.yaml` 后无缓存实测）**：
+  - `pnpm install --lockfile-only --ignore-scripts` → 退出 `0`（16 workspace projects）
+  - `pnpm install --frozen-lockfile --ignore-scripts` → 退出 `0`
+  - `pnpm check` → 退出 `0`（Biome 682 文件 0 错 0 警，15/15 包 typecheck 全通过）
+  - `pnpm --filter @senkiro/contracts test` → 退出 `0`（174 项）
+  - `pnpm --filter @senkiro/rail-3d-core test` → 退出 `0`（24 项）
+  - `pnpm build` → 退出 `0`（15/15 构建通过，`@senkiro/web` 入口 `197.53 kB gzip`）
+- **下游提示**：报告 §5 提示若要在新大久保 CP-02 附近以完整 220 m 11 辆编组起步，北端需延展足够轨道几何（W0 的 CP-01 至 CP-02 仅约 50 m）；已转交 `W1-S2`（M2/M3）与 `W2-S1` 落实。
+- **放行动作**：**正式放行 `P3.5-3D-W1-S2` 第二段（M2/M3，Gemini 4 Neon）** 原窗口合入集成线后接 `@senkiro/rail-3d-core` 续做。

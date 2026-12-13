@@ -2,7 +2,7 @@
 
 | 正式单号 | 波次 | 执行模型 | 工作树 / 分支 | 放行前提 |
 |---|---|---|---|---|
-| `P3.5-3D-W1-S2` | Wave 1（空间产线） | **Gemini 4 Neon** | `E:\Workteree\SENKIRO\p35-3d-pipeline` / `feat/p35-3d-pipeline` | **第一段（M1）已放行（2026-12-13）**；第二段（M2/M3）等 `W1-S1` 合入后接 `@senkiro/rail-3d-core` 续做 |
+| `P3.5-3D-W1-S2` | Wave 1（空间产线） | **Gemini 4 Neon** | `E:\Workteree\SENKIRO\p35-3d-pipeline` / `feat/p35-3d-pipeline` | **M1 检查点（`839fd7c`）已收；第二段（M2/M3）已于 2026-12-13 正式放行** |
 
 **来由**　[技术预研](technical-research.md) §2.2、§2.5、§3.3–§3.4、§8 指出：新大久保→新宿走廊不能直接挪用 B 项目的私有 TKY1 派生库（ODbL 边界与北界覆盖不足），也不能把未切分的路面硬叠在地形上导致闪烁。本单建立 SENKIRO 自有的离线空间编译管线与新大久保→新宿增量分块数据包，供 `W2-S2`/`W2-S3` 消费。
 
@@ -47,4 +47,24 @@
 4. 预留与 @senkiro/rail-3d-core 解耦的坐标转换注入接口；用轻量合成/小样单测夹具验证全部解析与门禁，绝不提交原始大数据或外部受限二进制。若需新增包依赖请先停下报总控或在自有 package.json 规范声明。
 署名：每笔提交正文后空一行，只加 Co-authored-by: gemini-code-assist[bot] <176961590+gemini-code-assist[bot]@users.noreply.github.com>，不加其他执行者的行；每次提交后用 git log -1 --format=%(trailers) 核对。
 五小时额度近 95% 时写 PAUSED_QUOTA。完成 M1 后跑根目录 pnpm check、本包 test 与 build，提交阶段报告 docs/dispatch/reports/p35-3d-pipeline.md（标 M1 检查点）并回报完整 HEAD 与退出码。合并和推送由主控 P3.5-3D-Coord 负责。
+```
+
+## M1 检查点验收与第二段（M2/M3）续做放行（主控 P3.5-3D-Coord · 2026-12-13）
+
+- **M1 核验通过**：工作树干净，头 `839fd7cc6ab96c7ecfe7e6a17f9696c66d4c9b11`（M1 代码 `ec861a4` + 报告 `839fd7c`），两笔提交均仅含 Gemini 共同作者行，全部改动落于 `ownedPaths`（加允许的 `pnpm-lock.yaml`），零新增外部 npm 依赖，15/15 单测与 `cli.js gate` 均退出 0。M1 随整单一起合入，暂不单独合并。
+- **第二段续做要求（`W1-S1` 已合入 `176b280` 且集成线根锁文件已刷新）**：
+  1. 在原窗口执行 `git merge integration/phase-3.5-3d` 引入正式 `@senkiro/contracts`（`scene3d.ts`）与 `@senkiro/rail-3d-core`。若 `pnpm-lock.yaml` 出现合并冲突，用 `git checkout --ours pnpm-lock.yaml` 后在添加 `@senkiro/rail-3d-core` 依赖时运行 `pnpm install --lockfile-only --ignore-scripts` 与 `pnpm install --frozen-lockfile --ignore-scripts` 干净消解。
+  2. 将 M1 预留的 `SpatialCoordinateTransformer` 接入正式 `@senkiro/rail-3d-core`（Zone IX `EPSG:6677` 双精度投影、`heightKind` 单次扣 `N` 防重扣守卫、256 m `tile-local Float32` 量化）；结合 `W1-S1` 提示，在新大久保 `CP-02` 北侧预留足够的走廊/轨道北延缓冲以容下 220 m 11 辆编组起步。
+  3. 完成 **M2**：同三角面共面贴地切分器（道路/人行道/路缘/地类共享地表三角网，消除双层共面闪烁）、建筑基底贴地与裙边（不削平坡面）、大ガード高架下与地下开口切洞、铁路净空避让与 `conflicts.json` 审查清单、256 m（支持 128/256/512 m 开关）分块 + R-tree 空间索引 + 内容寻址 `manifest.json`。
+  4. 完成 **M3**：新建 `packages/data-tokyo-3d`（明确分标签存放：a. 零网络离线运行的合成压力夹具——坡面/桥下/路缘/180° 异常拓扑/跨块接缝；b. 新大久保→新宿走廊经核权编译后的精简清单与分块包，体积严控预算内，**严禁提交 GB 级原始原料或受限外部二进制**）。验证同源重复编译逐字节一致、跨块共边高程差 `≤ 0.02 m`、授权缺项硬拦截。
+
+### 原窗口续做启动词（第二段 M2/M3 · 总控定稿 2026-12-13）
+
+```text
+P3.5-3D-W1-S2 第一段 M1 检查点 839fd7c 已验收通过，且上游 P3.5-3D-W1-S1（@senkiro/rail-3d-core 与 scene3d 契约）已合入 integration/phase-3.5-3d（含最新 pnpm-lock.yaml）。现在放行【第二段 M2/M3】，详读集成树 E:\SENKIRO\worktrees\integration-phase-3.5-3d 下 docs/dispatch/phase-3.5/3d/w1-s2-spatial-pipeline.md 末节「M1 检查点验收与第二段（M2/M3）续做放行」。
+1. 在原工作树 E:\Workteree\SENKIRO\p35-3d-pipeline（分支 feat/p35-3d-pipeline）先执行 git merge integration/phase-3.5-3d；若 pnpm-lock.yaml 冲突，统一在新增 @senkiro/rail-3d-core 与 @senkiro/data-tokyo-3d 后通过 pnpm install --lockfile-only --ignore-scripts && pnpm install --frozen-lockfile --ignore-scripts 干净重锁（纯合并提交不加共同作者行）。
+2. 将 M1 坐标转换接口正式对接 @senkiro/rail-3d-core（Zone IX 双精度投影、heightKind 防重扣、256 m tile-local Float32），并在新大久保 CP-02 北端留足 220 m 编组起步缓冲。
+3. 完成 M2（共三角面贴地切分、建筑裙边、铁路净空避让与 conflicts.json、256 m 分块与 R-tree 索引及 manifest.json）与 M3（新建 packages/data-tokyo-3d，清晰分离合成压力夹具与新大久保→新宿精简走廊编译产物，严禁提交原始大数据或未核权二进制）。
+4. 验收：根目录 pnpm check、pnpm --filter @senkiro/rail-3d-pipeline test、pnpm --filter @senkiro/data-tokyo-3d test、pnpm build 全部退出 0；验证重复编译逐字节一致与跨块共边 ≤ 0.02 m；每完成一里程碑绿灯 commit。
+署名：你的新提交正文后空一行只加 Co-authored-by: gemini-code-assist[bot] <176961590+gemini-code-assist[bot]@users.noreply.github.com>（纯 merge integration/phase-3.5-3d 提交不加共同作者行）；每次提交后用 git log -1 --format=%(trailers) 核对。完成后更新 docs/dispatch/reports/p35-3d-pipeline.md 为 READY_FOR_MERGE，回交完整 HEAD、命令退出码、单块与走廊实测体积/编译耗时/冲突与归因清单摘要。合并和推送由主控 P3.5-3D-Coord 负责。
 ```
