@@ -1,74 +1,60 @@
 import { type FareQuote, type FareQuoteRequest, isSkId, type TicketType } from '@senkiro/contracts';
 import { formatTemplate } from '@senkiro/ui-kit';
-import { type FormEvent, useEffect, useId, useMemo, useState } from 'react';
-import { useAppSearch, useMessages, useUpdateSearch } from '../../app/hooks.ts';
+import { useEffect, useId, useMemo, useState } from 'react';
+import { useAppSearch } from '../../app/hooks.ts';
 import { useShellSlots } from '../../slots/slots.tsx';
-import { FareTree, formatYen } from '../route/FareTree.tsx';
+import { FareTree, formatYen, UnpricedFareReason } from '../route/FareTree.tsx';
 import { Figures } from '../route/ItineraryCard.tsx';
-import { PlacePicker } from '../route/PlacePicker.tsx';
 import styles from '../route/route.module.css';
 import { isRouteServiceError } from '../route/route-errors.ts';
 import { ROUTE_COPY } from '../route/route-messages.ts';
-import { useRoutePlaces } from '../route/route-places.ts';
-import { ticketTypeOf, todayInJapan } from '../route/route-query.ts';
+import { ticketTypeOf } from '../route/route-query.ts';
 import { SAME_TICKET_PRICE, sameFare, TICKET_METHODS } from '../route/ticket-fare-comparison.tsx';
 import { errorText } from '../route/use-route-plan.ts';
 import { quoteToTree } from './quote-tree.ts';
 
 type QuoteView = { status: 'done'; quote: FareQuote } | { status: 'error'; error: string };
 
-export interface CalculatorInputs {
+export interface OrdinaryFareInputs {
   from: string | undefined;
   to: string | undefined;
   date: string | undefined;
 }
 
-const extraCopy = {
-  'zh-CN': '查询普通运价。按列车查询特急券或席别费用，请展开路线方案。',
-  ja: '普通運賃を調べます。列車別の特急料金・座席料金は、経路の詳細をご覧ください。',
-  en: 'Look up the ordinary fare. Open an itinerary for train-specific express and seat charges.',
-};
+export function canQuoteOrdinaryFare({ from, to }: OrdinaryFareInputs): boolean {
+  return isSkId(from, 'station') && isSkId(to, 'station');
+}
 
-/** Both its legacy Tickets mount and its Route mount use the same published fare service. */
-export function TicketsCalculator({ seed }: { seed?: CalculatorInputs } = {}) {
+export function OrdinaryFareResults({
+  from,
+  to,
+  date,
+  refresh,
+  legacy,
+}: OrdinaryFareInputs & { refresh: number; legacy: boolean }) {
   const search = useAppSearch();
-  const update = useUpdateSearch();
   const copy = ROUTE_COPY[search.lang];
-  const m = useMessages();
   const { routeService } = useShellSlots();
-  const places = useRoutePlaces(search.region);
-  const [today] = useState(() => todayInJapan());
-  const [local, setLocal] = useState(seed);
-  const { from, to, date } = local ?? search;
   const methodName = useId();
   const [choice, setChoice] = useState(() => ticketTypeOf(search.ticket));
-  const [nonce, setNonce] = useState(0);
   const [answer, setAnswer] = useState<{
     request: FareQuoteRequest;
+    refresh: number;
     quotes: Record<TicketType, QuoteView>;
   } | null>(null);
   const connected = routeService?.regions.includes(search.region) === true;
-  const patch = (inputs: Partial<CalculatorInputs>) => {
-    if (local === undefined) {
-      update(inputs);
-    } else {
-      setLocal({ ...local, ...inputs });
-    }
-  };
-
   const request = useMemo((): FareQuoteRequest | null => {
-    if (!isSkId(from, 'station') || !isSkId(to, 'station')) {
+    if (!isSkId(from, 'station') || !isSkId(to, 'station') || date === undefined) {
       return null;
     }
     return {
       originStationId: from,
       destinationStationId: to,
-      travelDate: date ?? today,
+      travelDate: date,
       ticketType: 'ic_card',
     };
-  }, [from, to, date, today]);
+  }, [from, to, date]);
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: nonce requests an explicit refresh.
   useEffect(() => {
     if (!connected || routeService === undefined || request === null) {
       return undefined;
@@ -86,7 +72,7 @@ export function TicketsCalculator({ seed }: { seed?: CalculatorInputs } = {}) {
       );
     Promise.all([resolve(ic.result), resolve(paper.result)]).then(([icQuote, paperQuote]) => {
       if (live) {
-        setAnswer({ request, quotes: { ic_card: icQuote, ordinary_paper: paperQuote } });
+        setAnswer({ request, refresh, quotes: { ic_card: icQuote, ordinary_paper: paperQuote } });
       }
     });
     return () => {
@@ -94,15 +80,9 @@ export function TicketsCalculator({ seed }: { seed?: CalculatorInputs } = {}) {
       routeService.cancel(ic.id);
       routeService.cancel(paper.id);
     };
-  }, [connected, routeService, request, nonce, copy.tickets.quoting]);
+  }, [connected, routeService, request, refresh, copy.tickets.quoting]);
 
-  const submit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    setAnswer(null);
-    setNonce((value) => value + 1);
-  };
-
-  const quotes = answer?.request === request ? answer.quotes : null;
+  const quotes = answer?.request === request && answer.refresh === refresh ? answer.quotes : null;
   const current = quotes?.[choice];
   const same =
     quotes?.ic_card.status === 'done' &&
@@ -110,58 +90,15 @@ export function TicketsCalculator({ seed }: { seed?: CalculatorInputs } = {}) {
     sameFare(quotes.ic_card.quote, quotes.ordinary_paper.quote);
 
   return (
-    <section className={styles.calc} data-tickets-calc="">
-      <h3 className={styles.heading}>{copy.tickets.heading}</h3>
-      {routeService?.preview === true ? (
-        <p className={styles.demoBanner} role="note" data-demo-data="">
-          {copy.state.demoBanner}
-        </p>
-      ) : null}
-      <p className={styles.muted}>{extraCopy[search.lang]}</p>
-      <form className={styles.form} onSubmit={submit} aria-label={copy.tickets.heading}>
-        <div className={styles.calcEnds}>
-          <PlacePicker
-            end="from"
-            label={m.search.from}
-            placeholder={copy.picker.kind.station}
-            value={from}
-            onChange={(id) => patch({ from: id })}
-            places={places}
-            lang={search.lang}
-            copy={copy}
-            kinds={['station']}
-          />
-          <PlacePicker
-            end="to"
-            label={m.search.to}
-            placeholder={copy.picker.kind.station}
-            value={to}
-            onChange={(id) => patch({ to: id })}
-            places={places}
-            lang={search.lang}
-            copy={copy}
-            kinds={['station']}
-          />
-        </div>
-        <label className={styles.smallField}>
-          <span className={styles.fieldLabel}>{copy.form.date}</span>
-          <input
-            type="date"
-            className={styles.input}
-            value={date ?? today}
-            onChange={(event) => patch({ date: event.target.value || undefined })}
-          />
-        </label>
-        <div className={styles.formActions}>
-          <button
-            type="submit"
-            className={styles.primaryButton}
-            disabled={!connected || request === null}
-          >
-            {copy.tickets.submit}
-          </button>
-        </div>
-      </form>
+    <section
+      className={styles.calc}
+      data-ordinary-fare=""
+      data-legacy-fares={legacy ? '' : undefined}
+      aria-labelledby={methodName}
+    >
+      <h3 id={methodName} className={styles.heading}>
+        {copy.tickets.heading}
+      </h3>
       {!connected ? (
         <p className={styles.notice} data-route-state="engine-missing">
           {copy.state.engineMissing}
@@ -177,7 +114,6 @@ export function TicketsCalculator({ seed }: { seed?: CalculatorInputs } = {}) {
           className={styles.fareSection}
           data-quote-status={current.status === 'done' ? current.quote.status : undefined}
         >
-          <h4 className={styles.heading}>{copy.tickets.result}</h4>
           {same ? (
             <div className={styles.ticketChoice} data-ticket-comparison="same">
               <strong>{SAME_TICKET_PRICE[search.lang]}</strong>
@@ -229,10 +165,7 @@ function QuoteSummary({ view }: { view: QuoteView }) {
   ) : (
     <p className={styles.fareLine} data-fare-state="unpriced">
       <strong className={styles.fareUnknown}>{copy.card.fareUnknown}</strong>
-      <span className={styles.fareReason}>
-        {copy.fare.status[quote.status]} ·{' '}
-        {formatTemplate(copy.state.reason, { reason: quote.statusReason })}
-      </span>
+      <UnpricedFareReason status={quote.status} detail={quote.statusReason} copy={copy} />
     </p>
   );
 }

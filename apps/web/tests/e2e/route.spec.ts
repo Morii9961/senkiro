@@ -156,16 +156,13 @@ test('opens the Umeda transfer guide prefilled and step-free', async ({ page }) 
   );
 });
 
-test('fare calculator quotes from the itinerary jump', async ({ page }) => {
+test('ordinary fare quotes from the itinerary jump', async ({ page }) => {
   const copy = ROUTE_COPY['zh-CN'];
   await page.goto(`/?module=route&from=${AREAS.umeda}&to=${AREAS.shijo}&plan=${IDS.hankyu}`);
-  await routeDialog(page).getByRole('button', { name: copy.fare.openCalculator }).click();
-  // P3.5-W2: the lookup opens inside Route and keeps the plan.
-  const tickets = routeDialog(page).locator('[data-route-calculator]');
-  await expect(tickets.locator('[data-tickets-calc] [data-fare-total]')).toHaveAttribute(
-    'data-fare-total',
-    '410',
-  );
+  await routeDialog(page).getByRole('button', { name: copy.fare.openOrdinaryFare }).click();
+  // The shared form switches to ordinary fare and keeps the plan URL.
+  const tickets = routeDialog(page).locator('[data-ordinary-fare]');
+  await expect(tickets.locator('[data-fare-total]')).toHaveAttribute('data-fare-total', '410');
   expect(search(page).get('module')).toBe('route');
   expect(search(page).get('plan')).toBe(IDS.hankyu);
 });
@@ -176,10 +173,7 @@ test('an old Tickets deep link lands in Route with its stations quoted', async (
   expect(search(page).get('from')).toBe(STATIONS.hankyuUmeda);
   expect(search(page).get('to')).toBe(STATIONS.kawaramachi);
   const lookup = routeDialog(page).locator('[data-legacy-fares]');
-  await expect(lookup.locator('[data-tickets-calc] [data-fare-total]')).toHaveAttribute(
-    'data-fare-total',
-    '410',
-  );
+  await expect(lookup.locator('[data-fare-total]')).toHaveAttribute('data-fare-total', '410');
 });
 
 test('without the demo global, Route uses the published Kansai Worker', async ({ browser }) => {

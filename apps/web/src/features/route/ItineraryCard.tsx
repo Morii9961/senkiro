@@ -8,11 +8,12 @@ import {
   type Locale,
   type RouteItinerary,
   resolveLocalizedName,
+  type TicketType,
 } from '@senkiro/contracts';
 import { formatTemplate, ProvenanceTag, safeLineColor } from '@senkiro/ui-kit';
 import type { CSSProperties } from 'react';
 import { type AtlasIndex, nameOf } from '../atlas/atlas-index.ts';
-import { formatYen } from './FareTree.tsx';
+import { formatYen, UnpricedFareReason } from './FareTree.tsx';
 import styles from './route.module.css';
 import type { RouteCopy } from './route-messages.ts';
 import { stationName } from './route-places.ts';
@@ -70,15 +71,24 @@ export function FareSummary({
   view,
   lang,
   copy,
+  ticket,
 }: {
   view: FareView;
+  ticket?: TicketType;
   lang: Locale;
   copy: RouteCopy;
 }) {
+  const ticketLabel =
+    ticket === undefined ? null : (
+      <span className={styles.muted}>
+        {ticket === 'ic_card' ? copy.form.tickets.ic : copy.form.tickets.paper}
+      </span>
+    );
   if (view.status === 'repricing') {
     return (
       <p className={styles.fareLine} data-fare-state="repricing" role="status">
         {copy.seats.repricing}
+        {ticketLabel}
       </p>
     );
   }
@@ -89,6 +99,7 @@ export function FareSummary({
         <span className={styles.fareReason}>
           {formatTemplate(copy.seats.error, { error: view.error })}
         </span>
+        {ticketLabel}
       </p>
     );
   }
@@ -97,6 +108,7 @@ export function FareSummary({
     return (
       <p className={styles.fareLine} data-fare-state="pending">
         {copy.card.farePending}
+        {ticketLabel}
       </p>
     );
   }
@@ -106,16 +118,15 @@ export function FareSummary({
         <span className={styles.fareTotal} data-fare-total={fare.totalAmountYen}>
           <Figures text={formatYen(fare.totalAmountYen, lang, copy)} />
         </span>
+        {ticketLabel}
       </p>
     );
   }
   return (
     <p className={styles.fareLine} data-fare-state="unpriced" data-fare-status={fare.status}>
       <strong className={styles.fareUnknown}>{copy.card.fareUnknown}</strong>
-      <span className={styles.fareReason}>
-        {copy.fare.status[fare.status]} ·{' '}
-        {formatTemplate(copy.state.reason, { reason: fare.statusReason })}
-      </span>
+      {ticketLabel}
+      <UnpricedFareReason status={fare.status} detail={fare.statusReason} copy={copy} />
     </p>
   );
 }
@@ -124,6 +135,7 @@ export interface ItineraryCardProps {
   itinerary: RouteItinerary;
   rank: number;
   fare: FareView;
+  ticket: TicketType;
   expanded: boolean;
   detailId: string;
   onToggle: () => void;
@@ -139,6 +151,7 @@ export function ItineraryCard({
   itinerary,
   rank,
   fare,
+  ticket,
   expanded,
   detailId,
   onToggle,
@@ -205,7 +218,7 @@ export function ItineraryCard({
           <li className={styles.fact}>{copy.card.surcharge}</li>
         ) : null}
       </ul>
-      <FareSummary view={fare} lang={lang} copy={copy} />
+      <FareSummary view={fare} ticket={ticket} lang={lang} copy={copy} />
       <p className={styles.stepFree} data-step-free={String(itinerary.stepFree)}>
         <span className={styles.stepFreeMark} aria-hidden="true" />
         {stepFreeText(itinerary.stepFree, copy)}

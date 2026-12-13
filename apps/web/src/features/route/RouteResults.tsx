@@ -2,7 +2,7 @@
  * Itinerary comparison (spec §3.3, §6, §7): four sort tabs, cards side by side on desktop
  * and stacked on phones, the expanded itinerary remembered in `plan`, seat switching that
  * re-prices through `RouteService.fare`, the in-station transfer guide (§7.2) and the jump
- * to the Tickets fare calculator.
+ * to ordinary fares for the itinerary stations.
  */
 import {
   type HubTransferPreview,
@@ -19,7 +19,7 @@ import { useAppSearch, useUpdateSearch } from '../../app/hooks.ts';
 import { JOURNEY_WEB } from '../../i18n/journey-web.ts';
 import { useShellSlots } from '../../slots/slots.tsx';
 import { useWebJourneyState } from '../journey/web-journey-state.ts';
-import type { CalculatorInputs } from '../tickets-calc/TicketsCalculator.tsx';
+import type { OrdinaryFareInputs } from '../tickets-calc/OrdinaryFareResults.tsx';
 import { AreaComparison } from './AreaComparison.tsx';
 import { type FareView, ItineraryCard } from './ItineraryCard.tsx';
 import { ItineraryDetail } from './ItineraryDetail.tsx';
@@ -43,7 +43,7 @@ import { errorText } from './use-route-plan.ts';
 
 export interface RouteResultsProps {
   result: RoutePlanResult;
-  onOpenCalculator: (seed: CalculatorInputs) => void;
+  onOpenOrdinaryFare: (seed: OrdinaryFareInputs) => void;
 }
 
 interface Override {
@@ -182,7 +182,7 @@ function useAlternativeFare(
   return routeService === undefined ? { status: 'ready', fare: null } : { status: 'repricing' };
 }
 
-export function RouteResults({ result, onOpenCalculator }: RouteResultsProps) {
+export function RouteResults({ result, onOpenOrdinaryFare }: RouteResultsProps) {
   const search = useAppSearch();
   const update = useUpdateSearch();
   const copy = ROUTE_COPY[search.lang];
@@ -329,6 +329,7 @@ export function RouteResults({ result, onOpenCalculator }: RouteResultsProps) {
                 itinerary={itinerary}
                 rank={position + 1}
                 fare={seats.view(itinerary)}
+                ticket={initialTicket}
                 expanded={isOpen}
                 detailId={id}
                 onToggle={() => toggle(itinerary)}
@@ -371,8 +372,8 @@ export function RouteResults({ result, onOpenCalculator }: RouteResultsProps) {
                   onOpenTour={openTour}
                   recordLabel={JOURNEY_WEB[search.lang].recordRoute}
                   onRecordRide={(view) => recordRide(itinerary, view)}
-                  onOpenCalculator={() =>
-                    onOpenCalculator({
+                  onOpenOrdinaryFare={() =>
+                    onOpenOrdinaryFare({
                       from: itinerary.originStationId,
                       to: itinerary.destinationStationId,
                       date: result.query.time.date,
