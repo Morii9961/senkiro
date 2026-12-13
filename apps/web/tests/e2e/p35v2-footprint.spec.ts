@@ -87,9 +87,10 @@ test('footprint opens full screen, jumps areas, lights rides and floats evidence
   await expect(
     page.locator('[data-footprint-scope="pref-27"] [data-footprint-figures]'),
   ).toContainText(/区段完乘 \d+ \//);
+  // Kanto loads with its N03-2026 station prefectures: Tokyo shows figures.
   await expect(
-    page.locator('[data-footprint-scope="pref-13"] [data-footprint-figures="none"]'),
-  ).toBeVisible();
+    page.locator('[data-footprint-scope="pref-13"] [data-footprint-figures=""]'),
+  ).toContainText('区段完乘 0 /');
 
   // Area jumps move the camera into each frame.
   for (const id of ['kinki', 'kanto', 'japan'] as const) {
