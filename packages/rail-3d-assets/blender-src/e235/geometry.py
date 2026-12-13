@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 
 import bpy
+from paint import paint
 from mathutils import Vector
 
 ROOT = Path(__file__).resolve().parents[4]
@@ -13,9 +14,9 @@ CARS = SPEC["carTemplates"]
 SIDES = [(1, "L"), (-1, "R")]
 BODY, MATTE, GREEN, MASK, GLASS, ROOF, AC, SILVER, SEAL, DARK, STEEL, HEAD, TAIL, DEST, WALL, FLOOR, SEAT, POLE, STRAP, INNER, LIGHT, SCREEN = range(22)
 PALETTE = [
-    ("D4D9DF", .86, .33), ("C4CAD2", .72, .44), ("80C241", .06, .36),
-    ("14181E", .1, .14), ("1D2C35", .05, .08), ("8E959E", .14, .74),
-    ("AEB5BD", .25, .56), ("DDE2E8", .38, .42), ("22252A", 0, .82),
+    ("959A9F", .86, .29), ("797F88", .72, .42), ("90D334", .06, .36),
+    ("14181E", .1, .14), ("121F25", .05, .08), ("8E959E", .14, .74),
+    ("AEB5BD", .25, .56), ("383C42", .38, .52), ("22252A", 0, .82),
     ("2E333B", .45, .68), ("8A9098", .88, .28), ("FFF5DC", 0, .18),
     ("E52820", 0, .20), ("121417", 0, .22), ("E8E7E1", .02, .62),
     ("6C7178", 0, .78), ("6FA838", 0, .88), ("D2D6DC", .90, .24),
@@ -42,7 +43,9 @@ def material(index):
         bsdf["Emission Strength"].default_value = {HEAD: .6, TAIL: .5, LIGHT: 1.8}.get(index, .3)
     if index in (INNER, GLASS):
         mat.surface_render_method = "BLENDED"
-        bsdf["Alpha"].default_value = .14 if index == INNER else .955
+        bsdf["Alpha"].default_value = .14 if index == INNER else .84
+    if index in (GREEN, DEST, FLOOR):
+        paint(mat, {GREEN: "dots", DEST: "route", FLOOR: "floor"}[index])
     return mat
 
 
@@ -98,7 +101,7 @@ class Mesh:
         self.face(mat, [(x-sign*u, y, z+v) for u, v in rounded(w, h, 0)],
                   [(0, 0), (1, 0), (1, 1), (0, 1)] if uv else None, tint=tint)
 
-    def pane(self, x, y, z, w, h, sign, glass, trim, r=.06, steps=4):
+    def pane(self, x, y, z, w, h, sign, glass, trim, r=.06, steps=4, corner=None):
         # Cover a rectangular opening with a recessed rounded gasket, never a backing wall.
         outer = rounded(w, h, r, steps)
         edge = [(x-sign*u, y, z+v) for u, v in outer]
@@ -106,7 +109,7 @@ class Mesh:
                  for u, v in rounded(w-.04, h-.04, r-.02, steps)]
         for i, (u, v) in enumerate(outer):
             if i % (steps+1):
-                self.face(trim, [edge[i], edge[i-1], (x-sign*(w/2 if u > 0 else -w/2),
+                self.face(trim if corner is None else corner, [edge[i], edge[i-1], (x-sign*(w/2 if u > 0 else -w/2),
                                                        y, z+(h/2 if v > 0 else -h/2))])
         self.bridge(trim, edge, inner)
         self.face(glass, inner)
@@ -116,7 +119,8 @@ class Mesh:
         mesh.from_pydata(self.vertices, [], [list(p[0]) for p in self.polygons])
         for m in ([BODY] if batch else self.slots):
             mesh.materials.append(material(m))
-        uv = mesh.uv_layers.new() if any(p[2] for p in self.polygons) else None
+        needs_uv = (not batch and (GREEN in self.slots or FLOOR in self.slots)) or any(p[2] for p in self.polygons)
+        uv = mesh.uv_layers.new() if needs_uv else None
         colors = mesh.color_attributes.new(name="Color", type="FLOAT_COLOR", domain="CORNER") if (
             batch or any(p[4] for p in self.polygons)) else None
         for poly, (_, slot, coords, smooth, tint) in zip(mesh.polygons, self.polygons):
@@ -128,7 +132,7 @@ class Mesh:
                     color = [v*c/b for v, c, b in zip(color, rgb(self.slots[slot]), rgb(BODY))]
                 for i in poly.loop_indices:
                     colors.data[i].color = (*color, 1)
-            if coords:
-                for i, pair in zip(poly.loop_indices, coords):
-                    uv.data[i].uv = pair
+            if uv:
+                for j, i in enumerate(poly.loop_indices):
+                    uv.data[i].uv = coords[j] if coords else (.5, .05)
         return node(name, parent, at, mesh)

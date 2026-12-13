@@ -72,16 +72,19 @@ def seats(m, s):
         profile = [(.81, 1.52), (.791, 1.566), (.81, 1.604), (.9, 1.616),
                    (1.1, 1.586), (1.181, 1.607), (1.2, 1.69), (1.228, 1.87),
                    (1.261, 1.896), (1.318, 1.896), (1.318, 1.52)]
-        m.solid(SEAT, *[[(x+d*.228, s*y, z) for y, z in profile[::-s]] for d in (-1, 1)])
+        for mat, contour in [(FLOOR, profile[:6]+[(1.18, 1.52)]),
+                             (SEAT, profile[5:]+[(1.181, 1.52)])]:
+            m.solid(mat, *[[(x+d*.228, s*y, z) for y, z in contour[::-s]] for d in (-1, 1)])
         for dx in (-.185, .185):
             m.rod(STRAP, (x+dx, s*.811, 1.605), (x+dx, s*.899, 1.617), .003, 6)
     for d in (-1, 1):
         m.box(WALL, d*1.65, s*1.05, 1.69, .063, .553, .854, .03)
         m.box(STRAP, d*1.65, s*.771, 1.75, .046, .009, .67)
         for x in (d*.69, d*1.65):
-            m.rod(POLE, (x, s*.727, 1.624), (x, s*.727, 3.074), .018, 16)
-            m.rod(POLE, (x, s*.727, 1.624), (x, s*.896, 1.46), .018, 16)
-            m.rod(POLE, (x, s*.727, 3.074), (x, s*.91, 3.034), .018, 12)
+            bend = [(.896, 1.46), (.784, 1.531), (.736, 1.59),
+                    (.715, 1.706), (.702, 2.75), (.726, 3.074), (.91, 3.034)]
+            for (y0, z0), (y1, z1) in zip(bend, bend[1:]):
+                m.rod(POLE, (x, s*y0, z0), (x, s*y1, z1), .018, 12)
 
 
 def straps(root):
@@ -110,7 +113,13 @@ def cabin():
     root = node("e235_cabin_bay")
     bay = node("cabin_bay_root", root)
     fixtures, lights = Mesh(), Mesh()
-    fixtures.box(FLOOR, 0, 0, 1.11, 7.2, 2.80, .04)
+    fixtures.box(FLOOR, 0, 0, 1.109, 7.2, 2.80, .038)
+    fixtures.face(FLOOR, [(x, y, 1.13) for x, y in rounded(7.2, 2.8, 0)],
+                  [(0, .13), (2, .13), (2, .88), (0, .88)])
+    for x in (-2.47, 2.47):
+        for y in (-1.268, 1.268):
+            fixtures.face(FLOOR, [(x+u, y+v, 1.132) for u,v in rounded(1.30, .207, 0)],
+                          [(.5, .95)]*4)
     lights.box(WALL, 0, 0, 3.354, 7.2, 2.8, .04)
     for s, side in SIDES:
         lining(bay, s, side)

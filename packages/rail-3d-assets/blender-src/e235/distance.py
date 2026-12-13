@@ -1,9 +1,9 @@
 """Closed-door LODs with baked colours. Keep one reusable mesh per rigid part."""
 from geometry import (
     Mesh, node, CARS, SPEC, rounded, BODY, GREEN, GLASS, MASK, ROOF, DARK, STEEL,
-    AC, SILVER, SEAL, HEAD, TAIL
+    AC, SEAL, HEAD, TAIL
 )
-from exterior import roof
+from exterior import apron, roof
 
 
 def sides(m, template, a, b, far):
@@ -11,7 +11,8 @@ def sides(m, template, a, b, far):
         for mm in template["doorCentersXMm"]:
             x = mm/1000
             if a < x < b:
-                m.side(GREEN, x, s*1.465, 2.165, 1.30, 2.07, s)
+                m.side(GREEN, x, s*1.465, 2.055, 1.30, 1.85, s)
+                m.side(GREEN, x, s*1.469, 3.16, 1.30, .268, s)
                 m.side(SEAL, x, s*1.469, 2.055, .036, 1.85, s)
                 for d in (-1, 1):
                     if far:
@@ -39,7 +40,7 @@ def simplified(m, lead, far, tail=False):
     m.box(DARK, 0, 0, 1, 19.42, 2.75, .26)
     roof(m, -9.75, end, 8 if far else 16)
     for s in (-1, 1):
-        m.side(GREEN, (end-9.75)/2, s*1.465, 3.26, end+9.75, .12, s)
+        m.side(ROOF, (end-9.75)/2, s*1.465, 3.16, end+9.75, .32, s)
         if not lead or s < 0:
             m.box(SEAL, s*9.875, 0, 2.08, .25, 1.26, 2.41)
         m.box(DARK, s*6.9, 0, .53, 2.54, 2.06, .49)
@@ -57,21 +58,27 @@ def simplified(m, lead, far, tail=False):
         m.box(DARK, (i-2.5)*1.76, 0, .65, 1.56, 2.19, .54, 0 if far else .056)
     if not lead:
         return
-    def ring(x, w, h, r):
-        return [(x, u, 2.235+v) for u, v in rounded(w, h, r, 3 if far else 10)]
-    edge = ring(9.761, 2.81, 2.65, .34)
-    inner = ring(9.80, 2.43, 2.24, .26)
-    m.bridge(SILVER, ring(9.39, 2.95, 2.77, .27), edge)
+    def ring(x, w, h, r, z):
+        return [(x, u, z+v) for u, v in rounded(w, h, r, 3 if far else 10)]
+    edge = ring(9.77, 2.89, 2.526, .392, 2.345)
+    inner = ring(9.792, 2.728, 2.323, .311, 2.39)
+    m.bridge(GREEN, ring(9.39, 2.95, 2.66, .32, 2.29), edge)
     m.bridge(GREEN, edge, inner)
     m.face(MASK, inner)
-    m.box(SILVER, 9.54, 0, .61, .43, 2.48, .69, .12)
-    m.box(DARK, 9.82, 0, .72, .36, .52, .38)
+    m.box(GREEN, 9.614, 0, 1.092, .302, 2.62, .22, .067)
+    for i in range(10):
+        z = 1.348+i*.066
+        m.face(GREEN, [(9.801, u, z+v) for u, v in rounded(2.62 if i else 2.48, .066, 0)],
+               tint=(1-i/10,)*3)
+    m.face(GLASS, [(9.802, u, 2.677+v) for u,v in rounded(2.60, .96, 0)])
+    apron(m, True)
     for s in (-1, 1):
-        m.box(TAIL if tail else HEAD, 9.81, s*.91, 3.16, .022, .46, .107)
+        m.box(TAIL if tail else HEAD, 9.81, s*.912, 3.36, .02, .116, .108)
         if not far:
             for j in range(6):
                 m.box(AC, s*1.05+(j-2.5)*.176, 0, 4.03, .033, .9, .012)
-            m.rod(SEAL, (9.824, s*.9, 1.38), (9.824, s*.36, 2.35), .021)
+            m.rod(SEAL, (9.817, .204, 2.051), (9.817, -.215, 2.29), .013)
+            m.rod(SEAL, (9.817, .85, 2.051), (9.817, 1.22, 2.64), .013)
 
 
 def collector(m, reserve=False):

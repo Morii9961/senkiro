@@ -1,6 +1,7 @@
 """Photograph decoded GLBs, never the source mesh. Grey includes a pixel-width wire overlay."""
 import sys
 import tempfile
+import os
 from math import radians, tan
 from pathlib import Path
 
@@ -11,7 +12,7 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from geometry import CONTRACT, ROOT, Mesh, ROOF, DARK, BODY, STEEL, GREEN
 
-OUT = Path(tempfile.gettempdir())/"senkiro-e235-inspection"
+OUT = Path(os.getenv("E235_INSPECTION", Path(tempfile.gettempdir())/"senkiro-e235-inspection"))
 OUT.mkdir(exist_ok=True)
 args = sys.argv[sys.argv.index("--")+1:] if "--" in sys.argv else []
 
@@ -59,7 +60,7 @@ def setup(index):
         for d in prefs.devices:
             d.use = d.type == "OPTIX"
         scene.cycles.device = "GPU"
-    scene.cycles.samples = 12
+    scene.cycles.samples = 8
     scene.cycles.max_bounces = 5
     scene.cycles.use_denoising = True
     scene.render.resolution_x, scene.render.resolution_y = 1920, 1080
@@ -130,6 +131,14 @@ def grey():
         tree.links.new(bsdf.outputs[0], tree.nodes.new("ShaderNodeOutputMaterial").inputs[0])
 
 
+if not args or "front" in args:
+    scene = setup(2)
+    load("leadLod0")
+    load("midLod0", -20, 10)
+    load("midLod0", -40, 9)
+    shot(scene, "front", (54, 2.65, 5.7), (8, 2.12, -.82), 6.6)
+    shot(scene, "side", (3.4, 2.15, 30), (1, 1.96, 0), 24)
+
 for index, view in enumerate(CONTRACT["inspectionCameras"], 1):
     code = f"V{index}"
     if args and code not in args:
@@ -167,6 +176,7 @@ for index, view in enumerate(CONTRACT["inspectionCameras"], 1):
     if index == 4:
         shot(scene, code+"-full", (12, 38, 226), target, 34)
     if index == 5:
+        shot(scene, code+"-bay", (-1.15, 2.63, .62), (.52, 2.14, -.86), 64)
         shot(scene, code+"-right", (0, 2.48, -.42), (0, 2.38, 5), 54)
     grey()
     shot(scene, code+"-grey", pos, target, fov)

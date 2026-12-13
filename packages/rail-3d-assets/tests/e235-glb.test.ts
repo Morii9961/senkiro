@@ -17,6 +17,7 @@ interface GlbNode {
 }
 interface Glb {
   extensionsRequired: string[];
+  images?: { name: string; mimeType: string; bufferView: number }[];
   scenes: { nodes: number[] }[];
   nodes: GlbNode[];
   meshes: {
@@ -65,6 +66,43 @@ function inspect(id: keyof typeof e235Assets) {
 }
 
 describe('E235-0 / W0-S3', () => {
+  it('keeps the R1 cab proportions, embedded halftone and individual door headers', () => {
+    const { doc } = inspect('leadLod0');
+    const faces = (name: string, slot: string) => {
+      const node = doc.nodes.find((n) => n.name === name);
+      const group = doc.meshes[node?.mesh ?? -1]?.primitives.find(
+        (p) => doc.materials[p.material]?.name === slot,
+      );
+      const position = doc.accessors[group?.attributes.POSITION ?? -1];
+      if (!group || !position) {
+        throw new Error(`${name} / ${slot}`);
+      }
+      return { position, attributes: group.attributes };
+    };
+    expect(doc.images?.map((img) => img.name).sort()).toEqual(['dots', 'route']);
+    for (const img of doc.images ?? []) {
+      expect(img.mimeType).toBe('image/png');
+      expect(doc.bufferViews[img.bufferView]?.byteLength).toBeGreaterThan(0);
+    }
+    const nose = 'cab_front_assembly';
+    const windscreen = faces(nose, 'mat_e235_glass_ext').position;
+    expect(windscreen.min[1]).toBeCloseTo(2.196, 4);
+    expect(windscreen.max[1]).toBeCloseTo(3.156, 4);
+    const rim = faces(nose, 'mat_e235_yamanote_green');
+    expect(rim.position.max[0]).toBeCloseTo(9.82, 4);
+    expect(rim.attributes.TEXCOORD_0).toBeDefined();
+    const header = faces('body_shell', 'mat_e235_yamanote_green').position;
+    expect(header.min[0]).toBeCloseTo(-8.06, 4);
+    expect(header.max[0]).toBeCloseTo(7.37, 4);
+    for (const side of ['L', 'R']) {
+      const lamp = faces(`light_head_${side}`, 'mat_e235_lamp_head').position;
+      expect(lamp.max[2]).toBeLessThan(0.06);
+      expect(lamp.min[2]).toBeGreaterThan(-0.06);
+    }
+    const skirt = faces(nose, 'mat_e235_skirt_silver').position;
+    expect(skirt.min[1]).toBeCloseTo(0.162, 4);
+    expect(skirt.max[1]).toBeCloseTo(0.605, 4);
+  });
   it('keeps every car in local door coordinates before yaw', () => {
     expect(e235Formation.doorMotion).toEqual(contract.doorMotion);
     const cars = spec.yamanote11CarConsist.carsFrontToRearInnerLoop;
