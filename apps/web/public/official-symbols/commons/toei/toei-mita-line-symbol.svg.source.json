@@ -1,0 +1,22 @@
+{
+  "file": "toei-mita-line-symbol.svg",
+  "kind": "commons",
+  "operator": "都営地下鉄",
+  "senkiroLineIds": [
+    "sk:line:kanto:toei-mita"
+  ],
+  "commonsTitle": "File:Toei Mita line symbol.svg",
+  "commonsPage": "https://commons.wikimedia.org/wiki/File:Toei_Mita_line_symbol.svg",
+  "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Toei_Mita_line_symbol.svg",
+  "author": "TilmannR",
+  "license": "Public domain",
+  "licenseUrl": null,
+  "attributionRequired": false,
+  "commonsRestrictions": null,
+  "downloadedAt": "2026-12-13T03:40Z",
+  "bytes": 259,
+  "sha256": "f05dcbcb5054caf7a15b5bf24029b8d60265346f87628ec032dc24bed4da16e0",
+  "sha1VerifiedAgainstCommons": "153baa39ccc80744acb370a48104e341433f3914",
+  "modified": false,
+  "note": "Wikimedia Commons 上忠实重画官方样式的线路记号，原样入库、未改动。外观已与官方现场标识核对。"
+}

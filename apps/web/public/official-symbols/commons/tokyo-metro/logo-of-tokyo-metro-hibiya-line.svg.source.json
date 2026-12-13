@@ -1,0 +1,22 @@
+{
+  "file": "logo-of-tokyo-metro-hibiya-line.svg",
+  "kind": "commons",
+  "operator": "東京メトロ",
+  "senkiroLineIds": [
+    "sk:line:kanto:tokyo-metro-hibiya"
+  ],
+  "commonsTitle": "File:Logo of Tokyo Metro Hibiya Line.svg",
+  "commonsPage": "https://commons.wikimedia.org/wiki/File:Logo_of_Tokyo_Metro_Hibiya_Line.svg",
+  "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Logo_of_Tokyo_Metro_Hibiya_Line.svg",
+  "author": "Tokyo Metro Co., Ltd.",
+  "license": "Public domain",
+  "licenseUrl": null,
+  "attributionRequired": false,
+  "commonsRestrictions": "trademarked",
+  "downloadedAt": "2026-12-13T03:30Z",
+  "bytes": 902,
+  "sha256": "f8e108927ee0ce8b39e693ad3c10ae52859ca65d4978b026e7bb326cc5a00bcf",
+  "sha1VerifiedAgainstCommons": "63c1b0ede3e1a3067e4a412fdf8275d17d787614",
+  "modified": false,
+  "note": "Wikimedia Commons 上忠实重画官方样式的线路记号，原样入库、未改动。外观已与官方现场标识核对。"
+}

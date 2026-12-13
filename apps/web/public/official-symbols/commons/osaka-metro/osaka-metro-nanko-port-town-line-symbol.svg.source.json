@@ -1,0 +1,22 @@
+{
+  "file": "osaka-metro-nanko-port-town-line-symbol.svg",
+  "kind": "commons",
+  "operator": "Osaka Metro",
+  "senkiroLineIds": [
+    "sk:line:kansai:osaka-metro-nanko-port-town"
+  ],
+  "commonsTitle": "File:Osaka Metro Nanko Port Town line symbol.svg",
+  "commonsPage": "https://commons.wikimedia.org/wiki/File:Osaka_Metro_Nanko_Port_Town_line_symbol.svg",
+  "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Osaka_Metro_Nanko_Port_Town_line_symbol.svg",
+  "author": "TilmannR",
+  "license": "Public domain",
+  "licenseUrl": null,
+  "attributionRequired": false,
+  "commonsRestrictions": null,
+  "downloadedAt": "2026-12-13T03:36Z",
+  "bytes": 292,
+  "sha256": "4878449952fae874614539414b221cb8bb9d19743228cbd3177c3a793a348975",
+  "sha1VerifiedAgainstCommons": "2ac02126122601288addf4e58bea87eaf894e165",
+  "modified": false,
+  "note": "Wikimedia Commons 上忠实重画官方样式的线路记号，原样入库、未改动。外观已与官方现场标识核对。"
+}

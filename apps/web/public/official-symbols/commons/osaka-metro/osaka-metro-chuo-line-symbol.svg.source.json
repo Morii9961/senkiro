@@ -1,0 +1,22 @@
+{
+  "file": "osaka-metro-chuo-line-symbol.svg",
+  "kind": "commons",
+  "operator": "Osaka Metro",
+  "senkiroLineIds": [
+    "sk:line:kansai:osaka-metro-chuo"
+  ],
+  "commonsTitle": "File:Osaka Metro Chuo line symbol.svg",
+  "commonsPage": "https://commons.wikimedia.org/wiki/File:Osaka_Metro_Chuo_line_symbol.svg",
+  "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/3/39/Osaka_Metro_Chuo_line_symbol.svg",
+  "author": "TilmannR",
+  "license": "Public domain",
+  "licenseUrl": null,
+  "attributionRequired": false,
+  "commonsRestrictions": null,
+  "downloadedAt": "2026-12-13T03:35Z",
+  "bytes": 281,
+  "sha256": "e3e967f3ddd86f83c87a8a88c51510d395dcdb4d23c75404ad9b811cd7b41daa",
+  "sha1VerifiedAgainstCommons": "8ad45c2cbf40e5d0772d5d54304608ff8866d5c7",
+  "modified": false,
+  "note": "Wikimedia Commons 上忠实重画官方样式的线路记号，原样入库、未改动。外观已与官方现场标识核对。"
+}

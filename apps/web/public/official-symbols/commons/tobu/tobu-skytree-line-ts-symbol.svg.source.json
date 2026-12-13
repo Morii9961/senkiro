@@ -1,0 +1,22 @@
+{
+  "file": "tobu-skytree-line-ts-symbol.svg",
+  "kind": "commons",
+  "operator": "東武",
+  "senkiroLineIds": [
+    "sk:line:kanto:tobu-skytree"
+  ],
+  "commonsTitle": "File:Tobu Skytree Line (TS) symbol.svg",
+  "commonsPage": "https://commons.wikimedia.org/wiki/File:Tobu_Skytree_Line_(TS)_symbol.svg",
+  "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Tobu_Skytree_Line_%28TS%29_symbol.svg",
+  "author": "東武鉄道 TOBU RAILWAY CO., LTD",
+  "license": "Public domain",
+  "licenseUrl": null,
+  "attributionRequired": false,
+  "commonsRestrictions": null,
+  "downloadedAt": "2026-12-13T03:38Z",
+  "bytes": 816,
+  "sha256": "82dc567cb84de24cb8c63b76e30812437797074e25d5fda420af8468962573e5",
+  "sha1VerifiedAgainstCommons": "0ebd1de6ae540507d60d81dccfba4b3f89e9039a",
+  "modified": false,
+  "note": "Wikimedia Commons 上忠实重画官方样式的线路记号，原样入库、未改动。外观已与官方现场标识核对。"
+}

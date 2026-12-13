@@ -1,0 +1,22 @@
+{
+  "file": "keihan-keishin-line-symbol.svg",
+  "kind": "commons",
+  "operator": "京阪",
+  "senkiroLineIds": [
+    "sk:line:kansai:keihan-keishin"
+  ],
+  "commonsTitle": "File:Keihan Keishin line symbol.svg",
+  "commonsPage": "https://commons.wikimedia.org/wiki/File:Keihan_Keishin_line_symbol.svg",
+  "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Keihan_Keishin_line_symbol.svg",
+  "author": "京阪電気鉄道",
+  "license": "Public domain",
+  "licenseUrl": null,
+  "attributionRequired": false,
+  "commonsRestrictions": "trademarked",
+  "downloadedAt": "2026-12-13T03:28Z",
+  "bytes": 34217,
+  "sha256": "5a05bc84382d2833a2123e3c2058193998f795beb4ba5d36bdf720cf97c9b75f",
+  "sha1VerifiedAgainstCommons": "954be4ea2b0bef6d25d38bdf960f9618712fccee",
+  "modified": false,
+  "note": "Wikimedia Commons 上忠实重画官方样式的线路记号，原样入库、未改动。外观已与官方现场标识核对。"
+}

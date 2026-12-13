@@ -1,0 +1,22 @@
+{
+  "file": "logo-of-tokyo-metro-namboku-line.svg",
+  "kind": "commons",
+  "operator": "東京メトロ",
+  "senkiroLineIds": [
+    "sk:line:kanto:tokyo-metro-namboku"
+  ],
+  "commonsTitle": "File:Logo of Tokyo Metro Namboku Line.svg",
+  "commonsPage": "https://commons.wikimedia.org/wiki/File:Logo_of_Tokyo_Metro_Namboku_Line.svg",
+  "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a0/Logo_of_Tokyo_Metro_Namboku_Line.svg",
+  "author": "Tokyo Metro Co., Ltd.",
+  "license": "Public domain",
+  "licenseUrl": null,
+  "attributionRequired": false,
+  "commonsRestrictions": "trademarked",
+  "downloadedAt": "2026-12-13T03:30Z",
+  "bytes": 977,
+  "sha256": "f39c0da82128bb58f26c0571943c8520420a832148b6cdb57d95fca88fb6961c",
+  "sha1VerifiedAgainstCommons": "60fd8e59264a2bef1f2cd9ba444637dc103d57ed",
+  "modified": false,
+  "note": "Wikimedia Commons 上忠实重画官方样式的线路记号，原样入库、未改动。外观已与官方现场标识核对。"
+}

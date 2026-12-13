@@ -29,6 +29,7 @@ import type {
 } from 'maplibre-gl';
 import { type AtlasGeoJson, MAX_COMPLEX_OPERATOR_SLOTS } from './atlas-geojson.ts';
 import { MEMBER_ZOOM } from './atlas-pick.ts';
+import { lineSymbolImagePairs } from './official-symbols.ts';
 
 export interface AtlasPalette {
   canvas: string;
@@ -413,20 +414,51 @@ function complexAwareStationLabel(
   ];
 }
 
+/** Lines that have an official symbol file in the source table (`official-symbols.ts`). */
+function hasOfficialSymbol(): ExpressionSpecification {
+  const ids = lineSymbolImagePairs().map(([lineId]) => lineId);
+  return ['in', ['get', 'primary_line_id'], ['literal', ids]];
+}
+
+/**
+ * MapLibre image for a line label: the operator's official symbol (registered by the map view
+ * under the same ID), or '' for no icon.
+ */
+export function lineSymbolIconExpression(): ExpressionSpecification {
+  const pairs = lineSymbolImagePairs();
+  if (pairs.length === 0) {
+    return ['literal', ''];
+  }
+  return [
+    'match',
+    ['get', 'primary_line_id'],
+    ...pairs.flat(),
+    '',
+  ] as unknown as ExpressionSpecification;
+}
+
+/** Device pixels per CSS pixel of the rasterised symbol images. */
+export const SYMBOL_IMAGE_PIXEL_RATIO = 2;
+/** Raster size of a symbol image in device pixels (22 CSS px at icon-size 1). */
+export const SYMBOL_IMAGE_SIZE = 44;
+
 function lineLabelField(lang: Locale): ExpressionSpecification {
   const full = labelExpression(lang);
+  const official = hasOfficialSymbol();
   const prefixed: ExpressionSpecification = [
     'case',
     ['all', ['!=', ['get', 'line_code'], ''], ['==', ['index-of', ['get', 'line_code'], full], -1]],
     ['concat', ['get', 'line_code'], ' ', full],
     full,
   ];
+  // A line with an official symbol shows the symbol instead of its code: no text in the code
+  // tier, the name alone (beside the symbol) once full names appear.
   return [
     'step',
     ['zoom'],
-    ['case', ['!=', ['get', 'line_code'], ''], ['get', 'line_code'], full],
+    ['case', official, '', ['!=', ['get', 'line_code'], ''], ['get', 'line_code'], full],
     ATLAS_LABEL_TIERS.lineFullName,
-    prefixed,
+    ['case', official, full, prefixed],
   ];
 }
 
@@ -776,6 +808,16 @@ export function buildAtlasStyle(options: AtlasStyleOptions): StyleSpecification 
         ]),
         'text-max-angle': 35,
         'text-keep-upright': true,
+        'icon-image': lineSymbolIconExpression(),
+        'icon-size': byZoom([
+          [ATLAS_LABEL_TIERS.lineLabel, 0.8],
+          [14, 1],
+        ]),
+        'icon-rotation-alignment': 'viewport',
+        'icon-allow-overlap': false,
+        'icon-padding': 6,
+        // The name sits just off the line, clear of the symbol on it.
+        'text-offset': ['case', hasOfficialSymbol(), ['literal', [0, 1.3]], ['literal', [0, 0]]],
         'text-field': lineLabelField(lang),
         'text-font': ATLAS_BOLD_FONT_STACK,
         'text-size': byZoom([

@@ -1,0 +1,22 @@
+{
+  "file": "logo-of-tokyo-metro-ginza-line.svg",
+  "kind": "commons",
+  "operator": "東京メトロ",
+  "senkiroLineIds": [
+    "sk:line:kanto:tokyo-metro-ginza"
+  ],
+  "commonsTitle": "File:Logo of Tokyo Metro Ginza Line.svg",
+  "commonsPage": "https://commons.wikimedia.org/wiki/File:Logo_of_Tokyo_Metro_Ginza_Line.svg",
+  "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/7/73/Logo_of_Tokyo_Metro_Ginza_Line.svg",
+  "author": "Tokyo Metro Co., Ltd.",
+  "license": "Public domain",
+  "licenseUrl": null,
+  "attributionRequired": false,
+  "commonsRestrictions": "trademarked",
+  "downloadedAt": "2026-12-13T03:30Z",
+  "bytes": 1320,
+  "sha256": "9410f31ce752e61f33782f9f0a2a8674c7a5855f141482f9f124cf0dc700671d",
+  "sha1VerifiedAgainstCommons": "6d913a18c33c7534fca8c492edfc6ed78e42ef48",
+  "modified": false,
+  "note": "Wikimedia Commons 上忠实重画官方样式的线路记号，原样入库、未改动。外观已与官方现场标识核对。"
+}

@@ -1,0 +1,22 @@
+{
+  "file": "subway-kyotokarasuma.svg",
+  "kind": "commons",
+  "operator": "京都市営地下鉄",
+  "senkiroLineIds": [
+    "sk:line:kansai:kyoto-subway-karasuma"
+  ],
+  "commonsTitle": "File:Subway KyotoKarasuma.svg",
+  "commonsPage": "https://commons.wikimedia.org/wiki/File:Subway_KyotoKarasuma.svg",
+  "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Subway_KyotoKarasuma.svg",
+  "author": "RailRider",
+  "license": "Public domain",
+  "licenseUrl": null,
+  "attributionRequired": false,
+  "commonsRestrictions": null,
+  "downloadedAt": "2026-12-13T03:38Z",
+  "bytes": 801,
+  "sha256": "80f257d52cae92668c0842fec9f0b52b6d86952df30b41a0170dd7e97fd96395",
+  "sha1VerifiedAgainstCommons": "f93c902e260744f7688f71bd0fb73138268f36f0",
+  "modified": false,
+  "note": "Wikimedia Commons 上忠实重画官方样式的线路记号，原样入库、未改动。外观已与官方现场标识核对。"
+}
