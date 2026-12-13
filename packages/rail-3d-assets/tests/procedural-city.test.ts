@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
 
 import {
+  type BuildingDistrictArchetype,
   buildChunkBuildings,
   buildChunkProps,
   buildChunkSurfaces,
@@ -11,6 +12,32 @@ import {
   srgbByteToLinear,
   verifyPropsClearanceCompliance,
 } from '../src/city/index.ts';
+import {
+  CITY_FACADE_FRAGMENT_COLOR,
+  CITY_FACADE_FRAGMENT_EMISSIVE,
+  CITY_FACADE_FRAGMENT_PARS,
+  CITY_FACADE_FRAGMENT_ROUGHNESS,
+  CITY_FACADE_VERTEX_BODY,
+  CITY_FACADE_VERTEX_PARS,
+  CITY_ROOF_FRAGMENT_COLOR,
+  CITY_ROOF_FRAGMENT_PARS,
+  CITY_ROOF_VERTEX_BODY,
+  CITY_ROOF_VERTEX_PARS,
+  CITY_SURFACE_FRAGMENT_COLOR,
+  CITY_SURFACE_FRAGMENT_EMISSIVE,
+  CITY_SURFACE_FRAGMENT_PARS,
+  CITY_SURFACE_VERTEX_BODY,
+  CITY_SURFACE_VERTEX_PARS,
+  computeCityLightingStateFromSolarAltitude,
+  createCityCutoutMaterial,
+  createCityFacadeMaterial,
+  createCityLightingStateForPreset,
+  createCityRoofMaterial,
+  createCitySurfaceMaterial,
+  evaluateHeightEncodedLampMask,
+  SHINJUKU_2026_10_15_PRESETS,
+  validateGlslChunkSource,
+} from '../src/shaders/index.ts';
 
 describe('M1 procedural Tokyo city geometry, co-triangulated surfaces and clearance props', () => {
   it('enforces mat_city_* prefix across every city material slot', () => {
@@ -167,6 +194,170 @@ describe('M1 procedural Tokyo city geometry, co-triangulated surfaces and cleara
       }
       expect(brightCount / pixels).toBeLessThan(0.005);
     }
+    lib.dispose();
+  });
+});
+
+describe('M2 linear-PBR city shaders, solar-altitude lighting, height-encoded lamps and fallbacks', () => {
+  it('validates GLSL source legality and linear PBR compliance for facade, roof, and surface shaders', () => {
+    const facadeReport = validateGlslChunkSource(
+      'city_facade',
+      `${CITY_FACADE_VERTEX_PARS}\n${CITY_FACADE_VERTEX_BODY}`,
+      `${CITY_FACADE_FRAGMENT_PARS}\n${CITY_FACADE_FRAGMENT_COLOR}\n${CITY_FACADE_FRAGMENT_ROUGHNESS}\n${CITY_FACADE_FRAGMENT_EMISSIVE}`,
+      ['aBuildingMeta', 'uWindowEmissive', 'uLampMap', 'sampleHeightEncodedLampRadiance'],
+    );
+    expect(facadeReport.valid).toBe(true);
+    expect(facadeReport.errors).toEqual([]);
+
+    const roofReport = validateGlslChunkSource(
+      'city_roof',
+      `${CITY_ROOF_VERTEX_PARS}\n${CITY_ROOF_VERTEX_BODY}`,
+      `${CITY_ROOF_FRAGMENT_PARS}\n${CITY_ROOF_FRAGMENT_COLOR}`,
+      ['uAerialRoofMap', 'uHasAerialRoofMap', 'uAerialMaxDistM'],
+    );
+    expect(roofReport.valid).toBe(true);
+    expect(roofReport.errors).toEqual([]);
+
+    const surfaceReport = validateGlslChunkSource(
+      'city_surface',
+      `${CITY_SURFACE_VERTEX_PARS}\n${CITY_SURFACE_VERTEX_BODY}`,
+      `${CITY_SURFACE_FRAGMENT_PARS}\n${CITY_SURFACE_FRAGMENT_COLOR}\n${CITY_SURFACE_FRAGMENT_EMISSIVE}`,
+      ['uSurfaceBaseTint', 'uIsWaterSurface', 'sampleHeightEncodedLampRadiance'],
+    );
+    expect(surfaceReport.valid).toBe(true);
+    expect(surfaceReport.errors).toEqual([]);
+  });
+
+  it('injects custom shader hooks cleanly into Three 0.187.0 MeshStandardMaterial templates', () => {
+    const lib = createSharedCityTextureLibrary('default', 8);
+    const mockShader = () => ({
+      uniforms: {} as Record<string, THREE.IUniform>,
+      vertexShader: '#include <common>\nvoid main() {\n#include <begin_vertex>\n}',
+      fragmentShader:
+        '#include <common>\nvoid main() {\n#include <color_fragment>\n#include <roughnessmap_fragment>\n#include <emissivemap_fragment>\n}',
+    });
+    const fakeRenderer = {} as THREE.WebGLRenderer;
+
+    const archetypes: readonly BuildingDistrictArchetype[] = [
+      'okubo_mixed',
+      'kabukicho_commercial',
+      'nishi_shinjuku_skyscraper',
+      'station_complex',
+      'urban_bridge',
+    ];
+    for (const arch of archetypes) {
+      const handle = createCityFacadeMaterial(arch, { qualityTier: 'default' });
+      expect(handle.material.name.startsWith('mat_city_')).toBe(true);
+      const compiled = mockShader();
+      handle.material.onBeforeCompile(
+        compiled as unknown as THREE.WebGLProgramParametersWithUniforms,
+        fakeRenderer,
+      );
+      expect(compiled.vertexShader).toContain('attribute vec4 aBuildingMeta;');
+      expect(compiled.fragmentShader).toContain('sampleHeightEncodedLampRadiance');
+      expect(compiled.uniforms.uWindowEmissive).toBeDefined();
+      handle.dispose();
+    }
+
+    const roof = createCityRoofMaterial(lib, { qualityTier: 'default' });
+    const roofShader = mockShader();
+    roof.material.onBeforeCompile(
+      roofShader as unknown as THREE.WebGLProgramParametersWithUniforms,
+      fakeRenderer,
+    );
+    expect(roof.material.name).toBe(CITY_MATERIAL_SLOTS.roofProcedural);
+    expect(roofShader.fragmentShader).toContain('uHasAerialRoofMap');
+    roof.dispose();
+
+    const road = createCitySurfaceMaterial('road', lib, { qualityTier: 'default' });
+    const roadShader = mockShader();
+    road.material.onBeforeCompile(
+      roadShader as unknown as THREE.WebGLProgramParametersWithUniforms,
+      fakeRenderer,
+    );
+    expect(road.material.name).toBe(CITY_MATERIAL_SLOTS.surfaceRoad);
+    expect(roadShader.fragmentShader).toContain('sampleHeightEncodedLampRadiance');
+    road.dispose();
+
+    const cutout = createCityCutoutMaterial(lib, { qualityTier: 'default' });
+    expect(cutout.material.name).toBe(CITY_MATERIAL_SLOTS.cutoutWall);
+    cutout.dispose();
+    lib.dispose();
+  });
+
+  it('drives window lighting and streetlamp gain from solar altitude (fixes Symptom #4 weak blue hour)', () => {
+    const noon = computeCityLightingStateFromSolarAltitude(
+      SHINJUKU_2026_10_15_PRESETS.noon.sunAltitudeDeg,
+    );
+    const sunset = computeCityLightingStateFromSolarAltitude(
+      SHINJUKU_2026_10_15_PRESETS.sunset.sunAltitudeDeg,
+    );
+    const blue = computeCityLightingStateFromSolarAltitude(
+      SHINJUKU_2026_10_15_PRESETS.blue_hour.sunAltitudeDeg,
+    );
+    const night = computeCityLightingStateFromSolarAltitude(
+      SHINJUKU_2026_10_15_PRESETS.night.sunAltitudeDeg,
+    );
+
+    expect(noon.windowEmissive).toBeCloseTo(0.0, 4);
+    expect(sunset.windowEmissive).toBeCloseTo(0.18, 2);
+    expect(blue.windowEmissive).toBeCloseTo(0.78, 2);
+    expect(night.windowEmissive).toBeCloseTo(1.0, 4);
+
+    expect(noon.lampGroundGain).toBeCloseTo(0.0, 4);
+    expect(sunset.lampGroundGain).toBeCloseTo(0.12, 2);
+    expect(blue.lampGroundGain).toBeCloseTo(0.72, 2);
+    expect(night.lampGroundGain).toBeCloseTo(1.0, 4);
+
+    // Blue hour (-5 deg) locks cool sky zenith (#0B1E4A: blue channel strictly dominates red)
+    expect(blue.skyTopColor.b).toBeGreaterThan(blue.skyTopColor.r * 3);
+
+    // Compat tier disables lamp RT cleanly
+    const compatBlue = createCityLightingStateForPreset('blue_hour', 'compat');
+    expect(compatBlue.lampGroundGain).toBe(0);
+    expect(compatBlue.lampMap.texture).toBeNull();
+  });
+
+  it('prevents cross-level streetlamp bleed between Ome-Kaido underpass and O-Guard rail deck', () => {
+    // Same level -> full illumination
+    expect(evaluateHeightEncodedLampMask(31.5, 31.5)).toBeCloseTo(1.0, 5);
+    expect(evaluateHeightEncodedLampMask(32.5, 31.5)).toBeCloseTo(1.0, 5);
+    // Transition band 1.5..3.5 m -> smooth partial attenuation
+    const mid = evaluateHeightEncodedLampMask(34.0, 31.5);
+    expect(mid).toBeGreaterThan(0.0);
+    expect(mid).toBeLessThan(1.0);
+    // O-Guard rail bridge deck (37.7 m TP) above Ome-Kaido road (31.5 m TP): Δy = 6.2 m -> 0.0
+    expect(evaluateHeightEncodedLampMask(37.7, 31.5)).toBe(0);
+    // Reverse direction (station canopy light 41 m -> road 31.5 m): Δy = 9.5 m -> 0.0
+    expect(evaluateHeightEncodedLampMask(31.5, 41.0)).toBe(0);
+  });
+
+  it('gracefully falls back to procedural roof on missing texture, 404 error, or compat tier', () => {
+    const lib = createSharedCityTextureLibrary('default', 8);
+    const roof = createCityRoofMaterial(lib, { qualityTier: 'default', aerialRoofMap: null });
+    expect(roof.isUsingProceduralFallback).toBe(true);
+    expect(roof.uniforms.uHasAerialRoofMap.value).toBe(0);
+
+    const mockAerial = new THREE.DataTexture(new Uint8Array([120, 120, 120, 255]), 1, 1);
+    roof.setAerialMap(mockAerial, 0.8);
+    expect(roof.isUsingProceduralFallback).toBe(false);
+    expect(roof.uniforms.uHasAerialRoofMap.value).toBe(1);
+    expect(mockAerial.colorSpace).toBe(THREE.SRGBColorSpace);
+
+    // Compat tier forces procedural fallback without throwing
+    roof.setQualityTier('compat');
+    expect(roof.isUsingProceduralFallback).toBe(true);
+    expect(roof.uniforms.uHasAerialRoofMap.value).toBe(0);
+
+    // Restore default then simulate 404 error
+    roof.setQualityTier('default');
+    expect(roof.uniforms.uHasAerialRoofMap.value).toBe(1);
+    expect(() => roof.handleAerialTextureError()).not.toThrow();
+    expect(roof.isUsingProceduralFallback).toBe(true);
+    expect(roof.uniforms.uHasAerialRoofMap.value).toBe(0);
+
+    mockAerial.dispose();
+    roof.dispose();
     lib.dispose();
   });
 });
