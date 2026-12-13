@@ -104,3 +104,63 @@
 > 2. **停车标与门表缺失**：虽已核实 E235 编组朝向（11 号车南端先头）、两站开门侧（新大久保右、新宿 14 左）及乘车门区对应关系，但尚未取得 JR 东日本官方停车标纵向里程（`≤ 0.30 m` 阈值）与逐门中心实测表（`≤ 0.15 m` 阈值）；
 > 3. **站台门状态不对称**：新宿 14 番线截至 `2026-12-13` 确认**无站台门**（`none`），不可凭空生成屏蔽门并做同步开合动画；新大久保 2 番线虽已装站台门，但缺门柱实测坐标，强行动画将违背「门中心对独立门表验证」红线。
 > 4. **可执行降级方案**：列车停稳后，允许开启「站台侧远景固定机位」观察车身与站台相对关系（新大久保停靠右侧岛台、新宿停靠左侧 13/14 岛台），提示用户进入 `StationExplorer` 查看 `14` 番线换乘指引，**禁用近景车门与站台门同步开合特写**。
+
+---
+
+## 3. M3 · 新宿站外世界 ↔ 既有站内示意图锚点对照与出口/无障碍边界
+
+### 3.1 世界坐标 ↔ `shinjuku.ts` 局部坐标系拟合与残差分析
+
+【源码已证实】【运行验证】读取 `packages/data-stations/src/shinjuku.ts:944–1060, 2583–2594`、`shinjuku-places.ts` 与 `packages/station-3d/src/scene/presentation.ts:64–70`：
+- 既有站内坐标系：`planNorth: 'x-'`（`-x` 北、`+x` 南、`-z` 东、`+z` 西、`+y` 上）；1 示意单位无实测物理尺度（`shinjuku.ts:2301`: unit-less schematic units）。
+- 以 `jr-east-shinjuku` 站总锚点 `[139.70061, 35.68976]` 为局部正东/正北米制原点（`E = (lon - 139.70061) × 90,406 m/°`，`N = (lat - 35.68976) × 110,965 m/°`），选取 **4 个非共线控制点 + 2 个独立检查点 + 1 个跨域拉伸压力点**，对比刚性/相似拟合与仿射拟合残差：
+
+| 点位角色 | `placeId`（`shinjuku-places.ts`） | 世界 WGS84 `[lon, lat]` | 局部米制 `(E, N)` (m) | 站内示意 `(x, z)` | 相似拟合残差（`u` / 约 m） | 仿射拟合残差（`u`） |
+|---|---|---|---:|---:|---:|---:|
+| **CP1 · 控制点** | `jr-east-exit`（东口/ルミネエスト） | `[139.70090, 35.69130]` | `(+26.2, +170.9)` | `(-16.0, -23.0)` | `12.67 u` (~`70.3 m`) | `2.31 u` |
+| **CP2 · 控制点** | `jr-west-exit-basement`（西口地下） | `[139.699371, 35.691319]` | `(-112.0, +173.0)` | `(-16.75, +22.0)` | `8.64 u` (~`47.9 m`) | `2.97 u` |
+| **CP3 · 控制点** | `jr-south-exit`（南口 2F） | `[139.70030, 35.68930]` | `(-28.0, -51.0)` | `(+22.0, +10.0)` | `5.56 u` (~`30.8 m`) | `3.37 u` |
+| **CP4 · 控制点** | `jr-miraina-tower-outside`（ミライナタワー） | `[139.701827, 35.688795]` | `(+110.0, -107.1)` | `(+29.0, -19.5)` | `5.61 u` (~`31.1 m`) | `2.71 u` |
+| **CHK1 · 独立检查点** | `jr-southeast-street`（东南口广场） | `[139.701518, 35.689626]` | `(+82.1, -14.9)` | `(+15.0, -23.0)` | `7.38 u` (~`40.9 m`) | **`1.52 u`** |
+| **CHK2 · 独立检查点** | `jr-new-south-outside`（新南/バスタ侧） | `[139.70080, 35.68860]` | `(+17.2, -128.7)` | `(+35.5, 0.0)` | `1.96 u` (~`10.9 m`) | `6.75 u` |
+| **STRESS · 跨域压力点** | `seibu-shinjuku-1`（西武新宿 1 番线） | `[139.700105, 35.696247]` | `(-45.7, +719.8)` | `(-62.0, -6.8)` | `54.95 u` (~`304.8 m`) | `60.34 u` |
+
+**拟合参数与核心发现**：
+1. **均匀相似变换不可用**：相似拟合给出统一比例 `5.548 m/unit`、站场长轴偏转 `-7.41°`（即站内 `+x` 对应世界航向 `~172.6°` SSE），但在 JR 核心区内残差高达 **`5.56–12.67 u`（约 `31–70 m`）**，根本无法用于站台/出口近景对齐。
+2. **各向异性拉伸已被定量证实**：仿射拟合揭示 `shinjuku.ts` 在南北轴（`x`）约 **`5.94 m/unit`**（`cx = [-0.00666, -0.16841, +12.37674]`），而在东西轴（`z`）刻意压密至约 **`3.45 m/unit`**（`cz = [-0.28983, -0.08248, +0.93003]`），东西/南北比例拉伸达 **`1.72 : 1`**。在 JR 主体区范围内（`CP1–CP4` + `CHK1`），仿射拟合可将残差压低至 **`1.52–3.37 u`**。
+3. **跨运营区非线性压缩**：`STRESS` 点西武新宿实距 JR 中心约 `720 m`（距北走廊约 `400 m`），站内仅退至 `x = -62.0`（压缩至 `~11.6 m/unit`），导致全局刚性/仿射均产生 **`55–60 u`（>300 m）** 错位。
+4. **层高与 `elevationScale: 0.55` 策略**：`shinjuku.ts:971, 1002, 1032` 定义示意层高 `2F = +4`、`1F = 0`、`B1F = -4`（注记明示「未实测层高，仅表上下序」）；`presentation.ts:64–67` 在默认紧凑叠放时乘以 `elevationScale: 0.55`（渲染高度 `+2.2 / 0 / -2.2`），展开时改用 `explode.step = 6`（`+6 / 0 / -6`）。真实世界 `1F` 站场地坪约 **`37.5 m TP`**，两者**绝对禁止连续几何混合**，应采用**语义切换（Semantic Handoff）**：用户从 3D 站台侧视图点击进入站内时，直接重置场景至 `@senkiro/station-3d` 并携带 `{ hub: 'shinjuku', levelId: 'sk:level:shinjuku:jr-east-shinjuku-1f', placeId: 'sk:place:shinjuku:jr-east-shinjuku-13-14', trackNumber: '14' }`；需要从 3D 预览站外出口方向时，仅在 JR 主体区内用分段仿射映射定位概略方位标记。
+
+### 3.2 `13–14` 番线站内链路核查、街面出口锚点与地下街禁区
+
+【源码已证实】核查 `shinjuku-links.ts:4897–5023, 7100–7253, 8147–8225, 9270–9420` 涉及 `sk:place:shinjuku:jr-east-shinjuku-13-14` 的全部垂直连接：
+
+| 链路/设施 ID（`shinjuku-links.ts`） | 连接终点（站厅） | 类型 (`kind`) | 方向 (`direction`) | `stepFree` | `hasSteps` | 核查结论（无障碍红线） |
+|---|---|---|---|---|---|---|
+| `jr-stairs-b1f-north-to-platform-13-14`（及两端 `landing-*`） | `jr-b1f-north-concourse`（东·西改札） | `stairs` | `both` | **`false`** | **`true`** | **严禁标为无障碍**；两端着陆 `passage` 为 `null` |
+| `jr-escalator-b1f-north-to-platform-13-14` | `jr-b1f-north-concourse` | `escalator` | `unknown` | **`false`** | `null` | **非无障碍**；扶梯运行方向未记录 |
+| **`jr-elevator-l`**（停靠点 `jr-elevator-l-stop-1` / `-2`，示意 `(-13, 10)`） | `jr-b1f-north-concourse`（B1F ↔ 1F） | **`elevator`** | `both` | **`true`** | **`false`** | **B1F 北侧唯一已核实无障碍路径**（对应 14 番线 4 号车 2 门附近） |
+| `jr-stairs-2f-south-to-platform-13-14` | `jr-2f-south-concourse`（2F 南口） | `stairs` | `both` | **`false`** | **`true`** | 非无障碍 |
+| `jr-escalator-2f-south-to-platform-13-14` | `jr-2f-south-concourse` | `escalator` | `forward`（仅上行） | **`false`** | `null` | 仅可从站台上行，不可下行且非无障碍 |
+| **`jr-elevator-m`**（`jr-elevator-m-stop-1` / `-2`，示意 `(13, 10)`） | `jr-2f-south-concourse`（1F ↔ 2F） | **`elevator`** | `both` | **`true`** | **`false`** | **2F 南侧唯一已核实无障碍路径**（对应 14 番线 11 号车 4 门附近） |
+| `jr-escalator-2f-new-south-to-platform-13-14` | `jr-2f-new-south-concourse`（2F 新南） | `escalator` | `unknown` | **`false`** | `null` | 非无障碍；新南口侧无独立 `13–14` 直达电梯记录 |
+
+#### 经核实出站街面锚点候选（供 `W3-S1` 双向返回街区用）
+
+1. **候选 A（东口地面 · 阿尔塔/歌舞伎町侧）**：`sk:place:shinjuku:jr-east-exit`（`anchor: (-16, -23)`）↔ `jr-1f-east-exit-street-level`（`(-14.5, -21)`），世界坐标 **`[139.70090, 35.69130]`**，`ground_dem = 37.9 m TP`。注：`entrance-jr-east-exit`（`shinjuku-links.ts:2632`）记录 `stepFree: null`，故仅可用于标准步行出站锚点，**不得向无障碍模式宣称免台阶直达地面**。
+2. **候选 B（东南口地面 · 已核实无障碍电梯出站口）**：`sk:place:shinjuku:jr-southeast-street`（`anchor: (15, -23)`）↔ `jr-1f-southeast-street-level`（`(15, -21)`），世界坐标 **`[139.701518, 35.689626]`**，`ground_dem = 37.7 m TP`。`entrance-jr-southeast-street`（`shinjuku-links.ts:2739`）明确标 **`stepFree: true`**（含 2F↔地面电梯，需配合 `jr-elevator-m` 经 2F 南口到达），为首推无障碍街面返回锚点。
+
+#### 地下街连通与再开发禁区（严禁凭几何相邻自动连通）
+
+1. **西口地下广场及西口再开发施工区（`west-exit-underground-plaza`）**：`shinjuku-places.ts:4431, 4461` 基于 `2020-07`《新宿终端地图》（`geometryConfidence: 'unknown'`），且《新宿 Grand Terminal》西口再开发正持续实施通道闭锁与改道（2026-12-19 亦公布新一轮西口地下通路闭锁切换）。关联 `passage` 链路均标 `stepFree: null`。**禁用自动连通**，仅保留「站内既有标注」状态。
+2. **Subnade 地下街（`subnade-underground-mall`）**：`shinjuku-places.ts:4479–4480` 与 `shinjuku-links.ts:1000, 16546` 明示其仅基于 `2020-07` 资料以单段简化通路录入，经 17–22 号楼梯接丸之内线、1–2 号楼梯接西武新宿站前（省略了 3–22 号出口与电梯 S 的精确落点）。**严禁**凭 PLATEAU `ubld` 地下空间重叠自动生成 JR 14 番线 ↔ 西武新宿/Subnade 的可行走换乘边。
+3. **小田急中央地下 JR 联络口**：`odakyu-shinjuku-ic-gate-notice`（`shinjuku.ts:2252`）提示 2027-03 起仅限交通 IC 卡通行且未核实无台阶路径，不可作通用换乘默认边。
+
+---
+
+## 4. 参考来源与访问清单（`2026-12-13` 核查）
+
+- 仓库源码（只读，`4042a8c`）：`packages/data-kansai/src/kanto-preview/generated/kanto-segments-1.ts`、`kanto-segments-2.ts`、`kanto-stations.ts`、`kanto-vertical-odbl.ts`；`packages/data-stations/src/shinjuku.ts`、`shinjuku-places.ts`、`shinjuku-links.ts`；`packages/station-3d/src/scene/presentation.ts`；`packages/rolling-stock/src/catalog.ts`。
+- 国土地理院（GSI）公开高程 API：`https://cyberjapandata2.gsi.go.jp/general/dem/scripts/getelevation.php`（`1m（レーザ）`，Tokyo Peil 基准，2026-12-13 实测）。
+- JR 东日本官方站点信息：`https://www.jreast.co.jp/estation/stations/857.html`（新大久保）、`https://www.jreast.co.jp/estation/stations/866.html`（新宿）。
+- 公开资料与限高/配线文献：ecomo-rakuraku.jp（`https://www.ecomo-rakuraku.jp/ja/station/%E6%96%B0%E5%AE%BF/`）、东京都卡车协会桁下限高（`totokyo.or.jp`）、鉄道コム（`https://www.tetsudo.com/column/1526/`）、Wikipedia 日语版（新宿駅 / 新大久保駅 / 新宿大ガード / E235 系）、Navitime / MapFan 公开坐标索引。

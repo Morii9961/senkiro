@@ -1,0 +1,422 @@
+{
+  "schemaVersion": "1.0.0",
+  "dispatchId": "P3.5-3D-W0-S2",
+  "generatedAt": "2026-12-13",
+  "corridor": {
+    "fromStationId": "sk:station:kanto:jr-east-shin-okubo",
+    "toStationId": "sk:station:kanto:jr-east-shinjuku",
+    "railLineId": "sk:line:kanto:jr-east-yamanote",
+    "direction": "inner_loop_southbound",
+    "registeredSegmentId": "sk:segment:kanto:jr-east-yamanote--jr-east-shinjuku--jr-east-shin-okubo",
+    "registeredSegmentDirection": "reverse_needed",
+    "operatingKm": 1.3,
+    "reportedActualKm": 1.17,
+    "repoPolylineLengthM": 1165.4,
+    "d3d1Recommendation": "schematic_arrival_only_disable_door_sync"
+  },
+  "elevationDatum": {
+    "horizontalCrs": "WGS84_JGD2011",
+    "verticalDatum": "Tokyo_Peil_TP",
+    "demSource": "GSI_1m_LiDAR_DEM",
+    "demApi": "https://cyberjapandata2.gsi.go.jp/general/dem/scripts/getelevation.php",
+    "retrievedAt": "2026-12-13",
+    "railTopSurveyed": false
+  },
+  "corridorControlPoints": [
+    {
+      "id": "CP-01",
+      "name": "新大久保站北端 / 第三大久保架道桥（大久保通）",
+      "lon": 139.70015,
+      "lat": 35.70115,
+      "arcSM": 0.0,
+      "azimuthDeg": null,
+      "structureClass": "steel_bridge_over_road",
+      "railTopElevationM": null,
+      "surfaceObservation": {
+        "type": "ground_dem",
+        "elevationM": 34.4,
+        "adjacentRoadSurfaceM": 30.0,
+        "adjacentRoadLat": 35.7014,
+        "roadPostedClearanceM": 3.7,
+        "uncertaintyM": 1.0,
+        "source": "GSI 1m LiDAR DEM + totokyo.or.jp"
+      },
+      "schematicRailTopRangeM": [34.8, 35.6]
+    },
+    {
+      "id": "CP-02",
+      "name": "新大久保站台中心（1面2线岛台 · 2番线内环）",
+      "lon": 139.7002,
+      "lat": 35.7007,
+      "arcSM": 50.1,
+      "azimuthDeg": 174.8,
+      "structureClass": "embankment_station",
+      "railTopElevationM": null,
+      "surfaceObservation": {
+        "type": "ground_dem",
+        "elevationM": 35.0,
+        "surroundingGroundM": [31.4, 32.0],
+        "uncertaintyM": 0.5,
+        "source": "GSI 1m LiDAR DEM"
+      },
+      "schematicRailTopRangeM": [35.4, 36.0]
+    },
+    {
+      "id": "CP-03",
+      "name": "新大久保南端路堤（kanto-stations.ts 锚点）",
+      "lon": 139.70019,
+      "lat": 35.70011,
+      "arcSM": 115.6,
+      "azimuthDeg": 180.8,
+      "structureClass": "embankment",
+      "railTopElevationM": null,
+      "surfaceObservation": {
+        "type": "ground_dem",
+        "elevationM": 35.4,
+        "surroundingGroundM": [32.1, 32.4],
+        "uncertaintyM": 0.5,
+        "source": "GSI 1m LiDAR DEM + kanto-stations.ts:324"
+      },
+      "schematicRailTopRangeM": [35.9, 36.4]
+    },
+    {
+      "id": "CP-04",
+      "name": "第一大久保架道桥（职安通下穿口）",
+      "lon": 139.69975,
+      "lat": 35.69708,
+      "arcSM": 454.2,
+      "azimuthDeg": 186.7,
+      "structureClass": "steel_bridge_over_road",
+      "railTopElevationM": null,
+      "surfaceObservation": {
+        "type": "road_surface",
+        "elevationM": 34.0,
+        "roadPostedClearanceM": 4.0,
+        "reportedStructuralHeadroomM": 5.81,
+        "uncertaintyM": 1.0,
+        "source": "GSI 1m LiDAR DEM + public bridge clearance record"
+      },
+      "schematicRailTopRangeM": [39.5, 40.4]
+    },
+    {
+      "id": "CP-05",
+      "name": "西武新宿并行段 / 淀桥跨线线路桥（山手线最高点）",
+      "lon": 139.6994,
+      "lat": 35.69531,
+      "arcSM": 653.1,
+      "azimuthDeg": 189.2,
+      "structureClass": "rail_overpass_bridge",
+      "railTopElevationM": null,
+      "surfaceObservation": {
+        "type": "ground_dem",
+        "elevationM": 41.1,
+        "surroundingGroundM": [32.4, 37.1],
+        "uncertaintyM": 1.0,
+        "source": "GSI 1m LiDAR DEM + public Yamanote summit references (~40.84-41.1m)"
+      },
+      "schematicRailTopRangeM": [40.8, 41.6]
+    },
+    {
+      "id": "CP-06",
+      "name": "新宿大ガード（青梅街道架道桥）下穿口",
+      "lon": 139.69978,
+      "lat": 35.69372,
+      "arcSM": 832.9,
+      "azimuthDeg": 169.0,
+      "structureClass": "steel_bridge_over_road",
+      "railTopElevationM": null,
+      "surfaceObservation": {
+        "type": "road_surface",
+        "elevationM": 31.5,
+        "roadPostedClearanceM": 3.8,
+        "northApproachAbutmentDemM": 37.4,
+        "uncertaintyM": 1.0,
+        "source": "GSI 1m LiDAR DEM + totokyo.or.jp"
+      },
+      "schematicRailTopRangeM": [37.2, 38.2]
+    },
+    {
+      "id": "CP-07",
+      "name": "回忆横丁 / 角筈ガード（新宿站北咽喉进场端）",
+      "lon": 139.69999,
+      "lat": 35.69264,
+      "arcSM": 954.2,
+      "azimuthDeg": 171.0,
+      "structureClass": "at_grade_approach",
+      "railTopElevationM": null,
+      "surfaceObservation": {
+        "type": "ground_dem",
+        "elevationM": 37.7,
+        "westAlleyGroundM": 34.6,
+        "uncertaintyM": 0.5,
+        "source": "GSI 1m LiDAR DEM"
+      },
+      "schematicRailTopRangeM": [37.8, 38.3]
+    },
+    {
+      "id": "CP-08",
+      "name": "新宿 13/14 番线岛台进站北端（Car 1-4 区）",
+      "lon": 139.70004,
+      "lat": 35.69167,
+      "arcSM": 1061.9,
+      "azimuthDeg": 177.6,
+      "structureClass": "at_grade_station_yard",
+      "railTopElevationM": null,
+      "surfaceObservation": {
+        "type": "ground_dem",
+        "elevationM": 37.5,
+        "uncertaintyM": 0.5,
+        "source": "GSI 1m LiDAR DEM + kanto-segments-1.ts:402"
+      },
+      "schematicRailTopRangeM": [37.8, 38.2]
+    },
+    {
+      "id": "CP-09",
+      "name": "新宿 13/14 番线中南段停靠参考区（Car 6-11 区）",
+      "lon": 139.70035,
+      "lat": 35.6901,
+      "arcSM": 1238.4,
+      "azimuthDeg": 170.9,
+      "structureClass": "at_grade_station_yard",
+      "railTopElevationM": null,
+      "surfaceObservation": {
+        "type": "ground_dem",
+        "elevationM": 37.5,
+        "uncertaintyM": 0.5,
+        "source": "GSI 1m LiDAR DEM"
+      },
+      "schematicRailTopRangeM": [37.8, 38.2]
+    }
+  ],
+  "stationPlatformChecks": {
+    "consistOrientation": {
+      "vehicleId": "sk:vehicle:jp:jr-east-e235-0",
+      "cars": 11,
+      "leadingCarSouth": 11,
+      "leadingCarClass": "KuHa E235-0",
+      "trailingCarNorth": 1,
+      "trailingCarClass": "KuHa E234-0"
+    },
+    "shinOkuboTrack2": {
+      "stationId": "sk:station:kanto:jr-east-shin-okubo",
+      "trackNumber": "2",
+      "doorOpenSide": "right",
+      "platformType": "island_1_2",
+      "platformDoors": {
+        "status": "installed",
+        "verifiedAsOf": "2026-12-13",
+        "doorSyncAllowed": false,
+        "reason": "Missing surveyed door-center coordinates and platform edge table"
+      }
+    },
+    "shinjukuTrack14": {
+      "stationId": "sk:station:kanto:jr-east-shinjuku",
+      "complexId": "sk:complex:kanto:shinjuku",
+      "levelId": "sk:level:shinjuku:jr-east-shinjuku-1f",
+      "placeId": "sk:place:shinjuku:jr-east-shinjuku-13-14",
+      "trackNumber": "14",
+      "placeTrackSide": "z+",
+      "trainForwardAxisInSchematic": "x+",
+      "trainForwardWorldAzimuthDeg": 172.6,
+      "schematicZPlusWorldAzimuthDeg": 262.6,
+      "schematicZMinusWorldAzimuthDeg": 82.6,
+      "doorOpenSide": "left",
+      "platformDoors": {
+        "status": "none",
+        "plannedCompletion": "FY2028_end",
+        "verifiedAsOf": "2026-12-13",
+        "doorSyncAllowed": false,
+        "note": "Tracks 13 and 16 (Chuo-Sobu) opened slit-frame doors on 2026-11-25; Tracks 14 and 15 (Yamanote) remain without platform doors as of 2026-12-13."
+      }
+    }
+  },
+  "shinjukuAnchorTransform": {
+    "localOriginLonLat": [139.70061, 35.68976],
+    "metricFactors": {
+      "lonMetersPerDeg": 90406.0,
+      "latMetersPerDeg": 110965.0
+    },
+    "schematicConventions": {
+      "planNorth": "x-",
+      "schematicAxisDirections": {
+        "x-": "north",
+        "x+": "south",
+        "z-": "east",
+        "z+": "west"
+      },
+      "levels": {
+        "2F": { "ordinal": 1, "schematicElevation": 4, "compactDisplayY": 2.2, "explodedDisplayY": 6 },
+        "1F": { "ordinal": 0, "schematicElevation": 0, "compactDisplayY": 0, "explodedDisplayY": 0 },
+        "B1F": { "ordinal": -1, "schematicElevation": -4, "compactDisplayY": -2.2, "explodedDisplayY": -6 }
+      },
+      "elevationScale": 0.55,
+      "explodeStep": 6
+    },
+    "similarityFit": {
+      "metersPerSchematicUnit": 5.548,
+      "rotationDeg": -7.41,
+      "jrCoreMaxResidualUnits": 12.67,
+      "jrCoreMaxResidualApproxM": 70.3,
+      "usableForNearFieldAlignment": false
+    },
+    "affineFitJrCore": {
+      "sxFromLocalEN": [-0.00666, -0.16841, 12.37674],
+      "szFromLocalEN": [-0.28983, -0.08248, 0.93003],
+      "approxMetersPerUnitNorthSouth": 5.94,
+      "approxMetersPerUnitEastWest": 3.45,
+      "anisotropyRatio": 1.72,
+      "jrCoreControlMaxResidualUnits": 3.37,
+      "independentCheckResidualUnits": 1.52,
+      "outOfHullSeibuResidualUnits": 60.34,
+      "recommendedTransitionStrategy": "semantic_switch_for_indoor_piecewise_affine_for_jr_core_markers_only"
+    },
+    "controlPoints": [
+      {
+        "id": "CP1_EastExit",
+        "role": "control",
+        "placeId": "sk:place:shinjuku:jr-east-exit",
+        "levelId": "sk:level:shinjuku:jr-east-shinjuku-1f",
+        "worldLonLat": [139.7009, 35.6913],
+        "localEastNorthM": [26.2, 170.9],
+        "groundDemM": 37.9,
+        "schematicXZ": [-16.0, -23.0],
+        "similarityResidualUnits": 12.67,
+        "affineResidualUnits": 2.31
+      },
+      {
+        "id": "CP2_WestExit",
+        "role": "control",
+        "placeId": "sk:place:shinjuku:jr-west-exit-basement",
+        "levelId": "sk:level:shinjuku:jr-east-shinjuku-b1f",
+        "worldLonLat": [139.699371, 35.691319],
+        "localEastNorthM": [-112.0, 173.0],
+        "groundDemM": 37.5,
+        "schematicXZ": [-16.75, 22.0],
+        "similarityResidualUnits": 8.64,
+        "affineResidualUnits": 2.97
+      },
+      {
+        "id": "CP3_SouthExit",
+        "role": "control",
+        "placeId": "sk:place:shinjuku:jr-south-exit",
+        "levelId": "sk:level:shinjuku:jr-east-shinjuku-2f",
+        "worldLonLat": [139.7003, 35.6893],
+        "localEastNorthM": [-28.0, -51.0],
+        "groundDemM": 37.5,
+        "schematicXZ": [22.0, 10.0],
+        "similarityResidualUnits": 5.56,
+        "affineResidualUnits": 3.37
+      },
+      {
+        "id": "CP4_MirainaTower",
+        "role": "control",
+        "placeId": "sk:place:shinjuku:jr-miraina-tower-outside",
+        "levelId": "sk:level:shinjuku:jr-east-shinjuku-2f",
+        "worldLonLat": [139.701827, 35.688795],
+        "localEastNorthM": [110.0, -107.1],
+        "groundDemM": 35.7,
+        "schematicXZ": [29.0, -19.5],
+        "similarityResidualUnits": 5.61,
+        "affineResidualUnits": 2.71
+      }
+    ],
+    "checkPoints": [
+      {
+        "id": "CHK1_SoutheastExit",
+        "role": "independent_check",
+        "placeId": "sk:place:shinjuku:jr-southeast-street",
+        "levelId": "sk:level:shinjuku:jr-east-shinjuku-1f",
+        "worldLonLat": [139.701518, 35.689626],
+        "localEastNorthM": [82.1, -14.9],
+        "groundDemM": 37.7,
+        "schematicXZ": [15.0, -23.0],
+        "similarityResidualUnits": 7.38,
+        "affineResidualUnits": 1.52
+      },
+      {
+        "id": "CHK2_NewSouthBusta",
+        "role": "independent_check_centerline_offset",
+        "placeId": "sk:place:shinjuku:jr-new-south-outside",
+        "levelId": "sk:level:shinjuku:jr-east-shinjuku-2f",
+        "worldLonLat": [139.7008, 35.6886],
+        "localEastNorthM": [17.2, -128.7],
+        "groundDemM": 36.2,
+        "schematicXZ": [35.5, 0.0],
+        "similarityResidualUnits": 1.96,
+        "affineResidualUnits": 6.75
+      },
+      {
+        "id": "STRESS_SeibuShinjuku",
+        "role": "out_of_hull_stretch_stress",
+        "placeId": "sk:place:shinjuku:seibu-shinjuku-1",
+        "levelId": "sk:level:shinjuku:seibu-shinjuku-2f",
+        "worldLonLat": [139.700105, 35.696247],
+        "localEastNorthM": [-45.7, 719.8],
+        "groundDemM": 36.3,
+        "schematicXZ": [-62.0, -6.8],
+        "similarityResidualUnits": 54.95,
+        "affineResidualUnits": 60.34
+      }
+    ]
+  },
+  "indoorLinksAndStreetExits": {
+    "platform13_14ToNorthConcourse": [
+      {
+        "linkId": "sk:link:shinjuku:jr-stairs-b1f-north-to-platform-13-14",
+        "kind": "stairs",
+        "stepFree": false,
+        "hasSteps": true,
+        "direction": "both"
+      },
+      {
+        "linkId": "sk:link:shinjuku:jr-escalator-b1f-north-to-platform-13-14",
+        "kind": "escalator",
+        "stepFree": false,
+        "hasSteps": null,
+        "direction": "unknown"
+      },
+      {
+        "linkId": "sk:link:shinjuku:jr-elevator-l",
+        "kind": "elevator",
+        "stepFree": true,
+        "hasSteps": false,
+        "direction": "both",
+        "schematicXZ": [-13, 10],
+        "boardingCarDoor": "Car 4 Door 2"
+      }
+    ],
+    "verifiedStreetExitCandidates": [
+      {
+        "placeId": "sk:place:shinjuku:jr-east-exit",
+        "streetLevelPlaceId": "sk:place:shinjuku:jr-1f-east-exit-street-level",
+        "entranceLinkId": "sk:link:shinjuku:entrance-jr-east-exit",
+        "worldLonLat": [139.7009, 35.6913],
+        "groundDemM": 37.9,
+        "stepFree": null,
+        "eligibleForStepFreeMode": false
+      },
+      {
+        "placeId": "sk:place:shinjuku:jr-southeast-street",
+        "streetLevelPlaceId": "sk:place:shinjuku:jr-1f-southeast-street-level",
+        "entranceLinkId": "sk:link:shinjuku:entrance-jr-southeast-street",
+        "worldLonLat": [139.701518, 35.689626],
+        "groundDemM": 37.7,
+        "stepFree": true,
+        "eligibleForStepFreeMode": true,
+        "requires2fRouteVia": "sk:link:shinjuku:jr-elevator-m"
+      }
+    ],
+    "undergroundMallExclusionZones": [
+      {
+        "placeId": "sk:place:shinjuku:west-exit-underground-plaza",
+        "asOf": "2020-07",
+        "reason": "Shinjuku Grand Terminal west-exit redevelopment works (ongoing closures/detours including 2026-12-19); stepFree is null on plaza links"
+      },
+      {
+        "placeId": "sk:place:shinjuku:subnade-underground-mall",
+        "asOf": "2020-07",
+        "reason": "Schematic single-corridor entry with stairs 17-22 to Marunouchi and stairs 1-2 to Seibu-Shinjuku; prohibits geometric auto-connection"
+      }
+    ]
+  }
+}
