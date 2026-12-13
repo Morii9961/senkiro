@@ -2,11 +2,11 @@
   "schema_version": "1.1",
   "project_id": "senkiro.main",
   "project_name": "SENKIRO",
-  "snapshot_at": "2026-12-13T15:25:00+08:00",
+  "snapshot_at": "2026-12-13T16:00:00+08:00",
   "source": {
     "branch": "integration/phase-3.5-3d",
     "base_main_sha": "a1a4eb6",
-    "integration_sha": "417f158",
+    "integration_sha": "f93af36",
     "round_2_integration_sha": "a938370",
     "tests_rerun": true,
     "basis": [
@@ -1074,40 +1074,43 @@
     "launch_prompts": "docs/dispatch/phase-3.5/3d/启动词合集.md",
     "board": "docs/dispatch/phase-3.5/3d/BOARD.md",
     "corridor": "新大久保 JY16 → 新宿 JY17（山手线内环 · 14 番线）",
-    "board_updated_at": "2026-12-13T15:25:00+08:00",
+    "board_updated_at": "2026-12-13T16:00:00+08:00",
     "units": [
       {
         "id": "P3.5-3D-W0-S1",
         "wave": "W0",
         "title": "数据源授权、PLATEAU/GSI 空间基准与样本片勘测",
         "executor": "Gemini 4 Hydrogen",
-        "window_state": "released",
+        "window_state": "in_progress",
         "worktree": "E:/Workteree/SENKIRO/p35-3d-spatial-research",
         "brief": "docs/dispatch/phase-3.5/3d/w0-s1-spatial-research.md",
-        "last_handback": "已建树并同步启动词",
-        "next_step": "立即开 Gemini 4 Hydrogen 窗口粘贴启动词"
+        "last_handback": "已建树并同步至 4042a8c",
+        "next_step": "等回交 READY_FOR_MERGE"
       },
       {
         "id": "P3.5-3D-W0-S2",
         "wave": "W0",
         "title": "新大久保→新宿 14 番线方向轨、纵断控制点与站内锚点核查",
         "executor": "Gemini 4 Hydrogen",
-        "window_state": "released",
+        "window_state": "in_progress",
         "worktree": "E:/Workteree/SENKIRO/p35-3d-track-research",
         "brief": "docs/dispatch/phase-3.5/3d/w0-s2-track-research.md",
-        "last_handback": "已建树并同步启动词",
-        "next_step": "立即开 Gemini 4 Hydrogen 窗口粘贴启动词"
+        "last_handback": "已建树并同步至 4042a8c",
+        "next_step": "等回交 READY_FOR_MERGE"
       },
       {
         "id": "P3.5-3D-W0-S3",
         "wave": "W0",
         "title": "E235-000 尺寸门表、四时段光照与双机位美术尺度调研",
         "executor": "Gemini 4 Neon",
-        "window_state": "released",
+        "window_state": "merged",
+        "head": "5e199fd",
+        "merge": "f93af36",
         "worktree": "E:/Workteree/SENKIRO/p35-3d-visual-research",
         "brief": "docs/dispatch/phase-3.5/3d/w0-s3-visual-research.md",
-        "last_handback": "已建树并同步启动词",
-        "next_step": "立即开 Gemini 4 Neon 窗口粘贴启动词"
+        "report": "docs/dispatch/reports/p35-3d-visual-research.md",
+        "last_handback": "合入 f93af36（5e199fd）；D3D-2a–2d 与资产契约已裁定",
+        "next_step": "无（已放行 W1-S3）"
       },
       {
         "id": "P3.5-3D-W1-S1",
@@ -1136,11 +1139,11 @@
         "wave": "W1",
         "title": "Blender 精模（车辆与客舱）：E235-000 编组与单窗段简化客舱",
         "executor": "Codex GPT-6.3 Astra",
-        "window_state": "waiting",
+        "window_state": "released",
         "worktree": "E:/Workteree/SENKIRO/p35-3d-blender-e235",
         "brief": "docs/dispatch/phase-3.5/3d/w1-s3-blender-e235.md",
-        "last_handback": "派单已定稿",
-        "next_step": "等 W0-S3 合入裁定后建树放行"
+        "last_handback": "W0-S3 已合入，裁定写入并建树放行",
+        "next_step": "立即开 Codex GPT-6.3 Astra 窗口粘贴启动词"
       },
       {
         "id": "P3.5-3D-W1-S4",

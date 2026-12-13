@@ -4,16 +4,16 @@
 
 > 本看板独立维护 3D 并行线状态，不侵入功能线第二轮（`integration/phase-3.5`）的 `docs/status/PROJECT_STATUS.md`；待 W4 双线汇合时统一并入全仓指令盘。
 
-**总览**：共 13 单（5 波） · 已放行开窗 3（W0 全波） · 待前置合入 10（W1–W4） · 已合入 0
+**总览**：共 13 单（5 波） · 已合入 1（`W0-S3` `f93af36`） · 进行中/已放行 3（`W0-S1`、`W0-S2`、`W1-S3`） · 待前置合入 9
 
 | 波次 | 单号 | 内容 | 指定模型 | 署名行 | 工作树 | 状态 | 下一步 |
 |---|---|---|---|---|---|---|---|
-| W0 | [P3.5-3D-W0-S1](w0-s1-spatial-research.md) | 数据源授权、PLATEAU/GSI 空间基准与样本片勘测 | **Gemini 4 Hydrogen** | Gemini | `p35-3d-spatial-research` | **已放行 · 待开窗** | Morii 打开 Gemini 4 Hydrogen 窗口粘贴启动词 |
-| W0 | [P3.5-3D-W0-S2](w0-s2-track-research.md) | 新大久保→新宿 14 番线方向轨、纵断控制点与站内锚点核查 | **Gemini 4 Hydrogen** | Gemini | `p35-3d-track-research` | **已放行 · 待开窗** | Morii 打开 Gemini 4 Hydrogen 窗口粘贴启动词 |
-| W0 | [P3.5-3D-W0-S3](w0-s3-visual-research.md) | E235-000 尺寸门表、四时段光照与双机位美术尺度调研 | **Gemini 4 Neon** | Gemini | `p35-3d-visual-research` | **已放行 · 待开窗** | Morii 打开 Gemini 4 Neon 窗口粘贴启动词 |
-| W1 | [P3.5-3D-W1-S1](w1-s1-core-engine.md) | 3D 共享契约、双精度空间框架与轨道运动/时钟纯引擎 | **Codex GPT-6.2 Sol** | Codex | `p35-3d-core`（待建） | 待 W0-S1/S2 合入 | W0 验收裁定后建树放行 |
+| W0 | [P3.5-3D-W0-S1](w0-s1-spatial-research.md) | 数据源授权、PLATEAU/GSI 空间基准与样本片勘测 | **Gemini 4 Hydrogen** | Gemini | `p35-3d-spatial-research` | **进行中 / 已放行** | 等回交 `READY_FOR_MERGE` |
+| W0 | [P3.5-3D-W0-S2](w0-s2-track-research.md) | 新大久保→新宿 14 番线方向轨、纵断控制点与站内锚点核查 | **Gemini 4 Hydrogen** | Gemini | `p35-3d-track-research` | **进行中 / 已放行** | 等回交 `READY_FOR_MERGE` |
+| W0 | [P3.5-3D-W0-S3](w0-s3-visual-research.md) | E235-000 尺寸门表、四时段光照与双机位美术尺度调研 | **Gemini 4 Neon** | Gemini | `p35-3d-visual-research` | **已合入 `f93af36`** | 无（`D3D-2a–2d` 已裁定，已放行 `W1-S3`） |
+| W1 | [P3.5-3D-W1-S1](w1-s1-core-engine.md) | 3D 共享契约、双精度空间框架与轨道运动/时钟纯引擎 | **Codex GPT-6.2 Sol** | Codex | `p35-3d-core`（待建） | 待 W0-S1/S2 合入 | W0-S1/S2 验收裁定后建树放行 |
 | W1 | [P3.5-3D-W1-S2](w1-s2-spatial-pipeline.md) | PLATEAU/GSI 离线空间编译器与走廊分块产线 | **Gemini 4 Neon** | Gemini | `p35-3d-pipeline`（待建） | 待 W0-S1/S2 与 W1-S1 | W1-S1 契约合入后建树放行 |
-| W1 | [P3.5-3D-W1-S3](w1-s3-blender-e235.md) | **Blender 精模**：E235-000 编组、独立门层级与单窗段简化客舱 | **Codex GPT-6.3 Astra** | Codex | `p35-3d-blender-e235`（待建） | 待 W0-S3 合入 | W0-S3 验收裁定后建树放行 |
+| W1 | [P3.5-3D-W1-S3](w1-s3-blender-e235.md) | **Blender 精模**：E235-000 编组、独立门层级与单窗段简化客舱 | **Codex GPT-6.3 Astra** | Codex | `p35-3d-blender-e235` | **已放行 · 待开窗** | Morii 打开 Codex GPT-6.3 Astra 窗口粘贴启动词 |
 | W1 | [P3.5-3D-W1-S4](w1-s4-blender-station.md) | **Blender 精模**：新宿 14 番线雨棚、站牌、屏蔽门与大ガード桥构 | **Codex GPT-6.3 Astra** | Codex | `p35-3d-blender-station`（待建） | 待 W0-S2/S3 合入 | W0-S2/S3 验收裁定后建树放行 |
 | W2 | [P3.5-3D-W2-S1](w2-s1-model-rail.md) | **程序化 3D 建模**：铁路轨道、高架桥、站台面与合批装配 | **Gemini 4 Neon** | Gemini | `p35-3d-model-rail`（待建） | 待 W1-S1/S4 合入 | W1 合入后建树放行 |
 | W2 | [P3.5-3D-W2-S2](w2-s2-model-city.md) | **程序化 3D 建模与着色器**：东京街区立面、窗光、屋顶与植被 | **Gemini 4 Neon** | Gemini | `p35-3d-model-city`（待建） | 待 W1-S1/S2 合入 | W1 合入后建树放行 |

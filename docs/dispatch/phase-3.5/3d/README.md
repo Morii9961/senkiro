@@ -51,10 +51,10 @@
 |---|---|---|---|---|---|
 | **W0** | [P3.5-3D-W0-S1](w0-s1-spatial-research.md) | 数据源授权、PLATEAU/GSI 空间基准与样本片勘测 | **Gemini 4 Hydrogen** | `p35-3d-spatial-research` / `feat/p35-3d-spatial-research` | **立即开窗** |
 | **W0** | [P3.5-3D-W0-S2](w0-s2-track-research.md) | 新大久保→新宿内环 14 番线方向轨、纵断控制点与站内锚点核查 | **Gemini 4 Hydrogen** | `p35-3d-track-research` / `feat/p35-3d-track-research` | **立即开窗** |
-| **W0** | [P3.5-3D-W0-S3](w0-s3-visual-research.md) | E235-000 尺寸门表、四时段光照与双机位美术尺度调研 | **Gemini 4 Neon** | `p35-3d-visual-research` / `feat/p35-3d-visual-research` | **立即开窗** |
+| **W0** | [P3.5-3D-W0-S3](w0-s3-visual-research.md) | E235-000 尺寸门表、四时段光照与双机位美术尺度调研 | **Gemini 4 Neon** | `p35-3d-visual-research` / `feat/p35-3d-visual-research` | **已合入 `f93af36`（D3D-2a–2d 已裁定）** |
 | **W1** | [P3.5-3D-W1-S1](w1-s1-core-engine.md) | 3D 共享契约、双精度空间框架、轨道运动与可定位时钟纯引擎 | **Codex GPT-6.2 Sol** | `p35-3d-core` / `feat/p35-3d-core` | 等 W0-S1、W0-S2 合入与裁定 |
 | **W1** | [P3.5-3D-W1-S2](w1-s2-spatial-pipeline.md) | PLATEAU/GSI 离线空间编译器、共面贴地与走廊分块产线 | **Gemini 4 Neon** | `p35-3d-pipeline` / `feat/p35-3d-pipeline` | 等 W0-S1、W0-S2 与 W1-S1 契约 |
-| **W1** | [P3.5-3D-W1-S3](w1-s3-blender-e235.md) | **Blender 精模（车辆与客舱）**：E235-000 头车/中间车、门层级、单窗段简化客舱与 3 档 LOD | **Codex GPT-6.3 Astra** | `p35-3d-blender-e235` / `feat/p35-3d-blender-e235` | 等 W0-S3 合入与裁定 |
+| **W1** | [P3.5-3D-W1-S3](w1-s3-blender-e235.md) | **Blender 精模（车辆与客舱）**：E235-000 头车/中间车、门层级、单窗段简化客舱与 3 档 LOD | **Codex GPT-6.3 Astra** | `p35-3d-blender-e235` / `feat/p35-3d-blender-e235` | **已建树放行 · 立即开窗** |
 | **W1** | [P3.5-3D-W1-S4](w1-s4-blender-station.md) | **Blender 精模（重点站场与桥构）**：新宿 14 番线雨棚、站牌、屏蔽门模块与大ガード钢桥构件 | **Codex GPT-6.3 Astra** | `p35-3d-blender-station` / `feat/p35-3d-blender-station` | 等 W0-S2、W0-S3 合入与裁定 |
 | **W2** | [P3.5-3D-W2-S1](w2-s1-model-rail.md) | **程序化铁路与站场 3D 建模**：扫掠轨床/钢轨/轨枕/接触网、高架桥、站台面与合批装配 | **Gemini 4 Neon** | `p35-3d-model-rail` / `feat/p35-3d-model-rail` | 等 W1-S1、W1-S4 合入 |
 | **W2** | [P3.5-3D-W2-S2](w2-s2-model-city.md) | **程序化东京街区 3D 建模与着色器**：分用途立面/窗格视差/夜窗发光、屋顶退级与植被避让 | **Gemini 4 Neon** | `p35-3d-model-city` / `feat/p35-3d-model-city` | 等 W1-S1、W1-S2 合入 |

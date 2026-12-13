@@ -2,7 +2,7 @@
 
 | 正式单号 | 波次 | 执行模型 | 工作树 / 分支 | 放行前提 |
 |---|---|---|---|---|
-| `P3.5-3D-W1-S3` | Wave 1（Blender 精模专项） | **Codex GPT-6.3 Astra** | `E:\Workteree\SENKIRO\p35-3d-blender-e235` / `feat/p35-3d-blender-e235` | 等 `W0-S3` 合入与主控裁定后建树放行 |
+| `P3.5-3D-W1-S3` | Wave 1（Blender 精模专项） | **Codex GPT-6.3 Astra** | `E:\Workteree\SENKIRO\p35-3d-blender-e235` / `feat/p35-3d-blender-e235` | **已放行（2026-12-13，`W0-S3` 已合入 `f93af36`）** |
 
 **来由**　Morii 明确要求：**凡涉及精细 3D 建模与使用 Blender 的任务统一交给 Codex GPT-6.3 Astra**。[技术预研](technical-research.md) §1.2 与 §6 指出：功能线 W4-S7 已完成的 6 款关西精模不含 E235 且没有独立可动画车门层级；旧 Lab A 的 E235 未经近景、门轴与客舱验收。本单用本机已验证的 **Blender 5.3.1**（`E:\Program Files\Blender Foundation\Blender 5.3\blender.exe`，不在 PATH，用完整路径）脚本化打造 E235-000 精模套件，既服务外观近景，也服务 `D3D-2` 的固定侧窗简化客舱机位。
 
@@ -39,12 +39,19 @@
 - 根目录 `pnpm check`、`pnpm --filter @senkiro/rail-3d-assets test`、`pnpm build` 退出 0。
 - 报告逐项列出：Blender 完整版本号与脚本复现命令、各 GLB 三角面数/字节数/门节点表/尺寸来源、四机位 + 客舱实拍自检结论。
 
-## 独立窗口启动词（待 W0-S3 合入后由主控更新基线并放行）
+## W0-S3 裁定细项（总控 2026-12-13 冻结，本单必须严格遵守）
+
+1. **纠偏旧 Lab A 的 5 项结构错误**：按 `docs/3d-research/e235-dimensions.json` 建模——单车车钩距 `20,000 mm`（先头车体 `19,570 mm` / 中间车体 `19,500 mm`）、转向架中心距 **`13,800 mm`**、车宽 `2,950 mm`、屋顶高 `3,620 mm`、地板高 `1,130 mm`；每车仅 **1 台居中 AU737 空调**；受电弓配置为 **3 号车 1 基 / 6 号车 2 基（1 升 + 1 折备）/ 9 号车 1 基**；侧面**无水平腰带**，仅为车门竖向像素点阵绿带 + 檐口细绿线；10 号车（`サハE235-4600/500`）与先头车驾驶室侧端门向车中缩进 `690 mm`（该处双小窗）。
+2. **坐标系与节点/材质硬契约**：glTF 导出 `export_yup=True`、`1 unit = 1 m`、`scale = [1, 1, 1]`，原点在车钩中心距中点的轨顶投影（`+X` 前向、`+Y` 上、`+Z` 右侧）；保留精确子节点名 `door_L1_a/b..door_R4_a/b`、`bogie_front`/`bogie_rear`、`pantograph_main`/`pantograph_reserve`、`hvac_au737_center`；材质槽前缀严格遵循 `mat_e235_*` 与 `mat_cabin_*`（其中外部玻璃单独命名 `mat_e235_glass_ext`，方便切入客舱时隐藏）。
+3. **单窗段简化客舱（`e235-cabin-bay.glb`，按 `D3D-2a/2b/2c`）**：仅建标准中间车中央 `X ∈ [-3.60 m, +3.60 m]`（总跨距 `7.20 m`），**左右对称窗墙**（支持左/右窗单键切换），两端 `X = ±3.60 m` 哑光暗化收口防穿帮；内玻璃命名为 `cabin_glass_inner_L` / `cabin_glass_inner_R`（`mat_cabin_glass_inner`）。
+4. **Draco 导出与体积硬预算**：复用本机 `E:\Program Files\Blender Foundation\Blender 5.3\blender.exe` + Draco `level=8, position_quantization=16`；单件 GLB `≤ 400 KB`，E235 套件 6 件合计 `≤ 1.5 MiB`（超预算先停下报总控）；平时构建不依赖 Blender。
+
+## 独立窗口启动词（总控定稿 · 2026-12-13 正式放行）
 
 ```text
-你负责 SENKIRO Phase 3.5 3D 并行线 Blender 精模任务 P3.5-3D-W1-S3「Blender 精模（车辆与客舱）：E235-000 山手线编组与单窗段简化客舱」，执行模型 Codex GPT-6.3 Astra。在 E:\Workteree\SENKIRO\p35-3d-blender-e235 打开独立窗口，分支 feat/p35-3d-blender-e235。请用简体中文。先核对路径、分支、HEAD 与干净状态，再 pnpm install --frozen-lockfile，并核对 E:\Program Files\Blender Foundation\Blender 5.3\blender.exe --version。严禁在 E:\SENKIRO 或 E:\SENKIRO\worktrees\integration-phase-3.5 中写入，也不要改动 packages/rolling-stock/**。本线集成目标为 integration/phase-3.5-3d。
-先读集成树 E:\SENKIRO\worktrees\integration-phase-3.5-3d 下 docs/dispatch/phase-3.5/3d/w1-s3-blender-e235.md、README.md、technical-research.md（§1.2、§6）、docs/3d-research/e235-spec-and-doors.md、e235-dimensions.json、visual-lighting-camera-spec.md 与 docs/dispatch/HANDOFF_PROTOCOL.md。
-按 M1/M2/M3 推进，只改 ownedPaths 内文件；全部 GLB 须由可复现 bpy 脚本生成并经 Draco 压缩，保留独立可动画门节点层级与单窗段客舱分离资产；照片只作参考不入库。每完成一里程碑绿灯 commit。
+你负责 SENKIRO Phase 3.5 3D 并行线 Blender 精模任务 P3.5-3D-W1-S3「Blender 精模（车辆与客舱）：E235-000 山手线编组与单窗段简化客舱」，执行模型 Codex GPT-6.3 Astra。在 E:\Workteree\SENKIRO\p35-3d-blender-e235 打开独立窗口，分支 feat/p35-3d-blender-e235。请用简体中文。先核对路径、分支、HEAD 与干净状态，记录开工基线，再 pnpm install --frozen-lockfile，并核对 E:\Program Files\Blender Foundation\Blender 5.3\blender.exe --version。若目录不存在，执行 git -C "E:\SENKIRO\worktrees\integration-phase-3.5-3d" worktree add "E:\Workteree\SENKIRO\p35-3d-blender-e235" feat/p35-3d-blender-e235 自行挂出。严禁在 E:\SENKIRO（main 检出）或 E:\SENKIRO\worktrees\integration-phase-3.5（功能线集成树）中写入，也不得改动 packages/rolling-stock/**。本线集成目标为 integration/phase-3.5-3d。
+先读集成树 E:\SENKIRO\worktrees\integration-phase-3.5-3d 下 docs/dispatch/phase-3.5/3d/w1-s3-blender-e235.md 全文（含「W0-S3 裁定细项」）、README.md、docs/3d-research/e235-spec-and-doors.md、e235-dimensions.json、visual-lighting-camera-spec.md 与 docs/dispatch/HANDOFF_PROTOCOL.md；参考功能线 feat/p35v2-vehicles 的 train_mesh.py 时仅使用只读 git show。
+按 M1/M2/M3 推进，只改 ownedPaths 内文件；全部 GLB 须由可复现 bpy 脚本（Blender 5.3.1）生成并经 Draco L8/Q16 压缩，严格遵守冻结节点名、mat_e235_*/mat_cabin_* 材质槽、7.2 m 左右对称单窗段客舱分离资产与单件 ≤ 400 KB / 套件 ≤ 1.5 MiB 预算；照片只作参考不入库、零商标广告。每完成一里程碑绿灯 commit，完成后逐张打开核看四机位 + 客舱实拍图。
 署名：每笔提交正文后空一行，只加 Co-authored-by: Codex <267193182+codex@users.noreply.github.com>，不加其他执行者的行；报告 Model Used 写你实际看到的 GPT-6.3 Astra 标识。每次提交后用 git log -1 --format=%(trailers) 核对。
-五小时额度近 95% 时写 PAUSED_QUOTA。完成后提交 docs/dispatch/reports/p35-3d-blender-e235.md，标注 P3.5-3D-W1-S3，回交 READY_FOR_MERGE、完整 HEAD、命令及退出码、每件 GLB 面数/体积与四机位核看结论。合并和推送由主控 P3.5-3D-Coord 负责。
+五小时额度近 95% 时停在干净提交点并写 PAUSED_QUOTA。完成后提交 docs/dispatch/reports/p35-3d-blender-e235.md，标题及回执标注 P3.5-3D-W1-S3，回交 READY_FOR_MERGE、完整 HEAD、命令及退出码、每件 GLB 面数/体积/节点自检与四机位+客舱核看结论。合并和推送由主控 P3.5-3D-Coord 负责。
 ```

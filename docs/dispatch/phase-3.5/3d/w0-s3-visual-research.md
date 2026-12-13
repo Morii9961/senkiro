@@ -46,3 +46,14 @@
 署名：每笔提交正文后空一行，只加 Co-authored-by: gemini-code-assist[bot] <176961590+gemini-code-assist[bot]@users.noreply.github.com>，不加其他执行者的行；若实际执行模型与派单不同，按实际执行者署名并在报告写明。每次提交后用 git log -1 --format=%(trailers) 核对。
 五小时额度近 95% 时停在干净提交点并写 PAUSED_QUOTA。完成后提交 docs/dispatch/reports/p35-3d-visual-research.md，标题及回执标注 P3.5-3D-W0-S3，回交 READY_FOR_MERGE、完整 HEAD、命令及退出码、D3D-2 细项与资产交接契约建议、已核与未核边界。合并和推送由主控 P3.5-3D-Coord 负责。
 ```
+
+## 验收与裁定（主控 P3.5-3D-Coord · 2026-12-13）
+
+- **候选与合并**：候选 `5e199fd19eba43fbc3e6a8fbb88b43662f07e07e`（base `4042a8c`），已以纯 `--no-ff` 合入 `integration/phase-3.5-3d`（合并提交 `f93af36`）。4 笔提交（`e55f1c6`、`5a96bd3`、`501c258`、`5e199fd`）均仅含 Gemini 共同作者行，4 个产出文件 100% 落于 `ownedPaths`，`git diff --check` 与 `merge-tree` 均通过，原窗口 `pnpm check` 退出 0。
+- **核心裁定（全数采纳并冻结至下游 `W1-S3` / `W1-S4` / `W2` / `W3`）**：
+  1. **`D3D-2a`（机位组合）**：锁定双固定行车机位（`forward` 前望视角 + `side_window` 7.2 m 单窗段简化客舱，仅切入时按需挂载 `e235-cabin-bay.glb`）+ 到站 `platform_side` 站台侧观察；不做驾驶操作、自由飞行或 11 节可行走客舱。
+  2. **`D3D-2b`（侧窗朝向）**：`e235-cabin-bay.glb` 左右对称建模，默认朝左窗（东侧 / 新宿 14 番线站台侧），HUD 仅提供「左窗 / 右窗（西新宿摩天楼侧）」单键切换。
+  3. **`D3D-2c`（透明排序与曝光）**：切入 `side_window` 时隐藏外部玻璃 `mat_e235_glass_ext`，仅绘单层 `cabin_glass_inner_*`（`opacity: 0.14`, `depthWrite: false`, `renderOrder: 10`）；入棚/过桥曝光由确定性弧长遮蔽驱动并硬钳位 `[0.88, 1.38]`。
+  4. **`D3D-2d`（新宿 14 番线屏蔽门与门闸控）**：确认 `shinjuku-places.ts:1444–1449` 标记 14 番线 `platformDoors.status = 'none'`，首版不渲染未证实屏蔽门；由于逐车门偏移仍为 `approximate`，门同步继续受 `D3D-1` 与 `W0-S2` 独立核查结果闸控。
+  5. **Astra ↔ Gemini 资产契约**：采纳报告 §1.2 冻结的全部节点名、材质槽前缀（`mat_e235_*` / `mat_cabin_*` / `mat_stn_*` / `mat_bridge_*` vs `mat_rail_*` / `mat_city_*`）、`1 unit = 1 m` / Y-Up / Draco L8/Q16 与体积预算。
+- **放行动作**：**正式放行 `P3.5-3D-W1-S3`（Codex GPT-6.3 Astra · E235-000 Blender 精模）**，立即建树开工。

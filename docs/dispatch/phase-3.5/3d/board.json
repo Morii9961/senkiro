@@ -8,10 +8,10 @@
   "base_commit": "a9383702c5145aeac6987ae971fff9b1b9416427",
   "corridor": "sk:station:kanto:jr-east-shin-okubo -> sk:station:kanto:jr-east-shinjuku (Yamanote Inner Loop, Track 14)",
   "blender": "Blender 5.3.1 (E:\\Program Files\\Blender Foundation\\Blender 5.3\\blender.exe)",
-  "updated_at": "2026-12-13T15:25:00+08:00",
+  "updated_at": "2026-12-13T16:00:00+08:00",
   "decisions": {
     "D3D-1": "default_staged_honesty",
-    "D3D-2": "default_forward_plus_side_window_cabin",
+    "D3D-2": "locked_2026-12-13_dual_cam_plus_platform_side_symmetric_7_2m_cabin_clamp_0_88_1_38_no_unverified_psd",
     "D3D-3": "astra_blender_hero_and_gemini_procedural_main",
     "D3D-4": "webgl2_three_0_187_lazy_under_200kib",
     "D3D-5": "parallel_integration_branch_zero_collision"
@@ -51,7 +51,9 @@
       "worktree": "E:/Workteree/SENKIRO/p35-3d-visual-research",
       "brief": "docs/dispatch/phase-3.5/3d/w0-s3-visual-research.md",
       "report": "docs/dispatch/reports/p35-3d-visual-research.md",
-      "status": "released"
+      "head": "5e199fd19eba43fbc3e6a8fbb88b43662f07e07e",
+      "merge": "f93af36f3f02ac0e965811af1775cb4b12835eeb",
+      "status": "merged"
     },
     {
       "id": "P3.5-3D-W1-S1",
@@ -87,7 +89,7 @@
       "worktree": "E:/Workteree/SENKIRO/p35-3d-blender-e235",
       "brief": "docs/dispatch/phase-3.5/3d/w1-s3-blender-e235.md",
       "report": "docs/dispatch/reports/p35-3d-blender-e235.md",
-      "status": "waiting"
+      "status": "released"
     },
     {
       "id": "P3.5-3D-W1-S4",
