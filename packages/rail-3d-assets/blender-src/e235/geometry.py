@@ -88,7 +88,8 @@ class Mesh:
 
     def rod(self, mat, start, end, radius, n=8):
         direction = (Vector(end)-Vector(start)).normalized()
-        u = direction.orthogonal().normalized()
+        # Align a tread vertex to the rail instead of resting on a polygon chord.
+        u = Vector((0, 0, 1)) if abs(direction.y) == 1 else direction.orthogonal().normalized()
         v = direction.cross(u)
         ring = [radius*(u*cos(2*pi*i/n)+v*sin(2*pi*i/n)) for i in range(n)]
         self.solid(mat, *[[Vector(p)+a for a in ring] for p in (start, end)])

@@ -11,35 +11,35 @@ def sides(m, template, a, b, far):
         for mm in template["doorCentersXMm"]:
             x = mm/1000
             if a < x < b:
-                m.side(GREEN, x, s*1.477, 2.165, 1.30, 2.07, s)
-                m.side(SEAL, x, s*1.481, 2.055, .036, 1.85, s)
+                m.side(GREEN, x, s*1.465, 2.165, 1.30, 2.07, s)
+                m.side(SEAL, x, s*1.469, 2.055, .036, 1.85, s)
                 for d in (-1, 1):
                     if far:
-                        m.side(GLASS, x+d*.325, s*1.481, 2.44, .43, .92, s)
+                        m.side(GLASS, x+d*.325, s*1.469, 2.44, .43, .92, s)
                     else:
-                        m.pane(x+d*.325, s*1.488, 2.44, .43, .92, s, GLASS, SEAL, steps=2)
+                        m.pane(x+d*.325, s*1.474, 2.44, .43, .92, s, GLASS, SEAL, steps=2)
         for bay in template["windowBays"]:
             if "xCenterMm" in bay:
                 x, w = bay["xCenterMm"]/1000, bay["widthMm"]/1000
                 if a < x < b:
                     if far:
-                        m.side(GLASS, x, s*1.479, 2.42, w, .98, s)
+                        m.side(GLASS, x, s*1.467, 2.42, w, .98, s)
                     else:
-                        m.pane(x, s*1.486, 2.42, w, .98, s, GLASS, SEAL, steps=3)
+                        m.pane(x, s*1.474, 2.42, w, .98, s, GLASS, SEAL, steps=3)
                         if w > 1.5:
-                            m.side(BODY, x+(.23 if x >= 0 else -.23), s*1.489, 2.42, .04, .98, s)
+                            m.side(BODY, x+(.23 if x >= 0 else -.23), s*1.475, 2.42, .04, .98, s)
             else:
                 for x, w in [(8.22, .42), (9, .62)]:
-                    m.side(GLASS, x, s*1.479, 2.455, w, .91, s)
+                    m.side(GLASS, x, s*1.467, 2.455, w, .91, s)
 
 
 def simplified(m, lead, far, tail=False):
     end = 9.39 if lead else 9.75
-    m.box(BODY, (end-9.75)/2, 0, 2.225, end+9.75, 2.95, 2.19)
+    m.box(BODY, (end-9.75)/2, 0, 2.225, end+9.75, 2.92, 2.19)
     m.box(DARK, 0, 0, 1, 19.42, 2.75, .26)
     roof(m, -9.75, end, 8 if far else 16)
     for s in (-1, 1):
-        m.side(GREEN, (end-9.75)/2, s*1.477, 3.26, end+9.75, .12, s)
+        m.side(GREEN, (end-9.75)/2, s*1.465, 3.26, end+9.75, .12, s)
         if not lead or s < 0:
             m.box(SEAL, s*9.875, 0, 2.08, .25, 1.26, 2.41)
         m.box(DARK, s*6.9, 0, .53, 2.54, 2.06, .49)
@@ -50,9 +50,9 @@ def simplified(m, lead, far, tail=False):
                 for k in (-1, 1):
                     m.rod(STEEL, (x, k*1.03, .43), (x, k*1.08, .43), .15, 12)
                     m.rod(DARK, (x, k*.51, .43), (x, k*.65, .43), .43, 16)
-    m.box(AC, 0, 0, 3.812, 4.3, 1.96, .448, 0 if far else .125)
+    m.box(AC, 0, 0, 3.802, 4.3, 1.96, .428, 0 if far else .125)
     for x in (-1.05, 1.05):
-        m.rod(DARK, (x, 0, 4.03), (x, 0, 4.04), .63, 8 if far else 20)
+        m.rod(DARK, (x, 0, 4.015), (x, 0, 4.024), .63, 8 if far else 20)
     for i in range(6):
         m.box(DARK, (i-2.5)*1.76, 0, .65, 1.56, 2.19, .54, 0 if far else .056)
     if not lead:
@@ -70,7 +70,7 @@ def simplified(m, lead, far, tail=False):
         m.box(TAIL if tail else HEAD, 9.81, s*.91, 3.16, .022, .46, .107)
         if not far:
             for j in range(6):
-                m.box(AC, s*1.05+(j-2.5)*.176, 0, 4.045, .033, .9, .012)
+                m.box(AC, s*1.05+(j-2.5)*.176, 0, 4.03, .033, .9, .012)
             m.rod(SEAL, (9.824, s*.9, 1.38), (9.824, s*.36, 2.35), .021)
 
 

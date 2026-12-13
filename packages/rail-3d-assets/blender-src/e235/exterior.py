@@ -67,12 +67,12 @@ def wall(m, template, start, end):
         for bay in template["windowBays"]:
             if bay["kind"] == "cab_and_crew_door":
                 holes.append((7.91, 9.36))
-                m.side(MATTE, 8.635, s*1.474, 2.165, 1.45, 2.07, s)
-                m.side(SEAL, 8.22, s*1.475, 2.08, .58, 1.87, s)
-                m.side(BODY, 8.22, s*1.476, 2.08, .55, 1.84, s)
+                m.side(MATTE, 8.635, s*1.463, 2.165, 1.45, 2.07, s)
+                m.side(SEAL, 8.22, s*1.464, 2.08, .58, 1.87, s)
+                m.side(BODY, 8.22, s*1.465, 2.08, .55, 1.84, s)
                 for x, w in [(8.22, .42), (9, .62)]:
-                    m.pane(x, s*1.485, 2.46, w, .91, s, GLASS, MASK)
-                m.box(STEEL, 8.43, s*1.49, 1.87, .04, .03, .19)
+                    m.pane(x, s*1.475, 2.46, w, .91, s, GLASS, MASK)
+                m.box(STEEL, 8.43, s*1.47, 1.87, .04, .01, .19)
                 continue
             x, w = bay["xCenterMm"]/1000, bay["widthMm"]/1000
             if not start < x < end:
@@ -83,7 +83,7 @@ def wall(m, template, start, end):
             m.pane(x, s*1.475, 2.42, w, .98, s, GLASS, SEAL, .084)
             if bay["kind"].startswith("asymmetric"):
                 m.box(MATTE, x+(.23 if x >= 0 else -.23), s*1.471, 2.42, .04, .008, .96)
-                m.box(STEEL, x, s*1.477, 1.933, w-.12, .008, .014)
+                m.box(STEEL, x, s*1.473, 1.933, w-.12, .004, .014)
         cursor = start
         for a, b in sorted(holes)+[(end, end)]:
             if a-cursor > .0001:
@@ -252,7 +252,9 @@ def nose(root):
         for y0, y1, x0, x1 in [(.33, .98, 9.78, 9.72), (.98, 1.36, 9.72, 9.44)]:
             m.face(SILVER, [(x0-.11, s*y0, .215), (x1-.11, s*y1, .215),
                             (x1, s*y1, .957), (x0, s*y0, .957)][::s])
-        m.box(DARK, 9.37, s*.811, .74, .23, .93, .45)
+        m.face(SILVER, [(9.33, s*1.36, .215), (9.05, s*1.33, .37),
+                        (9.05, s*1.33, .957), (9.44, s*1.36, .957)][::s])
+        m.box(DARK, 9.27, s*.811, .74, .21, .93, .45)
         m.rod(SEAL, (9.76, .24*s, .71), (9.67, .21*s, .44), .037)
     m.box(DARK, 9.65, 0, .804, .54, .35, .27)
     m.box(STEEL, 9.944, 0, .804, .11, .425, .29, .031)
