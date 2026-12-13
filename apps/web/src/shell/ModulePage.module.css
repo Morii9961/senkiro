@@ -20,9 +20,22 @@
 
 .header {
   display: grid;
-  gap: var(--sk-space-1);
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: var(--sk-space-4);
+  row-gap: var(--sk-space-1);
   padding-bottom: var(--sk-space-4);
   border-bottom: var(--sk-rule, 2px) solid var(--sk-color-rule);
+}
+
+.header > :not(.paneToggle) {
+  grid-column: 1;
+}
+
+/* The pane switch (P3.5-W4-S1) stands at the top right, beside the label's text. */
+.paneToggle {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+  align-self: start;
 }
 
 .eyebrow {

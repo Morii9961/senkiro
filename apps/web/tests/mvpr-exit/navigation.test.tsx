@@ -116,6 +116,9 @@ describe('full pages', () => {
     expect(document.querySelector('[data-map-mount]')).not.toBeNull();
     const nav = screen.getByRole('navigation', { name: zh.shell.moduleNavLabel });
     await user.click(within(nav).getByRole('link', { name: /SENKIRO Journey/ }));
+    // Journey opens in its half pane (P3.5-W4-S1); the page is its full pane.
+    await user.click(screen.getByRole('button', { name: zh.shell.paneFull }));
+    await screen.findByRole('button', { name: zh.shell.paneHalf });
     const page = await screen.findByRole('main', { name: 'SENKIRO Journey' });
     expect(document.querySelector('[data-map-mount]')).toBeNull();
     expect(screen.queryByRole('dialog')).toBeNull();

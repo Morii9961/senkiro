@@ -16,6 +16,19 @@
 
 ---
 
+## 2026-12-12 · P3.5-W4-S1 半屏 / 全屏两种窗格（取代 P3.5-R3 条目中“Route / Journey / Profile 一律整页”的部分）
+
+- **决定**：
+  - 每个模块都有半屏与全屏两种窗格，写进 URL 参数 `pane=half|full`（只在 web 层，不进共享契约）。默认值按裁定 D5：Atlas、Route、Journey、Profile 半屏，足迹大地图全屏。经 Dock 换模块时丢弃 `pane`；Journey 页签之间沿用当前所在的窗格，进入足迹时按其默认打开全屏。这样换页签不会反复挂载、卸载主地图（WebKit 手机实测反复挂载会触发 ResizeObserver 循环报错）。
+  - 半屏：地图在后可见可操作，Route、Journey 的整根展签柱加宽到 Gemini 的 `--sk-column-wide`（1440 下 760px），Atlas、Profile 为 400px；手机上是地图上的底部抽屉。
+  - 全屏：Route、Journey、Profile 为原整页（主图卸载）；Atlas 为方案 A，地图铺满、展签柱收起（`--sk-dock-width: 0px`），柱外侧按钮可再展开，每次进入都从收起开始。
+  - 切换按钮放在抽屉头部行关闭按钮左侧，或整页页头右上角；文字写去向。
+  - 模块经由独立宿主节点在两种窗格间移动，不重挂，表单文字与选中状态保留。
+- **理由**：Morii 第二轮第 3 条要 Route、Journey 也有像 Atlas 那样的侧边版本并保留全屏按钮，Atlas 也要能切换；上一轮合并保留了整页而没有合入 Gemini 的宽列（`p3.5-ui-merge.md` B1）。Atlas 全屏的处理由 Morii 定为方案 A。
+- **影响**：`apps/web/src/app/search.ts`（`pane`、`paneOf`、`isFullPage`）；`apps/web/src/shell/{AppShell,CommandDock,ModulePage,PaneToggle}`；`i18n/messages.ts` 四条按钮文案；外壳新增 `data-pane`、`data-column`，`data-layout` 取值不变（`map` / `page`）。
+- **依据**：`git show f70c6db:apps/web/src/shell/AppShell.module.css`（宽列规则原文）；本单 E2E 与实拍，见 `docs/dispatch/reports/p35v2-layout.md`。
+- **状态**：定稿（待总控验收）
+
 ## 2026-12-07 · P3.5-R3 整页布局、手机端 Atlas 高度分配与新界面 Exhibition Timetable 收尾
 
 - **决定**：
