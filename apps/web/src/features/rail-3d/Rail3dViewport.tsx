@@ -622,162 +622,164 @@ export function Rail3dViewport({
             </div>
           </header>
 
-          {arrived || cameraPreset === 'platform_side' ? (
-            <section
-              className={styles.arrivalBar}
-              data-rail-3d-arrival-bar=""
-              aria-label={copy.arrival.title}
-            >
-              <div className={styles.arrivalCopy}>
-                <h3 className={styles.arrivalTitle}>{copy.arrival.title}</h3>
-                <p className={styles.arrivalSubtitle}>{copy.arrival.subtitle}</p>
-              </div>
-              <div className={styles.arrivalActions}>
-                {cameraPreset !== 'platform_side' ? (
+          <div className={styles.bottomStack}>
+            {arrived || cameraPreset === 'platform_side' ? (
+              <section
+                className={styles.arrivalBar}
+                data-rail-3d-arrival-bar=""
+                aria-label={copy.arrival.title}
+              >
+                <div className={styles.arrivalCopy}>
+                  <h3 className={styles.arrivalTitle}>{copy.arrival.title}</h3>
+                  <p className={styles.arrivalSubtitle}>{copy.arrival.subtitle}</p>
+                </div>
+                <div className={styles.arrivalActions}>
+                  {cameraPreset !== 'platform_side' ? (
+                    <button
+                      type="button"
+                      className={styles.hudButton}
+                      data-rail-3d-inspect-platform=""
+                      onClick={() => handleCameraSelect('platform_side')}
+                    >
+                      {copy.arrival.inspectPlatform}
+                    </button>
+                  ) : null}
                   <button
                     type="button"
-                    className={styles.hudButton}
-                    data-rail-3d-inspect-platform=""
-                    onClick={() => handleCameraSelect('platform_side')}
+                    className={styles.primarySealButton}
+                    data-rail-3d-enter-shinjuku="14"
+                    onClick={handleEnterShinjuku}
                   >
-                    {copy.arrival.inspectPlatform}
+                    {copy.arrival.enterStation}
                   </button>
-                ) : null}
+                </div>
+              </section>
+            ) : null}
+
+            <section
+              className={styles.controlDock}
+              data-rail-3d-controls=""
+              aria-label={copy.playback.seekLabel}
+            >
+              <div className={styles.timelineRow}>
                 <button
                   type="button"
-                  className={styles.primarySealButton}
-                  data-rail-3d-enter-shinjuku="14"
-                  onClick={handleEnterShinjuku}
+                  className={styles.hudButton}
+                  data-rail-3d-play-toggle=""
+                  aria-pressed={!paused}
+                  onClick={handleTogglePlay}
                 >
-                  {copy.arrival.enterStation}
+                  {paused ? copy.playback.play : copy.playback.pause}
                 </button>
+
+                <div className={styles.seekWrap}>
+                  <input
+                    type="range"
+                    className={styles.seekSlider}
+                    min={0}
+                    max={CORRIDOR_DURATION_MS}
+                    step={250}
+                    value={Math.round(scriptTimeMs)}
+                    aria-label={copy.playback.seekLabel}
+                    data-rail-3d-seek=""
+                    onChange={(event) => handleSeek(Number(event.target.value))}
+                  />
+                </div>
+
+                <div className={styles.timeReadout}>
+                  <span className={styles.timeFigures} data-rail-3d-time="">
+                    {formatMmSs(scriptTimeMs)} / {formatMmSs(CORRIDOR_DURATION_MS)}
+                  </span>
+                  <span className={styles.timeStatus}>{statusText}</span>
+                </div>
+
+                <div className={styles.checkpointRow}>
+                  {CHECKPOINT_ORDER.map((cp) => (
+                    <button
+                      key={cp}
+                      type="button"
+                      className={styles.segmentButton}
+                      data-rail-3d-checkpoint={cp}
+                      aria-pressed={Math.abs(scriptTimeMs - CORRIDOR_CHECKPOINTS[cp]) < 1500}
+                      onClick={() => handleCheckpoint(cp)}
+                    >
+                      {copy.playback.checkpoints[cp]}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className={styles.controlsRow}>
+                <fieldset className={styles.controlGroup} aria-label={copy.cameras.groupLabel}>
+                  <span className={styles.groupLabel}>{copy.cameras.groupLabel}</span>
+                  {CAMERA_ORDER.map((preset) => (
+                    <button
+                      key={preset}
+                      type="button"
+                      className={styles.cameraButton}
+                      data-rail-3d-camera={preset}
+                      aria-pressed={cameraPreset === preset}
+                      onClick={() => handleCameraSelect(preset)}
+                    >
+                      {copy.cameras.labels[preset]}
+                    </button>
+                  ))}
+                  {cameraPreset === 'side_window' ? (
+                    <fieldset
+                      className={styles.sideWindowGroup}
+                      aria-label={copy.cameras.sideWindowGroupLabel}
+                      data-rail-3d-side-window-group=""
+                    >
+                      {(['left', 'right'] as const).map((side) => (
+                        <button
+                          key={side}
+                          type="button"
+                          className={styles.segmentButton}
+                          data-rail-3d-side-window={side}
+                          aria-pressed={sideWindowSide === side}
+                          onClick={() => handleSideWindowToggle(side)}
+                        >
+                          {copy.cameras.sideWindowSides[side]}
+                        </button>
+                      ))}
+                    </fieldset>
+                  ) : null}
+                </fieldset>
+
+                <fieldset className={styles.controlGroup} aria-label={copy.lighting.groupLabel}>
+                  <span className={styles.groupLabel}>{copy.lighting.groupLabel}</span>
+                  {LIGHTING_PRESETS.map((preset) => (
+                    <button
+                      key={preset}
+                      type="button"
+                      className={styles.segmentButton}
+                      data-rail-3d-lighting={preset}
+                      aria-pressed={lightingPreset === preset}
+                      onClick={() => handleLightingSelect(preset)}
+                    >
+                      {copy.lighting.labels[preset]}
+                    </button>
+                  ))}
+                </fieldset>
+
+                <fieldset className={styles.controlGroup} aria-label={copy.quality.groupLabel}>
+                  <span className={styles.groupLabel}>{copy.quality.groupLabel}</span>
+                  {QUALITY_TIERS.map((tier) => (
+                    <button
+                      key={tier}
+                      type="button"
+                      className={styles.segmentButton}
+                      data-rail-3d-quality={tier}
+                      aria-pressed={qualityTier === tier}
+                      onClick={() => handleQualitySelect(tier)}
+                    >
+                      {copy.quality.labels[tier]}
+                    </button>
+                  ))}
+                </fieldset>
               </div>
             </section>
-          ) : null}
-
-          <section
-            className={styles.controlDock}
-            data-rail-3d-controls=""
-            aria-label={copy.playback.seekLabel}
-          >
-            <div className={styles.timelineRow}>
-              <button
-                type="button"
-                className={styles.hudButton}
-                data-rail-3d-play-toggle=""
-                aria-pressed={!paused}
-                onClick={handleTogglePlay}
-              >
-                {paused ? copy.playback.play : copy.playback.pause}
-              </button>
-
-              <div className={styles.seekWrap}>
-                <input
-                  type="range"
-                  className={styles.seekSlider}
-                  min={0}
-                  max={CORRIDOR_DURATION_MS}
-                  step={250}
-                  value={Math.round(scriptTimeMs)}
-                  aria-label={copy.playback.seekLabel}
-                  data-rail-3d-seek=""
-                  onChange={(event) => handleSeek(Number(event.target.value))}
-                />
-              </div>
-
-              <div className={styles.timeReadout}>
-                <span className={styles.timeFigures} data-rail-3d-time="">
-                  {formatMmSs(scriptTimeMs)} / {formatMmSs(CORRIDOR_DURATION_MS)}
-                </span>
-                <span className={styles.timeStatus}>{statusText}</span>
-              </div>
-
-              <div className={styles.checkpointRow}>
-                {CHECKPOINT_ORDER.map((cp) => (
-                  <button
-                    key={cp}
-                    type="button"
-                    className={styles.segmentButton}
-                    data-rail-3d-checkpoint={cp}
-                    aria-pressed={Math.abs(scriptTimeMs - CORRIDOR_CHECKPOINTS[cp]) < 1500}
-                    onClick={() => handleCheckpoint(cp)}
-                  >
-                    {copy.playback.checkpoints[cp]}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className={styles.controlsRow}>
-              <fieldset className={styles.controlGroup} aria-label={copy.cameras.groupLabel}>
-                <span className={styles.groupLabel}>{copy.cameras.groupLabel}</span>
-                {CAMERA_ORDER.map((preset) => (
-                  <button
-                    key={preset}
-                    type="button"
-                    className={styles.cameraButton}
-                    data-rail-3d-camera={preset}
-                    aria-pressed={cameraPreset === preset}
-                    onClick={() => handleCameraSelect(preset)}
-                  >
-                    {copy.cameras.labels[preset]}
-                  </button>
-                ))}
-                {cameraPreset === 'side_window' ? (
-                  <fieldset
-                    className={styles.controlGroup}
-                    aria-label={copy.cameras.sideWindowGroupLabel}
-                    data-rail-3d-side-window-group=""
-                  >
-                    {(['left', 'right'] as const).map((side) => (
-                      <button
-                        key={side}
-                        type="button"
-                        className={styles.segmentButton}
-                        data-rail-3d-side-window={side}
-                        aria-pressed={sideWindowSide === side}
-                        onClick={() => handleSideWindowToggle(side)}
-                      >
-                        {copy.cameras.sideWindowSides[side]}
-                      </button>
-                    ))}
-                  </fieldset>
-                ) : null}
-              </fieldset>
-
-              <fieldset className={styles.controlGroup} aria-label={copy.lighting.groupLabel}>
-                <span className={styles.groupLabel}>{copy.lighting.groupLabel}</span>
-                {LIGHTING_PRESETS.map((preset) => (
-                  <button
-                    key={preset}
-                    type="button"
-                    className={styles.segmentButton}
-                    data-rail-3d-lighting={preset}
-                    aria-pressed={lightingPreset === preset}
-                    onClick={() => handleLightingSelect(preset)}
-                  >
-                    {copy.lighting.labels[preset]}
-                  </button>
-                ))}
-              </fieldset>
-
-              <fieldset className={styles.controlGroup} aria-label={copy.quality.groupLabel}>
-                <span className={styles.groupLabel}>{copy.quality.groupLabel}</span>
-                {QUALITY_TIERS.map((tier) => (
-                  <button
-                    key={tier}
-                    type="button"
-                    className={styles.segmentButton}
-                    data-rail-3d-quality={tier}
-                    aria-pressed={qualityTier === tier}
-                    onClick={() => handleQualitySelect(tier)}
-                  >
-                    {copy.quality.labels[tier]}
-                  </button>
-                ))}
-              </fieldset>
-            </div>
-          </section>
+          </div>
 
           <Rail3dAttributionDrawer
             open={attributionOpen}

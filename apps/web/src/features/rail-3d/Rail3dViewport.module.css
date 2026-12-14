@@ -111,20 +111,29 @@
   gap: var(--sk-space-2);
 }
 
-/* ── Arrival banner ──────────────────────────────────────────────────────────── */
+/* ── Bottom stack: arrival banner + Exhibition Timetable control dock ────────── */
 
-.arrivalBar {
+.bottomStack {
   position: absolute;
   left: var(--sk-space-3);
   right: var(--sk-space-3);
-  bottom: 7.75rem;
+  bottom: var(--sk-space-3);
   z-index: 12;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sk-space-2);
+  pointer-events: none;
+}
+
+.arrivalBar {
+  pointer-events: auto;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--sk-space-3);
-  max-width: 54rem;
+  max-width: 64rem;
+  box-sizing: border-box;
   padding: var(--sk-space-3) var(--sk-space-4);
   border: var(--sk-hairline) solid var(--sk-color-rule);
   border-top: var(--sk-rule) solid var(--sk-color-rule);
@@ -163,16 +172,14 @@
   gap: var(--sk-space-2);
 }
 
-/* ── Bottom Exhibition Timetable control dock ────────────────────────────────── */
-
 .controlDock {
-  position: absolute;
-  left: var(--sk-space-3);
-  right: var(--sk-space-3);
-  bottom: var(--sk-space-3);
-  z-index: 10;
+  pointer-events: auto;
   display: grid;
   gap: var(--sk-space-2);
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
   padding: var(--sk-space-2) var(--sk-space-3);
   border: var(--sk-hairline) solid var(--sk-color-rule);
   border-top: var(--sk-rule) solid var(--sk-color-rule);
@@ -183,24 +190,60 @@
 
 .timelineRow {
   display: grid;
-  grid-template-columns: auto minmax(8rem, 1fr) auto auto;
+  grid-template-columns: auto minmax(6rem, 1fr) auto auto;
   align-items: center;
   gap: var(--sk-space-3);
+  min-width: 0;
   padding-bottom: var(--sk-space-2);
   border-bottom: var(--sk-hairline) solid var(--sk-color-hairline);
 }
 
 .seekWrap {
   display: grid;
-  gap: 2px;
+  align-items: center;
   min-width: 0;
 }
 
 .seekSlider {
+  -webkit-appearance: none;
+  appearance: none;
   width: 100%;
+  min-width: 0;
+  height: 1.25rem;
   margin: 0;
-  accent-color: var(--sk-color-rule);
+  background: transparent;
   cursor: pointer;
+}
+
+.seekSlider::-webkit-slider-runnable-track {
+  height: 2px;
+  border-radius: 0;
+  background: var(--sk-color-hairline-strong);
+}
+
+.seekSlider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 10px;
+  height: 14px;
+  margin-top: -6px;
+  border: 1px solid var(--sk-color-rule);
+  border-radius: 0;
+  background: var(--sk-color-rule);
+}
+
+.seekSlider::-moz-range-track {
+  height: 2px;
+  border-radius: 0;
+  background: var(--sk-color-hairline-strong);
+}
+
+.seekSlider::-moz-range-thumb {
+  width: 10px;
+  height: 14px;
+  border: 1px solid var(--sk-color-rule);
+  border-radius: 0;
+  background: var(--sk-color-rule);
 }
 
 .timeReadout {
@@ -245,6 +288,21 @@
   align-items: center;
   gap: var(--sk-space-1);
   min-width: 0;
+  min-inline-size: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.sideWindowGroup {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sk-space-1);
+  min-width: 0;
+  min-inline-size: 0;
+  max-width: 100%;
   margin: 0;
   padding: 0;
   border: 0;
@@ -556,10 +614,16 @@
     justify-content: space-between;
   }
 
-  .arrivalBar {
+  .bottomStack {
     left: var(--sk-space-2);
     right: var(--sk-space-2);
-    bottom: 10.5rem;
+    bottom: var(--sk-space-2);
+    gap: var(--sk-space-1);
+  }
+
+  .arrivalBar {
+    width: 100%;
+    max-width: 100%;
     padding: var(--sk-space-2) var(--sk-space-3);
     gap: var(--sk-space-2);
   }
@@ -569,9 +633,6 @@
   }
 
   .controlDock {
-    left: var(--sk-space-2);
-    right: var(--sk-space-2);
-    bottom: var(--sk-space-2);
     padding: var(--sk-space-2);
     gap: var(--sk-space-1);
   }
@@ -582,22 +643,43 @@
     padding-bottom: var(--sk-space-1);
   }
 
+  .timeReadout {
+    gap: var(--sk-space-1);
+    min-width: 0;
+  }
+
+  .timeStatus {
+    display: none;
+  }
+
   .checkpointRow {
     grid-column: 1 / -1;
-    overflow-x: auto;
-    padding-bottom: 2px;
+    flex-wrap: wrap;
+    min-width: 0;
   }
 
   .controlsRow {
     flex-direction: column;
     align-items: stretch;
     gap: var(--sk-space-1);
+    min-width: 0;
   }
 
   .controlGroup {
-    flex-wrap: nowrap;
-    overflow-x: auto;
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
     max-width: 100%;
+    min-inline-size: 0;
+  }
+
+  .sideWindowGroup {
+    display: flex;
+    flex-basis: 100%;
+    flex-wrap: wrap;
+    width: 100%;
+    max-width: 100%;
+    min-inline-size: 0;
   }
 
   .groupLabel {

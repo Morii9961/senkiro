@@ -37,7 +37,7 @@ export const RAIL_3D_ENTRY_MESSAGES: Readonly<Record<Locale, Rail3dEntryMessages
       fidelityLabel: '停靠口径',
       fidelityValue: '示意进站（非实测停车位）',
       sourcesLabel: '数据来源',
-      sourcesValue: 'PLATEAU 2025 · GSI DEM · 国土数值情报 N02-24',
+      sourcesValue: 'PLATEAU 2025 · GSI DEM · 国土数值情报 N02\u201124',
       disclaimer: '※ 演示脚本，不生成乘车记录，不展示关东票价。',
       enterAction: '进入 3D 视景',
     },
