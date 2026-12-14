@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { existsSync, realpathSync } from 'node:fs';
-import { mkdir, mkdtemp, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readdir, readFile, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { isAbsolute, join, relative, resolve } from 'node:path';
@@ -44,13 +44,16 @@ export async function outputDirectory(requested, prefix) {
   const out = resolve(requested);
   let existing = out;
   while (!existsSync(existing)) {
-    existing = resolve(existing, '..');
+    const parent = resolve(existing, '..');
+    assert(parent !== existing, 'Artifact directory is on an unavailable volume.');
+    existing = parent;
   }
   assert(
     outsideRepos(out) && outsideRepos(realpathSync(existing)),
     'Use an artifact directory outside the repositories.',
   );
   await mkdir(out, { recursive: true });
+  assert.equal((await readdir(out)).length, 0, 'Use a new or empty artifact directory.');
   return realpathSync(out);
 }
 
@@ -152,23 +155,14 @@ async function heatmap(decoder, frames, crop, threshold) {
         frames.map(async (frame) => {
           const bytes = Uint8Array.fromBase64(frame);
           const bitmap = await createImageBitmap(new Blob([bytes], { type: 'image/png' }));
-          context.drawImage(
-            bitmap,
-            crop.x,
-            crop.y,
-            crop.width,
-            crop.height,
-            0,
-            0,
-            crop.width,
-            crop.height,
-          );
+          context.drawImage(bitmap, 0, 0);
           bitmap.close();
           return context.getImageData(0, 0, crop.width, crop.height).data;
         }),
       );
       const heat = context.createImageData(crop.width, crop.height);
       let changedPixels = 0;
+      let differentPixels = 0;
       let reversingPixels = 0;
       const luma = (data, i) => (54 * data[i] + 183 * data[i + 1] + 19 * data[i + 2]) / 256;
       for (let i = 0; i < heat.data.length; i += 4) {
@@ -177,25 +171,35 @@ async function heatmap(decoder, frames, crop, threshold) {
         const reversing =
           diff * following < 0 && Math.min(Math.abs(diff), Math.abs(following)) >= threshold;
         changedPixels += Number(Math.abs(diff) >= threshold);
+        differentPixels += Number(diff !== 0);
         reversingPixels += Number(reversing);
         heat.data[i] = reversing ? 255 : 0;
         heat.data[i + 1] = Math.min(255, Math.abs(diff) * 3);
         heat.data[i + 3] = 255;
       }
       context.putImageData(heat, 0, 0);
-      return { png: canvas.toDataURL('image/png').split(',')[1], changedPixels, reversingPixels };
+      return {
+        png: canvas.toDataURL('image/png').split(',')[1],
+        changedPixels,
+        differentPixels,
+        reversingPixels,
+      };
     },
     { frames: frames.map((buffer) => buffer.toString('base64')), crop, threshold },
   );
 }
 
 async function captureMotion(page, decoder, out, period, config) {
-  const crop = { x: 420, y: 410, width: 1080, height: 420 };
+  const crop = { x: 620, y: 650, width: 680, height: 260 };
   const threshold = 18;
   const frames = [];
-  for (const offset of [0, 0, 0, 5, 10, 15, 20, 25, 30]) {
-    const { arcSM, scriptTimeMs } = await lock(page, { ...config, scriptTimeMs: 30_000 + offset });
-    const file = `${period}-K2-motion-${frames.length}.png`;
+  for (const offset of [0, 0, 0, 16, 32, 48, 64, 80, 96]) {
+    const { arcSM, scriptTimeMs } = await lock(page, {
+      ...config,
+      cameraPreset: 'forward',
+      scriptTimeMs: 8_000 + offset,
+    });
+    const file = `${period}-K1-motion-${frames.length}.png`;
     const png = await page.screenshot({
       path: join(out, file),
       clip: crop,
@@ -212,27 +216,77 @@ async function captureMotion(page, decoder, out, period, config) {
       crop,
       threshold,
     );
-    const file = `${period}-K2-difference-${i}.png`;
+    const file = `${period}-K1-difference-${i}.png`;
     await writeFile(join(out, file), Buffer.from(png, 'base64'));
     differences.push({ file, indices, ...stats });
   }
-  return { crop, threshold, frames: frames.map(({ png, ...frame }) => frame), differences };
+  assert(frames.at(-1).arcSM > frames[0].arcSM);
+  assert(
+    differences.slice(2).some(({ differentPixels }) => differentPixels > 0),
+    'No motion visible in the ground crop.',
+  );
+  return {
+    cameraPreset: 'forward',
+    checkpoint: 'K1',
+    crop,
+    threshold,
+    frames: frames.map(({ png, ...frame }) => frame),
+    differences,
+  };
 }
 
-async function seekApproach(page, config) {
-  const end = await lock(page, { ...config, checkpointName: 'K4' });
+async function seekArc(page, config, targetArcM) {
   let from = 30_000;
   let to = 60_000;
   while (to - from > 5) {
     const scriptTimeMs = Math.floor((from + to) / 2);
     const frame = await lock(page, { ...config, scriptTimeMs });
-    if (end.arcSM - frame.arcSM > 120) {
+    if (frame.arcSM < targetArcM) {
       from = scriptTimeMs;
     } else {
       to = scriptTimeMs;
     }
   }
-  return { scriptTimeMs: to, arrivalArcM: end.arcSM };
+  return { scriptTimeMs: to };
+}
+
+async function approachPositions(page, solar) {
+  // Run this executable with Node 24 --experimental-transform-types for the imported core classes.
+  const [
+    { extendTrackWithNorthBuffer },
+    { NORTH_STAGING_BUFFER_FROM_CP02_M },
+    { createShinjukuTrack14PlatformSpec },
+    { compileShinjukuCorridor, createShinjukuCorridorStops },
+  ] = await Promise.all([
+    import('../../rail-3d-assets/src/rail/frames.ts'),
+    import('../../rail-3d-assets/src/rail/types.ts'),
+    import('../../rail-3d-assets/src/station/types.ts'),
+    import('../../rail-3d-core/src/corridor.ts'),
+  ]);
+  const evidencePath = join(repo, 'docs/3d-research/shinjuku-anchor-control-points.json');
+  const evidence = JSON.parse(await readFile(evidencePath, 'utf8'));
+  const baseTrack = compileShinjukuCorridor(evidence).track;
+  const { track, arcShiftM } = extendTrackWithNorthBuffer(
+    baseTrack,
+    NORTH_STAGING_BUFFER_FROM_CP02_M - 50.1,
+  );
+  const stop = await lock(page, { ...solar, checkpointName: 'K4' });
+  const { arrival } = createShinjukuCorridorStops(NORTH_STAGING_BUFFER_FROM_CP02_M, stop.arcSM);
+  const [canopyArcM] = createShinjukuTrack14PlatformSpec(
+    track.lengthM,
+    arrival,
+    arcShiftM,
+  ).canopyRangeSM;
+  const targets = {
+    'before-canopy-120m': canopyArcM - 120,
+    'canopy-entry': canopyArcM,
+    'before-stop-120m': stop.arcSM - 120,
+  };
+  const positions = {};
+  for (const [name, arcM] of Object.entries(targets)) {
+    positions[name] = await seekArc(page, solar, arcM);
+  }
+  return { targets, positions };
 }
 
 async function captureRun(browser, out, url, report) {
@@ -274,7 +328,8 @@ async function captureRun(browser, out, url, report) {
       await waitForAssets(page);
       const group = { period, views: [], motion: null };
       report.periods.push(group);
-      approach ??= await seekApproach(page, solar);
+      approach ??= await approachPositions(page, solar);
+      group.approachTargetArcM = approach.targets;
       const capture = async (checkpoint, view, telemetry = null) => {
         await page.evaluate(async () => {
           await document.fonts.ready;
@@ -300,7 +355,9 @@ async function captureRun(browser, out, url, report) {
         ['K0', 'overview', 'k0_overview', { checkpointName: 'K0' }],
         ['K1', 'forward', 'forward', { checkpointName: 'K1' }],
         ['K2', 'side-window', 'side_window', { checkpointName: 'K2' }],
-        ['K3', '120m', 'forward', { scriptTimeMs: approach.scriptTimeMs }],
+        ['K3', 'before-canopy-120m', 'forward', approach.positions['before-canopy-120m']],
+        ['K3', 'canopy-entry', 'forward', approach.positions['canopy-entry']],
+        ['K3', 'before-stop-120m', 'forward', approach.positions['before-stop-120m']],
         ['K3', 'approach', 'forward', { checkpointName: 'K3' }],
         ['K4', 'cabin', 'side_window', { checkpointName: 'K4' }],
         ['K4', 'platform', 'platform_side', { checkpointName: 'K4' }],
@@ -310,11 +367,11 @@ async function captureRun(browser, out, url, report) {
         assert(stats.deterministicLocked && stats.camera.preset === cameraPreset);
         assert.deepEqual(stats.resolution, { ...VIEWPORT, dpr: 1 });
         assert.equal(stats.solar.jstIso, solar.jstIso);
-        if (view === '120m') {
-          assert(Math.abs(approach.arrivalArcM - stats.arcSM - 120) < 0.5);
+        if (Object.hasOwn(approach.targets, view)) {
+          assert(Math.abs(approach.targets[view] - stats.arcSM) < 0.5);
         }
         await capture(checkpoint, view, stats);
-        if (checkpoint === 'K2') {
+        if (checkpoint === 'K1') {
           group.motion = await captureMotion(page, decoder, out, period, {
             ...solar,
             cameraPreset,
@@ -371,7 +428,7 @@ async function main() {
   try {
     report.gpu = await readGpu(browser);
     await captureRun(browser, out, values.url, report);
-    assert.equal(report.periods.flatMap((period) => period.views).length, 40);
+    assert.equal(report.periods.flatMap((period) => period.views).length, 48);
     assert(
       Object.values(report.resources).some(({ sha256 }) => sha256),
       'No asset hashes captured.',
