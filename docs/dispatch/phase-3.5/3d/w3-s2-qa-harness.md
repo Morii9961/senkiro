@@ -2,7 +2,7 @@
 
 | 正式单号 | 波次 | 执行模型 | 工作树 / 分支 | 放行前提 |
 |---|---|---|---|---|
-| `P3.5-3D-W3-S2` | Wave 3（自动化验收基建） | **Codex GPT-6.2 Sol** | `E:\Workteree\SENKIRO\p35-3d-qa-harness` / `feat/p35-3d-qa-harness` | **已建树正式放行（2026-12-14，`W3-S1` + `W2-S1 R1` + `W2-S3 R1` 全部合入，工作树已快进至最新基线）** |
+| `P3.5-3D-W3-S2` | Wave 3（自动化验收基建） | **Codex GPT-6.2 Sol** | `E:\Workteree\SENKIRO\p35-3d-qa-harness` / `feat/p35-3d-qa-harness` | **已合入 `c260f08`（候选 `58a3df0`，Wave 3 收官，12/13）** |
 
 **来由**　[技术预研](technical-research.md) §10.1–§10.3 制定了硬核验收协议：绝不能凭主观肉眼或平均帧率宣称达标，必须建立锁定时间/相机/种子的 **K0–K5 × 四时段 ≥24 组回归截图**、**同轨慢速移动逐帧闪烁差分**、**冷暖启动 5+5 轮与 60 s 连续采样 P50/P95/P99 分位统计**、以及 **全套故障注入与关西业务零污染 E2E**。
 
@@ -52,3 +52,12 @@
 署名：每笔提交正文后空一行，只加 Co-authored-by: Codex <267193182+codex@users.noreply.github.com>，不加其他执行者的行；报告 Model Used 写实际看到的 GPT-6.2 Sol 标识。每次提交后用 git log -1 --format=%(trailers) 核对。
 五小时额度近 95% 时停在干净提交点并写 PAUSED_QUOTA。完成后跑根目录 pnpm check、新建专项脚本、p35-3d-*.spec.ts 与 bundle.spec.ts，提交 docs/dispatch/reports/p35-3d-qa-harness.md，标题及回执标注 P3.5-3D-W3-S2，回交 READY_FOR_MERGE、完整 HEAD、首跑/复跑命令及退出码、原始性能分位表、24+ 组图核看结论与故障隔离矩阵。合并和推送由主控 P3.5-3D-Coord 负责。
 ```
+
+## 验收与合入记录（总控 2026-12-14）
+
+- **合入提交**：`c260f08b3aa51f509af7c5fad7d88636094f8240`（纯 `--no-ff`，零冲突零多余 trailer），候选 `HEAD`：`58a3df0926619eca262efa0d5039d47de824a155`。
+- **合规核验**：全部 6 笔提交均仅含 `Co-authored-by: Codex <267193182+codex@users.noreply.github.com>`；5 个新增文件 100% 落于 `ownedPaths`，产品源码、锁文件与 `bundle.spec.ts` 零改动，外置截图/JSON 零入库。
+- **独立 QA 实证与移交 W4 清零项**：
+  - 集成线独立复跑：`pnpm check`（19/19，0）、`pnpm --filter @senkiro/web build`（0）、全部 **21 项 Playwright E2E**（`bundle` 8 + `corridor` 6 + `isolation` 7）**21/21 通过**（1.6m，入口 `198.4 kB gzip < 200 KiB`，20 次 14 番线往返 `0 px / 0 zoom` 误差，7 种故障下关西 Route/Fare/Quote 逐项一致）；
+  - 24 组 / 48 张图确认 R1 K1 前望遮挡已解除、夜景 K4 棚梁与车门轮廓可辨；
+  - 实测抓出两项真门控阻塞与两项视觉细修移交 **Wave 4 Stage 1** 清零：(1) 默认档主视图峰值 `1,906,135` 三角形 > `1,000,000` 门控；(2) Chrome 兼容档 CPU P95 `7.421 ms` > `6 ms` 门控；(3) 夜景 K4 近侧车窗偏暗（亮度 1.64）；(4) 轨床运动差分与 10 轮堆走势核查。至此 **Wave 0–3（12/13）全部收官**，正式放行 `P3.5-3D-W4`。

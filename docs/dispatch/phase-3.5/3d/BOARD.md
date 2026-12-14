@@ -4,7 +4,7 @@
 
 > 本看板独立维护 3D 并行线状态，不侵入功能线第二轮（`integration/phase-3.5`）的 `docs/status/PROJECT_STATUS.md`；待 W4 双线汇合时统一并入全仓指令盘。
 
-**总览**：共 13 单（5 波） · **已稳固合入 11（Wave 0 / 1 / 2 全波含 R1 视觉精修 + `W3-S1` `b53e8f3`）** · 立即开窗 1（`W3-S2` 工作树已快进最新基线） · 待前置合入 1（`W4`）
+**总览**：共 13 单（5 波） · **已稳固合入 12（Wave 0 / 1 / 2 / 3 全波收官）** · 最终收官中 1（`W4` Exit Gate Stage 1 3D 门控清零已建树放行）
 
 | 波次 | 单号 | 内容 | 指定模型 | 署名行 | 工作树 | 状态 | 下一步 |
 |---|---|---|---|---|---|---|---|
@@ -19,5 +19,5 @@
 | W2 | [P3.5-3D-W2-S2](w2-s2-model-city.md) | **程序化 3D 建模与着色器**：东京街区立面、窗光、屋顶与植被 | **Gemini 4 Neon** | Gemini | `p35-3d-model-city` | **已合入 `76ec67e`** | 无（23/23 单测、四症状全过、900 m 显存 3.47 MiB） |
 | W2 | [P3.5-3D-W2-S3](w2-s3-scene-engine.md) | **WebGL2 列车场景引擎**：独立 Worker 流送、四时段光照与三机位 | **Gemini 4 Neon** | Gemini | `p35-3d-scene-engine` | **已合入 `b847d45`** | 无（Wave 2 全波收官，18/18 单测、241–306 Draw Call，已放行 `W3-S1`） |
 | W3 | [P3.5-3D-W3-S1](w3-s1-web-slice.md) | 垂直切片 V 前端集成、双向站内联动与返回快照 | **Gemini 4 Neon** | Gemini | `p35-3d-web-slice` | **已合入 `b53e8f3`** | 无（294/294 单测、8/8 bundle 198.4 kB、24/24 实拍 PASS） |
-| W3 | [P3.5-3D-W3-S2](w3-s2-qa-harness.md) | K0–K5 四时段巡游、性能门控与故障隔离 QA 基建 | **Codex GPT-6.2 Sol** | Codex | `p35-3d-qa-harness` | **已建树放行 · 立即开窗** | `W2-S1 R1` + `W2-S3 R1` 已合入并快进至工作树，粘贴启动词一次终拍 |
-| W4 | [P3.5-3D-W4](w4-exit-gate.md) | Exit Gate 3.5-3D 终验与双线汇合准备 | **Codex GPT-6.2 Sol + Gemini 4 Neon** | 按实 | `p35-3d-exit`（待建） | 待 W3 全部合入 | W3 全部合入后建树放行 |
+| W3 | [P3.5-3D-W3-S2](w3-s2-qa-harness.md) | K0–K5 四时段巡游、性能门控与故障隔离 QA 基建 | **Codex GPT-6.2 Sol** | Codex | `p35-3d-qa-harness` | **已合入 `c260f08`** | 无（21/21 E2E、48 图、抓出 1.9M 三角形与 compat CPU P95 移交 W4） |
+| W4 | [P3.5-3D-W4](w4-exit-gate.md) | Exit Gate 3.5-3D 终验与双线汇合准备 | **Gemini 4 Neon（Stage 1）+ Codex GPT-6.2 Sol（Stage 2）** | 按实 | `p35-3d-exit` | **Stage 1 已建树放行** | 开窗先清零三角形/CPU P95/夜景车窗门控，再视功能线封板执行 Stage 2 汇合 |

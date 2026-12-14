@@ -60,8 +60,8 @@
 | **W2** | [P3.5-3D-W2-S2](w2-s2-model-city.md) | **程序化东京街区 3D 建模与着色器**：分用途立面/窗格视差/夜窗发光、屋顶退级与植被避让 | **Gemini 4 Neon** | `p35-3d-model-city` / `feat/p35-3d-model-city` | **已合入 `76ec67e`（四症状单测全过）** |
 | **W2** | [P3.5-3D-W2-S3](w2-s3-scene-engine.md) | **WebGL2 列车场景引擎**：独立解码 Worker、分帧流送、四时段光照与前望/侧窗/站台三机位 | **Gemini 4 Neon** | `p35-3d-scene-engine` / `feat/p35-3d-scene-engine` | **终版已合入 `b847d45`（9/13，Wave 2 全波收官）** |
 | **W3** | [P3.5-3D-W3-S1](w3-s1-web-slice.md) | **垂直切片 V 前端集成**：Atlas 新大久保入口、懒加载 3D HUD、新宿 14 番线双向跳转与返回快照 | **Gemini 4 Neon** | `p35-3d-web-slice` / `feat/p35-3d-web-slice` | **已合入 `b53e8f3`（11/13，198.4 kB gzip，24/24 实拍 PASS）** |
-| **W3** | [P3.5-3D-W3-S2](w3-s2-qa-harness.md) | **自动化 QA 与性能回归基建**：K0–K5 四时段 24+ 组截图、帧时 P50/P95/P99、故障注入与业务隔离 | **Codex GPT-6.2 Sol** | `p35-3d-qa-harness` / `feat/p35-3d-qa-harness` | **已建树放行**（建议先用 Gemini 4 Neon 跑 5 分钟前望遮挡+夜景补光精修再终拍） |
-| **W4** | [P3.5-3D-W4](w4-exit-gate.md) | **Exit Gate 3.5-3D 终验与双线汇合准备**：合并最新功能线、全仓与包体门控、视觉与授权终审 | **Codex GPT-6.2 Sol**（工程）+ **Gemini 4 Neon**（视觉/总控） | `p35-3d-exit` / `feat/p35-3d-exit` | 等 W3 全部合入 |
+| **W3** | [P3.5-3D-W3-S2](w3-s2-qa-harness.md) | **自动化 QA 与性能回归基建**：K0–K5 四时段 24+ 组截图、帧时 P50/P95/P99、故障注入与业务隔离 | **Codex GPT-6.2 Sol** | `p35-3d-qa-harness` / `feat/p35-3d-qa-harness` | **已合入 `c260f08`（12/13，Wave 3 全波收官，21/21 E2E 过）** |
+| **W4** | [P3.5-3D-W4](w4-exit-gate.md) | **Exit Gate 3.5-3D 终验与双线汇合准备**：Stage 1 3D 门控清零 + Stage 2 双线无损汇合与终签 | **Gemini 4 Neon**（Stage 1）+ **Codex GPT-6.2 Sol**（Stage 2） | `p35-3d-exit` / `feat/p35-3d-exit` | **Stage 1 已建树放行（立即开窗）** |
 
 > **工作树路径约定**：所有子工作树统一挂在 `E:\Workteree\SENKIRO\<名称>`，分支为 `feat/<名称>`，从当时最新的 `integration/phase-3.5-3d` 切出。Wave 0 三棵工作树已由主控预先建好；Wave 1–4 工作树待对应前置波次验收合入并写入裁定后由主控统一建树放行。
 
