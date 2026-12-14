@@ -27,30 +27,48 @@ interface Glb {
   }[];
   accessors: { count: number; min: number[]; max: number[] }[];
   bufferViews: { byteOffset?: number; byteLength: number }[];
-  materials: { name: string }[];
-  images?: unknown[];
+  materials: {
+    name: string;
+    pbrMetallicRoughness?: { baseColorTexture?: { index: number } };
+    emissiveTexture?: { index: number };
+  }[];
+  images?: { bufferView: number; mimeType: string; uri?: string }[];
+  textures?: { source: number }[];
 }
 
-// Local triangle ceilings for repeated instances. W0-S3 separately caps file sizes.
+// R1 geometry ceilings are separate from the compressed download budgets.
 const caps = {
-  canopy: 2000,
-  stationSign: 300,
-  trackSign: 300,
-  wayfinding: 300,
-  information: 200,
-  bench: 1400,
-  stairGuard: 1800,
+  bench: 10500,
+  canopy: 18000,
+  column: 1600,
+  columnJy16: 1600,
+  information: 1200,
+  oguard: 35000,
+  okubo: 30000,
+  pier: 3000,
   platformDoor: 700,
-  oguard: 5600,
-  okubo: 4600,
-  pier: 500,
-  portal: 1800,
-  signal: 1500,
-  stopMarker: 120,
+  portal: 7000,
+  signal: 4700,
+  stairGuard: 6800,
+  stopMarker: 400,
+  stationSign: 2100,
+  stationSignJy16: 2100,
+  trackSign: 2600,
+  trackSignJy16: 2600,
+  wayfinding: 2100,
 } as const;
+const large = new Set([
+  'stationSign',
+  'stationSignJy16',
+  'trackSign',
+  'trackSignJy16',
+  'canopy',
+  'oguard',
+  'okubo',
+]);
 
-describe('Corridor hero GLBs / W0-S2 and W0-S3', () => {
-  it('covers the entire directory and stays within 1.5 MiB', () => {
+describe('Corridor hero GLBs / S4 R1', () => {
+  it('covers the entire directory and stays within 2.5 MiB', () => {
     const files = readdirSync(new URL('../assets/glb/corridor-hero/', import.meta.url));
     expect(files.sort()).toEqual(
       Object.values(assets)
@@ -58,7 +76,7 @@ describe('Corridor hero GLBs / W0-S2 and W0-S3', () => {
         .sort(),
     );
     expect(Object.values(assets).reduce((n, a) => n + a.bytes, 0)).toBeLessThanOrEqual(
-      1.5 * 1024 * 1024,
+      2.5 * 1024 * 1024,
     );
   });
 
@@ -68,7 +86,7 @@ describe('Corridor hero GLBs / W0-S2 and W0-S3', () => {
       expect(asset.glbPath).toBe(`assets/glb/corridor-hero/${asset.id}.glb`);
       const bytes = readFileSync(new URL(`../${asset.glbPath}`, import.meta.url));
       expect(bytes.length).toBe(asset.bytes);
-      expect(bytes.length).toBeLessThanOrEqual(250000);
+      expect(bytes.length).toBeLessThanOrEqual(large.has(key) ? 400000 : 250000);
       expect(bytes.toString('ascii', 0, 4)).toBe('glTF');
       expect(bytes.readUInt32LE(4)).toBe(2);
       expect(bytes.readUInt32LE(8)).toBe(bytes.length);
@@ -78,7 +96,20 @@ describe('Corridor hero GLBs / W0-S2 and W0-S3', () => {
       expect(end + 8 + bytes.readUInt32LE(end)).toBe(bytes.length);
       const doc = JSON.parse(bytes.toString('utf8', 20, end)) as Glb;
       expect(doc.extensionsRequired).toContain(codec);
-      expect(doc.images).toBeUndefined();
+      expect(asset.draco).toEqual({ compressionLevel: 8, positionQuantizationBits: 16 });
+      const widths = doc.images?.map((image) => {
+        expect(image.uri).toBeUndefined();
+        expect(image.mimeType).toBe('image/png');
+        const view = doc.bufferViews[image.bufferView];
+        if (!view) {
+          throw new Error(asset.id);
+        }
+        const offset = end + 8 + (view.byteOffset ?? 0);
+        expect(view.byteLength).toBeGreaterThan(24);
+        expect(offset + view.byteLength).toBeLessThanOrEqual(bytes.length);
+        expect(bytes.toString('hex', offset, offset + 8)).toBe('89504e470d0a1a0a');
+        return bytes.readUInt32BE(offset + 16);
+      });
       expect(doc.materials.map((m) => m.name)).toEqual(asset.materialSlots);
       const prefix = asset.anchorPlane === 'railTop' ? 'mat_bridge_' : 'mat_stn_';
       expect(asset.materialSlots.every((s) => s.startsWith(prefix))).toBe(true);
@@ -121,7 +152,16 @@ describe('Corridor hero GLBs / W0-S2 and W0-S3', () => {
             high[i] = Math.max(high[i] ?? -Infinity, (pos.max[i] ?? NaN) + shift);
           }
           if (/_(back|front)$/.test(node.name)) {
-            expect(doc.materials[p.material]?.name).toMatch(/_canvas$/);
+            const mat = doc.materials[p.material];
+            expect(mat?.name).toMatch(/_canvas$/);
+            const source =
+              doc.textures?.[mat?.pbrMetallicRoughness?.baseColorTexture?.index ?? -1]?.source;
+            const width = widths?.[source ?? -1];
+            expect(width).toBeGreaterThanOrEqual(208);
+            if (/^(station|led|track)_/.test(node.name)) {
+              expect(width).toBe(1920);
+              expect(doc.textures?.[mat?.emissiveTexture?.index ?? -1]?.source).toBe(source);
+            }
             expect(stream.attributes.TEXCOORD_0).toBeDefined();
             expect(doc.accessors[p.attributes.TEXCOORD_0 ?? -1]?.count).toBe(4);
             expect(indices.count).toBe(6);
@@ -135,13 +175,51 @@ describe('Corridor hero GLBs / W0-S2 and W0-S3', () => {
       if (asset.anchorPlane === 'hanger') {
         expect(high[1]).toBeCloseTo(0, 5);
         expect(asset.heightAbovePlatformM + asset.boundingBoxM.min[1]).toBeGreaterThan(2.3);
+      } else if ('mount' in asset) {
+        expect(asset.mount).toBe('canopy_column');
+        expect(low[1]).toBeGreaterThan(0);
+        expect(high[1]).toBeLessThan(assets.stationSign.heightAbovePlatformM);
       } else if (asset.anchorPlane === 'platform') {
         expect(low[1]).toBeCloseTo(0, 5);
       }
     });
   }
 
-  it('reserves the sliding unit and forbids placement on track 14', () => {
+  it('pairs each double-sided lightbox with the correct column, clock and guidance panel', () => {
+    for (const [sign, column, board, stationCode, trackNumber, neighbours] of [
+      [
+        assets.stationSign,
+        assets.column,
+        assets.trackSign,
+        'JY17',
+        '14',
+        ['新大久保 Shin-Okubo', '代々木 Yoyogi'],
+      ],
+      [
+        assets.stationSignJy16,
+        assets.columnJy16,
+        assets.trackSignJy16,
+        'JY16',
+        '2',
+        ['高田馬場 Takadanobaba', '新宿 Shinjuku'],
+      ],
+    ] as const) {
+      expect(sign.stationVariant).toMatchObject({ stationCode, trackNumber, neighbours });
+      expect(column.stationVariant).toEqual(sign.stationVariant);
+      expect(board.stationVariant).toEqual(sign.stationVariant);
+      expect(board).toMatchObject({ guidanceOnly: true, clock: 'static_sample' });
+      for (const side of ['front', 'back']) {
+        expect(sign.requiredNodes).toContain(`station_${side}`);
+        expect(board.requiredNodes).toContain(`clock_${side}`);
+        expect(board.requiredNodes).toContain(`led_${side}`);
+        expect(board.requiredNodes).toContain(`track_${side}`);
+        expect(column.requiredNodes).toContain(`vertical_${side}`);
+        expect(assets.information.requiredNodes).toContain(`info_${side}`);
+      }
+    }
+  });
+
+  it('reserves the sliding unit and forbids placement on both platforms', () => {
     const checks = evidence.stationPlatformChecks;
     expect(assets.platformDoor).toMatchObject({
       enabledByDefault: false,

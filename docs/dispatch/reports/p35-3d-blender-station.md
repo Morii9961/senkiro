@@ -1,99 +1,115 @@
-# Dispatch Report — P3.5-3D-W1-S4 · 新宿 14 番线站场与大ガード桥构精模
+# Dispatch Report — P3.5-3D-W1-S4 R1 · 新宿 14 番线、新大久保 2 番线与大ガード
 
-- **Status**: `READY_FOR_MERGE`
+- **Status**: `READY_FOR_MERGE`（R1 技术自检完成，Morii 视觉复核待定）
 - **Branch**: `feat/p35-3d-blender-station` → `integration/phase-3.5-3d`
-- **Base Commit**: `a445b72511a1dbaaeec1f38354e28e4265fe6a42`，开工时 S4 与 3D 集成线同 HEAD，工作树干净。
-- **Head Commit**: `fac7793bce33d48989d4f316d5618dd82d334748`（M3 交付，报告另提交，报告提交 SHA 见回执）
+- **Base Commit**: `a418b66e092c58cbc27956cfdb447cdb644398ab`。开工核对独立树、分支和干净状态，原 HEAD 为 `01bbb2376c94e688022b8db479060e06110b770f`，合入集成线时快进，无新 merge commit。
+- **Head Commit**: `06aa59feb487809543902d4a778b8a579925c505`（R1 资产、脚本、预览、清单及测试。报告单独提交，最终 HEAD 见回执）
 - **Model Used**: Codex（GPT-6 系列。派单为 GPT-6.3 Astra，模型列表可见 `gpt-6.3-astra`，当前会话未独立显示执行型号后缀）
 - **Worktree**: `E:\Workteree\SENKIRO\p35-3d-blender-station`。由 P3.5-3D-Coord 合并、推送。
 
 ## 1. Owned Paths Check
 
-YES。与基线的差异按目录归纳如下，模块文件逐件列于下表。
-
-- `packages/rail-3d-assets/blender-src/corridor-hero/` 下的 `parts.py`、`station.py`、`bridge.py`、`generate.py`、`render.py` 和 `proofs/` 中七组对照图。
-- `packages/rail-3d-assets/assets/glb/corridor-hero/` 下的 14 件 GLB。
-- `packages/rail-3d-assets/src/manifests/corridor-hero.ts`、`packages/rail-3d-assets/tests/corridor-hero-glb.test.ts`。
-- `packages/rail-3d-assets/src/index.ts` 仅新增一行具名导出。Biome 要求按模块路径排序，新增行在 E235 导出之前，原行不动。
-- `docs/dispatch/reports/p35-3d-blender-station.md`。未修改依赖、锁文件、station-3d、E235 或其他工作树的检出文件。
+YES。相对快进基线，仅改动 `packages/rail-3d-assets/` 下的 [生成与回读脚本](../../../packages/rail-3d-assets/blender-src/corridor-hero/)、同目录 `proofs/`、[18 件 GLB](../../../packages/rail-3d-assets/assets/glb/corridor-hero/)、[清单](../../../packages/rail-3d-assets/src/manifests/corridor-hero.ts)、[测试](../../../packages/rail-3d-assets/tests/corridor-hero-glb.test.ts) 和本报告。沿用首轮导出行及全部 14 个键，新增 `stationSignJy16`、`trackSignJy16`、`column`、`columnJy16`。未改其他资产目录、station-3d、依赖清单、锁文件或其他检出树。
 
 ## 2. Milestones Completed
 
-- [x] M1 `b2336b4253e41e5602a873dc3c5448df704efd66`。8 件站场模块。额度暂停报告 `6adf89dc127f95eeab14ab0a7fb8f85cd7d3d9c5` 后从同一干净点接续。
-- [x] M2 `d0a0cc140c131c345c7d3862219e89aef77660eb`。两座桥的独立梁体、大ガード桥墩、门型架、熄灯信号机与示意停车标。
-- [x] M3 清单、单测、回读渲染、逐图核看及验收。核图后收薄横梁，消除与纵梁的重合底面，保留吊点基准。
+- [x] R1 站场。重做两站黑框灯箱、ATOS 双面点阵屏和侧挂钟、深底导视、雨棚及柱面挂件、玻璃框构内图与家具。
+- [x] R1 桥构。两座梁体均增加拼接板、铆钉排、锈痕和分材质涂装，细化支座、接触网、熄灯信号机和停车标。
+- [x] R1 交付。重新生成、解码、渲染与逐图自检，测试覆盖嵌入 PNG、双面 UV 通道、挂点、两站组合、禁门和体积上限。
 
 ### 模块自检与装配
 
-局部右手系，单位米，+X 沿线，+Y 向上。站台组件 +Z 朝轨道。原点均为 (0,0,0)。表中「地」是站台铺装顶面，「吊」按 W0-S3 §7.2 取顶部吊杆中心，「轨」取轨道中心线的轨顶投影。地、吊槽名前缀 `mat_stn_`，轨槽名前缀 `mat_bridge_`。包围盒、节点名和 LOD 距离见 [corridorHeroAssets](../../../packages/rail-3d-assets/src/manifests/corridor-hero.ts)。
+局部右手系，米制，+X 沿线，+Y 向上，站台 +Z 朝轨道。全部锚点为 (0,0,0)，无非均匀缩放。台与柱均取站台面 Y=0，柱挂件投影到柱心，几何范围 Y=0.871–2.3485 m。吊件顶安装面 Y=0，装配到站台上方 3.42 m。轨取轨顶 Y=0。表内列出实际 GLB 材质槽后缀，轨加 `mat_bridge_`，其余加 `mat_stn_`。
 
-| GLB（省略 .glb） | 三角面 | 字节 | 原点 | 材质槽后缀 |
-|---|---:|---:|---|---|
-| bench | 1220 | 10480 | 地 | frame, alloy, seat |
-| canopy | 1832 | 14688 | 地 | steel, enamel, roof, light_emissive |
-| information | 148 | 5212 | 地 | info_canvas, frame, alloy |
-| oguard | 5340 | 23320 | 轨 | steel, web, flange, ochre |
-| okubo | 4404 | 20924 | 轨 | steel, okubo_web, okubo_flange, ochre |
-| pier | 448 | 6520 | 轨 | plinth, concrete, steel |
-| platform-door | 632 | 12424 | 地 | frame, alloy, safety, glass |
-| portal | 1664 | 11500 | 轨 | steel, zinc, insulator |
-| signal | 1404 | 11184 | 轨 | hood, zinc, lens_unlit |
-| stair-guard | 1648 | 8144 | 地 | frame, alloy |
-| station-sign | 232 | 5728 | 吊 | station_canvas, frame, alloy |
-| stop-marker | 92 | 2932 | 轨 | hood, ceramic |
-| track-sign | 232 | 5820 | 吊 | track_canvas, frame, alloy |
-| wayfinding | 232 | 5672 | 吊 | guide_canvas, frame, alloy |
+| GLB | 三角面 | 字节 | 原点 | 材质槽（按文件顺序） |
+| --- | ---: | ---: | --- | --- |
+| bench | 9720 | 107072 | 台 | alloy, frame, seat |
+| canopy | 17156 | 202108 | 台 | steel, enamel, zinc, conduit, roof, light_emissive, cctv |
+| column-jy16 | 1504 | 108320 | 柱 | car_canvas, alloy, stop_yellow, frame, stop_red, stop_canvas, vertical_canvas |
+| column | 1504 | 99192 | 柱 | car_canvas, alloy, stop_yellow, frame, stop_red, stop_canvas, vertical_canvas |
+| information | 1088 | 179692 | 台 | info_canvas, frame, alloy, glazing |
+| oguard | 33838 | 206492 | 轨 | rivet, steel, web, flange, oxide, galvanised, ochre |
+| okubo | 28198 | 180400 | 轨 | rivet, steel, okubo_web, okubo_flange, oxide, galvanised, ochre |
+| pier | 2832 | 47060 | 轨 | plinth, concrete, steel, bearing |
+| platform-door | 632 | 12424 | 台 | frame, alloy, safety, glass |
+| portal | 6504 | 38864 | 轨 | steel, zinc, insulator |
+| signal | 4396 | 33028 | 轨 | hood, zinc, lens_unlit, rubber |
+| stair-guard | 6400 | 74256 | 台 | alloy, frame, glazing |
+| station-sign-jy16 | 1956 | 251820 | 吊 | station_reverse_canvas, station_canvas, frame, reveal, alloy |
+| station-sign | 1956 | 199876 | 吊 | station_reverse_canvas, station_canvas, frame, reveal, alloy |
+| stop-marker | 348 | 5520 | 轨 | hood, ceramic, zinc |
+| track-sign-jy16 | 2492 | 243672 | 吊 | clock_canvas, led_canvas, track_canvas, frame, reveal, alloy, acrylic |
+| track-sign | 2492 | 238176 | 吊 | clock_canvas, led_canvas, track_canvas, frame, reveal, alloy, acrylic |
+| wayfinding | 1956 | 124164 | 吊 | guide_canvas, frame, reveal, alloy |
 
-合计 19,528 三角面、144,548 B。单件最大 23,320 B，按十进制 250,000 B 与全套 1,572,864 B 验收。测试中的单件面数阈值和清单中的切换距离为本单建议值，远处由 W2-S1 退成轮廓或剔除。
+合计 **124,972 三角面、2,352,136 B（2.243 MiB）**，上限 2,621,440 B。两站站名牌、发车标、雨棚及两座梁体各限 400,000 B，实测最大 `station-sign-jy16` 为 251,820 B。其余限 250,000 B，最大 `information` 为 179,692 B。三角面为逐件各一份相加，运行时实例数与显存未测。
 
-- 站台按 W0-S2 航向与站侧装配。新宿 14 南行约 172.6°，站台在东侧，+Z 指回西侧股道。新大久保 2 站台在西侧，旋转朝轨，避免负缩放。楼梯护栏开口朝局部 -X。雨棚沿 X 每 6 m 重复，吊点 Y=3.42 m、Z=±2.3 m。正反面各自一块 [0,1]² UV，按 `*_canvas` 槽注入运行时排版及线路色。
+- 雨棚沿 X 每 6 m 重复，吊轨 Z=±2.3 m。灯箱 +Z 面按清单从左至右排邻站，反面交换邻站，文字正读。新大久保使用三个 JY16 变体。两站站侧不同，装配时旋转朝轨，避免负缩放。所有牌面使用独立满幅 UV，`*_canvas` 可替换，发光面同步更新颜色与自发光贴图。
+- 柱挂件与柱同原点，只在需要的位置实例化。4 号车为样张，按核实位置替换。楼梯开口朝局部 −X。钟面指针静态约 10:10，点阵仅示意方向及“停車致します。”，无列车时刻。构内图标注示意，导视方向不作现场导航依据。
 - 通用门单元默认禁用。`door_left`、`door_right` 沿 X 各移 −1、+1 m。新宿 14 番线 `none` 禁止摆放。新大久保 2 虽已安装，缺逐门核测表，仍禁用。两站均不联动开门。
 - 大ガード跨度 16 m，两墩中心 X=±7.6 m，支座顶 Y=−1.2 m，墩底 Y=−8 m。CP-06 示意净空 37.2−31.5−1.2=4.5 m，高于 3.8 m。大久保通跨度 12 m，CP-01 示意净空 34.8−30−1=3.8 m，高于 3.7 m。以上为模型几何验算，轨顶未实测。门架居中，信号机、停车标相对轨道中心已横移至 Z=+2.72、−2.50 m。
 
 ## 3. Verification Results (Real Runs Only)
 
-工作树根目录 PowerShell，以下命令最终退出码均为 0。Blender 5.3.1 Release，hash `6dba84d904e6`。脚本固定 Draco L8、位置 Q16 和 Y-Up，日常构建无需 Blender。
+| 命令 | 退出码 | 观察 |
+| --- | ---: | --- |
+| `git merge integration/phase-3.5-3d` | 0 | 快进到上述基线 |
+| `pnpm install --frozen-lockfile --ignore-scripts` | 0 | 安装期有 pipeline CLI 构建前的链接提示 |
+| `blender.exe --version` | 0 | Blender 5.3.1，6dba84d904e6 |
+| 下列 Pillow 安装与 `generate.py` | 各 0 | 临时工具目录，18 件 Draco L8 / 位置 Q16 |
+| 下列 `render.py` 及追加 `-- island` | 各 0 | 导回 GLB，Cycles 同机位灰模与材质共 36 张，1440 × 810 |
+| 下列 Khronos gltf-validator | 0 | 18/18，0 错误、0 警告 |
+| `pnpm exec biome check --write packages/rail-3d-assets/src/manifests/corridor-hero.ts packages/rail-3d-assets/tests/corridor-hero-glb.test.ts` | 0 | 仅两份 TS，修正初检缺少花括号后通过 |
+| `pnpm check` | 0 | Biome 808 文件，typecheck 19/19 |
+| `pnpm --filter @senkiro/rail-3d-assets test` | 0 | 3 个测试文件，45/45 |
+| `pnpm build` | 0 | 19/19，17 项命中 Turbo 缓存 |
+
+从独立树根目录运行。使用 Windows 本机 Meiryo、Malgun Gothic、Arial 字体，仅栅格化文字。Pillow 安装一次，未写入仓库依赖。
 
 ```powershell
-pnpm install --frozen-lockfile
-& 'E:\Program Files\Blender Foundation\Blender 5.3\blender.exe' --version
+& 'E:\Program Files\Blender Foundation\Blender 5.3\5.3\python\bin\python.exe' -m pip install --only-binary=:all: --no-deps --target "$env:TEMP\senkiro-s4-r1-pillow" Pillow==11.3.0
 & 'E:\Program Files\Blender Foundation\Blender 5.3\blender.exe' --background --factory-startup --python-exit-code 1 --python packages/rail-3d-assets/blender-src/corridor-hero/generate.py
 & 'E:\Program Files\Blender Foundation\Blender 5.3\blender.exe' --background --factory-startup --python-exit-code 1 --python packages/rail-3d-assets/blender-src/corridor-hero/render.py
 npm exec --yes --ignore-scripts --package=gltf-validator@2.0.0-dev.3.10 -- node -e "const v=require(require.resolve('gltf-validator',{paths:process.env.PATH.split(';')})),fs=require('fs'),dir='packages/rail-3d-assets/assets/glb/corridor-hero/'; for(const f of fs.readdirSync(dir)){v.validateBytes(new Uint8Array(fs.readFileSync(dir+f))).then(({issues:i})=>{console.log(f,i.numErrors,i.numWarnings,[...new Set(i.messages.map(m=>m.code))]); if(i.numErrors||i.numWarnings)process.exitCode=1})}"
-pnpm --filter @senkiro/rail-3d-assets typecheck
-pnpm --filter @senkiro/rail-3d-assets test
-pnpm check
-pnpm build
-git diff --cached --check
-git log -1 '--format=%(trailers)'
 ```
 
-- 生成器校验所有 primitive 的 Draco 标记和预算。另用 Blender 后台临时探针实解 14 件，核对法线、双面 UV 方向、门叶收纳、桥底净空和埋深，退出 0。最后重导仅雨棚二进制变化，已重新回读渲染。
-- Khronos 14/14 零错误、零警告。信息项 `UNSUPPORTED_EXTENSION`、`UNUSED_OBJECT` 留存，validator 不解码 Draco，几何另由 Blender 复核。
-- 包测两文件 26/26，其中本单 17 条。根检查初跑因导出排序退出 1，空行未解决，依 Biome 顺序只增一行后通过。根类型检查与构建均 16/16，含 Turbo 缓存。逐笔检查仅一条 Codex 联署。
+Blender 提示 HIP 动态库不可用和 World.use_nodes 将弃用。Khronos 信息项包括 `UNSUPPORTED_EXTENSION`、`UNUSED_OBJECT` 和 `IMAGE_NPOT_DIMENSIONS`。验证器不解码 Draco，另用 Blender 导入实际压缩文件核看。首版大ガード超限，精简铆钉隐藏底面后在预算内。柱标下移以避开号车牌，纵向视角修正导入旋转和吊挂方向并重拍。
 
-### Blender 回读实拍核看
+### 实拍对照和逐图核看
 
-Cycles 1120×630，固定种子 17。逐张核看下列 14 张最终图。首轮站台左侧导视、信号机基座裁切，调整机位后复拍。末轮用 `render.py -- platform canopy` 复核雨棚。Blender 5.3.1 提示 World.use_nodes 未来版本弃用，渲染退出 0。
+对照 Morii 提供的雨棚节点、挂钟、发车标与薄型灯箱两张参考图，以及下列公开实拍。仅提取结构和版式特征，站名与方向按 R1 裁定重排。
 
-| 机位 | 灰模 | 材质 |
-|---|---|---|
-| 新宿 14 | [灰模](../../../packages/rail-3d-assets/blender-src/corridor-hero/proofs/platform-clay.png) 吊杆落在下弦，横纵梁交接处黑块已消除。 | [材质](../../../packages/rail-3d-assets/blender-src/corridor-hero/proofs/platform-color.png) 站名、JY17、14 和北通路可读，灯具与立柱未遮牌，无站台门。 |
-| 新大久保 | [灰模](../../../packages/rail-3d-assets/blender-src/corridor-hero/proofs/canopy-clay.png) 蝶形屋面、斜撑、灯壳和柱脚可辨。 | [材质](../../../packages/rail-3d-assets/blender-src/corridor-hero/proofs/canopy-color.png) JY16 牌与灯带分离，斜视文字有透视压缩。 |
-| 设施 | [灰模](../../../packages/rail-3d-assets/blender-src/corridor-hero/proofs/fittings-clay.png) 四座扶手、支脚和三面护栏开口清楚。 | [材质](../../../packages/rail-3d-assets/blender-src/corridor-hero/proofs/fittings-color.png) 座面与金属架可区分，信息柱保留空白屏。 |
-| 通用门样件 | [灰模](../../../packages/rail-3d-assets/blender-src/corridor-hero/proofs/reserve-clay.png) 左右门叶分离，中缝和收纳口可辨。 | [材质](../../../packages/rail-3d-assets/blender-src/corridor-hero/proofs/reserve-color.png) 玻璃、边框和黄条分层，仅单件展示。 |
-| 大ガード | [灰模](../../../packages/rail-3d-assets/blender-src/corridor-hero/proofs/oguard-clay.png) 两端支座接梁，墩底埋入示意地面。 | [材质](../../../packages/rail-3d-assets/blender-src/corridor-hero/proofs/oguard-color.png) 绿色板梁、加劲肋、拼接板、黄黑警戒带可辨。 |
-| 大久保通 | [灰模](../../../packages/rail-3d-assets/blender-src/corridor-hero/proofs/okubo-clay.png) 仰视可辨横梁、斜撑和端部，未见横撑伸出梁端。 | [材质](../../../packages/rail-3d-assets/blender-src/corridor-hero/proofs/okubo-color.png) 蓝灰短梁与大ガード区分，底部结构可辨。 |
-| 沿线设施 | [灰模](../../../packages/rail-3d-assets/blender-src/corridor-hero/proofs/portal-clay.png) 门架、绝缘子、信号罩和停车标底座完整入画。 | [材质](../../../packages/rail-3d-assets/blender-src/corridor-hero/proofs/portal-color.png) 熄灯镜片与遮檐可辨，菱形标不含虚构实测位置。 |
+- [新宿 13/14 站台](https://commons.wikimedia.org/wiki/File%3AJRE-Shinjuku-STA_Home13-14.jpg) 用于比对黄绿色方钟、吊挂设施和玻璃栏板。[发车标实拍](https://railf.jp/news/2019/11/21/171000.html) 用于比对两行显示窗。按指定 ATOS 样式建模，现场不同年代还有其他屏型。
+- [新大久保站名标](https://ekimeihyo.kurikomisan.com/jr_east/yamanote/shin-okubo.html) 与[岛式站台](https://commons.wikimedia.org/wiki/File%3AJRE_Shin-Okubo-STA_Platform1-2.jpg) 用于比对黑框、邻站方向及棚下管线。邻站顺序随观测面交换。
+- [新宿大ガード](https://warpal.sakura.ne.jp/yamanote/09juku/2oume.htm) 用于比对绿漆板梁、铆接与管线。大久保通沿用钢梁构造语汇，未逐孔测绘。
 
-只有预览使用临时站台、路面、样字和色条。GLB 不含字形与贴图。尚未在实际 WebGL 场景验证 30 m 可读性、动态光照、合批性能和 K0–K5 巡游，由后续装配与 QA 验收。
+| 机位 | 同机位证据 | 打开灰模与材质图后的观察 |
+| --- | --- | --- |
+| platform | [灰模](../../../packages/rail-3d-assets/blender-src/corridor-hero/proofs/platform-clay.png) · [材质](../../../packages/rail-3d-assets/blender-src/corridor-hero/proofs/platform-color.png) | 新宿 14 番线总览。核对三块吊牌之间的间隙、柱脚、铺装盖板接缝与盲道。 |
+| island | [灰模](../../../packages/rail-3d-assets/blender-src/corridor-hero/proofs/island-clay.png) · [材质](../../../packages/rail-3d-assets/blender-src/corridor-hero/proofs/island-color.png) | 纵向视角能同时看到发车标、侧钟、钢梁、广播喇叭、架空线和远处导视。换机位后标头与钟面无遮挡。 |
+| station-sign | [灰模](../../../packages/rail-3d-assets/blender-src/corridor-hero/proofs/station-sign-clay.png) · [材质](../../../packages/rail-3d-assets/blender-src/corridor-hero/proofs/station-sign-color.png) | 新宿灯箱的黑色窄边、吊杆卡箍、假名、韩文、山和区方标及 JY17 清晰，左新大久保、右代々木。 |
+| okubo-sign | [灰模](../../../packages/rail-3d-assets/blender-src/corridor-hero/proofs/okubo-sign-clay.png) · [材质](../../../packages/rail-3d-assets/blender-src/corridor-hero/proofs/okubo-sign-color.png) | JY16 的较长站名与假名未挤入右侧多语区，左高田馬場、右新宿。 |
+| atos | [灰模](../../../packages/rail-3d-assets/blender-src/corridor-hero/proofs/atos-clay.png) · [材质](../../../packages/rail-3d-assets/blender-src/corridor-hero/proofs/atos-color.png) | 灰模可见下凹显示窗及侧挂钟指针。材质图可分辨 14、渋谷・品川方面、三色点阵和钟面刻度。 |
+| atos-jy16 | [灰模](../../../packages/rail-3d-assets/blender-src/corridor-hero/proofs/atos-jy16-clay.png) · [材质](../../../packages/rail-3d-assets/blender-src/corridor-hero/proofs/atos-jy16-color.png) | 2 番线标头、英文与点阵均指向新宿・渋谷，未沿用 14 番线文字。 |
+| guide | [灰模](../../../packages/rail-3d-assets/blender-src/corridor-hero/proofs/guide-clay.png) · [材质](../../../packages/rail-3d-assets/blender-src/corridor-hero/proofs/guide-color.png) | 炭灰薄箱有金属折边，黄底北通路、东口西口、南口副标及 JC/JB/JA 色块可辨。 |
+| canopy | [灰模](../../../packages/rail-3d-assets/blender-src/corridor-hero/proofs/canopy-clay.png) · [材质](../../../packages/rail-3d-assets/blender-src/corridor-hero/proofs/canopy-color.png) | 新大久保柱牌与发车标配套，压型屋面、檩条、纵向桥架、线管和灯组沿纵深连续。 |
+| knee | [灰模](../../../packages/rail-3d-assets/blender-src/corridor-hero/proofs/knee-clay.png) · [材质](../../../packages/rail-3d-assets/blender-src/corridor-hero/proofs/knee-color.png) | 斜撑节点板、两排凸起铆钉与管夹能投影，灯管端盖与钢构分层。 |
+| column | [灰模](../../../packages/rail-3d-assets/blender-src/corridor-hero/proofs/column-clay.png) · [材质](../../../packages/rail-3d-assets/blender-src/corridor-hero/proofs/column-color.png) | 竖向假名下端完整，号车牌与竖标分离，红黄按钮有凸起、指示灯与标识。 |
+| info | [灰模](../../../packages/rail-3d-assets/blender-src/corridor-hero/proofs/info-clay.png) · [材质](../../../packages/rail-3d-assets/blender-src/corridor-hero/proofs/info-color.png) | 玻璃框内有新宿构内示意、换乘线及邻站图，面板可读。 |
+| fittings | [灰模](../../../packages/rail-3d-assets/blender-src/corridor-hero/proofs/fittings-clay.png) · [材质](../../../packages/rail-3d-assets/blender-src/corridor-hero/proofs/fittings-color.png) | 分体弧背、扶手与地脚分离，楼梯端头、踢脚板及玻璃夹件可辨。 |
+| reserve | [灰模](../../../packages/rail-3d-assets/blender-src/corridor-hero/proofs/reserve-clay.png) · [材质](../../../packages/rail-3d-assets/blender-src/corridor-hero/proofs/reserve-color.png) | 单独查看门袋和两扇滑门。两站组合图均未启用。 |
+| oguard | [灰模](../../../packages/rail-3d-assets/blender-src/corridor-hero/proofs/oguard-clay.png) · [材质](../../../packages/rail-3d-assets/blender-src/corridor-hero/proofs/oguard-color.png) | 绿色梁腹、竖肋、下缘警示花纹、支座和桥墩接缝可辨。 |
+| rivets | [灰模](../../../packages/rail-3d-assets/blender-src/corridor-hero/proofs/rivets-clay.png) · [材质](../../../packages/rail-3d-assets/blender-src/corridor-hero/proofs/rivets-color.png) | 梁腹近景能分清圆顶铆钉、拼接板六角螺栓和锈迹，漆面有纵向雨痕。 |
+| okubo | [灰模](../../../packages/rail-3d-assets/blender-src/corridor-hero/proofs/okubo-clay.png) · [材质](../../../packages/rail-3d-assets/blender-src/corridor-hero/proofs/okubo-color.png) | 斜仰视独立蓝灰梁体，端部、横梁、腹板加劲肋与拼接螺栓有层次。 |
+| portal | [灰模](../../../packages/rail-3d-assets/blender-src/corridor-hero/proofs/portal-clay.png) · [材质](../../../packages/rail-3d-assets/blender-src/corridor-hero/proofs/portal-color.png) | 门架桁架、悬式绝缘子、拉线及单独的停车标轮廓可辨。 |
+| signal | [灰模](../../../packages/rail-3d-assets/blender-src/corridor-hero/proofs/signal-clay.png) · [材质](../../../packages/rail-3d-assets/blender-src/corridor-hero/proofs/signal-color.png) | 三组弧形遮光筒、未点亮透镜、螺钉和背梯可辨，远景可见下部电缆盒。 |
 
 ## 4. Contract Requests
 
-无。
+无。W2-S1 可沿用清单中既有锚点，注意带钟发车标相对吊点不对称，局部 X 范围为 −1.7375 至 +1.105 m。两站禁门和禁同步约束保持生效。
 
 ## 5. Open-Source & Honesty Self-Check
 
-- [x] 原创参数化几何，未复制 E/C 素材或运营商导视，未入库字体文件、API 密钥或受限原始数据。
-- [x] 模块尺度与布置为示意，未虚构实测停车位、轨顶、门表、实时信号、票价或班次。
-- [x] 未写入真实乘车记录。无车门同步、售票或有效票证功能。
+- [x] 参数化原创几何和绘制贴图。无照片像素、外部字体文件、整幅运营商导视、E/C 未核权素材或密钥入库。
+- [x] 预览中的铺装、远景建筑、照明及相邻站台为渲染环境。实拍能支持造型与版式比对，不能证明现场每一跨、每个吊点、桥面标高或涂装与模型完全一致。
+- [x] 未引入真实乘车数据、虚构班次、门表、实时信号或票务功能。未验收下游运行时，也未代替 Morii 签署视觉通过。未合并回集成线，未推送。
