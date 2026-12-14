@@ -24,21 +24,21 @@
 5. 每次回交都更新看板（见 §5）。
 6. 写区外改动一律先请示；不放宽超时和断言；首跑与复跑分开记录。
 
-## 3. 当前状态（2026-12-14，集成线 `db4a862`）
+## 3. 当前状态（2026-12-14 下午，集成线 `9c91863`）
 
 | 单 | 执行者 | 状态 | 下一步 |
 |---|---|---|---|
 | W3-S1～S4 调研 | Haiku | 已合入 | — |
-| W4-S1 布局 | Opus（`local_9d0e962c…`） | 已合入 `b8f7452`；R1 修 WebKit ResizeObserver 回归中（`5d88b24` 已修根因，足迹用例按方案 1 调整） | 等 R1 READY → 验收合入 → 同窗口续做 W5-S3 |
+| W4-S1 布局 | Opus（`local_9d0e962c…`） | 已合入 `b8f7452`；R1（WebKit ResizeObserver 回归）已合入 `691977d` | 同窗口续做 W5-S3 |
 | W4-S2 Atlas | Opus | 两段都已合入（`a34f070`、`f446d4e`） | — |
 | W4-S3 Route | Codex Sol | 已合入 `b5a55e1` | — |
 | W4-S4 录入 | Codex Sol | 已合入 `b66138d` | — |
 | W4-S5 足迹 | Opus | 三段都已合入（`dcad4ce`、`8e7a8a6`、`8384902`） | — |
 | W4-S6 乘车券 | Opus | 已合入 `40f9e7d` + `0202ede` | — |
 | W4-S7 车型 | Codex Astra | 已合入 `b229406` | — |
-| W5-S1 记号接线 | Opus（`local_13ebfbc7…`） | 开工 `3df1e0c` | 等 READY |
+| W5-S1 记号接线 | Opus（`local_13ebfbc7…`） | 开工 `3df1e0c`；写区已追加 `ride-entry-{composer,leg}.tsx` 的线路显示（见派单「请示批复」） | 等 READY |
 | W5-S2 E2E 统一 | Codex Sol | 派单已发，等 Morii 开窗转贴 | 等 READY（经 Morii） |
-| W5-S3 足迹窗格 | Opus（W4-S1 原窗口） | 等 W4-S1 R1 合入 | — |
+| W5-S3 足迹窗格 | Opus（W4-S1 原窗口 `local_9d0e962c…`） | 进行中，分支 `feat/p35v2-layout` | 等 READY；两份 spec 的其他配置等 W5-S2 改完 `playwright.config.ts` 再补 |
 | W5-S4 原话复核 + 三轮全绿 | Opus | 等 W5-S1～S3 合入 | 总控建 `feat/p35v2-exit`、发启动词（格式见 `w5-s4-exit.md`） |
 | 3D 侧并行线 | Gemini | 在 `integration/phase-3.5-3d` 上自行调度、自己更新看板 | 最后由总控合入 `integration/phase-3.5`（见 §7） |
 
