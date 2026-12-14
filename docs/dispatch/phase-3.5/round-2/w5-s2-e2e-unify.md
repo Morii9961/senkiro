@@ -81,3 +81,22 @@ P3.5-W5-S2，Codex Sol 原窗口从 E:\Workteree\SENKIRO\p35v2-e2e-unify、feat/
 4. 仅撤除自己加的诊断改动，核对两文件对起点零差异，再重建无探针产物。不得提交探针。保留原报告，补充时间线、证据路径、能确认和不能确认的结论。应用修复或扩大写区先回报最小方案，未获批不得实施。原写区内若已定位且仅需已批准的等待调整，按原门禁继续，根命令先核实 Turbo 隔离，最终候选仍需两轮四配置全量通过。不要动 main。
 每笔新提交正文后空一行，只加 Co-authored-by: Codex <267193182+codex@users.noreply.github.com>，逐笔核对 trailers。状态、完整 HEAD 和报告由 Morii 转贴给总控，不合并、不推送。
 ```
+
+## 第三次回交与对照实验批复（总控 2026-12-15）
+
+`2fd9581c0a2b2624db3eaf691e5f2972f57f3e49` 仅提交报告，只署 Codex。两处应用探针已撤除。总控核对首跑日志、复跑 JSON 和两份 trace，维持 BLOCKED。首跑至第 53 条中断（52 过、1 失败，无最终退出码），第 52 条两个初始 Range 请求均无响应记录。复跑退出 1（70/71），第 54 条的 52 个 PMTiles 请求全部返回 206，同一 Atlas 画布丢失上下文并在约 276 ms 后恢复，同时出现片元着色器异常。第 55、59 条已换 Playwright worker，仍不足以解释历史 Route 超时。正式两轮尚未开始。
+
+**批准预览服务临时观测和隔离的着色器对照实验。暂不批准持久化依赖补丁。** 本仓从 `maplibre-gl` 导入，5.24.1 的入口为 `dist/maplibre-gl.js`。实读发布文件与 `src/webgl/program.ts` 均在创建片元着色器后检查上下文，编译失败处分支直接抛错。丢失事件出现时的状态不能证明编译失败分支当时已能读到丢失。即使消除伴随异常，原生控制台错误仍会触发门禁。
+
+### 原窗口执行范围
+
+1. **先观测原版。** 临时追加 `apps/web/vite.config.ts`，在预览服务处理请求前被动记录 `/tiles/` 和 `/assets/` 下 PMTiles 的请求标识、到达时间、Range、状态、Content-Range、finish、close 和是否提前断开。观测须先于 `senkiroTiles()` 的处理器，保持原响应、缓存、隔离头和服务逻辑。用原版净构建、独立端口、PowerShell 跑 WebKit 原序，核实两条路径的正常 206 样本，再对齐故障时序。区分未到达、到达未完成、服务端已结束而浏览器未记录三种情况。finish 不能证明浏览器已收到。未复现就注明证据边界。
+2. **独立验证编译失败的分支。** 仅在本单 `apps/web/vite.config.ts` 的显式诊断构建和已有 `apps/web/tests/e2e/p35v2-e2e-unify.spec.ts` 内做临时 A/B。可在构建时对实际打包的 MapLibre 入口做内存变换，确认目标分支唯一命中和产物生效。对照原版与仅在片元编译失败且 `isContextLost()` 为真时复用 `failedToCreate` 的版本。用可控的丢失样本和未丢失的真实编译失败对照，核对恢复后可绘制、普通错误仍抛出、原生错误仍可见。区分受控样本与长序列自然复现。不要把模拟结果当作原故障的根因。
+3. **保留主问题。** 对照失败前后的地图初始化、按钮等待与上下文丢失时序。优先找能避免原生丢失或长停顿的最小改动。不要过滤错误、禁用 WebGL、调整重试或超时、拆分 worker 或改序凑绿。禁止修改 `node_modules`、共享 store、`pnpm-workspace.yaml`、`pnpm-lock.yaml` 或写入依赖补丁。前次两处应用探针授权已结束。若需正式修复，另报证据、实际生效位置、最小写区和剩余风险。
+4. **收尾。** 只撤除本次临时改动，确认两文件相对本次起点无差异，重建无诊断产物。保留报告历史，追加两路证据、首跑与复跑及退出码。诊断不计正式验收，仍需按原要求在最终候选完成两轮四配置。仅应用原已批准范围内且证据支持的修复。根命令先核实 Turbo 缓存隔离，勿动 main。
+
+### 原窗口转贴词
+
+```text
+P3.5-W5-S2，Codex Sol 原窗口在 E:\Workteree\SENKIRO\p35v2-e2e-unify，feat/p35v2-e2e-unify，从干净 HEAD 2fd9581c0a2b2624db3eaf691e5f2972f57f3e49 续做。先读 E:\SENKIRO\worktrees\integration-phase-3.5\docs\dispatch\phase-3.5\round-2\w5-s2-e2e-unify.md 末尾「第三次回交与对照实验批复」。按四条执行，批准预览服务临时观测及隔离的 MapLibre 对照实验，暂不批持久化补丁。诊断不得入库。新提交正文后空一行，只加 Co-authored-by: Codex <267193182+codex@users.noreply.github.com>，逐笔核对 trailers。状态、完整 HEAD、证据和报告由 Morii 转贴，不合并、不推送。
+```

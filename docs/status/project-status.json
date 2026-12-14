@@ -738,6 +738,15 @@
       "refs": [
         "docs/dispatch/phase-3.5/round-2/w5-s2-e2e-unify.md"
       ]
+    },
+    {
+      "id": "p35_round2_w5s2_preview_shader",
+      "date": "2026-12-15",
+      "by": "P3.5-Coord",
+      "decision": "W5-S2 2fd9581 仍阻塞。批准 Vite 预览服务临时观测和 MapLibre 片元编译失败的隔离对照实验。保留原生 WebGL 错误，暂不批准持久化补丁或锁文件变更。",
+      "refs": [
+        "docs/dispatch/phase-3.5/round-2/w5-s2-e2e-unify.md"
+      ]
     }
   ],
   "phase_3_5": {
@@ -1122,11 +1131,11 @@
         "brief": "docs/dispatch/phase-3.5/round-2/w5-s2-e2e-unify.md",
         "worktree": "E:/Workteree/SENKIRO/p35v2-e2e-unify",
         "review": "2026-12-14 放行",
-        "state_note": "总控已批复两处临时诊断，待 Morii 转贴",
+        "state_note": "总控已批复预览服务观测与隔离对照实验，待 Morii 转贴",
         "window_state": "waiting",
-        "last_handback": "6a3ca50 BLOCKED，原序 WebKit 67 过、1 失败（WebGL 上下文丢失），票券定点 13 过、2 跳过",
-        "next_step": "对照画布与 Route Worker 时序，撤除诊断后重建。应用修复另报，两轮全量待跑",
-        "head": "6a3ca50"
+        "last_handback": "2fd9581 BLOCKED，WebKit 首跑中断，复跑 70 过、1 失败（当前 Atlas 画布丢失上下文）",
+        "next_step": "核对两路 PMTiles 请求和着色器异常，暂不持久化补丁，两轮全量待跑",
+        "head": "2fd9581"
       },
       {
         "id": "P3.5-W5-S3",
@@ -1168,6 +1177,6 @@
         "next_step": "无"
       }
     ],
-    "board_updated_at": "2026-12-14T22:56:07+08:00"
+    "board_updated_at": "2026-12-15T07:45:41+08:00"
   }
 }
