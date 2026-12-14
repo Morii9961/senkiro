@@ -51,7 +51,9 @@ async function jumpToIdle(page: Page, center: [number, number], zoom: number): P
   );
 }
 
-test('the map draws the official Kintetsu symbol on its line labels', async ({ page }) => {
+test('the map draws the official Kintetsu symbol on its line labels @cross @render', async ({
+  page,
+}) => {
   await page.goto('/?lang=zh-CN&region=kansai');
   await mapReady(page);
   await jumpToIdle(page, TSURUHASHI, 13.5);
@@ -97,7 +99,9 @@ test('the map draws the official Kintetsu symbol on its line labels', async ({ p
     .toBeGreaterThan(0);
 });
 
-test('round Commons symbols (Tokyo Metro) are drawn on Kanto line labels', async ({ page }) => {
+test('round Commons symbols (Tokyo Metro) are drawn on Kanto line labels @cross @render', async ({
+  page,
+}) => {
   await page.goto('/?lang=zh-CN&region=kanto');
   await mapReady(page);
   await jumpToIdle(page, [139.7005, 35.6905], 13.5);
@@ -129,7 +133,7 @@ test('round Commons symbols (Tokyo Metro) are drawn on Kanto line labels', async
     .toBeGreaterThan(0);
 });
 
-test('a station with a verified number shows the official symbol beside its title', async ({
+test('a station with a verified number shows the official symbol beside its title @cross', async ({
   page,
 }) => {
   const symbolResponses: { url: string; status: number }[] = [];
@@ -164,7 +168,7 @@ test('a station with a verified number shows the official symbol beside its titl
   }
 });
 
-test('no badge without a verified number; Commons symbols and fallbacks show no "?"', async ({
+test('no badge without a verified number; Commons symbols and fallbacks show no "?" @cross', async ({
   page,
 }) => {
   await page.goto(`/?lang=zh-CN&station=${JR_OSAKA}`);

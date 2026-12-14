@@ -63,7 +63,7 @@ async function firstCardWithLine(page: Page, dialog: Locator, lineId: string) {
   return card;
 }
 
-test('Route: official Kintetsu mark on the card, A01 badge on the leg', async ({ page }) => {
+test('Route: official Kintetsu mark on the card, A01 badge on the leg @cross', async ({ page }) => {
   const dialog = await planRoute(page, KINTETSU_NAMBA, KINTETSU_NARA);
   const card = await firstCardWithLine(page, dialog, 'sk:line:kansai:kintetsu-namba');
   const symbol = card.locator(
@@ -86,7 +86,9 @@ test('Route: official Kintetsu mark on the card, A01 badge on the leg', async ({
   await expectNoQuestionMark(detail);
 });
 
-test('Route: Commons HK mark for Hankyu, fallback strip for the Shinkansen', async ({ page }) => {
+test('Route: Commons HK mark for Hankyu, fallback strip for the Shinkansen @cross', async ({
+  page,
+}) => {
   const hankyu = await planRoute(page, HANKYU_UMEDA, KAWARAMACHI);
   const card = await firstCardWithLine(page, hankyu, 'sk:line:kansai:hankyu-kyoto');
   const symbol = card.locator(
@@ -112,7 +114,7 @@ test('Route: Commons HK mark for Hankyu, fallback strip for the Shinkansen', asy
   await expectNoQuestionMark(shinkansenCard);
 });
 
-test('Vehicle detail lists the assigned lines as Commons marks', async ({ page }) => {
+test('Vehicle detail lists the assigned lines as Commons marks @cross', async ({ page }) => {
   await page.goto('/?module=journey&view=vehicles&lang=zh-CN&vehicle=sk:vehicle:jp:keihan-8000');
   const symbols = page.locator('[data-symbol-source][data-line-id^="sk:line:kansai:keihan"]');
   await expect(symbols.first()).toBeVisible({ timeout: 45_000 });
@@ -123,7 +125,7 @@ test('Vehicle detail lists the assigned lines as Commons marks', async ({ page }
   }
 });
 
-test('Atlas data status credits each CC BY / BY-SA line symbol', async ({ page }) => {
+test('Atlas data status credits each CC BY / BY-SA line symbol @cross', async ({ page }) => {
   await page.goto('/?lang=zh-CN');
   await page.getByRole('link', { name: /SENKIRO Atlas/ }).click();
   await page.getByText(/^数据状态 ·/).click();
@@ -141,7 +143,9 @@ test('Atlas data status credits each CC BY / BY-SA line symbol', async ({ page }
   }
 });
 
-test('Ride entry: candidate paths and the chosen leg show line symbols', async ({ page }) => {
+test('Ride entry: candidate paths and the chosen leg show line symbols @cross', async ({
+  page,
+}) => {
   const kyotoLine = 'sk:line:kansai:jr-west-kyoto';
   const form = await openEntry(page);
   await pickEntry(form, entry.board, station('jr-west-kyoto'));

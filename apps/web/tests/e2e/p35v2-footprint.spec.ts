@@ -95,7 +95,7 @@ async function receivesClicks(page: Page, selector: string): Promise<boolean> {
   });
 }
 
-test('footprint opens as a full page, jumps areas, lights rides and floats evidence @cross', async ({
+test('footprint opens as a full page, jumps areas, lights rides and floats evidence @cross @render', async ({
   page,
 }) => {
   const errors: string[] = [];
@@ -223,7 +223,7 @@ test('footprint opens as a full page, jumps areas, lights rides and floats evide
   expect(errors).toEqual([]);
 });
 
-test('switching panes keeps the footprint map and its camera @cross', async ({ page }) => {
+test('switching panes keeps the footprint map and its camera @cross @render', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
   await openFootprint(page);
@@ -279,7 +279,7 @@ test('switching panes keeps the footprint map and its camera @cross', async ({ p
   expect(errors).toEqual([]);
 });
 
-test('footprint works as a bottom sheet on a phone @cross', async ({ page }) => {
+test('footprint works as a bottom sheet on a phone @cross @render', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await openFootprint(page);
   expect(await seed(page)).toBe(RIDES.length);

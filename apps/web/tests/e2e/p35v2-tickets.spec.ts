@@ -41,7 +41,7 @@ function pngSize(bytes: Buffer): { width: number; height: number } {
   return { width: bytes.readUInt32BE(16), height: bytes.readUInt32BE(20) };
 }
 
-test('auto-matches the JR West style from the ride operator, persists it, and exports a 2× PNG', async ({
+test('auto-matches the JR West style from the ride operator, persists it, and exports a 2× PNG @cross @render @opfs', async ({
   page,
 }, info) => {
   const errors = watchErrors(page);
@@ -86,7 +86,7 @@ test('auto-matches the JR West style from the ride operator, persists it, and ex
   expect(errors).toEqual([]);
 });
 
-test('a private-railway ride auto-matches its own operator style', async ({ page }) => {
+test('a private-railway ride auto-matches its own operator style @cross', async ({ page }) => {
   const errors = watchErrors(page);
   await recordJrWestRide(page, 'light', METRO_LINE);
   await page.getByRole('button', { name: museum.navCollect, exact: true }).click();
@@ -103,7 +103,9 @@ test('a private-railway ride auto-matches its own operator style', async ({ page
   expect(errors).toEqual([]);
 });
 
-test('a manual style pick is saved on the ticket and survives reload', async ({ page }) => {
+test('a manual style pick is saved on the ticket and survives reload @cross @opfs', async ({
+  page,
+}) => {
   const errors = watchErrors(page);
   await recordJrWestRide(page, 'dark');
   await page.getByRole('button', { name: museum.navCollect, exact: true }).click();
@@ -137,7 +139,7 @@ test('a manual style pick is saved on the ticket and survives reload', async ({ 
   expect(errors).toEqual([]);
 });
 
-test('a v2 face saved without styleId keeps its original look after restore; detail only previews', async ({
+test('a v2 face saved without styleId keeps its original look after restore; detail only previews @cross @opfs', async ({
   browser,
   page,
 }, info) => {

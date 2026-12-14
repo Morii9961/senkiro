@@ -36,7 +36,9 @@ function watchAssets(page: Page) {
   return requests;
 }
 
-test('gallery loads no detail assets, then only the selected high LOD', async ({ page }) => {
+test('gallery loads no detail assets, then only the selected high LOD @cross @render', async ({
+  page,
+}) => {
   const requests = watchAssets(page);
   await page.goto(gallery);
   const cards = page.locator('[data-series-card]');
@@ -61,7 +63,9 @@ for (const [label, resource] of [
   ['GLB', glb],
   ['decoder', decoder],
 ] as const) {
-  test(`${label} failure leaves the procedural model interactive`, async ({ page }) => {
+  test(`${label} failure leaves the procedural model interactive @cross @render`, async ({
+    page,
+  }) => {
     const errors: string[] = [];
     page.on('pageerror', (error) => errors.push(error.message));
     await page.route(resource, (route) => route.fulfill({ status: 503, body: '' }));
@@ -77,7 +81,7 @@ for (const [label, resource] of [
   });
 }
 
-test('a late Keihan response cannot replace the next series', async ({ page }) => {
+test('a late Keihan response cannot replace the next series @cross @render', async ({ page }) => {
   const delayed = /keihan-8000-.*\.glb$/;
   let release!: () => void;
   const ready = new Promise<void>((resolve) => {
@@ -119,7 +123,7 @@ test('a late Keihan response cannot replace the next series', async ({ page }) =
   await expect(viewer).toContainText(meshLabel(next));
 });
 
-test('no WebGL retains the SVG without requesting Draco', async ({ page }) => {
+test('no WebGL retains the SVG without requesting Draco @cross', async ({ page }) => {
   const requests = watchAssets(page);
   await page.addInitScript(() => {
     Reflect.deleteProperty(window, 'WebGLRenderingContext');
