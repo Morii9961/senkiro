@@ -48,7 +48,10 @@
 | [P3.5-W4-S5](w4-s5-footprint.md) | 全屏足迹大地图与分层完成度 | Claude Opus 5.5 | `p35v2-footprint` | 第二段等 W3-S3 与 D4 |
 | [P3.5-W4-S6](w4-s6-tickets.md) | 仿真乘车券与按运营方自动匹配 | Claude Opus 5.5 | `p35v2-tickets` | W3-S2 与 D2 |
 | [P3.5-W4-S7](w4-s7-vehicles.md) | 去掉特征表；Blender 精模 | Codex GPT-6.3 Astra | `p35v2-vehicles` | 第二段等 W3-S4 与 D3 |
-| P3.5-W5 | 全链接线与第二轮验收 | Claude Opus 5.5 | `p35v2-exit` | W4 全部合入，派单届时发布 |
+| [P3.5-W5-S1](w5-s1-symbols-wire.md) | 线路记号与站号徽标接线 | Claude Opus 5.5 | `p35v2-symbols-wire` | 无（2026-12-14 开工） |
+| [P3.5-W5-S2](w5-s2-e2e-unify.md) | E2E 统一与稳定性 | Codex Sol | `p35v2-e2e-unify` | 无（2026-12-14 开工） |
+| [P3.5-W5-S3](w5-s3-footprint-panes.md) | 足迹接入半屏 / 全屏 | Claude Opus 5.5（W4-S1 原窗口） | `p35v2-layout` | W4-S1 R1 合入 |
+| [P3.5-W5-S4](w5-s4-exit.md) | 原话复核与发布前验收（三轮全绿） | Claude Opus 5.5 | `p35v2-exit` | W5-S1～S3 合入 |
 
 工作树都在 `E:\Workteree\SENKIRO\<名称>`，分支为 `feat/<名称>`，由总控从本目录首次提交建好。空工作树可能被自动清理，执行者开工时若发现目录不在，可直接 `git -C "E:\SENKIRO\worktrees\integration-phase-3.5" worktree add "E:\Workteree\SENKIRO\<名称>" feat/<名称>` 自行挂出，不必请示。
 
@@ -86,3 +89,8 @@
 - 第 4、5、7 条在第一轮就提过但只做了一半，本轮每单的验收写成可以逐条对照 Morii 原话的形式，W5 再按原话统一复核。
 - 只改表现的单不得改数据层、引擎、URL 语义、`data-*` 与 ARIA 名称；需要改的先请示。
 - 署名按实际执行者，每笔提交只加该模型自己的那一行；实际执行模型与派单不同时，按实际署名并在报告写明。
+
+
+## 7. W5 拆单（总控 2026-12-14，Morii 指示“现在就开始，把任务都分配下去”）
+
+W5 拆成四单，写区互不重叠：S1 记号接线与 S2 E2E 统一立即开工；S3 足迹窗格等 W4-S1 R1 合入后由原窗口续做；S4 原话复核与三轮全绿最后开。各单之间的边界写在各自派单的“不改”一栏。
