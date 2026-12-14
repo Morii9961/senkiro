@@ -128,3 +128,37 @@ PowerShell 使用 `SENKIRO_E2E_PORT`。下表的 `PW` 为 `pnpm --filter @senkir
 本次只运行浏览器诊断与定点验证，未运行 Turbo 或清理任何共享缓存。历史 `pnpm check`、`pnpm test`、`pnpm build` 退出 0 的记录仍属前一候选。若继续到根目录验收，需先以隔离路径只读预演核实 Turbo 缓存，再运行根命令。
 
 原序 WebKit 仍失败，最终候选的两轮四配置验收未启动，状态为 `BLOCKED`。没有对应用代码或共享辅助文件写入。本次最小追加请求仅供诊断，为 `apps/web/src/features/atlas/AtlasMapView.tsx` 与 `apps/web/src/workers/route.worker.ts`。前者标记各文档画布的创建、释放与上下文丢失，后者标记 Worker 开始处理初始化、数据导入与发出 ready 的时间，区分浏览器调度、画布切换和 Route 启动停顿。需要批准后执行，诊断文件范围外的修复仍须先报。真实设备、线上网络、其他 GPU 冷加载及按需票面截图未测。
+
+## 6. 第二次批复执行记录（2026-12-14 至 15）
+
+从干净的 `6a3ca50a8338cc4d865a40b94df08a4a42564309` 续做。保留票夹覆盖现有实现，只在批准的 AtlasMapView 和 Route Worker 两处加临时观察。Atlas 日志用 `performance.timeOrigin` 标识文档，画布用文档标识和实例序号区分，日志同时带创建时和事件当时的 URL。Worker 记录从模块主体开始到首次回复的阶段，彼此用 `performance.timeOrigin + performance.now()` 对齐。画布事件监听为被动观察。原测试顺序、超时、重试、控制台错误断言和 Worker 协议保留。
+
+| 阶段 | 命令与端口 | 实际结果 |
+| --- | --- | --- |
+| 探针版构建 | 在 `apps/web` 用 `pnpm exec vite build` | 退出 `0`，在 AtlasMapView 和 route.worker 两个 JS 分块确认探针标记 |
+| 诊断首跑 | `PW --project=webkit --trace=on '--reporter=list,json' "--output=$testOutput"`，端口 27666 | 收集 71。日志到第 53 条中断，52 通过、1 失败。没有最终 JSON 或可靠的进程退出码 |
+| 原序完整复跑 | 同一命令，复用探针构建，端口 27667 | 退出 `1`，收集 71、通过 70、跳过 0、失败 1，10.3 分钟。保留 71 份 trace，含正常对照 |
+| 撤除探针 | `git diff --exit-code 6a3ca50a8338cc4d865a40b94df08a4a42564309 -- apps/web/src/features/atlas/AtlasMapView.tsx apps/web/src/workers/route.worker.ts` | 退出 `0`，两文件零差异 |
+| 无探针构建 | 在 `apps/web` 用 `pnpm exec vite build` | 退出 `0`。随后在构建 JS 中搜索 `[w5-s2-probe]`，退出 `1`，无命中 |
+
+### 两处失败与正常对照
+
+**中断轮第 52 条，桌面 Atlas 与 Route 切换用例。** 总耗时 57.5 秒，第一步导航 8.673 秒。尚未打开 Route，原有 45 秒地图 `ready` 断言失败，快照保持 `loading`，本次 trace 中断言动作记录 48.034 秒。地图构造探针前后相隔 93 ms；约 0.28 秒后（按 trace 单调时钟）记录到轨道和底图各一个 `Range: bytes=0-16383` 请求。两个请求的 trace 均无 HTTP 响应和结束时序（status/time 为 -1）。没有观察到地图 `load`、画布丢失或恢复，也没有 Route Worker 启动。相邻正常布局用例第 50 条的两种 PMTiles 请求都返回 206，地图构造后约 1.45 秒触发 `load`。浏览器侧证据无法区分 Vite 未发送响应、传输延迟与 WebKit 未处理响应。
+
+**完整复跑第 54 条，Atlas 窄屏折叠与展开。** 总耗时 22.306 秒。以该用例导航开始为零，地图构造发生在 +5.980 至 +5.999 秒。展开按钮在动作中已定位，等待可见、启用且稳定耗时 15.464 秒。+21.503 秒浏览器报 `WebGL: context lost.`，+21.505 秒抛出 `Could not compile fragment shader: null`。+21.527 秒同一 Atlas 画布 `1797291396978:1` 记录到 `webglcontextlost`，+21.801 秒记录到 `webglcontextrestored`。探针自身时钟上的丢失至恢复是 276 ms。本用例只有一次跨文档导航，故可确认这次是当前 Atlas 页的同一画布。它的 PMTiles 有 52 条 206 响应，未见与第 52 条相同的未完成初始请求。按钮动作随后完成，原 `afterEach` 控制台和页面错误断言失败。
+
+**复跑第 55 条旧 `/tickets` 与第 59 条阪急线标。** 第 54 条失败后更换了 Playwright worker。第 55 条在 worker 1 通过（6.918 秒），普通运价选中态断言 43 ms，Route Worker 从模块主体到首次 `ready` 约 180 ms。第 59 条也在 worker 1 通过（7.832 秒）。其第一次导航 5.576 秒，阪急文档标识为 `1797291448350`，旧地图已 `load`，切走时观察到 `pagehide` 且 `persisted=false`，没有观察到这个旧文档的 React 清理或 `map.remove`。新干线文档标识为 `1797291454973`。相对第二次导航起点，新页约 +0.430 秒开始构造地图，+0.444 秒发起 Worker 脚本请求并在 3.1 ms 后收到 304，+0.522 秒记录到 Worker 模块主体、首次 `init` 和动态导入开始，+0.669 秒收到 Worker 的首次回复日志，+0.812 秒记录到新地图 `load`。两页的画布 ID 不同，本次均未观察到画布丢失或恢复。worker 更换后的通过样本可用于时序对照。
+
+本次确认了同一页 Atlas 画布丢失、着色器异常和恢复的顺序。第 52 条 Range 等待和第 54 条 WebGL 丢失的直接表现不同。之前第 59 条新干线页出现的 WebGL 日志和 Worker 取数间隔，以及两次历史 Route 超时，仍缺乏带身份的复现，不能确认它们同源，也不能把这次第 54 条归到旧页的卸载过程。
+
+### 证据与待裁定方案
+
+- 中断轮日志为 `%TEMP%\senkiro-w5-s2-webkit-probed.log`，失败 trace 为 `%TEMP%\senkiro-w5-s2-webkit-probed\p35v2-layout-Atlas-full-th-6c048-d-Back-returns-cross-render-webkit\trace.zip`。
+- 完整复跑日志及 JSON 为 `%TEMP%\senkiro-w5-s2-webkit-probed-replay.log`、`%TEMP%\senkiro-w5-s2-webkit-probed-replay.json`，第 54 条失败 trace 为 `%TEMP%\senkiro-w5-s2-webkit-probed-replay\p35v2-layout-narrow-screen-ef494--and-brings-them-back-cross-webkit\trace.zip`。同层各用例目录保留完整通过样本。
+- 探针构建日志为 `%TEMP%\senkiro-w5-s2-webkit-probed-build.log`，净版构建日志为 `%TEMP%\senkiro-w5-s2-webkit-probed-replay-clean-build.log`。
+
+**最小修复方案，待总控裁定。** 已安装的 MapLibre 5.24.1 在 `src/webgl/program.ts` 创建 shader 后检查 `isContextLost()`，之后的片元着色器编译失败分支直接抛错。先验证丢失发生在创建检查和编译结果之间的情形。若复现，只在片元着色器的编译失败分支复查实测的 `isContextLost()`，丢失时走现有 `failedToCreate` 与上下文恢复流程。非丢失的 shader 编译错误和浏览器 `WebGL: context lost.` 原日志均继续报告。若需要本仓持久化该依赖补丁，追加写区为 `pnpm-workspace.yaml`、`pnpm-lock.yaml` 和一份 MapLibre 5.24.1 的 pnpm patch，回归测试沿用本单已拥有的新 E2E 文件。该修复只处理伴随的未捕获异常，原生上下文丢失和 Route 超时仍需独立诊断。见 [pnpm 补丁登记方式](https://pnpm.io/cli/patch)。
+
+对第 52 条，先在现有预览流程比对两路 Range 的请求抵达和响应 `finish/close`。若需增加观测，最小临时写区是 `apps/web/vite.config.ts`，适用于 `/tiles/` 和 `/assets/` 两条路径。收到服务端证据再定位 Vite 或浏览器端，当前证据不足以裁定改动服务逻辑。
+
+状态维持 `BLOCKED`。两处探针均已撤除且未提交，未改票夹或应用行为。Turbo 未执行，main 检出和共享缓存未操作。诊断轮不计入验收，最终候选两轮四配置尚未开始。
