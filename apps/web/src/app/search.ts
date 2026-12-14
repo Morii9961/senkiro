@@ -108,19 +108,43 @@ export type SearchPatch = { [K in keyof WebSearchParams]?: WebSearchParams[K] | 
 
 export function applySearchPatch(prev: WebSearchParams, patch: SearchPatch): WebSearchParams {
   const next: SearchPatch = { ...prev, ...patch };
-  if (!('pane' in patch)) {
-    if (patch.module !== undefined && patch.module !== prev.module) {
-      // Like the dock's module links, another module opens in its own default pane.
-      next.pane = undefined;
-    } else if (prev.module === 'journey' && 'view' in patch && patch.view !== prev.view) {
-      // Between Journey views the user stays in the pane they are in, so a tab change does
-      // not mount or unmount the map. Arriving at the footprint big map opens it full (D5).
-      const kept = paneOf(prev);
-      const target = paneOf(parseWebSearch({ ...next, pane: undefined }));
-      next.pane = patch.view === 'footprint' || kept === target ? undefined : kept;
-    }
+  if ('pane' in patch) {
+    return parseWebSearch(next);
   }
-  return parseWebSearch(next);
+  if (patch.module !== undefined && patch.module !== prev.module) {
+    // Like the dock's module links, another module opens in its own default pane.
+    next.pane = undefined;
+  }
+  return keepJourneyPane(prev, parseWebSearch(next));
+}
+
+/**
+ * Between Journey views the user stays in the pane they are in, so changing views does not
+ * mount or unmount the map: from a full page the next view is a full page too, from the
+ * column the next view stays in the column. Arriving at the footprint big map opens it full
+ * (D5). Applies only when the navigation left `pane` as it was; a pane chosen on purpose
+ * (the pane switch) is kept.
+ *
+ * Every navigation runs through this (a search middleware on the root route), not only the
+ * Journey tabs: the footprint's own section links (P3.5-W4-S5) build their search without
+ * it. Leaving the footprint for the museum there used to land in the column, so the shell
+ * mounted the map and the column in the same frame as the footprint map left, and WebKit
+ * reported a ResizeObserver loop (P3.5-W4-S1 R1).
+ */
+export function keepJourneyPane(prev: WebSearchParams, next: WebSearchParams): WebSearchParams {
+  if (
+    prev.module !== 'journey' ||
+    next.module !== 'journey' ||
+    next.view === prev.view ||
+    next.pane !== prev.pane
+  ) {
+    return next;
+  }
+  const kept = paneOf(prev);
+  const { pane: _unchanged, ...withoutPane } = next;
+  const target = paneOf(withoutPane);
+  const pane = next.view === 'footprint' || kept === target ? undefined : kept;
+  return pane === next.pane ? next : parseWebSearch({ ...next, pane });
 }
 
 /**

@@ -149,6 +149,17 @@ test.describe('every module: half beside the map, full as a page (1440×900)', (
     await expectPane(page, 'full', 'page');
     expect(paneParam(page)).toBeNull();
 
+    // The footprint's own section links follow the same rule (R1): leaving the big map for
+    // the museum stays a full page instead of mounting the map and the column at once.
+    await page.locator('[data-footprint-section="museum"]').click();
+    await expect.poll(() => new URL(page.url()).searchParams.get('view')).toBe('museum');
+    await expectPane(page, 'full', 'page');
+    expect(paneParam(page)).toBe('full');
+    await expect(page.locator('[data-map-mount]')).toHaveCount(0);
+    await page.locator('[data-journey-tab="footprint"]').click();
+    await expectPane(page, 'full', 'page');
+    expect(paneParam(page)).toBeNull();
+
     await page.locator('[data-pane-toggle="half"]').click();
     await expectPane(page, 'half', 'map');
     expect(paneParam(page)).toBe('half');

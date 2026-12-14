@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import {
   applySearchPatch,
   isFullPage,
+  keepJourneyPane,
   paneOf,
   parseSearchString,
   parseWebSearch,
@@ -117,5 +118,29 @@ describe('pane (P3.5-W4-S1)', () => {
     expect(paneOf(intoFootprint)).toBe('full');
     const footprintHalf = url('?module=journey&view=footprint&pane=half');
     expect(paneOf(applySearchPatch(footprintHalf, { view: 'museum' }))).toBe('half');
+  });
+
+  it('applies the same rule to any navigation that leaves the pane alone (R1)', () => {
+    // The footprint's own section links build `{ ...prev, view }` (P3.5-W4-S5).
+    const footprint = url('?module=journey&view=footprint');
+    const museum = keepJourneyPane(footprint, parseWebSearch({ ...footprint, view: 'museum' }));
+    expect(museum.pane).toBe('full');
+    expect(isFullPage(museum)).toBe(true);
+    const log = keepJourneyPane(footprint, parseWebSearch({ ...footprint, view: undefined }));
+    expect(paneOf(log)).toBe('full');
+    // A pane chosen on purpose, another module and an unchanged view pass through as built.
+    const chosen = parseWebSearch({ ...footprint, view: 'museum', pane: 'half' });
+    expect(keepJourneyPane(footprint, chosen)).toBe(chosen);
+    const route = parseWebSearch({ ...footprint, module: 'route', view: undefined });
+    expect(keepJourneyPane(footprint, route)).toBe(route);
+    const same = parseWebSearch({ ...footprint, line: undefined });
+    expect(keepJourneyPane(footprint, same)).toBe(same);
+    // From the column the next view stays in the column; the footprint still opens full.
+    const column = url('?module=journey&view=museum');
+    expect(keepJourneyPane(column, parseWebSearch({ ...column, view: 'vehicles' })).pane).toBe(
+      undefined,
+    );
+    const toFootprint = keepJourneyPane(column, parseWebSearch({ ...column, view: 'footprint' }));
+    expect(paneOf(toFootprint)).toBe('full');
   });
 });
