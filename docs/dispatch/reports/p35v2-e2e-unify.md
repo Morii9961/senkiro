@@ -3,7 +3,7 @@
 - **Status**: `BLOCKED`
 - **Branch**: `feat/p35v2-e2e-unify`
 - **Base Commit**: `a6c7867a3291bafbfdd9fa66bc1d4124e3b4b2af`
-- **Head Commit**: `dbee858fdaff6b2791b5428199896b83e2650863`（候选代码，报告另行提交）
+- **Head Commit**: `5ffc0617bf58f892dbc08568c0c9e1886f9172bd`（本次候选代码，报告另行提交）
 - **Worktree**: `E:\Workteree\SENKIRO\p35v2-e2e-unify`
 - **Model Used**: `Codex Sol`（Morii 确认窗口标识，会话侧显示基于 GPT-6 的 Codex）
 
@@ -80,3 +80,51 @@ PowerShell 使用 `SENKIRO_E2E_PORT`。下表的 `PW` 为 `pnpm --filter @senkir
 - 无接口或依赖变更。提交范围内无密钥、`.env`、`data/raw/` 或新的数据事实。保留纪念票防误用行为。
 - 待验收为最终候选的两轮完整四项目 E2E。未执行真实手机、线上网络、其他 GPU 冷加载或按需票面截图。
 - 恢复后先用 `--project=webkit --trace=retain-on-failure` 按原 WebKit 用例顺序保留 Route 偶发证据，记录导航、模块加载和断言耗时。若需改写区外的应用或共享测试代码，先由总控裁定。修复后继续执行两轮完整四配置验收。若需重跑根目录命令，先把 Turbo 缓存定向到任务工作树或临时目录并验证生效。
+
+## 5. 续做批复执行记录（2026-12-14）
+
+续做前在指定任务工作树实读总控批复，分支为 `feat/p35v2-e2e-unify`，HEAD 为 `e6631c92102102e7958983aaa4c5d8ea5987978a`，工作树干净，生产 `dist/index.html` 存在。续做代码提交为 `5ffc0617bf58f892dbc08568c0c9e1886f9172bd`，只改 Playwright 配置和票券 spec。原候选及此前首跑、中断、复跑记录保留如上。
+
+### WebKit 原序诊断
+
+复用原生产构建和原配置，在 PowerShell 确认空闲端口 27664，设置 `SENKIRO_E2E_PORT` 后执行 `PW --project=webkit --trace=retain-on-failure '--reporter=list,json' "--output=$taskOutput"`。退出 `1`，收集 68、通过 67、跳过 0、失败 1，墙钟 18.1 分钟。第 55 条旧 `/tickets` 通过，第 59 条阪急线标失败，之后的用例由新 worker 继续并全部通过。
+
+按 WebKit 项目内序号对照各轮。表中秒数为 JSON 记录的测试耗时之和或单测耗时，包含 Playwright 对该测试记录的阶段。
+
+| 轮次 | 第 1–41 条 | 第 42–54 条布局 | 第 55 条旧地址 | 第 59 条阪急线标 |
+| --- | ---: | ---: | --- | --- |
+| 首次四配置 | 383.9 s | 106.0 s，单项 7.1–9.6 s | 7.8 s 通过 | 50.9 s 失败，worker 3，Route 结果等待超时 |
+| 之前恢复后的四配置 | 395.0 s | 121.1 s，单项 7.5–16.9 s | 95.0 s 失败，worker 3，90 s 整项超时 | 9.8 s 通过，worker 4 |
+| 本次 WebKit 原序 | 638.3 s | 206.0 s，单项 10.7–20.8 s | 11.3 s 通过，worker 0 | 30.4 s 失败，worker 0，前 58 条共 891.2 s |
+
+第 59 条失败 trace 的时间以第二次导航起点为零。首次阪急导航 8.696 s，Route 结果等待 2.319 s。第二次新干线导航 0.105 s，结果等待 17.608 s。新文档的 RoutePage 模块约在 +0.192 s 开始请求，HTTP 200 耗时 1.3 ms。Route Worker 脚本约在 +0.663 s 开始请求，HTTP 304 耗时 4.4 ms。约 +15.909 s 出现 `WebGL: context lost.` 控制台错误，约 +15.912 s 才发起 Worker 的区域图和路线数据请求，两个请求均在约 11 ms 内响应。阪急文档在切换前的快照已显示底图就绪。第二个文档先显示底图加载，随后显示就绪。两段业务断言本次均执行到末尾，`afterEach` 的控制台错误断言失败。trace 的浏览器日志没有画布来源信息。
+
+这次捕获了同一长序列位置上的 WebGL 丢失和并行加载停顿，仍无法证明两次历史超时与本次失败同源。Windows 导航相关的类似 WebKit 报告有先例，本次 trace 也不足以确认同一引擎缺陷。见 [WebKit #300457](https://bugs.webkit.org/show_bug.cgi?id=300457)。
+
+- 日志及 JSON：`%TEMP%\senkiro-w5-s2-webkit-sequence.log`、`%TEMP%\senkiro-w5-s2-webkit-sequence.json`。
+- 失败 trace：`%TEMP%\senkiro-w5-s2-webkit-sequence\p35v2-symbols-wire-Route-C-ab4e2-ip-for-the-Shinkansen-cross-webkit\trace.zip`。
+- 页面和断言快照位于同目录 `error-context.md`。
+
+### 按当前上下文验证票夹
+
+移除项目级 `@opfs` 排除，三条原覆盖进入 WebKit。用现有 `[data-journey-mode]` 读取活动页面的存储模式，恢复票券用例读取恢复目标页面。只有实际浏览器为 WebKit 且属性明确为 `memory-fallback` 时，才单列跳过跨刷新步骤并在 JSON 标出原因。同一页面内仍重新打开收藏册，检查同样的票面属性，再执行导出或恢复预览验证。OPFS 和其他模式保留原 reload 与断言，未知模式不会跳过。原有超时、重试与顺序均保留。
+
+| 命令或阶段 | 退出码和证据 |
+| --- | --- |
+| `pnpm exec biome check --error-on-warnings apps/web/playwright.config.ts apps/web/tests/e2e/p35v2-tickets.spec.ts` | 首跑 1，只有两处折行格式差异。运行 `pnpm exec biome format --write apps/web/tests/e2e/p35v2-tickets.spec.ts` 后复跑退出 0 |
+| `git diff --check` | 0 |
+| `PW p35v2-tickets.spec.ts --trace=retain-on-failure '--reporter=list,json' "--output=$taskOutput"`，端口 27665 | 0，13 通过、2 跳过、0 失败，3.3 分钟。JSON 为 `%TEMP%\senkiro-w5-s2-tickets-capability.json` |
+| `PW --list --reporter=json` | 0，最终候选四项目 298 条。Chromium 127、软件渲染 29、Firefox 71、WebKit 71 |
+
+| 票券定点项目 | 收集 | 通过 | 跳过用例与原因 | 失败 |
+| --- | ---: | ---: | --- | ---: |
+| chromium | 6 | 4 | 2，未启用按需票面截图 | 0 |
+| chromium-software | 1 | 1 | 0 | 0 |
+| firefox | 4 | 4 | 0 | 0 |
+| webkit | 4 | 4 | 0。三条跨刷新步骤按实测内存回退单列跳过，其余步骤通过 | 0 |
+
+### 尚待总控裁定
+
+本次只运行浏览器诊断与定点验证，未运行 Turbo 或清理任何共享缓存。历史 `pnpm check`、`pnpm test`、`pnpm build` 退出 0 的记录仍属前一候选。若继续到根目录验收，需先以隔离路径只读预演核实 Turbo 缓存，再运行根命令。
+
+原序 WebKit 仍失败，最终候选的两轮四配置验收未启动，状态为 `BLOCKED`。没有对应用代码或共享辅助文件写入。本次最小追加请求仅供诊断，为 `apps/web/src/features/atlas/AtlasMapView.tsx` 与 `apps/web/src/workers/route.worker.ts`。前者标记各文档画布的创建、释放与上下文丢失，后者标记 Worker 开始处理初始化、数据导入与发出 ready 的时间，区分浏览器调度、画布切换和 Route 启动停顿。需要批准后执行，诊断文件范围外的修复仍须先报。真实设备、线上网络、其他 GPU 冷加载及按需票面截图未测。
