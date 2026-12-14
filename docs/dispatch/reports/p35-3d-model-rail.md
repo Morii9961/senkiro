@@ -5,29 +5,17 @@
 - **Branch**: `feat/p35-3d-model-rail`
 - **Target Integration Branch**: `integration/phase-3.5-3d`
 - **Worktree**: `E:\Workteree\SENKIRO\p35-3d-model-rail`
-- **Base Commit**: `f0c486f1212c30857fd87af9c5f26aa79e5d87ed`
-- **Code Head Commit (pre-report)**: `c0a3aa088d1086b6215881123484c082fc494927`
+- **Base Commit (Initial M1-M3)**: `f0c486f1212c30857fd87af9c5f26aa79e5d87ed`
+- **Sync Base Commit (W1-S4 R1 Follow-up)**: `71dd332fd946548896799e8396e972f709b906c8`（fast-forward 同步 `integration/phase-3.5-3d`，无多余 merge commit 与共同作者行）
 - **Model Used**: `Gemini 4 Neon`
 
 ## 1. Owned Paths Check
 
-- Modified/created files stay strictly inside `ownedPaths`: `YES`
+- Modified/created files stay strictly inside `ownedPaths` (and R1 follow-up narrow scope `packages/rail-3d-assets/src/station/**`, `tests/procedural-rail.test.ts`, `docs/dispatch/reports/p35-3d-model-rail.md`): `YES`
 - Untouched forbidden paths verified (`city/**`, `shaders/**`, `blender-src/**`, `assets/glb/**`, `src/manifests/**`, `package.json`, root `pnpm-lock.yaml`, `@senkiro/station-3d`, `E:\SENKIRO`, `E:\SENKIRO\worktrees\integration-phase-3.5`): `YES`
-- Output of `git diff --name-only f0c486f1212c30857fd87af9c5f26aa79e5d87ed...HEAD` (including this report):
+- Output of `git diff --name-only 71dd332fd946548896799e8396e972f709b906c8...HEAD` (W1-S4 R1 follow-up):
   - `docs/dispatch/reports/p35-3d-model-rail.md`
-  - `packages/rail-3d-assets/src/index.ts`（仅按 Biome 字母序追加 `./rail/index.ts` 与 `./station/index.ts` 导出）
-  - `packages/rail-3d-assets/src/rail/batch.ts`
-  - `packages/rail-3d-assets/src/rail/corridor-assembler.ts`
-  - `packages/rail-3d-assets/src/rail/frames.ts`
-  - `packages/rail-3d-assets/src/rail/index.ts`
-  - `packages/rail-3d-assets/src/rail/sweep.ts`
-  - `packages/rail-3d-assets/src/rail/track-builder.ts`
-  - `packages/rail-3d-assets/src/rail/types.ts`
   - `packages/rail-3d-assets/src/station/hero-assembler.ts`
-  - `packages/rail-3d-assets/src/station/index.ts`
-  - `packages/rail-3d-assets/src/station/platform-builder.ts`
-  - `packages/rail-3d-assets/src/station/sign-texture.ts`
-  - `packages/rail-3d-assets/src/station/types.ts`
   - `packages/rail-3d-assets/tests/procedural-rail.test.ts`
 
 ## 2. Milestones Completed
@@ -45,34 +33,41 @@
 - [x] **M3 · 材质分桶合批、W2-S3 适配器对接与全量单测**（Commit `01417403f13a1a2906ff44035a17168971308f09`）
   - 实现 `batchRailGeometry`：自动保留 `InstancedMesh`（合并跨块同构实例池）与多材质网格；兼容不透明纯色油漆槽自动烘焙顶点色合批为 `mat_rail_batched_paint`；完整保留包围盒、三角形数与去色调映射站牌材质。
   - 实现一体化走廊装配器 `buildProceduralRailCorridorAssembly` 与零摩擦对接 `W2-S3` `ProceduralRailAdapter` 契约的 `createProceduralRailWorldAdapter()`（`sourceKind: 'procedural_real'`，含雨棚灯带与桥下道路灯斑光源列表）。
-  - 新增 `packages/rail-3d-assets/tests/procedural-rail.test.ts`（11 项综合单测），验证 `mat_rail_*` 前缀、1,067 mm 轨距、5.18 m 接触线、跨块端环无缝与 UV 单调性、无负缩放刚体矩阵、三档站台预算、屏蔽门硬闸控、站牌去色调映射可读性、柱牌无遮挡、合批前后包围盒一致性与 Draw Call 缩减比例。
+  - 新增 `packages/rail-3d-assets/tests/procedural-rail.test.ts`（12 项综合单测），验证 `mat_rail_*` 前缀、1,067 mm 轨距、5.18 m 接触线、跨块端环无缝与 UV 单调性、无负缩放刚体矩阵、三档站台预算、屏蔽门硬闸控、站牌去色调映射可读性、柱牌无遮挡、邻牌防重叠、合批前后包围盒一致性与 Draw Call 缩减比例。
+- [x] **W1-S4 R1 轻适配（基于 `integration/phase-3.5-3d@71dd332`）**
+  - 在 `packages/rail-3d-assets/src/station/hero-assembler.ts` 中扩充 `StationHeroAssetKey` 支持 `column`、`columnJy16`、`stationSignJy16` 与 `trackSignJy16`。
+  - 新大久保 `JY16` 2 番线优先挂载 `stationSignJy16`（`station-sign-jy16.glb`）与 `trackSignJy16`（`track-sign-jy16.glb`），并在隔跨雨棚立柱挂载 `columnJy16`（`column-jy16.glb`，共 `14` 处）；新宿 `JY17` 14 番线保留 `stationSign` / `trackSign` / `wayfinding` 并在隔跨雨棚立柱挂载 `column`（`column.glb`，共 `15` 处）。
+  - 所有立柱挂件精确复用对应 `canopy` 单元的站台面 `Y = 0` 刚体矩阵（`det === +1`，零负缩放，自动避让楼梯开口）；所有吊牌统一挂于相邻两根雨棚立柱正中跨间（`+3.0 m` 纵偏、`Z = +2.3 m` 轨侧吊梁），保证立柱与柱身挂件不遮挡吊牌，并在 `verifyStationSignClearance` 中新增吊牌两两 3D AABB 防重叠及最小净距校验，覆盖 R1 带挂钟 ATOS 局部 `X ∈ [-1.7375, +1.105] m` 非对称包络。
+  - 新宿 14 番线与新大久保 2 番线屏蔽门继续强制保持 `0` 扇；站台与桥下光源总数维持 `20` 个（与 `W2-S3` `stage2-real-assembly.test.ts` 零冲突）。
 
-## 3. Corridor Mesh, Seam & Draw Call Statistics (Real Measured Run)
+## 3. Corridor Mesh, Seam & Draw Call Statistics (Real Measured Run, W1-S4 R1 Adapted)
 
 测试走廊：新大久保 `JY16`（含 `CP-02` 北延 `240 m` 起步缓冲，移位 `189.90 m`）→ 新宿 `JY17` 14 番线，总弧长 `1,428.14 m`（6 个 `256 m` 连续分块，扫掠步长 `2.0 m`）。
 
 | 子系统 | 合批前 Draw Calls | 合批后 Draw Calls | Draw Call 缩减率 | 三角形数 | `InstancedMesh` 数 | 静态合批网格数 | 包围盒最大误差 (m) | CPU 缓冲 (Bytes) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | **轨床 / 高架 / 接触网 / 桥段 / 并行背景股道** | `117` | **`14`** | **`88.03%`** | `185,546` | `9` | `5`（顶点色桶） | `0.000000` | `4,985,996` |
-| **新大久保 `JY16` 2 番线站台（Tier 2）** | `14` | **`10`** | `28.57%` | `5,956` | `6` | `4`（顶点色桶） | `0.000000` | `267,936` |
-| **新宿 `JY17` 14 番线站外片段（Tier 3）** | `18` | **`12`** | `33.33%` | `7,076` | `8` | `4`（顶点色桶） | `0.000000` | `318,096` |
-| **全走廊合计** | **`149`** | **`36`** | **`75.84%`** | **`198,578`** | **`23`** | **`13`** | **`0.000000`** | **`5,572,028`** (`5.31 MiB`) |
+| **新大久保 `JY16` 2 番线站台（Tier 2）** | `15` | **`11`** | `26.67%` | `6,124` | `7` | `4`（顶点色桶） | `0.000000` | `269,672` |
+| **新宿 `JY17` 14 番线站外片段（Tier 3）** | `19` | **`13`** | `31.58%` | `7,256` | `9` | `4`（顶点色桶） | `0.000000` | `319,896` |
+| **全走廊合计** | **`151`** | **`38`** | **`74.83%`** | **`198,926`** | **`25`** | **`13`** | **`0.000000`** | **`5,575,564`** (`5.32 MiB`) |
 
 - **跨块接缝与 UV 连续性**：6 个 256 m 块（5 处跨块边界，覆盖双钢轨、道床、5.18 m 接触线、承力索）实测最大端环位置误差 **`0.000000 m`**（门控 `≤ 0.02 m`）、最大 UV-V 跳变误差 **`0.000000`**。
-- **实例化明细**：
+- **实例化明细（含 W1-S4 R1 四件新增高精模块）**：
   - 轨道小件：混凝土轨枕 `2,381`、弹性扣件 `4,762`、接触网吊弦 `239`；
   - 沿轨 `W1-S4` 精模锚点：`portal` `29`、`oguard`（16 m 跨）`2`、`okubo`（12 m 跨）`3`、`pier`（埋深 `-8 m`）`10`、`signal` `1`、`stopMarker`（`surveyed: false`）`1`；
-  - 新大久保 `JY16` 精模锚点：`canopy` `32`、`stationSign` `3`、`trackSign` `2`、`bench` `3`、`stairGuard` `1`、**`platformDoor` `0`**；柱牌校验通过（`5` 块标牌，最小柱距 `3.486 m`，最小净空 `2.37 m`，0 问题）；
-  - 新宿 `JY17` 14 番线精模锚点：`canopy` `36`、`stationSign` `5`、`trackSign` `3`、`wayfinding` `2`、`bench` `3`、`information` `2`、`stairGuard` `2`、**`platformDoor` `0`**；柱牌校验通过（`10` 块标牌，最小柱距 `3.054 m`，最小净空 `2.37 m`，0 问题）；
+  - 新大久保 `JY16` 精模锚点：`canopy` `32`、**`columnJy16` `14`**、**`stationSignJy16` `3`**、**`trackSignJy16` `2`**、`bench` `3`、`stairGuard` `1`、**`platformDoor` `0`**；柱牌与邻牌校验通过（`5` 块标牌，最小柱距 `3.426 m`，最小净空 `2.373 m`，最小邻牌净距 `26.677 m`，0 问题）；
+  - 新宿 `JY17` 14 番线精模锚点：`canopy` `36`、**`column` `15`**、`stationSign` `5`、`trackSign` `3`、`wayfinding` `2`、`bench` `3`、`information` `2`、`stairGuard` `2`、**`platformDoor` `0`**；柱牌与邻牌校验通过（`10` 块标牌，最小柱距 `3.534 m`，最小净空 `2.373 m`，最小邻牌净距 `8.965 m`，0 问题）；
   - 导出灯斑光源（站台雨棚 + 桥下道路）：共 `20` 个（供 `W2-S3` 高度编码灯斑防串光）。
 
 ## 4. Verification Results (Real Runs Only)
 
-- Command: `pnpm install --frozen-lockfile` → Exit `0`, summary: `Scope: all 20 workspace projects; Lockfile is up to date; Done in 11s`
-- Command: `pnpm check` → Exit `0`, summary: `biome check --error-on-warnings . (Checked 821 files, 0 issues) && turbo run typecheck (19/19 packages successful)`
-- Command: `pnpm --filter @senkiro/rail-3d-assets test` → Exit `0`, summary: `4 test files passed (corridor-hero-glb: 17, e235-glb: 9, procedural-rail: 11, procedural-city: 14), 51 tests passed`
-- Command: `pnpm build` → Exit `0`, summary: `turbo run build (19/19 packages successful, including @senkiro/rail-3d-assets and @senkiro/rail-3d-scene)`
-- Unrun checks: None within W2-S1 scope (Playwright visual K0–K5 / FPS regression belongs to downstream W2-S3 / W3-S2).
+- Command: `git merge integration/phase-3.5-3d --no-edit` → Exit `0`, summary: `Fast-forward 8e3c75e..71dd332 (no merge commit)`
+- Command: `pnpm install --frozen-lockfile` → Exit `0`, summary: `Scope: all 20 workspace projects; Lockfile is up to date; Done in 3.9s`
+- Command: `pnpm check` → Exit `0`, summary: `biome check --error-on-warnings . (Checked 845 files, 0 issues) && turbo run typecheck (19/19 packages successful)`
+- Command: `pnpm --filter @senkiro/rail-3d-assets test` → Exit `0`, summary: `4 test files passed (corridor-hero-glb: 22, e235-glb: 9, procedural-rail: 12, procedural-city: 14), 57 tests passed`
+- Command: `pnpm --filter @senkiro/rail-3d-scene test` → Exit `0`, summary: `4 test files passed, 18 tests passed (including Stage 2 real corridor assembly)`
+- Command: `pnpm build` → Exit `0`, summary: `turbo run build (19/19 packages successful, including @senkiro/rail-3d-assets, @senkiro/rail-3d-scene, and @senkiro/web)`
+- Unrun checks: None within W2-S1 scope (Playwright visual K0–K5 / FPS regression belongs to downstream W3-S2).
 
 ## 5. Contract Requests
 

@@ -32,6 +32,7 @@ import {
   sampleTrackFramesRange,
   sweepProfileAlongFrames,
   verifyGeometryFinite,
+  verifyStationSignClearance,
   YAMANOTE_SIGN_GREEN_HEX,
 } from '../src/index.ts';
 
@@ -252,6 +253,7 @@ describe('M2 three-tier procedural stations, Astra hero assembly, sign legibilit
     expect(shinOkubo.signClearance.passed).toBe(true);
     expect(shinOkubo.signClearance.minHeadroomM).toBeGreaterThan(2.3);
     expect(shinOkubo.signClearance.minPillarClearanceM).toBeGreaterThanOrEqual(1.2);
+    expect(shinOkubo.signClearance.minAdjacentSignGapM).toBeGreaterThanOrEqual(0.5);
 
     // Tier 3 Shinjuku JY17 (Track 14, east/left side, +Z faces west track, with occlusion shell)
     const shinjukuSpec = createShinjukuTrack14PlatformSpec(track.lengthM, stops.arrival, arcShiftM);
@@ -260,7 +262,46 @@ describe('M2 three-tier procedural stations, Astra hero assembly, sign legibilit
     expect(shinjuku.signClearance.passed).toBe(true);
     expect(shinjuku.signClearance.checkedSignCount).toBeGreaterThanOrEqual(6);
     expect(shinjuku.signClearance.minPillarClearanceM).toBeGreaterThanOrEqual(1.2);
+    expect(shinjuku.signClearance.minAdjacentSignGapM).toBeGreaterThanOrEqual(0.5);
     expect(shinjuku.canopyLamps.length).toBeGreaterThan(0);
+
+    // Verify W1-S4 R1 dedicated station variants & column fittings:
+    // - Shin-Okubo JY16 uses stationSignJy16, trackSignJy16, columnJy16 (never Shinjuku variants)
+    // - Shinjuku JY17 uses stationSign, trackSign, column (never JY16 variants)
+    const okuboKeys = new Set(shinOkubo.heroPlacements.map((p) => p.assetKey));
+    expect(okuboKeys.has('stationSignJy16')).toBe(true);
+    expect(okuboKeys.has('trackSignJy16')).toBe(true);
+    expect(okuboKeys.has('columnJy16')).toBe(true);
+    expect(okuboKeys.has('stationSign')).toBe(false);
+    expect(okuboKeys.has('trackSign')).toBe(false);
+    expect(okuboKeys.has('column')).toBe(false);
+
+    const shinjukuKeys = new Set(shinjuku.heroPlacements.map((p) => p.assetKey));
+    expect(shinjukuKeys.has('stationSign')).toBe(true);
+    expect(shinjukuKeys.has('trackSign')).toBe(true);
+    expect(shinjukuKeys.has('column')).toBe(true);
+    expect(shinjukuKeys.has('stationSignJy16')).toBe(false);
+    expect(shinjukuKeys.has('trackSignJy16')).toBe(false);
+    expect(shinjukuKeys.has('columnJy16')).toBe(false);
+
+    // Every mounted column/columnJy16 shares exact platform-level Y=0 origin with a canopy column
+    const colPos = new THREE.Vector3();
+    const canPos = new THREE.Vector3();
+    for (const assembled of [shinOkubo, shinjuku]) {
+      const canopies = assembled.heroPlacements.filter((p) => p.assetKey === 'canopy');
+      const columns = assembled.heroPlacements.filter(
+        (p) => p.assetKey === 'column' || p.assetKey === 'columnJy16',
+      );
+      expect(columns.length).toBeGreaterThanOrEqual(10);
+      for (const col of columns) {
+        colPos.setFromMatrixPosition(col.matrix);
+        const matched = canopies.some((can) => {
+          canPos.setFromMatrixPosition(can.matrix);
+          return colPos.distanceTo(canPos) < 1e-5;
+        });
+        expect(matched).toBe(true);
+      }
+    }
 
     // Verify all hero placement matrices have determinant +1 (no negative scale!) and track-facing +Z
     const testOrigin = new THREE.Vector3();
@@ -410,6 +451,54 @@ describe('M2 three-tier procedural stations, Astra hero assembly, sign legibilit
 
     shinjuku.dispose();
     materials.dispose();
+  });
+
+  it('detects overlap between asymmetric clocked ATOS trackSignJy16 (-1.7375..+1.105 m) and neighboring signs', () => {
+    const asset = corridorHeroAssets.trackSignJy16;
+    expect(asset.boundingBoxM.min[0]).toBeCloseTo(-1.7375, 4);
+    expect(asset.boundingBoxM.max[0]).toBeCloseTo(1.105, 4);
+
+    const makeBox = (offsetX: number) =>
+      new THREE.Box3(
+        new THREE.Vector3(
+          asset.boundingBoxM.min[0] + offsetX,
+          3.42 + asset.boundingBoxM.min[1],
+          2.3 + asset.boundingBoxM.min[2],
+        ),
+        new THREE.Vector3(
+          asset.boundingBoxM.max[0] + offsetX,
+          3.42 + asset.boundingBoxM.max[1],
+          2.3 + asset.boundingBoxM.max[2],
+        ),
+      );
+
+    // Placed only 2.0 m apart along X -> asymmetric clock (-1.7375) overlaps neighbor (+1.105)
+    const overlapping = verifyStationSignClearance(
+      [
+        {
+          assetKey: 'trackSignJy16',
+          assetId: asset.id,
+          glbPath: asset.glbPath,
+          arcSM: 100,
+          matrix: new THREE.Matrix4().makeTranslation(0, 3.42, 2.3),
+          worldBounds: makeBox(0),
+          label: 'atos_a',
+        },
+        {
+          assetKey: 'trackSignJy16',
+          assetId: asset.id,
+          glbPath: asset.glbPath,
+          arcSM: 102,
+          matrix: new THREE.Matrix4().makeTranslation(2.0, 3.42, 2.3),
+          worldBounds: makeBox(2.0),
+          label: 'atos_b',
+        },
+      ],
+      1.1,
+      [],
+    );
+    expect(overlapping.passed).toBe(false);
+    expect(overlapping.issues.some((i) => i.reason === 'sign_overlap')).toBe(true);
   });
 });
 
