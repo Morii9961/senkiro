@@ -44,3 +44,7 @@
 署名：每笔提交正文后空一行，只加 Co-authored-by: Codex <267193182+codex@users.noreply.github.com>，不加其他执行者的行。提交后用 git log -1 --format=%(trailers) 核对。报告 Model Used 写实际看到的模型标识。
 完成后提交 docs/dispatch/reports/p35v2-e2e-unify.md，回交 READY_FOR_MERGE、完整 HEAD、命令及退出码、已测与未测。合并和推送由总控负责。
 ```
+
+## 开工补充（总控 2026-12-14）
+
+W5-S1（`bbb1ee5`）、W5-S3（`cee6b14`）已合入。开工时先 `git merge origin/integration/phase-3.5` 再安装依赖。第 1 条跨浏览器覆盖的范围扩大为 `p35v2-{atlas,entry,route,tickets,vehicles,symbols-wire,layout,footprint}.spec.ts`，这八份都可以加 `@cross` / `@render` 标签和必要的等待，不改它们要验证的行为。Morii 转贴的启动词已含这一补充。
