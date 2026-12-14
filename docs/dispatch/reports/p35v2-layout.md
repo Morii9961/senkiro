@@ -3,8 +3,66 @@
 - **Status**: `READY_FOR_MERGE`
 - **Branch**: `feat/p35v2-layout`
 - **Base Commit**: `98f41c2`（重做开工时的 `origin/integration/phase-3.5`）
-- **Head Commit**: `092a0b6`（最后一笔代码提交）。报告提交后，分支 HEAD 就是报告提交，完整 SHA 见回执。
+- **Head Commit**: R1 最后一笔代码提交 `6c4e7ce`（第一轮回交时为 `092a0b6`）。报告提交后，分支 HEAD 就是报告提交，完整 SHA 见回执。
 - **Model Used**: `Claude Opus 5.5`（`claude-opus-5-5`），与派单一致
+
+## R1 退回：WebKit ResizeObserver 回归（2026-12-14）
+
+### 现象与复现
+
+- 总控退回：WebKit `exit-gate-3.spec.ts:92`（mobile Atlas entry → reverse segment → save and collect）报 `pageerror: ResizeObserver loop completed with undelivered notifications.`。总控的 A/B 结果：合 W4-S1 之前 10/10 通过，合 W4-S1 之后重复跑失败率三到六成。
+- 先 `git fetch`，再 `git merge --ff-only origin/integration/phase-3.5`。本分支已在集成线中，所以是快进到 `a5a89b9`。然后执行 `pnpm install --frozen-lockfile`（退出码 0）和 `pnpm build`（退出码 0）。
+- **首跑复现**（合并后、修复前）：`SENKIRO_E2E_PORT=27452 pnpm exec playwright test tests/e2e/exit-gate-3.spec.ts:92 --project=webkit --repeat-each=10` → 退出码 1，**10 次全部失败**，每次都是 `errors=1`，错误都是上面那条。
+
+### 根因
+
+- 写了一个临时的追踪用例（命名为 `zz-debug-exit-gate-3.spec.ts`，用后已删除，没有提交）。它按同样的步骤操作，同时记录壳层的 `data-pane` / `data-layout` 和每一次 ResizeObserver 回调。结果如下：
+  - 打开足迹：`pane=full layout=page`，地图未挂载。
+  - 记录、确认、回到足迹：始终是整页。
+  - **在足迹页点「纪念票收藏册」**：变成 `pane=half layout=map view=museum`。在同一帧里，CommandDock 的观察回调（高度 178→170）先触发，足迹地图的观察回调（容器 0×0，正在卸载）接着触发，随后 WebKit 报出这条错误。
+- 这次点的不是 Journey 模块的页签，而是 **W4-S5 足迹全屏自带的分区链接**（`features/atlas/journey/FootprintAtlas.tsx`，用 `parseWebSearch({ ...prev, view })` 生成 search）。这条路径没有经过本单「Journey 内切换页签保留当前窗格」的规则（`applySearchPatch`）。足迹的全屏是默认值，URL 里没有写 `pane`，所以跳到纪念票后回到纪念票的默认值，也就是半屏。结果是壳层在同一帧里同时挂上主地图和栏、卸下足迹地图，WebKit 报出 ResizeObserver 循环。
+- 对照实验：在 390×844 的 WebKit 上，直接用切换按钮在 Journey 纪念票、Journey 实乘记录、Route、Profile、Atlas（含收起和展开）之间切换，每处 4 次、整组跑 2 遍，共 40 次切换，**0 个错误**。所以问题不在两种窗格的布局本身，而在于离开足迹全屏的那一条链接没有遵守窗格规则。
+- 为什么合 W4-S1 之前不出错：那时 Journey 各页签都是整页，从足迹去纪念票不会挂载地图。
+
+### 修复（`5d88b24`，只改本单写区）
+
+- `apps/web/src/app/search.ts`：把 Journey 的窗格规则提成 `keepJourneyPane(prev, next)`。规则是：仍在 Journey 内、view 变了、导航没有改动 `pane` 时，保留当前窗格；进入足迹时回到默认的全屏（D5）。`applySearchPatch` 改为调用它，行为不变。
+- `apps/web/src/app/router.tsx`：在根路由加上 search middleware：`({ search, next }) => keepJourneyPane(parseWebSearch(search), parseWebSearch(next(search)))`。这样所有导航都走同一条规则，包括足迹自带的分区链接和其他按 `{ ...prev, view }` 生成 search 的链接。用户用切换按钮明确选的窗格、换模块、view 不变的导航，都原样放行。
+- 没有改 `FootprintAtlas.tsx`（不在本单写区），没有放宽断言，没有忽略这条 pageerror，也没有改超时。
+- 测试：
+  - `apps/web/tests/search.test.ts` 新增 1 个用例，覆盖足迹分区链接式的导航、明确选的窗格、换模块、view 不变、从栏内切换、进入足迹几种情况。
+  - `apps/web/tests/e2e/p35v2-layout.spec.ts` 的足迹用例新增一步：在足迹页点 `[data-footprint-section="museum"]`，应保持整页、`pane=full`、地图不挂载。
+
+### 足迹用例与 W4-S5 足迹全屏的过渡设计冲突（总控裁定方案 1，`6c4e7ce`）
+
+- 修复后第一次跑全量 E2E（`5d88b24`）：退出码 `1`，193 通过、**1 失败**、2 跳过。失败的是 chromium `p35v2-layout.spec.ts:136`「Journey · footprint opens full by default and has a half column too」：在足迹全屏点「半屏」切换按钮时，点击被 W4-S5 足迹顶栏（`header._bar`）拦住，90 秒超时。
+- A/B：把 `search.ts`、`router.tsx` 和这个 spec 临时换回 `a5a89b9` 的版本（不含 R1 改动），重新构建后跑了 2 次，**2/2 失败**，而且失败得更早：在足迹页点 `[data-journey-tab="museum"]` 超时，因为 W4-S5 用 CSS 隐藏了 Journey 页签。跑完已用 `git checkout --` 还原。另据总控的记录：在 `8384902`（含 W4-S5 第三段和原用例）跑的全量门禁里，这一项是通过的。所以这是**与 W4-S5 足迹全屏的过渡设计冲突，结果不稳定**（看足迹全屏层是否已经盖上），不是 R1 引入的。
+- W4-S5 在 `footprint.module.css` 里写明：足迹打开时视口归它，W5 再换成 W4-S1 的半屏 / 全屏。总控裁定方案 1，**只改本单的足迹用例**：
+  - 在足迹页改用 `[data-footprint-section]` 分区链接，断言 `[data-footprint-fullscreen]` 可见、窗格为整页。
+  - 离开足迹去纪念票后保持整页（`pane=full`，地图不挂载）；用 Journey 页签回到足迹仍是整页（D5）。
+  - 半屏宽栏（760）改在纪念票页验证。选定的半屏在其他页签保持；进入足迹仍是整页；换到 Route 回到它的默认窗格。
+  - 其他断言都没动。删掉的只有「在足迹页点 Journey 页签」和「在足迹页切到半屏」这两步，转到 W5。
+  - 改写时我多加了一条断言（换到车辆页签后 URL 里 `pane=half`），写错了：车辆页签的默认就是半屏，规则会把与默认相同的 `pane` 去掉。首跑 5 次都失败在这一行（窗格本身是半屏，`expectPane` 通过）。去掉这条后复跑 5/5 通过。
+- **转 W5**：足迹也能切半屏 / 全屏；Journey 页签在足迹页可见。W5 用 W4-S1 的窗格替换足迹的过渡全屏，总控已记进 W5 跟进清单。
+
+### R1 验收
+
+| 步骤 | 命令 | 退出码 | 摘要 |
+| --- | --- | --- | --- |
+| 追踪复核（`5d88b24`） | 临时追踪用例（WebKit） | `0` | 从足迹点纪念票后为 `pane=full layout=page view=museum`，无错误 |
+| WebKit 定点（`5d88b24`） | `SENKIRO_E2E_PORT=27452 pnpm exec playwright test tests/e2e/exit-gate-3.spec.ts:92 --project=webkit --repeat-each=20` | `0` | **20/20 通过**，20 次都是 `errors=0`，用时 7.7 分钟 |
+| exit-gate-3 全文件（`5d88b24`） | `SENKIRO_E2E_PORT=27452 pnpm exec playwright test tests/e2e/exit-gate-3.spec.ts`（四配置） | `0` | 16 通过；chromium、chromium-software、firefox、webkit 各条 `[gate3]` 都是 `errors=0`。注：第一次跑时应用被退出，日志丢失、没有结果，所以这一行是重跑 |
+| 根门禁（`5d88b24`） | `pnpm check` / `pnpm test` / `pnpm build` | `0` / `0` / `0` | typecheck 15/15；test 29/29 个任务，web 28 个文件 305 个用例；build 15/15 |
+| 全量 E2E（`5d88b24`） | `SENKIRO_E2E_PORT=27453 pnpm --filter @senkiro/web test:e2e` | `1` | 193 通过、1 失败（足迹用例，见上一节）、2 跳过 |
+| 足迹用例（`6c4e7ce` 之前的改写） | `playwright test tests/e2e/p35v2-layout.spec.ts --project=chromium -g "footprint opens full" --repeat-each=5` | `1` → `0` | 首跑 0/5（多加的那条断言写错）；去掉后复跑 5/5 |
+| p35v2-layout 全文件（`6c4e7ce`） | `SENKIRO_E2E_PORT=27452 pnpm exec playwright test tests/e2e/p35v2-layout.spec.ts --project=chromium` | `0` | 13/13 通过 |
+| WebKit 定点（最终代码 `6c4e7ce`） | `… exit-gate-3.spec.ts:92 --project=webkit --repeat-each=20` | `0` | **20/20 通过**，20 次都是 `errors=0`，用时 9.0 分钟 |
+| 全量 E2E（`6c4e7ce`） | `SENKIRO_E2E_PORT=27453 pnpm --filter @senkiro/web test:e2e` | `0` | **194 通过**，0 失败，2 跳过（`p35v2-tickets.spec.ts` 的两条截图用例，未设 `SENKIRO_TICKET_SHOTS` 时按设计跳过）。共 196 个用例（chromium 119、chromium-software 15、firefox 31、webkit 31），用时 13.5 分钟；所有 `[gate3]` 行都是 `errors=0`；跑完后 27452 / 27453 端口没有残留监听 |
+
+- 「p35v2-layout.spec.ts 四配置各一次」只能做到 chromium：`playwright.config.ts` 给 chromium-software、firefox、webkit 只配了出口门禁文件（`testMatch: /exit-gate-[123]\.spec\.ts$/`，并分别按 `@render` / `@cross` 过滤）。`--list` 结果：chromium 13 个用例，另外三个配置都是 0 个。这个配置文件不在本单写区，没有改。其他三个配置上，R1 涉及的路径由 exit-gate-3 四配置和全量 E2E 覆盖。
+- 未测：
+  - 足迹的半屏 / 全屏切换（转 W5，见上）。
+  - 第一轮第 3.3 节列的未测项照旧。
 
 ## 0. 本单为 Opus 重做，Haiku 版本已作废
 
@@ -136,7 +194,10 @@
 | `25267c915257eac77ce1985f9959695a11493e1e` | test(web): cover half and full panes, move full-page checks to the full pane |
 | `b472761dc091de5cae898722f38673b008e4ad8b` | fix(shell): move phone map controls to the top when Atlas full folds the column |
 | `092a0b6ad40d4ce27bc8b1c6723f068a733a3242` | fix(app): keep the current pane across Journey tabs |
-| （本报告） | docs(dispatch): P3.5-W4-S1 report |
+| `ee6931358db84c555227d43ac1f509de814baf5a` | docs(dispatch): P3.5-W4-S1 report（第一轮回交） |
+| `5d88b248bd2b1b8598b3c1006cfe8779fabd110b` | fix(app): keep the Journey pane on every view change, not only the tabs（R1） |
+| `6c4e7ce2d5cd4fa7ec3346dc8d7b17412a984ce6` | test(web): follow the footprint's interim full screen in the layout spec（R1） |
+| （本报告） | docs(dispatch): P3.5-W4-S1 R1 report |
 
 ## 6. Contract Requests
 
