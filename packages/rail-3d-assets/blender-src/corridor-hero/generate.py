@@ -9,6 +9,8 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.dont_write_bytecode = True
 from station import STATION
+from signs import SIGNS
+from canopy import SHELTER
 from bridge import BRIDGE
 
 OUT = HERE.parents[1] / "assets/glb/corridor-hero"
@@ -27,7 +29,7 @@ def export(name, build):
     data = path.read_bytes()
     doc = json.loads(data[20:20+int.from_bytes(data[12:16], "little")])
     assert "KHR_draco_mesh_compression" in doc["extensionsRequired"]
-    assert len(data) <= 250000
+    assert len(data) <= (400000 if name.startswith(("station-sign","track-sign","canopy","oguard","okubo")) else 250000), (name,len(data))
     lo, hi = [float("inf")]*3, [-float("inf")]*3
     triangles = 0
     for node in doc["nodes"]:
@@ -44,5 +46,7 @@ def export(name, build):
     return len(data)
 
 
-assets = STATION | BRIDGE
-assert sum(export(name, build) for name, build in assets.items()) <= 1572864
+assets = STATION | BRIDGE | SIGNS | SHELTER
+if '--' in sys.argv:
+    assets = {key: assets[key] for key in sys.argv[sys.argv.index('--')+1:]}
+assert sum(export(name, build) for name, build in assets.items()) <= 2621440

@@ -1,140 +1,127 @@
-"""Original station fittings. Dimensions are schematic, in metres."""
+"""Furniture and reserve-only sliding door unit."""
+from math import sin, cos, pi
 from parts import Part, material, panels
-
-SIDES = (-1, 1)
-
-
-def paint(name, *args, **kwargs):
-    return material("mat_stn_" + name, *args, **kwargs)
+from signs import canvas, SIDES
+import art
 
 
-def canopy():
-    enamel = paint("enamel", "C8CCC5", .24)
-    steel = paint("steel", "697781", .55)
-    roof = paint("roof", "91A0A9", .38)
-    lamp = paint("light_emissive", "E8DFC8", light=.35)
-    p = Part()
-    # Flanged column, anchor bolts and rainwater downpipe.
-    p.box(steel, 0,.055,0, .58,.11,.62,.055)
-    p.box(enamel, 0,1.8,0, .048,3.4,.32)
-    for s in SIDES:
-        p.box(enamel, 0,1.8,s*.16, .32,3.4,.032)
-        for t in SIDES:
-            x, z = s*.222, t*.24
-            p.beam(steel, (x,.11,z), (x,.16,z), .072, sides=6)
-    p.beam(steel, (.14,.1,0), (.14,3.83,0), .105, sides=12)
-    for y in (.3, 1.7, 3.18):
-        p.box(enamel, .115,y,0, .175,.052,.135,.02)
-    p.box(steel, 0,3.49,0, .38,.10,7.1)
-    p.box(enamel, 0,3.56,0, .23,.06,7.1)
-    for s in SIDES:
-        # Butterfly roof. Raised seams run across the slope.
-        def slope(mat, y, w, h, x=0):
-            p.beam(mat, (x,y,0), (x,y+.50,s*3.75), w,h)
-
-        slope(roof, 3.98, 6,.09)
-        for i in range(12):
-            slope(enamel, 4.04,.035,.044, i*.5-2.75)
-        slope(enamel, 3.87,.22,.13)
-        p.box(enamel, 0,4.39,s*3.735, 6,.235,.064)
-        p.box(steel, 0,4.265,s*3.73, 6,.035,.078)
-        p.beam(enamel, (0,2.75,s*.15), (0,3.43,s*1.32), .135,.14)
-        for i in range(5):
-            a, b = i*.7, (i+1)*.7
-            low, high = (a,b) if i%2 else (b,a)
-            p.beam(steel, (0,3.56,s*low), (0,3.89+high/7.5,s*high), .09)
-            p.box(enamel, 0,3.59,s*b, .205,.16,.16)
-        for z in (.5,1.4,2.3,3.2):
-            p.box(steel, 0,3.835+z/7.5,s*z, 6,.165,.105)
-        # Longitudinal lower channel carries the signs at Y=3.42.
-        p.box(steel, 0,3.48,s*2.3, 6,.12,.16)
-        for x in (-2.72,-.52,.52,2.72):
-            p.beam(steel, (x,3.51,s*2.3), (x,4.12,s*2.3), .045)
-            p.beam(steel, (x,3.28,s*1.4), (x,4.02,s*1.4), .036, sides=8)
-        for x in (-1.62,1.62):
-            p.box(enamel, x,3.27,s*1.4, 2.64,.115,.28,.025)
-            p.box(steel, x,3.2,s*1.4, 2.58,.04,.245)
-            for dz in (-.055,.055):
-                p.beam(lamp, (x-1.25,3.175,s*1.4+dz), (x+1.25,3.175,s*1.4+dz),
-                       .073, sides=10)
-    p.finish("canopy_bay")
+def paint(name,*args,**kwargs):
+    return material("mat_stn_"+name,*args,**kwargs)
 
 
-def sign(name, w, h, drop):
-    frame = paint("frame", "394855", .48)
-    rim = paint("alloy", "B9C2CA", .68)
-    screen = paint(name+"_canvas", "E5E7DC")
-    p = Part()
-    y = -drop-h/2
-    p.box(frame, 0,y,0, w,h,.16,.026)
-    for s in SIDES:
-        x = s*w*.37
-        p.box(rim, x,-.024,0, .13,.048,.15,.012)
-        p.beam(rim, (x,0,0), (x,-drop,0), .047, sides=10)
-        p.box(frame, x,-drop,0, .105,.09,.104)
-        p.box(rim, 0,y+s*(h/2-.018),0, w-.02,.028,.18)
-        p.box(rim, s*(w/2-.019),y,0, .028,h-.065,.18)
-    p.finish(name+"_housing")
-    panels(screen, name, w-.08,h-.08,y,.083)
+def shoe(p,metal,x,z,r):
+    p.lathe(metal,(x,0,z),(0,1,0),[(0,r),(.02,r),(.029,r*.77),(.066,r*.47)],16)
+    for t in SIDES:
+        p.beam(metal,(x+t*r*.7,.02,z),(x+t*r*.7,.047,z),.022,sides=6)
 
 
 def bench():
     p = Part()
-    shell = paint("seat", "337C83", .09)
-    steel = paint("frame", "394855", .5)
-    alloy = paint("alloy", "B9C2CA", .66)
+    shell = art.weather("mat_stn_seat","347B86",.14,.39)
+    dark = paint("frame","38434C",.48)
+    alloy = paint("alloy","C1C6C5",.79,.24)
     for x in (-.83,.83):
-        p.box(steel, x,.03,0, .21,.06,.55,.04)
-        p.box(steel, x,.18,0, .125,.26,.16,.025)
-        p.box(alloy, x,.307,0, .12,.072,.48,.02)
+        for s in SIDES:
+            shoe(p,alloy,x,s*.189,.089)
+            p.beam(dark,(x,.038,s*.19),(x,.336,s*.113),.089,.069,.019)
+        p.box(alloy,x,.32,0,.116,.056,.45,.022)
     for z in (-.145,.145):
-        p.box(steel, 0,.348,z, 2.14,.075,.064)
+        p.box(dark,0,.353,z,2.23,.054,.069,.017)
     for x in (-.825,-.275,.275,.825):
-        # Four pressed shells, turned-up nose and reclined back.
-        p.beam(shell, (x,.444,.258), (x,.416,-.165), .515,.08,.028)
-        p.beam(shell, (x,.414,-.15), (x,.5,-.226), .51,.079,.027)
-        p.beam(shell, (x,.49,-.22), (x,.87,-.307), .505,.072,.03)
-        p.beam(steel, (x,.35,-.15), (x,.728,-.325), .085,.053)
-        p.beam(alloy, (x-.225,.87,-.309), (x+.225,.87,-.309), .074, sides=10)
+        # Moulded seat pan with lateral camber and a rolled front lip.
+        profile = [(.242,.381),(.261,.402),(.259,.425),(.233,.443),
+                   (.145,.44),(.046,.425),(-.081,.417),(-.146,.43),
+                   (-.184,.459),(-.202,.51),(-.233,.522),(-.234,.461),
+                   (-.208,.415),(-.15,.387),(-.052,.379),(.152,.402)]
+        vertices,faces = [],[]
+        for j in range(13):
+            u = (j-6)/6
+            for z,y in profile:
+                vertices.append((x+u*.245,y+.042*u**4,z-.019*u**6))
+        n = len(profile)
+        for j in range(12):
+            for i in range(n):
+                a,b = j*n+i,j*n+(i+1)%n
+                faces.append((a,a+n,b+n,b))
+        faces += [tuple(range(n)),tuple(reversed(range(n*12,n*13)))]
+        p.smooth.update(range(len(p.faces),len(p.faces)+12*n))
+        p.add(shell,vertices,faces)
+        # Ventilated split back, recessed centre, rolled top and base.
+        for j in range(11):
+            u = (j-5)/5
+            z = -.219+.047*u*u
+            p.beam(shell,(x+.042*j-.21,.502,z),(x+.042*j-.21,.868,z-.084),.036,.036,.009)
+        for y,z in [(.507,-.22),(.87,-.303)]:
+            for j in range(-5,5):
+                p.beam(shell,(x+j*.046,y,z+.047*(j/5)**2),
+                       (x+(j+1)*.046,y,z+.047*((j+1)/5)**2),.06,.061,.013)
+        for s in SIDES:
+            xx=x+s*.17
+            p.beam(alloy,(xx,.35,-.14),(xx,.55,-.255),.04,.045,.011)
+            p.beam(alloy,(xx,.55,-.255),(xx,.862,-.307),.04,.045,.011)
+            p.rivet(alloy,(xx,.851,-.33),(0,0,-1))
     for x in (-1.1,-.55,0,.55,1.1):
-        p.beam(alloy, (x,.33,.14), (x,.635,.14), .04, sides=10)
-        p.beam(alloy, (x,.33,-.15), (x,.635,-.19), .04, sides=10)
-        p.box(steel, x,.64,-.025, .059,.046,.395,.02)
+        for s in SIDES:
+            p.beam(alloy,(x,.334,s*.15),(x,.565,s*.176),.038,sides=12)
+            arc=[(x,.565+.069*sin(i*pi/16),s*(.107+.069*cos(i*pi/16))) for i in range(9)]
+            p.tube(alloy,arc,.038,12)
+        p.beam(alloy,(x,.634,-.111),(x,.634,.111),.038,sides=12)
+        p.box(dark,x,.646,0,.053,.038,.224,.018)
     p.finish("bench_four")
 
 
 def information():
     p = Part()
-    frame = paint("frame", "394855", .48)
-    alloy = paint("alloy", "B9C2CA", .68)
-    p.box(frame, 0,.055,0, .9,.11,.43,.05)
-    p.box(alloy, 0,1.1,0, .73,2,.197,.038)
-    p.box(frame, 0,1.35,0, .65,1.27,.22)
-    for y in (.22,.28,.34,.4):
-        p.box(frame, 0,y,0, .44,.018,.203)
-    p.box(frame, 0,2.06,0, .75,.13,.215,.035)
+    dark = paint("frame","303941",.42)
+    alloy = art.weather("mat_stn_alloy","C1C5C6",.74,.26)
+    glass = paint("glazing","B4CCDA",.18,.13,alpha=.11)
+    for s in SIDES:
+        x = s*.416
+        p.box(dark,x,.036,0,.164,.072,.484,.031)
+        p.box(alloy,x,1.041,0,.083,2.016,.142,.02)
+        for t in SIDES:
+            p.lathe(alloy,(x,.068,t*.172),(0,1,0),[(0,.036),(.011,.036),(.012,.024),(.034,.024)],6)
+            for y in (.752,1.822):
+                p.box(dark,x,y,t*.079,.05,.101,.019,.004)
+                p.rivet(alloy,(x,y,t*.089),(0,0,t),.01)
+        p.box(glass,0,1.34,s*.068,.743,1.155,.005)
+        for y in (.744,1.937):
+            p.box(alloy,0,y,s*.071,.77,.036,.035,.006)
+    p.box(dark,0,1.34,0,.79,1.318,.104,.024)
+    p.box(alloy,0,2.024,0,.947,.067,.269,.018)
+    p.box(dark,0,.224,0,.81,.065,.064,.013)
     p.finish("information_column")
-    panels(paint("info_canvas", "D4DAD4"), "info", .58,1.18,1.35,.113)
+    panels(canvas("info",art.diagram(),.1),"info",.742,1.15,1.34,.055)
 
 
 def guard():
     p = Part()
-    steel = paint("frame", "394855", .48)
-    rail = paint("alloy", "B9C2CA", .68)
+    dark = paint("frame","4B565E",.52)
+    metal = art.weather("mat_stn_alloy","C6CDCD",.78,.26)
+    glass = paint("glazing","84A6B0",.09,.19,alpha=.31)
     for s in SIDES:
-        z = s*1.1
+        z=s*1.1
         for x in (-1.8,-.6,.6,1.8):
-            p.box(steel, x,.033,z, .16,.066,.16,.025)
-            p.box(rail, x,.56,z, .066,1.08,.066,.01)
-        for y in (.16,.89,1.09):
-            p.beam(rail, (-1.84,y,z), (1.84,y,z), .07, sides=10)
-        for i in range(1,30):
-            if i%10:
-                p.box(steel, -1.8+i*.12,.52,z, .024,.74,.024)
-    for y in (.16,.89,1.09):
-        p.beam(rail, (1.8,y,-1.1), (1.8,y,1.1), .07, sides=10)
+            shoe(p,metal,x,z,.091)
+            p.beam(metal,(x,.038,z),(x,1.096,z),.065,sides=16)
+            for y in (.192,.844,1.066):
+                p.beam(dark,(x,y-.036,z),(x,y+.036,z),.08,sides=12)
+        for x in (-1.2,0,1.2):
+            p.box(metal,x,.092,z,1.16,.162,.044,.01)
+            p.box(glass,x,.541,z,1.137,.72,.017)
+            for t in SIDES:
+                for y in (.237,.819):
+                    p.box(metal,x+t*.543,y,z,.098,.058,.046,.012)
+                    p.rivet(dark,(x+t*.527,y,z+s*.023),(0,0,s),.012)
+        p.beam(metal,(-1.8,1.096,z),(1.8,1.096,z),.072,sides=16)
+        p.beam(dark,(-1.8,.923,z),(1.8,.923,z),.044,sides=12)
+        p.tube(metal,[(-1.8-.089*sin(i*pi/14),1.007+.089*cos(i*pi/14),z)
+                      for i in range(15)],.072,12)
+    for y,d in [(1.096,.072),(.923,.044)]:
+        p.beam(metal,(1.8,y,-1.1),(1.8,y,1.1),d,sides=16)
+    p.box(metal,1.8,.092,0,.044,.162,2.19)
     for i in range(-9,10):
-        p.box(steel, 1.8,.52,i*.11, .024,.74,.024)
+        p.beam(dark,(1.8,.154,i*.112),(1.8,.926,i*.112),.025,sides=8)
     p.finish("stair_guard_open_minus_x")
 
 
@@ -167,10 +154,6 @@ def door():
 
 
 STATION = {
-    "canopy": canopy,
-    "station-sign": lambda: sign("station", 2.56,.7,.31),
-    "track-sign": lambda: sign("track", .82,.82,.23),
-    "wayfinding": lambda: sign("guide", 2.08,.51,.39),
     "bench": bench,
     "information": information,
     "stair-guard": guard,

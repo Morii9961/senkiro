@@ -35,6 +35,7 @@ class Part:
         self.faces = []
         self.slots = []
         self.indices = []
+        self.smooth = set()
 
     def add(self, mat, points, faces):
         if mat not in self.slots:
@@ -74,6 +75,55 @@ class Part:
     def box(self, mat, x, y, z, w, h, d, bevel=0):
         self.beam(mat, (x,y-h/2,z), (x,y+h/2,z), w, d, bevel)
 
+    def lathe(self, mat, center, normal, profile, n=12):
+        # Axial distance and radius pairs. Profiles may turn inward for rims.
+        axis = Vector(normal).normalized()
+        u = axis.orthogonal().normalized()
+        v = axis.cross(u)
+        points = [Vector(center)+axis*z+r*(u*cos(tau*j/n)+v*sin(tau*j/n))
+                  for z,r in profile for j in range(n)]
+        faces = [tuple(reversed(range(n))), tuple(range(len(points)-n,len(points)))]
+        for k in range(len(profile)-1):
+            for j in range(n):
+                a,b = k*n+j,k*n+(j+1)%n
+                faces.append((a,b,b+n,a+n))
+        self.add(mat, points, faces)
+
+    def rivet(self, mat, point, normal, r=.018):
+        self.lathe(mat, point, normal, [(-.002,r),(.35*r,r*.94),(.73*r,r*.48)],8)
+
+    def stud(self,mat,point,normal,r):
+        # Raised half head, no hidden base. Smooth the crown without splitting
+        # the normal at every facet of a repeated fastener.
+        axis = Vector(normal)
+        u = axis.orthogonal().normalized()
+        v = axis.cross(u)
+        rings = [Vector(point)+axis*z+r*scale*(u*cos(tau*i/7)+v*sin(tau*i/7))
+                 for z,scale in [(-.001,1),(.55*r,.82)] for i in range(7)]
+        faces = []
+        for i in range(7):
+            j = (i+1)%7
+            faces.extend([(i,j,j+7,i+7),(i+7,j+7,14)])
+        self.add(mat,rings+[Vector(point)+axis*r*.81],faces)
+
+    def tube(self, mat, pts, diameter, n=10):
+        # Sweep one continuous skin around bends, without exposed end caps.
+        path = list(map(Vector,pts))
+        verts,faces = [],[]
+        for i,point in enumerate(path):
+            axis = (path[min(i+1,len(path)-1)]-path[max(i-1,0)]).normalized()
+            if not i:
+                u = axis.orthogonal().normalized()
+            v = axis.cross(u).normalized()
+            u = v.cross(axis)
+            verts.extend(point+(diameter/2)*(u*cos(tau*j/n)+v*sin(tau*j/n)) for j in range(n))
+            if i:
+                for j in range(n):
+                    a,b = i*n+j,i*n+(j+1)%n
+                    faces.append((a-n,b-n,b,a))
+        faces.extend([tuple(reversed(range(n))),tuple(range(len(verts)-n,len(verts)))])
+        self.add(mat,verts,faces)
+
     def finish(self, name, pos=(0, 0, 0), panel=False):
         mesh = bpy.data.meshes.new(name)
         mesh.from_pydata(self.vertices, [], self.faces)
@@ -81,10 +131,20 @@ class Part:
             mesh.materials.append(mat)
         for face, index in zip(mesh.polygons, self.indices):
             face.material_index = index
+            if name=="girder_rivets" or face.index in self.smooth:
+                face.use_smooth = True
         if panel:
             uv = mesh.uv_layers.new()
             for loop, xy in zip(uv.data, [(0,0), (1,0), (1,1), (0,1)], strict=True):
                 loop.uv = xy
+        elif any(m.node_tree.nodes.get("Patina") for m in self.slots):
+            # Shared world-scale weathering tile; project along dominant face axis.
+            uv = mesh.uv_layers.new()
+            for face in mesh.polygons:
+                axis = max(range(3), key=lambda i: abs(face.normal[i]))
+                for i in face.loop_indices:
+                    x,y,h = mesh.vertices[mesh.loops[i].vertex_index].co
+                    uv.data[i].uv = ((y if axis==0 else x)*.79,(y if axis==2 else h)*.79)
         mesh.update()
         obj = bpy.data.objects.new(name, mesh)
         bpy.context.collection.objects.link(obj)
@@ -92,10 +152,11 @@ class Part:
         return obj
 
 
-def panels(slot, name, width, height, y, z):
-    # Reverse both winding and U direction on the back for readable text.
-    for sign, side in [(1, "front"), (-1, "back")]:
+
+def panels(slot, name, width, height, y, z, x=0):
+    for s,side in [(1,"front"),(-1,"back")]:
+        mat = slot[0 if s==1 else 1] if isinstance(slot,tuple) else slot
         p = Part()
-        p.add(slot, [(sign*x*width/2, y+dy*height/2, sign*z)
-                     for x, dy in [(-1,-1), (1,-1), (1,1), (-1,1)]], [(0,1,2,3)])
+        p.add(mat, [(x+s*dx*width/2, y+dy*height/2, s*z)
+                    for dx,dy in [(-1,-1),(1,-1),(1,1),(-1,1)]], [(0,1,2,3)])
         p.finish(name+"_"+side, panel=True)
