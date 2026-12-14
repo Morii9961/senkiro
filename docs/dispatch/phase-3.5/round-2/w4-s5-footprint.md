@@ -97,3 +97,7 @@ N02-25 复用 W3-S3 已下载的 zip，N03-2026 的 47 个分县包由 Morii 同
 1. 只补“车站→都道府县”，不补市区町村。数据只用已核哈希的 N03-2026 08–14 分县包，用全精度轮廓做点在多边形判断；离县界 50 m 以内记为歧义、输出 null，界面计入“未归属”并注明数量。
 2. 写区：`packages/data-japan/scripts/build-japan.ts`、新文件 `packages/data-japan/src/generated/kanto-station-prefectures.ts`、`packages/data-japan/src/index.ts`、`packages/data-japan/tests/japan-national.test.ts`、`packages/data-japan/package.json`（devDependencies 只加 `"@senkiro/data-kansai": "workspace:*"`）、`pnpm-lock.yaml`（只多 data-japan importer 里这一个 link）、`apps/web/src/features/atlas/journey/FootprintAtlas.tsx`、`footprint-messages.ts`、`apps/web/tests/p35v2-footprint.test.tsx`、`apps/web/tests/e2e/p35v2-footprint.spec.ts` 和报告。
 3. 在最新集成线上继续 `feat/p35v2-footprint`。验收：data:build 重跑、根目录 check/test/build、四配置全量 E2E、关东实拍（全国 / 关东 / 东京都 / 神奈川县，深浅 × 桌面 / 窄屏）；报告写明歧义站数和样例站（新宿 13、横浜 14、大宮 11、千葉 12）。
+
+## 第三段验收：合入（总控 2026-12-13）
+
+回交 `2c05558` READY_FOR_MERGE（Opus 窗口，第三段 2 笔提交只署 Opus）。关东预览目录 482 站中 478 站有都县归属（埼玉 11、千叶 6、东京 432、神奈川 29），县界 50 m 内的歧义站 0 个；熱海 ×2、函南、三島在静冈，输出 null，相关 3 个区段只计入地方合计。样例站：新宿 13、横浜 14、大宮 11；目录里没有“千葉”站，改用浦安、市川真间（12），接受。核对：11 个文件都在第三段批复内，`pnpm-lock.yaml` 只多 data-japan importer 里 `link:../data-kansai` 3 行。合入为 `8384902`。合并后根目录 install、check、test（Web 304 条，data-japan 11 条）、build 退出 0；`vite build` 后四配置全量 E2E 首跑 192 过、2 败、2 跳过。两个失败都不归本单：Firefox `exit-gate-1.spec.ts:166` 是关闭浏览器上下文时的协议错误，定点重复 5 次全过；WebKit `exit-gate-3.spec.ts:92` 的 ResizeObserver 错误经 A/B 确认由 W4-S1 引入（见 `w4-s1-layout.md`「R1 退回」）。

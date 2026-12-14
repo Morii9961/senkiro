@@ -89,3 +89,7 @@ Morii 看过 Osaka Metro、东京 Metro 在 Wikimedia Commons 上的重画版后
 ## 第二段验收：合入（总控 2026-12-13）
 
 回交 `71669c7` READY_FOR_MERGE。`get_session` 确认窗口模型为 `claude-opus-5-5`；第二段 2 笔提交只署 Opus。素材 75 个 SVG（146,308 B）原样入库，每个文件旁的 `.source.json` 记录来源、作者、许可、下载时间和 SHA-256。103 条线路中 90 条有记号（近铁官方 10 条，其余来自 Commons 的公有领域、CC0、CC BY 4.0、CC BY-SA 4.0 文件），13 条回退并登记原因；没有找到任何运营方单独的官方站号徽标文件。CC BY / BY-SA 的署名显示在条目底部和地图出典控件里。核对：改动在写区和第二段批复内，`packages/ui-kit/src/index.ts` 只加 `LineSymbol`、`StationNumberBadge` 两组导出；`apps/web/public/official-symbols/` 下的局部 `biome.json` 与 `.gitattributes`（`*.svg -text`）用于保持文件逐字节不变，接受。与集成线和 W4-S1 无冲突，合入为 `f446d4e`。门禁同 W4-S1 一节：check、test（Web 304 条，ui-kit 38 条）、build 退出 0，四配置全量 E2E 194 过、2 跳过。待定：东京 Metro 文件在 Commons 上标注 trademarked，是否向运营方确认由 Morii 决定。转 W5：Route、Journey 的 `LineBadge` 改用记号；数据状态区（`AtlasModule.tsx`）署名；非 zh-CN 实拍。
+
+## 东京 Metro 记号的商标标注（Morii 2026-12-14）
+
+Commons 上东京 Metro 记号文件为公有领域，另标 trademarked。Morii 裁定：直接用，不另向运营方确认。

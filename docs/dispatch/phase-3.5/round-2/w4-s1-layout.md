@@ -68,3 +68,18 @@ Morii 已把同一窗口切到 Claude Opus 5.5。执行者将 `feat/p35v2-layout
 ## 验收：合入（总控 2026-12-13）
 
 Opus 重做回交 `ee69313` READY_FOR_MERGE。`get_session` 确认窗口模型为 `claude-opus-5-5`；5 笔提交只署 Opus，没有沿用 Haiku 版的任何内容。核对：21 个文件都在写区与单测补充写区内，`DESIGN.md` 只改 §5，`messages.ts` 只加 4 个按钮文案，契约、依赖、ui-kit 未改。执行者在 `092a0b6` 上的全量 E2E 为 166/166。与集成线（含 W4-S5 第二段、W4-S7）无冲突，合入为 `b8f7452`，与 W4-S2 第二段一起跑门禁：根目录 install、check、test（Web 304 条）、build 退出 0；`vite build` 后四配置全量 E2E 首跑 194 过、2 跳过（25.1 分钟）。转 W5：ui-kit `DrawerPanel` 加载时自动聚焦关闭按钮，Route、Journey 半屏也会显示焦点框；日文、英文界面与关东区域未实拍。
+
+## R1 退回：WebKit ResizeObserver 回归（总控 2026-12-14）
+
+W4-S5 第三段合并后的门禁里，WebKit `exit-gate-3.spec.ts:92`（mobile Atlas entry → reverse segment → save and collect）报 `pageerror: ResizeObserver loop completed with undelivered notifications.`。同一用例 WebKit `--repeat-each=10` 的 A/B：
+
+| 提交 | 内容 | 结果 |
+| --- | --- | --- |
+| `348f49d` | 合 W4-S1、W4-S2 之前 | 10/10 通过 |
+| `b8f7452` | 只合 W4-S1 | 前 7 次中 6 次报上述错误（进程被系统结束，未跑完） |
+| `82ed727` | W4-S1 + W4-S2 第二段 | 4 过 6 败 |
+| `8384902` | 再加 W4-S5 第三段 | 7 过 3 败（其中 1 次为点「关西私铁栗色典藏卡」按钮超时） |
+
+W4-S1 合入后的那一轮全量门禁碰巧通过，但重复跑失败率三到六成，判为 W4-S1 引入的回归。W4-S1 已经推送到集成线，所以向前修复，不回滚。
+
+执行者（同一 Opus 窗口）：在 `feat/p35v2-layout` 上先 `git merge origin/integration/phase-3.5`，找出 390×844 下 Atlas 入口切换窗格时反复触发 ResizeObserver 的根因并修好；不放宽断言，不忽略该 pageerror，不改超时。写区仍是本单 ownedPaths 与单测补充写区；要碰别的文件先问总控。验收：WebKit 上 `exit-gate-3.spec.ts:92` `--repeat-each=20` 全过，`exit-gate-3.spec.ts` 整个文件在四配置各跑一次，根目录 check、test、build 退出 0，四配置全量 E2E 一次；报告写明根因、改动和首跑 / 复跑。署名每笔只加 `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`。

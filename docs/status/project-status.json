@@ -684,6 +684,33 @@
       "refs": [
         "docs/dispatch/phase-3.5/round-2/w4-s2-atlas.md"
       ]
+    },
+    {
+      "id": "p35_round2_footprint_kanto_prefectures",
+      "date": "2026-12-13",
+      "by": "P3.5-Coord",
+      "decision": "W4-S5 第三段：关东车站按 N03-2026 全精度轮廓归属到都道府县（不补市区町村，县界 50 m 内记歧义）",
+      "refs": [
+        "docs/dispatch/phase-3.5/round-2/w4-s5-footprint.md"
+      ]
+    },
+    {
+      "id": "p35_round2_tokyo_metro_symbols",
+      "date": "2026-12-14",
+      "by": "morii",
+      "decision": "东京 Metro 线路记号（Commons 公有领域、标 trademarked）直接用，不另向运营方确认。",
+      "refs": [
+        "docs/dispatch/phase-3.5/round-2/w4-s2-atlas.md"
+      ]
+    },
+    {
+      "id": "p35_round2_w4s1_r1",
+      "date": "2026-12-14",
+      "by": "P3.5-Coord",
+      "decision": "W4-S1 引入 WebKit exit-gate-3:92 ResizeObserver 回归（A/B：合前 10/10，合后 6/7 失败），向前修复，不回滚。",
+      "refs": [
+        "docs/dispatch/phase-3.5/round-2/w4-s1-layout.md"
+      ]
     }
   ],
   "phase_3_5": {
@@ -954,28 +981,30 @@
       {
         "id": "P3.5-W4-S1",
         "title": "半屏 / 全屏布局统一",
-        "status": "released",
+        "status": "merged",
         "executor": "Claude Opus 5.5（重做）",
         "brief": "docs/dispatch/phase-3.5/round-2/w4-s1-layout.md",
         "worktree": "E:/Workteree/SENKIRO/p35v2-layout",
         "review": "2026-12-12 放行",
         "state_note": "已派，待开窗",
-        "window_state": "paused",
-        "last_handback": "Opus 重做 092a0b6；最终全量 E2E 运行中",
-        "next_step": "Morii 指示全部暂停，等候恢复"
+        "window_state": "in_progress",
+        "last_handback": "Opus 重做 ee69313 已合入（b8f7452）；WebKit exit-gate-3:92 ResizeObserver 回归经 A/B 归因本单",
+        "next_step": "R1：向前修复回归，WebKit 重复 20 次全过后回交",
+        "head": "ee69313"
       },
       {
         "id": "P3.5-W4-S2",
         "title": "Atlas 空栏隐藏、低缩放密度、官方徽标",
-        "status": "released",
+        "status": "merged",
         "executor": "Claude Opus 5.5",
         "brief": "docs/dispatch/phase-3.5/round-2/w4-s2-atlas.md",
         "worktree": "E:/Workteree/SENKIRO/p35v2-atlas",
         "review": "2026-12-12 放行",
         "state_note": "已派，第一段可开工",
-        "window_state": "paused",
-        "last_handback": "第一段已合入；第二段写区外两处已批，官方素材只有近铁可用",
-        "next_step": "Morii 指示全部暂停，等候恢复"
+        "window_state": "merged",
+        "last_handback": "第二段 71669c7 合入（f446d4e）；103 条线路 90 条有记号",
+        "next_step": "无；LineBadge 与数据状态区署名转 W5",
+        "head": "71669c7"
       },
       {
         "id": "P3.5-W4-S3",
@@ -1006,15 +1035,16 @@
       {
         "id": "P3.5-W4-S5",
         "title": "全屏足迹大地图与分层完成度",
-        "status": "released",
+        "status": "merged",
         "executor": "Claude Opus 5.5",
         "brief": "docs/dispatch/phase-3.5/round-2/w4-s5-footprint.md",
         "worktree": "E:/Workteree/SENKIRO/p35v2-footprint",
         "review": "2026-12-12 放行",
         "state_note": "已派，第一段可开工",
-        "window_state": "ready",
-        "last_handback": "第二段 d485a18 READY；data-japan 5.21 MiB；全量 E2E 155",
-        "next_step": "Morii 指示暂停；恢复后总控验收第二段"
+        "window_state": "merged",
+        "last_handback": "第三段 2c05558 合入（8384902）；关东 478/482 站有都县",
+        "next_step": "无",
+        "head": "2c05558"
       },
       {
         "id": "P3.5-W4-S6",
@@ -1032,15 +1062,16 @@
       {
         "id": "P3.5-W4-S7",
         "title": "去掉特征表；Blender 精模",
-        "status": "released",
+        "status": "merged",
         "executor": "Codex GPT-6.3 Astra",
         "brief": "docs/dispatch/phase-3.5/round-2/w4-s7-vehicles.md",
         "worktree": "E:/Workteree/SENKIRO/p35v2-vehicles",
         "review": "2026-12-12 放行",
         "state_note": "单测已批复，第一段续做；Blender 未装上，待 Morii 手动安装",
-        "window_state": "in_progress",
-        "last_handback": "9163978 京阪 8000 试点通过（Morii）",
-        "next_step": "Morii 贴「扩到全部」续做词；全部主力车型精模"
+        "window_state": "merged",
+        "last_handback": "六系精模 0a9595c 合入（b229406）；GLB 合计 798,516 B",
+        "next_step": "无；真机与冷加载计时转 W5",
+        "head": "0a9595c"
       }
     ],
     "launch_prompts": "docs/dispatch/phase-3.5/round-2/启动词合集.md",
@@ -1055,6 +1086,6 @@
         "next_step": "无"
       }
     ],
-    "board_updated_at": "2026-12-13T11:37:24+08:00"
+    "board_updated_at": "2026-12-14T09:00:00+08:00"
   }
 }
