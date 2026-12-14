@@ -5,5 +5,6 @@ export default defineProject({
     name: '@senkiro/rail-3d-scene',
     include: ['tests/**/*.test.ts'],
     environment: 'node',
+    testTimeout: 20_000,
   },
 });

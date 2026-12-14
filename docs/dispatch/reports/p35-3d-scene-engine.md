@@ -13,7 +13,7 @@
 ## 1. Owned Paths Check
 - Modified/created files stay strictly inside `ownedPaths` (`packages/rail-3d-scene/**`、`docs/dispatch/reports/p35-3d-scene-engine.md`): `YES`
 - 严禁触碰路径核验：`packages/rail-3d-assets/**`、根 `pnpm-lock.yaml`、`apps/web/src/workers/route.worker.ts`、`packages/station-3d/**`、`E:\SENKIRO`、`E:\SENKIRO\worktrees\integration-phase-3.5` 均 **0 改动**：`YES`
-- Stage 2 `git diff --name-only ae537e7dabd67cf8c8015fe5f6f730e0a4342b6b...HEAD`（含本报告）：
+- Stage 2 `git diff --name-only ae537e7dabd67cf8c8015fe5f6f730e0a4342b6b...HEAD`（含本报告与超时加固）：
   - `docs/dispatch/reports/p35-3d-scene-engine.md`
   - `packages/rail-3d-scene/package.json`（仅补充工作区依赖 `"@senkiro/data-tokyo-3d": "workspace:*"`，零外部 npm 下载，未改动根 `pnpm-lock.yaml`）
   - `packages/rail-3d-scene/src/adapters/corridor-hero-loader.ts`
@@ -22,7 +22,9 @@
   - `packages/rail-3d-scene/src/index.ts`
   - `packages/rail-3d-scene/src/testing/regression-hook.ts`
   - `packages/rail-3d-scene/src/train/e235-assembler.ts`
-  - `packages/rail-3d-scene/tests/stage2-real-assembly.test.ts`
+  - `packages/rail-3d-scene/tests/m3-consist-camera-engine.test.ts`（为 10× 实景循环压测显式设 `20_000 ms` 超时，保留全部 10 次循环与断言）
+  - `packages/rail-3d-scene/tests/stage2-real-assembly.test.ts`（同上，显式设 `20_000 ms` 超时）
+  - `packages/rail-3d-scene/vitest.config.ts`（显式设置 `testTimeout: 20_000` 防止高并发负载下触发 5000 ms 默认超时悬崖）
 
 ---
 
@@ -81,8 +83,8 @@
 - Command: `git merge --no-edit integration/phase-3.5-3d` → Exit `0`（Fast-Forward 至 `ae537e7dabd67cf8c8015fe5f6f730e0a4342b6b`，无多余合并提交）
 - Command: `pnpm install --frozen-lockfile --ignore-scripts` → Exit `0`（20 workspace projects, 2.9s）
 - Command: `pnpm install --no-lockfile --prefer-offline --ignore-scripts`（补充 `@senkiro/data-tokyo-3d` 工作区依赖后本地链接，根 `pnpm-lock.yaml` 零修改）→ Exit `0`
-- Command: `pnpm check` → Exit `0`（Biome checked `823` files 0 错误 0 警告；Turbo `typecheck` `19/19` packages 全绿）
-- Command: `pnpm --filter @senkiro/rail-3d-scene test` → Exit `0`（`4` test files / **`18/18` tests** 全部通过：M1 `5` + M2 `5` + M3 `4` + Stage 2 实景总装 `4`）
+- Command: `pnpm check` → Exit `0`（Biome checked `823` files 0 错误 0 警告；Turbo `typecheck` `19/19` packages 全绿；超时加固后复跑同样 Exit `0`）
+- Command: `pnpm --filter @senkiro/rail-3d-scene test` → Exit `0`（超时加固 `20_000 ms` 后连续复跑均稳定通过：`4` test files / **`18/18` tests** 全绿，其中两条 10× 实景 `mount()`/`dispose()` 循环用例高负载实测 `4.4–5.2 s` 均稳落 `20_000 ms` 上限内，零循环与断言削弱）
 - Command: `pnpm build` → Exit `0`（Turbo `build` `19/19` packages 全绿，含 `@senkiro/rail-3d-scene` 与 `@senkiro/web`）
 - Unrun checks: 无（浏览器端 K0–K5 四时段 Playwright 实拍与硬件 GPU 帧时回归归属下游 `W3-S1` / `W3-S2`）。
 

@@ -330,5 +330,5 @@ describe('M3 · E235 consist assembly, cabin bay, fixed cameras, and determinist
     // Stepping while degraded must remain safe and never throw
     expect(() => noGlEngine.step(500)).not.toThrow();
     noGlEngine.dispose();
-  });
+  }, 20_000);
 });

@@ -341,5 +341,5 @@ describe('Stage 2 · Real W2-S1 + W2-S2 + E235 full-corridor assembly, lighting 
     expect(events.some((e) => e.type === 'webgl2_unavailable')).toBe(true);
     expect(() => noGlEngine.step(1000)).not.toThrow();
     noGlEngine.dispose();
-  });
+  }, 20_000);
 });
