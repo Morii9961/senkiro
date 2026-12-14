@@ -8,8 +8,9 @@ import {
   type TrackGraph,
 } from '@senkiro/contracts';
 import { getVehiclePhotos, JR_223_225_CONTRAST } from '@senkiro/rolling-stock/catalog';
-import { LineBadge, UnknownValue } from '@senkiro/ui-kit';
+import { UnknownValue } from '@senkiro/ui-kit';
 import { useEffect, useState } from 'react';
+import { RailLineSymbol } from '../official-symbols/rail-marks.tsx';
 import type { VehicleCatalogItem, VehicleStageComponent } from './types.ts';
 import styles from './vehicles.module.css';
 import { VEHICLES_MESSAGES } from './vehicles-messages.ts';
@@ -344,16 +345,7 @@ export function VehicleDetailPanel({
           <div className={styles.badgeGroup}>
             {series.assignedLineIds.map((lid) => {
               const line = lineById.get(lid);
-              return line ? (
-                <LineBadge
-                  key={lid}
-                  lineName={resolveLocalizedName(line.names, lang).text}
-                  color={line.color ?? '#4f5662'}
-                  prefix={line.stationCodePrefix}
-                  lang={lang}
-                  size="sm"
-                />
-              ) : null;
+              return line ? <RailLineSymbol key={lid} line={line} lang={lang} /> : null;
             })}
           </div>
         </div>

@@ -7,6 +7,8 @@ import { AtlasSearch } from '../features/atlas/AtlasSearch.tsx';
 import { OperatorFilter } from '../features/atlas/OperatorFilter.tsx';
 import { useAtlasBundle } from '../features/atlas/use-atlas-bundle.ts';
 import { useWebJourneyState } from '../features/journey/web-journey-state.ts';
+import { OFFICIAL_SYMBOL_MESSAGES } from '../features/official-symbols/official-symbols-messages.ts';
+import { symbolCreditLines } from '../features/official-symbols/rail-marks.tsx';
 import { JOURNEY_WEB } from '../i18n/journey-web.ts';
 import { useShellSlots } from '../slots/slots.tsx';
 import styles from './modules.module.css';
@@ -184,6 +186,19 @@ export function AtlasModule() {
               </Fragment>
             ))}
           </dl>
+        </section>
+        {/* P3.5-W5-S1: CC BY / CC BY-SA line symbols, credited as in entries and the map. */}
+        <section className={styles.section} data-symbol-credits="">
+          <h3 className={styles.heading}>{OFFICIAL_SYMBOL_MESSAGES[lang].creditsHeading}</h3>
+          <ul className={styles.rules}>
+            {symbolCreditLines(lang).map(({ source, text }) => (
+              <li key={source.file} data-symbol-credit={source.file}>
+                <a href={source.commonsPage} target="_blank" rel="noreferrer">
+                  {text}
+                </a>
+              </li>
+            ))}
+          </ul>
         </section>
         <section className={styles.section}>
           <h3 className={styles.heading}>{m.honesty.title}</h3>

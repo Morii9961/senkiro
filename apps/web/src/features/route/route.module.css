@@ -1156,6 +1156,7 @@
   grid-template-columns: minmax(0, 1fr) auto;
   grid-template-areas:
     "head fare"
+    "lines lines"
     "facts facts"
     "step step"
     "end end"
@@ -1417,3 +1418,52 @@
   letter-spacing: 0.04em;
 }
 /* biome-ignore-end lint/style/noDescendingSpecificity: end of Exhibition Timetable ruled table layer */
+
+/* P3.5-W5-S1: lines ridden, as operator symbols (or the SENKIRO strip when none). */
+.lineStrip {
+  grid-area: lines;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sk-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lineStrip > li {
+  display: inline-flex;
+  align-items: center;
+}
+
+.lineStrip > li + li::before {
+  content: "→";
+  margin-right: var(--sk-space-1);
+  color: var(--sk-color-text-muted);
+  font-size: var(--sk-text-xs);
+}
+
+.legSymbols {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--sk-space-1);
+}
+
+.legStationName {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sk-space-1);
+}
+
+.stationMarks {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  vertical-align: middle;
+}
+
+.familyLine {
+  display: inline-flex;
+  margin-right: var(--sk-space-1);
+  vertical-align: middle;
+}

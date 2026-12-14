@@ -1060,3 +1060,17 @@
   font-weight: 500;
 }
 /* biome-ignore-end lint/style/noDescendingSpecificity: end of Exhibition Timetable ruled journey rows */
+
+/* P3.5-W5-S1: verified station numbers beside station names, and the chosen line's symbol. */
+.stationMarks {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin-left: var(--sk-space-1, 4px);
+  vertical-align: middle;
+}
+
+.selectedLineSymbol {
+  display: inline-flex;
+  margin-top: var(--sk-space-1, 4px);
+}

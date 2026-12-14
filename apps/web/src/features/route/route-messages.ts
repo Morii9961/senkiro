@@ -79,6 +79,8 @@ export interface RouteCopy {
     expand: string;
     collapse: string;
     operators: string;
+    /** Accessible name of the itinerary card's line-symbol strip. */
+    lines: string;
     rank: string;
   };
   leg: {
@@ -227,6 +229,7 @@ const ZH: RouteCopy = {
     expand: '展开方案详情',
     collapse: '收起方案详情',
     operators: '运营商',
+    lines: '乘坐线路',
     rank: '方案 {n}',
   },
   leg: {
@@ -409,6 +412,7 @@ const JA: RouteCopy = {
     expand: '経路の詳細を開く',
     collapse: '経路の詳細を閉じる',
     operators: '事業者',
+    lines: '利用路線',
     rank: '経路 {n}',
   },
   leg: {
@@ -599,6 +603,7 @@ const EN: RouteCopy = {
     expand: 'Show itinerary details',
     collapse: 'Hide itinerary details',
     operators: 'Operators',
+    lines: 'Lines ridden',
     rank: 'Itinerary {n}',
   },
   leg: {
