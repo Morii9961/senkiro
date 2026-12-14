@@ -13,21 +13,31 @@ import {
 } from './types.ts';
 
 /**
- * Station hero fitting assembler (M2):
- * - Consumes `corridorHeroAssets` (W1-S4 Astra GLB metadata) to compute exact rigid
+ * Station hero fitting assembler (M2 + W1-S4 R1 adaptation):
+ * - Consumes `corridorHeroAssets` (W1-S4 R1 Astra GLB metadata) to compute exact rigid
  *   instancing matrices (`det === +1`, strictly no negative scale).
- * - Mounts canopy bays on exact 6 m pitch (`corridorHeroAssets.canopy.pitchM`),
- *   hanging signs strictly at `Y = +3.42 m`, `Z = +2.3 m` (facing active track) at bay
- *   mid-spans so canopy columns at bay ends (±3 m) NEVER occlude signage.
- * - Verifies sign visibility/clearance against canopy pillars and platform furniture.
+ * - Mounts canopy bays on exact 6 m pitch (`corridorHeroAssets.canopy.pitchM`, H-section column at
+ *   bay local `X = 0, Z = 0, Y = 0`), attaches matching `column` (Shinjuku JY17) / `columnJy16`
+ *   (Shin-Okubo JY16) column fittings at the exact same platform-level origin (`Y = 0`).
+ * - Mounts Shin-Okubo Track 2 with dedicated `stationSignJy16` / `trackSignJy16` and Shinjuku
+ *   Track 14 with `stationSign` / `trackSign` + `wayfinding`, suspended at `Y = +3.42 m`,
+ *   `Z = +2.3 m` (facing active track) at mid-span between canopy columns (`+3.0 m` offset) so
+ *   columns & column fittings NEVER occlude signage and asymmetric clocked ATOS signs
+ *   (`X in [-1.7375, +1.105] m`) NEVER overlap adjacent boards.
+ * - Verifies sign visibility/clearance against canopy pillars, column fittings, adjacent signs,
+ *   and platform furniture.
  * - Enforces the hard platform-door gate (Shinjuku Track 14 & Shin-Okubo Track 2 = 0 doors).
  * - Exposes platform canopy lamp sources for W2-S3 lighting/lamplight integration.
  */
 
 export type StationHeroAssetKey =
   | 'canopy'
+  | 'column'
+  | 'columnJy16'
   | 'stationSign'
+  | 'stationSignJy16'
   | 'trackSign'
+  | 'trackSignJy16'
   | 'wayfinding'
   | 'bench'
   | 'information'
@@ -48,7 +58,7 @@ export interface SignClearanceIssue {
   readonly signLabel: string;
   readonly blockerLabel: string;
   readonly distanceM: number;
-  readonly reason: 'overlap' | 'pillar_too_close' | 'headroom_too_low';
+  readonly reason: 'overlap' | 'pillar_too_close' | 'headroom_too_low' | 'sign_overlap';
 }
 
 export interface SignClearanceReport {
@@ -56,6 +66,7 @@ export interface SignClearanceReport {
   readonly checkedSignCount: number;
   readonly minPillarClearanceM: number;
   readonly minHeadroomM: number;
+  readonly minAdjacentSignGapM: number;
   readonly issues: readonly SignClearanceIssue[];
 }
 
@@ -104,17 +115,41 @@ function computeWorldBox(
 }
 
 /**
- * Verifies that every suspended station sign (`station-sign`, `track-sign`, `wayfinding`)
- * clears canopy columns, furniture columns (`information`, `stair-guard`), and minimum
- * pedestrian headroom (> 2.3 m above platform top).
+ * Computes minimum 3D Euclidean gap between two axis-aligned boxes (`0` if touching/overlapping).
+ */
+function boxGapDistanceM(a: THREE.Box3, b: THREE.Box3): number {
+  const dx = Math.max(0, a.min.x - b.max.x, b.min.x - a.max.x);
+  const dy = Math.max(0, a.min.y - b.max.y, b.min.y - a.max.y);
+  const dz = Math.max(0, a.min.z - b.max.z, b.min.z - a.max.z);
+  return Math.hypot(dx, dy, dz);
+}
+
+/**
+ * Verifies that every suspended station sign (`station-sign`, `station-sign-jy16`,
+ * `track-sign`, `track-sign-jy16`, `wayfinding`) clears canopy columns, column fittings
+ * (`column`, `column-jy16`), ground furniture (`information`, `stair-guard`, `bench`),
+ * neighboring suspended signs (including asymmetric clocked ATOS spans `X in [-1.7375, +1.105]`),
+ * and minimum pedestrian headroom (> 2.3 m above platform top).
  */
 export function verifyStationSignClearance(
   placements: readonly StationHeroPlacement[],
   platformTopOffsetM: number,
   canopyPillarPoints: readonly THREE.Vector3[],
 ): SignClearanceReport {
-  const signKeys = new Set<StationHeroAssetKey>(['stationSign', 'trackSign', 'wayfinding']);
-  const blockerKeys = new Set<StationHeroAssetKey>(['information', 'stairGuard', 'bench']);
+  const signKeys = new Set<StationHeroAssetKey>([
+    'stationSign',
+    'stationSignJy16',
+    'trackSign',
+    'trackSignJy16',
+    'wayfinding',
+  ]);
+  const blockerKeys = new Set<StationHeroAssetKey>([
+    'column',
+    'columnJy16',
+    'information',
+    'stairGuard',
+    'bench',
+  ]);
 
   const signs = placements.filter((p) => signKeys.has(p.assetKey));
   const blockers = placements.filter((p) => blockerKeys.has(p.assetKey));
@@ -122,9 +157,11 @@ export function verifyStationSignClearance(
   const issues: SignClearanceIssue[] = [];
   let minPillarClearanceM = Number.POSITIVE_INFINITY;
   let minHeadroomM = Number.POSITIVE_INFINITY;
+  let minAdjacentSignGapM = Number.POSITIVE_INFINITY;
   const signCenter = new THREE.Vector3();
 
-  for (const sign of signs) {
+  for (let sIdx = 0; sIdx < signs.length; sIdx += 1) {
+    const sign = signs[sIdx] as StationHeroPlacement;
     sign.worldBounds.getCenter(signCenter);
     const signLabel = sign.label ?? `${sign.assetId}@${sign.arcSM.toFixed(1)}m`;
 
@@ -160,7 +197,7 @@ export function verifyStationSignClearance(
       }
     }
 
-    // Check 3D AABB non-overlap with ground fittings (information columns, stair guards, benches)
+    // Check 3D AABB non-overlap with column fittings & ground fittings
     for (const blocker of blockers) {
       if (sign.worldBounds.intersectsBox(blocker.worldBounds)) {
         issues.push({
@@ -168,6 +205,23 @@ export function verifyStationSignClearance(
           blockerLabel: blocker.label ?? blocker.assetId,
           distanceM: 0,
           reason: 'overlap',
+        });
+      }
+    }
+
+    // Pairwise non-overlap & safe clearance check between suspended signs (guards clocked ATOS span)
+    for (let j = sIdx + 1; j < signs.length; j += 1) {
+      const other = signs[j] as StationHeroPlacement;
+      const gapM = boxGapDistanceM(sign.worldBounds, other.worldBounds);
+      if (gapM < minAdjacentSignGapM) {
+        minAdjacentSignGapM = gapM;
+      }
+      if (sign.worldBounds.intersectsBox(other.worldBounds) || gapM < 0.5) {
+        issues.push({
+          signLabel,
+          blockerLabel: other.label ?? `${other.assetId}@${other.arcSM.toFixed(1)}m`,
+          distanceM: gapM,
+          reason: 'sign_overlap',
         });
       }
     }
@@ -182,6 +236,10 @@ export function verifyStationSignClearance(
         : platformTopOffsetM,
     minHeadroomM:
       signs.length > 0 && Number.isFinite(minHeadroomM) ? Number(minHeadroomM.toFixed(3)) : 0,
+    minAdjacentSignGapM:
+      signs.length > 1 && Number.isFinite(minAdjacentSignGapM)
+        ? Number(minAdjacentSignGapM.toFixed(3))
+        : 0,
     issues,
   };
 }
@@ -242,6 +300,20 @@ export function assembleProceduralStationPlatform(
     const hangerY = deckY + corridorHeroAssets.stationSign.heightAbovePlatformM; // +3.42 m above deck
     const hangerTowardTrackAbsM = corridorHeroAssets.canopy.hangerZM[1]; // +2.3 m in canopy local +Z (toward track)
 
+    // Station-specific W1-S4 R1 hero variants:
+    // - Shin-Okubo Track 2 (JY16): `stationSignJy16`, `trackSignJy16`, `columnJy16`
+    // - Shinjuku Track 14 (JY17) & default: `stationSign`, `trackSign`, `column`
+    const isShinOkuboJy16 =
+      spec.stationCode === 'JY16' || spec.stationId === 'sk:station:kanto:jr-east-shin-okubo';
+    const stationSignKey: 'stationSign' | 'stationSignJy16' = isShinOkuboJy16
+      ? 'stationSignJy16'
+      : 'stationSign';
+    const trackSignKey: 'trackSign' | 'trackSignJy16' = isShinOkuboJy16
+      ? 'trackSignJy16'
+      : 'trackSign';
+    const columnKey: 'column' | 'columnJy16' = isShinOkuboJy16 ? 'columnJy16' : 'column';
+    const columnAsset = corridorHeroAssets[columnKey];
+
     const [canopyStart, canopyEnd] = spec.canopyRangeSM ?? [spec.startSM + 8, spec.endSM - 8];
     const canopySpanLen = Math.max(0, canopyEnd - canopyStart);
     const bayCount = Math.floor(canopySpanLen / canopyPitchM);
@@ -272,10 +344,30 @@ export function assembleProceduralStationPlatform(
         label: `${spec.stationCode}_canopy_bay_${i}`,
       });
 
-      // Record canopy column centers at bay joints (±3 m along bay X, center Z = 0)
-      for (const pillarLocalX of [-canopyPitchM * 0.5, canopyPitchM * 0.5]) {
-        const pillarPos = new THREE.Vector3(pillarLocalX, 1.5, 0).applyMatrix4(matrix);
-        canopyPillarPoints.push(pillarPos);
+      // Canopy H-section column sits at local (0, 0, 0) in `canopy.glb`
+      const pillarPos = new THREE.Vector3(0, 1.5, 0).applyMatrix4(matrix);
+      canopyPillarPoints.push(pillarPos);
+
+      // Attach W1-S4 R1 column fittings (`column` / `columnJy16`) on alternating canopy columns
+      // using the exact same platform-level Y=0 matrix (det === +1, no negative scale), skipping stair wells
+      const nearStairOpening = (spec.stairOpenings ?? []).some(
+        (st) => Math.abs(bayS - st.centerSM) < st.lengthM * 0.5 + 1.5,
+      );
+      if (i % 2 === 1 && !nearStairOpening) {
+        const colMatrix = matrix.clone();
+        placements.push({
+          assetKey: columnKey,
+          assetId: columnAsset.id,
+          glbPath: columnAsset.glbPath,
+          arcSM: bayS,
+          matrix: colMatrix,
+          worldBounds: computeWorldBox(
+            columnAsset.boundingBoxM.min,
+            columnAsset.boundingBoxM.max,
+            colMatrix,
+          ),
+          label: `${spec.stationCode}_${columnAsset.id}_col_${i}`,
+        });
       }
 
       // Emit periodic canopy lamp sources (~24 m spacing) for W2-S3 height-encoded lamplight map
@@ -290,82 +382,101 @@ export function assembleProceduralStationPlatform(
       }
     }
 
-    // Place hanging signs strictly at canopy bay mid-spans (3.0 m away from bay-end pillars!)
-    // Lateral offset puts sign on active-track hanger beam (+2.3 m in canopy local +Z -> toward track)
+    // Place hanging signs strictly at mid-span between adjacent canopy columns (+3.0 m from bay center)
+    // along the active-track hanger beam (+2.3 m in canopy local +Z -> toward track).
+    // This gives 3.0 m longitudinal + 2.3 m lateral separation from every column/column fitting,
+    // and >= 6.0 m spacing between distinct sign bays so clocked ATOS (X in [-1.7375, +1.105] m)
+    // never overlaps neighboring signs.
     const signLatM = centerLatM - sideSign * hangerTowardTrackAbsM;
+    const usedSignSpanIndices = new Set<number>();
 
     const addHangingSign = (
-      assetKey: 'stationSign' | 'trackSign' | 'wayfinding',
-      bayIndex: number,
+      assetKey: 'stationSign' | 'stationSignJy16' | 'trackSign' | 'trackSignJy16' | 'wayfinding',
+      spanIndex: number,
       tag: string,
     ) => {
-      const bayS = bayCenters[bayIndex];
-      if (bayS === undefined) {
+      if (
+        spanIndex < 0 ||
+        spanIndex >= bayCenters.length - 1 ||
+        usedSignSpanIndices.has(spanIndex)
+      ) {
         return;
       }
+      const bayS0 = bayCenters[spanIndex];
+      const bayS1 = bayCenters[spanIndex + 1];
+      if (bayS0 === undefined || bayS1 === undefined) {
+        return;
+      }
+      const midSpanS = (bayS0 + bayS1) * 0.5;
       const asset = corridorHeroAssets[assetKey];
-      const frame = sampleTrackFrame(track, bayS);
+      const frame = sampleTrackFrame(track, midSpanS);
       const matrix = buildFrameMatrix(frame, {
         lateralOffsetM: signLatM,
         verticalOffsetM: hangerY,
         flipHeading,
         origin,
       });
+      const worldBounds = computeWorldBox(asset.boundingBoxM.min, asset.boundingBoxM.max, matrix);
+
+      // Guard against any tight-curve overlap with already placed hanging signs
+      const paddedBounds = worldBounds.clone().expandByScalar(0.25);
+      const collidesSign = placements.some(
+        (p) =>
+          (p.assetKey === 'stationSign' ||
+            p.assetKey === 'stationSignJy16' ||
+            p.assetKey === 'trackSign' ||
+            p.assetKey === 'trackSignJy16' ||
+            p.assetKey === 'wayfinding') &&
+          paddedBounds.intersectsBox(p.worldBounds),
+      );
+      if (collidesSign) {
+        return;
+      }
+
+      usedSignSpanIndices.add(spanIndex);
       placements.push({
         assetKey,
         assetId: asset.id,
         glbPath: asset.glbPath,
-        arcSM: bayS,
+        arcSM: midSpanS,
         matrix,
-        worldBounds: computeWorldBox(asset.boundingBoxM.min, asset.boundingBoxM.max, matrix),
-        label: `${spec.stationCode}_${tag}_bay_${bayIndex}`,
+        worldBounds,
+        label: `${spec.stationCode}_${tag}_span_${spanIndex}`,
       });
     };
 
-    if (bayCenters.length >= 6) {
+    const spanCount = Math.max(0, bayCenters.length - 1);
+    if (spanCount >= 6) {
       // Distribute station-name boards evenly along platform (always visible in K4a/K4b)
-      const stationBayIndices =
+      const stationSpanIndices =
         spec.tier === 3
           ? [
               2,
-              Math.floor(bayCenters.length * 0.3),
-              Math.floor(bayCenters.length * 0.55),
-              Math.floor(bayCenters.length * 0.78),
-              bayCenters.length - 3,
+              Math.floor(spanCount * 0.3),
+              Math.floor(spanCount * 0.55),
+              Math.floor(spanCount * 0.78),
+              spanCount - 3,
             ]
-          : [3, Math.floor(bayCenters.length * 0.5), bayCenters.length - 4];
+          : [3, Math.floor(spanCount * 0.5), spanCount - 4];
 
-      for (const idx of new Set(stationBayIndices)) {
-        if (idx >= 0 && idx < bayCenters.length) {
-          addHangingSign('stationSign', idx, 'station_sign');
-        }
+      for (const idx of new Set(stationSpanIndices)) {
+        addHangingSign(stationSignKey, idx, 'station_sign');
       }
 
-      // Track-number boards placed in adjacent distinct bays
-      const trackBayIndices =
+      // Clocked ATOS / track-number boards placed in distinct non-overlapping spans
+      const trackSpanIndices =
         spec.tier === 3
-          ? [
-              Math.floor(bayCenters.length * 0.2),
-              Math.floor(bayCenters.length * 0.68),
-              bayCenters.length - 2,
-            ]
-          : [Math.floor(bayCenters.length * 0.28), Math.floor(bayCenters.length * 0.72)];
-      for (const idx of new Set(trackBayIndices)) {
-        if (idx >= 0 && idx < bayCenters.length && !stationBayIndices.includes(idx)) {
-          addHangingSign('trackSign', idx, 'track_sign');
-        }
+          ? [Math.floor(spanCount * 0.18), Math.floor(spanCount * 0.66), spanCount - 1]
+          : [Math.floor(spanCount * 0.28), Math.floor(spanCount * 0.72)];
+      for (const idx of new Set(trackSpanIndices)) {
+        addHangingSign(trackSignKey, idx, 'track_sign');
       }
 
-      // Wayfinding signs (Tier 3 hub concourse guidance)
+      // Wayfinding signs (Tier 3 hub concourse guidance) in unused spans
       if (spec.tier === 3) {
-        const guideIndices = [
-          Math.floor(bayCenters.length * 0.42),
-          Math.floor(bayCenters.length * 0.86),
-        ];
-        for (const idx of guideIndices) {
-          if (idx >= 0 && idx < bayCenters.length) {
-            addHangingSign('wayfinding', idx, 'wayfinding');
-          }
+        const guideIndices = [Math.floor(spanCount * 0.42), Math.floor(spanCount * 0.86)];
+        for (const idx of new Set(guideIndices)) {
+          addHangingSign('wayfinding', idx, 'wayfinding');
         }
       }
     }
@@ -513,9 +624,9 @@ export function assembleProceduralStationPlatform(
         geo.name = `stn_hero_proxy_${asset.id}`;
 
         let mat: THREE.Material = materials.materials.mat_rail_viaduct_guardrail;
-        if (assetKey === 'stationSign') {
+        if (assetKey === 'stationSign' || assetKey === 'stationSignJy16') {
           mat = signSurfaces.station.material;
-        } else if (assetKey === 'trackSign') {
+        } else if (assetKey === 'trackSign' || assetKey === 'trackSignJy16') {
           mat = signSurfaces.track.material;
         } else if (assetKey === 'wayfinding') {
           mat = signSurfaces.wayfinding.material;
@@ -523,6 +634,8 @@ export function assembleProceduralStationPlatform(
           mat = signSurfaces.information.material;
         } else if (assetKey === 'canopy') {
           mat = materials.materials.mat_rail_platform_body;
+        } else if (assetKey === 'column' || assetKey === 'columnJy16') {
+          mat = materials.materials.mat_rail_viaduct_guardrail;
         }
 
         const inst = new THREE.InstancedMesh(geo, mat, list.length);
