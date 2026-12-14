@@ -63,3 +63,21 @@ W5-S1（`bbb1ee5`）、W5-S3（`cee6b14`）已合入。开工时先 `git merge o
 ```text
 P3.5-W5-S2，Codex Sol 原窗口续做。核对 E:\Workteree\SENKIRO\p35v2-e2e-unify、feat/p35v2-e2e-unify、干净 HEAD e6631c92102102e7958983aaa4c5d8ea5987978a。先读 E:\SENKIRO\worktrees\integration-phase-3.5\docs\dispatch\phase-3.5\round-2\w5-s2-e2e-unify.md 末尾「首次回交与续做批复」，按四条执行，保留原报告记录。不改 main，不越界，不放宽断言、超时或重试。每笔新提交正文后空一行，只加 Co-authored-by: Codex <267193182+codex@users.noreply.github.com>，逐笔核对 trailers。回交状态、完整 HEAD、报告路径、验证结果和未测项，由 Morii 转贴给总控。
 ```
+
+## 第二次回交与临时诊断批复（总控 2026-12-14）
+
+`6a3ca50a8338cc4d865a40b94df08a4a42564309` 回交 BLOCKED。新增 `5ffc061` 和 `6a3ca50` 仅改配置、票券 spec 和报告，均只署 Codex。总控核对两个 JSON 和失败 trace。原序 WebKit 运行的是调整前的 68 项，67 过、1 失败。调整后票券定点 13 过、2 条按需截图跳过，WebKit 4/4，三条内存回退仅跳过跨刷新步骤，接受此处理。新候选报告收集 298 项，两轮四配置尚未启动。维持阻塞，S4 等待。
+
+第 55 条旧地址通过。第 59 条阪急记号用例的第二次导航进入新干线页面。Worker 脚本在 +0.663 秒发起请求，约 4.4 毫秒返回 304。trace 在 +0.786 至 +15.911 秒间没有新网络请求，+15.909 秒记录 `WebGL: context lost.`，随后请求区域数据。日志缺少画布来源，不能据此认定 WebGL 导致 Worker 延迟或解释历史超时。
+
+### 原窗口诊断词（Morii 转贴）
+
+```text
+P3.5-W5-S2，Codex Sol 原窗口从 E:\Workteree\SENKIRO\p35v2-e2e-unify、feat/p35v2-e2e-unify、干净 HEAD 6a3ca50a8338cc4d865a40b94df08a4a42564309 续做。总控批准临时追加以下两处写区，仅限观察。
+
+1. apps/web/src/features/atlas/AtlasMapView.tsx 记录文档与画布标识、地图构造前后、load、pagehide、清理和 map.remove 前后、webglcontextlost/restored。区分阪急旧页和新干线新页，未观察到清理时如实记录。不要更改事件默认行为、主动释放上下文或改变地图生命周期。
+2. apps/web/src/workers/route.worker.ts 记录模块主体开始、首次收信、实际触发动态导入及完成、建网完成和首次回复。用可跨上下文对齐的时间戳（如 performance.timeOrigin + performance.now()），与导航和 trace 对照。不要改 Worker 协议或加载顺序。
+3. 在本单 apps/web 用 pnpm exec vite build 重建诊断版，避开 Turbo。PowerShell 独立端口，按当前 71 项 WebKit 原序保留失败 trace 和阶段日志，对照两次导航及正常样本。保留控制台断言、超时、重试和用例顺序。不得屏蔽 WebGL 错误。诊断轮不计入正式验收。
+4. 仅撤除自己加的诊断改动，核对两文件对起点零差异，再重建无探针产物。不得提交探针。保留原报告，补充时间线、证据路径、能确认和不能确认的结论。应用修复或扩大写区先回报最小方案，未获批不得实施。原写区内若已定位且仅需已批准的等待调整，按原门禁继续，根命令先核实 Turbo 隔离，最终候选仍需两轮四配置全量通过。不要动 main。
+每笔新提交正文后空一行，只加 Co-authored-by: Codex <267193182+codex@users.noreply.github.com>，逐笔核对 trailers。状态、完整 HEAD 和报告由 Morii 转贴给总控，不合并、不推送。
+```
