@@ -89,7 +89,7 @@ Morii 实看首轮渲染图（`platform-color.png` 等）后明确指出：**当
 
 - **体积预算放宽（避免为了省字节牺牲写实度）**：单件重点模块（如 `canopy`、`oguard`、`okubo`、`atos-board`/`track-sign`、`station-sign`）放宽至 **`≤ 400 KB`**（其余小件仍 `≤ 250 KB`），全套走廊站场桥构套件合计放宽至 **`≤ 2.5 MiB`**（仍为 Draco L8/Q16 压缩，WebGL2 零压力）。
 - **程序化/脚本生成高清晰文字与材质贴图**：允许 `bpy`/Python（如 PIL/内置像素绘制或本机系统无衬线日文字体仅作脚本栅格化输出、**严禁将外部字体文件或实拍照片像素提交入 Git**）生成清晰锐利的程序化 PNG 贴图（如 `512×128` / `512×256` / `512×512`，无损或高质压缩并直接内嵌进 GLB，同时保留 `mat_stn_*` / `mat_bridge_*` 命名规范及 UV 满幅 `[0,1]²` 映射，既保证 GLB 单独渲染即完全写实，又允许 `W2-S1` 按站动态覆盖）。
-- **保持零回归红线**：`1 unit = 1 m`、Y-Up、零非均匀缩放、Khronos `gltf-validator` 零错误零警告；新宿 14 番线与新大久保 2 番线屏蔽门继续在 `corridorHeroAssets.platformDoor` 显式禁用；绝不修改 `e235/**`、`city/**`、`shaders/**`、`@senkiro/station-3d`、`package.json` 或根 `pnpm-lock.yaml`。
+- **保持零回归红线**：`1 unit = 1 m`、Y-Up、零非均匀缩放、Khronos `gltf-validator` 零错误零警告；新宿 14 番线与新大久保 2 番线屏蔽门继续在 `corridorHeroAssets.platformDoor` 显式禁用；**保持既有 14 个 `corridorHeroAssets` 键名与原点约定向上兼容**（原地升级精细度，新增模块如挂钟/柱面件仅增量追加，以便并行推进中的 `W2-S1` 零冲突合入）；绝不修改 `e235/**`、`city/**`、`shaders/**`、`rail/**`、`station/**`、`@senkiro/station-3d`、`package.json` 或根 `pnpm-lock.yaml`。
 
 ### R1 原窗口返工启动词（总控定稿 · 2026-12-14）
 

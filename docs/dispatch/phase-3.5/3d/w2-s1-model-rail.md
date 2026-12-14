@@ -2,7 +2,7 @@
 
 | 正式单号 | 波次 | 执行模型 | 工作树 / 分支 | 放行前提 |
 |---|---|---|---|---|
-| `P3.5-3D-W2-S1` | Wave 2（程序化 3D 建模主力） | **Gemini 4 Neon** | `E:\Workteree\SENKIRO\p35-3d-model-rail` / `feat/p35-3d-model-rail` | **暂缓开窗（2026-12-14，等 `W1-S4 R1` 高精站场与桥构返工合入后更新基线放行）** |
+| `P3.5-3D-W2-S1` | Wave 2（程序化 3D 建模主力） | **Gemini 4 Neon** | `E:\Workteree\SENKIRO\p35-3d-model-rail` / `feat/p35-3d-model-rail` | **进行中（与 `W1-S4 R1` 写区互斥并行，待两者汇合后如有新增 R1 挂件再做轻适配）** |
 
 **来由**　按 Morii 指示，除 Blender 精模由 Astra 专项制作外，**更大体量的程序化 3D 建模由 Gemini 4 Neon 承担**。[技术预研](technical-research.md) §2.1、§2.3、§7 指出：连续走廊的轨道、轨枕、道床/路堤、高架桥、接触网导线、站台边沿/铺装/盲道必须沿 `@senkiro/rail-3d-core` 同一套弧长采样帧扫掠生成，并按块共用端环，才能做到跨块无缝、米制 UV 不跳变、且将 `W1-S4` 的精模构件按精确锚点实例化装配。
 

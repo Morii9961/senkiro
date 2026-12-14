@@ -4,7 +4,7 @@
 
 > 本看板独立维护 3D 并行线状态，不侵入功能线第二轮（`integration/phase-3.5`）的 `docs/status/PROJECT_STATUS.md`；待 W4 双线汇合时统一并入全仓指令盘。
 
-**总览**：共 13 单（5 波） · 已稳固合入 7（Wave 0 全波 + `W1-S1`/`S2`/`S3` + `W2-S2` `76ec67e`；另 `W2-S3` 第一段已合入 `8a167ef`） · 返工中 1（`W1-S4 R1` 高精写实重建） · 待前置合入 4（`W2-S1` 暂缓等 `W1-S4 R1`）
+**总览**：共 13 单（5 波） · 已稳固合入 7（Wave 0 全波 + `W1-S1`/`S2`/`S3` + `W2-S2` `76ec67e`；另 `W2-S3` 第一段已合入 `8a167ef`） · 进行中 / 返工 2（`W1-S4 R1`、`W2-S1` 并行） · 待前置合入 3
 
 | 波次 | 单号 | 内容 | 指定模型 | 署名行 | 工作树 | 状态 | 下一步 |
 |---|---|---|---|---|---|---|---|
@@ -15,7 +15,7 @@
 | W1 | [P3.5-3D-W1-S2](w1-s2-spatial-pipeline.md) | PLATEAU/GSI 离线空间编译器与走廊分块产线 | **Gemini 4 Neon** | Gemini | `p35-3d-pipeline` | **已合入 `c137a52`** | 无（28 块 256 m 0 m 接缝，已放行 `W2-S2`） |
 | W1 | [P3.5-3D-W1-S3](w1-s3-blender-e235.md) | **Blender 精模**：E235-000 编组、独立门层级与单窗段简化客舱 | **Codex GPT-6.3 Astra** | Codex | `p35-3d-blender-e235` | **已合入 `953d62c`** | 无（R1 6 件 433 KB，已放行 `W1-S4` 与 `W2-S3`） |
 | W1 | [P3.5-3D-W1-S4](w1-s4-blender-station.md) | **Blender 精模**：新宿 14 番线雨棚、站牌、屏蔽门与大ガード桥构 | **Codex GPT-6.3 Astra** | Codex | `p35-3d-blender-station` | **R1 返工中** | Morii 要求完全还原真实 JR 站台/ATOS 発車標/駅名標/铆钉雨棚；原窗口贴 R1 返工词 |
-| W2 | [P3.5-3D-W2-S1](w2-s1-model-rail.md) | **程序化 3D 建模**：铁路轨道、高架桥、站台面与合批装配 | **Gemini 4 Neon** | Gemini | `p35-3d-model-rail` | **暂缓待 R1** | 工作树已建，等 `W1-S4 R1` 合入后同步新清单再开工 |
+| W2 | [P3.5-3D-W2-S1](w2-s1-model-rail.md) | **程序化 3D 建模**：铁路轨道、高架桥、站台面与合批装配 | **Gemini 4 Neon** | Gemini | `p35-3d-model-rail` | **进行中 / 并行推进** | 写区与 `W1-S4 R1` 完全互斥，正常跑完；若 R1 有新增挂件再做轻适配 |
 | W2 | [P3.5-3D-W2-S2](w2-s2-model-city.md) | **程序化 3D 建模与着色器**：东京街区立面、窗光、屋顶与植被 | **Gemini 4 Neon** | Gemini | `p35-3d-model-city` | **已合入 `76ec67e`** | 无（23/23 单测、四症状全过、900 m 显存 3.47 MiB） |
 | W2 | [P3.5-3D-W2-S3](w2-s3-scene-engine.md) | **WebGL2 列车场景引擎**：独立 Worker 流送、四时段光照与三机位 | **Gemini 4 Neon** | Gemini | `p35-3d-scene-engine` | **第一段已合入 `8a167ef`** | 14/14 单测全过；等 `W2-S1`/`W2-S2` 合入后接实景总装 |
 | W3 | [P3.5-3D-W3-S1](w3-s1-web-slice.md) | 垂直切片 V 前端集成、双向站内联动与返回快照 | **Gemini 4 Neon** | Gemini | `p35-3d-web-slice`（待建） | 待 W2 全部合入 | W2 全部合入后建树放行 |

@@ -1179,11 +1179,11 @@
         "wave": "W2",
         "title": "程序化铁路与站场 3D 建模（道床、高架、站台与合批）",
         "executor": "Gemini 4 Neon",
-        "window_state": "paused",
+        "window_state": "in_progress",
         "worktree": "E:/Workteree/SENKIRO/p35-3d-model-rail",
         "brief": "docs/dispatch/phase-3.5/3d/w2-s1-model-rail.md",
-        "last_handback": "工作树已建，暂缓开窗等 W1-S4 R1 合入",
-        "next_step": "等 W1-S4 R1 合入后同步最新清单再开工"
+        "last_handback": "已开窗并行推进，写区与 W1-S4 R1 互斥",
+        "next_step": "正常跑完回交；待 W1-S4 R1 合入后按需轻适配新增挂件"
       },
       {
         "id": "P3.5-3D-W2-S2",
