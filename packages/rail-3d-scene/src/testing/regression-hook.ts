@@ -53,6 +53,8 @@ export interface RenderTelemetryStats {
   readonly camera: CameraSnapshot;
   readonly exposure: number;
   readonly canopyFactor: number;
+  readonly canopyFillActiveCount: number;
+  readonly canopyFillPeakIntensity: number;
   readonly doorSyncAllowed: boolean;
   readonly doorFraction: number;
   readonly cabinMounted: boolean;

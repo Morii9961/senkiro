@@ -35,6 +35,9 @@ export {
   type CameraOpticalSpec,
   type CameraRigOptions,
   type CameraSnapshot,
+  FORWARD_CAMERA_LOCAL_X,
+  FORWARD_CAMERA_LOCAL_Y,
+  FORWARD_CAMERA_PITCH_DEG,
   RailCameraRig,
 } from './camera/camera-rig.ts';
 export {
@@ -84,11 +87,16 @@ export {
   type QualityTierProfile,
 } from './lighting/presets-and-exposure.ts';
 export {
+  type CanopyFillLightState,
   configureLinearWebGLRenderer,
   enforceLinearPbrMaterial,
   type LightingRigOptions,
   type LightingUpdateResult,
   SceneLightingRig,
+  STATION_CANOPY_FILL_DISTANCE_M,
+  STATION_CANOPY_FILL_LIGHT_COUNT,
+  STATION_CANOPY_FIXTURE_OFFSET_Y_M,
+  STATION_CANOPY_FLUORESCENT_HEX,
 } from './lighting/sky-ibl-shadow.ts';
 export {
   computePresetSolarEphemeris,

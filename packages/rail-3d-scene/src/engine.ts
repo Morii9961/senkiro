@@ -1,4 +1,5 @@
-import type { PhysicalTrack, StoppingAnchor } from '@senkiro/contracts';
+import type { LocalMetricPosition, PhysicalTrack, StoppingAnchor } from '@senkiro/contracts';
+import { corridorHeroAssets } from '@senkiro/rail-3d-assets';
 import {
   createRunClock,
   type E235Consist,
@@ -6,6 +7,7 @@ import {
   type RunSample,
   type RunTimeline,
   sampleRunClock,
+  sampleTrack,
   seekRunCheckpoint,
   seekRunClock,
   setRunClockControls,
@@ -42,7 +44,11 @@ import {
   GpuResourceRegistry,
 } from './gpu/lifecycle.ts';
 import type { CanopyZone } from './lighting/presets-and-exposure.ts';
-import { configureLinearWebGLRenderer, SceneLightingRig } from './lighting/sky-ibl-shadow.ts';
+import {
+  configureLinearWebGLRenderer,
+  SceneLightingRig,
+  STATION_CANOPY_FIXTURE_OFFSET_Y_M,
+} from './lighting/sky-ibl-shadow.ts';
 import type { SolarObserver } from './lighting/solar-ephemeris.ts';
 import { CorridorStreamScheduler } from './streaming/scheduler.ts';
 import {
@@ -501,6 +507,25 @@ export function createRailSceneEngine(options: RailSceneEngineOptions): RailScen
     });
     scene.add(railAdapter.root);
 
+    // Register station canopy fluorescent fill anchors (Shin-Okubo Track 2 & Shinjuku Track 14)
+    // from cool-white platform canopy lamps (excluding warm sodium road underpass lamps 0xffaa55).
+    const platformCanopyAnchors: LocalMetricPosition[] = railAdapter
+      .getStreetLamps()
+      .filter((lamp) => lamp.colorHex !== 0xffaa55)
+      .map((lamp) => ({
+        x: lamp.position.x,
+        y: lamp.position.y + STATION_CANOPY_FIXTURE_OFFSET_Y_M,
+        z: lamp.position.z,
+      }));
+    if (platformCanopyAnchors.length === 0) {
+      for (const stop of [options.departureStop, options.arrivalStop]) {
+        const clampedS = Math.max(0, Math.min(options.track.lengthM, stop.arcSM - 12));
+        const pt = sampleTrack(options.track, clampedS).position;
+        platformCanopyAnchors.push({ x: pt.x, y: pt.y + 4.25, z: pt.z });
+      }
+    }
+    lightingRig.setCanopyFillAnchors(platformCanopyAnchors);
+
     cityAdapter =
       options.cityAdapter ??
       (worldMode === 'greybox_placeholder'
@@ -601,6 +626,12 @@ export function createRailSceneEngine(options: RailSceneEngineOptions): RailScen
           mountedHeroGlbs = mountCorridorHeroInstances(templateMap, placements, registry);
           scene.add(mountedHeroGlbs.root);
           heroInstanceCount = mountedHeroGlbs.totalInstances;
+
+          // Hide matching W2-S1 procedural bounding-box proxies once real GLB hero meshes mount
+          const hiddenProxyIds = new Set<string>(
+            mountedHeroGlbs.mountedAssetKeys.map((key) => corridorHeroAssets[key].id),
+          );
+          railAdapter?.setHeroProxyVisibility?.(hiddenProxyIds);
         }
       }
     }
@@ -721,6 +752,8 @@ export function createRailSceneEngine(options: RailSceneEngineOptions): RailScen
       camera: state.camera,
       exposure: state.exposure,
       canopyFactor: state.canopyFactor,
+      canopyFillActiveCount: lightingRig?.getCanopyFillLightState().activeCount ?? 0,
+      canopyFillPeakIntensity: lightingRig?.getCanopyFillLightState().peakIntensity ?? 0,
       doorSyncAllowed: state.doorSyncAllowed,
       doorFraction: state.doorFraction,
       cabinMounted: state.cabin.mounted,

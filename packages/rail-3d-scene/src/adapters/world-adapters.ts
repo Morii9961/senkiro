@@ -54,6 +54,7 @@ export interface ProceduralRailAdapter {
   getStreetLamps(): readonly StreetLampSource[];
   getStats(): RailAdapterStats;
   getHeroPlacements?(): readonly CorridorHeroPlacementRecord[];
+  setHeroProxyVisibility?(hiddenAssetIds: ReadonlySet<string>): void;
   getAssembly?(): ProceduralRailCorridorAssembly | null;
   dispose(): void;
 }
@@ -106,6 +107,64 @@ export interface ProceduralRailCorridorAdapterOptions {
 }
 
 /**
+ * Builds an open inverted-U overhead catenary portal arch matching `corridorHeroAssets.portal`
+ * (`X ∈ [-0.36, 0.36], Y ∈ [0, 7.99], Z ∈ [-4.56, 4.56]`) so the procedural fallback proxy never
+ * places a solid wall across the train clearance envelope (`Z ∈ [-4.0, +4.0], Y ∈ [0, 6.65]`).
+ */
+function buildOpenCatenaryPortalGeometry(): THREE.BufferGeometry {
+  const parts: THREE.BoxGeometry[] = [
+    new THREE.BoxGeometry(0.42, 7.99, 0.42), // left mast at Z = -4.35
+    new THREE.BoxGeometry(0.42, 7.99, 0.42), // right mast at Z = +4.35
+    new THREE.BoxGeometry(0.48, 0.95, 9.12), // top crossbeam at Y = 7.25
+  ];
+  parts[0]?.translate(0, 3.995, -4.35);
+  parts[1]?.translate(0, 3.995, 4.35);
+  parts[2]?.translate(0, 7.25, 0);
+
+  let totalVerts = 0;
+  let totalIdx = 0;
+  for (const part of parts) {
+    totalVerts += part.attributes.position?.count ?? 0;
+    totalIdx += part.index?.count ?? 0;
+  }
+
+  const positions = new Float32Array(totalVerts * 3);
+  const normals = new Float32Array(totalVerts * 3);
+  const uvs = new Float32Array(totalVerts * 2);
+  const indices = new Uint32Array(totalIdx);
+
+  let vOffset = 0;
+  let iOffset = 0;
+  for (const part of parts) {
+    const pos = part.attributes.position as THREE.BufferAttribute;
+    const norm = part.attributes.normal as THREE.BufferAttribute;
+    const uv = part.attributes.uv as THREE.BufferAttribute;
+    const idx = part.index as THREE.BufferAttribute;
+
+    positions.set(pos.array as Float32Array, vOffset * 3);
+    normals.set(norm.array as Float32Array, vOffset * 3);
+    uvs.set(uv.array as Float32Array, vOffset * 2);
+    for (let k = 0; k < idx.count; k += 1) {
+      indices[iOffset + k] = idx.getX(k) + vOffset;
+    }
+    vOffset += pos.count;
+    iOffset += idx.count;
+    part.dispose();
+  }
+
+  const merged = new THREE.BufferGeometry();
+  merged.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+  merged.setAttribute('normal', new THREE.BufferAttribute(normals, 3));
+  merged.setAttribute('uv', new THREE.BufferAttribute(uvs, 2));
+  merged.setIndex(new THREE.BufferAttribute(indices, 1));
+  merged.computeBoundingBox();
+  merged.computeBoundingSphere();
+  return merged;
+}
+
+const HERO_PROXY_ID_RE = /(?:^rail_hero_instanced_|_instanced_)([a-z0-9-]+)$/;
+
+/**
  * Stage 2 default real procedural rail & station world adapter (`sourceKind: 'procedural_real'`).
  * Wraps W2-S1 `createProceduralRailWorldAdapter()`, exposes all 20 canopy/underpass lamps
  * and W1-S4 hero placement matrices, and registers all GPU resources in `GpuResourceRegistry`.
@@ -147,6 +206,19 @@ export function createProceduralRailCorridorAdapter(
         registry,
       });
 
+      // Replace solid bounding-box catenary portal proxy with an open inverted-U arch (same 1 draw call)
+      // so the forward camera view along the centerline is 100% unobstructed even before GLBs load.
+      inner.root.traverse((obj) => {
+        const mesh = obj as Partial<THREE.InstancedMesh>;
+        if (mesh.isMesh && obj.name === 'rail_hero_instanced_portal' && mesh.geometry) {
+          const oldGeo = mesh.geometry;
+          const openPortalGeo = buildOpenCatenaryPortalGeometry();
+          mesh.geometry = openPortalGeo;
+          registry.untrackAndDisposeGeometry(oldGeo);
+          registry.trackGeometry(openPortalGeo);
+        }
+      });
+
       // Ensure textures (e.g., un-tone-mapped dynamic station sign textures) are also tracked.
       registry.trackObject3D(inner.root);
       root.add(inner.root);
@@ -179,6 +251,25 @@ export function createProceduralRailCorridorAdapter(
     },
     getHeroPlacements() {
       return heroPlacements;
+    },
+    setHeroProxyVisibility(hiddenAssetIds) {
+      if (!inner) {
+        return;
+      }
+      inner.root.traverse((obj) => {
+        const mesh = obj as Partial<THREE.Mesh>;
+        if (!mesh.isMesh) {
+          return;
+        }
+        const match = HERO_PROXY_ID_RE.exec(obj.name);
+        if (!match) {
+          return;
+        }
+        const assetId = match[1];
+        if (assetId) {
+          obj.visible = !hiddenAssetIds.has(assetId);
+        }
+      });
     },
     getAssembly() {
       return inner ? inner.getAssembly() : null;

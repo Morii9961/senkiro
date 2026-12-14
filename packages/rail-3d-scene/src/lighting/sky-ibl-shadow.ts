@@ -75,10 +75,23 @@ export interface LightingRigOptions {
   readonly staticShadowSunStepDeg?: number;
 }
 
+export const STATION_CANOPY_FLUORESCENT_HEX = 0xebf3ff;
+export const STATION_CANOPY_FILL_LIGHT_COUNT = 4;
+export const STATION_CANOPY_FILL_DISTANCE_M = 46;
+export const STATION_CANOPY_FIXTURE_OFFSET_Y_M = 3.15;
+
+export interface CanopyFillLightState {
+  readonly activeCount: number;
+  readonly totalIntensity: number;
+  readonly peakIntensity: number;
+  readonly positions: readonly LocalMetricPosition[];
+}
+
 export interface LightingUpdateResult {
   readonly solar: SolarEphemerisResult;
   readonly params: LightingLookbookParams;
   readonly exposure: ExposureState;
+  readonly canopyFill: CanopyFillLightState;
   readonly pmremRebuilt: boolean;
   readonly staticShadowRefreshed: boolean;
   readonly lamplightUpdated: boolean;
@@ -129,6 +142,8 @@ export class SceneLightingRig {
   readonly root = new THREE.Group();
   readonly sunLight: THREE.DirectionalLight;
   readonly hemiLight: THREE.HemisphereLight;
+  /** Low-overhead non-shadow cool-white fluorescent fill pool under station canopies (0 extra draw calls). */
+  readonly canopyFillLights: readonly THREE.PointLight[];
   readonly skyMesh: THREE.Mesh;
   readonly skyMaterial: THREE.ShaderMaterial;
   readonly fog: THREE.FogExp2;
@@ -140,6 +155,13 @@ export class SceneLightingRig {
   private readonly canopyZones: readonly CanopyZone[];
   private readonly pmremAltitudeStepDeg: number;
   private readonly staticShadowSunStepDeg: number;
+  private canopyFillAnchors: LocalMetricPosition[] = [];
+  private lastCanopyFillState: CanopyFillLightState = {
+    activeCount: 0,
+    totalIntensity: 0,
+    peakIntensity: 0,
+    positions: [],
+  };
 
   private currentSolar: SolarEphemerisResult;
   private currentParams: LightingLookbookParams;
@@ -183,6 +205,21 @@ export class SceneLightingRig {
     );
     this.hemiLight.name = 'senkiro_hemi_light';
     this.root.add(this.hemiLight);
+
+    const fillPool: THREE.PointLight[] = [];
+    for (let i = 0; i < STATION_CANOPY_FILL_LIGHT_COUNT; i += 1) {
+      const light = new THREE.PointLight(
+        STATION_CANOPY_FLUORESCENT_HEX,
+        0,
+        STATION_CANOPY_FILL_DISTANCE_M,
+        2,
+      );
+      light.name = `senkiro_canopy_fill_${i}`;
+      light.castShadow = false;
+      this.root.add(light);
+      fillPool.push(light);
+    }
+    this.canopyFillLights = fillPool;
 
     const skyGeo = this.registry.trackGeometry(new THREE.SphereGeometry(2800, 32, 16));
     this.skyMaterial = this.registry.trackMaterial(
@@ -260,6 +297,85 @@ export class SceneLightingRig {
     return new THREE.Vector3()
       .subVectors(this.sunLight.position, this.sunLight.target.position)
       .normalize();
+  }
+
+  getCanopyFillLightState(): CanopyFillLightState {
+    return this.lastCanopyFillState;
+  }
+
+  /**
+   * Register world-space fluorescent fixture anchor positions underneath station canopies
+   * (Shin-Okubo Track 2 & Shinjuku Track 14). The 4-light non-shadow pool binds dynamically
+   * to the nearest anchors each frame with zero shader recompiles and zero extra draw calls.
+   */
+  setCanopyFillAnchors(anchors: readonly LocalMetricPosition[]): void {
+    this.canopyFillAnchors = anchors.map((a) => ({ x: a.x, y: a.y, z: a.z }));
+  }
+
+  private updateCanopyFillLights(
+    focus: LocalMetricPosition,
+    baseIntensity: number,
+  ): CanopyFillLightState {
+    const tierScale = this.qualityProfile.tier === 'compat' ? 0.85 : 1.0;
+    const targetIntensity = Math.max(0, baseIntensity * tierScale);
+
+    if (targetIntensity <= 0.01 || this.canopyFillAnchors.length === 0) {
+      for (const light of this.canopyFillLights) {
+        light.intensity = 0;
+      }
+      this.lastCanopyFillState = {
+        activeCount: 0,
+        totalIntensity: 0,
+        peakIntensity: 0,
+        positions: [],
+      };
+      return this.lastCanopyFillState;
+    }
+
+    const ranked = this.canopyFillAnchors
+      .map((anchor) => ({
+        anchor,
+        dist: Math.hypot(anchor.x - focus.x, anchor.z - focus.z),
+      }))
+      .sort((a, b) => a.dist - b.dist);
+
+    let activeCount = 0;
+    let totalIntensity = 0;
+    let peakIntensity = 0;
+    const positions: LocalMetricPosition[] = [];
+
+    for (let i = 0; i < this.canopyFillLights.length; i += 1) {
+      const light = this.canopyFillLights[i];
+      const candidate = ranked[i];
+      if (!light) {
+        continue;
+      }
+      if (!candidate || candidate.dist > 160) {
+        light.intensity = 0;
+        continue;
+      }
+      // Smooth fade between 110 m and 160 m from train/camera focus
+      const fade = candidate.dist <= 110 ? 1 : Math.max(0, 1 - (candidate.dist - 110) / 50);
+      const intensity = targetIntensity * fade;
+      light.position.set(candidate.anchor.x, candidate.anchor.y, candidate.anchor.z);
+      light.intensity = intensity;
+      if (intensity > 0.01) {
+        activeCount += 1;
+        totalIntensity += intensity;
+        if (intensity > peakIntensity) {
+          peakIntensity = intensity;
+        }
+        positions.push(candidate.anchor);
+      }
+    }
+
+    this.lastCanopyFillState = {
+      activeCount,
+      totalIntensity,
+      peakIntensity,
+      positions,
+    };
+    return this.lastCanopyFillState;
   }
 
   setQualityTier(tier: QualityTier): void {
@@ -340,10 +456,16 @@ export class SceneLightingRig {
       options.forceLamplight === true,
     );
 
+    const canopyFill = this.updateCanopyFillLights(
+      options.focusPosition,
+      this.currentParams.canopyFillLightIntensity,
+    );
+
     return {
       solar: this.currentSolar,
       params: this.currentParams,
       exposure,
+      canopyFill,
       pmremRebuilt,
       staticShadowRefreshed,
       lamplightUpdated,

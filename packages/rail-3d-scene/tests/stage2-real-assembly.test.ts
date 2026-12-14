@@ -10,6 +10,7 @@ import {
   createRunTimeline,
   createShinjukuCorridorStops,
   readE235Dimensions,
+  solveE235Pose,
 } from '@senkiro/rail-3d-core';
 import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
@@ -17,16 +18,22 @@ import { describe, expect, it } from 'vitest';
 import e235Evidence from '../../../docs/3d-research/e235-dimensions.json';
 import corridorEvidence from '../../../docs/3d-research/shinjuku-anchor-control-points.json';
 import {
+  createE235FallbackTemplates,
   createProceduralCityWorldAdapter,
   createProceduralRailCorridorAdapter,
   createRailSceneEngine,
+  E235ConsistRenderer,
   EXPOSURE_MAX,
   EXPOSURE_MIN,
+  FORWARD_CAMERA_LOCAL_X,
+  GpuResourceRegistry,
   HeightEncodedLamplightMap,
   LIGHTING_PRESETS,
+  RailCameraRig,
   resolveDynamicAssetCatalog,
   SCENE_CAMERA_PRESETS,
   type SceneEngineEvent,
+  STATION_CANOPY_FLUORESCENT_HEX,
 } from '../src/index.ts';
 
 function createBufferedRealCorridorFixture() {
@@ -342,4 +349,163 @@ describe('Stage 2 · Real W2-S1 + W2-S2 + E235 full-corridor assembly, lighting 
     expect(() => noGlEngine.step(1000)).not.toThrow();
     noGlEngine.dispose();
   }, 20_000);
+
+  it('keeps forward camera unobstructed at K0–K4 with zero E235 nose self-occlusion or centerline portal wall and hides proxies on GLB mount', async () => {
+    // 1. Forward camera sits strictly ahead of E235 lead bounding box max X (+10.00 m) & cab nose (+9.82 m)
+    expect(FORWARD_CAMERA_LOCAL_X).toBeGreaterThan(e235Assets.leadLod0.boundingBoxM.max[0]);
+    expect(FORWARD_CAMERA_LOCAL_X - 9.82).toBeGreaterThan(0.25); // strictly > forward near plane
+
+    // 2. Raycast forward camera at K0, K1 (t=8s), K2, K3, K4 against real E235 + W2-S1 rail/station
+    const fixture = createBufferedRealCorridorFixture();
+    const registry = new GpuResourceRegistry();
+    const scene = new THREE.Scene();
+    const templates = createE235FallbackTemplates(registry);
+    const consistRenderer = new E235ConsistRenderer(templates, registry);
+    scene.add(consistRenderer.root);
+
+    const railAdapter = createProceduralRailCorridorAdapter();
+    railAdapter.build({
+      track: fixture.track,
+      departureStop: fixture.departureStop,
+      arrivalStop: fixture.arrivalStop,
+      registry,
+    });
+    scene.add(railAdapter.root);
+
+    const rig = new RailCameraRig({ initialPreset: 'forward' });
+    for (const cp of ['K0', 'K1', 'K2', 'K3', 'K4'] as const) {
+      const sample = fixture.timeline.sample(fixture.timeline.checkpointTime(cp), false);
+      const pose = solveE235Pose(fixture.track, fixture.consist, sample.arcSM);
+      const snap = rig.update({
+        pose,
+        track: fixture.track,
+        arrivalStop: fixture.arrivalStop,
+        dtMs: 0,
+        instant: true,
+      });
+      consistRenderer.applyPose(
+        pose,
+        new THREE.Vector3(snap.position.x, snap.position.y, snap.position.z),
+      );
+      scene.updateMatrixWorld(true);
+
+      const origin = new THREE.Vector3(snap.position.x, snap.position.y, snap.position.z);
+      const dir = new THREE.Vector3(
+        snap.target.x - snap.position.x,
+        snap.target.y - snap.position.y,
+        snap.target.z - snap.position.z,
+      ).normalize();
+
+      // Zero self-occlusion against any E235 car mesh
+      const trainHits = new THREE.Raycaster(origin, dir, 0.01, 40).intersectObject(
+        consistRenderer.root,
+        true,
+      );
+      expect(trainHits.filter((h) => h.object.visible)).toHaveLength(0);
+
+      // Zero near-field (< 45 m) occlusion from catenary portal wall or any hero/station structure;
+      // the -2.5 deg downward pitch ray may naturally meet the rising trackbed > 20 m ahead.
+      const railHits = new THREE.Raycaster(origin, dir, 0.01, 45)
+        .intersectObject(railAdapter.root, true)
+        .filter((h) => h.object.visible);
+      expect(
+        railHits.filter(
+          (h) =>
+            h.object.name.startsWith('rail_hero_instanced_') ||
+            h.object.name.includes('_instanced_'),
+        ),
+      ).toHaveLength(0);
+      expect(railHits.filter((h) => h.distance < 20)).toHaveLength(0);
+    }
+
+    railAdapter.dispose();
+    consistRenderer.dispose();
+    registry.disposeAll();
+
+    // 3. When real GLBs load in createRailSceneEngine, matching W2-S1 proxies hide while 404 proxies remain visible
+    const engineRail = createProceduralRailCorridorAdapter();
+    const engine = createRailSceneEngine({
+      ...fixture,
+      railAdapter: engineRail,
+      headless: true,
+    });
+    engine.mount();
+    await engine.loadGlbAssetsAsync({
+      baseUrl: '/static/3d',
+      loadE235: false,
+      loadCorridorHeroes: true,
+      loadHeroGlbAsync: async (_url, key) => {
+        if (key === 'oguard') {
+          throw new Error('HTTP 404 Not Found: oguard.glb');
+        }
+        const g = new THREE.Group();
+        g.add(
+          new THREE.Mesh(
+            new THREE.BoxGeometry(0.5, 0.5, 0.5),
+            new THREE.MeshStandardMaterial({ name: `mat_glb_${key}` }),
+          ),
+        );
+        return g;
+      },
+    });
+
+    const portalProxy = engineRail.root.getObjectByName('rail_hero_instanced_portal');
+    const oguardProxy = engineRail.root.getObjectByName('rail_hero_instanced_oguard');
+    expect(portalProxy?.visible).toBe(false);
+    expect(oguardProxy?.visible).toBe(true);
+    engine.dispose();
+  });
+
+  it('activates cool-white station canopy fluorescent fill lights at night and blue_hour for Shinjuku Track 14 and Shin-Okubo Track 2 within exposure and draw call budgets', () => {
+    const fixture = createBufferedRealCorridorFixture();
+    const engine = createRailSceneEngine({
+      ...fixture,
+      headless: true,
+      initialWallTimeMs: 0,
+      initialQualityTier: 'default',
+    });
+    engine.mount();
+    const hook = engine.getRegressionHook();
+
+    // Check both Shinjuku Track 14 (K4 platform_side) and Shin-Okubo Track 2 (K0 forward)
+    for (const [cp, cam] of [
+      ['K4', 'platform_side'],
+      ['K0', 'forward'],
+    ] as const) {
+      const nightStats = hook.applyDeterministicState({
+        checkpointName: cp,
+        lightingPreset: 'night',
+        cameraPreset: cam,
+        qualityTier: 'default',
+      });
+      expect(nightStats.canopyFillActiveCount).toBeGreaterThanOrEqual(2);
+      expect(nightStats.canopyFillPeakIntensity).toBeGreaterThanOrEqual(60);
+      expect(nightStats.exposure).toBeGreaterThanOrEqual(EXPOSURE_MIN);
+      expect(nightStats.exposure).toBeLessThanOrEqual(EXPOSURE_MAX);
+      expect(nightStats.drawCalls).toBeLessThanOrEqual(400);
+
+      const blueStats = hook.applyDeterministicState({
+        checkpointName: cp,
+        lightingPreset: 'blue_hour',
+        cameraPreset: cam,
+        qualityTier: 'default',
+      });
+      expect(blueStats.canopyFillActiveCount).toBeGreaterThanOrEqual(2);
+      expect(blueStats.canopyFillPeakIntensity).toBeGreaterThanOrEqual(35);
+      expect(blueStats.exposure).toBeGreaterThanOrEqual(EXPOSURE_MIN);
+      expect(blueStats.exposure).toBeLessThanOrEqual(EXPOSURE_MAX);
+
+      const noonStats = hook.applyDeterministicState({
+        checkpointName: cp,
+        lightingPreset: 'noon',
+        cameraPreset: cam,
+        qualityTier: 'default',
+      });
+      expect(noonStats.canopyFillActiveCount).toBe(0);
+      expect(noonStats.canopyFillPeakIntensity).toBe(0);
+    }
+
+    expect(STATION_CANOPY_FLUORESCENT_HEX).toBe(0xebf3ff);
+    engine.dispose();
+  });
 });

@@ -24,6 +24,8 @@ export interface LightingLookbookParams {
   readonly windowEmissive: number;
   readonly lampGroundGain: number;
   readonly canopyEmissiveIntensity: number;
+  /** Local cool-white fluorescent PointLight intensity (candela, decay=2) under station canopies. */
+  readonly canopyFillLightIntensity: number;
   readonly headlightEmissive: number;
   readonly taillightEmissive: number;
   readonly baseExposure: number;
@@ -112,6 +114,7 @@ export const LIGHTING_LOOKBOOK_PRESETS: Readonly<Record<LightingPresetId, Lighti
       windowEmissive: 0.0,
       lampGroundGain: 0.0,
       canopyEmissiveIntensity: 0.35,
+      canopyFillLightIntensity: 0.0,
       headlightEmissive: 0.6,
       taillightEmissive: 0.5,
       baseExposure: 1.0,
@@ -135,6 +138,7 @@ export const LIGHTING_LOOKBOOK_PRESETS: Readonly<Record<LightingPresetId, Lighti
       windowEmissive: 0.18,
       lampGroundGain: 0.12,
       canopyEmissiveIntensity: 0.85,
+      canopyFillLightIntensity: 14.0,
       headlightEmissive: 1.4,
       taillightEmissive: 1.2,
       baseExposure: 1.05,
@@ -158,6 +162,7 @@ export const LIGHTING_LOOKBOOK_PRESETS: Readonly<Record<LightingPresetId, Lighti
       windowEmissive: 0.78,
       lampGroundGain: 0.72,
       canopyEmissiveIntensity: 1.45,
+      canopyFillLightIntensity: 42.0,
       headlightEmissive: 2.1,
       taillightEmissive: 1.8,
       baseExposure: 1.12,
@@ -181,6 +186,7 @@ export const LIGHTING_LOOKBOOK_PRESETS: Readonly<Record<LightingPresetId, Lighti
       windowEmissive: 1.0,
       lampGroundGain: 1.0,
       canopyEmissiveIntensity: 1.75,
+      canopyFillLightIntensity: 72.0,
       headlightEmissive: 2.5,
       taillightEmissive: 2.1,
       baseExposure: 1.18,
@@ -289,6 +295,11 @@ export function evaluateLightingFromSolar(solar: SolarEphemerisResult): Lighting
     canopyEmissiveIntensity: lerpNum(
       lo.params.canopyEmissiveIntensity,
       hi.params.canopyEmissiveIntensity,
+      t,
+    ),
+    canopyFillLightIntensity: lerpNum(
+      lo.params.canopyFillLightIntensity,
+      hi.params.canopyFillLightIntensity,
       t,
     ),
     headlightEmissive: lerpNum(lo.params.headlightEmissive, hi.params.headlightEmissive, t),
