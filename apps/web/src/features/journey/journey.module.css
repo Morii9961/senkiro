@@ -643,7 +643,7 @@
   border-color: var(--sk-color-accent, #b8432a);
 }
 
-.entryPathChoice span {
+.entryPathChoice > span {
   display: grid;
   gap: 0.25rem;
   overflow-wrap: anywhere;
@@ -1073,4 +1073,17 @@
 .selectedLineSymbol {
   display: inline-flex;
   margin-top: var(--sk-space-1, 4px);
+}
+
+/* Line symbols in the ride-entry candidates and leg headers (P3.5-W5-S1). */
+.entryLineSymbols {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.entryLineArrow {
+  color: var(--sk-color-text-subtle, #6b7280);
+  font-weight: 400;
 }
