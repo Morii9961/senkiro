@@ -154,11 +154,39 @@ export function StationNumberMarks({ numbers, lang, className }: StationNumberMa
   );
 }
 
-/** One credit line per CC BY / CC BY-SA symbol file, worded as in the Atlas entry footer. */
-export function symbolCreditLines(lang: Locale): { source: CommonsSymbolSource; text: string }[] {
+export interface SymbolCreditGroup {
+  /** Credit line, worded as in the Atlas entry footer. */
+  text: string;
+  /** The Commons files it covers, each linked to its file page. */
+  files: { source: CommonsSymbolSource; title: string }[];
+}
+
+/** Commons file title from its page URL (`…/wiki/File:Seibu_Shinjuku.svg` → `Seibu Shinjuku.svg`). */
+export function commonsFileTitle(page: string): string {
+  const raw = page.slice(page.indexOf('File:') + 'File:'.length);
+  try {
+    return decodeURIComponent(raw).replace(/_/g, ' ');
+  } catch {
+    return raw;
+  }
+}
+
+/**
+ * Credits for the CC BY / CC BY-SA symbol files (the data behind the entry footer and the map
+ * attribution), one line per distinct credit with every file it covers.
+ */
+export function symbolCreditGroups(lang: Locale): SymbolCreditGroup[] {
   const template = ATLAS_EXTRA_MESSAGES[lang].facts.symbolCredit;
-  return symbolAttributions().map((source) => ({
-    source,
-    text: formatTemplate(template, { author: source.author, license: source.license }),
-  }));
+  const groups: SymbolCreditGroup[] = [];
+  for (const source of symbolAttributions()) {
+    const text = formatTemplate(template, { author: source.author, license: source.license });
+    const file = { source, title: commonsFileTitle(source.commonsPage) };
+    const group = groups.find((item) => item.text === text);
+    if (group === undefined) {
+      groups.push({ text, files: [file] });
+    } else {
+      group.files.push(file);
+    }
+  }
+  return groups;
 }

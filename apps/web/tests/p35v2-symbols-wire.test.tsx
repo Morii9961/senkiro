@@ -137,10 +137,11 @@ describe('P3.5-W5-S1 source table assumptions', () => {
 // ── Route ────────────────────────────────────────────────────────────────────────────────
 
 const demoItinerary = DEMO_ROUTE_SCENARIO.plans[0]?.itineraries[0] as RouteItinerary;
-const demoRide = demoItinerary.legs.find((leg): leg is RouteRideLeg => leg.kind === 'ride');
-if (demoRide === undefined) {
+const foundRide = demoItinerary.legs.find((leg): leg is RouteRideLeg => leg.kind === 'ride');
+if (foundRide === undefined) {
   throw new Error('demo itinerary has no ride');
 }
+const demoRide: RouteRideLeg = foundRide;
 
 function rideOn(id: string, line: string, from: SkId<'station'>, to: SkId<'station'>) {
   return {
@@ -232,7 +233,7 @@ describe('Route — itinerary card and detail (fare tree section)', () => {
   it('area comparison shows each service family with its line symbol', () => {
     const itineraries = (DEMO_ROUTE_SCENARIO.plans[0]?.itineraries ?? []).map((item) => ({
       ...item,
-      provenance: { ...item.provenance, dataNature: 'secondary' as const },
+      provenance: { ...item.provenance, dataNature: 'derived' as const },
     }));
     const { container } = render(
       <AreaComparison
@@ -426,20 +427,30 @@ describe('Atlas data status — line symbol credits', () => {
       ).toBeInTheDocument();
       const credits = symbolAttributions();
       expect(credits.length).toBeGreaterThan(0);
-      const items = block.querySelectorAll('[data-symbol-credit]');
-      expect([...items].map((item) => item.getAttribute('data-symbol-credit'))).toEqual(
+      // One link per credited file, in table order, each to its Commons page.
+      const links = [...block.querySelectorAll<HTMLAnchorElement>('a[data-symbol-credit]')];
+      expect(links.map((link) => link.getAttribute('data-symbol-credit'))).toEqual(
         credits.map((credit) => credit.file),
       );
       const template = ATLAS_EXTRA_MESSAGES[lang].facts.symbolCredit;
       const mapText = symbolAttributionText();
+      const groups = [...block.querySelectorAll('[data-symbol-credit-group]')];
       credits.forEach((credit, position) => {
-        const link = items[position]?.querySelector('a');
+        const link = links[position];
         expect(link).toHaveAttribute('href', credit.commonsPage);
-        expect(link?.textContent).toBe(
-          template.replace('{author}', credit.author).replace('{license}', credit.license),
-        );
+        expect(link?.textContent).toMatch(/\.svg$/i);
+        // The line holding the link carries the entry-footer wording for that file.
+        const line = groups.find((group) => group.contains(link ?? null));
+        expect(
+          line?.textContent?.startsWith(
+            template.replace('{author}', credit.author).replace('{license}', credit.license),
+          ),
+        ).toBe(true);
         expect(mapText).toContain(`${credit.author} (${credit.license})`);
       });
+      // Identical credits are given once, not repeated per file.
+      const texts = groups.map((group) => group.firstChild?.textContent);
+      expect(new Set(texts).size).toBe(texts.length);
     },
   );
 });
