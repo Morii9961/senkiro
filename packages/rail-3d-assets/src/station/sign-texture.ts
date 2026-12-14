@@ -184,7 +184,7 @@ interface MinimalCanvasElement {
 function tryRenderBrowserCanvas(
   descriptor: SignCanvasDescriptor,
   spec: PlatformTemplateSpec,
-): THREE.CanvasTexture | null {
+): THREE.Texture | null {
   const doc = (globalThis as { document?: { createElement?: (tag: string) => unknown } }).document;
   if (!doc || typeof doc.createElement !== 'function') {
     return null;
