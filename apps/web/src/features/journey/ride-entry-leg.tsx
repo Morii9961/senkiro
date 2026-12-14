@@ -1,4 +1,5 @@
 import { type Locale, resolveLocalizedName } from '@senkiro/contracts';
+import { VisuallyHidden } from '@senkiro/ui-kit';
 import { type ReactNode, useMemo, useState } from 'react';
 import type { JourneyVehicleSummary } from './JourneyTimeline.tsx';
 import styles from './journey.module.css';
@@ -17,6 +18,8 @@ interface LegProps {
   readonly title: string;
   readonly endpoints: string;
   readonly line: string;
+  /** The leg's line symbols; `line` stays the accessible text (P3.5-W5-S1). */
+  readonly lineSymbols?: ReactNode;
   readonly transfer: string | null;
   readonly lineControl: ReactNode;
   readonly lang: Locale;
@@ -30,6 +33,7 @@ export function RideEntryLeg({
   title,
   endpoints,
   line,
+  lineSymbols,
   transfer,
   lineControl,
   lang,
@@ -76,7 +80,16 @@ export function RideEntryLeg({
       <header className={styles.entryLegHead}>
         <h4>{title}</h4>
         <strong>{endpoints}</strong>
-        <small>{line}</small>
+        {lineSymbols ? (
+          <small>
+            <VisuallyHidden>{line}</VisuallyHidden>
+            <span className={styles.entryLineSymbols} aria-hidden="true">
+              {lineSymbols}
+            </span>
+          </small>
+        ) : (
+          <small>{line}</small>
+        )}
         {transfer ? (
           <small>
             {m.transferAt} {transfer}

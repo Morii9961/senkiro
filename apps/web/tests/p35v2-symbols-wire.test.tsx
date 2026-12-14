@@ -36,6 +36,7 @@ import {
   symbolAttributionText,
 } from '../src/features/atlas/official-symbols.ts';
 import { JourneyTimeline } from '../src/features/journey/JourneyTimeline.tsx';
+import { JourneyWorkspace } from '../src/features/journey/JourneyWorkspace.tsx';
 import { ManualRideComposer } from '../src/features/journey/ManualRideComposer.tsx';
 import { OFFICIAL_SYMBOL_MESSAGES } from '../src/features/official-symbols/official-symbols-messages.ts';
 import { stationNumbersFor } from '../src/features/official-symbols/rail-marks.tsx';
@@ -51,6 +52,15 @@ import {
   createTestQuery,
   MemoryJourneyStoreFixture,
 } from './journey-vehicles/journey-test-harness.ts';
+import {
+  airport,
+  fixtureDate,
+  fixtureDependencies,
+  fixtureVehicles,
+  hineno,
+  loopDestination,
+  loopOrigin,
+} from './mvpr-journey/fixtures.ts';
 import { renderApp } from './render-app.tsx';
 
 const index = buildAtlasIndex(kansaiAtlasBundle);
@@ -350,6 +360,71 @@ describe('Journey — timeline and ride entry', () => {
       expect(symbolFor(shown, lineId)).toHaveAttribute('data-symbol-source', kinds[lineId]);
       expect(shown.textContent).not.toContain('?');
       unmount();
+    }
+  });
+});
+
+async function mountEntry(originStationId: string, destinationStationId: string) {
+  const store = new MemoryJourneyStoreFixture(kansaiTrackGraph);
+  const read = await store.readJourney(createTestQuery());
+  if (!read.ok) {
+    throw new Error('no snapshot');
+  }
+  return render(
+    <JourneyWorkspace
+      snapshot={read.value}
+      trackGraph={kansaiTrackGraph}
+      vehicles={fixtureVehicles}
+      lang="zh-CN"
+      callbacks={store}
+      onRefresh={() => {}}
+      initialComposerOpen
+      initialDate={fixtureDate}
+      initialEndpoints={{
+        originStationId: originStationId as SkId<'station'>,
+        destinationStationId: destinationStationId as SkId<'station'>,
+      }}
+      rideEntryDependencies={fixtureDependencies}
+    />,
+  );
+}
+
+const kindOf = (lineId: string) =>
+  LINE_SYMBOL_SOURCES[lineId] === undefined ? 'fallback' : 'official';
+
+describe('Journey — station-first ride entry (W4-S4 composer)', () => {
+  it('candidate paths show each line as its symbol and keep the text as the radio name', async () => {
+    const { container } = await mountEntry(loopOrigin, loopDestination);
+    const choices = [...container.querySelectorAll<HTMLElement>('[data-entry-line-ids]')];
+    expect(choices.length).toBeGreaterThanOrEqual(2);
+    for (const choice of choices) {
+      const ids = (choice.getAttribute('data-entry-line-ids') ?? '').split(' ').filter(Boolean);
+      expect(ids.length).toBeGreaterThan(0);
+      const names: string[] = [];
+      for (const id of ids) {
+        expect(symbolFor(choice, id)).toHaveAttribute('data-symbol-source', kindOf(id));
+        const line = kansaiTrackGraph.lines.find((item) => item.id === id);
+        names.push(line?.names.zh ?? line?.names.ja ?? id);
+      }
+      // The radio is still named by the line text, not by the images.
+      const radio = within(choice).getByRole('radio');
+      for (const name of names) {
+        expect(radio).toHaveAccessibleName(expect.stringContaining(name));
+      }
+      expect(choice.querySelector('[aria-hidden="true"] [data-symbol-source]')).not.toBeNull();
+      expect(choice.textContent).not.toContain('?');
+    }
+  });
+
+  it('the chosen leg header shows its line symbols', async () => {
+    const { container } = await mountEntry(airport, hineno);
+    const leg = container.querySelector<HTMLElement>('[data-ride-entry-leg]');
+    expect(leg).not.toBeNull();
+    const symbols = [...(leg as HTMLElement).querySelectorAll('header [data-symbol-source]')];
+    expect(symbols.length).toBeGreaterThan(0);
+    for (const symbol of symbols) {
+      const id = symbol.getAttribute('data-line-id') ?? '';
+      expect(symbol).toHaveAttribute('data-symbol-source', kindOf(id));
     }
   });
 });

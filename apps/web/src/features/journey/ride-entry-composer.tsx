@@ -6,10 +6,11 @@ import {
   resolveLocalizedName,
   type TrackGraph,
 } from '@senkiro/contracts';
-import { formatTemplate } from '@senkiro/ui-kit';
-import { type ReactNode, useMemo, useState } from 'react';
+import { formatTemplate, VisuallyHidden } from '@senkiro/ui-kit';
+import { Fragment, type ReactNode, useMemo, useState } from 'react';
 import { useShellSlots } from '../../slots/slots.tsx';
 import { buildAtlasIndex } from '../atlas/atlas-index.ts';
+import { RailLineSymbol } from '../official-symbols/rail-marks.tsx';
 import { queryKey } from '../route/route-query.ts';
 import { useRoutePlan } from '../route/use-route-plan.ts';
 import type { JourneyVehicleSummary } from './JourneyTimeline.tsx';
@@ -228,6 +229,16 @@ export function RideEntryComposer({
         return line ? resolveLocalizedName(line.names, lang).text : id;
       })
       .join(' / ');
+  /** The leg's lines as symbols (P3.5-W5-S1); the text label stays the accessible name. */
+  const lineSymbols = ({ lineIds }: RideEntryStageLeg) =>
+    lineIds.map((id) => {
+      const line = index.lines.get(id);
+      return line ? (
+        <RailLineSymbol key={id} line={line} lang={lang} />
+      ) : (
+        <span key={id}>{id}</span>
+      );
+    });
   const pathLabel = ({ path }: RideEntryStageLeg) => path.stationIds.map(stationLabel).join(' → ');
   const transferLabel = (transfer: RideEntryCandidate['transfers'][number]) =>
     transfer.fromStationId === transfer.toStationId
@@ -329,7 +340,20 @@ export function RideEntryComposer({
                       onChange={() => select(item)}
                     />
                     <span>
-                      <strong>{lines}</strong>
+                      <strong>
+                        <VisuallyHidden>{lines}</VisuallyHidden>
+                        <span className={styles.entryLineSymbols} aria-hidden="true">
+                          {item.legs.map((leg, position) => (
+                            // biome-ignore lint/suspicious/noArrayIndexKey: legs of one fixed candidate
+                            <Fragment key={position}>
+                              {position > 0 ? (
+                                <span className={styles.entryLineArrow}>→</span>
+                              ) : null}
+                              {lineSymbols(leg)}
+                            </Fragment>
+                          ))}
+                        </span>
+                      </strong>
                       <small>
                         {item.transfers.length
                           ? formatTemplate(m.transfers, { n: String(item.transfers.length) })
@@ -462,6 +486,7 @@ export function RideEntryComposer({
                         first && last ? `${stationLabel(first)} → ${stationLabel(last)}` : ''
                       }
                       line={lineLabel(leg)}
+                      lineSymbols={lineSymbols(leg)}
                       transfer={transferName}
                       lineControl={
                         choices.length > 1 ? (

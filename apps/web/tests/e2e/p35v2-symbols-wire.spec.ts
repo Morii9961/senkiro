@@ -8,11 +8,14 @@
  * - Route, Hankyu Umeda → Kyoto-Kawaramachi: the Commons HK mark; Shinkansen falls back to the
  *   SENKIRO strip. No "?" anywhere on the cards or legs.
  * - Vehicle detail (Keihan 8000): the assigned Keihan lines as Commons marks.
+ * - Station-first ride entry, JR Kyoto → JR Osaka: the candidate and the chosen leg show the
+ *   JR Kyoto Line as its Commons mark; the radio keeps the line text as its name.
  * - Atlas data status: one credit per CC BY / BY-SA file, linked to its Commons page.
  */
 import { expect, type Locator, type Page, test } from '@playwright/test';
 import { collectPageErrors } from './console-errors.ts';
 import { openDetail, planRoute, routeCards, shinkansen, station } from './exit-gate-2-cases.ts';
+import { entry, openEntry, pickEntry, selectEntryCandidate } from './exit-gate-3-cases.ts';
 
 const KINTETSU_NAMBA = station('kintetsu-osaka-namba');
 const KINTETSU_NARA = station('kintetsu-kintetsu-nara');
@@ -136,4 +139,23 @@ test('Atlas data status credits each CC BY / BY-SA line symbol', async ({ page }
   for (const line of await block.locator('[data-symbol-credit-group]').all()) {
     await expect(line).toContainText(/^线路记号：Wikimedia Commons，.+，CC BY(-SA)? 4\.0 · /);
   }
+});
+
+test('Ride entry: candidate paths and the chosen leg show line symbols', async ({ page }) => {
+  const kyotoLine = 'sk:line:kansai:jr-west-kyoto';
+  const form = await openEntry(page);
+  await pickEntry(form, entry.board, station('jr-west-kyoto'));
+  await pickEntry(form, entry.alight, station('jr-west-osaka'));
+  const choice = form.locator(`[data-entry-line-ids~="${kyotoLine}"]`).first();
+  const symbol = choice.locator(`[data-line-id="${kyotoLine}"]`);
+  await expect(symbol).toHaveAttribute('data-symbol-source', 'official');
+  await expectDecoded(symbol);
+  await expect(choice.getByRole('radio')).toHaveAccessibleName(/京都线/);
+  await selectEntryCandidate(form, kyotoLine);
+  const leg = form.locator('[data-ride-entry-leg] header');
+  await expect(leg.locator(`[data-line-id="${kyotoLine}"]`)).toHaveAttribute(
+    'data-symbol-source',
+    'official',
+  );
+  await expectNoQuestionMark(form);
 });
