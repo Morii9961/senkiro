@@ -8,6 +8,7 @@ import {
   confirmRide,
   downloadFile,
   enterRide,
+  mode,
   museum,
   nav,
   restoreFile,
@@ -41,7 +42,27 @@ function pngSize(bytes: Buffer): { width: number; height: number } {
   return { width: bytes.readUInt32BE(16), height: bytes.readUInt32BE(20) };
 }
 
-test('auto-matches the JR West style from the ride operator, persists it, and exports a 2× PNG @cross @render @opfs', async ({
+async function checkTicketAlbum(page: Page, check: () => Promise<void>) {
+  const persistence = await mode(page).getAttribute('data-journey-mode');
+  const skipReload =
+    page.context().browser()?.browserType().name() === 'webkit' &&
+    persistence === 'memory-fallback';
+  const reason = 'This WebKit context reported memory-fallback, which cannot persist across reload';
+  if (skipReload) {
+    test.info().annotations.push({ type: 'persistence-step-skipped', description: reason });
+  }
+  await test.step('Ticket album survives a document reload', async (step) => {
+    step.skip(skipReload, reason);
+    await page.reload();
+    await check();
+  });
+  if (skipReload) {
+    await page.getByRole('button', { name: museum.navAlbum, exact: true }).click();
+    await check();
+  }
+}
+
+test('auto-matches the JR West style from the ride operator, persists it, and exports a 2× PNG @cross @render', async ({
   page,
 }, info) => {
   const errors = watchErrors(page);
@@ -59,10 +80,11 @@ test('auto-matches the JR West style from the ride operator, persists it, and ex
   await page.getByRole('button', { name: museum.collectSave, exact: true }).click();
   await expect(page.locator('[data-detail-style="jr-west"]')).toBeVisible();
 
-  await page.reload();
   const card = page.locator('[data-ticket-card]');
-  await expect(card).toHaveCount(1);
-  await expect(card).toHaveAttribute('data-face-style', 'jr-west');
+  await checkTicketAlbum(page, async () => {
+    await expect(card).toHaveCount(1);
+    await expect(card).toHaveAttribute('data-face-style', 'jr-west');
+  });
   await card.getByRole('button', { name: museum.openDetail }).click();
   await expect(page.locator('[data-detail-style="jr-west"]')).toBeVisible();
   await expect(page.getByTestId('detail-specimen').locator('svg')).toContainText(watermark);
@@ -103,9 +125,7 @@ test('a private-railway ride auto-matches its own operator style @cross', async 
   expect(errors).toEqual([]);
 });
 
-test('a manual style pick is saved on the ticket and survives reload @cross @opfs', async ({
-  page,
-}) => {
+test('a manual style pick is saved on the ticket and survives reload @cross', async ({ page }) => {
   const errors = watchErrors(page);
   await recordJrWestRide(page, 'dark');
   await page.getByRole('button', { name: museum.navCollect, exact: true }).click();
@@ -122,14 +142,15 @@ test('a manual style pick is saved on the ticket and survives reload @cross @opf
   await page.getByRole('button', { name: museum.collectSave, exact: true }).click();
   await expect(page.locator('[data-sibling-parts] button')).toHaveCount(2);
 
-  await page.reload();
-  await expect(page.locator('[data-ticket-card]')).toHaveCount(2);
-  for (const kind of ['jr-fare', 'jr-ltd-exp-reserved']) {
-    await expect(page.locator(`[data-ticket-card][data-face-kind="${kind}"]`)).toHaveAttribute(
-      'data-face-style',
-      'jr-central',
-    );
-  }
+  await checkTicketAlbum(page, async () => {
+    await expect(page.locator('[data-ticket-card]')).toHaveCount(2);
+    for (const kind of ['jr-fare', 'jr-ltd-exp-reserved']) {
+      await expect(page.locator(`[data-ticket-card][data-face-kind="${kind}"]`)).toHaveAttribute(
+        'data-face-style',
+        'jr-central',
+      );
+    }
+  });
   await page
     .locator('[data-face-kind="jr-ltd-exp-reserved"]')
     .getByRole('button', { name: museum.openDetail })
@@ -139,7 +160,7 @@ test('a manual style pick is saved on the ticket and survives reload @cross @opf
   expect(errors).toEqual([]);
 });
 
-test('a v2 face saved without styleId keeps its original look after restore; detail only previews @cross @opfs', async ({
+test('a v2 face saved without styleId keeps its original look after restore; detail only previews @cross', async ({
   browser,
   page,
 }, info) => {
@@ -190,8 +211,12 @@ test('a v2 face saved without styleId keeps its original look after restore; det
 
     await restored.locator('[data-detail-style-select]').selectOption('jr-east');
     await expect(restored.locator('[data-detail-style="jr-east"]')).toBeVisible();
-    await restored.reload();
-    await expect(restored.locator('[data-ticket-card]')).toHaveAttribute('data-face-style', 'none');
+    await checkTicketAlbum(restored, async () => {
+      await expect(restored.locator('[data-ticket-card]')).toHaveAttribute(
+        'data-face-style',
+        'none',
+      );
+    });
     expect(restoreErrors).toEqual([]);
   } finally {
     await context.close();

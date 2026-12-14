@@ -60,8 +60,6 @@ for (const [name, type] of [
       name,
       testMatch: TAGGED_SPECS,
       grep: /@cross/,
-      // WebKit's SQLite driver uses the in-memory fallback in this test environment.
-      ...(name === 'webkit' ? { grepInvert: /@opfs/ } : {}),
       use: { browserName: name },
     });
   } else {
