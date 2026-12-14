@@ -20,3 +20,10 @@
 **验收**　三轮全绿 + 9 条对照表 + 实拍全部看过，交总控发布 `main`。
 
 署名每笔只加 `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`。启动词在开工时由总控按上面格式发出。
+
+## 各单转入本单的小问题（总控 2026-12-14）
+
+- W5-S1：Journey 默认录入 `ride-entry-{composer,leg}.tsx` 的线路名仍是文字，换成 `LineSymbol`（只换显示，不动逻辑、`data-*`、ARIA 名称和文案）；车型详情两条线路被 `vehicles.module.css` 的 `space-between` 推到两端。
+- W5-S3：从纪念票等页签切到足迹时，足迹整页铺满右页而其他页签仍是 64rem，“半屏”按钮右移约 70px，看是否要统一。
+- W4-S6：连络券在真实录入界面上的 E2E。
+- 以上的写区在本单开工时由总控按当时的文件归属批给本单。

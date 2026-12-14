@@ -53,3 +53,7 @@
 1. 写区追加 `apps/web/src/features/journey/{ride-entry-composer,ride-entry-leg}.tsx` 中显示线路名的几处：只换成 `LineSymbol`，不动逻辑、`data-*`、ARIA 名称和已有文案。Journey 默认的“新增乘车”走 W4-S4 的这两个组件，`ManualRideComposer` 现在只用于编辑和 Route 草稿复核。改 `mvpr-journey/**` 或 `exit-gate-3*` 的断言先请示。
 2. `FareTree.tsx` 本身不显示线路，“费用树”一处以 `ItineraryDetail` 的乘车段（同一展开区）为准。
 3. 来源表不挪目录；共享组件与三语文案放在新建的 `apps/web/src/features/official-symbols/`。
+
+## 验收：合入（总控 2026-12-14）
+
+回交 `5c44302` READY_FOR_MERGE（`get_session` 核为 `claude-opus-5-5`；3 笔提交只署 Opus）。19 个文件都在写区内；`AtlasModule.tsx` 只加数据状态区的署名一节，`LineSymbol` 只加可选 `lineId`（输出 `data-line-id`），素材目录无改动，已有单测一条未改。上面第 1 条批复排在队列里，执行者没读到，`ride-entry-{composer,leg}.tsx` 未改，转 W5-S4。合入为 `3fcd223`。门禁：根目录 install、check、test（Web 318 条，ui-kit 38 条）、build 退出 0；WebKit `exit-gate-3.spec.ts:92` `--repeat-each=10` 10/10（执行者分支的那次失败来自基线早于 W4-S1 R1）；四配置全量 E2E 首跑 198 过、2 跳过（17.3 分钟）。
