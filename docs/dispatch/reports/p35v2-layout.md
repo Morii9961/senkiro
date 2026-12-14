@@ -213,3 +213,74 @@
 ## 8. Resume Instructions
 
 - 不适用（`READY_FOR_MERGE`）。
+
+---
+
+## W5-S3 · 足迹接入半屏 / 全屏（P3.5-W5-S3）
+
+- **Status**: `READY_FOR_MERGE`
+- **Branch**: `feat/p35v2-layout`（W4-S1 原窗口在同一分支续做）
+- **Base Commit**: `93b6eee`（W4-S1 R1 回交提交）。回交前合入了 `origin/integration/phase-3.5`（`8e1cf31`，含 R1 的合并），合并提交为 `79d90d4`。合入的只有文档：与 `64bf550` 相比，`apps/`、`packages/` 没有任何差异，所以下面的验收结果对合并后的代码同样成立
+- **Head Commit**: 代码提交 `64bf550`，合并提交 `79d90d4`，报告提交后的分支 HEAD 见回执
+- **Model Used**: `Claude Opus 5.5`（`claude-opus-5-5`）
+
+### 做了什么
+
+1. **去掉过渡全屏**（`features/atlas/journey/footprint.module.css`）：删掉 `html { overflow: hidden }`、隐藏 Journey 页签的两条全局规则，以及 `.screen` 的 `position: fixed; inset: 0`。`.screen` 改为 `position: relative`，宽度取窗格，高度取外壳给的 `--sk-footprint-height`，同时声明容器 `footprint`。原来的 `@media (max-width: 767px)` 改成 `@container footprint (width < 48rem)`，其中 `dvh` / `vw` 换成相对足迹盒子的百分比。
+2. **外壳定尺寸**（`shell/AppShell.module.css`）：
+   - 半屏（宽列）：`--sk-footprint-height: clamp(24rem, 100dvh - 22rem, 40rem)`。
+   - 全屏（整页）：`max(28rem, 100dvh - 15rem)`。
+   - 足迹整页取消 `64rem` 上限，地图铺满右页（1440 下 998×660）。
+3. **页签与切换按钮露出**：足迹放在 Journey 页签之下，页签和窗格切换按钮实测都能点到（`elementFromPoint` 命中，没有被遮住）。足迹顶栏原有的分区链接去掉了，见「偏差与判断」第 1 条。
+4. **按自身宽度排版**（`FootprintAtlas.tsx`）：
+   - `useNarrow()`（看视口）换成 `useFootprintSize()`，用 ResizeObserver 量足迹自己的盒子。跨过 `48rem` 或高度变化时才更新状态，渲染在回调之外进行。新增 `data-footprint-layout="wide|narrow"`；`data-footprint-fullscreen` 改名为 `data-footprint-screen`。
+   - 地图等量到盒子后才创建，保证第一帧按实际版式留边。没有排版信息时（jsdom）按视口的估计直接放行。
+   - 窄版留边按足迹高度计算：抽屉最多占底部 46%。全国瓦片从 zoom 3 起（`japan-national.pmtiles` 头部 minzoom 3），这时全日本约 311px 高，所以窄框至少留 320px 的取景高度，抽屉打开时可能盖住九州、冲绳一角。
+5. **切换窗格时地图相机不变**：模块经宿主节点搬动、不重挂（W4-S1 的机制），足迹地图是同一个实例，镜位不变。新增 E2E 用例覆盖：在地图对象上做标记，切到半屏再切回全屏，标记还在，中心和缩放的差值低于阈值。
+6. **恢复 W4-S1 足迹用例的原意**（`p35v2-layout.spec.ts`）：足迹默认整页；Journey 页签保持窗格；回到足迹仍是整页；能切到半屏，宽栏 760，足迹在栏内；其他页签保持选定的半屏；换到 Route 回到它的默认窗格。R1 改写时加的足迹分区链接步骤随链接一起去掉，`keepJourneyPane` 的规则仍由 `search.test.ts` 覆盖。
+7. **`p35v2-footprint.spec.ts`**：
+   - 「整页打开」：原来断言足迹占满视口，按派单改为：窗格为 full / page，足迹宽、高都 ≥ 视口的 60%，切换按钮和纪念票页签能点到，足迹页签 `aria-current="page"`。
+   - 离开足迹改用 Journey 页签。
+   - 手机用例：面板断言改为相对足迹盒子（在盒子底部 60% 以内），并断言切换按钮能点到。
+   - 新增「切换窗格时地图与镜位不变」用例。
+   - `mapCenter()` 改为取读者看得见的那块地图的中心（画布减去顶栏和面板），原因见「首跑与复跑」。
+8. DESIGN.md §5 加一条「足迹在窗格里」；`docs/design-decisions.md` 新增 2026-12-14 条目。
+
+### 偏差与判断（请总控确认）
+
+1. **足迹顶栏的分区链接去掉了**。派单第 2 条写「足迹自带的分区链接继续可用」，但足迹只在关西显示，而关西一定显示 Journey 页签；两组链接名字和目标都一样。如果都留着，`exit-gate-3.spec.ts:92` 里的 `getByRole('link', { name })` 会同时匹配两个元素，触发 strict mode 报错（这个文件不在本单写区）。W4-S5 的注释也写明，那组链接只是为了代替被它盖住的页签。所以只留一组 Journey 页签，它们的导航都走 `keepJourneyPane()`。如果要恢复足迹自带的链接，需要同时调整 exit-gate-3 的定位方式。
+2. **足迹整页取消了 `64rem` 上限**，让地图铺满右页。其他 Journey 页签仍是 `64rem`，所以从纪念票切到足迹时，页头右上的「半屏」按钮会往右移约 70px。
+3. **窄框取景**：见「做了什么」第 4 条。宽列与手机上，初始取景能放下全日本，但抽屉会盖住南端一角；用户可以收起面板。
+
+### 首跑与复跑
+
+| 步骤 | 命令 | 退出码 | 摘要 |
+| --- | --- | --- | --- |
+| 首次实拍 | PowerShell：`vite build` + `vite preview` + `node capture.mjs` | `0` | 页签和切换按钮能点到，没有横向溢出，没有页面错误。但 (a) 全屏 1440 地图空白，(b) 半屏里日本挤在右上角，(c)「足迹 → 纪念票 → 足迹」4 组里 3 组超时 |
+| 诊断 | 探针脚本记录盒子、画布、镜位 | — | (a) 镜位正确，只是全国瓦片还没加载完，截图太早；之后发现 Kanto 轨道到达后样式会重建一次，瓦片重新加载。(b) 窄版留边沿用了手机的 top 128 / bottom 48%，在 548 高的栏里只剩约 157px，缩放卡在 minZoom 3，中心偏西。(c) 截图脚本有竞态：点完纪念票立刻等足迹地图，那时足迹还没卸载。另外发现：地图模块的代码已缓存时，会在量到盒子之前就用宽版留边（左 416）创建地图 |
+| 修正 1 | 按足迹高度计算窄版留边；地图等量到盒子后才创建 | — | 单测首跑 2 例失败：jsdom 没有排版，盒子一直量不到 → 加上「量不到就放行」后 9/9 |
+| 修正 2 | 把 minZoom 试降到 2 | — | 能放下全日本，但全国瓦片从 zoom 3 起，zoom 2 时只剩地区标签 → 退回 3，改为窄框至少留 320px 取景高度 |
+| 两份 spec 首跑（chromium） | `SENKIRO_E2E_PORT=27461 pnpm exec playwright test tests/e2e/p35v2-footprint.spec.ts tests/e2e/p35v2-layout.spec.ts --project=chromium` | `1` | 15 通过、1 失败：footprint spec 第 127 行，跳到大阪府后检查地图中心是否落在大阪府框内。宽版左侧留了 416px 给面板，画布几何中心偏离读者看到的中心约 184px；整页地图比原来的全视口矮，缩放更低，这 184px 对小小的大阪府已经出框（大区域仍然通过）。改为取「看得见的那块地图」的中心，判断条件不变 |
+| 两份 spec 复跑（chromium） | 同上 | `0` | 3/3；最终代码上 16/16（footprint 3 + layout 13） |
+| 端口 | — | — | 27452 被总控集成树的 `vite preview` 占用（不是我起的，没动它），本单改用 27461 / 27462 |
+| 最终实拍 | 同首次实拍，等瓦片加载完并稳定 3 秒再截 | `0` | 16 张，0 失败，0 页面错误，0 横向溢出，切换按钮和纪念票页签都能点到；逐张看过，见下 |
+| WebKit 定点 | `SENKIRO_E2E_PORT=27461 pnpm exec playwright test tests/e2e/exit-gate-3.spec.ts:92 --project=webkit --repeat-each=20` | `0` | **20/20 通过**，20 次都是 `errors=0`，用时 8.1 分钟（R1 修好的 ResizeObserver 回归没有复发） |
+| 根门禁 | `pnpm check` / `pnpm test` / `pnpm build` | `0` / `0` / `0` | typecheck 15/15；test 29/29 个任务，web 28 个文件 305 个用例；build 15/15 |
+| 全量 E2E | `SENKIRO_E2E_PORT=27462 pnpm --filter @senkiro/web test:e2e` | `0` | **195 通过**，0 失败，2 跳过（`p35v2-tickets.spec.ts` 的两条截图用例，未设 `SENKIRO_TICKET_SHOTS` 时按设计跳过）。共 197 个用例：chromium 120、chromium-software 15、firefox 31、webkit 31。所有 `[gate3]` 行都是 `errors=0`，用时 24.8 分钟 |
+
+- 两份 spec 只在 chromium 上跑：`playwright.config.ts` 给另外三个配置只配了出口门禁文件，这个文件归 W5-S2，没有改。footprint spec 原有的两个用例和新增用例都带 `@cross`，等 W5-S2 改完配置后可以补跑。
+- 未测：日文、英文界面；关东区域；Firefox 和 WebKit 上的两份 spec（见上一条）。
+
+### 实拍（PowerShell，不入库）
+
+目录：`C:\Users\Morii\AppData\Local\Temp\claude\s\009224857126\scratchpad\w5s3\shots6\`，另有 `results.json` 记录每张图的事实（窗格、版式、足迹盒子、切换按钮和页签能否点到、横向溢出、镜位、瓦片是否加载完）。
+
+- `footprint-{full,half}-{1440,390}-{dark,light}.png`（8 张）
+- `switch-1-museum-{1440,390}-{dark,light}.png`、`switch-2-footprint-{1440,390}-{dark,light}.png`（8 张，从足迹用 Journey 页签切到纪念票再切回）
+
+16 张都逐张看过：
+- 1440 整页：足迹 998×660 铺满右页，面板在左，全日本在右。
+- 1440 半屏：足迹在 760 宽栏内（703×548），右边是常驻的 Atlas 地图，栏内全日本可见，南端在面板抽屉上沿。
+- 390 整页 / 半屏：足迹在页内或底部抽屉内，全日本可见，面板抽屉在下方。
+- 切换：纪念票为整页（`pane=full`），切回足迹仍是整页，镜位相同。
+- 深浅两套颜色都正常。
