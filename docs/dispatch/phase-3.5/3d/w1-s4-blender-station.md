@@ -2,7 +2,7 @@
 
 | 正式单号 | 波次 | 执行模型 | 工作树 / 分支 | 放行前提 |
 |---|---|---|---|---|
-| `P3.5-3D-W1-S4` | Wave 1（Blender 精模专项） | **Codex GPT-6.3 Astra** | `E:\Workteree\SENKIRO\p35-3d-blender-station` / `feat/p35-3d-blender-station` | **已合入 `4e13468`（候选 `01bbb23`）** |
+| `P3.5-3D-W1-S4` | Wave 1（Blender 精模专项） | **Codex GPT-6.3 Astra** | `E:\Workteree\SENKIRO\p35-3d-blender-station` / `feat/p35-3d-blender-station` | **R1 高精写实返工中（2026-12-14，原版 `4e13468` 已合并为底，Morii 复核退回重做细节）** |
 
 **来由**　Morii 明确要求：**凡涉及精细 3D 建模与使用 Blender 的任务统一交给 Codex GPT-6.3 Astra**。[技术预研](technical-research.md) §2.3、§6、§9 指出：站外近景的辨识度核心在于「站台雨棚结构、清晰可读的站牌/14 番线导视、屏蔽门/安全边、以及大ガード（O-Guard）钢桥下穿特征」。本单用 Blender 5.3.1 脚本化产出一套高复用、低 Draw Call 的模块化站场与桥构精模 GLB，交由 `W2-S1`（Gemini 4 Neon 程序化站场装配）沿真实轨迹实例化。
 
@@ -55,3 +55,56 @@
 - **合规核验**：全部 5 笔提交均仅含 `Co-authored-by: Codex <267193182+codex@users.noreply.github.com>`；37 个改动文件 100% 落在 `ownedPaths` 内，`e235/**`、`@senkiro/station-3d`、根依赖与锁文件零改动。
 - **体积与资产质量**：14 件 Draco L8/Q16 GLB 合计 19,528 三角面、**144,548 B**（占 1.5 MiB 预算 9.2%），最大单件 23,320 B（≤ 250 KB）；Khronos `gltf-validator` 14/14 零错误零警告；新宿 14 番线与新大久保 2 番线屏蔽门均在 `corridorHeroAssets.platformDoor` 显式禁用。
 - **集成线独立复跑**：`pnpm check`（19/19，0）、`pnpm --filter @senkiro/rail-3d-assets test`（3 文件 40/40，0）、`pnpm --filter @senkiro/rail-3d-scene test`（3 文件 14/14，0）、`pnpm build`（19/19，0，`@senkiro/web` 入口 `191.05 KiB gzip` < 200 KiB）。至此 **Wave 1 4/4 全部收官**，下游 `P3.5-3D-W2-S1` 随即建树放行。
+
+---
+
+## R1 高精写实返工裁定（Morii 实拍复核退回 · 2026-12-14）
+
+Morii 实看首轮渲染图（`platform-color.png` 等）后明确指出：**当前站台资产过于简陋、像方块玩具，站名牌与发车案内完全不符合真实 JR 东日本规格，要求贴近现实完全还原**。原版 `4e13468` 仅用了 144.5 KB（不到 1.5 MiB 预算的 10%），几何与结构细节严重保守。现正式立项 **`P3.5-3D-W1-S4 R1`**，暂停下游 `W2-S1`，在原工作树 `E:\Workteree\SENKIRO\p35-3d-blender-station`（`feat/p35-3d-blender-station`）上对照真实 JR 东日本新宿 14 番线、新大久保 2 番线与新宿大ガード实景照片彻底重做精模！
+
+### R1 必改 6 项硬清单（全部对照真实 JR 东日本实景）
+
+1. **真实 JR 东日本 LED 薄型 `駅名標`（替换 `station-sign.glb`）**：
+   - 严禁白框里只印一行字；必须还原真实 JR 东日本黑色窄金属外框薄型 LED 灯箱、双面发光面板、吊杆与法兰卡箍。
+   - 正反面高清晰还原真实 JR 东日本版式：白色灯箱底、居中粗体汉字 **`新 宿`** + 下方平假名 **`しんじゅく`** + 汉字旁小号多语 **`新宿 / 신주쿠`** + 右上角 **`[山]` `[区]`** 特定都区市内方标；中下部贯通 **JR 东日本绿色双向箭头带**，中央嵌圆角山手绿 **`JY 17`** 站号块与 **`Shinjuku`**，左右箭头两端标相邻站（新宿 14 番线内环：`新大久保 Shin-Okubo` ← → `代々木 Yoyogi`；同时在 `manifests/corridor-hero.ts` 规范并支持新大久保 2 番线变体：`新大久保 / しんおおくぼ / JY 16`，`高田馬場 Takadanobaba` ← → `新宿 Shinjuku`）。
+2. **真实 JR 东日本 `ATOS 発車標`（LED 发车案内屏）+ 吊挂式 `駅時計`（替换扁平白牌 `track-sign.glb`）**：
+   - 废除白底黑字大 `14` 方牌！新建真实 **JR 东日本吊挂式 ATOS 発車標**（可保留 `track-sign.glb` 文件名或同步新增 `atos-board.glb` + `station-clock.glb`，在 `corridorHeroAssets` 完整登记）：
+   - 上半部深灰金属丝印标头：左列方向（`渋谷・品川方面 / for Shibuya & Shinagawa`），中列 **`JY`** 方标 + 竖向山手绿条 + **`山手線（内回り） / Yamanote Line`**，右侧大号白色番线数字 **`14`**；
+   - 下半部深黑内凹亚克力罩三色 LED 点阵屏（红/橙/绿真实点阵像素感），**严守诚实红线不虚构时刻表分钟数**，仅显示通用真实引导语（如 `山手線  渋谷・品川方面` / `まもなく電車が参ります` 或 `停車致します。`）；
+   - 侧挂或独立配建真实双面 **JR 站台挂钟（`駅時計`）**（金属圆/方框、清晰刻度表盘与指针）。
+3. **真实 JR 东日本深底吊挂导视牌（重构 `wayfinding.glb`）**：
+   - 替换白底 `北通路 North` 方块，改为真实 JR 东日本深炭灰/黑底吊挂案内板：黄色出口高亮色块（`北通路`、`東口・西口`、`南口`）、白色箭头与英文副标、换乘路线彩色方标色条与薄框金属侧边。
+4. **铆钉钢结构站台雨棚与站台立柱附属实景设施（重构 `canopy.glb` + 柱身细节）**：
+   - 彻底告别稀疏光面方管！对照真实 JR 东日本东京/新宿站岛式站台钢构雨棚重做：工字钢（H 形钢）立柱 + 柱脚防撞底座与螺栓、**带连接节点板（Gusset Plate）与可见铆钉排（リベット）的弧形/斜撑钢梁桁架**、压型钢板屋面与檩条、纵向 **电缆桥架（ケーブルラック）** 与穿线钢管、带端盖与吊脚的 **双管 LED 荧光灯具外壳**、吸顶/吊杆 **圆形站台广播喇叭（スピーカー）**、球形监控摄像头（CCTV）；
+   - 柱身新增真实 JR 东日本 **竖向站名标（`縦型駅名標`：`しんじゅく` / `しんおおくぼ`）**、乘车位置/号车导视牌与红黄配色 **非常停止按钮箱（`非常停止ボタン`）**（可作为立柱子构件或独立模块挂件）。
+5. **真实质感站台家具与设施（重构 `bench.glb`、`information.glb`、`stair-guard.glb`）**：
+   - `information.glb` 严禁做成一块空白灰板！改为真实 JR 站台 **玻璃框立式时刻表/站内构内图案内架（`構内図・案内スタンド`）** 或带实景排版信息面的立柱（不虚构具体车次分钟，显示站内出口/换乘方向示意与简洁路线图）；
+   - `bench.glb` 增强冲孔/分体弧面座背、金属扶手转角与地脚螺栓细节；
+   - `stair-guard.glb` 增加踢脚板、管接件、扶手端头与玻璃/金属网栏板层次；
+   - 渲染预览场景补足真实站台边缘混凝土盖板接缝、黄色盲道砖颗粒感、柱脚污渍与金属微粗糙度变化，杜绝塑料纯色感。
+6. **大ガード与大久保通钢桥铆钉与沿线细节（精修 `oguard.glb`、`okubo.glb`、`pier.glb`、`portal.glb`、`signal.glb`、`stop-marker.glb`）**：
+   - 补强钢板梁加劲肋铆钉排、拼接鱼尾板螺栓、支座锚栓、锈蚀/涂装分粗糙度 PBR 层次、接触网悬式绝缘子与张力拉线细节、三灯/四灯信号机遮光筒与电缆盒。
+
+### R1 体积预算、贴图与合规放宽口径
+
+- **体积预算放宽（避免为了省字节牺牲写实度）**：单件重点模块（如 `canopy`、`oguard`、`okubo`、`atos-board`/`track-sign`、`station-sign`）放宽至 **`≤ 400 KB`**（其余小件仍 `≤ 250 KB`），全套走廊站场桥构套件合计放宽至 **`≤ 2.5 MiB`**（仍为 Draco L8/Q16 压缩，WebGL2 零压力）。
+- **程序化/脚本生成高清晰文字与材质贴图**：允许 `bpy`/Python（如 PIL/内置像素绘制或本机系统无衬线日文字体仅作脚本栅格化输出、**严禁将外部字体文件或实拍照片像素提交入 Git**）生成清晰锐利的程序化 PNG 贴图（如 `512×128` / `512×256` / `512×512`，无损或高质压缩并直接内嵌进 GLB，同时保留 `mat_stn_*` / `mat_bridge_*` 命名规范及 UV 满幅 `[0,1]²` 映射，既保证 GLB 单独渲染即完全写实，又允许 `W2-S1` 按站动态覆盖）。
+- **保持零回归红线**：`1 unit = 1 m`、Y-Up、零非均匀缩放、Khronos `gltf-validator` 零错误零警告；新宿 14 番线与新大久保 2 番线屏蔽门继续在 `corridorHeroAssets.platformDoor` 显式禁用；绝不修改 `e235/**`、`city/**`、`shaders/**`、`@senkiro/station-3d`、`package.json` 或根 `pnpm-lock.yaml`。
+
+### R1 原窗口返工启动词（总控定稿 · 2026-12-14）
+
+```text
+你的 P3.5-3D-W1-S4 首轮渲染图经 Morii 复核未通过视觉精细度验收，现正式启动高精写实返工【P3.5-3D-W1-S4 R1】（执行模型 Codex GPT-6.3 Astra）。Morii 的明确要求是「不要简陋方块玩具，要贴近真实 JR 东日本新宿 14 番线 / 新大久保 2 番线与大ガード完全还原」。
+请在原工作树 E:\Workteree\SENKIRO\p35-3d-blender-station（分支 feat/p35-3d-blender-station）开展 R1：
+1. 先核对分支干净状态，然后执行 git merge integration/phase-3.5-3d（纯合并提交不加共同作者行）同步最新集成基线与本轮 R1 裁定，再运行 pnpm install --frozen-lockfile --ignore-scripts，并核对 E:\Program Files\Blender Foundation\Blender 5.3\blender.exe --version。严禁在 E:\SENKIRO 或 E:\SENKIRO\worktrees\integration-phase-3.5 写入，不得触碰 e235/**、city/**、shaders/**、@senkiro/station-3d、package.json 或根 pnpm-lock.yaml。
+2. 详读集成树 E:\SENKIRO\worktrees\integration-phase-3.5-3d 下 docs/dispatch/phase-3.5/3d/w1-s4-blender-station.md 新增的「R1 高精写实返工裁定」全文（6 项必改硬清单 + 放宽后的单件 ≤ 400 KB / 全套 ≤ 2.5 MiB 预算），并主动查阅公开的 JR 东日本新宿 13/14 番线、新大久保 2 番线、JR 东日本新型 LED 駅名標、ATOS 発車標、铆钉钢结构站台雨棚与新宿大ガード实景照片作为造型依据（照片只作参考，绝不入库）。
+3. 按 R1 6 项硬清单彻底重建高精细模块：
+   - 真实 JR 东日本黑框薄型 LED 駅名標（新 宿 / しんじゅく / 新宿・신주쿠 / JY 17 / [山][区] / 绿色双向箭头带 新大久保←→代々木，并支持新大久保 JY 16 变体）；
+   - 真实吊挂式 ATOS 発車標（深灰标头 渋谷・品川方面 / JY + 绿条 + 山手線（内回り） / 大号白字 14 + 下方内凹黑色三色 LED 点阵屏显示诚实通用引导语如「山手線 渋谷・品川方面 / 停車致します。」，不虚构具体分钟时刻）+ 侧挂双面駅時計；
+   - 真实深底炭灰 JR 东日本吊挂导视牌（黄底出口块、白箭头、换乘线色标）；
+   - 铆钉工字钢雨棚（弧形/斜撑节点板与可见铆钉排、压型屋面与檩条、纵向电缆桥架与管线、双管 LED 灯具外壳、圆形广播喇叭、CCTV 球机）+ 柱身竖向駅名標与红黄非常停止按钮箱；
+   - 真实玻璃框构内图/案内立柱（彻底消灭空白灰矩形）、精修长椅/楼梯护栏，以及带铆钉排/鱼尾板螺栓/PBR 金属质感变化的大ガード与大久保通钢桥、接触网门架与信号机。
+4. 全部 GLB 由可复现 Blender 5.3.1 bpy 脚本 + Draco L8/Q16 生成，通过 Khronos gltf-validator 0 错误 0 警告；重新输出全部灰模与写实材质渲染图（含近景特写：駅名標、ATOS 発車標+挂钟、铆钉雨棚+立柱竖标、大ガード梁腹铆钉），逐张打开目视核验直到质感贴近真实照片！
+5. 更新 manifests/corridor-hero.ts（新宿 14 与新大久保 2 屏蔽门继续显式禁用）与 tests/corridor-hero-glb.test.ts，跑通 pnpm check、pnpm --filter @senkiro/rail-3d-assets test、pnpm build。
+署名：你的新提交正文后空一行只加 Co-authored-by: Codex <267193182+codex@users.noreply.github.com>（纯 merge integration/phase-3.5-3d 提交不加共同作者行）；每次提交后用 git log -1 --format=%(trailers) 核对。完成后更新 docs/dispatch/reports/p35-3d-blender-station.md 为 R1 READY_FOR_MERGE，回交完整 HEAD、命令退出码、各件面数/字节与 R1 实拍对照结论。合并和推送由主控 P3.5-3D-Coord 负责。
+```
