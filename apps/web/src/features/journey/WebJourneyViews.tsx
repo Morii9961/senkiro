@@ -203,8 +203,8 @@ function JourneyDataViews({ session }: { session: WebJourneySession }) {
         </p>
       ) : null}
       {view === 'footprint' ? (
-        // P3.5-W4-S5: the footprint opens full screen; its record button logs a ride on
-        // the line it is showing.
+        // P3.5-W4-S5: the footprint, sized by the shell's pane (full by default, P3.5-W5-S3);
+        // its record button logs a ride on the line it is showing.
         <FootprintAtlas
           trackGraph={graph}
           snapshot={snapshot}

@@ -318,7 +318,7 @@ describe('P3.5-W4-S5 full-screen panel', () => {
         loadKantoGraph={async () => kantoTrackGraph}
       />,
     );
-    expect(container.querySelector('[data-footprint-fullscreen]')).not.toBeNull();
+    expect(container.querySelector('[data-footprint-screen]')).not.toBeNull();
     // Only line lighting remains: no operator or municipality mode.
     expect(screen.queryByRole('button', { name: '按公司点亮' })).toBeNull();
     expect(screen.queryByRole('button', { name: '市区町村边界' })).toBeNull();
