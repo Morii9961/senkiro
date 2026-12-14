@@ -4,7 +4,7 @@
 - **Branch**: `feat/p35-3d-scene-engine`
 - **Stage 1 Base Commit**: `a445b72511a1dbaaeec1f38354e28e4265fe6a42`（第一段合入提交：`8a167efcf773efdfd832d58727f6386a2f161c6d`）
 - **Stage 2 Merge Base Commit**: `ae537e7dabd67cf8c8015fe5f6f730e0a4342b6b`（`git merge integration/phase-3.5-3d` 快进同步 `W2-S1` `68a2d27` 与 `W2-S2` `76ec67e`）
-- **Stage 2 Code Head Commit**: `7eb95970bb5abf48bc48e47cf847e1cdae247570`（本报告提交后为分支最新 HEAD）
+- **W3-S1 实拍反馈定点修复同步基线**：`71dd332fd946548896799e8396e972f709b906c8`（`git merge --no-edit integration/phase-3.5-3d` 快进同步 `W1-S4 R1` 与 `W3-S1`）
 - **Integration Target**: `integration/phase-3.5-3d`
 - **Model Used**: `Gemini 4 Neon`
 
@@ -45,7 +45,13 @@
   - 每帧把 `SceneLightingRig` 实时算出的四时段太阳高度角 `sunAltitudeDeg`、太阳方向、天穹/地平色、`uWindowEmissive`、`uLampGroundGain`、画质档位与活体 `HeightEncodedLamplightMap` 纹理及高度范围双向同步至 `W2-S2` `SharedCityMaterialLibrary`；在 `compat` 档自动关闭灯斑 RT 与增益；实测大ガード青梅街道（`31.5 m TP`）照亮路面而上方山手线道床（`37.7 m TP`）串光严格归 `0.0`。
 - [x] **动态清单 GLB 懒加载与 W1-S4 R1 兼容**：
   - 新增 `src/adapters/corridor-hero-loader.ts`（`resolveDynamicAssetCatalog` / `loadCorridorHeroTemplates` / `mountCorridorHeroInstances`）并在引擎暴露 `loadGlbAssetsAsync()`：运行时动态遍历 `e235Assets`（6 件）与 `corridorHeroAssets`（14 件）清单，零硬编码路径/面数/体积，自动兼容后续 `W1-S4 R1` 升级的高精 GLB；单件 404/解码失败触发 `asset_load_degraded` 并优雅回退程序代理/参数车体。
-- [x] **第二段实景联调单测闭环**：新增 `tests/stage2-real-assembly.test.ts`（4 项综合集成测试），覆盖默认实景总装全机位 Draw Call/三角形/曝光门控、141 源灯斑合流与四时段/防串光联动、动态清单与 404 降级、10× 实景 `mount()`/`dispose()` 资源全归零与无 WebGL2 降级。
+- [x] **W3-S1 浏览器实拍两处定点修复（基于 `71dd332`）**：
+  - **修复 1（K1 `forward` 前望视角前方遮挡）**：
+    - 经全走廊射线诊断（K0–K4）查明双重根因：① W2-S1 的 `rail_hero_instanced_portal` 程序代理为横跨股道净空的实心包围盒（在 K0 `4.73 m`、K1 `20.28 m`、K2 `4.69 m` 处直接封死轨道中线），且 `loadGlbAssetsAsync()` 挂载真 `corridorHeroAssets` GLB 后未隐藏对应的 W2-S1 实心包围盒代理；② `forward` 相机局部 `X = 9.95 m` 位于先头车包围盒 `max.x = 10.00 m` 以内且距车头鼻端 `+9.82 m` 仅 `0.13 m < near (0.25 m)`。
+    - 定点修复：将 [camera-rig.ts](file:///E:/Workteree/SENKIRO/p35-3d-scene-engine/packages/rail-3d-scene/src/camera/camera-rig.ts) `FORWARD_CAMERA_LOCAL_X` 前移至 `10.22 m`（`Y = 2.60 m`，严格领先车头包围盒与近裁面，不触碰 `side_window` / `platform_side` / `k0_overview`）；在 [world-adapters.ts](file:///E:/Workteree/SENKIRO/p35-3d-scene-engine/packages/rail-3d-scene/src/adapters/world-adapters.ts) 将 `rail_hero_instanced_portal` 代理几何替换为同为 1 Draw Call 的中空门型拱架（净空 `Z ∈ [-4.0, +4.0], Y ∈ [0, 6.65]` 完全通透），并在 [engine.ts](file:///E:/Workteree/SENKIRO/p35-3d-scene-engine/packages/rail-3d-scene/src/engine.ts) 真 GLB 挂载成功后自动隐藏已加载项对应的 W2-S1 代理（404 失败项保留代理兜底）。
+  - **修复 2（`night` 档位新宿 14 番线与新大久保 2 番线雨棚过暗）**：
+    - 在 [presets-and-exposure.ts](file:///E:/Workteree/SENKIRO/p35-3d-scene-engine/packages/rail-3d-scene/src/lighting/presets-and-exposure.ts) 与 [sky-ibl-shadow.ts](file:///E:/Workteree/SENKIRO/p35-3d-scene-engine/packages/rail-3d-scene/src/lighting/sky-ibl-shadow.ts) 新增 4 盏固定零阴影冷白荧光灯补光池（`#EBF3FF`，`castShadow: false`，`decay: 2`，`distance: 46 m`，**0 额外 Draw Call、0 额外阴影 Pass、0 着色器重编译**），`night` 峰值 `72`、`blue_hour` `42`、`sunset` `14`、`noon` `0`，由 `railAdapter` 站台雨棚灯位（+`3.15 m` 抬至棚下灯具高）动态绑定最近 4 处灯点，照亮新宿 14 番线与新大久保 2 番线 E235 车身、ATOS 発車標、駅名標与站台面，曝光严格维持 `[0.88, 1.38]`。
+  - **新增 2 条回归单测**：[stage2-real-assembly.test.ts](file:///E:/Workteree/SENKIRO/p35-3d-scene-engine/packages/rail-3d-scene/tests/stage2-real-assembly.test.ts) 补齐 K0–K4 `forward` 射线无自遮挡/无门架实心墙 + GLB 挂载代理隐藏断言，以及新宿 14 番线/新大久保 2 番线 `night`/`blue_hour`/`noon` 站台荧光灯补光与曝光/Draw Call 预算断言（总计 `4` 文件 `20/20` 单测）。
 
 ---
 
@@ -83,8 +89,8 @@
 - Command: `git merge --no-edit integration/phase-3.5-3d` → Exit `0`（Fast-Forward 至 `ae537e7dabd67cf8c8015fe5f6f730e0a4342b6b`，无多余合并提交）
 - Command: `pnpm install --frozen-lockfile --ignore-scripts` → Exit `0`（20 workspace projects, 2.9s）
 - Command: `pnpm install --no-lockfile --prefer-offline --ignore-scripts`（补充 `@senkiro/data-tokyo-3d` 工作区依赖后本地链接，根 `pnpm-lock.yaml` 零修改）→ Exit `0`
-- Command: `pnpm check` → Exit `0`（Biome checked `823` files 0 错误 0 警告；Turbo `typecheck` `19/19` packages 全绿；超时加固后复跑同样 Exit `0`）
-- Command: `pnpm --filter @senkiro/rail-3d-scene test` → Exit `0`（超时加固 `20_000 ms` 后连续复跑均稳定通过：`4` test files / **`18/18` tests** 全绿，其中两条 10× 实景 `mount()`/`dispose()` 循环用例高负载实测 `4.4–5.2 s` 均稳落 `20_000 ms` 上限内，零循环与断言削弱）
+- Command: `pnpm check` → Exit `0`（Biome checked `845` files 0 错误 0 警告；Turbo `typecheck` `19/19` packages 全绿）
+- Command: `pnpm --filter @senkiro/rail-3d-scene test` → Exit `0`（`4` test files / **`20/20` tests** 全绿：M1 `5` + M2 `5` + M3 `4` + Stage 2 实景与 W3-S1 回归 `6`）
 - Command: `pnpm build` → Exit `0`（Turbo `build` `19/19` packages 全绿，含 `@senkiro/rail-3d-scene` 与 `@senkiro/web`）
 - Unrun checks: 无（浏览器端 K0–K5 四时段 Playwright 实拍与硬件 GPU 帧时回归归属下游 `W3-S1` / `W3-S2`）。
 

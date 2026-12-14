@@ -8,6 +8,15 @@ const DEG_TO_RAD = Math.PI / 180;
 
 export const CAMERA_TRANSITION_MAX_MS = 200;
 
+/**
+ * Forward camera sits cleanly ahead of E235 Car 11 lead nose (`cab_front_assembly` max X = +9.82 m,
+ * full coupler bbox max X = +10.00 m) with > near (0.25 m) clearance so neither cab nose nor front
+ * rim can ever self-occlude or clip the frustum.
+ */
+export const FORWARD_CAMERA_LOCAL_X = 10.22;
+export const FORWARD_CAMERA_LOCAL_Y = 2.6;
+export const FORWARD_CAMERA_PITCH_DEG = -2.5;
+
 export interface CameraOpticalSpec {
   readonly fovDeg: number;
   readonly nearM: number;
@@ -209,14 +218,14 @@ export class RailCameraRig {
     }
 
     if (this.preset === 'forward') {
-      // visual-lighting-camera-spec §4.1: Car 11 local (+9.95, 2.55, 0.00), pitch -2.5°
-      localToWorld(leadCar, 9.95, 2.55, 0.0, this.desiredPos);
-      const pitchRad = -2.5 * DEG_TO_RAD;
+      // Positioned cleanly ahead of Car 11 max X (+10.00 m) & cab nose (+9.82 m), pitch -2.5°
+      localToWorld(leadCar, FORWARD_CAMERA_LOCAL_X, FORWARD_CAMERA_LOCAL_Y, 0.0, this.desiredPos);
+      const pitchRad = FORWARD_CAMERA_PITCH_DEG * DEG_TO_RAD;
       const lookDist = 40;
       localToWorld(
         leadCar,
-        9.95 + Math.cos(pitchRad) * lookDist,
-        2.55 + Math.sin(pitchRad) * lookDist,
+        FORWARD_CAMERA_LOCAL_X + Math.cos(pitchRad) * lookDist,
+        FORWARD_CAMERA_LOCAL_Y + Math.sin(pitchRad) * lookDist,
         0.0,
         this.desiredTarget,
       );
