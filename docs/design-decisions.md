@@ -16,6 +16,18 @@
 
 ---
 
+## 2026-12-14 · P3.5-W5-S3 足迹接入半屏 / 全屏（取代 P3.5-W4-S5 足迹的过渡全屏写法）
+
+- **决定**：
+  - 足迹不再用 `position: fixed` 占满视口，也不再隐藏 Journey 页签，改由外壳窗格决定尺寸：全屏为整页（地图铺满右页，取消 `64rem` 上限），半屏在 760px 宽列里。默认仍为全屏（D5）。
+  - 只留一组页签：Journey 页签。足迹顶栏原有的分区链接只是为了代替被它盖住的页签（W4-S5 的注释原话），页签露出后去掉，以免同屏两组同名链接；页签的导航都走 `keepJourneyPane()`。
+  - 足迹按自身宽度排版（容器查询，`48rem`），宽列和手机都用窄版（面板为地图底部抽屉）；脚本里的窄 / 宽判断也改为量足迹自身的盒子。地图要等量到盒子后才创建，初始取景按实际版式留边。
+  - 全国瓦片从 zoom 3 起（`japan-national.pmtiles` 的 minzoom），窄框初始取景至少留 320px 高，抽屉打开时可能盖住南端。
+- **理由**：派单 P3.5-W5-S3 第 1–4 条；W4-S5 的样式表开头注明“W5 replaces this with W4-S1's full/half mode”。
+- **影响**：`features/atlas/journey/{FootprintAtlas.tsx,footprint.module.css}`、`shell/AppShell.module.css`（`--sk-footprint-height`、足迹整页宽度）；`data-footprint-fullscreen` 改名为 `data-footprint-screen`，新增 `data-footprint-layout`（`wide` / `narrow`）。
+- **依据**：本单实拍 16 张（足迹整页 / 半屏 × 深浅 × 1440×900 / 390×844，及足迹 → 纪念票 → 足迹），见 `docs/dispatch/reports/p35v2-layout.md`「W5-S3」一节。
+- **状态**：定稿（待总控验收）
+
 ## 2026-12-12 · P3.5-W4-S1 半屏 / 全屏两种窗格（取代 P3.5-R3 条目中“Route / Journey / Profile 一律整页”的部分）
 
 - **决定**：

@@ -24,6 +24,23 @@
 }
 
 /*
+ * The Journey footprint takes its size from the pane (P3.5-W5-S3). In the column it is a
+ * map shorter than the screen, so the column's head and tabs stay in view; in the full pane
+ * it is as high as the screen allows under the page's head and runs across the whole page.
+ */
+.shell {
+  --sk-footprint-height: clamp(24rem, calc(100dvh - 22rem), 40rem);
+}
+
+.shell[data-layout="page"] {
+  --sk-footprint-height: max(28rem, calc(100dvh - 15rem));
+}
+
+.shell[data-layout="page"][data-journey-view="footprint"] [data-module-page] {
+  max-width: none;
+}
+
+/*
  * Atlas full (option A): the label column folds away and the map takes the screen. With no
  * column, everything measured from its edge (status line, hub preview, column button)
  * moves to the screen edge.

@@ -133,50 +133,39 @@ test.describe('every module: half beside the map, full as a page (1440×900)', (
     });
   }
 
-  test('Journey · footprint opens full, and leaving it keeps the pane', async ({ page }) => {
+  test('Journey · footprint opens full by default and has a half column too', async ({ page }) => {
     await page.goto('/?module=journey&view=footprint');
     await expectPane(page, 'full', 'page');
     expect(paneParam(page)).toBeNull();
     await expect(page.locator('[data-map-mount]')).toHaveCount(0);
-    // Until W5 the footprint takes the whole viewport with its own section links in place of
-    // the Journey tabs (P3.5-W4-S5's interim full screen); W5 gives it W4-S1's half / full
-    // panes, and the footprint's own half column is checked there.
-    await expect(page.locator('[data-footprint-fullscreen]')).toBeVisible();
+    // The footprint sits in the page under the Journey tabs and the pane switch (P3.5-W5-S3).
+    await expect(page.locator('[data-footprint-screen]')).toBeVisible();
 
-    // R1: those section links follow the Journey pane rule too. Leaving the big map for the
-    // museum stays a full page instead of mounting the map and the column at once.
-    await page.locator('[data-footprint-section="museum"]').click();
+    // Journey tabs keep the pane the user is in, so the map is not mounted and unmounted on
+    // every tab; coming back to the footprint opens it full again (D5).
+    await page.locator('[data-journey-tab="museum"]').click();
     await expect.poll(() => new URL(page.url()).searchParams.get('view')).toBe('museum');
     await expectPane(page, 'full', 'page');
-    expect(paneParam(page)).toBe('full');
     await expect(page.locator('[data-map-mount]')).toHaveCount(0);
-    await expect(page.locator('[data-footprint-fullscreen]')).toHaveCount(0);
-    // Journey tabs keep the pane too; coming back to the footprint opens it full (D5).
     await page.locator('[data-journey-tab="footprint"]').click();
     await expectPane(page, 'full', 'page');
     expect(paneParam(page)).toBeNull();
-    await expect(page.locator('[data-footprint-fullscreen]')).toBeVisible();
-    await page.locator('[data-footprint-section="museum"]').click();
-    await expect.poll(() => new URL(page.url()).searchParams.get('view')).toBe('museum');
-    await expectPane(page, 'full', 'page');
 
-    // The wide half column, from the museum.
     await page.locator('[data-pane-toggle="half"]').click();
     await expectPane(page, 'half', 'map');
     expect(paneParam(page)).toBe('half');
     const box = await drawer(page).boundingBox();
     expect(Math.round(box?.width ?? 0)).toBe(760);
+    // In the column the footprint is the column's width.
+    const screen = await page.locator('[data-footprint-screen]').boundingBox();
+    expect(Math.round(screen?.x ?? -1)).toBeGreaterThanOrEqual(0);
+    expect((screen?.x ?? 0) + (screen?.width ?? 0)).toBeLessThanOrEqual(760);
 
-    // The chosen half pane stays on another tab; the footprint still opens full (D5), and
-    // another module starts from its own default.
-    await page.locator('[data-journey-tab="vehicles"]').click();
-    await expect.poll(() => new URL(page.url()).searchParams.get('view')).toBe('vehicles');
-    await expectPane(page, 'half', 'map');
-    await page.locator('[data-journey-tab="footprint"]').click();
-    await expectPane(page, 'full', 'page');
-    expect(paneParam(page)).toBeNull();
-    await page.locator('[data-footprint-section="museum"]').click();
+    // Another Journey tab keeps the chosen pane; another module starts from its own default.
+    await page.locator('[data-journey-tab="museum"]').click();
     await expect.poll(() => new URL(page.url()).searchParams.get('view')).toBe('museum');
+    await expectPane(page, 'half', 'map');
+    await page.locator('[data-pane-toggle="full"]').click();
     await expectPane(page, 'full', 'page');
     await page
       .getByRole('navigation')
