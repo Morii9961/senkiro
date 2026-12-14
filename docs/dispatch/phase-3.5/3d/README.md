@@ -58,9 +58,9 @@
 | **W1** | [P3.5-3D-W1-S4](w1-s4-blender-station.md) | **Blender 精模（重点站场与桥构）**：新宿 14 番线雨棚、站牌、屏蔽门模块与大ガード钢桥构件 | **Codex GPT-6.3 Astra** | `p35-3d-blender-station` / `feat/p35-3d-blender-station` | **R1 高精写实返工中（原版 `4e13468` 已合并为底，Morii 退回重建真实 JR 站台/ATOS/駅名標/铆钉雨棚）** |
 | **W2** | [P3.5-3D-W2-S1](w2-s1-model-rail.md) | **程序化铁路与站场 3D 建模**：扫掠轨床/钢轨/轨枕/接触网、高架桥、站台面与合批装配 | **Gemini 4 Neon** | `p35-3d-model-rail` / `feat/p35-3d-model-rail` | **已合入 `68a2d27`（8/13，36 Draw Call / 0 m 接缝）** |
 | **W2** | [P3.5-3D-W2-S2](w2-s2-model-city.md) | **程序化东京街区 3D 建模与着色器**：分用途立面/窗格视差/夜窗发光、屋顶退级与植被避让 | **Gemini 4 Neon** | `p35-3d-model-city` / `feat/p35-3d-model-city` | **已合入 `76ec67e`（四症状单测全过）** |
-| **W2** | [P3.5-3D-W2-S3](w2-s3-scene-engine.md) | **WebGL2 列车场景引擎**：独立解码 Worker、分帧流送、四时段光照与前望/侧窗/站台三机位 | **Gemini 4 Neon** | `p35-3d-scene-engine` / `feat/p35-3d-scene-engine` | **第一段已合 `8a167ef` · 第二段终装已放行（原窗口接实景适配器）** |
-| **W3** | [P3.5-3D-W3-S1](w3-s1-web-slice.md) | **垂直切片 V 前端集成**：Atlas 新大久保入口、懒加载 3D HUD、新宿 14 番线双向跳转与返回快照 | **Gemini 4 Neon** | `p35-3d-web-slice` / `feat/p35-3d-web-slice` | 等 W2 全部合入 |
-| **W3** | [P3.5-3D-W3-S2](w3-s2-qa-harness.md) | **自动化 QA 与性能回归基建**：K0–K5 四时段 24+ 组截图、帧时 P50/P95/P99、故障注入与业务隔离 | **Codex GPT-6.2 Sol** | `p35-3d-qa-harness` / `feat/p35-3d-qa-harness` | 等 W2 全部合入（与 W3-S1 写区互斥） |
+| **W2** | [P3.5-3D-W2-S3](w2-s3-scene-engine.md) | **WebGL2 列车场景引擎**：独立解码 Worker、分帧流送、四时段光照与前望/侧窗/站台三机位 | **Gemini 4 Neon** | `p35-3d-scene-engine` / `feat/p35-3d-scene-engine` | **终版已合入 `b847d45`（9/13，Wave 2 全波收官）** |
+| **W3** | [P3.5-3D-W3-S1](w3-s1-web-slice.md) | **垂直切片 V 前端集成**：Atlas 新大久保入口、懒加载 3D HUD、新宿 14 番线双向跳转与返回快照 | **Gemini 4 Neon** | `p35-3d-web-slice` / `feat/p35-3d-web-slice` | **已建树放行 · 立即开窗**（与 `W1-S4 R1` 互斥并行） |
+| **W3** | [P3.5-3D-W3-S2](w3-s2-qa-harness.md) | **自动化 QA 与性能回归基建**：K0–K5 四时段 24+ 组截图、帧时 P50/P95/P99、故障注入与业务隔离 | **Codex GPT-6.2 Sol** | `p35-3d-qa-harness` / `feat/p35-3d-qa-harness` | 等 `W1-S4 R1` 与 `W3-S1` 合入后放行（确保实拍高精站台） |
 | **W4** | [P3.5-3D-W4](w4-exit-gate.md) | **Exit Gate 3.5-3D 终验与双线汇合准备**：合并最新功能线、全仓与包体门控、视觉与授权终审 | **Codex GPT-6.2 Sol**（工程）+ **Gemini 4 Neon**（视觉/总控） | `p35-3d-exit` / `feat/p35-3d-exit` | 等 W3 全部合入 |
 
 > **工作树路径约定**：所有子工作树统一挂在 `E:\Workteree\SENKIRO\<名称>`，分支为 `feat/<名称>`，从当时最新的 `integration/phase-3.5-3d` 切出。Wave 0 三棵工作树已由主控预先建好；Wave 1–4 工作树待对应前置波次验收合入并写入裁定后由主控统一建树放行。

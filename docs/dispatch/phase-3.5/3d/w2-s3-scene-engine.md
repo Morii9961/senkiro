@@ -2,7 +2,7 @@
 
 | 正式单号 | 波次 | 执行模型 | 工作树 / 分支 | 放行前提 |
 |---|---|---|---|---|
-| `P3.5-3D-W2-S3` | Wave 2（核心渲染引擎） | **Gemini 4 Neon** | `E:\Workteree\SENKIRO\p35-3d-scene-engine` / `feat/p35-3d-scene-engine` | **第二段终装已放行（2026-12-14，`W2-S1` `68a2d27` + `W2-S2` `76ec67e` 已合入，原窗口续做实景总装）** |
+| `P3.5-3D-W2-S3` | Wave 2（核心渲染引擎） | **Gemini 4 Neon** | `E:\Workteree\SENKIRO\p35-3d-scene-engine` / `feat/p35-3d-scene-engine` | **终版已合入 `b847d45`（候选 `091038f`，Wave 2 全波收官）** |
 
 **来由**　[技术预研](technical-research.md) §3.1、§3.3.7、§4、§6、§10.2–§10.3 规划了一套独立懒加载的 Three.js `0.187.0` WebGL2 列车场景运行时。它必须将流式解码放在独立 Worker（绝不与关西 Route Worker 竞争）、实现四时段真实日轨与蓝调光比、支撑「前望 + 固定侧窗简化客舱 + 站台侧」三机位无缝切换、并在丢上下文/缺扩展/退场时完整释放全部 GPU 资源。
 
@@ -88,3 +88,10 @@ P3.5-3D-W2-S3 第一段（8a167ef）验收通过，且上游 W2-S1（程序化�
 4. 补齐实景联调单测：核验全走廊实景总装 Draw Calls ≤ 400、三角形 ≤ 1,000,000、四时段光照与防串光联动、10× mount/dispose 含实景资源全清零、以及 404/无 WebGL2 优雅降级。跑通根目录 pnpm check、pnpm --filter @senkiro/rail-3d-scene test 与 pnpm build。
 署名：你的新提交正文后空一行只加 Co-authored-by: gemini-code-assist[bot] <176961590+gemini-code-assist[bot]@users.noreply.github.com>（纯 merge integration/phase-3.5-3d 提交不加共同作者行）；每次提交后用 git log -1 --format=%(trailers) 核对。完成后更新 docs/dispatch/reports/p35-3d-scene-engine.md 为终版 READY_FOR_MERGE，回交完整 HEAD、命令退出码与实景总装 Draw Calls / 三角形 / 资源回收实测表。合并和推送由主控 P3.5-3D-Coord 负责。
 ```
+
+## 终版验收与合入记录（总控 2026-12-14）
+
+- **合入提交**：`b847d45284a147ef6941b9ade58f64ac000e7e76`（纯 `--no-ff`，零多余 trailer），终版候选 `HEAD`：`091038f83a19e3d1f77923bcf5d9fe2551c7afa5`（含主控复跑退回后补齐的 20 s 10× 实景压测超时上限，零循环或断言削弱）。
+- **合规核验**：全部新提交均仅含 `Co-authored-by: gemini-code-assist[bot] <176961590+gemini-code-assist[bot]@users.noreply.github.com>`；11 个改动文件 100% 落于 `ownedPaths` 内，`packages/rail-3d-assets/**`、`route.worker.ts`、`@senkiro/station-3d` 零改动，零新增外部 npm 依赖。
+- **实景总装指标**：默认实景 `sourceKind: 'procedural_real'` 接入 `W2-S1` 铁路/双站台 + `W2-S2` 28 块街区 + E235 逐车距离 LOD + 141 个合流高度编码灯斑光源 + 动态清单 GLB 懒加载（兼容 `W1-S4 R1`）；四机位全通道 Draw Calls `192–306`（≤ 400）、可见三角形 `210,805–214,353`（≤ 1,000,000）、曝光 `[1.120, 1.188] ⊂ [0.88, 1.38]`、10× 实景 `mount()`/`dispose()` 后 7 项 GPU 资源计数全部精确归 `0`。
+- **集成线独立复跑**：主控刷新根 `pnpm-lock.yaml`（20 workspace projects，0 downloads）后实测 `pnpm install --frozen-lockfile --ignore-scripts`（0）、`pnpm check`（19/19，0）、`pnpm --filter @senkiro/rail-3d-scene test`（4 文件 18/18，0）、`pnpm --filter @senkiro/rail-3d-assets test`（4 文件 51/51，0）、`pnpm build`（19/19，0，`@senkiro/web` 入口 `191.05 KiB gzip` < 200 KiB）。至此 **Wave 2（3/3）全波收官**，下游 `P3.5-3D-W3-S1` 随即建树放行（与 `W1-S4 R1` 写区互斥并行）；`W3-S2` 待 `W1-S4 R1` 与 `W3-S1` 均合入后放行以确保 K0–K5 实拍覆盖最终高精站台。
