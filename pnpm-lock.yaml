@@ -38,6 +38,9 @@ importers:
       '@senkiro/data-stations':
         specifier: workspace:*
         version: link:../../packages/data-stations
+      '@senkiro/data-tokyo-3d':
+        specifier: workspace:*
+        version: link:../../packages/data-tokyo-3d
       '@senkiro/domain-core':
         specifier: workspace:*
         version: link:../../packages/domain-core
@@ -50,6 +53,15 @@ importers:
       '@senkiro/local-db':
         specifier: workspace:*
         version: link:../../packages/local-db
+      '@senkiro/rail-3d-assets':
+        specifier: workspace:*
+        version: link:../../packages/rail-3d-assets
+      '@senkiro/rail-3d-core':
+        specifier: workspace:*
+        version: link:../../packages/rail-3d-core
+      '@senkiro/rail-3d-scene':
+        specifier: workspace:*
+        version: link:../../packages/rail-3d-scene
       '@senkiro/rolling-stock':
         specifier: workspace:*
         version: link:../../packages/rolling-stock

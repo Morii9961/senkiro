@@ -1,6 +1,6 @@
 # SENKIRO 项目状态
 
-快照 2026-12-14T11:42:00+08:00 · 协议 1.1 · 项目 ID `senkiro.main` · 功能线总控 P3.5-Coord（[Claude](../dispatch/phase-3.5/P3.5-COORD-HANDOFF.md)） · 3D 线总控 P3.5-3D-Coord（Gemini 4 Neon） · [署名更正与新旧 SHA](../dispatch/mvp-revision/commit-attribution.md)
+快照 2026-12-14T12:32:00+08:00 · 协议 1.1 · 项目 ID `senkiro.main` · 功能线总控 P3.5-Coord（[Claude](../dispatch/phase-3.5/P3.5-COORD-HANDOFF.md)） · 3D 线总控 P3.5-3D-Coord（Gemini 4 Neon） · [署名更正与新旧 SHA](../dispatch/mvp-revision/commit-attribution.md)
 
 **当前工作：Phase 3.5 · Web MVP 体验修订已全部完成，2026-12-09 发布到 `main@a489c20`。** 集成线 `integration/phase-3.5` 与 `main` 代码一致。19 个单元全部合入：原定 9 单（Exit Gate 3.5）、后续 F1–F3、Exhibition Timetable UI 重构，以及清理 UI 合并问题清单的修复单 R1–R6。总控为 Claude，[派单、验收记录与启动词](../dispatch/phase-3.5/README.md)。署名按实际执行者，规则见 [HANDOFF_PROTOCOL §2 第 5 条](../dispatch/HANDOFF_PROTOCOL.md)；历史旧号见[对照表](../dispatch/mvp-revision/commit-sha-map.csv)。
 
@@ -26,7 +26,7 @@
 <!-- R2-BOARD:END -->
 
 <!-- P35-3D-BOARD:BEGIN -->
-**并行中：Phase 3.5 · SENKIRO 3D 开发线（2026-12-13 开局，更新于 2026-12-14 11:42）**：独立集成线 `integration/phase-3.5-3d`（起点 `a938370`），总控 **Gemini 4 Neon**（仅调度不写代码），目标走廊 **新大久保 JY16 → 新宿 JY17（山手线内环 · 14 番线）**。共 13 单（5 波） · **已稳固合入 10（Wave 0 / Wave 1 / Wave 2 全波收官）** · 进行中 1（`W3-S1` 前端垂直切片） · 待前置合入 2（`W3-S2`、`W4`）。[总计划与写区](../dispatch/phase-3.5/3d/README.md) · [启动词合集](../dispatch/phase-3.5/3d/启动词合集.md) · [技术预研](../dispatch/phase-3.5/3d/technical-research.md)
+**并行中：Phase 3.5 · SENKIRO 3D 开发线（2026-12-13 开局，更新于 2026-12-14 12:32）**：独立集成线 `integration/phase-3.5-3d`（起点 `a938370`），总控 **Gemini 4 Neon**（仅调度不写代码），目标走廊 **新大久保 JY16 → 新宿 JY17（山手线内环 · 14 番线）**。共 13 单（5 波） · **已稳固合入 11（Wave 0 / 1 / 2 全波 + `W3-S1` `b53e8f3`）** · 进行中 / 已放行 1（`W3-S2` 已建树，建议先 5 分钟视觉修补） · 待前置合入 1（`W4`）。[总计划与写区](../dispatch/phase-3.5/3d/README.md) · [启动词合集](../dispatch/phase-3.5/3d/启动词合集.md) · [技术预研](../dispatch/phase-3.5/3d/technical-research.md)
 
 | 单号 / 波次 | 内容 | 执行模型 | 状态 | 最近一次回执 | 下一步 |
 | --- | --- | --- | --- | --- | --- |
@@ -40,8 +40,8 @@
 | [P3.5-3D-W2-S1](../dispatch/phase-3.5/3d/w2-s1-model-rail.md) | 程序化铁路与站场 3D 建模（道床、高架、站台与合批） | Gemini 4 Neon | **已合入 `68a2d27`** | 合入 `68a2d27`（候选 `8e3c75e`）；36 Draw Call / 0 m 接缝、资产包 51/51、全仓 19/19 过 | 无（已放行 `W2-S3` 第二段） |
 | [P3.5-3D-W2-S2](../dispatch/phase-3.5/3d/w2-s2-model-city.md) | 程序化东京街区 3D 建模与着色器（立面、窗光、屋顶） | Gemini 4 Neon | **已合入 `76ec67e`** | 合入 `76ec67e`（候选 `f136dc5`）；23/23 单测、四症状全过、900 m 显存 3.47 MiB、全仓 19/19 过 | 无 |
 | [P3.5-3D-W2-S3](../dispatch/phase-3.5/3d/w2-s3-scene-engine.md) | WebGL2 列车场景引擎、四时段光照与流式调度 | Gemini 4 Neon | **已合入 `b847d45`** | 终版合入 `b847d45`（`091038f`）；实景总装 241–306 Draw Call、10× 回收归零、18/18 单测与 19/19 check/build 过 | 无（Wave 2 收官，已放行 `W3-S1`） |
-| [P3.5-3D-W3-S1](../dispatch/phase-3.5/3d/w3-s1-web-slice.md) | 垂直切片 V 前端集成、双向站内联动与返回快照 | Gemini 4 Neon | **进行中 / 已放行** | Wave 0/1/2 全线 10/13 已合入，工作树同步最新基线并放行 | 开窗粘贴启动词，等回交 |
-| [P3.5-3D-W3-S2](../dispatch/phase-3.5/3d/w3-s2-qa-harness.md) | K0–K5 四时段巡游、性能门控与故障隔离 QA 基建 | Codex GPT-6.2 Sol | **待放行** | 派单已定稿 | 等 `W3-S1` 合入后建树放行 |
+| [P3.5-3D-W3-S1](../dispatch/phase-3.5/3d/w3-s1-web-slice.md) | 垂直切片 V 前端集成、双向站内联动与返回快照 | Gemini 4 Neon | **已合入 `b53e8f3`** | 合入 `b53e8f3`（`0d511a5`）；294/294 单测、8/8 bundle（198.4 kB gzip）、24/24 实拍 PASS | 无（已放行 `W3-S2`） |
+| [P3.5-3D-W3-S2](../dispatch/phase-3.5/3d/w3-s2-qa-harness.md) | K0–K5 四时段巡游、性能门控与故障隔离 QA 基建 | Codex GPT-6.2 Sol | **已建树放行** | `W3-S1` 已合入，建议先补 5 分钟 `W2-S3 R1` 前望/夜景修补 | 建树就绪，粘贴启动词 |
 | [P3.5-3D-W4](../dispatch/phase-3.5/3d/w4-exit-gate.md) | Exit Gate 3.5-3D 终验与双线汇合准备 | Codex GPT-6.2 Sol + Gemini 4 Neon | **待放行** | 终验门槛已定稿 | 等 W3 全部合入后建树 |
 <!-- P35-3D-BOARD:END -->
 

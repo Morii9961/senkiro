@@ -2,7 +2,7 @@
 
 | 正式单号 | 波次 | 执行模型 | 工作树 / 分支 | 放行前提 |
 |---|---|---|---|---|
-| `P3.5-3D-W3-S2` | Wave 3（自动化验收基建） | **Codex GPT-6.2 Sol** | `E:\Workteree\SENKIRO\p35-3d-qa-harness` / `feat/p35-3d-qa-harness` | 等 `W2` 全部合入后建树放行（与 `W3-S1` 写区完全互斥） |
+| `P3.5-3D-W3-S2` | Wave 3（自动化验收基建） | **Codex GPT-6.2 Sol** | `E:\Workteree\SENKIRO\p35-3d-qa-harness` / `feat/p35-3d-qa-harness` | **已建树放行（2026-12-14，`W3-S1` 已合入 `b53e8f3`；建议先等 5 分钟 `W2-S3 R1`/`W2-S1 R1` 视觉修补合入再终拍）** |
 
 **来由**　[技术预研](technical-research.md) §10.1–§10.3 制定了硬核验收协议：绝不能凭主观肉眼或平均帧率宣称达标，必须建立锁定时间/相机/种子的 **K0–K5 × 四时段 ≥24 组回归截图**、**同轨慢速移动逐帧闪烁差分**、**冷暖启动 5+5 轮与 60 s 连续采样 P50/P95/P99 分位统计**、以及 **全套故障注入与关西业务零污染 E2E**。
 
@@ -34,12 +34,21 @@
 - 根目录 `pnpm check`、新建专项脚本与 E2E 退出 0（首跑与复跑分开记录）。
 - 报告完整列出原始性能分位数据、设备信息、24+ 组图索引路径与故障注入矩阵结果。
 
-## 独立窗口启动词（待 W2 全部合入后由主控更新基线并放行）
+## Wave 0–3 裁定细项（总控 2026-12-14 冻结）
+
+1. **直接复用 `W3-S1` 暴露的确定性回归钩子**：
+   - `W3-S1` 已在浏览器 3D 视口挂载只读/测试专用挂钩 `window.__SENKIRO_RAIL_3D_QA__`（实现位于 `apps/web/src/features/rail-3d/Rail3dViewport.tsx` 与 `packages/rail-3d-scene/src/testing/regression-hook.ts`），支持锁定脚本时刻 `t`、检查点（`K0–K5`）、四时段太阳（`noon` / `sunset` / `blue_hour` / `night`）、随机种子、机位与统计输出（draw calls / triangles / CPU backing bytes / GPU timer query 分位，不可用或 disjoint 显式记录 `null`）。
+2. **严守纯 QA 写区与上游视觉缺陷重点核验**：
+   - 严禁修改任何产品源码（`packages/rail-3d-scene/src/**`、`packages/rail-3d-assets/**`、`apps/web/src/**`），严禁放宽 `apps/web/tests/e2e/bundle.spec.ts` 的 `200 KiB` 预算或既有测试超时；
+   - `W3-S1` 实拍已标注两处视觉重点检查项：(a) `K1`（`t = 8s`）`forward` 前望视角是否存在车体/构筑物遮挡；(b) `night` 时段新宿 14 番线雨棚下与车体亮度是否可读。如实记录实拍像素/目视判定与问题清单，绝不掩盖缺陷或自动覆写基线。
+3. **不新增外部 npm 依赖**：复用仓库既有 `@playwright/test`、`three` 与 Node 24 内置能力，不改动根 `package.json` 或 `pnpm-lock.yaml`。
+
+## 独立窗口启动词（总控定稿 · 2026-12-14 正式放行）
 
 ```text
-你负责 SENKIRO Phase 3.5 3D 并行线验收基建任务 P3.5-3D-W3-S2「K0–K5 四时段巡游、性能门控与故障隔离 QA 基建」，执行模型 Codex GPT-6.2 Sol。在 E:\Workteree\SENKIRO\p35-3d-qa-harness 打开独立窗口，分支 feat/p35-3d-qa-harness。请用简体中文。先核对路径、分支、HEAD 与干净状态，再 pnpm install --frozen-lockfile。严禁在 E:\SENKIRO 或 E:\SENKIRO\worktrees\integration-phase-3.5 中写入。本线集成目标为 integration/phase-3.5-3d。
-先读集成树 E:\SENKIRO\worktrees\integration-phase-3.5-3d 下 docs/dispatch/phase-3.5/3d/w3-s2-qa-harness.md、README.md、technical-research.md（§8、§10）与 docs/dispatch/HANDOFF_PROTOCOL.md。
-按 M1/M2/M3 推进，只改 ownedPaths 内文件；严禁改产品代码，严禁用 1000/平均帧率替代真实分位，严禁放宽 bundle.spec.ts 200 KiB 预算。每完成一里程碑绿灯 commit。
-署名：每笔提交正文后空一行，只加 Co-authored-by: Codex <267193182+codex@users.noreply.github.com>，不加其他执行者的行；每次提交后用 git log -1 --format=%(trailers) 核对。
-五小时额度近 95% 时写 PAUSED_QUOTA。完成后提交 docs/dispatch/reports/p35-3d-qa-harness.md，标注 P3.5-3D-W3-S2，回交 READY_FOR_MERGE、完整 HEAD、命令及退出码、原始性能分位与故障隔离矩阵。合并和推送由主控 P3.5-3D-Coord 负责。
+你负责 SENKIRO Phase 3.5 3D 并行线验收基建任务 P3.5-3D-W3-S2「K0–K5 四时段巡游、性能门控与故障隔离 QA 基建」，执行模型 Codex GPT-6.2 Sol。在 E:\Workteree\SENKIRO\p35-3d-qa-harness 打开独立窗口，分支 feat/p35-3d-qa-harness。请用简体中文。先核对路径、分支、HEAD 与干净状态，记录开工基线，再 pnpm install --frozen-lockfile --ignore-scripts。若目录不存在，执行 git -C "E:\SENKIRO\worktrees\integration-phase-3.5-3d" worktree add "E:\Workteree\SENKIRO\p35-3d-qa-harness" feat/p35-3d-qa-harness 自行挂出。严禁在 E:\SENKIRO（main 检出）或 E:\SENKIRO\worktrees\integration-phase-3.5（功能线集成树）中写入，也不得修改任何产品源码或放宽 bundle.spec.ts 200 KiB 预算。本线集成目标为 integration/phase-3.5-3d。
+先读集成树 E:\SENKIRO\worktrees\integration-phase-3.5-3d 下 docs/dispatch/phase-3.5/3d/w3-s2-qa-harness.md 全文（含「Wave 0–3 裁定细项」）、README.md、technical-research.md（§8、§10）、docs/dispatch/reports/p35-3d-web-slice.md（关注 window.__SENKIRO_RAIL_3D_QA__ 与 §4 视觉观察）、packages/rail-3d-scene/src/testing/regression-hook.ts 与 docs/dispatch/HANDOFF_PROTOCOL.md。
+按 M1/M2/M3 推进，只改 ownedPaths 内文件（packages/rail-3d-scene/scripts/shots-3d.mjs、profile-3d.mjs、apps/web/tests/e2e/p35-3d-*.spec.ts 与报告）；严禁用 1000/平均帧率替代真实 P50/P95/P99 分位，GPU timer query 不可用/disjoint 时显式标 null；产出 24+ 组 K0–K5 × 四时段锁钟锁帧回归图 + 逐帧闪烁差分热图、冷暖 5+5 与 60 s 性能 JSON + 10× 进出泄漏采样、以及 20 次站外↔站内 14 番线往返与全套故障注入/关西零污染 E2E；临时截图目录写到仓库外或临时目录绝不入库。每完成一里程碑绿灯 commit。
+署名：每笔提交正文后空一行，只加 Co-authored-by: Codex <267193182+codex@users.noreply.github.com>，不加其他执行者的行；报告 Model Used 写实际看到的 GPT-6.2 Sol 标识。每次提交后用 git log -1 --format=%(trailers) 核对。
+五小时额度近 95% 时停在干净提交点并写 PAUSED_QUOTA。完成后跑根目录 pnpm check、新建专项脚本、p35-3d-*.spec.ts 与 bundle.spec.ts，提交 docs/dispatch/reports/p35-3d-qa-harness.md，标题及回执标注 P3.5-3D-W3-S2，回交 READY_FOR_MERGE、完整 HEAD、首跑/复跑命令及退出码、原始性能分位表、24+ 组图核看结论与故障隔离矩阵。合并和推送由主控 P3.5-3D-Coord 负责。
 ```

@@ -2,11 +2,11 @@
   "schema_version": "1.1",
   "project_id": "senkiro.main",
   "project_name": "SENKIRO",
-  "snapshot_at": "2026-12-14T11:42:00+08:00",
+  "snapshot_at": "2026-12-14T12:32:00+08:00",
   "source": {
     "branch": "integration/phase-3.5-3d",
     "base_main_sha": "a1a4eb6",
-    "integration_sha": "84e74b0",
+    "integration_sha": "b53e8f3",
     "round_2_integration_sha": "a938370",
     "tests_rerun": true,
     "basis": [
@@ -32,7 +32,7 @@
     "note": "2026-12-06 Morii 决定由原 Claude 总控窗口继续。验收与退回记录见 docs/dispatch/phase-3.5/README.md 末节。"
   },
   "stage": "phase_3_5_round_2",
-  "summary": "Phase 3.5 第一轮 19 单（含 Exhibition Timetable UI 重构 P3.5-UI）已发布 main@a489c20。第二轮功能修订（W3–W5，integration/phase-3.5）与 SENKIRO 3D 并行线（P3.5-3D-W0..W4，integration/phase-3.5-3d，总控 Gemini 4 Neon）双线推进；3D 线 Wave 0/1/2 全线 10/13 收官（含 W1-S4 R1 高精站台与 W2-S3 实景总装），现正式进入 Wave 3 放行 W3-S1。",
+  "summary": "Phase 3.5 第一轮 19 单（含 Exhibition Timetable UI 重构 P3.5-UI）已发布 main@a489c20。第二轮功能修订（W3–W5，integration/phase-3.5）与 SENKIRO 3D 并行线（P3.5-3D-W0..W4，integration/phase-3.5-3d，总控 Gemini 4 Neon）双线推进；3D 线已合入 11/13（含 W3-S1 垂直切片 V 前端集成，198.4 kB gzip，24/24 实拍 PASS），W3-S2 已建树放行。",
   "overall_progress": null,
   "milestones": [
     {
@@ -317,7 +317,7 @@
       "id": "p35_3d_parallel",
       "title": "Phase 3.5 SENKIRO 3D 并行线：新大久保→新宿内环 14 番线垂直切片（W0–W4 共 13 单）",
       "priority": "P1",
-      "result": "独立集成线 integration/phase-3.5-3d（起点 a938370，最新合入 W1-S4 R1 84e74b0），总控 Gemini 4 Neon；Wave 0/1/2 全线 10/13 收官，已放行 W3-S1，详见 docs/dispatch/phase-3.5/3d/README.md。"
+      "result": "独立集成线 integration/phase-3.5-3d（起点 a938370，最新合入 W3-S1 b53e8f3），总控 Gemini 4 Neon；已稳固合入 11/13，W3-S2 已建树放行，详见 docs/dispatch/phase-3.5/3d/README.md。"
     },
     {
       "id": "p35_round2",
@@ -1074,7 +1074,7 @@
     "launch_prompts": "docs/dispatch/phase-3.5/3d/启动词合集.md",
     "board": "docs/dispatch/phase-3.5/3d/BOARD.md",
     "corridor": "新大久保 JY16 → 新宿 JY17（山手线内环 · 14 番线）",
-    "board_updated_at": "2026-12-14T11:42:00+08:00",
+    "board_updated_at": "2026-12-14T12:32:00+08:00",
     "units": [
       {
         "id": "P3.5-3D-W0-S1",
@@ -1221,22 +1221,25 @@
         "wave": "W3",
         "title": "垂直切片 V 前端集成、双向站内联动与返回快照",
         "executor": "Gemini 4 Neon",
-        "window_state": "in_progress",
+        "window_state": "merged",
+        "head": "0d511a5",
+        "merge": "b53e8f3",
         "worktree": "E:/Workteree/SENKIRO/p35-3d-web-slice",
         "brief": "docs/dispatch/phase-3.5/3d/w3-s1-web-slice.md",
-        "last_handback": "Wave 0/1/2 全线 10/13 合入，工作树同步最新基线放行",
-        "next_step": "开窗粘贴启动词，等回交 READY_FOR_MERGE"
+        "report": "docs/dispatch/reports/p35-3d-web-slice.md",
+        "last_handback": "合入 b53e8f3（0d511a5）；294/294 单测、8/8 bundle（198.4 kB gzip）、24/24 实拍 PASS",
+        "next_step": "无（已放行 W3-S2）"
       },
       {
         "id": "P3.5-3D-W3-S2",
         "wave": "W3",
         "title": "K0–K5 四时段巡游、性能门控与故障隔离 QA 基建",
         "executor": "Codex GPT-6.2 Sol",
-        "window_state": "waiting",
+        "window_state": "in_progress",
         "worktree": "E:/Workteree/SENKIRO/p35-3d-qa-harness",
         "brief": "docs/dispatch/phase-3.5/3d/w3-s2-qa-harness.md",
-        "last_handback": "派单已定稿",
-        "next_step": "等 W3-S1 合入后建树放行"
+        "last_handback": "W3-S1 已合入，裁定写入并建树放行",
+        "next_step": "建议先跑 5 分钟 W2-S3 R1 视觉修补再开窗终拍，等回交 READY_FOR_MERGE"
       },
       {
         "id": "P3.5-3D-W4",

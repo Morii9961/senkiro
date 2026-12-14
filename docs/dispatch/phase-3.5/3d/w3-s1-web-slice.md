@@ -2,7 +2,7 @@
 
 | 正式单号 | 波次 | 执行模型 | 工作树 / 分支 | 放行前提 |
 |---|---|---|---|---|
-| `P3.5-3D-W3-S1` | Wave 3（垂直切片集成） | **Gemini 4 Neon** | `E:\Workteree\SENKIRO\p35-3d-web-slice` / `feat/p35-3d-web-slice` | **已放行（2026-12-14，Wave 2 全波已合入，工作树已建，与 `W1-S4 R1` 写区互斥并行）** |
+| `P3.5-3D-W3-S1` | Wave 3（垂直切片集成） | **Gemini 4 Neon** | `E:\Workteree\SENKIRO\p35-3d-web-slice` / `feat/p35-3d-web-slice` | **已合入 `b53e8f3`（候选 `0d511a5`，11/13）** |
 
 **来由**　完成 [技术预研](technical-research.md) §1.1、§5.4、§8、§9（垂直切片 V）的端到端用户闭环：从 2D Atlas 选新大久保进入山手线内环 3D 视景 → 沿真实核查走廊驶入新宿 14 番线 → 站台侧观察并淡切到既有 `StationExplorer` 1F 13/14 岛台（保留 `trackNumber=14`）→ 查看通往 B1F 北通道的换乘指引（保留无障碍状态）→ 反向从站内回到同一停车时刻 → 原路或直接无损恢复 2D Atlas 上下文。
 
@@ -54,3 +54,10 @@
 署名：每笔提交正文后空一行，只加 Co-authored-by: gemini-code-assist[bot] <176961590+gemini-code-assist[bot]@users.noreply.github.com>，不加其他执行者的行；每次提交后用 git log -1 --format=%(trailers) 核对。
 五小时额度近 95% 时停在干净提交点并写 PAUSED_QUOTA。完成后跑根目录 pnpm check、pnpm --filter @senkiro/web test、pnpm build 与 bundle.spec.ts，提交 docs/dispatch/reports/p35-3d-web-slice.md，标题及回执标注 P3.5-3D-W3-S1，回交 READY_FOR_MERGE、完整 HEAD、命令及退出码、入口 gzip 实测与深浅双端实拍核看结论。合并和推送由主控 P3.5-3D-Coord 负责。
 ```
+
+## 验收与合入记录（总控 2026-12-14）
+
+- **合入提交**：`b53e8f37506049df8b1e8f4c03704ead08aebc44`（纯 `--no-ff`，零冲突零多余 trailer），候选 `HEAD`：`0d511a5470a7c75b71fe0173bd0b89c021ba3804`，基线 `a7909f662d0a86e9e6498614ecfd047ca910f862`。
+- **合规核验**：全部 5 笔提交均仅含 `Co-authored-by: gemini-code-assist[bot] <176961590+gemini-code-assist[bot]@users.noreply.github.com>`；`packages/**`（含 `@senkiro/station-3d`）、根 `pnpm-lock.yaml` 与关西 Route/Fare/Journey 零改动；`apps/web/tests/e2e/bundle.spec.ts` 经主控逐行复核确认 `200 KiB` 预算与入口零 `three`/MapLibre 守卫完好未放宽，仅同步正控检查共享懒加载 vendor chunk；CJK 字体子集经 `fonts:subset` 确定性重编（16 woff2 / 2.87 MiB，0 `.woff`）。
+- **实拍与交互质量**：24/24 生产截图（6 态 × 深浅 × 1440×900 / 390×844）`UI_PASS`，零横向溢出，4 组返回 Atlas 实测 `deltaPx = 0`、`deltaZoom = 0`；同时真实实拍暴露出两处上游 `packages/rail-3d-scene` 渲染问题（K1 前望视角前方遮挡 + 夜景新宿雨棚下偏暗），已转入并行极速精修（`W2-S3 R1`）与 `W3-S2` 专项核验。
+- **集成线独立复跑**：主控刷新根 `pnpm-lock.yaml`（20 workspace projects，0 downloads）并执行无缓存构建 `pnpm --filter @senkiro/web build` 后实测 `pnpm check`（19/19，Biome 845 文件，0）、`pnpm --filter @senkiro/web test`（31 文件 294/294，0）、`pnpm build`（19/19，0）、`playwright test tests/e2e/bundle.spec.ts`（**8/8**，0，入口 + 静态 chunk **`198.4 kB gzip < 200 KiB`**）。
