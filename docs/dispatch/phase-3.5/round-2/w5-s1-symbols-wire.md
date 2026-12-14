@@ -47,3 +47,9 @@
 署名：每笔提交正文后空一行，只加 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>。提交后用 git log -1 --format=%(trailers) 核对。
 五小时额度近 95% 时停在干净提交点并写 PAUSED_QUOTA。完成后提交 docs/dispatch/reports/p35v2-symbols-wire.md，回交 READY_FOR_MERGE、完整 HEAD、命令及退出码、已测与未测（SendMessage 给总控）。合并和推送由总控负责。
 ```
+
+## 请示批复（总控 2026-12-14）
+
+1. 写区追加 `apps/web/src/features/journey/{ride-entry-composer,ride-entry-leg}.tsx` 中显示线路名的几处：只换成 `LineSymbol`，不动逻辑、`data-*`、ARIA 名称和已有文案。Journey 默认的“新增乘车”走 W4-S4 的这两个组件，`ManualRideComposer` 现在只用于编辑和 Route 草稿复核。改 `mvpr-journey/**` 或 `exit-gate-3*` 的断言先请示。
+2. `FareTree.tsx` 本身不显示线路，“费用树”一处以 `ItineraryDetail` 的乘车段（同一展开区）为准。
+3. 来源表不挪目录；共享组件与三语文案放在新建的 `apps/web/src/features/official-symbols/`。
