@@ -1,3 +1,4 @@
+import type { WorldAdapterSourceKind } from '../adapters/world-adapters.ts';
 import type { CameraSnapshot } from '../camera/camera-rig.ts';
 import type { SolarEphemerisResult } from '../lighting/solar-ephemeris.ts';
 import type {
@@ -55,6 +56,9 @@ export interface RenderTelemetryStats {
   readonly doorSyncAllowed: boolean;
   readonly doorFraction: number;
   readonly cabinMounted: boolean;
+  readonly railSourceKind: WorldAdapterSourceKind;
+  readonly citySourceKind: WorldAdapterSourceKind;
+  readonly totalStreetLamps: number;
   readonly activeTileIds: readonly string[];
   readonly staleDroppedCount: number;
   readonly resourceCounts: GpuResourceCounts;

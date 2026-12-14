@@ -757,8 +757,14 @@ export class E235ConsistRenderer {
   /**
    * Apply real double-precision CarPose from @senkiro/rail-3d-core solveE235Pose().
    * Car 1 rotates around Y by π (modelYawOffsetRad) while keeping its world center and rail alignment.
+   * Uses per-car distance LOD matching e235Assets.*.lodDistancesM ([0, 20] LOD0, [20, 100] LOD1,
+   * > 100 m full-consist LOD2) to keep full-corridor draw calls strictly within <= 400.
    */
-  applyPose(pose: E235Pose, cameraWorldPos?: THREE.Vector3): void {
+  applyPose(
+    pose: E235Pose,
+    cameraWorldPos?: THREE.Vector3,
+    forceLod0CarNumber?: number | null,
+  ): void {
     const basis = new THREE.Matrix4();
     const xAxis = new THREE.Vector3();
     const yAxis = new THREE.Vector3();
@@ -766,15 +772,37 @@ export class E235ConsistRenderer {
     const quat = new THREE.Quaternion();
     const flipY = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), Math.PI);
     const wheelAngle = -(pose.leadCouplerSM / (e235Formation.wheelDiameterMm / 2000));
+    const carCenterVec = new THREE.Vector3();
 
-    let minDist = 0;
-    if (cameraWorldPos && pose.cars[5]) {
-      const midCenter = pose.cars[5].center;
-      minDist = cameraWorldPos.distanceTo(new THREE.Vector3(midCenter.x, midCenter.y, midCenter.z));
+    const lod0MaxDistM = e235Assets.midLod0.lodDistancesM[1]; // 20 m
+    const lod1MaxDistM = e235Assets.midLod1.lodDistancesM[1]; // 100 m
+    const halfCarLengthM = e235Formation.couplerLengthMm / 2000; // 10 m
+
+    let minCarSurfaceDist = 0;
+    const carSurfaceDists: number[] = [];
+    if (cameraWorldPos) {
+      minCarSurfaceDist = Number.POSITIVE_INFINITY;
+      for (let i = 0; i < this.cars.length; i += 1) {
+        const carPose: CarPose | undefined = pose.cars[i];
+        if (!carPose) {
+          carSurfaceDists.push(Number.POSITIVE_INFINITY);
+          continue;
+        }
+        carCenterVec.set(carPose.center.x, carPose.center.y, carPose.center.z);
+        const surfaceDist = Math.max(0, cameraWorldPos.distanceTo(carCenterVec) - halfCarLengthM);
+        carSurfaceDists.push(surfaceDist);
+        if (surfaceDist < minCarSurfaceDist) {
+          minCarSurfaceDist = surfaceDist;
+        }
+      }
     }
-    const nextLod: E235LodLevel = minDist > 100 ? 2 : minDist > 20 ? 1 : 0;
-    this.activeLod = nextLod;
-    this.lod2Group.visible = nextLod === 2;
+
+    const useConsistLod2 =
+      cameraWorldPos !== undefined &&
+      forceLod0CarNumber === undefined &&
+      minCarSurfaceDist > lod1MaxDistM;
+    this.activeLod = useConsistLod2 ? 2 : minCarSurfaceDist > lod0MaxDistM ? 1 : 0;
+    this.lod2Group.visible = useConsistLod2;
 
     for (let i = 0; i < this.cars.length; i += 1) {
       const car = this.cars[i];
@@ -793,17 +821,28 @@ export class E235ConsistRenderer {
       }
       car.root.quaternion.copy(quat);
 
-      car.lod0Group.visible = nextLod === 0;
-      car.lod1Group.visible = nextLod === 1;
+      if (useConsistLod2) {
+        car.lod0Group.visible = false;
+        car.lod1Group.visible = false;
+        continue;
+      }
 
-      if (nextLod === 0) {
+      const carDist = carSurfaceDists[i] ?? 0;
+      const showLod0 =
+        cameraWorldPos === undefined ||
+        car.carNumber === forceLod0CarNumber ||
+        carDist <= lod0MaxDistM;
+      car.lod0Group.visible = showLod0;
+      car.lod1Group.visible = !showLod0;
+
+      if (showLod0) {
         for (const wheelset of car.wheelsets) {
           wheelset.rotation.z = wheelAngle * (car.yawOffsetRad === Math.PI ? -1 : 1);
         }
       }
     }
 
-    if (nextLod === 2 && pose.cars[5]) {
+    if (useConsistLod2 && pose.cars[5]) {
       const centerCar = pose.cars[5];
       this.lod2Group.position.set(centerCar.center.x, centerCar.center.y, centerCar.center.z);
       xAxis.set(centerCar.forward.x, centerCar.forward.y, centerCar.forward.z).normalize();

@@ -1,10 +1,29 @@
 import type { LocalMetricPosition, PhysicalTrack, StoppingAnchor } from '@senkiro/contracts';
+import {
+  type CompiledCorridorChunk,
+  SHIN_OKUBO_SHINJUKU_CORRIDOR_PACK,
+} from '@senkiro/data-tokyo-3d';
+import {
+  buildCorridorCityWorkingSet,
+  type CityLightingUniformState,
+  type CityLodLevel,
+  type CorridorCityWorkingSet,
+  createProceduralRailWorldAdapter,
+  type ProceduralRailCorridorAssembly,
+  type StreetLampLightRecord,
+} from '@senkiro/rail-3d-assets';
 import { sampleTrack } from '@senkiro/rail-3d-core';
 import * as THREE from 'three';
 
 import type { GpuResourceRegistry } from '../gpu/lifecycle.ts';
 import type { HeightEncodedLamplightMap, StreetLampSource } from '../lighting/lamplight-map.ts';
 import type { LightingLookbookParams } from '../lighting/presets-and-exposure.ts';
+import type { SolarEphemerisResult } from '../lighting/solar-ephemeris.ts';
+import type { QualityTier } from '../types.ts';
+import {
+  type CorridorHeroPlacementRecord,
+  normalizeHeroPlacements,
+} from './corridor-hero-loader.ts';
 
 export type WorldAdapterSourceKind = 'greybox_placeholder' | 'procedural_real';
 
@@ -24,7 +43,8 @@ export interface RailAdapterStats {
 
 /**
  * Pluggable adapter contract for W2-S1 (Procedural Rail, Viaduct, O-Guard & 3-Tier Platforms).
- * Stage 1 mounts the greybox fixture; W2-S1 plugs in without modifying engine internals.
+ * Stage 2 defaults to `createProceduralRailCorridorAdapter()` (`sourceKind: 'procedural_real'`);
+ * `createGreyboxRailAdapter()` remains available as explicit fallback / test fixture.
  */
 export interface ProceduralRailAdapter {
   readonly sourceKind: WorldAdapterSourceKind;
@@ -33,6 +53,8 @@ export interface ProceduralRailAdapter {
   updateLighting(params: LightingLookbookParams): void;
   getStreetLamps(): readonly StreetLampSource[];
   getStats(): RailAdapterStats;
+  getHeroPlacements?(): readonly CorridorHeroPlacementRecord[];
+  getAssembly?(): ProceduralRailCorridorAssembly | null;
   dispose(): void;
 }
 
@@ -40,6 +62,8 @@ export interface CityAdapterBuildContext {
   readonly track: PhysicalTrack;
   readonly seed: number;
   readonly registry: GpuResourceRegistry;
+  readonly qualityTier?: QualityTier;
+  readonly focusPosition?: LocalMetricPosition;
 }
 
 export interface CityAdapterStats {
@@ -53,17 +77,313 @@ export interface CityAdapterStats {
 
 /**
  * Pluggable adapter contract for W2-S2 (Procedural Tokyo Cityscape, Facades & Draped Ground).
- * Stage 1 mounts the honest greybox fixture; W2-S2 plugs in without modifying engine internals.
+ * Stage 2 defaults to `createProceduralCityWorldAdapter()` (`sourceKind: 'procedural_real'`);
+ * `createGreyboxCityAdapter()` remains available as explicit fallback / test fixture.
  */
 export interface ProceduralCityAdapter {
   readonly sourceKind: WorldAdapterSourceKind;
   readonly root: THREE.Group;
   readonly seed: number;
   build(context: CityAdapterBuildContext): void;
-  updateLighting(params: LightingLookbookParams, lamplightMap: HeightEncodedLamplightMap): void;
+  updateLighting(
+    params: LightingLookbookParams,
+    lamplightMap: HeightEncodedLamplightMap,
+    solar?: SolarEphemerisResult,
+    qualityTier?: QualityTier,
+  ): void;
+  updateQualityTier?(tier: QualityTier): void;
   getStreetLamps(): readonly StreetLampSource[];
   getStats(): CityAdapterStats;
+  getWorkingSet?(): CorridorCityWorkingSet | null;
+  getLastLightingState?(): CityLightingUniformState | null;
   dispose(): void;
+}
+
+export interface ProceduralRailCorridorAdapterOptions {
+  readonly chunkLengthM?: number;
+  readonly sweepStepM?: number;
+  readonly northBufferShiftM?: number;
+}
+
+/**
+ * Stage 2 default real procedural rail & station world adapter (`sourceKind: 'procedural_real'`).
+ * Wraps W2-S1 `createProceduralRailWorldAdapter()`, exposes all 20 canopy/underpass lamps
+ * and W1-S4 hero placement matrices, and registers all GPU resources in `GpuResourceRegistry`.
+ */
+export function createProceduralRailCorridorAdapter(
+  options: ProceduralRailCorridorAdapterOptions = {},
+): ProceduralRailAdapter {
+  const root = new THREE.Group();
+  root.name = 'senkiro_procedural_rail_corridor_adapter';
+  let inner: ReturnType<typeof createProceduralRailWorldAdapter> | null = null;
+  let heroPlacements: CorridorHeroPlacementRecord[] = [];
+
+  return {
+    sourceKind: 'procedural_real',
+    root,
+    build({ track, departureStop, arrivalStop, registry }) {
+      if (inner) {
+        inner.dispose();
+        inner = null;
+      }
+      root.clear();
+      heroPlacements = [];
+
+      // Only apply north staging buffer shift when track includes the north extension (> 1,300 m).
+      const inferredShift =
+        options.northBufferShiftM ??
+        (track.lengthM > 1300 ? Math.max(0, departureStop.arcSM - 50.1) : 0);
+
+      inner = createProceduralRailWorldAdapter({
+        ...(options.chunkLengthM !== undefined ? { chunkLengthM: options.chunkLengthM } : {}),
+        ...(options.sweepStepM !== undefined ? { sweepStepM: options.sweepStepM } : {}),
+        northBufferShiftM: inferredShift,
+      });
+
+      inner.build({
+        track,
+        departureStop,
+        arrivalStop,
+        registry,
+      });
+
+      // Ensure textures (e.g., un-tone-mapped dynamic station sign textures) are also tracked.
+      registry.trackObject3D(inner.root);
+      root.add(inner.root);
+
+      const assembly = inner.getAssembly();
+      if (assembly) {
+        heroPlacements = normalizeHeroPlacements(assembly.tracks.heroPlacements, [
+          ...assembly.shinOkubo.heroPlacements,
+          ...assembly.shinjukuTrack14.heroPlacements,
+          ...assembly.extraStations.flatMap((s) => s.heroPlacements),
+        ]);
+      }
+    },
+    updateLighting(params) {
+      inner?.updateLighting({ canopyEmissiveIntensity: params.canopyEmissiveIntensity });
+    },
+    getStreetLamps() {
+      return inner ? inner.getStreetLamps() : [];
+    },
+    getStats() {
+      if (!inner) {
+        return {
+          sourceKind: 'procedural_real',
+          drawCalls: 0,
+          triangles: 0,
+          cpuBackingBytes: 0,
+        };
+      }
+      return inner.getStats();
+    },
+    getHeroPlacements() {
+      return heroPlacements;
+    },
+    getAssembly() {
+      return inner ? inner.getAssembly() : null;
+    },
+    dispose() {
+      inner?.dispose();
+      inner = null;
+      heroPlacements = [];
+      root.clear();
+      root.removeFromParent();
+    },
+  };
+}
+
+export interface ProceduralCityWorldAdapterOptions {
+  /** Compiled 256 m corridor chunks (defaults to all 28 `SHIN_OKUBO_SHINJUKU_CORRIDOR_PACK` chunks). */
+  readonly chunks?: readonly CompiledCorridorChunk[];
+  readonly forceLodLevel?: CityLodLevel;
+  readonly renderOrigin?: LocalMetricPosition;
+  readonly aerialRoofMap?: THREE.Texture | null;
+}
+
+export function convertCityLampRecordsToSources(
+  records: readonly StreetLampLightRecord[],
+): StreetLampSource[] {
+  return records.map((rec) => ({
+    position: {
+      x: rec.worldX,
+      // Encode ground surface TP elevation in A-channel for anti-bleed mask
+      y: rec.groundElevationM,
+      z: rec.worldZ,
+    },
+    radiusM: rec.radiusM,
+    colorHex: rec.colorHex,
+    intensity: rec.lampKind === 'warm_sodium' ? 0.95 : 0.85,
+  }));
+}
+
+export function buildCityLightingUniformState(params: {
+  readonly lookbook: LightingLookbookParams;
+  readonly lamplightMap: HeightEncodedLamplightMap;
+  readonly solar?: SolarEphemerisResult;
+  readonly qualityTier: QualityTier;
+}): CityLightingUniformState {
+  const { lookbook, lamplightMap, solar, qualityTier } = params;
+  const sunDir = solar
+    ? new THREE.Vector3(
+        solar.sunDirection.x,
+        solar.sunDirection.y,
+        solar.sunDirection.z,
+      ).normalize()
+    : new THREE.Vector3(-0.1418, 0.7089, 0.6909).normalize();
+
+  const isCompat = qualityTier === 'compat';
+  return {
+    sunAltitudeDeg: solar?.altitudeDeg ?? 45.15,
+    sunDirection: sunDir,
+    skyTopColor: new THREE.Color(lookbook.skyTopColorHex),
+    skyHorizonColor: new THREE.Color(lookbook.skyHorizonColorHex),
+    windowEmissive: lookbook.windowEmissive,
+    lampGroundGain: isCompat ? 0.0 : lookbook.lampGroundGain,
+    qualityTier,
+    lampMap: {
+      texture: isCompat ? null : lamplightMap.mapTexture,
+      centerX: lamplightMap.centerXZ.x,
+      centerZ: lamplightMap.centerXZ.z,
+      halfExtentM: lamplightMap.coverageM * 0.5,
+      heightMinM: lamplightMap.minHeightM,
+      heightMaxM: lamplightMap.maxHeightM,
+    },
+  };
+}
+
+/**
+ * Stage 2 default real procedural Tokyo cityscape adapter (`sourceKind: 'procedural_real'`).
+ * Consumes `@senkiro/data-tokyo-3d` (`SHIN_OKUBO_SHINJUKU_CORRIDOR_PACK`, 28 compiled 256 m chunks)
+ * + W2-S2 `buildCorridorCityWorkingSet` / `SharedCityMaterialLibrary`, syncing four-period solar
+ * lighting and height-encoded `HeightEncodedLamplightMap` uniforms every frame.
+ */
+export function createProceduralCityWorldAdapter(
+  options: ProceduralCityWorldAdapterOptions = {},
+): ProceduralCityAdapter {
+  const root = new THREE.Group();
+  root.name = 'senkiro_procedural_city_world_adapter';
+  let currentSeed = 20261015;
+  let activeQuality: QualityTier = 'default';
+  let workingSet: CorridorCityWorkingSet | null = null;
+  let lamps: StreetLampSource[] = [];
+  let lastLightingState: CityLightingUniformState | null = null;
+  let lastContext: CityAdapterBuildContext | null = null;
+
+  function buildInternal(context: CityAdapterBuildContext, tier: QualityTier): void {
+    if (workingSet) {
+      workingSet.dispose();
+      workingSet = null;
+    }
+    root.clear();
+    lamps = [];
+    currentSeed = context.seed;
+    activeQuality = tier;
+    lastContext = context;
+
+    const chunks =
+      options.chunks ?? Object.values(SHIN_OKUBO_SHINJUKU_CORRIDOR_PACK.data.chunksById);
+    const focus =
+      context.focusPosition ?? sampleTrack(context.track, context.track.lengthM * 0.5).position;
+
+    workingSet = buildCorridorCityWorkingSet(chunks, focus, {
+      qualityTier: tier,
+      ...(options.forceLodLevel !== undefined ? { forceLodLevel: options.forceLodLevel } : {}),
+      ...(options.renderOrigin ? { renderOrigin: options.renderOrigin } : {}),
+      ...(options.aerialRoofMap !== undefined ? { aerialRoofMap: options.aerialRoofMap } : {}),
+    });
+
+    // Track all W2-S2 geometries, materials, and shared procedural textures in GpuResourceRegistry
+    context.registry.trackObject3D(workingSet.rootGroup);
+    for (const set of Object.values(workingSet.materialLibrary.textureLibrary.sets)) {
+      context.registry.trackTexture(set.albedoMap);
+      context.registry.trackTexture(set.roughnessMap);
+      context.registry.trackTexture(set.normalMap);
+    }
+
+    root.add(workingSet.rootGroup);
+    lamps = convertCityLampRecordsToSources(workingSet.streetLampLights);
+
+    if (lastLightingState) {
+      workingSet.updateLighting({ ...lastLightingState, qualityTier: tier });
+    }
+  }
+
+  return {
+    sourceKind: 'procedural_real',
+    root,
+    get seed() {
+      return currentSeed;
+    },
+    build(context) {
+      buildInternal(context, context.qualityTier ?? activeQuality);
+    },
+    updateLighting(params, lamplightMap, solar, qualityTier) {
+      const tier = qualityTier ?? activeQuality;
+      activeQuality = tier;
+      const state = buildCityLightingUniformState({
+        lookbook: params,
+        lamplightMap,
+        ...(solar ? { solar } : {}),
+        qualityTier: tier,
+      });
+      lastLightingState = state;
+      workingSet?.updateLighting(state);
+    },
+    updateQualityTier(tier) {
+      if (tier === activeQuality) {
+        return;
+      }
+      activeQuality = tier;
+      if (lastContext && workingSet) {
+        buildInternal(lastContext, tier);
+      }
+    },
+    getStreetLamps() {
+      return lamps;
+    },
+    getStats() {
+      if (!workingSet) {
+        return {
+          sourceKind: 'procedural_real',
+          seed: currentSeed,
+          tileCount: 0,
+          drawCalls: 0,
+          triangles: 0,
+          cpuBackingBytes: 0,
+        };
+      }
+      let drawCalls = 0;
+      let triangles = 0;
+      for (const chunk of workingSet.chunks) {
+        drawCalls += chunk.metrics.drawCalls.total;
+        triangles += chunk.metrics.triangles.total;
+      }
+      return {
+        sourceKind: 'procedural_real',
+        seed: currentSeed,
+        tileCount: workingSet.chunks.length,
+        drawCalls,
+        triangles,
+        cpuBackingBytes: workingSet.summary.totalCpuByteLength,
+      };
+    },
+    getWorkingSet() {
+      return workingSet;
+    },
+    getLastLightingState() {
+      return lastLightingState;
+    },
+    dispose() {
+      workingSet?.dispose();
+      workingSet = null;
+      lamps = [];
+      lastLightingState = null;
+      lastContext = null;
+      root.clear();
+      root.removeFromParent();
+    },
+  };
 }
 
 function mulberry32(seed: number): () => number {
@@ -99,8 +419,7 @@ function countObjectStats(root: THREE.Object3D): {
 }
 
 /**
- * Honest greybox fixture for W2-S1 (1,067 mm dual rail indicator, ballast ribbon,
- * Shin-Okubo & Shinjuku Track 14 schematic platform slabs, O-Guard bridge frame).
+ * Honest greybox fixture for W2-S1 (explicit fallback / lightweight test fixture).
  * Uses low-saturation physical albedo (never pure white #FFFFFF).
  */
 export function createGreyboxRailAdapter(): ProceduralRailAdapter {
@@ -160,7 +479,6 @@ export function createGreyboxRailAdapter(): ProceduralRailAdapter {
         }),
       );
 
-      // Instanced ballast + twin 1,067 mm rail segments along compiled PhysicalTrack
       const stepM = 10;
       const segCount = Math.max(1, Math.floor(track.lengthM / stepM));
       const ballastGeo = registry.trackGeometry(new THREE.BoxGeometry(3.8, 0.35, stepM + 0.1));
@@ -213,7 +531,6 @@ export function createGreyboxRailAdapter(): ProceduralRailAdapter {
       root.add(ballastInst);
       root.add(railInst);
 
-      // Schematic platforms at departure (Shin-Okubo Track 2, right side) and arrival (Shinjuku Track 14, left side)
       const addPlatform = (name: string, stop: StoppingAnchor, lengthM: number) => {
         const centerS = Math.max(
           lengthM * 0.5,
@@ -238,7 +555,6 @@ export function createGreyboxRailAdapter(): ProceduralRailAdapter {
         platMesh.receiveShadow = true;
         root.add(platMesh);
 
-        // Canopy lighting strip for Shinjuku Track 14
         if (stop.trackNumber === '14' && canopyLightMat) {
           const stripGeo = registry.trackGeometry(new THREE.BoxGeometry(1.2, 0.14, lengthM * 0.85));
           const strip = new THREE.Mesh(stripGeo, canopyLightMat);
@@ -247,7 +563,6 @@ export function createGreyboxRailAdapter(): ProceduralRailAdapter {
           strip.rotation.y = Math.atan2(dx, dz);
           root.add(strip);
 
-          // Platform illumination lamps at platform height (+1.1 m above railhead)
           for (let k = -3; k <= 3; k += 1) {
             lamps.push({
               position: {
@@ -266,7 +581,6 @@ export function createGreyboxRailAdapter(): ProceduralRailAdapter {
       addPlatform('greybox_shin_okubo_platform_2', departureStop, 210);
       addPlatform('greybox_shinjuku_platform_14', arrivalStop, 225);
 
-      // O-Guard overpass placeholder (~833 m) + ground-level Ome-kaido road lamp (~31.5 m Y)
       if (track.lengthM > 840) {
         const og = sampleTrack(track, 833).position;
         const ogGeo = registry.trackGeometry(new THREE.BoxGeometry(18, 1.4, 34));
@@ -310,8 +624,7 @@ export function createGreyboxRailAdapter(): ProceduralRailAdapter {
 }
 
 /**
- * Honest greybox fixture for W2-S2 (low-saturation non-white ground, deterministic seeded
- * district building massing strictly respecting rail clearance, night window emissive hook).
+ * Honest greybox fixture for W2-S2 (explicit fallback / lightweight test fixture).
  */
 export function createGreyboxCityAdapter(initialSeed = 20261015): ProceduralCityAdapter {
   const root = new THREE.Group();
@@ -332,7 +645,6 @@ export function createGreyboxCityAdapter(initialSeed = 20261015): ProceduralCity
       root.clear();
       lamps = [];
 
-      // Low-saturation urban asphalt/ground albedo (#5A5D60, roughness 0.90) — strictly NO white ground!
       const groundMat = registry.trackMaterial(
         new THREE.MeshStandardMaterial({
           name: 'mat_city_greybox_ground',
@@ -369,7 +681,6 @@ export function createGreyboxCityAdapter(initialSeed = 20261015): ProceduralCity
       ground.receiveShadow = true;
       root.add(ground);
 
-      // Deterministic seeded instanced massing blocks outside >= 24 m rail clearance
       const rng = mulberry32(seed);
       const buildingCount = 64;
       const boxGeo = registry.trackGeometry(new THREE.BoxGeometry(1, 1, 1));
@@ -386,11 +697,10 @@ export function createGreyboxCityAdapter(initialSeed = 20261015): ProceduralCity
       for (let i = 0; i < buildingCount; i += 1) {
         const s = (i / Math.max(1, buildingCount - 1)) * track.lengthM;
         const p = sampleTrack(track, s).position;
-        const side = i % 2 === 0 ? -1 : 1; // -1 = east (Kabukicho/Okubo), +1 = west (West Shinjuku)
+        const side = i % 2 === 0 ? -1 : 1;
         const lateralDist = 30 + rng() * 140;
         const width = 14 + rng() * 24;
         const depth = 14 + rng() * 26;
-        // West Shinjuku (side === 1 & south half) gets taller skyline massing
         const isWestSkyline = side === 1 && s > track.lengthM * 0.45;
         const height = isWestSkyline ? 95 + rng() * 115 : 18 + rng() * 34;
 

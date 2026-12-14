@@ -23,6 +23,7 @@
   },
   "dependencies": {
     "@senkiro/contracts": "workspace:*",
+    "@senkiro/data-tokyo-3d": "workspace:*",
     "@senkiro/rail-3d-assets": "workspace:*",
     "@senkiro/rail-3d-core": "workspace:*",
     "three": "0.187.0"
