@@ -48,3 +48,18 @@
 ## 开工补充（总控 2026-12-14）
 
 W5-S1（`bbb1ee5`）、W5-S3（`cee6b14`）已合入。开工时先 `git merge origin/integration/phase-3.5` 再安装依赖。第 1 条跨浏览器覆盖的范围扩大为 `p35v2-{atlas,entry,route,tickets,vehicles,symbols-wire,layout,footprint}.spec.ts`，这八份都可以加 `@cross` / `@render` 标签和必要的等待，不改它们要验证的行为。Morii 转贴的启动词已含这一补充。
+
+## 首次回交与续做批复（总控 2026-12-14）
+
+原窗口回交 `BLOCKED`，基线 `a6c7867`，候选 `dbee858`，报告 `e6631c92102102e7958983aaa4c5d8ea5987978a`。14 个 Git 文件均在补充后的写区内。总控复核两份 Playwright JSON 和失败日志。首跑 292 过、2 跳过、4 失败，复跑中断，恢复后 292 过、2 跳过、1 失败，下一轮未启动。定点 8/8 不计入全量。暂不合入，W5-S4 继续等待。
+
+1. 批准原 Sol 窗口从该 HEAD 续做。先用已有生产构建，PowerShell 指定独立空闲端口，按原顺序运行完整 WebKit 项目并保留失败 trace。首跑第 59 条阪急记号等待 Route 结果超时，恢复后第 55 条旧 `/tickets` 在 `toBeChecked()` 处耗尽整项 90 秒。两轮各自都在 worker 3 运行到此处，两次失败是否同源待查。对照前序布局用例、导航、模块和 Worker 加载、页面错误及断言耗时。必要时按原顺序在四配置全量中取证。保留旧地址、选中态、410 日元票价及记号断言。不得延长超时、增加重试、改序或过滤失败用例。需要改应用或共享辅助文件先报总控。
+2. 两轮 Gate 3 日志均记录本机 WebKit 为 `memory-fallback`。不接受按浏览器全局过滤 `@opfs`。仅追加授权在 `p35v2-tickets.spec.ts` 中按当前上下文实测存储模式区分覆盖。只有 WebKit 明确回退到内存时，才可将确需跨刷新持久化的检查单列并显式报告跳过原因。其他票面、导出和恢复预览检查仍执行，未知模式不得跳过。支持 OPFS 时保留所有原断言，其他项目覆盖不减。报告分列各项目收集、通过、跳过及原因、失败数。
+3. 已记录 Turbo 写入 main 检出下的共享缓存。不得清理或继续写入该目录。重跑根命令前先将缓存定向到本单独立目录并用只读预演核实路径，无法确认时停在根命令之前回报。仅做浏览器诊断时不触发 Turbo。
+4. 最终候选按原验收执行，四配置全量两轮均须通过，首跑、中断、复跑分别保留。若再阻塞，附失败 trace 路径、阶段耗时和所需最小写区。仅由总控合并和推送。
+
+### 原窗口续做词（Morii 转贴）
+
+```text
+P3.5-W5-S2，Codex Sol 原窗口续做。核对 E:\Workteree\SENKIRO\p35v2-e2e-unify、feat/p35v2-e2e-unify、干净 HEAD e6631c92102102e7958983aaa4c5d8ea5987978a。先读 E:\SENKIRO\worktrees\integration-phase-3.5\docs\dispatch\phase-3.5\round-2\w5-s2-e2e-unify.md 末尾「首次回交与续做批复」，按四条执行，保留原报告记录。不改 main，不越界，不放宽断言、超时或重试。每笔新提交正文后空一行，只加 Co-authored-by: Codex <267193182+codex@users.noreply.github.com>，逐笔核对 trailers。回交状态、完整 HEAD、报告路径、验证结果和未测项，由 Morii 转贴给总控。
+```
