@@ -2,7 +2,7 @@
 
 | 正式单号 | 波次 | 执行模型 | 工作树 / 分支 | 放行前提 |
 |---|---|---|---|---|
-| `P3.5-3D-W2-S3` | Wave 2（核心渲染引擎） | **Gemini 4 Neon** | `E:\Workteree\SENKIRO\p35-3d-scene-engine` / `feat/p35-3d-scene-engine` | **第一段已合入 `8a167ef`（候选 `40e09a5`）；待 `W2-S1`/`W2-S2` 合入后接实景总装** |
+| `P3.5-3D-W2-S3` | Wave 2（核心渲染引擎） | **Gemini 4 Neon** | `E:\Workteree\SENKIRO\p35-3d-scene-engine` / `feat/p35-3d-scene-engine` | **第二段终装已放行（2026-12-14，`W2-S1` `68a2d27` + `W2-S2` `76ec67e` 已合入，原窗口续做实景总装）** |
 
 **来由**　[技术预研](technical-research.md) §3.1、§3.3.7、§4、§6、§10.2–§10.3 规划了一套独立懒加载的 Three.js `0.187.0` WebGL2 列车场景运行时。它必须将流式解码放在独立 Worker（绝不与关西 Route Worker 竞争）、实现四时段真实日轨与蓝调光比、支撑「前望 + 固定侧窗简化客舱 + 站台侧」三机位无缝切换、并在丢上下文/缺扩展/退场时完整释放全部 GPU 资源。
 
@@ -58,3 +58,33 @@
 - **合规核验**：全部 4 笔提交（M1 `4697cb2` / M2 `44917bd` / M3 `6f9109a` / Report `40e09a5`）均仅含 `Co-authored-by: gemini-code-assist[bot] <176961590+gemini-code-assist[bot]@users.noreply.github.com>`；26 个新增文件 100% 落于 `ownedPaths`，未改动根 `pnpm-lock.yaml`、`apps/web/src/workers/route.worker.ts` 或 `@senkiro/station-3d`，零新增外部 npm 依赖。
 - **集成线独立复跑**：主控刷新根 `pnpm-lock.yaml`（20 workspace projects，0 downloads）后实测 `pnpm install --frozen-lockfile --ignore-scripts`（0）、`pnpm check`（19/19，0）、`pnpm --filter @senkiro/rail-3d-scene test`（3 文件 14/14，0）、`pnpm --filter @senkiro/rail-3d-core test`（24/24，0）、`pnpm --filter @senkiro/rail-3d-assets test`（9/9，0）、`pnpm build`（19/19，0，`@senkiro/web` 入口 `191.05 KiB gzip` < 200 KiB）。
 - **第二段终装前提**：保留原工作树 `E:\Workteree\SENKIRO\p35-3d-scene-engine` 待命；待 `W2-S1` 与 `W2-S2` 全部合入 `integration/phase-3.5-3d` 后，再下发第二段续做词把实景铁路/街区适配器接入默认装配并补齐联调单测，完成本单闭环。
+
+---
+
+## 第二段终装放行（总控 2026-12-14，`W2-S1` + `W2-S2` 已合入）
+
+`W2-S1`（`68a2d27`，含 `createProceduralRailWorldAdapter` 与 `buildProceduralRailCorridorAssembly`）与 `W2-S2`（`76ec67e`，含 `createSharedCityMaterialLibrary`、`buildProceduralCityChunk`、`buildCorridorCityWorkingSet` 与线性 PBR 着色器四时段 uniform 绑定）均已合入 `integration/phase-3.5-3d`。现放行 **`P3.5-3D-W2-S3` 第二段终装**（与 `W1-S4 R1` 写区 100% 互斥并行）：
+
+1. **接入实景适配器取代灰模默认占位**：
+   - 在原工作树 `E:\Workteree\SENKIRO\p35-3d-scene-engine`（`feat/p35-3d-scene-engine`）先 `git merge integration/phase-3.5-3d`（纯合并提交不加共同作者行）同步 `W2-S1`/`W2-S2` 与 `@senkiro/data-tokyo-3d`；
+   - 可在 `packages/rail-3d-scene/package.json` 补充 `"@senkiro/data-tokyo-3d": "workspace:*"`（零外部 npm 下载，并保持不修改根 `pnpm-lock.yaml` 或仅干净重锁）；
+   - 将 `@senkiro/rail-3d-assets` 的 `createProceduralRailWorldAdapter()` 与基于 `SHIN_OKUBO_SHINJUKU_CORRIDOR_PACK` + `buildProceduralCityChunk` / `createSharedCityMaterialLibrary` 的实景 `ProceduralCityAdapter` 接入 `packages/rail-3d-scene` 默认实景构造路径（`sourceKind: 'procedural_real'`，保留灰模作为测试/显式回退选项）；
+   - 将 `W2-S1` 导出的 20 个站台/桥下灯斑光源与 `W2-S2` 导出的 `StreetLampLightRecord[]` 接入 `HeightEncodedLamplightMap`，将 `SceneLightingRig` 四时段太阳高度角与灯斑图 uniform 双向联动至 `W2-S2` 的 `mat_city_*` 着色器；
+   - 支持按需异步加载真实 `W1-S3` E235 6 件 GLB 与 `W1-S4` 走廊站场/桥构 GLB（通过 `corridorHeroAssets` 清单动态解析，后续 `W1-S4 R1` 更新高精 GLB 后零代码改动自动生效），同时保持 Node 单测环境下零网络、确定性离线可测。
+2. **联调预算与单测闭环**：
+   - 新增第二段实景联调单测，实测新大久保→新宿实景总装（铁路 + 站台 + 28 块程序街区 + E235 编组）全通道 Draw Calls `≤ 400`、可见三角形 `≤ 1,000,000`、四时段 `uWindowEmissive`/`uLampGroundGain`/高度编码照地联动正确、10× `mount()`/`dispose()` 含实景资产后 GPU 资源计数精确归零、以及缺资产 404/无 WebGL2 优雅降级不崩。
+   - 严禁触碰 `packages/rail-3d-assets/**`（归 `W1-S4 R1`）、`apps/web/src/workers/route.worker.ts` 或 `@senkiro/station-3d`。
+
+### 原窗口续做启动词（第二段实景总装 · 总控定稿 2026-12-14）
+
+```text
+P3.5-3D-W2-S3 第一段（8a167ef）验收通过，且上游 W2-S1（程序化铁路/站场，68a2d27）与 W2-S2（程序化东京街区与着色器，76ec67e）均已合入 integration/phase-3.5-3d。现在放行【P3.5-3D-W2-S3 第二段终装】（执行模型 Gemini 4 Neon），在原工作树 E:\Workteree\SENKIRO\p35-3d-scene-engine（分支 feat/p35-3d-scene-engine）继续完成实景总装：
+1. 先核对工作树干净，执行 git merge integration/phase-3.5-3d（纯合并提交不加共同作者行）并 pnpm install --frozen-lockfile --ignore-scripts；如需在 packages/rail-3d-scene/package.json 补充 "@senkiro/data-tokyo-3d": "workspace:*"，仅新增该工作区依赖（零外部 npm 下载，本地可用 pnpm install --no-lockfile --prefer-offline 链接，不改根 pnpm-lock.yaml）。严禁触碰 packages/rail-3d-assets/**、apps/web/src/workers/route.worker.ts、@senkiro/station-3d、E:\SENKIRO 或 E:\SENKIRO\worktrees\integration-phase-3.5。
+2. 详读集成树 E:\SENKIRO\worktrees\integration-phase-3.5-3d 下 docs/dispatch/phase-3.5/3d/w2-s3-scene-engine.md 末节「第二段终装放行」，以及 packages/rail-3d-assets/src/index.ts（含 rail / station / city / shaders / corridorHeroAssets）与 packages/data-tokyo-3d/src/index.ts。
+3. 完成实景总装：
+   - 接入 W2-S1 createProceduralRailWorldAdapter() 与基于 W2-S2 buildProceduralCityChunk + SHIN_OKUBO_SHINJUKU_CORRIDOR_PACK 的实景 ProceduralCityAdapter，作为默认实景通道（sourceKind: 'procedural_real'，保留灰模作回退/测试夹具）；
+   - 将 W2-S1（20 个站台/桥下光源）与 W2-S2（StreetLampLightRecord[]）合流输入 HeightEncodedLamplightMap，并把 SceneLightingRig 的四时段太阳高度/天空/灯斑图 uniform 实时同步到 W2-S2 材质库；
+   - 按 corridorHeroAssets 与 e235Assets 清单对接 GLB 懒加载与实例装配（保持动态读清单，兼容 W1-S4 R1 升级后的高精 GLB）。
+4. 补齐实景联调单测：核验全走廊实景总装 Draw Calls ≤ 400、三角形 ≤ 1,000,000、四时段光照与防串光联动、10× mount/dispose 含实景资源全清零、以及 404/无 WebGL2 优雅降级。跑通根目录 pnpm check、pnpm --filter @senkiro/rail-3d-scene test 与 pnpm build。
+署名：你的新提交正文后空一行只加 Co-authored-by: gemini-code-assist[bot] <176961590+gemini-code-assist[bot]@users.noreply.github.com>（纯 merge integration/phase-3.5-3d 提交不加共同作者行）；每次提交后用 git log -1 --format=%(trailers) 核对。完成后更新 docs/dispatch/reports/p35-3d-scene-engine.md 为终版 READY_FOR_MERGE，回交完整 HEAD、命令退出码与实景总装 Draw Calls / 三角形 / 资源回收实测表。合并和推送由主控 P3.5-3D-Coord 负责。
+```

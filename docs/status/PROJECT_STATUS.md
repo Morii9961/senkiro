@@ -1,6 +1,6 @@
 # SENKIRO 项目状态
 
-快照 2026-12-14T10:55:00+08:00 · 协议 1.1 · 项目 ID `senkiro.main` · 功能线总控 P3.5-Coord（[Claude](../dispatch/phase-3.5/P3.5-COORD-HANDOFF.md)） · 3D 线总控 P3.5-3D-Coord（Gemini 4 Neon） · [署名更正与新旧 SHA](../dispatch/mvp-revision/commit-attribution.md)
+快照 2026-12-14T11:12:00+08:00 · 协议 1.1 · 项目 ID `senkiro.main` · 功能线总控 P3.5-Coord（[Claude](../dispatch/phase-3.5/P3.5-COORD-HANDOFF.md)） · 3D 线总控 P3.5-3D-Coord（Gemini 4 Neon） · [署名更正与新旧 SHA](../dispatch/mvp-revision/commit-attribution.md)
 
 **当前工作：Phase 3.5 · Web MVP 体验修订已全部完成，2026-12-09 发布到 `main@a489c20`。** 集成线 `integration/phase-3.5` 与 `main` 代码一致。19 个单元全部合入：原定 9 单（Exit Gate 3.5）、后续 F1–F3、Exhibition Timetable UI 重构，以及清理 UI 合并问题清单的修复单 R1–R6。总控为 Claude，[派单、验收记录与启动词](../dispatch/phase-3.5/README.md)。署名按实际执行者，规则见 [HANDOFF_PROTOCOL §2 第 5 条](../dispatch/HANDOFF_PROTOCOL.md)；历史旧号见[对照表](../dispatch/mvp-revision/commit-sha-map.csv)。
 
@@ -26,7 +26,7 @@
 <!-- R2-BOARD:END -->
 
 <!-- P35-3D-BOARD:BEGIN -->
-**并行中：Phase 3.5 · SENKIRO 3D 开发线（2026-12-13 开局，更新于 2026-12-14 10:58）**：独立集成线 `integration/phase-3.5-3d`（起点 `a938370`），总控 **Gemini 4 Neon**（仅调度不写代码），目标走廊 **新大久保 JY16 → 新宿 JY17（山手线内环 · 14 番线）**。共 13 单（5 波） · 已稳固合入 7（Wave 0 全波 + `W1-S1`/`S2`/`S3` + `W2-S2` `76ec67e`；另 `W2-S3` 第一段已合入 `8a167ef`） · 并行推进 2（`W1-S4 R1` 高精返工 + `W2-S1`） · 待前置合入 3。[总计划与写区](../dispatch/phase-3.5/3d/README.md) · [启动词合集](../dispatch/phase-3.5/3d/启动词合集.md) · [技术预研](../dispatch/phase-3.5/3d/technical-research.md)
+**并行中：Phase 3.5 · SENKIRO 3D 开发线（2026-12-13 开局，更新于 2026-12-14 11:12）**：独立集成线 `integration/phase-3.5-3d`（起点 `a938370`），总控 **Gemini 4 Neon**（仅调度不写代码），目标走廊 **新大久保 JY16 → 新宿 JY17（山手线内环 · 14 番线）**。共 13 单（5 波） · 已稳固合入 8（Wave 0 全波 + `W1-S1`/`S2`/`S3` + `W2-S1` `68a2d27` + `W2-S2` `76ec67e`；另 `W2-S3` 第一段已合入 `8a167ef`） · 并行推进 2（`W1-S4 R1` 高精返工 + `W2-S3` 第二段终装） · 待前置合入 3。[总计划与写区](../dispatch/phase-3.5/3d/README.md) · [启动词合集](../dispatch/phase-3.5/3d/启动词合集.md) · [技术预研](../dispatch/phase-3.5/3d/technical-research.md)
 
 | 单号 / 波次 | 内容 | 执行模型 | 状态 | 最近一次回执 | 下一步 |
 | --- | --- | --- | --- | --- | --- |
@@ -37,9 +37,9 @@
 | [P3.5-3D-W1-S2](../dispatch/phase-3.5/3d/w1-s2-spatial-pipeline.md) | PLATEAU/GSI 离线空间编译器、共面贴地与走廊分块产线 | Gemini 4 Neon | **已合入 `c137a52`** | 合入 `c137a52`（终版 `46377af`）；28 块 256 m 0 m 接缝、pipeline 19 + data-tokyo-3d 8 全过、全仓 18/18 过 | 无（已放行 `W2-S2`） |
 | [P3.5-3D-W1-S3](../dispatch/phase-3.5/3d/w1-s3-blender-e235.md) | Blender 精模：E235-000 编组、独立门层级与单窗段简化客舱 | Codex GPT-6.3 Astra | **已合入 `953d62c`** | 合入 `953d62c`（R1 `387b561`）；6 件 433 KB、Khronos 0 错 0 警、9/9 单测、全仓 16/16 check & build 过 | 无（已放行 `W1-S4` 与 `W2-S3`） |
 | [P3.5-3D-W1-S4](../dispatch/phase-3.5/3d/w1-s4-blender-station.md) | Blender 精模：新宿 14 番线雨棚、站牌、屏蔽门与大ガード桥构 | Codex GPT-6.3 Astra | **R1 返工中** | 首轮 `4e13468` 视觉过于简陋，Morii 退回按实景完全还原駅名標/ATOS 発車標/铆钉雨棚 | 原窗口粘贴 R1 返工词 |
-| [P3.5-3D-W2-S1](../dispatch/phase-3.5/3d/w2-s1-model-rail.md) | 程序化铁路与站场 3D 建模（道床、高架、站台与合批） | Gemini 4 Neon | **进行中 / 并行推进** | 已开窗推进，写区与 `W1-S4 R1` 互斥 | 正常跑完回交；若 R1 新增挂件再做轻适配 |
+| [P3.5-3D-W2-S1](../dispatch/phase-3.5/3d/w2-s1-model-rail.md) | 程序化铁路与站场 3D 建模（道床、高架、站台与合批） | Gemini 4 Neon | **已合入 `68a2d27`** | 合入 `68a2d27`（候选 `8e3c75e`）；36 Draw Call / 0 m 接缝、资产包 51/51、全仓 19/19 过 | 无（已放行 `W2-S3` 第二段） |
 | [P3.5-3D-W2-S2](../dispatch/phase-3.5/3d/w2-s2-model-city.md) | 程序化东京街区 3D 建模与着色器（立面、窗光、屋顶） | Gemini 4 Neon | **已合入 `76ec67e`** | 合入 `76ec67e`（候选 `f136dc5`）；23/23 单测、四症状全过、900 m 显存 3.47 MiB、全仓 19/19 过 | 无 |
-| [P3.5-3D-W2-S3](../dispatch/phase-3.5/3d/w2-s3-scene-engine.md) | WebGL2 列车场景引擎、四时段光照与流式调度 | Gemini 4 Neon | **第一段已合入 `8a167ef`** | 合入 `8a167ef`（候选 `40e09a5`）；14/14 单测、全仓 19/19 check & build 过 | 留树待命，等 `W2-S1` 合入后接实景总装 |
+| [P3.5-3D-W2-S3](../dispatch/phase-3.5/3d/w2-s3-scene-engine.md) | WebGL2 列车场景引擎、四时段光照与流式调度 | Gemini 4 Neon | **第一段已合 · 续做第二段** | 第一段 `8a167ef` 已合入；`W2-S1`/`W2-S2` 均已就绪，放行第二段实景总装 | 原窗口粘贴第二段续做词 |
 | [P3.5-3D-W3-S1](../dispatch/phase-3.5/3d/w3-s1-web-slice.md) | 垂直切片 V 前端集成、双向站内联动与返回快照 | Gemini 4 Neon | **待放行** | 派单已定稿 | 等 W2 全部合入后建树 |
 | [P3.5-3D-W3-S2](../dispatch/phase-3.5/3d/w3-s2-qa-harness.md) | K0–K5 四时段巡游、性能门控与故障隔离 QA 基建 | Codex GPT-6.2 Sol | **待放行** | 派单已定稿 | 等 W2 全部合入后建树 |
 | [P3.5-3D-W4](../dispatch/phase-3.5/3d/w4-exit-gate.md) | Exit Gate 3.5-3D 终验与双线汇合准备 | Codex GPT-6.2 Sol + Gemini 4 Neon | **待放行** | 终验门槛已定稿 | 等 W3 全部合入后建树 |
