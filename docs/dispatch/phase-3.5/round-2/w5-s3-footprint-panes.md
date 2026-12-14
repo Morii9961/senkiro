@@ -30,3 +30,7 @@
 - 根目录 `pnpm check`、`pnpm test`、`pnpm build` 退出 0；四配置全量 E2E 一次。
 
 署名每笔只加 `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`。
+
+## 验收：合入（总控 2026-12-14）
+
+W4-S1 原 Opus 窗口回交 `a246be9` READY_FOR_MERGE（`64bf550` 实现，`79d90d4` 纯合并集成线文档，`a246be9` 报告；只署 Opus）。11 个文件都在写区内，没改 `playwright.config.ts`，没碰 `AtlasJourneyEvidenceCard.tsx`。偏差裁定：① 去掉足迹顶栏的分区链接，接受（页签已可见，重复链接会让 `exit-gate-3.spec.ts:92` 的 `getByRole('link')` 撞上 strict mode）；② 切到足迹时“半屏”按钮右移约 70px，转 W5-S4；③ 窄框里面板盖住九州一角，接受；`data-footprint-fullscreen` 改名 `data-footprint-screen` 属足迹自身属性，接受。与已合入 W5-S1 的集成线无冲突，合入为 `cee6b14`。门禁：根目录 install、check、test（Web 318 条）、build 退出 0；WebKit `exit-gate-3.spec.ts:92` `--repeat-each=10` 10/10；四配置全量 E2E 首跑 199 过、2 跳过（20.8 分钟）。两份 spec 在其他三个配置上的运行等 W5-S2。

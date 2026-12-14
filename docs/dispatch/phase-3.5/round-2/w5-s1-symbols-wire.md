@@ -57,3 +57,7 @@
 ## 验收：合入（总控 2026-12-14）
 
 回交 `5c44302` READY_FOR_MERGE（`get_session` 核为 `claude-opus-5-5`；3 笔提交只署 Opus）。19 个文件都在写区内；`AtlasModule.tsx` 只加数据状态区的署名一节，`LineSymbol` 只加可选 `lineId`（输出 `data-line-id`），素材目录无改动，已有单测一条未改。上面第 1 条批复排在队列里，执行者没读到，`ride-entry-{composer,leg}.tsx` 未改，转 W5-S4。合入为 `3fcd223`。门禁：根目录 install、check、test（Web 318 条，ui-kit 38 条）、build 退出 0；WebKit `exit-gate-3.spec.ts:92` `--repeat-each=10` 10/10（执行者分支的那次失败来自基线早于 W4-S1 R1）；四配置全量 E2E 首跑 198 过、2 跳过（17.3 分钟）。
+
+### 补交：新版录入接入记号（总控 2026-12-14）
+
+执行者随后读到第 1 条批复，补交 `b6d5d36`（`ride-entry-composer.tsx` 候选经由、`ride-entry-leg.tsx` 分段标题改用记号；原线名保留为视觉隐藏文本、记号区 `aria-hidden`，可访问名不变；`journey.module.css` 的 `.entryPathChoice span` 收窄为 `.entryPathChoice > span`）与报告 `b3439fb`，2 笔只署 Opus，6 个文件都在批复范围内。录入一项因此不再转 W5-S4。
