@@ -996,10 +996,10 @@
         "worktree": "E:/Workteree/SENKIRO/p35v2-layout",
         "review": "2026-12-12 放行",
         "state_note": "已派，待开窗",
-        "window_state": "in_progress",
-        "last_handback": "R1：根因已修（5d88b24，WebKit 20/20）；足迹用例按方案 1 调整中",
-        "next_step": "等 R1 READY；合入后续做 W5-S3",
-        "head": "ee69313"
+        "window_state": "merged",
+        "last_handback": "R1 93b6eee 合入（691977d）；WebKit 10/10，全量 194 过",
+        "next_step": "无；同窗口续做 W5-S3",
+        "head": "93b6eee"
       },
       {
         "id": "P3.5-W4-S2",
@@ -1116,10 +1116,10 @@
         "brief": "docs/dispatch/phase-3.5/round-2/w5-s3-footprint-panes.md",
         "worktree": "E:/Workteree/SENKIRO/p35v2-layout",
         "review": "2026-12-14 放行",
-        "state_note": "等 W4-S1 R1 合入",
-        "window_state": "waiting",
-        "last_handback": "—",
-        "next_step": "W4-S1 R1 合入后原窗口续做"
+        "state_note": "W4-S1 原窗口续做",
+        "window_state": "in_progress",
+        "last_handback": "开工（feat/p35v2-layout，含 R1）",
+        "next_step": "足迹整页 / 半屏接入壳层窗格"
       },
       {
         "id": "P3.5-W5-S4",
@@ -1147,6 +1147,6 @@
         "next_step": "无"
       }
     ],
-    "board_updated_at": "2026-12-14T12:20:09+08:00"
+    "board_updated_at": "2026-12-14T12:57:29+08:00"
   }
 }

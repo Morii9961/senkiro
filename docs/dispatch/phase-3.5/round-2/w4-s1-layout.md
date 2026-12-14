@@ -89,3 +89,7 @@ W4-S1 合入后的那一轮全量门禁碰巧通过，但重复跑失败率三�
 执行者查明根因：在足迹页点「纪念票收藏册」，走的是 W4-S5 足迹全屏自带的分区链接，没经过「Journey 内切换页签保留当前窗格」的规则，于是落回默认半屏。壳层在同一帧挂上地图和栏、卸下足迹地图，WebKit 报出 ResizeObserver 循环。修复 `5d88b24`：把规则提成 `keepJourneyPane()`，挂成根路由的 search middleware，未改 `FootprintAtlas.tsx`。修复后 WebKit `exit-gate-3.spec.ts:92` `--repeat-each=20` 全过。
 
 同一轮全量里 chromium `p35v2-layout.spec.ts:136`（足迹默认整页、也可切半屏）失败：W4-S5 足迹全屏是过渡设计，打开时整个视口归它，Journey 页签和窗格切换按钮会被盖住。执行者把这两处改动临时还原后跑 2 次，2 次都失败；但总控在 `8384902` 的全量门禁里这一项是通过的，所以判为结果不稳定的冲突。裁定：本单只改 `p35v2-layout.spec.ts` 里的足迹用例，按过渡设计断言整页，半屏宽栏改在纪念票页验证；“足迹可切半屏 / 全屏、足迹页可见 Journey 页签”转 W5。
+
+### R1 验收：合入（总控 2026-12-14）
+
+回交 `93b6eee` READY_FOR_MERGE（同一 Opus 窗口；R1 3 笔提交只署 Opus）。写区 5 个文件：`apps/web/src/app/{search.ts,router.tsx}`、`apps/web/tests/search.test.ts`、`apps/web/tests/e2e/p35v2-layout.spec.ts` 与报告，都在本单写区内。合入为 `691977d`；合并后 `apps`、`packages` 与执行者 HEAD 无差异。门禁：根目录 install、check、test（Web 305 条）、build 退出 0；WebKit `exit-gate-3.spec.ts:92` `--repeat-each=10` 10/10；四配置全量 E2E 首跑 194 过、2 跳过（24.5 分钟）。`p35v2-layout.spec.ts` 目前只在 chromium 上运行（`playwright.config.ts` 归 W5-S2）。同一窗口随即续做 W5-S3。
