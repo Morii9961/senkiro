@@ -91,6 +91,11 @@ function deduplicateMaterials(
   });
 }
 
+export interface CorridorGlbLoadOptions extends LazyGlbLoadOptions {
+  /** Releases the underlying Draco WASM worker pool after loading completes or on unmount. */
+  disposeLoader(): void;
+}
+
 /**
  * Creates `LazyGlbLoadOptions` backed by Vite's dynamic asset graph + Three.js Draco decoder.
  * Any missing/404 GLB throws cleanly so `engine.loadGlbAssetsAsync` emits `asset_load_degraded`
@@ -98,19 +103,23 @@ function deduplicateMaterials(
  */
 export function createCorridorGlbLoadOptions(
   options: { readonly simulateMissingModel?: boolean } = {},
-): LazyGlbLoadOptions {
+): CorridorGlbLoadOptions {
   const catalog = resolveDynamicAssetCatalog('');
   const heroPathByKey = new Map<CorridorHeroKey, string>();
   for (const entry of catalog.corridorHero) {
     heroPathByKey.set(entry.key as CorridorHeroKey, entry.glbPath);
   }
 
+  let loaderDisposed = false;
   let sharedGltfLoaderPromise: Promise<{
     loadAsync: (url: string) => Promise<{ scene: THREE.Group; scenes: THREE.Group[] }>;
     dispose: () => void;
   }> | null = null;
 
   const getLoader = () => {
+    if (loaderDisposed) {
+      return Promise.reject(new Error('GLB loader disposed'));
+    }
     if (!sharedGltfLoaderPromise) {
       sharedGltfLoaderPromise = Promise.all([
         import('three/examples/jsm/loaders/GLTFLoader.js'),
@@ -121,6 +130,10 @@ export function createCorridorGlbLoadOptions(
         dracoLoader.setDecoderPath(DRACO_VIRTUAL_PREFIX);
         const gltfLoader = new GLTFLoader(manager);
         gltfLoader.setDRACOLoader(dracoLoader);
+        if (loaderDisposed) {
+          dracoLoader.dispose();
+          throw new Error('GLB loader disposed');
+        }
         return {
           loadAsync: (url: string) => gltfLoader.loadAsync(url),
           dispose: () => dracoLoader.dispose(),
@@ -130,11 +143,29 @@ export function createCorridorGlbLoadOptions(
     return sharedGltfLoaderPromise;
   };
 
+  const disposeLoader = () => {
+    if (loaderDisposed) {
+      return;
+    }
+    loaderDisposed = true;
+    const pending = sharedGltfLoaderPromise;
+    sharedGltfLoaderPromise = null;
+    if (pending) {
+      void pending.then(
+        (loader) => {
+          loader.dispose();
+        },
+        () => {},
+      );
+    }
+  };
+
   return {
     baseUrl: '',
     dracoDecoderPath: DRACO_VIRTUAL_PREFIX,
     loadE235: true,
     loadCorridorHeroes: true,
+    disposeLoader,
     loadE235TemplatesAsync: async (): Promise<E235TemplateSet> => {
       if (options.simulateMissingModel) {
         throw new Error('HTTP 404 Not Found: simulated missing e235-lead-lod0.glb');

@@ -55,6 +55,12 @@ export interface E235AssetLoaderOptions {
 }
 
 const DOOR_NAME_RE = /^door_([LR])([1-4])_([ab])$/;
+const FLIP_Y_QUAT = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), Math.PI);
+
+/** Soft warm-white Tokyo Yamanote Line saloon lighting tint (~3900K) for night/blue_hour windows. */
+export const E235_CABIN_WINDOW_GLOW_HEX = 0xffe8c2;
+/** Peak exterior window emissive intensity at night (below bloom threshold 1.0, AgX-safe). */
+export const E235_CABIN_WINDOW_NIGHT_EMISSIVE = 0.28;
 
 function buildSharedMaterialPalette(
   registry: GpuResourceRegistry,
@@ -587,6 +593,24 @@ export class E235ConsistRenderer {
   private currentDoorRatio = 0;
   private currentDoorSyncAllowed = false;
   private currentOpeningSide: OpeningSide = 'unknown';
+  private doorsSyncedOnce = false;
+  private readonly headLampMaterials: readonly THREE.MeshStandardMaterial[];
+  private readonly tailLampMaterials: readonly THREE.MeshStandardMaterial[];
+  private readonly exteriorGlassMaterials: readonly THREE.MeshStandardMaterial[];
+  private lastHeadlightEmissive = Number.NaN;
+  private lastTaillightEmissive = Number.NaN;
+  private lastWindowEmissive = Number.NaN;
+  private readonly tmpBasis = new THREE.Matrix4();
+  private readonly tmpXAxis = new THREE.Vector3();
+  private readonly tmpYAxis = new THREE.Vector3();
+  private readonly tmpZAxis = new THREE.Vector3();
+  private readonly tmpQuat = new THREE.Quaternion();
+  private readonly tmpCarCenter = new THREE.Vector3();
+  private readonly tmpCarSurfaceDists = new Float64Array(
+    e235Formation.carsFrontToRearInnerLoop.length,
+  );
+  private readonly tmpProjScreen = new THREE.Matrix4();
+  private readonly tmpFrustum = new THREE.Frustum();
 
   constructor(
     private readonly templates: E235TemplateSet,
@@ -732,6 +756,53 @@ export class E235ConsistRenderer {
     this.lod2Group.name = 'e235_consist_lod2_active';
     this.lod2Group.visible = false;
     this.root.add(this.lod2Group);
+
+    // Cache lighting-controlled materials once to avoid traversing the 11-car graph every frame.
+    const headSet = new Set<THREE.MeshStandardMaterial>();
+    const tailSet = new Set<THREE.MeshStandardMaterial>();
+    const glassSet = new Set<THREE.MeshStandardMaterial>();
+    this.root.traverse((obj) => {
+      const mesh = obj as Partial<THREE.Mesh>;
+      if (!mesh.isMesh || !mesh.material) {
+        return;
+      }
+      const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+      for (const m of mats) {
+        if (m instanceof THREE.MeshStandardMaterial) {
+          if (m.name === 'mat_e235_lamp_head') {
+            headSet.add(m);
+          } else if (m.name === 'mat_e235_lamp_tail') {
+            tailSet.add(m);
+          } else if (m.name === 'mat_e235_glass_ext') {
+            glassSet.add(m);
+          }
+        }
+      }
+    });
+    this.headLampMaterials = [...headSet];
+    this.tailLampMaterials = [...tailSet];
+    this.exteriorGlassMaterials = [...glassSet];
+
+    // Freeze static local matrices across all car sub-nodes; dynamic transforms (car roots,
+    // active wheelsets, moving doors) update explicitly in applyPose/applyDoors.
+    this.root.updateMatrixWorld(true);
+    this.root.matrixAutoUpdate = false;
+    this.root.traverse((obj) => {
+      if (obj !== this.root) {
+        obj.matrixAutoUpdate = false;
+      }
+    });
+  }
+
+  private static propagateMatrixWorld(node: THREE.Object3D, parentWorld: THREE.Matrix4): void {
+    node.matrixWorld.multiplyMatrices(parentWorld, node.matrix);
+    const children = node.children;
+    for (let i = 0; i < children.length; i += 1) {
+      const child = children[i] as THREE.Object3D;
+      if (child.visible) {
+        E235ConsistRenderer.propagateMatrixWorld(child, node.matrixWorld);
+      }
+    }
   }
 
   get templateSourceKind(): 'glb_draco' | 'parametric_fallback' {
@@ -764,33 +835,43 @@ export class E235ConsistRenderer {
     pose: E235Pose,
     cameraWorldPos?: THREE.Vector3,
     forceLod0CarNumber?: number | null,
+    cullCamera?: THREE.Camera,
   ): void {
-    const basis = new THREE.Matrix4();
-    const xAxis = new THREE.Vector3();
-    const yAxis = new THREE.Vector3();
-    const zAxis = new THREE.Vector3();
-    const quat = new THREE.Quaternion();
-    const flipY = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), Math.PI);
+    const basis = this.tmpBasis;
+    const xAxis = this.tmpXAxis;
+    const yAxis = this.tmpYAxis;
+    const zAxis = this.tmpZAxis;
+    const quat = this.tmpQuat;
     const wheelAngle = -(pose.leadCouplerSM / (e235Formation.wheelDiameterMm / 2000));
-    const carCenterVec = new THREE.Vector3();
+    const carCenterVec = this.tmpCarCenter;
+
+    let frustumPlanes: readonly THREE.Plane[] | null = null;
+    if (cullCamera) {
+      this.tmpProjScreen.multiplyMatrices(
+        cullCamera.projectionMatrix,
+        cullCamera.matrixWorldInverse,
+      );
+      this.tmpFrustum.setFromProjectionMatrix(this.tmpProjScreen);
+      frustumPlanes = this.tmpFrustum.planes;
+    }
 
     const lod0MaxDistM = e235Assets.midLod0.lodDistancesM[1]; // 20 m
     const lod1MaxDistM = e235Assets.midLod1.lodDistancesM[1]; // 100 m
     const halfCarLengthM = e235Formation.couplerLengthMm / 2000; // 10 m
 
     let minCarSurfaceDist = 0;
-    const carSurfaceDists: number[] = [];
+    const carSurfaceDists = this.tmpCarSurfaceDists;
     if (cameraWorldPos) {
       minCarSurfaceDist = Number.POSITIVE_INFINITY;
       for (let i = 0; i < this.cars.length; i += 1) {
         const carPose: CarPose | undefined = pose.cars[i];
         if (!carPose) {
-          carSurfaceDists.push(Number.POSITIVE_INFINITY);
+          carSurfaceDists[i] = Number.POSITIVE_INFINITY;
           continue;
         }
         carCenterVec.set(carPose.center.x, carPose.center.y, carPose.center.z);
         const surfaceDist = Math.max(0, cameraWorldPos.distanceTo(carCenterVec) - halfCarLengthM);
-        carSurfaceDists.push(surfaceDist);
+        carSurfaceDists[i] = surfaceDist;
         if (surfaceDist < minCarSurfaceDist) {
           minCarSurfaceDist = surfaceDist;
         }
@@ -810,6 +891,38 @@ export class E235ConsistRenderer {
       if (!car || !carPose) {
         continue;
       }
+
+      if (useConsistLod2) {
+        car.root.visible = false;
+        car.lod0Group.visible = false;
+        car.lod1Group.visible = false;
+        continue;
+      }
+
+      // Per-car frustum culling skips off-screen car matrix propagation and Three.js projectObject traversal.
+      if (frustumPlanes && car.carNumber !== forceLod0CarNumber) {
+        const cx = carPose.center.x;
+        const cy = carPose.center.y + 2.1;
+        const cz = carPose.center.z;
+        const negR = -11.8;
+        let inFrustum = true;
+        for (let p = 0; p < 6; p += 1) {
+          const plane = frustumPlanes[p] as THREE.Plane;
+          if (
+            plane.normal.x * cx + plane.normal.y * cy + plane.normal.z * cz + plane.constant <
+            negR
+          ) {
+            inFrustum = false;
+            break;
+          }
+        }
+        if (!inFrustum) {
+          car.root.visible = false;
+          continue;
+        }
+      }
+      car.root.visible = true;
+
       car.root.position.set(carPose.center.x, carPose.center.y, carPose.center.z);
       xAxis.set(carPose.forward.x, carPose.forward.y, carPose.forward.z).normalize();
       yAxis.set(carPose.up.x, carPose.up.y, carPose.up.z).normalize();
@@ -817,17 +930,13 @@ export class E235ConsistRenderer {
       basis.makeBasis(xAxis, yAxis, zAxis);
       quat.setFromRotationMatrix(basis);
       if (carPose.modelYawOffsetRad === Math.PI) {
-        quat.multiply(flipY);
+        quat.multiply(FLIP_Y_QUAT);
       }
       car.root.quaternion.copy(quat);
+      car.root.updateMatrix();
+      car.root.matrixWorld.copy(car.root.matrix);
 
-      if (useConsistLod2) {
-        car.lod0Group.visible = false;
-        car.lod1Group.visible = false;
-        continue;
-      }
-
-      const carDist = carSurfaceDists[i] ?? 0;
+      const carDist = cameraWorldPos ? (carSurfaceDists[i] ?? 0) : 0;
       const showLod0 =
         cameraWorldPos === undefined ||
         car.carNumber === forceLod0CarNumber ||
@@ -838,6 +947,14 @@ export class E235ConsistRenderer {
       if (showLod0) {
         for (const wheelset of car.wheelsets) {
           wheelset.rotation.z = wheelAngle * (car.yawOffsetRad === Math.PI ? -1 : 1);
+          wheelset.updateMatrix();
+        }
+      }
+      const carChildren = car.root.children;
+      for (let c = 0; c < carChildren.length; c += 1) {
+        const child = carChildren[c] as THREE.Object3D;
+        if (child.visible) {
+          E235ConsistRenderer.propagateMatrixWorld(child, car.root.matrixWorld);
         }
       }
     }
@@ -850,6 +967,8 @@ export class E235ConsistRenderer {
       zAxis.set(centerCar.right.x, centerCar.right.y, centerCar.right.z).normalize();
       basis.makeBasis(xAxis, yAxis, zAxis);
       this.lod2Group.quaternion.setFromRotationMatrix(basis);
+      this.lod2Group.updateMatrix();
+      E235ConsistRenderer.propagateMatrixWorld(this.lod2Group, this.root.matrixWorld);
     }
   }
 
@@ -866,12 +985,21 @@ export class E235ConsistRenderer {
     doorSyncAllowed: boolean,
   ): number {
     this.currentDoorSyncAllowed = doorSyncAllowed;
-    this.currentOpeningSide = openingSide;
     const effectiveRatio =
       doorSyncAllowed && openingSide !== 'unknown'
         ? Math.max(0, Math.min(1, requestedFraction))
         : 0;
+    if (
+      this.doorsSyncedOnce &&
+      effectiveRatio === this.currentDoorRatio &&
+      (effectiveRatio === 0 || openingSide === this.currentOpeningSide)
+    ) {
+      this.currentOpeningSide = openingSide;
+      return effectiveRatio;
+    }
+    this.currentOpeningSide = openingSide;
     this.currentDoorRatio = effectiveRatio;
+    this.doorsSyncedOnce = true;
 
     for (const car of this.cars) {
       const reversed = car.yawOffsetRad === Math.PI;
@@ -889,6 +1017,10 @@ export class E235ConsistRenderer {
       for (const door of car.doors) {
         const ratio = activeLocalSide === door.localSide ? effectiveRatio : 0;
         door.node.position.x = door.baseClosedX + door.slideX * ratio;
+        door.node.updateMatrix();
+        if (door.node.parent) {
+          door.node.matrixWorld.multiplyMatrices(door.node.parent.matrixWorld, door.node.matrix);
+        }
       }
     }
 
@@ -896,22 +1028,32 @@ export class E235ConsistRenderer {
   }
 
   applyLighting(params: LightingLookbookParams): void {
-    this.root.traverse((obj) => {
-      const mesh = obj as Partial<THREE.Mesh>;
-      if (!mesh.isMesh || !mesh.material) {
-        return;
+    if (params.headlightEmissive !== this.lastHeadlightEmissive) {
+      this.lastHeadlightEmissive = params.headlightEmissive;
+      for (const m of this.headLampMaterials) {
+        m.emissiveIntensity = params.headlightEmissive;
       }
-      const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
-      for (const m of mats) {
-        if (m instanceof THREE.MeshStandardMaterial) {
-          if (m.name === 'mat_e235_lamp_head') {
-            m.emissiveIntensity = params.headlightEmissive;
-          } else if (m.name === 'mat_e235_lamp_tail') {
-            m.emissiveIntensity = params.taillightEmissive;
-          }
+    }
+    if (params.taillightEmissive !== this.lastTaillightEmissive) {
+      this.lastTaillightEmissive = params.taillightEmissive;
+      for (const m of this.tailLampMaterials) {
+        m.emissiveIntensity = params.taillightEmissive;
+      }
+    }
+    const clampedWindow = Math.max(0, Math.min(1, params.windowEmissive));
+    if (clampedWindow !== this.lastWindowEmissive) {
+      this.lastWindowEmissive = clampedWindow;
+      const glowIntensity = clampedWindow * E235_CABIN_WINDOW_NIGHT_EMISSIVE;
+      for (const m of this.exteriorGlassMaterials) {
+        if (glowIntensity > 0.001) {
+          m.emissive.setHex(E235_CABIN_WINDOW_GLOW_HEX);
+          m.emissiveIntensity = glowIntensity;
+        } else {
+          m.emissive.setHex(0x000000);
+          m.emissiveIntensity = 0;
         }
       }
-    });
+    }
   }
 
   setExteriorGlassVisible(carNumber: number, visible: boolean): void {

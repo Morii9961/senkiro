@@ -132,10 +132,15 @@ export class CabinBayController {
       });
 
       this.cabinInstance = clone;
+      clone.updateMatrixWorld(true);
+      clone.traverse((obj) => {
+        obj.matrixAutoUpdate = false;
+      });
     }
 
     hostCar.root.add(this.cabinInstance);
     this.cabinInstance.visible = true;
+    this.cabinInstance.updateMatrixWorld(true);
     // Contract rule: hide host car exterior glass when inside side_window cabin bay
     this.consist.setExteriorGlassVisible(this.hostCarNumber, false);
     this.mounted = true;
@@ -177,7 +182,14 @@ export class CabinBayController {
 
     for (const door of this.cabinDoors) {
       const ratio = activeLocalSide === door.localSide ? effectiveRatio : 0;
-      door.node.position.x = door.baseClosedX + door.slideX * ratio;
+      const nextX = door.baseClosedX + door.slideX * ratio;
+      if (door.node.position.x !== nextX) {
+        door.node.position.x = nextX;
+        door.node.updateMatrix();
+        if (door.node.parent) {
+          door.node.matrixWorld.multiplyMatrices(door.node.parent.matrixWorld, door.node.matrix);
+        }
+      }
     }
   }
 

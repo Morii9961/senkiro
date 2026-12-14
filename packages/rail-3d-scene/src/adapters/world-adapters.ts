@@ -93,6 +93,11 @@ export interface ProceduralCityAdapter {
     qualityTier?: QualityTier,
   ): void;
   updateQualityTier?(tier: QualityTier): void;
+  updateVisibility?(
+    camera: THREE.Camera,
+    focusPosition?: LocalMetricPosition,
+    force?: boolean,
+  ): void;
   getStreetLamps(): readonly StreetLampSource[];
   getStats(): CityAdapterStats;
   getWorkingSet?(): CorridorCityWorkingSet | null;
@@ -344,6 +349,268 @@ export function buildCityLightingUniformState(params: {
 }
 
 /**
+ * Merges static city meshes across all 28 corridor chunks by shared material, shadow flags,
+ * and vertex-attribute layout (and combines matching InstancedMeshes per material) so the
+ * entire Tokyo cityscape submits in ~22–26 draw calls instead of ~154, dramatically cutting
+ * per-frame WebGL VAO/uniform CPU overhead with identical visuals.
+ */
+function buildBatchedCityGroup(
+  sourceRoot: THREE.Object3D,
+  registry: GpuResourceRegistry,
+): { readonly group: THREE.Group; dispose(): void } {
+  sourceRoot.updateMatrixWorld(true);
+  const batchedRoot = new THREE.Group();
+  batchedRoot.name = 'senkiro_tokyo_city_batched';
+
+  const ownedGeos: THREE.BufferGeometry[] = [];
+  const ownedInstanced: THREE.InstancedMesh[] = [];
+
+  interface StaticBucket {
+    readonly material: THREE.Material;
+    readonly castShadow: boolean;
+    readonly receiveShadow: boolean;
+    readonly attrNames: readonly string[];
+    readonly meshes: THREE.Mesh[];
+  }
+  interface InstancedBucket {
+    readonly material: THREE.Material;
+    readonly castShadow: boolean;
+    readonly receiveShadow: boolean;
+    readonly templateGeo: THREE.BufferGeometry;
+    readonly meshes: THREE.InstancedMesh[];
+  }
+
+  const staticBuckets = new Map<string, StaticBucket>();
+  const instancedBuckets = new Map<string, InstancedBucket>();
+
+  sourceRoot.traverse((obj) => {
+    const mesh = obj as Partial<THREE.Mesh>;
+    if (!mesh.isMesh || !mesh.geometry || !mesh.material || Array.isArray(mesh.material)) {
+      return;
+    }
+    const geo = mesh.geometry;
+    const mat = mesh.material;
+    const cast = Boolean(mesh.castShadow);
+    const recv = Boolean(mesh.receiveShadow);
+    const inst = obj as Partial<THREE.InstancedMesh>;
+
+    if (inst.isInstancedMesh) {
+      const posCount = geo.attributes.position?.count ?? 0;
+      const idxCount = geo.index?.count ?? 0;
+      const key = `${mat.uuid}|${cast ? 1 : 0}|${recv ? 1 : 0}|${posCount}|${idxCount}`;
+      let bucket = instancedBuckets.get(key);
+      if (!bucket) {
+        bucket = {
+          material: mat,
+          castShadow: cast,
+          receiveShadow: recv,
+          templateGeo: geo,
+          meshes: [],
+        };
+        instancedBuckets.set(key, bucket);
+      }
+      bucket.meshes.push(obj as THREE.InstancedMesh);
+      return;
+    }
+
+    const attrNames = Object.keys(geo.attributes).sort();
+    const key = `${mat.uuid}|${cast ? 1 : 0}|${recv ? 1 : 0}|${attrNames.join(',')}|${geo.index ? 'idx' : 'non'}`;
+    let bucket = staticBuckets.get(key);
+    if (!bucket) {
+      bucket = {
+        material: mat,
+        castShadow: cast,
+        receiveShadow: recv,
+        attrNames,
+        meshes: [],
+      };
+      staticBuckets.set(key, bucket);
+    }
+    bucket.meshes.push(obj as THREE.Mesh);
+  });
+
+  const tmpVec = new THREE.Vector3();
+  const tmpNormalMat = new THREE.Matrix3();
+  const identityEl = new THREE.Matrix4().elements;
+  const isIdentityMatrix = (m: THREE.Matrix4): boolean => {
+    const e = m.elements;
+    for (let i = 0; i < 16; i += 1) {
+      if (Math.abs((e[i] as number) - (identityEl[i] as number)) > 1e-6) {
+        return false;
+      }
+    }
+    return true;
+  };
+
+  let staticIdx = 0;
+  for (const bucket of staticBuckets.values()) {
+    const firstGeo = bucket.meshes[0]?.geometry;
+    if (!firstGeo) {
+      continue;
+    }
+    let totalVerts = 0;
+    let totalIndices = 0;
+    const hasIndex = firstGeo.index !== null;
+    for (const m of bucket.meshes) {
+      totalVerts += m.geometry.attributes.position?.count ?? 0;
+      if (hasIndex && m.geometry.index) {
+        totalIndices += m.geometry.index.count;
+      }
+    }
+    if (totalVerts === 0) {
+      continue;
+    }
+
+    const merged = new THREE.BufferGeometry();
+    const attrMeta = bucket.attrNames.map((name) => {
+      const sample = firstGeo.attributes[name] as THREE.BufferAttribute;
+      return {
+        name,
+        itemSize: sample.itemSize,
+        normalized: sample.normalized,
+        out: new Float32Array(totalVerts * sample.itemSize),
+      };
+    });
+    const outIndices = hasIndex ? new Uint32Array(totalIndices) : null;
+
+    let vOffset = 0;
+    let iOffset = 0;
+    for (const m of bucket.meshes) {
+      const geo = m.geometry;
+      const vCount = geo.attributes.position?.count ?? 0;
+      if (vCount === 0) {
+        continue;
+      }
+      const identity = isIdentityMatrix(m.matrixWorld);
+      if (!identity) {
+        tmpNormalMat.getNormalMatrix(m.matrixWorld);
+      }
+
+      for (const meta of attrMeta) {
+        const src = geo.attributes[meta.name] as THREE.BufferAttribute;
+        const dst = meta.out;
+        const stride = meta.itemSize;
+        if (!identity && meta.name === 'position' && stride === 3) {
+          for (let v = 0; v < vCount; v += 1) {
+            tmpVec.fromBufferAttribute(src, v).applyMatrix4(m.matrixWorld);
+            const o = (vOffset + v) * 3;
+            dst[o] = tmpVec.x;
+            dst[o + 1] = tmpVec.y;
+            dst[o + 2] = tmpVec.z;
+          }
+        } else if (!identity && meta.name === 'normal' && stride === 3) {
+          for (let v = 0; v < vCount; v += 1) {
+            tmpVec.fromBufferAttribute(src, v).applyMatrix3(tmpNormalMat).normalize();
+            const o = (vOffset + v) * 3;
+            dst[o] = tmpVec.x;
+            dst[o + 1] = tmpVec.y;
+            dst[o + 2] = tmpVec.z;
+          }
+        } else {
+          dst.set(src.array as ArrayLike<number>, vOffset * stride);
+        }
+      }
+
+      if (outIndices && geo.index) {
+        const srcIdx = geo.index;
+        for (let k = 0; k < srcIdx.count; k += 1) {
+          outIndices[iOffset + k] = srcIdx.getX(k) + vOffset;
+        }
+        iOffset += srcIdx.count;
+      }
+      vOffset += vCount;
+    }
+
+    for (const meta of attrMeta) {
+      merged.setAttribute(
+        meta.name,
+        new THREE.BufferAttribute(meta.out, meta.itemSize, meta.normalized),
+      );
+    }
+    if (outIndices) {
+      merged.setIndex(new THREE.BufferAttribute(outIndices, 1));
+    }
+    merged.computeBoundingBox();
+    merged.computeBoundingSphere();
+
+    const mesh = new THREE.Mesh(merged, bucket.material);
+    mesh.name = `city_batched_${bucket.material.name || staticIdx}`;
+    staticIdx += 1;
+    mesh.castShadow = bucket.castShadow;
+    mesh.receiveShadow = bucket.receiveShadow;
+    mesh.matrixAutoUpdate = false;
+    mesh.updateMatrix();
+    mesh.matrixWorld.copy(mesh.matrix);
+    batchedRoot.add(mesh);
+    ownedGeos.push(merged);
+    registry.trackGeometry(merged);
+    registry.trackMaterial(bucket.material);
+  }
+
+  const instMat = new THREE.Matrix4();
+  const worldInstMat = new THREE.Matrix4();
+  let instIdx = 0;
+  for (const bucket of instancedBuckets.values()) {
+    let totalCount = 0;
+    for (const m of bucket.meshes) {
+      totalCount += m.count;
+    }
+    if (totalCount === 0) {
+      continue;
+    }
+    const geoClone = bucket.templateGeo.clone();
+    const combined = new THREE.InstancedMesh(geoClone, bucket.material, totalCount);
+    combined.name = `city_batched_inst_${bucket.material.name || instIdx}`;
+    instIdx += 1;
+    combined.castShadow = bucket.castShadow;
+    combined.receiveShadow = bucket.receiveShadow;
+    let cursor = 0;
+    for (const m of bucket.meshes) {
+      const identity = isIdentityMatrix(m.matrixWorld);
+      for (let i = 0; i < m.count; i += 1) {
+        m.getMatrixAt(i, instMat);
+        if (identity) {
+          combined.setMatrixAt(cursor, instMat);
+        } else {
+          worldInstMat.multiplyMatrices(m.matrixWorld, instMat);
+          combined.setMatrixAt(cursor, worldInstMat);
+        }
+        cursor += 1;
+      }
+    }
+    combined.instanceMatrix.needsUpdate = true;
+    combined.computeBoundingBox();
+    combined.computeBoundingSphere();
+    combined.matrixAutoUpdate = false;
+    combined.updateMatrix();
+    combined.matrixWorld.copy(combined.matrix);
+    batchedRoot.add(combined);
+    ownedGeos.push(geoClone);
+    ownedInstanced.push(combined);
+    registry.trackGeometry(geoClone);
+    registry.trackMaterial(bucket.material);
+  }
+
+  batchedRoot.matrixAutoUpdate = false;
+  batchedRoot.updateMatrix();
+  batchedRoot.matrixWorld.copy(batchedRoot.matrix);
+
+  return {
+    group: batchedRoot,
+    dispose() {
+      for (const inst of ownedInstanced) {
+        inst.dispose();
+      }
+      for (const geo of ownedGeos) {
+        geo.dispose();
+      }
+      batchedRoot.clear();
+      batchedRoot.removeFromParent();
+    },
+  };
+}
+
+/**
  * Stage 2 default real procedural Tokyo cityscape adapter (`sourceKind: 'procedural_real'`).
  * Consumes `@senkiro/data-tokyo-3d` (`SHIN_OKUBO_SHINJUKU_CORRIDOR_PACK`, 28 compiled 256 m chunks)
  * + W2-S2 `buildCorridorCityWorkingSet` / `SharedCityMaterialLibrary`, syncing four-period solar
@@ -357,11 +624,27 @@ export function createProceduralCityWorldAdapter(
   let currentSeed = 20261015;
   let activeQuality: QualityTier = 'default';
   let workingSet: CorridorCityWorkingSet | null = null;
+  let batchedCity: { readonly group: THREE.Group; dispose(): void } | null = null;
   let lamps: StreetLampSource[] = [];
   let lastLightingState: CityLightingUniformState | null = null;
   let lastContext: CityAdapterBuildContext | null = null;
+  const scratchSunDir = new THREE.Vector3(-0.1418, 0.7089, 0.6909).normalize();
+  const scratchSkyTop = new THREE.Color();
+  const scratchSkyHorizon = new THREE.Color();
+  let lastSunAlt = Number.NaN;
+  let lastSkyTopHex = -1;
+  let lastSkyHorizonHex = -1;
+  let lastWindowEmissive = Number.NaN;
+  let lastLampGain = Number.NaN;
+  let lastLampTier: QualityTier | null = null;
+  let lastLampUpdates = -1;
+  let lastLampTex: THREE.Texture | null | undefined;
 
   function buildInternal(context: CityAdapterBuildContext, tier: QualityTier): void {
+    if (batchedCity) {
+      batchedCity.dispose();
+      batchedCity = null;
+    }
     if (workingSet) {
       workingSet.dispose();
       workingSet = null;
@@ -384,20 +667,37 @@ export function createProceduralCityWorldAdapter(
       ...(options.aerialRoofMap !== undefined ? { aerialRoofMap: options.aerialRoofMap } : {}),
     });
 
-    // Track all W2-S2 geometries, materials, and shared procedural textures in GpuResourceRegistry
-    context.registry.trackObject3D(workingSet.rootGroup);
+    // Batch all 28 static chunks by shared material (~154 -> ~26 draw calls) and release unmerged chunk geometries.
+    batchedCity = buildBatchedCityGroup(workingSet.rootGroup, context.registry);
+    for (const chunk of workingSet.chunks) {
+      chunk.group.traverse((obj) => {
+        const mesh = obj as Partial<THREE.Mesh>;
+        if (mesh.isMesh && mesh.geometry) {
+          mesh.geometry.dispose();
+        }
+      });
+    }
+    context.registry.trackObject3D(batchedCity.group);
     for (const set of Object.values(workingSet.materialLibrary.textureLibrary.sets)) {
       context.registry.trackTexture(set.albedoMap);
       context.registry.trackTexture(set.roughnessMap);
       context.registry.trackTexture(set.normalMap);
     }
 
-    root.add(workingSet.rootGroup);
+    root.add(batchedCity.group);
+    root.matrixAutoUpdate = false;
+    root.updateMatrix();
+    root.matrixWorld.copy(root.matrix);
     lamps = convertCityLampRecordsToSources(workingSet.streetLampLights);
 
     if (lastLightingState) {
       workingSet.updateLighting({ ...lastLightingState, qualityTier: tier });
+      lastLampTier = tier;
+    } else {
+      lastLampTier = null;
     }
+    lastLampUpdates = -1;
+    lastLampTex = undefined;
   }
 
   return {
@@ -412,12 +712,62 @@ export function createProceduralCityWorldAdapter(
     updateLighting(params, lamplightMap, solar, qualityTier) {
       const tier = qualityTier ?? activeQuality;
       activeQuality = tier;
-      const state = buildCityLightingUniformState({
-        lookbook: params,
-        lamplightMap,
-        ...(solar ? { solar } : {}),
+      const isCompat = tier === 'compat';
+      const sunAlt = solar?.altitudeDeg ?? 45.15;
+      const lampGain = isCompat ? 0.0 : params.lampGroundGain;
+      const lampTex = isCompat ? null : lamplightMap.mapTexture;
+      const lampUpdates = isCompat ? 0 : lamplightMap.totalUpdates;
+
+      if (
+        lastLightingState !== null &&
+        sunAlt === lastSunAlt &&
+        params.skyTopColorHex === lastSkyTopHex &&
+        params.skyHorizonColorHex === lastSkyHorizonHex &&
+        params.windowEmissive === lastWindowEmissive &&
+        lampGain === lastLampGain &&
+        tier === lastLampTier &&
+        lampUpdates === lastLampUpdates &&
+        lampTex === lastLampTex
+      ) {
+        return;
+      }
+
+      if (solar) {
+        scratchSunDir
+          .set(solar.sunDirection.x, solar.sunDirection.y, solar.sunDirection.z)
+          .normalize();
+      } else {
+        scratchSunDir.set(-0.1418, 0.7089, 0.6909).normalize();
+      }
+      scratchSkyTop.setHex(params.skyTopColorHex);
+      scratchSkyHorizon.setHex(params.skyHorizonColorHex);
+
+      const center = lamplightMap.centerXZ;
+      const state: CityLightingUniformState = {
+        sunAltitudeDeg: sunAlt,
+        sunDirection: scratchSunDir,
+        skyTopColor: scratchSkyTop,
+        skyHorizonColor: scratchSkyHorizon,
+        windowEmissive: params.windowEmissive,
+        lampGroundGain: lampGain,
         qualityTier: tier,
-      });
+        lampMap: {
+          texture: lampTex,
+          centerX: center.x,
+          centerZ: center.z,
+          halfExtentM: lamplightMap.coverageM * 0.5,
+          heightMinM: lamplightMap.minHeightM,
+          heightMaxM: lamplightMap.maxHeightM,
+        },
+      };
+      lastSunAlt = sunAlt;
+      lastSkyTopHex = params.skyTopColorHex;
+      lastSkyHorizonHex = params.skyHorizonColorHex;
+      lastWindowEmissive = params.windowEmissive;
+      lastLampGain = lampGain;
+      lastLampTier = tier;
+      lastLampUpdates = lampUpdates;
+      lastLampTex = lampTex;
       lastLightingState = state;
       workingSet?.updateLighting(state);
     },
@@ -466,11 +816,21 @@ export function createProceduralCityWorldAdapter(
       return lastLightingState;
     },
     dispose() {
+      batchedCity?.dispose();
+      batchedCity = null;
       workingSet?.dispose();
       workingSet = null;
       lamps = [];
       lastLightingState = null;
       lastContext = null;
+      lastSunAlt = Number.NaN;
+      lastSkyTopHex = -1;
+      lastSkyHorizonHex = -1;
+      lastWindowEmissive = Number.NaN;
+      lastLampGain = Number.NaN;
+      lastLampTier = null;
+      lastLampUpdates = -1;
+      lastLampTex = undefined;
       root.clear();
       root.removeFromParent();
     },

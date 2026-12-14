@@ -22,6 +22,8 @@ import {
   createProceduralCityWorldAdapter,
   createProceduralRailCorridorAdapter,
   createRailSceneEngine,
+  E235_CABIN_WINDOW_GLOW_HEX,
+  E235_CABIN_WINDOW_NIGHT_EMISSIVE,
   E235ConsistRenderer,
   EXPOSURE_MAX,
   EXPOSURE_MIN,
@@ -507,5 +509,132 @@ describe('Stage 2 · Real W2-S1 + W2-S2 + E235 full-corridor assembly, lighting 
 
     expect(STATION_CANOPY_FLUORESCENT_HEX).toBe(0xebf3ff);
     engine.dispose();
+  });
+
+  it('culls distant hero InstancedMesh instances by corridorHeroAssets.*.lodDistancesM and camera frustum to keep full-hero scenes <= 900,000 triangles', async () => {
+    const fixture = createBufferedRealCorridorFixture();
+    const engine = createRailSceneEngine({
+      ...fixture,
+      headless: true,
+      initialWallTimeMs: 0,
+      initialQualityTier: 'default',
+    });
+    engine.mount();
+
+    // Build mock hero templates matching exact declared W1-S4 R1 triangle counts (e.g. canopy 17,156 tris)
+    const loadRes = await engine.loadGlbAssetsAsync({
+      baseUrl: '/static/3d',
+      loadE235: false,
+      loadCorridorHeroes: true,
+      loadHeroGlbAsync: async (_url, key) => {
+        const triCount = corridorHeroAssets[key].triangles;
+        const positions = new Float32Array(triCount * 3 * 3);
+        const geo = new THREE.BufferGeometry();
+        geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+        const g = new THREE.Group();
+        g.add(new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ name: `mat_r1_mock_${key}` })));
+        return g;
+      },
+    });
+    expect(loadRes.heroFailedKeys).toHaveLength(0);
+    expect(loadRes.heroInstanceCount).toBeGreaterThan(100);
+
+    const hook = engine.getRegressionHook();
+    for (const [checkpointName, cameraPreset] of [
+      ['K0', 'k0_overview'],
+      ['K0', 'forward'],
+      ['K1', 'forward'],
+      ['K2', 'side_window'],
+      ['K3', 'forward'],
+      ['K4', 'forward'],
+      ['K4', 'platform_side'],
+    ] as const) {
+      const stats = hook.applyDeterministicState({
+        checkpointName,
+        lightingPreset: 'noon',
+        cameraPreset,
+        qualityTier: 'default',
+      });
+      expect(stats.drawCalls).toBeLessThanOrEqual(400);
+      expect(stats.triangles).toBeLessThanOrEqual(900_000);
+    }
+
+    engine.dispose();
+    expect(engine.getState().resourceCounts.geometries).toBe(0);
+  });
+
+  it('illuminates E235 exterior cabin windows softly at night/blue_hour while preserving noon look, exposure clamp, and side_window exterior glass hiding', () => {
+    const fixture = createBufferedRealCorridorFixture();
+    const registry = new GpuResourceRegistry();
+    const templates = createE235FallbackTemplates(registry);
+    const consistRenderer = new E235ConsistRenderer(templates, registry);
+
+    const findExtGlassMat = (): THREE.MeshStandardMaterial | undefined => {
+      for (const mesh of consistRenderer.getCar(11)?.exteriorGlassMeshes ?? []) {
+        const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+        const found = mats.find(
+          (m): m is THREE.MeshStandardMaterial =>
+            m instanceof THREE.MeshStandardMaterial && m.name === 'mat_e235_glass_ext',
+        );
+        if (found) {
+          return found;
+        }
+      }
+      return undefined;
+    };
+
+    const engine = createRailSceneEngine({
+      ...fixture,
+      headless: true,
+      e235Templates: templates,
+    });
+    engine.mount();
+    const hook = engine.getRegressionHook();
+
+    // Noon: exterior glass has 0 interior glow
+    const noonStats = hook.applyDeterministicState({
+      checkpointName: 'K4',
+      lightingPreset: 'noon',
+      cameraPreset: 'platform_side',
+    });
+    const glassMat = findExtGlassMat();
+    expect(glassMat).toBeDefined();
+    expect(glassMat?.emissiveIntensity).toBe(0);
+    expect(noonStats.exposure).toBeGreaterThanOrEqual(EXPOSURE_MIN);
+    expect(noonStats.exposure).toBeLessThanOrEqual(EXPOSURE_MAX);
+
+    // Blue hour & Night: warm-white cabin window glow active within exposure clamp
+    const blueStats = hook.applyDeterministicState({
+      checkpointName: 'K4',
+      lightingPreset: 'blue_hour',
+      cameraPreset: 'platform_side',
+    });
+    expect(glassMat?.emissive.getHex()).toBe(E235_CABIN_WINDOW_GLOW_HEX);
+    expect(glassMat?.emissiveIntensity).toBeGreaterThan(0.15);
+    expect(blueStats.exposure).toBeGreaterThanOrEqual(EXPOSURE_MIN);
+    expect(blueStats.exposure).toBeLessThanOrEqual(EXPOSURE_MAX);
+
+    const nightStats = hook.applyDeterministicState({
+      checkpointName: 'K4',
+      lightingPreset: 'night',
+      cameraPreset: 'platform_side',
+    });
+    expect(glassMat?.emissive.getHex()).toBe(E235_CABIN_WINDOW_GLOW_HEX);
+    expect(glassMat?.emissiveIntensity).toBeCloseTo(E235_CABIN_WINDOW_NIGHT_EMISSIVE, 4);
+    expect(nightStats.exposure).toBeGreaterThanOrEqual(EXPOSURE_MIN);
+    expect(nightStats.exposure).toBeLessThanOrEqual(EXPOSURE_MAX);
+
+    // Switching to side_window MUST still hide Car 7 exterior glass
+    hook.applyDeterministicState({
+      checkpointName: 'K4',
+      lightingPreset: 'night',
+      cameraPreset: 'side_window',
+    });
+    expect(engine.getState().cabin.mounted).toBe(true);
+    expect(engine.getState().cabin.exteriorGlassHidden).toBe(true);
+
+    consistRenderer.dispose();
+    engine.dispose();
+    registry.disposeAll();
   });
 });
