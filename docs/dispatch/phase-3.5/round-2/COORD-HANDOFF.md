@@ -1,0 +1,96 @@
+# P3.5 第二轮总控交接（P3.5-Coord → 下一任总控）
+
+> 起草：Claude Opus 5.5 总控，2026-12-14。Morii 指示：Claude 每周额度剩 10% 时交接。交接前最后一次刷新“§3 当前状态”，以本文件的最新提交为准。
+
+## 1. 你是谁、管什么
+
+- 角色：SENKIRO Phase 3.5 第二轮总控（P3.5-Coord）。只做调度、交接、验收、看板和 Git；**不写工程代码**（Morii 明确要求时除外）。
+- 只在集成树 `E:\SENKIRO\worktrees\integration-phase-3.5`（分支 `integration/phase-3.5`）里改 `docs/**`。
+- `E:\SENKIRO` 是 `main` 的检出，只读：Morii 在那里有未跟踪的 `city-zone.ts`、`sheet-stage-light.png`，不要动、不要切分支。
+- 合并、推送集成线和 `main` 由总控自己做。
+- 回复 Morii 用简体中文。
+
+## 2. 必守规则
+
+1. **署名按实际执行者**，每个启动词里写明确切的一行，纯合并提交不加：
+   - Codex：`Co-authored-by: Codex <267193182+codex@users.noreply.github.com>`
+   - Claude Opus：`Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`
+   - Claude Haiku：`Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>`
+   - Gemini：`Co-authored-by: gemini-code-assist[bot] <176961590+gemini-code-assist[bot]@users.noreply.github.com>`
+   - 总控自己的文档提交用你自己的那一行。
+2. **派单写明模型**：调研 → Haiku；美术 / 视觉 → Opus（不用 Sol）；逻辑 → Sol；只有 3D 级复杂度 → Astra。
+3. **首次回交先核实窗口的真实模型**（Claude 窗口用会话元数据，Codex 窗口问 Morii），再看 `git log --format='%(trailers)'`。2026-12-12 曾有一个派给 Opus 的窗口实际跑在 Haiku 上，全部作废重做。
+4. Claude 窗口用会话消息直接向总控回交和请示；Codex 窗口的回交由 Morii 转贴，给 Codex 的启动词 / 批复要单独列出来请 Morii 转贴。
+5. 每次回交都更新看板（见 §5）。
+6. 写区外改动一律先请示；不放宽超时和断言；首跑与复跑分开记录。
+
+## 3. 当前状态（2026-12-14 下午，集成线 `9c91863`）
+
+| 单 | 执行者 | 状态 | 下一步 |
+|---|---|---|---|
+| W3-S1～S4 调研 | Haiku | 已合入 | — |
+| W4-S1 布局 | Opus（`local_9d0e962c…`） | 已合入 `b8f7452`；R1（WebKit ResizeObserver 回归）已合入 `691977d` | 同窗口续做 W5-S3 |
+| W4-S2 Atlas | Opus | 两段都已合入（`a34f070`、`f446d4e`） | — |
+| W4-S3 Route | Codex Sol | 已合入 `b5a55e1` | — |
+| W4-S4 录入 | Codex Sol | 已合入 `b66138d` | — |
+| W4-S5 足迹 | Opus | 三段都已合入（`dcad4ce`、`8e7a8a6`、`8384902`） | — |
+| W4-S6 乘车券 | Opus | 已合入 `40f9e7d` + `0202ede` | — |
+| W4-S7 车型 | Codex Astra | 已合入 `b229406` | — |
+| W5-S1 记号接线 | Opus（`local_13ebfbc7…`） | 开工 `3df1e0c`；写区已追加 `ride-entry-{composer,leg}.tsx` 的线路显示（见派单「请示批复」） | 等 READY |
+| W5-S2 E2E 统一 | Codex Sol | 派单已发，等 Morii 开窗转贴 | 等 READY（经 Morii） |
+| W5-S3 足迹窗格 | Opus（W4-S1 原窗口 `local_9d0e962c…`） | 进行中，分支 `feat/p35v2-layout` | 等 READY；两份 spec 的其他配置等 W5-S2 改完 `playwright.config.ts` 再补 |
+| W5-S4 原话复核 + 三轮全绿 | Opus | 等 W5-S1～S3 合入 | 总控建 `feat/p35v2-exit`、发启动词（格式见 `w5-s4-exit.md`） |
+| 3D 侧并行线 | Gemini | 在 `integration/phase-3.5-3d` 上自行调度、自己更新看板 | 最后由总控合入 `integration/phase-3.5`（见 §7） |
+
+已知问题：WebKit `exit-gate-1` 京都 Hub blob 偶发、Firefox 关上下文协议错误 → W5-S2；ui-kit `DrawerPanel` 焦点框 → W5-S2。
+
+## 4. 验收合入流程（每单）
+
+1. 核模型与署名（§2 第 3 条）。
+2. 写区：`git diff --name-only integration/phase-3.5...<分支>` 对照派单 ownedPaths 和批复。
+3. 冲突：`git merge-tree --write-tree --name-only HEAD <分支>`。
+4. `git merge --no-ff -F <消息文件> <分支>`（`-F -` 不读 stdin，消息先写到临时文件）。
+5. 门禁（PowerShell，后台跑）：根目录 `pnpm install --frozen-lockfile`、`pnpm check`、`pnpm test`、`pnpm build`；再在 `apps/web` 里 `pnpm exec vite build`，然后 `$env:SENKIRO_E2E_PORT='27452'; pnpm exec playwright test --reporter=line`。Playwright 只能在 PowerShell 里跑。
+6. 全绿才推送；有失败先定位：用 `git worktree add --detach <临时目录> <合并前提交>` 做 A/B，同一用例 `--repeat-each=10` 对比合并前后，归因到单再退回。用完删除临时工作树并 `git worktree prune`。
+7. 在该单派单文档末尾写「验收：合入」一节（回交 HEAD、核对结果、合并提交、单测与 E2E 数字、转后续的未测项），提交后推送。
+
+## 5. 看板与指令盘
+
+- 数据：`docs/status/project-status.json` 的 `phase_3_5_round_2.units[*]`（`status`、`window_state`、`last_handback`、`next_step`、`head`）和 `decisions[]`。`window_state` 取值：`not_opened`、`in_progress`、`paused`、`ready`、`waiting`、`merged`。
+- 渲染：`python -I -X utf8 docs/status/r2-board.py <ISO 时间> "<人读时间>"`，写入 `PROJECT_STATUS.md` 与 `dashboard.html` 的 R2-BOARD 区块。先提交文档。
+- 指令盘：`node docs/status/workflow-atlas/build-atlas.mjs`，再 `--check` 和 `node docs/status/workflow-atlas/verify-ui.mjs`，三者都过才提交（单独一笔 `docs(status): refresh the workflow atlas …`）。新增工作区包时，若报 “Snapshot package inventory disagrees with replay”，把引入该包之后的一笔总控提交加进 `atlas-sources.mjs` 里 Phase 3.5 Coord 的 `coords` 列表（2026-12-14 为 `data-japan` 加了 `a5a89b9`）。
+
+## 6. 发布 `main`
+
+W5-S4 交回“三轮四配置全量 E2E 全绿 + 9 条原话对照”后：
+
+1. 确认 `git diff integration/phase-3.5 origin/main` 只含本轮内容。
+2. `E:\SENKIRO` 检出着 `main`，别的工作树检出不了 `main`。用 `git commit-tree <integration^{tree}> -p origin/main -p integration/phase-3.5 -F <消息文件>` 造合并提交，`git push origin <sha>:refs/heads/main`；集成线随后快进到该提交。
+3. 不在 `E:\SENKIRO` 里执行任何命令改动它，请 Morii 自己 `git pull --ff-only`。
+4. 更新看板、指令盘（指令盘需要一条 `gate` 记录，参照 Phase 3.5 首次发布的做法）。
+
+## 7. 3D 侧并行线
+
+Gemini 在 `integration/phase-3.5-3d`（从 `a938370` 分出，派单在 `docs/dispatch/phase-3.5-3d/`）自行调度、交接、更新看板。总控不管 3D 单，只在最后把 3D 线合进 `integration/phase-3.5`。两边都改过 `docs/status/{project-status.json,PROJECT_STATUS.md,dashboard.html}` 和指令盘文件：合并时两边的条目都保留，再重新渲染看板和指令盘。与本轮一起发布还是单独发布，按 Morii 当时的意思。
+
+## 8. 环境坑
+
+- 国土数值信息站点 nlftp.mlit.go.jp 握手常断，用 `C:\Windows\System32\curl.exe --retry-all-errors -C -`。
+- Playwright 1.64.1 需要 `chromium-1248` 与 `chromium_headless_shell-1248`；`verify-ui.mjs` 报缺 headless shell 时在 `apps/web` 里 `pnpm exec playwright install chromium-headless-shell`。
+- PowerShell 里用 .NET 文件 API 一律写绝对路径（相对路径会落到 `E:\SENKIRO`）。
+- 系统会清空临时目录：需要长期保留的脚本放进仓库 `docs/**`。
+- Morii 要求：不删除、不归档任何会话。
+
+## 9. 启动提示词（交给下一任总控）
+
+```text
+你接任 SENKIRO Phase 3.5 第二轮总控（P3.5-Coord）。请用简体中文和 Morii 交流。
+工作目录：集成树 E:\SENKIRO\worktrees\integration-phase-3.5（分支 integration/phase-3.5）。你只改 docs/**，不写工程代码；E:\SENKIRO 是 main 检出，只读，不要动。
+先 git fetch，然后完整读：
+1. docs/dispatch/phase-3.5/round-2/COORD-HANDOFF.md（本交接，规则、当前状态、流程都在里面）
+2. docs/dispatch/phase-3.5/round-2/README.md 与 w5-*.md 四份派单
+3. docs/dispatch/HANDOFF_PROTOCOL.md
+4. docs/status/PROJECT_STATUS.md 顶部的 R2 看板
+读完向 Morii 汇报：你看到的集成线 HEAD、各单状态、你接下来要做的第一件事。
+署名：你自己的文档提交只加你自己的那一行（见交接 §2）；各执行窗口按实际执行者署名。
+```

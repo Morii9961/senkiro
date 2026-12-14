@@ -538,9 +538,9 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
   </dialog>
   <script id="atlas-data" type="application/json">{
   "snapshot": {
-    "hash": "06e9e4be4636894f473ac80fcbd911a74ea71e5a",
-    "date": "2026-12-13T11:35:33+08:00",
-    "at": "2026-12-13T11:35:32+08:00",
+    "hash": "127ac756121311cc7a5fd69b038af248c5bf70a8",
+    "date": "2026-12-14T12:57:31+08:00",
+    "at": "2026-12-13T11:37:24+08:00",
     "summary": "Phase 3.5 第一轮 19 单已发布 main@a489c20。2026-12-12 第二轮 9 条反馈拆成 W3 调研 4 单、W4 实施 7 单、W5 收官；D1–D5 已按默认做法裁定。",
     "path": "docs/status/project-status.json"
   },
@@ -9031,14 +9031,28 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
             "insertions": 635,
             "deletions": 54
           }
+        },
+        {
+          "hash": "a5a89b97f049a38fdda685613e99966affbc5515",
+          "parents": [
+            "8384902ec38621fd25c83ef544c6b092a8e63336"
+          ],
+          "date": "2026-12-14T10:37:33+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-3.5): accept W4-S5 stage 3, return W4-S1 for the WebKit regression",
+          "shortstat": {
+            "files": 6,
+            "insertions": 84,
+            "deletions": 30
+          }
         }
       ],
       "signals": [],
       "milestones": [],
       "shortstat": {
-        "files": 189,
-        "insertions": 12980,
-        "deletions": 2878
+        "files": 195,
+        "insertions": 13064,
+        "deletions": 2908
       },
       "touched": [],
       "packages": [],
@@ -12097,6 +12111,10 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "path": "packages/contracts"
     },
     {
+      "id": "data-japan",
+      "path": "packages/data-japan"
+    },
+    {
       "id": "data-kansai",
       "path": "packages/data-kansai"
     },
@@ -14705,6 +14723,31 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
         "ui-kit"
       ],
       "validation": null
+    },
+    {
+      "hash": "a5a89b97f049a38fdda685613e99966affbc5515",
+      "label": "docs(phase-3.5): accept W4-S5 stage 3, return W4-S1 for the WebKit regression",
+      "phase": "P3.5",
+      "unitId": "P3.5-Coord",
+      "date": "2026-12-14T10:37:33+08:00",
+      "workspaces": [
+        "web",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit"
+      ],
+      "validation": null
     }
   ],
   "matrix": [
@@ -14890,7 +14933,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
     }
   ],
   "kpis": {
-    "commits": 439,
+    "commits": 440,
     "merges": 53,
     "relays": 16,
     "parallelMean": 3,

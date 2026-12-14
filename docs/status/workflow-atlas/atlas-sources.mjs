@@ -82,7 +82,7 @@ export const phases = [
   { phase: '3.5', gate: '1cd9458', title: 'Web MVP 体验修订', units: [
     ['Coord', '13 项反馈派单与主控接力', ['Codex', 'Claude'], 'coord', [], {
       coords: ['065146c', '74df290', 'a471ffe', 'b87f165', 'c85a320', 'b8a6103', '4540739', '50364e2', 'fa5d5fc',
-        '9698b7a', '27e29d4', 'fe11bb2', '2fd3cbf', '15a5333', '89f4451', '5be1637', '1f1316f', '8ff2c3f', '6110d4b', '17a5100'],
+        '9698b7a', '27e29d4', 'fe11bb2', '2fd3cbf', '15a5333', '89f4451', '5be1637', '1f1316f', '8ff2c3f', '6110d4b', '17a5100', 'a5a89b9'],
       brief: 'docs/05-phase3.5-web-mvp-revision-spec.md', state: 'coord-running',
       relay: 'Codex 发布派单并完成署名改写，2026-12-05 交 Claude 接任总控。',
     }],
