@@ -21,6 +21,8 @@ import { useAppSearch, useMessages, useUpdateSearch } from '../../app/hooks.ts';
 import { getHub } from '../../data/hubs.ts';
 import type { Messages } from '../../i18n/messages.ts';
 import { useShellUi } from '../../state/ui-store.ts';
+import { CorridorEntryCard } from '../rail-3d/CorridorEntryCard.tsx';
+import { getCorridorForStation } from '../rail-3d/coverage.ts';
 import styles from './atlas.module.css';
 import {
   externalTransferRefsForComplex,
@@ -402,6 +404,7 @@ function StationEntry({ ctx, station }: { ctx: EntryContext; station: Station })
   const lineCodes = stationLineCodes(station.id);
   const displayCodes = stationDisplayCodes(station);
   const services = stationStoppingServices(station.id);
+  const corridorEntry = getCorridorForStation(station.id, ctx.index.bundle.region);
   const complex =
     station.stationComplexId === null
       ? undefined
@@ -510,6 +513,7 @@ function StationEntry({ ctx, station }: { ctx: EntryContext; station: Station })
           ))}
         </Section>
       )}
+      {corridorEntry === null ? null : <CorridorEntryCard spec={corridorEntry} index={ctx.index} />}
       {complex === undefined ? null : (
         <Section title={e.complex} section="complex">
           <button

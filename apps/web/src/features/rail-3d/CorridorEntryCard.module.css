@@ -1,0 +1,105 @@
+.card {
+  display: grid;
+  gap: var(--sk-space-2);
+  padding: var(--sk-space-3);
+  border: var(--sk-hairline) solid var(--sk-color-rule);
+  border-left: var(--sk-strip) solid var(--sk-rail-line-color, #9acd32);
+  border-radius: 0;
+  background: var(--sk-color-surface-raised);
+  box-shadow: none;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sk-space-2);
+  padding-bottom: var(--sk-space-2);
+  border-bottom: var(--sk-rule) solid var(--sk-color-rule);
+}
+
+.eyebrow {
+  color: var(--sk-color-text-subtle);
+  font-size: var(--sk-text-2xs);
+  font-weight: 700;
+  letter-spacing: var(--sk-tracking-sign);
+  text-transform: uppercase;
+}
+
+.stamp {
+  padding: 1px var(--sk-space-2);
+  border: var(--sk-hairline) solid var(--sk-color-seal);
+  border-radius: 0;
+  color: var(--sk-color-seal);
+  font-size: var(--sk-text-2xs);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.title {
+  margin: 0;
+  color: var(--sk-color-text);
+  font-family: var(--sk-font-serif);
+  font-size: var(--sk-text-md);
+  font-weight: 700;
+  line-height: var(--sk-leading-tight);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--sk-space-1) var(--sk-space-3);
+  margin: 0;
+  font-size: var(--sk-text-xs);
+}
+
+.facts dt {
+  color: var(--sk-color-text-subtle);
+  white-space: nowrap;
+}
+
+.facts dd {
+  margin: 0;
+  color: var(--sk-color-text);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.disclaimer {
+  margin: 0;
+  color: var(--sk-color-text-subtle);
+  font-size: var(--sk-text-xs);
+  line-height: 1.5;
+}
+
+.enterButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sk-space-2);
+  width: 100%;
+  min-height: var(--sk-touch-target);
+  padding: 0 var(--sk-space-3);
+  border: 0;
+  border-radius: 0;
+  background: var(--sk-color-seal);
+  color: var(--sk-color-seal-ink);
+  font-size: var(--sk-text-sm);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.enterButton:focus-visible {
+  outline: 2px solid var(--sk-color-focus);
+  outline-offset: 2px;
+}
+
+.badge3d {
+  padding: 0 var(--sk-space-1);
+  border: var(--sk-hairline) solid currentColor;
+  border-radius: 0;
+  font-size: var(--sk-text-2xs);
+  font-weight: 700;
+  letter-spacing: var(--sk-tracking-sign);
+}

@@ -83,4 +83,5 @@ export const DEFAULT_SHELL_SLOTS: ShellSlots = {
   ),
   atlasDataSource: previewAtlasSource() ?? publishedAtlasDataSource,
   routeService: lazyPreviewRouteService() ?? publishedRouteService,
+  rail3d: lazy(() => import('./adapters/rail-3d.tsx').then((m) => ({ default: m.Rail3dSlot }))),
 };

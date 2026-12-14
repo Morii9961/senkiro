@@ -1,9 +1,12 @@
 import type { AppModule } from '@senkiro/contracts';
 import { DrawerPanel, SignCode } from '@senkiro/ui-kit';
-import { type ComponentType, type CSSProperties, useEffect, useState } from 'react';
+import { type ComponentType, type CSSProperties, useEffect, useRef, useState } from 'react';
 import { useAppSearch, useMessages } from '../app/hooks.ts';
 import { useLegacyArrival } from '../app/legacy-arrival.ts';
 import { isFullPageModule } from '../app/search.ts';
+import { normalizeAtlasSelection, useAtlasUi } from '../features/atlas/atlas-store.ts';
+import { Rail3dOverlay } from '../features/rail-3d/Rail3dOverlay.tsx';
+import { useRail3dStore } from '../features/rail-3d/rail-3d-store.ts';
 import { JOURNEY_WEB } from '../i18n/journey-web.ts';
 import { AtlasModule } from '../modules/AtlasModule.tsx';
 import { JourneyModule } from '../modules/JourneyModule.tsx';
@@ -80,6 +83,56 @@ export function AppShell() {
     }
   }, [search.module, clearLegacyFares]);
   const fullPage = isFullPageModule(search.module);
+  const rail3dActive =
+    search.region === 'kanto' && search.module === 'atlas' && search.corridor !== undefined;
+  const mapRestoreVersion = useRail3dStore((state) => state.mapRestoreVersion);
+  const prevRail3dActive = useRef(rail3dActive);
+  useEffect(() => {
+    const leftRail3d = prevRail3dActive.current && !rail3dActive;
+    prevRail3dActive.current = rail3dActive;
+    if (leftRail3d && search.hub === undefined) {
+      const railStore = useRail3dStore.getState();
+      const snapshot = railStore.returnSnapshot;
+      if (snapshot !== null && snapshot.region === search.region) {
+        useAtlasUi.setState((state) => ({
+          hiddenOperators: {
+            ...state.hiddenOperators,
+            [snapshot.region]: [...snapshot.hiddenOperators],
+          },
+          parentComplexId: snapshot.parentComplexId,
+          cameras: {
+            ...state.cameras,
+            [snapshot.region]: {
+              center: snapshot.center,
+              zoom: snapshot.zoom,
+              selection: normalizeAtlasSelection({
+                ...(snapshot.search.line === undefined ? {} : { lineId: snapshot.search.line }),
+                ...(snapshot.search.station === undefined
+                  ? {}
+                  : { stationId: snapshot.search.station }),
+                ...(snapshot.search.complex === undefined
+                  ? {}
+                  : { complexId: snapshot.search.complex }),
+              }),
+            },
+          },
+        }));
+        if (snapshot.panelOpen !== null) {
+          setPanelOpen(snapshot.panelOpen);
+        }
+        const focusId = snapshot.focusId;
+        railStore.setReturnSnapshot(null);
+        railStore.setSavedPlayback(null);
+        if (focusId && typeof document !== 'undefined') {
+          requestAnimationFrame(() => {
+            document
+              .querySelector<HTMLElement>(`[data-rail-3d-focus="${CSS.escape(focusId)}"]`)
+              ?.focus({ preventScroll: true });
+          });
+        }
+      }
+    }
+  }, [rail3dActive, search.hub, search.region, setPanelOpen]);
   // Automatic: Atlas opens its drawer once the URL names an entity (a shared link to a
   // station, complex or line opens its entry).
   const atlasEntity =
@@ -112,14 +165,16 @@ export function AppShell() {
         } as CSSProperties
       }
     >
-      {fullPage ? null : <MapCanvas region={search.region} />}
-      <CommandDock ref={setDock} />
+      {fullPage || rail3dActive ? null : (
+        <MapCanvas key={mapRestoreVersion} region={search.region} />
+      )}
+      {rail3dActive ? null : <CommandDock ref={setDock} />}
       {fullPage ? (
         <ModulePage footer={footer}>
           <ModuleView />
         </ModulePage>
       ) : null}
-      {!fullPage && layer !== null && panelOpen && (
+      {!fullPage && !rail3dActive && layer !== null && panelOpen && (
         <DrawerPanel
           open
           onOpenChange={setPanelOpen}
@@ -140,8 +195,11 @@ export function AppShell() {
           <ModuleView />
         </DrawerPanel>
       )}
-      {!fullPage && !panelOpen && <HubQuickEntry onHeightChange={setHubEntryHeight} />}
-      {layer !== null && <HubPanel container={layer} />}
+      {!fullPage && !rail3dActive && !panelOpen && (
+        <HubQuickEntry onHeightChange={setHubEntryHeight} />
+      )}
+      {!rail3dActive && layer !== null && <HubPanel container={layer} />}
+      {rail3dActive ? <Rail3dOverlay /> : null}
       {/* Portal target for the drawers, so they inherit the shell's theme and layout
           variables. On the map it is the main landmark; on a full page the page is. */}
       {fullPage ? (
