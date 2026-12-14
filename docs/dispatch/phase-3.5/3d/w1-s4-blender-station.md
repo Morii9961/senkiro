@@ -2,7 +2,7 @@
 
 | 正式单号 | 波次 | 执行模型 | 工作树 / 分支 | 放行前提 |
 |---|---|---|---|---|
-| `P3.5-3D-W1-S4` | Wave 1（Blender 精模专项） | **Codex GPT-6.3 Astra** | `E:\Workteree\SENKIRO\p35-3d-blender-station` / `feat/p35-3d-blender-station` | **R1 高精写实返工中（2026-12-14，原版 `4e13468` 已合并为底，Morii 复核退回重做细节）** |
+| `P3.5-3D-W1-S4` | Wave 1（Blender 精模专项） | **Codex GPT-6.3 Astra** | `E:\Workteree\SENKIRO\p35-3d-blender-station` / `feat/p35-3d-blender-station` | **R1 已合入 `84e74b0`（候选 `b9f8cb3`，18 件 2.243 MiB 高精写实重建完成）** |
 
 **来由**　Morii 明确要求：**凡涉及精细 3D 建模与使用 Blender 的任务统一交给 Codex GPT-6.3 Astra**。[技术预研](technical-research.md) §2.3、§6、§9 指出：站外近景的辨识度核心在于「站台雨棚结构、清晰可读的站牌/14 番线导视、屏蔽门/安全边、以及大ガード（O-Guard）钢桥下穿特征」。本单用 Blender 5.3.1 脚本化产出一套高复用、低 Draw Call 的模块化站场与桥构精模 GLB，交由 `W2-S1`（Gemini 4 Neon 程序化站场装配）沿真实轨迹实例化。
 
@@ -108,3 +108,10 @@ Morii 实看首轮渲染图（`platform-color.png` 等）后明确指出：**当
 5. 更新 manifests/corridor-hero.ts（新宿 14 与新大久保 2 屏蔽门继续显式禁用）与 tests/corridor-hero-glb.test.ts，跑通 pnpm check、pnpm --filter @senkiro/rail-3d-assets test、pnpm build。
 署名：你的新提交正文后空一行只加 Co-authored-by: Codex <267193182+codex@users.noreply.github.com>（纯 merge integration/phase-3.5-3d 提交不加共同作者行）；每次提交后用 git log -1 --format=%(trailers) 核对。完成后更新 docs/dispatch/reports/p35-3d-blender-station.md 为 R1 READY_FOR_MERGE，回交完整 HEAD、命令退出码、各件面数/字节与 R1 实拍对照结论。合并和推送由主控 P3.5-3D-Coord 负责。
 ```
+
+### R1 验收与合入记录（总控 2026-12-14）
+
+- **合入提交**：`84e74b050d092ca96500ee70e70b86023af15fc2`（纯 `--no-ff`，零冲突零多余 trailer），R1 候选 `HEAD`：`b9f8cb39ba8212866f378718473f8dfa4f429486`。
+- **合规核验**：全部 2 笔 R1 提交均仅含 `Co-authored-by: Codex <267193182+codex@users.noreply.github.com>`；64 个改动文件 100% 落在 `ownedPaths` 内，`e235/**`、`city/**`、`shaders/**`、`rail/**`、`station/**`、`@senkiro/station-3d`、根依赖与锁文件零改动。
+- **高精写实资产指标**：18 件 Draco L8/Q16 GLB（向上兼容全部 14 个既有键，新增 `column`/`columnJy16`/`stationSignJy16`/`trackSignJy16`），合计 124,972 三角面、**2,352,136 B（2.243 MiB ≤ 2.5 MiB）**，最大单件 251,820 B（≤ 400 KB）；Khronos `gltf-validator` 18/18 零错误零警告；36 张同机位灰模/材质实拍图全部交付；两站屏蔽门继续在清单显式禁用。
+- **集成线跨包复跑**：`pnpm check`（19/19，0）、`pnpm --filter @senkiro/rail-3d-assets test`（4 文件 **56/56**，含 `W2-S1` 全部单测，0）、`pnpm --filter @senkiro/rail-3d-scene test`（4 文件 **18/18**，动态清单兼容全部 18 件 R1 GLB，0）、`pnpm build`（19/19，0）。至此 **Wave 0 / Wave 1 / Wave 2 全线 10/13 收官**。
