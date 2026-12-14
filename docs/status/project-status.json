@@ -1085,15 +1085,16 @@
       {
         "id": "P3.5-W5-S1",
         "title": "线路记号与站号徽标接线",
-        "status": "released",
+        "status": "merged",
         "executor": "Claude Opus 5.5",
         "brief": "docs/dispatch/phase-3.5/round-2/w5-s1-symbols-wire.md",
         "worktree": "E:/Workteree/SENKIRO/p35v2-symbols-wire",
         "review": "2026-12-14 放行",
         "state_note": "已派，窗口已开（Opus 已核）",
-        "window_state": "in_progress",
-        "last_handback": "开工 3df1e0c",
-        "next_step": "接进 Route、Journey、证据卡、车型详情；数据状态区署名"
+        "window_state": "merged",
+        "last_handback": "5c44302 合入（3fcd223）；录入补交 b3439fb 合入（bbb1ee5）；全量 200 过",
+        "next_step": "无",
+        "head": "b3439fb"
       },
       {
         "id": "P3.5-W5-S2",
@@ -1111,15 +1112,16 @@
       {
         "id": "P3.5-W5-S3",
         "title": "足迹接入半屏 / 全屏",
-        "status": "released",
+        "status": "merged",
         "executor": "Claude Opus 5.5（W4-S1 原窗口）",
         "brief": "docs/dispatch/phase-3.5/round-2/w5-s3-footprint-panes.md",
         "worktree": "E:/Workteree/SENKIRO/p35v2-layout",
         "review": "2026-12-14 放行",
         "state_note": "W4-S1 原窗口续做",
-        "window_state": "in_progress",
-        "last_handback": "开工（feat/p35v2-layout，含 R1）",
-        "next_step": "足迹整页 / 半屏接入壳层窗格"
+        "window_state": "merged",
+        "last_handback": "a246be9 合入（cee6b14）；全量 199 过",
+        "next_step": "无；按钮右移约 70px 转 W5-S4",
+        "head": "a246be9"
       },
       {
         "id": "P3.5-W5-S4",
@@ -1129,10 +1131,10 @@
         "brief": "docs/dispatch/phase-3.5/round-2/w5-s4-exit.md",
         "worktree": "E:/Workteree/SENKIRO/p35v2-exit",
         "review": "2026-12-14 放行",
-        "state_note": "等 W5-S1～S3 合入",
+        "state_note": "等 W5-S2 合入",
         "window_state": "waiting",
         "last_handback": "—",
-        "next_step": "三单合入后总控建分支、发启动词"
+        "next_step": "W5-S2 合入后总控建 feat/p35v2-exit、发启动词"
       }
     ],
     "launch_prompts": "docs/dispatch/phase-3.5/round-2/启动词合集.md",
@@ -1147,6 +1149,6 @@
         "next_step": "无"
       }
     ],
-    "board_updated_at": "2026-12-14T12:57:29+08:00"
+    "board_updated_at": "2026-12-14T14:33:42+08:00"
   }
 }

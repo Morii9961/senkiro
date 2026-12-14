@@ -61,3 +61,5 @@
 ### 补交：新版录入接入记号（总控 2026-12-14）
 
 执行者随后读到第 1 条批复，补交 `b6d5d36`（`ride-entry-composer.tsx` 候选经由、`ride-entry-leg.tsx` 分段标题改用记号；原线名保留为视觉隐藏文本、记号区 `aria-hidden`，可访问名不变；`journey.module.css` 的 `.entryPathChoice span` 收窄为 `.entryPathChoice > span`）与报告 `b3439fb`，2 笔只署 Opus，6 个文件都在批复范围内。录入一项因此不再转 W5-S4。
+
+补交合入为 `bbb1ee5`。门禁：根目录 install、check、test（Web 320 条）、build 退出 0；WebKit `exit-gate-3.spec.ts:92` `--repeat-each=10` 10/10；四配置全量 E2E 首跑 200 过、2 跳过（24.7 分钟）。
