@@ -5,12 +5,15 @@ import { describe, expect, it } from 'vitest';
 import evidence from '../../../docs/3d-research/shinjuku-anchor-control-points.json';
 import {
   assembleProceduralStationPlatform,
+  batchRailGeometry,
   buildFrameMatrix,
+  buildProceduralRailCorridorAssembly,
   buildProceduralRailCorridorTracks,
   CONTACT_WIRE_HEIGHT_M,
   corridorHeroAssets,
   createNarrowGaugeRailProfile,
   createPassingStationPlatformSpec,
+  createProceduralRailWorldAdapter,
   createSharedRailMaterialLibrary,
   createShinjukuTrack14PlatformSpec,
   createShinOkuboTrack2PlatformSpec,
@@ -407,5 +410,203 @@ describe('M2 three-tier procedural stations, Astra hero assembly, sign legibilit
 
     shinjuku.dispose();
     materials.dispose();
+  });
+});
+
+describe('M3 material-bucketed batching, instancing preservation, and W2-S3 adapter integration', () => {
+  it('preserves InstancedMesh and multi-material meshes while baking compatible opaque paints into vertex colors', () => {
+    const group = new THREE.Group();
+    group.name = 'batch_unit_fixture';
+
+    const paintA = new THREE.MeshStandardMaterial({
+      name: 'mat_rail_test_paint_a',
+      color: 0x544f4b,
+      roughness: 0.85,
+      metalness: 0.02,
+    });
+    const paintB = new THREE.MeshStandardMaterial({
+      name: 'mat_rail_test_paint_b',
+      color: 0x7d8084,
+      roughness: 0.86,
+      metalness: 0.03,
+    });
+    const unToneMapped = new THREE.MeshBasicMaterial({
+      name: 'mat_stn_station_canvas',
+      color: 0x80c241,
+      toneMapped: false,
+    });
+
+    const boxA = new THREE.Mesh(new THREE.BoxGeometry(2, 1, 4), paintA);
+    boxA.position.set(10, 2, -5);
+    const boxB = new THREE.Mesh(new THREE.BoxGeometry(3, 1.5, 2), paintB);
+    boxB.position.set(-8, 1, 12);
+    group.add(boxA, boxB);
+
+    // Multi-material mesh must be preserved verbatim
+    const multiMatMesh = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), [
+      paintA,
+      paintB,
+      unToneMapped,
+      paintA,
+      paintB,
+      unToneMapped,
+    ]);
+    multiMatMesh.name = 'multi_material_fixture';
+    multiMatMesh.position.set(0, 5, 0);
+    group.add(multiMatMesh);
+
+    // Two InstancedMeshes sharing the same geometry+material should combine into 1 InstancedMesh
+    const instGeo = new THREE.BoxGeometry(0.4, 0.2, 2.0);
+    const inst1 = new THREE.InstancedMesh(instGeo, paintA, 3);
+    const inst2 = new THREE.InstancedMesh(instGeo, paintA, 4);
+    const m = new THREE.Matrix4();
+    for (let i = 0; i < 3; i += 1) {
+      m.makeTranslation(i * 2, 0, 0);
+      inst1.setMatrixAt(i, m);
+    }
+    for (let i = 0; i < 4; i += 1) {
+      m.makeTranslation(i * 2, 0, 6);
+      inst2.setMatrixAt(i, m);
+    }
+    inst1.instanceMatrix.needsUpdate = true;
+    inst2.instanceMatrix.needsUpdate = true;
+    group.add(inst1, inst2);
+
+    const batched = batchRailGeometry(group, {
+      enableOpaquePaintVertexColorBatching: true,
+      mergeIdenticalInstancedMeshes: true,
+    });
+
+    // 5 meshes before -> 3 after (1 vertex-color paint mesh + 1 combined InstancedMesh + 1 multi-material mesh)
+    expect(batched.stats.beforeDrawCalls).toBe(5);
+    expect(batched.stats.afterDrawCalls).toBe(3);
+    expect(batched.stats.vertexColorBatchedBuckets).toBe(1);
+    expect(batched.stats.instancedMeshCount).toBe(1);
+    expect(batched.stats.preservedMeshCount).toBe(1);
+    expect(batched.stats.afterTriangles).toBe(batched.stats.beforeTriangles);
+    expect(batched.stats.boundsMaxErrorM).toBeLessThan(1e-4);
+
+    // Verify combined InstancedMesh holds all 7 instances and vertex-color mesh carries color attribute
+    let foundCombinedInstances = 0;
+    let foundVertexColorMesh = false;
+    batched.root.traverse((obj) => {
+      const inst = obj as Partial<THREE.InstancedMesh>;
+      if (inst.isInstancedMesh) {
+        foundCombinedInstances = inst.count ?? 0;
+      }
+      const mesh = obj as Partial<THREE.Mesh>;
+      if (mesh.isMesh && mesh.geometry) {
+        expect(verifyGeometryFinite(mesh.geometry)).toBe(true);
+        if (mesh.geometry.getAttribute('color')) {
+          foundVertexColorMesh = true;
+        }
+      }
+    });
+    expect(foundCombinedInstances).toBe(7);
+    expect(foundVertexColorMesh).toBe(true);
+
+    batched.dispose();
+    boxA.geometry.dispose();
+    boxB.geometry.dispose();
+    multiMatMesh.geometry.dispose();
+    instGeo.dispose();
+    paintA.dispose();
+    paintB.dispose();
+    unToneMapped.dispose();
+  });
+
+  it('assembles and batches the full Shin-Okubo -> Shinjuku Track 14 corridor with strong draw-call reduction and intact bounds', () => {
+    const { track, arcShiftM } = getCompiledBufferedTrack();
+    const stops = createShinjukuCorridorStops(arcShiftM + 50.1, arcShiftM + 1220);
+
+    const assembly = buildProceduralRailCorridorAssembly({
+      track,
+      departureStop: stops.departure,
+      arrivalStop: stops.arrival,
+      chunkLengthM: 256,
+      sweepStepM: 2.0,
+      northBufferShiftM: arcShiftM,
+    });
+
+    const m = assembly.metrics;
+    expect(m.maxSeamPositionErrorM).toBeLessThan(1e-6);
+    expect(m.maxSeamUvVError).toBeLessThan(1e-9);
+    expect(m.bridgeSpanPlacements).toBeGreaterThanOrEqual(3);
+    expect(m.bridgePierPlacements).toBeGreaterThanOrEqual(6);
+    expect(m.catenaryPortalPlacements).toBeGreaterThanOrEqual(20);
+    expect(m.shinOkuboPlatformDoorCount).toBe(0);
+    expect(m.shinjukuPlatformDoorCount).toBe(0);
+    expect(m.shinOkuboSignClearance.passed).toBe(true);
+    expect(m.shinjukuSignClearance.passed).toBe(true);
+
+    // Draw call reduction & budget checks
+    expect(m.totalAfterDrawCalls).toBeLessThan(m.totalBeforeDrawCalls);
+    expect(m.totalDrawCallReductionRatio).toBeGreaterThanOrEqual(0.55);
+    expect(m.totalAfterDrawCalls).toBeLessThanOrEqual(45);
+    expect(m.totalCpuBackingBytes).toBeGreaterThan(0);
+
+    // Every batch preserves bounding boxes and finite vertices
+    for (const b of assembly.batches) {
+      expect(b.stats.boundsMaxErrorM).toBeLessThan(1e-3);
+      expect(b.stats.afterTriangles).toBe(b.stats.beforeTriangles);
+      b.root.traverse((obj) => {
+        const mesh = obj as Partial<THREE.Mesh>;
+        if (mesh.isMesh && mesh.geometry) {
+          expect(verifyGeometryFinite(mesh.geometry)).toBe(true);
+        }
+      });
+    }
+
+    // Dynamic lighting hook updates canopy emissive intensity
+    assembly.updateCanopyLighting(1.75);
+    expect(assembly.shinjukuTrack14.canopyEmissiveMaterial?.emissiveIntensity).toBe(1.75);
+
+    assembly.dispose();
+  });
+
+  it('implements the W2-S3 ProceduralRailAdapter lifecycle cleanly without scene-package dependency', () => {
+    const { track, arcShiftM } = getCompiledBufferedTrack();
+    const stops = createShinjukuCorridorStops(arcShiftM + 50.1, arcShiftM + 1220);
+
+    const adapter = createProceduralRailWorldAdapter({ northBufferShiftM: arcShiftM });
+    expect(adapter.sourceKind).toBe('procedural_real');
+    expect(adapter.contactWireHeightM).toBe(5.18);
+    expect(adapter.gaugeM).toBe(1.067);
+
+    let trackedGeos = 0;
+    let trackedMats = 0;
+    adapter.build({
+      track,
+      departureStop: stops.departure,
+      arrivalStop: stops.arrival,
+      registry: {
+        trackGeometry: (geo) => {
+          trackedGeos += 1;
+          return geo;
+        },
+        trackMaterial: (mat) => {
+          trackedMats += 1;
+          return mat;
+        },
+      },
+    });
+
+    const stats = adapter.getStats();
+    expect(stats.sourceKind).toBe('procedural_real');
+    expect(stats.drawCalls).toBeGreaterThan(0);
+    expect(stats.drawCalls).toBeLessThanOrEqual(45);
+    expect(stats.triangles).toBeGreaterThan(10000);
+    expect(stats.cpuBackingBytes).toBeGreaterThan(0);
+    expect(trackedGeos).toBe(stats.drawCalls);
+    expect(trackedMats).toBeGreaterThanOrEqual(stats.drawCalls);
+
+    adapter.updateLighting({ canopyEmissiveIntensity: 1.45 });
+    expect(adapter.getAssembly()?.shinjukuTrack14.canopyEmissiveMaterial?.emissiveIntensity).toBe(
+      1.45,
+    );
+    expect(adapter.getStreetLamps().length).toBeGreaterThan(5);
+
+    adapter.dispose();
+    expect(adapter.getStats().drawCalls).toBe(0);
   });
 });

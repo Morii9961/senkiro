@@ -1,4 +1,21 @@
 export {
+  batchRailGeometry,
+  measureObjectCpuGeometryBytes,
+  type RailBatchOptions,
+  type RailBatchResult,
+  type RailBatchStats,
+} from './batch.ts';
+export {
+  buildProceduralRailCorridorAssembly,
+  type CorridorRailSubMetrics,
+  createProceduralRailWorldAdapter,
+  type ProceduralRailCorridorAssembly,
+  type ProceduralRailCorridorOptions,
+  type ProceduralRailWorldAdapter,
+  type ProceduralRailWorldAdapterContext,
+  type ProceduralRailWorldAdapterLighting,
+} from './corridor-assembler.ts';
+export {
   buildFrameMatrix,
   extendTrackWithNorthBuffer,
   type SampleTrackRangeOptions,
