@@ -2,7 +2,7 @@
 
 | 正式单号 | 波次 | 执行模型 | 工作树 / 分支 | 放行前提 |
 |---|---|---|---|---|
-| `P3.5-3D-W3-S2` | Wave 3（自动化验收基建） | **Codex GPT-6.2 Sol** | `E:\Workteree\SENKIRO\p35-3d-qa-harness` / `feat/p35-3d-qa-harness` | **已建树放行（2026-12-14，`W3-S1` 已合入 `b53e8f3`；建议先等 5 分钟 `W2-S3 R1`/`W2-S1 R1` 视觉修补合入再终拍）** |
+| `P3.5-3D-W3-S2` | Wave 3（自动化验收基建） | **Codex GPT-6.2 Sol** | `E:\Workteree\SENKIRO\p35-3d-qa-harness` / `feat/p35-3d-qa-harness` | **已建树正式放行（2026-12-14，`W3-S1` + `W2-S1 R1` + `W2-S3 R1` 全部合入，工作树已快进至最新基线）** |
 
 **来由**　[技术预研](technical-research.md) §10.1–§10.3 制定了硬核验收协议：绝不能凭主观肉眼或平均帧率宣称达标，必须建立锁定时间/相机/种子的 **K0–K5 × 四时段 ≥24 组回归截图**、**同轨慢速移动逐帧闪烁差分**、**冷暖启动 5+5 轮与 60 s 连续采样 P50/P95/P99 分位统计**、以及 **全套故障注入与关西业务零污染 E2E**。
 
@@ -40,7 +40,7 @@
    - `W3-S1` 已在浏览器 3D 视口挂载只读/测试专用挂钩 `window.__SENKIRO_RAIL_3D_QA__`（实现位于 `apps/web/src/features/rail-3d/Rail3dViewport.tsx` 与 `packages/rail-3d-scene/src/testing/regression-hook.ts`），支持锁定脚本时刻 `t`、检查点（`K0–K5`）、四时段太阳（`noon` / `sunset` / `blue_hour` / `night`）、随机种子、机位与统计输出（draw calls / triangles / CPU backing bytes / GPU timer query 分位，不可用或 disjoint 显式记录 `null`）。
 2. **严守纯 QA 写区与上游视觉缺陷重点核验**：
    - 严禁修改任何产品源码（`packages/rail-3d-scene/src/**`、`packages/rail-3d-assets/**`、`apps/web/src/**`），严禁放宽 `apps/web/tests/e2e/bundle.spec.ts` 的 `200 KiB` 预算或既有测试超时；
-   - `W3-S1` 实拍已标注两处视觉重点检查项：(a) `K1`（`t = 8s`）`forward` 前望视角是否存在车体/构筑物遮挡；(b) `night` 时段新宿 14 番线雨棚下与车体亮度是否可读。如实记录实拍像素/目视判定与问题清单，绝不掩盖缺陷或自动覆写基线。
+   - `W3-S1` 实拍标注的两处视觉问题（`K1` 前望遮挡与 `night` 站台雨棚过暗）以及 `W1-S4 R1` 新增柱标/JY16 专用站牌均已在 `W2-S1 R1`（`c2e6307`）与 `W2-S3 R1`（`692cb31`）合入修复；本单请在实机 K0–K5 24+ 组截图中重点复核这两项修复在真实浏览器中的最终效果，如实记录判定。
 3. **不新增外部 npm 依赖**：复用仓库既有 `@playwright/test`、`three` 与 Node 24 内置能力，不改动根 `package.json` 或 `pnpm-lock.yaml`。
 
 ## 独立窗口启动词（总控定稿 · 2026-12-14 正式放行）

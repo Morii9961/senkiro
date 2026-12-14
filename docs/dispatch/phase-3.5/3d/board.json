@@ -8,7 +8,7 @@
   "base_commit": "a9383702c5145aeac6987ae971fff9b1b9416427",
   "corridor": "sk:station:kanto:jr-east-shin-okubo -> sk:station:kanto:jr-east-shinjuku (Yamanote Inner Loop, Track 14)",
   "blender": "Blender 5.3.1 (E:\\Program Files\\Blender Foundation\\Blender 5.3\\blender.exe)",
-  "updated_at": "2026-12-14T12:32:00+08:00",
+  "updated_at": "2026-12-14T16:18:00+08:00",
   "decisions": {
     "D3D-1": "locked_2026-12-13_schematic_arrival_doorSyncAllowed_false_railTop_null_shinjuku14_no_psd",
     "D3D-2": "locked_2026-12-13_dual_cam_plus_platform_side_symmetric_7_2m_cabin_clamp_0_88_1_38_no_unverified_psd",

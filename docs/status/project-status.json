@@ -2,11 +2,11 @@
   "schema_version": "1.1",
   "project_id": "senkiro.main",
   "project_name": "SENKIRO",
-  "snapshot_at": "2026-12-14T12:32:00+08:00",
+  "snapshot_at": "2026-12-14T16:18:00+08:00",
   "source": {
     "branch": "integration/phase-3.5-3d",
     "base_main_sha": "a1a4eb6",
-    "integration_sha": "b53e8f3",
+    "integration_sha": "692cb31",
     "round_2_integration_sha": "a938370",
     "tests_rerun": true,
     "basis": [
@@ -1074,7 +1074,7 @@
     "launch_prompts": "docs/dispatch/phase-3.5/3d/启动词合集.md",
     "board": "docs/dispatch/phase-3.5/3d/BOARD.md",
     "corridor": "新大久保 JY16 → 新宿 JY17（山手线内环 · 14 番线）",
-    "board_updated_at": "2026-12-14T12:32:00+08:00",
+    "board_updated_at": "2026-12-14T16:18:00+08:00",
     "units": [
       {
         "id": "P3.5-3D-W0-S1",
@@ -1238,8 +1238,8 @@
         "window_state": "in_progress",
         "worktree": "E:/Workteree/SENKIRO/p35-3d-qa-harness",
         "brief": "docs/dispatch/phase-3.5/3d/w3-s2-qa-harness.md",
-        "last_handback": "W3-S1 已合入，裁定写入并建树放行",
-        "next_step": "建议先跑 5 分钟 W2-S3 R1 视觉修补再开窗终拍，等回交 READY_FOR_MERGE"
+        "last_handback": "W3-S1 + W2-S1 R1 + W2-S3 R1 均已合入并快进至工作树",
+        "next_step": "立即开窗粘贴启动词一次终拍，等回交 READY_FOR_MERGE"
       },
       {
         "id": "P3.5-3D-W4",
