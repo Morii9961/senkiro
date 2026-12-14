@@ -4,6 +4,10 @@ import { DrawerPanel } from '@senkiro/ui-kit';
 import type { ReactNode } from 'react';
 import { useAppSearch, useMessages, useUpdateSearch } from '../app/hooks.ts';
 import { getHub } from '../data/hubs.ts';
+import { SHINJUKU_PLATFORM_13_14_ID } from '../features/rail-3d/coverage.ts';
+import { useRail3dStore } from '../features/rail-3d/rail-3d-store.ts';
+import { restoreAtlasSnapshot } from '../features/rail-3d/return-snapshot.ts';
+import { ShinjukuTrackBridge } from '../features/rail-3d/ShinjukuTrackBridge.tsx';
 import { SlotBoundary, useShellSlots } from '../slots/slots.tsx';
 import { useShellUi } from '../state/ui-store.ts';
 import styles from './HubPanel.module.css';
@@ -62,7 +66,13 @@ export function HubPanel({ container }: HubPanelProps) {
           routeFromId={search.hubFrom ?? null}
           routeToId={search.hubTo ?? null}
           onLevelChange={(level) => update({ level: level ?? undefined })}
-          onSelectionChange={(selection) => update({ selection: selection ?? undefined })}
+          onSelectionChange={(selection) =>
+            update({
+              selection: selection ?? undefined,
+              trackNumber:
+                selection === SHINJUKU_PLATFORM_13_14_ID ? search.trackNumber : undefined,
+            })
+          }
           onStepFreeChange={(stepFree) => update({ stepFree: stepFree ? true : undefined })}
           onNavigateExternalLine={(lineId) => {
             setPanelOpen(true);
@@ -84,6 +94,10 @@ export function HubPanel({ container }: HubPanelProps) {
       open
       onOpenChange={(open) => {
         if (!open) {
+          if (hub.id === 'shinjuku' && useRail3dStore.getState().returnSnapshot !== null) {
+            restoreAtlasSnapshot(update, { bumpMapRemount: true });
+            return;
+          }
           // Spec §7.2: closing a transfer guide returns to the itinerary; `plan` stays.
           update({
             hub: undefined,
@@ -91,6 +105,7 @@ export function HubPanel({ container }: HubPanelProps) {
             hubTo: undefined,
             level: undefined,
             selection: undefined,
+            trackNumber: undefined,
           });
         }
       }}
@@ -106,6 +121,7 @@ export function HubPanel({ container }: HubPanelProps) {
       <p className={styles.status} data-status={hub.status} data-connected={connected}>
         {statusText}
       </p>
+      {hub.id === 'shinjuku' ? <ShinjukuTrackBridge /> : null}
       <div
         className={connected ? styles.stageMounted : styles.stage}
         data-slot="station-explorer"

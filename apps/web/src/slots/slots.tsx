@@ -16,6 +16,7 @@ import type {
   ItineraryFare,
   ItineraryFareRequest,
   Locale,
+  RailSceneCamera,
   RouteArea,
   RoutePlanResult,
   RouteQuery,
@@ -64,6 +65,20 @@ export interface StationExplorerSlotProps {
 /** Props for the local SQLite status probe from `@senkiro/local-db`. */
 export interface LocalDbStatusProbeSlotProps {
   lang: Locale;
+}
+
+/** Props the shell passes to the lazy 3D rail corridor viewport slot. */
+export interface Rail3dSlotProps {
+  corridor: string;
+  sceneVersion?: string;
+  camera?: RailSceneCamera;
+  lang: Locale;
+  theme: AppTheme;
+  stepFree: boolean;
+  onCameraChange: (camera: RailSceneCamera) => void;
+  onExitToAtlas: () => void;
+  onEnterShinjukuStation: (target: { level: string; selection: string; trackNumber: '14' }) => void;
+  onOpenShinjukuFallback: () => void;
 }
 
 /**
@@ -136,6 +151,8 @@ export interface ShellSlots {
   atlasDataSource?: RegionalAtlasBundleProvider;
   /** SENKIRO Route engine + Kansai fares behind the Worker protocol (wired in P2-W2). */
   routeService?: RouteService;
+  /** Lazy 3D rail corridor viewport (P3.5-3D-W3-S1). */
+  rail3d?: ComponentType<Rail3dSlotProps>;
 }
 
 const ShellSlotsContext = createContext<ShellSlots>({});
