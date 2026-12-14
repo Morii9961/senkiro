@@ -293,11 +293,8 @@ test.describe('production bundle', () => {
   });
 
   test('positive controls: the markers match the lazy engine chunks', () => {
-    const station = lazyChunk('station-explorer');
-    const engine = station.match(/from"\.\/(OrbitControls-[^"]+\.js)"/)?.[1];
-    expect(THREE_MARKER.test(station + (engine ? read(`assets/${engine}`) : ''))).toBe(true);
-    // MapLibre and pmtiles sit in a vendor chunk shared by both lazy map views (P3.5-W4-S5),
-    // so each map chunk is checked together with the chunks it imports (not the entry).
+    // Shared engine vendor chunks (three.module, MapLibre/pmtiles) sit outside the entry chunk
+    // and are imported by lazy feature chunks (station-explorer, rail-3d, AtlasMapView, FootprintMapView).
     const withImports = (code: string) =>
       code +
       [...code.matchAll(/from"\.\/([^"]+\.js)"/g)]
@@ -305,6 +302,11 @@ test.describe('production bundle', () => {
         .filter((file) => file !== '' && !file.startsWith('index-'))
         .map((file) => read(`assets/${file}`))
         .join('');
+    for (const prefix of ['station-explorer', 'rail-3d']) {
+      expect(THREE_MARKER.test(withImports(lazyChunk(prefix))), `${prefix} reaches three.js`).toBe(
+        true,
+      );
+    }
     for (const prefix of ['AtlasMapView', 'FootprintMapView']) {
       const map = withImports(lazyChunk(prefix));
       expect(MAPLIBRE_MARKER.test(map), `${prefix} reaches MapLibre`).toBe(true);
