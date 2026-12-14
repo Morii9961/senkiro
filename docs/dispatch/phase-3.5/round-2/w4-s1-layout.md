@@ -83,3 +83,9 @@ W4-S5 第三段合并后的门禁里，WebKit `exit-gate-3.spec.ts:92`（mobile 
 W4-S1 合入后的那一轮全量门禁碰巧通过，但重复跑失败率三到六成，判为 W4-S1 引入的回归。W4-S1 已经推送到集成线，所以向前修复，不回滚。
 
 执行者（同一 Opus 窗口）：在 `feat/p35v2-layout` 上先 `git merge origin/integration/phase-3.5`，找出 390×844 下 Atlas 入口切换窗格时反复触发 ResizeObserver 的根因并修好；不放宽断言，不忽略该 pageerror，不改超时。写区仍是本单 ownedPaths 与单测补充写区；要碰别的文件先问总控。验收：WebKit 上 `exit-gate-3.spec.ts:92` `--repeat-each=20` 全过，`exit-gate-3.spec.ts` 整个文件在四配置各跑一次，根目录 check、test、build 退出 0，四配置全量 E2E 一次；报告写明根因、改动和首跑 / 复跑。署名每笔只加 `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`。
+
+### R1 进展与足迹用例裁定（总控 2026-12-14）
+
+执行者查明根因：在足迹页点「纪念票收藏册」，走的是 W4-S5 足迹全屏自带的分区链接，没经过「Journey 内切换页签保留当前窗格」的规则，于是落回默认半屏。壳层在同一帧挂上地图和栏、卸下足迹地图，WebKit 报出 ResizeObserver 循环。修复 `5d88b24`：把规则提成 `keepJourneyPane()`，挂成根路由的 search middleware，未改 `FootprintAtlas.tsx`。修复后 WebKit `exit-gate-3.spec.ts:92` `--repeat-each=20` 全过。
+
+同一轮全量里 chromium `p35v2-layout.spec.ts:136`（足迹默认整页、也可切半屏）失败：W4-S5 足迹全屏是过渡设计，打开时整个视口归它，Journey 页签和窗格切换按钮会被盖住。执行者把这两处改动临时还原后跑 2 次，2 次都失败；但总控在 `8384902` 的全量门禁里这一项是通过的，所以判为结果不稳定的冲突。裁定：本单只改 `p35v2-layout.spec.ts` 里的足迹用例，按过渡设计断言整页，半屏宽栏改在纪念票页验证；“足迹可切半屏 / 全屏、足迹页可见 Journey 页签”转 W5。
