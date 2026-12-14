@@ -27,6 +27,8 @@ export interface LineSymbolProps {
   lang: Locale;
   size?: 'sm' | 'md';
   className?: string | undefined;
+  /** Line ID echoed as `data-line-id`, for hooks and tests. */
+  lineId?: string | undefined;
 }
 
 /**
@@ -43,6 +45,7 @@ export function LineSymbol({
   lang,
   size = 'md',
   className,
+  lineId,
 }: LineSymbolProps) {
   const strings = UI_KIT_STRINGS[lang].lineBadge;
   const code = prefix === null ? null : `${prefix}${number ?? ''}`;
@@ -63,6 +66,7 @@ export function LineSymbol({
       role="img"
       aria-label={ariaLabel}
       data-symbol-source={source}
+      data-line-id={lineId}
     >
       {symbol === null ? (
         <>
