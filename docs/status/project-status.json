@@ -711,6 +711,15 @@
       "refs": [
         "docs/dispatch/phase-3.5/round-2/w4-s1-layout.md"
       ]
+    },
+    {
+      "id": "p35_round2_w5_split",
+      "date": "2026-12-14",
+      "by": "morii",
+      "decision": "W5 立即开工并拆成四单：S1 记号接线（Opus）、S2 E2E 统一（Codex Sol）、S3 足迹窗格（W4-S1 原窗口）、S4 原话复核与三轮全绿（Opus）。每周额度剩 10% 时总控交接给其他 Agent。",
+      "refs": [
+        "docs/dispatch/phase-3.5/round-2/README.md"
+      ]
     }
   ],
   "phase_3_5": {
@@ -988,8 +997,8 @@
         "review": "2026-12-12 放行",
         "state_note": "已派，待开窗",
         "window_state": "in_progress",
-        "last_handback": "Opus 重做 ee69313 已合入（b8f7452）；WebKit exit-gate-3:92 ResizeObserver 回归经 A/B 归因本单",
-        "next_step": "R1：向前修复回归，WebKit 重复 20 次全过后回交",
+        "last_handback": "R1：根因已修（5d88b24，WebKit 20/20）；足迹用例按方案 1 调整中",
+        "next_step": "等 R1 READY；合入后续做 W5-S3",
         "head": "ee69313"
       },
       {
@@ -1072,6 +1081,58 @@
         "last_handback": "六系精模 0a9595c 合入（b229406）；GLB 合计 798,516 B",
         "next_step": "无；真机与冷加载计时转 W5",
         "head": "0a9595c"
+      },
+      {
+        "id": "P3.5-W5-S1",
+        "title": "线路记号与站号徽标接线",
+        "status": "released",
+        "executor": "Claude Opus 5.5",
+        "brief": "docs/dispatch/phase-3.5/round-2/w5-s1-symbols-wire.md",
+        "worktree": "E:/Workteree/SENKIRO/p35v2-symbols-wire",
+        "review": "2026-12-14 放行",
+        "state_note": "已派，窗口已开（Opus 已核）",
+        "window_state": "in_progress",
+        "last_handback": "开工 3df1e0c",
+        "next_step": "接进 Route、Journey、证据卡、车型详情；数据状态区署名"
+      },
+      {
+        "id": "P3.5-W5-S2",
+        "title": "E2E 统一与稳定性",
+        "status": "released",
+        "executor": "Codex Sol",
+        "brief": "docs/dispatch/phase-3.5/round-2/w5-s2-e2e-unify.md",
+        "worktree": "E:/Workteree/SENKIRO/p35v2-e2e-unify",
+        "review": "2026-12-14 放行",
+        "state_note": "已派，等 Morii 转贴启动词",
+        "window_state": "not_opened",
+        "last_handback": "—",
+        "next_step": "Morii 开 Codex Sol 窗口并贴启动词"
+      },
+      {
+        "id": "P3.5-W5-S3",
+        "title": "足迹接入半屏 / 全屏",
+        "status": "released",
+        "executor": "Claude Opus 5.5（W4-S1 原窗口）",
+        "brief": "docs/dispatch/phase-3.5/round-2/w5-s3-footprint-panes.md",
+        "worktree": "E:/Workteree/SENKIRO/p35v2-layout",
+        "review": "2026-12-14 放行",
+        "state_note": "等 W4-S1 R1 合入",
+        "window_state": "waiting",
+        "last_handback": "—",
+        "next_step": "W4-S1 R1 合入后原窗口续做"
+      },
+      {
+        "id": "P3.5-W5-S4",
+        "title": "原话复核与发布前验收",
+        "status": "released",
+        "executor": "Claude Opus 5.5",
+        "brief": "docs/dispatch/phase-3.5/round-2/w5-s4-exit.md",
+        "worktree": "E:/Workteree/SENKIRO/p35v2-exit",
+        "review": "2026-12-14 放行",
+        "state_note": "等 W5-S1～S3 合入",
+        "window_state": "waiting",
+        "last_handback": "—",
+        "next_step": "三单合入后总控建分支、发启动词"
       }
     ],
     "launch_prompts": "docs/dispatch/phase-3.5/round-2/启动词合集.md",
@@ -1086,6 +1147,6 @@
         "next_step": "无"
       }
     ],
-    "board_updated_at": "2026-12-14T09:00:00+08:00"
+    "board_updated_at": "2026-12-14T12:20:09+08:00"
   }
 }
