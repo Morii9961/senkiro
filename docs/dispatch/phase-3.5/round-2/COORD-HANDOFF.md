@@ -37,7 +37,7 @@
 | W4-S6 乘车券 | Opus | 已合入 `40f9e7d` + `0202ede` | — |
 | W4-S7 车型 | Codex Astra | 已合入 `b229406` | — |
 | W5-S1 记号接线 | Opus（`local_13ebfbc7…`） | 已合入 `3fcd223` + 录入补交 `bbb1ee5` | — |
-| W5-S2 E2E 统一 | Codex Sol | `a46a306` 修复了临时上下文释放，原序 70/71，未合入 | [Windows WebKit 隔离批复](w5-s2-e2e-unify.md#windows-webkit-隔离批复2026-12-16)已直发。先核对文件级隔离和 GPU 退出，再验收两轮四配置 |
+| W5-S2 E2E 统一 | Codex Sol | `f0006fe` 正式候选，未合入 | [隔离对照](w5-s2-e2e-unify.md#隔离对照和正式候选)原序 71/71，12 个 GPU 均正常退出。原窗口验证根门禁及两轮四配置 |
 | W5-S3 足迹窗格 | Opus（W4-S1 原窗口 `local_9d0e962c…`） | 已合入 `cee6b14` | 两份 spec 的其他配置等 W5-S2 |
 | W5-S4 原话复核 + 三轮全绿 | Opus | 等 W5-S2 合入（S1、S3 已合入） | 总控从当时集成线头建 `feat/p35v2-exit`，按 `w5-s4-exit.md` 写启动词（参照 `w5-s1-symbols-wire.md` 的格式），派单末尾「各单转入本单的小问题」一并交代 |
 | 3D 侧并行线 | Gemini | 在 `integration/phase-3.5-3d` 上自行调度、自己更新看板 | 最后由总控合入 `integration/phase-3.5`（见 §7） |

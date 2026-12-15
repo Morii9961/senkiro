@@ -828,6 +828,15 @@
       "refs": [
         "docs/dispatch/phase-3.5/round-2/w5-s2-e2e-unify.md"
       ]
+    },
+    {
+      "id": "p35_round2_w5s2_windows_spec_fixture",
+      "date": "2026-12-16",
+      "by": "P3.5-Coord",
+      "decision": "WebKit 隔离对照原序 71/71，12 个 GPU 均正常退出。为避免生成测试副本，批准在 Windows 上为四项目涉及的 12 份原 spec 使用共用 fixture。f0006fe 保留 298 项原序，等待正式验收。",
+      "refs": [
+        "docs/dispatch/phase-3.5/round-2/w5-s2-e2e-unify.md"
+      ]
     }
   ],
   "phase_3_5": {
@@ -1212,11 +1221,11 @@
         "brief": "docs/dispatch/phase-3.5/round-2/w5-s2-e2e-unify.md",
         "worktree": "E:/Workteree/SENKIRO/p35v2-e2e-unify",
         "review": "2026-12-14 放行",
-        "state_note": "临时上下文已修复，Windows WebKit 原序仍有 GPU 异常退出",
+        "state_note": "Windows 文件级进程隔离候选已提交，尚未合入",
         "window_state": "in_progress",
-        "last_handback": "a46a306 BLOCKED，车辆 5/5，WebKit 原序 70/71，第 57 条 Route 失败",
-        "next_step": "验证 Windows WebKit 按文件隔离进程，核对 GPU 退出和两轮四配置",
-        "head": "a46a306"
+        "last_handback": "f0006fe BLOCKED，隔离对照 71/71，12 个 GPU 均正常退出",
+        "next_step": "核验根门禁和两轮四配置，复核实际分组及 GPU 退出",
+        "head": "f0006fe"
       },
       {
         "id": "P3.5-W5-S3",
@@ -1258,6 +1267,6 @@
         "next_step": "无"
       }
     ],
-    "board_updated_at": "2026-12-16T07:39:09+08:00"
+    "board_updated_at": "2026-12-16T07:54:09+08:00"
   }
 }
