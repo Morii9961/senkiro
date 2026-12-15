@@ -355,3 +355,19 @@ Playwright 文本只记录到第 9 条通过。会话运行期间中断，之后
 
 - `%TEMP%\senkiro-w5-s2-gpu-exit-sixth-run-commands.log`、同轮 `-full.log`、`-full-range.jsonl`、`-full-gpu-exit.jsonl`。原始协议 `-full-protocol-<PID>.log` 仅本机留存。
 - 本轮没有生成最终 JSON 或失败 trace。`%TEMP%\senkiro-w5-s2-gpu-exit-sixth-run-full-interruption-cleanup.log` 记录五处文件恢复、diff 退出 0 和净版索引 SHA-256。较早失败 trace 保留在原路径，见第 8 节。
+
+## 11. 第七次批复执行记录（2026-12-15）
+
+从干净的 `2f93bb7419770447b15df7fda57da7b3fd569565` 续做，状态维持 `BLOCKED`。先执行第七次批复规定的无浏览器后台预演。预演未能验证预期退出码和样本清理，因此本轮没有启动 WebKit。
+
+| 阶段 | 操作 | 可核对的结果 |
+| --- | --- | --- |
+| 无浏览器预演启动 | PowerShell `w5-s2-seventh-launch.ps1 -Mode Preflight` 使用 `Start-Process -WindowStyle Hidden` | 启动命令于北京时间 16:14:10.864 写入进程标识并退出 `0`。后台运行器 PID 27620 随后独立记录了开始、错误和结束 |
+| 核验启动已返回 | 独立 PowerShell 调用检查后台 PID 及其创建时间 | 核验退出 `1`。JSON 时间已转换成日期对象，校验将 UTC 时间字符串与该对象直接比较，误报进程身份不符。改用 UTC 时间刻度后，检查时该 PID 已自行结束，核验同样退出 `1` |
+| 后台结果 | `runner-result.json`，北京时间 16:14:42.668 | 运行器落盘 `runnerExit=1`，原因是 30 秒内未收到核验放行标记。短任务未启动，`payloadExit` 与清理结果均为空。所需的已知退出码 `23` 和临时样本清理未验证 |
+| 修正后的复验申请 | 准备使用 UTC 时间刻度核对和独立前缀，再执行无浏览器预演 | 自动审批拒绝启动，理由是前次预演失败后重复复验超出第七次补跑授权。这次调用没有创建进程或证据目录 |
+| 净版核对 | 对五处授权观测文件执行 `git diff --exit-code 2f93bb7419770447b15df7fda57da7b3fd569565 -- <五个文件>` | 退出 `0`。工作树干净，`dist/index.html` 的 SHA-256 匹配既有净版 |
+
+证据目录为 `%TEMP%\senkiro-w5-s2-seventh-preflight`，保留 `launcher.json`、`runner-events.jsonl`、`runner-result.json` 和启动标准输出、错误日志。后台进程已结束，端口 27678 无监听。此次预演未修改五处观测文件，旧证据均保留。没有第 51–60 条覆盖或新的 GPU 退出状态，不能判断故障是否复现。正式验收未启动。
+
+如需继续，最小待批项是一次修正后的无浏览器预演。只有启动命令退出后仍能核对实际退出码 `23`、日志及样本清理，才具备补跑 WebKit 的前提。
