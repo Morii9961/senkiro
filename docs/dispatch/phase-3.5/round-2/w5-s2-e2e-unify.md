@@ -119,3 +119,24 @@ P3.5-W5-S2，Codex Sol 原窗口在 E:\Workteree\SENKIRO\p35v2-e2e-unify，feat/
 ```text
 P3.5-W5-S2，Codex Sol 原窗口在 E:\Workteree\SENKIRO\p35v2-e2e-unify、feat/p35v2-e2e-unify，从干净 HEAD cabe3d1431e42e6616655a2b52180169354b34e5 续做。先读 E:\SENKIRO\worktrees\integration-phase-3.5\docs\dispatch\phase-3.5\round-2\w5-s2-e2e-unify.md 末尾「第四次回交与 WebKit 诊断批复」。不移植 B，保留原预览命令。按四条批复同步核对协议事件与页面响应，按证据决定是否做初始样式单变量对照。诊断不得入库。新提交正文后空一行，只加 Co-authored-by: Codex <267193182+codex@users.noreply.github.com>，逐笔核对 trailers。经 Morii 转贴状态、完整 HEAD、报告与证据，不合并、不推送。
 ```
+
+## 第五次回交与跨用例诊断批复（总控 2026-12-15）
+
+`d5859bed69dfb7e04a305fa8dfd771dbb97a998f` 仅追加报告，署名 Codex，工作树干净。总控核对四份 JSON、失败 trace 和部分协议记录。同步观测、净版、样式 A、样式 B 均退出 1，各 70/71，分别在第 56、57、60、56 条失败。A 另有一次 ESM 启动失败，未收集用例。维持 BLOCKED，未合入，正式两轮未开始。
+
+四轮均在 worker 0 失败，此前通过的测试耗时合计约 434–464 秒，失败后切到 worker 1。四份失败 trace 的末两路初始 PMTiles 请求均缺响应记录。A 的车辆详情也复现，B 在跳过首次重复样式调用后仍复现。结束首次样式实验，不改应用、依赖或瓦片服务逻辑。
+
+同步轮及样式 B 轮在故障首个 Range 前，协议各有 56 条 createContext、55 条 deleteContext 命令和 112 次 targetCreated、111 次 targetDestroyed 事件。A 轮对应为 60/59 和 120/119。未见大量未配对的创建记录，不能由此断言底层资源已释放，也不能由换 worker 后通过断定进程泄漏。
+
+### 原窗口续做范围
+
+1. **批准 Route 观测，并覆盖相邻故障。** 本单临时写区为 `apps/web/tests/e2e/p35v2-{layout,route,symbols-wire}.spec.ts` 与 `apps/web/vite.config.ts`，限第 51–60 条对应场景和被动服务端日志。可在已有写区 `apps/web/tests/e2e/console-errors.ts` 共用观测函数，不改错误收集或过滤。按标题和文档标识挂载，跨导航重新识别。同步记录页面计时、动画帧、独立页面求值、测试端计时、地图事件和请求状态，对齐同轮 WebKit 协议与 Vite 时序。避免积压求值，清理监听。原始协议仅本机保留。
+2. **两组对照。** 同一净版产物、相同观测和预览参数，PowerShell 独立端口。先跑 WebKit 71 项原序，保留失败 trace。另起独立 WebKit 进程，按原相对顺序单独运行对应第 51–60 条。核对两组标题、worker、浏览器 PID 和序号。短序列仅作对照，不能计入验收或拼接全量。不得在完整序列里主动回收浏览器、拆 worker、改序、跳过、延时、放宽超时或断言。
+3. **区分页面响应与协议交付。** 页面心跳若只通过目标协议回传，缺记录不能证明页面停止。留意迟到事件、页面本地累计计数、目标销毁或崩溃。可低频只读采样本次 WebKit 进程树的 CPU 时间、私有内存、句柄和子进程数量，与测试端时钟对齐，不采集其他窗口。缺乏独立证据时写明仍无法区分的环节。
+4. **按证据收尾。** 保留首跑、复跑与失败证据。若仍阻塞，回交最小修复方案或下一项能区分假设的实验及判据。撤除本次诊断，核对相对起点零差异。正式修复超原写区另报。净版原序通过且无待修问题时，可按原门禁继续根检查和两轮四配置全量，先核实 Turbo 缓存隔离。诊断均不计入验收，勿动 main。
+
+### 原窗口转贴词（第五次）
+
+```text
+P3.5-W5-S2，Codex Sol 原窗口在 E:\Workteree\SENKIRO\p35v2-e2e-unify、feat/p35v2-e2e-unify，从干净 HEAD d5859bed69dfb7e04a305fa8dfd771dbb97a998f 续做。先读 E:\SENKIRO\worktrees\integration-phase-3.5\docs\dispatch\phase-3.5\round-2\w5-s2-e2e-unify.md 末尾「第五次回交与跨用例诊断批复」。批准 Route 与相邻第 51–60 条同步观测，完整原序和新进程短序列分开对照。结束首次 setStyle 实验，不改应用或依赖。严格按四条批复执行，诊断不得入库。每笔新提交正文后空一行，只加 Co-authored-by: Codex <267193182+codex@users.noreply.github.com>，逐笔核对 trailers。经 Morii 转贴状态、完整 HEAD、报告与证据，不合并、不推送。
+```
