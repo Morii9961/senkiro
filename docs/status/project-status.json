@@ -810,6 +810,15 @@
       "refs": [
         "docs/dispatch/phase-3.5/round-2/w5-s2-e2e-unify.md"
       ]
+    },
+    {
+      "id": "p35_round2_w5s2_webgl_repair",
+      "date": "2026-12-15",
+      "by": "P3.5-Coord",
+      "decision": "按 Morii 指示，S2 原窗口继续修复 WebKit 稳定性。批准图库独立对照、WebGL 生命周期最小修复及回归，保留原有断言、超时、顺序与四配置门禁。",
+      "refs": [
+        "docs/dispatch/phase-3.5/round-2/w5-s2-e2e-unify.md"
+      ]
     }
   ],
   "phase_3_5": {
@@ -1194,10 +1203,10 @@
         "brief": "docs/dispatch/phase-3.5/round-2/w5-s2-e2e-unify.md",
         "worktree": "E:/Workteree/SENKIRO/p35v2-e2e-unify",
         "review": "2026-12-14 放行",
-        "state_note": "修正预演通过，已使用唯一补跑。GPU 异常退出，未合入",
-        "window_state": "waiting",
+        "state_note": "已直发修复批复，原窗口续做，尚未通过验收",
+        "window_state": "in_progress",
         "last_handback": "5ed3a0f BLOCKED，WebKit 70/71，第 67 条车辆图库失败，GPU 退出 0xC0000005",
-        "next_step": "待裁定车辆图库独立对照，正式两轮四配置尚未启动",
+        "next_step": "对照图库独立运行，修复 WebGL 资源管理并验证原序和两轮四配置",
         "head": "5ed3a0f"
       },
       {
@@ -1240,6 +1249,6 @@
         "next_step": "无"
       }
     ],
-    "board_updated_at": "2026-12-15T17:58:45+08:00"
+    "board_updated_at": "2026-12-15T21:14:21+08:00"
   }
 }

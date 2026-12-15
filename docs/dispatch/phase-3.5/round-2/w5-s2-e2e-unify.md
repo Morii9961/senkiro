@@ -199,3 +199,15 @@ P3.5-W5-S2，Codex Sol 原窗口从 E:\Workteree\SENKIRO\p35v2-e2e-unify、feat/
 - 总控只读核对事发前 20 秒至后 4 分钟的 Windows Application Error、Windows Error Reporting 及可用的 WER 存档与队列，未找到匹配 WebKitGPUProcess 的记录。现有证据无法确认故障模块、异常偏移或调用栈。未读取转储或改变系统配置。
 
 本轮不追加运行，不放宽精模和控制台断言。下一项建议在新进程中单独对照第 67 条并记录 GPU 生命周期，区分车辆连续切换触发与长序列累积影响。该实验尚未授权。正式两轮四配置和本轮根检查均未启动，W5-S4 继续等待。
+
+## 第九次批复（2026-12-15）
+
+Morii 要求继续修复。由原窗口在本单工作树实施。此前一次性预演和补跑已结案，本次批准修复所需的独立对照、回归和原门禁。保持测试覆盖，不能把 GPU 进程异常退出当作通过。写区按下列批复，其中 rolling-stock 的两个文件为 `packages/rolling-stock/src/scene/RollingStockSceneController.ts` 和 `packages/rolling-stock/src/ui/RollingStockStage.tsx`。
+
+```text
+P3.5-W5-S2 第九次批复。Morii 已指示“继续，赶快把这个问题修复了”。Codex Sol 原窗口立即进入修复和验证，不停在只提交诊断报告。E:\Workteree\SENKIRO\p35v2-e2e-unify，feat/p35v2-e2e-unify，核对干净 HEAD 5ed3a0ffdc1d8089d80d2a820d34af32028895a8。旧的一次性补跑已结束，此为新的修复任务，批准必要的针对性验证、WebKit 原序和正式验收。总控已核查对应 Application Error/WER，无匹配故障模块，无需重查。
+1. 优先在净版独立新进程跑 WebKit p35v2-vehicles.spec.ts:39 原图库（第 67 条），同时利用上次长序列失败和早期短/长通过样本。根因优先查整个长序列共用的 WebGL 生命周期。总控发现 apps/web/src/features/atlas/AtlasMapLayer.tsx 的 hasWebGL 每次挂载创建真实临时上下文后未明确释放，MapLibre 随后再创建一个。验证这个可修的资源管理问题。还要留意文档关闭时清理、车型 dispose 与连续切换。不把未证实的推断当作根因。
+2. 在原写区基础上批准有证据支持的最小正式修复及回归测试：apps/web/src/features/atlas/{AtlasMapLayer,AtlasMapView}.tsx，apps/web/tests/mvpr-map/atlas-camera.test.tsx 或新建 apps/web/tests/p35v2-webgl-lifecycle.test.tsx，packages/rolling-stock/src/scene/RollingStockSceneController.ts、src/ui/RollingStockStage.tsx 和该包对应 tests，apps/web/tests/e2e/p35v2-vehicles.spec.ts 仅补强覆盖。不要同时盲改多处。若选择释放临时 WebGL 探测上下文，保持不支持扩展、无 WebGL 和 SSR 路径，严禁释放活跃地图上下文。只针对已核实的行为。保留现有软件/无 WebGL 回退和精模、渲染、错误断言。
+3. 针对性回归、重建生产版、原序 WebKit 71 项，保留只读 GPU 退出观测，防止绿灯隐藏异常退出。若实证仅 Windows WebKit 跨测试进程累积且应用最小修复未解决，允许诊断比较官方支持的 Windows WebKit 测试进程隔离，保持同一项目、全部原用例原序、等价配置、原超时断言及 GPU，不得为过关定点重启或重试。正式改变测试隔离策略前把对照、影响与具体方案直接报总控，其他写区和依赖同样先报。不得跳过、屏蔽错误、强制降级或拆分拼接全量。
+4. 修复通过后直接跑原定根检查、测试、构建、四配置全量两轮，先把 Turbo 缓存明确隔离至本单并核对；若共享缓存有风险，直接在任务树用版本支持的显式独立 cache-dir 完成等价命令并记录。不动 main、不更改系统或第三方依赖。修复点提交后先直接发阶段进展给总控，随后继续验证，别等批复。首跑和复跑分记，完成后提交更新报告并直接回交。每笔新提交正文后空一行，只加 Co-authored-by: Codex <267193182+codex@users.noreply.github.com>，核对 trailers。不合并、不推送。
+```
