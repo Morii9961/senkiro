@@ -1,6 +1,6 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
-import { expect, type Page, test } from '@playwright/test';
+import { expect, type Page } from '@playwright/test';
 import { TICKET_FACE_STYLE_IDS } from '@senkiro/contracts';
 import type { JourneyBackup } from '@senkiro/local-db';
 import {
@@ -16,6 +16,9 @@ import {
   watchErrors,
   watermark,
 } from './exit-gate-3-cases.ts';
+import { testForSpecFile } from './windows-spec-isolation.ts';
+
+const test = testForSpecFile(import.meta.url);
 
 /**
  * P3.5-W4-S6 · Operator-modelled ticket faces in the formal Ticket Museum.

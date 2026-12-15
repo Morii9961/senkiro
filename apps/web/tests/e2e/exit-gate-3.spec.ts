@@ -1,6 +1,6 @@
 import { resolve } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
-import { expect, test } from '@playwright/test';
+import { expect } from '@playwright/test';
 import { COMMEMORATIVE_TEMPLATE_IDS } from '@senkiro/contracts';
 import type { JourneyBackup } from '@senkiro/local-db';
 import { VEHICLES_MESSAGES } from '../../src/features/vehicles/vehicles-messages.ts';
@@ -39,6 +39,9 @@ import {
   watchErrors,
   watermark,
 } from './exit-gate-3-cases.ts';
+import { testForSpecFile } from './windows-spec-isolation.ts';
+
+const test = testForSpecFile(import.meta.url);
 
 test('formal single-leg quote → confirmation → footprint → Ticket Museum on desktop @cross @render', async ({
   page,

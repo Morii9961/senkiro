@@ -8,9 +8,12 @@
  * the other full panes are pages. The choice lives in the URL (`pane`), so Back and Forward
  * restore it, and a switch keeps what the user typed or picked and the Atlas camera.
  */
-import { expect, type Locator, type Page, test } from '@playwright/test';
+import { expect, type Locator, type Page } from '@playwright/test';
 import type { Map as MaplibreMap } from 'maplibre-gl';
 import { collectPageErrors } from './console-errors.ts';
+import { testForSpecFile } from './windows-spec-isolation.ts';
+
+const test = testForSpecFile(import.meta.url);
 
 const DESKTOP = { width: 1440, height: 900 };
 const PHONE = { width: 390, height: 844 };

@@ -1,4 +1,7 @@
-import { expect, test } from '@playwright/test';
+import { expect } from '@playwright/test';
+import { testForSpecFile } from './windows-spec-isolation.ts';
+
+const test = testForSpecFile(import.meta.url);
 
 for (const input of ['pointer', 'keyboard'] as const) {
   test(`opening Route by ${input} moves focus into the drawer @cross`, async ({ page }) => {

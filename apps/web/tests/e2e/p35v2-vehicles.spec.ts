@@ -1,6 +1,9 @@
 import { readFileSync } from 'node:fs';
-import { expect, type Page, test } from '@playwright/test';
+import { expect, type Page } from '@playwright/test';
 import { FEATURED_VEHICLE_SERIES_IDS } from '@senkiro/rolling-stock/catalog';
+import { testForSpecFile } from './windows-spec-isolation.ts';
+
+const test = testForSpecFile(import.meta.url);
 
 const gallery = '/?module=journey&view=vehicles';
 const keihan = 'sk:vehicle:jp:keihan-8000';

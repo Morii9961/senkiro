@@ -12,10 +12,13 @@
  *   JR Kyoto Line as its Commons mark; the radio keeps the line text as its name.
  * - Atlas data status: one credit per CC BY / BY-SA file, linked to its Commons page.
  */
-import { expect, type Locator, type Page, test } from '@playwright/test';
+import { expect, type Locator, type Page } from '@playwright/test';
 import { collectPageErrors } from './console-errors.ts';
 import { openDetail, planRoute, routeCards, shinkansen, station } from './exit-gate-2-cases.ts';
 import { entry, openEntry, pickEntry, selectEntryCandidate } from './exit-gate-3-cases.ts';
+import { testForSpecFile } from './windows-spec-isolation.ts';
+
+const test = testForSpecFile(import.meta.url);
 
 const KINTETSU_NAMBA = station('kintetsu-osaka-namba');
 const KINTETSU_NARA = station('kintetsu-kintetsu-nara');

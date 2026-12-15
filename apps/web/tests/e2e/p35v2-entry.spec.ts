@@ -1,5 +1,5 @@
 import { join } from 'node:path';
-import { expect, test } from '@playwright/test';
+import { expect } from '@playwright/test';
 import { kansaiTrackGraph } from '@senkiro/data-kansai';
 import type { Map as MaplibreMap } from 'maplibre-gl';
 import {
@@ -9,6 +9,9 @@ import {
   selectEntryCandidate,
   watchErrors,
 } from './exit-gate-3-cases.ts';
+import { testForSpecFile } from './windows-spec-isolation.ts';
+
+const test = testForSpecFile(import.meta.url);
 
 const kyoto = 'sk:station:kansai:jr-west-kyoto';
 const osaka = 'sk:station:kansai:jr-west-osaka';

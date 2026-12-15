@@ -9,9 +9,12 @@
  * `__SENKIRO_ATLAS_DEBUG__` flag before load, so geography is projected to pixels at run
  * time instead of hard-coding coordinates.
  */
-import { expect, type Locator, type Page, type TestInfo, test } from '@playwright/test';
+import { expect, type Locator, type Page, type TestInfo } from '@playwright/test';
 import type { Map as MaplibreMap } from 'maplibre-gl';
 import { collectPageErrors } from './console-errors.ts';
+import { testForSpecFile } from './windows-spec-isolation.ts';
+
+const test = testForSpecFile(import.meta.url);
 
 interface Collected {
   errors: string[];

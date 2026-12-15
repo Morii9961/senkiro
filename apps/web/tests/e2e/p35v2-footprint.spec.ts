@@ -7,9 +7,12 @@
  * Rides are seeded through the opt-in `__SENKIRO_FOOTPRINT_SEED__` seam, which confirms
  * them with the same `JourneyAccess.confirmRides` the composer uses (no composer screens).
  */
-import { expect, type Page, test } from '@playwright/test';
+import { expect, type Page } from '@playwright/test';
 import { getJapanPrefecture } from '@senkiro/data-japan';
 import { footprintJumpBounds } from '../../src/features/atlas/journey/footprint-scopes.ts';
+import { testForSpecFile } from './windows-spec-isolation.ts';
+
+const test = testForSpecFile(import.meta.url);
 
 const RIDES = [
   { lineId: 'sk:line:kansai:osaka-metro-midosuji', from: 0, count: 6, travelDate: '2026-11-02' },

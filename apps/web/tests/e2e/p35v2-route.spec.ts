@@ -1,5 +1,5 @@
 import { resolve } from 'node:path';
-import { expect, type Page, test } from '@playwright/test';
+import { expect, type Page } from '@playwright/test';
 import {
   copy,
   fareTotals,
@@ -12,6 +12,9 @@ import {
   search,
   station,
 } from './exit-gate-2-cases.ts';
+import { testForSpecFile } from './windows-spec-isolation.ts';
+
+const test = testForSpecFile(import.meta.url);
 
 const hankyuFrom = station('hankyu-osaka-umeda');
 const hankyuTo = station('hankyu-kyoto-kawaramachi');

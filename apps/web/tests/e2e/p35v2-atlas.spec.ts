@@ -9,9 +9,12 @@
  * - A station without a verified number shows no badge, and lines without an official file
  *   fall back without a "?" placeholder.
  */
-import { expect, type Page, test } from '@playwright/test';
+import { expect, type Page } from '@playwright/test';
 import type { Map as MaplibreMap } from 'maplibre-gl';
 import { collectPageErrors } from './console-errors.ts';
+import { testForSpecFile } from './windows-spec-isolation.ts';
+
+const test = testForSpecFile(import.meta.url);
 
 const KINTETSU_D = 'sk-sym:kintetsu/icon_line_d.svg';
 /** Tsuruhashi, on the Kintetsu Osaka Line east of Osaka-Uehommachi. */
