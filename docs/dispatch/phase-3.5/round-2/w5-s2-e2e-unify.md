@@ -140,3 +140,22 @@ P3.5-W5-S2，Codex Sol 原窗口在 E:\Workteree\SENKIRO\p35v2-e2e-unify、feat/
 ```text
 P3.5-W5-S2，Codex Sol 原窗口在 E:\Workteree\SENKIRO\p35v2-e2e-unify、feat/p35v2-e2e-unify，从干净 HEAD d5859bed69dfb7e04a305fa8dfd771dbb97a998f 续做。先读 E:\SENKIRO\worktrees\integration-phase-3.5\docs\dispatch\phase-3.5\round-2\w5-s2-e2e-unify.md 末尾「第五次回交与跨用例诊断批复」。批准 Route 与相邻第 51–60 条同步观测，完整原序和新进程短序列分开对照。结束首次 setStyle 实验，不改应用或依赖。严格按四条批复执行，诊断不得入库。每笔新提交正文后空一行，只加 Co-authored-by: Codex <267193182+codex@users.noreply.github.com>，逐笔核对 trailers。经 Morii 转贴状态、完整 HEAD、报告与证据，不合并、不推送。
 ```
+
+## 第六次批复与 GPU 进程退出取证（2026-12-15）
+
+第五次诊断回交 `db27265d42d2cd18100efd93285ce09880575f7d`，仅更新报告 §9，署名 Codex，工作树干净。维持 BLOCKED。WebKit 原序 71/71、独立短序列 10/10，均退出 0，两轮四配置正式验收仍未开始。
+
+总控核对两组摘要和进程采样。完整轮旧 `/fares` 的可见文档记录了上下文丢失与恢复，帧回调间隔 15.039 秒，丢失后的七次独立页面求值均有回复。新 GPU PID 31988 创建时间距页面记录丢失约 15 ms。旧 PID 35400 的退出时刻、状态均未知，末次私有内存 1564 MiB 不能证明泄漏。短序列未见替换。此次完整轮未发出初始 Range，不能与历史上两路请求已到达且 Runtime 同时沉默的故障合并归因。
+
+### 取证范围与判断条件
+
+1. 批准一次 WebKit 71 项原序诊断。沿用第五次批复的五处临时观测范围、同一净版产物、PowerShell 独立端口，不再重复短序列。只在本机临时目录记录证据，不新增仓库写区。不得改变应用、服务行为、依赖、用例顺序、断言、超时、重试或进程生命周期。
+2. 只跟踪由本次 Playwright 启动且经父子关系、进程名、PID 和创建时间确认的 `WebKitGPUProcess`。允许持有仅供查询和等待退出的句柄，独立记录创建、实际退出时间、原始退出状态及替代进程的创建时间。区分退出时间与观察者获知时间，记录采样误差、浏览器或 worker 关闭时间。不能核实身份就不采集，结束即释放句柄。不得读取进程内存、附加调试器、提权或干预进程。
+3. 与同轮文档、WebGL 丢失和恢复、帧回调、页面计时、Runtime、Range 事件对齐。若浏览器仍在运行且 GPU 异常退出紧邻丢失或停顿，优先查退出与恢复链。正常退出或仅见 PID 更换不足以认定崩溃。若同一 GPU 进程在历史型 Runtime 和两路 Range 同时沉默期间持续存活，则该样本无需 GPU 重启即可发生，转查 WebContent 与目标协议交付。两种现象分列，避免由时间邻接推断因果。
+4. 本轮结束即撤除临时观测并核对零差异。报告补充命令、退出码、时间线和可验证的最小后续方案。未复现、退出码缺失或权限不足时如实回报，不为取得特定结果反复运行。诊断不计正式验收。若无待修问题可继续原定净版门禁，先核实 Turbo 缓存隔离。不得触碰 main。
+
+### 原窗口续做词（第六次）
+
+```text
+P3.5-W5-S2，Codex Sol 原窗口从 E:\Workteree\SENKIRO\p35v2-e2e-unify、feat/p35v2-e2e-unify、干净 HEAD db27265d42d2cd18100efd93285ce09880575f7d 续做。先读 E:\SENKIRO\worktrees\integration-phase-3.5\docs\dispatch\phase-3.5\round-2\w5-s2-e2e-unify.md 末尾「第六次批复与 GPU 进程退出取证」。批准一次原序 WebKit 只读退出取证，沿用第五次临时写区，不增加仓库写区。仅跟踪本次测试树内核实身份的 WebKitGPUProcess，按批复区分异常退出、正常退出、持续存活和证据不足。撤除观测，补交时序、退出状态、完整 HEAD 与报告。诊断不计正式验收，不改应用、依赖、门禁或系统配置，不合并、不推送。每笔新提交正文后空一行，只加 Co-authored-by: Codex <267193182+codex@users.noreply.github.com>，逐笔核对 trailers。
+```

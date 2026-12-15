@@ -765,6 +765,15 @@
       "refs": [
         "docs/dispatch/phase-3.5/round-2/w5-s2-e2e-unify.md"
       ]
+    },
+    {
+      "id": "p35_round2_w5s2_gpu_exit",
+      "date": "2026-12-15",
+      "by": "P3.5-Coord",
+      "decision": "W5-S2 db27265 仍阻塞。批准一次原序诊断，只读记录本次 WebKit GPU 子进程退出时间、状态和替代进程创建时间。与页面和网络事件对齐，不扩仓库写区。",
+      "refs": [
+        "docs/dispatch/phase-3.5/round-2/w5-s2-e2e-unify.md"
+      ]
     }
   ],
   "phase_3_5": {
@@ -1149,11 +1158,11 @@
         "brief": "docs/dispatch/phase-3.5/round-2/w5-s2-e2e-unify.md",
         "worktree": "E:/Workteree/SENKIRO/p35v2-e2e-unify",
         "review": "2026-12-14 放行",
-        "state_note": "总控已批复跨用例观测与独立新进程对照，待 Morii 转贴",
+        "state_note": "总控已批复一次 GPU 子进程只读退出取证，待原窗口回交",
         "window_state": "waiting",
-        "last_handback": "d5859be BLOCKED，四轮 WebKit 各 70/71，第 56、57、60、56 条失败",
-        "next_step": "第 51–60 条同步观测，对照新进程短序列。正式两轮四配置待跑",
-        "head": "d5859be"
+        "last_handback": "db27265 BLOCKED，诊断 71/71 和 10/10，完整轮第 56 条上下文丢失，帧间隔 15.039 秒",
+        "next_step": "对齐 GPU 子进程退出、绘制和网络事件，正式两轮四配置待跑",
+        "head": "db27265"
       },
       {
         "id": "P3.5-W5-S3",
@@ -1195,6 +1204,6 @@
         "next_step": "无"
       }
     ],
-    "board_updated_at": "2026-12-15T13:36:31+08:00"
+    "board_updated_at": "2026-12-15T14:12:01+08:00"
   }
 }
