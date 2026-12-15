@@ -171,6 +171,7 @@ vi.mock('pmtiles', () => ({
   },
 }));
 
+import { hasWebGL } from '../../src/features/atlas/AtlasMapLayer.tsx';
 import AtlasMapView from '../../src/features/atlas/AtlasMapView.tsx';
 import { buildAtlasIndex } from '../../src/features/atlas/atlas-index.ts';
 import { useAtlasUi } from '../../src/features/atlas/atlas-store.ts';
@@ -195,6 +196,43 @@ beforeEach(() => {
 afterEach(() => {
   vi.unstubAllGlobals();
   vi.restoreAllMocks();
+});
+
+describe('WebGL capability probe', () => {
+  it.each(['webgl2', 'webgl'] as const)('releases the temporary %s context', (version) => {
+    vi.stubGlobal('WebGL2RenderingContext', FakeWebGL2RenderingContext);
+    const loseContext = vi.fn();
+    const getExtension = vi.fn(() => ({ loseContext }));
+    const context = { getExtension } as unknown as WebGLRenderingContext;
+    const getContext = vi
+      .spyOn(HTMLCanvasElement.prototype, 'getContext')
+      .mockImplementation((id) => (id === version ? context : null));
+
+    expect(hasWebGL()).toBe(true);
+    expect(getContext.mock.calls.map(([id]) => id)).toEqual(
+      version === 'webgl2' ? ['webgl2'] : ['webgl2', 'webgl'],
+    );
+    expect(getContext.mock.contexts[0]).toBeInstanceOf(HTMLCanvasElement);
+    expect((getContext.mock.contexts[0] as HTMLCanvasElement).isConnected).toBe(false);
+    expect(getExtension).toHaveBeenCalledExactlyOnceWith('WEBGL_lose_context');
+    expect(loseContext).toHaveBeenCalledTimes(1);
+  });
+
+  it('keeps WebGL available without the context loss extension', () => {
+    vi.stubGlobal('WebGL2RenderingContext', FakeWebGL2RenderingContext);
+    const context = { getExtension: vi.fn(() => null) } as unknown as WebGL2RenderingContext;
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(context);
+
+    expect(hasWebGL()).toBe(true);
+  });
+
+  it('reports no WebGL when neither context can be created', () => {
+    vi.stubGlobal('WebGL2RenderingContext', FakeWebGL2RenderingContext);
+    const getContext = vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null);
+
+    expect(hasWebGL()).toBe(false);
+    expect(getContext.mock.calls.map(([id]) => id)).toEqual(['webgl2', 'webgl']);
+  });
 });
 
 describe('AtlasMapView camera props', () => {
@@ -629,7 +667,7 @@ describe('atlas-store and AtlasMapLayer memory camera', () => {
 
   it('restores saved camera when AtlasMapLayer unmounts and remounts', async () => {
     vi.stubGlobal('WebGL2RenderingContext', FakeWebGL2RenderingContext);
-    const getContextSpy = vi.fn(() => ({}) as WebGL2RenderingContext);
+    const getContextSpy = vi.fn(() => ({ getExtension: () => null }));
     const origCreateElement = document.createElement.bind(document);
     vi.spyOn(document, 'createElement').mockImplementation((tagName: string) => {
       const el = origCreateElement(tagName);
@@ -682,7 +720,7 @@ describe('atlas-store and AtlasMapLayer memory camera', () => {
 
   it('centers on the returning station when history goes back to a different Atlas URL after Route', async () => {
     vi.stubGlobal('WebGL2RenderingContext', FakeWebGL2RenderingContext);
-    const getContextSpy = vi.fn(() => ({}) as WebGL2RenderingContext);
+    const getContextSpy = vi.fn(() => ({ getExtension: () => null }));
     const origCreateElement = document.createElement.bind(document);
     vi.spyOn(document, 'createElement').mockImplementation((tagName: string) => {
       const el = origCreateElement(tagName);
