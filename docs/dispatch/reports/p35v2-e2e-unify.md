@@ -326,3 +326,32 @@ B 臂第 56 条旧 `/fares` 再次在普通运价可见性断言失败。发生�
 
 - 两组命令及退出码为 `%TEMP%\senkiro-w5-s2-cross-sequence-commands.log`。完整轮、短对照分别使用同前缀 `-full`、`-short`，其 `-list.json`、`.log`、`.json`、`-processes.jsonl`、`-range.jsonl` 各自保留。原始 WebKit 协议 `-protocol-<PID>.log` 仅在本机保留。
 - 两组均退出 0，所以没有新失败 trace。第 56 条的新异常见完整轮 `.log` 中 `"position":56`、原协议 worker 15004、`-processes.jsonl` 和 `-full-analysis.json`。短对照摘要在 `-short-analysis.json`。第四次净版第 57 条失败和 B 臂第 56 条失败 trace 保留于原目录，见上一节。
+
+## 10. 第六次批复执行记录（2026-12-15）
+
+从干净的 `db27265d42d2cd18100efd93285ce09880575f7d` 续做。执行窗口标识为 `gpt-6.2-sol`（Codex Sol）。沿用第五次临时观测、原 `vite preview` 和已有净版产物。只由 Playwright 本身管理 worker 与浏览器。本轮计划只跑一次 WebKit 原序，失败保留 trace。
+
+| 阶段 | PowerShell 命令或核对 | 退出码及结果 |
+| --- | --- | --- |
+| 首次启动 | `PW --project=webkit --list --reporter=json`；启动只读采样器 | 清单 `0`，71 项。启动脚本 `1`，后台 job 未收到原生绑定源码路径，Playwright 原序未运行。恢复五文件的 diff `0`，净版索引校验一致 |
+| 修正启动后的原序诊断 | 传入采样器源码的绝对路径，清单再次核验；`$env:SENKIRO_E2E_PORT='27677'`，`PW --project=webkit --trace=retain-on-failure '--reporter=list,json' "--output=$testOutput"` | 清单 `0`。实际单次运行已启动，日志可核对 9 项通过，随后中断。Playwright 最终退出码不可得 |
+| 撤除探针 | 对五处授权临时文件执行 `git diff --exit-code db27265d42d2cd18100efd93285ce09880575f7d -- <五个文件>`，核对 dist 索引 SHA-256 | 探针比对后恢复，diff `0`，索引 SHA-256 与净版一致 |
+
+`PW` 为 `pnpm --filter @senkiro/web exec playwright test`。旧启动证据保留在 `%TEMP%\senkiro-w5-s2-gpu-exit-sixth-full-sampler.log` 与同前缀命令日志。运行证据使用独立前缀 `%TEMP%\senkiro-w5-s2-gpu-exit-sixth-run-full`。
+
+### 退出记录及页面时序
+
+进程身份由本轮 `pw:browser` 的启动 PID、Node worker 父进程、浏览器创建时间与 GPU 的父 PID、进程名、PID 和创建时间交叉核验。只以 `PROCESS_QUERY_LIMITED_INFORMATION | SYNCHRONIZE` 持有 GPU 句柄。句柄进入退出状态后分别读取 Windows `GetProcessTimes` 的退出时间与 `GetExitCodeProcess` 的原始状态值。另记采样器观察时间、末次确认存活时间及 Playwright 开始关闭浏览器和收到退出状态的时刻。退出状态由句柄确认，采样延迟与 Windows 退出时刻单列。[GetProcessTimes](https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-getprocesstimes) · [GetExitCodeProcess](https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-getexitcodeprocess)
+
+以下为北京时间（UTC+8）。唯一一次实际 Playwright 原序于 15:59:16.119 开始。浏览器主进程 37012 的 Windows 创建时刻为 15:59:18.310，Node worker 为 21888，Playwright 在 15:59:18.313 记录启动。GPU 进程 31180 经身份核验后，Windows 创建时刻为 15:59:21.564，采样器获知时刻是 15:59:21.975，发现延迟 411 ms。最后一次确认该 GPU 句柄仍存活是 16:00:38.642，距其创建 77.078 秒。原始目标协议在 16:00:40.375 留下最后一条普通回复，距命令开始 84.256 秒。
+
+Playwright 文本只记录到第 9 条通过。会话运行期间中断，之后无法再连接原命令会话。原日志没有 Playwright 汇总、最终 JSON 或退出码，协议没有本轮浏览器正常关闭与退出的标记。GPU 侧车停在存活样本，缺少退出时间、退出码、替代 PID 和采样器结束记录。复核时四个已知 PID 和监听端口均已消失，无法由此倒推出各进程的退出时刻、状态或原因。第 51–60 条尚未到达，本轮没有可用于判断故障的成对页面和 GPU 退出数据。
+
+### 结论与证据
+
+状态维持 `BLOCKED`。本轮只证明启动后的 GPU 进程在已记录采样段内持续存活，对之后的状态结论为证据不足。未取得能归类为异常退出或正常退出的新证据，也未覆盖历史故障窗口。正式两轮四配置和根目录检查本轮未启动。
+
+命令会话中断后，未启动第二次 WebKit 实际运行。确认任务进程已结束后，从起点和同一份脚本重建五处临时探针文本，逐项与工作树比对完全一致，再恢复这五处文件。工作树干净，原净版产物校验一致。本轮仅提交报告。若总控另批一次，建议先在独立于命令会话的本机后台运行器验证日志落盘、退出码写入和自动撤除，再以同一原序捕获 GPU 退出状态。有效结果要求覆盖第 51–60 条并写入完整退出记录。若在故障窗口确认同一 GPU 句柄始终存活，则从 WebContent 和目标协议交付继续定位。
+
+- `%TEMP%\senkiro-w5-s2-gpu-exit-sixth-run-commands.log`、同轮 `-full.log`、`-full-range.jsonl`、`-full-gpu-exit.jsonl`。原始协议 `-full-protocol-<PID>.log` 仅本机留存。
+- 本轮没有生成最终 JSON 或失败 trace。`%TEMP%\senkiro-w5-s2-gpu-exit-sixth-run-full-interruption-cleanup.log` 记录五处文件恢复、diff 退出 0 和净版索引 SHA-256。较早失败 trace 保留在原路径，见第 8 节。
