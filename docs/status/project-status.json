@@ -801,6 +801,15 @@
       "refs": [
         "docs/dispatch/phase-3.5/round-2/w5-s2-e2e-unify.md"
       ]
+    },
+    {
+      "id": "p35_round2_w5s2_gpu_exit_review",
+      "date": "2026-12-15",
+      "by": "P3.5-Coord",
+      "decision": "W5-S2 5ed3a0f 维持阻塞。预演通过，唯一补跑第 67 条失败，GPU 子进程在浏览器关闭前异常退出，故障模块未知。未追加运行或修改门禁。",
+      "refs": [
+        "docs/dispatch/phase-3.5/round-2/w5-s2-e2e-unify.md"
+      ]
     }
   ],
   "phase_3_5": {
@@ -1185,11 +1194,11 @@
         "brief": "docs/dispatch/phase-3.5/round-2/w5-s2-e2e-unify.md",
         "worktree": "E:/Workteree/SENKIRO/p35v2-e2e-unify",
         "review": "2026-12-14 放行",
-        "state_note": "Morii 已授权一次修正预演，通过后可补跑一次 WebKit",
+        "state_note": "修正预演通过，已使用唯一补跑。GPU 异常退出，未合入",
         "window_state": "waiting",
-        "last_handback": "7d1d3c9 BLOCKED，运行器等待放行超时，短任务与 WebKit 均未启动",
-        "next_step": "原窗口核验预演日志、退出码 23 和清理，通过后补跑一次 WebKit 原序",
-        "head": "7d1d3c9"
+        "last_handback": "5ed3a0f BLOCKED，WebKit 70/71，第 67 条车辆图库失败，GPU 退出 0xC0000005",
+        "next_step": "待裁定车辆图库独立对照，正式两轮四配置尚未启动",
+        "head": "5ed3a0f"
       },
       {
         "id": "P3.5-W5-S3",
@@ -1231,6 +1240,6 @@
         "next_step": "无"
       }
     ],
-    "board_updated_at": "2026-12-15T17:42:13+08:00"
+    "board_updated_at": "2026-12-15T17:58:45+08:00"
   }
 }
