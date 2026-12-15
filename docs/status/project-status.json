@@ -792,6 +792,15 @@
       "refs": [
         "docs/dispatch/phase-3.5/round-2/w5-s2-e2e-unify.md"
       ]
+    },
+    {
+      "id": "p35_round2_w5s2_preflight_approval",
+      "date": "2026-12-15",
+      "by": "morii",
+      "decision": "批准 S2 原窗口修正时间核验后再做一次无浏览器预演，通过后补跑一次 WebKit 原序诊断。",
+      "refs": [
+        "docs/dispatch/phase-3.5/round-2/w5-s2-e2e-unify.md"
+      ]
     }
   ],
   "phase_3_5": {
@@ -1176,10 +1185,10 @@
         "brief": "docs/dispatch/phase-3.5/round-2/w5-s2-e2e-unify.md",
         "worktree": "E:/Workteree/SENKIRO/p35v2-e2e-unify",
         "review": "2026-12-14 放行",
-        "state_note": "自动审批拒绝修正后的复验，待 Morii 授权",
+        "state_note": "Morii 已授权一次修正预演，通过后可补跑一次 WebKit",
         "window_state": "waiting",
         "last_handback": "7d1d3c9 BLOCKED，运行器等待放行超时，短任务与 WebKit 均未启动",
-        "next_step": "待 Morii 授权一次修正预演，通过后才可补跑一次 WebKit 原序",
+        "next_step": "原窗口核验预演日志、退出码 23 和清理，通过后补跑一次 WebKit 原序",
         "head": "7d1d3c9"
       },
       {
@@ -1222,6 +1231,6 @@
         "next_step": "无"
       }
     ],
-    "board_updated_at": "2026-12-15T16:19:54+08:00"
+    "board_updated_at": "2026-12-15T17:42:13+08:00"
   }
 }

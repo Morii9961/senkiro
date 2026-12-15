@@ -180,4 +180,12 @@ P3.5-W5-S2，Codex Sol 原窗口在 E:\Workteree\SENKIRO\p35v2-e2e-unify、feat/
 
 对原始启动记录只读复核，PowerShell 将 `runnerCreation` 自动解析为 DateTime。将该对象转成普通字符串后与原 UTC 文本比较不相等，统一成 UTC 刻度后均为 `639329192508222002`。该结果仅解释时间表示差异，不能代替用仍存活的 PID 验证身份。自动审批拒绝修正后的再次预演，理由为前次失败后重复执行超出授权。
 
-**待授权。** 等 Morii 明确授权一次修正后的无浏览器预演。未获授权不得重启运行器或启动 WebKit。原第七次批复的一次补跑尚未使用。
+自动审批拒绝后，总控向 Morii 申请一次修正预演和有条件的 WebKit 补跑，批复如下。
+
+## 第八次批复（2026-12-15）
+
+Morii 已授权一次修正后的无浏览器预演。只有预演通过才可使用第七次批复尚未启动的那一次 WebKit 补跑。沿用第六、七次取证与清理边界，保留原证据，使用独立临时目录。预演和补跑均不计入正式验收。
+
+```text
+P3.5-W5-S2，Codex Sol 原窗口从 E:\Workteree\SENKIRO\p35v2-e2e-unify、feat/p35v2-e2e-unify、干净 HEAD 7d1d3c9f89bee4bb25c9658d1ef76a20bfaf8dcf 续做。Morii 已在总控会话对“是否允许 S2 原窗口修正后再执行一次无浏览器预演，通过后再补跑一次 WebKit？”答复“继续”。这是对上次自动审批拒绝后复验范围的明确授权。请现在执行一次修正后的无浏览器预演，通过后只补跑一次 WebKit 71 项原序诊断。先读集成树 E:\SENKIRO\worktrees\integration-phase-3.5\docs\dispatch\phase-3.5\round-2\w5-s2-e2e-unify.md 末尾第八次批复。按 UTC 刻度核对存活 PID 的创建时间，核验与放行衔接在同一脚本中，避免把 30 秒窗口耗在两次人工或工具调用之间。保留身份核验，独立记录日志、短任务实际退出码 23 和样本清理，三者全部核实后才补跑。按第六、七次批复只读取证、监看至结束并撤除探针。若审批仍拒绝、预演未通过或补跑中断，停止并回交，不重试。每笔新提交正文后空一行，只加 Co-authored-by: Codex <267193182+codex@users.noreply.github.com>，逐笔核对 trailers。直接回交状态、完整 HEAD、报告与证据。不合并、不推送。
+```
