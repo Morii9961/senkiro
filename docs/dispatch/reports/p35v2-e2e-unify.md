@@ -205,3 +205,73 @@ WebKit 报告的渲染器为 Apple GPU。A、B 的受控丢失均记录到画布
 Vite 配置和测试文件对起点执行 `git diff --exit-code` 退出 0。随后净版 `pnpm exec vite build --configLoader native` 退出 0，搜索诊断标记退出 1（无命中）。净版构建日志为 `%TEMP%\senkiro-w5-s2-shader-ab-clean-build.log`。本次未改依赖发布文件、共享 store、workspace 或锁文件，也未运行 Turbo。原 Playwright 预览入口使用 Vite 默认配置加载器，运行期间 Vite 在任务树 `apps/web/node_modules/.vite-temp` 自动生成并清理临时配置，结束后核对该目录为空。A/B 构建和净版构建均使用 native loader 避免该类构建临时配置。见 [Vite 配置加载器说明](https://vite.dev/config/#debugging-the-config-file-in-vs-code)。
 
 最小正式候选方案仍待裁定。若只处理 MapLibre 伴随异常，可移植 B 在**发布入口**确认有效的单点保护并保留普通错误和原生丢失日志。作为依赖补丁落地需另批 `pnpm-workspace.yaml`、`pnpm-lock.yaml` 和 MapLibre 5.24.1 patch 文件。该措施不能解除门禁。优先沿原序采集 WebKit 对这两条 Range 的 response/finished/failed 协议事件，并与已有服务端编号和时间对齐。若需要改变预览配置加载方式以避免工具临时配置，先裁定该运行器范围。仅在确认传输或浏览器端缺口后选择修复，无证据支持现在改 PMTiles 服务逻辑。维持 `BLOCKED`，诊断未计入正式验收，最终候选两轮四配置尚未启动。
+
+## 8. 第四次批复执行记录（2026-12-15）
+
+从干净的 `cabe3d1431e42e6616655a2b52180169354b34e5` 续做。在 PowerShell 中沿用既有净版 `dist` 和原 `vite preview` 命令。两处临时观测只记录事件。预览中间件记录两路 Range 到达、状态、完成和关闭。布局用例第 51–54 条记录 WebKit 协议、Playwright 请求状态、页面资源完成、地图 load/error，以及 1 秒页面定时器、单个在途动画帧和 2 秒测试端计时与独立页面求值。以 URL、Range、请求标识和 epoch 毫秒对齐各层，按 `performance.timeOrigin` 区分文档。未改变服务响应、断言、超时、重试或执行顺序。
+
+| 阶段 | PowerShell 命令 | 退出码及结果 |
+| --- | --- | --- |
+| 同步观测 | `$env:SENKIRO_E2E_PORT='27671'`，`PW --project=webkit --trace=retain-on-failure '--reporter=list,json' "--output=$testOutput"` | `1`。71 项原序，70 通过，0 跳过，1 失败。622.121 秒 |
+| 撤除观测 | `git diff --exit-code cabe3d1431e42e6616655a2b52180169354b34e5 -- apps/web/vite.config.ts apps/web/tests/e2e/p35v2-layout.spec.ts apps/web/src/features/atlas/AtlasMapView.tsx` | `0`。继续使用第三次批复留下的净版产物。此轮 Vite 观测只用于预览，未以临时配置构建 |
+| 净版原序复跑 | `$env:SENKIRO_E2E_PORT='27672'`，其余 Playwright 参数同上 | `1`。71 项原序，70 通过，0 跳过，1 失败。637.758 秒 |
+
+`PW` 为 `pnpm --filter @senkiro/web exec playwright test`。同步观测时，各进程单独保留 `pw:protocol` 原始日志。净版复跑使用原配置，没有页面或服务探针，也未开启额外协议日志。
+
+### 第 52 条和相邻通过样本
+
+第 51、52、53、54 条在 worker 0 均通过，分别约 12.3、12.4、11.6、12.0 秒。四条对应的 PMTiles 请求数是 15、27、10、15，均在服务端以 206 完成，均有 WebKit `responseReceived/loadingFinished`、Playwright `response/requestfinished` 和页面资源完成记录。地图均记录到 `load`。
+
+第 52 条本轮新文档的 `timeOrigin` 为 1797308606988。以测试端观测开始的 epoch 1797308606982 为零点，6 次独立测试端计时继续推进，间隔 2.007–2.009 秒。一次跨导航阶段的页面求值耗时 4.418 秒，其余 3 次分别耗时 3、14、10 ms。新文档在 +5.581、+8.402、+9.412、+10.422、+11.480 秒记录页面定时器，在 +8.413、+11.271、+11.482 秒记录动画帧。地图在 +9.412 秒被观察为 loading，在 +11.838 秒触发 `load`，用例通过。该轮第 52 条未出现历史故障，以上仅能校验正常样本中的观测链，无法补证两次历史失败的 42.9 秒和 44.6 秒空档。
+
+| 第 52 条初始 Range `bytes=0-16383` | Vite 到达 → finish → close（epoch ms） | WebKit 协议及 Playwright（相对测试起点） |
+| --- | --- | --- |
+| `/tiles/kansai-rail.pmtiles` | `19196:1645`，1797308618255 → 1797308618255 → 1797308618255，206 | `page-1148:188.114`，+11.272 秒发出，+11.292 秒响应，+11.293 秒完成。Playwright +11.293 秒记录响应和完成 |
+| `/assets/kansai-basemap.odbl-BePdAZcp.pmtiles` | `19196:1646`，1797308618255 → 1797308618256 → 1797308618256，206 | `page-1148:188.115`，+11.273 秒发出，+11.293 秒响应并完成。Playwright 同刻记录响应和完成 |
+
+### 第 56 条故障时序
+
+第 55 条旧 `/tickets` 在 worker 0 通过（6.679 秒）。第 56 条旧 `/fares` 同在 worker 0，导航 5.595 秒后，普通运价单选项可见性断言触发原 15 秒超时，动作实际耗时 18.074 秒，整项 23.948 秒。失败快照仍显示 Route 加载提示，底图也在 loading。之后 worker 1 接手，第 59 条阪急记号通过（7.792 秒）。
+
+以旧 `/fares` 首个导航请求的协议采集时间 1797308649729 为零点。导航提交后目标为 `page-1233`，AtlasMapView 和 RoutePage 脚本均在约 +5.688 秒被浏览器协议记录为完成。目标页 +5.952 秒还能回答 Runtime 调用，+5.988 秒记录重建样式警告，+5.990 秒请求 Route Worker 脚本。脚本 +5.997 秒有 200 响应和数据事件，至目标销毁未见完成事件。两路初始 Range 的原始协议请求均于 +6.030 秒被采集。
+
+| 第 56 条初始 Range `bytes=0-16383` | Vite 到达 → finish → close（epoch ms） | WebKit 原始协议 |
+| --- | --- | --- |
+| `/tiles/kansai-rail.pmtiles` | `19196:1712`，1797308655755 → 1797308655756 → 1797308655756，206，`bytes 0-16383/2418343` | `page-1233:202.281`。收到 requestWillBeSent，目标销毁前未见 responseReceived、loadingFinished 或 loadingFailed |
+| `/assets/kansai-basemap.odbl-BePdAZcp.pmtiles` | `19196:1713`，1797308655756 → 1797308655757 → 1797308655757，206，`bytes 0-16383/12155300` | `page-1233:202.282`。收到 requestWillBeSent，同样未见后续三类事件 |
+
+两个请求在失败 trace 内均为 status/time `-1`。测试端在 +6.055 秒发送 `Runtime.callFunctionOn`，再于 +20.749 秒独立发送 trace 快照求值 `Runtime.evaluate`。外层 `Target.sendMessageToTarget` 在 1 ms 和 5 ms 后分别确认，两条均未捕捉到目标层回复。从 +6.030 秒的第二条瓦片请求到 +23.819 秒的目标销毁，约 17.789 秒没有来自该目标的新协议事件。测试侧和外层协议仍能下发并确认命令，目标层同时缺少 Runtime 回复、瓦片及 Worker 网络完成。第 56 条不在布局探针的写区内，缺该页面的独立心跳、资源完成与地图事件，因而无法在 WebKit 目标、WebContent 调度、网络进程或协议传递之间继续归因。服务端正常结束只证明 Node 响应生命周期结束。此次证据支持同时调查页面响应和网络事件停顿，无法把缺口认定为丢包、单路 Range 服务异常或页面线程挂死。
+
+### 净版第 57 条复现首屏停顿
+
+净版第 52、54、55、56 条在 worker 0 通过，分别为 7.687、6.653、6.688、6.767 秒。第 57 条在同一 worker 失败（53.843 秒），原 45 秒 Route 结果可见性断言在浏览器 trace 中耗时约 45.002 秒，测试端等待步骤耗时 48.008 秒。尚未执行切换到关东的操作。快照中的 Route 和 Atlas 都停在加载状态。第 59 条已由 worker 1 执行，通过（7.743 秒）。
+
+相对第 57 条导航开始，约 +5.67 秒请求 AtlasMapView、RoutePage，两模块均返回 200。约 +6.010 秒出现样式仍在加载时重建样式的警告，+6.013 秒请求 Route Worker 脚本，脚本 200。约 +6.050 秒发出两条 `bytes=0-16383`，trace 同样未记录响应或失败，status/time 为 `-1`。从样式警告到浏览器侧断言返回约 44.604 秒，至测试端步骤返回约 47.609 秒。该轮没有同步探针，无法据此补证页面计时、动画帧或服务端完成。它独立复现了首屏阶段 Route 与地图同时未就绪，和同步轮第 56 条的共同表现足以触发条件性样式对照。
+
+### 首次 `setStyle` 单变量诊断
+
+只临时改 `AtlasMapView.tsx`。探针保存构造器实际收到的地图实例、样式对象和语言。在该实例首次样式 effect 检查严格相等，并记录该文档的 `timeOrigin`、构造器返回及 effect 时间。A 原样执行 `setStyle`，B 只在首次调用实测全部匹配时省略一次调用，地图实例不同或样式、语言不同仍走原逻辑，后续更新也走原逻辑。每臂用 `pnpm exec vite build --configLoader native` 构建，运行原序 71 项，保留失败 trace 和原协议事件。
+
+实验启动首试在 27673 上未收集任何用例。A 构建退出 `0`，Playwright 启动退出 `1`，Windows Node ESM 要求 `--import` 使用 `file:` URI（`ERR_UNSUPPORTED_ESM_URL_SCHEME`）。随后撤除探针，三文件对起点 diff 退出 `0`，净版重建退出 `0`。保留 `%TEMP%\senkiro-w5-s2-initial-style-A.log`、`-A-build.log`、`-clean-build.log`，复跑使用独立前缀，先用 `node --import=<文件 URI> --version` 核对启动参数，退出 `0`。
+
+| 实验复跑 | PowerShell 命令 | 退出码及结果 |
+| --- | --- | --- |
+| A 原样调用 | `pnpm exec vite build --configLoader native`，端口 27673，`PW --project=webkit --trace=retain-on-failure '--reporter=list,json' "--output=$testOutput"` | 构建 `0`，产物 `AtlasMapView-C7RsyYIf.js`。E2E `1`，71 项，70 通过，0 跳过，1 失败，631.136 秒 |
+| B 精确省略首次重复调用 | 同上，端口 27674 | 构建 `0`，产物 `AtlasMapView-DjzYtExM.js`。E2E `1`，71 项，70 通过，0 跳过，1 失败，603.699 秒。第 56 条整项 24.014 秒 |
+| 撤除探针并重建净版 | 三文件对起点 `git diff --exit-code`，`pnpm exec vite build --configLoader native`，生成 JS 中查找实验标记 | diff `0`，构建 `0`，标记搜索 `1`（无命中） |
+
+A 臂原始协议共记录 85 次同实例、同初始样式对象和语言的首次 effect。全部保留调用并记录返回。第 52、57 条原序通过，目标中的首次调用均约 1 ms 返回。第 60 条车辆详情在 worker 0 失败（53.910 秒），原 45 秒线标可见性断言超时，快照底图仍是 loading。以该用例本身的起点计，目标 `page-1319` 在 +6.269 秒进入首次 effect，原 `setStyle` 约 1 ms 返回。+6.318 秒两路首个 `bytes=0-16383` 发出，原始请求 `222.287`、`222.288` 均无响应或完成/失败记录。+50.836 秒发出的 Runtime 求值无目标回复。这一页的同步 `setStyle` 已实际返回，后续异步影响仍需由 B 臂对照。
+
+B 臂第 56 条旧 `/fares` 再次在普通运价可见性断言失败。发生故障的文档 `timeOrigin=1797310784123` 在 epoch 1797310790196 明确记录 `sameInstance=true`、`sameStyle=true`、`sameLanguage=true` 与 `skipped=true`。约 3 ms 后请求 Route Worker 脚本，脚本 200。约 38 ms 后发出两路初始 `bytes=0-16383`，trace 均无响应或失败记录，status/time 为 `-1`。故障页未出现样式重建警告。原协议的目标 `page-1233` 请求 `204.277`、`204.278` 均无 responseReceived、loadingFinished 或 loadingFailed。以该用例本身的起点计，+6.283 秒和 +20.957 秒发出的目标 Runtime 调用也未返回。B 臂协议确认 85 次严格等同的首次调用实际被跳过。第 52 条在 A、B 分别耗时 7.656、7.761 秒，均通过。
+
+据此排除「执行首次重复 `setStyle` 是首屏停顿的必要条件」。A 的同步调用在失败页正常返回，B 在实际没有调用时仍复现同一 `/fares` 故障。现有证据不足以定位 WebKit 目标为何同时停止报告网络与 Runtime 事件。第 52 条在本次运行中均通过，两次历史长空档内页面计时是否持续仍未直接测到。
+
+### 证据和后续条件
+
+- 同步观测证据在 `%TEMP%\senkiro-w5-s2-webkit-sync.log`、`.json`、同前缀 `-range.jsonl`。WebKit 原始协议 `-protocol-23452.log` 与 `-protocol-34244.log` 仅本机留存。第 56 条失败 trace 为 `%TEMP%\senkiro-w5-s2-webkit-sync\p35v2-route-old-fares-addr-ae4d0-s-and-quotes-in-Route-cross-webkit\trace.zip`。
+- 净版复跑命令、日志及 JSON 为 `%TEMP%\senkiro-w5-s2-webkit-clean-fourth.log`、同前缀 `.json`。第 57 条失败 trace 位于 `%TEMP%\senkiro-w5-s2-webkit-clean-fourth\p35v2-route-clears-Kansai--362aa-en-switching-to-Kanto-cross-webkit\trace.zip`。
+- A、B 复跑日志、JSON、构建日志及提取的样式事件位于 `%TEMP%\senkiro-w5-s2-initial-style-replay-A*` 和 `%TEMP%\senkiro-w5-s2-initial-style-replay-B*`。同前缀的原协议仅本机留存。A 第 60 条 trace 为 `%TEMP%\senkiro-w5-s2-initial-style-replay-A\p35v2-symbols-wire-Vehicle-11045-ines-as-Commons-marks-cross-webkit\trace.zip`，B 第 56 条 trace 为 `%TEMP%\senkiro-w5-s2-initial-style-replay-B\p35v2-route-old-fares-addr-ae4d0-s-and-quotes-in-Route-cross-webkit\trace.zip`。最终净版构建和核对分别见 `%TEMP%\senkiro-w5-s2-initial-style-replay-clean-build.log` 与 `-clean.commands.log`。
+
+状态维持 `BLOCKED`。净版原序失败，所以未启动正式两轮四配置验收，根目录 `pnpm check`、`pnpm test`、`pnpm build` 本轮也未执行。三处临时文件与起点零差异。最终只提交本报告，未调用 Turbo，未操作 main 检出或共享缓存。
+
+目前没有证据支持正式应用修复。下次最小追加临时写区为 `apps/web/tests/e2e/p35v2-route.spec.ts`，将已校验的页面定时器、动画帧、独立页面求值和 Playwright 请求事件观测应用于第 55–57 条，和同轮 Vite Range 及原协议对齐。这样可直接观察已重复失败的旧 `/fares` 页，区分页面仍推进但请求未完成与整页目标停止响应，再据证据裁定最小修复。应用源码、依赖和 PMTiles 服务逻辑无追加写区请求。
