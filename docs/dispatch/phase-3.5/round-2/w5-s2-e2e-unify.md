@@ -100,3 +100,22 @@ P3.5-W5-S2，Codex Sol 原窗口从 E:\Workteree\SENKIRO\p35v2-e2e-unify、feat/
 ```text
 P3.5-W5-S2，Codex Sol 原窗口在 E:\Workteree\SENKIRO\p35v2-e2e-unify，feat/p35v2-e2e-unify，从干净 HEAD 2fd9581c0a2b2624db3eaf691e5f2972f57f3e49 续做。先读 E:\SENKIRO\worktrees\integration-phase-3.5\docs\dispatch\phase-3.5\round-2\w5-s2-e2e-unify.md 末尾「第三次回交与对照实验批复」。按四条执行，批准预览服务临时观测及隔离的 MapLibre 对照实验，暂不批持久化补丁。诊断不得入库。新提交正文后空一行，只加 Co-authored-by: Codex <267193182+codex@users.noreply.github.com>，逐笔核对 trailers。状态、完整 HEAD、证据和报告由 Morii 转贴，不合并、不推送。
 ```
+
+## 第四次回交与 WebKit 诊断批复（总控 2026-12-15）
+
+`cabe3d1431e42e6616655a2b52180169354b34e5` 仅追加报告，署名 Codex，任务树干净。总控核对原序 JSON、服务端日志、失败 trace 和 A/B 日志。WebKit 70/71，第 52 条打开 Route 前地图仍在 loading。请求 29132:1759、29132:1760 在 0–1 ms 内均以 206 正常 finish/close，trace 中都缺响应记录。A/B 各 2/2，B 仅在受控丢失时避免伴随异常，未复现自然故障的原生错误。**本单不移植 B，不改依赖和锁文件，不改 PMTiles 服务逻辑。** Vite 在本单工作树自动生成且清理的临时配置可接受，保留原预览命令。
+
+**补充观察。** 两次第 52 条失败从最后一条页面侧日志到断言返回，分别约 42.9 秒和 44.6 秒。最新一轮最后一条是 MapLibre 在样式尚未加载时重建样式的警告。71 份 trace 中有 64 份含该警告，通过的第 52 条样本也有。日志间隔不能证明页面卡死，警告也不能单独证明根因。
+
+### 续做范围
+
+1. **批准同步取证。** 临时写区为 `apps/web/vite.config.ts`（复用服务端观测）和 `apps/web/tests/e2e/p35v2-layout.spec.ts`（被动观测）。原版净构建、PowerShell 独立端口、WebKit 71 项原序。对齐同一轮的 URL、Range、请求标识与时间。保存服务端到达与 finish/close、WebKit 原始协议中实际可见的响应与完成或失败事件、Playwright 的 response/requestfinished/requestfailed、页面资源完成与地图 load/error。明确各层可见性，不能将 trace 缺记录直接判为丢包。协议日志仅本机留存，报告摘录相关时序。
+2. **区分页面停顿和请求等待。** 在第 52 条及相邻对照加低频页面计时、动画帧与测试端独立计时，记录能否持续响应，结合地图事件和第 54、55、59 条的 worker 身份判断。用相同配置的正常样本校验观测有效。不拦截请求、不改缓存、不注入额外网络流量，不改顺序、超时、重试或断言。
+3. **有条件的单变量对照。** 若证据指向初始化阶段停顿，准许在本单 `apps/web/src/features/atlas/AtlasMapView.tsx` 临时验证一项假设。构造器已传入 `latestStyle.current`，随后 effect 又调用 `setStyle`。实测确认同一实例、同一初始样式和语言后，才可单独对照省去这次重复调用的效果。保留所有后续真实更新，不改依赖、WebGL、画布销毁或恢复逻辑。若协议证据指向其他环节则跳过此实验。不能凭一次绿灯或警告消失认定修复，正式应用改动须另报。
+4. **回交。** 撤除临时改动，核对上述文件与起点零差异，若改过构建输入则重建净版。保留各轮命令及退出码、正常与失败时序、能排除的原因和最小方案。若净版原序通过且未再发现需修复的问题，可直接按原门禁推进两轮四配置，不等下一次批复。诊断轮不计入验收。隔离 Turbo 缓存，勿动 main。维持 BLOCKED 直至满足验收条件。
+
+### 原窗口转贴词（第四次）
+
+```text
+P3.5-W5-S2，Codex Sol 原窗口在 E:\Workteree\SENKIRO\p35v2-e2e-unify、feat/p35v2-e2e-unify，从干净 HEAD cabe3d1431e42e6616655a2b52180169354b34e5 续做。先读 E:\SENKIRO\worktrees\integration-phase-3.5\docs\dispatch\phase-3.5\round-2\w5-s2-e2e-unify.md 末尾「第四次回交与 WebKit 诊断批复」。不移植 B，保留原预览命令。按四条批复同步核对协议事件与页面响应，按证据决定是否做初始样式单变量对照。诊断不得入库。新提交正文后空一行，只加 Co-authored-by: Codex <267193182+codex@users.noreply.github.com>，逐笔核对 trailers。经 Morii 转贴状态、完整 HEAD、报告与证据，不合并、不推送。
+```

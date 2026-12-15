@@ -747,6 +747,15 @@
       "refs": [
         "docs/dispatch/phase-3.5/round-2/w5-s2-e2e-unify.md"
       ]
+    },
+    {
+      "id": "p35_round2_w5s2_webkit_events",
+      "date": "2026-12-15",
+      "by": "P3.5-Coord",
+      "decision": "W5-S2 cabe3d1 仍阻塞。本单不移植 B，保留原预览命令。批准同步观测 WebKit 协议、页面响应和 PMTiles 服务端时序，必要时隔离验证初始样式重复设置。",
+      "refs": [
+        "docs/dispatch/phase-3.5/round-2/w5-s2-e2e-unify.md"
+      ]
     }
   ],
   "phase_3_5": {
@@ -1131,11 +1140,11 @@
         "brief": "docs/dispatch/phase-3.5/round-2/w5-s2-e2e-unify.md",
         "worktree": "E:/Workteree/SENKIRO/p35v2-e2e-unify",
         "review": "2026-12-14 放行",
-        "state_note": "总控已批复预览服务观测与隔离对照实验，待 Morii 转贴",
+        "state_note": "总控已批复 WebKit 协议与页面响应同步诊断，待 Morii 转贴",
         "window_state": "waiting",
-        "last_handback": "2fd9581 BLOCKED，WebKit 首跑中断，复跑 70 过、1 失败（当前 Atlas 画布丢失上下文）",
-        "next_step": "核对两路 PMTiles 请求和着色器异常，暂不持久化补丁，两轮全量待跑",
-        "head": "2fd9581"
+        "last_handback": "cabe3d1 BLOCKED，WebKit 70/71，第 52 条地图超时，两路 Range 服务端均已完成 206",
+        "next_step": "对齐 WebKit 协议、页面响应和服务端时序，不移植 B，两轮全量待跑",
+        "head": "cabe3d1"
       },
       {
         "id": "P3.5-W5-S3",
@@ -1177,6 +1186,6 @@
         "next_step": "无"
       }
     ],
-    "board_updated_at": "2026-12-15T07:45:41+08:00"
+    "board_updated_at": "2026-12-15T11:54:46+08:00"
   }
 }
