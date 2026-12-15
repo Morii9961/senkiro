@@ -371,3 +371,51 @@ Playwright 文本只记录到第 9 条通过。会话运行期间中断，之后
 证据目录为 `%TEMP%\senkiro-w5-s2-seventh-preflight`，保留 `launcher.json`、`runner-events.jsonl`、`runner-result.json` 和启动标准输出、错误日志。后台进程已结束，端口 27678 无监听。此次预演未修改五处观测文件，旧证据均保留。没有第 51–60 条覆盖或新的 GPU 退出状态，不能判断故障是否复现。正式验收未启动。
 
 如需继续，最小待批项是一次修正后的无浏览器预演。只有启动命令退出后仍能核对实际退出码 `23`、日志及样本清理，才具备补跑 WebKit 的前提。
+
+## 12. 第八次批复执行记录（2026-12-15）
+
+从干净的 `7d1d3c9f89bee4bb25c9658d1ef76a20bfaf8dcf` 续做。第八次批复记录了 Morii 对修正复验的授权。旧预演、上次中断和早期失败证据保留。使用相同净版产物与五处临时观测，补跑仍只执行 Playwright WebKit 原序 71 项。
+
+### 无浏览器预演与单次补跑
+
+| 阶段 | PowerShell 命令或核对 | 退出码及结果 |
+| --- | --- | --- |
+| 修正后的无浏览器预演 | `w5-s2-eighth-preflight.ps1` 在同一脚本启动独立隐藏后台进程，按 UTC 刻度核验存活 PID 创建时间，再放行短任务 | 启动命令 `0`，短任务及后台进程实际退出均为 `23`，核验脚本 `0`。预演任务只在启动命令退出后开始，日志落盘，临时样本清理，任务树干净 |
+| 后台启动 | `w5-s2-eighth-launch.ps1 -Mode WebKit` | 启动命令 `0`，本轮独立后台运行器 PID 22368，端口 27679 |
+| 单次原序诊断 | `PW --project=webkit --list --reporter=json`，再设置 `SENKIRO_E2E_PORT=27679` 并执行 `PW --project=webkit --trace=retain-on-failure '--reporter=list,json' "--output=$testOutput"` | 清单 `0`，Playwright `1`。71 条全执行，70 通过、0 跳过、1 失败，624.754 秒。后台运行器 `1`，采样器 `Completed` |
+| 清理 | 五文件相对起点 `git diff --exit-code` 和既有 `dist/index.html` SHA-256 | diff `0`，净版索引 SHA-256 一致，工作树干净 |
+
+`PW` 为 `pnpm --filter @senkiro/web exec playwright test`。预演核验观测到启动命令返回的北京时间为 17:43:25.753，短任务于 17:43:25.932 开始。实际补跑由不同的隐藏后台进程执行，测试退出码、采样器状态及清理结果分开记录。
+
+### GPU 退出、页面与协议时序
+
+| 北京时间 | 事件 |
+| --- | --- |
+| 17:43:51.002 | worker 0 的浏览器 PID 43496 创建，对应 Playwright worker 0、Node PID 31344 |
+| 17:43:54.088 | GPU PID 22032 创建，17:43:54.911 被身份核验，发现延迟 823 ms |
+| 17:51:16.219 | 历史第 56 条旧 `/fares` 开始。12.021 秒通过，有页面心跳、独立求值、地图 load 和 15 条 PMTiles 请求，无挂起。最长动画帧观测间隔 2.894 秒 |
+| 17:53:08.357 | 第 67 条车辆图库开始，worker 0 |
+| 17:53:22.127 至 17:53:22.164 | N700S 的 GLB 及 Draco wrapper、WASM 响应均为 200 |
+| 约 17:53:22.147 | N700S 的 `HIGH · 21802△` 断言开始 |
+| 17:53:22.614 | GPU PID 22032 实际退出，原始值为 `3221225477`，十六进制 `0xC0000005`。末次确认存活为 17:53:22.406，采样器 17:53:23.037 获知，延迟 423 ms |
+| 17:53:37.252、17:53:37.257 | 同一目标 `page-1497` 分别记录 `WebGL: context lost.`。17:53:37.299 记录 `THREE.WebGLRenderer: Context Lost.` |
+| 17:53:37.536 | Playwright 开始正常关闭旧浏览器，比 GPU 实际退出晚 14.922 秒；浏览器主进程 17:53:37.602 退出 `0` |
+| 17:53:38.522 起 | Playwright 自身切换至 worker 1，启动浏览器 PID 22768。GPU PID 38988 创建于 17:53:41.383。随后第 68–71 条全部通过 |
+| 17:54:13.322 | GPU PID 38988 退出 `0x00000000`，位于该浏览器开始关闭后 88 ms，采样器 17:54:13.727 获知 |
+
+`0xC0000005` 对应 Windows `STATUS_ACCESS_VIOLATION`。PID 22032 的退出在浏览器开始正常关闭前发生，属于本轮捕捉到的独立 GPU 异常退出证据。原始进程时间与状态以侧车为准，派生 JSON 用于毫秒级对齐。[Microsoft NTSTATUS 状态值](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-erref/596a1078-e883-4972-9bbc-49e60bebca55)
+
+第 51–60 条全部通过，在同一浏览器与同一已核验 GPU 句柄覆盖下运行。页面探针没有记录第 56 条旧现象中的上下文丢失或约 15 秒动画帧空档。原浏览器中只确认了 GPU PID 22032，第二个已确认 GPU PID 38988 属于 Playwright 随后启动的新浏览器。
+
+第 67 条 29.169 秒失败，原 15 秒断言看到代表性静态 SVG，未得到 N700S 高 LOD。与已观测 GPU 退出相邻，GLB 和 Draco 网络请求已返回，trace 中两路 PMTiles 及后续请求均完成 206。可见上下文丢失的日志在 GPU 退出约 14.638 秒后才送达。第 67 条不在获批的页面心跳写区内，无法用这一延迟判断页面线程停了多久，也无法证明旧 Route 的 Range 与 Runtime 同时沉默和本次事件同因。
+
+### 回交结论及本机证据
+
+状态维持 `BLOCKED`。本轮支持优先调查 Windows WebKit GPU 异常退出及恢复。新浏览器关闭时退出 `0` 的样本同时验证了正常关闭和异常退出可以区分。当前证据还没有定位故障模块或调用栈，暂无依据修改应用、依赖、服务或验收门禁。
+
+后台 PowerShell 对清单标准输出的非 ASCII 字符发生了编码转换，导致运行器的标题比较返回 `1`。Playwright 的 UTF-8 汇总和退出文件独立落盘。直接按其 71 个结果的开始时间排序，与第五次保存的 UTF-8 完整原序逐项核对一致。Playwright 本身因第 67 条失败退出 `1`。采样器正常完成，清理独立成功，五文件零差异，未启动另一轮。正式两轮四配置与根目录检查本轮未启动。
+
+若另行批准，最小下一项是只读核对该 PID 和异常时刻附近已存在的 Windows 应用错误或 WER 事件，查找故障模块及异常偏移。与同一 PID、映像名和时钟匹配后，才用模块信息缩小 GPU 层排查范围。本轮未附加调试器、读取进程内存或改变系统配置。
+
+- 预演核验为 `%TEMP%\senkiro-w5-s2-eighth-preflight\verified.json`。
+- 补跑证据根目录为 `%TEMP%\senkiro-w5-s2-eighth-webkit`。保留 `webkit-exit.json`、`runner-result.json`、`sampler-state.json`、`probe-cleanup.json`、`independent-order-check.json`、`webkit-full.json`、`webkit-full-gpu-exit.jsonl`、`webkit-full-gpu-analysis.json` 和原始本机协议。第 67 条失败 trace 为 `webkit-full\p35v2-vehicles-gallery-loa-2e0d8-ected-high-LOD-cross-render-webkit\trace.zip`。
