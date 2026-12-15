@@ -819,6 +819,15 @@
       "refs": [
         "docs/dispatch/phase-3.5/round-2/w5-s2-e2e-unify.md"
       ]
+    },
+    {
+      "id": "p35_round2_w5s2_windows_webkit_isolation",
+      "date": "2026-12-16",
+      "by": "P3.5-Coord",
+      "decision": "W5-S2 a46a306 释放临时 WebGL 上下文后，第 57 条仍遇 GPU 异常退出。批准对照 Windows WebKit 文件级进程隔离，原序 71 项全过且未见异常退出或原生上下文丢失后再正式落地。",
+      "refs": [
+        "docs/dispatch/phase-3.5/round-2/w5-s2-e2e-unify.md"
+      ]
     }
   ],
   "phase_3_5": {
@@ -1203,11 +1212,11 @@
         "brief": "docs/dispatch/phase-3.5/round-2/w5-s2-e2e-unify.md",
         "worktree": "E:/Workteree/SENKIRO/p35v2-e2e-unify",
         "review": "2026-12-14 放行",
-        "state_note": "已直发修复批复，原窗口续做，尚未通过验收",
+        "state_note": "临时上下文已修复，Windows WebKit 原序仍有 GPU 异常退出",
         "window_state": "in_progress",
-        "last_handback": "5ed3a0f BLOCKED，WebKit 70/71，第 67 条车辆图库失败，GPU 退出 0xC0000005",
-        "next_step": "对照图库独立运行，修复 WebGL 资源管理并验证原序和两轮四配置",
-        "head": "5ed3a0f"
+        "last_handback": "a46a306 BLOCKED，车辆 5/5，WebKit 原序 70/71，第 57 条 Route 失败",
+        "next_step": "验证 Windows WebKit 按文件隔离进程，核对 GPU 退出和两轮四配置",
+        "head": "a46a306"
       },
       {
         "id": "P3.5-W5-S3",
@@ -1249,6 +1258,6 @@
         "next_step": "无"
       }
     ],
-    "board_updated_at": "2026-12-15T21:14:21+08:00"
+    "board_updated_at": "2026-12-16T07:39:09+08:00"
   }
 }
