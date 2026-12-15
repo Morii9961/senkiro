@@ -783,6 +783,15 @@
       "refs": [
         "docs/dispatch/phase-3.5/round-2/w5-s2-e2e-unify.md"
       ]
+    },
+    {
+      "id": "p35_round2_w5s2_preflight",
+      "date": "2026-12-15",
+      "by": "P3.5-Coord",
+      "decision": "W5-S2 7d1d3c9 预演运行器等待放行超时，短任务与 WebKit 未启动。自动审批拒绝再次预演，待 Morii 明确授权。正式两轮未启动。",
+      "refs": [
+        "docs/dispatch/phase-3.5/round-2/w5-s2-e2e-unify.md"
+      ]
     }
   ],
   "phase_3_5": {
@@ -1167,11 +1176,11 @@
         "brief": "docs/dispatch/phase-3.5/round-2/w5-s2-e2e-unify.md",
         "worktree": "E:/Workteree/SENKIRO/p35v2-e2e-unify",
         "review": "2026-12-14 放行",
-        "state_note": "总控已批复验证运行器后补跑一次，待原窗口回交",
+        "state_note": "自动审批拒绝修正后的复验，待 Morii 授权",
         "window_state": "waiting",
-        "last_handback": "2f93bb7 BLOCKED，WebKit 前 9 条通过后中断，未到观察区间，退出码未知",
-        "next_step": "验证运行器落盘与清理，补一次原序 GPU 退出取证，正式两轮待跑",
-        "head": "2f93bb7"
+        "last_handback": "7d1d3c9 BLOCKED，运行器等待放行超时，短任务与 WebKit 均未启动",
+        "next_step": "待 Morii 授权一次修正预演，通过后才可补跑一次 WebKit 原序",
+        "head": "7d1d3c9"
       },
       {
         "id": "P3.5-W5-S3",
@@ -1213,6 +1222,6 @@
         "next_step": "无"
       }
     ],
-    "board_updated_at": "2026-12-15T16:09:03+08:00"
+    "board_updated_at": "2026-12-15T16:19:54+08:00"
   }
 }

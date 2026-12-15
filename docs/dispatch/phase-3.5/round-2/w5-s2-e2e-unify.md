@@ -173,3 +173,11 @@ P3.5-W5-S2，Codex Sol 原窗口从 E:\Workteree\SENKIRO\p35v2-e2e-unify、feat/
 ```text
 P3.5-W5-S2，Codex Sol 原窗口在 E:\Workteree\SENKIRO\p35v2-e2e-unify、feat/p35v2-e2e-unify，从干净 HEAD 2f93bb7419770447b15df7fda57da7b3fd569565 续做。先读 E:\SENKIRO\worktrees\integration-phase-3.5\docs\dispatch\phase-3.5\round-2\w5-s2-e2e-unify.md 末尾「第七次批复与中断补跑」和第六次的只读取证边界。先用无浏览器的短任务验证运行器、日志、退出码与清理。通过后仅批准补跑一次原序 WebKit 71 项。不得循环补跑、改变门禁、扩大写区或干预进程。保留旧证据，恢复并核对探针后直接回交状态、完整 HEAD、报告和证据。每笔新提交正文后空一行，只加 Co-authored-by: Codex <267193182+codex@users.noreply.github.com>，逐笔核对 trailers。不合并、不推送。
 ```
+
+## 第七次回交与预演核对（2026-12-15）
+
+`7d1d3c9f89bee4bb25c9658d1ef76a20bfaf8dcf` 仅追加报告 §11，署名 Codex，工作树干净。启动命令退出 0，运行器 PID 27620 在等待放行 30 秒后退出 1。总控核对 launcher.json、runner-events.jsonl 和 runner-result.json，`payloadExit` 与 `cleanup` 都为空。无浏览器短任务没有执行，预期退出码 23 和清理均未验证。WebKit 补跑尚未启动，无新增 GPU 证据，维持 BLOCKED。
+
+对原始启动记录只读复核，PowerShell 将 `runnerCreation` 自动解析为 DateTime。将该对象转成普通字符串后与原 UTC 文本比较不相等，统一成 UTC 刻度后均为 `639329192508222002`。该结果仅解释时间表示差异，不能代替用仍存活的 PID 验证身份。自动审批拒绝修正后的再次预演，理由为前次失败后重复执行超出授权。
+
+**待授权。** 等 Morii 明确授权一次修正后的无浏览器预演。未获授权不得重启运行器或启动 WebKit。原第七次批复的一次补跑尚未使用。
