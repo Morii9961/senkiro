@@ -66,6 +66,18 @@ const ZENITH_URBAN_FILL_DIR: LocalMetricPosition = Object.freeze({
   y: 0.743,
   z: 0.521,
 });
+const ZENITH_URBAN_FILL_VEC = new THREE.Vector3(
+  ZENITH_URBAN_FILL_DIR.x,
+  ZENITH_URBAN_FILL_DIR.y,
+  ZENITH_URBAN_FILL_DIR.z,
+).normalize();
+
+const EMPTY_CANOPY_FILL_STATE: CanopyFillLightState = Object.freeze({
+  activeCount: 0,
+  totalIntensity: 0,
+  peakIntensity: 0,
+  positions: Object.freeze([]),
+});
 
 export interface LightingRigOptions {
   readonly qualityTier?: QualityTier;
@@ -156,12 +168,15 @@ export class SceneLightingRig {
   private readonly pmremAltitudeStepDeg: number;
   private readonly staticShadowSunStepDeg: number;
   private canopyFillAnchors: LocalMetricPosition[] = [];
-  private lastCanopyFillState: CanopyFillLightState = {
-    activeCount: 0,
-    totalIntensity: 0,
-    peakIntensity: 0,
-    positions: [],
-  };
+  private lastCanopyFillState: CanopyFillLightState = EMPTY_CANOPY_FILL_STATE;
+  private readonly topCanopyAnchors: Array<LocalMetricPosition | null> = new Array(
+    STATION_CANOPY_FILL_LIGHT_COUNT,
+  ).fill(null);
+  private readonly topCanopyDists = new Float64Array(STATION_CANOPY_FILL_LIGHT_COUNT);
+  private readonly tmpSunDir = new THREE.Vector3();
+  private lastAppliedSolar: SolarEphemerisResult | null = null;
+  private lastAppliedParams: LightingLookbookParams | null = null;
+  private lastAppliedQualityTier: QualityTier | null = null;
 
   private currentSolar: SolarEphemerisResult;
   private currentParams: LightingLookbookParams;
@@ -320,44 +335,61 @@ export class SceneLightingRig {
     const targetIntensity = Math.max(0, baseIntensity * tierScale);
 
     if (targetIntensity <= 0.01 || this.canopyFillAnchors.length === 0) {
-      for (const light of this.canopyFillLights) {
-        light.intensity = 0;
+      if (this.lastCanopyFillState.activeCount > 0) {
+        for (const light of this.canopyFillLights) {
+          light.intensity = 0;
+        }
       }
-      this.lastCanopyFillState = {
-        activeCount: 0,
-        totalIntensity: 0,
-        peakIntensity: 0,
-        positions: [],
-      };
+      this.lastCanopyFillState = EMPTY_CANOPY_FILL_STATE;
       return this.lastCanopyFillState;
     }
 
-    const ranked = this.canopyFillAnchors
-      .map((anchor) => ({
-        anchor,
-        dist: Math.hypot(anchor.x - focus.x, anchor.z - focus.z),
-      }))
-      .sort((a, b) => a.dist - b.dist);
+    const kMax = this.canopyFillLights.length;
+    const topAnchors = this.topCanopyAnchors;
+    const topDists = this.topCanopyDists;
+    for (let i = 0; i < kMax; i += 1) {
+      topAnchors[i] = null;
+      topDists[i] = Number.POSITIVE_INFINITY;
+    }
+
+    for (let a = 0; a < this.canopyFillAnchors.length; a += 1) {
+      const anchor = this.canopyFillAnchors[a] as LocalMetricPosition;
+      const dist = Math.hypot(anchor.x - focus.x, anchor.z - focus.z);
+      if (dist > 160 || dist >= (topDists[kMax - 1] as number)) {
+        continue;
+      }
+      let insertAt = kMax - 1;
+      while (insertAt > 0 && dist < (topDists[insertAt - 1] as number)) {
+        topDists[insertAt] = topDists[insertAt - 1] as number;
+        topAnchors[insertAt] = topAnchors[insertAt - 1] ?? null;
+        insertAt -= 1;
+      }
+      topDists[insertAt] = dist;
+      topAnchors[insertAt] = anchor;
+    }
 
     let activeCount = 0;
     let totalIntensity = 0;
     let peakIntensity = 0;
     const positions: LocalMetricPosition[] = [];
 
-    for (let i = 0; i < this.canopyFillLights.length; i += 1) {
+    for (let i = 0; i < kMax; i += 1) {
       const light = this.canopyFillLights[i];
-      const candidate = ranked[i];
+      const anchor = topAnchors[i];
+      const dist = topDists[i] as number;
       if (!light) {
         continue;
       }
-      if (!candidate || candidate.dist > 160) {
+      if (!anchor || dist > 160) {
         light.intensity = 0;
         continue;
       }
       // Smooth fade between 110 m and 160 m from train/camera focus
-      const fade = candidate.dist <= 110 ? 1 : Math.max(0, 1 - (candidate.dist - 110) / 50);
+      const fade = dist <= 110 ? 1 : Math.max(0, 1 - (dist - 110) / 50);
       const intensity = targetIntensity * fade;
-      light.position.set(candidate.anchor.x, candidate.anchor.y, candidate.anchor.z);
+      light.position.set(anchor.x, anchor.y, anchor.z);
+      light.updateMatrix();
+      light.matrixWorld.copy(light.matrix);
       light.intensity = intensity;
       if (intensity > 0.01) {
         activeCount += 1;
@@ -365,16 +397,19 @@ export class SceneLightingRig {
         if (intensity > peakIntensity) {
           peakIntensity = intensity;
         }
-        positions.push(candidate.anchor);
+        positions.push(anchor);
       }
     }
 
-    this.lastCanopyFillState = {
-      activeCount,
-      totalIntensity,
-      peakIntensity,
-      positions,
-    };
+    this.lastCanopyFillState =
+      activeCount === 0
+        ? EMPTY_CANOPY_FILL_STATE
+        : {
+            activeCount,
+            totalIntensity,
+            peakIntensity,
+            positions,
+          };
     return this.lastCanopyFillState;
   }
 
@@ -479,35 +514,22 @@ export class SceneLightingRig {
     initial: boolean,
     renderer: THREE.WebGLRenderer | null = null,
   ): { readonly pmremRebuilt: boolean; readonly staticShadowRefreshed: boolean } {
-    const sunDir = new THREE.Vector3(
-      solar.sunDirection.x,
-      solar.sunDirection.y,
-      solar.sunDirection.z,
-    ).normalize();
+    const sunDir = this.tmpSunDir
+      .set(solar.sunDirection.x, solar.sunDirection.y, solar.sunDirection.z)
+      .normalize();
 
-    // Sky dome always tracks true solar ephemeris vector
-    const uSunDir = this.skyMaterial.uniforms.uSunDir as { value: THREE.Vector3 };
-    const uSkyTop = this.skyMaterial.uniforms.uSkyTop as { value: THREE.Color };
-    const uSkyHorizon = this.skyMaterial.uniforms.uSkyHorizon as { value: THREE.Color };
-    const uSkyWestGlow = this.skyMaterial.uniforms.uSkyWestGlow as { value: THREE.Color };
-    const uSunDiscIntensity = this.skyMaterial.uniforms.uSunDiscIntensity as { value: number };
-
-    uSunDir.value.copy(sunDir);
-    uSkyTop.value.setHex(params.skyTopColorHex);
-    uSkyHorizon.value.setHex(params.skyHorizonColorHex);
-    uSkyWestGlow.value.setHex(params.skyWestGlowColorHex);
-    uSunDiscIntensity.value = Math.max(0, Math.min(1, (solar.altitudeDeg + 2.0) / 8.0));
+    const paramsChanged =
+      initial ||
+      solar !== this.lastAppliedSolar ||
+      params !== this.lastAppliedParams ||
+      this.qualityProfile.tier !== this.lastAppliedQualityTier;
 
     this.skyMesh.position.set(focus.x, focus.y, focus.z);
+    this.skyMesh.updateMatrix();
+    this.skyMesh.matrixWorld.copy(this.skyMesh.matrix);
 
     // Directional sun light: daytime uses exact same sunDir; below horizon uses elevated cool fill (no upward shadow!)
-    const lightDir = params.directSunShadowActive
-      ? sunDir
-      : new THREE.Vector3(
-          ZENITH_URBAN_FILL_DIR.x,
-          ZENITH_URBAN_FILL_DIR.y,
-          ZENITH_URBAN_FILL_DIR.z,
-        ).normalize();
+    const lightDir = params.directSunShadowActive ? sunDir : ZENITH_URBAN_FILL_VEC;
 
     const lightDistance = 110;
     this.sunLight.target.position.set(focus.x, focus.y, focus.z);
@@ -516,10 +538,41 @@ export class SceneLightingRig {
       focus.y + lightDir.y * lightDistance,
       focus.z + lightDir.z * lightDistance,
     );
-    this.sunLight.color.setHex(params.sunLightColorHex);
-    this.sunLight.intensity = params.sunLightIntensity;
-    this.sunLight.castShadow = this.qualityProfile.shadowEnabled && params.directSunShadowActive;
-    this.sunLight.target.updateMatrixWorld();
+    this.sunLight.updateMatrix();
+    this.sunLight.matrixWorld.copy(this.sunLight.matrix);
+    this.sunLight.target.updateMatrix();
+    this.sunLight.target.matrixWorld.copy(this.sunLight.target.matrix);
+
+    if (paramsChanged) {
+      this.lastAppliedSolar = solar;
+      this.lastAppliedParams = params;
+      this.lastAppliedQualityTier = this.qualityProfile.tier;
+
+      // Sky dome always tracks true solar ephemeris vector
+      const uSunDir = this.skyMaterial.uniforms.uSunDir as { value: THREE.Vector3 };
+      const uSkyTop = this.skyMaterial.uniforms.uSkyTop as { value: THREE.Color };
+      const uSkyHorizon = this.skyMaterial.uniforms.uSkyHorizon as { value: THREE.Color };
+      const uSkyWestGlow = this.skyMaterial.uniforms.uSkyWestGlow as { value: THREE.Color };
+      const uSunDiscIntensity = this.skyMaterial.uniforms.uSunDiscIntensity as { value: number };
+
+      uSunDir.value.copy(sunDir);
+      uSkyTop.value.setHex(params.skyTopColorHex);
+      uSkyHorizon.value.setHex(params.skyHorizonColorHex);
+      uSkyWestGlow.value.setHex(params.skyWestGlowColorHex);
+      uSunDiscIntensity.value = Math.max(0, Math.min(1, (solar.altitudeDeg + 2.0) / 8.0));
+
+      this.sunLight.color.setHex(params.sunLightColorHex);
+      this.sunLight.intensity = params.sunLightIntensity;
+      this.sunLight.castShadow = this.qualityProfile.shadowEnabled && params.directSunShadowActive;
+
+      // Hemisphere & Fog
+      this.hemiLight.color.setHex(params.hemiSkyColorHex);
+      this.hemiLight.groundColor.setHex(params.hemiGroundColorHex);
+      this.hemiLight.intensity = params.hemiIntensity;
+      this.fog.color.setHex(params.fogColorHex);
+      this.fog.density = params.fogDensity;
+      this.scene.environmentIntensity = params.environmentIntensity;
+    }
 
     // Static shadow refresh threshold (only refresh static part when sun moves >= threshold)
     const angleCos = Math.max(-1, Math.min(1, this.lastShadowSunDir.dot(lightDir)));
@@ -530,14 +583,6 @@ export class SceneLightingRig {
       this.staticShadowRefreshCount += 1;
       staticShadowRefreshed = true;
     }
-
-    // Hemisphere & Fog
-    this.hemiLight.color.setHex(params.hemiSkyColorHex);
-    this.hemiLight.groundColor.setHex(params.hemiGroundColorHex);
-    this.hemiLight.intensity = params.hemiIntensity;
-    this.fog.color.setHex(params.fogColorHex);
-    this.fog.density = params.fogDensity;
-    this.scene.environmentIntensity = params.environmentIntensity;
 
     // Bucketed PMREM update: rebuild only when |Δalt| >= 2° (or on first/preset change)
     let pmremRebuilt = false;

@@ -190,6 +190,7 @@ export function Rail3dViewport({
     let disposed = false;
     let rafId = 0;
     let lastUiSyncMs = 0;
+    let disposeGlbLoader: (() => void) | null = null;
     setRuntimeFallback(null);
     setAssetDegraded(false);
     setTileDegraded(false);
@@ -264,12 +265,12 @@ export function Rail3dViewport({
 
         if (!headless) {
           // Lazy-load real W1-S3 E235 & W1-S4 R1 hero Draco GLBs dynamically without blocking first frame.
+          const glbLoadOptions = createCorridorGlbLoadOptions({
+            simulateMissingModel: injectedFault === 'missing_model',
+          });
+          disposeGlbLoader = glbLoadOptions.disposeLoader;
           void engine
-            .loadGlbAssetsAsync(
-              createCorridorGlbLoadOptions({
-                simulateMissingModel: injectedFault === 'missing_model',
-              }),
-            )
+            .loadGlbAssetsAsync(glbLoadOptions)
             .then((result) => {
               if (disposed) {
                 return;
@@ -284,6 +285,12 @@ export function Rail3dViewport({
             .catch(() => {
               if (!disposed) {
                 setAssetDegraded(true);
+              }
+            })
+            .finally(() => {
+              glbLoadOptions.disposeLoader();
+              if (disposeGlbLoader === glbLoadOptions.disposeLoader) {
+                disposeGlbLoader = null;
               }
             });
         } else if (injectedFault === 'missing_model') {
@@ -387,7 +394,9 @@ export function Rail3dViewport({
           const snapshot = engineRef.current.step(now);
           if (now - lastUiSyncMs >= 120 || snapshot.scriptTimeMs >= CORRIDOR_DURATION_MS) {
             lastUiSyncMs = now;
-            setScriptTimeMs(snapshot.scriptTimeMs);
+            if (snapshot.scriptTimeMs !== stateRef.current.scriptTimeMs) {
+              setScriptTimeMs(snapshot.scriptTimeMs);
+            }
             if (snapshot.scriptTimeMs >= CORRIDOR_DURATION_MS && !stateRef.current.paused) {
               setPaused(true);
               engineRef.current.setPaused(now, true);
@@ -400,6 +409,8 @@ export function Rail3dViewport({
 
       return () => {
         disposed = true;
+        disposeGlbLoader?.();
+        disposeGlbLoader = null;
         window.cancelAnimationFrame(rafId);
         window.removeEventListener('resize', handleResize);
         document.removeEventListener('visibilitychange', handleVisibility);

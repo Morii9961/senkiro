@@ -43,6 +43,7 @@ import {
   type DomEventTargetLike,
   GpuResourceRegistry,
 } from './gpu/lifecycle.ts';
+import type { StreetLampSource } from './lighting/lamplight-map.ts';
 import type { CanopyZone } from './lighting/presets-and-exposure.ts';
 import {
   configureLinearWebGLRenderer,
@@ -248,6 +249,75 @@ export function createRailSceneEngine(options: RailSceneEngineOptions): RailScen
   let lastExposure = 1.0;
   let lastCanopyFactor = 0;
   let lastTotalStreetLamps = 0;
+  let cachedStreetLamps: StreetLampSource[] = [];
+  let lastRailCanopyEmissive = Number.NaN;
+  let lastPlanX = Number.NaN;
+  let lastPlanZ = Number.NaN;
+  let lastPlanSpeedMps = Number.NaN;
+  let hasAnyShadowCaster = false;
+  let lastShadowFocusX = Number.NaN;
+  let lastShadowFocusZ = Number.NaN;
+  const camPosVec = new THREE.Vector3();
+
+  function freezeStaticSubtree(root: THREE.Object3D): void {
+    root.updateMatrixWorld(true);
+    root.traverse((obj) => {
+      obj.matrixAutoUpdate = false;
+    });
+  }
+
+  function refreshShadowCasterState(): void {
+    let found = false;
+    scene.traverse((obj) => {
+      if (found) {
+        return;
+      }
+      const mesh = obj as Partial<THREE.Mesh>;
+      if (mesh.isMesh && mesh.castShadow) {
+        found = true;
+      }
+    });
+    hasAnyShadowCaster = found;
+    lastShadowFocusX = Number.NaN;
+    lastShadowFocusZ = Number.NaN;
+  }
+
+  function refreshCachedStreetLamps(): void {
+    const railLamps = railAdapter?.getStreetLamps() ?? [];
+    const cityLamps = cityAdapter?.getStreetLamps() ?? [];
+    const merged: StreetLampSource[] = new Array(railLamps.length + cityLamps.length);
+    for (let i = 0; i < railLamps.length; i += 1) {
+      merged[i] = railLamps[i] as StreetLampSource;
+    }
+    for (let i = 0; i < cityLamps.length; i += 1) {
+      merged[railLamps.length + i] = cityLamps[i] as StreetLampSource;
+    }
+    cachedStreetLamps = merged;
+    lastTotalStreetLamps = merged.length;
+  }
+
+  function trackE235TemplateSet(targetRegistry: GpuResourceRegistry, set: E235TemplateSet): void {
+    for (const obj of [
+      set.leadLod0,
+      set.leadLod1,
+      set.midLod0,
+      set.midLod0Car10Side,
+      set.midLod1,
+      set.midLod1Car10Side,
+      set.consistLod2,
+      set.cabinBay,
+    ]) {
+      if (obj) {
+        targetRegistry.trackObject3D(obj);
+      }
+    }
+  }
+
+  function disposeObject3DResources(root: THREE.Object3D): void {
+    const tempRegistry = new GpuResourceRegistry();
+    tempRegistry.trackObject3D(root);
+    tempRegistry.disposeAll();
+  }
   let lastCameraSnapshot: CameraSnapshot = {
     preset: activeCameraPreset,
     sideWindowSide: activeSideWindowSide,
@@ -317,52 +387,66 @@ export function createRailSceneEngine(options: RailSceneEngineOptions): RailScen
       instant: instant || deterministicLocked,
     });
 
-    const camPosVec = new THREE.Vector3(
+    camPosVec.set(
       lastCameraSnapshot.position.x,
       lastCameraSnapshot.position.y,
       lastCameraSnapshot.position.z,
     );
+    const forceVis = instant || deterministicLocked;
+    mountedHeroGlbs?.updateVisibility(cameraRig.camera, forceVis);
+    const leadCar = pose.cars[0];
+    cityAdapter?.updateVisibility?.(cameraRig.camera, leadCar?.center, forceVis);
     const cabinHostCar =
       activeCameraPreset === 'side_window' ? (cabinController?.hostCarNumber ?? 7) : undefined;
-    consistRenderer.applyPose(pose, camPosVec, cabinHostCar);
+    const cullTrainCamera =
+      lightingRig.sunLight.castShadow &&
+      consistRenderer.templateSourceKind === 'parametric_fallback'
+        ? undefined
+        : cameraRig.camera;
+    consistRenderer.applyPose(pose, camPosVec, cabinHostCar, cullTrainCamera);
     consistRenderer.applyDoors(nearestStop.openingSide, sample.doorFraction, doorSyncAllowed);
     cabinController?.applyDoors(nearestStop.openingSide, sample.doorFraction, doorSyncAllowed);
 
     // Stream scheduler tick (forward frustum + speed * prefetch + braking zone + rear hysteresis)
-    const leadCar = pose.cars[0];
     if (leadCar) {
-      const plan = scheduler.plan({
-        position: leadCar.center,
-        forwardXZ: { x: leadCar.forward.x, z: leadCar.forward.z },
-        speedMps: sample.speedMps,
-        upcomingStopPosition:
-          options.track.points[options.track.points.length - 1]?.position ?? null,
-        approachingStopDistanceM: Math.max(0, options.arrivalStop.arcSM - sample.arcSM),
-      });
-      if (plan.toEvict.length > 0) {
-        scheduler.evictTiles(plan.toEvict);
-      }
-      if (plan.degradationSteps.length > 0) {
-        emit({
-          type: 'tile_budget_degraded',
-          activeSteps: plan.degradationSteps,
-          estimatedGpuBytes: scheduler.totalGpuBytes(),
+      const needPlan =
+        instant ||
+        deterministicLocked ||
+        !Number.isFinite(lastPlanX) ||
+        Math.hypot(leadCar.center.x - lastPlanX, leadCar.center.z - lastPlanZ) >= 2.0 ||
+        Math.abs(sample.speedMps - lastPlanSpeedMps) >= 1.0;
+      if (needPlan) {
+        lastPlanX = leadCar.center.x;
+        lastPlanZ = leadCar.center.z;
+        lastPlanSpeedMps = sample.speedMps;
+        const plan = scheduler.plan({
+          position: leadCar.center,
+          forwardXZ: { x: leadCar.forward.x, z: leadCar.forward.z },
+          speedMps: sample.speedMps,
+          upcomingStopPosition:
+            options.track.points[options.track.points.length - 1]?.position ?? null,
+          approachingStopDistanceM: Math.max(0, options.arrivalStop.arcSM - sample.arcSM),
         });
+        if (plan.toEvict.length > 0) {
+          scheduler.evictTiles(plan.toEvict);
+        }
+        if (plan.degradationSteps.length > 0) {
+          emit({
+            type: 'tile_budget_degraded',
+            activeSteps: plan.degradationSteps,
+            estimatedGpuBytes: scheduler.totalGpuBytes(),
+          });
+        }
       }
-      uploadQueue.processFrame(scheduler.currentGeneration);
-
-      // Merge W2-S1 (20 station/underpass lamps) + W2-S2 (StreetLampLightRecord[]) into HeightEncodedLamplightMap
-      const lamps = [
-        ...(railAdapter?.getStreetLamps() ?? []),
-        ...(cityAdapter?.getStreetLamps() ?? []),
-      ];
-      lastTotalStreetLamps = lamps.length;
+      if (uploadQueue.pendingCount > 0) {
+        uploadQueue.processFrame(scheduler.currentGeneration);
+      }
 
       const lightResult = lightingRig.update({
         focusPosition: leadCar.center,
         arcSM: sample.arcSM,
         dtSec: dtMs / 1000,
-        lamps,
+        lamps: cachedStreetLamps,
         renderer,
         steadyState: instant || deterministicLocked,
         forceLamplight: instant || deterministicLocked,
@@ -375,13 +459,32 @@ export function createRailSceneEngine(options: RailSceneEngineOptions): RailScen
         lightResult.exposure.cabinLightIntensity,
         lightResult.exposure.cabinInnerGlassEnvMapIntensity,
       );
-      railAdapter?.updateLighting(lightResult.params);
+      if (lightResult.params.canopyEmissiveIntensity !== lastRailCanopyEmissive) {
+        lastRailCanopyEmissive = lightResult.params.canopyEmissiveIntensity;
+        railAdapter?.updateLighting(lightResult.params);
+      }
       cityAdapter?.updateLighting(
         lightResult.params,
         lightingRig.lamplightMap,
         lightResult.solar,
         activeQuality,
       );
+
+      if (renderer) {
+        if (!hasAnyShadowCaster || !lightingRig.sunLight.castShadow) {
+          renderer.shadowMap.needsUpdate = false;
+        } else {
+          const shadowMoved =
+            !Number.isFinite(lastShadowFocusX) ||
+            Math.hypot(leadCar.center.x - lastShadowFocusX, leadCar.center.z - lastShadowFocusZ) >=
+              0.5;
+          if (forceVis || lightResult.staticShadowRefreshed || shadowMoved) {
+            lastShadowFocusX = leadCar.center.x;
+            lastShadowFocusZ = leadCar.center.z;
+            renderer.shadowMap.needsUpdate = true;
+          }
+        }
+      }
     }
 
     if (renderer) {
@@ -403,6 +506,8 @@ export function createRailSceneEngine(options: RailSceneEngineOptions): RailScen
     uploadQueue = new FrameUploadQueue();
     scene = new THREE.Scene();
     scene.name = 'senkiro_rail_3d_scene';
+    scene.matrixAutoUpdate = false;
+    scene.matrixWorldAutoUpdate = false;
     contextLost = false;
     degradedNoWebGL2 = false;
 
@@ -447,6 +552,8 @@ export function createRailSceneEngine(options: RailSceneEngineOptions): RailScen
         powerPreference: 'high-performance',
       });
       configureLinearWebGLRenderer(renderer, 1.0);
+      renderer.shadowMap.autoUpdate = false;
+      renderer.shadowMap.needsUpdate = false;
       const effectiveDpr = deterministicLocked
         ? viewportDpr
         : Math.min(
@@ -463,8 +570,12 @@ export function createRailSceneEngine(options: RailSceneEngineOptions): RailScen
         },
         onRestore: () => {
           contextLost = false;
+          lastShadowFocusX = Number.NaN;
+          lastShadowFocusZ = Number.NaN;
           if (renderer) {
             configureLinearWebGLRenderer(renderer, lastExposure);
+            renderer.shadowMap.autoUpdate = false;
+            renderer.shadowMap.needsUpdate = hasAnyShadowCaster;
           }
         },
       });
@@ -488,6 +599,7 @@ export function createRailSceneEngine(options: RailSceneEngineOptions): RailScen
     } else {
       lightingRig.setPreset(activeLightingPreset);
     }
+    freezeStaticSubtree(lightingRig.root);
 
     const templates = options.e235Templates ?? createE235FallbackTemplates(registry);
     consistRenderer = new E235ConsistRenderer(templates, registry);
@@ -506,6 +618,7 @@ export function createRailSceneEngine(options: RailSceneEngineOptions): RailScen
       registry,
     });
     scene.add(railAdapter.root);
+    freezeStaticSubtree(railAdapter.root);
 
     // Register station canopy fluorescent fill anchors (Shin-Okubo Track 2 & Shinjuku Track 14)
     // from cool-white platform canopy lamps (excluding warm sodium road underpass lamps 0xffaa55).
@@ -538,6 +651,13 @@ export function createRailSceneEngine(options: RailSceneEngineOptions): RailScen
       qualityTier: activeQuality,
     });
     scene.add(cityAdapter.root);
+    freezeStaticSubtree(cityAdapter.root);
+    refreshCachedStreetLamps();
+    refreshShadowCasterState();
+    lastRailCanopyEmissive = Number.NaN;
+    lastPlanX = Number.NaN;
+    lastPlanZ = Number.NaN;
+    lastPlanSpeedMps = Number.NaN;
 
     cameraRig = new RailCameraRig({
       initialPreset: activeCameraPreset,
@@ -581,12 +701,18 @@ export function createRailSceneEngine(options: RailSceneEngineOptions): RailScen
             });
 
         if (mounted && mountEpoch === expectedEpoch) {
+          trackE235TemplateSet(registry, nextTemplates);
           cabinController?.dispose();
           consistRenderer?.dispose();
           consistRenderer = new E235ConsistRenderer(nextTemplates, registry);
           scene.add(consistRenderer.root);
           cabinController = new CabinBayController(nextTemplates, consistRenderer, 7);
           e235SourceKind = nextTemplates.sourceKind;
+          refreshShadowCasterState();
+        } else {
+          const orphanRegistry = new GpuResourceRegistry();
+          trackE235TemplateSet(orphanRegistry, nextTemplates);
+          orphanRegistry.disposeAll();
         }
       } catch (err) {
         const message = err instanceof Error ? err.message : String(err);
@@ -625,6 +751,7 @@ export function createRailSceneEngine(options: RailSceneEngineOptions): RailScen
           mountedHeroGlbs?.dispose();
           mountedHeroGlbs = mountCorridorHeroInstances(templateMap, placements, registry);
           scene.add(mountedHeroGlbs.root);
+          freezeStaticSubtree(mountedHeroGlbs.root);
           heroInstanceCount = mountedHeroGlbs.totalInstances;
 
           // Hide matching W2-S1 procedural bounding-box proxies once real GLB hero meshes mount
@@ -632,6 +759,10 @@ export function createRailSceneEngine(options: RailSceneEngineOptions): RailScen
             mountedHeroGlbs.mountedAssetKeys.map((key) => corridorHeroAssets[key].id),
           );
           railAdapter?.setHeroProxyVisibility?.(hiddenProxyIds);
+        } else if (!mounted || mountEpoch !== expectedEpoch) {
+          for (const template of templateMap.templates.values()) {
+            disposeObject3DResources(template);
+          }
         }
       }
     }
@@ -676,6 +807,12 @@ export function createRailSceneEngine(options: RailSceneEngineOptions): RailScen
 
     registry.disposeAll();
     scene.clear();
+    telemetry.reset();
+    cachedStreetLamps = [];
+    lastRailCanopyEmissive = Number.NaN;
+    lastPlanX = Number.NaN;
+    lastPlanZ = Number.NaN;
+    lastPlanSpeedMps = Number.NaN;
     mounted = false;
     contextLost = false;
     lastTotalStreetLamps = 0;
@@ -782,12 +919,20 @@ export function createRailSceneEngine(options: RailSceneEngineOptions): RailScen
             registry,
             qualityTier: activeQuality,
           });
+          freezeStaticSubtree(cityAdapter.root);
+          refreshCachedStreetLamps();
+          refreshShadowCasterState();
         }
       }
       if (config.qualityTier !== undefined) {
         activeQuality = config.qualityTier;
         lightingRig?.setQualityTier(activeQuality);
         cityAdapter?.updateQualityTier?.(activeQuality);
+        if (cityAdapter) {
+          freezeStaticSubtree(cityAdapter.root);
+        }
+        refreshCachedStreetLamps();
+        refreshShadowCasterState();
       }
       if (config.width !== undefined || config.height !== undefined || config.dpr !== undefined) {
         viewportWidth = config.width ?? viewportWidth;
@@ -898,6 +1043,11 @@ export function createRailSceneEngine(options: RailSceneEngineOptions): RailScen
       activeQuality = tier;
       lightingRig?.setQualityTier(tier);
       cityAdapter?.updateQualityTier?.(tier);
+      if (cityAdapter) {
+        freezeStaticSubtree(cityAdapter.root);
+      }
+      refreshCachedStreetLamps();
+      refreshShadowCasterState();
       if (renderer && !deterministicLocked) {
         const cap = tier === 'compat' ? 1 : tier === 'high' ? 2 : 1.5;
         renderer.setPixelRatio(Math.min(viewportDpr, cap));
