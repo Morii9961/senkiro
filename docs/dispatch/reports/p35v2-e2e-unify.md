@@ -162,3 +162,46 @@ PowerShell 使用 `SENKIRO_E2E_PORT`。下表的 `PW` 为 `pnpm --filter @senkir
 对第 52 条，先在现有预览流程比对两路 Range 的请求抵达和响应 `finish/close`。若需增加观测，最小临时写区是 `apps/web/vite.config.ts`，适用于 `/tiles/` 和 `/assets/` 两条路径。收到服务端证据再定位 Vite 或浏览器端，当前证据不足以裁定改动服务逻辑。
 
 状态维持 `BLOCKED`。两处探针均已撤除且未提交，未改票夹或应用行为。Turbo 未执行，main 检出和共享缓存未操作。诊断轮不计入验收，最终候选两轮四配置尚未开始。
+
+## 7. 第三次批复执行记录（2026-12-15）
+
+从干净 `2fd9581c0a2b2624db3eaf691e5f2972f57f3e49` 续做。原报告和证据保留。本次只在 Vite 配置和既有 `p35v2-e2e-unify.spec.ts` 内做临时实验。保持原 WebKit 长序列、原有错误断言、超时和重试。隔离 A/B 单独运行两个新增诊断样本，不计入验收。
+
+### 原版预览的双路 Range 对照
+
+预览观测中间件注册在 `senkiroTiles()` 前，记录请求编号、到达、Range、HTTP 状态、Content-Range、`finish`、`close` 和是否提前关闭。沿用原版生产 `dist`、响应和缓存配置。端口 27668 执行 `PW --project=webkit --trace=on '--reporter=list,json' "--output=$testOutput"`。首跑退出 `1`，71 项收集、70 通过、0 跳过、1 失败，耗时 10.7 分钟。
+
+观测首跑共记录 2,185 条 PMTiles 请求到达、2,163 条 HTTP 206 响应完成、2,185 条 close，其中 22 条为提前关闭。正常 206 样本覆盖两路，`/tiles/` 935 条，`/assets/` 1,228 条。数量是这一轮的服务端事件，不能把 22 条提前关闭归到本次失败。
+
+唯一失败为 WebKit 第 52 条桌面 Atlas 与 Route 切换用例（worker 0，53.648 秒）。页面第一次导航 5.448 秒，随后 `data-map-status` 卡在 loading，原 45 秒断言失败。trace 中断言动作耗时 48.025 秒。Route 尚未打开。按 URL、Range、起始时间和相邻请求对齐，这个用例仅有以下两条 PMTiles 请求，未见替代匹配。
+
+| 路径 | 浏览器开始（epoch ms） | 服务端请求编号 | 到达 → finish → close（epoch ms） | 服务端结果 | 浏览器 trace |
+| --- | ---: | --- | --- | --- | --- |
+| `/tiles/kansai-rail.pmtiles` | 1797302366585 | `29132:1759` | 1797302366586 → 1797302366586 → 1797302366586 | 206，`bytes 0-16383/2418343`，正常关闭 | Range `bytes=0-16383`，status/time 为 -1 |
+| `/assets/kansai-basemap.odbl-BePdAZcp.pmtiles` | 1797302366586 | `29132:1760` | 1797302366586 → 1797302366587 → 1797302366587 | 206，`bytes 0-16383/12155300`，正常关闭 | 同 Range，status/time 为 -1 |
+
+两条均为**服务端已结束、浏览器 trace 未记录完成**的情形。时钟分辨率为毫秒，服务端耗时约 0–1 ms。Node 响应 `finish` 不能证明 WebKit 已收到。现有证据把缺口定位在 Node 响应结束之后至浏览器记录响应之间，无法区分传输、WebKit 网络进程处理或追踪事件本身。第 54、55、59 条在 worker 1 通过，用时 6.9、6.6、7.7 秒。上一轮第 54 条的上下文丢失和旧 Route 超时没有在本轮原序复现。
+
+证据为 `%TEMP%\senkiro-w5-s2-preview-observe-range.jsonl`、同前缀 `.log` 与 `.json`，失败 trace 位于 `%TEMP%\senkiro-w5-s2-preview-observe\p35v2-layout-Atlas-full-th-6c048-d-Back-returns-cross-render-webkit\trace.zip`。原版长序列这一轮没有再复跑。
+
+### MapLibre 发布入口的受控 A/B
+
+Vite 构建插件使用了实际 ID `maplibre-gl@5.24.1/.../dist/maplibre-gl.js`。两臂各唯一命中同一片元编译失败分支。A 记录实测 `isContextLost()` 后沿用抛错。B 只在该值为真时复用 `failedToCreate`。显式环境变量分别选 A/B。生成产物及运行分支日志都验得臂标记，只有 B 可命中保护分支标记。
+
+| 臂 | 命令与端口 | 构建及 E2E |
+| --- | --- | --- |
+| A | `pnpm exec vite build --configLoader native`，再运行 `PW p35v2-e2e-unify.spec.ts --project=webkit --grep '@shader-diagnostic' --trace=on '--reporter=list,json' "--output=$testOutput"`，27669 | 构建 0，`assets/esm-DTMiGzmz.js`。E2E 0，2/2，18.3 秒 |
+| B | 同一命令，27670 | 构建 0，`assets/esm-b6V4lJQa.js`。E2E 0，2/2，16.3 秒 |
+
+| 受控样本 | A 原失败分支 | B 条件保护 |
+| --- | --- | --- |
+| 实际 WebGL 上下文丢失 | `WEBGL_lose_context` 在目标 shader 编译后触发丢失，失败分支读到 true。页面抛 `Could not compile fragment shader: null`。画布恢复后再次绘制并达到 loaded | 同样读到 true，实际命中保护分支，页面没有该 shader 异常。画布恢复后再次绘制并达到 loaded |
+| 上下文存活，真实 GLSL 编译失败 | 同样编译故意无效的 GLSL，失败分支读到 false，抛有原生语法诊断的错误 | 读到 false，保护分支未执行，抛同类有诊断的错误 |
+
+WebKit 报告的渲染器为 Apple GPU。A、B 的受控丢失均记录到画布丢失和恢复事件。四条受控 trace 中均未出现自然故障中的原生 `WebGL: context lost.` 控制台日志。本实验未注入或过滤该日志，原有门禁保持原状。受控证据支持 B 消除**已发生上下文丢失时的伴随异常**，不支持 B 能预防原生丢失或长序列停顿，也不能据此确认历史两次 Route 超时同源。证据为 `%TEMP%\senkiro-w5-s2-shader-ab-A*`、同前缀 `-B*` 的构建、测试、JSON 和 trace。
+
+### 净版与待裁定
+
+Vite 配置和测试文件对起点执行 `git diff --exit-code` 退出 0。随后净版 `pnpm exec vite build --configLoader native` 退出 0，搜索诊断标记退出 1（无命中）。净版构建日志为 `%TEMP%\senkiro-w5-s2-shader-ab-clean-build.log`。本次未改依赖发布文件、共享 store、workspace 或锁文件，也未运行 Turbo。原 Playwright 预览入口使用 Vite 默认配置加载器，运行期间 Vite 在任务树 `apps/web/node_modules/.vite-temp` 自动生成并清理临时配置，结束后核对该目录为空。A/B 构建和净版构建均使用 native loader 避免该类构建临时配置。见 [Vite 配置加载器说明](https://vite.dev/config/#debugging-the-config-file-in-vs-code)。
+
+最小正式候选方案仍待裁定。若只处理 MapLibre 伴随异常，可移植 B 在**发布入口**确认有效的单点保护并保留普通错误和原生丢失日志。作为依赖补丁落地需另批 `pnpm-workspace.yaml`、`pnpm-lock.yaml` 和 MapLibre 5.24.1 patch 文件。该措施不能解除门禁。优先沿原序采集 WebKit 对这两条 Range 的 response/finished/failed 协议事件，并与已有服务端编号和时间对齐。若需要改变预览配置加载方式以避免工具临时配置，先裁定该运行器范围。仅在确认传输或浏览器端缺口后选择修复，无证据支持现在改 PMTiles 服务逻辑。维持 `BLOCKED`，诊断未计入正式验收，最终候选两轮四配置尚未启动。
