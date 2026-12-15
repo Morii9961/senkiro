@@ -2,11 +2,11 @@
   "schema_version": "1.1",
   "project_id": "senkiro.main",
   "project_name": "SENKIRO",
-  "snapshot_at": "2026-12-14T16:56:00+08:00",
+  "snapshot_at": "2026-12-15T16:12:00+08:00",
   "source": {
     "branch": "integration/phase-3.5-3d",
     "base_main_sha": "a1a4eb6",
-    "integration_sha": "c260f08",
+    "integration_sha": "80bad7c",
     "round_2_integration_sha": "a938370",
     "tests_rerun": true,
     "basis": [
@@ -32,7 +32,7 @@
     "note": "2026-12-06 Morii 决定由原 Claude 总控窗口继续。验收与退回记录见 docs/dispatch/phase-3.5/README.md 末节。"
   },
   "stage": "phase_3_5_round_2",
-  "summary": "Phase 3.5 第一轮 19 单（含 Exhibition Timetable UI 重构 P3.5-UI）已发布 main@a489c20。第二轮功能修订（W3–W5，integration/phase-3.5）与 SENKIRO 3D 并行线（P3.5-3D-W0..W4，integration/phase-3.5-3d，总控 Gemini 4 Neon）双线推进；3D 线 Wave 0–3 全部收官（12/13 已合入，含 W3-S2 c260f08，21/21 E2E 过、入口 198.4 kB gzip），W4 Stage 1（3D 门控清零）已建树放行。",
+  "summary": "Phase 3.5 第一轮 19 单（含 Exhibition Timetable UI 重构 P3.5-UI）已发布 main@a489c20。第二轮功能修订（W3–W5，integration/phase-3.5）与 SENKIRO 3D 并行线（P3.5-3D-W0..W4，integration/phase-3.5-3d，总控 Gemini 4 Neon）双线推进；3D 线 Wave 0–3 全收官且 W4 Stage 1 已合入 80bad7c（3D 线自身 100% 过 Exit Gate 门控：三角形 ≤ 825k / 4 组 --enforce 全 0 / 21/21 E2E 过 / 入口 198.4 kB gzip），仅余 Stage 2 等功能线 W5 封板后双线汇合。",
   "overall_progress": null,
   "milestones": [
     {
@@ -317,7 +317,7 @@
       "id": "p35_3d_parallel",
       "title": "Phase 3.5 SENKIRO 3D 并行线：新大久保→新宿内环 14 番线垂直切片（W0–W4 共 13 单）",
       "priority": "P1",
-      "result": "独立集成线 integration/phase-3.5-3d（起点 a938370，最新合入 W3-S2 c260f08），总控 Gemini 4 Neon；Wave 0–3 已稳固合入 12/13（21/21 E2E 过、入口 198.4 kB gzip），W4 Stage 1（3D 门控清零）已建树放行，详见 docs/dispatch/phase-3.5/3d/README.md。"
+      "result": "独立集成线 integration/phase-3.5-3d（起点 a938370，最新合入 W4 Stage 1 80bad7c），总控 Gemini 4 Neon；3D 线自身已 100% 过 Exit Gate 门控（三角形 ≤ 825k / draw calls ≤ 94 / 4 组 --enforce 退出 0 / 21/21 E2E 过 / 入口 198.4 kB gzip），静待功能线 W5 封板后由 Codex Sol 执行 Stage 2 双线汇合。"
     },
     {
       "id": "p35_round2",
@@ -1074,7 +1074,7 @@
     "launch_prompts": "docs/dispatch/phase-3.5/3d/启动词合集.md",
     "board": "docs/dispatch/phase-3.5/3d/BOARD.md",
     "corridor": "新大久保 JY16 → 新宿 JY17（山手线内环 · 14 番线）",
-    "board_updated_at": "2026-12-14T16:56:00+08:00",
+    "board_updated_at": "2026-12-15T16:12:00+08:00",
     "units": [
       {
         "id": "P3.5-3D-W0-S1",
@@ -1249,11 +1249,14 @@
         "wave": "W4",
         "title": "Exit Gate 3.5-3D 终验与双线汇合准备",
         "executor": "Gemini 4 Neon（Stage 1）+ Codex GPT-6.2 Sol（Stage 2）",
-        "window_state": "in_progress",
+        "window_state": "stage1_merged",
+        "head": "833d327",
+        "merge": "80bad7c",
         "worktree": "E:/Workteree/SENKIRO/p35-3d-exit",
         "brief": "docs/dispatch/phase-3.5/3d/w4-exit-gate.md",
-        "last_handback": "Stage 1 已建树放行（清三角形 1.90M→≤1M / 兼容 CPU 7.42→≤6ms / 夜景车窗）",
-        "next_step": "立即开窗跑 Stage 1；Stage 2 待功能线 integration/phase-3.5 W5 封板后由 Codex Sol 双线汇合"
+        "report": "docs/dispatch/reports/p35-3d-exit.md",
+        "last_handback": "Stage 1 合入 80bad7c（833d327）；三角形 ≤ 825k、draw calls ≤ 94、4 组 --enforce 退出 0、K4 夜景窗 124.81、主控复跑 21/21 E2E 过",
+        "next_step": "等功能线 integration/phase-3.5 W5 封板后由 Codex Sol 启动 Stage 2 双线汇合与终签"
       }
     ]
   }

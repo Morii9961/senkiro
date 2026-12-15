@@ -2,7 +2,7 @@
 
 | 正式单号 | 波次 | 执行模型 | 工作树 / 分支 | 放行前提 |
 |---|---|---|---|---|
-| `P3.5-3D-W4` | Wave 4（收官终验） | **Gemini 4 Neon**（Stage 1 3D 门控清零）+ **Codex GPT-6.2 Sol**（Stage 2 双线汇合与跨模型终签） | `E:\Workteree\SENKIRO\p35-3d-exit` / `feat/p35-3d-exit` | **Stage 1 已放行（2026-12-14，Wave 0–3 12/13 全收官，工作树已建）** |
+| `P3.5-3D-W4` | Wave 4（收官终验） | **Gemini 4 Neon**（Stage 1 3D 门控清零，**已合入 `80bad7c`**）+ **Codex GPT-6.2 Sol**（Stage 2 双线汇合与跨模型终签） | `E:\Workteree\SENKIRO\p35-3d-exit` / `feat/p35-3d-exit` | **Stage 1 已验收合入 `80bad7c`（3D 线自身 100% 过门控）；Stage 2 等功能线 `integration/phase-3.5` W5 封板后启动** |
 
 **来由**　在 `W0–W3` 全部合入 `integration/phase-3.5-3d` 后，执行 **Exit Gate 3.5-3D** 终验：同步最新功能线 `integration/phase-3.5`（含功能线第二轮 W4/W5 成果），零退化验证新旧全部测试，跑满 24+ 组视觉回归与性能分位门槛，核验全部外部资产授权与归因清单，形成可供 Morii 审定并合入主线的发布候选。
 
@@ -25,7 +25,17 @@
   1. **主视图三角形 `1,906,135` → `≤ 1,000,000`（不删 R1 细节！）**：在 `packages/rail-3d-scene` 的 `corridor-hero-loader.ts` / `engine.ts` 中落实 `corridorHeroAssets.*.lodDistancesM`（`canopy 180 m`、`bench 55 m`、`information/stairGuard 60 m`、`portal 200 m`、`okubo 250 m`、`oguard 320 m` 等）的分站/分块视锥剔除或逐帧按相机距离动态更新 `InstancedMesh` 可见子集（停靠新宿时不提交 1.2 km 外新大久保的 32 跨高精雨棚与立柱，反之亦然），保证全通道 `draw calls ≤ 400` 且主视图峰值三角形稳落 **`≤ 900,000`**（`< 1,000,000` 门控）。
   2. **Chrome 兼容档 CPU P95 `7.421 ms` → `≤ 6.0 ms` 与 10× 进出堆稳定性**：排查并消除 `packages/rail-3d-scene/src/engine.ts` / `world-adapters.ts` / `sky-ibl-shadow.ts` 中每帧冗余矩阵重算、重复对象分配、频繁材质遍历或 `compat` 档不必要更新，令 Chrome 与 Edge 的 `default` & `compat` 四组 `profile-3d.mjs --enforce` 全部退出 `0`（CPU P95 `≤ 6 ms`、帧间隔 P50/P95/P99 全过），并复核 10× 进出整页 JS heap 平稳无持续增长。
   3. **夜景 K4 近侧车窗亮度（`1.64` → 清晰可读）与轨床运动差分核验**：在 `packages/rail-3d-scene`（`e235-assembler.ts` / `sky-ibl-shadow.ts`）于 `night`/`blue_hour` 为 E235 外部客室窗叠加柔和暖白室内发光/反射微调（模拟真实东京夜间山手线亮灯车厢），同时严守曝光钳位 `[0.88, 1.38]` 与客舱切入隐藏 `mat_e235_glass_ext` 规则；复跑 `shots-3d.mjs` 检查 K4 夜景近侧车窗选区亮度显著提升且 K1 轨床运动差分无共面闪烁，并确保 `bundle.spec.ts` 入口仍 `< 200 KiB gzip`。
-- **Stage 2 · 双线无损汇合与终签（Codex GPT-6.2 Sol · 等 Morii 确认功能线 `integration/phase-3.5` W5 封板后启动）**：合并最终冻结的 `integration/phase-3.5`（当前已至 `a6c7867`，功能线正在收尾 `W5-S2`/`W5-S4`），消解极少量入口/字体/锁文件冲突，跑通全仓新旧测试 + 21 项 3D E2E + 署名与授权终审，产出最终发布候选 `docs/dispatch/reports/p35-3d-exit.md`。
+- **Stage 2 · 双线无损汇合与终签（Codex GPT-6.2 Sol · 等 Morii 确认功能线 `integration/phase-3.5` W5 封板后启动）**：合并最终冻结的 `integration/phase-3.5`（截至 2026-12-15 16:06 功能线已至 `2b235a1`，仍在收尾 `W5-S2` WebKit GPU 观测），消解极少量入口/字体/锁文件冲突，顺手或视 Morii 裁定收口 `corridor-hero-loader.ts` 跨 GLB 同名材质去重导致新宿柱标显示 `JY16` 的既有瑕疵，跑通全仓新旧测试 + 21 项 3D E2E + 四组 `profile-3d.mjs --enforce` + 署名与授权终审，产出最终发布候选 `docs/dispatch/reports/p35-3d-exit.md`。
+
+## Stage 1 验收与合入记录（总控 2026-12-15）
+- **候选提交 / 报告**：`feat/p35-3d-exit` @ `833d3272f0eef4e7f8ebce14cf13de2dd34b28d1`（代码 `d845eae`，11 文件全部合规，零测试/门控阈值修改，零删除 `W1-S4 R1` 近景细节，两笔提交仅含 Gemini 署名）· [p35-3d-exit.md](../../reports/p35-3d-exit.md)
+- **集成线合入**：纯 `--no-ff` 合入 `integration/phase-3.5-3d@80bad7c26fac06640989f82a4222de7f43766971`（无署名行）。
+- **核心门控清零实绩**：
+  - 主视图峰值三角形：`1,906,135` → **`818,536–825,550`**（`≤ 1,000,000` PASS）；全通道 draw calls `252` → **`94`**（兼容档 `227` → **`90`**，`≤ 400` PASS）。
+  - Chrome/Edge × default/compat 四组 `profile-3d.mjs --enforce` 全部退出 **`0`**（Chrome 兼容档 CPU P95 `7.421 ms` → **`3.370 ms`**，10× 进出 `0` 残留 GL 上下文）。
+  - 夜景 K4 近侧车窗平均亮度 `1.64` → **`124.81`**（蓝调 `119.87`），K1 静止差分 `0`，48 回归图 + 32 差分热图 0 报错。
+- **主控独立复核（`80bad7c`，隔离 `$env:TURBO_CACHE_DIR`）**：`pnpm check`（Biome 849 文件 + 19/19 typecheck）退出 0、`@senkiro/rail-3d-scene` 22/22 退出 0、`@senkiro/rail-3d-assets` 57/57 退出 0、`@senkiro/web build` 退出 0、Playwright 21/21（`bundle.spec.ts` + `p35-3d-corridor.spec.ts` + `p35-3d-isolation.spec.ts`）退出 0（入口 **`198.4 kB gzip`**）。
+- **待 Stage 2 顺带/可选收口项**：`corridor-hero-loader.ts` 既有的按 `mat.name` 跨 GLB 去重逻辑会使后加载的 `column` 复用 `columnJy16` 贴图（新宿站台柱标显示 `JY16`）；另待集显补充验证（如需要）。
 
 ## 独立窗口启动词（Stage 1 · 3D 门控清零 · 总控定稿 2026-12-14）
 

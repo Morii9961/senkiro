@@ -98,7 +98,7 @@
         <div style="text-align:right;">
           <div class="muted">当前所处项目坐标</div>
           <div class="ok" style="font-weight:700;">Phase 3.5 第二轮修订 &amp; 3D 并行线推进中 · main@a489c20</div>
-          <div class="muted mono">快照：2026-12-14 16:56</div>
+          <div class="muted mono">快照：2026-12-15 16:12</div>
         </div>
       </div>
 
@@ -158,9 +158,9 @@
     <section class="card" id="p35-3d-sessions">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
         <h2 style="margin:0;">Phase 3.5 · SENKIRO 3D 并行开发线（P3.5-3D）</h2>
-        <span class="muted mono">更新于 2026-12-14 16:56 · integration/phase-3.5-3d</span>
+        <span class="muted mono">更新于 2026-12-15 16:12 · integration/phase-3.5-3d</span>
       </div>
-      <p><strong>共 13 单（5 波） · 已稳固合入 12（Wave 0 / 1 / 2 / 3 全波收官，含 W3-S2 c260f08，21/21 E2E 过） · 立即开窗 1（W4 Stage 1 3D 门控清零）</strong> · 主控 Gemini 4 Neon · 目标走廊：新大久保 JY16 → 新宿 JY17（山手线内环 14 番线） · <a href="../dispatch/phase-3.5/3d/README.md">总计划</a> · <a href="../dispatch/phase-3.5/3d/启动词合集.md">启动词合集</a> · <a href="../dispatch/phase-3.5/3d/technical-research.md">技术预研</a></p>
+      <p><strong>共 13 单（5 波） · Wave 0–3 全收官 + W4 Stage 1 已合入 80bad7c（3D 线自身 100% 过门控：三角形 ≤ 825k / 4 组 --enforce 全 0 / 21/21 E2E 过） · 仅余 Stage 2 双线汇合</strong> · 主控 Gemini 4 Neon · 目标走廊：新大久保 JY16 → 新宿 JY17（山手线内环 14 番线） · <a href="../dispatch/phase-3.5/3d/README.md">总计划</a> · <a href="../dispatch/phase-3.5/3d/启动词合集.md">启动词合集</a> · <a href="../dispatch/phase-3.5/3d/technical-research.md">技术预研</a></p>
       <table><thead><tr><th>单号 / 波次</th><th>内容</th><th>执行模型</th><th>状态</th><th>最近一次回执</th><th>下一步</th></tr></thead><tbody>
           <tr><td><a href="../dispatch/phase-3.5/3d/w0-s1-spatial-research.md">P3.5-3D-W0-S1</a></td><td>数据源授权、PLATEAU/GSI 空间基准与样本片勘测</td><td>Gemini 4 Hydrogen</td><td class="ok"><strong>已合入 0be0a52</strong></td><td>合入 0be0a52（64b6790）；Q1–Q5 已裁定，Wave 0 收官</td><td>无</td></tr>
           <tr><td><a href="../dispatch/phase-3.5/3d/w0-s2-track-research.md">P3.5-3D-W0-S2</a></td><td>新大久保→新宿 14 番线方向轨、纵断控制点与站内锚点核查</td><td>Gemini 4 Hydrogen</td><td class="ok"><strong>已合入 1f9bc19</strong></td><td>合入 1f9bc19（35ba05f）；D3D-1 锁定示意进站与禁同步开门</td><td>无</td></tr>
@@ -174,7 +174,7 @@
           <tr><td><a href="../dispatch/phase-3.5/3d/w2-s3-scene-engine.md">P3.5-3D-W2-S3</a></td><td>WebGL2 列车场景引擎、四时段光照与流式调度</td><td>Gemini 4 Neon</td><td class="ok"><strong>已合入 b847d45</strong></td><td>终版合入 b847d45（091038f）；实景总装 241–306 Draw Call、10× 回收归零、18/18 单测与 19/19 check &amp; build 过</td><td>无（Wave 2 收官，已放行 W3-S1）</td></tr>
           <tr><td><a href="../dispatch/phase-3.5/3d/w3-s1-web-slice.md">P3.5-3D-W3-S1</a></td><td>垂直切片 V 前端集成、双向站内联动与返回快照</td><td>Gemini 4 Neon</td><td class="ok"><strong>已合入 b53e8f3</strong></td><td>合入 b53e8f3（0d511a5）；294/294 单测、8/8 bundle（198.4 kB gzip）、24/24 实拍 PASS</td><td>无（已放行 W3-S2）</td></tr>
           <tr><td><a href="../dispatch/phase-3.5/3d/w3-s2-qa-harness.md">P3.5-3D-W3-S2</a></td><td>K0–K5 四时段巡游、性能门控与故障隔离 QA 基建</td><td>Codex GPT-6.2 Sol</td><td class="ok"><strong>已合入 c260f08</strong></td><td>合入 c260f08（58a3df0）；21/21 E2E、198.4 kB gzip、48 图+32 热图；抓出三角形与兼容 CPU 阻塞</td><td>无（Wave 3 收官，已放行 W4 Stage 1）</td></tr>
-          <tr><td><a href="../dispatch/phase-3.5/3d/w4-exit-gate.md">P3.5-3D-W4</a></td><td>Exit Gate 3.5-3D 终验与双线汇合准备</td><td>Gemini 4 Neon（Stage 1）+ Codex GPT-6.2 Sol（Stage 2）</td><td class="pri"><strong>Stage 1 已建树放行</strong></td><td>W4 Stage 1 已放行（清三角形 1.90M→≤1M / 兼容 CPU 7.42→≤6ms / 夜景车窗）</td><td>立即开窗跑 Stage 1；Stage 2 等功能线 W5 封板</td></tr>
+          <tr><td><a href="../dispatch/phase-3.5/3d/w4-exit-gate.md">P3.5-3D-W4</a></td><td>Exit Gate 3.5-3D 终验与双线汇合准备</td><td>Gemini 4 Neon（Stage 1）+ Codex GPT-6.2 Sol（Stage 2）</td><td class="ok"><strong>Stage 1 已合入 80bad7c</strong></td><td>Stage 1 合入 80bad7c（833d327）；三角形 ≤ 825k、draw calls ≤ 94、4 组 --enforce 退出 0、K4 夜景窗 124.81、21/21 E2E 过</td><td>等功能线 W5 封板启动 Stage 2（Codex Sol 双线汇合）</td></tr>
       </tbody></table>
     </section>
     <!-- P35-3D-BOARD:END -->
@@ -211,8 +211,8 @@
           <div class="muted">SQLite 四维制霸、3 套原创纪念票、关西车辆图鉴；Exit Gate 3 通过，已并入 main。</div>
         </div>
         <div class="subcard active">
-          <div style="display:flex;justify-content:space-between;"><strong>Phase 3.5 · Web MVP 体验修订</strong><span class="mono pri">第二轮 7/11 · 3D 线 12/13（Wave 0–3 全收官）</span></div>
-          <div class="bar"><div style="width:92.3%;background:var(--primary)"></div></div>
+          <div style="display:flex;justify-content:space-between;"><strong>Phase 3.5 · Web MVP 体验修订</strong><span class="mono ok">第二轮 7/11 · 3D 线 Stage 1 全绿（12.5/13）</span></div>
+          <div class="bar"><div style="width:96.2%;background:var(--success)"></div></div>
           <div class="muted">第一轮 19 单（含 P3.5-UI 重构）已发布 main@a489c20；功能线第二轮 <a href="../dispatch/phase-3.5/round-2/README.md">W3–W5</a> 与 <a href="../dispatch/phase-3.5/3d/README.md">SENKIRO 3D 并行线（W0–W4）</a> 双线推进。</div>
         </div>
         <div class="subcard">
