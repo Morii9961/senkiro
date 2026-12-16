@@ -27,3 +27,16 @@
 - W5-S3：从纪念票等页签切到足迹时，足迹整页铺满右页而其他页签仍是 64rem，“半屏”按钮右移约 70px，看是否要统一。
 - W4-S6：连络券在真实录入界面上的 E2E。
 - 以上的写区在本单开工时由总控按当时的文件归属批给本单。
+
+## 开工批复与独立窗口启动词（2026-12-16）
+
+W5-S2 已合入 `f869acb`。以总控从集成线建立的 `feat/p35v2-exit` 为准。以下内容可直接交给 Claude Opus 5.5 独立窗口。
+
+```text
+你负责 SENKIRO Phase 3.5 第二轮 P3.5-W5-S4「原话复核与发布前验收」，用简体中文。先核实执行模型为 Claude Opus 5.5。若不符，开工前报总控。工作树 E:\Workteree\SENKIRO\p35v2-exit，分支 feat/p35v2-exit。若未挂载，可执行 git -C "E:\SENKIRO\worktrees\integration-phase-3.5" worktree add "E:\Workteree\SENKIRO\p35v2-exit" feat/p35v2-exit。不要在 E:\SENKIRO 的 main 检出中写入。核对路径、分支、干净状态和完整 HEAD，确认包含 f869acb。冻结锁文件安装依赖，Turbo 缓存显式限定在任务树内。
+先读 docs/dispatch/phase-3.5/round-2/w5-s4-exit.md 全文、同目录 README.md、docs/dispatch/mvp-revision/original-round-2.md、docs/dispatch/HANDOFF_PROTOCOL.md 及 docs/dispatch/reports/p35v2-e2e-unify.md 第 13 节。
+按派单逐条复核 9 条原话与原图，实拍 1440×900 和 390×844 两种视口、深浅主题，zh-CN 全部，ja 和 en 各模块抽查。逐张打开核看，记录截图索引和证据，发现问题后同机位复拍。不要将合成数据、截图或自动化通过写成真机或人工签收。
+除原 ownedPaths 外，以下范围已获批。车辆详情线路间距只动 apps/web/src/features/vehicles/vehicles.module.css 的配属线路样式。足迹页签切换先实测半屏按钮位移，确需调整时限 apps/web/src/shell/AppShell.module.css 和同目录的 ModulePage.module.css 中与该页标题定位相关的规则，保留足迹整页地图宽度。多段候选线路记号间的箭头和真实录入连络券 E2E 分别只在 apps/web/tests/e2e/p35v2-entry.spec.ts、p35v2-tickets.spec.ts 补覆盖。没有可走通的真实路径就报告阻塞位置，不伪造数据或跳过断言。其他写区、依赖或契约变化先报总控。
+统一执行 pnpm --filter @senkiro/web fonts:subset 和 pnpm --filter @senkiro/web fonts:check，核实缺字为零。全部变更提交后，在同一代码提交、同一生产构建上用 PowerShell 设置空闲 SENKIRO_E2E_PORT，四项目全量连续三轮。执行前确认所有项目均在清单内。保留每轮命令、退出码、耗时、通过和跳过原因，失败先定位，不增重试、不放宽超时或断言。逐轮结果、9 条对照、遗留边界写入 docs/dispatch/reports/p35v2-exit.md，截图按派单存放，不入库。
+每笔提交正文后空一行，仅加 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>，核对实际 trailer。完成后向总控回交分支、完整 HEAD、代码基线、报告与截图路径、实测结果及未测项。不要合并、推送或发布。
+```

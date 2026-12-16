@@ -846,6 +846,16 @@
       "refs": [
         "docs/dispatch/phase-3.5/round-2/w5-s2-e2e-unify.md"
       ]
+    },
+    {
+      "id": "p35_round2_w5s2_merged",
+      "date": "2026-12-16",
+      "by": "P3.5-Coord",
+      "decision": "W5-S2 回交 5cf5e37，合入 f869acb。候选两轮和集成复验均 296 通过、2 项按需截图跳过。集成线 1,263 项单测通过。W5-S4 前置已齐，独立执行 9 条原话复核和三轮发布前验收。",
+      "refs": [
+        "docs/dispatch/phase-3.5/round-2/w5-s2-e2e-unify.md",
+        "docs/dispatch/phase-3.5/round-2/w5-s4-exit.md"
+      ]
     }
   ],
   "phase_3_5": {
@@ -1225,16 +1235,16 @@
       {
         "id": "P3.5-W5-S2",
         "title": "E2E 统一与稳定性",
-        "status": "blocked",
+        "status": "merged",
         "executor": "Codex Sol",
         "brief": "docs/dispatch/phase-3.5/round-2/w5-s2-e2e-unify.md",
         "worktree": "E:/Workteree/SENKIRO/p35v2-e2e-unify",
         "review": "2026-12-14 放行",
-        "state_note": "Windows 文件级进程隔离候选已提交，尚未合入",
-        "window_state": "in_progress",
-        "last_handback": "29109d6 BLOCKED，WebKit 隔离对照 71/71，Firefox 冷缓存定点 10/10",
-        "next_step": "最终候选核验根门禁和两轮四配置，复核实跑顺序及 GPU 退出",
-        "head": "29109d6"
+        "state_note": "候选两轮及集成复验通过，Windows WebKit 长进程仍有残余风险",
+        "window_state": "merged",
+        "last_handback": "5cf5e37 合入（f869acb），两轮及集成复验各 296 过、2 按需跳过",
+        "next_step": "发布前独立三轮转 W5-S4",
+        "head": "5cf5e37"
       },
       {
         "id": "P3.5-W5-S3",
@@ -1258,10 +1268,10 @@
         "brief": "docs/dispatch/phase-3.5/round-2/w5-s4-exit.md",
         "worktree": "E:/Workteree/SENKIRO/p35v2-exit",
         "review": "2026-12-14 放行",
-        "state_note": "等 W5-S2 合入",
-        "window_state": "waiting",
+        "state_note": "前置已齐，写区与启动词已就绪",
+        "window_state": "not_opened",
         "last_handback": "—",
-        "next_step": "W5-S2 合入后总控建 feat/p35v2-exit、发启动词"
+        "next_step": "按派单末尾启动词开 Opus 独立窗口，核对 9 条原话并跑三轮四配置"
       }
     ],
     "launch_prompts": "docs/dispatch/phase-3.5/round-2/启动词合集.md",
@@ -1276,6 +1286,6 @@
         "next_step": "无"
       }
     ],
-    "board_updated_at": "2026-12-16T08:17:50+08:00"
+    "board_updated_at": "2026-12-16T13:13:13+08:00"
   }
 }
