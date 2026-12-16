@@ -41,6 +41,14 @@
 }
 
 /*
+ * The footprint map runs across the whole page, but the page head keeps the measure of the
+ * other Journey tabs, so the pane switch stays put when the tabs change (P3.5-W5-S4).
+ */
+.shell[data-layout="page"][data-journey-view="footprint"] [data-module-page] > header {
+  max-width: calc(var(--sk-page-measure) - 2 * var(--sk-page-gutter));
+}
+
+/*
  * Atlas full (option A): the label column folds away and the map takes the screen. With no
  * column, everything measured from its edge (status line, hub preview, column button)
  * moves to the screen edge.
