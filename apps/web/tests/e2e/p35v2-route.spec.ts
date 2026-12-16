@@ -57,6 +57,66 @@ test('clears Kansai endpoints when switching to Kanto @cross', async ({ page }) 
   }
 });
 
+test('shows the five Hankyu sources and replaces direction-specific references on swap @cross', async ({
+  page,
+}) => {
+  const dialog = await planRoute(page, hankyuFrom, hankyuTo, { theme: 'light' });
+  const card = routeCards(dialog).first();
+  const trigger = card.getByRole('button', { name: '数据性质：推导。查看溯源' });
+  const provenance = page.getByRole('dialog', { name: '数据溯源' });
+  const rows = provenance.getByRole('listitem');
+  const sources = [
+    ['阪急京都線 停車駅のご案内', 'https://www.hankyu.co.jp/station/pdf/map_railway_kyoto.pdf'],
+    ['PRiVACE 時刻表・料金', 'https://www.hankyu.co.jp/privace/info/index.html'],
+    ['大阪梅田駅 京都線 平日時刻表', 'https://www.hankyu.co.jp/station/html/HK-01_ky_2_w.html'],
+    [
+      '大阪梅田駅 京都線 土曜・休日時刻表',
+      'https://www.hankyu.co.jp/station/html/HK-01_ky_2_h.html',
+    ],
+    [
+      '国民の祝日について（令和8年・令和9年）',
+      'https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html',
+    ],
+  ] as const;
+
+  const expectFareAndNature = async () => {
+    await expect(fareTotals(card)).toHaveAttribute('data-fare-total', '410');
+    await expect(card.locator('[data-schedule-precision="frequency"]')).toHaveText(
+      copy.card.nature.frequency,
+    );
+    await expect(provenance.locator('dd[data-tone]')).toHaveText('推导');
+    await expect(provenance.getByRole('alert')).toHaveText(
+      '此数据为合成或推算数据，不代表官方实时或逐班精确信息。',
+    );
+  };
+
+  await trigger.click();
+  await expectFareAndNature();
+  await expect(rows).toHaveCount(sources.length);
+  for (const [i, [title, url]] of sources.entries()) {
+    await expect(rows.nth(i).getByText(title, { exact: true })).toBeVisible();
+    await expect(rows.nth(i).getByRole('link', { name: '打开来源页面' })).toHaveAttribute(
+      'href',
+      url,
+    );
+  }
+
+  const forwardId = await card.getAttribute('data-itinerary-id');
+  await page.keyboard.press('Escape');
+  await dialog.getByRole('button', { name: '交换出发与到达' }).click();
+  await expect.poll(() => search(page).get('from')).toBe(hankyuTo);
+  await expect(card).not.toHaveAttribute('data-itinerary-id', forwardId ?? '');
+  await trigger.click();
+  await expectFareAndNature();
+  await expect(rows).toHaveCount(sources.length);
+  await expect(provenance).not.toContainText('大阪梅田駅 京都線');
+  await expect(provenance.getByText('京都河原町駅 平日時刻表', { exact: true })).toBeVisible();
+  await expect(
+    provenance.getByText('京都河原町駅 土曜・休日時刻表', { exact: true }),
+  ).toBeVisible();
+  await expect(provenance.getByText(sources[4][0], { exact: true })).toBeVisible();
+});
+
 const captureDir = process.env.SENKIRO_P35V2_ROUTE_SHOTS;
 
 async function capture(page: Page, label: string) {

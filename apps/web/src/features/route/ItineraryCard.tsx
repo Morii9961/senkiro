@@ -19,6 +19,7 @@ import styles from './route.module.css';
 import type { RouteCopy } from './route-messages.ts';
 import { stationName } from './route-places.ts';
 import { formatHeadway, headlineMinutes, rideLegs } from './route-query.ts';
+import { resolveRouteSources } from './route-sources.ts';
 
 /** Sets numeric parts of a figure in the tunable display numeral face while preserving textContent. */
 export function Figures({ text }: { text: string }) {
@@ -281,6 +282,7 @@ export function ItineraryCard({
         </span>
         <ProvenanceTag
           provenance={itinerary.provenance}
+          sources={resolveRouteSources(itinerary.provenance.sourceIds)}
           lang={lang}
           schedulePrecision={itinerary.schedulePrecision}
         />
