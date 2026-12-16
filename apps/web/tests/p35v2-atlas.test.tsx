@@ -20,6 +20,11 @@ import { screen, waitFor, within } from '@testing-library/react';
 import type { StyleSpecification } from 'maplibre-gl';
 import { afterEach, beforeEach, describe, expect, it, type MockInstance, vi } from 'vitest';
 import {
+  buildAtlasGeoJson,
+  compactKantoComplexNames,
+} from '../src/features/atlas/atlas-geojson.ts';
+import { buildAtlasIndex } from '../src/features/atlas/atlas-index.ts';
+import {
   ATLAS_LABEL_TIERS,
   type AtlasLabelKind,
   atlasLabelsAt,
@@ -36,6 +41,7 @@ import {
   symbolAttributionText,
 } from '../src/features/atlas/official-symbols.ts';
 import { MESSAGES } from '../src/i18n/messages.ts';
+import { kantoPreviewAtlasBundle } from '../src/slots/adapters/atlas-kanto.ts';
 import type { ShellSlots } from '../src/slots/slots.tsx';
 import { KANSAI_FIXTURE_PROVIDER } from './fixtures/atlas-bundle.ts';
 import { renderApp } from './render-app.tsx';
@@ -468,6 +474,63 @@ describe('P3.5-W4-S2 · label density by zoom tier', () => {
     expect(layer('sk-rail-line-label').layout?.['text-padding']).toBeGreaterThanOrEqual(12);
     // The hub label is always drawn (forced placement), never thinned away.
     expect(layer('sk-hub-label').layout?.['text-allow-overlap']).toBe(true);
+  });
+});
+
+describe('Atlas map labels for Kanto complexes', () => {
+  it('uses short names by feature ID on both rail sources and preserves the indexed name', () => {
+    const kanto = buildAtlasIndex(kantoPreviewAtlasBundle);
+    const geojson = buildAtlasGeoJson(kanto);
+    const names = compactKantoComplexNames(kanto, 'zh-CN');
+
+    for (const source of [
+      { kind: 'pmtiles', url: 'http://127.0.0.1/tiles/kanto-rail.pmtiles' },
+      { kind: 'geojson', data: geojson },
+    ] as const) {
+      const styled = buildAtlasStyle({
+        theme: 'light',
+        lang: 'zh-CN',
+        source,
+        hiddenOperatorIds: [],
+        selection: {},
+        attribution: '',
+        kantoNames: names,
+      });
+      for (const [slug, short, full] of [
+        ['ueno', '上野・京成上野', '上野・京成上野複合体（異名同一複合体）'],
+        ['oshiage', '押上', '押上駅複合体（都営・京成・メトロ・東武）'],
+      ] as const) {
+        const id = `sk:complex:kanto:${slug}`;
+        const props = geojson.station_complexes.features.find(
+          (f) => f.properties.id === id,
+        )?.properties;
+        expect(props?.label_ja).toBe(full);
+        expect(kanto.complexes.get(id)?.names.ja).toBe(full);
+        const label = styled.layers.find((candidate) => candidate.id === 'sk-complex-label');
+        expect(label?.type).toBe('symbol');
+        expect(
+          evaluate(label?.type === 'symbol' ? label.layout?.['text-field'] : null, 10.6, {
+            ...props,
+          }),
+        ).toBe(short);
+      }
+      const labelIndex = styled.layers.findIndex(
+        (candidate) => candidate.id === 'sk-complex-label',
+      );
+      const dotIndex = styled.layers.findIndex(
+        (candidate) => candidate.id === 'sk-station-dot-space-r1',
+      );
+      expect(dotIndex).toBeGreaterThan(labelIndex);
+    }
+
+    const english = compactKantoComplexNames(kanto, 'en');
+    expect(english.get('sk:complex:kanto:ueno')).toBe('Ueno / Keisei-Ueno');
+    expect(english.get('sk:complex:kanto:oshiage')).toBe('Oshiage');
+    const japanese = compactKantoComplexNames(kanto, 'ja');
+    expect(japanese.get('sk:complex:kanto:shinjuku')).toBe('新宿');
+    expect(style.layers.some((candidate) => candidate.id === 'sk-station-dot-space-r1')).toBe(
+      false,
+    );
   });
 });
 

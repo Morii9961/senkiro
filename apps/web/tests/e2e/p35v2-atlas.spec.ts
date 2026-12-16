@@ -207,3 +207,147 @@ test('no badge without a verified number; Commons symbols and fallbacks show no 
   }
   await expect(entry).not.toContainText('未核实');
 });
+
+async function atlasIdle(page: Page): Promise<void> {
+  await mapReady(page);
+  await page.waitForFunction(() => {
+    const map = Reflect.get(globalThis, '__SENKIRO_ATLAS_MAP__') as MaplibreMap;
+    return map.loaded() && !map.isMoving() && map.areTilesLoaded();
+  });
+}
+
+test('Kanto overview keeps Ueno and Oshiage labels clear of station dots @cross @render', async ({
+  page,
+}) => {
+  await page.goto('/?lang=zh-CN&region=kanto');
+  await atlasIdle(page);
+  await expect(page.locator('[data-atlas-map]')).toHaveAttribute('data-atlas-source', 'pmtiles');
+  const ids = ['sk:complex:kanto:oshiage', 'sk:complex:kanto:ueno'];
+  const overview = await page.evaluate((ids) => {
+    const map = Reflect.get(globalThis, '__SENKIRO_ATLAS_MAP__') as MaplibreMap;
+    const labelLayers = ['sk-complex-label'];
+    const labels = new Set(
+      map.queryRenderedFeatures({ layers: labelLayers }).map((feature) => feature.properties.id),
+    );
+    const obscured = new Set<string>();
+    const dots = map.queryRenderedFeatures({
+      layers: ['sk-station-r1', 'sk-station-r2', 'sk-station-r3'],
+    });
+    for (const dot of dots) {
+      if (dot.geometry.type !== 'Point') {
+        continue;
+      }
+      const [lng, lat] = dot.geometry.coordinates;
+      if (lng === undefined || lat === undefined) {
+        continue;
+      }
+      const { x, y } = map.project([lng, lat]);
+      for (const label of map.queryRenderedFeatures(
+        [
+          [x - 2, y - 2],
+          [x + 2, y + 2],
+        ],
+        { layers: labelLayers },
+      )) {
+        if (ids.includes(label.properties.id)) {
+          obscured.add(label.properties.id);
+        }
+      }
+    }
+    return {
+      labels: ids.filter((id) => labels.has(id)),
+      dots: dots.length,
+      obscured: [...obscured],
+    };
+  }, ids);
+  expect(overview.labels).toEqual(ids);
+  expect(overview.dots).toBeGreaterThan(0);
+  expect(overview.obscured).toEqual([]);
+
+  await page.goto('/?lang=zh-CN&region=kanto&complex=sk:complex:kanto:ueno');
+  await expect(page.locator('[data-atlas-entry="complex"] header')).toContainText(
+    '上野・京成上野複合体（異名同一複合体）',
+    { timeout: 45_000 },
+  );
+});
+
+test('phone sheet leaves Shinsaibashi visible and respects a later map drag @cross @render', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const id = 'sk:station:kansai:osaka-metro-ksj-007252';
+  await page.goto(`/?lang=zh-CN&region=kansai&station=${id}`);
+  const drawer = page.locator('[role="dialog"][data-side="left"]');
+  await expect(drawer.locator('[data-atlas-entry="station"] header')).toContainText('心斋桥', {
+    timeout: 45_000,
+  });
+  await atlasIdle(page);
+  const read = () =>
+    page.evaluate((id) => {
+      const map = Reflect.get(globalThis, '__SENKIRO_ATLAS_MAP__') as MaplibreMap;
+      const point = map.project([135.50033, 34.67338]);
+      const drawerTop = document
+        .querySelector('[role="dialog"][data-side="left"]')
+        ?.getBoundingClientRect().top;
+      const center = map.getCenter();
+      return {
+        x: point.x,
+        y: point.y,
+        lng: center.lng,
+        lat: center.lat,
+        zoom: map.getZoom(),
+        drawerTop: drawerTop ?? 0,
+        padding: map.getPadding(),
+        selectedLabel: map
+          .queryRenderedFeatures({ layers: ['sk-station-selected-label'] })
+          .some((f) => f.properties.id === id),
+      };
+    }, id);
+  const framed = await read();
+  expect(framed.x).toBeGreaterThan(0);
+  expect(framed.x).toBeLessThan(390);
+  expect(framed.y + 32).toBeLessThan(framed.drawerTop);
+  expect(framed.selectedLabel).toBe(true);
+  expect(framed.padding).toEqual({ top: 0, right: 0, bottom: 0, left: 0 });
+  expect(await drawer.locator('[data-station-number]').count()).toBe(0);
+
+  await drawer.locator('[data-pane-toggle="full"]').click();
+  const showColumn = page.locator('[data-column-toggle="show"]');
+  await expect(showColumn).toBeVisible();
+  await expect(drawer).toBeHidden();
+  await page.mouse.move(210, 280);
+  await page.mouse.down();
+  await page.mouse.move(210, 497, { steps: 25 });
+  await page.mouse.up();
+  await atlasIdle(page);
+  const dragged = await read();
+  expect(dragged.y - framed.y).toBeGreaterThan(150);
+
+  await showColumn.click();
+  await expect(drawer).toBeVisible();
+  await atlasIdle(page);
+  const reopened = await read();
+  expect(reopened.y).toBeGreaterThan(reopened.drawerTop);
+  expect(reopened.lat).toBeCloseTo(dragged.lat, 6);
+  expect(reopened.lng).toBeCloseTo(dragged.lng, 6);
+  expect(reopened.zoom).toBe(dragged.zoom);
+
+  await page.goBack();
+  await expect(drawer.locator('[data-pane-toggle="full"]')).toBeVisible();
+  await atlasIdle(page);
+  const returned = await read();
+  expect(returned.lat).toBeCloseTo(dragged.lat, 6);
+  expect(returned.lng).toBeCloseTo(dragged.lng, 6);
+  expect(returned.zoom).toBe(dragged.zoom);
+
+  await drawer.locator(':scope > header button').click();
+  await expect(drawer).toBeHidden();
+  expect(returned.y).toBeLessThan(844);
+  await page.mouse.click(returned.x, returned.y);
+  await expect(drawer.locator('[data-atlas-entry="station"] header')).toContainText('心斋桥');
+  await atlasIdle(page);
+  const reselected = await read();
+  expect(reselected.lat).toBeCloseTo(dragged.lat, 6);
+  expect(reselected.lng).toBeCloseTo(dragged.lng, 6);
+  expect(reselected.zoom).toBe(dragged.zoom);
+});

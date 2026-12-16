@@ -127,6 +127,8 @@ export interface AtlasStyleOptions {
   source: AtlasSource;
   hiddenOperatorIds: readonly string[];
   selection: AtlasSelection;
+  /** Compact map labels in Kanto, matched on the stable tile or GeoJSON feature ID. */
+  kantoNames?: ReadonlyMap<string, string>;
   /** Attribution text from the bundle's source records. */
   attribution: string;
   /** Optional isolated ODbL vector basemap archive (`*-basemap.odbl.pmtiles`). */
@@ -391,24 +393,14 @@ export function atlasLabelsAt(zoom: number): ReadonlySet<AtlasLabelKind> {
 
 /**
  * Station label that stays hidden for members of any station complex below
- * {@link MEMBER_ZOOM} (15), unless that specific station is selected. At z >= 15 every
- * member station reveals its own name and code.
+ * {@link MEMBER_ZOOM} (15). The selected station has its own label at every zoom.
  */
-function complexAwareStationLabel(
-  lang: Locale,
-  palette: AtlasPalette,
-  selectedStationOnly: ExpressionSpecification,
-): ExpressionSpecification {
+function complexAwareStationLabel(lang: Locale, palette: AtlasPalette): ExpressionSpecification {
   const label = stationLabel(lang, palette);
   return [
     'step',
     ['zoom'],
-    [
-      'case',
-      ['all', ['!=', ['get', 'complex_id'], ''], ['!', selectedStationOnly]],
-      ['format', '', {}],
-      label,
-    ],
+    ['case', ['!=', ['get', 'complex_id'], ''], ['format', '', {}], label],
     MEMBER_ZOOM,
     label,
   ];
@@ -478,9 +470,10 @@ function tieredComplexLabel(
   lang: Locale,
   palette: AtlasPalette,
   minorFrom: number | null,
+  name: ExpressionSpecification,
 ): ExpressionSpecification {
-  const nameOnly: ExpressionSpecification = ['format', labelExpression(lang), {}];
-  const withChips = complexLabel(lang, palette);
+  const nameOnly: ExpressionSpecification = ['format', name, {}];
+  const withChips = complexLabel(lang, palette, name);
   const t = ATLAS_LABEL_TIERS;
   if (minorFrom === null) {
     return ['step', ['zoom'], nameOnly, t.operatorChips, withChips];
@@ -517,9 +510,13 @@ function tieredPlaceLabel(lang: Locale): ExpressionSpecification {
   ];
 }
 
-function complexLabel(lang: Locale, palette: AtlasPalette): ExpressionSpecification {
+function complexLabel(
+  lang: Locale,
+  palette: AtlasPalette,
+  name: ExpressionSpecification,
+): ExpressionSpecification {
   const opField = lang === 'zh-CN' ? 'zh_cn' : lang === 'ja' ? 'ja' : 'en';
-  const parts: unknown[] = [labelExpression(lang), {}];
+  const parts: unknown[] = [name, {}];
   for (let i = 0; i < MAX_COMPLEX_OPERATOR_SLOTS; i++) {
     const colorKey = `op${i}_color`;
     const nameKey = `op${i}_${opField}`;
@@ -698,7 +695,8 @@ function basemapLayers(theme: AppTheme, lang: Locale, palette: AtlasPalette): La
 }
 
 export function buildAtlasStyle(options: AtlasStyleOptions): StyleSpecification {
-  const { theme, lang, source, hiddenOperatorIds, selection, attribution, basemap } = options;
+  const { theme, lang, source, hiddenOperatorIds, selection, attribution, basemap, kantoNames } =
+    options;
   const palette = ATLAS_PALETTES[theme];
   const visible = operatorVisible(hiddenOperatorIds);
   const lineSelected = selection.lineId === undefined ? null : onLineExpression(selection.lineId);
@@ -715,6 +713,14 @@ export function buildAtlasStyle(options: AtlasStyleOptions): StyleSpecification 
     ['get', 'id'],
     selection.stationId ?? '\u0000',
   ];
+  const stationRankFilter = (rank: number, ...extra: ExpressionSpecification[]) =>
+    all(visible, ['==', ['to-number', ['get', 'importance_rank'], 3], rank], ...extra);
+  const originalName = labelExpression(lang);
+  const [firstName, ...otherNames] = [...(kantoNames ?? [])];
+  const complexName: ExpressionSpecification =
+    firstName === undefined
+      ? originalName
+      : ['match', ['get', 'id'], ...firstName, ...otherNames.flat(), originalName];
   const selectedStation: ExpressionSpecification = [
     'any',
     selectedStationOnly,
@@ -871,7 +877,7 @@ export function buildAtlasStyle(options: AtlasStyleOptions): StyleSpecification 
         type: 'circle',
         ...sta,
         minzoom: ATLAS_LABEL_TIERS.stationDot[rank],
-        filter: all(visible, ['==', ['to-number', ['get', 'importance_rank'], 3], rank]),
+        filter: stationRankFilter(rank),
         paint: {
           'circle-color': palette.surfaceRaised,
           'circle-radius': byZoom([
@@ -919,9 +925,9 @@ export function buildAtlasStyle(options: AtlasStyleOptions): StyleSpecification 
         type: 'symbol',
         ...sta,
         minzoom: ATLAS_LABEL_TIERS.stationLabel[rank],
-        filter: all(visible, ['==', ['to-number', ['get', 'importance_rank'], 3], rank]),
+        filter: stationRankFilter(rank, ['!', selectedStationOnly]),
         layout: {
-          'text-field': complexAwareStationLabel(lang, palette, selectedStationOnly),
+          'text-field': complexAwareStationLabel(lang, palette),
           'text-font': rank === 1 ? ATLAS_BOLD_FONT_STACK : ATLAS_FONT_STACK,
           'text-size': rank === 1 ? 12.5 : rank === 2 ? 11.5 : 10.5,
           // Prefer the right-hand side, but move instead of colliding with a hub label
@@ -947,15 +953,32 @@ export function buildAtlasStyle(options: AtlasStyleOptions): StyleSpecification 
       minzoom: ATLAS_LABEL_TIERS.majorComplexLabel,
       filter: ['==', ['get', 'hub_key'], ''],
       layout: {
-        'text-field': tieredComplexLabel(lang, palette, ATLAS_LABEL_TIERS.minorComplexLabel),
+        'text-field': tieredComplexLabel(
+          lang,
+          palette,
+          ATLAS_LABEL_TIERS.minorComplexLabel,
+          complexName,
+        ),
         'text-font': ATLAS_BOLD_FONT_STACK,
         'text-size': 12,
-        'text-variable-anchor': ['top', 'bottom', 'left', 'right'],
-        'text-radial-offset': 0.9,
+        'text-variable-anchor':
+          kantoNames === undefined
+            ? ['top', 'bottom', 'left', 'right']
+            : [
+                'top',
+                'bottom',
+                'left',
+                'right',
+                'top-left',
+                'top-right',
+                'bottom-left',
+                'bottom-right',
+              ],
+        'text-radial-offset': kantoNames === undefined ? 0.9 : 1.55,
         'text-justify': 'auto',
         'text-max-width': 15,
         'text-line-height': 1.2,
-        'text-padding': 6,
+        'text-padding': kantoNames === undefined ? 6 : 4,
         'text-optional': true,
       },
       paint: {
@@ -987,7 +1010,7 @@ export function buildAtlasStyle(options: AtlasStyleOptions): StyleSpecification 
       ...cpx,
       filter: ['!=', ['get', 'hub_key'], ''],
       layout: {
-        'text-field': tieredComplexLabel(lang, palette, null),
+        'text-field': tieredComplexLabel(lang, palette, null, complexName),
         'text-font': ATLAS_BOLD_FONT_STACK,
         'text-size': 13,
         'text-anchor': 'top',
@@ -1003,6 +1026,47 @@ export function buildAtlasStyle(options: AtlasStyleOptions): StyleSpecification 
         'text-halo-width': 1.6,
       },
     },
+    {
+      id: 'sk-station-selected-label',
+      type: 'symbol',
+      ...sta,
+      filter: all(visible, selectedStationOnly),
+      layout: {
+        'text-field': stationLabel(lang, palette),
+        'text-font': ATLAS_BOLD_FONT_STACK,
+        'text-size': 13,
+        'text-anchor': 'bottom',
+        'text-offset': [0, -1.05],
+        'text-allow-overlap': true,
+        'text-line-height': 1.15,
+      },
+      paint: {
+        'text-color': palette.text,
+        'text-halo-color': palette.canvas,
+        'text-halo-width': 1.6,
+      },
+    },
+    // Overview labels must collide with visible station dots as well as each other.
+    ...(kantoNames === undefined
+      ? []
+      : ([1, 2] as const).map(
+          (rank): LayerSpecification => ({
+            id: `sk-station-dot-space-r${rank}`,
+            type: 'symbol',
+            ...sta,
+            minzoom: ATLAS_LABEL_TIERS.stationDot[rank],
+            maxzoom: ATLAS_LABEL_TIERS.operatorChips,
+            filter: stationRankFilter(rank),
+            layout: {
+              'text-field': '●',
+              'text-font': ATLAS_FONT_STACK,
+              'text-size': rank === 1 ? 12 : 10,
+              'text-padding': 1,
+              'text-allow-overlap': true,
+            },
+            paint: { 'text-opacity': 0 },
+          }),
+        )),
   ];
 
   return {
