@@ -1,7 +1,7 @@
 {
   "snapshot": {
-    "hash": "16a10705b3fb46cb242a83775347064c031ebb4a",
-    "date": "2026-12-16T08:17:57+08:00",
+    "hash": "11fad79d432b134fda33c56f0b18b5b59398dcb0",
+    "date": "2026-12-16T13:13:30+08:00",
     "at": "2026-12-13T11:37:24+08:00",
     "summary": "Phase 3.5 第一轮 19 单已发布 main@a489c20。2026-12-12 第二轮 9 条反馈拆成 W3 调研 4 单、W4 实施 7 单、W5 收官；D1–D5 已按默认做法裁定。",
     "path": "docs/status/project-status.json"
