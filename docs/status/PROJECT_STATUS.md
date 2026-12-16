@@ -1,13 +1,13 @@
 # SENKIRO 项目状态
 
-快照 2026-12-16T13:13:13+08:00 · 协议 1.1 · 项目 ID `senkiro.main` · 总控 P3.5-Coord · [第二轮总控交接](../dispatch/phase-3.5/round-2/COORD-HANDOFF.md) · [署名更正与新旧 SHA](../dispatch/mvp-revision/commit-attribution.md)
+快照 2026-12-16T17:58:24+08:00 · 协议 1.1 · 项目 ID `senkiro.main` · 总控 P3.5-Coord · [第二轮总控交接](../dispatch/phase-3.5/round-2/COORD-HANDOFF.md) · [署名更正与新旧 SHA](../dispatch/mvp-revision/commit-attribution.md)
 
-**Phase 3.5 第二轮已合入 14/15 单，尚未发布到 `main`。** W5-S2 已合入 `integration/phase-3.5`，两轮候选验收和集成复验均为 296 项通过、2 项按需截图跳过。下一单 [W5-S4](../dispatch/phase-3.5/round-2/w5-s4-exit.md) 负责逐条核对 Morii 的 [9 条原话与原图](../dispatch/mvp-revision/original-round-2.md)，并完成三轮发布前验收。参见[第二轮计划](../dispatch/phase-3.5/round-2/README.md)和[启动词合集](../dispatch/phase-3.5/round-2/启动词合集.md)。
+**Phase 3.5 第二轮原定 15 单均已合入集成线，尚未发布到 `main`。** W5-S4 合并点 `2860249`。三轮候选验收及集成复验每轮 302 项通过、2 项按需截图跳过。集成树 1,263 项单测通过。[9 条原话与原图](../dispatch/mvp-revision/original-round-2.md)已逐条对照，关东标签遮挡、Route 出处和跨段连络券等问题见[执行报告](../dispatch/reports/p35v2-exit.md)与[总控裁定](../dispatch/phase-3.5/round-2/w5-s4-exit.md#总控复核与裁定2026-12-16)。参见[第二轮计划](../dispatch/phase-3.5/round-2/README.md)。
 
 **第一轮 19 个单元于 2026-12-09 发布到 `main@a489c20`。** 包括原定 9 单（Exit Gate 3.5）、F1–F3、Exhibition Timetable UI 重构和 R1–R6。参见[第一轮派单与验收记录](../dispatch/phase-3.5/README.md)、[署名规则](../dispatch/HANDOFF_PROTOCOL.md)和[历史提交对照表](../dispatch/mvp-revision/commit-sha-map.csv)。
 
 <!-- R2-BOARD:BEGIN（由 project-status.json 生成，勿手改） -->
-**第二轮会话状态**（更新于 2026-12-16 13:13）：共 15 单 · 已合入 14 · 未开窗 1
+**第二轮会话状态**（更新于 2026-12-16 17:58）：共 15 单 · 已合入 15
 
 | 单号 / 会话 | 内容 | 执行模型 | 状态 | 最近一次回执 | 下一步 |
 | --- | --- | --- | --- | --- | --- |
@@ -23,9 +23,9 @@
 | [P3.5-W4-S6](../dispatch/phase-3.5/round-2/w4-s6-tickets.md) | 仿真乘车券与按运营方自动匹配 | Claude Opus 5.5 | **已合入** | 合入 40f9e7d + 0202ede；全量 E2E 164 过 2 跳过 | 无（连络券录入 E2E 交 W5） |
 | [P3.5-W4-S7](../dispatch/phase-3.5/round-2/w4-s7-vehicles.md) | 去掉特征表；Blender 精模 | Codex GPT-6.3 Astra | **已合入** | 六系精模 0a9595c 合入（b229406）；GLB 合计 798,516 B | 无；真机与冷加载计时转 W5 |
 | [P3.5-W5-S1](../dispatch/phase-3.5/round-2/w5-s1-symbols-wire.md) | 线路记号与站号徽标接线 | Claude Opus 5.5 | **已合入** | 5c44302 合入（3fcd223）；录入补交 b3439fb 合入（bbb1ee5）；全量 200 过 | 无 |
-| [P3.5-W5-S2](../dispatch/phase-3.5/round-2/w5-s2-e2e-unify.md) | E2E 统一与稳定性 | Codex Sol | **已合入** | 5cf5e37 合入（f869acb），两轮及集成复验各 296 过、2 按需跳过 | 发布前独立三轮转 W5-S4 |
-| [P3.5-W5-S3](../dispatch/phase-3.5/round-2/w5-s3-footprint-panes.md) | 足迹接入半屏 / 全屏 | Claude Opus 5.5（W4-S1 原窗口） | **已合入** | a246be9 合入（cee6b14）；全量 199 过 | 无；按钮右移约 70px 转 W5-S4 |
-| [P3.5-W5-S4](../dispatch/phase-3.5/round-2/w5-s4-exit.md) | 原话复核与发布前验收 | Claude Opus 5.5 | **未开窗** | — | 按派单末尾启动词开 Opus 独立窗口，核对 9 条原话并跑三轮四配置 |
+| [P3.5-W5-S2](../dispatch/phase-3.5/round-2/w5-s2-e2e-unify.md) | E2E 统一与稳定性 | Codex Sol | **已合入** | 5cf5e37 合入（f869acb），两轮及集成复验各 296 过、2 按需跳过 | W5-S4 已完成独立三轮 |
+| [P3.5-W5-S3](../dispatch/phase-3.5/round-2/w5-s3-footprint-panes.md) | 足迹接入半屏 / 全屏 | Claude Opus 5.5（W4-S1 原窗口） | **已合入** | a246be9 合入（cee6b14）；全量 199 过 | 按钮位移已随 W5-S4 修正 |
+| [P3.5-W5-S4](../dispatch/phase-3.5/round-2/w5-s4-exit.md) | 原话复核与发布前验收 | Claude Opus 5.5 | **已合入** | b03b9d5 合入（2860249），三轮及集成复验各 302 过、2 按需跳过 | 先处理 Route 来源和关东标签，确认跨段票券与发布范围 |
 | Blender 安装 | 安装 Blender 4.5 LTS | Claude Haiku 5.5（总控小会话） | **已合入** | Blender 5.3.1 已装好并核对（E:\Program Files\Blender Foundation\Blender 5.3） | 无 |
 <!-- R2-BOARD:END -->
 

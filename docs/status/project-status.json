@@ -856,6 +856,16 @@
         "docs/dispatch/phase-3.5/round-2/w5-s2-e2e-unify.md",
         "docs/dispatch/phase-3.5/round-2/w5-s4-exit.md"
       ]
+    },
+    {
+      "id": "p35_round2_w5s4_merged",
+      "date": "2026-12-16",
+      "by": "P3.5-Coord",
+      "decision": "W5-S4 代码 d14bf7a、回交 b03b9d5、合入 2860249。三轮及集成复验各 302 通过、2 项按需截图跳过，集成线默认并行单测 1,263 项通过。原定 15 单已合入。关东标签遮挡、Route 出处和跨段连络券等遗留项已登记，尚未发布 main。",
+      "refs": [
+        "docs/dispatch/phase-3.5/round-2/w5-s4-exit.md",
+        "docs/dispatch/reports/p35v2-exit.md"
+      ]
     }
   ],
   "phase_3_5": {
@@ -1243,7 +1253,7 @@
         "state_note": "候选两轮及集成复验通过，Windows WebKit 长进程仍有残余风险",
         "window_state": "merged",
         "last_handback": "5cf5e37 合入（f869acb），两轮及集成复验各 296 过、2 按需跳过",
-        "next_step": "发布前独立三轮转 W5-S4",
+        "next_step": "W5-S4 已完成独立三轮",
         "head": "5cf5e37"
       },
       {
@@ -1257,21 +1267,22 @@
         "state_note": "W4-S1 原窗口续做",
         "window_state": "merged",
         "last_handback": "a246be9 合入（cee6b14）；全量 199 过",
-        "next_step": "无；按钮右移约 70px 转 W5-S4",
+        "next_step": "按钮位移已随 W5-S4 修正",
         "head": "a246be9"
       },
       {
         "id": "P3.5-W5-S4",
         "title": "原话复核与发布前验收",
-        "status": "released",
+        "status": "merged",
         "executor": "Claude Opus 5.5",
         "brief": "docs/dispatch/phase-3.5/round-2/w5-s4-exit.md",
         "worktree": "E:/Workteree/SENKIRO/p35v2-exit",
         "review": "2026-12-14 放行",
-        "state_note": "前置已齐，写区与启动词已就绪",
-        "window_state": "not_opened",
-        "last_handback": "—",
-        "next_step": "按派单末尾启动词开 Opus 独立窗口，核对 9 条原话并跑三轮四配置"
+        "state_note": "9 条原话已对照，90 张实拍已归档。E1–E12 已裁定，尚未发布 main",
+        "window_state": "merged",
+        "last_handback": "b03b9d5 合入（2860249），三轮及集成复验各 302 过、2 按需跳过",
+        "next_step": "先处理 Route 来源和关东标签，确认跨段票券与发布范围",
+        "head": "b03b9d5"
       }
     ],
     "launch_prompts": "docs/dispatch/phase-3.5/round-2/启动词合集.md",
@@ -1286,6 +1297,6 @@
         "next_step": "无"
       }
     ],
-    "board_updated_at": "2026-12-16T13:13:13+08:00"
+    "board_updated_at": "2026-12-16T17:58:24+08:00"
   }
 }
