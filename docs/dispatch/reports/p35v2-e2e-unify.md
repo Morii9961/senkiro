@@ -1,15 +1,15 @@
 # P3.5-W5-S2 · E2E 统一与稳定性交接
 
-- **Status**: `BLOCKED`
+- **Status**: `READY_FOR_MERGE`
 - **Branch**: `feat/p35v2-e2e-unify`
 - **Base Commit**: `a6c7867a3291bafbfdd9fa66bc1d4124e3b4b2af`
-- **Head Commit**: `5ffc0617bf58f892dbc08568c0c9e1886f9172bd`（本次候选代码，报告另行提交）
+- **Head Commit**: `29109d68658fa2e10a65742c0d4717e683907f8e`（最终候选代码，报告另行提交）
 - **Worktree**: `E:\Workteree\SENKIRO\p35v2-e2e-unify`
 - **Model Used**: `Codex Sol`（Morii 确认窗口标识，会话侧显示基于 GPT-6 的 Codex）
 
 开工 HEAD 为 `3df1e0ccbde68024ca3601489c6e1f30a012021c`，分支与路径匹配，工作树干净。确认 W5-S1 `bbb1ee5`、W5-S3 `cee6b14` 已在远端跟踪集成线后，快进到上述基线，再冻结锁文件安装。
 
-## 1. 写区与阻塞项
+## 1. 首次写区与阻塞项
 
 Git 文件改动都在 ownedPaths。范围为 `apps/web/playwright.config.ts`、`apps/web/tests/e2e/exit-gate-1.spec.ts`、派单补充的八份 p35v2 测试、`p35v2-e2e-unify.spec.ts`、`DrawerPanel.tsx`、`DrawerPanel.module.css` 和本报告。
 
@@ -419,3 +419,85 @@ Playwright 文本只记录到第 9 条通过。会话运行期间中断，之后
 
 - 预演核验为 `%TEMP%\senkiro-w5-s2-eighth-preflight\verified.json`。
 - 补跑证据根目录为 `%TEMP%\senkiro-w5-s2-eighth-webkit`。保留 `webkit-exit.json`、`runner-result.json`、`sampler-state.json`、`probe-cleanup.json`、`independent-order-check.json`、`webkit-full.json`、`webkit-full-gpu-exit.jsonl`、`webkit-full-gpu-analysis.json` 和原始本机协议。第 67 条失败 trace 为 `webkit-full\p35v2-vehicles-gallery-loa-2e0d8-ected-high-LOD-cross-render-webkit\trace.zip`。
+
+## 13. 第九次批复与正式验收（2026-12-15 至 16）
+
+从干净的 `5ed3a0ffdc1d8089d80d2a820d34af32028895a8` 续做。本轮代码提交为 `a46a306d7c56b4459cf74257998f4559b8666b1b`（释放临时 WebGL 上下文）、`f0006fe8586a17ddf1de835de42c83d7d71e3bd3`（Windows 跨浏览器 spec 文件级隔离）、`ff49a90bbe2672c0ed89048f4a6b553fafe5478a`（Atlas 单用例冷缓存）及 `29109d68658fa2e10a65742c0d4717e683907f8e`（Windows Chromium 实跑保序）。阶段提交和最终候选已直接发给总控，逐笔核对了唯一的 Codex trailer。
+
+### 临时上下文释放与原序故障
+
+Atlas 和 Route 复用的 `hasWebGL()` 在单独的临时画布上创建探测上下文。修复在扩展可用时调用 `WEBGL_lose_context` 释放这个上下文，保留 WebGL 2 到 WebGL 1 的探测顺序、扩展缺失、无上下文及 SSR 路径。地图与车辆渲染器继续使用原有的清理逻辑。回归测试覆盖两种上下文的释放及无扩展、无上下文情形。[Khronos 扩展规范](https://registry.khronos.org/webgl/extensions/WEBGL_lose_context/)
+
+仅含探测修复的 WebKit 原序单 worker 跑完 71 项，70 通过、1 失败。第 57 项清除 Kansai 端点测试在切区之前耗尽既有 Route 结果等待。下表使用北京时间。
+
+| 时间 | 观测 |
+| --- | --- |
+| 12-15 21:35:05.353 | Route Worker 启动 |
+| 21:35:05.471 / .472 | 两条初始 Range 请求发出。失败 trace 无响应状态及耗时 |
+| 21:35:05.897 | 已核实为当前测试子进程的 WebKit GPU PID 39964 退出 `0xC0000005`，即 Windows 访问冲突 |
+| 21:35:52.553 | 浏览器 PID 42340 开始正常关闭，比 GPU 退出晚 46.656 秒 |
+| 第 58–71 项 | Playwright 在失败后的常规后续 worker 中依序执行，全部通过，含第 67 项车辆图库 |
+
+本轮证据把 GPU 异常退出与测试关闭顺序区分开来。Range 请求只在 trace 端有发起记录，服务端响应完成时间无本轮数据。释放临时上下文修复了应用自身的生命周期问题，长序列的 GPU 异常仍可发生。异常的上游调用点或驱动原因未知。[Microsoft Windows 状态码说明](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-erref/596a1078-e883-4972-9bbc-49e60bebca55)
+
+### Windows 文件级隔离
+
+三项小样本中，两条 Route 用例共用浏览器 PID `33080`，切到线标 spec 后打开 PID `6868`，两个 GPU 均退出 `0`。保持原序的完整诊断对照 71/71，12 份文件对应 12 个 WebKit 浏览器。每份文件内连续复用，12 个 GPU 均在对应浏览器开始正常关闭后 44–228 毫秒内退出 `0`。原生协议中未见 WebGL 上下文丢失。第 57 项通过（6.9 秒），第 67 项也通过。这两次对照使用相同生产产物和同一 worker 级文件选项，诊断证据保存在独立临时目录。[Playwright worker 级 fixture](https://playwright.dev/docs/test-fixtures#worker-scoped-fixtures)
+
+正式实现由参与跨浏览器门禁的 12 份原 spec 直接调用 `testForSpecFile(import.meta.url)`。Windows 使用原文件 URL 作为 worker 级选项，非 Windows 返回 Playwright 原 fixture。总控批准在 Windows 上给这 12 份文件同时应用于四个项目，代价是跨文件增加浏览器启动和关闭。源码位置、GLB 资产的相对引用和用例内跨页会话沿用原文件。正式路径使用仓库内的原 spec 与共用 helper，生产构建不含任何诊断探针。四项目仍为单 worker、零重试，GPU、渲染、标签、断言和超时保持原设置。两份 native `--list` 的 298 项逐项目顺序、标题和预期状态一致。诊断对照使用的临时镜像只用于取证。
+
+### 第一次四项目全量及补正
+
+隔离接线版 `f0006fe` 四项目 298 项跑完。295 通过、2 条按需截图照常跳过、1 失败，耗时 1123.713 秒。Firefox 全局第 190 项 `p35v2-atlas.spec.ts:139` 的 HTTP 200 断言收到 304。同一文档的官方 Kintetsu SVG 在 08:01:36.708 作为 `<img>` 收到 200，带 `Cache-Control: no-cache` 与 ETag，同 URL 在 08:01:37.039 由页面内 fetch 得到 304。既有断言遍历该用例收到的官方 SVG 响应。Firefox 独立十次复验有四次在另一份重复使用的 Hanshin SVG 上同样收到 304。总控批准仅这一条用例在导航前注册透传路由，使用 Playwright 的页面冷缓存模式。请求照常由 Vite 真实响应，原有严格 200、图像解码和无障碍断言全部执行。修复后十次全过。十份 trace 中该 Kintetsu SVG 有 14 条已完成的 HTTP 200，另有一条尚无响应状态的请求。该条未计入 HTTP 200。[Playwright 页面路由的缓存行为](https://playwright.dev/docs/api/class-page#page-route)
+
+该全量轮的 WebKit 原序 71/71。启动日志显示 12 个 WebKit 浏览器，原采样器成功核实 11 个 GPU，均在相应浏览器开始正常关闭后 52–248 毫秒退出 `0`。短生命周期浏览器 PID 13860 缺少 GPU 句柄证据。正式两轮的观察器先从启动日志限于 WebKit，再沿用进程名、父 PID 和创建时间核验，避免用存活时间消耗在其他浏览器的 CIM 查询上。仅记录当前测试树。
+
+同一轮也发现 Chromium 的 Chromium 专用文件被 Playwright 自动归并到初始 worker，导致 `exit-gate-3-data`、`museum-face`、`route` 在第一个隔离文件前执行。其余三项目实跑顺序和四项目清单保持一致。总控批准这三份文件使用同一个文件级选项，独立提交 `29109d6`。前五份默认 spec 由初始 worker 复用，随后按原序执行各自文件 worker。对照原始清单和既有全量时间戳完成分析，全部配置跑在同一项目与单 worker 门禁设置下。
+
+### 命令及退出码
+
+`PW` 为 PowerShell 中的 `pnpm --filter @senkiro/web exec playwright test`。表内端口通过 `SENKIRO_E2E_PORT` 设置，预览使用原有 Vite 命令。根命令使用任务树内显式 `--cache-dir=E:\Workteree\SENKIRO\p35v2-e2e-unify\.turbo\p35v2-e2e-unify-ninth-cache`，并设置同值的 `TURBO_CACHE_DIR`。预演用 `--cache=local:r`，正式门禁用 `--cache=local:rw`，关闭远程缓存。[Turborepo cache-dir 选项](https://turborepo.dev/docs/reference/run#--cache-dir-path)
+
+| 阶段 | 命令、退出码和结果 |
+| --- | --- |
+| 净版独立图库，27680 | `PW p35v2-vehicles.spec.ts:39 --project=webkit --trace=on`，退出 `0`，1/1，用例 37.9 秒，约 43.8 秒总耗时 |
+| 修复前生命周期回归 | `pnpm --filter @senkiro/web exec vitest run tests/mvpr-map/atlas-camera.test.tsx -t 'WebGL capability probe'`，退出 `1`，两条释放回归按预期失败，两条回退测试通过，10 条非目标用例未运行 |
+| 修复后 Atlas 单测 | 同一 Vitest 命令省略标题过滤，退出 `0`，14/14 |
+| Web 类型检查 | `pnpm --filter @senkiro/web typecheck` 首次退出 `1`，两个既有测试替身类型标注过窄。修正替身后复跑退出 `0`，正式隔离接线后再查退出 `0` |
+| Web 初次生产构建 | 在 `apps/web` 执行 `pnpm exec vite build --configLoader native`，退出 `0` |
+| 候选车辆文件，27681 | `PW p35v2-vehicles.spec.ts --project=webkit --trace=retain-on-failure`，退出 `0`，5/5 |
+| 探测修复版 WebKit 原序，27682 | `PW --project=webkit --trace=retain-on-failure --reporter=list,json --output=<本轮 pw>`，清单退出 `0`，实跑退出 `1`，70 通过、1 失败，1138.175 秒，保留 trace |
+| Windows WebKit 隔离小样本，27686 | 同一测试命令追加临时对照 `--config` 和原序第 55、56、58 条标题过滤，清单与实跑均退出 `0`，3/3，31.010 秒 |
+| Windows WebKit 隔离原序对照，27685 | 同一测试命令只追加临时对照 `--config`，清单与实跑均退出 `0`，71/71，590.685 秒 |
+| 正式四配置清单 | `PW --list --reporter=json`。第一次默认沙箱缺少本机浏览器，只收集 156 项，未用于对照。原工作树本机环境前后清单各退出 `0`，127 / 29 / 71 / 71 共 298 项。清单比对退出 `0` |
+| 根目录缓存预演 | `pnpm exec turbo run typecheck test build --dry=json --verbosity=3 --cache-dir=<本单绝对路径> --cache=local:r`，退出 `0`，日志确认独立路径 |
+| 根目录检查 | `pnpm exec biome check --error-on-warnings .` 退出 `0`（695 文件）。`pnpm exec turbo run typecheck --cache-dir=<本单绝对路径> --cache=local:rw` 退出 `0`（15/15 任务）。与根 `pnpm check` 等价 |
+| 根目录测试 | `pnpm exec turbo run test --cache-dir=<本单绝对路径> --cache=local:rw` 退出 `0`，29/29 任务，Web 包 324 测试通过 |
+| 根目录构建 | `pnpm exec turbo run build --cache-dir=<本单绝对路径> --cache=local:rw` 退出 `0`，15/15 任务。独立缓存共 135 个文件 |
+| 隔离接线版四配置首次全量，27683 | 清单退出 `0`，实跑退出 `1`，295 通过、2 跳过、1 失败，1123.713 秒。保留 Firefox 失败 trace |
+| Firefox SVG 定点修复前后，27691 / 27692 | `PW p35v2-atlas.spec.ts --project=firefox --grep "a station with a verified number shows the official symbol beside its title" --repeat-each=10 --trace=on --reporter=list,json --output=<本轮 pw>`。原实现退出 `1`，6/10（四次 304），34.024 秒。冷缓存版退出 `0`，10/10，34.155 秒 |
+| 最终候选根门禁复跑 | 同一独立路径，重新核对缓存只读预演退出 `0`。Biome、类型检查、测试、构建均退出 `0`，各 695 文件、15/15、29/29、15/15。类型检查和单测重新执行 Web 包，构建从本单缓存恢复相同产物。独立缓存增至 141 个文件 |
+| 最终候选四配置第一轮，27689 | 清单、全量及证据核对均退出 `0`，296 通过、2 条按需截图跳过，0 失败、0 flaky，1105.150 秒 |
+| 最终候选四配置第二轮，27690 | 清单、全量及证据核对均退出 `0`，296 通过、2 条按需截图跳过，0 失败、0 flaky，1106.347 秒 |
+| 验收定点 | `PW exit-gate-1.spec.ts --grep "Kyoto: 4-station complex" --project=webkit --repeat-each=20 --trace=retain-on-failure --reporter=list,json --output=<本轮 webkit>`，27687，退出 `0`，20/20，211.037 秒。 `PW exit-gate-1.spec.ts:169 --project=firefox --repeat-each=10 --trace=retain-on-failure --reporter=list,json --output=<本轮 firefox>`，27688，退出 `0`，10/10，37.515 秒。行号从原派单的 166 移至 169，标题和断言相同 |
+
+正式全量均使用 `PW --trace=retain-on-failure --reporter=list,json --output=<本轮 pw>`，没有项目或用例过滤。两轮使用同一最终候选提交及同一生产构建。
+
+### 实际 worker 分组与本机证据
+
+两轮的四项目清单及实际起始时间顺序均与隔离前清单一致。两轮生产 `dist/index.html` SHA-256 同为 `A3506B7596145BD78FA6EDE42CBCDFB9FA5FB31941FF698450BB9B362ED12327`。每轮单 worker 串行，以下 worker 数为整轮先后启动的数量。跨 worker 间隔是前一用例结束到下一用例开始的间隔，在项目内汇总，含关闭、启动和调度，记录为本机实测。之前的单进程轮发生过超时和异常退出，没有可等价比较的全绿基线来单独量化净增耗时。
+
+| 项目 | 集成基线收集 | 最终第一轮 | 最终第二轮 | Windows worker 分组（两轮一致） | 第一轮 / 第二轮跨 worker 间隔 |
+| --- | ---: | --- | --- | --- | ---: |
+| chromium | 125 | 127（125 过、2 跳过） | 127（125 过、2 跳过） | 16 个，前五份文件共用初始 worker，后 15 份各一个 | 10.474 / 9.149 秒 |
+| chromium-software | 15 | 29/29 | 29/29 | 9 个，匹配文件各一个 | 4.978 / 4.881 秒 |
+| firefox | 31 | 71/71 | 71/71 | 12 个，匹配文件各一个 | 7.911 / 8.411 秒 |
+| webkit | 31 | 71/71 | 71/71 | 12 个，匹配文件各一个浏览器，文件内复用 | 5.405 / 5.464 秒 |
+
+两轮合计项目内跨 worker 间隔分别为 28.768 秒与 27.905 秒。原生协议分别确认 12 个 WebKit 浏览器启动，Windows 只读进程证据分别核实 12 个 GPU，全部退出 `0`。两轮均未出现早于正常关闭的 GPU 退出。第一轮 GPU 退出晚于开始正常关闭 53–231 毫秒，第二轮为 43–249 毫秒。两轮原生协议均未见 WebGL 上下文丢失或着色器编译失败。
+
+- 原序失败证据在 `%TEMP%\senkiro-w5-s2-ninth-webkit`。第 57 项的 trace 为 `pw\p35v2-route-clears-Kansai--362aa-en-switching-to-Kanto-cross-webkit\trace.zip`。同目录含 `pw.json`、`pw-gpu-exit.jsonl` 及原始协议日志。
+- 隔离小样本和完整对照分别在 `%TEMP%\senkiro-w5-s2-ninth-isolationsmoke`、`%TEMP%\senkiro-w5-s2-ninth-isolation`。根门禁命令、预演和任务输出在 `%TEMP%\senkiro-w5-s2-ninth-root`。
+- 隔离接线版的失败全量在 `%TEMP%\senkiro-w5-s2-ninth-formal1`，Firefox 失败 trace 为 `pw\p35v2-atlas-a-station-with-d583d-mbol-beside-its-title-cross-firefox\trace.zip`。Firefox 定点前后对照分别在 `%TEMP%\senkiro-w5-s2-ninth-firefox-svg-before` 与 `%TEMP%\senkiro-w5-s2-ninth-firefox-svg-after`。最终根门禁日志在 `%TEMP%\senkiro-w5-s2-ninth-root-final`，最终定点门禁在 `%TEMP%\senkiro-w5-s2-ninth-targeted`。
+- 最终候选两轮证据在任务树的忽略目录 `.turbo/p35v2-w5-s2-evidence/senkiro-w5-s2-ninth-formalrepair1` 和 `.turbo/p35v2-w5-s2-evidence/senkiro-w5-s2-ninth-formalrepair2`，保留逐项 JSON、失败时的 trace、原生协议日志及 GPU 退出记录，附 `verification.json` 和 `verification-summary.json`。
+- 长时间共用单个 Windows WebKit 浏览器进程仍可能发生 GPU 异常退出。验证覆盖本机生产预览上的四项目门禁和上述针对性路径。真实设备、线上网络、其他 GPU 冷加载、原有按需票面截图以及非 Windows 的进程分组未实跑。包体和六款冷加载数据见第 3 节。历次失败、中断和复跑记录见前文。
