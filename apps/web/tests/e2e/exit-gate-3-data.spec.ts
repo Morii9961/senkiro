@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect } from '@playwright/test';
 import type { JourneyBackup } from '@senkiro/local-db';
 import { MUSEUM_MESSAGES } from '../../src/features/tickets-museum/museum-messages.ts';
 import {
@@ -25,6 +25,9 @@ import {
   watchErrors,
   watermark,
 } from './exit-gate-3-cases.ts';
+import { testForSpecFile } from './windows-spec-isolation.ts';
+
+const test = testForSpecFile(import.meta.url);
 
 test('SQLite rolls back a second-leg failure and an unchanged confirmation retries cleanly', async ({
   page,
