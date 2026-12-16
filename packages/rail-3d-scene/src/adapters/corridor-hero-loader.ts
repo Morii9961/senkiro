@@ -127,6 +127,26 @@ export function resolveDynamicAssetCatalog(baseUrl = ''): {
   return { e235, corridorHero, totalDeclaredBytes, totalDeclaredTriangles };
 }
 
+const MATERIAL_TEXTURE_CHANNELS = [
+  'map',
+  'emissiveMap',
+  'normalMap',
+  'roughnessMap',
+  'metalnessMap',
+  'alphaMap',
+  'aoMap',
+] as const;
+
+function hasMaterialTexture(material: THREE.Material): boolean {
+  const record = material as unknown as Record<string, unknown>;
+  for (const channel of MATERIAL_TEXTURE_CHANNELS) {
+    if (record[channel] !== null && record[channel] !== undefined) {
+      return true;
+    }
+  }
+  return false;
+}
+
 /**
  * Lazy-loads requested W1-S4 corridor-hero Draco GLB templates dynamically from `corridorHeroAssets`.
  * Any individual 404 or Draco failure emits `asset_load_degraded` and gracefully retains the
@@ -144,33 +164,34 @@ export async function loadCorridorHeroTemplates(
   const failedKeys: CorridorHeroKey[] = [];
   const sharedMaterials = new Map<string, THREE.Material>();
 
-  const deduplicateAndTrack = (root: THREE.Object3D) => {
+  const deduplicateMaterial = (key: CorridorHeroKey, mat: THREE.Material): THREE.Material => {
+    if (!mat.name) {
+      return mat;
+    }
+    // Isolate materials carrying any baked texture channel per asset key so identically named
+    // textured materials across GLBs (e.g. `column` vs `columnJy16`) never cross-contaminate.
+    const dedupeKey = hasMaterialTexture(mat) ? `${key}:${mat.name}` : mat.name;
+    const existing = sharedMaterials.get(dedupeKey);
+    if (existing) {
+      if (existing !== mat) {
+        mat.dispose();
+      }
+      return existing;
+    }
+    sharedMaterials.set(dedupeKey, mat);
+    return mat;
+  };
+
+  const deduplicateAndTrack = (root: THREE.Object3D, key: CorridorHeroKey) => {
     root.traverse((obj) => {
       const mesh = obj as Partial<THREE.Mesh>;
       if (!mesh.material) {
         return;
       }
       if (Array.isArray(mesh.material)) {
-        mesh.material = mesh.material.map((mat) => {
-          const existing = mat.name ? sharedMaterials.get(mat.name) : undefined;
-          if (existing) {
-            mat.dispose();
-            return existing;
-          }
-          if (mat.name) {
-            sharedMaterials.set(mat.name, mat);
-          }
-          return mat;
-        });
+        mesh.material = mesh.material.map((mat) => deduplicateMaterial(key, mat));
       } else {
-        const mat = mesh.material;
-        const existing = mat.name ? sharedMaterials.get(mat.name) : undefined;
-        if (existing) {
-          mat.dispose();
-          mesh.material = existing;
-        } else if (mat.name) {
-          sharedMaterials.set(mat.name, mat);
-        }
+        mesh.material = deduplicateMaterial(key, mesh.material);
       }
     });
     registry.trackObject3D(root);
@@ -205,7 +226,7 @@ export async function loadCorridorHeroTemplates(
           } else {
             throw new Error('GLTF loader unavailable');
           }
-          deduplicateAndTrack(loaded);
+          deduplicateAndTrack(loaded, key);
           templates.set(key, loaded);
           loadedKeys.push(key);
         } catch (err) {

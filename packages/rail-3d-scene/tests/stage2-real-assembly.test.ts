@@ -31,6 +31,7 @@ import {
   GpuResourceRegistry,
   HeightEncodedLamplightMap,
   LIGHTING_PRESETS,
+  loadCorridorHeroTemplates,
   RailCameraRig,
   resolveDynamicAssetCatalog,
   SCENE_CAMERA_PRESETS,
@@ -636,5 +637,77 @@ describe('Stage 2 · Real W2-S1 + W2-S2 + E235 full-corridor assembly, lighting 
     consistRenderer.dispose();
     engine.dispose();
     registry.disposeAll();
+  });
+
+  it('isolates textured materials per asset key while still sharing textureless materials across corridor hero GLBs', async () => {
+    const registry = new GpuResourceRegistry();
+    const jy16Texture = new THREE.DataTexture(new Uint8Array([16, 200, 16, 255]), 1, 1);
+    jy16Texture.name = 'tex_column_jy16';
+    const jy17Texture = new THREE.DataTexture(new Uint8Array([17, 17, 220, 255]), 1, 1);
+    jy17Texture.name = 'tex_column_jy17';
+
+    const result = await loadCorridorHeroTemplates(registry, {
+      baseUrl: '/static/3d',
+      keys: ['columnJy16', 'column'],
+      loadGlbAsync: async (_url, key) => {
+        if (key === 'column') {
+          await Promise.resolve();
+        }
+        const root = new THREE.Group();
+        const signMesh = new THREE.Mesh(
+          new THREE.PlaneGeometry(0.4, 1.2),
+          new THREE.MeshStandardMaterial({
+            name: 'mat_column_sign',
+            map: key === 'columnJy16' ? jy16Texture : jy17Texture,
+          }),
+        );
+        signMesh.name = 'sign_face';
+        const poleMesh = new THREE.Mesh(
+          new THREE.BoxGeometry(0.3, 3.0, 0.3),
+          new THREE.MeshStandardMaterial({
+            name: 'mat_column_steel',
+            color: 0xcfd6de,
+          }),
+        );
+        poleMesh.name = 'pole_body';
+        root.add(signMesh, poleMesh);
+        return root;
+      },
+    });
+
+    expect(result.failedKeys).toHaveLength(0);
+    expect(result.loadedKeys).toEqual(expect.arrayContaining(['columnJy16', 'column']));
+
+    const jy16Root = result.templates.get('columnJy16');
+    const jy17Root = result.templates.get('column');
+    expect(jy16Root).toBeDefined();
+    expect(jy17Root).toBeDefined();
+
+    const jy16Sign = jy16Root?.getObjectByName('sign_face') as THREE.Mesh;
+    const jy17Sign = jy17Root?.getObjectByName('sign_face') as THREE.Mesh;
+    const jy16Pole = jy16Root?.getObjectByName('pole_body') as THREE.Mesh;
+    const jy17Pole = jy17Root?.getObjectByName('pole_body') as THREE.Mesh;
+
+    const jy16SignMat = jy16Sign.material as THREE.MeshStandardMaterial;
+    const jy17SignMat = jy17Sign.material as THREE.MeshStandardMaterial;
+    expect(jy16SignMat).not.toBe(jy17SignMat);
+    expect(jy16SignMat.map).toBe(jy16Texture);
+    expect(jy17SignMat.map).toBe(jy17Texture);
+    expect(jy16SignMat.map).not.toBe(jy17SignMat.map);
+
+    expect(jy16Pole.material).toBe(jy17Pole.material);
+    expect(registry.getCounts().materials).toBe(3);
+    expect(registry.getCounts().textures).toBe(2);
+
+    registry.disposeAll();
+    expect(registry.getCounts()).toEqual({
+      geometries: 0,
+      materials: 0,
+      textures: 0,
+      renderTargets: 0,
+      timerQueries: 0,
+      domListeners: 0,
+      inFlightJobs: 0,
+    });
   });
 });

@@ -73,7 +73,7 @@
   - `night`：**`124.81`**（W3-S2 为 `1.64`；绿门 `60.59`、棚梁 `80.27`，无过曝泛光）
   - `night-K4-cabin.png`：切入 `side_window` 时宿主车厢外窗 `mat_e235_glass_ext` 正常隐藏，车内看站台与街景清晰无遮挡。
 - **K1 轨床运动差分**：四时段同位静止对照 `staticDiff` 均为 **`0 / 0 / 0 / 0`**；运动单帧非零差异峰值 `72,109 / 73,506 / 74,783 / 74,324` 像素，三帧反向候选峰值 `35,779 / 18,382 / 2,187 / 28,352` 像素。人工核看 `noon-K1-difference-3.png` 与 `night-K1-difference-3.png`，热区全部位于随车高速移动的混凝土轨枕/扣件及白天接触网门架投影条带，未发现共面 Z-fighting 闪烁。
-- **既有观察项（未越界改动，供后续参考）**：核看 `night-K4-cabin.png` 时注意到 `corridor-hero-loader.ts` 既有的按 `mat.name` 跨 GLB 去重逻辑会使后加载的 `column` 复用先加载的 `columnJy16` 贴图（站台柱标显示 `JY16`）。因该逻辑来自 W2-S3 且与 W3-S2 `atlas_404` 夹具关联，本阶段严守范围未做越界改动，可于后续按需独立修复。
+- **既有观察项（已于本分支收官微修解决，见 §8）**：核看 `night-K4-cabin.png` 时注意到 `corridor-hero-loader.ts` 既有的按 `mat.name` 跨 GLB 去重逻辑会使后加载的 `column` 复用先加载的 `columnJy16` 贴图（站台柱标显示 `JY16`）。Stage 1 原提交严守范围未越界改动；随后已于基线 `e68264f` 之上完成最小修复与回归验证（详见 §8）。
 
 ---
 
@@ -112,3 +112,20 @@
 ## 7. Stage 2 接力交接说明
 
 `feat/p35-3d-exit` 已达成 Stage 1（3D 线自身 100% 过门控）。待主控 `P3.5-3D-Coord` 验收并合入 `integration/phase-3.5-3d` 后，**Stage 2（Codex GPT-6.2 Sol）**可在功能线 `integration/phase-3.5` 封板时执行双线无损汇合、全仓新旧 E2E 回归、署名与授权终审（及集显补充实测），产出最终发布候选报告。
+
+---
+
+## 8. Stage 1 收官微修：贴图材质按资产键隔离去重（基线 `e68264f`）
+
+- **问题根因**：`packages/rail-3d-scene/src/adapters/corridor-hero-loader.ts` 中 `loadCorridorHeroTemplates` 的 `deduplicateAndTrack()` 此前按 `mat.name` 跨不同 GLB 全局去重，未区分携带独立烘焙贴图的材质，导致后加载的新宿站台 `column.glb`（及同理的 `stationSign.glb` / `trackSign.glb`）复用了先加载的新大久保 `columnJy16.glb` 贴图，使新宿 14 番线柱标误显示 `JY16`。
+- **最小修复**（零门控阈值改动、零 draw calls 变化、`atlas_404` 降级逻辑零变化）：
+  1. `packages/rail-3d-scene/src/adapters/corridor-hero-loader.ts`：新增 `hasMaterialTexture()` 检测 7 个贴图通道（`map` / `emissiveMap` / `normalMap` / `roughnessMap` / `metalnessMap` / `alphaMap` / `aoMap`）；带有任意贴图通道的材质改为按 `${key}:${mat.name}` 隔离去重，无贴图的纯参数材质继续跨 GLB 按 `mat.name` 共享，并在同一 GLB 内复用同引用材质时避免误 `dispose()`。
+  2. `packages/rail-3d-scene/tests/stage2-real-assembly.test.ts`：增补 1 条回归单测，构造同名材质与不同 `map` 贴图的 `columnJy16` 与 `column`（含同名无贴图纯色材质），断言加载后两件带贴图柱标各自保留独立贴图不串图、无贴图纯色材质仍跨 GLB 共享，且 `GpuResourceRegistry.disposeAll()` 归零。
+- **实跑验证（独立 `$env:TURBO_CACHE_DIR = "E:\Workteree\SENKIRO\p35-3d-exit\.turbo\p35-3d-exit-cache"`）**：
+
+| 检查项 | 命令 | 退出码 | 实测摘要 |
+|---|---|---:|---|
+| 全仓规范与类型检查 | `pnpm check` | `0` | Biome 849 文件 0 错误/0 警告；Turbo typecheck `19/19` |
+| 3D 场景引擎单测 | `pnpm --filter @senkiro/rail-3d-scene test` | `0` | `4` 文件、`23/23` 通过（含新增贴图去重回归单测） |
+| 全仓生产构建 | `pnpm build` | `0` | Turbo build `19/19` |
+| 隔离与 `atlas_404` E2E | `pnpm --filter @senkiro/web exec playwright test tests/e2e/p35-3d-isolation.spec.ts --project=chromium --reporter=line` | `0` | `7/7` 通过（37.6s，含 `atlas_404`） |
