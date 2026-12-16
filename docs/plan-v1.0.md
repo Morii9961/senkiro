@@ -253,7 +253,7 @@ flowchart LR
 ### Phase 4 · 全日本 `PMTiles` 扩展、通票回本计算与 `Hono + PostGIS` 多端同步（Public Beta）
 **—— 零流量费点亮全日本 9,000+ 车站，上线通票回本实验室与本地 SQLite ↔ 云端无损同步**
 
-- **覆盖需求**：`R-01`（全日本 47 都道府县铁道网）、`R-06`（带大件行李/通票优先策略）、`R-09`（特定都区市内 ≥201km、途中下车、合法分割乘车券核验）、`R-11`（通票覆盖地图）、`R-12`（通票回本计算器）、`R-21`（账户与多端同步）。
+- **覆盖需求**：`R-01`（全日本 47 都道府县铁道网）、`R-06`（带大件行李/通票优先策略）、`R-09`（特定都区市内 ≥201km、途中下车、合法分割乘车券核验）、`R-11`（通票覆盖地图）、`R-12`（通票回本计算器）、`R-16`（车型图鉴车厢席位布局、3D 半剖面内饰与棚拍展示台升级）、`R-21`（账户与多端同步）。
 - **前置输入**：Phase 3 已预埋 `sync_oplog` 的同构 SQLite 客户端与完整 Web MVP。
 - **核心任务明细**：
   1. **全日本 9,000+ 站知识图谱与 `Cloudflare R2 + PMTiles` 瓦片管线（`packages/data-japan`）**：
@@ -264,6 +264,11 @@ flowchart LR
   3. **`Hono + Drizzle + PostgreSQL/PostGIS + Better Auth` 后端与幂等增量同步（`apps/api`）**：
      - 搭建零代码生成的 `Hono RPC` 服务与 `Better Auth` 自托管认证（邮箱/OAuth/Passkey）；
      - 实现客户端 SQLite `sync_oplog` ↔ 服务端 Postgres 的 **HLC 混合逻辑时钟幂等增量同步**：未登录积累的本地足迹在首次登录时零丢失合并上云，多设备离线增删自动收敛，并提供一键全量导出与彻底销户接口。
+  4. **车型探索·车厢布局与 3D 半剖面内饰升级（`packages/rolling-stock` + `apps/web/src/features/vehicles` · `R-16` / `[REP-05]`，2026-12-16 经 Morii 拍板纳入 Phase 4）**：
+     - **场景边界**：3D 实景走廊（`新大久保→新宿` 等）继续坚持 `7.2 m` 单窗段简化客舱（`e235-cabin-bay.glb`），不做全列 11 节可行走车厢；车厢布局与精细内饰专属于车型探索界面（`VehicleGallery`），按需懒加载、零首包污染；
+     - **全车系 2D 席位布局平面图**：采用 Exhibition Timetable 风格纯 SVG 覆盖全部主力车型，标注座椅形式（长椅 / 转换交叉席 / 固定交叉席 / 双层车厢）、车门数、优先席、轮椅与婴儿车区、前面展望席及卫生间位置；
+     - **精选代表车型 3D 半剖面（Cutaway）车厢内饰**：车型详情支持 `外观 3D | 车厢内饰 | 席位布局` 三视图切换，由 **Codex GPT-6.3 Astra（Blender 5.3.1）** 按需制作标准半剖单节（配 2–3 个固定观测机位：斜俯剖面、坐席平视、前面展望），单件严格控在 `≤ 300 KB` Draco GLB，点击「车厢内饰」Tab 时才按需加载；首批试点 2 款东西对比代表车型——**山手线 E235-000**（基于既有 `e235-cabin-bay.glb` 升级门上双 LCD 与自由空间）与 **京阪 8000 系**（关西豪华转换交叉席 / 双层车厢）；
+     - **3D 展示台质感升级**：为 `VehicleGallery` 引入棚拍级柔和渐变底、真实地面接触阴影与高清车号/涂装标贴（Decals），全面提升单车近赏观感。
 - **并行 Session 拆解**：
 
 | Session ID | 独占路径 / 工作树 | 核心交付内容 | 指定模型 | 类型 |
@@ -273,6 +278,7 @@ flowchart LR
 | **P4-S2** | `worktrees/p4-hono-sync`<br>`apps/api` + `packages/sync-client` + `docker-compose.yml` | `Hono + Drizzle + Better Auth` 后端、SQLite `sync_oplog` ↔ Postgres 幂等同步引擎、并发合并单测与一键自托管配置 | **GPT / Codex** | 后端与同步 |
 | **P4-S3** | `worktrees/p4-pass-longfare`<br>`packages/fare-engine/{long-distance,passes}` | 特定都区市内/途中下车/分割票合法核验引擎 + 首批 8 款通票规则包与多日行程回本对比引擎 | **GPT / Codex** | `[REP-03]` `[REP-04]` |
 | **P4-S4** | `worktrees/p4-pass-profile-ui`<br>`apps/web/src/features/{passes,profile}` | 通票覆盖地图着色层、多日行程通票回本交互工作台、行李/通票路由偏好、账户同步与隐私主权中心 UI | **Claude** | 核心产品 UI |
+| **P4-S5** | `worktrees/p4-vehicle-interiors`<br>`packages/rolling-stock` + `apps/web/src/features/vehicles` | 车型图鉴全车系 2D 席位布局 SVG、首批 2 款（E235-000 + 京阪 8000）3D 半剖面车厢内饰 Draco GLB（≤300 KB/件，按需加载）与棚拍展示台升级 | **Codex GPT-6.3 Astra**（Blender）+ **Gemini 4 Neon**（UI/舞台） | `[REP-05]` 文化扩展 |
 
 - **Exit Gate 4（Public Beta 里程碑达成！）**：全国铁道网与 47 都道府县制霸热力图 60fps 流畅浏览；远距离都区市内与通票补票边界测试全过；双端离线并发修改后同步零丢数据；`docker compose up` 可完整本地复现全栈。
 
@@ -354,7 +360,7 @@ flowchart LR
 | **R-13** | 足迹/铁路制霸 | Lab A `TrackSegment` 边 | **Phase 3**（同构 SQLite） | Phase 4/5（全国+三端同步） | `@senkiro/local-db`, `@senkiro/journey-store` | — |
 | **R-14** | 行政区旅行记录 | — | Phase 3（关西市区町村） | Phase 4（全国 1,700+ 市区町村） | `@senkiro/journey-store`, `@senkiro/data-japan` | — |
 | **R-15** | 数字车票博物馆 | — | **Phase 3**（3 套原创主题） | Phase 6（全时代典藏库） | `@senkiro/ticket-museum` | **`[REP-07]`** |
-| **R-16** | 车辆与列车图鉴 | **Lab A/B/C（13+ 款车体）** | Phase 3（3D 图鉴+足迹关联） | Phase 5/6（全国主力车系） | `@senkiro/rolling-stock` | **`[REP-05]`** |
+| **R-16** | 车辆与列车图鉴 | **Lab A/B/C（13+ 款车体）** | Phase 3（3D 图鉴+足迹关联） | Phase 4（2D 席位布局+半剖面内饰试点+棚拍展示台）/ Phase 5–6（全国车系） | `@senkiro/rolling-stock` | **`[REP-05]`** |
 | **R-17** | 摄影模式 | Lab A 线路几何朝向 | Phase 6（顺逆光与车窗侧） | Phase 6+ | `@senkiro/sun-calc` | — |
 | **R-18** | 站章与纪念收藏 | — | Phase 3（SQLite 字段预埋） | Phase 6（自有印章手账） | `@senkiro/journey-store` | — |
 | **R-19** | 历史铁路地图 | `validFrom / validTo` | Phase 0/3（时间模型预埋） | Phase 6（年份滑块回溯） | `@senkiro/history-atlas` | — |

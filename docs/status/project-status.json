@@ -341,11 +341,21 @@
       "id": "phase_4_kickoff",
       "title": "Phase 4 · 全国·通票·云同步（第二轮修订之后）",
       "priority": "P2",
-      "result": "尚未写规范和派单。"
+      "result": "尚未写规范和派单（已纳入 P4-S5：车型图鉴全车系 2D 席位布局、E235-000/京阪 8000 3D 半剖面车厢内饰试点与棚拍展示台升级）。"
     }
   ],
   "needs_morii": [],
   "decisions": [
+    {
+      "id": "vehicle_interior_roadmap_2026_12_16",
+      "date": "2026-12-16",
+      "by": "morii",
+      "decision": "明确场景边界并写入 Phase 4 开发路线（P4-S5）：3D 实景走廊保持 7.2 m 单窗段简化客舱（e235-cabin-bay.glb），不做全列 11 节可行走车内；在 VehicleGallery 车型探索界面新增全车系 2D 席位布局 SVG、精选代表车型（首批山手线 E235-000 + 京阪 8000 系）3D 半剖面车厢内饰（Codex GPT-6.3 Astra + Blender 5.3.1，≤300 KB/件 Draco GLB 按需懒加载）及棚拍级 3D 展示台升级，作为 Phase 3.5 发布后的独立增项推进。",
+      "refs": [
+        "docs/plan-v1.0.md",
+        "docs/dispatch/phase-3.5/3d/README.md"
+      ]
+    },
     {
       "id": "exclusion_reason_i18n",
       "date": "2026-11-28",
