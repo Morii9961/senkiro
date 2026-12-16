@@ -232,3 +232,17 @@ Sol 提交 `a46a306`，仅释放探测 WebGL 能力时创建的临时上下文�
 WebKit 对照原序 71/71，退出 0，耗时 590.685 秒。12 份文件分别使用 12 个浏览器进程，文件内复用。12 个 GPU 子进程均正常退出，未见原生上下文丢失。该对照不计入正式两轮。
 
 Sol 提交 `f0006fe8586a17ddf1de835de42c83d7d71e3bd3`。12 份原 spec 直接接入 `apps/web/tests/e2e/windows-spec-isolation.ts`，在 Windows 以文件 URL 为 worker 级选项值。四项目清单 127 / 29 / 71 / 71，合计 298，标题及顺序不变。长时间复用单个 WebKit 进程时的异常退出原因仍未知。
+
+## 线路图标用例批复（2026-12-16）
+
+`f0006fe` 全量首轮第 190 条在 Firefox 失败。总控核对 trace，同页同一 `official-symbols/kintetsu/icon_line_a.svg` 先返回 200，随后缓存校验返回 304。原用例要求每个图标响应都是 200。
+
+批准仅在 `apps/web/tests/e2e/p35v2-atlas.spec.ts` 的站号官方图标用例中，于导航前用 `page.route` 和 `route.continue()` 设置冷缓存条件。透传真实请求，不改请求、响应或 200、解码、可访问性等断言。原失败单列，Firefox 定点对照后，最终候选重跑根门禁及两轮四配置。
+
+首轮实跑 295 通过、2 项按需截图跳过、1 项失败，退出 1。WebKit 71/71，12 个 worker 中有 11 个取得 GPU 句柄并记录正常退出，另一个短进程未取得句柄。
+
+## Chromium 保序批复（2026-12-16）
+
+首轮四项目收集顺序未变，Chromium 实跑时 Playwright 把 3 份共用初始 worker 的文件提前。批准 `apps/web/tests/e2e/{exit-gate-3-data,museum-face,route}.spec.ts` 仅接入同一 helper，独立提交。Windows 上合计 15 份文件使用文件级隔离，开头的 5 份仍共用原 worker。按两轮实际执行时间核对四项目顺序。
+
+Sol 提交冷缓存修复 `ff49a90` 和保序修复 `29109d6`。Firefox 图标用例修复前 6/10，4 次因 304 失败。冷缓存验证 10/10，原有断言全部保留。10 份 trace 中近铁 SVG 已完成的 14 条响应均为 200，另有 1 条发出后无响应状态，不计为 200。最终候选 `29109d68658fa2e10a65742c0d4717e683907f8e`。

@@ -837,6 +837,15 @@
       "refs": [
         "docs/dispatch/phase-3.5/round-2/w5-s2-e2e-unify.md"
       ]
+    },
+    {
+      "id": "p35_round2_w5s2_order_and_symbols",
+      "date": "2026-12-16",
+      "by": "P3.5-Coord",
+      "decision": "f0006fe 首轮 295 通过、2 跳过、1 失败。批准仅官方图标用例使用冷缓存，Firefox 定点由 6/10 升至 10/10。为保留 Chromium 实跑顺序，另 3 份文件接入同一 fixture。29109d6 重新验收。",
+      "refs": [
+        "docs/dispatch/phase-3.5/round-2/w5-s2-e2e-unify.md"
+      ]
     }
   ],
   "phase_3_5": {
@@ -1223,9 +1232,9 @@
         "review": "2026-12-14 放行",
         "state_note": "Windows 文件级进程隔离候选已提交，尚未合入",
         "window_state": "in_progress",
-        "last_handback": "f0006fe BLOCKED，隔离对照 71/71，12 个 GPU 均正常退出",
-        "next_step": "核验根门禁和两轮四配置，复核实际分组及 GPU 退出",
-        "head": "f0006fe"
+        "last_handback": "29109d6 BLOCKED，WebKit 隔离对照 71/71，Firefox 冷缓存定点 10/10",
+        "next_step": "最终候选核验根门禁和两轮四配置，复核实跑顺序及 GPU 退出",
+        "head": "29109d6"
       },
       {
         "id": "P3.5-W5-S3",
@@ -1267,6 +1276,6 @@
         "next_step": "无"
       }
     ],
-    "board_updated_at": "2026-12-16T07:54:09+08:00"
+    "board_updated_at": "2026-12-16T08:17:50+08:00"
   }
 }
