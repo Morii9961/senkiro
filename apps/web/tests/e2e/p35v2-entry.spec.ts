@@ -1,5 +1,5 @@
 import { join } from 'node:path';
-import { expect, test } from '@playwright/test';
+import { expect } from '@playwright/test';
 import { kansaiTrackGraph } from '@senkiro/data-kansai';
 import type { Map as MaplibreMap } from 'maplibre-gl';
 import {
@@ -9,6 +9,9 @@ import {
   selectEntryCandidate,
   watchErrors,
 } from './exit-gate-3-cases.ts';
+import { testForSpecFile } from './windows-spec-isolation.ts';
+
+const test = testForSpecFile(import.meta.url);
 
 const kyoto = 'sk:station:kansai:jr-west-kyoto';
 const osaka = 'sk:station:kansai:jr-west-osaka';
@@ -17,7 +20,9 @@ const airport = 'sk:station:kansai:jr-west-ksj-007958';
 const kyotoLine = 'sk:line:kansai:jr-west-kyoto';
 const airportLine = 'sk:line:kansai:jr-west-kansai-airport';
 
-test('a station picked on the Route map is used as the entry endpoint', async ({ page }) => {
+test('a station picked on the Route map is used as the entry endpoint @cross @render', async ({
+  page,
+}) => {
   const errors = watchErrors(page);
   await page.addInitScript(() => {
     Reflect.set(globalThis, '__SENKIRO_ATLAS_DEBUG__', true);

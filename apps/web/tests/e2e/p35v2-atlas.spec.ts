@@ -9,9 +9,12 @@
  * - A station without a verified number shows no badge, and lines without an official file
  *   fall back without a "?" placeholder.
  */
-import { expect, type Page, test } from '@playwright/test';
+import { expect, type Page } from '@playwright/test';
 import type { Map as MaplibreMap } from 'maplibre-gl';
 import { collectPageErrors } from './console-errors.ts';
+import { testForSpecFile } from './windows-spec-isolation.ts';
+
+const test = testForSpecFile(import.meta.url);
 
 const KINTETSU_D = 'sk-sym:kintetsu/icon_line_d.svg';
 /** Tsuruhashi, on the Kintetsu Osaka Line east of Osaka-Uehommachi. */
@@ -51,7 +54,9 @@ async function jumpToIdle(page: Page, center: [number, number], zoom: number): P
   );
 }
 
-test('the map draws the official Kintetsu symbol on its line labels', async ({ page }) => {
+test('the map draws the official Kintetsu symbol on its line labels @cross @render', async ({
+  page,
+}) => {
   await page.goto('/?lang=zh-CN&region=kansai');
   await mapReady(page);
   await jumpToIdle(page, TSURUHASHI, 13.5);
@@ -97,7 +102,9 @@ test('the map draws the official Kintetsu symbol on its line labels', async ({ p
     .toBeGreaterThan(0);
 });
 
-test('round Commons symbols (Tokyo Metro) are drawn on Kanto line labels', async ({ page }) => {
+test('round Commons symbols (Tokyo Metro) are drawn on Kanto line labels @cross @render', async ({
+  page,
+}) => {
   await page.goto('/?lang=zh-CN&region=kanto');
   await mapReady(page);
   await jumpToIdle(page, [139.7005, 35.6905], 13.5);
@@ -129,9 +136,11 @@ test('round Commons symbols (Tokyo Metro) are drawn on Kanto line labels', async
     .toBeGreaterThan(0);
 });
 
-test('a station with a verified number shows the official symbol beside its title', async ({
+test('a station with a verified number shows the official symbol beside its title @cross', async ({
   page,
 }) => {
+  // Keep the HTTP 200 checks on uncached responses when the map and badge fetch the same SVG.
+  await page.route('**/official-symbols/**', (route) => route.continue());
   const symbolResponses: { url: string; status: number }[] = [];
   page.on('response', (response) => {
     if (response.url().includes('/official-symbols/')) {
@@ -164,7 +173,7 @@ test('a station with a verified number shows the official symbol beside its titl
   }
 });
 
-test('no badge without a verified number; Commons symbols and fallbacks show no "?"', async ({
+test('no badge without a verified number; Commons symbols and fallbacks show no "?" @cross', async ({
   page,
 }) => {
   await page.goto(`/?lang=zh-CN&station=${JR_OSAKA}`);

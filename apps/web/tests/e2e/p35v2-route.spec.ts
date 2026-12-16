@@ -1,5 +1,5 @@
 import { resolve } from 'node:path';
-import { expect, type Page, test } from '@playwright/test';
+import { expect, type Page } from '@playwright/test';
 import {
   copy,
   fareTotals,
@@ -12,12 +12,17 @@ import {
   search,
   station,
 } from './exit-gate-2-cases.ts';
+import { testForSpecFile } from './windows-spec-isolation.ts';
+
+const test = testForSpecFile(import.meta.url);
 
 const hankyuFrom = station('hankyu-osaka-umeda');
 const hankyuTo = station('hankyu-kyoto-kawaramachi');
 
 for (const alias of ['/tickets', '/fares']) {
-  test(`old ${alias} address keeps the selected stations and quotes in Route`, async ({ page }) => {
+  test(`old ${alias} address keeps the selected stations and quotes in Route @cross`, async ({
+    page,
+  }) => {
     const params = new URLSearchParams(routeUrl(hankyuFrom, hankyuTo).slice(2));
     params.delete('module');
     await page.goto(`${alias}?${params}`);
@@ -40,7 +45,7 @@ for (const alias of ['/tickets', '/fares']) {
   });
 }
 
-test('clears Kansai endpoints when switching to Kanto', async ({ page }) => {
+test('clears Kansai endpoints when switching to Kanto @cross', async ({ page }) => {
   const dialog = await planRoute(page, hankyuFrom, hankyuTo);
   await page.getByRole('radio', { name: '关东预览区' }).click();
   await expect.poll(() => search(page).get('from')).toBeNull();

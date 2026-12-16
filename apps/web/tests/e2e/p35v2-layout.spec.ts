@@ -8,9 +8,12 @@
  * the other full panes are pages. The choice lives in the URL (`pane`), so Back and Forward
  * restore it, and a switch keeps what the user typed or picked and the Atlas camera.
  */
-import { expect, type Locator, type Page, test } from '@playwright/test';
+import { expect, type Locator, type Page } from '@playwright/test';
 import type { Map as MaplibreMap } from 'maplibre-gl';
 import { collectPageErrors } from './console-errors.ts';
+import { testForSpecFile } from './windows-spec-isolation.ts';
+
+const test = testForSpecFile(import.meta.url);
 
 const DESKTOP = { width: 1440, height: 900 };
 const PHONE = { width: 390, height: 844 };
@@ -95,7 +98,7 @@ test.describe('every module: half beside the map, full as a page (1440×900)', (
     { name: 'Journey · rolling stock', query: 'module=journey&view=vehicles', column: 760 },
     { name: 'Profile', query: 'module=profile', column: 400 },
   ]) {
-    test(`${name} opens half, switches full and back, and Back / Forward restore it`, async ({
+    test(`${name} opens half, switches full and back, and Back / Forward restore it @cross`, async ({
       page,
     }) => {
       await page.goto(`/?${query}`);
@@ -133,7 +136,9 @@ test.describe('every module: half beside the map, full as a page (1440×900)', (
     });
   }
 
-  test('Journey · footprint opens full by default and has a half column too', async ({ page }) => {
+  test('Journey · footprint opens full by default and has a half column too @cross @render', async ({
+    page,
+  }) => {
     await page.goto('/?module=journey&view=footprint');
     await expectPane(page, 'full', 'page');
     expect(paneParam(page)).toBeNull();
@@ -175,7 +180,7 @@ test.describe('every module: half beside the map, full as a page (1440×900)', (
     expect(paneParam(page)).toBeNull();
   });
 
-  test('switching panes keeps typed text and picked places in Route', async ({ page }) => {
+  test('switching panes keeps typed text and picked places in Route @cross', async ({ page }) => {
     await page.goto('/?module=route');
     const origin = page.getByRole('combobox').first();
     await origin.fill('京都');
@@ -198,7 +203,9 @@ test.describe('every module: half beside the map, full as a page (1440×900)', (
     await expect(page.getByRole('combobox').nth(1)).toHaveValue('梅');
   });
 
-  test('switching panes keeps the rolling-stock search text in Journey', async ({ page }) => {
+  test('switching panes keeps the rolling-stock search text in Journey @cross', async ({
+    page,
+  }) => {
     await page.goto('/?module=journey&view=vehicles');
     const searchBox = page.locator('[data-vehicle-search]');
     await searchBox.fill('281');
@@ -214,7 +221,7 @@ test.describe('every module: half beside the map, full as a page (1440×900)', (
 test.describe('Atlas full: the map fills the screen and the column folds (1440×900)', () => {
   test.use({ viewport: DESKTOP });
 
-  test('folds and unfolds the column over the same map, keeping the camera and the entry', async ({
+  test('folds and unfolds the column over the same map, keeping the camera and the entry @cross @render', async ({
     page,
   }) => {
     await page.goto(`/?station=${STATION_KYOTO}`);
@@ -255,7 +262,7 @@ test.describe('Atlas full: the map fills the screen and the column folds (1440×
     expect(new URL(page.url()).searchParams.get('station')).toBe(STATION_KYOTO);
   });
 
-  test('keeps the Atlas search text across a fold', async ({ page }) => {
+  test('keeps the Atlas search text across a fold @cross', async ({ page }) => {
     await page.goto('/');
     await page
       .getByRole('navigation')
@@ -273,7 +280,7 @@ test.describe('Atlas full: the map fills the screen and the column folds (1440×
     await expect(page.locator('[data-atlas-search] input[type="search"]')).toHaveValue('京都');
   });
 
-  test('keeps the camera when Route opens half beside the map and Back returns', async ({
+  test('keeps the camera when Route opens half beside the map and Back returns @cross @render', async ({
     page,
   }) => {
     await page.goto(`/?station=${STATION_KYOTO}`);
@@ -302,7 +309,7 @@ test.describe('narrow screen (390×844)', () => {
     expect(sideways).toBe(false);
   }
 
-  test('half is a bottom sheet over the map, full is a page', async ({ page }) => {
+  test('half is a bottom sheet over the map, full is a page @cross', async ({ page }) => {
     await page.goto('/?module=journey');
     await expectPane(page, 'half', 'map');
     const sheet = await drawer(page).boundingBox();
@@ -318,7 +325,9 @@ test.describe('narrow screen (390×844)', () => {
     await expectNoSideways(page);
   });
 
-  test('Atlas full folds the top bar and sheet away and brings them back', async ({ page }) => {
+  test('Atlas full folds the top bar and sheet away and brings them back @cross', async ({
+    page,
+  }) => {
     await page.goto(`/?station=${STATION_KYOTO}`);
     await expectPane(page, 'half', 'map');
     await page.locator('[data-pane-toggle="full"]').click();
