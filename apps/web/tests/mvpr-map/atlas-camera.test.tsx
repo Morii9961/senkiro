@@ -16,6 +16,7 @@ interface MockMapRecord {
   options: Record<string, unknown>;
   fitBounds: ReturnType<typeof vi.fn>;
   easeTo: ReturnType<typeof vi.fn>;
+  project: ReturnType<typeof vi.fn>;
   stop: ReturnType<typeof vi.fn>;
   remove: ReturnType<typeof vi.fn>;
   trigger: (event: string, payload?: unknown) => void;
@@ -49,6 +50,7 @@ const mapMocks = vi.hoisted(() => {
     private canvasEl: HTMLCanvasElement;
     fitBounds = vi.fn();
     easeTo = vi.fn();
+    project = vi.fn(() => ({ x: 195, y: 422 }));
     stop = vi.fn(() => {
       if (this.moving) {
         this.moving = false;
@@ -79,6 +81,7 @@ const mapMocks = vi.hoisted(() => {
         options,
         fitBounds: this.fitBounds,
         easeTo: this.easeTo,
+        project: this.project,
         stop: this.stop,
         remove: this.remove,
         trigger: (event, payload) => this.emit(event, payload),
@@ -111,6 +114,11 @@ const mapMocks = vi.hoisted(() => {
         this.listeners.set(event, set);
       }
       set.add(fn);
+      return this;
+    }
+
+    off(event: string, fn: (event?: unknown) => void) {
+      this.listeners.get(event)?.delete(fn);
       return this;
     }
 
@@ -284,6 +292,82 @@ describe('AtlasMapView camera props', () => {
         zoom: 13,
       }),
     );
+  });
+
+  it('keeps the station clear as the sheet grows until the user moves the camera', async () => {
+    mapMocks.setDefaults([135.75, 34.98], 13, true);
+    let sheetTop = 422;
+    let resize = () => {};
+    vi.stubGlobal(
+      'ResizeObserver',
+      class {
+        observe = vi.fn();
+        unobserve = vi.fn();
+        disconnect = vi.fn();
+        constructor(callback: () => void) {
+          resize = callback;
+        }
+      },
+    );
+    vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (
+      this: HTMLElement,
+    ) {
+      if (this.getAttribute('role') === 'dialog') {
+        return new DOMRect(0, sheetTop, 390, 844 - sheetTop);
+      }
+      if (this.tagName === 'SECTION') {
+        return new DOMRect(0, 0, 390, 170);
+      }
+      return new DOMRect(0, 0, 390, 844);
+    });
+
+    render(
+      <div data-pane="half" data-module="atlas">
+        <section data-layout="map" />
+        <main>
+          <div role="dialog" data-side="left" />
+        </main>
+        <AtlasMapView
+          bundle={KANSAI_FIXTURE_BUNDLE}
+          index={index}
+          region="kansai"
+          theme="light"
+          lang="zh-CN"
+          hiddenOperatorIds={[]}
+          selection={{ stationId: STATION_JR_KYOTO }}
+          onStatus={vi.fn()}
+          onPick={vi.fn()}
+        />
+      </div>,
+    );
+
+    const map = mapMocks.instances[0];
+    const target = index.stations.get(STATION_JR_KYOTO)?.coordinates;
+    expect(map?.easeTo).toHaveBeenLastCalledWith({
+      center: target,
+      zoom: 13,
+      duration: 800,
+      offset: [0, -126],
+    });
+
+    map?.project.mockReturnValue({ x: 195, y: 296 });
+    sheetTop = 320;
+    resize();
+    await waitFor(() => expect(map?.easeTo).toHaveBeenCalledTimes(2));
+    expect(map?.easeTo).toHaveBeenLastCalledWith({
+      center: target,
+      zoom: 13,
+      duration: 800,
+      offset: [0, -177],
+    });
+
+    map?.trigger('movestart', { originalEvent: new MouseEvent('mousemove') });
+    sheetTop = 290;
+    await act(async () => {
+      resize();
+      await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+    });
+    expect(map?.easeTo).toHaveBeenCalledTimes(2);
   });
 
   it('opens with initialCamera and skips initial line fitBounds only when returning to the same line', () => {
