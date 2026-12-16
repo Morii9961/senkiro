@@ -7,11 +7,14 @@
   grid-template-rows: auto 1fr auto;
   align-content: start;
   gap: var(--sk-space-5);
+  /* The page measure and side gutter; a wider page keeps its head to the same text width. */
+  --sk-page-measure: 64rem;
+  --sk-page-gutter: clamp(var(--sk-space-5), 4vw, 3rem);
   min-width: 0;
   width: 100%;
-  max-width: 64rem;
+  max-width: var(--sk-page-measure);
   min-height: 100dvh;
-  padding: var(--sk-space-6) clamp(var(--sk-space-5), 4vw, 3rem) var(--sk-space-6);
+  padding: var(--sk-space-6) var(--sk-page-gutter) var(--sk-space-6);
   border: 0;
   border-radius: 0;
   background: var(--sk-color-surface);
@@ -87,7 +90,8 @@
 
 @media (max-width: 767px) {
   .page {
+    --sk-page-gutter: var(--sk-space-5);
     min-height: 0;
-    padding: var(--sk-space-4) var(--sk-space-5) var(--sk-space-6);
+    padding: var(--sk-space-4) var(--sk-page-gutter) var(--sk-space-6);
   }
 }

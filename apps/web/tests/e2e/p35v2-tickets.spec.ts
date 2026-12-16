@@ -8,10 +8,14 @@ import {
   confirmRide,
   downloadFile,
   enterRide,
+  entry,
   mode,
   museum,
   nav,
+  openEntry,
+  pickEntry,
   restoreFile,
+  selectEntryCandidate,
   trackLine,
   watchErrors,
   watermark,
@@ -224,6 +228,76 @@ test('a v2 face saved without styleId keeps its original look after restore; det
   } finally {
     await context.close();
   }
+  expect(errors).toEqual([]);
+});
+
+/**
+ * P3.5-W5-S4 · the connection-ticket face on rides entered through the real station-first form.
+ * Yodoyabashi (Osaka Metro) → Kansai Airport (JR West) is entered once and saved as one ride per
+ * leg, each on a single operator, so every leg auto-matches its own operator's style. The
+ * connection style is reached by the rider's own pick on the JR leg and is kept on the ticket.
+ */
+test('a ride entered through the station-first form can carry the connection-ticket face @cross', async ({
+  page,
+}) => {
+  const errors = watchErrors(page);
+  const form = await openEntry(page);
+  await pickEntry(form, entry.board, 'sk:station:kansai:osaka-metro-yodoyabashi');
+  await pickEntry(form, entry.alight, 'sk:station:kansai:jr-west-ksj-007958');
+  await expect(form.getByText(entry.planning, { exact: true })).toHaveCount(0);
+  await selectEntryCandidate(
+    form,
+    'sk:line:kansai:osaka-metro-midosuji',
+    'sk:line:kansai:jr-west-kansai-airport',
+  );
+  await expect(form.locator('[data-ride-entry-leg]')).toHaveCount(3);
+  await confirmRide(page);
+  await page.getByRole('link', { name: nav.museum, exact: true }).click();
+  await expect(page.locator('[data-tickets-museum]')).toBeVisible();
+  await page.getByRole('button', { name: museum.navCollect, exact: true }).click();
+
+  // One saved ride per leg: the station-first form stores the three legs separately.
+  const rideSelect = page.locator('[data-museum-collect] select').first();
+  await expect(rideSelect.locator('option')).toHaveCount(3);
+  const options = await rideSelect.locator('option').evaluateAll((items) =>
+    (items as HTMLOptionElement[]).map(({ value, textContent }) => ({
+      value,
+      text: textContent ?? '',
+    })),
+  );
+  const ride = (station: string) => {
+    const option = options.find(({ text }) => text.includes(station));
+    expect(option, station).toBeDefined();
+    return option?.value ?? '';
+  };
+
+  // Each leg is matched by its own operator.
+  await rideSelect.selectOption(ride('淀屋桥'));
+  await page.locator('[data-collect-base="private-fare"]').click();
+  const metro = page.locator('[data-collect-part="private-fare"]');
+  await expect(metro).toHaveAttribute('data-face-style', 'osaka-metro');
+  await expect(metro).toHaveAttribute('data-style-reason', 'single-operator');
+
+  await rideSelect.selectOption(ride('天王寺（JR）'));
+  await page.locator('[data-collect-base="jr-fare"]').click();
+  const part = page.locator('[data-collect-part="jr-fare"]');
+  await expect(part).toHaveAttribute('data-face-style', 'jr-west');
+  await expect(part).toHaveAttribute('data-style-reason', 'single-operator');
+
+  await page.locator('[data-collect-style]').selectOption('renraku-jr-private');
+  await expect(part).toHaveAttribute('data-face-style', 'renraku-jr-private');
+  await expect(part.locator('svg [data-face-style="renraku-jr-private"]')).toHaveCount(1);
+  await expect(part.locator('svg')).toContainText('連 絡 乗 車 券');
+  await expect(part.locator('svg')).toContainText(watermark);
+  await page.getByRole('button', { name: museum.collectSave, exact: true }).click();
+  await expect(page.locator('[data-detail-style="renraku-jr-private"]')).toBeVisible();
+  await expect(page.getByTestId('detail-specimen').locator('svg')).toContainText(watermark);
+
+  await checkTicketAlbum(page, async () => {
+    const card = page.locator('[data-ticket-card]');
+    await expect(card).toHaveCount(1);
+    await expect(card).toHaveAttribute('data-face-style', 'renraku-jr-private');
+  });
   expect(errors).toEqual([]);
 });
 

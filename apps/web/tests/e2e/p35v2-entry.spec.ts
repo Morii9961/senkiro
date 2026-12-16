@@ -59,6 +59,66 @@ test('a station picked on the Route map is used as the entry endpoint @cross @re
   expect(errors).toEqual([]);
 });
 
+test('a multi-leg candidate shows an arrow between the line symbols of each leg @cross', async ({
+  page,
+}) => {
+  const errors = watchErrors(page);
+  const form = await openEntry(page);
+  await pickEntry(form, entry.board, yodoyabashi);
+  await pickEntry(form, entry.alight, airport);
+  await expect(form.getByText(entry.planning, { exact: true })).toHaveCount(0);
+  const candidate = form.locator(`[data-entry-line-ids~="${airportLine}"]`).first();
+  await expect(candidate).toBeVisible();
+
+  // The radio keeps the line names as text; the symbols beside it are hidden from assistive
+  // technology, so the legs are read from the hidden label and checked against the marks.
+  const label = await candidate.evaluate((element) => {
+    const hidden = element.querySelector('strong')?.firstElementChild;
+    return hidden?.getAttribute('aria-hidden') === 'true' ? '' : (hidden?.textContent ?? '');
+  });
+  const strip = candidate.locator('strong > [aria-hidden="true"]');
+  const sequence = await strip.evaluate((element) =>
+    Array.from(element.children, (child) => {
+      const box = child.getBoundingClientRect();
+      return {
+        kind: child.hasAttribute('data-symbol-source') ? 'symbol' : child.textContent,
+        lineId: child.getAttribute('data-line-id'),
+        left: box.left,
+        right: box.right,
+        top: box.top,
+        visible: box.width > 0 && box.height > 0,
+      };
+    }),
+  );
+  const arrows = sequence.filter(({ kind }) => kind === '→');
+  const legNames = label.split(' → ');
+  expect(legNames.length).toBeGreaterThan(1);
+  expect(arrows).toHaveLength(legNames.length - 1);
+  expect(sequence.every(({ kind }) => kind === 'symbol' || kind === '→')).toBe(true);
+  expect(sequence.at(0)?.kind).toBe('symbol');
+  expect(sequence.at(-1)?.kind).toBe('symbol');
+  sequence.forEach((item, index) => {
+    expect(item.visible).toBe(true);
+    if (item.kind !== '→') {
+      return;
+    }
+    const before = sequence[index - 1];
+    const after = sequence[index + 1];
+    expect(before?.kind).toBe('symbol');
+    expect(after?.kind).toBe('symbol');
+    // On one row the arrow sits between the marks; if the row wraps, the next mark moves down.
+    expect(item.left).toBeGreaterThanOrEqual(before?.right ?? Number.POSITIVE_INFINITY);
+    if ((after?.top ?? 0) <= item.top + 1) {
+      expect(after?.left ?? 0).toBeGreaterThanOrEqual(item.right);
+    }
+  });
+  // Marks appear in the candidate's own line order.
+  const marked = sequence.flatMap(({ lineId }) => (lineId ? [lineId] : []));
+  expect(marked.join(' ')).toBe(await candidate.getAttribute('data-entry-line-ids'));
+  expect(marked).toContain(airportLine);
+  expect(errors).toEqual([]);
+});
+
 const output = process.env.SENKIRO_ENTRY_CAPTURE_DIR;
 if (output) {
   const routes = [
