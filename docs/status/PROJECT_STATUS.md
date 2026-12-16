@@ -1,13 +1,13 @@
 # SENKIRO 项目状态
 
-快照 2026-12-16T17:58:24+08:00 · 协议 1.1 · 项目 ID `senkiro.main` · 总控 P3.5-Coord · [第二轮总控交接](../dispatch/phase-3.5/round-2/COORD-HANDOFF.md) · [署名更正与新旧 SHA](../dispatch/mvp-revision/commit-attribution.md)
+快照 2026-12-16T21:53:38+08:00 · 协议 1.1 · 项目 ID `senkiro.main` · 总控 P3.5-Coord · [第二轮总控交接](../dispatch/phase-3.5/round-2/COORD-HANDOFF.md) · [署名更正与新旧 SHA](../dispatch/mvp-revision/commit-attribution.md)
 
-**Phase 3.5 第二轮原定 15 单均已合入集成线，尚未发布到 `main`。** W5-S4 合并点 `2860249`。三轮候选验收及集成复验每轮 302 项通过、2 项按需截图跳过。集成树 1,263 项单测通过。[9 条原话与原图](../dispatch/mvp-revision/original-round-2.md)已逐条对照，关东标签遮挡、Route 出处和跨段连络券等问题见[执行报告](../dispatch/reports/p35v2-exit.md)与[总控裁定](../dispatch/phase-3.5/round-2/w5-s4-exit.md#总控复核与裁定2026-12-16)。参见[第二轮计划](../dispatch/phase-3.5/round-2/README.md)。
+**Phase 3.5 第二轮原定 15 单均已合入集成线，尚未发布到 `main`。** W5-S4 基线三轮和集成复验每轮 302 项通过、2 项按需截图跳过。后续 [E3 来源修复](../dispatch/reports/p35v2-route-sources.md) 已合入，集成单测 1,264 项通过，四配置 305 过、2 按需跳过，耗时 29.9 分钟。Sol 已接手关东标签与手机抽屉修复。参见[9 条原话与原图](../dispatch/mvp-revision/original-round-2.md)、[执行报告](../dispatch/reports/p35v2-exit.md)与[总控裁定](../dispatch/phase-3.5/round-2/w5-s4-exit.md#总控复核与裁定2026-12-16)。
 
 **第一轮 19 个单元于 2026-12-09 发布到 `main@a489c20`。** 包括原定 9 单（Exit Gate 3.5）、F1–F3、Exhibition Timetable UI 重构和 R1–R6。参见[第一轮派单与验收记录](../dispatch/phase-3.5/README.md)、[署名规则](../dispatch/HANDOFF_PROTOCOL.md)和[历史提交对照表](../dispatch/mvp-revision/commit-sha-map.csv)。
 
 <!-- R2-BOARD:BEGIN（由 project-status.json 生成，勿手改） -->
-**第二轮会话状态**（更新于 2026-12-16 17:58）：共 15 单 · 已合入 15
+**第二轮会话状态**（更新于 2026-12-16 21:53）：共 15 单 · 已合入 15
 
 | 单号 / 会话 | 内容 | 执行模型 | 状态 | 最近一次回执 | 下一步 |
 | --- | --- | --- | --- | --- | --- |
@@ -25,7 +25,9 @@
 | [P3.5-W5-S1](../dispatch/phase-3.5/round-2/w5-s1-symbols-wire.md) | 线路记号与站号徽标接线 | Claude Opus 5.5 | **已合入** | 5c44302 合入（3fcd223）；录入补交 b3439fb 合入（bbb1ee5）；全量 200 过 | 无 |
 | [P3.5-W5-S2](../dispatch/phase-3.5/round-2/w5-s2-e2e-unify.md) | E2E 统一与稳定性 | Codex Sol | **已合入** | 5cf5e37 合入（f869acb），两轮及集成复验各 296 过、2 按需跳过 | W5-S4 已完成独立三轮 |
 | [P3.5-W5-S3](../dispatch/phase-3.5/round-2/w5-s3-footprint-panes.md) | 足迹接入半屏 / 全屏 | Claude Opus 5.5（W4-S1 原窗口） | **已合入** | a246be9 合入（cee6b14）；全量 199 过 | 按钮位移已随 W5-S4 修正 |
-| [P3.5-W5-S4](../dispatch/phase-3.5/round-2/w5-s4-exit.md) | 原话复核与发布前验收 | Claude Opus 5.5 | **已合入** | b03b9d5 合入（2860249），三轮及集成复验各 302 过、2 按需跳过 | 先处理 Route 来源和关东标签，确认跨段票券与发布范围 |
+| [P3.5-W5-S4](../dispatch/phase-3.5/round-2/w5-s4-exit.md) | 原话复核与发布前验收 | Claude Opus 5.5 | **已合入** | b03b9d5 合入（2860249），三轮及集成复验各 302 过、2 按需跳过 | 跟进 Atlas 可读性、跨段票券与发布范围 |
+| [E3](../dispatch/reports/p35v2-route-sources.md) | Route 出处 | Codex Sol | **已合入** | 58d65ba 合入（242b8ec），305 过、2 按需跳过，耗时 29.9 分钟 | 无，未测外部站点连通性 |
+| [E4、E10](../dispatch/phase-3.5/round-2/w5-s4-exit.md) | 关东标签与手机抽屉 | Claude Opus 5.5 → Codex Sol | **待验收** | Opus 复现 39622de，Sol 回交 a7b6abe，定点 27/27 | 核对标签避让、选中站可见性和镜位恢复 |
 | Blender 安装 | 安装 Blender 4.5 LTS | Claude Haiku 5.5（总控小会话） | **已合入** | Blender 5.3.1 已装好并核对（E:\Program Files\Blender Foundation\Blender 5.3） | 无 |
 <!-- R2-BOARD:END -->
 

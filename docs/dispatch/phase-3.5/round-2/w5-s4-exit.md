@@ -72,24 +72,38 @@ W5-S2 已合入 `f869acb`。以总控从集成线建立的 `feat/p35v2-exit` 为
 | E11 筛选文案 | 按现有数据明确标为仅关西机场线有可筛选的服务，不暗示已选择某次乘车。 |
 | E12 滚动遮挡 | 仅有脚本定位后的现象，先用真实滚轮、键盘焦点与触控滚动复现，未复现前不改布局、不删除可达性检查。 |
 
-### 下一步
+### 复核时的建议
 
 总控建议先处理 E3、E4 和 E10，并就 E1 形成契约方案。E7 的无关乘车默认选中与许可说明分开处理，前者优先复核。其余项目按上表留存。此次回交只合入第二轮集成线，未发布到 `main`，未合入 3D 并行线。若候选代码再改，原三轮结果只证明本次基线。
 
-### 优先修复启动词草案（未派发）
+### 优先修复原始启动词（已派发）
 
 两单均从包含 `2860249` 的集成线干净提交建立独立任务树。以下各段配合本单的[执行报告](../../reports/p35v2-exit.md)及[交接协议](../../HANDOFF_PROTOCOL.md)使用。均先确认模型、路径、分支、完整 HEAD 和干净状态。PowerShell 下独立端口，生产构建实拍，证据置于仓库外，逐张核看。保留首跑与复跑，不放宽断言。写区外、契约与依赖改动先报总控。只提交任务分支，不合并、不推送。
 
-#### Route 出处（E3）
+#### Route 出处（E3，已合入）
 
 ```text
 Codex Sol 负责 E3，工作树 E:\Workteree\SENKIRO\p35v2-route-sources，分支 feat/p35v2-route-sources。先复现梅田至河原町的方案出处弹层，将线路、服务和节假日来源与现有 SourceRecord 逐项对应。仅改 apps/web/src/features/route/ItineraryCard.tsx、同目录一个必要的来源解析文件、apps/web/tests/route-results.test.tsx、apps/web/tests/e2e/p35v2-route.spec.ts 和 docs/dispatch/reports/p35v2-route-sources.md。复用可追溯的真实来源，不能硬编码五条显示文案或把整套时刻数据引进入口包。现有公共入口不足时先报最小写区。
 同一方案核对 5 条来源的名称、链接与数据性质，另测真实缺失来源和无来源的回退。验证来源切换后不串用、票价与推导标识不变。跑相关单测、跨浏览器用例及入口包体检查，同机位复拍。每笔提交正文后空一行，仅加 Co-authored-by: Codex <267193182+codex@users.noreply.github.com>。
 ```
 
-#### Atlas 标签和手机抽屉（E4、E10）
+#### Atlas 标签和手机抽屉（E4、E10，原 Opus 派单已暂停，续作见下）
 
 ```text
 Claude Opus 5.5 负责 E4、E10，工作树 E:\Workteree\SENKIRO\p35v2-atlas-legibility，分支 feat/p35v2-atlas-legibility。先复现关东缩小图和手机心斋桥站选中态。仅改 apps/web/src/features/atlas/ 下的 atlas-geojson.ts、atlas-style.ts、AtlasMapView.tsx、AtlasMapLayer.tsx，以及 apps/web/tests/p35v2-atlas.test.tsx、apps/web/tests/mvpr-map/atlas-camera.test.tsx、apps/web/tests/e2e/p35v2-atlas.spec.ts 与 docs/dispatch/reports/p35v2-atlas-legibility.md。先核对既有短名与遮挡区域的来源，缺少可用的抽屉尺寸或需改外壳时先报总控。
 在 1440×900 和 390×844、明暗主题下复拍关东与关西，验证远中近三档。上野、押上等缩小图标签不能盖住站点或显示内部分类语，放大或打开详情仍可辨识各站。选中点与站名须在抽屉外可见。抽屉升降、半屏与整页切换、返回、重新选择同一站不得破坏用户自定镜位。跑相关单测与跨浏览器回归。每笔提交正文后空一行，仅加 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>。
 ```
+
+### E4、E10 续作（2026-12-16）
+
+Morii 指定 Codex Sol 接替本单。已核对原窗口模型为 Claude Opus 5.5，达到周额度暂停线后只提交 `39622ded56958e11e622d6eefecc3547a9d76e53`，包含复现与方案，未实施。Sol 已核对该提交及原任务树，继续使用 `feat/p35v2-atlas-legibility`。两位执行者分别署名，不改历史。
+
+```text
+Codex Sol 在 E:\Workteree\SENKIRO\p35v2-atlas-legibility 从 39622de 续作。读 docs/dispatch/reports/p35v2-atlas-legibility.md，核对基线、工作树和既有资料。沿用上方 E4、E10 写区和验收范围，按实测选最小方案。兼顾生产 PMTiles 和 GeoJSON 回退。保留用户拖动、缩放、前进后退和重选同站的镜位语义，避免持久偏移。实拍和跨浏览器回归用独立端口，逐张核看，先报写区外需求。报告中分列 Opus 的复现与 Sol 的实施、实测和未测。每笔 Sol 新提交正文后空一行，仅加 Co-authored-by: Codex <267193182+codex@users.noreply.github.com>，不合并、不推送。
+```
+
+### E3 验收（2026-12-16）
+
+Codex Sol 回交 [Route 出处修复](../../reports/p35v2-route-sources.md) `58d65ba8278f7b2f2b67b01cc8d38e9f60871b7e`，5 个文件均在写区内，唯一 Codex 署名。无冲突合入 `242b8ec905092070a718a4983c732692b6c397ea`，未加共同作者。总控核对同机位前后截图。方案卡片按当前方案的来源 ID 解析 4 条阪急记录与 1 条节假日记录，反向查询切换为京都河原町时刻表。原用例票价仍为 410 日元，保留“推导”与频率提示。未登记 ID 和空来源分别回退。外部链接只核对登记地址，未测站点可达性。
+
+执行窗口定点 20 项单测、12 项跨浏览器用例、4 项包体检查通过。集成树冻结安装、Biome、Turbo 类型检查、并行单测、构建、Web Vite 构建均退出 0，15 包共 1,264 项单测通过。集成入口 gzip 201,458 字节，较修前增加 21 字节，未超过 200 KiB。入口静态依赖未包含来源、服务及频次数据。PowerShell 端口 27452，四配置全量 305 过、2 按需跳过，耗时 29.9 分钟。日志在集成树 `docs/status/playwright-report/coord-e3-58d65ba/`。

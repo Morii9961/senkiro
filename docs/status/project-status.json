@@ -866,6 +866,16 @@
         "docs/dispatch/phase-3.5/round-2/w5-s4-exit.md",
         "docs/dispatch/reports/p35v2-exit.md"
       ]
+    },
+    {
+      "id": "p35_round2_e3_route_sources",
+      "date": "2026-12-16",
+      "by": "P3.5-Coord",
+      "decision": "E3 已合入 242b8ec，修复 Route 出处。集成树 1,264 项单测通过，四配置 305 过、2 按需跳过，耗时 29.9 分钟。Morii 指定 Sol 从 39622de 续作 E4、E10，保留 Opus 原报告和署名。",
+      "refs": [
+        "docs/dispatch/phase-3.5/round-2/w5-s4-exit.md",
+        "docs/dispatch/reports/p35v2-route-sources.md"
+      ]
     }
   ],
   "phase_3_5": {
@@ -1281,13 +1291,33 @@
         "state_note": "9 条原话已对照，90 张实拍已归档。E1–E12 已裁定，尚未发布 main",
         "window_state": "merged",
         "last_handback": "b03b9d5 合入（2860249），三轮及集成复验各 302 过、2 按需跳过",
-        "next_step": "先处理 Route 来源和关东标签，确认跨段票券与发布范围",
+        "next_step": "跟进 Atlas 可读性、跨段票券与发布范围",
         "head": "b03b9d5"
       }
     ],
     "launch_prompts": "docs/dispatch/phase-3.5/round-2/启动词合集.md",
     "blender": "Blender 5.3.1（Morii 手动安装，非 LTS），E:\\Program Files\\Blender Foundation\\Blender 5.3\\blender.exe，不在 PATH，bpy 无界面可用。",
     "sessions": [
+      {
+        "id": "E3",
+        "title": "Route 出处",
+        "executor": "Codex Sol",
+        "brief": "docs/dispatch/reports/p35v2-route-sources.md",
+        "window_state": "merged",
+        "last_handback": "58d65ba 合入（242b8ec），305 过、2 按需跳过，耗时 29.9 分钟",
+        "next_step": "无，未测外部站点连通性",
+        "head": "58d65ba"
+      },
+      {
+        "id": "E4、E10",
+        "title": "关东标签与手机抽屉",
+        "executor": "Claude Opus 5.5 → Codex Sol",
+        "brief": "docs/dispatch/phase-3.5/round-2/w5-s4-exit.md",
+        "window_state": "ready",
+        "last_handback": "Opus 复现 39622de，Sol 回交 a7b6abe，定点 27/27",
+        "next_step": "核对标签避让、选中站可见性和镜位恢复",
+        "head": "a7b6abe"
+      },
       {
         "id": "Blender 安装",
         "title": "安装 Blender 4.5 LTS",
@@ -1297,6 +1327,6 @@
         "next_step": "无"
       }
     ],
-    "board_updated_at": "2026-12-16T17:58:24+08:00"
+    "board_updated_at": "2026-12-16T21:53:38+08:00"
   }
 }
