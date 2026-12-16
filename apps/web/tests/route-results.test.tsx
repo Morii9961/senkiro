@@ -1,8 +1,11 @@
-import { FARE_QUOTE_STATUSES } from '@senkiro/contracts';
+import { FARE_QUOTE_STATUSES, type Provenance } from '@senkiro/contracts';
+import { japaneseHolidaySource } from '@senkiro/route-engine';
+import { UI_KIT_STRINGS } from '@senkiro/ui-kit';
 import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { UnpricedFareReason } from '../src/features/route/FareTree.tsx';
+import { ItineraryCard } from '../src/features/route/ItineraryCard.tsx';
 import { scenarioRouteService } from '../src/features/route/preview-port.ts';
 import { ROUTE_COPY, surchargeLabel } from '../src/features/route/route-messages.ts';
 import type { ShellSlots } from '../src/slots/slots.tsx';
@@ -47,6 +50,59 @@ beforeAll(async () => {
 });
 
 describe('itinerary comparison', () => {
+  it('keeps unregistered IDs visible and clears the open popover when sources are removed', async () => {
+    const user = userEvent.setup();
+    const strings = UI_KIT_STRINGS['zh-CN'].provenance;
+    const itinerary = DEMO_ROUTE_SCENARIO.plans
+      .flatMap((plan) => plan.itineraries)
+      .find((candidate) => candidate.id === IDS.hankyu);
+    const fare = DEMO_ROUTE_SCENARIO.fares.find((quote) => quote.itineraryId === IDS.hankyu);
+    if (itinerary === undefined || fare === undefined) {
+      throw new Error('The Hankyu fixture requires a route and its fare');
+    }
+    // The fixture's original source ID has no published SourceRecord.
+    const missingIds = itinerary.provenance.sourceIds;
+    expect(missingIds).not.toHaveLength(0);
+    const renderCard = (sourceIds: Provenance['sourceIds']) => (
+      <ItineraryCard
+        itinerary={{ ...itinerary, provenance: { ...itinerary.provenance, sourceIds } }}
+        rank={1}
+        fare={{ status: 'ready', fare: fare.fare }}
+        ticket="ic_card"
+        expanded={false}
+        detailId="hankyu-detail"
+        onToggle={() => {}}
+        index={null}
+        lang="zh-CN"
+        copy={copy}
+        pickedOrigin={itinerary.originStationId}
+        pickedDestination={itinerary.destinationStationId}
+      />
+    );
+    const { rerender } = render(renderCard([japaneseHolidaySource.id, ...missingIds]));
+    await user.click(screen.getByRole('button', { name: /查看溯源/ }));
+    const popup = within(screen.getByRole('dialog', { name: strings.title }));
+    expect(popup.getByRole('link', { name: strings.openSource })).toHaveAttribute(
+      'href',
+      japaneseHolidaySource.url,
+    );
+    for (const id of missingIds) {
+      expect(popup.getByText(id)).toBeInTheDocument();
+    }
+    expect(popup.getAllByText(strings.unresolvedSource)).toHaveLength(missingIds.length);
+
+    rerender(renderCard(missingIds));
+    expect(popup.queryByRole('link')).not.toBeInTheDocument();
+    expect(popup.getAllByText(strings.unresolvedSource)).toHaveLength(missingIds.length);
+
+    rerender(renderCard([]));
+    expect(popup.getByText(strings.noSources)).toBeInTheDocument();
+    expect(popup.queryByRole('list')).not.toBeInTheDocument();
+    expect(popup.getByRole('alert')).toHaveTextContent(strings.syntheticWarning);
+    expect(screen.getByRole('article')).toHaveTextContent('410 日元');
+    expect(screen.getByRole('article')).toHaveTextContent(copy.card.nature.frequency);
+  });
+
   it('shows frequency durations without any clock time, and honest fares', async () => {
     const { dialog } = await openPlan();
     expect(dialog.textContent ?? '').not.toMatch(CLOCK_TIME);
