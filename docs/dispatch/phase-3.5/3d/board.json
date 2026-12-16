@@ -8,7 +8,7 @@
   "base_commit": "a9383702c5145aeac6987ae971fff9b1b9416427",
   "corridor": "sk:station:kanto:jr-east-shin-okubo -> sk:station:kanto:jr-east-shinjuku (Yamanote Inner Loop, Track 14)",
   "blender": "Blender 5.3.1 (E:\\Program Files\\Blender Foundation\\Blender 5.3\\blender.exe)",
-  "updated_at": "2026-12-15T16:12:00+08:00",
+  "updated_at": "2026-12-16T13:26:00+08:00",
   "decisions": {
     "D3D-1": "locked_2026-12-13_schematic_arrival_doorSyncAllowed_false_railTop_null_shinjuku14_no_psd",
     "D3D-2": "locked_2026-12-13_dual_cam_plus_platform_side_symmetric_7_2m_cabin_clamp_0_88_1_38_no_unverified_psd",
@@ -196,8 +196,8 @@
       "worktree": "E:/Workteree/SENKIRO/p35-3d-exit",
       "brief": "docs/dispatch/phase-3.5/3d/w4-exit-gate.md",
       "report": "docs/dispatch/reports/p35-3d-exit.md",
-      "head": "833d3272f0eef4e7f8ebce14cf13de2dd34b28d1",
-      "merge": "80bad7c26fac06640989f82a4222de7f43766971",
+      "head": "60eaa2f096c06c386d2f65a0898d0456e97c867f",
+      "merge": "1212185c75d31439d7fca25daa4f6c71edf17dd3",
       "status": "stage1_merged_awaiting_stage2"
     }
   ]

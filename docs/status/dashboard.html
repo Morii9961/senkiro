@@ -98,7 +98,7 @@
         <div style="text-align:right;">
           <div class="muted">当前所处项目坐标</div>
           <div class="ok" style="font-weight:700;">Phase 3.5 第二轮修订 &amp; 3D 并行线推进中 · main@a489c20</div>
-          <div class="muted mono">快照：2026-12-15 16:12</div>
+          <div class="muted mono">快照：2026-12-16 13:26</div>
         </div>
       </div>
 
@@ -158,7 +158,7 @@
     <section class="card" id="p35-3d-sessions">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
         <h2 style="margin:0;">Phase 3.5 · SENKIRO 3D 并行开发线（P3.5-3D）</h2>
-        <span class="muted mono">更新于 2026-12-15 16:12 · integration/phase-3.5-3d</span>
+        <span class="muted mono">更新于 2026-12-16 13:26 · integration/phase-3.5-3d</span>
       </div>
       <p><strong>共 13 单（5 波） · Wave 0–3 全收官 + W4 Stage 1 已合入 80bad7c（3D 线自身 100% 过门控：三角形 ≤ 825k / 4 组 --enforce 全 0 / 21/21 E2E 过） · 仅余 Stage 2 双线汇合</strong> · 主控 Gemini 4 Neon · 目标走廊：新大久保 JY16 → 新宿 JY17（山手线内环 14 番线） · <a href="../dispatch/phase-3.5/3d/README.md">总计划</a> · <a href="../dispatch/phase-3.5/3d/启动词合集.md">启动词合集</a> · <a href="../dispatch/phase-3.5/3d/technical-research.md">技术预研</a></p>
       <table><thead><tr><th>单号 / 波次</th><th>内容</th><th>执行模型</th><th>状态</th><th>最近一次回执</th><th>下一步</th></tr></thead><tbody>
@@ -174,7 +174,7 @@
           <tr><td><a href="../dispatch/phase-3.5/3d/w2-s3-scene-engine.md">P3.5-3D-W2-S3</a></td><td>WebGL2 列车场景引擎、四时段光照与流式调度</td><td>Gemini 4 Neon</td><td class="ok"><strong>已合入 b847d45</strong></td><td>终版合入 b847d45（091038f）；实景总装 241–306 Draw Call、10× 回收归零、18/18 单测与 19/19 check &amp; build 过</td><td>无（Wave 2 收官，已放行 W3-S1）</td></tr>
           <tr><td><a href="../dispatch/phase-3.5/3d/w3-s1-web-slice.md">P3.5-3D-W3-S1</a></td><td>垂直切片 V 前端集成、双向站内联动与返回快照</td><td>Gemini 4 Neon</td><td class="ok"><strong>已合入 b53e8f3</strong></td><td>合入 b53e8f3（0d511a5）；294/294 单测、8/8 bundle（198.4 kB gzip）、24/24 实拍 PASS</td><td>无（已放行 W3-S2）</td></tr>
           <tr><td><a href="../dispatch/phase-3.5/3d/w3-s2-qa-harness.md">P3.5-3D-W3-S2</a></td><td>K0–K5 四时段巡游、性能门控与故障隔离 QA 基建</td><td>Codex GPT-6.2 Sol</td><td class="ok"><strong>已合入 c260f08</strong></td><td>合入 c260f08（58a3df0）；21/21 E2E、198.4 kB gzip、48 图+32 热图；抓出三角形与兼容 CPU 阻塞</td><td>无（Wave 3 收官，已放行 W4 Stage 1）</td></tr>
-          <tr><td><a href="../dispatch/phase-3.5/3d/w4-exit-gate.md">P3.5-3D-W4</a></td><td>Exit Gate 3.5-3D 终验与双线汇合准备</td><td>Gemini 4 Neon（Stage 1）+ Codex GPT-6.2 Sol（Stage 2）</td><td class="ok"><strong>Stage 1 已合入 80bad7c</strong></td><td>Stage 1 合入 80bad7c（833d327）；三角形 ≤ 825k、draw calls ≤ 94、4 组 --enforce 退出 0、K4 夜景窗 124.81、21/21 E2E 过</td><td>等功能线 W5 封板启动 Stage 2（Codex Sol 双线汇合）</td></tr>
+          <tr><td><a href="../dispatch/phase-3.5/3d/w4-exit-gate.md">P3.5-3D-W4</a></td><td>Exit Gate 3.5-3D 终验与双线汇合准备</td><td>Gemini 4 Neon（Stage 1）+ Codex GPT-6.2 Sol（Stage 2）</td><td class="ok"><strong>Stage 1+微修已合入 1212185</strong></td><td>Stage 1（80bad7c）+ JY16/JY17 贴图隔离微修（1212185 ← 60eaa2f）；23/23 单测 + 4 组 --enforce 0 + 21/21 E2E 过</td><td>等功能线 W5-S4 封板启动 Stage 2（Codex Sol 双线汇合）</td></tr>
       </tbody></table>
     </section>
     <!-- P35-3D-BOARD:END -->
