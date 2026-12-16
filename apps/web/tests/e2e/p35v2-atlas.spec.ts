@@ -139,6 +139,8 @@ test('round Commons symbols (Tokyo Metro) are drawn on Kanto line labels @cross 
 test('a station with a verified number shows the official symbol beside its title @cross', async ({
   page,
 }) => {
+  // Keep the HTTP 200 checks on uncached responses when the map and badge fetch the same SVG.
+  await page.route('**/official-symbols/**', (route) => route.continue());
   const symbolResponses: { url: string; status: number }[] = [];
   page.on('response', (response) => {
     if (response.url().includes('/official-symbols/')) {
