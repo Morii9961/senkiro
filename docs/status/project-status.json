@@ -886,6 +886,16 @@
         "docs/dispatch/phase-3.5/round-2/w5-s4-exit.md",
         "docs/dispatch/reports/p35v2-atlas-legibility.md"
       ]
+    },
+    {
+      "id": "p35_round2_vehicle_confirmation",
+      "date": "2026-12-17",
+      "by": "P3.5-Coord",
+      "decision": "E7 合入 d3141d0。实乘须显式选中，跨运营方核对直通对端。三语保留原始许可与署名。首跑路线基准和 WebKit 图库超时，复验 1,272 项单测通过，四配置 321 过、2 按需跳过。未改超时或重试。",
+      "refs": [
+        "docs/dispatch/phase-3.5/round-2/e1-e7-followup.md",
+        "docs/dispatch/reports/p35v2-vehicle-confirm.md"
+      ]
     }
   ],
   "phase_3_5": {
@@ -1301,7 +1311,7 @@
         "state_note": "9 条原话已对照，90 张实拍已归档。E1–E12 已裁定，尚未发布 main",
         "window_state": "merged",
         "last_handback": "b03b9d5 合入（2860249），三轮及集成复验各 302 过、2 按需跳过",
-        "next_step": "审 E1 跨段票券契约，复核 E7 车型默认乘车，确认发布范围后重验三轮",
+        "next_step": "E7 已验，待 E1 集成复验和发布范围确认",
         "head": "b03b9d5"
       }
     ],
@@ -1333,20 +1343,20 @@
         "title": "跨段连络纪念票",
         "executor": "Codex Sol",
         "brief": "docs/dispatch/phase-3.5/round-2/e1-e7-followup.md",
-        "window_state": "in_progress",
-        "last_handback": "075a67f 方案 A 已批，历史覆盖随收藏日志原子保存",
-        "next_step": "验真实录入、单段反例、撤销和三种备份恢复",
-        "head": "075a67f"
+        "window_state": "ready",
+        "last_handback": "方案 A 已批，82d0249 回交，定点单测 73/73、四配置 17/17",
+        "next_step": "在 E7 集成基线上复验",
+        "head": "82d0249"
       },
       {
         "id": "E7",
         "title": "实乘车型与许可说明",
         "executor": "Codex Sol",
         "brief": "docs/dispatch/phase-3.5/round-2/e1-e7-followup.md",
-        "window_state": "in_progress",
-        "last_handback": "从 3fb17ab 派单，实乘选择和三语说明分开提交",
-        "next_step": "核对京阪与 JR 反例、历史人工确认和原始署名",
-        "head": "3fb17ab"
+        "window_state": "merged",
+        "last_handback": "4b4e478 合入 d3141d0，复验 321 过、2 按需跳过",
+        "next_step": "发布前关注路线基准和 WebKit 图库偶发超时",
+        "head": "4b4e478"
       },
       {
         "id": "Blender 安装",
@@ -1357,6 +1367,6 @@
         "next_step": "无"
       }
     ],
-    "board_updated_at": "2026-12-17T14:03:04+08:00"
+    "board_updated_at": "2026-12-17T17:43:22+08:00"
   }
 }
