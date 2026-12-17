@@ -13,11 +13,14 @@ import {
   resolveLocalizedName,
   type SkId,
 } from '@senkiro/contracts';
+import type { JourneyConnectionTicketAccess } from '@senkiro/journey-store';
+import type { ConnectionTicketCoverage } from '@senkiro/local-db';
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { ConnectionCoverageList, ConnectionTicket } from './ConnectionTicket.tsx';
 import { FaceFieldTable } from './FaceFieldTable.tsx';
 import { type CollectAddOnChoice, type CollectBaseChoice, FACE_MESSAGES } from './face-messages.ts';
 import styles from './museum.module.css';
-import { MUSEUM_MESSAGES } from './museum-messages.ts';
+import { CONNECTION_MESSAGES, MUSEUM_MESSAGES } from './museum-messages.ts';
 import { STYLE_MESSAGES } from './style-messages.ts';
 import { TicketSpecimen } from './TicketSpecimen.tsx';
 import {
@@ -81,6 +84,7 @@ export interface TicketExportRecord {
 
 export interface TicketMuseumProps {
   readonly access: TicketMuseumAccess;
+  readonly connectionAccess?: JourneyConnectionTicketAccess;
   readonly journeyQuery: JourneyQuery;
   readonly lang: Locale;
   readonly theme: AppTheme;
@@ -186,6 +190,7 @@ function resolveTicketPartSet(
 
 export function TicketMuseum({
   access,
+  connectionAccess,
   journeyQuery,
   lang,
   theme,
@@ -203,6 +208,7 @@ export function TicketMuseum({
   initialCollectStyle = 'auto',
 }: TicketMuseumProps) {
   const copy = MUSEUM_MESSAGES[lang];
+  const connectionCopy = CONNECTION_MESSAGES[lang];
   const faceCopy = FACE_MESSAGES[lang];
   const styleCopy = STYLE_MESSAGES[lang];
 
@@ -212,6 +218,10 @@ export function TicketMuseum({
   const [reloadNonce, setReloadNonce] = useState(0);
 
   const [tickets, setTickets] = useState<readonly CommemorativeTicket[]>([]);
+  const [coverage, setCoverage] = useState<ReadonlyMap<SkId<'ticket'>, ConnectionTicketCoverage>>(
+    new Map(),
+  );
+  const [connectionMode, setConnectionMode] = useState(false);
   const [faces, setFaces] = useState<ReadonlyMap<SkId<'ticket'>, TicketFaceRecord>>(new Map());
   const [snapshot, setSnapshot] = useState<JourneySnapshot | null>(null);
 
@@ -248,7 +258,14 @@ export function TicketMuseum({
     setLoadError(null);
 
     Promise.all([
-      access.listTickets(),
+      connectionAccess?.listTicketAlbum() ??
+        access
+          .listTickets()
+          .then((result) =>
+            result.ok
+              ? { ok: true as const, value: { tickets: result.value, coverage: new Map() } }
+              : result,
+          ),
       access.readJourney(journeyQuery),
       faceStore ? faceStore.listFaces() : Promise.resolve([] as readonly TicketFaceRecord[]),
     ]).then(
@@ -266,13 +283,16 @@ export function TicketMuseum({
           setLoading(false);
           return;
         }
-        setTickets(ticketsRes.value);
+        setTickets(ticketsRes.value.tickets);
+        setCoverage(ticketsRes.value.coverage);
         setSnapshot(journeyRes.value);
         setFaces(sanitizeFaceRecords(faceRecords));
 
-        const defaultTicketId = initialTicketId ?? ticketsRes.value[0]?.id ?? null;
+        const defaultTicketId = initialTicketId ?? ticketsRes.value.tickets[0]?.id ?? null;
         setSelectedTicketId((prev) =>
-          prev !== null && ticketsRes.value.some((t) => t.id === prev) ? prev : defaultTicketId,
+          prev !== null && ticketsRes.value.tickets.some((t) => t.id === prev)
+            ? prev
+            : defaultTicketId,
         );
 
         const firstRideId = journeyRes.value.timeline[0]?.ride.id ?? '';
@@ -294,7 +314,7 @@ export function TicketMuseum({
     return () => {
       active = false;
     };
-  }, [access, faceStore, journeyQuery, initialTicketId, reloadNonce]);
+  }, [access, connectionAccess, faceStore, journeyQuery, initialTicketId, reloadNonce]);
 
   useEffect(() => {
     if (selectedRideId === '') {
@@ -328,6 +348,8 @@ export function TicketMuseum({
     () => tickets.find((item) => item.id === selectedTicketId) ?? tickets[0] ?? null,
     [tickets, selectedTicketId],
   );
+
+  const detailCoverage = selectedTicket === null ? undefined : coverage.get(selectedTicket.id);
 
   const effectiveDetailTicket = useMemo(() => {
     if (selectedTicket === null) {
@@ -370,14 +392,18 @@ export function TicketMuseum({
       return null;
     }
     if (detailShownFace !== null && selectedTicket !== null) {
-      return renderTicketFaceSvg(selectedTicket, detailShownFace, { locale: lang, theme });
+      return renderTicketFaceSvg(selectedTicket, detailShownFace, {
+        locale: lang,
+        theme,
+        confirmedConnection: detailCoverage !== undefined,
+      });
     }
     const fallbackTicket =
       effectiveDetailTicket.face !== null
         ? { ...effectiveDetailTicket, face: null }
         : effectiveDetailTicket;
     return renderTicketSvg(fallbackTicket, { locale: lang, theme });
-  }, [effectiveDetailTicket, detailShownFace, selectedTicket, lang, theme]);
+  }, [effectiveDetailTicket, detailShownFace, selectedTicket, detailCoverage, lang, theme]);
 
   const siblingTickets = useMemo(() => {
     if (detailPartSet === null) {
@@ -582,14 +608,18 @@ export function TicketMuseum({
           face === null && ticket.face !== null ? { ...ticket, face: null } : ticket;
         const blob =
           face !== null
-            ? exportTicketFaceSvg(ticket, face, { locale: lang, theme })
+            ? exportTicketFaceSvg(ticket, face, {
+                locale: lang,
+                theme,
+                confirmedConnection: coverage.has(ticket.id),
+              })
             : exportTicketSvg(sanitizedTicket, { locale: lang, theme });
         triggerDownload(blob, filename, dims.width, dims.height, 'SVG');
       } catch (error: unknown) {
         setExportError(`${copy.exportError}${String(error)}`);
       }
     },
-    [copy.exportError, lang, theme, triggerDownload],
+    [copy.exportError, coverage, lang, theme, triggerDownload],
   );
 
   const handleExportTicketPng = useCallback(
@@ -601,7 +631,12 @@ export function TicketMuseum({
           face === null && ticket.face !== null ? { ...ticket, face: null } : ticket;
         const result =
           face !== null
-            ? await exportTicketFacePng(ticket, face, { locale: lang, theme }, { scale: 2 })
+            ? await exportTicketFacePng(
+                ticket,
+                face,
+                { locale: lang, theme, confirmedConnection: coverage.has(ticket.id) },
+                { scale: 2 },
+              )
             : await exportTicketPng(sanitizedTicket, { locale: lang, theme }, { scale: 2 });
         triggerDownload(result.blob, filename, result.width, result.height, 'PNG');
       } catch (error: unknown) {
@@ -610,7 +645,7 @@ export function TicketMuseum({
         setExporting(false);
       }
     },
-    [copy.exportError, lang, theme, triggerDownload],
+    [copy.exportError, coverage, lang, theme, triggerDownload],
   );
 
   const handleExportPosterSvg = useCallback(
@@ -756,6 +791,7 @@ export function TicketMuseum({
   }, [access, collectPreviewTicket, copy.collectSaveError]);
 
   const handleCancelCollect = useCallback(() => {
+    setConnectionMode(false);
     setSaveError(null);
     setSeatInput('');
     setReservedInput(EMPTY_RESERVED);
@@ -775,8 +811,8 @@ export function TicketMuseum({
   }, []);
 
   const detachedCount = useMemo(
-    () => tickets.filter((ticket) => ticket.rideId === null).length,
-    [tickets],
+    () => tickets.filter((ticket) => ticket.rideId === null && !coverage.has(ticket.id)).length,
+    [coverage, tickets],
   );
 
   return (
@@ -804,6 +840,7 @@ export function TicketMuseum({
             aria-pressed={view === 'album'}
             onClick={() => {
               setExportStatus(null);
+              setConnectionMode(false);
               setView('album');
             }}
           >
@@ -876,14 +913,19 @@ export function TicketMuseum({
                         );
                         return otherPartSet?.setId === partSet.setId;
                       }).length;
+                const connection = coverage.has(ticket.id);
                 const artifact =
                   face !== null
-                    ? renderTicketFaceSvg(ticket, face, { locale: lang, theme })
+                    ? renderTicketFaceSvg(ticket, face, {
+                        locale: lang,
+                        theme,
+                        confirmedConnection: connection,
+                      })
                     : renderTicketSvg(ticket.face !== null ? { ...ticket, face: null } : ticket, {
                         locale: lang,
                         theme,
                       });
-                const isDetached = ticket.rideId === null;
+                const isDetached = ticket.rideId === null && !connection;
                 const kindLabel =
                   face !== null
                     ? faceCopy.kindNames[face.kind]
@@ -909,7 +951,11 @@ export function TicketMuseum({
                     <div className={styles.cardHeader}>
                       <span className={styles.templateTitle}>{cardTitle}</span>
                       <span className={isDetached ? styles.badgeDetached : styles.badgeLinked}>
-                        {isDetached ? copy.badgeDetached : copy.badgeLinked}
+                        {connection
+                          ? connectionCopy.savedCoverage
+                          : isDetached
+                            ? copy.badgeDetached
+                            : copy.badgeLinked}
                       </span>
                     </div>
                     <TicketSpecimen
@@ -939,12 +985,36 @@ export function TicketMuseum({
         <div className={styles.form} data-museum-collect="">
           <div className={styles.cardHeader}>
             <h3 className={styles.sectionHeading}>{copy.collectHeading}</h3>
+            {connectionAccess && snapshot && snapshot.timeline.length >= 2 ? (
+              <button
+                type="button"
+                className={styles.button}
+                data-connection-mode=""
+                onClick={() => setConnectionMode(!connectionMode)}
+              >
+                {connectionMode ? connectionCopy.single : connectionCopy.chooseMode}
+              </button>
+            ) : null}
             <button type="button" className={styles.button} onClick={handleCancelCollect}>
               {copy.backToAlbum}
             </button>
           </div>
           {snapshot === null || snapshot.timeline.length === 0 ? (
             <p className={styles.detachedNotice}>{copy.collectNoRides}</p>
+          ) : connectionMode && connectionAccess ? (
+            <ConnectionTicket
+              access={connectionAccess}
+              query={journeyQuery}
+              timeline={snapshot.timeline}
+              lang={lang}
+              theme={theme}
+              {...(stationLabel ? { stationLabel } : {})}
+              onSaved={(ticket) => {
+                openTicketDetail(ticket);
+                setConnectionMode(false);
+                setReloadNonce((count) => count + 1);
+              }}
+            />
           ) : (
             <>
               <label className={styles.field}>
@@ -1340,7 +1410,7 @@ export function TicketMuseum({
                   {faceCopy.legacyFaceNote}
                 </p>
               ) : null}
-              {effectiveDetailTicket.rideId === null ? (
+              {effectiveDetailTicket.rideId === null && detailCoverage === undefined ? (
                 <p className={styles.detachedNotice}>{copy.detachedNote}</p>
               ) : null}
             </div>
@@ -1368,32 +1438,36 @@ export function TicketMuseum({
                         ? FACE_STYLE_SPECS[detailFace.styleId].uiName[lang]
                         : styleCopy.detailLegacy}
                     </p>
-                    <select
-                      className={styles.select}
-                      aria-label={styleCopy.detailLabel}
-                      data-detail-style-select=""
-                      value={detailStylePreview ?? ''}
-                      onChange={(event) => {
-                        const value = event.target.value;
-                        setExportStatus(null);
-                        setDetailStylePreview(
-                          value === ''
-                            ? null
-                            : value === 'legacy'
-                              ? 'legacy'
-                              : (TICKET_FACE_STYLE_IDS.find((id) => id === value) ?? null),
-                        );
-                      }}
-                    >
-                      <option value="">{styleCopy.savedStyle}</option>
-                      <option value="legacy">{styleCopy.detailLegacy}</option>
-                      {TICKET_FACE_STYLE_IDS.map((id) => (
-                        <option key={id} value={id}>
-                          {FACE_STYLE_SPECS[id].uiName[lang]}
-                        </option>
-                      ))}
-                    </select>
-                    <p className={styles.subtitle}>{styleCopy.previewOnlyNote}</p>
+                    {detailCoverage === undefined ? (
+                      <>
+                        <select
+                          className={styles.select}
+                          aria-label={styleCopy.detailLabel}
+                          data-detail-style-select=""
+                          value={detailStylePreview ?? ''}
+                          onChange={(event) => {
+                            const value = event.target.value;
+                            setExportStatus(null);
+                            setDetailStylePreview(
+                              value === ''
+                                ? null
+                                : value === 'legacy'
+                                  ? 'legacy'
+                                  : (TICKET_FACE_STYLE_IDS.find((id) => id === value) ?? null),
+                            );
+                          }}
+                        >
+                          <option value="">{styleCopy.savedStyle}</option>
+                          <option value="legacy">{styleCopy.detailLegacy}</option>
+                          {TICKET_FACE_STYLE_IDS.map((id) => (
+                            <option key={id} value={id}>
+                              {FACE_STYLE_SPECS[id].uiName[lang]}
+                            </option>
+                          ))}
+                        </select>
+                        <p className={styles.subtitle}>{styleCopy.previewOnlyNote}</p>
+                      </>
+                    ) : null}
                     {detailShownFace?.styleId !== undefined ? (
                       <StyleNotes
                         styleId={detailShownFace.styleId}
@@ -1411,7 +1485,7 @@ export function TicketMuseum({
                         sourceRef: selectedTicket.rideId,
                       },
                       selectedTicket.travelDate,
-                    )}
+                    ).filter(({ field }) => detailCoverage === undefined || field !== 'conditions')}
                     copy={faceCopy}
                   />
                 </div>
@@ -1447,8 +1521,14 @@ export function TicketMuseum({
               )}
 
               <div className={styles.templateSwitchGrid} data-actual-stations="">
-                <span className={styles.fieldLabel}>{faceCopy.actualStationsHeading}</span>
-                {linkedRideEntry !== null ? (
+                <span className={styles.fieldLabel}>
+                  {detailCoverage === undefined
+                    ? faceCopy.actualStationsHeading
+                    : connectionCopy.savedCoverage}
+                </span>
+                {detailCoverage !== undefined ? (
+                  <ConnectionCoverageList coverage={detailCoverage} lang={lang} />
+                ) : linkedRideEntry !== null ? (
                   <ul className={styles.zoneList}>
                     {(
                       [

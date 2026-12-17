@@ -1,5 +1,57 @@
 import type { CommemorativeTemplateId, Locale } from '@senkiro/contracts';
 
+export const CONNECTION_MESSAGES = {
+  'zh-CN': {
+    chooseMode: '同一张票覆盖多段',
+    single: '返回单段收藏',
+    pick: '添加一段乘车',
+    add: '添加',
+    remove: '移除',
+    up: '上移',
+    down: '下移',
+    confirm: '确认所选乘车段使用同一张普通乘车券',
+    requirements: '按实际乘车顺序选择。现支持同日、仅在一家 JR 与一家私铁之间换乘一次的连续乘车。',
+    unavailable: '无法为所选乘车段匹配连络券。请核对所选乘车段的日期、顺序、换乘和运营方。',
+    changed: '乘车记录已变化，请重新核对并确认。',
+    savedCoverage: '收藏时确认的乘车范围',
+    preview: '自动匹配连络券',
+  },
+  ja: {
+    chooseMode: '1枚で複数区間をカバー',
+    single: '1区間の収集に戻る',
+    pick: '乗車区間を追加',
+    add: '追加',
+    remove: '削除',
+    up: '上へ',
+    down: '下へ',
+    confirm: 'この全区間を1枚の普通乗車券で利用した',
+    requirements:
+      '実際の乗車順に選択してください。同じ日にJR 1社と私鉄1社の間で1回だけ乗り換えた連続区間に対応します。',
+    unavailable:
+      '連絡乗車券の様式を選べません。選択した区間の日付、順序、乗換駅、運行会社を確認してください。',
+    changed: '乗車記録が変更されました。区間を確認し直してください。',
+    savedCoverage: '収集時に確認した区間',
+    preview: '連絡乗車券の様式を自動選択',
+  },
+  en: {
+    chooseMode: 'One ticket for multiple rides',
+    single: 'Back to single-ride collection',
+    pick: 'Add a ride',
+    add: 'Add',
+    remove: 'Remove',
+    up: 'Move up',
+    down: 'Move down',
+    confirm: 'Confirm one ordinary fare ticket covered these rides',
+    requirements:
+      'Select rides in travel order. The rides must be continuous, on the same day, with one change between one JR operator and one private railway.',
+    unavailable:
+      'A connection-ticket style could not be matched. Check the dates, order, transfers, and operators.',
+    changed: 'The ride records changed. Review and confirm the coverage again.',
+    savedCoverage: 'Ride coverage confirmed at collection',
+    preview: 'Connection-ticket style matched',
+  },
+} as const;
+
 export interface MuseumMessages {
   readonly moduleTitle: string;
   readonly moduleSubtitle: string;

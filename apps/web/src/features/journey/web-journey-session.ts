@@ -10,7 +10,7 @@ import {
   KANSAI_MUNICIPALITY_VERSION,
   kansaiMunicipalities,
 } from '@senkiro/data-kansai/municipalities';
-import { openJourneyStore } from '@senkiro/journey-store';
+import { type JourneyConnectionTicketAccess, openJourneyStore } from '@senkiro/journey-store';
 import type { LocalDbDriver } from '@senkiro/local-db';
 import { resolveVehicleChoices } from '@senkiro/rolling-stock/catalog';
 import { kansaiAtlasBundle } from '../../slots/adapters/atlas-kansai.ts';
@@ -31,7 +31,7 @@ import {
 export const KANSAI_TRACK_VERSION = 'kansai-track-de3e26d';
 
 export interface WebJourneySession {
-  access: JourneyAccess;
+  access: JourneyAccess & JourneyConnectionTicketAccess;
   driver: LocalDbDriver;
   graph: TrackGraph;
   query: JourneyQuery;
@@ -68,6 +68,7 @@ async function openSession(): Promise<WebJourneySession> {
           segments: graph.segments,
           lines: graph.lines,
           stations: graph.stations,
+          connectionGraph: graph,
           municipalities: kansaiMunicipalities,
           stationMunicipality: (stationId, date) =>
             getKansaiStationMunicipalityEvidence(stationId, date, KANSAI_MUNICIPALITY_VERSION),
@@ -75,7 +76,7 @@ async function openSession(): Promise<WebJourneySession> {
       ],
     });
     const track = new Map(graph.segments.map((segment) => [segment.id, segment]));
-    const orderedAccess: JourneyAccess = {
+    const orderedAccess: WebJourneySession['access'] = {
       ...access,
       async readJourney(scope) {
         const result = await access.readJourney(scope);

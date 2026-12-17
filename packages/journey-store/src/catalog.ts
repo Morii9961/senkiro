@@ -8,6 +8,7 @@ import type {
   SkId,
   Station,
   StationMunicipalityEvidence,
+  TrackGraph,
   TrackSegment,
 } from '@senkiro/contracts';
 
@@ -35,6 +36,8 @@ export interface JourneyCatalog {
   segmentMappings?: readonly JourneySegmentMapping[];
   lines: readonly CatalogLine[];
   stations: readonly CatalogStation[];
+  /** Exact, sourced facts used by extended connection-ticket collection. */
+  connectionGraph?: Pick<TrackGraph, 'segments' | 'operators' | 'interchanges'>;
   municipalities: ReadonlyMap<string, Municipality>;
   /** Resolve actual station membership in this catalog at the time of the ride. */
   stationMunicipality(stationId: SkId<'station'>, date: string): StationMunicipalityEvidence | null;
