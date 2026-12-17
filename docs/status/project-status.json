@@ -876,6 +876,16 @@
         "docs/dispatch/phase-3.5/round-2/w5-s4-exit.md",
         "docs/dispatch/reports/p35v2-route-sources.md"
       ]
+    },
+    {
+      "id": "p35_round2_atlas_legibility",
+      "date": "2026-12-17",
+      "by": "P3.5-Coord",
+      "decision": "E4、E10 合入 da81cdb，关东短标避开站点，手机首次选站避开抽屉。首跑仅 WebKit 拖动用例失败，手势补修合入 b2a2a51。集成复验 1,266 项单测通过，四配置 313 过、2 按需跳过，耗时 18.8 分钟。原三轮仅覆盖 d14bf7a，尚未发布 main。",
+      "refs": [
+        "docs/dispatch/phase-3.5/round-2/w5-s4-exit.md",
+        "docs/dispatch/reports/p35v2-atlas-legibility.md"
+      ]
     }
   ],
   "phase_3_5": {
@@ -1291,7 +1301,7 @@
         "state_note": "9 条原话已对照，90 张实拍已归档。E1–E12 已裁定，尚未发布 main",
         "window_state": "merged",
         "last_handback": "b03b9d5 合入（2860249），三轮及集成复验各 302 过、2 按需跳过",
-        "next_step": "跟进 Atlas 可读性、跨段票券与发布范围",
+        "next_step": "审 E1 跨段票券契约，复核 E7 车型默认乘车，确认发布范围后重验三轮",
         "head": "b03b9d5"
       }
     ],
@@ -1312,11 +1322,11 @@
         "id": "E4、E10",
         "title": "关东标签与手机抽屉",
         "executor": "Claude Opus 5.5 → Codex Sol",
-        "brief": "docs/dispatch/phase-3.5/round-2/w5-s4-exit.md",
-        "window_state": "ready",
-        "last_handback": "Opus 复现 39622de，Sol 回交 a7b6abe，定点 27/27",
-        "next_step": "核对标签避让、选中站可见性和镜位恢复",
-        "head": "a7b6abe"
+        "brief": "docs/dispatch/reports/p35v2-atlas-legibility.md",
+        "window_state": "merged",
+        "last_handback": "a7b6abe 合入 da81cdb，82b4f0f 补修合入 b2a2a51，四配置 313 过、2 按需跳过",
+        "next_step": "发布前随最终候选重验，真机和人工签收尚未覆盖",
+        "head": "82b4f0f"
       },
       {
         "id": "Blender 安装",
@@ -1327,6 +1337,6 @@
         "next_step": "无"
       }
     ],
-    "board_updated_at": "2026-12-16T21:53:38+08:00"
+    "board_updated_at": "2026-12-17T13:04:14+08:00"
   }
 }
