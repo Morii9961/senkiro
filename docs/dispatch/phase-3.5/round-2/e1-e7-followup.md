@@ -1,0 +1,34 @@
+# W5-S4 后续 · E1 连络券与 E7 实乘车型
+
+2026-12-17，Morii 指定两个 Codex Sol 窗口独立执行，P3.5-Coord 负责裁定与验收。源分支 `integration/phase-3.5`，共同起点 `3fb17abe1d8c66b3bea62fc56b1db1a10cd7fdac`。沿用[原裁定](w5-s4-exit.md#原反馈与发布范围)、[实拍报告](../../reports/p35v2-exit.md)与[交接协议](../../HANDOFF_PROTOCOL.md)。两项都计入后续会话，原定工单数不变。
+
+## E1 连络券
+
+- 分支 `feat/p35v2-connection-ticket`，任务树 `E:\Workteree\p35v2-connection-ticket\SENKIRO`。
+- M1 写区仅 `docs/dispatch/reports/p35v2-connection-ticket.md`。提交 Contract Requests，列出数据流、最小改动、精确写区及反例，等总控书面批复。
+- M2 在批复范围内实现。保留逐段乘车，用户明确选择并确认哪些连续乘车共用一张纪念票。只按查实的运营方和券种匹配。仅凭同日、相邻、换乘或同批录入不能合票。拒绝杜撰售价、运营方、联运资格或真实售票凭证。
+- M3 用真实录入覆盖起终点、自动选版、保存和恢复。对照单段、独立购票、特急券、未知运营方、断开或重复段、历史票面、编辑、撤销、删除和旧备份。保留水印及禁止条码约束。明确持久化与内存回退实测差异。
+
+### 启动词
+
+```text
+Codex Sol 在 E:\Workteree\p35v2-connection-ticket\SENKIRO 的 feat/p35v2-connection-ticket 执行 E1。核对起点 3fb17ab 和任务树状态，读本单、HANDOFF_PROTOCOL、w5-s4-exit 的原裁定与 p35v2-exit §3.3。先做 M1，只写 docs/dispatch/reports/p35v2-connection-ticket.md，报告契约方案后停下等批复。按本单 M2、M3 和批复续作，PowerShell 端口 27721–27726。禁止修改其他工作树、合并、推送、发布。每笔提交正文空一行后仅加 Co-authored-by: Codex <267193182+codex@users.noreply.github.com>，核验后回交。
+```
+
+## E7 实乘车型与许可说明
+
+- 分支 `feat/p35v2-vehicle-confirm`，任务树 `E:\Workteree\p35v2-vehicle-confirm\SENKIRO`。
+- 写区 `apps/web/src/features/vehicles/**`、`apps/web/tests/journey-vehicles/vehicles-catalog.test.tsx`、`apps/web/tests/mvpr-vehicles/vehicles-mvpr.test.tsx`、`apps/web/tests/e2e/p35v2-vehicles.spec.ts`、`docs/dispatch/reports/p35v2-vehicle-confirm.md`。
+- M1 先复现京阪 8000 可选 JR 西大路 → 桂川。区分有依据、明确不符、资料不足。检验切换车型、无匹配、直通及旧确认。禁误选、误写和静默清除历史确认。预览不触发写入。
+- M2 单独提交中日英界面许可说明，保留原文、署名、许可名称、来源和链接。禁改动授权含义和外部资料。
+- M3 覆盖有据和无关乘车、人工确认与取消、三语详情。对照手机与桌面同机位实拍。
+
+### 启动词
+
+```text
+Codex Sol 在 E:\Workteree\p35v2-vehicle-confirm\SENKIRO 的 feat/p35v2-vehicle-confirm 执行 E7。核对起点 3fb17ab 和任务树状态，读本单、HANDOFF_PROTOCOL、原车辆派单及 p35v2-exit §5。按本单 M1–M3 和写区修复，先复现再修，分开提交实乘选择与许可说明。PowerShell 端口 27731–27736。字体先检查，缺字报总控。报告 docs/dispatch/reports/p35v2-vehicle-confirm.md。禁止修改其他工作树、合并、推送、发布。每笔提交正文空一行后仅加 Co-authored-by: Codex <267193182+codex@users.noreply.github.com>，核验后回交。
+```
+
+## 共同交付
+
+执行窗口按锁文件冻结安装，仅用任务树隔离缓存。写区外、依赖和契约变更先报总控。交付时记录定点单测、Biome、类型检查、生产构建、四配置定点、原始失败与补修、各命令退出码和未测项。不增加重试，不放宽超时或断言。证据存入 `E:\Workteree\SENKIRO-evidence\2026-12-17\` 下各自任务目录，实拍逐张打开。回交完整 HEAD、代码基线与干净状态。总控核对提交和证据，按单独立合入与验收，发布另行确认。

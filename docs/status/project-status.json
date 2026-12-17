@@ -1329,6 +1329,26 @@
         "head": "82b4f0f"
       },
       {
+        "id": "E1",
+        "title": "跨段连络纪念票",
+        "executor": "Codex Sol",
+        "brief": "docs/dispatch/phase-3.5/round-2/e1-e7-followup.md",
+        "window_state": "in_progress",
+        "last_handback": "从 3fb17ab 派单，先审 Contract Requests",
+        "next_step": "核对连续性、历史快照和备份恢复",
+        "head": "3fb17ab"
+      },
+      {
+        "id": "E7",
+        "title": "实乘车型与许可说明",
+        "executor": "Codex Sol",
+        "brief": "docs/dispatch/phase-3.5/round-2/e1-e7-followup.md",
+        "window_state": "in_progress",
+        "last_handback": "从 3fb17ab 派单，实乘选择和三语说明分开提交",
+        "next_step": "核对京阪与 JR 反例、历史人工确认和原始署名",
+        "head": "3fb17ab"
+      },
+      {
         "id": "Blender 安装",
         "title": "安装 Blender 4.5 LTS",
         "executor": "Claude Haiku 5.5（总控小会话）",
@@ -1337,6 +1357,6 @@
         "next_step": "无"
       }
     ],
-    "board_updated_at": "2026-12-17T13:04:14+08:00"
+    "board_updated_at": "2026-12-17T13:57:48+08:00"
   }
 }

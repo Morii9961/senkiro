@@ -1,13 +1,13 @@
 # SENKIRO 项目状态
 
-快照 2026-12-17T13:04:14+08:00 · 协议 1.1 · 项目 ID `senkiro.main` · 总控 P3.5-Coord · [第二轮总控交接](../dispatch/phase-3.5/round-2/COORD-HANDOFF.md) · [署名更正与新旧 SHA](../dispatch/mvp-revision/commit-attribution.md)
+快照 2026-12-17T13:57:48+08:00 · 协议 1.1 · 项目 ID `senkiro.main` · 总控 P3.5-Coord · [第二轮总控交接](../dispatch/phase-3.5/round-2/COORD-HANDOFF.md) · [署名更正与新旧 SHA](../dispatch/mvp-revision/commit-attribution.md)
 
 **Phase 3.5 第二轮原定 15 单均已合入集成线，尚未发布到 `main`。** 后续 [E3 来源修复](../dispatch/reports/p35v2-route-sources.md)和 [E4、E10 关东标签与手机抽屉修复](../dispatch/reports/p35v2-atlas-legibility.md)均已合入。最新集成复验 1,266 项单测通过，四配置 313 过、2 项按需截图跳过，耗时 18.8 分钟。原三轮结果只覆盖 [W5-S4 基线](../dispatch/reports/p35v2-exit.md)。参见[9 条原话与原图](../dispatch/mvp-revision/original-round-2.md)和[总控裁定](../dispatch/phase-3.5/round-2/w5-s4-exit.md#总控复核与裁定2026-12-16)。
 
 **第一轮 19 个单元于 2026-12-09 发布到 `main@a489c20`。** 包括原定 9 单（Exit Gate 3.5）、F1–F3、Exhibition Timetable UI 重构和 R1–R6。参见[第一轮派单与验收记录](../dispatch/phase-3.5/README.md)、[署名规则](../dispatch/HANDOFF_PROTOCOL.md)和[历史提交对照表](../dispatch/mvp-revision/commit-sha-map.csv)。
 
 <!-- R2-BOARD:BEGIN（由 project-status.json 生成，勿手改） -->
-**第二轮会话状态**（更新于 2026-12-17 13:04）：共 15 单 · 已合入 15
+**第二轮会话状态**（更新于 2026-12-17 13:57）：共 15 单 · 已合入 15
 
 | 单号 / 会话 | 内容 | 执行模型 | 状态 | 最近一次回执 | 下一步 |
 | --- | --- | --- | --- | --- | --- |
@@ -28,6 +28,8 @@
 | [P3.5-W5-S4](../dispatch/phase-3.5/round-2/w5-s4-exit.md) | 原话复核与发布前验收 | Claude Opus 5.5 | **已合入** | b03b9d5 合入（2860249），三轮及集成复验各 302 过、2 按需跳过 | 审 E1 跨段票券契约，复核 E7 车型默认乘车，确认发布范围后重验三轮 |
 | [E3](../dispatch/reports/p35v2-route-sources.md) | Route 出处 | Codex Sol | **已合入** | 58d65ba 合入（242b8ec），305 过、2 按需跳过，耗时 29.9 分钟 | 无，未测外部站点连通性 |
 | [E4、E10](../dispatch/reports/p35v2-atlas-legibility.md) | 关东标签与手机抽屉 | Claude Opus 5.5 → Codex Sol | **已合入** | a7b6abe 合入 da81cdb，82b4f0f 补修合入 b2a2a51，四配置 313 过、2 按需跳过 | 发布前随最终候选重验，真机和人工签收尚未覆盖 |
+| [E1](../dispatch/phase-3.5/round-2/e1-e7-followup.md) | 跨段连络纪念票 | Codex Sol | **进行中** | 从 3fb17ab 派单，先审 Contract Requests | 核对连续性、历史快照和备份恢复 |
+| [E7](../dispatch/phase-3.5/round-2/e1-e7-followup.md) | 实乘车型与许可说明 | Codex Sol | **进行中** | 从 3fb17ab 派单，实乘选择和三语说明分开提交 | 核对京阪与 JR 反例、历史人工确认和原始署名 |
 | Blender 安装 | 安装 Blender 4.5 LTS | Claude Haiku 5.5（总控小会话） | **已合入** | Blender 5.3.1 已装好并核对（E:\Program Files\Blender Foundation\Blender 5.3） | 无 |
 <!-- R2-BOARD:END -->
 
