@@ -85,28 +85,21 @@ $('#snapshot').textContent = data.snapshot.at.slice(0, 10) + ' / ' + short(data.
 
 function renderDispatch() {
   const rows = data.units.filter((u) => u.dispatch);
-  const waves = rows.filter((u) => /^W\d/.test(u.wave));
-  const issues = rows.filter((u) => !waves.includes(u)).flatMap((unit) =>
-    unit.dispatch.role.split('、').map((id) => ({ id, unit })));
-  const index = (id) => ({ WK: 13, GATE: 14 })[id] ?? Number(id.slice(1));
-  issues.sort((a, b) => index(a.id) - index(b.id));
-  const names = {
-    E1: '确认同票后匹配连络券', E3: '阪急五条出处随方向切换',
-    E4: '关东短站名避让站点', E7: '实乘车型确认与三语许可', E10: '选站避开抽屉，保留手动镜位',
-  };
+  const waves = rows.filter((u) => /^W[345]$/.test(u.wave));
+  const wave6 = rows.filter((u) => u.wave === 'W6');
   const button = (unit, id) => {
     const status = unit.state === 'waiting' ? '待冻结' : stateNames[unit.state];
     const detail = unit.merges.length ? unit.merges.map((m) => m.label).join(' · ') : unit.dispatch.next;
     return '<button type="button" class="dispatch-row ' + unit.state + '" data-dispatch="' + escape(id)
       + '" data-target="' + escape(unit.id) + '" title="' + escape(detail) + '"><b class="mono">' + escape(id)
-      + '</b><span>' + escape(names[id] ?? unit.title) + '</span><small>' + status + '</small></button>';
+      + '</b><span>' + escape(unit.title) + '</span><small>' + status + '</small></button>';
   };
   const recent = data.timeline.findLast((event) => event.validation?.e2e).validation;
   $('#dispatch-summary').textContent = data.snapshot.at.slice(0, 10) + ' · 最近集成复验 ' + short(recent.hash)
     + '　单测 ' + recent.unit + ' 通过　四配置 ' + recent.e2e[0] + ' 通过、' + recent.skipped + ' 按需跳过';
-  $('#dispatch-counts').textContent = 'E1–E12 已合入 ' + issues.filter(({ id, unit }) => id.startsWith('E') && unit.merges.length).length
-    + ' 项 · 含 WK 共 ' + issues.filter(({ unit }) => unit.state === 'not_opened').length + ' 单未开窗';
-  $('#dispatch-items').innerHTML = issues.map(({ id, unit }) => button(unit, id)).join('');
+  $('#dispatch-counts').textContent = 'Wave 6（收尾补修）已合入 ' + wave6.filter((u) => u.merges.length).length
+    + ' 单 · 待开窗 ' + wave6.filter((u) => !u.merges.length).length + ' 单（Gemini 4 Neon）';
+  $('#dispatch-items').innerHTML = wave6.map((u) => button(u, u.dispatch.role)).join('');
   $('#wave-summary').textContent = 'W3–W5 · ' + waves.length + ' 单已合入　查看调研、实施与验收记录';
   $('#wave-items').innerHTML = ['W3', 'W4', 'W5'].map((wave) => '<div class="dispatch-grid">'
     + waves.filter((u) => u.wave === wave).map((u) => button(u, u.dispatch.role)).join('') + '</div>').join('');
@@ -193,7 +186,7 @@ function blockTrains(block) {
   const units = data.units.filter((unit) => unit.phase === block.id);
   if (block.id === 'P3.5-R2') {
     // Group by dispatch wave. Within each wave the switches follow integration order.
-    const offsets = { W3: 28, W4: 215, W5: 530, E: 740, queue: 945 };
+    const offsets = { W3: 28, W4: 215, W5: 530, W6: 740 };
     return units.map((unit) => {
       const start = block.x + (offsets[unit.wave] ?? 16);
       const arrivals = units.filter((u) => u.wave === unit.wave).flatMap((u) => u.merges)

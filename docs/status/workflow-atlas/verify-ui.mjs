@@ -112,11 +112,11 @@ try {
   await screenshot(desktop, 'desktop-light');
   await desktop.locator('#theme').click();
 
-  const issues = Array.from({ length: 12 }, (_, i) => 'E' + (i + 1)).concat('WK', 'GATE');
+  const wave6 = ['W6-S1', 'W6-S2', 'W6-S3', 'W6-S4', 'W6-S5', 'W6-S6', 'W6-S7'];
   assert.deepEqual(await desktop.locator('#dispatch-items button').evaluateAll((buttons) =>
-    buttons.map((button) => button.dataset.dispatch)), issues);
-  assert.equal(await desktop.locator('#dispatch-items .merged').count(), 5);
-  assert.equal(await desktop.locator('#dispatch-items .not_opened').count(), 8);
+    buttons.map((button) => button.dataset.dispatch)), wave6);
+  assert.equal(await desktop.locator('#dispatch-items .merged').count(), 4);
+  assert.equal(await desktop.locator('#dispatch-items .not_opened').count(), 3);
   assert.equal(await desktop.locator('#dispatch-waves .merged').count(), 15);
   await desktop.locator('#dispatch-waves summary').click();
   for (const unit of data.units.filter((u) => u.dispatch)) {
@@ -134,7 +134,7 @@ try {
   await desktop.locator('#dispatch-waves summary').click();
   await desktop.locator('[data-phase="P3.5-R2"]').click();
   assert.equal(await desktop.locator('.svg-merge').count(), 26);
-  assert.equal(await desktop.locator('.svg-unit').count(), 29);
+  assert.equal(await desktop.locator('.svg-unit').count(), 23);
   await desktop.locator('#board-scroll').scrollIntoViewIfNeeded();
   await screenshot(desktop, 'desktop-round-two');
   await desktop.locator('[data-phase="all"]').click();

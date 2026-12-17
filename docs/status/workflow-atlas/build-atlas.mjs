@@ -277,7 +277,7 @@ const r2Dir = 'docs/dispatch/phase-3.5/round-2/';
 const r2Rows = [...r2.units, ...r2.sessions.filter((row) => row.brief)];
 function roundTwoUnits() {
   const range = 'a489c20..' + snapshot;
-  const coord = phaseUnit('3.5', ['R2-Coord', '第二轮调度与验收', ['Claude', 'Codex'], 'coord', [], {
+  const coord = phaseUnit('3.5', ['R2-Coord', '第二轮调度与验收', ['Claude', 'Codex', 'Gemini'], 'coord', [], {
     state: 'coord-running', branch: 'integration/phase-3.5', worktree: 'E:/SENKIRO/worktrees/integration-phase-3.5',
     extras: ['README.md', 'COORD-HANDOFF.md', 'remaining-work.md', 'remaining-prompts.md'].map((file) => [r2Dir + file, file]),
   }]);
@@ -293,19 +293,20 @@ function roundTwoUnits() {
     const entries = roundTwoMerges[role] ?? [];
     const done = row.window_state === 'merged';
     requireFact(done === Boolean(entries.length), 'Missing or premature R2 merge ' + role);
-    const wave = role.startsWith('W') && role !== 'WK' ? role.slice(0, 2) : done ? 'E' : 'queue';
+    const wave = role.startsWith('W') ? role.slice(0, 2) : 'W6';
     const index = (lanes.get(wave) ?? 0) + 1;
     lanes.set(wave, index);
-    const lane = role === 'GATE' ? 'exit' : role === 'WK' ? 'contract' : 'parallel-' + index;
+    const lane = 'parallel-' + index;
     const brief = row.brief.split('#')[0];
     const slug = row.worktree?.split('/').at(-1) ?? brief.split('/').at(-1).slice(0, -3);
-    const extras = wave === 'E'
-      ? [[r2Dir + (['E1', 'E7'].includes(role) ? 'e1-e7-followup.md' : 'w5-s4-exit.md'), '批复与集成验收'], [brief, '交接报告']]
+    const extras = wave === 'W6' && done
+      ? [[brief, '批复与集成验收'], [row.report, '交接报告']]
       : [[brief, '派单书'], done ? ['docs/dispatch/reports/' + slug + '.md', '交接报告'] : [r2Dir + 'remaining-prompts.md', '启动词']];
     const crew = done ? row.executor.split(' → ').map((name) => name.split(' ')[0]) : [];
+    const nextCrew = !done && row.executor ? row.executor.split(' ')[0] : null;
     const unit = phaseUnit('3.5', [role, row.title, crew, lane, entries, {
-      state: row.window_state, extras, branch: row.branch ?? 'feat/' + slug,
-      worktree: row.worktree ?? (['E1', 'E7'].includes(role) ? 'E:/Workteree/' + slug + '/SENKIRO' : 'E:/Workteree/SENKIRO/' + slug),
+      state: row.window_state, nextCrew, extras, branch: row.branch ?? 'feat/' + slug,
+      worktree: row.worktree ?? 'E:/Workteree/SENKIRO/' + slug,
     }]);
     if (row.head) requireFact(unit.merges.at(-1).parents[1].startsWith(row.head), 'Stale R2 head ' + role);
     unit.phase = coord.phase;
@@ -314,7 +315,7 @@ function roundTwoUnits() {
     unit.decisions.unshift({ text: row.last_handback, path: statusFile });
     unit.links.push({ path: r2Dir + 'README.md', label: '第二轮调度与批复' });
     unit.owned = ['范围见派单与追加批复，合入内容见下方提交记录'];
-    if (wave === 'E') unit.milestones = milestoneEvidence(null, brief, unit.commits);
+    if (wave === 'W6' && done && row.report) unit.milestones = milestoneEvidence(null, row.report, unit.commits);
     if (!done) {
       const section = requireFact(document(brief).split(/^## /m).find((s) => s.startsWith(role + ' ')), role);
       unit.links[0].path = row.brief;

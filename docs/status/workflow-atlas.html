@@ -600,8 +600,8 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
   </dialog>
   <script id="atlas-data" type="application/json">{
   "snapshot": {
-    "hash": "098af6b3596bc1d3ff3f201b96fb049724795acc",
-    "date": "2026-12-17T21:32:31+08:00",
+    "hash": "473fe0ad4423c73cf61d11467d5a63ddb1f2248c",
+    "date": "2026-12-17T21:58:01+08:00",
     "at": "2026-12-17T21:29:56+08:00",
     "summary": "Phase 3.5 第二轮 15 单已合入集成线，E1、E3、E4、E7、E10 已修复。余 7 个 E 项，另列 WebKit 图库风险与发布前验收。main 仍为 a489c20。",
     "path": "docs/status/project-status.json"
@@ -12167,7 +12167,8 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "worktree": "E:/SENKIRO/worktrees/integration-phase-3.5",
       "crew": [
         "Claude",
-        "Codex"
+        "Codex",
+        "Gemini"
       ],
       "nextCrew": null,
       "relay": null,
@@ -14035,14 +14036,42 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
             "insertions": 536,
             "deletions": 48
           }
+        },
+        {
+          "hash": "abddbba7a8d02328145a0af5b9a85e95f0faad4d",
+          "parents": [
+            "098af6b3596bc1d3ff3f201b96fb049724795acc"
+          ],
+          "date": "2026-12-17T21:50:43+08:00",
+          "author": "Morii9961",
+          "subject": "docs(status): refresh the workflow atlas with round two dispatches and all E items",
+          "shortstat": {
+            "files": 10,
+            "insertions": 22691,
+            "deletions": 2171
+          }
+        },
+        {
+          "hash": "473fe0ad4423c73cf61d11467d5a63ddb1f2248c",
+          "parents": [
+            "abddbba7a8d02328145a0af5b9a85e95f0faad4d"
+          ],
+          "date": "2026-12-17T21:58:01+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-3.5): unify P3.5-Coord under Gemini and rename Round-2 repairs to Wave 6 (W6-S1..S7)",
+          "shortstat": {
+            "files": 6,
+            "insertions": 167,
+            "deletions": 449
+          }
         }
       ],
       "signals": [],
       "milestones": [],
       "shortstat": {
-        "files": 448,
-        "insertions": 4678,
-        "deletions": 1376
+        "files": 464,
+        "insertions": 27536,
+        "deletions": 3996
       },
       "touched": [],
       "packages": [],
@@ -16896,813 +16925,12 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       }
     },
     {
-      "id": "P3.5-E6",
+      "id": "P3.5-W6-S1",
       "phase": "P3.5-R2",
       "lane": "parallel-1",
-      "wave": "queue",
-      "state": "not_opened",
-      "title": "单段票详情先显示站名",
-      "branch": "feat/p35r2-ticket-names",
-      "base": null,
-      "declaredBase": null,
-      "worktree": "E:/Workteree/p35r2-ticket-names/SENKIRO",
-      "crew": [],
-      "nextCrew": null,
-      "relay": null,
-      "starts": null,
-      "merges": [],
-      "commits": [],
-      "signals": [],
-      "milestones": [
-        {
-          "id": "M1",
-          "label": "从 data-actual-stations 复现，分清单段实乘站名、票面印字和 E1 覆盖快照。",
-          "path": "docs/dispatch/phase-3.5/round-2/remaining-work.md#e6-单段票详情先显示站名",
-          "hashes": [],
-          "recorded": false
-        },
-        {
-          "id": "M2",
-          "label": "单段优先使用既有 stationLabel。无可读名时给三语说明，原站 ID 置于可键盘展开的核对区，禁止编名。保持原票、导出、海报和存储语义。",
-          "path": "docs/dispatch/phase-3.5/round-2/remaining-work.md#e6-单段票详情先显示站名",
-          "hashes": [],
-          "recorded": false
-        },
-        {
-          "id": "M3",
-          "label": "单段默认无可见 sk:station，展开后精确显示两个原 ID。测缺名、原乘车已删、市内制度起讫不同、历史票及 E1 两段。导出前后核对站名、水印和缺值。",
-          "path": "docs/dispatch/phase-3.5/round-2/remaining-work.md#e6-单段票详情先显示站名",
-          "hashes": [],
-          "recorded": false
-        }
-      ],
-      "shortstat": {
-        "files": 0,
-        "insertions": 0,
-        "deletions": 0
-      },
-      "touched": [],
-      "packages": [],
-      "owned": [
-        "报告及 `apps/web/src/features/tickets-museum/{TicketMuseum.tsx,face-messages.ts,museum.module.css}`、`apps/web/tests/tickets-museum/ticket-museum.test.tsx`、`apps/web/tests/e2e/p35v2-tickets.spec.ts`。"
-      ],
-      "phase0Details": [],
-      "readOnly": [],
-      "decisions": [
-        {
-          "text": "单段实乘站仍直列原始 ID",
-          "path": "docs/status/project-status.json"
-        },
-        {
-          "text": "改为站名，展开核对 ID，保护 E1 快照",
-          "path": "docs/dispatch/phase-3.5/round-2/remaining-work.md#e6-单段票详情先显示站名"
-        }
-      ],
-      "evidence": [],
-      "links": [
-        {
-          "path": "docs/dispatch/phase-3.5/round-2/remaining-work.md#e6-单段票详情先显示站名",
-          "label": "派单书"
-        },
-        {
-          "path": "docs/dispatch/phase-3.5/round-2/remaining-prompts.md",
-          "label": "启动词"
-        },
-        {
-          "path": "docs/dispatch/phase-3.5/README.md",
-          "label": "阶段调度归档"
-        },
-        {
-          "path": "docs/dispatch/phase-3.5/round-2/README.md",
-          "label": "第二轮调度与批复"
-        }
-      ],
-      "dispatch": {
-        "role": "E6",
-        "executor": "待分配",
-        "summary": "单段实乘站仍直列原始 ID",
-        "next": "改为站名，展开核对 ID，保护 E1 快照"
-      }
-    },
-    {
-      "id": "P3.5-E11",
-      "phase": "P3.5-R2",
-      "lane": "parallel-2",
-      "wave": "queue",
-      "state": "not_opened",
-      "title": "车辆筛选范围说明",
-      "branch": "feat/p35r2-vehicle-filter",
-      "base": null,
-      "declaredBase": null,
-      "worktree": "E:/Workteree/p35r2-vehicle-filter/SENKIRO",
-      "crew": [],
-      "nextCrew": null,
-      "relay": null,
-      "starts": null,
-      "merges": [],
-      "commits": [],
-      "signals": [],
-      "milestones": [
-        {
-          "id": "M1",
-          "label": "查 serviceFilterLabel、服务候选来源及两处旧文案断言，核实当前可用范围。",
-          "path": "docs/dispatch/phase-3.5/round-2/remaining-work.md#e11-车辆筛选范围说明",
-          "hashes": [],
-          "recorded": false
-        },
-        {
-          "id": "M2",
-          "label": "用三语短标签和可访问提示说明现有服务筛选仅覆盖关西机场线。若数据范围已变，按实际结果调整，不写死错误结论。不改变车型候选或确认写入。",
-          "path": "docs/dispatch/phase-3.5/round-2/remaining-work.md#e11-车辆筛选范围说明",
-          "hashes": [],
-          "recorded": false
-        },
-        {
-          "id": "M3",
-          "label": "空行程与非机场线行程均不暗示已选乘车。切换及清除筛选，检查结果、键盘可达和手机换行。保留 E7 空选、无关 JR 排除和原许可。",
-          "path": "docs/dispatch/phase-3.5/round-2/remaining-work.md#e11-车辆筛选范围说明",
-          "hashes": [],
-          "recorded": false
-        }
-      ],
-      "shortstat": {
-        "files": 0,
-        "insertions": 0,
-        "deletions": 0
-      },
-      "touched": [],
-      "packages": [],
-      "owned": [
-        "报告及 `apps/web/src/features/vehicles/{VehicleGallery.tsx,vehicles-messages.ts}`、`apps/web/tests/mvpr-vehicles/vehicles-mvpr.test.tsx`、`apps/web/tests/e2e/p35v2-vehicles.spec.ts`。"
-      ],
-      "phase0Details": [],
-      "readOnly": [],
-      "decisions": [
-        {
-          "text": "候选筛选标签易误读为当前乘车",
-          "path": "docs/status/project-status.json"
-        },
-        {
-          "text": "三语说明服务范围，不更改筛选行为",
-          "path": "docs/dispatch/phase-3.5/round-2/remaining-work.md#e11-车辆筛选范围说明"
-        }
-      ],
-      "evidence": [],
-      "links": [
-        {
-          "path": "docs/dispatch/phase-3.5/round-2/remaining-work.md#e11-车辆筛选范围说明",
-          "label": "派单书"
-        },
-        {
-          "path": "docs/dispatch/phase-3.5/round-2/remaining-prompts.md",
-          "label": "启动词"
-        },
-        {
-          "path": "docs/dispatch/phase-3.5/README.md",
-          "label": "阶段调度归档"
-        },
-        {
-          "path": "docs/dispatch/phase-3.5/round-2/README.md",
-          "label": "第二轮调度与批复"
-        }
-      ],
-      "dispatch": {
-        "role": "E11",
-        "executor": "待分配",
-        "summary": "候选筛选标签易误读为当前乘车",
-        "next": "三语说明服务范围，不更改筛选行为"
-      }
-    },
-    {
-      "id": "P3.5-E8",
-      "phase": "P3.5-R2",
-      "lane": "parallel-3",
-      "wave": "queue",
-      "state": "not_opened",
-      "title": "英日文控件与服务名",
-      "branch": "feat/p35r2-locale-fit",
-      "base": null,
-      "declaredBase": null,
-      "worktree": "E:/Workteree/p35r2-locale-fit/SENKIRO",
-      "crew": [],
-      "nextCrew": null,
-      "relay": null,
-      "starts": null,
-      "merges": [],
-      "commits": [],
-      "signals": [],
-      "milestones": [
-        {
-          "id": "M1",
-          "label": "复拍英文 By line 箭头、英日文经由站占位、Display settings 折行。追溯 Route 的“特急”和日根野、関西空港、心斎橋分别来自 UI、服务记录还是原名回退。",
-          "path": "docs/dispatch/phase-3.5/round-2/remaining-work.md#e8-英日文控件与服务名",
-          "hashes": [],
-          "recorded": false
-        },
-        {
-          "id": "M2",
-          "label": "先处理选框溢出与裁切，保留完整无障碍名称、焦点和文字缩放。设置折行仅在影响使用时修。服务名若属可译 UI，列出确切路径报批后补三语。数据缺译保留原名并列来源缺口。",
-          "path": "docs/dispatch/phase-3.5/round-2/remaining-work.md#e8-英日文控件与服务名",
-          "hashes": [],
-          "recorded": false
-        },
-        {
-          "id": "M3",
-          "label": "中日英在半屏和整页均能看清控件、操作下拉、输入经由站，切换语言不丢输入。补 200% 缩放与键盘检查。不要用隐藏溢出或臆译站名掩盖问题。",
-          "path": "docs/dispatch/phase-3.5/round-2/remaining-work.md#e8-英日文控件与服务名",
-          "hashes": [],
-          "recorded": false
-        }
-      ],
-      "shortstat": {
-        "files": 0,
-        "insertions": 0,
-        "deletions": 0
-      },
-      "touched": [],
-      "packages": [],
-      "owned": [
-        "报告及 `apps/web/src/features/atlas/journey/{footprint.module.css,atlas-journey.module.css,atlas-journey-messages.ts}`、`apps/web/src/features/journey/{journey.module.css,ride-entry-copy.ts}`、`apps/web/src/shell/CommandDock.module.css`、`apps/web/tests/e2e/{p35v2-footprint,p35v2-entry}.spec.ts`。"
-      ],
-      "phase0Details": [],
-      "readOnly": [],
-      "decisions": [
-        {
-          "text": "英文足迹、经由站和设置布局待复核",
-          "path": "docs/status/project-status.json"
-        },
-        {
-          "text": "先修截断，区分界面文案与地名回退",
-          "path": "docs/dispatch/phase-3.5/round-2/remaining-work.md#e8-英日文控件与服务名"
-        }
-      ],
-      "evidence": [],
-      "links": [
-        {
-          "path": "docs/dispatch/phase-3.5/round-2/remaining-work.md#e8-英日文控件与服务名",
-          "label": "派单书"
-        },
-        {
-          "path": "docs/dispatch/phase-3.5/round-2/remaining-prompts.md",
-          "label": "启动词"
-        },
-        {
-          "path": "docs/dispatch/phase-3.5/README.md",
-          "label": "阶段调度归档"
-        },
-        {
-          "path": "docs/dispatch/phase-3.5/round-2/README.md",
-          "label": "第二轮调度与批复"
-        }
-      ],
-      "dispatch": {
-        "role": "E8",
-        "executor": "待分配",
-        "summary": "英文足迹、经由站和设置布局待复核",
-        "next": "先修截断，区分界面文案与地名回退"
-      }
-    },
-    {
-      "id": "P3.5-E5",
-      "phase": "P3.5-R2",
-      "lane": "parallel-4",
-      "wave": "queue",
-      "state": "not_opened",
-      "title": "站号证据与界面一致性",
-      "branch": "feat/p35r2-station-codes",
-      "base": null,
-      "declaredBase": null,
-      "worktree": "E:/Workteree/p35r2-station-codes/SENKIRO",
-      "crew": [],
-      "nextCrew": null,
-      "relay": null,
-      "starts": null,
-      "merges": [],
-      "commits": [],
-      "signals": [],
-      "milestones": [
-        {
-          "id": "M1",
-          "label": "以大阪地铁淀屋桥 M17 为有据对照，心斋桥逐线路独立查证，排除同名站和复合体成员混淆。",
-          "path": "docs/dispatch/phase-3.5/round-2/remaining-work.md#e5-站号证据与界面一致性",
-          "hashes": [],
-          "recorded": false
-        },
-        {
-          "id": "M2",
-          "label": "逐行列出站 ID、线 ID、运营方、号码、适用日期、官方 URL 与页内定位、库中值、三处显示和证据等级。查不到须写未知，不从相邻号推算，不擅取素材。",
-          "path": "docs/dispatch/phase-3.5/round-2/remaining-work.md#e5-站号证据与界面一致性",
-          "hashes": [],
-          "recorded": false
-        },
-        {
-          "id": "M3",
-          "label": "分清有据未展示、库中缺失、无证据应隐藏。给最小写区和正反例，数据源与生成产物分列。先回交审定，禁止直接改生成文件。",
-          "path": "docs/dispatch/phase-3.5/round-2/remaining-work.md#e5-站号证据与界面一致性",
-          "hashes": [],
-          "recorded": false
-        }
-      ],
-      "shortstat": {
-        "files": 0,
-        "insertions": 0,
-        "deletions": 0
-      },
-      "touched": [],
-      "packages": [],
-      "owned": [
-        "仅本单报告。只读 `apps/web/src/features/official-symbols/rail-marks.tsx`、`apps/web/tests/p35v2-symbols-wire.test.tsx`、`packages/data-kansai/` 及 Atlas、Route、录入调用点。"
-      ],
-      "phase0Details": [],
-      "readOnly": [],
-      "decisions": [
-        {
-          "text": "淀屋桥 M17 不能外推到其他站",
-          "path": "docs/status/project-status.json"
-        },
-        {
-          "text": "只读逐站核对，分开报告数据缺口和显示错误",
-          "path": "docs/dispatch/phase-3.5/round-2/remaining-work.md#e5-站号证据与界面一致性"
-        }
-      ],
-      "evidence": [],
-      "links": [
-        {
-          "path": "docs/dispatch/phase-3.5/round-2/remaining-work.md#e5-站号证据与界面一致性",
-          "label": "派单书"
-        },
-        {
-          "path": "docs/dispatch/phase-3.5/round-2/remaining-prompts.md",
-          "label": "启动词"
-        },
-        {
-          "path": "docs/dispatch/phase-3.5/README.md",
-          "label": "阶段调度归档"
-        },
-        {
-          "path": "docs/dispatch/phase-3.5/round-2/README.md",
-          "label": "第二轮调度与批复"
-        }
-      ],
-      "dispatch": {
-        "role": "E5",
-        "executor": "待分配",
-        "summary": "淀屋桥 M17 不能外推到其他站",
-        "next": "只读逐站核对，分开报告数据缺口和显示错误"
-      }
-    },
-    {
-      "id": "P3.5-E12",
-      "phase": "P3.5-R2",
-      "lane": "parallel-5",
-      "wave": "queue",
-      "state": "not_opened",
-      "title": "半屏录入滚动遮挡",
-      "branch": "feat/p35r2-scroll-repro",
-      "base": null,
-      "declaredBase": null,
-      "worktree": "E:/Workteree/p35r2-scroll-repro/SENKIRO",
-      "crew": [],
-      "nextCrew": null,
-      "relay": null,
-      "starts": null,
-      "merges": [],
-      "commits": [],
-      "signals": [],
-      "milestones": [
-        {
-          "id": "M1",
-          "label": "1440×900 半屏录入长路线，先记录初始全屏按钮、顶栏及滚动容器位置。单独记录 scrollIntoView 脚本对照。",
-          "path": "docs/dispatch/phase-3.5/round-2/remaining-work.md#e12-半屏录入滚动遮挡",
-          "hashes": [],
-          "recorded": false
-        },
-        {
-          "id": "M2",
-          "label": "分别用真实滚轮、Tab / Shift+Tab、触控滑动复现。记录视口、焦点、滚动位置、按钮边界与命中目标。模拟触控单列，未测真机如实标示。",
-          "path": "docs/dispatch/phase-3.5/round-2/remaining-work.md#e12-半屏录入滚动遮挡",
-          "hashes": [],
-          "recorded": false
-        },
-        {
-          "id": "M3",
-          "label": "滚动后检查完整可见、点击及键盘切换、回半屏保留输入。若仅脚本出现则报告未证实，禁止改布局或删除可达性断言。真实复现才提具体修复路径。",
-          "path": "docs/dispatch/phase-3.5/round-2/remaining-work.md#e12-半屏录入滚动遮挡",
-          "hashes": [],
-          "recorded": false
-        }
-      ],
-      "shortstat": {
-        "files": 0,
-        "insertions": 0,
-        "deletions": 0
-      },
-      "touched": [],
-      "packages": [],
-      "owned": [
-        "仅本单报告。只读 `apps/web/src/shell/{AppShell,ModulePage,PaneToggle}.module.css`、`apps/web/src/features/journey/journey.module.css`、`apps/web/tests/e2e/p35v2-layout.spec.ts`。"
-      ],
-      "phase0Details": [],
-      "readOnly": [],
-      "decisions": [
-        {
-          "text": "仅脚本定位后疑似遮挡",
-          "path": "docs/status/project-status.json"
-        },
-        {
-          "text": "真实输入复现后才申请最小修复",
-          "path": "docs/dispatch/phase-3.5/round-2/remaining-work.md#e12-半屏录入滚动遮挡"
-        }
-      ],
-      "evidence": [],
-      "links": [
-        {
-          "path": "docs/dispatch/phase-3.5/round-2/remaining-work.md#e12-半屏录入滚动遮挡",
-          "label": "派单书"
-        },
-        {
-          "path": "docs/dispatch/phase-3.5/round-2/remaining-prompts.md",
-          "label": "启动词"
-        },
-        {
-          "path": "docs/dispatch/phase-3.5/README.md",
-          "label": "阶段调度归档"
-        },
-        {
-          "path": "docs/dispatch/phase-3.5/round-2/README.md",
-          "label": "第二轮调度与批复"
-        }
-      ],
-      "dispatch": {
-        "role": "E12",
-        "executor": "待分配",
-        "summary": "仅脚本定位后疑似遮挡",
-        "next": "真实输入复现后才申请最小修复"
-      }
-    },
-    {
-      "id": "P3.5-E9",
-      "phase": "P3.5-R2",
-      "lane": "parallel-6",
-      "wave": "queue",
-      "state": "not_opened",
-      "title": "半屏右图联动",
-      "branch": "feat/p35r2-map-link",
-      "base": null,
-      "declaredBase": null,
-      "worktree": "E:/Workteree/p35r2-map-link/SENKIRO",
-      "crew": [],
-      "nextCrew": null,
-      "relay": null,
-      "starts": null,
-      "merges": [],
-      "commits": [],
-      "signals": [],
-      "milestones": [
-        {
-          "id": "M1",
-          "label": "分别复现 Route 选方案、录入换候选与足迹半屏双图。区分右侧共享 Atlas 和临时选端点地图，记录操作冲突及现有地图实例数。",
-          "path": "docs/dispatch/phase-3.5/round-2/remaining-work.md#e9-半屏右图联动",
-          "hashes": [],
-          "recorded": false
-        },
-        {
-          "id": "M2",
-          "label": "提交事件表，逐行说明谁拥有选择、按什么区段画线、何时更新或清除。覆盖反向、切区域、无结果、异步旧响应、全屏往返、切页签、取消、保存、浏览器返回及手动镜位。",
-          "path": "docs/dispatch/phase-3.5/round-2/remaining-work.md#e9-半屏右图联动",
-          "hashes": [],
-          "recorded": false
-        },
-        {
-          "id": "M3",
-          "label": "规划现有地图复用和缺几何回退，禁止猜画线路或无证据删除足迹图。保留 E4/E10 镜位、抽屉及足迹整页。列准确文件、测试和回滚点，审定前不改共享状态。",
-          "path": "docs/dispatch/phase-3.5/round-2/remaining-work.md#e9-半屏右图联动",
-          "hashes": [],
-          "recorded": false
-        }
-      ],
-      "shortstat": {
-        "files": 0,
-        "insertions": 0,
-        "deletions": 0
-      },
-      "touched": [],
-      "packages": [],
-      "owned": [
-        "仅本单报告。只读 `apps/web/src/modules/{RouteMapSurface,RouteModule,JourneyModule}.tsx`、`apps/web/src/features/{route,journey,atlas}/` 与 `apps/web/src/shell/`。"
-      ],
-      "phase0Details": [],
-      "readOnly": [],
-      "decisions": [
-        {
-          "text": "Route 和录入未画所选路径，足迹双图待判断",
-          "path": "docs/status/project-status.json"
-        },
-        {
-          "text": "先交状态表和接线方案，等总控裁定",
-          "path": "docs/dispatch/phase-3.5/round-2/remaining-work.md#e9-半屏右图联动"
-        }
-      ],
-      "evidence": [],
-      "links": [
-        {
-          "path": "docs/dispatch/phase-3.5/round-2/remaining-work.md#e9-半屏右图联动",
-          "label": "派单书"
-        },
-        {
-          "path": "docs/dispatch/phase-3.5/round-2/remaining-prompts.md",
-          "label": "启动词"
-        },
-        {
-          "path": "docs/dispatch/phase-3.5/README.md",
-          "label": "阶段调度归档"
-        },
-        {
-          "path": "docs/dispatch/phase-3.5/round-2/README.md",
-          "label": "第二轮调度与批复"
-        }
-      ],
-      "dispatch": {
-        "role": "E9",
-        "executor": "待分配",
-        "summary": "Route 和录入未画所选路径，足迹双图待判断",
-        "next": "先交状态表和接线方案，等总控裁定"
-      }
-    },
-    {
-      "id": "P3.5-E2",
-      "phase": "P3.5-R2",
-      "lane": "parallel-7",
-      "wave": "queue",
-      "state": "not_opened",
-      "title": "路线基准间歇超时",
-      "branch": "feat/p35r2-route-bench",
-      "base": null,
-      "declaredBase": null,
-      "worktree": "E:/Workteree/p35r2-route-bench/SENKIRO",
-      "crew": [],
-      "nextCrew": null,
-      "relay": null,
-      "starts": null,
-      "merges": [],
-      "commits": [],
-      "signals": [],
-      "milestones": [
-        {
-          "id": "M1",
-          "label": "先比对 E7、E1 日志，区分 5 秒测试体时限与构图、站点、区域 p95 三个性能预算。",
-          "path": "docs/dispatch/phase-3.5/round-2/remaining-work.md#e2-路线基准间歇超时",
-          "hashes": [],
-          "recorded": false
-        },
-        {
-          "id": "M2",
-          "label": "同一代码和机器，分时对比包内基准、默认并行根单测与串行诊断。各用不同的本树空缓存，记录实际运行任务、负载、时间及退出码，不计缓存回放。",
-          "path": "docs/dispatch/phase-3.5/round-2/remaining-work.md#e2-路线基准间歇超时",
-          "hashes": [],
-          "recorded": false
-        },
-        {
-          "id": "M3",
-          "label": "给出可重复的触发条件或未定位结论。保留 25、8 的工作量、5 秒时限和 2000/100/400 ms 预算，串行诊断不能替代默认门禁。报最小补丁及反例后停。",
-          "path": "docs/dispatch/phase-3.5/round-2/remaining-work.md#e2-路线基准间歇超时",
-          "hashes": [],
-          "recorded": false
-        }
-      ],
-      "shortstat": {
-        "files": 0,
-        "insertions": 0,
-        "deletions": 0
-      },
-      "touched": [],
-      "packages": [],
-      "owned": [
-        "仅本单报告。只读 `packages/route-engine/{tests/benchmark.test.ts,scripts/benchmark.ts}`、包脚本和 Turbo 配置。"
-      ],
-      "phase0Details": [],
-      "readOnly": [],
-      "decisions": [
-        {
-          "text": "两次集成首跑越过 5 秒，复验通过",
-          "path": "docs/status/project-status.json"
-        },
-        {
-          "text": "独占机器取证，保留所有性能预算",
-          "path": "docs/dispatch/phase-3.5/round-2/remaining-work.md#e2-路线基准间歇超时"
-        }
-      ],
-      "evidence": [],
-      "links": [
-        {
-          "path": "docs/dispatch/phase-3.5/round-2/remaining-work.md#e2-路线基准间歇超时",
-          "label": "派单书"
-        },
-        {
-          "path": "docs/dispatch/phase-3.5/round-2/remaining-prompts.md",
-          "label": "启动词"
-        },
-        {
-          "path": "docs/dispatch/phase-3.5/README.md",
-          "label": "阶段调度归档"
-        },
-        {
-          "path": "docs/dispatch/phase-3.5/round-2/README.md",
-          "label": "第二轮调度与批复"
-        }
-      ],
-      "dispatch": {
-        "role": "E2",
-        "executor": "待分配",
-        "summary": "两次集成首跑越过 5 秒，复验通过",
-        "next": "独占机器取证，保留所有性能预算"
-      }
-    },
-    {
-      "id": "P3.5-WK",
-      "phase": "P3.5-R2",
-      "lane": "contract",
-      "wave": "queue",
-      "state": "not_opened",
-      "title": "WebKit 图库偶发超时",
-      "branch": "feat/p35r2-webkit-gallery",
-      "base": null,
-      "declaredBase": null,
-      "worktree": "E:/Workteree/p35r2-webkit-gallery/SENKIRO",
-      "crew": [],
-      "nextCrew": null,
-      "relay": null,
-      "starts": null,
-      "merges": [],
-      "commits": [],
-      "signals": [],
-      "milestones": [
-        {
-          "id": "M1",
-          "label": "查 E7 第 317 项错误快照、原序日志和两组 JSON。N700S 已显示 HIGH，随后点远景耗尽整项 90 秒。不同于历史只见 SVG 的故障。",
-          "path": "docs/dispatch/phase-3.5/round-2/remaining-work.md#wk-webkit-图库偶发超时",
-          "hashes": [],
-          "recorded": false
-        },
-        {
-          "id": "M2",
-          "label": "先用已有证据分解六车型请求、HIGH、远景、车头、返回耗时。若证据不足，独占机器用原生产构建、原项目顺序和失败保留 trace 取证，记录浏览器关闭与控制台时序。",
-          "path": "docs/dispatch/phase-3.5/round-2/remaining-work.md#wk-webkit-图库偶发超时",
-          "hashes": [],
-          "recorded": false
-        },
-        {
-          "id": "M3",
-          "label": "区别累计耗时、点击稳定性、资源加载和上下文丢失。有证据再归因。不得拆掉累计请求断言、过滤错误、延长时限、加重试或改系统设置。无复现如实报风险，不重复刷绿。",
-          "path": "docs/dispatch/phase-3.5/round-2/remaining-work.md#wk-webkit-图库偶发超时",
-          "hashes": [],
-          "recorded": false
-        }
-      ],
-      "shortstat": {
-        "files": 0,
-        "insertions": 0,
-        "deletions": 0
-      },
-      "touched": [],
-      "packages": [],
-      "owned": [
-        "仅本单报告。只读 `apps/web/tests/e2e/{p35v2-vehicles.spec.ts,windows-spec-isolation.ts}`、`apps/web/playwright.config.ts` 与车型渲染入口。"
-      ],
-      "phase0Details": [],
-      "readOnly": [],
-      "decisions": [
-        {
-          "text": "第六款精模已显示，点击远景时超时",
-          "path": "docs/status/project-status.json"
-        },
-        {
-          "text": "与 E2 分时取证，区分操作等待和 GPU 故障",
-          "path": "docs/dispatch/phase-3.5/round-2/remaining-work.md#wk-webkit-图库偶发超时"
-        }
-      ],
-      "evidence": [],
-      "links": [
-        {
-          "path": "docs/dispatch/phase-3.5/round-2/remaining-work.md#wk-webkit-图库偶发超时",
-          "label": "派单书"
-        },
-        {
-          "path": "docs/dispatch/phase-3.5/round-2/remaining-prompts.md",
-          "label": "启动词"
-        },
-        {
-          "path": "docs/dispatch/phase-3.5/README.md",
-          "label": "阶段调度归档"
-        },
-        {
-          "path": "docs/dispatch/phase-3.5/round-2/README.md",
-          "label": "第二轮调度与批复"
-        }
-      ],
-      "dispatch": {
-        "role": "WK",
-        "executor": "待分配",
-        "summary": "第六款精模已显示，点击远景时超时",
-        "next": "与 E2 分时取证，区分操作等待和 GPU 故障"
-      }
-    },
-    {
-      "id": "P3.5-GATE",
-      "phase": "P3.5-R2",
-      "lane": "exit",
-      "wave": "queue",
-      "state": "waiting",
-      "title": "最终候选三轮验收",
-      "branch": "feat/p35r2-final-gate",
-      "base": null,
-      "declaredBase": null,
-      "worktree": "E:/Workteree/p35r2-final-gate/SENKIRO",
-      "crew": [],
-      "nextCrew": null,
-      "relay": null,
-      "starts": null,
-      "merges": [],
-      "commits": [],
-      "signals": [],
-      "milestones": [
-        {
-          "id": "M1",
-          "label": "核对冻结 SHA、工作树、字体、根检查、构建、四配置清单与 9 条原话。记录生产入口及关键资源指纹，核对所有新增用例。",
-          "path": "docs/dispatch/phase-3.5/round-2/remaining-work.md#gate-最终候选三轮验收",
-          "hashes": [],
-          "recorded": false
-        },
-        {
-          "id": "M2",
-          "label": "同一代码、同一生产构建、单 worker 依原配置连续三轮全量。逐轮留 list、JSON、退出码、用时、失败、flaky、整项和步骤跳过。首败先保留证据并定位，改代码后重新冻结，不拼轮次。",
-          "path": "docs/dispatch/phase-3.5/round-2/remaining-work.md#gate-最终候选三轮验收",
-          "hashes": [],
-          "recorded": false
-        },
-        {
-          "id": "M3",
-          "label": "逐条对照原图与复拍，核验 E1、E7、各补修以及 E2、WK 风险。区分视口模拟、真机和 Morii 人工签收。只出验收结论，不合并、不发布。",
-          "path": "docs/dispatch/phase-3.5/round-2/remaining-work.md#gate-最终候选三轮验收",
-          "hashes": [],
-          "recorded": false
-        }
-      ],
-      "shortstat": {
-        "files": 0,
-        "insertions": 0,
-        "deletions": 0
-      },
-      "touched": [],
-      "packages": [],
-      "owned": [
-        "仅本单报告。只读所有实现、锁文件、测试和配置。由总控提供冻结的集成 SHA。"
-      ],
-      "phase0Details": [],
-      "readOnly": [],
-      "decisions": [
-        {
-          "text": "旧三轮只覆盖 d14bf7a",
-          "path": "docs/status/project-status.json"
-        },
-        {
-          "text": "范围确认、代码冻结后独占机器执行",
-          "path": "docs/dispatch/phase-3.5/round-2/remaining-work.md#gate-最终候选三轮验收"
-        }
-      ],
-      "evidence": [],
-      "links": [
-        {
-          "path": "docs/dispatch/phase-3.5/round-2/remaining-work.md#gate-最终候选三轮验收",
-          "label": "派单书"
-        },
-        {
-          "path": "docs/dispatch/phase-3.5/round-2/remaining-prompts.md",
-          "label": "启动词"
-        },
-        {
-          "path": "docs/dispatch/phase-3.5/README.md",
-          "label": "阶段调度归档"
-        },
-        {
-          "path": "docs/dispatch/phase-3.5/round-2/README.md",
-          "label": "第二轮调度与批复"
-        }
-      ],
-      "dispatch": {
-        "role": "GATE",
-        "executor": "待分配",
-        "summary": "旧三轮只覆盖 d14bf7a",
-        "next": "范围确认、代码冻结后独占机器执行"
-      }
-    },
-    {
-      "id": "P3.5-E3",
-      "phase": "P3.5-R2",
-      "lane": "parallel-1",
-      "wave": "E",
+      "wave": "W6",
       "state": "merged",
-      "title": "Route 出处",
+      "title": "Route 方案出处溯源（原 E3）",
       "branch": "feat/p35v2-route-sources",
       "base": "f6caca360859ea10d4bcaeb49dfc059caf34c50a",
       "declaredBase": null,
@@ -17797,19 +17025,19 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
         }
       ],
       "dispatch": {
-        "role": "E3",
+        "role": "W6-S1",
         "executor": "Codex Sol",
         "summary": "58d65ba 合入（242b8ec），305 过、2 按需跳过，耗时 29.9 分钟",
         "next": "无，未测外部站点连通性"
       }
     },
     {
-      "id": "P3.5-E4、E10",
+      "id": "P3.5-W6-S2",
       "phase": "P3.5-R2",
       "lane": "parallel-2",
-      "wave": "E",
+      "wave": "W6",
       "state": "merged",
-      "title": "关东标签与手机抽屉",
+      "title": "关东标签避让与手机抽屉（原 E4、E10）",
       "branch": "feat/p35v2-atlas-legibility",
       "base": "f6caca360859ea10d4bcaeb49dfc059caf34c50a",
       "declaredBase": null,
@@ -17972,172 +17200,19 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
         }
       ],
       "dispatch": {
-        "role": "E4、E10",
+        "role": "W6-S2",
         "executor": "Claude Opus 5.5 → Codex Sol",
         "summary": "a7b6abe 合入 da81cdb，82b4f0f 补修合入 b2a2a51，四配置 313 过、2 按需跳过",
-        "next": "发布前随最终候选重验，真机和人工签收尚未覆盖"
+        "next": "无，发布前随双线终验复核"
       }
     },
     {
-      "id": "P3.5-E1",
+      "id": "P3.5-W6-S3",
       "phase": "P3.5-R2",
       "lane": "parallel-3",
-      "wave": "E",
+      "wave": "W6",
       "state": "merged",
-      "title": "跨段连络纪念票",
-      "branch": "feat/p35v2-connection-ticket",
-      "base": "3fb17abe1d8c66b3bea62fc56b1db1a10cd7fdac",
-      "declaredBase": null,
-      "worktree": "E:/Workteree/p35v2-connection-ticket/SENKIRO",
-      "crew": [
-        "Codex"
-      ],
-      "nextCrew": null,
-      "relay": null,
-      "starts": "075a67f44be52f5b06e9b6ce8bbce539d667ea62",
-      "merges": [
-        {
-          "hash": "a0c7f00b8d458a5b3ee90d270daecc9597e89176",
-          "parents": [
-            "0a9877b04f2cc6f630925efde937b45eca438395",
-            "82d024904e628a0fd9aac4077ff6cbc101c91c7c"
-          ],
-          "date": "2026-12-17T17:50:58+08:00",
-          "author": "Morii9961",
-          "subject": "Merge feat/p35v2-connection-ticket into integration/phase-3.5 (W5-S4 E1)",
-          "kind": "unit",
-          "label": "明确同票后匹配 JR 与私铁连络券，原子保存覆盖快照",
-          "packages": [
-            "web",
-            "journey-store",
-            "local-db",
-            "ticket-museum"
-          ]
-        }
-      ],
-      "commits": [
-        {
-          "hash": "075a67f44be52f5b06e9b6ce8bbce539d667ea62",
-          "parents": [
-            "3fb17abe1d8c66b3bea62fc56b1db1a10cd7fdac"
-          ],
-          "date": "2026-12-17T14:01:39+08:00",
-          "author": "Morii9961",
-          "subject": "docs: propose connection ticket coverage contract",
-          "shortstat": {
-            "files": 1,
-            "insertions": 54,
-            "deletions": 0
-          }
-        },
-        {
-          "hash": "18ea272743268df08e5c52c11fcbdfe668f571dc",
-          "parents": [
-            "075a67f44be52f5b06e9b6ce8bbce539d667ea62"
-          ],
-          "date": "2026-12-17T15:38:27+08:00",
-          "author": "Morii9961",
-          "subject": "feat: collect a connection ticket from confirmed rides",
-          "shortstat": {
-            "files": 18,
-            "insertions": 1425,
-            "deletions": 68
-          }
-        },
-        {
-          "hash": "82d024904e628a0fd9aac4077ff6cbc101c91c7c",
-          "parents": [
-            "18ea272743268df08e5c52c11fcbdfe668f571dc"
-          ],
-          "date": "2026-12-17T15:46:23+08:00",
-          "author": "Morii9961",
-          "subject": "test: verify confirmed connection tickets in browser preview",
-          "shortstat": {
-            "files": 2,
-            "insertions": 178,
-            "deletions": 3
-          }
-        }
-      ],
-      "signals": [],
-      "milestones": [
-        {
-          "id": "M2",
-          "label": "实施与 M3 验收",
-          "path": "docs/dispatch/reports/p35v2-connection-ticket.md",
-          "hashes": [],
-          "recorded": true
-        }
-      ],
-      "shortstat": {
-        "files": 21,
-        "insertions": 1657,
-        "deletions": 71
-      },
-      "touched": [
-        "web",
-        "journey-store",
-        "local-db",
-        "ticket-museum"
-      ],
-      "packages": [],
-      "owned": [
-        "范围见派单与追加批复，合入内容见下方提交记录"
-      ],
-      "phase0Details": [],
-      "readOnly": [],
-      "decisions": [
-        {
-          "text": "82d0249 合入 a0c7f00，单测复验 1,283 过，四配置 325 过、2 按需跳过",
-          "path": "docs/status/project-status.json"
-        }
-      ],
-      "evidence": [
-        {
-          "path": "docs/dispatch/phase-3.5/round-2/e1-e7-followup.md",
-          "text": "集成复验 · 单测 1283 通过，四配置 325 通过，2 项按需截图跳过"
-        },
-        {
-          "path": "docs/dispatch/reports/p35v2-connection-ticket.md",
-          "text": "| 定点 `turbo run typecheck --filter=@senkiro/web` | 15 个依赖链任务成功，首次 0 缓存，最终候选 13 任务回放与 2 任务实跑。缓存限定到本任务树 `.turbo/e1-typecheck`，最终摘要 `.turbo/runs/3NalhEQ31FE1kJZWqhcAoAi7gcG.json`。 |"
-        },
-        {
-          "path": "docs/dispatch/reports/p35v2-connection-ticket.md",
-          "text": "| Biome、字体、Web Vite 生产构建 | 获批的 19 个代码/测试文件 Biome 退出 0，字体覆盖 9 个子集和 1,809 个 CJK 码位。最终生产构建日志在验收证据目录。 |"
-        }
-      ],
-      "links": [
-        {
-          "path": "docs/dispatch/phase-3.5/round-2/e1-e7-followup.md",
-          "label": "批复与集成验收"
-        },
-        {
-          "path": "docs/dispatch/reports/p35v2-connection-ticket.md",
-          "label": "交接报告"
-        },
-        {
-          "path": "docs/dispatch/phase-3.5/README.md",
-          "label": "阶段调度归档"
-        },
-        {
-          "path": "docs/dispatch/phase-3.5/round-2/README.md",
-          "label": "第二轮调度与批复"
-        }
-      ],
-      "dispatch": {
-        "role": "E1",
-        "executor": "Codex Sol",
-        "summary": "82d0249 合入 a0c7f00，单测复验 1,283 过，四配置 325 过、2 按需跳过",
-        "next": "保留覆盖日志，WebKit 内存回退未测跨刷新"
-      }
-    },
-    {
-      "id": "P3.5-E7",
-      "phase": "P3.5-R2",
-      "lane": "parallel-4",
-      "wave": "E",
-      "state": "merged",
-      "title": "实乘车型与许可说明",
+      "title": "实乘车型确认与三语许可（原 E7）",
       "branch": "feat/p35v2-vehicle-confirm",
       "base": "3fb17abe1d8c66b3bea62fc56b1db1a10cd7fdac",
       "declaredBase": null,
@@ -18286,10 +17361,430 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
         }
       ],
       "dispatch": {
-        "role": "E7",
+        "role": "W6-S3",
         "executor": "Codex Sol",
         "summary": "4b4e478 合入 d3141d0，复验 321 过、2 按需跳过",
-        "next": "发布前关注路线基准和 WebKit 图库偶发超时"
+        "next": "无，最终门控统一观察"
+      }
+    },
+    {
+      "id": "P3.5-W6-S4",
+      "phase": "P3.5-R2",
+      "lane": "parallel-4",
+      "wave": "W6",
+      "state": "merged",
+      "title": "跨段连络纪念票与覆盖快照（原 E1）",
+      "branch": "feat/p35v2-connection-ticket",
+      "base": "3fb17abe1d8c66b3bea62fc56b1db1a10cd7fdac",
+      "declaredBase": null,
+      "worktree": "E:/Workteree/p35v2-connection-ticket/SENKIRO",
+      "crew": [
+        "Codex"
+      ],
+      "nextCrew": null,
+      "relay": null,
+      "starts": "075a67f44be52f5b06e9b6ce8bbce539d667ea62",
+      "merges": [
+        {
+          "hash": "a0c7f00b8d458a5b3ee90d270daecc9597e89176",
+          "parents": [
+            "0a9877b04f2cc6f630925efde937b45eca438395",
+            "82d024904e628a0fd9aac4077ff6cbc101c91c7c"
+          ],
+          "date": "2026-12-17T17:50:58+08:00",
+          "author": "Morii9961",
+          "subject": "Merge feat/p35v2-connection-ticket into integration/phase-3.5 (W5-S4 E1)",
+          "kind": "unit",
+          "label": "明确同票后匹配 JR 与私铁连络券，原子保存覆盖快照",
+          "packages": [
+            "web",
+            "journey-store",
+            "local-db",
+            "ticket-museum"
+          ]
+        }
+      ],
+      "commits": [
+        {
+          "hash": "075a67f44be52f5b06e9b6ce8bbce539d667ea62",
+          "parents": [
+            "3fb17abe1d8c66b3bea62fc56b1db1a10cd7fdac"
+          ],
+          "date": "2026-12-17T14:01:39+08:00",
+          "author": "Morii9961",
+          "subject": "docs: propose connection ticket coverage contract",
+          "shortstat": {
+            "files": 1,
+            "insertions": 54,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "18ea272743268df08e5c52c11fcbdfe668f571dc",
+          "parents": [
+            "075a67f44be52f5b06e9b6ce8bbce539d667ea62"
+          ],
+          "date": "2026-12-17T15:38:27+08:00",
+          "author": "Morii9961",
+          "subject": "feat: collect a connection ticket from confirmed rides",
+          "shortstat": {
+            "files": 18,
+            "insertions": 1425,
+            "deletions": 68
+          }
+        },
+        {
+          "hash": "82d024904e628a0fd9aac4077ff6cbc101c91c7c",
+          "parents": [
+            "18ea272743268df08e5c52c11fcbdfe668f571dc"
+          ],
+          "date": "2026-12-17T15:46:23+08:00",
+          "author": "Morii9961",
+          "subject": "test: verify confirmed connection tickets in browser preview",
+          "shortstat": {
+            "files": 2,
+            "insertions": 178,
+            "deletions": 3
+          }
+        }
+      ],
+      "signals": [],
+      "milestones": [
+        {
+          "id": "M2",
+          "label": "实施与 M3 验收",
+          "path": "docs/dispatch/reports/p35v2-connection-ticket.md",
+          "hashes": [],
+          "recorded": true
+        }
+      ],
+      "shortstat": {
+        "files": 21,
+        "insertions": 1657,
+        "deletions": 71
+      },
+      "touched": [
+        "web",
+        "journey-store",
+        "local-db",
+        "ticket-museum"
+      ],
+      "packages": [],
+      "owned": [
+        "范围见派单与追加批复，合入内容见下方提交记录"
+      ],
+      "phase0Details": [],
+      "readOnly": [],
+      "decisions": [
+        {
+          "text": "82d0249 合入 a0c7f00，单测复验 1,283 过，四配置 325 过、2 按需跳过",
+          "path": "docs/status/project-status.json"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/dispatch/phase-3.5/round-2/e1-e7-followup.md",
+          "text": "集成复验 · 单测 1283 通过，四配置 325 通过，2 项按需截图跳过"
+        },
+        {
+          "path": "docs/dispatch/reports/p35v2-connection-ticket.md",
+          "text": "| 定点 `turbo run typecheck --filter=@senkiro/web` | 15 个依赖链任务成功，首次 0 缓存，最终候选 13 任务回放与 2 任务实跑。缓存限定到本任务树 `.turbo/e1-typecheck`，最终摘要 `.turbo/runs/3NalhEQ31FE1kJZWqhcAoAi7gcG.json`。 |"
+        },
+        {
+          "path": "docs/dispatch/reports/p35v2-connection-ticket.md",
+          "text": "| Biome、字体、Web Vite 生产构建 | 获批的 19 个代码/测试文件 Biome 退出 0，字体覆盖 9 个子集和 1,809 个 CJK 码位。最终生产构建日志在验收证据目录。 |"
+        }
+      ],
+      "links": [
+        {
+          "path": "docs/dispatch/phase-3.5/round-2/e1-e7-followup.md",
+          "label": "批复与集成验收"
+        },
+        {
+          "path": "docs/dispatch/reports/p35v2-connection-ticket.md",
+          "label": "交接报告"
+        },
+        {
+          "path": "docs/dispatch/phase-3.5/README.md",
+          "label": "阶段调度归档"
+        },
+        {
+          "path": "docs/dispatch/phase-3.5/round-2/README.md",
+          "label": "第二轮调度与批复"
+        }
+      ],
+      "dispatch": {
+        "role": "W6-S4",
+        "executor": "Codex Sol",
+        "summary": "82d0249 合入 a0c7f00，单测复验 1,283 过，四配置 325 过、2 按需跳过",
+        "next": "无，保留覆盖日志"
+      }
+    },
+    {
+      "id": "P3.5-W6-S5",
+      "phase": "P3.5-R2",
+      "lane": "parallel-5",
+      "wave": "W6",
+      "state": "not_opened",
+      "title": "单段票详情先显示站名（原 E6）",
+      "branch": "feat/p35-w6-s5-ticket-names",
+      "base": null,
+      "declaredBase": null,
+      "worktree": "E:/Workteree/SENKIRO/p35-w6-s5-ticket-names",
+      "crew": [],
+      "nextCrew": "Gemini",
+      "relay": null,
+      "starts": null,
+      "merges": [],
+      "commits": [],
+      "signals": [],
+      "milestones": [
+        {
+          "id": "M1",
+          "label": "从 `data-actual-stations` 复现，分清单段实乘站名、票面印字和 `W6-S4`（原 E1）连络票覆盖快照。",
+          "path": "docs/dispatch/phase-3.5/round-2/remaining-work.md#w6-s5-单段票详情先显示站名",
+          "hashes": [],
+          "recorded": false
+        },
+        {
+          "id": "M2",
+          "label": "单段优先使用既有 `stationLabel` 显示可读站名；无可读名时给三语说明，原站 ID 置于可键盘展开的核对区，禁止编名。保持原票面、导出、海报和存储语义不变。",
+          "path": "docs/dispatch/phase-3.5/round-2/remaining-work.md#w6-s5-单段票详情先显示站名",
+          "hashes": [],
+          "recorded": false
+        },
+        {
+          "id": "M3",
+          "label": "单段默认无可见 `sk:station`，展开后精确显示两个原 ID。测缺名、原乘车已删、市内制度起讫不同、历史票及 `W6-S4` 两段连络票；导出前后核对站名、水印和缺值。",
+          "path": "docs/dispatch/phase-3.5/round-2/remaining-work.md#w6-s5-单段票详情先显示站名",
+          "hashes": [],
+          "recorded": false
+        }
+      ],
+      "shortstat": {
+        "files": 0,
+        "insertions": 0,
+        "deletions": 0
+      },
+      "touched": [],
+      "packages": [],
+      "owned": [
+        "报告及 `apps/web/src/features/tickets-museum/{TicketMuseum.tsx,face-messages.ts,museum.module.css}`、`apps/web/tests/tickets-museum/ticket-museum.test.tsx`、`apps/web/tests/e2e/p35v2-tickets.spec.ts`。"
+      ],
+      "phase0Details": [],
+      "readOnly": [],
+      "decisions": [
+        {
+          "text": "已按 Wave 6 规范重命名并建树放行",
+          "path": "docs/status/project-status.json"
+        },
+        {
+          "text": "立即开 Gemini 4 Neon 窗口，改为站名并保护 W6-S4 快照",
+          "path": "docs/dispatch/phase-3.5/round-2/remaining-work.md#w6-s5-单段票详情先显示站名"
+        }
+      ],
+      "evidence": [],
+      "links": [
+        {
+          "path": "docs/dispatch/phase-3.5/round-2/remaining-work.md#w6-s5-单段票详情先显示站名",
+          "label": "派单书"
+        },
+        {
+          "path": "docs/dispatch/phase-3.5/round-2/remaining-prompts.md",
+          "label": "启动词"
+        },
+        {
+          "path": "docs/dispatch/phase-3.5/README.md",
+          "label": "阶段调度归档"
+        },
+        {
+          "path": "docs/dispatch/phase-3.5/round-2/README.md",
+          "label": "第二轮调度与批复"
+        }
+      ],
+      "dispatch": {
+        "role": "W6-S5",
+        "executor": "Gemini 4 Neon",
+        "summary": "已按 Wave 6 规范重命名并建树放行",
+        "next": "立即开 Gemini 4 Neon 窗口，改为站名并保护 W6-S4 快照"
+      }
+    },
+    {
+      "id": "P3.5-W6-S6",
+      "phase": "P3.5-R2",
+      "lane": "parallel-6",
+      "wave": "W6",
+      "state": "not_opened",
+      "title": "车辆筛选范围说明（原 E11）",
+      "branch": "feat/p35-w6-s6-vehicle-filter",
+      "base": null,
+      "declaredBase": null,
+      "worktree": "E:/Workteree/SENKIRO/p35-w6-s6-vehicle-filter",
+      "crew": [],
+      "nextCrew": "Gemini",
+      "relay": null,
+      "starts": null,
+      "merges": [],
+      "commits": [],
+      "signals": [],
+      "milestones": [
+        {
+          "id": "M1",
+          "label": "查 `serviceFilterLabel`、服务候选来源及旧文案断言，核实当前可用服务范围。",
+          "path": "docs/dispatch/phase-3.5/round-2/remaining-work.md#w6-s6-车辆筛选范围说明",
+          "hashes": [],
+          "recorded": false
+        },
+        {
+          "id": "M2",
+          "label": "用三语短标签和可访问提示说明现有服务筛选仅覆盖关西机场线（若实际数据范围已变则按实际结果描述，不写死错误结论），不改变车型候选逻辑或确认写入。",
+          "path": "docs/dispatch/phase-3.5/round-2/remaining-work.md#w6-s6-车辆筛选范围说明",
+          "hashes": [],
+          "recorded": false
+        },
+        {
+          "id": "M3",
+          "label": "空行程与非机场线行程均不暗示已选乘车；切换及清除筛选，检查结果、键盘可达和手机换行；保留 `W6-S3`（原 E7）空选、无关 JR 排除和原许可展示。",
+          "path": "docs/dispatch/phase-3.5/round-2/remaining-work.md#w6-s6-车辆筛选范围说明",
+          "hashes": [],
+          "recorded": false
+        }
+      ],
+      "shortstat": {
+        "files": 0,
+        "insertions": 0,
+        "deletions": 0
+      },
+      "touched": [],
+      "packages": [],
+      "owned": [
+        "报告及 `apps/web/src/features/vehicles/{VehicleGallery.tsx,vehicles-messages.ts}`、`apps/web/tests/mvpr-vehicles/vehicles-mvpr.test.tsx`、`apps/web/tests/e2e/p35v2-vehicles.spec.ts`。"
+      ],
+      "phase0Details": [],
+      "readOnly": [],
+      "decisions": [
+        {
+          "text": "已按 Wave 6 规范重命名并建树放行",
+          "path": "docs/status/project-status.json"
+        },
+        {
+          "text": "立即开 Gemini 4 Neon 窗口，补三语筛选范围说明",
+          "path": "docs/dispatch/phase-3.5/round-2/remaining-work.md#w6-s6-车辆筛选范围说明"
+        }
+      ],
+      "evidence": [],
+      "links": [
+        {
+          "path": "docs/dispatch/phase-3.5/round-2/remaining-work.md#w6-s6-车辆筛选范围说明",
+          "label": "派单书"
+        },
+        {
+          "path": "docs/dispatch/phase-3.5/round-2/remaining-prompts.md",
+          "label": "启动词"
+        },
+        {
+          "path": "docs/dispatch/phase-3.5/README.md",
+          "label": "阶段调度归档"
+        },
+        {
+          "path": "docs/dispatch/phase-3.5/round-2/README.md",
+          "label": "第二轮调度与批复"
+        }
+      ],
+      "dispatch": {
+        "role": "W6-S6",
+        "executor": "Gemini 4 Neon",
+        "summary": "已按 Wave 6 规范重命名并建树放行",
+        "next": "立即开 Gemini 4 Neon 窗口，补三语筛选范围说明"
+      }
+    },
+    {
+      "id": "P3.5-W6-S7",
+      "phase": "P3.5-R2",
+      "lane": "parallel-7",
+      "wave": "W6",
+      "state": "not_opened",
+      "title": "英日文控件与服务名（原 E8）",
+      "branch": "feat/p35-w6-s7-locale-fit",
+      "base": null,
+      "declaredBase": null,
+      "worktree": "E:/Workteree/SENKIRO/p35-w6-s7-locale-fit",
+      "crew": [],
+      "nextCrew": "Gemini",
+      "relay": null,
+      "starts": null,
+      "merges": [],
+      "commits": [],
+      "signals": [],
+      "milestones": [
+        {
+          "id": "M1",
+          "label": "复拍英文 `By line` 箭头、英日文经由站占位、`Display settings` 折行，追溯 Route 的“特急”及站名分别来自 UI、服务记录还是原名回退。",
+          "path": "docs/dispatch/phase-3.5/round-2/remaining-work.md#w6-s7-英日文控件与服务名",
+          "hashes": [],
+          "recorded": false
+        },
+        {
+          "id": "M2",
+          "label": "先处理选框溢出与裁切，保留完整无障碍名称、焦点和文字缩放；设置折行仅在影响使用时修；服务名若属可译 UI 先列出路径报批，数据缺译保留原名并记录来源缺口。",
+          "path": "docs/dispatch/phase-3.5/round-2/remaining-work.md#w6-s7-英日文控件与服务名",
+          "hashes": [],
+          "recorded": false
+        },
+        {
+          "id": "M3",
+          "label": "中日英在半屏和整页均能看清控件、操作下拉、输入经由站，切换语言不丢输入；补 200% 缩放与键盘检查，禁止用隐藏溢出或臆译站名掩盖问题。",
+          "path": "docs/dispatch/phase-3.5/round-2/remaining-work.md#w6-s7-英日文控件与服务名",
+          "hashes": [],
+          "recorded": false
+        }
+      ],
+      "shortstat": {
+        "files": 0,
+        "insertions": 0,
+        "deletions": 0
+      },
+      "touched": [],
+      "packages": [],
+      "owned": [
+        "报告及 `apps/web/src/features/atlas/journey/{footprint.module.css,atlas-journey.module.css,atlas-journey-messages.ts}`、`apps/web/src/features/journey/{journey.module.css,ride-entry-copy.ts}`、`apps/web/src/shell/CommandDock.module.css`、`apps/web/tests/e2e/{p35v2-footprint,p35v2-entry}.spec.ts`。"
+      ],
+      "phase0Details": [],
+      "readOnly": [],
+      "decisions": [
+        {
+          "text": "已按 Wave 6 规范重命名并建树放行",
+          "path": "docs/status/project-status.json"
+        },
+        {
+          "text": "立即开 Gemini 4 Neon 窗口，修截断并区分 UI 与地名回退",
+          "path": "docs/dispatch/phase-3.5/round-2/remaining-work.md#w6-s7-英日文控件与服务名"
+        }
+      ],
+      "evidence": [],
+      "links": [
+        {
+          "path": "docs/dispatch/phase-3.5/round-2/remaining-work.md#w6-s7-英日文控件与服务名",
+          "label": "派单书"
+        },
+        {
+          "path": "docs/dispatch/phase-3.5/round-2/remaining-prompts.md",
+          "label": "启动词"
+        },
+        {
+          "path": "docs/dispatch/phase-3.5/README.md",
+          "label": "阶段调度归档"
+        },
+        {
+          "path": "docs/dispatch/phase-3.5/round-2/README.md",
+          "label": "第二轮调度与批复"
+        }
+      ],
+      "dispatch": {
+        "role": "W6-S7",
+        "executor": "Gemini 4 Neon",
+        "summary": "已按 Wave 6 规范重命名并建树放行",
+        "next": "立即开 Gemini 4 Neon 窗口，修截断并区分 UI 与地名回退"
       }
     }
   ],
@@ -24404,7 +23899,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "hash": "242b8ec905092070a718a4983c732692b6c397ea",
       "label": "五条登记来源按行程方向切换，保留推导性质",
       "phase": "P3.5-R2",
-      "unitId": "P3.5-E3",
+      "unitId": "P3.5-W6-S1",
       "date": "2026-12-16T21:22:44+08:00",
       "workspaces": [
         "web",
@@ -24492,7 +23987,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "hash": "da81cdbe02bd8c70558c31e465bea7bce318eb43",
       "label": "关东短标避让，手机首次选站避开抽屉",
       "phase": "P3.5-R2",
-      "unitId": "P3.5-E4、E10",
+      "unitId": "P3.5-W6-S2",
       "date": "2026-12-16T21:59:01+08:00",
       "workspaces": [
         "web",
@@ -24517,7 +24012,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "hash": "b2a2a5194fb646c5f3324a7787666568cfddf5ff",
       "label": "修正 WebKit 拖动惯性导致的重选误触",
       "phase": "P3.5-R2",
-      "unitId": "P3.5-E4、E10",
+      "unitId": "P3.5-W6-S2",
       "date": "2026-12-17T12:43:14+08:00",
       "workspaces": [
         "web",
@@ -24680,7 +24175,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "hash": "d3141d09fc867fee06dbd88610f66b1210828257",
       "label": "主动选择实乘、核对直通对端，三语许可可查原文",
       "phase": "P3.5-R2",
-      "unitId": "P3.5-E7",
+      "unitId": "P3.5-W6-S3",
       "date": "2026-12-17T15:36:50+08:00",
       "workspaces": [
         "web",
@@ -24768,7 +24263,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "hash": "a0c7f00b8d458a5b3ee90d270daecc9597e89176",
       "label": "明确同票后匹配 JR 与私铁连络券，原子保存覆盖快照",
       "phase": "P3.5-R2",
-      "unitId": "P3.5-E1",
+      "unitId": "P3.5-W6-S4",
       "date": "2026-12-17T17:50:58+08:00",
       "workspaces": [
         "web",
@@ -24858,6 +24353,56 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "phase": "P3.5-R2",
       "unitId": "P3.5-R2-Coord",
       "date": "2026-12-17T21:32:31+08:00",
+      "workspaces": [
+        "web",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "abddbba7a8d02328145a0af5b9a85e95f0faad4d",
+      "label": "docs(status): refresh the workflow atlas with round two dispatches and all E items",
+      "phase": "P3.5-R2",
+      "unitId": "P3.5-R2-Coord",
+      "date": "2026-12-17T21:50:43+08:00",
+      "workspaces": [
+        "web",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "473fe0ad4423c73cf61d11467d5a63ddb1f2248c",
+      "label": "docs(phase-3.5): unify P3.5-Coord under Gemini and rename Round-2 repairs to Wave 6 (W6-S1..S7)",
+      "phase": "P3.5-R2",
+      "unitId": "P3.5-R2-Coord",
+      "date": "2026-12-17T21:58:01+08:00",
       "workspaces": [
         "web",
         "contracts",
@@ -25061,9 +24606,9 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
     }
   ],
   "kpis": {
-    "commits": 668,
+    "commits": 670,
     "merges": 79,
-    "relays": 18,
+    "relays": 19,
     "parallelMean": 3,
     "parallelPeak": 4
   }
@@ -25156,28 +24701,21 @@ $('#snapshot').textContent = data.snapshot.at.slice(0, 10) + ' / ' + short(data.
 
 function renderDispatch() {
   const rows = data.units.filter((u) => u.dispatch);
-  const waves = rows.filter((u) => /^W\d/.test(u.wave));
-  const issues = rows.filter((u) => !waves.includes(u)).flatMap((unit) =>
-    unit.dispatch.role.split('、').map((id) => ({ id, unit })));
-  const index = (id) => ({ WK: 13, GATE: 14 })[id] ?? Number(id.slice(1));
-  issues.sort((a, b) => index(a.id) - index(b.id));
-  const names = {
-    E1: '确认同票后匹配连络券', E3: '阪急五条出处随方向切换',
-    E4: '关东短站名避让站点', E7: '实乘车型确认与三语许可', E10: '选站避开抽屉，保留手动镜位',
-  };
+  const waves = rows.filter((u) => /^W[345]$/.test(u.wave));
+  const wave6 = rows.filter((u) => u.wave === 'W6');
   const button = (unit, id) => {
     const status = unit.state === 'waiting' ? '待冻结' : stateNames[unit.state];
     const detail = unit.merges.length ? unit.merges.map((m) => m.label).join(' · ') : unit.dispatch.next;
     return '<button type="button" class="dispatch-row ' + unit.state + '" data-dispatch="' + escape(id)
       + '" data-target="' + escape(unit.id) + '" title="' + escape(detail) + '"><b class="mono">' + escape(id)
-      + '</b><span>' + escape(names[id] ?? unit.title) + '</span><small>' + status + '</small></button>';
+      + '</b><span>' + escape(unit.title) + '</span><small>' + status + '</small></button>';
   };
   const recent = data.timeline.findLast((event) => event.validation?.e2e).validation;
   $('#dispatch-summary').textContent = data.snapshot.at.slice(0, 10) + ' · 最近集成复验 ' + short(recent.hash)
     + '　单测 ' + recent.unit + ' 通过　四配置 ' + recent.e2e[0] + ' 通过、' + recent.skipped + ' 按需跳过';
-  $('#dispatch-counts').textContent = 'E1–E12 已合入 ' + issues.filter(({ id, unit }) => id.startsWith('E') && unit.merges.length).length
-    + ' 项 · 含 WK 共 ' + issues.filter(({ unit }) => unit.state === 'not_opened').length + ' 单未开窗';
-  $('#dispatch-items').innerHTML = issues.map(({ id, unit }) => button(unit, id)).join('');
+  $('#dispatch-counts').textContent = 'Wave 6（收尾补修）已合入 ' + wave6.filter((u) => u.merges.length).length
+    + ' 单 · 待开窗 ' + wave6.filter((u) => !u.merges.length).length + ' 单（Gemini 4 Neon）';
+  $('#dispatch-items').innerHTML = wave6.map((u) => button(u, u.dispatch.role)).join('');
   $('#wave-summary').textContent = 'W3–W5 · ' + waves.length + ' 单已合入　查看调研、实施与验收记录';
   $('#wave-items').innerHTML = ['W3', 'W4', 'W5'].map((wave) => '<div class="dispatch-grid">'
     + waves.filter((u) => u.wave === wave).map((u) => button(u, u.dispatch.role)).join('') + '</div>').join('');
@@ -25264,7 +24802,7 @@ function blockTrains(block) {
   const units = data.units.filter((unit) => unit.phase === block.id);
   if (block.id === 'P3.5-R2') {
     // Group by dispatch wave. Within each wave the switches follow integration order.
-    const offsets = { W3: 28, W4: 215, W5: 530, E: 740, queue: 945 };
+    const offsets = { W3: 28, W4: 215, W5: 530, W6: 740 };
     return units.map((unit) => {
       const start = block.x + (offsets[unit.wave] ?? 16);
       const arrivals = units.filter((u) => u.wave === unit.wave).flatMap((u) => u.merges)
