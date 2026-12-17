@@ -1,6 +1,16 @@
 import { readFileSync } from 'node:fs';
 import { expect, type Page } from '@playwright/test';
 import { FEATURED_VEHICLE_SERIES_IDS } from '@senkiro/rolling-stock/catalog';
+import {
+  confirmRide,
+  enterRide,
+  entry,
+  journey,
+  nav,
+  openEntry,
+  pickEntry,
+  selectEntryCandidate,
+} from './exit-gate-3-cases.ts';
 import { testForSpecFile } from './windows-spec-isolation.ts';
 
 const test = testForSpecFile(import.meta.url);
@@ -135,4 +145,109 @@ test('no WebGL retains the SVG without requesting Draco @cross', async ({ page }
   await page.goto(`${gallery}&vehicle=${keihan}`);
   await expect(page.locator('[data-webgl-fallback] svg')).toBeVisible();
   expect(requests).toEqual([]);
+});
+
+test('E7 Keihan 8000 accepts a Keihan ride and excludes the JR Kyoto ride @cross @render', async ({
+  page,
+}) => {
+  await openEntry(page);
+  await enterRide(page);
+  await confirmRide(page);
+  await page.getByRole('button', { name: journey.addManualRide, exact: true }).click();
+  const form = page.locator('[data-ride-entry]');
+  await pickEntry(form, entry.board, 'sk:station:kansai:keihan-yodoyabashi');
+  await pickEntry(form, entry.alight, 'sk:station:kansai:keihan-ksj-007141');
+  await selectEntryCandidate(form, 'sk:line:kansai:keihan-main');
+  await confirmRide(page);
+
+  const vehicles = page.getByRole('link', { name: nav.vehicles, exact: true });
+  const keihanCard = page.locator(`[data-series-card="${keihan}"]`);
+  await vehicles.click();
+  await keihanCard.click();
+  const select = page.getByRole('combobox', { name: '选择一条已保存的乘车记录' });
+  await expect(select).toHaveValue('');
+  await expect(select.locator('option').filter({ hasText: /西大路.*桂川/ })).toHaveCount(0);
+  const confirm = page.getByRole('button', { name: '确认为本次实乘车型' });
+  await expect(confirm).toBeDisabled();
+  const ride = select.locator('option').filter({ hasText: /淀屋桥.*北滨/ });
+  await expect(ride).toHaveCount(1);
+  const id = await ride.getAttribute('value');
+  if (!id) {
+    throw new Error('Keihan ride has no saved ID');
+  }
+  await select.selectOption(id);
+  await confirm.click();
+  await expect(page.locator('[data-ridden-badge]')).toHaveText('已实乘');
+  await expect(confirm).toBeDisabled();
+
+  await page.getByRole('link', { name: nav.journey, exact: true }).click();
+  await vehicles.click();
+  await keihanCard.click();
+  await expect(page.locator('[data-ridden-badge]')).toHaveText('已实乘');
+  await expect(select).toHaveValue('');
+  await select.selectOption(id);
+  await page.getByRole('button', { name: '清除该次记录车型' }).click();
+  await expect(page.locator('[data-ridden-badge]')).toHaveText('未确认实乘');
+  await expect(select.locator('option').filter({ hasText: /西大路.*桂川/ })).toHaveCount(0);
+});
+
+test('E7 localizes vehicle citations and retains the original references @cross @render', async ({
+  page,
+}) => {
+  const copy = [
+    {
+      lang: 'zh-CN',
+      heading: '官方事实来源与许可',
+      title: '京阪 8000 系车辆简介（Elegant Saloon）',
+      usage: '运营方公开规格，仅引用事实，未使用标志或官方图片。',
+      terms: '使用条款',
+      original: '来源原文与署名',
+    },
+    {
+      lang: 'ja',
+      heading: '公式出典・ライセンス',
+      title: '車両紹介 8000系（エレガント・サルーン）',
+      usage: '事業者の公開仕様。事実のみを参照し、ロゴや公式画像は使用していません。',
+      terms: '利用規約',
+      original: '出典の原文とクレジット',
+    },
+    {
+      lang: 'en',
+      heading: 'Official sources & license',
+      title: 'Keihan 8000 Series vehicle guide (Elegant Saloon)',
+      usage: 'Public operator specifications. Facts only. No logos or official images are used.',
+      terms: 'Terms of use',
+      original: 'Original source and attribution',
+    },
+  ];
+  for (const { lang, heading, title, usage, terms, original } of copy) {
+    await page.goto(`${gallery}&vehicle=${keihan}&lang=${lang}`);
+    const sources = page.getByRole('region', { name: heading });
+    const sourceLink = sources.getByRole('link', { name: title, exact: true });
+    await expect(sourceLink).toHaveAttribute(
+      'href',
+      'https://www.keihan.co.jp/traffic/railfan/vehicle/8000.html',
+    );
+    const citation = sources
+      .getByRole('listitem')
+      .filter({ has: page.getByRole('link', { name: title, exact: true }) });
+    await expect(citation.getByText(usage, { exact: true })).toBeVisible();
+    await expect(citation.getByRole('link', { name: terms, exact: true })).toHaveAttribute(
+      'href',
+      'https://www.keihan.co.jp/sitepolicy/',
+    );
+    await citation.getByText(original, { exact: true }).click();
+    await expect(
+      citation.getByText('京阪電気鉄道 · 車両紹介 8000系（エレガント・サルーン）', { exact: true }),
+    ).toBeVisible();
+    await expect(
+      citation.getByText(
+        'Official operator public specifications (facts only; no logos or official images used)',
+        { exact: true },
+      ),
+    ).toBeVisible();
+    await expect(
+      sources.locator('p').filter({ hasText: /AGPL-3.0-only.*MIT \/ CC BY 4.0/ }),
+    ).toBeVisible();
+  }
 });

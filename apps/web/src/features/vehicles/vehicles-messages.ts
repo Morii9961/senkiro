@@ -21,8 +21,18 @@ export interface VehiclesStrings {
   readonly dimensionsLabel: string;
   readonly archiveLabel: string;
   readonly sourcesLabel: string;
+  readonly sourceOriginal: string;
+  readonly sourceTerms: string;
+  readonly sourceOfficialUse: string;
+  readonly sourceProceduralUse: string;
   readonly confirmSectionTitle: string;
   readonly selectRideLabel: string;
+  readonly selectRidePlaceholder: string;
+  readonly eligibleRides: string;
+  readonly uncertainRides: string;
+  readonly confirmedRides: string;
+  readonly noEligibleRides: string;
+  readonly uncertainRideHint: string;
   readonly noRidesAvailable: string;
   readonly confirmRiddenBtn: string;
   readonly clearRiddenBtn: string;
@@ -86,8 +96,18 @@ export const VEHICLES_MESSAGES: Readonly<Record<Locale, VehiclesStrings>> = {
     dimensionsLabel: '主要尺寸（mm）',
     archiveLabel: 'Lab 归档去重来源',
     sourcesLabel: '官方事实来源与许可',
+    sourceOriginal: '来源原文与署名',
+    sourceTerms: '使用条款',
+    sourceOfficialUse: '运营方公开规格，仅引用事实，未使用标志或官方图片。',
+    sourceProceduralUse: 'AGPL-3.0-only（Lab A 构建器采用 MIT / CC BY 4.0 双重许可）',
     confirmSectionTitle: '确认实乘车型',
     selectRideLabel: '选择一条已保存的乘车记录',
+    selectRidePlaceholder: '请选择乘车记录',
+    eligibleRides: '线路匹配的候选',
+    uncertainRides: '资料不足，需自行核实',
+    confirmedRides: '已确认此车型',
+    noEligibleRides: '没有可确认的记录。线路或日期不符、已有其他车型的记录不可选。',
+    uncertainRideHint: '现有资料不足。请确认你记得实际乘坐的是此车型。',
     noRidesAvailable: '暂无可关联的乘车记录，请先在 Journey 记录乘车。',
     confirmRiddenBtn: '确认为本次实乘车型',
     clearRiddenBtn: '清除该次记录车型',
@@ -157,8 +177,20 @@ export const VEHICLES_MESSAGES: Readonly<Record<Locale, VehiclesStrings>> = {
     dimensionsLabel: '主要寸法（mm）',
     archiveLabel: 'Lab アーカイブ統合元',
     sourcesLabel: '公式出典・ライセンス',
+    sourceOriginal: '出典の原文とクレジット',
+    sourceTerms: '利用規約',
+    sourceOfficialUse: '事業者の公開仕様。事実のみを参照し、ロゴや公式画像は使用していません。',
+    sourceProceduralUse: 'AGPL-3.0-only（Lab A のビルダーは MIT / CC BY 4.0 のデュアルライセンス）',
     confirmSectionTitle: '実乗車種の確定',
     selectRideLabel: '紐づける乗車記録を選択',
+    selectRidePlaceholder: '乗車記録を選択してください',
+    eligibleRides: '路線が一致する候補',
+    uncertainRides: '資料不足・要確認',
+    confirmedRides: 'この系列を確定済み',
+    noEligibleRides:
+      '確定できる記録がありません。路線や日付が合わない記録と、別の系列が設定済みの記録は選べません。',
+    uncertainRideHint:
+      '資料だけでは判断できません。実際にこの系列に乗車したことを確認してください。',
     noRidesAvailable: '乗車記録がありません。先に Journey から乗車を保存してください。',
     confirmRiddenBtn: 'この系列を実乗車種として確定',
     clearRiddenBtn: '車種指定を解除',
@@ -229,8 +261,21 @@ export const VEHICLES_MESSAGES: Readonly<Record<Locale, VehiclesStrings>> = {
     dimensionsLabel: 'Dimensions (mm)',
     archiveLabel: 'Lab archive deduplication',
     sourcesLabel: 'Official sources & license',
+    sourceOriginal: 'Original source and attribution',
+    sourceTerms: 'Terms of use',
+    sourceOfficialUse:
+      'Public operator specifications. Facts only. No logos or official images are used.',
+    sourceProceduralUse: 'AGPL-3.0-only (Lab A builders dual-licensed MIT / CC BY 4.0)',
     confirmSectionTitle: 'Confirm ridden series',
     selectRideLabel: 'Select a saved ride',
+    selectRidePlaceholder: 'Choose a ride',
+    eligibleRides: 'Matching lines',
+    uncertainRides: 'Insufficient evidence',
+    confirmedRides: 'Confirmed for this series',
+    noEligibleRides:
+      'No eligible rides. Rides with incompatible lines or dates or a different confirmed series are unavailable.',
+    uncertainRideHint:
+      'Available records are inconclusive. Check that you actually rode this series before confirming.',
     noRidesAvailable: 'No saved rides yet. Log a ride in Journey first.',
     confirmRiddenBtn: 'Confirm as ridden series',
     clearRiddenBtn: 'Clear series from ride',

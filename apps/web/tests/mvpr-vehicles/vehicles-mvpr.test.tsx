@@ -10,7 +10,11 @@ import {
 } from '@senkiro/rolling-stock';
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { VehicleGallery, type VehicleStageProps } from '../../src/features/vehicles/index.ts';
+import {
+  VehicleDetailPanel,
+  VehicleGallery,
+  type VehicleStageProps,
+} from '../../src/features/vehicles/index.ts';
 import {
   createTestQuery,
   MemoryJourneyStoreFixture,
@@ -332,4 +336,70 @@ describe('P3.5-W1-S5 S4 Vehicle gallery preview, attribution, focus and service 
     }
     expect(document.querySelector('[data-webgl-fallback] svg')).not.toBeNull();
   });
+});
+
+describe('E7 official facts and permissions', () => {
+  it.each([
+    [
+      'zh-CN',
+      '官方事实来源与许可',
+      '京阪 8000 系车辆简介（Elegant Saloon）',
+      '运营方公开规格，仅引用事实，未使用标志或官方图片。',
+      '来源原文与署名',
+    ],
+    [
+      'ja',
+      '公式出典・ライセンス',
+      '車両紹介 8000系（エレガント・サルーン）',
+      '事業者の公開仕様。事実のみを参照し、ロゴや公式画像は使用していません。',
+      '出典の原文とクレジット',
+    ],
+    [
+      'en',
+      'Official sources & license',
+      'Keihan 8000 Series vehicle guide (Elegant Saloon)',
+      'Public operator specifications. Facts only. No logos or official images are used.',
+      'Original source and attribution',
+    ],
+  ] as const)(
+    'localizes %s and preserves the original attribution and links',
+    async (lang, heading, title, usage, original) => {
+      const series = ROLLING_STOCK_CATALOG.find(({ id }) => id === 'sk:vehicle:jp:keihan-8000');
+      const source = series?.sources.find(({ id }) => id === 'sk:source:jp:keihan-8000-official');
+      if (!series || !source?.url || !source.licenseUrl) {
+        throw new Error('Missing official source');
+      }
+      const store = new MemoryJourneyStoreFixture(kansaiTrackGraph);
+      const snapshot = await store.readJourney(createTestQuery());
+      if (!snapshot.ok) {
+        throw new Error('Failed to read journey');
+      }
+      render(
+        <VehicleDetailPanel
+          series={series}
+          snapshot={snapshot.value}
+          trackGraph={kansaiTrackGraph}
+          theme="light"
+          lang={lang}
+          stageComponent={MockStage}
+        />,
+      );
+      expect(screen.getByText(heading)).toBeVisible();
+      expect(screen.getByText(usage)).toBeVisible();
+      expect(screen.getByRole('link', { name: title })).toHaveAttribute('href', source.url);
+      const citation = screen.getByRole('link', { name: title }).closest('li');
+      if (!citation) {
+        throw new Error('Missing official citation');
+      }
+      expect(
+        within(citation)
+          .getAllByRole('link')
+          .map((link) => link.getAttribute('href')),
+      ).toContain(source.licenseUrl);
+      fireEvent.click(within(citation).getByText(original));
+      expect(within(citation).getByText(source.attributionText, { exact: true })).toBeVisible();
+      expect(within(citation).getByText(source.license, { exact: true })).toBeVisible();
+      expect(screen.getByText(/^AGPL-3.0-only/, { selector: 'p' })).toBeVisible();
+    },
+  );
 });
