@@ -4,6 +4,10 @@ import { expect, type Page } from '@playwright/test';
 import { TICKET_FACE_STYLE_IDS } from '@senkiro/contracts';
 import type { JourneyBackup } from '@senkiro/local-db';
 import {
+  CONNECTION_MESSAGES,
+  MUSEUM_MESSAGES,
+} from '../../src/features/tickets-museum/museum-messages.ts';
+import {
   backupFile,
   confirmRide,
   downloadFile,
@@ -298,6 +302,144 @@ test('a ride entered through the station-first form can carry the connection-tic
     await expect(card).toHaveCount(1);
     await expect(card).toHaveAttribute('data-face-style', 'renraku-jr-private');
   });
+  expect(errors).toEqual([]);
+});
+
+test('confirmed JR and Kintetsu rides auto-match one connection ticket @cross @render', async ({
+  page,
+}, info) => {
+  const errors = watchErrors(page);
+  const form = await openEntry(page);
+  await pickEntry(form, entry.board, 'sk:station:kansai:jr-west-ksj-007434');
+  await pickEntry(form, entry.alight, 'sk:station:kansai:kintetsu-ksj-007470');
+  await selectEntryCandidate(
+    form,
+    'sk:line:kansai:jr-west-loop',
+    'sk:line:kansai:kintetsu-minamiosaka',
+  );
+  await expect(form.locator('[data-ride-entry-leg]')).toHaveCount(2);
+  await confirmRide(page);
+  await page.getByRole('link', { name: nav.museum, exact: true }).click();
+  await page.getByRole('button', { name: museum.navCollect, exact: true }).click();
+  const collect = page.locator('[data-museum-collect]');
+  await expect(collect.locator('select').first().locator('option')).toHaveCount(2);
+  await expect(collect.locator('[data-connection-preview]')).toHaveCount(0);
+  await collect.locator('[data-connection-mode]').click();
+
+  const copy = CONNECTION_MESSAGES['zh-CN'];
+  const select = collect.locator('[data-connection-select]');
+  const picked = collect.locator('[data-connection-selected]');
+  const preview = collect.locator('[data-connection-preview]');
+  const confirm = collect.locator('[data-connection-confirm]');
+  await expect(confirm).toBeDisabled();
+  await expect(select.locator('option')).toHaveCount(3);
+  for (const station of ['河堀口', '寺田町']) {
+    const option = select.locator('option').filter({ hasText: station });
+    await expect(option).toHaveCount(1);
+    const id = await option.getAttribute('value');
+    expect(id).toBeTruthy();
+    await select.selectOption(id ?? '');
+    await collect.getByRole('button', { name: copy.add, exact: true }).click();
+  }
+  await expect(preview).toHaveCount(0);
+  await confirm.click();
+  await expect(collect.getByRole('alert')).toHaveText(copy.unavailable);
+  await expect(preview).toHaveCount(0);
+  await picked.first().getByRole('button', { name: copy.down, exact: true }).click();
+  await expect(picked.first()).toContainText('寺田町');
+  await confirm.click();
+  await expect(preview).toHaveAttribute('data-style-reason', 'jr-private-connection');
+  await expect(preview).toHaveAttribute('data-face-style', 'renraku-jr-private');
+  await expect(preview.locator('svg')).toContainText('連 絡 乗 車 券');
+  await expect(preview.locator('svg')).toContainText(watermark);
+  await expect(preview.locator('svg')).not.toContainText('JR線');
+  await expect(preview.locator('svg')).not.toContainText('発売当日限り');
+  await picked.first().getByRole('button', { name: copy.down, exact: true }).click();
+  await expect(preview).toHaveCount(0);
+  await picked.first().getByRole('button', { name: copy.down, exact: true }).click();
+  await confirm.click();
+  await expect(preview).toHaveAttribute('data-style-reason', 'jr-private-connection');
+
+  const captures = process.env.SENKIRO_E1_SHOTS;
+  if (captures && info.project.name === 'chromium') {
+    await mkdir(captures, { recursive: true });
+    await preview.scrollIntoViewIfNeeded();
+    await page.screenshot({
+      path: resolve(captures, 'confirm-zh-CN-1440-light.png'),
+      animations: 'disabled',
+    });
+    await page.setViewportSize({ width: 390, height: 844 });
+    await preview.scrollIntoViewIfNeeded();
+    await page.screenshot({
+      path: resolve(captures, 'confirm-zh-CN-390-light.png'),
+      animations: 'disabled',
+    });
+    await page.setViewportSize({ width: 1440, height: 900 });
+  }
+
+  await collect.locator('[data-connection-save]').click();
+  const detail = page.locator('[data-museum-detail]');
+  await expect(detail.locator('[data-detail-style="renraku-jr-private"]')).toBeVisible();
+  const coverage = detail.locator('[data-covered-ride]');
+  await expect(coverage).toHaveCount(2);
+  await expect(detail.locator('[data-face-field="conditions"]')).toHaveCount(0);
+  await expect(coverage.first()).toContainText('寺田町');
+  await expect(coverage.last()).toContainText('河堀口');
+  await expect(detail.getByTestId('detail-specimen').locator('svg')).toContainText(watermark);
+
+  const card = page.locator('[data-ticket-card]');
+  await checkTicketAlbum(page, async () => {
+    await expect(card).toHaveCount(1);
+    await expect(card).toHaveAttribute('data-face-style', 'renraku-jr-private');
+  });
+  await card.getByRole('button', { name: museum.openDetail, exact: true }).click();
+  await expect(coverage).toHaveCount(2);
+  const svg = (
+    await downloadFile(
+      page,
+      () => page.getByRole('button', { name: museum.exportSvg, exact: true }).click(),
+      info.outputPath('confirmed-connection.svg'),
+    )
+  ).toString('utf8');
+  expect(svg).toContain('連絡会社線');
+  expect(svg).toContain(watermark);
+  expect(svg).not.toMatch(/<image\b|qr|barcode|magnetic|JR線|発売当日限り|[¥￥][0-9]/i);
+  const png = await downloadFile(
+    page,
+    () => page.getByRole('button', { name: museum.exportPng, exact: true }).click(),
+    info.outputPath('confirmed-connection.png'),
+  );
+  expect(pngSize(png)).toEqual({ width: 1720, height: 1006 });
+
+  if (captures && info.project.name === 'chromium') {
+    for (const lang of ['zh-CN', 'ja', 'en'] as const) {
+      const url = new URL(page.url());
+      url.searchParams.set('lang', lang);
+      url.searchParams.set('theme', lang === 'ja' ? 'dark' : 'light');
+      await page.goto(url.toString());
+      await card
+        .getByRole('button', { name: MUSEUM_MESSAGES[lang].openDetail, exact: true })
+        .click();
+      await expect(
+        detail.getByText(CONNECTION_MESSAGES[lang].savedCoverage, { exact: true }),
+      ).toBeVisible();
+      await expect(coverage).toHaveCount(2);
+      for (const viewport of [
+        { width: 1440, height: 900 },
+        { width: 390, height: 844 },
+      ]) {
+        await page.setViewportSize(viewport);
+        await detail.locator('[data-connection-coverage]').scrollIntoViewIfNeeded();
+        await page.screenshot({
+          path: resolve(
+            captures,
+            `saved-${lang}-${viewport.width}-${url.searchParams.get('theme')}.png`,
+          ),
+          animations: 'disabled',
+        });
+      }
+    }
+  }
   expect(errors).toEqual([]);
 });
 
