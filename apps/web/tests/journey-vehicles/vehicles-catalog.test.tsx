@@ -6,6 +6,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { ROLLING_STOCK_CATALOG } from '../../../../packages/rolling-stock/src/catalog-entry.ts';
 import { listLineOrderedSegments } from '../../src/features/journey/index.ts';
 import {
+  type VehicleCatalogItem,
   VehicleDetailPanel,
   VehicleGallery,
   type VehicleStageProps,
@@ -334,48 +335,48 @@ describe('E7 vehicle detail ride confirmation', () => {
     expect(assign).toHaveBeenCalledExactlyOnceWith(matched.ride.id, KEIHAN);
   });
 
-  it('offers incomplete and through-service evidence for manual review and excludes dates before service', async () => {
+  it('requires an assigned line at a known through boundary and preserves review when coverage is incomplete', async () => {
     const missing = keihanRide('sk:ride:kansai:e7-missing', {
       lineId: null,
       segmentIds: [],
     });
     const tooEarly = keihanRide('sk:ride:kansai:e7-too-early', { travelDate: '1989-09-26' });
     const firstDay = keihanRide('sk:ride:kansai:e7-first-day', { travelDate: '1989-09-27' });
-    const subway = 'sk:line:kansai:kyoto-subway-tozai';
-    const segment = kansaiTrackGraph.segments.find(({ railLineIds }) =>
-      railLineIds.includes(subway),
-    );
-    if (!segment) {
-      throw new Error('Missing Kyoto Subway Tozai data');
+    function rideOn(line: SkId<'line'>, id: SkId<'ride'>) {
+      const segment = kansaiTrackGraph.segments.find(({ railLineIds }) =>
+        railLineIds.includes(line),
+      );
+      if (!segment) {
+        throw new Error(`Missing track data for ${line}`);
+      }
+      return createRide(id, line, segment.fromStationId, segment.toStationId);
     }
-    const through = createRide(
-      'sk:ride:kansai:e7-through-network',
-      subway,
-      segment.fromStationId,
-      segment.toStationId,
-    );
+    const unrelatedThrough = rideOn('sk:line:kansai:kyoto-subway-tozai', 'sk:ride:kansai:e7-tozai');
+    const possibleThrough = rideOn('sk:line:kansai:hanshin-namba', 'sk:ride:kansai:e7-hanshin');
     const store = new MemoryJourneyStoreFixture(kansaiTrackGraph, [
       missing,
       tooEarly,
       firstDay,
-      through,
+      unrelatedThrough,
+      possibleThrough,
     ]);
     const snapshot = await store.readJourney(createTestQuery());
     if (!snapshot.ok) {
       throw new Error('Failed to read journey');
     }
     const assign = vi.fn();
-    render(
+    const panel = (series: VehicleCatalogItem) => (
       <VehicleDetailPanel
-        series={catalogSeries(KEIHAN)}
+        series={series}
         snapshot={snapshot.value}
         trackGraph={kansaiTrackGraph}
         theme="light"
         lang="zh-CN"
         stageComponent={MockStage}
         onAssignVehicle={assign}
-      />,
+      />
     );
+    const { rerender } = render(panel(catalogSeries(KEIHAN)));
     const select = screen.getByLabelText('选择一条已保存的乘车记录');
     const confirm = screen.getByRole('button', { name: '确认为本次实乘车型' });
     const values = (label: string) =>
@@ -384,13 +385,26 @@ describe('E7 vehicle detail ride confirmation', () => {
         ({ value }) => value,
       );
     expect(values('线路匹配的候选')).toEqual([firstDay.ride.id]);
-    expect(values('资料不足，需自行核实')).toEqual([missing.ride.id, through.ride.id]);
+    expect(values('资料不足，需自行核实')).toEqual([missing.ride.id]);
     expect(select).toHaveValue('');
     expect(confirm).toBeDisabled();
-    fireEvent.change(select, { target: { value: through.ride.id } });
+
+    const kintetsu = 'sk:vehicle:jp:kintetsu-80000';
+    rerender(panel(catalogSeries(kintetsu)));
+    const currentSelect = screen.getByLabelText('选择一条已保存的乘车记录');
+    const currentConfirm = screen.getByRole('button', { name: '确认为本次实乘车型' });
+    expect(screen.queryByRole('group', { name: '线路匹配的候选' })).not.toBeInTheDocument();
+    expect(values('资料不足，需自行核实')).toEqual([possibleThrough.ride.id, missing.ride.id]);
+    expect(currentSelect).toHaveValue('');
+    expect(currentConfirm).toBeDisabled();
+    fireEvent.change(currentSelect, { target: { value: possibleThrough.ride.id } });
     expect(screen.getByText('现有资料不足。请确认你记得实际乘坐的是此车型。')).toBeVisible();
-    fireEvent.click(confirm);
-    expect(assign).toHaveBeenCalledExactlyOnceWith(through.ride.id, KEIHAN);
+    fireEvent.click(currentConfirm);
+    expect(assign).toHaveBeenCalledExactlyOnceWith(possibleThrough.ride.id, kintetsu);
+
+    rerender(panel({ ...catalogSeries(KEIHAN), assignedLineIds: [] }));
+    expect(values('资料不足，需自行核实')).toContain(unrelatedThrough.ride.id);
+    expect(screen.getByLabelText('选择一条已保存的乘车记录')).toHaveValue('');
   });
 
   it('keeps historical confirmations clearable from their own series and respects an undo', async () => {

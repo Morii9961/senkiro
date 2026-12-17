@@ -81,18 +81,27 @@ function rideEligibility(
       continue;
     }
 
-    // The network connection documents through trains, without identifying the series on this ride.
-    const couldRunThrough = kansaiThroughServices.some(
-      (through) =>
-        through.operatorIds.includes(series.operatorId) &&
-        through.operatorIds.includes(section.operatorId) &&
-        inDateRange(travelDate, through.validFrom, through.validTo) &&
-        section.railLineIds.some(
-          (id) => id === through.fromRailLineId || id === through.toRailLineId,
-        ),
-    );
-    if (section.operatorId !== series.operatorId && !couldRunThrough) {
-      return 'excluded';
+    if (section.operatorId !== series.operatorId) {
+      // The two lines may carry through trains. This does not establish which series ran.
+      const couldRunThrough = kansaiThroughServices.some((through) => {
+        if (
+          !through.operatorIds.includes(series.operatorId) ||
+          !through.operatorIds.includes(section.operatorId) ||
+          !inDateRange(travelDate, through.validFrom, through.validTo)
+        ) {
+          return false;
+        }
+        const matchesOtherSide = (riddenLine: SkId<'line'>, otherLine: SkId<'line'>) =>
+          section.railLineIds.includes(riddenLine) &&
+          (series.assignedLineIds.length === 0 || series.assignedLineIds.includes(otherLine));
+        return (
+          matchesOtherSide(through.fromRailLineId, through.toRailLineId) ||
+          matchesOtherSide(through.toRailLineId, through.fromRailLineId)
+        );
+      });
+      if (!couldRunThrough) {
+        return 'excluded';
+      }
     }
     hasUncertainSection = true;
   }
