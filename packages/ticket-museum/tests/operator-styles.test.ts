@@ -206,6 +206,37 @@ describe('P3.5-W4-S6 operator face styles · rendering', () => {
     expect(svgB).not.toContain('>JR線<');
   });
 
+  it('renders confirmed coverage with a neutral company label while leaving legacy C13 unchanged', () => {
+    const c = candidate(170);
+    const kind = 'jr-fare';
+    const face = buildMuseumTicketFace({
+      kind,
+      candidate: c,
+      styleId: 'renraku-jr-private',
+      soleProductForRide: false,
+    });
+    const ticket = buildCommemorativeTicketFromCandidate({
+      ticketId: 'sk:ticket:kansai:confirmed-coverage',
+      templateId: 'showa-b-ticket',
+      candidate: c,
+      productKind: kind,
+      face,
+    });
+    const legacy = renderTicketFaceSvg(ticket, face, { locale: 'ja' }).svg;
+    const neutral = renderTicketFaceSvg(ticket, face, {
+      locale: 'ja',
+      confirmedConnection: true,
+    }).svg;
+    expect(legacy).toContain('>JR線<');
+    expect(legacy).toContain('発売当日限り有効');
+    expect(neutral).not.toContain('発売当日限り有効');
+    expect(neutral).toContain('連絡会社線');
+    expect(neutral).toContain(COMMEMORATIVE_WATERMARK);
+    expect(neutral).not.toContain('>JR線<');
+    expect(face.issuerLabel).toMatchObject({ value: null, status: 'missing', sourceRef: null });
+    expect(face.amountYen).toMatchObject({ value: null, status: 'missing', sourceRef: null });
+  });
+
   it('formats Japanese era dates as printed on C13', () => {
     expect(japaneseEraDate('1989-01-08')).toBe('平成元年1月8日');
     expect(japaneseEraDate('2019-04-30')).toBe('平成31年4月30日');

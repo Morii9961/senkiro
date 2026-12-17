@@ -457,13 +457,14 @@ export function buildFaceSvgInner(
   face: MuseumTicketFace,
   locale: Locale,
   uid: string,
+  confirmedConnection = false,
 ): {
   readonly spec: { readonly width: number; readonly height: number };
   readonly defs: string;
   readonly body: string;
 } {
   if (face.styleId !== undefined) {
-    return buildStyledFaceSvgInner(ticket, face, face.styleId, uid);
+    return buildStyledFaceSvgInner(ticket, face, face.styleId, uid, confirmedConnection);
   }
   const p = paletteFor(face.kind);
   const { width: w, height: h } = FACE_CANVAS;
@@ -497,9 +498,9 @@ export function renderTicketFaceSvg(
 ): RenderedSvgArtifact {
   const ticket = validateCommemorativeTicketStrict(rawTicket);
   const face = validateMuseumTicketFace(rawFace);
-  const { locale } = validateRenderOptions(rawOptions);
+  const { locale, confirmedConnection } = validateRenderOptions(rawOptions);
   const uid = `f-${face.kind}-${ticket.id.replace(/[^a-z0-9]/gi, '-')}`;
-  const inner = buildFaceSvgInner(ticket, face, locale, uid);
+  const inner = buildFaceSvgInner(ticket, face, locale, uid, confirmedConnection);
   const title =
     face.styleId === undefined
       ? FARE_PRODUCT_SPECS[face.kind].uiName[locale]

@@ -87,6 +87,7 @@ export function WebJourneyViews() {
         {view === 'museum' ? (
           <TicketMuseum
             access={session.access}
+            connectionAccess={session.access}
             journeyQuery={session.query}
             lang={lang}
             theme={theme}

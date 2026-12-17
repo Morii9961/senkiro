@@ -1,3 +1,10 @@
+.coveredRides {
+  display: grid;
+  gap: 0.5rem;
+  padding-inline-start: 1.4rem;
+  overflow-wrap: anywhere;
+}
+
 .museum {
   display: grid;
   gap: var(--sk-space-4);
