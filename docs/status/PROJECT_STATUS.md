@@ -1,17 +1,17 @@
 # SENKIRO 项目状态
 
-**交接入口**　[可复制启动词](../dispatch/phase-3.5/round-2/remaining-prompts.md) · [剩余工作、写区和验收](../dispatch/phase-3.5/round-2/remaining-work.md) · [离线 dashboard](dashboard.html)
+**交接入口**　[Wave 6 三单启动词（Gemini 4 Neon）](../dispatch/phase-3.5/round-2/remaining-prompts.md) · [Wave 6 派单、写区和验收](../dispatch/phase-3.5/round-2/remaining-work.md) · [离线 dashboard](dashboard.html)
 
-本次仅备单，未开窗。建议先交 E6 票夹站名、E11 车辆筛选和 E8 英日文控件。E5、E12 先取证，E9 先审设计。E2 与额外的 WebKit 图库风险分时诊断。候选冻结后再启动三轮验收。下表 15 单只统计原计划。
+**2026-12-17 统一总控接管（Gemini 4 Neon）**：原 W5-S4 复核留下的 `E1–E12` 编号已统一重命名为 **Wave 6（`P3.5-W6-S1` ～ `P3.5-W6-S7`）**。`W6-S1`～`W6-S4`（原 E3、E4/E10、E7、E1）均已合入；当前立即并行开窗 **`W6-S5`（站名）、`W6-S6`（车辆筛选）、`W6-S7`（英日文控件）** 三单交 **Gemini 4 Neon** 收尾。其余 `E5 / E12 / E9 / E2 / WK` 延期归档，独立三轮终验并入双线汇合后的 **SENKIRO 3D v2 终验（`P3.5-3D-V2-W4`）**。下表 15 单统计原计划（W3–W5），后接 Wave 6 七单。
 
-快照 2026-12-17T21:30:35+08:00 · 协议 1.1 · 项目 ID `senkiro.main` · 总控 P3.5-Coord · [第二轮总控交接](../dispatch/phase-3.5/round-2/COORD-HANDOFF.md) · [署名更正与新旧 SHA](../dispatch/mvp-revision/commit-attribution.md)
+快照 2026-12-17T22:05:00+08:00 · 协议 1.1 · 项目 ID `senkiro.main` · 统一总控 P3.5-Coord（Gemini 4 Neon） · [第二轮总控交接](../dispatch/phase-3.5/round-2/COORD-HANDOFF.md) · [署名更正与新旧 SHA](../dispatch/mvp-revision/commit-attribution.md)
 
-**Phase 3.5 第二轮原定 15 单均已合入集成线，尚未发布到 `main`。** E3、E4、E10、[E7 实乘车型](../dispatch/reports/p35v2-vehicle-confirm.md)及 [E1 连络纪念票](../dispatch/reports/p35v2-connection-ticket.md)均已合入。路线基准首跑超时，全新缓存复验 1,283 项单测通过。四配置全量 325 过、2 项按需截图跳过，耗时 52.6 分钟。 原三轮仅覆盖 [W5-S4 基线](../dispatch/reports/p35v2-exit.md)。参见[9 条原话与原图](../dispatch/mvp-revision/original-round-2.md)、[总控裁定](../dispatch/phase-3.5/round-2/w5-s4-exit.md#总控复核与裁定2026-12-16)和[后续验收](../dispatch/phase-3.5/round-2/e1-e7-followup.md)。
+**Phase 3.5 第二轮原定 15 单（W3–W5）及 Wave 6 前四单（`W6-S1`～`W6-S4`）均已合入集成线，尚未发布到 `main`。** 最新集成复验 1,283 项单测通过，四配置全量 325 过、2 项按需截图跳过，耗时 52.6 分钟。参见[9 条原话与原图](../dispatch/mvp-revision/original-round-2.md)、[总控裁定](../dispatch/phase-3.5/round-2/w5-s4-exit.md#总控复核与裁定2026-12-16)和[W6-S3/S4 验收](../dispatch/phase-3.5/round-2/e1-e7-followup.md)。
 
 **第一轮 19 个单元于 2026-12-09 发布到 `main@a489c20`。** 包括原定 9 单（Exit Gate 3.5）、F1–F3、Exhibition Timetable UI 重构和 R1–R6。参见[第一轮派单与验收记录](../dispatch/phase-3.5/README.md)、[署名规则](../dispatch/HANDOFF_PROTOCOL.md)和[历史提交对照表](../dispatch/mvp-revision/commit-sha-map.csv)。
 
 <!-- R2-BOARD:BEGIN（由 project-status.json 生成，勿手改） -->
-**第二轮会话状态**（更新于 2026-12-17 21:30）：共 15 单 · 已合入 15
+**第二轮会话状态**（更新于 2026-12-17 22:05）：共 15 单 · 已合入 15
 
 | 单号 / 会话 | 内容 | 执行模型 | 状态 | 最近一次回执 | 下一步 |
 | --- | --- | --- | --- | --- | --- |
@@ -30,19 +30,13 @@
 | [P3.5-W5-S2](../dispatch/phase-3.5/round-2/w5-s2-e2e-unify.md) | E2E 统一与稳定性 | Codex Sol | **已合入** | 5cf5e37 合入（f869acb），两轮及集成复验各 296 过、2 按需跳过 | W5-S4 已完成独立三轮 |
 | [P3.5-W5-S3](../dispatch/phase-3.5/round-2/w5-s3-footprint-panes.md) | 足迹接入半屏 / 全屏 | Claude Opus 5.5（W4-S1 原窗口） | **已合入** | a246be9 合入（cee6b14）；全量 199 过 | 按钮位移已随 W5-S4 修正 |
 | [P3.5-W5-S4](../dispatch/phase-3.5/round-2/w5-s4-exit.md) | 原话复核与发布前验收 | Claude Opus 5.5 | **已合入** | b03b9d5 合入（2860249），三轮及集成复验各 302 过、2 按需跳过 | 见余项派单，冻结候选后重验三轮 |
-| [E6](../dispatch/phase-3.5/round-2/remaining-work.md#e6-单段票详情先显示站名) | 单段票详情先显示站名 | 待分配 | **未开窗** | 单段实乘站仍直列原始 ID | 改为站名，展开核对 ID，保护 E1 快照 |
-| [E11](../dispatch/phase-3.5/round-2/remaining-work.md#e11-车辆筛选范围说明) | 车辆筛选范围说明 | 待分配 | **未开窗** | 候选筛选标签易误读为当前乘车 | 三语说明服务范围，不更改筛选行为 |
-| [E8](../dispatch/phase-3.5/round-2/remaining-work.md#e8-英日文控件与服务名) | 英日文控件与服务名 | 待分配 | **未开窗** | 英文足迹、经由站和设置布局待复核 | 先修截断，区分界面文案与地名回退 |
-| [E5](../dispatch/phase-3.5/round-2/remaining-work.md#e5-站号证据与界面一致性) | 站号证据与界面一致性 | 待分配 | **未开窗** | 淀屋桥 M17 不能外推到其他站 | 只读逐站核对，分开报告数据缺口和显示错误 |
-| [E12](../dispatch/phase-3.5/round-2/remaining-work.md#e12-半屏录入滚动遮挡) | 半屏录入滚动遮挡 | 待分配 | **未开窗** | 仅脚本定位后疑似遮挡 | 真实输入复现后才申请最小修复 |
-| [E9](../dispatch/phase-3.5/round-2/remaining-work.md#e9-半屏右图联动) | 半屏右图联动 | 待分配 | **未开窗** | Route 和录入未画所选路径，足迹双图待判断 | 先交状态表和接线方案，等总控裁定 |
-| [E2](../dispatch/phase-3.5/round-2/remaining-work.md#e2-路线基准间歇超时) | 路线基准间歇超时 | 待分配 | **未开窗** | 两次集成首跑越过 5 秒，复验通过 | 独占机器取证，保留所有性能预算 |
-| [WK](../dispatch/phase-3.5/round-2/remaining-work.md#wk-webkit-图库偶发超时) | WebKit 图库偶发超时 | 待分配 | **未开窗** | 第六款精模已显示，点击远景时超时 | 与 E2 分时取证，区分操作等待和 GPU 故障 |
-| [GATE](../dispatch/phase-3.5/round-2/remaining-work.md#gate-最终候选三轮验收) | 最终候选三轮验收 | 待分配 | **等待中** | 旧三轮只覆盖 d14bf7a | 范围确认、代码冻结后独占机器执行 |
-| [E3](../dispatch/reports/p35v2-route-sources.md) | Route 出处 | Codex Sol | **已合入** | 58d65ba 合入（242b8ec），305 过、2 按需跳过，耗时 29.9 分钟 | 无，未测外部站点连通性 |
-| [E4、E10](../dispatch/reports/p35v2-atlas-legibility.md) | 关东标签与手机抽屉 | Claude Opus 5.5 → Codex Sol | **已合入** | a7b6abe 合入 da81cdb，82b4f0f 补修合入 b2a2a51，四配置 313 过、2 按需跳过 | 发布前随最终候选重验，真机和人工签收尚未覆盖 |
-| [E1](../dispatch/reports/p35v2-connection-ticket.md) | 跨段连络纪念票 | Codex Sol | **已合入** | 82d0249 合入 a0c7f00，单测复验 1,283 过，四配置 325 过、2 按需跳过 | 保留覆盖日志，WebKit 内存回退未测跨刷新 |
-| [E7](../dispatch/reports/p35v2-vehicle-confirm.md) | 实乘车型与许可说明 | Codex Sol | **已合入** | 4b4e478 合入 d3141d0，复验 321 过、2 按需跳过 | 发布前关注路线基准和 WebKit 图库偶发超时 |
+| [P3.5-W6-S1](../dispatch/phase-3.5/round-2/w5-s4-exit.md) | Route 方案出处溯源（原 E3） | Codex Sol | **已合入** | 58d65ba 合入（242b8ec），305 过、2 按需跳过，耗时 29.9 分钟 | 无，未测外部站点连通性 |
+| [P3.5-W6-S2](../dispatch/phase-3.5/round-2/w5-s4-exit.md) | 关东标签避让与手机抽屉（原 E4、E10） | Claude Opus 5.5 → Codex Sol | **已合入** | a7b6abe 合入 da81cdb，82b4f0f 补修合入 b2a2a51，四配置 313 过、2 按需跳过 | 无，发布前随双线终验复核 |
+| [P3.5-W6-S3](../dispatch/phase-3.5/round-2/e1-e7-followup.md) | 实乘车型确认与三语许可（原 E7） | Codex Sol | **已合入** | 4b4e478 合入 d3141d0，复验 321 过、2 按需跳过 | 无，最终门控统一观察 |
+| [P3.5-W6-S4](../dispatch/phase-3.5/round-2/e1-e7-followup.md) | 跨段连络纪念票与覆盖快照（原 E1） | Codex Sol | **已合入** | 82d0249 合入 a0c7f00，单测复验 1,283 过，四配置 325 过、2 按需跳过 | 无，保留覆盖日志 |
+| [P3.5-W6-S5](../dispatch/phase-3.5/round-2/remaining-work.md#w6-s5-单段票详情先显示站名) | 单段票详情先显示站名（原 E6） | Gemini 4 Neon | **未开窗** | 已按 Wave 6 规范重命名并建树放行 | 立即开 Gemini 4 Neon 窗口，改为站名并保护 W6-S4 快照 |
+| [P3.5-W6-S6](../dispatch/phase-3.5/round-2/remaining-work.md#w6-s6-车辆筛选范围说明) | 车辆筛选范围说明（原 E11） | Gemini 4 Neon | **未开窗** | 已按 Wave 6 规范重命名并建树放行 | 立即开 Gemini 4 Neon 窗口，补三语筛选范围说明 |
+| [P3.5-W6-S7](../dispatch/phase-3.5/round-2/remaining-work.md#w6-s7-英日文控件与服务名) | 英日文控件与服务名（原 E8） | Gemini 4 Neon | **未开窗** | 已按 Wave 6 规范重命名并建树放行 | 立即开 Gemini 4 Neon 窗口，修截断并区分 UI 与地名回退 |
 | Blender 安装 | 安装 Blender 4.5 LTS | Claude Haiku 5.5（总控小会话） | **已合入** | Blender 5.3.1 已装好并核对（E:\Program Files\Blender Foundation\Blender 5.3） | 无 |
 <!-- R2-BOARD:END -->
 

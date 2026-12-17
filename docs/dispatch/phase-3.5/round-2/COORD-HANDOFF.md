@@ -1,6 +1,8 @@
 # P3.5 第二轮总控交接（P3.5-Coord → 下一任总控）
 
-> **2026-12-17 交接**　已核对集成基线 `f8fe0f4`，发布线仍为 `a489c20`。Morii 将自行转交其他窗口。[剩余工作与写区](remaining-work.md) · [逐单启动词](remaining-prompts.md) · [接任总控提示词](remaining-prompts.md#coord)。尚未开新窗。先核对实际分支和执行者，避免重开已合入的原单。
+> **2026-12-17 统一总控接管（Gemini 4 Neon）**　因 Codex 额度吃紧，经 Morii 指示由 3D 线总控 **Gemini 4 Neon** 正式接管 `P3.5-Coord`，实现功能线（`integration/phase-3.5`）与 3D 并行线（`integration/phase-3.5-3d`）统一调度。原交接中混乱的 `E1–E12` 编号已按项目统一波次规范重命名为 **Wave 6（`P3.5-W6-S1` ～ `P3.5-W6-S7`）**：`W6-S1`（原 E3）、`W6-S2`（原 E4/E10）、`W6-S3`（原 E7）、`W6-S4`（原 E1）已合入；本次按方案 A 仅开 **`P3.5-W6-S5`（原 E6）、`P3.5-W6-S6`（原 E11）、`P3.5-W6-S7`（原 E8）** 三单交由 **Gemini 4 Neon** 并行收尾（零 Codex/Opus 消耗），旧 `E5 / E12 / E9 / E2 / WK` 归档延期，独立三轮 `GATE` 并入双线汇合后的 **SENKIRO 3D v2 终验（`P3.5-3D-V2-W4`）**，两线合并完成后再一次性发布 `main`。见 [Wave 6 派单与写区](remaining-work.md) · [三单启动词](remaining-prompts.md)。
+>
+> **2026-12-17 交接前基线**　原 Codex 总控交接基线 `098af6b`（代码 `a0c7f00`，含 W6-S1..S4），发布线仍为 `a489c20`。
 
 > 起草：Claude Opus 5.5 总控，2026-12-14。Morii 指示：Claude 每周额度剩 10% 时交接。交接前最后一次刷新“§3 当前状态”，以本文件的最新提交为准。
 
