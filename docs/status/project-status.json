@@ -1334,9 +1334,9 @@
         "executor": "Codex Sol",
         "brief": "docs/dispatch/phase-3.5/round-2/e1-e7-followup.md",
         "window_state": "in_progress",
-        "last_handback": "从 3fb17ab 派单，先审 Contract Requests",
-        "next_step": "核对连续性、历史快照和备份恢复",
-        "head": "3fb17ab"
+        "last_handback": "075a67f 方案 A 已批，历史覆盖随收藏日志原子保存",
+        "next_step": "验真实录入、单段反例、撤销和三种备份恢复",
+        "head": "075a67f"
       },
       {
         "id": "E7",
@@ -1357,6 +1357,6 @@
         "next_step": "无"
       }
     ],
-    "board_updated_at": "2026-12-17T13:57:48+08:00"
+    "board_updated_at": "2026-12-17T14:03:04+08:00"
   }
 }
