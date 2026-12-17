@@ -88,3 +88,21 @@ Morii 指定 Codex Sol 继续 E4 和 E10。接手时工作树干净，HEAD 为 `
 ## 8. 核对边界
 
 修改为三个 Atlas 源码文件、三份指定测试和本报告，全部位于派单写区。契约申请无。站名沿用关东既有索引，未添加未核实站号、站点或换乘。截图为 Windows 浏览器视口实拍，未测手机真机、其他硬件 GPU、非 Windows、线上部署或 Morii 人工签收。本单只提交 `feat/p35v2-atlas-legibility`，未合并、推送或发布。
+
+## 9. E10 WebKit 手势稳定性补修
+
+2026-12-16，集成树 `da81cdb` 的四项目原序第 276 项失败。关闭抽屉重选前，心斋桥圆心 y 为 989.529，超出 844 高的视口。此前拖动后、再次展开和返回时的镜位断言均通过。原始结果见集成树 `docs/status/playwright-report/coord-atlas-a7b6abe/playwright.log` 第 569 行。
+
+项目锁定的 MapLibre GL JS 5.24.1 在 `src/ui/handler_inertia.ts` 保留最近 160ms 的输入采样。鼠标松开时，若窗口内少于两条有效采样，地图不追加惯性动画。原手势从 y=280 拖到 y=497 后立即松手。A 组第 3 次结束 y 为 784.616，镜位在返回时仍保持一致。点击该坐标命中了收起抽屉后露出的枢纽快速入口，错误快照显示实际开启了京都。
+
+补修提交 `f3e8d08883fc339c42a8fc185ceaa2ffab2f0161` 只动 `apps/web/tests/e2e/p35v2-atlas.spec.ts`。鼠标按原坐标和 25 步拖动，确认地图已经移动完 217px 后保持按住 250ms，再松手并复核终点。250ms 是手势结束前的停留，覆盖 MapLibre 的采样窗口。应用代码、惯性设置、用例超时、重试和原有断言均未修改。
+
+| 组别 | 日期 / PowerShell 端口 | 实际结果 | 纵向位移 | 拖动结束和历史返回 y |
+| --- | --- | --- | --- | --- |
+| A 原手势 / WebKit ×10 | 2026-12-16 / 27711 | 9 通过、1 失败，退出 1，266.214 秒 | 217.000–488.616px | 513.000–784.616px |
+| B 停住后松手 / WebKit ×10 | 2026-12-16 / 27712 | 10 通过，退出 0，246.500 秒 | 217.000px | 513.000px |
+| 四项目定点 | 2026-12-17 / 27713 | Chromium、软件渲染 Chromium、Firefox、WebKit 各 1 项通过，退出 0，36.600 秒 | 217.000px | 513.000px |
+
+A、B 从 `apps/web` 执行 `pnpm exec playwright test p35v2-atlas.spec.ts --project=webkit --grep 'phone sheet leaves Shinsaibashi' --repeat-each=10 "--reporter=list,json" --trace=on --output <本组证据目录>`。四项目定点移去 `--project` 和 `--repeat-each`，其余参数相同。2026-12-17 执行 `pnpm --filter @senkiro/web typecheck`、`node ..\\..\\node_modules\\@biomejs\\biome\\bin\\biome check tests/e2e/p35v2-atlas.spec.ts` 和 `git diff --check`，均退出 0。
+
+证据在原实拍根下的 `e10-gesture-stability/`。原始日志、JSON、退出码、逐次 trace、投影提取及 A 组错误快照均保留。A、B 使用昨晚的同一生产构建，12 月 17 日沿用已落盘的 B 组，对照未重跑。B 和四项目定点均无跳过、失败或 flaky。四项目定点也沿用同一构建，已核对入口 HTML 和 AtlasMapView 产物。此补修仅复验 Windows 定点，集成树四项目原序由总控另行验收。
