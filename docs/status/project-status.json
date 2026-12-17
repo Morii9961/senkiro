@@ -896,6 +896,16 @@
         "docs/dispatch/phase-3.5/round-2/e1-e7-followup.md",
         "docs/dispatch/reports/p35v2-vehicle-confirm.md"
       ]
+    },
+    {
+      "id": "p35_round2_connection_ticket",
+      "date": "2026-12-17",
+      "by": "P3.5-Coord",
+      "decision": "E1 合入 a0c7f00。同日的连续乘车须用户明确确认共用一张普通票，限一家 JR 和一家私铁之间一次切换。覆盖快照随收藏日志保存。并行单测首跑路线基准超时，复验 1,283 项通过，四配置全量 325 过、2 按需跳过。",
+      "refs": [
+        "docs/dispatch/phase-3.5/round-2/e1-e7-followup.md",
+        "docs/dispatch/reports/p35v2-connection-ticket.md"
+      ]
     }
   ],
   "phase_3_5": {
@@ -1311,7 +1321,7 @@
         "state_note": "9 条原话已对照，90 张实拍已归档。E1–E12 已裁定，尚未发布 main",
         "window_state": "merged",
         "last_handback": "b03b9d5 合入（2860249），三轮及集成复验各 302 过、2 按需跳过",
-        "next_step": "E7 已验，待 E1 集成复验和发布范围确认",
+        "next_step": "E1、E7 已验，确认发布范围后对最终候选重验三轮",
         "head": "b03b9d5"
       }
     ],
@@ -1342,17 +1352,17 @@
         "id": "E1",
         "title": "跨段连络纪念票",
         "executor": "Codex Sol",
-        "brief": "docs/dispatch/phase-3.5/round-2/e1-e7-followup.md",
-        "window_state": "ready",
-        "last_handback": "方案 A 已批，82d0249 回交，定点单测 73/73、四配置 17/17",
-        "next_step": "在 E7 集成基线上复验",
+        "brief": "docs/dispatch/reports/p35v2-connection-ticket.md",
+        "window_state": "merged",
+        "last_handback": "82d0249 合入 a0c7f00，单测复验 1,283 过，四配置 325 过、2 按需跳过",
+        "next_step": "保留覆盖日志，WebKit 内存回退未测跨刷新",
         "head": "82d0249"
       },
       {
         "id": "E7",
         "title": "实乘车型与许可说明",
         "executor": "Codex Sol",
-        "brief": "docs/dispatch/phase-3.5/round-2/e1-e7-followup.md",
+        "brief": "docs/dispatch/reports/p35v2-vehicle-confirm.md",
         "window_state": "merged",
         "last_handback": "4b4e478 合入 d3141d0，复验 321 过、2 按需跳过",
         "next_step": "发布前关注路线基准和 WebKit 图库偶发超时",
@@ -1367,6 +1377,6 @@
         "next_step": "无"
       }
     ],
-    "board_updated_at": "2026-12-17T17:43:22+08:00"
+    "board_updated_at": "2026-12-17T18:48:54+08:00"
   }
 }
