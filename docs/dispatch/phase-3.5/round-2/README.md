@@ -1,10 +1,12 @@
 # Phase 3.5 第二轮修订 · 计划与派单总览
 
+> 2026-12-17 交接。原 15 单已合入，尚未发布。新窗口从[余项派单](remaining-work.md)和[可复制启动词](remaining-prompts.md)开始，以下为原计划。
+
 | 项目 | 内容 |
 |---|---|
 | 来源 | [Morii 第二轮反馈原文与 10 张原图](../../mvp-revision/original-round-2.md)（2026-12-12，体验 `main@a489c20`） |
 | 起点 | 集成线 `integration/phase-3.5`，派单提交见本目录首次提交 |
-| 总控 | Claude（P3.5-Coord） |
+| 总控 | P3.5-Coord，最新交接见 [COORD-HANDOFF.md](COORD-HANDOFF.md) |
 | 结构 | W3 调研（4 单，并行） → W4 实施（7 单，并行，部分分两段） → W5 全链接线与第二轮验收 → 发布 `main` |
 
 ## 1. 九条反馈怎么落地

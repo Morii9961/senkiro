@@ -1,13 +1,17 @@
 # SENKIRO 项目状态
 
-快照 2026-12-17T18:48:54+08:00 · 协议 1.1 · 项目 ID `senkiro.main` · 总控 P3.5-Coord · [第二轮总控交接](../dispatch/phase-3.5/round-2/COORD-HANDOFF.md) · [署名更正与新旧 SHA](../dispatch/mvp-revision/commit-attribution.md)
+**交接入口**　[可复制启动词](../dispatch/phase-3.5/round-2/remaining-prompts.md) · [剩余工作、写区和验收](../dispatch/phase-3.5/round-2/remaining-work.md) · [离线 dashboard](dashboard.html)
+
+本次仅备单，未开窗。建议先交 E6 票夹站名、E11 车辆筛选和 E8 英日文控件。E5、E12 先取证，E9 先审设计。E2 与额外的 WebKit 图库风险分时诊断。候选冻结后再启动三轮验收。下表 15 单只统计原计划。
+
+快照 2026-12-17T21:30:35+08:00 · 协议 1.1 · 项目 ID `senkiro.main` · 总控 P3.5-Coord · [第二轮总控交接](../dispatch/phase-3.5/round-2/COORD-HANDOFF.md) · [署名更正与新旧 SHA](../dispatch/mvp-revision/commit-attribution.md)
 
 **Phase 3.5 第二轮原定 15 单均已合入集成线，尚未发布到 `main`。** E3、E4、E10、[E7 实乘车型](../dispatch/reports/p35v2-vehicle-confirm.md)及 [E1 连络纪念票](../dispatch/reports/p35v2-connection-ticket.md)均已合入。路线基准首跑超时，全新缓存复验 1,283 项单测通过。四配置全量 325 过、2 项按需截图跳过，耗时 52.6 分钟。 原三轮仅覆盖 [W5-S4 基线](../dispatch/reports/p35v2-exit.md)。参见[9 条原话与原图](../dispatch/mvp-revision/original-round-2.md)、[总控裁定](../dispatch/phase-3.5/round-2/w5-s4-exit.md#总控复核与裁定2026-12-16)和[后续验收](../dispatch/phase-3.5/round-2/e1-e7-followup.md)。
 
 **第一轮 19 个单元于 2026-12-09 发布到 `main@a489c20`。** 包括原定 9 单（Exit Gate 3.5）、F1–F3、Exhibition Timetable UI 重构和 R1–R6。参见[第一轮派单与验收记录](../dispatch/phase-3.5/README.md)、[署名规则](../dispatch/HANDOFF_PROTOCOL.md)和[历史提交对照表](../dispatch/mvp-revision/commit-sha-map.csv)。
 
 <!-- R2-BOARD:BEGIN（由 project-status.json 生成，勿手改） -->
-**第二轮会话状态**（更新于 2026-12-17 18:48）：共 15 单 · 已合入 15
+**第二轮会话状态**（更新于 2026-12-17 21:30）：共 15 单 · 已合入 15
 
 | 单号 / 会话 | 内容 | 执行模型 | 状态 | 最近一次回执 | 下一步 |
 | --- | --- | --- | --- | --- | --- |
@@ -15,17 +19,26 @@
 | [P3.5-W3-S2](../dispatch/phase-3.5/round-2/w3-s2-tickets.md) | 各公司真实乘车券版式调研 | Claude Haiku 5.5 | **已合入** | 补查合入（八家与连络券真实票面） | 无 |
 | [P3.5-W3-S3](../dispatch/phase-3.5/round-2/w3-s3-national.md) | 全国铁道底图与分层区域数据调研 | Claude Haiku 5.5 | **已合入** | 合入 0fe712e；Q1–Q5 已裁定 | 无 |
 | [P3.5-W3-S4](../dispatch/phase-3.5/round-2/w3-s4-models.md) | Blender 建模管线与参考资料调研 | Claude Haiku 5.5 | **已合入** | 合入；试点京阪 8000，Draco；多余的复跑会话已由总控停止 | 无 |
-| [P3.5-W4-S1](../dispatch/phase-3.5/round-2/w4-s1-layout.md) | 半屏 / 全屏布局统一 | Claude Opus 5.5（重做） | **已合入** | R1 93b6eee 合入（691977d）；WebKit 10/10，全量 194 过 | 无；同窗口续做 W5-S3 |
-| [P3.5-W4-S2](../dispatch/phase-3.5/round-2/w4-s2-atlas.md) | Atlas 空栏隐藏、低缩放密度、官方徽标 | Claude Opus 5.5 | **已合入** | 第二段 71669c7 合入（f446d4e）；103 条线路 90 条有记号 | 无；LineBadge 与数据状态区署名转 W5 |
+| [P3.5-W4-S1](../dispatch/phase-3.5/round-2/w4-s1-layout.md) | 半屏 / 全屏布局统一 | Claude Opus 5.5（重做） | **已合入** | R1 93b6eee 合入（691977d）；WebKit 10/10，全量 194 过 | 无 |
+| [P3.5-W4-S2](../dispatch/phase-3.5/round-2/w4-s2-atlas.md) | Atlas 空栏隐藏、低缩放密度、官方徽标 | Claude Opus 5.5 | **已合入** | 第二段 71669c7 合入（f446d4e）；103 条线路 90 条有记号 | 无 |
 | [P3.5-W4-S3](../dispatch/phase-3.5/round-2/w4-s3-route.md) | 路线规划与票价一体化 | Codex Sol | **已合入** | 合入 b5a55e1（d7aa3ee）；E2E 171 过，WebKit 京都偶发 1 条另立待修 | 无 |
 | [P3.5-W4-S4](../dispatch/phase-3.5/round-2/w4-s4-entry.md) | 乘车录入重做 | Codex Sol | **已合入** | 合入 b66138d（c6fa24e）；check/test/build 0，全量 E2E 158/158 首跑 | 无 |
 | [P3.5-W4-S5](../dispatch/phase-3.5/round-2/w4-s5-footprint.md) | 全屏足迹大地图与分层完成度 | Claude Opus 5.5 | **已合入** | 第三段 2c05558 合入（8384902）；关东 478/482 站有都县 | 无 |
-| [P3.5-W4-S6](../dispatch/phase-3.5/round-2/w4-s6-tickets.md) | 仿真乘车券与按运营方自动匹配 | Claude Opus 5.5 | **已合入** | 合入 40f9e7d + 0202ede；全量 E2E 164 过 2 跳过 | 无（连络券录入 E2E 交 W5） |
-| [P3.5-W4-S7](../dispatch/phase-3.5/round-2/w4-s7-vehicles.md) | 去掉特征表；Blender 精模 | Codex GPT-6.3 Astra | **已合入** | 六系精模 0a9595c 合入（b229406）；GLB 合计 798,516 B | 无；真机与冷加载计时转 W5 |
+| [P3.5-W4-S6](../dispatch/phase-3.5/round-2/w4-s6-tickets.md) | 仿真乘车券与按运营方自动匹配 | Claude Opus 5.5 | **已合入** | 合入 40f9e7d + 0202ede；全量 E2E 164 过 2 跳过 | 无 |
+| [P3.5-W4-S7](../dispatch/phase-3.5/round-2/w4-s7-vehicles.md) | 去掉特征表；Blender 精模 | Codex GPT-6.3 Astra | **已合入** | 六系精模 0a9595c 合入（b229406）；GLB 合计 798,516 B | 无 |
 | [P3.5-W5-S1](../dispatch/phase-3.5/round-2/w5-s1-symbols-wire.md) | 线路记号与站号徽标接线 | Claude Opus 5.5 | **已合入** | 5c44302 合入（3fcd223）；录入补交 b3439fb 合入（bbb1ee5）；全量 200 过 | 无 |
 | [P3.5-W5-S2](../dispatch/phase-3.5/round-2/w5-s2-e2e-unify.md) | E2E 统一与稳定性 | Codex Sol | **已合入** | 5cf5e37 合入（f869acb），两轮及集成复验各 296 过、2 按需跳过 | W5-S4 已完成独立三轮 |
 | [P3.5-W5-S3](../dispatch/phase-3.5/round-2/w5-s3-footprint-panes.md) | 足迹接入半屏 / 全屏 | Claude Opus 5.5（W4-S1 原窗口） | **已合入** | a246be9 合入（cee6b14）；全量 199 过 | 按钮位移已随 W5-S4 修正 |
-| [P3.5-W5-S4](../dispatch/phase-3.5/round-2/w5-s4-exit.md) | 原话复核与发布前验收 | Claude Opus 5.5 | **已合入** | b03b9d5 合入（2860249），三轮及集成复验各 302 过、2 按需跳过 | E1、E7 已验，确认发布范围后对最终候选重验三轮 |
+| [P3.5-W5-S4](../dispatch/phase-3.5/round-2/w5-s4-exit.md) | 原话复核与发布前验收 | Claude Opus 5.5 | **已合入** | b03b9d5 合入（2860249），三轮及集成复验各 302 过、2 按需跳过 | 见余项派单，冻结候选后重验三轮 |
+| [E6](../dispatch/phase-3.5/round-2/remaining-work.md#e6-单段票详情先显示站名) | 单段票详情先显示站名 | 待分配 | **未开窗** | 单段实乘站仍直列原始 ID | 改为站名，展开核对 ID，保护 E1 快照 |
+| [E11](../dispatch/phase-3.5/round-2/remaining-work.md#e11-车辆筛选范围说明) | 车辆筛选范围说明 | 待分配 | **未开窗** | 候选筛选标签易误读为当前乘车 | 三语说明服务范围，不更改筛选行为 |
+| [E8](../dispatch/phase-3.5/round-2/remaining-work.md#e8-英日文控件与服务名) | 英日文控件与服务名 | 待分配 | **未开窗** | 英文足迹、经由站和设置布局待复核 | 先修截断，区分界面文案与地名回退 |
+| [E5](../dispatch/phase-3.5/round-2/remaining-work.md#e5-站号证据与界面一致性) | 站号证据与界面一致性 | 待分配 | **未开窗** | 淀屋桥 M17 不能外推到其他站 | 只读逐站核对，分开报告数据缺口和显示错误 |
+| [E12](../dispatch/phase-3.5/round-2/remaining-work.md#e12-半屏录入滚动遮挡) | 半屏录入滚动遮挡 | 待分配 | **未开窗** | 仅脚本定位后疑似遮挡 | 真实输入复现后才申请最小修复 |
+| [E9](../dispatch/phase-3.5/round-2/remaining-work.md#e9-半屏右图联动) | 半屏右图联动 | 待分配 | **未开窗** | Route 和录入未画所选路径，足迹双图待判断 | 先交状态表和接线方案，等总控裁定 |
+| [E2](../dispatch/phase-3.5/round-2/remaining-work.md#e2-路线基准间歇超时) | 路线基准间歇超时 | 待分配 | **未开窗** | 两次集成首跑越过 5 秒，复验通过 | 独占机器取证，保留所有性能预算 |
+| [WK](../dispatch/phase-3.5/round-2/remaining-work.md#wk-webkit-图库偶发超时) | WebKit 图库偶发超时 | 待分配 | **未开窗** | 第六款精模已显示，点击远景时超时 | 与 E2 分时取证，区分操作等待和 GPU 故障 |
+| [GATE](../dispatch/phase-3.5/round-2/remaining-work.md#gate-最终候选三轮验收) | 最终候选三轮验收 | 待分配 | **等待中** | 旧三轮只覆盖 d14bf7a | 范围确认、代码冻结后独占机器执行 |
 | [E3](../dispatch/reports/p35v2-route-sources.md) | Route 出处 | Codex Sol | **已合入** | 58d65ba 合入（242b8ec），305 过、2 按需跳过，耗时 29.9 分钟 | 无，未测外部站点连通性 |
 | [E4、E10](../dispatch/reports/p35v2-atlas-legibility.md) | 关东标签与手机抽屉 | Claude Opus 5.5 → Codex Sol | **已合入** | a7b6abe 合入 da81cdb，82b4f0f 补修合入 b2a2a51，四配置 313 过、2 按需跳过 | 发布前随最终候选重验，真机和人工签收尚未覆盖 |
 | [E1](../dispatch/reports/p35v2-connection-ticket.md) | 跨段连络纪念票 | Codex Sol | **已合入** | 82d0249 合入 a0c7f00，单测复验 1,283 过，四配置 325 过、2 按需跳过 | 保留覆盖日志，WebKit 内存回退未测跨刷新 |

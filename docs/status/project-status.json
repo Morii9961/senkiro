@@ -2,13 +2,14 @@
   "schema_version": "1.1",
   "project_id": "senkiro.main",
   "project_name": "SENKIRO",
-  "snapshot_at": "2026-12-13T11:37:24+08:00",
+  "snapshot_at": "2026-12-17T21:29:56+08:00",
   "source": {
     "branch": "integration/phase-3.5",
-    "base_main_sha": "a1a4eb6",
-    "integration_sha": "a489c20",
-    "tests_rerun": true,
+    "base_main_sha": "a489c20",
+    "integration_sha": "f8fe0f4",
+    "tests_rerun": false,
     "basis": [
+      "本次为文档交接，未重跑工程门禁。f8fe0f4 含 a0c7f00，最近单测复验 1,283 过，四配置 325 过、2 按需跳过。详见 docs/dispatch/phase-3.5/round-2/e1-e7-followup.md。",
       "2026-12-09 Phase 3.5 收尾（F1–F3、UI 重构、R1–R6）以双亲合并 a489c20 发布到 origin/main（父 1cd9458、7da059c），集成线快进到同一提交。",
       "2026-12-06 Exit Gate 3.5 以双亲合并 1cd9458 发布到 origin/main（父 a1a4eb6、17a5100），集成线快进到同一提交。",
       "2026-12-06 合入 W2（2e6784b）后全仓 pnpm check / test / build 退出 0，27/27 个测试任务、1127 项全部通过；全量 E2E 144/144。Exit Gate 3.5 通过，13 项反馈 11 项通过、#9 #10 有条件通过。",
@@ -27,11 +28,11 @@
     "published_main_sha": "a489c20"
   },
   "reporter": {
-    "agent": "claude",
-    "note": "2026-12-06 Morii 决定由原 Claude 总控窗口继续。验收与退回记录见 docs/dispatch/phase-3.5/README.md 末节。"
+    "agent": "codex",
+    "note": "P3.5-Coord 整理剩余工作窗口，未分配执行者。"
   },
   "stage": "phase_3_5_round_2",
-  "summary": "Phase 3.5 第一轮 19 单已发布 main@a489c20。2026-12-12 第二轮 9 条反馈拆成 W3 调研 4 单、W4 实施 7 单、W5 收官；D1–D5 已按默认做法裁定。",
+  "summary": "Phase 3.5 第二轮 15 单已合入集成线，E1、E3、E4、E7、E10 已修复。余 7 个 E 项，另列 WebKit 图库风险与发布前验收。main 仍为 a489c20。",
   "overall_progress": null,
   "milestones": [
     {
@@ -314,9 +315,9 @@
   "next_actions": [
     {
       "id": "p35_round2",
-      "title": "Phase 3.5 第二轮修订：W3 调研 4 单、W4 实施 7 单并行",
+      "title": "交接 E6、E11、E8，分开安排调查和稳定性验证",
       "priority": "P1",
-      "result": "计划见 docs/dispatch/phase-3.5/round-2/README.md；W5 收官后发布 main。"
+      "result": "派单见 docs/dispatch/phase-3.5/round-2/remaining-work.md。确认范围后冻结最终候选，完成四配置三轮验收再作发布决定。"
     },
     {
       "id": "p3_handoff_limits",
@@ -1123,7 +1124,7 @@
         "brief": "docs/dispatch/phase-3.5/round-2/w3-s1-symbols.md",
         "worktree": "E:/Workteree/SENKIRO/p35v2-symbols",
         "review": "2026-12-12 放行",
-        "state_note": "首轮回交 f038b8c；D1 改为直接用官方素材，补查改做官方素材下载清单",
+        "state_note": "补查合入（18 家、103 条官方素材网址）",
         "window_state": "merged",
         "last_handback": "补查合入（18 家、103 条官方素材网址）",
         "next_step": "无",
@@ -1137,7 +1138,7 @@
         "brief": "docs/dispatch/phase-3.5/round-2/w3-s2-tickets.md",
         "worktree": "E:/Workteree/SENKIRO/p35v2-ticket-research",
         "review": "2026-12-12 放行",
-        "state_note": "首轮回交 7827c99，退回补查（Commons 真实票面、日文维基）",
+        "state_note": "补查合入（八家与连络券真实票面）",
         "window_state": "merged",
         "last_handback": "补查合入（八家与连络券真实票面）",
         "next_step": "无",
@@ -1151,7 +1152,7 @@
         "brief": "docs/dispatch/phase-3.5/round-2/w3-s3-national.md",
         "worktree": "E:/Workteree/SENKIRO/p35v2-national-research",
         "review": "2026-12-12 放行",
-        "state_note": "已合入 0fe712e；Q1–Q5 已裁定，写入 W4-S5 第二段要求",
+        "state_note": "合入 0fe712e；Q1–Q5 已裁定",
         "merge": "0fe712e",
         "head": "13c2b0d",
         "report": "docs/dispatch/reports/p35v2-national-research.md",
@@ -1167,7 +1168,7 @@
         "brief": "docs/dispatch/phase-3.5/round-2/w3-s4-models.md",
         "worktree": "E:/Workteree/SENKIRO/p35v2-model-research",
         "review": "2026-12-12 放行",
-        "state_note": "已派，待开窗",
+        "state_note": "合入；试点京阪 8000，Draco；多余的复跑会话已由总控停止",
         "window_state": "merged",
         "last_handback": "合入；试点京阪 8000，Draco；多余的复跑会话已由总控停止",
         "next_step": "无",
@@ -1181,10 +1182,10 @@
         "brief": "docs/dispatch/phase-3.5/round-2/w4-s1-layout.md",
         "worktree": "E:/Workteree/SENKIRO/p35v2-layout",
         "review": "2026-12-12 放行",
-        "state_note": "已派，待开窗",
+        "state_note": "R1 93b6eee 合入（691977d）；WebKit 10/10，全量 194 过",
         "window_state": "merged",
         "last_handback": "R1 93b6eee 合入（691977d）；WebKit 10/10，全量 194 过",
-        "next_step": "无；同窗口续做 W5-S3",
+        "next_step": "无",
         "head": "93b6eee"
       },
       {
@@ -1195,21 +1196,21 @@
         "brief": "docs/dispatch/phase-3.5/round-2/w4-s2-atlas.md",
         "worktree": "E:/Workteree/SENKIRO/p35v2-atlas",
         "review": "2026-12-12 放行",
-        "state_note": "已派，第一段可开工",
+        "state_note": "第二段 71669c7 合入（f446d4e）；103 条线路 90 条有记号",
         "window_state": "merged",
         "last_handback": "第二段 71669c7 合入（f446d4e）；103 条线路 90 条有记号",
-        "next_step": "无；LineBadge 与数据状态区署名转 W5",
+        "next_step": "无",
         "head": "71669c7"
       },
       {
         "id": "P3.5-W4-S3",
         "title": "路线规划与票价一体化",
-        "status": "released",
+        "status": "merged",
         "executor": "Codex Sol",
         "brief": "docs/dispatch/phase-3.5/round-2/w4-s3-route.md",
         "worktree": "E:/Workteree/SENKIRO/p35v2-route",
         "review": "2026-12-12 放行",
-        "state_note": "已派，待开窗",
+        "state_note": "合入 b5a55e1（d7aa3ee）；E2E 171 过，WebKit 京都偶发 1 条另立待修",
         "window_state": "merged",
         "last_handback": "合入 b5a55e1（d7aa3ee）；E2E 171 过，WebKit 京都偶发 1 条另立待修",
         "next_step": "无"
@@ -1217,12 +1218,12 @@
       {
         "id": "P3.5-W4-S4",
         "title": "乘车录入重做",
-        "status": "released",
+        "status": "merged",
         "executor": "Codex Sol",
         "brief": "docs/dispatch/phase-3.5/round-2/w4-s4-entry.md",
         "worktree": "E:/Workteree/SENKIRO/p35v2-entry",
         "review": "2026-12-12 放行",
-        "state_note": "写区已批复（JourneyWorkspace.tsx、tests/mvpr-journey/**），续做中",
+        "state_note": "合入 b66138d（c6fa24e）；check/test/build 0，全量 E2E 158/158 首跑",
         "window_state": "merged",
         "last_handback": "合入 b66138d（c6fa24e）；check/test/build 0，全量 E2E 158/158 首跑",
         "next_step": "无"
@@ -1235,7 +1236,7 @@
         "brief": "docs/dispatch/phase-3.5/round-2/w4-s5-footprint.md",
         "worktree": "E:/Workteree/SENKIRO/p35v2-footprint",
         "review": "2026-12-12 放行",
-        "state_note": "已派，第一段可开工",
+        "state_note": "第三段 2c05558 合入（8384902）；关东 478/482 站有都县",
         "window_state": "merged",
         "last_handback": "第三段 2c05558 合入（8384902）；关东 478/482 站有都县",
         "next_step": "无",
@@ -1244,15 +1245,15 @@
       {
         "id": "P3.5-W4-S6",
         "title": "仿真乘车券与按运营方自动匹配",
-        "status": "waiting",
+        "status": "merged",
         "executor": "Claude Opus 5.5",
         "brief": "docs/dispatch/phase-3.5/round-2/w4-s6-tickets.md",
         "worktree": "E:/Workteree/SENKIRO/p35v2-tickets",
         "review": "2026-12-12 放行，等 W3-S2 调研与 D2 裁定后开工",
-        "state_note": "等 W3-S2 调研",
+        "state_note": "合入 40f9e7d + 0202ede；全量 E2E 164 过 2 跳过",
         "window_state": "merged",
         "last_handback": "合入 40f9e7d + 0202ede；全量 E2E 164 过 2 跳过",
-        "next_step": "无（连络券录入 E2E 交 W5）"
+        "next_step": "无"
       },
       {
         "id": "P3.5-W4-S7",
@@ -1262,10 +1263,10 @@
         "brief": "docs/dispatch/phase-3.5/round-2/w4-s7-vehicles.md",
         "worktree": "E:/Workteree/SENKIRO/p35v2-vehicles",
         "review": "2026-12-12 放行",
-        "state_note": "单测已批复，第一段续做；Blender 未装上，待 Morii 手动安装",
+        "state_note": "六系精模 0a9595c 合入（b229406）；GLB 合计 798,516 B",
         "window_state": "merged",
         "last_handback": "六系精模 0a9595c 合入（b229406）；GLB 合计 798,516 B",
-        "next_step": "无；真机与冷加载计时转 W5",
+        "next_step": "无",
         "head": "0a9595c"
       },
       {
@@ -1276,7 +1277,7 @@
         "brief": "docs/dispatch/phase-3.5/round-2/w5-s1-symbols-wire.md",
         "worktree": "E:/Workteree/SENKIRO/p35v2-symbols-wire",
         "review": "2026-12-14 放行",
-        "state_note": "已派，窗口已开（Opus 已核）",
+        "state_note": "5c44302 合入（3fcd223）；录入补交 b3439fb 合入（bbb1ee5）；全量 200 过",
         "window_state": "merged",
         "last_handback": "5c44302 合入（3fcd223）；录入补交 b3439fb 合入（bbb1ee5）；全量 200 过",
         "next_step": "无",
@@ -1321,13 +1322,112 @@
         "state_note": "9 条原话已对照，90 张实拍已归档。E1–E12 已裁定，尚未发布 main",
         "window_state": "merged",
         "last_handback": "b03b9d5 合入（2860249），三轮及集成复验各 302 过、2 按需跳过",
-        "next_step": "E1、E7 已验，确认发布范围后对最终候选重验三轮",
+        "next_step": "见余项派单，冻结候选后重验三轮",
         "head": "b03b9d5"
       }
     ],
     "launch_prompts": "docs/dispatch/phase-3.5/round-2/启动词合集.md",
     "blender": "Blender 5.3.1（Morii 手动安装，非 LTS），E:\\Program Files\\Blender Foundation\\Blender 5.3\\blender.exe，不在 PATH，bpy 无界面可用。",
     "sessions": [
+      {
+        "id": "E6",
+        "title": "单段票详情先显示站名",
+        "executor": "待分配",
+        "brief": "docs/dispatch/phase-3.5/round-2/remaining-work.md#e6-单段票详情先显示站名",
+        "branch": "feat/p35r2-ticket-names",
+        "worktree": "E:/Workteree/p35r2-ticket-names/SENKIRO",
+        "window_state": "not_opened",
+        "last_handback": "单段实乘站仍直列原始 ID",
+        "next_step": "改为站名，展开核对 ID，保护 E1 快照"
+      },
+      {
+        "id": "E11",
+        "title": "车辆筛选范围说明",
+        "executor": "待分配",
+        "brief": "docs/dispatch/phase-3.5/round-2/remaining-work.md#e11-车辆筛选范围说明",
+        "branch": "feat/p35r2-vehicle-filter",
+        "worktree": "E:/Workteree/p35r2-vehicle-filter/SENKIRO",
+        "window_state": "not_opened",
+        "last_handback": "候选筛选标签易误读为当前乘车",
+        "next_step": "三语说明服务范围，不更改筛选行为"
+      },
+      {
+        "id": "E8",
+        "title": "英日文控件与服务名",
+        "executor": "待分配",
+        "brief": "docs/dispatch/phase-3.5/round-2/remaining-work.md#e8-英日文控件与服务名",
+        "branch": "feat/p35r2-locale-fit",
+        "worktree": "E:/Workteree/p35r2-locale-fit/SENKIRO",
+        "window_state": "not_opened",
+        "last_handback": "英文足迹、经由站和设置布局待复核",
+        "next_step": "先修截断，区分界面文案与地名回退"
+      },
+      {
+        "id": "E5",
+        "title": "站号证据与界面一致性",
+        "executor": "待分配",
+        "brief": "docs/dispatch/phase-3.5/round-2/remaining-work.md#e5-站号证据与界面一致性",
+        "branch": "feat/p35r2-station-codes",
+        "worktree": "E:/Workteree/p35r2-station-codes/SENKIRO",
+        "window_state": "not_opened",
+        "last_handback": "淀屋桥 M17 不能外推到其他站",
+        "next_step": "只读逐站核对，分开报告数据缺口和显示错误"
+      },
+      {
+        "id": "E12",
+        "title": "半屏录入滚动遮挡",
+        "executor": "待分配",
+        "brief": "docs/dispatch/phase-3.5/round-2/remaining-work.md#e12-半屏录入滚动遮挡",
+        "branch": "feat/p35r2-scroll-repro",
+        "worktree": "E:/Workteree/p35r2-scroll-repro/SENKIRO",
+        "window_state": "not_opened",
+        "last_handback": "仅脚本定位后疑似遮挡",
+        "next_step": "真实输入复现后才申请最小修复"
+      },
+      {
+        "id": "E9",
+        "title": "半屏右图联动",
+        "executor": "待分配",
+        "brief": "docs/dispatch/phase-3.5/round-2/remaining-work.md#e9-半屏右图联动",
+        "branch": "feat/p35r2-map-link",
+        "worktree": "E:/Workteree/p35r2-map-link/SENKIRO",
+        "window_state": "not_opened",
+        "last_handback": "Route 和录入未画所选路径，足迹双图待判断",
+        "next_step": "先交状态表和接线方案，等总控裁定"
+      },
+      {
+        "id": "E2",
+        "title": "路线基准间歇超时",
+        "executor": "待分配",
+        "brief": "docs/dispatch/phase-3.5/round-2/remaining-work.md#e2-路线基准间歇超时",
+        "branch": "feat/p35r2-route-bench",
+        "worktree": "E:/Workteree/p35r2-route-bench/SENKIRO",
+        "window_state": "not_opened",
+        "last_handback": "两次集成首跑越过 5 秒，复验通过",
+        "next_step": "独占机器取证，保留所有性能预算"
+      },
+      {
+        "id": "WK",
+        "title": "WebKit 图库偶发超时",
+        "executor": "待分配",
+        "brief": "docs/dispatch/phase-3.5/round-2/remaining-work.md#wk-webkit-图库偶发超时",
+        "branch": "feat/p35r2-webkit-gallery",
+        "worktree": "E:/Workteree/p35r2-webkit-gallery/SENKIRO",
+        "window_state": "not_opened",
+        "last_handback": "第六款精模已显示，点击远景时超时",
+        "next_step": "与 E2 分时取证，区分操作等待和 GPU 故障"
+      },
+      {
+        "id": "GATE",
+        "title": "最终候选三轮验收",
+        "executor": "待分配",
+        "brief": "docs/dispatch/phase-3.5/round-2/remaining-work.md#gate-最终候选三轮验收",
+        "branch": "feat/p35r2-final-gate",
+        "worktree": "E:/Workteree/p35r2-final-gate/SENKIRO",
+        "window_state": "waiting",
+        "last_handback": "旧三轮只覆盖 d14bf7a",
+        "next_step": "范围确认、代码冻结后独占机器执行"
+      },
       {
         "id": "E3",
         "title": "Route 出处",
@@ -1377,6 +1477,8 @@
         "next_step": "无"
       }
     ],
-    "board_updated_at": "2026-12-17T18:48:54+08:00"
+    "board_updated_at": "2026-12-17T21:30:35+08:00",
+    "remaining_work": "docs/dispatch/phase-3.5/round-2/remaining-work.md",
+    "remaining_prompts": "docs/dispatch/phase-3.5/round-2/remaining-prompts.md"
   }
 }
