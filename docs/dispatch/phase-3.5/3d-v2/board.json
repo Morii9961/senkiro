@@ -1,0 +1,108 @@
+{
+  "schema_version": "1.0",
+  "track": "phase_3_5_3d_v2",
+  "coordinator": "P3.5-3D-Coord (Gemini 4 Neon)",
+  "integration_branch": "integration/phase-3.5-3d",
+  "integration_worktree": "E:/SENKIRO/worktrees/integration-phase-3.5-3d",
+  "updated_at": "2026-12-17T15:52:00+08:00",
+  "hero_dioramas": [
+    "shinjuku_oguard_track14",
+    "shibuya_scramble_station"
+  ],
+  "quota_policy": "Codex reserved exclusively for GPT-6.3 Astra Blender hero dioramas; zero Codex Sol dispatches; Claude Haiku/Opus + Gemini 4 Neon cover all other engineering, Blender rail/fleet, and QA units.",
+  "units": [
+    {
+      "id": "P3.5-3D-V2-W0-S1",
+      "wave": "V2-W0",
+      "title": "东京都心 7 区 PLATEAU 2025 实测源、新宿/涩谷锚点与 CC0 PBR/HDRI 台账",
+      "executor": "Claude Haiku 5.5",
+      "trailer": "Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>",
+      "branch": "feat/p35-3dv2-sources",
+      "worktree": "E:/Workteree/SENKIRO/p35-3dv2-sources",
+      "brief": "docs/dispatch/phase-3.5/3d-v2/v2-w0-s1-tokyo-sources.md",
+      "report": "docs/dispatch/reports/p35-3dv2-sources.md",
+      "status": "released"
+    },
+    {
+      "id": "P3.5-3D-V2-W0-S2",
+      "wave": "V2-W0",
+      "title": "汇合封板功能线 integration/phase-3.5 + 修复 decode.worker.ts 生产 MIME + 字体重建",
+      "executor": "Claude Opus 5.5",
+      "branch": "feat/p35-3dv2-sync",
+      "worktree": "E:/Workteree/SENKIRO/p35-3dv2-sync",
+      "status": "waiting_r2_freeze"
+    },
+    {
+      "id": "P3.5-3D-V2-W1-S1",
+      "wave": "V2-W1",
+      "title": "3d-tiles-renderer 东京都心 7 区真实 PLATEAU 流式 + GSI 5m 地形 + 四时段城市着色器",
+      "executor": "Gemini 4 Neon",
+      "branch": "feat/p35-3dv2-plateau-city",
+      "worktree": "E:/Workteree/SENKIRO/p35-3dv2-plateau-city",
+      "status": "planned"
+    },
+    {
+      "id": "P3.5-3D-V2-W1-S2",
+      "wave": "V2-W1",
+      "title": "toktx CC0 KTX2 写实材质库 + postprocessing / N8AO / HDR Bloom / 物理天空与 HDRI",
+      "executor": "Gemini 4 Neon",
+      "branch": "feat/p35-3dv2-pbr-postfx",
+      "worktree": "E:/Workteree/SENKIRO/p35-3dv2-pbr-postfx",
+      "status": "planned"
+    },
+    {
+      "id": "P3.5-3D-V2-W1-S3",
+      "wave": "V2-W1",
+      "title": "自由 3D 轨道/环顾相机 + 山手线/中央线多车运行 + SQLite 足迹夜景发光内核",
+      "executor": "Claude Opus 5.5",
+      "branch": "feat/p35-3dv2-camera-sim",
+      "worktree": "E:/Workteree/SENKIRO/p35-3dv2-camera-sim",
+      "status": "planned"
+    },
+    {
+      "id": "P3.5-3D-V2-W2-S1",
+      "wave": "V2-W2",
+      "title": "Blender 5.3.1 英雄景箱①：新宿大ガード + 青梅街道/回忆横丁 + 14 番线深度细化",
+      "executor": "Codex GPT-6.3 Astra",
+      "branch": "feat/p35-3dv2-hero-shinjuku",
+      "worktree": "E:/Workteree/SENKIRO/p35-3dv2-hero-shinjuku",
+      "status": "planned"
+    },
+    {
+      "id": "P3.5-3D-V2-W2-S2",
+      "wave": "V2-W2",
+      "title": "Blender 5.3.1 英雄景箱②：涩谷站 + 涩谷十字路口 + 山手/银座线高架写实景箱",
+      "executor": "Codex GPT-6.3 Astra",
+      "branch": "feat/p35-3dv2-hero-shibuya",
+      "worktree": "E:/Workteree/SENKIRO/p35-3dv2-hero-shibuya",
+      "status": "planned"
+    },
+    {
+      "id": "P3.5-3D-V2-W2-S3",
+      "wave": "V2-W2",
+      "title": "Blender 5.3.1 铁路构件/东京街景道具 + E235 精修与 E233/N700S 沙盘编组",
+      "executor": "Gemini 4 Neon",
+      "branch": "feat/p35-3dv2-blender-rail-fleet",
+      "worktree": "E:/Workteree/SENKIRO/p35-3dv2-blender-rail-fleet",
+      "status": "planned"
+    },
+    {
+      "id": "P3.5-3D-V2-W3-S1",
+      "wave": "V2-W3",
+      "title": "Exhibition Timetable 双模式 3D 控制舱、连续日照滑块、8 枢纽飞跃与 <200 KiB 守卫",
+      "executor": "Claude Opus 5.5",
+      "branch": "feat/p35-3dv2-ui-cockpit",
+      "worktree": "E:/Workteree/SENKIRO/p35-3dv2-ui-cockpit",
+      "status": "planned"
+    },
+    {
+      "id": "P3.5-3D-V2-W4",
+      "wave": "V2-W4",
+      "title": "60fps 实机审片录屏（Morii 亲审）+ 全仓终验与发布候选签发",
+      "executor": "Claude Opus 5.5 + Gemini 4 Neon",
+      "branch": "feat/p35-3dv2-exit",
+      "worktree": "E:/Workteree/SENKIRO/p35-3dv2-exit",
+      "status": "planned"
+    }
+  ]
+}
