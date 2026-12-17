@@ -315,13 +315,21 @@ test('phone sheet leaves Shinsaibashi visible and respects a later map drag @cro
   const showColumn = page.locator('[data-column-toggle="show"]');
   await expect(showColumn).toBeVisible();
   await expect(drawer).toBeHidden();
-  await page.mouse.move(210, 280);
+  const dragStartY = 280;
+  const dragEndY = 497;
+  const stationYAtDragEnd = framed.y + (dragEndY - dragStartY);
+  await page.mouse.move(210, dragStartY);
   await page.mouse.down();
-  await page.mouse.move(210, 497, { steps: 25 });
+  await page.mouse.move(210, dragEndY, { steps: 25 });
+  await expect.poll(async () => (await read()).y).toBeCloseTo(stationYAtDragEnd, 0);
+  // MapLibre uses the last 160 ms of movement to compute release inertia.
+  // Hold the pointer still past that window after the map reaches the drag endpoint.
+  await page.waitForTimeout(250);
   await page.mouse.up();
   await atlasIdle(page);
   const dragged = await read();
   expect(dragged.y - framed.y).toBeGreaterThan(150);
+  expect(dragged.y).toBeCloseTo(stationYAtDragEnd, 0);
 
   await showColumn.click();
   await expect(drawer).toBeVisible();
