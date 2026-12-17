@@ -21,6 +21,10 @@ export interface VehiclesStrings {
   readonly dimensionsLabel: string;
   readonly archiveLabel: string;
   readonly sourcesLabel: string;
+  readonly sourceOriginal: string;
+  readonly sourceTerms: string;
+  readonly sourceOfficialUse: string;
+  readonly sourceProceduralUse: string;
   readonly confirmSectionTitle: string;
   readonly selectRideLabel: string;
   readonly selectRidePlaceholder: string;
@@ -92,6 +96,10 @@ export const VEHICLES_MESSAGES: Readonly<Record<Locale, VehiclesStrings>> = {
     dimensionsLabel: '主要尺寸（mm）',
     archiveLabel: 'Lab 归档去重来源',
     sourcesLabel: '官方事实来源与许可',
+    sourceOriginal: '来源原文与署名',
+    sourceTerms: '使用条款',
+    sourceOfficialUse: '运营方公开规格，仅引用事实，未使用标志或官方图片。',
+    sourceProceduralUse: 'AGPL-3.0-only（Lab A 构建器采用 MIT / CC BY 4.0 双重许可）',
     confirmSectionTitle: '确认实乘车型',
     selectRideLabel: '选择一条已保存的乘车记录',
     selectRidePlaceholder: '请选择乘车记录',
@@ -169,6 +177,10 @@ export const VEHICLES_MESSAGES: Readonly<Record<Locale, VehiclesStrings>> = {
     dimensionsLabel: '主要寸法（mm）',
     archiveLabel: 'Lab アーカイブ統合元',
     sourcesLabel: '公式出典・ライセンス',
+    sourceOriginal: '出典の原文とクレジット',
+    sourceTerms: '利用規約',
+    sourceOfficialUse: '事業者の公開仕様。事実のみを参照し、ロゴや公式画像は使用していません。',
+    sourceProceduralUse: 'AGPL-3.0-only（Lab A のビルダーは MIT / CC BY 4.0 のデュアルライセンス）',
     confirmSectionTitle: '実乗車種の確定',
     selectRideLabel: '紐づける乗車記録を選択',
     selectRidePlaceholder: '乗車記録を選択してください',
@@ -249,6 +261,11 @@ export const VEHICLES_MESSAGES: Readonly<Record<Locale, VehiclesStrings>> = {
     dimensionsLabel: 'Dimensions (mm)',
     archiveLabel: 'Lab archive deduplication',
     sourcesLabel: 'Official sources & license',
+    sourceOriginal: 'Original source and attribution',
+    sourceTerms: 'Terms of use',
+    sourceOfficialUse:
+      'Public operator specifications. Facts only. No logos or official images are used.',
+    sourceProceduralUse: 'AGPL-3.0-only (Lab A builders dual-licensed MIT / CC BY 4.0)',
     confirmSectionTitle: 'Confirm ridden series',
     selectRideLabel: 'Select a saved ride',
     selectRidePlaceholder: 'Choose a ride',

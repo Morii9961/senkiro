@@ -12,6 +12,7 @@ import { useEffect, useState } from 'react';
 import { RailLineSymbol } from '../official-symbols/rail-marks.tsx';
 import { RideVehicleConfirmation } from './RideVehicleConfirmation.tsx';
 import type { VehicleCatalogItem, VehicleStageComponent } from './types.ts';
+import { VehicleSources } from './VehicleSources.tsx';
 import styles from './vehicles.module.css';
 import { VEHICLES_MESSAGES } from './vehicles-messages.ts';
 
@@ -357,23 +358,7 @@ export function VehicleDetailPanel({
         </div>
       ) : null}
 
-      <div className={styles.infoBlock}>
-        <span className={styles.blockLabel}>{m.sourcesLabel}</span>
-        <ul className={styles.plainList}>
-          {series.sources.map((src) => (
-            <li key={src.id}>
-              <strong>{src.title}</strong> ({src.publisher}) · {src.license}
-              {src.url ? (
-                <div>
-                  <a href={src.url} target="_blank" rel="noreferrer" className={styles.sourceLink}>
-                    {src.url}
-                  </a>
-                </div>
-              ) : null}
-            </li>
-          ))}
-        </ul>
-      </div>
+      <VehicleSources sources={series.sources} lang={lang} />
     </article>
   );
 }
