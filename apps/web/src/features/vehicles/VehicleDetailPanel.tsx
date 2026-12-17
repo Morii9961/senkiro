@@ -1,6 +1,5 @@
 import {
   type AppTheme,
-  type JourneyRideInput,
   type JourneySnapshot,
   type Locale,
   resolveLocalizedName,
@@ -11,6 +10,7 @@ import { getVehiclePhotos, JR_223_225_CONTRAST } from '@senkiro/rolling-stock/ca
 import { UnknownValue } from '@senkiro/ui-kit';
 import { useEffect, useState } from 'react';
 import { RailLineSymbol } from '../official-symbols/rail-marks.tsx';
+import { RideVehicleConfirmation } from './RideVehicleConfirmation.tsx';
 import type { VehicleCatalogItem, VehicleStageComponent } from './types.ts';
 import styles from './vehicles.module.css';
 import { VEHICLES_MESSAGES } from './vehicles-messages.ts';
@@ -35,16 +35,6 @@ export interface VehicleDetailPanelProps {
   readonly onBack?: () => void;
 }
 
-function stationText(graph: TrackGraph, id: SkId<'station'>, lang: Locale): string {
-  const s = graph.stations.find((item) => item.id === id);
-  return s ? resolveLocalizedName(s.names, lang).text : id;
-}
-
-function rideSummary(entry: JourneyRideInput, graph: TrackGraph, lang: Locale): string {
-  const { ride } = entry;
-  return `${ride.travelDate} · ${stationText(graph, ride.originStationId, lang)} → ${stationText(graph, ride.destinationStationId, lang)}`;
-}
-
 export function VehicleDetailPanel({
   series,
   snapshot,
@@ -63,15 +53,7 @@ export function VehicleDetailPanel({
 }: VehicleDetailPanelProps) {
   const m = VEHICLES_MESSAGES[lang];
   const isRidden = snapshot.highlights.vehicleSeriesIds.includes(series.id);
-  const [selectedRideId, setSelectedRideId] = useState<string>(snapshot.timeline[0]?.ride.id ?? '');
   const [failedPhotos, setFailedPhotos] = useState<Record<string, boolean>>({});
-
-  useEffect(() => {
-    const exists = snapshot.timeline.some((entry) => entry.ride.id === selectedRideId);
-    if (!exists) {
-      setSelectedRideId(snapshot.timeline[0]?.ride.id ?? '');
-    }
-  }, [snapshot.timeline, selectedRideId]);
 
   useEffect(() => {
     if (series.id) {
@@ -79,7 +61,6 @@ export function VehicleDetailPanel({
     }
   }, [series.id]);
 
-  const selectedEntry = snapshot.timeline.find((e) => e.ride.id === selectedRideId) ?? null;
   const lineById = new Map(trackGraph.lines.map((l) => [l.id, l]));
   const operator = trackGraph.operators.find((o) => o.id === series.operatorId);
   const displayName = resolveLocalizedName(series.names, lang).text;
@@ -351,62 +332,16 @@ export function VehicleDetailPanel({
         </div>
       ) : null}
 
-      {/* Explicit user confirmation section: never triggered by previewing */}
       {onAssignVehicle ? (
-        <section className={styles.confirmBox} data-vehicle-confirm-box="">
-          <h4 className={styles.confirmTitle}>{m.confirmSectionTitle}</h4>
-          {snapshot.timeline.length === 0 ? (
-            <p className={styles.mutedNote}>{m.noRidesAvailable}</p>
-          ) : (
-            <>
-              <label className={styles.field}>
-                <span>{m.selectRideLabel}</span>
-                <select
-                  className={styles.select}
-                  value={selectedRideId}
-                  onChange={(e) => setSelectedRideId(e.target.value)}
-                >
-                  {snapshot.timeline.map((entry) => (
-                    <option key={entry.ride.id} value={entry.ride.id}>
-                      {rideSummary(entry, trackGraph, lang)}
-                    </option>
-                  ))}
-                </select>
-              </label>
-
-              {selectedEntry?.ride.vehicleSeriesId === series.id ? (
-                <p className={styles.hintNote}>{m.alreadyAssignedHint}</p>
-              ) : null}
-
-              <div className={styles.confirmActions}>
-                <button
-                  type="button"
-                  className={styles.primaryBtn}
-                  disabled={busy || !selectedEntry}
-                  onClick={() => {
-                    if (selectedEntry) {
-                      void onAssignVehicle(selectedEntry.ride.id, series.id);
-                    }
-                  }}
-                >
-                  {m.confirmRiddenBtn}
-                </button>
-                {selectedEntry?.ride.vehicleSeriesId ? (
-                  <button
-                    type="button"
-                    className={styles.secondaryBtn}
-                    disabled={busy}
-                    onClick={() => {
-                      void onAssignVehicle(selectedEntry.ride.id, null);
-                    }}
-                  >
-                    {m.clearRiddenBtn}
-                  </button>
-                ) : null}
-              </div>
-            </>
-          )}
-        </section>
+        <RideVehicleConfirmation
+          key={series.id}
+          series={series}
+          snapshot={snapshot}
+          trackGraph={trackGraph}
+          lang={lang}
+          busy={busy}
+          onAssignVehicle={onAssignVehicle}
+        />
       ) : null}
 
       {series.archiveLinks.length > 0 ? (

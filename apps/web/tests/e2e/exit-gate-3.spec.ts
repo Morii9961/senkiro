@@ -414,6 +414,13 @@ test('formal rolling stock renders three detail levels and assigns one confirmed
     await expect(stage).toHaveAttribute('data-active-lod', lod);
   }
   const vehicles = VEHICLES_MESSAGES['zh-CN'];
+  const rideSelect = page.getByRole('combobox', { name: vehicles.selectRideLabel, exact: true });
+  const kyotoRide = rideSelect.getByRole('option', { name: /西大路 → 桂川/ });
+  await expect(kyotoRide).toHaveCount(1);
+  const rideId = await kyotoRide.getAttribute('value');
+  expect(rideId).toMatch(/^sk:ride:/);
+  await rideSelect.selectOption(rideId ?? '');
+  await expect(rideSelect).toHaveValue(rideId ?? '');
   await page.getByRole('button', { name: vehicles.confirmRiddenBtn, exact: true }).click();
   await expect(page.locator('[data-ridden-badge]')).toHaveText(vehicles.riddenBadge);
   const persistence = await mode(page).getAttribute('data-journey-mode');

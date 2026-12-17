@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import type { SkId } from '@senkiro/contracts';
+import type { JourneyRideInput, SkId } from '@senkiro/contracts';
 import { kansaiTrackGraph } from '@senkiro/data-kansai';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
@@ -225,5 +225,235 @@ describe('S3 Vehicle catalog, preview non-mutation, confirmation & deduplication
     );
     expect(snap.counts.vehicleSeries).toBe(0);
     expect(screen.getByText('未确认实乘')).toBeInTheDocument();
+  });
+});
+
+function createRide(
+  id: SkId<'ride'>,
+  lineId: SkId<'line'>,
+  from: SkId<'station'>,
+  to: SkId<'station'>,
+  overrides: Partial<JourneyRideInput['ride']> = {},
+): JourneyRideInput {
+  const segment = kansaiTrackGraph.segments.find(
+    (seg) =>
+      seg.railLineIds.includes(lineId) &&
+      ((seg.fromStationId === from && seg.toStationId === to) ||
+        (seg.fromStationId === to && seg.toStationId === from)),
+  );
+  if (!segment) {
+    throw new Error(`Missing ride segment for ${from} → ${to}`);
+  }
+  return {
+    ride: {
+      id,
+      travelDate: '2026-12-05',
+      originStationId: from,
+      destinationStationId: to,
+      segmentIds: [segment.id],
+      lineId,
+      vehicleSeriesId: null,
+      trainNumber: null,
+      farePaidYen: null,
+      notes: null,
+      externalIds: {},
+      names: { ja: null, ja_kana: null, zh: null, en: null },
+      provenance: {
+        sourceIds: ['sk:source:user:self-reported'],
+        dataNature: 'unknown',
+        lastVerifiedAt: null,
+      },
+      validFrom: null,
+      validTo: null,
+      createdAt: '2026-12-05T00:00:00Z',
+      updatedAt: '2026-12-05T00:00:00Z',
+      ...overrides,
+    },
+    segments: [],
+    visits: [],
+  };
+}
+
+const KEIHAN = 'sk:vehicle:jp:keihan-8000';
+const keihanRide = (id: SkId<'ride'>, overrides?: Partial<JourneyRideInput['ride']>) =>
+  createRide(
+    id,
+    'sk:line:kansai:keihan-main',
+    'sk:station:kansai:keihan-yodoyabashi',
+    'sk:station:kansai:keihan-ksj-007141',
+    overrides,
+  );
+
+const jrKyotoRide = (id: SkId<'ride'>, overrides?: Partial<JourneyRideInput['ride']>) =>
+  createRide(
+    id,
+    'sk:line:kansai:jr-west-kyoto',
+    'sk:station:kansai:jr-west-ksj-006096',
+    'sk:station:kansai:jr-west-ksj-006152',
+    overrides,
+  );
+
+function catalogSeries(id: SkId<'vehicle'>) {
+  const result = ROLLING_STOCK_CATALOG.find((item) => item.id === id);
+  if (!result) {
+    throw new Error(`Missing series ${id}`);
+  }
+  return result;
+}
+
+describe('E7 vehicle detail ride confirmation', () => {
+  it('excludes the unrelated JR ride and requires an explicit selection for a Keihan candidate', async () => {
+    const unrelated = jrKyotoRide('sk:ride:kansai:e7-unrelated');
+    const matched = keihanRide('sk:ride:kansai:e7-matched');
+    const store = new MemoryJourneyStoreFixture(kansaiTrackGraph, [unrelated, matched]);
+    const result = await store.readJourney(createTestQuery());
+    if (!result.ok) {
+      throw new Error('Failed to read journey');
+    }
+    const assign = vi.fn();
+    render(
+      <VehicleDetailPanel
+        series={catalogSeries(KEIHAN)}
+        snapshot={result.value}
+        trackGraph={kansaiTrackGraph}
+        theme="light"
+        lang="zh-CN"
+        stageComponent={MockStage}
+        onAssignVehicle={assign}
+      />,
+    );
+    const select = screen.getByLabelText('选择一条已保存的乘车记录');
+    const confirm = screen.getByRole('button', { name: '确认为本次实乘车型' });
+    expect(screen.queryByRole('option', { name: /西大路.*桂川/ })).not.toBeInTheDocument();
+    expect(select).toHaveValue('');
+    expect(confirm).toBeDisabled();
+    fireEvent.click(confirm);
+    expect(assign).not.toHaveBeenCalled();
+    fireEvent.change(select, { target: { value: matched.ride.id } });
+    fireEvent.click(confirm);
+    expect(assign).toHaveBeenCalledExactlyOnceWith(matched.ride.id, KEIHAN);
+  });
+
+  it('offers incomplete and through-service evidence for manual review and excludes dates before service', async () => {
+    const missing = keihanRide('sk:ride:kansai:e7-missing', {
+      lineId: null,
+      segmentIds: [],
+    });
+    const tooEarly = keihanRide('sk:ride:kansai:e7-too-early', { travelDate: '1989-09-26' });
+    const firstDay = keihanRide('sk:ride:kansai:e7-first-day', { travelDate: '1989-09-27' });
+    const subway = 'sk:line:kansai:kyoto-subway-tozai';
+    const segment = kansaiTrackGraph.segments.find(({ railLineIds }) =>
+      railLineIds.includes(subway),
+    );
+    if (!segment) {
+      throw new Error('Missing Kyoto Subway Tozai data');
+    }
+    const through = createRide(
+      'sk:ride:kansai:e7-through-network',
+      subway,
+      segment.fromStationId,
+      segment.toStationId,
+    );
+    const store = new MemoryJourneyStoreFixture(kansaiTrackGraph, [
+      missing,
+      tooEarly,
+      firstDay,
+      through,
+    ]);
+    const snapshot = await store.readJourney(createTestQuery());
+    if (!snapshot.ok) {
+      throw new Error('Failed to read journey');
+    }
+    const assign = vi.fn();
+    render(
+      <VehicleDetailPanel
+        series={catalogSeries(KEIHAN)}
+        snapshot={snapshot.value}
+        trackGraph={kansaiTrackGraph}
+        theme="light"
+        lang="zh-CN"
+        stageComponent={MockStage}
+        onAssignVehicle={assign}
+      />,
+    );
+    const select = screen.getByLabelText('选择一条已保存的乘车记录');
+    const confirm = screen.getByRole('button', { name: '确认为本次实乘车型' });
+    const values = (label: string) =>
+      Array.from(
+        screen.getByRole('group', { name: label }).querySelectorAll('option'),
+        ({ value }) => value,
+      );
+    expect(values('线路匹配的候选')).toEqual([firstDay.ride.id]);
+    expect(values('资料不足，需自行核实')).toEqual([missing.ride.id, through.ride.id]);
+    expect(select).toHaveValue('');
+    expect(confirm).toBeDisabled();
+    fireEvent.change(select, { target: { value: through.ride.id } });
+    expect(screen.getByText('现有资料不足。请确认你记得实际乘坐的是此车型。')).toBeVisible();
+    fireEvent.click(confirm);
+    expect(assign).toHaveBeenCalledExactlyOnceWith(through.ride.id, KEIHAN);
+  });
+
+  it('keeps historical confirmations clearable from their own series and respects an undo', async () => {
+    const jrHistory = jrKyotoRide('sk:ride:kansai:e7-old-keihan', { vehicleSeriesId: KEIHAN });
+    const jrSeries = 'sk:vehicle:jp:jr-west-225';
+    const otherHistory = keihanRide('sk:ride:kansai:e7-old-jr', { vehicleSeriesId: jrSeries });
+    const store = new MemoryJourneyStoreFixture(kansaiTrackGraph, [jrHistory, otherHistory]);
+    const read = async () => {
+      const snapshot = await store.readJourney(createTestQuery());
+      if (!snapshot.ok) {
+        throw new Error('Failed to read journey');
+      }
+      return snapshot.value;
+    };
+    const assign = vi.fn(async (id: SkId<'ride'>, seriesId: SkId<'vehicle'> | null) => {
+      if (id !== jrHistory.ride.id) {
+        throw new Error('Unexpected historical record edit');
+      }
+      const result = await store.editRide({
+        ...jrHistory,
+        ride: { ...jrHistory.ride, vehicleSeriesId: seriesId },
+      });
+      expect(result.ok).toBe(true);
+    });
+    const panel = async (id = KEIHAN as SkId<'vehicle'>) => (
+      <VehicleDetailPanel
+        series={catalogSeries(id)}
+        snapshot={await read()}
+        trackGraph={kansaiTrackGraph}
+        theme="light"
+        lang="zh-CN"
+        stageComponent={MockStage}
+        onAssignVehicle={assign}
+      />
+    );
+    const { rerender } = render(await panel());
+    const select = screen.getByLabelText('选择一条已保存的乘车记录');
+    const historical = screen.getByRole('group', { name: '已确认此车型' });
+    expect(historical.querySelectorAll('option')).toHaveLength(1);
+    expect(historical.querySelector('option')).toHaveValue(jrHistory.ride.id);
+    expect(select).toHaveValue('');
+    fireEvent.change(select, { target: { value: jrHistory.ride.id } });
+    expect(screen.getByRole('button', { name: '确认为本次实乘车型' })).toBeDisabled();
+    await act(async () =>
+      fireEvent.click(screen.getByRole('button', { name: '清除该次记录车型' })),
+    );
+    expect(assign).toHaveBeenCalledExactlyOnceWith(jrHistory.ride.id, null);
+    rerender(await panel());
+    expect(screen.getByText(/没有可确认的记录/)).toBeVisible();
+    expect(
+      (await read()).timeline.find(({ ride }) => ride.id === otherHistory.ride.id)?.ride
+        .vehicleSeriesId,
+    ).toBe(jrSeries);
+
+    const undone = await store.undoRide(jrHistory.ride.id);
+    expect(undone.ok).toBe(true);
+    rerender(await panel(jrSeries));
+    expect(screen.getByLabelText('选择一条已保存的乘车记录')).toHaveValue('');
+    rerender(await panel());
+    expect(screen.getByRole('group', { name: '已确认此车型' }).querySelector('option')).toHaveValue(
+      jrHistory.ride.id,
+    );
+    expect(screen.getByLabelText('选择一条已保存的乘车记录')).toHaveValue('');
+    expect(assign).toHaveBeenCalledTimes(1);
   });
 });

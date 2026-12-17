@@ -1,6 +1,16 @@
 import { readFileSync } from 'node:fs';
 import { expect, type Page } from '@playwright/test';
 import { FEATURED_VEHICLE_SERIES_IDS } from '@senkiro/rolling-stock/catalog';
+import {
+  confirmRide,
+  enterRide,
+  entry,
+  journey,
+  nav,
+  openEntry,
+  pickEntry,
+  selectEntryCandidate,
+} from './exit-gate-3-cases.ts';
 import { testForSpecFile } from './windows-spec-isolation.ts';
 
 const test = testForSpecFile(import.meta.url);
@@ -135,4 +145,48 @@ test('no WebGL retains the SVG without requesting Draco @cross', async ({ page }
   await page.goto(`${gallery}&vehicle=${keihan}`);
   await expect(page.locator('[data-webgl-fallback] svg')).toBeVisible();
   expect(requests).toEqual([]);
+});
+
+test('E7 Keihan 8000 accepts a Keihan ride and excludes the JR Kyoto ride @cross @render', async ({
+  page,
+}) => {
+  await openEntry(page);
+  await enterRide(page);
+  await confirmRide(page);
+  await page.getByRole('button', { name: journey.addManualRide, exact: true }).click();
+  const form = page.locator('[data-ride-entry]');
+  await pickEntry(form, entry.board, 'sk:station:kansai:keihan-yodoyabashi');
+  await pickEntry(form, entry.alight, 'sk:station:kansai:keihan-ksj-007141');
+  await selectEntryCandidate(form, 'sk:line:kansai:keihan-main');
+  await confirmRide(page);
+
+  const vehicles = page.getByRole('link', { name: nav.vehicles, exact: true });
+  const keihanCard = page.locator(`[data-series-card="${keihan}"]`);
+  await vehicles.click();
+  await keihanCard.click();
+  const select = page.getByRole('combobox', { name: '选择一条已保存的乘车记录' });
+  await expect(select).toHaveValue('');
+  await expect(select.locator('option').filter({ hasText: /西大路.*桂川/ })).toHaveCount(0);
+  const confirm = page.getByRole('button', { name: '确认为本次实乘车型' });
+  await expect(confirm).toBeDisabled();
+  const ride = select.locator('option').filter({ hasText: /淀屋桥.*北滨/ });
+  await expect(ride).toHaveCount(1);
+  const id = await ride.getAttribute('value');
+  if (!id) {
+    throw new Error('Keihan ride has no saved ID');
+  }
+  await select.selectOption(id);
+  await confirm.click();
+  await expect(page.locator('[data-ridden-badge]')).toHaveText('已实乘');
+  await expect(confirm).toBeDisabled();
+
+  await page.getByRole('link', { name: nav.journey, exact: true }).click();
+  await vehicles.click();
+  await keihanCard.click();
+  await expect(page.locator('[data-ridden-badge]')).toHaveText('已实乘');
+  await expect(select).toHaveValue('');
+  await select.selectOption(id);
+  await page.getByRole('button', { name: '清除该次记录车型' }).click();
+  await expect(page.locator('[data-ridden-badge]')).toHaveText('未确认实乘');
+  await expect(select.locator('option').filter({ hasText: /西大路.*桂川/ })).toHaveCount(0);
 });
