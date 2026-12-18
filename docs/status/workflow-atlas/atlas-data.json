@@ -1,7 +1,7 @@
 {
   "snapshot": {
-    "hash": "473fe0ad4423c73cf61d11467d5a63ddb1f2248c",
-    "date": "2026-12-17T21:58:01+08:00",
+    "hash": "ac77ca4831a62d264ed01b44dbdbff60ee518ef1",
+    "date": "2026-12-18T12:53:12+08:00",
     "at": "2026-12-17T21:29:56+08:00",
     "summary": "Phase 3.5 第二轮 15 单已合入集成线，E1、E3、E4、E7、E10 已修复。余 7 个 E 项，另列 WebKit 图库风险与发布前验收。main 仍为 a489c20。",
     "path": "docs/status/project-status.json"
@@ -13464,14 +13464,42 @@
             "insertions": 167,
             "deletions": 449
           }
+        },
+        {
+          "hash": "75e8da35ae7dc0c1d08c92c72af3018a2802c739",
+          "parents": [
+            "473fe0ad4423c73cf61d11467d5a63ddb1f2248c"
+          ],
+          "date": "2026-12-17T22:06:08+08:00",
+          "author": "Morii9961",
+          "subject": "docs(status): refresh workflow atlas with standardized Wave 6 (W6-S1..S7) naming",
+          "shortstat": {
+            "files": 6,
+            "insertions": 1280,
+            "deletions": 2203
+          }
+        },
+        {
+          "hash": "ac77ca4831a62d264ed01b44dbdbff60ee518ef1",
+          "parents": [
+            "bbbf326784e14fa3ce66edd2caae6f02dd551d5d"
+          ],
+          "date": "2026-12-18T12:53:12+08:00",
+          "author": "Morii9961",
+          "subject": "docs(status): record P3.5-W6-S6 acceptance and merge on integration/phase-3.5",
+          "shortstat": {
+            "files": 4,
+            "insertions": 14,
+            "deletions": 10
+          }
         }
       ],
       "signals": [],
       "milestones": [],
       "shortstat": {
-        "files": 464,
-        "insertions": 27536,
-        "deletions": 3996
+        "files": 474,
+        "insertions": 28830,
+        "deletions": 6209
       },
       "touched": [],
       "packages": [],
@@ -17014,73 +17042,109 @@
       "phase": "P3.5-R2",
       "lane": "parallel-6",
       "wave": "W6",
-      "state": "not_opened",
+      "state": "merged",
       "title": "车辆筛选范围说明（原 E11）",
       "branch": "feat/p35-w6-s6-vehicle-filter",
-      "base": null,
-      "declaredBase": null,
+      "base": "75e8da35ae7dc0c1d08c92c72af3018a2802c739",
+      "declaredBase": "75e8da35ae7dc0c1d08c92c72af3018a2802c739",
       "worktree": "E:/Workteree/SENKIRO/p35-w6-s6-vehicle-filter",
-      "crew": [],
-      "nextCrew": "Gemini",
+      "crew": [
+        "Gemini"
+      ],
+      "nextCrew": null,
       "relay": null,
-      "starts": null,
-      "merges": [],
-      "commits": [],
-      "signals": [],
-      "milestones": [
+      "starts": "c74fca5a2b29cdba451923f5c87c2f83653b61c3",
+      "merges": [
         {
-          "id": "M1",
-          "label": "查 `serviceFilterLabel`、服务候选来源及旧文案断言，核实当前可用服务范围。",
-          "path": "docs/dispatch/phase-3.5/round-2/remaining-work.md#w6-s6-车辆筛选范围说明",
-          "hashes": [],
-          "recorded": false
-        },
-        {
-          "id": "M2",
-          "label": "用三语短标签和可访问提示说明现有服务筛选仅覆盖关西机场线（若实际数据范围已变则按实际结果描述，不写死错误结论），不改变车型候选逻辑或确认写入。",
-          "path": "docs/dispatch/phase-3.5/round-2/remaining-work.md#w6-s6-车辆筛选范围说明",
-          "hashes": [],
-          "recorded": false
-        },
-        {
-          "id": "M3",
-          "label": "空行程与非机场线行程均不暗示已选乘车；切换及清除筛选，检查结果、键盘可达和手机换行；保留 `W6-S3`（原 E7）空选、无关 JR 排除和原许可展示。",
-          "path": "docs/dispatch/phase-3.5/round-2/remaining-work.md#w6-s6-车辆筛选范围说明",
-          "hashes": [],
-          "recorded": false
+          "hash": "bbbf326784e14fa3ce66edd2caae6f02dd551d5d",
+          "parents": [
+            "75e8da35ae7dc0c1d08c92c72af3018a2802c739",
+            "7f5df4f186020318d21063a9a2633f7f20e07a28"
+          ],
+          "date": "2026-12-18T12:51:59+08:00",
+          "author": "Morii9961",
+          "subject": "merge(phase-3.5): accept P3.5-W6-S6 vehicle filter scope clarification",
+          "kind": "unit",
+          "label": "按候选规则动态核验并补充三语车辆筛选范围说明",
+          "packages": [
+            "web"
+          ]
         }
       ],
+      "commits": [
+        {
+          "hash": "c74fca5a2b29cdba451923f5c87c2f83653b61c3",
+          "parents": [
+            "75e8da35ae7dc0c1d08c92c72af3018a2802c739"
+          ],
+          "date": "2026-12-18T12:37:28+08:00",
+          "author": "Morii9961",
+          "subject": "fix(vehicles): clarify Kansai Airport service filter scope in three locales",
+          "shortstat": {
+            "files": 4,
+            "insertions": 292,
+            "deletions": 10
+          }
+        },
+        {
+          "hash": "7f5df4f186020318d21063a9a2633f7f20e07a28",
+          "parents": [
+            "c74fca5a2b29cdba451923f5c87c2f83653b61c3"
+          ],
+          "date": "2026-12-18T12:37:52+08:00",
+          "author": "Morii9961",
+          "subject": "docs(dispatch): add P3.5-W6-S6 vehicle filter scope report",
+          "shortstat": {
+            "files": 1,
+            "insertions": 75,
+            "deletions": 0
+          }
+        }
+      ],
+      "signals": [],
+      "milestones": [],
       "shortstat": {
-        "files": 0,
-        "insertions": 0,
-        "deletions": 0
+        "files": 5,
+        "insertions": 367,
+        "deletions": 10
       },
-      "touched": [],
+      "touched": [
+        "web"
+      ],
       "packages": [],
       "owned": [
-        "报告及 `apps/web/src/features/vehicles/{VehicleGallery.tsx,vehicles-messages.ts}`、`apps/web/tests/mvpr-vehicles/vehicles-mvpr.test.tsx`、`apps/web/tests/e2e/p35v2-vehicles.spec.ts`。"
+        "范围见派单与追加批复，合入内容见下方提交记录"
       ],
       "phase0Details": [],
       "readOnly": [],
       "decisions": [
         {
-          "text": "已按 Wave 6 规范重命名并建树放行",
+          "text": "7f5df4f 合入 bbbf326（fonts 100%、check 15/15、车辆单测 17/17、四端车辆 E2E 35/35、14 截图零溢出）",
           "path": "docs/status/project-status.json"
-        },
-        {
-          "text": "立即开 Gemini 4 Neon 窗口，补三语筛选范围说明",
-          "path": "docs/dispatch/phase-3.5/round-2/remaining-work.md#w6-s6-车辆筛选范围说明"
         }
       ],
-      "evidence": [],
-      "links": [
+      "evidence": [
         {
-          "path": "docs/dispatch/phase-3.5/round-2/remaining-work.md#w6-s6-车辆筛选范围说明",
-          "label": "派单书"
+          "path": "docs/dispatch/reports/p35-w6-s6-vehicle-filter.md",
+          "text": "`pnpm exec biome check --write apps/web/src/features/vehicles/vehicles-messages.ts apps/web/src/features/vehicles/VehicleGallery.tsx apps/web/tests/mvpr-vehicles/vehicles-mvpr.test.tsx apps/web/tests/e2e/p35v2-vehicles.spec.ts` → Exit `0`（`Checked 4 files in 17ms. Fixed 1 file.`）"
         },
         {
-          "path": "docs/dispatch/phase-3.5/round-2/remaining-prompts.md",
-          "label": "启动词"
+          "path": "docs/dispatch/reports/p35-w6-s6-vehicle-filter.md",
+          "text": "`pnpm check`（含 `biome check --error-on-warnings .` 702 files 与 `turbo run typecheck` 15/15 包）→ Exit `0`（`15 successful, 15 total`）"
+        },
+        {
+          "path": "docs/dispatch/reports/p35-w6-s6-vehicle-filter.md",
+          "text": "`apps/web`（`$env:SENKIRO_E2E_PORT = '27815'`）: `pnpm exec playwright test p35v2-vehicles.spec.ts '--reporter=list,json' '--output=E:\\Workteree\\SENKIRO-evidence\\2026-12-18\\p35-w6-s6-vehicle-filter\\e2e-artifacts'` → Exit `0`（`35 passed (3.5m)`：`chromium` 9/9、`chromium-software` 8/8、`firefox` 9/9、`webkit` 9/9；结果 JSON: `E:\\Workteree\\SENKIRO-evidence\\2026-12-18\\p35-w6-s6-vehicle-filter\\e2e-vehicles.json`）"
+        }
+      ],
+      "links": [
+        {
+          "path": "docs/dispatch/phase-3.5/round-2/remaining-work.md",
+          "label": "批复与集成验收"
+        },
+        {
+          "path": "docs/dispatch/reports/p35-w6-s6-vehicle-filter.md",
+          "label": "交接报告"
         },
         {
           "path": "docs/dispatch/phase-3.5/README.md",
@@ -17094,8 +17158,8 @@
       "dispatch": {
         "role": "W6-S6",
         "executor": "Gemini 4 Neon",
-        "summary": "已按 Wave 6 规范重命名并建树放行",
-        "next": "立即开 Gemini 4 Neon 窗口，补三语筛选范围说明"
+        "summary": "7f5df4f 合入 bbbf326（fonts 100%、check 15/15、车辆单测 17/17、四端车辆 E2E 35/35、14 截图零溢出）",
+        "next": "无，全仓全量回归留待双线终验"
       }
     },
     {
@@ -23821,6 +23885,81 @@
         "ui-kit"
       ],
       "validation": null
+    },
+    {
+      "hash": "75e8da35ae7dc0c1d08c92c72af3018a2802c739",
+      "label": "docs(status): refresh workflow atlas with standardized Wave 6 (W6-S1..S7) naming",
+      "phase": "P3.5-R2",
+      "unitId": "P3.5-R2-Coord",
+      "date": "2026-12-17T22:06:08+08:00",
+      "workspaces": [
+        "web",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "bbbf326784e14fa3ce66edd2caae6f02dd551d5d",
+      "label": "按候选规则动态核验并补充三语车辆筛选范围说明",
+      "phase": "P3.5-R2",
+      "unitId": "P3.5-W6-S6",
+      "date": "2026-12-18T12:51:59+08:00",
+      "workspaces": [
+        "web",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "ac77ca4831a62d264ed01b44dbdbff60ee518ef1",
+      "label": "docs(status): record P3.5-W6-S6 acceptance and merge on integration/phase-3.5",
+      "phase": "P3.5-R2",
+      "unitId": "P3.5-R2-Coord",
+      "date": "2026-12-18T12:53:12+08:00",
+      "workspaces": [
+        "web",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit"
+      ],
+      "validation": null
     }
   ],
   "matrix": [
@@ -24006,8 +24145,8 @@
     }
   ],
   "kpis": {
-    "commits": 670,
-    "merges": 79,
+    "commits": 674,
+    "merges": 80,
     "relays": 19,
     "parallelMean": 3,
     "parallelPeak": 4
