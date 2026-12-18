@@ -10,7 +10,7 @@
 | **`P3.5-W6-S2`** | 原 E4、E10 | 关东低缩放标签与手机抽屉手势 | Claude Opus 5.5 → Codex Sol | **已合入 `da81cdb` + `b2a2a51`** | `p35v2-atlas-legibility` / `feat/p35v2-atlas-legibility` |
 | **`P3.5-W6-S3`** | 原 E7 | 实乘车型确认与三语许可说明 | Codex Sol | **已合入 `d3141d0`** | `p35v2-vehicle-confirm` / `feat/p35v2-vehicle-confirm` |
 | **`P3.5-W6-S4`** | 原 E1 | 跨段连络纪念票与覆盖快照 | Codex Sol | **已合入 `a0c7f00`** | `p35v2-connection-ticket` / `feat/p35v2-connection-ticket` |
-| **`P3.5-W6-S5`** | 原 E6 | [单段票详情先显示站名](#w6-s5-单段票详情先显示站名) | **Gemini 4 Neon** | **已建树放行 · 立即开窗** | `E:\Workteree\SENKIRO\p35-w6-s5-ticket-names` / `feat/p35-w6-s5-ticket-names` |
+| **`P3.5-W6-S5`** | 原 E6 | [单段票详情先显示站名](#w6-s5-单段票详情先显示站名) | **Gemini 4 Neon** | **已合入 `10e0ebe`** | `E:\Workteree\SENKIRO\p35-w6-s5-ticket-names` / `feat/p35-w6-s5-ticket-names` |
 | **`P3.5-W6-S6`** | 原 E11 | [车辆筛选范围说明](#w6-s6-车辆筛选范围说明) | **Gemini 4 Neon** | **已合入 `bbbf326`** | `E:\Workteree\SENKIRO\p35-w6-s6-vehicle-filter` / `feat/p35-w6-s6-vehicle-filter` |
 | **`P3.5-W6-S7`** | 原 E8 | [英日文控件与服务名](#w6-s7-英日文控件与服务名) | **Gemini 4 Neon** | **已建树放行 · 立即开窗** | `E:\Workteree\SENKIRO\p35-w6-s7-locale-fit` / `feat/p35-w6-s7-locale-fit` |
 
@@ -40,6 +40,8 @@
 1. **M1**　从 `data-actual-stations` 复现，分清单段实乘站名、票面印字和 `W6-S4`（原 E1）连络票覆盖快照。
 2. **M2**　单段优先使用既有 `stationLabel` 显示可读站名；无可读名时给三语说明，原站 ID 置于可键盘展开的核对区，禁止编名。保持原票面、导出、海报和存储语义不变。
 3. **M3**　单段默认无可见 `sk:station`，展开后精确显示两个原 ID。测缺名、原乘车已删、市内制度起讫不同、历史票及 `W6-S4` 两段连络票；导出前后核对站名、水印和缺值。
+
+- **验收：合入（2026-12-18）**：回交 `3d2ac86bc4ed16bc33fef4dd211ab28269e5ae01`（代码 `95a3c8d`），两笔提交署名核验通过，6 处改动 100% 落于 `ownedPaths`；无冲突 `--no-ff` 合入 `10e0ebe824b67e9eb4965ff1a3a06a2837d52df2`。集成树实测 `fonts:check`（1,809 CJK 100%）、`pnpm check`（Biome 702 文件 + 15/15 typecheck）、票面单测 15/15 与 `@senkiro/web` 构建全绿；工单侧四浏览器 `p35v2-tickets.spec.ts` 20/20 通过（2 按需图集跳过）、18 张三语明暗与展开/连络对照截图零溢出。全仓全量单测与全量 E2E 留待 Wave 6 收尾后随双线终验统一复跑。
 
 ## W6-S6 车辆筛选范围说明
 
