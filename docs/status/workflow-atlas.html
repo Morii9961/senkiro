@@ -600,8 +600,8 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
   </dialog>
   <script id="atlas-data" type="application/json">{
   "snapshot": {
-    "hash": "ac77ca4831a62d264ed01b44dbdbff60ee518ef1",
-    "date": "2026-12-18T12:53:12+08:00",
+    "hash": "f90943635757cc652dc42984b69bd027ad881e2f",
+    "date": "2026-12-18T12:58:38+08:00",
     "at": "2026-12-17T21:29:56+08:00",
     "summary": "Phase 3.5 第二轮 15 单已合入集成线，E1、E3、E4、E7、E10 已修复。余 7 个 E 项，另列 WebKit 图库风险与发布前验收。main 仍为 a489c20。",
     "path": "docs/status/project-status.json"
@@ -14092,14 +14092,42 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
             "insertions": 14,
             "deletions": 10
           }
+        },
+        {
+          "hash": "c8701872ad8fd64cc6fad6492778eef41c87deed",
+          "parents": [
+            "ac77ca4831a62d264ed01b44dbdbff60ee518ef1"
+          ],
+          "date": "2026-12-18T12:55:51+08:00",
+          "author": "Morii9961",
+          "subject": "docs(status): refresh workflow atlas for P3.5-W6-S6 merge",
+          "shortstat": {
+            "files": 4,
+            "insertions": 381,
+            "deletions": 100
+          }
+        },
+        {
+          "hash": "f90943635757cc652dc42984b69bd027ad881e2f",
+          "parents": [
+            "10e0ebe824b67e9eb4965ff1a3a06a2837d52df2"
+          ],
+          "date": "2026-12-18T12:58:38+08:00",
+          "author": "Morii9961",
+          "subject": "docs(status): record P3.5-W6-S5 acceptance and merge on integration/phase-3.5",
+          "shortstat": {
+            "files": 4,
+            "insertions": 14,
+            "deletions": 10
+          }
         }
       ],
       "signals": [],
       "milestones": [],
       "shortstat": {
-        "files": 474,
-        "insertions": 28830,
-        "deletions": 6209
+        "files": 482,
+        "insertions": 29225,
+        "deletions": 6319
       },
       "touched": [],
       "packages": [],
@@ -17553,73 +17581,113 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "phase": "P3.5-R2",
       "lane": "parallel-5",
       "wave": "W6",
-      "state": "not_opened",
+      "state": "merged",
       "title": "单段票详情先显示站名（原 E6）",
       "branch": "feat/p35-w6-s5-ticket-names",
-      "base": null,
-      "declaredBase": null,
+      "base": "75e8da35ae7dc0c1d08c92c72af3018a2802c739",
+      "declaredBase": "75e8da35ae7dc0c1d08c92c72af3018a2802c739",
       "worktree": "E:/Workteree/SENKIRO/p35-w6-s5-ticket-names",
-      "crew": [],
-      "nextCrew": "Gemini",
+      "crew": [
+        "Gemini"
+      ],
+      "nextCrew": null,
       "relay": null,
-      "starts": null,
-      "merges": [],
-      "commits": [],
-      "signals": [],
-      "milestones": [
+      "starts": "95a3c8d2378fcacbb857be3dd34af5269dff611d",
+      "merges": [
         {
-          "id": "M1",
-          "label": "从 `data-actual-stations` 复现，分清单段实乘站名、票面印字和 `W6-S4`（原 E1）连络票覆盖快照。",
-          "path": "docs/dispatch/phase-3.5/round-2/remaining-work.md#w6-s5-单段票详情先显示站名",
-          "hashes": [],
-          "recorded": false
-        },
-        {
-          "id": "M2",
-          "label": "单段优先使用既有 `stationLabel` 显示可读站名；无可读名时给三语说明，原站 ID 置于可键盘展开的核对区，禁止编名。保持原票面、导出、海报和存储语义不变。",
-          "path": "docs/dispatch/phase-3.5/round-2/remaining-work.md#w6-s5-单段票详情先显示站名",
-          "hashes": [],
-          "recorded": false
-        },
-        {
-          "id": "M3",
-          "label": "单段默认无可见 `sk:station`，展开后精确显示两个原 ID。测缺名、原乘车已删、市内制度起讫不同、历史票及 `W6-S4` 两段连络票；导出前后核对站名、水印和缺值。",
-          "path": "docs/dispatch/phase-3.5/round-2/remaining-work.md#w6-s5-单段票详情先显示站名",
-          "hashes": [],
-          "recorded": false
+          "hash": "10e0ebe824b67e9eb4965ff1a3a06a2837d52df2",
+          "parents": [
+            "c8701872ad8fd64cc6fad6492778eef41c87deed",
+            "3d2ac86bc4ed16bc33fef4dd211ab28269e5ae01"
+          ],
+          "date": "2026-12-18T12:57:25+08:00",
+          "author": "Morii9961",
+          "subject": "merge(phase-3.5): accept P3.5-W6-S5 readable station names in single-ride ticket detail",
+          "kind": "unit",
+          "label": "单段纪念票详情优先显示可读站名，原站 ID 收纳于可键盘展开核对区",
+          "packages": [
+            "web"
+          ]
         }
       ],
+      "commits": [
+        {
+          "hash": "95a3c8d2378fcacbb857be3dd34af5269dff611d",
+          "parents": [
+            "75e8da35ae7dc0c1d08c92c72af3018a2802c739"
+          ],
+          "date": "2026-12-18T12:41:00+08:00",
+          "author": "Morii9961",
+          "subject": "fix(tickets-museum): show readable station names first in single-ride detail",
+          "shortstat": {
+            "files": 5,
+            "insertions": 802,
+            "deletions": 25
+          }
+        },
+        {
+          "hash": "3d2ac86bc4ed16bc33fef4dd211ab28269e5ae01",
+          "parents": [
+            "95a3c8d2378fcacbb857be3dd34af5269dff611d"
+          ],
+          "date": "2026-12-18T12:41:33+08:00",
+          "author": "Morii9961",
+          "subject": "docs(dispatch): report P3.5-W6-S5 ticket detail station names",
+          "shortstat": {
+            "files": 1,
+            "insertions": 83,
+            "deletions": 0
+          }
+        }
+      ],
+      "signals": [],
+      "milestones": [],
       "shortstat": {
-        "files": 0,
-        "insertions": 0,
-        "deletions": 0
+        "files": 6,
+        "insertions": 885,
+        "deletions": 25
       },
-      "touched": [],
+      "touched": [
+        "web"
+      ],
       "packages": [],
       "owned": [
-        "报告及 `apps/web/src/features/tickets-museum/{TicketMuseum.tsx,face-messages.ts,museum.module.css}`、`apps/web/tests/tickets-museum/ticket-museum.test.tsx`、`apps/web/tests/e2e/p35v2-tickets.spec.ts`。"
+        "范围见派单与追加批复，合入内容见下方提交记录"
       ],
       "phase0Details": [],
       "readOnly": [],
       "decisions": [
         {
-          "text": "已按 Wave 6 规范重命名并建树放行",
+          "text": "3d2ac86 合入 10e0ebe（fonts 100%、check 15/15、票面单测 15/15、四端票面 E2E 20/20、18 截图零溢出）",
           "path": "docs/status/project-status.json"
-        },
-        {
-          "text": "立即开 Gemini 4 Neon 窗口，改为站名并保护 W6-S4 快照",
-          "path": "docs/dispatch/phase-3.5/round-2/remaining-work.md#w6-s5-单段票详情先显示站名"
         }
       ],
-      "evidence": [],
-      "links": [
+      "evidence": [
         {
-          "path": "docs/dispatch/phase-3.5/round-2/remaining-work.md#w6-s5-单段票详情先显示站名",
-          "label": "派单书"
+          "path": "docs/dispatch/reports/p35-w6-s5-ticket-names.md",
+          "text": "| 根目录检查 | `pnpm check` | `0` | Biome check（702 文件，0 错误/警告）+ Turbo `typecheck`（15/15 包成功，3.781s） |"
         },
         {
-          "path": "docs/dispatch/phase-3.5/round-2/remaining-prompts.md",
-          "label": "启动词"
+          "path": "docs/dispatch/reports/p35-w6-s5-ticket-names.md",
+          "text": "| 定点单测 | `pnpm --filter @senkiro/web exec vitest run tests/tickets-museum/ticket-museum.test.tsx` | `0` | 1 文件 15 项测试全通过（1.65s / 692ms） |"
+        },
+        {
+          "path": "docs/dispatch/reports/p35-w6-s5-ticket-names.md",
+          "text": "| 定点 E2E（全配置） | `$env:SENKIRO_E2E_PORT=\"27810\"; pnpm exec playwright test tests/e2e/p35v2-tickets.spec.ts` | `0` | 22 项收集：20 passed，2 skipped（仅既有 `SENKIRO_TICKET_SHOTS` 明暗按需图集），耗时 2.4m（Chromium 6/6 + 2 skip、Chromium-Software 2/2、Firefox 6/6、WebKit 6/6） |"
+        },
+        {
+          "path": "docs/dispatch/reports/p35-w6-s5-ticket-names.md",
+          "text": "初次运行 `pnpm check` 退出 `1`（仅 Biome format 对 3 个新建/修改文件的换行风格提示）；执行定向 `biome format --write` 仅格式化白名单 5 个文件后，`pnpm check`、`vitest` 与 `vite build` 全部通过（退出 `0`）。"
+        }
+      ],
+      "links": [
+        {
+          "path": "docs/dispatch/phase-3.5/round-2/remaining-work.md",
+          "label": "批复与集成验收"
+        },
+        {
+          "path": "docs/dispatch/reports/p35-w6-s5-ticket-names.md",
+          "label": "交接报告"
         },
         {
           "path": "docs/dispatch/phase-3.5/README.md",
@@ -17633,8 +17701,8 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "dispatch": {
         "role": "W6-S5",
         "executor": "Gemini 4 Neon",
-        "summary": "已按 Wave 6 规范重命名并建树放行",
-        "next": "立即开 Gemini 4 Neon 窗口，改为站名并保护 W6-S4 快照"
+        "summary": "3d2ac86 合入 10e0ebe（fonts 100%、check 15/15、票面单测 15/15、四端票面 E2E 20/20、18 截图零溢出）",
+        "next": "无，全仓全量回归留待双线终验"
       }
     },
     {
@@ -24560,6 +24628,81 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
         "ui-kit"
       ],
       "validation": null
+    },
+    {
+      "hash": "c8701872ad8fd64cc6fad6492778eef41c87deed",
+      "label": "docs(status): refresh workflow atlas for P3.5-W6-S6 merge",
+      "phase": "P3.5-R2",
+      "unitId": "P3.5-R2-Coord",
+      "date": "2026-12-18T12:55:51+08:00",
+      "workspaces": [
+        "web",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "10e0ebe824b67e9eb4965ff1a3a06a2837d52df2",
+      "label": "单段纪念票详情优先显示可读站名，原站 ID 收纳于可键盘展开核对区",
+      "phase": "P3.5-R2",
+      "unitId": "P3.5-W6-S5",
+      "date": "2026-12-18T12:57:25+08:00",
+      "workspaces": [
+        "web",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "f90943635757cc652dc42984b69bd027ad881e2f",
+      "label": "docs(status): record P3.5-W6-S5 acceptance and merge on integration/phase-3.5",
+      "phase": "P3.5-R2",
+      "unitId": "P3.5-R2-Coord",
+      "date": "2026-12-18T12:58:38+08:00",
+      "workspaces": [
+        "web",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit"
+      ],
+      "validation": null
     }
   ],
   "matrix": [
@@ -24745,8 +24888,8 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
     }
   ],
   "kpis": {
-    "commits": 674,
-    "merges": 80,
+    "commits": 678,
+    "merges": 81,
     "relays": 19,
     "parallelMean": 3,
     "parallelPeak": 4
