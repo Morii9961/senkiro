@@ -103,6 +103,9 @@
 }
 
 .filterSelect {
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
   min-height: 32px;
   padding: 4px 10px;
   border-radius: 0;
@@ -111,6 +114,12 @@
   background: var(--sk-color-surface-sunken);
   color: var(--sk-color-text);
   font-size: var(--sk-text-sm, 0.8125rem);
+  text-overflow: ellipsis;
+}
+
+.filterSelect:focus-visible {
+  outline: 2px solid var(--sk-color-focus);
+  outline-offset: 2px;
 }
 
 .loadingNote {
