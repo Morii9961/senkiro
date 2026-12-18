@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { expect, type Page } from '@playwright/test';
 import { FEATURED_VEHICLE_SERIES_IDS } from '@senkiro/rolling-stock/catalog';
+import { VEHICLES_MESSAGES } from '../../src/features/vehicles/vehicles-messages.ts';
 import {
   confirmRide,
   enterRide,
@@ -250,4 +251,85 @@ test('E7 localizes vehicle citations and retains the original references @cross 
       sources.locator('p').filter({ hasText: /AGPL-3.0-only.*MIT \/ CC BY 4.0/ }),
     ).toBeVisible();
   }
+});
+
+test('W6-S6 service filter states Kansai Airport scope across locales, clears cleanly, and stays reachable @cross @render', async ({
+  page,
+}) => {
+  const locales = ['zh-CN', 'ja', 'en'] as const;
+  for (const viewport of [
+    { width: 1440, height: 900 },
+    { width: 390, height: 844 },
+  ]) {
+    await page.setViewportSize(viewport);
+    for (const lang of locales) {
+      const m = VEHICLES_MESSAGES[lang];
+      await page.goto(`${gallery}&pane=full&lang=${lang}`);
+      const filter = page.getByRole('combobox', { name: m.serviceFilterLabel });
+      await expect(filter).toBeVisible();
+      await expect(filter).toHaveValue('');
+      const hintId = await filter.getAttribute('aria-describedby');
+      expect(hintId).toBeTruthy();
+      const hint = page.locator('[data-service-filter-scope]');
+      await expect(hint).toHaveAttribute('id', hintId ?? '');
+      await expect(hint).toBeVisible();
+      await expect(hint).toHaveText(m.serviceFilterScopeHint);
+      await expect(page.locator('[data-service-candidates-section]')).toHaveCount(0);
+
+      await filter.focus();
+      await expect(filter).toBeFocused();
+      await filter.selectOption('jr-west:kanku-rapid');
+      const candidates = page.locator('[data-service-candidates-section]');
+      await expect(candidates).toBeVisible();
+      await expect(candidates.locator('[data-series-card]')).toHaveCount(2);
+
+      await filter.selectOption('');
+      await expect(filter).toHaveValue('');
+      await expect(page.locator('[data-service-candidates-section]')).toHaveCount(0);
+      await expect(page.locator('[data-series-card]')).toHaveCount(
+        FEATURED_VEHICLE_SERIES_IDS.length,
+      );
+
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth > window.innerWidth,
+      );
+      expect(overflow).toBe(false);
+      const hintBox = await hint.boundingBox();
+      const filterBox = await filter.boundingBox();
+      expect(hintBox).not.toBeNull();
+      expect(filterBox).not.toBeNull();
+      if (hintBox && filterBox) {
+        expect(hintBox.width).toBeGreaterThan(0);
+        expect(hintBox.x + hintBox.width).toBeLessThanOrEqual(viewport.width + 1);
+        expect(filterBox.x + filterBox.width).toBeLessThanOrEqual(viewport.width + 1);
+      }
+    }
+  }
+});
+
+test('W6-S6 non-airport saved ride leaves service filter unselected and preserves E7 exclusions @cross @render', async ({
+  page,
+}) => {
+  await openEntry(page);
+  await enterRide(page);
+  await confirmRide(page);
+
+  await page.getByRole('link', { name: nav.vehicles, exact: true }).click();
+  const m = VEHICLES_MESSAGES['zh-CN'];
+  const filter = page.getByRole('combobox', { name: m.serviceFilterLabel });
+  await expect(filter).toHaveValue('');
+  await expect(page.locator('[data-service-filter-scope]')).toHaveText(m.serviceFilterScopeHint);
+  await expect(page.locator('[data-card-ridden="true"]')).toHaveCount(0);
+
+  await filter.selectOption('jr-west:haruka');
+  await expect(page.locator('[data-external-candidates]')).toContainText('271');
+  await filter.selectOption('');
+  await expect(filter).toHaveValue('');
+  await expect(page.locator('[data-card-ridden="true"]')).toHaveCount(0);
+
+  await page.locator(`[data-series-card="${keihan}"]`).click();
+  const confirmBox = page.locator('[data-vehicle-confirm-box]');
+  await expect(confirmBox).toBeVisible();
+  await expect(confirmBox.getByRole('combobox')).toHaveCount(0);
+  await expect(confirmBox).toContainText(m.noEligibleRides);
 });

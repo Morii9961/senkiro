@@ -60,6 +60,9 @@ export interface VehiclesStrings {
   readonly contrast223Label: string;
   readonly contrast225Label: string;
   readonly serviceFilterLabel: string;
+  readonly serviceFilterLabelGeneral: string;
+  readonly serviceFilterScopeHint: string;
+  readonly serviceFilterScopeFallback: string;
   readonly serviceFilterAll: string;
   readonly searchLabel: string;
   readonly searchPlaceholder: string;
@@ -141,7 +144,12 @@ export const VEHICLES_MESSAGES: Readonly<Record<Locale, VehiclesStrings>> = {
     contrastFeatureLabel: '对比项',
     contrast223Label: 'JR 223 系',
     contrast225Label: 'JR 225 系',
-    serviceFilterLabel: '按关西机场线服务筛选候选',
+    serviceFilterLabel: '按服务筛选（仅关西机场线）',
+    serviceFilterLabelGeneral: '按服务筛选',
+    serviceFilterScopeHint:
+      '仅覆盖关西机场线相关服务候选，与已保存的乘车记录无关；其他线路可直接浏览或手动检索。',
+    serviceFilterScopeFallback:
+      '仅覆盖当前已收录的服务候选，与已保存的乘车记录无关；其他线路可直接浏览或手动检索。',
     serviceFilterAll: '全部图鉴（不限服务）',
     searchLabel: '手动检索车型',
     searchPlaceholder: '输入车系号或名称（如 281、N700S、ひのとり）',
@@ -225,7 +233,12 @@ export const VEHICLES_MESSAGES: Readonly<Record<Locale, VehiclesStrings>> = {
     contrastFeatureLabel: '比較項目',
     contrast223Label: 'JR 223系',
     contrast225Label: 'JR 225系',
-    serviceFilterLabel: '関西空港線の列車種別で候補を絞る',
+    serviceFilterLabel: '種別で絞る（関西空港線のみ）',
+    serviceFilterLabelGeneral: '種別で絞る',
+    serviceFilterScopeHint:
+      '現在は関西空港線関連の種別のみ対象で、保存済みの乗車記録とは無関係です。他路線は一覧または手動検索で確認できます。',
+    serviceFilterScopeFallback:
+      '現在は収録済みの種別のみ対象で、乗車記録とは無関係です。他路線は一覧または手動検索で確認できます。',
     serviceFilterAll: '全図鑑（種別指定なし）',
     searchLabel: '車種を手動検索',
     searchPlaceholder: '系列番号や名称を入力（例: 281, N700S, ひのとり）',
@@ -310,7 +323,12 @@ export const VEHICLES_MESSAGES: Readonly<Record<Locale, VehiclesStrings>> = {
     contrastFeatureLabel: 'Cue',
     contrast223Label: 'JR 223',
     contrast225Label: 'JR 225',
-    serviceFilterLabel: 'Filter by Kansai Airport service',
+    serviceFilterLabel: 'Filter by service (Kansai Airport only)',
+    serviceFilterLabelGeneral: 'Filter by service',
+    serviceFilterScopeHint:
+      'Covers Kansai Airport line services only and is independent of saved rides. Browse the catalog or search manually for other lines.',
+    serviceFilterScopeFallback:
+      'Covers catalogued service rules only and is independent of saved rides. Browse the catalog or search manually for other lines.',
     serviceFilterAll: 'Full catalog (no service filter)',
     searchLabel: 'Manual series search',
     searchPlaceholder: 'Search series code or name (e.g. 281, N700S, Hinotori)',
