@@ -347,6 +347,16 @@
   "needs_morii": [],
   "decisions": [
     {
+      "id": "station_live_props_and_led_matrix_2026_12_18",
+      "date": "2026-12-18",
+      "by": "morii",
+      "decision": "纳入 3D v2 与 Phase 4 开发路线：1）站台设施全面接入线路运行状态机与场景时钟实时联动（非静态摆设），涵盖多规格 ATOS LED 発車標（区分 16/24 点阵 3色/全彩/FPD 筐体与有效发光区黑边 + 真实像素灯珠/暗底网格 Shader + 日英轮播/进站闪烁/发车翻滚）、出発時機表示器、真实走针站台钟、红绿信号机与车掌复示器，以及雨棚下电缆桥架（ケーブルラック）、柱身テレスピ对讲箱、告示贴纸与非常停止按钮等写实微件；2）列车内饰采用模块化模板复用策略（3D v2 精修 E235 客舱顶灯/行李架/动态双 LCD，Phase 4 P4-S5 覆盖全车系 2D 布局 + 模块化 3D 半剖客室与可选驾驶室展示）。",
+      "refs": [
+        "docs/dispatch/phase-3.5/3d-v2/README.md",
+        "docs/plan-v1.0.md"
+      ]
+    },
+    {
       "id": "vehicle_interior_roadmap_2026_12_16",
       "date": "2026-12-16",
       "by": "morii",
