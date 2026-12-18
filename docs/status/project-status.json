@@ -1397,11 +1397,13 @@
         "title": "车辆筛选范围说明（原 E11）",
         "executor": "Gemini 4 Neon",
         "brief": "docs/dispatch/phase-3.5/round-2/remaining-work.md#w6-s6-车辆筛选范围说明",
+        "report": "docs/dispatch/reports/p35-w6-s6-vehicle-filter.md",
         "branch": "feat/p35-w6-s6-vehicle-filter",
         "worktree": "E:/Workteree/SENKIRO/p35-w6-s6-vehicle-filter",
-        "window_state": "not_opened",
-        "last_handback": "已按 Wave 6 规范重命名并建树放行",
-        "next_step": "立即开 Gemini 4 Neon 窗口，补三语筛选范围说明"
+        "window_state": "merged",
+        "last_handback": "7f5df4f 合入 bbbf326（fonts 100%、check 15/15、车辆单测 17/17、四端车辆 E2E 35/35、14 截图零溢出）",
+        "next_step": "无，全仓全量回归留待双线终验",
+        "head": "7f5df4f"
       },
       {
         "id": "P3.5-W6-S7",
@@ -1423,7 +1425,7 @@
         "next_step": "无"
       }
     ],
-    "board_updated_at": "2026-12-17T22:05:00+08:00",
+    "board_updated_at": "2026-12-18T12:55:00+08:00",
     "remaining_work": "docs/dispatch/phase-3.5/round-2/remaining-work.md",
     "remaining_prompts": "docs/dispatch/phase-3.5/round-2/remaining-prompts.md"
   }
