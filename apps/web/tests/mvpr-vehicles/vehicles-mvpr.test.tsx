@@ -10,11 +10,13 @@ import {
 } from '@senkiro/rolling-stock';
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { listLineOrderedSegments } from '../../src/features/journey/index.ts';
 import {
   VehicleDetailPanel,
   VehicleGallery,
   type VehicleStageProps,
 } from '../../src/features/vehicles/index.ts';
+import { VEHICLES_MESSAGES } from '../../src/features/vehicles/vehicles-messages.ts';
 import {
   createTestQuery,
   MemoryJourneyStoreFixture,
@@ -58,7 +60,7 @@ describe('P3.5-W1-S5 S4 Vehicle gallery preview, attribution, focus and service 
       />,
     );
 
-    const filter = screen.getByLabelText(/按关西机场线服务筛选候选/);
+    const filter = screen.getByLabelText(/按服务筛选（仅关西机场线）/);
     fireEvent.change(filter, { target: { value: 'jr-west:kanku-rapid' } });
 
     const search = screen.getByLabelText(/手动检索车型/);
@@ -257,7 +259,7 @@ describe('P3.5-W1-S5 S4 Vehicle gallery preview, attribution, focus and service 
       />,
     );
 
-    const filter = screen.getByLabelText(/按关西机场线服务筛选候选/);
+    const filter = screen.getByLabelText(/按服务筛选（仅关西机场线）/);
     const search = screen.getByLabelText(/手动检索车型/);
 
     fireEvent.change(filter, { target: { value: 'jr-west:kanku-rapid' } });
@@ -402,4 +404,149 @@ describe('E7 official facts and permissions', () => {
       expect(screen.getByText(/^AGPL-3.0-only/, { selector: 'p' })).toBeVisible();
     },
   );
+});
+
+describe('W6-S6 (E11) service filter scope notice', () => {
+  it.each(['zh-CN', 'ja', 'en'] as const)(
+    'shows localized short label and accessible scope hint for %s with empty rides',
+    async (lang) => {
+      const m = VEHICLES_MESSAGES[lang];
+      const store = new MemoryJourneyStoreFixture(kansaiTrackGraph);
+      const snapRes = await store.readJourney(createTestQuery());
+      if (!snapRes.ok) {
+        throw new Error('Failed to read empty journey snapshot');
+      }
+
+      render(
+        <VehicleGallery
+          catalog={ROLLING_STOCK_CATALOG}
+          snapshot={snapRes.value}
+          trackGraph={kansaiTrackGraph}
+          theme="light"
+          lang={lang}
+          stageComponent={MockStage}
+          previewComponent={RollingStockPreview}
+        />,
+      );
+
+      const filter = screen.getByRole('combobox', { name: m.serviceFilterLabel });
+      expect(filter).toHaveValue('');
+      const describedBy = filter.getAttribute('aria-describedby');
+      expect(describedBy).toBeTruthy();
+      const hintEl = describedBy ? document.getElementById(describedBy) : null;
+      expect(hintEl).not.toBeNull();
+      expect(hintEl).toHaveAttribute('data-service-filter-scope');
+      expect(hintEl).toBeVisible();
+      expect(hintEl).toHaveTextContent(m.serviceFilterScopeHint);
+      expect(document.querySelector('[data-service-candidates-section]')).toBeNull();
+      expect(document.querySelectorAll('[data-series-card]')).toHaveLength(
+        FEATURED_VEHICLE_SERIES_IDS.length,
+      );
+    },
+  );
+
+  it('does not imply a selected ride when non-airport rides exist and clears filters cleanly', async () => {
+    const kyotoLineId = 'sk:line:kansai:jr-west-kyoto' as SkId<'line'>;
+    const seg = listLineOrderedSegments(kansaiTrackGraph, kyotoLineId)[0];
+    if (!seg) {
+      throw new Error('Missing JR Kyoto segment');
+    }
+
+    const store = new MemoryJourneyStoreFixture(kansaiTrackGraph);
+    await store.confirmRides({
+      confirmationKey: 'w6-s6-non-airport-ride',
+      travelDate: '2026-12-05',
+      legs: [
+        {
+          ride: {
+            id: 'sk:ride:kansai:w6-s6-jr-kyoto',
+            travelDate: '2026-12-05',
+            originStationId: seg.fromStationId,
+            destinationStationId: seg.toStationId,
+            segmentIds: [seg.id],
+            lineId: kyotoLineId,
+            vehicleSeriesId: null,
+            trainNumber: null,
+            farePaidYen: null,
+            notes: null,
+            externalIds: {},
+            names: { ja: null, ja_kana: null, zh: null, en: null },
+            provenance: {
+              sourceIds: ['sk:source:user:self-reported'],
+              dataNature: 'unknown',
+              lastVerifiedAt: null,
+            },
+            validFrom: null,
+            validTo: null,
+            createdAt: '2026-12-05T00:00:00Z',
+            updatedAt: '2026-12-05T00:00:00Z',
+          },
+          segments: [
+            {
+              rideId: 'sk:ride:kansai:w6-s6-jr-kyoto',
+              segmentId: seg.id,
+              direction: 'forward',
+              operatingKm: seg.operatingKm,
+            },
+          ],
+          visits: [
+            {
+              rideId: 'sk:ride:kansai:w6-s6-jr-kyoto',
+              stationId: seg.fromStationId,
+              visitKind: 'boarded',
+            },
+            {
+              rideId: 'sk:ride:kansai:w6-s6-jr-kyoto',
+              stationId: seg.toStationId,
+              visitKind: 'alighted',
+            },
+          ],
+        },
+      ],
+    });
+
+    const snapRes = await store.readJourney(createTestQuery());
+    if (!snapRes.ok) {
+      throw new Error('Failed to read journey snapshot');
+    }
+    const assignSpy = vi.fn();
+    const m = VEHICLES_MESSAGES['zh-CN'];
+
+    render(
+      <VehicleGallery
+        catalog={ROLLING_STOCK_CATALOG}
+        snapshot={snapRes.value}
+        trackGraph={kansaiTrackGraph}
+        theme="light"
+        lang="zh-CN"
+        stageComponent={MockStage}
+        previewComponent={RollingStockPreview}
+        onAssignVehicle={assignSpy}
+      />,
+    );
+
+    const filter = screen.getByRole('combobox', { name: m.serviceFilterLabel });
+    expect(filter).toHaveValue('');
+    expect(document.querySelector('[data-service-filter-scope]')).toHaveTextContent(
+      m.serviceFilterScopeHint,
+    );
+    expect(document.querySelectorAll('[data-card-ridden="true"]')).toHaveLength(0);
+
+    fireEvent.change(filter, { target: { value: 'jr-west:kanku-rapid' } });
+    const candidates = document.querySelector('[data-service-candidates-section]');
+    expect(candidates).not.toBeNull();
+    expect(
+      Array.from(candidates?.querySelectorAll('[data-series-card]') ?? []).map((el) =>
+        el.getAttribute('data-series-card'),
+      ),
+    ).toEqual(['sk:vehicle:jp:jr-west-223', 'sk:vehicle:jp:jr-west-225']);
+
+    fireEvent.change(filter, { target: { value: '' } });
+    expect(filter).toHaveValue('');
+    expect(document.querySelector('[data-service-candidates-section]')).toBeNull();
+    expect(document.querySelectorAll('[data-series-card]')).toHaveLength(
+      FEATURED_VEHICLE_SERIES_IDS.length,
+    );
+    expect(assignSpy).not.toHaveBeenCalled();
+  });
 });
