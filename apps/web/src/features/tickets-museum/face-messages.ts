@@ -41,6 +41,9 @@ export interface FaceMessages {
   readonly zoneStatus: Readonly<Record<EndpointZoneStatus, string>>;
   readonly actualStationsHeading: string;
   readonly actualStationsDetached: string;
+  readonly actualStationNameUnavailable: string;
+  readonly actualStationIdsShow: string;
+  readonly actualStationIdsHide: string;
   readonly faceStoreMissing: string;
   readonly legacyFaceNote: string;
   readonly fixedFaceNote: string;
@@ -117,8 +120,11 @@ export const FACE_MESSAGES: Readonly<Record<Locale, FaceMessages>> = {
       'not-fare-ticket': '印实站名（特急券或私铁券不印区域名）',
       'insufficient-evidence': '印实站名（营业公里、出入区或来源不足）',
     },
-    actualStationsHeading: '实乘站（保留原 ID）',
+    actualStationsHeading: '实乘站',
     actualStationsDetached: '原乘车记录已不存在，实乘站 ID 无法回查；票面快照照旧保留。',
+    actualStationNameUnavailable: '无可读站名（可展开下方核对原站 ID）',
+    actualStationIdsShow: '展开核对原站 ID',
+    actualStationIdsHide: '收起原站 ID',
     faceStoreMissing:
       '当前页面未接入票种存储（共享契约尚无票种字段），保存后重开将按旧版样式显示。',
     legacyFaceNote: '未记录票种（旧版 v1 或票种记录缺失），按保存时的版式显示。',
@@ -195,9 +201,12 @@ export const FACE_MESSAGES: Readonly<Record<Locale, FaceMessages>> = {
       'not-fare-ticket': '実駅名（特急券・私鉄券は区域名を使わない）',
       'insufficient-evidence': '実駅名（営業キロ・出入り・出典が不足）',
     },
-    actualStationsHeading: '実乗駅（元の ID を保持）',
+    actualStationsHeading: '実乗駅',
     actualStationsDetached:
       '元の乗車記録がないため実乗駅 ID を照会できません。券面スナップショットは保持します。',
+    actualStationNameUnavailable: '駅名を表示できません（下の元の駅 ID を開いて確認できます）',
+    actualStationIdsShow: '元の駅 ID を開いて確認',
+    actualStationIdsHide: '元の駅 ID を閉じる',
     faceStoreMissing:
       'この画面には券種の保存先が接続されていません（共有契約に券種項目なし）。保存後に開き直すと旧様式で表示されます。',
     legacyFaceNote:
@@ -277,9 +286,12 @@ export const FACE_MESSAGES: Readonly<Record<Locale, FaceMessages>> = {
       'not-fare-ticket': 'Real station (express and private tickets never use zone names)',
       'insufficient-evidence': 'Real station (km, re-entry or source missing)',
     },
-    actualStationsHeading: 'Stations actually ridden (original IDs kept)',
+    actualStationsHeading: 'Stations actually ridden',
     actualStationsDetached:
       'The original ride is gone, so the ridden station IDs cannot be looked up. The ticket snapshot is kept.',
+    actualStationNameUnavailable: 'Station name unavailable (expand original station IDs below)',
+    actualStationIdsShow: 'Show original station IDs',
+    actualStationIdsHide: 'Hide original station IDs',
     faceStoreMissing:
       'This page has no ticket-type storage yet (the shared contract has no type field). After saving, the ticket reopens in the legacy look.',
     legacyFaceNote:
