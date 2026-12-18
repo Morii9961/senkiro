@@ -1,8 +1,9 @@
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { appendFile, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { expect, type Page } from '@playwright/test';
-import { TICKET_FACE_STYLE_IDS } from '@senkiro/contracts';
+import { type Locale, TICKET_FACE_STYLE_IDS } from '@senkiro/contracts';
 import type { JourneyBackup } from '@senkiro/local-db';
+import { FACE_MESSAGES } from '../../src/features/tickets-museum/face-messages.ts';
 import {
   CONNECTION_MESSAGES,
   MUSEUM_MESSAGES,
@@ -34,8 +35,38 @@ const test = testForSpecFile(import.meta.url);
  */
 
 const shotsDir = process.env.SENKIRO_TICKET_SHOTS;
+const w6s5Shots = process.env.SENKIRO_W6_S5_SHOTS;
 
 const METRO_LINE = 'sk:line:kansai:osaka-metro-yotsubashi';
+const JR_WEST_ORIGIN_ID = 'sk:station:kansai:jr-west-ksj-006096';
+const JR_WEST_DEST_ID = 'sk:station:kansai:jr-west-ksj-006152';
+
+interface W6S5ShotEntry {
+  readonly file: string;
+  readonly lang: Locale;
+  readonly theme: 'light' | 'dark';
+  readonly viewport: string;
+  readonly state: string;
+  readonly url: string;
+  readonly scrollWidth: number;
+  readonly overflow: boolean;
+  readonly errors: number;
+}
+
+async function captureW6S5Shot(
+  page: Page,
+  dir: string,
+  entry: Omit<W6S5ShotEntry, 'scrollWidth' | 'overflow'>,
+): Promise<W6S5ShotEntry> {
+  const scrollWidth = await page.evaluate(() => document.documentElement.scrollWidth);
+  const viewportWidth = page.viewportSize()?.width ?? 1440;
+  await page.screenshot({ path: resolve(dir, entry.file), animations: 'disabled' });
+  return {
+    ...entry,
+    scrollWidth,
+    overflow: scrollWidth > viewportWidth,
+  };
+}
 
 async function recordJrWestRide(
   page: Page,
@@ -100,6 +131,26 @@ test('auto-matches the JR West style from the ride operator, persists it, and ex
   await expect(page.locator('[data-detail-style="jr-west"]')).toBeVisible();
   await expect(page.getByTestId('detail-specimen').locator('svg')).toContainText(watermark);
 
+  const detail = page.locator('[data-museum-detail]');
+  await expect(detail.locator('[data-actual-station="origin"]')).toContainText('西大路');
+  await expect(detail.locator('[data-actual-station="destination"]')).toContainText('桂川');
+  await expect(detail).not.toContainText('sk:station:');
+
+  const idToggle = detail.locator('[data-actual-station-ids-toggle]');
+  await expect(idToggle).toHaveAttribute('aria-expanded', 'false');
+  await idToggle.focus();
+  await page.keyboard.press('Enter');
+  await expect(idToggle).toHaveAttribute('aria-expanded', 'true');
+  await expect(detail.locator('[data-actual-station-id="origin"] code')).toHaveText(
+    JR_WEST_ORIGIN_ID,
+  );
+  await expect(detail.locator('[data-actual-station-id="destination"] code')).toHaveText(
+    JR_WEST_DEST_ID,
+  );
+  await page.keyboard.press('Space');
+  await expect(idToggle).toHaveAttribute('aria-expanded', 'false');
+  await expect(detail).not.toContainText('sk:station:');
+
   const png = await downloadFile(
     page,
     () => page.getByRole('button', { name: museum.exportPng, exact: true }).click(),
@@ -116,6 +167,124 @@ test('auto-matches the JR West style from the ride operator, persists it, and ex
   expect(svg).toContain('data-face-style="jr-west"');
   expect(svg).toContain(watermark);
   expect(svg).not.toMatch(/<image\b|qr|barcode|magnetic/i);
+
+  await expect(detail.locator('[data-actual-station="origin"]')).toContainText('西大路');
+  await expect(detail.locator('[data-actual-station="destination"]')).toContainText('桂川');
+  await expect(detail.locator('[data-face-field="amount"]')).toContainText(
+    FACE_MESSAGES['zh-CN'].emptyValue,
+  );
+  await expect(page.getByTestId('detail-specimen').locator('svg')).toContainText(watermark);
+
+  if (w6s5Shots && info.project.name === 'chromium') {
+    await mkdir(w6s5Shots, { recursive: true });
+    const rows: W6S5ShotEntry[] = [];
+    const plans: readonly {
+      readonly lang: Locale;
+      readonly theme: 'light' | 'dark';
+      readonly viewport: { readonly width: number; readonly height: number };
+      readonly captureExpanded: boolean;
+    }[] = [
+      {
+        lang: 'zh-CN',
+        theme: 'light',
+        viewport: { width: 1440, height: 900 },
+        captureExpanded: true,
+      },
+      {
+        lang: 'zh-CN',
+        theme: 'dark',
+        viewport: { width: 1440, height: 900 },
+        captureExpanded: true,
+      },
+      {
+        lang: 'zh-CN',
+        theme: 'light',
+        viewport: { width: 390, height: 844 },
+        captureExpanded: true,
+      },
+      {
+        lang: 'zh-CN',
+        theme: 'dark',
+        viewport: { width: 390, height: 844 },
+        captureExpanded: true,
+      },
+      { lang: 'ja', theme: 'light', viewport: { width: 1440, height: 900 }, captureExpanded: true },
+      { lang: 'ja', theme: 'dark', viewport: { width: 390, height: 844 }, captureExpanded: true },
+      { lang: 'en', theme: 'light', viewport: { width: 1440, height: 900 }, captureExpanded: true },
+      { lang: 'en', theme: 'dark', viewport: { width: 390, height: 844 }, captureExpanded: true },
+    ];
+    for (const plan of plans) {
+      await page.setViewportSize(plan.viewport);
+      const url = new URL(page.url());
+      url.searchParams.set('lang', plan.lang);
+      url.searchParams.set('theme', plan.theme);
+      url.searchParams.set('pane', 'full');
+      await page.goto(url.toString());
+      await card
+        .getByRole('button', { name: MUSEUM_MESSAGES[plan.lang].openDetail, exact: true })
+        .click();
+      await expect(detail.locator('[data-actual-stations]')).toBeVisible();
+      await expect(detail).not.toContainText('sk:station:');
+      const faceCopy = FACE_MESSAGES[plan.lang];
+      const originItem = detail.locator('[data-actual-station="origin"]');
+      const destItem = detail.locator('[data-actual-station="destination"]');
+      await expect(originItem).not.toContainText(faceCopy.actualStationNameUnavailable);
+      await expect(destItem).not.toContainText(faceCopy.actualStationNameUnavailable);
+
+      const toggle = detail.locator('[data-actual-station-ids-toggle]');
+      await expect(toggle).toHaveText(faceCopy.actualStationIdsShow);
+      await detail.locator('[data-actual-stations]').scrollIntoViewIfNeeded();
+      rows.push(
+        await captureW6S5Shot(page, w6s5Shots, {
+          file: `16-museum-detail-${plan.lang}-${plan.viewport.width}-${plan.theme}.png`,
+          lang: plan.lang,
+          theme: plan.theme,
+          viewport: `${plan.viewport.width}x${plan.viewport.height}`,
+          state: 'default-collapsed',
+          url: page.url(),
+          errors: errors.length,
+        }),
+      );
+
+      if (plan.captureExpanded) {
+        await toggle.focus();
+        await page.keyboard.press('Enter');
+        await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+        await expect(toggle).toHaveText(faceCopy.actualStationIdsHide);
+        await expect(detail.locator('[data-actual-station-id="origin"] code')).toHaveText(
+          JR_WEST_ORIGIN_ID,
+        );
+        await expect(detail.locator('[data-actual-station-id="destination"] code')).toHaveText(
+          JR_WEST_DEST_ID,
+        );
+        await detail.locator('[data-actual-stations]').scrollIntoViewIfNeeded();
+        rows.push(
+          await captureW6S5Shot(page, w6s5Shots, {
+            file: `16-museum-detail-${plan.lang}-${plan.viewport.width}-${plan.theme}-expanded.png`,
+            lang: plan.lang,
+            theme: plan.theme,
+            viewport: `${plan.viewport.width}x${plan.viewport.height}`,
+            state: 'keyboard-expanded',
+            url: page.url(),
+            errors: errors.length,
+          }),
+        );
+      }
+    }
+    await page.setViewportSize({ width: 1440, height: 900 });
+    const lines = [
+      '# P3.5-W6-S5 实拍截图索引（Chromium 生产预览）',
+      '',
+      '| 文件 | 语种 | 主题 | 视口 | 状态 | scrollWidth | 横向溢出 | 控制台错误 | URL |',
+      '|---|---|---|---|---|---|---|---|---|',
+      ...rows.map(
+        (row) =>
+          `| \`${row.file}\` | ${row.lang} | ${row.theme} | ${row.viewport} | ${row.state} | ${row.scrollWidth} | ${row.overflow ? '是' : '否'} | ${row.errors} | \`${row.url}\` |`,
+      ),
+      '',
+    ];
+    await writeFile(resolve(w6s5Shots, 'INDEX.md'), lines.join('\n'), 'utf8');
+  }
   expect(errors).toEqual([]);
 });
 
@@ -385,6 +554,8 @@ test('confirmed JR and Kintetsu rides auto-match one connection ticket @cross @r
   await expect(detail.locator('[data-face-field="conditions"]')).toHaveCount(0);
   await expect(coverage.first()).toContainText('寺田町');
   await expect(coverage.last()).toContainText('河堀口');
+  await expect(detail.locator('[data-actual-station-ids-toggle]')).toHaveCount(0);
+  await expect(detail).not.toContainText('sk:station:');
   await expect(detail.getByTestId('detail-specimen').locator('svg')).toContainText(watermark);
 
   const card = page.locator('[data-ticket-card]');
@@ -439,6 +610,50 @@ test('confirmed JR and Kintetsu rides auto-match one connection ticket @cross @r
         });
       }
     }
+  }
+  if (w6s5Shots && info.project.name === 'chromium') {
+    await mkdir(w6s5Shots, { recursive: true });
+    const connRows: W6S5ShotEntry[] = [];
+    for (const plan of [
+      { theme: 'light' as const, viewport: { width: 1440, height: 900 } },
+      { theme: 'dark' as const, viewport: { width: 390, height: 844 } },
+    ]) {
+      await page.setViewportSize(plan.viewport);
+      const url = new URL(page.url());
+      url.searchParams.set('lang', 'zh-CN');
+      url.searchParams.set('theme', plan.theme);
+      url.searchParams.set('pane', 'full');
+      await page.goto(url.toString());
+      await card
+        .getByRole('button', { name: MUSEUM_MESSAGES['zh-CN'].openDetail, exact: true })
+        .click();
+      await expect(coverage).toHaveCount(2);
+      await expect(detail.locator('[data-actual-station-ids-toggle]')).toHaveCount(0);
+      await expect(detail).not.toContainText('sk:station:');
+      await detail.locator('[data-connection-coverage]').scrollIntoViewIfNeeded();
+      connRows.push(
+        await captureW6S5Shot(page, w6s5Shots, {
+          file: `16-museum-detail-connection-zh-CN-${plan.viewport.width}-${plan.theme}.png`,
+          lang: 'zh-CN',
+          theme: plan.theme,
+          viewport: `${plan.viewport.width}x${plan.viewport.height}`,
+          state: 'connection-coverage-guard',
+          url: page.url(),
+          errors: errors.length,
+        }),
+      );
+    }
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await appendFile(
+      resolve(w6s5Shots, 'INDEX.md'),
+      `${connRows
+        .map(
+          (row) =>
+            `| \`${row.file}\` | ${row.lang} | ${row.theme} | ${row.viewport} | ${row.state} | ${row.scrollWidth} | ${row.overflow ? '是' : '否'} | ${row.errors} | \`${row.url}\` |`,
+        )
+        .join('\n')}\n`,
+      'utf8',
+    );
   }
   expect(errors).toEqual([]);
 });

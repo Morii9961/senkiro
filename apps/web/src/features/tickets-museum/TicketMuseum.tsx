@@ -15,7 +15,7 @@ import {
 } from '@senkiro/contracts';
 import type { JourneyConnectionTicketAccess } from '@senkiro/journey-store';
 import type { ConnectionTicketCoverage } from '@senkiro/local-db';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useId, useMemo, useState } from 'react';
 import { ConnectionCoverageList, ConnectionTicket } from './ConnectionTicket.tsx';
 import { FaceFieldTable } from './FaceFieldTable.tsx';
 import { type CollectAddOnChoice, type CollectBaseChoice, FACE_MESSAGES } from './face-messages.ts';
@@ -188,6 +188,20 @@ function resolveTicketPartSet(
   return null;
 }
 
+function resolveReadableStationName(
+  stationId: SkId<'station'>,
+  stationLabel: ((id: SkId<'station'>) => string) | undefined,
+): string | null {
+  if (stationLabel === undefined) {
+    return null;
+  }
+  const resolved = stationLabel(stationId).trim();
+  if (resolved.length === 0 || resolved === stationId || resolved.startsWith('sk:station:')) {
+    return null;
+  }
+  return resolved;
+}
+
 export function TicketMuseum({
   access,
   connectionAccess,
@@ -243,6 +257,9 @@ export function TicketMuseum({
   const [reservedInput, setReservedInput] = useState<ReservedInput>(EMPTY_RESERVED);
   const [collectStyle, setCollectStyle] = useState<CollectStyleChoice>(initialCollectStyle);
   const [detailStylePreview, setDetailStylePreview] = useState<DetailStylePreview>(null);
+  const [expandedStationIdsTicketId, setExpandedStationIdsTicketId] =
+    useState<SkId<'ticket'> | null>(null);
+  const stationIdsPanelId = useId();
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
 
@@ -363,6 +380,9 @@ export function TicketMuseum({
       templateId: previewTemplateOverride,
     };
   }, [selectedTicket, previewTemplateOverride]);
+
+  const stationIdsExpanded =
+    effectiveDetailTicket !== null && expandedStationIdsTicketId === effectiveDetailTicket.id;
 
   const detailFaceRecord = useMemo(
     () => (selectedTicket === null ? null : (faces.get(selectedTicket.id) ?? null)),
@@ -755,6 +775,7 @@ export function TicketMuseum({
         setPreviewTemplateOverride(first.templateId);
         setDetailStylePreview(null);
       }
+      setExpandedStationIdsTicketId(null);
       setSeatInput('');
       setReservedInput(EMPTY_RESERVED);
       setView('detail');
@@ -780,6 +801,7 @@ export function TicketMuseum({
       }
       setSelectedTicketId(res.value.id);
       setPreviewTemplateOverride(res.value.templateId);
+      setExpandedStationIdsTicketId(null);
       setSeatInput('');
       setView('detail');
       setReloadNonce((n) => n + 1);
@@ -805,6 +827,7 @@ export function TicketMuseum({
     setSelectedTicketId(ticket.id);
     setPreviewTemplateOverride(ticket.templateId);
     setDetailStylePreview(null);
+    setExpandedStationIdsTicketId(null);
     setExportStatus(null);
     setExportError(null);
     setView('detail');
@@ -841,6 +864,7 @@ export function TicketMuseum({
             onClick={() => {
               setExportStatus(null);
               setConnectionMode(false);
+              setExpandedStationIdsTicketId(null);
               setView('album');
             }}
           >
@@ -1529,23 +1553,79 @@ export function TicketMuseum({
                 {detailCoverage !== undefined ? (
                   <ConnectionCoverageList coverage={detailCoverage} lang={lang} />
                 ) : linkedRideEntry !== null ? (
-                  <ul className={styles.zoneList}>
-                    {(
+                  (() => {
+                    const actualStations = [
+                      ['origin', faceCopy.zoneOrigin, linkedRideEntry.ride.originStationId],
                       [
-                        ['origin', faceCopy.zoneOrigin, linkedRideEntry.ride.originStationId],
-                        [
-                          'destination',
-                          faceCopy.zoneDestination,
-                          linkedRideEntry.ride.destinationStationId,
-                        ],
-                      ] as const
-                    ).map(([side, label, stationId]) => (
-                      <li key={side} data-actual-station={side}>
-                        {label} · {stationLabel ? `${stationLabel(stationId)} · ` : ''}
-                        <code>{stationId}</code>
-                      </li>
-                    ))}
-                  </ul>
+                        'destination',
+                        faceCopy.zoneDestination,
+                        linkedRideEntry.ride.destinationStationId,
+                      ],
+                    ] as const;
+                    return (
+                      <>
+                        <ul className={styles.zoneList}>
+                          {actualStations.map(([side, label, stationId]) => {
+                            const readableName = resolveReadableStationName(
+                              stationId,
+                              stationLabel,
+                            );
+                            return (
+                              <li key={side} data-actual-station={side}>
+                                {label} ·{' '}
+                                {readableName ?? (
+                                  <span
+                                    className={styles.emptyValue}
+                                    data-actual-station-missing={side}
+                                  >
+                                    {faceCopy.actualStationNameUnavailable}
+                                  </span>
+                                )}
+                              </li>
+                            );
+                          })}
+                        </ul>
+                        <div className={styles.stationIdDisclosure}>
+                          <button
+                            type="button"
+                            className={styles.stationIdToggle}
+                            aria-expanded={stationIdsExpanded}
+                            aria-controls={stationIdsPanelId}
+                            data-actual-station-ids-toggle=""
+                            onClick={() =>
+                              setExpandedStationIdsTicketId((prev) =>
+                                prev === effectiveDetailTicket.id ? null : effectiveDetailTicket.id,
+                              )
+                            }
+                          >
+                            {stationIdsExpanded
+                              ? faceCopy.actualStationIdsHide
+                              : faceCopy.actualStationIdsShow}
+                          </button>
+                          {stationIdsExpanded ? (
+                            <dl
+                              id={stationIdsPanelId}
+                              className={styles.stationIdPanel}
+                              data-actual-station-ids=""
+                            >
+                              {actualStations.map(([side, label, stationId]) => (
+                                <div
+                                  key={side}
+                                  className={styles.stationIdRow}
+                                  data-actual-station-id={side}
+                                >
+                                  <dt>{label}</dt>
+                                  <dd>
+                                    <code className={styles.stationIdCode}>{stationId}</code>
+                                  </dd>
+                                </div>
+                              ))}
+                            </dl>
+                          ) : null}
+                        </div>
+                      </>
+                    );
+                  })()
                 ) : (
                   <p className={styles.subtitle}>
                     {effectiveDetailTicket.rideId === null
