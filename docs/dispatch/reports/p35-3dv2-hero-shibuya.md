@@ -77,3 +77,15 @@ $bl = 'E:\Program Files\Blender Foundation\Blender 5.3\blender.exe'
 待主控明确 W1 三单合入及放行。接手窗口 Codex GPT-6.3 Astra 先在上述树核对干净状态与本报告的 M3 祖先，按主控提供的基线核对站城坐标、地形和高程，再替换 S3 共享件、对接 W1 材质和 KTX2/AO、运行挂点及自由相机。取得停车和门位证据前保持禁用。重新审片、测预算，交主控和 Morii 核看。不得自行合入、推送或改看板。新提交保留作者身份，正文空行后只加以下行。
 
 Co-authored-by: Codex <267193182+codex@users.noreply.github.com>
+
+---
+
+## P3.5-3D-V2-W2-S2 · 视觉返工 R1（以下接续，首轮视觉未通过）
+
+2026-12-19 19:52 UTC+8 恢复。原树、分支、ownedPaths 和 Model Used 同上，R1 Base / 恢复 HEAD 为 `a8ae7835e186ce2db3b7968757203ff1a83b0f94`。未发现其他占用或索引锁。首轮 815d895 保留。Status: BLOCKED，等视觉复核及 W1 放行。
+
+M1 已保留 review.py 与 before-near.png、before-reverse.png。已看 WALK IN TOKYO ch [8 月 (6) 00:00](https://www.youtube.com/watch?v=nlLQsZhQTfM&t=0s) 及 [8 月 (5) 29:22](https://www.youtube.com/watch?v=6W1QgnSr1iI&t=1762s)，正反向均在 2026 年 8 月下旬。脚本从 815d895 回读旧 GLB。恢复前进程的退出码不可取，勿重复覆盖。待保全证据、核对图像，再做 M2 几何、M3 重导与回读。风险包括站前改道、未知标高、网络资料易变。只链接外部影像。Contract Requests 无。
+
+### R1 M1 · 资料与对照
+
+[实拍时间、许可、地图和 PLATEAU 批次](../../../packages/rail-3d-assets/blender-src/v2-hero-shibuya/R1.md)。已目检两张首轮图。首次 Node 直接载入 Draco 失败（1），用本机 Three.js 自带解码器按 CommonJS 读取两块 LOD1，内存换算完成（PowerShell 内联 python -X utf8 -，0）。无新增依赖。下一步按 ways.json 建路口，保留审片脚本。
