@@ -1,0 +1,71 @@
+{
+  "city": "shinjuku",
+  "source": "d07b7469994d9dd260d22bedf8ea0764ae125e4b docs/3d-research/v2-hero-anchors-and-corridors.json",
+  "attribution": "© OpenStreetMap contributors, ODbL 1.0 https://www.openstreetmap.org/copyright | CP: SENKIRO W0-S2",
+  "origin": "SJ-08",
+  "frame": "EPSG:6677 IX offsets, GLB east/up/south in metres. Y is illustrative only.",
+  "references": {
+    "SJ-06": {
+      "xzM": [
+        -25.186,
+        19.381
+      ],
+      "uncertaintyM": 8,
+      "osm": "way/103063340 last node"
+    },
+    "SJ-07": {
+      "xzM": [
+        -9.108,
+        109.377
+      ],
+      "uncertaintyM": 8,
+      "osm": "way/103063340 first node"
+    },
+    "SJ-08": {
+      "xzM": [
+        0.0,
+        0.0
+      ],
+      "uncertaintyM": 15,
+      "osm": "way/542310810"
+    },
+    "SJ-09": {
+      "xzM": [
+        -67.156,
+        2.46
+      ],
+      "uncertaintyM": 5,
+      "osm": "node/1582703045"
+    },
+    "SJ-10": {
+      "xzM": [
+        48.232,
+        4.725
+      ],
+      "uncertaintyM": 5,
+      "osm": "node/1582762182"
+    },
+    "CP-06": {
+      "xzM": [
+        -8.307,
+        -13.768
+      ],
+      "uncertaintyM": null,
+      "osm": null
+    },
+    "CP-08": {
+      "xzM": [
+        14.915,
+        213.696
+      ],
+      "uncertaintyM": null,
+      "osm": null
+    }
+  },
+  "railTopElevationM": null,
+  "platformDepthM": null,
+  "stop": null,
+  "doorAlignment": null,
+  "doorSyncAllowed": false,
+  "live": false
+}
