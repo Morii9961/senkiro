@@ -5,7 +5,7 @@
 - **Status**: `BLOCKED`，独立 R1 已出图，W1、接口和人工验收未放行。
 - **Branch**: `feat/p35-3dv2-hero-shinjuku`，专属树 `E:\Workteree\SENKIRO\p35-3dv2-hero-shinjuku`
 - **Base Commit**: `4d1f806fd30b54a52cb32b61e2df8b28755b8186`
-- **Head Commit**: M3 候选 SHA 在下笔独立回执登记。
+- **Head Commit**: `6a3462beb33b27ccab9363fe6c66a6e7dfed5b89`（R1 模型和八张图，独立回执另交）
 - **Model Used**: Codex GPT-6.3 Astra High（会话 turn_context 记录 gpt-6.3-astra / high）。
 - **ownedPaths**: `packages/rail-3d-assets/{blender-src,assets/glb}/v2-hero-shinjuku/**` 与本报告。保留首轮提交和署名。
 
@@ -20,7 +20,7 @@
 ```
 
 - [旅行記 03:19](https://www.youtube.com/watch?v=Yb0WJ_zk4Gk&t=199s) 2025-12-06 发布，拍摄日未知。西行，车道在左，黑色竖栏、方灯、横向深色梁、右侧白色分板、路中白绿围挡。施工外观限当帧，永久结构未明。[03:49](https://www.youtube.com/watch?v=Yb0WJ_zk4Gk&t=229s) 出口栏杆截止、红褐路缘带及宽斑马线。
-- 同片 [05:09](https://www.youtube.com/watch?v=Yb0WJ_zk4Gk&t=309s) 街角低棚、后排高楼。[05:24](https://www.youtube.com/watch?v=Yb0WJ_zk4Gk&t=324s) 面西偏南，左侧绿色入口牌退入连棚，侧柱和节庆灯串。[05:34](https://www.youtube.com/watch?v=Yb0WJ_zk4Gk&t=334s) 巷内球灯、突出灯箱和右侧机柜。[05:44](https://www.youtube.com/watch?v=Yb0WJ_zk4Gk&t=344s) 一侧开放柜台。未复制广告、店名和临时装饰。
+- 同片 [05:09](https://www.youtube.com/watch?v=Yb0WJ_zk4Gk&t=309s) 街角低棚、后排高楼。[05:24](https://www.youtube.com/watch?v=Yb0WJ_zk4Gk&t=324s) 面西偏南，左侧绿色入口牌退入连棚，侧柱和节庆灯串。[05:34](https://www.youtube.com/watch?v=Yb0WJ_zk4Gk&t=334s) 巷内球灯、突出灯箱和右侧机柜。[05:44](https://www.youtube.com/watch?v=Yb0WJ_zk4Gk&t=344s) 一侧开放柜台。未复制广告、店名和季节花饰。
 - [ちょっと道草 04:57](https://www.youtube.com/watch?v=3mo3HNfN3d8&t=297s) 作者标注 2024-12，13/14 站台楼梯口，黄绿两列间可见双坡顶、浅色交叉撑、纵管与双侧灯列。不能由此定位 CP-08 或推出当前门位。
 - [新宿区 2024-11](https://www.city.shinjuku.lg.jp/whatsnew/pub/2024/1120-01.html) 记录西侧铁路旁墙绘修复，不复制作品；[散歩の達人 2025-03 第 1 问](https://san-tatsu.jp/articles/386495/) 记载合计十车道。Instagram 检索未获可看现场贴，未绕过登录。旧片 yMXk15vw-xk 不作现状证据。无外部原图入库。
 - 恢复点：保留 before 三帧，核对西立面后改本箱几何，另存 R1 输出，再回读审片。未证实高程与运行字段保持 anchors.json 原值，W1 前不动集成、共享件和接口。
@@ -79,6 +79,28 @@ $bl = 'E:\Program Files\Blender Foundation\Blender 5.3\blender.exe'
 无接口变更。未入库外部照片、视频、地图截图、商标图案、密钥或原始数据。观察资料仅作形态参考，版权属原权利人。R1 自制网格、字形与颗粒纹理，沿用仓内 v1 雨棚。继承 anchors.json 中 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)，ODbL 1.0 及衍生数据库同许可要求。未作时刻、门位或真实高程推断。
 
 恢复先查本单分支、工作区及候选祖先。由主控和 Morii 对照上图验收，W1 基线明确后再按授权核对坐标、高程、材质和共享件。原文件路径仍指向首轮，审片请打开 r1。不得自行接线、合并、推送或改看板。后续接手窗口 Codex GPT-6.3 Astra High，提交仅用 `Co-authored-by: Codex <267193182+codex@users.noreply.github.com>`。
+
+### Owned Paths Check · YES
+
+M1、M2、M3 及独立回执均为本地提交，未合并或推送。八图均核对 1280×800，R1 本地链接存在。每笔检查 git diff --cached --check 和提交尾注。以下为 git diff --name-only 4d1f806...6a3462b，独立回执仅更新同一报告。
+
+```text
+docs/dispatch/reports/p35-3dv2-hero-shinjuku.md
+packages/rail-3d-assets/assets/glb/v2-hero-shinjuku/r1/shinjuku.glb
+packages/rail-3d-assets/blender-src/v2-hero-shinjuku/before/arcade.png
+packages/rail-3d-assets/blender-src/v2-hero-shinjuku/before/walk.png
+packages/rail-3d-assets/blender-src/v2-hero-shinjuku/before/west.png
+packages/rail-3d-assets/blender-src/v2-hero-shinjuku/r1/aerial.png
+packages/rail-3d-assets/blender-src/v2-hero-shinjuku/r1/arcade.png
+packages/rail-3d-assets/blender-src/v2-hero-shinjuku/r1/generate.py
+packages/rail-3d-assets/blender-src/v2-hero-shinjuku/r1/inside.png
+packages/rail-3d-assets/blender-src/v2-hero-shinjuku/r1/lane.png
+packages/rail-3d-assets/blender-src/v2-hero-shinjuku/r1/near.png
+packages/rail-3d-assets/blender-src/v2-hero-shinjuku/r1/platform.png
+packages/rail-3d-assets/blender-src/v2-hero-shinjuku/r1/shinjuku.blend
+packages/rail-3d-assets/blender-src/v2-hero-shinjuku/r1/walk.png
+packages/rail-3d-assets/blender-src/v2-hero-shinjuku/r1/west.png
+```
 
 ## 以下为首轮存档
 
