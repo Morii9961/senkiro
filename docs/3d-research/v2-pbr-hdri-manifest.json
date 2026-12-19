@@ -1,0 +1,1582 @@
+{
+  "schemaVersion": "1.0.0",
+  "workOrder": "P3.5-3D-V2-W0-S1",
+  "milestone": "M3",
+  "generatedAt": "2026-12-19",
+  "executor": "Claude Sonnet 5.5",
+  "purpose": "SENKIRO 3D v2 CC0 PBR 材质 + 四时段 HDRI 元数据台账。仅登记 URL/许可/推荐参数，不含任何图片/HDRI/KTX2 二进制。",
+  "source": {
+    "name": "Poly Haven",
+    "site": "https://polyhaven.com",
+    "api": "https://api.polyhaven.com",
+    "apiDocs": "https://github.com/Poly-Haven/Public-API",
+    "catalogCounts": {
+      "textures": 877,
+      "hdris": 1004
+    },
+    "retrievedAt": "2026-12-19",
+    "requestHeader": "User-Agent: SENKIRO-research/0.1（通用客户端名，无个人信息）"
+  },
+  "license": {
+    "name": "CC0 1.0 Universal",
+    "url": "https://polyhaven.com/license",
+    "evidence": {
+      "url": "https://polyhaven.com/license",
+      "httpStatus": 200,
+      "mentionsCC0": true,
+      "checkedAt": "2026-12-19"
+    },
+    "commercialUse": true,
+    "attributionRequired": false,
+    "redistribution": true,
+    "note": "Poly Haven 所有素材 CC0；本单以 license 页文本含 CC0 字样为证据。"
+  },
+  "verification": {
+    "method": "每个文件 URL 用 HEAD 请求；pageUrl 用 HEAD；API /info /files 用 GET。httpStatus 字段为实测结果。",
+    "checkedAt": "2026-12-19"
+  },
+  "materials": [
+    {
+      "id": "asphalt_02",
+      "nameEn": "Asphalt 02",
+      "nameZh": "道路沥青（磨损开裂）",
+      "intendedUse": "road_asphalt",
+      "whereInScene": "车道/站前路面（涩谷十字路口、青梅街道）",
+      "pageUrl": "https://polyhaven.com/a/asphalt_02",
+      "pageHttpStatus": 200,
+      "apiInfoUrl": "https://api.polyhaven.com/info/asphalt_02",
+      "apiFilesUrl": "https://api.polyhaven.com/files/asphalt_02",
+      "license": "CC0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "authors": [
+        "Rob Tuytel"
+      ],
+      "categories": [
+        "terrain",
+        "road",
+        "man made",
+        "outdoor",
+        "floor"
+      ],
+      "tags": [
+        "asphalt",
+        "cracked",
+        "flat",
+        "road",
+        "asphalt road",
+        "tarmac road",
+        "gritty",
+        "weathered",
+        "grey",
+        "cracking"
+      ],
+      "physicalScale": "3M x 3M",
+      "maxResolution": [
+        8192,
+        8192
+      ],
+      "downloadCount": 414427,
+      "recommendedRuntimeResolution": "2k",
+      "files": [
+        {
+          "role": "albedo_sRGB",
+          "resolution": "2k",
+          "format": "jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/asphalt_02/asphalt_02_diff_2k.jpg",
+          "apiSizeBytes": 3075676,
+          "md5": "336af399fd98a39ab986d8b3bf73b4ff",
+          "httpStatus": 200,
+          "contentLength": 3075676,
+          "contentType": "image/jpeg"
+        },
+        {
+          "role": "normal_OpenGL",
+          "resolution": "2k",
+          "format": "jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/asphalt_02/asphalt_02_nor_gl_2k.jpg",
+          "apiSizeBytes": 4943950,
+          "md5": "77ebd1cc0b020ccaa1c6b58f103d1f75",
+          "httpStatus": 200,
+          "contentLength": 4943950,
+          "contentType": "image/jpeg"
+        },
+        {
+          "role": "arm_AO_Rough_Metal_packed",
+          "resolution": "2k",
+          "format": "jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/asphalt_02/asphalt_02_arm_2k.jpg",
+          "apiSizeBytes": 1299186,
+          "md5": "152c0fb79ad6f33040b79779fea98664",
+          "httpStatus": 200,
+          "contentLength": 1299186,
+          "contentType": "image/jpeg"
+        },
+        {
+          "role": "displacement",
+          "resolution": "2k",
+          "format": "png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/asphalt_02/asphalt_02_disp_2k.png",
+          "apiSizeBytes": 8503947,
+          "md5": "b1168067aaea6baf587248f925ed74e5",
+          "httpStatus": 200,
+          "contentLength": 8503947,
+          "contentType": "image/png"
+        },
+        {
+          "role": "albedo_sRGB",
+          "resolution": "1k",
+          "format": "jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_02/asphalt_02_diff_1k.jpg",
+          "apiSizeBytes": 731707,
+          "md5": "fa19772d4817754c3efab708c651f5a8",
+          "httpStatus": 200,
+          "contentLength": 731707,
+          "contentType": "image/jpeg"
+        },
+        {
+          "role": "normal_OpenGL",
+          "resolution": "1k",
+          "format": "jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_02/asphalt_02_nor_gl_1k.jpg",
+          "apiSizeBytes": 1240122,
+          "md5": "338da8de636ea36133170578cac82e8e",
+          "httpStatus": 200,
+          "contentLength": 1240122,
+          "contentType": "image/jpeg"
+        },
+        {
+          "role": "arm_AO_Rough_Metal_packed",
+          "resolution": "1k",
+          "format": "jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_02/asphalt_02_arm_1k.jpg",
+          "apiSizeBytes": 296770,
+          "md5": "33820445f43af5e5ee484674b6939271",
+          "httpStatus": 200,
+          "contentLength": 296770,
+          "contentType": "image/jpeg"
+        }
+      ],
+      "ktx2Recommendation": {
+        "resolution": "2k",
+        "albedo": {
+          "input": "Diffuse jpg (sRGB)",
+          "encode": "ETC1S (basis-lz)",
+          "command": "toktx --t2 --encode basis-lz --clevel 4 --qlevel 160 --genmipmap --assign_oetf srgb --assign_primaries bt709 asphalt_02_diff_2k.ktx2 asphalt_02_diff_2k.jpg"
+        },
+        "normal": {
+          "input": "nor_gl jpg (OpenGL, +Y up，与 three.js 一致)",
+          "encode": "UASTC + RDO",
+          "command": "toktx --t2 --encode uastc --uastc_quality 2 --uastc_rdo_l 1 --zcmp 18 --genmipmap --normal_mode --assign_oetf linear --assign_primaries none asphalt_02_nor_gl_2k.ktx2 asphalt_02_nor_gl_2k.jpg"
+        },
+        "arm": {
+          "input": "arm jpg（R=AO, G=Roughness, B=Metallic，线性）",
+          "encode": "ETC1S（线性）",
+          "command": "toktx --t2 --encode basis-lz --clevel 4 --qlevel 128 --genmipmap --assign_oetf linear --assign_primaries none asphalt_02_arm_2k.ktx2 asphalt_02_arm_2k.jpg"
+        },
+        "runtimeLoader": "three.js KTX2Loader（需 setTranscoderPath 指向 basis_transcoder；既有 spatial-sources.json 登记 three r187 examples/jsm/libs）",
+        "status": "推荐口径，未执行：本机未安装 toktx（KTX-Software），本单不生成二进制"
+      },
+      "attribution": "CC0，无需署名；仍建议在致谢页写“Textures: Poly Haven (polyhaven.com)”",
+      "notes": ""
+    },
+    {
+      "id": "concrete_pavement",
+      "nameEn": "Concrete Pavement",
+      "nameZh": "人行道混凝土",
+      "intendedUse": "sidewalk_concrete",
+      "whereInScene": "人行道/站前广场地面",
+      "pageUrl": "https://polyhaven.com/a/concrete_pavement",
+      "pageHttpStatus": 200,
+      "apiInfoUrl": "https://api.polyhaven.com/info/concrete_pavement",
+      "apiFilesUrl": "https://api.polyhaven.com/files/concrete_pavement",
+      "license": "CC0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "authors": [
+        "Charlotte Baglioni"
+      ],
+      "categories": [
+        "floor",
+        "man made",
+        "concrete",
+        "plaster-concrete"
+      ],
+      "tags": [
+        "rough",
+        "urban",
+        "concrete",
+        "floor",
+        "rough  ",
+        "exterior",
+        "pavers",
+        "outdoor flooring",
+        "cement",
+        "flat"
+      ],
+      "physicalScale": null,
+      "maxResolution": [
+        8192,
+        8192
+      ],
+      "downloadCount": 56037,
+      "recommendedRuntimeResolution": "2k",
+      "files": [
+        {
+          "role": "albedo_sRGB",
+          "resolution": "2k",
+          "format": "jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_pavement/concrete_pavement_diff_2k.jpg",
+          "apiSizeBytes": 3817566,
+          "md5": "f7cdc6f38538e2739d48fbb4f1507ddb",
+          "httpStatus": 200,
+          "contentLength": 3817566,
+          "contentType": "image/jpeg"
+        },
+        {
+          "role": "normal_OpenGL",
+          "resolution": "2k",
+          "format": "jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_pavement/concrete_pavement_nor_gl_2k.jpg",
+          "apiSizeBytes": 5179971,
+          "md5": "0b6ff8180e61242be0b89e8fe1d6fda7",
+          "httpStatus": 200,
+          "contentLength": 5179971,
+          "contentType": "image/jpeg"
+        },
+        {
+          "role": "arm_AO_Rough_Metal_packed",
+          "resolution": "2k",
+          "format": "jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_pavement/concrete_pavement_arm_2k.jpg",
+          "apiSizeBytes": 3465289,
+          "md5": "850a6ac811d73e993555058cc21471a1",
+          "httpStatus": 200,
+          "contentLength": 3465289,
+          "contentType": "image/jpeg"
+        },
+        {
+          "role": "displacement",
+          "resolution": "2k",
+          "format": "png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/concrete_pavement/concrete_pavement_disp_2k.png",
+          "apiSizeBytes": 7361792,
+          "md5": "9b35c59404921e86594f61d3db06cfa6",
+          "httpStatus": 200,
+          "contentLength": 7361792,
+          "contentType": "image/png"
+        },
+        {
+          "role": "albedo_sRGB",
+          "resolution": "1k",
+          "format": "jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_pavement/concrete_pavement_diff_1k.jpg",
+          "apiSizeBytes": 926197,
+          "md5": "b7a0d071a3406d55a1c3e9a73a06df03",
+          "httpStatus": 200,
+          "contentLength": 926197,
+          "contentType": "image/jpeg"
+        },
+        {
+          "role": "normal_OpenGL",
+          "resolution": "1k",
+          "format": "jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_pavement/concrete_pavement_nor_gl_1k.jpg",
+          "apiSizeBytes": 1184345,
+          "md5": "025a1d4e910cf3e5b3d63ada43a791d8",
+          "httpStatus": 200,
+          "contentLength": 1184345,
+          "contentType": "image/jpeg"
+        },
+        {
+          "role": "arm_AO_Rough_Metal_packed",
+          "resolution": "1k",
+          "format": "jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_pavement/concrete_pavement_arm_1k.jpg",
+          "apiSizeBytes": 802384,
+          "md5": "92d5d1f6449deacd7dbd13d1dff26741",
+          "httpStatus": 200,
+          "contentLength": 802384,
+          "contentType": "image/jpeg"
+        }
+      ],
+      "ktx2Recommendation": {
+        "resolution": "2k",
+        "albedo": {
+          "input": "Diffuse jpg (sRGB)",
+          "encode": "ETC1S (basis-lz)",
+          "command": "toktx --t2 --encode basis-lz --clevel 4 --qlevel 160 --genmipmap --assign_oetf srgb --assign_primaries bt709 concrete_pavement_diff_2k.ktx2 concrete_pavement_diff_2k.jpg"
+        },
+        "normal": {
+          "input": "nor_gl jpg (OpenGL, +Y up，与 three.js 一致)",
+          "encode": "UASTC + RDO",
+          "command": "toktx --t2 --encode uastc --uastc_quality 2 --uastc_rdo_l 1 --zcmp 18 --genmipmap --normal_mode --assign_oetf linear --assign_primaries none concrete_pavement_nor_gl_2k.ktx2 concrete_pavement_nor_gl_2k.jpg"
+        },
+        "arm": {
+          "input": "arm jpg（R=AO, G=Roughness, B=Metallic，线性）",
+          "encode": "ETC1S（线性）",
+          "command": "toktx --t2 --encode basis-lz --clevel 4 --qlevel 128 --genmipmap --assign_oetf linear --assign_primaries none concrete_pavement_arm_2k.ktx2 concrete_pavement_arm_2k.jpg"
+        },
+        "runtimeLoader": "three.js KTX2Loader（需 setTranscoderPath 指向 basis_transcoder；既有 spatial-sources.json 登记 three r187 examples/jsm/libs）",
+        "status": "推荐口径，未执行：本机未安装 toktx（KTX-Software），本单不生成二进制"
+      },
+      "attribution": "CC0，无需署名；仍建议在致谢页写“Textures: Poly Haven (polyhaven.com)”",
+      "notes": ""
+    },
+    {
+      "id": "gravel_stones",
+      "nameEn": "Gravel Stones",
+      "nameZh": "碎石道砟（近似）",
+      "intendedUse": "track_ballast_proxy",
+      "whereInScene": "铁路道床道砟；Poly Haven 无专门 ballast，此为粗灰色棱角碎石近似",
+      "pageUrl": "https://polyhaven.com/a/gravel_stones",
+      "pageHttpStatus": 200,
+      "apiInfoUrl": "https://api.polyhaven.com/info/gravel_stones",
+      "apiFilesUrl": "https://api.polyhaven.com/files/gravel_stones",
+      "license": "CC0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "authors": [
+        "Amal Kumar"
+      ],
+      "categories": [
+        "outdoor",
+        "gravel",
+        "natural"
+      ],
+      "tags": [
+        "rough",
+        "uneven",
+        "stones",
+        "gravel",
+        "gritty",
+        "grey",
+        "pebbles",
+        "coarse",
+        "pebbly",
+        "pathway"
+      ],
+      "physicalScale": null,
+      "maxResolution": [
+        16384,
+        16384
+      ],
+      "downloadCount": 37983,
+      "recommendedRuntimeResolution": "2k",
+      "files": [
+        {
+          "role": "albedo_sRGB",
+          "resolution": "2k",
+          "format": "jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/gravel_stones/gravel_stones_diff_2k.jpg",
+          "apiSizeBytes": 3220057,
+          "md5": "f7a7720d37b7ca217936850cf87ab00d",
+          "httpStatus": 200,
+          "contentLength": 3220057,
+          "contentType": "image/jpeg"
+        },
+        {
+          "role": "normal_OpenGL",
+          "resolution": "2k",
+          "format": "jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/gravel_stones/gravel_stones_nor_gl_2k.jpg",
+          "apiSizeBytes": 5469483,
+          "md5": "49cc587dbdf8d9674488e9c65f3c3326",
+          "httpStatus": 200,
+          "contentLength": 5469483,
+          "contentType": "image/jpeg"
+        },
+        {
+          "role": "arm_AO_Rough_Metal_packed",
+          "resolution": "2k",
+          "format": "jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/gravel_stones/gravel_stones_arm_2k.jpg",
+          "apiSizeBytes": 3805569,
+          "md5": "f17844a1ef9645325fd9e466e4907ec2",
+          "httpStatus": 200,
+          "contentLength": 3805569,
+          "contentType": "image/jpeg"
+        },
+        {
+          "role": "displacement",
+          "resolution": "2k",
+          "format": "png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/gravel_stones/gravel_stones_disp_2k.png",
+          "apiSizeBytes": 6886225,
+          "md5": "8a911317600673a7a67374d0d71275fa",
+          "httpStatus": 200,
+          "contentLength": 6886225,
+          "contentType": "image/png"
+        },
+        {
+          "role": "albedo_sRGB",
+          "resolution": "1k",
+          "format": "jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/gravel_stones/gravel_stones_diff_1k.jpg",
+          "apiSizeBytes": 802344,
+          "md5": "0e04ba65c86cbc55554877bad6a40354",
+          "httpStatus": 200,
+          "contentLength": 802344,
+          "contentType": "image/jpeg"
+        },
+        {
+          "role": "normal_OpenGL",
+          "resolution": "1k",
+          "format": "jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/gravel_stones/gravel_stones_nor_gl_1k.jpg",
+          "apiSizeBytes": 1485214,
+          "md5": "ae11c45b9bf93346c4b521ab02ec165d",
+          "httpStatus": 200,
+          "contentLength": 1485214,
+          "contentType": "image/jpeg"
+        },
+        {
+          "role": "arm_AO_Rough_Metal_packed",
+          "resolution": "1k",
+          "format": "jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/gravel_stones/gravel_stones_arm_1k.jpg",
+          "apiSizeBytes": 1051915,
+          "md5": "c59176ad39cf572390a45463d94bc789",
+          "httpStatus": 200,
+          "contentLength": 1051915,
+          "contentType": "image/jpeg"
+        }
+      ],
+      "ktx2Recommendation": {
+        "resolution": "2k",
+        "albedo": {
+          "input": "Diffuse jpg (sRGB)",
+          "encode": "ETC1S (basis-lz)",
+          "command": "toktx --t2 --encode basis-lz --clevel 4 --qlevel 160 --genmipmap --assign_oetf srgb --assign_primaries bt709 gravel_stones_diff_2k.ktx2 gravel_stones_diff_2k.jpg"
+        },
+        "normal": {
+          "input": "nor_gl jpg (OpenGL, +Y up，与 three.js 一致)",
+          "encode": "UASTC + RDO",
+          "command": "toktx --t2 --encode uastc --uastc_quality 2 --uastc_rdo_l 1 --zcmp 18 --genmipmap --normal_mode --assign_oetf linear --assign_primaries none gravel_stones_nor_gl_2k.ktx2 gravel_stones_nor_gl_2k.jpg"
+        },
+        "arm": {
+          "input": "arm jpg（R=AO, G=Roughness, B=Metallic，线性）",
+          "encode": "ETC1S（线性）",
+          "command": "toktx --t2 --encode basis-lz --clevel 4 --qlevel 128 --genmipmap --assign_oetf linear --assign_primaries none gravel_stones_arm_2k.ktx2 gravel_stones_arm_2k.jpg"
+        },
+        "runtimeLoader": "three.js KTX2Loader（需 setTranscoderPath 指向 basis_transcoder；既有 spatial-sources.json 登记 three r187 examples/jsm/libs）",
+        "status": "推荐口径，未执行：本机未安装 toktx（KTX-Software），本单不生成二进制"
+      },
+      "attribution": "CC0，无需署名；仍建议在致谢页写“Textures: Poly Haven (polyhaven.com)”",
+      "notes": ""
+    },
+    {
+      "id": "concrete_floor_worn_001",
+      "nameEn": "Concrete Floor Worn 001",
+      "nameZh": "做旧混凝土（站台面）",
+      "intendedUse": "platform_concrete",
+      "whereInScene": "站台面/高架桥面板",
+      "pageUrl": "https://polyhaven.com/a/concrete_floor_worn_001",
+      "pageHttpStatus": 200,
+      "apiInfoUrl": "https://api.polyhaven.com/info/concrete_floor_worn_001",
+      "apiFilesUrl": "https://api.polyhaven.com/files/concrete_floor_worn_001",
+      "license": "CC0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "authors": [
+        "Dimitrios Savva",
+        "Rico Cilliers"
+      ],
+      "categories": [
+        "floor",
+        "man made",
+        "indoor",
+        "dirty",
+        "concrete",
+        "plaster-concrete"
+      ],
+      "tags": [
+        "worn",
+        "old",
+        "plain",
+        "grey",
+        "weathered",
+        "bare",
+        "discolored"
+      ],
+      "physicalScale": null,
+      "maxResolution": [
+        16384,
+        16384
+      ],
+      "downloadCount": 457919,
+      "recommendedRuntimeResolution": "2k",
+      "files": [
+        {
+          "role": "albedo_sRGB",
+          "resolution": "2k",
+          "format": "jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_floor_worn_001/concrete_floor_worn_001_diff_2k.jpg",
+          "apiSizeBytes": 482906,
+          "md5": "6a3645f19f2ac4b7f60f43419c5d09ec",
+          "httpStatus": 200,
+          "contentLength": 482906,
+          "contentType": "image/jpeg"
+        },
+        {
+          "role": "normal_OpenGL",
+          "resolution": "2k",
+          "format": "jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_floor_worn_001/concrete_floor_worn_001_nor_gl_2k.jpg",
+          "apiSizeBytes": 870609,
+          "md5": "210fbc9fe40492177e79fdb4afda268e",
+          "httpStatus": 200,
+          "contentLength": 870609,
+          "contentType": "image/jpeg"
+        },
+        {
+          "role": "arm_AO_Rough_Metal_packed",
+          "resolution": "2k",
+          "format": "jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_floor_worn_001/concrete_floor_worn_001_arm_2k.jpg",
+          "apiSizeBytes": 649883,
+          "md5": "ed519bf68bcf8581447a9d3fbc1e8c45",
+          "httpStatus": 200,
+          "contentLength": 649883,
+          "contentType": "image/jpeg"
+        },
+        {
+          "role": "displacement",
+          "resolution": "2k",
+          "format": "png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/concrete_floor_worn_001/concrete_floor_worn_001_disp_2k.png",
+          "apiSizeBytes": 9906565,
+          "md5": "944f6bdc45f4d36f5a9ec7904c5421d5",
+          "httpStatus": 200,
+          "contentLength": 9906565,
+          "contentType": "image/png"
+        },
+        {
+          "role": "albedo_sRGB",
+          "resolution": "1k",
+          "format": "jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_floor_worn_001/concrete_floor_worn_001_diff_1k.jpg",
+          "apiSizeBytes": 118806,
+          "md5": "e35597cca586150b1ab2aa9a331a39c5",
+          "httpStatus": 200,
+          "contentLength": 118806,
+          "contentType": "image/jpeg"
+        },
+        {
+          "role": "normal_OpenGL",
+          "resolution": "1k",
+          "format": "jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_floor_worn_001/concrete_floor_worn_001_nor_gl_1k.jpg",
+          "apiSizeBytes": 110906,
+          "md5": "9de6626758f8793b71182b892c110827",
+          "httpStatus": 200,
+          "contentLength": 110906,
+          "contentType": "image/jpeg"
+        },
+        {
+          "role": "arm_AO_Rough_Metal_packed",
+          "resolution": "1k",
+          "format": "jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_floor_worn_001/concrete_floor_worn_001_arm_1k.jpg",
+          "apiSizeBytes": 152919,
+          "md5": "8174fe8a5c982edef079c3c3775e5377",
+          "httpStatus": 200,
+          "contentLength": 152919,
+          "contentType": "image/jpeg"
+        }
+      ],
+      "ktx2Recommendation": {
+        "resolution": "2k",
+        "albedo": {
+          "input": "Diffuse jpg (sRGB)",
+          "encode": "ETC1S (basis-lz)",
+          "command": "toktx --t2 --encode basis-lz --clevel 4 --qlevel 160 --genmipmap --assign_oetf srgb --assign_primaries bt709 concrete_floor_worn_001_diff_2k.ktx2 concrete_floor_worn_001_diff_2k.jpg"
+        },
+        "normal": {
+          "input": "nor_gl jpg (OpenGL, +Y up，与 three.js 一致)",
+          "encode": "UASTC + RDO",
+          "command": "toktx --t2 --encode uastc --uastc_quality 2 --uastc_rdo_l 1 --zcmp 18 --genmipmap --normal_mode --assign_oetf linear --assign_primaries none concrete_floor_worn_001_nor_gl_2k.ktx2 concrete_floor_worn_001_nor_gl_2k.jpg"
+        },
+        "arm": {
+          "input": "arm jpg（R=AO, G=Roughness, B=Metallic，线性）",
+          "encode": "ETC1S（线性）",
+          "command": "toktx --t2 --encode basis-lz --clevel 4 --qlevel 128 --genmipmap --assign_oetf linear --assign_primaries none concrete_floor_worn_001_arm_2k.ktx2 concrete_floor_worn_001_arm_2k.jpg"
+        },
+        "runtimeLoader": "three.js KTX2Loader（需 setTranscoderPath 指向 basis_transcoder；既有 spatial-sources.json 登记 three r187 examples/jsm/libs）",
+        "status": "推荐口径，未执行：本机未安装 toktx（KTX-Software），本单不生成二进制"
+      },
+      "attribution": "CC0，无需署名；仍建议在致谢页写“Textures: Poly Haven (polyhaven.com)”",
+      "notes": ""
+    },
+    {
+      "id": "concrete_wall_007",
+      "nameEn": "Concrete Wall 007",
+      "nameZh": "风化混凝土墙（桥墩）",
+      "intendedUse": "pier_concrete",
+      "whereInScene": "高架桥墩/桥台立面",
+      "pageUrl": "https://polyhaven.com/a/concrete_wall_007",
+      "pageHttpStatus": 200,
+      "apiInfoUrl": "https://api.polyhaven.com/info/concrete_wall_007",
+      "apiFilesUrl": "https://api.polyhaven.com/files/concrete_wall_007",
+      "license": "CC0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "authors": [
+        "Dario Barresi",
+        "Rico Cilliers",
+        "Charlotte Baglioni"
+      ],
+      "categories": [
+        "outdoor",
+        "man made",
+        "wall",
+        "plaster-concrete",
+        "concrete",
+        "plaster"
+      ],
+      "tags": [
+        "rough",
+        "old",
+        "weathered",
+        "wall",
+        "worn",
+        "damaged",
+        "chipped",
+        "discolored",
+        "cracked",
+        "stained"
+      ],
+      "physicalScale": null,
+      "maxResolution": [
+        8192,
+        8192
+      ],
+      "downloadCount": 87620,
+      "recommendedRuntimeResolution": "2k",
+      "files": [
+        {
+          "role": "albedo_sRGB",
+          "resolution": "2k",
+          "format": "jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_wall_007/concrete_wall_007_diff_2k.jpg",
+          "apiSizeBytes": 2926629,
+          "md5": "0805d124f36cc6c8408b66e4c49b8c50",
+          "httpStatus": 200,
+          "contentLength": 2926629,
+          "contentType": "image/jpeg"
+        },
+        {
+          "role": "normal_OpenGL",
+          "resolution": "2k",
+          "format": "jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_wall_007/concrete_wall_007_nor_gl_2k.jpg",
+          "apiSizeBytes": 2572385,
+          "md5": "6f85128b9b5704228f865b090561163f",
+          "httpStatus": 200,
+          "contentLength": 2572385,
+          "contentType": "image/jpeg"
+        },
+        {
+          "role": "arm_AO_Rough_Metal_packed",
+          "resolution": "2k",
+          "format": "jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_wall_007/concrete_wall_007_arm_2k.jpg",
+          "apiSizeBytes": 2760239,
+          "md5": "8a108de6ee9cb269da5200838cb3a902",
+          "httpStatus": 200,
+          "contentLength": 2760239,
+          "contentType": "image/jpeg"
+        },
+        {
+          "role": "displacement",
+          "resolution": "2k",
+          "format": "png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/concrete_wall_007/concrete_wall_007_disp_2k.png",
+          "apiSizeBytes": 7448849,
+          "md5": "597260c0576ace9d42636a7a0d3feb52",
+          "httpStatus": 200,
+          "contentLength": 7448849,
+          "contentType": "image/png"
+        },
+        {
+          "role": "albedo_sRGB",
+          "resolution": "1k",
+          "format": "jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_wall_007/concrete_wall_007_diff_1k.jpg",
+          "apiSizeBytes": 654485,
+          "md5": "f8a951200ebe1a42ba57ef331d94f8e2",
+          "httpStatus": 200,
+          "contentLength": 654485,
+          "contentType": "image/jpeg"
+        },
+        {
+          "role": "normal_OpenGL",
+          "resolution": "1k",
+          "format": "jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_wall_007/concrete_wall_007_nor_gl_1k.jpg",
+          "apiSizeBytes": 602349,
+          "md5": "7d62088fb4f40833226cdb2a09476a58",
+          "httpStatus": 200,
+          "contentLength": 602349,
+          "contentType": "image/jpeg"
+        },
+        {
+          "role": "arm_AO_Rough_Metal_packed",
+          "resolution": "1k",
+          "format": "jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_wall_007/concrete_wall_007_arm_1k.jpg",
+          "apiSizeBytes": 657491,
+          "md5": "ca6aa7493f967746b2e74461d4bf14c3",
+          "httpStatus": 200,
+          "contentLength": 657491,
+          "contentType": "image/jpeg"
+        }
+      ],
+      "ktx2Recommendation": {
+        "resolution": "2k",
+        "albedo": {
+          "input": "Diffuse jpg (sRGB)",
+          "encode": "ETC1S (basis-lz)",
+          "command": "toktx --t2 --encode basis-lz --clevel 4 --qlevel 160 --genmipmap --assign_oetf srgb --assign_primaries bt709 concrete_wall_007_diff_2k.ktx2 concrete_wall_007_diff_2k.jpg"
+        },
+        "normal": {
+          "input": "nor_gl jpg (OpenGL, +Y up，与 three.js 一致)",
+          "encode": "UASTC + RDO",
+          "command": "toktx --t2 --encode uastc --uastc_quality 2 --uastc_rdo_l 1 --zcmp 18 --genmipmap --normal_mode --assign_oetf linear --assign_primaries none concrete_wall_007_nor_gl_2k.ktx2 concrete_wall_007_nor_gl_2k.jpg"
+        },
+        "arm": {
+          "input": "arm jpg（R=AO, G=Roughness, B=Metallic，线性）",
+          "encode": "ETC1S（线性）",
+          "command": "toktx --t2 --encode basis-lz --clevel 4 --qlevel 128 --genmipmap --assign_oetf linear --assign_primaries none concrete_wall_007_arm_2k.ktx2 concrete_wall_007_arm_2k.jpg"
+        },
+        "runtimeLoader": "three.js KTX2Loader（需 setTranscoderPath 指向 basis_transcoder；既有 spatial-sources.json 登记 three r187 examples/jsm/libs）",
+        "status": "推荐口径，未执行：本机未安装 toktx（KTX-Software），本单不生成二进制"
+      },
+      "attribution": "CC0，无需署名；仍建议在致谢页写“Textures: Poly Haven (polyhaven.com)”",
+      "notes": ""
+    },
+    {
+      "id": "rusty_metal_02",
+      "nameEn": "Rusty Metal 02",
+      "nameZh": "锈蚀涂漆钢（桁架）",
+      "intendedUse": "rusted_painted_steel",
+      "whereInScene": "大ガード/高架钢桁架、栏杆",
+      "pageUrl": "https://polyhaven.com/a/rusty_metal_02",
+      "pageHttpStatus": 200,
+      "apiInfoUrl": "https://api.polyhaven.com/info/rusty_metal_02",
+      "apiFilesUrl": "https://api.polyhaven.com/files/rusty_metal_02",
+      "license": "CC0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "authors": [
+        "Rob Tuytel"
+      ],
+      "categories": [
+        "metal",
+        "man made",
+        "dirty",
+        "wall",
+        "indoor",
+        "outdoor"
+      ],
+      "tags": [
+        "rust",
+        "old",
+        "weathered",
+        "painted"
+      ],
+      "physicalScale": null,
+      "maxResolution": [
+        8192,
+        8192
+      ],
+      "downloadCount": 215936,
+      "recommendedRuntimeResolution": "2k",
+      "files": [
+        {
+          "role": "albedo_sRGB",
+          "resolution": "2k",
+          "format": "jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rusty_metal_02/rusty_metal_02_diff_2k.jpg",
+          "apiSizeBytes": 1952454,
+          "md5": "385195f8de0117418d99dc1d06b7ff38",
+          "httpStatus": 200,
+          "contentLength": 1952454,
+          "contentType": "image/jpeg"
+        },
+        {
+          "role": "normal_OpenGL",
+          "resolution": "2k",
+          "format": "jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rusty_metal_02/rusty_metal_02_nor_gl_2k.jpg",
+          "apiSizeBytes": 1307478,
+          "md5": "9d55427ccd90c8f54293232c87e36933",
+          "httpStatus": 200,
+          "contentLength": 1307478,
+          "contentType": "image/jpeg"
+        },
+        {
+          "role": "arm_AO_Rough_Metal_packed",
+          "resolution": "2k",
+          "format": "jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rusty_metal_02/rusty_metal_02_arm_2k.jpg",
+          "apiSizeBytes": 705888,
+          "md5": "d28c9c1446e2373ff48d0d9c3e7f2ebb",
+          "httpStatus": 200,
+          "contentLength": 705888,
+          "contentType": "image/jpeg"
+        },
+        {
+          "role": "displacement",
+          "resolution": "2k",
+          "format": "png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/rusty_metal_02/rusty_metal_02_disp_2k.png",
+          "apiSizeBytes": 7813121,
+          "md5": "86cbabef75abf1068248a47aeef05257",
+          "httpStatus": 200,
+          "contentLength": 7813121,
+          "contentType": "image/png"
+        },
+        {
+          "role": "albedo_sRGB",
+          "resolution": "1k",
+          "format": "jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rusty_metal_02/rusty_metal_02_diff_1k.jpg",
+          "apiSizeBytes": 564932,
+          "md5": "476bff9959bc727bd4b83c0a9ac4aeaa",
+          "httpStatus": 200,
+          "contentLength": 564932,
+          "contentType": "image/jpeg"
+        },
+        {
+          "role": "normal_OpenGL",
+          "resolution": "1k",
+          "format": "jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rusty_metal_02/rusty_metal_02_nor_gl_1k.jpg",
+          "apiSizeBytes": 403156,
+          "md5": "8d6dc7e26f2708ec59e2a739711c612b",
+          "httpStatus": 200,
+          "contentLength": 403156,
+          "contentType": "image/jpeg"
+        },
+        {
+          "role": "arm_AO_Rough_Metal_packed",
+          "resolution": "1k",
+          "format": "jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rusty_metal_02/rusty_metal_02_arm_1k.jpg",
+          "apiSizeBytes": 153031,
+          "md5": "888da78afd9bfc9fd3dafbbf2a5b8134",
+          "httpStatus": 200,
+          "contentLength": 153031,
+          "contentType": "image/jpeg"
+        }
+      ],
+      "ktx2Recommendation": {
+        "resolution": "2k",
+        "albedo": {
+          "input": "Diffuse jpg (sRGB)",
+          "encode": "ETC1S (basis-lz)",
+          "command": "toktx --t2 --encode basis-lz --clevel 4 --qlevel 160 --genmipmap --assign_oetf srgb --assign_primaries bt709 rusty_metal_02_diff_2k.ktx2 rusty_metal_02_diff_2k.jpg"
+        },
+        "normal": {
+          "input": "nor_gl jpg (OpenGL, +Y up，与 three.js 一致)",
+          "encode": "UASTC + RDO",
+          "command": "toktx --t2 --encode uastc --uastc_quality 2 --uastc_rdo_l 1 --zcmp 18 --genmipmap --normal_mode --assign_oetf linear --assign_primaries none rusty_metal_02_nor_gl_2k.ktx2 rusty_metal_02_nor_gl_2k.jpg"
+        },
+        "arm": {
+          "input": "arm jpg（R=AO, G=Roughness, B=Metallic，线性）",
+          "encode": "ETC1S（线性）",
+          "command": "toktx --t2 --encode basis-lz --clevel 4 --qlevel 128 --genmipmap --assign_oetf linear --assign_primaries none rusty_metal_02_arm_2k.ktx2 rusty_metal_02_arm_2k.jpg"
+        },
+        "runtimeLoader": "three.js KTX2Loader（需 setTranscoderPath 指向 basis_transcoder；既有 spatial-sources.json 登记 three r187 examples/jsm/libs）",
+        "status": "推荐口径，未执行：本机未安装 toktx（KTX-Software），本单不生成二进制"
+      },
+      "attribution": "CC0，无需署名；仍建议在致谢页写“Textures: Poly Haven (polyhaven.com)”",
+      "notes": ""
+    },
+    {
+      "id": "anti_slip_concrete",
+      "nameEn": "Anti Slip Concrete",
+      "nameZh": "防滑凸点混凝土（盲道近似）",
+      "intendedUse": "tactile_paving_proxy",
+      "whereInScene": "触觉盲道近似；非日本 JIS 黄色盲道，需叠加黄色 tint 或自制",
+      "pageUrl": "https://polyhaven.com/a/anti_slip_concrete",
+      "pageHttpStatus": 200,
+      "apiInfoUrl": "https://api.polyhaven.com/info/anti_slip_concrete",
+      "apiFilesUrl": "https://api.polyhaven.com/files/anti_slip_concrete",
+      "license": "CC0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "authors": [
+        "Charlotte Baglioni"
+      ],
+      "categories": [
+        "floor",
+        "man made",
+        "concrete",
+        "plaster-concrete"
+      ],
+      "tags": [
+        "rough",
+        "concrete",
+        "antislip",
+        "outdoor",
+        "weathered",
+        "exterior",
+        "scuffed",
+        "chipped",
+        "scratched",
+        "nonslip"
+      ],
+      "physicalScale": null,
+      "maxResolution": [
+        8192,
+        8192
+      ],
+      "downloadCount": 4865,
+      "recommendedRuntimeResolution": "1k",
+      "files": [
+        {
+          "role": "albedo_sRGB",
+          "resolution": "1k",
+          "format": "jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/anti_slip_concrete/anti_slip_concrete_diff_1k.jpg",
+          "apiSizeBytes": 1059399,
+          "md5": "14c4c298c0f3d466ce7f5732e5ae190b",
+          "httpStatus": 200,
+          "contentLength": 1059399,
+          "contentType": "image/jpeg"
+        },
+        {
+          "role": "normal_OpenGL",
+          "resolution": "1k",
+          "format": "jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/anti_slip_concrete/anti_slip_concrete_nor_gl_1k.jpg",
+          "apiSizeBytes": 973425,
+          "md5": "3c55f6f198e75dd6fcb20c4e2e10f9cc",
+          "httpStatus": 200,
+          "contentLength": 973425,
+          "contentType": "image/jpeg"
+        },
+        {
+          "role": "arm_AO_Rough_Metal_packed",
+          "resolution": "1k",
+          "format": "jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/anti_slip_concrete/anti_slip_concrete_arm_1k.jpg",
+          "apiSizeBytes": 604707,
+          "md5": "a3a3f9ff75cd5bc38af11d74b04d490e",
+          "httpStatus": 200,
+          "contentLength": 604707,
+          "contentType": "image/jpeg"
+        },
+        {
+          "role": "displacement",
+          "resolution": "1k",
+          "format": "png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/anti_slip_concrete/anti_slip_concrete_disp_1k.png",
+          "apiSizeBytes": 1700375,
+          "md5": "75c6321b5a3dcd19c894d0e7b4f383c5",
+          "httpStatus": 200,
+          "contentLength": 1700375,
+          "contentType": "image/png"
+        }
+      ],
+      "ktx2Recommendation": {
+        "resolution": "1k",
+        "albedo": {
+          "input": "Diffuse jpg (sRGB)",
+          "encode": "ETC1S (basis-lz)",
+          "command": "toktx --t2 --encode basis-lz --clevel 4 --qlevel 160 --genmipmap --assign_oetf srgb --assign_primaries bt709 anti_slip_concrete_diff_1k.ktx2 anti_slip_concrete_diff_1k.jpg"
+        },
+        "normal": {
+          "input": "nor_gl jpg (OpenGL, +Y up，与 three.js 一致)",
+          "encode": "UASTC + RDO",
+          "command": "toktx --t2 --encode uastc --uastc_quality 2 --uastc_rdo_l 1 --zcmp 18 --genmipmap --normal_mode --assign_oetf linear --assign_primaries none anti_slip_concrete_nor_gl_1k.ktx2 anti_slip_concrete_nor_gl_1k.jpg"
+        },
+        "arm": {
+          "input": "arm jpg（R=AO, G=Roughness, B=Metallic，线性）",
+          "encode": "ETC1S（线性）",
+          "command": "toktx --t2 --encode basis-lz --clevel 4 --qlevel 128 --genmipmap --assign_oetf linear --assign_primaries none anti_slip_concrete_arm_1k.ktx2 anti_slip_concrete_arm_1k.jpg"
+        },
+        "runtimeLoader": "three.js KTX2Loader（需 setTranscoderPath 指向 basis_transcoder；既有 spatial-sources.json 登记 three r187 examples/jsm/libs）",
+        "status": "推荐口径，未执行：本机未安装 toktx（KTX-Software），本单不生成二进制"
+      },
+      "attribution": "CC0，无需署名；仍建议在致谢页写“Textures: Poly Haven (polyhaven.com)”",
+      "notes": ""
+    },
+    {
+      "id": "granite_tile",
+      "nameEn": "Granite Tile",
+      "nameZh": "深灰花岗岩地砖",
+      "intendedUse": "station_stone_tile",
+      "whereInScene": "站厅/出入口石材地砖",
+      "pageUrl": "https://polyhaven.com/a/granite_tile",
+      "pageHttpStatus": 200,
+      "apiInfoUrl": "https://api.polyhaven.com/info/granite_tile",
+      "apiFilesUrl": "https://api.polyhaven.com/files/granite_tile",
+      "license": "CC0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "authors": [
+        "Charlotte Baglioni"
+      ],
+      "categories": [
+        "floor",
+        "man made"
+      ],
+      "tags": [
+        "granite",
+        "tiles",
+        "tiled",
+        "stone tile",
+        "granite tile",
+        "flooring",
+        "interior",
+        "home decor",
+        "square tiles",
+        "grid"
+      ],
+      "physicalScale": null,
+      "maxResolution": [
+        8192,
+        8192
+      ],
+      "downloadCount": 161013,
+      "recommendedRuntimeResolution": "2k",
+      "files": [
+        {
+          "role": "albedo_sRGB",
+          "resolution": "2k",
+          "format": "jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/granite_tile/granite_tile_diff_2k.jpg",
+          "apiSizeBytes": 2938829,
+          "md5": "79a1eaac48a3d6720a88c216997dbd67",
+          "httpStatus": 200,
+          "contentLength": 2938829,
+          "contentType": "image/jpeg"
+        },
+        {
+          "role": "normal_OpenGL",
+          "resolution": "2k",
+          "format": "jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/granite_tile/granite_tile_nor_gl_2k.jpg",
+          "apiSizeBytes": 2486724,
+          "md5": "da6b09b4f8bff2e4d28cd29294b1b10f",
+          "httpStatus": 200,
+          "contentLength": 2486724,
+          "contentType": "image/jpeg"
+        },
+        {
+          "role": "arm_AO_Rough_Metal_packed",
+          "resolution": "2k",
+          "format": "jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/granite_tile/granite_tile_arm_2k.jpg",
+          "apiSizeBytes": 3017037,
+          "md5": "d754c592f16e84b59d178ffd99ecf480",
+          "httpStatus": 200,
+          "contentLength": 3017037,
+          "contentType": "image/jpeg"
+        },
+        {
+          "role": "displacement",
+          "resolution": "2k",
+          "format": "png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/granite_tile/granite_tile_disp_2k.png",
+          "apiSizeBytes": 6372255,
+          "md5": "dca0f48dc7bf1c76b7a0839d822db1b4",
+          "httpStatus": 200,
+          "contentLength": 6372255,
+          "contentType": "image/png"
+        },
+        {
+          "role": "albedo_sRGB",
+          "resolution": "1k",
+          "format": "jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/granite_tile/granite_tile_diff_1k.jpg",
+          "apiSizeBytes": 676597,
+          "md5": "5dfd6dbdb5c0b22ca04505c6209cea9f",
+          "httpStatus": 200,
+          "contentLength": 676597,
+          "contentType": "image/jpeg"
+        },
+        {
+          "role": "normal_OpenGL",
+          "resolution": "1k",
+          "format": "jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/granite_tile/granite_tile_nor_gl_1k.jpg",
+          "apiSizeBytes": 592362,
+          "md5": "e9053333e3db348d10466a781456ec58",
+          "httpStatus": 200,
+          "contentLength": 592362,
+          "contentType": "image/jpeg"
+        },
+        {
+          "role": "arm_AO_Rough_Metal_packed",
+          "resolution": "1k",
+          "format": "jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/granite_tile/granite_tile_arm_1k.jpg",
+          "apiSizeBytes": 718960,
+          "md5": "7c526438b1f83d77415227b81f24c964",
+          "httpStatus": 200,
+          "contentLength": 718960,
+          "contentType": "image/jpeg"
+        }
+      ],
+      "ktx2Recommendation": {
+        "resolution": "2k",
+        "albedo": {
+          "input": "Diffuse jpg (sRGB)",
+          "encode": "ETC1S (basis-lz)",
+          "command": "toktx --t2 --encode basis-lz --clevel 4 --qlevel 160 --genmipmap --assign_oetf srgb --assign_primaries bt709 granite_tile_diff_2k.ktx2 granite_tile_diff_2k.jpg"
+        },
+        "normal": {
+          "input": "nor_gl jpg (OpenGL, +Y up，与 three.js 一致)",
+          "encode": "UASTC + RDO",
+          "command": "toktx --t2 --encode uastc --uastc_quality 2 --uastc_rdo_l 1 --zcmp 18 --genmipmap --normal_mode --assign_oetf linear --assign_primaries none granite_tile_nor_gl_2k.ktx2 granite_tile_nor_gl_2k.jpg"
+        },
+        "arm": {
+          "input": "arm jpg（R=AO, G=Roughness, B=Metallic，线性）",
+          "encode": "ETC1S（线性）",
+          "command": "toktx --t2 --encode basis-lz --clevel 4 --qlevel 128 --genmipmap --assign_oetf linear --assign_primaries none granite_tile_arm_2k.ktx2 granite_tile_arm_2k.jpg"
+        },
+        "runtimeLoader": "three.js KTX2Loader（需 setTranscoderPath 指向 basis_transcoder；既有 spatial-sources.json 登记 three r187 examples/jsm/libs）",
+        "status": "推荐口径，未执行：本机未安装 toktx（KTX-Software），本单不生成二进制"
+      },
+      "attribution": "CC0，无需署名；仍建议在致谢页写“Textures: Poly Haven (polyhaven.com)”",
+      "notes": ""
+    }
+  ],
+  "hdris": [
+    {
+      "id": "kloofendal_43d_clear_puresky",
+      "slot": "noon_clear",
+      "timeOfDaySlot": "shibuya_noon",
+      "nameEn": "Kloofendal 43d Clear (Pure Sky)",
+      "nameZh": "正午晴空（纯天空）",
+      "intendedUse": "主光：高对比太阳；可见背景天空",
+      "pageUrl": "https://polyhaven.com/a/kloofendal_43d_clear_puresky",
+      "pageHttpStatus": 200,
+      "apiInfoUrl": "https://api.polyhaven.com/info/kloofendal_43d_clear_puresky",
+      "apiFilesUrl": "https://api.polyhaven.com/files/kloofendal_43d_clear_puresky",
+      "license": "CC0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "authors": [
+        "Greg Zaal"
+      ],
+      "attributes": {
+        "time_of_day": "midday",
+        "weather": "clear",
+        "light_type": "natural",
+        "contrast": "high",
+        "environment": "outdoor",
+        "sky_view": "open"
+      },
+      "tags": [
+        "pure skies"
+      ],
+      "maxResolution": [
+        24576,
+        12288
+      ],
+      "downloadCount": 214498,
+      "description": "Free 24K, unclipped HDRI. Bright midday pure sky with a crisp sun, high-contrast lighting, soft horizon haze and clean blue tones.",
+      "files": [
+        {
+          "role": "hdri_equirect",
+          "resolution": "1k",
+          "format": "hdr",
+          "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/kloofendal_43d_clear_puresky_1k.hdr",
+          "apiSizeBytes": 1184531,
+          "md5": "ebc2045f4fa29ba75cd3834089ad8d14",
+          "httpStatus": 200,
+          "contentLength": 1184531,
+          "contentType": "image/vnd.radiance"
+        },
+        {
+          "role": "hdri_equirect",
+          "resolution": "1k",
+          "format": "exr",
+          "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/exr/1k/kloofendal_43d_clear_puresky_1k.exr",
+          "apiSizeBytes": 5044339,
+          "md5": "e66d6d925b5815c4abbc2fb103e5704c",
+          "httpStatus": 200,
+          "contentLength": 5044339,
+          "contentType": "image/aces"
+        },
+        {
+          "role": "hdri_equirect",
+          "resolution": "2k",
+          "format": "hdr",
+          "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/kloofendal_43d_clear_puresky_2k.hdr",
+          "apiSizeBytes": 4624289,
+          "md5": "62f7cb7b1dac5a90a5bbde728606773b",
+          "httpStatus": 200,
+          "contentLength": 4624289,
+          "contentType": "image/vnd.radiance"
+        },
+        {
+          "role": "hdri_equirect",
+          "resolution": "2k",
+          "format": "exr",
+          "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/exr/2k/kloofendal_43d_clear_puresky_2k.exr",
+          "apiSizeBytes": 18420718,
+          "md5": "b3ef8fd516ada04254d9927cee7032da",
+          "httpStatus": 200,
+          "contentLength": 18420718,
+          "contentType": "image/aces"
+        }
+      ],
+      "recommendedRuntime": {
+        "file": "2k .hdr（RGBELoader）→ PMREMGenerator.fromEquirectangular 预滤波；移动/兼容档用 1k",
+        "kb2k": 4516,
+        "note": "KTX2 HDR 压缩（UASTC HDR）需 KTX-Software ≥4.4 且 three KTX2Loader 支持，本单未核，不作为首选"
+      },
+      "attribution": "CC0，无需署名",
+      "alternates": [
+        {
+          "id": "wide_street_01",
+          "nameEn": "Wide Street 01",
+          "pageUrl": "https://polyhaven.com/a/wide_street_01",
+          "pageHttpStatus": 200,
+          "file2kHdr": {
+            "role": "hdri_equirect",
+            "resolution": "2k",
+            "format": "hdr",
+            "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/wide_street_01_2k.hdr",
+            "apiSizeBytes": 5834052,
+            "md5": "f4896567af57de97394257ef47e4ed07",
+            "httpStatus": 200,
+            "contentLength": 5834052,
+            "contentType": "image/vnd.radiance"
+          }
+        }
+      ]
+    },
+    {
+      "id": "kloppenheim_06_puresky",
+      "slot": "golden_hour",
+      "timeOfDaySlot": "golden_hour",
+      "nameEn": "Kloppenheim 06 (Pure Sky)",
+      "nameZh": "黄金落日（低太阳角）",
+      "intendedUse": "暖色低角太阳 + 散云；可见背景",
+      "pageUrl": "https://polyhaven.com/a/kloppenheim_06_puresky",
+      "pageHttpStatus": 200,
+      "apiInfoUrl": "https://api.polyhaven.com/info/kloppenheim_06_puresky",
+      "apiFilesUrl": "https://api.polyhaven.com/files/kloppenheim_06_puresky",
+      "license": "CC0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "authors": [
+        "Greg Zaal",
+        "Jarod Guest"
+      ],
+      "attributes": {
+        "time_of_day": "sunset",
+        "weather": "partly_cloudy",
+        "light_type": "natural",
+        "contrast": "low",
+        "environment": "outdoor",
+        "sky_view": "open"
+      },
+      "tags": [
+        "pure skies"
+      ],
+      "maxResolution": [
+        24576,
+        12288
+      ],
+      "downloadCount": 510933,
+      "description": "Free 24K unclipped HDRI. Soft, low-contrast sunrise with warm sun rays breaking through scattered clouds, cool blue ambient light.",
+      "files": [
+        {
+          "role": "hdri_equirect",
+          "resolution": "1k",
+          "format": "hdr",
+          "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/kloppenheim_06_puresky_1k.hdr",
+          "apiSizeBytes": 1173154,
+          "md5": "995d68b1656f26452572645c0ffe898b",
+          "httpStatus": 200,
+          "contentLength": 1173154,
+          "contentType": "application/octet-stream"
+        },
+        {
+          "role": "hdri_equirect",
+          "resolution": "1k",
+          "format": "exr",
+          "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/exr/1k/kloppenheim_06_puresky_1k.exr",
+          "apiSizeBytes": 5372679,
+          "md5": "b1b08cdacba538e816212444071142c5",
+          "httpStatus": 200,
+          "contentLength": 5372679,
+          "contentType": "application/octet-stream"
+        },
+        {
+          "role": "hdri_equirect",
+          "resolution": "2k",
+          "format": "hdr",
+          "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/kloppenheim_06_puresky_2k.hdr",
+          "apiSizeBytes": 4434394,
+          "md5": "590a829b3cf71216451655e601d542c6",
+          "httpStatus": 200,
+          "contentLength": 4434394,
+          "contentType": "application/octet-stream"
+        },
+        {
+          "role": "hdri_equirect",
+          "resolution": "2k",
+          "format": "exr",
+          "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/exr/2k/kloppenheim_06_puresky_2k.exr",
+          "apiSizeBytes": 19611872,
+          "md5": "91e4da8e64546516687e6b0d23930cc2",
+          "httpStatus": 200,
+          "contentLength": 19611872,
+          "contentType": "application/octet-stream"
+        }
+      ],
+      "recommendedRuntime": {
+        "file": "2k .hdr（RGBELoader）→ PMREMGenerator.fromEquirectangular 预滤波；移动/兼容档用 1k",
+        "kb2k": 4330,
+        "note": "KTX2 HDR 压缩（UASTC HDR）需 KTX-Software ≥4.4 且 three KTX2Loader 支持，本单未核，不作为首选"
+      },
+      "attribution": "CC0，无需署名",
+      "alternates": [
+        {
+          "id": "belfast_sunset_puresky",
+          "nameEn": "Belfast Sunset (Pure Sky)",
+          "pageUrl": "https://polyhaven.com/a/belfast_sunset_puresky",
+          "pageHttpStatus": 200,
+          "file2kHdr": {
+            "role": "hdri_equirect",
+            "resolution": "2k",
+            "format": "hdr",
+            "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/belfast_sunset_puresky_2k.hdr",
+            "apiSizeBytes": 4563204,
+            "md5": "4bb56d6163ef1c7ec762e4a7ef8ede81",
+            "httpStatus": 200,
+            "contentLength": 4563204,
+            "contentType": "application/octet-stream"
+          }
+        }
+      ]
+    },
+    {
+      "id": "golden_bay",
+      "slot": "blue_hour",
+      "timeOfDaySlot": "blue_hour",
+      "nameEn": "Golden Bay",
+      "nameZh": "东京蓝调黄昏（深蓝暮色 + 暖灯）",
+      "intendedUse": "城市暮色环境光；含水岸/桥地物，建议仅作光照反射，天空可与 Preetham 天空混合",
+      "pageUrl": "https://polyhaven.com/a/golden_bay",
+      "pageHttpStatus": 200,
+      "apiInfoUrl": "https://api.polyhaven.com/info/golden_bay",
+      "apiFilesUrl": "https://api.polyhaven.com/files/golden_bay",
+      "license": "CC0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "authors": [
+        "Greg Zaal"
+      ],
+      "attributes": {
+        "time_of_day": "dusk",
+        "weather": "clear",
+        "light_type": "mixed",
+        "contrast": "high",
+        "environment": "outdoor",
+        "sky_view": "open"
+      },
+      "tags": [
+        "lamp",
+        "pier",
+        "river",
+        "bridge",
+        "city",
+        "street",
+        "street light",
+        "restaurant"
+      ],
+      "maxResolution": [
+        24576,
+        12288
+      ],
+      "downloadCount": 103651,
+      "description": "Free 24K unclipped HDRI of a warm, high-contrast waterfront evening, with golden street lamps reflecting on calm waters beneath a deep blue twilight sky.",
+      "files": [
+        {
+          "role": "hdri_equirect",
+          "resolution": "1k",
+          "format": "hdr",
+          "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/golden_bay_1k.hdr",
+          "apiSizeBytes": 1411725,
+          "md5": "2ac30b0f7486597b9f0006c8f887958a",
+          "httpStatus": 200,
+          "contentLength": 1411725,
+          "contentType": "application/octet-stream"
+        },
+        {
+          "role": "hdri_equirect",
+          "resolution": "1k",
+          "format": "exr",
+          "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/exr/1k/golden_bay_1k.exr",
+          "apiSizeBytes": 6112241,
+          "md5": "2828d01f58ad5054b9ee1f7b2995a601",
+          "httpStatus": 200,
+          "contentLength": 6112241,
+          "contentType": "application/octet-stream"
+        },
+        {
+          "role": "hdri_equirect",
+          "resolution": "2k",
+          "format": "hdr",
+          "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/golden_bay_2k.hdr",
+          "apiSizeBytes": 5694366,
+          "md5": "f7322c149988fbe8913824e4992b2042",
+          "httpStatus": 200,
+          "contentLength": 5694366,
+          "contentType": "application/octet-stream"
+        },
+        {
+          "role": "hdri_equirect",
+          "resolution": "2k",
+          "format": "exr",
+          "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/exr/2k/golden_bay_2k.exr",
+          "apiSizeBytes": 24228811,
+          "md5": "a370c975c42fee248e9e27ab61afd68a",
+          "httpStatus": 200,
+          "contentLength": 24228811,
+          "contentType": "application/octet-stream"
+        }
+      ],
+      "recommendedRuntime": {
+        "file": "2k .hdr（RGBELoader）→ PMREMGenerator.fromEquirectangular 预滤波；移动/兼容档用 1k",
+        "kb2k": 5561,
+        "note": "KTX2 HDR 压缩（UASTC HDR）需 KTX-Software ≥4.4 且 three KTX2Loader 支持，本单未核，不作为首选"
+      },
+      "attribution": "CC0，无需署名",
+      "alternates": [
+        {
+          "id": "cedar_bridge_sunset_2",
+          "nameEn": "Cedar Bridge Sunset 2",
+          "pageUrl": "https://polyhaven.com/a/cedar_bridge_sunset_2",
+          "pageHttpStatus": 200,
+          "file2kHdr": {
+            "role": "hdri_equirect",
+            "resolution": "2k",
+            "format": "hdr",
+            "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/cedar_bridge_sunset_2_2k.hdr",
+            "apiSizeBytes": 6310509,
+            "md5": "84ff47fac0ef28f27c7ea71e822dcced",
+            "httpStatus": 200,
+            "contentLength": 6310509,
+            "contentType": "image/vnd.radiance"
+          }
+        }
+      ]
+    },
+    {
+      "id": "kloppenheim_02",
+      "slot": "night_sky",
+      "timeOfDaySlot": "night",
+      "nameEn": "Kloppenheim 02",
+      "nameZh": "深蓝夜空（月光/星空）",
+      "intendedUse": "夜间环境光与可见天空；城市灯光由场景自发光承担",
+      "pageUrl": "https://polyhaven.com/a/kloppenheim_02",
+      "pageHttpStatus": 200,
+      "apiInfoUrl": "https://api.polyhaven.com/info/kloppenheim_02",
+      "apiFilesUrl": "https://api.polyhaven.com/files/kloppenheim_02",
+      "license": "CC0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "authors": [
+        "Greg Zaal"
+      ],
+      "attributes": {
+        "time_of_day": "night",
+        "weather": "clear",
+        "light_type": "natural",
+        "contrast": "high",
+        "environment": "outdoor",
+        "sky_view": "open"
+      },
+      "tags": [
+        "dark",
+        "stars",
+        "moon",
+        "galaxy"
+      ],
+      "maxResolution": [
+        24576,
+        12288
+      ],
+      "downloadCount": 591543,
+      "description": "Free, unclipped 24K HDRI of a clear, high-contrast night sky over a grassy plain - bright moon halo, dense stars and faint galaxy with cool natural moonlight.",
+      "files": [
+        {
+          "role": "hdri_equirect",
+          "resolution": "1k",
+          "format": "hdr",
+          "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/kloppenheim_02_1k.hdr",
+          "apiSizeBytes": 1740414,
+          "md5": "05e4593de982e73b687b3fdf62ad1769",
+          "httpStatus": 200,
+          "contentLength": 1740414,
+          "contentType": "application/octet-stream"
+        },
+        {
+          "role": "hdri_equirect",
+          "resolution": "1k",
+          "format": "exr",
+          "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/exr/1k/kloppenheim_02_1k.exr",
+          "apiSizeBytes": 1608117,
+          "md5": "26905f22dd46338941095f59cb2bbc64",
+          "httpStatus": 200,
+          "contentLength": 1608117,
+          "contentType": "application/octet-stream"
+        },
+        {
+          "role": "hdri_equirect",
+          "resolution": "2k",
+          "format": "hdr",
+          "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/kloppenheim_02_2k.hdr",
+          "apiSizeBytes": 6936669,
+          "md5": "f8a1442ec877bd87c584415d1268c8b1",
+          "httpStatus": 200,
+          "contentLength": 6936669,
+          "contentType": "application/octet-stream"
+        },
+        {
+          "role": "hdri_equirect",
+          "resolution": "2k",
+          "format": "exr",
+          "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/exr/2k/kloppenheim_02_2k.exr",
+          "apiSizeBytes": 6353927,
+          "md5": "e1e67d929a40d8f2570c88f7a937b8c6",
+          "httpStatus": 200,
+          "contentLength": 6353927,
+          "contentType": "application/octet-stream"
+        }
+      ],
+      "recommendedRuntime": {
+        "file": "2k .hdr（RGBELoader）→ PMREMGenerator.fromEquirectangular 预滤波；移动/兼容档用 1k",
+        "kb2k": 6774,
+        "note": "KTX2 HDR 压缩（UASTC HDR）需 KTX-Software ≥4.4 且 three KTX2Loader 支持，本单未核，不作为首选"
+      },
+      "attribution": "CC0，无需署名",
+      "alternates": [
+        {
+          "id": "shanghai_bund",
+          "nameEn": "Shanghai Bund",
+          "pageUrl": "https://polyhaven.com/a/shanghai_bund",
+          "pageHttpStatus": 200,
+          "file2kHdr": {
+            "role": "hdri_equirect",
+            "resolution": "2k",
+            "format": "hdr",
+            "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/shanghai_bund_2k.hdr",
+            "apiSizeBytes": 6467753,
+            "md5": "7514519fbe8a917aa2e4829f3b52cdde",
+            "httpStatus": 200,
+            "contentLength": 6467753,
+            "contentType": "application/octet-stream"
+          }
+        }
+      ]
+    }
+  ],
+  "ktx2General": {
+    "tool": "KTX-Software toktx（≥4.3 语法）",
+    "colorSpace": "albedo=sRGB；normal/ARM=线性",
+    "mipmaps": "--genmipmap",
+    "supercompression": "normal 用 --zcmp 18（Zstd）",
+    "budgetGuideline": "2k 每套三图 KTX2 预计 1–3 MB（未实测）",
+    "status": "未执行，仅为推荐口径"
+  }
+}
