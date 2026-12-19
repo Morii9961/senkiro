@@ -125,10 +125,10 @@ for name, key, width in [("diagonal","754454449",8.8),("west","355248078",6.6),
     crossing(name,path[0],path[-1],width)
 crossing("south",ways["355248083"][0],ways["1033129756"][-1],6.9)
 p = Part()
-for a,b in [((-32,-10),(-35,7)),((7,-23),(21,-20)),((30,0),(28,15)),((-19,24),(7,30))]:
+for a,b in [((-32,-10),(-35,7)),((7,-23),(21,-20)),((30,0),(28,15)),((-19,43),(-1,47))]:
     band(p,white,a,b,.011,.44,.02)
-for path in [[(-99,3),(-83,-2),(-63,-4),(-46,-3.6),(-34,-2)],
-             [(30,6.5),(54,8),(115,8)],[(14,-23),(28,-88)],[(-6,28),(-17,65)]]:
+for path in [[(-123,13),(-99,3),(-83,-2),(-63,-4),(-46,-3.6),(-34,-2)],
+             [(-152,-39),(-116,-20),(-101,0)],[(30,6.5),(54,8),(115,8)],[(14,-23),(28,-88)],[(-14,48),(-19,65)]]:
     run(p,yellow,path,.014,.16,.02)
     for a,b in zip(path,path[1:]):
         d = Vector(b)-Vector(a)
@@ -141,14 +141,16 @@ p.finish("lane_markings")
 
 p = Part()
 # Flush joint courses across the waiting area, with staggered headers.
-for i in range(42):
+for i in range(110):
     z = 17+i*.42
-    x = max(11,16-(z-17)*.8) if z<23 else 10
-    band(p,concrete,(x,z),(31,z),.101,.016,.006)
-    for j in range(int(x)+1,31):
-        p.box(concrete,j+.5*(i%2),.101,z+.21,.017,.006,.42)
-for path in [[(14.6,16.9),(19,24),(31,37),(44,51),(46,57),(58,55)],
-             [(10.4,23.4),(19,24),(23.4,15.6)],[(19,24),(14,44),(14,56),(46,57)]]:
+    x = max(11,16-(z-17)*.8) if z<23 else max(5,11-(z-23)*.19)
+    band(p,concrete,(x,z),(49,z),.101,.016,.006)
+    for j in range(int(x)+1,49):
+        a = j+.5*(i%2)
+        p.add(concrete,[(a,.104,z),(a,.104,z+.42),(a+.016,.104,z+.42),
+                        (a+.016,.104,z)],[(0,1,2,3)])
+for path in [[(14.6,16.9),(16.8,23.1),(31,37),(44,51),(46,57),(58,55)],
+             [(10.4,23.4),(16.8,23.1),(23.4,15.6)],[(16.8,23.1),(14,44),(14,56),(46,57)]]:
     run(p,yellow,path,.119,.37,.029)
     for s in sides:
         run(p,ochre,[(x+s*.09,z) for x,z in path],.136,.029,.008)
@@ -158,6 +160,14 @@ for i in range(10):
     a = Vector((-17,23.25))+Vector((2.42,.52))*i
     band(p,enamel,a,a+Vector((2.36,.51)),.52,.44,.65)
     band(p,silver,a,a+Vector((2.36,.51)),.83,.52,.11)
+# Barrier returns follow the worksite, leaving the crosswalk ends clear.
+for x,z in [(-16.5,24.7),(5.6,29.7)]:
+    for j in range(5):
+        a = (x-j*1.21,z+j*3)
+        b = (a[0]-1.18,a[1]+2.94)
+        band(p,enamel,a,b,.53,.4,1.04)
+        band(p,iron,a,b,1.08,.46,.09)
+        p.lathe(amber,(a[0],1.11,a[1]),(0,1,0),[(0,.1),(.19,.1)])
 for x,z in [(11.2,21),(18,16),(28,16.2),(-20,14),(-18,22),(-7,-11.4),(20,-11)]:
     p.lathe(iron,(x,.1,z),(0,1,0),[(0,.1),(.82,.1),(.87,.085)])
     p.lathe(silver,(x,.75,z),(0,1,0),[(0,.104),(.08,.104)])
@@ -273,15 +283,85 @@ for a,b,y,h,mat in [((-45,11.9),(-37.6,21.1),6,11,ochre),
     band(p,silver,a,b,y+h/2,1.4,.15)
 p.finish("corner_frontages")
 
+# Layered entrance recesses and metalwork under the advertising fronts.
 p = Part()
-prism(p,enamel,ways["55895868"],0,33.6)
+for a,b in [((-16.4,-27.2),(-10.5,-26.4)),((-10.5,-26.4),(-4.4,-27.4)),
+            ((-4.4,-27.4),(1.3,-28.8)),((-66,-19),(-48,-20.8)),
+            ((-46,-20.8),(-36,-22.4)),((33,-8),(50,-7.1))]:
+    a,b = Vector(a),Vector(b)
+    along = (b-a).normalized()
+    off = Vector((-along.y,along.x))
+    for h,thick,d,mat in [(.33,.44,.37,iron),(2.95,.58,.49,black),
+                          (3.38,.22,1.94,silver),(3.65,.23,1.66,iron),
+                          (4,.065,1.5,enamel),(8.3,.14,.85,silver)]:
+        band(p,mat,a,b,h,d,thick)
+    bays = round((b-a).length/1.36)
+    for i in range(bays):
+        u,v = a.lerp(b,i/bays),a.lerp(b,(i+1)/bays)
+        band(p,teal if i%3 else glass,u,v,1.63,.24,2.15)
+        band(p,lamp,u+off*.76,v+off*.76,3.23,.079,.075)
+        p.box(silver,u.x,1.68,u.y,.12,3.36,.42)
+        for y in (1.04,2.58):
+            band(p,silver,u,v,y,.33,.06)
+        if i%2==0:
+            p.beam(iron,(u.x,5.08,u.y),(u.x+off.x,3.51,u.y+off.y),.066)
+            p.box(iron,u.x,6,u.y,.18,12,.24)
+# Center Gai beyond the red corner. Vertical sign stacks, stairs and parapets.
+for x,z,w,h,mat in [(-43,-18.9,4.2,20,red),(-63,-17.9,2.7,17,ochre),
+                    (-74,-16.7,4.4,29,iron),(2.3,-32,2.8,12,teal)]:
+    p.box(iron,x,h/2+3,z,w+.26,h+.34,.48)
+    p.box(mat,x,h/2+3,z+.31,w,h,.16)
+    for y in range(4,h+3,3):
+        p.box(silver,x,y,z+.47,w+.28,.16,.37)
+for y in (5,9,13,17,21):
+    band(p,iron,(-65,-18),(-58,-18.8),y,1.86,.22)
+    for j in range(4):
+        band(p,silver,(-65,-17.1),(-58,-17.9),y+.31+j*.25,.065,.065)
+    for j in range(7):
+        p.box(silver,-65+j,y+.5,-17.1-j*.114,.055,1.14,.055)
+for x,z in [(-8,-13),(11.9,21.5)]:
+    p.lathe(iron,(x,.1,z),(0,1,0),[(0,.16),(6.46,.11)],12)
+    p.beam(iron,(x,5.39,z),(x+4.3,5.39,z-1.9),.13,sides=8)
+    p.beam(iron,(x,6.47,z),(x+4,5.4,z-1.8),.059)
+    p.box(iron,x,2.94,z,.55,1.1,.45,.095)
+    p.box(iron,x+3.48,5.03,z-1.56,1.57,.64,.41,.094)
+    for j in (-1,0,1):
+        p.lathe(black,(x+3.48+j*.47,5.03,z-1.56),(0,0,1),[(-.24,.19),(.32,.19)])
+p.finish("storefronts")
+
+# Receding street closures, indicative only. Keep the road open under JR.
+p = Part()
+for x,z,w,d,h in [(-68,-110,36,16,31),(-109,-77,22,17,27),(-130,-55,19,18,32),
+                  (-101,-110,23,21,45),(10,-121,49,20,47),(50,-116,26,20,30),
+                  (103,-60,14,25,38),(188,-24,23,40,28),(218,12,16,39,26),
+                  (-185,-76,35,28,34),(-185,61,38,30,33),(-148,46,39,19,29),(-105,49,21,25,21),(33,143,35,42,38)]:
+    p.box(teal,x,h/2,z,w,h,d)
+    for i in range(3,h,4):
+        p.box(enamel if x>0 else concrete,x,i,z,w+.33,1.25,d+.33)
+    p.box(iron,x,h+1,z,w*.62,2,d*.55)
+p.finish("depth_blocks")
+
+
+p = Part()
+body = ways["55895868"]
+# Trim the cylindrical nose out of the backing prism at the tangent points.
+prism(p,enamel,body[:11]+[(-132,1.8),(-132,-9.4)]+body[28:],0,33.6)
 for a,b in [((-172.7,16.9),(-130.4,3.5)),((-154,-22.8),(-129.2,-11.5))]:
     frontage(p,a,b,33.6,silver)
-p.lathe(silver,(-132.1,0,-3.7),(0,1,0),[(0,6),(3.8,6.54),(32.6,6.54),
+p.lathe(silver,(-132.1,0,-3.7),(0,1,0),[(0,6.51),(3.8,6.54),(32.6,6.54),
         (32.85,6.72),(33.2,6.72),(33.45,6.55),(40.4,6.55),(40.75,6.36)],64)
 for y in (3.9,31.95,33.25,40.1):
     p.lathe(iron,(-132.1,y,-3.7),(0,1,0),[(0,6.59),(.15,6.59)],64)
-p.box(red,-125.58,15,-3.7,.23,15,5.1)
+for i in range(-4,5):
+    a = i*.092
+    u,v = (-132.1+6.61*cos(a-.046),-3.7+6.61*sin(a-.046)),(-132.1+6.61*cos(a+.046),-3.7+6.61*sin(a+.046))
+    band(p,red,u,v,15,.066,15)
+for i in range(24):
+    a,b = (i-12)*.116,(i-11)*.116
+    u,v = (-132.1+6.64*cos(a),-3.7+6.64*sin(a)),(-132.1+6.64*cos(b),-3.7+6.64*sin(b))
+    band(p,glass,u,v,1.91,.15,3.65)
+    band(p,iron,u,v,3.73,1.41,.23)
+    p.box(silver,u[0],1.92,u[1],.134,3.84,.134)
 p.finish("109_peripheral")
 
 # East tower and a stepped skyline behind the railway, clear of the bridge throat.
@@ -292,13 +372,13 @@ for a,b in zip(tower,tower[1:]+tower[:1]):
     frontage(p,a,b,220,glass,4.3,2)
     for y in (17,42,86,152,218):
         band(p,iron,a,b,y,1.45,2)
-for x,z,w,d,h in [(164,28,36,30,56),(178,19,29,36,117),(128,28,29,30,35)]:
+for x,z,w,d,h in [(160,31,33,28,56),(193,19,29,36,117),(128,30,29,26,35)]:
     p.box(glass,x,h/2,z,w,h,d)
     for i in range(4,h,4):
         p.box(teal,x,i,z,w+.38,.68,d+.38)
     for i in range(0,d,2):
         p.box(silver,x-w/2,h/2,z-d/2+i,.13,h,.1)
-    p.box(iron,x-w/2-1,28,z,2.4,14,d*.94)
+    p.box(iron,x-w/2-1,27,z,2.4,14,d*.94)
 p.finish("east_skyline")
 
 # Street face after the gate was turned north. An open, divided passage
@@ -357,14 +437,47 @@ p.box(blue,30,11,63.19,45,2.7,.11)
 p.box(enamel,26,6.9,62.7,38,4.12,.48)
 p.box(iron,26,4.72,62.67,38,.29,.82)
 p.box(enamel,32,2,69,43,4,1)
-for x in (37,87):
-    for h in range(0,49,3):
+for x in (37,94):
+    for h in range(0,54,3):
         for s in sides:
             p.box(amber,x+s*.87,h+1.5,82,.18,3,.27)
             p.beam(amber,(x-s*.87,h,82),(x+s*.87,h+3,82),.13)
     p.beam(amber,(x-9,50,82),(x+22,66,82),1.1,1.15)
     p.box(enamel,x-7,50,82,4,2,2)
     p.beam(iron,(x+21,65,82),(x+21,39,82),.066)
+# Ribbed temporary panels, framed access hatches, cable runs and split soffit.
+for i in range(15):
+    z = 22.8+1.42*i
+    x = 47.35+.098*(z-22.8)
+    p.box(silver,x,2.07,z,.25,3.92,.045)
+    if i in (4,5,10,11):
+        p.box(iron,x-.14,1.25,z+.68,.23,2.54,1.34)
+        p.box(enamel,x-.29,1.26,z+.68,.13,2.41,1.22)
+        for j in range(8):
+            p.box(silver,x-.37,.38+j*.062,z+.68,.09,.035,.88)
+for h in (.31,3.23,3.44,3.87):
+    band(p,silver,(47.1,22.6),(49.2,44.1),h,.26,.103)
+for z in (44,60):
+    p.box(iron,48,2,z,.68,3.84,.68)
+    p.box(enamel,47.58,2.47,z,.22,2.36,.56)
+    p.box(green,47.44,3.52,z,.1,.27,.62)
+for i in range(7):
+    p.box(iron,46.8,3.77,45+i*2,.32,.66,.093)
+for z in (47.3,54.1):
+    p.box(lamp,47,3.4,z,.19,.07,5.9)
+for z in (24,30,36,42,48,54,60,66):
+    x = 45.3+.101*(z-30)
+    p.beam(iron,(x+.54,11.59,z),(x-.83,12.44,z),.092)
+    p.box(iron,x-.83,12.39,z,.56,.18,1.04)
+    p.box(enamel,x-.83,12.25,z,.5,.09,.94)
+for i in range(10):
+    x = 8+i*3.96
+    p.box(concrete,x,.43,61.7,3.52,.67,.59,.045)
+    p.box(silver,x,.82,61.7,3.62,.11,.67)
+    p.box(iron,x,6.98,62.37,.048,4.04,.07)
+    p.box(silver,x,4.38,62.54,3.88,.14,1.1)
+for z in range(66,78,2):
+    p.box(iron,30,8.84,z,45,.37,.28)
 p.finish("west_works")
 
 # Short segments follow the bridge direction before bending to the derived

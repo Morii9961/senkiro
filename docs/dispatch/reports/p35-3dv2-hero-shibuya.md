@@ -97,3 +97,41 @@ M1 `66c91fc9e4b1241809313d37cc5dcbbf6ab42e15`。单独入口 `generate_r1.py`，
 ```powershell
 & $bl -b --factory-startup -t 2 r1/shibuya.blend --python-exit-code 1 --python-expr "import bpy; d=bpy.data; assert not d.libraries and not any(i.source=='FILE' and not i.packed_file for i in d.images); assert bpy.context.scene.unit_settings.system=='METRIC'; assert not any(m.validate(verbose=True) for m in d.meshes); print('OPEN_OK',len(d.objects),len(d.meshes))"
 ```
+
+### R1 M3 · GLB 与审片
+
+M2 `715382eb02b06aca5a18d27a42e57bf2858b3391`。初次五帧审片后补齐广场接缝、站口板缝和检修门、街角檐下层次、信号横臂和远处街墙，修正起重机支撑、109 圆筒底部穿插。最终 [工程](../../../packages/rail-3d-assets/blender-src/v2-hero-shibuya/r1/shibuya.blend) 与 [独立 GLB](../../../packages/rail-3d-assets/assets/glb/v2-hero-shibuya/r1/shibuya.glb) 分别放在原目录下的 r1 子目录，保留初版入口。首轮图只读旧 815d895 生成，R1 图来自重新导入的 Draco 文件。
+
+|位置|首轮|R1|实拍|可见差异与局限|
+|---|---|---|---|---|
+|A 八公广场朝西北|[首轮](../../../packages/rail-3d-assets/blender-src/v2-hero-shibuya/before-near.png)|[R1](../../../packages/rail-3d-assets/blender-src/v2-hero-shibuya/r1/near.png)|[00:00](https://www.youtube.com/watch?v=nlLQsZhQTfM&t=0s)|独立宽盒改为折面屏壳、双屏与右侧退面，补中央街入口及左邻弧屏。前景横杆遮上屏一角，广告留空，底层窗格仍规整。|
+|B 西南角朝东偏南|[首轮](../../../packages/rail-3d-assets/blender-src/v2-hero-shibuya/before-reverse.png)|[R1](../../../packages/rail-3d-assets/blender-src/v2-hero-shibuya/r1/reverse.png)|[29:22](https://www.youtube.com/watch?v=6W1QgnSr1iI&t=1762s)|规则十字改为偏斜南横道，右侧隔离带，左侧低桥洞，蓝黄围面下为站口，闸机转入内部。塔楼比例、树冠和工地仅近似。|
+
+[广场至入口](../../../packages/rail-3d-assets/blender-src/v2-hero-shibuya/r1/gate.png) · [西望 109](../../../packages/rail-3d-assets/blender-src/v2-hero-shibuya/r1/perimeter.png) · [路口俯视](../../../packages/rail-3d-assets/blender-src/v2-hero-shibuya/r1/aerial.png) · [来源、许可与时间戳](../../../packages/rail-3d-assets/blender-src/v2-hero-shibuya/R1.md)
+
+2026-12-19 补看 [涩谷区观光协会 Instagram](https://www.instagram.com/play_shibuya/) 公开网格和 [12 月 3 日冬季灯饰帖封面](https://www.instagram.com/play_shibuya/p/Dge-QLxHOpw/)。不是同月画面，出现登录提示即止。没有提取或转存。JR [混杂提示](https://www.jreast.co.jp/estation/stations/pdf/202502_808_notice.pdf) 只说明分流，不能用来量测站口。
+
+#### 实跑记录
+
+工作树内 `packages/rail-3d-assets/blender-src/v2-hero-shibuya` 目录，Blender 路径同首轮。按执行顺序记录。复跑会改写对应轮次出图，已留存时无需重跑。
+
+```powershell
+& $bl -b --factory-startup -t 2 --python-exit-code 1 -P review.py
+python -m json.tool ways.json | Out-Null
+& $bl -b --factory-startup -t 2 --python-exit-code 1 -P generate_r1.py
+$expr = Get-Content -Raw -Encoding UTF8 check_r1.py
+& $bl -b --factory-startup -t 2 --python-exit-code 1 --python-expr $expr
+```
+
+- review.py 退出码在中断时丢失，两张 1280 × 800 首轮图均已读取核看。JSON 检查实际从仓根传完整相对路径，0。
+- generate_r1.py 初次 0，修正后二次运行已输出 READBACK OK。M2 所列打开命令再次执行为 0，OPEN_OK 41 27。27 网格，41 节点含 14 个断开挂点，22 材质，0 图片，115,342 三角面，711,624 B。Draco L8/Q16，未引用外部资源。旧 2.5 MiB 限额只供局部检查。
+- 另用 Blender 直接读最终 GLB，内联 `$expr` 原文存 [check_r1.py](../../../packages/rail-3d-assets/blender-src/v2-hero-shibuya/check_r1.py)，退出 0，CHECK_OK。模型南、北、西、东、对角端点距离分别约 28.59、14.98、17.75、16.36、31.92 m，条纹投影两端对称误差 < 1 cm。上下两块有效面回读尺寸与标称相差 < 5 mm。阈值只验导出一致性，非实景精度。
+
+最终生成进程退出 0，PROOFS OK R1。两次均用 Cycles CPU、2 线程、4 samples、5 张 1280 × 800 图。已核看 A/B、站口、109、俯视。109 底部穿插已修，外围街道远端仍空。
+
+#### 许可、差距与恢复
+
+- 本地原创网格及盲道、街具、树木，无密钥、外部贴图、视频帧或原瓦片。© OpenStreetMap contributors，ODbL 1.0。出典：3D都市モデル（Project PLATEAU）渋谷区（2025年度）（国土交通省・渋谷区）を加工して作成。登记和加工方法见 R1.md。未安装软件，未重置额度。
+- 视觉待 Morii。实景机位、树冠、建筑背面、路面坡度、工地与桥面标高均未实测。地面仍平，远楼窗带重复，店招与屏幕无广告内容，缺人车，八公像仅基座。JR、银座桥面的 8、15 m 是构图值，车门同步关闭。模型不证明 2026 年 8 月具体交通管制或可通行性。
+- 未接 W1、共享件、运行时、动态屏、AO/KTX2、实机帧率或 Web 入口。未跑全仓构建、测试、Khronos 独立验证或人工验收。此轮用户入口为独立 Blender 工程及导出 GLB。
+- Contract Requests 无。恢复时在本树核对 `git status -sb` 与下述 M3 候选，先打开 R1.md 和 r1/shibuya.blend 复核 A/B。收到视觉意见后只续原单。W1 和主控未放行前保持独立，不动集成树、看板或共享文件。署名规则同首轮。
