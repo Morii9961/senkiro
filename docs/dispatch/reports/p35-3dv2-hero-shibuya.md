@@ -1,5 +1,40 @@
 # Dispatch Report — P3.5-3D-V2-W2-S2 · 涩谷八公口与十字路口
 
+## R1 · P3.5-3D-V2-W2-S2 · 2026-12-19
+
+- **Status**: `BLOCKED` · M1–M3 本地完成，首轮视觉不通过。R1 待 Morii 核看及主控 W1 放行，未合并、未推送。
+- **Branch**: `feat/p35-3dv2-hero-shibuya` · **Worktree**: `E:\Workteree\SENKIRO\p35-3dv2-hero-shibuya`
+- **Base Commit**: `a8ae7835e186ce2db3b7968757203ff1a83b0f94` · **Head Commit**: `14d2af081694b72525d93a87c1160dbc72be6d76`（M3 资产，随后仅本回执）
+- **Model Used**: Codex GPT-6.3 Astra High（本地会话元数据 gpt-6.3-astra / high）
+- **ownedPaths**: `packages/rail-3d-assets/blender-src/v2-hero-shibuya/**`、`packages/rail-3d-assets/assets/glb/v2-hero-shibuya/**`、`docs/dispatch/reports/p35-3dv2-hero-shibuya.md`。YES。各提交 `git diff --cached --check`、`git log -1 "--format=%(trailers)"` 与 `git diff --name-only a8ae783...HEAD` 退出 0。
+- [先看首轮与 R1 对照](../../../packages/rail-3d-assets/blender-src/v2-hero-shibuya/R1.md#同机位回读审片) · [R1 过程与复核](#r1-m3--glb-与审片) · Contract Requests 无。
+
+<details>
+<summary>R1 文件清单</summary>
+
+```text
+docs/dispatch/reports/p35-3dv2-hero-shibuya.md
+packages/rail-3d-assets/assets/glb/v2-hero-shibuya/r1/shibuya.glb
+packages/rail-3d-assets/blender-src/v2-hero-shibuya/R1.md
+packages/rail-3d-assets/blender-src/v2-hero-shibuya/before-near.png
+packages/rail-3d-assets/blender-src/v2-hero-shibuya/before-reverse.png
+packages/rail-3d-assets/blender-src/v2-hero-shibuya/check_r1.py
+packages/rail-3d-assets/blender-src/v2-hero-shibuya/generate_r1.py
+packages/rail-3d-assets/blender-src/v2-hero-shibuya/r1/aerial.png
+packages/rail-3d-assets/blender-src/v2-hero-shibuya/r1/gate.png
+packages/rail-3d-assets/blender-src/v2-hero-shibuya/r1/near.png
+packages/rail-3d-assets/blender-src/v2-hero-shibuya/r1/perimeter.png
+packages/rail-3d-assets/blender-src/v2-hero-shibuya/r1/reverse.png
+packages/rail-3d-assets/blender-src/v2-hero-shibuya/r1/shibuya.blend
+packages/rail-3d-assets/blender-src/v2-hero-shibuya/review.py
+packages/rail-3d-assets/blender-src/v2-hero-shibuya/ways.json
+```
+
+</details>
+
+## 首轮记录（历史，R1 续记在后）
+
+
 - **Status**: `BLOCKED`（首轮建模已交，待 W1 合入及主控放行）
 - **Branch**: `feat/p35-3dv2-hero-shibuya`
 - **Worktree**: `E:\Workteree\SENKIRO\p35-3dv2-hero-shibuya`
