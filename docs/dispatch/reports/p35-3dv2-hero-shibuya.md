@@ -89,3 +89,11 @@ M1 已保留 review.py 与 before-near.png、before-reverse.png。已看 WALK IN
 ### R1 M1 · 资料与对照
 
 [实拍时间、许可、地图和 PLATEAU 批次](../../../packages/rail-3d-assets/blender-src/v2-hero-shibuya/R1.md)。已目检两张首轮图。首次 Node 直接载入 Draco 失败（1），用本机 Three.js 自带解码器按 CommonJS 读取两块 LOD1，内存换算完成（PowerShell 内联 python -X utf8 -，0）。无新增依赖。下一步按 ways.json 建路口，保留审片脚本。
+
+### R1 M2 · 初次几何候选
+
+M1 `66c91fc9e4b1241809313d37cc5dcbbf6ab42e15`。单独入口 `generate_r1.py`，首轮 generate.py、blend、GLB、图均原样保留。重建道路和岛端、站口及北向闸机、QFRONT 双屏、109、周边街墙、桥洞和施工层。Blender 5.3.1 已导出新 GLB 并打印 READBACK OK，审片尚在进行。下列命令在源码目录打开保存后的工程，退出 0，OPEN_OK 39 25。下一步检查五张回读图、修可见问题，再记录最终 M3 候选。
+
+```powershell
+& $bl -b --factory-startup -t 2 r1/shibuya.blend --python-exit-code 1 --python-expr "import bpy; d=bpy.data; assert not d.libraries and not any(i.source=='FILE' and not i.packed_file for i in d.images); assert bpy.context.scene.unit_settings.system=='METRIC'; assert not any(m.validate(verbose=True) for m in d.meshes); print('OPEN_OK',len(d.objects),len(d.meshes))"
+```
