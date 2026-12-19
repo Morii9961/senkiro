@@ -1,5 +1,38 @@
 # Dispatch Report — P3.5-3D-V2-W2-S1 · 新宿大ガード与 14 番线
 
+## R1 · 原单续作（以下首轮回执保留为历史记录，首轮视觉未通过）
+
+- **Status**: `BLOCKED`，独立返修中，W1、接口和人工验收未放行。
+- **Branch**: `feat/p35-3dv2-hero-shinjuku`，专属树 `E:\Workteree\SENKIRO\p35-3dv2-hero-shinjuku`
+- **Base Commit**: `4d1f806fd30b54a52cb32b61e2df8b28755b8186`
+- **Head Commit**: 开工时同 Base，尚无 R1 模型候选。
+- **Model Used**: Codex GPT-6.3 Astra High（会话 turn_context 记录 gpt-6.3-astra / high）。
+- **ownedPaths**: `packages/rail-3d-assets/{blender-src,assets/glb}/v2-hero-shinjuku/**` 与本报告。保留首轮提交和署名。
+
+### M1 · 可恢复证据
+
+开工时树干净。19:50 后恢复核对 HEAD 未变，仅 before 下三张本会话旧帧未提交，未发现并发写入。Blender 5.3.1 -b --factory-startup -t 4 从首轮 GLB 回读，复用 generate.py 的 Cycles 设置，三帧退出 0。眼点、目标均为本地 GLB 米，镜头单位 mm。仅做方向及形态对照，无相机标定。
+
+```python
+    ("walk",(11,1.72,-17.4),(-15,1.65,-17.7),23),
+    ("arcade",(-22.0,1.73,16.75),(-26,2.45,20.2),20),
+    ("west",(-55,1.7,-4),(-15,4,0),28),
+```
+
+- [旅行記 03:19](https://www.youtube.com/watch?v=Yb0WJ_zk4Gk&t=199s) 2025-12-06 发布，拍摄日未知。西行，车道在左，黑色竖栏、方灯、横向深色梁、右侧白色分板、路中白绿围挡。施工外观限当帧，永久结构未明。[03:49](https://www.youtube.com/watch?v=Yb0WJ_zk4Gk&t=229s) 出口栏杆截止、红褐路缘带及宽斑马线。
+- 同片 [05:09](https://www.youtube.com/watch?v=Yb0WJ_zk4Gk&t=309s) 街角低棚、后排高楼。[05:24](https://www.youtube.com/watch?v=Yb0WJ_zk4Gk&t=324s) 面西偏南，左侧绿色入口牌退入连棚，侧柱和节庆灯串。[05:34](https://www.youtube.com/watch?v=Yb0WJ_zk4Gk&t=334s) 巷内球灯、突出灯箱和右侧机柜。[05:44](https://www.youtube.com/watch?v=Yb0WJ_zk4Gk&t=344s) 一侧开放柜台。未复制广告、店名和临时装饰。
+- [ちょっと道草 04:57](https://www.youtube.com/watch?v=3mo3HNfN3d8&t=297s) 作者标注 2024-12，13/14 站台楼梯口，黄绿两列间可见双坡顶、浅色交叉撑、纵管与双侧灯列。不能由此定位 CP-08 或推出当前门位。
+- [新宿区 2024-11](https://www.city.shinjuku.lg.jp/whatsnew/pub/2024/1120-01.html) 记录西侧铁路旁墙绘修复，不复制作品；[散歩の達人 2025-03 第 1 问](https://san-tatsu.jp/articles/386495/) 记载合计十车道。Instagram 检索未获可看现场贴，未绕过登录。旧片 yMXk15vw-xk 不作现状证据。无外部原图入库。
+- 恢复点：保留 before 三帧，核对西立面后改本箱几何，另存 R1 输出，再回读审片。未证实高程与运行字段保持 anchors.json 原值，W1 前不动集成、共享件和接口。
+
+### M1 · 白天交叉核查
+
+- [第 1 问现场照](https://san-tatsu.jp/assets/uploads/2025/02/28132713/1740716823-00369eeaffdc72e4daecaa48a9577f1f-750x500.jpg)（2025-03 刊发，拍摄日未标明）已看。由西向东，绿梁分段，两个内支座前缘有黄黑斜纹，左端浅色短跨，防护栏、接触网桁架、背景棕色格窗塔楼。与[桥梁档案](https://warpal.sakura.ne.jp/yamanote/09juku/2oume.htm)三跨描述相符。档案全景为 2009-11，北至南 15.64、15.30、18.00 m，北步道约 4 m，九线。只参考结构比例，施工期与现状不能等同。
+- [新宿区修复前照片](https://www.city.shinjuku.lg.jp/content/000411496.jpg) 已看，侧路墙顶有外挑托架，非正面车道。地图全景初次返回无影像。三张旧渲染已查看，west 是首轮单孔，walk 在旧边界外，arcade 眼点被旧墙遮住。后两张只用于暴露旧布局错误，另保留首轮 near、lane、aerial、platform 原视角。
+- M1 输出为本报告和 `before/{west,walk,arcade}.png`。图像均为自有模型渲染。后续成果隔离在各自目录的 r1 子目录。
+
+## 以下为首轮存档
+
 - **Status**: `BLOCKED`（首轮建模已交，待 W1 合入及主控放行）
 - **Branch**: `feat/p35-3dv2-hero-shinjuku`
 - **Worktree**: `E:\Workteree\SENKIRO\p35-3dv2-hero-shinjuku`
