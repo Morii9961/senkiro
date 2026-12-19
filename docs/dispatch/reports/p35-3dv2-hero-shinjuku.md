@@ -2,10 +2,10 @@
 
 ## R1 · 原单续作（以下首轮回执保留为历史记录，首轮视觉未通过）
 
-- **Status**: `BLOCKED`，独立返修中，W1、接口和人工验收未放行。
+- **Status**: `BLOCKED`，独立 R1 已出图，W1、接口和人工验收未放行。
 - **Branch**: `feat/p35-3dv2-hero-shinjuku`，专属树 `E:\Workteree\SENKIRO\p35-3dv2-hero-shinjuku`
 - **Base Commit**: `4d1f806fd30b54a52cb32b61e2df8b28755b8186`
-- **Head Commit**: 开工时同 Base，尚无 R1 模型候选。
+- **Head Commit**: M3 候选 SHA 在下笔独立回执登记。
 - **Model Used**: Codex GPT-6.3 Astra High（会话 turn_context 记录 gpt-6.3-astra / high）。
 - **ownedPaths**: `packages/rail-3d-assets/{blender-src,assets/glb}/v2-hero-shinjuku/**` 与本报告。保留首轮提交和署名。
 
@@ -38,6 +38,47 @@
 - 取消旧 16 m 单孔和挡道侧块，重建错斜三跨、两内墩列、北侧短跨、垫座、腹板横肋、斜撑、护栏和上方九组轨线示意。以车道隔离带为主，模型按道路法向分界 Z = −21.5 / −6.1 / 7.8 / 25.52，不能当作历史跨径复测。偏斜取自 SJ-06→07 巷道趋势，桥宽、纵坡、构件尺寸、接触网和竖向均为示意；未把临时围挡固化为永久墩。CP-06 仍只是旧水平参考，不强制吸附。
 - 横丁入口较 SJ-06 向南退约 5 m，处在标注的 8 m 水平不确定范围内。连棚、柱列、机柜、门楣、悬灯和柜台按观察分层，楼群为视线遮挡示意，不是 PLATEAU 或真实店铺复刻。站台沿用三跨 v1 canopy，增设交叉撑、吊管与卡箍，未擅改母件屋面坡向或把旧画面当作当前站台门证据。
 - Blender 5.3.1 低分辨率试导出与回读 7 帧退出 0，观察后修复招牌朝向、棚柱遮挡，新增步道灯与表面颗粒。正式导出已通过脚本 AUDIT；独立 Blender 打开返回 BLEND_OK 32 13 8，核对米制、无外链库、内嵌图、关键网格、三棚、17 空挂点、水平锚点、运行禁用项。下一步收齐 R1 正式帧回读和审片结果，不用重做旧帧。
+
+### M3 · 实拍复核及同机位交付
+
+M2 `acd97050faf4e54ed6842b53311b934708260367`。后续按下列图片补了门楣钢架、外露机箱、楼上窗带和屋顶广告框，错开巷内相邻店面、柜台、灯箱和凳子。模型只表现构造和空间关系。
+
+- [日本駅巡り紀行，2026-02-28 取材](https://www.ekimeguri.com/lines/private-kanto/toei-oedo/1.html) 的 [D4 西侧看桥](https://www.ekimeguri.com/lines/private-kanto/toei-oedo/1/10.jpg) 与 2025 日景相互印证。可见绿梁、两道内支撑、浅色北端、棕色塔楼、弧形屏和右侧绿牌。该画面记录西口施工期，不能证明年底围挡状态。
+- [私的 街づくり，2025-04 实地访问](https://ameblo.jp/kobaden-shoutengai/entry-12914544942.html) 的[对街全景](https://stat.ameba.jp/user_images/20250704/22/kobaden-shoutengai/30/65/j/o1024076815628580936.jpg?caw=800)与[仲通り北口](https://stat.ameba.jp/user_images/20250704/22/kobaden-shoutengai/94/ac/j/o1024076815628580942.jpg?caw=800) 均已看。桥在左，连棚下开小口，临街楼体高出低棚，右侧配电箱、深色牌框和下挂点灯。与夜行 05:24 对照，春季花饰和冬季灯饰不同。保留灯串作样件，未建全长三条街。
+- [Instagram 账户页](https://www.instagram.com/omoide_yokocho_official/) 未获得可核对的公开贴画面，[Google 街景尝试](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=35.69357,139.69929&heading=90&pitch=3&fov=80) 返回无街景图像。未绕登录或验证，二者不计作视觉证据。2025-12 的站台复拍未成功加载，不据此声称完成现状核验。
+
+相机、焦距、日光、分辨率与色调设置前后一致。以模型机位作对照，实景仅提供视向及物件关系。前三对新机位直接回读 Base GLB 留底，另四对沿用首轮原图。详见[脚本的 shots](../../../packages/rail-3d-assets/blender-src/v2-hero-shinjuku/r1/generate.py)。
+
+|机位与观察点|首轮|R1|
+|---|---|---|
+|west · 西向东看三跨、分隔带与中央墩|![首轮](../../../packages/rail-3d-assets/blender-src/v2-hero-shinjuku/before/west.png)|![R1](../../../packages/rail-3d-assets/blender-src/v2-hero-shinjuku/r1/west.png)|
+|walk · 03:19 向西，旧场景边界之外 → 栏杆内侧通路|![首轮](../../../packages/rail-3d-assets/blender-src/v2-hero-shinjuku/before/walk.png)|![R1](../../../packages/rail-3d-assets/blender-src/v2-hero-shinjuku/r1/walk.png)|
+|arcade · 05:24 斜看绿牌，旧墙内 → 连棚下入口|![首轮](../../../packages/rail-3d-assets/blender-src/v2-hero-shinjuku/before/arcade.png)|![R1](../../../packages/rail-3d-assets/blender-src/v2-hero-shinjuku/r1/arcade.png)|
+|near · 旧街角，宽度与梁底|![首轮](../../../packages/rail-3d-assets/blender-src/v2-hero-shinjuku/near.png)|![R1](../../../packages/rail-3d-assets/blender-src/v2-hero-shinjuku/r1/near.png)|
+|lane · 旧巷口，比较沿街退界|![首轮](../../../packages/rail-3d-assets/blender-src/v2-hero-shinjuku/lane.png)|![R1](../../../packages/rail-3d-assets/blender-src/v2-hero-shinjuku/r1/lane.png)|
+|platform · 14 番线暗屏与上方斜撑，结构变化局部|![首轮](../../../packages/rail-3d-assets/blender-src/v2-hero-shinjuku/platform.png)|![R1](../../../packages/rail-3d-assets/blender-src/v2-hero-shinjuku/r1/platform.png)|
+|aerial · 桥梁斜交与街道断面|![首轮](../../../packages/rail-3d-assets/blender-src/v2-hero-shinjuku/aerial.png)|![R1](../../../packages/rail-3d-assets/blender-src/v2-hero-shinjuku/r1/aerial.png)|
+|inside · 05:34 巷内柜台和吊灯|新增观察位|![巷内](../../../packages/rail-3d-assets/blender-src/v2-hero-shinjuku/r1/inside.png)|
+
+### Verification Results · 仅列实际执行
+
+在本树 `packages/rail-3d-assets/blender-src/v2-hero-shinjuku/r1` 运行。全帧重生成会更新 r1 下的 Blender、GLB 及八图，不触碰首轮文件。
+
+```powershell
+$bl = 'E:\Program Files\Blender Foundation\Blender 5.3\blender.exe'
+& $bl -b --factory-startup -t 5 --python-exit-code 1 -P generate.py
+```
+
+- 上述正式八帧通过。门头及巷内补正后经 Blender --python-expr 在内存跳过未受影响的 walk、platform，重新生成模型和余下六图。两次均退出 0，Cycles CPU 1280×800、6 samples。walk 和 platform 来自 M2 全帧导出，不声称是最后一次导出的像素级对照。
+- 最终 GLB 2,309,552 B，13 网格，32 节点，17 挂点，35 材质，8 张内嵌贴图，独立 277,982 三角面，含实例 312,294。Draco L8/Q16，核对 GLB 头、长度、无外部 URI、无动画和节点缩放、关键材质、图像、空挂点及 0.1 mm 内的坐标序列化误差；2,621,440 B 仅为旧单箱参考上限。
+- 最终文件用两个独立 Blender 5.3.1 后台进程各两线程回读，--python-exit-code 1 --python-expr 均退出 0。BLEND_OK 32 13 8。GLB_CLEAR 32，场景 ray_cast 沿十条车道中心在 0.55 / 2 / 3.75 m 三层探测 X = −40 至 37；步道 Z = −17.4、21.88，0.48 与 1.7 m 两层；横丁中线与横向 ±0.39 m 从 Z = 21.14 到 24.35 再顺巷到 50.35，0.55 与 1.65 m 两层。共 46 条无命中。仅为抽样几何检查，无碰撞体、无实测净空承诺。
+- 局限仍包括平坦路面、街景边缘截断、远楼和广告简化、商铺仍有重复、未模拟人车。未运行 Khronos、全仓测试、实机性能、站城联动、自由相机、60fps 录屏或人工验收。W1 的 KTX2/AO、地形与运行状态尚未接入。
+
+### Contract Requests / 许可 / 恢复
+
+无接口变更。未入库外部照片、视频、地图截图、商标图案、密钥或原始数据。观察资料仅作形态参考，版权属原权利人。R1 自制网格、字形与颗粒纹理，沿用仓内 v1 雨棚。继承 anchors.json 中 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)，ODbL 1.0 及衍生数据库同许可要求。未作时刻、门位或真实高程推断。
+
+恢复先查本单分支、工作区及候选祖先。由主控和 Morii 对照上图验收，W1 基线明确后再按授权核对坐标、高程、材质和共享件。原文件路径仍指向首轮，审片请打开 r1。不得自行接线、合并、推送或改看板。后续接手窗口 Codex GPT-6.3 Astra High，提交仅用 `Co-authored-by: Codex <267193182+codex@users.noreply.github.com>`。
 
 ## 以下为首轮存档
 

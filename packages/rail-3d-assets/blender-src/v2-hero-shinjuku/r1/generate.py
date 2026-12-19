@@ -300,7 +300,8 @@ for i in range(48):
             p.box(black,s*.92,.158,.07+i*.66+j*.1,.079,.005,.031)
 for s in sides:
     z=.05 if s<0 else .32
-    for i,d in enumerate((3.1,3.8,2.9,3.55,4.2,3.12,4.7,3.75)):
+    for i,d in enumerate((3.1,3.8,2.9,3.55,4.2,3.12,4.7,3.75) if s<0 else
+                         (4.1,2.42,3.19,4.42,2.86,4.08,3.71,3.74)):
         u=z+d/2
         setback=rng.uniform(1.22,1.53)
         width=(6.5 if s>0 else 5.8)-setback
@@ -363,6 +364,40 @@ for i in range(2):
     for j in range(8):
         for k in range(3):
             p.box((red,blue,jade,gold)[(j+k)%4],-.887,1.3+.23*k,v-.39+.112*j,.051,.149,.068)
+# Asymmetric counters, noren panels, bottle shelves and loose service runs.
+for s in sides:
+    for j in range(4):
+        h=3.52+j*.11
+        p.tube(black,[(s*.94,h,0),(s*.85,h-.24,3.19),(s*1.09,h,7.2),
+                      (s*.83,h-.23,10.21),(s*1.12,h,15)],.026)
+    for i in range(3):
+        z=3.43+6.89*i+(1.46 if s==1 else 0)
+        p.box(wood,s*1.15,1,z,.68,.098,1.89)
+        p.box(wood,s*1.25,.54,z,.19,.89,1.82)
+        p.box(lamp,s*1.02,2.51,z,.106,.06,1.76)
+        for j in range(5):
+            v=z-.72+j*.355
+            p.box((wood,blue,red)[(i+s)%3],s*.863,2.26,v,.035,.484,.332)
+            p.lathe(cream,(s*.86,2.29,v),(-s,0,0),[(0,.092),(.027,.092)])
+            for k in range(2):
+                p.lathe((jade,wood,iron)[(j+k)%3],(s*1.04,1.06,v+.12*k),(0,1,0),
+                        [(0,.049),(.177,.049),(.22,.022),(.29,.022)],8)
+                p.box(paper,s*1.04,1.174,v+.12*k,.105,.081,.079)
+        for v in (z-.7,z,z+.7):
+            p.beam(iron,(s*.81,.15,v),(s*.81,.66,v),.067,sides=8)
+            p.lathe(red,(s*.81,.66,v),(0,1,0),[(0,.157),(.067,.162)],10)
+    for i in range(5):
+        v=2.39+4.5*i+s*.63
+        p.box(iron,s*1.13,1.69,v,.072,.92,.526)
+        p.box(paper,s*1.08,1.69,v,.044,.84,.458)
+        for j in range(7):
+            p.box(red if j==0 else wood,s*1.05,2.03-j*.102,v,.019,.054,.32-.024*(j%3))
+    for j in range(5):
+        z=30.9+j*3.49
+        p.box(brick,s*3.7,3.45,z,4.93,6.9,3.47)
+        p.box(paper,s*1.18,1.97,z,.163,1.65,2.48)
+        p.box(iron,s*1.07,3.18,z,.81,.3,3.47)
+p.box(paving,0,.022,40,13,.221,17)
 p.finish("Omoide_lane",(lane_x,0,lane_z)).rotation_euler.z=atan2(skew,1)
 
 p=Part()
@@ -408,6 +443,57 @@ for s in sides:
         p.box(lamp,lane_x+s*1.254,2.92+j*.19,23.877,.095,.11,.04)
 for j in range(19):
     p.box(lamp,lane_x-1.17+j*.13,2.64,23.92,.061,.068,.079)
+# North entrance seen across the crossing and beneath the arcade.
+# Lintel structure, electrical cabinets, wall lights and recessed poster cases.
+for s in sides:
+    x=lane_x+1.55*s
+    p.box(iron,x,3.63,23.98,.09,1.79,.19)
+    for j in range(3):
+        p.box(concrete if s<0 else iron,x,2.96+.49*j,23.81,.41,.433,.27,.045)
+        p.box(silver,x,2.96+.49*j,23.662,.335,.367,.035)
+        p.box(black,x+.108,2.96+.49*j,23.63,.028,.086,.039)
+    p.tube(black,[(x,3.85,23.77),(x,4.05,23.79),(x+s*.47,4.13,23.84),
+                  (x+s*1.46,4.08,23.83),(x+s*1.86,4.23,23.95)],.042)
+    for h in (3.77,4.08):
+        p.box(wood,lane_x,h,24.05,2.81,.105,.17)
+    for j in range(3):
+        u=lane_x+s*(.21+.364*j)
+        p.box(iron,u,3.92,24.06,.083,.75,.16)
+        p.beam(iron,(u,3.55,24.04),(u,4.37,24.67),.061)
+    for j in range(9):
+        p.box(lamp,lane_x+s*1.1,2.81+.075*j,23.831,.026,.032,.031)
+for j in range(3):
+    x=-23.13+j*1.5
+    p.box(black,x,1.78,23.78,1.41,3.13,.23)
+    p.box((red,blue,wood)[j],x,2.93,23.64,1.32,.62,.12)
+    p.box(glass,x,1.46,23.62,1.24,2.14,.075)
+    for k in range(4):
+        u=x-.467+.31*k
+        p.box(cream,u,2.92,23.565,.18,.29,.039)
+        for h in (.48,1.49,2.45):
+            p.box(silver,u,h,23.54,.316,.064,.118)
+    p.box(iron,x,3.53,23.55,1.53,.13,.62)
+    for k in range(2):
+        p.box(walk_light,x-.42+.84*k,3.453,23.38,.14,.042,.155)
+    for k in range(3):
+        p.box((gold,red,white)[k],x-.415+k*.404,1.97,23.551,.36,.81,.037)
+        for l in range(4):
+            p.box(wood,x-.415+k*.404,2.21-.097*l,23.527,.246,.042,.024)
+# The upper corner building rises immediately above the low canopy.
+for x,w,h,m in [(-21.35,4.94,16,iron),(-38.9,14.1,22,concrete)]:
+    p.box(m,x,(h+5)/2,29,w,h-5,8.1)
+    for k in range(3):
+        y=8.4+2.93*k
+        p.box(shade,x,y,24.63,w-.18,2.48,.83)
+        p.box(silver,x,y-1.23,24.14,w,.1,.26)
+        for j in range(round(w)):
+            p.box(iron,x-w/2+.49+j,y,24.16,.089,2.49,.13)
+    for j in range(2):
+        p.box(iron,x+(-.35+.7*j)*w,h+1.2,26,.21,2.5,.23)
+    p.box(black,x,h+4.74,28,w+.5,6.1,6)
+    p.box(blue,x,h+4.74,24.95,w+.22,5.75,.17)
+    for j in range(3):
+        p.box(cream,x,h+3.31+j*.87,24.81,w*(.38+j*.13),.34,.18)
 p.finish("North_arcade")
 # Hand-drawn location lettering, no copied shop marks or fonts.
 p=Part()
