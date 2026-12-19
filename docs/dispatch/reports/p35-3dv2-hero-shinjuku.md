@@ -31,6 +31,14 @@
 - [新宿区修复前照片](https://www.city.shinjuku.lg.jp/content/000411496.jpg) 已看，侧路墙顶有外挑托架，非正面车道。地图全景初次返回无影像。三张旧渲染已查看，west 是首轮单孔，walk 在旧边界外，arcade 眼点被旧墙遮住。后两张只用于暴露旧布局错误，另保留首轮 near、lane、aerial、platform 原视角。
 - M1 输出为本报告和 `before/{west,walk,arcade}.png`。图像均为自有模型渲染。后续成果隔离在各自目录的 r1 子目录。
 
+### M2 · 独立返修
+
+- M1 `c35f1588c8c3bd3ebf46e909ac7f4cb603c68d70`。R1 仅在两处 r1 子目录另存，首轮脚本、四图、GLB、Blender 和 anchors.json 保留。模型入口为 [r1/shinjuku.blend](../../../packages/rail-3d-assets/blender-src/v2-hero-shinjuku/r1/shinjuku.blend) 与 [r1/shinjuku.glb](../../../packages/rail-3d-assets/assets/glb/v2-hero-shinjuku/r1/shinjuku.glb)。
+- 实看[警视厅交通调查第 217 页，No.6012，2024-11-12](https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/tokei_jokyo/ryo.files/02_kousatenkubu.pdf#page=217) 西交叉口东臂 D。图示北向上，由北往南的车道组合为 3 / 2 / 2 / 3，分隔依次 1.2 / 0.6 / 1.0，外侧空间 8.6 / 4.2。按图中数值建西口断面，暂以平行等宽向内延伸。该横断面不证明桥下各处线形、现行管制或车流。仅模拟东臂与过街，未建完整四向路口。
+- 取消旧 16 m 单孔和挡道侧块，重建错斜三跨、两内墩列、北侧短跨、垫座、腹板横肋、斜撑、护栏和上方九组轨线示意。以车道隔离带为主，模型按道路法向分界 Z = −21.5 / −6.1 / 7.8 / 25.52，不能当作历史跨径复测。偏斜取自 SJ-06→07 巷道趋势，桥宽、纵坡、构件尺寸、接触网和竖向均为示意；未把临时围挡固化为永久墩。CP-06 仍只是旧水平参考，不强制吸附。
+- 横丁入口较 SJ-06 向南退约 5 m，处在标注的 8 m 水平不确定范围内。连棚、柱列、机柜、门楣、悬灯和柜台按观察分层，楼群为视线遮挡示意，不是 PLATEAU 或真实店铺复刻。站台沿用三跨 v1 canopy，增设交叉撑、吊管与卡箍，未擅改母件屋面坡向或把旧画面当作当前站台门证据。
+- Blender 5.3.1 低分辨率试导出与回读 7 帧退出 0，观察后修复招牌朝向、棚柱遮挡，新增步道灯与表面颗粒。正式导出已通过脚本 AUDIT；独立 Blender 打开返回 BLEND_OK 32 13 8，核对米制、无外链库、内嵌图、关键网格、三棚、17 空挂点、水平锚点、运行禁用项。下一步收齐 R1 正式帧回读和审片结果，不用重做旧帧。
+
 ## 以下为首轮存档
 
 - **Status**: `BLOCKED`（首轮建模已交，待 W1 合入及主控放行）
