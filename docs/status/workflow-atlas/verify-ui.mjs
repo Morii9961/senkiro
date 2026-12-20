@@ -139,6 +139,10 @@ try {
   assert.equal(await desktop.locator('.svg-unit').count(), r2Units.length);
   await desktop.locator('#board-scroll').scrollIntoViewIfNeeded();
   await screenshot(desktop, 'desktop-round-two');
+  await desktop.locator('[data-phase="P3.5-R3"]').click();
+  const r3Units = data.units.filter((u) => u.phase === 'P3.5-R3');
+  assert.equal(await desktop.locator('.svg-merge').count(), r3Units.reduce((n, u) => n + u.merges.length, 0));
+  assert.equal(await desktop.locator('.svg-unit').count(), r3Units.length);
   await desktop.locator('[data-phase="all"]').click();
 
 

@@ -157,7 +157,34 @@ export const phases = [
   ] },
 ];
 
-// Round 2 is integrated, not released. Record every merge once, including phased repairs.
+// Round 2 is sealed at f21f272 (Wave 6 7/7) and merged into integration/phase-3.5-3d via 0502b01.
+export const roundTwoEnd = 'f21f272';
+export const roundThreeFork = 'b5a55e1';
+export const roundThreeBoard = 'docs/dispatch/phase-3.5/3d-v2/board.json';
+export const roundThreeDir = 'docs/dispatch/phase-3.5/3d-v2/';
+export const roundThreeV1Dir = 'docs/dispatch/phase-3.5/3d/';
+
+export const roundThreeV1Units = [
+  ['3D-W0-S1', 'V1-W0', 'parallel-1', '空间授权、PLATEAU/GSI 基准与样本勘测', ['Gemini'], [['0be0a52', 'W0 空间基准合入']], 'docs/dispatch/reports/p35-3d-spatial-research.md', 'feat/p35-3d-spatial-research'],
+  ['3D-W0-S2', 'V1-W0', 'parallel-2', '新大久保—新宿股道、9 点控制与门禁', ['Gemini'], [['1f9bc19', 'W0 股道证据合入']], 'docs/dispatch/reports/p35-3d-track-research.md', 'feat/p35-3d-track-research'],
+  ['3D-W0-S3', 'V1-W0', 'parallel-3', 'E235 规格、四时段光照与相机规约', ['Gemini'], [['f93af36', 'W0 视觉规格合入']], 'docs/dispatch/reports/p35-3d-visual-research.md', 'feat/p35-3d-visual-research'],
+  ['3D-W1-S1', 'V1-W1', 'parallel-1', 'rail-3d-core 契约、双精度轨迹与时钟', ['Codex'], [['176b280', 'W1 核心内核合入']], 'docs/dispatch/reports/p35-3d-core.md', 'feat/p35-3d-core'],
+  ['3D-W1-S2', 'V1-W1', 'parallel-2', 'rail-3d-pipeline 与 data-tokyo-3d 分块', ['Gemini'], [['c137a52', 'W1 离线管线合入']], 'docs/dispatch/reports/p35-3d-pipeline.md', 'feat/p35-3d-pipeline'],
+  ['3D-W1-S3', 'V1-W1', 'parallel-3', 'Blender 5.3.1 E235-000 编组与客舱 R1', ['Codex'], [['953d62c', 'E235 R1 资产合入']], 'docs/dispatch/reports/p35-3d-blender-e235.md', 'feat/p35-3d-blender-e235'],
+  ['3D-W1-S4', 'V1-W1', 'parallel-4', 'Blender 重点站场与大ガード 18 件套 R1', ['Codex'], [['4e13468', '站场初版合入'], ['84e74b0', '站场写实 R1 18 件套合入']], 'docs/dispatch/reports/p35-3d-blender-station.md', 'feat/p35-3d-blender-station'],
+  ['3D-W2-S1', 'V1-W2', 'parallel-1', '沿轨扫掠道床/接触网与三档站台装配', ['Gemini'], [['68a2d27', '沿轨建模合入'], ['c2e6307', 'R1 立柱与 JY16 适配']], 'docs/dispatch/reports/p35-3d-model-rail.md', 'feat/p35-3d-model-rail'],
+  ['3D-W2-S2', 'V1-W2', 'parallel-2', '256 m 贴地街区与夜窗/高度编码街灯着色', ['Gemini'], [['76ec67e', '程序街区合入']], 'docs/dispatch/reports/p35-3d-model-city.md', 'feat/p35-3d-model-city'],
+  ['3D-W2-S3', 'V1-W2', 'parallel-3', 'WebGL2 列车场景引擎、四时段光照与流式', ['Gemini'], [['8a167ef', '阶段一引擎合入'], ['b847d45', '阶段二实景总装合入'], ['692cb31', '前望遮挡与夜景补光修复']], 'docs/dispatch/reports/p35-3d-scene-engine.md', 'feat/p35-3d-scene-engine'],
+  ['3D-W3-S1', 'V1-W34', 'parallel-1', '懒加载 3D 槽位、零圆角 HUD 与 14 番线联动', ['Gemini'], [['b53e8f3', 'Web 3D 接线合入']], 'docs/dispatch/reports/p35-3d-web-slice.md', 'feat/p35-3d-web-slice'],
+  ['3D-W3-S2', 'V1-W34', 'parallel-2', '3D 回归压测、隔离 E2E 与四时段审片工具', ['Codex'], [['c260f08', 'QA 回归工具合入']], 'docs/dispatch/reports/p35-3d-qa-harness.md', 'feat/p35-3d-qa-harness'],
+  ['3D-W4', 'V1-W34', 'parallel-3', '3D v1 性能门控清零与贴图材质隔离微修', ['Gemini'], [['80bad7c', 'v1 门控清零合入'], ['1212185', 'JY16/17 材质隔离微修']], 'docs/dispatch/reports/p35-3d-exit.md', 'feat/p35-3d-exit'],
+];
+
+export const roundThreeV2Merges = {
+  'P3.5-3D-V2-W0-S1': [['e4f6513', '东京 7 区 PLATEAU 2025 实测源、CORS 直连结论与 CC0 台账']],
+  'P3.5-3D-V2-W0-S2': [['0502b01', '双线合流（Wave 6 7/7）、JS Decode Worker 根治与 183.8 kB 入口']],
+};
+
 export const roundTwoMerges = {
   'W3-S1': [['fd3eba9', '官方线路记号、站号与素材来源清单']],
   'W3-S2': [['270343d', '核对八家运营方和连络券实物票样']],

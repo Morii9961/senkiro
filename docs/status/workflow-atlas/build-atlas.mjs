@@ -4,6 +4,7 @@ import { execFileSync } from 'node:child_process';
 import {
   phaseFiles, labScores, statusFile, protocolFile, planFile, coordHandoff, labs, phases,
   validationPoints, matrixSlices, readOnly, sectionRefs, roundTwoMerges, roundTwoChecks,
+  roundTwoEnd, roundThreeFork, roundThreeBoard, roundThreeDir, roundThreeV1Dir, roundThreeV1Units, roundThreeV2Merges,
 } from './atlas-sources.mjs';
 
 const directory = import.meta.dirname;
@@ -27,7 +28,7 @@ function sha(ref) {
   return revisions.get(ref);
 }
 const snapshot = sha(git('log', '-1', '--topo-order', '--format=%H', 'HEAD', '--',
-  'docs/dispatch/phase-2/ops-workflow-atlas-brief.md', ...Object.values(phaseFiles), statusFile));
+  'docs/dispatch/phase-2/ops-workflow-atlas-brief.md', ...Object.values(phaseFiles), statusFile, roundThreeBoard));
 const docs = new Map();
 function document(path) {
   if (!docs.has(path)) docs.set(path, git('show', snapshot + ':' + path).replaceAll('\r\n', '\n'));
@@ -110,6 +111,7 @@ for (const ref of phases.flatMap(({ units }) => units.flatMap(([, , , , entries]
   if (!ancestry.has(gate)) continue;
   for (const hash of firstParent(gate + '^1..' + gate + '^2')) ancestry.add(hash);
 }
+for (const hash of firstParent(sha('a489c20') + '..' + sha(roundTwoEnd))) ancestry.add(hash);
 const labRows = linesOf(document(labScores));
 
 function labUnit(meta) {
@@ -275,10 +277,11 @@ function phaseUnit(phase, entry, isClosed) {
 const r2 = status.phase_3_5_round_2;
 const r2Dir = 'docs/dispatch/phase-3.5/round-2/';
 const r2Rows = [...r2.units, ...r2.sessions.filter((row) => row.brief)];
+const r2EndHash = sha(roundTwoEnd);
 function roundTwoUnits() {
-  const range = 'a489c20..' + snapshot;
-  const coord = phaseUnit('3.5', ['R2-Coord', '第二轮调度与验收', ['Claude', 'Codex', 'Gemini'], 'coord', [], {
-    state: 'coord-running', branch: 'integration/phase-3.5', worktree: 'E:/SENKIRO/worktrees/integration-phase-3.5',
+  const range = 'a489c20..' + r2EndHash;
+  const coord = phaseUnit('3.5', ['R2-Coord', '第二轮调度与封板', ['Claude', 'Codex', 'Gemini'], 'coord', [], {
+    state: 'published', branch: 'integration/phase-3.5', worktree: 'E:/SENKIRO/worktrees/integration-phase-3.5',
     extras: ['README.md', 'COORD-HANDOFF.md', 'remaining-work.md', 'remaining-prompts.md'].map((file) => [r2Dir + file, file]),
   }]);
   coord.phase = 'P3.5-R2';
@@ -332,10 +335,80 @@ function roundTwoUnits() {
   return [coord, ...rows];
 }
 
+const r3Board = JSON.parse(document(roundThreeBoard));
+const r3ForkHash = sha(roundThreeFork);
+function roundThreeUnits() {
+  const range = r3ForkHash + '..' + snapshot;
+  const coord = phaseUnit('3.5', ['R3-Coord', '第三轮 · 3D v1/v2 融合调度与验收', ['Gemini'], 'coord', [], {
+    state: 'coord-running', branch: 'integration/phase-3.5-3d', worktree: 'E:/SENKIRO/worktrees/integration-phase-3.5-3d',
+    extras: [[roundThreeDir + 'README.md', '3D v2 总计划'], [roundThreeDir + 'BOARD.md', '3D v2 看板'], [roundThreeV1Dir + 'README.md', '3D v1 归档']],
+  }]);
+  coord.phase = 'P3.5-R3';
+  coord.base = r3ForkHash;
+  coord.wave = '主控';
+  coord.commits = history(['--first-parent', '--no-merges', range]);
+  coord.starts = coord.commits[0]?.hash ?? snapshot;
+  coord.shortstat = coord.commits.reduce((sum, c) => addStat(sum, c.shortstat), zero);
+
+  const v1Rows = roundThreeV1Units.map(([role, wave, lane, title, crew, entries, report, branch]) => {
+    const unit = phaseUnit('3.5', [role, title, crew, lane, entries, {
+      state: 'merged', branch, worktree: 'E:/Workteree/SENKIRO/' + branch.replace('feat/', ''),
+      extras: [[report, '交接报告'], [roundThreeV1Dir + 'README.md', '3D v1 总览']],
+    }]);
+    unit.phase = 'P3.5-R3';
+    unit.wave = wave;
+    unit.owned = ['3D v1 独立并行线资产与报告，详见交接报告'];
+    unit.milestones = milestoneEvidence(null, report, unit.commits);
+    return unit;
+  });
+
+  const v2Lanes = new Map();
+  const v2Rows = r3Board.units.map((row) => {
+    const role = row.id.replace('P3.5-', '');
+    const entries = roundThreeV2Merges[row.id] ?? [];
+    const done = row.status === 'merged';
+    requireFact(done === Boolean(entries.length), 'Missing or premature R3 merge ' + row.id);
+    const wave = row.wave === 'V2-W3' || row.wave === 'V2-W4' ? 'V2-W34' : row.wave;
+    const laneIdx = (v2Lanes.get(wave) ?? 0) + 1;
+    v2Lanes.set(wave, laneIdx);
+    const lane = 'parallel-' + laneIdx;
+    const stateMap = { merged: 'merged', released: 'ready', ready_to_dispatch: 'ready', planned: 'waiting', waiting_r2_freeze: 'waiting' };
+    const state = stateMap[row.status] ?? 'waiting';
+    const crewNames = row.executor.split(' + ').map((name) => name.split(' ')[0]);
+    const crew = done ? crewNames : [];
+    const nextCrew = !done ? crewNames[0] : null;
+    const extras = [];
+    if (row.brief) extras.push([row.brief, '派单书']);
+    if (done && row.report) extras.push([row.report, '交接报告']);
+    extras.push([roundThreeDir + 'README.md', '3D v2 总计划'], [roundThreeDir + 'BOARD.md', '3D v2 看板']);
+    const unit = phaseUnit('3.5', [role, row.title, crew, lane, entries, {
+      state, nextCrew, extras, branch: row.branch, worktree: row.worktree,
+    }]);
+    if (done && row.head) requireFact(unit.merges.at(-1).parents[1].startsWith(row.head.slice(0, 7)), 'Stale R3 head ' + row.id);
+    unit.phase = 'P3.5-R3';
+    unit.wave = wave;
+    unit.r3Dispatch = { role: role.replace(/^3D-/, ''), executor: row.executor, status: row.status };
+    if (done && row.report) unit.milestones = milestoneEvidence(null, row.report, unit.commits);
+    if (!done && row.brief) {
+      const briefDoc = document(row.brief);
+      unit.milestones = [...briefDoc.matchAll(/^- \*\*(M\d) · ([^*]+)\*\*/gm)].map(([, id, label]) =>
+        ({ id, label, path: row.brief, hashes: [], recorded: false }));
+    }
+    return unit;
+  });
+
+  const refs = [...v1Rows, ...v2Rows].flatMap((unit) => unit.merges.map((merge) => merge.hash)).sort();
+  const actual = git('log', '--first-parent', '--merges', '--format=%H', range).split('\n').filter(Boolean).sort();
+  requireFact(refs.join() === actual.join(), 'R3 first-parent merges do not match the dispatches');
+  return [coord, ...v1Rows, ...v2Rows];
+}
+
+const r3Units = roundThreeUnits();
 const units = [
   ...labs.map(labUnit),
   ...phases.flatMap(({ phase, units, gate }) => units.map((entry) => phaseUnit(phase, entry, Boolean(gate)))),
   ...roundTwoUnits(),
+  ...r3Units,
 ];
 const byId = new Map(units.map((entry) => [entry.id, entry]));
 
@@ -385,27 +458,35 @@ const mainMerges = new Set(phases.flatMap(({ gate, units }) => [
   ...(gate ? [sha(gate)] : []),
   ...units.flatMap(([, , , , entries]) => entries.filter(([, , kind]) => kind === 'gate').map(([ref]) => sha(ref))),
 ]));
-const chronological = firstParent(byId.get('P0-Coord').base + '..' + snapshot).flatMap((hash) =>
-  mainMerges.has(hash) ? [...firstParent(hash + '^1..' + hash + '^2'), hash] : [hash]);
+const chronological = unique([
+  ...firstParent(byId.get('P0-Coord').base + '..' + sha('a489c20')).flatMap((hash) =>
+    mainMerges.has(hash) ? [...firstParent(hash + '^1..' + hash + '^2'), hash] : [hash]),
+  ...firstParent(sha('a489c20') + '..' + r2EndHash),
+  ...firstParent(r3ForkHash + '..' + snapshot),
+]);
 const rank = new Map(chronological.map((hash, index) => [hash, index]));
 const timeline = [{
   hash: byId.get('P0-Coord').base, label: 'Monorepo 建立前', phase: 'Lab', unitId: null,
   date: show(byId.get('P0-Coord').base).date, workspaces: [], validation: null,
 }];
 requireFact(workspacePaths(timeline[0].hash).length === 0, 'Baseline has workspace packages');
-// Only changes to workspace manifests can alter the R2 package inventory.
-const manifestChanges = new Set(git('log', '--first-parent', '--format=%H', 'a489c20..' + snapshot,
-  '--', 'apps/*/package.json', 'packages/*/package.json').split('\n'));
+// Only changes to workspace manifests can alter the R2/R3 package inventory.
+const manifestChanges = new Set([
+  ...git('log', '--first-parent', '--format=%H', 'a489c20..' + r2EndHash, '--', 'apps/*/package.json', 'packages/*/package.json').split('\n'),
+  ...git('log', '--first-parent', '--format=%H', r3ForkHash + '..' + snapshot, '--', 'apps/*/package.json', 'packages/*/package.json').split('\n'),
+].filter(Boolean));
 for (const hash of chronological) {
   for (const unit of units) {
     const merge = unit.merges.find((entry) => entry.hash === hash);
     const dispatch = unit.lane === 'coord' ? unit.commits.find((entry) => entry.hash === hash) : null;
     if (!merge && !dispatch) continue;
+    const rawWs = dispatch && (unit.phase === 'P3.5-R2' || unit.phase === 'P3.5-R3') && !manifestChanges.has(hash)
+      ? timeline.at(-1).workspaces : workspacePaths(hash).map((entry) => entry.split('/')[1]);
+    const ws = unit.phase === 'P3.5-R3' ? unique([...timeline.at(-1).workspaces, ...rawWs]) : rawWs;
     timeline.push({
       hash, label: merge?.label ?? dispatch.subject, phase: unit.phase, unitId: unit.id,
       date: (merge ?? dispatch).date,
-      workspaces: dispatch && unit.phase === 'P3.5-R2' && !manifestChanges.has(hash)
-        ? timeline.at(-1).workspaces : workspacePaths(hash).map((entry) => entry.split('/')[1]),
+      workspaces: ws,
       validation: points.get(hash) ?? null,
     });
   }
@@ -454,8 +535,14 @@ const kpis = {
 };
 const data = {
   snapshot: { hash: snapshot, date: show(snapshot).date, at: status.snapshot_at, summary: status.summary, path: statusFile },
-  phases: [...phases.map(({ phase, title, gate }) => ({ id: 'P' + phase, title, gate: gate ? sha(gate) : null })),
-    { id: 'P3.5-R2', title: '第二轮 · 集成线', gate: null }],
+  phases: [...phases.map(({ phase, title, gate }) => ({
+    id: 'P' + phase,
+    label: phase === '3.5' ? 'PHASE 3.5-R1' : null,
+    title: phase === '3.5' ? '第一轮 · ' + title : title,
+    gate: gate ? sha(gate) : null,
+  })),
+    { id: 'P3.5-R2', label: 'PHASE 3.5-R2', title: '第二轮 · Wave 6 封板', gate: r2EndHash },
+    { id: 'P3.5-R3', label: 'PHASE 3.5-R3', title: '第三轮 · 3D v1/v2 融合线', gate: null }],
   environment: r2.sessions.find((row) => row.id === 'Blender 安装').last_handback,
   units, packages, timeline, matrix, forward, rules, kpis,
 };
@@ -470,7 +557,7 @@ function validate(value, hashes = new Set(), paths = new Set()) {
   return { hashes, paths };
 }
 
-const expectedUnits = labs.length + phases.reduce((sum, { units }) => sum + units.length, 0) + r2Rows.length + 1;
+const expectedUnits = labs.length + phases.reduce((sum, { units }) => sum + units.length, 0) + r2Rows.length + 1 + r3Units.length;
 requireFact(units.length === expectedUnits && byId.size === units.length, 'Expected ' + expectedUnits + ' unique dispatch units');
 requireFact(roadmap.length === 3 && rules.length === 5, 'Roadmap or protocol is incomplete');
 requireFact(matrix.every((slice) => slice.rows.every((row) => Object.values(row.cells).includes('write'))), 'Missing matrix ownership');
