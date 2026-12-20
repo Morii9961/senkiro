@@ -1,5 +1,101 @@
 # Dispatch Report — P3.5-3D-V2-W2-S2 · 涩谷八公口与十字路口
 
+## R2 · 2026-12-20
+
+- **Status**: `READY_FOR_MERGE` · 本地资产与回读审片完毕。Morii 视觉验收、主控集成和运行时叠景核看待办。下方 R1、首轮记录均为历史状态。
+- **Branch**: `feat/p35-3dv2-hero-shibuya` · **Worktree**: `E:\Workteree\SENKIRO\p35-3dv2-hero-shibuya`
+- **Base Commit**: `cd7fc07ca278cae7bd2c6fbf62ee648f9eab9d10`。开工清洁 HEAD `338bdbc83c81f33d2192379ccf7542d66371e1f7`，仅同步基线至 `27d6082112bec25341795997ba23c367891d944c`，无共同作者行。
+- **Head Commit**: `af03adfc452a8ea1c1b77955bd0393869f403d00`（M3，随后仅提交本报告，含报告的最终 SHA 见回交消息）。
+- **Model Used**: Codex（GPT-6）。非合并提交逐笔核验 Git trailers，仅 Codex。未向集成线合并、未推送。
+
+### 1. Owned Paths Check
+
+YES。与 `cd7fc07...HEAD` 的差异包含首轮和 R1 的离线文件。以下为完整清单，R2 独立增量可用 `git diff --name-status 27d6082...HEAD` 复核。未改包入口、共享清单、场景、Web、新宿、锁文件或主检出。
+
+<details>
+<summary>git diff --name-only cd7fc07...HEAD</summary>
+
+```text
+docs/dispatch/reports/p35-3dv2-hero-shibuya.md
+packages/rail-3d-assets/assets/glb/v2-hero-shibuya/shibuya-hero.glb
+packages/rail-3d-assets/blender-src/v2-hero-shibuya/ODbL.md
+packages/rail-3d-assets/blender-src/v2-hero-shibuya/P3.5-3D-V2-W2-S2.md
+packages/rail-3d-assets/blender-src/v2-hero-shibuya/R1.md
+packages/rail-3d-assets/blender-src/v2-hero-shibuya/R2.md
+packages/rail-3d-assets/blender-src/v2-hero-shibuya/aerial.png
+packages/rail-3d-assets/blender-src/v2-hero-shibuya/anchors.odbl.json
+packages/rail-3d-assets/blender-src/v2-hero-shibuya/bake.py
+packages/rail-3d-assets/blender-src/v2-hero-shibuya/before-near.png
+packages/rail-3d-assets/blender-src/v2-hero-shibuya/before-reverse.png
+packages/rail-3d-assets/blender-src/v2-hero-shibuya/check_r1.py
+packages/rail-3d-assets/blender-src/v2-hero-shibuya/gate.png
+packages/rail-3d-assets/blender-src/v2-hero-shibuya/generate.py
+packages/rail-3d-assets/blender-src/v2-hero-shibuya/generate_r1.py
+packages/rail-3d-assets/blender-src/v2-hero-shibuya/generate_r2.py
+packages/rail-3d-assets/blender-src/v2-hero-shibuya/near.png
+packages/rail-3d-assets/blender-src/v2-hero-shibuya/perimeter.png
+packages/rail-3d-assets/blender-src/v2-hero-shibuya/r1/aerial.png
+packages/rail-3d-assets/blender-src/v2-hero-shibuya/r1/gate.png
+packages/rail-3d-assets/blender-src/v2-hero-shibuya/r1/near.png
+packages/rail-3d-assets/blender-src/v2-hero-shibuya/r1/perimeter.png
+packages/rail-3d-assets/blender-src/v2-hero-shibuya/r1/reverse.png
+packages/rail-3d-assets/blender-src/v2-hero-shibuya/r1/shibuya.blend
+packages/rail-3d-assets/blender-src/v2-hero-shibuya/review.py
+packages/rail-3d-assets/blender-src/v2-hero-shibuya/review_r2.py
+packages/rail-3d-assets/blender-src/v2-hero-shibuya/shibuya.blend
+packages/rail-3d-assets/blender-src/v2-hero-shibuya/ways.odbl.json
+packages/rail-3d-assets/src/manifests/v2-hero-shibuya.ts
+packages/rail-3d-assets/tests/v2-hero-shibuya.test.ts
+```
+
+</details>
+
+### 2. Milestones Completed
+
+- [x] M1 `762139602ffad20c9963a792f747d89bd0d0b701`。隔离 ODbL 数据，新增离线图集、场景和细部生成，沿用 R1 地标轮廓。八公像按 SB-02 定位。QFRONT 曲面分 24 段，单独的 `QFRONT_media_6500K` 贴图自发光槽强度 2.1，暖光橱窗独立。色温为配色目标。
+- [x] M2 `5f487f65203d6c88022aab5f3c1368ea862ac413`。移除旧两份 GLB，生产目录仅 `shibuya-hero.glb`，2,592,452 B，余量 28,988 B。304,070 三角面、39 网格、54 节点、47 材质、4 内嵌图。Draco L8/Q16 由生成器指定。清单与单测核验挂点、坐标、体积、压缩与门禁字段。
+- [x] M3。格式化两份 ODbL 文件并与 R1 原始 JSON 做深比较。新增[独立审片脚本和复现说明](../../../packages/rail-3d-assets/blender-src/v2-hero-shibuya/R2.md)，完成以下实跑。
+
+### 3. Verification Results
+
+|实际命令或步骤|退出码|核验内容|
+|---|---:|---|
+| `git merge --no-edit integration/phase-3.5-3d`、`pnpm install --frozen-lockfile --ignore-scripts` |0、0|安装有 pipeline CLI 在构建前尚不存在的 bin 警告，锁文件未改|
+|离线贴图烘焙、Blender 5.3.1 导出并清空后回读|0、0|初版超预算退出 1，优化贴图后最终导出通过。核对所有 primitive 的 Draco、三角面回读、贴图打包、挂点位移、无外链 URI、无 scale/matrix|
+|Blender 5.3.1 独立进程 `review_r2.py`|0|12 张 1600 × 1000 PNG，Cycles。从生产 GLB 导入，不替换材质|
+|Khronos `gltf-validator@2.0.0-dev.3.10` validateBytes|0|0 errors，0 warnings。310 infos 中 308 条 UNUSED_OBJECT、1 条 IMAGE_NPOT_DIMENSIONS、1 条 UNSUPPORTED_EXTENSION。校验器不解码 Draco，几何由 Blender 独立回读|
+| `pnpm --filter @senkiro/rail-3d-assets test` |0|M1 90/90。M2 渲染同时进行时 `procedural-city.test.ts:59` 超时退出 1，渲染结束原命令重跑 8 文件 93/93，未调超时|
+| `pnpm --filter @senkiro/rail-3d-assets typecheck` |0|资产包类型检查|
+| `pnpm check` |0|首次因两份 ODbL JSON 格式退出 1。格式化后与 R1 深比较一致，复跑 通过，20/20 类型检查任务，0 缓存命中|
+| `pnpm build` |0|20/20 构建任务，0 缓存命中|
+
+全程独立 `TURBO_CACHE_DIR=E:\Workteree\SENKIRO\p35-3dv2-hero-shibuya\.turbo\p35-3dv2-hero-shibuya-cache`。仓外证据目录为 `E:\Workteree\SENKIRO-evidence\2026-12-20\p35-3dv2-hero-shibuya\`，含命令日志、`khronos.json` 和下列终版审片。未做实机帧率或 Web 接线验收。
+
+|逐张目视核看|结果|
+|---|---|
+|near.png|五岔中心望曲面屏，城市剪影、上屏和透视暖窗可分辨|
+|reverse.png|南横道、桥下通路、树列、门头与施工边线可见|
+|gate.png|检票机列、悬吊导视、熄屏 ATOS 与售票机可见。初版偏暗，补灯后复核|
+|perimeter.png|金属肋、窗带、道玄坂字样及完整几何冠标可见|
+|aerial.png|五组横道、停止线、车道箭头、树冠与屋顶机组可见|
+|dusk_night.png|太阳强度为零，暗天空下主屏、时刻天气、暖窗仍独立可见|
+|hachiko.png|青铜坐姿、双耳、项圈、尾部和石座铭牌可见|
+|entrance.png|「渋谷駅 ハチ公口 / Shibuya Sta. Hachiko Exit」日英可读，顶棚桁架、导向带可见|
+|magnet.png|东北角两面灯箱、屋顶灯牌、明暗玻璃分层可见|
+|signal.png|横臂遮阳罩、透光灯镜、行人图标及分段灯条可见|
+|yamanote.png|箱梁边缘、铆钉、轨枕、双轨、门架及接触线可见|
+|ginza.png|拱棚、钢梁、双轨及橙色护罩第三轨可见|
+
+### 4. Contract Requests
+
+无。SB-01 固定在 EPSG:6677 (−12027.085, −37766.120)，地面 TP 15.2 m，GLB 东、上、南为正方向，单位米。300 m 盒中心为局部 (86.836, 0, 61.801)，西界 X=−63.164。109 圆筒中心约 X=−132.1，保留原位西延街景和 7 m 透明渐隐边。未改运行时裁剪盒，实际 PLATEAU 底图在西延段可能叠楼，须在接线阶段复核。图集部分重复、远景立面简化，未复原人车流或实地广告。
+
+### 5. Open-Source & Honesty Self-Check
+
+- [x] R2 未提交凭证、受限原片、第三方品牌图标、字体文件、原始瓦片、仓外审片图或依赖。© OpenStreetMap contributors, ODbL 1.0，见[离线数据与归因](../../../packages/rail-3d-assets/blender-src/v2-hero-shibuya/ODbL.md)及 R1 的 PLATEAU 2025 加工依据。
+- [x] W2-S3 对齐轨距、线间距及供电方式。8 / 15 m 仅为构图高度。`railTopElevationM: null, stop: null, doorAlignment: null, doorSyncAllowed: false`。未推断运营事实。
+- [x] 活动图形、天气时刻、信号灯与检票状态均为静态示意。无虚构票价或有效票券。未验证运行时 Bloom、实时 ATOS 或联动。
+
 ## R1 · P3.5-3D-V2-W2-S2 · 2026-12-19
 
 - **Status**: `BLOCKED` · M1–M3 本地完成，首轮视觉不通过。R1 待 Morii 核看及主控 W1 放行，未合并、未推送。
