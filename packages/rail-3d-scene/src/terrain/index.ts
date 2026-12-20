@@ -1,2 +1,3 @@
-// Terrain exports populated in M2
-export {};
+export * from './gsi-dem-codec.ts';
+export * from './gsi-tokyo-terrain-layer.ts';
+export * from './offline-fixtures.ts';
