@@ -1,0 +1,22 @@
+{
+  "file": "tokyu-ty-line-symbol.svg",
+  "kind": "commons",
+  "operator": "東急",
+  "senkiroLineIds": [
+    "sk:line:kanto:tokyu-toyoko"
+  ],
+  "commonsTitle": "File:Tokyu TY line symbol.svg",
+  "commonsPage": "https://commons.wikimedia.org/wiki/File:Tokyu_TY_line_symbol.svg",
+  "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Tokyu_TY_line_symbol.svg",
+  "author": "TOKYU CORPORATION",
+  "license": "Public domain",
+  "licenseUrl": null,
+  "attributionRequired": false,
+  "commonsRestrictions": "trademarked",
+  "downloadedAt": "2026-12-13T03:41Z",
+  "bytes": 722,
+  "sha256": "88f6a6ac5453b3c0bc6d178999146195de289c2a0b601beaa4b7b1539e598bf8",
+  "sha1VerifiedAgainstCommons": "dc43e35753e7a73e02d63e42afea9ff38e2bff56",
+  "modified": false,
+  "note": "Wikimedia Commons 上忠实重画官方样式的线路记号，原样入库、未改动。外观已与官方现场标识核对。"
+}

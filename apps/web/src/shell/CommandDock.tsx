@@ -9,7 +9,7 @@ import { SegmentedControl, SignCode } from '@senkiro/ui-kit';
 import { Link } from '@tanstack/react-router';
 import { type KeyboardEvent, type Ref, useId } from 'react';
 import { useAppSearch, useMessages, useUpdateSearch } from '../app/hooks.ts';
-import { isFullPageModule } from '../app/search.ts';
+import { isFullPage } from '../app/search.ts';
 import { usePlaceLabel } from '../features/route/route-places.ts';
 import { LANGUAGE_NAMES, LANGUAGE_SHORT } from '../i18n/messages.ts';
 import { useShellUi } from '../state/ui-store.ts';
@@ -63,7 +63,13 @@ function onNavKeyDown(event: KeyboardEvent<HTMLElement>) {
  * Floating Command Dock (top-left): brand sign band, origin/destination entry, the five
  * first-level modules, region switch and display preferences.
  */
-export function CommandDock({ ref }: { ref?: Ref<HTMLElement> }) {
+export interface CommandDockProps {
+  ref?: Ref<HTMLElement>;
+  /** Atlas full pane with the label column folded away (P3.5-W4-S1): the dock is hidden. */
+  folded?: boolean;
+}
+
+export function CommandDock({ ref, folded = false }: CommandDockProps) {
   const search = useAppSearch();
   const fromLabel = usePlaceLabel(search.region, search.from, search.lang);
   const toLabel = usePlaceLabel(search.region, search.to, search.lang);
@@ -81,7 +87,8 @@ export function CommandDock({ ref }: { ref?: Ref<HTMLElement> }) {
       ref={ref}
       className={styles.dock}
       aria-label={m.shell.dockLabel}
-      data-layout={isFullPageModule(search.module) ? 'page' : 'map'}
+      data-layout={isFullPage(search) ? 'page' : 'map'}
+      hidden={folded}
     >
       <div className={styles.sign}>
         <p className={styles.brand}>

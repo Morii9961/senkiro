@@ -1,20 +1,18 @@
 import {
   type AppTheme,
-  type JourneyRideInput,
   type JourneySnapshot,
   type Locale,
   resolveLocalizedName,
   type SkId,
   type TrackGraph,
 } from '@senkiro/contracts';
-import {
-  getSeriesIdentification,
-  getVehiclePhotos,
-  JR_223_225_CONTRAST,
-} from '@senkiro/rolling-stock/catalog';
-import { LineBadge, UnknownValue } from '@senkiro/ui-kit';
+import { getVehiclePhotos, JR_223_225_CONTRAST } from '@senkiro/rolling-stock/catalog';
+import { UnknownValue } from '@senkiro/ui-kit';
 import { useEffect, useState } from 'react';
+import { RailLineSymbol } from '../official-symbols/rail-marks.tsx';
+import { RideVehicleConfirmation } from './RideVehicleConfirmation.tsx';
 import type { VehicleCatalogItem, VehicleStageComponent } from './types.ts';
+import { VehicleSources } from './VehicleSources.tsx';
 import styles from './vehicles.module.css';
 import { VEHICLES_MESSAGES } from './vehicles-messages.ts';
 
@@ -38,16 +36,6 @@ export interface VehicleDetailPanelProps {
   readonly onBack?: () => void;
 }
 
-function stationText(graph: TrackGraph, id: SkId<'station'>, lang: Locale): string {
-  const s = graph.stations.find((item) => item.id === id);
-  return s ? resolveLocalizedName(s.names, lang).text : id;
-}
-
-function rideSummary(entry: JourneyRideInput, graph: TrackGraph, lang: Locale): string {
-  const { ride } = entry;
-  return `${ride.travelDate} · ${stationText(graph, ride.originStationId, lang)} → ${stationText(graph, ride.destinationStationId, lang)}`;
-}
-
 export function VehicleDetailPanel({
   series,
   snapshot,
@@ -66,15 +54,7 @@ export function VehicleDetailPanel({
 }: VehicleDetailPanelProps) {
   const m = VEHICLES_MESSAGES[lang];
   const isRidden = snapshot.highlights.vehicleSeriesIds.includes(series.id);
-  const [selectedRideId, setSelectedRideId] = useState<string>(snapshot.timeline[0]?.ride.id ?? '');
   const [failedPhotos, setFailedPhotos] = useState<Record<string, boolean>>({});
-
-  useEffect(() => {
-    const exists = snapshot.timeline.some((entry) => entry.ride.id === selectedRideId);
-    if (!exists) {
-      setSelectedRideId(snapshot.timeline[0]?.ride.id ?? '');
-    }
-  }, [snapshot.timeline, selectedRideId]);
 
   useEffect(() => {
     if (series.id) {
@@ -82,13 +62,11 @@ export function VehicleDetailPanel({
     }
   }, [series.id]);
 
-  const selectedEntry = snapshot.timeline.find((e) => e.ride.id === selectedRideId) ?? null;
   const lineById = new Map(trackGraph.lines.map((l) => [l.id, l]));
   const operator = trackGraph.operators.find((o) => o.id === series.operatorId);
   const displayName = resolveLocalizedName(series.names, lang).text;
   const nickname = series.nickname ? resolveLocalizedName(series.nickname, lang).text : null;
   const photos = getVehiclePhotos(series.id);
-  const identification = getSeriesIdentification(series.id);
   const showContrast =
     series.id === 'sk:vehicle:jp:jr-west-223' || series.id === 'sk:vehicle:jp:jr-west-225';
 
@@ -294,46 +272,21 @@ export function VehicleDetailPanel({
         )}
       </section>
 
-      {/* Six-row identification cue table */}
-      {identification ? (
-        <section className={styles.infoBlock} data-identification-table="">
-          <h4 className={styles.sectionHeading}>{m.identificationTitle}</h4>
-          <ul className={styles.identificationList}>
-            {identification.features.map((feat) => (
-              <li key={feat.key} className={styles.identificationRow} data-feature-key={feat.key}>
-                <div className={styles.identificationTop}>
-                  <strong>{m.featureKeys[feat.key]}</strong>
-                  <span className={styles.coverageBadge} data-coverage={feat.model}>
-                    {m.coverageLabels[feat.model]}
-                  </span>
-                </div>
-                <p className={styles.identificationObs}>
-                  {resolveLocalizedName(feat.observed, lang).text}
-                </p>
-                <span className={styles.identificationBasis}>
-                  {m.basisLabel}: <code>{feat.basis}</code>
-                </span>
-              </li>
-            ))}
-          </ul>
-
-          {showContrast ? (
-            <div className={styles.contrastBox} data-contrast-223-225="">
-              <h5 className={styles.contrastHeading}>{m.contrast223225Title}</h5>
-              <div className={styles.contrastGrid}>
-                <span className={styles.contrastHead}>{m.contrastFeatureLabel}</span>
-                <span className={styles.contrastHead}>{m.contrast223Label}</span>
-                <span className={styles.contrastHead}>{m.contrast225Label}</span>
-                {JR_223_225_CONTRAST.map((row) => (
-                  <div key={row.key} className={styles.contrastRow}>
-                    <span className={styles.contrastKey}>{m.featureKeys[row.key]}</span>
-                    <span>{resolveLocalizedName(row.jr223, lang).text}</span>
-                    <span>{resolveLocalizedName(row.jr225, lang).text}</span>
-                  </div>
-                ))}
+      {showContrast ? (
+        <section className={styles.contrastBox} data-contrast-223-225="">
+          <h4 className={styles.contrastHeading}>{m.contrast223225Title}</h4>
+          <div className={styles.contrastGrid}>
+            <span className={styles.contrastHead}>{m.contrastFeatureLabel}</span>
+            <span className={styles.contrastHead}>{m.contrast223Label}</span>
+            <span className={styles.contrastHead}>{m.contrast225Label}</span>
+            {JR_223_225_CONTRAST.map((row) => (
+              <div key={row.key} className={styles.contrastRow}>
+                <span className={styles.contrastKey}>{m.featureKeys[row.key]}</span>
+                <span>{resolveLocalizedName(row.jr223, lang).text}</span>
+                <span>{resolveLocalizedName(row.jr225, lang).text}</span>
               </div>
-            </div>
-          ) : null}
+            ))}
+          </div>
         </section>
       ) : null}
 
@@ -374,77 +327,22 @@ export function VehicleDetailPanel({
           <div className={styles.badgeGroup}>
             {series.assignedLineIds.map((lid) => {
               const line = lineById.get(lid);
-              return line ? (
-                <LineBadge
-                  key={lid}
-                  lineName={resolveLocalizedName(line.names, lang).text}
-                  color={line.color ?? '#4f5662'}
-                  prefix={line.stationCodePrefix}
-                  lang={lang}
-                  size="sm"
-                />
-              ) : null;
+              return line ? <RailLineSymbol key={lid} line={line} lang={lang} /> : null;
             })}
           </div>
         </div>
       ) : null}
 
-      {/* Explicit user confirmation section: never triggered by previewing */}
       {onAssignVehicle ? (
-        <section className={styles.confirmBox} data-vehicle-confirm-box="">
-          <h4 className={styles.confirmTitle}>{m.confirmSectionTitle}</h4>
-          {snapshot.timeline.length === 0 ? (
-            <p className={styles.mutedNote}>{m.noRidesAvailable}</p>
-          ) : (
-            <>
-              <label className={styles.field}>
-                <span>{m.selectRideLabel}</span>
-                <select
-                  className={styles.select}
-                  value={selectedRideId}
-                  onChange={(e) => setSelectedRideId(e.target.value)}
-                >
-                  {snapshot.timeline.map((entry) => (
-                    <option key={entry.ride.id} value={entry.ride.id}>
-                      {rideSummary(entry, trackGraph, lang)}
-                    </option>
-                  ))}
-                </select>
-              </label>
-
-              {selectedEntry?.ride.vehicleSeriesId === series.id ? (
-                <p className={styles.hintNote}>{m.alreadyAssignedHint}</p>
-              ) : null}
-
-              <div className={styles.confirmActions}>
-                <button
-                  type="button"
-                  className={styles.primaryBtn}
-                  disabled={busy || !selectedEntry}
-                  onClick={() => {
-                    if (selectedEntry) {
-                      void onAssignVehicle(selectedEntry.ride.id, series.id);
-                    }
-                  }}
-                >
-                  {m.confirmRiddenBtn}
-                </button>
-                {selectedEntry?.ride.vehicleSeriesId ? (
-                  <button
-                    type="button"
-                    className={styles.secondaryBtn}
-                    disabled={busy}
-                    onClick={() => {
-                      void onAssignVehicle(selectedEntry.ride.id, null);
-                    }}
-                  >
-                    {m.clearRiddenBtn}
-                  </button>
-                ) : null}
-              </div>
-            </>
-          )}
-        </section>
+        <RideVehicleConfirmation
+          key={series.id}
+          series={series}
+          snapshot={snapshot}
+          trackGraph={trackGraph}
+          lang={lang}
+          busy={busy}
+          onAssignVehicle={onAssignVehicle}
+        />
       ) : null}
 
       {series.archiveLinks.length > 0 ? (
@@ -460,23 +358,7 @@ export function VehicleDetailPanel({
         </div>
       ) : null}
 
-      <div className={styles.infoBlock}>
-        <span className={styles.blockLabel}>{m.sourcesLabel}</span>
-        <ul className={styles.plainList}>
-          {series.sources.map((src) => (
-            <li key={src.id}>
-              <strong>{src.title}</strong> ({src.publisher}) · {src.license}
-              {src.url ? (
-                <div>
-                  <a href={src.url} target="_blank" rel="noreferrer" className={styles.sourceLink}>
-                    {src.url}
-                  </a>
-                </div>
-              ) : null}
-            </li>
-          ))}
-        </ul>
-      </div>
+      <VehicleSources sources={series.sources} lang={lang} />
     </article>
   );
 }

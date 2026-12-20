@@ -1,0 +1,22 @@
+{
+  "file": "subway-kyototozai.svg",
+  "kind": "commons",
+  "operator": "京都市営地下鉄",
+  "senkiroLineIds": [
+    "sk:line:kansai:kyoto-subway-tozai"
+  ],
+  "commonsTitle": "File:Subway KyotoTozai.svg",
+  "commonsPage": "https://commons.wikimedia.org/wiki/File:Subway_KyotoTozai.svg",
+  "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Subway_KyotoTozai.svg",
+  "author": "RailRider",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "attributionRequired": false,
+  "commonsRestrictions": null,
+  "downloadedAt": "2026-12-13T03:38Z",
+  "bytes": 209,
+  "sha256": "12af619c52edf3f32367592cfed83db7fc27e8809daa762c9223444a5d30ff3c",
+  "sha1VerifiedAgainstCommons": "e9bee5f3df8915fc8cb2cb296a74a74f72a7005f",
+  "modified": false,
+  "note": "Wikimedia Commons 上忠实重画官方样式的线路记号，原样入库、未改动。外观已与官方现场标识核对。"
+}

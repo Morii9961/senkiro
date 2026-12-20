@@ -1,0 +1,22 @@
+{
+  "file": "seibushinjuku.svg",
+  "kind": "commons",
+  "operator": "西武",
+  "senkiroLineIds": [
+    "sk:line:kanto:seibu-shinjuku"
+  ],
+  "commonsTitle": "File:SeibuShinjuku.svg",
+  "commonsPage": "https://commons.wikimedia.org/wiki/File:SeibuShinjuku.svg",
+  "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/7/76/SeibuShinjuku.svg",
+  "author": "Hide1228, Syohei Arai",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "attributionRequired": true,
+  "commonsRestrictions": "trademarked",
+  "downloadedAt": "2026-12-13T03:38Z",
+  "bytes": 4377,
+  "sha256": "59fbac5fccce3fc851f78953aea53b0f6d109696ee56dc97e63632176ceb7b43",
+  "sha1VerifiedAgainstCommons": "5695095d9fdd0e6adb6afc70152ad4facc5d31d5",
+  "modified": false,
+  "note": "Wikimedia Commons 上忠实重画官方样式的线路记号，原样入库、未改动。外观已与官方现场标识核对。"
+}

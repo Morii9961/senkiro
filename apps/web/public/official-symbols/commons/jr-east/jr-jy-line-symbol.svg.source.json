@@ -1,0 +1,22 @@
+{
+  "file": "jr-jy-line-symbol.svg",
+  "kind": "commons",
+  "operator": "JR東日本",
+  "senkiroLineIds": [
+    "sk:line:kanto:jr-east-yamanote"
+  ],
+  "commonsTitle": "File:JR JY line symbol.svg",
+  "commonsPage": "https://commons.wikimedia.org/wiki/File:JR_JY_line_symbol.svg",
+  "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/0/04/JR_JY_line_symbol.svg",
+  "author": "East Japan Railway Company",
+  "license": "Public domain",
+  "licenseUrl": null,
+  "attributionRequired": false,
+  "commonsRestrictions": null,
+  "downloadedAt": "2026-12-13T03:26Z",
+  "bytes": 863,
+  "sha256": "7749c936d7d52f50031491c36374c46a2b2fbf9afe340f057ef870c9595979a4",
+  "sha1VerifiedAgainstCommons": "5c59d1f4bc903b424541941fe5f3f393dec970fc",
+  "modified": false,
+  "note": "Wikimedia Commons 上忠实重画官方样式的线路记号，原样入库、未改动。外观已与官方现场标识核对。"
+}

@@ -1,7 +1,7 @@
 import { Link } from '@tanstack/react-router';
 import { lazy, Suspense } from 'react';
 import { useAppSearch, useMessages } from '../app/hooks.ts';
-import { type JourneyView, parseWebSearch } from '../app/search.ts';
+import { applySearchPatch, type JourneyView, parseWebSearch } from '../app/search.ts';
 import { JOURNEY_WEB } from '../i18n/journey-web.ts';
 import { SlotBoundary, useShellSlots } from '../slots/slots.tsx';
 import styles from './modules.module.css';
@@ -24,9 +24,10 @@ const TABS: readonly {
 ];
 
 /**
- * SENKIRO Journey, a full page (P3.5-W2): the passenger's own rides, footprint, ticket
- * collection and rolling-stock guide. Each section is a URL view, so links, Back and a
- * refresh land on the same section; nothing here draws the Atlas map.
+ * SENKIRO Journey (P3.5-W2): the passenger's own rides, footprint, ticket collection and
+ * rolling-stock guide. Each section is a URL view, so links, Back and a refresh land on the
+ * same section. The shell shows it in the wide column beside the map or as a full page
+ * (P3.5-W4-S1); nothing here draws the Atlas map itself.
  */
 export function JourneyModule() {
   const { lang, region, view } = useAppSearch();
@@ -43,7 +44,9 @@ export function JourneyModule() {
               <li key={tab.key}>
                 <Link
                   to="/"
-                  search={(prev) => parseWebSearch({ ...prev, view: tab.view, vehicle: undefined })}
+                  search={(prev) =>
+                    applySearchPatch(parseWebSearch(prev), { view: tab.view, vehicle: undefined })
+                  }
                   className={styles.tab}
                   data-journey-tab={tab.view ?? 'log'}
                   aria-current={current === tab.view ? 'page' : undefined}

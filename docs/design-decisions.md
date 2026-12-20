@@ -16,6 +16,31 @@
 
 ---
 
+## 2026-12-14 · P3.5-W5-S3 足迹接入半屏 / 全屏（取代 P3.5-W4-S5 足迹的过渡全屏写法）
+
+- **决定**：
+  - 足迹不再用 `position: fixed` 占满视口，也不再隐藏 Journey 页签，改由外壳窗格决定尺寸：全屏为整页（地图铺满右页，取消 `64rem` 上限），半屏在 760px 宽列里。默认仍为全屏（D5）。
+  - 只留一组页签：Journey 页签。足迹顶栏原有的分区链接只是为了代替被它盖住的页签（W4-S5 的注释原话），页签露出后去掉，以免同屏两组同名链接；页签的导航都走 `keepJourneyPane()`。
+  - 足迹按自身宽度排版（容器查询，`48rem`），宽列和手机都用窄版（面板为地图底部抽屉）；脚本里的窄 / 宽判断也改为量足迹自身的盒子。地图要等量到盒子后才创建，初始取景按实际版式留边。
+  - 全国瓦片从 zoom 3 起（`japan-national.pmtiles` 的 minzoom），窄框初始取景至少留 320px 高，抽屉打开时可能盖住南端。
+- **理由**：派单 P3.5-W5-S3 第 1–4 条；W4-S5 的样式表开头注明“W5 replaces this with W4-S1's full/half mode”。
+- **影响**：`features/atlas/journey/{FootprintAtlas.tsx,footprint.module.css}`、`shell/AppShell.module.css`（`--sk-footprint-height`、足迹整页宽度）；`data-footprint-fullscreen` 改名为 `data-footprint-screen`，新增 `data-footprint-layout`（`wide` / `narrow`）。
+- **依据**：本单实拍 16 张（足迹整页 / 半屏 × 深浅 × 1440×900 / 390×844，及足迹 → 纪念票 → 足迹），见 `docs/dispatch/reports/p35v2-layout.md`「W5-S3」一节。
+- **状态**：定稿（待总控验收）
+
+## 2026-12-12 · P3.5-W4-S1 半屏 / 全屏两种窗格（取代 P3.5-R3 条目中“Route / Journey / Profile 一律整页”的部分）
+
+- **决定**：
+  - 每个模块都有半屏与全屏两种窗格，写进 URL 参数 `pane=half|full`（只在 web 层，不进共享契约）。默认值按裁定 D5：Atlas、Route、Journey、Profile 半屏，足迹大地图全屏。经 Dock 换模块时丢弃 `pane`；Journey 页签之间沿用当前所在的窗格，进入足迹时按其默认打开全屏。这样换页签不会反复挂载、卸载主地图（WebKit 手机实测反复挂载会触发 ResizeObserver 循环报错）。
+  - 半屏：地图在后可见可操作，Route、Journey 的整根展签柱加宽到 Gemini 的 `--sk-column-wide`（1440 下 760px），Atlas、Profile 为 400px；手机上是地图上的底部抽屉。
+  - 全屏：Route、Journey、Profile 为原整页（主图卸载）；Atlas 为方案 A，地图铺满、展签柱收起（`--sk-dock-width: 0px`），柱外侧按钮可再展开，每次进入都从收起开始。
+  - 切换按钮放在抽屉头部行关闭按钮左侧，或整页页头右上角；文字写去向。
+  - 模块经由独立宿主节点在两种窗格间移动，不重挂，表单文字与选中状态保留。
+- **理由**：Morii 第二轮第 3 条要 Route、Journey 也有像 Atlas 那样的侧边版本并保留全屏按钮，Atlas 也要能切换；上一轮合并保留了整页而没有合入 Gemini 的宽列（`p3.5-ui-merge.md` B1）。Atlas 全屏的处理由 Morii 定为方案 A。
+- **影响**：`apps/web/src/app/search.ts`（`pane`、`paneOf`、`isFullPage`）；`apps/web/src/shell/{AppShell,CommandDock,ModulePage,PaneToggle}`；`i18n/messages.ts` 四条按钮文案；外壳新增 `data-pane`、`data-column`，`data-layout` 取值不变（`map` / `page`）。
+- **依据**：`git show f70c6db:apps/web/src/shell/AppShell.module.css`（宽列规则原文）；本单 E2E 与实拍，见 `docs/dispatch/reports/p35v2-layout.md`。
+- **状态**：定稿（待总控验收）
+
 ## 2026-12-07 · P3.5-R3 整页布局、手机端 Atlas 高度分配与新界面 Exhibition Timetable 收尾
 
 - **决定**：

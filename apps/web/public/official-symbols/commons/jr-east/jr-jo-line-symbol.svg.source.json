@@ -1,0 +1,22 @@
+{
+  "file": "jr-jo-line-symbol.svg",
+  "kind": "commons",
+  "operator": "JR東日本",
+  "senkiroLineIds": [
+    "sk:line:kanto:jr-east-tokaido-hinkaku"
+  ],
+  "commonsTitle": "File:JR JO line symbol.svg",
+  "commonsPage": "https://commons.wikimedia.org/wiki/File:JR_JO_line_symbol.svg",
+  "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1b/JR_JO_line_symbol.svg",
+  "author": "East Japan Railway Company",
+  "license": "Public domain",
+  "licenseUrl": null,
+  "attributionRequired": false,
+  "commonsRestrictions": null,
+  "downloadedAt": "2026-12-13T03:26Z",
+  "bytes": 1458,
+  "sha256": "de23952e45c3410eda48b826579a3c69189398f4060ec9d68f56adb5e5e70b8a",
+  "sha1VerifiedAgainstCommons": "d46cedf0c1be75fa710b6f80cf65a3decd229f84",
+  "modified": false,
+  "note": "Wikimedia Commons 上忠实重画官方样式的线路记号，原样入库、未改动。外观已与官方现场标识核对。"
+}

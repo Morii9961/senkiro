@@ -59,11 +59,17 @@
 
 ## 5. 布局
 
-- **双模式结构骨架（Phase 3.5 收敛）**：
-  - **地图模式（`[data-layout="map"]`：Atlas 与站内 Hub）**：全屏 MapLibre 线网底板 + 贴左缘全高一体化展签柱（`CommandDock` 居顶、模块面板无缝紧接其下同宽展开）+ 右侧全高贴边 `HubPanel` 3D/2D 抽屉。
-  - **整页模式（`[data-layout="page"]`：Route、Journey、Profile）**：主地图卸载；桌面端为全高贴边双栏印刷页——左侧粘性全高展签导航柱（`--sk-page-rail-width: clamp(18rem, 24vw, 22rem)`，右侧 `1px solid --sk-color-rule` 通高竖线压条，消除 Dock 下方空白）+ 右侧连续无外框零卡片纸面（`max-width: 64rem`，`--sk-color-accent` 指向主墨色以约束朱印仅用于三处，`2px solid --sk-color-rule` 页头底线与明朝 `var(--sk-font-serif)` 标题）。
+- **半屏与全屏（P3.5-W4-S1，第二轮反馈第 3 条）**：每个模块都有两种窗格，由 URL 参数 `pane=half|full` 决定，写进历史记录，前进后退可还原；通过 Dock 换模块时丢弃 `pane`，回到该模块的默认值；Journey 页签之间沿用当前所在的窗格（不因换页签而挂载或卸载地图），只有进入足迹时按其默认打开全屏。默认值（裁定 D5）：Atlas、Route、Journey、Profile 为半屏，足迹大地图（`view=footprint`）为全屏。外壳同时标 `data-pane`（`half` / `full`）与 `data-layout`（`map` / `page`）。
+  - **切换按钮**：半屏时在展签抽屉头部行的右上角、关闭按钮左侧；整页时在页头右上角。按钮文字写去向（“全屏”/“半屏”），与其他展签控件一样为 1px 墨线零圆角方框。切到抽屉后焦点回到切换按钮；切到整页后焦点落在页标题，与进入任何整页一致。
+  - **切换不重挂模块**：模块只渲染一次，经由一个独立宿主节点在抽屉与整页的插槽之间移动（`display: contents`，不添盒子），所以输入的文字、选中的地点与车站条目在切换后保留。
+  - **足迹在窗格里（P3.5-W5-S3，取代 W4-S5 的过渡全屏）**：足迹大地图不再 `position: fixed` 占满视口，而是放在 Journey 页签之下，Journey 页签与窗格切换按钮始终可见、可点，足迹不再另带一组分区链接。尺寸由外壳按窗格给出（`--sk-footprint-height`）：全屏为整页，页面取消 `64rem` 上限，地图铺满右页、高 `max(28rem, 100dvh - 15rem)`；半屏在宽列里，高 `clamp(24rem, 100dvh - 22rem, 40rem)`。足迹按自身宽度（容器查询 `footprint`，阈值 `48rem`）而非视口排版：宽时面板浮在地图左侧，窄时（宽列、手机）面板与证据浮层是地图底部的抽屉。切换窗格时地图实例与镜位不变。全国瓦片从 zoom 3 起，窄框里初始取景至少留 320px 高，抽屉可能盖住九州、冲绳一角。
+- **双模式结构骨架（Phase 3.5 收敛，P3.5-W4-S1 起按窗格取用）**：
+  - **地图模式（`[data-layout="map"]`：所有模块的半屏、Atlas 的全屏与站内 Hub）**：全屏 MapLibre 线网底板 + 贴左缘全高一体化展签柱（`CommandDock` 居顶、模块面板无缝紧接其下同宽展开）+ 右侧全高贴边 `HubPanel` 3D/2D 抽屉。半屏时 Route、Journey（含全部页签）的整根柱加宽到 Gemini 的宽列 `--sk-column-wide`（`min(47.5rem, 100vw - 22.5rem)`，1440 下 `760px`），Atlas、Profile 保持 `400px`；宽屏 Route 换乘向导打开时仍以向导规则为准。
+  - **Atlas 全屏（Morii 定为方案 A）**：地图铺满屏幕，展签柱（Dock、抽屉与枢纽快速入口）收起，`[data-column="folded"]` 时 `--sk-dock-width` 归零，所有以柱宽定位的元素贴到屏幕边。柱外侧有一枚“展开侧栏 / 收起侧栏”按钮（`[data-column-toggle]`），展开后柱叠在地图上，条目、检索文字原样保留；每次进入 Atlas 全屏都从收起开始。地图不卸载，镜位不变。
+  - **整页模式（`[data-layout="page"]`：Route、Journey、Profile 的全屏）**：主地图卸载；桌面端为全高贴边双栏印刷页——左侧粘性全高展签导航柱（`--sk-page-rail-width: clamp(18rem, 24vw, 22rem)`，右侧 `1px solid --sk-color-rule` 通高竖线压条，消除 Dock 下方空白）+ 右侧连续无外框零卡片纸面（`max-width: 64rem`，`--sk-color-accent` 指向主墨色以约束朱印仅用于三处，`2px solid --sk-color-rule` 页头底线与明朝 `var(--sk-font-serif)` 标题）。
 - **列宽与对齐线**：
-  - 地图模式窄柱（Atlas）：`400px`（`25rem`）；
+  - 地图模式窄柱（Atlas、Profile 半屏）：`400px`（`25rem`）；
+  - 地图模式宽柱（Route、Journey 半屏）：`--sk-column-wide`，1440 下 `760px`；
   - 整页模式左轨：`clamp(18rem, 24vw, 22rem)`（`288px–352px`），右页正文最大 `64rem`，单列与多列方案卡片采用 `auto-fit` 铺满表宽；
   - 宽屏叠加 Route 换乘向导（`min-width: 88rem` 且 `data-route-guide="open"`）：右侧给 Hub 留 `min(52rem, calc(100vw - 38rem))`，`[data-layout="page"]` 右侧留出等宽内边距避免遮挡；
   - 首页闭合态（Atlas 首页未开面板）：保留 `01` 标准两行发丝线起终点 Dock，下方展示无框枢纽快速入口展牌，右下保留线网就绪微字；地图版权 `ⓘ` 按钮固定于地图**右上角**（CSS 纯样式 `26×26px` 零圆角方框 + 居中衬线斜体 `i`，暗色随 `--sk-color-surface` 自适应，不使用 `invert` 滤镜）。
@@ -74,6 +80,7 @@
     - 顶部 Dock 贴顶全宽且紧凑化（`出发`/`到达` 折叠为单行两列 + 横向可滑文字导航，总高约 `160–170px`）；
     - Atlas 站条目 Bottom Sheet 限制初始高度为 `min(50dvh, calc(100dvh - var(--sk-dock-bottom) - 10rem))`，保证上方留出约 `235–260px` 可视地图与右上角 `ⓘ` 方框，同时首屏可见 F3「跳到车站操作」按钮与站名/运营商/站号开头；
     - 整页模式下 Dock 转为静态顶栏，Journey 四页签保持单行横向可滑不折行。
+    - 半屏是地图上的底部抽屉（高度沿用上条与 Route `72dvh` 的规则），切换按钮在抽屉头部行、关闭按钮左侧；Atlas 全屏收起时顶栏与抽屉一并收起，“展开侧栏”按钮在左上角，展开后移到顶栏下方。
 
 ## 6. 招牌时刻（每页最多一个）
 

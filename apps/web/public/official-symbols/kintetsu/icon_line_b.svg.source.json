@@ -1,0 +1,15 @@
+{
+  "file": "icon_line_b.svg",
+  "operator": "近畿日本鉄道（近鉄） / Kintetsu Railway",
+  "officialLineName": "京都線・橿原線",
+  "letter": "B",
+  "senkiroLineIds": ["sk:line:kansai:kintetsu-kyoto", "sk:line:kansai:kintetsu-kashihara"],
+  "fileUrl": "https://www.kintetsu.co.jp/common/rn/image/icon/icon_line_b.svg",
+  "foundOn": "https://www.kintetsu.co.jp/station/index.html?route=a",
+  "downloadedAt": "2026-12-13T02:56:25Z",
+  "serverLastModified": "Wed, 22 Jul 2026 08:46:30 GMT",
+  "bytes": 1692,
+  "sha256": "6e6d692f9f1d2804d0f4fe1576ff544112c30507475830bb5a20d96be81e13b0",
+  "modified": false,
+  "note": "官方原文件，未改动。W3-S1 清单 official-assets-manifest.json 记为近铁驿站页内 icon_line_*.svg。"
+}

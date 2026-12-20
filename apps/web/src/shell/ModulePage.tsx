@@ -3,6 +3,7 @@ import { type ReactNode, type Ref, useEffect, useId, useRef } from 'react';
 import { useAppSearch, useMessages } from '../app/hooks.ts';
 import { MODULE_CODES } from './CommandDock.tsx';
 import styles from './ModulePage.module.css';
+import { PaneToggle } from './PaneToggle.tsx';
 
 /** Set once the shell has rendered, so a page opened by the first load keeps focus where it is. */
 let shellBooted = false;
@@ -21,11 +22,12 @@ export interface ModulePageProps {
 }
 
 /**
- * Full-viewport page for Route and Journey (P3.5-W2, feedback #11): the module owns the
- * whole content area, the resident Atlas map is not mounted behind it, and the browser's
- * Back / the dock's Atlas link return to the map with its URL state. Unlike the Atlas
- * drawer this is not a dialog, so Escape never closes it; Escape belongs to the on-demand
- * views inside (endpoint map, in-station 3D).
+ * Full-viewport page: the full pane of Route, Journey and Profile (P3.5-W2 feedback #11,
+ * P3.5-W4-S1). The module owns the whole content area, the resident Atlas map is not
+ * mounted behind it, and the browser's Back / the dock's Atlas link return to the map with
+ * its URL state. Unlike the half-pane drawer this is not a dialog, so Escape never closes
+ * it; Escape belongs to the on-demand views inside (endpoint map, in-station 3D). The
+ * header's pane switch returns the module to its column beside the map.
  */
 export function ModulePage({ footer, children, ref }: ModulePageProps) {
   const search = useAppSearch();
@@ -67,6 +69,7 @@ export function ModulePage({ footer, children, ref }: ModulePageProps) {
           {copy.title}
         </h1>
         <p className={styles.description}>{copy.description}</p>
+        <PaneToggle className={styles.paneToggle} focusOnArrival={false} />
       </header>
       <div className={styles.body}>{children}</div>
       <footer className={styles.footer}>{footer}</footer>

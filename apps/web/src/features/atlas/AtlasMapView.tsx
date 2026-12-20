@@ -17,7 +17,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { REGION_PRESETS } from '../../data/regions.ts';
 import type { RegionalAtlasBundle } from '../../slots/slots.tsx';
 import styles from './atlas.module.css';
-import { type AtlasGeoJson, buildAtlasGeoJson } from './atlas-geojson.ts';
+import { type AtlasGeoJson, buildAtlasGeoJson, compactKantoComplexNames } from './atlas-geojson.ts';
 import { type AtlasIndex, lineBounds } from './atlas-index.ts';
 import { ATLAS_EXTRA_MESSAGES } from './atlas-messages.ts';
 import { type AtlasHit, type AtlasPick, resolveHits } from './atlas-pick.ts';
@@ -38,6 +38,8 @@ import {
   BASEMAP_LAYER_IDS,
   buildAtlasStyle,
 } from './atlas-style.ts';
+import { isOfficialSymbolImage, provideOfficialSymbolImage } from './official-symbol-images.ts';
+import { symbolAttributionText } from './official-symbols.ts';
 
 export type { AtlasCamera };
 
@@ -97,6 +99,118 @@ function errorText(error: unknown): string {
   return error instanceof Error ? error.message : String(error);
 }
 
+/** Keep an automatically framed station clear of the Atlas bottom sheet as its size changes. */
+function followStationSheet(
+  map: maplibregl.Map,
+  host: HTMLElement,
+  target: [number, number],
+): (() => void) | undefined {
+  const shell = host.closest<HTMLElement>('[data-pane][data-module="atlas"]');
+  if (shell === null || typeof ResizeObserver === 'undefined') {
+    return undefined;
+  }
+  const layer = shell.querySelector(':scope > main');
+  if (layer === null) {
+    return undefined;
+  }
+  const dock = shell.querySelector(':scope > section[data-layout="map"]');
+  let sheet: Element | null = null;
+  let frame: number | undefined;
+  let pending = false;
+  let userMoved = false;
+
+  const frameStation = (initial: boolean) => {
+    const canvas = host.getBoundingClientRect();
+    const panel = sheet?.getBoundingClientRect();
+    const bottom = panel?.top ?? canvas.bottom;
+    const top = Math.max(canvas.top, dock?.getBoundingClientRect().bottom ?? 0);
+    // The mobile sheet spans the map. A desktop side panel keeps the existing camera behavior.
+    const hasSheet =
+      shell.dataset.module === 'atlas' &&
+      panel !== undefined &&
+      panel.left <= canvas.left + 1 &&
+      panel.right >= canvas.right - 1 &&
+      bottom < canvas.bottom &&
+      bottom > top;
+    const zoom = map.getZoom();
+    const inMap = zoom >= 13 && map.getBounds().contains(target);
+    if (!hasSheet) {
+      if (initial && !inMap) {
+        map.easeTo({ center: target, zoom: Math.max(zoom, 13), duration: 800 });
+      }
+      return;
+    }
+    const point = map.project(target);
+    const margin = Math.min(40, (bottom - top) / 3);
+    const y = canvas.top + point.y;
+    if (!inMap || y < top + margin || y > bottom - margin) {
+      map.easeTo({
+        center: target,
+        zoom: Math.max(zoom, 13),
+        duration: 800,
+        // Unlike camera padding, the offset belongs only to this animation.
+        offset: [0, (top + bottom - canvas.top - canvas.bottom) / 2],
+      });
+    }
+  };
+  const checkWhenStill = () => {
+    if (pending && !userMoved && frame === undefined) {
+      frame = requestAnimationFrame(() => {
+        frame = undefined;
+        if (!userMoved && !map.isMoving()) {
+          pending = false;
+          frameStation(false);
+        }
+      });
+    }
+  };
+  const schedule = () => {
+    pending = true;
+    checkWhenStill();
+  };
+  const stopFollowing = (event: maplibregl.MapEventType['movestart']) => {
+    if (event.originalEvent !== undefined) {
+      userMoved = true;
+    }
+  };
+  const sizes = new ResizeObserver(schedule);
+  const readSheet = () => {
+    const current = layer.querySelector(':scope > [role="dialog"][data-side="left"]');
+    if (current !== sheet) {
+      if (sheet !== null) {
+        sizes.unobserve(sheet);
+      }
+      sheet = current;
+      if (sheet !== null) {
+        sizes.observe(sheet);
+      }
+    }
+  };
+  readSheet();
+  frameStation(true);
+  if (dock !== null) {
+    sizes.observe(dock);
+  }
+  const drawers = new MutationObserver(() => {
+    readSheet();
+    schedule();
+  });
+  drawers.observe(layer, { childList: true });
+  map.on('movestart', stopFollowing);
+  map.on('moveend', checkWhenStill);
+  map.on('resize', schedule);
+  return () => {
+    map.off('movestart', stopFollowing);
+    map.off('moveend', checkWhenStill);
+    map.off('resize', schedule);
+    drawers.disconnect();
+    sizes.disconnect();
+    if (frame !== undefined) {
+      cancelAnimationFrame(frame);
+    }
+  };
+}
+
 export default function AtlasMapView({
   bundle,
   index,
@@ -146,6 +260,7 @@ export default function AtlasMapView({
     () =>
       (bundle?.trackGraph.sources ?? [])
         .map((record) => record.attributionText)
+        .concat(symbolAttributionText())
         .filter((text) => text.trim() !== '')
         .join(' | '),
     [bundle],
@@ -162,6 +277,12 @@ export default function AtlasMapView({
     [source.kind, region],
   );
 
+  const kantoNames = useMemo(
+    () =>
+      region === 'kanto' && index !== null ? compactKantoComplexNames(index, lang) : undefined,
+    [region, index, lang],
+  );
+
   const style = useMemo(
     () =>
       buildAtlasStyle({
@@ -176,8 +297,20 @@ export default function AtlasMapView({
         },
         attribution,
         basemap,
+        ...(kantoNames === undefined ? {} : { kantoNames }),
       }),
-    [theme, lang, source, hiddenOperatorIds, lineId, stationId, complexId, attribution, basemap],
+    [
+      theme,
+      lang,
+      source,
+      hiddenOperatorIds,
+      lineId,
+      stationId,
+      complexId,
+      attribution,
+      basemap,
+      kantoNames,
+    ],
   );
   const latestStyle = useRef(style);
   latestStyle.current = style;
@@ -261,6 +394,13 @@ export default function AtlasMapView({
       callbacks.current.onStatus('ready');
     });
     map.on('styledata', collapseAttribution);
+    // Official line symbols (P3.5-W4-S2): registered on demand, so every style the map
+    // switches to (theme, language) gets them again.
+    map.on('styleimagemissing', (event) => {
+      if (isOfficialSymbolImage(event.id)) {
+        provideOfficialSymbolImage(map, event.id, () => mapRef.current === map);
+      }
+    });
     // A listener also stops MapLibre from logging the error to the console itself.
     map.on('error', (event) => {
       const sourceId = (event as { sourceId?: string }).sourceId;
@@ -386,7 +526,7 @@ export default function AtlasMapView({
   useEffect(() => {
     const map = mapRef.current;
     if (map === null || index === null) {
-      return;
+      return undefined;
     }
     if (skipInitialSelectionRef.current) {
       skipInitialSelectionRef.current = false;
@@ -396,7 +536,7 @@ export default function AtlasMapView({
         ...(complexId === undefined ? {} : { complexId }),
       });
       if (sameAtlasSelection(initialCameraRef.current?.selection, currentSelection)) {
-        return;
+        return undefined;
       }
     }
     const target =
@@ -406,12 +546,19 @@ export default function AtlasMapView({
           : (index.complexes.get(complexId)?.coordinates ?? null)
         : (index.stations.get(stationId)?.coordinates ?? null);
     if (target !== null) {
+      const host = container.current;
+      if (stationId !== undefined && host !== null) {
+        const stopFollowing = followStationSheet(map, host, target);
+        if (stopFollowing !== undefined) {
+          return stopFollowing;
+        }
+      }
       const bounds = map.getBounds();
       const inView = bounds.contains(target) && map.getZoom() >= 13;
       if (!inView) {
         map.easeTo({ center: target, zoom: Math.max(map.getZoom(), 13), duration: 800 });
       }
-      return;
+      return undefined;
     }
     if (lineId !== undefined) {
       const bounds = lineBounds(index, lineId);
@@ -425,6 +572,7 @@ export default function AtlasMapView({
         );
       }
     }
+    return undefined;
   }, [index, stationId, complexId, lineId]);
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {

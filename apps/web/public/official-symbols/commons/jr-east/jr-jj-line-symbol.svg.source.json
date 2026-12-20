@@ -1,0 +1,22 @@
+{
+  "file": "jr-jj-line-symbol.svg",
+  "kind": "commons",
+  "operator": "JR東日本",
+  "senkiroLineIds": [
+    "sk:line:kanto:jr-east-joban"
+  ],
+  "commonsTitle": "File:JR JJ line symbol.svg",
+  "commonsPage": "https://commons.wikimedia.org/wiki/File:JR_JJ_line_symbol.svg",
+  "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7c/JR_JJ_line_symbol.svg",
+  "author": "East Japan Railway Company",
+  "license": "Public domain",
+  "licenseUrl": null,
+  "attributionRequired": false,
+  "commonsRestrictions": null,
+  "downloadedAt": "2026-12-13T03:26Z",
+  "bytes": 878,
+  "sha256": "4bb5c5571952b2b14901296d4a417ea30e6ec214fb178ff66a67e9042c5771c7",
+  "sha1VerifiedAgainstCommons": "af0bb1a8ce6fdff59a89421fa09fc7201bbf102b",
+  "modified": false,
+  "note": "Wikimedia Commons 上忠实重画官方样式的线路记号，原样入库、未改动。外观已与官方现场标识核对。"
+}

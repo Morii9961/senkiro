@@ -10,10 +10,13 @@
  * Honesty checks (spec §6): no clock time on a frequency plan, transfer allowances say
  * «estimate», an unknown total shows no amount. Every test fails on any console error.
  */
-import { expect, type Locator, type Page, test } from '@playwright/test';
+import { expect, type Locator, type Page } from '@playwright/test';
 import { ROUTE_COPY, surchargeLabel } from '../../src/features/route/route-messages.ts';
 import { AREAS, DEMO_ROUTE_SCENARIO, IDS, STATIONS } from '../fixtures/route-scenario.ts';
 import { collectPageErrors } from './console-errors.ts';
+import { testForSpecFile } from './windows-spec-isolation.ts';
+
+const test = testForSpecFile(import.meta.url);
 
 type Lang = 'zh-CN' | 'ja' | 'en';
 

@@ -3,7 +3,7 @@ import { resolve } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import {
   phaseFiles, labScores, statusFile, protocolFile, planFile, coordHandoff, labs, phases,
-  validationPoints, matrixSlices, readOnly, sectionRefs,
+  validationPoints, matrixSlices, readOnly, sectionRefs, roundTwoMerges, roundTwoChecks,
 } from './atlas-sources.mjs';
 
 const directory = import.meta.dirname;
@@ -21,7 +21,11 @@ function requireFact(value, message) {
   return value;
 }
 
-const sha = (ref) => git('rev-parse', '--verify', ref + '^{commit}');
+const revisions = new Map();
+function sha(ref) {
+  if (!revisions.has(ref)) revisions.set(ref, git('rev-parse', '--verify', ref + '^{commit}'));
+  return revisions.get(ref);
+}
 const snapshot = sha(git('log', '-1', '--topo-order', '--format=%H', 'HEAD', '--',
   'docs/dispatch/phase-2/ops-workflow-atlas-brief.md', ...Object.values(phaseFiles), statusFile));
 const docs = new Map();
@@ -38,7 +42,17 @@ function commit(line) {
   const [hash, parents, date, author, subject] = line.split('\x1f');
   return { hash, parents: parents ? parents.split(' ') : [], date, author, subject };
 }
-const show = (ref) => commit(git('show', '-s', '--format=' + hashFormat, ref));
+// Resolve repeated abbreviated merge references against a single snapshot.
+const known = new Map();
+for (const line of git('log', '--format=' + hashFormat, snapshot).split('\n')) {
+  const entry = commit(line);
+  known.set(entry.hash, entry);
+  const prefix = entry.hash.slice(0, 7);
+  if (!revisions.has(prefix)) revisions.set(prefix, entry.hash);
+  else if (revisions.get(prefix) !== entry.hash) revisions.set(prefix, null);
+}
+for (const [key, value] of revisions) if (!value) revisions.delete(key);
+const show = (ref) => known.get(ref) ?? known.get(revisions.get(ref)) ?? commit(git('show', '-s', '--format=' + hashFormat, ref));
 
 function linesOf(text) {
   return text.split('\n');
@@ -258,9 +272,70 @@ function phaseUnit(phase, entry, isClosed) {
   };
 }
 
+const r2 = status.phase_3_5_round_2;
+const r2Dir = 'docs/dispatch/phase-3.5/round-2/';
+const r2Rows = [...r2.units, ...r2.sessions.filter((row) => row.brief)];
+function roundTwoUnits() {
+  const range = 'a489c20..' + snapshot;
+  const coord = phaseUnit('3.5', ['R2-Coord', '第二轮调度与验收', ['Claude', 'Codex', 'Gemini'], 'coord', [], {
+    state: 'coord-running', branch: 'integration/phase-3.5', worktree: 'E:/SENKIRO/worktrees/integration-phase-3.5',
+    extras: ['README.md', 'COORD-HANDOFF.md', 'remaining-work.md', 'remaining-prompts.md'].map((file) => [r2Dir + file, file]),
+  }]);
+  coord.phase = 'P3.5-R2';
+  coord.base = sha('a489c20');
+  coord.wave = '主控';
+  coord.commits = history(['--first-parent', '--no-merges', range]);
+  coord.starts = coord.commits[0].hash;
+  coord.shortstat = coord.commits.reduce((sum, c) => addStat(sum, c.shortstat), zero);
+  const lanes = new Map();
+  const rows = r2Rows.map((row) => {
+    const role = row.id.replace('P3.5-', '');
+    const entries = roundTwoMerges[role] ?? [];
+    const done = row.window_state === 'merged';
+    requireFact(done === Boolean(entries.length), 'Missing or premature R2 merge ' + role);
+    const wave = role.startsWith('W') ? role.slice(0, 2) : 'W6';
+    const index = (lanes.get(wave) ?? 0) + 1;
+    lanes.set(wave, index);
+    const lane = 'parallel-' + index;
+    const brief = row.brief.split('#')[0];
+    const slug = row.worktree?.split('/').at(-1) ?? brief.split('/').at(-1).slice(0, -3);
+    const extras = wave === 'W6' && done
+      ? [[brief, '批复与集成验收'], [row.report, '交接报告']]
+      : [[brief, '派单书'], done ? ['docs/dispatch/reports/' + slug + '.md', '交接报告'] : [r2Dir + 'remaining-prompts.md', '启动词']];
+    const crew = done ? row.executor.split(' → ').map((name) => name.split(' ')[0]) : [];
+    const nextCrew = !done && row.executor ? row.executor.split(' ')[0] : null;
+    const unit = phaseUnit('3.5', [role, row.title, crew, lane, entries, {
+      state: row.window_state, nextCrew, extras, branch: row.branch ?? 'feat/' + slug,
+      worktree: row.worktree ?? 'E:/Workteree/SENKIRO/' + slug,
+    }]);
+    if (row.head) requireFact(unit.merges.at(-1).parents[1].startsWith(row.head), 'Stale R2 head ' + role);
+    unit.phase = coord.phase;
+    unit.wave = wave;
+    unit.dispatch = { role, executor: row.executor, summary: row.last_handback, next: row.next_step };
+    unit.decisions.unshift({ text: row.last_handback, path: statusFile });
+    unit.links.push({ path: r2Dir + 'README.md', label: '第二轮调度与批复' });
+    unit.owned = ['范围见派单与追加批复，合入内容见下方提交记录'];
+    if (wave === 'W6' && done && row.report) unit.milestones = milestoneEvidence(null, row.report, unit.commits);
+    if (!done) {
+      const section = requireFact(document(brief).split(/^## /m).find((s) => s.startsWith(role + ' ')), role);
+      unit.links[0].path = row.brief;
+      unit.owned = [requireFact(section.match(/\*\*ownedPaths\*\*\s*(.+)/)?.[1], role + ' ownedPaths')];
+      unit.decisions.push({ text: row.next_step, path: row.brief });
+      unit.milestones = [...section.matchAll(/^\d+\. \*\*(M\d)\*\*\s*(.+)/gm)].map(([, id, label]) =>
+        ({ id, label, path: row.brief, hashes: [], recorded: false }));
+    }
+    return unit;
+  });
+  const refs = rows.flatMap((unit) => unit.merges.map((merge) => merge.hash)).sort();
+  const actual = git('log', '--first-parent', '--merges', '--format=%H', range).split('\n').sort();
+  requireFact(refs.join() === actual.join(), 'R2 first-parent merges do not match the dispatches');
+  return [coord, ...rows];
+}
+
 const units = [
   ...labs.map(labUnit),
   ...phases.flatMap(({ phase, units, gate }) => units.map((entry) => phaseUnit(phase, entry, Boolean(gate)))),
+  ...roundTwoUnits(),
 ];
 const byId = new Map(units.map((entry) => [entry.id, entry]));
 
@@ -289,6 +364,17 @@ function runMetrics() {
     points.set(hash, metrics);
     unit.evidence.unshift({ path, text });
   }
+  for (const [ref, file, count, passed, skipped] of roundTwoChecks) {
+    const path = r2Dir + file;
+    const hash = sha(ref);
+    const unit = requireFact(units.find((u) => u.merges.some((m) => m.hash === hash)), ref);
+    const source = document(path).replaceAll(',', '');
+    requireFact(source.includes(count + ' 项') && new RegExp(passed + ' (过|通过).{0,10}' + skipped + '.{0,16}跳过').test(source), 'Missing R2 verification ' + ref);
+    const text = '集成复验 · 单测 ' + count + ' 通过，四配置 ' + passed + ' 通过，' + skipped + ' 项按需截图跳过';
+    points.set(hash, { hash, unit: count, biome: null, packages: workspacePaths(hash).length,
+      e2e: [passed, passed + skipped], skipped, text, path, kind: '第二轮集成复验' });
+    unit.evidence.unshift({ path, text });
+  }
   return points;
 }
 
@@ -307,6 +393,9 @@ const timeline = [{
   date: show(byId.get('P0-Coord').base).date, workspaces: [], validation: null,
 }];
 requireFact(workspacePaths(timeline[0].hash).length === 0, 'Baseline has workspace packages');
+// Only changes to workspace manifests can alter the R2 package inventory.
+const manifestChanges = new Set(git('log', '--first-parent', '--format=%H', 'a489c20..' + snapshot,
+  '--', 'apps/*/package.json', 'packages/*/package.json').split('\n'));
 for (const hash of chronological) {
   for (const unit of units) {
     const merge = unit.merges.find((entry) => entry.hash === hash);
@@ -314,7 +403,9 @@ for (const hash of chronological) {
     if (!merge && !dispatch) continue;
     timeline.push({
       hash, label: merge?.label ?? dispatch.subject, phase: unit.phase, unitId: unit.id,
-      date: (merge ?? dispatch).date, workspaces: workspacePaths(hash).map((entry) => entry.split('/')[1]),
+      date: (merge ?? dispatch).date,
+      workspaces: dispatch && unit.phase === 'P3.5-R2' && !manifestChanges.has(hash)
+        ? timeline.at(-1).workspaces : workspacePaths(hash).map((entry) => entry.split('/')[1]),
       validation: points.get(hash) ?? null,
     });
   }
@@ -363,7 +454,9 @@ const kpis = {
 };
 const data = {
   snapshot: { hash: snapshot, date: show(snapshot).date, at: status.snapshot_at, summary: status.summary, path: statusFile },
-  phases: phases.map(({ phase, title, gate }) => ({ id: 'P' + phase, title, gate: gate ? sha(gate) : null })),
+  phases: [...phases.map(({ phase, title, gate }) => ({ id: 'P' + phase, title, gate: gate ? sha(gate) : null })),
+    { id: 'P3.5-R2', title: '第二轮 · 集成线', gate: null }],
+  environment: r2.sessions.find((row) => row.id === 'Blender 安装').last_handback,
   units, packages, timeline, matrix, forward, rules, kpis,
 };
 
@@ -377,7 +470,7 @@ function validate(value, hashes = new Set(), paths = new Set()) {
   return { hashes, paths };
 }
 
-const expectedUnits = labs.length + phases.reduce((sum, { units }) => sum + units.length, 0);
+const expectedUnits = labs.length + phases.reduce((sum, { units }) => sum + units.length, 0) + r2Rows.length + 1;
 requireFact(units.length === expectedUnits && byId.size === units.length, 'Expected ' + expectedUnits + ' unique dispatch units');
 requireFact(roadmap.length === 3 && rules.length === 5, 'Roadmap or protocol is incomplete');
 requireFact(matrix.every((slice) => slice.rows.every((row) => Object.values(row.cells).includes('write'))), 'Missing matrix ownership');
@@ -399,7 +492,7 @@ for (const point of timeline) {
   requireFact(record.unit >= tests && record.packages === workspaces, 'Invalid test or workspace count at ' + point.hash);
   tests = record.unit;
   if (!record.e2e) continue;
-  requireFact(record.e2e[0] === record.e2e[1] && record.e2e[0] >= e2e, 'Invalid E2E count at ' + point.hash);
+  requireFact(record.e2e[0] + (record.skipped ?? 0) === record.e2e[1] && record.e2e[0] >= e2e, 'Invalid E2E count at ' + point.hash);
   e2e = record.e2e[0];
 }
 requireFact(workspaces === packages.length, 'Snapshot package inventory disagrees with replay');

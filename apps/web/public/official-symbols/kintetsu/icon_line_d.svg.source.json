@@ -1,0 +1,15 @@
+{
+  "file": "icon_line_d.svg",
+  "operator": "近畿日本鉄道（近鉄） / Kintetsu Railway",
+  "officialLineName": "大阪線",
+  "letter": "D",
+  "senkiroLineIds": ["sk:line:kansai:kintetsu-osaka"],
+  "fileUrl": "https://www.kintetsu.co.jp/common/rn/image/icon/icon_line_d.svg",
+  "foundOn": "https://www.kintetsu.co.jp/station/index.html?route=a",
+  "downloadedAt": "2026-12-13T02:56:25Z",
+  "serverLastModified": "Wed, 22 Jul 2026 08:46:30 GMT",
+  "bytes": 1490,
+  "sha256": "73554d179cb585efea90838447f9e922729a40dce952bf2016f79081f2e4d03b",
+  "modified": false,
+  "note": "官方原文件，未改动。W3-S1 清单 official-assets-manifest.json 记为近铁驿站页内 icon_line_*.svg。"
+}

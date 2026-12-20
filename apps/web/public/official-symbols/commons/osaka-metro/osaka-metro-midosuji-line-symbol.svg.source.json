@@ -1,0 +1,22 @@
+{
+  "file": "osaka-metro-midosuji-line-symbol.svg",
+  "kind": "commons",
+  "operator": "Osaka Metro",
+  "senkiroLineIds": [
+    "sk:line:kansai:osaka-metro-midosuji"
+  ],
+  "commonsTitle": "File:Osaka Metro Midosuji line symbol.svg",
+  "commonsPage": "https://commons.wikimedia.org/wiki/File:Osaka_Metro_Midosuji_line_symbol.svg",
+  "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/6/67/Osaka_Metro_Midosuji_line_symbol.svg",
+  "author": "TilmannR",
+  "license": "Public domain",
+  "licenseUrl": null,
+  "attributionRequired": false,
+  "commonsRestrictions": null,
+  "downloadedAt": "2026-12-13T03:36Z",
+  "bytes": 268,
+  "sha256": "002deaed25586519fd2aa007ba19c882936a499bcb38a63a9b48058da2f849ff",
+  "sha1VerifiedAgainstCommons": "40d0b92893777257b1d8cbc559b27e9bfb0fd872",
+  "modified": false,
+  "note": "Wikimedia Commons 上忠实重画官方样式的线路记号，原样入库、未改动。外观已与官方现场标识核对。"
+}

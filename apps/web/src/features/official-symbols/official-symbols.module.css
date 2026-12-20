@@ -1,0 +1,16 @@
+/* P3.5-W5-S1: line-symbol credits in the Atlas data status. */
+.credits {
+  font-size: var(--sk-text-xs);
+}
+
+.credits a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--sk-color-hairline-strong);
+  text-underline-offset: 2px;
+  overflow-wrap: anywhere;
+}
+
+.credits a:hover {
+  text-decoration-color: currentColor;
+}
