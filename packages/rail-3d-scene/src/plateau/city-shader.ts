@@ -298,13 +298,17 @@ export function evaluatePlateauCityShaderStateFromSolar(
           ? 1.35
           : 1.0;
 
+  const windowEmissive = lookbook.windowEmissive < 0.001 ? 0 : lookbook.windowEmissive;
+  const lampGroundGain =
+    compatMode || lookbook.lampGroundGain < 0.001 ? 0 : lookbook.lampGroundGain;
+
   return {
     presetHint: lookbook.presetHint,
     sunAltitudeDeg: solar.altitudeDeg,
-    windowEmissive: lookbook.windowEmissive,
+    windowEmissive,
     windowBloomBoost,
     bloomThreshold: lookbook.bloomThreshold,
-    lampGroundGain: compatMode ? 0 : lookbook.lampGroundGain,
+    lampGroundGain,
     skyTopColor: new THREE.Color(lookbook.skyTopColorHex),
     skyHorizonColor: new THREE.Color(lookbook.skyHorizonColorHex),
     qualityTier,
