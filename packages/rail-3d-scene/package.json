@@ -14,6 +14,10 @@
     "./worker": {
       "types": "./src/worker/decode.worker.ts",
       "default": "./src/worker/decode.worker.ts"
+    },
+    "./postfx": {
+      "types": "./src/postfx/index.ts",
+      "default": "./src/postfx/index.ts"
     }
   },
   "scripts": {
@@ -26,6 +30,8 @@
     "@senkiro/data-tokyo-3d": "workspace:*",
     "@senkiro/rail-3d-assets": "workspace:*",
     "@senkiro/rail-3d-core": "workspace:*",
+    "n8ao": "^2.1.2",
+    "postprocessing": "^6.39.6",
     "three": "0.187.0"
   },
   "devDependencies": {
