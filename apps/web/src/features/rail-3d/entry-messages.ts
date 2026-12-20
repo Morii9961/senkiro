@@ -24,6 +24,13 @@ export interface Rail3dEntryMessages {
     readonly streetExitAction: string;
     readonly streetExitStepFreeBlocked: string;
   };
+  readonly sandboxEntry: {
+    readonly eyebrow: string;
+    readonly title: string;
+    readonly subtitle: string;
+    readonly action: string;
+    readonly compactAction: string;
+  };
 }
 
 export const RAIL_3D_ENTRY_MESSAGES: Readonly<Record<Locale, Rail3dEntryMessages>> = {
@@ -51,6 +58,13 @@ export const RAIL_3D_ENTRY_MESSAGES: Readonly<Record<Locale, Rail3dEntryMessages
       streetExitAction: '从 {exit} 返回街面视景',
       streetExitStepFreeBlocked: '※ {exit} 无障碍状态未核实，无台阶模式不建议直出。',
     },
+    sandboxEntry: {
+      eyebrow: '3D 活铁道沙盘',
+      title: '东京都心 7 区 3D 沙盘',
+      subtitle: 'PLATEAU 2025 · 8 枢纽飞跃 · 连续日照 · 足迹夜景',
+      action: '进入东京 3D 沙盘',
+      compactAction: '东京 3D 沙盘',
+    },
   },
   ja: {
     card: {
@@ -77,6 +91,13 @@ export const RAIL_3D_ENTRY_MESSAGES: Readonly<Record<Locale, Rail3dEntryMessages
       streetExitStepFreeBlocked:
         '※ {exit} は段差なし経路が未確認のため無段差モードでは非推奨です。',
     },
+    sandboxEntry: {
+      eyebrow: '3D サンドボックス',
+      title: '東京都心 7 区 3D 鉄道空間',
+      subtitle: 'PLATEAU 2025 · 8 拠点飛行 · 連続日照 · 足跡夜景',
+      action: '東京 3D 沙盤を開く',
+      compactAction: '東京 3D 空間',
+    },
   },
   en: {
     card: {
@@ -102,6 +123,13 @@ export const RAIL_3D_ENTRY_MESSAGES: Readonly<Record<Locale, Rail3dEntryMessages
       streetExitAction: 'Return to street view via {exit}',
       streetExitStepFreeBlocked:
         '※ Step-free status for {exit} is unverified; avoid direct exit in step-free mode.',
+    },
+    sandboxEntry: {
+      eyebrow: '3D Sandbox',
+      title: 'Tokyo Core 7-Ward 3D Sandbox',
+      subtitle: 'PLATEAU 2025 · 8-hub fly-to · 24h solar · Footprint glow',
+      action: 'Open Tokyo 3D Sandbox',
+      compactAction: 'Tokyo 3D Sandbox',
     },
   },
 };

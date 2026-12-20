@@ -1,5 +1,12 @@
 import type { RailSceneCamera } from '@senkiro/contracts';
 import {
+  computeStationLiveBoard,
+  createMultiTrainSchedule,
+  createTokyoV2SandboxServices,
+  SHINJUKU_TRACK_14_PLATFORM,
+  type StationLiveBoardSnapshot,
+} from '@senkiro/rail-3d-core/v2';
+import {
   createRailSceneEngine,
   LIGHTING_PRESETS,
   type LightingPresetId,
@@ -8,13 +15,21 @@ import {
   type RailSceneEngineController,
   type SideWindowSide,
 } from '@senkiro/rail-3d-scene';
+import {
+  formatSolarMinutesJst,
+  solarMinutesJstToIso,
+  V2_PRESET_SOLAR_MINUTES_JST,
+} from '@senkiro/rail-3d-scene/v2-engine';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { Rail3dSlotProps } from '../../slots/slots.tsx';
 import {
   getCorridorById,
+  isTokyoSandboxCorridor,
+  SHIN_OKUBO_SHINJUKU_CORRIDOR_ID,
   SHIN_OKUBO_SHINJUKU_SCENE_VERSION,
   SHINJUKU_1F_LEVEL_ID,
   SHINJUKU_PLATFORM_13_14_ID,
+  TOKYO_CORE_SANDBOX_SCENE_VERSION,
 } from './coverage.ts';
 import { Rail3dAttributionDrawer } from './Rail3dAttributionDrawer.tsx';
 import { Rail3dFallbackPanel } from './Rail3dFallbackPanel.tsx';
@@ -34,6 +49,9 @@ import {
   type Rail3dWindowQaHook,
 } from './runtime/corridor-runtime.ts';
 import { RAIL_3D_HUD_MESSAGES, type Rail3dFallbackKind } from './runtime/hud-messages.ts';
+import { loadTokyoV2CorridorsAsync } from './runtime/v2-sandbox-runtime.ts';
+import { StationLiveBoardCard } from './StationLiveBoardCard.tsx';
+import { TokyoV2SandboxViewport, type V2CockpitView } from './TokyoV2SandboxViewport.tsx';
 
 const CAMERA_ORDER: readonly RailSceneCamera[] = ['forward', 'side_window', 'platform_side'];
 const CHECKPOINT_ORDER: readonly CorridorCheckpointId[] = ['K0', 'K1', 'K2', 'K3', 'K4'];
@@ -52,14 +70,92 @@ function prefersReducedMotion(): boolean {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
+type CockpitActiveView = 'corridor' | V2CockpitView;
+
 /**
- * Full-bleed lazy-loaded 3D rail corridor viewport for Shin-Okubo JY16 → Shinjuku JY17 Track 14.
+ * Unified Dual-Mode 3D Cockpit Host (`P3.5-3D-V2-W3-S1`).
  *
- * Mounts `@senkiro/rail-3d-scene` (real W2-S1 rail + W2-S2 Tokyo city + lazy W1-S3/W1-S4 GLBs),
- * renders the zero-radius Exhibition Timetable HUD, enforces D3D-1 honesty and fault isolation,
- * and exposes the controlled `window.__SENKIRO_RAIL_3D_QA__` regression hook for W3-S2.
+ * - Mode ① (`sandbox`): Tokyo Core 7-ward PLATEAU 2025 + GSI DEM + Multi-Train + 8-Hub Fly-To +
+ *   Continuous 24h Solar + Local SQLite Footprint Night Glow (`createTokyoV2SceneEngine`).
+ * - Mode ② (`corridor` / `diorama_shinjuku` / `diorama_shibuya`): preserves 100% of the v1
+ *   Shin-Okubo JY16 → Shinjuku JY17 Track 14 corridor runtime, bidirectional StationExplorer
+ *   bridge, and exact Atlas return snapshot, while adding continuous 24h solar, live
+ *   `StationLiveBoardSnapshot` placard, and unlocked free 360° diorama orbit/head-turn.
  */
-export function Rail3dViewport({
+export function Rail3dViewport(props: Rail3dSlotProps) {
+  const isInitialSandbox = isTokyoSandboxCorridor(props.corridor);
+  const [activeView, setActiveView] = useState<CockpitActiveView>(
+    isInitialSandbox ? 'sandbox' : 'corridor',
+  );
+
+  // Sync when the URL corridor prop switches externally
+  const prevCorridorRef = useRef(props.corridor);
+  useEffect(() => {
+    if (props.corridor !== prevCorridorRef.current) {
+      prevCorridorRef.current = props.corridor;
+      setActiveView(isTokyoSandboxCorridor(props.corridor) ? 'sandbox' : 'corridor');
+    }
+  }, [props.corridor]);
+
+  // Enforce version check for direct sandbox deep links before mounting V2 engine
+  if (
+    isInitialSandbox &&
+    props.sceneVersion !== undefined &&
+    props.sceneVersion !== '' &&
+    props.sceneVersion !== TOKYO_CORE_SANDBOX_SCENE_VERSION
+  ) {
+    return (
+      <div
+        className={styles.viewport}
+        data-rail-3d-viewport={props.corridor}
+        data-theme={props.theme}
+      >
+        <Rail3dFallbackPanel
+          kind="version_incompatible"
+          detail={`${props.sceneVersion} != ${TOKYO_CORE_SANDBOX_SCENE_VERSION}`}
+          lang={props.lang}
+          onReturnAtlas={props.onExitToAtlas}
+          onOpenShinjuku={props.onOpenShinjukuFallback}
+        />
+      </div>
+    );
+  }
+
+  if (activeView !== 'corridor') {
+    return (
+      <TokyoV2SandboxViewport
+        view={activeView}
+        lang={props.lang}
+        theme={props.theme}
+        onSwitchToCorridor={() => setActiveView('corridor')}
+        onSwitchV2View={(next) => setActiveView(next)}
+        onExitToAtlas={props.onExitToAtlas}
+        onEnterShinjukuStation={props.onEnterShinjukuStation}
+        onOpenShinjukuFallback={props.onOpenShinjukuFallback}
+      />
+    );
+  }
+
+  const nextCorridor = isInitialSandbox ? SHIN_OKUBO_SHINJUKU_CORRIDOR_ID : props.corridor;
+  const nextSceneVersion = isInitialSandbox
+    ? SHIN_OKUBO_SHINJUKU_SCENE_VERSION
+    : props.sceneVersion;
+
+  return (
+    <CorridorRail3dViewport
+      {...props}
+      corridor={nextCorridor}
+      {...(nextSceneVersion === undefined ? {} : { sceneVersion: nextSceneVersion })}
+      onSwitchV2View={(next) => setActiveView(next)}
+    />
+  );
+}
+
+interface CorridorRail3dViewportProps extends Rail3dSlotProps {
+  readonly onSwitchV2View: (next: V2CockpitView) => void;
+}
+
+function CorridorRail3dViewport({
   corridor,
   sceneVersion,
   camera,
@@ -69,8 +165,10 @@ export function Rail3dViewport({
   onExitToAtlas,
   onEnterShinjukuStation,
   onOpenShinjukuFallback,
-}: Rail3dSlotProps) {
+  onSwitchV2View,
+}: CorridorRail3dViewportProps) {
   const copy = RAIL_3D_HUD_MESSAGES[lang];
+  const v2Copy = copy.v2;
   const spec = getCorridorById(corridor);
   const injectedFault = useRail3dStore((state) => state.injectedFault);
   const savedPlayback = useRail3dStore((state) => state.savedPlayback);
@@ -93,6 +191,10 @@ export function Rail3dViewport({
   const [cameraPreset, setCameraPreset] = useState<RailSceneCamera>(initialCamera);
   const [sideWindowSide, setSideWindowSide] = useState<SideWindowSide>(initialSide);
   const [lightingPreset, setLightingPreset] = useState<LightingPresetId>(initialLighting);
+  const [solarMinutesJst, setSolarMinutesJst] = useState<number>(
+    V2_PRESET_SOLAR_MINUTES_JST[initialLighting],
+  );
+  const [liveBoard, setLiveBoard] = useState<StationLiveBoardSnapshot | null>(null);
   const [qualityTier, setQualityTier] = useState<QualityTier>(initialQuality);
   const [scriptTimeMs, setScriptTimeMs] = useState<number>(initialScriptTimeMs);
   const [paused, setPaused] = useState<boolean>(initialPaused);
@@ -445,6 +547,45 @@ export function Rail3dViewport({
     return () => window.removeEventListener('keydown', onKeyDown, true);
   }, [attributionOpen]);
 
+  // Lazily drive the Shinjuku Track 14 StationLiveBoardSnapshot placard (read-only, offline-safe).
+  useEffect(() => {
+    if (activeFallback !== null) {
+      return undefined;
+    }
+    let cancelled = false;
+    let timer: ReturnType<typeof setInterval> | null = null;
+
+    void loadTokyoV2CorridorsAsync()
+      .then((corridors) => {
+        if (cancelled) {
+          return;
+        }
+        const schedule = createMultiTrainSchedule(createTokyoV2SandboxServices(corridors));
+        const yamanoteInner = schedule.service(SHINJUKU_TRACK_14_PLATFORM.serviceId);
+        const startPerf = performance.now();
+        const baseSimS = V2_PRESET_SOLAR_MINUTES_JST.noon * 60;
+        const refresh = () => {
+          if (cancelled) {
+            return;
+          }
+          const simS = baseSimS + (performance.now() - startPerf) / 1000;
+          setLiveBoard(computeStationLiveBoard(yamanoteInner, SHINJUKU_TRACK_14_PLATFORM, simS));
+        };
+        refresh();
+        timer = setInterval(refresh, 1000);
+      })
+      .catch(() => {
+        // Offline or atlas-kanto chunk unavailable: omit board quietly without raising errors
+      });
+
+    return () => {
+      cancelled = true;
+      if (timer !== null) {
+        clearInterval(timer);
+      }
+    };
+  }, [activeFallback]);
+
   // Sync external URL camera prop changes without snapping back local clicks.
   const prevCameraPropRef = useRef(camera);
   useEffect(() => {
@@ -514,7 +655,17 @@ export function Rail3dViewport({
   const handleLightingSelect = useCallback(
     (preset: LightingPresetId) => {
       setLightingPreset(preset);
+      setSolarMinutesJst(V2_PRESET_SOLAR_MINUTES_JST[preset]);
       engineRef.current?.setLightingPreset(preset);
+      engineRef.current?.step(nextWallMs());
+    },
+    [nextWallMs],
+  );
+
+  const handleSolarMinutesChange = useCallback(
+    (minutes: number) => {
+      setSolarMinutesJst(minutes);
+      engineRef.current?.setSolarTimeJst(solarMinutesJstToIso(minutes));
       engineRef.current?.step(nextWallMs());
     },
     [nextWallMs],
@@ -592,6 +743,62 @@ export function Rail3dViewport({
         <>
           <header className={styles.topBar}>
             <div className={styles.placard} data-rail-3d-placard="">
+              <div
+                className={styles.modeTabRow}
+                role="tablist"
+                aria-label={v2Copy.modes.groupLabel}
+                data-rail-3d-mode-tabs=""
+              >
+                <button
+                  type="button"
+                  role="tab"
+                  className={styles.modeTab}
+                  data-rail-3d-mode-tab="sandbox"
+                  aria-selected={false}
+                  onClick={() => onSwitchV2View('sandbox')}
+                >
+                  {v2Copy.modes.sandbox}
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  className={styles.modeTab}
+                  data-rail-3d-mode-tab="diorama"
+                  aria-selected={true}
+                  onClick={() => {}}
+                >
+                  {v2Copy.modes.diorama}
+                </button>
+              </div>
+              <div className={styles.subModeRow} data-rail-3d-diorama-tabs="">
+                <button
+                  type="button"
+                  className={styles.segmentButton}
+                  data-rail-3d-submode="corridor"
+                  aria-pressed={true}
+                  onClick={() => {}}
+                >
+                  {v2Copy.modes.subCorridor}
+                </button>
+                <button
+                  type="button"
+                  className={styles.segmentButton}
+                  data-rail-3d-submode="diorama_shinjuku"
+                  aria-pressed={false}
+                  onClick={() => onSwitchV2View('diorama_shinjuku')}
+                >
+                  {v2Copy.modes.subShinjukuDiorama}
+                </button>
+                <button
+                  type="button"
+                  className={styles.segmentButton}
+                  data-rail-3d-submode="diorama_shibuya"
+                  aria-pressed={false}
+                  onClick={() => onSwitchV2View('diorama_shibuya')}
+                >
+                  {v2Copy.modes.subShibuyaDiorama}
+                </button>
+              </div>
               <div className={styles.placardRow}>
                 <span className={styles.lineLabel}>{copy.placard.lineLabel}</span>
                 <span className={styles.stamp} data-honesty-stamp="schematic">
@@ -612,24 +819,27 @@ export function Rail3dViewport({
               ) : null}
             </div>
 
-            <div className={styles.topActions}>
-              <button
-                type="button"
-                className={styles.hudButton}
-                data-rail-3d-open-attribution=""
-                aria-expanded={attributionOpen}
-                onClick={() => setAttributionOpen((open) => !open)}
-              >
-                {copy.placard.sourcesButton}
-              </button>
-              <button
-                type="button"
-                className={styles.hudButton}
-                data-rail-3d-exit="atlas"
-                onClick={onExitToAtlas}
-              >
-                {copy.placard.exitButton}
-              </button>
+            <div className={styles.topRightColumn}>
+              <div className={styles.topActions}>
+                <button
+                  type="button"
+                  className={styles.hudButton}
+                  data-rail-3d-open-attribution=""
+                  aria-expanded={attributionOpen}
+                  onClick={() => setAttributionOpen((open) => !open)}
+                >
+                  {copy.placard.sourcesButton}
+                </button>
+                <button
+                  type="button"
+                  className={styles.hudButton}
+                  data-rail-3d-exit="atlas"
+                  onClick={onExitToAtlas}
+                >
+                  {copy.placard.exitButton}
+                </button>
+              </div>
+              <StationLiveBoardCard snapshot={liveBoard} lang={lang} compact />
             </div>
           </header>
 
@@ -759,6 +969,20 @@ export function Rail3dViewport({
 
                 <fieldset className={styles.controlGroup} aria-label={copy.lighting.groupLabel}>
                   <span className={styles.groupLabel}>{copy.lighting.groupLabel}</span>
+                  <input
+                    type="range"
+                    className={`${styles.seekSlider} ${styles.inlineSolarSlider}`}
+                    min={0}
+                    max={1440}
+                    step={5}
+                    value={Math.round(solarMinutesJst)}
+                    aria-label={v2Copy.solar.sliderLabel}
+                    data-rail-3d-solar-slider=""
+                    onChange={(event) => handleSolarMinutesChange(Number(event.target.value))}
+                  />
+                  <span className={styles.inlineSolarReadout} data-rail-3d-solar-readout="">
+                    {formatSolarMinutesJst(solarMinutesJst)}
+                  </span>
                   {LIGHTING_PRESETS.map((preset) => (
                     <button
                       key={preset}

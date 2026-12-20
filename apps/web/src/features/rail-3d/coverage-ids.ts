@@ -9,6 +9,7 @@ import type { AppRegion, SkId } from '@senkiro/contracts';
 
 export const SHIN_OKUBO_STATION_ID: SkId<'station'> = 'sk:station:kanto:jr-east-shin-okubo';
 export const SHINJUKU_PLATFORM_13_14_ID: SkId<'place'> = 'sk:place:shinjuku:jr-east-shinjuku-13-14';
+export const TOKYO_CORE_SANDBOX_CORRIDOR_ID = 'tokyo-core-sandbox';
 
 /** Departure stations that show a 3D corridor entry card, per region. */
 const CORRIDOR_ENTRY_STATIONS: Readonly<Partial<Record<AppRegion, readonly string[]>>> = {

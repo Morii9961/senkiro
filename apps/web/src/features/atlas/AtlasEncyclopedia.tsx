@@ -500,6 +500,11 @@ const corridorEntryCard = lazyWithPreload(() =>
 void corridorEntryCard.preload();
 const CorridorEntryCard = corridorEntryCard.Component;
 
+const tokyoSandboxInline = lazyWithPreload(() =>
+  import('../rail-3d/TokyoSandboxEntry.tsx').then((module) => module.TokyoSandboxEntry),
+);
+const TokyoSandboxInline = tokyoSandboxInline.Component;
+
 function StationEntry({ ctx, station }: { ctx: EntryContext; station: Station }) {
   const e = ctx.m.atlas.entry;
   const extra = ATLAS_EXTRA_MESSAGES[ctx.lang].facts;
@@ -606,6 +611,14 @@ function StationEntry({ ctx, station }: { ctx: EntryContext; station: Station })
       )}
       {corridorEntry ? (
         <CorridorEntryCard stationId={station.id} region={region} index={ctx.index} />
+      ) : null}
+      {region === 'kanto' ? (
+        <Suspense fallback={null}>
+          <TokyoSandboxInline
+            variant="inline"
+            allOperatorIds={[...ctx.index.operators.values()].map((op) => op.id)}
+          />
+        </Suspense>
       ) : null}
       {complex === undefined ? null : (
         <Section title={e.complex} section="complex">

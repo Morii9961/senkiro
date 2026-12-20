@@ -1,3 +1,4 @@
+/// <reference path="../postfx/n8ao.d.ts" />
 import {
   AtosDisplayController,
   type AtosPlatformState,
