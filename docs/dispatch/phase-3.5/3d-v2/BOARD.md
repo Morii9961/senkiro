@@ -2,7 +2,7 @@
 
 更新时间：2026-12-20 · 集成线：`integration/phase-3.5-3d`（树 `E:\SENKIRO\worktrees\integration-phase-3.5-3d`） · 主控：**P3.5-3D-Coord**（Gemini 4 Neon）
 
-**总览**：共 10 单（5 波，零 Codex Sol 消耗，Codex 专供 Astra 双英雄景箱） · **已合入 6（Wave 0 2/2 + Wave 1 3/3 + `V2-W2-S3` 共享件/车队）** · **进行中 1（`V2-W3-S1` Opus 5.5）** · **R1 候审 2（`W2-S1/S2` Astra `BLOCKED`）** · 待收官 1
+**总览**：共 10 单（5 波，零 Codex Sol 消耗，Codex 专供 Astra 双英雄景箱） · **已合入 7（Wave 0 2/2 + Wave 1 3/3 + `V2-W2-S3` 共享件/车队 + `V2-W3-S1` V2 总装与双模式控制舱）** · **R1 候审 2（`W2-S1/S2` Astra `BLOCKED`）** · 待收官 1（`V2-W4`）
 
 | 波次 | 单号 | 内容 | 指定模型 | 署名行 | 工作树 | 状态 | 下一步 |
 |---|---|---|---|---|---|---|---|
@@ -14,5 +14,5 @@
 | V2-W2 | `P3.5-3D-V2-W2-S1` | **Blender 5.3.1 英雄景箱①**：新宿大ガード + 青梅街道/回忆横丁 + 14 番线深度细化 | **Codex GPT-6.3 Astra** | Codex | `p35-3dv2-hero-shinjuku` | **W1 已齐 · R1 候审（`BLOCKED`）** | 先核 Morii 同机位视觉与 ODbL 隔离，再接 W1/S3 共享件 |
 | V2-W2 | `P3.5-3D-V2-W2-S2` | **Blender 5.3.1 英雄景箱②**：涩谷站 + 涩谷十字路口 + 山手/银座线高架写实景箱 | **Codex GPT-6.3 Astra** | Codex | `p35-3dv2-hero-shibuya` | **W1 已齐 · R1 候审（`BLOCKED`）** | 先核 Morii 同机位视觉与 ODbL 隔离，再接 W1/S3 共享件 |
 | V2-W2 | [P3.5-3D-V2-W2-S3](v2-w2-s3-blender-rail-fleet.md) | **Blender 5.3.1 铁路/街景/车队**：高架/接触网/信号/棚下管线/4 档 ATOS 载体 + E235 客舱 V2 & E233/N700S 编组 | **Gemini 4 Neon** | Gemini | `p35-3dv2-blender-rail-fleet` | **已合入 `9a9d308`** | 无（21 件 Draco L8/Q16 GLB / 1.31 MiB / 51,852 面 / 26 新单测全绿，供 `W2-S1/S2` 与 `W3-S1` 消费） |
-| V2-W3 | [P3.5-3D-V2-W3-S1](v2-w3-s1-ui-cockpit.md) | V2 东京 3D 场景总装 + 双模式 3D 控制舱（东京沙盘 ⇄ 景箱/走廊 ⇄ 站内 3D ⇄ Atlas）与连续时间轴 | **Claude Opus 5.5** | Claude Opus 5.5 | `p35-3dv2-ui-cockpit` | **已放行 · 执行中** | 等待 Claude Opus 5.5 回交 `READY_FOR_MERGE` 并合入实机预览 |
-| V2-W4 | `P3.5-3D-V2-W4` | 60fps 实机录屏亲审 + 全仓单测/E2E/性能/授权署名终签 → 准备合入 `main` | **Claude Opus 5.5 + Gemini 4 Neon** | 按实 | `p35-3dv2-exit` | 待 V2-W3 合入 | Morii 亲审通过后收官发布 |
+| V2-W3 | [P3.5-3D-V2-W3-S1](v2-w3-s1-ui-cockpit.md) | V2 东京 3D 场景总装 + 双模式 3D 控制舱（东京沙盘 ⇄ 景箱/走廊 ⇄ 站内 3D ⇄ Atlas）与连续时间轴 | **Gemini 4 Neon**（原派 Opus 5.5，经 Morii 授权改由 Gemini 按实署名） | Gemini | `p35-3dv2-ui-cockpit` | **已合入 `8191b62`** | 无（78+351 单测、1,893 CJK 100%、24/24 Chromium E2E、184.0 kB gzip 全绿，已可实机预览） |
+| V2-W4 | `P3.5-3D-V2-W4` | 60fps 实机录屏亲审 + 全仓单测/E2E/性能/授权署名终签 → 准备合入 `main` | **Claude Opus 5.5 + Gemini 4 Neon** | 按实 | `p35-3dv2-exit` | **W3 已合 · 待双英雄景箱裁定后放行** | 先做 V2 实机预览 + 拍板 Astra 新宿/涩谷 R1 放行，再开收官 `V2-W4` |

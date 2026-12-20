@@ -4,7 +4,7 @@
   "coordinator": "P3.5-3D-Coord (Gemini 4 Neon)",
   "integration_branch": "integration/phase-3.5-3d",
   "integration_worktree": "E:/SENKIRO/worktrees/integration-phase-3.5-3d",
-  "updated_at": "2026-12-20T18:12:00+08:00",
+  "updated_at": "2026-12-20T18:48:00+08:00",
   "hero_dioramas": [
     "shinjuku_oguard_track14",
     "shibuya_scramble_station"
@@ -117,13 +117,15 @@
       "id": "P3.5-3D-V2-W3-S1",
       "wave": "V2-W3",
       "title": "V2 东京 3D 场景总装 + Exhibition Timetable 双模式 3D 控制舱、连续日照滑块、8 枢纽飞跃与 <200 KiB 守卫",
-      "executor": "Claude Opus 5.5",
-      "trailer": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "executor": "Gemini 4 Neon",
+      "trailer": "Co-authored-by: gemini-code-assist[bot] <176961590+gemini-code-assist[bot]@users.noreply.github.com>",
       "branch": "feat/p35-3dv2-ui-cockpit",
       "worktree": "E:/Workteree/SENKIRO/p35-3dv2-ui-cockpit",
       "brief": "docs/dispatch/phase-3.5/3d-v2/v2-w3-s1-ui-cockpit.md",
       "report": "docs/dispatch/reports/p35-3dv2-ui-cockpit.md",
-      "status": "released"
+      "head": "efba10d92b1232c12aeecdb8d782b0f7738d97d2",
+      "merge_commit": "8191b62819f8910ce4ed5f3c98500de6204fb3b7",
+      "status": "merged"
     },
     {
       "id": "P3.5-3D-V2-W4",
