@@ -4,7 +4,7 @@
   "coordinator": "P3.5-3D-Coord (Gemini 4 Neon)",
   "integration_branch": "integration/phase-3.5-3d",
   "integration_worktree": "E:/SENKIRO/worktrees/integration-phase-3.5-3d",
-  "updated_at": "2026-12-20T11:18:00+08:00",
+  "updated_at": "2026-12-20T15:46:00+08:00",
   "hero_dioramas": [
     "shinjuku_oguard_track14",
     "shibuya_scramble_station"
@@ -35,7 +35,9 @@
       "worktree": "E:/Workteree/SENKIRO/p35-3dv2-sync",
       "brief": "docs/dispatch/phase-3.5/3d-v2/v2-w0-s2-sync.md",
       "report": "docs/dispatch/reports/p35-3dv2-sync.md",
-      "status": "released"
+      "head": "b5f8b53d67dc28090d1139af7e7a2d0b5af3c673",
+      "merge_commit": "0502b01e78f2b4702d86b04330d3d3ad4f2cf203",
+      "status": "merged"
     },
     {
       "id": "P3.5-3D-V2-W1-S1",
@@ -44,7 +46,7 @@
       "executor": "Gemini 4 Neon",
       "branch": "feat/p35-3dv2-plateau-city",
       "worktree": "E:/Workteree/SENKIRO/p35-3dv2-plateau-city",
-      "status": "planned"
+      "status": "ready_to_dispatch"
     },
     {
       "id": "P3.5-3D-V2-W1-S2",
@@ -53,7 +55,7 @@
       "executor": "Gemini 4 Neon",
       "branch": "feat/p35-3dv2-pbr-postfx",
       "worktree": "E:/Workteree/SENKIRO/p35-3dv2-pbr-postfx",
-      "status": "planned"
+      "status": "ready_to_dispatch"
     },
     {
       "id": "P3.5-3D-V2-W1-S3",
@@ -62,7 +64,7 @@
       "executor": "Claude Opus 5.5",
       "branch": "feat/p35-3dv2-camera-sim",
       "worktree": "E:/Workteree/SENKIRO/p35-3dv2-camera-sim",
-      "status": "planned"
+      "status": "ready_to_dispatch"
     },
     {
       "id": "P3.5-3D-V2-W2-S1",

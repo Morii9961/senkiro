@@ -55,10 +55,10 @@
 | 波次 | 单号 | 内容 | 执行模型 | 工作树 / 分支 | 放行条件 |
 |---|---|---|---|---|---|
 | **V2-W0** | [P3.5-3D-V2-W0-S1](v2-w0-s1-tokyo-sources.md) | 东京都心 7 区 PLATEAU 2025 3D Tiles 实测源、新宿/涩谷景箱坐标锚点与 CC0 PBR/HDRI 资产台账 | **Claude Sonnet 5.5**（原派 Haiku 5.5） | `p35-3dv2-sources` / `feat/p35-3dv2-sources` | **已合入 `e4f6513`** |
-| **V2-W0** | [P3.5-3D-V2-W0-S2](v2-w0-s2-sync.md) | 汇合封板后的 `integration/phase-3.5`（Wave 6 7/7）、根除 `decode.worker.ts` 生产 MIME 报错、重建双线 CJK 字体 | **Claude Opus 5.5** | `p35-3dv2-sync` / `feat/p35-3dv2-sync` | **已建树放行 · 立即开窗** |
-| **V2-W1** | `P3.5-3D-V2-W1-S1` | `3d-tiles-renderer` 真 PLATEAU 东京都心 7 区实时流式 + GSI 5 m 地形 + 统一四时段写实城市着色器（替换 13 个假盒子） | **Gemini 4 Neon** | `p35-3dv2-plateau-city` / `feat/p35-3dv2-plateau-city` | 等 `V2-W0-S1` & `V2-W0-S2` 合入 |
-| **V2-W1** | `P3.5-3D-V2-W1-S2` | `toktx` CC0 KTX2 PBR 写实材质库 + `postprocessing` / `N8AO` / 选择性 `HDR Bloom` / 物理大气天空与 HDRI 反射 | **Gemini 4 Neon** | `p35-3dv2-pbr-postfx` / `feat/p35-3dv2-pbr-postfx` | 等 `V2-W0-S1` & `V2-W0-S2` 合入 |
-| **V2-W1** | `P3.5-3D-V2-W1-S3` | 全面解放自由 3D 轨道与自由环顾相机 + 山手线全环/中央线多列车同步运行 + 本地 SQLite 足迹夜景发光光带 | **Claude Opus 5.5** | `p35-3dv2-camera-sim` / `feat/p35-3dv2-camera-sim` | 等 `V2-W0-S2` 合入 |
+| **V2-W0** | [P3.5-3D-V2-W0-S2](v2-w0-s2-sync.md) | 汇合封板后的 `integration/phase-3.5`（Wave 6 7/7）、根除 `decode.worker.ts` 生产 MIME 报错、重建双线 CJK 字体 | **Claude Opus 5.5** | `p35-3dv2-sync` / `feat/p35-3dv2-sync` | **已合入 `0502b01`** |
+| **V2-W1** | `P3.5-3D-V2-W1-S1` | `3d-tiles-renderer` 真 PLATEAU 东京都心 7 区实时流式 + GSI 5 m 地形 + 统一四时段写实城市着色器（替换 13 个假盒子） | **Gemini 4 Neon** | `p35-3dv2-plateau-city` / `feat/p35-3dv2-plateau-city` | **前置已齐 · 待开窗** |
+| **V2-W1** | `P3.5-3D-V2-W1-S2` | `toktx` CC0 KTX2 PBR 写实材质库 + `postprocessing` / `N8AO` / 选择性 `HDR Bloom` / 物理大气天空与 HDRI 反射 | **Gemini 4 Neon** | `p35-3dv2-pbr-postfx` / `feat/p35-3dv2-pbr-postfx` | **前置已齐 · 待开窗** |
+| **V2-W1** | `P3.5-3D-V2-W1-S3` | 全面解放自由 3D 轨道与自由环顾相机 + 山手线全环/中央线多列车同步运行 + 本地 SQLite 足迹夜景发光光带 | **Claude Opus 5.5** | `p35-3dv2-camera-sim` / `feat/p35-3dv2-camera-sim` | **前置已齐 · 待开窗** |
 | **V2-W2** | `P3.5-3D-V2-W2-S1` | **Blender 5.3.1 英雄景箱①**：新宿大ガード + 青梅街道霓虹/斑马线 + 回忆横丁巷口 + 14 番线深度细节（多规格 ATOS LED 点阵屏/走针站钟/出发时机显示器/电缆桥架/テレスピ/贩卖机）与 AO/KTX2 烘焙 | **Codex GPT-6.3 Astra** | `p35-3dv2-hero-shinjuku` / `feat/p35-3dv2-hero-shinjuku` | 等 `V2-W1` 基线合入（保留 Codex 额度专供 Astra） |
 | **V2-W2** | `P3.5-3D-V2-W2-S2` | **Blender 5.3.1 英雄景箱②**：涩谷站 + 涩谷十字路口（Scramble Crossing）+ 山手/银座线高架与八公口/109/QFRONT 写实景箱（含动态 ATOS/出发时机/棚下管线与运行联动挂点） | **Codex GPT-6.3 Astra** | `p35-3dv2-hero-shibuya` / `feat/p35-3dv2-hero-shibuya` | 等 `V2-W1` 基线合入（与新宿景箱错峰或按额度顺序开） |
 | **V2-W2** | `P3.5-3D-V2-W2-S3` | **Blender 5.3.1 铁路/街景/车辆军团**：高架箱梁/隔音墙/接触网/动态信号机/电缆桥架与柱身活细节组件 + E235 精修（转向架/车钩/客舱双排顶灯/行李架/动态门上双 LCD）与 E233/N700S 沙盘编组 | **Gemini 4 Neon** | `p35-3dv2-blender-rail-fleet` / `feat/p35-3dv2-blender-rail-fleet` | 等 `V2-W1-S2` 合入 |
