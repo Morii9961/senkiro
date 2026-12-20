@@ -332,6 +332,9 @@ importers:
 
   packages/rail-3d-scene:
     dependencies:
+      3d-tiles-renderer:
+        specifier: ^0.5.5
+        version: 0.5.5(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(three@0.187.0)
       '@senkiro/contracts':
         specifier: workspace:*
         version: link:../contracts
@@ -502,6 +505,32 @@ importers:
         version: 8.4.0(@types/node@24.19.4)
 
 packages:
+
+  3d-tiles-renderer@0.5.5:
+    resolution: {integrity: sha512-d6UNwdoZbPAcDatyvuX93RrNEPegLoKl6DbzmrFzREqV4riohpUXj5QSN7Pmfv72jc3Z3x75m/jHLsldR/qpdw==}
+    peerDependencies:
+      '@babylonjs/core': '>=8.0.0'
+      '@babylonjs/loaders': '>=8.0.0'
+      '@react-three/fiber': ^8.17.9 || ^9.0.0
+      playcanvas: '>=2.23.0'
+      react: ^18.3.1 || ^19.0.0
+      react-dom: ^18.3.1 || ^19.0.0
+      three: '>=0.167.0'
+    peerDependenciesMeta:
+      '@babylonjs/core':
+        optional: true
+      '@babylonjs/loaders':
+        optional: true
+      '@react-three/fiber':
+        optional: true
+      playcanvas:
+        optional: true
+      react:
+        optional: true
+      react-dom:
+        optional: true
+      three:
+        optional: true
 
   '@adobe/css-tools@4.5.0':
     resolution: {integrity: sha512-6OzddxPio9UiWTCemp4N8cYLV2ZN1ncRnV1cVGtve7dhPOtRkleRyx32GQCYSwDYgaHU3USMm84tNsvKzRCa1Q==}
@@ -2111,6 +2140,16 @@ packages:
       '@types/emscripten': '>=1.39.6'
 
 snapshots:
+
+  3d-tiles-renderer@0.5.5(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(three@0.187.0):
+    dependencies:
+      '@mapbox/vector-tile': 2.0.5
+      pbf: 4.0.2
+      pmtiles: 4.5.0
+    optionalDependencies:
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
+      three: 0.187.0
 
   '@adobe/css-tools@4.5.0': {}
 

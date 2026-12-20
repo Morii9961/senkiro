@@ -15,9 +15,17 @@
       "types": "./src/worker/decode.worker.ts",
       "default": "./src/worker/decode.worker.ts"
     },
+    "./plateau": {
+      "types": "./src/plateau/index.ts",
+      "default": "./src/plateau/index.ts"
+    },
     "./postfx": {
       "types": "./src/postfx/index.ts",
       "default": "./src/postfx/index.ts"
+    },
+    "./terrain": {
+      "types": "./src/terrain/index.ts",
+      "default": "./src/terrain/index.ts"
     }
   },
   "scripts": {
@@ -26,6 +34,7 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "3d-tiles-renderer": "^0.5.5",
     "@senkiro/contracts": "workspace:*",
     "@senkiro/data-tokyo-3d": "workspace:*",
     "@senkiro/rail-3d-assets": "workspace:*",
