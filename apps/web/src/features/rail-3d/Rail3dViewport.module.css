@@ -705,7 +705,8 @@
 }
 
 .drawerMeta dt {
-  color: var(--sk-color-text-subtle);
+  color: var(--sk-color-text-muted);
+  font-weight: 600;
 }
 
 .drawerMeta dd {
@@ -868,6 +869,17 @@
     align-items: stretch;
     gap: var(--sk-space-1);
     padding-bottom: var(--sk-space-1);
+  }
+
+  .hubScrollTrack {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+
+  .attributionDrawer {
+    inset: 0;
+    width: 100%;
+    border: 0;
   }
 
   .hubUtilityActions {

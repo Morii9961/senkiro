@@ -974,7 +974,7 @@ function CorridorRail3dViewport({
                     className={`${styles.seekSlider} ${styles.inlineSolarSlider}`}
                     min={0}
                     max={1440}
-                    step={5}
+                    step={1}
                     value={Math.round(solarMinutesJst)}
                     aria-label={v2Copy.solar.sliderLabel}
                     data-rail-3d-solar-slider=""
