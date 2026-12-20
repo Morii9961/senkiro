@@ -30,6 +30,10 @@
     "./v2-camera-sim": {
       "types": "./src/sim/v2-camera-sim.ts",
       "default": "./src/sim/v2-camera-sim.ts"
+    },
+    "./v2-engine": {
+      "types": "./src/v2-engine/index.ts",
+      "default": "./src/v2-engine/index.ts"
     }
   },
   "scripts": {

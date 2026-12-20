@@ -50,6 +50,11 @@ export class GpuResourceRegistry {
     return material;
   }
 
+  untrackAndDisposeMaterial(material: THREE.Material): void {
+    this.materials.delete(material);
+    material.dispose();
+  }
+
   trackTexture<T extends THREE.Texture>(texture: T): T {
     this.textures.add(texture);
     return texture;
