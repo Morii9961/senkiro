@@ -116,10 +116,11 @@ def _add_studio_backdrop(lo: Vector, hi: Vector, dark: bool) -> None:
 
 
 def _add_lights(center: Vector, radius: float, dark: bool) -> None:
+    scale = max(0.04, (radius / 2.0) ** 2)
     bpy.ops.object.light_add(type="SUN")
     sun = bpy.context.object
     sun.name = "_studio_sun"
-    sun.data.energy = 1.6 if dark else 3.2
+    sun.data.energy = 1.4 if dark else 2.4
     sun.data.angle = 0.06
     sun.data.color = (1.0, 0.94, 0.86)
     sun.rotation_euler = Vector((0.65, -0.55, 0.72)).to_track_quat("Z", "Y").to_euler()
@@ -130,8 +131,8 @@ def _add_lights(center: Vector, radius: float, dark: bool) -> None:
     )
     fill = bpy.context.object
     fill.name = "_studio_fill"
-    fill.data.energy = (180.0 if dark else 420.0) * max(1.0, (radius / 2.0) ** 2)
-    fill.data.size = max(2.0, radius * 1.5)
+    fill.data.energy = (160.0 if dark else 300.0) * scale
+    fill.data.size = max(0.8, radius * 1.5)
     fill.data.color = (0.86, 0.92, 1.0)
     fill.rotation_euler = (center - fill.location).to_track_quat("-Z", "Y").to_euler()
 
@@ -141,8 +142,8 @@ def _add_lights(center: Vector, radius: float, dark: bool) -> None:
     )
     rim = bpy.context.object
     rim.name = "_studio_rim"
-    rim.data.energy = (140.0 if dark else 260.0) * max(1.0, (radius / 2.0) ** 2)
-    rim.data.size = max(1.8, radius * 1.2)
+    rim.data.energy = (130.0 if dark else 220.0) * scale
+    rim.data.size = max(0.6, radius * 1.2)
     rim.data.color = (1.0, 0.95, 0.88)
     rim.rotation_euler = (center - rim.location).to_track_quat("-Z", "Y").to_euler()
 
@@ -198,7 +199,8 @@ def render_asset(asset_id: str, width: int = 960, height: int = 640) -> Path:
         cam.data.clip_end = 2000.0
         scene.camera = cam
     else:
-        _add_studio_backdrop(lo, hi, dark)
+        if el_deg >= 0.0:
+            _add_studio_backdrop(lo, hi, dark)
         _add_lights(center, radius, dark)
         az = radians(az_deg)
         el = radians(el_deg)
