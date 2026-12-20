@@ -4,7 +4,7 @@
   "coordinator": "P3.5-3D-Coord (Gemini 4 Neon)",
   "integration_branch": "integration/phase-3.5-3d",
   "integration_worktree": "E:/SENKIRO/worktrees/integration-phase-3.5-3d",
-  "updated_at": "2026-12-20T18:48:00+08:00",
+  "updated_at": "2026-12-20T19:24:00+08:00",
   "hero_dioramas": [
     "shinjuku_oguard_track14",
     "shibuya_scramble_station"
@@ -84,20 +84,26 @@
     {
       "id": "P3.5-3D-V2-W2-S1",
       "wave": "V2-W2",
-      "title": "Blender 5.3.1 英雄景箱①：新宿大ガード + 青梅街道/回忆横丁 + 14 番线深度细化",
+      "title": "Blender 5.3.1 英雄景箱①（R2 收口）：新宿大ガード + 青梅街道/回忆横丁 + 14 番线深度细化",
       "executor": "Codex GPT-6.3 Astra",
+      "trailer": "Co-authored-by: Codex <267193182+codex@users.noreply.github.com>",
       "branch": "feat/p35-3dv2-hero-shinjuku",
       "worktree": "E:/Workteree/SENKIRO/p35-3dv2-hero-shinjuku",
-      "status": "planned"
+      "brief": "docs/dispatch/phase-3.5/3d-v2/v2-w2-s1-hero-shinjuku.md",
+      "report": "docs/dispatch/reports/p35-3dv2-hero-shinjuku.md",
+      "status": "released"
     },
     {
       "id": "P3.5-3D-V2-W2-S2",
       "wave": "V2-W2",
-      "title": "Blender 5.3.1 英雄景箱②：涩谷站 + 涩谷十字路口 + 山手/银座线高架写实景箱",
+      "title": "Blender 5.3.1 英雄景箱②（R2 写实精修）：涩谷站 + 涩谷十字路口 + 山手/银座线高架写实景箱",
       "executor": "Codex GPT-6.3 Astra",
+      "trailer": "Co-authored-by: Codex <267193182+codex@users.noreply.github.com>",
       "branch": "feat/p35-3dv2-hero-shibuya",
       "worktree": "E:/Workteree/SENKIRO/p35-3dv2-hero-shibuya",
-      "status": "planned"
+      "brief": "docs/dispatch/phase-3.5/3d-v2/v2-w2-s2-hero-shibuya.md",
+      "report": "docs/dispatch/reports/p35-3dv2-hero-shibuya.md",
+      "status": "released"
     },
     {
       "id": "P3.5-3D-V2-W2-S3",
@@ -126,6 +132,18 @@
       "head": "efba10d92b1232c12aeecdb8d782b0f7738d97d2",
       "merge_commit": "8191b62819f8910ce4ed5f3c98500de6204fb3b7",
       "status": "merged"
+    },
+    {
+      "id": "P3.5-3D-V2-W3-S2",
+      "wave": "V2-W3",
+      "title": "Wave 2 共享动态微件、多车系 GLB 编组与双英雄景箱运行时总装接线与 <200 KiB 守卫",
+      "executor": "Claude Opus 5.5",
+      "trailer": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "branch": "feat/p35-3dv2-hero-wiring",
+      "worktree": "E:/Workteree/SENKIRO/p35-3dv2-hero-wiring",
+      "brief": "docs/dispatch/phase-3.5/3d-v2/v2-w3-s2-hero-wiring.md",
+      "report": "docs/dispatch/reports/p35-3dv2-hero-wiring.md",
+      "status": "released"
     },
     {
       "id": "P3.5-3D-V2-W4",
