@@ -16,13 +16,13 @@ import {
   type ThroughService,
 } from '@senkiro/contracts';
 import { formatTemplate, LineSymbol, ProvenanceTag, StationNumberBadge } from '@senkiro/ui-kit';
-import type { ReactNode } from 'react';
+import { type ReactNode, Suspense } from 'react';
 import { useAppSearch, useMessages, useUpdateSearch } from '../../app/hooks.ts';
 import { getHub } from '../../data/hubs.ts';
 import type { Messages } from '../../i18n/messages.ts';
 import { useShellUi } from '../../state/ui-store.ts';
-import { CorridorEntryCard } from '../rail-3d/CorridorEntryCard.tsx';
-import { getCorridorForStation } from '../rail-3d/coverage.ts';
+import { hasCorridorEntry } from '../rail-3d/coverage-ids.ts';
+import { lazyWithPreload } from '../rail-3d/lazy-preload.ts';
 import styles from './atlas.module.css';
 import {
   externalTransferRefsForComplex,
@@ -487,6 +487,19 @@ function StationNumberBadges({
   );
 }
 
+/**
+ * The 3D corridor entry card, with the coverage table, its copy and the return snapshot,
+ * is its own chunk fetched right after this one (P3.5-3D-V2-W0-S2, CR-1: the merged entry
+ * chunk must stay under 200 KiB gzip). Should a covered station render before it is in, the
+ * station entry waits under the Suspense boundary around it, so it never shows without its
+ * card.
+ */
+const corridorEntryCard = lazyWithPreload(() =>
+  import('../rail-3d/CorridorEntryCard.tsx').then((module) => module.CorridorEntryCardForStation),
+);
+void corridorEntryCard.preload();
+const CorridorEntryCard = corridorEntryCard.Component;
+
 function StationEntry({ ctx, station }: { ctx: EntryContext; station: Station }) {
   const e = ctx.m.atlas.entry;
   const extra = ATLAS_EXTRA_MESSAGES[ctx.lang].facts;
@@ -494,7 +507,8 @@ function StationEntry({ ctx, station }: { ctx: EntryContext; station: Station })
   const lineCodes = stationLineCodes(station.id);
   const numbers = stationNumbers(ctx, station, lines);
   const services = stationStoppingServices(station.id);
-  const corridorEntry = getCorridorForStation(station.id, ctx.index.bundle.region);
+  const region = ctx.index.bundle.region;
+  const corridorEntry = hasCorridorEntry(station.id, region);
   const complex =
     station.stationComplexId === null
       ? undefined
@@ -590,7 +604,9 @@ function StationEntry({ ctx, station }: { ctx: EntryContext; station: Station })
           ))}
         </Section>
       )}
-      {corridorEntry === null ? null : <CorridorEntryCard spec={corridorEntry} index={ctx.index} />}
+      {corridorEntry ? (
+        <CorridorEntryCard stationId={station.id} region={region} index={ctx.index} />
+      ) : null}
       {complex === undefined ? null : (
         <Section title={e.complex} section="complex">
           <button
@@ -761,7 +777,12 @@ export function AtlasEncyclopedia({ index }: { index: AtlasIndex }) {
   if (station !== undefined) {
     kind = 'station';
     const found = index.stations.get(station);
-    body = found === undefined ? null : <StationEntry ctx={ctx} station={found} />;
+    body =
+      found === undefined ? null : (
+        <Suspense fallback={null}>
+          <StationEntry ctx={ctx} station={found} />
+        </Suspense>
+      );
   } else if (complex !== undefined) {
     kind = 'complex';
     const found = index.complexes.get(complex);

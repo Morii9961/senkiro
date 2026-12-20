@@ -1,16 +1,29 @@
 import { resolveLocalizedName } from '@senkiro/contracts';
 import { atlasLineForHubLine } from '@senkiro/data-kansai/hub-lines';
 import { DrawerPanel } from '@senkiro/ui-kit';
-import type { ReactNode } from 'react';
+import { type ReactNode, Suspense } from 'react';
 import { useAppSearch, useMessages, useUpdateSearch } from '../app/hooks.ts';
 import { getHub } from '../data/hubs.ts';
-import { SHINJUKU_PLATFORM_13_14_ID } from '../features/rail-3d/coverage.ts';
+import { SHINJUKU_PLATFORM_13_14_ID } from '../features/rail-3d/coverage-ids.ts';
+import { lazyWithPreload } from '../features/rail-3d/lazy-preload.ts';
 import { useRail3dStore } from '../features/rail-3d/rail-3d-store.ts';
-import { restoreAtlasSnapshot } from '../features/rail-3d/return-snapshot.ts';
-import { ShinjukuTrackBridge } from '../features/rail-3d/ShinjukuTrackBridge.tsx';
 import { SlotBoundary, useShellSlots } from '../slots/slots.tsx';
 import { useShellUi } from '../state/ui-store.ts';
 import styles from './HubPanel.module.css';
+
+/**
+ * The Shinjuku Track 14 bridge and the Atlas return snapshot are separate chunks, fetched
+ * right after the entry chunk (P3.5-3D-V2-W0-S2, CR-1: the merged entry must stay under
+ * 200 KiB gzip). Once fetched, the bridge renders on the first pass.
+ */
+const shinjukuTrackBridge = lazyWithPreload(() =>
+  import('../features/rail-3d/ShinjukuTrackBridge.tsx').then(
+    (module) => module.ShinjukuTrackBridge,
+  ),
+);
+void shinjukuTrackBridge.preload();
+const ShinjukuTrackBridge = shinjukuTrackBridge.Component;
+const loadReturnSnapshot = () => import('../features/rail-3d/return-snapshot.ts');
 
 export interface HubPanelProps {
   container: HTMLElement | null;
@@ -95,7 +108,11 @@ export function HubPanel({ container }: HubPanelProps) {
       onOpenChange={(open) => {
         if (!open) {
           if (hub.id === 'shinjuku' && useRail3dStore.getState().returnSnapshot !== null) {
-            restoreAtlasSnapshot(update, { bumpMapRemount: true });
+            // A stored snapshot means the corridor or the bridge ran, so this chunk is
+            // normally in already and the restore follows within the same task's microtasks.
+            void loadReturnSnapshot().then(({ restoreAtlasSnapshot }) =>
+              restoreAtlasSnapshot(update, { bumpMapRemount: true }),
+            );
             return;
           }
           // Spec §7.2: closing a transfer guide returns to the itinerary; `plan` stays.
@@ -121,7 +138,11 @@ export function HubPanel({ container }: HubPanelProps) {
       <p className={styles.status} data-status={hub.status} data-connected={connected}>
         {statusText}
       </p>
-      {hub.id === 'shinjuku' ? <ShinjukuTrackBridge /> : null}
+      {hub.id === 'shinjuku' ? (
+        <Suspense fallback={null}>
+          <ShinjukuTrackBridge />
+        </Suspense>
+      ) : null}
       <div
         className={connected ? styles.stageMounted : styles.stage}
         data-slot="station-explorer"

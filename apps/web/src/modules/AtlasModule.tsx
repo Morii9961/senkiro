@@ -1,8 +1,7 @@
 import { resolveLocalizedName } from '@senkiro/contracts';
 import { formatTemplate, UnknownValue } from '@senkiro/ui-kit';
-import { Fragment, useRef } from 'react';
+import { Fragment, Suspense, useRef } from 'react';
 import { useAppSearch, useMessages, useUpdateSearch } from '../app/hooks.ts';
-import { AtlasEncyclopedia } from '../features/atlas/AtlasEncyclopedia.tsx';
 import { AtlasSearch } from '../features/atlas/AtlasSearch.tsx';
 import { OperatorFilter } from '../features/atlas/OperatorFilter.tsx';
 import { useAtlasBundle } from '../features/atlas/use-atlas-bundle.ts';
@@ -10,9 +9,22 @@ import { useWebJourneyState } from '../features/journey/web-journey-state.ts';
 import creditStyles from '../features/official-symbols/official-symbols.module.css';
 import { OFFICIAL_SYMBOL_MESSAGES } from '../features/official-symbols/official-symbols-messages.ts';
 import { symbolCreditGroups } from '../features/official-symbols/rail-marks.tsx';
+import { lazyWithPreload } from '../features/rail-3d/lazy-preload.ts';
 import { JOURNEY_WEB } from '../i18n/journey-web.ts';
 import { useShellSlots } from '../slots/slots.tsx';
 import styles from './modules.module.css';
+
+/**
+ * The encyclopedia entry is its own chunk, fetched right after the entry chunk instead of
+ * inside it (P3.5-3D-V2-W0-S2, CR-1: the merged entry chunk must stay under 200 KiB gzip).
+ * Once fetched it renders on the first pass, so the shared module host and the focus
+ * restores behave as with a static import; until then the entry waits under Suspense.
+ */
+const encyclopedia = lazyWithPreload(() =>
+  import('../features/atlas/AtlasEncyclopedia.tsx').then((module) => module.AtlasEncyclopedia),
+);
+void encyclopedia.preload();
+const AtlasEncyclopedia = encyclopedia.Component;
 
 /**
  * SENKIRO Atlas panel: region overview, trilingual search, operator filter and data
@@ -67,7 +79,8 @@ export function AtlasModule() {
               <OperatorFilter index={ready.index} region={region} />
             </>
           ) : (
-            <>
+            // The jump button, the entry and the station actions appear together.
+            <Suspense fallback={null}>
               {activeStation !== null ? (
                 <button
                   type="button"
@@ -149,7 +162,7 @@ export function AtlasModule() {
                   ) : null}
                 </section>
               ) : null}
-            </>
+            </Suspense>
           )}
         </>
       )}

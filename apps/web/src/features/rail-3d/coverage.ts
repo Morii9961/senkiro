@@ -6,14 +6,15 @@
  * well under the 200 KiB gzip budget.
  */
 import type { AppRegion, CorridorCoverageEntry, SkId } from '@senkiro/contracts';
+import { SHIN_OKUBO_STATION_ID, SHINJUKU_PLATFORM_13_14_ID } from './coverage-ids.ts';
+
+export { SHIN_OKUBO_STATION_ID, SHINJUKU_PLATFORM_13_14_ID };
 
 export const SHIN_OKUBO_SHINJUKU_CORRIDOR_ID = 'shin-okubo-to-shinjuku-yamanote-inner';
 export const SHIN_OKUBO_SHINJUKU_SCENE_VERSION = '1.0.0';
-export const SHIN_OKUBO_STATION_ID: SkId<'station'> = 'sk:station:kanto:jr-east-shin-okubo';
 export const SHINJUKU_STATION_ID: SkId<'station'> = 'sk:station:kanto:jr-east-shinjuku';
 export const SHINJUKU_COMPLEX_ID: SkId<'complex'> = 'sk:complex:kanto:shinjuku';
 export const SHINJUKU_1F_LEVEL_ID: SkId<'level'> = 'sk:level:shinjuku:jr-east-shinjuku-1f';
-export const SHINJUKU_PLATFORM_13_14_ID: SkId<'place'> = 'sk:place:shinjuku:jr-east-shinjuku-13-14';
 export const SHINJUKU_B1F_NORTH_CONCOURSE_ID: SkId<'place'> =
   'sk:place:shinjuku:jr-b1f-north-concourse';
 
