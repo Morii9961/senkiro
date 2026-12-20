@@ -4,7 +4,7 @@
   "coordinator": "P3.5-3D-Coord (Gemini 4 Neon)",
   "integration_branch": "integration/phase-3.5-3d",
   "integration_worktree": "E:/SENKIRO/worktrees/integration-phase-3.5-3d",
-  "updated_at": "2026-12-20T17:23:00+08:00",
+  "updated_at": "2026-12-20T18:12:00+08:00",
   "hero_dioramas": [
     "shinjuku_oguard_track14",
     "shibuya_scramble_station"
@@ -109,7 +109,9 @@
       "worktree": "E:/Workteree/SENKIRO/p35-3dv2-blender-rail-fleet",
       "brief": "docs/dispatch/phase-3.5/3d-v2/v2-w2-s3-blender-rail-fleet.md",
       "report": "docs/dispatch/reports/p35-3dv2-blender-rail-fleet.md",
-      "status": "released"
+      "head": "594671708488eff2efbfbb3c44590c2e95a347be",
+      "merge_commit": "9a9d308db851bc63da32725bafd5cc3b2c41f14c",
+      "status": "merged"
     },
     {
       "id": "P3.5-3D-V2-W3-S1",
