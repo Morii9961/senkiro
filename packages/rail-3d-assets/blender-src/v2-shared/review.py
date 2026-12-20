@@ -41,7 +41,7 @@ CAMERA_PRESETS: dict[str, tuple[float, float, float, float, bool]] = {
     "viaduct-yamanote": (38.0, 24.0, 1.55, 42.0, False),
     "viaduct-ginza": (38.0, 24.0, 1.55, 42.0, False),
     "e235-cabin-bay-v2": (18.0, 4.0, 0.95, 28.0, False),
-    "e235-bogie-detail": (34.0, 18.0, 1.65, 50.0, False),
+    "e235-bogie-detail": (34.0, 18.0, 1.15, 50.0, False),
     "e233-0-consist": (34.0, 16.0, 1.35, 50.0, False),
     "n700s-sandbox-consist": (34.0, 16.0, 1.35, 50.0, False),
 }
@@ -169,21 +169,20 @@ def render_asset(asset_id: str, width: int = 960, height: int = 640) -> Path:
     radius = max(ext.length * 0.5, 0.25)
 
     if asset_id == "e235-cabin-bay-v2":
-        # Interior aisle perspective showing seats, poles, luggage rack, ceiling LEDs and dual door LCDs
-        bpy.ops.object.camera_add(location=xyz((-1.35, 2.38, 0.58)))
+        # Interior aisle perspective clearly showing seats, luggage rack, ceiling LEDs & unobstructed dual door LCDs
+        bpy.ops.object.camera_add(location=xyz((0.45, 2.34, 0.72)))
         cam = bpy.context.object
-        target = Vector(xyz((1.85, 2.22, -0.78)))
+        target = Vector(xyz((2.35, 2.52, -1.25)))
         cam.rotation_euler = (target - cam.location).to_track_quat("-Z", "Y").to_euler()
         cam.data.lens = 24.0
         cam.data.clip_start = 0.05
         cam.data.clip_end = 100.0
         scene.camera = cam
-        # Soft interior ambient fill
-        bpy.ops.object.light_add(type="AREA", location=xyz((0.0, 3.05, 0.0)))
+        bpy.ops.object.light_add(type="AREA", location=xyz((1.2, 3.05, 0.0)))
         in_light = bpy.context.object
-        in_light.data.energy = 120.0
+        in_light.data.energy = 110.0
         in_light.data.size = 2.4
-        in_light.rotation_euler = (Vector(xyz((0.0, 1.5, 0.0))) - in_light.location).to_track_quat("-Z", "Y").to_euler()
+        in_light.rotation_euler = (Vector(xyz((1.2, 1.5, 0.0))) - in_light.location).to_track_quat("-Z", "Y").to_euler()
     elif asset_id in ("e233-0-consist", "n700s-sandbox-consist"):
         # Close hero front-quarter shot of lead car + trailing cars rather than tiny dot from 400m away
         _add_studio_backdrop(lo, hi, dark)
