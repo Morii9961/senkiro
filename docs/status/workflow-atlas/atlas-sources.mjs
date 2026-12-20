@@ -180,6 +180,7 @@ export const roundTwoMerges = {
   'W6-S4': [['a0c7f00', '明确同票后匹配 JR 与私铁连络券，原子保存覆盖快照']],
   'W6-S5': [['10e0ebe', '单段纪念票详情优先显示可读站名，原站 ID 收纳于可键盘展开核对区']],
   'W6-S6': [['bbbf326', '按候选规则动态核验并补充三语车辆筛选范围说明']],
+  'W6-S7': [['41e7588', '修复英日文下拉溢出、经由站占位裁切与 200% 缩放顶栏布局（Wave 6 封板）']],
 };
 
 // [merge, evidence file in round-2, Vitest passed, Playwright passed, skipped]

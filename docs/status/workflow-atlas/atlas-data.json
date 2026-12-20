@@ -1,7 +1,7 @@
 {
   "snapshot": {
-    "hash": "f90943635757cc652dc42984b69bd027ad881e2f",
-    "date": "2026-12-18T12:58:38+08:00",
+    "hash": "0ac1a116c92513978ea67665c28da047177d630d",
+    "date": "2026-12-20T11:13:45+08:00",
     "at": "2026-12-17T21:29:56+08:00",
     "summary": "Phase 3.5 第二轮 15 单已合入集成线，E1、E3、E4、E7、E10 已修复。余 7 个 E 项，另列 WebKit 图库风险与发布前验收。main 仍为 a489c20。",
     "path": "docs/status/project-status.json"
@@ -13520,14 +13520,42 @@
             "insertions": 14,
             "deletions": 10
           }
+        },
+        {
+          "hash": "f5a7eef17add58c6685a33eacba7e6f0ec90978b",
+          "parents": [
+            "f90943635757cc652dc42984b69bd027ad881e2f"
+          ],
+          "date": "2026-12-18T12:59:28+08:00",
+          "author": "Morii9961",
+          "subject": "docs(status): refresh workflow atlas for P3.5-W6-S5 merge",
+          "shortstat": {
+            "files": 3,
+            "insertions": 383,
+            "deletions": 96
+          }
+        },
+        {
+          "hash": "0ac1a116c92513978ea67665c28da047177d630d",
+          "parents": [
+            "41e7588e5904ba9723d9ce23f77d41b06b299827"
+          ],
+          "date": "2026-12-20T11:13:45+08:00",
+          "author": "Morii9961",
+          "subject": "docs(status): record P3.5-W6-S7 acceptance and Wave 6 freeze on integration/phase-3.5",
+          "shortstat": {
+            "files": 4,
+            "insertions": 14,
+            "deletions": 10
+          }
         }
       ],
       "signals": [],
       "milestones": [],
       "shortstat": {
-        "files": 482,
-        "insertions": 29225,
-        "deletions": 6319
+        "files": 489,
+        "insertions": 29622,
+        "deletions": 6425
       },
       "touched": [],
       "packages": [],
@@ -17235,73 +17263,169 @@
       "phase": "P3.5-R2",
       "lane": "parallel-7",
       "wave": "W6",
-      "state": "not_opened",
+      "state": "merged",
       "title": "英日文控件与服务名（原 E8）",
       "branch": "feat/p35-w6-s7-locale-fit",
-      "base": null,
-      "declaredBase": null,
+      "base": "75e8da35ae7dc0c1d08c92c72af3018a2802c739",
+      "declaredBase": "75e8da35ae7dc0c1d08c92c72af3018a2802c739",
       "worktree": "E:/Workteree/SENKIRO/p35-w6-s7-locale-fit",
-      "crew": [],
-      "nextCrew": "Gemini",
+      "crew": [
+        "Gemini"
+      ],
+      "nextCrew": null,
       "relay": null,
-      "starts": null,
-      "merges": [],
-      "commits": [],
+      "starts": "e3b110cf5268aa59ccdfabeac6375c8364fff4eb",
+      "merges": [
+        {
+          "hash": "41e7588e5904ba9723d9ce23f77d41b06b299827",
+          "parents": [
+            "f5a7eef17add58c6685a33eacba7e6f0ec90978b",
+            "7d32f28e0f1ad848d9e22e1a8bca1defaef7ccd4"
+          ],
+          "date": "2026-12-20T11:11:07+08:00",
+          "author": "Morii9961",
+          "subject": "merge(phase-3.5): accept P3.5-W6-S7 locale control fit and placeholder layout",
+          "kind": "unit",
+          "label": "修复英日文下拉溢出、经由站占位裁切与 200% 缩放顶栏布局（Wave 6 封板）",
+          "packages": [
+            "web"
+          ]
+        }
+      ],
+      "commits": [
+        {
+          "hash": "e3b110cf5268aa59ccdfabeac6375c8364fff4eb",
+          "parents": [
+            "75e8da35ae7dc0c1d08c92c72af3018a2802c739"
+          ],
+          "date": "2026-12-18T16:03:43+08:00",
+          "author": "Morii9961",
+          "subject": "fix(web): fit locale controls, station placeholders and dock header",
+          "shortstat": {
+            "files": 4,
+            "insertions": 38,
+            "deletions": 2
+          }
+        },
+        {
+          "hash": "02076c5b75340c10612f612be9072fa518f6f03d",
+          "parents": [
+            "e3b110cf5268aa59ccdfabeac6375c8364fff4eb"
+          ],
+          "date": "2026-12-20T11:09:13+08:00",
+          "author": "Morii9961",
+          "subject": "test(web): cover locale control fit, via placeholders and zoom clearance",
+          "shortstat": {
+            "files": 3,
+            "insertions": 321,
+            "deletions": 3
+          }
+        },
+        {
+          "hash": "7d32f28e0f1ad848d9e22e1a8bca1defaef7ccd4",
+          "parents": [
+            "02076c5b75340c10612f612be9072fa518f6f03d"
+          ],
+          "date": "2026-12-20T11:09:52+08:00",
+          "author": "Morii9961",
+          "subject": "docs(dispatch): submit P3.5-W6-S7 locale fit handoff report",
+          "shortstat": {
+            "files": 1,
+            "insertions": 130,
+            "deletions": 0
+          }
+        }
+      ],
       "signals": [],
       "milestones": [
         {
           "id": "M1",
-          "label": "复拍英文 `By line` 箭头、英日文经由站占位、`Display settings` 折行，追溯 Route 的“特急”及站名分别来自 UI、服务记录还是原名回退。",
-          "path": "docs/dispatch/phase-3.5/round-2/remaining-work.md#w6-s7-英日文控件与服务名",
+          "label": "基线复现与来源溯源",
+          "path": "docs/dispatch/reports/p35-w6-s7-locale-fit.md",
           "hashes": [],
-          "recorded": false
+          "recorded": true
         },
         {
           "id": "M2",
-          "label": "先处理选框溢出与裁切，保留完整无障碍名称、焦点和文字缩放；设置折行仅在影响使用时修；服务名若属可译 UI 先列出路径报批，数据缺译保留原名并记录来源缺口。",
-          "path": "docs/dispatch/phase-3.5/round-2/remaining-work.md#w6-s7-英日文控件与服务名",
+          "label": "最小必要 CSS 修复（不使用 `overflow: hidden` 掩盖）",
+          "path": "docs/dispatch/reports/p35-w6-s7-locale-fit.md",
           "hashes": [],
-          "recorded": false
+          "recorded": true
         },
         {
           "id": "M3",
-          "label": "中日英在半屏和整页均能看清控件、操作下拉、输入经由站，切换语言不丢输入；补 200% 缩放与键盘检查，禁止用隐藏溢出或臆译站名掩盖问题。",
-          "path": "docs/dispatch/phase-3.5/round-2/remaining-work.md#w6-s7-英日文控件与服务名",
+          "label": "跨浏览器回归与三语复拍验收",
+          "path": "docs/dispatch/reports/p35-w6-s7-locale-fit.md",
           "hashes": [],
-          "recorded": false
+          "recorded": true
         }
       ],
       "shortstat": {
-        "files": 0,
-        "insertions": 0,
-        "deletions": 0
+        "files": 8,
+        "insertions": 489,
+        "deletions": 5
       },
-      "touched": [],
+      "touched": [
+        "web"
+      ],
       "packages": [],
       "owned": [
-        "报告及 `apps/web/src/features/atlas/journey/{footprint.module.css,atlas-journey.module.css,atlas-journey-messages.ts}`、`apps/web/src/features/journey/{journey.module.css,ride-entry-copy.ts}`、`apps/web/src/shell/CommandDock.module.css`、`apps/web/tests/e2e/{p35v2-footprint,p35v2-entry}.spec.ts`。"
+        "范围见派单与追加批复，合入内容见下方提交记录"
       ],
       "phase0Details": [],
       "readOnly": [],
       "decisions": [
         {
-          "text": "已按 Wave 6 规范重命名并建树放行",
+          "text": "7d32f28 合入 41e7588（封板全仓 15 包 1,291 单测与 build 全绿；四端 E2E 31/31、52 截图零溢出）",
           "path": "docs/status/project-status.json"
-        },
-        {
-          "text": "立即开 Gemini 4 Neon 窗口，修截断并区分 UI 与地名回退",
-          "path": "docs/dispatch/phase-3.5/round-2/remaining-work.md#w6-s7-英日文控件与服务名"
         }
       ],
-      "evidence": [],
-      "links": [
+      "evidence": [
         {
-          "path": "docs/dispatch/phase-3.5/round-2/remaining-work.md#w6-s7-英日文控件与服务名",
-          "label": "派单书"
+          "path": "docs/dispatch/reports/p35-w6-s7-locale-fit.md",
+          "text": "| M2 `pnpm check` | `0` | Biome 702 files clean；Turbo typecheck 15/15 packages（34.468s）。 |"
         },
         {
-          "path": "docs/dispatch/phase-3.5/round-2/remaining-prompts.md",
-          "label": "启动词"
+          "path": "docs/dispatch/reports/p35-w6-s7-locale-fit.md",
+          "text": "| M2 定点单测（5 文件） | `0` | `p35v2-footprint.test.tsx`、`atlas-journey.test.tsx`、`ride-entry.test.tsx`、`ride-entry-candidates.test.ts`、`ride-entry-wiring.test.ts` 共 **30/30 passed**（10.93s）。 |"
+        },
+        {
+          "path": "docs/dispatch/reports/p35-w6-s7-locale-fit.md",
+          "text": "| M3 首跑 `pnpm check`（新增 E2E 后） | `1` | 2 个新增 spec 存在 Biome 格式差异；执行 `biome format --write` 仅格式化该 2 文件。 |"
+        },
+        {
+          "path": "docs/dispatch/reports/p35-w6-s7-locale-fit.md",
+          "text": "| M3 复跑 `pnpm check`（补齐 `data-map-status=\"ready\"` 后） | `0` | Biome 702 files clean；Turbo typecheck 15/15 packages（10.629s）。 |"
+        },
+        {
+          "path": "docs/dispatch/reports/p35-w6-s7-locale-fit.md",
+          "text": "| M3 首跑 `pnpm exec playwright test p35v2-footprint.spec.ts p35v2-entry.spec.ts`（端口 `27821`） | `1` | 30 passed, 1 failed（8.0m）。WebKit 第 30 项在循环 `goto` 时中止未完成的 `japan-national-*.pmtiles` 请求触发 WebKit `due to access control checks.`；已改为等待 `data-map-status=\"ready\"` 并复用仓库标准 `collectPageErrors`。 |"
+        },
+        {
+          "path": "docs/dispatch/reports/p35-w6-s7-locale-fit.md",
+          "text": "| M3 复跑 Playwright 四配置（端口 `27821`，修复 `footprint.module.css` 前） | `0` | **31/31 passed**（8.7m；`chromium` 9、`chromium-software` 4、`firefox` 9、`webkit` 9）。 |"
+        },
+        {
+          "path": "docs/dispatch/reports/p35-w6-s7-locale-fit.md",
+          "text": "| 最终 `pnpm check`（`top: 6rem` 修改后） | `0` | Biome 702 files clean；Turbo typecheck 15/15 packages（10.236s）。 |"
+        },
+        {
+          "path": "docs/dispatch/reports/p35-w6-s7-locale-fit.md",
+          "text": "| 最终定点单测（5 文件） | `0` | **30/30 passed**（16.16s）。 |"
+        },
+        {
+          "path": "docs/dispatch/reports/p35-w6-s7-locale-fit.md",
+          "text": "| 最终 Playwright 四配置（端口 `27821`，`top: 6rem` 修改后） | `0` | **31/31 passed**，0 failed，0 skipped，0 retries（8.8m；`chromium` 9、`chromium-software` 4、`firefox` 9、`webkit` 9）。 |"
+        }
+      ],
+      "links": [
+        {
+          "path": "docs/dispatch/phase-3.5/round-2/remaining-work.md",
+          "label": "批复与集成验收"
+        },
+        {
+          "path": "docs/dispatch/reports/p35-w6-s7-locale-fit.md",
+          "label": "交接报告"
         },
         {
           "path": "docs/dispatch/phase-3.5/README.md",
@@ -17315,8 +17439,8 @@
       "dispatch": {
         "role": "W6-S7",
         "executor": "Gemini 4 Neon",
-        "summary": "已按 Wave 6 规范重命名并建树放行",
-        "next": "立即开 Gemini 4 Neon 窗口，修截断并区分 UI 与地名回退"
+        "summary": "7d32f28 合入 41e7588（封板全仓 15 包 1,291 单测与 build 全绿；四端 E2E 31/31、52 截图零溢出）",
+        "next": "Wave 6 全部 7/7 封板，待双线合流终验"
       }
     }
   ],
@@ -24103,6 +24227,81 @@
         "ui-kit"
       ],
       "validation": null
+    },
+    {
+      "hash": "f5a7eef17add58c6685a33eacba7e6f0ec90978b",
+      "label": "docs(status): refresh workflow atlas for P3.5-W6-S5 merge",
+      "phase": "P3.5-R2",
+      "unitId": "P3.5-R2-Coord",
+      "date": "2026-12-18T12:59:28+08:00",
+      "workspaces": [
+        "web",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "41e7588e5904ba9723d9ce23f77d41b06b299827",
+      "label": "修复英日文下拉溢出、经由站占位裁切与 200% 缩放顶栏布局（Wave 6 封板）",
+      "phase": "P3.5-R2",
+      "unitId": "P3.5-W6-S7",
+      "date": "2026-12-20T11:11:07+08:00",
+      "workspaces": [
+        "web",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "0ac1a116c92513978ea67665c28da047177d630d",
+      "label": "docs(status): record P3.5-W6-S7 acceptance and Wave 6 freeze on integration/phase-3.5",
+      "phase": "P3.5-R2",
+      "unitId": "P3.5-R2-Coord",
+      "date": "2026-12-20T11:13:45+08:00",
+      "workspaces": [
+        "web",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit"
+      ],
+      "validation": null
     }
   ],
   "matrix": [
@@ -24288,8 +24487,8 @@
     }
   ],
   "kpis": {
-    "commits": 678,
-    "merges": 81,
+    "commits": 683,
+    "merges": 82,
     "relays": 19,
     "parallelMean": 3,
     "parallelPeak": 4
