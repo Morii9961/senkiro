@@ -30,9 +30,12 @@
       "wave": "V2-W0",
       "title": "汇合封板功能线 integration/phase-3.5（Wave 6 7/7）+ 修复 decode.worker.ts 生产 MIME + 字体重建",
       "executor": "Claude Opus 5.5",
+      "trailer": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
       "branch": "feat/p35-3dv2-sync",
       "worktree": "E:/Workteree/SENKIRO/p35-3dv2-sync",
-      "status": "ready_to_dispatch"
+      "brief": "docs/dispatch/phase-3.5/3d-v2/v2-w0-s2-sync.md",
+      "report": "docs/dispatch/reports/p35-3dv2-sync.md",
+      "status": "released"
     },
     {
       "id": "P3.5-3D-V2-W1-S1",

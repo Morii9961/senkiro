@@ -54,8 +54,8 @@
 
 | 波次 | 单号 | 内容 | 执行模型 | 工作树 / 分支 | 放行条件 |
 |---|---|---|---|---|---|
-| **V2-W0** | [P3.5-3D-V2-W0-S1](v2-w0-s1-tokyo-sources.md) | 东京都心 7 区 PLATEAU 2025 3D Tiles 实测源、新宿/涩谷景箱坐标锚点与 CC0 PBR/HDRI 资产台账 | **Claude Haiku 5.5** | `p35-3dv2-sources` / `feat/p35-3dv2-sources` | **立即开窗（工作树已建）** |
-| **V2-W0** | `P3.5-3D-V2-W0-S2` | 汇合封板后的 `integration/phase-3.5`（含 E1/E7）、根除 `decode.worker.ts` 生产 MIME 报错、重建双线 CJK 字体 | **Claude Opus 5.5** | `p35-3dv2-sync` / `feat/p35-3dv2-sync` | 等功能线 E1 合入封板 + 周末 Claude 额度就绪 |
+| **V2-W0** | [P3.5-3D-V2-W0-S1](v2-w0-s1-tokyo-sources.md) | 东京都心 7 区 PLATEAU 2025 3D Tiles 实测源、新宿/涩谷景箱坐标锚点与 CC0 PBR/HDRI 资产台账 | **Claude Sonnet 5.5**（原派 Haiku 5.5） | `p35-3dv2-sources` / `feat/p35-3dv2-sources` | **已合入 `e4f6513`** |
+| **V2-W0** | [P3.5-3D-V2-W0-S2](v2-w0-s2-sync.md) | 汇合封板后的 `integration/phase-3.5`（Wave 6 7/7）、根除 `decode.worker.ts` 生产 MIME 报错、重建双线 CJK 字体 | **Claude Opus 5.5** | `p35-3dv2-sync` / `feat/p35-3dv2-sync` | **已建树放行 · 立即开窗** |
 | **V2-W1** | `P3.5-3D-V2-W1-S1` | `3d-tiles-renderer` 真 PLATEAU 东京都心 7 区实时流式 + GSI 5 m 地形 + 统一四时段写实城市着色器（替换 13 个假盒子） | **Gemini 4 Neon** | `p35-3dv2-plateau-city` / `feat/p35-3dv2-plateau-city` | 等 `V2-W0-S1` & `V2-W0-S2` 合入 |
 | **V2-W1** | `P3.5-3D-V2-W1-S2` | `toktx` CC0 KTX2 PBR 写实材质库 + `postprocessing` / `N8AO` / 选择性 `HDR Bloom` / 物理大气天空与 HDRI 反射 | **Gemini 4 Neon** | `p35-3dv2-pbr-postfx` / `feat/p35-3dv2-pbr-postfx` | 等 `V2-W0-S1` & `V2-W0-S2` 合入 |
 | **V2-W1** | `P3.5-3D-V2-W1-S3` | 全面解放自由 3D 轨道与自由环顾相机 + 山手线全环/中央线多列车同步运行 + 本地 SQLite 足迹夜景发光光带 | **Claude Opus 5.5** | `p35-3dv2-camera-sim` / `feat/p35-3dv2-camera-sim` | 等 `V2-W0-S2` 合入 |
