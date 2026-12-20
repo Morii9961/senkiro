@@ -28,7 +28,11 @@ import type {
 } from '../plateau/tokyo-plateau-city-layer.ts';
 import type { PhysicalSkyAndHdriRigOptions } from '../postfx/physical-sky-hdri-rig.ts';
 import type { V2PostFxDiagnostics, V2PostFxPipelineOptions } from '../postfx/v2-postfx-pipeline.ts';
-import type { TrainAnchor } from '../sim/multi-train-scene-driver.ts';
+import type {
+  SeriesGlbTemplateResult,
+  TrainAnchor,
+  TrainSeriesAppearance,
+} from '../sim/multi-train-scene-driver.ts';
 import type { StationBoardBroadcaster } from '../sim/station-board-broadcaster.ts';
 import type {
   GsiTerrainStats,
@@ -57,14 +61,33 @@ export type HeroDioramaAssetState = 'plateau_base_only' | 'loading' | 'mounted' 
 
 export type TokyoV2NetworkStatus = 'online' | 'degraded_offline' | 'offline_fixture';
 
+/** GSI DEM ground sampler in EPSG:6677 metres → TP metres (`null` when no tile covers it). */
+export type GroundElevationSampler = (eastM: number, northM: number) => number | null;
+
 export interface HeroDioramaLoadContext {
   readonly dioramaId: TokyoV2DioramaId;
   readonly qualityTier: QualityTier;
   readonly registry: GpuResourceRegistry;
   readonly signal: AbortSignal;
+  /** V2-W3-S2 · Live GSI terrain sampler used to drop the diorama onto real ground. */
+  readonly sampleGroundElevationTpM?: GroundElevationSampler;
 }
 
-export interface MountedHeroDiorama {
+/**
+ * Live runtime hooks shared by hero dioramas and shared fixtures (V2-W3-S2). The engine calls
+ * every hook that is present; all of them are optional so Wave 2 static mounts stay valid.
+ */
+export interface V2DynamicFixtureHooks {
+  /** Platform board state changes (ATOS, timing indicator, signals, repeater). */
+  readonly updateBoard?: (snapshot: StationLiveBoardSnapshot) => void;
+  readonly updateSolarAltitude?: (solarAltitudeDeg: number) => void;
+  /** Continuous `0..1440` JST solar axis (station clock hands). */
+  readonly updateSolarMinutesJst?: (minutes: number) => void;
+  /** Per-frame tick (ATOS bilingual rotation and `< 250 m` approach flash). */
+  readonly update?: (dtSec: number) => void;
+}
+
+export interface MountedHeroDiorama extends V2DynamicFixtureHooks {
   readonly dioramaId: TokyoV2DioramaId;
   readonly root: THREE.Object3D;
   readonly label: string;
@@ -83,12 +106,22 @@ export interface HeroDioramaLoader {
   load(ctx: HeroDioramaLoadContext): Promise<MountedHeroDiorama | null>;
 }
 
-export interface MountedSharedFixtures {
+export interface MountedSharedFixtures extends V2DynamicFixtureHooks {
   readonly root: THREE.Object3D;
   readonly fixtureCount: number;
-  readonly updateBoard?: (snapshot: StationLiveBoardSnapshot) => void;
-  readonly updateSolarAltitude?: (solarAltitudeDeg: number) => void;
+  /** Hide stand-in clusters inside a hero diorama once its own fixtures are mounted. */
+  readonly setHeroDioramaActive?: (dioramaId: TokyoV2DioramaId | null) => void;
   dispose(): void;
+}
+
+export interface SharedFixtureMountContext {
+  readonly scene: THREE.Scene;
+  readonly registry: GpuResourceRegistry;
+  readonly qualityTier: QualityTier;
+  /** V2-W3-S2 · Sandbox schedule, so fixtures can stand where simulated trains stop. */
+  readonly schedule?: MultiTrainSchedule;
+  readonly platforms?: readonly HeroPlatformSpec[];
+  readonly sampleGroundElevationTpM?: GroundElevationSampler;
 }
 
 /**
@@ -97,11 +130,7 @@ export interface MountedSharedFixtures {
  */
 export interface SharedFixtureProvider {
   readonly id: string;
-  mount(ctx: {
-    readonly scene: THREE.Scene;
-    readonly registry: GpuResourceRegistry;
-    readonly qualityTier: QualityTier;
-  }): MountedSharedFixtures;
+  mount(ctx: SharedFixtureMountContext): MountedSharedFixtures;
 }
 
 export interface TokyoV2SceneEngineOptions {
@@ -143,6 +172,8 @@ export interface TokyoV2SceneEngineOptions {
   readonly heroDioramaLoader?: HeroDioramaLoader | null;
   /** Pluggable Wave 2 shared railway fixtures provider. */
   readonly sharedFixtureProvider?: SharedFixtureProvider | null;
+  /** V2-W3-S2 · Real fleet GLB consist templates keyed by `vehicleSeriesLabel`. */
+  readonly trainSeriesTemplates?: Readonly<Partial<Record<string, THREE.Object3D>>>;
 }
 
 export interface TokyoV2SceneSnapshot {
@@ -155,6 +186,8 @@ export interface TokyoV2SceneSnapshot {
   readonly heroAssetState: HeroDioramaAssetState;
   readonly heroAssetLabel: string;
   readonly sharedFixturesCount: number;
+  /** V2-W3-S2 · `'glb'` once a real fleet consist replaced the proxy massing for that series. */
+  readonly trainFleetAppearance: Readonly<Record<string, TrainSeriesAppearance>>;
   readonly activeHub: TokyoHubId | null;
   readonly solarMinutesJst: number;
   readonly solarJstIso: string;
@@ -214,6 +247,11 @@ export interface TokyoV2SceneEngineController {
   setViewport(width: number, height: number, dpr?: number): void;
   setHeroDioramaLoader(loader: HeroDioramaLoader | null): void;
   setSharedFixtureProvider(provider: SharedFixtureProvider | null): void;
+  /** V2-W3-S2 · Inject (or with `null` revert) a real fleet GLB consist for one series. */
+  setTrainSeriesGlbTemplate(
+    series: string,
+    template: THREE.Object3D | null,
+  ): SeriesGlbTemplateResult;
   resetCamera(): void;
   getState(): TokyoV2SceneSnapshot;
   onEvent(listener: SceneEngineEventListener): () => void;

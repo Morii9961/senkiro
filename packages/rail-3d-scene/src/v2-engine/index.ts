@@ -1,17 +1,57 @@
 export {
+  SANDBOX_FLEET_SERIES,
+  type SandboxFleetSeries,
+  type SeriesGlbTemplateResult,
+  type TrainSeriesAppearance,
+} from '../sim/multi-train-scene-driver.ts';
+export {
+  createV2HeroDioramaLoader,
+  findHeroHooks,
+  type HeroGroundSource,
+  heroAnchorLocalPosition,
+  type ResolvedHeroGround,
+  resolveHeroGroundElevation,
+  resolveHeroHookFixture,
+  V2_HERO_DIORAMA_SPECS,
+  V2_HERO_HOOK_TABLE,
+  type V2HeroDioramaLoaderOptions,
+  type V2HeroDioramaSpec,
+  type V2MountedHeroDiorama,
+} from './hero-diorama-loader.ts';
+export {
+  type BindV2DynamicSlotsOptions,
+  bindV2DynamicSlots,
+  computePlatformClusterFrame,
+  createV2SharedFixtureProvider,
+  loadV2FleetConsistTemplates,
+  matchesSlotName,
+  mountLuminairesOnSockets,
+  V2_FLEET_CONSIST_GLB_PATHS,
+  V2_PLATFORM_CLUSTER_LAYOUT,
+  type V2DynamicSlotBinding,
+  type V2DynamicSlotCounts,
+  type V2GlbLoadFn,
+  type V2MountedSharedFixtures,
+  type V2PlatformClusterFrame,
+  V2SharedFixtureLibrary,
+  type V2SharedFixtureProviderOptions,
+} from './shared-fixture-provider.ts';
+export {
   clampSolarMinutesJst,
   DEFAULT_V2_SOLAR_DATE_ISO,
   formatSolarMinutesJst,
   solarMinutesJstToIso,
   V2_PRESET_SOLAR_MINUTES_JST,
 } from './solar-time.ts';
-export { createTokyoV2SceneEngine } from './tokyo-v2-scene-engine.ts';
+export { boardSnapshotToAtosState, createTokyoV2SceneEngine } from './tokyo-v2-scene-engine.ts';
 export type {
+  GroundElevationSampler,
   HeroDioramaAssetState,
   HeroDioramaLoadContext,
   HeroDioramaLoader,
   MountedHeroDiorama,
   MountedSharedFixtures,
+  SharedFixtureMountContext,
   SharedFixtureProvider,
   TokyoV2DioramaId,
   TokyoV2NetworkStatus,
@@ -19,4 +59,5 @@ export type {
   TokyoV2SceneEngineOptions,
   TokyoV2SceneMode,
   TokyoV2SceneSnapshot,
+  V2DynamicFixtureHooks,
 } from './types.ts';
