@@ -1,8 +1,11 @@
 import { join } from 'node:path';
-import { expect } from '@playwright/test';
+import { expect, type Page } from '@playwright/test';
 import { kansaiTrackGraph } from '@senkiro/data-kansai';
 import type { Map as MaplibreMap } from 'maplibre-gl';
+import { RIDE_ENTRY_COPY } from '../../src/features/journey/ride-entry-copy.ts';
+import { LANGUAGE_NAMES, MESSAGES } from '../../src/i18n/messages.ts';
 import {
+  date,
   entry,
   openEntry,
   pickEntry,
@@ -163,3 +166,157 @@ if (output) {
     }
   }
 }
+
+async function assertEntryPlaceholdersFit(
+  page: Page,
+  lang: 'zh-CN' | 'ja' | 'en',
+  pane: 'half' | 'full',
+  zoom200 = false,
+) {
+  await page.goto(`/journey?view=record&lang=${lang}&theme=light&date=${date}&pane=${pane}`);
+  const form = page.locator('[data-ride-entry]');
+  await expect(form).toBeVisible();
+  if (zoom200) {
+    await page.evaluate(() => {
+      document.documentElement.style.fontSize = '200%';
+    });
+  }
+  const copy = RIDE_ENTRY_COPY[lang];
+  for (const label of [copy.board, copy.alight, copy.via]) {
+    const input = form.getByRole('combobox', { name: label, exact: true });
+    await expect(input).toBeVisible();
+    await input.scrollIntoViewIfNeeded();
+    const fit = await input.evaluate((element) => {
+      const el = element as HTMLInputElement;
+      const formEl = el.closest('[data-ride-entry]');
+      const formRect = formEl?.getBoundingClientRect();
+      const rect = el.getBoundingClientRect();
+      const cs = getComputedStyle(el);
+      const canvas = document.createElement('canvas');
+      const ctx = canvas.getContext('2d');
+      if (ctx) {
+        ctx.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+      }
+      const placeholderWidth = ctx && el.placeholder ? ctx.measureText(el.placeholder).width : 0;
+      const availableWidth =
+        rect.width -
+        (Number.parseFloat(cs.borderLeftWidth) || 0) -
+        (Number.parseFloat(cs.borderRightWidth) || 0) -
+        (Number.parseFloat(cs.paddingLeft) || 0) -
+        (Number.parseFloat(cs.paddingRight) || 0);
+      return {
+        placeholderWidth,
+        availableWidth,
+        rectRight: rect.right,
+        formRight: formRect?.right ?? Number.POSITIVE_INFINITY,
+        docOverflow: document.documentElement.scrollWidth - window.innerWidth,
+      };
+    });
+    expect(fit.placeholderWidth).toBeLessThanOrEqual(fit.availableWidth);
+    expect(fit.rectRight).toBeLessThanOrEqual(fit.formRight + 1);
+    expect(fit.docOverflow).toBeLessThanOrEqual(1);
+  }
+}
+
+test('station entry placeholders fit across zh-CN, ja, en in half/full/mobile/200% zoom and support keyboard via entry @cross', async ({
+  page,
+}) => {
+  const errors = watchErrors(page);
+
+  for (const lang of ['zh-CN', 'ja', 'en'] as const) {
+    for (const pane of ['half', 'full'] as const) {
+      await assertEntryPlaceholdersFit(page, lang, pane);
+    }
+  }
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const lang of ['en', 'ja', 'zh-CN'] as const) {
+    await assertEntryPlaceholdersFit(page, lang, 'half');
+  }
+
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await assertEntryPlaceholdersFit(page, 'en', 'half', true);
+
+  // Reset zoom and verify keyboard selection on Via station plus clear-button clearance.
+  await page.evaluate(() => {
+    document.documentElement.style.fontSize = '';
+  });
+  await page.goto(`/journey?view=record&lang=en&theme=light&date=${date}&pane=half`);
+  const form = page.locator('[data-ride-entry]');
+  const viaInput = form.getByRole('combobox', { name: RIDE_ENTRY_COPY.en.via, exact: true });
+  await viaInput.scrollIntoViewIfNeeded();
+  const emptyPaddingRight = await viaInput.evaluate(
+    (el) => Number.parseFloat(getComputedStyle(el).paddingRight) || 0,
+  );
+  expect(emptyPaddingRight).toBeLessThan(20);
+
+  await viaInput.fill('Kyoto');
+  await viaInput.press('ArrowDown');
+  await expect(viaInput).toHaveAttribute('aria-activedescendant');
+  await viaInput.press('Enter');
+  await expect(viaInput).not.toHaveValue('');
+  const filledPaddingRight = await viaInput.evaluate(
+    (el) => Number.parseFloat(getComputedStyle(el).paddingRight) || 0,
+  );
+  expect(filledPaddingRight).toBeGreaterThanOrEqual(40);
+
+  const clearVia = form.getByRole('button', {
+    name: `${RIDE_ENTRY_COPY.en.clear} ${RIDE_ENTRY_COPY.en.via}`,
+  });
+  await expect(clearVia).toBeVisible();
+  await clearVia.click();
+  await expect(viaInput).toHaveValue('');
+  expect(errors).toEqual([]);
+});
+
+test('switching UI language preserves entered boarding, alighting and via stations @cross', async ({
+  page,
+}) => {
+  const errors = watchErrors(page);
+  await page.goto(`/journey?view=record&lang=en&theme=light&date=${date}&pane=half`);
+  const form = page.locator('[data-ride-entry]');
+  await expect(form).toBeVisible();
+
+  await pickEntry(form, RIDE_ENTRY_COPY.en.board, yodoyabashi);
+  await pickEntry(form, RIDE_ENTRY_COPY.en.alight, airport);
+  await pickEntry(form, RIDE_ENTRY_COPY.en.via, 'sk:station:kansai:jr-west-ksj-008072');
+
+  await page.getByRole('button', { name: MESSAGES.en.shell.preferences }).click();
+
+  await page.getByRole('radio', { name: LANGUAGE_NAMES.ja }).click();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'ja');
+  await expect(
+    form.getByRole('combobox', { name: RIDE_ENTRY_COPY.ja.board, exact: true }),
+  ).toHaveValue(/淀屋橋/);
+  await expect(
+    form.getByRole('combobox', { name: RIDE_ENTRY_COPY.ja.alight, exact: true }),
+  ).toHaveValue(/関西空港/);
+  await expect(
+    form.getByRole('combobox', { name: RIDE_ENTRY_COPY.ja.via, exact: true }),
+  ).toHaveValue(/日根野/);
+
+  await page.getByRole('radio', { name: LANGUAGE_NAMES['zh-CN'] }).click();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'zh-CN');
+  await expect(
+    form.getByRole('combobox', { name: RIDE_ENTRY_COPY['zh-CN'].board, exact: true }),
+  ).toHaveValue(/淀屋桥/);
+  await expect(
+    form.getByRole('combobox', { name: RIDE_ENTRY_COPY['zh-CN'].alight, exact: true }),
+  ).toHaveValue(/関西空港/);
+  await expect(
+    form.getByRole('combobox', { name: RIDE_ENTRY_COPY['zh-CN'].via, exact: true }),
+  ).toHaveValue(/日根野/);
+
+  await page.getByRole('radio', { name: LANGUAGE_NAMES.en }).click();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(
+    form.getByRole('combobox', { name: RIDE_ENTRY_COPY.en.board, exact: true }),
+  ).toHaveValue(/Yodoyabashi/);
+  await expect(
+    form.getByRole('combobox', { name: RIDE_ENTRY_COPY.en.alight, exact: true }),
+  ).toHaveValue(/関西空港/);
+  await expect(
+    form.getByRole('combobox', { name: RIDE_ENTRY_COPY.en.via, exact: true }),
+  ).toHaveValue(/日根野/);
+  expect(errors).toEqual([]);
+});

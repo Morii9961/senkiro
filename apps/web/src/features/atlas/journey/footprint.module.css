@@ -535,9 +535,9 @@
     display: none;
   }
 
-  /* Zoom and sources move under the top bar, clear of the bottom sheet. */
+  /* Zoom and sources move under the top bar (including wrapped English labels), clear of the bottom sheet. */
   .mapFrame :global(.maplibregl-ctrl-bottom-right) {
-    top: 4.5rem;
+    top: 6rem;
     bottom: auto;
   }
 }

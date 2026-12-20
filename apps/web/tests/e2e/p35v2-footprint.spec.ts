@@ -9,7 +9,10 @@
  */
 import { expect, type Page } from '@playwright/test';
 import { getJapanPrefecture } from '@senkiro/data-japan';
+import { ATLAS_JOURNEY_MESSAGES } from '../../src/features/atlas/journey/atlas-journey-messages.ts';
 import { footprintJumpBounds } from '../../src/features/atlas/journey/footprint-scopes.ts';
+import { MESSAGES } from '../../src/i18n/messages.ts';
+import { collectPageErrors } from './console-errors.ts';
 import { testForSpecFile } from './windows-spec-isolation.ts';
 
 const test = testForSpecFile(import.meta.url);
@@ -304,4 +307,162 @@ test('footprint works as a bottom sheet on a phone @cross @render', async ({ pag
   await expect(page.locator('[data-footprint-evidence] [data-segment-evidence]')).toBeVisible();
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   expect(overflow).toBeLessThanOrEqual(1);
+});
+
+async function assertFootprintLocaleControls(
+  page: Page,
+  lang: 'zh-CN' | 'ja' | 'en',
+  pane: 'full' | 'half',
+) {
+  await page.goto(`/?module=journey&view=footprint&lang=${lang}&pane=${pane}`);
+  await expect(page.locator('[data-footprint-screen]')).toBeVisible();
+  await expect(page.locator('[data-atlas-journey-map]')).toHaveAttribute(
+    'data-map-status',
+    'ready',
+  );
+  const select = page.getByRole('combobox', { name: ATLAS_JOURNEY_MESSAGES[lang].modeLine });
+  await expect(select).toBeVisible();
+  // Wait for the lazy Kanto catalog so the longest English line options are loaded.
+  await expect(select.locator('optgroup')).toHaveCount(2, { timeout: 20_000 });
+  await select.scrollIntoViewIfNeeded();
+
+  const layout = await select.evaluate((element, prefsLabel) => {
+    const panel = element.closest('[data-footprint-panel]');
+    const selRect = element.getBoundingClientRect();
+    const panelRect = panel?.getBoundingClientRect();
+    const hit = document.elementFromPoint(selRect.right - 8, selRect.top + selRect.height / 2);
+    const arrowHit = hit !== null && (hit === element || element.contains(hit));
+
+    const prefsBtn = Array.from(document.querySelectorAll('button[aria-controls]')).find(
+      (btn) =>
+        btn.textContent?.includes(prefsLabel) || btn.getAttribute('aria-label') === prefsLabel,
+    );
+    const dock = prefsBtn?.closest('section');
+    const brand = prefsBtn?.parentElement?.querySelector('p');
+    const svg = prefsBtn?.querySelector('svg');
+    const prefsRect = prefsBtn?.getBoundingClientRect();
+    const dockRect = dock?.getBoundingClientRect();
+    const brandRect = brand?.getBoundingClientRect();
+    const svgRect = svg?.getBoundingClientRect();
+
+    return {
+      selectLeft: selRect.left,
+      selectRight: selRect.right,
+      panelLeft: panelRect?.left ?? -1,
+      panelRight: panelRect?.right ?? -1,
+      scrollWidth: element.scrollWidth,
+      clientWidth: element.clientWidth,
+      arrowHit,
+      docOverflow: document.documentElement.scrollWidth - window.innerWidth,
+      prefsRightOverflow: prefsRect && dockRect ? prefsRect.right - dockRect.right : null,
+      prefsOverlapsBrand:
+        prefsRect && brandRect
+          ? prefsRect.left < brandRect.right - 1 &&
+            prefsRect.bottom > brandRect.top + 1 &&
+            prefsRect.top < brandRect.bottom - 1
+          : false,
+      prefsSvgWidth: svgRect?.width ?? null,
+    };
+  }, MESSAGES[lang].shell.preferences);
+
+  expect(layout.selectLeft).toBeGreaterThanOrEqual(layout.panelLeft - 1);
+  expect(layout.selectRight).toBeLessThanOrEqual(layout.panelRight - 2);
+  expect(layout.scrollWidth).toBeLessThanOrEqual(layout.clientWidth + 1);
+  expect(layout.arrowHit).toBe(true);
+  expect(layout.docOverflow).toBeLessThanOrEqual(1);
+  if (layout.prefsRightOverflow !== null) {
+    expect(layout.prefsRightOverflow).toBeLessThanOrEqual(1);
+    expect(layout.prefsOverlapsBrand).toBe(false);
+    expect(layout.prefsSvgWidth ?? 0).toBeGreaterThanOrEqual(15);
+  }
+  return select;
+}
+
+test('By line select and Display settings fit zh-CN, ja, en in full and half panes @cross', async ({
+  page,
+}) => {
+  const errors = collectPageErrors(page);
+
+  for (const lang of ['zh-CN', 'ja', 'en'] as const) {
+    for (const pane of ['full', 'half'] as const) {
+      const select = await assertFootprintLocaleControls(page, lang, pane);
+      if (lang === 'en' && pane === 'full') {
+        await select.focus();
+        await expect(select).toBeFocused();
+        await select.selectOption('sk:line:kansai:osaka-metro-midosuji');
+        await expect(page.locator('[data-footprint-focus]')).toHaveAttribute(
+          'data-footprint-focus',
+          'line',
+        );
+        await select.selectOption('');
+        await expect(page.locator('[data-footprint-focus]')).toHaveAttribute(
+          'data-footprint-focus',
+          'area',
+        );
+      }
+    }
+  }
+  expect(errors).toEqual([]);
+});
+
+test('By line select and Display settings hold at 390px mobile and 200% text scaling @cross', async ({
+  page,
+}) => {
+  const errors = collectPageErrors(page);
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const lang of ['en', 'ja', 'zh-CN'] as const) {
+    await assertFootprintLocaleControls(page, lang, 'full');
+  }
+
+  await page.setViewportSize({ width: 1440, height: 900 });
+  for (const lang of ['en', 'ja'] as const) {
+    await page.goto(`/?module=journey&view=footprint&lang=${lang}&pane=full`);
+    await expect(page.locator('[data-footprint-screen]')).toBeVisible();
+    await expect(page.locator('[data-atlas-journey-map]')).toHaveAttribute(
+      'data-map-status',
+      'ready',
+    );
+    await page.evaluate(() => {
+      document.documentElement.style.fontSize = '200%';
+    });
+    const select = page.getByRole('combobox', { name: ATLAS_JOURNEY_MESSAGES[lang].modeLine });
+    await expect(select.locator('optgroup')).toHaveCount(2, { timeout: 20_000 });
+    await select.scrollIntoViewIfNeeded();
+    const scaled = await select.evaluate((element) => {
+      const panel = element.closest('[data-footprint-panel]');
+      const selRect = element.getBoundingClientRect();
+      const panelRect = panel?.getBoundingClientRect();
+      const hit = document.elementFromPoint(selRect.right - 8, selRect.top + selRect.height / 2);
+      const prefsBtn = document.querySelector('button[aria-controls]');
+      const dock = prefsBtn?.closest('section');
+      const brand = prefsBtn?.parentElement?.querySelector('p');
+      const svg = prefsBtn?.querySelector('svg');
+      const prefsRect = prefsBtn?.getBoundingClientRect();
+      const dockRect = dock?.getBoundingClientRect();
+      const brandRect = brand?.getBoundingClientRect();
+      const svgRect = svg?.getBoundingClientRect();
+      return {
+        selectRight: selRect.right,
+        panelRight: panelRect?.right ?? -1,
+        arrowHit: hit !== null && (hit === element || element.contains(hit)),
+        docOverflow: document.documentElement.scrollWidth - window.innerWidth,
+        prefsRightOverflow: prefsRect && dockRect ? prefsRect.right - dockRect.right : 0,
+        prefsOverlapsBrand:
+          prefsRect && brandRect
+            ? prefsRect.left < brandRect.right - 1 &&
+              prefsRect.bottom > brandRect.top + 1 &&
+              prefsRect.top < brandRect.bottom - 1
+            : false,
+        prefsSvgWidth: svgRect?.width ?? 0,
+      };
+    });
+    expect(scaled.selectRight).toBeLessThanOrEqual(scaled.panelRight - 2);
+    expect(scaled.arrowHit).toBe(true);
+    expect(scaled.docOverflow).toBeLessThanOrEqual(1);
+    expect(scaled.prefsRightOverflow).toBeLessThanOrEqual(1);
+    expect(scaled.prefsOverlapsBrand).toBe(false);
+    expect(scaled.prefsSvgWidth).toBeGreaterThanOrEqual(15);
+  }
+  expect(errors).toEqual([]);
 });
