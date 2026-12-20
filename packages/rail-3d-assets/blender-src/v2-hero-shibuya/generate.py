@@ -18,7 +18,7 @@ bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
 scene.unit_settings.system = 'METRIC'
 scene.unit_settings.scale_length = 1
-evidence = json.loads((HERE / "anchors.json").read_text(encoding="utf8"))
+evidence = json.loads((HERE / "anchors.odbl.json").read_text(encoding="utf8"))
 city = evidence["city"]
 out = HERE if "--" in sys.argv else PKG / "assets/glb" / ("v2-hero-" + city)
 out.mkdir(parents=True, exist_ok=True)

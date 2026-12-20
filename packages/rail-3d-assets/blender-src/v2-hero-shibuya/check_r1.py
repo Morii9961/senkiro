@@ -3,7 +3,7 @@ from pathlib import Path
 from math import dist
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.ops.import_scene.gltf(filepath=str(Path('../../assets/glb/v2-hero-shibuya/r1/shibuya.glb').resolve()))
-ways=json.loads(Path('ways.json').read_text())
+ways=json.loads(Path('ways.odbl.json').read_text())
 scene=bpy.context.scene
 for name,first,last in [('south',355248083,1033129756), ('north',355248080,355248080), ('west',355248078,355248078), ('east',355248081,355248081), ('diagonal',754454449,754454449)]:
     obj=scene.objects[name]

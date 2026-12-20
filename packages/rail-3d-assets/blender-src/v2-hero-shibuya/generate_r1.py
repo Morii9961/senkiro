@@ -19,7 +19,7 @@ bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
 scene.unit_settings.system = 'METRIC'
 scene.unit_settings.scale_length = 1
-evidence = json.loads((HERE / "anchors.json").read_text(encoding="utf8"))
+evidence = json.loads((HERE / "anchors.odbl.json").read_text(encoding="utf8"))
 city = evidence["city"]
 sys.path.insert(0, str(HERE))
 import review
@@ -61,7 +61,7 @@ yellow = material("tactile", "EEB43C", .08, .55)
 lamp = material("lamp_diffuser", "FFDFAD", light=1.45)
 sides = (-1, 1)
 
-ways = json.loads((HERE / "ways.json").read_text())
+ways = json.loads((HERE / "ways.odbl.json").read_text())
 enamel = material("ivory", "E1E1DA", .18, .46)
 teal = material("glazing", "688492", .34, .26)
 screen = material("screen_off", "263340", .21, .25)
