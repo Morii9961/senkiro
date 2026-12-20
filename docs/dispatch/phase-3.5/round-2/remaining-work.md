@@ -12,7 +12,7 @@
 | **`P3.5-W6-S4`** | 原 E1 | 跨段连络纪念票与覆盖快照 | Codex Sol | **已合入 `a0c7f00`** | `p35v2-connection-ticket` / `feat/p35v2-connection-ticket` |
 | **`P3.5-W6-S5`** | 原 E6 | [单段票详情先显示站名](#w6-s5-单段票详情先显示站名) | **Gemini 4 Neon** | **已合入 `10e0ebe`** | `E:\Workteree\SENKIRO\p35-w6-s5-ticket-names` / `feat/p35-w6-s5-ticket-names` |
 | **`P3.5-W6-S6`** | 原 E11 | [车辆筛选范围说明](#w6-s6-车辆筛选范围说明) | **Gemini 4 Neon** | **已合入 `bbbf326`** | `E:\Workteree\SENKIRO\p35-w6-s6-vehicle-filter` / `feat/p35-w6-s6-vehicle-filter` |
-| **`P3.5-W6-S7`** | 原 E8 | [英日文控件与服务名](#w6-s7-英日文控件与服务名) | **Gemini 4 Neon** | **已建树放行 · 立即开窗** | `E:\Workteree\SENKIRO\p35-w6-s7-locale-fit` / `feat/p35-w6-s7-locale-fit` |
+| **`P3.5-W6-S7`** | 原 E8 | [英日文控件与服务名](#w6-s7-英日文控件与服务名) | **Gemini 4 Neon** | **已合入 `41e7588`** | `E:\Workteree\SENKIRO\p35-w6-s7-locale-fit` / `feat/p35-w6-s7-locale-fit` |
 
 > **方案 A 收尾边界**：`W6-S5 / W6-S6 / W6-S7` 三单写区完全互斥，全部由 **Gemini 4 Neon** 并行完成后合入 `integration/phase-3.5`，功能线随即封板并与 3D 并行线（`integration/phase-3.5-3d`）汇合进入 **SENKIRO 3D v2**。原 `E5 / E12 / E9 / E2 / WK / 独立 GATE` 全部归档延期或并入最终终验（见文末）。
 
@@ -66,6 +66,8 @@
 1. **M1**　复拍英文 `By line` 箭头、英日文经由站占位、`Display settings` 折行，追溯 Route 的“特急”及站名分别来自 UI、服务记录还是原名回退。
 2. **M2**　先处理选框溢出与裁切，保留完整无障碍名称、焦点和文字缩放；设置折行仅在影响使用时修；服务名若属可译 UI 先列出路径报批，数据缺译保留原名并记录来源缺口。
 3. **M3**　中日英在半屏和整页均能看清控件、操作下拉、输入经由站，切换语言不丢输入；补 200% 缩放与键盘检查，禁止用隐藏溢出或臆译站名掩盖问题。
+
+- **验收：合入（2026-12-20 · Wave 6 封板）**：回交 `7d32f28e0f1ad848d9e22e1a8bca1defaef7ccd4`（代码 `02076c5`），三笔提交署名核验通过，7 处改动 100% 落于 `ownedPaths`；无冲突 `--no-ff` 合入 `41e7588e5904ba9723d9ce23f77d41b06b299827`。集成树实跑封板校验全绿：`fonts:check`（1,809 CJK 100%）、`pnpm check`（Biome 702 文件 + 15/15 typecheck）、全仓 15 包 `pnpm test` 1,291 项全过、`pnpm build` 15/15 全过；工单侧四浏览器 `p35v2-footprint.spec.ts` + `p35v2-entry.spec.ts` 31/31 通过、52 张三语明暗与 200% 缩放截图零溢出。Route「特急」与缺译站名（日根野、関西空港、`kansai-rail.pmtiles` 非枢纽 `label_en`）保留原名并登记缺口。Wave 6 至此 7/7 全部合入，`integration/phase-3.5` 封板就绪，待 `P3.5-3D-V2-W0-S2` 汇合双线。
 
 ## 已延期或并入后续的旧项（方案 A 裁定归档）
 

@@ -4,14 +4,14 @@
 
 **2026-12-17 统一总控接管（Gemini 4 Neon）**：原 W5-S4 复核留下的 `E1–E12` 编号已统一重命名为 **Wave 6（`P3.5-W6-S1` ～ `P3.5-W6-S7`）**。`W6-S1`～`W6-S4`（原 E3、E4/E10、E7、E1）均已合入；当前立即并行开窗 **`W6-S5`（站名）、`W6-S6`（车辆筛选）、`W6-S7`（英日文控件）** 三单交 **Gemini 4 Neon** 收尾。其余 `E5 / E12 / E9 / E2 / WK` 延期归档，独立三轮终验并入双线汇合后的 **SENKIRO 3D v2 终验（`P3.5-3D-V2-W4`）**。下表 15 单统计原计划（W3–W5），后接 Wave 6 七单。
 
-快照 2026-12-18T12:58:00+08:00 · 协议 1.1 · 项目 ID `senkiro.main` · 统一总控 P3.5-Coord（Gemini 4 Neon） · [第二轮总控交接](../dispatch/phase-3.5/round-2/COORD-HANDOFF.md) · [署名更正与新旧 SHA](../dispatch/mvp-revision/commit-attribution.md)
+快照 2026-12-20T11:15:00+08:00 · 协议 1.1 · 项目 ID `senkiro.main` · 统一总控 P3.5-Coord（Gemini 4 Neon） · [第二轮总控交接](../dispatch/phase-3.5/round-2/COORD-HANDOFF.md) · [署名更正与新旧 SHA](../dispatch/mvp-revision/commit-attribution.md)
 
 **Phase 3.5 第二轮原定 15 单（W3–W5）及 Wave 6 前四单（`W6-S1`～`W6-S4`）均已合入集成线，尚未发布到 `main`。** 最新集成复验 1,283 项单测通过，四配置全量 325 过、2 项按需截图跳过，耗时 52.6 分钟。参见[9 条原话与原图](../dispatch/mvp-revision/original-round-2.md)、[总控裁定](../dispatch/phase-3.5/round-2/w5-s4-exit.md#总控复核与裁定2026-12-16)和[W6-S3/S4 验收](../dispatch/phase-3.5/round-2/e1-e7-followup.md)。
 
 **第一轮 19 个单元于 2026-12-09 发布到 `main@a489c20`。** 包括原定 9 单（Exit Gate 3.5）、F1–F3、Exhibition Timetable UI 重构和 R1–R6。参见[第一轮派单与验收记录](../dispatch/phase-3.5/README.md)、[署名规则](../dispatch/HANDOFF_PROTOCOL.md)和[历史提交对照表](../dispatch/mvp-revision/commit-sha-map.csv)。
 
 <!-- R2-BOARD:BEGIN（由 project-status.json 生成，勿手改） -->
-**第二轮会话状态**（更新于 2026-12-18 12:58）：共 15 单 · 已合入 15
+**第二轮会话状态**（更新于 2026-12-20 11:15）：共 15 单 · 已合入 15
 
 | 单号 / 会话 | 内容 | 执行模型 | 状态 | 最近一次回执 | 下一步 |
 | --- | --- | --- | --- | --- | --- |
@@ -36,7 +36,7 @@
 | [P3.5-W6-S4](../dispatch/phase-3.5/round-2/e1-e7-followup.md) | 跨段连络纪念票与覆盖快照（原 E1） | Codex Sol | **已合入** | 82d0249 合入 a0c7f00，单测复验 1,283 过，四配置 325 过、2 按需跳过 | 无，保留覆盖日志 |
 | [P3.5-W6-S5](../dispatch/phase-3.5/round-2/remaining-work.md#w6-s5-单段票详情先显示站名) | 单段票详情先显示站名（原 E6） | Gemini 4 Neon | **已合入** | 3d2ac86 合入 10e0ebe（fonts 100%、check 15/15、票面单测 15/15、四端票面 E2E 20/20、18 截图零溢出） | 无，全仓全量回归留待双线终验 |
 | [P3.5-W6-S6](../dispatch/phase-3.5/round-2/remaining-work.md#w6-s6-车辆筛选范围说明) | 车辆筛选范围说明（原 E11） | Gemini 4 Neon | **已合入** | 7f5df4f 合入 bbbf326（fonts 100%、check 15/15、车辆单测 17/17、四端车辆 E2E 35/35、14 截图零溢出） | 无，全仓全量回归留待双线终验 |
-| [P3.5-W6-S7](../dispatch/phase-3.5/round-2/remaining-work.md#w6-s7-英日文控件与服务名) | 英日文控件与服务名（原 E8） | Gemini 4 Neon | **未开窗** | 已按 Wave 6 规范重命名并建树放行 | 立即开 Gemini 4 Neon 窗口，修截断并区分 UI 与地名回退 |
+| [P3.5-W6-S7](../dispatch/phase-3.5/round-2/remaining-work.md#w6-s7-英日文控件与服务名) | 英日文控件与服务名（原 E8） | Gemini 4 Neon | **已合入** | 7d32f28 合入 41e7588（封板全仓 15 包 1,291 单测与 build 全绿；四端 E2E 31/31、52 截图零溢出） | Wave 6 全部 7/7 封板，待双线合流终验 |
 | Blender 安装 | 安装 Blender 4.5 LTS | Claude Haiku 5.5（总控小会话） | **已合入** | Blender 5.3.1 已装好并核对（E:\Program Files\Blender Foundation\Blender 5.3） | 无 |
 <!-- R2-BOARD:END -->
 
