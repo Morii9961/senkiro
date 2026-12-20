@@ -1,0 +1,22 @@
+{
+  "file": "logo-of-tokyo-metro-tozai-line.svg",
+  "kind": "commons",
+  "operator": "東京メトロ",
+  "senkiroLineIds": [
+    "sk:line:kanto:tokyo-metro-tozai"
+  ],
+  "commonsTitle": "File:Logo of Tokyo Metro Tōzai Line.svg",
+  "commonsPage": "https://commons.wikimedia.org/wiki/File:Logo_of_Tokyo_Metro_T%C5%8Dzai_Line.svg",
+  "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/d/db/Logo_of_Tokyo_Metro_T%C5%8Dzai_Line.svg",
+  "author": "Tokyo Metro Co., Ltd.",
+  "license": "Public domain",
+  "licenseUrl": null,
+  "attributionRequired": false,
+  "commonsRestrictions": "trademarked",
+  "downloadedAt": "2026-12-13T03:30Z",
+  "bytes": 854,
+  "sha256": "a25ba68c2be6c717c7515921d255cefda29e9a28fa0d8e7b3e7e723254d806c3",
+  "sha1VerifiedAgainstCommons": "a96b4fdef4c3d8b576b7abd9e73c1147326f3198",
+  "modified": false,
+  "note": "Wikimedia Commons 上忠实重画官方样式的线路记号，原样入库、未改动。外观已与官方现场标识核对。"
+}

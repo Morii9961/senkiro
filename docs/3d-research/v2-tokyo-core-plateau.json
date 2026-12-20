@@ -1,0 +1,3158 @@
+{
+  "schemaVersion": "1.0.0",
+  "workOrder": "P3.5-3D-V2-W0-S1",
+  "milestone": "M1",
+  "generatedAt": "2026-12-19",
+  "executor": "Claude Sonnet 5.5",
+  "purpose": "东京都心 7 区 PLATEAU 2025 官方 3D Tiles 实测注册表 + assets.cms.plateau.reearth.io 浏览器 CORS 实测结论（纯调研台账，不含 3D Tiles 二进制）。",
+  "license": {
+    "name": "PLATEAU Site Policy / 公共データ利用規約（第1.0版）/ CC BY 4.0 互換",
+    "url": "https://www.mlit.go.jp/plateau/site-policy/",
+    "attributionTemplate": "出典：3D都市モデル（Project PLATEAU）{区名}（2025年度）（国土交通省・{区名}）を加工して作成",
+    "note": "沿用既有 spatial-license-registry.md 口径；本单未新增许可结论。"
+  },
+  "catalogSnapshot": {
+    "apiUrl": "https://api.plateauview.mlit.go.jp/datacatalog/plateau-datasets",
+    "retrievedAt": "2026-12-19",
+    "httpStatus": 200,
+    "sha256": "85373a51c4b049f5d01b36f5fe20ac04163829db6d023652d81742d1cf91d377",
+    "bytes": 9697495,
+    "datasetsCount": 7687,
+    "notes": "目录 API GET 实测 200 且 access-control-allow-origin:*（HEAD 返回 404，须用 GET）。7 区所用 URL 全取自该快照的 datasets[].url，再逐个 GET 实测。"
+  },
+  "methodology": {
+    "probe": "Node 24 fetch，带 Origin: http://localhost:5173 对 60 个 tileset.json 逐个 GET；解析 asset.version/extensionsUsed/root.boundingVolume.region（弧度→度）；再 GET 每个数据集的首个叶子内容瓦片，解析 b3dm 头与内嵌 glTF 的 extensionsUsed/图片 MIME。",
+    "scope": "60 个 tileset.json 与 60 个叶子瓦片全部 HTTP 200。叶子瓦片仅各抽样 1 个，不代表该数据集所有瓦片均使用同一扩展组合。",
+    "notProbed": [
+      "MVT 矢量瓦片（tran lod1/lod2）仅登记目录条目，未实测",
+      "地下街 ubld 之外的 frn/veg/luse/urf/fld 等类型不在本单范围",
+      "Firefox/Safari 的 CORS 行为未实测（仅 Chromium 内置浏览器）"
+    ]
+  },
+  "corsFinding": {
+    "host": "assets.cms.plateau.reearth.io",
+    "verdict": "DIRECT_FETCH_OK_FOR_SIMPLE_CORS_GET",
+    "summary": "浏览器直连可行：对 tileset.json 与 .b3dm/.glb 的简单跨域 GET（无自定义请求头、credentials 非 include）均返回 access-control-allow-origin:*，真实浏览器 fetch 成功。不得使用 credentials:\"include\" 或自定义请求头（会失败）。无需为 CORS 本身建开发代理；但仍建议加载器侧做 LRU 缓存与并发上限。",
+    "responseHeaders": {
+      "access-control-allow-origin": "*",
+      "access-control-expose-headers": "因对象而异：13101_bldg_lod1 样本为 Content-Type,Content-Encoding；13104_bldg_lod2 样本为 Content-Encoding, Content-Length, Content-Type, Date, Server, Transfer-Encoding, X-GUploader-UploadID, X-Google-Trace。均不影响 fetch 读取正文",
+      "cache-control": "public,max-age=3600",
+      "accept-ranges": "bytes",
+      "content-encoding": "gzip (tileset.json 与瓦片均传输压缩)",
+      "content-type (tileset.json)": "text/plain; charset=utf-8",
+      "content-type (tile)": "application/octet-stream",
+      "server": "UploadServer / Google Cloud Storage (via 1.1 google)"
+    },
+    "nodeFetchByOrigin": [
+      {
+        "origin": "http://localhost:5173",
+        "status": 200,
+        "acao": "*"
+      },
+      {
+        "origin": "https://senkiro.example",
+        "status": 200,
+        "acao": "*"
+      },
+      {
+        "origin": "null",
+        "status": 200,
+        "acao": "*"
+      }
+    ],
+    "nodeFetchNoOrigin": {
+      "status": 200,
+      "acao": "*"
+    },
+    "preflightOptions": {
+      "tile_noCustomHeader": {
+        "status": 200,
+        "headers": {
+          "access-control-allow-origin": "*",
+          "access-control-allow-methods": "GET,POST,PATCH,PUT,HEAD,OPTIONS",
+          "access-control-allow-headers": "Content-Type,Content-Encoding",
+          "access-control-max-age": "300",
+          "content-length": "0",
+          "cache-control": "private, max-age=0"
+        }
+      },
+      "tile_requestHeaderRange": {
+        "status": 200,
+        "headers": {
+          "content-length": "0",
+          "cache-control": "private, max-age=0"
+        }
+      },
+      "note": "OPTIONS 预检仅对无自定义头的请求返回 allow-origin:*/allow-methods:GET,POST,PATCH,PUT,HEAD,OPTIONS/allow-headers:Content-Type,Content-Encoding/max-age:300；对 Access-Control-Request-Headers:range 的预检返回 200 但不带 CORS 头。"
+    },
+    "realBrowserVerification": {
+      "environment": "Claude 桌面应用内置浏览器（Chromium 内核），页面源 https://example.com，跨域 fetch assets.cms.plateau.reearth.io",
+      "testedAt": "2026-12-19",
+      "results": {
+        "tilesetPlainGet": {
+          "status": 200,
+          "responseType": "cors",
+          "assetVersion": "1.0",
+          "ok": true
+        },
+        "tilePlainGet": {
+          "status": 200,
+          "bytes": 238068,
+          "magic": "b3dm",
+          "ok": true
+        },
+        "tileRangeHeader": {
+          "status": 206,
+          "ok": true,
+          "note": "Chromium 对简单 Range 头放行；Node 直测 Range 返回 200 全量（压缩转码）。Range 行为在不同客户端不一致，不得依赖。"
+        },
+        "tileCustomHeaderXTest": {
+          "ok": false,
+          "error": "Failed to fetch",
+          "reason": "allow-headers 仅 Content-Type,Content-Encoding"
+        },
+        "tileCredentialsInclude": {
+          "ok": false,
+          "error": "Failed to fetch",
+          "reason": "allow-origin 为通配 *，与 credentials 不兼容"
+        },
+        "latestProxyTilesetGet": {
+          "status": 200,
+          "ok": true
+        },
+        "catalogApiGet": {
+          "status": 200,
+          "ok": true
+        }
+      }
+    },
+    "loaderGuidelines": [
+      "fetch/XHR 使用 mode:\"cors\" 且 credentials:\"omit\"（默认 same-origin 不带凭据亦可）",
+      "不要给请求加 Authorization/X-* 等自定义头",
+      "不依赖 Range 做部分读取",
+      "瓦片 3600 s 公共缓存，可放心使用浏览器 HTTP 缓存",
+      "主控/下游单据 V2-W1-S1 可走直连流式；离线预切分仅作为性能/离线兜底而非 CORS 兜底"
+    ],
+    "fallbackIfPolicyChanges": "若日后 CORS 头被收紧：开发期用 Vite server.proxy 反代 assets.cms.plateau.reearth.io；生产期用离线编译的 256 m 分块（见 spatial-sources.json 的 processingNotes）。本次实测无需启用。",
+    "latestAliasEndpoints": {
+      "pattern": "https://api.plateauview.mlit.go.jp/datacatalog/3dtiles/{city}-{type}-{lod}-{texture|notexture}-latest/tileset.json",
+      "sampleChecked": "13104-bldg-lod2-texture-latest → 200, access-control-allow-origin:*, content-type application/json, asset.version 1.0",
+      "warning": "latest 别名的叶子内容 URI 解析规则未实测（首个叶子 uri 解析为空，疑为嵌套外部 tileset）；V2-W1-S1 首选直接用 datasets[].url（assets.cms…）而非别名。"
+    }
+  },
+  "wards": [
+    {
+      "wardCode": "13104",
+      "nameJa": "新宿区",
+      "nameEn": "Shinjuku-ku",
+      "nameZh": "新宿区",
+      "landmarks": "新宿站、大ガード、西新宿、歌舞伎町、新大久保",
+      "datasetYear": 2025,
+      "bboxBldgLod2Deg": {
+        "west": 139.673293,
+        "south": 35.673531,
+        "east": 139.744443,
+        "north": 35.729726,
+        "minHeightM": 53.00080678268509,
+        "maxHeightM": 332.2867915324242
+      },
+      "layers": [
+        {
+          "layerId": "bldg_lod1",
+          "catalogDatasetId": "13104_bldg_lod1",
+          "type": "bldg",
+          "lod": "1",
+          "hasTexture": true,
+          "datasetYear": 2025,
+          "url": "https://assets.cms.plateau.reearth.io/assets/73/013ea2-9947-4aee-9a16-d324594b5d3b/13104_shinjuku-ku_pref_2025_citygml_1_op_bldg_3dtiles_13104_shinjuku-ku_lod1/tileset.json",
+          "httpStatus": 200,
+          "tilesetBytesGzip": 17226,
+          "tilesetFormatVersion": "1.0",
+          "catalogFormatVersion": "1.0",
+          "rootBoundingVolume": "region",
+          "bboxDeg": {
+            "west": 139.673293,
+            "south": 35.673531,
+            "east": 139.744443,
+            "north": 35.729726,
+            "minHeightM": 53.00580678268514,
+            "maxHeightM": 282.3085734475683
+          },
+          "rootGeometricError": 344.80292098400486,
+          "rootRefine": "REPLACE",
+          "rootChildren": 4,
+          "tileContainer": "b3dm",
+          "sampleTile": {
+            "url": "https://assets.cms.plateau.reearth.io/assets/73/013ea2-9947-4aee-9a16-d324594b5d3b/13104_shinjuku-ku_pref_2025_citygml_1_op_bldg_3dtiles_13104_shinjuku-ku_lod1/data/data210.b3dm",
+            "httpStatus": 200,
+            "bytes": 123644,
+            "gltfGenerator": "FME 2024.1.3.0",
+            "gltfExtensionsUsed": [
+              "CESIUM_RTC",
+              "KHR_draco_mesh_compression"
+            ],
+            "imageMimeTypes": []
+          },
+          "usesDraco": true,
+          "usesWebpTexture": false,
+          "corsAllowOrigin": "*",
+          "sampleTileCorsAllowOrigin": "*",
+          "lastModified": "Thu, 17 Dec 2026 02:13:31 GMT"
+        },
+        {
+          "layerId": "bldg_lod2",
+          "catalogDatasetId": "13104_bldg_lod2",
+          "type": "bldg",
+          "lod": "2",
+          "hasTexture": true,
+          "datasetYear": 2025,
+          "url": "https://assets.cms.plateau.reearth.io/assets/bd/b65e04-6bec-44ac-9320-da09ce196d06/13104_shinjuku-ku_pref_2025_citygml_1_op_bldg_3dtiles_13104_shinjuku-ku_lod2/tileset.json",
+          "httpStatus": 200,
+          "tilesetBytesGzip": 53067,
+          "tilesetFormatVersion": "1.0",
+          "catalogFormatVersion": "1.0",
+          "rootBoundingVolume": "region",
+          "bboxDeg": {
+            "west": 139.673293,
+            "south": 35.673531,
+            "east": 139.744443,
+            "north": 35.729726,
+            "minHeightM": 53.00080678268509,
+            "maxHeightM": 332.2867915324242
+          },
+          "rootGeometricError": 344.8029600008704,
+          "rootRefine": "REPLACE",
+          "rootChildren": 4,
+          "tileContainer": "b3dm",
+          "sampleTile": {
+            "url": "https://assets.cms.plateau.reearth.io/assets/bd/b65e04-6bec-44ac-9320-da09ce196d06/13104_shinjuku-ku_pref_2025_citygml_1_op_bldg_3dtiles_13104_shinjuku-ku_lod2/data/data708.b3dm",
+            "httpStatus": 200,
+            "bytes": 238068,
+            "gltfGenerator": "FME 2024.1.3.0",
+            "gltfExtensionsUsed": [
+              "CESIUM_RTC",
+              "EXT_texture_webp",
+              "KHR_draco_mesh_compression"
+            ],
+            "imageMimeTypes": [
+              "image/webp"
+            ]
+          },
+          "usesDraco": true,
+          "usesWebpTexture": true,
+          "corsAllowOrigin": "*",
+          "sampleTileCorsAllowOrigin": "*",
+          "lastModified": "Thu, 17 Dec 2026 02:13:37 GMT"
+        },
+        {
+          "layerId": "bldg_lod2_no_texture",
+          "catalogDatasetId": "13104_bldg_lod2_no_texture",
+          "type": "bldg",
+          "lod": "2",
+          "hasTexture": false,
+          "datasetYear": 2025,
+          "url": "https://assets.cms.plateau.reearth.io/assets/60/2ddca9-285f-422c-b8e6-70661dfc6d49/13104_shinjuku-ku_pref_2025_citygml_1_op_bldg_3dtiles_13104_shinjuku-ku_lod2_no_texture/tileset.json",
+          "httpStatus": 200,
+          "tilesetBytesGzip": 53067,
+          "tilesetFormatVersion": "1.0",
+          "catalogFormatVersion": "1.0",
+          "rootBoundingVolume": "region",
+          "bboxDeg": {
+            "west": 139.673293,
+            "south": 35.673531,
+            "east": 139.744443,
+            "north": 35.729726,
+            "minHeightM": 53.00080678268509,
+            "maxHeightM": 332.2867915324242
+          },
+          "rootGeometricError": 344.8029600008704,
+          "rootRefine": "REPLACE",
+          "rootChildren": 4,
+          "tileContainer": "b3dm",
+          "sampleTile": {
+            "url": "https://assets.cms.plateau.reearth.io/assets/60/2ddca9-285f-422c-b8e6-70661dfc6d49/13104_shinjuku-ku_pref_2025_citygml_1_op_bldg_3dtiles_13104_shinjuku-ku_lod2_no_texture/data/data708.b3dm",
+            "httpStatus": 200,
+            "bytes": 197896,
+            "gltfGenerator": "FME 2024.1.3.0",
+            "gltfExtensionsUsed": [
+              "CESIUM_RTC",
+              "KHR_draco_mesh_compression"
+            ],
+            "imageMimeTypes": []
+          },
+          "usesDraco": true,
+          "usesWebpTexture": false,
+          "corsAllowOrigin": "*",
+          "sampleTileCorsAllowOrigin": "*",
+          "lastModified": "Thu, 17 Dec 2026 02:13:41 GMT"
+        },
+        {
+          "layerId": "brid_lod1",
+          "catalogDatasetId": "13104_brid_lod1",
+          "type": "brid",
+          "lod": "1",
+          "hasTexture": true,
+          "datasetYear": 2025,
+          "url": "https://assets.cms.plateau.reearth.io/assets/47/0ec366-60be-49ee-aa90-434d7fe9186a/13104_shinjuku-ku_pref_2025_citygml_1_op_brid_3dtiles_lod1/tileset.json",
+          "httpStatus": 200,
+          "tilesetBytesGzip": 1436,
+          "tilesetFormatVersion": "1.0",
+          "catalogFormatVersion": "1.0",
+          "rootBoundingVolume": "region",
+          "bboxDeg": {
+            "west": 139.743784,
+            "south": 35.691228,
+            "east": 139.759151,
+            "north": 35.705779,
+            "minHeightM": 35.98521979257159,
+            "maxHeightM": 60.150355312187145
+          },
+          "rootGeometricError": 1614.5511851585557,
+          "rootRefine": "REPLACE",
+          "rootChildren": 1,
+          "tileContainer": "b3dm",
+          "sampleTile": {
+            "url": "https://assets.cms.plateau.reearth.io/assets/47/0ec366-60be-49ee-aa90-434d7fe9186a/13104_shinjuku-ku_pref_2025_citygml_1_op_brid_3dtiles_lod1/data/data1.b3dm",
+            "httpStatus": 200,
+            "bytes": 84916,
+            "gltfGenerator": "FME 2024.1.3.0",
+            "gltfExtensionsUsed": [
+              "CESIUM_RTC",
+              "KHR_draco_mesh_compression"
+            ],
+            "imageMimeTypes": []
+          },
+          "usesDraco": true,
+          "usesWebpTexture": false,
+          "corsAllowOrigin": "*",
+          "sampleTileCorsAllowOrigin": "*",
+          "lastModified": "Fri, 06 Feb 2026 00:06:35 GMT"
+        },
+        {
+          "layerId": "brid_lod2",
+          "catalogDatasetId": "13104_brid_lod2",
+          "type": "brid",
+          "lod": "2",
+          "hasTexture": true,
+          "datasetYear": 2025,
+          "url": "https://assets.cms.plateau.reearth.io/assets/b6/517a79-3af1-4c70-b7e1-01accf55e3f5/13104_shinjuku-ku_pref_2025_citygml_1_op_brid_3dtiles_lod2/tileset.json",
+          "httpStatus": 200,
+          "tilesetBytesGzip": 3932,
+          "tilesetFormatVersion": "1.0",
+          "catalogFormatVersion": "1.0",
+          "rootBoundingVolume": "region",
+          "bboxDeg": {
+            "west": 139.687132,
+            "south": 35.670807,
+            "east": 139.759151,
+            "north": 35.705779,
+            "minHeightM": 36.00499336668209,
+            "maxHeightM": 106.65765007600211
+          },
+          "rootGeometricError": 1636.1737709733611,
+          "rootRefine": "REPLACE",
+          "rootChildren": 3,
+          "tileContainer": "b3dm",
+          "sampleTile": {
+            "url": "https://assets.cms.plateau.reearth.io/assets/b6/517a79-3af1-4c70-b7e1-01accf55e3f5/13104_shinjuku-ku_pref_2025_citygml_1_op_brid_3dtiles_lod2/data/data6.b3dm",
+            "httpStatus": 200,
+            "bytes": 1268580,
+            "gltfGenerator": "FME 2024.1.3.0",
+            "gltfExtensionsUsed": [
+              "CESIUM_RTC",
+              "EXT_texture_webp",
+              "KHR_draco_mesh_compression"
+            ],
+            "imageMimeTypes": [
+              "image/webp"
+            ]
+          },
+          "usesDraco": true,
+          "usesWebpTexture": true,
+          "corsAllowOrigin": "*",
+          "sampleTileCorsAllowOrigin": "*",
+          "lastModified": "Fri, 06 Feb 2026 00:06:46 GMT"
+        },
+        {
+          "layerId": "tran_lod3",
+          "catalogDatasetId": "13104_tran_lod3",
+          "type": "tran",
+          "lod": "3",
+          "hasTexture": true,
+          "datasetYear": 2025,
+          "url": "https://assets.cms.plateau.reearth.io/assets/5d/8e46a6-98de-4829-8e4f-656c7cc89348/13104_shinjuku-ku_pref_2025_citygml_1_op_tran_3dtiles_lod3/tileset.json",
+          "httpStatus": 200,
+          "tilesetBytesGzip": 102342,
+          "tilesetFormatVersion": "1.0",
+          "catalogFormatVersion": "1.0",
+          "rootBoundingVolume": "region",
+          "bboxDeg": {
+            "west": 139.685453,
+            "south": 35.666653,
+            "east": 139.737768,
+            "north": 35.725366,
+            "minHeightM": 45.88037909203264,
+            "maxHeightM": 103.57510172836945
+          },
+          "rootGeometricError": 328.74616206674875,
+          "rootRefine": "REPLACE",
+          "rootChildren": 3,
+          "tileContainer": "b3dm",
+          "sampleTile": {
+            "url": "https://assets.cms.plateau.reearth.io/assets/5d/8e46a6-98de-4829-8e4f-656c7cc89348/13104_shinjuku-ku_pref_2025_citygml_1_op_tran_3dtiles_lod3/data/data172.b3dm",
+            "httpStatus": 200,
+            "bytes": 77596,
+            "gltfGenerator": "FME 2024.1.3.0",
+            "gltfExtensionsUsed": [
+              "CESIUM_RTC",
+              "KHR_draco_mesh_compression"
+            ],
+            "imageMimeTypes": []
+          },
+          "usesDraco": true,
+          "usesWebpTexture": false,
+          "corsAllowOrigin": "*",
+          "sampleTileCorsAllowOrigin": "*",
+          "lastModified": "Mon, 02 Feb 2026 06:31:39 GMT"
+        },
+        {
+          "layerId": "ubld_lod1",
+          "catalogDatasetId": "13104_ubld_lod1",
+          "type": "ubld",
+          "lod": "1",
+          "hasTexture": true,
+          "datasetYear": 2025,
+          "url": "https://assets.cms.plateau.reearth.io/assets/e0/cde421-8b25-40de-9924-4e7d944f58cf/13104_shinjuku-ku_pref_2025_citygml_1_op_ubld_3dtiles_lod1/tileset.json",
+          "httpStatus": 200,
+          "tilesetBytesGzip": 1365,
+          "tilesetFormatVersion": "1.0",
+          "catalogFormatVersion": "1.0",
+          "rootBoundingVolume": "region",
+          "bboxDeg": {
+            "west": 139.698031,
+            "south": 35.690699,
+            "east": 139.703619,
+            "north": 35.695014,
+            "minHeightM": 52.2957730933923,
+            "maxHeightM": 82.50014470331419
+          },
+          "rootGeometricError": 505.73458280167614,
+          "rootRefine": "REPLACE",
+          "rootChildren": 1,
+          "tileContainer": "b3dm",
+          "sampleTile": {
+            "url": "https://assets.cms.plateau.reearth.io/assets/e0/cde421-8b25-40de-9924-4e7d944f58cf/13104_shinjuku-ku_pref_2025_citygml_1_op_ubld_3dtiles_lod1/data/data1.b3dm",
+            "httpStatus": 200,
+            "bytes": 685540,
+            "gltfGenerator": "FME 2024.1.3.0",
+            "gltfExtensionsUsed": [
+              "CESIUM_RTC",
+              "KHR_draco_mesh_compression"
+            ],
+            "imageMimeTypes": []
+          },
+          "usesDraco": true,
+          "usesWebpTexture": false,
+          "corsAllowOrigin": "*",
+          "sampleTileCorsAllowOrigin": "*",
+          "lastModified": "Fri, 06 Feb 2026 11:28:25 GMT"
+        },
+        {
+          "layerId": "ubld_lod4",
+          "catalogDatasetId": "13104_ubld_lod4",
+          "type": "ubld",
+          "lod": "4",
+          "hasTexture": true,
+          "datasetYear": 2025,
+          "url": "https://assets.cms.plateau.reearth.io/assets/7d/d6f2c5-80ca-4c58-ac34-a67de3786d04/13104_shinjuku-ku_pref_2025_citygml_1_op_ubld_3dtiles_lod4/tileset.json",
+          "httpStatus": 200,
+          "tilesetBytesGzip": 89417,
+          "tilesetFormatVersion": "1.0",
+          "catalogFormatVersion": "1.0",
+          "rootBoundingVolume": "region",
+          "bboxDeg": {
+            "west": 139.698031,
+            "south": 35.690699,
+            "east": 139.703619,
+            "north": 35.695014,
+            "minHeightM": 52.52353358984839,
+            "maxHeightM": 82.47267316207285
+          },
+          "rootGeometricError": 484.68468932078787,
+          "rootRefine": "REPLACE",
+          "rootChildren": 4,
+          "tileContainer": "b3dm",
+          "sampleTile": {
+            "url": "https://assets.cms.plateau.reearth.io/assets/7d/d6f2c5-80ca-4c58-ac34-a67de3786d04/13104_shinjuku-ku_pref_2025_citygml_1_op_ubld_3dtiles_lod4/data/data159.b3dm",
+            "httpStatus": 200,
+            "bytes": 199968,
+            "gltfGenerator": "FME 2024.1.3.0",
+            "gltfExtensionsUsed": [
+              "CESIUM_RTC",
+              "KHR_draco_mesh_compression"
+            ],
+            "imageMimeTypes": []
+          },
+          "usesDraco": true,
+          "usesWebpTexture": false,
+          "corsAllowOrigin": "*",
+          "sampleTileCorsAllowOrigin": "*",
+          "lastModified": "Fri, 06 Feb 2026 11:28:28 GMT"
+        }
+      ],
+      "requestedLayersAbsentInCatalog": [],
+      "catalogOnlyTranMvt": [
+        {
+          "catalogDatasetId": "13104_tran_lod1",
+          "lod": "1",
+          "format": "MVT",
+          "urlTemplate": "https://assets.cms.plateau.reearth.io/assets/08/751798-019e-4e74-b127-fc6d9c7c6aa9/13104_shinjuku-ku_pref_2025_citygml_1_op_tran_mvt_lod1/{z}/{x}/{y}.mvt",
+          "probed": false
+        },
+        {
+          "catalogDatasetId": "13104_tran_lod2",
+          "lod": "2",
+          "format": "MVT",
+          "urlTemplate": "https://assets.cms.plateau.reearth.io/assets/8d/d50b37-dda9-410d-9200-542c48fe6c8e/13104_shinjuku-ku_pref_2025_citygml_1_op_tran_mvt_lod2/{z}/{x}/{y}.mvt",
+          "probed": false
+        }
+      ],
+      "notes": []
+    },
+    {
+      "wardCode": "13113",
+      "nameJa": "渋谷区",
+      "nameEn": "Shibuya-ku",
+      "nameZh": "涩谷区",
+      "landmarks": "涩谷站、涩谷十字路口 Scramble Crossing、原宿、代代木",
+      "datasetYear": 2025,
+      "bboxBldgLod2Deg": {
+        "west": 139.661401,
+        "south": 35.641249,
+        "east": 139.72377,
+        "north": 35.692112,
+        "minHeightM": 48.98973285619081,
+        "maxHeightM": 316.8304095562385
+      },
+      "layers": [
+        {
+          "layerId": "bldg_lod1",
+          "catalogDatasetId": "13113_bldg_lod1",
+          "type": "bldg",
+          "lod": "1",
+          "hasTexture": true,
+          "datasetYear": 2025,
+          "url": "https://assets.cms.plateau.reearth.io/assets/cf/26763c-faae-41b3-b110-2a4dd602f250/13113_shibuya-ku_pref_2025_citygml_1_op_bldg_3dtiles_13113_shibuya-ku_lod1/tileset.json",
+          "httpStatus": 200,
+          "tilesetBytesGzip": 126699,
+          "tilesetFormatVersion": "1.0",
+          "catalogFormatVersion": "1.0",
+          "rootBoundingVolume": "region",
+          "bboxDeg": {
+            "west": 139.661401,
+            "south": 35.641249,
+            "east": 139.72377,
+            "north": 35.692112,
+            "minHeightM": 48.949732856190806,
+            "maxHeightM": 271.37308763534367
+          },
+          "rootGeometricError": 299.5223784058799,
+          "rootRefine": "REPLACE",
+          "rootChildren": 4,
+          "tileContainer": "b3dm",
+          "sampleTile": {
+            "url": "https://assets.cms.plateau.reearth.io/assets/cf/26763c-faae-41b3-b110-2a4dd602f250/13113_shibuya-ku_pref_2025_citygml_1_op_bldg_3dtiles_13113_shibuya-ku_lod1/data/data216.b3dm",
+            "httpStatus": 200,
+            "bytes": 117396,
+            "gltfGenerator": "FME 2024.1.3.0",
+            "gltfExtensionsUsed": [
+              "CESIUM_RTC",
+              "KHR_draco_mesh_compression"
+            ],
+            "imageMimeTypes": []
+          },
+          "usesDraco": true,
+          "usesWebpTexture": false,
+          "corsAllowOrigin": "*",
+          "sampleTileCorsAllowOrigin": "*",
+          "lastModified": "Tue, 10 Mar 2026 19:29:42 GMT"
+        },
+        {
+          "layerId": "bldg_lod2",
+          "catalogDatasetId": "13113_bldg_lod2",
+          "type": "bldg",
+          "lod": "2",
+          "hasTexture": true,
+          "datasetYear": 2025,
+          "url": "https://assets.cms.plateau.reearth.io/assets/16/b016d3-42ef-4428-ad99-d229310b39fd/13113_shibuya-ku_pref_2025_citygml_1_op_bldg_3dtiles_13113_shibuya-ku_lod2/tileset.json",
+          "httpStatus": 200,
+          "tilesetBytesGzip": 434029,
+          "tilesetFormatVersion": "1.0",
+          "catalogFormatVersion": "1.0",
+          "rootBoundingVolume": "region",
+          "bboxDeg": {
+            "west": 139.661401,
+            "south": 35.641249,
+            "east": 139.72377,
+            "north": 35.692112,
+            "minHeightM": 48.98973285619081,
+            "maxHeightM": 316.8304095562385
+          },
+          "rootGeometricError": 316.0612475884252,
+          "rootRefine": "REPLACE",
+          "rootChildren": 4,
+          "tileContainer": "b3dm",
+          "sampleTile": {
+            "url": "https://assets.cms.plateau.reearth.io/assets/16/b016d3-42ef-4428-ad99-d229310b39fd/13113_shibuya-ku_pref_2025_citygml_1_op_bldg_3dtiles_13113_shibuya-ku_lod2/data/data729.b3dm",
+            "httpStatus": 200,
+            "bytes": 160648,
+            "gltfGenerator": "FME 2024.1.3.0",
+            "gltfExtensionsUsed": [
+              "CESIUM_RTC",
+              "EXT_texture_webp",
+              "KHR_draco_mesh_compression"
+            ],
+            "imageMimeTypes": [
+              "image/webp"
+            ]
+          },
+          "usesDraco": true,
+          "usesWebpTexture": true,
+          "corsAllowOrigin": "*",
+          "sampleTileCorsAllowOrigin": "*",
+          "lastModified": "Tue, 10 Mar 2026 19:29:46 GMT"
+        },
+        {
+          "layerId": "bldg_lod2_no_texture",
+          "catalogDatasetId": "13113_bldg_lod2_no_texture",
+          "type": "bldg",
+          "lod": "2",
+          "hasTexture": false,
+          "datasetYear": 2025,
+          "url": "https://assets.cms.plateau.reearth.io/assets/4c/92c509-8082-47cb-9c0c-cab712d49dbd/13113_shibuya-ku_pref_2025_citygml_1_op_bldg_3dtiles_13113_shibuya-ku_lod2_no_texture/tileset.json",
+          "httpStatus": 200,
+          "tilesetBytesGzip": 434029,
+          "tilesetFormatVersion": "1.0",
+          "catalogFormatVersion": "1.0",
+          "rootBoundingVolume": "region",
+          "bboxDeg": {
+            "west": 139.661401,
+            "south": 35.641249,
+            "east": 139.72377,
+            "north": 35.692112,
+            "minHeightM": 48.98973285619081,
+            "maxHeightM": 316.8304095562385
+          },
+          "rootGeometricError": 316.0612475884252,
+          "rootRefine": "REPLACE",
+          "rootChildren": 4,
+          "tileContainer": "b3dm",
+          "sampleTile": {
+            "url": "https://assets.cms.plateau.reearth.io/assets/4c/92c509-8082-47cb-9c0c-cab712d49dbd/13113_shibuya-ku_pref_2025_citygml_1_op_bldg_3dtiles_13113_shibuya-ku_lod2_no_texture/data/data729.b3dm",
+            "httpStatus": 200,
+            "bytes": 138496,
+            "gltfGenerator": "FME 2024.1.3.0",
+            "gltfExtensionsUsed": [
+              "CESIUM_RTC",
+              "KHR_draco_mesh_compression"
+            ],
+            "imageMimeTypes": []
+          },
+          "usesDraco": true,
+          "usesWebpTexture": false,
+          "corsAllowOrigin": "*",
+          "sampleTileCorsAllowOrigin": "*",
+          "lastModified": "Tue, 10 Mar 2026 19:29:50 GMT"
+        },
+        {
+          "layerId": "brid_lod2",
+          "catalogDatasetId": "13113_brid_lod2",
+          "type": "brid",
+          "lod": "2",
+          "hasTexture": true,
+          "datasetYear": 2025,
+          "url": "https://assets.cms.plateau.reearth.io/assets/37/acee1e-84d2-457d-a6a6-486d52cdb1a1/13113_shibuya-ku_pref_2025_citygml_1_op_brid_3dtiles_lod2/tileset.json",
+          "httpStatus": 200,
+          "tilesetBytesGzip": 211653,
+          "tilesetFormatVersion": "1.1",
+          "catalogFormatVersion": "1.0",
+          "rootBoundingVolume": "region",
+          "bboxDeg": {
+            "west": 139.687132,
+            "south": 35.652676,
+            "east": 139.719961,
+            "north": 35.691584,
+            "minHeightM": 46.421756218463884,
+            "maxHeightM": 106.65763079747765
+          },
+          "rootGeometricError": 1e+100,
+          "rootRefine": "REPLACE",
+          "rootChildren": 1,
+          "tileContainer": "glb",
+          "sampleTile": {
+            "url": "https://assets.cms.plateau.reearth.io/assets/37/acee1e-84d2-457d-a6a6-486d52cdb1a1/13113_shibuya-ku_pref_2025_citygml_1_op_brid_3dtiles_lod2/15/29098/4943_brid_Bridge.glb",
+            "httpStatus": 200,
+            "bytes": 239452,
+            "gltfGenerator": "nusamai-gltf",
+            "gltfExtensionsUsed": [
+              "EXT_mesh_features",
+              "EXT_structural_metadata",
+              "EXT_texture_webp"
+            ],
+            "imageMimeTypes": [
+              "image/webp"
+            ]
+          },
+          "usesDraco": false,
+          "usesWebpTexture": true,
+          "corsAllowOrigin": "*",
+          "sampleTileCorsAllowOrigin": "*",
+          "lastModified": "Thu, 29 Jan 2026 09:43:07 GMT"
+        },
+        {
+          "layerId": "tran_lod3",
+          "catalogDatasetId": "13113_tran_lod3",
+          "type": "tran",
+          "lod": "3",
+          "hasTexture": true,
+          "datasetYear": 2025,
+          "url": "https://assets.cms.plateau.reearth.io/assets/ba/3b3ca7-270b-4fd9-b355-27b1ea7d7df5/13113_shibuya-ku_pref_2025_citygml_1_op_tran_3dtiles_lod3/tileset.json",
+          "httpStatus": 200,
+          "tilesetBytesGzip": 55398,
+          "tilesetFormatVersion": "1.0",
+          "catalogFormatVersion": "1.0",
+          "rootBoundingVolume": "region",
+          "bboxDeg": {
+            "west": 139.685453,
+            "south": 35.651985,
+            "east": 139.725584,
+            "north": 35.697665,
+            "minHeightM": 54.55211532651365,
+            "maxHeightM": 103.57510172836945
+          },
+          "rootGeometricError": 691.3325294990751,
+          "rootRefine": "REPLACE",
+          "rootChildren": 4,
+          "tileContainer": "b3dm",
+          "sampleTile": {
+            "url": "https://assets.cms.plateau.reearth.io/assets/ba/3b3ca7-270b-4fd9-b355-27b1ea7d7df5/13113_shibuya-ku_pref_2025_citygml_1_op_tran_3dtiles_lod3/data/data96.b3dm",
+            "httpStatus": 200,
+            "bytes": 73708,
+            "gltfGenerator": "FME 2024.1.3.0",
+            "gltfExtensionsUsed": [
+              "CESIUM_RTC",
+              "KHR_draco_mesh_compression"
+            ],
+            "imageMimeTypes": []
+          },
+          "usesDraco": true,
+          "usesWebpTexture": false,
+          "corsAllowOrigin": "*",
+          "sampleTileCorsAllowOrigin": "*",
+          "lastModified": "Mon, 02 Feb 2026 06:18:47 GMT"
+        },
+        {
+          "layerId": "ubld_lod1",
+          "catalogDatasetId": "13113_ubld_lod1",
+          "type": "ubld",
+          "lod": "1",
+          "hasTexture": true,
+          "datasetYear": 2025,
+          "url": "https://assets.cms.plateau.reearth.io/assets/68/ba54f0-1109-4777-8882-2114b159905b/13113_shibuya-ku_pref_2025_citygml_1_op_ubld_3dtiles_lod1/tileset.json",
+          "httpStatus": 200,
+          "tilesetBytesGzip": 1373,
+          "tilesetFormatVersion": "1.0",
+          "catalogFormatVersion": "1.0",
+          "rootBoundingVolume": "region",
+          "bboxDeg": {
+            "west": 139.698515,
+            "south": 35.65835,
+            "east": 139.70305,
+            "north": 35.661334,
+            "minHeightM": 37.67232178898046,
+            "maxHeightM": 54.76538287522948
+          },
+          "rootGeometricError": 410.59927287882357,
+          "rootRefine": "REPLACE",
+          "rootChildren": 1,
+          "tileContainer": "b3dm",
+          "sampleTile": {
+            "url": "https://assets.cms.plateau.reearth.io/assets/68/ba54f0-1109-4777-8882-2114b159905b/13113_shibuya-ku_pref_2025_citygml_1_op_ubld_3dtiles_lod1/data/data1.b3dm",
+            "httpStatus": 200,
+            "bytes": 290512,
+            "gltfGenerator": "FME 2024.1.3.0",
+            "gltfExtensionsUsed": [
+              "CESIUM_RTC",
+              "KHR_draco_mesh_compression"
+            ],
+            "imageMimeTypes": []
+          },
+          "usesDraco": true,
+          "usesWebpTexture": false,
+          "corsAllowOrigin": "*",
+          "sampleTileCorsAllowOrigin": "*",
+          "lastModified": "Fri, 06 Feb 2026 11:29:13 GMT"
+        },
+        {
+          "layerId": "ubld_lod4",
+          "catalogDatasetId": "13113_ubld_lod4",
+          "type": "ubld",
+          "lod": "4",
+          "hasTexture": true,
+          "datasetYear": 2025,
+          "url": "https://assets.cms.plateau.reearth.io/assets/ea/284655-a1e2-46c1-bdb5-ee4a66af67a3/13113_shibuya-ku_pref_2025_citygml_1_op_ubld_3dtiles_lod4/tileset.json",
+          "httpStatus": 200,
+          "tilesetBytesGzip": 68153,
+          "tilesetFormatVersion": "1.0",
+          "catalogFormatVersion": "1.0",
+          "rootBoundingVolume": "region",
+          "bboxDeg": {
+            "west": 139.698515,
+            "south": 35.65835,
+            "east": 139.70305,
+            "north": 35.661334,
+            "minHeightM": 37.78466581021139,
+            "maxHeightM": 54.7530446468624
+          },
+          "rootGeometricError": 410.3433253342096,
+          "rootRefine": "REPLACE",
+          "rootChildren": 4,
+          "tileContainer": "b3dm",
+          "sampleTile": {
+            "url": "https://assets.cms.plateau.reearth.io/assets/ea/284655-a1e2-46c1-bdb5-ee4a66af67a3/13113_shibuya-ku_pref_2025_citygml_1_op_ubld_3dtiles_lod4/data/data121.b3dm",
+            "httpStatus": 200,
+            "bytes": 679204,
+            "gltfGenerator": "FME 2024.1.3.0",
+            "gltfExtensionsUsed": [
+              "CESIUM_RTC",
+              "KHR_draco_mesh_compression"
+            ],
+            "imageMimeTypes": []
+          },
+          "usesDraco": true,
+          "usesWebpTexture": false,
+          "corsAllowOrigin": "*",
+          "sampleTileCorsAllowOrigin": "*",
+          "lastModified": "Fri, 06 Feb 2026 11:29:19 GMT"
+        }
+      ],
+      "requestedLayersAbsentInCatalog": [],
+      "catalogOnlyTranMvt": [
+        {
+          "catalogDatasetId": "13113_tran_lod1",
+          "lod": "1",
+          "format": "MVT",
+          "urlTemplate": "https://assets.cms.plateau.reearth.io/assets/a9/127c8d-6901-4ddb-9ee0-29866ac80669/13113_shibuya-ku_pref_2025_citygml_1_op_tran_mvt_lod1/{z}/{x}/{y}.mvt",
+          "probed": false
+        },
+        {
+          "catalogDatasetId": "13113_tran_lod2",
+          "lod": "2",
+          "format": "MVT",
+          "urlTemplate": "https://assets.cms.plateau.reearth.io/assets/5d/acf25e-5ef2-454c-8b44-aaab5faeb3f9/13113_shibuya-ku_pref_2025_citygml_1_op_tran_mvt_lod2/{z}/{x}/{y}.mvt",
+          "probed": false
+        }
+      ],
+      "notes": [
+        "本区部分图层 tileset asset.version=1.1（内容为 .glb + EXT_mesh_features/EXT_structural_metadata）：渲染器须同时支持 b3dm(1.0) 与 glb(1.1) 内容。"
+      ]
+    },
+    {
+      "wardCode": "13101",
+      "nameJa": "千代田区",
+      "nameEn": "Chiyoda-ku",
+      "nameZh": "千代田区",
+      "landmarks": "东京站丸之内/八重洲、秋叶原、神田、有乐町",
+      "datasetYear": 2025,
+      "bboxBldgLod2Deg": {
+        "west": 139.730166,
+        "south": 35.669013,
+        "east": 139.782767,
+        "north": 35.705179,
+        "minHeightM": 35.34513696854919,
+        "maxHeightM": 252.17505591219268
+      },
+      "layers": [
+        {
+          "layerId": "bldg_lod1",
+          "catalogDatasetId": "13101_bldg_lod1",
+          "type": "bldg",
+          "lod": "1",
+          "hasTexture": true,
+          "datasetYear": 2025,
+          "url": "https://assets.cms.plateau.reearth.io/assets/3f/e07412-5455-40c0-9f64-2ac43086a209/13101_chiyoda-ku_pref_2025_citygml_1_op_bldg_3dtiles_13101_chiyoda-ku_lod1/tileset.json",
+          "httpStatus": 200,
+          "tilesetBytesGzip": 14778,
+          "tilesetFormatVersion": "1.0",
+          "catalogFormatVersion": "1.0",
+          "rootBoundingVolume": "region",
+          "bboxDeg": {
+            "west": 139.730166,
+            "south": 35.669013,
+            "east": 139.782767,
+            "north": 35.705179,
+            "minHeightM": 33.49761090107872,
+            "maxHeightM": 236.04622776114917
+          },
+          "rootGeometricError": 415.65927117896956,
+          "rootRefine": "REPLACE",
+          "rootChildren": 4,
+          "tileContainer": "b3dm",
+          "sampleTile": {
+            "url": "https://assets.cms.plateau.reearth.io/assets/3f/e07412-5455-40c0-9f64-2ac43086a209/13101_chiyoda-ku_pref_2025_citygml_1_op_bldg_3dtiles_13101_chiyoda-ku_lod1/data/data19.b3dm",
+            "httpStatus": 200,
+            "bytes": 163400,
+            "gltfGenerator": "FME 2024.1.3.0",
+            "gltfExtensionsUsed": [
+              "CESIUM_RTC",
+              "KHR_draco_mesh_compression"
+            ],
+            "imageMimeTypes": []
+          },
+          "usesDraco": true,
+          "usesWebpTexture": false,
+          "corsAllowOrigin": "*",
+          "sampleTileCorsAllowOrigin": "*",
+          "lastModified": "Tue, 10 Mar 2026 11:19:34 GMT"
+        },
+        {
+          "layerId": "bldg_lod2",
+          "catalogDatasetId": "13101_bldg_lod2",
+          "type": "bldg",
+          "lod": "2",
+          "hasTexture": true,
+          "datasetYear": 2025,
+          "url": "https://assets.cms.plateau.reearth.io/assets/28/07d0a1-b6be-46ef-bd87-4f0683b5ef6e/13101_chiyoda-ku_pref_2025_citygml_1_op_bldg_3dtiles_13101_chiyoda-ku_lod2/tileset.json",
+          "httpStatus": 200,
+          "tilesetBytesGzip": 375304,
+          "tilesetFormatVersion": "1.0",
+          "catalogFormatVersion": "1.0",
+          "rootBoundingVolume": "region",
+          "bboxDeg": {
+            "west": 139.730166,
+            "south": 35.669013,
+            "east": 139.782767,
+            "north": 35.705179,
+            "minHeightM": 35.34513696854919,
+            "maxHeightM": 252.17505591219268
+          },
+          "rootGeometricError": 415.6592711780253,
+          "rootRefine": "REPLACE",
+          "rootChildren": 4,
+          "tileContainer": "b3dm",
+          "sampleTile": {
+            "url": "https://assets.cms.plateau.reearth.io/assets/28/07d0a1-b6be-46ef-bd87-4f0683b5ef6e/13101_chiyoda-ku_pref_2025_citygml_1_op_bldg_3dtiles_13101_chiyoda-ku_lod2/data/data632.b3dm",
+            "httpStatus": 200,
+            "bytes": 295428,
+            "gltfGenerator": "FME 2024.1.3.0",
+            "gltfExtensionsUsed": [
+              "CESIUM_RTC",
+              "EXT_texture_webp",
+              "KHR_draco_mesh_compression"
+            ],
+            "imageMimeTypes": [
+              "image/webp"
+            ]
+          },
+          "usesDraco": true,
+          "usesWebpTexture": true,
+          "corsAllowOrigin": "*",
+          "sampleTileCorsAllowOrigin": "*",
+          "lastModified": "Tue, 10 Mar 2026 11:19:43 GMT"
+        },
+        {
+          "layerId": "bldg_lod2_no_texture",
+          "catalogDatasetId": "13101_bldg_lod2_no_texture",
+          "type": "bldg",
+          "lod": "2",
+          "hasTexture": false,
+          "datasetYear": 2025,
+          "url": "https://assets.cms.plateau.reearth.io/assets/72/e900e5-938c-4376-a9de-a124b270880c/13101_chiyoda-ku_pref_2025_citygml_1_op_bldg_3dtiles_13101_chiyoda-ku_lod2_no_texture/tileset.json",
+          "httpStatus": 200,
+          "tilesetBytesGzip": 375304,
+          "tilesetFormatVersion": "1.0",
+          "catalogFormatVersion": "1.0",
+          "rootBoundingVolume": "region",
+          "bboxDeg": {
+            "west": 139.730166,
+            "south": 35.669013,
+            "east": 139.782767,
+            "north": 35.705179,
+            "minHeightM": 35.34513696854919,
+            "maxHeightM": 252.17505591219268
+          },
+          "rootGeometricError": 415.6592711780253,
+          "rootRefine": "REPLACE",
+          "rootChildren": 4,
+          "tileContainer": "b3dm",
+          "sampleTile": {
+            "url": "https://assets.cms.plateau.reearth.io/assets/72/e900e5-938c-4376-a9de-a124b270880c/13101_chiyoda-ku_pref_2025_citygml_1_op_bldg_3dtiles_13101_chiyoda-ku_lod2_no_texture/data/data632.b3dm",
+            "httpStatus": 200,
+            "bytes": 244692,
+            "gltfGenerator": "FME 2024.1.3.0",
+            "gltfExtensionsUsed": [
+              "CESIUM_RTC",
+              "KHR_draco_mesh_compression"
+            ],
+            "imageMimeTypes": []
+          },
+          "usesDraco": true,
+          "usesWebpTexture": false,
+          "corsAllowOrigin": "*",
+          "sampleTileCorsAllowOrigin": "*",
+          "lastModified": "Tue, 10 Mar 2026 11:19:43 GMT"
+        },
+        {
+          "layerId": "brid_lod1",
+          "catalogDatasetId": "13101_brid_lod1",
+          "type": "brid",
+          "lod": "1",
+          "hasTexture": true,
+          "datasetYear": 2025,
+          "url": "https://assets.cms.plateau.reearth.io/assets/dc/a1b3af-4e7b-4b1e-b800-093c4497e6a6/13101_chiyoda-ku_pref_2025_citygml_1_op_brid_3dtiles_lod1/tileset.json",
+          "httpStatus": 200,
+          "tilesetBytesGzip": 2385,
+          "tilesetFormatVersion": "1.0",
+          "catalogFormatVersion": "1.0",
+          "rootBoundingVolume": "region",
+          "bboxDeg": {
+            "west": 139.743784,
+            "south": 35.690793,
+            "east": 139.77588,
+            "north": 35.705779,
+            "minHeightM": 35.98521979257159,
+            "maxHeightM": 60.150355312187145
+          },
+          "rootGeometricError": 1614.551155971609,
+          "rootRefine": "REPLACE",
+          "rootChildren": 3,
+          "tileContainer": "b3dm",
+          "sampleTile": {
+            "url": "https://assets.cms.plateau.reearth.io/assets/dc/a1b3af-4e7b-4b1e-b800-093c4497e6a6/13101_chiyoda-ku_pref_2025_citygml_1_op_brid_3dtiles_lod1/data/data3.b3dm",
+            "httpStatus": 200,
+            "bytes": 126068,
+            "gltfGenerator": "FME 2024.1.3.0",
+            "gltfExtensionsUsed": [
+              "CESIUM_RTC",
+              "KHR_draco_mesh_compression"
+            ],
+            "imageMimeTypes": []
+          },
+          "usesDraco": true,
+          "usesWebpTexture": false,
+          "corsAllowOrigin": "*",
+          "sampleTileCorsAllowOrigin": "*",
+          "lastModified": "Sat, 31 Jan 2026 05:25:14 GMT"
+        },
+        {
+          "layerId": "brid_lod2",
+          "catalogDatasetId": "13101_brid_lod2",
+          "type": "brid",
+          "lod": "2",
+          "hasTexture": true,
+          "datasetYear": 2025,
+          "url": "https://assets.cms.plateau.reearth.io/assets/11/2c138e-e156-46f1-b3a1-abc47865366e/13101_chiyoda-ku_pref_2025_citygml_1_op_brid_3dtiles_lod2/tileset.json",
+          "httpStatus": 200,
+          "tilesetBytesGzip": 11788,
+          "tilesetFormatVersion": "1.0",
+          "catalogFormatVersion": "1.0",
+          "rootBoundingVolume": "region",
+          "bboxDeg": {
+            "west": 139.738123,
+            "south": 35.657606,
+            "east": 139.778653,
+            "north": 35.705779,
+            "minHeightM": 34.20539740020635,
+            "maxHeightM": 70.37347090792733
+          },
+          "rootGeometricError": 1636.1728721227819,
+          "rootRefine": "REPLACE",
+          "rootChildren": 4,
+          "tileContainer": "b3dm",
+          "sampleTile": {
+            "url": "https://assets.cms.plateau.reearth.io/assets/11/2c138e-e156-46f1-b3a1-abc47865366e/13101_chiyoda-ku_pref_2025_citygml_1_op_brid_3dtiles_lod2/data/data21.b3dm",
+            "httpStatus": 200,
+            "bytes": 1164628,
+            "gltfGenerator": "FME 2024.1.3.0",
+            "gltfExtensionsUsed": [
+              "CESIUM_RTC",
+              "EXT_texture_webp",
+              "KHR_draco_mesh_compression"
+            ],
+            "imageMimeTypes": [
+              "image/webp"
+            ]
+          },
+          "usesDraco": true,
+          "usesWebpTexture": true,
+          "corsAllowOrigin": "*",
+          "sampleTileCorsAllowOrigin": "*",
+          "lastModified": "Sat, 31 Jan 2026 05:25:21 GMT"
+        },
+        {
+          "layerId": "tran_lod3",
+          "catalogDatasetId": "13101_tran_lod3",
+          "type": "tran",
+          "lod": "3",
+          "hasTexture": true,
+          "datasetYear": 2025,
+          "url": "https://assets.cms.plateau.reearth.io/assets/c6/9e8877-46d9-45a4-aebf-aa8d6105d698/13101_chiyoda-ku_pref_2025_citygml_1_op_tran_3dtiles_lod3/tileset.json",
+          "httpStatus": 200,
+          "tilesetBytesGzip": 190569,
+          "tilesetFormatVersion": "1.0",
+          "catalogFormatVersion": "1.0",
+          "rootBoundingVolume": "region",
+          "bboxDeg": {
+            "west": 139.704344,
+            "south": 35.65795,
+            "east": 139.781193,
+            "north": 35.708465,
+            "minHeightM": 36.26739555324047,
+            "maxHeightM": 66.27943133303745
+          },
+          "rootGeometricError": 1202.4271967395018,
+          "rootRefine": "REPLACE",
+          "rootChildren": 3,
+          "tileContainer": "b3dm",
+          "sampleTile": {
+            "url": "https://assets.cms.plateau.reearth.io/assets/c6/9e8877-46d9-45a4-aebf-aa8d6105d698/13101_chiyoda-ku_pref_2025_citygml_1_op_tran_3dtiles_lod3/data/data322.b3dm",
+            "httpStatus": 200,
+            "bytes": 69288,
+            "gltfGenerator": "FME 2024.1.3.0",
+            "gltfExtensionsUsed": [
+              "CESIUM_RTC",
+              "KHR_draco_mesh_compression"
+            ],
+            "imageMimeTypes": []
+          },
+          "usesDraco": true,
+          "usesWebpTexture": false,
+          "corsAllowOrigin": "*",
+          "sampleTileCorsAllowOrigin": "*",
+          "lastModified": "Mon, 02 Feb 2026 02:22:57 GMT"
+        },
+        {
+          "layerId": "ubld_lod1",
+          "catalogDatasetId": "13101_ubld_lod1",
+          "type": "ubld",
+          "lod": "1",
+          "hasTexture": true,
+          "datasetYear": 2025,
+          "url": "https://assets.cms.plateau.reearth.io/assets/b3/b77e72-6a5f-409a-a2aa-d103d2132d53/13101_chiyoda-ku_pref_2025_citygml_1_op_ubld_3dtiles_lod1/tileset.json",
+          "httpStatus": 200,
+          "tilesetBytesGzip": 1379,
+          "tilesetFormatVersion": "1.0",
+          "catalogFormatVersion": "1.0",
+          "rootBoundingVolume": "region",
+          "bboxDeg": {
+            "west": 139.767664,
+            "south": 35.678484,
+            "east": 139.771645,
+            "north": 35.682751,
+            "minHeightM": 31.279469331144725,
+            "maxHeightM": 41.93900278883924
+          },
+          "rootGeometricError": 473.4924427937517,
+          "rootRefine": "REPLACE",
+          "rootChildren": 1,
+          "tileContainer": "b3dm",
+          "sampleTile": {
+            "url": "https://assets.cms.plateau.reearth.io/assets/b3/b77e72-6a5f-409a-a2aa-d103d2132d53/13101_chiyoda-ku_pref_2025_citygml_1_op_ubld_3dtiles_lod1/data/data1.b3dm",
+            "httpStatus": 200,
+            "bytes": 368012,
+            "gltfGenerator": "FME 2024.1.3.0",
+            "gltfExtensionsUsed": [
+              "CESIUM_RTC",
+              "KHR_draco_mesh_compression"
+            ],
+            "imageMimeTypes": []
+          },
+          "usesDraco": true,
+          "usesWebpTexture": false,
+          "corsAllowOrigin": "*",
+          "sampleTileCorsAllowOrigin": "*",
+          "lastModified": "Fri, 06 Feb 2026 11:18:32 GMT"
+        },
+        {
+          "layerId": "ubld_lod4",
+          "catalogDatasetId": "13101_ubld_lod4",
+          "type": "ubld",
+          "lod": "4",
+          "hasTexture": true,
+          "datasetYear": 2025,
+          "url": "https://assets.cms.plateau.reearth.io/assets/a6/9bd820-9d7c-4d7e-ba79-369f9b245d09/13101_chiyoda-ku_pref_2025_citygml_1_op_ubld_3dtiles_lod4/tileset.json",
+          "httpStatus": 200,
+          "tilesetBytesGzip": 20359,
+          "tilesetFormatVersion": "1.0",
+          "catalogFormatVersion": "1.0",
+          "rootBoundingVolume": "region",
+          "bboxDeg": {
+            "west": 139.767664,
+            "south": 35.678484,
+            "east": 139.771645,
+            "north": 35.682751,
+            "minHeightM": 31.29517802823524,
+            "maxHeightM": 41.0619424286133
+          },
+          "rootGeometricError": 473.4924427937517,
+          "rootRefine": "REPLACE",
+          "rootChildren": 4,
+          "tileContainer": "b3dm",
+          "sampleTile": {
+            "url": "https://assets.cms.plateau.reearth.io/assets/a6/9bd820-9d7c-4d7e-ba79-369f9b245d09/13101_chiyoda-ku_pref_2025_citygml_1_op_ubld_3dtiles_lod4/data/data35.b3dm",
+            "httpStatus": 200,
+            "bytes": 54324,
+            "gltfGenerator": "FME 2024.1.3.0",
+            "gltfExtensionsUsed": [
+              "CESIUM_RTC",
+              "KHR_draco_mesh_compression"
+            ],
+            "imageMimeTypes": []
+          },
+          "usesDraco": true,
+          "usesWebpTexture": false,
+          "corsAllowOrigin": "*",
+          "sampleTileCorsAllowOrigin": "*",
+          "lastModified": "Fri, 06 Feb 2026 11:18:31 GMT"
+        }
+      ],
+      "requestedLayersAbsentInCatalog": [],
+      "catalogOnlyTranMvt": [
+        {
+          "catalogDatasetId": "13101_tran_lod1",
+          "lod": "1",
+          "format": "MVT",
+          "urlTemplate": "https://assets.cms.plateau.reearth.io/assets/4e/ad220e-a70d-45f8-992d-08db81b30feb/13101_chiyoda-ku_pref_2025_citygml_1_op_tran_mvt_lod1/{z}/{x}/{y}.mvt",
+          "probed": false
+        },
+        {
+          "catalogDatasetId": "13101_tran_lod2",
+          "lod": "2",
+          "format": "MVT",
+          "urlTemplate": "https://assets.cms.plateau.reearth.io/assets/70/2b93ce-79cf-4a0d-8601-b94f9d02d893/13101_chiyoda-ku_pref_2025_citygml_1_op_tran_mvt_lod2/{z}/{x}/{y}.mvt",
+          "probed": false
+        }
+      ],
+      "notes": []
+    },
+    {
+      "wardCode": "13102",
+      "nameJa": "中央区",
+      "nameEn": "Chuo-ku",
+      "nameZh": "中央区",
+      "landmarks": "银座、日本桥、东京站东侧",
+      "datasetYear": 2025,
+      "bboxBldgLod2Deg": {
+        "west": 139.758839,
+        "south": 35.646273,
+        "east": 139.791978,
+        "north": 35.69644,
+        "minHeightM": 24.914232545280512,
+        "maxHeightM": 278.18897592788824
+      },
+      "layers": [
+        {
+          "layerId": "bldg_lod1",
+          "catalogDatasetId": "13102_bldg_lod1",
+          "type": "bldg",
+          "lod": "1",
+          "hasTexture": true,
+          "datasetYear": 2025,
+          "url": "https://assets.cms.plateau.reearth.io/assets/cf/ccca91-acfc-4e01-b114-a56f63c2cd6b/13102_chuo-ku_pref_2025_citygml_1_op_bldg_3dtiles_13102_chuo-ku_lod1/tileset.json",
+          "httpStatus": 200,
+          "tilesetBytesGzip": 42831,
+          "tilesetFormatVersion": "1.0",
+          "catalogFormatVersion": "1.0",
+          "rootBoundingVolume": "region",
+          "bboxDeg": {
+            "west": 139.758839,
+            "south": 35.646273,
+            "east": 139.791978,
+            "north": 35.69644,
+            "minHeightM": 36.54386119596372,
+            "maxHeightM": 227.15611700605743
+          },
+          "rootGeometricError": 285.4879191753721,
+          "rootRefine": "REPLACE",
+          "rootChildren": 4,
+          "tileContainer": "b3dm",
+          "sampleTile": {
+            "url": "https://assets.cms.plateau.reearth.io/assets/cf/ccca91-acfc-4e01-b114-a56f63c2cd6b/13102_chuo-ku_pref_2025_citygml_1_op_bldg_3dtiles_13102_chuo-ku_lod1/data/data69.b3dm",
+            "httpStatus": 200,
+            "bytes": 145020,
+            "gltfGenerator": "FME 2024.1.3.0",
+            "gltfExtensionsUsed": [
+              "CESIUM_RTC",
+              "KHR_draco_mesh_compression"
+            ],
+            "imageMimeTypes": []
+          },
+          "usesDraco": true,
+          "usesWebpTexture": false,
+          "corsAllowOrigin": "*",
+          "sampleTileCorsAllowOrigin": "*",
+          "lastModified": "Tue, 10 Mar 2026 14:13:31 GMT"
+        },
+        {
+          "layerId": "bldg_lod2",
+          "catalogDatasetId": "13102_bldg_lod2",
+          "type": "bldg",
+          "lod": "2",
+          "hasTexture": true,
+          "datasetYear": 2025,
+          "url": "https://assets.cms.plateau.reearth.io/assets/09/83a3f6-6605-477c-84dc-a973008b5a27/13102_chuo-ku_pref_2025_citygml_1_op_bldg_3dtiles_13102_chuo-ku_lod2/tileset.json",
+          "httpStatus": 200,
+          "tilesetBytesGzip": 135929,
+          "tilesetFormatVersion": "1.0",
+          "catalogFormatVersion": "1.0",
+          "rootBoundingVolume": "region",
+          "bboxDeg": {
+            "west": 139.758839,
+            "south": 35.646273,
+            "east": 139.791978,
+            "north": 35.69644,
+            "minHeightM": 24.914232545280512,
+            "maxHeightM": 278.18897592788824
+          },
+          "rootGeometricError": 285.487819165613,
+          "rootRefine": "REPLACE",
+          "rootChildren": 4,
+          "tileContainer": "b3dm",
+          "sampleTile": {
+            "url": "https://assets.cms.plateau.reearth.io/assets/09/83a3f6-6605-477c-84dc-a973008b5a27/13102_chuo-ku_pref_2025_citygml_1_op_bldg_3dtiles_13102_chuo-ku_lod2/data/data232.b3dm",
+            "httpStatus": 200,
+            "bytes": 483252,
+            "gltfGenerator": "FME 2024.1.3.0",
+            "gltfExtensionsUsed": [
+              "CESIUM_RTC",
+              "EXT_texture_webp",
+              "KHR_draco_mesh_compression"
+            ],
+            "imageMimeTypes": [
+              "image/webp"
+            ]
+          },
+          "usesDraco": true,
+          "usesWebpTexture": true,
+          "corsAllowOrigin": "*",
+          "sampleTileCorsAllowOrigin": "*",
+          "lastModified": "Tue, 10 Mar 2026 14:13:40 GMT"
+        },
+        {
+          "layerId": "bldg_lod2_no_texture",
+          "catalogDatasetId": "13102_bldg_lod2_no_texture",
+          "type": "bldg",
+          "lod": "2",
+          "hasTexture": false,
+          "datasetYear": 2025,
+          "url": "https://assets.cms.plateau.reearth.io/assets/92/43303e-6eb5-44ad-b65f-e21e63bdf98a/13102_chuo-ku_pref_2025_citygml_1_op_bldg_3dtiles_13102_chuo-ku_lod2_no_texture/tileset.json",
+          "httpStatus": 200,
+          "tilesetBytesGzip": 135929,
+          "tilesetFormatVersion": "1.0",
+          "catalogFormatVersion": "1.0",
+          "rootBoundingVolume": "region",
+          "bboxDeg": {
+            "west": 139.758839,
+            "south": 35.646273,
+            "east": 139.791978,
+            "north": 35.69644,
+            "minHeightM": 24.914232545280512,
+            "maxHeightM": 278.18897592788824
+          },
+          "rootGeometricError": 285.487819165613,
+          "rootRefine": "REPLACE",
+          "rootChildren": 4,
+          "tileContainer": "b3dm",
+          "sampleTile": {
+            "url": "https://assets.cms.plateau.reearth.io/assets/92/43303e-6eb5-44ad-b65f-e21e63bdf98a/13102_chuo-ku_pref_2025_citygml_1_op_bldg_3dtiles_13102_chuo-ku_lod2_no_texture/data/data232.b3dm",
+            "httpStatus": 200,
+            "bytes": 324868,
+            "gltfGenerator": "FME 2024.1.3.0",
+            "gltfExtensionsUsed": [
+              "CESIUM_RTC",
+              "KHR_draco_mesh_compression"
+            ],
+            "imageMimeTypes": []
+          },
+          "usesDraco": true,
+          "usesWebpTexture": false,
+          "corsAllowOrigin": "*",
+          "sampleTileCorsAllowOrigin": "*",
+          "lastModified": "Tue, 10 Mar 2026 14:13:39 GMT"
+        },
+        {
+          "layerId": "brid_lod1",
+          "catalogDatasetId": "13102_brid_lod1",
+          "type": "brid",
+          "lod": "1",
+          "hasTexture": true,
+          "datasetYear": 2025,
+          "url": "https://assets.cms.plateau.reearth.io/assets/eb/01c8eb-f05e-447d-928a-53ce93d5c370/13102_chuo-ku_pref_2025_citygml_1_op_brid_3dtiles_lod1/tileset.json",
+          "httpStatus": 200,
+          "tilesetBytesGzip": 2393,
+          "tilesetFormatVersion": "1.0",
+          "catalogFormatVersion": "1.0",
+          "rootBoundingVolume": "region",
+          "bboxDeg": {
+            "west": 139.774678,
+            "south": 35.673479,
+            "east": 139.79721,
+            "north": 35.702786,
+            "minHeightM": 34.98170263091311,
+            "maxHeightM": 81.7564556832406
+          },
+          "rootGeometricError": 1330.640956831908,
+          "rootRefine": "REPLACE",
+          "rootChildren": 3,
+          "tileContainer": "b3dm",
+          "sampleTile": {
+            "url": "https://assets.cms.plateau.reearth.io/assets/eb/01c8eb-f05e-447d-928a-53ce93d5c370/13102_chuo-ku_pref_2025_citygml_1_op_brid_3dtiles_lod1/data/data3.b3dm",
+            "httpStatus": 200,
+            "bytes": 174900,
+            "gltfGenerator": "FME 2024.1.3.0",
+            "gltfExtensionsUsed": [
+              "CESIUM_RTC",
+              "KHR_draco_mesh_compression"
+            ],
+            "imageMimeTypes": []
+          },
+          "usesDraco": true,
+          "usesWebpTexture": false,
+          "corsAllowOrigin": "*",
+          "sampleTileCorsAllowOrigin": "*",
+          "lastModified": "Fri, 06 Feb 2026 00:11:52 GMT"
+        },
+        {
+          "layerId": "brid_lod2",
+          "catalogDatasetId": "13102_brid_lod2",
+          "type": "brid",
+          "lod": "2",
+          "hasTexture": true,
+          "datasetYear": 2025,
+          "url": "https://assets.cms.plateau.reearth.io/assets/2f/77dc90-7824-4349-924a-f5f862c430d4/13102_chuo-ku_pref_2025_citygml_1_op_brid_3dtiles_lod2/tileset.json",
+          "httpStatus": 200,
+          "tilesetBytesGzip": 29670,
+          "tilesetFormatVersion": "1.0",
+          "catalogFormatVersion": "1.0",
+          "rootBoundingVolume": "region",
+          "bboxDeg": {
+            "west": 139.749661,
+            "south": 35.640812,
+            "east": 139.799124,
+            "north": 35.702786,
+            "minHeightM": 34.20539740020635,
+            "maxHeightM": 119.17573173408657
+          },
+          "rootGeometricError": 1330.6392097024216,
+          "rootRefine": "REPLACE",
+          "rootChildren": 4,
+          "tileContainer": "b3dm",
+          "sampleTile": {
+            "url": "https://assets.cms.plateau.reearth.io/assets/2f/77dc90-7824-4349-924a-f5f862c430d4/13102_chuo-ku_pref_2025_citygml_1_op_brid_3dtiles_lod2/data/data54.b3dm",
+            "httpStatus": 200,
+            "bytes": 514536,
+            "gltfGenerator": "FME 2024.1.3.0",
+            "gltfExtensionsUsed": [
+              "CESIUM_RTC",
+              "EXT_texture_webp",
+              "KHR_draco_mesh_compression"
+            ],
+            "imageMimeTypes": [
+              "image/webp"
+            ]
+          },
+          "usesDraco": true,
+          "usesWebpTexture": true,
+          "corsAllowOrigin": "*",
+          "sampleTileCorsAllowOrigin": "*",
+          "lastModified": "Fri, 06 Feb 2026 00:11:55 GMT"
+        },
+        {
+          "layerId": "brid_lod3",
+          "catalogDatasetId": "13102_brid_lod3",
+          "type": "brid",
+          "lod": "3",
+          "hasTexture": true,
+          "datasetYear": 2025,
+          "url": "https://assets.cms.plateau.reearth.io/assets/80/94dd42-7c26-4e4d-a6d9-df72dc3a15d6/13102_chuo-ku_pref_2025_citygml_1_op_brid_3dtiles_lod3/tileset.json",
+          "httpStatus": 200,
+          "tilesetBytesGzip": 1918,
+          "tilesetFormatVersion": "1.0",
+          "catalogFormatVersion": "1.0",
+          "rootBoundingVolume": "region",
+          "bboxDeg": {
+            "west": 139.757874,
+            "south": 35.65426,
+            "east": 139.762139,
+            "north": 35.656336,
+            "minHeightM": 34.397674220383664,
+            "maxHeightM": 53.56287441968716
+          },
+          "rootGeometricError": 234.84156749127158,
+          "rootRefine": "REPLACE",
+          "rootChildren": 2,
+          "tileContainer": "b3dm",
+          "sampleTile": {
+            "url": "https://assets.cms.plateau.reearth.io/assets/80/94dd42-7c26-4e4d-a6d9-df72dc3a15d6/13102_chuo-ku_pref_2025_citygml_1_op_brid_3dtiles_lod3/data/data2.b3dm",
+            "httpStatus": 200,
+            "bytes": 2022952,
+            "gltfGenerator": "FME 2024.1.3.0",
+            "gltfExtensionsUsed": [
+              "CESIUM_RTC",
+              "KHR_draco_mesh_compression"
+            ],
+            "imageMimeTypes": []
+          },
+          "usesDraco": true,
+          "usesWebpTexture": false,
+          "corsAllowOrigin": "*",
+          "sampleTileCorsAllowOrigin": "*",
+          "lastModified": "Fri, 06 Feb 2026 00:11:59 GMT"
+        },
+        {
+          "layerId": "tran_lod3",
+          "catalogDatasetId": "13102_tran_lod3",
+          "type": "tran",
+          "lod": "3",
+          "hasTexture": true,
+          "datasetYear": 2025,
+          "url": "https://assets.cms.plateau.reearth.io/assets/fd/6d5973-8a48-4470-8665-592242f1a718/13102_chuo-ku_pref_2025_citygml_1_op_tran_3dtiles_lod3/tileset.json",
+          "httpStatus": 200,
+          "tilesetBytesGzip": 206867,
+          "tilesetFormatVersion": "1.0",
+          "catalogFormatVersion": "1.0",
+          "rootBoundingVolume": "region",
+          "bboxDeg": {
+            "west": 139.704344,
+            "south": 35.641066,
+            "east": 139.800385,
+            "north": 35.700019,
+            "minHeightM": 36.26739555324047,
+            "maxHeightM": 61.05688520113438
+          },
+          "rootGeometricError": 1202.4250840863933,
+          "rootRefine": "REPLACE",
+          "rootChildren": 4,
+          "tileContainer": "b3dm",
+          "sampleTile": {
+            "url": "https://assets.cms.plateau.reearth.io/assets/fd/6d5973-8a48-4470-8665-592242f1a718/13102_chuo-ku_pref_2025_citygml_1_op_tran_3dtiles_lod3/data/data350.b3dm",
+            "httpStatus": 200,
+            "bytes": 66956,
+            "gltfGenerator": "FME 2024.1.3.0",
+            "gltfExtensionsUsed": [
+              "CESIUM_RTC",
+              "KHR_draco_mesh_compression"
+            ],
+            "imageMimeTypes": []
+          },
+          "usesDraco": true,
+          "usesWebpTexture": false,
+          "corsAllowOrigin": "*",
+          "sampleTileCorsAllowOrigin": "*",
+          "lastModified": "Mon, 02 Feb 2026 06:42:23 GMT"
+        },
+        {
+          "layerId": "ubld_lod1",
+          "catalogDatasetId": "13102_ubld_lod1",
+          "type": "ubld",
+          "lod": "1",
+          "hasTexture": true,
+          "datasetYear": 2025,
+          "url": "https://assets.cms.plateau.reearth.io/assets/db/f4c703-dad6-4c78-a340-c8a629c0da77/13102_chuo-ku_pref_2025_citygml_1_op_ubld_3dtiles_lod1/tileset.json",
+          "httpStatus": 200,
+          "tilesetBytesGzip": 1379,
+          "tilesetFormatVersion": "1.0",
+          "catalogFormatVersion": "1.0",
+          "rootBoundingVolume": "region",
+          "bboxDeg": {
+            "west": 139.767664,
+            "south": 35.678484,
+            "east": 139.771645,
+            "north": 35.682751,
+            "minHeightM": 31.279469331144725,
+            "maxHeightM": 41.93900278883924
+          },
+          "rootGeometricError": 473.4924427937517,
+          "rootRefine": "REPLACE",
+          "rootChildren": 1,
+          "tileContainer": "b3dm",
+          "sampleTile": {
+            "url": "https://assets.cms.plateau.reearth.io/assets/db/f4c703-dad6-4c78-a340-c8a629c0da77/13102_chuo-ku_pref_2025_citygml_1_op_ubld_3dtiles_lod1/data/data1.b3dm",
+            "httpStatus": 200,
+            "bytes": 368008,
+            "gltfGenerator": "FME 2024.1.3.0",
+            "gltfExtensionsUsed": [
+              "CESIUM_RTC",
+              "KHR_draco_mesh_compression"
+            ],
+            "imageMimeTypes": []
+          },
+          "usesDraco": true,
+          "usesWebpTexture": false,
+          "corsAllowOrigin": "*",
+          "sampleTileCorsAllowOrigin": "*",
+          "lastModified": "Sun, 08 Feb 2026 01:44:28 GMT"
+        },
+        {
+          "layerId": "ubld_lod4",
+          "catalogDatasetId": "13102_ubld_lod4",
+          "type": "ubld",
+          "lod": "4",
+          "hasTexture": true,
+          "datasetYear": 2025,
+          "url": "https://assets.cms.plateau.reearth.io/assets/4b/59935f-b488-4701-891d-adee4492ab2f/13102_chuo-ku_pref_2025_citygml_1_op_ubld_3dtiles_lod4/tileset.json",
+          "httpStatus": 200,
+          "tilesetBytesGzip": 20359,
+          "tilesetFormatVersion": "1.0",
+          "catalogFormatVersion": "1.0",
+          "rootBoundingVolume": "region",
+          "bboxDeg": {
+            "west": 139.767664,
+            "south": 35.678484,
+            "east": 139.771645,
+            "north": 35.682751,
+            "minHeightM": 31.29517802823524,
+            "maxHeightM": 41.0619424286133
+          },
+          "rootGeometricError": 473.4924427937517,
+          "rootRefine": "REPLACE",
+          "rootChildren": 4,
+          "tileContainer": "b3dm",
+          "sampleTile": {
+            "url": "https://assets.cms.plateau.reearth.io/assets/4b/59935f-b488-4701-891d-adee4492ab2f/13102_chuo-ku_pref_2025_citygml_1_op_ubld_3dtiles_lod4/data/data35.b3dm",
+            "httpStatus": 200,
+            "bytes": 54288,
+            "gltfGenerator": "FME 2024.1.3.0",
+            "gltfExtensionsUsed": [
+              "CESIUM_RTC",
+              "KHR_draco_mesh_compression"
+            ],
+            "imageMimeTypes": []
+          },
+          "usesDraco": true,
+          "usesWebpTexture": false,
+          "corsAllowOrigin": "*",
+          "sampleTileCorsAllowOrigin": "*",
+          "lastModified": "Sun, 08 Feb 2026 01:44:43 GMT"
+        }
+      ],
+      "requestedLayersAbsentInCatalog": [],
+      "catalogOnlyTranMvt": [
+        {
+          "catalogDatasetId": "13102_tran_lod1",
+          "lod": "1",
+          "format": "MVT",
+          "urlTemplate": "https://assets.cms.plateau.reearth.io/assets/5d/45b7d9-6c1b-48e4-ae23-2773856bc72e/13102_chuo-ku_pref_2025_citygml_1_op_tran_mvt_lod1/{z}/{x}/{y}.mvt",
+          "probed": false
+        },
+        {
+          "catalogDatasetId": "13102_tran_lod2",
+          "lod": "2",
+          "format": "MVT",
+          "urlTemplate": "https://assets.cms.plateau.reearth.io/assets/08/7afd12-0930-4e50-b82e-8153f0671fb3/13102_chuo-ku_pref_2025_citygml_1_op_tran_mvt_lod2/{z}/{x}/{y}.mvt",
+          "probed": false
+        }
+      ],
+      "notes": []
+    },
+    {
+      "wardCode": "13103",
+      "nameJa": "港区",
+      "nameEn": "Minato-ku",
+      "nameZh": "港区",
+      "landmarks": "品川、新桥、滨松町、田町",
+      "datasetYear": 2025,
+      "bboxBldgLod2Deg": {
+        "west": 139.708849,
+        "south": 35.618833,
+        "east": 139.782442,
+        "north": 35.682475,
+        "minHeightM": 37.697916351719584,
+        "maxHeightM": 387.108542566589
+      },
+      "layers": [
+        {
+          "layerId": "bldg_lod1",
+          "catalogDatasetId": "13103_bldg_lod1",
+          "type": "bldg",
+          "lod": "1",
+          "hasTexture": true,
+          "datasetYear": 2025,
+          "url": "https://assets.cms.plateau.reearth.io/assets/71/15d8f0-c4e1-4866-8df4-e66cac71c248/13103_minato-ku_pref_2025_citygml_1_op_bldg_3dtiles_13103_minato-ku_lod1/tileset.json",
+          "httpStatus": 200,
+          "tilesetBytesGzip": 122653,
+          "tilesetFormatVersion": "1.0",
+          "catalogFormatVersion": "1.0",
+          "rootBoundingVolume": "region",
+          "bboxDeg": {
+            "west": 139.708849,
+            "south": 35.618833,
+            "east": 139.782442,
+            "north": 35.682475,
+            "minHeightM": 37.685916351719584,
+            "maxHeightM": 302.4339811823844
+          },
+          "rootGeometricError": 453.6776949571528,
+          "rootRefine": "REPLACE",
+          "rootChildren": 4,
+          "tileContainer": "b3dm",
+          "sampleTile": {
+            "url": "https://assets.cms.plateau.reearth.io/assets/71/15d8f0-c4e1-4866-8df4-e66cac71c248/13103_minato-ku_pref_2025_citygml_1_op_bldg_3dtiles_13103_minato-ku_lod1/data/data208.b3dm",
+            "httpStatus": 200,
+            "bytes": 141236,
+            "gltfGenerator": "FME 2024.1.3.0",
+            "gltfExtensionsUsed": [
+              "CESIUM_RTC",
+              "KHR_draco_mesh_compression"
+            ],
+            "imageMimeTypes": []
+          },
+          "usesDraco": true,
+          "usesWebpTexture": false,
+          "corsAllowOrigin": "*",
+          "sampleTileCorsAllowOrigin": "*",
+          "lastModified": "Tue, 10 Mar 2026 11:22:29 GMT"
+        },
+        {
+          "layerId": "bldg_lod2",
+          "catalogDatasetId": "13103_bldg_lod2",
+          "type": "bldg",
+          "lod": "2",
+          "hasTexture": true,
+          "datasetYear": 2025,
+          "url": "https://assets.cms.plateau.reearth.io/assets/b5/b5f79e-0c6c-4fc7-adde-6522014243a2/13103_minato-ku_pref_2025_citygml_1_op_bldg_3dtiles_13103_minato-ku_lod2/tileset.json",
+          "httpStatus": 200,
+          "tilesetBytesGzip": 412899,
+          "tilesetFormatVersion": "1.0",
+          "catalogFormatVersion": "1.0",
+          "rootBoundingVolume": "region",
+          "bboxDeg": {
+            "west": 139.708849,
+            "south": 35.618833,
+            "east": 139.782442,
+            "north": 35.682475,
+            "minHeightM": 37.697916351719584,
+            "maxHeightM": 387.108542566589
+          },
+          "rootGeometricError": 453.67759494621754,
+          "rootRefine": "REPLACE",
+          "rootChildren": 4,
+          "tileContainer": "b3dm",
+          "sampleTile": {
+            "url": "https://assets.cms.plateau.reearth.io/assets/b5/b5f79e-0c6c-4fc7-adde-6522014243a2/13103_minato-ku_pref_2025_citygml_1_op_bldg_3dtiles_13103_minato-ku_lod2/data/data692.b3dm",
+            "httpStatus": 200,
+            "bytes": 259140,
+            "gltfGenerator": "FME 2024.1.3.0",
+            "gltfExtensionsUsed": [
+              "CESIUM_RTC",
+              "EXT_texture_webp",
+              "KHR_draco_mesh_compression"
+            ],
+            "imageMimeTypes": [
+              "image/webp"
+            ]
+          },
+          "usesDraco": true,
+          "usesWebpTexture": true,
+          "corsAllowOrigin": "*",
+          "sampleTileCorsAllowOrigin": "*",
+          "lastModified": "Tue, 10 Mar 2026 11:22:46 GMT"
+        },
+        {
+          "layerId": "bldg_lod2_no_texture",
+          "catalogDatasetId": "13103_bldg_lod2_no_texture",
+          "type": "bldg",
+          "lod": "2",
+          "hasTexture": false,
+          "datasetYear": 2025,
+          "url": "https://assets.cms.plateau.reearth.io/assets/c7/1aabcb-eb54-4cfe-9b75-3a6458c9d29e/13103_minato-ku_pref_2025_citygml_1_op_bldg_3dtiles_13103_minato-ku_lod2_no_texture/tileset.json",
+          "httpStatus": 200,
+          "tilesetBytesGzip": 412899,
+          "tilesetFormatVersion": "1.0",
+          "catalogFormatVersion": "1.0",
+          "rootBoundingVolume": "region",
+          "bboxDeg": {
+            "west": 139.708849,
+            "south": 35.618833,
+            "east": 139.782442,
+            "north": 35.682475,
+            "minHeightM": 37.697916351719584,
+            "maxHeightM": 387.108542566589
+          },
+          "rootGeometricError": 453.67759494621754,
+          "rootRefine": "REPLACE",
+          "rootChildren": 4,
+          "tileContainer": "b3dm",
+          "sampleTile": {
+            "url": "https://assets.cms.plateau.reearth.io/assets/c7/1aabcb-eb54-4cfe-9b75-3a6458c9d29e/13103_minato-ku_pref_2025_citygml_1_op_bldg_3dtiles_13103_minato-ku_lod2_no_texture/data/data692.b3dm",
+            "httpStatus": 200,
+            "bytes": 203280,
+            "gltfGenerator": "FME 2024.1.3.0",
+            "gltfExtensionsUsed": [
+              "CESIUM_RTC",
+              "KHR_draco_mesh_compression"
+            ],
+            "imageMimeTypes": []
+          },
+          "usesDraco": true,
+          "usesWebpTexture": false,
+          "corsAllowOrigin": "*",
+          "sampleTileCorsAllowOrigin": "*",
+          "lastModified": "Tue, 10 Mar 2026 11:22:38 GMT"
+        },
+        {
+          "layerId": "bldg_lod3",
+          "catalogDatasetId": "13103_bldg_lod3",
+          "type": "bldg",
+          "lod": "3",
+          "hasTexture": true,
+          "datasetYear": 2025,
+          "url": "https://assets.cms.plateau.reearth.io/assets/c7/ffcc73-1d33-434b-a49a-aa0289160814/13103_minato-ku_pref_2025_citygml_1_op_bldg_3dtiles_13103_minato-ku_lod3/tileset.json",
+          "httpStatus": 200,
+          "tilesetBytesGzip": 412889,
+          "tilesetFormatVersion": "1.0",
+          "catalogFormatVersion": "1.0",
+          "rootBoundingVolume": "region",
+          "bboxDeg": {
+            "west": 139.708849,
+            "south": 35.618833,
+            "east": 139.782442,
+            "north": 35.682475,
+            "minHeightM": 37.697916351719584,
+            "maxHeightM": 387.108542566589
+          },
+          "rootGeometricError": 453.67759494621754,
+          "rootRefine": "REPLACE",
+          "rootChildren": 4,
+          "tileContainer": "b3dm",
+          "sampleTile": {
+            "url": "https://assets.cms.plateau.reearth.io/assets/c7/ffcc73-1d33-434b-a49a-aa0289160814/13103_minato-ku_pref_2025_citygml_1_op_bldg_3dtiles_13103_minato-ku_lod3/data/data692.b3dm",
+            "httpStatus": 200,
+            "bytes": 300364,
+            "gltfGenerator": "FME 2024.1.3.0",
+            "gltfExtensionsUsed": [
+              "CESIUM_RTC",
+              "EXT_texture_webp",
+              "KHR_draco_mesh_compression"
+            ],
+            "imageMimeTypes": [
+              "image/webp"
+            ]
+          },
+          "usesDraco": true,
+          "usesWebpTexture": true,
+          "corsAllowOrigin": "*",
+          "sampleTileCorsAllowOrigin": "*",
+          "lastModified": "Tue, 10 Mar 2026 11:23:00 GMT"
+        },
+        {
+          "layerId": "bldg_lod3_no_texture",
+          "catalogDatasetId": "13103_bldg_lod3_no_texture",
+          "type": "bldg",
+          "lod": "3",
+          "hasTexture": false,
+          "datasetYear": 2025,
+          "url": "https://assets.cms.plateau.reearth.io/assets/cb/a78f63-b217-4460-8f0c-b329c840ed2b/13103_minato-ku_pref_2025_citygml_1_op_bldg_3dtiles_13103_minato-ku_lod3_no_texture/tileset.json",
+          "httpStatus": 200,
+          "tilesetBytesGzip": 412889,
+          "tilesetFormatVersion": "1.0",
+          "catalogFormatVersion": "1.0",
+          "rootBoundingVolume": "region",
+          "bboxDeg": {
+            "west": 139.708849,
+            "south": 35.618833,
+            "east": 139.782442,
+            "north": 35.682475,
+            "minHeightM": 37.697916351719584,
+            "maxHeightM": 387.108542566589
+          },
+          "rootGeometricError": 453.67759494621754,
+          "rootRefine": "REPLACE",
+          "rootChildren": 4,
+          "tileContainer": "b3dm",
+          "sampleTile": {
+            "url": "https://assets.cms.plateau.reearth.io/assets/cb/a78f63-b217-4460-8f0c-b329c840ed2b/13103_minato-ku_pref_2025_citygml_1_op_bldg_3dtiles_13103_minato-ku_lod3_no_texture/data/data692.b3dm",
+            "httpStatus": 200,
+            "bytes": 232452,
+            "gltfGenerator": "FME 2024.1.3.0",
+            "gltfExtensionsUsed": [
+              "CESIUM_RTC",
+              "KHR_draco_mesh_compression"
+            ],
+            "imageMimeTypes": []
+          },
+          "usesDraco": true,
+          "usesWebpTexture": false,
+          "corsAllowOrigin": "*",
+          "sampleTileCorsAllowOrigin": "*",
+          "lastModified": "Tue, 10 Mar 2026 11:22:53 GMT"
+        },
+        {
+          "layerId": "brid_lod1",
+          "catalogDatasetId": "13103_brid_lod1",
+          "type": "brid",
+          "lod": "1",
+          "hasTexture": true,
+          "datasetYear": 2025,
+          "url": "https://assets.cms.plateau.reearth.io/assets/5d/63c645-160e-4da3-85ba-772c0af7f5ab/13103_minato-ku_pref_2025_citygml_1_op_brid_3dtiles_lod1/tileset.json",
+          "httpStatus": 200,
+          "tilesetBytesGzip": 1921,
+          "tilesetFormatVersion": "1.0",
+          "catalogFormatVersion": "1.0",
+          "rootBoundingVolume": "region",
+          "bboxDeg": {
+            "west": 139.745067,
+            "south": 35.635298,
+            "east": 139.756843,
+            "north": 35.654796,
+            "minHeightM": 35.836167358256844,
+            "maxHeightM": 50.79362922717078
+          },
+          "rootGeometricError": 1189.4663797330654,
+          "rootRefine": "REPLACE",
+          "rootChildren": 2,
+          "tileContainer": "b3dm",
+          "sampleTile": {
+            "url": "https://assets.cms.plateau.reearth.io/assets/5d/63c645-160e-4da3-85ba-772c0af7f5ab/13103_minato-ku_pref_2025_citygml_1_op_brid_3dtiles_lod1/data/data2.b3dm",
+            "httpStatus": 200,
+            "bytes": 53892,
+            "gltfGenerator": "FME 2024.1.3.0",
+            "gltfExtensionsUsed": [
+              "CESIUM_RTC",
+              "KHR_draco_mesh_compression"
+            ],
+            "imageMimeTypes": []
+          },
+          "usesDraco": true,
+          "usesWebpTexture": false,
+          "corsAllowOrigin": "*",
+          "sampleTileCorsAllowOrigin": "*",
+          "lastModified": "Fri, 06 Feb 2026 00:12:41 GMT"
+        },
+        {
+          "layerId": "brid_lod2",
+          "catalogDatasetId": "13103_brid_lod2",
+          "type": "brid",
+          "lod": "2",
+          "hasTexture": true,
+          "datasetYear": 2025,
+          "url": "https://assets.cms.plateau.reearth.io/assets/4c/2e16d4-56fd-492f-a67b-bbb38e8ef0d0/13103_minato-ku_pref_2025_citygml_1_op_brid_3dtiles_lod2/tileset.json",
+          "httpStatus": 200,
+          "tilesetBytesGzip": 31283,
+          "tilesetFormatVersion": "1.0",
+          "catalogFormatVersion": "1.0",
+          "rootBoundingVolume": "region",
+          "bboxDeg": {
+            "west": 139.700009,
+            "south": 35.618691,
+            "east": 139.791202,
+            "north": 35.680478,
+            "minHeightM": 30.403867955796468,
+            "maxHeightM": 164.23600331140585
+          },
+          "rootGeometricError": 1189.4651856946828,
+          "rootRefine": "REPLACE",
+          "rootChildren": 4,
+          "tileContainer": "b3dm",
+          "sampleTile": {
+            "url": "https://assets.cms.plateau.reearth.io/assets/4c/2e16d4-56fd-492f-a67b-bbb38e8ef0d0/13103_minato-ku_pref_2025_citygml_1_op_brid_3dtiles_lod2/data/data56.b3dm",
+            "httpStatus": 200,
+            "bytes": 328896,
+            "gltfGenerator": "FME 2024.1.3.0",
+            "gltfExtensionsUsed": [
+              "CESIUM_RTC",
+              "EXT_texture_webp",
+              "KHR_draco_mesh_compression"
+            ],
+            "imageMimeTypes": [
+              "image/webp"
+            ]
+          },
+          "usesDraco": true,
+          "usesWebpTexture": true,
+          "corsAllowOrigin": "*",
+          "sampleTileCorsAllowOrigin": "*",
+          "lastModified": "Fri, 06 Feb 2026 00:12:39 GMT"
+        },
+        {
+          "layerId": "brid_lod3",
+          "catalogDatasetId": "13103_brid_lod3",
+          "type": "brid",
+          "lod": "3",
+          "hasTexture": true,
+          "datasetYear": 2025,
+          "url": "https://assets.cms.plateau.reearth.io/assets/db/52ad92-6212-4e11-bd00-7bf5c3766e3a/13103_minato-ku_pref_2025_citygml_1_op_brid_3dtiles_lod3/tileset.json",
+          "httpStatus": 200,
+          "tilesetBytesGzip": 1918,
+          "tilesetFormatVersion": "1.0",
+          "catalogFormatVersion": "1.0",
+          "rootBoundingVolume": "region",
+          "bboxDeg": {
+            "west": 139.757874,
+            "south": 35.65426,
+            "east": 139.762139,
+            "north": 35.656336,
+            "minHeightM": 34.397674220383664,
+            "maxHeightM": 53.56287441968716
+          },
+          "rootGeometricError": 234.84156749127158,
+          "rootRefine": "REPLACE",
+          "rootChildren": 2,
+          "tileContainer": "b3dm",
+          "sampleTile": {
+            "url": "https://assets.cms.plateau.reearth.io/assets/db/52ad92-6212-4e11-bd00-7bf5c3766e3a/13103_minato-ku_pref_2025_citygml_1_op_brid_3dtiles_lod3/data/data2.b3dm",
+            "httpStatus": 200,
+            "bytes": 2022944,
+            "gltfGenerator": "FME 2024.1.3.0",
+            "gltfExtensionsUsed": [
+              "CESIUM_RTC",
+              "KHR_draco_mesh_compression"
+            ],
+            "imageMimeTypes": []
+          },
+          "usesDraco": true,
+          "usesWebpTexture": false,
+          "corsAllowOrigin": "*",
+          "sampleTileCorsAllowOrigin": "*",
+          "lastModified": "Fri, 06 Feb 2026 00:12:39 GMT"
+        },
+        {
+          "layerId": "tran_lod3",
+          "catalogDatasetId": "13103_tran_lod3",
+          "type": "tran",
+          "lod": "3",
+          "hasTexture": true,
+          "datasetYear": 2025,
+          "url": "https://assets.cms.plateau.reearth.io/assets/87/884fad-ac86-4b58-8672-9f3d7bdbd44c/13103_minato-ku_pref_2025_citygml_1_op_tran_3dtiles_lod3/tileset.json",
+          "httpStatus": 200,
+          "tilesetBytesGzip": 1121839,
+          "tilesetFormatVersion": "1.0",
+          "catalogFormatVersion": "1.0",
+          "rootBoundingVolume": "region",
+          "bboxDeg": {
+            "west": 139.699788,
+            "south": 35.616405,
+            "east": 139.788394,
+            "north": 35.678837,
+            "minHeightM": 32.06804804477936,
+            "maxHeightM": 77.28626389100302
+          },
+          "rootGeometricError": 831.027932707057,
+          "rootRefine": "REPLACE",
+          "rootChildren": 4,
+          "tileContainer": "b3dm",
+          "sampleTile": {
+            "url": "https://assets.cms.plateau.reearth.io/assets/87/884fad-ac86-4b58-8672-9f3d7bdbd44c/13103_minato-ku_pref_2025_citygml_1_op_tran_3dtiles_lod3/data/1/data779.b3dm",
+            "httpStatus": 200,
+            "bytes": 66272,
+            "gltfGenerator": "FME 2024.1.3.0",
+            "gltfExtensionsUsed": [
+              "CESIUM_RTC",
+              "KHR_draco_mesh_compression"
+            ],
+            "imageMimeTypes": []
+          },
+          "usesDraco": true,
+          "usesWebpTexture": false,
+          "corsAllowOrigin": "*",
+          "sampleTileCorsAllowOrigin": "*",
+          "lastModified": "Mon, 02 Feb 2026 06:31:31 GMT"
+        }
+      ],
+      "requestedLayersAbsentInCatalog": [
+        "ubld_lod4"
+      ],
+      "catalogOnlyTranMvt": [
+        {
+          "catalogDatasetId": "13103_tran_lod1",
+          "lod": "1",
+          "format": "MVT",
+          "urlTemplate": "https://assets.cms.plateau.reearth.io/assets/28/378227-e3b8-4675-919a-45fd0ae14d83/13103_minato-ku_pref_2025_citygml_1_op_tran_mvt_lod1/{z}/{x}/{y}.mvt",
+          "probed": false
+        },
+        {
+          "catalogDatasetId": "13103_tran_lod2",
+          "lod": "2",
+          "format": "MVT",
+          "urlTemplate": "https://assets.cms.plateau.reearth.io/assets/ca/8a14d7-0136-4bba-a7c3-d8034631b70f/13103_minato-ku_pref_2025_citygml_1_op_tran_mvt_lod2/{z}/{x}/{y}.mvt",
+          "probed": false
+        }
+      ],
+      "notes": []
+    },
+    {
+      "wardCode": "13116",
+      "nameJa": "豊島区",
+      "nameEn": "Toshima-ku",
+      "nameZh": "丰岛区",
+      "landmarks": "池袋、目白、大塚",
+      "datasetYear": 2025,
+      "bboxBldgLod2Deg": {
+        "west": 139.677673,
+        "south": 35.712432,
+        "east": 139.75263,
+        "north": 35.745933,
+        "minHeightM": 49.322193098265686,
+        "maxHeightM": 323.7584423602664
+      },
+      "layers": [
+        {
+          "layerId": "bldg_lod1",
+          "catalogDatasetId": "13116_bldg_lod1",
+          "type": "bldg",
+          "lod": "1",
+          "hasTexture": true,
+          "datasetYear": 2025,
+          "url": "https://assets.cms.plateau.reearth.io/assets/0a/f58fff-4c1a-429e-a626-efb32d7423ed/13116_toshima-ku_pref_2025_citygml_1_op_bldg_3dtiles_13116_toshima-ku_lod1/tileset.json",
+          "httpStatus": 200,
+          "tilesetBytesGzip": 40855,
+          "tilesetFormatVersion": "1.0",
+          "catalogFormatVersion": "1.0",
+          "rootBoundingVolume": "region",
+          "bboxDeg": {
+            "west": 139.677673,
+            "south": 35.712432,
+            "east": 139.75263,
+            "north": 35.745933,
+            "minHeightM": 49.34219309826564,
+            "maxHeightM": 217.119019458607
+          },
+          "rootGeometricError": 466.40389831947067,
+          "rootRefine": "REPLACE",
+          "rootChildren": 4,
+          "tileContainer": "b3dm",
+          "sampleTile": {
+            "url": "https://assets.cms.plateau.reearth.io/assets/0a/f58fff-4c1a-429e-a626-efb32d7423ed/13116_toshima-ku_pref_2025_citygml_1_op_bldg_3dtiles_13116_toshima-ku_lod1/data/data67.b3dm",
+            "httpStatus": 200,
+            "bytes": 118796,
+            "gltfGenerator": "FME 2024.1.3.0",
+            "gltfExtensionsUsed": [
+              "CESIUM_RTC",
+              "KHR_draco_mesh_compression"
+            ],
+            "imageMimeTypes": []
+          },
+          "usesDraco": true,
+          "usesWebpTexture": false,
+          "corsAllowOrigin": "*",
+          "sampleTileCorsAllowOrigin": "*",
+          "lastModified": "Tue, 10 Mar 2026 15:10:01 GMT"
+        },
+        {
+          "layerId": "bldg_lod2",
+          "catalogDatasetId": "13116_bldg_lod2",
+          "type": "bldg",
+          "lod": "2",
+          "hasTexture": true,
+          "datasetYear": 2025,
+          "url": "https://assets.cms.plateau.reearth.io/assets/a6/85dfbe-994a-4da4-90fc-ec7f4661d469/13116_toshima-ku_pref_2025_citygml_1_op_bldg_3dtiles_13116_toshima-ku_lod2/tileset.json",
+          "httpStatus": 200,
+          "tilesetBytesGzip": 491824,
+          "tilesetFormatVersion": "1.0",
+          "catalogFormatVersion": "1.0",
+          "rootBoundingVolume": "region",
+          "bboxDeg": {
+            "west": 139.677673,
+            "south": 35.712432,
+            "east": 139.75263,
+            "north": 35.745933,
+            "minHeightM": 49.322193098265686,
+            "maxHeightM": 323.7584423602664
+          },
+          "rootGeometricError": 466.40389831789395,
+          "rootRefine": "REPLACE",
+          "rootChildren": 4,
+          "tileContainer": "b3dm",
+          "sampleTile": {
+            "url": "https://assets.cms.plateau.reearth.io/assets/a6/85dfbe-994a-4da4-90fc-ec7f4661d469/13116_toshima-ku_pref_2025_citygml_1_op_bldg_3dtiles_13116_toshima-ku_lod2/data/data828.b3dm",
+            "httpStatus": 200,
+            "bytes": 281204,
+            "gltfGenerator": "FME 2024.1.3.0",
+            "gltfExtensionsUsed": [
+              "CESIUM_RTC",
+              "EXT_texture_webp",
+              "KHR_draco_mesh_compression"
+            ],
+            "imageMimeTypes": [
+              "image/webp"
+            ]
+          },
+          "usesDraco": true,
+          "usesWebpTexture": true,
+          "corsAllowOrigin": "*",
+          "sampleTileCorsAllowOrigin": "*",
+          "lastModified": "Tue, 10 Mar 2026 15:10:26 GMT"
+        },
+        {
+          "layerId": "bldg_lod2_no_texture",
+          "catalogDatasetId": "13116_bldg_lod2_no_texture",
+          "type": "bldg",
+          "lod": "2",
+          "hasTexture": false,
+          "datasetYear": 2025,
+          "url": "https://assets.cms.plateau.reearth.io/assets/00/c773a5-1b08-48bc-9f65-958952afd4db/13116_toshima-ku_pref_2025_citygml_1_op_bldg_3dtiles_13116_toshima-ku_lod2_no_texture/tileset.json",
+          "httpStatus": 200,
+          "tilesetBytesGzip": 491824,
+          "tilesetFormatVersion": "1.0",
+          "catalogFormatVersion": "1.0",
+          "rootBoundingVolume": "region",
+          "bboxDeg": {
+            "west": 139.677673,
+            "south": 35.712432,
+            "east": 139.75263,
+            "north": 35.745933,
+            "minHeightM": 49.322193098265686,
+            "maxHeightM": 323.7584423602664
+          },
+          "rootGeometricError": 466.40389831789395,
+          "rootRefine": "REPLACE",
+          "rootChildren": 4,
+          "tileContainer": "b3dm",
+          "sampleTile": {
+            "url": "https://assets.cms.plateau.reearth.io/assets/00/c773a5-1b08-48bc-9f65-958952afd4db/13116_toshima-ku_pref_2025_citygml_1_op_bldg_3dtiles_13116_toshima-ku_lod2_no_texture/data/data828.b3dm",
+            "httpStatus": 200,
+            "bytes": 222056,
+            "gltfGenerator": "FME 2024.1.3.0",
+            "gltfExtensionsUsed": [
+              "CESIUM_RTC",
+              "KHR_draco_mesh_compression"
+            ],
+            "imageMimeTypes": []
+          },
+          "usesDraco": true,
+          "usesWebpTexture": false,
+          "corsAllowOrigin": "*",
+          "sampleTileCorsAllowOrigin": "*",
+          "lastModified": "Tue, 10 Mar 2026 15:10:17 GMT"
+        },
+        {
+          "layerId": "brid_lod2",
+          "catalogDatasetId": "13116_brid_lod2",
+          "type": "brid",
+          "lod": "2",
+          "hasTexture": true,
+          "datasetYear": 2025,
+          "url": "https://assets.cms.plateau.reearth.io/assets/5b/cc050f-ae8e-42ac-94a4-76a82582f2d4/13116_toshima-ku_pref_2025_citygml_1_op_brid_3dtiles_lod2/tileset.json",
+          "httpStatus": 200,
+          "tilesetBytesGzip": 745,
+          "tilesetFormatVersion": "1.0",
+          "catalogFormatVersion": "1.0",
+          "rootBoundingVolume": "region",
+          "bboxDeg": {
+            "west": 139.706398,
+            "south": 35.724194,
+            "east": 139.720968,
+            "north": 35.73704,
+            "minHeightM": 62.55569363081203,
+            "maxHeightM": 92.7926851592978
+          },
+          "rootGeometricError": 634.9657701680981,
+          "rootRefine": "REPLACE",
+          "rootChildren": 4,
+          "tileContainer": "b3dm",
+          "sampleTile": {
+            "url": "https://assets.cms.plateau.reearth.io/assets/5b/cc050f-ae8e-42ac-94a4-76a82582f2d4/13116_toshima-ku_pref_2025_citygml_1_op_brid_3dtiles_lod2/data/data4.b3dm",
+            "httpStatus": 200,
+            "bytes": 2619836,
+            "gltfGenerator": "FME 2024.1.3.0",
+            "gltfExtensionsUsed": [
+              "CESIUM_RTC",
+              "EXT_texture_webp",
+              "KHR_draco_mesh_compression"
+            ],
+            "imageMimeTypes": [
+              "image/webp"
+            ]
+          },
+          "usesDraco": true,
+          "usesWebpTexture": true,
+          "corsAllowOrigin": "*",
+          "sampleTileCorsAllowOrigin": "*",
+          "lastModified": "Fri, 18 Dec 2026 05:01:27 GMT"
+        },
+        {
+          "layerId": "tran_lod3",
+          "catalogDatasetId": "13116_tran_lod3",
+          "type": "tran",
+          "lod": "3",
+          "hasTexture": true,
+          "datasetYear": 2025,
+          "url": "https://assets.cms.plateau.reearth.io/assets/38/08ee01-30ae-44a2-a31e-b56b47527b02/13116_toshima-ku_pref_2025_citygml_1_op_tran_3dtiles_lod3/tileset.json",
+          "httpStatus": 200,
+          "tilesetBytesGzip": 32272,
+          "tilesetFormatVersion": "1.0",
+          "catalogFormatVersion": "1.0",
+          "rootBoundingVolume": "region",
+          "bboxDeg": {
+            "west": 139.704319,
+            "south": 35.722751,
+            "east": 139.730355,
+            "north": 35.73696,
+            "minHeightM": 59.23443766260676,
+            "maxHeightM": 88.2269519064588
+          },
+          "rootGeometricError": 627.5110437080864,
+          "rootRefine": "REPLACE",
+          "rootChildren": 4,
+          "tileContainer": "b3dm",
+          "sampleTile": {
+            "url": "https://assets.cms.plateau.reearth.io/assets/38/08ee01-30ae-44a2-a31e-b56b47527b02/13116_toshima-ku_pref_2025_citygml_1_op_tran_3dtiles_lod3/data/data57.b3dm",
+            "httpStatus": 200,
+            "bytes": 69624,
+            "gltfGenerator": "FME 2024.1.3.0",
+            "gltfExtensionsUsed": [
+              "CESIUM_RTC",
+              "KHR_draco_mesh_compression"
+            ],
+            "imageMimeTypes": []
+          },
+          "usesDraco": true,
+          "usesWebpTexture": false,
+          "corsAllowOrigin": "*",
+          "sampleTileCorsAllowOrigin": "*",
+          "lastModified": "Mon, 02 Feb 2026 06:28:10 GMT"
+        },
+        {
+          "layerId": "ubld_lod1",
+          "catalogDatasetId": "13116_ubld_lod1",
+          "type": "ubld",
+          "lod": "1",
+          "hasTexture": true,
+          "datasetYear": 2025,
+          "url": "https://assets.cms.plateau.reearth.io/assets/b6/e160ff-c6a8-414b-9cc7-d0c9c19765e9/13116_toshima-ku_pref_2025_citygml_1_op_ubld_3dtiles_lod1/tileset.json",
+          "httpStatus": 200,
+          "tilesetBytesGzip": 1371,
+          "tilesetFormatVersion": "1.0",
+          "catalogFormatVersion": "1.0",
+          "rootBoundingVolume": "region",
+          "bboxDeg": {
+            "west": 139.709387,
+            "south": 35.728049,
+            "east": 139.713366,
+            "north": 35.731372,
+            "minHeightM": 62.690988686738926,
+            "maxHeightM": 70.3968826017701
+          },
+          "rootGeometricError": 368.6482527405885,
+          "rootRefine": "REPLACE",
+          "rootChildren": 1,
+          "tileContainer": "b3dm",
+          "sampleTile": {
+            "url": "https://assets.cms.plateau.reearth.io/assets/b6/e160ff-c6a8-414b-9cc7-d0c9c19765e9/13116_toshima-ku_pref_2025_citygml_1_op_ubld_3dtiles_lod1/data/data1.b3dm",
+            "httpStatus": 200,
+            "bytes": 294176,
+            "gltfGenerator": "FME 2024.1.3.0",
+            "gltfExtensionsUsed": [
+              "CESIUM_RTC",
+              "KHR_draco_mesh_compression"
+            ],
+            "imageMimeTypes": []
+          },
+          "usesDraco": true,
+          "usesWebpTexture": false,
+          "corsAllowOrigin": "*",
+          "sampleTileCorsAllowOrigin": "*",
+          "lastModified": "Sun, 08 Feb 2026 01:48:19 GMT"
+        },
+        {
+          "layerId": "ubld_lod4",
+          "catalogDatasetId": "13116_ubld_lod4",
+          "type": "ubld",
+          "lod": "4",
+          "hasTexture": true,
+          "datasetYear": 2025,
+          "url": "https://assets.cms.plateau.reearth.io/assets/d0/b74723-d536-4f18-89fd-1770b143041f/13116_toshima-ku_pref_2025_citygml_1_op_ubld_3dtiles_lod4/tileset.json",
+          "httpStatus": 200,
+          "tilesetBytesGzip": 16321,
+          "tilesetFormatVersion": "1.0",
+          "catalogFormatVersion": "1.0",
+          "rootBoundingVolume": "region",
+          "bboxDeg": {
+            "west": 139.709387,
+            "south": 35.728049,
+            "east": 139.713366,
+            "north": 35.731372,
+            "minHeightM": 62.69970985567047,
+            "maxHeightM": 70.39350243217524
+          },
+          "rootGeometricError": 368.6482527405885,
+          "rootRefine": "REPLACE",
+          "rootChildren": 4,
+          "tileContainer": "b3dm",
+          "sampleTile": {
+            "url": "https://assets.cms.plateau.reearth.io/assets/d0/b74723-d536-4f18-89fd-1770b143041f/13116_toshima-ku_pref_2025_citygml_1_op_ubld_3dtiles_lod4/data/data26.b3dm",
+            "httpStatus": 200,
+            "bytes": 506456,
+            "gltfGenerator": "FME 2024.1.3.0",
+            "gltfExtensionsUsed": [
+              "CESIUM_RTC",
+              "KHR_draco_mesh_compression"
+            ],
+            "imageMimeTypes": []
+          },
+          "usesDraco": true,
+          "usesWebpTexture": false,
+          "corsAllowOrigin": "*",
+          "sampleTileCorsAllowOrigin": "*",
+          "lastModified": "Sun, 08 Feb 2026 01:48:19 GMT"
+        }
+      ],
+      "requestedLayersAbsentInCatalog": [],
+      "catalogOnlyTranMvt": [
+        {
+          "catalogDatasetId": "13116_tran_lod1",
+          "lod": "1",
+          "format": "MVT",
+          "urlTemplate": "https://assets.cms.plateau.reearth.io/assets/b8/0a885e-ba5c-4201-9b31-0983869268e1/13116_toshima-ku_pref_2025_citygml_1_op_tran_mvt_lod1/{z}/{x}/{y}.mvt",
+          "probed": false
+        },
+        {
+          "catalogDatasetId": "13116_tran_lod2",
+          "lod": "2",
+          "format": "MVT",
+          "urlTemplate": "https://assets.cms.plateau.reearth.io/assets/8c/25b272-188f-4743-bed6-54ef2fe0713f/13116_toshima-ku_pref_2025_citygml_1_op_tran_mvt_lod2/{z}/{x}/{y}.mvt",
+          "probed": false
+        }
+      ],
+      "notes": []
+    },
+    {
+      "wardCode": "13106",
+      "nameJa": "台東区",
+      "nameEn": "Taito-ku",
+      "nameZh": "台东区",
+      "landmarks": "上野、御徒町、莺谷",
+      "datasetYear": 2025,
+      "bboxBldgLod2Deg": {
+        "west": 139.762413,
+        "south": 35.695248,
+        "east": 139.80881,
+        "north": 35.731593,
+        "minHeightM": 34.99181909691785,
+        "maxHeightM": 178.90354064770418
+      },
+      "layers": [
+        {
+          "layerId": "bldg_lod1",
+          "catalogDatasetId": "13106_bldg_lod1",
+          "type": "bldg",
+          "lod": "1",
+          "hasTexture": true,
+          "datasetYear": 2025,
+          "url": "https://assets.cms.plateau.reearth.io/assets/98/c5ff8d-d6b4-40fb-8ef9-fcca1407f9c0/13106_taito-ku_city_2025_citygml_1_op_bldg_3dtiles_lod1/tileset.json",
+          "httpStatus": 200,
+          "tilesetBytesGzip": 1313603,
+          "tilesetFormatVersion": "1.1",
+          "catalogFormatVersion": "1.0",
+          "rootBoundingVolume": "region",
+          "bboxDeg": {
+            "west": 139.762413,
+            "south": 35.695248,
+            "east": 139.80881,
+            "north": 35.731593,
+            "minHeightM": 34.98323219685665,
+            "maxHeightM": 174.10492637348017
+          },
+          "rootGeometricError": 1e+100,
+          "rootRefine": "REPLACE",
+          "rootChildren": 1,
+          "tileContainer": "glb",
+          "sampleTile": {
+            "url": "https://assets.cms.plateau.reearth.io/assets/98/c5ff8d-d6b4-40fb-8ef9-fcca1407f9c0/13106_taito-ku_city_2025_citygml_1_op_bldg_3dtiles_lod1/15/29105/4939_bldg_Building.glb",
+            "httpStatus": 200,
+            "bytes": 52920,
+            "gltfGenerator": "nusamai-gltf",
+            "gltfExtensionsUsed": [
+              "EXT_mesh_features",
+              "EXT_structural_metadata",
+              "KHR_draco_mesh_compression"
+            ],
+            "imageMimeTypes": []
+          },
+          "usesDraco": true,
+          "usesWebpTexture": false,
+          "corsAllowOrigin": "*",
+          "sampleTileCorsAllowOrigin": "*",
+          "lastModified": "Thu, 16 Apr 2026 13:26:17 GMT"
+        },
+        {
+          "layerId": "bldg_lod2",
+          "catalogDatasetId": "13106_bldg_lod2",
+          "type": "bldg",
+          "lod": "2",
+          "hasTexture": true,
+          "datasetYear": 2025,
+          "url": "https://assets.cms.plateau.reearth.io/assets/75/76c6bc-df54-4bf4-a869-b513526b5bd2/13106_taito-ku_city_2025_citygml_1_op_bldg_3dtiles_lod2/tileset.json",
+          "httpStatus": 200,
+          "tilesetBytesGzip": 1313689,
+          "tilesetFormatVersion": "1.1",
+          "catalogFormatVersion": "1.0",
+          "rootBoundingVolume": "region",
+          "bboxDeg": {
+            "west": 139.762413,
+            "south": 35.695248,
+            "east": 139.80881,
+            "north": 35.731593,
+            "minHeightM": 34.99181909691785,
+            "maxHeightM": 178.90354064770418
+          },
+          "rootGeometricError": 1e+100,
+          "rootRefine": "REPLACE",
+          "rootChildren": 1,
+          "tileContainer": "glb",
+          "sampleTile": {
+            "url": "https://assets.cms.plateau.reearth.io/assets/75/76c6bc-df54-4bf4-a869-b513526b5bd2/13106_taito-ku_city_2025_citygml_1_op_bldg_3dtiles_lod2/15/29105/4939_bldg_Building.glb",
+            "httpStatus": 200,
+            "bytes": 87884,
+            "gltfGenerator": "nusamai-gltf",
+            "gltfExtensionsUsed": [
+              "EXT_mesh_features",
+              "EXT_structural_metadata",
+              "EXT_texture_webp",
+              "KHR_draco_mesh_compression"
+            ],
+            "imageMimeTypes": [
+              "image/webp"
+            ]
+          },
+          "usesDraco": true,
+          "usesWebpTexture": true,
+          "corsAllowOrigin": "*",
+          "sampleTileCorsAllowOrigin": "*",
+          "lastModified": "Thu, 16 Apr 2026 13:26:35 GMT"
+        },
+        {
+          "layerId": "bldg_lod2_no_texture",
+          "catalogDatasetId": "13106_bldg_lod2_no_texture",
+          "type": "bldg",
+          "lod": "2",
+          "hasTexture": false,
+          "datasetYear": 2025,
+          "url": "https://assets.cms.plateau.reearth.io/assets/89/471b74-c5ca-4673-afaa-c194d18b5c8c/13106_taito-ku_city_2025_citygml_1_op_bldg_3dtiles_lod2_no_texture/tileset.json",
+          "httpStatus": 200,
+          "tilesetBytesGzip": 1313689,
+          "tilesetFormatVersion": "1.1",
+          "catalogFormatVersion": "1.0",
+          "rootBoundingVolume": "region",
+          "bboxDeg": {
+            "west": 139.762413,
+            "south": 35.695248,
+            "east": 139.80881,
+            "north": 35.731593,
+            "minHeightM": 34.99181909691785,
+            "maxHeightM": 178.90354064770418
+          },
+          "rootGeometricError": 1e+100,
+          "rootRefine": "REPLACE",
+          "rootChildren": 1,
+          "tileContainer": "glb",
+          "sampleTile": {
+            "url": "https://assets.cms.plateau.reearth.io/assets/89/471b74-c5ca-4673-afaa-c194d18b5c8c/13106_taito-ku_city_2025_citygml_1_op_bldg_3dtiles_lod2_no_texture/15/29105/4939_bldg_Building.glb",
+            "httpStatus": 200,
+            "bytes": 59168,
+            "gltfGenerator": "nusamai-gltf",
+            "gltfExtensionsUsed": [
+              "EXT_mesh_features",
+              "EXT_structural_metadata",
+              "KHR_draco_mesh_compression"
+            ],
+            "imageMimeTypes": []
+          },
+          "usesDraco": true,
+          "usesWebpTexture": false,
+          "corsAllowOrigin": "*",
+          "sampleTileCorsAllowOrigin": "*",
+          "lastModified": "Thu, 16 Apr 2026 13:26:39 GMT"
+        },
+        {
+          "layerId": "bldg_lod3",
+          "catalogDatasetId": "13106_bldg_lod3",
+          "type": "bldg",
+          "lod": "3",
+          "hasTexture": true,
+          "datasetYear": 2025,
+          "url": "https://assets.cms.plateau.reearth.io/assets/db/8ef7d4-2a4c-42e0-8701-ac85aa28238e/13106_taito-ku_city_2025_citygml_1_op_bldg_3dtiles_lod3/tileset.json",
+          "httpStatus": 200,
+          "tilesetBytesGzip": 1313689,
+          "tilesetFormatVersion": "1.1",
+          "catalogFormatVersion": "1.0",
+          "rootBoundingVolume": "region",
+          "bboxDeg": {
+            "west": 139.762413,
+            "south": 35.695248,
+            "east": 139.80881,
+            "north": 35.731593,
+            "minHeightM": 34.99181909691785,
+            "maxHeightM": 178.90354064770418
+          },
+          "rootGeometricError": 1e+100,
+          "rootRefine": "REPLACE",
+          "rootChildren": 1,
+          "tileContainer": "glb",
+          "sampleTile": {
+            "url": "https://assets.cms.plateau.reearth.io/assets/db/8ef7d4-2a4c-42e0-8701-ac85aa28238e/13106_taito-ku_city_2025_citygml_1_op_bldg_3dtiles_lod3/15/29105/4939_bldg_Building.glb",
+            "httpStatus": 200,
+            "bytes": 88748,
+            "gltfGenerator": "nusamai-gltf",
+            "gltfExtensionsUsed": [
+              "EXT_mesh_features",
+              "EXT_structural_metadata",
+              "EXT_texture_webp",
+              "KHR_draco_mesh_compression"
+            ],
+            "imageMimeTypes": [
+              "image/webp"
+            ]
+          },
+          "usesDraco": true,
+          "usesWebpTexture": true,
+          "corsAllowOrigin": "*",
+          "sampleTileCorsAllowOrigin": "*",
+          "lastModified": "Thu, 16 Apr 2026 13:27:02 GMT"
+        },
+        {
+          "layerId": "bldg_lod3_no_texture",
+          "catalogDatasetId": "13106_bldg_lod3_no_texture",
+          "type": "bldg",
+          "lod": "3",
+          "hasTexture": false,
+          "datasetYear": 2025,
+          "url": "https://assets.cms.plateau.reearth.io/assets/d1/6b9ee6-d3b7-4ab5-8391-b9a6f4833385/13106_taito-ku_city_2025_citygml_1_op_bldg_3dtiles_lod3_no_texture/tileset.json",
+          "httpStatus": 200,
+          "tilesetBytesGzip": 1313689,
+          "tilesetFormatVersion": "1.1",
+          "catalogFormatVersion": "1.0",
+          "rootBoundingVolume": "region",
+          "bboxDeg": {
+            "west": 139.762413,
+            "south": 35.695248,
+            "east": 139.80881,
+            "north": 35.731593,
+            "minHeightM": 34.99181909691785,
+            "maxHeightM": 178.90354064770418
+          },
+          "rootGeometricError": 1e+100,
+          "rootRefine": "REPLACE",
+          "rootChildren": 1,
+          "tileContainer": "glb",
+          "sampleTile": {
+            "url": "https://assets.cms.plateau.reearth.io/assets/d1/6b9ee6-d3b7-4ab5-8391-b9a6f4833385/13106_taito-ku_city_2025_citygml_1_op_bldg_3dtiles_lod3_no_texture/15/29105/4939_bldg_Building.glb",
+            "httpStatus": 200,
+            "bytes": 59352,
+            "gltfGenerator": "nusamai-gltf",
+            "gltfExtensionsUsed": [
+              "EXT_mesh_features",
+              "EXT_structural_metadata",
+              "KHR_draco_mesh_compression"
+            ],
+            "imageMimeTypes": []
+          },
+          "usesDraco": true,
+          "usesWebpTexture": false,
+          "corsAllowOrigin": "*",
+          "sampleTileCorsAllowOrigin": "*",
+          "lastModified": "Thu, 16 Apr 2026 13:27:09 GMT"
+        },
+        {
+          "layerId": "bldg_lod4",
+          "catalogDatasetId": "13106_bldg_lod4",
+          "type": "bldg",
+          "lod": "4",
+          "hasTexture": true,
+          "datasetYear": 2025,
+          "url": "https://assets.cms.plateau.reearth.io/assets/8b/17cb7e-3e1f-4738-81ce-c944ca73a161/13106_taito-ku_city_2025_citygml_1_op_bldg_3dtiles_lod4/tileset.json",
+          "httpStatus": 200,
+          "tilesetBytesGzip": 1313690,
+          "tilesetFormatVersion": "1.1",
+          "catalogFormatVersion": "1.0",
+          "rootBoundingVolume": "region",
+          "bboxDeg": {
+            "west": 139.762413,
+            "south": 35.695248,
+            "east": 139.80881,
+            "north": 35.731593,
+            "minHeightM": 34.99181909691785,
+            "maxHeightM": 178.90354064770418
+          },
+          "rootGeometricError": 1e+100,
+          "rootRefine": "REPLACE",
+          "rootChildren": 1,
+          "tileContainer": "glb",
+          "sampleTile": {
+            "url": "https://assets.cms.plateau.reearth.io/assets/8b/17cb7e-3e1f-4738-81ce-c944ca73a161/13106_taito-ku_city_2025_citygml_1_op_bldg_3dtiles_lod4/15/29105/4939_bldg_Building.glb",
+            "httpStatus": 200,
+            "bytes": 88140,
+            "gltfGenerator": "nusamai-gltf",
+            "gltfExtensionsUsed": [
+              "EXT_mesh_features",
+              "EXT_structural_metadata",
+              "EXT_texture_webp",
+              "KHR_draco_mesh_compression"
+            ],
+            "imageMimeTypes": [
+              "image/webp"
+            ]
+          },
+          "usesDraco": true,
+          "usesWebpTexture": true,
+          "corsAllowOrigin": "*",
+          "sampleTileCorsAllowOrigin": "*",
+          "lastModified": "Thu, 16 Apr 2026 13:27:30 GMT"
+        },
+        {
+          "layerId": "bldg_lod4_no_texture",
+          "catalogDatasetId": "13106_bldg_lod4_no_texture",
+          "type": "bldg",
+          "lod": "4",
+          "hasTexture": false,
+          "datasetYear": 2025,
+          "url": "https://assets.cms.plateau.reearth.io/assets/91/b58a8b-2931-4807-8a92-bc330f871670/13106_taito-ku_city_2025_citygml_1_op_bldg_3dtiles_lod4_no_texture/tileset.json",
+          "httpStatus": 200,
+          "tilesetBytesGzip": 1313690,
+          "tilesetFormatVersion": "1.1",
+          "catalogFormatVersion": "1.0",
+          "rootBoundingVolume": "region",
+          "bboxDeg": {
+            "west": 139.762413,
+            "south": 35.695248,
+            "east": 139.80881,
+            "north": 35.731593,
+            "minHeightM": 34.99181909691785,
+            "maxHeightM": 178.90354064770418
+          },
+          "rootGeometricError": 1e+100,
+          "rootRefine": "REPLACE",
+          "rootChildren": 1,
+          "tileContainer": "glb",
+          "sampleTile": {
+            "url": "https://assets.cms.plateau.reearth.io/assets/91/b58a8b-2931-4807-8a92-bc330f871670/13106_taito-ku_city_2025_citygml_1_op_bldg_3dtiles_lod4_no_texture/15/29105/4939_bldg_Building.glb",
+            "httpStatus": 200,
+            "bytes": 59200,
+            "gltfGenerator": "nusamai-gltf",
+            "gltfExtensionsUsed": [
+              "EXT_mesh_features",
+              "EXT_structural_metadata",
+              "KHR_draco_mesh_compression"
+            ],
+            "imageMimeTypes": []
+          },
+          "usesDraco": true,
+          "usesWebpTexture": false,
+          "corsAllowOrigin": "*",
+          "sampleTileCorsAllowOrigin": "*",
+          "lastModified": "Thu, 16 Apr 2026 13:27:33 GMT"
+        },
+        {
+          "layerId": "brid_lod1",
+          "catalogDatasetId": "13106_brid_lod1",
+          "type": "brid",
+          "lod": "1",
+          "hasTexture": true,
+          "datasetYear": 2025,
+          "url": "https://assets.cms.plateau.reearth.io/assets/54/a548ad-268c-4049-8ee4-9c7f23390e3d/13106_taito-ku_city_2025_citygml_1_op_brid_3dtiles_lod1/tileset.json",
+          "httpStatus": 200,
+          "tilesetBytesGzip": 2873,
+          "tilesetFormatVersion": "1.0",
+          "catalogFormatVersion": "1.0",
+          "rootBoundingVolume": "region",
+          "bboxDeg": {
+            "west": 139.763387,
+            "south": 35.690799,
+            "east": 139.810928,
+            "north": 35.728248,
+            "minHeightM": 36.18792025884981,
+            "maxHeightM": 68.77418681181653
+          },
+          "rootGeometricError": 1070.3449550098828,
+          "rootRefine": "REPLACE",
+          "rootChildren": 4,
+          "tileContainer": "b3dm",
+          "sampleTile": {
+            "url": "https://assets.cms.plateau.reearth.io/assets/54/a548ad-268c-4049-8ee4-9c7f23390e3d/13106_taito-ku_city_2025_citygml_1_op_brid_3dtiles_lod1/data/data4.b3dm",
+            "httpStatus": 200,
+            "bytes": 119284,
+            "gltfGenerator": "FME 2024.1.3.0",
+            "gltfExtensionsUsed": [
+              "CESIUM_RTC",
+              "KHR_draco_mesh_compression"
+            ],
+            "imageMimeTypes": []
+          },
+          "usesDraco": true,
+          "usesWebpTexture": false,
+          "corsAllowOrigin": "*",
+          "sampleTileCorsAllowOrigin": "*",
+          "lastModified": "Fri, 06 Feb 2026 10:08:44 GMT"
+        },
+        {
+          "layerId": "brid_lod2",
+          "catalogDatasetId": "13106_brid_lod2",
+          "type": "brid",
+          "lod": "2",
+          "hasTexture": true,
+          "datasetYear": 2025,
+          "url": "https://assets.cms.plateau.reearth.io/assets/ae/6dcdeb-fe04-4853-ba66-02993dacc87c/13106_taito-ku_city_2025_citygml_1_op_brid_3dtiles_lod2/tileset.json",
+          "httpStatus": 200,
+          "tilesetBytesGzip": 2859,
+          "tilesetFormatVersion": "1.0",
+          "catalogFormatVersion": "1.0",
+          "rootBoundingVolume": "region",
+          "bboxDeg": {
+            "west": 139.763387,
+            "south": 35.690799,
+            "east": 139.810928,
+            "north": 35.728248,
+            "minHeightM": 36.19967814813709,
+            "maxHeightM": 68.7665070024855
+          },
+          "rootGeometricError": 1070.3363359504285,
+          "rootRefine": "REPLACE",
+          "rootChildren": 4,
+          "tileContainer": "b3dm",
+          "sampleTile": {
+            "url": "https://assets.cms.plateau.reearth.io/assets/ae/6dcdeb-fe04-4853-ba66-02993dacc87c/13106_taito-ku_city_2025_citygml_1_op_brid_3dtiles_lod2/data/data4.b3dm",
+            "httpStatus": 200,
+            "bytes": 1275208,
+            "gltfGenerator": "FME 2024.1.3.0",
+            "gltfExtensionsUsed": [
+              "CESIUM_RTC",
+              "EXT_texture_webp",
+              "KHR_draco_mesh_compression"
+            ],
+            "imageMimeTypes": [
+              "image/webp"
+            ]
+          },
+          "usesDraco": true,
+          "usesWebpTexture": true,
+          "corsAllowOrigin": "*",
+          "sampleTileCorsAllowOrigin": "*",
+          "lastModified": "Fri, 06 Feb 2026 10:08:42 GMT"
+        },
+        {
+          "layerId": "tran_lod3",
+          "catalogDatasetId": "13106_tran_lod3",
+          "type": "tran",
+          "lod": "3",
+          "hasTexture": true,
+          "datasetYear": 2025,
+          "url": "https://assets.cms.plateau.reearth.io/assets/fc/5c3d9a-c7df-4a91-9102-f0ef936d8df9/13106_taito-ku_city_2025_citygml_1_op_tran_3dtiles_lod3/tileset.json",
+          "httpStatus": 200,
+          "tilesetBytesGzip": 207255,
+          "tilesetFormatVersion": "1.1",
+          "catalogFormatVersion": "1.0",
+          "rootBoundingVolume": "region",
+          "bboxDeg": {
+            "west": 139.76328,
+            "south": 35.691705,
+            "east": 139.792802,
+            "north": 35.716166,
+            "minHeightM": 38.35847492125582,
+            "maxHeightM": 56.22963186451477
+          },
+          "rootGeometricError": 1e+100,
+          "rootRefine": "REPLACE",
+          "rootChildren": 1,
+          "tileContainer": "glb",
+          "sampleTile": {
+            "url": "https://assets.cms.plateau.reearth.io/assets/fc/5c3d9a-c7df-4a91-9102-f0ef936d8df9/13106_taito-ku_city_2025_citygml_1_op_tran_3dtiles_lod3/15/29105/4942_tran_TrafficArea.glb",
+            "httpStatus": 200,
+            "bytes": 44872,
+            "gltfGenerator": "nusamai-gltf",
+            "gltfExtensionsUsed": [
+              "EXT_mesh_features",
+              "EXT_structural_metadata",
+              "KHR_draco_mesh_compression"
+            ],
+            "imageMimeTypes": []
+          },
+          "usesDraco": true,
+          "usesWebpTexture": false,
+          "corsAllowOrigin": "*",
+          "sampleTileCorsAllowOrigin": "*",
+          "lastModified": "Wed, 25 Mar 2026 07:08:55 GMT"
+        },
+        {
+          "layerId": "ubld_lod1",
+          "catalogDatasetId": "13106_ubld_lod1",
+          "type": "ubld",
+          "lod": "1",
+          "hasTexture": true,
+          "datasetYear": 2025,
+          "url": "https://assets.cms.plateau.reearth.io/assets/e4/d33e66-911d-42e5-9507-8791bada2bd1/13106_taito-ku_city_2025_citygml_1_op_ubld_3dtiles_lod1/tileset.json",
+          "httpStatus": 200,
+          "tilesetBytesGzip": 48269,
+          "tilesetFormatVersion": "1.1",
+          "catalogFormatVersion": "1.0",
+          "rootBoundingVolume": "region",
+          "bboxDeg": {
+            "west": 139.772482,
+            "south": 35.707265,
+            "east": 139.798108,
+            "north": 35.712429,
+            "minHeightM": 25.898898258807357,
+            "maxHeightM": 42.11060023145875
+          },
+          "rootGeometricError": 1e+100,
+          "rootRefine": "REPLACE",
+          "rootChildren": 1,
+          "tileContainer": "glb",
+          "sampleTile": {
+            "url": "https://assets.cms.plateau.reearth.io/assets/e4/d33e66-911d-42e5-9507-8791bada2bd1/13106_taito-ku_city_2025_citygml_1_op_ubld_3dtiles_lod1/15/29106/4941_uro_UndergroundBuilding.glb",
+            "httpStatus": 200,
+            "bytes": 45452,
+            "gltfGenerator": "nusamai-gltf",
+            "gltfExtensionsUsed": [
+              "EXT_mesh_features",
+              "EXT_structural_metadata",
+              "KHR_draco_mesh_compression"
+            ],
+            "imageMimeTypes": []
+          },
+          "usesDraco": true,
+          "usesWebpTexture": false,
+          "corsAllowOrigin": "*",
+          "sampleTileCorsAllowOrigin": "*",
+          "lastModified": "Tue, 14 Apr 2026 08:39:56 GMT"
+        },
+        {
+          "layerId": "ubld_lod4",
+          "catalogDatasetId": "13106_ubld_lod4",
+          "type": "ubld",
+          "lod": "4",
+          "hasTexture": true,
+          "datasetYear": 2025,
+          "url": "https://assets.cms.plateau.reearth.io/assets/8d/91afeb-528e-46d5-8796-d0dcb9d850d0/13106_taito-ku_city_2025_citygml_1_op_ubld_3dtiles_lod4/tileset.json",
+          "httpStatus": 200,
+          "tilesetBytesGzip": 149820,
+          "tilesetFormatVersion": "1.1",
+          "catalogFormatVersion": "1.0",
+          "rootBoundingVolume": "region",
+          "bboxDeg": {
+            "west": 139.772482,
+            "south": 35.707265,
+            "east": 139.798108,
+            "north": 35.712429,
+            "minHeightM": 25.91440155786868,
+            "maxHeightM": 46.070331347845574
+          },
+          "rootGeometricError": 1e+100,
+          "rootRefine": "REPLACE",
+          "rootChildren": 1,
+          "tileContainer": "glb",
+          "sampleTile": {
+            "url": "https://assets.cms.plateau.reearth.io/assets/8d/91afeb-528e-46d5-8796-d0dcb9d850d0/13106_taito-ku_city_2025_citygml_1_op_ubld_3dtiles_lod4/15/29108/4941_bldg_Room.glb",
+            "httpStatus": 200,
+            "bytes": 25700,
+            "gltfGenerator": "nusamai-gltf",
+            "gltfExtensionsUsed": [
+              "EXT_mesh_features",
+              "EXT_structural_metadata",
+              "KHR_draco_mesh_compression"
+            ],
+            "imageMimeTypes": []
+          },
+          "usesDraco": true,
+          "usesWebpTexture": false,
+          "corsAllowOrigin": "*",
+          "sampleTileCorsAllowOrigin": "*",
+          "lastModified": "Tue, 14 Apr 2026 08:40:00 GMT"
+        }
+      ],
+      "requestedLayersAbsentInCatalog": [],
+      "catalogOnlyTranMvt": [
+        {
+          "catalogDatasetId": "13106_tran_lod1",
+          "lod": "1",
+          "format": "MVT",
+          "urlTemplate": "https://assets.cms.plateau.reearth.io/assets/94/31fdf5-35b4-492e-9eaa-20ba31b72b35/13106_taito-ku_city_2025_citygml_1_op_tran_mvt_lod1/{z}/{x}/{y}.mvt",
+          "probed": false
+        },
+        {
+          "catalogDatasetId": "13106_tran_lod2",
+          "lod": "2",
+          "format": "MVT",
+          "urlTemplate": "https://assets.cms.plateau.reearth.io/assets/ea/1c5b31-884f-4b3e-b04f-b2637a9857df/13106_taito-ku_city_2025_citygml_1_op_tran_mvt_lod2/{z}/{x}/{y}.mvt",
+          "probed": false
+        }
+      ],
+      "notes": [
+        "本区部分图层 tileset asset.version=1.1（内容为 .glb + EXT_mesh_features/EXT_structural_metadata）：渲染器须同时支持 b3dm(1.0) 与 glb(1.1) 内容。"
+      ]
+    }
+  ],
+  "legacyRegistryDelta": {
+    "file": "docs/3d-research/spatial-sources.json（只读，未修改）",
+    "finding": "旧台账 13 个 tileset URL 全部仍 HTTP 200 且带 allow-origin:*；但新宿区 bldg lod1 / lod2 / lod2_no_texture 三条 URL 的资产哈希目录已与 2026-12-19 目录不同（不在当前目录中），推测 PLATEAU 对新宿区建筑物数据集重新上传过（推断，未向官方核实）。其余 10 条仍与当前目录一致。",
+    "entries": [
+      {
+        "id": "sk:source:plateau:13104-bldg-lod1-2025",
+        "url": "https://assets.cms.plateau.reearth.io/assets/bd/858f21-55cb-46da-afcf-885d44eee90f/13104_shinjuku-ku_pref_2025_citygml_1_op_bldg_3dtiles_13104_shinjuku-ku_lod1/tileset.json",
+        "httpStatus": 200,
+        "acao": "*",
+        "inCurrentCatalog": false
+      },
+      {
+        "id": "sk:source:plateau:13104-bldg-lod2-2025",
+        "url": "https://assets.cms.plateau.reearth.io/assets/00/bed0bd-f882-4cde-b942-21d0f8d2ddc2/13104_shinjuku-ku_pref_2025_citygml_1_op_bldg_3dtiles_13104_shinjuku-ku_lod2/tileset.json",
+        "httpStatus": 200,
+        "acao": "*",
+        "inCurrentCatalog": false
+      },
+      {
+        "id": "sk:source:plateau:13104-bldg-lod2-notex-2025",
+        "url": "https://assets.cms.plateau.reearth.io/assets/2f/d4f9a7-13ad-43cb-b984-033803199eab/13104_shinjuku-ku_pref_2025_citygml_1_op_bldg_3dtiles_13104_shinjuku-ku_lod2_no_texture/tileset.json",
+        "httpStatus": 200,
+        "acao": "*",
+        "inCurrentCatalog": false
+      },
+      {
+        "id": "sk:source:plateau:13104-brid-lod2-2025",
+        "url": "https://assets.cms.plateau.reearth.io/assets/b6/517a79-3af1-4c70-b7e1-01accf55e3f5/13104_shinjuku-ku_pref_2025_citygml_1_op_brid_3dtiles_lod2/tileset.json",
+        "httpStatus": 200,
+        "acao": "*",
+        "inCurrentCatalog": true
+      },
+      {
+        "id": "sk:source:plateau:13104-tran-lod3-2025",
+        "url": "https://assets.cms.plateau.reearth.io/assets/5d/8e46a6-98de-4829-8e4f-656c7cc89348/13104_shinjuku-ku_pref_2025_citygml_1_op_tran_3dtiles_lod3/tileset.json",
+        "httpStatus": 200,
+        "acao": "*",
+        "inCurrentCatalog": true
+      },
+      {
+        "id": "sk:source:plateau:13104-ubld-lod4-2025",
+        "url": "https://assets.cms.plateau.reearth.io/assets/7d/d6f2c5-80ca-4c58-ac34-a67de3786d04/13104_shinjuku-ku_pref_2025_citygml_1_op_ubld_3dtiles_lod4/tileset.json",
+        "httpStatus": 200,
+        "acao": "*",
+        "inCurrentCatalog": true
+      },
+      {
+        "id": "sk:source:plateau:13104-veg-lod3-2025",
+        "url": "https://assets.cms.plateau.reearth.io/assets/14/eaba66-7161-4b43-96b5-7a140bce6cbf/13104_shinjuku-ku_pref_2025_citygml_1_op_veg_SolitaryVegetationObject_3dtiles_lod3/tileset.json",
+        "httpStatus": 200,
+        "acao": "*",
+        "inCurrentCatalog": true
+      },
+      {
+        "id": "sk:source:plateau:13104-frn-lod3-2025",
+        "url": "https://assets.cms.plateau.reearth.io/assets/73/b39ed2-77ae-43fd-a874-6d24f22d8cd2/13104_shinjuku-ku_pref_2025_citygml_1_op_frn_3dtiles_lod3/tileset.json",
+        "httpStatus": 200,
+        "acao": "*",
+        "inCurrentCatalog": true
+      },
+      {
+        "id": "sk:source:plateau:13113-bldg-lod2-2025",
+        "url": "https://assets.cms.plateau.reearth.io/assets/16/b016d3-42ef-4428-ad99-d229310b39fd/13113_shibuya-ku_pref_2025_citygml_1_op_bldg_3dtiles_13113_shibuya-ku_lod2/tileset.json",
+        "httpStatus": 200,
+        "acao": "*",
+        "inCurrentCatalog": true
+      },
+      {
+        "id": "sk:source:plateau:13113-brid-lod2-2025",
+        "url": "https://assets.cms.plateau.reearth.io/assets/37/acee1e-84d2-457d-a6a6-486d52cdb1a1/13113_shibuya-ku_pref_2025_citygml_1_op_brid_3dtiles_lod2/tileset.json",
+        "httpStatus": 200,
+        "acao": "*",
+        "inCurrentCatalog": true
+      },
+      {
+        "id": "sk:source:plateau:13113-tran-frn-2025",
+        "url": "https://assets.cms.plateau.reearth.io/assets/ba/3b3ca7-270b-4fd9-b355-27b1ea7d7df5/13113_shibuya-ku_pref_2025_citygml_1_op_tran_3dtiles_lod3/tileset.json",
+        "httpStatus": 200,
+        "acao": "*",
+        "inCurrentCatalog": true
+      },
+      {
+        "id": "sk:source:plateau:13114-bldg-tran-2025",
+        "url": "https://assets.cms.plateau.reearth.io/assets/69/c68a38-eae5-4a70-b981-497109b3e7f7/13114_nakano-ku_pref_2025_citygml_1_op_bldg_3dtiles_13114_nakano-ku_lod2/tileset.json",
+        "httpStatus": 200,
+        "acao": "*",
+        "inCurrentCatalog": true
+      },
+      {
+        "id": "sk:source:plateau:13116-toshima-horizon-2025",
+        "url": "https://assets.cms.plateau.reearth.io/assets/a6/85dfbe-994a-4da4-90fc-ec7f4661d469/13116_toshima-ku_pref_2025_citygml_1_op_bldg_3dtiles_13116_toshima-ku_lod2/tileset.json",
+        "httpStatus": 200,
+        "acao": "*",
+        "inCurrentCatalog": true
+      }
+    ],
+    "recommendation": "V2 管线以本文件的 wards[].layers[].url 为准；旧三条新宿 URL 虽仍可读，但内容可能与当前目录不一致，勿混用。"
+  },
+  "summaryByWard": [
+    {
+      "wardCode": "13104",
+      "nameZh": "新宿区",
+      "layers": 8,
+      "allHttp200": true,
+      "versions": [
+        "1.0"
+      ],
+      "absent": []
+    },
+    {
+      "wardCode": "13113",
+      "nameZh": "涩谷区",
+      "layers": 7,
+      "allHttp200": true,
+      "versions": [
+        "1.0",
+        "1.1"
+      ],
+      "absent": []
+    },
+    {
+      "wardCode": "13101",
+      "nameZh": "千代田区",
+      "layers": 8,
+      "allHttp200": true,
+      "versions": [
+        "1.0"
+      ],
+      "absent": []
+    },
+    {
+      "wardCode": "13102",
+      "nameZh": "中央区",
+      "layers": 9,
+      "allHttp200": true,
+      "versions": [
+        "1.0"
+      ],
+      "absent": []
+    },
+    {
+      "wardCode": "13103",
+      "nameZh": "港区",
+      "layers": 9,
+      "allHttp200": true,
+      "versions": [
+        "1.0"
+      ],
+      "absent": [
+        "ubld_lod4"
+      ]
+    },
+    {
+      "wardCode": "13116",
+      "nameZh": "丰岛区",
+      "layers": 7,
+      "allHttp200": true,
+      "versions": [
+        "1.0"
+      ],
+      "absent": []
+    },
+    {
+      "wardCode": "13106",
+      "nameZh": "台东区",
+      "layers": 12,
+      "allHttp200": true,
+      "versions": [
+        "1.1",
+        "1.0"
+      ],
+      "absent": []
+    }
+  ]
+}

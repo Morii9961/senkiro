@@ -1,0 +1,23 @@
+{
+  "file": "jr-ja-line-symbol.svg",
+  "kind": "commons",
+  "operator": "JR東日本",
+  "senkiroLineIds": [
+    "sk:line:kanto:jr-east-akabane",
+    "sk:line:kanto:jr-east-tohoku-saikyo"
+  ],
+  "commonsTitle": "File:JR JA line symbol.svg",
+  "commonsPage": "https://commons.wikimedia.org/wiki/File:JR_JA_line_symbol.svg",
+  "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1c/JR_JA_line_symbol.svg",
+  "author": "East Japan Railway Company",
+  "license": "Public domain",
+  "licenseUrl": null,
+  "attributionRequired": false,
+  "commonsRestrictions": null,
+  "downloadedAt": "2026-12-13T03:26Z",
+  "bytes": 901,
+  "sha256": "318786f68df054ef29d76919887354675294dd6116207d04d94a8e8a9e7255eb",
+  "sha1VerifiedAgainstCommons": "d26a697eade81ac57291a4ef0575db53d103505a",
+  "modified": false,
+  "note": "Wikimedia Commons 上忠实重画官方样式的线路记号，原样入库、未改动。外观已与官方现场标识核对。"
+}

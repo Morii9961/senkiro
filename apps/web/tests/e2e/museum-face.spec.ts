@@ -1,5 +1,5 @@
 import { DatabaseSync } from 'node:sqlite';
-import { expect, test } from '@playwright/test';
+import { expect } from '@playwright/test';
 import type { JourneyBackup } from '@senkiro/local-db';
 import {
   backupFile,
@@ -14,6 +14,9 @@ import {
   watchErrors,
   watermark,
 } from './exit-gate-3-cases.ts';
+import { testForSpecFile } from './windows-spec-isolation.ts';
+
+const test = testForSpecFile(import.meta.url);
 
 test('formal Ticket Museum persists typed reserved face & partSet across reload without SENKIRO Tickets title', async ({
   page,

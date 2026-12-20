@@ -17,11 +17,39 @@ export interface DecodeWorkerTransport {
   terminate(): void;
 }
 
+/** Thread name shown in browser devtools for the dedicated decode worker. */
+export const DECODE_WORKER_NAME = 'senkiro-rail-3d-decode';
+
+/**
+ * Spawns the dedicated decode worker from this package's own module graph.
+ *
+ * The `new Worker(new URL('./decode.worker.ts', import.meta.url), { type: 'module' })`
+ * expression must stay literal and in one piece: that exact shape is what Vite (and other
+ * bundlers) recognise as a worker entry, so a production build compiles `decode.worker.ts`
+ * into its own `.js` chunk. Building the URL anywhere else (a default parameter, a variable)
+ * turns it into a plain asset reference: the build then copies the raw `.ts` file into
+ * `dist/assets/`, `vite preview` serves it as `video/mp2t`, the worker fails to start and the
+ * corridor drops to its fallback panel (P3.5-3D-V2-W0-S2).
+ */
+export function spawnDecodeWorker(): Worker {
+  return new Worker(new URL('./decode.worker.ts', import.meta.url), {
+    type: 'module',
+    name: 'senkiro-rail-3d-decode',
+  });
+}
+
 export class BrowserDecodeWorkerTransport implements DecodeWorkerTransport {
   private readonly worker: Worker;
 
-  constructor(workerUrl: URL = new URL('./decode.worker.ts', import.meta.url)) {
-    this.worker = new Worker(workerUrl, { type: 'module', name: 'senkiro-rail-3d-decode' });
+  /**
+   * @param workerUrl Optional override (for hosts that ship their own prebuilt worker
+   *   script). Omitted, the bundler-compiled worker from `spawnDecodeWorker` is used.
+   */
+  constructor(workerUrl?: URL | string) {
+    this.worker =
+      workerUrl === undefined
+        ? spawnDecodeWorker()
+        : new Worker(workerUrl, { type: 'module', name: DECODE_WORKER_NAME });
   }
 
   postMessage(request: DecodeWorkerRequest, transfer: Transferable[]): void {

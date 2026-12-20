@@ -14,6 +14,26 @@
     "./worker": {
       "types": "./src/worker/decode.worker.ts",
       "default": "./src/worker/decode.worker.ts"
+    },
+    "./plateau": {
+      "types": "./src/plateau/index.ts",
+      "default": "./src/plateau/index.ts"
+    },
+    "./postfx": {
+      "types": "./src/postfx/index.ts",
+      "default": "./src/postfx/index.ts"
+    },
+    "./terrain": {
+      "types": "./src/terrain/index.ts",
+      "default": "./src/terrain/index.ts"
+    },
+    "./v2-camera-sim": {
+      "types": "./src/sim/v2-camera-sim.ts",
+      "default": "./src/sim/v2-camera-sim.ts"
+    },
+    "./v2-engine": {
+      "types": "./src/v2-engine/index.ts",
+      "default": "./src/v2-engine/index.ts"
     }
   },
   "scripts": {
@@ -22,10 +42,13 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "3d-tiles-renderer": "^0.5.5",
     "@senkiro/contracts": "workspace:*",
     "@senkiro/data-tokyo-3d": "workspace:*",
     "@senkiro/rail-3d-assets": "workspace:*",
     "@senkiro/rail-3d-core": "workspace:*",
+    "n8ao": "^2.1.2",
+    "postprocessing": "^6.39.6",
     "three": "0.187.0"
   },
   "devDependencies": {

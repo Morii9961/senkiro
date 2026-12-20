@@ -1,0 +1,26 @@
+{
+  "file": "number-prefix-keihan-lines.svg",
+  "kind": "commons",
+  "operator": "京阪",
+  "senkiroLineIds": [
+    "sk:line:kansai:keihan-katano",
+    "sk:line:kansai:keihan-main",
+    "sk:line:kansai:keihan-nakanoshima",
+    "sk:line:kansai:keihan-oto",
+    "sk:line:kansai:keihan-uji"
+  ],
+  "commonsTitle": "File:Number prefix Keihan lines.svg",
+  "commonsPage": "https://commons.wikimedia.org/wiki/File:Number_prefix_Keihan_lines.svg",
+  "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/8/86/Number_prefix_Keihan_lines.svg",
+  "author": "Nkdt77-7 (original), ReneeWrites (vectorised)",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "attributionRequired": true,
+  "commonsRestrictions": null,
+  "downloadedAt": "2026-12-13T03:33Z",
+  "bytes": 337,
+  "sha256": "c8160e8cfe62df4e0b3173b2f952cb42cf08ba7e36ed194d2c70f703acad7723",
+  "sha1VerifiedAgainstCommons": "38df9979e6053faf3ddf1eae4503add5b70a3db1",
+  "modified": false,
+  "note": "Wikimedia Commons 上忠实重画官方样式的线路记号，原样入库、未改动。外观已与官方现场标识核对。"
+}

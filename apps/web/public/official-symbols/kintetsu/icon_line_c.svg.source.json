@@ -1,0 +1,15 @@
+{
+  "file": "icon_line_c.svg",
+  "operator": "近畿日本鉄道（近鉄） / Kintetsu Railway",
+  "officialLineName": "けいはんな線",
+  "letter": "C",
+  "senkiroLineIds": ["sk:line:kansai:kintetsu-keihanna"],
+  "fileUrl": "https://www.kintetsu.co.jp/common/rn/image/icon/icon_line_c.svg",
+  "foundOn": "https://www.kintetsu.co.jp/station/index.html?route=a",
+  "downloadedAt": "2026-12-13T02:56:25Z",
+  "serverLastModified": "Wed, 22 Jul 2026 08:46:30 GMT",
+  "bytes": 2174,
+  "sha256": "3fbf1b3a7b61e18d289bb3fffb630d9573f6eb831e5d27a307c35d76d8c1c2c7",
+  "modified": false,
+  "note": "官方原文件，未改动。W3-S1 清单 official-assets-manifest.json 记为近铁驿站页内 icon_line_*.svg。"
+}

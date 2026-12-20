@@ -1,0 +1,22 @@
+{
+  "file": "jr-jk-line-symbol.svg",
+  "kind": "commons",
+  "operator": "JR東日本",
+  "senkiroLineIds": [
+    "sk:line:kanto:jr-east-tohoku"
+  ],
+  "commonsTitle": "File:JR JK line symbol.svg",
+  "commonsPage": "https://commons.wikimedia.org/wiki/File:JR_JK_line_symbol.svg",
+  "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/1/16/JR_JK_line_symbol.svg",
+  "author": "East Japan Railway Company",
+  "license": "Public domain",
+  "licenseUrl": null,
+  "attributionRequired": false,
+  "commonsRestrictions": null,
+  "downloadedAt": "2026-12-13T03:26Z",
+  "bytes": 857,
+  "sha256": "9887b763e13b58b48ad98feaa803e41f6074d8b245290e76e686bf263fc47c4d",
+  "sha1VerifiedAgainstCommons": "24298a3319a4d8a07787280f8ad599fc7149df3f",
+  "modified": false,
+  "note": "Wikimedia Commons 上忠实重画官方样式的线路记号，原样入库、未改动。外观已与官方现场标识核对。"
+}

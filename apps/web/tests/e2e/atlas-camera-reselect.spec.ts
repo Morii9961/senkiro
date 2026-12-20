@@ -95,6 +95,9 @@ async function enterRoutePage(page: Page): Promise<void> {
     .getByRole('navigation')
     .getByRole('link', { name: /SENKIRO Route/ })
     .click();
+  // Route opens in its half pane beside the live map (P3.5-W4-S1); its full page is the one
+  // that unmounts the map, which is what these camera checks need.
+  await page.locator('[data-pane-toggle="full"]').click();
   await expect(page.getByRole('main', { name: 'SENKIRO Route' })).toBeVisible();
   await expect(page.locator('[data-map-mount]')).toHaveCount(0);
   await expect
@@ -168,6 +171,8 @@ test.describe('Atlas camera restoration re-selection boundary', () => {
     expect(Math.abs(before.zoom - initial.zoom)).toBeGreaterThan(0.2);
 
     await enterRoutePage(page);
+    // Back over the pane switch (Route half), then back to Atlas.
+    await page.goBack();
     await page.goBack();
     await waitForAtlasSettled(page);
     await page.waitForTimeout(1000);

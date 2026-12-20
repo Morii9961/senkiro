@@ -5,15 +5,21 @@
  * `@senkiro/rail-3d-core`, and `@senkiro/data-tokyo-3d` so the 2D Atlas entry chunk stays
  * well under the 200 KiB gzip budget.
  */
-import type { AppRegion, CorridorCoverageEntry, SkId } from '@senkiro/contracts';
+import type { AppRegion, CorridorCoverageEntry, Locale, SkId } from '@senkiro/contracts';
+import {
+  SHIN_OKUBO_STATION_ID,
+  SHINJUKU_PLATFORM_13_14_ID,
+  TOKYO_CORE_SANDBOX_CORRIDOR_ID,
+} from './coverage-ids.ts';
+
+export { SHIN_OKUBO_STATION_ID, SHINJUKU_PLATFORM_13_14_ID, TOKYO_CORE_SANDBOX_CORRIDOR_ID };
 
 export const SHIN_OKUBO_SHINJUKU_CORRIDOR_ID = 'shin-okubo-to-shinjuku-yamanote-inner';
 export const SHIN_OKUBO_SHINJUKU_SCENE_VERSION = '1.0.0';
-export const SHIN_OKUBO_STATION_ID: SkId<'station'> = 'sk:station:kanto:jr-east-shin-okubo';
+export const TOKYO_CORE_SANDBOX_SCENE_VERSION = '2.0.0';
 export const SHINJUKU_STATION_ID: SkId<'station'> = 'sk:station:kanto:jr-east-shinjuku';
 export const SHINJUKU_COMPLEX_ID: SkId<'complex'> = 'sk:complex:kanto:shinjuku';
 export const SHINJUKU_1F_LEVEL_ID: SkId<'level'> = 'sk:level:shinjuku:jr-east-shinjuku-1f';
-export const SHINJUKU_PLATFORM_13_14_ID: SkId<'place'> = 'sk:place:shinjuku:jr-east-shinjuku-13-14';
 export const SHINJUKU_B1F_NORTH_CONCOURSE_ID: SkId<'place'> =
   'sk:place:shinjuku:jr-b1f-north-concourse';
 
@@ -128,6 +134,37 @@ export function getCorridorById(corridorId: string | undefined): CorridorCoverag
   }
   return CORRIDOR_COVERAGE.find((entry) => entry.corridorId === corridorId) ?? null;
 }
+
+export function isTokyoSandboxCorridor(corridorId: string | undefined): boolean {
+  return corridorId === TOKYO_CORE_SANDBOX_CORRIDOR_ID;
+}
+
+export type TokyoSandboxHubId =
+  | 'shinjuku'
+  | 'shibuya'
+  | 'tokyo'
+  | 'akihabara'
+  | 'ueno'
+  | 'ikebukuro'
+  | 'harajuku'
+  | 'shinagawa';
+
+export interface TokyoSandboxHubMeta {
+  readonly id: TokyoSandboxHubId;
+  readonly code: string;
+  readonly label: Readonly<Record<Locale, string>>;
+}
+
+export const TOKYO_SANDBOX_HUBS: readonly TokyoSandboxHubMeta[] = Object.freeze([
+  { id: 'shinjuku', code: 'JY17', label: { 'zh-CN': '新宿', ja: '新宿', en: 'Shinjuku' } },
+  { id: 'shibuya', code: 'JY20', label: { 'zh-CN': '涩谷', ja: '渋谷', en: 'Shibuya' } },
+  { id: 'tokyo', code: 'JY01', label: { 'zh-CN': '东京', ja: '東京', en: 'Tokyo' } },
+  { id: 'akihabara', code: 'JY03', label: { 'zh-CN': '秋叶原', ja: '秋葉原', en: 'Akihabara' } },
+  { id: 'ueno', code: 'JY05', label: { 'zh-CN': '上野', ja: '上野', en: 'Ueno' } },
+  { id: 'ikebukuro', code: 'JY13', label: { 'zh-CN': '池袋', ja: '池袋', en: 'Ikebukuro' } },
+  { id: 'harajuku', code: 'JY19', label: { 'zh-CN': '原宿', ja: '原宿', en: 'Harajuku' } },
+  { id: 'shinagawa', code: 'JY25', label: { 'zh-CN': '品川', ja: '品川', en: 'Shinagawa' } },
+]);
 
 /** Look up a verified Shinjuku street exit anchor by selection ID. */
 export function getVerifiedShinjukuExit(

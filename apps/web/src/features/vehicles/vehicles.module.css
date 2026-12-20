@@ -272,6 +272,11 @@
   font-size: var(--sk-text-xs, 0.75rem);
 }
 
+/* Assigned lines read as one list from the start, not spread to both edges (P3.5-W5-S4). */
+.linesBlock .badgeGroup {
+  justify-content: flex-start;
+}
+
 .blockLabel {
   font-weight: 600;
   color: var(--sk-color-text-muted, #4f5662);
@@ -553,56 +558,6 @@
   margin: 0;
   color: var(--sk-color-text, #23272e);
   overflow-wrap: anywhere;
-}
-
-.identificationList {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 8px;
-}
-
-.identificationRow {
-  display: grid;
-  gap: 4px;
-  padding: 8px 0;
-  border-radius: 0;
-  border: 0;
-  border-bottom: var(--sk-hairline) solid var(--sk-color-hairline);
-  background: transparent;
-}
-
-.identificationTop {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-}
-
-.identificationObs {
-  margin: 0;
-  color: var(--sk-color-text, #23272e);
-  line-height: 1.45;
-}
-
-.identificationBasis {
-  font-size: 11px;
-  color: var(--sk-color-text-muted, #4f5662);
-}
-
-.coverageBadge {
-  padding: 1px 6px;
-  border-radius: 0;
-  font-size: var(--sk-text-2xs);
-  border: var(--sk-hairline) solid var(--sk-color-hairline-strong);
-  color: var(--sk-color-text-muted);
-}
-
-.coverageBadge[data-coverage="modeled"] {
-  color: var(--sk-color-verified);
-  border-color: var(--sk-color-verified);
 }
 
 .contrastBox {

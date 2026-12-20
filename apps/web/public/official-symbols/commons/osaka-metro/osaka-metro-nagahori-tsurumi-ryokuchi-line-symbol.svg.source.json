@@ -1,0 +1,22 @@
+{
+  "file": "osaka-metro-nagahori-tsurumi-ryokuchi-line-symbol.svg",
+  "kind": "commons",
+  "operator": "Osaka Metro",
+  "senkiroLineIds": [
+    "sk:line:kansai:osaka-metro-nagahori-tsurumiryokuchi"
+  ],
+  "commonsTitle": "File:Osaka Metro Nagahori Tsurumi-ryokuchi line symbol.svg",
+  "commonsPage": "https://commons.wikimedia.org/wiki/File:Osaka_Metro_Nagahori_Tsurumi-ryokuchi_line_symbol.svg",
+  "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Osaka_Metro_Nagahori_Tsurumi-ryokuchi_line_symbol.svg",
+  "author": "TilmannR",
+  "license": "Public domain",
+  "licenseUrl": null,
+  "attributionRequired": false,
+  "commonsRestrictions": null,
+  "downloadedAt": "2026-12-13T03:36Z",
+  "bytes": 229,
+  "sha256": "9e92cafe0a79a3728efdc58e92eb1acbb8d5b3530ac4d919fa1e13099ade9877",
+  "sha1VerifiedAgainstCommons": "7888f4d4b249f0fa3123b4d05815178149f77bdd",
+  "modified": false,
+  "note": "Wikimedia Commons 上忠实重画官方样式的线路记号，原样入库、未改动。外观已与官方现场标识核对。"
+}

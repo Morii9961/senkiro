@@ -12,7 +12,7 @@ const url = pathToFileURL(resolve(root, 'docs/status/workflow-atlas.html')).href
 const data = JSON.parse(readFileSync(resolve(import.meta.dirname, 'atlas-data.json'), 'utf8'));
 const latestVitest = data.timeline.findLast((event) => event.validation).validation.unit;
 const recordedE2E = data.timeline.findLast((event) => event.validation?.e2e).validation.e2e.join('/');
-const outputPath = 'apps/web/playwright-report/ops-viz';
+const outputPath = 'docs/status/playwright-report/ops-viz';
 execFileSync('git', ['check-ignore', '--quiet', '--', outputPath + '/desktop-dark.png'], { cwd: root });
 const output = resolve(root, outputPath);
 mkdirSync(output, { recursive: true });
@@ -65,7 +65,8 @@ async function checkGeometry(page) {
       cutout.y + cutout.height >= box.y + box.height))) {
       findings.push('CTC bridges are missing label clearance');
     }
-    if (svg.querySelectorAll('.svg-gate').length !== 5 || svg.querySelectorAll('.svg-base').length !== 10 ||
+    if (svg.querySelectorAll('.svg-gate.is-open').length !== 6 || svg.querySelectorAll('.svg-gate.is-hold').length !== 1 ||
+      svg.querySelectorAll('.svg-base').length !== 14 ||
       svg.querySelectorAll('.svg-migration').length !== 3 || height > 481) {
       findings.push('Lab joins, double mainline, phase signals or chart height regressed');
     }
@@ -110,6 +111,39 @@ try {
   await checkGeometry(desktop);
   await screenshot(desktop, 'desktop-light');
   await desktop.locator('#theme').click();
+
+  const wave6 = ['W6-S1', 'W6-S2', 'W6-S3', 'W6-S4', 'W6-S5', 'W6-S6', 'W6-S7'];
+  const wave6Units = data.units.filter((u) => u.wave === 'W6');
+  assert.deepEqual(await desktop.locator('#dispatch-items button').evaluateAll((buttons) =>
+    buttons.map((button) => button.dataset.dispatch)), wave6);
+  assert.equal(await desktop.locator('#dispatch-items .merged').count(), wave6Units.filter((u) => u.state === 'merged').length);
+  assert.equal(await desktop.locator('#dispatch-items .not_opened').count(), wave6Units.filter((u) => u.state === 'not_opened').length);
+  assert.equal(await desktop.locator('#dispatch-waves .merged').count(), 15);
+  await desktop.locator('#dispatch-waves summary').click();
+  for (const unit of data.units.filter((u) => u.dispatch)) {
+    for (const role of unit.dispatch.role.split('、')) {
+      await desktop.locator('[data-dispatch="' + role + '"]').click();
+      assert.equal(await desktop.locator('#drawer-title').textContent(), unit.id);
+      assert.equal(await desktop.locator('#drawer [data-commit]').count(), unit.commits.length);
+      if (!unit.merges.length) {
+        assert.equal(await desktop.locator('#drawer .station-timeline li').count(), 3);
+        assert.equal(await desktop.locator('#drawer [data-sha]').count(), 0);
+      }
+      await desktop.keyboard.press('Escape');
+    }
+  }
+  await desktop.locator('#dispatch-waves summary').click();
+  await desktop.locator('[data-phase="P3.5-R2"]').click();
+  const r2Units = data.units.filter((u) => u.phase === 'P3.5-R2');
+  assert.equal(await desktop.locator('.svg-merge').count(), r2Units.reduce((n, u) => n + u.merges.length, 0));
+  assert.equal(await desktop.locator('.svg-unit').count(), r2Units.length);
+  await desktop.locator('#board-scroll').scrollIntoViewIfNeeded();
+  await screenshot(desktop, 'desktop-round-two');
+  await desktop.locator('[data-phase="P3.5-R3"]').click();
+  const r3Units = data.units.filter((u) => u.phase === 'P3.5-R3');
+  assert.equal(await desktop.locator('.svg-merge').count(), r3Units.reduce((n, u) => n + u.merges.length, 0));
+  assert.equal(await desktop.locator('.svg-unit').count(), r3Units.length);
+  await desktop.locator('[data-phase="all"]').click();
 
 
   const focused = desktop.locator('.svg-unit[data-unit="P2-D1"]');
@@ -275,7 +309,7 @@ try {
 
   assert.deepEqual(errors, []);
   assert.deepEqual(remoteRequests, []);
-  console.log('Chromium file:// offline: ' + data.units.length + ' labels, 4 unit drawers, 1 turnout, filters, 4 matrices, protocol, clipboard, timed and reduced-motion replay, zero collisions and 11 screenshots.');
+  console.log('Chromium file:// offline: ' + data.units.length + ' labels, 29 round-two entries, 4 legacy drawers, 1 turnout, filters, 4 matrices, protocol, clipboard, timed and reduced-motion replay, zero collisions and 12 screenshots.');
   console.log(output);
 } finally {
   await browser.close();

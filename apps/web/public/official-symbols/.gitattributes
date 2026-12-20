@@ -1,0 +1,2 @@
+# Official and Commons symbol files are kept byte-for-byte (their SHA-256 is recorded).
+*.svg -text

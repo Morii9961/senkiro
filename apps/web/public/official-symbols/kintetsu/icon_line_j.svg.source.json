@@ -1,0 +1,15 @@
+{
+  "file": "icon_line_j.svg",
+  "operator": "近畿日本鉄道（近鉄） / Kintetsu Railway",
+  "officialLineName": "信貴線",
+  "letter": "J",
+  "senkiroLineIds": ["sk:line:kansai:kintetsu-shigi"],
+  "fileUrl": "https://www.kintetsu.co.jp/common/rn/image/icon/icon_line_j.svg",
+  "foundOn": "https://www.kintetsu.co.jp/station/index.html?route=a",
+  "downloadedAt": "2026-12-13T02:56:25Z",
+  "serverLastModified": "Wed, 22 Jul 2026 08:46:30 GMT",
+  "bytes": 1430,
+  "sha256": "b3f00d39ac7e5da9a83004906ed80509141b16f6a1dd1db500d7c5122daac589",
+  "modified": false,
+  "note": "官方原文件，未改动。W3-S1 清单 official-assets-manifest.json 记为近铁驿站页内 icon_line_*.svg。"
+}

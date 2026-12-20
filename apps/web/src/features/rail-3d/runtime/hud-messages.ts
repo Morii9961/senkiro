@@ -77,6 +77,95 @@ export interface Rail3dHudMessages {
     readonly openShinjuku2d: string;
     readonly retry: string;
   };
+  readonly v2: {
+    readonly modes: {
+      readonly groupLabel: string;
+      readonly sandbox: string;
+      readonly diorama: string;
+      readonly subCorridor: string;
+      readonly subShinjukuDiorama: string;
+      readonly subShibuyaDiorama: string;
+    };
+    readonly sandboxPlacard: {
+      readonly eyebrow: string;
+      readonly title: string;
+      readonly stampSimulated: string;
+      readonly notice: string;
+      readonly offlineNotice: string;
+    };
+    readonly dioramaPlacard: {
+      readonly shinjukuTitle: string;
+      readonly shibuyaTitle: string;
+      readonly baseOnlyNotice: string;
+      readonly freeCameraHint: string;
+      readonly resetCamera: string;
+      readonly enterShinjukuGuide: string;
+    };
+    readonly hubs: {
+      readonly groupLabel: string;
+      readonly flyToPrefix: string;
+    };
+    readonly shots: {
+      readonly groupLabel: string;
+      readonly forward: string;
+      readonly side_window: string;
+      readonly platform: string;
+      readonly street_corner: string;
+      readonly aerial: string;
+    };
+    readonly solar: {
+      readonly sliderLabel: string;
+      readonly jstUnit: string;
+    };
+    readonly footprint: {
+      readonly toggleLabel: string;
+      readonly litCount: string;
+      readonly emptyCount: string;
+      readonly offLabel: string;
+    };
+    readonly follow: {
+      readonly title: string;
+      readonly followFirstAction: string;
+      readonly releaseAction: string;
+      readonly seriesLabel: string;
+      readonly carsUnit: string;
+      readonly speedLabel: string;
+      readonly phaseRunning: string;
+      readonly phaseDwelling: string;
+      readonly modeTag: string;
+    };
+    readonly liveBoard: {
+      readonly heading: string;
+      readonly honestyTag: string;
+      readonly phaseIdle: string;
+      readonly phaseApproaching: string;
+      readonly phaseStopped: string;
+      readonly phaseDeparting: string;
+      readonly nextLabel: string;
+      readonly followingLabel: string;
+      readonly signalLabel: string;
+      readonly signalGreen: string;
+      readonly signalRed: string;
+      readonly secondsUnit: string;
+      readonly noTrackNumber: string;
+    };
+    readonly sim: {
+      readonly play: string;
+      readonly pause: string;
+      readonly speedLabel: string;
+    };
+    readonly attributionV2: {
+      readonly heading: string;
+      readonly plateauLabel: string;
+      readonly gsiLabel: string;
+      readonly polyHavenLabel: string;
+      readonly yamanoteHeading: string;
+      readonly yamanoteSummary: string;
+      readonly missingStationsLabel: string;
+      readonly straightChordsLabel: string;
+      readonly straightChordsValue: string;
+    };
+  };
 }
 
 export const RAIL_3D_HUD_MESSAGES: Readonly<Record<Locale, Rail3dHudMessages>> = {
@@ -180,6 +269,98 @@ export const RAIL_3D_HUD_MESSAGES: Readonly<Record<Locale, Rail3dHudMessages>> =
       openShinjuku2d: '打开新宿站内 2D/3D 导览',
       retry: '重试加载',
     },
+    v2: {
+      modes: {
+        groupLabel: '3D 视景模式',
+        sandbox: '东京都心 3D 沙盘',
+        diorama: '景箱 / 走廊精览',
+        subCorridor: '新大久保→新宿走廊',
+        subShinjukuDiorama: '新宿景箱（自由环顾）',
+        subShibuyaDiorama: '涩谷景箱（自由环顾）',
+      },
+      sandboxPlacard: {
+        eyebrow: 'TOKYO CORE · PLATEAU 2025 · 7 区实景沙盘',
+        title: '东京都心 3D 活铁道沙盘',
+        stampSimulated: '频次推演',
+        notice:
+          '※ 山手环（仓内 23/30 站）与中央快速频次推演 · 轨顶未实测 · 门同步关闭 · 左拖旋转 / 右拖平移 / 滚轮缩放 / 点击跟车',
+        offlineNotice: '※ 离线或外部瓦片受限，已自动保持清理后铁道骨架、多车运行与物理天空兜底',
+      },
+      dioramaPlacard: {
+        shinjukuTitle: '新宿 JY17 · 14 番线英雄景箱',
+        shibuyaTitle: '涩谷 JY20 · 山手线英雄景箱',
+        baseOnlyNotice:
+          '※ 当前为 PLATEAU 2025 实景底座 + 既有机位（精模待 Wave 2 接入），已全面解锁 360° 自由环绕与站台转头',
+        freeCameraHint: '自由环绕已解锁 · 拖拽旋转 / 滚轮缩放',
+        resetCamera: '复位视角',
+        enterShinjukuGuide: '进入新宿站 1F · 14 番线站内导览',
+      },
+      hubs: {
+        groupLabel: '8 大枢纽飞跃',
+        flyToPrefix: '飞往',
+      },
+      shots: {
+        groupLabel: '自由景箱机位',
+        forward: '前望',
+        side_window: '车窗',
+        platform: '站台环顾',
+        street_corner: '街角',
+        aerial: '俯瞰',
+      },
+      solar: {
+        sliderLabel: '连续日照时间（00:00–24:00 JST）',
+        jstUnit: 'JST',
+      },
+      footprint: {
+        toggleLabel: '实乘足迹夜景发光',
+        litCount: '已点亮 {count} 区间',
+        emptyCount: '实乘 0 区间',
+        offLabel: '已关闭',
+      },
+      follow: {
+        title: '列车跟车展签',
+        followFirstAction: '跟车山手内环',
+        releaseAction: '解除跟车',
+        seriesLabel: '代表车型',
+        carsUnit: '辆编组',
+        speedLabel: '推演速度',
+        phaseRunning: '区间运行中',
+        phaseDwelling: '站内停靠中',
+        modeTag: '频次推演（非真实时刻表）',
+      },
+      liveBoard: {
+        heading: '站台实时发车标',
+        honestyTag: '频次推演 · 轨顶未实测 · 门同步关闭',
+        phaseIdle: '待机',
+        phaseApproaching: '即将进站',
+        phaseStopped: '停靠中',
+        phaseDeparting: '发车中',
+        nextLabel: '先发',
+        followingLabel: '次发',
+        signalLabel: '出发信号',
+        signalGreen: '进行',
+        signalRed: '停止',
+        secondsUnit: '秒',
+        noTrackNumber: '番线未核实',
+      },
+      sim: {
+        play: '运行',
+        pause: '暂停',
+        speedLabel: '推演倍率',
+      },
+      attributionV2: {
+        heading: 'V2 东京 3D 沙盘数据源（7 区 PLATEAU + GSI DEM + CC0 PBR）',
+        plateauLabel: '建筑群（7 区 60 组 URL）',
+        gsiLabel: '地形高程（5m/10m DEM）',
+        polyHavenLabel: 'PBR 材质与 4 时段 HDRI',
+        yamanoteHeading: '山手线数据边界与诚实披露',
+        yamanoteSummary:
+          '当前仓内山手线闭环含 23 / 30 站（东半环借用东北/东海道走廊），不做未收录站点的虚构插值。',
+        missingStationsLabel: '明确缺失 7 站',
+        straightChordsLabel: '3 段两点直线弦',
+        straightChordsValue: '日暮里 → 上野 · 上野 → 秋叶原 · 东京 → 新桥（均为原始两点直连）',
+      },
+    },
   },
   ja: {
     placard: {
@@ -280,6 +461,99 @@ export const RAIL_3D_HUD_MESSAGES: Readonly<Record<Locale, Rail3dHudMessages>> =
       returnAtlas: '2D Atlas へ戻る',
       openShinjuku2d: '新宿駅構内 2D/3D 案内を開く',
       retry: '再試行',
+    },
+    v2: {
+      modes: {
+        groupLabel: '3D モード切替',
+        sandbox: '東京都心 3D サンドボックス',
+        diorama: 'ジオラマ / 走行精覧',
+        subCorridor: '新大久保→新宿走行',
+        subShinjukuDiorama: '新宿ジオラマ（自由視点）',
+        subShibuyaDiorama: '渋谷ジオラマ（自由視点）',
+      },
+      sandboxPlacard: {
+        eyebrow: 'TOKYO CORE · PLATEAU 2025 · 7 区実景空間',
+        title: '東京都心 3D 活鉄道サンドボックス',
+        stampSimulated: '頻度推演',
+        notice:
+          '※ 山手線（収録 23/30 駅）と中央快速の頻度シミュレーション · レール天端高未実測 · ドア同期無効 · ドラッグ回転 / クリック追従',
+        offlineNotice:
+          '※ オフラインまたは外部タイル取得制限のため、整理済み線路骨格と物理空で代替表示中',
+      },
+      dioramaPlacard: {
+        shinjukuTitle: '新宿 JY17 · 14 番線ジオラマ',
+        shibuyaTitle: '渋谷 JY20 · 山手線ジオラマ',
+        baseOnlyNotice:
+          '※ 現在は PLATEAU 2025 実景ベース＋既存視点（精細モデルは Wave 2 接続予定）。360° 自由視点・ホーム首振りを解放済み',
+        freeCameraHint: '自由視点解放中 · ドラッグ回転 / ホイール拡縮',
+        resetCamera: '視点リセット',
+        enterShinjukuGuide: '新宿駅 1F · 14 番線構内案内へ',
+      },
+      hubs: {
+        groupLabel: '8 大拠点ジャンプ',
+        flyToPrefix: '移動',
+      },
+      shots: {
+        groupLabel: '自由ジオラマ視点',
+        forward: '前面',
+        side_window: '車窓',
+        platform: 'ホーム見回し',
+        street_corner: '街角',
+        aerial: '俯瞰',
+      },
+      solar: {
+        sliderLabel: '連続日照時刻（00:00–24:00 JST）',
+        jstUnit: 'JST',
+      },
+      footprint: {
+        toggleLabel: '乗車足跡の夜景発光',
+        litCount: '{count} 区間点灯中',
+        emptyCount: '乗車 0 区間',
+        offLabel: 'オフ',
+      },
+      follow: {
+        title: '列車追従ラベル',
+        followFirstAction: '山手内回りを追従',
+        releaseAction: '追従解除',
+        seriesLabel: '代表形式',
+        carsUnit: '両編成',
+        speedLabel: '推演速度',
+        phaseRunning: '走行中',
+        phaseDwelling: '停車中',
+        modeTag: '頻度推演（実時刻表ではありません）',
+      },
+      liveBoard: {
+        heading: 'ホーム発車標（リアルタイム推演）',
+        honestyTag: '頻度推演 · 天端高未実測 · ドア同期無効',
+        phaseIdle: '待機',
+        phaseApproaching: 'まもなく到着',
+        phaseStopped: '停車中',
+        phaseDeparting: '発車中',
+        nextLabel: '先発',
+        followingLabel: '次発',
+        signalLabel: '出発信号',
+        signalGreen: '進行',
+        signalRed: '停止',
+        secondsUnit: '秒',
+        noTrackNumber: '番線未確認',
+      },
+      sim: {
+        play: '再生',
+        pause: '一時停止',
+        speedLabel: '速度倍率',
+      },
+      attributionV2: {
+        heading: 'V2 東京 3D データ出典（7 区 PLATEAU + GSI DEM + CC0 PBR）',
+        plateauLabel: '建築群（7 区 60 URL）',
+        gsiLabel: '標高タイル（5m/10m DEM）',
+        polyHavenLabel: 'PBR 材質・4 時間帯 HDRI',
+        yamanoteHeading: '山手線データ範囲と誠実開示',
+        yamanoteSummary:
+          '収録中の山手線閉ループは 23 / 30 駅（東半周は東北・東海道線区間を借用）で、未収録駅の仮補間は行いません。',
+        missingStationsLabel: '未収録 7 駅',
+        straightChordsLabel: '2 点直線区間（3 箇所）',
+        straightChordsValue: '日暮里 → 上野 · 上野 → 秋葉原 · 東京 → 新橋（元データの 2 点直線）',
+      },
     },
   },
   en: {
@@ -383,6 +657,100 @@ export const RAIL_3D_HUD_MESSAGES: Readonly<Record<Locale, Rail3dHudMessages>> =
       returnAtlas: 'Return to 2D Atlas',
       openShinjuku2d: 'Open Shinjuku 2D/3D Guide',
       retry: 'Retry',
+    },
+    v2: {
+      modes: {
+        groupLabel: '3D Mode',
+        sandbox: 'Tokyo Core 3D Sandbox',
+        diorama: 'Diorama / Corridor',
+        subCorridor: 'Shin-Okubo → Shinjuku',
+        subShinjukuDiorama: 'Shinjuku Diorama (Free)',
+        subShibuyaDiorama: 'Shibuya Diorama (Free)',
+      },
+      sandboxPlacard: {
+        eyebrow: 'TOKYO CORE · PLATEAU 2025 · 7-WARD SANDBOX',
+        title: 'Tokyo Core 3D Live Rail Sandbox',
+        stampSimulated: 'Frequency Sim',
+        notice:
+          '※ Yamanote (23/30 repo stations) & Chuo Rapid frequency sim · railTopElevationM = null · door sync off · Drag to orbit / Click train to follow',
+        offlineNotice:
+          '※ Offline or remote tiles unavailable; showing cleaned rail corridors, multi-train sim & physical sky fallback',
+      },
+      dioramaPlacard: {
+        shinjukuTitle: 'Shinjuku JY17 · Track 14 Diorama',
+        shibuyaTitle: 'Shibuya JY20 · Yamanote Diorama',
+        baseOnlyNotice:
+          '※ Showing real PLATEAU 2025 base + cameras (hero GLB awaits Wave 2). Full 360° free orbit & eye-height head-turn unlocked.',
+        freeCameraHint: 'Free camera unlocked · Drag to orbit / Wheel zoom',
+        resetCamera: 'Reset View',
+        enterShinjukuGuide: 'Enter Shinjuku 1F · Track 14 Guide',
+      },
+      hubs: {
+        groupLabel: '8 Tokyo Hubs',
+        flyToPrefix: 'Fly to',
+      },
+      shots: {
+        groupLabel: 'Free Diorama Shots',
+        forward: 'Forward',
+        side_window: 'Window',
+        platform: 'Platform Look',
+        street_corner: 'Street',
+        aerial: 'Aerial',
+      },
+      solar: {
+        sliderLabel: 'Continuous Solar Time (00:00–24:00 JST)',
+        jstUnit: 'JST',
+      },
+      footprint: {
+        toggleLabel: 'Ridden Footprint Night Glow',
+        litCount: '{count} segs lit',
+        emptyCount: '0 local rides',
+        offLabel: 'Off',
+      },
+      follow: {
+        title: 'Following Consist',
+        followFirstAction: 'Follow Yamanote Train',
+        releaseAction: 'Release Follow',
+        seriesLabel: 'Series',
+        carsUnit: 'cars',
+        speedLabel: 'Sim speed',
+        phaseRunning: 'Running',
+        phaseDwelling: 'Dwelling',
+        modeTag: 'Frequency simulation (not timetable)',
+      },
+      liveBoard: {
+        heading: 'Live Platform Board',
+        honestyTag: 'Frequency sim · Rail top unknown · Door sync off',
+        phaseIdle: 'Idle',
+        phaseApproaching: 'Approaching',
+        phaseStopped: 'Stopped',
+        phaseDeparting: 'Departing',
+        nextLabel: 'Next',
+        followingLabel: 'Following',
+        signalLabel: 'Signal',
+        signalGreen: 'Proceed',
+        signalRed: 'Stop',
+        secondsUnit: 's',
+        noTrackNumber: 'Track unverified',
+      },
+      sim: {
+        play: 'Run',
+        pause: 'Pause',
+        speedLabel: 'Sim rate',
+      },
+      attributionV2: {
+        heading: 'V2 Tokyo 3D Data Sources (7-Ward PLATEAU + GSI DEM + CC0 PBR)',
+        plateauLabel: 'Buildings (7 wards, 60 URLs)',
+        gsiLabel: 'Elevation (5m/10m DEM)',
+        polyHavenLabel: 'PBR Textures & 4-Period HDRI',
+        yamanoteHeading: 'Yamanote Coverage & Honesty Disclosure',
+        yamanoteSummary:
+          'Repo Yamanote loop holds 23 of 30 stations (east arc borrowed from Tohoku/Tokaido segments); missing stations are never interpolated.',
+        missingStationsLabel: '7 Missing Stations',
+        straightChordsLabel: '3 Two-Vertex Straight Chords',
+        straightChordsValue:
+          'Nippori → Ueno · Ueno → Akihabara · Tokyo → Shimbashi (raw 2-vertex segments)',
+      },
     },
   },
 };

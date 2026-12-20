@@ -1,0 +1,22 @@
+{
+  "file": "jr-jc-line-symbol.svg",
+  "kind": "commons",
+  "operator": "JR東日本",
+  "senkiroLineIds": [
+    "sk:line:kanto:jr-east-chuo"
+  ],
+  "commonsTitle": "File:JR JC line symbol.svg",
+  "commonsPage": "https://commons.wikimedia.org/wiki/File:JR_JC_line_symbol.svg",
+  "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/7/79/JR_JC_line_symbol.svg",
+  "author": "East Japan Railway Company",
+  "license": "Public domain",
+  "licenseUrl": null,
+  "attributionRequired": false,
+  "commonsRestrictions": null,
+  "downloadedAt": "2026-12-13T03:26Z",
+  "bytes": 1569,
+  "sha256": "628259eb9dbfb75a294a3cf4f5c0cd739ff47c632785b29645f0c74f262e0807",
+  "sha1VerifiedAgainstCommons": "7f0a1a2318832cef99ef7efb473cdfe6d53ca1ce",
+  "modified": false,
+  "note": "Wikimedia Commons 上忠实重画官方样式的线路记号，原样入库、未改动。外观已与官方现场标识核对。"
+}

@@ -1,0 +1,24 @@
+{
+  "file": "jrw-kinki-a.svg",
+  "kind": "commons",
+  "operator": "JR西日本",
+  "senkiroLineIds": [
+    "sk:line:kansai:jr-west-biwako",
+    "sk:line:kansai:jr-west-kobe",
+    "sk:line:kansai:jr-west-kyoto"
+  ],
+  "commonsTitle": "File:JRW kinki-A.svg",
+  "commonsPage": "https://commons.wikimedia.org/wiki/File:JRW_kinki-A.svg",
+  "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/d/dd/JRW_kinki-A.svg",
+  "author": "SEASONposter",
+  "license": "Public domain",
+  "licenseUrl": null,
+  "attributionRequired": false,
+  "commonsRestrictions": null,
+  "downloadedAt": "2026-12-13T03:26Z",
+  "bytes": 465,
+  "sha256": "59a0bacc8d2dcd36b7c23d631df31483b0775736a8612eb039813524863efbb2",
+  "sha1VerifiedAgainstCommons": "22107308ebaaf3301ee81596fef97fd75b536f3f",
+  "modified": false,
+  "note": "Wikimedia Commons 上忠实重画官方样式的线路记号，原样入库、未改动。外观已与官方现场标识核对。"
+}

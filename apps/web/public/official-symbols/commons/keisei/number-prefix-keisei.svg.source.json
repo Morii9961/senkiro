@@ -1,0 +1,23 @@
+{
+  "file": "number-prefix-keisei.svg",
+  "kind": "commons",
+  "operator": "京成",
+  "senkiroLineIds": [
+    "sk:line:kanto:keisei-main",
+    "sk:line:kanto:keisei-oshiage"
+  ],
+  "commonsTitle": "File:Number prefix Keisei.svg",
+  "commonsPage": "https://commons.wikimedia.org/wiki/File:Number_prefix_Keisei.svg",
+  "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Number_prefix_Keisei.svg",
+  "author": "Keisei Electric Railway Co.,Ltd.",
+  "license": "Public domain",
+  "licenseUrl": null,
+  "attributionRequired": false,
+  "commonsRestrictions": null,
+  "downloadedAt": "2026-12-13T03:34Z",
+  "bytes": 1951,
+  "sha256": "6daa53480c5913d5befdad41ee9cda0caaa94f606016298870353bf0b04f219a",
+  "sha1VerifiedAgainstCommons": "aa7a22e1dc2393b134389f86946e003366172b1a",
+  "modified": false,
+  "note": "Wikimedia Commons 上忠实重画官方样式的线路记号，原样入库、未改动。外观已与官方现场标识核对。"
+}

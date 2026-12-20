@@ -6,8 +6,13 @@ import {
   type SkId,
   type TrackGraph,
 } from '@senkiro/contracts';
-import { LineBadge, UnknownValue } from '@senkiro/ui-kit';
+import { UnknownValue } from '@senkiro/ui-kit';
 import { type KeyboardEvent, useRef, useState } from 'react';
+import {
+  RailLineSymbol,
+  StationNumberMarks,
+  stationNumbersFor,
+} from '../official-symbols/rail-marks.tsx';
 import styles from './journey.module.css';
 import { JOURNEY_MESSAGES } from './journey-messages.ts';
 
@@ -131,6 +136,12 @@ export function JourneyTimeline({
                   : undefined;
                 const originLabel = stationText(trackGraph, ride.originStationId, lang);
                 const destLabel = stationText(trackGraph, ride.destinationStationId, lang);
+                const numbersAt = (stationId: SkId<'station'>) => {
+                  const station = trackGraph.stations.find((item) => item.id === stationId);
+                  return station === undefined || line === undefined
+                    ? []
+                    : stationNumbersFor(station, [line], [line.id]);
+                };
                 const knownKm = segments.reduce((acc, s) => acc + (s.operatingKm ?? 0), 0);
                 const hasUnmappedHistorical = ride.segmentIds.some((id) => !segmentSet.has(id));
                 const isSelected = selectedRideId === ride.id;
@@ -149,11 +160,25 @@ export function JourneyTimeline({
                   >
                     <div className={styles.rideCardTop}>
                       <div className={styles.routeTitle}>
-                        <span className={styles.stationWrap}>{originLabel}</span>
+                        <span className={styles.stationWrap}>
+                          {originLabel}
+                          <StationNumberMarks
+                            numbers={numbersAt(ride.originStationId)}
+                            lang={lang}
+                            className={styles.stationMarks}
+                          />
+                        </span>
                         <span className={styles.arrow} aria-hidden="true">
                           →
                         </span>
-                        <span className={styles.stationWrap}>{destLabel}</span>
+                        <span className={styles.stationWrap}>
+                          {destLabel}
+                          <StationNumberMarks
+                            numbers={numbersAt(ride.destinationStationId)}
+                            lang={lang}
+                            className={styles.stationMarks}
+                          />
+                        </span>
                       </div>
                       <div className={styles.fareChip}>
                         {ride.farePaidYen === null ? (
@@ -169,15 +194,7 @@ export function JourneyTimeline({
                     </div>
 
                     <div className={styles.rideMetaRow}>
-                      {line ? (
-                        <LineBadge
-                          lineName={resolveLocalizedName(line.names, lang).text}
-                          color={line.color ?? '#4f5662'}
-                          prefix={line.stationCodePrefix}
-                          lang={lang}
-                          size="sm"
-                        />
-                      ) : null}
+                      {line ? <RailLineSymbol line={line} lang={lang} /> : null}
 
                       <span className={styles.metaPill}>
                         {ride.segmentIds.length} {m.segmentsUnit} · {knownKm.toFixed(1)} {m.kmUnit}

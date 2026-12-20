@@ -7,8 +7,13 @@
  * Derived values (`corridor_slot`, `corridor_count`, `importance_rank`) follow the spec's
  * definitions; they only affect drawing order and label density, never railway facts.
  */
-import type { AppHub, LocalizedNames } from '@senkiro/contracts';
-import { HUB_REGION } from '@senkiro/contracts';
+import {
+  type AppHub,
+  HUB_REGION,
+  type Locale,
+  type LocalizedNames,
+  resolveLocalizedName,
+} from '@senkiro/contracts';
 import type { AtlasIndex } from './atlas-index.ts';
 import { shortOperatorLabel } from './atlas-messages.ts';
 
@@ -130,6 +135,21 @@ export function hubForComplex(complexId: string): AppHub | null {
 /** Empty strings, not guesses, for unknown names (the tile schema has no nulls). */
 function labels(names: LocalizedNames): LabelProps {
   return { label_zh_cn: names.zh ?? '', label_ja: names.ja ?? '', label_en: names.en ?? '' };
+}
+
+/** Map-only place names, derived from the Kanto complex names used by both rail sources. */
+export function compactKantoComplexNames(index: AtlasIndex, lang: Locale): Map<string, string> {
+  const names = new Map<string, string>();
+  for (const complex of index.complexes.values()) {
+    const { text } = resolveLocalizedName(complex.names, lang);
+    const compact = text
+      .replace(/\s*(?:（[^（）]*）|\([^()]*\))$/u, '')
+      .replace(/(?:駅?複合体|站?复合体|(?: Station)? Complex|駅|站| Station)$/u, '');
+    if (compact !== '' && compact !== text) {
+      names.set(complex.id, compact);
+    }
+  }
+  return names;
 }
 
 /** Slot sequence 0, 1, -1, 2, -2 … for the n-th line sharing one corridor. */

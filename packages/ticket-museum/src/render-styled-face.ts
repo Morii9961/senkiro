@@ -176,6 +176,7 @@ function patternDef(id: string, kind: GroundPattern, p: FaceStylePalette): strin
 }
 
 interface FaceContext {
+  readonly confirmedConnection: boolean;
   readonly ticket: CommemorativeTicket;
   readonly face: MuseumTicketFace;
   readonly spec: FaceStyleSpec;
@@ -363,7 +364,7 @@ function renrakuEdmondsonBody(c: FaceContext): string {
   const issuer = issuerText(c.face);
   const issuerIsJr =
     c.face.issuerLabel.sourceRef !== null && isJrOperatorId(c.face.issuerLabel.sourceRef);
-  const otherLabel = issuerIsJr ? '連絡会社線' : 'JR線';
+  const otherLabel = c.confirmedConnection || issuerIsJr ? '連絡会社線' : 'JR線';
   const origin = stationPrint(c.ticket.displayOrigin, false);
   const destination = stationPrint(c.ticket.displayDestination, false);
   const upper = stationBlock(origin, 230, 74, 400, 'start', c.p, MID_TIERS);
@@ -383,7 +384,7 @@ function renrakuEdmondsonBody(c: FaceContext): string {
       <polygon points="190,${lowerTop - 36} 210,${lowerTop - 36} 200,${lowerTop - 22}" fill="${c.p.ink}" />
       ${lower.svg}
       ${amountMark(c, w - 44, lowerTop + 6, 'en', 34)}
-      ${validityLines(c.face)
+      ${(c.confirmedConnection ? [] : validityLines(c.face))
         .map((line, i) =>
           t(44 + i * 250, validityY, line, { size: 15, fill: c.p.ink, weight: 700 }),
         )
@@ -453,6 +454,7 @@ export function buildStyledFaceSvgInner(
   face: MuseumTicketFace,
   styleId: TicketFaceStyleId,
   uid: string,
+  confirmedConnection = false,
 ): {
   readonly spec: { readonly width: number; readonly height: number };
   readonly defs: string;
@@ -463,7 +465,7 @@ export function buildStyledFaceSvgInner(
   const p = reserved ? (spec.paletteReserved ?? spec.paletteFare) : spec.paletteFare;
   const pattern = reserved ? spec.patternReserved : spec.patternFare;
   const canvas = styledFaceCanvas(face.kind);
-  const c: FaceContext = { ticket, face, spec, p, canvas };
+  const c: FaceContext = { ticket, face, spec, p, canvas, confirmedConnection };
   const { width: w, height: h, bodyHeight, watermarkBandY, watermarkBandHeight } = canvas;
   const content = reserved
     ? marsReservedBody(c)

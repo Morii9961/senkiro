@@ -13,11 +13,13 @@ import {
 import { formatTemplate, ProvenanceTag, safeLineColor } from '@senkiro/ui-kit';
 import type { CSSProperties } from 'react';
 import { type AtlasIndex, nameOf } from '../atlas/atlas-index.ts';
+import { RailLineSymbol, type SymbolLine } from '../official-symbols/rail-marks.tsx';
 import { formatYen, UnpricedFareReason } from './FareTree.tsx';
 import styles from './route.module.css';
 import type { RouteCopy } from './route-messages.ts';
 import { stationName } from './route-places.ts';
 import { formatHeadway, headlineMinutes, rideLegs } from './route-query.ts';
+import { resolveRouteSources } from './route-sources.ts';
 
 /** Sets numeric parts of a figure in the tunable display numeral face while preserving textContent. */
 export function Figures({ text }: { text: string }) {
@@ -57,6 +59,20 @@ export function headwayText(itinerary: RouteItinerary, copy: RouteCopy): string 
   }
   const template = rides.length > 1 ? copy.card.headwayFirst : copy.card.headwayAll;
   return formatTemplate(template, { h: formatHeadway(first) });
+}
+
+/** Lines ridden, in order, each once per run (a through service lists every line it uses). */
+export function ridenLines(itinerary: RouteItinerary, index: AtlasIndex | null): SymbolLine[] {
+  const out: SymbolLine[] = [];
+  for (const leg of rideLegs(itinerary)) {
+    for (const lineId of leg.railLineIds) {
+      const line = index?.lines.get(lineId);
+      if (line !== undefined && out[out.length - 1]?.id !== line.id) {
+        out.push(line);
+      }
+    }
+  }
+  return out;
 }
 
 export function stepFreeText(value: boolean | null, copy: RouteCopy): string {
@@ -171,6 +187,7 @@ export function ItineraryCard({
   const differs = itinerary.warnings.filter((warning) => warning.code === 'endpoint-differs');
   const originDiffers = pickedOrigin !== itinerary.originStationId;
   const destinationDiffers = pickedDestination !== itinerary.destinationStationId;
+  const lines = ridenLines(itinerary, index);
   return (
     <article
       className={styles.card}
@@ -193,6 +210,16 @@ export function ItineraryCard({
           {range === null ? null : <span className={styles.range}>{range}</span>}
         </div>
       </header>
+      {lines.length === 0 ? null : (
+        <ol className={styles.lineStrip} aria-label={copy.card.lines} data-itinerary-lines="">
+          {lines.map((line, position) => (
+            // biome-ignore lint/suspicious/noArrayIndexKey: a line may recur after a transfer
+            <li key={`${line.id}-${position}`}>
+              <RailLineSymbol line={line} lang={lang} />
+            </li>
+          ))}
+        </ol>
+      )}
       <ul className={styles.facts} aria-label={copy.card.operators}>
         <li className={styles.fact}>
           {itinerary.transfers === 0
@@ -255,6 +282,7 @@ export function ItineraryCard({
         </span>
         <ProvenanceTag
           provenance={itinerary.provenance}
+          sources={resolveRouteSources(itinerary.provenance.sourceIds)}
           lang={lang}
           schedulePrecision={itinerary.schedulePrecision}
         />

@@ -1,0 +1,15 @@
+{
+  "file": "icon_line_h.svg",
+  "operator": "近畿日本鉄道（近鉄） / Kintetsu Railway",
+  "officialLineName": "天理線",
+  "letter": "H",
+  "senkiroLineIds": ["sk:line:kansai:kintetsu-tenri"],
+  "fileUrl": "https://www.kintetsu.co.jp/common/rn/image/icon/icon_line_h.svg",
+  "foundOn": "https://www.kintetsu.co.jp/station/index.html?route=a",
+  "downloadedAt": "2026-12-13T02:56:25Z",
+  "serverLastModified": "Wed, 22 Jul 2026 08:46:30 GMT",
+  "bytes": 820,
+  "sha256": "3373cf41654d6c26a0d2e5120ce097254bb71d0e06e9965e16a3fe6638e30219",
+  "modified": false,
+  "note": "官方原文件，未改动。W3-S1 清单 official-assets-manifest.json 记为近铁驿站页内 icon_line_*.svg。"
+}

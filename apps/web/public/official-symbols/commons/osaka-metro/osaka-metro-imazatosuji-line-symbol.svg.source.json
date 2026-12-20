@@ -1,0 +1,22 @@
+{
+  "file": "osaka-metro-imazatosuji-line-symbol.svg",
+  "kind": "commons",
+  "operator": "Osaka Metro",
+  "senkiroLineIds": [
+    "sk:line:kansai:osaka-metro-imazatosuji"
+  ],
+  "commonsTitle": "File:Osaka Metro Imazatosuji line symbol.svg",
+  "commonsPage": "https://commons.wikimedia.org/wiki/File:Osaka_Metro_Imazatosuji_line_symbol.svg",
+  "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Osaka_Metro_Imazatosuji_line_symbol.svg",
+  "author": "TilmannR",
+  "license": "Public domain",
+  "licenseUrl": null,
+  "attributionRequired": false,
+  "commonsRestrictions": null,
+  "downloadedAt": "2026-12-13T03:35Z",
+  "bytes": 229,
+  "sha256": "2c3ef95e3b845d5536542ee5a2baa7cd75fb2bf246dd6874106e79a29096b1ca",
+  "sha1VerifiedAgainstCommons": "3aa60d26f7d6946b9df55d17a2a1ccf35e193e43",
+  "modified": false,
+  "note": "Wikimedia Commons 上忠实重画官方样式的线路记号，原样入库、未改动。外观已与官方现场标识核对。"
+}

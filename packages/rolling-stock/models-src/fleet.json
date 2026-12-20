@@ -1,0 +1,37 @@
+{
+  "jr-west-223": {
+    "bodyLengthMm": 19670,
+    "widthMm": 2950,
+    "roofMm": 3640,
+    "note": "近似（二手），223 系代表性先头车，车体长、宽与屋顶高。窗位、局部形状和设备尺寸为美术近似。",
+    "source": "https://ja.wikipedia.org/wiki/JR西日本223系電車"
+  },
+  "jr-west-225": {
+    "bodyLengthMm": 19570,
+    "widthMm": 2950,
+    "roofMm": 3680,
+    "note": "近似（二手），225 系先头车，车体长、宽与屋顶高。窗位、局部形状和设备尺寸为美术近似。",
+    "source": "https://ja.wikipedia.org/wiki/JR西日本225系電車"
+  },
+  "jr-west-281": {
+    "overallLengthMm": 20740,
+    "widthMm": 2915,
+    "roofMm": 3550,
+    "note": "近似（二手），281 系先头车全长含车钩，非车体长。车体宽、屋顶高取二手值，局部形状和设备尺寸为美术近似。",
+    "source": "https://ja.wikipedia.org/wiki/JR西日本281系電車"
+  },
+  "kintetsu-80000": {
+    "bodyLengthMm": 21600,
+    "widthMm": 2800,
+    "heightMm": 4135,
+    "note": "近畿车辆公布的车体长、宽与无受电弓车高。高地板先头车，局部轮廓和设备位置为美术近似。",
+    "source": "https://www.kinkisharyo.co.jp/ourproducts/"
+  },
+  "shinkansen-n700s": {
+    "bodyLengthMm": 27350,
+    "widthMm": 3360,
+    "heightMm": 3600,
+    "note": "日本车辆制造公布的先头车车体长、宽、高。鼻锥、双脊、灯位和车门分布为美术近似。",
+    "source": "https://www.n-sharyo.co.jp/business/tetsudo/pages/jrcn700s.htm"
+  }
+}
