@@ -99,8 +99,8 @@ function renderDispatch() {
   const recent = data.timeline.findLast((event) => event.validation?.e2e).validation;
   $('#dispatch-summary').textContent = data.snapshot.at.slice(0, 10) + ' · 最近集成复验 ' + short(recent.hash)
     + '　单测 ' + recent.unit + ' 通过　四配置 ' + recent.e2e[0] + ' 通过、' + recent.skipped + ' 按需跳过';
-  $('#dispatch-counts').textContent = 'Wave 6（R2 收尾）已全部封板 ' + wave6.filter((u) => u.merges.length).length + '/' + wave6.length
-    + ' · R3 3D v2 Wave 0 已合入 2/2，Wave 1 三路并行已放行';
+  $('#dispatch-counts').textContent = 'Wave 6（R2 收尾）已封板 ' + wave6.filter((u) => u.merges.length).length + '/' + wave6.length
+    + ' · R3 3D v2 Wave 0（2/2）& Wave 1（3/3）已全部合入，Wave 2 前置已齐';
   $('#dispatch-items').innerHTML = wave6.map((u) => button(u, u.dispatch.role)).join('');
   $('#wave-summary').textContent = 'W3–W5 · ' + waves.length + ' 单已合入　查看调研、实施与验收记录';
   $('#wave-items').innerHTML = ['W3', 'W4', 'W5'].map((wave) => '<div class="dispatch-grid">'

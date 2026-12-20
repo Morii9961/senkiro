@@ -183,6 +183,9 @@ export const roundThreeV1Units = [
 export const roundThreeV2Merges = {
   'P3.5-3D-V2-W0-S1': [['e4f6513', '东京 7 区 PLATEAU 2025 实测源、CORS 直连结论与 CC0 台账']],
   'P3.5-3D-V2-W0-S2': [['0502b01', '双线合流（Wave 6 7/7）、JS Decode Worker 根治与 183.8 kB 入口']],
+  'P3.5-3D-V2-W1-S1': [['14430c7', '东京都心 7 区真 PLATEAU 2025 流式、GSI 5m 地形与四时段城市着色器']],
+  'P3.5-3D-V2-W1-S2': [['4bd906d', 'CC0 PBR 材质库、4 档 ATOS LED 点阵 Shader 与 N8AO/Bloom/物理天空']],
+  'P3.5-3D-V2-W1-S3': [['ffe624d', '自由 3D 相机、清 10 处尖刺多车运行与站台状态机、足迹夜景光带']],
 };
 
 export const roundTwoMerges = {
