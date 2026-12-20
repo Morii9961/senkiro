@@ -1,0 +1,22 @@
+{
+  "file": "osaka-metro-sennichimae-line-symbol.svg",
+  "kind": "commons",
+  "operator": "Osaka Metro",
+  "senkiroLineIds": [
+    "sk:line:kansai:osaka-metro-sennichimae"
+  ],
+  "commonsTitle": "File:Osaka Metro Sennichimae line symbol.svg",
+  "commonsPage": "https://commons.wikimedia.org/wiki/File:Osaka_Metro_Sennichimae_line_symbol.svg",
+  "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Osaka_Metro_Sennichimae_line_symbol.svg",
+  "author": "TilmannR",
+  "license": "Public domain",
+  "licenseUrl": null,
+  "attributionRequired": false,
+  "commonsRestrictions": null,
+  "downloadedAt": "2026-12-13T03:36Z",
+  "bytes": 315,
+  "sha256": "b485167713aafa0a8c46ac3afc858f4d1e81c25bc5b40a3532134aa2b93674d0",
+  "sha1VerifiedAgainstCommons": "7210c2d2ab059bfd10b9b8750c291840fa9fda90",
+  "modified": false,
+  "note": "Wikimedia Commons 上忠实重画官方样式的线路记号，原样入库、未改动。外观已与官方现场标识核对。"
+}

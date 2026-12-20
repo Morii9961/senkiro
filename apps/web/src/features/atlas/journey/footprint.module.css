@@ -1,19 +1,15 @@
-/* Full-screen footprint (P3.5-W4-S5). The page beneath stays mounted; while the footprint
-   is open the viewport belongs to it (W5 replaces this with W4-S1's full/half mode). */
-:global(html:has([data-footprint-fullscreen])) {
-  overflow: hidden;
-}
-
-/* Its own section links replace the page tabs it covers (one set of links on screen). */
-:global(html:has([data-footprint-fullscreen]) [data-journey-tab]) {
-  display: none;
-}
-
+/* The footprint (P3.5-W4-S5) inside the shell's pane (P3.5-W5-S3). The shell sets its
+   height (`--sk-footprint-height`: a page-high map in the full pane, a shorter one in the
+   column); the width is the pane's. The Journey tabs and the pane switch stay above it, so
+   it carries no section links of its own. Its layout follows its own width (container
+   `footprint`), not the viewport: the wide column on a desktop is narrow too. */
 .screen {
-  position: fixed;
-  inset: 0;
-  z-index: var(--sk-z-drawer);
+  container: footprint / inline-size;
+  position: relative;
+  width: 100%;
+  height: var(--sk-footprint-height, 36rem);
   overflow: hidden;
+  border: var(--sk-hairline) solid var(--sk-color-hairline);
   background: var(--sk-color-canvas);
   color: var(--sk-color-text);
   font-family: var(--sk-font-sans);
@@ -69,35 +65,8 @@
   letter-spacing: 0.02em;
 }
 
-.sections {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--sk-space-1);
-  margin-right: auto;
-}
-
-.section {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2rem;
-  padding: 0 var(--sk-space-3);
-  border-radius: var(--sk-radius-sm);
-  color: var(--sk-color-text-muted);
-  font-size: var(--sk-text-sm);
-  text-decoration: none;
-}
-
-.section:hover {
-  background: var(--sk-color-surface-sunken);
-  color: var(--sk-color-text);
-}
-
-.section[aria-current="page"] {
-  background: var(--sk-color-text);
-  color: var(--sk-color-text-inverse);
-}
-
 .record {
+  margin-left: auto;
   min-height: 2rem;
   padding: 0 var(--sk-space-3);
   border: var(--sk-hairline) solid var(--sk-color-seal);
@@ -117,7 +86,7 @@
   bottom: var(--sk-space-3);
   display: flex;
   flex-direction: column;
-  width: min(24rem, calc(100vw - 2 * var(--sk-space-3)));
+  width: min(24rem, calc(100% - 2 * var(--sk-space-3)));
   border: var(--sk-hairline) solid var(--sk-color-hairline);
   border-radius: var(--sk-radius-md);
   background: var(--sk-color-surface);
@@ -201,10 +170,17 @@
 
 .field {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--sk-space-1);
+  min-width: 0;
 }
 
 .select {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
   min-height: var(--sk-control-height, 2.25rem);
   padding: 0 var(--sk-space-2);
   border: var(--sk-hairline) solid var(--sk-color-hairline-strong);
@@ -213,6 +189,7 @@
   color: var(--sk-color-text);
   font: inherit;
   font-size: var(--sk-text-sm);
+  text-overflow: ellipsis;
 }
 
 .focus {
@@ -365,12 +342,85 @@
   border-radius: 2px;
 }
 
+.prefChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sk-space-1);
+  margin: var(--sk-space-1) 0 var(--sk-space-3) var(--sk-space-4);
+}
+
+.prefChip {
+  padding: 2px var(--sk-space-2);
+  border: var(--sk-hairline) dashed var(--sk-color-hairline-strong);
+  border-radius: var(--sk-radius-sm);
+  background: var(--sk-color-surface-sunken);
+  color: var(--sk-color-text-muted);
+  font: inherit;
+  font-size: var(--sk-text-xs);
+  cursor: pointer;
+}
+
+.prefChip[aria-pressed="true"] {
+  border-style: solid;
+  border-color: var(--sk-color-text);
+  color: var(--sk-color-text);
+}
+
+.sources {
+  min-width: 0;
+}
+
+.sourceList {
+  display: grid;
+  gap: var(--sk-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--sk-color-text-muted);
+  font-size: var(--sk-text-2xs);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.evidenceNote {
+  margin: 0;
+  padding: 0 var(--sk-space-4) var(--sk-space-3);
+  color: var(--sk-color-text-subtle);
+  font-size: var(--sk-text-2xs);
+  line-height: 1.5;
+}
+
+.areaCard {
+  display: grid;
+  justify-items: start;
+  gap: var(--sk-space-2);
+  padding: var(--sk-space-4);
+}
+
+.areaCard .note {
+  margin: 0;
+}
+
+.areaTitle {
+  margin: 0;
+  font-family: var(--sk-font-serif);
+  font-size: var(--sk-text-lg);
+}
+
+.areaStatus {
+  margin: 0;
+  padding: 2px var(--sk-space-2);
+  border: var(--sk-hairline) dashed var(--sk-color-hairline-strong);
+  color: var(--sk-color-text-muted);
+  font-size: var(--sk-text-sm);
+}
+
 /* ---- Evidence overlay ---- */
 .evidence {
   position: absolute;
   top: calc(var(--sk-space-3) + 4.25rem);
   right: var(--sk-space-3);
-  width: min(22rem, calc(100vw - 2 * var(--sk-space-3)));
+  width: min(22rem, calc(100% - 2 * var(--sk-space-3)));
   max-height: calc(100% - 6rem);
   overflow-y: auto;
   border: var(--sk-hairline) solid var(--sk-color-hairline);
@@ -434,7 +484,6 @@
   left: var(--sk-space-3);
 }
 
-.section:focus-visible,
 .record:focus-visible,
 .chip:focus-visible,
 .scopeRow:focus-visible,
@@ -446,8 +495,8 @@
   outline-offset: 2px;
 }
 
-/* ---- Phone: the panel becomes a bottom sheet ---- */
-@media (max-width: 767px) {
+/* ---- Narrow (the column, a phone): the panel becomes a sheet at the foot of the map ---- */
+@container footprint (width < 48rem) {
   .bar {
     top: var(--sk-space-2);
     left: var(--sk-space-2);
@@ -459,20 +508,7 @@
     font-size: var(--sk-text-md);
   }
 
-  .sections {
-    order: 3;
-    width: 100%;
-    margin-right: 0;
-  }
-
-  .section {
-    min-height: 1.75rem;
-    padding: 0 var(--sk-space-2);
-    font-size: var(--sk-text-xs);
-  }
-
   .record {
-    margin-left: auto;
     font-size: var(--sk-text-xs);
   }
 
@@ -482,7 +518,7 @@
     right: var(--sk-space-2);
     bottom: var(--sk-space-2);
     width: auto;
-    max-height: 46dvh;
+    max-height: 46%;
   }
 
   .evidence {
@@ -491,7 +527,7 @@
     right: var(--sk-space-2);
     bottom: var(--sk-space-2);
     width: auto;
-    max-height: 60dvh;
+    max-height: 60%;
     z-index: 2;
   }
 
@@ -499,9 +535,9 @@
     display: none;
   }
 
-  /* Zoom and sources move under the top bar, clear of the bottom sheet. */
+  /* Zoom and sources move under the top bar (including wrapped English labels), clear of the bottom sheet. */
   .mapFrame :global(.maplibregl-ctrl-bottom-right) {
-    top: 7.5rem;
+    top: 6rem;
     bottom: auto;
   }
 }

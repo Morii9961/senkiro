@@ -4,7 +4,7 @@
   "coordinator": "P3.5-3D-Coord (Gemini 4 Neon)",
   "integration_branch": "integration/phase-3.5-3d",
   "integration_worktree": "E:/SENKIRO/worktrees/integration-phase-3.5-3d",
-  "updated_at": "2026-12-17T15:52:00+08:00",
+  "updated_at": "2026-12-20T19:24:00+08:00",
   "hero_dioramas": [
     "shinjuku_oguard_track14",
     "shibuya_scramble_station"
@@ -15,85 +15,135 @@
       "id": "P3.5-3D-V2-W0-S1",
       "wave": "V2-W0",
       "title": "东京都心 7 区 PLATEAU 2025 实测源、新宿/涩谷锚点与 CC0 PBR/HDRI 台账",
-      "executor": "Claude Haiku 5.5",
-      "trailer": "Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>",
+      "executor": "Claude Sonnet 5.5",
+      "trailer": "Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>",
       "branch": "feat/p35-3dv2-sources",
       "worktree": "E:/Workteree/SENKIRO/p35-3dv2-sources",
       "brief": "docs/dispatch/phase-3.5/3d-v2/v2-w0-s1-tokyo-sources.md",
       "report": "docs/dispatch/reports/p35-3dv2-sources.md",
-      "status": "released"
+      "head": "d07b7469994d9dd260d22bedf8ea0764ae125e4b",
+      "merge_commit": "e4f651383472d9fa1efeecac5a412faa5538467b",
+      "status": "merged"
     },
     {
       "id": "P3.5-3D-V2-W0-S2",
       "wave": "V2-W0",
-      "title": "汇合封板功能线 integration/phase-3.5 + 修复 decode.worker.ts 生产 MIME + 字体重建",
+      "title": "汇合封板功能线 integration/phase-3.5（Wave 6 7/7）+ 修复 decode.worker.ts 生产 MIME + 字体重建",
       "executor": "Claude Opus 5.5",
+      "trailer": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
       "branch": "feat/p35-3dv2-sync",
       "worktree": "E:/Workteree/SENKIRO/p35-3dv2-sync",
-      "status": "waiting_r2_freeze"
+      "brief": "docs/dispatch/phase-3.5/3d-v2/v2-w0-s2-sync.md",
+      "report": "docs/dispatch/reports/p35-3dv2-sync.md",
+      "head": "b5f8b53d67dc28090d1139af7e7a2d0b5af3c673",
+      "merge_commit": "0502b01e78f2b4702d86b04330d3d3ad4f2cf203",
+      "status": "merged"
     },
     {
       "id": "P3.5-3D-V2-W1-S1",
       "wave": "V2-W1",
       "title": "3d-tiles-renderer 东京都心 7 区真实 PLATEAU 流式 + GSI 5m 地形 + 四时段城市着色器",
       "executor": "Gemini 4 Neon",
+      "trailer": "Co-authored-by: gemini-code-assist[bot] <176961590+gemini-code-assist[bot]@users.noreply.github.com>",
       "branch": "feat/p35-3dv2-plateau-city",
       "worktree": "E:/Workteree/SENKIRO/p35-3dv2-plateau-city",
-      "status": "planned"
+      "brief": "docs/dispatch/phase-3.5/3d-v2/v2-w1-s1-plateau-city.md",
+      "report": "docs/dispatch/reports/p35-3dv2-plateau-city.md",
+      "head": "9069d2b3e50ffe56b4e346fc3a4a2db17ddf853e",
+      "merge_commit": "14430c71dc25e4ebc0b7ea594056aac6633774ba",
+      "status": "merged"
     },
     {
       "id": "P3.5-3D-V2-W1-S2",
       "wave": "V2-W1",
-      "title": "toktx CC0 KTX2 写实材质库 + postprocessing / N8AO / HDR Bloom / 物理天空与 HDRI",
+      "title": "CC0 PBR 写实材质库 + 多规格 ATOS LED 点阵 Shader + N8AO / HDR Bloom / 物理天空与 HDRI",
       "executor": "Gemini 4 Neon",
+      "trailer": "Co-authored-by: gemini-code-assist[bot] <176961590+gemini-code-assist[bot]@users.noreply.github.com>",
       "branch": "feat/p35-3dv2-pbr-postfx",
       "worktree": "E:/Workteree/SENKIRO/p35-3dv2-pbr-postfx",
-      "status": "planned"
+      "brief": "docs/dispatch/phase-3.5/3d-v2/v2-w1-s2-pbr-postfx.md",
+      "report": "docs/dispatch/reports/p35-3dv2-pbr-postfx.md",
+      "head": "d2b9aa174061cd17af7dd6fae3b51bd1b0c25058",
+      "merge_commit": "4bd906d46f90ff15633dec78bb22a2ee53078520",
+      "status": "merged"
     },
     {
       "id": "P3.5-3D-V2-W1-S3",
       "wave": "V2-W1",
-      "title": "自由 3D 轨道/环顾相机 + 山手线/中央线多车运行 + SQLite 足迹夜景发光内核",
+      "title": "自由 3D 轨道/环顾相机 + 清理尖刺多车运行与站台状态机 + SQLite 足迹夜景发光内核",
       "executor": "Claude Opus 5.5",
+      "trailer": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
       "branch": "feat/p35-3dv2-camera-sim",
       "worktree": "E:/Workteree/SENKIRO/p35-3dv2-camera-sim",
-      "status": "planned"
+      "brief": "docs/dispatch/phase-3.5/3d-v2/v2-w1-s3-camera-sim.md",
+      "report": "docs/dispatch/reports/p35-3dv2-camera-sim.md",
+      "head": "279224194c53cf19bbde7a0b41725ddb1640c0d5",
+      "merge_commit": "ffe624de9eb9ff5825309a3360d9230f85909720",
+      "status": "merged"
     },
     {
       "id": "P3.5-3D-V2-W2-S1",
       "wave": "V2-W2",
-      "title": "Blender 5.3.1 英雄景箱①：新宿大ガード + 青梅街道/回忆横丁 + 14 番线深度细化",
+      "title": "Blender 5.3.1 英雄景箱①（R2 收口）：新宿大ガード + 青梅街道/回忆横丁 + 14 番线深度细化",
       "executor": "Codex GPT-6.3 Astra",
+      "trailer": "Co-authored-by: Codex <267193182+codex@users.noreply.github.com>",
       "branch": "feat/p35-3dv2-hero-shinjuku",
       "worktree": "E:/Workteree/SENKIRO/p35-3dv2-hero-shinjuku",
-      "status": "planned"
+      "brief": "docs/dispatch/phase-3.5/3d-v2/v2-w2-s1-hero-shinjuku.md",
+      "report": "docs/dispatch/reports/p35-3dv2-hero-shinjuku.md",
+      "status": "released"
     },
     {
       "id": "P3.5-3D-V2-W2-S2",
       "wave": "V2-W2",
-      "title": "Blender 5.3.1 英雄景箱②：涩谷站 + 涩谷十字路口 + 山手/银座线高架写实景箱",
+      "title": "Blender 5.3.1 英雄景箱②（R2 写实精修）：涩谷站 + 涩谷十字路口 + 山手/银座线高架写实景箱",
       "executor": "Codex GPT-6.3 Astra",
+      "trailer": "Co-authored-by: Codex <267193182+codex@users.noreply.github.com>",
       "branch": "feat/p35-3dv2-hero-shibuya",
       "worktree": "E:/Workteree/SENKIRO/p35-3dv2-hero-shibuya",
-      "status": "planned"
+      "brief": "docs/dispatch/phase-3.5/3d-v2/v2-w2-s2-hero-shibuya.md",
+      "report": "docs/dispatch/reports/p35-3dv2-hero-shibuya.md",
+      "status": "released"
     },
     {
       "id": "P3.5-3D-V2-W2-S3",
       "wave": "V2-W2",
-      "title": "Blender 5.3.1 铁路构件/东京街景道具 + E235 精修与 E233/N700S 沙盘编组",
+      "title": "Blender 5.3.1 铁路构件/棚下管线/4 档 ATOS 载体 + E235 客舱 V2 与 E233/N700S 沙盘编组",
       "executor": "Gemini 4 Neon",
+      "trailer": "Co-authored-by: gemini-code-assist[bot] <176961590+gemini-code-assist[bot]@users.noreply.github.com>",
       "branch": "feat/p35-3dv2-blender-rail-fleet",
       "worktree": "E:/Workteree/SENKIRO/p35-3dv2-blender-rail-fleet",
-      "status": "planned"
+      "brief": "docs/dispatch/phase-3.5/3d-v2/v2-w2-s3-blender-rail-fleet.md",
+      "report": "docs/dispatch/reports/p35-3dv2-blender-rail-fleet.md",
+      "head": "594671708488eff2efbfbb3c44590c2e95a347be",
+      "merge_commit": "9a9d308db851bc63da32725bafd5cc3b2c41f14c",
+      "status": "merged"
     },
     {
       "id": "P3.5-3D-V2-W3-S1",
       "wave": "V2-W3",
-      "title": "Exhibition Timetable 双模式 3D 控制舱、连续日照滑块、8 枢纽飞跃与 <200 KiB 守卫",
-      "executor": "Claude Opus 5.5",
+      "title": "V2 东京 3D 场景总装 + Exhibition Timetable 双模式 3D 控制舱、连续日照滑块、8 枢纽飞跃与 <200 KiB 守卫",
+      "executor": "Gemini 4 Neon",
+      "trailer": "Co-authored-by: gemini-code-assist[bot] <176961590+gemini-code-assist[bot]@users.noreply.github.com>",
       "branch": "feat/p35-3dv2-ui-cockpit",
       "worktree": "E:/Workteree/SENKIRO/p35-3dv2-ui-cockpit",
-      "status": "planned"
+      "brief": "docs/dispatch/phase-3.5/3d-v2/v2-w3-s1-ui-cockpit.md",
+      "report": "docs/dispatch/reports/p35-3dv2-ui-cockpit.md",
+      "head": "efba10d92b1232c12aeecdb8d782b0f7738d97d2",
+      "merge_commit": "8191b62819f8910ce4ed5f3c98500de6204fb3b7",
+      "status": "merged"
+    },
+    {
+      "id": "P3.5-3D-V2-W3-S2",
+      "wave": "V2-W3",
+      "title": "Wave 2 共享动态微件、多车系 GLB 编组与双英雄景箱运行时总装接线与 <200 KiB 守卫",
+      "executor": "Claude Opus 5.5",
+      "trailer": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "branch": "feat/p35-3dv2-hero-wiring",
+      "worktree": "E:/Workteree/SENKIRO/p35-3dv2-hero-wiring",
+      "brief": "docs/dispatch/phase-3.5/3d-v2/v2-w3-s2-hero-wiring.md",
+      "report": "docs/dispatch/reports/p35-3dv2-hero-wiring.md",
+      "status": "released"
     },
     {
       "id": "P3.5-3D-V2-W4",

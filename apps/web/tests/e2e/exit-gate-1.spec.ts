@@ -9,9 +9,12 @@
  * `__SENKIRO_ATLAS_DEBUG__` flag before load, so geography is projected to pixels at run
  * time instead of hard-coding coordinates.
  */
-import { expect, type Locator, type Page, type TestInfo, test } from '@playwright/test';
+import { expect, type Locator, type Page, type TestInfo } from '@playwright/test';
 import type { Map as MaplibreMap } from 'maplibre-gl';
 import { collectPageErrors } from './console-errors.ts';
+import { testForSpecFile } from './windows-spec-isolation.ts';
+
+const test = testForSpecFile(import.meta.url);
 
 interface Collected {
   errors: string[];
@@ -434,6 +437,17 @@ test.describe('map click picking writes the URL', () => {
 
 // ── 5 · Three hubs: 3D canvas, 2D plan, step-free routing ────────────────────────────
 
+async function finishAtlasStartupBeforeNavigation(page: Page): Promise<void> {
+  // WebKit can refuse a blob worker started by the old Atlas document after navigation begins.
+  const status = mapStatus(page);
+  await expect(status).toHaveAttribute('data-map-status', /^(ready|no-webgl)$/, {
+    timeout: 45_000,
+  });
+  if ((await status.getAttribute('data-map-status')) === 'ready') {
+    await idle(page);
+  }
+}
+
 async function findStepFreeRoute(explorer: Locator): Promise<void> {
   const [from, to] = [explorer.locator('select').nth(0), explorer.locator('select').nth(1)];
   const values = await from
@@ -473,6 +487,9 @@ test.describe('in-station hubs', () => {
         members,
       );
 
+      if (testInfo.project.name === 'webkit') {
+        await finishAtlasStartupBeforeNavigation(page);
+      }
       await page.goto(`/?hub=${hub}&lang=en`);
       await expect(page.getByRole('dialog', { name })).toBeVisible();
       const explorer = await openExplorer(page);
@@ -497,6 +514,9 @@ test.describe('in-station hubs', () => {
       await findStepFreeRoute(explorer);
       await page.screenshot({ path: testInfo.outputPath(`eg1-${hub}-2d-route.png`) });
 
+      if (testInfo.project.name === 'webkit') {
+        await finishAtlasStartupBeforeNavigation(page);
+      }
       await page.reload();
       const restored = await openExplorer(page);
       await expect(restored.getByRole('checkbox', { name: 'Step-free' })).toBeChecked();

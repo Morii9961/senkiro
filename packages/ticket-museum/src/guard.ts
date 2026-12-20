@@ -14,9 +14,10 @@ export type TicketRenderTheme = 'light' | 'dark';
 export interface TicketRenderOptions {
   readonly locale: Locale;
   readonly theme?: TicketRenderTheme;
+  readonly confirmedConnection?: boolean;
 }
 
-const ALLOWED_RENDER_OPTION_KEYS = new Set<string>(['locale', 'theme']);
+const ALLOWED_RENDER_OPTION_KEYS = new Set<string>(['locale', 'theme', 'confirmedConnection']);
 
 const FORBIDDEN_KEY_PATTERN =
   /qr|aztec|code_?128|pdf_?417|bar_?code|data_?matrix|magnetic|mag_?stripe|nfc|rfid|symbology|hide_?watermark|omit_?watermark|watermark_?opacity|watermark_?override|crop_?watermark|disable_?watermark|custom_?svg|raw_?svg|image_?payload|image_?url|data_?uri|external_?image|stamp_?svg|logo_?url|custom_?html/i;
@@ -132,6 +133,7 @@ export function validateCommemorativeTicketStrict(input: unknown): Commemorative
 export function validateRenderOptions(options: unknown): {
   readonly locale: Locale;
   readonly theme: TicketRenderTheme;
+  readonly confirmedConnection?: true;
 } {
   if (!isRecord(options)) {
     throw new ContractViolationError('INVALID_COMMEMORATIVE_TICKET', [
@@ -154,12 +156,19 @@ export function validateRenderOptions(options: unknown): {
   if (theme !== 'light' && theme !== 'dark') {
     issues.push(`invalid theme ${JSON.stringify(options.theme)}`);
   }
+  if (
+    options.confirmedConnection !== undefined &&
+    typeof options.confirmedConnection !== 'boolean'
+  ) {
+    issues.push('invalid confirmed connection option');
+  }
   if (issues.length > 0) {
     throw new ContractViolationError('INVALID_COMMEMORATIVE_TICKET', issues);
   }
   return {
     locale: options.locale as Locale,
     theme: theme as TicketRenderTheme,
+    ...(options.confirmedConnection === true ? { confirmedConnection: true as const } : {}),
   };
 }
 

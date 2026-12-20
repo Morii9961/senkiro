@@ -1,11 +1,14 @@
 /**
- * Full-screen footprint (P3.5-W4-S5, Morii round-2 item 6): one large map of Japan that
- * lights ridden segments by line only, jumps to the country, a region or a prefecture, and
- * lists completion layered country → region → prefecture. The evidence inspector floats
- * over the map. Areas without station data show no figures.
+ * The footprint (P3.5-W4-S5, Morii round-2 item 6): one large map of Japan that lights
+ * ridden segments by line only, jumps to the country, a region or a prefecture, and lists
+ * completion layered country → region → prefecture. The evidence inspector floats over the
+ * map. Areas without station data show no figures.
  *
- * The page opens full screen; the half/full mode switch arrives from W4-S1 and is wired in
- * W5. Company and municipality lighting stay in `AtlasJourneyPanel` (not shown here).
+ * The shell's pane decides its size (P3.5-W5-S3): full, the default, is a page with the map
+ * across it; half is the wide column beside the resident map. The Journey tabs and the pane
+ * switch stay above it. Where the footprint is narrow (the column, a phone) the panel and the
+ * evidence become sheets at the foot of the map. Company and municipality lighting stay in
+ * `AtlasJourneyPanel` (not shown here).
  */
 import {
   type AppTheme,
@@ -19,13 +22,17 @@ import {
   type TrackSegment,
 } from '@senkiro/contracts';
 import {
+  getJapanPrefecture,
+  getKantoStationPrefecture,
+  JAPAN_NATIONAL_SOURCES,
+  JAPAN_REGIONS,
+} from '@senkiro/data-japan';
+import {
   kansaiStationMunicipalityCodes,
   unresolvedKansaiStationMunicipalities,
 } from '@senkiro/data-kansai/municipalities';
 import { formatTemplate } from '@senkiro/ui-kit';
-import { Link } from '@tanstack/react-router';
 import { lazy, Suspense, useEffect, useId, useMemo, useState } from 'react';
-import { type JourneyView, parseWebSearch } from '../../../app/search.ts';
 import { JOURNEY_WEB } from '../../../i18n/journey-web.ts';
 import { AtlasJourneyEvidenceCard } from './AtlasJourneyEvidenceCard.tsx';
 import { computeAtlasLightingState } from './atlas-journey-layers.ts';
@@ -34,6 +41,7 @@ import type { FootprintCameraTarget } from './FootprintMapView.tsx';
 import styles from './footprint.module.css';
 import { FOOTPRINT_MESSAGES } from './footprint-messages.ts';
 import {
+  CATALOG_SCOPE,
   childScopes,
   computeFootprintCompletion,
   type FootprintRegionCatalog,
@@ -54,16 +62,6 @@ const kansaiPrefecture = makeStationPrefectureResolver(
   unresolvedKansaiStationMunicipalities,
 );
 
-const SECTIONS: readonly {
-  view: JourneyView | undefined;
-  key: 'journey' | 'footprint' | 'museum' | 'vehicles';
-}[] = [
-  { view: undefined, key: 'journey' },
-  { view: 'footprint', key: 'footprint' },
-  { view: 'museum', key: 'museum' },
-  { view: 'vehicles', key: 'vehicles' },
-];
-
 export interface FootprintAtlasProps {
   /** The Journey catalog (Kansai): the only region rides can be recorded in. */
   readonly trackGraph: TrackGraph;
@@ -82,19 +80,64 @@ async function loadKantoPreview(): Promise<TrackGraph> {
   return kantoPreviewAtlasBundle.trackGraph;
 }
 
-function useNarrow(): boolean {
-  const query = '(max-width: 767px)';
-  const [narrow, setNarrow] = useState(() => window.matchMedia?.(query).matches ?? false);
+/** Below 48rem the footprint lays out narrow, as the container query in its stylesheet. */
+const NARROW_WIDTH = 768;
+
+interface FootprintSize {
+  /** False until the box has been measured once; the map waits for it (its first frame). */
+  readonly measured: boolean;
+  readonly narrow: boolean;
+  readonly height: number;
+}
+
+/**
+ * The footprint's own box, not the viewport: the shell's pane sizes it (P3.5-W5-S3), so the
+ * wide column beside the map is narrow even on a desktop. State changes only when the box
+ * crosses the breakpoint or changes height, and the update renders later, outside the
+ * observer's callback.
+ */
+function useFootprintSize(element: HTMLElement | null): FootprintSize {
+  const [size, setSize] = useState<FootprintSize>(() => ({
+    measured: false,
+    narrow: window.matchMedia?.('(max-width: 767px)').matches ?? false,
+    height: window.innerHeight,
+  }));
   useEffect(() => {
-    const list = window.matchMedia?.(query);
-    if (list === undefined) {
+    if (element === null) {
       return undefined;
     }
-    const onChange = () => setNarrow(list.matches);
-    list.addEventListener('change', onChange);
-    return () => list.removeEventListener('change', onChange);
-  }, []);
-  return narrow;
+    const measure = (width: number, height: number) => {
+      // A box between panes (detached for a moment) has no size; keep the last one.
+      if (width === 0 || height === 0) {
+        return;
+      }
+      const next = { measured: true, narrow: width < NARROW_WIDTH, height: Math.round(height) };
+      setSize((previous) =>
+        previous.measured && previous.narrow === next.narrow && previous.height === next.height
+          ? previous
+          : next,
+      );
+    };
+    const box = element.getBoundingClientRect();
+    if (box.width === 0 && box.height === 0) {
+      // No layout to read (a test DOM): keep the viewport's guess and let the map start.
+      setSize((previous) => (previous.measured ? previous : { ...previous, measured: true }));
+    } else {
+      measure(box.width, box.height);
+    }
+    if (typeof ResizeObserver === 'undefined') {
+      return undefined;
+    }
+    const observer = new ResizeObserver((entries) => {
+      const entry = entries[entries.length - 1];
+      if (entry !== undefined) {
+        measure(entry.contentRect.width, entry.contentRect.height);
+      }
+    });
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [element]);
+  return size;
 }
 
 function segmentBounds(segment: TrackSegment): [[number, number], [number, number]] {
@@ -121,13 +164,15 @@ export function FootprintAtlas({
   const legacy = ATLAS_JOURNEY_MESSAGES[lang];
   const nav = JOURNEY_WEB[lang];
   const titleId = useId();
-  const narrow = useNarrow();
+  const [screenElement, setScreenElement] = useState<HTMLElement | null>(null);
+  const { measured, narrow, height: screenHeight } = useFootprintSize(screenElement);
   const [kanto, setKanto] = useState<TrackGraph | null>(null);
   const [kantoFailed, setKantoFailed] = useState(false);
   const [mapStatus, setMapStatus] = useState<'loading' | 'ready' | 'error'>('loading');
   const [panelOpen, setPanelOpen] = useState(true);
   const [lineId, setLineId] = useState<SkId<'line'> | null>(initialLineId);
   const [segmentId, setSegmentId] = useState<SkId<'segment'> | null>(null);
+  const [areaCode, setAreaCode] = useState<string | null>(null);
   const [scopeId, setScopeId] = useState<FootprintScopeId>('japan');
   const [camera, setCamera] = useState<FootprintCameraTarget>(() => ({
     key: 0,
@@ -163,12 +208,29 @@ export function FootprintAtlas({
     return list;
   }, [trackGraph, kanto]);
 
+  // Regions whose station catalogue is loaded: the only ones with figures (decision D4).
+  const collectedRegions = useMemo(
+    () => new Set<FootprintScopeId>(graphs.map(({ region }) => CATALOG_SCOPE[region])),
+    [graphs],
+  );
+  const collectedPrefectureCodes = useMemo(
+    () =>
+      JAPAN_REGIONS.filter((region) => collectedRegions.has(region.id)).flatMap(
+        (region) => region.prefectureCodes,
+      ),
+    [collectedRegions],
+  );
+
   const completion = useMemo(() => {
     const catalogs: FootprintRegionCatalog[] = [
       { region: 'kansai', graph: trackGraph, stationPrefecture: kansaiPrefecture },
     ];
     if (kanto !== null) {
-      catalogs.push({ region: 'kanto', graph: kanto });
+      catalogs.push({
+        region: 'kanto',
+        graph: kanto,
+        stationPrefecture: getKantoStationPrefecture,
+      });
     }
     return computeFootprintCompletion(catalogs, litSegmentIds, catalogDate);
   }, [trackGraph, kanto, litSegmentIds, catalogDate]);
@@ -255,13 +317,15 @@ export function FootprintAtlas({
     }
   };
 
+  // Keep the frame clear of the top bar and the panel. Narrow, the panel is a sheet over at
+  // most 46% of the map's foot. The national tiles start at zoom 3, where all of Japan is
+  // about 311 px high, so in a short box (the column, a phone) the frame keeps at least
+  // 320 px and the open sheet covers part of the south rather than the map losing it.
+  const narrowBottom = panelOpen
+    ? Math.max(56, Math.min(Math.round(screenHeight * 0.46) + 16, screenHeight - 72 - 320))
+    : 56;
   const padding = narrow
-    ? {
-        top: 128,
-        right: 24,
-        bottom: panelOpen ? Math.round(window.innerHeight * 0.48) : 72,
-        left: 24,
-      }
+    ? { top: 72, right: 24, bottom: narrowBottom, left: 24 }
     : { top: 96, right: 48, bottom: 48, left: panelOpen ? 416 : 48 };
 
   const figures = (coverage: JourneyCoverage | null) =>
@@ -310,13 +374,21 @@ export function FootprintAtlas({
     );
   };
 
-  const regionNotes = (region: FootprintRegionId) => {
-    const entry = completion.byScope.get(region);
-    if (region === 'kanto') {
-      return <p className={styles.note}>{m.kantoNote}</p>;
+  const regionNotes = (region: FootprintScope) => {
+    if (region.id === 'kanto' && kanto === null) {
+      return (
+        <p className={styles.note} role="status">
+          {kantoFailed ? m.mapError : m.loadingKanto}
+        </p>
+      );
     }
+    if (!collectedRegions.has(region.id)) {
+      return <p className={styles.note}>{m.regionNotCollected}</p>;
+    }
+    const entry = completion.byScope.get(region.id);
     return (
       <p className={styles.note}>
+        {region.id === 'kanto' ? `${m.kantoNote} ` : ''}
         {m.crossNote}
         {entry !== undefined && entry.unassignedSegments > 0
           ? ` ${formatTemplate(m.unassignedNote, { n: String(entry.unassignedSegments) })}`
@@ -325,31 +397,55 @@ export function FootprintAtlas({
     );
   };
 
+  const areaPrefecture = areaCode === null ? undefined : getJapanPrefecture(areaCode);
+  const areaScope =
+    areaPrefecture === undefined ? undefined : getFootprintScope(`pref-${areaPrefecture.code}`);
+  const areaRegion =
+    areaPrefecture === undefined
+      ? undefined
+      : JAPAN_REGIONS.find((item) => item.id === areaPrefecture.region);
+  const areaCoverage =
+    areaScope === undefined ? null : (completion.byScope.get(areaScope.id)?.coverage ?? null);
+
   const selectedEvidence = segmentId !== null && lighting.segmentEvidence.has(segmentId);
 
   return (
     <section
+      ref={setScreenElement}
       className={styles.screen}
-      data-footprint-fullscreen=""
+      data-footprint-screen=""
+      data-footprint-layout={narrow ? 'narrow' : 'wide'}
       data-theme={theme}
       data-panel={panelOpen ? 'open' : 'closed'}
       aria-labelledby={titleId}
     >
       <div className={styles.mapFrame} data-atlas-journey-map="" data-map-status={mapStatus}>
         <Suspense fallback={<p className={styles.mapNotice}>{m.loadingMap}</p>}>
-          <FootprintMapView
-            graphs={graphs}
-            litSegmentIds={litSegmentIds}
-            selectedLineId={lineId}
-            selectedSegmentId={segmentId}
-            theme={theme}
-            lang={lang}
-            camera={camera}
-            padding={padding}
-            label={m.mapLabel}
-            onSelectSegment={(id) => selectSegment(id)}
-            onStatus={setMapStatus}
-          />
+          {/* The map frames its first view with the padding of the measured layout. */}
+          {measured ? (
+            <FootprintMapView
+              graphs={graphs}
+              litSegmentIds={litSegmentIds}
+              selectedLineId={lineId}
+              selectedSegmentId={segmentId}
+              theme={theme}
+              lang={lang}
+              camera={camera}
+              padding={padding}
+              label={m.mapLabel}
+              collectedPrefectureCodes={collectedPrefectureCodes}
+              onSelectSegment={(id) => {
+                selectSegment(id);
+                if (id !== null) {
+                  setAreaCode(null);
+                }
+              }}
+              onSelectArea={setAreaCode}
+              onStatus={setMapStatus}
+            />
+          ) : (
+            <p className={styles.mapNotice}>{m.loadingMap}</p>
+          )}
         </Suspense>
         {mapStatus === 'error' ? (
           <p className={styles.mapNotice} role="alert">
@@ -362,20 +458,6 @@ export function FootprintAtlas({
         <h2 id={titleId} className={styles.title}>
           {m.title}
         </h2>
-        <nav aria-label={nav.sectionsLabel} className={styles.sections}>
-          {SECTIONS.map((section) => (
-            <Link
-              key={section.key}
-              to="/"
-              search={(prev) => parseWebSearch({ ...prev, view: section.view, vehicle: undefined })}
-              className={styles.section}
-              data-footprint-section={section.view ?? 'log'}
-              aria-current={section.view === 'footprint' ? 'page' : undefined}
-            >
-              {nav[section.key]}
-            </Link>
-          ))}
-        </nav>
         {onRecord === undefined ? null : (
           <button
             type="button"
@@ -400,7 +482,7 @@ export function FootprintAtlas({
         <div className={styles.panelBody} hidden={!panelOpen}>
           <fieldset className={styles.jumps}>
             <legend className={styles.label}>{m.jumpLabel}</legend>
-            {(['japan', 'kansai', 'kanto'] as const).map((id) => (
+            {(['japan', ...JAPAN_REGIONS.map((region) => region.id)] as const).map((id) => (
               <button
                 key={id}
                 type="button"
@@ -428,7 +510,9 @@ export function FootprintAtlas({
               {graphs.map(({ region, graph }) => (
                 <optgroup
                   key={region}
-                  label={resolveLocalizedName(getFootprintScope(region).names, lang).text}
+                  label={
+                    resolveLocalizedName(getFootprintScope(CATALOG_SCOPE[region]).names, lang).text
+                  }
                 >
                   {graph.lines.map((line) => (
                     <option key={line.id} value={line.id}>
@@ -471,24 +555,38 @@ export function FootprintAtlas({
                   {childScopes('japan').map((region) => (
                     <li key={region.id}>
                       {scopeRow(region)}
-                      {region.id === 'kanto' && kanto === null ? (
-                        <p className={styles.note} role="status">
-                          {kantoFailed ? m.mapError : m.loadingKanto}
-                        </p>
+                      {regionNotes(region)}
+                      {collectedRegions.has(region.id) ? (
+                        <ul className={styles.prefectures}>
+                          {childScopes(region.id).map((pref) => (
+                            <li key={pref.id}>{scopeRow(pref)}</li>
+                          ))}
+                        </ul>
                       ) : (
-                        regionNotes(region.id as FootprintRegionId)
+                        <div className={styles.prefChips}>
+                          {childScopes(region.id).map((pref) => (
+                            <button
+                              key={pref.id}
+                              type="button"
+                              className={styles.prefChip}
+                              data-footprint-scope={pref.id}
+                              data-scope-level="prefecture"
+                              data-footprint-figures="none"
+                              aria-pressed={scopeId === pref.id}
+                              onClick={() => jumpTo(pref.id)}
+                            >
+                              {resolveLocalizedName(pref.names, lang).text}
+                            </button>
+                          ))}
+                        </div>
                       )}
-                      <ul className={styles.prefectures}>
-                        {childScopes(region.id).map((pref) => (
-                          <li key={pref.id}>{scopeRow(pref)}</li>
-                        ))}
-                      </ul>
                     </li>
                   ))}
                 </ul>
               </li>
             </ul>
             <p className={styles.note}>{m.extentNote}</p>
+            <p className={styles.note}>{m.regionSchemeNote}</p>
           </section>
 
           <section className={styles.litList} data-footprint-lit="">
@@ -518,6 +616,19 @@ export function FootprintAtlas({
               </ul>
             )}
           </section>
+
+          <section className={styles.sources} data-footprint-sources="">
+            <h3 className={styles.heading}>{m.sourcesHeading}</h3>
+            <ul className={styles.sourceList}>
+              {JAPAN_NATIONAL_SOURCES.map((record) => (
+                <li key={record.id}>
+                  {record.attributionText}
+                  <span className={styles.muted}> · {record.license}</span>
+                </li>
+              ))}
+            </ul>
+            <p className={styles.note}>{m.sourcesNote}</p>
+          </section>
         </div>
       </aside>
 
@@ -539,6 +650,43 @@ export function FootprintAtlas({
             selectedSegmentId={segmentId}
             selectedMunicipalityCode={null}
           />
+          <p className={styles.evidenceNote}>{m.evidenceSourcesNote}</p>
+        </div>
+      ) : areaPrefecture !== undefined && areaScope !== undefined ? (
+        <div
+          className={styles.evidence}
+          data-footprint-area={areaPrefecture.code}
+          data-collected={collectedRegions.has(areaPrefecture.region) ? 'true' : 'false'}
+        >
+          <button
+            type="button"
+            className={styles.close}
+            aria-label={m.closeEvidence}
+            onClick={() => setAreaCode(null)}
+          >
+            ×
+          </button>
+          <div className={styles.areaCard}>
+            <p className={styles.label}>
+              {areaRegion === undefined ? '' : resolveLocalizedName(areaRegion.names, lang).text}
+            </p>
+            <h4 className={styles.areaTitle}>
+              {resolveLocalizedName(areaPrefecture.names, lang).text}
+            </h4>
+            {!collectedRegions.has(areaPrefecture.region) ? (
+              <>
+                <p className={styles.areaStatus}>{m.notCollected}</p>
+                <p className={styles.note}>{m.areaNotCollected}</p>
+              </>
+            ) : areaCoverage === null ? (
+              <p className={styles.note}>{m.areaNoPrefectureData}</p>
+            ) : (
+              figures(areaCoverage)
+            )}
+            <button type="button" className={styles.chip} onClick={() => jumpTo(areaScope.id)}>
+              {m.jumpHere}
+            </button>
+          </div>
         </div>
       ) : null}
 

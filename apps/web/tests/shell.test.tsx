@@ -236,6 +236,11 @@ describe('three first-level modules (P3.5-W2)', () => {
         'page',
       );
       expect(searchStr()).toBe(module === 'atlas' ? '' : `?module=${module}`);
+      if (module !== 'atlas') {
+        // Route and Journey open in their half pane (P3.5-W4-S1); their page is the full pane.
+        await user.click(screen.getByRole('button', { name: zh.shell.paneFull }));
+        await screen.findByRole('button', { name: zh.shell.paneHalf });
+      }
       // Full pages never mount the resident map behind them.
       expect(document.querySelector('[data-map-mount]') === null).toBe(module !== 'atlas');
     }

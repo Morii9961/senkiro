@@ -1,0 +1,22 @@
+{
+  "file": "logo-of-tokyo-metro-chiyoda-line.svg",
+  "kind": "commons",
+  "operator": "東京メトロ",
+  "senkiroLineIds": [
+    "sk:line:kanto:tokyo-metro-chiyoda"
+  ],
+  "commonsTitle": "File:Logo of Tokyo Metro Chiyoda Line.svg",
+  "commonsPage": "https://commons.wikimedia.org/wiki/File:Logo_of_Tokyo_Metro_Chiyoda_Line.svg",
+  "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/2/24/Logo_of_Tokyo_Metro_Chiyoda_Line.svg",
+  "author": "Tokyo Metro Co., Ltd.",
+  "license": "Public domain",
+  "licenseUrl": null,
+  "attributionRequired": false,
+  "commonsRestrictions": "trademarked",
+  "downloadedAt": "2026-12-13T03:30Z",
+  "bytes": 1295,
+  "sha256": "7e5968cc91a464bf2b3329d991d5745f1c1474b8024316706ca0ac05005769fb",
+  "sha1VerifiedAgainstCommons": "3aeaaf11905ce2c8305eefac184f96cd536942b3",
+  "modified": false,
+  "note": "Wikimedia Commons 上忠实重画官方样式的线路记号，原样入库、未改动。外观已与官方现场标识核对。"
+}

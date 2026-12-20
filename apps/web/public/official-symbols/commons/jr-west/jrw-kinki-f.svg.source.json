@@ -1,0 +1,22 @@
+{
+  "file": "jrw-kinki-f.svg",
+  "kind": "commons",
+  "operator": "JR西日本",
+  "senkiroLineIds": [
+    "sk:line:kansai:jr-west-east"
+  ],
+  "commonsTitle": "File:JRW kinki-F.svg",
+  "commonsPage": "https://commons.wikimedia.org/wiki/File:JRW_kinki-F.svg",
+  "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a5/JRW_kinki-F.svg",
+  "author": "SEASONposter",
+  "license": "Public domain",
+  "licenseUrl": null,
+  "attributionRequired": false,
+  "commonsRestrictions": null,
+  "downloadedAt": "2026-12-13T03:26Z",
+  "bytes": 445,
+  "sha256": "6e074f8b76da00332509f17ef011cb15c1e269eb52f2f083cdc1c5ac5eb80997",
+  "sha1VerifiedAgainstCommons": "ce33ca512385b45b15a0830b88fb0981ae1f84b2",
+  "modified": false,
+  "note": "Wikimedia Commons 上忠实重画官方样式的线路记号，原样入库、未改动。外观已与官方现场标识核对。"
+}

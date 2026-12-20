@@ -1,0 +1,22 @@
+{
+  "file": "logo-of-tokyo-metro-yurakucho-line.svg",
+  "kind": "commons",
+  "operator": "東京メトロ",
+  "senkiroLineIds": [
+    "sk:line:kanto:tokyo-metro-yurakucho"
+  ],
+  "commonsTitle": "File:Logo of Tokyo Metro Yūrakuchō Line.svg",
+  "commonsPage": "https://commons.wikimedia.org/wiki/File:Logo_of_Tokyo_Metro_Y%C5%ABrakuch%C5%8D_Line.svg",
+  "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Logo_of_Tokyo_Metro_Y%C5%ABrakuch%C5%8D_Line.svg",
+  "author": "Tokyo Metro Co., Ltd.",
+  "license": "Public domain",
+  "licenseUrl": null,
+  "attributionRequired": false,
+  "commonsRestrictions": "trademarked",
+  "downloadedAt": "2026-12-13T03:30Z",
+  "bytes": 944,
+  "sha256": "4f0502c16be64718a62fb04fdb2844e895d529b33363312e1d754dfef17fba83",
+  "sha1VerifiedAgainstCommons": "f8fb4f292babda276b1392003b13330cb9fdb09c",
+  "modified": false,
+  "note": "Wikimedia Commons 上忠实重画官方样式的线路记号，原样入库、未改动。外观已与官方现场标识核对。"
+}

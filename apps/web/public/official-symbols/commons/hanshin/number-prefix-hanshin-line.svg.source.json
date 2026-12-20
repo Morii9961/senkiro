@@ -1,0 +1,25 @@
+{
+  "file": "number-prefix-hanshin-line.svg",
+  "kind": "commons",
+  "operator": "阪神",
+  "senkiroLineIds": [
+    "sk:line:kansai:hanshin-kobe-kosoku",
+    "sk:line:kansai:hanshin-main",
+    "sk:line:kansai:hanshin-mukogawa",
+    "sk:line:kansai:hanshin-namba"
+  ],
+  "commonsTitle": "File:Number prefix Hanshin line.svg",
+  "commonsPage": "https://commons.wikimedia.org/wiki/File:Number_prefix_Hanshin_line.svg",
+  "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/1/16/Number_prefix_Hanshin_line.svg",
+  "author": "Nkdt77-7",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "attributionRequired": false,
+  "commonsRestrictions": null,
+  "downloadedAt": "2026-12-13",
+  "bytes": 2611,
+  "sha256": "d1db431d3e419905d4be497eb28e8ddf69e15ddda377fb54cc67001a9111a41a",
+  "sha1VerifiedAgainstCommons": "633864e5f368439a1cf14d26d9a3db098995ec76",
+  "modified": false,
+  "note": "Wikimedia Commons 上忠实重画官方样式的线路记号，原样入库、未改动。外观已与官方现场标识核对。"
+}

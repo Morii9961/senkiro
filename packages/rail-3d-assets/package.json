@@ -7,6 +7,8 @@
   "sideEffects": false,
   "exports": {
     ".": "./src/index.ts",
+    "./materials-v2": "./src/materials-v2/index.ts",
+    "./v2-shared": "./src/manifests/v2-shared-fleet.ts",
     "./assets/*": "./assets/*"
   },
   "scripts": {

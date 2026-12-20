@@ -1,7 +1,8 @@
 import { type Locale, resolveLocalizedName, type SkId, type TrackGraph } from '@senkiro/contracts';
 import { KANSAI_MUNICIPALITY_SOURCES } from '@senkiro/data-kansai/municipalities';
-import { LineBadge, UnknownValue } from '@senkiro/ui-kit';
+import { UnknownValue } from '@senkiro/ui-kit';
 import { useState } from 'react';
+import { RailLineSymbol } from '../../official-symbols/rail-marks.tsx';
 import styles from './atlas-journey.module.css';
 import type { AtlasJourneyViewMode, AtlasLightingState } from './atlas-journey-layers.ts';
 import { ATLAS_JOURNEY_MESSAGES } from './atlas-journey-messages.ts';
@@ -74,16 +75,7 @@ export function AtlasJourneyEvidenceCard({
           <div className={styles.badgeWrap}>
             {segEv.segment.railLineIds.map((lid) => {
               const line = lineById.get(lid);
-              return line ? (
-                <LineBadge
-                  key={lid}
-                  lineName={resolveLocalizedName(line.names, lang).text}
-                  color={line.color ?? '#4f5662'}
-                  prefix={line.stationCodePrefix}
-                  lang={lang}
-                  size="sm"
-                />
-              ) : null;
+              return line ? <RailLineSymbol key={lid} line={line} lang={lang} /> : null;
             })}
           </div>
           {segEv.rides.length > 0 ? (

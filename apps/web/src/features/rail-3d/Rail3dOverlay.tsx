@@ -1,151 +1,22 @@
-import { useEffect } from 'react';
-import { useAppSearch, useUpdateSearch } from '../../app/hooks.ts';
-import { SlotBoundary, useShellSlots } from '../../slots/slots.tsx';
-import { getCorridorById, SHINJUKU_1F_LEVEL_ID, SHINJUKU_PLATFORM_13_14_ID } from './coverage.ts';
-import { RAIL_3D_ENTRY_MESSAGES } from './entry-messages.ts';
-import styles from './Rail3dOverlay.module.css';
-import { restoreAtlasSnapshot } from './return-snapshot.ts';
+import { Suspense } from 'react';
+import { lazyWithPreload } from './lazy-preload.ts';
+
+const overlay = lazyWithPreload(() =>
+  import('./Rail3dOverlayView.tsx').then((module) => module.Rail3dOverlay),
+);
+void overlay.preload();
+const Rail3dOverlayView = overlay.Component;
 
 /**
- * Shell-level full-viewport host for the lazy `rail3d` slot.
- * Renders an honest Exhibition Timetable loading / error / unconnected panel so any
- * import or runtime failure is isolated and can exit back to Atlas immediately.
+ * Entry-chunk stub for the full-viewport 3D host. The host itself (its copy, the return
+ * snapshot logic and the slot wiring) is a separate chunk fetched right after the entry, so
+ * the 2D shell's entry chunk stays inside its gzip budget (P3.5-3D-V2-W0-S2, CR-1). The `rail3d` slot inside stays lazy as
+ * before.
  */
 export function Rail3dOverlay() {
-  const search = useAppSearch();
-  const update = useUpdateSearch();
-  const { rail3d: Rail3d } = useShellSlots();
-  const corridor = search.corridor;
-
-  const exitToAtlas = () => {
-    restoreAtlasSnapshot(update);
-  };
-
-  const openShinjukuFallback = () => {
-    update({
-      region: 'kanto',
-      module: 'atlas',
-      corridor: undefined,
-      sceneVersion: undefined,
-      camera: undefined,
-      hub: 'shinjuku',
-      level: SHINJUKU_1F_LEVEL_ID,
-      selection: SHINJUKU_PLATFORM_13_14_ID,
-      trackNumber: '14',
-    });
-  };
-
-  useEffect(() => {
-    if (corridor === undefined) {
-      return undefined;
-    }
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape' && !event.defaultPrevented) {
-        event.preventDefault();
-        restoreAtlasSnapshot(update);
-      }
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [corridor, update]);
-
-  if (corridor === undefined) {
-    return null;
-  }
-
-  const copy = RAIL_3D_ENTRY_MESSAGES[search.lang];
-  const spec = getCorridorById(corridor);
-
-  const fallbackUi = (
-    <div className={styles.fallbackHost} data-rail-3d-fallback="slot-error" role="alert">
-      <div className={styles.fallbackCard}>
-        <p className={styles.fallbackEyebrow}>3D · {corridor}</p>
-        <h2 className={styles.fallbackTitle}>{copy.card.routeTitle}</h2>
-        <p className={styles.fallbackBody}>{copy.card.disclaimer}</p>
-        <div className={styles.fallbackActions}>
-          <button
-            type="button"
-            className={styles.primaryAction}
-            data-rail-3d-exit="atlas"
-            onClick={exitToAtlas}
-          >
-            {copy.shinjukuBridge.returnToAtlas}
-          </button>
-          <button
-            type="button"
-            className={styles.secondaryAction}
-            data-rail-3d-fallback-station="shinjuku"
-            onClick={openShinjukuFallback}
-          >
-            {copy.shinjukuBridge.track14Title}
-          </button>
-        </div>
-      </div>
-    </div>
-  );
-
-  const loadingUi = (
-    <div className={styles.fallbackHost} data-rail-3d-loading="" role="status">
-      <div className={styles.fallbackCard}>
-        <p className={styles.fallbackEyebrow}>3D · {spec?.corridorId ?? corridor}</p>
-        <h2 className={styles.fallbackTitle}>{copy.card.routeTitle}</h2>
-        <p className={styles.fallbackBody}>{copy.card.fidelityValue}</p>
-        <div className={styles.fallbackActions}>
-          <button
-            type="button"
-            className={styles.secondaryAction}
-            data-rail-3d-exit="atlas"
-            onClick={exitToAtlas}
-          >
-            {copy.shinjukuBridge.returnToAtlas}
-          </button>
-        </div>
-      </div>
-    </div>
-  );
-
   return (
-    <div
-      className={styles.overlay}
-      data-rail-3d-overlay=""
-      data-theme={search.theme}
-      data-corridor={corridor}
-    >
-      {Rail3d === undefined ? (
-        fallbackUi
-      ) : (
-        <SlotBoundary
-          key={`${corridor}:${search.sceneVersion ?? ''}`}
-          fallback={fallbackUi}
-          loading={loadingUi}
-        >
-          <Rail3d
-            corridor={corridor}
-            {...(search.sceneVersion === undefined ? {} : { sceneVersion: search.sceneVersion })}
-            {...(search.camera === undefined ? {} : { camera: search.camera })}
-            lang={search.lang}
-            theme={search.theme}
-            stepFree={search.stepFree === true}
-            onCameraChange={(camera) => update({ camera }, { replace: true })}
-            onExitToAtlas={exitToAtlas}
-            onEnterShinjukuStation={({ level, selection, trackNumber }) => {
-              update({
-                region: 'kanto',
-                module: 'atlas',
-                corridor: undefined,
-                sceneVersion: undefined,
-                camera: undefined,
-                hub: 'shinjuku',
-                level,
-                selection,
-                trackNumber,
-                stepFree: search.stepFree,
-              });
-            }}
-            onOpenShinjukuFallback={openShinjukuFallback}
-          />
-        </SlotBoundary>
-      )}
-    </div>
+    <Suspense fallback={null}>
+      <Rail3dOverlayView />
+    </Suspense>
   );
 }

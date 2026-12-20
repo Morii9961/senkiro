@@ -1,0 +1,22 @@
+{
+  "file": "jr-jb-line-symbol.svg",
+  "kind": "commons",
+  "operator": "JR東日本",
+  "senkiroLineIds": [
+    "sk:line:kanto:jr-east-sobu"
+  ],
+  "commonsTitle": "File:JR JB line symbol.svg",
+  "commonsPage": "https://commons.wikimedia.org/wiki/File:JR_JB_line_symbol.svg",
+  "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/0/03/JR_JB_line_symbol.svg",
+  "author": "East Japan Railway Company",
+  "license": "Public domain",
+  "licenseUrl": null,
+  "attributionRequired": false,
+  "commonsRestrictions": null,
+  "downloadedAt": "2026-12-13T03:26Z",
+  "bytes": 1604,
+  "sha256": "05e78f92f96cca1a040fa2b30e0dbb85aebc65c43fc73ff9738103177befad1e",
+  "sha1VerifiedAgainstCommons": "62e3a5cbdecbd3468bf8aeae6c8ffcbb9fa47d8d",
+  "modified": false,
+  "note": "Wikimedia Commons 上忠实重画官方样式的线路记号，原样入库、未改动。外观已与官方现场标识核对。"
+}

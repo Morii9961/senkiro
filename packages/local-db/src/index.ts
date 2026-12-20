@@ -33,4 +33,10 @@ export {
   writeRideFacts,
 } from './ride-facts.ts';
 export * from './schema.ts';
+export {
+  type ConnectionTicketCoverage,
+  type ConnectionTicketLeg,
+  readConnectionCoverages,
+  validateConnectionCoverage,
+} from './ticket-connection-coverage.ts';
 export { ELIGIBLE_RIDE_SQL, validateTicket } from './validation.ts';

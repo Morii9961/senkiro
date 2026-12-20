@@ -10,11 +10,12 @@ import {
   getSeriesIdentification,
   resolveVehicleChoices,
   SERVICE_CANDIDATE_RULES,
+  type ServiceCandidateRule,
   serviceRuleLabel,
   type VehicleChoice,
   VehicleSilhouetteSvg,
 } from '@senkiro/rolling-stock/catalog';
-import { lazy, Suspense, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type {
   VehicleCatalogItem,
   VehiclePreviewComponent,
@@ -69,6 +70,25 @@ function findScrollContainer(node: HTMLElement | null): HTMLElement | null {
   return null;
 }
 
+const KANSAI_AIRPORT_LINE_ID: SkId<'line'> = 'sk:line:kansai:jr-west-kansai-airport';
+const KANSAI_AIRPORT_CORRIDOR_LINE_IDS: ReadonlySet<SkId<'line'>> = new Set([
+  KANSAI_AIRPORT_LINE_ID,
+  'sk:line:kansai:jr-west-hanwa',
+  'sk:line:kansai:jr-west-tokaido-express',
+]);
+
+function isKansaiAirportServiceScopeOnly(rules: readonly ServiceCandidateRule[]): boolean {
+  return (
+    rules.length > 0 &&
+    rules.some((rule) => rule.lineIds.includes(KANSAI_AIRPORT_LINE_ID)) &&
+    rules.every(
+      (rule) =>
+        rule.lineIds.length > 0 &&
+        rule.lineIds.every((lineId) => KANSAI_AIRPORT_CORRIDOR_LINE_IDS.has(lineId)),
+    )
+  );
+}
+
 function safeWindowScrollTo(y: number): void {
   if (typeof window === 'undefined') {
     return;
@@ -98,6 +118,8 @@ export function VehicleGallery({
   onAssignVehicle,
 }: VehicleGalleryProps) {
   const m = VEHICLES_MESSAGES[lang];
+  const serviceFilterId = useId();
+  const serviceFilterHintId = useId();
   const galleryRef = useRef<HTMLElement>(null);
   const returnFocusSeriesIdRef = useRef<SkId<'vehicle'> | null>(null);
   const savedScrollRef = useRef<SavedScrollState | null>(null);
@@ -134,6 +156,14 @@ export function VehicleGallery({
   const trimmedQuery = searchQuery.trim();
   const hasServiceFilter = selectedServiceKey !== '';
   const hasSearchQuery = trimmedQuery.length > 0;
+  const airportScopeOnly = useMemo(
+    () => isKansaiAirportServiceScopeOnly(SERVICE_CANDIDATE_RULES),
+    [],
+  );
+  const serviceFilterLabel = airportScopeOnly ? m.serviceFilterLabel : m.serviceFilterLabelGeneral;
+  const serviceFilterScopeHint = airportScopeOnly
+    ? m.serviceFilterScopeHint
+    : m.serviceFilterScopeFallback;
   const choiceResult = useMemo(() => {
     if (!hasServiceFilter && !hasSearchQuery) {
       return null;
@@ -362,11 +392,13 @@ export function VehicleGallery({
       ) : (
         <>
           <div className={styles.searchControls} data-vehicle-controls="">
-            <label className={styles.controlField}>
-              <span>{m.serviceFilterLabel}</span>
+            <div className={styles.controlField} style={{ alignContent: 'start' }}>
+              <label htmlFor={serviceFilterId}>{serviceFilterLabel}</label>
               <select
+                id={serviceFilterId}
                 className={styles.select}
                 data-service-filter=""
+                aria-describedby={serviceFilterHintId}
                 value={selectedServiceKey}
                 onChange={(e) => setSelectedServiceKey(e.target.value)}
               >
@@ -377,9 +409,12 @@ export function VehicleGallery({
                   </option>
                 ))}
               </select>
-            </label>
+              <p id={serviceFilterHintId} className={styles.hintNote} data-service-filter-scope="">
+                {serviceFilterScopeHint}
+              </p>
+            </div>
 
-            <label className={styles.controlField}>
+            <label className={styles.controlField} style={{ alignContent: 'start' }}>
               <span>{m.searchLabel}</span>
               <div className={styles.searchInputRow}>
                 <input

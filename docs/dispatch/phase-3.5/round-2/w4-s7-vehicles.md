@@ -107,3 +107,7 @@ P3.5-W4-S7 京阪 8000 系试点 9163978 已通过（Morii：“通过，扩到�
 4. 验收：根目录 pnpm check、pnpm test、pnpm build 退出 0，四配置全量 E2E 一次；每款深浅各拍一张、1440×900 与 390×844 各抽两款，逐张核看；报告列出每款面数、glb 体积和尺寸来源。新增依赖、改契约或写区外文件先请示。首跑与复跑分开记录。
 署名照常每笔只加 Co-authored-by: Codex <267193182+codex@users.noreply.github.com>，报告 Model Used 写实际看到的模型标识。完成后提交报告，回交 READY_FOR_MERGE、完整 HEAD、命令及退出码、已测与未测。合并和推送由总控负责。
 ```
+
+## 验收：合入（总控 2026-12-13）
+
+回交 `0a9595c` READY_FOR_MERGE（Codex 窗口，模型由 Morii 确认；7 笔提交只署 Codex）。六款主力车型 Draco GLB 合计 798,516 B（单款最大 161,684 B），都在单款 400 KB、合计 6 MiB 的上限内；三款 JR 西日本车型尺寸标「近似（二手）」。核对：20 个文件都在写区和两次批复内，`packages/rolling-stock/package.json` 只在 `files` 里加了 `assets/models`，没有新依赖、没有改契约。与集成线（含 W4-S5 第二段）无冲突，合入为 `b229406`。合并后根目录 install、check、test（Web 288 条，rolling-stock 20 条）、build 退出 0；`vite build` 后四配置全量 E2E 首跑 177 过、2 跳过（18.7 分钟）。未测：移动真机与逐车冷加载计时，转 W5。

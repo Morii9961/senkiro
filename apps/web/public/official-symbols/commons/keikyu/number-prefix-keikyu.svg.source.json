@@ -1,0 +1,23 @@
+{
+  "file": "number-prefix-keikyu.svg",
+  "kind": "commons",
+  "operator": "京急",
+  "senkiroLineIds": [
+    "sk:line:kanto:keikyu-airport",
+    "sk:line:kanto:keikyu-main"
+  ],
+  "commonsTitle": "File:Number prefix Keikyū.svg",
+  "commonsPage": "https://commons.wikimedia.org/wiki/File:Number_prefix_Keiky%C5%AB.svg",
+  "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Number_prefix_Keiky%C5%AB.svg",
+  "author": "Keikyu Corporation",
+  "license": "Public domain",
+  "licenseUrl": null,
+  "attributionRequired": false,
+  "commonsRestrictions": null,
+  "downloadedAt": "2026-12-13T03:33Z",
+  "bytes": 1099,
+  "sha256": "c774b8749d614dee24b4d29ac3eded8067efb647abb5a13c05886f015a22f13d",
+  "sha1VerifiedAgainstCommons": "30c083e74f7ac4d4f6f242d20be0a4d8a361a511",
+  "modified": false,
+  "note": "Wikimedia Commons 上忠实重画官方样式的线路记号，原样入库、未改动。外观已与官方现场标识核对。"
+}

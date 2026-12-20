@@ -1,8 +1,9 @@
+import type { AppRegion, SkId } from '@senkiro/contracts';
 import type { CSSProperties } from 'react';
 import { useAppSearch, useUpdateSearch } from '../../app/hooks.ts';
 import type { AtlasIndex } from '../atlas/atlas-index.ts';
 import styles from './CorridorEntryCard.module.css';
-import type { CorridorCoverageSpec } from './coverage.ts';
+import { type CorridorCoverageSpec, getCorridorForStation } from './coverage.ts';
 import { RAIL_3D_ENTRY_MESSAGES } from './entry-messages.ts';
 import { captureAtlasReturnSnapshot } from './return-snapshot.ts';
 
@@ -82,4 +83,24 @@ export function CorridorEntryCard({ spec, index }: CorridorEntryCardProps) {
       </button>
     </section>
   );
+}
+
+export interface CorridorEntryCardForStationProps {
+  readonly stationId: SkId<'station'>;
+  readonly region: AppRegion;
+  readonly index: AtlasIndex;
+}
+
+/**
+ * The card for a station, looked up here so the coverage table loads with the card rather
+ * than in the Atlas entry chunk (P3.5-3D-V2-W0-S2, CR-1). Renders nothing for an uncovered
+ * station.
+ */
+export function CorridorEntryCardForStation({
+  stationId,
+  region,
+  index,
+}: CorridorEntryCardForStationProps) {
+  const spec = getCorridorForStation(stationId, region);
+  return spec === null ? null : <CorridorEntryCard spec={spec} index={index} />;
 }

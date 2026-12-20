@@ -5,9 +5,9 @@
  *
  * Projects:
  * - `chromium`: every spec, hardware GPU when there is one (SwiftShader fallback allowed).
- * - `chromium-software`: Exit Gates 1–3 `@render` tests with the hardware GPU disabled, WebGL
+ * - `chromium-software`: Exit Gates 1–3 and Phase 3.5 round 2 `@render` tests with the hardware GPU disabled, WebGL
  *   drawn by SwiftShader (software rendering path).
- * - `firefox`, `webkit`: Exit Gates 1–3 `@cross` tests, only when Playwright's own Firefox /
+ * - `firefox`, `webkit`: Exit Gates 1–3 and Phase 3.5 round 2 `@cross` tests, only when Playwright's own Firefox /
  *   WebKit builds are installed. Missing browsers are reported, never faked.
  *
  * Browser lookup for Chromium: `SENKIRO_CHROMIUM`, then Playwright's own Chromium, then a
@@ -46,7 +46,8 @@ if (executablePath === undefined) {
   );
 }
 
-const EXIT_GATES = /exit-gate-[123]\.spec\.ts$/;
+const TAGGED_SPECS =
+  /(?:exit-gate-[123]|p35v2-(?:atlas|entry|route|tickets|vehicles|symbols-wire|layout|footprint|e2e-unify))\.spec\.ts$/;
 
 const crossBrowsers: Project[] = [];
 const missing: string[] = [];
@@ -57,7 +58,7 @@ for (const [name, type] of [
   if (installed(() => type.executablePath())) {
     crossBrowsers.push({
       name,
-      testMatch: EXIT_GATES,
+      testMatch: TAGGED_SPECS,
       grep: /@cross/,
       use: { browserName: name },
     });
@@ -105,7 +106,7 @@ export default defineConfig({
     },
     {
       name: 'chromium-software',
-      testMatch: EXIT_GATES,
+      testMatch: TAGGED_SPECS,
       grep: /@render/,
       use: {
         launchOptions: {

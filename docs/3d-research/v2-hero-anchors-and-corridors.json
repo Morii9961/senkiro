@@ -1,0 +1,3058 @@
+{
+  "schemaVersion": "1.0.0",
+  "workOrder": "P3.5-3D-V2-W0-S1",
+  "milestone": "M2",
+  "generatedAt": "2026-12-19",
+  "executor": "Claude Sonnet 5.5",
+  "purpose": "涩谷/新宿双英雄景箱的 EPSG:6677 控制点台账 + 8 大枢纽飞跃坐标 + 山手线/中央快速线折线只读审计。所有轨顶标高均为 null（无实测）。",
+  "crs": {
+    "horizontal": "EPSG:6677 (JGD2011 / Japan Plane Rectangular CS IX)",
+    "axes": "eastM = 向东（EPSG 的 Y），northM = 向北（EPSG 的 X）；与 rail-3d-core Zone9Position 命名一致，避免测量学 X/Y 互换",
+    "projection": "Transverse Mercator, lon0=139°50′E, lat0=36°N, k0=0.9999, FE=0, FN=0, GRS80",
+    "implementation": "wgs84ToZone9（packages/rail-3d-core/src/spatial-frame.ts，只读 import，未改动）",
+    "independentCrossCheck": {
+      "method": "Snyder 椭球 TM 级数（自写，GRS80, k0=0.9999）",
+      "maxDiffAcrossAllPointsM": 0.000004,
+      "pointsChecked": 46,
+      "note": "GSI 官方 bl2xy 在线换算 API 在本机 TLS 握手失败（schannel / ECONNRESET），未能作为第三方参照；因此第三方在线核验为“未核”。"
+    },
+    "tokyoCorridorFrameOrigin": {
+      "lon": 139.7005,
+      "lat": 35.695,
+      "epsg6677": {
+        "eastM": -12021.492,
+        "northM": -33830.119
+      },
+      "note": "TOKYO_CORRIDOR_FRAME 原点；本地 x=east−origin.east，z=origin.north−north"
+    },
+    "verticalDatum": "TP（东京湾平均海面）；groundElevationTpM 为 GSI DEM 地面高，不是轨顶/屋顶标高"
+  },
+  "licensesAndAttribution": {
+    "osm": "© OpenStreetMap contributors，ODbL 1.0（坐标事实经 Overpass API 读取并登记来源 way/node 编号；使用/再分发时须保留署名与相同方式共享义务）",
+    "gsiDem": "国土地理院 標高API（getelevation.php）；出典须注记「国土地理院」",
+    "note": "本台账坐标为位置参考，非测量成果，不得用于施工/测量用途。"
+  },
+  "shibuya": {
+    "heroBox": {
+      "widthM": 300,
+      "depthM": 300,
+      "centerDefinition": "核心点 SB-01/SB-02/SB-03/SB-04/SB-05/SB-06/SB-09/SB-10 的东/北包络矩形中点（使十字路口、八公口、JR 站台、银座线站台、QFRONT、Scramble Square 同箱）",
+      "center": {
+        "lon": 139.701457,
+        "lat": 35.658966,
+        "epsg6677": {
+          "eastM": -11940.249,
+          "northM": -37827.921
+        }
+      },
+      "extent6677": {
+        "eastMin": -12090.249,
+        "eastMax": -11790.249,
+        "northMin": -37977.921,
+        "northMax": -37677.921
+      },
+      "note": "轴对齐（东/北）方箱；中心为本单提议，Astra 可调整；insideHeroBox300 标示各控制点是否落在方箱内，箱外点属“外围锚点”。"
+    },
+    "controlPoints": [
+      {
+        "id": "SB-01",
+        "nameJa": "渋谷スクランブル交差点（中心）",
+        "nameZh": "涩谷十字路口 Scramble Crossing 中心",
+        "role": "hero_center",
+        "structureClass": "at_grade_pedestrian_crossing",
+        "lon": 139.700497,
+        "lat": 35.659522,
+        "epsg6677": {
+          "eastM": -12027.085,
+          "northM": -37766.12
+        },
+        "groundElevationTpM": 15.2,
+        "groundElevationSource": {
+          "name": "GSI getelevation.php",
+          "dataset": "1m（レーザ）",
+          "retrievedAt": "2026-12-19",
+          "note": "地面 DEM（TP 基准），非轨顶/屋顶标高"
+        },
+        "railTopElevationM": null,
+        "source": {
+          "type": "OpenStreetMap (Overpass API)",
+          "osmRef": "way/1335178864",
+          "retrievedAt": "2026-12-19",
+          "license": "ODbL 1.0 © OpenStreetMap contributors",
+          "url": "https://www.openstreetmap.org/way/1335178864"
+        },
+        "precisionClass": "osm_way_centroid_crowdsourced",
+        "horizontalUncertaintyM": 15,
+        "notes": "OSM「渋谷駅前交差点」way 外包矩形中心；同址 crossing 节点 node/291758776=(139.700572,35.659482)，两者相距约 7 m。V2 精模中心取该 way 中心。",
+        "insideHeroBox300": true,
+        "localOffsetFromHeroCenterM": {
+          "dxEastM": -86.8,
+          "dyNorthM": 61.8
+        }
+      },
+      {
+        "id": "SB-02",
+        "nameJa": "忠犬ハチ公像",
+        "nameZh": "忠犬八公像广场",
+        "role": "landmark",
+        "structureClass": "at_grade_plaza",
+        "lon": 139.700628,
+        "lat": 35.65906,
+        "epsg6677": {
+          "eastM": -12015.294,
+          "northM": -37817.391
+        },
+        "groundElevationTpM": 15.4,
+        "groundElevationSource": {
+          "name": "GSI getelevation.php",
+          "dataset": "1m（レーザ）",
+          "retrievedAt": "2026-12-19",
+          "note": "地面 DEM（TP 基准），非轨顶/屋顶标高"
+        },
+        "railTopElevationM": null,
+        "source": {
+          "type": "OpenStreetMap (Overpass API)",
+          "osmRef": "node/597685675",
+          "retrievedAt": "2026-12-19",
+          "license": "ODbL 1.0 © OpenStreetMap contributors",
+          "url": "https://www.openstreetmap.org/node/597685675"
+        },
+        "precisionClass": "osm_node_crowdsourced",
+        "horizontalUncertaintyM": 5,
+        "notes": "OSM tourism=artwork 节点；八公口广场基准点。",
+        "insideHeroBox300": true,
+        "localOffsetFromHeroCenterM": {
+          "dxEastM": -75,
+          "dyNorthM": 10.5
+        }
+      },
+      {
+        "id": "SB-03",
+        "nameJa": "JR渋谷駅 ハチ公口 改札",
+        "nameZh": "JR 涩谷站 八公口检票口",
+        "role": "station_exit",
+        "structureClass": "station_building_exit",
+        "lon": 139.701055,
+        "lat": 35.658988,
+        "epsg6677": {
+          "eastM": -11976.643,
+          "northM": -37825.431
+        },
+        "groundElevationTpM": 15.4,
+        "groundElevationSource": {
+          "name": "GSI getelevation.php",
+          "dataset": "1m（レーザ）",
+          "retrievedAt": "2026-12-19",
+          "note": "地面 DEM（TP 基准），非轨顶/屋顶标高"
+        },
+        "railTopElevationM": null,
+        "source": {
+          "type": "OpenStreetMap (Overpass API)",
+          "osmRef": "node/8415239586",
+          "retrievedAt": "2026-12-19",
+          "license": "ODbL 1.0 © OpenStreetMap contributors",
+          "url": "https://www.openstreetmap.org/node/8415239586"
+        },
+        "precisionClass": "osm_node_crowdsourced",
+        "horizontalUncertaintyM": 5,
+        "notes": "OSM railway=train_station_entrance「Hachiko Gate」；另有 node/8401582600 level=1 (139.701125,35.659205) 为同口上层。",
+        "insideHeroBox300": true,
+        "localOffsetFromHeroCenterM": {
+          "dxEastM": -36.4,
+          "dyNorthM": 2.5
+        }
+      },
+      {
+        "id": "SB-04",
+        "nameJa": "JR渋谷駅 山手線 1・2番線 島式ホーム（中心・派生）",
+        "nameZh": "JR 涩谷站山手线岛式站台中心（派生）",
+        "role": "jr_platform",
+        "structureClass": "elevated_station",
+        "lon": 139.701668,
+        "lat": 35.658048,
+        "epsg6677": {
+          "eastM": -11921.281,
+          "northM": -37929.791
+        },
+        "groundElevationTpM": 14.9,
+        "groundElevationSource": {
+          "name": "GSI getelevation.php",
+          "dataset": "1m（レーザ）",
+          "retrievedAt": "2026-12-19",
+          "note": "地面 DEM（TP 基准），非轨顶/屋顶标高"
+        },
+        "railTopElevationM": null,
+        "source": {
+          "type": "derived from OpenStreetMap track nodes",
+          "osmRef": "way/211954421 node(35.6580215,139.7015858) & way/853258589 node(35.6580748,139.7017508)",
+          "retrievedAt": "2026-12-19",
+          "license": "ODbL 1.0 © OpenStreetMap contributors",
+          "url": "https://www.openstreetmap.org/way/211954421"
+        },
+        "precisionClass": "derived_midpoint_of_two_osm_track_nodes",
+        "horizontalUncertaintyM": 6,
+        "notes": "取同一纬度附近 JY 外/内两股 OSM 山手线轨道节点中点（轨距 ≈15 m）；与 OSM 车站节点 node/241896099 (139.701765,35.658080) 相距约 9 m。站台编号方向未据官方复核，不在此标注。",
+        "insideHeroBox300": true,
+        "localOffsetFromHeroCenterM": {
+          "dxEastM": 19,
+          "dyNorthM": -101.9
+        }
+      },
+      {
+        "id": "SB-05",
+        "nameJa": "JR山手線 渋谷駅北側 高架橋（橋梁区間）",
+        "nameZh": "JR 山手线涩谷站北侧高架桥段",
+        "role": "jr_viaduct",
+        "structureClass": "viaduct",
+        "lon": 139.701165,
+        "lat": 35.659459,
+        "epsg6677": {
+          "eastM": -11966.613,
+          "northM": -37773.191
+        },
+        "groundElevationTpM": 14.3,
+        "groundElevationSource": {
+          "name": "GSI getelevation.php",
+          "dataset": "1m（レーザ）",
+          "retrievedAt": "2026-12-19",
+          "note": "地面 DEM（TP 基准），非轨顶/屋顶标高"
+        },
+        "railTopElevationM": null,
+        "source": {
+          "type": "OpenStreetMap (Overpass API)",
+          "osmRef": "way/146060265",
+          "retrievedAt": "2026-12-19",
+          "license": "ODbL 1.0 © OpenStreetMap contributors",
+          "url": "https://www.openstreetmap.org/way/146060265"
+        },
+        "precisionClass": "osm_way_centroid_crowdsourced",
+        "horizontalUncertaintyM": 15,
+        "notes": "OSM railway=rail ref=JY bridge=yes layer=1 的 2 点线段中心，位于十字路口以东约 60 m（JR 站体北端高架）；轨顶标高无实测。",
+        "insideHeroBox300": true,
+        "localOffsetFromHeroCenterM": {
+          "dxEastM": -26.4,
+          "dyNorthM": 54.7
+        }
+      },
+      {
+        "id": "SB-06",
+        "nameJa": "東京メトロ銀座線 渋谷駅 ホーム（3F・高架）",
+        "nameZh": "东京 Metro 银座线涩谷站站台（3F 高架）",
+        "role": "metro_platform",
+        "structureClass": "elevated_station_over_road",
+        "lon": 139.702552,
+        "lat": 35.659024,
+        "epsg6677": {
+          "eastM": -11841.098,
+          "northM": -37821.619
+        },
+        "groundElevationTpM": 17.1,
+        "groundElevationSource": {
+          "name": "GSI getelevation.php",
+          "dataset": "1m（レーザ）",
+          "retrievedAt": "2026-12-19",
+          "note": "地面 DEM（TP 基准），非轨顶/屋顶标高"
+        },
+        "railTopElevationM": null,
+        "source": {
+          "type": "OpenStreetMap (Overpass API)",
+          "osmRef": "way/759134298",
+          "retrievedAt": "2026-12-19",
+          "license": "ODbL 1.0 © OpenStreetMap contributors",
+          "url": "https://www.openstreetmap.org/way/759134298"
+        },
+        "precisionClass": "osm_way_centroid_crowdsourced",
+        "horizontalUncertaintyM": 15,
+        "notes": "OSM railway=platform ref=1;2 layer=1 level=3 的 way 中心；level=3 为楼层序号，非标高。",
+        "insideHeroBox300": true,
+        "localOffsetFromHeroCenterM": {
+          "dxEastM": 99.2,
+          "dyNorthM": 6.3
+        }
+      },
+      {
+        "id": "SB-07",
+        "nameJa": "東京メトロ銀座線 渋谷駅東側 高架橋（宮益坂方向）",
+        "nameZh": "银座线涩谷站东侧高架桥段（朝宫益坂）",
+        "role": "metro_viaduct",
+        "structureClass": "viaduct",
+        "lon": 139.703988,
+        "lat": 35.65948,
+        "epsg6677": {
+          "eastM": -11711.014,
+          "northM": -37771.201
+        },
+        "groundElevationTpM": 24.9,
+        "groundElevationSource": {
+          "name": "GSI getelevation.php",
+          "dataset": "1m（レーザ）",
+          "retrievedAt": "2026-12-19",
+          "note": "地面 DEM（TP 基准），非轨顶/屋顶标高"
+        },
+        "railTopElevationM": null,
+        "source": {
+          "type": "OpenStreetMap (Overpass API)",
+          "osmRef": "way/759134300",
+          "retrievedAt": "2026-12-19",
+          "license": "ODbL 1.0 © OpenStreetMap contributors",
+          "url": "https://www.openstreetmap.org/way/759134300"
+        },
+        "precisionClass": "osm_way_centroid_crowdsourced",
+        "horizontalUncertaintyM": 15,
+        "notes": "OSM railway=subway bridge=viaduct layer=2 way 中心。",
+        "insideHeroBox300": false,
+        "localOffsetFromHeroCenterM": {
+          "dxEastM": 229.2,
+          "dyNorthM": 56.7
+        }
+      },
+      {
+        "id": "SB-08",
+        "nameJa": "SHIBUYA109",
+        "nameZh": "SHIBUYA 109",
+        "role": "landmark_building",
+        "structureClass": "building",
+        "lon": 139.698759,
+        "lat": 35.6596,
+        "epsg6677": {
+          "eastM": -12184.433,
+          "northM": -37757.253
+        },
+        "groundElevationTpM": 16.5,
+        "groundElevationSource": {
+          "name": "GSI getelevation.php",
+          "dataset": "1m（レーザ）",
+          "retrievedAt": "2026-12-19",
+          "note": "地面 DEM（TP 基准），非轨顶/屋顶标高"
+        },
+        "railTopElevationM": null,
+        "source": {
+          "type": "OpenStreetMap (Overpass API)",
+          "osmRef": "way/55895868",
+          "retrievedAt": "2026-12-19",
+          "license": "ODbL 1.0 © OpenStreetMap contributors",
+          "url": "https://www.openstreetmap.org/way/55895868"
+        },
+        "precisionClass": "osm_way_centroid_crowdsourced",
+        "horizontalUncertaintyM": 15,
+        "notes": "OSM building=retail way 中心；建筑高度无官方实测记录，heightM=null。",
+        "insideHeroBox300": false,
+        "localOffsetFromHeroCenterM": {
+          "dxEastM": -244.2,
+          "dyNorthM": 70.7
+        }
+      },
+      {
+        "id": "SB-09",
+        "nameJa": "Q-FRONT（TSUTAYA）",
+        "nameZh": "QFRONT / TSUTAYA 大楼",
+        "role": "landmark_building",
+        "structureClass": "building",
+        "lon": 139.700361,
+        "lat": 35.659884,
+        "epsg6677": {
+          "eastM": -12039.344,
+          "northM": -37725.942
+        },
+        "groundElevationTpM": 15.4,
+        "groundElevationSource": {
+          "name": "GSI getelevation.php",
+          "dataset": "1m（レーザ）",
+          "retrievedAt": "2026-12-19",
+          "note": "地面 DEM（TP 基准），非轨顶/屋顶标高"
+        },
+        "railTopElevationM": null,
+        "source": {
+          "type": "OpenStreetMap (Overpass API)",
+          "osmRef": "way/136691386",
+          "retrievedAt": "2026-12-19",
+          "license": "ODbL 1.0 © OpenStreetMap contributors",
+          "url": "https://www.openstreetmap.org/way/136691386"
+        },
+        "precisionClass": "osm_way_centroid_crowdsourced",
+        "horizontalUncertaintyM": 15,
+        "notes": "OSM building=commercial，名称为 Q-FRONT；屏幕大楼，朝向十字路口。",
+        "insideHeroBox300": true,
+        "localOffsetFromHeroCenterM": {
+          "dxEastM": -99.1,
+          "dyNorthM": 102
+        }
+      },
+      {
+        "id": "SB-10",
+        "nameJa": "渋谷スクランブルスクエア（SHIBUYA SKY 所在）",
+        "nameZh": "涩谷 Scramble Square（SHIBUYA SKY 所在）",
+        "role": "landmark_building",
+        "structureClass": "building",
+        "lon": 139.702223,
+        "lat": 35.658365,
+        "epsg6677": {
+          "eastM": -11870.983,
+          "northM": -37894.689
+        },
+        "groundElevationTpM": 14.9,
+        "groundElevationSource": {
+          "name": "GSI getelevation.php",
+          "dataset": "1m（レーザ）",
+          "retrievedAt": "2026-12-19",
+          "note": "地面 DEM（TP 基准），非轨顶/屋顶标高"
+        },
+        "railTopElevationM": null,
+        "source": {
+          "type": "OpenStreetMap (Overpass API)",
+          "osmRef": "way/617560918",
+          "retrievedAt": "2026-12-19",
+          "license": "ODbL 1.0 © OpenStreetMap contributors",
+          "url": "https://www.openstreetmap.org/way/617560918"
+        },
+        "precisionClass": "osm_way_centroid_crowdsourced",
+        "horizontalUncertaintyM": 15,
+        "notes": "SHIBUYA SKY 为该楼东馆屋顶展望设施；OSM 单独节点未检出，此处取楼体 way 中心；楼高/屋顶标高无实测，null。",
+        "insideHeroBox300": true,
+        "localOffsetFromHeroCenterM": {
+          "dxEastM": 69.3,
+          "dyNorthM": -66.8
+        }
+      },
+      {
+        "id": "SB-11",
+        "nameJa": "道玄坂下交差点（道玄坂入口）",
+        "nameZh": "道玄坂入口（道玄坂下路口）",
+        "role": "street_entrance",
+        "structureClass": "at_grade_junction",
+        "lon": 139.699435,
+        "lat": 35.6595,
+        "epsg6677": {
+          "eastM": -12123.243,
+          "northM": -37768.43
+        },
+        "groundElevationTpM": 16,
+        "groundElevationSource": {
+          "name": "GSI getelevation.php",
+          "dataset": "1m（レーザ）",
+          "retrievedAt": "2026-12-19",
+          "note": "地面 DEM（TP 基准），非轨顶/屋顶标高"
+        },
+        "railTopElevationM": null,
+        "source": {
+          "type": "OpenStreetMap (Overpass API)",
+          "osmRef": "node/252675828",
+          "retrievedAt": "2026-12-19",
+          "license": "ODbL 1.0 © OpenStreetMap contributors",
+          "url": "https://www.openstreetmap.org/node/252675828"
+        },
+        "precisionClass": "osm_node_crowdsourced",
+        "horizontalUncertaintyM": 5,
+        "notes": "OSM junction=yes「道玄坂下」；道玄坂东端起点，紧邻 SHIBUYA109。",
+        "insideHeroBox300": false,
+        "localOffsetFromHeroCenterM": {
+          "dxEastM": -183,
+          "dyNorthM": 59.5
+        }
+      },
+      {
+        "id": "SB-12",
+        "nameJa": "渋谷駅西口歩道橋",
+        "nameZh": "涩谷站西口人行天桥",
+        "role": "pedestrian_bridge",
+        "structureClass": "pedestrian_bridge",
+        "lon": 139.701057,
+        "lat": 35.657298,
+        "epsg6677": {
+          "eastM": -11976.714,
+          "northM": -38012.923
+        },
+        "groundElevationTpM": 15.8,
+        "groundElevationSource": {
+          "name": "GSI getelevation.php",
+          "dataset": "1m（レーザ）",
+          "retrievedAt": "2026-12-19",
+          "note": "地面 DEM（TP 基准），非轨顶/屋顶标高"
+        },
+        "railTopElevationM": null,
+        "source": {
+          "type": "OpenStreetMap (Overpass API)",
+          "osmRef": "way/854793202",
+          "retrievedAt": "2026-12-19",
+          "license": "ODbL 1.0 © OpenStreetMap contributors",
+          "url": "https://www.openstreetmap.org/way/854793202"
+        },
+        "precisionClass": "osm_way_centroid_crowdsourced",
+        "horizontalUncertaintyM": 15,
+        "notes": "OSM highway=pedestrian bridge=yes layer=1「渋谷駅西口歩道橋」way 中心；高度无实测。井の頭通り入口：本次在 OSM 检索范围内未命中同名 way，未登记。",
+        "insideHeroBox300": false,
+        "localOffsetFromHeroCenterM": {
+          "dxEastM": -36.5,
+          "dyNorthM": -185
+        }
+      }
+    ]
+  },
+  "shinjukuSupplement": {
+    "heroBox": {
+      "widthM": 300,
+      "depthM": 300,
+      "centerDefinition": "既有 CP-06（大ガード下穿口）与 CP-08（13/14番线北端）连线中点，使大ガード与 14 番线同箱",
+      "center": {
+        "lon": 139.69991,
+        "lat": 35.692695,
+        "epsg6677": {
+          "eastM": -12075.234,
+          "northM": -34085.769
+        }
+      },
+      "extent6677": {
+        "eastMin": -12225.234,
+        "eastMax": -11925.234,
+        "northMin": -34235.769,
+        "northMax": -33935.769
+      },
+      "note": "此为本单提议的箱体定义，Astra 可调整；非官方结论。"
+    },
+    "controlPoints": [
+      {
+        "id": "SJ-01",
+        "nameJa": "東京都庁 第一本庁舎",
+        "nameZh": "东京都厅第一本厅舍",
+        "role": "landmark_building",
+        "structureClass": "building",
+        "lon": 139.69171,
+        "lat": 35.689501,
+        "epsg6677": {
+          "eastM": -12817.872,
+          "northM": -34439.079
+        },
+        "groundElevationTpM": 41.1,
+        "groundElevationSource": {
+          "name": "GSI getelevation.php",
+          "dataset": "1m（レーザ）",
+          "retrievedAt": "2026-12-19",
+          "note": "地面 DEM（TP 基准），非轨顶/屋顶标高"
+        },
+        "railTopElevationM": null,
+        "source": {
+          "type": "OpenStreetMap (Overpass API)",
+          "osmRef": "way/89877471",
+          "retrievedAt": "2026-12-19",
+          "license": "ODbL 1.0 © OpenStreetMap contributors",
+          "url": "https://www.openstreetmap.org/way/89877471"
+        },
+        "precisionClass": "osm_way_centroid_crowdsourced",
+        "horizontalUncertaintyM": 15,
+        "notes": "西新宿高楼群地标；南北展望室节点 node/2388566136 (139.691613,35.689914)、node/2388566137 (139.691763,35.689088)。屋顶/展望室标高无实测。",
+        "insideHeroBox300": false,
+        "localOffsetFromHeroCenterM": {
+          "dxEastM": -742.6,
+          "dyNorthM": -353.3
+        }
+      },
+      {
+        "id": "SJ-02",
+        "nameJa": "モード学園コクーンタワー",
+        "nameZh": "Mode 学园茧形塔",
+        "role": "landmark_building",
+        "structureClass": "building",
+        "lon": 139.696932,
+        "lat": 35.691593,
+        "epsg6677": {
+          "eastM": -12344.923,
+          "northM": -34207.657
+        },
+        "groundElevationTpM": 39.3,
+        "groundElevationSource": {
+          "name": "GSI getelevation.php",
+          "dataset": "1m（レーザ）",
+          "retrievedAt": "2026-12-19",
+          "note": "地面 DEM（TP 基准），非轨顶/屋顶标高"
+        },
+        "railTopElevationM": null,
+        "source": {
+          "type": "OpenStreetMap (Overpass API)",
+          "osmRef": "way/145495557",
+          "retrievedAt": "2026-12-19",
+          "license": "ODbL 1.0 © OpenStreetMap contributors",
+          "url": "https://www.openstreetmap.org/way/145495557"
+        },
+        "precisionClass": "osm_way_centroid_crowdsourced",
+        "horizontalUncertaintyM": 15,
+        "notes": "OSM building=college。",
+        "insideHeroBox300": false,
+        "localOffsetFromHeroCenterM": {
+          "dxEastM": -269.7,
+          "dyNorthM": -121.9
+        }
+      },
+      {
+        "id": "SJ-03",
+        "nameJa": "東急歌舞伎町タワー",
+        "nameZh": "东急歌舞伎町塔",
+        "role": "landmark_building",
+        "structureClass": "building",
+        "lon": 139.700653,
+        "lat": 35.695875,
+        "epsg6677": {
+          "eastM": -12007.514,
+          "northM": -33733.063
+        },
+        "groundElevationTpM": 30.7,
+        "groundElevationSource": {
+          "name": "GSI getelevation.php",
+          "dataset": "1m（レーザ）",
+          "retrievedAt": "2026-12-19",
+          "note": "地面 DEM（TP 基准），非轨顶/屋顶标高"
+        },
+        "railTopElevationM": null,
+        "source": {
+          "type": "OpenStreetMap (Overpass API)",
+          "osmRef": "way/852000385",
+          "retrievedAt": "2026-12-19",
+          "license": "ODbL 1.0 © OpenStreetMap contributors",
+          "url": "https://www.openstreetmap.org/way/852000385"
+        },
+        "precisionClass": "osm_way_centroid_crowdsourced",
+        "horizontalUncertaintyM": 15,
+        "notes": "OSM building=retail；位于大ガード东北约 250 m。",
+        "insideHeroBox300": false,
+        "localOffsetFromHeroCenterM": {
+          "dxEastM": 67.7,
+          "dyNorthM": 352.7
+        }
+      },
+      {
+        "id": "SJ-04",
+        "nameJa": "新宿ダイビル（新宿アルタ / Studio ALTA）",
+        "nameZh": "新宿 Alta 大楼",
+        "role": "landmark_building",
+        "structureClass": "building",
+        "lon": 139.701293,
+        "lat": 35.692721,
+        "epsg6677": {
+          "eastM": -11950.065,
+          "northM": -34083.053
+        },
+        "groundElevationTpM": 34.8,
+        "groundElevationSource": {
+          "name": "GSI getelevation.php",
+          "dataset": "1m（レーザ）",
+          "retrievedAt": "2026-12-19",
+          "note": "地面 DEM（TP 基准），非轨顶/屋顶标高"
+        },
+        "railTopElevationM": null,
+        "source": {
+          "type": "OpenStreetMap (Overpass API)",
+          "osmRef": "way/55798483",
+          "retrievedAt": "2026-12-19",
+          "license": "ODbL 1.0 © OpenStreetMap contributors",
+          "url": "https://www.openstreetmap.org/way/55798483"
+        },
+        "precisionClass": "osm_way_centroid_crowdsourced",
+        "horizontalUncertaintyM": 15,
+        "notes": "OSM building=commercial；东口广场东北侧。",
+        "insideHeroBox300": true,
+        "localOffsetFromHeroCenterM": {
+          "dxEastM": 125.2,
+          "dyNorthM": 2.7
+        }
+      },
+      {
+        "id": "SJ-05",
+        "nameJa": "新宿駅東口駅前広場",
+        "nameZh": "新宿站东口站前广场",
+        "role": "plaza",
+        "structureClass": "at_grade_plaza",
+        "lon": 139.701509,
+        "lat": 35.691039,
+        "epsg6677": {
+          "eastM": -11930.766,
+          "northM": -34269.685
+        },
+        "groundElevationTpM": 38.6,
+        "groundElevationSource": {
+          "name": "GSI getelevation.php",
+          "dataset": "1m（レーザ）",
+          "retrievedAt": "2026-12-19",
+          "note": "地面 DEM（TP 基准），非轨顶/屋顶标高"
+        },
+        "railTopElevationM": null,
+        "source": {
+          "type": "OpenStreetMap (Overpass API)",
+          "osmRef": "way/1204012499",
+          "retrievedAt": "2026-12-19",
+          "license": "ODbL 1.0 © OpenStreetMap contributors",
+          "url": "https://www.openstreetmap.org/way/1204012499"
+        },
+        "precisionClass": "osm_way_centroid_crowdsourced",
+        "horizontalUncertaintyM": 15,
+        "notes": "OSM 命名 way；即东口广场。",
+        "insideHeroBox300": false,
+        "localOffsetFromHeroCenterM": {
+          "dxEastM": 144.5,
+          "dyNorthM": -183.9
+        }
+      },
+      {
+        "id": "SJ-06",
+        "nameJa": "思い出横丁 北端（青梅街道側）",
+        "nameZh": "回忆横丁北端（朝青梅街道）",
+        "role": "alley_entrance_north",
+        "structureClass": "at_grade_alley",
+        "lon": 139.699594,
+        "lat": 35.693421,
+        "epsg6677": {
+          "eastM": -12103.724,
+          "northM": -34005.186
+        },
+        "groundElevationTpM": 32.1,
+        "groundElevationSource": {
+          "name": "GSI getelevation.php",
+          "dataset": "1m（レーザ）",
+          "retrievedAt": "2026-12-19",
+          "note": "地面 DEM（TP 基准），非轨顶/屋顶标高"
+        },
+        "railTopElevationM": null,
+        "source": {
+          "type": "derived from OpenStreetMap way geometry",
+          "osmRef": "way/103063340 last node",
+          "retrievedAt": "2026-12-19",
+          "license": "ODbL 1.0 © OpenStreetMap contributors",
+          "url": "https://www.openstreetmap.org/way/103063340"
+        },
+        "precisionClass": "derived_outline_extreme_vertex",
+        "horizontalUncertaintyM": 8,
+        "notes": "取思い出横丁 4 条 OSM way 轮廓的最北端点；并非官方“北口”标识，仅作北端位置参考。",
+        "insideHeroBox300": true,
+        "localOffsetFromHeroCenterM": {
+          "dxEastM": -28.5,
+          "dyNorthM": 80.6
+        }
+      },
+      {
+        "id": "SJ-07",
+        "nameJa": "思い出横丁 南端（西口側）",
+        "nameZh": "回忆横丁南端（朝西口）",
+        "role": "alley_entrance_south",
+        "structureClass": "at_grade_alley",
+        "lon": 139.699773,
+        "lat": 35.69261,
+        "epsg6677": {
+          "eastM": -12087.646,
+          "northM": -34095.182
+        },
+        "groundElevationTpM": 36.1,
+        "groundElevationSource": {
+          "name": "GSI getelevation.php",
+          "dataset": "1m（レーザ）",
+          "retrievedAt": "2026-12-19",
+          "note": "地面 DEM（TP 基准），非轨顶/屋顶标高"
+        },
+        "railTopElevationM": null,
+        "source": {
+          "type": "derived from OpenStreetMap way geometry",
+          "osmRef": "way/103063340 first node",
+          "retrievedAt": "2026-12-19",
+          "license": "ODbL 1.0 © OpenStreetMap contributors",
+          "url": "https://www.openstreetmap.org/way/103063340"
+        },
+        "precisionClass": "derived_outline_extreme_vertex",
+        "horizontalUncertaintyM": 8,
+        "notes": "取同 4 条 way 的最南端点；非官方“南口”标识。",
+        "insideHeroBox300": true,
+        "localOffsetFromHeroCenterM": {
+          "dxEastM": -12.4,
+          "dyNorthM": -9.4
+        }
+      },
+      {
+        "id": "SJ-08",
+        "nameJa": "新宿大ガード（山手線・湘南新宿ライン 橋梁）中心",
+        "nameZh": "新宿大 Guard 高架桥中心",
+        "role": "jr_bridge_over_road",
+        "structureClass": "steel_bridge_over_road",
+        "lon": 139.699872,
+        "lat": 35.693596,
+        "epsg6677": {
+          "eastM": -12078.538,
+          "northM": -33985.805
+        },
+        "groundElevationTpM": 31.4,
+        "groundElevationSource": {
+          "name": "GSI getelevation.php",
+          "dataset": "1m（レーザ）",
+          "retrievedAt": "2026-12-19",
+          "note": "地面 DEM（TP 基准），非轨顶/屋顶标高"
+        },
+        "railTopElevationM": null,
+        "source": {
+          "type": "OpenStreetMap (Overpass API)",
+          "osmRef": "way/542310810",
+          "retrievedAt": "2026-12-19",
+          "license": "ODbL 1.0 © OpenStreetMap contributors",
+          "url": "https://www.openstreetmap.org/way/542310810"
+        },
+        "precisionClass": "osm_way_centroid_crowdsourced",
+        "horizontalUncertaintyM": 15,
+        "notes": "OSM「新宿大ガード」way 中心；既有 CP-06 为 (139.69978,35.69372)，相距见 crossCheck。轨顶标高无实测。",
+        "insideHeroBox300": true,
+        "localOffsetFromHeroCenterM": {
+          "dxEastM": -3.3,
+          "dyNorthM": 100
+        }
+      },
+      {
+        "id": "SJ-09",
+        "nameJa": "新宿大ガード西（青梅街道 西口側）",
+        "nameZh": "大 Guard 西侧（青梅街道）",
+        "role": "road_portal_west",
+        "structureClass": "road_underpass_portal",
+        "lon": 139.69913,
+        "lat": 35.693573,
+        "epsg6677": {
+          "eastM": -12145.694,
+          "northM": -33988.265
+        },
+        "groundElevationTpM": 33.4,
+        "groundElevationSource": {
+          "name": "GSI getelevation.php",
+          "dataset": "1m（レーザ）",
+          "retrievedAt": "2026-12-19",
+          "note": "地面 DEM（TP 基准），非轨顶/屋顶标高"
+        },
+        "railTopElevationM": null,
+        "source": {
+          "type": "OpenStreetMap (Overpass API)",
+          "osmRef": "node/1582703045",
+          "retrievedAt": "2026-12-19",
+          "license": "ODbL 1.0 © OpenStreetMap contributors",
+          "url": "https://www.openstreetmap.org/node/1582703045"
+        },
+        "precisionClass": "osm_node_crowdsourced",
+        "horizontalUncertaintyM": 5,
+        "notes": "OSM 站点节点「新宿大ガード西」；青梅街道下穿口西侧位置参考。",
+        "insideHeroBox300": true,
+        "localOffsetFromHeroCenterM": {
+          "dxEastM": -70.5,
+          "dyNorthM": 97.5
+        }
+      },
+      {
+        "id": "SJ-10",
+        "nameJa": "新宿大ガード東（青梅街道 東口側）",
+        "nameZh": "大 Guard 东侧（青梅街道）",
+        "role": "road_portal_east",
+        "structureClass": "road_underpass_portal",
+        "lon": 139.700405,
+        "lat": 35.693554,
+        "epsg6677": {
+          "eastM": -12030.306,
+          "northM": -33990.53
+        },
+        "groundElevationTpM": 32.4,
+        "groundElevationSource": {
+          "name": "GSI getelevation.php",
+          "dataset": "1m（レーザ）",
+          "retrievedAt": "2026-12-19",
+          "note": "地面 DEM（TP 基准），非轨顶/屋顶标高"
+        },
+        "railTopElevationM": null,
+        "source": {
+          "type": "OpenStreetMap (Overpass API)",
+          "osmRef": "node/1582762182",
+          "retrievedAt": "2026-12-19",
+          "license": "ODbL 1.0 © OpenStreetMap contributors",
+          "url": "https://www.openstreetmap.org/node/1582762182"
+        },
+        "precisionClass": "osm_node_crowdsourced",
+        "horizontalUncertaintyM": 5,
+        "notes": "OSM 站点节点「新宿大ガード東」；青梅街道下穿口东侧位置参考。",
+        "insideHeroBox300": true,
+        "localOffsetFromHeroCenterM": {
+          "dxEastM": 44.9,
+          "dyNorthM": 95.2
+        }
+      }
+    ],
+    "crossCheck": {
+      "SJ08_vs_existingCP06_distanceM": 16.1,
+      "note": "OSM 大ガード way 中心与既有 CP-06 相距，二者差异反映 OSM 轮廓中心 vs 既有下穿口取点口径。"
+    },
+    "existingAnchorsConverted": {
+      "sourceFile": "docs/3d-research/shinjuku-anchor-control-points.json（只读）",
+      "note": "既有 9 个走廊控制点 + 4 控制点 + 3 检核点的 EPSG:6677 换算，railTopElevationM 保持 null。",
+      "points": [
+        {
+          "id": "CP-01",
+          "name": "新大久保站北端 / 第三大久保架道桥（大久保通）",
+          "lon": 139.70015,
+          "lat": 35.70115,
+          "epsg6677": {
+            "eastM": -12052.241,
+            "northM": -33147.78
+          },
+          "structureClass": "steel_bridge_over_road",
+          "railTopElevationM": null,
+          "groundDemM": 34.4,
+          "source": "shinjuku-anchor-control-points.json corridorControlPoints (P3.5-3D-W0-S2)"
+        },
+        {
+          "id": "CP-02",
+          "name": "新大久保站台中心（1面2线岛台 · 2番线内环）",
+          "lon": 139.7002,
+          "lat": 35.7007,
+          "epsg6677": {
+            "eastM": -12047.784,
+            "northM": -33197.711
+          },
+          "structureClass": "embankment_station",
+          "railTopElevationM": null,
+          "groundDemM": 35,
+          "source": "shinjuku-anchor-control-points.json corridorControlPoints (P3.5-3D-W0-S2)"
+        },
+        {
+          "id": "CP-03",
+          "name": "新大久保南端路堤（kanto-stations.ts 锚点）",
+          "lon": 139.70019,
+          "lat": 35.70011,
+          "epsg6677": {
+            "eastM": -12048.778,
+            "northM": -33263.165
+          },
+          "structureClass": "embankment",
+          "railTopElevationM": null,
+          "groundDemM": 35.4,
+          "source": "shinjuku-anchor-control-points.json corridorControlPoints (P3.5-3D-W0-S2)"
+        },
+        {
+          "id": "CP-04",
+          "name": "第一大久保架道桥（职安通下穿口）",
+          "lon": 139.69975,
+          "lat": 35.69708,
+          "epsg6677": {
+            "eastM": -12089.053,
+            "northM": -33599.267
+          },
+          "structureClass": "steel_bridge_over_road",
+          "railTopElevationM": null,
+          "groundDemM": 34,
+          "source": "shinjuku-anchor-control-points.json corridorControlPoints (P3.5-3D-W0-S2)"
+        },
+        {
+          "id": "CP-05",
+          "name": "西武新宿并行段 / 淀桥跨线线路桥（山手线最高点）",
+          "lon": 139.6994,
+          "lat": 35.69531,
+          "epsg6677": {
+            "eastM": -12120.995,
+            "northM": -33795.592
+          },
+          "structureClass": "rail_overpass_bridge",
+          "railTopElevationM": null,
+          "groundDemM": 41.1,
+          "source": "shinjuku-anchor-control-points.json corridorControlPoints (P3.5-3D-W0-S2)"
+        },
+        {
+          "id": "CP-06",
+          "name": "新宿大ガード（青梅街道架道桥）下穿口",
+          "lon": 139.69978,
+          "lat": 35.69372,
+          "epsg6677": {
+            "eastM": -12086.845,
+            "northM": -33972.037
+          },
+          "structureClass": "steel_bridge_over_road",
+          "railTopElevationM": null,
+          "groundDemM": 31.5,
+          "source": "shinjuku-anchor-control-points.json corridorControlPoints (P3.5-3D-W0-S2)"
+        },
+        {
+          "id": "CP-07",
+          "name": "回忆横丁 / 角筈ガード（新宿站北咽喉进场端）",
+          "lon": 139.69999,
+          "lat": 35.69264,
+          "epsg6677": {
+            "eastM": -12068.002,
+            "northM": -34091.88
+          },
+          "structureClass": "at_grade_approach",
+          "railTopElevationM": null,
+          "groundDemM": 37.7,
+          "source": "shinjuku-anchor-control-points.json corridorControlPoints (P3.5-3D-W0-S2)"
+        },
+        {
+          "id": "CP-08",
+          "name": "新宿 13/14 番线岛台进站北端（Car 1-4 区）",
+          "lon": 139.70004,
+          "lat": 35.69167,
+          "epsg6677": {
+            "eastM": -12063.623,
+            "northM": -34199.501
+          },
+          "structureClass": "at_grade_station_yard",
+          "railTopElevationM": null,
+          "groundDemM": 37.5,
+          "source": "shinjuku-anchor-control-points.json corridorControlPoints (P3.5-3D-W0-S2)"
+        },
+        {
+          "id": "CP-09",
+          "name": "新宿 13/14 番线中南段停靠参考区（Car 6-11 区）",
+          "lon": 139.70035,
+          "lat": 35.6901,
+          "epsg6677": {
+            "eastM": -12035.803,
+            "northM": -34373.718
+          },
+          "structureClass": "at_grade_station_yard",
+          "railTopElevationM": null,
+          "groundDemM": 37.5,
+          "source": "shinjuku-anchor-control-points.json corridorControlPoints (P3.5-3D-W0-S2)"
+        },
+        {
+          "id": "CP1_EastExit",
+          "name": "sk:place:shinjuku:jr-east-exit",
+          "lon": 139.7009,
+          "lat": 35.6913,
+          "epsg6677": {
+            "eastM": -11985.845,
+            "northM": -34240.655
+          },
+          "role": "control",
+          "groundDemM": 37.9,
+          "railTopElevationM": null,
+          "source": "shinjuku-anchor-control-points.json shinjukuAnchorTransform (P3.5-3D-W0-S2)"
+        },
+        {
+          "id": "CP2_WestExit",
+          "name": "sk:place:shinjuku:jr-west-exit-basement",
+          "lon": 139.699371,
+          "lat": 35.691319,
+          "epsg6677": {
+            "eastM": -12124.224,
+            "northM": -34238.359
+          },
+          "role": "control",
+          "groundDemM": 37.5,
+          "railTopElevationM": null,
+          "source": "shinjuku-anchor-control-points.json shinjukuAnchorTransform (P3.5-3D-W0-S2)"
+        },
+        {
+          "id": "CP3_SouthExit",
+          "name": "sk:place:shinjuku:jr-south-exit",
+          "lon": 139.7003,
+          "lat": 35.6893,
+          "epsg6677": {
+            "eastM": -12040.448,
+            "northM": -34462.466
+          },
+          "role": "control",
+          "groundDemM": 37.5,
+          "railTopElevationM": null,
+          "source": "shinjuku-anchor-control-points.json shinjukuAnchorTransform (P3.5-3D-W0-S2)"
+        },
+        {
+          "id": "CP4_MirainaTower",
+          "name": "sk:place:shinjuku:jr-miraina-tower-outside",
+          "lon": 139.701827,
+          "lat": 35.688795,
+          "epsg6677": {
+            "eastM": -11902.319,
+            "northM": -34518.678
+          },
+          "role": "control",
+          "groundDemM": 35.7,
+          "railTopElevationM": null,
+          "source": "shinjuku-anchor-control-points.json shinjukuAnchorTransform (P3.5-3D-W0-S2)"
+        },
+        {
+          "id": "CHK1_SoutheastExit",
+          "name": "sk:place:shinjuku:jr-southeast-street",
+          "lon": 139.701518,
+          "lat": 35.689626,
+          "epsg6677": {
+            "eastM": -11930.162,
+            "northM": -34426.447
+          },
+          "role": "independent_check",
+          "groundDemM": 37.7,
+          "railTopElevationM": null,
+          "source": "shinjuku-anchor-control-points.json shinjukuAnchorTransform (P3.5-3D-W0-S2)"
+        },
+        {
+          "id": "CHK2_NewSouthBusta",
+          "name": "sk:place:shinjuku:jr-new-south-outside",
+          "lon": 139.7008,
+          "lat": 35.6886,
+          "epsg6677": {
+            "eastM": -11995.3,
+            "northM": -34540.186
+          },
+          "role": "independent_check_centerline_offset",
+          "groundDemM": 36.2,
+          "railTopElevationM": null,
+          "source": "shinjuku-anchor-control-points.json shinjukuAnchorTransform (P3.5-3D-W0-S2)"
+        },
+        {
+          "id": "STRESS_SeibuShinjuku",
+          "name": "sk:place:shinjuku:seibu-shinjuku-1",
+          "lon": 139.700105,
+          "lat": 35.696247,
+          "epsg6677": {
+            "eastM": -12057.052,
+            "northM": -33691.725
+          },
+          "role": "out_of_hull_stretch_stress",
+          "groundDemM": 36.3,
+          "railTopElevationM": null,
+          "source": "shinjuku-anchor-control-points.json shinjukuAnchorTransform (P3.5-3D-W0-S2)"
+        }
+      ]
+    }
+  },
+  "hubFlyToAnchors": {
+    "note": "8 大核心枢纽：取仓内 kanto-stations.ts 车站标记坐标（站标记点，非站台中心）；用于一键飞跃的水平目标，高度/轨高另测。",
+    "hubs": [
+      {
+        "hub": "shinjuku",
+        "stationId": "sk:station:kanto:jr-east-shinjuku",
+        "nameJa": "新宿",
+        "stationCode": "JY17",
+        "lon": 139.70061,
+        "lat": 35.68976,
+        "epsg6677": {
+          "eastM": -12012.322,
+          "northM": -34411.47
+        },
+        "source": "packages/data-kansai kanto-stations.ts coordinates (station marker, not platform center)",
+        "railTopElevationM": null
+      },
+      {
+        "hub": "shibuya",
+        "stationId": "sk:station:kanto:jr-east-shibuya",
+        "nameJa": "渋谷",
+        "stationCode": "JY20",
+        "lon": 139.70174,
+        "lat": 35.65785,
+        "epsg6677": {
+          "eastM": -11914.791,
+          "northM": -37951.766
+        },
+        "source": "packages/data-kansai kanto-stations.ts coordinates (station marker, not platform center)",
+        "railTopElevationM": null
+      },
+      {
+        "hub": "tokyo",
+        "stationId": "sk:station:kanto:jr-east-tokyo",
+        "nameJa": "東京",
+        "stationCode": "JT01",
+        "lon": 139.76664,
+        "lat": 35.68085,
+        "epsg6677": {
+          "eastM": -6036.849,
+          "northM": -35406.032
+        },
+        "source": "packages/data-kansai kanto-stations.ts coordinates (station marker, not platform center)",
+        "railTopElevationM": null
+      },
+      {
+        "hub": "akihabara",
+        "stationId": "sk:station:kanto:jr-east-akihabara",
+        "nameJa": "秋葉原",
+        "stationCode": "JK28",
+        "lon": 139.77292,
+        "lat": 35.69772,
+        "epsg6677": {
+          "eastM": -5467.254,
+          "northM": -33534.805
+        },
+        "source": "packages/data-kansai kanto-stations.ts coordinates (station marker, not platform center)",
+        "railTopElevationM": null
+      },
+      {
+        "hub": "ueno",
+        "stationId": "sk:station:kanto:jr-east-ueno",
+        "nameJa": "上野",
+        "stationCode": "JK30",
+        "lon": 139.77655,
+        "lat": 35.71349,
+        "epsg6677": {
+          "eastM": -5137.736,
+          "northM": -31785.438
+        },
+        "source": "packages/data-kansai kanto-stations.ts coordinates (station marker, not platform center)",
+        "railTopElevationM": null
+      },
+      {
+        "hub": "ikebukuro",
+        "stationId": "sk:station:kanto:jr-east-ikebukuro",
+        "nameJa": "池袋",
+        "stationCode": "JY13",
+        "lon": 139.7105,
+        "lat": 35.72903,
+        "epsg6677": {
+          "eastM": -11111.761,
+          "northM": -30055.919
+        },
+        "source": "packages/data-kansai kanto-stations.ts coordinates (station marker, not platform center)",
+        "railTopElevationM": null
+      },
+      {
+        "hub": "harajuku",
+        "stationId": "sk:station:kanto:jr-east-harajuku",
+        "nameJa": "原宿",
+        "stationCode": "JY19",
+        "lon": 139.70275,
+        "lat": 35.67156,
+        "epsg6677": {
+          "eastM": -11821.322,
+          "northM": -36430.876
+        },
+        "source": "packages/data-kansai kanto-stations.ts coordinates (station marker, not platform center)",
+        "railTopElevationM": null
+      },
+      {
+        "hub": "shinagawa",
+        "stationId": "sk:station:kanto:jr-east-shinagawa",
+        "nameJa": "品川",
+        "stationCode": "JY25",
+        "lon": 139.73844,
+        "lat": 35.62927,
+        "epsg6677": {
+          "eastM": -8594.94,
+          "northM": -41126.299
+        },
+        "source": "packages/data-kansai kanto-stations.ts coordinates (station marker, not platform center)",
+        "railTopElevationM": null
+      }
+    ]
+  },
+  "corridorAudit": {
+    "scope": "只读审计 packages/data-kansai/src/kanto-preview/generated/kanto-segments-1.ts（经 kanto-segments-2.ts、kanto-stations.ts 联合加载；未修改任何文件）",
+    "method": "将各站间 TrackSegment 按链路顺序定向（必要时反转），逐顶点算相邻线段方位角之差（等距圆柱近似），≥150° 记为折返/尖刺，90–150° 记为急弯；同时核对端点到站标记点距离（>150 m 为吸附问题）、多边形长度与 operatingKm、存储顺序是否与 from/to 一致。",
+    "thresholds": {
+      "foldDeg": 150,
+      "sharpTurnDeg": 90,
+      "snapIssueM": 150
+    },
+    "yamanoteLoop": {
+      "expected30Stations": "JY01–JY30",
+      "repoCoverage": {
+        "stationsPresent": 23,
+        "stationsMissing": [
+          {
+            "code": "JY04",
+            "nameJa": "御徒町"
+          },
+          {
+            "code": "JY06",
+            "nameJa": "鶯谷"
+          },
+          {
+            "code": "JY08",
+            "nameJa": "西日暮里"
+          },
+          {
+            "code": "JY26",
+            "nameJa": "高輪ゲートウェイ"
+          },
+          {
+            "code": "JY27",
+            "nameJa": "田町"
+          },
+          {
+            "code": "JY28",
+            "nameJa": "浜松町"
+          },
+          {
+            "code": "JY30",
+            "nameJa": "有楽町"
+          }
+        ],
+        "stationCodeMismatches": [
+          {
+            "nameJa": "東京",
+            "expected": "JY01",
+            "repoStationCode": "JT01"
+          },
+          {
+            "nameJa": "神田",
+            "expected": "JY02",
+            "repoStationCode": "JK27"
+          },
+          {
+            "nameJa": "秋葉原",
+            "expected": "JY03",
+            "repoStationCode": "JK28"
+          },
+          {
+            "nameJa": "上野",
+            "expected": "JY05",
+            "repoStationCode": "JK30"
+          },
+          {
+            "nameJa": "日暮里",
+            "expected": "JY07",
+            "repoStationCode": "JK32"
+          },
+          {
+            "nameJa": "新橋",
+            "expected": "JY29",
+            "repoStationCode": "JT02"
+          }
+        ],
+        "perStation": [
+          {
+            "code": "JY01",
+            "name": "東京",
+            "inRepo": true,
+            "stationId": "sk:station:kanto:jr-east-tokyo",
+            "repoStationCode": "JT01",
+            "coord": [
+              139.76664,
+              35.68085
+            ]
+          },
+          {
+            "code": "JY02",
+            "name": "神田",
+            "inRepo": true,
+            "stationId": "sk:station:kanto:jr-east-kanda",
+            "repoStationCode": "JK27",
+            "coord": [
+              139.77121,
+              35.69258
+            ]
+          },
+          {
+            "code": "JY03",
+            "name": "秋葉原",
+            "inRepo": true,
+            "stationId": "sk:station:kanto:jr-east-akihabara",
+            "repoStationCode": "JK28",
+            "coord": [
+              139.77292,
+              35.69772
+            ]
+          },
+          {
+            "code": "JY04",
+            "name": "御徒町",
+            "inRepo": false,
+            "stationId": null,
+            "repoStationCode": null,
+            "coord": null
+          },
+          {
+            "code": "JY05",
+            "name": "上野",
+            "inRepo": true,
+            "stationId": "sk:station:kanto:jr-east-ueno",
+            "repoStationCode": "JK30",
+            "coord": [
+              139.77655,
+              35.71349
+            ]
+          },
+          {
+            "code": "JY06",
+            "name": "鶯谷",
+            "inRepo": false,
+            "stationId": null,
+            "repoStationCode": null,
+            "coord": null
+          },
+          {
+            "code": "JY07",
+            "name": "日暮里",
+            "inRepo": true,
+            "stationId": "sk:station:kanto:jr-east-nippori",
+            "repoStationCode": "JK32",
+            "coord": [
+              139.77092,
+              35.72776
+            ]
+          },
+          {
+            "code": "JY08",
+            "name": "西日暮里",
+            "inRepo": false,
+            "stationId": null,
+            "repoStationCode": null,
+            "coord": null
+          },
+          {
+            "code": "JY09",
+            "name": "田端",
+            "inRepo": true,
+            "stationId": "sk:station:kanto:jr-east-tabata",
+            "repoStationCode": "JY09",
+            "coord": [
+              139.76248,
+              35.73669
+            ]
+          },
+          {
+            "code": "JY10",
+            "name": "駒込",
+            "inRepo": true,
+            "stationId": "sk:station:kanto:jr-east-komagome",
+            "repoStationCode": "JY10",
+            "coord": [
+              139.74909,
+              35.73736
+            ]
+          },
+          {
+            "code": "JY11",
+            "name": "巣鴨",
+            "inRepo": true,
+            "stationId": "sk:station:kanto:jr-east-sugamo",
+            "repoStationCode": "JY11",
+            "coord": [
+              139.73926,
+              35.73325
+            ]
+          },
+          {
+            "code": "JY12",
+            "name": "大塚",
+            "inRepo": true,
+            "stationId": "sk:station:kanto:jr-east-otsuka",
+            "repoStationCode": "JY12",
+            "coord": [
+              139.72695,
+              35.73203
+            ]
+          },
+          {
+            "code": "JY13",
+            "name": "池袋",
+            "inRepo": true,
+            "stationId": "sk:station:kanto:jr-east-ikebukuro",
+            "repoStationCode": "JY13",
+            "coord": [
+              139.7105,
+              35.72903
+            ]
+          },
+          {
+            "code": "JY14",
+            "name": "目白",
+            "inRepo": true,
+            "stationId": "sk:station:kanto:jr-east-mejiro",
+            "repoStationCode": "JY14",
+            "coord": [
+              139.70596,
+              35.71933
+            ]
+          },
+          {
+            "code": "JY15",
+            "name": "高田馬場",
+            "inRepo": true,
+            "stationId": "sk:station:kanto:jr-east-takadanobaba",
+            "repoStationCode": "JY15",
+            "coord": [
+              139.70403,
+              35.71349
+            ]
+          },
+          {
+            "code": "JY16",
+            "name": "新大久保",
+            "inRepo": true,
+            "stationId": "sk:station:kanto:jr-east-shin-okubo",
+            "repoStationCode": "JY16",
+            "coord": [
+              139.70019,
+              35.70011
+            ]
+          },
+          {
+            "code": "JY17",
+            "name": "新宿",
+            "inRepo": true,
+            "stationId": "sk:station:kanto:jr-east-shinjuku",
+            "repoStationCode": "JY17",
+            "coord": [
+              139.70061,
+              35.68976
+            ]
+          },
+          {
+            "code": "JY18",
+            "name": "代々木",
+            "inRepo": true,
+            "stationId": "sk:station:kanto:jr-east-yoyogi",
+            "repoStationCode": "JY18",
+            "coord": [
+              139.70239,
+              35.68309
+            ]
+          },
+          {
+            "code": "JY19",
+            "name": "原宿",
+            "inRepo": true,
+            "stationId": "sk:station:kanto:jr-east-harajuku",
+            "repoStationCode": "JY19",
+            "coord": [
+              139.70275,
+              35.67156
+            ]
+          },
+          {
+            "code": "JY20",
+            "name": "渋谷",
+            "inRepo": true,
+            "stationId": "sk:station:kanto:jr-east-shibuya",
+            "repoStationCode": "JY20",
+            "coord": [
+              139.70174,
+              35.65785
+            ]
+          },
+          {
+            "code": "JY21",
+            "name": "恵比寿",
+            "inRepo": true,
+            "stationId": "sk:station:kanto:jr-east-ebisu",
+            "repoStationCode": "JY21",
+            "coord": [
+              139.70971,
+              35.64743
+            ]
+          },
+          {
+            "code": "JY22",
+            "name": "目黒",
+            "inRepo": true,
+            "stationId": "sk:station:kanto:jr-east-meguro",
+            "repoStationCode": "JY22",
+            "coord": [
+              139.71562,
+              35.63369
+            ]
+          },
+          {
+            "code": "JY23",
+            "name": "五反田",
+            "inRepo": true,
+            "stationId": "sk:station:kanto:jr-east-gotanda",
+            "repoStationCode": "JY23",
+            "coord": [
+              139.72407,
+              35.62562
+            ]
+          },
+          {
+            "code": "JY24",
+            "name": "大崎",
+            "inRepo": true,
+            "stationId": "sk:station:kanto:jr-east-osaki",
+            "repoStationCode": "JY24",
+            "coord": [
+              139.72761,
+              35.62077
+            ]
+          },
+          {
+            "code": "JY25",
+            "name": "品川",
+            "inRepo": true,
+            "stationId": "sk:station:kanto:jr-east-shinagawa",
+            "repoStationCode": "JY25",
+            "coord": [
+              139.73844,
+              35.62927
+            ]
+          },
+          {
+            "code": "JY26",
+            "name": "高輪ゲートウェイ",
+            "inRepo": false,
+            "stationId": null,
+            "repoStationCode": null,
+            "coord": null
+          },
+          {
+            "code": "JY27",
+            "name": "田町",
+            "inRepo": false,
+            "stationId": null,
+            "repoStationCode": null,
+            "coord": null
+          },
+          {
+            "code": "JY28",
+            "name": "浜松町",
+            "inRepo": false,
+            "stationId": null,
+            "repoStationCode": null,
+            "coord": null
+          },
+          {
+            "code": "JY29",
+            "name": "新橋",
+            "inRepo": true,
+            "stationId": "sk:station:kanto:jr-east-shimbashi",
+            "repoStationCode": "JT02",
+            "coord": [
+              139.75846,
+              35.6663
+            ]
+          },
+          {
+            "code": "JY30",
+            "name": "有楽町",
+            "inRepo": false,
+            "stationId": null,
+            "repoStationCode": null,
+            "coord": null
+          }
+        ],
+        "summary": "仓内以 sk:line:kanto:jr-east-yamanote 注册的只有 16 个区间 / 17 站（品川→大崎→…→田端，外回りのうち西半周）。东半周（田端→日暮里→上野→秋叶原→神田→东京→新桥→品川）仅能由 JR 东北本线/东海道线区间拼接，且缺 7 个山手线站（御徒町、鶯谷、西日暮里、高輪ゲートウェイ、田町、浜松町、有楽町）。因此“山手线全环 30 站”在仓内并不存在，V2-W1-S3 需补站与区间。"
+      },
+      "registeredArc": {
+        "chain": "jr-east-shinagawa → jr-east-osaki → jr-east-gotanda → jr-east-meguro → jr-east-ebisu → jr-east-shibuya → jr-east-harajuku → jr-east-yoyogi → jr-east-shinjuku → jr-east-shin-okubo → jr-east-takadanobaba → jr-east-mejiro → jr-east-ikebukuro → jr-east-otsuka → jr-east-sugamo → jr-east-komagome → jr-east-tabata",
+        "legs": [
+          {
+            "from": "jr-east-shinagawa",
+            "to": "jr-east-osaki",
+            "segmentId": "sk:segment:kanto:jr-east-yamanote--jr-east-shinagawa--jr-east-osaki",
+            "lines": [
+              "jr-east-yamanote"
+            ],
+            "traversal": "stored_order",
+            "vertexCount": 26,
+            "polylineLengthM": 2316.5,
+            "operatingKm": 2,
+            "straightM": 1360.7,
+            "endpointSnapM": {
+              "start": 0,
+              "end": 0
+            },
+            "storedGeometryStartNearFromStationM": 0,
+            "storedGeometryStartNearToStationM": 1360.7,
+            "storedGeometryOrientationOk": true,
+            "maxInternalTurnDeg": 16.9,
+            "maxInternalTurnAt": {
+              "index": 3,
+              "lonLat": [
+                139.73881,
+                35.62549
+              ]
+            }
+          },
+          {
+            "from": "jr-east-osaki",
+            "to": "jr-east-gotanda",
+            "segmentId": "sk:segment:kanto:jr-east-yamanote--jr-east-osaki--jr-east-gotanda",
+            "lines": [
+              "jr-east-yamanote"
+            ],
+            "traversal": "stored_order",
+            "vertexCount": 6,
+            "polylineLengthM": 627.1,
+            "operatingKm": 0.9,
+            "straightM": 627.1,
+            "endpointSnapM": {
+              "start": 0,
+              "end": 0
+            },
+            "storedGeometryStartNearFromStationM": 0,
+            "storedGeometryStartNearToStationM": 627.1,
+            "storedGeometryOrientationOk": true,
+            "maxInternalTurnDeg": 1.8,
+            "maxInternalTurnAt": {
+              "index": 4,
+              "lonLat": [
+                139.72436,
+                35.62526
+              ]
+            }
+          },
+          {
+            "from": "jr-east-gotanda",
+            "to": "jr-east-meguro",
+            "segmentId": "sk:segment:kanto:jr-east-yamanote--jr-east-gotanda--jr-east-meguro",
+            "lines": [
+              "jr-east-yamanote"
+            ],
+            "traversal": "stored_order",
+            "vertexCount": 19,
+            "polylineLengthM": 1448.7,
+            "operatingKm": 1.2,
+            "straightM": 1178.3,
+            "endpointSnapM": {
+              "start": 0,
+              "end": 0
+            },
+            "storedGeometryStartNearFromStationM": 0,
+            "storedGeometryStartNearToStationM": 1178.3,
+            "storedGeometryOrientationOk": true,
+            "maxInternalTurnDeg": 180,
+            "maxInternalTurnAt": {
+              "index": 1,
+              "lonLat": [
+                139.72436,
+                35.62526
+              ]
+            }
+          },
+          {
+            "from": "jr-east-meguro",
+            "to": "jr-east-ebisu",
+            "segmentId": "sk:segment:kanto:jr-east-yamanote--jr-east-meguro--jr-east-ebisu",
+            "lines": [
+              "jr-east-yamanote"
+            ],
+            "traversal": "stored_order",
+            "vertexCount": 19,
+            "polylineLengthM": 1628.4,
+            "operatingKm": 1.5,
+            "straightM": 1618.5,
+            "endpointSnapM": {
+              "start": 0,
+              "end": 0
+            },
+            "storedGeometryStartNearFromStationM": 0,
+            "storedGeometryStartNearToStationM": 1618.5,
+            "storedGeometryOrientationOk": true,
+            "maxInternalTurnDeg": 9.6,
+            "maxInternalTurnAt": {
+              "index": 8,
+              "lonLat": [
+                139.71424,
+                35.63924
+              ]
+            }
+          },
+          {
+            "from": "jr-east-ebisu",
+            "to": "jr-east-shibuya",
+            "segmentId": "sk:segment:kanto:jr-east-yamanote--jr-east-ebisu--jr-east-shibuya",
+            "lines": [
+              "jr-east-yamanote"
+            ],
+            "traversal": "stored_order",
+            "vertexCount": 13,
+            "polylineLengthM": 1369.6,
+            "operatingKm": 1.6,
+            "straightM": 1364.2,
+            "endpointSnapM": {
+              "start": 0,
+              "end": 0
+            },
+            "storedGeometryStartNearFromStationM": 0,
+            "storedGeometryStartNearToStationM": 1364.2,
+            "storedGeometryOrientationOk": true,
+            "maxInternalTurnDeg": 7,
+            "maxInternalTurnAt": {
+              "index": 6,
+              "lonLat": [
+                139.70658,
+                35.65224
+              ]
+            }
+          },
+          {
+            "from": "jr-east-shibuya",
+            "to": "jr-east-harajuku",
+            "segmentId": "sk:segment:kanto:jr-east-yamanote--jr-east-shibuya--jr-east-harajuku",
+            "lines": [
+              "jr-east-yamanote"
+            ],
+            "traversal": "stored_order",
+            "vertexCount": 18,
+            "polylineLengthM": 1848,
+            "operatingKm": 1.2,
+            "straightM": 1527.2,
+            "endpointSnapM": {
+              "start": 0,
+              "end": 0
+            },
+            "storedGeometryStartNearFromStationM": 0,
+            "storedGeometryStartNearToStationM": 1527.2,
+            "storedGeometryOrientationOk": true,
+            "maxInternalTurnDeg": 180,
+            "maxInternalTurnAt": {
+              "index": 1,
+              "lonLat": [
+                139.70221,
+                35.65723
+              ]
+            }
+          },
+          {
+            "from": "jr-east-harajuku",
+            "to": "jr-east-yoyogi",
+            "segmentId": "sk:segment:kanto:jr-east-yamanote--jr-east-harajuku--jr-east-yoyogi",
+            "lines": [
+              "jr-east-yamanote"
+            ],
+            "traversal": "stored_order",
+            "vertexCount": 13,
+            "polylineLengthM": 1318.2,
+            "operatingKm": 1.5,
+            "straightM": 1282.5,
+            "endpointSnapM": {
+              "start": 0,
+              "end": 0
+            },
+            "storedGeometryStartNearFromStationM": 0,
+            "storedGeometryStartNearToStationM": 1282.5,
+            "storedGeometryOrientationOk": true,
+            "maxInternalTurnDeg": 9.1,
+            "maxInternalTurnAt": {
+              "index": 4,
+              "lonLat": [
+                139.70412,
+                35.67552
+              ]
+            }
+          },
+          {
+            "from": "jr-east-yoyogi",
+            "to": "jr-east-shinjuku",
+            "segmentId": "sk:segment:kanto:jr-east-yamanote--jr-east-yoyogi--jr-east-shinjuku",
+            "lines": [
+              "jr-east-yamanote",
+              "jr-east-chuo"
+            ],
+            "traversal": "stored_order",
+            "vertexCount": 11,
+            "polylineLengthM": 1201.7,
+            "operatingKm": 0.7,
+            "straightM": 758.9,
+            "endpointSnapM": {
+              "start": 0,
+              "end": 0
+            },
+            "storedGeometryStartNearFromStationM": 0,
+            "storedGeometryStartNearToStationM": 758.9,
+            "storedGeometryOrientationOk": true,
+            "maxInternalTurnDeg": 169,
+            "maxInternalTurnAt": {
+              "index": 8,
+              "lonLat": [
+                139.70004,
+                35.69167
+              ]
+            }
+          },
+          {
+            "from": "jr-east-shinjuku",
+            "to": "jr-east-shin-okubo",
+            "segmentId": "sk:segment:kanto:jr-east-yamanote--jr-east-shinjuku--jr-east-shin-okubo",
+            "lines": [
+              "jr-east-yamanote"
+            ],
+            "traversal": "stored_order",
+            "vertexCount": 13,
+            "polylineLengthM": 1167.7,
+            "operatingKm": 1.3,
+            "straightM": 1151.5,
+            "endpointSnapM": {
+              "start": 0,
+              "end": 0
+            },
+            "storedGeometryStartNearFromStationM": 0,
+            "storedGeometryStartNearToStationM": 1151.5,
+            "storedGeometryOrientationOk": true,
+            "maxInternalTurnDeg": 12.1,
+            "maxInternalTurnAt": {
+              "index": 1,
+              "lonLat": [
+                139.70004,
+                35.69167
+              ]
+            }
+          },
+          {
+            "from": "jr-east-shin-okubo",
+            "to": "jr-east-takadanobaba",
+            "segmentId": "sk:segment:kanto:jr-east-yamanote--jr-east-shin-okubo--jr-east-takadanobaba",
+            "lines": [
+              "jr-east-yamanote"
+            ],
+            "traversal": "stored_order",
+            "vertexCount": 12,
+            "polylineLengthM": 1638.6,
+            "operatingKm": 1.4,
+            "straightM": 1527.7,
+            "endpointSnapM": {
+              "start": 0,
+              "end": 0
+            },
+            "storedGeometryStartNearFromStationM": 0,
+            "storedGeometryStartNearToStationM": 1527.7,
+            "storedGeometryOrientationOk": true,
+            "maxInternalTurnDeg": 180,
+            "maxInternalTurnAt": {
+              "index": 10,
+              "lonLat": [
+                139.70418,
+                35.71395
+              ]
+            }
+          },
+          {
+            "from": "jr-east-takadanobaba",
+            "to": "jr-east-mejiro",
+            "segmentId": "sk:segment:kanto:jr-east-yamanote--jr-east-takadanobaba--jr-east-mejiro",
+            "lines": [
+              "jr-east-yamanote"
+            ],
+            "traversal": "stored_order",
+            "vertexCount": 8,
+            "polylineLengthM": 672.4,
+            "operatingKm": 0.9,
+            "straightM": 672.3,
+            "endpointSnapM": {
+              "start": 0,
+              "end": 0
+            },
+            "storedGeometryStartNearFromStationM": 0,
+            "storedGeometryStartNearToStationM": 672.3,
+            "storedGeometryOrientationOk": true,
+            "maxInternalTurnDeg": 1.5,
+            "maxInternalTurnAt": {
+              "index": 5,
+              "lonLat": [
+                139.70492,
+                35.7161
+              ]
+            }
+          },
+          {
+            "from": "jr-east-mejiro",
+            "to": "jr-east-ikebukuro",
+            "segmentId": "sk:segment:kanto:jr-east-yamanote--jr-east-mejiro--jr-east-ikebukuro",
+            "lines": [
+              "jr-east-yamanote"
+            ],
+            "traversal": "stored_order",
+            "vertexCount": 6,
+            "polylineLengthM": 1156.4,
+            "operatingKm": 1.2,
+            "straightM": 1153.8,
+            "endpointSnapM": {
+              "start": 0,
+              "end": 0
+            },
+            "storedGeometryStartNearFromStationM": 0,
+            "storedGeometryStartNearToStationM": 1153.8,
+            "storedGeometryOrientationOk": true,
+            "maxInternalTurnDeg": 10.5,
+            "maxInternalTurnAt": {
+              "index": 1,
+              "lonLat": [
+                139.7066,
+                35.72145
+              ]
+            }
+          },
+          {
+            "from": "jr-east-ikebukuro",
+            "to": "jr-east-otsuka",
+            "segmentId": "sk:segment:kanto:jr-east-yamanote--jr-east-ikebukuro--jr-east-otsuka",
+            "lines": [
+              "jr-east-yamanote"
+            ],
+            "traversal": "stored_order",
+            "vertexCount": 15,
+            "polylineLengthM": 1873.5,
+            "operatingKm": 1.8,
+            "straightM": 1521.9,
+            "endpointSnapM": {
+              "start": 0,
+              "end": 0
+            },
+            "storedGeometryStartNearFromStationM": 0,
+            "storedGeometryStartNearToStationM": 1521.9,
+            "storedGeometryOrientationOk": true,
+            "maxInternalTurnDeg": 16.8,
+            "maxInternalTurnAt": {
+              "index": 3,
+              "lonLat": [
+                139.71308,
+                35.73349
+              ]
+            }
+          },
+          {
+            "from": "jr-east-otsuka",
+            "to": "jr-east-sugamo",
+            "segmentId": "sk:segment:kanto:jr-east-yamanote--jr-east-otsuka--jr-east-sugamo",
+            "lines": [
+              "jr-east-yamanote"
+            ],
+            "traversal": "stored_order",
+            "vertexCount": 14,
+            "polylineLengthM": 1190.8,
+            "operatingKm": 1.1,
+            "straightM": 1119.4,
+            "endpointSnapM": {
+              "start": 0,
+              "end": 0
+            },
+            "storedGeometryStartNearFromStationM": 0,
+            "storedGeometryStartNearToStationM": 1119.4,
+            "storedGeometryOrientationOk": true,
+            "maxInternalTurnDeg": 10,
+            "maxInternalTurnAt": {
+              "index": 7,
+              "lonLat": [
+                139.73296,
+                35.73088
+              ]
+            }
+          },
+          {
+            "from": "jr-east-sugamo",
+            "to": "jr-east-komagome",
+            "segmentId": "sk:segment:kanto:jr-east-yamanote--jr-east-sugamo--jr-east-komagome",
+            "lines": [
+              "jr-east-yamanote"
+            ],
+            "traversal": "stored_order",
+            "vertexCount": 8,
+            "polylineLengthM": 998.8,
+            "operatingKm": 0.7,
+            "straightM": 998,
+            "endpointSnapM": {
+              "start": 0,
+              "end": 0
+            },
+            "storedGeometryStartNearFromStationM": 0,
+            "storedGeometryStartNearToStationM": 998,
+            "storedGeometryOrientationOk": true,
+            "maxInternalTurnDeg": 8.7,
+            "maxInternalTurnAt": {
+              "index": 5,
+              "lonLat": [
+                139.74697,
+                35.73634
+              ]
+            }
+          },
+          {
+            "from": "jr-east-komagome",
+            "to": "jr-east-tabata",
+            "segmentId": "sk:segment:kanto:jr-east-yamanote--jr-east-komagome--jr-east-tabata",
+            "lines": [
+              "jr-east-yamanote"
+            ],
+            "traversal": "stored_order",
+            "vertexCount": 14,
+            "polylineLengthM": 1471,
+            "operatingKm": 1.6,
+            "straightM": 1210.8,
+            "endpointSnapM": {
+              "start": 0,
+              "end": 0
+            },
+            "storedGeometryStartNearFromStationM": 0,
+            "storedGeometryStartNearToStationM": 1210.8,
+            "storedGeometryOrientationOk": true,
+            "maxInternalTurnDeg": 26.6,
+            "maxInternalTurnAt": {
+              "index": 8,
+              "lonLat": [
+                139.7585,
+                35.74006
+              ]
+            }
+          }
+        ],
+        "joins": [
+          {
+            "station": "jr-east-osaki",
+            "between": "jr-east-shinagawa→jr-east-osaki | jr-east-osaki→jr-east-gotanda",
+            "turnDeg": 1.7,
+            "gapM": 0
+          },
+          {
+            "station": "jr-east-gotanda",
+            "between": "jr-east-osaki→jr-east-gotanda | jr-east-gotanda→jr-east-meguro",
+            "turnDeg": 180,
+            "gapM": 0
+          },
+          {
+            "station": "jr-east-meguro",
+            "between": "jr-east-gotanda→jr-east-meguro | jr-east-meguro→jr-east-ebisu",
+            "turnDeg": 179.8,
+            "gapM": 0
+          },
+          {
+            "station": "jr-east-ebisu",
+            "between": "jr-east-meguro→jr-east-ebisu | jr-east-ebisu→jr-east-shibuya",
+            "turnDeg": 0.2,
+            "gapM": 0
+          },
+          {
+            "station": "jr-east-shibuya",
+            "between": "jr-east-ebisu→jr-east-shibuya | jr-east-shibuya→jr-east-harajuku",
+            "turnDeg": 180,
+            "gapM": 0
+          },
+          {
+            "station": "jr-east-harajuku",
+            "between": "jr-east-shibuya→jr-east-harajuku | jr-east-harajuku→jr-east-yoyogi",
+            "turnDeg": 180,
+            "gapM": 0
+          },
+          {
+            "station": "jr-east-yoyogi",
+            "between": "jr-east-harajuku→jr-east-yoyogi | jr-east-yoyogi→jr-east-shinjuku",
+            "turnDeg": 3.7,
+            "gapM": 0
+          },
+          {
+            "station": "jr-east-shinjuku",
+            "between": "jr-east-yoyogi→jr-east-shinjuku | jr-east-shinjuku→jr-east-shin-okubo",
+            "turnDeg": 168.8,
+            "gapM": 0
+          },
+          {
+            "station": "jr-east-shin-okubo",
+            "between": "jr-east-shinjuku→jr-east-shin-okubo | jr-east-shin-okubo→jr-east-takadanobaba",
+            "turnDeg": 1.3,
+            "gapM": 0
+          },
+          {
+            "station": "jr-east-takadanobaba",
+            "between": "jr-east-shin-okubo→jr-east-takadanobaba | jr-east-takadanobaba→jr-east-mejiro",
+            "turnDeg": 179.9,
+            "gapM": 0
+          },
+          {
+            "station": "jr-east-mejiro",
+            "between": "jr-east-takadanobaba→jr-east-mejiro | jr-east-mejiro→jr-east-ikebukuro",
+            "turnDeg": 0.4,
+            "gapM": 0
+          },
+          {
+            "station": "jr-east-ikebukuro",
+            "between": "jr-east-mejiro→jr-east-ikebukuro | jr-east-ikebukuro→jr-east-otsuka",
+            "turnDeg": 0.2,
+            "gapM": 0
+          },
+          {
+            "station": "jr-east-otsuka",
+            "between": "jr-east-ikebukuro→jr-east-otsuka | jr-east-otsuka→jr-east-sugamo",
+            "turnDeg": 1.3,
+            "gapM": 0
+          },
+          {
+            "station": "jr-east-sugamo",
+            "between": "jr-east-otsuka→jr-east-sugamo | jr-east-sugamo→jr-east-komagome",
+            "turnDeg": 0.1,
+            "gapM": 0
+          },
+          {
+            "station": "jr-east-komagome",
+            "between": "jr-east-sugamo→jr-east-komagome | jr-east-komagome→jr-east-tabata",
+            "turnDeg": 1,
+            "gapM": 0
+          }
+        ],
+        "foldsAtOrAbove150": [
+          {
+            "leg": "jr-east-gotanda→jr-east-meguro",
+            "vertexIndex": 1,
+            "vertexCount": 19,
+            "lonLat": [
+              139.72436,
+              35.62526
+            ],
+            "turnDeg": 180,
+            "armBeforeM": 47.8,
+            "armAfterM": 47.8,
+            "apexPathDistToLegStartM": 47.8,
+            "apexPathDistToLegEndM": 1400.9
+          },
+          {
+            "leg": "jr-east-gotanda→jr-east-meguro",
+            "vertexIndex": 17,
+            "vertexCount": 19,
+            "lonLat": [
+              139.71551,
+              35.63421
+            ],
+            "turnDeg": 180,
+            "armBeforeM": 58.7,
+            "armAfterM": 58.7,
+            "apexPathDistToLegStartM": 1390.1,
+            "apexPathDistToLegEndM": 58.7
+          },
+          {
+            "station": "jr-east-gotanda",
+            "between": "jr-east-osaki→jr-east-gotanda | jr-east-gotanda→jr-east-meguro",
+            "turnDeg": 180,
+            "gapM": 0,
+            "kind": "leg_join"
+          },
+          {
+            "station": "jr-east-meguro",
+            "between": "jr-east-gotanda→jr-east-meguro | jr-east-meguro→jr-east-ebisu",
+            "turnDeg": 179.8,
+            "gapM": 0,
+            "kind": "leg_join"
+          },
+          {
+            "leg": "jr-east-shibuya→jr-east-harajuku",
+            "vertexIndex": 1,
+            "vertexCount": 18,
+            "lonLat": [
+              139.70221,
+              35.65723
+            ],
+            "turnDeg": 180,
+            "armBeforeM": 81,
+            "armAfterM": 81,
+            "apexPathDistToLegStartM": 81,
+            "apexPathDistToLegEndM": 1767
+          },
+          {
+            "leg": "jr-east-shibuya→jr-east-harajuku",
+            "vertexIndex": 16,
+            "vertexCount": 18,
+            "lonLat": [
+              139.70295,
+              35.6722
+            ],
+            "turnDeg": 180,
+            "armBeforeM": 73.4,
+            "armAfterM": 73.4,
+            "apexPathDistToLegStartM": 1774.5,
+            "apexPathDistToLegEndM": 73.4
+          },
+          {
+            "station": "jr-east-shibuya",
+            "between": "jr-east-ebisu→jr-east-shibuya | jr-east-shibuya→jr-east-harajuku",
+            "turnDeg": 180,
+            "gapM": 0,
+            "kind": "leg_join"
+          },
+          {
+            "station": "jr-east-harajuku",
+            "between": "jr-east-shibuya→jr-east-harajuku | jr-east-harajuku→jr-east-yoyogi",
+            "turnDeg": 180,
+            "gapM": 0,
+            "kind": "leg_join"
+          },
+          {
+            "leg": "jr-east-yoyogi→jr-east-shinjuku",
+            "vertexIndex": 8,
+            "vertexCount": 11,
+            "lonLat": [
+              139.70004,
+              35.69167
+            ],
+            "turnDeg": 169,
+            "armBeforeM": 268.6,
+            "armAfterM": 197.8,
+            "apexPathDistToLegStartM": 982.8,
+            "apexPathDistToLegEndM": 219
+          },
+          {
+            "station": "jr-east-shinjuku",
+            "between": "jr-east-yoyogi→jr-east-shinjuku | jr-east-shinjuku→jr-east-shin-okubo",
+            "turnDeg": 168.8,
+            "gapM": 0,
+            "kind": "leg_join"
+          },
+          {
+            "leg": "jr-east-shin-okubo→jr-east-takadanobaba",
+            "vertexIndex": 10,
+            "vertexCount": 12,
+            "lonLat": [
+              139.70418,
+              35.71395
+            ],
+            "turnDeg": 180,
+            "armBeforeM": 52.9,
+            "armAfterM": 52.9,
+            "apexPathDistToLegStartM": 1585.7,
+            "apexPathDistToLegEndM": 52.9
+          },
+          {
+            "station": "jr-east-takadanobaba",
+            "between": "jr-east-shin-okubo→jr-east-takadanobaba | jr-east-takadanobaba→jr-east-mejiro",
+            "turnDeg": 179.9,
+            "gapM": 0,
+            "kind": "leg_join"
+          }
+        ],
+        "turnsAtOrAbove90": [],
+        "stationSnapIssues": [],
+        "missingLegs": []
+      },
+      "eastHalfCandidatePathViaOtherLines": {
+        "chain": "jr-east-tabata → jr-east-nippori → jr-east-ueno → jr-east-akihabara → jr-east-kanda → jr-east-tokyo → jr-east-shimbashi → jr-east-shinagawa",
+        "legs": [
+          {
+            "from": "jr-east-tabata",
+            "to": "jr-east-nippori",
+            "segmentId": "sk:segment:kanto:jr-east-tohoku--jr-east-nippori--jr-east-tabata",
+            "lines": [
+              "jr-east-tohoku"
+            ],
+            "traversal": "reversed_vs_stored_order",
+            "vertexCount": 16,
+            "polylineLengthM": 1268.6,
+            "operatingKm": 1.3,
+            "straightM": 1251.5,
+            "endpointSnapM": {
+              "start": 0,
+              "end": 0
+            },
+            "storedGeometryStartNearFromStationM": 0,
+            "storedGeometryStartNearToStationM": 1251.5,
+            "storedGeometryOrientationOk": true,
+            "maxInternalTurnDeg": 28.2,
+            "maxInternalTurnAt": {
+              "index": 14,
+              "lonLat": [
+                139.77015,
+                35.72799
+              ]
+            }
+          },
+          {
+            "from": "jr-east-nippori",
+            "to": "jr-east-ueno",
+            "segmentId": "sk:segment:kanto:jr-east-tohoku--jr-east-ueno--jr-east-nippori",
+            "lines": [
+              "jr-east-tohoku"
+            ],
+            "traversal": "reversed_vs_stored_order",
+            "vertexCount": 2,
+            "polylineLengthM": 1666.2,
+            "operatingKm": 2.2,
+            "straightM": 1666.2,
+            "endpointSnapM": {
+              "start": 0,
+              "end": 0
+            },
+            "storedGeometryStartNearFromStationM": 0,
+            "storedGeometryStartNearToStationM": 1666.2,
+            "storedGeometryOrientationOk": true,
+            "maxInternalTurnDeg": 0,
+            "maxInternalTurnAt": null
+          },
+          {
+            "from": "jr-east-ueno",
+            "to": "jr-east-akihabara",
+            "segmentId": "sk:segment:kanto:jr-east-tohoku--jr-east-akihabara--jr-east-ueno",
+            "lines": [
+              "jr-east-tohoku"
+            ],
+            "traversal": "reversed_vs_stored_order",
+            "vertexCount": 2,
+            "polylineLengthM": 1783.9,
+            "operatingKm": 1.6,
+            "straightM": 1783.9,
+            "endpointSnapM": {
+              "start": 0,
+              "end": 0
+            },
+            "storedGeometryStartNearFromStationM": 0,
+            "storedGeometryStartNearToStationM": 1783.9,
+            "storedGeometryOrientationOk": true,
+            "maxInternalTurnDeg": 0,
+            "maxInternalTurnAt": null
+          },
+          {
+            "from": "jr-east-akihabara",
+            "to": "jr-east-kanda",
+            "segmentId": "sk:segment:kanto:jr-east-tohoku--jr-east-kanda--jr-east-akihabara",
+            "lines": [
+              "jr-east-tohoku"
+            ],
+            "traversal": "reversed_vs_stored_order",
+            "vertexCount": 7,
+            "polylineLengthM": 596.5,
+            "operatingKm": 0.7,
+            "straightM": 592,
+            "endpointSnapM": {
+              "start": 0,
+              "end": 0
+            },
+            "storedGeometryStartNearFromStationM": 0,
+            "storedGeometryStartNearToStationM": 592,
+            "storedGeometryOrientationOk": true,
+            "maxInternalTurnDeg": 7.7,
+            "maxInternalTurnAt": {
+              "index": 2,
+              "lonLat": [
+                139.77268,
+                35.69586
+              ]
+            }
+          },
+          {
+            "from": "jr-east-kanda",
+            "to": "jr-east-tokyo",
+            "segmentId": "sk:segment:kanto:jr-east-tohoku--jr-east-tokyo--jr-east-kanda",
+            "lines": [
+              "jr-east-tohoku",
+              "jr-east-chuo"
+            ],
+            "traversal": "reversed_vs_stored_order",
+            "vertexCount": 8,
+            "polylineLengthM": 1646.2,
+            "operatingKm": 1.3,
+            "straightM": 1368.1,
+            "endpointSnapM": {
+              "start": 0,
+              "end": 0
+            },
+            "storedGeometryStartNearFromStationM": 0,
+            "storedGeometryStartNearToStationM": 1368.1,
+            "storedGeometryOrientationOk": true,
+            "maxInternalTurnDeg": 179.9,
+            "maxInternalTurnAt": {
+              "index": 6,
+              "lonLat": [
+                139.76621,
+                35.67965
+              ]
+            }
+          },
+          {
+            "from": "jr-east-tokyo",
+            "to": "jr-east-shimbashi",
+            "segmentId": "sk:segment:kanto:jr-east-tokaido--jr-east-tokyo--jr-east-shimbashi",
+            "lines": [
+              "jr-east-tokaido"
+            ],
+            "traversal": "stored_order",
+            "vertexCount": 2,
+            "polylineLengthM": 1778.6,
+            "operatingKm": 1.9,
+            "straightM": 1778.6,
+            "endpointSnapM": {
+              "start": 0,
+              "end": 0
+            },
+            "storedGeometryStartNearFromStationM": 0,
+            "storedGeometryStartNearToStationM": 1778.6,
+            "storedGeometryOrientationOk": true,
+            "maxInternalTurnDeg": 0,
+            "maxInternalTurnAt": null
+          },
+          {
+            "from": "jr-east-shimbashi",
+            "to": "jr-east-shinagawa",
+            "segmentId": "sk:segment:kanto:jr-east-tokaido--jr-east-shimbashi--jr-east-shinagawa",
+            "lines": [
+              "jr-east-tokaido"
+            ],
+            "traversal": "stored_order",
+            "vertexCount": 58,
+            "polylineLengthM": 5802.7,
+            "operatingKm": 4.9,
+            "straightM": 4497.4,
+            "endpointSnapM": {
+              "start": 0,
+              "end": 0
+            },
+            "storedGeometryStartNearFromStationM": 0,
+            "storedGeometryStartNearToStationM": 4497.4,
+            "storedGeometryOrientationOk": true,
+            "maxInternalTurnDeg": 169,
+            "maxInternalTurnAt": {
+              "index": 54,
+              "lonLat": [
+                139.73881,
+                35.62549
+              ]
+            }
+          }
+        ],
+        "joins": [
+          {
+            "station": "jr-east-nippori",
+            "between": "jr-east-tabata→jr-east-nippori | jr-east-nippori→jr-east-ueno",
+            "turnDeg": 52,
+            "gapM": 0
+          },
+          {
+            "station": "jr-east-ueno",
+            "between": "jr-east-nippori→jr-east-ueno | jr-east-ueno→jr-east-akihabara",
+            "turnDeg": 28.3,
+            "gapM": 0
+          },
+          {
+            "station": "jr-east-akihabara",
+            "between": "jr-east-ueno→jr-east-akihabara | jr-east-akihabara→jr-east-kanda",
+            "turnDeg": 6.5,
+            "gapM": 0
+          },
+          {
+            "station": "jr-east-kanda",
+            "between": "jr-east-akihabara→jr-east-kanda | jr-east-kanda→jr-east-tokyo",
+            "turnDeg": 1,
+            "gapM": 0
+          },
+          {
+            "station": "jr-east-tokyo",
+            "between": "jr-east-kanda→jr-east-tokyo | jr-east-tokyo→jr-east-shimbashi",
+            "turnDeg": 171.7,
+            "gapM": 0
+          },
+          {
+            "station": "jr-east-shimbashi",
+            "between": "jr-east-tokyo→jr-east-shimbashi | jr-east-shimbashi→jr-east-shinagawa",
+            "turnDeg": 168.2,
+            "gapM": 0
+          }
+        ],
+        "foldsAtOrAbove150": [
+          {
+            "leg": "jr-east-kanda→jr-east-tokyo",
+            "vertexIndex": 6,
+            "vertexCount": 8,
+            "lonLat": [
+              139.76621,
+              35.67965
+            ],
+            "turnDeg": 179.9,
+            "armBeforeM": 304.8,
+            "armAfterM": 139,
+            "apexPathDistToLegStartM": 1507.3,
+            "apexPathDistToLegEndM": 139
+          },
+          {
+            "station": "jr-east-tokyo",
+            "between": "jr-east-kanda→jr-east-tokyo | jr-east-tokyo→jr-east-shimbashi",
+            "turnDeg": 171.7,
+            "gapM": 0,
+            "kind": "leg_join"
+          },
+          {
+            "leg": "jr-east-shimbashi→jr-east-shinagawa",
+            "vertexIndex": 1,
+            "vertexCount": 58,
+            "lonLat": [
+              139.75866,
+              35.66702
+            ],
+            "turnDeg": 163.3,
+            "armBeforeM": 82.1,
+            "armAfterM": 181.7,
+            "apexPathDistToLegStartM": 82.1,
+            "apexPathDistToLegEndM": 5720.6
+          },
+          {
+            "leg": "jr-east-shimbashi→jr-east-shinagawa",
+            "vertexIndex": 54,
+            "vertexCount": 58,
+            "lonLat": [
+              139.73881,
+              35.62549
+            ],
+            "turnDeg": 169,
+            "armBeforeM": 45.6,
+            "armAfterM": 65.6,
+            "apexPathDistToLegStartM": 5380.4,
+            "apexPathDistToLegEndM": 422.3
+          },
+          {
+            "station": "jr-east-shimbashi",
+            "between": "jr-east-tokyo→jr-east-shimbashi | jr-east-shimbashi→jr-east-shinagawa",
+            "turnDeg": 168.2,
+            "gapM": 0,
+            "kind": "leg_join"
+          }
+        ],
+        "turnsAtOrAbove90": [],
+        "stationSnapIssues": [],
+        "missingLegs": []
+      }
+    },
+    "chuoRapidShinjukuTokyo": {
+      "expectedStationOrder": [
+        "新宿",
+        "四ツ谷",
+        "御茶ノ水",
+        "神田",
+        "東京"
+      ],
+      "repoStructure": "仓内无“新宿→四ツ谷”直连区间：以 新宿→代々木（与山手线共用）+ 代々木→四ツ谷（实际存储方向为 四ツ谷→代々木）两段拼接，物理上与中央线自新宿南行再向东转往千駄ヶ谷方向一致（折合 0.7+3.0 km ≈ 实际 3.6 km）。",
+      "chain": {
+        "chain": "jr-east-shinjuku → jr-east-yoyogi → jr-east-yotsuya → jr-east-ochanomizu → jr-east-kanda → jr-east-tokyo",
+        "legs": [
+          {
+            "from": "jr-east-shinjuku",
+            "to": "jr-east-yoyogi",
+            "segmentId": "sk:segment:kanto:jr-east-yamanote--jr-east-yoyogi--jr-east-shinjuku",
+            "lines": [
+              "jr-east-yamanote",
+              "jr-east-chuo"
+            ],
+            "traversal": "reversed_vs_stored_order",
+            "vertexCount": 11,
+            "polylineLengthM": 1201.7,
+            "operatingKm": 0.7,
+            "straightM": 758.9,
+            "endpointSnapM": {
+              "start": 0,
+              "end": 0
+            },
+            "storedGeometryStartNearFromStationM": 0,
+            "storedGeometryStartNearToStationM": 758.9,
+            "storedGeometryOrientationOk": true,
+            "maxInternalTurnDeg": 169,
+            "maxInternalTurnAt": {
+              "index": 2,
+              "lonLat": [
+                139.70004,
+                35.69167
+              ]
+            }
+          },
+          {
+            "from": "jr-east-yoyogi",
+            "to": "jr-east-yotsuya",
+            "segmentId": "sk:segment:kanto:jr-east-chuo--jr-east-yotsuya--jr-east-yoyogi",
+            "lines": [
+              "jr-east-chuo"
+            ],
+            "traversal": "reversed_vs_stored_order",
+            "vertexCount": 36,
+            "polylineLengthM": 3104.6,
+            "operatingKm": 3,
+            "straightM": 2570.2,
+            "endpointSnapM": {
+              "start": 0,
+              "end": 0
+            },
+            "storedGeometryStartNearFromStationM": 0,
+            "storedGeometryStartNearToStationM": 2570.2,
+            "storedGeometryOrientationOk": true,
+            "maxInternalTurnDeg": 180,
+            "maxInternalTurnAt": {
+              "index": 34,
+              "lonLat": [
+                139.73087,
+                35.68661
+              ]
+            }
+          },
+          {
+            "from": "jr-east-yotsuya",
+            "to": "jr-east-ochanomizu",
+            "segmentId": "sk:segment:kanto:jr-east-chuo--jr-east-ochanomizu--jr-east-yotsuya",
+            "lines": [
+              "jr-east-chuo"
+            ],
+            "traversal": "reversed_vs_stored_order",
+            "vertexCount": 44,
+            "polylineLengthM": 4252,
+            "operatingKm": 4,
+            "straightM": 3548.8,
+            "endpointSnapM": {
+              "start": 0,
+              "end": 0
+            },
+            "storedGeometryStartNearFromStationM": 0,
+            "storedGeometryStartNearToStationM": 3548.8,
+            "storedGeometryOrientationOk": true,
+            "maxInternalTurnDeg": 18,
+            "maxInternalTurnAt": {
+              "index": 39,
+              "lonLat": [
+                139.76174,
+                35.7011
+              ]
+            }
+          },
+          {
+            "from": "jr-east-ochanomizu",
+            "to": "jr-east-kanda",
+            "segmentId": "sk:segment:kanto:jr-east-chuo--jr-east-kanda--jr-east-ochanomizu",
+            "lines": [
+              "jr-east-chuo"
+            ],
+            "traversal": "reversed_vs_stored_order",
+            "vertexCount": 12,
+            "polylineLengthM": 982.1,
+            "operatingKm": 1.3,
+            "straightM": 863.2,
+            "endpointSnapM": {
+              "start": 0,
+              "end": 0
+            },
+            "storedGeometryStartNearFromStationM": 0,
+            "storedGeometryStartNearToStationM": 863.2,
+            "storedGeometryOrientationOk": true,
+            "maxInternalTurnDeg": 20.4,
+            "maxInternalTurnAt": {
+              "index": 7,
+              "lonLat": [
+                139.77161,
+                35.69552
+              ]
+            }
+          },
+          {
+            "from": "jr-east-kanda",
+            "to": "jr-east-tokyo",
+            "segmentId": "sk:segment:kanto:jr-east-tohoku--jr-east-tokyo--jr-east-kanda",
+            "lines": [
+              "jr-east-tohoku",
+              "jr-east-chuo"
+            ],
+            "traversal": "reversed_vs_stored_order",
+            "vertexCount": 8,
+            "polylineLengthM": 1646.2,
+            "operatingKm": 1.3,
+            "straightM": 1368.1,
+            "endpointSnapM": {
+              "start": 0,
+              "end": 0
+            },
+            "storedGeometryStartNearFromStationM": 0,
+            "storedGeometryStartNearToStationM": 1368.1,
+            "storedGeometryOrientationOk": true,
+            "maxInternalTurnDeg": 179.9,
+            "maxInternalTurnAt": {
+              "index": 6,
+              "lonLat": [
+                139.76621,
+                35.67965
+              ]
+            }
+          }
+        ],
+        "joins": [
+          {
+            "station": "jr-east-yoyogi",
+            "between": "jr-east-shinjuku→jr-east-yoyogi | jr-east-yoyogi→jr-east-yotsuya",
+            "turnDeg": 16.7,
+            "gapM": 0
+          },
+          {
+            "station": "jr-east-yotsuya",
+            "between": "jr-east-yoyogi→jr-east-yotsuya | jr-east-yotsuya→jr-east-ochanomizu",
+            "turnDeg": 180,
+            "gapM": 0
+          },
+          {
+            "station": "jr-east-ochanomizu",
+            "between": "jr-east-yotsuya→jr-east-ochanomizu | jr-east-ochanomizu→jr-east-kanda",
+            "turnDeg": 5.7,
+            "gapM": 0
+          },
+          {
+            "station": "jr-east-kanda",
+            "between": "jr-east-ochanomizu→jr-east-kanda | jr-east-kanda→jr-east-tokyo",
+            "turnDeg": 1,
+            "gapM": 0
+          }
+        ],
+        "foldsAtOrAbove150": [
+          {
+            "leg": "jr-east-shinjuku→jr-east-yoyogi",
+            "vertexIndex": 2,
+            "vertexCount": 11,
+            "lonLat": [
+              139.70004,
+              35.69167
+            ],
+            "turnDeg": 169,
+            "armBeforeM": 197.8,
+            "armAfterM": 268.6,
+            "apexPathDistToLegStartM": 219,
+            "apexPathDistToLegEndM": 982.8
+          },
+          {
+            "leg": "jr-east-yoyogi→jr-east-yotsuya",
+            "vertexIndex": 34,
+            "vertexCount": 36,
+            "lonLat": [
+              139.73087,
+              35.68661
+            ],
+            "turnDeg": 180,
+            "armBeforeM": 77.6,
+            "armAfterM": 77.6,
+            "apexPathDistToLegStartM": 3027,
+            "apexPathDistToLegEndM": 77.6
+          },
+          {
+            "station": "jr-east-yotsuya",
+            "between": "jr-east-yoyogi→jr-east-yotsuya | jr-east-yotsuya→jr-east-ochanomizu",
+            "turnDeg": 180,
+            "gapM": 0,
+            "kind": "leg_join"
+          },
+          {
+            "leg": "jr-east-kanda→jr-east-tokyo",
+            "vertexIndex": 6,
+            "vertexCount": 8,
+            "lonLat": [
+              139.76621,
+              35.67965
+            ],
+            "turnDeg": 179.9,
+            "armBeforeM": 304.8,
+            "armAfterM": 139,
+            "apexPathDistToLegStartM": 1507.3,
+            "apexPathDistToLegEndM": 139
+          }
+        ],
+        "turnsAtOrAbove90": [],
+        "stationSnapIssues": [],
+        "missingLegs": []
+      },
+      "logicalDirectLegsCheck": {
+        "chain": "jr-east-shinjuku → jr-east-yotsuya → jr-east-ochanomizu → jr-east-kanda → jr-east-tokyo",
+        "legs": [
+          {
+            "from": "jr-east-yotsuya",
+            "to": "jr-east-ochanomizu",
+            "segmentId": "sk:segment:kanto:jr-east-chuo--jr-east-ochanomizu--jr-east-yotsuya",
+            "lines": [
+              "jr-east-chuo"
+            ],
+            "traversal": "reversed_vs_stored_order",
+            "vertexCount": 44,
+            "polylineLengthM": 4252,
+            "operatingKm": 4,
+            "straightM": 3548.8,
+            "endpointSnapM": {
+              "start": 0,
+              "end": 0
+            },
+            "storedGeometryStartNearFromStationM": 0,
+            "storedGeometryStartNearToStationM": 3548.8,
+            "storedGeometryOrientationOk": true,
+            "maxInternalTurnDeg": 18,
+            "maxInternalTurnAt": {
+              "index": 39,
+              "lonLat": [
+                139.76174,
+                35.7011
+              ]
+            }
+          },
+          {
+            "from": "jr-east-ochanomizu",
+            "to": "jr-east-kanda",
+            "segmentId": "sk:segment:kanto:jr-east-chuo--jr-east-kanda--jr-east-ochanomizu",
+            "lines": [
+              "jr-east-chuo"
+            ],
+            "traversal": "reversed_vs_stored_order",
+            "vertexCount": 12,
+            "polylineLengthM": 982.1,
+            "operatingKm": 1.3,
+            "straightM": 863.2,
+            "endpointSnapM": {
+              "start": 0,
+              "end": 0
+            },
+            "storedGeometryStartNearFromStationM": 0,
+            "storedGeometryStartNearToStationM": 863.2,
+            "storedGeometryOrientationOk": true,
+            "maxInternalTurnDeg": 20.4,
+            "maxInternalTurnAt": {
+              "index": 7,
+              "lonLat": [
+                139.77161,
+                35.69552
+              ]
+            }
+          },
+          {
+            "from": "jr-east-kanda",
+            "to": "jr-east-tokyo",
+            "segmentId": "sk:segment:kanto:jr-east-tohoku--jr-east-tokyo--jr-east-kanda",
+            "lines": [
+              "jr-east-tohoku",
+              "jr-east-chuo"
+            ],
+            "traversal": "reversed_vs_stored_order",
+            "vertexCount": 8,
+            "polylineLengthM": 1646.2,
+            "operatingKm": 1.3,
+            "straightM": 1368.1,
+            "endpointSnapM": {
+              "start": 0,
+              "end": 0
+            },
+            "storedGeometryStartNearFromStationM": 0,
+            "storedGeometryStartNearToStationM": 1368.1,
+            "storedGeometryOrientationOk": true,
+            "maxInternalTurnDeg": 179.9,
+            "maxInternalTurnAt": {
+              "index": 6,
+              "lonLat": [
+                139.76621,
+                35.67965
+              ]
+            }
+          }
+        ],
+        "joins": [
+          {
+            "station": "jr-east-ochanomizu",
+            "between": "jr-east-yotsuya→jr-east-ochanomizu | jr-east-ochanomizu→jr-east-kanda",
+            "turnDeg": 5.7,
+            "gapM": 0
+          },
+          {
+            "station": "jr-east-kanda",
+            "between": "jr-east-ochanomizu→jr-east-kanda | jr-east-kanda→jr-east-tokyo",
+            "turnDeg": 1,
+            "gapM": 0
+          }
+        ],
+        "foldsAtOrAbove150": [
+          {
+            "leg": "jr-east-kanda→jr-east-tokyo",
+            "vertexIndex": 6,
+            "vertexCount": 8,
+            "lonLat": [
+              139.76621,
+              35.67965
+            ],
+            "turnDeg": 179.9,
+            "armBeforeM": 304.8,
+            "armAfterM": 139,
+            "apexPathDistToLegStartM": 1507.3,
+            "apexPathDistToLegEndM": 139
+          }
+        ],
+        "turnsAtOrAbove90": [],
+        "stationSnapIssues": [],
+        "missingLegs": [
+          "jr-east-shinjuku→jr-east-yotsuya"
+        ]
+      }
+    },
+    "findings": [
+      {
+        "id": "F1",
+        "severity": "high",
+        "title": "车站标记点吸附尖刺（out-and-back spur）",
+        "detail": "多处区间端部几何先越过站标记点或绕到轨道外再折回标记点：deg 为 169°–180°，臂长 45–305 m。其中 180° 者为重复顶点（折回点与前一顶点完全相同），169° 者为不等臂。通过车站时列车会沿尖刺走“进—退—进”，导致车头朝向翻转、里程计异常。",
+        "instances": [
+          {
+            "segment": "五反田↔目黒",
+            "vertexIndex": [
+              1,
+              17
+            ],
+            "turnDeg": 180,
+            "armM": [
+              47.8,
+              58.7
+            ]
+          },
+          {
+            "segment": "渋谷→原宿",
+            "vertexIndex": [
+              1,
+              16
+            ],
+            "turnDeg": 180,
+            "armM": [
+              81,
+              73.4
+            ]
+          },
+          {
+            "segment": "代々木→新宿（亦被中央线共用）",
+            "vertexIndex": [
+              8
+            ],
+            "turnDeg": 169,
+            "armM": [
+              268.6,
+              197.8
+            ],
+            "note": "尖刺顶点 (139.70004,35.69167) 在新宿站标记点正北约 198 m，即原 169° 缺陷；山手线 新宿→新大久保 接合处 168.8°"
+          },
+          {
+            "segment": "新大久保→高田馬場",
+            "vertexIndex": [
+              10
+            ],
+            "turnDeg": 180,
+            "armM": [
+              52.9,
+              52.9
+            ]
+          },
+          {
+            "segment": "四ツ谷→代々木（中央线）",
+            "vertexIndex": [
+              34
+            ],
+            "turnDeg": 180,
+            "armM": [
+              77.6,
+              77.6
+            ],
+            "note": "正向（四ツ谷→代々木）为端部 vertex1"
+          },
+          {
+            "segment": "東京→神田（东北线与中央线共用）",
+            "vertexIndex": [
+              6
+            ],
+            "turnDeg": 179.9,
+            "armM": [
+              304.8,
+              139
+            ],
+            "note": "东京站标记点南侧约 139 m 的尖刺"
+          },
+          {
+            "segment": "新橋→品川（东海道线）",
+            "vertexIndex": [
+              1,
+              54
+            ],
+            "turnDeg": [
+              163.3,
+              169
+            ],
+            "armM": [
+              [
+                82.1,
+                181.7
+              ],
+              [
+                45.6,
+                65.6
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "F2",
+        "severity": "medium",
+        "title": "东半周山手线缺站与低精度直线段",
+        "detail": "日暮里→上野、上野→秋叶原、東京→新橋 均仅 2 个顶点（直线弦），长度 1.7–1.8 km，不适合 3D 轨道几何；缺 7 个 JY 站。"
+      },
+      {
+        "id": "F3",
+        "severity": "low",
+        "title": "站码不一致",
+        "detail": "东京/神田/秋叶原/上野/日暮里/新桥在仓内 stationCode 为东北/东海道线码（JT/JK），非山手线 JY 码；仅编码口径问题，不影响几何。"
+      }
+    ],
+    "cleanupChecklistForV2W1S3": [
+      "对列出的每个尖刺：删除折回顶点，将站标记点投影到相邻轨道中心线上，并保证每个站间区间端点位于轨道上（端点吸附距离 ≤ 150 m 目前均满足，但应改为“沿轨投影”而非“强行拉到标记点”）",
+      "新宿：重做 代々木→新宿→新大久保，使通过站时无 169° 回折；站台 13/14 番线参照 shinjuku-anchor-control-points.json CP-08/CP-09",
+      "补齐 7 个缺失 JY 站及相邻区间，并以实测折线替换 2 顶点直线弦",
+      "统一 JY 站码口径",
+      "保持 operatingKm 与折线长度差异说明（见各 leg 的 polylineLengthM vs operatingKm）"
+    ]
+  }
+}

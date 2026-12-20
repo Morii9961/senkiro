@@ -2,12 +2,18 @@ import {
   type ConfirmJourneyRidesInput,
   type JourneyRideInput,
   type Locale,
+  type RailLine,
   resolveLocalizedName,
   type SkId,
   type TrackGraph,
 } from '@senkiro/contracts';
-import { formatTemplate, LineBadge } from '@senkiro/ui-kit';
+import { formatTemplate } from '@senkiro/ui-kit';
 import { useMemo, useRef, useState } from 'react';
+import {
+  RailLineSymbol,
+  StationNumberMarks,
+  stationNumbersFor,
+} from '../official-symbols/rail-marks.tsx';
 import { ROUTE_COPY } from '../route/route-messages.ts';
 import { formatHeadway } from '../route/route-query.ts';
 import type { JourneyVehicleSummary } from './JourneyTimeline.tsx';
@@ -48,6 +54,14 @@ export interface ManualRideComposerProps {
 function stationLabel(graph: TrackGraph, id: SkId<'station'>, lang: Locale): string {
   const s = graph.stations.find((item) => item.id === id);
   return s ? resolveLocalizedName(s.names, lang).text : id;
+}
+
+/** Verified number of a station on one line, for its badge (none when not on record). */
+function numbersOn(graph: TrackGraph, stationId: SkId<'station'>, line: RailLine | undefined) {
+  const station = graph.stations.find((item) => item.id === stationId);
+  return station === undefined || line === undefined
+    ? []
+    : stationNumbersFor(station, [line], [line.id]);
 }
 
 function lineLabel(graph: TrackGraph, id: SkId<'line'>, lang: Locale): string {
@@ -129,6 +143,7 @@ export function ManualRideComposer({
     () => listLineOrderedSegments(trackGraph, selectedLineId),
     [trackGraph, selectedLineId],
   );
+  const selectedLine = trackGraph.lines.find((line) => line.id === selectedLineId);
 
   const analysis = useMemo(
     () => analyzeSegmentSelection(trackGraph, selectedSegmentIds, direction, selectedLineId),
@@ -466,9 +481,7 @@ export function ManualRideComposer({
                 <div className={styles.reviewLegHead}>
                   <strong>
                     #{idx + 1}{' '}
-                    {legLine
-                      ? resolveLocalizedName(legLine.names, lang).text
-                      : (leg.legId ?? 'Leg')}
+                    {legLine ? <RailLineSymbol line={legLine} lang={lang} /> : (leg.legId ?? 'Leg')}
                   </strong>
                   <div className={styles.reviewBadges}>
                     <span
@@ -489,8 +502,18 @@ export function ManualRideComposer({
 
                 {leg.originStationId && leg.destinationStationId ? (
                   <div className={styles.reviewEndpoints} data-leg-endpoints={leg.key}>
-                    {stationLabel(trackGraph, leg.originStationId, lang)} →{' '}
-                    {stationLabel(trackGraph, leg.destinationStationId, lang)}
+                    {stationLabel(trackGraph, leg.originStationId, lang)}
+                    <StationNumberMarks
+                      numbers={numbersOn(trackGraph, leg.originStationId, legLine)}
+                      lang={lang}
+                      className={styles.stationMarks}
+                    />{' '}
+                    → {stationLabel(trackGraph, leg.destinationStationId, lang)}
+                    <StationNumberMarks
+                      numbers={numbersOn(trackGraph, leg.destinationStationId, legLine)}
+                      lang={lang}
+                      className={styles.stationMarks}
+                    />
                   </div>
                 ) : null}
 
@@ -667,6 +690,11 @@ export function ManualRideComposer({
                   </option>
                 ))}
               </select>
+              {selectedLine ? (
+                <span className={styles.selectedLineSymbol} data-selected-line-symbol="">
+                  <RailLineSymbol line={selectedLine} lang={lang} />
+                </span>
+              ) : null}
             </label>
 
             <div className={styles.field}>
@@ -771,16 +799,7 @@ export function ManualRideComposer({
               <span className={styles.echoLines}>
                 {analysis.lineIds.map((lid) => {
                   const line = trackGraph.lines.find((l) => l.id === lid);
-                  return line ? (
-                    <LineBadge
-                      key={lid}
-                      lineName={lineLabel(trackGraph, lid, lang)}
-                      color={line.color ?? '#4f5662'}
-                      prefix={line.stationCodePrefix}
-                      lang={lang}
-                      size="sm"
-                    />
-                  ) : null;
+                  return line ? <RailLineSymbol key={lid} line={line} lang={lang} /> : null;
                 })}
               </span>
             </div>

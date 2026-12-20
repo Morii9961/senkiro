@@ -32,6 +32,9 @@ importers:
       '@senkiro/contracts':
         specifier: workspace:*
         version: link:../../packages/contracts
+      '@senkiro/data-japan':
+        specifier: workspace:*
+        version: link:../../packages/data-japan
       '@senkiro/data-kansai':
         specifier: workspace:*
         version: link:../../packages/data-kansai
@@ -156,6 +159,22 @@ importers:
       zod:
         specifier: ^4.6.7
         version: 4.6.7
+
+  packages/data-japan:
+    dependencies:
+      '@senkiro/contracts':
+        specifier: workspace:*
+        version: link:../contracts
+    devDependencies:
+      '@senkiro/data-kansai':
+        specifier: workspace:*
+        version: link:../data-kansai
+      '@senkiro/data-pipeline':
+        specifier: workspace:*
+        version: link:../data-pipeline
+      '@types/node':
+        specifier: ^24.19.4
+        version: 24.19.4
 
   packages/data-kansai:
     dependencies:
@@ -313,6 +332,9 @@ importers:
 
   packages/rail-3d-scene:
     dependencies:
+      3d-tiles-renderer:
+        specifier: ^0.5.5
+        version: 0.5.5(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(three@0.187.0)
       '@senkiro/contracts':
         specifier: workspace:*
         version: link:../contracts
@@ -325,6 +347,12 @@ importers:
       '@senkiro/rail-3d-core':
         specifier: workspace:*
         version: link:../rail-3d-core
+      n8ao:
+        specifier: ^2.1.2
+        version: 2.1.2(postprocessing@6.39.6(three@0.187.0))(three@0.187.0)
+      postprocessing:
+        specifier: ^6.39.6
+        version: 6.39.6(three@0.187.0)
       three:
         specifier: 0.187.0
         version: 0.187.0
@@ -477,6 +505,32 @@ importers:
         version: 8.4.0(@types/node@24.19.4)
 
 packages:
+
+  3d-tiles-renderer@0.5.5:
+    resolution: {integrity: sha512-d6UNwdoZbPAcDatyvuX93RrNEPegLoKl6DbzmrFzREqV4riohpUXj5QSN7Pmfv72jc3Z3x75m/jHLsldR/qpdw==}
+    peerDependencies:
+      '@babylonjs/core': '>=8.0.0'
+      '@babylonjs/loaders': '>=8.0.0'
+      '@react-three/fiber': ^8.17.9 || ^9.0.0
+      playcanvas: '>=2.23.0'
+      react: ^18.3.1 || ^19.0.0
+      react-dom: ^18.3.1 || ^19.0.0
+      three: '>=0.167.0'
+    peerDependenciesMeta:
+      '@babylonjs/core':
+        optional: true
+      '@babylonjs/loaders':
+        optional: true
+      '@react-three/fiber':
+        optional: true
+      playcanvas:
+        optional: true
+      react:
+        optional: true
+      react-dom:
+        optional: true
+      three:
+        optional: true
 
   '@adobe/css-tools@4.5.0':
     resolution: {integrity: sha512-6OzddxPio9UiWTCemp4N8cYLV2ZN1ncRnV1cVGtve7dhPOtRkleRyx32GQCYSwDYgaHU3USMm84tNsvKzRCa1Q==}
@@ -1707,6 +1761,12 @@ packages:
   murmurhash-js@1.0.0:
     resolution: {integrity: sha512-TvmkNhkv8yct0SVBSy+o8wYzXjE4Zz3PCesbfs8HiCXXdcTuocApFv11UWlNFWKYsP2okqrhb7JNlSm9InBhIw==}
 
+  n8ao@2.1.2:
+    resolution: {integrity: sha512-ooBRm3cg3NT7DCo4TzTwrx67n4bt6LRu0OSq8sc9tFDcSQ5yjGS4NaH4gxvRBAFuXtlOX5thIKpImbhsE6L8qQ==}
+    peerDependencies:
+      postprocessing: '>=6.30.0'
+      three: '>=0.137'
+
   nanoid@3.3.20:
     resolution: {integrity: sha512-uKdg2G3GNCKQn9byYOpxbGqrT2fGO5KRt5J/8b3pok8rT6qxGWF6hxMyJiEYtAf+FVyYuD9hRaDqX5uPFYJ4ZQ==}
     engines: {node: ^10 || ^12 || ^13.7 || ^14 || >=15.0.1}
@@ -1759,6 +1819,11 @@ packages:
   postcss@8.5.34:
     resolution: {integrity: sha512-P1Qzj0XXZjMda74C7qiVnBG90UKNbyNUAOeQRBW8X63RsIMV57gevRqjnkELdwtZ/S2/uQFksJhmwuN8xShLPw==}
     engines: {node: ^10 || ^12 || >=14}
+
+  postprocessing@6.39.6:
+    resolution: {integrity: sha512-HIVhnU8R9tF2YBMXOF2x+TKt3ia+caSHGsycSqrfkd426vH/jwm7w19YQCWsA8jMQJXvAsniLYMiJaNugxUFtA==}
+    peerDependencies:
+      three: '>= 0.168.0 < 0.188.0'
 
   potpack@2.1.0:
     resolution: {integrity: sha512-pcaShQc1Shq0y+E7GqJqvZj8DTthWV1KeHGdi0Z6IAin2Oi3JnLCOfwnCo84qc+HAp52wT9nK9H7FAJp5a44GQ==}
@@ -2075,6 +2140,16 @@ packages:
       '@types/emscripten': '>=1.39.6'
 
 snapshots:
+
+  3d-tiles-renderer@0.5.5(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(three@0.187.0):
+    dependencies:
+      '@mapbox/vector-tile': 2.0.5
+      pbf: 4.0.2
+      pmtiles: 4.5.0
+    optionalDependencies:
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
+      three: 0.187.0
 
   '@adobe/css-tools@4.5.0': {}
 
@@ -2979,6 +3054,11 @@ snapshots:
 
   murmurhash-js@1.0.0: {}
 
+  n8ao@2.1.2(postprocessing@6.39.6(three@0.187.0))(three@0.187.0):
+    dependencies:
+      postprocessing: 6.39.6(three@0.187.0)
+      three: 0.187.0
+
   nanoid@3.3.20: {}
 
   napi-windows-process-start-time@0.1.0:
@@ -3021,6 +3101,10 @@ snapshots:
       nanoid: 3.3.20
       picocolors: 1.1.1
       source-map-js: 1.2.4
+
+  postprocessing@6.39.6(three@0.187.0):
+    dependencies:
+      three: 0.187.0
 
   potpack@2.1.0: {}
 

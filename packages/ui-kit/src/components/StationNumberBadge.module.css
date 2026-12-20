@@ -1,0 +1,37 @@
+.root {
+  --sk-line-color-resolved: var(--sk-line-color, var(--sk-color-hairline-strong));
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px 4px 2px 2px;
+  border: 2px solid var(--sk-line-color-resolved);
+  border-radius: var(--sk-radius-sm);
+  background: var(--sk-color-surface-raised);
+  color: var(--sk-color-text);
+  font-family: var(--sk-font-mono);
+  font-size: var(--sk-text-sm);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  vertical-align: middle;
+}
+
+.root[data-symbol-source="fallback"] {
+  padding: 3px 5px;
+}
+
+/* The operator's file at its own proportions, never recoloured. */
+.mark {
+  display: block;
+  width: 1.5em;
+  height: 1.5em;
+  flex: none;
+}
+
+.number {
+  font-size: 1.1em;
+}
+
+.code {
+  letter-spacing: 0.02em;
+}

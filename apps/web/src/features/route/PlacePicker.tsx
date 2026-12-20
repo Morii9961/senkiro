@@ -3,7 +3,7 @@
  * move with ↑ / ↓, choose with Enter, close with Escape. Only a place `SkId` ever leaves
  * this component; free text never reaches the URL.
  */
-import type { Locale } from '@senkiro/contracts';
+import { type Locale, parseRoutePlaceRef } from '@senkiro/contracts';
 import { formatTemplate, safeLineColor } from '@senkiro/ui-kit';
 import {
   type CSSProperties,
@@ -14,6 +14,7 @@ import {
   useMemo,
   useState,
 } from 'react';
+import { StationNumberMarks, stationNumbersFor } from '../official-symbols/rail-marks.tsx';
 import styles from './route.module.css';
 import type { RouteCopy } from './route-messages.ts';
 import {
@@ -202,7 +203,7 @@ export function PlacePicker({
                   >
                     <span className={styles.optionKind}>{copy.picker.kind[option.kind]}</span>
                     <span className={styles.optionTitle}>{option.title}</span>
-                    <span className={styles.optionMeta}>{option.meta}</span>
+                    <PlaceMeta option={option} places={places} lang={lang} />
                   </div>
                 );
               })
@@ -216,7 +217,7 @@ export function PlacePicker({
             <span className={styles.kindChip} data-kind={selected.kind}>
               {copy.picker.kind[selected.kind]}
             </span>
-            {selected.meta}
+            <PlaceMeta option={selected} places={places} lang={lang} inline />
           </>
         ) : legacy !== null ? (
           <span className={styles.warnText}>
@@ -231,5 +232,49 @@ export function PlacePicker({
         )}
       </p>
     </div>
+  );
+}
+
+/**
+ * A place's secondary line. A station with a verified number shows it as a badge (the
+ * operator's line symbol when there is one) instead of repeating the code as text.
+ */
+function PlaceMeta({
+  option,
+  places,
+  lang,
+  inline = false,
+}: {
+  option: RoutePlaceOption;
+  places: RoutePlaces;
+  lang: Locale;
+  inline?: boolean;
+}) {
+  const ref = parseRoutePlaceRef(option.id);
+  const station =
+    ref?.kind === 'station' ? (places.index?.stations.get(ref.stationId) ?? null) : null;
+  const numbers =
+    station === null
+      ? []
+      : stationNumbersFor(station, places.index?.linesByStation.get(station.id) ?? []);
+  const code = station?.stationCode ?? null;
+  const meta =
+    code !== null && numbers.some((entry) => entry.code === code) && option.meta.endsWith(code)
+      ? option.meta.slice(0, -code.length).replace(/\s*·\s*$/, '')
+      : option.meta;
+  const marks = (
+    <StationNumberMarks numbers={numbers} lang={lang} className={styles.stationMarks} />
+  );
+  if (inline) {
+    return (
+      <>
+        {meta} {marks}
+      </>
+    );
+  }
+  return (
+    <span className={styles.optionMeta}>
+      {meta} {marks}
+    </span>
   );
 }

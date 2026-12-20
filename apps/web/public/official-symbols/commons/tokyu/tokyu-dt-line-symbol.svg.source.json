@@ -1,0 +1,22 @@
+{
+  "file": "tokyu-dt-line-symbol.svg",
+  "kind": "commons",
+  "operator": "東急",
+  "senkiroLineIds": [
+    "sk:line:kanto:tokyu-denentoshi"
+  ],
+  "commonsTitle": "File:Tokyu DT line symbol.svg",
+  "commonsPage": "https://commons.wikimedia.org/wiki/File:Tokyu_DT_line_symbol.svg",
+  "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/8/80/Tokyu_DT_line_symbol.svg",
+  "author": "TOKYU CORPORATION",
+  "license": "Public domain",
+  "licenseUrl": null,
+  "attributionRequired": false,
+  "commonsRestrictions": "trademarked",
+  "downloadedAt": "2026-12-13T03:41Z",
+  "bytes": 967,
+  "sha256": "7aee44c0763007087e67f234260c89131f2871a16452c2d70b39e805a29c58c8",
+  "sha1VerifiedAgainstCommons": "e3eb0e808971b7e4cd637bd66d6f8f96e3b0130e",
+  "modified": false,
+  "note": "Wikimedia Commons 上忠实重画官方样式的线路记号，原样入库、未改动。外观已与官方现场标识核对。"
+}

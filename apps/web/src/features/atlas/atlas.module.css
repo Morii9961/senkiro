@@ -502,6 +502,25 @@
   line-height: var(--sk-leading-tight);
 }
 
+/* Credits for CC BY / BY-SA line symbols (P3.5-W4-S2). */
+.symbolCredits {
+  margin-top: var(--sk-space-3);
+  padding-top: var(--sk-space-2);
+  border-top: var(--sk-hairline) solid var(--sk-color-hairline);
+}
+
+.symbolCredits a {
+  color: inherit;
+}
+
+/* Station number badges beside the station title (P3.5-W4-S2). */
+.titleBadges {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sk-space-1);
+}
+
 .entrySection {
   display: grid;
   gap: var(--sk-space-1);

@@ -111,6 +111,245 @@
   gap: var(--sk-space-2);
 }
 
+.topRightColumn {
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--sk-space-2);
+  max-width: min(22rem, calc(100vw - 1.5rem));
+}
+
+.modeTabRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sk-space-1);
+  padding-bottom: var(--sk-space-1);
+  border-bottom: var(--sk-hairline) solid var(--sk-color-hairline);
+}
+
+.modeTab {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.875rem;
+  padding: 0 var(--sk-space-2);
+  border: var(--sk-hairline) solid var(--sk-color-hairline-strong);
+  border-bottom: var(--sk-rule) solid transparent;
+  border-radius: 0;
+  background: var(--sk-color-surface);
+  color: var(--sk-color-text-muted);
+  font-size: var(--sk-text-2xs);
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.modeTab[aria-selected="true"] {
+  border-color: var(--sk-color-rule);
+  border-bottom-color: var(--sk-color-seal);
+  background: var(--sk-color-surface-raised);
+  color: var(--sk-color-text);
+}
+
+.modeTab:focus-visible {
+  outline: 2px solid var(--sk-color-focus);
+  outline-offset: 2px;
+}
+
+.subModeRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sk-space-1);
+}
+
+/* ── V2 Follow-train & Live Station Board placards ───────────────────────────── */
+
+.followCard,
+.liveBoardCard {
+  pointer-events: auto;
+  display: grid;
+  gap: var(--sk-space-1);
+  width: 100%;
+  box-sizing: border-box;
+  padding: var(--sk-space-2) var(--sk-space-3);
+  border: var(--sk-hairline) solid var(--sk-color-rule);
+  border-left: var(--sk-strip) solid #9acd32;
+  border-radius: 0;
+  background: var(--sk-color-surface);
+  color: var(--sk-color-text);
+  box-shadow: none;
+}
+
+.liveBoardCompact {
+  padding: var(--sk-space-1) var(--sk-space-2);
+}
+
+.followHead,
+.liveBoardHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sk-space-2);
+}
+
+.followEyebrow,
+.liveBoardHeading {
+  color: var(--sk-color-text-subtle);
+  font-size: var(--sk-text-2xs);
+  font-weight: 700;
+  letter-spacing: var(--sk-tracking-sign);
+}
+
+.followTitle {
+  font-family: var(--sk-font-serif);
+  font-size: var(--sk-text-sm);
+  font-weight: 700;
+}
+
+.followMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sk-space-2);
+  font-size: var(--sk-text-xs);
+  font-variant-numeric: tabular-nums lining-nums;
+  color: var(--sk-color-text-muted);
+}
+
+.followNote {
+  margin: 0;
+  color: var(--sk-color-text-subtle);
+  font-size: var(--sk-text-2xs);
+}
+
+.liveBoardPhase {
+  padding: 0 var(--sk-space-1);
+  border: var(--sk-hairline) solid var(--sk-color-rule);
+  border-radius: 0;
+  font-size: var(--sk-text-2xs);
+  font-weight: 700;
+}
+
+.liveBoardApproaching {
+  border-color: var(--sk-color-seal);
+  color: var(--sk-color-seal);
+}
+
+.liveBoardRows {
+  display: grid;
+  gap: 2px;
+  font-size: var(--sk-text-xs);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.liveBoardRow {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: var(--sk-space-2);
+  padding-top: 2px;
+  border-top: var(--sk-hairline) solid var(--sk-color-hairline);
+}
+
+.liveBoardSlot {
+  color: var(--sk-color-text-subtle);
+  font-size: var(--sk-text-2xs);
+  font-weight: 700;
+}
+
+.liveBoardSeries {
+  color: var(--sk-color-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.liveBoardEta {
+  font-family: var(--sk-font-num);
+  font-stretch: 70%;
+  font-weight: 700;
+  color: var(--sk-color-text);
+}
+
+.liveBoardFoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sk-space-1);
+  padding-top: var(--sk-space-1);
+  border-top: var(--sk-hairline) solid var(--sk-color-hairline);
+  font-size: var(--sk-text-2xs);
+  color: var(--sk-color-text-subtle);
+}
+
+.liveBoardHonesty {
+  line-height: 1.3;
+}
+
+.liveBoardSignal {
+  font-weight: 700;
+  color: var(--sk-color-text-muted);
+}
+
+/* ── V2 Hub strip & Continuous Solar row ─────────────────────────────────────── */
+
+.hubStripRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sk-space-2);
+  min-width: 0;
+  padding-bottom: var(--sk-space-2);
+  border-bottom: var(--sk-hairline) solid var(--sk-color-hairline);
+}
+
+.hubScrollTrack {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: var(--sk-space-1);
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.hubUtilityActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sk-space-1);
+}
+
+.solarRow {
+  display: grid;
+  grid-template-columns: auto minmax(6rem, 1fr) auto auto;
+  align-items: center;
+  gap: var(--sk-space-2);
+  min-width: 0;
+  padding-bottom: var(--sk-space-2);
+  border-bottom: var(--sk-hairline) solid var(--sk-color-hairline);
+}
+
+.presetQuickRow {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: var(--sk-space-1);
+}
+
+.inlineSolarSlider {
+  width: 6.5rem;
+}
+
+.inlineSolarReadout {
+  font-family: var(--sk-font-num);
+  font-stretch: 70%;
+  font-size: var(--sk-text-xs);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums lining-nums;
+  color: var(--sk-color-text);
+  white-space: nowrap;
+}
+
 /* ── Bottom stack: arrival banner + Exhibition Timetable control dock ────────── */
 
 .bottomStack {
@@ -466,7 +705,8 @@
 }
 
 .drawerMeta dt {
-  color: var(--sk-color-text-subtle);
+  color: var(--sk-color-text-muted);
+  font-weight: 600;
 }
 
 .drawerMeta dd {
@@ -612,6 +852,54 @@
   .topActions {
     width: 100%;
     justify-content: space-between;
+  }
+
+  .topRightColumn {
+    width: 100%;
+    max-width: 100%;
+    align-items: stretch;
+  }
+
+  .liveBoardCard {
+    display: none;
+  }
+
+  .hubStripRow {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--sk-space-1);
+    padding-bottom: var(--sk-space-1);
+  }
+
+  .hubScrollTrack {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+
+  .attributionDrawer {
+    inset: 0;
+    width: 100%;
+    border: 0;
+  }
+
+  .hubUtilityActions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .solarRow {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--sk-space-1);
+    padding-bottom: var(--sk-space-1);
+  }
+
+  .presetQuickRow {
+    grid-column: 1 / -1;
+    flex-wrap: wrap;
+  }
+
+  .inlineSolarSlider {
+    width: 5rem;
   }
 
   .bottomStack {

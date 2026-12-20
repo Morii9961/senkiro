@@ -1,0 +1,22 @@
+{
+  "file": "logo-of-tokyo-metro-marunouchi-line.svg",
+  "kind": "commons",
+  "operator": "東京メトロ",
+  "senkiroLineIds": [
+    "sk:line:kanto:tokyo-metro-marunouchi"
+  ],
+  "commonsTitle": "File:Logo of Tokyo Metro Marunouchi Line.svg",
+  "commonsPage": "https://commons.wikimedia.org/wiki/File:Logo_of_Tokyo_Metro_Marunouchi_Line.svg",
+  "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Logo_of_Tokyo_Metro_Marunouchi_Line.svg",
+  "author": "Tokyo Metro Co., Ltd.",
+  "license": "Public domain",
+  "licenseUrl": null,
+  "attributionRequired": false,
+  "commonsRestrictions": "trademarked",
+  "downloadedAt": "2026-12-13T03:30Z",
+  "bytes": 989,
+  "sha256": "56b7274767dc96ba98c70888963b14b103fe01533a4a097dcc37012a9638a7ba",
+  "sha1VerifiedAgainstCommons": "f2ea2518e44132adde1c4dd6cd5c9a7aadc41217",
+  "modified": false,
+  "note": "Wikimedia Commons 上忠实重画官方样式的线路记号，原样入库、未改动。外观已与官方现场标识核对。"
+}
