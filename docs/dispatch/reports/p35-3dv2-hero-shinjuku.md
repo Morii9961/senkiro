@@ -1,5 +1,123 @@
 # Dispatch Report — P3.5-3D-V2-W2-S1 · 新宿大ガード与 14 番线
 
+## R2 · P3.5-3D-V2-W2-S1 · 新宿大ガード、思い出横丁与 14 番线
+
+- **Status**: `READY_FOR_MERGE`（离线资产与接线约定，待主控合入、运行时联调和 Morii 验收）
+- **Branch**: `feat/p35-3dv2-hero-shinjuku`
+- **Worktree**: `E:\Workteree\SENKIRO\p35-3dv2-hero-shinjuku`
+- **Base Commit**: `cd7fc07ca278cae7bd2c6fbf62ee648f9eab9d10`
+- **Head Commit**: `ce37218dd84a236aa356600f4ae56dfa189e5b80`（M3 资产候选。随后一笔仅更新本报告，交接回复给出报告提交的完整 HEAD。）
+- **Model Used**: Codex（本窗口）。保留首轮和 R1 的作者、尾注与历史。
+
+[生产 GLB](../../../packages/rail-3d-assets/assets/glb/v2-hero-shinjuku/shinjuku-hero.glb) · [清单](../../../packages/rail-3d-assets/src/manifests/v2-hero-shinjuku.ts) · [资产测试](../../../packages/rail-3d-assets/tests/v2-hero-shinjuku.test.ts) · [离线锚点](../../../packages/rail-3d-assets/blender-src/v2-hero-shinjuku/anchors.odbl.json) · [独立回读](../../../packages/rail-3d-assets/blender-src/v2-hero-shinjuku/r2/review.py)
+
+### 1. Owned Paths Check
+
+YES。开工时工作树干净，原 HEAD 为 `ec9df24c4b71ed70bd45f9d9fdd97d655d6d9eaa`。先读交接规程并从基线读取派单书，随后以 `git merge --no-edit integration/phase-3.5-3d` 同步。纯合并 `5b965fb9dfa7f2dbb09505a257dafa660b0155f1` 无尾注。没有向集成线合并或推送。
+
+以下为 `git diff --name-only cd7fc07...HEAD`，含首轮和 R1 遗留的可编辑模型与审片图。R2 以合并点为起点，另删除生产目录的 `shinjuku.glb` 和 `r1/shinjuku.glb`。历史版本可从 `ec9df24` 取回。
+
+```text
+docs/dispatch/reports/p35-3dv2-hero-shinjuku.md
+packages/rail-3d-assets/assets/glb/v2-hero-shinjuku/shinjuku-hero.glb
+packages/rail-3d-assets/blender-src/v2-hero-shinjuku/P3.5-3D-V2-W2-S1.md
+packages/rail-3d-assets/blender-src/v2-hero-shinjuku/aerial.png
+packages/rail-3d-assets/blender-src/v2-hero-shinjuku/anchors.odbl.json
+packages/rail-3d-assets/blender-src/v2-hero-shinjuku/before/arcade.png
+packages/rail-3d-assets/blender-src/v2-hero-shinjuku/before/walk.png
+packages/rail-3d-assets/blender-src/v2-hero-shinjuku/before/west.png
+packages/rail-3d-assets/blender-src/v2-hero-shinjuku/generate.py
+packages/rail-3d-assets/blender-src/v2-hero-shinjuku/lane.png
+packages/rail-3d-assets/blender-src/v2-hero-shinjuku/near.png
+packages/rail-3d-assets/blender-src/v2-hero-shinjuku/platform.png
+packages/rail-3d-assets/blender-src/v2-hero-shinjuku/r1/aerial.png
+packages/rail-3d-assets/blender-src/v2-hero-shinjuku/r1/arcade.png
+packages/rail-3d-assets/blender-src/v2-hero-shinjuku/r1/generate.py
+packages/rail-3d-assets/blender-src/v2-hero-shinjuku/r1/inside.png
+packages/rail-3d-assets/blender-src/v2-hero-shinjuku/r1/lane.png
+packages/rail-3d-assets/blender-src/v2-hero-shinjuku/r1/near.png
+packages/rail-3d-assets/blender-src/v2-hero-shinjuku/r1/platform.png
+packages/rail-3d-assets/blender-src/v2-hero-shinjuku/r1/shinjuku.blend
+packages/rail-3d-assets/blender-src/v2-hero-shinjuku/r1/walk.png
+packages/rail-3d-assets/blender-src/v2-hero-shinjuku/r1/west.png
+packages/rail-3d-assets/blender-src/v2-hero-shinjuku/r2/generate.py
+packages/rail-3d-assets/blender-src/v2-hero-shinjuku/r2/lettering.py
+packages/rail-3d-assets/blender-src/v2-hero-shinjuku/r2/review.py
+packages/rail-3d-assets/blender-src/v2-hero-shinjuku/shinjuku.blend
+packages/rail-3d-assets/src/manifests/v2-hero-shinjuku.ts
+packages/rail-3d-assets/tests/v2-hero-shinjuku.test.ts
+```
+
+### 2. Milestones Completed
+
+- [x] M1 · `c52d7884e7b5e497d2c38fc8b66a09504bd2dceb`。隔离 ODbL 表。重做立面、招牌、灯头、通道照明、桥台收边与站台挂件。首轮和 R1 脚本改读新文件名，旧版再生成仅写离线目录。
+- [x] M2 · `efafe988c5e318d93fd1438d981dc024cbf264ac`。只保留单一生产 GLB，新增强类型清单与 5 项 Vitest 用例。
+- [x] M3 · `ce37218dd84a236aa356600f4ae56dfa189e5b80`。独立解码、审片。首版鸟瞰左侧沥青有共面黑斑，改成每个街角一块连续路面，重新导出并更新清单、回读八图。格式化锚点文件，Node 深比较确认与 `ec9df24` 原 JSON 等值。非合并提交均按笔核对 Codex 唯一尾注。
+
+#### 四项审计与接线边界
+
+1. 杉木格栅带自生成色纹与粗糙度贴图，卷帘有逐条金属折片。手排日文菜单、巷口牌、桥栏双语标识与屋顶图案，无店铺标志。贩卖机有瓶身、选择键和出货口。弯臂灯杆配罩壳、下照透镜和挡片，横丁纸灯与通道、站台荧光按约 2700 K / 5000 K 的相对观感调色，未做光度或色温实测。
+2. 去掉外围米色整板与占位远楼，保留临街转角、两端道床、挡墙和路面。桥台与连棚分别补地面、墙面及顶板。SJ-08 即局部零点，EPSG:6677 东 −12078.538 m、北 −33985.805 m，地面 TP 31.4 m。右手米制 X 东、Y 上、Z 南。`shinjuku` 300 × 300 m 裁剪盒中心在局部 X 3.304、Z 99.964 m。回读断言各网格世界包围盒角点落入该范围。
+3. 直接使用仓内 W2-S3 的 `atos-24-full`、`timing-display` 和 `station-clock`。两面 `ATOS_window_off` 使用 `24dot-fullcolor`，单面 `timing_window_off` 保持暗屏。回读检查 UV 四角覆盖 [0,1]。`clock_hour`、`clock_minute`、`clock_second` 为三个独立指针网格，零旋转朝十二点，局部 Z 轴、顺时针符号 −1。空挂点为 `Service_yoke`、`Timing_bracket`、`rack_end`、`luminaire`、`lamp_socket`。前两者已配套同名后缀 `_steel` 支架，接线时避免重复叠挂。
+4. Draco L8/Q16，2,411,408 B，上限 2,621,440 B，余量 210,032 B。30 网格、40 节点、53 材质、21 张嵌入图，独立 275,890 三角面、含实例 310,202。无外链 URI、动画、节点矩阵或缩放。仅在源码目录保存 ODbL 参考表。
+
+### 3. Verification Results
+
+仓外证据位于 `E:\Workteree\SENKIRO-evidence\2026-12-20\p35-3dv2-hero-shinjuku\`。仅无前缀的以下八张 PNG 为最终生产文件回读。其余 `preview-*`、预导出 GLB、`plates.png` 及日志为过程材料。
+
+| 机位 | 逐张目视记录 |
+| --- | --- |
+| aerial.png | 桥面两端与道床连续，屋顶两幅画面可辨，左侧沥青黑斑已消失。 |
+| arcade.png | 绿牌、手排菜单、木格栅与金属卷帘分层，弯臂路灯有独立灯头。 |
+| inside.png | 提灯骨架、竖牌与贩卖机瓶排可见，巷内暖光与冷色货架分离。 |
+| platform.png | 14 号牌、方钟与暗屏同框，时机显示器已避开遮挡柱。 |
+| west.png | 三跨、两道内墩、护栏标牌和接触网可辨，十条道路车道保持开放。 |
+| walk.png | 冷白灯槽有格栅分隔，可见步道铺装、盲道和灯杆轮廓。 |
+| near.png | 斜梁、桥台、护栏与横丁连棚同框，入口可辨。 |
+| seam.png | 从桥下沿人行道看向横丁，墙面、棚底与步道交接处未见漏天缝。 |
+
+| 实跑项目 | 退出码 | 结果 |
+| --- | ---: | --- |
+| 基线合并、`pnpm install --frozen-lockfile --ignore-scripts` | 0 / 0 | 安装提示此时尚未生成 pipeline 的 `dist/cli.js`，未改锁文件。 |
+| 字牌生成、Blender 5.3.1 导出及独立回读 | 0 / 0 / 0 | Cycles CPU，1280 × 800，6 samples。检查实际解码顶点、UV、零旋转、原点、包围盒和嵌入图。 |
+| Khronos `gltf-validator@2.0.0-dev.3.10` | 0 | 0 错误、0 警告。213 条信息涉及 UNSUPPORTED_EXTENSION、UNUSED_OBJECT、IMAGE_NPOT_DIMENSIONS。Draco 解码另由 Blender 验证。 |
+| `pnpm check` | 0 | Biome 通过，20/20 typecheck 通过。 |
+| `pnpm --filter @senkiro/rail-3d-assets test` | 0 | `VITEST_MAX_WORKERS=1`，8 文件 95/95，默认超时不变。 |
+| `pnpm build` | 0 | 20/20 构建通过。Web dist 仅一个新宿 GLB（2,411,408 B），无独立 anchors.odbl 文件。Vite 提示部分压缩后的代码块超过 1,800 kB。 |
+
+过程记录。首次试导出因脚本声明重复退出 1，已修复。新增测试首次 Biome 局部校验退出 1，改为检查索引并补齐代码块后退出 0。M1 包测 90/90。M2 渲染期间两次默认并发包测退出 1（94/95 及 93/95），既有城市几何和 KTX2 脚本用例触发 5 秒超时。单 worker 下 M2 与最终 M3 均通过。首次全仓 `pnpm check` 因改名后 JSON 格式退出 1，按 Biome 格式化后复验通过。日志以 `final-*.log` 为准。
+
+在本工作树根目录复现。字牌脚本使用本机 Python 3.10、Pillow 12 与 Noto Sans JP、Noto Serif JP 可变字体。只嵌入栅格化字牌，未分发字体或引入工程依赖。
+
+```powershell
+$env:TURBO_CACHE_DIR = 'E:\Workteree\SENKIRO\p35-3dv2-hero-shinjuku\.turbo\p35-3dv2-hero-shinjuku-cache'
+$env:VITEST_MAX_WORKERS = '1'
+$src = 'packages/rail-3d-assets/blender-src/v2-hero-shinjuku/r2'
+$out = 'E:\Workteree\SENKIRO-evidence\2026-12-20\p35-3dv2-hero-shinjuku'
+$bl = 'E:\Program Files\Blender Foundation\Blender 5.3\blender.exe'
+& 'C:/Users/Morii/AppData/Local/Programs/Python/Python310/python.exe' "$src/lettering.py" "$out/plates.png"
+& $bl -b --factory-startup -t 8 --python-exit-code 1 -P "$src/generate.py" -- $out
+& $bl -b --factory-startup -t 8 --python-exit-code 1 -P "$src/review.py" -- $out
+npm exec --yes --ignore-scripts --package=gltf-validator@2.0.0-dev.3.10 -- node -e "const v=require(require.resolve('gltf-validator',{paths:process.env.PATH.split(';')})),fs=require('fs');v.validateBytes(new Uint8Array(fs.readFileSync('packages/rail-3d-assets/assets/glb/v2-hero-shinjuku/shinjuku-hero.glb')),{maxIssues:2000}).then(({issues:i})=>{console.log(v.version(),i.numErrors,i.numWarnings,i.numInfos,i.numHints,[...new Set(i.messages.map(m=>m.code))]);console.log(i.messages.filter(m=>m.severity<2).slice(0,5));if(i.numErrors||i.numWarnings)process.exitCode=1})"
+pnpm check
+pnpm --filter @senkiro/rail-3d-assets test
+pnpm build
+```
+
+### 4. Contract Requests
+
+无。未改共享清单、包导出、场景层、Web、涩谷、根配置或锁文件。由 W3-S2 负责接线。
+
+### 5. Open-Source & Honesty Self-Check
+
+- [x] 离线来源表保留 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0 和原始来源说明。未将表或 OSM 对象 ID 打入 GLB。未提交外部原图、商标、密钥或原始数据。
+- [x] `railTopElevationM: null`、`stop: null`、`doorAlignment: null`、`doorSyncAllowed: false`。14 番线为独立示意段，未补造中间轨迹、门位或时刻。
+- [x] 八图为离线审片。场景外沿、巷尾和站台远景仍可见独立模型边界。未在真实 PLATEAU 城市层中验证遮挡与接缝，未测 WebGL2、N8AO、HDR Bloom、动态走针、实机性能或人工验收。
+
+---
+
+以下为首轮与 R1 的历史回执，状态、文件路径和复现方法以各自当时的提交为准。R2 以本文顶部为准。
+
 ## R1 · 原单续作（以下首轮回执保留为历史记录，首轮视觉未通过）
 
 - **Status**: `BLOCKED`，独立 R1 已出图，W1、接口和人工验收未放行。
@@ -33,7 +151,7 @@
 
 ### M2 · 独立返修
 
-- M1 `c35f1588c8c3bd3ebf46e909ac7f4cb603c68d70`。R1 仅在两处 r1 子目录另存，首轮脚本、四图、GLB、Blender 和 anchors.json 保留。模型入口为 [r1/shinjuku.blend](../../../packages/rail-3d-assets/blender-src/v2-hero-shinjuku/r1/shinjuku.blend) 与 [r1/shinjuku.glb](../../../packages/rail-3d-assets/assets/glb/v2-hero-shinjuku/r1/shinjuku.glb)。
+- M1 `c35f1588c8c3bd3ebf46e909ac7f4cb603c68d70`。R1 仅在两处 r1 子目录另存，首轮脚本、四图、GLB、Blender 和 anchors.json 保留。模型入口为 [r1/shinjuku.blend](../../../packages/rail-3d-assets/blender-src/v2-hero-shinjuku/r1/shinjuku.blend) 与 `ec9df24:packages/rail-3d-assets/assets/glb/v2-hero-shinjuku/r1/shinjuku.glb`。
 - 实看[警视厅交通调查第 217 页，No.6012，2024-11-12](https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/tokei_jokyo/ryo.files/02_kousatenkubu.pdf#page=217) 西交叉口东臂 D。图示北向上，由北往南的车道组合为 3 / 2 / 2 / 3，分隔依次 1.2 / 0.6 / 1.0，外侧空间 8.6 / 4.2。按图中数值建西口断面，暂以平行等宽向内延伸。该横断面不证明桥下各处线形、现行管制或车流。仅模拟东臂与过街，未建完整四向路口。
 - 取消旧 16 m 单孔和挡道侧块，重建错斜三跨、两内墩列、北侧短跨、垫座、腹板横肋、斜撑、护栏和上方九组轨线示意。以车道隔离带为主，模型按道路法向分界 Z = −21.5 / −6.1 / 7.8 / 25.52，不能当作历史跨径复测。偏斜取自 SJ-06→07 巷道趋势，桥宽、纵坡、构件尺寸、接触网和竖向均为示意；未把临时围挡固化为永久墩。CP-06 仍只是旧水平参考，不强制吸附。
 - 横丁入口较 SJ-06 向南退约 5 m，处在标注的 8 m 水平不确定范围内。连棚、柱列、机柜、门楣、悬灯和柜台按观察分层，楼群为视线遮挡示意，不是 PLATEAU 或真实店铺复刻。站台沿用三跨 v1 canopy，增设交叉撑、吊管与卡箍，未擅改母件屋面坡向或把旧画面当作当前站台门证据。
@@ -133,7 +251,7 @@ packages/rail-3d-assets/blender-src/v2-hero-shinjuku/shinjuku.blend
 - [x] M2 · `df8fafd869c80b31e0b4b6e274c4c7d8accfe92d` · 用原有梁、墩、钢柱与棚架装配青梅街道下穿、横丁入口与 14 番线三跨。制作两行暗屏、方钟枢轴、时机显示器、梯架和灯具接口。
 - [x] M3 · `d131d2715491f5a47bf33c1d102af9bd080f803d` · 检查三种 v1 模块实例、内嵌贴图、吊件与材质槽，回读街角、巷道、站台和鸟瞰。
 
-[派单草案](../../../packages/rail-3d-assets/blender-src/v2-hero-shinjuku/P3.5-3D-V2-W2-S1.md) · [本地证据](../../../packages/rail-3d-assets/blender-src/v2-hero-shinjuku/anchors.json) · [Blender](../../../packages/rail-3d-assets/blender-src/v2-hero-shinjuku/shinjuku.blend) · [GLB](../../../packages/rail-3d-assets/assets/glb/v2-hero-shinjuku/shinjuku.glb)
+[派单草案](../../../packages/rail-3d-assets/blender-src/v2-hero-shinjuku/P3.5-3D-V2-W2-S1.md) · [本地证据](../../../packages/rail-3d-assets/blender-src/v2-hero-shinjuku/anchors.odbl.json) · [Blender](../../../packages/rail-3d-assets/blender-src/v2-hero-shinjuku/shinjuku.blend) · `ec9df24:packages/rail-3d-assets/assets/glb/v2-hero-shinjuku/shinjuku.glb`
 
 [近景](../../../packages/rail-3d-assets/blender-src/v2-hero-shinjuku/near.png) · [巷口](../../../packages/rail-3d-assets/blender-src/v2-hero-shinjuku/lane.png) · [站台](../../../packages/rail-3d-assets/blender-src/v2-hero-shinjuku/platform.png) · [鸟瞰](../../../packages/rail-3d-assets/blender-src/v2-hero-shinjuku/aerial.png)
 
