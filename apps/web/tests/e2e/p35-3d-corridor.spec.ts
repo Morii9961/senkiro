@@ -1,3 +1,6 @@
+import { readdirSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { expect, type Page, test } from '@playwright/test';
 import type { Map as AtlasMap } from 'maplibre-gl';
 import type { Rail3dWindowQaHook } from '../../src/features/rail-3d/runtime/corridor-runtime.ts';
@@ -179,4 +182,149 @@ test('direct corridor link exits safely and browser Back/Forward stays bounded',
   await expect(page.locator(entry)).toBeVisible();
   expect(search(page).get('station')).toBe(departure);
   expect(search(page).get('corridor')).toBeNull();
+});
+
+/** Every file under a directory, relative to it, walking subdirectories. */
+function listFiles(dir: string, prefix = ''): string[] {
+  return readdirSync(dir, { withFileTypes: true }).flatMap((entry) =>
+    entry.isDirectory()
+      ? listFiles(resolve(dir, entry.name), `${prefix}${entry.name}/`)
+      : [`${prefix}${entry.name}`],
+  );
+}
+
+test('production decode worker ships as JavaScript and decodes on its own thread', async ({
+  page,
+  request,
+}) => {
+  // P3.5-3D-V2-W0-S2: the build used to copy decode.worker.ts verbatim into dist/assets, so
+  // `vite preview` answered it as video/mp2t and the corridor's worker never started.
+  const assets = resolve(dirname(fileURLToPath(import.meta.url)), '../../dist/assets');
+  const typescriptAssets = listFiles(assets).filter((file) => /\.(?:ts|tsx|mts|cts)$/.test(file));
+  expect(typescriptAssets).toEqual([]);
+
+  const problems: string[] = [];
+  page.on('pageerror', (error) => problems.push(`pageerror: ${error.message}`));
+  page.on('console', (message) => {
+    if (message.type() === 'error') {
+      problems.push(`console: ${message.text()}`);
+    }
+  });
+  const workerResponses: { url: string; contentType: string }[] = [];
+  page.on('response', (response) => {
+    if (/decode\.worker/.test(response.url())) {
+      workerResponses.push({
+        url: response.url(),
+        contentType: response.headers()['content-type'] ?? '',
+      });
+    }
+  });
+  await page.addInitScript(() => {
+    const NativeWorker = window.Worker;
+    const spawned: { url: string; errors: string[] }[] = [];
+    Reflect.set(window, '__SENKIRO_QA_DECODE_WORKERS__', spawned);
+    window.Worker = class extends NativeWorker {
+      constructor(url: string | URL, options?: WorkerOptions) {
+        super(url, options);
+        if (options?.name === 'senkiro-rail-3d-decode') {
+          const record = { url: new URL(url, location.href).href, errors: [] as string[] };
+          spawned.push(record);
+          this.addEventListener('error', (event) => {
+            record.errors.push(event.message || 'worker error event');
+          });
+          this.addEventListener('messageerror', () => record.errors.push('messageerror'));
+        }
+      }
+    };
+  });
+
+  await page.goto(atlasUrl);
+  await waitForMap(page);
+  await page.locator(entry).click();
+  await arrive(page);
+  await expect(overlay(page)).toBeVisible();
+  await expect(page.locator('[data-rail-3d-fallback]')).toHaveCount(0);
+
+  const spawned = await page.evaluate(
+    () =>
+      Reflect.get(window, '__SENKIRO_QA_DECODE_WORKERS__') as { url: string; errors: string[] }[],
+  );
+  expect(spawned.length).toBeGreaterThanOrEqual(1);
+  for (const worker of spawned) {
+    expect(worker.url).toMatch(/\/assets\/decode\.worker-[\w-]+\.js$/);
+    expect(worker.errors).toEqual([]);
+    const served = await request.get(worker.url);
+    expect(served.ok()).toBe(true);
+    expect(served.headers()['content-type'] ?? '').toMatch(/javascript/);
+  }
+  for (const response of workerResponses) {
+    expect(response.url).not.toMatch(/\.ts(?:\?|$)/);
+    expect(response.contentType).not.toMatch(/mp2t/);
+    expect(response.contentType).toMatch(/javascript/);
+  }
+
+  // Probe the shipped worker script itself on a fresh thread with one real tile chunk, so the
+  // corridor's own worker and its generation counters stay untouched.
+  const firstWorker = spawned[0];
+  if (firstWorker === undefined) {
+    throw new Error('The corridor did not spawn its decode worker.');
+  }
+  const probe = await page.evaluate(async (url) => {
+    const vertexCount = 3;
+    const indexCount = 3;
+    const buffer = new ArrayBuffer(16 + vertexCount * (3 + 3 + 2) * 4 + indexCount * 4);
+    const view = new DataView(buffer);
+    view.setUint32(0, 0x534b3344, true);
+    view.setUint32(4, vertexCount, true);
+    view.setUint32(8, indexCount, true);
+    let offset = 16;
+    for (const value of [0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1]) {
+      view.setFloat32(offset, value, true);
+      offset += 4;
+    }
+    for (const index of [0, 1, 2]) {
+      view.setUint32(offset, index, true);
+      offset += 4;
+    }
+    const worker = new Worker(url, { type: 'module', name: 'senkiro-qa-decode-probe' });
+    try {
+      return await new Promise<{ ok: boolean; vertexCount?: number; triangleCount?: number }>(
+        (resolvePromise, reject) => {
+          const timer = setTimeout(
+            () => reject(new Error('decode worker probe timed out')),
+            10_000,
+          );
+          worker.addEventListener('error', (event) => {
+            clearTimeout(timer);
+            reject(new Error(event.message || 'decode worker probe failed to start'));
+          });
+          worker.addEventListener('message', ({ data }) => {
+            clearTimeout(timer);
+            resolvePromise({
+              ok: data.ok,
+              vertexCount: data.tile?.vertexCount,
+              triangleCount: data.tile?.triangleCount,
+            });
+          });
+          worker.postMessage(
+            {
+              id: 1,
+              generation: 1,
+              kind: 'tile_chunk',
+              assetId: 'w0-s2-probe',
+              contentHash: 'w0-s2-probe',
+              payload: buffer,
+            },
+            [buffer],
+          );
+        },
+      );
+    } finally {
+      worker.terminate();
+    }
+  }, firstWorker.url);
+  expect(probe).toEqual({ ok: true, vertexCount: 3, triangleCount: 1 });
+
+  await expect(page.locator('[data-rail-3d-fallback]')).toHaveCount(0);
+  expect(problems).toEqual([]);
 });
