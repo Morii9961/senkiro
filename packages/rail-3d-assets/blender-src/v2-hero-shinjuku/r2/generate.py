@@ -686,15 +686,12 @@ for z in range(-46,64,6):
         continue
     for x in (-68,-62):
         p.box(white,x,-.027,z,.098,.02,2.81)
-# Asphalt service strips tucked between the railway returns and side walls.
-for x,w in [(-39,29),(41,48)]:
-    p.box(asphalt,x,-.14,-36.87,w,.24,24.61)
-    p.box(asphalt,x,-.14,36.57,w,.24,25)
-p.box(asphalt,-27,-.143,48.91,22,.24,49.64)
-# Narrow infill at the skewed ends of the embankments.
-p.box(asphalt,-22,-.16,-36.3,9,.28,23.6)
-p.box(asphalt,21,-.16,-36.3,17,.28,23.6)
-p.box(asphalt,19,-.16,37,12,.28,25.6)
+# Extend the service strips to the skewed embankment. A single top face
+# per corner prevents coplanar patches appearing black at grazing angles.
+for left,right,z,depth in [(-53.5,-17.5,-36.87,24.61),(11,65,-36.87,24.61),
+                           (-53.5,-15.5,36.57,25),(11,65,36.57,25),
+                           (-38,-16,61.4,24.66)]:
+    p.box(asphalt,(left+right)/2,-.14,z,right-left,.24,depth)
 p.box(iron,-16.95,4.32,22.01,3.45,.14,.54)
 p.box(walk_light,-16.95,4.228,22.01,3.21,.045,.45)
 # Hanging dark signal housings, no simulated traffic state.

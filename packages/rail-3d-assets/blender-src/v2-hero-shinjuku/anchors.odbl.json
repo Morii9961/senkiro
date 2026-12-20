@@ -6,58 +6,37 @@
   "frame": "EPSG:6677 IX offsets, GLB east/up/south in metres. Y is illustrative only.",
   "references": {
     "SJ-06": {
-      "xzM": [
-        -25.186,
-        19.381
-      ],
+      "xzM": [-25.186, 19.381],
       "uncertaintyM": 8,
       "osm": "way/103063340 last node"
     },
     "SJ-07": {
-      "xzM": [
-        -9.108,
-        109.377
-      ],
+      "xzM": [-9.108, 109.377],
       "uncertaintyM": 8,
       "osm": "way/103063340 first node"
     },
     "SJ-08": {
-      "xzM": [
-        0.0,
-        0.0
-      ],
+      "xzM": [0.0, 0.0],
       "uncertaintyM": 15,
       "osm": "way/542310810"
     },
     "SJ-09": {
-      "xzM": [
-        -67.156,
-        2.46
-      ],
+      "xzM": [-67.156, 2.46],
       "uncertaintyM": 5,
       "osm": "node/1582703045"
     },
     "SJ-10": {
-      "xzM": [
-        48.232,
-        4.725
-      ],
+      "xzM": [48.232, 4.725],
       "uncertaintyM": 5,
       "osm": "node/1582762182"
     },
     "CP-06": {
-      "xzM": [
-        -8.307,
-        -13.768
-      ],
+      "xzM": [-8.307, -13.768],
       "uncertaintyM": null,
       "osm": null
     },
     "CP-08": {
-      "xzM": [
-        14.915,
-        213.696
-      ],
+      "xzM": [14.915, 213.696],
       "uncertaintyM": null,
       "osm": null
     }
