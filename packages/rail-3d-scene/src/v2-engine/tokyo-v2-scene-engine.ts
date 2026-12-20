@@ -215,7 +215,8 @@ function buildHubMarkerGroup(registry: GpuResourceRegistry): THREE.Group {
   return group;
 }
 
-function boardSnapshotToAtosState(snapshot: StationLiveBoardSnapshot): AtosPlatformState {
+/** Map a sandbox `StationLiveBoardSnapshot` onto the W1-S2 ATOS LED controller state. */
+export function boardSnapshotToAtosState(snapshot: StationLiveBoardSnapshot): AtosPlatformState {
   const trainPhase: AtosPlatformState['trainPhase'] =
     snapshot.boardPhase === 'stopped'
       ? 'dwelling'
@@ -484,8 +485,13 @@ export function createTokyoV2SceneEngine(
   cameraRig.applyTo(camera);
 
   // --- S3: MultiTrainSceneDriver + StationBoardBroadcaster + FootprintNightGlowLayer ---
-  const trainDriver = new MultiTrainSceneDriver(schedule);
+  const trainDriver = new MultiTrainSceneDriver(
+    schedule,
+    options.trainSeriesTemplates ? { seriesTemplates: options.trainSeriesTemplates } : {},
+  );
   scene.add(trainDriver.root);
+  const sampleGroundElevationTpM = (eastM: number, northM: number): number | null =>
+    terrainLayer.sampleTerrainElevationTpM(eastM, northM);
 
   const broadcaster = new StationBoardBroadcaster(schedule, platforms);
   const footprintLayer = new FootprintNightGlowLayer(corridorsList);
@@ -510,6 +516,7 @@ export function createTokyoV2SceneEngine(
       atosController.setState(boardSnapshotToAtosState(snapshot));
     }
     mountedSharedFixtures?.updateBoard?.(snapshot);
+    mountedHeroDiorama?.updateBoard?.(snapshot);
   });
 
   // --- Simulation clock ---
@@ -570,6 +577,9 @@ export function createTokyoV2SceneEngine(
     postFx?.syncLighting(lighting, solar.altitudeDeg);
     footprintLayer.setFromSolar(solar);
     mountedSharedFixtures?.updateSolarAltitude?.(solar.altitudeDeg);
+    mountedSharedFixtures?.updateSolarMinutesJst?.(solarMinutesJst);
+    mountedHeroDiorama?.updateSolarAltitude?.(solar.altitudeDeg);
+    mountedHeroDiorama?.updateSolarMinutesJst?.(solarMinutesJst);
 
     // Subtle ground tint shift with daylight vs night
     const isNight = solar.altitudeDeg < -4;
@@ -591,6 +601,7 @@ export function createTokyoV2SceneEngine(
       mountedHeroDiorama.root.removeFromParent();
       mountedHeroDiorama.dispose();
       mountedHeroDiorama = null;
+      mountedSharedFixtures?.setHeroDioramaActive?.(null);
     }
     plateauLayer.enableHeroCutout('shinjuku', false);
     plateauLayer.enableHeroCutout('shibuya', false);
@@ -629,6 +640,7 @@ export function createTokyoV2SceneEngine(
         qualityTier,
         registry,
         signal: abortController.signal,
+        sampleGroundElevationTpM,
       })
       .then((loaded) => {
         releaseJob();
@@ -660,6 +672,15 @@ export function createTokyoV2SceneEngine(
         if (loaded.boardPlatformId) {
           activePlatformId = loaded.boardPlatformId;
         }
+        for (const platformId of broadcaster.platformIds) {
+          const board = broadcaster.latest(platformId);
+          if (board) {
+            loaded.updateBoard?.(board);
+          }
+        }
+        loaded.updateSolarAltitude?.(lastSkyResult.solar.altitudeDeg);
+        loaded.updateSolarMinutesJst?.(solarMinutesJst);
+        mountedSharedFixtures?.setHeroDioramaActive?.(targetDiorama);
         heroAssetState = 'mounted';
       })
       .catch((error: unknown) => {
@@ -691,15 +712,24 @@ export function createTokyoV2SceneEngine(
         scene,
         registry,
         qualityTier,
+        schedule,
+        platforms,
+        sampleGroundElevationTpM,
       });
       if (mountedSharedFixtures.root.parent !== scene) {
         scene.add(mountedSharedFixtures.root);
       }
-      const currentBoard = broadcaster.latest(activePlatformId);
-      if (currentBoard) {
-        mountedSharedFixtures.updateBoard?.(currentBoard);
+      for (const platformId of broadcaster.platformIds) {
+        const board = broadcaster.latest(platformId);
+        if (board) {
+          mountedSharedFixtures.updateBoard?.(board);
+        }
       }
       mountedSharedFixtures.updateSolarAltitude?.(lastSkyResult.solar.altitudeDeg);
+      mountedSharedFixtures.updateSolarMinutesJst?.(solarMinutesJst);
+      if (mountedHeroDiorama) {
+        mountedSharedFixtures.setHeroDioramaActive?.(mountedHeroDiorama.dioramaId);
+      }
     } catch (error) {
       emit({
         type: 'asset_load_degraded',
@@ -775,6 +805,7 @@ export function createTokyoV2SceneEngine(
       heroAssetState,
       heroAssetLabel: defaultHeroLabel(activeDiorama, heroAssetState, mountedHeroDiorama?.label),
       sharedFixturesCount: mountedSharedFixtures?.fixtureCount ?? 0,
+      trainFleetAppearance: trainDriver.getFleetAppearance(),
       activeHub,
       solarMinutesJst,
       solarJstIso: lastSkyResult.solar.jstIso,
@@ -1009,6 +1040,8 @@ export function createTokyoV2SceneEngine(
       lastTrainCount = trainDriver.update(simS).length;
       broadcaster.tick(simS);
       atosController.update(dtSec);
+      mountedSharedFixtures?.update?.(dtSec);
+      mountedHeroDiorama?.update?.(dtSec);
 
       cameraRig.update(dtSec);
       cameraRig.applyTo(camera);
@@ -1257,6 +1290,11 @@ export function createTokyoV2SceneEngine(
       }
       sharedFixtureProvider = provider;
       remountSharedFixtures();
+    },
+
+    setTrainSeriesGlbTemplate(series, template) {
+      // A disposed driver still takes ownership and releases the late template's resources.
+      return trainDriver.setSeriesGlbTemplate(series, template);
     },
 
     resetCamera() {

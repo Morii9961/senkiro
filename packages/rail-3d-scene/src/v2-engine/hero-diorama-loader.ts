@@ -1,0 +1,358 @@
+/**
+ * P3.5-3D-V2-W3-S2 · Generic loader + anchor aligner for the Wave 2 hero dioramas.
+ *
+ * Frozen production paths and anchors (identical to the W2-S1 / W2-S2 dispatch contracts):
+ * - `'shinjuku'` → `assets/glb/v2-hero-shinjuku/shinjuku-hero.glb`, origin `SJ-08`
+ *   (`EPSG:6677 eastM = -12078.538, northM = -33985.805`, GSI ground `31.4 m TP`)
+ * - `'shibuya'`  → `assets/glb/v2-hero-shibuya/shibuya-hero.glb`, origin `SB-01`
+ *   (`EPSG:6677 eastM = -12027.085, northM = -37766.120`, GSI ground `15.2 m TP`)
+ *
+ * Both GLBs share the frozen local frame: origin = anchor on the ground, right-handed Y-up,
+ * `+X` east, `+Y` up, `+Z` south, 1 unit = 1 m. That is exactly `TOKYO_CORRIDOR_FRAME` local axes
+ * (`x = eastM - origin.eastM`, `z = origin.northM - northM`), so placement is a pure translation.
+ *
+ * When a GLB is not in the asset graph yet, `supports()` answers `false` and the engine stays
+ * honestly on `plateau_base_only` without fetching. A runtime 404 resolves `null` (clean degrade).
+ */
+import type { V2SharedFleetKey } from '@senkiro/rail-3d-assets/v2-shared';
+import { TOKYO_CORRIDOR_FRAME } from '@senkiro/rail-3d-core';
+import {
+  SHIBUYA_YAMANOTE_INNER_PLATFORM,
+  SHINJUKU_TRACK_14_PLATFORM,
+} from '@senkiro/rail-3d-core/v2';
+import type * as THREE from 'three';
+
+import { createDioramaShots } from '../camera/free-camera-rig.ts';
+import {
+  type CollectedGlbResources,
+  collectGlbResources,
+  disposeGlbResources,
+} from '../sim/multi-train-scene-driver.ts';
+import {
+  bindV2DynamicSlots,
+  matchesSlotName,
+  mountLuminairesOnSockets,
+  type V2DynamicSlotBinding,
+  type V2DynamicSlotCounts,
+  type V2GlbLoadFn,
+  V2SharedFixtureLibrary,
+} from './shared-fixture-provider.ts';
+import type {
+  GroundElevationSampler,
+  HeroDioramaLoadContext,
+  HeroDioramaLoader,
+  MountedHeroDiorama,
+  TokyoV2DioramaId,
+} from './types.ts';
+
+export interface V2HeroDioramaSpec {
+  readonly dioramaId: TokyoV2DioramaId;
+  /** Package-relative production GLB path (`@senkiro/rail-3d-assets/assets/...`). */
+  readonly glbPath: `assets/glb/v2-hero-${TokyoV2DioramaId}/${TokyoV2DioramaId}-hero.glb`;
+  readonly anchorId: 'SJ-08' | 'SB-01';
+  readonly eastM: number;
+  readonly northM: number;
+  /** Frozen GSI ground elevation, used when no DEM tile covers the anchor. */
+  readonly groundElevationTpM: number;
+  /** PLATEAU 300 m hero cutout id activated by the engine on mount. */
+  readonly cutoutId: TokyoV2DioramaId;
+  readonly boardPlatformId: string;
+  /** Track heading handed to `createDioramaShots` (same as the engine's hub shots). */
+  readonly shotHeadingDeg: number;
+  readonly labelZh: string;
+}
+
+export const V2_HERO_DIORAMA_SPECS: Readonly<Record<TokyoV2DioramaId, V2HeroDioramaSpec>> =
+  Object.freeze({
+    shinjuku: Object.freeze({
+      dioramaId: 'shinjuku',
+      glbPath: 'assets/glb/v2-hero-shinjuku/shinjuku-hero.glb',
+      anchorId: 'SJ-08',
+      eastM: -12078.538,
+      northM: -33985.805,
+      groundElevationTpM: 31.4,
+      cutoutId: 'shinjuku',
+      boardPlatformId: SHINJUKU_TRACK_14_PLATFORM.platformId,
+      shotHeadingDeg: 175,
+      labelZh: '新宿 · Wave 2 英雄景箱（SJ-08 原点）+ PLATEAU 2025 实景底座',
+    }),
+    shibuya: Object.freeze({
+      dioramaId: 'shibuya',
+      glbPath: 'assets/glb/v2-hero-shibuya/shibuya-hero.glb',
+      anchorId: 'SB-01',
+      eastM: -12027.085,
+      northM: -37766.12,
+      groundElevationTpM: 15.2,
+      cutoutId: 'shibuya',
+      boardPlatformId: SHIBUYA_YAMANOTE_INNER_PLATFORM.platformId,
+      shotHeadingDeg: 162,
+      labelZh: '渋谷 · Wave 2 英雄景箱（SB-01 原点）+ PLATEAU 2025 实景底座',
+    }),
+  });
+
+export type HeroGroundSource = 'gsi_dem' | 'frozen_fallback';
+
+export interface ResolvedHeroGround {
+  readonly elevationTpM: number;
+  readonly source: HeroGroundSource;
+}
+
+/** Prefer the live GSI DEM sample at the anchor; fall back to the frozen ground elevation. */
+export function resolveHeroGroundElevation(
+  spec: V2HeroDioramaSpec,
+  sampler?: GroundElevationSampler,
+): ResolvedHeroGround {
+  const sampled = sampler?.(spec.eastM, spec.northM);
+  if (typeof sampled === 'number' && Number.isFinite(sampled)) {
+    return { elevationTpM: sampled, source: 'gsi_dem' };
+  }
+  return { elevationTpM: spec.groundElevationTpM, source: 'frozen_fallback' };
+}
+
+/** Local `TOKYO_CORRIDOR_FRAME` position of the hero GLB origin. */
+export function heroAnchorLocalPosition(
+  spec: V2HeroDioramaSpec,
+  groundElevationTpM: number,
+): { readonly x: number; readonly y: number; readonly z: number } {
+  return {
+    x: spec.eastM - TOKYO_CORRIDOR_FRAME.origin.eastM,
+    y: groundElevationTpM,
+    z: TOKYO_CORRIDOR_FRAME.origin.northM - spec.northM,
+  };
+}
+
+/**
+ * Empty-hook names → W2-S3 asset. Built from the W2-S1/S2 hook contract (`Service_yoke`,
+ * `Timing_bracket`, `rack_end`, `luminaire`, `lamp_socket`, `street_mast_*`, `gate_lamp`,
+ * `Yamanote`, `Ginza`) and every non-material `replacementKeys` entry of the W2-S3 manifest.
+ */
+export const V2_HERO_HOOK_TABLE: readonly {
+  readonly hook: string;
+  readonly key: V2SharedFleetKey;
+  readonly prefix?: true;
+}[] = Object.freeze([
+  { hook: 'atos_24_full', key: 'atos24Full' },
+  { hook: 'atos_16_full', key: 'atos16Full' },
+  { hook: 'atos_16_3color', key: 'atos16ThreeColor' },
+  { hook: 'atos_fpd_lcd', key: 'atosFpdLcd' },
+  { hook: 'Service_yoke', key: 'atos24Full', prefix: true },
+  { hook: 'Timing_bracket', key: 'timingDisplay' },
+  { hook: 'timing_display', key: 'timingDisplay' },
+  { hook: 'station_clock', key: 'stationClock' },
+  { hook: 'signal_mast', key: 'signalMast' },
+  { hook: 'conductor_repeater', key: 'conductorRepeater' },
+  { hook: 'rack_end', key: 'cableRack' },
+  { hook: 'cable_rack', key: 'cableRack' },
+  { hook: 'telespi_box', key: 'telespiBox' },
+  { hook: 'column_intercom', key: 'telespiBox' },
+  { hook: 'stop_button', key: 'stopButton' },
+  { hook: 'emergency_stop', key: 'stopButton' },
+  { hook: 'vending_machine', key: 'vendingMachine' },
+  { hook: 'trash_bins', key: 'trashBins' },
+  { hook: 'street_mast', key: 'streetMast', prefix: true },
+  { hook: 'gate_lamp', key: 'streetMast' },
+  { hook: 'luminaire', key: 'luminaire' },
+  { hook: 'lamp_socket', key: 'luminaire' },
+  { hook: 'Yamanote', key: 'viaductYamanote' },
+  { hook: 'viaduct_yamanote', key: 'viaductYamanote' },
+  { hook: 'Ginza', key: 'viaductGinza' },
+  { hook: 'viaduct_ginza', key: 'viaductGinza' },
+  { hook: 'e235_bogie_detail', key: 'e235BogieDetail' },
+  { hook: 'bogie_front', key: 'e235BogieDetail' },
+  { hook: 'bogie_rear', key: 'e235BogieDetail' },
+  { hook: 'e235_cabin_bay_v2', key: 'e235CabinBayV2' },
+  { hook: 'e233_0_consist', key: 'e2330Consist' },
+  { hook: 'chuo_rapid_consist', key: 'e2330Consist' },
+  { hook: 'n700s_sandbox_consist', key: 'n700sSandboxConsist' },
+  { hook: 'tokaido_shinkansen_consist', key: 'n700sSandboxConsist' },
+]);
+
+const SERVICE_YOKE_VARIANTS: readonly (readonly [RegExp, V2SharedFleetKey])[] = [
+  [/16[_-]?3color/i, 'atos16ThreeColor'],
+  [/16[_-]?full/i, 'atos16Full'],
+  [/fpd|lcd/i, 'atosFpdLcd'],
+];
+
+/** Which W2-S3 asset an empty hook node should receive, or `null`. */
+export function resolveHeroHookFixture(nodeName: string): V2SharedFleetKey | null {
+  for (const entry of V2_HERO_HOOK_TABLE) {
+    const hit = entry.prefix
+      ? nodeName === entry.hook || nodeName.startsWith(`${entry.hook}_`)
+      : matchesSlotName(nodeName, entry.hook);
+    if (!hit) {
+      continue;
+    }
+    if (entry.hook === 'Service_yoke') {
+      for (const [pattern, key] of SERVICE_YOKE_VARIANTS) {
+        if (pattern.test(nodeName)) {
+          return key;
+        }
+      }
+    }
+    return entry.key;
+  }
+  return null;
+}
+
+/** Empty (mesh-less, child-less) nodes below `root` that match a hook. */
+export function findHeroHooks(
+  root: THREE.Object3D,
+): { readonly node: THREE.Object3D; readonly key: V2SharedFleetKey }[] {
+  const out: { node: THREE.Object3D; key: V2SharedFleetKey }[] = [];
+  root.traverse((obj) => {
+    if (obj === root || obj.children.length > 0 || (obj as THREE.Mesh).isMesh) {
+      return;
+    }
+    const key = resolveHeroHookFixture(obj.name);
+    if (key) {
+      out.push({ node: obj, key });
+    }
+  });
+  return out;
+}
+
+export interface V2MountedHeroDiorama extends MountedHeroDiorama {
+  readonly anchorId: V2HeroDioramaSpec['anchorId'];
+  readonly ground: ResolvedHeroGround;
+  readonly hookAttachments: number;
+  readonly slotCounts: V2DynamicSlotCounts;
+  readonly binding: V2DynamicSlotBinding;
+  readonly degradedFixtureKeys: ReadonlyMap<V2SharedFleetKey, string>;
+}
+
+export interface V2HeroDioramaLoaderOptions {
+  /** Loads the hero GLB and the W2-S3 fixtures it hooks; `null` = not present (404). */
+  readonly loadGlb: V2GlbLoadFn;
+  /**
+   * Synchronous asset-graph check (e.g. Vite `import.meta.glob` keys). When it answers `false`
+   * the engine never starts a load and stays on `plateau_base_only`.
+   */
+  readonly isGlbAvailable?: (glbPath: string) => boolean;
+  readonly id?: string;
+  readonly specs?: Readonly<Record<TokyoV2DioramaId, V2HeroDioramaSpec>>;
+}
+
+/** `HeroDioramaLoader` for `TokyoV2SceneEngineOptions.heroDioramaLoader`. */
+export function createV2HeroDioramaLoader(options: V2HeroDioramaLoaderOptions): HeroDioramaLoader {
+  const specs = options.specs ?? V2_HERO_DIORAMA_SPECS;
+  const id = options.id ?? 'v2-w3-s2-hero-dioramas';
+  return {
+    id,
+    supports(dioramaId) {
+      const spec = specs[dioramaId];
+      return Boolean(spec) && (options.isGlbAvailable?.(spec.glbPath) ?? true);
+    },
+    async load(ctx: HeroDioramaLoadContext): Promise<V2MountedHeroDiorama | null> {
+      const spec = specs[ctx.dioramaId];
+      if (!spec || ctx.signal.aborted) {
+        return null;
+      }
+      const hero = await options.loadGlb(spec.glbPath, ctx.signal);
+      if (!hero) {
+        return null;
+      }
+      const heroResources: CollectedGlbResources = collectGlbResources(hero);
+      if (ctx.signal.aborted) {
+        disposeGlbResources(heroResources);
+        return null;
+      }
+      for (const g of heroResources.geometries) {
+        ctx.registry.trackGeometry(g);
+      }
+      for (const m of heroResources.materials) {
+        ctx.registry.trackMaterial(m);
+      }
+      for (const t of heroResources.textures) {
+        ctx.registry.trackTexture(t);
+      }
+
+      const library = new V2SharedFixtureLibrary(
+        options.loadGlb,
+        ctx.registry,
+        `${id}:${spec.dioramaId}`,
+      );
+      const releaseHero = (): void => {
+        library.dispose();
+        hero.removeFromParent();
+        for (const t of heroResources.textures) {
+          ctx.registry.untrackAndDisposeTexture(t);
+        }
+        for (const m of heroResources.materials) {
+          ctx.registry.untrackAndDisposeMaterial(m);
+        }
+        for (const g of heroResources.geometries) {
+          ctx.registry.untrackAndDisposeGeometry(g);
+        }
+      };
+
+      // Hooks are collected before attaching so attached fixtures never chain further hooks.
+      const hooks = findHeroHooks(hero);
+      const neededKeys = new Set<V2SharedFleetKey>(hooks.map((h) => h.key));
+      if (hooks.some((h) => h.key === 'streetMast')) {
+        neededKeys.add('luminaire');
+      }
+      const onAbort = () => library.dispose();
+      ctx.signal.addEventListener('abort', onAbort, { once: true });
+      await Promise.all([...neededKeys].map((key) => library.acquire(key)));
+      ctx.signal.removeEventListener('abort', onAbort);
+      if (ctx.signal.aborted) {
+        releaseHero();
+        return null;
+      }
+
+      let hookAttachments = 0;
+      for (const { node, key } of hooks) {
+        const fixture = library.instantiate(key);
+        if (!fixture) {
+          continue;
+        }
+        node.add(fixture);
+        hookAttachments += 1;
+        if (key === 'streetMast') {
+          hookAttachments += mountLuminairesOnSockets(fixture, library);
+        }
+      }
+
+      const ground = resolveHeroGroundElevation(spec, ctx.sampleGroundElevationTpM);
+      const anchor = heroAnchorLocalPosition(spec, ground.elevationTpM);
+      hero.name = `v2_hero_diorama:${spec.dioramaId}`;
+      hero.position.set(anchor.x, anchor.y, anchor.z);
+      hero.userData.anchorId = spec.anchorId;
+      hero.userData.groundSource = ground.source;
+      hero.updateMatrixWorld(true);
+
+      const binding = bindV2DynamicSlots(hero, {
+        registry: ctx.registry,
+        platformId: spec.boardPlatformId,
+      });
+      let disposed = false;
+
+      return {
+        dioramaId: spec.dioramaId,
+        root: hero,
+        label: spec.labelZh,
+        shots: createDioramaShots(anchor, spec.shotHeadingDeg, 1.6),
+        boardPlatformId: spec.boardPlatformId,
+        anchorId: spec.anchorId,
+        ground,
+        hookAttachments,
+        slotCounts: binding.counts,
+        binding,
+        degradedFixtureKeys: library.degradedKeys,
+        updateBoard: (snapshot) => binding.updateBoard(snapshot),
+        updateSolarMinutesJst: (minutes) => binding.updateSolarMinutesJst(minutes),
+        updateSolarAltitude: (altitude) => binding.updateSolarAltitude(altitude),
+        update: (dtSec) => binding.update(dtSec),
+        dispose() {
+          if (disposed) {
+            return;
+          }
+          disposed = true;
+          binding.dispose();
+          releaseHero();
+          hero.clear();
+        },
+      };
+    },
+  };
+}
