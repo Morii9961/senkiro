@@ -74,7 +74,7 @@ export const V2_HERO_DIORAMA_SPECS: Readonly<Record<TokyoV2DioramaId, V2HeroDior
       cutoutId: 'shinjuku',
       boardPlatformId: SHINJUKU_TRACK_14_PLATFORM.platformId,
       shotHeadingDeg: 175,
-      labelZh: '新宿 · Wave 2 英雄景箱（SJ-08 锚定）+ PLATEAU 2025 实景底座',
+      labelZh: '新宿 · Wave 2 英雄景箱（SJ-08 原点）+ PLATEAU 2025 实景底座',
     }),
     shibuya: Object.freeze({
       dioramaId: 'shibuya',
@@ -86,7 +86,7 @@ export const V2_HERO_DIORAMA_SPECS: Readonly<Record<TokyoV2DioramaId, V2HeroDior
       cutoutId: 'shibuya',
       boardPlatformId: SHIBUYA_YAMANOTE_INNER_PLATFORM.platformId,
       shotHeadingDeg: 162,
-      labelZh: '渋谷 · Wave 2 英雄景箱（SB-01 锚定）+ PLATEAU 2025 实景底座',
+      labelZh: '渋谷 · Wave 2 英雄景箱（SB-01 原点）+ PLATEAU 2025 实景底座',
     }),
   });
 

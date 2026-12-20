@@ -34,6 +34,7 @@ import { Rail3dFallbackPanel } from './Rail3dFallbackPanel.tsx';
 import styles from './Rail3dViewport.module.css';
 import { useRail3dStore } from './rail-3d-store.ts';
 import { RAIL_3D_HUD_MESSAGES, type Rail3dFallbackKind } from './runtime/hud-messages.ts';
+import { createV2HeroRuntime, type V2HeroRuntime } from './runtime/v2-hero-loaders.ts';
 import {
   loadTokyoV2CorridorsAsync,
   RAIL_3D_V2_QA_GLOBAL,
@@ -60,6 +61,24 @@ export interface TokyoV2SandboxViewportProps {
 }
 
 const SIM_RATES = [1, 10, 60] as const;
+
+/** Real-fleet status across E235-0 / E233-0 / N700S: all GLB, none, or a partial swap. */
+export type V2FleetMode = 'glb' | 'proxy' | 'mixed';
+
+function fleetModeOf(appearance: Readonly<Record<string, 'glb' | 'proxy'>>): V2FleetMode {
+  const values = Object.values(appearance);
+  if (values.length > 0 && values.every((v) => v === 'glb')) {
+    return 'glb';
+  }
+  return values.some((v) => v === 'glb') ? 'mixed' : 'proxy';
+}
+
+/** Shown instead of the base-only notice once a W2-S1 / W2-S2 hero GLB is actually mounted. */
+const HERO_MOUNTED_NOTICE: Readonly<Record<Locale, (anchor: string) => string>> = {
+  'zh-CN': (anchor) => `※ Wave 2 英雄景箱已接入（${anchor} 原点 · PLATEAU 2025 实景底座）`,
+  ja: (anchor) => `※ Wave 2 精細モデル接続済み（${anchor} 原点 · PLATEAU 2025 実景ベース）`,
+  en: (anchor) => `※ Wave 2 hero GLB mounted (${anchor} origin · real PLATEAU 2025 base).`,
+};
 
 function prefersReducedMotion(): boolean {
   if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
@@ -105,6 +124,8 @@ export function TokyoV2SandboxViewport({
   const [liveBoard, setLiveBoard] = useState<StationLiveBoardSnapshot | null>(null);
   const [heroAssetState, setHeroAssetState] = useState<HeroDioramaAssetState>('plateau_base_only');
   const [networkStatus, setNetworkStatus] = useState<TokyoV2NetworkStatus>('online');
+  const [sharedFixturesCount, setSharedFixturesCount] = useState<number>(0);
+  const [fleetMode, setFleetMode] = useState<V2FleetMode>('proxy');
   const [attributionOpen, setAttributionOpen] = useState<boolean>(false);
   const [runtimeFallback, setRuntimeFallback] = useState<{
     readonly kind: Rail3dFallbackKind;
@@ -162,6 +183,8 @@ export function TokyoV2SandboxViewport({
     let rafId = 0;
     let lastUiSyncMs = 0;
     let unsubscribeEvents: (() => void) | null = null;
+    let heroRuntime: V2HeroRuntime | null = null;
+    const fleetAbort = new AbortController();
     setRuntimeFallback(null);
 
     if (injectedFault === 'runtime_error' || injectedFault === 'bad_tile') {
@@ -233,6 +256,24 @@ export function TokyoV2SandboxViewport({
           });
           return;
         }
+
+        // P3.5-3D-V2-W3-S2: real W2 assets attach only once WebGL2 is up. Headless stays inert
+        // (parametric InstancedMesh fleet, built-in fixtures, honest plateau_base_only).
+        const runtime = createV2HeroRuntime({ headless });
+        heroRuntime = runtime;
+        engine.setHeroDioramaLoader(runtime.heroDioramaLoader);
+        engine.setSharedFixtureProvider(runtime.sharedFixtureProvider);
+        void runtime.loadFleetTemplates(fleetAbort.signal).then((templates) => {
+          for (const [series, template] of Object.entries(templates)) {
+            // After dispose the engine's driver still takes ownership and releases the template.
+            if (template) {
+              engine.setTrainSeriesGlbTemplate(series, template);
+            }
+          }
+          if (!disposed) {
+            setFleetMode(fleetModeOf(engine.getState().trainFleetAppearance));
+          }
+        });
 
         const initialSnap = engine.step(now0);
         setActiveHub(initialSnap.activeHub);
@@ -341,6 +382,8 @@ export function TokyoV2SandboxViewport({
             setHeroAssetState(snap.heroAssetState);
             setNetworkStatus(snap.networkStatus);
             setFootprintLitCount(snap.footprintLitCount);
+            setSharedFixturesCount(snap.sharedFixturesCount);
+            setFleetMode(fleetModeOf(snap.trainFleetAppearance));
           }
           rafId = window.requestAnimationFrame(tick);
         };
@@ -369,12 +412,16 @@ export function TokyoV2SandboxViewport({
     return () => {
       disposed = true;
       window.cancelAnimationFrame(rafId);
+      fleetAbort.abort();
       unsubscribeEvents?.();
       unsubscribeEvents = null;
       if (engineRef.current) {
         engineRef.current.dispose();
         engineRef.current = null;
       }
+      // Engine first (hero / fixture / fleet GPU resources), then the Draco worker pool.
+      heroRuntime?.dispose();
+      heroRuntime = null;
     };
   }, [injectedFault, nextWallMs, retryToken]);
 
@@ -541,6 +588,8 @@ export function TokyoV2SandboxViewport({
       data-lighting={lightingHint}
       data-quality={qualityTier}
       data-hero-state={heroAssetState}
+      data-rail-3d-fleet={fleetMode}
+      data-rail-3d-fixtures={sharedFixturesCount}
       data-footprint-enabled={footprintEnabled ? 'true' : 'false'}
     >
       <canvas
@@ -639,10 +688,15 @@ export function TokyoV2SandboxViewport({
                     : v2Copy.dioramaPlacard.shinjukuTitle}
               </h2>
 
-              <p className={styles.honestyNotice}>
+              <p
+                className={styles.honestyNotice}
+                data-rail-3d-hero-notice={view === 'sandbox' ? 'sandbox' : heroAssetState}
+              >
                 {view === 'sandbox'
                   ? v2Copy.sandboxPlacard.notice
-                  : v2Copy.dioramaPlacard.baseOnlyNotice}
+                  : heroAssetState === 'mounted'
+                    ? HERO_MOUNTED_NOTICE[lang](targetDiorama === 'shibuya' ? 'SB-01' : 'SJ-08')
+                    : v2Copy.dioramaPlacard.baseOnlyNotice}
               </p>
 
               {networkStatus !== 'online' ? (
