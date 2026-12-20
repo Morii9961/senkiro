@@ -72,9 +72,11 @@ export interface RemovedVertexReport {
 export interface SpikeResolution {
   readonly spike: LegFold;
   /**
-   * `apex_removed`: the apex vertex itself was deleted. `neutralised_by_neighbour_removal`: the
-   * apex coincided with genuine track and the fold disappeared once the duplicated station
-   * marker / back-tracking neighbour was deleted.
+   * `apex_removed`: the apex vertex is no longer in the cleaned line — deleted as a fold, or
+   * merged into a coincident (< 5 cm) neighbour once the spur between them was deleted; such
+   * merges are not listed in `removed`. `neutralised_by_neighbour_removal`: the apex lies on
+   * genuine track and its fold vanished once the back-tracking neighbour / duplicated station
+   * marker was deleted (`turnDegAfter` records the remaining turn).
    */
   readonly resolution: 'apex_removed' | 'neutralised_by_neighbour_removal';
   readonly turnDegAfter: number | null;
