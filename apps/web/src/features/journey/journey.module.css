@@ -531,7 +531,14 @@
   min-width: 0;
 }
 
-.entryStops,
+.entryStops {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17.5rem), 1fr));
+  align-items: start;
+  gap: 0.625rem;
+  min-width: 0;
+}
+
 .entryFields {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
@@ -567,6 +574,9 @@
 .entrySearchInput .input {
   width: 100%;
   min-height: 44px;
+}
+
+.entrySearchInput:has(.entryClear) .input {
   padding-inline-end: 2.75rem;
 }
 

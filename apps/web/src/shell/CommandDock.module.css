@@ -14,9 +14,10 @@
 /* Brand line: thin wide wordmark, kana as the second voice, settings as plain text. */
 .sign {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: var(--sk-space-2);
+  gap: var(--sk-space-1) var(--sk-space-2);
   padding: var(--sk-space-5) var(--sk-column-pad) 0;
   color: var(--sk-color-text);
 }
@@ -27,8 +28,10 @@
 
 .brand {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   gap: var(--sk-space-3);
+  min-width: 0;
   margin: 0;
 }
 
@@ -50,7 +53,9 @@
   display: inline-flex;
   align-items: center;
   gap: var(--sk-space-1);
+  max-width: 100%;
   min-height: var(--sk-control-height);
+  margin-left: auto;
   margin-right: calc(var(--sk-space-2) * -1);
   padding: 0 var(--sk-space-2);
   border: 0;
@@ -58,6 +63,10 @@
   color: var(--sk-color-text-muted);
   font-size: var(--sk-text-xs);
   cursor: pointer;
+}
+
+.prefsButton svg {
+  flex: none;
 }
 
 .prefsButton:hover,

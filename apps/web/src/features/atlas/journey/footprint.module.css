@@ -170,10 +170,17 @@
 
 .field {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--sk-space-1);
+  min-width: 0;
 }
 
 .select {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
   min-height: var(--sk-control-height, 2.25rem);
   padding: 0 var(--sk-space-2);
   border: var(--sk-hairline) solid var(--sk-color-hairline-strong);
@@ -182,6 +189,7 @@
   color: var(--sk-color-text);
   font: inherit;
   font-size: var(--sk-text-sm);
+  text-overflow: ellipsis;
 }
 
 .focus {
@@ -527,9 +535,9 @@
     display: none;
   }
 
-  /* Zoom and sources move under the top bar, clear of the bottom sheet. */
+  /* Zoom and sources move under the top bar (including wrapped English labels), clear of the bottom sheet. */
   .mapFrame :global(.maplibregl-ctrl-bottom-right) {
-    top: 4.5rem;
+    top: 6rem;
     bottom: auto;
   }
 }
