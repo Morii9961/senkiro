@@ -541,7 +541,7 @@ const data = {
     title: phase === '3.5' ? '第一轮 · ' + title : title,
     gate: gate ? sha(gate) : null,
   })),
-    { id: 'P3.5-R2', label: 'PHASE 3.5-R2', title: '第二轮 · Wave 6 封板', gate: r2EndHash },
+    { id: 'P3.5-R2', label: 'PHASE 3.5-R2', title: '第二轮 · Wave 6 封板', gate: sha('41e7588') },
     { id: 'P3.5-R3', label: 'PHASE 3.5-R3', title: '第三轮 · 3D v1/v2 融合线', gate: null }],
   environment: r2.sessions.find((row) => row.id === 'Blender 安装').last_handback,
   units, packages, timeline, matrix, forward, rules, kpis,

@@ -642,7 +642,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "id": "P3.5-R2",
       "label": "PHASE 3.5-R2",
       "title": "第二轮 · Wave 6 封板",
-      "gate": "f21f2726c17c9fb7806887530362846b18c657af"
+      "gate": "41e7588e5904ba9723d9ce23f77d41b06b299827"
     },
     {
       "id": "P3.5-R3",
@@ -32828,7 +32828,7 @@ const blockDefs = [
   { id: 'Lab', title: '先行原型', note: '東京 / 梅田 / 新宿', width: 142 },
   ...data.phases.map((phase, i) => ({
     ...phase, title: phase.label ?? ('PHASE ' + phase.id.slice(1).padStart(2, '0')), note: phase.title,
-    width: [269, 281, 385, 300, 430, 1080, 1420][i] ?? 320,
+    width: [269, 281, 385, 300, 430, 1080, 1600][i] ?? 320,
   })),
   { id: 'future', title: 'PHASE 04–06', note: '远景预留 · 蓝图', width: 145 },
 ];
@@ -32995,7 +32995,7 @@ function blockTrains(block) {
     // Group by dispatch wave. Within each wave the switches follow integration order.
     const offsets = block.id === 'P3.5-R2'
       ? { W3: 28, W4: 215, W5: 530, W6: 740 }
-      : { 'V1-W0': 28, 'V1-W1': 190, 'V1-W2': 390, 'V1-W34': 595, 'V2-W0': 785, 'V2-W1': 960, 'V2-W2': 1110, 'V2-W34': 1255 };
+      : { 'V1-W0': 28, 'V1-W1': 190, 'V1-W2': 390, 'V1-W34': 595, 'V2-W0': 785, 'V2-W1': 965, 'V2-W2': 1215, 'V2-W34': 1405 };
     return units.map((unit) => {
       const start = block.x + (offsets[unit.wave] ?? 16);
       const arrivals = units.filter((u) => u.wave === unit.wave).flatMap((u) => u.merges)
@@ -33154,7 +33154,7 @@ function renderTrain(train) {
   const { unit, start, end, y, block } = train;
   const labelX = start;
   const caption = unit.phase === 'Lab' ? short(unit.archive) : unit.lane === 'coord'
-    ? (unit.state === 'coord-running' ? '接力中' : '已发布') : unit.state === 'ready' ? '待发车' : '';
+    ? (unit.state === 'coord-running' ? '推进中' : unit.phase === 'P3.5-R2' ? '已封板' : '已发布') : unit.state === 'ready' ? '待发车' : '';
   const labels = highlights[unit.id] ?? [];
   const eventX = labelX + 61;
   return '<g class="svg-unit ' + visualState(unit) + '" role="button" tabindex="0" data-unit="' + unit.id

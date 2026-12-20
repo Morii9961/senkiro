@@ -65,8 +65,8 @@ async function checkGeometry(page) {
       cutout.y + cutout.height >= box.y + box.height))) {
       findings.push('CTC bridges are missing label clearance');
     }
-    if (svg.querySelectorAll('.svg-gate.is-open').length !== 5 || svg.querySelectorAll('.svg-gate.is-hold').length !== 1 ||
-      svg.querySelectorAll('.svg-base').length !== 12 ||
+    if (svg.querySelectorAll('.svg-gate.is-open').length !== 6 || svg.querySelectorAll('.svg-gate.is-hold').length !== 1 ||
+      svg.querySelectorAll('.svg-base').length !== 14 ||
       svg.querySelectorAll('.svg-migration').length !== 3 || height > 481) {
       findings.push('Lab joins, double mainline, phase signals or chart height regressed');
     }
