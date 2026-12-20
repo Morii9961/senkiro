@@ -14,6 +14,10 @@
     "./worker": {
       "types": "./src/worker/decode.worker.ts",
       "default": "./src/worker/decode.worker.ts"
+    },
+    "./v2-camera-sim": {
+      "types": "./src/sim/v2-camera-sim.ts",
+      "default": "./src/sim/v2-camera-sim.ts"
     }
   },
   "scripts": {
