@@ -4,7 +4,7 @@
   "coordinator": "P3.5-3D-Coord (Gemini 4 Neon)",
   "integration_branch": "integration/phase-3.5-3d",
   "integration_worktree": "E:/SENKIRO/worktrees/integration-phase-3.5-3d",
-  "updated_at": "2026-12-20T15:52:00+08:00",
+  "updated_at": "2026-12-20T16:33:00+08:00",
   "hero_dioramas": [
     "shinjuku_oguard_track14",
     "shibuya_scramble_station"
@@ -49,7 +49,9 @@
       "worktree": "E:/Workteree/SENKIRO/p35-3dv2-plateau-city",
       "brief": "docs/dispatch/phase-3.5/3d-v2/v2-w1-s1-plateau-city.md",
       "report": "docs/dispatch/reports/p35-3dv2-plateau-city.md",
-      "status": "released"
+      "head": "9069d2b3e50ffe56b4e346fc3a4a2db17ddf853e",
+      "merge_commit": "14430c71dc25e4ebc0b7ea594056aac6633774ba",
+      "status": "merged"
     },
     {
       "id": "P3.5-3D-V2-W1-S2",
@@ -61,7 +63,9 @@
       "worktree": "E:/Workteree/SENKIRO/p35-3dv2-pbr-postfx",
       "brief": "docs/dispatch/phase-3.5/3d-v2/v2-w1-s2-pbr-postfx.md",
       "report": "docs/dispatch/reports/p35-3dv2-pbr-postfx.md",
-      "status": "released"
+      "head": "d2b9aa174061cd17af7dd6fae3b51bd1b0c25058",
+      "merge_commit": "4bd906d46f90ff15633dec78bb22a2ee53078520",
+      "status": "merged"
     },
     {
       "id": "P3.5-3D-V2-W1-S3",
@@ -100,7 +104,7 @@
       "executor": "Gemini 4 Neon",
       "branch": "feat/p35-3dv2-blender-rail-fleet",
       "worktree": "E:/Workteree/SENKIRO/p35-3dv2-blender-rail-fleet",
-      "status": "planned"
+      "status": "ready_to_dispatch"
     },
     {
       "id": "P3.5-3D-V2-W3-S1",
