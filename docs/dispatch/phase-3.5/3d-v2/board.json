@@ -4,7 +4,7 @@
   "coordinator": "P3.5-3D-Coord (Gemini 4 Neon)",
   "integration_branch": "integration/phase-3.5-3d",
   "integration_worktree": "E:/SENKIRO/worktrees/integration-phase-3.5-3d",
-  "updated_at": "2026-12-17T15:52:00+08:00",
+  "updated_at": "2026-12-20T11:18:00+08:00",
   "hero_dioramas": [
     "shinjuku_oguard_track14",
     "shibuya_scramble_station"
@@ -15,22 +15,24 @@
       "id": "P3.5-3D-V2-W0-S1",
       "wave": "V2-W0",
       "title": "东京都心 7 区 PLATEAU 2025 实测源、新宿/涩谷锚点与 CC0 PBR/HDRI 台账",
-      "executor": "Claude Haiku 5.5",
-      "trailer": "Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>",
+      "executor": "Claude Sonnet 5.5",
+      "trailer": "Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>",
       "branch": "feat/p35-3dv2-sources",
       "worktree": "E:/Workteree/SENKIRO/p35-3dv2-sources",
       "brief": "docs/dispatch/phase-3.5/3d-v2/v2-w0-s1-tokyo-sources.md",
       "report": "docs/dispatch/reports/p35-3dv2-sources.md",
-      "status": "released"
+      "head": "d07b7469994d9dd260d22bedf8ea0764ae125e4b",
+      "merge_commit": "e4f651383472d9fa1efeecac5a412faa5538467b",
+      "status": "merged"
     },
     {
       "id": "P3.5-3D-V2-W0-S2",
       "wave": "V2-W0",
-      "title": "汇合封板功能线 integration/phase-3.5 + 修复 decode.worker.ts 生产 MIME + 字体重建",
+      "title": "汇合封板功能线 integration/phase-3.5（Wave 6 7/7）+ 修复 decode.worker.ts 生产 MIME + 字体重建",
       "executor": "Claude Opus 5.5",
       "branch": "feat/p35-3dv2-sync",
       "worktree": "E:/Workteree/SENKIRO/p35-3dv2-sync",
-      "status": "waiting_r2_freeze"
+      "status": "ready_to_dispatch"
     },
     {
       "id": "P3.5-3D-V2-W1-S1",

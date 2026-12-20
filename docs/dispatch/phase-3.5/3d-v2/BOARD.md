@@ -1,13 +1,13 @@
 # Phase 3.5 · SENKIRO 3D v2 进度看板
 
-更新时间：2026-12-17 · 集成线：`integration/phase-3.5-3d`（树 `E:\SENKIRO\worktrees\integration-phase-3.5-3d`） · 主控：**P3.5-3D-Coord**（Gemini 4 Neon）
+更新时间：2026-12-20 · 集成线：`integration/phase-3.5-3d`（树 `E:\SENKIRO\worktrees\integration-phase-3.5-3d`） · 主控：**P3.5-3D-Coord**（Gemini 4 Neon）
 
-**总览**：共 10 单（5 波，零 Codex Sol 消耗，Codex 专供 Astra 双英雄景箱） · 已放行立即开窗 1（`V2-W0-S1` Claude Haiku 5.5） · 待功能线封板/周末接力 9
+**总览**：共 10 单（5 波，零 Codex Sol 消耗，Codex 专供 Astra 双英雄景箱） · 已合入 1（`V2-W0-S1`） · 可开窗 1（`V2-W0-S2` · 功能线 Wave 6 已 7/7 封板） · 待前置 8
 
 | 波次 | 单号 | 内容 | 指定模型 | 署名行 | 工作树 | 状态 | 下一步 |
 |---|---|---|---|---|---|---|---|
-| V2-W0 | [P3.5-3D-V2-W0-S1](v2-w0-s1-tokyo-sources.md) | 东京都心 7 区 PLATEAU 2025 实测源、新宿/涩谷锚点与 CC0 PBR/HDRI 台账 | **Claude Haiku 5.5** | Claude Haiku 5.5 | `p35-3dv2-sources` | **已建树放行 · 立即开窗** | 粘贴启动词开 Haiku 窗口，等回交 |
-| V2-W0 | `P3.5-3D-V2-W0-S2` | 汇合封板功能线 `integration/phase-3.5` + 修 `decode.worker.ts` 生产 MIME + 字体重建 | **Claude Opus 5.5** | Claude Opus 5.5 | `p35-3dv2-sync` | 待功能线 E1 封板 | 等 E1 合入 `integration/phase-3.5` 后建树开窗 |
+| V2-W0 | [P3.5-3D-V2-W0-S1](v2-w0-s1-tokyo-sources.md) | 东京都心 7 区 PLATEAU 2025 实测源、新宿/涩谷锚点与 CC0 PBR/HDRI 台账 | **Claude Sonnet 5.5**（原派 Haiku 5.5，按实署名） | Claude Sonnet 5.5 | `p35-3dv2-sources` | **已合入 `e4f6513`** | 无（CORS 可直连、60/60 tileset 200、73/73 CC0 200、折线审计完备） |
+| V2-W0 | `P3.5-3D-V2-W0-S2` | 汇合封板功能线 `integration/phase-3.5`（Wave 6 7/7）+ 修 `decode.worker.ts` 生产 MIME + 字体重建 | **Claude Opus 5.5** | Claude Opus 5.5 | `p35-3dv2-sync` | **前置就绪 · 待派单** | 功能线已封板，待主控下发启动词并建树开窗 |
 | V2-W1 | `P3.5-3D-V2-W1-S1` | `3d-tiles-renderer` 东京都心 7 区真实 PLATEAU 流式 + GSI 5 m 地形 + 四时段城市着色器 | **Gemini 4 Neon** | Gemini | `p35-3dv2-plateau-city` | 待 V2-W0 合入 | 替换 13 个假盒子为真实东京建筑群 |
 | V2-W1 | `P3.5-3D-V2-W1-S2` | `toktx` CC0 KTX2 真实材质库 + `N8AO` / `HDR Bloom` / 物理大气天空与 HDRI | **Gemini 4 Neon** | Gemini | `p35-3dv2-pbr-postfx` | 待 V2-W0 合入 | 补齐电影级光影四件套 |
 | V2-W1 | `P3.5-3D-V2-W1-S3` | 自由 3D 轨道/环顾相机 + 山手线/中央线多车运行 + 足迹夜景发光内核 | **Claude Opus 5.5** | Claude Opus 5.5 | `p35-3dv2-camera-sim` | 待 V2-W0-S2 合入 | 彻底解放视角并接通足迹发光 |
