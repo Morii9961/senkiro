@@ -4,7 +4,7 @@
   "coordinator": "P3.5-3D-Coord (Gemini 4 Neon)",
   "integration_branch": "integration/phase-3.5-3d",
   "integration_worktree": "E:/SENKIRO/worktrees/integration-phase-3.5-3d",
-  "updated_at": "2026-12-20T16:33:00+08:00",
+  "updated_at": "2026-12-20T16:40:00+08:00",
   "hero_dioramas": [
     "shinjuku_oguard_track14",
     "shibuya_scramble_station"
@@ -77,7 +77,9 @@
       "worktree": "E:/Workteree/SENKIRO/p35-3dv2-camera-sim",
       "brief": "docs/dispatch/phase-3.5/3d-v2/v2-w1-s3-camera-sim.md",
       "report": "docs/dispatch/reports/p35-3dv2-camera-sim.md",
-      "status": "released"
+      "head": "279224194c53cf19bbde7a0b41725ddb1640c0d5",
+      "merge_commit": "ffe624de9eb9ff5825309a3360d9230f85909720",
+      "status": "merged"
     },
     {
       "id": "P3.5-3D-V2-W2-S1",
