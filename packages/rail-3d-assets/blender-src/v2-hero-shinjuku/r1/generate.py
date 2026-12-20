@@ -18,9 +18,9 @@ bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
 scene.unit_settings.system = 'METRIC'
 scene.unit_settings.scale_length = 1
-evidence = json.loads((HERE.parent / "anchors.json").read_text(encoding="utf8"))
+evidence = json.loads((HERE.parent / "anchors.odbl.json").read_text(encoding="utf8"))
 city = evidence["city"]
-out = HERE if "--" in sys.argv else PKG / "assets/glb" / ("v2-hero-" + city) / "r1"
+out = HERE  # Historical study only. Keep legacy exports out of the runtime glob.
 out.mkdir(parents=True, exist_ok=True)
 glb = out / (city + ".glb")
 hooks = {}
