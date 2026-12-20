@@ -26,6 +26,10 @@
     "./terrain": {
       "types": "./src/terrain/index.ts",
       "default": "./src/terrain/index.ts"
+    },
+    "./v2-camera-sim": {
+      "types": "./src/sim/v2-camera-sim.ts",
+      "default": "./src/sim/v2-camera-sim.ts"
     }
   },
   "scripts": {
