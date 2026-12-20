@@ -1,0 +1,37 @@
+export {
+  computeHdriSlotWeights,
+  createProceduralHdriEquirectTexture,
+  evaluatePhysicalAtmosphere,
+  type HdriLoaderAdapter,
+  type HdriSlotWeights,
+  PhysicalSkyAndHdriRig,
+  type PhysicalSkyAndHdriRigOptions,
+  type PhysicalSkyAtmosphereParams,
+  type PhysicalSkyUpdateInput,
+  type PhysicalSkyUpdateResult,
+} from './physical-sky-hdri-rig.ts';
+export {
+  computeEffectivePostFxPlan,
+  type EffectivePostFxPlan,
+  type FrameBufferResolution,
+  MAX_SELECTIVE_BLOOM_THRESHOLD,
+  MIN_SELECTIVE_BLOOM_THRESHOLD,
+  type N8AOPolicy,
+  resolvePostFxFrameBufferType,
+  resolveSelectiveBloomThreshold,
+  type SelectiveBloomPolicy,
+  type SmaaPolicy,
+  type SmaaPresetName,
+  V2_POSTFX_QUALITY_POLICIES,
+  type V2PostFxQualityPolicy,
+} from './quality-policy.ts';
+export {
+  type ComposerBackendHandle,
+  type ComposerFactory,
+  type ComposerFactoryContext,
+  createDefaultPostFxComposerBackend,
+  type PostFxRendererLike,
+  type V2PostFxDiagnostics,
+  V2PostFxPipeline,
+  type V2PostFxPipelineOptions,
+} from './v2-postfx-pipeline.ts';
