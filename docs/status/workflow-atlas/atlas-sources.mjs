@@ -186,6 +186,8 @@ export const roundThreeV2Merges = {
   'P3.5-3D-V2-W1-S1': [['14430c7', '东京都心 7 区真 PLATEAU 2025 流式、GSI 5m 地形与四时段城市着色器']],
   'P3.5-3D-V2-W1-S2': [['4bd906d', 'CC0 PBR 材质库、4 档 ATOS LED 点阵 Shader 与 N8AO/Bloom/物理天空']],
   'P3.5-3D-V2-W1-S3': [['ffe624d', '自由 3D 相机、清 10 处尖刺多车运行与站台状态机、足迹夜景光带']],
+  'P3.5-3D-V2-W2-S3': [['9a9d308', '21 件 Blender 5.3.1 站台动态微件、高架与多车系编组 GLB（1.31 MiB）']],
+  'P3.5-3D-V2-W3-S1': [['8191b62', 'V2 东京 3D 总装引擎 + 双模式控制舱、连续日照、8 枢纽飞跃与 184.0 kB 入口']],
 };
 
 export const roundTwoMerges = {

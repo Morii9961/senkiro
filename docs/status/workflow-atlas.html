@@ -601,8 +601,8 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
   </dialog>
   <script id="atlas-data" type="application/json">{
   "snapshot": {
-    "hash": "0b2dc282908db627c19d98b358aefd6889089c89",
-    "date": "2026-12-20T16:40:36+08:00",
+    "hash": "795cad8913fa2552f71d25f80e79b3740a090dfd",
+    "date": "2026-12-20T18:47:46+08:00",
     "at": "2026-12-17T21:29:56+08:00",
     "summary": "Phase 3.5 第二轮 15 单已合入集成线，E1、E3、E4、E7、E10 已修复。余 7 个 E 项，另列 WebKit 图库风险与发布前验收。main 仍为 a489c20。",
     "path": "docs/status/project-status.json"
@@ -18676,14 +18676,70 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
             "insertions": 10,
             "deletions": 8
           }
+        },
+        {
+          "hash": "20f47a2070daa4d7f74c5fa05211795c3904c3ea",
+          "parents": [
+            "0b2dc282908db627c19d98b358aefd6889089c89"
+          ],
+          "date": "2026-12-20T16:43:03+08:00",
+          "author": "Morii9961",
+          "subject": "docs(status): refresh workflow atlas for P3.5-3D-V2 Wave 1 (3/3) completion",
+          "shortstat": {
+            "files": 4,
+            "insertions": 1247,
+            "deletions": 196
+          }
+        },
+        {
+          "hash": "2511c648b66277e7aee8a4a717d4803c4d29e46e",
+          "parents": [
+            "20f47a2070daa4d7f74c5fa05211795c3904c3ea"
+          ],
+          "date": "2026-12-20T17:22:16+08:00",
+          "author": "Morii9961",
+          "subject": "docs(3d-v2): publish V2-W2-S3 and V2-W3-S1 parallel briefs and release worktrees",
+          "shortstat": {
+            "files": 5,
+            "insertions": 157,
+            "deletions": 10
+          }
+        },
+        {
+          "hash": "96b81d8d5448e151fe4ee72b4b77799eca6c4b60",
+          "parents": [
+            "9a9d308db851bc63da32725bafd5cc3b2c41f14c"
+          ],
+          "date": "2026-12-20T18:11:25+08:00",
+          "author": "Morii9961",
+          "subject": "docs(3d-v2): record P3.5-3D-V2-W2-S3 merge 9a9d308 on board",
+          "shortstat": {
+            "files": 3,
+            "insertions": 9,
+            "deletions": 7
+          }
+        },
+        {
+          "hash": "795cad8913fa2552f71d25f80e79b3740a090dfd",
+          "parents": [
+            "8191b62819f8910ce4ed5f3c98500de6204fb3b7"
+          ],
+          "date": "2026-12-20T18:47:46+08:00",
+          "author": "Morii9961",
+          "subject": "docs(3d-v2): record P3.5-3D-V2-W3-S1 merge 8191b62 on board",
+          "shortstat": {
+            "files": 3,
+            "insertions": 11,
+            "deletions": 9
+          }
         }
       ],
       "signals": [],
       "milestones": [],
       "shortstat": {
-        "files": 272,
-        "insertions": 23047,
-        "deletions": 4647
+        "files": 287,
+        "insertions": 24471,
+        "deletions": 4869
       },
       "touched": [],
       "packages": [],
@@ -24236,26 +24292,131 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "phase": "P3.5-R3",
       "lane": "parallel-3",
       "wave": "V2-W2",
-      "state": "ready",
-      "title": "Blender 5.3.1 铁路构件/东京街景道具 + E235 精修与 E233/N700S 沙盘编组",
+      "state": "merged",
+      "title": "Blender 5.3.1 铁路构件/棚下管线/4 档 ATOS 载体 + E235 客舱 V2 与 E233/N700S 沙盘编组",
       "branch": "feat/p35-3dv2-blender-rail-fleet",
-      "base": null,
-      "declaredBase": null,
+      "base": "2511c648b66277e7aee8a4a717d4803c4d29e46e",
+      "declaredBase": "2511c648b66277e7aee8a4a717d4803c4d29e46e",
       "worktree": "E:/Workteree/SENKIRO/p35-3dv2-blender-rail-fleet",
-      "crew": [],
-      "nextCrew": "Gemini",
+      "crew": [
+        "Gemini"
+      ],
+      "nextCrew": null,
       "relay": null,
-      "starts": null,
-      "merges": [],
-      "commits": [],
+      "starts": "272649274c24e1415ac24178a8c50c94240fc228",
+      "merges": [
+        {
+          "hash": "9a9d308db851bc63da32725bafd5cc3b2c41f14c",
+          "parents": [
+            "2511c648b66277e7aee8a4a717d4803c4d29e46e",
+            "594671708488eff2efbfbb3c44590c2e95a347be"
+          ],
+          "date": "2026-12-20T18:09:20+08:00",
+          "author": "Morii9961",
+          "subject": "merge(phase-3.5-3d): accept P3.5-3D-V2-W2-S3 21 Blender 5.3.1 live station props, viaducts and fleet GLBs",
+          "kind": "unit",
+          "label": "21 件 Blender 5.3.1 站台动态微件、高架与多车系编组 GLB（1.31 MiB）",
+          "packages": [
+            "rail-3d-assets"
+          ]
+        }
+      ],
+      "commits": [
+        {
+          "hash": "272649274c24e1415ac24178a8c50c94240fc228",
+          "parents": [
+            "2511c648b66277e7aee8a4a717d4803c4d29e46e"
+          ],
+          "date": "2026-12-20T17:41:08+08:00",
+          "author": "Morii9961",
+          "subject": "feat(rail-3d-assets): generate M1 v2-shared dynamic platform widget GLBs",
+          "shortstat": {
+            "files": 14,
+            "insertions": 2292,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "edd54a8f677a32a5fe176f1a8e695db277df6681",
+          "parents": [
+            "272649274c24e1415ac24178a8c50c94240fc228"
+          ],
+          "date": "2026-12-20T17:49:09+08:00",
+          "author": "Morii9961",
+          "subject": "feat(rail-3d-assets): generate M2 v2-shared industrial utility & viaduct GLBs",
+          "shortstat": {
+            "files": 12,
+            "insertions": 697,
+            "deletions": 6
+          }
+        },
+        {
+          "hash": "e931ce801b7f7f9105fb95ddd5b8008b381fd48e",
+          "parents": [
+            "edd54a8f677a32a5fe176f1a8e695db277df6681"
+          ],
+          "date": "2026-12-20T18:03:20+08:00",
+          "author": "Morii9961",
+          "subject": "feat(rail-3d-assets): complete M3 rolling-stock GLBs, v2-shared manifest & tests",
+          "shortstat": {
+            "files": 9,
+            "insertions": 1853,
+            "deletions": 8
+          }
+        },
+        {
+          "hash": "594671708488eff2efbfbb3c44590c2e95a347be",
+          "parents": [
+            "e931ce801b7f7f9105fb95ddd5b8008b381fd48e"
+          ],
+          "date": "2026-12-20T18:04:17+08:00",
+          "author": "Morii9961",
+          "subject": "docs(dispatch): deliver P3.5-3D-V2-W2-S3 handoff report",
+          "shortstat": {
+            "files": 1,
+            "insertions": 151,
+            "deletions": 0
+          }
+        }
+      ],
       "signals": [],
-      "milestones": [],
+      "milestones": [
+        {
+          "id": "M1",
+          "label": "",
+          "path": "docs/dispatch/reports/p35-3dv2-blender-rail-fleet.md",
+          "hashes": [
+            "272649274c24e1415ac24178a8c50c94240fc228"
+          ],
+          "recorded": true
+        },
+        {
+          "id": "M2",
+          "label": "",
+          "path": "docs/dispatch/reports/p35-3dv2-blender-rail-fleet.md",
+          "hashes": [
+            "edd54a8f677a32a5fe176f1a8e695db277df6681"
+          ],
+          "recorded": true
+        },
+        {
+          "id": "M3",
+          "label": "",
+          "path": "docs/dispatch/reports/p35-3dv2-blender-rail-fleet.md",
+          "hashes": [
+            "e931ce801b7f7f9105fb95ddd5b8008b381fd48e"
+          ],
+          "recorded": true
+        }
+      ],
       "shortstat": {
-        "files": 0,
-        "insertions": 0,
-        "deletions": 0
+        "files": 36,
+        "insertions": 4993,
+        "deletions": 14
       },
-      "touched": [],
+      "touched": [
+        "rail-3d-assets"
+      ],
       "packages": [],
       "owned": [
         "docs/**"
@@ -24263,8 +24424,33 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "phase0Details": [],
       "readOnly": [],
       "decisions": [],
-      "evidence": [],
+      "evidence": [
+        {
+          "path": "docs/dispatch/reports/p35-3dv2-blender-rail-fleet.md",
+          "text": "[x] **M3 · 车辆精修与多车系沙盘编组（4 件）+ 强类型清单与单测**：`e235-cabin-bay-v2`（`132,824 B ≤ 250 KB`，双排嵌入式 LED 顶灯带、网状行李架、拉丝扶手、实例化吊环、独立 `lcd_door_left` / `lcd_door_right` 槽与兼容 `slideX` 滑动门叶）、`e235-bogie-detail`（`wheelset_1` / `wheelset_2` 归零枢轴、刹车盘/卡钳、螺旋弹簧、双空气弹簧）、`e233-0-consist`（`49,308 B ≤ 180 KB`，10 辆朱色 1 号中央快速线编组）、`n700s-sandbox-consist`（`43,244 B ≤ 150 KB`，16 辆流线型双蓝带东海道新干线编组）；交付 `v2-shared-fleet.ts`、`./v2-shared` 导出与 `v2-w2-s3-shared-fleet.test.ts`（26/26 全绿）。"
+        },
+        {
+          "path": "docs/dispatch/reports/p35-3dv2-blender-rail-fleet.md",
+          "text": "Command: `pnpm --filter @senkiro/rail-3d-assets test` → Exit `0`（`7 test files / 90 tests passed`，含 `tests/v2-w2-s3-shared-fleet.test.ts` `26/26 passed`）"
+        },
+        {
+          "path": "docs/dispatch/reports/p35-3dv2-blender-rail-fleet.md",
+          "text": "Command: `pnpm check` → Exit `0`（`biome check --error-on-warnings .` 检查 943 文件 0 错 0 警告；`turbo run typecheck` 20/20 包通过）"
+        },
+        {
+          "path": "docs/dispatch/reports/p35-3dv2-blender-rail-fleet.md",
+          "text": "Command: `pnpm build` → Exit `0`（20/20 包全绿构建，`@senkiro/web` 入口 `index-*.js` `189.84 kB gzip` 未受影响）"
+        }
+      ],
       "links": [
+        {
+          "path": "docs/dispatch/phase-3.5/3d-v2/v2-w2-s3-blender-rail-fleet.md",
+          "label": "派单书"
+        },
+        {
+          "path": "docs/dispatch/reports/p35-3dv2-blender-rail-fleet.md",
+          "label": "交接报告"
+        },
         {
           "path": "docs/dispatch/phase-3.5/3d-v2/README.md",
           "label": "3D v2 总计划"
@@ -24281,7 +24467,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "r3Dispatch": {
         "role": "V2-W2-S3",
         "executor": "Gemini 4 Neon",
-        "status": "ready_to_dispatch"
+        "status": "merged"
       }
     },
     {
@@ -24289,26 +24475,133 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "phase": "P3.5-R3",
       "lane": "parallel-1",
       "wave": "V2-W34",
-      "state": "waiting",
-      "title": "Exhibition Timetable 双模式 3D 控制舱、连续日照滑块、8 枢纽飞跃与 \u003c200 KiB 守卫",
+      "state": "merged",
+      "title": "V2 东京 3D 场景总装 + Exhibition Timetable 双模式 3D 控制舱、连续日照滑块、8 枢纽飞跃与 \u003c200 KiB 守卫",
       "branch": "feat/p35-3dv2-ui-cockpit",
-      "base": null,
-      "declaredBase": null,
+      "base": "2511c648b66277e7aee8a4a717d4803c4d29e46e",
+      "declaredBase": "2511c648b66277e7aee8a4a717d4803c4d29e46e",
       "worktree": "E:/Workteree/SENKIRO/p35-3dv2-ui-cockpit",
-      "crew": [],
-      "nextCrew": "Claude",
+      "crew": [
+        "Gemini"
+      ],
+      "nextCrew": null,
       "relay": null,
-      "starts": null,
-      "merges": [],
-      "commits": [],
+      "starts": "78e3e2451f119fbd3c85dff310d1de7e78666bf5",
+      "merges": [
+        {
+          "hash": "8191b62819f8910ce4ed5f3c98500de6204fb3b7",
+          "parents": [
+            "96b81d8d5448e151fe4ee72b4b77799eca6c4b60",
+            "efba10d92b1232c12aeecdb8d782b0f7738d97d2"
+          ],
+          "date": "2026-12-20T18:39:06+08:00",
+          "author": "Morii9961",
+          "subject": "merge(phase-3.5-3d): accept P3.5-3D-V2-W3-S1 V2 Tokyo 3D engine assembly and dual-mode cockpit",
+          "kind": "unit",
+          "label": "V2 东京 3D 总装引擎 + 双模式控制舱、连续日照、8 枢纽飞跃与 184.0 kB 入口",
+          "packages": [
+            "web",
+            "rail-3d-scene"
+          ]
+        }
+      ],
+      "commits": [
+        {
+          "hash": "78e3e2451f119fbd3c85dff310d1de7e78666bf5",
+          "parents": [
+            "2511c648b66277e7aee8a4a717d4803c4d29e46e"
+          ],
+          "date": "2026-12-20T17:59:56+08:00",
+          "author": "Morii9961",
+          "subject": "feat(rail-3d-scene): add V2 Tokyo 3D master assembly engine (W3-S1 M1)",
+          "shortstat": {
+            "files": 7,
+            "insertions": 1968,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "fab56c0af4098bf06e6a53dd56042e05bff787b1",
+          "parents": [
+            "78e3e2451f119fbd3c85dff310d1de7e78666bf5"
+          ],
+          "date": "2026-12-20T18:10:11+08:00",
+          "author": "Morii9961",
+          "subject": "feat(web): build Exhibition Timetable dual-mode 3D v2 cockpit (W3-S1 M2)",
+          "shortstat": {
+            "files": 28,
+            "insertions": 2681,
+            "deletions": 106
+          }
+        },
+        {
+          "hash": "850f7505a6bf4fb1bdab0d373b3a25d6f7c41c14",
+          "parents": [
+            "fab56c0af4098bf06e6a53dd56042e05bff787b1"
+          ],
+          "date": "2026-12-20T18:27:43+08:00",
+          "author": "Morii9961",
+          "subject": "test(web): add V2 cockpit Chromium E2E and apply mobile/dark visual polish (W3-S1 M3)",
+          "shortstat": {
+            "files": 4,
+            "insertions": 341,
+            "deletions": 3
+          }
+        },
+        {
+          "hash": "efba10d92b1232c12aeecdb8d782b0f7738d97d2",
+          "parents": [
+            "850f7505a6bf4fb1bdab0d373b3a25d6f7c41c14"
+          ],
+          "date": "2026-12-20T18:28:32+08:00",
+          "author": "Morii9961",
+          "subject": "docs(dispatch): add P3.5-3D-V2-W3-S1 handoff report",
+          "shortstat": {
+            "files": 1,
+            "insertions": 123,
+            "deletions": 0
+          }
+        }
+      ],
       "signals": [],
-      "milestones": [],
+      "milestones": [
+        {
+          "id": "M1",
+          "label": "",
+          "path": "docs/dispatch/reports/p35-3dv2-ui-cockpit.md",
+          "hashes": [
+            "78e3e2451f119fbd3c85dff310d1de7e78666bf5"
+          ],
+          "recorded": true
+        },
+        {
+          "id": "M2",
+          "label": "",
+          "path": "docs/dispatch/reports/p35-3dv2-ui-cockpit.md",
+          "hashes": [
+            "fab56c0af4098bf06e6a53dd56042e05bff787b1"
+          ],
+          "recorded": true
+        },
+        {
+          "id": "M3",
+          "label": "",
+          "path": "docs/dispatch/reports/p35-3dv2-ui-cockpit.md",
+          "hashes": [
+            "850f7505a6bf4fb1bdab0d373b3a25d6f7c41c14"
+          ],
+          "recorded": true
+        }
+      ],
       "shortstat": {
-        "files": 0,
-        "insertions": 0,
-        "deletions": 0
+        "files": 40,
+        "insertions": 5113,
+        "deletions": 109
       },
-      "touched": [],
+      "touched": [
+        "web",
+        "rail-3d-scene"
+      ],
       "packages": [],
       "owned": [
         "docs/**"
@@ -24316,8 +24609,25 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "phase0Details": [],
       "readOnly": [],
       "decisions": [],
-      "evidence": [],
+      "evidence": [
+        {
+          "path": "docs/dispatch/reports/p35-3dv2-ui-cockpit.md",
+          "text": "| `pnpm check` | `0` | Biome check 953 files 0 errors / 0 warnings；Turbo typecheck 20/20 packages PASS |"
+        },
+        {
+          "path": "docs/dispatch/reports/p35-3dv2-ui-cockpit.md",
+          "text": "| `pnpm exec playwright test tests/e2e/bundle.spec.ts tests/e2e/p35-3d-corridor.spec.ts tests/e2e/p35-3d-isolation.spec.ts tests/e2e/p35-3d-v2-cockpit.spec.ts --project=chromium` | `0` | **24/24 PASS**：`bundle.spec.ts` **8/8**（入口 + static chunks **`184.0 kB gzip`** `\u003c 200 KiB`）、`p35-3d-corridor.spec.ts` **7/7**、`p35-3d-isolation.spec.ts` **7/7**、`p35-3d-v2-cockpit.spec.ts` **2/2** |"
+        }
+      ],
       "links": [
+        {
+          "path": "docs/dispatch/phase-3.5/3d-v2/v2-w3-s1-ui-cockpit.md",
+          "label": "派单书"
+        },
+        {
+          "path": "docs/dispatch/reports/p35-3dv2-ui-cockpit.md",
+          "label": "交接报告"
+        },
         {
           "path": "docs/dispatch/phase-3.5/3d-v2/README.md",
           "label": "3D v2 总计划"
@@ -24333,8 +24643,8 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       ],
       "r3Dispatch": {
         "role": "V2-W3-S1",
-        "executor": "Claude Opus 5.5",
-        "status": "planned"
+        "executor": "Gemini 4 Neon",
+        "status": "merged"
       }
     },
     {
@@ -33134,6 +33444,186 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
         "rail-3d-scene"
       ],
       "validation": null
+    },
+    {
+      "hash": "20f47a2070daa4d7f74c5fa05211795c3904c3ea",
+      "label": "docs(status): refresh workflow atlas for P3.5-3D-V2 Wave 1 (3/3) completion",
+      "phase": "P3.5-R3",
+      "unitId": "P3.5-R3-Coord",
+      "date": "2026-12-20T16:43:03+08:00",
+      "workspaces": [
+        "web",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit",
+        "rail-3d-core",
+        "rail-3d-assets",
+        "data-tokyo-3d",
+        "rail-3d-pipeline",
+        "rail-3d-scene"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "2511c648b66277e7aee8a4a717d4803c4d29e46e",
+      "label": "docs(3d-v2): publish V2-W2-S3 and V2-W3-S1 parallel briefs and release worktrees",
+      "phase": "P3.5-R3",
+      "unitId": "P3.5-R3-Coord",
+      "date": "2026-12-20T17:22:16+08:00",
+      "workspaces": [
+        "web",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit",
+        "rail-3d-core",
+        "rail-3d-assets",
+        "data-tokyo-3d",
+        "rail-3d-pipeline",
+        "rail-3d-scene"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "9a9d308db851bc63da32725bafd5cc3b2c41f14c",
+      "label": "21 件 Blender 5.3.1 站台动态微件、高架与多车系编组 GLB（1.31 MiB）",
+      "phase": "P3.5-R3",
+      "unitId": "P3.5-3D-V2-W2-S3",
+      "date": "2026-12-20T18:09:20+08:00",
+      "workspaces": [
+        "web",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit",
+        "rail-3d-core",
+        "rail-3d-assets",
+        "data-tokyo-3d",
+        "rail-3d-pipeline",
+        "rail-3d-scene"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "96b81d8d5448e151fe4ee72b4b77799eca6c4b60",
+      "label": "docs(3d-v2): record P3.5-3D-V2-W2-S3 merge 9a9d308 on board",
+      "phase": "P3.5-R3",
+      "unitId": "P3.5-R3-Coord",
+      "date": "2026-12-20T18:11:25+08:00",
+      "workspaces": [
+        "web",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit",
+        "rail-3d-core",
+        "rail-3d-assets",
+        "data-tokyo-3d",
+        "rail-3d-pipeline",
+        "rail-3d-scene"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "8191b62819f8910ce4ed5f3c98500de6204fb3b7",
+      "label": "V2 东京 3D 总装引擎 + 双模式控制舱、连续日照、8 枢纽飞跃与 184.0 kB 入口",
+      "phase": "P3.5-R3",
+      "unitId": "P3.5-3D-V2-W3-S1",
+      "date": "2026-12-20T18:39:06+08:00",
+      "workspaces": [
+        "web",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit",
+        "rail-3d-core",
+        "rail-3d-assets",
+        "data-tokyo-3d",
+        "rail-3d-pipeline",
+        "rail-3d-scene"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "795cad8913fa2552f71d25f80e79b3740a090dfd",
+      "label": "docs(3d-v2): record P3.5-3D-V2-W3-S1 merge 8191b62 on board",
+      "phase": "P3.5-R3",
+      "unitId": "P3.5-R3-Coord",
+      "date": "2026-12-20T18:47:46+08:00",
+      "workspaces": [
+        "web",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit",
+        "rail-3d-core",
+        "rail-3d-assets",
+        "data-tokyo-3d",
+        "rail-3d-pipeline",
+        "rail-3d-scene"
+      ],
+      "validation": null
     }
   ],
   "matrix": [
@@ -33319,8 +33809,8 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
     }
   ],
   "kpis": {
-    "commits": 808,
-    "merges": 105,
+    "commits": 820,
+    "merges": 107,
     "relays": 19,
     "parallelMean": 3,
     "parallelPeak": 4
