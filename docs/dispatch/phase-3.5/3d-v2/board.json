@@ -4,7 +4,7 @@
   "coordinator": "P3.5-3D-Coord (Gemini 4 Neon)",
   "integration_branch": "integration/phase-3.5-3d",
   "integration_worktree": "E:/SENKIRO/worktrees/integration-phase-3.5-3d",
-  "updated_at": "2026-12-20T16:40:00+08:00",
+  "updated_at": "2026-12-20T17:23:00+08:00",
   "hero_dioramas": [
     "shinjuku_oguard_track14",
     "shibuya_scramble_station"
@@ -102,20 +102,26 @@
     {
       "id": "P3.5-3D-V2-W2-S3",
       "wave": "V2-W2",
-      "title": "Blender 5.3.1 铁路构件/东京街景道具 + E235 精修与 E233/N700S 沙盘编组",
+      "title": "Blender 5.3.1 铁路构件/棚下管线/4 档 ATOS 载体 + E235 客舱 V2 与 E233/N700S 沙盘编组",
       "executor": "Gemini 4 Neon",
+      "trailer": "Co-authored-by: gemini-code-assist[bot] <176961590+gemini-code-assist[bot]@users.noreply.github.com>",
       "branch": "feat/p35-3dv2-blender-rail-fleet",
       "worktree": "E:/Workteree/SENKIRO/p35-3dv2-blender-rail-fleet",
-      "status": "ready_to_dispatch"
+      "brief": "docs/dispatch/phase-3.5/3d-v2/v2-w2-s3-blender-rail-fleet.md",
+      "report": "docs/dispatch/reports/p35-3dv2-blender-rail-fleet.md",
+      "status": "released"
     },
     {
       "id": "P3.5-3D-V2-W3-S1",
       "wave": "V2-W3",
-      "title": "Exhibition Timetable 双模式 3D 控制舱、连续日照滑块、8 枢纽飞跃与 <200 KiB 守卫",
+      "title": "V2 东京 3D 场景总装 + Exhibition Timetable 双模式 3D 控制舱、连续日照滑块、8 枢纽飞跃与 <200 KiB 守卫",
       "executor": "Claude Opus 5.5",
+      "trailer": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
       "branch": "feat/p35-3dv2-ui-cockpit",
       "worktree": "E:/Workteree/SENKIRO/p35-3dv2-ui-cockpit",
-      "status": "planned"
+      "brief": "docs/dispatch/phase-3.5/3d-v2/v2-w3-s1-ui-cockpit.md",
+      "report": "docs/dispatch/reports/p35-3dv2-ui-cockpit.md",
+      "status": "released"
     },
     {
       "id": "P3.5-3D-V2-W4",
