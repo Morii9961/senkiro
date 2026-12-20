@@ -3,6 +3,8 @@ import { DrawerPanel, SignCode } from '@senkiro/ui-kit';
 import {
   type ComponentType,
   type CSSProperties,
+  lazy,
+  Suspense,
   useEffect,
   useLayoutEffect,
   useRef,
@@ -29,6 +31,12 @@ import { HubQuickEntry } from './HubQuickEntry.tsx';
 import { MapCanvas } from './MapCanvas.tsx';
 import { ModulePage, useShellBooted } from './ModulePage.tsx';
 import { PaneToggle, useFocusAfterPaneSwitch } from './PaneToggle.tsx';
+
+const TokyoSandboxEntry = lazy(() =>
+  import('../features/rail-3d/TokyoSandboxEntry.tsx').then((module) => ({
+    default: module.TokyoSandboxEntry,
+  })),
+);
 
 const MODULE_VIEWS: Readonly<Record<AppModule, ComponentType>> = {
   atlas: AtlasModule,
@@ -273,6 +281,11 @@ export function AppShell() {
       {rail3dActive ? null : <CommandDock ref={setDock} folded={folded} />}
       {atlasFull && !rail3dActive ? (
         <ColumnToggle shown={columnShown} onToggle={() => setColumnShown((shown) => !shown)} />
+      ) : null}
+      {search.region === 'kanto' && search.module === 'atlas' && !fullPage && !rail3dActive ? (
+        <Suspense fallback={null}>
+          <TokyoSandboxEntry variant="floating" belowColumnToggle={atlasFull} />
+        </Suspense>
       ) : null}
       {fullPage ? (
         <ModulePage footer={footer}>

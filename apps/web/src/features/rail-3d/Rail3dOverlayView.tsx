@@ -1,7 +1,12 @@
 import { useEffect } from 'react';
 import { useAppSearch, useUpdateSearch } from '../../app/hooks.ts';
 import { SlotBoundary, useShellSlots } from '../../slots/slots.tsx';
-import { getCorridorById, SHINJUKU_1F_LEVEL_ID, SHINJUKU_PLATFORM_13_14_ID } from './coverage.ts';
+import {
+  getCorridorById,
+  isTokyoSandboxCorridor,
+  SHINJUKU_1F_LEVEL_ID,
+  SHINJUKU_PLATFORM_13_14_ID,
+} from './coverage.ts';
 import { RAIL_3D_ENTRY_MESSAGES } from './entry-messages.ts';
 import styles from './Rail3dOverlay.module.css';
 import { restoreAtlasSnapshot } from './return-snapshot.ts';
@@ -55,12 +60,15 @@ export function Rail3dOverlay() {
 
   const copy = RAIL_3D_ENTRY_MESSAGES[search.lang];
   const spec = getCorridorById(corridor);
+  const sandboxMode = isTokyoSandboxCorridor(corridor);
+  const overlayTitle = sandboxMode ? copy.sandboxEntry.title : copy.card.routeTitle;
+  const overlayBody = sandboxMode ? copy.sandboxEntry.subtitle : copy.card.fidelityValue;
 
   const fallbackUi = (
     <div className={styles.fallbackHost} data-rail-3d-fallback="slot-error" role="alert">
       <div className={styles.fallbackCard}>
         <p className={styles.fallbackEyebrow}>3D · {corridor}</p>
-        <h2 className={styles.fallbackTitle}>{copy.card.routeTitle}</h2>
+        <h2 className={styles.fallbackTitle}>{overlayTitle}</h2>
         <p className={styles.fallbackBody}>{copy.card.disclaimer}</p>
         <div className={styles.fallbackActions}>
           <button
@@ -88,8 +96,8 @@ export function Rail3dOverlay() {
     <div className={styles.fallbackHost} data-rail-3d-loading="" role="status">
       <div className={styles.fallbackCard}>
         <p className={styles.fallbackEyebrow}>3D · {spec?.corridorId ?? corridor}</p>
-        <h2 className={styles.fallbackTitle}>{copy.card.routeTitle}</h2>
-        <p className={styles.fallbackBody}>{copy.card.fidelityValue}</p>
+        <h2 className={styles.fallbackTitle}>{overlayTitle}</h2>
+        <p className={styles.fallbackBody}>{overlayBody}</p>
         <div className={styles.fallbackActions}>
           <button
             type="button"
