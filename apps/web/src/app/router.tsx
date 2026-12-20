@@ -24,6 +24,7 @@ import { DocumentSync } from './DocumentSync.tsx';
 import { useMessages } from './hooks.ts';
 import { noteLegacyFareArrival } from './legacy-arrival.ts';
 import {
+  keepJourneyPane,
   migrateLegacySearch,
   parseSearchString,
   parseWebSearch,
@@ -75,6 +76,12 @@ function NotFound() {
 
 const rootRoute = createRootRoute({
   validateSearch: (search: Record<string, unknown>) => parseWebSearch(search),
+  search: {
+    // `search` is where the navigation starts, `next` builds where it goes (P3.5-W4-S1 R1).
+    middlewares: [
+      ({ search, next }) => keepJourneyPane(parseWebSearch(search), parseWebSearch(next(search))),
+    ],
+  },
   component: RootLayout,
   notFoundComponent: NotFound,
 });

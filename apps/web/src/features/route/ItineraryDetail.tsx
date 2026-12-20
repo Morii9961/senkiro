@@ -14,8 +14,14 @@ import {
   type TicketType,
 } from '@senkiro/contracts';
 import { formatTemplate, safeLineColor } from '@senkiro/ui-kit';
-import { type CSSProperties, useId } from 'react';
+import { type CSSProperties, type ReactNode, useId } from 'react';
 import { type AtlasIndex, nameOf } from '../atlas/atlas-index.ts';
+import {
+  RailLineSymbol,
+  StationNumberMarks,
+  type SymbolLine,
+  stationNumbersFor,
+} from '../official-symbols/rail-marks.tsx';
 import { FareTree } from './FareTree.tsx';
 import { type FareView, stepFreeText } from './ItineraryCard.tsx';
 import styles from './route.module.css';
@@ -211,7 +217,9 @@ function RideItem({
 }) {
   const line = index?.lines.get(leg.railLineIds[0] ?? '');
   const color = line === undefined ? null : safeLineColor(line.color);
-  const lineName = line === undefined ? null : nameOf(line.names, lang);
+  const legLines = leg.railLineIds
+    .map((lineId) => index?.lines.get(lineId))
+    .filter((item): item is NonNullable<typeof item> => item !== undefined);
   const operators = leg.operatorIds
     .map((id) => {
       const operator = index?.operators.get(id);
@@ -231,7 +239,13 @@ function RideItem({
         <span className={styles.category} data-service-category="">
           {leg.serviceCategory}
         </span>
-        {lineName === null ? null : <span className={styles.lineName}>{lineName}</span>}
+        {legLines.length === 0 ? null : (
+          <span className={styles.legSymbols} data-leg-lines="">
+            {legLines.map((item) => (
+              <RailLineSymbol key={item.id} line={item} lang={lang} />
+            ))}
+          </span>
+        )}
         <span className={styles.legOperators}>{operators}</span>
         {leg.throughServiceId !== null || leg.operatorIds.length > 1 ? (
           <span className={styles.throughMark} data-through="">
@@ -240,13 +254,15 @@ function RideItem({
         ) : null}
       </div>
       <p className={styles.legStations}>
-        {formatTemplate(copy.leg.board, {
-          station: stationName(index, leg.boardStationId, lang),
-        })}
+        {withStation(
+          copy.leg.board,
+          <LegStation stationId={leg.boardStationId} lines={legLines} index={index} lang={lang} />,
+        )}
         {' → '}
-        {formatTemplate(copy.leg.alight, {
-          station: stationName(index, leg.alightStationId, lang),
-        })}
+        {withStation(
+          copy.leg.alight,
+          <LegStation stationId={leg.alightStationId} lines={legLines} index={index} lang={lang} />,
+        )}
       </p>
       <p className={styles.legMinutes} data-ride-minutes="">
         {leg.headway === null
@@ -277,6 +293,50 @@ function RideItem({
         copy={copy}
       />
     </li>
+  );
+}
+
+/** A `{station}` template with the station rendered as a node (name plus number badge). */
+function withStation(template: string, station: ReactNode): ReactNode {
+  const at = template.indexOf('{station}');
+  if (at < 0) {
+    return template;
+  }
+  return (
+    <>
+      {template.slice(0, at)}
+      {station}
+      {template.slice(at + '{station}'.length)}
+    </>
+  );
+}
+
+/** Station name with its verified number on this leg's lines; no badge when none is on record. */
+function LegStation({
+  stationId,
+  lines,
+  index,
+  lang,
+}: {
+  stationId: string;
+  lines: readonly SymbolLine[];
+  index: AtlasIndex | null;
+  lang: Locale;
+}) {
+  const station = index?.stations.get(stationId);
+  const numbers =
+    station === undefined
+      ? []
+      : stationNumbersFor(
+          station,
+          lines,
+          lines.map((line) => line.id),
+        );
+  return (
+    <span className={styles.legStationName} data-leg-station={stationId}>
+      {stationName(index, stationId, lang)}
+      <StationNumberMarks numbers={numbers} lang={lang} className={styles.stationMarks} />
+    </span>
   );
 }
 

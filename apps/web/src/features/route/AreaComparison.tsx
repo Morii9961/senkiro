@@ -2,6 +2,7 @@ import type { Locale, RouteItinerary, RouteRideLeg } from '@senkiro/contracts';
 import { safeLineColor } from '@senkiro/ui-kit';
 import type { CSSProperties } from 'react';
 import { type AtlasIndex, nameOf } from '../atlas/atlas-index.ts';
+import { RailLineSymbol } from '../official-symbols/rail-marks.tsx';
 import { formatYen } from './FareTree.tsx';
 import { durationText, type FareView, headwayText } from './ItineraryCard.tsx';
 import styles from './route.module.css';
@@ -67,6 +68,7 @@ export function AreaComparison({ itineraries, index, lang, copy, fareFor }: Area
           const color = company === undefined ? null : safeLineColor(company.brandColor);
           const label = company === undefined ? null : nameOf(company.names, lang);
           const fare = fareFor(itinerary);
+          const line = index.lines.get(ride.railLineIds[0] ?? '');
           return (
             <li
               key={key}
@@ -76,6 +78,11 @@ export function AreaComparison({ itineraries, index, lang, copy, fareFor }: Area
             >
               <div className={styles.familyHeadline}>
                 <strong>
+                  {line === undefined ? null : (
+                    <span className={styles.familyLine}>
+                      <RailLineSymbol line={line} lang={lang} />
+                    </span>
+                  )}
                   {label ?? operator} · {ride.serviceCategory}
                 </strong>
                 <span>{durationText(itinerary, copy)}</span>

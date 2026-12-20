@@ -1,0 +1,22 @@
+{
+  "file": "jr-central-tokaido-line.svg",
+  "kind": "commons",
+  "operator": "JR東海",
+  "senkiroLineIds": [
+    "sk:line:kanto:jr-central-tokaido"
+  ],
+  "commonsTitle": "File:JR Central Tokaido Line.svg",
+  "commonsPage": "https://commons.wikimedia.org/wiki/File:JR_Central_Tokaido_Line.svg",
+  "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4c/JR_Central_Tokaido_Line.svg",
+  "author": "東海旅客鉄道",
+  "license": "Public domain",
+  "licenseUrl": null,
+  "attributionRequired": false,
+  "commonsRestrictions": null,
+  "downloadedAt": "2026-12-13T03:26Z",
+  "bytes": 1059,
+  "sha256": "78370a3a7293bfc84aa673e1c127fe3ea5eabfe73fee048234611fa1ad134075",
+  "sha1VerifiedAgainstCommons": "09f8b206809bc7aef43fcea62a4457bbe0890d4b",
+  "modified": false,
+  "note": "Wikimedia Commons 上忠实重画官方样式的线路记号，原样入库、未改动。外观已与官方现场标识核对。"
+}

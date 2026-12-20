@@ -14,9 +14,53 @@
 }
 
 /*
- * Full-page modules (Route, Journey, Profile): the dock becomes a full-height sticky
- * exhibition rail and the page takes the rest of the viewport on continuous paper. No map
- * is mounted behind it.
+ * Half pane (P3.5-W4-S1): Route and Journey, with every Journey view, widen the whole
+ * column to Gemini's wide label (760px at 1440), as the redesign drew it; the map stays
+ * live to the right. Atlas and Profile keep the 400px column. `:where` keeps this at the
+ * route guide's weight, so the guide's narrower column below still wins on wide screens.
+ */
+.shell[data-pane="half"]:where([data-module="route"], [data-module="journey"]):has(.modulePanel) {
+  --sk-dock-width: var(--sk-column-wide);
+}
+
+/*
+ * The Journey footprint takes its size from the pane (P3.5-W5-S3). In the column it is a
+ * map shorter than the screen, so the column's head and tabs stay in view; in the full pane
+ * it is as high as the screen allows under the page's head and runs across the whole page.
+ */
+.shell {
+  --sk-footprint-height: clamp(24rem, calc(100dvh - 22rem), 40rem);
+}
+
+.shell[data-layout="page"] {
+  --sk-footprint-height: max(28rem, calc(100dvh - 15rem));
+}
+
+.shell[data-layout="page"][data-journey-view="footprint"] [data-module-page] {
+  max-width: none;
+}
+
+/*
+ * The footprint map runs across the whole page, but the page head keeps the measure of the
+ * other Journey tabs, so the pane switch stays put when the tabs change (P3.5-W5-S4).
+ */
+.shell[data-layout="page"][data-journey-view="footprint"] [data-module-page] > header {
+  max-width: calc(var(--sk-page-measure) - 2 * var(--sk-page-gutter));
+}
+
+/*
+ * Atlas full (option A): the label column folds away and the map takes the screen. With no
+ * column, everything measured from its edge (status line, hub preview, column button)
+ * moves to the screen edge.
+ */
+.shell[data-column="folded"] {
+  --sk-dock-width: 0px;
+}
+
+/*
+ * Full page (the full pane of Route, Journey and Profile): the dock becomes a full-height
+ * sticky exhibition rail and the page takes the rest of the viewport on continuous paper.
+ * No map is mounted behind it.
  */
 .shell[data-layout="page"] {
   --sk-page-rail-width: clamp(18rem, 24vw, 22rem);
@@ -41,6 +85,54 @@
 /* Portal target for drawers; inherits theme and layout variables from the shell. */
 .layer {
   display: contents;
+}
+
+/* Where the module's host element sits in either pane; it adds no box of its own. */
+.slot {
+  display: contents;
+}
+
+/*
+ * The pane switch in the drawer: in the header row, just left of the close button, so the
+ * panel's top right holds both. The drawer content is the positioned box it measures from.
+ */
+.panelPaneToggle {
+  position: absolute;
+  z-index: 1;
+  top: calc(var(--sk-space-4) - var(--sk-space-1));
+  right: calc(var(--sk-column-pad, 1.75rem) + var(--sk-control-height));
+}
+
+/* Atlas full: the button beside the column that folds it away or brings it back. */
+.columnToggle {
+  position: fixed;
+  z-index: var(--sk-z-float);
+  top: var(--sk-space-4);
+  left: calc(var(--sk-dock-width) + var(--sk-space-4));
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sk-space-2);
+  min-height: var(--sk-control-height);
+  padding: 0 var(--sk-space-3);
+  border: var(--sk-hairline) solid var(--sk-color-rule);
+  border-radius: 0;
+  background: var(--sk-color-surface);
+  color: var(--sk-color-text);
+  font: inherit;
+  font-size: var(--sk-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.columnToggle:hover {
+  background: var(--sk-color-surface-sunken);
+}
+
+.columnToggle:focus-visible {
+  outline: 2px solid var(--sk-color-text);
+  outline-offset: 2px;
 }
 
 .modulePanel {
@@ -85,6 +177,24 @@
 
   .shell[data-module="route"] .modulePanel {
     --sk-sheet-max-height: min(72dvh, calc(100dvh - var(--sk-dock-bottom)));
+  }
+
+  /* The sheet's header is shorter on a phone; the switch keeps to the close button's row. */
+  .panelPaneToggle {
+    top: calc(var(--sk-space-2) + 2px + var(--sk-space-2) - var(--sk-space-1));
+    right: calc(var(--sk-space-4) + var(--sk-touch-target));
+  }
+
+  /* On a phone the column is the top bar plus the sheet: the button sits just under the bar,
+     or at the top when the column is folded away. */
+  .columnToggle {
+    top: calc(var(--sk-dock-bottom) + var(--sk-space-2));
+    left: var(--sk-space-4);
+    min-height: var(--sk-touch-target);
+  }
+
+  .shell[data-column="folded"] .columnToggle {
+    top: var(--sk-space-4);
   }
 }
 

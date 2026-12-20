@@ -1,0 +1,22 @@
+{
+  "file": "jr-jt-line-symbol.svg",
+  "kind": "commons",
+  "operator": "JR東日本",
+  "senkiroLineIds": [
+    "sk:line:kanto:jr-east-tokaido"
+  ],
+  "commonsTitle": "File:JR JT line symbol.svg",
+  "commonsPage": "https://commons.wikimedia.org/wiki/File:JR_JT_line_symbol.svg",
+  "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/9/92/JR_JT_line_symbol.svg",
+  "author": "East Japan Railway Company",
+  "license": "Public domain",
+  "licenseUrl": null,
+  "attributionRequired": false,
+  "commonsRestrictions": null,
+  "downloadedAt": "2026-12-13T03:26Z",
+  "bytes": 804,
+  "sha256": "5bccef9143aa96b4eeacbb6814bd4d2f52e2a61ff603c6d3805eb94b7d8cc716",
+  "sha1VerifiedAgainstCommons": "414c505d7f812114a9dcc1e1a8a3e3e8045d4223",
+  "modified": false,
+  "note": "Wikimedia Commons 上忠实重画官方样式的线路记号，原样入库、未改动。外观已与官方现场标识核对。"
+}

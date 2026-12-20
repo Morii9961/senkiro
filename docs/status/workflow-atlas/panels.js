@@ -90,7 +90,7 @@ for (const [index, event] of data.timeline.entries()) {
 }
 
 const replayLast = Number(replay.max);
-const chart = { left: 51, right: 961, top: 14, bottom: 145, height: 198, width: 1000 };
+const chart = { left: 51, right: 961, top: 14, bottom: 145, height: 218, width: 1000 };
 const chartTopValue = Math.ceil(latest.at(-1).validation.unit / 200) * 200;
 const X = (eventIndex) => chart.left + eventIndex / replayLast * (chart.right - chart.left);
 const Y = (total) => chart.bottom - total / chartTopValue * (chart.bottom - chart.top);
@@ -106,15 +106,17 @@ for (const [index, point] of validations) {
   }
 }
 trajectory += ' H ' + X(replayLast);
-const boardGeometry = [0, 200, 400, 600, 800, chartTopValue].map((value) =>
+const boardGeometry = Array.from({ length: chartTopValue / 200 + 1 }, (_, i) => i * 200).map((value) =>
   text(10, Y(value) + 4, 'svg-track-label', value) + line(chart.left, Y(value), chart.right, Y(value), 'svg-grid')).join('');
 const phaseTicks = data.phases.map(({ id }) => id).map((phase) => {
   const index = data.timeline.findIndex((event) => event.phase === phase);
   return line(X(index), chart.top, X(index), chart.bottom + 10, 'svg-boundary')
     + text(X(index) + 4, chart.bottom + 17, 'svg-track-label', phase);
 }).join('');
-const e2eStrip = browserJumps.map(({ index, label }) =>
-  '<g class="e2e-badge" transform="translate(' + X(index) + ' 179)"><title>Playwright ' + label + '</title>'
+// Each badge stays attached to its event by the hash in its title. Stagger dense milestones.
+const e2eStrip = browserJumps.map(({ index, label }, i) =>
+  '<g class="e2e-badge" transform="translate(' + (chart.left + 16 + i * (chart.right - chart.left - 16) / Math.max(1, browserJumps.length - 1))
+  + ' ' + (179 + i % 2 * 19) + ')"><title>' + short(data.timeline[index].hash) + ' · Playwright ' + label + '</title>'
   + '<rect x="-24" y="-10" width="48" height="17" rx="3"/>'
   + text(0, 2, 'e2e-label', label) + '</g>').join('');
 
@@ -124,7 +126,8 @@ function renderTelemetry() {
   const count = validation?.unit ?? 0;
   const scope = browser ? '最近一次运行 · ' + short(browser.hash) : '暂无执行记录';
   $('#replay-metrics').innerHTML = '<div><b data-metric="vitest">' + count + '</b><span>Vitest</span></div>'
-    + '<div title="' + scope + '"><b data-metric="e2e">' + labelPair(browser?.e2e) + '</b><span>Playwright · 最近一次</span></div>'
+    + '<div title="' + scope + '"><b data-metric="e2e">' + labelPair(browser?.e2e) + '</b><span>Playwright · '
+    + (browser?.skipped ? browser.skipped + ' 项按需跳过' : '最近一次') + '</span></div>'
     + '<div><b data-metric="packages">' + current.workspaces.length + '</b><span>工作区包</span></div>';
   $('#telemetry-chart').innerHTML = '<svg viewBox="0 0 ' + chart.width + ' ' + chart.height
     + '" xmlns="http://www.w3.org/2000/svg" aria-label="Vitest 单测阶梯图和 Playwright 跃升节点">'

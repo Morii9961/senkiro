@@ -2,10 +2,12 @@
  * MapLibre style for the full-screen footprint map (P3.5-W4-S5). Type-only imports from
  * `maplibre-gl`, so the engine stays in the map's lazy chunk.
  *
- * Layers, bottom to top: canvas, the Kansai and Kanto OSM basemaps (water, coast, major
- * roads), the dashed frames of the regions with station data, every catalogued segment
- * (dimmed), the selected line, the lit segments (halo + accent), the selected segment, and
- * the area names. No glyph server: labels are drawn locally from system fonts.
+ * Layers, bottom to top: canvas, the all-Japan display layer (prefectures without station
+ * data filled grey, prefecture outlines, every railway line in Japan in grey: KSJ N03-2026
+ * and N02-25, display only), the Kansai and Kanto OSM basemaps (water, coast, major roads),
+ * every catalogued segment (dimmed), the selected line, the lit segments (halo + accent),
+ * the selected segment, and the area names. Lighting happens only on the catalogued
+ * segments. No glyph server: labels are drawn locally from system fonts.
  */
 import {
   type AppTheme,
@@ -14,17 +16,19 @@ import {
   type SkId,
   type TrackGraph,
 } from '@senkiro/contracts';
+import { JAPAN_PREFECTURES, JAPAN_REGIONS, type JapanRegionId } from '@senkiro/data-japan';
 import type {
   ExpressionSpecification,
   GeoJSONSourceSpecification,
   LayerSpecification,
   StyleSpecification,
 } from 'maplibre-gl';
-import { FOOTPRINT_SCOPES, type FootprintRegionId } from './footprint-scopes.ts';
+import type { FootprintRegionId } from './footprint-scopes.ts';
 
 export const FOOTPRINT_RAIL_SOURCE = 'fp-rail';
 export const FOOTPRINT_LABEL_SOURCE = 'fp-scope-labels';
-export const FOOTPRINT_FRAME_SOURCE = 'fp-scope-frames';
+export const FOOTPRINT_NATIONAL_SOURCE = 'fp-national';
+export const FOOTPRINT_PREFECTURE_FILL_LAYER = 'fp-pref-fill';
 export const FOOTPRINT_LIT_LAYER = 'fp-rail-lit';
 export const FOOTPRINT_LINE_LAYER = 'fp-rail-line';
 export const FOOTPRINT_BASE_LAYER = 'fp-rail-base';
@@ -46,6 +50,10 @@ export interface FootprintPalette {
   coast: string;
   road: string;
   frame: string;
+  /** Fill of prefectures without station data (“not collected”). */
+  uncollected: string;
+  /** The all-Japan display lines (KSJ N02-25). */
+  nationalRail: string;
 }
 
 /** Same values as the `@senkiro/ui-kit` washi-light / graphite-dark tokens Atlas uses. */
@@ -61,6 +69,8 @@ export const FOOTPRINT_PALETTES: Readonly<Record<AppTheme, FootprintPalette>> = 
     coast: '#c2d0d8',
     road: '#dfd9ce',
     frame: '#9f9b8d',
+    uncollected: '#d9d5ca',
+    nationalRail: '#a29e92',
   },
   dark: {
     canvas: '#101216',
@@ -73,6 +83,8 @@ export const FOOTPRINT_PALETTES: Readonly<Record<AppTheme, FootprintPalette>> = 
     coast: '#303c4c',
     road: '#262d37',
     frame: '#4e5562',
+    uncollected: '#1a1e25',
+    nationalRail: '#5a6474',
   },
 };
 
@@ -144,54 +156,49 @@ export function buildFootprintRailGeoJson(
   return { type: 'FeatureCollection', features };
 }
 
-/** Area names on their view frames: regions below z6.5, prefectures z6.5–9. */
+/** Full-width brackets drawn half-width on the map (TinySDF clips `（`, as in atlas-style). */
+const mapLabel = (text: string): string => text.replace('（', ' (').replace('）', ')');
+
+/** Where each region's name sits at low zoom: inside a central prefecture of the region. */
+const REGION_LABEL_PREFECTURE: Readonly<Record<JapanRegionId, string>> = {
+  hokkaido: '01',
+  tohoku: '03',
+  kanto: '11',
+  chubu: '20',
+  kinki: '29',
+  chugoku: '34',
+  shikoku: '39',
+  kyushu: '43',
+};
+
+/** Region names below z5.5, prefecture names z5.5–9, at points measured from N03 outlines. */
 export function buildFootprintLabelGeoJson(
   lang: Locale,
 ): FootprintFeatureCollection<{ name: string; level: string }> {
-  return {
-    type: 'FeatureCollection',
-    features: FOOTPRINT_SCOPES.filter((item) => item.level !== 'country').map((item) => ({
-      type: 'Feature',
-      properties: { name: resolveLocalizedName(item.names, lang).text, level: item.level },
-      geometry: {
-        type: 'Point',
-        // A region's name sits on its frame's top edge, clear of the lines inside it.
-        coordinates: [
-          (item.bounds.west + item.bounds.east) / 2,
-          item.level === 'region' ? item.bounds.north : (item.bounds.south + item.bounds.north) / 2,
-        ],
-      },
-    })),
+  const point = (code: string): [number, number] => {
+    const found = JAPAN_PREFECTURES.find((item) => item.code === code);
+    return found ? [found.labelPoint[0], found.labelPoint[1]] : [137, 36];
   };
-}
-
-/** Dashed frames of the regions whose station data the footprint counts. */
-export function buildFootprintFrameGeoJson(
-  regions: readonly FootprintRegionId[],
-): FootprintFeatureCollection<{ region: string }> {
   return {
     type: 'FeatureCollection',
-    features: FOOTPRINT_SCOPES.filter(
-      (item) => item.level === 'region' && regions.includes(item.id as FootprintRegionId),
-    ).map((item) => {
-      const { west, south, east, north } = item.bounds;
-      return {
-        type: 'Feature',
-        properties: { region: item.id },
-        geometry: {
-          type: 'Polygon',
-          coordinates: [
-            [
-              [west, south],
-              [east, south],
-              [east, north],
-              [west, north],
-              [west, south],
-            ],
-          ],
+    features: [
+      ...JAPAN_REGIONS.map((region) => ({
+        type: 'Feature' as const,
+        properties: {
+          name: mapLabel(resolveLocalizedName(region.names, lang).text),
+          level: 'region',
         },
-      };
-    }),
+        geometry: {
+          type: 'Point' as const,
+          coordinates: point(REGION_LABEL_PREFECTURE[region.id]),
+        },
+      })),
+      ...JAPAN_PREFECTURES.map((item) => ({
+        type: 'Feature' as const,
+        properties: { name: resolveLocalizedName(item.names, lang).text, level: 'prefecture' },
+        geometry: { type: 'Point' as const, coordinates: point(item.code) },
+      })),
+    ],
   };
 }
 
@@ -243,11 +250,63 @@ function basemapLayers(id: string, palette: FootprintPalette): LayerSpecificatio
   ];
 }
 
+function nationalLayers(
+  palette: FootprintPalette,
+  collected: readonly string[],
+): LayerSpecification[] {
+  return [
+    {
+      id: FOOTPRINT_PREFECTURE_FILL_LAYER,
+      type: 'fill',
+      source: FOOTPRINT_NATIONAL_SOURCE,
+      'source-layer': 'prefectures',
+      paint: {
+        'fill-color': palette.uncollected,
+        'fill-opacity': ['case', ['in', ['get', 'code'], ['literal', [...collected]]], 0, 0.85],
+      },
+    },
+    {
+      id: 'fp-pref-line',
+      type: 'line',
+      source: FOOTPRINT_NATIONAL_SOURCE,
+      'source-layer': 'prefectures',
+      layout: { 'line-join': 'round' },
+      paint: {
+        'line-color': palette.frame,
+        'line-width': byZoom([
+          [4, 0.4],
+          [9, 0.9],
+        ]),
+        'line-dasharray': [3, 2],
+        'line-opacity': 0.55,
+      },
+    },
+    {
+      id: 'fp-national-rail',
+      type: 'line',
+      source: FOOTPRINT_NATIONAL_SOURCE,
+      'source-layer': 'rail',
+      layout: { 'line-cap': 'round', 'line-join': 'round' },
+      paint: {
+        'line-color': palette.nationalRail,
+        'line-width': byZoom([
+          [4, 0.4],
+          [8, 0.9],
+          [12, 1.6],
+        ]),
+      },
+    },
+  ];
+}
+
 export interface FootprintStyleOptions {
   theme: AppTheme;
   rail: FootprintFeatureCollection<FootprintRailProperties>;
   labels: FootprintFeatureCollection<{ name: string; level: string }>;
-  frames: FootprintFeatureCollection<{ region: string }>;
+  /** The all-Japan PMTiles archive; `null` leaves the national layer out. */
+  national: { url: string; attribution: string } | null;
+  /** Prefectures whose region has station data: drawn without the grey fill. */
+  collectedPrefectureCodes: readonly string[];
   selectedSegmentId: SkId<'segment'> | null;
   lineSelected: boolean;
   basemaps: readonly { id: string; url: string }[];
@@ -266,11 +325,14 @@ export function buildFootprintStyle(options: FootprintStyleOptions): StyleSpecif
       type: 'geojson',
       data: options.labels as unknown as GeoJSONSourceSpecification['data'],
     },
-    [FOOTPRINT_FRAME_SOURCE]: {
-      type: 'geojson',
-      data: options.frames as unknown as GeoJSONSourceSpecification['data'],
-    },
   };
+  if (options.national !== null) {
+    sources[FOOTPRINT_NATIONAL_SOURCE] = {
+      type: 'vector',
+      url: `pmtiles://${options.national.url}`,
+      attribution: options.national.attribution,
+    };
+  }
   for (const basemap of options.basemaps) {
     sources[basemap.id] = {
       type: 'vector',
@@ -287,19 +349,8 @@ export function buildFootprintStyle(options: FootprintStyleOptions): StyleSpecif
     ]);
   const layers: LayerSpecification[] = [
     { id: 'fp-canvas', type: 'background', paint: { 'background-color': palette.canvas } },
+    ...(options.national === null ? [] : nationalLayers(palette, options.collectedPrefectureCodes)),
     ...options.basemaps.flatMap((basemap) => basemapLayers(basemap.id, palette)),
-    {
-      id: 'fp-frame',
-      type: 'line',
-      source: FOOTPRINT_FRAME_SOURCE,
-      maxzoom: 8,
-      paint: {
-        'line-color': palette.frame,
-        'line-width': 1,
-        'line-dasharray': [3, 3],
-        'line-opacity': 0.7,
-      },
-    },
     {
       id: FOOTPRINT_BASE_LAYER,
       type: 'line',
@@ -349,22 +400,15 @@ export function buildFootprintStyle(options: FootprintStyleOptions): StyleSpecif
       source: FOOTPRINT_LABEL_SOURCE,
       filter: [
         'any',
-        ['all', ['==', ['get', 'level'], 'region'], ['<', ['zoom'], 6.5]],
-        ['all', ['==', ['get', 'level'], 'prefecture'], ['>=', ['zoom'], 6.5], ['<', ['zoom'], 9]],
+        ['all', ['==', ['get', 'level'], 'region'], ['<', ['zoom'], 5.5]],
+        ['all', ['==', ['get', 'level'], 'prefecture'], ['>=', ['zoom'], 5.5], ['<', ['zoom'], 9]],
       ],
       layout: {
         'text-field': ['get', 'name'],
         'text-font': FOOTPRINT_FONT_STACK,
         'text-size': ['match', ['get', 'level'], 'region', 14, 12],
         'text-letter-spacing': 0.1,
-        'text-anchor': ['match', ['get', 'level'], 'region', 'bottom', 'center'],
-        'text-offset': [
-          'match',
-          ['get', 'level'],
-          'region',
-          ['literal', [0, -0.3]],
-          ['literal', [0, 0]],
-        ],
+        'text-max-width': 20,
         'text-optional': true,
         'text-allow-overlap': false,
       },

@@ -1,12 +1,25 @@
-import { COMMEMORATIVE_WATERMARK, type CommemorativeTicket } from '@senkiro/contracts';
+import {
+  COMMEMORATIVE_WATERMARK,
+  type CommemorativeTicket,
+  makeLocalizedNames,
+  type SkId,
+} from '@senkiro/contracts';
+import type { JourneyConnectionTicketAccess } from '@senkiro/journey-store';
+import type { ConnectionTicketCoverage } from '@senkiro/local-db';
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 import {
+  buildCommemorativeTicketFromCandidate,
+  buildMuseumTicketFace,
+  FACE_MESSAGES,
+  FARE_PRODUCT_SPECS,
   inspectRenderedSvgSafety,
   MUSEUM_MESSAGES,
   type TicketExportRecord,
   TicketMuseum,
 } from '../../src/features/tickets-museum/index.ts';
+import { CONNECTION_MESSAGES } from '../../src/features/tickets-museum/museum-messages.ts';
 import {
   createFixtureTicketAccess,
   FIXTURE_QUERY,
@@ -294,8 +307,41 @@ describe('TicketMuseum component & W0 callback integration', () => {
     expect(
       reopened.container.querySelector('[data-detail-face="jr-ltd-exp-reserved"]'),
     ).not.toBeNull();
-    expect(reopened.container.querySelector('[data-actual-stations]')?.textContent).toContain(
-      'sk:station:kansai:jr-central-shinosaka',
+    const actualStations = reopened.container.querySelector(
+      '[data-actual-stations]',
+    ) as HTMLElement;
+    expect(actualStations).not.toBeNull();
+    expect(actualStations.querySelector('[data-actual-station="origin"]')?.textContent).toContain(
+      '新大阪（东海道新干线）',
+    );
+    expect(
+      actualStations.querySelector('[data-actual-station="destination"]')?.textContent,
+    ).toContain('东京（夹具）');
+    expect(reopened.container.querySelector('[data-museum-detail]')?.textContent).not.toContain(
+      'sk:station:',
+    );
+
+    const toggleBtn = actualStations.querySelector(
+      '[data-actual-station-ids-toggle]',
+    ) as HTMLButtonElement;
+    expect(toggleBtn).not.toBeNull();
+    expect(toggleBtn).toHaveAttribute('aria-expanded', 'false');
+    fireEvent.click(toggleBtn);
+    expect(toggleBtn).toHaveAttribute('aria-expanded', 'true');
+    expect(
+      actualStations.querySelector('[data-actual-station-id="origin"] code')?.textContent,
+    ).toBe('sk:station:kansai:jr-central-shinosaka');
+    expect(
+      actualStations.querySelector('[data-actual-station-id="destination"] code')?.textContent,
+    ).toBe('sk:station:kansai:fixture-tokyo-outside');
+
+    fireEvent.click(partButtons[0] as HTMLElement);
+    expect(reopened.container.querySelector('[data-actual-station-ids-toggle]')).toHaveAttribute(
+      'aria-expanded',
+      'false',
+    );
+    expect(reopened.container.querySelector('[data-museum-detail]')?.textContent).not.toContain(
+      'sk:station:',
     );
 
     fireEvent.click(reopened.getByRole('button', { name: '下载矢量 SVG' }));
@@ -303,6 +349,12 @@ describe('TicketMuseum component & W0 callback integration', () => {
     const svgText = await exports[0]?.blob.text();
     expect(svgText).toContain(COMMEMORATIVE_WATERMARK);
     expect(inspectRenderedSvgSafety(svgText ?? '').ok).toBe(true);
+    expect(
+      reopened.container.querySelector('[data-actual-station="origin"]')?.textContent,
+    ).toContain('新大阪（东海道新干线）');
+    expect(
+      reopened.container.querySelector('[data-face-field="amount"]')?.getAttribute('data-status'),
+    ).toBe('missing');
   });
 
   it('persists typed faces on CommemorativeTicket without faceStore and removes SENKIRO Tickets title in all locales', async () => {
@@ -446,5 +498,350 @@ describe('TicketMuseum component & W0 callback integration', () => {
 
     await screen.findByTestId('detail-specimen');
     expect(container.querySelector('[data-detail-face]')).toBeNull();
+  });
+
+  it('shows readable station names for city-zone tickets, supports keyboard disclosure, and preserves exports', async () => {
+    const user = userEvent.setup();
+    const access = createFixtureTicketAccess();
+    const exports: TicketExportRecord[] = [];
+    const { container } = render(
+      <TicketMuseum
+        access={access}
+        journeyQuery={FIXTURE_QUERY}
+        lang="zh-CN"
+        theme="light"
+        initialView="detail"
+        initialTicketId="sk:ticket:kansai:fixture-jr-fare-zone"
+        stationLabel={(id) => fixtureStationLabel(id, 'zh-CN')}
+        onExportFile={(record) => exports.push(record)}
+      />,
+    );
+
+    await screen.findByTestId('detail-specimen');
+    const detail = container.querySelector('[data-museum-detail]') as HTMLElement;
+    expect(detail.textContent).toContain('大阪市内');
+    expect(detail.textContent).not.toContain('sk:station:');
+
+    const actualStations = container.querySelector('[data-actual-stations]') as HTMLElement;
+    expect(actualStations.querySelector('[data-actual-station="origin"]')?.textContent).toContain(
+      '新大阪（东海道新干线）',
+    );
+    expect(
+      actualStations.querySelector('[data-actual-station="destination"]')?.textContent,
+    ).toContain('东京（夹具）');
+
+    const toggle = actualStations.querySelector(
+      '[data-actual-station-ids-toggle]',
+    ) as HTMLButtonElement;
+    expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    toggle.focus();
+    expect(toggle).toHaveFocus();
+
+    await user.keyboard('{Enter}');
+    expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    expect(
+      actualStations.querySelector('[data-actual-station-id="origin"] code')?.textContent,
+    ).toBe('sk:station:kansai:jr-central-shinosaka');
+    expect(
+      actualStations.querySelector('[data-actual-station-id="destination"] code')?.textContent,
+    ).toBe('sk:station:kansai:fixture-tokyo-outside');
+
+    await user.keyboard(' ');
+    expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    expect(detail.textContent).not.toContain('sk:station:');
+
+    fireEvent.click(screen.getByRole('button', { name: '下载矢量 SVG' }));
+    await waitFor(() => expect(exports).toHaveLength(1));
+    const svgText = await exports[0]?.blob.text();
+    expect(svgText).toContain(COMMEMORATIVE_WATERMARK);
+    expect(svgText).toContain('大阪市内');
+    expect(inspectRenderedSvgSafety(svgText ?? '').ok).toBe(true);
+
+    expect(actualStations.querySelector('[data-actual-station="origin"]')?.textContent).toContain(
+      '新大阪（东海道新干线）',
+    );
+    const amountRow = detail.querySelector('[data-face-field="amount"]') as HTMLElement;
+    expect(amountRow.getAttribute('data-status')).toBe('missing');
+    expect(within(amountRow).getByText('留空')).toBeInTheDocument();
+  });
+
+  it('shows honest trilingual notices without fabricating names when stationLabel is missing or falls back to raw IDs', async () => {
+    for (const lang of ['zh-CN', 'ja', 'en'] as const) {
+      const access = createFixtureTicketAccess();
+      const { container, unmount } = render(
+        <TicketMuseum
+          access={access}
+          journeyQuery={FIXTURE_QUERY}
+          lang={lang}
+          theme="light"
+          initialView="detail"
+          initialTicketId="sk:ticket:kansai:fixture-jr-fare-zone"
+        />,
+      );
+
+      await screen.findByTestId('detail-specimen');
+      const detail = container.querySelector('[data-museum-detail]') as HTMLElement;
+      expect(detail.textContent).not.toContain('sk:station:');
+      expect(container.querySelector('[data-actual-station-missing="origin"]')?.textContent).toBe(
+        FACE_MESSAGES[lang].actualStationNameUnavailable,
+      );
+      expect(
+        container.querySelector('[data-actual-station-missing="destination"]')?.textContent,
+      ).toBe(FACE_MESSAGES[lang].actualStationNameUnavailable);
+
+      const toggle = container.querySelector(
+        '[data-actual-station-ids-toggle]',
+      ) as HTMLButtonElement;
+      expect(toggle.textContent).toBe(FACE_MESSAGES[lang].actualStationIdsShow);
+      fireEvent.click(toggle);
+      expect(toggle.textContent).toBe(FACE_MESSAGES[lang].actualStationIdsHide);
+      expect(container.querySelector('[data-actual-station-id="origin"] code')?.textContent).toBe(
+        'sk:station:kansai:jr-central-shinosaka',
+      );
+      expect(
+        container.querySelector('[data-actual-station-id="destination"] code')?.textContent,
+      ).toBe('sk:station:kansai:fixture-tokyo-outside');
+      unmount();
+    }
+
+    const partialAccess = createFixtureTicketAccess();
+    const { container, unmount } = render(
+      <TicketMuseum
+        access={partialAccess}
+        journeyQuery={FIXTURE_QUERY}
+        lang="zh-CN"
+        theme="dark"
+        initialView="detail"
+        initialTicketId="sk:ticket:kansai:fixture-jr-fare-zone"
+        stationLabel={(id: SkId<'station'>) =>
+          id === 'sk:station:kansai:jr-central-shinosaka' ? fixtureStationLabel(id, 'zh-CN') : id
+        }
+      />,
+    );
+
+    await screen.findByTestId('detail-specimen');
+    expect(container.querySelector('[data-museum-detail]')?.textContent).not.toContain(
+      'sk:station:',
+    );
+    expect(container.querySelector('[data-actual-station="origin"]')?.textContent).toContain(
+      '新大阪（东海道新干线）',
+    );
+    expect(
+      container.querySelector('[data-actual-station-missing="destination"]')?.textContent,
+    ).toBe(FACE_MESSAGES['zh-CN'].actualStationNameUnavailable);
+    fireEvent.click(container.querySelector('[data-actual-station-ids-toggle]') as Element);
+    expect(
+      container.querySelector('[data-actual-station-id="destination"] code')?.textContent,
+    ).toBe('sk:station:kansai:fixture-tokyo-outside');
+    unmount();
+  });
+
+  it('keeps detached and legacy v1 ticket detail semantics intact with readable station names', async () => {
+    const detachedAccess = createFixtureTicketAccess();
+    const detachedExports: TicketExportRecord[] = [];
+    const detachedRender = render(
+      <TicketMuseum
+        access={detachedAccess}
+        journeyQuery={FIXTURE_QUERY}
+        lang="zh-CN"
+        theme="light"
+        initialView="detail"
+        initialTicketId="sk:ticket:kansai:fixture-maroon-detached"
+        stationLabel={(id) => fixtureStationLabel(id, 'zh-CN')}
+        onExportFile={(record) => detachedExports.push(record)}
+      />,
+    );
+
+    await detachedRender.findByTestId('detail-specimen');
+    expect(detachedRender.container.querySelector('[data-actual-stations]')?.textContent).toContain(
+      FACE_MESSAGES['zh-CN'].actualStationsDetached,
+    );
+    expect(detachedRender.container.querySelector('[data-actual-station-ids-toggle]')).toBeNull();
+    expect(
+      detachedRender.container.querySelector('[data-museum-detail]')?.textContent,
+    ).not.toContain('sk:station:');
+    fireEvent.click(detachedRender.getByRole('button', { name: '下载矢量 SVG' }));
+    await waitFor(() => expect(detachedExports).toHaveLength(1));
+    expect(await detachedExports[0]?.blob.text()).toContain(COMMEMORATIVE_WATERMARK);
+    detachedRender.unmount();
+
+    const legacyAccess = createFixtureTicketAccess();
+    const legacyRender = render(
+      <TicketMuseum
+        access={legacyAccess}
+        journeyQuery={FIXTURE_QUERY}
+        lang="zh-CN"
+        theme="light"
+        initialView="detail"
+        initialTicketId="sk:ticket:kansai:fixture-seiji-1"
+        stationLabel={(id) => fixtureStationLabel(id, 'zh-CN')}
+      />,
+    );
+
+    await legacyRender.findByTestId('detail-specimen');
+    expect(legacyRender.container.querySelector('[data-legacy-face]')?.textContent).toContain(
+      '未记录票种',
+    );
+    expect(
+      legacyRender.container.querySelector('[data-actual-station="origin"]')?.textContent,
+    ).toContain('京都站（东海道新干线）');
+    expect(
+      legacyRender.container.querySelector('[data-actual-station="destination"]')?.textContent,
+    ).toContain('新大阪（东海道新干线）');
+    expect(legacyRender.container.querySelector('[data-museum-detail]')?.textContent).not.toContain(
+      'sk:station:',
+    );
+    fireEvent.click(
+      legacyRender.container.querySelector('[data-actual-station-ids-toggle]') as Element,
+    );
+    expect(
+      legacyRender.container.querySelector('[data-actual-station-id="origin"] code')?.textContent,
+    ).toBe('sk:station:kansai:jr-central-kyoto');
+    expect(
+      legacyRender.container.querySelector('[data-actual-station-id="destination"] code')
+        ?.textContent,
+    ).toBe('sk:station:kansai:jr-central-shinosaka');
+    legacyRender.unmount();
+  });
+
+  it('preserves W6-S4 connection coverage snapshot without single-ride station-ID disclosure', async () => {
+    const access = createFixtureTicketAccess({ empty: true });
+    const originNames = makeLocalizedNames({ ja: '寺田町', en: 'Teradacho', zh: '寺田町' });
+    const transferJr = makeLocalizedNames({ ja: '天王寺', en: 'Tennoji', zh: '天王寺' });
+    const transferKintetsu = makeLocalizedNames({
+      ja: '大阪阿部野橋',
+      en: 'Osaka-Abenobashi',
+      zh: '大阪阿部野桥',
+    });
+    const destinationNames = makeLocalizedNames({
+      ja: '河堀口',
+      en: 'Koboreguchi',
+      zh: '河堀口',
+    });
+    const candidate = {
+      ride: {
+        id: 'sk:ride:kansai:fixture-conn-1' as SkId<'ride'>,
+        externalIds: {},
+        names: makeLocalizedNames({
+          ja: '寺田町 → 河堀口',
+          en: 'Teradacho → Koboreguchi',
+          zh: '寺田町 → 河堀口',
+        }),
+        provenance: {
+          sourceIds: ['sk:source:kansai:test'],
+          dataNature: 'official' as const,
+          lastVerifiedAt: '2026-12-05',
+          note: 'Connection test fixture',
+        },
+        validFrom: '2026-12-05',
+        validTo: null,
+        travelDate: '2026-12-05',
+        originStationId: 'sk:station:kansai:jr-west-ksj-007434' as SkId<'station'>,
+        destinationStationId: 'sk:station:kansai:jr-west-tennoji' as SkId<'station'>,
+        segmentIds: ['sk:segment:kansai:fixture-conn-1' as SkId<'segment'>],
+        lineId: 'sk:line:kansai:jr-west-loop' as SkId<'line'>,
+        vehicleSeriesId: null,
+        trainNumber: null,
+        farePaidYen: null,
+        notes: null,
+        createdAt: '2026-12-05T10:00:00Z',
+        updatedAt: '2026-12-05T10:00:00Z',
+      },
+      originNames,
+      destinationNames,
+    };
+    const face = buildMuseumTicketFace({
+      kind: 'jr-fare',
+      candidate,
+      styleId: 'renraku-jr-private',
+      soleProductForRide: false,
+    });
+    const connectionTicket: CommemorativeTicket = {
+      ...buildCommemorativeTicketFromCandidate({
+        ticketId: 'sk:ticket:kansai:fixture-connection-1',
+        templateId: FARE_PRODUCT_SPECS['jr-fare'].fallbackTemplateId,
+        candidate,
+        productKind: 'jr-fare',
+        face,
+      }),
+      rideId: null,
+    };
+    const coverage: ConnectionTicketCoverage = {
+      version: 1,
+      travelDate: '2026-12-05',
+      trackVersion: FIXTURE_QUERY.trackVersion,
+      legs: [
+        {
+          rideId: 'sk:ride:kansai:fixture-conn-1',
+          originStationId: 'sk:station:kansai:jr-west-ksj-007434',
+          destinationStationId: 'sk:station:kansai:jr-west-tennoji',
+          originNames,
+          destinationNames: transferJr,
+          operatorId: 'sk:operator:jp:jr-west',
+          operatorNames: makeLocalizedNames({ ja: 'JR西日本', en: 'JR West', zh: 'JR 西日本' }),
+          operatorCategory: 'jr',
+          interchangeId: null,
+          updatedAt: '2026-12-05T10:00:00Z',
+          segments: [{ id: 'sk:segment:kansai:fixture-conn-1', direction: 'forward' }],
+        },
+        {
+          rideId: 'sk:ride:kansai:fixture-conn-2',
+          originStationId: 'sk:station:kansai:kintetsu-abeno',
+          destinationStationId: 'sk:station:kansai:kintetsu-ksj-007470',
+          originNames: transferKintetsu,
+          destinationNames,
+          operatorId: 'sk:operator:jp:kintetsu',
+          operatorNames: makeLocalizedNames({ ja: '近畿日本鉄道', en: 'Kintetsu', zh: '近铁' }),
+          operatorCategory: 'private',
+          interchangeId: 'sk:interchange:kansai:tennoji-abeno',
+          updatedAt: '2026-12-05T10:05:00Z',
+          segments: [{ id: 'sk:segment:kansai:fixture-conn-2', direction: 'forward' }],
+        },
+      ],
+    };
+    const connectionAccess: JourneyConnectionTicketAccess = {
+      readConnectionCoverage: async () => ({ ok: true, value: coverage }),
+      saveConnectionTicket: async () => ({ ok: true, value: connectionTicket }),
+      listTicketAlbum: async () => ({
+        ok: true,
+        value: {
+          tickets: [connectionTicket],
+          coverage: new Map([[connectionTicket.id, coverage]]),
+        },
+      }),
+    };
+    const exports: TicketExportRecord[] = [];
+
+    const { container } = render(
+      <TicketMuseum
+        access={access}
+        connectionAccess={connectionAccess}
+        journeyQuery={FIXTURE_QUERY}
+        lang="zh-CN"
+        theme="light"
+        initialView="detail"
+        initialTicketId={connectionTicket.id}
+        stationLabel={(id) => fixtureStationLabel(id, 'zh-CN')}
+        onExportFile={(record) => exports.push(record)}
+      />,
+    );
+
+    await screen.findByTestId('detail-specimen');
+    expect(container.querySelector('[data-actual-stations]')?.textContent).toContain(
+      CONNECTION_MESSAGES['zh-CN'].savedCoverage,
+    );
+    expect(container.querySelectorAll('[data-covered-ride]')).toHaveLength(2);
+    expect(container.querySelector('[data-actual-station-ids-toggle]')).toBeNull();
+    expect(container.querySelector('[data-museum-detail]')?.textContent).not.toContain(
+      'sk:station:',
+    );
+    expect(screen.queryByRole('button', { name: MUSEUM_MESSAGES['zh-CN'].openPoster })).toBeNull();
+
+    fireEvent.click(screen.getByRole('button', { name: '下载矢量 SVG' }));
+    await waitFor(() => expect(exports).toHaveLength(1));
+    const svgText = await exports[0]?.blob.text();
+    expect(svgText).toContain(COMMEMORATIVE_WATERMARK);
+    expect(svgText).toContain('連絡会社線');
+    expect(inspectRenderedSvgSafety(svgText ?? '').ok).toBe(true);
   });
 });

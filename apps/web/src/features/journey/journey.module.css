@@ -531,7 +531,14 @@
   min-width: 0;
 }
 
-.entryStops,
+.entryStops {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17.5rem), 1fr));
+  align-items: start;
+  gap: 0.625rem;
+  min-width: 0;
+}
+
 .entryFields {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
@@ -567,6 +574,9 @@
 .entrySearchInput .input {
   width: 100%;
   min-height: 44px;
+}
+
+.entrySearchInput:has(.entryClear) .input {
   padding-inline-end: 2.75rem;
 }
 
@@ -643,7 +653,7 @@
   border-color: var(--sk-color-accent, #b8432a);
 }
 
-.entryPathChoice span {
+.entryPathChoice > span {
   display: grid;
   gap: 0.25rem;
   overflow-wrap: anywhere;
@@ -1060,3 +1070,30 @@
   font-weight: 500;
 }
 /* biome-ignore-end lint/style/noDescendingSpecificity: end of Exhibition Timetable ruled journey rows */
+
+/* P3.5-W5-S1: verified station numbers beside station names, and the chosen line's symbol. */
+.stationMarks {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin-left: var(--sk-space-1, 4px);
+  vertical-align: middle;
+}
+
+.selectedLineSymbol {
+  display: inline-flex;
+  margin-top: var(--sk-space-1, 4px);
+}
+
+/* Line symbols in the ride-entry candidates and leg headers (P3.5-W5-S1). */
+.entryLineSymbols {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.entryLineArrow {
+  color: var(--sk-color-text-subtle, #6b7280);
+  font-weight: 400;
+}

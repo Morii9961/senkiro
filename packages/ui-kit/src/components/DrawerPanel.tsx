@@ -1,8 +1,28 @@
 import * as Dialog from '@radix-ui/react-dialog';
 import type { Locale } from '@senkiro/contracts';
-import type { CSSProperties, ReactNode } from 'react';
+import { type CSSProperties, type ReactNode, useRef } from 'react';
 import { UI_KIT_STRINGS } from '../strings.ts';
 import styles from './DrawerPanel.module.css';
+
+// Some browsers do not focus the clicked trigger before Radix moves focus into the drawer.
+// Listen before the drawer mounts so the initial focus still reflects how it was opened.
+let pointerInput = false;
+if (typeof document !== 'undefined') {
+  document.addEventListener(
+    'pointerdown',
+    () => {
+      pointerInput = true;
+    },
+    true,
+  );
+  document.addEventListener(
+    'keydown',
+    () => {
+      pointerInput = false;
+    },
+    true,
+  );
+}
 
 export interface DrawerPanelProps {
   open: boolean;
@@ -51,6 +71,7 @@ export function DrawerPanel({
   container,
   children,
 }: DrawerPanelProps) {
+  const closeButton = useRef<HTMLButtonElement>(null);
   const closeLabel = UI_KIT_STRINGS[lang].drawer.close;
   const classes = [styles.content, className].filter(Boolean).join(' ');
 
@@ -62,6 +83,9 @@ export function DrawerPanel({
           className={classes}
           data-side={side}
           style={style}
+          onOpenAutoFocus={() => {
+            closeButton.current?.toggleAttribute('data-pointer-autofocus', pointerInput);
+          }}
           onInteractOutside={(event) => {
             if (!modal) {
               event.preventDefault();
@@ -77,7 +101,13 @@ export function DrawerPanel({
                 {description}
               </Dialog.Description>
             </div>
-            <Dialog.Close className={styles.close} aria-label={closeLabel}>
+            <Dialog.Close
+              ref={closeButton}
+              className={styles.close}
+              aria-label={closeLabel}
+              onBlur={(event) => event.currentTarget.removeAttribute('data-pointer-autofocus')}
+              onKeyDown={(event) => event.currentTarget.removeAttribute('data-pointer-autofocus')}
+            >
               <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
                 <path
                   d="M3.5 3.5l9 9m0-9l-9 9"

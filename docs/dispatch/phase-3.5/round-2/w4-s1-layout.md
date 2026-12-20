@@ -64,3 +64,32 @@
 
 核查发现本单窗口此前运行的是 Claude Haiku 5.5，与派单指定的 Claude Opus 5.5 不符。Haiku 完成的全部工作作废：提交 6988c82、7967e57、5a5d61a、65761c8，以及工作区里 6 个未提交文件（AppShell、CommandDock、messages、p35v2-layout 用例等）。总控已备份为分支 `backup/p35v2-layout-haiku` 与 `E:\Workteree\SENKIRO-evidence\2026-12-12\w4-s1-haiku\uncommitted.patch`，仅供追溯，不得照搬。
 Morii 已把同一窗口切到 Claude Opus 5.5。执行者将 `feat/p35v2-layout` 重置到 `origin/integration/phase-3.5` 后从零重做，提交只署 Claude Opus 行。产品裁定继续有效：Profile 默认半屏；Atlas 全屏为地图铺满、左栏收起；其他模块全屏为整页。三个单测文件的改动许可，须执行者自行核实确有必要才适用。
+
+## 验收：合入（总控 2026-12-13）
+
+Opus 重做回交 `ee69313` READY_FOR_MERGE。`get_session` 确认窗口模型为 `claude-opus-5-5`；5 笔提交只署 Opus，没有沿用 Haiku 版的任何内容。核对：21 个文件都在写区与单测补充写区内，`DESIGN.md` 只改 §5，`messages.ts` 只加 4 个按钮文案，契约、依赖、ui-kit 未改。执行者在 `092a0b6` 上的全量 E2E 为 166/166。与集成线（含 W4-S5 第二段、W4-S7）无冲突，合入为 `b8f7452`，与 W4-S2 第二段一起跑门禁：根目录 install、check、test（Web 304 条）、build 退出 0；`vite build` 后四配置全量 E2E 首跑 194 过、2 跳过（25.1 分钟）。转 W5：ui-kit `DrawerPanel` 加载时自动聚焦关闭按钮，Route、Journey 半屏也会显示焦点框；日文、英文界面与关东区域未实拍。
+
+## R1 退回：WebKit ResizeObserver 回归（总控 2026-12-14）
+
+W4-S5 第三段合并后的门禁里，WebKit `exit-gate-3.spec.ts:92`（mobile Atlas entry → reverse segment → save and collect）报 `pageerror: ResizeObserver loop completed with undelivered notifications.`。同一用例 WebKit `--repeat-each=10` 的 A/B：
+
+| 提交 | 内容 | 结果 |
+| --- | --- | --- |
+| `348f49d` | 合 W4-S1、W4-S2 之前 | 10/10 通过 |
+| `b8f7452` | 只合 W4-S1 | 前 7 次中 6 次报上述错误（进程被系统结束，未跑完） |
+| `82ed727` | W4-S1 + W4-S2 第二段 | 4 过 6 败 |
+| `8384902` | 再加 W4-S5 第三段 | 7 过 3 败（其中 1 次为点「关西私铁栗色典藏卡」按钮超时） |
+
+W4-S1 合入后的那一轮全量门禁碰巧通过，但重复跑失败率三到六成，判为 W4-S1 引入的回归。W4-S1 已经推送到集成线，所以向前修复，不回滚。
+
+执行者（同一 Opus 窗口）：在 `feat/p35v2-layout` 上先 `git merge origin/integration/phase-3.5`，找出 390×844 下 Atlas 入口切换窗格时反复触发 ResizeObserver 的根因并修好；不放宽断言，不忽略该 pageerror，不改超时。写区仍是本单 ownedPaths 与单测补充写区；要碰别的文件先问总控。验收：WebKit 上 `exit-gate-3.spec.ts:92` `--repeat-each=20` 全过，`exit-gate-3.spec.ts` 整个文件在四配置各跑一次，根目录 check、test、build 退出 0，四配置全量 E2E 一次；报告写明根因、改动和首跑 / 复跑。署名每笔只加 `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`。
+
+### R1 进展与足迹用例裁定（总控 2026-12-14）
+
+执行者查明根因：在足迹页点「纪念票收藏册」，走的是 W4-S5 足迹全屏自带的分区链接，没经过「Journey 内切换页签保留当前窗格」的规则，于是落回默认半屏。壳层在同一帧挂上地图和栏、卸下足迹地图，WebKit 报出 ResizeObserver 循环。修复 `5d88b24`：把规则提成 `keepJourneyPane()`，挂成根路由的 search middleware，未改 `FootprintAtlas.tsx`。修复后 WebKit `exit-gate-3.spec.ts:92` `--repeat-each=20` 全过。
+
+同一轮全量里 chromium `p35v2-layout.spec.ts:136`（足迹默认整页、也可切半屏）失败：W4-S5 足迹全屏是过渡设计，打开时整个视口归它，Journey 页签和窗格切换按钮会被盖住。执行者把这两处改动临时还原后跑 2 次，2 次都失败；但总控在 `8384902` 的全量门禁里这一项是通过的，所以判为结果不稳定的冲突。裁定：本单只改 `p35v2-layout.spec.ts` 里的足迹用例，按过渡设计断言整页，半屏宽栏改在纪念票页验证；“足迹可切半屏 / 全屏、足迹页可见 Journey 页签”转 W5。
+
+### R1 验收：合入（总控 2026-12-14）
+
+回交 `93b6eee` READY_FOR_MERGE（同一 Opus 窗口；R1 3 笔提交只署 Opus）。写区 5 个文件：`apps/web/src/app/{search.ts,router.tsx}`、`apps/web/tests/search.test.ts`、`apps/web/tests/e2e/p35v2-layout.spec.ts` 与报告，都在本单写区内。合入为 `691977d`；合并后 `apps`、`packages` 与执行者 HEAD 无差异。门禁：根目录 install、check、test（Web 305 条）、build 退出 0；WebKit `exit-gate-3.spec.ts:92` `--repeat-each=10` 10/10；四配置全量 E2E 首跑 194 过、2 跳过（24.5 分钟）。`p35v2-layout.spec.ts` 目前只在 chromium 上运行（`playwright.config.ts` 归 W5-S2）。同一窗口随即续做 W5-S3。

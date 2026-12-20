@@ -25,6 +25,7 @@ import {
   syncOpLog,
   visitedStations,
 } from './schema.ts';
+import { readConnectionCoverages } from './ticket-connection-coverage.ts';
 import { validateRide, validateTicket } from './validation.ts';
 
 export type StoredStationVisit = typeof visitedStations.$inferSelect;
@@ -410,6 +411,7 @@ function validateSnapshot(input: unknown): JourneyBackup {
       JSON.parse(op.payloadJson);
     }
   }
+  readConnectionCoverages(snapshot.tickets, snapshot.opLog);
   return snapshot;
 }
 

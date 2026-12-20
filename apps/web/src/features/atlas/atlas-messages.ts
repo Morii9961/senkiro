@@ -26,6 +26,8 @@ export interface AtlasExtraMessages {
     externalTransfers: string;
     externalNoIdNote: string;
     regionCoverage: string;
+    /** `{author}`, `{license}` placeholders. */
+    symbolCredit: string;
     regions: Record<AppRegion, string>;
   };
 }
@@ -53,6 +55,7 @@ export const ATLAS_EXTRA_MESSAGES: Readonly<Record<Locale, AtlasExtraMessages>> 
       externalTransfers: '外部换乘参照（仅证据，库内暂无实体）',
       externalNoIdNote: '当前数据包未收录该站实体 ID，仅列已核实换乘来源。',
       regionCoverage: '预览覆盖',
+      symbolCredit: '线路记号：Wikimedia Commons，{author}，{license}',
       regions: { kansai: '京阪神核心圈', kanto: '关东预览区' },
     },
   },
@@ -78,6 +81,7 @@ export const ATLAS_EXTRA_MESSAGES: Readonly<Record<Locale, AtlasExtraMessages>> 
       externalTransfers: '外部乗換参照（証拠のみ・未収録）',
       externalNoIdNote: '現行データに駅IDが存在しないため、確認済み参照のみを表示します。',
       regionCoverage: '収録エリア',
+      symbolCredit: '路線記号：Wikimedia Commons、{author}、{license}',
       regions: { kansai: '京阪神コア', kanto: '関東プレビュー' },
     },
   },
@@ -103,6 +107,7 @@ export const ATLAS_EXTRA_MESSAGES: Readonly<Record<Locale, AtlasExtraMessages>> 
       externalTransfers: 'External transfer references (evidence only)',
       externalNoIdNote: 'No internal station ID in this bundle; verified source reference only.',
       regionCoverage: 'Coverage',
+      symbolCredit: 'Line symbol: Wikimedia Commons, {author}, {license}',
       regions: { kansai: 'Kansai core', kanto: 'Kanto preview' },
     },
   },

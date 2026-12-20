@@ -2,7 +2,7 @@
  * Exit Gate 2 uses the production Route Worker, its published Kansai graph and fare packs.
  * Browser automation diagnostics are treated separately from app and Worker errors.
  */
-import { expect, type Locator, type Page, test } from '@playwright/test';
+import { expect, type Locator, type Page } from '@playwright/test';
 import { surchargeLabel } from '../../src/features/route/route-messages.ts';
 import { collectPageErrors } from './console-errors.ts';
 import {
@@ -25,6 +25,9 @@ import {
   throughCases,
   umeda,
 } from './exit-gate-2-cases.ts';
+import { testForSpecFile } from './windows-spec-isolation.ts';
+
+const test = testForSpecFile(import.meta.url);
 
 const errorsByPage = new WeakMap<Page, string[]>();
 

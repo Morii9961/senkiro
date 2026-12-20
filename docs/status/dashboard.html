@@ -82,6 +82,15 @@
       background: var(--sub); border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px;
       display: flex; justify-content: space-between; gap: 8px; font-size: 12px;
     }
+    @media (max-width: 720px) {
+      body { padding: 10px; }
+      main > *, .card { min-width: 0; }
+      .card { padding: 12px; overflow-wrap: anywhere; }
+      .grid-3 { grid-template-columns: minmax(0, 1fr); }
+      table { display: block; overflow-x: auto; }
+      th, td { min-width: 6em; }
+      #round2-sessions td:nth-last-child(-n+2) { min-width: 14em; }
+    }
   </style>
 </head>
 <body>
@@ -92,16 +101,26 @@
           <span class="badge">SENKIRO</span>
           <h1>全周期开发进度总看板</h1>
           <div class="muted" style="margin-top:6px;">
-            線・記・路 — Every line, a story. · 发布基线 <span class="mono">main@a489c20（Phase 3.5 收尾 · 含 P3.5-UI）</span> · 并行集成线：<span class="mono">integration/phase-3.5</span>（功能第二轮） / <span class="mono">integration/phase-3.5-3d</span>（3D 开发） · <a href="./workflow-atlas.html#current-dispatch" style="color:var(--primary);text-decoration:none;font-weight:600;">查看当前调度轨道 ↗</a>
+            发布线 <span class="mono">main@a489c20</span> · 集成线 <span class="mono">integration/phase-3.5</span> · <a href="#round2-sessions">当前看板</a> · <a href="./workflow-atlas.html#current-dispatch">総合指令盤</a>
           </div>
         </div>
         <div style="text-align:right;">
           <div class="muted">当前所处项目坐标</div>
-          <div class="ok" style="font-weight:700;">Phase 3.5 第二轮修订 &amp; 3D 并行线推进中 · main@a489c20</div>
-          <div class="muted mono">快照：2026-12-16 13:26</div>
+          <div class="pri" style="font-weight:700;">Phase 3.5 第二轮 · 余项待分配</div>
+          <div class="muted mono">2026-12-17 交接 · 尚未发布 main</div>
         </div>
       </div>
 
+      <div class="subcard active" style="margin-bottom:14px;line-height:1.75;">
+        <strong>余项交接</strong>　<a href="../dispatch/phase-3.5/round-2/remaining-prompts.md">复制启动词</a> · <a href="../dispatch/phase-3.5/round-2/remaining-work.md">写区与验收标准</a> · <a href="../dispatch/phase-3.5/round-2/COORD-HANDOFF.md">接任总控</a>
+        <div>原定 15 单均已合入，E1、E3、E4、E7、E10 已修复。余下 7 个 E 项，另跟踪 WebKit 图库超时与最终验收。</div>
+        <div class="grid-3" style="margin:10px 0;">
+          <div><strong>可直接修</strong><br>E6 票夹站名 · E11 车辆筛选 · E8 英日文控件</div>
+          <div><strong>先调查或设计</strong><br>E5 站号证据 · E12 滚动遮挡 · E9 半屏地图</div>
+          <div><strong>独占机器，分时执行</strong><br>E2 路线基准 · WK 图库超时 · 冻结后再验三轮</div>
+        </div>
+        <div class="muted">验收代码 a0c7f00 · 路线基准首跑超时，单测复验 1,283 项通过 · 四配置 325 过、2 项按需截图跳过 · <a href="../dispatch/phase-3.5/round-2/e1-e7-followup.md">复验记录</a></div>
+      </div>
       <div class="grid-4">
         <div class="subcard">
           <div class="muted">已发布基线（Phase 3.5）</div>
@@ -134,50 +153,36 @@
     <section class="card" id="round2-sessions">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
         <h2 style="margin:0;">Phase 3.5 第二轮 · 会话状态</h2>
-        <span class="muted mono">更新于 2026-12-13 11:37</span>
+        <span class="muted mono">更新于 2026-12-20 11:15</span>
       </div>
-      <p><strong>共 11 单 · 已合入 7 · 待验收 1 · 进行中 1</strong> · <a href="../dispatch/phase-3.5/round-2/README.md">计划</a> · <a href="../dispatch/phase-3.5/round-2/启动词合集.md">启动词合集</a> · <a href="../dispatch/mvp-revision/original-round-2.md">原话与原图</a></p>
+      <p><strong>共 15 单 · 已合入 15</strong> · <a href="../dispatch/phase-3.5/round-2/README.md">计划</a> · <a href="../dispatch/phase-3.5/round-2/启动词合集.md">启动词合集</a> · <a href="../dispatch/mvp-revision/original-round-2.md">原话与原图</a></p>
       <table><thead><tr><th>单号 / 会话</th><th>内容</th><th>执行模型</th><th>状态</th><th>最近一次回执</th><th>下一步</th></tr></thead><tbody>
           <tr><td><a href="../dispatch/phase-3.5/round-2/w3-s1-symbols.md">P3.5-W3-S1</a></td><td>官方线路记号与站号规格、授权调研</td><td>Claude Haiku 5.5</td><td class="ok"><strong>已合入</strong></td><td>补查合入（18 家、103 条官方素材网址）</td><td>无</td></tr>
           <tr><td><a href="../dispatch/phase-3.5/round-2/w3-s2-tickets.md">P3.5-W3-S2</a></td><td>各公司真实乘车券版式调研</td><td>Claude Haiku 5.5</td><td class="ok"><strong>已合入</strong></td><td>补查合入（八家与连络券真实票面）</td><td>无</td></tr>
           <tr><td><a href="../dispatch/phase-3.5/round-2/w3-s3-national.md">P3.5-W3-S3</a></td><td>全国铁道底图与分层区域数据调研</td><td>Claude Haiku 5.5</td><td class="ok"><strong>已合入</strong></td><td>合入 0fe712e；Q1–Q5 已裁定</td><td>无</td></tr>
           <tr><td><a href="../dispatch/phase-3.5/round-2/w3-s4-models.md">P3.5-W3-S4</a></td><td>Blender 建模管线与参考资料调研</td><td>Claude Haiku 5.5</td><td class="ok"><strong>已合入</strong></td><td>合入；试点京阪 8000，Draco；多余的复跑会话已由总控停止</td><td>无</td></tr>
-          <tr><td><a href="../dispatch/phase-3.5/round-2/w4-s1-layout.md">P3.5-W4-S1</a></td><td>半屏 / 全屏布局统一</td><td>Claude Opus 5.5（重做）</td><td class="warn"><strong>已暂停</strong></td><td>Opus 重做 092a0b6；最终全量 E2E 运行中</td><td>Morii 指示全部暂停，等候恢复</td></tr>
-          <tr><td><a href="../dispatch/phase-3.5/round-2/w4-s2-atlas.md">P3.5-W4-S2</a></td><td>Atlas 空栏隐藏、低缩放密度、官方徽标</td><td>Claude Opus 5.5</td><td class="warn"><strong>已暂停</strong></td><td>第一段已合入；第二段写区外两处已批，官方素材只有近铁可用</td><td>Morii 指示全部暂停，等候恢复</td></tr>
+          <tr><td><a href="../dispatch/phase-3.5/round-2/w4-s1-layout.md">P3.5-W4-S1</a></td><td>半屏 / 全屏布局统一</td><td>Claude Opus 5.5（重做）</td><td class="ok"><strong>已合入</strong></td><td>R1 93b6eee 合入（691977d）；WebKit 10/10，全量 194 过</td><td>无</td></tr>
+          <tr><td><a href="../dispatch/phase-3.5/round-2/w4-s2-atlas.md">P3.5-W4-S2</a></td><td>Atlas 空栏隐藏、低缩放密度、官方徽标</td><td>Claude Opus 5.5</td><td class="ok"><strong>已合入</strong></td><td>第二段 71669c7 合入（f446d4e）；103 条线路 90 条有记号</td><td>无</td></tr>
           <tr><td><a href="../dispatch/phase-3.5/round-2/w4-s3-route.md">P3.5-W4-S3</a></td><td>路线规划与票价一体化</td><td>Codex Sol</td><td class="ok"><strong>已合入</strong></td><td>合入 b5a55e1（d7aa3ee）；E2E 171 过，WebKit 京都偶发 1 条另立待修</td><td>无</td></tr>
           <tr><td><a href="../dispatch/phase-3.5/round-2/w4-s4-entry.md">P3.5-W4-S4</a></td><td>乘车录入重做</td><td>Codex Sol</td><td class="ok"><strong>已合入</strong></td><td>合入 b66138d（c6fa24e）；check/test/build 0，全量 E2E 158/158 首跑</td><td>无</td></tr>
-          <tr><td><a href="../dispatch/phase-3.5/round-2/w4-s5-footprint.md">P3.5-W4-S5</a></td><td>全屏足迹大地图与分层完成度</td><td>Claude Opus 5.5</td><td class="pri"><strong>待验收</strong></td><td>第二段 d485a18 READY；data-japan 5.21 MiB；全量 E2E 155</td><td>Morii 指示暂停；恢复后总控验收第二段</td></tr>
-          <tr><td><a href="../dispatch/phase-3.5/round-2/w4-s6-tickets.md">P3.5-W4-S6</a></td><td>仿真乘车券与按运营方自动匹配</td><td>Claude Opus 5.5</td><td class="ok"><strong>已合入</strong></td><td>合入 40f9e7d + 0202ede；全量 E2E 164 过 2 跳过</td><td>无（连络券录入 E2E 交 W5）</td></tr>
-          <tr><td><a href="../dispatch/phase-3.5/round-2/w4-s7-vehicles.md">P3.5-W4-S7</a></td><td>去掉特征表；Blender 精模</td><td>Codex GPT-6.3 Astra</td><td class="pri"><strong>进行中</strong></td><td>9163978 京阪 8000 试点通过（Morii）</td><td>Morii 贴「扩到全部」续做词；全部主力车型精模</td></tr>
+          <tr><td><a href="../dispatch/phase-3.5/round-2/w4-s5-footprint.md">P3.5-W4-S5</a></td><td>全屏足迹大地图与分层完成度</td><td>Claude Opus 5.5</td><td class="ok"><strong>已合入</strong></td><td>第三段 2c05558 合入（8384902）；关东 478/482 站有都县</td><td>无</td></tr>
+          <tr><td><a href="../dispatch/phase-3.5/round-2/w4-s6-tickets.md">P3.5-W4-S6</a></td><td>仿真乘车券与按运营方自动匹配</td><td>Claude Opus 5.5</td><td class="ok"><strong>已合入</strong></td><td>合入 40f9e7d + 0202ede；全量 E2E 164 过 2 跳过</td><td>无</td></tr>
+          <tr><td><a href="../dispatch/phase-3.5/round-2/w4-s7-vehicles.md">P3.5-W4-S7</a></td><td>去掉特征表；Blender 精模</td><td>Codex GPT-6.3 Astra</td><td class="ok"><strong>已合入</strong></td><td>六系精模 0a9595c 合入（b229406）；GLB 合计 798,516 B</td><td>无</td></tr>
+          <tr><td><a href="../dispatch/phase-3.5/round-2/w5-s1-symbols-wire.md">P3.5-W5-S1</a></td><td>线路记号与站号徽标接线</td><td>Claude Opus 5.5</td><td class="ok"><strong>已合入</strong></td><td>5c44302 合入（3fcd223）；录入补交 b3439fb 合入（bbb1ee5）；全量 200 过</td><td>无</td></tr>
+          <tr><td><a href="../dispatch/phase-3.5/round-2/w5-s2-e2e-unify.md">P3.5-W5-S2</a></td><td>E2E 统一与稳定性</td><td>Codex Sol</td><td class="ok"><strong>已合入</strong></td><td>5cf5e37 合入（f869acb），两轮及集成复验各 296 过、2 按需跳过</td><td>W5-S4 已完成独立三轮</td></tr>
+          <tr><td><a href="../dispatch/phase-3.5/round-2/w5-s3-footprint-panes.md">P3.5-W5-S3</a></td><td>足迹接入半屏 / 全屏</td><td>Claude Opus 5.5（W4-S1 原窗口）</td><td class="ok"><strong>已合入</strong></td><td>a246be9 合入（cee6b14）；全量 199 过</td><td>按钮位移已随 W5-S4 修正</td></tr>
+          <tr><td><a href="../dispatch/phase-3.5/round-2/w5-s4-exit.md">P3.5-W5-S4</a></td><td>原话复核与发布前验收</td><td>Claude Opus 5.5</td><td class="ok"><strong>已合入</strong></td><td>b03b9d5 合入（2860249），三轮及集成复验各 302 过、2 按需跳过</td><td>见余项派单，冻结候选后重验三轮</td></tr>
+          <tr><td><a href="../dispatch/phase-3.5/round-2/w5-s4-exit.md">P3.5-W6-S1</a></td><td>Route 方案出处溯源（原 E3）</td><td>Codex Sol</td><td class="ok"><strong>已合入</strong></td><td>58d65ba 合入（242b8ec），305 过、2 按需跳过，耗时 29.9 分钟</td><td>无，未测外部站点连通性</td></tr>
+          <tr><td><a href="../dispatch/phase-3.5/round-2/w5-s4-exit.md">P3.5-W6-S2</a></td><td>关东标签避让与手机抽屉（原 E4、E10）</td><td>Claude Opus 5.5 → Codex Sol</td><td class="ok"><strong>已合入</strong></td><td>a7b6abe 合入 da81cdb，82b4f0f 补修合入 b2a2a51，四配置 313 过、2 按需跳过</td><td>无，发布前随双线终验复核</td></tr>
+          <tr><td><a href="../dispatch/phase-3.5/round-2/e1-e7-followup.md">P3.5-W6-S3</a></td><td>实乘车型确认与三语许可（原 E7）</td><td>Codex Sol</td><td class="ok"><strong>已合入</strong></td><td>4b4e478 合入 d3141d0，复验 321 过、2 按需跳过</td><td>无，最终门控统一观察</td></tr>
+          <tr><td><a href="../dispatch/phase-3.5/round-2/e1-e7-followup.md">P3.5-W6-S4</a></td><td>跨段连络纪念票与覆盖快照（原 E1）</td><td>Codex Sol</td><td class="ok"><strong>已合入</strong></td><td>82d0249 合入 a0c7f00，单测复验 1,283 过，四配置 325 过、2 按需跳过</td><td>无，保留覆盖日志</td></tr>
+          <tr><td><a href="../dispatch/phase-3.5/round-2/remaining-work.md#w6-s5-单段票详情先显示站名">P3.5-W6-S5</a></td><td>单段票详情先显示站名（原 E6）</td><td>Gemini 4 Neon</td><td class="ok"><strong>已合入</strong></td><td>3d2ac86 合入 10e0ebe（fonts 100%、check 15/15、票面单测 15/15、四端票面 E2E 20/20、18 截图零溢出）</td><td>无，全仓全量回归留待双线终验</td></tr>
+          <tr><td><a href="../dispatch/phase-3.5/round-2/remaining-work.md#w6-s6-车辆筛选范围说明">P3.5-W6-S6</a></td><td>车辆筛选范围说明（原 E11）</td><td>Gemini 4 Neon</td><td class="ok"><strong>已合入</strong></td><td>7f5df4f 合入 bbbf326（fonts 100%、check 15/15、车辆单测 17/17、四端车辆 E2E 35/35、14 截图零溢出）</td><td>无，全仓全量回归留待双线终验</td></tr>
+          <tr><td><a href="../dispatch/phase-3.5/round-2/remaining-work.md#w6-s7-英日文控件与服务名">P3.5-W6-S7</a></td><td>英日文控件与服务名（原 E8）</td><td>Gemini 4 Neon</td><td class="ok"><strong>已合入</strong></td><td>7d32f28 合入 41e7588（封板全仓 15 包 1,291 单测与 build 全绿；四端 E2E 31/31、52 截图零溢出）</td><td>Wave 6 全部 7/7 封板，待双线合流终验</td></tr>
           <tr><td>Blender 安装</td><td>安装 Blender 4.5 LTS</td><td>Claude Haiku 5.5（总控小会话）</td><td class="ok"><strong>已合入</strong></td><td>Blender 5.3.1 已装好并核对（E:\Program Files\Blender Foundation\Blender 5.3）</td><td>无</td></tr>
       </tbody></table>
     </section>
     <!-- R2-BOARD:END -->
-
-    <!-- P35-3D-BOARD:BEGIN -->
-    <section class="card" id="p35-3d-sessions">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-        <h2 style="margin:0;">Phase 3.5 · SENKIRO 3D 并行开发线（P3.5-3D）</h2>
-        <span class="muted mono">更新于 2026-12-16 13:26 · integration/phase-3.5-3d</span>
-      </div>
-      <p><strong>共 13 单（5 波） · Wave 0–3 全收官 + W4 Stage 1 已合入 80bad7c（3D 线自身 100% 过门控：三角形 ≤ 825k / 4 组 --enforce 全 0 / 21/21 E2E 过） · 仅余 Stage 2 双线汇合</strong> · 主控 Gemini 4 Neon · 目标走廊：新大久保 JY16 → 新宿 JY17（山手线内环 14 番线） · <a href="../dispatch/phase-3.5/3d/README.md">总计划</a> · <a href="../dispatch/phase-3.5/3d/启动词合集.md">启动词合集</a> · <a href="../dispatch/phase-3.5/3d/technical-research.md">技术预研</a></p>
-      <table><thead><tr><th>单号 / 波次</th><th>内容</th><th>执行模型</th><th>状态</th><th>最近一次回执</th><th>下一步</th></tr></thead><tbody>
-          <tr><td><a href="../dispatch/phase-3.5/3d/w0-s1-spatial-research.md">P3.5-3D-W0-S1</a></td><td>数据源授权、PLATEAU/GSI 空间基准与样本片勘测</td><td>Gemini 4 Hydrogen</td><td class="ok"><strong>已合入 0be0a52</strong></td><td>合入 0be0a52（64b6790）；Q1–Q5 已裁定，Wave 0 收官</td><td>无</td></tr>
-          <tr><td><a href="../dispatch/phase-3.5/3d/w0-s2-track-research.md">P3.5-3D-W0-S2</a></td><td>新大久保→新宿 14 番线方向轨、纵断控制点与站内锚点核查</td><td>Gemini 4 Hydrogen</td><td class="ok"><strong>已合入 1f9bc19</strong></td><td>合入 1f9bc19（35ba05f）；D3D-1 锁定示意进站与禁同步开门</td><td>无</td></tr>
-          <tr><td><a href="../dispatch/phase-3.5/3d/w0-s3-visual-research.md">P3.5-3D-W0-S3</a></td><td>E235-000 尺寸门表、四时段光照与双机位美术尺度调研</td><td>Gemini 4 Neon</td><td class="ok"><strong>已合入 f93af36</strong></td><td>合入 f93af36（5e199fd）；D3D-2a–2d 与资产契约已裁定</td><td>无</td></tr>
-          <tr><td><a href="../dispatch/phase-3.5/3d/w1-s1-core-engine.md">P3.5-3D-W1-S1</a></td><td>3D 共享契约、双精度空间框架与轨道运动/时钟纯引擎</td><td>Codex GPT-6.2 Sol</td><td class="ok"><strong>已合入 176b280</strong></td><td>合入 176b280（bafa863）；15/15 check &amp; build、contracts 174 + core 24 全过</td><td>无（已放行 W1-S2 M2/M3）</td></tr>
-          <tr><td><a href="../dispatch/phase-3.5/3d/w1-s2-spatial-pipeline.md">P3.5-3D-W1-S2</a></td><td>PLATEAU/GSI 离线空间编译器、共面贴地与走廊分块产线</td><td>Gemini 4 Neon</td><td class="ok"><strong>已合入 c137a52</strong></td><td>合入 c137a52（终版 46377af）；28 块 256 m 0 m 接缝、pipeline 19 + data-tokyo-3d 8 全过、18/18 check &amp; build 过</td><td>无（已放行 W2-S2）</td></tr>
-          <tr><td><a href="../dispatch/phase-3.5/3d/w1-s3-blender-e235.md">P3.5-3D-W1-S3</a></td><td>Blender 精模：E235-000 编组、独立门层级与单窗段简化客舱</td><td>Codex GPT-6.3 Astra</td><td class="ok"><strong>已合入 953d62c</strong></td><td>合入 953d62c（R1 387b561）；6 件 433 KB、Khronos 0 错 0 警、9/9 单测、16/16 check &amp; build 过</td><td>无（已放行 W1-S4 与 W2-S3）</td></tr>
-          <tr><td><a href="../dispatch/phase-3.5/3d/w1-s4-blender-station.md">P3.5-3D-W1-S4</a></td><td>Blender 精模：新宿 14 番线雨棚、站牌、屏蔽门与大ガード桥构</td><td>Codex GPT-6.3 Astra</td><td class="ok"><strong>R1 已合入 84e74b0</strong></td><td>R1 合入 84e74b0（b9f8cb3）；18 件 2.243 MiB 高精写实、36 图、资产包 56/56 + 场景 18/18 过</td><td>无（Wave 1 最终收官）</td></tr>
-          <tr><td><a href="../dispatch/phase-3.5/3d/w2-s1-model-rail.md">P3.5-3D-W2-S1</a></td><td>程序化铁路与站场 3D 建模（道床、高架、站台与合批）</td><td>Gemini 4 Neon</td><td class="ok"><strong>已合入 68a2d27</strong></td><td>合入 68a2d27（8e3c75e）；36 Draw Call / 0 m 接缝、资产包 51/51、19/19 check &amp; build 过</td><td>无（已放行 W2-S3 第二段）</td></tr>
-          <tr><td><a href="../dispatch/phase-3.5/3d/w2-s2-model-city.md">P3.5-3D-W2-S2</a></td><td>程序化东京街区 3D 建模与着色器（立面、窗光、屋顶）</td><td>Gemini 4 Neon</td><td class="ok"><strong>已合入 76ec67e</strong></td><td>合入 76ec67e（f136dc5）；23/23 单测、四症状全过、900 m 显存 3.47 MiB、19/19 check &amp; build 过</td><td>无</td></tr>
-          <tr><td><a href="../dispatch/phase-3.5/3d/w2-s3-scene-engine.md">P3.5-3D-W2-S3</a></td><td>WebGL2 列车场景引擎、四时段光照与流式调度</td><td>Gemini 4 Neon</td><td class="ok"><strong>已合入 b847d45</strong></td><td>终版合入 b847d45（091038f）；实景总装 241–306 Draw Call、10× 回收归零、18/18 单测与 19/19 check &amp; build 过</td><td>无（Wave 2 收官，已放行 W3-S1）</td></tr>
-          <tr><td><a href="../dispatch/phase-3.5/3d/w3-s1-web-slice.md">P3.5-3D-W3-S1</a></td><td>垂直切片 V 前端集成、双向站内联动与返回快照</td><td>Gemini 4 Neon</td><td class="ok"><strong>已合入 b53e8f3</strong></td><td>合入 b53e8f3（0d511a5）；294/294 单测、8/8 bundle（198.4 kB gzip）、24/24 实拍 PASS</td><td>无（已放行 W3-S2）</td></tr>
-          <tr><td><a href="../dispatch/phase-3.5/3d/w3-s2-qa-harness.md">P3.5-3D-W3-S2</a></td><td>K0–K5 四时段巡游、性能门控与故障隔离 QA 基建</td><td>Codex GPT-6.2 Sol</td><td class="ok"><strong>已合入 c260f08</strong></td><td>合入 c260f08（58a3df0）；21/21 E2E、198.4 kB gzip、48 图+32 热图；抓出三角形与兼容 CPU 阻塞</td><td>无（Wave 3 收官，已放行 W4 Stage 1）</td></tr>
-          <tr><td><a href="../dispatch/phase-3.5/3d/w4-exit-gate.md">P3.5-3D-W4</a></td><td>Exit Gate 3.5-3D 终验与双线汇合准备</td><td>Gemini 4 Neon（Stage 1）+ Codex GPT-6.2 Sol（Stage 2）</td><td class="ok"><strong>Stage 1+微修已合入 1212185</strong></td><td>Stage 1（80bad7c）+ JY16/JY17 贴图隔离微修（1212185 ← 60eaa2f）；23/23 单测 + 4 组 --enforce 0 + 21/21 E2E 过</td><td>等功能线 W5-S4 封板启动 Stage 2（Codex Sol 双线汇合）</td></tr>
-      </tbody></table>
-    </section>
-    <!-- P35-3D-BOARD:END -->
 
     <section class="card">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
@@ -211,14 +216,14 @@
           <div class="muted">SQLite 四维制霸、3 套原创纪念票、关西车辆图鉴；Exit Gate 3 通过，已并入 main。</div>
         </div>
         <div class="subcard active">
-          <div style="display:flex;justify-content:space-between;"><strong>Phase 3.5 · Web MVP 体验修订</strong><span class="mono ok">第二轮 7/11 · 3D 线 Stage 1 全绿（12.5/13）</span></div>
-          <div class="bar"><div style="width:96.2%;background:var(--success)"></div></div>
-          <div class="muted">第一轮 19 单（含 P3.5-UI 重构）已发布 main@a489c20；功能线第二轮 <a href="../dispatch/phase-3.5/round-2/README.md">W3–W5</a> 与 <a href="../dispatch/phase-3.5/3d/README.md">SENKIRO 3D 并行线（W0–W4）</a> 双线推进。</div>
+          <div style="display:flex;justify-content:space-between;"><strong>Phase 3.5 · Web MVP 体验修订</strong><span class="mono pri">第二轮 15/15 合入 · 余项待分配</span></div>
+          <div class="bar"><div style="width:100%"></div></div>
+          <div class="muted">第一轮 19 单已发布 main@a489c20。第二轮含调研 4 单、实施 7 单、接线与验收 4 单，详见<a href="#round2-sessions">会话状态</a>。</div>
         </div>
         <div class="subcard">
-          <div style="display:flex;justify-content:space-between;"><strong>Phase 4 · 全国·通票·云同步</strong><span class="mono muted">第二轮之后 · 0/6</span></div>
+          <div style="display:flex;justify-content:space-between;"><strong>Phase 4 · 全国·通票·云同步</strong><span class="mono muted">第二轮之后 · 0/5</span></div>
           <div class="bar"><div style="width:0%"></div></div>
-          <div class="muted">全国 9,000+ 站 R2 PMTiles、8 款通票回本、Hono 同步，以及 P4-S5 车型 2D 席位布局与 3D 半剖内饰试点。</div>
+          <div class="muted">全国 9,000+ 站 R2 PMTiles、8 款通票回本、Hono 同步。</div>
         </div>
         <div class="subcard">
           <div style="display:flex;justify-content:space-between;"><strong>Phase 5 · Expo App·离线包</strong><span class="mono muted">0/4 · 0%</span></div>
@@ -331,7 +336,7 @@
         <div class="req-item"><span><strong class="mono">R-10</strong> 多公司价格比较</span><span class="ok">Phase 2 已上线（大阪—京都四社对比）</span></div>
         <div class="req-item"><span><strong class="mono">R-14</strong> 行政区旅行记录</span><span class="ok">按乘车日取证 · 地图可查</span></div>
         <div class="req-item"><span><strong class="mono">R-15</strong> 数字车票博物馆</span><span class="ok">三套票收藏、重开与导出</span></div>
-        <div class="req-item"><span><strong class="mono">R-16</strong> 车辆与列车图鉴</span><span class="ok">三档 LOD · Phase 4 增 2D 席位布局与 3D 半剖内饰</span></div>
+        <div class="req-item"><span><strong class="mono">R-16</strong> 车辆与列车图鉴</span><span class="ok">三档 LOD · 用户确认已乘车型</span></div>
         <div class="req-item"><span><strong class="mono">R-11 / R-12</strong> 通票地图与回本</span><span class="muted">Phase 4（8 款通票包）</span></div>
         <div class="req-item"><span><strong class="mono">R-20</strong> 离线旅行包</span><span class="muted">Phase 5（Expo 离线包）</span></div>
         <div class="req-item"><span><strong class="mono">R-21</strong> 账户与 HLC 同步</span><span class="muted">Phase 4 Web · Phase 5 三端</span></div>

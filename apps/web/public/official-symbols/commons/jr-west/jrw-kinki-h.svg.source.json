@@ -1,0 +1,23 @@
+{
+  "file": "jrw-kinki-h.svg",
+  "kind": "commons",
+  "operator": "JR西日本",
+  "senkiroLineIds": [
+    "sk:line:kansai:jr-west-katamachi",
+    "sk:line:kansai:jr-west-tozai"
+  ],
+  "commonsTitle": "File:JRW kinki-H.svg",
+  "commonsPage": "https://commons.wikimedia.org/wiki/File:JRW_kinki-H.svg",
+  "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/4/46/JRW_kinki-H.svg",
+  "author": "SEASONposter",
+  "license": "Public domain",
+  "licenseUrl": null,
+  "attributionRequired": false,
+  "commonsRestrictions": null,
+  "downloadedAt": "2026-12-13",
+  "bytes": 473,
+  "sha256": "5b0e06a654b04f5825d6dddd9ef5156d800c04b4b93ee6bcd7f4eea91a632eb6",
+  "sha1VerifiedAgainstCommons": "106d31c729c42025c8088e3053ae6637a56aff91",
+  "modified": false,
+  "note": "Wikimedia Commons 上忠实重画官方样式的线路记号，原样入库、未改动。外观已与官方现场标识核对。"
+}

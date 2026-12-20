@@ -83,7 +83,7 @@ export const phases = [
     ['Coord', '13 项反馈派单与主控接力', ['Codex', 'Claude'], 'coord', [], {
       coords: ['065146c', '74df290', 'a471ffe', 'b87f165', 'c85a320', 'b8a6103', '4540739', '50364e2', 'fa5d5fc',
         '9698b7a', '27e29d4', 'fe11bb2', '2fd3cbf', '15a5333', '89f4451', '5be1637', '1f1316f', '8ff2c3f', '6110d4b', '17a5100'],
-      brief: 'docs/05-phase3.5-web-mvp-revision-spec.md', state: 'coord-running',
+      brief: 'docs/05-phase3.5-web-mvp-revision-spec.md', state: 'published',
       relay: 'Codex 发布派单并完成署名改写，2026-12-05 交 Claude 接任总控。',
     }],
     ['W0-S1', '车站与服务事实', ['Codex'], 'contract', [['2e0f089', 'W0 研究合入']], {
@@ -155,6 +155,41 @@ export const phases = [
       decision: '先量后修：几何加载挪进 beforeAll，钩子上限 30 秒；关闭 A9。',
     }],
   ] },
+];
+
+// Round 2 is integrated, not released. Record every merge once, including phased repairs.
+export const roundTwoMerges = {
+  'W3-S1': [['fd3eba9', '官方线路记号、站号与素材来源清单']],
+  'W3-S2': [['270343d', '核对八家运营方和连络券实物票样']],
+  'W3-S3': [['0fe712e', '全国底图、区域分层与数据边界']],
+  'W3-S4': [['4251d80', 'Blender 管线、京阪试点与 Draco 压缩方案']],
+  'W4-S1': [['b8f7452', '统一半屏与全屏布局'], ['691977d', '修复 Journey 切页镜位与 WebKit 回归']],
+  'W4-S2': [['a34f070', '隐藏空栏、调整低缩放标签'], ['f446d4e', '接入官方与 Commons 线路记号']],
+  'W4-S3': [['b5a55e1', '合并路线规划与票价查询，保留旧地址']],
+  'W4-S4': [['b66138d', '车站优先录入与多段候选经路']],
+  'W4-S5': [['b12ff9b', '整页足迹地图'], ['8e7a8a6', '全国底图与分层完成度'], ['8384902', '关东车站都县归属']],
+  'W4-S6': [['147612b', '按运营方匹配仿真票面'], ['3bf9a7a', '补记票面契约版本']],
+  'W4-S7': [['b229406', '移除特征表，六款车型精模按需加载']],
+  'W5-S1': [['3fcd223', '线路记号与站号徽标接线'], ['bbb1ee5', '补齐录入界面线路记号']],
+  'W5-S2': [['f869acb', '释放探测上下文、隔离 Windows 浏览器进程、核对资源请求与执行顺序']],
+  'W5-S3': [['cee6b14', '足迹接入统一半屏与全屏布局']],
+  'W5-S4': [['2860249', '九条原话与三轮复核，修正字体、半屏按钮和配属线路布局']],
+  'W6-S1': [['242b8ec', '五条登记来源按行程方向切换，保留推导性质']],
+  'W6-S2': [['da81cdb', '关东短标避让，手机首次选站避开抽屉'], ['b2a2a51', '修正 WebKit 拖动惯性导致的重选误触']],
+  'W6-S3': [['d3141d0', '主动选择实乘、核对直通对端，三语许可可查原文']],
+  'W6-S4': [['a0c7f00', '明确同票后匹配 JR 与私铁连络券，原子保存覆盖快照']],
+  'W6-S5': [['10e0ebe', '单段纪念票详情优先显示可读站名，原站 ID 收纳于可键盘展开核对区']],
+  'W6-S6': [['bbbf326', '按候选规则动态核验并补充三语车辆筛选范围说明']],
+  'W6-S7': [['41e7588', '修复英日文下拉溢出、经由站占位裁切与 200% 缩放顶栏布局（Wave 6 封板）']],
+};
+
+// [merge, evidence file in round-2, Vitest passed, Playwright passed, skipped]
+export const roundTwoChecks = [
+  ['2860249', 'w5-s4-exit.md', 1263, 302, 2],
+  ['242b8ec', 'w5-s4-exit.md', 1264, 305, 2],
+  ['b2a2a51', 'w5-s4-exit.md', 1266, 313, 2],
+  ['d3141d0', 'e1-e7-followup.md', 1272, 321, 2],
+  ['a0c7f00', 'e1-e7-followup.md', 1283, 325, 2],
 ];
 
 export const validationPoints = [

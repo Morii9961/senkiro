@@ -51,9 +51,11 @@ describe('line entry', () => {
     const view = await entry('line');
     // The panel opened by itself because the URL names an entity.
     expect(screen.getByRole('dialog', { name: 'SENKIRO Atlas' })).toContainElement(view);
-    expect(
-      within(view).getByRole('img', { name: /Tokaido Shinkansen, station number unverified/ }),
-    ).toBeInTheDocument();
+    // No station-number prefix on record: the line symbol shows the name only, no "?" and no
+    // "unverified" (P3.5-W4-S2 stage 2).
+    const symbol = within(view).getByRole('img', { name: 'Tokaido Shinkansen' });
+    expect(symbol).toHaveAttribute('data-symbol-source', 'fallback');
+    expect(symbol).not.toHaveTextContent('?');
     expect(view).toHaveTextContent('JR Central');
     expect(view).toHaveTextContent(en.atlas.entry.lineClasses.shinkansen);
     expect(view.querySelector('[data-operating-km]')).toHaveAttribute('data-operating-km', '39');

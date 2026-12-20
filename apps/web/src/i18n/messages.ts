@@ -38,6 +38,14 @@ export interface Messages {
     themeLabel: string;
     mapLabel: string;
     phaseNotice: string;
+    /** Pane switch (P3.5-W4-S1): shown in the half pane, opens the module full screen. */
+    paneFull: string;
+    /** Pane switch: shown in the full pane, returns the module to the column beside the map. */
+    paneHalf: string;
+    /** Atlas full: brings the folded label column back over the full-screen map. */
+    columnShow: string;
+    /** Atlas full: folds the label column away so the map fills the screen. */
+    columnHide: string;
   };
   modules: Record<AppModule, ModuleCopy>;
   regions: Record<AppRegion, { name: string; description: string }>;
@@ -211,6 +219,10 @@ const zhCN: Messages = {
     themeLabel: '主题',
     mapLabel: '铁道地图底板',
     phaseNotice: '非官方资料 · 所需时间按公布的标准时分估算，不含实时运行 · 数据出处见各条目',
+    paneFull: '全屏',
+    paneHalf: '半屏',
+    columnShow: '展开侧栏',
+    columnHide: '收起侧栏',
   },
   modules: {
     atlas: {
@@ -449,6 +461,10 @@ const ja: Messages = {
     mapLabel: '鉄道マップ',
     phaseNotice:
       '非公式の資料 · 所要時間は公表の標準時分による推定で、リアルタイムの運行は含みません · 出典は各項目に記載',
+    paneFull: '全画面',
+    paneHalf: 'サイド表示',
+    columnShow: 'サイドバーを開く',
+    columnHide: 'サイドバーを閉じる',
   },
   modules: {
     atlas: {
@@ -711,6 +727,10 @@ const en: Messages = {
     mapLabel: 'Railway map canvas',
     phaseNotice:
       'Unofficial reference · Journey times are estimates from published standard times, not live running · Sources are listed with each entry',
+    paneFull: 'Full screen',
+    paneHalf: 'Side panel',
+    columnShow: 'Show panel',
+    columnHide: 'Hide panel',
   },
   modules: {
     atlas: {

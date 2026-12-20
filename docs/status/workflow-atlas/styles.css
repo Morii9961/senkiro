@@ -379,3 +379,38 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
   .scrubber-track { gap: 5px; }
   .scrubber-track #replay-auto { min-width: 96px; padding-inline: 6px; }
 }
+
+.dispatch-links, .dispatch-line { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 18px; }
+.dispatch-links { font-size: 13px; }
+.dispatch .panel-head { border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.release-state { color: var(--amber); font: 600 12px var(--mono); }
+.dispatch-body { padding: 12px 17px; }
+.dispatch-line { justify-content: space-between; margin-bottom: 9px; }
+.dispatch-line h3 { font-size: 14px; margin: 0; }
+.dispatch-line span, .dispatch-note { color: var(--muted); font-size: 12px; }
+.dispatch-note { margin: 10px 0; line-height: 1.6; }
+.dispatch-grid { display: grid; gap: 1px; grid-template-columns: repeat(3, minmax(0, 1fr)); background: var(--line); border: 1px solid var(--line); }
+.dispatch-row { display: grid; grid-template-columns: 4em 1fr auto; align-items: center; gap: 6px; text-align: left; font-size: 13px; min-height: 39px; line-height: 1.45; background: var(--well); border-radius: 0; border: 0; padding: 8px 11px; }
+.dispatch-row:hover, .dispatch-row:focus-visible { background: var(--panel); box-shadow: inset 3px 0 var(--active); outline-offset: -2px; }
+.dispatch-row small, .dispatch-row b { color: var(--muted); }
+@media (min-width: 1121px) {
+  .dispatch-grid > :last-child:nth-child(3n + 2) { grid-column: span 2; }
+  .dispatch-grid > :last-child:nth-child(3n + 1) { grid-column: span 3; }
+}
+.dispatch-row.merged small, .dispatch-row.merged b { color: var(--signal); }
+.dispatch-row.waiting small, .dispatch-row.waiting b { color: var(--amber); }
+.dispatch-body summary, .dispatch-archive summary { cursor: pointer; font-size: 13px; }
+.dispatch-body summary { padding-top: 10px; border-top: 1px solid var(--line); }
+.dispatch-archive summary { color: var(--muted); padding: 11px 0; }
+#wave-items .dispatch-grid { margin-top: 10px; }
+.gate-strip, .phase-control { flex-wrap: wrap; }
+@media (max-width: 1120px) {
+  .dispatch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 740px) {
+  .dispatch-links { margin-top: 10px; gap: 6px 12px; }
+  .dispatch-body { padding: 10px; }
+  .dispatch-grid { grid-template-columns: minmax(0, 1fr); }
+  .dispatch-row { font-size: 12px; grid-template-columns: 3.5em 1fr auto; padding: 7px; }
+  .dispatch-line { gap: 4px; }
+}

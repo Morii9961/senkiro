@@ -1,9 +1,12 @@
 /**
  * The full-screen footprint map (P3.5-W4-S5) — a lazy chunk with `maplibre-gl` and
- * `pmtiles`. It draws both catalogued regions at once, lights ridden segments strictly by
+ * `pmtiles`. Over the all-Japan display layer (`@senkiro/data-japan`) it draws both
+ * catalogued regions at once, lights ridden segments strictly by
  * segment ID, and flies to whichever area or line the panel asks for.
  */
 import type { AppTheme, Locale, SkId, TrackGraph } from '@senkiro/contracts';
+import { JAPAN_NATIONAL_SOURCES } from '@senkiro/data-japan';
+import japanNationalUrl from '@senkiro/data-japan/tiles/japan-national.pmtiles?url';
 import kansaiBasemapUrl from '@senkiro/data-kansai/tiles/kansai-basemap.odbl.pmtiles?url';
 import kantoBasemapUrl from '@senkiro/data-kansai/tiles/kanto-basemap.odbl.pmtiles?url';
 import maplibregl from 'maplibre-gl';
@@ -14,11 +17,11 @@ import styles from './footprint.module.css';
 import { FOOTPRINT_DEBUG_GLOBAL, FOOTPRINT_MAP_GLOBAL } from './footprint-debug.ts';
 import type { FootprintRegionId } from './footprint-scopes.ts';
 import {
-  buildFootprintFrameGeoJson,
   buildFootprintLabelGeoJson,
   buildFootprintRailGeoJson,
   buildFootprintStyle,
   FOOTPRINT_CLICK_LAYERS,
+  FOOTPRINT_PREFECTURE_FILL_LAYER,
 } from './footprint-style.ts';
 
 const BASEMAPS: readonly { id: string; region: FootprintRegionId; url: string }[] = [
@@ -56,7 +59,11 @@ export interface FootprintMapViewProps {
   /** Room the floating panel takes, so a jump frames the area beside it. */
   readonly padding: { top: number; right: number; bottom: number; left: number };
   readonly label: string;
+  /** Prefectures whose region has station data (no grey “not collected” fill). */
+  readonly collectedPrefectureCodes: readonly string[];
   readonly onSelectSegment: (segmentId: SkId<'segment'> | null) => void;
+  /** A click that hit no catalogued segment: the prefecture under it, if any. */
+  readonly onSelectArea: (prefectureCode: string | null) => void;
   readonly onStatus: (status: 'loading' | 'ready' | 'error') => void;
 }
 
@@ -76,13 +83,15 @@ export default function FootprintMapView({
   camera,
   padding,
   label,
+  collectedPrefectureCodes,
   onSelectSegment,
+  onSelectArea,
   onStatus,
 }: FootprintMapViewProps) {
   const container = useRef<HTMLElement>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
-  const callbacks = useRef({ onSelectSegment, onStatus });
-  callbacks.current = { onSelectSegment, onStatus };
+  const callbacks = useRef({ onSelectSegment, onSelectArea, onStatus });
+  callbacks.current = { onSelectSegment, onSelectArea, onStatus };
   const paddingRef = useRef(padding);
   paddingRef.current = padding;
   const initialCamera = useRef(camera);
@@ -95,7 +104,11 @@ export default function FootprintMapView({
         theme,
         rail: buildFootprintRailGeoJson(graphs, litSegmentIds, selectedLineId),
         labels: buildFootprintLabelGeoJson(lang),
-        frames: buildFootprintFrameGeoJson(regions),
+        national: {
+          url: new URL(japanNationalUrl, document.baseURI).href,
+          attribution: JAPAN_NATIONAL_SOURCES.map((record) => record.attributionText).join(' | '),
+        },
+        collectedPrefectureCodes,
         selectedSegmentId,
         lineSelected: selectedLineId !== null,
         basemaps: BASEMAPS.filter(({ region }) => regions.includes(region)).map(({ id, url }) => ({
@@ -112,7 +125,16 @@ export default function FootprintMapView({
           .filter((text) => text !== '')
           .join(' | '),
       }),
-    [theme, graphs, litSegmentIds, selectedLineId, selectedSegmentId, lang, regions],
+    [
+      theme,
+      graphs,
+      litSegmentIds,
+      selectedLineId,
+      selectedSegmentId,
+      lang,
+      regions,
+      collectedPrefectureCodes,
+    ],
   );
   const latestStyle = useRef(style);
   latestStyle.current = style;
@@ -171,11 +193,20 @@ export default function FootprintMapView({
     map.on('error', (event) => {
       const sourceId = (event as { sourceId?: string }).sourceId ?? '';
       const message = event.error instanceof Error ? event.error.message : String(event.error);
-      if (sourceId.startsWith('fp-basemap') || message.includes('basemap.odbl.pmtiles')) {
-        // The basemap is optional: drop it and keep the track.
+      const optional =
+        sourceId.startsWith('fp-basemap') ||
+        sourceId === 'fp-national' ||
+        message.includes('basemap.odbl.pmtiles') ||
+        message.includes('japan-national');
+      if (optional) {
+        // The OSM basemaps and the all-Japan display layer are optional: drop the failing
+        // source's layers and keep the catalogued track.
         for (const layer of map.getStyle().layers) {
-          if (layer.id.startsWith(sourceId || 'fp-basemap')) {
-            map.removeLayer(layer.id);
+          const from = 'source' in layer ? layer.source : undefined;
+          if (sourceId === '' ? from !== 'fp-rail' && from !== undefined : from === sourceId) {
+            if (from !== 'fp-scope-labels') {
+              map.removeLayer(layer.id);
+            }
           }
         }
         return;
@@ -199,7 +230,24 @@ export default function FootprintMapView({
       const id = ranked[0]?.properties?.id;
       return typeof id === 'string' ? (id as SkId<'segment'>) : null;
     };
-    map.on('click', (event) => callbacks.current.onSelectSegment(hitAt(event.point)));
+    const areaAt = (point: maplibregl.Point): string | null => {
+      if (map.getLayer(FOOTPRINT_PREFECTURE_FILL_LAYER) === undefined) {
+        return null;
+      }
+      const code = map.queryRenderedFeatures(point, {
+        layers: [FOOTPRINT_PREFECTURE_FILL_LAYER],
+      })[0]?.properties?.code;
+      return typeof code === 'string' ? code : null;
+    };
+    map.on('click', (event) => {
+      const segment = hitAt(event.point);
+      if (segment !== null) {
+        callbacks.current.onSelectSegment(segment);
+        return;
+      }
+      callbacks.current.onSelectSegment(null);
+      callbacks.current.onSelectArea(areaAt(event.point));
+    });
     map.on('mousemove', (event) => {
       map.getCanvas().style.cursor = hitAt(event.point) === null ? '' : 'pointer';
     });

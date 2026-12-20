@@ -18,13 +18,26 @@ import {
 
 export type JourneyView = 'footprint' | 'record' | 'vehicles' | 'museum';
 
+/**
+ * How the current module is shown (P3.5-W4-S1, round-2 feedback #3). `half` is the label
+ * column beside the live map (a bottom sheet over it on phones); `full` gives the module
+ * the whole screen. Web-only, like `view`: the shared contract does not carry it.
+ */
+export type PaneMode = 'half' | 'full';
+
 export interface WebSearchParams extends AppSearchParams {
   view?: JourneyView;
   vehicle?: SkId<'vehicle'>;
+  /** Only present when chosen; {@link paneOf} supplies the module's default otherwise. */
+  pane?: PaneMode;
 }
 
 function isJourneyView(value: unknown): value is JourneyView {
   return value === 'footprint' || value === 'record' || value === 'vehicles' || value === 'museum';
+}
+
+function isPaneMode(value: unknown): value is PaneMode {
+  return value === 'half' || value === 'full';
 }
 
 /**
@@ -51,12 +64,16 @@ export function migrateLegacySearch(params: object): Record<string, unknown> | n
 export function parseWebSearch(params: object): WebSearchParams {
   const current = migrateLegacySearch(params) ?? (params as Record<string, unknown>);
   const search: WebSearchParams = parseAppSearchParams(current);
-  const { view, vehicle } = current;
+  const { view, vehicle, pane } = current;
   if (isJourneyView(view) && search.module === 'journey' && search.region === 'kansai') {
     search.view = view;
     if (view === 'vehicles' && isSkId(vehicle, 'vehicle')) {
       search.vehicle = vehicle;
     }
+  }
+  // `tickets` is never shown itself (old links move to Route or Journey), so it has no pane.
+  if (isPaneMode(pane) && search.module !== 'tickets') {
+    search.pane = pane;
   }
   return search;
 }
@@ -79,6 +96,9 @@ export function stringifySearchRecord(search: object): string {
   if (parsed.vehicle) {
     query.set('vehicle', parsed.vehicle);
   }
+  if (parsed.pane) {
+    query.set('pane', parsed.pane);
+  }
   const text = query.toString();
   return text === '' ? '' : `?${text}`;
 }
@@ -87,13 +107,64 @@ export function stringifySearchRecord(search: object): string {
 export type SearchPatch = { [K in keyof WebSearchParams]?: WebSearchParams[K] | undefined };
 
 export function applySearchPatch(prev: WebSearchParams, patch: SearchPatch): WebSearchParams {
-  return parseWebSearch({ ...prev, ...patch });
+  const next: SearchPatch = { ...prev, ...patch };
+  if ('pane' in patch) {
+    return parseWebSearch(next);
+  }
+  if (patch.module !== undefined && patch.module !== prev.module) {
+    // Like the dock's module links, another module opens in its own default pane.
+    next.pane = undefined;
+  }
+  return keepJourneyPane(prev, parseWebSearch(next));
 }
 
 /**
- * Pages that own the whole viewport: the resident Atlas map is not mounted behind them.
- * Picking endpoints on a map and the in-station 3D stay on-demand views inside them.
+ * Between Journey views the user stays in the pane they are in, so changing views does not
+ * mount or unmount the map: from a full page the next view is a full page too, from the
+ * column the next view stays in the column. Arriving at the footprint big map opens it full
+ * (D5). Applies only when the navigation left `pane` as it was; a pane chosen on purpose
+ * (the pane switch) is kept.
+ *
+ * Every navigation runs through this (a search middleware on the root route), not only the
+ * Journey tabs: the footprint's own section links (P3.5-W4-S5) build their search without
+ * it. Leaving the footprint for the museum there used to land in the column, so the shell
+ * mounted the map and the column in the same frame as the footprint map left, and WebKit
+ * reported a ResizeObserver loop (P3.5-W4-S1 R1).
  */
-export function isFullPageModule(module: AppSearchParams['module']): boolean {
-  return module === 'route' || module === 'journey' || module === 'profile';
+export function keepJourneyPane(prev: WebSearchParams, next: WebSearchParams): WebSearchParams {
+  if (
+    prev.module !== 'journey' ||
+    next.module !== 'journey' ||
+    next.view === prev.view ||
+    next.pane !== prev.pane
+  ) {
+    return next;
+  }
+  const kept = paneOf(prev);
+  const { pane: _unchanged, ...withoutPane } = next;
+  const target = paneOf(withoutPane);
+  const pane = next.view === 'footprint' || kept === target ? undefined : kept;
+  return pane === next.pane ? next : parseWebSearch({ ...next, pane });
+}
+
+/**
+ * The pane the current URL shows (decision D5): the URL's own `pane` when it has one,
+ * otherwise full for the Journey footprint big map and half for everything else (Atlas,
+ * Route, the other Journey views, Profile).
+ */
+export function paneOf(search: WebSearchParams): PaneMode {
+  if (search.pane !== undefined) {
+    return search.pane;
+  }
+  return search.module === 'journey' && search.view === 'footprint' ? 'full' : 'half';
+}
+
+/**
+ * Whether the module takes the viewport as a page with the resident map unmounted. That is
+ * the full pane of Route, Journey and Profile. Atlas full is different (Morii's ruling,
+ * option A): the map itself fills the screen and the label column folds away.
+ * Picking endpoints on a map and the in-station 3D stay on-demand views inside a page.
+ */
+export function isFullPage(search: WebSearchParams): boolean {
+  return paneOf(search) === 'full' && search.module !== 'atlas';
 }
