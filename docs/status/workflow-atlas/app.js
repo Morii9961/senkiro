@@ -23,7 +23,7 @@ const blockDefs = [
   { id: 'Lab', title: '先行原型', note: '東京 / 梅田 / 新宿', width: 142 },
   ...data.phases.map((phase, i) => ({
     ...phase, title: phase.label ?? ('PHASE ' + phase.id.slice(1).padStart(2, '0')), note: phase.title,
-    width: [269, 281, 385, 300, 430, 1080, 1600][i] ?? 320,
+    width: [269, 281, 385, 300, 430, 1080, 2320][i] ?? 320,
   })),
   { id: 'future', title: 'PHASE 04–06', note: '远景预留 · 蓝图', width: 145 },
 ];
@@ -190,7 +190,7 @@ function blockTrains(block) {
     // Group by dispatch wave. Within each wave the switches follow integration order.
     const offsets = block.id === 'P3.5-R2'
       ? { W3: 28, W4: 215, W5: 530, W6: 740 }
-      : { 'V1-W0': 28, 'V1-W1': 190, 'V1-W2': 390, 'V1-W34': 595, 'V2-W0': 785, 'V2-W1': 965, 'V2-W2': 1215, 'V2-W34': 1405 };
+      : { 'V1-W0': 28, 'V1-W1': 190, 'V1-W2': 390, 'V1-W34': 595, 'V2-W0': 785, 'V2-W1': 965, 'V2-W2': 1215, 'V2-W34': 1405, 'V3-W0': 1615, 'V3-W1': 1835, 'V3-W23': 2095 };
     return units.map((unit) => {
       const start = block.x + (offsets[unit.wave] ?? 16);
       const arrivals = units.filter((u) => u.wave === unit.wave).flatMap((u) => u.merges)

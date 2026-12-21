@@ -162,6 +162,8 @@ export const roundTwoEnd = 'f21f272';
 export const roundThreeFork = 'b5a55e1';
 export const roundThreeBoard = 'docs/dispatch/phase-3.5/3d-v2/board.json';
 export const roundThreeDir = 'docs/dispatch/phase-3.5/3d-v2/';
+export const roundThreeV3Board = 'docs/dispatch/phase-3.5/3d-v3/board.json';
+export const roundThreeV3Dir = 'docs/dispatch/phase-3.5/3d-v3/';
 export const roundThreeV1Dir = 'docs/dispatch/phase-3.5/3d/';
 
 export const roundThreeV1Units = [
@@ -194,6 +196,8 @@ export const roundThreeV2Merges = {
   'P3.5-3D-V2-W3-S3': [['103cc6a', 'WebGL2 双英雄景箱 PBR 写实材质升级、109 裁切对齐与 16 MiB 放宽']],
   'P3.5-3D-V2-W4': [['7705b00', '4 项 P0 视觉清零、2 段 60fps 录屏与 20 包 1,605 单测 / 47 E2E 终验封板']],
 };
+
+export const roundThreeV3Merges = {};
 
 export const roundTwoMerges = {
   'W3-S1': [['fd3eba9', '官方线路记号、站号与素材来源清单']],

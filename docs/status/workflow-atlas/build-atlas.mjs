@@ -5,6 +5,7 @@ import {
   phaseFiles, labScores, statusFile, protocolFile, planFile, coordHandoff, labs, phases,
   validationPoints, matrixSlices, readOnly, sectionRefs, roundTwoMerges, roundTwoChecks,
   roundTwoEnd, roundThreeFork, roundThreeBoard, roundThreeDir, roundThreeV1Dir, roundThreeV1Units, roundThreeV2Merges,
+  roundThreeV3Board, roundThreeV3Dir, roundThreeV3Merges,
 } from './atlas-sources.mjs';
 
 const directory = import.meta.dirname;
@@ -28,7 +29,7 @@ function sha(ref) {
   return revisions.get(ref);
 }
 const snapshot = sha(git('log', '-1', '--topo-order', '--format=%H', 'HEAD', '--',
-  'docs/dispatch/phase-2/ops-workflow-atlas-brief.md', ...Object.values(phaseFiles), statusFile, roundThreeBoard));
+  'docs/dispatch/phase-2/ops-workflow-atlas-brief.md', ...Object.values(phaseFiles), statusFile, roundThreeBoard, roundThreeV3Board));
 const docs = new Map();
 function document(path) {
   if (!docs.has(path)) docs.set(path, git('show', snapshot + ':' + path).replaceAll('\r\n', '\n'));
@@ -336,12 +337,19 @@ function roundTwoUnits() {
 }
 
 const r3Board = JSON.parse(document(roundThreeBoard));
+const r3V3Board = JSON.parse(document(roundThreeV3Board));
 const r3ForkHash = sha(roundThreeFork);
 function roundThreeUnits() {
   const range = r3ForkHash + '..' + snapshot;
-  const coord = phaseUnit('3.5', ['R3-Coord', '第三轮 · 3D v1/v2 融合调度与验收', ['Gemini'], 'coord', [], {
+  const coord = phaseUnit('3.5', ['R3-Coord', '第三轮 · 3D v1/v2/v3 调度与验收', ['Gemini'], 'coord', [], {
     state: 'coord-running', branch: 'integration/phase-3.5-3d', worktree: 'E:/SENKIRO/worktrees/integration-phase-3.5-3d',
-    extras: [[roundThreeDir + 'README.md', '3D v2 总计划'], [roundThreeDir + 'BOARD.md', '3D v2 看板'], [roundThreeV1Dir + 'README.md', '3D v1 归档']],
+    extras: [
+      [roundThreeV3Dir + 'README.md', '3D V3 多城重建总纲'],
+      [roundThreeV3Dir + 'BOARD.md', '3D V3 看板'],
+      [roundThreeDir + 'README.md', '3D v2 总计划'],
+      [roundThreeDir + 'BOARD.md', '3D v2 看板'],
+      [roundThreeV1Dir + 'README.md', '3D v1 归档'],
+    ],
   }]);
   coord.phase = 'P3.5-R3';
   coord.base = r3ForkHash;
@@ -397,10 +405,45 @@ function roundThreeUnits() {
     return unit;
   });
 
-  const refs = [...v1Rows, ...v2Rows].flatMap((unit) => unit.merges.map((merge) => merge.hash)).sort();
+  const v3Lanes = new Map();
+  const v3Rows = r3V3Board.units.map((row) => {
+    const role = row.id.replace('P3.5-', '');
+    const entries = roundThreeV3Merges[row.id] ?? [];
+    const done = row.status === 'merged';
+    requireFact(done === Boolean(entries.length), 'Missing or premature R3 V3 merge ' + row.id);
+    const wave = row.wave === 'V3-W2' || row.wave === 'V3-W3' ? 'V3-W23' : row.wave;
+    const laneIdx = (v3Lanes.get(wave) ?? 0) + 1;
+    v3Lanes.set(wave, laneIdx);
+    const lane = 'parallel-' + laneIdx;
+    const stateMap = { merged: 'merged', released: 'ready', ready_to_dispatch: 'ready', planned: 'waiting', waiting_r2_freeze: 'waiting' };
+    const state = stateMap[row.status] ?? 'waiting';
+    const crewNames = row.executor.split(' + ').map((name) => name.split(' ')[0]);
+    const crew = done ? crewNames : [];
+    const nextCrew = !done ? crewNames[0] : null;
+    const extras = [];
+    if (row.brief) extras.push([row.brief, '派单书']);
+    if (done && row.report) extras.push([row.report, '交接报告']);
+    extras.push([roundThreeV3Dir + 'README.md', '3D V3 总纲'], [roundThreeV3Dir + 'BOARD.md', '3D V3 看板']);
+    const unit = phaseUnit('3.5', [role, row.title, crew, lane, entries, {
+      state, nextCrew, extras, branch: row.branch, worktree: row.worktree,
+    }]);
+    if (done && row.head) requireFact(unit.merges.at(-1).parents[1].startsWith(row.head.slice(0, 7)), 'Stale R3 V3 head ' + row.id);
+    unit.phase = 'P3.5-R3';
+    unit.wave = wave;
+    unit.r3Dispatch = { role: role.replace(/^3D-/, ''), executor: row.executor, status: row.status };
+    if (done && row.report) unit.milestones = milestoneEvidence(null, row.report, unit.commits);
+    if (!done && row.brief) {
+      const briefDoc = document(row.brief);
+      unit.milestones = [...briefDoc.matchAll(/^- \*\*(M\d) · ([^*]+)\*\*/gm)].map(([, id, label]) =>
+        ({ id, label, path: row.brief, hashes: [], recorded: false }));
+    }
+    return unit;
+  });
+
+  const refs = [...v1Rows, ...v2Rows, ...v3Rows].flatMap((unit) => unit.merges.map((merge) => merge.hash)).sort();
   const actual = git('log', '--first-parent', '--merges', '--format=%H', range).split('\n').filter(Boolean).sort();
   requireFact(refs.join() === actual.join(), 'R3 first-parent merges do not match the dispatches');
-  return [coord, ...v1Rows, ...v2Rows];
+  return [coord, ...v1Rows, ...v2Rows, ...v3Rows];
 }
 
 const r3Units = roundThreeUnits();
@@ -542,7 +585,7 @@ const data = {
     gate: gate ? sha(gate) : null,
   })),
     { id: 'P3.5-R2', label: 'PHASE 3.5-R2', title: '第二轮 · Wave 6 封板', gate: sha('41e7588') },
-    { id: 'P3.5-R3', label: 'PHASE 3.5-R3', title: '第三轮 · 3D v1/v2 融合线', gate: null }],
+    { id: 'P3.5-R3', label: 'PHASE 3.5-R3', title: '第三轮 · 3D v1/v2/v3 重建线', gate: null }],
   environment: r2.sessions.find((row) => row.id === 'Blender 安装').last_handback,
   units, packages, timeline, matrix, forward, rules, kpis,
 };

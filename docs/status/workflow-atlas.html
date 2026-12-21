@@ -601,8 +601,8 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
   </dialog>
   <script id="atlas-data" type="application/json">{
   "snapshot": {
-    "hash": "a94fa72fe09e77aa6e3bc53d6cee92c87edb8050",
-    "date": "2026-12-21T16:03:34+08:00",
+    "hash": "5596942ed7b063598eff10425a1f9b2a8edd370a",
+    "date": "2026-12-21T17:38:52+08:00",
     "at": "2026-12-17T21:29:56+08:00",
     "summary": "Phase 3.5 第二轮 15 单已合入集成线，E1、E3、E4、E7、E10 已修复。余 7 个 E 项，另列 WebKit 图库风险与发布前验收。main 仍为 a489c20。",
     "path": "docs/status/project-status.json"
@@ -647,7 +647,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
     {
       "id": "P3.5-R3",
       "label": "PHASE 3.5-R3",
-      "title": "第三轮 · 3D v1/v2 融合线",
+      "title": "第三轮 · 3D v1/v2/v3 重建线",
       "gate": null
     }
   ],
@@ -18076,7 +18076,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "lane": "coord",
       "wave": "主控",
       "state": "coord-running",
-      "title": "第三轮 · 3D v1/v2 融合调度与验收",
+      "title": "第三轮 · 3D v1/v2/v3 调度与验收",
       "branch": "integration/phase-3.5-3d",
       "base": "b5a55e14a20a8d8be03f1e47ff27beec3ff61ea0",
       "declaredBase": null,
@@ -18816,14 +18816,42 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
             "insertions": 7,
             "deletions": 5
           }
+        },
+        {
+          "hash": "87be5d8f34feddcb1b25e5724e02290bdf0a4189",
+          "parents": [
+            "a94fa72fe09e77aa6e3bc53d6cee92c87edb8050"
+          ],
+          "date": "2026-12-21T16:04:45+08:00",
+          "author": "Morii9961",
+          "subject": "docs(status): refresh workflow-atlas for P3.5-3D-V2 12/12 completion (97 units)",
+          "shortstat": {
+            "files": 3,
+            "insertions": 3171,
+            "deletions": 410
+          }
+        },
+        {
+          "hash": "5596942ed7b063598eff10425a1f9b2a8edd370a",
+          "parents": [
+            "87be5d8f34feddcb1b25e5724e02290bdf0a4189"
+          ],
+          "date": "2026-12-21T17:38:52+08:00",
+          "author": "Morii9961",
+          "subject": "docs(dispatch): launch P3.5-3D-V3 multi-city rebuild master plan & Wave 0/W1-S4 briefs",
+          "shortstat": {
+            "files": 5,
+            "insertions": 256,
+            "deletions": 0
+          }
         }
       ],
       "signals": [],
       "milestones": [],
       "shortstat": {
-        "files": 307,
-        "insertions": 25950,
-        "deletions": 4991
+        "files": 315,
+        "insertions": 29377,
+        "deletions": 5401
       },
       "touched": [],
       "packages": [],
@@ -18835,6 +18863,14 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "decisions": [],
       "evidence": [],
       "links": [
+        {
+          "path": "docs/dispatch/phase-3.5/3d-v3/README.md",
+          "label": "3D V3 多城重建总纲"
+        },
+        {
+          "path": "docs/dispatch/phase-3.5/3d-v3/BOARD.md",
+          "label": "3D V3 看板"
+        },
         {
           "path": "docs/dispatch/phase-3.5/3d-v2/README.md",
           "label": "3D v2 总计划"
@@ -25746,6 +25782,429 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
         "role": "V2-W4",
         "executor": "Claude Opus 5.5",
         "status": "merged"
+      }
+    },
+    {
+      "id": "P3.5-3D-V3-W0",
+      "phase": "P3.5-R3",
+      "lane": "parallel-1",
+      "wave": "V3-W0",
+      "state": "ready",
+      "title": "多城市 19 带空间与 CityPack 契约 + 真拍 Poly Haven PBR/HDRI 落盘硬门禁与旧壳解耦",
+      "branch": "feat/p35-3dv3-foundation",
+      "base": null,
+      "declaredBase": null,
+      "worktree": "E:/Workteree/SENKIRO/p35-3dv3-foundation",
+      "crew": [],
+      "nextCrew": "Claude",
+      "relay": null,
+      "starts": null,
+      "merges": [],
+      "commits": [],
+      "signals": [],
+      "milestones": [
+        {
+          "id": "M1",
+          "label": "`@senkiro/city-3d-core`（日本 19 带双精度坐标 + `CityPackConfig` + `SENK3D v1` 瓦片二进制编解码 + 东京/大阪/札幌配置与全套单测）",
+          "path": "docs/dispatch/phase-3.5/3d-v3/v3-w0-foundation.md",
+          "hashes": [],
+          "recorded": false
+        },
+        {
+          "id": "M2",
+          "label": "`@senkiro/world-3d-assets`（真拍 Poly Haven CC0 10 套 PBR 30 张真图 + 3 张真 `.hdr` 真实落盘 + SHA-256 清单 + 零噪点硬校验器与单测）",
+          "path": "docs/dispatch/phase-3.5/3d-v3/v3-w0-foundation.md",
+          "hashes": [],
+          "recorded": false
+        },
+        {
+          "id": "M3",
+          "label": "全仓校验、构建与交接",
+          "path": "docs/dispatch/phase-3.5/3d-v3/v3-w0-foundation.md",
+          "hashes": [],
+          "recorded": false
+        }
+      ],
+      "shortstat": {
+        "files": 0,
+        "insertions": 0,
+        "deletions": 0
+      },
+      "touched": [],
+      "packages": [],
+      "owned": [
+        "docs/**"
+      ],
+      "phase0Details": [],
+      "readOnly": [],
+      "decisions": [],
+      "evidence": [],
+      "links": [
+        {
+          "path": "docs/dispatch/phase-3.5/3d-v3/v3-w0-foundation.md",
+          "label": "派单书"
+        },
+        {
+          "path": "docs/dispatch/phase-3.5/3d-v3/README.md",
+          "label": "3D V3 总纲"
+        },
+        {
+          "path": "docs/dispatch/phase-3.5/3d-v3/BOARD.md",
+          "label": "3D V3 看板"
+        },
+        {
+          "path": "docs/dispatch/phase-3.5/README.md",
+          "label": "阶段调度归档"
+        }
+      ],
+      "r3Dispatch": {
+        "role": "V3-W0",
+        "executor": "Claude Opus 5.5",
+        "status": "released"
+      }
+    },
+    {
+      "id": "P3.5-3D-V3-W1-S1",
+      "phase": "P3.5-R3",
+      "lane": "parallel-1",
+      "wave": "V3-W1",
+      "state": "waiting",
+      "title": "多城市离线 3D 城市编译器（PLATEAU CityGML + OSM + GSI 5m DEM + 航拍图集 → 256m 瓦片 + Worker 流式）与东京西首包",
+      "branch": "feat/p35-3dv3-city-compiler",
+      "base": null,
+      "declaredBase": null,
+      "worktree": "E:/Workteree/SENKIRO/p35-3dv3-city-compiler",
+      "crew": [],
+      "nextCrew": "Claude",
+      "relay": null,
+      "starts": null,
+      "merges": [],
+      "commits": [],
+      "signals": [],
+      "milestones": [],
+      "shortstat": {
+        "files": 0,
+        "insertions": 0,
+        "deletions": 0
+      },
+      "touched": [],
+      "packages": [],
+      "owned": [
+        "docs/**"
+      ],
+      "phase0Details": [],
+      "readOnly": [],
+      "decisions": [],
+      "evidence": [],
+      "links": [
+        {
+          "path": "docs/dispatch/phase-3.5/3d-v3/README.md",
+          "label": "3D V3 总纲"
+        },
+        {
+          "path": "docs/dispatch/phase-3.5/3d-v3/BOARD.md",
+          "label": "3D V3 看板"
+        },
+        {
+          "path": "docs/dispatch/phase-3.5/README.md",
+          "label": "阶段调度归档"
+        }
+      ],
+      "r3Dispatch": {
+        "role": "V3-W1-S1",
+        "executor": "Claude Opus 5.5",
+        "status": "planned"
+      }
+    },
+    {
+      "id": "P3.5-3D-V3-W1-S2",
+      "phase": "P3.5-R3",
+      "lane": "parallel-2",
+      "wave": "V3-W1",
+      "state": "waiting",
+      "title": "真光影与写实材质引擎（10 套真 PBR DataArray + 室内视差/窗帘 + SSR + 双层街灯 + 物理大气 + N8AO + 6 方向 3D GI 探针与 CubeCamera 反射）",
+      "branch": "feat/p35-3dv3-renderer",
+      "base": null,
+      "declaredBase": null,
+      "worktree": "E:/Workteree/SENKIRO/p35-3dv3-renderer",
+      "crew": [],
+      "nextCrew": "Gemini",
+      "relay": null,
+      "starts": null,
+      "merges": [],
+      "commits": [],
+      "signals": [],
+      "milestones": [],
+      "shortstat": {
+        "files": 0,
+        "insertions": 0,
+        "deletions": 0
+      },
+      "touched": [],
+      "packages": [],
+      "owned": [
+        "docs/**"
+      ],
+      "phase0Details": [],
+      "readOnly": [],
+      "decisions": [],
+      "evidence": [],
+      "links": [
+        {
+          "path": "docs/dispatch/phase-3.5/3d-v3/README.md",
+          "label": "3D V3 总纲"
+        },
+        {
+          "path": "docs/dispatch/phase-3.5/3d-v3/BOARD.md",
+          "label": "3D V3 看板"
+        },
+        {
+          "path": "docs/dispatch/phase-3.5/README.md",
+          "label": "阶段调度归档"
+        }
+      ],
+      "r3Dispatch": {
+        "role": "V3-W1-S2",
+        "executor": "Gemini 4 Neon",
+        "status": "planned"
+      }
+    },
+    {
+      "id": "P3.5-3D-V3-W1-S3",
+      "phase": "P3.5-R3",
+      "lane": "parallel-3",
+      "wave": "V3-W1",
+      "state": "waiting",
+      "title": "丝滑 6 视角自由相机与铁道物理（Float64 高斯平滑 + 离心倾角 + 悬架微震 + 防穿模跟车/可转头乘车落座 + 扫掠轨床接触网 + rail-v4 遮蔽）",
+      "branch": "feat/p35-3dv3-motion",
+      "base": null,
+      "declaredBase": null,
+      "worktree": "E:/Workteree/SENKIRO/p35-3dv3-motion",
+      "crew": [],
+      "nextCrew": "Claude",
+      "relay": null,
+      "starts": null,
+      "merges": [],
+      "commits": [],
+      "signals": [],
+      "milestones": [],
+      "shortstat": {
+        "files": 0,
+        "insertions": 0,
+        "deletions": 0
+      },
+      "touched": [],
+      "packages": [],
+      "owned": [
+        "docs/**"
+      ],
+      "phase0Details": [],
+      "readOnly": [],
+      "decisions": [],
+      "evidence": [],
+      "links": [
+        {
+          "path": "docs/dispatch/phase-3.5/3d-v3/README.md",
+          "label": "3D V3 总纲"
+        },
+        {
+          "path": "docs/dispatch/phase-3.5/3d-v3/BOARD.md",
+          "label": "3D V3 看板"
+        },
+        {
+          "path": "docs/dispatch/phase-3.5/README.md",
+          "label": "阶段调度归档"
+        }
+      ],
+      "r3Dispatch": {
+        "role": "V3-W1-S3",
+        "executor": "Claude Opus 5.5",
+        "status": "planned"
+      }
+    },
+    {
+      "id": "P3.5-3D-V3-W1-S4",
+      "phase": "P3.5-R3",
+      "lane": "parallel-4",
+      "wave": "V3-W1",
+      "state": "ready",
+      "title": "Blender 5.3.1 一体化高精 E235-000 整车（外观/客室/双 MFD 驾驶室/动画门）与多城通用模块化高精站台套件",
+      "branch": "feat/p35-3dv3-fleet-station",
+      "base": null,
+      "declaredBase": null,
+      "worktree": "E:/Workteree/SENKIRO/p35-3dv3-fleet-station",
+      "crew": [],
+      "nextCrew": "Codex",
+      "relay": null,
+      "starts": null,
+      "merges": [],
+      "commits": [],
+      "signals": [],
+      "milestones": [
+        {
+          "id": "M1",
+          "label": "E235-000 一体化整车 3 件 GLB（外观 + 透光玻璃 + 可逛客室 + 双 MFD 驾驶室 + 独立动画车门）",
+          "path": "docs/dispatch/phase-3.5/3d-v3/v3-w1-s4-fleet-station.md",
+          "hashes": [],
+          "recorded": false
+        },
+        {
+          "id": "M2",
+          "label": "多城通用高精日本站台与高架 3 件 GLB + 强类型清单与单测",
+          "path": "docs/dispatch/phase-3.5/3d-v3/v3-w1-s4-fleet-station.md",
+          "hashes": [],
+          "recorded": false
+        },
+        {
+          "id": "M3",
+          "label": "高采样 10 图独立回读审片、Khronos 校验与全仓验证",
+          "path": "docs/dispatch/phase-3.5/3d-v3/v3-w1-s4-fleet-station.md",
+          "hashes": [],
+          "recorded": false
+        }
+      ],
+      "shortstat": {
+        "files": 0,
+        "insertions": 0,
+        "deletions": 0
+      },
+      "touched": [],
+      "packages": [],
+      "owned": [
+        "docs/**"
+      ],
+      "phase0Details": [],
+      "readOnly": [],
+      "decisions": [],
+      "evidence": [],
+      "links": [
+        {
+          "path": "docs/dispatch/phase-3.5/3d-v3/v3-w1-s4-fleet-station.md",
+          "label": "派单书"
+        },
+        {
+          "path": "docs/dispatch/phase-3.5/3d-v3/README.md",
+          "label": "3D V3 总纲"
+        },
+        {
+          "path": "docs/dispatch/phase-3.5/3d-v3/BOARD.md",
+          "label": "3D V3 看板"
+        },
+        {
+          "path": "docs/dispatch/phase-3.5/README.md",
+          "label": "阶段调度归档"
+        }
+      ],
+      "r3Dispatch": {
+        "role": "V3-W1-S4",
+        "executor": "Codex GPT-6.3 Astra",
+        "status": "released"
+      }
+    },
+    {
+      "id": "P3.5-3D-V3-W2-S1",
+      "phase": "P3.5-R3",
+      "lane": "parallel-1",
+      "wave": "V3-W23",
+      "state": "waiting",
+      "title": "垂直实景切片总装（新宿↔原宿↔涩谷 1:1 真东京 + 6 视角 + 24h 天光 + 足迹光带 + 站内联动）与本机 Chrome DevTools 硬件亲审",
+      "branch": "feat/p35-3dv3-vertical-slice",
+      "base": null,
+      "declaredBase": null,
+      "worktree": "E:/Workteree/SENKIRO/p35-3dv3-vertical-slice",
+      "crew": [],
+      "nextCrew": "Claude",
+      "relay": null,
+      "starts": null,
+      "merges": [],
+      "commits": [],
+      "signals": [],
+      "milestones": [],
+      "shortstat": {
+        "files": 0,
+        "insertions": 0,
+        "deletions": 0
+      },
+      "touched": [],
+      "packages": [],
+      "owned": [
+        "docs/**"
+      ],
+      "phase0Details": [],
+      "readOnly": [],
+      "decisions": [],
+      "evidence": [],
+      "links": [
+        {
+          "path": "docs/dispatch/phase-3.5/3d-v3/README.md",
+          "label": "3D V3 总纲"
+        },
+        {
+          "path": "docs/dispatch/phase-3.5/3d-v3/BOARD.md",
+          "label": "3D V3 看板"
+        },
+        {
+          "path": "docs/dispatch/phase-3.5/README.md",
+          "label": "阶段调度归档"
+        }
+      ],
+      "r3Dispatch": {
+        "role": "V3-W2-S1",
+        "executor": "Claude Opus 5.5 + Gemini 4 Neon",
+        "status": "planned"
+      }
+    },
+    {
+      "id": "P3.5-3D-V3-W3",
+      "phase": "P3.5-R3",
+      "lane": "parallel-2",
+      "wave": "V3-W23",
+      "state": "waiting",
+      "title": "扩编全东京都心 7 区 + 大阪/札幌多城配置干跑验证 + 60fps 审片录屏与全仓 Exit Gate 终签",
+      "branch": "feat/p35-3dv3-exit",
+      "base": null,
+      "declaredBase": null,
+      "worktree": "E:/Workteree/SENKIRO/p35-3dv3-exit",
+      "crew": [],
+      "nextCrew": "Claude",
+      "relay": null,
+      "starts": null,
+      "merges": [],
+      "commits": [],
+      "signals": [],
+      "milestones": [],
+      "shortstat": {
+        "files": 0,
+        "insertions": 0,
+        "deletions": 0
+      },
+      "touched": [],
+      "packages": [],
+      "owned": [
+        "docs/**"
+      ],
+      "phase0Details": [],
+      "readOnly": [],
+      "decisions": [],
+      "evidence": [],
+      "links": [
+        {
+          "path": "docs/dispatch/phase-3.5/3d-v3/README.md",
+          "label": "3D V3 总纲"
+        },
+        {
+          "path": "docs/dispatch/phase-3.5/3d-v3/BOARD.md",
+          "label": "3D V3 看板"
+        },
+        {
+          "path": "docs/dispatch/phase-3.5/README.md",
+          "label": "阶段调度归档"
+        }
+      ],
+      "r3Dispatch": {
+        "role": "V3-W3",
+        "executor": "Claude Opus 5.5 + Gemini 4 Neon",
+        "status": "planned"
       }
     }
   ],
@@ -35002,6 +35461,66 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
         "rail-3d-scene"
       ],
       "validation": null
+    },
+    {
+      "hash": "87be5d8f34feddcb1b25e5724e02290bdf0a4189",
+      "label": "docs(status): refresh workflow-atlas for P3.5-3D-V2 12/12 completion (97 units)",
+      "phase": "P3.5-R3",
+      "unitId": "P3.5-R3-Coord",
+      "date": "2026-12-21T16:04:45+08:00",
+      "workspaces": [
+        "web",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit",
+        "rail-3d-core",
+        "rail-3d-assets",
+        "data-tokyo-3d",
+        "rail-3d-pipeline",
+        "rail-3d-scene"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "5596942ed7b063598eff10425a1f9b2a8edd370a",
+      "label": "docs(dispatch): launch P3.5-3D-V3 multi-city rebuild master plan & Wave 0/W1-S4 briefs",
+      "phase": "P3.5-R3",
+      "unitId": "P3.5-R3-Coord",
+      "date": "2026-12-21T17:38:52+08:00",
+      "workspaces": [
+        "web",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit",
+        "rail-3d-core",
+        "rail-3d-assets",
+        "data-tokyo-3d",
+        "rail-3d-pipeline",
+        "rail-3d-scene"
+      ],
+      "validation": null
     }
   ],
   "matrix": [
@@ -35187,7 +35706,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
     }
   ],
   "kpis": {
-    "commits": 862,
+    "commits": 864,
     "merges": 112,
     "relays": 19,
     "parallelMean": 3,
@@ -35220,7 +35739,7 @@ const blockDefs = [
   { id: 'Lab', title: '先行原型', note: '東京 / 梅田 / 新宿', width: 142 },
   ...data.phases.map((phase, i) => ({
     ...phase, title: phase.label ?? ('PHASE ' + phase.id.slice(1).padStart(2, '0')), note: phase.title,
-    width: [269, 281, 385, 300, 430, 1080, 1600][i] ?? 320,
+    width: [269, 281, 385, 300, 430, 1080, 2320][i] ?? 320,
   })),
   { id: 'future', title: 'PHASE 04–06', note: '远景预留 · 蓝图', width: 145 },
 ];
@@ -35387,7 +35906,7 @@ function blockTrains(block) {
     // Group by dispatch wave. Within each wave the switches follow integration order.
     const offsets = block.id === 'P3.5-R2'
       ? { W3: 28, W4: 215, W5: 530, W6: 740 }
-      : { 'V1-W0': 28, 'V1-W1': 190, 'V1-W2': 390, 'V1-W34': 595, 'V2-W0': 785, 'V2-W1': 965, 'V2-W2': 1215, 'V2-W34': 1405 };
+      : { 'V1-W0': 28, 'V1-W1': 190, 'V1-W2': 390, 'V1-W34': 595, 'V2-W0': 785, 'V2-W1': 965, 'V2-W2': 1215, 'V2-W34': 1405, 'V3-W0': 1615, 'V3-W1': 1835, 'V3-W23': 2095 };
     return units.map((unit) => {
       const start = block.x + (offsets[unit.wave] ?? 16);
       const arrivals = units.filter((u) => u.wave === unit.wave).flatMap((u) => u.merges)
