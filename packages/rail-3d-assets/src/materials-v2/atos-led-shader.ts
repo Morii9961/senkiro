@@ -289,6 +289,14 @@ void main() {
   vec3 sampled = texture2D(uDisplayMap, sampleUv).rgb;
   vec3 ledColor = uColorMode < 0.5 ? quantizeThreeColorLed(sampled) : sampled;
 
+  // Physical LED diodes are binary: a dot is either driven at full drive current or dark.
+  // Thresholding the canvas glyph coverage keeps glyph edges crisp instead of smearing
+  // anti-aliased half-lit dots into a doubled/ghosted outline (FPD LCD keeps its AA).
+  if (uDiodeShape < 1.5) {
+    float coverage = max(ledColor.r, max(ledColor.g, ledColor.b));
+    ledColor = coverage >= 0.42 ? ledColor / max(coverage, 0.001) : vec3(0.0);
+  }
+
   // Apply realistic spectral luminance differential: red LEDs naturally slightly dimmer than green/amber
   float redDominance = clamp((ledColor.r - max(ledColor.g, ledColor.b)) * 1.4, 0.0, 1.0);
   float spectralScale = mix(1.0, uRedLuminanceScale, redDominance);
@@ -428,6 +436,11 @@ export interface CreateAtosLedMaterialOptions {
   readonly hdrEmissiveGainOverride?: number;
   readonly bezelColorHex?: number;
   readonly offLedColorHex?: number;
+  /**
+   * `true` when the mesh UVs span only the lit aperture (the GLB cabinet/bezel geometry supplies
+   * the frame), so the full 0..1 UV range maps onto the LED matrix instead of a second bezel inset.
+   */
+  readonly apertureOnlyUv?: boolean;
 }
 
 export interface AtosLedMaterialUniforms {
@@ -456,7 +469,9 @@ export function createAtosLedMaterial(
   options: CreateAtosLedMaterialOptions = {},
 ): THREE.ShaderMaterial {
   const spec = ATOS_HARDWARE_SPECS[specId];
-  const rect = computeAtosActiveViewportRect(spec);
+  const rect = options.apertureOnlyUv
+    ? { uMin: 0, vMin: 0, uMax: 1, vMax: 1 }
+    : computeAtosActiveViewportRect(spec);
 
   displayTexture.magFilter = THREE.NearestFilter;
   displayTexture.minFilter = THREE.NearestFilter;
@@ -544,6 +559,12 @@ export interface AtosDisplayControllerOptions {
   /** Approach banner flash frequency in Hz. Default: 1.25 Hz. */
   readonly approachFlashHz?: number;
   readonly materialOptions?: CreateAtosLedMaterialOptions;
+  /**
+   * UV origin convention of the display mesh. Three.js primitives (`PlaneGeometry`) use
+   * `'bottom_left'` (default, canvas uploaded with `flipY = true`); glTF/GLB meshes use
+   * `'top_left'` and need `flipY = false`, otherwise every glyph renders upside down.
+   */
+  readonly uvOrigin?: 'bottom_left' | 'top_left';
 }
 
 /**
@@ -604,7 +625,7 @@ interface Minimal2dCtx {
   textAlign: 'left' | 'right' | 'center';
   textBaseline: 'top' | 'middle' | 'bottom' | 'alphabetic';
   fillRect(x: number, y: number, w: number, h: number): void;
-  fillText(text: string, x: number, y: number): void;
+  fillText(text: string, x: number, y: number, maxWidth?: number): void;
 }
 
 interface MinimalCanvas {
@@ -680,6 +701,7 @@ export class AtosDisplayController {
       tex.magFilter = THREE.NearestFilter;
       tex.minFilter = THREE.NearestFilter;
       tex.generateMipmaps = false;
+      tex.flipY = options.uvOrigin !== 'top_left';
       this.texture = tex;
     } else {
       this.browserCanvas = null;
@@ -907,23 +929,40 @@ export class AtosDisplayController {
       if (i === 0 && (approaching || this.state.trainPhase === 'dwelling')) {
         if (!approaching || this.flashPhaseOn) {
           ctx.fillStyle = approaching ? '#FFAA14' : '#35F26B';
-          ctx.font = `bold ${Math.max(10, Math.floor(rowHeight * 0.72))}px "Noto Sans JP", monospace`;
+          ctx.font = `bold ${Math.max(10, Math.floor(rowHeight * 0.86))}px "Noto Sans JP", monospace`;
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
-          ctx.fillText(headline, w * 0.5, yMid);
+          ctx.fillText(headline, Math.round(w * 0.5), yMid, Math.round(w * 0.94));
         }
         continue;
       }
 
-      const row = rows[i] ?? rows[0];
+      const row = rows[i];
       if (!row) {
+        // Fewer departures than board rows: show the track/line caption instead of repeating
+        // the first departure (a duplicated row reads as a ghosted line on the real board).
+        if (rows.length > 0) {
+          ctx.fillStyle = is3Color ? '#FFAA14' : '#C9D2DC';
+          ctx.font = `bold ${Math.max(10, Math.floor(rowHeight * 0.78))}px "Noto Sans JP", monospace`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          const lineName = this.language === 'ja' ? this.state.lineNameJa : this.state.lineNameEn;
+          const caption = lineName.includes(String(this.state.trackNumber))
+            ? lineName
+            : this.language === 'ja'
+              ? `${this.state.trackNumber}番線 ${lineName}`
+              : `Track ${this.state.trackNumber} ${lineName}`;
+          ctx.fillText(caption, Math.round(w * 0.5), yMid, Math.round(w * 0.94));
+        }
         continue;
       }
       const hasDelay = (row.delayMinutes ?? 0) > 0;
       const serviceText = this.language === 'ja' ? row.serviceJa : row.serviceEn;
       const destText = this.language === 'ja' ? row.destinationJa : row.destinationEn;
       const carsText = this.language === 'ja' ? row.carsTextJa : row.carsTextEn;
-      const fontPx = Math.max(10, Math.floor(rowHeight * 0.66));
+      // One glyph per LED row (24-dot boards draw 24-dot-high glyphs), clamped per column so a
+      // long English string is condensed instead of overrunning the next column.
+      const fontPx = Math.max(10, Math.floor(rowHeight * 0.84));
 
       ctx.font = `bold ${fontPx}px "Noto Sans JP", monospace`;
       ctx.textBaseline = 'middle';
@@ -931,15 +970,15 @@ export class AtosDisplayController {
       // Service badge (emerald green in 3-color or line color in full-color)
       ctx.fillStyle = is3Color ? '#28E858' : (row.serviceColorHex ?? this.state.lineColorHex);
       ctx.textAlign = 'left';
-      ctx.fillText(serviceText, Math.round(w * 0.02), yMid);
+      ctx.fillText(serviceText, Math.round(w * 0.02), yMid, Math.round(w * 0.21));
 
       // Departure time (amber in 3-color, bright crisp white in full-color)
       ctx.fillStyle = is3Color ? '#FFAA14' : '#F4F7FA';
-      ctx.fillText(row.departureTimeText, Math.round(w * 0.25), yMid);
+      ctx.fillText(row.departureTimeText, Math.round(w * 0.25), yMid, Math.round(w * 0.17));
 
       // Destination
       ctx.fillStyle = is3Color ? '#FFAA14' : '#F2F5F8';
-      ctx.fillText(destText, Math.round(w * 0.44), yMid);
+      ctx.fillText(destText, Math.round(w * 0.44), yMid, Math.round(w * 0.35));
 
       // Cars / Delay alert (signal red when delayed)
       ctx.textAlign = 'right';
@@ -947,10 +986,10 @@ export class AtosDisplayController {
         ctx.fillStyle = '#FA2418';
         const delayStr =
           this.language === 'ja' ? `遅れ${row.delayMinutes}分` : `Delay ${row.delayMinutes}m`;
-        ctx.fillText(delayStr, Math.round(w * 0.98), yMid);
+        ctx.fillText(delayStr, Math.round(w * 0.98), yMid, Math.round(w * 0.16));
       } else {
         ctx.fillStyle = is3Color ? '#28E858' : '#7EE068';
-        ctx.fillText(carsText, Math.round(w * 0.98), yMid);
+        ctx.fillText(carsText, Math.round(w * 0.98), yMid, Math.round(w * 0.16));
       }
     }
   }

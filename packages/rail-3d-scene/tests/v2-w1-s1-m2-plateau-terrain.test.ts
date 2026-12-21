@@ -263,7 +263,7 @@ describe('P3.5-3D-V2-W1-S1 M2 · Dual-track PLATEAU streaming, hero cutout & GSI
     });
   });
 
-  it('clips Shinjuku & Shibuya 300 m hero boxes cleanly while keeping surrounding skyline intact', () => {
+  it('clips Shinjuku & Shibuya hero lobes cleanly while keeping surrounding skyline intact', () => {
     const layer = new TokyoPlateauCityLayer({
       scopePreset: 'shinjuku_window',
       dracoLoader: null,
@@ -271,11 +271,16 @@ describe('P3.5-3D-V2-W1-S1 M2 · Dual-track PLATEAU streaming, hero cutout & GSI
     });
 
     const shinjukuSpec = getHeroBoxSpec('shinjuku');
-    const shinjukuCenterLocal = zone9ToFloatingLocal(shinjukuSpec.center6677, {
-      heightKind: 'orthometric_tp',
-      heightM: 35,
-      geoidModelApplied: null,
-    });
+    // W4 P1-5: the Shinjuku cutout is now tight lobes; the core lobe hugs the O-Guard block
+    // (180 × 128 m centred at E -12100.538 / N -33997.805) instead of the 300 m envelope.
+    const shinjukuCenterLocal = zone9ToFloatingLocal(
+      { eastM: -12100.538, northM: -33997.805 },
+      {
+        heightKind: 'orthometric_tp',
+        heightM: 35,
+        geoidModelApplied: null,
+      },
+    );
 
     const shibuyaSpec = getHeroBoxSpec('shibuya');
     const shibuyaCenterLocal = zone9ToFloatingLocal(shibuyaSpec.center6677, {
@@ -294,7 +299,7 @@ describe('P3.5-3D-V2-W1-S1 M2 · Dual-track PLATEAU streaming, hero cutout & GSI
     );
     const straddlingShinjuku = makeBuildingGroup(
       'shinjuku_border_bldg',
-      shinjukuCenterLocal.x + 150,
+      shinjukuCenterLocal.x + 90,
       shinjukuCenterLocal.z,
       40,
       60,
@@ -361,7 +366,8 @@ describe('P3.5-3D-V2-W1-S1 M2 · Dual-track PLATEAU streaming, hero cutout & GSI
 
     // Verify smoothstep visibility factor transitions 0 inside -> 1 beyond featherM
     const activeBoxes = layer.heroCutouts.getActiveLocalBoxes();
-    expect(activeBoxes).toHaveLength(2);
+    // Shinjuku core + Platform 14 lobe + Shibuya
+    expect(activeBoxes).toHaveLength(3);
     const shinjukuBox = heroCutoutVolumeToLocalBox(
       layer.heroCutouts.getVolumes().find((v) => v.id === 'shinjuku') ?? {
         id: 'shinjuku',
@@ -369,7 +375,7 @@ describe('P3.5-3D-V2-W1-S1 M2 · Dual-track PLATEAU streaming, hero cutout & GSI
         extent6677: shinjukuSpec.extent6677,
         minHeightTpM: -50,
         maxHeightTpM: 450,
-        featherM: 12,
+        featherM: 7,
         enabled: true,
       },
     );
@@ -379,7 +385,7 @@ describe('P3.5-3D-V2-W1-S1 M2 · Dual-track PLATEAU streaming, hero cutout & GSI
       ]),
     ).toBe(0);
     const midFeather = evaluateHeroCutoutVisibilityFactor(
-      { x: shinjukuBox.maxX + 6, z: shinjukuCenterLocal.z },
+      { x: shinjukuBox.maxX + 3.5, z: shinjukuCenterLocal.z },
       [shinjukuBox],
     );
     expect(midFeather).toBeGreaterThan(0.1);

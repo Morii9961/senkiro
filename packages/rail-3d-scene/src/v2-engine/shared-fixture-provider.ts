@@ -387,9 +387,13 @@ export function bindV2DynamicSlots(
         const unit = atosUnitOf(mesh);
         let controller = atosByUnit.get(unit);
         if (!controller) {
+          // GLB display quads: glTF UVs (origin top-left) spanning only the lit aperture — the
+          // cabinet/bezel meshes already frame it (P3.5-3D-V2-W4 P0-1: no upside-down ghosting).
           controller = new AtosDisplayController({
             specId: inferAtosSpec(mesh),
             initialState: createDemoAtosPlatformState(),
+            uvOrigin: 'top_left',
+            materialOptions: { apertureOnlyUv: true },
           });
           registry.trackTexture(controller.texture);
           registry.trackMaterial(controller.material);

@@ -146,6 +146,9 @@ export interface Rail3dV2QaState {
   readonly footprintNightGlowGain: number;
   readonly networkStatus: TokyoV2NetworkStatus;
   readonly activePlatformBoard: StationLiveBoardSnapshot | null;
+  /** PLATEAU 2025 tiles currently mounted (lets QA/capture wait for streaming to settle). */
+  readonly plateauLoadedTileCount: number;
+  readonly plateauEstimatedBuildingCount: number;
 }
 
 export interface Rail3dV2QaHook {

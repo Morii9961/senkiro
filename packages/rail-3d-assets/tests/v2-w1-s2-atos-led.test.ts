@@ -203,3 +203,89 @@ describe('P3.5-3D-V2-W1-S2 M2 · Multi-spec ATOS LED Dot-Matrix Shader & Bilingu
     controller.dispose();
   });
 });
+
+describe('P3.5-3D-V2-W4 P0-1 · ATOS GLB binding is upright, aperture-filling and ghost-free', () => {
+  interface FillTextCall {
+    readonly text: string;
+    readonly maxWidth: number | undefined;
+  }
+
+  function withFakeCanvas<T>(run: (calls: FillTextCall[]) => T): T {
+    const calls: FillTextCall[] = [];
+    const ctx = {
+      fillStyle: '#000',
+      font: '',
+      textAlign: 'left',
+      textBaseline: 'middle',
+      fillRect() {},
+      fillText(text: string, _x: number, _y: number, maxWidth?: number) {
+        calls.push({ text, maxWidth });
+      },
+    };
+    const previous = Reflect.get(globalThis, 'document');
+    Reflect.set(globalThis, 'document', {
+      createElement: () => ({ width: 0, height: 0, getContext: () => ctx }),
+    });
+    try {
+      return run(calls);
+    } finally {
+      if (previous === undefined) {
+        Reflect.deleteProperty(globalThis, 'document');
+      } else {
+        Reflect.set(globalThis, 'document', previous);
+      }
+    }
+  }
+
+  it('uploads the canvas with flipY=false for glTF (top-left UV origin) meshes', () => {
+    withFakeCanvas(() => {
+      const gltf = new AtosDisplayController({ specId: '24dot-fullcolor', uvOrigin: 'top_left' });
+      const plane = new AtosDisplayController({ specId: '24dot-fullcolor' });
+      expect(gltf.texture).toBeInstanceOf(THREE.CanvasTexture);
+      expect(gltf.texture.flipY).toBe(false);
+      expect(plane.texture.flipY).toBe(true);
+      gltf.dispose();
+      plane.dispose();
+    });
+  });
+
+  it('maps aperture-only UVs onto the whole LED matrix instead of a second bezel inset', () => {
+    const tex = new THREE.DataTexture(new Uint8Array(4), 1, 1);
+    const inset = createAtosLedMaterial('24dot-fullcolor', tex);
+    const aperture = createAtosLedMaterial('24dot-fullcolor', tex, { apertureOnlyUv: true });
+    const insetRect = inset.uniforms.uActiveRect?.value as THREE.Vector4;
+    const apertureRect = aperture.uniforms.uActiveRect?.value as THREE.Vector4;
+    expect(insetRect.x).toBeGreaterThan(0.05);
+    expect(apertureRect.toArray()).toEqual([0, 0, 1, 1]);
+    inset.dispose();
+    aperture.dispose();
+  });
+
+  it('binarizes LED diodes (no half-lit ghost outline) while the FPD LCD keeps anti-aliasing', () => {
+    expect(ATOS_LED_FRAGMENT_SHADER).toContain('if (uDiodeShape < 1.5)');
+    expect(ATOS_LED_FRAGMENT_SHADER).toContain('coverage >= 0.42');
+    expect(
+      validateAtosLedShaderSource(ATOS_LED_VERTEX_SHADER, ATOS_LED_FRAGMENT_SHADER).valid,
+    ).toBe(true);
+  });
+
+  it('clamps every text column and never repeats a departure to fill a spare row', () => {
+    withFakeCanvas((calls) => {
+      const state = createDemoAtosPlatformState();
+      const twoRows = { ...state, departures: state.departures.slice(0, 2) };
+      const controller = new AtosDisplayController({
+        specId: '24dot-fullcolor',
+        initialState: twoRows,
+        uvOrigin: 'top_left',
+      });
+      expect(calls.length).toBeGreaterThan(0);
+      expect(calls.every((call) => typeof call.maxWidth === 'number' && call.maxWidth > 0)).toBe(
+        true,
+      );
+      const times = calls.filter((call) => /^\d{1,2}:\d{2}$/.test(call.text)).map((c) => c.text);
+      expect(new Set(times).size).toBe(times.length);
+      expect(calls.some((call) => call.text.startsWith('14番線'))).toBe(true);
+      controller.dispose();
+    });
+  });
+});

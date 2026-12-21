@@ -62,6 +62,17 @@ export interface TokyoV2SandboxViewportProps {
 
 const SIM_RATES = [1, 10, 60] as const;
 
+/**
+ * Sandbox only shows a platform departure card for the hub in focus (W4 P1-7): flying to Harajuku
+ * must not leave Shinjuku Track 14's board pinned in the corner.
+ */
+export function isBoardForFocusedHub(
+  board: StationLiveBoardSnapshot | null,
+  hub: TokyoHubId | null,
+): boolean {
+  return board !== null && hub !== null && board.stationId === `sk:station:kanto:jr-east-${hub}`;
+}
+
 /** Real-fleet status across E235-0 / E233-0 / N700S: all GLB, none, or a partial swap. */
 export type V2FleetMode = 'glb' | 'proxy' | 'mixed';
 
@@ -294,6 +305,8 @@ export function TokyoV2SandboxViewport({
               footprintNightGlowGain: s.footprintNightGlowGain,
               networkStatus: s.networkStatus,
               activePlatformBoard: s.activePlatformBoard,
+              plateauLoadedTileCount: s.plateauStats.loadedTileCount,
+              plateauEstimatedBuildingCount: s.plateauStats.estimatedBuildingCount,
             };
           },
           setMode(nextMode, nextDiorama) {
@@ -689,7 +702,10 @@ export function TokyoV2SandboxViewport({
                   ? v2Copy.sandboxPlacard.notice
                   : heroAssetState === 'mounted'
                     ? formatTemplate(v2Copy.dioramaPlacard.mountedNotice, {
-                        anchor: targetDiorama === 'shibuya' ? 'SB-01' : 'SJ-08',
+                        place:
+                          targetDiorama === 'shibuya'
+                            ? v2Copy.dioramaPlacard.shibuyaPlace
+                            : v2Copy.dioramaPlacard.shinjukuPlace,
                       })
                     : v2Copy.dioramaPlacard.baseOnlyNotice}
               </p>
@@ -757,7 +773,13 @@ export function TokyoV2SandboxViewport({
                 </section>
               ) : null}
 
-              <StationLiveBoardCard snapshot={liveBoard} lang={lang} compact={view === 'sandbox'} />
+              {view !== 'sandbox' || isBoardForFocusedHub(liveBoard, activeHub) ? (
+                <StationLiveBoardCard
+                  snapshot={liveBoard}
+                  lang={lang}
+                  compact={view === 'sandbox'}
+                />
+              ) : null}
             </div>
           </header>
 
@@ -823,7 +845,9 @@ export function TokyoV2SandboxViewport({
                           aria-pressed={activeShot === shot}
                           onClick={() => handleShotSelect(shot)}
                         >
-                          {v2Copy.shots[shot]}
+                          {shot === 'platform' && targetDiorama === 'shibuya'
+                            ? v2Copy.shots.platformShibuya
+                            : v2Copy.shots[shot]}
                         </button>
                       ))}
                     </div>

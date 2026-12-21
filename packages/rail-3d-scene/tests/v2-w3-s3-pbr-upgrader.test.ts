@@ -428,7 +428,7 @@ describe('P3.5-3D-V2-W3-S3 · PBR runtime upgrade on real Shinjuku & Shibuya GLB
 });
 
 describe('P3.5-3D-V2-W3-S3 · Shibuya 109 west cutout alignment', () => {
-  it('encloses Shibuya 109 (SB-08) and its western apron inside the cutout while preserving 12 m feather', () => {
+  it('encloses Shibuya 109 (SB-08) and its western apron inside the cutout with the W4 7 m feather', () => {
     const shibuyaSpec = getHeroBoxSpec('shibuya');
     expect(shibuyaSpec.extent6677.eastMin).toBeLessThanOrEqual(-12240);
 
@@ -438,7 +438,7 @@ describe('P3.5-3D-V2-W3-S3 · Shibuya 109 west cutout alignment', () => {
     if (!shibuyaVol) {
       return;
     }
-    expect(shibuyaVol.featherM).toBe(12);
+    expect(shibuyaVol.featherM).toBe(7);
 
     const localBox = heroCutoutVolumeToLocalBox(shibuyaVol);
     // SB-08 (Shibuya 109 cylinder): eastM ≈ -12184.4, northM ≈ -37766.12

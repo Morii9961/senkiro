@@ -456,6 +456,225 @@ function evaluateEmissiveCurve(
   return night;
 }
 
+/** Minimum area (m²) of a near-vertical `gasket` triangle treated as a signboard panel. */
+export const HERO_SIGN_PANEL_MIN_TRIANGLE_AREA_M2 = 4;
+/** Material name given to the upgraded signboard panels split out of merged `gasket` meshes. */
+export const HERO_SIGN_PANEL_MATERIAL_NAME = 'facade_glass_panel';
+/** Material name of the dedicated Shibuya 109 rear-wing concrete façade. */
+export const HERO_109_WING_MATERIAL_NAME = 'ivory_109_wing_concrete';
+
+function hasAncestorNamed(obj: THREE.Object3D, pattern: RegExp): boolean {
+  for (let node: THREE.Object3D | null = obj; node; node = node.parent) {
+    if (pattern.test(node.name)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+/**
+ * Splits large near-vertical triangles of a merged `gasket` mesh into a second geometry group.
+ * Returns the cloned geometry (small trims in group 0, panels in group 1) or `null` when the mesh
+ * holds no signboard-sized faces.
+ */
+export function splitLargeVerticalTriangles(
+  geometry: THREE.BufferGeometry,
+  minAreaM2 = HERO_SIGN_PANEL_MIN_TRIANGLE_AREA_M2,
+): THREE.BufferGeometry | null {
+  const position = geometry.getAttribute('position') as THREE.BufferAttribute | undefined;
+  if (!position) {
+    return null;
+  }
+  const source = geometry.index
+    ? Array.from(geometry.index.array as ArrayLike<number>)
+    : Array.from({ length: position.count }, (_, i) => i);
+  const a = new THREE.Vector3();
+  const b = new THREE.Vector3();
+  const c = new THREE.Vector3();
+  const n = new THREE.Vector3();
+  const small: number[] = [];
+  const big: number[] = [];
+  for (let t = 0; t + 2 < source.length; t += 3) {
+    const i0 = source[t] ?? 0;
+    const i1 = source[t + 1] ?? 0;
+    const i2 = source[t + 2] ?? 0;
+    a.fromBufferAttribute(position, i0);
+    b.fromBufferAttribute(position, i1);
+    c.fromBufferAttribute(position, i2);
+    n.subVectors(c, b).cross(a.clone().sub(b));
+    const area = n.length() * 0.5;
+    const vertical = area > 1e-6 && Math.abs(n.y / (area * 2)) < 0.3;
+    (area >= minAreaM2 && vertical ? big : small).push(i0, i1, i2);
+  }
+  if (big.length === 0) {
+    return null;
+  }
+  const clone = geometry.clone();
+  clone.setIndex([...small, ...big]);
+  clone.clearGroups();
+  clone.addGroup(0, small.length, 0);
+  clone.addGroup(small.length, big.length, 1);
+  clone.name = `${geometry.name || 'gasket'}#sign_panels`;
+  return clone;
+}
+
+/** A ground footprint (hero-root local metres) that receives a soft contact-shadow blob. */
+export interface HeroContactFootprint {
+  readonly x: number;
+  readonly z: number;
+  readonly groundY: number;
+  readonly halfX: number;
+  readonly halfZ: number;
+}
+
+/**
+ * Clusters the near-ground vertices of a mesh (hero-root local space) on a coarse XZ grid and
+ * returns one footprint per connected cluster — trunk bases, planter boxes, bench legs, plinths.
+ */
+export function collectGroundContactFootprints(
+  mesh: THREE.Mesh,
+  root: THREE.Object3D,
+  options: { readonly maxHeightAboveGroundM?: number; readonly cellM?: number } = {},
+): HeroContactFootprint[] {
+  const position = mesh.geometry?.getAttribute('position') as THREE.BufferAttribute | undefined;
+  if (!position || position.count === 0) {
+    return [];
+  }
+  const maxAbove = options.maxHeightAboveGroundM ?? 0.6;
+  const cell = options.cellM ?? 1.0;
+  root.updateWorldMatrix(true, true);
+  const toRoot = new THREE.Matrix4().copy(root.matrixWorld).invert().multiply(mesh.matrixWorld);
+  const v = new THREE.Vector3();
+  let minY = Number.POSITIVE_INFINITY;
+  const pts: THREE.Vector3[] = [];
+  for (let i = 0; i < position.count; i += 1) {
+    v.fromBufferAttribute(position, i).applyMatrix4(toRoot);
+    pts.push(v.clone());
+    minY = Math.min(minY, v.y);
+  }
+  const cells = new Map<
+    string,
+    { minX: number; maxX: number; minZ: number; maxZ: number; y: number }
+  >();
+  for (const p of pts) {
+    if (p.y > minY + maxAbove + 0.6) {
+      continue;
+    }
+    const key = `${Math.floor(p.x / cell)},${Math.floor(p.z / cell)}`;
+    const c = cells.get(key);
+    if (c) {
+      c.minX = Math.min(c.minX, p.x);
+      c.maxX = Math.max(c.maxX, p.x);
+      c.minZ = Math.min(c.minZ, p.z);
+      c.maxZ = Math.max(c.maxZ, p.z);
+      c.y = Math.min(c.y, p.y);
+    } else {
+      cells.set(key, { minX: p.x, maxX: p.x, minZ: p.z, maxZ: p.z, y: p.y });
+    }
+  }
+  const seen = new Set<string>();
+  const out: HeroContactFootprint[] = [];
+  for (const key of cells.keys()) {
+    if (seen.has(key)) {
+      continue;
+    }
+    const stack = [key];
+    seen.add(key);
+    let minX = Number.POSITIVE_INFINITY;
+    let maxX = Number.NEGATIVE_INFINITY;
+    let minZ = Number.POSITIVE_INFINITY;
+    let maxZ = Number.NEGATIVE_INFINITY;
+    let groundY = Number.POSITIVE_INFINITY;
+    while (stack.length > 0) {
+      const k = stack.pop() as string;
+      const c = cells.get(k);
+      if (!c) {
+        continue;
+      }
+      minX = Math.min(minX, c.minX);
+      maxX = Math.max(maxX, c.maxX);
+      minZ = Math.min(minZ, c.minZ);
+      maxZ = Math.max(maxZ, c.maxZ);
+      groundY = Math.min(groundY, c.y);
+      const [cx, cz] = k.split(',').map(Number) as [number, number];
+      for (const [dx, dz] of [
+        [1, 0],
+        [-1, 0],
+        [0, 1],
+        [0, -1],
+      ] as const) {
+        const nk = `${cx + dx},${cz + dz}`;
+        if (cells.has(nk) && !seen.has(nk)) {
+          seen.add(nk);
+          stack.push(nk);
+        }
+      }
+    }
+    const halfX = (maxX - minX) / 2;
+    const halfZ = (maxZ - minZ) / 2;
+    // Skip paving-sized slabs: contact blobs are for objects standing on the ground.
+    if (halfX > 9 || halfZ > 9) {
+      continue;
+    }
+    out.push({ x: (minX + maxX) / 2, z: (minZ + maxZ) / 2, groundY, halfX, halfZ });
+  }
+  return out;
+}
+
+function createContactShadowTexture(size: number): THREE.DataTexture {
+  const data = new Uint8Array(size * size * 4);
+  for (let y = 0; y < size; y += 1) {
+    for (let x = 0; x < size; x += 1) {
+      const dx = ((x + 0.5) / size) * 2 - 1;
+      const dy = ((y + 0.5) / size) * 2 - 1;
+      const r = Math.min(1, Math.hypot(dx, dy));
+      const a = (1 - r) ** 1.6;
+      const o = (y * size + x) * 4;
+      data[o] = 0;
+      data[o + 1] = 0;
+      data[o + 2] = 0;
+      data[o + 3] = Math.round(255 * a);
+    }
+  }
+  const tex = new THREE.DataTexture(data, size, size, THREE.RGBAFormat, THREE.UnsignedByteType);
+  tex.name = 'tex_v2_hero_contact_shadow';
+  tex.magFilter = THREE.LinearFilter;
+  tex.minFilter = THREE.LinearFilter;
+  tex.generateMipmaps = false;
+  tex.needsUpdate = true;
+  return tex;
+}
+
+/** Soft backlit glass-panel emissive mask: bright core, gentle vignette, thin dark mullions. */
+function createSignPanelEmissiveMap(size: number): THREE.DataTexture {
+  const data = new Uint8Array(size * size * 4);
+  for (let y = 0; y < size; y += 1) {
+    for (let x = 0; x < size; x += 1) {
+      const u = (x + 0.5) / size;
+      const v = (y + 0.5) / size;
+      const mullion = x < 2 || y < 2 ? 0.12 : 1;
+      const vignette = 1 - 0.38 * Math.hypot(u - 0.5, v - 0.55) * 1.6;
+      const band = 0.92 + 0.08 * Math.sin(v * Math.PI * 6);
+      const value = Math.round(255 * Math.max(0.1, Math.min(1, vignette * band)) * mullion);
+      const o = (y * size + x) * 4;
+      data[o] = value;
+      data[o + 1] = value;
+      data[o + 2] = value;
+      data[o + 3] = 255;
+    }
+  }
+  const tex = new THREE.DataTexture(data, size, size, THREE.RGBAFormat, THREE.UnsignedByteType);
+  tex.name = 'tex_v2_hero_sign_panel_emissive';
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.magFilter = THREE.LinearFilter;
+  tex.minFilter = THREE.LinearFilter;
+  tex.generateMipmaps = false;
+  tex.needsUpdate = true;
+  return tex;
+}
+
 /**
  * Upgrades `shinjuku-hero.glb` or `shibuya-hero.glb` materials in place with physically
  * calibrated W1-S2 micro-textures, reflective glazing, metallic highlights, underpass IBL fill,
@@ -533,6 +752,72 @@ export function upgradeHeroDioramaMaterials(
     }
     return glassNormalMap;
   };
+
+  // --- P3.5-3D-V2-W4 hero fix-ups: mesh geometry/material swaps, all restored on dispose ---
+  const meshSwaps: {
+    readonly mesh: THREE.Mesh;
+    readonly geometry: THREE.BufferGeometry;
+    readonly material: THREE.Mesh['material'];
+  }[] = [];
+  const fixupGeometries: THREE.BufferGeometry[] = [];
+  const fixupMaterials: THREE.Material[] = [];
+  let signPanelMaterial: THREE.MeshStandardMaterial | null = null;
+  let wingMaterial: THREE.MeshStandardMaterial | null = null;
+  const fixupTargets: THREE.Mesh[] = [];
+  root.traverse((obj) => {
+    const mesh = obj as THREE.Mesh;
+    if (mesh.isMesh && mesh.material && !Array.isArray(mesh.material)) {
+      fixupTargets.push(mesh);
+    }
+  });
+  for (const mesh of fixupTargets) {
+    const material = mesh.material as THREE.Material;
+    const matLower = material.name.toLowerCase();
+    // P0-3: Shibuya 109 rear wing — bare untextured ivory read as a glowing grey block behind the
+    // cylinder; give it its own weathered mid-grey concrete façade (detail maps applied below).
+    if (
+      dioramaId === 'shibuya' &&
+      matLower === 'ivory' &&
+      isStandardMaterial(material) &&
+      hasAncestorNamed(mesh, /^109_peripheral/)
+    ) {
+      if (!wingMaterial) {
+        wingMaterial = material.clone();
+        wingMaterial.name = HERO_109_WING_MATERIAL_NAME;
+        wingMaterial.color.set(0x6e6a63);
+        wingMaterial.roughness = 0.9;
+        wingMaterial.metalness = 0.02;
+        registry.trackMaterial(wingMaterial);
+        fixupMaterials.push(wingMaterial);
+      }
+      meshSwaps.push({ mesh, geometry: mesh.geometry, material: mesh.material });
+      mesh.material = wingMaterial;
+      continue;
+    }
+    // P0-4: large near-vertical faces merged into `gasket` meshes are signboard backs that
+    // rendered as dead-black rectangles; split them out into a softly backlit glass panel.
+    if (matLower === 'gasket' && isStandardMaterial(material) && mesh.geometry) {
+      const split = splitLargeVerticalTriangles(mesh.geometry);
+      if (!split) {
+        continue;
+      }
+      if (!signPanelMaterial) {
+        signPanelMaterial = new THREE.MeshStandardMaterial({
+          name: HERO_SIGN_PANEL_MATERIAL_NAME,
+          color: 0x4a5a70,
+          roughness: 0.12,
+          metalness: 0.4,
+        });
+        registry.trackMaterial(signPanelMaterial);
+        fixupMaterials.push(signPanelMaterial);
+      }
+      registry.trackGeometry(split);
+      fixupGeometries.push(split);
+      meshSwaps.push({ mesh, geometry: mesh.geometry, material: mesh.material });
+      mesh.geometry = split;
+      mesh.material = [material, signPanelMaterial];
+    }
+  }
 
   // First pass: collect unique materials and their owning meshes.
   const materialMeshes = new Map<THREE.Material, THREE.Mesh[]>();
@@ -638,17 +923,19 @@ export function upgradeHeroDioramaMaterials(
         const isWheelWear = matLower.includes('wheel_wear');
         if (!material.normalMap && !isWheelWear) {
           material.normalMap = pair.normalMap;
-          material.normalScale.set(isStripe ? 0.24 : 0.38, isStripe ? 0.24 : 0.38);
+          // W4 P1-6: stronger aggregate relief (paint lines still show the asphalt beneath).
+          material.normalScale.set(isStripe ? 0.42 : 0.62, isStripe ? 0.42 : 0.62);
         }
         if (!material.roughnessMap && !isWheelWear) {
           material.roughnessMap = pair.armMap;
         }
         if (!material.aoMap && !isWheelWear) {
           material.aoMap = pair.armMap;
-          material.aoMapIntensity = isStripe ? 0.18 : 0.28;
+          material.aoMapIntensity = isStripe ? 0.26 : 0.42;
         }
         material.metalness = Math.min(material.metalness, 0.04);
-        const dayRough = isWheelWear ? 0.48 : isStripe ? 0.68 : material.roughnessMap ? 0.92 : 0.84;
+        // Wider spread: polished tyre tracks vs. matte open asphalt vs. semi-gloss paint.
+        const dayRough = isWheelWear ? 0.36 : isStripe ? 0.6 : material.roughnessMap ? 0.96 : 0.9;
         const nightRough = isWheelWear ? 0.24 : isStripe ? 0.38 : 0.34;
         const dayEnv = dioramaId === 'shinjuku' ? 1.05 : 0.92;
         const nightEnv = isWheelWear ? 1.75 : isStripe ? 1.35 : 1.7;
@@ -971,6 +1258,38 @@ export function upgradeHeroDioramaMaterials(
     material.needsUpdate = true;
   }
 
+  // P0-4: low-key commercial backlight on the split signboard panels (never dead black, never a
+  // blown-out white lightbox): cool 4500K core, vignette + mullions from a small emissive mask.
+  const panelMaterial = signPanelMaterial as THREE.MeshStandardMaterial | null;
+  if (panelMaterial) {
+    const panelMask = createSignPanelEmissiveMap(64);
+    registry.trackTexture(panelMask);
+    trackedTextures.push(panelMask);
+    panelMaterial.emissiveMap = panelMask;
+    const panelColor = new THREE.Color(0xc7d6e8);
+    panelMaterial.emissive.copy(panelColor);
+    const index = solarDrivers.findIndex((d) => d.material === panelMaterial);
+    const panelDriver: SolarDriverEntry = {
+      kind: 'glass',
+      material: panelMaterial,
+      baseRoughness: panelMaterial.roughness,
+      nightRoughness: panelMaterial.roughness,
+      dayEnvIntensity: panelMaterial.envMapIntensity,
+      nightEnvIntensity: Math.max(1.0, panelMaterial.envMapIntensity * 0.8),
+      dayEmissiveIntensity: 0.16,
+      sunsetEmissiveIntensity: 0.42,
+      blueHourEmissiveIntensity: 0.68,
+      nightEmissiveIntensity: 0.82,
+      emissiveColor: panelColor,
+    };
+    if (index >= 0) {
+      solarDrivers[index] = panelDriver;
+    } else {
+      solarDrivers.push(panelDriver);
+    }
+    panelMaterial.needsUpdate = true;
+  }
+
   // Enable crisp physical shadows on opaque hero geometry while excluding thin ground/transparent overlays.
   const shadowSnapshot: { mesh: THREE.Mesh; cast: boolean; receive: boolean }[] = [];
   for (const mesh of allMeshes) {
@@ -1016,7 +1335,69 @@ export function upgradeHeroDioramaMaterials(
     addAccentLight('qfront_media_cool', 0x99d0ff, [-10, 15, -14], 90, 58);
     addAccentLight('crossing_warm_pool', 0xffbe68, [4, 9.5, 6], 82, 42);
     addAccentLight('hachiko_plaza_warm', 0xffc67c, [14, 5.8, 49], 50, 32);
-    addAccentLight('dogenzaka_109_neon', 0xff7a59, [-120, 22, -4], 76, 48);
+    // P0-3: was [-120, 22, -4], ~5 m off the glossy 109 cylinder → a blown pink/white hotspot dead
+    // centre. Now a kerb-level warm pool whose 28 m range ends before the façade (~33 m away).
+    addAccentLight('dogenzaka_109_neon', 0xff8a66, [-100, 3, 18], 28, 40);
+  }
+
+  // P1-6: soft contact-shadow blobs under Hachiko's plinth, planters, benches and tree trunks so
+  // nothing reads as floating on the paving (works on every tier, including compat without N8AO).
+  let contactShadows: THREE.InstancedMesh | null = null;
+  if (dioramaId === 'shibuya') {
+    const footprints: HeroContactFootprint[] = [];
+    root.traverse((obj) => {
+      const mesh = obj as THREE.Mesh;
+      if (!mesh.isMesh || Array.isArray(mesh.material)) {
+        return;
+      }
+      const matLower = (mesh.material as THREE.Material).name.toLowerCase();
+      const inPlaza = hasAncestorNamed(mesh, /^(hachiko_square|plaza_trees|granite)/i);
+      if (inPlaza && /^(bark|concrete|cedar|steel|granite)$/.test(matLower)) {
+        footprints.push(
+          ...collectGroundContactFootprints(mesh, root, {
+            cellM: matLower === 'bark' ? 1.2 : 1.0,
+          }),
+        );
+      }
+    });
+    if (footprints.length > 0) {
+      const tex = createContactShadowTexture(64);
+      registry.trackTexture(tex);
+      trackedTextures.push(tex);
+      const geometry = new THREE.PlaneGeometry(1, 1);
+      geometry.rotateX(-Math.PI / 2);
+      registry.trackGeometry(geometry);
+      const material = new THREE.MeshBasicMaterial({
+        name: 'v2_hero_contact_shadow',
+        map: tex,
+        color: 0x000000,
+        transparent: true,
+        opacity: 0.62,
+        depthWrite: false,
+        polygonOffset: true,
+        polygonOffsetFactor: -2,
+        polygonOffsetUnits: -4,
+        toneMapped: false,
+      });
+      registry.trackMaterial(material);
+      const blobs = new THREE.InstancedMesh(geometry, material, footprints.length);
+      blobs.name = 'v2_hero_contact_shadows';
+      blobs.renderOrder = 2;
+      blobs.castShadow = false;
+      blobs.receiveShadow = false;
+      const m = new THREE.Matrix4();
+      footprints.forEach((fp, i) => {
+        const sx = Math.max(0.9, fp.halfX * 2 + 1.4);
+        const sz = Math.max(0.9, fp.halfZ * 2 + 1.4);
+        m.makeScale(sx, 1, sz).setPosition(fp.x, fp.groundY + 0.02, fp.z);
+        blobs.setMatrixAt(i, m);
+      });
+      blobs.instanceMatrix.needsUpdate = true;
+      root.add(blobs);
+      contactShadows = blobs;
+      fixupGeometries.push(geometry);
+      fixupMaterials.push(material);
+    }
   }
 
   let disposed = false;
@@ -1114,6 +1495,21 @@ export function upgradeHeroDioramaMaterials(
       for (const geom of synthesizedUvGeometries) {
         geom.deleteAttribute('uv');
       }
+      contactShadows?.removeFromParent();
+      contactShadows = null;
+      for (const swap of meshSwaps) {
+        swap.mesh.geometry = swap.geometry;
+        swap.mesh.material = swap.material;
+      }
+      meshSwaps.length = 0;
+      for (const geom of fixupGeometries) {
+        registry.untrackAndDisposeGeometry(geom);
+      }
+      fixupGeometries.length = 0;
+      for (const mat of fixupMaterials) {
+        registry.untrackAndDisposeMaterial(mat);
+      }
+      fixupMaterials.length = 0;
       for (const entry of accentLights) {
         entry.light.removeFromParent();
       }

@@ -97,6 +97,8 @@ export interface Rail3dHudMessages {
       readonly shinjukuTitle: string;
       readonly shibuyaTitle: string;
       readonly mountedNotice: string;
+      readonly shinjukuPlace: string;
+      readonly shibuyaPlace: string;
       readonly baseOnlyNotice: string;
       readonly freeCameraHint: string;
       readonly resetCamera: string;
@@ -111,6 +113,8 @@ export interface Rail3dHudMessages {
       readonly forward: string;
       readonly side_window: string;
       readonly platform: string;
+      /** Shibuya's `platform` shot frames Hachiko Square, not a platform. */
+      readonly platformShibuya: string;
       readonly street_corner: string;
       readonly aerial: string;
     };
@@ -290,9 +294,11 @@ export const RAIL_3D_HUD_MESSAGES: Readonly<Record<Locale, Rail3dHudMessages>> =
       dioramaPlacard: {
         shinjukuTitle: '新宿 JY17 · 14 番线英雄景箱',
         shibuyaTitle: '涩谷 JY20 · 山手线英雄景箱',
-        mountedNotice: '※ Wave 2 英雄景箱已接入（{anchor} 原点 · PLATEAU 2025 实景底座）',
+        mountedNotice: '※ 精细景箱 · {place}，四周为 PLATEAU 2025 真实城市底座',
+        shinjukuPlace: '新宿大ガード、回忆横丁与 14 番线',
+        shibuyaPlace: '涩谷十字路口、109 与八公广场',
         baseOnlyNotice:
-          '※ 当前为 PLATEAU 2025 实景底座 + 既有机位（精模待 Wave 2 接入），已全面解锁 360° 自由环绕与站台转头',
+          '※ 当前显示 PLATEAU 2025 真实城市底座与既有机位（精细景箱加载中或暂不可用），可 360° 自由环绕与转头',
         freeCameraHint: '自由环绕已解锁 · 拖拽旋转 / 滚轮缩放',
         resetCamera: '复位视角',
         enterShinjukuGuide: '进入新宿站 1F · 14 番线站内导览',
@@ -306,6 +312,7 @@ export const RAIL_3D_HUD_MESSAGES: Readonly<Record<Locale, Rail3dHudMessages>> =
         forward: '前望',
         side_window: '车窗',
         platform: '站台环顾',
+        platformShibuya: '广场环顾',
         street_corner: '街角',
         aerial: '俯瞰',
       },
@@ -485,9 +492,11 @@ export const RAIL_3D_HUD_MESSAGES: Readonly<Record<Locale, Rail3dHudMessages>> =
       dioramaPlacard: {
         shinjukuTitle: '新宿 JY17 · 14 番線ジオラマ',
         shibuyaTitle: '渋谷 JY20 · 山手線ジオラマ',
-        mountedNotice: '※ Wave 2 精細モデル接続済み（{anchor} 原点 · PLATEAU 2025 実景ベース）',
+        mountedNotice: '※ 精細ジオラマ · {place}、周囲は PLATEAU 2025 の実在都市ベース',
+        shinjukuPlace: '新宿大ガード・思い出横丁・14 番線',
+        shibuyaPlace: '渋谷スクランブル交差点・109・ハチ公前広場',
         baseOnlyNotice:
-          '※ 現在は PLATEAU 2025 実景ベース＋既存視点（精細モデルは Wave 2 接続予定）。360° 自由視点・ホーム首振りを解放済み',
+          '※ PLATEAU 2025 実在都市ベースと既存視点を表示中（精細ジオラマは読込中または利用不可）。360° 自由視点・首振り可',
         freeCameraHint: '自由視点解放中 · ドラッグ回転 / ホイール拡縮',
         resetCamera: '視点リセット',
         enterShinjukuGuide: '新宿駅 1F · 14 番線構内案内へ',
@@ -501,6 +510,7 @@ export const RAIL_3D_HUD_MESSAGES: Readonly<Record<Locale, Rail3dHudMessages>> =
         forward: '前面',
         side_window: '車窓',
         platform: 'ホーム見回し',
+        platformShibuya: 'ハチ公前',
         street_corner: '街角',
         aerial: '俯瞰',
       },
@@ -682,9 +692,11 @@ export const RAIL_3D_HUD_MESSAGES: Readonly<Record<Locale, Rail3dHudMessages>> =
       dioramaPlacard: {
         shinjukuTitle: 'Shinjuku JY17 · Track 14 Diorama',
         shibuyaTitle: 'Shibuya JY20 · Yamanote Diorama',
-        mountedNotice: '※ Wave 2 hero GLB mounted ({anchor} origin · real PLATEAU 2025 base).',
+        mountedNotice: '※ Detailed diorama · {place}, set in the real PLATEAU 2025 city.',
+        shinjukuPlace: 'Shinjuku O-Guard, Omoide Yokocho & Track 14',
+        shibuyaPlace: 'Shibuya Scramble Crossing, 109 & Hachiko Square',
         baseOnlyNotice:
-          '※ Showing real PLATEAU 2025 base + cameras (hero GLB awaits Wave 2). Full 360° free orbit & eye-height head-turn unlocked.',
+          '※ Showing the real PLATEAU 2025 city and preset cameras (detailed diorama loading or unavailable). Full 360° free orbit & head-turn.',
         freeCameraHint: 'Free camera unlocked · Drag to orbit / Wheel zoom',
         resetCamera: 'Reset View',
         enterShinjukuGuide: 'Enter Shinjuku 1F · Track 14 Guide',
@@ -698,6 +710,7 @@ export const RAIL_3D_HUD_MESSAGES: Readonly<Record<Locale, Rail3dHudMessages>> =
         forward: 'Forward',
         side_window: 'Window',
         platform: 'Platform Look',
+        platformShibuya: 'Plaza Orbit',
         street_corner: 'Street',
         aerial: 'Aerial',
       },

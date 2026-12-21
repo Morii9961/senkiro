@@ -216,7 +216,14 @@ export function createPlateauCorsFetchAdapter(
       }
       return response;
     } catch (error) {
-      failedRequests += 1;
+      // An aborted request (tile left the view / re-prioritised) is not a network failure and must
+      // not flip the HUD into the offline/degraded notice.
+      const aborted =
+        (error as { name?: string } | null)?.name === 'AbortError' ||
+        init?.signal?.aborted === true;
+      if (!aborted) {
+        failedRequests += 1;
+      }
       throw error;
     }
   };
