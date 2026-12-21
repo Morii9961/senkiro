@@ -601,8 +601,8 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
   </dialog>
   <script id="atlas-data" type="application/json">{
   "snapshot": {
-    "hash": "795cad8913fa2552f71d25f80e79b3740a090dfd",
-    "date": "2026-12-20T18:47:46+08:00",
+    "hash": "a94fa72fe09e77aa6e3bc53d6cee92c87edb8050",
+    "date": "2026-12-21T16:03:34+08:00",
     "at": "2026-12-17T21:29:56+08:00",
     "summary": "Phase 3.5 第二轮 15 单已合入集成线，E1、E3、E4、E7、E10 已修复。余 7 个 E 项，另列 WebKit 图库风险与发布前验收。main 仍为 a489c20。",
     "path": "docs/status/project-status.json"
@@ -18732,14 +18732,98 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
             "insertions": 11,
             "deletions": 9
           }
+        },
+        {
+          "hash": "82afd94ab96780636a73b32edc03d299e760e596",
+          "parents": [
+            "795cad8913fa2552f71d25f80e79b3740a090dfd"
+          ],
+          "date": "2026-12-20T18:51:25+08:00",
+          "author": "Morii9961",
+          "subject": "docs(status): refresh workflow-atlas for V2-W2-S3 and V2-W3-S1 merges",
+          "shortstat": {
+            "files": 2,
+            "insertions": 532,
+            "deletions": 40
+          }
+        },
+        {
+          "hash": "15407cfa84ea9df4c4876880af4ec6f636bc648b",
+          "parents": [
+            "82afd94ab96780636a73b32edc03d299e760e596"
+          ],
+          "date": "2026-12-20T18:51:42+08:00",
+          "author": "Morii9961",
+          "subject": "docs(status): sync workflow-atlas atlas-data.json for V2-W2-S3 and V2-W3-S1",
+          "shortstat": {
+            "files": 1,
+            "insertions": 530,
+            "deletions": 40
+          }
+        },
+        {
+          "hash": "cd7fc07ca278cae7bd2c6fbf62ee648f9eab9d10",
+          "parents": [
+            "15407cfa84ea9df4c4876880af4ec6f636bc648b"
+          ],
+          "date": "2026-12-20T19:22:21+08:00",
+          "author": "Morii9961",
+          "subject": "docs(3d-v2): dispatch parallel W2-S1 R2, W2-S2 R2 and W3-S2 hero wiring",
+          "shortstat": {
+            "files": 6,
+            "insertions": 224,
+            "deletions": 14
+          }
+        },
+        {
+          "hash": "662befd2f73619c2615a4dfc2560071cf126b607",
+          "parents": [
+            "6828914489b1d5fda7fbc0841018cbb5d293fc7d"
+          ],
+          "date": "2026-12-20T21:41:15+08:00",
+          "author": "Morii9961",
+          "subject": "docs(3d-v2): record W2-S1/W2-S2/W3-S2 merges and dispatch W3-S3 PBR realism pass",
+          "shortstat": {
+            "files": 4,
+            "insertions": 101,
+            "deletions": 13
+          }
+        },
+        {
+          "hash": "cbc9f3b168fe7e8b90d83d613799bf7cd9e10fac",
+          "parents": [
+            "103cc6a1416fecc515848b11cda5757d4942cb41"
+          ],
+          "date": "2026-12-21T11:43:32+08:00",
+          "author": "Morii9961",
+          "subject": "docs(3d-v2): record V2-W3-S3 merge 103cc6a and dispatch final V2-W4 Exit Gate",
+          "shortstat": {
+            "files": 4,
+            "insertions": 85,
+            "deletions": 10
+          }
+        },
+        {
+          "hash": "a94fa72fe09e77aa6e3bc53d6cee92c87edb8050",
+          "parents": [
+            "7705b00398d2c7f74911bcb0bedfd536e0f3b7b6"
+          ],
+          "date": "2026-12-21T16:03:34+08:00",
+          "author": "Morii9961",
+          "subject": "docs(3d-v2): seal P3.5-3D-V2 12/12 board after V2-W4 Exit Gate merge 7705b00",
+          "shortstat": {
+            "files": 3,
+            "insertions": 7,
+            "deletions": 5
+          }
         }
       ],
       "signals": [],
       "milestones": [],
       "shortstat": {
-        "files": 287,
-        "insertions": 24471,
-        "deletions": 4869
+        "files": 307,
+        "insertions": 25950,
+        "deletions": 4991
       },
       "touched": [],
       "packages": [],
@@ -24186,26 +24270,260 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "phase": "P3.5-R3",
       "lane": "parallel-1",
       "wave": "V2-W2",
-      "state": "waiting",
-      "title": "Blender 5.3.1 英雄景箱①：新宿大ガード + 青梅街道/回忆横丁 + 14 番线深度细化",
+      "state": "merged",
+      "title": "Blender 5.3.1 英雄景箱①（R2 收口）：新宿大ガード + 青梅街道/回忆横丁 + 14 番线深度细化",
       "branch": "feat/p35-3dv2-hero-shinjuku",
-      "base": null,
-      "declaredBase": null,
+      "base": "9b91950eaa8cd55c852d06b17c867fb1edd89100",
+      "declaredBase": "cd7fc07ca278cae7bd2c6fbf62ee648f9eab9d10",
       "worktree": "E:/Workteree/SENKIRO/p35-3dv2-hero-shinjuku",
-      "crew": [],
-      "nextCrew": "Codex",
+      "crew": [
+        "Codex"
+      ],
+      "nextCrew": null,
       "relay": null,
-      "starts": null,
-      "merges": [],
-      "commits": [],
+      "starts": "bffea1473dd45f38af0a0bfcdb6b804c251f960c",
+      "merges": [
+        {
+          "hash": "f63799945c989c2708747ac95a9239f6905e21a7",
+          "parents": [
+            "cd7fc07ca278cae7bd2c6fbf62ee648f9eab9d10",
+            "daeece7f4bca44e7ed869c6c60f6921ba37baba8"
+          ],
+          "date": "2026-12-20T20:27:09+08:00",
+          "author": "Morii9961",
+          "subject": "merge(phase-3.5-3d): accept P3.5-3D-V2-W2-S1 Shinjuku Oguard & Track 14 R2 hero diorama",
+          "kind": "unit",
+          "label": "新宿大ガード、回忆横丁与 14 番线 R2 英雄景箱 GLB（2.41 MB）",
+          "packages": [
+            "rail-3d-assets"
+          ]
+        }
+      ],
+      "commits": [
+        {
+          "hash": "bffea1473dd45f38af0a0bfcdb6b804c251f960c",
+          "parents": [
+            "9b91950eaa8cd55c852d06b17c867fb1edd89100"
+          ],
+          "date": "2026-12-19T16:31:54+08:00",
+          "author": "Morii9961",
+          "subject": "P3.5-3D-V2-W2-S1 M1 Record local evidence and scope",
+          "shortstat": {
+            "files": 2,
+            "insertions": 102,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "df8fafd869c80b31e0b4b6e274c4c7d8accfe92d",
+          "parents": [
+            "bffea1473dd45f38af0a0bfcdb6b804c251f960c"
+          ],
+          "date": "2026-12-19T16:31:56+08:00",
+          "author": "Morii9961",
+          "subject": "P3.5-3D-V2-W2-S1 M2 Build editable metre-scale assembly",
+          "shortstat": {
+            "files": 2,
+            "insertions": 297,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "d131d2715491f5a47bf33c1d102af9bd080f803d",
+          "parents": [
+            "df8fafd869c80b31e0b4b6e274c4c7d8accfe92d"
+          ],
+          "date": "2026-12-19T16:31:58+08:00",
+          "author": "Morii9961",
+          "subject": "P3.5-3D-V2-W2-S1 M3 Export and inspect the standalone GLB",
+          "shortstat": {
+            "files": 5,
+            "insertions": 0,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "4d1f806fd30b54a52cb32b61e2df8b28755b8186",
+          "parents": [
+            "d131d2715491f5a47bf33c1d102af9bd080f803d"
+          ],
+          "date": "2026-12-19T16:33:48+08:00",
+          "author": "Morii9961",
+          "subject": "P3.5-3D-V2-W2-S1 Record BLOCKED handoff pending W1",
+          "shortstat": {
+            "files": 1,
+            "insertions": 79,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "c35f1588c8c3bd3ebf46e909ac7f4cb603c68d70",
+          "parents": [
+            "4d1f806fd30b54a52cb32b61e2df8b28755b8186"
+          ],
+          "date": "2026-12-19T19:59:08+08:00",
+          "author": "Morii9961",
+          "subject": "P3.5-3D-V2-W2-S1 R1 M1 Document observed spans and preserve matched baseline views",
+          "shortstat": {
+            "files": 4,
+            "insertions": 33,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "acd97050faf4e54ed6842b53311b934708260367",
+          "parents": [
+            "c35f1588c8c3bd3ebf46e909ac7f4cb603c68d70"
+          ],
+          "date": "2026-12-19T20:06:59+08:00",
+          "author": "Morii9961",
+          "subject": "P3.5-3D-V2-W2-S1 R1 M2 Rebuild skew bridge, street section, arcade and canopy details",
+          "shortstat": {
+            "files": 4,
+            "insertions": 705,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "6a3462beb33b27ccab9363fe6c66a6e7dfed5b89",
+          "parents": [
+            "acd97050faf4e54ed6842b53311b934708260367"
+          ],
+          "date": "2026-12-19T20:18:01+08:00",
+          "author": "Morii9961",
+          "subject": "P3.5-3D-V2-W2-S1 R1 M3 Refine northern frontage and deliver eight verified views",
+          "shortstat": {
+            "files": 12,
+            "insertions": 130,
+            "deletions": 3
+          }
+        },
+        {
+          "hash": "ec9df24c4b71ed70bd45f9d9fdd97d655d6d9eaa",
+          "parents": [
+            "6a3462beb33b27ccab9363fe6c66a6e7dfed5b89"
+          ],
+          "date": "2026-12-19T20:19:29+08:00",
+          "author": "Morii9961",
+          "subject": "P3.5-3D-V2-W2-S1 R1 Record local candidate and outstanding review gates",
+          "shortstat": {
+            "files": 1,
+            "insertions": 24,
+            "deletions": 2
+          }
+        },
+        {
+          "hash": "5b965fb9dfa7f2dbb09505a257dafa660b0155f1",
+          "parents": [
+            "ec9df24c4b71ed70bd45f9d9fdd97d655d6d9eaa",
+            "cd7fc07ca278cae7bd2c6fbf62ee648f9eab9d10"
+          ],
+          "date": "2026-12-20T19:31:44+08:00",
+          "author": "Morii9961",
+          "subject": "Merge branch 'integration/phase-3.5-3d' into feat/p35-3dv2-hero-shinjuku",
+          "shortstat": null
+        },
+        {
+          "hash": "c52d7884e7b5e497d2c38fc8b66a09504bd2dceb",
+          "parents": [
+            "5b965fb9dfa7f2dbb09505a257dafa660b0155f1"
+          ],
+          "date": "2026-12-20T19:44:43+08:00",
+          "author": "Morii9961",
+          "subject": "feat(rail-3d-assets): refine Shinjuku street and platform geometry for R2 (M1)",
+          "shortstat": {
+            "files": 5,
+            "insertions": 931,
+            "deletions": 4
+          }
+        },
+        {
+          "hash": "efafe988c5e318d93fd1438d981dc024cbf264ac",
+          "parents": [
+            "c52d7884e7b5e497d2c38fc8b66a09504bd2dceb"
+          ],
+          "date": "2026-12-20T19:51:15+08:00",
+          "author": "Morii9961",
+          "subject": "feat(rail-3d-assets): ship the single Shinjuku R2 hero GLB (M2)",
+          "shortstat": {
+            "files": 5,
+            "insertions": 230,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "ce37218dd84a236aa356600f4ae56dfa189e5b80",
+          "parents": [
+            "efafe988c5e318d93fd1438d981dc024cbf264ac"
+          ],
+          "date": "2026-12-20T19:58:07+08:00",
+          "author": "Morii9961",
+          "subject": "test(rail-3d-assets): verify Shinjuku R2 from decoded geometry (M3)",
+          "shortstat": {
+            "files": 5,
+            "insertions": 95,
+            "deletions": 40
+          }
+        },
+        {
+          "hash": "daeece7f4bca44e7ed869c6c60f6921ba37baba8",
+          "parents": [
+            "ce37218dd84a236aa356600f4ae56dfa189e5b80"
+          ],
+          "date": "2026-12-20T19:58:10+08:00",
+          "author": "Morii9961",
+          "subject": "docs(dispatch): hand off Shinjuku R2 for integration review",
+          "shortstat": {
+            "files": 1,
+            "insertions": 120,
+            "deletions": 2
+          }
+        }
+      ],
       "signals": [],
-      "milestones": [],
+      "milestones": [
+        {
+          "id": "M1",
+          "label": "可恢复证据",
+          "path": "docs/dispatch/reports/p35-3dv2-hero-shinjuku.md",
+          "hashes": [
+            "bffea1473dd45f38af0a0bfcdb6b804c251f960c",
+            "c35f1588c8c3bd3ebf46e909ac7f4cb603c68d70",
+            "c52d7884e7b5e497d2c38fc8b66a09504bd2dceb"
+          ],
+          "recorded": true
+        },
+        {
+          "id": "M2",
+          "label": "独立返修",
+          "path": "docs/dispatch/reports/p35-3dv2-hero-shinjuku.md",
+          "hashes": [
+            "df8fafd869c80b31e0b4b6e274c4c7d8accfe92d",
+            "acd97050faf4e54ed6842b53311b934708260367",
+            "efafe988c5e318d93fd1438d981dc024cbf264ac"
+          ],
+          "recorded": true
+        },
+        {
+          "id": "M3",
+          "label": "实拍复核及同机位交付",
+          "path": "docs/dispatch/reports/p35-3dv2-hero-shinjuku.md",
+          "hashes": [
+            "d131d2715491f5a47bf33c1d102af9bd080f803d",
+            "6a3462beb33b27ccab9363fe6c66a6e7dfed5b89",
+            "ce37218dd84a236aa356600f4ae56dfa189e5b80"
+          ],
+          "recorded": true
+        }
+      ],
       "shortstat": {
-        "files": 0,
-        "insertions": 0,
-        "deletions": 0
+        "files": 47,
+        "insertions": 2746,
+        "deletions": 51
       },
-      "touched": [],
+      "touched": [
+        "rail-3d-assets"
+      ],
       "packages": [],
       "owned": [
         "docs/**"
@@ -24213,8 +24531,25 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "phase0Details": [],
       "readOnly": [],
       "decisions": [],
-      "evidence": [],
+      "evidence": [
+        {
+          "path": "docs/dispatch/reports/p35-3dv2-hero-shinjuku.md",
+          "text": "[x] M2 · `efafe988c5e318d93fd1438d981dc024cbf264ac`。只保留单一生产 GLB，新增强类型清单与 5 项 Vitest 用例。"
+        },
+        {
+          "path": "docs/dispatch/reports/p35-3dv2-hero-shinjuku.md",
+          "text": "| `pnpm check` | 0 | Biome 通过，20/20 typecheck 通过。 |"
+        }
+      ],
       "links": [
+        {
+          "path": "docs/dispatch/phase-3.5/3d-v2/v2-w2-s1-hero-shinjuku.md",
+          "label": "派单书"
+        },
+        {
+          "path": "docs/dispatch/reports/p35-3dv2-hero-shinjuku.md",
+          "label": "交接报告"
+        },
         {
           "path": "docs/dispatch/phase-3.5/3d-v2/README.md",
           "label": "3D v2 总计划"
@@ -24231,7 +24566,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "r3Dispatch": {
         "role": "V2-W2-S1",
         "executor": "Codex GPT-6.3 Astra",
-        "status": "planned"
+        "status": "merged"
       }
     },
     {
@@ -24239,26 +24574,260 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "phase": "P3.5-R3",
       "lane": "parallel-2",
       "wave": "V2-W2",
-      "state": "waiting",
-      "title": "Blender 5.3.1 英雄景箱②：涩谷站 + 涩谷十字路口 + 山手/银座线高架写实景箱",
+      "state": "merged",
+      "title": "Blender 5.3.1 英雄景箱②（R2 写实精修）：涩谷站 + 涩谷十字路口 + 山手/银座线高架写实景箱",
       "branch": "feat/p35-3dv2-hero-shibuya",
-      "base": null,
-      "declaredBase": null,
+      "base": "9b91950eaa8cd55c852d06b17c867fb1edd89100",
+      "declaredBase": "cd7fc07ca278cae7bd2c6fbf62ee648f9eab9d10",
       "worktree": "E:/Workteree/SENKIRO/p35-3dv2-hero-shibuya",
-      "crew": [],
-      "nextCrew": "Codex",
+      "crew": [
+        "Codex"
+      ],
+      "nextCrew": null,
       "relay": null,
-      "starts": null,
-      "merges": [],
-      "commits": [],
+      "starts": "e8f9dab5670e06fb269a42570b537f0176cf7bac",
+      "merges": [
+        {
+          "hash": "0f74a60fc053a9ce0d252466a6fc29cb6e6643b0",
+          "parents": [
+            "f63799945c989c2708747ac95a9239f6905e21a7",
+            "5f72a64703167db6524941db5c7ebd4bb8ba414a"
+          ],
+          "date": "2026-12-20T20:27:09+08:00",
+          "author": "Morii9961",
+          "subject": "merge(phase-3.5-3d): accept P3.5-3D-V2-W2-S2 Shibuya Scramble & Station R2 hero diorama",
+          "kind": "unit",
+          "label": "涩谷十字路口、QFRONT/109/八公像/改札与高架 R2 英雄景箱 GLB（2.59 MB）",
+          "packages": [
+            "rail-3d-assets"
+          ]
+        }
+      ],
+      "commits": [
+        {
+          "hash": "e8f9dab5670e06fb269a42570b537f0176cf7bac",
+          "parents": [
+            "9b91950eaa8cd55c852d06b17c867fb1edd89100"
+          ],
+          "date": "2026-12-19T16:33:12+08:00",
+          "author": "Morii9961",
+          "subject": "P3.5-3D-V2-W2-S2 M1 Record local evidence and scope",
+          "shortstat": {
+            "files": 2,
+            "insertions": 118,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "e925bfaa8ec02f545b335bd7595815aafca5ebe2",
+          "parents": [
+            "e8f9dab5670e06fb269a42570b537f0176cf7bac"
+          ],
+          "date": "2026-12-19T16:33:13+08:00",
+          "author": "Morii9961",
+          "subject": "P3.5-3D-V2-W2-S2 M2 Build editable metre-scale assembly",
+          "shortstat": {
+            "files": 2,
+            "insertions": 346,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "815d895e84bfa5b1a866c9ae6779b9870aeec825",
+          "parents": [
+            "e925bfaa8ec02f545b335bd7595815aafca5ebe2"
+          ],
+          "date": "2026-12-19T16:33:16+08:00",
+          "author": "Morii9961",
+          "subject": "P3.5-3D-V2-W2-S2 M3 Export and inspect the standalone GLB",
+          "shortstat": {
+            "files": 5,
+            "insertions": 0,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "a8ae7835e186ce2db3b7968757203ff1a83b0f94",
+          "parents": [
+            "815d895e84bfa5b1a866c9ae6779b9870aeec825"
+          ],
+          "date": "2026-12-19T16:33:50+08:00",
+          "author": "Morii9961",
+          "subject": "P3.5-3D-V2-W2-S2 Record BLOCKED handoff pending W1",
+          "shortstat": {
+            "files": 1,
+            "insertions": 79,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "66c91fc9e4b1241809313d37cc5dcbbf6ab42e15",
+          "parents": [
+            "a8ae7835e186ce2db3b7968757203ff1a83b0f94"
+          ],
+          "date": "2026-12-19T19:56:06+08:00",
+          "author": "Morii9961",
+          "subject": "P3.5-3D-V2-W2-S2 R1 M1 Pin August street views and local survey references",
+          "shortstat": {
+            "files": 6,
+            "insertions": 118,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "715382eb02b06aca5a18d27a42e57bf2858b3391",
+          "parents": [
+            "66c91fc9e4b1241809313d37cc5dcbbf6ab42e15"
+          ],
+          "date": "2026-12-19T20:01:17+08:00",
+          "author": "Morii9961",
+          "subject": "P3.5-3D-V2-W2-S2 R1 M2 Rebuild plaza, crossings and station silhouettes from street evidence",
+          "shortstat": {
+            "files": 3,
+            "insertions": 530,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "14d2af081694b72525d93a87c1160dbc72be6d76",
+          "parents": [
+            "715382eb02b06aca5a18d27a42e57bf2858b3391"
+          ],
+          "date": "2026-12-19T20:13:36+08:00",
+          "author": "Morii9961",
+          "subject": "P3.5-3D-V2-W2-S2 R1 M3 Refine facades and verify paired views from Draco readback",
+          "shortstat": {
+            "files": 11,
+            "insertions": 205,
+            "deletions": 17
+          }
+        },
+        {
+          "hash": "338bdbc83c81f33d2192379ccf7542d66371e1f7",
+          "parents": [
+            "14d2af081694b72525d93a87c1160dbc72be6d76"
+          ],
+          "date": "2026-12-19T20:14:19+08:00",
+          "author": "Morii9961",
+          "subject": "P3.5-3D-V2-W2-S2 R1 Record local candidate pending visual review",
+          "shortstat": {
+            "files": 1,
+            "insertions": 35,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "27d6082112bec25341795997ba23c367891d944c",
+          "parents": [
+            "338bdbc83c81f33d2192379ccf7542d66371e1f7",
+            "cd7fc07ca278cae7bd2c6fbf62ee648f9eab9d10"
+          ],
+          "date": "2026-12-20T19:31:58+08:00",
+          "author": "Morii9961",
+          "subject": "Merge branch 'integration/phase-3.5-3d' into feat/p35-3dv2-hero-shibuya",
+          "shortstat": null
+        },
+        {
+          "hash": "762139602ffad20c9963a792f747d89bd0d0b701",
+          "parents": [
+            "27d6082112bec25341795997ba23c367891d944c"
+          ],
+          "date": "2026-12-20T19:47:49+08:00",
+          "author": "Morii9961",
+          "subject": "feat(rail-3d-assets): sculpt Shibuya landmarks and crossing details for R2 (M1)",
+          "shortstat": {
+            "files": 8,
+            "insertions": 1268,
+            "deletions": 4
+          }
+        },
+        {
+          "hash": "5f487f65203d6c88022aab5f3c1368ea862ac413",
+          "parents": [
+            "762139602ffad20c9963a792f747d89bd0d0b701"
+          ],
+          "date": "2026-12-20T19:50:31+08:00",
+          "author": "Morii9961",
+          "subject": "feat(rail-3d-assets): ship one bounded Shibuya hero GLB and verify its manifest (M2)",
+          "shortstat": {
+            "files": 5,
+            "insertions": 251,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "af03adfc452a8ea1c1b77955bd0393869f403d00",
+          "parents": [
+            "5f487f65203d6c88022aab5f3c1368ea862ac413"
+          ],
+          "date": "2026-12-20T19:53:14+08:00",
+          "author": "Morii9961",
+          "subject": "test(rail-3d-assets): add independent Shibuya GLB camera review (M3)",
+          "shortstat": {
+            "files": 4,
+            "insertions": 248,
+            "deletions": 49
+          }
+        },
+        {
+          "hash": "5f72a64703167db6524941db5c7ebd4bb8ba414a",
+          "parents": [
+            "af03adfc452a8ea1c1b77955bd0393869f403d00"
+          ],
+          "date": "2026-12-20T19:53:39+08:00",
+          "author": "Morii9961",
+          "subject": "docs(dispatch): hand off Shibuya R2 assets and review results",
+          "shortstat": {
+            "files": 1,
+            "insertions": 96,
+            "deletions": 0
+          }
+        }
+      ],
       "signals": [],
-      "milestones": [],
+      "milestones": [
+        {
+          "id": "M1",
+          "label": "",
+          "path": "docs/dispatch/reports/p35-3dv2-hero-shibuya.md",
+          "hashes": [
+            "e8f9dab5670e06fb269a42570b537f0176cf7bac",
+            "66c91fc9e4b1241809313d37cc5dcbbf6ab42e15",
+            "762139602ffad20c9963a792f747d89bd0d0b701"
+          ],
+          "recorded": true
+        },
+        {
+          "id": "M2",
+          "label": "",
+          "path": "docs/dispatch/reports/p35-3dv2-hero-shibuya.md",
+          "hashes": [
+            "e925bfaa8ec02f545b335bd7595815aafca5ebe2",
+            "715382eb02b06aca5a18d27a42e57bf2858b3391",
+            "5f487f65203d6c88022aab5f3c1368ea862ac413"
+          ],
+          "recorded": true
+        },
+        {
+          "id": "M3",
+          "label": "",
+          "path": "docs/dispatch/reports/p35-3dv2-hero-shibuya.md",
+          "hashes": [
+            "815d895e84bfa5b1a866c9ae6779b9870aeec825",
+            "14d2af081694b72525d93a87c1160dbc72be6d76",
+            "af03adfc452a8ea1c1b77955bd0393869f403d00"
+          ],
+          "recorded": true
+        }
+      ],
       "shortstat": {
-        "files": 0,
-        "insertions": 0,
-        "deletions": 0
+        "files": 49,
+        "insertions": 3294,
+        "deletions": 70
       },
-      "touched": [],
+      "touched": [
+        "rail-3d-assets"
+      ],
       "packages": [],
       "owned": [
         "docs/**"
@@ -24266,8 +24835,21 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "phase0Details": [],
       "readOnly": [],
       "decisions": [],
-      "evidence": [],
+      "evidence": [
+        {
+          "path": "docs/dispatch/reports/p35-3dv2-hero-shibuya.md",
+          "text": "| `pnpm check` |0|首次因两份 ODbL JSON 格式退出 1。格式化后与 R1 深比较一致，复跑 通过，20/20 类型检查任务，0 缓存命中|"
+        }
+      ],
       "links": [
+        {
+          "path": "docs/dispatch/phase-3.5/3d-v2/v2-w2-s2-hero-shibuya.md",
+          "label": "派单书"
+        },
+        {
+          "path": "docs/dispatch/reports/p35-3dv2-hero-shibuya.md",
+          "label": "交接报告"
+        },
         {
           "path": "docs/dispatch/phase-3.5/3d-v2/README.md",
           "label": "3D v2 总计划"
@@ -24284,7 +24866,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "r3Dispatch": {
         "role": "V2-W2-S2",
         "executor": "Codex GPT-6.3 Astra",
-        "status": "planned"
+        "status": "merged"
       }
     },
     {
@@ -24648,30 +25230,123 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       }
     },
     {
-      "id": "P3.5-3D-V2-W4",
+      "id": "P3.5-3D-V2-W3-S2",
       "phase": "P3.5-R3",
       "lane": "parallel-2",
       "wave": "V2-W34",
-      "state": "waiting",
-      "title": "60fps 实机审片录屏（Morii 亲审）+ 全仓终验与发布候选签发",
-      "branch": "feat/p35-3dv2-exit",
-      "base": null,
-      "declaredBase": null,
-      "worktree": "E:/Workteree/SENKIRO/p35-3dv2-exit",
-      "crew": [],
-      "nextCrew": "Claude",
+      "state": "merged",
+      "title": "Wave 2 共享动态微件、多车系 GLB 编组与双英雄景箱运行时总装接线与 \u003c200 KiB 守卫",
+      "branch": "feat/p35-3dv2-hero-wiring",
+      "base": "cd7fc07ca278cae7bd2c6fbf62ee648f9eab9d10",
+      "declaredBase": "cd7fc07ca278cae7bd2c6fbf62ee648f9eab9d10",
+      "worktree": "E:/Workteree/SENKIRO/p35-3dv2-hero-wiring",
+      "crew": [
+        "Claude"
+      ],
+      "nextCrew": null,
       "relay": null,
-      "starts": null,
-      "merges": [],
-      "commits": [],
+      "starts": "0324a92b66d256757e7f8a319c17a6dd4c494ce9",
+      "merges": [
+        {
+          "hash": "6828914489b1d5fda7fbc0841018cbb5d293fc7d",
+          "parents": [
+            "0f74a60fc053a9ce0d252466a6fc29cb6e6643b0",
+            "3948d0262302bce3c703b107735892eab350a4b7"
+          ],
+          "date": "2026-12-20T20:27:10+08:00",
+          "author": "Morii9961",
+          "subject": "merge(phase-3.5-3d): accept P3.5-3D-V2-W3-S2 Wave 2 shared fixtures, fleet GLBs and hero diorama wiring",
+          "kind": "unit",
+          "label": "Wave 2 共享动态微件、多车系 GLB 编组与双英雄景箱总装接线",
+          "packages": [
+            "web",
+            "rail-3d-scene"
+          ]
+        }
+      ],
+      "commits": [
+        {
+          "hash": "0324a92b66d256757e7f8a319c17a6dd4c494ce9",
+          "parents": [
+            "cd7fc07ca278cae7bd2c6fbf62ee648f9eab9d10"
+          ],
+          "date": "2026-12-20T19:54:39+08:00",
+          "author": "Morii9961",
+          "subject": "feat(rail-3d-scene): wire W2-S3 fixtures, fleet GLBs and hero dioramas (P3.5-3D-V2-W3-S2 M1)",
+          "shortstat": {
+            "files": 8,
+            "insertions": 2793,
+            "deletions": 18
+          }
+        },
+        {
+          "hash": "4ae64f765e496cdeadf20d4942a5fbd51b4a11de",
+          "parents": [
+            "0324a92b66d256757e7f8a319c17a6dd4c494ce9"
+          ],
+          "date": "2026-12-20T20:01:36+08:00",
+          "author": "Morii9961",
+          "subject": "feat(web): lazy-wire V2 hero dioramas, W2-S3 fixtures and fleet GLBs (P3.5-3D-V2-W3-S2 M2)",
+          "shortstat": {
+            "files": 4,
+            "insertions": 573,
+            "deletions": 4
+          }
+        },
+        {
+          "hash": "3948d0262302bce3c703b107735892eab350a4b7",
+          "parents": [
+            "4ae64f765e496cdeadf20d4942a5fbd51b4a11de"
+          ],
+          "date": "2026-12-20T20:14:44+08:00",
+          "author": "Morii9961",
+          "subject": "docs(dispatch): add P3.5-3D-V2-W3-S2 hero wiring handoff report (M3)",
+          "shortstat": {
+            "files": 1,
+            "insertions": 113,
+            "deletions": 0
+          }
+        }
+      ],
       "signals": [],
-      "milestones": [],
+      "milestones": [
+        {
+          "id": "M1",
+          "label": "",
+          "path": "docs/dispatch/reports/p35-3dv2-hero-wiring.md",
+          "hashes": [
+            "0324a92b66d256757e7f8a319c17a6dd4c494ce9"
+          ],
+          "recorded": true
+        },
+        {
+          "id": "M2",
+          "label": "",
+          "path": "docs/dispatch/reports/p35-3dv2-hero-wiring.md",
+          "hashes": [
+            "4ae64f765e496cdeadf20d4942a5fbd51b4a11de"
+          ],
+          "recorded": true
+        },
+        {
+          "id": "M3",
+          "label": "+ 报告",
+          "path": "docs/dispatch/reports/p35-3dv2-hero-wiring.md",
+          "hashes": [
+            "3948d0262302bce3c703b107735892eab350a4b7"
+          ],
+          "recorded": true
+        }
+      ],
       "shortstat": {
-        "files": 0,
-        "insertions": 0,
-        "deletions": 0
+        "files": 13,
+        "insertions": 3479,
+        "deletions": 22
       },
-      "touched": [],
+      "touched": [
+        "web",
+        "rail-3d-scene"
+      ],
       "packages": [],
       "owned": [
         "docs/**"
@@ -24679,8 +25354,381 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "phase0Details": [],
       "readOnly": [],
       "decisions": [],
-      "evidence": [],
+      "evidence": [
+        {
+          "path": "docs/dispatch/reports/p35-3dv2-hero-wiring.md",
+          "text": "`pnpm check` → Exit `0`：Biome 检查 961 个文件，无问题；turbo typecheck `20 successful, 20 total`"
+        },
+        {
+          "path": "docs/dispatch/reports/p35-3dv2-hero-wiring.md",
+          "text": "`pnpm --filter @senkiro/rail-3d-scene test` → Exit `0`：`15 files / 93 tests passed`（新增 `v2-w3-s2-fleet-driver` 5 项，`v2-w3-s2-fixtures-hero` 10 项）"
+        },
+        {
+          "path": "docs/dispatch/reports/p35-3dv2-hero-wiring.md",
+          "text": "`pnpm --filter @senkiro/web test` → Exit `0`：`34 files / 358 tests passed`（新增 `v2-hero-wiring.test.tsx` 7 项）"
+        }
+      ],
       "links": [
+        {
+          "path": "docs/dispatch/phase-3.5/3d-v2/v2-w3-s2-hero-wiring.md",
+          "label": "派单书"
+        },
+        {
+          "path": "docs/dispatch/reports/p35-3dv2-hero-wiring.md",
+          "label": "交接报告"
+        },
+        {
+          "path": "docs/dispatch/phase-3.5/3d-v2/README.md",
+          "label": "3D v2 总计划"
+        },
+        {
+          "path": "docs/dispatch/phase-3.5/3d-v2/BOARD.md",
+          "label": "3D v2 看板"
+        },
+        {
+          "path": "docs/dispatch/phase-3.5/README.md",
+          "label": "阶段调度归档"
+        }
+      ],
+      "r3Dispatch": {
+        "role": "V2-W3-S2",
+        "executor": "Claude Opus 5.5",
+        "status": "merged"
+      }
+    },
+    {
+      "id": "P3.5-3D-V2-W3-S3",
+      "phase": "P3.5-R3",
+      "lane": "parallel-3",
+      "wave": "V2-W34",
+      "state": "merged",
+      "title": "WebGL2 双英雄景箱写实 PBR 材质升级、涩谷 109 西界裁切、16 MiB 预算放宽与实景合流收口",
+      "branch": "feat/p35-3dv2-hero-pbr-polish",
+      "base": "662befd2f73619c2615a4dfc2560071cf126b607",
+      "declaredBase": "662befd2f73619c2615a4dfc2560071cf126b607",
+      "worktree": "E:/Workteree/SENKIRO/p35-3dv2-hero-pbr-polish",
+      "crew": [
+        "Gemini"
+      ],
+      "nextCrew": null,
+      "relay": null,
+      "starts": "065672ff1c48e47ff0c794640fd9bda27b50e777",
+      "merges": [
+        {
+          "hash": "103cc6a1416fecc515848b11cda5757d4942cb41",
+          "parents": [
+            "662befd2f73619c2615a4dfc2560071cf126b607",
+            "78513b837f6f9344c902b6340a6932607946650c"
+          ],
+          "date": "2026-12-21T11:39:24+08:00",
+          "author": "Morii9961",
+          "subject": "merge(phase-3.5-3d): accept P3.5-3D-V2-W3-S3 hero PBR material upgrader, 16 MiB budget and merged-hero test closure",
+          "kind": "unit",
+          "label": "WebGL2 双英雄景箱 PBR 写实材质升级、109 裁切对齐与 16 MiB 放宽",
+          "packages": [
+            "web",
+            "rail-3d-assets",
+            "rail-3d-scene"
+          ]
+        }
+      ],
+      "commits": [
+        {
+          "hash": "065672ff1c48e47ff0c794640fd9bda27b50e777",
+          "parents": [
+            "662befd2f73619c2615a4dfc2560071cf126b607"
+          ],
+          "date": "2026-12-21T10:29:44+08:00",
+          "author": "Morii9961",
+          "subject": "feat(rail-3d-scene): upgrade hero diorama PBR materials, align Shibuya 109 cutout and relax 16 MiB budget",
+          "shortstat": {
+            "files": 12,
+            "insertions": 1640,
+            "deletions": 14
+          }
+        },
+        {
+          "hash": "a1428d8ac39bc0c22eee52e7589382c962bd4a2f",
+          "parents": [
+            "065672ff1c48e47ff0c794640fd9bda27b50e777"
+          ],
+          "date": "2026-12-21T10:31:33+08:00",
+          "author": "Morii9961",
+          "subject": "refactor(web): centralize v2 hero mounted notices in hud-messages and assert merged hero GLBs",
+          "shortstat": {
+            "files": 3,
+            "insertions": 22,
+            "deletions": 19
+          }
+        },
+        {
+          "hash": "aff7c2717555889a874becb7eeb1dd7ce58e1d13",
+          "parents": [
+            "a1428d8ac39bc0c22eee52e7589382c962bd4a2f"
+          ],
+          "date": "2026-12-21T11:17:43+08:00",
+          "author": "Morii9961",
+          "subject": "polish(rail-3d-scene): refine twilight sky dome, landmark diorama shots and night PBR contrast",
+          "shortstat": {
+            "files": 3,
+            "insertions": 341,
+            "deletions": 58
+          }
+        },
+        {
+          "hash": "78513b837f6f9344c902b6340a6932607946650c",
+          "parents": [
+            "aff7c2717555889a874becb7eeb1dd7ce58e1d13"
+          ],
+          "date": "2026-12-21T11:27:07+08:00",
+          "author": "Morii9961",
+          "subject": "docs(dispatch): submit P3.5-3D-V2-W3-S3 handoff report (READY_FOR_MERGE)",
+          "shortstat": {
+            "files": 1,
+            "insertions": 87,
+            "deletions": 0
+          }
+        }
+      ],
+      "signals": [],
+      "milestones": [],
+      "shortstat": {
+        "files": 19,
+        "insertions": 2090,
+        "deletions": 91
+      },
+      "touched": [
+        "web",
+        "rail-3d-assets",
+        "rail-3d-scene"
+      ],
+      "packages": [],
+      "owned": [
+        "docs/**"
+      ],
+      "phase0Details": [],
+      "readOnly": [],
+      "decisions": [],
+      "evidence": [
+        {
+          "path": "docs/dispatch/reports/p35-3dv2-hero-pbr-polish.md",
+          "text": "Command: `pnpm check` → Exit `0` (`biome check --error-on-warnings .`: 970 files clean; `turbo run typecheck`: 20/20 packages passed)"
+        },
+        {
+          "path": "docs/dispatch/reports/p35-3dv2-hero-pbr-polish.md",
+          "text": "Command: `pnpm --filter @senkiro/rail-3d-assets test` → Exit `0` (`9` test files, `98/98` tests passed)"
+        },
+        {
+          "path": "docs/dispatch/reports/p35-3dv2-hero-pbr-polish.md",
+          "text": "Command: `pnpm --filter @senkiro/rail-3d-scene test` → Exit `0` (`16` test files, `101/101` tests passed, including `v2-w3-s3-pbr-upgrader.test.ts` 10× mount/dispose -> exact `0` GPU resources)"
+        },
+        {
+          "path": "docs/dispatch/reports/p35-3dv2-hero-pbr-polish.md",
+          "text": "Command: `pnpm --filter @senkiro/web test` → Exit `0` (`34` test files, `358/358` tests passed)"
+        },
+        {
+          "path": "docs/dispatch/reports/p35-3dv2-hero-pbr-polish.md",
+          "text": "Command: `pnpm --filter @senkiro/web exec playwright test tests/e2e/bundle.spec.ts tests/e2e/p35-3d-corridor.spec.ts tests/e2e/p35-3d-isolation.spec.ts tests/e2e/p35-3d-v2-cockpit.spec.ts` → Exit `0` (`24/24` passed in 5.7m; `[bundle] entry + static chunks: 184.0 kB gzip` \u003c `200 KiB`)"
+        }
+      ],
+      "links": [
+        {
+          "path": "docs/dispatch/phase-3.5/3d-v2/v2-w3-s3-hero-pbr-polish.md",
+          "label": "派单书"
+        },
+        {
+          "path": "docs/dispatch/reports/p35-3dv2-hero-pbr-polish.md",
+          "label": "交接报告"
+        },
+        {
+          "path": "docs/dispatch/phase-3.5/3d-v2/README.md",
+          "label": "3D v2 总计划"
+        },
+        {
+          "path": "docs/dispatch/phase-3.5/3d-v2/BOARD.md",
+          "label": "3D v2 看板"
+        },
+        {
+          "path": "docs/dispatch/phase-3.5/README.md",
+          "label": "阶段调度归档"
+        }
+      ],
+      "r3Dispatch": {
+        "role": "V2-W3-S3",
+        "executor": "Gemini 4 Neon",
+        "status": "merged"
+      }
+    },
+    {
+      "id": "P3.5-3D-V2-W4",
+      "phase": "P3.5-R3",
+      "lane": "parallel-4",
+      "wave": "V2-W34",
+      "state": "merged",
+      "title": "4 项 P0 视觉清零 + 60fps 实机审片录屏（Morii 亲审）+ 全仓 20 包终验与发布候选签发",
+      "branch": "feat/p35-3dv2-exit",
+      "base": "cbc9f3b168fe7e8b90d83d613799bf7cd9e10fac",
+      "declaredBase": "cbc9f3b168fe7e8b90d83d613799bf7cd9e10fac",
+      "worktree": "E:/Workteree/SENKIRO/p35-3dv2-exit",
+      "crew": [
+        "Claude"
+      ],
+      "nextCrew": null,
+      "relay": null,
+      "starts": "0d57c566f63105f7dd2a8ff33be99805341edfb6",
+      "merges": [
+        {
+          "hash": "7705b00398d2c7f74911bcb0bedfd536e0f3b7b6",
+          "parents": [
+            "cbc9f3b168fe7e8b90d83d613799bf7cd9e10fac",
+            "7fad9fad5bb176175ec44a8266636509e0335456"
+          ],
+          "date": "2026-12-21T16:02:02+08:00",
+          "author": "Morii9961",
+          "subject": "merge(phase-3.5-3d): accept P3.5-3D-V2-W4 final Exit Gate, P0 visual closure and 60fps review reels",
+          "kind": "unit",
+          "label": "4 项 P0 视觉清零、2 段 60fps 录屏与 20 包 1,605 单测 / 47 E2E 终验封板",
+          "packages": [
+            "web",
+            "rail-3d-assets",
+            "rail-3d-scene"
+          ]
+        }
+      ],
+      "commits": [
+        {
+          "hash": "0d57c566f63105f7dd2a8ff33be99805341edfb6",
+          "parents": [
+            "cbc9f3b168fe7e8b90d83d613799bf7cd9e10fac"
+          ],
+          "date": "2026-12-21T12:53:33+08:00",
+          "author": "Morii9961",
+          "subject": "fix(3d-v2): clear W4 P0/P1 visual defects (ATOS, sandbox city, Shibuya, HUD)",
+          "shortstat": {
+            "files": 29,
+            "insertions": 1521,
+            "deletions": 136
+          }
+        },
+        {
+          "hash": "01665c58f686623cfe65db4784cee54b6357aa45",
+          "parents": [
+            "0d57c566f63105f7dd2a8ff33be99805341edfb6"
+          ],
+          "date": "2026-12-21T13:12:37+08:00",
+          "author": "Morii9961",
+          "subject": "fix(3d-v2): keep sandbox rails clear of LOD1 station blocks",
+          "shortstat": {
+            "files": 3,
+            "insertions": 248,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "8592da4cb1a149d7f141d754ef6876e86332c6ad",
+          "parents": [
+            "01665c58f686623cfe65db4784cee54b6357aa45"
+          ],
+          "date": "2026-12-21T13:28:24+08:00",
+          "author": "Morii9961",
+          "subject": "fix(3d-v2): join contact-shadow footprints of box-shaped plaza props",
+          "shortstat": {
+            "files": 1,
+            "insertions": 5,
+            "deletions": 3
+          }
+        },
+        {
+          "hash": "7d88377b5f0635e123cd3b5470d1c3736d92a5ab",
+          "parents": [
+            "8592da4cb1a149d7f141d754ef6876e86332c6ad"
+          ],
+          "date": "2026-12-21T14:14:25+08:00",
+          "author": "Morii9961",
+          "subject": "fix(3d-v2): seat contact shadows on the walking surface, edge-strong falloff",
+          "shortstat": {
+            "files": 1,
+            "insertions": 61,
+            "deletions": 10
+          }
+        },
+        {
+          "hash": "7fad9fad5bb176175ec44a8266636509e0335456",
+          "parents": [
+            "7d88377b5f0635e123cd3b5470d1c3736d92a5ab"
+          ],
+          "date": "2026-12-21T14:36:21+08:00",
+          "author": "Morii9961",
+          "subject": "docs(dispatch): add P3.5-3D-V2-W4 exit gate report (READY_FOR_MERGE)",
+          "shortstat": {
+            "files": 1,
+            "insertions": 114,
+            "deletions": 0
+          }
+        }
+      ],
+      "signals": [],
+      "milestones": [
+        {
+          "id": "M1",
+          "label": "(`0d57c56`) · 4 P0 + 3 P1 cleared, with regression tests",
+          "path": "docs/dispatch/reports/p35-3dv2-exit.md",
+          "hashes": [
+            "0d57c566f63105f7dd2a8ff33be99805341edfb6"
+          ],
+          "recorded": true
+        },
+        {
+          "id": "M2",
+          "label": "(`01665c5`, `8592da4`, `7d88377`) · fixes found on the production re-shoot + 10 frames + 2 videos",
+          "path": "docs/dispatch/reports/p35-3dv2-exit.md",
+          "hashes": [
+            "01665c58f686623cfe65db4784cee54b6357aa45",
+            "8592da4cb1a149d7f141d754ef6876e86332c6ad",
+            "7d88377b5f0635e123cd3b5470d1c3736d92a5ab"
+          ],
+          "recorded": true
+        },
+        {
+          "id": "M3",
+          "label": "Full-repo Exit Gate — all green, see §3.",
+          "path": "docs/dispatch/reports/p35-3dv2-exit.md",
+          "hashes": [],
+          "recorded": true
+        }
+      ],
+      "shortstat": {
+        "files": 35,
+        "insertions": 1949,
+        "deletions": 149
+      },
+      "touched": [
+        "web",
+        "rail-3d-assets",
+        "rail-3d-scene"
+      ],
+      "packages": [],
+      "owned": [
+        "docs/**"
+      ],
+      "phase0Details": [],
+      "readOnly": [],
+      "decisions": [],
+      "evidence": [
+        {
+          "path": "docs/dispatch/reports/p35-3dv2-exit.md",
+          "text": "**Flaky under load (pre-existing)**: `apps/web/tests/rail-3d/v2-cockpit.test.tsx` failed once inside a parallel run, then passed alone and on rerun (17/17)."
+        }
+      ],
+      "links": [
+        {
+          "path": "docs/dispatch/phase-3.5/3d-v2/v2-w4-exit.md",
+          "label": "派单书"
+        },
+        {
+          "path": "docs/dispatch/reports/p35-3dv2-exit.md",
+          "label": "交接报告"
+        },
         {
           "path": "docs/dispatch/phase-3.5/3d-v2/README.md",
           "label": "3D v2 总计划"
@@ -24696,8 +25744,8 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       ],
       "r3Dispatch": {
         "role": "V2-W4",
-        "executor": "Claude Opus 5.5 + Gemini 4 Neon",
-        "status": "planned"
+        "executor": "Claude Opus 5.5",
+        "status": "merged"
       }
     }
   ],
@@ -33624,6 +34672,336 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
         "rail-3d-scene"
       ],
       "validation": null
+    },
+    {
+      "hash": "82afd94ab96780636a73b32edc03d299e760e596",
+      "label": "docs(status): refresh workflow-atlas for V2-W2-S3 and V2-W3-S1 merges",
+      "phase": "P3.5-R3",
+      "unitId": "P3.5-R3-Coord",
+      "date": "2026-12-20T18:51:25+08:00",
+      "workspaces": [
+        "web",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit",
+        "rail-3d-core",
+        "rail-3d-assets",
+        "data-tokyo-3d",
+        "rail-3d-pipeline",
+        "rail-3d-scene"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "15407cfa84ea9df4c4876880af4ec6f636bc648b",
+      "label": "docs(status): sync workflow-atlas atlas-data.json for V2-W2-S3 and V2-W3-S1",
+      "phase": "P3.5-R3",
+      "unitId": "P3.5-R3-Coord",
+      "date": "2026-12-20T18:51:42+08:00",
+      "workspaces": [
+        "web",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit",
+        "rail-3d-core",
+        "rail-3d-assets",
+        "data-tokyo-3d",
+        "rail-3d-pipeline",
+        "rail-3d-scene"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "cd7fc07ca278cae7bd2c6fbf62ee648f9eab9d10",
+      "label": "docs(3d-v2): dispatch parallel W2-S1 R2, W2-S2 R2 and W3-S2 hero wiring",
+      "phase": "P3.5-R3",
+      "unitId": "P3.5-R3-Coord",
+      "date": "2026-12-20T19:22:21+08:00",
+      "workspaces": [
+        "web",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit",
+        "rail-3d-core",
+        "rail-3d-assets",
+        "data-tokyo-3d",
+        "rail-3d-pipeline",
+        "rail-3d-scene"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "f63799945c989c2708747ac95a9239f6905e21a7",
+      "label": "新宿大ガード、回忆横丁与 14 番线 R2 英雄景箱 GLB（2.41 MB）",
+      "phase": "P3.5-R3",
+      "unitId": "P3.5-3D-V2-W2-S1",
+      "date": "2026-12-20T20:27:09+08:00",
+      "workspaces": [
+        "web",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit",
+        "rail-3d-core",
+        "rail-3d-assets",
+        "data-tokyo-3d",
+        "rail-3d-pipeline",
+        "rail-3d-scene"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "0f74a60fc053a9ce0d252466a6fc29cb6e6643b0",
+      "label": "涩谷十字路口、QFRONT/109/八公像/改札与高架 R2 英雄景箱 GLB（2.59 MB）",
+      "phase": "P3.5-R3",
+      "unitId": "P3.5-3D-V2-W2-S2",
+      "date": "2026-12-20T20:27:09+08:00",
+      "workspaces": [
+        "web",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit",
+        "rail-3d-core",
+        "rail-3d-assets",
+        "data-tokyo-3d",
+        "rail-3d-pipeline",
+        "rail-3d-scene"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "6828914489b1d5fda7fbc0841018cbb5d293fc7d",
+      "label": "Wave 2 共享动态微件、多车系 GLB 编组与双英雄景箱总装接线",
+      "phase": "P3.5-R3",
+      "unitId": "P3.5-3D-V2-W3-S2",
+      "date": "2026-12-20T20:27:10+08:00",
+      "workspaces": [
+        "web",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit",
+        "rail-3d-core",
+        "rail-3d-assets",
+        "data-tokyo-3d",
+        "rail-3d-pipeline",
+        "rail-3d-scene"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "662befd2f73619c2615a4dfc2560071cf126b607",
+      "label": "docs(3d-v2): record W2-S1/W2-S2/W3-S2 merges and dispatch W3-S3 PBR realism pass",
+      "phase": "P3.5-R3",
+      "unitId": "P3.5-R3-Coord",
+      "date": "2026-12-20T21:41:15+08:00",
+      "workspaces": [
+        "web",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit",
+        "rail-3d-core",
+        "rail-3d-assets",
+        "data-tokyo-3d",
+        "rail-3d-pipeline",
+        "rail-3d-scene"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "103cc6a1416fecc515848b11cda5757d4942cb41",
+      "label": "WebGL2 双英雄景箱 PBR 写实材质升级、109 裁切对齐与 16 MiB 放宽",
+      "phase": "P3.5-R3",
+      "unitId": "P3.5-3D-V2-W3-S3",
+      "date": "2026-12-21T11:39:24+08:00",
+      "workspaces": [
+        "web",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit",
+        "rail-3d-core",
+        "rail-3d-assets",
+        "data-tokyo-3d",
+        "rail-3d-pipeline",
+        "rail-3d-scene"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "cbc9f3b168fe7e8b90d83d613799bf7cd9e10fac",
+      "label": "docs(3d-v2): record V2-W3-S3 merge 103cc6a and dispatch final V2-W4 Exit Gate",
+      "phase": "P3.5-R3",
+      "unitId": "P3.5-R3-Coord",
+      "date": "2026-12-21T11:43:32+08:00",
+      "workspaces": [
+        "web",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit",
+        "rail-3d-core",
+        "rail-3d-assets",
+        "data-tokyo-3d",
+        "rail-3d-pipeline",
+        "rail-3d-scene"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "7705b00398d2c7f74911bcb0bedfd536e0f3b7b6",
+      "label": "4 项 P0 视觉清零、2 段 60fps 录屏与 20 包 1,605 单测 / 47 E2E 终验封板",
+      "phase": "P3.5-R3",
+      "unitId": "P3.5-3D-V2-W4",
+      "date": "2026-12-21T16:02:02+08:00",
+      "workspaces": [
+        "web",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit",
+        "rail-3d-core",
+        "rail-3d-assets",
+        "data-tokyo-3d",
+        "rail-3d-pipeline",
+        "rail-3d-scene"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "a94fa72fe09e77aa6e3bc53d6cee92c87edb8050",
+      "label": "docs(3d-v2): seal P3.5-3D-V2 12/12 board after V2-W4 Exit Gate merge 7705b00",
+      "phase": "P3.5-R3",
+      "unitId": "P3.5-R3-Coord",
+      "date": "2026-12-21T16:03:34+08:00",
+      "workspaces": [
+        "web",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit",
+        "rail-3d-core",
+        "rail-3d-assets",
+        "data-tokyo-3d",
+        "rail-3d-pipeline",
+        "rail-3d-scene"
+      ],
+      "validation": null
     }
   ],
   "matrix": [
@@ -33809,8 +35187,8 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
     }
   ],
   "kpis": {
-    "commits": 820,
-    "merges": 107,
+    "commits": 862,
+    "merges": 112,
     "relays": 19,
     "parallelMean": 3,
     "parallelPeak": 4
