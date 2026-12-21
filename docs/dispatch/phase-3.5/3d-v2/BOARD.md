@@ -2,7 +2,7 @@
 
 更新时间：2026-12-20 · 集成线：`integration/phase-3.5-3d`（树 `E:\SENKIRO\worktrees\integration-phase-3.5-3d`） · 主控：**P3.5-3D-Coord**（Gemini 4 Neon）
 
-**总览**：共 12 单（5 波，零 Codex Sol 消耗，Codex 专供 Astra 双英雄景箱；懒加载英雄景箱预算已放宽至 `16 MiB`） · **已合入 11（Wave 0 2/2 + Wave 1 3/3 + Wave 2 3/3 + Wave 3 3/3）** · **最终收官已建树放行 1（`V2-W4` P0 视觉清零 + 60fps 录屏 + 全仓 Exit Gate，Claude Opus 5.5）**
+**总览**：共 12 单（5 波，零 Codex Sol 消耗，Codex 专供 Astra 双英雄景箱；懒加载英雄景箱预算已放宽至 `16 MiB`） · **已合入 `12 / 12` 全部收官（Wave 0 2/2 + Wave 1 3/3 + Wave 2 3/3 + Wave 3 3/3 + `V2-W4` 终验 Exit Gate）** · 待 Morii 整装实机亲审后合入 `main`
 
 | 波次 | 单号 | 内容 | 指定模型 | 署名行 | 工作树 | 状态 | 下一步 |
 |---|---|---|---|---|---|---|---|
@@ -17,4 +17,4 @@
 | V2-W3 | [P3.5-3D-V2-W3-S1](v2-w3-s1-ui-cockpit.md) | V2 东京 3D 场景总装 + 双模式 3D 控制舱（东京沙盘 ⇄ 景箱/走廊 ⇄ 站内 3D ⇄ Atlas）与连续时间轴 | **Gemini 4 Neon**（原派 Opus 5.5，经 Morii 授权改由 Gemini 按实署名） | Gemini | `p35-3dv2-ui-cockpit` | **已合入 `8191b62`** | 无（78+351 单测、1,893 CJK 100%、24/24 Chromium E2E、184.0 kB gzip 全绿） |
 | V2-W3 | [P3.5-3D-V2-W3-S2](v2-w3-s2-hero-wiring.md) | Wave 2 共享动态微件 + 多车系 GLB 编组 + 双英雄景箱运行时总装接线与 `< 200 KiB` 守卫 | **Claude Opus 5.5** | Claude Opus 5.5 | `p35-3dv2-hero-wiring` | **已合入 `6828914`** | 无（双英雄 GLB 已自动发现并入 `dist/assets`，`bundle` 8/8 184.0 kB + `v2-cockpit` 2/2 全绿） |
 | V2-W3 | [P3.5-3D-V2-W3-S3](v2-w3-s3-hero-pbr-polish.md) | WebGL2 双英雄景箱写实 PBR 材质升级 Pass（风化沥青/反光玻璃/室内纵深/克制夜光）+ 109 西界裁切 + 16 MiB 放宽与合流单测收口 | **Gemini 4 Neon** | Gemini | `p35-3dv2-hero-pbr-polish` | **已合入 `103cc6a`** | 无（20/20 构建与 98+101+358 单测全绿，10 张 RTX 4080 审片已锁定最后 4 项 P0 交 `V2-W4` 清零） |
-| V2-W4 | [P3.5-3D-V2-W4](v2-w4-exit.md) | 4 项 P0 视觉缺陷清零（ATOS 重影/沙盘 7 区 PLATEAU/109 灰块光斑/黑牌护城河）+ 60fps 录屏 + 全仓 20 包 Exit Gate 终签 | **Claude Opus 5.5** | Claude Opus 5.5 | `p35-3dv2-exit` | **已建树放行 · 立即开窗** | 收官最后一单：清零全部 P0/P1、交付 10 图复拍 + 2 段 60fps 录屏与全仓终验，合入后即邀 Morii 实机预览 |
+| V2-W4 | [P3.5-3D-V2-W4](v2-w4-exit.md) | 4 项 P0 视觉缺陷清零（ATOS 重影/沙盘 7 区 PLATEAU/109 灰块光斑/黑牌护城河）+ 60fps 录屏 + 全仓 20 包 Exit Gate 终签 | **Claude Opus 5.5** | Claude Opus 5.5 | `p35-3dv2-exit` | **已合入 `7705b00`** | 无（4/4 P0 独立审片清零、20 包 1,605 单测 + 47/47 E2E + 184.0 kB 入口 + 2 段 60fps 录屏全过，已可整装预览与签发 `main`） |
