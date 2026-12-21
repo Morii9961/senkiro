@@ -1,0 +1,44 @@
+{
+  "name": "@senkiro/world-3d-renderer",
+  "version": "0.0.0",
+  "private": true,
+  "description": "SENKIRO V3 city-agnostic WebGL2 physically-based rendering engine: real Poly Haven PBR DataArrayTexture, built-surface shading, ray-boxed interior parallax, SSR, physical atmosphere, dual-height lamplight, 6-dir volumetric GI probes, and AgX post-processing.",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    },
+    "./gpu": {
+      "types": "./src/gpu/index.ts",
+      "default": "./src/gpu/index.ts"
+    },
+    "./materials": {
+      "types": "./src/materials/index.ts",
+      "default": "./src/materials/index.ts"
+    },
+    "./shaders": {
+      "types": "./src/shaders/index.ts",
+      "default": "./src/shaders/index.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@senkiro/city-3d-core": "workspace:*",
+    "@senkiro/world-3d-assets": "workspace:*",
+    "n8ao": "^2.1.2",
+    "postprocessing": "^6.39.6",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "@types/three": "0.187.0",
+    "jpeg-js": "0.4.4"
+  }
+}
