@@ -1950,9 +1950,9 @@ export const RAW_HERO_CUTOUT_BOXES = [
   },
   {
     id: 'shibuya',
-    labelJa: '渋谷スクランブル交差点 300m ヒーローボックス',
-    labelZh: '涩谷十字路口 300 m 英雄景箱',
-    widthM: 300,
+    labelJa: '渋谷スクランブル交差点 300m ヒーローボックス（109 西延含む）',
+    labelZh: '涩谷十字路口 450×300 m 英雄景箱（含 109 西延）',
+    widthM: 450,
     depthM: 300,
     centerLon: 139.701457,
     centerLat: 35.658966,
@@ -1961,7 +1961,8 @@ export const RAW_HERO_CUTOUT_BOXES = [
       northM: -37827.921,
     },
     extent6677: {
-      eastMin: -12090.249,
+      // Extended 150 m west (from -12090.249) to fully enclose Shibuya 109 (SB-08 ≈ -12184.4, west apron ≈ -12229).
+      eastMin: -12240.249,
       eastMax: -11790.249,
       northMin: -37977.921,
       northMax: -37677.921,

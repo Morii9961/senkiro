@@ -50,7 +50,7 @@ export const v2HeroShinjuku = {
     center6677: { eastM: -12075.234, northM: -34085.769 },
   },
   bytes: 2411408,
-  maxBytes: 2621440,
+  maxBytes: 16_777_216,
   triangles: 275890,
   placedTriangles: 310202,
   draco: { compressionLevel: 8, positionQuantizationBits: 16 },

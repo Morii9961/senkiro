@@ -120,9 +120,14 @@ describe('P3.5-3D-V2-W1-S1 M1 · 7-ward PLATEAU 2025 registry, CORS guard & coor
     expect(shinjuku.widthM).toBe(300);
     expect(shinjuku.depthM).toBe(300);
     expect(shinjuku.extent6677).toEqual(heroJson.shinjukuSupplement.heroBox.extent6677);
-    expect(shibuya.widthM).toBe(300);
+    // W3-S3: Shibuya cutout extends 150 m west (-12240.249) to enclose Shibuya 109 (SB-08 ≈ -12184.4).
+    expect(shibuya.widthM).toBe(450);
     expect(shibuya.depthM).toBe(300);
-    expect(shibuya.extent6677).toEqual(heroJson.shibuya.heroBox.extent6677);
+    expect(shibuya.extent6677.eastMin).toBe(-12240.249);
+    expect(shibuya.extent6677.eastMin).toBeLessThan(-12229);
+    expect(shibuya.extent6677.eastMax).toBe(heroJson.shibuya.heroBox.extent6677.eastMax);
+    expect(shibuya.extent6677.northMin).toBe(heroJson.shibuya.heroBox.extent6677.northMin);
+    expect(shibuya.extent6677.northMax).toBe(heroJson.shibuya.heroBox.extent6677.northMax);
     expect(TOKYO_HUB_FLY_TO_ANCHORS).toHaveLength(heroJson.hubFlyToAnchors.hubs.length);
   });
 

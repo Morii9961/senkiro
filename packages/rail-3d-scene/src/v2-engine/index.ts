@@ -19,6 +19,17 @@ export {
   type V2MountedHeroDiorama,
 } from './hero-diorama-loader.ts';
 export {
+  classifyHeroMaterial,
+  type HeroPbrEmissiveSubrole,
+  type HeroPbrMaterialCategory,
+  type HeroPbrUpgradeContext,
+  type HeroPbrUpgradeHandle,
+  type HeroPbrUpgradeSummary,
+  isProtectedDynamicSlotMaterial,
+  synthesizeMetricBoxUvs,
+  upgradeHeroDioramaMaterials,
+} from './hero-pbr-upgrader.ts';
+export {
   type BindV2DynamicSlotsOptions,
   bindV2DynamicSlots,
   computePlatformClusterFrame,

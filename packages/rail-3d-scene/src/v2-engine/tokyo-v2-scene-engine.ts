@@ -434,6 +434,8 @@ export function createTokyoV2SceneEngine(
   sunLight.shadow.camera.right = 450;
   sunLight.shadow.camera.top = 450;
   sunLight.shadow.camera.bottom = -450;
+  sunLight.shadow.bias = -0.0004;
+  sunLight.shadow.normalBias = 0.04;
   scene.add(sunLight);
   scene.add(sunLight.target);
 
@@ -556,6 +558,14 @@ export function createTokyoV2SceneEngine(
       focus.y + lightDir.y * dist,
       focus.z + lightDir.z * dist,
     );
+    const shadowHalfExtent = mode === 'diorama' ? 240 : 450;
+    if (sunLight.shadow.camera.right !== shadowHalfExtent) {
+      sunLight.shadow.camera.left = -shadowHalfExtent;
+      sunLight.shadow.camera.right = shadowHalfExtent;
+      sunLight.shadow.camera.top = shadowHalfExtent;
+      sunLight.shadow.camera.bottom = -shadowHalfExtent;
+      sunLight.shadow.camera.updateProjectionMatrix();
+    }
     sunLight.color.setHex(lighting.sunLightColorHex);
     sunLight.intensity = lighting.sunLightIntensity;
     sunLight.castShadow =

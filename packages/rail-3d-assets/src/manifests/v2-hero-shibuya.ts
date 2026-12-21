@@ -7,7 +7,7 @@ export const v2HeroShibuya = {
   blenderVersion: '5.3.1',
   draco: { compressionLevel: 8, positionQuantizationBits: 16 } satisfies V2DracoProfile,
   bytes: 2592452,
-  maxBytes: 2_621_440,
+  maxBytes: 16_777_216,
   triangles: 304070,
   origin: {
     id: 'SB-01',

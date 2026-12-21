@@ -28,6 +28,7 @@ import {
   collectGlbResources,
   disposeGlbResources,
 } from '../sim/multi-train-scene-driver.ts';
+import { type HeroPbrUpgradeSummary, upgradeHeroDioramaMaterials } from './hero-pbr-upgrader.ts';
 import {
   bindV2DynamicSlots,
   matchesSlotName,
@@ -217,6 +218,7 @@ export interface V2MountedHeroDiorama extends MountedHeroDiorama {
   readonly hookAttachments: number;
   readonly slotCounts: V2DynamicSlotCounts;
   readonly binding: V2DynamicSlotBinding;
+  readonly pbrUpgrade: HeroPbrUpgradeSummary;
   readonly degradedFixtureKeys: ReadonlyMap<V2SharedFleetKey, string>;
 }
 
@@ -321,6 +323,12 @@ export function createV2HeroDioramaLoader(options: V2HeroDioramaLoaderOptions): 
       hero.userData.groundSource = ground.source;
       hero.updateMatrixWorld(true);
 
+      const pbrUpgrade = upgradeHeroDioramaMaterials(hero, {
+        dioramaId: spec.dioramaId,
+        qualityTier: ctx.qualityTier,
+        registry: ctx.registry,
+      });
+
       const binding = bindV2DynamicSlots(hero, {
         registry: ctx.registry,
         platformId: spec.boardPlatformId,
@@ -338,10 +346,14 @@ export function createV2HeroDioramaLoader(options: V2HeroDioramaLoaderOptions): 
         hookAttachments,
         slotCounts: binding.counts,
         binding,
+        pbrUpgrade: pbrUpgrade.summary,
         degradedFixtureKeys: library.degradedKeys,
         updateBoard: (snapshot) => binding.updateBoard(snapshot),
         updateSolarMinutesJst: (minutes) => binding.updateSolarMinutesJst(minutes),
-        updateSolarAltitude: (altitude) => binding.updateSolarAltitude(altitude),
+        updateSolarAltitude: (altitude) => {
+          binding.updateSolarAltitude(altitude);
+          pbrUpgrade.updateSolarAltitude(altitude);
+        },
         update: (dtSec) => binding.update(dtSec),
         dispose() {
           if (disposed) {
@@ -349,6 +361,7 @@ export function createV2HeroDioramaLoader(options: V2HeroDioramaLoaderOptions): 
           }
           disposed = true;
           binding.dispose();
+          pbrUpgrade.dispose();
           releaseHero();
           hero.clear();
         },
