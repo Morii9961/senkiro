@@ -1,0 +1,3 @@
+# Real-photo assets are byte-exact: SHA-256 in assets/pbr-hdri-manifest.json must match.
+*.jpg binary
+*.hdr binary

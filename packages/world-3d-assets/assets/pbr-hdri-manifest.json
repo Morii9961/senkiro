@@ -1,0 +1,813 @@
+{
+  "schemaVersion": 1,
+  "generator": "packages/world-3d-assets/scripts/fetch-pbr-hdri.mjs",
+  "retrievedAt": "2026-12-21",
+  "source": {
+    "provider": "Poly Haven",
+    "apiBase": "https://api.polyhaven.com",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://polyhaven.com/license"
+  },
+  "processing": {
+    "jpegCodec": "jpeg-js@0.4.4",
+    "textureSize": 1024,
+    "normalMapConvention": "OpenGL (+Y up, Poly Haven nor_gl)",
+    "meanNormalization": {
+      "appliesTo": "diffuse maps of building sets",
+      "method": "neutral detail map: Rec. 709 linear luminance scaled so its mean equals the linear value of sRGB 128, written to R, G and B, clipped at 1",
+      "shaderUse": "albedo = buildingColorLinear * texLinear / targetLinearMean",
+      "targetSrgb8": 128,
+      "targetLinearMean": 0.2158605
+    },
+    "hdri": "copied verbatim (Radiance RLE)"
+  },
+  "totalBytes": 12571681,
+  "pbrSets": [
+    {
+      "id": "wall_concrete",
+      "group": "building",
+      "polyHavenId": "concrete_slab_wall_02",
+      "name": "Concrete Slab Wall 02",
+      "pageUrl": "https://polyhaven.com/a/concrete_slab_wall_02",
+      "authors": ["Amal Kumar"],
+      "license": "CC0-1.0",
+      "physicalSizeM": [2.102, 2.102],
+      "notes": "Precast exterior concrete panel wall.",
+      "maps": {
+        "diff": {
+          "file": "pbr/wall_concrete/diff.jpg",
+          "mime": "image/jpeg",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 164485,
+          "sha256": "d2671e56d3ee345db8dcb46a01e279f6d8f7136e8e63b0a46d72db60f51f0a74",
+          "processing": "mean-normalized, re-encoded q85",
+          "colorSpace": "srgb",
+          "source": {
+            "polyHavenMap": "Diffuse",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_slab_wall_02/concrete_slab_wall_02_diff_1k.jpg",
+            "bytes": 595743,
+            "md5": "5635b2eb7713d796007ed960c5be832b",
+            "sha256": "9a8fa0596f3df64ed18f4e0b90c9fbb52af9ab189081fd91c4aaabda0a672724"
+          },
+          "meanNormalization": {
+            "targetSrgb8": 128,
+            "targetLinearMean": 0.2158605,
+            "gain": 1.158417,
+            "linearMeanBefore": [0.203171, 0.184, 0.159974],
+            "luminanceMeanBefore": 0.186341,
+            "clippedFraction": 0,
+            "linearMeanAfter": [0.216053, 0.216053, 0.216053]
+          }
+        },
+        "nor": {
+          "file": "pbr/wall_concrete/nor.jpg",
+          "mime": "image/jpeg",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 228402,
+          "sha256": "1000cde97a4fbf6c8bd6303b0f0a1c7c154ee55b11f0176a0689070648b83692",
+          "processing": "re-encoded q90",
+          "colorSpace": "linear",
+          "source": {
+            "polyHavenMap": "nor_gl",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_slab_wall_02/concrete_slab_wall_02_nor_gl_1k.jpg",
+            "bytes": 600256,
+            "md5": "9f2a3c1fdd22e9d2619a8adaec1a1579",
+            "sha256": "11d235fe63e790f07c489530f3b8a7232dcfbfbaf46c6165923d71d03914d3e2"
+          },
+          "meanNormalization": null
+        },
+        "rough": {
+          "file": "pbr/wall_concrete/rough.jpg",
+          "mime": "image/jpeg",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 135870,
+          "sha256": "b0bc6de2967c5dd0af2a4f1020482fb60b24c2d9b95f6a344963b2ff3005b7bd",
+          "processing": "re-encoded q85",
+          "colorSpace": "linear",
+          "source": {
+            "polyHavenMap": "Rough",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_slab_wall_02/concrete_slab_wall_02_rough_1k.jpg",
+            "bytes": 490002,
+            "md5": "fae2e38b75d1b028c6486a60e0760e09",
+            "sha256": "4655b5b48ac6edce5bdd42f4b841ce5e75e501a68a640d41fbf549b5d3b36274"
+          },
+          "meanNormalization": null
+        }
+      }
+    },
+    {
+      "id": "wall_tile",
+      "group": "building",
+      "polyHavenId": "rectangular_facade_tiles",
+      "name": "Rectangular Facade Tiles",
+      "pageUrl": "https://polyhaven.com/a/rectangular_facade_tiles",
+      "authors": ["Charlotte Baglioni"],
+      "license": "CC0-1.0",
+      "physicalSizeM": [2, 2],
+      "notes": "Rectangular exterior facade tiles.",
+      "maps": {
+        "diff": {
+          "file": "pbr/wall_tile/diff.jpg",
+          "mime": "image/jpeg",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 174297,
+          "sha256": "3a35241af4543eb15e1380be599a78fbf905db02eb0f6822b68ffa78baeffabd",
+          "processing": "mean-normalized, re-encoded q85",
+          "colorSpace": "srgb",
+          "source": {
+            "polyHavenMap": "Diffuse",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rectangular_facade_tiles/rectangular_facade_tiles_diff_1k.jpg",
+            "bytes": 528739,
+            "md5": "9a4d89351d69057e43ccbed08db9ec01",
+            "sha256": "583eafdfc03da4a74509ba545c5ea808c8bdc6e883763a804fcbe859c120afb9"
+          },
+          "meanNormalization": {
+            "targetSrgb8": 128,
+            "targetLinearMean": 0.2158605,
+            "gain": 2.354697,
+            "linearMeanBefore": [0.097433, 0.091419, 0.077221],
+            "luminanceMeanBefore": 0.091672,
+            "clippedFraction": 0,
+            "linearMeanAfter": [0.215997, 0.215997, 0.215997]
+          }
+        },
+        "nor": {
+          "file": "pbr/wall_tile/nor.jpg",
+          "mime": "image/jpeg",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 453439,
+          "sha256": "1a6f1a3db05c375edd1689593088de449fd73a643635dc705f7c319f2e33488f",
+          "processing": "re-encoded q90",
+          "colorSpace": "linear",
+          "source": {
+            "polyHavenMap": "nor_gl",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rectangular_facade_tiles/rectangular_facade_tiles_nor_gl_1k.jpg",
+            "bytes": 819898,
+            "md5": "623a0d084940750c1e48ddee95ad54b8",
+            "sha256": "8a7d8db468fe5bd37a2fc14ff6012855b14bec03dd413e034a376902a723b44c"
+          },
+          "meanNormalization": null
+        },
+        "rough": {
+          "file": "pbr/wall_tile/rough.jpg",
+          "mime": "image/jpeg",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 64657,
+          "sha256": "c5cb38ec19d7f4a43e30d36d1f7c353744ff6ec9b762fe28fa3b95f0de5c6307",
+          "processing": "re-encoded q85",
+          "colorSpace": "linear",
+          "source": {
+            "polyHavenMap": "Rough",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rectangular_facade_tiles/rectangular_facade_tiles_rough_1k.jpg",
+            "bytes": 248134,
+            "md5": "c7498f7900353fbdb65468e0ea270499",
+            "sha256": "9ae8bcd63f78799abc5c2f182bb6c6804031bf8d47e0f2a9c9c2c3d2d4cec5cc"
+          },
+          "meanNormalization": null
+        }
+      }
+    },
+    {
+      "id": "wall_plaster",
+      "group": "building",
+      "polyHavenId": "plastered_wall_02",
+      "name": "Plastered Wall 02",
+      "pageUrl": "https://polyhaven.com/a/plastered_wall_02",
+      "authors": ["Charlotte Baglioni"],
+      "license": "CC0-1.0",
+      "physicalSizeM": [2.23, 2.23],
+      "notes": "Weathered exterior plaster.",
+      "maps": {
+        "diff": {
+          "file": "pbr/wall_plaster/diff.jpg",
+          "mime": "image/jpeg",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 74247,
+          "sha256": "206415dea4922ef6a8060291590d932ef1b6dbac2b2d06e8f0922067631ddea9",
+          "processing": "mean-normalized, re-encoded q85",
+          "colorSpace": "srgb",
+          "source": {
+            "polyHavenMap": "Diffuse",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/plastered_wall_02/plastered_wall_02_diff_1k.jpg",
+            "bytes": 436395,
+            "md5": "3ca0d02e87ad5c6eb21efa4b05b7748e",
+            "sha256": "0a316ffd3f953a902325c06afb5a5863bbf71d13a353f9d85378562adca79603"
+          },
+          "meanNormalization": {
+            "targetSrgb8": 128,
+            "targetLinearMean": 0.2158605,
+            "gain": 0.485423,
+            "linearMeanBefore": [0.494645, 0.437698, 0.366793],
+            "luminanceMeanBefore": 0.444685,
+            "clippedFraction": 0,
+            "linearMeanAfter": [0.216266, 0.216266, 0.216266]
+          }
+        },
+        "nor": {
+          "file": "pbr/wall_plaster/nor.jpg",
+          "mime": "image/jpeg",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 477335,
+          "sha256": "edbef0b19169f102f191dfb6093f31fa4f8bd714d3fbbfbfb4a7ccd029dc5008",
+          "processing": "re-encoded q90",
+          "colorSpace": "linear",
+          "source": {
+            "polyHavenMap": "nor_gl",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/plastered_wall_02/plastered_wall_02_nor_gl_1k.jpg",
+            "bytes": 960241,
+            "md5": "5419137dd937f95a849b884258fb8bb5",
+            "sha256": "0f1b4ea0c4707ea133f133c020923bddd8610a43a153281dad15d49f39ad9624"
+          },
+          "meanNormalization": null
+        },
+        "rough": {
+          "file": "pbr/wall_plaster/rough.jpg",
+          "mime": "image/jpeg",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 31817,
+          "sha256": "1e440726ef7cb538da56c63e176996679d41112688b14160ff4019d2abb8caba",
+          "processing": "re-encoded q85",
+          "colorSpace": "linear",
+          "source": {
+            "polyHavenMap": "Rough",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/plastered_wall_02/plastered_wall_02_rough_1k.jpg",
+            "bytes": 173930,
+            "md5": "2d4a4a40491eb5a115c086bb65aba32c",
+            "sha256": "6c317c0e647b02259601690bd33501bbc825858c6d1715cd0f8f46a5b51f6db4"
+          },
+          "meanNormalization": null
+        }
+      }
+    },
+    {
+      "id": "wall_brick",
+      "group": "building",
+      "polyHavenId": "brick_wall_001",
+      "name": "Brick Wall 001",
+      "pageUrl": "https://polyhaven.com/a/brick_wall_001",
+      "authors": ["Dimitrios Savva", "Rob Tuytel"],
+      "license": "CC0-1.0",
+      "physicalSizeM": [3, 3],
+      "notes": "Clean fired brick wall.",
+      "maps": {
+        "diff": {
+          "file": "pbr/wall_brick/diff.jpg",
+          "mime": "image/jpeg",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 297103,
+          "sha256": "71518596609d931255ab4e6c5ab9f2db3503977082a30ef30967f631d1e25bbc",
+          "processing": "mean-normalized, re-encoded q85",
+          "colorSpace": "srgb",
+          "source": {
+            "polyHavenMap": "Diffuse",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brick_wall_001/brick_wall_001_diffuse_1k.jpg",
+            "bytes": 574381,
+            "md5": "955d2d4500eb549be0f2873305782798",
+            "sha256": "6a1233ec0186703de830354d89f122991e61e67fb67e0846c7eaf6c5aefea902"
+          },
+          "meanNormalization": {
+            "targetSrgb8": 128,
+            "targetLinearMean": 0.2158605,
+            "gain": 2.459885,
+            "linearMeanBefore": [0.139083, 0.076228, 0.050757],
+            "luminanceMeanBefore": 0.087752,
+            "clippedFraction": 0.00015,
+            "linearMeanAfter": [0.216113, 0.216113, 0.216113]
+          }
+        },
+        "nor": {
+          "file": "pbr/wall_brick/nor.jpg",
+          "mime": "image/jpeg",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 295279,
+          "sha256": "8afbe3919308b168a6b7235fe7b930f670cfffa1a34de39ee790d55c9d7bda09",
+          "processing": "verbatim",
+          "colorSpace": "linear",
+          "source": {
+            "polyHavenMap": "nor_gl",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brick_wall_001/brick_wall_001_nor_gl_1k.jpg",
+            "bytes": 295279,
+            "md5": "be151875ed0897fc716aeef6daac8bd5",
+            "sha256": "8afbe3919308b168a6b7235fe7b930f670cfffa1a34de39ee790d55c9d7bda09"
+          },
+          "meanNormalization": null
+        },
+        "rough": {
+          "file": "pbr/wall_brick/rough.jpg",
+          "mime": "image/jpeg",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 123586,
+          "sha256": "e9250685a26e33be630c3850e587157504769c25390f6d1ac212cab07cb3df44",
+          "processing": "re-encoded q85",
+          "colorSpace": "linear",
+          "source": {
+            "polyHavenMap": "Rough",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brick_wall_001/brick_wall_001_rough_1k.jpg",
+            "bytes": 211093,
+            "md5": "618ceca60a4321aecc6d61eebe53d551",
+            "sha256": "a23342b02e6c5af106aaece16130aa9153a801cb1a84d5f3e0d06ce248677f38"
+          },
+          "meanNormalization": null
+        }
+      }
+    },
+    {
+      "id": "wall_siding",
+      "group": "building",
+      "polyHavenId": "box_profile_metal_sheet",
+      "name": "Box Profile Metal Sheet",
+      "pageUrl": "https://polyhaven.com/a/box_profile_metal_sheet",
+      "authors": ["Amal Kumar"],
+      "license": "CC0-1.0",
+      "physicalSizeM": [2, 2],
+      "notes": "Box-profile sheet-metal siding.",
+      "maps": {
+        "diff": {
+          "file": "pbr/wall_siding/diff.jpg",
+          "mime": "image/jpeg",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 92335,
+          "sha256": "9ec0e94403fed57d3ee0abc267921e34b7a972057473181bf62499c48002f1fc",
+          "processing": "mean-normalized, re-encoded q85",
+          "colorSpace": "srgb",
+          "source": {
+            "polyHavenMap": "Diffuse",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/box_profile_metal_sheet/box_profile_metal_sheet_diff_1k.jpg",
+            "bytes": 346711,
+            "md5": "478efb2f3594434ac12eeaad9096cf67",
+            "sha256": "c2c3643bb2e07554f805f56525ec2ffbc23117be95e324af46ac98f56fa7961f"
+          },
+          "meanNormalization": {
+            "targetSrgb8": 128,
+            "targetLinearMean": 0.2158605,
+            "gain": 4.836683,
+            "linearMeanBefore": [0.144013, 0.018732, 0.008528],
+            "luminanceMeanBefore": 0.04463,
+            "clippedFraction": 0.000175,
+            "linearMeanAfter": [0.216139, 0.216139, 0.216139]
+          }
+        },
+        "nor": {
+          "file": "pbr/wall_siding/nor.jpg",
+          "mime": "image/jpeg",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 251378,
+          "sha256": "0643ac33992310998bf733b44618bc8fa350031f189ab51440e168391ebad777",
+          "processing": "re-encoded q90",
+          "colorSpace": "linear",
+          "source": {
+            "polyHavenMap": "nor_gl",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/box_profile_metal_sheet/box_profile_metal_sheet_nor_gl_1k.jpg",
+            "bytes": 550993,
+            "md5": "ac870b33c1f09ae1b95b550a07a30f10",
+            "sha256": "9cc5ca3135164dbc4eef21cf12ea488b02ce7ec252dc2b803be14eb7c3719fcb"
+          },
+          "meanNormalization": null
+        },
+        "rough": {
+          "file": "pbr/wall_siding/rough.jpg",
+          "mime": "image/jpeg",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 183376,
+          "sha256": "afe9302dca8a6439ae66ce9915cb3678060e4b88032ceec7926e2d024830ccbb",
+          "processing": "re-encoded q85",
+          "colorSpace": "linear",
+          "source": {
+            "polyHavenMap": "Rough",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/box_profile_metal_sheet/box_profile_metal_sheet_rough_1k.jpg",
+            "bytes": 598232,
+            "md5": "2d7f6e3c74c72c472915b3b60cc800cd",
+            "sha256": "bdff53193514473fee81bcab6ef75dd0a4c8ff392ae9de8d603050bb2ac4a8f0"
+          },
+          "meanNormalization": null
+        }
+      }
+    },
+    {
+      "id": "roof_concrete",
+      "group": "building",
+      "polyHavenId": "concrete_floor_worn_001",
+      "name": "Concrete Floor Worn 001",
+      "pageUrl": "https://polyhaven.com/a/concrete_floor_worn_001",
+      "authors": ["Dimitrios Savva", "Rico Cilliers"],
+      "license": "CC0-1.0",
+      "physicalSizeM": [3, 3],
+      "notes": "Worn concrete slab, used for flat concrete roofs.",
+      "maps": {
+        "diff": {
+          "file": "pbr/roof_concrete/diff.jpg",
+          "mime": "image/jpeg",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 139138,
+          "sha256": "a25283047b4d0d698e14db0a39a557853f1abb7e39a679d2fc0e0539edecc5f7",
+          "processing": "mean-normalized, re-encoded q85",
+          "colorSpace": "srgb",
+          "source": {
+            "polyHavenMap": "Diffuse",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_floor_worn_001/concrete_floor_worn_001_diff_1k.jpg",
+            "bytes": 118806,
+            "md5": "e35597cca586150b1ab2aa9a331a39c5",
+            "sha256": "6e40c0fc908f4d66431836f5abe203f3a4eb064e88824378a91a46a26e2f464c"
+          },
+          "meanNormalization": {
+            "targetSrgb8": 128,
+            "targetLinearMean": 0.2158605,
+            "gain": 2.307772,
+            "linearMeanBefore": [0.092886, 0.094166, 0.089215],
+            "luminanceMeanBefore": 0.093536,
+            "clippedFraction": 0,
+            "linearMeanAfter": [0.215897, 0.215897, 0.215897]
+          }
+        },
+        "nor": {
+          "file": "pbr/roof_concrete/nor.jpg",
+          "mime": "image/jpeg",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 110906,
+          "sha256": "523bd94a1be5dd2f11c2ae2b7d7c77445cf5bd9e41604db515a7c8364dcba067",
+          "processing": "verbatim",
+          "colorSpace": "linear",
+          "source": {
+            "polyHavenMap": "nor_gl",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_floor_worn_001/concrete_floor_worn_001_nor_gl_1k.jpg",
+            "bytes": 110906,
+            "md5": "9de6626758f8793b71182b892c110827",
+            "sha256": "523bd94a1be5dd2f11c2ae2b7d7c77445cf5bd9e41604db515a7c8364dcba067"
+          },
+          "meanNormalization": null
+        },
+        "rough": {
+          "file": "pbr/roof_concrete/rough.jpg",
+          "mime": "image/jpeg",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 181942,
+          "sha256": "069efe4ca018e0ef61fd8cc9964395ba8272284ae239da68d7f87988e2e9f488",
+          "processing": "verbatim",
+          "colorSpace": "linear",
+          "source": {
+            "polyHavenMap": "Rough",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_floor_worn_001/concrete_floor_worn_001_rough_1k.jpg",
+            "bytes": 181942,
+            "md5": "b158eae73029ac6a849481274a0e1b35",
+            "sha256": "069efe4ca018e0ef61fd8cc9964395ba8272284ae239da68d7f87988e2e9f488"
+          },
+          "meanNormalization": null
+        }
+      }
+    },
+    {
+      "id": "asphalt_worn",
+      "group": "ground",
+      "polyHavenId": "asphalt_02",
+      "name": "Asphalt 02",
+      "pageUrl": "https://polyhaven.com/a/asphalt_02",
+      "authors": ["Rob Tuytel"],
+      "license": "CC0-1.0",
+      "physicalSizeM": [3, 3],
+      "notes": "Weathered road asphalt.",
+      "maps": {
+        "diff": {
+          "file": "pbr/asphalt_worn/diff.jpg",
+          "mime": "image/jpeg",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 448341,
+          "sha256": "051d9a19dc69543d2d2b0ebe533b0b0684584ad26f7042b5954cebccb6e27bbe",
+          "processing": "re-encoded q85",
+          "colorSpace": "srgb",
+          "source": {
+            "polyHavenMap": "Diffuse",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_02/asphalt_02_diff_1k.jpg",
+            "bytes": 731707,
+            "md5": "fa19772d4817754c3efab708c651f5a8",
+            "sha256": "1aa5ce99f58a625c71d48cfc3e68b65ca85ccb00f39e045c0a928608a0ea25ed"
+          },
+          "meanNormalization": null
+        },
+        "nor": {
+          "file": "pbr/asphalt_worn/nor.jpg",
+          "mime": "image/jpeg",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 926404,
+          "sha256": "62f6699d15d028aac1feb7b7c01ffa0e2b8f506a92ae5bd18a10137aabc7dd6a",
+          "processing": "re-encoded q90",
+          "colorSpace": "linear",
+          "source": {
+            "polyHavenMap": "nor_gl",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_02/asphalt_02_nor_gl_1k.jpg",
+            "bytes": 1240122,
+            "md5": "338da8de636ea36133170578cac82e8e",
+            "sha256": "42a1c381b53204e83a982db2864479a30bc127bbdeebb1006f8ee51bff099df3"
+          },
+          "meanNormalization": null
+        },
+        "rough": {
+          "file": "pbr/asphalt_worn/rough.jpg",
+          "mime": "image/jpeg",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 332289,
+          "sha256": "abd58ee72be45737f4fe651337c981659cfa1447300b294385267bd24bc3de22",
+          "processing": "re-encoded q85",
+          "colorSpace": "linear",
+          "source": {
+            "polyHavenMap": "Rough",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_02/asphalt_02_rough_1k.jpg",
+            "bytes": 544032,
+            "md5": "ec80a2929797c1b3ffc121c4f665585a",
+            "sha256": "70ba3edc65525eb4dc366cf010ca7ae0bd34e0251ff0225c2dad627a873d0712"
+          },
+          "meanNormalization": null
+        }
+      }
+    },
+    {
+      "id": "pavers_tactile",
+      "group": "ground",
+      "polyHavenId": "interlocking_concrete_pavers",
+      "name": "Interlocking Concrete Pavers",
+      "pageUrl": "https://polyhaven.com/a/interlocking_concrete_pavers",
+      "authors": ["Amal Kumar"],
+      "license": "CC0-1.0",
+      "physicalSizeM": [1.8, 1.8],
+      "notes": "Interlocking concrete sidewalk pavers. The Poly Haven catalog (checked 2026-12-21) has no tactile paving texture; tactile strips must come from their own geometry or decals, not from this set.",
+      "maps": {
+        "diff": {
+          "file": "pbr/pavers_tactile/diff.jpg",
+          "mime": "image/jpeg",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 200420,
+          "sha256": "ec3a825743fa3de5a001895502863d6ef091ef066bbb7703daf00b764de8722c",
+          "processing": "re-encoded q85",
+          "colorSpace": "srgb",
+          "source": {
+            "polyHavenMap": "Diffuse",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/interlocking_concrete_pavers/interlocking_concrete_pavers_diff_1k.jpg",
+            "bytes": 693979,
+            "md5": "5b87a284763747870b74cc589080d227",
+            "sha256": "fdfaa21e5a5172e8a0fa0d4d1e9b208c406d72811bd2e76dde32c46c5f6d0c32"
+          },
+          "meanNormalization": null
+        },
+        "nor": {
+          "file": "pbr/pavers_tactile/nor.jpg",
+          "mime": "image/jpeg",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 586541,
+          "sha256": "55bd1a02d84d921e075f74b5302f684073f03092324b12c0d3ff5ade9441013f",
+          "processing": "re-encoded q90",
+          "colorSpace": "linear",
+          "source": {
+            "polyHavenMap": "nor_gl",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/interlocking_concrete_pavers/interlocking_concrete_pavers_nor_gl_1k.jpg",
+            "bytes": 1077102,
+            "md5": "b8f2196f4c1919068dfd9cab9e651ba5",
+            "sha256": "4623c6181bc051cc5d449c343754d22887f452254f49369695ee0e3c4e47a218"
+          },
+          "meanNormalization": null
+        },
+        "rough": {
+          "file": "pbr/pavers_tactile/rough.jpg",
+          "mime": "image/jpeg",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 104847,
+          "sha256": "c6764021b5d0eff9aae30ed4bae97c44de7e156c98e61028e386485f63cda619",
+          "processing": "re-encoded q85",
+          "colorSpace": "linear",
+          "source": {
+            "polyHavenMap": "Rough",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/interlocking_concrete_pavers/interlocking_concrete_pavers_rough_1k.jpg",
+            "bytes": 414468,
+            "md5": "052f1fd8e643ad4c70c4f0bbe94b4b4c",
+            "sha256": "3d4cfe14286af82dc164a027108ed6d936a1484bba65a8990c11350a47b55159"
+          },
+          "meanNormalization": null
+        }
+      }
+    },
+    {
+      "id": "gravel_ballast",
+      "group": "ground",
+      "polyHavenId": "gravel_stones",
+      "name": "Gravel Stones",
+      "pageUrl": "https://polyhaven.com/a/gravel_stones",
+      "authors": ["Amal Kumar"],
+      "license": "CC0-1.0",
+      "physicalSizeM": [2, 2],
+      "notes": "Coarse grey gravel used for track ballast.",
+      "maps": {
+        "diff": {
+          "file": "pbr/gravel_ballast/diff.jpg",
+          "mime": "image/jpeg",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 272268,
+          "sha256": "76f8c434c737d02daa87873e70998882be39186b1d7bdec194e535c84965f1e0",
+          "processing": "re-encoded q85",
+          "colorSpace": "srgb",
+          "source": {
+            "polyHavenMap": "Diffuse",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/gravel_stones/gravel_stones_diff_1k.jpg",
+            "bytes": 802344,
+            "md5": "0e04ba65c86cbc55554877bad6a40354",
+            "sha256": "b77a4c0824f4c860b9230949baca764fdb0651fa0016b2644cd07490f82fac43"
+          },
+          "meanNormalization": null
+        },
+        "nor": {
+          "file": "pbr/gravel_ballast/nor.jpg",
+          "mime": "image/jpeg",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 1075064,
+          "sha256": "9d2f3da2bddb0f3bd38c78e4718be230ce544202f06cf3fca2bc0a51f60c13c9",
+          "processing": "re-encoded q90",
+          "colorSpace": "linear",
+          "source": {
+            "polyHavenMap": "nor_gl",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/gravel_stones/gravel_stones_nor_gl_1k.jpg",
+            "bytes": 1485214,
+            "md5": "ae11c45b9bf93346c4b521ab02ec165d",
+            "sha256": "49b4a592f021e7eb44f1638be5309ef6f0c3c8a51e7c857ffb54dc4836a8a070"
+          },
+          "meanNormalization": null
+        },
+        "rough": {
+          "file": "pbr/gravel_ballast/rough.jpg",
+          "mime": "image/jpeg",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 214171,
+          "sha256": "7b3d68541e6a416514bf68fbc8515524ec91b446623a2d9fa48cce612036a77d",
+          "processing": "re-encoded q85",
+          "colorSpace": "linear",
+          "source": {
+            "polyHavenMap": "Rough",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/gravel_stones/gravel_stones_rough_1k.jpg",
+            "bytes": 643561,
+            "md5": "c1447058cea79417f1d19a4d8be8be28",
+            "sha256": "874b326f617f4ce59b3522871482dfc569d37624d1948f521a46d7668bdef950"
+          },
+          "meanNormalization": null
+        }
+      }
+    },
+    {
+      "id": "metal_plate_brushed",
+      "group": "ground",
+      "polyHavenId": "metal_plate",
+      "name": "Metal Plate",
+      "pageUrl": "https://polyhaven.com/a/metal_plate",
+      "authors": ["Rob Tuytel"],
+      "license": "CC0-1.0",
+      "physicalSizeM": [0.5, 0.5],
+      "notes": "The Poly Haven catalog (checked 2026-12-21) has no brushed-steel texture; this is its patterned steel floor plate.",
+      "maps": {
+        "diff": {
+          "file": "pbr/metal_plate_brushed/diff.jpg",
+          "mime": "image/jpeg",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 218126,
+          "sha256": "e8b95b8b9824b1a5e0ccca11f824901e78a656ad9e11379be8d70c12b518eca7",
+          "processing": "re-encoded q85",
+          "colorSpace": "srgb",
+          "source": {
+            "polyHavenMap": "Diffuse",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/metal_plate/metal_plate_diff_1k.jpg",
+            "bytes": 692234,
+            "md5": "bd9daf4c04046ca392a38b8df955ed26",
+            "sha256": "c6b6739eac2c75ccc898e753d7833df24eafbdb9aa92fb6eabfb92abd1a680a5"
+          },
+          "meanNormalization": null
+        },
+        "nor": {
+          "file": "pbr/metal_plate_brushed/nor.jpg",
+          "mime": "image/jpeg",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 355928,
+          "sha256": "33f488dee6ca9ba54825da663afd6421e76c1381e3b0dbffb37a1d32a10e3cd4",
+          "processing": "re-encoded q90",
+          "colorSpace": "linear",
+          "source": {
+            "polyHavenMap": "nor_gl",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/metal_plate/metal_plate_nor_gl_1k.jpg",
+            "bytes": 770307,
+            "md5": "d379e66130ad6ccff217ac9b13de935d",
+            "sha256": "994f851a84d52b51e97906021a1b7070ee6eac9a789fef041132268de47d8e6b"
+          },
+          "meanNormalization": null
+        },
+        "rough": {
+          "file": "pbr/metal_plate_brushed/rough.jpg",
+          "mime": "image/jpeg",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 295287,
+          "sha256": "0ec4e6b3abe886ec55a3e77223ab399d07d5e6e03b1950510e7cdfebb9a19811",
+          "processing": "re-encoded q85",
+          "colorSpace": "linear",
+          "source": {
+            "polyHavenMap": "Rough",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/metal_plate/metal_plate_rough_1k.jpg",
+            "bytes": 775206,
+            "md5": "6e1c8672d804b90546a23db621515b16",
+            "sha256": "756308485ce742a52831453c296452f48cf0adead7d85adfffd34c08dce23ec1"
+          },
+          "meanNormalization": null
+        }
+      }
+    }
+  ],
+  "hdris": [
+    {
+      "id": "day_puresky",
+      "timeOfDay": "day",
+      "polyHavenId": "kloofendal_38d_partly_cloudy_puresky",
+      "name": "Kloofendal 38d Partly Cloudy (Pure Sky)",
+      "pageUrl": "https://polyhaven.com/a/kloofendal_38d_partly_cloudy_puresky",
+      "authors": ["Greg Zaal", "Jarod Guest"],
+      "license": "CC0-1.0",
+      "file": "hdri/day_puresky.hdr",
+      "mime": "image/vnd.radiance",
+      "width": 1024,
+      "height": 512,
+      "bytes": 1366191,
+      "sha256": "78882f3e560d7f6f2856f5ff071c52da51098507c391fdbb811dc9f79c403704",
+      "processing": "verbatim",
+      "source": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/kloofendal_38d_partly_cloudy_puresky_1k.hdr",
+        "bytes": 1366191,
+        "md5": "48d6eb05802512ceb8a0ed76af646702",
+        "sha256": "78882f3e560d7f6f2856f5ff071c52da51098507c391fdbb811dc9f79c403704"
+      }
+    },
+    {
+      "id": "dusk_puresky",
+      "timeOfDay": "dusk",
+      "polyHavenId": "qwantani_dusk_1_puresky",
+      "name": "Qwantani Dusk 1 (Pure Sky)",
+      "pageUrl": "https://polyhaven.com/a/qwantani_dusk_1_puresky",
+      "authors": ["Greg Zaal", "Jarod Guest"],
+      "license": "CC0-1.0",
+      "file": "hdri/dusk_puresky.hdr",
+      "mime": "image/vnd.radiance",
+      "width": 1024,
+      "height": 512,
+      "bytes": 952192,
+      "sha256": "0eadb9f1293864bb48680ae8012dff8f22b55228ac30eafd7d63a32a374a61eb",
+      "processing": "verbatim",
+      "source": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/qwantani_dusk_1_puresky_1k.hdr",
+        "bytes": 952192,
+        "md5": "cb1f0fbae91740c0379ec1a5d646df74",
+        "sha256": "0eadb9f1293864bb48680ae8012dff8f22b55228ac30eafd7d63a32a374a61eb"
+      }
+    },
+    {
+      "id": "night_station",
+      "timeOfDay": "night",
+      "polyHavenId": "dresden_station_night",
+      "name": "Dresden Station Night",
+      "pageUrl": "https://polyhaven.com/a/dresden_station_night",
+      "authors": ["Greg Zaal"],
+      "license": "CC0-1.0",
+      "file": "hdri/night_station.hdr",
+      "mime": "image/vnd.radiance",
+      "width": 1024,
+      "height": 512,
+      "bytes": 1744020,
+      "sha256": "dc4e77f2cb039118e88e67d21410b676046b85169aa1d59982db137aeb9cf173",
+      "processing": "verbatim",
+      "source": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/dresden_station_night_1k.hdr",
+        "bytes": 1744020,
+        "md5": "69a3138edfa2905b17777929fd868a35",
+        "sha256": "dc4e77f2cb039118e88e67d21410b676046b85169aa1d59982db137aeb9cf173"
+      }
+    }
+  ]
+}
