@@ -54,14 +54,18 @@ describe('binary16', () => {
   });
 
   it('round-trips every finite half value', () => {
+    const mismatches: number[] = [];
     for (let bits = 0; bits < 0x10000; bits += 1) {
       if ((bits & 0x7c00) === 0x7c00) {
         continue;
       }
       const value = fromHalfFloat(bits);
       const back = toHalfFloat(value);
-      expect(back === bits || (value === 0 && (back & 0x7fff) === 0)).toBe(true);
+      if (!(back === bits || (value === 0 && (back & 0x7fff) === 0))) {
+        mismatches.push(bits);
+      }
     }
+    expect(mismatches).toEqual([]);
   });
 
   it('keeps NaN as NaN', () => {
