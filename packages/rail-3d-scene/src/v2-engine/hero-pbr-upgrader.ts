@@ -628,7 +628,10 @@ function createContactShadowTexture(size: number): THREE.DataTexture {
       const dx = ((x + 0.5) / size) * 2 - 1;
       const dy = ((y + 0.5) / size) * 2 - 1;
       const r = Math.min(1, Math.hypot(dx, dy));
-      const a = (1 - r) ** 1.6;
+      // Full strength under the footprint edge, soft fade across the skirt (the centre is hidden
+      // under the object anyway, so a centre-peaked falloff left only a faint rim).
+      const t = Math.min(1, Math.max(0, (r - 0.42) / 0.58));
+      const a = (1 - t * t * (3 - 2 * t)) ** 1.25;
       const o = (y * size + x) * 4;
       data[o] = 0;
       data[o + 1] = 0;
@@ -1345,6 +1348,7 @@ export function upgradeHeroDioramaMaterials(
   let contactShadows: THREE.InstancedMesh | null = null;
   if (dioramaId === 'shibuya') {
     const footprints: HeroContactFootprint[] = [];
+    const footprintSources: THREE.Mesh[] = [];
     root.traverse((obj) => {
       const mesh = obj as THREE.Mesh;
       if (!mesh.isMesh || Array.isArray(mesh.material)) {
@@ -1353,13 +1357,15 @@ export function upgradeHeroDioramaMaterials(
       const matLower = (mesh.material as THREE.Material).name.toLowerCase();
       const inPlaza = hasAncestorNamed(mesh, /^(hachiko_square|plaza_trees|granite)/i);
       if (inPlaza && /^(bark|concrete|cedar|steel|granite)$/.test(matLower)) {
-        footprints.push(
-          ...collectGroundContactFootprints(mesh, root, {
-            // Box-shaped plinths/planters only expose corner vertices at ground level: a 3 m grid
-            // joins those corners into one footprint (trunks stay separate on a 2 m grid).
-            cellM: matLower === 'bark' ? 2.0 : 3.0,
-          }),
-        );
+        const found = collectGroundContactFootprints(mesh, root, {
+          // Box-shaped plinths/planters only expose corner vertices at ground level: a 3 m grid
+          // joins those corners into one footprint (trunks stay separate on a 2 m grid).
+          cellM: matLower === 'bark' ? 2.0 : 3.0,
+        });
+        for (const fp of found) {
+          footprints.push(fp);
+          footprintSources.push(mesh);
+        }
       }
     });
     if (footprints.length > 0) {
@@ -1374,7 +1380,7 @@ export function upgradeHeroDioramaMaterials(
         map: tex,
         color: 0x000000,
         transparent: true,
-        opacity: 0.62,
+        opacity: 0.58,
         depthWrite: false,
         polygonOffset: true,
         polygonOffsetFactor: -2,
@@ -1388,10 +1394,55 @@ export function upgradeHeroDioramaMaterials(
       blobs.castShadow = false;
       blobs.receiveShadow = false;
       const m = new THREE.Matrix4();
+      // Seat each blob on the walkable surface around the object (plaza paving can sit above an
+      // object's buried base): cast down just outside the footprint, ignoring the object itself.
+      const groundCandidates: THREE.Object3D[] = [];
+      root.traverse((obj) => {
+        const mesh = obj as THREE.Mesh;
+        if (mesh.isMesh && !(mesh as THREE.InstancedMesh).isInstancedMesh) {
+          const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+          if (mats.every((mat) => !mat.transparent)) {
+            groundCandidates.push(mesh);
+          }
+        }
+      });
+      root.updateWorldMatrix(true, true);
+      const raycaster = new THREE.Raycaster();
+      const down = new THREE.Vector3(0, -1, 0);
+      const surfaceYAt = (fp: HeroContactFootprint, source: THREE.Mesh | undefined): number => {
+        let best = fp.groundY;
+        for (const [dx, dz] of [
+          [1, 1],
+          [1, -1],
+          [-1, 1],
+          [-1, -1],
+        ] as const) {
+          const origin = root.localToWorld(
+            new THREE.Vector3(
+              fp.x + dx * (fp.halfX + 0.6),
+              fp.groundY + 2.5,
+              fp.z + dz * (fp.halfZ + 0.6),
+            ),
+          );
+          raycaster.set(origin, down);
+          raycaster.far = 3.5;
+          const hit = raycaster
+            .intersectObjects(groundCandidates, false)
+            .find((h) => h.object !== source);
+          if (hit) {
+            const y = root.worldToLocal(hit.point.clone()).y;
+            if (y <= fp.groundY + 1.2) {
+              best = Math.max(best, y);
+            }
+          }
+        }
+        return best;
+      };
       footprints.forEach((fp, i) => {
         const sx = Math.max(1.2, fp.halfX * 2 + 1.8);
         const sz = Math.max(1.2, fp.halfZ * 2 + 1.8);
-        m.makeScale(sx, 1, sz).setPosition(fp.x, fp.groundY + 0.02, fp.z);
+        const surfaceY = surfaceYAt(fp, footprintSources[i]);
+        m.makeScale(sx, 1, sz).setPosition(fp.x, surfaceY + 0.03, fp.z);
         blobs.setMatrixAt(i, m);
       });
       blobs.instanceMatrix.needsUpdate = true;
