@@ -78,27 +78,31 @@ function fakeLoader(): GltfLoaderLike & { readonly disposeSpy: ReturnType<typeof
 }
 
 describe('P3.5-3D-V2-W3-S2 · v2-hero-loaders runtime', () => {
-  it('resolves every merged W2-S3 GLB through the lazy glob and reports hero GLBs as absent', () => {
+  it('resolves every merged W2-S3 GLB and auto-discovers both merged hero GLBs through the lazy glob', () => {
     for (const asset of Object.values(v2AllSharedFleetAssets)) {
       expect(resolveV2GlbUrl(asset.glbPath), asset.glbPath).not.toBeNull();
     }
     expect(resolveV2GlbUrl(V2_FLEET_CONSIST_GLB_PATHS['E235-0'])).not.toBeNull();
-    // Until W2-S1 / W2-S2 merge, the frozen production paths are not in the asset graph.
-    expect(resolveV2GlbUrl(V2_HERO_DIORAMA_SPECS.shinjuku.glbPath)).toBeNull();
-    expect(resolveV2GlbUrl(V2_HERO_DIORAMA_SPECS.shibuya.glbPath)).toBeNull();
+    expect(resolveV2GlbUrl(V2_HERO_DIORAMA_SPECS.shinjuku.glbPath)).not.toBeNull();
+    expect(resolveV2GlbUrl(V2_HERO_DIORAMA_SPECS.shibuya.glbPath)).not.toBeNull();
     const runtime = createV2HeroRuntime();
-    expect(runtime.heroDioramaLoader.supports('shinjuku')).toBe(false);
-    expect(runtime.heroDioramaLoader.supports('shibuya')).toBe(false);
+    expect(runtime.heroDioramaLoader.supports('shinjuku')).toBe(true);
+    expect(runtime.heroDioramaLoader.supports('shibuya')).toBe(true);
     runtime.dispose();
   });
 
-  it('auto-discovers a hero GLB once it appears at its frozen path', () => {
-    const runtime = createV2HeroRuntime({
+  it('honestly falls back to unsupported when glbUrls is empty and supports partial hero availability', () => {
+    const emptyRuntime = createV2HeroRuntime({ glbUrls: {} });
+    expect(emptyRuntime.heroDioramaLoader.supports('shinjuku')).toBe(false);
+    expect(emptyRuntime.heroDioramaLoader.supports('shibuya')).toBe(false);
+    emptyRuntime.dispose();
+
+    const partialRuntime = createV2HeroRuntime({
       glbUrls: fakeUrls([V2_HERO_DIORAMA_SPECS.shinjuku.glbPath]),
     });
-    expect(runtime.heroDioramaLoader.supports('shinjuku')).toBe(true);
-    expect(runtime.heroDioramaLoader.supports('shibuya')).toBe(false);
-    runtime.dispose();
+    expect(partialRuntime.heroDioramaLoader.supports('shinjuku')).toBe(true);
+    expect(partialRuntime.heroDioramaLoader.supports('shibuya')).toBe(false);
+    partialRuntime.dispose();
   });
 
   it('stays inert when headless: no loader, no fixtures, proxy fleet', async () => {

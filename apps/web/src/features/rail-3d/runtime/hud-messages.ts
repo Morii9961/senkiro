@@ -96,6 +96,7 @@ export interface Rail3dHudMessages {
     readonly dioramaPlacard: {
       readonly shinjukuTitle: string;
       readonly shibuyaTitle: string;
+      readonly mountedNotice: string;
       readonly baseOnlyNotice: string;
       readonly freeCameraHint: string;
       readonly resetCamera: string;
@@ -289,6 +290,7 @@ export const RAIL_3D_HUD_MESSAGES: Readonly<Record<Locale, Rail3dHudMessages>> =
       dioramaPlacard: {
         shinjukuTitle: '新宿 JY17 · 14 番线英雄景箱',
         shibuyaTitle: '涩谷 JY20 · 山手线英雄景箱',
+        mountedNotice: '※ Wave 2 英雄景箱已接入（{anchor} 原点 · PLATEAU 2025 实景底座）',
         baseOnlyNotice:
           '※ 当前为 PLATEAU 2025 实景底座 + 既有机位（精模待 Wave 2 接入），已全面解锁 360° 自由环绕与站台转头',
         freeCameraHint: '自由环绕已解锁 · 拖拽旋转 / 滚轮缩放',
@@ -483,6 +485,7 @@ export const RAIL_3D_HUD_MESSAGES: Readonly<Record<Locale, Rail3dHudMessages>> =
       dioramaPlacard: {
         shinjukuTitle: '新宿 JY17 · 14 番線ジオラマ',
         shibuyaTitle: '渋谷 JY20 · 山手線ジオラマ',
+        mountedNotice: '※ Wave 2 精細モデル接続済み（{anchor} 原点 · PLATEAU 2025 実景ベース）',
         baseOnlyNotice:
           '※ 現在は PLATEAU 2025 実景ベース＋既存視点（精細モデルは Wave 2 接続予定）。360° 自由視点・ホーム首振りを解放済み',
         freeCameraHint: '自由視点解放中 · ドラッグ回転 / ホイール拡縮',
@@ -679,6 +682,7 @@ export const RAIL_3D_HUD_MESSAGES: Readonly<Record<Locale, Rail3dHudMessages>> =
       dioramaPlacard: {
         shinjukuTitle: 'Shinjuku JY17 · Track 14 Diorama',
         shibuyaTitle: 'Shibuya JY20 · Yamanote Diorama',
+        mountedNotice: '※ Wave 2 hero GLB mounted ({anchor} origin · real PLATEAU 2025 base).',
         baseOnlyNotice:
           '※ Showing real PLATEAU 2025 base + cameras (hero GLB awaits Wave 2). Full 360° free orbit & eye-height head-turn unlocked.',
         freeCameraHint: 'Free camera unlocked · Drag to orbit / Wheel zoom',
