@@ -1,0 +1,220 @@
+{
+  "schemaVersion": 1,
+  "cityId": "sapporo-chuo",
+  "displayName": {
+    "ja": "札幌 札幌駅・大通",
+    "en": "Sapporo: Sapporo Station and Odori"
+  },
+  "epsgZone": 6680,
+  "originLonLat": [141.35077778, 43.06861111],
+  "bboxWgs84": {
+    "west": 141.34,
+    "south": 43.054,
+    "east": 141.362,
+    "north": 43.074
+  },
+  "tileSizeM": 256,
+  "verticalDatum": {
+    "target": "orthometric_tp",
+    "geoidModel": "JPGEO2024",
+    "geoidAttributionId": "gsi-jpgeo2024"
+  },
+  "sourceSnapshot": {
+    "plateauCatalogApiUrl": "https://api.plateauview.mlit.go.jp/datacatalog/plateau-datasets",
+    "retrievedAt": "2026-12-21"
+  },
+  "plateauDatasets": [
+    {
+      "catalogId": "01101_bldg_lod2",
+      "name": "建築物モデル（中央区）",
+      "municipalityCode": "01101",
+      "featureType": "bldg",
+      "lod": "2",
+      "year": 2020,
+      "specVersion": "4.1",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/16/06e56d-a2d4-4fe4-ac91-b2762b96e033/01100_sapporo-shi_city_2020_citygml_7_op_bldg_3dtiles_01101_chuo-ku_lod2/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/01100-latest/citygml.zip",
+      "attributionId": "plateau-01100-2020"
+    },
+    {
+      "catalogId": "01102_bldg_lod2",
+      "name": "建築物モデル（北区）",
+      "municipalityCode": "01102",
+      "featureType": "bldg",
+      "lod": "2",
+      "year": 2020,
+      "specVersion": "4.1",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/0d/7900b4-4d6c-4720-8edd-2f129b431235/01100_sapporo-shi_city_2020_citygml_7_op_bldg_3dtiles_01102_kita-ku_lod2/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/01100-latest/citygml.zip",
+      "attributionId": "plateau-01100-2020"
+    },
+    {
+      "catalogId": "01100_tran_lod1",
+      "name": "交通（道路）モデル（札幌市）",
+      "municipalityCode": "01100",
+      "featureType": "tran",
+      "lod": "1",
+      "year": 2020,
+      "specVersion": "4.1",
+      "textured": null,
+      "format": "mvt",
+      "url": "https://assets.cms.plateau.reearth.io/assets/e9/488229-19e2-4644-9b0f-73123fea3277/01100_sapporo-shi_city_2020_citygml_7_op_tran_mvt_lod1/{z}/{x}/{y}.mvt",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/01100-latest/citygml.zip",
+      "attributionId": "plateau-01100-2020"
+    }
+  ],
+  "osmSources": [
+    {
+      "id": "osm-geofabrik-hokkaido",
+      "kind": "geofabrik-pbf",
+      "url": "https://download.geofabrik.de/asia/japan/hokkaido/hokkaido-latest.osm.pbf",
+      "layers": [
+        "roads",
+        "crosswalks",
+        "curbs",
+        "sidewalks",
+        "railways",
+        "trees",
+        "streetlights",
+        "street_furniture",
+        "water"
+      ],
+      "attributionId": "osm-odbl"
+    }
+  ],
+  "gsiDemSources": [
+    {
+      "id": "gsi-dem5a-png",
+      "product": "dem5a",
+      "tileUrlTemplate": "https://cyberjapandata.gsi.go.jp/xyz/dem5a_png/{z}/{x}/{y}.png",
+      "zoom": 15,
+      "encoding": "gsi-elevation-png-0.01m",
+      "priority": 1,
+      "attributionId": "gsi-dem5a"
+    },
+    {
+      "id": "gsi-dem10b-png",
+      "product": "dem10b",
+      "tileUrlTemplate": "https://cyberjapandata.gsi.go.jp/xyz/dem_png/{z}/{x}/{y}.png",
+      "zoom": 14,
+      "encoding": "gsi-elevation-png-0.01m",
+      "priority": 2,
+      "attributionId": "gsi-dem10b"
+    }
+  ],
+  "gsiOrthoSource": {
+    "id": "gsi-seamlessphoto",
+    "tileUrlTemplate": "https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/{z}/{x}/{y}.jpg",
+    "zoom": 18,
+    "attributionId": "gsi-seamlessphoto"
+  },
+  "railCorridors": [
+    {
+      "corridorId": "sapporo-subway-sapporo-odori",
+      "name": {
+        "ja": "札幌市営地下鉄 さっぽろ〜大通",
+        "en": "Sapporo Municipal Subway, Sapporo to Odori"
+      },
+      "lineRefs": [],
+      "anchorSequence": ["sapporo-subway", "odori"],
+      "bufferM": 500
+    }
+  ],
+  "hubs": [
+    {
+      "hubId": "sapporo-station",
+      "name": { "ja": "札幌駅", "en": "Sapporo Station" },
+      "lonLat": [141.35077778, 43.06861111],
+      "radiusM": 600
+    },
+    {
+      "hubId": "odori",
+      "name": { "ja": "大通", "en": "Odori" },
+      "lonLat": [141.35222222, 43.06027778],
+      "radiusM": 500
+    }
+  ],
+  "stationHeroAnchors": [
+    {
+      "anchorId": "sapporo-jr",
+      "stationRef": null,
+      "name": { "ja": "札幌", "en": "Sapporo (JR)" },
+      "lonLat": [141.35077778, 43.06861111],
+      "coordinateAttributionId": "wikidata-q801404"
+    },
+    {
+      "anchorId": "sapporo-subway",
+      "stationRef": null,
+      "name": { "ja": "さっぽろ", "en": "Sapporo (Subway)" },
+      "lonLat": [141.35050833, 43.06645722],
+      "coordinateAttributionId": "wikidata-q7421111"
+    },
+    {
+      "anchorId": "odori",
+      "stationRef": null,
+      "name": { "ja": "大通", "en": "Odori" },
+      "lonLat": [141.35222222, 43.06027778],
+      "coordinateAttributionId": "wikidata-q2365150"
+    }
+  ],
+  "attributions": [
+    {
+      "id": "plateau-01100-2020",
+      "text": "出典：3D都市モデル（Project PLATEAU）札幌市（2020年度）（国土交通省・札幌市）を加工して作成",
+      "url": "https://www.geospatial.jp/ckan/dataset/plateau-01100-sapporo-shi-2020",
+      "license": "公共データ利用規約（第1.0版）/ CC BY 4.0 互換（PLATEAU Site Policy）"
+    },
+    {
+      "id": "osm-odbl",
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "id": "gsi-dem5a",
+      "text": "出典：国土地理院 地理院タイル（標高タイル・基盤地図情報数値標高モデル DEM5A）を加工して作成",
+      "url": "https://maps.gsi.go.jp/development/ichiran.html",
+      "license": "国土地理院コンテンツ利用規約（公共データ利用規約 第1.0版 準拠）"
+    },
+    {
+      "id": "gsi-dem10b",
+      "text": "出典：国土地理院 地理院タイル（標高タイル・基盤地図情報数値標高モデル DEM10B）を加工して作成",
+      "url": "https://maps.gsi.go.jp/development/ichiran.html",
+      "license": "国土地理院コンテンツ利用規約（公共データ利用規約 第1.0版 準拠）"
+    },
+    {
+      "id": "gsi-seamlessphoto",
+      "text": "出典：国土地理院 地理院タイル（全国最新写真（シームレス））",
+      "url": "https://maps.gsi.go.jp/development/ichiran.html",
+      "license": "国土地理院コンテンツ利用規約（公共データ利用規約 第1.0版 準拠）"
+    },
+    {
+      "id": "gsi-jpgeo2024",
+      "text": "出典：国土地理院 ジオイド2024日本とその周辺（JPGEO2024）",
+      "url": "https://www.gsi.go.jp/buturisokuchi/grageo_reference.html",
+      "license": "基本測量成果：測量法第29条・第30条に基づく複製・使用承認が必要な場合あり"
+    },
+    {
+      "id": "wikidata-q801404",
+      "text": "Wikidata Q801404（札幌駅）座標 P625",
+      "url": "https://www.wikidata.org/wiki/Q801404",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "wikidata-q7421111",
+      "text": "Wikidata Q7421111（さっぽろ駅）座標 P625",
+      "url": "https://www.wikidata.org/wiki/Q7421111",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "wikidata-q2365150",
+      "text": "Wikidata Q2365150（大通駅）座標 P625",
+      "url": "https://www.wikidata.org/wiki/Q2365150",
+      "license": "CC0-1.0"
+    }
+  ]
+}

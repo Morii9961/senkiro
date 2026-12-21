@@ -1,0 +1,249 @@
+import { readdirSync, readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { describe, expect, it } from 'vitest';
+import {
+  builtinCityPacks,
+  CITY_TILE_SIZE_M,
+  CityPackConfigError,
+  cityTilePaths,
+  createCityFrame,
+  enuToSceneXYZ,
+  getBuiltinCityPack,
+  getJprcsZoneByEpsg,
+  parseCityPackConfig,
+  parseTileKey,
+  tileIndexForJprcs,
+  tileKey,
+  tileOriginJprcs,
+} from '../src/index.ts';
+
+const SRC_DIR = join(dirname(fileURLToPath(import.meta.url)), '..', 'src');
+
+function rawPack(file: string): Record<string, unknown> {
+  return JSON.parse(readFileSync(join(SRC_DIR, 'city-packs', file), 'utf8')) as Record<
+    string,
+    unknown
+  >;
+}
+
+describe('built-in city packs', () => {
+  it('ships exactly the three reference configs and all of them validate', () => {
+    const ids = builtinCityPacks().map((p) => p.cityId);
+    expect(ids).toEqual(['tokyo-yamanote-west', 'osaka-umeda-loop', 'sapporo-chuo']);
+    const files = readdirSync(join(SRC_DIR, 'city-packs')).sort();
+    expect(files).toEqual([
+      'osaka-umeda-loop.json',
+      'sapporo-chuo.json',
+      'tokyo-yamanote-west.json',
+    ]);
+  });
+
+  it.each([
+    ['tokyo-yamanote-west', 6677, 'IX'],
+    ['osaka-umeda-loop', 6674, 'VI'],
+    ['sapporo-chuo', 6680, 'XII'],
+  ] as const)('%s is declared in EPSG:%i (zone %s)', (cityId, epsg, roman) => {
+    const pack = getBuiltinCityPack(cityId);
+    expect(pack.epsgZone).toBe(epsg);
+    expect(getJprcsZoneByEpsg(pack.epsgZone).roman).toBe(roman);
+    expect(pack.tileSizeM).toBe(256);
+    expect(pack.verticalDatum.target).toBe('orthometric_tp');
+  });
+
+  it('cites a source for every dataset and station anchor', () => {
+    for (const pack of builtinCityPacks()) {
+      const attributionIds = new Set(pack.attributions.map((a) => a.id));
+      for (const d of pack.plateauDatasets) {
+        expect(attributionIds.has(d.attributionId)).toBe(true);
+        expect(d.url.startsWith('https://assets.cms.plateau.reearth.io/')).toBe(true);
+      }
+      for (const a of pack.stationHeroAnchors) {
+        expect(attributionIds.has(a.coordinateAttributionId)).toBe(true);
+      }
+    }
+  });
+
+  it('describes a Shinjuku–Shibuya corridor of roughly 3.4 km on the zone plane', () => {
+    const pack = getBuiltinCityPack('tokyo-yamanote-west');
+    const frame = createCityFrame(pack);
+    const corridor = pack.railCorridors[0];
+    expect(corridor?.anchorSequence).toEqual(['shinjuku', 'yoyogi', 'harajuku', 'shibuya']);
+    const points = (corridor?.anchorSequence ?? []).map((id) => {
+      const anchor = pack.stationHeroAnchors.find((a) => a.anchorId === id);
+      if (!anchor) {
+        throw new Error(`missing anchor ${id}`);
+      }
+      return frame.lonLatToLocal(anchor.lonLat[0], anchor.lonLat[1]);
+    });
+    let length = 0;
+    for (let i = 1; i < points.length; i += 1) {
+      const a = points[i - 1];
+      const b = points[i];
+      if (a && b) {
+        length += Math.hypot(b.east - a.east, b.north - a.north);
+      }
+    }
+    // Station-to-station chords; the official track distance is 3.4 km.
+    expect(length).toBeGreaterThan(3_200);
+    expect(length).toBeLessThan(3_800);
+  });
+
+  it('getBuiltinCityPack names the known packs when the id is unknown', () => {
+    expect(() => getBuiltinCityPack('nagoya-meieki')).toThrow(/tokyo-yamanote-west/);
+  });
+});
+
+describe('parseCityPackConfig rejects bad configs with every issue listed', () => {
+  it('catches a zone that does not fit the city', () => {
+    const osakaInZoneIx = { ...rawPack('osaka-umeda-loop.json'), epsgZone: 6677 };
+    expect(() => parseCityPackConfig(osakaInZoneIx)).toThrow(CityPackConfigError);
+    try {
+      parseCityPackConfig(osakaInZoneIx);
+    } catch (error) {
+      expect((error as CityPackConfigError).issues.some((i) => i.includes('implausible'))).toBe(
+        true,
+      );
+    }
+  });
+
+  it('catches a non-JPRCS EPSG code and a wrong tile size', () => {
+    expect(() => parseCityPackConfig({ ...rawPack('sapporo-chuo.json'), epsgZone: 4326 })).toThrow(
+      /6669–6687/,
+    );
+    expect(() => parseCityPackConfig({ ...rawPack('sapporo-chuo.json'), tileSizeM: 512 })).toThrow(
+      /tileSizeM/,
+    );
+  });
+
+  it('catches an origin outside the bbox', () => {
+    const raw = { ...rawPack('tokyo-yamanote-west.json'), originLonLat: [139.8, 35.67] };
+    expect(() => parseCityPackConfig(raw)).toThrow(/originLonLat lies outside/);
+  });
+
+  it('catches dangling attribution and anchor references', () => {
+    const raw = rawPack('osaka-umeda-loop.json');
+    const corridors = raw.railCorridors as Record<string, unknown>[];
+    const broken = {
+      ...raw,
+      attributions: (raw.attributions as { id: string }[]).filter((a) => a.id !== 'osm-odbl'),
+      railCorridors: [{ ...corridors[0], anchorSequence: ['osaka', 'nowhere'] }],
+    };
+    try {
+      parseCityPackConfig(broken);
+      throw new Error('expected failure');
+    } catch (error) {
+      const issues = (error as CityPackConfigError).issues;
+      expect(issues).toContain(
+        'osm source osm-geofabrik-kansai references unknown attribution osm-odbl',
+      );
+      expect(issues).toContain(
+        'rail corridor jr-osaka-loop-fukushima-temma references unknown anchor nowhere',
+      );
+    }
+  });
+
+  it('catches duplicate ids, mismatched PLATEAU ids and bad tile templates', () => {
+    const raw = rawPack('tokyo-yamanote-west.json');
+    const datasets = raw.plateauDatasets as Record<string, unknown>[];
+    const broken = {
+      ...raw,
+      plateauDatasets: [datasets[0], datasets[0], { ...datasets[1], municipalityCode: '13113' }],
+      gsiOrthoSource: {
+        ...(raw.gsiOrthoSource as object),
+        tileUrlTemplate: 'https://example.invalid/tiles.jpg',
+      },
+    };
+    try {
+      parseCityPackConfig(broken);
+      throw new Error('expected failure');
+    } catch (error) {
+      const issues = (error as CityPackConfigError).issues;
+      expect(issues).toContain('duplicate plateauDatasets.catalogId: 13104_bldg_lod2');
+      expect(issues.some((i) => i.includes('does not match municipality 13113'))).toBe(true);
+      expect(issues).toContain('tile source gsi-seamlessphoto must use {z}/{x}/{y} placeholders');
+    }
+  });
+
+  it('rejects unknown keys (strict schema)', () => {
+    expect(() =>
+      parseCityPackConfig({ ...rawPack('sapporo-chuo.json'), hardcodedTokyoHack: true }),
+    ).toThrow(CityPackConfigError);
+  });
+});
+
+describe('city frame and tile grid', () => {
+  it('puts the pack origin at local (0, 0) and round-trips lon/lat', () => {
+    for (const pack of builtinCityPacks()) {
+      const frame = createCityFrame(pack);
+      const o = frame.lonLatToLocal(pack.originLonLat[0], pack.originLonLat[1]);
+      expect(Math.abs(o.east)).toBeLessThan(1e-9);
+      expect(Math.abs(o.north)).toBeLessThan(1e-9);
+      const ll = frame.localToLonLat(1234.5, -987.25);
+      const back = frame.lonLatToLocal(ll.lonDeg, ll.latDeg);
+      expect(Math.abs(back.east - 1234.5)).toBeLessThan(1e-6);
+      expect(Math.abs(back.north + 987.25)).toBeLessThan(1e-6);
+    }
+  });
+
+  it('anchors tiles to the zone plane, independent of the pack origin', () => {
+    expect(tileIndexForJprcs(-0.001, 0)).toEqual({ tx: -1, ty: 0 });
+    expect(tileIndexForJprcs(255.999, 256)).toEqual({ tx: 0, ty: 1 });
+    expect(tileOriginJprcs({ tx: -47, ty: 3 })).toEqual({ easting: -47 * 256, northing: 768 });
+    const key = tileKey(6677, { tx: -47, ty: -135 });
+    expect(key).toBe('6677/-47_-135');
+    expect(parseTileKey(key)).toEqual({ epsg: 6677, tile: { tx: -47, ty: -135 } });
+    expect(() => parseTileKey('9999/0_0')).toThrow();
+    expect(cityTilePaths({ tx: -47, ty: -135 })).toEqual({
+      dir: 'tiles/-47_-135',
+      mesh: 'tiles/-47_-135/tile.senk3d',
+      terrain: 'tiles/-47_-135/terrain.bin',
+      giProbes: 'tiles/-47_-135/gi-probes.bin',
+    });
+  });
+
+  it('covers each bbox with whole 256 m tiles containing every anchor', () => {
+    for (const pack of builtinCityPacks()) {
+      const frame = createCityFrame(pack);
+      const tiles = frame.coveringTiles();
+      const keys = new Set(tiles.map((t) => `${t.tx}_${t.ty}`));
+      expect(tiles.length).toBeGreaterThan(20);
+      expect(tiles.length).toBeLessThan(1_000);
+      for (const anchor of pack.stationHeroAnchors) {
+        const p = frame.lonLatToJprcs(anchor.lonLat[0], anchor.lonLat[1]);
+        const t = tileIndexForJprcs(p.easting, p.northing, CITY_TILE_SIZE_M);
+        expect(keys.has(`${t.tx}_${t.ty}`)).toBe(true);
+      }
+      const local = frame.tileOriginLocal(tiles[0] ?? { tx: 0, ty: 0 });
+      expect(Number.isFinite(local.east) && Number.isFinite(local.north)).toBe(true);
+    }
+  });
+
+  it('maps ENU to three.js scene axes (+X east, +Y up, −Z north)', () => {
+    expect(enuToSceneXYZ(10, 20, 30)).toEqual([10, 30, -20]);
+  });
+});
+
+describe('engine sources stay city-agnostic', () => {
+  it('no TypeScript source outside the pack registry names a city, station or city coordinate', () => {
+    const offenders: string[] = [];
+    const cityWords =
+      /\b(tokyo|shinjuku|shibuya|harajuku|yamanote|osaka|umeda|sapporo|odori|kyoto|nagoya|fukuoka)\b|東京|新宿|渋谷|大阪|札幌/i;
+    const decimalCoord = /\b1[2-5]\d\.\d{3,}|\b[2-4]\d\.\d{4,}/;
+    // The scanner itself must bite.
+    expect(cityWords.test('if (cityId === "osaka") {}')).toBe(true);
+    expect(cityWords.test('GiProbeVolumeData')).toBe(false);
+    expect(decimalCoord.test('const ORIGIN = [139.70061, 35.68976];')).toBe(true);
+    for (const file of readdirSync(SRC_DIR)) {
+      if (!file.endsWith('.ts') || file === 'builtin-city-packs.ts') {
+        continue;
+      }
+      // "Tokyo Peil" (T.P.) is the name of Japan's national vertical datum, not a city reference.
+      const text = readFileSync(join(SRC_DIR, file), 'utf8').replaceAll('Tokyo Peil', 'T.P.');
+      if (cityWords.test(text) || decimalCoord.test(text)) {
+        offenders.push(file);
+      }
+    }
+    expect(offenders).toEqual([]);
+  });
+});

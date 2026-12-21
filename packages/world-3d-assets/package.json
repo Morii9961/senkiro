@@ -1,0 +1,35 @@
+{
+  "name": "@senkiro/world-3d-assets",
+  "version": "0.0.0",
+  "private": true,
+  "description": "SENKIRO V3 real-photo CC0 PBR textures and HDRIs from Poly Haven, with a strict loader that refuses any procedural fallback.",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    },
+    "./node": {
+      "types": "./src/node-fs-reader.ts",
+      "default": "./src/node-fs-reader.ts"
+    },
+    "./assets/*": "./assets/*"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "fetch-assets": "node scripts/fetch-pbr-hdri.mjs",
+    "verify-assets": "node scripts/fetch-pbr-hdri.mjs --verify-only"
+  },
+  "dependencies": {
+    "@senkiro/city-3d-core": "workspace:*",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "jpeg-js": "0.4.4"
+  }
+}
