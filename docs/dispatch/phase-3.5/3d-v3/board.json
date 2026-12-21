@@ -4,7 +4,7 @@
   "coordinator": "P3.5-3D-Coord (Gemini 4 Neon)",
   "integration_branch": "integration/phase-3.5-3d",
   "integration_worktree": "E:/SENKIRO/worktrees/integration-phase-3.5-3d",
-  "updated_at": "2026-12-21T17:38:00+08:00",
+  "updated_at": "2026-12-21T21:28:00+08:00",
   "multi_city_crs": "Japan Plane Rectangular CS I-XIX (EPSG:6669..6687) + CityPackConfig (Tokyo MVP -> Osaka/Sapporo/Kyoto/Nagoya/Fukuoka)",
   "architecture": "Option A (MIT jeantimex/tokyo multi-city offline compiler) + real Poly Haven PBR/HDRI (zero procedural noise silent fallback) + Ray-Boxed interior parallax + SSR + 6-dir 3D volumetric GI probes + CubeCamera PMREM + tokyo-subway-sim-13r smooth 6-view free camera & Float64 Gaussian track dynamics + Astra unified exterior/interior/cab trains",
   "units": [
@@ -18,7 +18,8 @@
       "worktree": "E:/Workteree/SENKIRO/p35-3dv3-foundation",
       "brief": "docs/dispatch/phase-3.5/3d-v3/v3-w0-foundation.md",
       "report": "docs/dispatch/reports/p35-3dv3-foundation.md",
-      "status": "released"
+      "head": "19db63862b5b30b4f98b11b06b4f6bc0c30a65c7",
+      "status": "merged"
     },
     {
       "id": "P3.5-3D-V3-W1-S1",
@@ -28,7 +29,9 @@
       "trailer": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
       "branch": "feat/p35-3dv3-city-compiler",
       "worktree": "E:/Workteree/SENKIRO/p35-3dv3-city-compiler",
-      "status": "planned"
+      "brief": "docs/dispatch/phase-3.5/3d-v3/v3-w1-s1-city-compiler.md",
+      "report": "docs/dispatch/reports/p35-3dv3-city-compiler.md",
+      "status": "released"
     },
     {
       "id": "P3.5-3D-V3-W1-S2",
@@ -38,7 +41,9 @@
       "trailer": "Co-authored-by: gemini-code-assist[bot] <176961590+gemini-code-assist[bot]@users.noreply.github.com>",
       "branch": "feat/p35-3dv3-renderer",
       "worktree": "E:/Workteree/SENKIRO/p35-3dv3-renderer",
-      "status": "planned"
+      "brief": "docs/dispatch/phase-3.5/3d-v3/v3-w1-s2-renderer.md",
+      "report": "docs/dispatch/reports/p35-3dv3-renderer.md",
+      "status": "released"
     },
     {
       "id": "P3.5-3D-V3-W1-S3",
@@ -48,7 +53,9 @@
       "trailer": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
       "branch": "feat/p35-3dv3-motion",
       "worktree": "E:/Workteree/SENKIRO/p35-3dv3-motion",
-      "status": "planned"
+      "brief": "docs/dispatch/phase-3.5/3d-v3/v3-w1-s3-motion.md",
+      "report": "docs/dispatch/reports/p35-3dv3-motion.md",
+      "status": "released"
     },
     {
       "id": "P3.5-3D-V3-W1-S4",
