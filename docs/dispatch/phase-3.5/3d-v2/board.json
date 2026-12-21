@@ -4,7 +4,7 @@
   "coordinator": "P3.5-3D-Coord (Gemini 4 Neon)",
   "integration_branch": "integration/phase-3.5-3d",
   "integration_worktree": "E:/SENKIRO/worktrees/integration-phase-3.5-3d",
-  "updated_at": "2026-12-20T20:32:00+08:00",
+  "updated_at": "2026-12-21T11:45:00+08:00",
   "hero_dioramas": [
     "shinjuku_oguard_track14",
     "shibuya_scramble_station"
@@ -161,16 +161,21 @@
       "worktree": "E:/Workteree/SENKIRO/p35-3dv2-hero-pbr-polish",
       "brief": "docs/dispatch/phase-3.5/3d-v2/v2-w3-s3-hero-pbr-polish.md",
       "report": "docs/dispatch/reports/p35-3dv2-hero-pbr-polish.md",
-      "status": "released"
+      "head": "78513b837f6f9344c902b6340a6932607946650c",
+      "merge_commit": "103cc6a1416fecc515848b11cda5757d4942cb41",
+      "status": "merged"
     },
     {
       "id": "P3.5-3D-V2-W4",
       "wave": "V2-W4",
-      "title": "60fps 实机审片录屏（Morii 亲审）+ 全仓终验与发布候选签发",
-      "executor": "Claude Opus 5.5 + Gemini 4 Neon",
+      "title": "4 项 P0 视觉清零 + 60fps 实机审片录屏（Morii 亲审）+ 全仓 20 包终验与发布候选签发",
+      "executor": "Claude Opus 5.5",
+      "trailer": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
       "branch": "feat/p35-3dv2-exit",
       "worktree": "E:/Workteree/SENKIRO/p35-3dv2-exit",
-      "status": "planned"
+      "brief": "docs/dispatch/phase-3.5/3d-v2/v2-w4-exit.md",
+      "report": "docs/dispatch/reports/p35-3dv2-exit.md",
+      "status": "released"
     }
   ]
 }
