@@ -24,6 +24,13 @@ def load(folder,name):
 
 def fleet(kind):
     meshes=load("v3-fleet","e235-v3-"+kind)
+    body=meshes["body_shell"]
+    tip=meshes["cab_front_assembly"] if kind=="lead" else body
+    tip=tip[tip[:,1]>1.13]  # coupler below the floor reaches the 20 m pitch plane
+    print("CHECK",kind,np.ptp(body[:,2]),tip[:,0].max()-body[:,0].min(),flush=True)
+    # A 19.5 m primitive has a Q16 position grid of 0.298 mm.
+    assert abs(np.ptp(body[:,2])-2.95)<.0003
+    assert abs(tip[:,0].max()-body[:,0].min()-(19.57 if kind=="lead" else 19.5))<.0001
     doors=[k for k in meshes if k.startswith(("door_L","door_R"))]
     assert len(doors)==16
     fixed={}
@@ -73,4 +80,3 @@ if __name__=="__main__":
     assert bpy.app.version==(5,3,1)
     for key in ("lead","mid","car10"):
         fleet(key)
-

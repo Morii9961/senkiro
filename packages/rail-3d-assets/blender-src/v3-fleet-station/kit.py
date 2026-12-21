@@ -178,4 +178,3 @@ def export(folder,name):
     assert len(raw)<=16*1024**2 and "KHR_draco_mesh_compression" in doc["extensionsRequired"]
     tris=sum(doc["accessors"][p["indices"]]["count"]//3 for m in doc["meshes"] for p in m["primitives"])
     print("EXPORT",name,len(raw),tris,len(doc["nodes"]),flush=True)
-

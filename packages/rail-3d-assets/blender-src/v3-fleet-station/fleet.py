@@ -87,6 +87,10 @@ def shell(kind,xs):
         def wall(a,b,low=1.13,high=3.25):
             if b<=a: return
             for k,z,t in (("brushed",1.47,.01),("ivory",1.385,.04)):
+                # Leave 1 mm for flush displays and the cab door beads.
+                if k=="brushed" and (high>2.91 or a>=8):
+                    z-=.0005
+                    t-=.001
                 m.box(k,(a+b)/2,(low+high)/2,s*z,b-a,high-low,t)
         def bay(a,b,panes):
             p=a
@@ -105,14 +109,13 @@ def shell(kind,xs):
             w=1.56 if a-b<4.5 else 2.06
             u=(w-.04)*.6
             bay(b+.65,a-.65,[(x-w/2+u/2,u),(x+(u+.04)/2,w-u-.04)])
-            m.box("rubber",x,3.099,s*1.472,.63,.155,.006,.002)
-            m.box("cyan",x,3.099,s*1.475,.31,.019,.001)
+            m.panel("destination",(x,3.099,s*1.475),(s,0,0),UP,.63,.155)
         panes={"lead":[(8.367,.51),(9.106,.76)],"car10":[(8.444,.74),(9.364,.74)],
                "mid":[(9.204,.948)]}[kind]
         bay(xs[0]+.65,end,panes)
         if kind=="lead":
             for x in (8.064,8.674):
-                m.box("rubber",x,2.121,s*1.475,.012,1.964,.001)
+                m.box("rubber",x,2.121,s*1.4745,.012,1.964,.001)
             m.box("inox",8.195,1.817,s*1.474,.144,.033,.002)
     m.emit("body_shell")
     windows.emit("side_glazing")
@@ -127,7 +130,8 @@ def shell(kind,xs):
                 m.box("rubber",x,2.17,s*.561,.041,2.17,.14,.017)
             m.box("rubber",x,3.22,0,.041,.144,1.18,.016)
         m.box("alloy",d*9.875,1.105,0,.25,.05,1.09)
-        m.box("cast",d*9.875,.768,0,.25,.18,.22,.02)
+        m.box("cast",d*9.772,.768,0,.456,.18,.22,.02)
+        m.box("graphite",d*9.63,.844,0,.223,.169,.364,.026)
         m.emit("gangway_"+("front" if d==1 else "rear"))
 
 
@@ -160,6 +164,7 @@ def saloon(xs,lead):
                 rack.rod("inox",(x-w/2,2.942,z),(x+w/2,2.942,z),.009)
             for u in (x-w/2,x,x+w/2):
                 rack.tube("alloy",[(u,3.1,s*1.363),(u,2.935,s*1.313),(u,2.925,s*.831),(u,3.31,s*.831)],.017)
+                rack.rod("inox",(u,2.935,s*.847),(u,2.96,s*.693),.015)
             rack.rod("inox",(x-w/2,2.96,s*.693),(x+w/2,2.96,s*.693),.017)
             for j in range(count+3):
                 u=x-w/2+w*(j+.5)/(count+3)
@@ -213,6 +218,7 @@ def cab():
                 bank.rod("alloy",(9.81,y,z),(9.818,y,z),.033,24)
                 bank.rod(name,(9.818,y,z),(9.82,y,z),.026,24)
             bank.emit(f"light_{name}_{side}")
+        m.box("mask",9.811,3.107,s*.902,.012,.243,.418,.005)
         m.box("mask",9.77,2.361,s*1.083,.034,1.19,.035,.009)
         w=Batch()
         p=(9.789,1.733,s*.833)
@@ -224,6 +230,9 @@ def cab():
         # Angled skirt with removable access covers and grab irons.
         m.solid("alloy",*[[(x,y,s*z) for x,z in [(9.22,.344),(9.765,.344),(9.758,1.07),(9.49,1.368),(9.22,1.37)]]
                           for y in (.327,.944)])
+        for u in (.426,.969):
+            for h in (.471,.812):
+                m.rod("cast",(9.769,h,s*u),(9.782,h,s*u),.016,8)
         m.box("roof",9.767,.642,s*.695,.012,.431,.58,.005)
         for y in (.49,.77):
             m.rod("graphite",(9.771,y,s*.555),(9.771,y,s*.845),.016)
@@ -263,14 +272,14 @@ def cab():
     for j in range(6):
         desk.box("cast",9.034,2.043,-.55+.094*j,.08,.034,.081,.009)
         desk.box(["white","red","amber"][j%3],9.034,2.071,-.55+.094*j,.055,.021,.062,.007)
-    pivot=(9.02,2.061,-.866)
-    desk.box("rubber",9.045,2.03,-.86,.283,.124,.318,.028)
+    pivot=(9.02,2.061,-1.029)
+    desk.box("rubber",9.045,2.03,-.973,.283,.124,.321,.028)
     for i in range(11):
-        desk.box("white",8.944+i*.021,2.094,-.766,.005,.004,.042)
+        desk.box("white",8.944+i*.021,2.094,-.854,.005,.004,.042)
     stick=Batch()
-    stick.rod("inox",pivot,(8.936,2.214,-.866),.021)
-    stick.rod("rubber",(8.936,2.214,-.977),(8.936,2.214,-.76),.034,24)
-    stick.rod("red",(8.936,2.214,-.762),(8.936,2.214,-.749),.024)
+    stick.rod("inox",pivot,(8.944,2.18,-1.029),.021)
+    stick.rod("rubber",(8.944,2.18,-1.122),(8.944,2.18,-.936),.034,24)
+    stick.rod("red",(8.944,2.18,-.937),(8.944,2.18,-.924),.024)
     stick.emit("cab_master_controller",pivot,axis="Z")
     desk.rod("graphite",(8.542,1.13,-.548),(8.542,1.593,-.548),.076)
     desk.box("console",8.544,1.612,-.548,.492,.139,.527,.061,5)
@@ -308,6 +317,14 @@ def equipment(motor):
                 for t in BOTH:
                     m.tube("graphite",[(u+t*.232+.064*cos(i*pi/8),.426+.005*i,s*.868+.064*sin(i*pi/8))
                                         for i in range(81)],.016,8)
+                    m.rod("cast",(u+t*.232,.811,s*.868),(u+t*.232,.85,s*.868),.087,20)
+                    m.rod("cast",(u+t*.232,.387,s*.868),(u+t*.232,.433,s*.868),.086,20)
+                    m.box("cast",u+t*.191,.415,s*.869,.132,.056,.128,.012)
+                m.box("cast",u,.852,s*.868,.625,.054,.147,.023)
+                for v,y in ((u-.194*d,.445),(u-.452*d,.745)):
+                    m.rod("cast",(v,y,s*.846),(v,y,s*1.05),.046,16)
+                    m.rod("alloy",(v,y,s*1.05),(v,y,s*1.063),.024,6)
+                    m.rod("cast",(v,.585,s*.902),(v,y,s*.902),.048)
                 m.rod("cast",(u+.176*d,.721,s*.865),(u-.176*d,.721,s*.865),.067)
                 m.rod("alloy",(u-.194*d,.445,s*1.01),(u-.452*d,.745,s*1.014),.028)
                 m.rod("graphite",(u-.322*d,.592,s*1.01),(u-.458*d,.757,s*1.014),.047)
@@ -336,7 +353,11 @@ def equipment(motor):
                 v=u+t*.484
                 m.box("graphite",v,.599,s*1.233,.933,.483,.023,.01)
                 m.box("roof",v,.599,s*1.25,.892,.451,.02,.007)
-                for j in range(9):
+                if i in (1,3):
+                    m.box("cast",v,.601,s*1.261,.677,.301,.009,.004)
+                    for j in range(12):
+                        m.box("alloy",v-.296+j*.054,.604,s*1.278,.012,.288,.029,.005)
+                for j in range(9 if i not in (1,3) else 0):
                     m.box("graphite",v,.461+.034*j,s*1.264,.658,.014,.017)
                 m.box("amber",v+.366,.769,s*1.262,.065,.042,.005)
                 m.rod("inox",(v-.364,.513,s*1.271),(v-.364,.691,s*1.271),.012)
@@ -391,4 +412,3 @@ if __name__=="__main__":
         equipment(kind=="mid")
         if kind=="lead": cab()
         export("v3-fleet","e235-v3-"+kind)
-

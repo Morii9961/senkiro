@@ -56,4 +56,3 @@ if __name__=="__main__":
     station("platform-bay",12,BAY)
     station("platform-stair-escalator",12,{})
     station("viaduct-truss",24,{"signal":["signal-mast"]})
-

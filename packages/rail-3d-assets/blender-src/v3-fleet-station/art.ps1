@@ -44,8 +44,8 @@ foreach($type in 'front','door'){
     Save-Art $type
 }
 New-Canvas 1024 256 '101719'
-Write-Label '試 運 転' 270 -14 128 'fff3d9'
-Write-Label 'T E S T    R U N' 347 157 39 'a5df5f'
+Write-Label '試 運 転' 257 7 119 'fff3d9'
+Write-Label 'T E S T    R U N' 347 164 39 'a5df5f'
 Write-Label '00' 30 53 74 'ffad55'
 for($x=0;$x -lt 1024;$x+=6){Add-Block $x 0 1 256 '141d24'}
 for($y=0;$y -lt 256;$y+=6){Add-Block 0 $y 1024 1 '141d24'}

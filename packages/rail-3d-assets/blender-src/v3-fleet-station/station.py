@@ -288,4 +288,3 @@ if __name__=="__main__":
             if stair: stairs()
             else: sockets()
         export("v3-station","jp-"+kind+"-v3")
-
