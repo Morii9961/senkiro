@@ -13,6 +13,7 @@ import { kantoSegmentsPart2 } from '../../data-kansai/src/kanto-preview/generate
 import { kantoStations } from '../../data-kansai/src/kanto-preview/generated/kanto-stations.ts';
 import { GpuResourceRegistry } from '../src/gpu/lifecycle.ts';
 import {
+  applySandboxRailClearance,
   createDefaultHeroCutoutVolumes,
   createPlateauCorsFetchAdapter,
   DEFAULT_HERO_CUTOUT_FEATHER_M,
@@ -150,6 +151,44 @@ describe('P3.5-3D-V2-W4 P0-2 · sandbox streams the whole 7-ward PLATEAU city', 
     layer.dispose();
     registry.disposeAll(); // externally owned registry, as in the W1-S1 zero-leak cycle test
     expect(registry.getCounts()).toEqual(ZERO_COUNTS);
+  });
+
+  it('clears LOD1 buildings over or beside the rails but keeps the rest of the block', () => {
+    const tile = new THREE.Group();
+    const ids: number[] = [];
+    const positions: number[] = [];
+    // Building 0: straddles the rail (x -40..40 across z = 0). Building 1: 200 m away.
+    const addBox = (id: number, cx: number, cz: number, w: number, d: number) => {
+      const box = new THREE.BoxGeometry(w, 20, d).translate(cx, 10, cz).toNonIndexed();
+      const arr = box.getAttribute('position').array as Float32Array;
+      positions.push(...arr);
+      for (let i = 0; i < arr.length / 3; i += 1) {
+        ids.push(id);
+      }
+    };
+    addBox(0, 0, 60, 80, 140); // centroid 60 m from the rail, footprint crosses it
+    addBox(1, 0, 250, 20, 20);
+    const geom = new THREE.BufferGeometry();
+    geom.setAttribute('position', new THREE.BufferAttribute(new Float32Array(positions), 3));
+    geom.setAttribute('_batchid', new THREE.BufferAttribute(new Float32Array(ids), 1));
+    tile.add(new THREE.Mesh(geom, new THREE.MeshBasicMaterial()));
+    const rail = [
+      { x: -500, z: 0 },
+      { x: 500, z: 0 },
+    ];
+    expect(applySandboxRailClearance(tile, [rail])).toBe(1);
+    const pos = geom.getAttribute('position') as THREE.BufferAttribute;
+    const spreadOf = (id: number) => {
+      const b = new THREE.Box3();
+      for (let i = 0; i < pos.count; i += 1) {
+        if (ids[i] === id) {
+          b.expandByPoint(new THREE.Vector3().fromBufferAttribute(pos, i));
+        }
+      }
+      return b.getSize(new THREE.Vector3()).length();
+    };
+    expect(spreadOf(0)).toBe(0); // collapsed: zero-area triangles
+    expect(spreadOf(1)).toBeGreaterThan(20); // the distant building keeps its volume
   });
 
   it('does not count aborted tile requests as network failures (no false offline notice)', async () => {

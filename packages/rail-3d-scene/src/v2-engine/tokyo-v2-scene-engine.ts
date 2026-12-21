@@ -517,6 +517,9 @@ export function createTokyoV2SceneEngine(
   groundMesh.name = 'v2_tokyo_ground_mesh';
   schematicBaseGroup.add(groundMesh);
 
+  // Sandbox LOD1 city keeps an 18 m clearance around every corridor centreline so station
+  // complexes over the tracks never bury the rail ribbons and the running fleet.
+  plateauLayer.setSandboxRailCorridors(corridorsList.map((corridor) => corridor.points));
   for (const corridor of corridorsList) {
     schematicBaseGroup.add(buildCorridorTrackGuideMesh(corridor, registry));
   }

@@ -71,6 +71,184 @@ export type TokyoPlateauScopePreset = 'shinjuku_window' | 'shibuya_window' | 'to
  */
 export type PlateauStreamingViewMode = 'diorama' | 'sandbox';
 
+/** Default half-width of the sandbox rail clearance around corridor centrelines (metres). */
+export const SANDBOX_RAIL_CLEARANCE_M = 18;
+/** A building whose footprint box, grown by this margin, is crossed by a corridor is cleared too. */
+export const SANDBOX_RAIL_FOOTPRINT_MARGIN_M = 6;
+
+/** Squared XZ distance from a point to a polyline (segments), in metres². */
+function distanceSqToPolylineXZ(
+  x: number,
+  z: number,
+  line: readonly { readonly x: number; readonly z: number }[],
+): number {
+  let best = Number.POSITIVE_INFINITY;
+  for (let i = 1; i < line.length; i += 1) {
+    const a = line[i - 1];
+    const b = line[i];
+    if (!a || !b) {
+      continue;
+    }
+    const dx = b.x - a.x;
+    const dz = b.z - a.z;
+    const len2 = dx * dx + dz * dz;
+    const t = len2 > 0 ? Math.max(0, Math.min(1, ((x - a.x) * dx + (z - a.z) * dz) / len2)) : 0;
+    const px = a.x + dx * t - x;
+    const pz = a.z + dz * t - z;
+    best = Math.min(best, px * px + pz * pz);
+  }
+  return best;
+}
+
+/**
+ * Sandbox only: collapses (to zero-area triangles) every building of a LOD1 tile whose footprint
+ * centroid lies within `clearanceM` of a corridor centreline, so station complexes built over the
+ * tracks do not bury the rail ribbons and trains of the schematic sandbox. Buildings are grouped by
+ * their per-vertex batch / feature id. Returns the number of buildings cleared.
+ */
+export function applySandboxRailClearance(
+  scene: THREE.Object3D,
+  polylines: readonly (readonly { readonly x: number; readonly z: number }[])[],
+  clearanceM = SANDBOX_RAIL_CLEARANCE_M,
+): number {
+  if (polylines.length === 0 || clearanceM <= 0) {
+    return 0;
+  }
+  scene.updateMatrixWorld(true);
+  const tileBounds = new THREE.Box3().setFromObject(scene, true).expandByScalar(clearanceM);
+  // A polyline is near when any of its segments' XZ boxes overlaps the tile (long straight chords
+  // can cross a tile with both endpoints outside it).
+  const nearLines = polylines.filter((line) =>
+    line.some((a, k) => {
+      const b = line[k + 1];
+      if (!b) {
+        return false;
+      }
+      return (
+        Math.max(a.x, b.x) >= tileBounds.min.x &&
+        Math.min(a.x, b.x) <= tileBounds.max.x &&
+        Math.max(a.z, b.z) >= tileBounds.min.z &&
+        Math.min(a.z, b.z) <= tileBounds.max.z
+      );
+    }),
+  );
+  if (nearLines.length === 0) {
+    return 0;
+  }
+  const limit2 = clearanceM * clearanceM;
+  // Corridor samples every ~6 m inside the tile, for the footprint-crossing test.
+  const samples: { x: number; z: number }[] = [];
+  for (const line of nearLines) {
+    for (let i = 1; i < line.length; i += 1) {
+      const a = line[i - 1];
+      const b = line[i];
+      if (!a || !b) {
+        continue;
+      }
+      const steps = Math.max(1, Math.ceil(Math.hypot(b.x - a.x, b.z - a.z) / 6));
+      for (let k = 0; k <= steps; k += 1) {
+        const x = a.x + ((b.x - a.x) * k) / steps;
+        const z = a.z + ((b.z - a.z) * k) / steps;
+        if (
+          x >= tileBounds.min.x &&
+          x <= tileBounds.max.x &&
+          z >= tileBounds.min.z &&
+          z <= tileBounds.max.z
+        ) {
+          samples.push({ x, z });
+        }
+      }
+    }
+  }
+  const margin = SANDBOX_RAIL_FOOTPRINT_MARGIN_M;
+  let cleared = 0;
+  const v = new THREE.Vector3();
+  scene.traverse((obj) => {
+    const mesh = obj as THREE.Mesh;
+    const geometry = mesh.isMesh ? mesh.geometry : null;
+    const position = geometry?.getAttribute('position') as THREE.BufferAttribute | undefined;
+    if (!geometry || !position) {
+      return;
+    }
+    const idName = Object.keys(geometry.attributes).find((name) =>
+      /batchid|feature_id/i.test(name),
+    );
+    const ids = idName ? (geometry.getAttribute(idName) as THREE.BufferAttribute) : null;
+    if (!ids) {
+      return;
+    }
+    const groups = new Map<
+      number,
+      {
+        sx: number;
+        sz: number;
+        n: number;
+        first: number;
+        verts: number[];
+        minX: number;
+        maxX: number;
+        minZ: number;
+        maxZ: number;
+      }
+    >();
+    for (let i = 0; i < position.count; i += 1) {
+      const id = ids.getX(i);
+      v.fromBufferAttribute(position, i).applyMatrix4(mesh.matrixWorld);
+      const g = groups.get(id);
+      if (g) {
+        g.sx += v.x;
+        g.sz += v.z;
+        g.n += 1;
+        g.verts.push(i);
+        g.minX = Math.min(g.minX, v.x);
+        g.maxX = Math.max(g.maxX, v.x);
+        g.minZ = Math.min(g.minZ, v.z);
+        g.maxZ = Math.max(g.maxZ, v.z);
+      } else {
+        groups.set(id, {
+          sx: v.x,
+          sz: v.z,
+          n: 1,
+          first: i,
+          verts: [i],
+          minX: v.x,
+          maxX: v.x,
+          minZ: v.z,
+          maxZ: v.z,
+        });
+      }
+    }
+    let changed = false;
+    for (const g of groups.values()) {
+      const cx = g.sx / g.n;
+      const cz = g.sz / g.n;
+      const crossed = samples.some(
+        (p) =>
+          p.x >= g.minX - margin &&
+          p.x <= g.maxX + margin &&
+          p.z >= g.minZ - margin &&
+          p.z <= g.maxZ + margin,
+      );
+      if (crossed || nearLines.some((line) => distanceSqToPolylineXZ(cx, cz, line) <= limit2)) {
+        const fx = position.getX(g.first);
+        const fy = position.getY(g.first);
+        const fz = position.getZ(g.first);
+        for (const i of g.verts) {
+          position.setXYZ(i, fx, fy, fz);
+        }
+        cleared += 1;
+        changed = true;
+      }
+    }
+    if (changed) {
+      position.needsUpdate = true;
+      geometry.computeBoundingSphere();
+      geometry.computeBoundingBox();
+    }
+  });
+  return cleared;
+}
+
 export interface PlateauBudgetProfile {
   readonly errorTarget: number;
   readonly heroSurroundErrorTarget: number;
@@ -385,6 +563,9 @@ export class TokyoPlateauCityLayer {
   private readonly mountedTiles = new Map<string, MountedTileRecord>();
   /** Parent-space translation applied to seat each tile on the schematic sandbox base (y = 0). */
   private readonly sandboxSeatOffsets = new Map<string, THREE.Vector3>();
+  private sandboxRailPolylines: readonly (readonly { readonly x: number; readonly z: number }[])[] =
+    [];
+  private sandboxRailClearedBuildings = 0;
   private readonly tilesRendererFactory?: (url: string, layer: PlateauLayerEntry) => TilesRenderer;
   private readonly lazyInitializeRenderers: boolean;
   private readonly sharedZeroLampTex: THREE.DataTexture;
@@ -538,6 +719,21 @@ export class TokyoPlateauCityLayer {
     }
   }
 
+  /**
+   * Corridor centrelines (corridor-local metres) kept clear of sandbox LOD1 buildings; see
+   * {@link applySandboxRailClearance}. Only applied to sandbox-scoped (LOD1) layers.
+   */
+  setSandboxRailCorridors(
+    polylines: readonly (readonly { readonly x: number; readonly z: number }[])[],
+  ): void {
+    this.sandboxRailPolylines = polylines;
+  }
+
+  /** Buildings collapsed so far by the sandbox rail clearance. */
+  get sandboxRailClearedBuildingCount(): number {
+    return this.sandboxRailClearedBuildings;
+  }
+
   /** Number of mounted tiles currently seated on the sandbox base plane. */
   get sandboxSeatedTileCount(): number {
     return this.sandboxSeatOffsets.size;
@@ -577,6 +773,16 @@ export class TokyoPlateauCityLayer {
       const localDelta = worldDelta.applyMatrix3(toParent);
       this.translateTileScene(record.scene, localDelta);
       this.sandboxSeatOffsets.set(record.key, localDelta);
+      const scope = this.layerEntries.find(
+        (e) => e.layer.catalogDatasetId === record.layerId,
+      )?.viewScope;
+      if (scope === 'sandbox' && this.sandboxRailPolylines.length > 0) {
+        record.scene.updateMatrixWorld(true);
+        this.sandboxRailClearedBuildings += applySandboxRailClearance(
+          record.scene,
+          this.sandboxRailPolylines,
+        );
+      }
       seated += 1;
     }
     return seated;
