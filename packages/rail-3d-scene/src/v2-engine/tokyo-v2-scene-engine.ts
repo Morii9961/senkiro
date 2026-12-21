@@ -88,6 +88,37 @@ import type {
 
 const ZENITH_URBAN_FILL_VEC = new THREE.Vector3(-0.42, 0.743, 0.521).normalize();
 
+const TWILIGHT_SKY_VERTEX_SHADER = /* glsl */ `
+varying vec3 vWorldDir;
+void main() {
+  vWorldDir = normalize(position);
+  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+}
+`;
+
+const TWILIGHT_SKY_FRAGMENT_SHADER = /* glsl */ `
+uniform vec3 uTopColor;
+uniform vec3 uHorizonColor;
+uniform vec3 uWestGlowColor;
+uniform vec3 uSunDir;
+uniform float uOpacity;
+varying vec3 vWorldDir;
+
+void main() {
+  if (uOpacity <= 0.002) {
+    discard;
+  }
+  vec3 dir = normalize(vWorldDir);
+  float h = clamp(dir.y, 0.0, 1.0);
+  vec3 col = mix(uHorizonColor, uTopColor, pow(h, 0.52));
+  vec3 sunFlat = normalize(vec3(uSunDir.x, 0.08, uSunDir.z));
+  float westAlign = pow(max(dot(normalize(vec3(dir.x, max(0.0, dir.y), dir.z)), sunFlat), 0.0), 4.0);
+  float horizonBand = exp(-pow(h * 4.5, 2.0));
+  col = mix(col, uWestGlowColor, westAlign * horizonBand * 0.58);
+  gl_FragColor = vec4(col, uOpacity);
+}
+`;
+
 const CORRIDOR_COLORS: Readonly<Record<string, number>> = Object.freeze({
   'sk:line:kanto:jr-east-yamanote': 0x9acd32,
   'sk:line:kanto:jr-east-chuo': 0xf15a22,
@@ -421,6 +452,34 @@ export function createTokyoV2SceneEngine(
     ...options.skyOptions,
   });
 
+  // Smooth cobalt blue-hour & midnight sky dome (THREE.Sky turns black once sun dips below horizon).
+  // Radius 4500 m sits strictly inside diorama_free camera.far (6000 m) while staying beyond all hero meshes.
+  const twilightSkyGeo = registry.trackGeometry(new THREE.SphereGeometry(4_500, 24, 16));
+  const twilightSkyMat = registry.trackMaterial(
+    new THREE.ShaderMaterial({
+      name: 'mat_v2_twilight_sky_dome',
+      vertexShader: TWILIGHT_SKY_VERTEX_SHADER,
+      fragmentShader: TWILIGHT_SKY_FRAGMENT_SHADER,
+      side: THREE.BackSide,
+      transparent: true,
+      depthTest: true,
+      depthWrite: false,
+      fog: false,
+      uniforms: {
+        uTopColor: { value: new THREE.Color(0x0b1e4a) },
+        uHorizonColor: { value: new THREE.Color(0x4b587a) },
+        uWestGlowColor: { value: new THREE.Color(0xa8624a) },
+        uSunDir: { value: new THREE.Vector3(-1, 0, 0) },
+        uOpacity: { value: 0 },
+      },
+    }),
+  );
+  const twilightSkyMesh = new THREE.Mesh(twilightSkyGeo, twilightSkyMat);
+  twilightSkyMesh.name = 'senkiro_v2_twilight_sky_dome';
+  twilightSkyMesh.frustumCulled = false;
+  twilightSkyMesh.renderOrder = -115;
+  scene.add(twilightSkyMesh);
+
   const sunLight = new THREE.DirectionalLight(0xfff6ea, 2.8);
   sunLight.name = 'senkiro_v2_sun_light';
   sunLight.castShadow = QUALITY_PROFILES[qualityTier].shadowEnabled;
@@ -434,6 +493,8 @@ export function createTokyoV2SceneEngine(
   sunLight.shadow.camera.right = 450;
   sunLight.shadow.camera.top = 450;
   sunLight.shadow.camera.bottom = -450;
+  sunLight.shadow.bias = -0.0004;
+  sunLight.shadow.normalBias = 0.04;
   scene.add(sunLight);
   scene.add(sunLight.target);
 
@@ -556,14 +617,45 @@ export function createTokyoV2SceneEngine(
       focus.y + lightDir.y * dist,
       focus.z + lightDir.z * dist,
     );
+    const shadowHalfExtent = mode === 'diorama' ? 240 : 450;
+    if (sunLight.shadow.camera.right !== shadowHalfExtent) {
+      sunLight.shadow.camera.left = -shadowHalfExtent;
+      sunLight.shadow.camera.right = shadowHalfExtent;
+      sunLight.shadow.camera.top = shadowHalfExtent;
+      sunLight.shadow.camera.bottom = -shadowHalfExtent;
+      sunLight.shadow.camera.updateProjectionMatrix();
+    }
     sunLight.color.setHex(lighting.sunLightColorHex);
     sunLight.intensity = lighting.sunLightIntensity;
     sunLight.castShadow =
       QUALITY_PROFILES[qualityTier].shadowEnabled && lighting.directSunShadowActive;
 
+    const twilightFactor = THREE.MathUtils.clamp((2 - solar.altitudeDeg) / 7, 0, 1);
+    const dioramaTwilightDamp = mode === 'diorama' ? 1 - twilightFactor * 0.68 : 1;
     hemiLight.color.setHex(lighting.hemiSkyColorHex);
     hemiLight.groundColor.setHex(lighting.hemiGroundColorHex);
-    hemiLight.intensity = lighting.hemiIntensity;
+    hemiLight.intensity = lighting.hemiIntensity * dioramaTwilightDamp;
+    if (mode === 'diorama' && twilightFactor > 0) {
+      scene.environmentIntensity = lighting.environmentIntensity * (1 - twilightFactor * 0.44);
+    }
+
+    // Fade in twilight/blue-hour/night gradient dome as Preetham Sky drops below horizon.
+    const skyOpacity = THREE.MathUtils.clamp((3 - solar.altitudeDeg) / 6, 0, 1);
+    const twUniforms = twilightSkyMat.uniforms;
+    (twUniforms.uTopColor as THREE.IUniform<THREE.Color>).value.setHex(lighting.skyTopColorHex);
+    (twUniforms.uHorizonColor as THREE.IUniform<THREE.Color>).value.setHex(
+      lighting.skyHorizonColorHex,
+    );
+    (twUniforms.uWestGlowColor as THREE.IUniform<THREE.Color>).value.setHex(
+      lighting.skyWestGlowColorHex,
+    );
+    (twUniforms.uSunDir as THREE.IUniform<THREE.Vector3>).value.copy(sunDir);
+    (twUniforms.uOpacity as THREE.IUniform<number>).value = skyOpacity;
+    twilightSkyMesh.visible = skyOpacity > 0.002;
+    skyRig.sky.visible = skyOpacity < 0.995;
+    skyRig.root.scale.setScalar(mode === 'diorama' ? 0.45 : 1.0);
+    skyRig.root.position.copy(camera.position);
+    twilightSkyMesh.position.copy(camera.position);
 
     fog.color.setHex(lighting.fogColorHex);
     fog.density = mode === 'sandbox' ? lighting.fogDensity * 0.45 : lighting.fogDensity * 0.85;
@@ -668,6 +760,7 @@ export function createTokyoV2SceneEngine(
         plateauLayer.enableHeroCutout(targetDiorama, true);
         if (loaded.shots) {
           cameraRig.setDioramaShots(loaded.shots);
+          cameraRig.setDioramaShot(cameraRig.snapshot().shot ?? 'aerial');
         }
         if (loaded.boardPlatformId) {
           activePlatformId = loaded.boardPlatformId;
@@ -1007,6 +1100,10 @@ export function createTokyoV2SceneEngine(
       registry.untrackAndDisposeTexture(atosController.texture);
       atosController.dispose();
 
+      twilightSkyMesh.removeFromParent();
+      registry.untrackAndDisposeGeometry(twilightSkyGeo);
+      registry.untrackAndDisposeMaterial(twilightSkyMat);
+
       skyRig.dispose();
       plateauLayer.dispose();
       terrainLayer.dispose();
@@ -1047,6 +1144,8 @@ export function createTokyoV2SceneEngine(
       cameraRig.applyTo(camera);
 
       const camPos = camera.position;
+      skyRig.root.position.copy(camPos);
+      twilightSkyMesh.position.copy(camPos);
       plateauLayer.rebaseRenderOrigin({ x: camPos.x, y: camPos.y, z: camPos.z });
       terrainLayer.rebaseRenderOrigin({ x: camPos.x, y: camPos.y, z: camPos.z });
 

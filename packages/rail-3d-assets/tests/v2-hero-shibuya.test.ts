@@ -41,7 +41,7 @@ describe('Shibuya R2 hero', () => {
     expect(bytes.readUInt32LE(4)).toBe(2);
     expect(bytes.readUInt32LE(8)).toBe(bytes.length);
     expect(bytes.length).toBe(asset.bytes);
-    expect(asset.maxBytes).toBe(2_621_440);
+    expect(asset.maxBytes).toBe(16_777_216);
     expect(bytes.length).toBeLessThanOrEqual(asset.maxBytes);
     expect(doc.extensionsRequired).toContain(draco);
     for (const resource of [...doc.buffers, ...doc.images]) {

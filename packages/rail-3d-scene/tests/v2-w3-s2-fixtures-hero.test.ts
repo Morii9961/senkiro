@@ -503,7 +503,7 @@ describe('P3.5-3D-V2-W3-S2 · createV2HeroDioramaLoader anchors and hooks', () =
 });
 
 describe('P3.5-3D-V2-W3-S2 · engine integration', () => {
-  it('stays honestly on plateau_base_only while the hero GLB is absent from the asset graph', async () => {
+  it('stays honestly on plateau_base_only with zero fetches when isGlbAvailable returns false', async () => {
     const loadGlb = vi.fn<V2GlbLoadFn>(skeletonLoader());
     const engine = createTokyoV2SceneEngine({
       corridors,
@@ -513,7 +513,7 @@ describe('P3.5-3D-V2-W3-S2 · engine integration', () => {
       initialDiorama: 'shinjuku',
       heroDioramaLoader: createV2HeroDioramaLoader({
         loadGlb,
-        isGlbAvailable: (p) => existsSync(assetUrl(p)),
+        isGlbAvailable: () => false,
       }),
     });
     engine.mount();
@@ -522,6 +522,48 @@ describe('P3.5-3D-V2-W3-S2 · engine integration', () => {
     expect(engine.getState().heroAssetState).toBe('plateau_base_only');
     expect(loadGlb).not.toHaveBeenCalled();
     engine.dispose();
+  });
+
+  it('discovers and mounts both merged production hero GLBs (Shinjuku & Shibuya) on disk', async () => {
+    const loadGlb = vi.fn<V2GlbLoadFn>(skeletonLoader());
+    const loader = createV2HeroDioramaLoader({
+      loadGlb,
+      isGlbAvailable: (p) => existsSync(assetUrl(p)),
+    });
+    expect(loader.supports('shinjuku')).toBe(true);
+    expect(loader.supports('shibuya')).toBe(true);
+
+    const engine = createTokyoV2SceneEngine({
+      corridors,
+      headless: true,
+      reducedMotion: true,
+      initialMode: 'diorama',
+      initialDiorama: 'shinjuku',
+      heroDioramaLoader: loader,
+    });
+    engine.mount();
+    await vi.waitFor(() => {
+      expect(engine.getState().heroAssetState).toBe('mounted');
+    });
+    expect(engine.getState().heroAssetLabel).toContain('SJ-08');
+    expect(loadGlb).toHaveBeenCalledWith(
+      V2_HERO_DIORAMA_SPECS.shinjuku.glbPath,
+      expect.any(AbortSignal),
+    );
+
+    engine.setDiorama('shibuya');
+    await vi.waitFor(() => {
+      expect(engine.getState().heroAssetState).toBe('mounted');
+      expect(engine.getState().activeDiorama).toBe('shibuya');
+    });
+    expect(engine.getState().heroAssetLabel).toContain('SB-01');
+    expect(loadGlb).toHaveBeenCalledWith(
+      V2_HERO_DIORAMA_SPECS.shibuya.glbPath,
+      expect.any(AbortSignal),
+    );
+
+    engine.dispose();
+    expect(engine.getState().resourceCounts).toEqual(ZERO_COUNTS);
   });
 
   it('mounts hero + fixtures + fleet, activates the 300 m cutout and releases to 0 across 10x cycles', async () => {

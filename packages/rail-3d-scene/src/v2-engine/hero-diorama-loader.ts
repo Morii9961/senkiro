@@ -22,12 +22,17 @@ import {
 } from '@senkiro/rail-3d-core/v2';
 import type * as THREE from 'three';
 
-import { createDioramaShots } from '../camera/free-camera-rig.ts';
+import {
+  createDioramaShots,
+  type DioramaShot,
+  type DioramaShotId,
+} from '../camera/free-camera-rig.ts';
 import {
   type CollectedGlbResources,
   collectGlbResources,
   disposeGlbResources,
 } from '../sim/multi-train-scene-driver.ts';
+import { type HeroPbrUpgradeSummary, upgradeHeroDioramaMaterials } from './hero-pbr-upgrader.ts';
 import {
   bindV2DynamicSlots,
   matchesSlotName,
@@ -107,6 +112,92 @@ export function resolveHeroGroundElevation(
     return { elevationTpM: sampled, source: 'gsi_dem' };
   }
   return { elevationTpM: spec.groundElevationTpM, source: 'frozen_fallback' };
+}
+
+/**
+ * Landmark-aligned camera shots for the real Shinjuku (SJ-08) & Shibuya (SB-01) hero GLBs.
+ * Coordinates are offsets from each diorama's ground anchor so Platform 14, Omoide Yokocho,
+ * O-Guard, Scramble Crossing, QFRONT, Shibuya 109 and Hachiko are framed without roof clipping.
+ */
+function createAuthoredHeroShots(
+  dioramaId: TokyoV2DioramaId,
+  anchor: { readonly x: number; readonly y: number; readonly z: number },
+  fallbackHeadingDeg: number,
+): Record<DioramaShotId, DioramaShot> {
+  const pt = (dx: number, dy: number, dz: number) => ({
+    x: anchor.x + dx,
+    y: anchor.y + dy,
+    z: anchor.z + dz,
+  });
+  if (dioramaId === 'shinjuku') {
+    return {
+      // Unobstructed aerial directly over open Ome-kaido east approach framing O-Guard & Yokocho
+      aerial: { position: pt(56, 40, -4), target: pt(-14, 5, 16), control: 'orbit', fovDeg: 48 },
+      // Street-corner view framing O-Guard elevation signs + Omoide Yokocho warm lantern entrance
+      street_corner: {
+        position: pt(-44, 3.6, 12.5),
+        target: pt(-14, 4.2, 26),
+        control: 'orbit',
+        fovDeg: 54,
+      },
+      // Eye height on Platform 14 facing straight-on at the live ATOS board, station clock & 14番線 sign
+      platform: {
+        position: pt(13.6, 8.85, 228.0),
+        target: pt(13.4, 9.45, 223.8),
+        control: 'look',
+        fovDeg: 54,
+      },
+      // Street-level approach along Ome-kaido toward O-Guard riveted steel spans & concrete piers
+      forward: {
+        position: pt(44, 7.2, 9.5),
+        target: pt(-24, 5.2, 12),
+        control: 'orbit',
+        fovDeg: 50,
+      },
+      // Eye-level look straight down Omoide Yokocho lantern alley
+      side_window: {
+        position: pt(-25.2, 2.2, 21.5),
+        target: pt(-25.2, 2.6, 48),
+        control: 'look',
+        fovDeg: 54,
+      },
+    };
+  }
+  if (dioramaId === 'shibuya') {
+    return {
+      // Clear south-southwest aerial framing Scramble Crossing, QFRONT & Shibuya 109 west cylinder
+      aerial: { position: pt(24, 62, 102), target: pt(-48, 12, -8), control: 'orbit', fovDeg: 50 },
+      // Iconic Scramble Crossing street corner framing diagonal crosswalk, QFRONT & 109 down Dogenzaka
+      street_corner: {
+        position: pt(30, 3.4, 34),
+        target: pt(-30, 13, -16),
+        control: 'orbit',
+        fovDeg: 56,
+      },
+      // Hachiko Square close-up framing bronze Hachiko statue, granite plinth & Hachiko Gate
+      platform: {
+        position: pt(18.5, 2.2, 56.8),
+        target: pt(11.8, 1.8, 51.3),
+        control: 'look',
+        fovDeg: 50,
+      },
+      // Unobstructed Dogenzaka avenue vista clearly framing Shibuya 109 cylinder from street to crown
+      forward: {
+        position: pt(-62, 22, -4),
+        target: pt(-136, 20, -6),
+        control: 'orbit',
+        fovDeg: 50,
+      },
+      // Eye-level view facing Shibuya Hachiko Gate & concourse ATOS display
+      side_window: {
+        position: pt(35, 4.0, 56),
+        target: pt(68, 3.5, 57.5),
+        control: 'look',
+        fovDeg: 54,
+      },
+    };
+  }
+  return createDioramaShots(anchor, fallbackHeadingDeg, 1.6);
 }
 
 /** Local `TOKYO_CORRIDOR_FRAME` position of the hero GLB origin. */
@@ -198,13 +289,64 @@ export function resolveHeroHookFixture(nodeName: string): V2SharedFleetKey | nul
 export function findHeroHooks(
   root: THREE.Object3D,
 ): { readonly node: THREE.Object3D; readonly key: V2SharedFleetKey }[] {
+  // Detect native hero cabinets (`atos_housing` / `timing_housing`) so co-located `Service_yoke` /
+  // `Timing_bracket` empties do not spawn a duplicate overlapping cabinet causing Z-fighting.
+  const nativeCabinets: {
+    readonly kind: 'atos' | 'timing';
+    readonly x: number;
+    readonly y: number;
+    readonly z: number;
+  }[] = [];
+  root.traverse((obj) => {
+    const lower = obj.name.toLowerCase();
+    if (lower === 'atos_housing') {
+      nativeCabinets.push({
+        kind: 'atos',
+        x: obj.position.x,
+        y: obj.position.y,
+        z: obj.position.z,
+      });
+    } else if (lower === 'timing_housing') {
+      nativeCabinets.push({
+        kind: 'timing',
+        x: obj.position.x,
+        y: obj.position.y,
+        z: obj.position.z,
+      });
+    }
+  });
+
+  const isCoLocatedNative = (node: THREE.Object3D, key: V2SharedFleetKey): boolean => {
+    const kind =
+      key === 'atos24Full' ||
+      key === 'atos16Full' ||
+      key === 'atos16ThreeColor' ||
+      key === 'atosFpdLcd'
+        ? 'atos'
+        : key === 'timingDisplay'
+          ? 'timing'
+          : null;
+    if (!kind) {
+      return false;
+    }
+    return nativeCabinets.some((entry) => {
+      if (entry.kind !== kind) {
+        return false;
+      }
+      const dx = entry.x - node.position.x;
+      const dy = entry.y - node.position.y;
+      const dz = entry.z - node.position.z;
+      return dx * dx + dy * dy + dz * dz < 0.25;
+    });
+  };
+
   const out: { node: THREE.Object3D; key: V2SharedFleetKey }[] = [];
   root.traverse((obj) => {
     if (obj === root || obj.children.length > 0 || (obj as THREE.Mesh).isMesh) {
       return;
     }
     const key = resolveHeroHookFixture(obj.name);
-    if (key) {
+    if (key && !isCoLocatedNative(obj, key)) {
       out.push({ node: obj, key });
     }
   });
@@ -217,6 +359,7 @@ export interface V2MountedHeroDiorama extends MountedHeroDiorama {
   readonly hookAttachments: number;
   readonly slotCounts: V2DynamicSlotCounts;
   readonly binding: V2DynamicSlotBinding;
+  readonly pbrUpgrade: HeroPbrUpgradeSummary;
   readonly degradedFixtureKeys: ReadonlyMap<V2SharedFleetKey, string>;
 }
 
@@ -321,6 +464,12 @@ export function createV2HeroDioramaLoader(options: V2HeroDioramaLoaderOptions): 
       hero.userData.groundSource = ground.source;
       hero.updateMatrixWorld(true);
 
+      const pbrUpgrade = upgradeHeroDioramaMaterials(hero, {
+        dioramaId: spec.dioramaId,
+        qualityTier: ctx.qualityTier,
+        registry: ctx.registry,
+      });
+
       const binding = bindV2DynamicSlots(hero, {
         registry: ctx.registry,
         platformId: spec.boardPlatformId,
@@ -331,17 +480,21 @@ export function createV2HeroDioramaLoader(options: V2HeroDioramaLoaderOptions): 
         dioramaId: spec.dioramaId,
         root: hero,
         label: spec.labelZh,
-        shots: createDioramaShots(anchor, spec.shotHeadingDeg, 1.6),
+        shots: createAuthoredHeroShots(spec.dioramaId, anchor, spec.shotHeadingDeg),
         boardPlatformId: spec.boardPlatformId,
         anchorId: spec.anchorId,
         ground,
         hookAttachments,
         slotCounts: binding.counts,
         binding,
+        pbrUpgrade: pbrUpgrade.summary,
         degradedFixtureKeys: library.degradedKeys,
         updateBoard: (snapshot) => binding.updateBoard(snapshot),
         updateSolarMinutesJst: (minutes) => binding.updateSolarMinutesJst(minutes),
-        updateSolarAltitude: (altitude) => binding.updateSolarAltitude(altitude),
+        updateSolarAltitude: (altitude) => {
+          binding.updateSolarAltitude(altitude);
+          pbrUpgrade.updateSolarAltitude(altitude);
+        },
         update: (dtSec) => binding.update(dtSec),
         dispose() {
           if (disposed) {
@@ -349,6 +502,7 @@ export function createV2HeroDioramaLoader(options: V2HeroDioramaLoaderOptions): 
           }
           disposed = true;
           binding.dispose();
+          pbrUpgrade.dispose();
           releaseHero();
           hero.clear();
         },

@@ -49,10 +49,10 @@ function node(name: string) {
 }
 
 describe('Shinjuku R2 production asset', () => {
-  it('ships one self-contained GLB 2.0 within 2.5 MiB', () => {
+  it('ships one self-contained GLB 2.0 within 16 MiB lazy budget', () => {
     expect(readdirSync(new URL('.', path))).toEqual(['shinjuku-hero.glb']);
     expect(bytes.length).toBe(hero.bytes);
-    expect(hero.maxBytes).toBe(2621440);
+    expect(hero.maxBytes).toBe(16_777_216);
     expect(bytes.length).toBeLessThanOrEqual(hero.maxBytes);
     expect(bytes.toString('ascii', 0, 4)).toBe('glTF');
     expect(bytes.readUInt32LE(4)).toBe(2);

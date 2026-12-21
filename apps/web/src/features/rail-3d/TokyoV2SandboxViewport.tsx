@@ -73,13 +73,6 @@ function fleetModeOf(appearance: Readonly<Record<string, 'glb' | 'proxy'>>): V2F
   return values.some((v) => v === 'glb') ? 'mixed' : 'proxy';
 }
 
-/** Shown instead of the base-only notice once a W2-S1 / W2-S2 hero GLB is actually mounted. */
-const HERO_MOUNTED_NOTICE: Readonly<Record<Locale, (anchor: string) => string>> = {
-  'zh-CN': (anchor) => `※ Wave 2 英雄景箱已接入（${anchor} 原点 · PLATEAU 2025 实景底座）`,
-  ja: (anchor) => `※ Wave 2 精細モデル接続済み（${anchor} 原点 · PLATEAU 2025 実景ベース）`,
-  en: (anchor) => `※ Wave 2 hero GLB mounted (${anchor} origin · real PLATEAU 2025 base).`,
-};
-
 function prefersReducedMotion(): boolean {
   if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
     return false;
@@ -695,7 +688,9 @@ export function TokyoV2SandboxViewport({
                 {view === 'sandbox'
                   ? v2Copy.sandboxPlacard.notice
                   : heroAssetState === 'mounted'
-                    ? HERO_MOUNTED_NOTICE[lang](targetDiorama === 'shibuya' ? 'SB-01' : 'SJ-08')
+                    ? formatTemplate(v2Copy.dioramaPlacard.mountedNotice, {
+                        anchor: targetDiorama === 'shibuya' ? 'SB-01' : 'SJ-08',
+                      })
                     : v2Copy.dioramaPlacard.baseOnlyNotice}
               </p>
 
