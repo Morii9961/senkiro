@@ -1355,7 +1355,9 @@ export function upgradeHeroDioramaMaterials(
       if (inPlaza && /^(bark|concrete|cedar|steel|granite)$/.test(matLower)) {
         footprints.push(
           ...collectGroundContactFootprints(mesh, root, {
-            cellM: matLower === 'bark' ? 1.2 : 1.0,
+            // Box-shaped plinths/planters only expose corner vertices at ground level: a 3 m grid
+            // joins those corners into one footprint (trunks stay separate on a 2 m grid).
+            cellM: matLower === 'bark' ? 2.0 : 3.0,
           }),
         );
       }
@@ -1387,8 +1389,8 @@ export function upgradeHeroDioramaMaterials(
       blobs.receiveShadow = false;
       const m = new THREE.Matrix4();
       footprints.forEach((fp, i) => {
-        const sx = Math.max(0.9, fp.halfX * 2 + 1.4);
-        const sz = Math.max(0.9, fp.halfZ * 2 + 1.4);
+        const sx = Math.max(1.2, fp.halfX * 2 + 1.8);
+        const sz = Math.max(1.2, fp.halfZ * 2 + 1.8);
         m.makeScale(sx, 1, sz).setPosition(fp.x, fp.groundY + 0.02, fp.z);
         blobs.setMatrixAt(i, m);
       });
