@@ -1,3 +1,7 @@
+export * from './camera/collision.ts';
+export * from './camera/ground.ts';
+export * from './camera/input-handlers.ts';
+export * from './camera/six-view-camera.ts';
 export * from './math/scalar.ts';
 export * from './math/spring.ts';
 export * from './track-dynamics/consist-kinematics.ts';
