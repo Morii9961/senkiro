@@ -277,6 +277,7 @@ interface DetailTexturePair {
 }
 
 type DetailPresetKey =
+  | 'asphalt_fine'
   | 'asphalt_tire'
   | 'concrete_wall'
   | 'concrete_pavement'
@@ -482,10 +483,11 @@ export function upgradeHeroDioramaMaterials(
     let repeatY = 2;
     if (preset === 'jis_tactile') {
       set = createJisTactilePavingTextureSet('dots', { resolution, anisotropy });
-      repeatX = 3;
-      repeatY = 3;
+      repeatX = 2;
+      repeatY = 2;
     } else {
       const idByPreset: Record<Exclude<DetailPresetKey, 'jis_tactile'>, V2PbrMaterialId> = {
+        asphalt_fine: 'asphalt_02',
         asphalt_tire: 'asphalt_02',
         concrete_wall: 'concrete_wall_007',
         concrete_pavement: 'concrete_pavement',
@@ -493,16 +495,22 @@ export function upgradeHeroDioramaMaterials(
         industrial_metal: 'rusty_metal_02',
       };
       set = createV2ProceduralFallbackTextureSet(idByPreset[preset], { resolution, anisotropy });
-      if (preset === 'asphalt_tire') {
+      if (preset === 'asphalt_fine') {
+        repeatX = 16;
+        repeatY = 16;
+      } else if (preset === 'asphalt_tire') {
         applyTireWearModulation(set.armMap);
-        repeatX = 4;
-        repeatY = 4;
+        repeatX = 2;
+        repeatY = 2;
+      } else if (preset === 'concrete_wall') {
+        repeatX = 2;
+        repeatY = 2;
       } else if (preset === 'granite_tile' || preset === 'concrete_pavement') {
-        repeatX = 3;
-        repeatY = 3;
+        repeatX = 2;
+        repeatY = 2;
       } else if (preset === 'industrial_metal') {
-        repeatX = 2.5;
-        repeatY = 2.5;
+        repeatX = 2;
+        repeatY = 2;
       }
     }
     // We preserve each GLB's original albedo/map and never need the procedural albedo map.
@@ -605,12 +613,12 @@ export function upgradeHeroDioramaMaterials(
 
     if (needsUvForDetail) {
       const tileM = matLower.includes('tactile')
-        ? 1.8
+        ? 1.4
         : category === 'asphalt_road'
-          ? 5.0
+          ? 3.5
           : category === 'architectural_glass'
-            ? 6.0
-            : 3.2;
+            ? 5.0
+            : 2.2;
       for (const mesh of owners) {
         if (
           mesh.geometry &&
@@ -625,25 +633,25 @@ export function upgradeHeroDioramaMaterials(
 
     switch (category) {
       case 'asphalt_road': {
-        const pair = getDetailPair('asphalt_tire');
+        const pair = getDetailPair(hasBakedColorMap ? 'asphalt_fine' : 'asphalt_tire');
         const isStripe = /(stripe|crosswalk|zebra|red_surfacing)/.test(matLower);
         const isWheelWear = matLower.includes('wheel_wear');
         if (!material.normalMap && !isWheelWear) {
           material.normalMap = pair.normalMap;
-          material.normalScale.set(isStripe ? 0.34 : 0.62, isStripe ? 0.34 : 0.62);
+          material.normalScale.set(isStripe ? 0.24 : 0.38, isStripe ? 0.24 : 0.38);
         }
         if (!material.roughnessMap && !isWheelWear) {
           material.roughnessMap = pair.armMap;
         }
         if (!material.aoMap && !isWheelWear) {
           material.aoMap = pair.armMap;
-          material.aoMapIntensity = isStripe ? 0.28 : 0.48;
+          material.aoMapIntensity = isStripe ? 0.18 : 0.28;
         }
         material.metalness = Math.min(material.metalness, 0.04);
-        const dayRough = isWheelWear ? 0.52 : isStripe ? 0.72 : material.roughnessMap ? 0.94 : 0.86;
-        const nightRough = isWheelWear ? 0.38 : isStripe ? 0.56 : 0.68;
-        const dayEnv = dioramaId === 'shinjuku' ? 1.05 : 0.9;
-        const nightEnv = isWheelWear ? 1.45 : isStripe ? 1.25 : 1.38;
+        const dayRough = isWheelWear ? 0.48 : isStripe ? 0.68 : material.roughnessMap ? 0.92 : 0.84;
+        const nightRough = isWheelWear ? 0.24 : isStripe ? 0.38 : 0.34;
+        const dayEnv = dioramaId === 'shinjuku' ? 1.05 : 0.92;
+        const nightEnv = isWheelWear ? 1.75 : isStripe ? 1.35 : 1.7;
         material.roughness = dayRough;
         material.envMapIntensity = dayEnv;
         solarDrivers.push({
@@ -665,17 +673,18 @@ export function upgradeHeroDioramaMaterials(
         const isTactile = matLower.includes('tactile');
         const isGraniteOrPlaza = /(granite|stone|plaza)/.test(matLower);
         const isPaving = /(paving|pave|curb)/.test(matLower);
+        const isRoofOrFlat = /(roof|ivory|ochre|slab)/.test(matLower);
         const preset: DetailPresetKey = isTactile
           ? 'jis_tactile'
           : isGraniteOrPlaza
             ? 'granite_tile'
-            : isPaving
+            : isPaving || isRoofOrFlat
               ? 'concrete_pavement'
               : 'concrete_wall';
         const pair = getDetailPair(preset);
         if (!material.normalMap) {
           material.normalMap = pair.normalMap;
-          const ns = isTactile ? 0.75 : isGraniteOrPlaza ? 0.45 : 0.58;
+          const ns = isTactile ? 0.65 : isRoofOrFlat ? 0.26 : isGraniteOrPlaza ? 0.36 : 0.4;
           material.normalScale.set(ns, ns);
         }
         if (!material.roughnessMap) {
@@ -683,14 +692,14 @@ export function upgradeHeroDioramaMaterials(
         }
         if (!material.aoMap) {
           material.aoMap = pair.armMap;
-          material.aoMapIntensity = isTactile ? 0.36 : 0.55;
+          material.aoMapIntensity = isTactile ? 0.28 : isRoofOrFlat ? 0.2 : 0.3;
         }
         // Soften overly sterile untextured bright colors slightly to read as weathered urban concrete/masonry.
         if (!hasBakedColorMap) {
           const luma =
             material.color.r * 0.2126 + material.color.g * 0.7152 + material.color.b * 0.0722;
-          if (luma > 0.68 && !isTactile) {
-            material.color.multiplyScalar(0.92);
+          if (luma > 0.65 && !isTactile) {
+            material.color.multiplyScalar(0.88);
           }
         }
         const isUnderpassShinjuku =
@@ -698,19 +707,19 @@ export function upgradeHeroDioramaMaterials(
           (owners.some((m) => UNDERPASS_MESH_RE.test(m.name)) ||
             /(concrete|paving|bridge_paint|enamel)/.test(matLower));
         material.roughness = isGraniteOrPlaza
-          ? 0.74
+          ? 0.72
           : isTactile
-            ? 0.78
+            ? 0.76
             : matLower.includes('enamel')
-              ? 0.58
-              : 0.88;
+              ? 0.56
+              : 0.86;
         material.metalness = matLower.includes('bridge_paint')
-          ? 0.28
+          ? 0.34
           : matLower.includes('roof')
             ? 0.22
             : Math.min(material.metalness, 0.08);
         const dayEnv = isUnderpassShinjuku ? 1.24 : 0.96;
-        const nightEnv = isUnderpassShinjuku ? 1.08 : 0.82;
+        const nightEnv = isUnderpassShinjuku ? 1.02 : 0.75;
         material.envMapIntensity = dayEnv;
         if (isUnderpassShinjuku) {
           solarDrivers.push({
@@ -741,35 +750,40 @@ export function upgradeHeroDioramaMaterials(
 
         if (!material.normalMap && !isTransparentGlass) {
           material.normalMap = getGlassNormal();
-          material.normalScale.set(0.11, 0.11);
+          material.normalScale.set(0.1, 0.1);
+        }
+
+        // Darken opaque glass diffuse base so HDRI sky reflection dominates instead of painted matte blue.
+        if (!isTransparentGlass && !hasBakedColorMap) {
+          material.color.multiplyScalar(isWarmInterior || isCoolInterior ? 0.36 : 0.32);
         }
 
         // Real reflective Tokyo curtain wall glass: roughness ∈ [0.08, 0.20], envMapIntensity ∈ [1.3, 1.8]
         const targetRoughness = isTransparentGlass
-          ? 0.09
+          ? 0.08
           : isScreenOff
             ? 0.14
             : matLower.includes('spandrel')
-              ? 0.18
+              ? 0.16
               : isWarmInterior || isCoolInterior
-                ? 0.14
-                : 0.11;
+                ? 0.12
+                : 0.09;
         const targetEnv = isTransparentGlass
-          ? 1.55
+          ? 1.6
           : isScreenOff
-            ? 1.4
+            ? 1.45
             : matLower.includes('glazing') || matLower.includes('tinted')
-              ? 1.72
+              ? 1.78
               : matLower.includes('spandrel')
-                ? 1.48
-                : 1.52;
+                ? 1.56
+                : 1.65;
 
         material.roughness = clamp(targetRoughness, 0.08, 0.2);
         material.metalness = isTransparentGlass
-          ? Math.min(material.metalness, 0.18)
+          ? Math.min(material.metalness, 0.22)
           : matLower.includes('spandrel')
-            ? 0.42
-            : 0.24;
+            ? 0.62
+            : 0.58;
         material.envMapIntensity = clamp(targetEnv, 1.3, 1.8);
 
         if (!isTransparentGlass && !isScreenOff) {
@@ -787,10 +801,10 @@ export function upgradeHeroDioramaMaterials(
                   : DIM_INTERIOR_COLOR.clone();
 
           const isLitWindow = isWarmInterior || isCoolInterior;
-          const dayEm = isLitWindow ? 0.06 : 0.0;
-          const sunsetEm = isLitWindow ? 0.42 : isDarkGlass ? 0.04 : 0.0;
-          const blueEm = isWarmInterior ? 0.94 : isCoolInterior ? 0.84 : isDarkGlass ? 0.12 : 0.0;
-          const nightEm = isWarmInterior ? 1.18 : isCoolInterior ? 1.05 : isDarkGlass ? 0.18 : 0.0;
+          const dayEm = isLitWindow ? 0.05 : 0.0;
+          const sunsetEm = isLitWindow ? 0.55 : isDarkGlass ? 0.05 : 0.0;
+          const blueEm = isWarmInterior ? 1.18 : isCoolInterior ? 1.02 : isDarkGlass ? 0.14 : 0.0;
+          const nightEm = isWarmInterior ? 1.45 : isCoolInterior ? 1.24 : isDarkGlass ? 0.2 : 0.0;
 
           material.emissive.copy(interiorColor);
           solarDrivers.push({
@@ -799,7 +813,7 @@ export function upgradeHeroDioramaMaterials(
             baseRoughness: material.roughness,
             nightRoughness: material.roughness,
             dayEnvIntensity: material.envMapIntensity,
-            nightEnvIntensity: Math.max(1.3, material.envMapIntensity * 0.88),
+            nightEnvIntensity: Math.max(1.32, material.envMapIntensity * 0.86),
             dayEmissiveIntensity: dayEm,
             sunsetEmissiveIntensity: sunsetEm,
             blueHourEmissiveIntensity: blueEm,
@@ -928,11 +942,11 @@ export function upgradeHeroDioramaMaterials(
             nightEm = 1.38;
             break;
           default:
-            // Crown neon, lightboxes, street lettering, alley portals
-            dayEm = hasBakedEmissiveMap ? 0.42 : 0.28;
-            sunsetEm = 0.88;
-            blueEm = 1.34;
-            nightEm = 1.62;
+            // Crown neon, lightboxes, street lettering, alley portals (crisp lettering, never washed out)
+            dayEm = hasBakedEmissiveMap ? 0.32 : 0.24;
+            sunsetEm = hasBakedEmissiveMap ? 0.68 : 0.88;
+            blueEm = hasBakedEmissiveMap ? 0.96 : 1.38;
+            nightEm = hasBakedEmissiveMap ? 1.18 : 1.65;
             break;
         }
 
@@ -974,6 +988,37 @@ export function upgradeHeroDioramaMaterials(
     }
   }
 
+  // Lightweight non-shadowing accent PointLights for Tokyo night/blue-hour local street & lantern spill.
+  const accentLights: { readonly light: THREE.PointLight; readonly nightIntensity: number }[] = [];
+  const addAccentLight = (
+    name: string,
+    colorHex: number,
+    position: readonly [number, number, number],
+    distance: number,
+    nightIntensity: number,
+  ): void => {
+    if (qualityTier === 'compat') {
+      return;
+    }
+    const light = new THREE.PointLight(colorHex, 0, distance, 1.35);
+    light.name = `v2_hero_pbr_light:${name}`;
+    light.position.set(position[0], position[1], position[2]);
+    light.castShadow = false;
+    root.add(light);
+    accentLights.push({ light, nightIntensity });
+  };
+
+  if (dioramaId === 'shinjuku') {
+    addAccentLight('omoide_yokocho_warm', 0xff9436, [-25.2, 4.0, 32], 54, 48);
+    addAccentLight('oguard_underpass_cool', 0xdcecff, [0, 3.8, 0], 62, 34);
+    addAccentLight('platform14_canopy_cool', 0xe8f3ff, [14.5, 9.6, 224], 38, 28);
+  } else {
+    addAccentLight('qfront_media_cool', 0x99d0ff, [-10, 15, -14], 90, 58);
+    addAccentLight('crossing_warm_pool', 0xffbe68, [4, 9.5, 6], 82, 42);
+    addAccentLight('hachiko_plaza_warm', 0xffc67c, [14, 5.8, 49], 50, 32);
+    addAccentLight('dogenzaka_109_neon', 0xff7a59, [-120, 22, -4], 76, 48);
+  }
+
   let disposed = false;
 
   const updateSolarAltitude = (solarAltitudeDeg: number): void => {
@@ -982,6 +1027,10 @@ export function upgradeHeroDioramaMaterials(
     }
     // 0 in bright midday (>= 12°), 1 at night (<= -6°), smooth through sunset & blue hour.
     const twilightNight = 1 - smoothstep(-6, 12, solarAltitudeDeg);
+    const lightRamp = 1 - smoothstep(-5, 4, solarAltitudeDeg);
+    for (const entry of accentLights) {
+      entry.light.intensity = entry.nightIntensity * lightRamp;
+    }
 
     for (const driver of solarDrivers) {
       switch (driver.kind) {
@@ -1065,6 +1114,10 @@ export function upgradeHeroDioramaMaterials(
       for (const geom of synthesizedUvGeometries) {
         geom.deleteAttribute('uv');
       }
+      for (const entry of accentLights) {
+        entry.light.removeFromParent();
+      }
+      accentLights.length = 0;
       for (const tex of trackedTextures) {
         registry.untrackAndDisposeTexture(tex);
       }
