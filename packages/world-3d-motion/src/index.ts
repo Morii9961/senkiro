@@ -9,3 +9,7 @@ export * from './track-dynamics/door-animation.ts';
 export * from './track-dynamics/run-controller.ts';
 export * from './track-dynamics/smooth-track.ts';
 export * from './track-dynamics/vertical-profile.ts';
+export * from './track-geometry/profiles.ts';
+export * from './track-geometry/sunlight-occlusion.ts';
+export * from './track-geometry/sweep.ts';
+export * from './track-geometry/track-corridor.ts';
