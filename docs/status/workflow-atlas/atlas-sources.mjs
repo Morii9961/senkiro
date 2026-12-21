@@ -200,6 +200,7 @@ export const roundThreeV2Merges = {
 export const roundThreeV3Merges = {
   'P3.5-3D-V3-W0': [['66bf5f8', '多城市 19 带空间与 SENK3D v1 契约 + 真拍 10 套 PBR 与 3 时段 HDRI 落盘硬门禁']],
   'P3.5-3D-V3-W1-S2': [['847ef11', '真拍 PBR DataArray、Ray-Boxed 室内视差、SSR、物理大气、双层街灯与 6 方向 3D 体积 GI 渲染引擎']],
+  'P3.5-3D-V3-W1-S4': [['af09575', 'Blender 5.3.1 一体化高精 E235-000 R1（1:1 扁长风挡/实车方向幕/驾驶室/客室/48 扇动画门）与多城通用站台高架套件']],
 };
 
 export const roundTwoMerges = {
