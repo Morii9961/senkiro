@@ -22,6 +22,14 @@
     "./shaders": {
       "types": "./src/shaders/index.ts",
       "default": "./src/shaders/index.ts"
+    },
+    "./lighting": {
+      "types": "./src/lighting/index.ts",
+      "default": "./src/lighting/index.ts"
+    },
+    "./postfx": {
+      "types": "./src/postfx/index.ts",
+      "default": "./src/postfx/index.ts"
     }
   },
   "scripts": {
