@@ -199,6 +199,7 @@ export const roundThreeV2Merges = {
 
 export const roundThreeV3Merges = {
   'P3.5-3D-V3-W0': [['66bf5f8', '多城市 19 带空间与 SENK3D v1 契约 + 真拍 10 套 PBR 与 3 时段 HDRI 落盘硬门禁']],
+  'P3.5-3D-V3-W1-S2': [['847ef11', '真拍 PBR DataArray、Ray-Boxed 室内视差、SSR、物理大气、双层街灯与 6 方向 3D 体积 GI 渲染引擎']],
 };
 
 export const roundTwoMerges = {

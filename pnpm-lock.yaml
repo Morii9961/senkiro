@@ -530,6 +530,34 @@ importers:
         specifier: 0.4.4
         version: 0.4.4
 
+  packages/world-3d-renderer:
+    dependencies:
+      '@senkiro/city-3d-core':
+        specifier: workspace:*
+        version: link:../city-3d-core
+      '@senkiro/world-3d-assets':
+        specifier: workspace:*
+        version: link:../world-3d-assets
+      n8ao:
+        specifier: ^2.1.2
+        version: 2.1.2(postprocessing@6.39.6(three@0.187.0))(three@0.187.0)
+      postprocessing:
+        specifier: ^6.39.6
+        version: 6.39.6(three@0.187.0)
+      three:
+        specifier: 0.187.0
+        version: 0.187.0
+    devDependencies:
+      '@types/node':
+        specifier: ^24.19.4
+        version: 24.19.4
+      '@types/three':
+        specifier: 0.187.0
+        version: 0.187.0
+      jpeg-js:
+        specifier: 0.4.4
+        version: 0.4.4
+
 packages:
 
   3d-tiles-renderer@0.5.5:
