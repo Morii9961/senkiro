@@ -197,7 +197,9 @@ export const roundThreeV2Merges = {
   'P3.5-3D-V2-W4': [['7705b00', '4 项 P0 视觉清零、2 段 60fps 录屏与 20 包 1,605 单测 / 47 E2E 终验封板']],
 };
 
-export const roundThreeV3Merges = {};
+export const roundThreeV3Merges = {
+  'P3.5-3D-V3-W0': [['66bf5f8', '多城市 19 带空间与 SENK3D v1 契约 + 真拍 10 套 PBR 与 3 时段 HDRI 落盘硬门禁']],
+};
 
 export const roundTwoMerges = {
   'W3-S1': [['fd3eba9', '官方线路记号、站号与素材来源清单']],
