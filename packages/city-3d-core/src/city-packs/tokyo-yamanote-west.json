@@ -1,0 +1,291 @@
+{
+  "schemaVersion": 1,
+  "cityId": "tokyo-yamanote-west",
+  "displayName": {
+    "ja": "山手線西側 新宿・原宿・渋谷",
+    "en": "Yamanote Line West: Shinjuku, Harajuku, Shibuya"
+  },
+  "epsgZone": 6677,
+  "originLonLat": [139.70275, 35.67156],
+  "bboxWgs84": {
+    "west": 139.688,
+    "south": 35.652,
+    "east": 139.714,
+    "north": 35.698
+  },
+  "tileSizeM": 256,
+  "verticalDatum": {
+    "target": "orthometric_tp",
+    "geoidModel": "JPGEO2024",
+    "geoidAttributionId": "gsi-jpgeo2024"
+  },
+  "sourceSnapshot": {
+    "plateauCatalogApiUrl": "https://api.plateauview.mlit.go.jp/datacatalog/plateau-datasets",
+    "retrievedAt": "2026-12-21"
+  },
+  "plateauDatasets": [
+    {
+      "catalogId": "13104_bldg_lod2",
+      "name": "建築物モデル（新宿区）",
+      "municipalityCode": "13104",
+      "featureType": "bldg",
+      "lod": "2",
+      "year": 2025,
+      "specVersion": "5.0",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/bd/b65e04-6bec-44ac-9320-da09ce196d06/13104_shinjuku-ku_pref_2025_citygml_1_op_bldg_3dtiles_13104_shinjuku-ku_lod2/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/13104-latest/citygml.zip",
+      "attributionId": "plateau-13104-2025"
+    },
+    {
+      "catalogId": "13104_tran_lod3",
+      "name": "交通（道路）モデル（新宿区）",
+      "municipalityCode": "13104",
+      "featureType": "tran",
+      "lod": "3",
+      "year": 2025,
+      "specVersion": "5.0",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/5d/8e46a6-98de-4829-8e4f-656c7cc89348/13104_shinjuku-ku_pref_2025_citygml_1_op_tran_3dtiles_lod3/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/13104-latest/citygml.zip",
+      "attributionId": "plateau-13104-2025"
+    },
+    {
+      "catalogId": "13104_frn_lod3",
+      "name": "都市設備モデル（新宿区）",
+      "municipalityCode": "13104",
+      "featureType": "frn",
+      "lod": "3",
+      "year": 2025,
+      "specVersion": "5.0",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/73/b39ed2-77ae-43fd-a874-6d24f22d8cd2/13104_shinjuku-ku_pref_2025_citygml_1_op_frn_3dtiles_lod3/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/13104-latest/citygml.zip",
+      "attributionId": "plateau-13104-2025"
+    },
+    {
+      "catalogId": "13104_veg_SolitaryVegetationObject_lod3",
+      "name": "植生モデル 単独木（新宿区）",
+      "municipalityCode": "13104",
+      "featureType": "veg",
+      "lod": "3",
+      "year": 2025,
+      "specVersion": "5.0",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/14/eaba66-7161-4b43-96b5-7a140bce6cbf/13104_shinjuku-ku_pref_2025_citygml_1_op_veg_SolitaryVegetationObject_3dtiles_lod3/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/13104-latest/citygml.zip",
+      "attributionId": "plateau-13104-2025"
+    },
+    {
+      "catalogId": "13113_bldg_lod2",
+      "name": "建築物モデル（渋谷区）",
+      "municipalityCode": "13113",
+      "featureType": "bldg",
+      "lod": "2",
+      "year": 2025,
+      "specVersion": "5.0",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/16/b016d3-42ef-4428-ad99-d229310b39fd/13113_shibuya-ku_pref_2025_citygml_1_op_bldg_3dtiles_13113_shibuya-ku_lod2/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/13113-latest/citygml.zip",
+      "attributionId": "plateau-13113-2025"
+    },
+    {
+      "catalogId": "13113_tran_lod3",
+      "name": "交通（道路）モデル（渋谷区）",
+      "municipalityCode": "13113",
+      "featureType": "tran",
+      "lod": "3",
+      "year": 2025,
+      "specVersion": "5.0",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/ba/3b3ca7-270b-4fd9-b355-27b1ea7d7df5/13113_shibuya-ku_pref_2025_citygml_1_op_tran_3dtiles_lod3/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/13113-latest/citygml.zip",
+      "attributionId": "plateau-13113-2025"
+    },
+    {
+      "catalogId": "13113_frn_lod3",
+      "name": "都市設備モデル（渋谷区）",
+      "municipalityCode": "13113",
+      "featureType": "frn",
+      "lod": "3",
+      "year": 2025,
+      "specVersion": "5.0",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/ec/00bf52-fdbf-4c0c-8ed8-3a9e1f5ea146/13113_shibuya-ku_pref_2025_citygml_1_op_frn_3dtiles_lod3/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/13113-latest/citygml.zip",
+      "attributionId": "plateau-13113-2025"
+    },
+    {
+      "catalogId": "13113_veg_SolitaryVegetationObject_lod3",
+      "name": "植生モデル 単独木（渋谷区）",
+      "municipalityCode": "13113",
+      "featureType": "veg",
+      "lod": "3",
+      "year": 2025,
+      "specVersion": "5.0",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/9f/a51d8e-3d44-447d-82f4-9a59ad51dfb9/13113_shibuya-ku_pref_2025_citygml_1_op_veg_SolitaryVegetationObject_3dtiles_lod3/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/13113-latest/citygml.zip",
+      "attributionId": "plateau-13113-2025"
+    }
+  ],
+  "osmSources": [
+    {
+      "id": "osm-geofabrik-kanto",
+      "kind": "geofabrik-pbf",
+      "url": "https://download.geofabrik.de/asia/japan/kanto/kanto-latest.osm.pbf",
+      "layers": [
+        "roads",
+        "crosswalks",
+        "curbs",
+        "sidewalks",
+        "railways",
+        "trees",
+        "streetlights",
+        "street_furniture",
+        "water"
+      ],
+      "attributionId": "osm-odbl"
+    }
+  ],
+  "gsiDemSources": [
+    {
+      "id": "gsi-dem5a-png",
+      "product": "dem5a",
+      "tileUrlTemplate": "https://cyberjapandata.gsi.go.jp/xyz/dem5a_png/{z}/{x}/{y}.png",
+      "zoom": 15,
+      "encoding": "gsi-elevation-png-0.01m",
+      "priority": 1,
+      "attributionId": "gsi-dem5a"
+    },
+    {
+      "id": "gsi-dem10b-png",
+      "product": "dem10b",
+      "tileUrlTemplate": "https://cyberjapandata.gsi.go.jp/xyz/dem_png/{z}/{x}/{y}.png",
+      "zoom": 14,
+      "encoding": "gsi-elevation-png-0.01m",
+      "priority": 2,
+      "attributionId": "gsi-dem10b"
+    }
+  ],
+  "gsiOrthoSource": {
+    "id": "gsi-seamlessphoto",
+    "tileUrlTemplate": "https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/{z}/{x}/{y}.jpg",
+    "zoom": 18,
+    "attributionId": "gsi-seamlessphoto"
+  },
+  "railCorridors": [
+    {
+      "corridorId": "jr-yamanote-shinjuku-shibuya",
+      "name": {
+        "ja": "JR山手線 新宿〜渋谷",
+        "en": "JR Yamanote Line, Shinjuku to Shibuya"
+      },
+      "lineRefs": ["sk:line:kanto:jr-east-yamanote"],
+      "anchorSequence": ["shinjuku", "yoyogi", "harajuku", "shibuya"],
+      "bufferM": 600
+    }
+  ],
+  "hubs": [
+    {
+      "hubId": "shinjuku",
+      "name": { "ja": "新宿", "en": "Shinjuku" },
+      "lonLat": [139.70061, 35.68976],
+      "radiusM": 700
+    },
+    {
+      "hubId": "shibuya",
+      "name": { "ja": "渋谷", "en": "Shibuya" },
+      "lonLat": [139.70174, 35.65785],
+      "radiusM": 600
+    }
+  ],
+  "stationHeroAnchors": [
+    {
+      "anchorId": "shinjuku",
+      "stationRef": "sk:station:kanto:jr-east-shinjuku",
+      "name": { "ja": "新宿", "en": "Shinjuku" },
+      "lonLat": [139.70061, 35.68976],
+      "coordinateAttributionId": "mlit-ksj-n02-24"
+    },
+    {
+      "anchorId": "yoyogi",
+      "stationRef": "sk:station:kanto:jr-east-yoyogi",
+      "name": { "ja": "代々木", "en": "Yoyogi" },
+      "lonLat": [139.70239, 35.68309],
+      "coordinateAttributionId": "mlit-ksj-n02-24"
+    },
+    {
+      "anchorId": "harajuku",
+      "stationRef": "sk:station:kanto:jr-east-harajuku",
+      "name": { "ja": "原宿", "en": "Harajuku" },
+      "lonLat": [139.70275, 35.67156],
+      "coordinateAttributionId": "mlit-ksj-n02-24"
+    },
+    {
+      "anchorId": "shibuya",
+      "stationRef": "sk:station:kanto:jr-east-shibuya",
+      "name": { "ja": "渋谷", "en": "Shibuya" },
+      "lonLat": [139.70174, 35.65785],
+      "coordinateAttributionId": "mlit-ksj-n02-24"
+    }
+  ],
+  "attributions": [
+    {
+      "id": "plateau-13104-2025",
+      "text": "出典：3D都市モデル（Project PLATEAU）新宿区（2025年度）（国土交通省・新宿区）を加工して作成",
+      "url": "https://www.geospatial.jp/ckan/dataset/plateau-13104-shinjuku-ku-2025",
+      "license": "公共データ利用規約（第1.0版）/ CC BY 4.0 互換（PLATEAU Site Policy）"
+    },
+    {
+      "id": "plateau-13113-2025",
+      "text": "出典：3D都市モデル（Project PLATEAU）渋谷区（2025年度）（国土交通省・渋谷区）を加工して作成",
+      "url": "https://www.geospatial.jp/ckan/dataset/plateau-13113-shibuya-ku-2025",
+      "license": "公共データ利用規約（第1.0版）/ CC BY 4.0 互換（PLATEAU Site Policy）"
+    },
+    {
+      "id": "osm-odbl",
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "id": "gsi-dem5a",
+      "text": "出典：国土地理院 地理院タイル（標高タイル・基盤地図情報数値標高モデル DEM5A）を加工して作成",
+      "url": "https://maps.gsi.go.jp/development/ichiran.html",
+      "license": "国土地理院コンテンツ利用規約（公共データ利用規約 第1.0版 準拠）"
+    },
+    {
+      "id": "gsi-dem10b",
+      "text": "出典：国土地理院 地理院タイル（標高タイル・基盤地図情報数値標高モデル DEM10B）を加工して作成",
+      "url": "https://maps.gsi.go.jp/development/ichiran.html",
+      "license": "国土地理院コンテンツ利用規約（公共データ利用規約 第1.0版 準拠）"
+    },
+    {
+      "id": "gsi-seamlessphoto",
+      "text": "出典：国土地理院 地理院タイル（全国最新写真（シームレス））",
+      "url": "https://maps.gsi.go.jp/development/ichiran.html",
+      "license": "国土地理院コンテンツ利用規約（公共データ利用規約 第1.0版 準拠）"
+    },
+    {
+      "id": "gsi-jpgeo2024",
+      "text": "出典：国土地理院 ジオイド2024日本とその周辺（JPGEO2024）",
+      "url": "https://www.gsi.go.jp/buturisokuchi/grageo_reference.html",
+      "license": "基本測量成果：測量法第29条・第30条に基づく複製・使用承認が必要な場合あり"
+    },
+    {
+      "id": "mlit-ksj-n02-24",
+      "text": "出典：国土数値情報（鉄道データ N02-24）（国土交通省）を加工して作成",
+      "url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2024.html",
+      "license": "公共データ利用規約（第1.0版）/ CC BY 4.0 互換"
+    }
+  ]
+}

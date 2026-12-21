@@ -1,0 +1,230 @@
+{
+  "schemaVersion": 1,
+  "cityId": "osaka-umeda-loop",
+  "displayName": {
+    "ja": "大阪・梅田 環状線北側",
+    "en": "Osaka Umeda, Loop Line North"
+  },
+  "epsgZone": 6674,
+  "originLonLat": [135.494912, 34.702479],
+  "bboxWgs84": {
+    "west": 135.48,
+    "south": 34.692,
+    "east": 135.516,
+    "north": 34.712
+  },
+  "tileSizeM": 256,
+  "verticalDatum": {
+    "target": "orthometric_tp",
+    "geoidModel": "JPGEO2024",
+    "geoidAttributionId": "gsi-jpgeo2024"
+  },
+  "sourceSnapshot": {
+    "plateauCatalogApiUrl": "https://api.plateauview.mlit.go.jp/datacatalog/plateau-datasets",
+    "retrievedAt": "2026-12-21"
+  },
+  "plateauDatasets": [
+    {
+      "catalogId": "27127_bldg_lod2",
+      "name": "建築物モデル（北区）",
+      "municipalityCode": "27127",
+      "featureType": "bldg",
+      "lod": "2",
+      "year": 2025,
+      "specVersion": "5.0",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/92/1459fa-4102-4cfe-a56f-6fe5c7764178/27100_osaka-shi_city_2025_citygml_1_op_bldg_3dtiles_27127_kita-ku_lod2/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/27100-latest/citygml.zip",
+      "attributionId": "plateau-27100-2025"
+    },
+    {
+      "catalogId": "27127_bldg_lod3",
+      "name": "建築物モデル（北区）",
+      "municipalityCode": "27127",
+      "featureType": "bldg",
+      "lod": "3",
+      "year": 2025,
+      "specVersion": "5.0",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/cf/c419c0-bee1-4810-b9ae-529bafd07124/27100_osaka-shi_city_2025_citygml_1_op_bldg_3dtiles_27127_kita-ku_lod3/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/27100-latest/citygml.zip",
+      "attributionId": "plateau-27100-2025"
+    },
+    {
+      "catalogId": "27100_tran_lod3",
+      "name": "交通（道路）モデル（大阪市）",
+      "municipalityCode": "27100",
+      "featureType": "tran",
+      "lod": "3",
+      "year": 2025,
+      "specVersion": "5.0",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/e8/d32287-d29d-4d20-ac8e-fb48594d42fc/27100_osaka-shi_city_2025_citygml_1_op_tran_3dtiles_lod3/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/27100-latest/citygml.zip",
+      "attributionId": "plateau-27100-2025"
+    },
+    {
+      "catalogId": "27100_frn_lod3",
+      "name": "都市設備モデル（大阪市）",
+      "municipalityCode": "27100",
+      "featureType": "frn",
+      "lod": "3",
+      "year": 2025,
+      "specVersion": "5.0",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/b4/2b8936-3fcb-4980-86c8-0aa2dd502797/27100_osaka-shi_city_2025_citygml_1_op_frn_3dtiles_lod3/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/27100-latest/citygml.zip",
+      "attributionId": "plateau-27100-2025"
+    },
+    {
+      "catalogId": "27100_veg_SolitaryVegetationObject_lod3",
+      "name": "植生モデル 単独木（大阪市）",
+      "municipalityCode": "27100",
+      "featureType": "veg",
+      "lod": "3",
+      "year": 2025,
+      "specVersion": "5.0",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/23/fd02f7-cc1e-476c-8c7d-01dce94cb9bb/27100_osaka-shi_city_2025_citygml_1_op_veg_SolitaryVegetationObject_3dtiles_lod3/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/27100-latest/citygml.zip",
+      "attributionId": "plateau-27100-2025"
+    }
+  ],
+  "osmSources": [
+    {
+      "id": "osm-geofabrik-kansai",
+      "kind": "geofabrik-pbf",
+      "url": "https://download.geofabrik.de/asia/japan/kansai/kansai-latest.osm.pbf",
+      "layers": [
+        "roads",
+        "crosswalks",
+        "curbs",
+        "sidewalks",
+        "railways",
+        "trees",
+        "streetlights",
+        "street_furniture",
+        "water"
+      ],
+      "attributionId": "osm-odbl"
+    }
+  ],
+  "gsiDemSources": [
+    {
+      "id": "gsi-dem5a-png",
+      "product": "dem5a",
+      "tileUrlTemplate": "https://cyberjapandata.gsi.go.jp/xyz/dem5a_png/{z}/{x}/{y}.png",
+      "zoom": 15,
+      "encoding": "gsi-elevation-png-0.01m",
+      "priority": 1,
+      "attributionId": "gsi-dem5a"
+    },
+    {
+      "id": "gsi-dem10b-png",
+      "product": "dem10b",
+      "tileUrlTemplate": "https://cyberjapandata.gsi.go.jp/xyz/dem_png/{z}/{x}/{y}.png",
+      "zoom": 14,
+      "encoding": "gsi-elevation-png-0.01m",
+      "priority": 2,
+      "attributionId": "gsi-dem10b"
+    }
+  ],
+  "gsiOrthoSource": {
+    "id": "gsi-seamlessphoto",
+    "tileUrlTemplate": "https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/{z}/{x}/{y}.jpg",
+    "zoom": 18,
+    "attributionId": "gsi-seamlessphoto"
+  },
+  "railCorridors": [
+    {
+      "corridorId": "jr-osaka-loop-fukushima-temma",
+      "name": {
+        "ja": "JR大阪環状線 福島〜大阪〜天満",
+        "en": "JR Osaka Loop Line, Fukushima to Temma via Osaka"
+      },
+      "lineRefs": ["sk:line:kansai:jr-west-loop"],
+      "anchorSequence": ["fukushima", "osaka", "temma"],
+      "bufferM": 600
+    }
+  ],
+  "hubs": [
+    {
+      "hubId": "osaka-umeda",
+      "name": { "ja": "大阪・梅田", "en": "Osaka / Umeda" },
+      "lonLat": [135.49725, 34.70158],
+      "radiusM": 800
+    }
+  ],
+  "stationHeroAnchors": [
+    {
+      "anchorId": "fukushima",
+      "stationRef": "sk:station:kansai:jr-west-ksj-007091",
+      "name": { "ja": "福島", "en": "Fukushima" },
+      "lonLat": [135.4858, 34.69679],
+      "coordinateAttributionId": "mlit-ksj-n02-24"
+    },
+    {
+      "anchorId": "osaka",
+      "stationRef": "sk:station:kansai:jr-west-osaka",
+      "name": { "ja": "大阪", "en": "Osaka" },
+      "lonLat": [135.494912, 34.702479],
+      "coordinateAttributionId": "mlit-ksj-n02-24"
+    },
+    {
+      "anchorId": "temma",
+      "stationRef": "sk:station:kansai:jr-west-ksj-007051",
+      "name": { "ja": "天満", "en": "Temma" },
+      "lonLat": [135.51157, 34.70545],
+      "coordinateAttributionId": "mlit-ksj-n02-24"
+    }
+  ],
+  "attributions": [
+    {
+      "id": "plateau-27100-2025",
+      "text": "出典：3D都市モデル（Project PLATEAU）大阪市（2025年度）（国土交通省・大阪市）を加工して作成",
+      "url": "https://www.geospatial.jp/ckan/dataset/plateau-27100-osaka-shi-2025",
+      "license": "公共データ利用規約（第1.0版）/ CC BY 4.0 互換（PLATEAU Site Policy）"
+    },
+    {
+      "id": "osm-odbl",
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "id": "gsi-dem5a",
+      "text": "出典：国土地理院 地理院タイル（標高タイル・基盤地図情報数値標高モデル DEM5A）を加工して作成",
+      "url": "https://maps.gsi.go.jp/development/ichiran.html",
+      "license": "国土地理院コンテンツ利用規約（公共データ利用規約 第1.0版 準拠）"
+    },
+    {
+      "id": "gsi-dem10b",
+      "text": "出典：国土地理院 地理院タイル（標高タイル・基盤地図情報数値標高モデル DEM10B）を加工して作成",
+      "url": "https://maps.gsi.go.jp/development/ichiran.html",
+      "license": "国土地理院コンテンツ利用規約（公共データ利用規約 第1.0版 準拠）"
+    },
+    {
+      "id": "gsi-seamlessphoto",
+      "text": "出典：国土地理院 地理院タイル（全国最新写真（シームレス））",
+      "url": "https://maps.gsi.go.jp/development/ichiran.html",
+      "license": "国土地理院コンテンツ利用規約（公共データ利用規約 第1.0版 準拠）"
+    },
+    {
+      "id": "gsi-jpgeo2024",
+      "text": "出典：国土地理院 ジオイド2024日本とその周辺（JPGEO2024）",
+      "url": "https://www.gsi.go.jp/buturisokuchi/grageo_reference.html",
+      "license": "基本測量成果：測量法第29条・第30条に基づく複製・使用承認が必要な場合あり"
+    },
+    {
+      "id": "mlit-ksj-n02-24",
+      "text": "出典：国土数値情報（鉄道データ N02-24）（国土交通省）を加工して作成",
+      "url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2024.html",
+      "license": "公共データ利用規約（第1.0版）/ CC BY 4.0 互換"
+    }
+  ]
+}
