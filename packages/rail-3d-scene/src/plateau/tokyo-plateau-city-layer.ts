@@ -54,6 +54,7 @@ import {
 import {
   getDefaultMacroTokyoLayers,
   getPlateauAttributionText,
+  getPlateauLayersByWard,
   type HeroBoxId,
   type PlateauLayerEntry,
   type PlateauTilesetVersion,
@@ -63,6 +64,191 @@ import {
 
 export type TokyoPlateauScopePreset = 'shinjuku_window' | 'shibuya_window' | 'tokyo_core_7wards';
 
+/**
+ * Streaming view mode. `diorama` refines street-level detail around a hero box; `sandbox` is the
+ * high-altitude 7-ward overview, where a street-level SSE target would request ~600 leaf tiles per
+ * ward, overflow the LRU cache and have most loads refused (P3.5-3D-V2-W4 P0-2: near-empty city).
+ */
+export type PlateauStreamingViewMode = 'diorama' | 'sandbox';
+
+/** Default half-width of the sandbox rail clearance around corridor centrelines (metres). */
+export const SANDBOX_RAIL_CLEARANCE_M = 18;
+/** A building whose footprint box, grown by this margin, is crossed by a corridor is cleared too. */
+export const SANDBOX_RAIL_FOOTPRINT_MARGIN_M = 6;
+
+/** Squared XZ distance from a point to a polyline (segments), in metres². */
+function distanceSqToPolylineXZ(
+  x: number,
+  z: number,
+  line: readonly { readonly x: number; readonly z: number }[],
+): number {
+  let best = Number.POSITIVE_INFINITY;
+  for (let i = 1; i < line.length; i += 1) {
+    const a = line[i - 1];
+    const b = line[i];
+    if (!a || !b) {
+      continue;
+    }
+    const dx = b.x - a.x;
+    const dz = b.z - a.z;
+    const len2 = dx * dx + dz * dz;
+    const t = len2 > 0 ? Math.max(0, Math.min(1, ((x - a.x) * dx + (z - a.z) * dz) / len2)) : 0;
+    const px = a.x + dx * t - x;
+    const pz = a.z + dz * t - z;
+    best = Math.min(best, px * px + pz * pz);
+  }
+  return best;
+}
+
+/**
+ * Sandbox only: collapses (to zero-area triangles) every building of a LOD1 tile whose footprint
+ * centroid lies within `clearanceM` of a corridor centreline, so station complexes built over the
+ * tracks do not bury the rail ribbons and trains of the schematic sandbox. Buildings are grouped by
+ * their per-vertex batch / feature id. Returns the number of buildings cleared.
+ */
+export function applySandboxRailClearance(
+  scene: THREE.Object3D,
+  polylines: readonly (readonly { readonly x: number; readonly z: number }[])[],
+  clearanceM = SANDBOX_RAIL_CLEARANCE_M,
+): number {
+  if (polylines.length === 0 || clearanceM <= 0) {
+    return 0;
+  }
+  scene.updateMatrixWorld(true);
+  const tileBounds = new THREE.Box3().setFromObject(scene, true).expandByScalar(clearanceM);
+  // A polyline is near when any of its segments' XZ boxes overlaps the tile (long straight chords
+  // can cross a tile with both endpoints outside it).
+  const nearLines = polylines.filter((line) =>
+    line.some((a, k) => {
+      const b = line[k + 1];
+      if (!b) {
+        return false;
+      }
+      return (
+        Math.max(a.x, b.x) >= tileBounds.min.x &&
+        Math.min(a.x, b.x) <= tileBounds.max.x &&
+        Math.max(a.z, b.z) >= tileBounds.min.z &&
+        Math.min(a.z, b.z) <= tileBounds.max.z
+      );
+    }),
+  );
+  if (nearLines.length === 0) {
+    return 0;
+  }
+  const limit2 = clearanceM * clearanceM;
+  // Corridor samples every ~6 m inside the tile, for the footprint-crossing test.
+  const samples: { x: number; z: number }[] = [];
+  for (const line of nearLines) {
+    for (let i = 1; i < line.length; i += 1) {
+      const a = line[i - 1];
+      const b = line[i];
+      if (!a || !b) {
+        continue;
+      }
+      const steps = Math.max(1, Math.ceil(Math.hypot(b.x - a.x, b.z - a.z) / 6));
+      for (let k = 0; k <= steps; k += 1) {
+        const x = a.x + ((b.x - a.x) * k) / steps;
+        const z = a.z + ((b.z - a.z) * k) / steps;
+        if (
+          x >= tileBounds.min.x &&
+          x <= tileBounds.max.x &&
+          z >= tileBounds.min.z &&
+          z <= tileBounds.max.z
+        ) {
+          samples.push({ x, z });
+        }
+      }
+    }
+  }
+  const margin = SANDBOX_RAIL_FOOTPRINT_MARGIN_M;
+  let cleared = 0;
+  const v = new THREE.Vector3();
+  scene.traverse((obj) => {
+    const mesh = obj as THREE.Mesh;
+    const geometry = mesh.isMesh ? mesh.geometry : null;
+    const position = geometry?.getAttribute('position') as THREE.BufferAttribute | undefined;
+    if (!geometry || !position) {
+      return;
+    }
+    const idName = Object.keys(geometry.attributes).find((name) =>
+      /batchid|feature_id/i.test(name),
+    );
+    const ids = idName ? (geometry.getAttribute(idName) as THREE.BufferAttribute) : null;
+    if (!ids) {
+      return;
+    }
+    const groups = new Map<
+      number,
+      {
+        sx: number;
+        sz: number;
+        n: number;
+        first: number;
+        verts: number[];
+        minX: number;
+        maxX: number;
+        minZ: number;
+        maxZ: number;
+      }
+    >();
+    for (let i = 0; i < position.count; i += 1) {
+      const id = ids.getX(i);
+      v.fromBufferAttribute(position, i).applyMatrix4(mesh.matrixWorld);
+      const g = groups.get(id);
+      if (g) {
+        g.sx += v.x;
+        g.sz += v.z;
+        g.n += 1;
+        g.verts.push(i);
+        g.minX = Math.min(g.minX, v.x);
+        g.maxX = Math.max(g.maxX, v.x);
+        g.minZ = Math.min(g.minZ, v.z);
+        g.maxZ = Math.max(g.maxZ, v.z);
+      } else {
+        groups.set(id, {
+          sx: v.x,
+          sz: v.z,
+          n: 1,
+          first: i,
+          verts: [i],
+          minX: v.x,
+          maxX: v.x,
+          minZ: v.z,
+          maxZ: v.z,
+        });
+      }
+    }
+    let changed = false;
+    for (const g of groups.values()) {
+      const cx = g.sx / g.n;
+      const cz = g.sz / g.n;
+      const crossed = samples.some(
+        (p) =>
+          p.x >= g.minX - margin &&
+          p.x <= g.maxX + margin &&
+          p.z >= g.minZ - margin &&
+          p.z <= g.maxZ + margin,
+      );
+      if (crossed || nearLines.some((line) => distanceSqToPolylineXZ(cx, cz, line) <= limit2)) {
+        const fx = position.getX(g.first);
+        const fy = position.getY(g.first);
+        const fz = position.getZ(g.first);
+        for (const i of g.verts) {
+          position.setXYZ(i, fx, fy, fz);
+        }
+        cleared += 1;
+        changed = true;
+      }
+    }
+    if (changed) {
+      position.needsUpdate = true;
+      geometry.computeBoundingSphere();
+      geometry.computeBoundingBox();
+    }
+  });
+  return cleared;
+}
+
 export interface PlateauBudgetProfile {
   readonly errorTarget: number;
   readonly heroSurroundErrorTarget: number;
@@ -70,6 +256,12 @@ export interface PlateauBudgetProfile {
   readonly maxLoadedTiles: number;
   readonly maxViewDistanceM: number;
   readonly maxDepth: number;
+  /** Coarser SSE target for the high-altitude sandbox overview (pixels). */
+  readonly sandboxErrorTarget: number;
+  /** Shared tile LRU cap in sandbox mode (all wards stream into one 3d-tiles-renderer cache). */
+  readonly sandboxMaxLoadedTiles: number;
+  /** Shared tile LRU / mounted-tile GPU byte budget in sandbox mode. */
+  readonly sandboxMaxGpuMemoryBytes: number;
 }
 
 export const PLATEAU_QUALITY_BUDGETS: Readonly<Record<QualityTier, PlateauBudgetProfile>> =
@@ -81,6 +273,9 @@ export const PLATEAU_QUALITY_BUDGETS: Readonly<Record<QualityTier, PlateauBudget
       maxLoadedTiles: 96,
       maxViewDistanceM: 3500,
       maxDepth: 10,
+      sandboxErrorTarget: 40,
+      sandboxMaxLoadedTiles: 256,
+      sandboxMaxGpuMemoryBytes: 192 * 1024 * 1024,
     },
     default: {
       errorTarget: 8,
@@ -89,6 +284,9 @@ export const PLATEAU_QUALITY_BUDGETS: Readonly<Record<QualityTier, PlateauBudget
       maxLoadedTiles: 192,
       maxViewDistanceM: 6500,
       maxDepth: 14,
+      sandboxErrorTarget: 28,
+      sandboxMaxLoadedTiles: 768,
+      sandboxMaxGpuMemoryBytes: 512 * 1024 * 1024,
     },
     high: {
       errorTarget: 4,
@@ -97,6 +295,9 @@ export const PLATEAU_QUALITY_BUDGETS: Readonly<Record<QualityTier, PlateauBudget
       maxLoadedTiles: 320,
       maxViewDistanceM: 12000,
       maxDepth: 18,
+      sandboxErrorTarget: 20,
+      sandboxMaxLoadedTiles: 1024,
+      sandboxMaxGpuMemoryBytes: 768 * 1024 * 1024,
     },
   });
 
@@ -121,6 +322,12 @@ export interface TokyoPlateauCityLayerOptions {
   readonly lazyInitializeRenderers?: boolean;
   /** Optional custom factory for unit testing without network I/O. */
   readonly tilesRendererFactory?: (url: string, layer: PlateauLayerEntry) => TilesRenderer;
+  /**
+   * Stream complete untextured PLATEAU 2025 LOD1 building tilesets for the high-altitude sandbox
+   * overview (textured LOD2 stays for street-level dioramas). Default: `true` unless explicit
+   * `layers` are supplied.
+   */
+  readonly sandboxLod1Overview?: boolean;
 }
 
 export interface PlateauStreamingStats {
@@ -156,8 +363,12 @@ interface MountedTileRecord {
   readonly externalOwnerDispose?: () => void;
 }
 
+/** Which streaming view mode a configured layer serves. */
+type PlateauLayerViewScope = 'all' | PlateauStreamingViewMode;
+
 interface LayerRuntimeEntry {
   readonly layer: PlateauLayerEntry;
+  readonly viewScope: PlateauLayerViewScope;
   readonly localBounds: THREE.Box3;
   renderer: TilesRenderer | null;
   corsPlugin: PlateauCorsFetchPlugin | null;
@@ -350,6 +561,11 @@ export class TokyoPlateauCityLayer {
   private readonly geoidSampler: GeoidSampler;
   private readonly layerEntries: LayerRuntimeEntry[];
   private readonly mountedTiles = new Map<string, MountedTileRecord>();
+  /** Parent-space translation applied to seat each tile on the schematic sandbox base (y = 0). */
+  private readonly sandboxSeatOffsets = new Map<string, THREE.Vector3>();
+  private sandboxRailPolylines: readonly (readonly { readonly x: number; readonly z: number }[])[] =
+    [];
+  private sandboxRailClearedBuildings = 0;
   private readonly tilesRendererFactory?: (url: string, layer: PlateauLayerEntry) => TilesRenderer;
   private readonly lazyInitializeRenderers: boolean;
   private readonly sharedZeroLampTex: THREE.DataTexture;
@@ -359,6 +575,7 @@ export class TokyoPlateauCityLayer {
   private readonly projScreenMatrix = new THREE.Matrix4();
 
   private qualityTier: QualityTier;
+  private viewMode: PlateauStreamingViewMode = 'diorama';
   private maxGpuMemoryBytes: number;
   private maxLoadedTiles: number;
   private renderOrigin: LocalMetricPosition = { ...ZERO_RENDER_ORIGIN };
@@ -424,8 +641,41 @@ export class TokyoPlateauCityLayer {
     }
 
     const configured = resolveInitialLayers(options);
-    this.layerEntries = configured.map((layer) => ({
+    const sandboxLod1 =
+      (options.sandboxLod1Overview ?? true) && !(options.layers && options.layers.length > 0);
+    const scoped: { layer: PlateauLayerEntry; viewScope: PlateauLayerViewScope }[] = [];
+    for (const layer of configured) {
+      // Textured LOD2 bridge tiles weigh ~95 MB each in the shared 3d-tiles LRU and starved every
+      // building load (sandbox: near-empty city; diorama: ~23 textured tiles). The hero dioramas
+      // model their own bridges (O-Guard), so the default 7-ward set streams buildings only.
+      const isBuilding = layer.layerId.startsWith('bldg_');
+      const isBridge = layer.layerId.startsWith('brid_');
+      if (sandboxLod1 && isBridge) {
+        continue;
+      }
+      scoped.push({ layer, viewScope: sandboxLod1 && isBuilding ? 'diorama' : 'all' });
+    }
+    if (sandboxLod1) {
+      const wards = new Set(
+        configured.filter((l) => l.layerId.startsWith('bldg_')).map((l) => l.wardCode),
+      );
+      for (const ward of wards) {
+        const lod1 = getPlateauLayersByWard(ward).find((l) => l.layerId === 'bldg_lod1');
+        if (lod1) {
+          scoped.push({ layer: lod1, viewScope: 'sandbox' });
+        } else {
+          // No LOD1 published for this ward: let its diorama building layer serve the sandbox too.
+          for (const item of scoped) {
+            if (item.layer.wardCode === ward && item.viewScope === 'diorama') {
+              item.viewScope = 'all';
+            }
+          }
+        }
+      }
+    }
+    this.layerEntries = scoped.map(({ layer, viewScope }) => ({
       layer,
+      viewScope,
       localBounds: computeLayerLocalBounds(layer, this.frame),
       renderer: null,
       corsPlugin: null,
@@ -445,6 +695,148 @@ export class TokyoPlateauCityLayer {
 
   get currentQualityTier(): QualityTier {
     return this.qualityTier;
+  }
+
+  get currentViewMode(): PlateauStreamingViewMode {
+    return this.viewMode;
+  }
+
+  /**
+   * Switches between street-level diorama refinement and the whole-ward sandbox overview budget.
+   */
+  setViewMode(mode: PlateauStreamingViewMode): void {
+    if (this.disposed || mode === this.viewMode) {
+      return;
+    }
+    this.viewMode = mode;
+    for (const entry of this.layerEntries) {
+      if (entry.renderer) {
+        this.applyRendererBudget(entry.renderer);
+      }
+    }
+    if (mode !== 'sandbox') {
+      this.unseatSandboxTiles();
+    }
+  }
+
+  /**
+   * Corridor centrelines (corridor-local metres) kept clear of sandbox LOD1 buildings; see
+   * {@link applySandboxRailClearance}. Only applied to sandbox-scoped (LOD1) layers.
+   */
+  setSandboxRailCorridors(
+    polylines: readonly (readonly { readonly x: number; readonly z: number }[])[],
+  ): void {
+    this.sandboxRailPolylines = polylines;
+  }
+
+  /** Buildings collapsed so far by the sandbox rail clearance. */
+  get sandboxRailClearedBuildingCount(): number {
+    return this.sandboxRailClearedBuildings;
+  }
+
+  /** Number of mounted tiles currently seated on the sandbox base plane. */
+  get sandboxSeatedTileCount(): number {
+    return this.sandboxSeatOffsets.size;
+  }
+
+  /**
+   * Sandbox only: drops each mounted tile by its lowest world-space vertex so the 7-ward city sits
+   * on the same schematic y = 0 base as the corridor ribbons, trains and footprint glow (whose
+   * polylines carry no TP elevation). Diorama mode keeps the true TP elevation untouched.
+   */
+  seatSandboxTiles(maxTiles = 3): number {
+    if (this.disposed || this.viewMode !== 'sandbox') {
+      return 0;
+    }
+    let seated = 0;
+    for (const record of this.mountedTiles.values()) {
+      if (seated >= maxTiles) {
+        break;
+      }
+      if (this.sandboxSeatOffsets.has(record.key)) {
+        continue;
+      }
+      const parent = record.scene.parent;
+      if (!parent) {
+        continue; // not yet attached by its TilesRenderer: world bounds would still be ECEF
+      }
+      parent.updateWorldMatrix(true, false);
+      record.scene.updateMatrixWorld(true);
+      const bounds = new THREE.Box3().setFromObject(record.scene, true);
+      if (bounds.isEmpty() || !Number.isFinite(bounds.min.y) || Math.abs(bounds.min.y) > 400) {
+        continue;
+      }
+      const worldDelta = new THREE.Vector3(0, -bounds.min.y, 0);
+      const toParent = new THREE.Matrix3().setFromMatrix4(
+        new THREE.Matrix4().copy(parent.matrixWorld).invert(),
+      );
+      const localDelta = worldDelta.applyMatrix3(toParent);
+      this.translateTileScene(record.scene, localDelta);
+      this.sandboxSeatOffsets.set(record.key, localDelta);
+      const scope = this.layerEntries.find(
+        (e) => e.layer.catalogDatasetId === record.layerId,
+      )?.viewScope;
+      if (scope === 'sandbox' && this.sandboxRailPolylines.length > 0) {
+        record.scene.updateMatrixWorld(true);
+        this.sandboxRailClearedBuildings += applySandboxRailClearance(
+          record.scene,
+          this.sandboxRailPolylines,
+        );
+      }
+      seated += 1;
+    }
+    return seated;
+  }
+
+  private unseatSandboxTiles(): void {
+    for (const [key, delta] of this.sandboxSeatOffsets) {
+      const record = this.mountedTiles.get(key);
+      if (record) {
+        this.translateTileScene(record.scene, delta.clone().negate());
+      }
+    }
+    this.sandboxSeatOffsets.clear();
+  }
+
+  private translateTileScene(scene: THREE.Object3D, parentSpaceDelta: THREE.Vector3): void {
+    if (scene.matrixAutoUpdate) {
+      scene.position.add(parentSpaceDelta);
+    } else {
+      // 3d-tiles-renderer keeps the exact tile matrix with matrixAutoUpdate disabled.
+      scene.matrix.premultiply(
+        new THREE.Matrix4().makeTranslation(
+          parentSpaceDelta.x,
+          parentSpaceDelta.y,
+          parentSpaceDelta.z,
+        ),
+      );
+      scene.matrix.decompose(scene.position, scene.quaternion, scene.scale);
+    }
+    scene.matrixWorldNeedsUpdate = true;
+  }
+
+  private effectiveMaxLoadedTiles(): number {
+    const profile = PLATEAU_QUALITY_BUDGETS[this.qualityTier];
+    return this.viewMode === 'sandbox'
+      ? Math.max(this.maxLoadedTiles, profile.sandboxMaxLoadedTiles)
+      : this.maxLoadedTiles;
+  }
+
+  private effectiveMaxGpuMemoryBytes(): number {
+    const profile = PLATEAU_QUALITY_BUDGETS[this.qualityTier];
+    return this.viewMode === 'sandbox'
+      ? Math.max(this.maxGpuMemoryBytes, profile.sandboxMaxGpuMemoryBytes)
+      : this.maxGpuMemoryBytes;
+  }
+
+  private applyRendererBudget(renderer: TilesRenderer): void {
+    const profile = PLATEAU_QUALITY_BUDGETS[this.qualityTier];
+    const maxBytes = this.effectiveMaxGpuMemoryBytes();
+    renderer.errorTarget = this.computeEffectiveErrorTarget();
+    renderer.maxDepth = profile.maxDepth;
+    renderer.lruCache.maxBytesSize = maxBytes;
+    renderer.lruCache.minBytesSize = Math.floor(maxBytes * 0.75);
+    renderer.lruCache.maxSize = this.effectiveMaxLoadedTiles();
   }
 
   get currentShaderState(): PlateauCityShaderState {
@@ -467,11 +859,7 @@ export class TokyoPlateauCityLayer {
 
     for (const entry of this.layerEntries) {
       if (entry.renderer) {
-        entry.renderer.errorTarget = this.computeEffectiveErrorTarget();
-        entry.renderer.maxDepth = profile.maxDepth;
-        entry.renderer.lruCache.maxBytesSize = this.maxGpuMemoryBytes;
-        entry.renderer.lruCache.minBytesSize = Math.floor(this.maxGpuMemoryBytes * 0.75);
-        entry.renderer.lruCache.maxSize = this.maxLoadedTiles;
+        this.applyRendererBudget(entry.renderer);
       }
     }
 
@@ -603,7 +991,9 @@ export class TokyoPlateauCityLayer {
     for (const entry of this.layerEntries) {
       const shiftedBounds = entry.localBounds.clone().translate(shift);
       const dist = shiftedBounds.distanceToPoint(camPos);
+      const inScope = entry.viewScope === 'all' || entry.viewScope === this.viewMode;
       const inBudget =
+        inScope &&
         dist <= profile.maxViewDistanceM &&
         (dist <= 500 || this.frustum.intersectsBox(shiftedBounds));
 
@@ -622,6 +1012,7 @@ export class TokyoPlateauCityLayer {
     }
 
     this.enforceGpuMemoryBudget();
+    this.seatSandboxTiles();
   }
 
   /**
@@ -786,6 +1177,11 @@ export class TokyoPlateauCityLayer {
       return false;
     }
     this.mountedTiles.delete(tileKey);
+    const seat = this.sandboxSeatOffsets.get(tileKey);
+    if (seat) {
+      this.translateTileScene(record.scene, seat.clone().negate());
+      this.sandboxSeatOffsets.delete(tileKey);
+    }
     this.gpuBytesUsed = Math.max(0, this.gpuBytesUsed - record.gpuBytes);
 
     if (record.scene.parent === this.root) {
@@ -896,6 +1292,9 @@ export class TokyoPlateauCityLayer {
 
   private computeEffectiveErrorTarget(): number {
     const profile = PLATEAU_QUALITY_BUDGETS[this.qualityTier];
+    if (this.viewMode === 'sandbox') {
+      return profile.sandboxErrorTarget;
+    }
     const hasActiveHero =
       this.heroCutouts.getActiveLocalBoxes(this.renderOrigin, this.frame).length > 0;
     return hasActiveHero ? profile.heroSurroundErrorTarget : profile.errorTarget;
@@ -920,12 +1319,7 @@ export class TokyoPlateauCityLayer {
       ? this.tilesRendererFactory(entry.layer.url, entry.layer)
       : new TilesRenderer(entry.layer.url);
 
-    const profile = PLATEAU_QUALITY_BUDGETS[this.qualityTier];
-    renderer.errorTarget = this.computeEffectiveErrorTarget();
-    renderer.maxDepth = profile.maxDepth;
-    renderer.lruCache.maxBytesSize = this.maxGpuMemoryBytes;
-    renderer.lruCache.minBytesSize = Math.floor(this.maxGpuMemoryBytes * 0.75);
-    renderer.lruCache.maxSize = this.maxLoadedTiles;
+    this.applyRendererBudget(renderer);
 
     const corsPlugin = new PlateauCorsFetchPlugin(this.corsFetchAdapter);
     renderer.registerPlugin(corsPlugin);
@@ -1017,9 +1411,12 @@ export class TokyoPlateauCityLayer {
   }
 
   private enforceGpuMemoryBudget(protectedKey?: string): void {
+    // The sandbox overview mounts mid-LOD tiles from all 7 wards at once; a single-ward diorama
+    // cap here would evict most of the city right after the renderers stream it in.
+    const mountedCap = this.effectiveMaxLoadedTiles();
     while (
-      (this.gpuBytesUsed > this.maxGpuMemoryBytes ||
-        this.mountedTiles.size > this.maxLoadedTiles) &&
+      (this.gpuBytesUsed > this.effectiveMaxGpuMemoryBytes() ||
+        this.mountedTiles.size > mountedCap) &&
       this.mountedTiles.size > 0
     ) {
       let oldest: MountedTileRecord | null = null;

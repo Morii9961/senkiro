@@ -20,13 +20,14 @@ import {
   SHIBUYA_YAMANOTE_INNER_PLATFORM,
   SHINJUKU_TRACK_14_PLATFORM,
 } from '@senkiro/rail-3d-core/v2';
-import type * as THREE from 'three';
+import * as THREE from 'three';
 
 import {
   createDioramaShots,
   type DioramaShot,
   type DioramaShotId,
 } from '../camera/free-camera-rig.ts';
+import type { GpuResourceRegistry } from '../gpu/lifecycle.ts';
 import {
   type CollectedGlbResources,
   collectGlbResources,
@@ -353,6 +354,135 @@ export function findHeroHooks(
   return out;
 }
 
+/** Island-platform pitch and extents of the schematic Shinjuku yard backdrop (hero-local metres). */
+export const SHINJUKU_YARD_BACKDROP = Object.freeze({
+  platform14CenterX: 14.9,
+  platformTopY: 6.8,
+  islandPitchM: 16,
+  islandWidthM: 7.2,
+  islandOffsets: [-3, -2, -1, 1, 2, 3] as readonly number[],
+  zStart: 150,
+  zEnd: 300,
+});
+
+/**
+ * P3.5-3D-V2-W4 P1-5 · lightweight schematic station-yard backdrop behind Platform 14: neighbouring
+ * island platforms, ballast beds, rails and a few canopies (4 instanced meshes) so the platform
+ * view carries real depth instead of a grey void. Purely contextual geometry — no platform
+ * numbering, signage or timetable facts are implied.
+ */
+export function buildShinjukuYardBackdrop(registry: GpuResourceRegistry): {
+  readonly group: THREE.Group;
+  readonly instanceCount: number;
+  dispose(): void;
+} {
+  const y = SHINJUKU_YARD_BACKDROP;
+  const group = new THREE.Group();
+  group.name = 'v2_hero_shinjuku_yard_backdrop';
+  const box = registry.trackGeometry(new THREE.BoxGeometry(1, 1, 1));
+  const mats = {
+    concrete: new THREE.MeshStandardMaterial({
+      name: 'yard_concrete',
+      color: 0x8f8c86,
+      roughness: 0.9,
+    }),
+    ballast: new THREE.MeshStandardMaterial({
+      name: 'yard_ballast',
+      color: 0x45413d,
+      roughness: 1,
+    }),
+    steel: new THREE.MeshStandardMaterial({
+      name: 'yard_steel',
+      color: 0x7b8187,
+      roughness: 0.42,
+      metalness: 0.7,
+    }),
+    roof: new THREE.MeshStandardMaterial({
+      name: 'yard_roof',
+      color: 0xa3a8ad,
+      roughness: 0.6,
+      metalness: 0.35,
+    }),
+  };
+  for (const m of Object.values(mats)) {
+    registry.trackMaterial(m);
+  }
+  const boxes: Record<keyof typeof mats, THREE.Matrix4[]> = {
+    concrete: [],
+    ballast: [],
+    steel: [],
+    roof: [],
+  };
+  const push = (
+    kind: keyof typeof mats,
+    cx: number,
+    cy: number,
+    cz: number,
+    sx: number,
+    sy: number,
+    sz: number,
+  ) => {
+    boxes[kind].push(new THREE.Matrix4().makeScale(sx, sy, sz).setPosition(cx, cy, cz));
+  };
+  const length = y.zEnd - y.zStart;
+  const zMid = (y.zStart + y.zEnd) / 2;
+  const railTop = y.platformTopY - 1.1;
+  const minX = y.platform14CenterX + (Math.min(...y.islandOffsets) - 0.5) * y.islandPitchM;
+  const maxX = y.platform14CenterX + (Math.max(...y.islandOffsets) + 0.5) * y.islandPitchM;
+  // Continuous ballast bed across the whole yard
+  push('ballast', (minX + maxX) / 2, railTop - 0.45, zMid, maxX - minX, 0.5, length);
+  for (let k = Math.min(...y.islandOffsets); k <= Math.max(...y.islandOffsets) + 1; k += 1) {
+    // Two tracks in each gap between island k-1 and k
+    const gapCenter = y.platform14CenterX + (k - 0.5) * y.islandPitchM;
+    for (const dx of [-2.25, 2.25]) {
+      for (const rail of [-0.5335, 0.5335]) {
+        push('steel', gapCenter + dx + rail, railTop - 0.08, zMid, 0.07, 0.16, length);
+      }
+    }
+  }
+  y.islandOffsets.forEach((k, index) => {
+    const cx = y.platform14CenterX + k * y.islandPitchM;
+    push('concrete', cx, y.platformTopY - 0.55, zMid, y.islandWidthM, 1.1, length);
+    if (index % 2 === 0) {
+      // Canopy: roof slab on a row of slim columns
+      push('roof', cx, y.platformTopY + 4.3, zMid, y.islandWidthM + 1.2, 0.25, length * 0.7);
+      for (let z = zMid - length * 0.33; z <= zMid + length * 0.33; z += 12) {
+        push('steel', cx, y.platformTopY + 2.1, z, 0.3, 4.2, 0.3);
+      }
+    }
+  });
+  let instanceCount = 0;
+  const meshes: THREE.InstancedMesh[] = [];
+  for (const kind of Object.keys(boxes) as (keyof typeof mats)[]) {
+    const list = boxes[kind];
+    const mesh = new THREE.InstancedMesh(box, mats[kind], list.length);
+    mesh.name = `v2_hero_shinjuku_yard:${kind}`;
+    list.forEach((m, i) => {
+      mesh.setMatrixAt(i, m);
+    });
+    mesh.instanceMatrix.needsUpdate = true;
+    mesh.castShadow = kind !== 'ballast';
+    mesh.receiveShadow = true;
+    group.add(mesh);
+    meshes.push(mesh);
+    instanceCount += list.length;
+  }
+  return {
+    group,
+    instanceCount,
+    dispose() {
+      group.removeFromParent();
+      for (const mesh of meshes) {
+        mesh.dispose();
+      }
+      for (const m of Object.values(mats)) {
+        registry.untrackAndDisposeMaterial(m);
+      }
+      registry.untrackAndDisposeGeometry(box);
+    },
+  };
+}
+
 export interface V2MountedHeroDiorama extends MountedHeroDiorama {
   readonly anchorId: V2HeroDioramaSpec['anchorId'];
   readonly ground: ResolvedHeroGround;
@@ -474,6 +604,10 @@ export function createV2HeroDioramaLoader(options: V2HeroDioramaLoaderOptions): 
         registry: ctx.registry,
         platformId: spec.boardPlatformId,
       });
+      const yard = spec.dioramaId === 'shinjuku' ? buildShinjukuYardBackdrop(ctx.registry) : null;
+      if (yard) {
+        hero.add(yard.group);
+      }
       let disposed = false;
 
       return {
@@ -503,6 +637,7 @@ export function createV2HeroDioramaLoader(options: V2HeroDioramaLoaderOptions): 
           disposed = true;
           binding.dispose();
           pbrUpgrade.dispose();
+          yard?.dispose();
           releaseHero();
           hero.clear();
         },

@@ -9,9 +9,11 @@ import {
   type HeroBoxRegistryEntry,
   type Zone9Extent,
 } from './registry.ts';
+import { RAW_HERO_CUTOUT_LOBES } from './registry-data.ts';
 
 export const MAX_ACTIVE_HERO_CUTOUTS = 4 as const;
-export const DEFAULT_HERO_CUTOUT_FEATHER_M = 12.0;
+/** 6–8 m smooth feather around the tight lobes (W4 P1-5; was 12 m around 300 m boxes). */
+export const DEFAULT_HERO_CUTOUT_FEATHER_M = 7.0;
 
 export interface HeroCutoutVolume {
   readonly id: string;
@@ -21,6 +23,8 @@ export interface HeroCutoutVolume {
   readonly maxHeightTpM: number;
   readonly featherM: number;
   readonly enabled: boolean;
+  /** Secondary lobe of a hero: follows the enable state of the volume with this id. */
+  readonly parentId?: string;
 }
 
 export interface LocalHeroCutoutBox {
@@ -68,12 +72,29 @@ export function createDefaultHeroCutoutVolumes(options?: {
   readonly featherM?: number;
 }): HeroCutoutVolume[] {
   const active = new Set<string>(options?.activeIds ?? []);
-  return DEFAULT_HERO_BOX_SPECS.map((spec) =>
-    createHeroCutoutVolumeFromSpec(spec, {
+  const out: HeroCutoutVolume[] = [];
+  for (const spec of DEFAULT_HERO_BOX_SPECS) {
+    const base = createHeroCutoutVolumeFromSpec(spec, {
       enabled: active.has(spec.id),
       ...(options?.featherM !== undefined ? { featherM: options.featherM } : {}),
-    }),
-  );
+    });
+    const lobes = (
+      RAW_HERO_CUTOUT_LOBES as Record<string, readonly { key: string; extent6677: Zone9Extent }[]>
+    )[spec.id];
+    if (!lobes || lobes.length === 0) {
+      out.push(base);
+      continue;
+    }
+    lobes.forEach((lobe, index) => {
+      out.push({
+        ...base,
+        id: index === 0 ? spec.id : `${spec.id}:${lobe.key}`,
+        extent6677: { ...lobe.extent6677 },
+        ...(index === 0 ? {} : { parentId: spec.id }),
+      });
+    });
+  }
+  return out;
 }
 
 /**
@@ -222,6 +243,11 @@ export class HeroCutoutManager {
       return false;
     }
     this.volumes.set(id, { ...existing, enabled });
+    for (const vol of this.volumes.values()) {
+      if (vol.parentId === id) {
+        this.volumes.set(vol.id, { ...vol, enabled });
+      }
+    }
     return true;
   }
 

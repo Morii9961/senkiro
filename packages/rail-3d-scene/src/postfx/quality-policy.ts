@@ -57,9 +57,10 @@ export const V2_POSTFX_QUALITY_POLICIES: Readonly<Record<QualityTier, V2PostFxQu
       n8ao: {
         enabled: true,
         halfRes: false,
-        aoRadius: 1.8,
+        // W4 P1-6: wider/stronger contact AO grounds plinths, planters, benches and trunks.
+        aoRadius: 2.4,
         distanceFalloff: 1.0,
-        intensity: 1.65,
+        intensity: 2.3,
         aoSamples: 16,
         denoiseSamples: 8,
         qualityMode: 'Medium',
@@ -85,9 +86,9 @@ export const V2_POSTFX_QUALITY_POLICIES: Readonly<Record<QualityTier, V2PostFxQu
       n8ao: {
         enabled: true,
         halfRes: true,
-        aoRadius: 1.5,
+        aoRadius: 2.0,
         distanceFalloff: 1.0,
-        intensity: 1.4,
+        intensity: 1.95,
         aoSamples: 8,
         denoiseSamples: 4,
         qualityMode: 'Performance',

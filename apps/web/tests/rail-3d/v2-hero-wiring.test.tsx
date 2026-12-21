@@ -264,8 +264,9 @@ describe('P3.5-3D-V2-W3-S2 · TokyoV2SandboxViewport hero wiring', () => {
       { timeout: 20_000 },
     );
     const notice = document.querySelector('[data-rail-3d-hero-notice="mounted"]');
-    expect(notice?.textContent).toContain('SJ-08');
-    expect(notice?.textContent).toContain('Wave 2 hero GLB mounted');
+    expect(notice?.textContent).toContain('Shinjuku O-Guard, Omoide Yokocho & Track 14');
+    expect(notice?.textContent).toContain('real PLATEAU 2025 city');
+    expect(notice?.textContent).not.toMatch(/Wave 2|SJ-08|origin/);
 
     unmount();
     expect(heroDispose).toHaveBeenCalledTimes(1);

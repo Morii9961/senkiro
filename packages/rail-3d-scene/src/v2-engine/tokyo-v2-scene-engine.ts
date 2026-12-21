@@ -138,12 +138,80 @@ function hubLocalPosition(hub: TokyoHubId): {
   };
 }
 
+/** Lift of the sandbox corridor guide ribbon above the DEM terrain surface (metres). */
+export const CORRIDOR_GUIDE_LIFT_M = 0.9;
+/** Lit footprint glow sits above the opaque guide ribbon so it is never depth-occluded. */
+export const FOOTPRINT_GLOW_LIFT_M = 2.2;
+/** Upper bound on the display-only corner rounding cut at each polyline vertex (metres). */
+export const CORRIDOR_GUIDE_MAX_CORNER_CUT_M = 45;
+
+/**
+ * Display-only gentle corner rounding of a corridor polyline (quadratic Bézier per vertex, cut
+ * capped at {@link CORRIDOR_GUIDE_MAX_CORNER_CUT_M} and a quarter of each adjacent segment). The
+ * straight chords themselves — including the disclosed Yamanote straight-chord sections — stay
+ * straight; only their kinks are softened, and the simulation polyline is untouched.
+ */
+export function smoothCorridorGuidePoints(
+  points: readonly { readonly x: number; readonly y: number; readonly z: number }[],
+  maxCutM = CORRIDOR_GUIDE_MAX_CORNER_CUT_M,
+  subdivisions = 4,
+): { x: number; y: number; z: number }[] {
+  if (points.length < 3) {
+    return points.map((p) => ({ x: p.x, y: p.y, z: p.z }));
+  }
+  const first = points[0];
+  const last = points[points.length - 1];
+  if (!first || !last) {
+    return [];
+  }
+  const out: { x: number; y: number; z: number }[] = [{ x: first.x, y: first.y, z: first.z }];
+  for (let i = 1; i < points.length - 1; i += 1) {
+    const a = points[i - 1];
+    const p = points[i];
+    const b = points[i + 1];
+    if (!a || !p || !b) {
+      continue;
+    }
+    const inLen = Math.hypot(p.x - a.x, p.z - a.z);
+    const outLen = Math.hypot(b.x - p.x, b.z - p.z);
+    const cut = Math.min(maxCutM, inLen * 0.25, outLen * 0.25);
+    if (cut < 0.5 || inLen < 1e-6 || outLen < 1e-6) {
+      out.push({ x: p.x, y: p.y, z: p.z });
+      continue;
+    }
+    const tIn = cut / inLen;
+    const tOut = cut / outLen;
+    const s0 = {
+      x: p.x + (a.x - p.x) * tIn,
+      y: p.y + (a.y - p.y) * tIn,
+      z: p.z + (a.z - p.z) * tIn,
+    };
+    const s1 = {
+      x: p.x + (b.x - p.x) * tOut,
+      y: p.y + (b.y - p.y) * tOut,
+      z: p.z + (b.z - p.z) * tOut,
+    };
+    for (let k = 0; k <= subdivisions; k += 1) {
+      const t = k / subdivisions;
+      const u = 1 - t;
+      out.push({
+        x: u * u * s0.x + 2 * u * t * p.x + t * t * s1.x,
+        y: u * u * s0.y + 2 * u * t * p.y + t * t * s1.y,
+        z: u * u * s0.z + 2 * u * t * p.z + t * t * s1.z,
+      });
+    }
+  }
+  out.push({ x: last.x, y: last.y, z: last.z });
+  return out;
+}
+
 function buildCorridorTrackGuideMesh(
   corridor: CleanedCorridor,
   registry: GpuResourceRegistry,
 ): THREE.Mesh {
-  const pts = corridor.points;
-  const halfWidth = corridor.lineId.includes('shinkansen') ? 3.2 : 2.4;
+  const pts = smoothCorridorGuidePoints(corridor.points);
+  // Wide enough to stay at least ~1 px at sandbox range instead of aliasing into dashes.
+  const halfWidth = corridor.lineId.includes('shinkansen') ? 5.5 : 4.5;
   const vertexCount = pts.length * 2;
   const positions = new Float32Array(vertexCount * 3);
   const indices: number[] = [];
@@ -160,7 +228,9 @@ function buildCorridorTrackGuideMesh(
     const len = Math.hypot(dx, dz) || 1;
     const nx = -dz / len;
     const nz = dx / len;
-    const y = curr.y + 0.22;
+    // Lifted clear of the DEM surface: at sandbox range a 0.22 m lift is inside depth-buffer error
+    // and the unlit guide z-fought the terrain into a flickering dashed line (W3-S3 Shot 10).
+    const y = curr.y + CORRIDOR_GUIDE_LIFT_M;
 
     const leftIdx = i * 2;
     const rightIdx = leftIdx + 1;
@@ -415,6 +485,8 @@ export function createTokyoV2SceneEngine(
     lazyInitializeRenderers: !enableLiveNetworkStreaming,
     ...options.plateauOptions,
   });
+  plateauLayer.setViewMode(mode === 'sandbox' ? 'sandbox' : 'diorama');
+  terrainLayer.root.visible = mode !== 'sandbox';
   // Keep hero cutouts OFF until a real Wave 2 hero diorama mesh actually mounts.
   plateauLayer.enableHeroCutout('shinjuku', false);
   plateauLayer.enableHeroCutout('shibuya', false);
@@ -432,6 +504,11 @@ export function createTokyoV2SceneEngine(
       color: 0x3b4048,
       roughness: 0.94,
       metalness: 0.02,
+      // Pushed back in depth so the guide ribbons and lit footprint glow never z-fight the base
+      // at sandbox range (W3-S3 Shot 10 dashed flicker); their own relative order stays geometric.
+      polygonOffset: true,
+      polygonOffsetFactor: 4,
+      polygonOffsetUnits: 12,
     }),
   );
   const groundMesh = new THREE.Mesh(groundGeo, groundMat);
@@ -440,6 +517,9 @@ export function createTokyoV2SceneEngine(
   groundMesh.name = 'v2_tokyo_ground_mesh';
   schematicBaseGroup.add(groundMesh);
 
+  // Sandbox LOD1 city keeps an 18 m clearance around every corridor centreline so station
+  // complexes over the tracks never bury the rail ribbons and the running fleet.
+  plateauLayer.setSandboxRailCorridors(corridorsList.map((corridor) => corridor.points));
   for (const corridor of corridorsList) {
     schematicBaseGroup.add(buildCorridorTrackGuideMesh(corridor, registry));
   }
@@ -555,7 +635,9 @@ export function createTokyoV2SceneEngine(
     terrainLayer.sampleTerrainElevationTpM(eastM, northM);
 
   const broadcaster = new StationBoardBroadcaster(schedule, platforms);
-  const footprintLayer = new FootprintNightGlowLayer(corridorsList);
+  const footprintLayer = new FootprintNightGlowLayer(corridorsList, {
+    liftM: FOOTPRINT_GLOW_LIFT_M,
+  });
   let footprintEnabled = options.initialFootprintEnabled ?? true;
   footprintLayer.root.visible = footprintEnabled;
   if (options.initialFootprintRides && options.initialFootprintRides.length > 0) {
@@ -703,6 +785,12 @@ export function createTokyoV2SceneEngine(
     if (disposed) {
       return;
     }
+    // P3.5-3D-V2-W4 P0-2: the high-altitude sandbox streams all 7 wards at mid LOD; the diorama
+    // keeps street-level refinement around the active hero box.
+    plateauLayer.setViewMode(mode === 'sandbox' ? 'sandbox' : 'diorama');
+    // The sandbox is a schematic y = 0 base (corridor polylines carry no TP elevation); an isolated
+    // TP 28–43 m GSI DEM tile there is an opaque slab over the rails, so only dioramas show terrain.
+    terrainLayer.root.visible = mode !== 'sandbox';
     if (mode !== 'diorama') {
       disposeMountedHero();
       heroAssetState = 'plateau_base_only';
@@ -1146,8 +1234,11 @@ export function createTokyoV2SceneEngine(
       const camPos = camera.position;
       skyRig.root.position.copy(camPos);
       twilightSkyMesh.position.copy(camPos);
-      plateauLayer.rebaseRenderOrigin({ x: camPos.x, y: camPos.y, z: camPos.z });
-      terrainLayer.rebaseRenderOrigin({ x: camPos.x, y: camPos.y, z: camPos.z });
+      // P3.5-3D-V2-W4 P0-2: no per-frame floating-origin rebase here. The camera, corridors, fleet
+      // and hero dioramas all stay in un-rebased corridor-local metres, so rebasing only the
+      // PLATEAU/terrain groups (camera > 8 km from Shinjuku, e.g. Shinagawa/Ueno flights) shifted
+      // the whole 7-ward city away from the rails. The 7-ward extent (< 16 km) is well within
+      // float32 precision at this frame origin.
 
       if (dtSec > 0) {
         applySolarStateToSubsystems(dtSec, false);

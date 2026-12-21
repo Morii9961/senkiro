@@ -1970,6 +1970,50 @@ export const RAW_HERO_CUTOUT_BOXES = [
   },
 ] as const;
 
+/**
+ * P3.5-3D-V2-W4 P1-5 · tight PLATEAU cutout lobes per hero (EPSG:6677). The 300 m hero boxes above
+ * stay the registry envelope; only these lobes hide PLATEAU, hugging the GLB's real modelled
+ * footprint so live PLATEAU 2025 buildings close in around the O-Guard / Yokocho / crossing
+ * instead of a grey moat. Derived from the hero GLB anchors (Shinjuku E -12078.538 N -33985.805,
+ * Shibuya E -12027.085 N -37766.12) and their modelled extents plus ~4 m margin.
+ */
+export const RAW_HERO_CUTOUT_LOBES = {
+  shinjuku: [
+    {
+      key: 'core',
+      // O-Guard spans, Ome-kaido underpass, Omoide Yokocho, street context (local x -112..68, z -52..76)
+      extent6677: {
+        eastMin: -12190.538,
+        eastMax: -12010.538,
+        northMin: -34061.805,
+        northMax: -33933.805,
+      },
+    },
+    {
+      key: 'platform14',
+      // Platform 14 + the schematic neighbouring yard backdrop (local x -44..74, z 150..300)
+      extent6677: {
+        eastMin: -12122.538,
+        eastMax: -12004.538,
+        northMin: -34285.805,
+        northMax: -34135.805,
+      },
+    },
+  ],
+  shibuya: [
+    {
+      key: 'core',
+      // Shibuya GLB is modelled edge-to-edge across its box (incl. the 109 west apron).
+      extent6677: {
+        eastMin: -12240.249,
+        eastMax: -11790.249,
+        northMin: -37977.921,
+        northMax: -37677.921,
+      },
+    },
+  ],
+} as const;
+
 export const RAW_TOKYO_HUB_ANCHORS = [
   {
     hub: 'shinjuku',
