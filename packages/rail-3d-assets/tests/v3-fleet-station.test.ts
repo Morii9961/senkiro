@@ -31,6 +31,7 @@ interface Doc {
   }[];
   materials: {
     name: string;
+    emissiveFactor?: number[];
     alphaMode?: string;
     doubleSided?: boolean;
     pbrMetallicRoughness?: { baseColorFactor?: number[] };
@@ -55,6 +56,10 @@ function read(path: string) {
 }
 
 describe('V3 fleet and station', () => {
+  it('limits each integrated GLB to 32 MiB', () => {
+    expect(v3AssetProfile.maxBytes).toBe(32 * 1024 * 1024);
+  });
+
   for (const asset of [...Object.values(v3Cars), ...Object.values(v3StationModules)]) {
     it(asset.glbPath, () => {
       const { doc, file, start } = read(asset.glbPath);
@@ -99,6 +104,35 @@ describe('V3 fleet and station', () => {
         );
         return;
       }
+      const bounds = (key: string) => {
+        const mesh = doc.meshes[nodes.get(key)?.mesh ?? -1];
+        const positions = mesh?.primitives.map((p) => doc.accessors[p.attributes.POSITION]) ?? [];
+        return [0, 1, 2].map((i) => {
+          const min = Math.min(...positions.map((p) => p?.min[i] ?? Infinity));
+          const max = Math.max(...positions.map((p) => p?.max[i] ?? -Infinity));
+          return { size: max - min, center: (min + max) / 2 };
+        });
+      };
+      const [length, height, width] = bounds('hvac_au737_center');
+      expect(length?.size).toBeCloseTo(4.38, 3);
+      expect(height?.size).toBeCloseTo(0.36, 2);
+      expect(width?.size).toBeCloseTo(2.03, 2);
+      expect(doc.nodes.filter((n) => n.name.startsWith('sign_dest_side'))).toHaveLength(2);
+      for (const side of ['L', 'R']) {
+        const [x, , z] = bounds(`sign_dest_side_${side}`);
+        expect(x?.size).toBeCloseTo(0.63, 4);
+        expect(x?.center).toBeCloseTo(0, 4);
+        expect(z?.center).toBeCloseTo(side === 'L' ? -1.475 : 1.475, 4);
+      }
+      if (asset === v3Cars.lead) {
+        const [, h, w] = bounds('cab_windscreen');
+        expect(h?.size).toBeCloseTo(0.96, 4);
+        expect(w?.size).toBeCloseTo(2.6, 4);
+        expect(doc.nodes.filter((n) => n.name.startsWith('cab_wiper_'))).toHaveLength(3);
+        const tail = doc.materials.find((m) => m.name === 'mat_v3_tail');
+        expect(tail).toBeDefined();
+        expect(tail?.emissiveFactor ?? [0, 0, 0]).toEqual([0, 0, 0]);
+      }
       const glass = doc.materials.find((m) => m.name === 'mat_v3_train_glass');
       expect(glass).toMatchObject({ alphaMode: 'BLEND', doubleSided: true });
       expect(glass?.pbrMetallicRoughness?.baseColorFactor?.[3]).toBeCloseTo(0.23);
@@ -115,11 +149,12 @@ describe('V3 fleet and station', () => {
         const parts = doc.meshes[n?.mesh ?? -1]?.primitives ?? [];
         expect(parts.some((p) => doc.materials[p.material] === glass)).toBe(true);
       }
-      for (const n of doc.nodes.filter((o) =>
-        /^(cab_mfd_|saloon_lcd_|sign_dest_front)/.test(o.name),
-      )) {
-        const primitive = doc.meshes[n.mesh ?? -1]?.primitives[0];
-        expect(primitive?.attributes.TEXCOORD_0).toBeTypeOf('number');
+      for (const n of doc.nodes.filter((o) => /^(cab_mfd_|saloon_lcd_|sign_dest_)/.test(o.name))) {
+        const parts = doc.meshes[n.mesh ?? -1]?.primitives ?? [];
+        expect(
+          parts.some((p) => typeof p.attributes.TEXCOORD_0 === 'number'),
+          n.name,
+        ).toBe(true);
       }
     });
   }

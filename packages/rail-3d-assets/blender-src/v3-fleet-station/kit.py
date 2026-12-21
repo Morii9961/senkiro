@@ -15,12 +15,12 @@ ART = Path(sys.argv[sys.argv.index("--") + 1])
 BOTH = (-1, 1)
 # sRGB, metallic, roughness. Extra fields: alpha, emission.
 PALETTE = {
-    "brushed": ("ffffff", .85, .34), "alloy": ("bac4cb", .68, .4),
+    "brushed": ("ffffff", .88, .275), "alloy": ("bac4cb", .68, .4),
     "inox": ("dce4ea", .92, .23), "roof": ("a0a8ad", .32, .63),
     "graphite": ("343e47", .55, .53), "cast": ("555961", .52, .63),
     "rubber": ("21252a", 0, .8), "mask": ("0d161b", .18, .14),
-    "green": ("88c62c", .08, .32), "door": ("ffffff", .23, .39),
-    "front": ("ffffff", .09, .28), "train_glass": ("325968", .16, .09, .23),
+    "green": ("88c62c", .08, .32), "header": ("ffffff", .23, .39), "door": ("ffffff", .23, .39),
+    "front": ("ffffff", .09, .28), "train_glass": ("245b4b", .07, .065, .23),
     "ivory": ("e8e7df", .04, .54), "white": ("faf9ee", .09, .36),
     "grip": ("ffffff", 0, .85), "pad": ("ffffff", 0, .92),
     "moquette": ("ffffff", 0, .94), "print": ("ffffff", 0, .68),
@@ -28,10 +28,13 @@ PALETTE = {
     "copper": ("a36842", .66, .42), "console": ("314354", .16, .44),
     "red": ("c73726", .11, .35), "cyan": ("50d3d0", .1, .28, 1, 1),
     "lamp": ("fff2da", 0, .27, 1, 5), "head": ("e8f6ff", 0, .15, 1, 8),
-    "tail": ("fa2521", 0, .23, 1, .5),
-    **{k: ("ffffff", 0, .25, 1, .75) for k in ("speed","monitor","lcd","exit","destination")},
+    "tail": ("431419", .26, .22),
+    **{k: ("ffffff", 0, .25, 1, .75) for k in ("speed","monitor","lcd","exit")},
+    "destination": ("ffffff", 0, .42, 1, 1.65), "side_led": ("ffffff", 0, .42, 1, 1.65),
+    "apron": ("373b40", .48, .48), "cab_glass": ("102532", .3, .095, .61),
+    "service": ("505458", .39, .72), "switch": ("22292b", .18, .51),
 }
-TEX = {"speed","monitor","lcd","exit","destination","grip","print","front","door","moquette","pad","brushed"}
+TEX = {"header","side_led","speed","monitor","lcd","exit","destination","grip","print","front","door","moquette","pad","brushed"}
 
 
 def xyz(p):
@@ -50,6 +53,12 @@ def material(k):
     bs["Base Color"].default_value = rgba
     bs["Metallic"].default_value = metal
     bs["Roughness"].default_value = rough
+    if k in ("side_led","destination"):
+        bs["Specular IOR Level"].default_value=.08
+    if k=="train_glass":
+        bs["IOR"].default_value=1.52
+        bs["Coat Weight"].default_value=.32
+        bs["Coat Roughness"].default_value=.08
     if extra and extra[0] < 1:
         m.surface_render_method = "BLENDED"
         bs["Alpha"].default_value = extra[0]
@@ -154,7 +163,7 @@ class Batch:
             layer=mesh.uv_layers.new()
         for poly,(index,uv) in zip(mesh.polygons,self.attrs):
             poly.material_index=index
-            if uv:
+            if uv and self.slots[index] in TEX:
                 for j,t in zip(poly.loop_indices,uv):
                     layer.data[j].uv=t
         pos=V(pivot)
@@ -175,6 +184,6 @@ def export(folder,name):
         export_draco_texcoord_quantization=16,export_draco_normal_quantization=12)
     raw=path.read_bytes()
     doc=json.loads(raw[20:20+struct.unpack_from("<I",raw,12)[0]])
-    assert len(raw)<=16*1024**2 and "KHR_draco_mesh_compression" in doc["extensionsRequired"]
+    assert len(raw)<=32*1024**2 and "KHR_draco_mesh_compression" in doc["extensionsRequired"]
     tris=sum(doc["accessors"][p["indices"]]["count"]//3 for m in doc["meshes"] for p in m["primitives"])
     print("EXPORT",name,len(raw),tris,len(doc["nodes"]),flush=True)

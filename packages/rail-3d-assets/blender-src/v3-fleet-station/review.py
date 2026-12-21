@@ -10,6 +10,8 @@ from audit import load, GLB
 target=Path(sys.argv[sys.argv.index("--")+1])
 shots={
     "lead":[("01-quarter",(18,4.64,8.42),(4,1.95,0),41),
+            ("17-telephoto",(36,1.98,0),(9.6,1.98,0),137),
+            ("18-side",(0,2.04,53),(0,2.04,0),88),
             ("02-front",(16.41,2.15,0),(9.6,1.95,0),39),
             ("03-through",(-.86,2.41,2.52),(.63,2.27,-1.23),26),
             ("04-cab",(8.437,2.631,-.483),(9.34,2.189,-.42),16),
@@ -17,7 +19,7 @@ shots={
             ("15-partial",(2.97,2.13,4.32),(2.47,2,1.31),25),
             ("06-open",(2.97,2.13,4.32),(2.47,2,1.31),25),
             ("07-bogie",(7.887,.508,3.97),(6.9,.585,.714),31),
-            ("16-controller",(8.504,2.682,.315),(9.076,2.126,-.704),28)],
+            ("16-controller",(8.396,2.681,.108),(9.052,2.103,-.567),21)],
     "mid":[("11-pantograph",(10.4,6.461,5.33),(6.72,4.283,0),54)],
     "car10":[("12-offset",(10.841,3.141,7.935),(6.62,2.137,.963),35)],
     "bay":[("08-platform",(11.3,4.44,9.9),(0,1.93,0),30),
@@ -112,6 +114,8 @@ if __name__=="__main__":
                             obj.location+=anchor.location
             point(scene.camera,eye,look)
             scene.camera.data.lens=lens
+            scene.render.resolution_x=3840 if name=='18-side' else 1600
+            scene.render.resolution_y=1120 if name=='18-side' else 1000
             scene.render.filepath=str(target/(name+".png"))
             print("REVIEW",name,scene.cycles.samples,scene.cycles.device,flush=True)
             bpy.ops.render.render(write_still=True)

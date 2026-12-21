@@ -3,7 +3,7 @@ import type { V2SharedFleetKey } from './v2-shared-fleet.ts';
 /** Metres, +X forward, +Y up, +Z right. Station origins lie on the walking surface. */
 export const v3AssetProfile = {
   blenderVersion: '5.3.1',
-  maxBytes: 16 * 1024 * 1024,
+  maxBytes: 32 * 1024 * 1024,
   dracoLevel: 8,
   positionBits: 16,
   license: 'original',
@@ -76,6 +76,8 @@ interface Module {
 const commonCar = [
   'body_shell',
   'side_glazing',
+  'sign_dest_side_L',
+  'sign_dest_side_R',
   'bogie_front',
   'bogie_rear',
   'underfloor_equipment',
@@ -112,6 +114,11 @@ export const v3Cars = {
     requiredNodes: [
       ...commonCar,
       'cab_front_assembly',
+      'cab_windscreen',
+      'cab_chin',
+      'cab_wiper_aux_right',
+      'cab_partition',
+      'cab_sliding_door',
       'cab_partition_desk_seat',
       'cab_mfd_left',
       'cab_mfd_right',

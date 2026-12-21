@@ -32,24 +32,55 @@ function Add-Disc($x,$y,$d,$c){
     $g.FillEllipse($b,[float]($x-$d/2),[float]($y-$d/2),[float]$d,[float]$d)
     $b.Dispose()
 }
-foreach($type in 'front','door'){
-    New-Canvas 512 1024 $(if($type -eq 'front'){'151e22'}else{'abb2b9'})
-    for($y=0;$y -le 1024;$y+=16){
-        $d=[math]::Min(24.0,[math]::Max(2.0,($y-60)*0.045))
-        if($type -eq 'door'){$d=[math]::Min(24.0,[math]::Min(($y+20)*0.11,(1060-$y)*0.11))}
-        for($x=0;$x -le 512;$x+=16){
-            Add-Disc $x $y $d '89c52e'
-        }
+# The dotted chin is mapped only between the windscreen sill and the lower lip.
+New-Canvas 1024 256 '09131a'
+for($y=0;$y -le 256;$y+=8){
+    $d=[math]::Min(17.0,[math]::Max(0.0,($y-24)*.083))
+    for($x=($y%16);$x -le 1024;$x+=16){
+        Add-Disc $x $y $d '98d73d'
     }
-    Save-Art $type
 }
-New-Canvas 1024 256 '101719'
-Write-Label '試 運 転' 257 7 119 'fff3d9'
-Write-Label 'T E S T    R U N' 347 164 39 'a5df5f'
-Write-Label '00' 30 53 74 'ffad55'
-for($x=0;$x -lt 1024;$x+=6){Add-Block $x 0 1 256 '141d24'}
-for($y=0;$y -lt 256;$y+=6){Add-Block 0 $y 1024 1 '141d24'}
-Save-Art 'destination'
+Save-Art 'front'
+New-Canvas 512 1024 'b7c0c5'
+for($y=0;$y -le 1024;$y+=8){
+    $d=[math]::Min(12.0,[math]::Min(($y+112)*.127,(1035-$y)*.069))
+    for($x=0;$x -le 512;$x+=8){
+        Add-Disc $x $y $d '98d73d'
+    }
+}
+Save-Art 'door'
+# A separate matrix with overscan for the very wide panel above the door.
+New-Canvas 1024 256 'aeb7be'
+for($y=0;$y -le 256;$y+=12){
+    $d=[math]::Min(17.0,($y+4)*.096)
+    for($x=0;$x -le 1030;$x+=10){
+        Add-Disc $x $y $d '98d73d'
+    }
+}
+Save-Art 'header'
+# Independent matrices so the same glyphs are not stretched to fit two aspect ratios.
+foreach($id in 'destination','side_led'){
+    $front=$id -eq 'destination'
+    $width=if($front){1536}else{1024}
+    New-Canvas $width 256 '030609'
+    $off=($width-1024)/2
+    Add-Block ($off+50) 34 181 181 '9fef38'
+    Add-Block ($off+65) 49 151 151 '071309'
+    Write-Label 'JY' ($off+74) 53 94 'ffffff'
+    if($front){
+        Write-Label '山 手 線' 565 -16 128 'f9ffff'
+        Write-Label 'YAMANOTE LINE' 557 147 49 'e7f6ff'
+        Add-Block 180 231 1176 12 '9cfa34'
+    }else{
+        Write-Label '山手線' 265 4 142 'f9ffff'
+        Write-Label 'Yamanote' 716 44 49 'e7f6ff'
+        Write-Label 'Line' 716 104 49 'e7f6ff'
+        for($i=0;$i -lt 6;$i++){ Add-Block 259 (176+9*$i) 718 10 @('192711','304e18','4e811a','6ba422','89d433','a4f340')[$i] }
+    }
+    for($x=0;$x -lt $width;$x+=5){Add-Block $x 0 1 256 '030609'}
+    for($y=0;$y -lt 256;$y+=5){Add-Block 0 $y $width 1 '030609'}
+    Save-Art $id
+}
 foreach($id in 'speed','monitor'){
     New-Canvas 1024 768 '101a22'
     Add-Block 0 0 1024 80 '344653'
@@ -117,7 +148,7 @@ Write-Label 'Exit                 Transfer' 168 131 50 '15212b'
 Save-Art 'exit'
 New-Canvas 512 512 'cbd1d6'
 for($i=0;$i -lt 512;$i++){
-    $v=201+[int](9*[math]::Sin($i*2.4)+5*[math]::Cos($i*1.131))
+    $v=183+[int](18*[math]::Sin($i*2.4)+9*[math]::Cos($i*1.131))
     $g.DrawLine([Drawing.Pens]::Silver,0,$i,511,$i)
     Add-Block 0 $i 512 1 ('{0:x2}{1:x2}{2:x2}' -f $v,($v+5),($v+9))
 }

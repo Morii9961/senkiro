@@ -3,6 +3,7 @@ import sys
 from pathlib import Path
 import bpy
 import numpy as np
+from mathutils import Vector
 
 GLB=Path(__file__).resolve().parents[2]/"assets/glb"
 
@@ -65,6 +66,17 @@ def fleet(kind):
     # Cast past both side panes. Count only the glass, not both faces of a solid.
     scene=bpy.context.scene
     deps=bpy.context.evaluated_depsgraph_get()
+    if kind=="lead":
+        assert np.allclose(np.ptp(meshes["cab_windscreen"],axis=0)[1:],[.96,2.6],atol=.0001)
+        for eye,angle in [((8.437,.483,2.631),0),((8.396,-.108,2.681),.401426)]:
+            bpy.data.objects["cab_master_controller"].rotation_euler.y=angle
+            deps.update()
+            for u in np.linspace(-.204,.204,9):
+                for v in np.linspace(-.144,.144,7):
+                    target=Vector((9.173+np.sin(.27)*v,.789-u,2.171+np.cos(.27)*v))
+                    hit,_,_,_,o,_=scene.ray_cast(deps,eye,target-Vector(eye))
+                    assert hit and o.name=="cab_mfd_left",(eye,u,v,o)
+        print("CHECK SPEED MFD visible 126/126",flush=True)
     y=-2
     hits=[]
     while y<2:

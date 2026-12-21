@@ -184,9 +184,12 @@ def stairs():
         for i in range(3):
             steps.box("rubber",x-.121+.023*i,y+.001,-.65,.012,.003,1.685)
         steps.box("amber",x-.138,y-.005,-.65,.017,.013,1.694)
-        esc.box("cast",x,y-.1,.85,.3,.2,1.028,.004)
+        esc.box("graphite",x,y-.1,.85,.3,.2,1.028,.004)
+        esc.box("rubber",x+.151,y-.077,.85,.004,.15,1.009)
+        esc.box("tactile",x+.146,y+.004,.85,.014,.012,1.016,.002)
         for i in range(36):
-            esc.box("zinc",x,y+.005,.381+i*.0268,.293,.01,.012)
+            esc.box("zinc",x-.006,y+.005,.381+i*.0268,.284,.01,.012)
+            esc.box("cast",x+.155,y-.075,.381+i*.0268,.007,.138,.009)
         for s in BOTH:
             esc.box("tactile",x,y+.005,.85+s*.493,.298,.011,.023)
     steps.box("slate",-4.2,-3.905,0,.6,.13,3)
@@ -195,10 +198,18 @@ def stairs():
         b=(-3.9,-3.84,z)
         esc.rod("zinc",a,b,.087,8)
         esc.face("rail_glass",[a,b,(-3.9,-2.954,z),(3.296,.886,z)])
-        esc.face("rail_glass",[(3.296,0,z),(3.987,0,z),(3.987,.886,z),(3.296,.886,z)])
-        esc.tube("rubber",[(-4.122,-3.812,z),(-4.219,-3.383,z),(-4.186,-3.124,z),
-                  (-3.9,-2.954,z),(3.296,.886,z),(3.912,.886,z),(4.061,.83,z),
-                  (4.16,.636,z),(4.151,.325,z),(4.08,.144,z),(3.902,.056,z)],.048,16)
+        # Tangent return around the newel, with a stainless guide and entry boot.
+        arc=[(3.833+.365*cos(t),.521+.365*sin(t),z)
+             for i in range(49) for t in [pi/2-i*pi/48]]
+        esc.face("rail_glass",[(3.296,.886,z),(3.296,.156,z),*arc[::-1]])
+        path=[(-4.12,-3.812,z),(-4.219,-3.383,z),(-4.186,-3.124,z),
+              (-3.9,-2.954,z),(3.296,.886,z),*arc,(3.644,.156,z)]
+        esc.tube("rubber",path,.046,24)
+        esc.tube("inox",[(3.296,.83,z)]+[(3.833+.309*cos(t),.521+.309*sin(t),z)
+                  for i in range(49) for t in [pi/2-i*pi/48]],.014,16)
+        esc.box("inox",3.536,.119,z,.475,.238,.153,.047,6)
+        esc.box("graphite",3.78,.151,z,.033,.134,.128,.015,5)
+        esc.box("red",3.794,.064,z,.009,.023,.061,.004)
     esc.box("alloy",3.677,.006,.85,.75,.012,1.073)
     for i in range(48):
         esc.box("graphite",3.69,.013,.35+.021*i,.695,.004,.009)
