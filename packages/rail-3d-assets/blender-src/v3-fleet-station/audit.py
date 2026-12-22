@@ -23,8 +23,28 @@ def load(folder,name):
     return {o.name:vertices(o) for o in bpy.context.scene.objects if o.type=="MESH"}
 
 
+def steel_channels():
+    for name,metal,lo,hi in (("brushed",.92,.22,.30),("dull",.85,.34,.44)):
+        nodes=bpy.data.materials["mat_v3_"+name].node_tree.nodes
+        images={n.image.name.split(".")[0]:n.image for n in nodes if n.type=="TEX_IMAGE"}
+        for suffix in ("_mr","_normal"):
+            im=images[name+suffix]
+            assert tuple(im.size)==(2048,2048)
+            pixels=np.empty(len(im.pixels),dtype=np.float32)
+            im.pixels.foreach_get(pixels)
+            rgb=pixels.reshape(-1,4)[:,:3]
+            if suffix=="_mr":
+                r=rgb[:,1]
+                assert lo-.005<=r.min()<lo+.01 and hi-.01<r.max()<=hi+.005
+                assert np.allclose(rgb[:,2],metal,atol=.005)
+                print("CHECK",name,"roughness",r.min(),r.max(),"metallic",rgb[0,2],flush=True)
+            else:
+                assert rgb[:,1].std()>.005 and rgb[:,2].min()>.98
+
+
 def fleet(kind):
     meshes=load("v3-fleet","e235-v3-"+kind)
+    steel_channels()
     body=meshes["body_shell"]
     tip=meshes["cab_front_assembly"] if kind=="lead" else body
     tip=tip[tip[:,1]>1.13]  # coupler below the floor reaches the 20 m pitch plane

@@ -43,7 +43,7 @@ for($y=0;$y -le 256;$y+=8){
 Save-Art 'front'
 New-Canvas 512 1024 'b7c0c5'
 for($y=0;$y -le 1024;$y+=8){
-    $d=[math]::Min(12.0,[math]::Min(($y+112)*.127,(1035-$y)*.069))
+    $d=[math]::Min(12.0,[math]::Min(($y+112)*.127,(1025-$y)*.054))
     for($x=0;$x -le 512;$x+=8){
         Add-Disc $x $y $d '98d73d'
     }
@@ -63,13 +63,15 @@ foreach($id in 'destination','side_led'){
     $front=$id -eq 'destination'
     $width=if($front){1536}else{1024}
     New-Canvas $width 256 '030609'
-    $off=($width-1024)/2
+    $off=if($front){-18}else{0}
     Add-Block ($off+50) 34 181 181 '9fef38'
     Add-Block ($off+65) 49 151 151 '071309'
     Write-Label 'JY' ($off+74) 53 94 'ffffff'
     if($front){
-        Write-Label '山 手 線' 565 -16 128 'f9ffff'
-        Write-Label 'YAMANOTE LINE' 557 147 49 'e7f6ff'
+        Add-Block 245 40 366 166 '86dc25'
+        Write-Label '内回り' 269 51 102 '09110a'
+        Write-Label '山 手 線' 742 -19 132 'f9ffff'
+        Write-Label 'YAMANOTE LINE' 706 145 56 'e7f6ff'
         Add-Block 180 231 1176 12 '9cfa34'
     }else{
         Write-Label '山手線' 265 4 142 'f9ffff'
@@ -146,13 +148,6 @@ New-Canvas 1024 256 'ffcc32'
 Write-Label '↓  出口  /  のりかえ' 18 -4 91 '15212b'
 Write-Label 'Exit                 Transfer' 168 131 50 '15212b'
 Save-Art 'exit'
-New-Canvas 512 512 'cbd1d6'
-for($i=0;$i -lt 512;$i++){
-    $v=183+[int](18*[math]::Sin($i*2.4)+9*[math]::Cos($i*1.131))
-    $g.DrawLine([Drawing.Pens]::Silver,0,$i,511,$i)
-    Add-Block 0 $i 512 1 ('{0:x2}{1:x2}{2:x2}' -f $v,($v+5),($v+9))
-}
-Save-Art 'brushed'
 New-Canvas 256 256 '727980'
 foreach($i in 0..7){foreach($j in 0..7){
     Add-Disc (8+32*$i) (8+32*$j) 8 '52565b'
@@ -166,3 +161,79 @@ foreach($id in 'moquette','pad'){
     }}
     Save-Art $id
 }
+# Route number and original print atlas. Pixel coordinates match trim.py.
+New-Canvas 512 128 '050708'
+Write-Label '1021G' 33 -11 111 'fcf6e2'
+for($x=0;$x -lt 512;$x+=5){Add-Block $x 0 1 128 '030609'}
+for($y=0;$y -lt 128;$y+=5){Add-Block 0 $y 512 1 '030609'}
+Save-Art 'service_id'
+
+New-Canvas 2048 2048 'f1f4f2'
+function Add-Stroke($x,$y,$u,$v,$t,$c){
+    $pen=[Drawing.Pen]::new([Drawing.ColorTranslator]::FromHtml("#$c"),$t)
+    $pen.StartCap='Round'
+    $pen.EndCap='Round'
+    $g.DrawLine($pen,[float]$x,[float]$y,[float]$u,[float]$v)
+    $pen.Dispose()
+}
+$ink='18212b'
+$blue='10589e'
+$paper='ffffff'
+foreach($j in 0..2){
+    $y=$j*256
+    Add-Block 0 $y 1280 256 'b6bec2'
+    Write-Label @('クハE235-1','モハE235-1','サハE235-4620')[$j] 25 ($y+13) 143 $ink
+    Add-Block 1280 $y 768 256 '224039'
+    Write-Label @('11号車','9号車','10号車')[$j] 1360 ($y-8) 184 $paper
+}
+foreach($j in 0..3){
+    $x=$j*256
+    Add-Block $x 768 256 256 '283436'
+    Write-Label "$($j+1)" ($x+42) 750 210 $paper
+}
+Add-Block 1024 768 1024 256 $blue
+Write-Label '弱冷房車' 1208 758 146 $paper
+Write-Label 'MILD AIR CONDITIONING' 1235 938 46 $paper
+Add-Block 0 1024 1024 256 '114d79'
+Write-Label '優先席' 94 1050 134 $paper
+Write-Label 'Priority' 609 1069 69 $paper
+Write-Label 'Seats' 609 1146 69 $paper
+Add-Block 1024 1024 1024 256 'e94b23'
+Write-Label '非常用ドアコック' 1087 1036 106 $paper
+Write-Label 'EMERGENCY DOOR RELEASE' 1115 1170 56 $paper
+Add-Block 0 1280 1024 256 'ffc435'
+Add-Block 0 1280 1024 14 $ink
+Add-Block 0 1522 1024 14 $ink
+Write-Label 'ドアにご注意' 252 1290 108 $ink
+Write-Label 'KEEP HANDS CLEAR' 258 1421 64 $ink
+Add-Disc 126 1407 186 'd03421'
+Add-Disc 126 1407 157 $paper
+Add-Block 90 1394 79 62 $ink
+foreach($j in 0..3){Add-Stroke (99+$j*20) 1407 (99+$j*20) (1367+5*[math]::Abs(1-$j)) 13 $ink}
+Add-Stroke 71 1409 105 1432 14 $ink
+Add-Stroke 63 1346 188 1470 17 'd03421'
+Add-Block 1024 1280 512 256 '10191f'
+Write-Label '01' 1124 1267 198 'f0f3ef'
+Add-Block 0 1536 1024 512 $blue
+Add-Block 504 1536 8 512 $paper
+Add-Disc 197 1640 85 $paper
+Add-Disc 180 1859 262 $paper
+Add-Disc 180 1859 195 $blue
+Add-Block 190 1704 199 153 $blue
+Add-Stroke 193 1714 214 1822 38 $paper
+Add-Stroke 207 1763 310 1763 32 $paper
+Add-Stroke 214 1821 335 1821 38 $paper
+Add-Stroke 335 1821 397 1931 38 $paper
+Add-Stroke 397 1931 445 1904 32 $paper
+Add-Disc 838 1710 88 $paper
+Add-Stroke 585 1645 641 1645 29 $paper
+Add-Stroke 641 1645 777 1898 29 $paper
+Add-Stroke 699 1907 879 1811 29 $paper
+Add-Stroke 868 1907 724 1810 29 $paper
+Add-Stroke 709 1794 878 1794 78 $paper
+Add-Stroke 878 1794 936 1694 46 $paper
+foreach($x in 697,874){
+    Add-Disc $x 1940 99 $paper
+    Add-Disc $x 1940 46 $blue
+}
+Save-Art 'labels'

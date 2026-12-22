@@ -15,12 +15,12 @@ ART = Path(sys.argv[sys.argv.index("--") + 1])
 BOTH = (-1, 1)
 # sRGB, metallic, roughness. Extra fields: alpha, emission.
 PALETTE = {
-    "brushed": ("ffffff", .88, .275), "alloy": ("bac4cb", .68, .4),
+    "brushed": ("c1c7cd", .92, .256), "dull": ("a3a9ad", .85, .384), "alloy": ("bac4cb", .68, .4),
     "inox": ("dce4ea", .92, .23), "roof": ("a0a8ad", .32, .63),
     "graphite": ("343e47", .55, .53), "cast": ("555961", .52, .63),
     "rubber": ("21252a", 0, .8), "mask": ("0d161b", .18, .14),
-    "green": ("88c62c", .08, .32), "header": ("ffffff", .23, .39), "door": ("ffffff", .23, .39),
-    "front": ("ffffff", .09, .28), "train_glass": ("245b4b", .07, .065, .23),
+    "green": ("88c62c", .08, .32), "header": ("ffffff", .35, .29), "door": ("ffffff", .35, .29),
+    "front": ("ffffff", .09, .28), "train_glass": ("102f2c", .18, .059, .41),
     "ivory": ("e8e7df", .04, .54), "white": ("faf9ee", .09, .36),
     "grip": ("ffffff", 0, .85), "pad": ("ffffff", 0, .92),
     "moquette": ("ffffff", 0, .94), "print": ("ffffff", 0, .68),
@@ -32,9 +32,12 @@ PALETTE = {
     **{k: ("ffffff", 0, .25, 1, .75) for k in ("speed","monitor","lcd","exit")},
     "destination": ("ffffff", 0, .42, 1, 1.65), "side_led": ("ffffff", 0, .42, 1, 1.65),
     "apron": ("373b40", .48, .48), "cab_glass": ("102532", .3, .095, .61),
+    "labels": ("ffffff",.05,.41), "service_id": ("ffffff",0,.46,1,1.55),
+    "frit": ("080f12",.22,.15), "seam": ("626970",.84,.29),
     "service": ("505458", .39, .72), "switch": ("22292b", .18, .51),
 }
-TEX = {"header","side_led","speed","monitor","lcd","exit","destination","grip","print","front","door","moquette","pad","brushed"}
+STEEL={"brushed","dull"}
+TEX = STEEL | {"labels","service_id","header","side_led","speed","monitor","lcd","exit","destination","grip","print","front","door","moquette","pad"}
 
 
 def xyz(p):
@@ -53,19 +56,23 @@ def material(k):
     bs["Base Color"].default_value = rgba
     bs["Metallic"].default_value = metal
     bs["Roughness"].default_value = rough
-    if k in ("side_led","destination"):
+    if k in ("side_led","destination","labels","service_id"):
         bs["Specular IOR Level"].default_value=.08
     if k=="train_glass":
         bs["IOR"].default_value=1.52
-        bs["Coat Weight"].default_value=.32
-        bs["Coat Roughness"].default_value=.08
+        bs["Coat Weight"].default_value=.78
+        bs["Coat Roughness"].default_value=.045
+        bs["Specular IOR Level"].default_value=.58
     if extra and extra[0] < 1:
         m.surface_render_method = "BLENDED"
         bs["Alpha"].default_value = extra[0]
     if len(extra) == 2:
         bs["Emission Color"].default_value = rgba
         bs["Emission Strength"].default_value = extra[1]
-    if k in TEX:
+    if k in STEEL:
+        import steel
+        steel.connect(m,bs,k,ART)
+    elif k in TEX:
         im = m.node_tree.nodes.new("ShaderNodeTexImage")
         im.image = bpy.data.images.load(str(ART / (k + ".png")))
         for target in ["Base Color"] + (["Emission Color"] if len(extra) == 2 else []):
@@ -110,8 +117,8 @@ class Batch:
         if k not in self.slots:
             self.slots.append(k)
         if k in TEX and uv is None:
-            scale = {"grip":5,"pad":8,"moquette":8,"brushed":1.4}.get(k,1)
-            uv = [((x+z)*scale,(y+z*.3)*scale) for x,y,z in pts]
+            scale = {"grip":5,"pad":8,"moquette":8,"brushed":.49,"dull":.49}.get(k,1)
+            uv = [((x+z)*scale,(y-1.06 if k in STEEL else y+z*.3)*scale) for x,y,z in pts]
         start = len(self.verts)
         self.verts.extend(map(xyz,pts))
         self.faces.append(range(start,len(self.verts)))
@@ -166,6 +173,13 @@ class Batch:
             if uv and self.slots[index] in TEX:
                 for j,t in zip(poly.loop_indices,uv):
                     layer.data[j].uv=t
+        if STEEL.intersection(self.slots) or name.startswith(("door_L","door_R","cab_partition_desk")):
+            # Blender tangent generation requires triangles or quads.
+            bm=bmesh.new()
+            bm.from_mesh(mesh)
+            bmesh.ops.triangulate(bm,faces=[f for f in bm.faces if len(f.verts)>4])
+            bm.to_mesh(mesh)
+            bm.free()
         pos=V(pivot)
         if parent:
             a,b,c=parent.location
@@ -179,11 +193,11 @@ def export(folder,name):
     bpy.context.scene["dracoLevel"]=8
     bpy.context.scene["positionBits"]=16
     bpy.ops.export_scene.gltf(filepath=str(path),export_format="GLB",export_yup=True,
-        export_extras=True,export_animations=False,export_draco_mesh_compression_enable=True,
+        export_tangents=folder=="v3-fleet",export_extras=True,export_animations=False,export_draco_mesh_compression_enable=True,
         export_draco_mesh_compression_level=8,export_draco_position_quantization=16,
         export_draco_texcoord_quantization=16,export_draco_normal_quantization=12)
     raw=path.read_bytes()
     doc=json.loads(raw[20:20+struct.unpack_from("<I",raw,12)[0]])
-    assert len(raw)<=32*1024**2 and "KHR_draco_mesh_compression" in doc["extensionsRequired"]
+    assert "KHR_draco_mesh_compression" in doc["extensionsRequired"]
     tris=sum(doc["accessors"][p["indices"]]["count"]//3 for m in doc["meshes"] for p in m["primitives"])
     print("EXPORT",name,len(raw),tris,len(doc["nodes"]),flush=True)

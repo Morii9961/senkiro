@@ -9,7 +9,8 @@ from audit import load, GLB
 
 target=Path(sys.argv[sys.argv.index("--")+1])
 shots={
-    "lead":[("01-quarter",(18,4.64,8.42),(4,1.95,0),41),
+    "lead":[("19-hero-compare",(18.75,2.44,11.08),(4.75,1.98,0),44),
+            ("01-quarter",(18,4.64,8.42),(4,1.95,0),41),
             ("17-telephoto",(36,1.98,0),(9.6,1.98,0),137),
             ("18-side",(0,2.04,53),(0,2.04,0),88),
             ("02-front",(16.41,2.15,0),(9.6,1.95,0),39),
@@ -62,23 +63,39 @@ def setup(key):
     sc.render.image_settings.file_format="PNG"
     sc.view_settings.view_transform="AgX"
     sc.view_settings.look="AgX - Medium High Contrast"
-    sc.world=bpy.data.worlds.new("softbox")
+    # Physical sky and long strip sources. Surfaces and lights live only in
+    # the independent readback scene, leaving the imported PBR graphs intact.
+    sc.world=bpy.data.worlds.new("clear_day")
     sc.world.use_nodes=True
-    bg=sc.world.node_tree.nodes.get("Background")
-    bg.inputs[0].default_value=(.59,.715,.876,1)
-    bg.inputs[1].default_value=.68
-    bpy.ops.mesh.primitive_plane_add(size=240,location=(0,0,ground))
-    grey=bpy.data.materials.new("studio_floor")
-    grey.diffuse_color=(.124,.151,.181,1)
+    tree=sc.world.node_tree
+    bg=tree.nodes.get("Background")
+    sky=tree.nodes.new("ShaderNodeTexSky")
+    sky.sky_type="MULTIPLE_SCATTERING"
+    sky.sun_elevation=.61
+    sky.sun_rotation=2.28
+    sky.sun_size=.056
+    sky.sun_intensity=.48
+    tree.links.new(sky.outputs[0],bg.inputs[0])
+    bg.inputs[1].default_value=.022
+    bpy.ops.mesh.primitive_plane_add(size=420,location=(0,0,ground))
+    grey=bpy.data.materials.new("asphalt")
+    grey.use_nodes=True
+    pavement=grey.node_tree.nodes.get("Principled BSDF").inputs
+    pavement["Base Color"].default_value=(.077,.085,.093,1)
+    pavement["Roughness"].default_value=.84
     bpy.context.object.data.materials.append(grey)
-    for p,q,size,power,c in [((7,11,5),(2,1,0),8,1580,(1,.855,.71)),
-                                ((-6,6,-7),(-3,2,0),6,1760,(.76,.87,1)),
-                                ((14,4,-4),(8,2,0),4,521,(1,.95,.86))]:
+    fleet=key in ("lead","mid","car10")
+    for p,q,size,width,power,c in [
+            ((0,4.25,10),(0,2,0),36,.63,1340 if fleet else 4700,(1,.94,.86)),
+            ((0,5.6,-9),(0,2,0),32,1.3,1880 if fleet else 3100,(.81,.91,1)),
+            ((14,5,-4),(8,2,0),5,3,520,(1,.95,.86))]:
         bpy.ops.object.light_add(type="AREA")
         light=bpy.context.object
         point(light,p,q)
-        light.data.energy=power
+        light.data.shape="RECTANGLE"
+        light.data.energy=power if fleet else power*.26
         light.data.size=size
+        light.data.size_y=width
         light.data.color=c
     bpy.ops.object.camera_add()
     sc.camera=bpy.context.object
@@ -114,8 +131,8 @@ if __name__=="__main__":
                             obj.location+=anchor.location
             point(scene.camera,eye,look)
             scene.camera.data.lens=lens
-            scene.render.resolution_x=3840 if name=='18-side' else 1600
-            scene.render.resolution_y=1120 if name=='18-side' else 1000
+            scene.render.resolution_x=3840 if name=="18-side" else 2560 if name=="19-hero-compare" else 1600
+            scene.render.resolution_y=1120 if name=="18-side" else 1440 if name=="19-hero-compare" else 1000
             scene.render.filepath=str(target/(name+".png"))
             print("REVIEW",name,scene.cycles.samples,scene.cycles.device,flush=True)
             bpy.ops.render.render(write_still=True)
