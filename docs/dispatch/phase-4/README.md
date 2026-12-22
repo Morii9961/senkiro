@@ -19,8 +19,8 @@
 | W0 | [P4-W0-R2](w0-r2-fare-research.md) | 都区市内、途中下车、分割票条文与 8 款通票官方条款 | Sonnet 5.6 · High | 无 |
 | W0 | [P4-W0-R3](w0-r3-city-research.md) | 重点城市的 PLATEAU、GTFS/ODPT 许可与站内图来源 | Sonnet 5.6 · High | 无 |
 | W1 | [P4-S1](s1-japan-tiles.md) | 全国车站、市区町村与线路属性，PMTiles 管线，时刻表适配器 | Opus 5.6 · High | 无 |
-| W1 | P4-S2 | Hono + Drizzle + Better Auth 后端与 HLC 幂等同步 | Opus 5.6 · XHigh | W0-S1 |
-| W1 | P4-S3 | 都区市内、途中下车、分割票核验与 8 款通票回本引擎 | Opus 5.6 · XHigh | W0-S1、W0-R2 |
+| W1 | [P4-S2](s2-sync-backend.md) | Hono + Drizzle + Better Auth 后端与 HLC 幂等同步 | Opus 5.6 · XHigh | W0-S1 |
+| W1 | [P4-S3](s3-pass-longfare.md) | 都区市内、途中下车、分割票核验与 8 款通票回本引擎 | Opus 5.6 · XHigh | W0-S1、W0-R2 |
 | W1 | [P4-S5-A](s5-a-e235-1000.md) | 抽取 R2 工艺模板，交付 E235-1000 | Opus 5.6 · High | 无 |
 | W1 | [P4-S5-B](s5-b-seat-layout.md) | 2D 席位布局数据与 SVG | Opus 5.6 · High | 无 |
 | W1 | [P4-S6-A](s6-a-yokohama.md) | 横滨六社复合体站内 3D 数据包 | Opus 5.6 · XHigh | 无 |
@@ -48,7 +48,7 @@
 
 每份派单书都默认包含本节。
 
-1. **只在自己的工作树里工作**。所有命令用绝对路径或 `git -C <工作树>`；不合并、不推送、不动其他工作树，不使用 `git stash`。
+1. **只在自己的工作树里工作**。所有命令用绝对路径或 `git -C <工作树>`；不合并、不推送、不动其他工作树，不使用 `git stash`。工作树由主控加 `git worktree lock`；写完一段就提交，不攒未提交的内容。
 2. **只改派单书列出的 `ownedPaths`**。需要改别处时写进报告的 `## Contract Requests`，由主控处理。
 3. **禁改区**（3D V3 收口期间）：
    - `packages/world-3d-runtime/**`、`apps/web/src/modules/rail-3d/**`、`apps/web/vite.config.ts`、`apps/web/package.json`
@@ -103,4 +103,31 @@
 
 ## 6. 合入点
 
-尚无合入。每次合入后由主控在此记录 SHA 与实测结果。
+每次合入后由主控在此记录 SHA 与实测结果。
+
+### 6.1 第一批（2026-12-22）
+
+| 单号 | 分支头 | 合并提交 |
+|---|---|---|
+| P4-W0-S1 契约 | `0ed9f6e` | `3e02cf8` |
+| P4-W0-R1 首批车型资料 | `b460acd` | `aeb6308` |
+| P4-W0-R2 运价与通票条款 | `06ab8bb` | `c238932` |
+| P4-S1 全国车站与瓦片 | `8b28884` | `fe71cff` |
+
+重锁提交 `d59355d`。以下均在 `d59355d` 上实跑：
+
+- `biome check --error-on-warnings .`：退出 0，1,178 个文件。
+- `turbo run check typecheck test build --continue`（无缓存，另有四个会话同时施工）：**退出 1**，105 个任务通过 104 个。失败的是 `apps/web` 的三处测试：`slots-integration` 的预加载钩子超过 10 秒，`p35v2-footprint` 与 `shell` 各一条。
+- 三个文件单独重跑：退出 0，45 条通过。
+- `turbo run typecheck test build --continue`（热缓存）：退出 0，75 个任务，共 2,220 条测试；网页测试 358 条为实跑，其余取自上一轮缓存。
+- 仓外瓦片包：索引、字节数与 SHA-256 全部相符；`scripts/tiles/verify.ts` 首次以原生崩溃码 `0xC0000409` 退出且无输出，随后三次均退出 0，读回 9,515 站与 1,898 个市区町村。
+
+未跑：`pnpm test:e2e`、真实 PostgreSQL、R2 部署。
+
+**留待处理**
+
+1. 冷缓存加高并发时，上述网页测试会偶发超时；`shell` 那条在基线 `c21d4c8` 上也能复现。由下一个改动 `apps/web` 的单（P4-S4）给它们加显式超时，不改断言。
+2. 网页端 `nodeId` 写死为 `web_journey`。P4-S2 提供安装标识与旧操作换号，P4-S4 接线；接好之前不开放同步。
+3. JR 武藏小杉的南武线站台在 N02 中是另一站组，目前有自己的 ID。是否与既有 ID 合并待定。
+4. 契约 `ServiceGraph` 没有运行日历字段，适配器另行返回；接真实时刻表前补契约。
+5. 三个调研工作树在 2026-12-22 16:36 前后被清空并从 Git 注销，已提交内容没有丢失，来源未查明。施工中的工作树此后一律加锁。
