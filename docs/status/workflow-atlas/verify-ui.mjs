@@ -65,8 +65,8 @@ async function checkGeometry(page) {
       cutout.y + cutout.height >= box.y + box.height))) {
       findings.push('CTC bridges are missing label clearance');
     }
-    if (svg.querySelectorAll('.svg-gate.is-open').length !== 6 || svg.querySelectorAll('.svg-gate.is-hold').length !== 1 ||
-      svg.querySelectorAll('.svg-base').length !== 14 ||
+    if (svg.querySelectorAll('.svg-gate.is-open').length !== 6 || svg.querySelectorAll('.svg-gate.is-hold').length !== 2 ||
+      svg.querySelectorAll('.svg-base').length !== 16 ||
       svg.querySelectorAll('.svg-migration').length !== 3 || height > 481) {
       findings.push('Lab joins, double mainline, phase signals or chart height regressed');
     }
@@ -143,6 +143,24 @@ try {
   const r3Units = data.units.filter((u) => u.phase === 'P3.5-R3');
   assert.equal(await desktop.locator('.svg-merge').count(), r3Units.reduce((n, u) => n + u.merges.length, 0));
   assert.equal(await desktop.locator('.svg-unit').count(), r3Units.length);
+  await desktop.locator('[data-phase="P4"]').click();
+  const p4Units = data.units.filter((u) => u.phase === 'P4');
+  assert.equal(await desktop.locator('.svg-merge').count(), p4Units.reduce((n, u) => n + u.merges.length, 0));
+  assert.equal(await desktop.locator('.svg-unit').count(), p4Units.length);
+  await desktop.locator('#board-scroll').scrollIntoViewIfNeeded();
+  await screenshot(desktop, 'desktop-phase-four');
+  await desktop.locator('#phase4-dispatch summary').click();
+  assert.equal(await desktop.locator('#phase4-dispatch [data-phase4]').count(), p4Units.length - 1);
+  for (const unit of p4Units.filter((u) => u.p4Dispatch)) {
+    await desktop.locator('[data-phase4="' + unit.id + '"]').click();
+    assert.equal(await desktop.locator('#drawer-title').textContent(), unit.id);
+    assert.ok((await desktop.locator('.detail-crew').textContent()).includes(unit.p4Dispatch.executor));
+    assert.equal(await desktop.locator('#drawer .station-timeline li').count(), unit.milestones.length);
+    await desktop.keyboard.press('Escape');
+  }
+  await desktop.locator('#phase4-dispatch').scrollIntoViewIfNeeded();
+  await screenshot(desktop, 'desktop-phase-four-panel');
+  await desktop.locator('#phase4-dispatch summary').click();
   await desktop.locator('[data-phase="all"]').click();
 
 

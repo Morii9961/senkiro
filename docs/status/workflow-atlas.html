@@ -355,6 +355,10 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
 }
 #show-package { color: var(--active); }
 .tag.ready { color: var(--amber); }
+.tag.running, .dispatch-row.running small, .dispatch-row.running b { color: var(--active); }
+#phase4-dispatch { margin-bottom: 16px; }
+.phase4-wave h3 { font-size: 14px; margin: 0 0 9px; }
+.phase4-wave + .phase4-wave, #phase4-later { margin-top: 14px; }
 .sha-chip {
   display: inline-flex; align-items: center; margin: 2px 6px 2px 0; gap: 4px;
   padding: 2px 2px 2px 7px; border-radius: 5px; border: 1px solid var(--line); background: var(--well);
@@ -432,13 +436,29 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
         <p class="subtitle"><span lang="ja">列車運行図表</span> <span class="sep">/</span> 当前调度与历次合入记录</p>
         <button id="theme" type="button" class="theme" aria-pressed="false"><span class="theme-icon" aria-hidden="true">◐</span><span>和纸浅色</span></button>
       </div>
-      <nav class="dispatch-links" aria-label="第二轮调度文件">
+      <nav class="dispatch-links" aria-label="调度文件">
+        <a href="../dispatch/phase-4/BOARD.md">Phase 4 看板</a>
+        <a href="../dispatch/phase-4/README.md">Phase 4 总览</a>
         <a href="dashboard.html#round2-sessions">项目看板</a>
         <a href="../dispatch/phase-3.5/round-2/README.md">第二轮归档</a>
         <a href="../dispatch/phase-3.5/round-2/remaining-work.md">余项派单</a>
         <a href="../dispatch/phase-3.5/round-2/remaining-prompts.md">复制启动词 ↗</a>
       </nav>
     </header>
+    <section class="panel dispatch" id="phase4-dispatch" aria-labelledby="phase4-title">
+      <div class="panel-head">
+        <div><h2 id="phase4-title">Phase 4 · 当前调度 <span class="en">/ integration/phase-4</span></h2>
+          <p id="phase4-summary"></p></div>
+        <div class="release-state">推进中</div>
+      </div>
+      <div class="dispatch-body">
+        <div id="phase4-items"></div>
+        <details>
+          <summary>Wave 2 与 Wave 3 · 等待前置</summary>
+          <div id="phase4-later"></div>
+        </details>
+      </div>
+    </section>
     <section class="panel dispatch" id="current-dispatch" aria-labelledby="current-title">
       <div class="panel-head">
         <div><h2 id="current-title">Phase 3.5 · 第二轮 <span class="en">/ integration/phase-3.5</span></h2>
@@ -517,7 +537,8 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
           <button type="button" data-phase="P3.5" aria-pressed="false">P3.5-R1</button>
           <button type="button" data-phase="P3.5-R2" aria-pressed="false">P3.5-R2</button>
           <button type="button" data-phase="P3.5-R3" aria-pressed="false">P3.5-R3 3D</button>
-          <button type="button" data-phase="future" aria-pressed="false">P4–6</button>
+          <button type="button" data-phase="P4" aria-pressed="false">P4</button>
+          <button type="button" data-phase="future" aria-pressed="false">P5–6</button>
         </div>
         <div class="filters">
           <label><span class="visually-hidden">执乘模型</span><select id="crew"><option value="">全部模型</option><option>Claude</option><option>Codex</option><option>Gemini</option><option value="relay">仅看接力</option></select></label>
@@ -533,7 +554,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       <article class="panel board">
         <header class="panel-head">
           <div>
-            <h2>运行图 · Lab 至 P3.5-R3（3D v1/v2） <span class="en">/ SERVICE DIAGRAM</span></h2>
+            <h2>运行图 · Lab 至 Phase 4 <span class="en">/ SERVICE DIAGRAM</span></h2>
             <p id="result" aria-live="polite"></p>
           </div>
           <ul class="crew-legend" aria-label="模型识别色">
@@ -601,8 +622,8 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
   </dialog>
   <script id="atlas-data" type="application/json">{
   "snapshot": {
-    "hash": "780ef314a011c2ba85ad8c7e9cdae42295638268",
-    "date": "2026-12-22T12:21:21+08:00",
+    "hash": "4dba03887959e175426caeb894abefc2e0fddd39",
+    "date": "2026-12-22T13:32:54+08:00",
     "at": "2026-12-17T21:29:56+08:00",
     "summary": "Phase 3.5 第二轮 15 单已合入集成线，E1、E3、E4、E7、E10 已修复。余 7 个 E 项，另列 WebKit 图库风险与发布前验收。main 仍为 a489c20。",
     "path": "docs/status/project-status.json"
@@ -649,8 +670,18 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "label": "PHASE 3.5-R3",
       "title": "第三轮 · 3D v1/v2/v3 重建线",
       "gate": null
+    },
+    {
+      "id": "P4",
+      "label": "PHASE 4",
+      "title": "全国化 · 通票回本 · 多端同步 · 全车系精模",
+      "gate": null
     }
   ],
+  "phaseFour": {
+    "updatedAt": "2026-12-22T13:45:00+08:00",
+    "branch": "integration/phase-4"
+  },
   "environment": "Blender 5.3.1 已装好并核对（E:\\Program Files\\Blender Foundation\\Blender 5.3）",
   "units": [
     {
@@ -18928,14 +18959,70 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
             "insertions": 162,
             "deletions": 19
           }
+        },
+        {
+          "hash": "17ab2b98376449f26d8beeab82b1c010935bf0c6",
+          "parents": [
+            "780ef314a011c2ba85ad8c7e9cdae42295638268"
+          ],
+          "date": "2026-12-22T12:22:42+08:00",
+          "author": "Morii9961",
+          "subject": "docs(status): refresh workflow-atlas for Wave 1 4/4 merged & V3-W2-S1 launch",
+          "shortstat": {
+            "files": 2,
+            "insertions": 2226,
+            "deletions": 678
+          }
+        },
+        {
+          "hash": "ce561c3557cf0fbf8bce4e1cf99ba2b1b7861d51",
+          "parents": [
+            "17ab2b98376449f26d8beeab82b1c010935bf0c6"
+          ],
+          "date": "2026-12-22T13:00:15+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): expand Phase 4 national cities/fleet roadmap and add P4-Coord handoff manual",
+          "shortstat": {
+            "files": 2,
+            "insertions": 136,
+            "deletions": 26
+          }
+        },
+        {
+          "hash": "0dfbb5d925e526b12721290a3ac43fc82cf1f574",
+          "parents": [
+            "ce561c3557cf0fbf8bce4e1cf99ba2b1b7861d51"
+          ],
+          "date": "2026-12-22T13:05:47+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): update P4 model/effort matrix (Opus 5.6 XHigh/High + Sonnet 5.6 High)",
+          "shortstat": {
+            "files": 2,
+            "insertions": 18,
+            "deletions": 18
+          }
+        },
+        {
+          "hash": "38ba9101d15eddf8f977cabd708d8c8fb35aebb0",
+          "parents": [
+            "a228690cb12c714191c4464275bd050042242a6d"
+          ],
+          "date": "2026-12-22T13:11:17+08:00",
+          "author": "Morii9961",
+          "subject": "docs(3d-v3,phase-4): accept V3-W1-S4 R2 Gold Benchmark and unlock P4 full fleet gate",
+          "shortstat": {
+            "files": 6,
+            "insertions": 18,
+            "deletions": 15
+          }
         }
       ],
       "signals": [],
       "milestones": [],
       "shortstat": {
-        "files": 346,
-        "insertions": 31583,
-        "deletions": 5568
+        "files": 358,
+        "insertions": 33981,
+        "deletions": 6305
       },
       "touched": [],
       "packages": [],
@@ -26574,6 +26661,21 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
           "packages": [
             "rail-3d-assets"
           ]
+        },
+        {
+          "hash": "a228690cb12c714191c4464275bd050042242a6d",
+          "parents": [
+            "0dfbb5d925e526b12721290a3ac43fc82cf1f574",
+            "e14f1c58b9f1f24bf71be36caf503a6be1a95126"
+          ],
+          "date": "2026-12-22T13:08:47+08:00",
+          "author": "Morii9961",
+          "subject": "Merge branch 'feat/p35-3dv3-fleet-station' into integration/phase-3.5-3d (P3.5-3D-V3-W1-S4 R2 Gold Benchmark)",
+          "kind": "unit",
+          "label": "R2 取消体积上限：2048² 双质感拉丝/喷砂不锈钢 PBR、屋顶天线/表示灯/扶手/标贴/熏黑玻璃（晋升 P4 全车系黄金标杆）",
+          "packages": [
+            "rail-3d-assets"
+          ]
         }
       ],
       "commits": [
@@ -26660,6 +26762,34 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
             "insertions": 31,
             "deletions": 19
           }
+        },
+        {
+          "hash": "dbe4d437848cbf662e7b38fd2412adc51b40418b",
+          "parents": [
+            "a710090cedf7981cb8dfd25f604a0f4ba68fcb59"
+          ],
+          "date": "2026-12-22T13:03:02+08:00",
+          "author": "Morii9961",
+          "subject": "feat(rail-3d-assets): add dual stainless finishes and industrial E235 fittings (R2)",
+          "shortstat": {
+            "files": 12,
+            "insertions": 512,
+            "deletions": 67
+          }
+        },
+        {
+          "hash": "e14f1c58b9f1f24bf71be36caf503a6be1a95126",
+          "parents": [
+            "dbe4d437848cbf662e7b38fd2412adc51b40418b"
+          ],
+          "date": "2026-12-22T13:03:18+08:00",
+          "author": "Morii9961",
+          "subject": "docs(dispatch): record R2 material and clearance checks with 19 Cycles views",
+          "shortstat": {
+            "files": 1,
+            "insertions": 30,
+            "deletions": 15
+          }
         }
       ],
       "signals": [],
@@ -26693,9 +26823,9 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
         }
       ],
       "shortstat": {
-        "files": 38,
-        "insertions": 2118,
-        "deletions": 189
+        "files": 51,
+        "insertions": 2660,
+        "deletions": 271
       },
       "touched": [
         "rail-3d-assets"
@@ -26714,15 +26844,15 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
         },
         {
           "path": "docs/dispatch/reports/p35-3dv3-fleet-station.md",
-          "text": "Khronos `gltf-validator@2.0.0-dev.3.10` 退出 0，6/6 各 0 错、0 警。信息项含 UNSUPPORTED_EXTENSION、UNUSED_OBJECT、NODE_EMPTY、IMAGE_NPOT_DIMENSIONS。校验器不解码 Draco，实际几何另由 Blender 验证。导出固定 L8/Q16，Vitest 校对场景参数、每个 primitive 的扩展与 DRACO 数据头。压缩等级取自导出器，未声称能由位流反推。"
+          "text": "Khronos `gltf-validator@2.0.0-dev.3.10` 退出 0，6/6 各 0 错、0 警。信息项含 UNSUPPORTED_EXTENSION、UNUSED_MESH_TANGENT、UNUSED_OBJECT、NODE_EMPTY、IMAGE_NPOT_DIMENSIONS。校验器不解码 Draco，实际几何另由 Blender 验证。导出固定 L8/Q16，Vitest 校对场景参数、每个 primitive 的扩展与 DRACO 数据头。压缩等级取自导出器，未声称能由位流反推。"
         },
         {
           "path": "docs/dispatch/reports/p35-3dv3-fleet-station.md",
-          "text": "R1 最终 `pnpm check` 退出 0，Biome 与 20/20 类型检查任务通过。包测试 `pnpm --filter @senkiro/rail-3d-assets test` 退出 0，10 文件 110 项通过。新增或扩展断言覆盖 32 MiB 上限、风挡尺寸、三支雨刷、尾灯默认状态、单侧方向幕的位置和宽度，以及 AU737 外包尺寸。"
+          "text": "R2 最终 `pnpm check` 退出 0，Biome 与 20/20 类型检查任务通过。包测试 `pnpm --filter @senkiro/rail-3d-assets test` 退出 0，10 文件 110 项通过。断言覆盖 `maxBytes: null`、四张钢材数据贴图的分辨率、表面切线、玻璃 IOR 和清漆、随门贴花、风挡尺寸、三支雨刷、尾灯默认状态、单侧方向幕的位置和宽度，以及 AU737 外包尺寸。"
         },
         {
           "path": "docs/dispatch/reports/p35-3dv3-fleet-station.md",
-          "text": "`pnpm build` 退出 0，20/20 任务通过。检查与构建各有 17 项命中缓存。Vite 提示有分块压缩后超过 1800 kB，未改 Web 分包配置。仓外日志为 `r1-validator.log`、`r1-check.log`、`r1-test.log` 和 `r1-build.log`。"
+          "text": "`pnpm build` 退出 0，20/20 任务通过。检查与构建各有 17 项命中缓存。Vite 提示有分块压缩后超过 1800 kB，并报告了插件耗时，未改 Web 分包配置。仓外日志为 `r2-validator.log`、`r2-check.log`、`r2-test.log` 和 `r2-build.log`。"
         }
       ],
       "links": [
@@ -26883,6 +27013,1229 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
         "role": "V3-W3",
         "executor": "Claude Opus 5.5 + Gemini 4 Neon",
         "status": "planned"
+      }
+    },
+    {
+      "id": "P4-Coord",
+      "phase": "P4",
+      "lane": "coord",
+      "wave": "主控",
+      "state": "coord-running",
+      "title": "Phase 4 自托管调度与验收",
+      "branch": "integration/phase-4",
+      "base": "38ba9101d15eddf8f977cabd708d8c8fb35aebb0",
+      "declaredBase": null,
+      "worktree": "E:/SENKIRO/worktrees/integration-phase-4",
+      "crew": [
+        "Claude"
+      ],
+      "nextCrew": null,
+      "relay": null,
+      "starts": "c21d4c878b6b34c938567058045a8af6f62d7b9e",
+      "merges": [],
+      "commits": [
+        {
+          "hash": "c21d4c878b6b34c938567058045a8af6f62d7b9e",
+          "parents": [
+            "38ba9101d15eddf8f977cabd708d8c8fb35aebb0"
+          ],
+          "date": "2026-12-22T13:29:43+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): open the Phase 4 board and release eight first-wave dispatches",
+          "shortstat": {
+            "files": 12,
+            "insertions": 889,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "4dba03887959e175426caeb894abefc2e0fddd39",
+          "parents": [
+            "c21d4c878b6b34c938567058045a8af6f62d7b9e"
+          ],
+          "date": "2026-12-22T13:32:54+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): record the launch commit of the eight running units",
+          "shortstat": {
+            "files": 2,
+            "insertions": 18,
+            "deletions": 10
+          }
+        }
+      ],
+      "signals": [],
+      "milestones": [],
+      "shortstat": {
+        "files": 14,
+        "insertions": 907,
+        "deletions": 10
+      },
+      "touched": [],
+      "packages": [],
+      "owned": [
+        "docs/**"
+      ],
+      "phase0Details": [],
+      "readOnly": [],
+      "decisions": [],
+      "evidence": [],
+      "links": [
+        {
+          "path": "docs/dispatch/phase-4/BOARD.md",
+          "label": "Phase 4 看板"
+        },
+        {
+          "path": "docs/dispatch/phase-4/COORD-HANDOFF.md",
+          "label": "主控交接总纲"
+        },
+        {
+          "path": "docs/dispatch/phase-4/README.md",
+          "label": "阶段调度归档"
+        }
+      ]
+    },
+    {
+      "id": "P4-W0-S1",
+      "phase": "P4",
+      "lane": "parallel-1",
+      "wave": "P4-W0",
+      "state": "running",
+      "title": "冻结同步、通票与长距离运价、仓外资源包三组契约",
+      "branch": "feat/p4-w0-contracts",
+      "base": "c21d4c878b6b34c938567058045a8af6f62d7b9e",
+      "declaredBase": null,
+      "worktree": "E:/Workteree/SENKIRO/p4-w0-contracts",
+      "crew": [
+        "Claude"
+      ],
+      "nextCrew": null,
+      "relay": null,
+      "starts": "c21d4c878b6b34c938567058045a8af6f62d7b9e",
+      "merges": [],
+      "commits": [],
+      "signals": [],
+      "milestones": [
+        {
+          "id": "M1",
+          "label": "同步契约与合并不变量",
+          "path": "docs/dispatch/phase-4/w0-s1-contracts.md",
+          "hashes": [],
+          "recorded": false
+        },
+        {
+          "id": "M2",
+          "label": "通票与长距离运价契约",
+          "path": "docs/dispatch/phase-4/w0-s1-contracts.md",
+          "hashes": [],
+          "recorded": false
+        },
+        {
+          "id": "M3",
+          "label": "资源包校验器、超时复核与文档增补",
+          "path": "docs/dispatch/phase-4/w0-s1-contracts.md",
+          "hashes": [],
+          "recorded": false
+        }
+      ],
+      "shortstat": {
+        "files": 0,
+        "insertions": 0,
+        "deletions": 0
+      },
+      "touched": [],
+      "packages": [],
+      "owned": [
+        "`packages/contracts/**`"
+      ],
+      "phase0Details": [],
+      "readOnly": [],
+      "decisions": [],
+      "evidence": [],
+      "links": [
+        {
+          "path": "docs/dispatch/phase-4/w0-s1-contracts.md",
+          "label": "派单书"
+        },
+        {
+          "path": "docs/dispatch/phase-4/BOARD.md",
+          "label": "Phase 4 看板"
+        },
+        {
+          "path": "docs/dispatch/phase-4/README.md",
+          "label": "阶段调度归档"
+        }
+      ],
+      "p4Dispatch": {
+        "role": "W0-S1",
+        "executor": "Claude Opus 5.6 · XHigh"
+      }
+    },
+    {
+      "id": "P4-W0-R1",
+      "phase": "P4",
+      "lane": "parallel-2",
+      "wave": "P4-W0",
+      "state": "running",
+      "title": "首批六款车型的实车照片、尺寸与席位来源",
+      "branch": "feat/p4-w0-fleet-research",
+      "base": "c21d4c878b6b34c938567058045a8af6f62d7b9e",
+      "declaredBase": null,
+      "worktree": "E:/Workteree/SENKIRO/p4-w0-fleet-research",
+      "crew": [
+        "Claude"
+      ],
+      "nextCrew": null,
+      "relay": null,
+      "starts": "c21d4c878b6b34c938567058045a8af6f62d7b9e",
+      "merges": [],
+      "commits": [],
+      "signals": [],
+      "milestones": [
+        {
+          "id": "M1",
+          "label": "E235-1000 资料",
+          "path": "docs/dispatch/phase-4/w0-r1-fleet-research.md",
+          "hashes": [],
+          "recorded": false
+        },
+        {
+          "id": "M2",
+          "label": "225 系与 N700S",
+          "path": "docs/dispatch/phase-4/w0-r1-fleet-research.md",
+          "hashes": [],
+          "recorded": false
+        },
+        {
+          "id": "M3",
+          "label": "E233、E259 与阪急 9300",
+          "path": "docs/dispatch/phase-4/w0-r1-fleet-research.md",
+          "hashes": [],
+          "recorded": false
+        }
+      ],
+      "shortstat": {
+        "files": 0,
+        "insertions": 0,
+        "deletions": 0
+      },
+      "touched": [],
+      "packages": [],
+      "owned": [
+        "`docs/dispatch/phase-4/research/fleet-batch-1.md`"
+      ],
+      "phase0Details": [],
+      "readOnly": [],
+      "decisions": [],
+      "evidence": [],
+      "links": [
+        {
+          "path": "docs/dispatch/phase-4/w0-r1-fleet-research.md",
+          "label": "派单书"
+        },
+        {
+          "path": "docs/dispatch/phase-4/BOARD.md",
+          "label": "Phase 4 看板"
+        },
+        {
+          "path": "docs/dispatch/phase-4/README.md",
+          "label": "阶段调度归档"
+        }
+      ],
+      "p4Dispatch": {
+        "role": "W0-R1",
+        "executor": "Claude Sonnet 5.6 · High"
+      }
+    },
+    {
+      "id": "P4-W0-R2",
+      "phase": "P4",
+      "lane": "parallel-3",
+      "wave": "P4-W0",
+      "state": "running",
+      "title": "都区市内、途中下车、分割票条文与 8 款通票官方条款",
+      "branch": "feat/p4-w0-fare-research",
+      "base": "c21d4c878b6b34c938567058045a8af6f62d7b9e",
+      "declaredBase": null,
+      "worktree": "E:/Workteree/SENKIRO/p4-w0-fare-research",
+      "crew": [
+        "Claude"
+      ],
+      "nextCrew": null,
+      "relay": null,
+      "starts": "c21d4c878b6b34c938567058045a8af6f62d7b9e",
+      "merges": [],
+      "commits": [],
+      "signals": [],
+      "milestones": [
+        {
+          "id": "M1",
+          "label": "都区市内、途中下车与分割票",
+          "path": "docs/dispatch/phase-4/w0-r2-fare-research.md",
+          "hashes": [],
+          "recorded": false
+        },
+        {
+          "id": "M2",
+          "label": "八款通票",
+          "path": "docs/dispatch/phase-4/w0-r2-fare-research.md",
+          "hashes": [],
+          "recorded": false
+        },
+        {
+          "id": "M3",
+          "label": "正反例与运价改定影响",
+          "path": "docs/dispatch/phase-4/w0-r2-fare-research.md",
+          "hashes": [],
+          "recorded": false
+        }
+      ],
+      "shortstat": {
+        "files": 0,
+        "insertions": 0,
+        "deletions": 0
+      },
+      "touched": [],
+      "packages": [],
+      "owned": [
+        "`docs/dispatch/phase-4/research/fare-and-passes.md`"
+      ],
+      "phase0Details": [],
+      "readOnly": [],
+      "decisions": [],
+      "evidence": [],
+      "links": [
+        {
+          "path": "docs/dispatch/phase-4/w0-r2-fare-research.md",
+          "label": "派单书"
+        },
+        {
+          "path": "docs/dispatch/phase-4/BOARD.md",
+          "label": "Phase 4 看板"
+        },
+        {
+          "path": "docs/dispatch/phase-4/README.md",
+          "label": "阶段调度归档"
+        }
+      ],
+      "p4Dispatch": {
+        "role": "W0-R2",
+        "executor": "Claude Sonnet 5.6 · High"
+      }
+    },
+    {
+      "id": "P4-W0-R3",
+      "phase": "P4",
+      "lane": "parallel-4",
+      "wave": "P4-W0",
+      "state": "running",
+      "title": "重点城市 PLATEAU、GTFS/ODPT 许可与站内图来源",
+      "branch": "feat/p4-w0-city-research",
+      "base": "c21d4c878b6b34c938567058045a8af6f62d7b9e",
+      "declaredBase": null,
+      "worktree": "E:/Workteree/SENKIRO/p4-w0-city-research",
+      "crew": [
+        "Claude"
+      ],
+      "nextCrew": null,
+      "relay": null,
+      "starts": "c21d4c878b6b34c938567058045a8af6f62d7b9e",
+      "merges": [],
+      "commits": [],
+      "signals": [],
+      "milestones": [
+        {
+          "id": "M1",
+          "label": "五城 3D 数据字段",
+          "path": "docs/dispatch/phase-4/w0-r3-city-research.md",
+          "hashes": [],
+          "recorded": false
+        },
+        {
+          "id": "M2",
+          "label": "时刻表数据许可表",
+          "path": "docs/dispatch/phase-4/w0-r3-city-research.md",
+          "hashes": [],
+          "recorded": false
+        },
+        {
+          "id": "M3",
+          "label": "六处枢纽的站内图来源",
+          "path": "docs/dispatch/phase-4/w0-r3-city-research.md",
+          "hashes": [],
+          "recorded": false
+        }
+      ],
+      "shortstat": {
+        "files": 0,
+        "insertions": 0,
+        "deletions": 0
+      },
+      "touched": [],
+      "packages": [],
+      "owned": [
+        "`docs/dispatch/phase-4/research/cities.md`"
+      ],
+      "phase0Details": [],
+      "readOnly": [],
+      "decisions": [],
+      "evidence": [],
+      "links": [
+        {
+          "path": "docs/dispatch/phase-4/w0-r3-city-research.md",
+          "label": "派单书"
+        },
+        {
+          "path": "docs/dispatch/phase-4/BOARD.md",
+          "label": "Phase 4 看板"
+        },
+        {
+          "path": "docs/dispatch/phase-4/README.md",
+          "label": "阶段调度归档"
+        }
+      ],
+      "p4Dispatch": {
+        "role": "W0-R3",
+        "executor": "Claude Sonnet 5.6 · High"
+      }
+    },
+    {
+      "id": "P4-S1",
+      "phase": "P4",
+      "lane": "parallel-1",
+      "wave": "P4-W1",
+      "state": "running",
+      "title": "全国车站、市区町村与线路属性，PMTiles 管线，时刻表适配器",
+      "branch": "feat/p4-japan-pmtiles",
+      "base": "c21d4c878b6b34c938567058045a8af6f62d7b9e",
+      "declaredBase": null,
+      "worktree": "E:/Workteree/SENKIRO/p4-japan-pmtiles",
+      "crew": [
+        "Claude"
+      ],
+      "nextCrew": null,
+      "relay": null,
+      "starts": "c21d4c878b6b34c938567058045a8af6f62d7b9e",
+      "merges": [],
+      "commits": [],
+      "signals": [],
+      "milestones": [
+        {
+          "id": "M1",
+          "label": "全国车站目录与既有 ID 对照",
+          "path": "docs/dispatch/phase-4/s1-japan-tiles.md",
+          "hashes": [],
+          "recorded": false
+        },
+        {
+          "id": "M2",
+          "label": "市区町村、线路属性与仓外 PMTiles",
+          "path": "docs/dispatch/phase-4/s1-japan-tiles.md",
+          "hashes": [],
+          "recorded": false
+        },
+        {
+          "id": "M3",
+          "label": "PostGIS 导入与时刻表适配器",
+          "path": "docs/dispatch/phase-4/s1-japan-tiles.md",
+          "hashes": [],
+          "recorded": false
+        }
+      ],
+      "shortstat": {
+        "files": 0,
+        "insertions": 0,
+        "deletions": 0
+      },
+      "touched": [],
+      "packages": [],
+      "owned": [
+        "`packages/data-japan/**`",
+        "`packages/data-pipeline/src/ksj-national-*.ts`",
+        "`scripts/tiles/**`"
+      ],
+      "phase0Details": [],
+      "readOnly": [],
+      "decisions": [],
+      "evidence": [],
+      "links": [
+        {
+          "path": "docs/dispatch/phase-4/s1-japan-tiles.md",
+          "label": "派单书"
+        },
+        {
+          "path": "docs/dispatch/phase-4/BOARD.md",
+          "label": "Phase 4 看板"
+        },
+        {
+          "path": "docs/dispatch/phase-4/README.md",
+          "label": "阶段调度归档"
+        }
+      ],
+      "p4Dispatch": {
+        "role": "S1",
+        "executor": "Claude Opus 5.6 · High"
+      }
+    },
+    {
+      "id": "P4-S2",
+      "phase": "P4",
+      "lane": "parallel-2",
+      "wave": "P4-W1",
+      "state": "waiting",
+      "title": "Hono + Drizzle + Better Auth 后端与 HLC 幂等同步",
+      "branch": "feat/p4-hono-sync",
+      "base": null,
+      "declaredBase": null,
+      "worktree": "E:/Workteree/SENKIRO/p4-hono-sync",
+      "crew": [],
+      "nextCrew": "Claude",
+      "relay": null,
+      "starts": null,
+      "merges": [],
+      "commits": [],
+      "signals": [],
+      "milestones": [],
+      "shortstat": {
+        "files": 0,
+        "insertions": 0,
+        "deletions": 0
+      },
+      "touched": [],
+      "packages": [],
+      "owned": [
+        "`apps/api/**`",
+        "`packages/sync-client/**`",
+        "`docker-compose.yml`"
+      ],
+      "phase0Details": [],
+      "readOnly": [],
+      "decisions": [
+        {
+          "text": "前置：P4-W0-S1",
+          "path": "docs/dispatch/phase-4/board.json"
+        }
+      ],
+      "evidence": [],
+      "links": [
+        {
+          "path": "docs/dispatch/phase-4/BOARD.md",
+          "label": "Phase 4 看板"
+        },
+        {
+          "path": "docs/dispatch/phase-4/README.md",
+          "label": "阶段调度归档"
+        }
+      ],
+      "p4Dispatch": {
+        "role": "S2",
+        "executor": "Claude Opus 5.6 · XHigh"
+      }
+    },
+    {
+      "id": "P4-S3",
+      "phase": "P4",
+      "lane": "parallel-3",
+      "wave": "P4-W1",
+      "state": "waiting",
+      "title": "都区市内、途中下车、分割票核验与 8 款通票回本引擎",
+      "branch": "feat/p4-pass-longfare",
+      "base": null,
+      "declaredBase": null,
+      "worktree": "E:/Workteree/SENKIRO/p4-pass-longfare",
+      "crew": [],
+      "nextCrew": "Claude",
+      "relay": null,
+      "starts": null,
+      "merges": [],
+      "commits": [],
+      "signals": [],
+      "milestones": [],
+      "shortstat": {
+        "files": 0,
+        "insertions": 0,
+        "deletions": 0
+      },
+      "touched": [],
+      "packages": [],
+      "owned": [
+        "`packages/fare-engine/**`"
+      ],
+      "phase0Details": [],
+      "readOnly": [],
+      "decisions": [
+        {
+          "text": "前置：P4-W0-S1、P4-W0-R2",
+          "path": "docs/dispatch/phase-4/board.json"
+        }
+      ],
+      "evidence": [],
+      "links": [
+        {
+          "path": "docs/dispatch/phase-4/BOARD.md",
+          "label": "Phase 4 看板"
+        },
+        {
+          "path": "docs/dispatch/phase-4/README.md",
+          "label": "阶段调度归档"
+        }
+      ],
+      "p4Dispatch": {
+        "role": "S3",
+        "executor": "Claude Opus 5.6 · XHigh"
+      }
+    },
+    {
+      "id": "P4-S5-A",
+      "phase": "P4",
+      "lane": "parallel-4",
+      "wave": "P4-W1",
+      "state": "running",
+      "title": "抽取 R2 工艺模板，交付 E235-1000",
+      "branch": "feat/p4-fleet-e235-1000",
+      "base": "c21d4c878b6b34c938567058045a8af6f62d7b9e",
+      "declaredBase": null,
+      "worktree": "E:/Workteree/SENKIRO/p4-fleet-e235-1000",
+      "crew": [
+        "Claude"
+      ],
+      "nextCrew": null,
+      "relay": null,
+      "starts": "c21d4c878b6b34c938567058045a8af6f62d7b9e",
+      "merges": [],
+      "commits": [],
+      "signals": [],
+      "milestones": [
+        {
+          "id": "M1",
+          "label": "参数化模板，并用它重出 E235-000 与 R2 对比",
+          "path": "docs/dispatch/phase-4/s5-a-e235-1000.md",
+          "hashes": [],
+          "recorded": false
+        },
+        {
+          "id": "M2",
+          "label": "E235-1000 先头车与中间车",
+          "path": "docs/dispatch/phase-4/s5-a-e235-1000.md",
+          "hashes": [],
+          "recorded": false
+        },
+        {
+          "id": "M3",
+          "label": "双层绿色车厢、清单、测试与全套审片",
+          "path": "docs/dispatch/phase-4/s5-a-e235-1000.md",
+          "hashes": [],
+          "recorded": false
+        }
+      ],
+      "shortstat": {
+        "files": 0,
+        "insertions": 0,
+        "deletions": 0
+      },
+      "touched": [],
+      "packages": [],
+      "owned": [
+        "`packages/rail-3d-assets/blender-src/p4-fleet/**`",
+        "`packages/rail-3d-assets/src/manifests/p4-fleet.ts`"
+      ],
+      "phase0Details": [],
+      "readOnly": [],
+      "decisions": [],
+      "evidence": [],
+      "links": [
+        {
+          "path": "docs/dispatch/phase-4/s5-a-e235-1000.md",
+          "label": "派单书"
+        },
+        {
+          "path": "docs/dispatch/phase-4/BOARD.md",
+          "label": "Phase 4 看板"
+        },
+        {
+          "path": "docs/dispatch/phase-4/README.md",
+          "label": "阶段调度归档"
+        }
+      ],
+      "p4Dispatch": {
+        "role": "S5-A",
+        "executor": "Claude Opus 5.6 · High"
+      }
+    },
+    {
+      "id": "P4-S5-B",
+      "phase": "P4",
+      "lane": "parallel-5",
+      "wave": "P4-W1",
+      "state": "running",
+      "title": "2D 席位布局数据与 SVG",
+      "branch": "feat/p4-seat-layout",
+      "base": "c21d4c878b6b34c938567058045a8af6f62d7b9e",
+      "declaredBase": null,
+      "worktree": "E:/Workteree/SENKIRO/p4-seat-layout",
+      "crew": [
+        "Claude"
+      ],
+      "nextCrew": null,
+      "relay": null,
+      "starts": "c21d4c878b6b34c938567058045a8af6f62d7b9e",
+      "merges": [],
+      "commits": [],
+      "signals": [],
+      "milestones": [
+        {
+          "id": "M1",
+          "label": "数据格式、校验规则与 E235-0、N700S",
+          "path": "docs/dispatch/phase-4/s5-b-seat-layout.md",
+          "hashes": [],
+          "recorded": false
+        },
+        {
+          "id": "M2",
+          "label": "SVG 组件、键盘与无障碍",
+          "path": "docs/dispatch/phase-4/s5-b-seat-layout.md",
+          "hashes": [],
+          "recorded": false
+        },
+        {
+          "id": "M3",
+          "label": "其余五款车型与截图核看",
+          "path": "docs/dispatch/phase-4/s5-b-seat-layout.md",
+          "hashes": [],
+          "recorded": false
+        }
+      ],
+      "shortstat": {
+        "files": 0,
+        "insertions": 0,
+        "deletions": 0
+      },
+      "touched": [],
+      "packages": [],
+      "owned": [
+        "`packages/rolling-stock/src/seat-layout/**`"
+      ],
+      "phase0Details": [],
+      "readOnly": [],
+      "decisions": [],
+      "evidence": [],
+      "links": [
+        {
+          "path": "docs/dispatch/phase-4/s5-b-seat-layout.md",
+          "label": "派单书"
+        },
+        {
+          "path": "docs/dispatch/phase-4/BOARD.md",
+          "label": "Phase 4 看板"
+        },
+        {
+          "path": "docs/dispatch/phase-4/README.md",
+          "label": "阶段调度归档"
+        }
+      ],
+      "p4Dispatch": {
+        "role": "S5-B",
+        "executor": "Claude Opus 5.6 · High"
+      }
+    },
+    {
+      "id": "P4-S6-A",
+      "phase": "P4",
+      "lane": "parallel-6",
+      "wave": "P4-W1",
+      "state": "running",
+      "title": "横滨六社复合体站内 3D 数据包",
+      "branch": "feat/p4-hub-yokohama",
+      "base": "c21d4c878b6b34c938567058045a8af6f62d7b9e",
+      "declaredBase": null,
+      "worktree": "E:/Workteree/SENKIRO/p4-hub-yokohama",
+      "crew": [
+        "Claude"
+      ],
+      "nextCrew": null,
+      "relay": null,
+      "starts": "c21d4c878b6b34c938567058045a8af6f62d7b9e",
+      "merges": [],
+      "commits": [],
+      "signals": [],
+      "milestones": [
+        {
+          "id": "M1",
+          "label": "来源、楼层与六社站台",
+          "path": "docs/dispatch/phase-4/s6-a-yokohama.md",
+          "hashes": [],
+          "recorded": false
+        },
+        {
+          "id": "M2",
+          "label": "改札、垂直移动、通道与全部换乘",
+          "path": "docs/dispatch/phase-4/s6-a-yokohama.md",
+          "hashes": [],
+          "recorded": false
+        },
+        {
+          "id": "M3",
+          "label": "全对寻路、无台阶路线与三维核看",
+          "path": "docs/dispatch/phase-4/s6-a-yokohama.md",
+          "hashes": [],
+          "recorded": false
+        }
+      ],
+      "shortstat": {
+        "files": 0,
+        "insertions": 0,
+        "deletions": 0
+      },
+      "touched": [],
+      "packages": [],
+      "owned": [
+        "`packages/data-stations/src/yokohama/**`"
+      ],
+      "phase0Details": [],
+      "readOnly": [],
+      "decisions": [],
+      "evidence": [],
+      "links": [
+        {
+          "path": "docs/dispatch/phase-4/s6-a-yokohama.md",
+          "label": "派单书"
+        },
+        {
+          "path": "docs/dispatch/phase-4/BOARD.md",
+          "label": "Phase 4 看板"
+        },
+        {
+          "path": "docs/dispatch/phase-4/README.md",
+          "label": "阶段调度归档"
+        }
+      ],
+      "p4Dispatch": {
+        "role": "S6-A",
+        "executor": "Claude Opus 5.6 · XHigh"
+      }
+    },
+    {
+      "id": "P4-S6-C",
+      "phase": "P4",
+      "lane": "parallel-7",
+      "wave": "P4-W1",
+      "state": "waiting",
+      "title": "京都、横滨、神户、名古屋、函馆等城市的 CityPackConfig",
+      "branch": "feat/p4-city-packs",
+      "base": null,
+      "declaredBase": null,
+      "worktree": "E:/Workteree/SENKIRO/p4-city-packs",
+      "crew": [],
+      "nextCrew": "Claude",
+      "relay": null,
+      "starts": null,
+      "merges": [],
+      "commits": [],
+      "signals": [],
+      "milestones": [],
+      "shortstat": {
+        "files": 0,
+        "insertions": 0,
+        "deletions": 0
+      },
+      "touched": [],
+      "packages": [],
+      "owned": [
+        "`packages/city-3d-core/src/city-packs/**`",
+        "`packages/city-3d-core/src/builtin-city-packs.ts`"
+      ],
+      "phase0Details": [],
+      "readOnly": [],
+      "decisions": [
+        {
+          "text": "前置：P4-W0-R3",
+          "path": "docs/dispatch/phase-4/board.json"
+        }
+      ],
+      "evidence": [],
+      "links": [
+        {
+          "path": "docs/dispatch/phase-4/BOARD.md",
+          "label": "Phase 4 看板"
+        },
+        {
+          "path": "docs/dispatch/phase-4/README.md",
+          "label": "阶段调度归档"
+        }
+      ],
+      "p4Dispatch": {
+        "role": "S6-C",
+        "executor": "Claude Opus 5.6 · High"
+      }
+    },
+    {
+      "id": "P4-S4",
+      "phase": "P4",
+      "lane": "parallel-1",
+      "wave": "P4-W2",
+      "state": "waiting",
+      "title": "通票地图、回本工作台、账户同步界面，行李与通票优先路线",
+      "branch": "feat/p4-pass-profile-ui",
+      "base": null,
+      "declaredBase": null,
+      "worktree": "E:/Workteree/SENKIRO/p4-pass-profile-ui",
+      "crew": [],
+      "nextCrew": "Claude",
+      "relay": null,
+      "starts": null,
+      "merges": [],
+      "commits": [],
+      "signals": [],
+      "milestones": [],
+      "shortstat": {
+        "files": 0,
+        "insertions": 0,
+        "deletions": 0
+      },
+      "touched": [],
+      "packages": [],
+      "owned": [
+        "`apps/web/src/features/{passes,profile}/**`"
+      ],
+      "phase0Details": [],
+      "readOnly": [],
+      "decisions": [
+        {
+          "text": "前置：P4-S2、P4-S3、P3.5-3D-V3",
+          "path": "docs/dispatch/phase-4/board.json"
+        }
+      ],
+      "evidence": [],
+      "links": [
+        {
+          "path": "docs/dispatch/phase-4/BOARD.md",
+          "label": "Phase 4 看板"
+        },
+        {
+          "path": "docs/dispatch/phase-4/README.md",
+          "label": "阶段调度归档"
+        }
+      ],
+      "p4Dispatch": {
+        "role": "S4",
+        "executor": "Claude Opus 5.6 · High"
+      }
+    },
+    {
+      "id": "P4-S6-B",
+      "phase": "P4",
+      "lane": "parallel-2",
+      "wave": "P4-W2",
+      "state": "waiting",
+      "title": "重点城市 3D 瓦片编译与实景接入",
+      "branch": "feat/p4-city-tiles",
+      "base": null,
+      "declaredBase": null,
+      "worktree": "E:/Workteree/SENKIRO/p4-city-tiles",
+      "crew": [],
+      "nextCrew": "Claude",
+      "relay": null,
+      "starts": null,
+      "merges": [],
+      "commits": [],
+      "signals": [],
+      "milestones": [],
+      "shortstat": {
+        "files": 0,
+        "insertions": 0,
+        "deletions": 0
+      },
+      "touched": [],
+      "packages": [],
+      "owned": [
+        "派单时确定"
+      ],
+      "phase0Details": [],
+      "readOnly": [],
+      "decisions": [
+        {
+          "text": "前置：P4-S6-C、P3.5-3D-V3",
+          "path": "docs/dispatch/phase-4/board.json"
+        }
+      ],
+      "evidence": [],
+      "links": [
+        {
+          "path": "docs/dispatch/phase-4/BOARD.md",
+          "label": "Phase 4 看板"
+        },
+        {
+          "path": "docs/dispatch/phase-4/README.md",
+          "label": "阶段调度归档"
+        }
+      ],
+      "p4Dispatch": {
+        "role": "S6-B",
+        "executor": "Claude Opus 5.6 · High"
+      }
+    },
+    {
+      "id": "P4-S6-D",
+      "phase": "P4",
+      "lane": "parallel-3",
+      "wave": "P4-W2",
+      "state": "waiting",
+      "title": "名古屋、三宫、札幌、函馆、大手町、难波站内 3D",
+      "branch": "feat/p4-hubs-national",
+      "base": null,
+      "declaredBase": null,
+      "worktree": "E:/Workteree/SENKIRO/p4-hubs-national",
+      "crew": [],
+      "nextCrew": "Claude",
+      "relay": null,
+      "starts": null,
+      "merges": [],
+      "commits": [],
+      "signals": [],
+      "milestones": [],
+      "shortstat": {
+        "files": 0,
+        "insertions": 0,
+        "deletions": 0
+      },
+      "touched": [],
+      "packages": [],
+      "owned": [
+        "派单时确定"
+      ],
+      "phase0Details": [],
+      "readOnly": [],
+      "decisions": [
+        {
+          "text": "前置：P4-S6-A、P4-W0-R3",
+          "path": "docs/dispatch/phase-4/board.json"
+        }
+      ],
+      "evidence": [],
+      "links": [
+        {
+          "path": "docs/dispatch/phase-4/BOARD.md",
+          "label": "Phase 4 看板"
+        },
+        {
+          "path": "docs/dispatch/phase-4/README.md",
+          "label": "阶段调度归档"
+        }
+      ],
+      "p4Dispatch": {
+        "role": "S6-D",
+        "executor": "Claude Opus 5.6 · XHigh"
+      }
+    },
+    {
+      "id": "P4-S5-C",
+      "phase": "P4",
+      "lane": "parallel-4",
+      "wave": "P4-W2",
+      "state": "waiting",
+      "title": "各类车系首款标杆与同族批产",
+      "branch": "feat/p4-fleet-batch-1",
+      "base": null,
+      "declaredBase": null,
+      "worktree": "E:/Workteree/SENKIRO/p4-fleet-batch-1",
+      "crew": [],
+      "nextCrew": "Claude",
+      "relay": null,
+      "starts": null,
+      "merges": [],
+      "commits": [],
+      "signals": [],
+      "milestones": [],
+      "shortstat": {
+        "files": 0,
+        "insertions": 0,
+        "deletions": 0
+      },
+      "touched": [],
+      "packages": [],
+      "owned": [
+        "派单时确定"
+      ],
+      "phase0Details": [],
+      "readOnly": [],
+      "decisions": [
+        {
+          "text": "前置：P4-S5-A、P4-W0-R1",
+          "path": "docs/dispatch/phase-4/board.json"
+        }
+      ],
+      "evidence": [],
+      "links": [
+        {
+          "path": "docs/dispatch/phase-4/BOARD.md",
+          "label": "Phase 4 看板"
+        },
+        {
+          "path": "docs/dispatch/phase-4/README.md",
+          "label": "阶段调度归档"
+        }
+      ],
+      "p4Dispatch": {
+        "role": "S5-C",
+        "executor": "Claude Opus 5.6 · XHigh"
+      }
+    },
+    {
+      "id": "P4-S7",
+      "phase": "P4",
+      "lane": "parallel-5",
+      "wave": "P4-W2",
+      "state": "waiting",
+      "title": "各社风格的站台 LED 与动态设施",
+      "branch": "feat/p4-station-systems",
+      "base": null,
+      "declaredBase": null,
+      "worktree": "E:/Workteree/SENKIRO/p4-station-systems",
+      "crew": [],
+      "nextCrew": "Claude",
+      "relay": null,
+      "starts": null,
+      "merges": [],
+      "commits": [],
+      "signals": [],
+      "milestones": [],
+      "shortstat": {
+        "files": 0,
+        "insertions": 0,
+        "deletions": 0
+      },
+      "touched": [],
+      "packages": [],
+      "owned": [
+        "派单时确定"
+      ],
+      "phase0Details": [],
+      "readOnly": [],
+      "decisions": [
+        {
+          "text": "前置：P3.5-3D-V3",
+          "path": "docs/dispatch/phase-4/board.json"
+        }
+      ],
+      "evidence": [],
+      "links": [
+        {
+          "path": "docs/dispatch/phase-4/BOARD.md",
+          "label": "Phase 4 看板"
+        },
+        {
+          "path": "docs/dispatch/phase-4/README.md",
+          "label": "阶段调度归档"
+        }
+      ],
+      "p4Dispatch": {
+        "role": "S7",
+        "executor": "Claude Opus 5.6 · High"
+      }
+    },
+    {
+      "id": "P4-S5-D",
+      "phase": "P4",
+      "lane": "parallel-1",
+      "wave": "P4-W3",
+      "state": "waiting",
+      "title": "剩余车系批产",
+      "branch": "feat/p4-fleet-batch-2",
+      "base": null,
+      "declaredBase": null,
+      "worktree": "E:/Workteree/SENKIRO/p4-fleet-batch-2",
+      "crew": [],
+      "nextCrew": "Claude",
+      "relay": null,
+      "starts": null,
+      "merges": [],
+      "commits": [],
+      "signals": [],
+      "milestones": [],
+      "shortstat": {
+        "files": 0,
+        "insertions": 0,
+        "deletions": 0
+      },
+      "touched": [],
+      "packages": [],
+      "owned": [
+        "派单时确定"
+      ],
+      "phase0Details": [],
+      "readOnly": [],
+      "decisions": [
+        {
+          "text": "前置：P4-S5-C",
+          "path": "docs/dispatch/phase-4/board.json"
+        }
+      ],
+      "evidence": [],
+      "links": [
+        {
+          "path": "docs/dispatch/phase-4/BOARD.md",
+          "label": "Phase 4 看板"
+        },
+        {
+          "path": "docs/dispatch/phase-4/README.md",
+          "label": "阶段调度归档"
+        }
+      ],
+      "p4Dispatch": {
+        "role": "S5-D",
+        "executor": "Claude Opus 5.6 · High"
+      }
+    },
+    {
+      "id": "P4-EXIT",
+      "phase": "P4",
+      "lane": "parallel-2",
+      "wave": "P4-W3",
+      "state": "waiting",
+      "title": "全国制霸统计、全栈联调与 Exit Gate 4",
+      "branch": "feat/p4-exit",
+      "base": null,
+      "declaredBase": null,
+      "worktree": "E:/Workteree/SENKIRO/p4-exit",
+      "crew": [],
+      "nextCrew": "Claude",
+      "relay": null,
+      "starts": null,
+      "merges": [],
+      "commits": [],
+      "signals": [],
+      "milestones": [],
+      "shortstat": {
+        "files": 0,
+        "insertions": 0,
+        "deletions": 0
+      },
+      "touched": [],
+      "packages": [],
+      "owned": [
+        "派单时确定"
+      ],
+      "phase0Details": [],
+      "readOnly": [],
+      "decisions": [
+        {
+          "text": "前置：P4-W2",
+          "path": "docs/dispatch/phase-4/board.json"
+        }
+      ],
+      "evidence": [],
+      "links": [
+        {
+          "path": "docs/dispatch/phase-4/BOARD.md",
+          "label": "Phase 4 看板"
+        },
+        {
+          "path": "docs/dispatch/phase-4/README.md",
+          "label": "阶段调度归档"
+        }
+      ],
+      "p4Dispatch": {
+        "role": "EXIT",
+        "executor": "Claude Opus 5.6 · XHigh"
       }
     }
   ],
@@ -36581,6 +37934,251 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
         "city-3d-compiler"
       ],
       "validation": null
+    },
+    {
+      "hash": "17ab2b98376449f26d8beeab82b1c010935bf0c6",
+      "label": "docs(status): refresh workflow-atlas for Wave 1 4/4 merged & V3-W2-S1 launch",
+      "phase": "P3.5-R3",
+      "unitId": "P3.5-R3-Coord",
+      "date": "2026-12-22T12:22:42+08:00",
+      "workspaces": [
+        "web",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit",
+        "rail-3d-core",
+        "rail-3d-assets",
+        "data-tokyo-3d",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "city-3d-core",
+        "world-3d-assets",
+        "world-3d-renderer",
+        "world-3d-motion",
+        "city-3d-compiler"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "ce561c3557cf0fbf8bce4e1cf99ba2b1b7861d51",
+      "label": "docs(phase-4): expand Phase 4 national cities/fleet roadmap and add P4-Coord handoff manual",
+      "phase": "P3.5-R3",
+      "unitId": "P3.5-R3-Coord",
+      "date": "2026-12-22T13:00:15+08:00",
+      "workspaces": [
+        "web",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit",
+        "rail-3d-core",
+        "rail-3d-assets",
+        "data-tokyo-3d",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "city-3d-core",
+        "world-3d-assets",
+        "world-3d-renderer",
+        "world-3d-motion",
+        "city-3d-compiler"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "0dfbb5d925e526b12721290a3ac43fc82cf1f574",
+      "label": "docs(phase-4): update P4 model/effort matrix (Opus 5.6 XHigh/High + Sonnet 5.6 High)",
+      "phase": "P3.5-R3",
+      "unitId": "P3.5-R3-Coord",
+      "date": "2026-12-22T13:05:47+08:00",
+      "workspaces": [
+        "web",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit",
+        "rail-3d-core",
+        "rail-3d-assets",
+        "data-tokyo-3d",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "city-3d-core",
+        "world-3d-assets",
+        "world-3d-renderer",
+        "world-3d-motion",
+        "city-3d-compiler"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "a228690cb12c714191c4464275bd050042242a6d",
+      "label": "R2 取消体积上限：2048² 双质感拉丝/喷砂不锈钢 PBR、屋顶天线/表示灯/扶手/标贴/熏黑玻璃（晋升 P4 全车系黄金标杆）",
+      "phase": "P3.5-R3",
+      "unitId": "P3.5-3D-V3-W1-S4",
+      "date": "2026-12-22T13:08:47+08:00",
+      "workspaces": [
+        "web",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit",
+        "rail-3d-core",
+        "rail-3d-assets",
+        "data-tokyo-3d",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "city-3d-core",
+        "world-3d-assets",
+        "world-3d-renderer",
+        "world-3d-motion",
+        "city-3d-compiler"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "38ba9101d15eddf8f977cabd708d8c8fb35aebb0",
+      "label": "docs(3d-v3,phase-4): accept V3-W1-S4 R2 Gold Benchmark and unlock P4 full fleet gate",
+      "phase": "P3.5-R3",
+      "unitId": "P3.5-R3-Coord",
+      "date": "2026-12-22T13:11:17+08:00",
+      "workspaces": [
+        "web",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit",
+        "rail-3d-core",
+        "rail-3d-assets",
+        "data-tokyo-3d",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "city-3d-core",
+        "world-3d-assets",
+        "world-3d-renderer",
+        "world-3d-motion",
+        "city-3d-compiler"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "c21d4c878b6b34c938567058045a8af6f62d7b9e",
+      "label": "docs(phase-4): open the Phase 4 board and release eight first-wave dispatches",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-22T13:29:43+08:00",
+      "workspaces": [
+        "web",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit",
+        "rail-3d-core",
+        "rail-3d-assets",
+        "data-tokyo-3d",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "city-3d-core",
+        "world-3d-assets",
+        "world-3d-renderer",
+        "world-3d-motion",
+        "city-3d-compiler"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "4dba03887959e175426caeb894abefc2e0fddd39",
+      "label": "docs(phase-4): record the launch commit of the eight running units",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-22T13:32:54+08:00",
+      "workspaces": [
+        "web",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit",
+        "rail-3d-core",
+        "rail-3d-assets",
+        "data-tokyo-3d",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "city-3d-core",
+        "world-3d-assets",
+        "world-3d-renderer",
+        "world-3d-motion",
+        "city-3d-compiler"
+      ],
+      "validation": null
     }
   ],
   "matrix": [
@@ -36727,11 +38325,6 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
     ],
     "roadmap": [
       {
-        "id": "Phase 4",
-        "title": "Hono/PostGIS/R2 全国化 · 通票回本 · 同步 (Beta)",
-        "path": "docs/plan-v1.0.md"
-      },
-      {
         "id": "Phase 5",
         "title": "Expo 新架构 App · 离线包 · 授权运行情报",
         "path": "docs/plan-v1.0.md"
@@ -36766,8 +38359,8 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
     }
   ],
   "kpis": {
-    "commits": 892,
-    "merges": 117,
+    "commits": 900,
+    "merges": 118,
     "relays": 19,
     "parallelMean": 3,
     "parallelPeak": 4
@@ -36793,16 +38386,22 @@ const crewVar = (model) => model ? 'var(--' + model.toLowerCase() + ')' : 'var(-
 const crewStyle = (model) => 'style="--crew:' + crewVar(model) + '"';
 const stateNames = {
   archived: '原型已归档', published: '主控已交付', merged: '已合入', not_opened: '未开窗',
-  partial: '已分段合入', waiting: '等待前置', ready: '前置齐备 · 待发车', 'coord-running': '主控接力中',
+  partial: '已分段合入', waiting: '等待前置', running: '施工中', ready: '前置齐备 · 待发车', 'coord-running': '主控接力中',
 };
 const blockDefs = [
   { id: 'Lab', title: '先行原型', note: '東京 / 梅田 / 新宿', width: 142 },
   ...data.phases.map((phase, i) => ({
     ...phase, title: phase.label ?? ('PHASE ' + phase.id.slice(1).padStart(2, '0')), note: phase.title,
-    width: [269, 281, 385, 300, 430, 1080, 2320][i] ?? 320,
+    width: [269, 281, 385, 300, 430, 1080, 2320, 1250][i] ?? 320,
   })),
-  { id: 'future', title: 'PHASE 04–06', note: '远景预留 · 蓝图', width: 145 },
+  { id: 'future', title: 'PHASE 05–06', note: '远景预留 · 蓝图', width: 145 },
 ];
+// Rounds drawn by dispatch wave: wave id -> offset from the block's left edge.
+const waveOffsets = {
+  'P3.5-R2': { W3: 28, W4: 215, W5: 530, W6: 740 },
+  'P3.5-R3': { 'V1-W0': 28, 'V1-W1': 190, 'V1-W2': 390, 'V1-W34': 595, 'V2-W0': 785, 'V2-W1': 965, 'V2-W2': 1215, 'V2-W34': 1405, 'V3-W0': 1615, 'V3-W1': 1835, 'V3-W23': 2095 },
+  P4: { 'P4-W0': 28, 'P4-W1': 290, 'P4-W2': 640, 'P4-W3': 960 },
+};
 const tracks = [
   ['coord', '主控', 77], ['merge', '集成线', 107], ['contract', '契约 / 取证', 146],
   ['parallel-1', '并行 / 01', 185], ['parallel-2', '并行 / 02', 224],
@@ -36830,6 +38429,7 @@ const matches = (unit) => (!state.model || (state.model === 'relay' ? unit.crew.
 const filtersActive = () => Boolean(state.model || state.pkg || state.query);
 const wasReached = (unit) => {
   if (unit.phase === 'Lab') return true;
+  if (unit.state === 'running') return state.cursor === data.timeline.length - 1;
   if (unit.lane === 'coord') return (timelineIndex.get(unit.starts) ?? Infinity) <= state.cursor;
   return unit.merges.some((merge) => timelineIndex.get(merge.hash) <= state.cursor);
 };
@@ -36856,7 +38456,7 @@ $('#theme').addEventListener('click', () => {
 
 $('#gates').innerHTML = data.phases.map((phase) => {
   const tag = phase.id === 'P3.5' ? 'GATE 3.5-R1' : phase.id === 'P3.5-R2' ? 'R2 封板' : phase.id === 'P3.5-R3' ? 'R3 3D' : 'GATE ' + phase.id.slice(1);
-  const st = phase.gate ? '通过' : phase.id === 'P3.5-R3' ? '推进中' : '待验收';
+  const st = phase.gate ? '通过' : ['P3.5-R3', 'P4'].includes(phase.id) ? '推进中' : '待验收';
   return '<div class="gate ' + (phase.gate ? '' : 'waiting') + '"><i aria-hidden="true"></i><span>' + tag + ' · ' + st + '</span></div>';
 }).join('');
 $('#snapshot').textContent = data.snapshot.at.slice(0, 10) + ' / ' + short(data.snapshot.hash);
@@ -36888,6 +38488,26 @@ function renderDispatch() {
   });
 }
 renderDispatch();
+
+function renderPhaseFour() {
+  const rows = data.units.filter((unit) => unit.p4Dispatch);
+  const names = { 'P4-W0': 'Wave 0 · 契约与调研', 'P4-W1': 'Wave 1 · 首批并行', 'P4-W2': 'Wave 2 · 界面、实景与批产', 'P4-W3': 'Wave 3 · 收尾与出口验收' };
+  const count = (name) => rows.filter((unit) => unit.state === name).length;
+  $('#phase4-summary').textContent = '看板更新 ' + data.phaseFour.updatedAt.slice(0, 16).replace('T', ' ')
+    + '　已合入 ' + count('merged') + '/' + rows.length + '　施工中 ' + count('running') + '　等待前置 ' + count('waiting');
+  const wave = (id) => '<div class="phase4-wave"><h3>' + names[id] + '</h3><div class="dispatch-grid">'
+    + rows.filter((unit) => unit.wave === id).map((unit) => '<button type="button" class="dispatch-row ' + unit.state
+      + '" data-phase4="' + escape(unit.id) + '" title="' + escape(unit.p4Dispatch.executor) + '"><b class="mono">'
+      + escape(unit.p4Dispatch.role) + '</b><span>' + escape(unit.title) + '</span><small>' + stateNames[unit.state]
+      + '</small></button>').join('') + '</div></div>';
+  $('#phase4-items').innerHTML = wave('P4-W0') + wave('P4-W1');
+  $('#phase4-later').innerHTML = wave('P4-W2') + wave('P4-W3');
+  $('#phase4-dispatch').addEventListener('click', (event) => {
+    const target = event.target.closest('[data-phase4]');
+    if (target) openDrawer(byId.get(target.dataset.phase4));
+  });
+}
+renderPhaseFour();
 $('#packages').insertAdjacentHTML('beforeend', data.packages.map((pkg) =>
   '<option value="' + escape(pkg.id) + '">' + escape(pkg.id) + '</option>').join(''));
 
@@ -36962,11 +38582,9 @@ function renderGrid(blocks, chartHeight) {
 
 function blockTrains(block) {
   const units = data.units.filter((unit) => unit.phase === block.id);
-  if (block.id === 'P3.5-R2' || block.id === 'P3.5-R3') {
+  const offsets = waveOffsets[block.id];
+  if (offsets) {
     // Group by dispatch wave. Within each wave the switches follow integration order.
-    const offsets = block.id === 'P3.5-R2'
-      ? { W3: 28, W4: 215, W5: 530, W6: 740 }
-      : { 'V1-W0': 28, 'V1-W1': 190, 'V1-W2': 390, 'V1-W34': 595, 'V2-W0': 785, 'V2-W1': 965, 'V2-W2': 1215, 'V2-W34': 1405, 'V3-W0': 1615, 'V3-W1': 1835, 'V3-W23': 2095 };
     return units.map((unit) => {
       const start = block.x + (offsets[unit.wave] ?? 16);
       const arrivals = units.filter((u) => u.wave === unit.wave).flatMap((u) => u.merges)
@@ -37075,7 +38693,7 @@ function departurePaths(trains, block) {
   const contract = local.find(({ unit }) => unit.lane === 'contract');
   const trunk = yFor(trackY.get('merge'));
   return local.filter(({ unit }) => unit.lane !== 'coord').map((train) => {
-    if (block.id === 'P3.5-R2' || block.id === 'P3.5-R3') {
+    if (waveOffsets[block.id]) {
       if (!train.turns.length) return '';
       return '<g class="svg-feeder ' + visualState(train.unit) + '">'
         + bridge(ctcPath(train.start - 20, trunk, train.start, train.y), 'svg-feeder-line') + '</g>';
@@ -37125,15 +38743,16 @@ function renderTrain(train) {
   const { unit, start, end, y, block } = train;
   const labelX = start;
   const caption = unit.phase === 'Lab' ? short(unit.archive) : unit.lane === 'coord'
-    ? (unit.state === 'coord-running' ? '推进中' : unit.phase === 'P3.5-R2' ? '已封板' : '已发布') : unit.state === 'ready' ? '待发车' : '';
+    ? (unit.state === 'coord-running' ? '推进中' : unit.phase === 'P3.5-R2' ? '已封板' : '已发布') : { ready: '待发车', running: '施工中' }[unit.state] ?? '';
+  const live = ['ready', 'running'].includes(unit.state);
   const labels = highlights[unit.id] ?? [];
   const eventX = labelX + 61;
   return '<g class="svg-unit ' + visualState(unit) + '" role="button" tabindex="0" data-unit="' + unit.id
     + '" aria-label="' + escape(unit.id + ' · ' + unit.title) + '" ' + crewStyle(unit.crew.at(-1)) + '>'
     + rect(labelX - 5, y - 25, Math.min(block.x + block.width - labelX + 2, Math.max(end - labelX + 10, 62)), 32, 'svg-hit', 6)
     + text(labelX, y - 10, 'svg-unit-label', unit.id)
-    + (caption ? text(labelX + (unit.phase === 'Lab' ? 57 : unit.state === 'ready' ? 55 : 81)
-      + Math.max(0, unit.id.length - (unit.state === 'ready' ? 5 : 8)) * 10, y - 10, 'svg-caption', caption) : '')
+    + (caption ? text(labelX + (unit.phase === 'Lab' ? 57 : live ? 55 : 81)
+      + Math.max(0, unit.id.length - (live ? 5 : 8)) * 10, y - 10, 'svg-caption', caption) : '')
     + labels.map(([label, cls], i) => text(eventX + i * 61, y - 10, 'svg-event-label ' + cls, label)).join('')
     + trainPoints(train) + '</g>';
 }
@@ -37261,11 +38880,11 @@ function valueOrEmpty(value) {
 }
 function openDrawer(unit, selectedMerge) {
   const models = unit.crew.map((model) => '<span class="tag" ' + crewStyle(model) + '>' + model + '</span>');
-  if (unit.nextCrew) models.push('<span class="tag" ' + crewStyle(unit.nextCrew) + '>' + unit.nextCrew + ' · 改派</span>');
+  if (unit.nextCrew) models.push('<span class="tag" ' + crewStyle(unit.nextCrew) + '>' + unit.nextCrew + (unit.crew.length ? ' · 改派' : ' · 计划') + '</span>');
   const intro = '<div class="drawer-meta"><span class="tag ' + unit.state + '">' + stateNames[unit.state] + '</span>'
     + '<span>' + drawerMd(unit.wave === 'queue' ? '余项派单' : unit.wave) + '</span></div><h2 id="drawer-title">' + escape(unit.id)
     + '</h2><p class="detail-subtitle">' + escape(unit.title) + '</p>'
-    + '<div class="detail-crew">' + (unit.dispatch ? escape(unit.dispatch.executor) : models.length ? models.join('<span aria-hidden="true">→</span>') : '归档未标明执乘模型') + '</div>'
+    + '<div class="detail-crew">' + (unit.dispatch ?? unit.p4Dispatch ? escape((unit.dispatch ?? unit.p4Dispatch).executor) : models.length ? models.join('<span aria-hidden="true">→</span>') : '归档未标明执乘模型') + '</div>'
     + (unit.dispatch && unit.merges.length && unit.dispatch.next && !unit.dispatch.next.startsWith('无')
       ? '<p>后续　' + escape(unit.dispatch.next) + '</p>' : '')
     + (unit.relay ? '<p>' + drawerMd(unit.relay) + '</p>' : '');
@@ -37302,7 +38921,7 @@ function openDrawer(unit, selectedMerge) {
         + '<small class="mono">' + escape(entry.date) + ' · ' + escape(entry.author)
         + (entry.shortstat ? ' · ' + entry.shortstat.files + ' 文件 +' + entry.shortstat.insertions
           + ' −' + entry.shortstat.deletions : ' · merge') + '</small></li>').join('') + '</ol>'
-      : '<p>等待启动，暂无 Git 提交。</p>');
+      : '<p>' + (unit.state === 'running' ? '施工中，合入后列出提交。' : '等待启动，暂无 Git 提交。') + '</p>');
   const labStats = unit.metrics ? '<p class="counts">Vitest ' + unit.metrics.unit + ' · Playwright '
     + unit.metrics.e2e.join('/') + '</p><small>' + unit.metrics.kind + '</small>' : '';
   const archive = detailSection('归档索引', '<nav>' + unit.links.map(({ path, label }) => link(path, label)).join('') + '</nav>');
@@ -37330,7 +38949,7 @@ function showTrainTooltip(trigger) {
   const unit = byId.get(trigger.dataset.unit);
   const latestMerge = unit.merges.at(-1);
   const selected = unit.merges.find(({ hash }) => hash === trigger.dataset.merge);
-  const crew = [...unit.crew, ...(unit.nextCrew ? [unit.nextCrew + '（改派）'] : [])].join(' → ');
+  const crew = [...unit.crew, ...(unit.nextCrew ? [unit.nextCrew + (unit.crew.length ? '（改派）' : '（计划）')] : [])].join(' → ');
   const { insertions, deletions } = unit.shortstat;
   tooltip.innerHTML = '<strong>' + escape(unit.id + ' · ' + unit.title) + '</strong>'
     + '<p>' + escape(unit.phase === 'Lab' ? '先行原型' : unit.phase) + ' / ' + md(unit.wave === 'queue' ? stateNames[unit.state] : unit.wave) + '</p>'

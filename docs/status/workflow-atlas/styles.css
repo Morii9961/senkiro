@@ -348,6 +348,10 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
 }
 #show-package { color: var(--active); }
 .tag.ready { color: var(--amber); }
+.tag.running, .dispatch-row.running small, .dispatch-row.running b { color: var(--active); }
+#phase4-dispatch { margin-bottom: 16px; }
+.phase4-wave h3 { font-size: 14px; margin: 0 0 9px; }
+.phase4-wave + .phase4-wave, #phase4-later { margin-top: 14px; }
 .sha-chip {
   display: inline-flex; align-items: center; margin: 2px 6px 2px 0; gap: 4px;
   padding: 2px 2px 2px 7px; border-radius: 5px; border: 1px solid var(--line); background: var(--well);

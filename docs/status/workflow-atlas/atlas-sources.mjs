@@ -1,4 +1,4 @@
-export const phaseFiles = Object.fromEntries([0, 1, 2, 3, '3.5'].map((phase) => [phase, 'docs/dispatch/phase-' + phase + '/README.md']));
+export const phaseFiles = Object.fromEntries([0, 1, 2, 3, '3.5', 4].map((phase) => [phase, 'docs/dispatch/phase-' + phase + '/README.md']));
 export const labScores = 'docs/lab-reports/scores.md';
 export const statusFile = 'docs/status/project-status.json';
 export const protocolFile = 'docs/dispatch/HANDOFF_PROTOCOL.md';
@@ -160,6 +160,8 @@ export const phases = [
 // Round 2 is sealed at f21f272 (Wave 6 7/7) and merged into integration/phase-3.5-3d via 0502b01.
 export const roundTwoEnd = 'f21f272';
 export const roundThreeFork = 'b5a55e1';
+// Last R3 commit on this line; raise it when integration/phase-3.5-3d is merged back.
+export const roundThreeEnd = '38ba910';
 export const roundThreeBoard = 'docs/dispatch/phase-3.5/3d-v2/board.json';
 export const roundThreeDir = 'docs/dispatch/phase-3.5/3d-v2/';
 export const roundThreeV3Board = 'docs/dispatch/phase-3.5/3d-v3/board.json';
@@ -196,6 +198,13 @@ export const roundThreeV2Merges = {
   'P3.5-3D-V2-W3-S3': [['103cc6a', 'WebGL2 双英雄景箱 PBR 写实材质升级、109 裁切对齐与 16 MiB 放宽']],
   'P3.5-3D-V2-W4': [['7705b00', '4 项 P0 视觉清零、2 段 60fps 录屏与 20 包 1,605 单测 / 47 E2E 终验封板']],
 };
+
+export const phaseFourBoard = 'docs/dispatch/phase-4/board.json';
+export const phaseFourDir = 'docs/dispatch/phase-4/';
+// Unit id -> [[merge SHA, label]], one entry per first-parent merge into integration/phase-4.
+export const phaseFourMerges = {};
+// First-parent merges that bring in another integration line instead of a dispatch.
+export const phaseFourSyncs = [];
 
 export const roundThreeV3Merges = {
   'P3.5-3D-V3-W0': [['66bf5f8', '多城市 19 带空间与 SENK3D v1 契约 + 真拍 10 套 PBR 与 3 时段 HDRI 落盘硬门禁']],

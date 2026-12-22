@@ -5,7 +5,8 @@ import {
   phaseFiles, labScores, statusFile, protocolFile, planFile, coordHandoff, labs, phases,
   validationPoints, matrixSlices, readOnly, sectionRefs, roundTwoMerges, roundTwoChecks,
   roundTwoEnd, roundThreeFork, roundThreeBoard, roundThreeDir, roundThreeV1Dir, roundThreeV1Units, roundThreeV2Merges,
-  roundThreeV3Board, roundThreeV3Dir, roundThreeV3Merges,
+  roundThreeV3Board, roundThreeV3Dir, roundThreeV3Merges, roundThreeEnd,
+  phaseFourBoard, phaseFourDir, phaseFourMerges, phaseFourSyncs,
 } from './atlas-sources.mjs';
 
 const directory = import.meta.dirname;
@@ -29,7 +30,7 @@ function sha(ref) {
   return revisions.get(ref);
 }
 const snapshot = sha(git('log', '-1', '--topo-order', '--format=%H', 'HEAD', '--',
-  'docs/dispatch/phase-2/ops-workflow-atlas-brief.md', ...Object.values(phaseFiles), statusFile, roundThreeBoard, roundThreeV3Board));
+  'docs/dispatch/phase-2/ops-workflow-atlas-brief.md', ...Object.values(phaseFiles), statusFile, roundThreeBoard, roundThreeV3Board, phaseFourBoard));
 const docs = new Map();
 function document(path) {
   if (!docs.has(path)) docs.set(path, git('show', snapshot + ':' + path).replaceAll('\r\n', '\n'));
@@ -191,7 +192,8 @@ function milestoneEvidence(brief, report, commits) {
 function phaseUnit(phase, entry, isClosed) {
   const [role, title, crew, lane, entries, meta = {}] = entry;
   const id = 'P' + phase + '-' + role;
-  const row = dispatchRow(phase, id);
+  // Phase 4 keeps its dispatch metadata in board.json, not in README tables.
+  const row = phase === '4' ? null : dispatchRow(phase, id);
   const links = [...(row?.links ?? []), ...(meta.extras ?? []).map(([path, label]) => ({ path, label }))];
   if (meta.brief) links.unshift({ path: meta.brief, label: '契约规范' });
   const phaseSource = phaseFiles[phase];
@@ -339,8 +341,9 @@ function roundTwoUnits() {
 const r3Board = JSON.parse(document(roundThreeBoard));
 const r3V3Board = JSON.parse(document(roundThreeV3Board));
 const r3ForkHash = sha(roundThreeFork);
+const r3EndHash = sha(roundThreeEnd);
 function roundThreeUnits() {
-  const range = r3ForkHash + '..' + snapshot;
+  const range = r3ForkHash + '..' + r3EndHash;
   const coord = phaseUnit('3.5', ['R3-Coord', '第三轮 · 3D v1/v2/v3 调度与验收', ['Gemini'], 'coord', [], {
     state: 'coord-running', branch: 'integration/phase-3.5-3d', worktree: 'E:/SENKIRO/worktrees/integration-phase-3.5-3d',
     extras: [
@@ -447,11 +450,63 @@ function roundThreeUnits() {
 }
 
 const r3Units = roundThreeUnits();
+
+const p4Board = JSON.parse(document(phaseFourBoard));
+function phaseFourUnits() {
+  const range = r3EndHash + '..' + snapshot;
+  const coord = phaseUnit('4', ['Coord', 'Phase 4 自托管调度与验收', ['Claude'], 'coord', [], {
+    state: 'coord-running', branch: p4Board.integration_branch, worktree: p4Board.integration_worktree,
+    extras: [
+      [phaseFourDir + 'BOARD.md', 'Phase 4 看板'],
+      [phaseFourDir + 'COORD-HANDOFF.md', '主控交接总纲'],
+    ],
+  }]);
+  coord.base = r3EndHash;
+  coord.commits = history(['--first-parent', '--no-merges', range]);
+  coord.starts = coord.commits[0]?.hash ?? snapshot;
+  coord.shortstat = coord.commits.reduce((sum, c) => addStat(sum, c.shortstat), zero);
+
+  const lanes = new Map();
+  const states = { merged: 'merged', in_progress: 'running', review: 'running', returned: 'running', planned: 'waiting' };
+  const rows = p4Board.units.map((row) => {
+    const entries = phaseFourMerges[row.id] ?? [];
+    const done = row.status === 'merged';
+    const state = requireFact(states[row.status], 'Unknown Phase 4 status ' + row.id);
+    requireFact(!done || entries.length, 'Missing Phase 4 merge ' + row.id);
+    const index = (lanes.get(row.wave) ?? 0) + 1;
+    lanes.set(row.wave, index);
+    const started = done || state === 'running';
+    const crew = [row.executor.split(' ')[0]];
+    const extras = [];
+    if (row.brief) extras.push([row.brief, '派单书']);
+    if (done) extras.push([row.report, '交接报告']);
+    extras.push([phaseFourDir + 'BOARD.md', 'Phase 4 看板']);
+    const role = row.id.replace('P4-', '');
+    const unit = phaseUnit('4', [role, row.title, started ? crew : [], 'parallel-' + index, entries, {
+      state, nextCrew: started ? null : crew[0], extras, branch: row.branch, worktree: row.worktree,
+      launch: row.launch,
+    }]);
+    if (done) requireFact(unit.merges.at(-1).parents[1].startsWith(row.head.slice(0, 7)), 'Stale Phase 4 head ' + row.id);
+    unit.wave = row.wave;
+    unit.owned = row.owned_paths.length ? row.owned_paths.map((path) => '\x60' + path + '\x60') : ['派单时确定'];
+    unit.p4Dispatch = { role, executor: row.executor + ' · ' + (row.effort === 'xhigh' ? 'XHigh' : 'High') };
+    if (row.depends_on.length) unit.decisions.push({ text: '前置：' + row.depends_on.join('、'), path: phaseFourBoard });
+    if (row.note) unit.decisions.push({ text: row.note, path: phaseFourBoard });
+    return unit;
+  });
+  const refs = [...rows.flatMap((unit) => unit.merges.map((merge) => merge.hash)), ...phaseFourSyncs.map(sha)].sort();
+  const actual = git('log', '--first-parent', '--merges', '--format=%H', range).split('\n').filter(Boolean).sort();
+  requireFact(refs.join() === actual.join(), 'Phase 4 first-parent merges do not match the board');
+  return [coord, ...rows];
+}
+
+const p4Units = phaseFourUnits();
 const units = [
   ...labs.map(labUnit),
   ...phases.flatMap(({ phase, units, gate }) => units.map((entry) => phaseUnit(phase, entry, Boolean(gate)))),
   ...roundTwoUnits(),
   ...r3Units,
+  ...p4Units,
 ];
 const byId = new Map(units.map((entry) => [entry.id, entry]));
 
@@ -523,7 +578,7 @@ for (const hash of chronological) {
     const merge = unit.merges.find((entry) => entry.hash === hash);
     const dispatch = unit.lane === 'coord' ? unit.commits.find((entry) => entry.hash === hash) : null;
     if (!merge && !dispatch) continue;
-    const rawWs = dispatch && (unit.phase === 'P3.5-R2' || unit.phase === 'P3.5-R3') && !manifestChanges.has(hash)
+    const rawWs = dispatch && ['P3.5-R2', 'P3.5-R3', 'P4'].includes(unit.phase) && !manifestChanges.has(hash)
       ? timeline.at(-1).workspaces : workspacePaths(hash).map((entry) => entry.split('/')[1]);
     const ws = unit.phase === 'P3.5-R3' ? unique([...timeline.at(-1).workspaces, ...rawWs]) : rawWs;
     timeline.push({
@@ -554,7 +609,7 @@ const matrix = matrixSlices.map((slice) => ({
 }));
 
 const roadmap = linesOf(document(planFile)).flatMap((line) => {
-  const item = line.match(/^\s*P\d+ --> P[4-6]\["Phase ([4-6]): (.+)"\]/);
+  const item = line.match(/^\s*P\d+ --> P[56]\["Phase ([56]): (.+)"\]/);
   return item ? [{ id: 'Phase ' + item[1], title: item[2], path: planFile }] : [];
 });
 const forward = {
@@ -585,7 +640,9 @@ const data = {
     gate: gate ? sha(gate) : null,
   })),
     { id: 'P3.5-R2', label: 'PHASE 3.5-R2', title: '第二轮 · Wave 6 封板', gate: sha('41e7588') },
-    { id: 'P3.5-R3', label: 'PHASE 3.5-R3', title: '第三轮 · 3D v1/v2/v3 重建线', gate: null }],
+    { id: 'P3.5-R3', label: 'PHASE 3.5-R3', title: '第三轮 · 3D v1/v2/v3 重建线', gate: null },
+    { id: 'P4', label: 'PHASE 4', title: '全国化 · 通票回本 · 多端同步 · 全车系精模', gate: null }],
+  phaseFour: { updatedAt: p4Board.updated_at, branch: p4Board.integration_branch },
   environment: r2.sessions.find((row) => row.id === 'Blender 安装').last_handback,
   units, packages, timeline, matrix, forward, rules, kpis,
 };
@@ -600,9 +657,9 @@ function validate(value, hashes = new Set(), paths = new Set()) {
   return { hashes, paths };
 }
 
-const expectedUnits = labs.length + phases.reduce((sum, { units }) => sum + units.length, 0) + r2Rows.length + 1 + r3Units.length;
+const expectedUnits = labs.length + phases.reduce((sum, { units }) => sum + units.length, 0) + r2Rows.length + 1 + r3Units.length + p4Units.length;
 requireFact(units.length === expectedUnits && byId.size === units.length, 'Expected ' + expectedUnits + ' unique dispatch units');
-requireFact(roadmap.length === 3 && rules.length === 5, 'Roadmap or protocol is incomplete');
+requireFact(roadmap.length === 2 && rules.length === 5, 'Roadmap or protocol is incomplete');
 requireFact(matrix.every((slice) => slice.rows.every((row) => Object.values(row.cells).includes('write'))), 'Missing matrix ownership');
 for (const slice of matrix) {
   for (const pkg of packages) {

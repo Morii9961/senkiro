@@ -17,16 +17,22 @@ const crewVar = (model) => model ? 'var(--' + model.toLowerCase() + ')' : 'var(-
 const crewStyle = (model) => 'style="--crew:' + crewVar(model) + '"';
 const stateNames = {
   archived: '原型已归档', published: '主控已交付', merged: '已合入', not_opened: '未开窗',
-  partial: '已分段合入', waiting: '等待前置', ready: '前置齐备 · 待发车', 'coord-running': '主控接力中',
+  partial: '已分段合入', waiting: '等待前置', running: '施工中', ready: '前置齐备 · 待发车', 'coord-running': '主控接力中',
 };
 const blockDefs = [
   { id: 'Lab', title: '先行原型', note: '東京 / 梅田 / 新宿', width: 142 },
   ...data.phases.map((phase, i) => ({
     ...phase, title: phase.label ?? ('PHASE ' + phase.id.slice(1).padStart(2, '0')), note: phase.title,
-    width: [269, 281, 385, 300, 430, 1080, 2320][i] ?? 320,
+    width: [269, 281, 385, 300, 430, 1080, 2320, 1250][i] ?? 320,
   })),
-  { id: 'future', title: 'PHASE 04–06', note: '远景预留 · 蓝图', width: 145 },
+  { id: 'future', title: 'PHASE 05–06', note: '远景预留 · 蓝图', width: 145 },
 ];
+// Rounds drawn by dispatch wave: wave id -> offset from the block's left edge.
+const waveOffsets = {
+  'P3.5-R2': { W3: 28, W4: 215, W5: 530, W6: 740 },
+  'P3.5-R3': { 'V1-W0': 28, 'V1-W1': 190, 'V1-W2': 390, 'V1-W34': 595, 'V2-W0': 785, 'V2-W1': 965, 'V2-W2': 1215, 'V2-W34': 1405, 'V3-W0': 1615, 'V3-W1': 1835, 'V3-W23': 2095 },
+  P4: { 'P4-W0': 28, 'P4-W1': 290, 'P4-W2': 640, 'P4-W3': 960 },
+};
 const tracks = [
   ['coord', '主控', 77], ['merge', '集成线', 107], ['contract', '契约 / 取证', 146],
   ['parallel-1', '并行 / 01', 185], ['parallel-2', '并行 / 02', 224],
@@ -54,6 +60,7 @@ const matches = (unit) => (!state.model || (state.model === 'relay' ? unit.crew.
 const filtersActive = () => Boolean(state.model || state.pkg || state.query);
 const wasReached = (unit) => {
   if (unit.phase === 'Lab') return true;
+  if (unit.state === 'running') return state.cursor === data.timeline.length - 1;
   if (unit.lane === 'coord') return (timelineIndex.get(unit.starts) ?? Infinity) <= state.cursor;
   return unit.merges.some((merge) => timelineIndex.get(merge.hash) <= state.cursor);
 };
@@ -80,7 +87,7 @@ $('#theme').addEventListener('click', () => {
 
 $('#gates').innerHTML = data.phases.map((phase) => {
   const tag = phase.id === 'P3.5' ? 'GATE 3.5-R1' : phase.id === 'P3.5-R2' ? 'R2 封板' : phase.id === 'P3.5-R3' ? 'R3 3D' : 'GATE ' + phase.id.slice(1);
-  const st = phase.gate ? '通过' : phase.id === 'P3.5-R3' ? '推进中' : '待验收';
+  const st = phase.gate ? '通过' : ['P3.5-R3', 'P4'].includes(phase.id) ? '推进中' : '待验收';
   return '<div class="gate ' + (phase.gate ? '' : 'waiting') + '"><i aria-hidden="true"></i><span>' + tag + ' · ' + st + '</span></div>';
 }).join('');
 $('#snapshot').textContent = data.snapshot.at.slice(0, 10) + ' / ' + short(data.snapshot.hash);
@@ -112,6 +119,26 @@ function renderDispatch() {
   });
 }
 renderDispatch();
+
+function renderPhaseFour() {
+  const rows = data.units.filter((unit) => unit.p4Dispatch);
+  const names = { 'P4-W0': 'Wave 0 · 契约与调研', 'P4-W1': 'Wave 1 · 首批并行', 'P4-W2': 'Wave 2 · 界面、实景与批产', 'P4-W3': 'Wave 3 · 收尾与出口验收' };
+  const count = (name) => rows.filter((unit) => unit.state === name).length;
+  $('#phase4-summary').textContent = '看板更新 ' + data.phaseFour.updatedAt.slice(0, 16).replace('T', ' ')
+    + '　已合入 ' + count('merged') + '/' + rows.length + '　施工中 ' + count('running') + '　等待前置 ' + count('waiting');
+  const wave = (id) => '<div class="phase4-wave"><h3>' + names[id] + '</h3><div class="dispatch-grid">'
+    + rows.filter((unit) => unit.wave === id).map((unit) => '<button type="button" class="dispatch-row ' + unit.state
+      + '" data-phase4="' + escape(unit.id) + '" title="' + escape(unit.p4Dispatch.executor) + '"><b class="mono">'
+      + escape(unit.p4Dispatch.role) + '</b><span>' + escape(unit.title) + '</span><small>' + stateNames[unit.state]
+      + '</small></button>').join('') + '</div></div>';
+  $('#phase4-items').innerHTML = wave('P4-W0') + wave('P4-W1');
+  $('#phase4-later').innerHTML = wave('P4-W2') + wave('P4-W3');
+  $('#phase4-dispatch').addEventListener('click', (event) => {
+    const target = event.target.closest('[data-phase4]');
+    if (target) openDrawer(byId.get(target.dataset.phase4));
+  });
+}
+renderPhaseFour();
 $('#packages').insertAdjacentHTML('beforeend', data.packages.map((pkg) =>
   '<option value="' + escape(pkg.id) + '">' + escape(pkg.id) + '</option>').join(''));
 
@@ -186,11 +213,9 @@ function renderGrid(blocks, chartHeight) {
 
 function blockTrains(block) {
   const units = data.units.filter((unit) => unit.phase === block.id);
-  if (block.id === 'P3.5-R2' || block.id === 'P3.5-R3') {
+  const offsets = waveOffsets[block.id];
+  if (offsets) {
     // Group by dispatch wave. Within each wave the switches follow integration order.
-    const offsets = block.id === 'P3.5-R2'
-      ? { W3: 28, W4: 215, W5: 530, W6: 740 }
-      : { 'V1-W0': 28, 'V1-W1': 190, 'V1-W2': 390, 'V1-W34': 595, 'V2-W0': 785, 'V2-W1': 965, 'V2-W2': 1215, 'V2-W34': 1405, 'V3-W0': 1615, 'V3-W1': 1835, 'V3-W23': 2095 };
     return units.map((unit) => {
       const start = block.x + (offsets[unit.wave] ?? 16);
       const arrivals = units.filter((u) => u.wave === unit.wave).flatMap((u) => u.merges)
@@ -299,7 +324,7 @@ function departurePaths(trains, block) {
   const contract = local.find(({ unit }) => unit.lane === 'contract');
   const trunk = yFor(trackY.get('merge'));
   return local.filter(({ unit }) => unit.lane !== 'coord').map((train) => {
-    if (block.id === 'P3.5-R2' || block.id === 'P3.5-R3') {
+    if (waveOffsets[block.id]) {
       if (!train.turns.length) return '';
       return '<g class="svg-feeder ' + visualState(train.unit) + '">'
         + bridge(ctcPath(train.start - 20, trunk, train.start, train.y), 'svg-feeder-line') + '</g>';
@@ -349,15 +374,16 @@ function renderTrain(train) {
   const { unit, start, end, y, block } = train;
   const labelX = start;
   const caption = unit.phase === 'Lab' ? short(unit.archive) : unit.lane === 'coord'
-    ? (unit.state === 'coord-running' ? '推进中' : unit.phase === 'P3.5-R2' ? '已封板' : '已发布') : unit.state === 'ready' ? '待发车' : '';
+    ? (unit.state === 'coord-running' ? '推进中' : unit.phase === 'P3.5-R2' ? '已封板' : '已发布') : { ready: '待发车', running: '施工中' }[unit.state] ?? '';
+  const live = ['ready', 'running'].includes(unit.state);
   const labels = highlights[unit.id] ?? [];
   const eventX = labelX + 61;
   return '<g class="svg-unit ' + visualState(unit) + '" role="button" tabindex="0" data-unit="' + unit.id
     + '" aria-label="' + escape(unit.id + ' · ' + unit.title) + '" ' + crewStyle(unit.crew.at(-1)) + '>'
     + rect(labelX - 5, y - 25, Math.min(block.x + block.width - labelX + 2, Math.max(end - labelX + 10, 62)), 32, 'svg-hit', 6)
     + text(labelX, y - 10, 'svg-unit-label', unit.id)
-    + (caption ? text(labelX + (unit.phase === 'Lab' ? 57 : unit.state === 'ready' ? 55 : 81)
-      + Math.max(0, unit.id.length - (unit.state === 'ready' ? 5 : 8)) * 10, y - 10, 'svg-caption', caption) : '')
+    + (caption ? text(labelX + (unit.phase === 'Lab' ? 57 : live ? 55 : 81)
+      + Math.max(0, unit.id.length - (live ? 5 : 8)) * 10, y - 10, 'svg-caption', caption) : '')
     + labels.map(([label, cls], i) => text(eventX + i * 61, y - 10, 'svg-event-label ' + cls, label)).join('')
     + trainPoints(train) + '</g>';
 }
@@ -485,11 +511,11 @@ function valueOrEmpty(value) {
 }
 function openDrawer(unit, selectedMerge) {
   const models = unit.crew.map((model) => '<span class="tag" ' + crewStyle(model) + '>' + model + '</span>');
-  if (unit.nextCrew) models.push('<span class="tag" ' + crewStyle(unit.nextCrew) + '>' + unit.nextCrew + ' · 改派</span>');
+  if (unit.nextCrew) models.push('<span class="tag" ' + crewStyle(unit.nextCrew) + '>' + unit.nextCrew + (unit.crew.length ? ' · 改派' : ' · 计划') + '</span>');
   const intro = '<div class="drawer-meta"><span class="tag ' + unit.state + '">' + stateNames[unit.state] + '</span>'
     + '<span>' + drawerMd(unit.wave === 'queue' ? '余项派单' : unit.wave) + '</span></div><h2 id="drawer-title">' + escape(unit.id)
     + '</h2><p class="detail-subtitle">' + escape(unit.title) + '</p>'
-    + '<div class="detail-crew">' + (unit.dispatch ? escape(unit.dispatch.executor) : models.length ? models.join('<span aria-hidden="true">→</span>') : '归档未标明执乘模型') + '</div>'
+    + '<div class="detail-crew">' + (unit.dispatch ?? unit.p4Dispatch ? escape((unit.dispatch ?? unit.p4Dispatch).executor) : models.length ? models.join('<span aria-hidden="true">→</span>') : '归档未标明执乘模型') + '</div>'
     + (unit.dispatch && unit.merges.length && unit.dispatch.next && !unit.dispatch.next.startsWith('无')
       ? '<p>后续　' + escape(unit.dispatch.next) + '</p>' : '')
     + (unit.relay ? '<p>' + drawerMd(unit.relay) + '</p>' : '');
@@ -526,7 +552,7 @@ function openDrawer(unit, selectedMerge) {
         + '<small class="mono">' + escape(entry.date) + ' · ' + escape(entry.author)
         + (entry.shortstat ? ' · ' + entry.shortstat.files + ' 文件 +' + entry.shortstat.insertions
           + ' −' + entry.shortstat.deletions : ' · merge') + '</small></li>').join('') + '</ol>'
-      : '<p>等待启动，暂无 Git 提交。</p>');
+      : '<p>' + (unit.state === 'running' ? '施工中，合入后列出提交。' : '等待启动，暂无 Git 提交。') + '</p>');
   const labStats = unit.metrics ? '<p class="counts">Vitest ' + unit.metrics.unit + ' · Playwright '
     + unit.metrics.e2e.join('/') + '</p><small>' + unit.metrics.kind + '</small>' : '';
   const archive = detailSection('归档索引', '<nav>' + unit.links.map(({ path, label }) => link(path, label)).join('') + '</nav>');
@@ -554,7 +580,7 @@ function showTrainTooltip(trigger) {
   const unit = byId.get(trigger.dataset.unit);
   const latestMerge = unit.merges.at(-1);
   const selected = unit.merges.find(({ hash }) => hash === trigger.dataset.merge);
-  const crew = [...unit.crew, ...(unit.nextCrew ? [unit.nextCrew + '（改派）'] : [])].join(' → ');
+  const crew = [...unit.crew, ...(unit.nextCrew ? [unit.nextCrew + (unit.crew.length ? '（改派）' : '（计划）')] : [])].join(' → ');
   const { insertions, deletions } = unit.shortstat;
   tooltip.innerHTML = '<strong>' + escape(unit.id + ' · ' + unit.title) + '</strong>'
     + '<p>' + escape(unit.phase === 'Lab' ? '先行原型' : unit.phase) + ' / ' + md(unit.wave === 'queue' ? stateNames[unit.state] : unit.wave) + '</p>'

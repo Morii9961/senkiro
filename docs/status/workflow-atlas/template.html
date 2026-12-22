@@ -15,13 +15,29 @@
         <p class="subtitle"><span lang="ja">列車運行図表</span> <span class="sep">/</span> 当前调度与历次合入记录</p>
         <button id="theme" type="button" class="theme" aria-pressed="false"><span class="theme-icon" aria-hidden="true">◐</span><span>和纸浅色</span></button>
       </div>
-      <nav class="dispatch-links" aria-label="第二轮调度文件">
+      <nav class="dispatch-links" aria-label="调度文件">
+        <a href="../dispatch/phase-4/BOARD.md">Phase 4 看板</a>
+        <a href="../dispatch/phase-4/README.md">Phase 4 总览</a>
         <a href="dashboard.html#round2-sessions">项目看板</a>
         <a href="../dispatch/phase-3.5/round-2/README.md">第二轮归档</a>
         <a href="../dispatch/phase-3.5/round-2/remaining-work.md">余项派单</a>
         <a href="../dispatch/phase-3.5/round-2/remaining-prompts.md">复制启动词 ↗</a>
       </nav>
     </header>
+    <section class="panel dispatch" id="phase4-dispatch" aria-labelledby="phase4-title">
+      <div class="panel-head">
+        <div><h2 id="phase4-title">Phase 4 · 当前调度 <span class="en">/ integration/phase-4</span></h2>
+          <p id="phase4-summary"></p></div>
+        <div class="release-state">推进中</div>
+      </div>
+      <div class="dispatch-body">
+        <div id="phase4-items"></div>
+        <details>
+          <summary>Wave 2 与 Wave 3 · 等待前置</summary>
+          <div id="phase4-later"></div>
+        </details>
+      </div>
+    </section>
     <section class="panel dispatch" id="current-dispatch" aria-labelledby="current-title">
       <div class="panel-head">
         <div><h2 id="current-title">Phase 3.5 · 第二轮 <span class="en">/ integration/phase-3.5</span></h2>
@@ -100,7 +116,8 @@
           <button type="button" data-phase="P3.5" aria-pressed="false">P3.5-R1</button>
           <button type="button" data-phase="P3.5-R2" aria-pressed="false">P3.5-R2</button>
           <button type="button" data-phase="P3.5-R3" aria-pressed="false">P3.5-R3 3D</button>
-          <button type="button" data-phase="future" aria-pressed="false">P4–6</button>
+          <button type="button" data-phase="P4" aria-pressed="false">P4</button>
+          <button type="button" data-phase="future" aria-pressed="false">P5–6</button>
         </div>
         <div class="filters">
           <label><span class="visually-hidden">执乘模型</span><select id="crew"><option value="">全部模型</option><option>Claude</option><option>Codex</option><option>Gemini</option><option value="relay">仅看接力</option></select></label>
@@ -116,7 +133,7 @@
       <article class="panel board">
         <header class="panel-head">
           <div>
-            <h2>运行图 · Lab 至 P3.5-R3（3D v1/v2） <span class="en">/ SERVICE DIAGRAM</span></h2>
+            <h2>运行图 · Lab 至 Phase 4 <span class="en">/ SERVICE DIAGRAM</span></h2>
             <p id="result" aria-live="polite"></p>
           </div>
           <ul class="crew-legend" aria-label="模型识别色">
