@@ -53,3 +53,35 @@ pnpm --filter @senkiro/data-japan run data:build
 The N02-25 archive used here is the one the W3-S3 research session downloaded from the official
 URL on 2026-12-12 (same bytes, checked by SHA-256); the N03-2026 archives were downloaded from
 the official per-prefecture URLs on 2026-12-12/13.
+
+## National catalogue and tile pack (P4-S1)
+
+The same two sources, read a second time for facts instead of a grey backdrop. The archive above
+and the package root are unchanged; everything here has its own subpath and is loaded on demand.
+
+| Subpath | Content |
+|---|---|
+| `./stations` | 9,515 stations in 9,046 N02 station groups, with 市区町村 |
+| `./lines` | 176 operators and 596 lines with 事業者種別 and 鉄道区分 |
+| `./municipalities` | 1,898 市区町村 (wards in place of the 20 designated cities) |
+| `./prior-ids` | audit of the 1,360 published Kansai and Kanto station IDs |
+| `./tile-pack` | version and SHA-256 of the pack outside Git |
+| `./gtfs` | GTFS static files → `ServiceGraph`; ships no timetable |
+
+- **Station**: one per operator (N02_004) and station group (N02_005g). Its point is the midpoint
+  of the platform line nearest the mean of all its platforms.
+- **IDs**: a published station keeps its ID when its N02 codes exist, operator and normalised
+  name agree and it lies within 300 m. Exceptions need a reviewed entry in
+  `scripts/lib/station-inputs.ts` naming the checks that fail. Other stations use
+  `sk:station:jp:ksj-<lowest code>`. A later N02 edition must be matched against this catalogue
+  in the same way, because a new line can change the lowest code.
+- **Lines and new operators** use a hash of the source's own name as slug. `relatedLineIds` links
+  to the Kansai and Kanto lines; a KSJ line and a service line are not the same thing.
+- **市区町村**: point in polygon at source precision. When another municipality lies within 50 m,
+  or none contains the point, the code is `null` and the candidates are listed.
+- **Borders** are simplified per shared edge at three levels (0.0035°, 0.0005°, 0.00007°). They
+  are for display and look-up, not legal boundaries.
+- **Source correction**: one N02-25 rail section has 路線名 and 運営会社 exchanged
+  (`src/source-corrections.ts`). Nothing else is altered; names are not translated.
+
+Build, checks, PostGIS import and deployment: `scripts/tiles/README.md`.

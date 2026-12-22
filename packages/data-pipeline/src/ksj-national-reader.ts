@@ -90,6 +90,124 @@ export function readKsjNationalRailSections(zipPath: string): KsjNationalRailArc
   return { entryName, sections };
 }
 
+/** One N02 `Station` feature: a platform polyline of one line at one station. */
+export interface KsjNationalStationFeature {
+  /** N02_001 鉄道区分コード. */
+  readonly railwayType: string;
+  /** N02_002 事業者種別コード. */
+  readonly operatorType: string;
+  /** N02_003 路線名. */
+  readonly lineName: string;
+  /** N02_004 運営会社. */
+  readonly operatorName: string;
+  /** N02_005 駅名. */
+  readonly stationName: string;
+  /** N02_005c 駅コード. */
+  readonly stationCode: string;
+  /** N02_005g グループコード: same name within 300 m; the code of the member nearest the centroid. */
+  readonly groupCode: string;
+  readonly coordinates: readonly LonLatPair[];
+}
+
+export interface KsjNationalStationArchive {
+  readonly entryName: string;
+  readonly features: readonly KsjNationalStationFeature[];
+}
+
+/** Reads every station feature of an N02 archive, in source order; a blank key field is an error. */
+export function readKsjNationalStations(zipPath: string): KsjNationalStationArchive {
+  const zip = openZipFile(zipPath);
+  const entryName = findEntry(zip, /(^|\/)UTF-8\/N02-\d+_Station\.geojson$/, 'N02 Station');
+  const fc = JSON.parse(zip.readText(entryName)) as GeoJsonLike;
+  const features = fc.features.map((feature, index): KsjNationalStationFeature => {
+    const props = feature.properties ?? {};
+    if (feature.geometry?.type !== 'LineString') {
+      throw new Error(`${entryName} #${index}: expected a LineString platform`);
+    }
+    const read = (key: string): string => {
+      const value = text(props[key]);
+      if (value === '') {
+        throw new Error(`${entryName} #${index}: ${key} is blank`);
+      }
+      return value;
+    };
+    return {
+      railwayType: read('N02_001'),
+      operatorType: read('N02_002'),
+      lineName: read('N02_003'),
+      operatorName: read('N02_004'),
+      stationName: read('N02_005'),
+      stationCode: read('N02_005c'),
+      groupCode: read('N02_005g'),
+      coordinates: feature.geometry.coordinates as LonLatPair[],
+    };
+  });
+  return { entryName, features };
+}
+
+/** One municipality (市区町村; a ward for the designated cities) of an N03 archive. */
+export interface KsjMunicipality {
+  /** N03_007 全国地方公共団体コード. `PP000` marks land no municipality owns (所属未定地). */
+  readonly code: string;
+  /** N03_001 都道府県名. */
+  readonly prefectureNameJa: string;
+  /** N03_002 北海道の振興局名. */
+  readonly subprefectureNameJa: string | null;
+  /** N03_003 郡名. */
+  readonly districtNameJa: string | null;
+  /** N03_004 市区町村名. */
+  readonly nameJa: string;
+  /** N03_005 政令指定都市の行政区名. */
+  readonly wardNameJa: string | null;
+  /** Polygons at source precision, outer ring first. */
+  readonly polygons: readonly (readonly (readonly LonLatPair[])[])[];
+}
+
+/** Reads one N03 prefecture archive, joining the features of each municipality; sorted by code. */
+export function readKsjMunicipalities(zipPath: string): {
+  readonly entryName: string;
+  readonly municipalities: readonly KsjMunicipality[];
+} {
+  const zip = openZipFile(zipPath);
+  const entryName = findEntry(zip, /N03-\d+_\d{2}\.geojson$/, 'N03 GeoJSON');
+  const fc = JSON.parse(zip.readText(entryName)) as GeoJsonLike;
+  const byCode = new Map<string, { labels: string; item: KsjMunicipality; polygons: Ring[][] }>();
+  for (const [index, feature] of fc.features.entries()) {
+    const props = feature.properties ?? {};
+    const optional = (key: string): string | null => text(props[key]) || null;
+    const code = text(props.N03_007);
+    if (!/^\d{5}$/.test(code)) {
+      throw new Error(`${entryName} #${index}: N03_007 is not a five-digit code: "${code}"`);
+    }
+    const labels = JSON.stringify(props);
+    let entry = byCode.get(code);
+    if (entry === undefined) {
+      const polygons: Ring[][] = [];
+      const item: KsjMunicipality = {
+        code,
+        prefectureNameJa: text(props.N03_001),
+        subprefectureNameJa: optional('N03_002'),
+        districtNameJa: optional('N03_003'),
+        nameJa: text(props.N03_004),
+        wardNameJa: optional('N03_005'),
+        polygons,
+      };
+      if (item.prefectureNameJa === '' || item.nameJa === '') {
+        throw new Error(`${entryName} #${index}: ${code} has no name`);
+      }
+      entry = { labels, item, polygons };
+      byCode.set(code, entry);
+    } else if (entry.labels !== labels) {
+      throw new Error(`${entryName}: ${code} has two names: ${entry.labels} and ${labels}`);
+    }
+    entry.polygons.push(...polygonsOf(feature.geometry));
+  }
+  const municipalities = [...byCode.values()]
+    .map((entry) => entry.item)
+    .sort((a, b) => (a.code < b.code ? -1 : 1));
+  return { entryName, municipalities };
+}
+
 export interface KsjPrefectureOutline {
   readonly entryName: string;
   /** Two-digit JIS prefecture code, from the municipality codes (N03_007). */

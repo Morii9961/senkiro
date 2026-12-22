@@ -1,0 +1,3 @@
+route_id,agency_id,route_short_name,route_long_name,route_type
+R1,SYN,本,架空本線 普通,2
+R2,SYN,貨,対応なし線,2

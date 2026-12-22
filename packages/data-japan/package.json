@@ -2,7 +2,7 @@
   "name": "@senkiro/data-japan",
   "version": "0.1.0",
   "private": true,
-  "description": "SENKIRO national display layer for the footprint map: all-Japan railway lines (KSJ N02-25) and prefecture outlines (KSJ N03-2026) as one PMTiles archive, with the eight-region / prefecture table. CC BY 4.0 sources; display only, no counts.",
+  "description": "SENKIRO national data: the grey display layer of the footprint map (KSJ N02-25 rail, N03-2026 prefectures) and, on demand, the national catalogue of stations, lines and municipalities with an external PMTiles pack. CC BY 4.0 sources.",
   "license": "AGPL-3.0-only",
   "type": "module",
   "sideEffects": false,
@@ -10,6 +10,30 @@
     ".": {
       "types": "./src/index.ts",
       "default": "./src/index.ts"
+    },
+    "./stations": {
+      "types": "./src/stations.ts",
+      "default": "./src/stations.ts"
+    },
+    "./lines": {
+      "types": "./src/lines.ts",
+      "default": "./src/lines.ts"
+    },
+    "./prior-ids": {
+      "types": "./src/prior-ids.ts",
+      "default": "./src/prior-ids.ts"
+    },
+    "./municipalities": {
+      "types": "./src/municipalities.ts",
+      "default": "./src/municipalities.ts"
+    },
+    "./tile-pack": {
+      "types": "./src/tile-pack.ts",
+      "default": "./src/tile-pack.ts"
+    },
+    "./gtfs": {
+      "types": "./src/gtfs.ts",
+      "default": "./src/gtfs.ts"
     },
     "./tiles/*.pmtiles": "./tiles/*.pmtiles",
     "./package.json": "./package.json"
@@ -20,6 +44,30 @@
         "types": "./dist/index.d.ts",
         "default": "./dist/index.js"
       },
+      "./stations": {
+        "types": "./dist/stations.d.ts",
+        "default": "./dist/stations.js"
+      },
+      "./lines": {
+        "types": "./dist/lines.d.ts",
+        "default": "./dist/lines.js"
+      },
+      "./prior-ids": {
+        "types": "./dist/prior-ids.d.ts",
+        "default": "./dist/prior-ids.js"
+      },
+      "./municipalities": {
+        "types": "./dist/municipalities.d.ts",
+        "default": "./dist/municipalities.js"
+      },
+      "./tile-pack": {
+        "types": "./dist/tile-pack.d.ts",
+        "default": "./dist/tile-pack.js"
+      },
+      "./gtfs": {
+        "types": "./dist/gtfs.d.ts",
+        "default": "./dist/gtfs.js"
+      },
       "./tiles/*.pmtiles": "./tiles/*.pmtiles",
       "./package.json": "./package.json"
     }
@@ -28,6 +76,7 @@
     "dist",
     "src",
     "tiles",
+    "postgis",
     "SOURCES.md"
   ],
   "scripts": {
@@ -36,14 +85,22 @@
     "lint": "biome lint --error-on-warnings .",
     "check": "biome check --error-on-warnings .",
     "test": "vitest run",
-    "data:build": "node --max-old-space-size=8192 scripts/build-japan.ts && pnpm exec biome format --write src/generated"
+    "data:build": "node --max-old-space-size=8192 scripts/build-japan.ts && pnpm exec biome format --write src/generated",
+    "national:build": "node --max-old-space-size=8192 scripts/build-national.ts",
+    "tiles:verify": "node scripts/verify-pack.ts",
+    "tiles:preview": "node scripts/preview-pack.ts",
+    "postgis": "node --max-old-space-size=6144 scripts/postgis.ts"
   },
   "dependencies": {
     "@senkiro/contracts": "workspace:*"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "0.6.3",
+    "@electric-sql/pglite-postgis": "0.3.3",
     "@senkiro/data-kansai": "workspace:*",
     "@senkiro/data-pipeline": "workspace:*",
-    "@types/node": "^24.19.4"
+    "@senkiro/domain-core": "workspace:*",
+    "@types/node": "^24.19.4",
+    "pmtiles": "^4.3.0"
   }
 }
