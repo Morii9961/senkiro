@@ -10,9 +10,9 @@
 
 ## 1. 双主控并行写区硬隔离边界（在 `P3.5-3D-V3` 收口合入 `integration/phase-4` 之前严格遵守）
 
-当前 `P3.5-3D-Coord`（Gemini 4 Neon）仍在 `integration/phase-3.5-3d` 上收口最后两单：`V3-W1-S4 R2`（Astra E235 金属质感/工业细节精修）与 `V3-W2-S1`（新宿↔原宿↔涩谷 1:1 垂直实景切片总装）及 `V3-W3` 终签。**在 `integration/phase-3.5-3d` 尚未合并进 `integration/phase-4` 之前，`P4-Coord` 与所有 P4 子代理严禁修改以下路径**：
+当前 `P3.5-3D-Coord`（Gemini 4 Neon）仍在 `integration/phase-3.5-3d` 上收口最后两单：`V3-W2-S1`（新宿↔原宿↔涩谷 1:1 垂直实景切片总装）及 `V3-W3` 终签（`V3-W1-S4 R2` 已于 `a228690` 验收合入并已同步至 `integration/phase-4`）。**在 `integration/phase-3.5-3d` 尚未最终合入 `integration/phase-4` 之前，`P4-Coord` 与所有 P4 子代理严禁修改以下路径**：
 - `packages/world-3d-runtime/**`
-- `packages/rail-3d-assets/assets/glb/v3-fleet/**`、`packages/rail-3d-assets/assets/glb/v3-station/**`、`packages/rail-3d-assets/blender-src/v3-fleet-station/**`、`packages/rail-3d-assets/src/manifests/v3-fleet-station.ts`、`packages/rail-3d-assets/tests/v3-fleet-station.test.ts`
+- `packages/rail-3d-assets/assets/glb/v3-fleet/**`、`packages/rail-3d-assets/assets/glb/v3-station/**`、`packages/rail-3d-assets/blender-src/v3-fleet-station/**`、`packages/rail-3d-assets/src/manifests/v3-fleet-station.ts`、`packages/rail-3d-assets/tests/v3-fleet-station.test.ts`（只读复用其黄金工艺源码与 GLB，P4 新车系请新建独立目录如 `packages/rail-3d-assets/assets/glb/p4-fleet/**` 与 `blender-src/p4-fleet/**`！）
 - `apps/web/src/modules/rail-3d/**`
 - `apps/web/vite.config.ts`（如需加 P4 静态映射，等 `W2-S1` 合入后再合流，或拆独立插件文件由合入时接线）
 - `docs/dispatch/phase-3.5/**`
@@ -24,10 +24,10 @@
 3. **`P4-S3` 全国远距离运价特例（特定都区市内/途中下车/分割票）+ 8 大通票回本引擎**（`packages/fare-engine/**` 新增子模块）
 4. **`P4-S4` 通票地图/回本工作台与账户同步 UI**（`apps/web/src/features/{passes,profile}/**`）
 5. **`P4-S6` 全国重点城市站内 3D 数据包与全国 `CityPackConfig`**（`packages/data-stations/{yokohama,nagoya,kobe,sapporo,hakodate,tokyo,namba}/**`、`packages/city-3d-core/src/city-packs/*.json` 新增城市配置、仓外 3D 瓦片编译脚本）
-6. **`P4-S5` 前置（非 3D 批量建模板块）**：关东/关西/全国主力全车系 **2D 席位布局 SVG**、**实车高清照片规格档案**、**棚拍展示台框架**。
+6. **`P4-S5` 全车系 1:1 精细化 3D 建模舰队（已正式解锁！）**：全车系 2D 席位布局 SVG、棚拍展示台升级、以及基于 R2 黄金工艺模板的关东/关西/全国主力全车系 1:1 3D 精模（存入新目录 `packages/rail-3d-assets/{blender-src,assets/glb}/p4-fleet/**` 或 `packages/rolling-stock/**`，严禁改动 `v3-fleet-station` 原文件）。
 
-> **⚠️ 全车系 3D Blender 批量建模硬门控（Morii 2026-12-22 裁定）**：
-> 关东/关西/全国 15–20 款主力车型的 3D Blender 批量建模，**必须等待 `P3.5-3D-V3-W1-S4 R2`（E235-000 双质感拉丝/喷砂不锈钢 PBR 与工业级外装细节精修）合并且经 Morii 亲审通过**后，抽取其黄金材质与细节工艺模板再全面开工，严禁在标杆定型前批量造车导致返工！
+> **✅ 全车系 3D Blender 批量建模已正式解锁（2026-12-22 验收通过）**：
+> `P3.5-3D-V3-W1-S4 R2`（`a228690`）已通过实车照片与 19 图独立审片（`PASS_GOLD_BENCHMARK`）并同步进 `integration/phase-4`！请直接只读抽取 `packages/rail-3d-assets/blender-src/v3-fleet-station/{steel.py,trim.py,fleet.py,kit.py,art.ps1}` 的黄金工艺（2048² 双质感拉丝/喷砂不锈钢 PBR、深绿 UV 膜清漆玻璃与陶瓷黑边、屋顶天线/车侧表示灯/乘务门扶手/铁路标贴/多面排障器、48 门叶碰撞检测与物理天空/HDRI 40-sample Cycles 审片），按**无人工体积上限 + 每车开工前必搜实车高清照片 1:1 复刻**铁律，全速铺开关东/关西/全国主力车系！
 > *(注：仓外保留的 2026-12-19 5 个 `p4-s5-preflight-*` 分支仍停留在旧工艺，仅作参考，不可直接作为新标杆覆盖。)*
 
 ---
@@ -100,5 +100,5 @@ Morii 明确授权 **`P4-Coord` 在 Claude 体系内完全自托管**：
    - `P4-S2`（Opus 5.6 `XHigh`）：`Hono + Drizzle + Better Auth` 后端与 SQLite `sync_oplog` ↔ Postgres HLC 幂等同步；
    - `P4-S3`（Opus 5.6 `XHigh` + Sonnet 5.6 `High` 测试）：特定都区市内/途中下车/分割票合法核验 + 首批 8 款通票回本引擎；
    - `P4-S6a`（Opus 5.6 `High` + Sonnet 5.6 `High` 深度调研）：京都/横滨/神户/名古屋/札幌/函馆 `CityPackConfig` 实查配置与第一批重点枢纽（横滨/名古屋/三宫/札幌/函馆/东京大手町/大阪难波）站内 3D 数据包；
-   - `P4-S5a`（Opus 5.6 `High` SVG + Sonnet 5.6 `High` 实车深度调研）：关东/关西/全国主力全车系 2D 席位布局 SVG + 实车高清规格资料库（**待 `P3.5-3D-V3-W1-S4 R2` 合入过审后再解锁 `P4-S5b` 批量 3D Blender 建模！**）。
-3. **双线汇流点**：当 `P3.5-3D-Coord` 通知 `P3.5-3D-V3`（含 `W1-S4 R2` + `W2-S1` + `W3`）封板发布后，`P4-Coord` 执行一次 `git merge --no-ff integration/phase-3.5-3d`，无缝继承完整 3D V3 实景引擎与 R2 黄金车模工艺，立刻全速开启 `P4-S5b`（全车系 1:1 精模舰队）与 `P4-S6b`（全国重点城市仓外 3D 瓦片包编译联调）！
+   - `P4-S5`（Opus 5.6 `XHigh` 首款标杆 / `High` 批产复刻 + Sonnet 5.6 `High` 实车深度调研）：直接基于已合入的 R2 黄金工艺模板（`v3-fleet-station/{steel.py,trim.py,fleet.py,kit.py}`），同步推进关东/关西/全国主力全车系 2D 席位布局 SVG、棚拍展示台升级与 1:1 精细化 3D 建模舰队（写入独立目录 `p4-fleet/**` 零冲突）！
+3. **双线汇流点**：当 `P3.5-3D-Coord` 通知 `P3.5-3D-V3`（`W2-S1` 垂直实景切片 + `W3` 终签）封板发布后，`P4-Coord` 执行一次 `git merge --no-ff integration/phase-3.5-3d`，无缝继承完整 3D V3 实景运行时与控制舱，立即全速联调 `P4-S6b`（全国重点城市仓外 3D 瓦片包编译实景接入）！

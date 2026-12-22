@@ -272,7 +272,7 @@ flowchart LR
      - 搭建零代码生成的 `Hono RPC` 服务与 `Better Auth` 自托管认证（邮箱/OAuth/Passkey）；
      - 实现客户端 SQLite `sync_oplog` ↔ 服务端 Postgres 的 **HLC 混合逻辑时钟幂等增量同步**：未登录积累的本地足迹在首次登录时零丢失合并上云，多设备离线增删自动收敛，并提供一键全量导出与彻底销户接口。
   5. **关东/关西/全国主力全车系 1:1 精细化 3D 建模舰队与车型探索升级（`packages/rolling-stock` + `packages/rail-3d-assets` + `apps/web/src/features/vehicles` · `R-16` / `[REP-05]`，2026-12-22 升级）**：
-     - **前置工艺门控**：全车系批量 3D 建模**必须待 `P3.5-3D-V3-W1-S4 R2`（E235-000 双质感金属拉丝/喷砂不锈钢与工业级外装细节精修）合入并经 Morii 亲审通过**后启动，复用该黄金工艺模板；此前可并行推进全车系 2D 席位布局 SVG、实车高清参考资料包与棚拍展示台框架；
+     - **黄金工艺标杆已解锁（2026-12-22 验收通过）**：`P3.5-3D-V3-W1-S4 R2`（`a228690`，E235-000 双质感 2048² 拉丝/喷砂不锈钢 PBR、深绿 UV 膜清漆反射玻璃、屋顶天线/车侧表示灯/乘务门扶手/铁路标贴/多面排障器与全高客室驾驶室）已通过实车对照审片（`PASS_GOLD_BENCHMARK`）并同步进 `integration/phase-4`，全车系批量 3D 建模**已正式解锁**，直接复用 `packages/rail-3d-assets/blender-src/v3-fleet-station/{steel.py,trim.py,fleet.py,kit.py,art.ps1}` 黄金工艺模板！
      - **1:1 实拍复刻与无体积上限铁律**：每款车型建模前必须主动搜索该车型正前/正侧/斜 45°/驾驶室/客室/车底/车顶/方向幕高清实拍图 1:1 复刻，**不设人为单件体积上限**（按车型独立 Draco GLB 懒加载，绝不污染 `< 200 KiB` 入口首包），使用真实 HDRI 环境与双质感金属/玻璃 PBR 审片；
      - **全车系覆盖梯队**：关东主力（E235-000、E233-0/3000、E235-1000、E259、E353、东京 Metro 17000/18000/2000、东急 2020/小田急 GSE）、关西主力（JR 225 新快速、281 Haruka、京阪 8000 双层、阪急 9300/2300、近铁 80000 Hinotori、阪神 1000、Osaka Metro 400）、中京/北海道/新干线代表（N700S、E5/H5、JR 东海 315、名铁 μ-SKY、JR 北海道 733、函馆市电 9600）；全部配备 `外观 3D | 客室漫游 | 驾驶室 | 2D 席位布局` 与棚拍级展示台。
   6. **站台动态运行设施与多规格 LED 案内系统全国复用（承接 3D V2/V3 站台生态）**：
@@ -286,7 +286,7 @@ flowchart LR
 | **P4-S2** | `worktrees/p4-hono-sync`<br>`apps/api` + `packages/sync-client` + `docker-compose.yml` | `Hono + Drizzle + Better Auth` 后端、SQLite `sync_oplog` ↔ Postgres HLC 幂等同步引擎、并发合并单测与一键自托管配置 | **Opus 5.6 (`XHigh` 同步内核 / `High` 其余)** | 后端与同步 |
 | **P4-S3** | `worktrees/p4-pass-longfare`<br>`packages/fare-engine/{long-distance,passes}` | 特定都区市内/途中下车/分割票合法核验引擎 + 首批 8 款通票规则包与多日行程回本对比引擎 | **Opus 5.6 (`XHigh` 规则引擎)** + **Sonnet 5.6 (`High` 调研/测试)** | `[REP-03]` `[REP-04]` |
 | **P4-S4** | `worktrees/p4-pass-profile-ui`<br>`apps/web/src/features/{passes,profile}` | 通票覆盖地图着色层、多日行程通票回本交互工作台、行李/通票路由偏好、账户同步与隐私主权中心 UI | **Opus 5.6 (`High`)** + **Sonnet 5.6 (`High` 测试)** | 核心产品 UI |
-| **P4-S5** | `worktrees/p4-vehicle-fleet`<br>`packages/rolling-stock` + `apps/web/src/features/vehicles` | 关东/关西/全国主力全车系 2D 席位布局 SVG + 棚拍展示台升级 + **待 `W1-S4 R2` 黄金工艺签字后**批量 1:1 精细化 3D 建模（外观/客室/驾驶室，无体积上限按需加载） | **Opus 5.6 (`XHigh` 首模 / `High` 批产复刻)** + **Sonnet 5.6 (`High` 实车深度调研/测试)** | `[REP-05]` 全车系精模 |
+| **P4-S5** | `worktrees/p4-vehicle-fleet`<br>`packages/rolling-stock` + `apps/web/src/features/vehicles` | 关东/关西/全国主力全车系 2D 席位布局 SVG + 棚拍展示台升级 + **已解锁**批量 1:1 精细化 3D 建模（直接复用 R2 黄金工艺模板，外观/客室/驾驶室，无体积上限按需加载） | **Opus 5.6 (`XHigh` 首模 / `High` 批产复刻)** + **Sonnet 5.6 (`High` 实车深度调研/测试)** | `[REP-05]` 全车系精模 |
 | **P4-S6** | `worktrees/p4-national-cities`<br>`packages/data-stations/{yokohama,nagoya,kobe,sapporo,hakodate,tokyo,namba}` + `packages/city-3d-core/src/city-packs/**` | 全国重点城市（京都/横滨/神户/名古屋/札幌/函馆/东京大手町/大阪难波）站内 3D 数据包、全国 `CityPackConfig` 清单与仓外/R2 3D 瓦片包编译发布管线 | **Opus 5.6 (`XHigh` 复杂枢纽 / `High` 常规城包)** + **Sonnet 5.6 (`High` 数据调研/测试)** | 全国城市扩张 |
 
 - **Exit Gate 4（Public Beta 里程碑达成！）**：全国铁道网与 47 都道府县制霸热力图 60fps 流畅浏览；重点都市圈（东京/大阪/京都/横滨/神户/名古屋/札幌/函馆）2D/站内 3D/仓外流式 3D 城景完整可体验；远距离都区市内与通票补票边界测试全过；双端离线并发修改后同步零丢数据；关东/关西主力全车系 1:1 精模按需加载零污染首包；`docker compose up` 可完整本地复现全栈。
