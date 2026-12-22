@@ -355,3 +355,146 @@ DEM5A、DEM10B、航拍在札幌、难波、大手町的 bbox 上全部请求成
 2026-12-22 复查三份草案与两份缺项草案里的全部 42 个网址（含 `citygmlZipUrl`、数据目录接口、归因页、Geofabrik）：39 个 200，3 个 206，无失败。
 所选 PLATEAU 图层的 tileset 与 MVT（z14）另做了逐个请求，均为 200；例外只有大阪的 `27100_tran_lod2`，它在 z14、z16 返回 404（z10 为 200），现有配置和草案都没有用它。
 Geofabrik 的 `…/japan/<区域>-latest.osm.pbf` 会 301 到现有配置使用的 `…/japan/<区域>/<区域>-latest.osm.pbf`，现有写法正确。
+
+---
+
+# 2. 公开时刻表数据许可
+
+读者：P4-S1。查阅日期 2026-12-22。
+分类按派单书的三类：**可直接使用**（不用密钥就能取到，且许可允许再分发）、**需要密钥**、**没有公开数据**。另有一种不在三类里：函馆市电“不用密钥、但许可禁止再分发”，单独标出。
+“没有公开数据”只表示查过的开放数据渠道里没有带开放许可的时刻表；运营商官网仍有网页或 PDF 时刻表。
+
+## 2.1 结论一览
+
+| 城市 | 运营商 | 分类 | 格式与来源 | 许可 | 可入库再分发 |
+|---|---|---|---|---|---|
+| 东京 | 都营地铁（含三田线大手町）、都电荒川线、日暮里・舍人线 | **可直接使用** | GTFS（ODPT 公开地址） | CC BY 4.0 | 可 |
+| 京都 | 京都市营地铁 | **可直接使用** | CSV（京都市オープンデータ） | CC BY 4.0 | 可 |
+| 神户 | 神户市营地铁 | **可直接使用** | CSV（神戸市） | CC BY 2.1 JP（交通局页面） | 可 |
+| 名古屋 | 名古屋市营地铁 | **可直接使用** | ZIP 内 XLSX（BODIK） | CC BY 4.0 | 可 |
+| 札幌 | 札幌市营地铁、市电 | **可直接使用（有保留）** | 官网 PDF；旧 GTFS（2020） | 目录标 CC BY 4.0 / CC BY | 见 §2.3 |
+| 函馆 | 函馆市电 | 免密钥，**禁止再分发** | GTFS-JP（ODPT 公开地址） | ODPT 基本ライセンス | **否** |
+| 东京 | 东京地铁（含大手町） | 需要密钥 | GTFS / JSON（ODPT） | ODPT 基本ライセンス | 否 |
+| 横滨 | 横滨市营地铁 | 需要密钥 | GTFS / JSON（ODPT） | ODPT 基本ライセンス | 否 |
+| 东京・横滨 | JR 东日本（首都圈部分线路）、京急、东急、相铁 | 需要密钥（仅比赛期间） | GTFS / JSON（ODPT Challenge 2026） | Challenge 限定ライセンス | 否，且须删除 |
+| 京都・神户・名古屋・札幌・函馆・大阪 | JR 西日本、JR 东海、JR 北海道 | 没有公开数据 | — | null | — |
+| 大阪难波 | Osaka Metro、南海、近铁、阪神 | 没有公开数据 | — | null | — |
+| 京都 | 阪急、京阪、近铁、叡山电铁、京福（岚电） | 没有公开数据 | — | null | — |
+| 神户 | 阪急、阪神、山阳、神户电铁、神户新交通 | 没有公开数据 | — | null | — |
+| 名古屋 | 名铁、近铁、青波线、Linimo | 没有公开数据 | — | null | — |
+| 横滨 | 港未来线、横滨 Seaside Line | 没有公开数据 | — | null | — |
+| 函馆 | 道南いさりび铁道 | 没有公开数据 | — | null | — |
+
+对 P4-S1 的直接含义：
+
+- 现在就能接、且能把生成结果提交进仓库的：都营、京都市营地铁、神户市营地铁、名古屋市营地铁。札幌另看 §2.3。
+- 六处枢纽里没有任何一处的时刻表能靠开放数据补齐：JR 各社和关西私铁全部缺位。按现行决定 D-03，这些只能用本地构建（`.gitignore`），或保持无数据。
+- 只有都营是标准 GTFS 且许可开放。京都、神户是 CSV，名古屋是 Excel，各需单独解析器。
+
+## 2.2 可直接使用：逐项
+
+### 都营交通（CC BY 4.0）
+
+- 数据集：<https://ckan.odpt.org/dataset/train-toei>
+- 下载：`https://api-public.odpt.org/api/v4/files/Toei/data/Toei-Train-GTFS.zip`（另有 `-Pathway.zip`）
+- 内容（用 Range 读压缩包目录和 `routes.txt` 核对）：浅草线、三田线、新宿线、大江户线、日暮里・舍人 Liner、都电荒川线。确实是轨道，不是公交。
+- 版本：`feed_version` 20261208，有效期 2026-11-21 至 2027-12-31。固定更新频率 null（数据集页未写）。
+- 署名：提供者“東京都交通局・公共交通オープンデータ協議会”，格式见数据集页链接的 FAQ。
+- 商用、再分发：CC BY 4.0 允许。
+- 时刻表 JSON 版（`r_train_timetable-toei`）同样是 CC BY 4.0。
+
+### 京都市营地铁（CC BY 4.0）
+
+- 数据集：<https://data.city.kyoto.lg.jp/dataset/00692/>（“令和８年３月１４日近鉄ダイヤ変更”版）
+- 内容：8 个 CSV（乌丸线、东西线 × 平日/土休日 × 上下行）。乌丸线文件名标 R080314，东西线文件名标 R070222，即东西线时刻沿用 2025 年 2 月版。
+- 下载方式：页面上的表单 `POST https://data.city.kyoto.lg.jp/resource/?id=21114`…`21121`，没有静态直链。本单没有提交表单下载，**列结构与编码未核对**。
+- 著作权者：京都市。更新：随改点另建新数据集编号（00666 → 00678 → 00692），自动跟踪需要抓列表页。
+- ODPT 上另有同一线路的 GTFS，但是 Challenge 期间限定、要密钥、用基本ライセンス。**用京都市门户这份，不要用 ODPT 那份。**
+
+### 神户市营地铁（CC BY）
+
+- 官方页：<https://kotsu.city.kobe.lg.jp/company/overview/open-data/subway-opendata/>，页面写明 **CC BY 2.1 JP**。
+- 同一数据在神户市目录：<https://catalog.city.kobe.lg.jp/dataset/3541-5-2-2-2-f6a28b58cd4c8777-6741f3e3e026f2c8>，目录字段只写 `cc-by`（未标版本）。两处版本写法不一致时，按发布者页面的 2.1 JP 署名。
+- 内容：西神・山手线与北神线（2025-03-15 改正）、海岸线（2026-03-14 改正），各 平日/土休日 × 东西行，另有车站地址表。
+- 格式：CSV，**CP932** 编码；横向排列（每列一班车，每行一站），不是 GTFS。
+
+### 名古屋市营地铁（CC BY 4.0）
+
+- 数据集：<https://data.bodik.jp/dataset/231002_7107070000_subway-timetable>（地下鉄駅別ポケット時刻表）
+- 内容：按线路打包的 ZIP。抽查名城线 ZIP：内含逐站的 XLSX（“平日・土休日”），29 个条目。其余线路未逐个打开。
+- 版本：东山线 2025-03-29、名城线与名港线 2025-09-29；鹤舞、樱通、上饭田三线的文件名日期是 2024-03-16、2023-09-16、2024-03-16，**是否仍为现行时刻未核对**。旧版与新版同列在一个数据集里，取文件时要按日期挑。
+- 同一目录另有“地下鉄駅別構内図”（CC BY 4.0），见 §3。
+
+## 2.3 札幌：许可开放，但数据不好用
+
+| 来源 | 许可 | 问题 |
+|---|---|---|
+| DATA-SMART CITY SAPPORO `st_time`：<https://ckan.pf-sapporo.jp/dataset/st_time> | CC BY 4.0 | 资源只是指向交通局时刻表网页的链接（`http://www.city.sapporo.jp/st/time/index.html`，现跳到逐站 PDF 页面）；目录元数据 2018 年后未改。落地网页本身没有看到 CC 标注。 |
+| HODA `gtfs-data` 中的“札幌市交通局”ZIP：<https://ckan.hoda.jp/dataset/gtfs-data> | CC BY | `feed_info` 有效期 2020-01-01 至 2020-12-31，**已过期**。内容含南北、东西、东丰三线和市电，但地铁的 `route_type` 填的是 3（公交）。目录页要求使用前填写用途表单。 |
+
+结论：可以按 CC BY 4.0 从现行 PDF 抽取并署名“札幌市”，但“目录条目的许可是否覆盖交通局网页上的 PDF”要 Morii 拍板。2020 年 GTFS 只能当结构参考。市电现行时刻表页本单没有单独打开。
+
+## 2.4 函馆市电：能下载，但不能再分发
+
+- 数据集：<https://ckan.odpt.org/dataset/hakodate_city_alllines>
+- 下载（免密钥）：`https://api-public.odpt.org/api/v4/files/odpt/HakodateCity/Alllines.zip?date=20261211`，上一版 `?date=20260815`。另有 GTFS-Realtime。
+- 内容：`routes.txt` 的 `route_type` 为 0（路面电车）；有效期 2026-12-11 至 2027-12-10。
+- 许可写法有三处：目录页写“その他ライセンス（認証なし）”；数据集说明和 `feed_info.txt` 写 **ODPT基本ライセンス**；函馆市官方页（<https://www.city.hakodate.hokkaido.jp/docs/2020052700015/>）要求同时遵守市开放数据方针（<https://www.city.hakodate.hokkaido.jp/docs/2016072200055/>，称市网站公共信息原则上 CC BY）和目录页所载许可。
+- 本单按较严的一种处理：ODPT 基本ライセンス。见 §2.6 的待决问题。
+
+## 2.5 需要密钥
+
+| 运营商 | 数据集 | 许可 | 备注 |
+|---|---|---|---|
+| 东京地铁 | `train-tokyometro`、`r_train_timetable-tokyometro` | 基本 | `https://api.odpt.org/...?acl:consumerKey=` |
+| 横滨市营地铁 | `yokohama_municipal_train`、`r_train_timetable-yokohamamunicipal` | 基本 | 当前 GTFS 有效期到 **2026-12-31**；下一版未挂出 |
+| 京都市营地铁（ODPT 版） | `kyoto_municipal_transportation_kyoto_city_subway_gtfs` | 基本 | Challenge 2026 期间限定；有 §2.2 的开放版可用，不需要它 |
+| JR 东日本 | `jreast_tokyo_area`、`jreast__r_train_timetable` | Challenge 限定 | 首都圈部分在来线，不含新干线 |
+| 京急、东急、相铁 | `keikyu__r_station_timetable`、`tokyu__r_station_timetable`、`sotetsu_train` 等 | Challenge 限定 | — |
+
+数据集页前缀：`https://ckan.odpt.org/dataset/`。
+
+## 2.6 两份 ODPT 许可的要点
+
+来源：<https://developer.odpt.org/terms/data_basic_license.html>、<https://developer.odpt.org/terms/data_basic_use_guideline.html>。这两页靠 JavaScript 渲染，本单的浏览器里显示空白，正文是从站点脚本 `static/js/main.ff98be8b.js` 里解出的；**签字决定前请 Morii 在自己的浏览器里对一遍原文**。
+
+**基本ライセンス**（2019-05-31 制定，页面所列最近改定日 2022-02-24）：
+
+| 条款 | 内容 |
+|---|---|
+| 第4条1、7 | 可以做成应用公开给用户；营利、非营利都可以 |
+| 第4条2(3) | 数据只能在“成果物”里显示 |
+| 第4条2(4) | 数据更新后应立即更新成果物（指南 2.2.2：一周内） |
+| 第8条4(1) | 禁止以第三方可再利用的状态公开、再配布、公衆送信数据及能复原大部分原数据的衍生数据（不论有偿无偿） |
+| 第13条3 | 许可终止时删除数据 |
+| 第14条1 | 数据利用者须向中心登记账号信息 |
+| 指南 2.2.1、3.1 | 显示数据取得时间；标明出处为公共交通オープンデータセンター、声明不保证准确完整；公布开发者邮箱供用户联系，不让用户直接问运营商 |
+
+对本仓库的影响：把这类数据转成 JSON 提交进 Git，或作为静态文件发给浏览器，都很可能落在第8条4(1) 里。
+
+**Challenge 限定ライセンス**（<https://developer.odpt.org/challenge_license>）：另加第4条7（在企业运营的服务上使用时必须参赛，并在比赛期间公开免费功能）；第13条：许可于 **2027-03-12** 终止，届时须停止使用并删除。JR 东日本另有特定条件（不得用于与其竞争的服务）。比赛应募期为 2026-10-01 至 2027-01-11（<https://challenge2026.odpt.org/>）。**不建议接。**
+
+## 2.7 查过哪些地方
+
+| 渠道 | 做法 | 结果 |
+|---|---|---|
+| ODPT 目录 <https://ckan.odpt.org/dataset> | 逐页读全部数据集列表（408 条） | 上面列出的轨道数据以外没有目标城市的铁道时刻表 |
+| GTFS データリポジトリ `https://api.gtfs-data.jp/v2/files` | 取全部 feed 清单后按城市筛 | 目标城市只有社区公交等，没有铁道或电车 |
+| 京都市、神户市、名古屋市（BODIK）、札幌市、横滨市、北海道（HODA）开放数据门户 | CKAN `package_search` 或数据集页 | 横滨市门户未查到地铁时刻表；大阪市门户连接失败（TLS 中断），**未查成** |
+| 联网检索 | 关西与名古屋私铁、第三部门与新交通各线名 + GTFS/オープンデータ | 没有查到公开时刻表数据 |
+
+注意：Git Bash 里的 `curl` 会把命令行上的日文转成 GBK 再发送，门户会返回错误的结果。复查时用百分号编码的 UTF-8。
+
+## 2.8 网址请求记录
+
+2026-12-22，客户端标识 `research-link-check/1.0`，大文件只用 `Range: bytes=0-99` 或分段读取压缩包目录。
+
+| 结果 | 网址 |
+|---|---|
+| 200 | §2 引用的各数据集页与官方页（ckan.odpt.org、data.city.kyoto.lg.jp/dataset/00692、kotsu.city.kobe.lg.jp、catalog.city.kobe.lg.jp、data.bodik.jp、ckan.pf-sapporo.jp、ckan.hoda.jp、developer.odpt.org 三页、api.gtfs-data.jp/v2/files） |
+| 206 | 都营 `Toei-Train-GTFS.zip` 与 `-Pathway.zip`；函馆市电 `Alllines.zip?date=20261211`；神户、名古屋、札幌 HODA 的抽查文件；`www.city.sapporo.jp/st/time/index.html`（跳到 `/st/s110/113189.html`）；challenge2026.odpt.org |
+| 403 `Require acl:consumerKey.` | 东京地铁与横滨市营地铁的 `api.odpt.org` 文件地址（不带密钥请求） |
+
+`api-public.odpt.org` 对 `HEAD` 返回 404，对 `GET`（含 Range）正常；做存活检查时不要用 `HEAD`。
+京都 `resource/?id=21114` 只对页面做过 `HEAD`（200），没有提交下载表单。
+
