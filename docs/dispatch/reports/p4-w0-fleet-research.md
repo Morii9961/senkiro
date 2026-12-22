@@ -40,14 +40,14 @@
 
 **偏离与事故**
 
-- 中途本工作树目录被清空并从 git 中注销（原因不明，非本会话命令所致的记录）。用 `git -C E:/Workteree/SENKIRO/p4-w0-contracts worktree add E:/Workteree/SENKIRO/p4-w0-fleet-research feat/p4-w0-fleet-research` 重建，丢失的未提交 E235 文稿重写。
+- 中途本工作树目录被清空并从 git 中注销（原因不明；本会话的命令记录里没有删除它的操作）。用 `git -C E:/Workteree/SENKIRO/p4-w0-contracts worktree add E:/Workteree/SENKIRO/p4-w0-fleet-research feat/p4-w0-fleet-research` 重建，丢失的未提交 E235 文稿重写。
 - 曾在工作树根目录放临时拼图页 `_contact.html`，已删除，未入库。
 - `jreast.co.jp` 的 PDF 返回 403、`j-trec` PDF 返回 404，改用其他来源。
 - 派单要求照片「Commons 优先」；N700S 车头细节与转向架另用 Impress Watch 报道页，只记链接与观察，未下载。
 
 ## 3. Verification Results (Real Runs Only)
 
-- `git diff --check c21d4c8 HEAD` → Exit `0`（在订正提交之前运行）
+- `git diff --check c21d4c8 HEAD` → Exit `0`（订正与报告提交之后再次运行）
 - 文档内 Commons 文件页链接存在性检查（Commons API，一次性脚本，仓外）→ Exit `0`，91 个链接，缺失 0。订正提交只改文字，未改链接。
 - `git log -1 --format="%(trailers:unfold)"` 每次提交后运行，均只有一行署名。
 - 未运行：`pnpm` 的任何安装、类型检查、测试、构建（本单只改文档）。
