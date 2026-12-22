@@ -1,7 +1,7 @@
 {
   "snapshot": {
-    "hash": "97b2b9b5e0a3483cfb06b0d61d17448075e3fba4",
-    "date": "2026-12-22T23:08:37+08:00",
+    "hash": "dff5f4f5973826e0ef726ce8be6dfead584379e6",
+    "date": "2026-12-22T23:12:46+08:00",
     "at": "2026-12-17T21:29:56+08:00",
     "summary": "Phase 3.5 第二轮 15 单已合入集成线，E1、E3、E4、E7、E10 已修复。余 7 个 E 项，另列 WebKit 图库风险与发布前验收。main 仍为 a489c20。",
     "path": "docs/status/project-status.json"
@@ -57,7 +57,7 @@
     }
   ],
   "phaseFour": {
-    "updatedAt": "2026-12-22T23:08:35+08:00",
+    "updatedAt": "2026-12-22T23:12:46+08:00",
     "branch": "integration/phase-4"
   },
   "environment": "Blender 5.3.1 已装好并核对（E:\\Program Files\\Blender Foundation\\Blender 5.3）",
@@ -26551,14 +26551,42 @@
             "insertions": 33,
             "deletions": 12
           }
+        },
+        {
+          "hash": "cc5cf126bfe722b7407a39a6a356b141f23e718a",
+          "parents": [
+            "97b2b9b5e0a3483cfb06b0d61d17448075e3fba4"
+          ],
+          "date": "2026-12-22T23:11:19+08:00",
+          "author": "Morii9961",
+          "subject": "docs(status): show the Yokohama and seat layout merges on the workflow atlas",
+          "shortstat": {
+            "files": 3,
+            "insertions": 748,
+            "deletions": 64
+          }
+        },
+        {
+          "hash": "dff5f4f5973826e0ef726ce8be6dfead584379e6",
+          "parents": [
+            "cc5cf126bfe722b7407a39a6a356b141f23e718a"
+          ],
+          "date": "2026-12-22T23:12:46+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): adopt the photoreal finish standard from the 3D line",
+          "shortstat": {
+            "files": 5,
+            "insertions": 101,
+            "deletions": 16
+          }
         }
       ],
       "signals": [],
       "milestones": [],
       "shortstat": {
-        "files": 39,
-        "insertions": 8110,
-        "deletions": 1741
+        "files": 47,
+        "insertions": 8959,
+        "deletions": 1821
       },
       "touched": [],
       "packages": [],
@@ -28125,7 +28153,11 @@
       "readOnly": [],
       "decisions": [
         {
-          "text": "前置：P4-S6-C、P3.5-3D-V3",
+          "text": "前置：P4-S6-C、P4-S6-E、P3.5-3D-V3",
+          "path": "docs/dispatch/phase-4/board.json"
+        },
+        {
+          "text": "地下站场使用 S6-E 套件（README §7.2）",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
@@ -28199,9 +28231,66 @@
       }
     },
     {
-      "id": "P4-S5-C",
+      "id": "P4-S6-E",
       "phase": "P4",
       "lane": "parallel-4",
+      "wave": "P4-W2",
+      "state": "waiting",
+      "title": "日本地下站台通用高精套件",
+      "branch": "feat/p4-underground-platform",
+      "base": null,
+      "declaredBase": null,
+      "worktree": "E:/Workteree/SENKIRO/p4-underground-platform",
+      "crew": [],
+      "nextCrew": "Claude",
+      "relay": null,
+      "starts": null,
+      "merges": [],
+      "commits": [],
+      "signals": [],
+      "milestones": [],
+      "shortstat": {
+        "files": 0,
+        "insertions": 0,
+        "deletions": 0
+      },
+      "touched": [],
+      "packages": [],
+      "owned": [
+        "`packages/rail-3d-assets/blender-src/p4-underground-platform/**`"
+      ],
+      "phase0Details": [],
+      "readOnly": [],
+      "decisions": [
+        {
+          "text": "前置：P4-S5-A、P3.5-3D-V3",
+          "path": "docs/dispatch/phase-4/board.json"
+        },
+        {
+          "text": "按 README §7.2 制作；开工前先给资源包契约补站台套件类别",
+          "path": "docs/dispatch/phase-4/board.json"
+        }
+      ],
+      "evidence": [],
+      "links": [
+        {
+          "path": "docs/dispatch/phase-4/BOARD.md",
+          "label": "Phase 4 看板"
+        },
+        {
+          "path": "docs/dispatch/phase-4/README.md",
+          "label": "阶段调度归档"
+        }
+      ],
+      "p4Dispatch": {
+        "role": "S6-E",
+        "executor": "Claude Opus 5.6 · High"
+      }
+    },
+    {
+      "id": "P4-S5-C",
+      "phase": "P4",
+      "lane": "parallel-5",
       "wave": "P4-W2",
       "state": "waiting",
       "title": "各类车系首款标杆与同族批产",
@@ -28233,6 +28322,10 @@
         {
           "text": "前置：P4-S5-A、P4-W0-R1",
           "path": "docs/dispatch/phase-4/board.json"
+        },
+        {
+          "text": "涂装车系启用清漆分支（README §7.1）",
+          "path": "docs/dispatch/phase-4/board.json"
         }
       ],
       "evidence": [],
@@ -28254,10 +28347,10 @@
     {
       "id": "P4-S7",
       "phase": "P4",
-      "lane": "parallel-5",
+      "lane": "parallel-6",
       "wave": "P4-W2",
       "state": "waiting",
-      "title": "各社风格的站台 LED 与动态设施",
+      "title": "各社风格的三段式站台案内板与动态设施",
       "branch": "feat/p4-station-systems",
       "base": null,
       "declaredBase": null,
@@ -28285,6 +28378,10 @@
       "decisions": [
         {
           "text": "前置：P3.5-3D-V3",
+          "path": "docs/dispatch/phase-4/board.json"
+        },
+        {
+          "text": "在 V3-W3 首版总成上换肤（README §7.3）",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
@@ -28338,6 +28435,10 @@
       "decisions": [
         {
           "text": "前置：P4-S5-C",
+          "path": "docs/dispatch/phase-4/board.json"
+        },
+        {
+          "text": "同 S5-C，按 README §7.1",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
@@ -38841,6 +38942,76 @@
         "world-3d-renderer"
       ],
       "validation": null
+    },
+    {
+      "hash": "cc5cf126bfe722b7407a39a6a356b141f23e718a",
+      "label": "docs(status): show the Yokohama and seat layout merges on the workflow atlas",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-22T23:11:19+08:00",
+      "workspaces": [
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "dff5f4f5973826e0ef726ce8be6dfead584379e6",
+      "label": "docs(phase-4): adopt the photoreal finish standard from the 3D line",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-22T23:12:46+08:00",
+      "workspaces": [
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer"
+      ],
+      "validation": null
     }
   ],
   "matrix": [
@@ -39021,7 +39192,7 @@
     }
   ],
   "kpis": {
-    "commits": 938,
+    "commits": 940,
     "merges": 124,
     "relays": 19,
     "parallelMean": 3,
