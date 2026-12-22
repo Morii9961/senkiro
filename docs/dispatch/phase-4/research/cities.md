@@ -2,6 +2,7 @@
 
 查阅日期：**2026-12-22**。调研单元：P4-W0-R3（Claude Sonnet 5.6）。
 请求方式：`curl`，客户端标识 `research-link-check/1.0`；网页与瓦片用 `HEAD`，大压缩包只用 `Range: bytes=0-99`。未注册账号，未申请密钥。
+第 2、3 节另用 Python `urllib`（同一标识）读取网页与数据包，少数页面用内置浏览器查看；各节末尾有状态记录。
 `null` 表示查过但没查到，旁边写明查过哪里。
 
 | 章节 | 内容 | 读者 |
@@ -498,3 +499,195 @@ Geofabrik 的 `…/japan/<区域>-latest.osm.pbf` 会 301 到现有配置使用�
 `api-public.odpt.org` 对 `HEAD` 返回 404，对 `GET`（含 Range）正常；做存活检查时不要用 `HEAD`。
 京都 `resource/?id=21114` 只对页面做过 `HEAD`（200），没有提交下载表单。
 
+
+---
+
+# 3. 六处枢纽的站内图来源（供 P4-S6-D）
+
+查阅日期均为 2026-12-22。横滨不在本节（由 P4-S6-A 调查）。本节只记录“图在哪里、写了什么、能不能用”，图片和 PDF 没有入库。
+
+## 3.0 结论
+
+1. **运营商站内图原则上只能读事实，不能复制。** 查到条款的运营商都限制超出法定范围的复制或转载（见 §3.7）。读取层数、检票口、换乘关系后自绘示意图是否可以接受，属于法律判断，**需要 Morii 决定**。不建议描摹、截图或把图放进仓库。
+2. **可按开放许可再利用的只有三项**：名古屋市营地铁站内图（CC BY 4.0）、国土交通省东京站周边室内地图（政府標準利用規約 2.0，下载要注册）、名古屋 ユニモール 地下街室内地图（名古屋市开放数据规约）。
+3. **没拿到的图**：JR 西日本三ノ宮、JR 难波（脚本请求 403）；都营大手町（机器人验证页）；函馆市电（未找到站内图）。这三类没有绕过访问限制。
+4. **层号不能跨运营商直接拼接。** 名古屋站的名铁与近铁对同一处换乘标了不同层号（§3.1）。模型需要自己定一套统一的高度基准，并保留各家原始层号。
+
+| 枢纽 | 拿到图的运营商 | 没拿到 | 开放许可资料 |
+|---|---|---|---|
+| 名古屋 | JR 东海、名铁、近铁、市营地铁（东山、桜通）、あおなみ线 | 无 | 地铁站内图、ユニモール |
+| 三宫 | 阪急、阪神、市营地铁（西神・山手、海岸线）、ポートライナー | JR 西日本 | 未找到 |
+| 札幌・大通 | JR 北海道（札幌）、市营地铁（さっぽろ、大通） | 无（市电停留场不在本单范围） | 未找到室内图 |
+| 函馆 | JR 北海道 | 市电 | 未找到 |
+| 东京・大手町 | JR 东日本、JR 东海、东京地铁 | 都营 | G空間室内图、都营 GTFS-Pathway |
+| 难波 | 南海、近铁、阪神、Osaka Metro | JR 西日本 | 未找到 |
+
+## 3.1 名古屋
+
+| 运营商 | 站内图 | 无障碍 | 图上日期 |
+|---|---|---|---|
+| JR 东海 | <https://railway.jr-central.co.jp/station-guide/shinkansen/nagoya/map.html> | <https://railway.jr-central.co.jp/station-guide/shinkansen/nagoya/barrier-free.html> | 图内未标；文件名含 250408 |
+| 名铁 | <https://www.meitetsu.co.jp/train/station_info/line01/station/1201.html> | <https://www.meitetsu.co.jp/train/guidance/barrier_free/> | 图片路径含 2026/06/03 |
+| 近铁 | <https://www.kintetsu.co.jp/soukatsu/kounai/pdf/nagoya.pdf> | <https://www.kintetsu.co.jp/station/station_info/pdf/Kintetsu-Nagoya_BF_01.pdf> | 2026-08-01 |
+| 市营地铁 | <https://www.kotsu.city.nagoya.jp/rp/subway/station_campus.html> | <https://www.kotsu.city.nagoya.jp/rp/subway/sublist.html?mid=SM_JP_SUBWAY_BARRIERFR> | 数据集更新 2026-08-26 |
+| あおなみ线 | <https://www.aonamiline.co.jp/train/an01-nagoya> | <https://www.aonamiline.co.jp/guidance/accessibility> | 图内未标 |
+
+开放数据：
+- 市营地铁站内图（BODIK，**CC BY 4.0**，出典写名古屋市交通局）：<https://data.bodik.jp/dataset/6f6485f7-19d9-47ec-a1bd-f740f442d2fe/resource/be6bb407-3908-4214-8ef9-869742f3733b/download/subway-stationlayout-cross.zip>。用 Range 读取，内含 `交差駅/名古屋/H08_Nagoya.pdf`（东山线）和 `S02_Nagoya.pdf`（桜通线）。
+- ユニモール 地下街室内地图：见 §3.8 的 G空間 数据集 `city-nagoya-indoor-unimall`（GeoJSON、SHP、PDF，含步行网络）。`city-nagoya-indoor-centralpark` 在荣地区，不属于名古屋站。
+
+楼层与换乘（按各图原文）：
+- **JR 东海**：图上不标层号。在来线 1～13 番线（图注：1 番线自 2019-10-01 停用），新干线 14～17 番线。中央コンコース连接桜通口与太閤通口，另有北通路、南通路。经広小路口去名铁、近铁，经太閤通南口一侧去あおなみ线。
+- **近铁**：站台 1～5 番线标 B1F，正面改札口在 M1F，地下改札口在 B1F；另有 JR 线・新干线联络改札口、名铁线联络改札口。JR 在来线、新干线、あおなみ线画在 1F。
+- **名铁**：改札层 B1F（南、中央入口专用、中央出口专用、西、北改札口），站台层 B2F（1～4 番线），B2F 有近铁线换乘口；东改札口为入口专用。
+- **东山线**：改札层有北、中、南改札口，下层岛式站台（1 藤が丘方向，2 高畑方向）；东改札口通桜通线。出入口 1～10。图上不标层号。
+- **桜通线**：西、西中、东改札口，岛式站台（3 徳重方向，4 太閤通方向），图上方画出 JR コンコース。出入口 11～13。图上不标层号。
+- **あおなみ线**：改札与コンコース之上是一座站台（1、2 番线），设 JR 线联络改札口。图上不标层号。
+
+矛盾与缺口：
+- 名铁与近铁的直接换乘口，名铁画在自家 **B2F** 站台层，近铁画在自家 **B1F** 站台层。两家层号的基准不同。
+- JR 东海、市营地铁、あおなみ线的图都没有层号；地铁站台深度为 `null`。
+
+## 3.2 三宫
+
+站名写法不同：JR 三ノ宮，阪急、阪神 神戸三宮，地铁与ポートライナー 三宮。
+
+| 运营商 | 站内图 | 无障碍 | 图上日期 |
+|---|---|---|---|
+| 阪急 | <https://www.hankyu.co.jp/station/pdf/map/sannomiya.pdf>（入口 <https://www.hankyu.co.jp/station/sannomiya.html>） | <https://www.hankyu.co.jp/station/service/facility.html?type=barrierfree> | 2026.01 |
+| 阪神 | <https://www.hanshin.co.jp/uploads/guidemap/sannomiya.pdf>（入口 <https://www.hanshin.co.jp/station/sannomiya.html>） | <https://www.hanshin.co.jp/safety/barrierfree/> | 2025-12-31 |
+| 地铁西神・山手线 | <https://kotsu.city.kobe.lg.jp/wp-content/uploads/5zce5zyw5lil6yme6aef44oa44o844k4/6aef5qel5yaf44o744oq44oq44ki44ov44oq44o85qgi5yaf5zuz/6aef5qel5yaf5zuz/s03_2025-1212-3000x1637.jpg>（车站页 <https://kotsu.city.kobe.lg.jp/subway/timetable1/sannomiya/>） | <https://kotsu.city.kobe.lg.jp/subway/barrier-free/> | 图内未标；文件名含 2025-1212 |
+| 地铁海岸线 | <https://kotsu.city.kobe.lg.jp/subway/timetable1/sannomiya-hanadokeimae/> | 同上 | 图内未标 |
+| ポートライナー | <https://www.knt-liner.co.jp/station/p01/> | <https://www.knt-liner.co.jp/company/bfree/> | 图内未标 |
+| JR 西日本 | <https://www.jr-odekake.net/eki/premises?id=0610143>（**403**，未取得） | <https://www.jr-odekake.net/eki/barrierfree?id=0610143>（对脚本返回 404，未取得） | `null` |
+
+楼层与换乘：
+- **阪急**：两座站台（1～4 番线）在改札层之上；西改札口、东改札口；出口 HW1、HW2、HE1～HE4。图上只写“7 階～改札階～1 階～地下階”，改札层和站台层的层号为 `null`。
+- **阪神**：B1F 东改札口、西改札口，B2F 1～3 番线。图上注明施工中：去 JR 的临时楼梯要过地面人行横道，一段通道封闭。
+- **西神・山手线**：改札 B1（西口、东口两处）；1 番线（新神戸方向）在 **B2**，2 番线（県庁前方向）在 **B3**，上下叠式。车站页文字与站内图一致。
+- **海岸线 三宮・花時計前**：改札 B1 一处，站台 B2。
+- **ポートライナー**：改札与コンコース 2F，站台 3F（1、2 番线）。2F 有去 JR・地铁・阪神・阪急和阪神东口方向的出口。
+
+矛盾与缺口：
+- **JR 三ノ宮没有直接取得。** 搜索引擎摘要称图上有 1F～3F、东口改札和ポートライナー改札口，并称西口改札不能协助轮椅；未核实，不要写进模型。
+- JR 站楼在施工，阪神图（2025-12-31）与阪急图（2026.01）所画的周边通道可能已经改变。
+
+## 3.3 札幌与大通
+
+| 运营商 | 站内图 | 无障碍 | 图上日期 |
+|---|---|---|---|
+| JR 北海道 札幌 | <https://www.jrhokkaido.co.jp/construction/>（页内“札幌駅構内図”） | <https://www.jrhokkaido.co.jp/network/barrier/> | 2026-10-21 |
+| 地铁 さっぽろ | <https://www.city.sapporo.jp/documents/23641/sapporo.pdf> | <https://www.city.sapporo.jp/st/s110/23584.html> | 图内只有 2024-08-03 封闭注记 |
+| 地铁 大通 | <https://www.city.sapporo.jp/documents/23641/oodooriekikounaizu355.pdf> | 同上 | 图内未标年份 |
+
+索引页：<https://www.city.sapporo.jp/st/s110/23641.html>。JR 车站检索页 <https://www.jrhokkaido.co.jp/network/station/station.html> 上札幌站的“構内図”链到施工页。
+
+楼层与换乘：
+- **JR 札幌**：图只画地上 1 階和地下 1 階。西改札口、东改札口在 1F；南北线方向、东丰线方向的通道在 B1；东侧一部电梯、楼梯和扶梯标为不可用。高架站台层和番线不在这张图上，为 `null`。
+- **さっぽろ（南北线 N06、东丰线 H07）**：图是一层コンコース平面，不标层号；出口编号在 2～24 之间，没有 1、7、12；4、5 番出口自 2024-08-03 封闭；出口 11 一侧通札幌駅前通地下歩行空間，出口 2、18 通 JR 札幌站。
+- JR 北海道 2024-01-18 公告给出一个层号：地铁东丰线コンコース在 **B2**，经临时通路通往 JR（<https://www.jrhokkaido.co.jp/construction/pdf/information20240118.pdf>）。同日另一公告称札幌站东西コンコース将分阶段缩窄，工程约到 2027 年（<https://www.jrhokkaido.co.jp/CM/Info/press/pdf/20240118_KO_turohukuinsyukusyou.pdf>）。
+- **大通（N07、T09、H08）**：按图右侧 B1～B4 标线读取：B1 コンコース（オーロラタウン、ポールタウン）；B2 南北线站台与东西线コンコース；B3 东西线站台与东丰线コンコース；B4 东丰线站台。层号线是斜向引线，**P4-S6-D 使用前应对照原图再核一次**。图上红字：3 番出口 7/9 起关闭，4、9 番出口 5/8 起关闭（未写年份）。
+
+矛盾与缺口：
+- 札幌站一带处于新干线和再开发施工期，任何图都有时效。
+- JR 图和市营地铁图用的是两套画法，只有 B1、B2 的个别通道能对上。
+
+## 3.4 函馆
+
+| 运营商 | 站内图 | 无障碍 |
+|---|---|---|
+| JR 北海道 函馆 | <https://www.jrhokkaido.co.jp/network/station/images/104.jpg>（入口 <https://www.jrhokkaido.co.jp/network/station/station.html>） | <https://www.jrhokkaido.co.jp/network/barrier/>、<https://www.ecomo-rakuraku.jp/ja/station/%E5%87%BD%E9%A4%A8/> |
+| 市电 函館駅前 | `null` | `null` |
+
+- JR 函馆站：改札口、站台在同一层（尽头式 1～8 番线），上层是店铺和通道，有电梯和扶梯；出入口有中央口、西口、北口。图上不标层号和日期。
+- 道南いさりび鉄道使用同一车站：图上 1～3 番线标有上磯・木古内方向。
+- 市电函館駅前停留场是路面停留场，没有找到站内图。查过：函馆市站点检索结果（搜索）、ecomo 的“函館駅前（函館）”页（404）。改修内容和时间为 `null`。停留场到 JR 站之间的联络方式为 `null`。
+
+## 3.5 东京与大手町
+
+| 运营商 | 站内图 | 无障碍 | 图上日期 |
+|---|---|---|---|
+| JR 东日本 东京 | <https://www.jreast.co.jp/estation/stations/1039.html> | 同页内 | 2026.12（图署名交通新聞社） |
+| JR 东海 东京 | <https://railway.jr-central.co.jp/station-guide/shinkansen/tokyo/map.html> | <https://railway.jr-central.co.jp/station-guide/shinkansen/tokyo/barrier-free.html> | 图内未标；文件名含 260123 |
+| 东京地铁 东京（丸ノ内线 M17） | <https://www.tokyometro.jp/station/tokyo/yardmap/index_print.html> | <https://www.tokyometro.jp/station/tokyo/accessibility/index.html> | 2026.9 |
+| 东京地铁 大手町 | <https://www.tokyometro.jp/station/otemachi/yardmap/index_print.html> | <https://www.tokyometro.jp/station/otemachi/accessibility/index.html> | 2026.6 |
+| 都营 大手町（三田线 I09） | <https://www.kotsu.metro.tokyo.jp/subway/stations/otemachi.html>（机器人验证页，未取得） | 同左 | `null` |
+
+JR 东日本和东京地铁的图片文件直接请求返回 403；本单是在内置浏览器里打开官方页面查看的，没有保存图片。
+
+楼层与换乘：
+- **JR 东京**：官方页分 1F、M2F、2F、B1F、京葉线（B4～B2）、总武线（B5～B4）和立体图。在来线 1～10 番线、新干线 14～23 番线在地上；总武・横须贺线在地下深层（立体图标“地下 5 階”）；京叶线站台标“地下 4 階”，经联络通道连接。改札口有丸の内北・中央・南口，八重洲北・中央・南口，日本橋口，地下北・中央・南口，京葉地下丸の内口和八重洲口。丸ノ内线画在地下 1 层通路之下。
+- **东京地铁东京站**：B1F 中央改札、北改札，B2F 站台（1 荻窪方向，2 池袋方向），出口 M1～M14。
+- **大手町**：一张立体图包含丸ノ内线 M18、东西线 T09、千代田线 C11、半蔵門线 Z08 和都营三田线 I09。图上散标 B1F、B2F、B3F：丸ノ内线站台侧标 B2F，半蔵門线一带标 B3F，C 区通道标 B1F，东西线西侧改札层标 B2F。千代田线、三田线站台的层号图上没有直接标出，为 `null`。B6、B7、B8a 等出口标“閉鎖中”。
+
+开放数据：
+- 国土交通省“東京駅周辺屋内地図（令和 2 年度版）”：见 §3.8。政府標準利用規約 2.0（与 CC BY 4.0 兼容），须注明出处和加工。Shapefile、GeoPDF、PDF；**下载要用户注册，本单没有下载**。仕样书示例文件名含丸ノ内线大手町站，实际覆盖范围未核实。数据年份是 2020，改建后的部分会过时。
+- 都营 GTFS-Pathway（CC BY 4.0，<https://api-public.odpt.org/api/v4/files/Toei/data/Toei-Train-GTFS-Pathway.zip>）：用 Range 读取，`levels.txt` 18 行、`pathways.txt` 2860 条，但**大手町只有 1 个 stop、0 条 pathway**。
+
+矛盾与缺口：
+- 各图日期相差半年（2026.6～2026.12）。
+- JR 东海图只在个别处标 1F、B1F，没有完整层号。
+- 东京与大手町之间的地下步行通道，本单没有找到覆盖全段的运营商图。
+
+## 3.6 难波
+
+| 运营商 | 站内图 | 无障碍 | 图上日期 |
+|---|---|---|---|
+| 南海 难波 | <https://www.nankai.co.jp/sites/default/files/2026-03/namba260328.pdf>（入口 <https://www.nankai.co.jp/traffic/station/namba.html>） | <https://www.nankai.co.jp/traffic/station/barrier-free.html> | 文件名含 260328 |
+| 近铁 大阪难波 | <https://www.kintetsu.co.jp/soukatsu/kounai/pdf/nanba.pdf> | <https://www.kintetsu.co.jp/station/station_info/pdf/Osaka-Namba_BF_01.pdf> | 2026-03-14 |
+| 阪神 大阪难波 | <https://www.hanshin.co.jp/uploads/guidemap/osakanamba.pdf>（入口 <https://www.hanshin.co.jp/station/osakanamba.html>） | <https://www.hanshin.co.jp/safety/barrierfree/> | 2025-11-17 |
+| Osaka Metro（御堂筋 M20、四つ橋 Y15、千日前 S16） | <https://subway.osakametro.co.jp/station_guide/station/M20_%E3%81%AA%E3%82%93%E3%81%B0_%E6%A7%8B%E5%86%85%E5%9B%B3.pdf> | <https://subway.osakametro.co.jp/barriafree/> | 图内未标 |
+| JR 难波 | <https://www.jr-odekake.net/eki/premises?id=0620833>（**未请求**；该站点对脚本返回 403） | `null` | `null` |
+
+楼层与换乘：
+- **南海**：3F 站台（番号 0～9）与 3F 北改札口；2F 中央改札口、南改札口；1F；B1F 通往地铁、近铁、阪神方向。高架站。
+- **近铁、阪神**（同一座车站）：B1F なんばウォーク，B2F コンコース与东、西改札口，B3F 1～3 番线。两家的图层号一致。
+- **Osaka Metro**：图不标层号。三线站台经コンコース和连络通路相连；四つ橋线与千日前线的无障碍换乘要经两部电梯和连络通路。御堂筋线的南北改札为入口专用，南南改札为出口专用。26-D 出入口因なにわ筋线工程自 2022-05-29 封闭，预定到 2032-03 末。
+- 南海与地铁的无障碍换乘路线在 Osaka Metro 图上写明（4 号出入口斜坡，经南海难波站 B1 电梯），标注时间 8:30～20:00。
+
+矛盾与缺口：
+- Osaka Metro 三线站台层号为 `null`。大阪市另有无障碍地图 PDF（<https://www.city.osaka.lg.jp/toshikeikaku/cmsfiles/contents/0000369/369380/nanba01(202606).pdf>），本单只核对状态码，没有读内容。
+- JR 难波未取得。搜索摘要称改札在 B1，但 PDF 日期在两处摘要里不同（2021-03-13 与 2017-09-29），未核实。
+
+## 3.7 使用条款
+
+| 运营商 | 条款页 | 读到的要点 |
+|---|---|---|
+| JR 东海 | <https://jr-central.co.jp/policy/> | 超出法定范围的复制、转载不允许 |
+| JR 东日本 | <https://www.jreast.co.jp/en/site/rules.html/> | 同上 |
+| JR 北海道 | <https://www.jrhokkaido.co.jp/other/goriyou.html> | 同上 |
+| 名铁 | <https://www.meitetsu.co.jp/site_policy/index.html> | 同上 |
+| 近铁 | <https://www.kintetsu.co.jp/toppage/annai.html> | 同上 |
+| あおなみ线 | <https://www.aonamiline.co.jp/site-policy> | 同上 |
+| 名古屋市交通局网站 | <https://www.kotsu.city.nagoya.jp/rp/WEBSITE/TRP0001814.htm> | 网站内容同上；**BODIK 上的站内图另按 CC BY 4.0 提供** |
+| 阪急 | <https://www.hankyu.co.jp/sitepolicy/index.html> | 同上 |
+| 阪神 | <https://www.hanshin.co.jp/terms/> | 同上 |
+| 札幌市 | <https://www.city.sapporo.jp/s014/4286.html> | 私人使用、引用等法定情形之外，复制、转用前须向主管课咨询 |
+| 函馆市 | <https://www.city.hakodate.hokkaido.jp/docs/2014021000114/> | 同上（开放数据除外） |
+| 东京地铁 | <https://www.tokyometro.jp/terms/index.html> | 同上 |
+| 南海 | <https://www.nankai.co.jp/terms.html> | 同上 |
+| Osaka Metro | <https://www.osakametro.co.jp/site_info.php> | 同上 |
+| 神户市 | <https://www.city.kobe.lg.jp/a57337/homepage/rule.html> | 市网站规约链接的 PDF 据搜索摘要允许注明出处后自由使用；是否适用于交通局子域 `kotsu.city.kobe.lg.jp` 不明，该子域标注保留全部权利。按不可复用处理 |
+| ポートライナー | `null` | 首页、车站页和 `/guide/` 未找到条款页 |
+| JR 西日本 | `null` | 脚本请求 403 |
+| 都营 | <https://www.kotsu.metro.tokyo.jp/riyo/>（机器人验证页） | 搜索摘要称除私人使用和引用外不得复制；未核实 |
+
+## 3.8 开放室内数据
+
+| 数据 | 页面 | 许可 |
+|---|---|---|
+| 東京駅周辺屋内地図 | <https://www.geospatial.jp/ckan/dataset/mlit-indoor-tokyo-r2>（许可 PDF <https://www.geospatial.jp/ckan/dataset/eb79c194-3f26-4c41-9b48-6664f4684ebc/resource/8428e025-d4db-4d30-917e-fc0bc4d1b866/download/license.pdf>） | 政府標準利用規約 2.0 |
+| ユニモール 屋内地図 | <https://www.geospatial.jp/ckan/dataset/city-nagoya-indoor-unimall> | 名古屋市开放数据规约（默认 CC BY 4.0） |
+| セントラルパーク 屋内地図（荣地区） | <https://www.geospatial.jp/ckan/dataset/city-nagoya-indoor-centralpark> | 同上 |
+
+G空間情報センター 检索札幌、三宮、難波、大阪、函館的室内地图，结果为 0。
+
+## 3.9 网址状态记录
+
+本节引用的 76 个网址于 2026-12-22 逐个请求（客户端标识 `research-link-check/1.0`）。
+
+- 带 `Range: bytes=0-99` 请求：66 个返回 200 或 206。
+- 东京地铁和 JR 东日本的 7 个页面在这种请求下返回 403；改用与前面抓取页面相同的请求头（`Accept-Language: ja`，不带 Range）后返回 200，其中两个在连接中断后重试一次。
+- JR 西日本（`www.jr-odekake.net`）：`premises?id=0610143` 403，`barrierfree?id=0610143` 404，`premises?id=0620833` 403。
+
+正文里提到但不在上面计数内的受阻情况：都营地铁页面返回机器人验证页；函馆 ecomo 的“函館駅前”页 404。
