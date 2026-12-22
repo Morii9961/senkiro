@@ -2,9 +2,9 @@
 
 > 由 `render-board.mjs` 从 `board.json` 生成，不要手改本文件。
 
-更新时间：2026-12-22 23:12 · 集成线：`integration/phase-4` · 主控：P4-Coord (Claude Opus 5.6)
+更新时间：2026-12-23 03:43 · 集成线：`integration/phase-4` · 主控：P4-Coord (Claude Opus 5.6)
 
-共 19 单：等前置 9 · 进行中 4 · 已合入 6
+共 19 单：等前置 9 · 进行中 3 · 已合入 7
 
 ## W0 · 契约与调研
 
@@ -13,7 +13,7 @@
 | [P4-W0-S1](w0-s1-contracts.md) | 冻结同步、通票与长距离运价、仓外资源包三组契约 | Opus 5.6 · XHigh | `feat/p4-w0-contracts` | 无 | 已合入 `3e02cf8` |  |
 | [P4-W0-R1](w0-r1-fleet-research.md) | 首批六款车型的实车照片、尺寸与席位来源 | Sonnet 5.6 · High | `feat/p4-w0-fleet-research` | 无 | 已合入 `aeb6308` |  |
 | [P4-W0-R2](w0-r2-fare-research.md) | 都区市内、途中下车、分割票条文与 8 款通票官方条款 | Sonnet 5.6 · High | `feat/p4-w0-fare-research` | 无 | 已合入 `c238932` |  |
-| [P4-W0-R3](w0-r3-city-research.md) | 重点城市 PLATEAU、GTFS/ODPT 许可与站内图来源 | Sonnet 5.6 · High | `feat/p4-w0-city-research` | 无 | 进行中 |  |
+| [P4-W0-R3](w0-r3-city-research.md) | 重点城市 PLATEAU、GTFS/ODPT 许可与站内图来源 | Sonnet 5.6 · High | `feat/p4-w0-city-research` | 无 | 已合入 `108c3c2` |  |
 
 ## W1 · 首批并行
 
@@ -25,7 +25,7 @@
 | [P4-S5-A](s5-a-e235-1000.md) | 抽取 R2 工艺模板，交付 E235-1000 | Opus 5.6 · High | `feat/p4-fleet-e235-1000` | 无 | 进行中 |  |
 | [P4-S5-B](s5-b-seat-layout.md) | 2D 席位布局数据与 SVG | Opus 5.6 · High | `feat/p4-seat-layout` | 无 | 已合入 `7cd30ca` |  |
 | [P4-S6-A](s6-a-yokohama.md) | 横滨六社复合体站内 3D 数据包 | Opus 5.6 · XHigh | `feat/p4-hub-yokohama` | 无 | 已合入 `c893d31` |  |
-| P4-S6-C | 京都、横滨、神户、名古屋、函馆等城市的 CityPackConfig | Opus 5.6 · High | `feat/p4-city-packs` | P4-W0-R3 | 等前置 |  |
+| [P4-S6-C](s6-c-city-packs.md) | 京都、横滨、名古屋与大阪难波的 CityPackConfig | Opus 5.6 · High | `feat/p4-city-packs` | P4-W0-R3 | 等前置 | 神户、函馆没有 PLATEAU 数据，合流后另开一单 |
 
 ## W2 · 界面、实景与批产
 
