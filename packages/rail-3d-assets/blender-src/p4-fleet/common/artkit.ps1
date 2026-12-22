@@ -1,4 +1,5 @@
 # Drawing helpers shared by every series art.ps1. Dot-source after setting $OutputDir.
+[void][IO.Directory]::CreateDirectory($OutputDir)
 # Fonts are rasterised into the textures and never distributed.
 $ErrorActionPreference='Stop'
 Add-Type -AssemblyName System.Drawing
