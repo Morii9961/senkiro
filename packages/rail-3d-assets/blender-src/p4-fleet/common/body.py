@@ -25,8 +25,10 @@ def side_window(m, x, s, w, depth=1.465, h=.98, y=2.42, r=.064, lining=1.365,
     metal = edge if corner == "rubber" else ring(w, h, r, depth + .0008)
     for i, (a, b, c) in enumerate(metal):
         if i % 9:
+            start = len(m.faces)
             m.face(corner, [metal[i - 1], metal[i],
                             (x + (w / 2 if a > x else -w / 2), y + (h / 2 if b > y else -h / 2), c)])
+            m.face_out(start, s)
     m.join("rubber", edge, inner)
     m.join("alloy", inner, ring(w - .046, h - .046, r - .02, lining))
     pane = ring(w - .078, h - .078, r - .026, depth - .007)

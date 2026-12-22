@@ -125,6 +125,20 @@ def audit(car, folder):
             hit, p, _, _, o, _ = ray((x + dx, y + 1.70, z + dz), (x + dx, y - .5, z + dz))
             assert hit and p.z < y + .25, (key, "blocked step", x, y, z, dx, dz, o and o.name, p.z)
             assert dx or dz or abs(p.z - y) < .003, (key, "tread height", x, y, z, p.z)
+    # Outer steel carries a normal map, so its outermost sheet has to face outwards.
+    for o in bpy.context.scene.objects:
+        if o.type != "MESH" or not o.name.startswith(("body_shell", "side_glazing", "deck_shell", "door_L", "door_R")):
+            continue
+        steel = {i for i, m in enumerate(o.data.materials) if m.name in ("mat_v3_dull", "mat_v3_brushed")}
+        turn, back = o.matrix_world.to_3x3(), o.matrix_world.inverted()
+        for poly in o.data.polygons:
+            c, n = o.matrix_world @ poly.center, turn @ poly.normal
+            if poly.material_index not in steel or abs(c.y) < 1.3 or n.y * c.y > -.5 * abs(c.y):
+                continue
+            # Inner faces of the skin and sill boxes may point inwards: the same mesh covers them.
+            out = Vector((0, 1 if c.y > 0 else -1, 0))
+            covered = o.ray_cast(back @ (c + out * .0002), back.to_3x3() @ out, distance=.15)[0]
+            assert covered, (key, o.name, "steel faces inwards", tuple(round(v, 3) for v in (c.x, c.z, -c.y)))
     # Cast across the car. Only the two panes may be hit: no backing plate, no wall.
     for x, y in want["glazing"]:
         z, hits = -2, []

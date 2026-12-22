@@ -56,7 +56,7 @@ def curved_side(m, glass, deck, s, side):
     curve = Curve(spec["curve"])
     a0, a1 = curve.arc(spec["window"]["y0"]), curve.arc(spec["window"]["y1"])
     mid, h, r = (a0 + a1) / 2, a1 - a0, spec["window"]["r"]
-    depth = spec["depth"]
+    depth, start = spec["depth"], len(m.faces)
     panes = [p for p in spec["panes"] if side in p.get("sides", "LR")]
 
     def P(x, a, d):
@@ -81,6 +81,7 @@ def curved_side(m, glass, deck, s, side):
                     m.face(k, [P(p["x"] + u, mid + v, d), P(p["x"] + u2, mid + v2, d), corner])
             edge = q
         grid(k, edge, deck["to"], 0, curve.length, d, 18)
+    m.face_out(start, s)
     for p in panes:
         x, w = p["x"], p["w"]
 
@@ -183,10 +184,12 @@ def well(m, deck):
     edge = [(0, top), (0, (top + low + r) / 2)] + arc
     left, right = [(a + u, y) for u, y in edge], [(b - u, y) for u, y in edge]
     for s in BOTH:
+        start = len(m.faces)
         for y0, y1 in ((top, top - .03), (top - .03, low + r)):
             m.strip("dull", *[[(x, y, s * side(y)) for y in (y0, y1)] for x in (a, b)])
         for (u0, y0), (u1, y1) in zip(arc, arc[1:]):
             m.face("dull", [(a + u0, y0, s * side(y0)), (b - u0, y0, s * side(y0)), (b - u1, y1, s * side(y1)), (a + u1, y1, s * side(y1))])
+        m.face_out(start, s)
         m.box("seam", (a + b) / 2, top - .031, s * 1.4676, b - a, .004, .002)
         for i in range(1, 5):
             x = a + (b - a) * i / 5

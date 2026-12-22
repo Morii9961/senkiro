@@ -41,7 +41,9 @@ def leaf(m, spec, x, c, d, s):
         m.box(spec.get("core", "alloy"), x + d * (a + b) / 2, cy, s * 1.435, b - a, dy, .034, .002)
         quad = ((a, y0), (b, y0), (b, y1), (a, y1))
         uv = [(u / w, (v - 1.13) / 1.85) for u, v in quad] if out["uv"] == "leaf" else None
+        start = len(m.faces)
         m.face(out["material"], [(x + d * u, v, s * 1.453) for u, v in quad], uv)
+        m.face_out(start, s)
         if spec.get("inner"):
             m.face(spec["inner"], [(x + d * u, v, s * 1.4165) for u, v in quad[::-1]])
     for a in (.0065, w - .0065):

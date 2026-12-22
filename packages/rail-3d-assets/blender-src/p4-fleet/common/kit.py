@@ -198,6 +198,18 @@ class Batch:
         self.faces.append(range(start, len(self.verts)))
         self.attrs.append((self.slots.index(k), uv))
 
+    def face_out(self, start, s):
+        """Turn steel added since start towards the side s: its normal map and its smoothing need that."""
+        for i in range(start, len(self.faces)):
+            index, uv = self.attrs[i]
+            if self.slots[index] not in STEEL:
+                continue
+            at = self.faces[i]
+            pts = self.verts[at.start:at.stop]  # Blender axes: +Z of the model is -Y
+            if s * sum(a[2] * b[0] - a[0] * b[2] for a, b in zip(pts, pts[1:] + pts[:1])) > 0:
+                self.verts[at.start:at.stop] = pts[::-1]
+                self.attrs[i] = index, uv and uv[::-1]
+
     def box(self, k, x, y, z, w, h, d, r=0, steps=2, tilt=0):
         for f in block(w, h, d, r, steps):
             self.face(k, [(x + a * cos(tilt) - b * sin(tilt), y + a * sin(tilt) + b * cos(tilt), z + c)
