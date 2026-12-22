@@ -22,7 +22,12 @@ import {
   syncOpLog,
   visitedStations,
 } from './schema.ts';
-import { buildJourneyBackup, type EntityWinner, resolveStorableOps } from './sync-fold.ts';
+import {
+  buildJourneyBackup,
+  type EntityWinner,
+  readStorableState,
+  resolveStorableOps,
+} from './sync-fold.ts';
 import { rekeyConflictingOp } from './sync-log.ts';
 import { createInstallationId } from './sync-state.ts';
 import { comparable } from './ticket-connection-coverage.ts';
@@ -338,8 +343,8 @@ function ridesOf(tables: JourneyBackup): Map<string, TableRide> {
 /**
  * Only operations are synced, so whatever the tables hold beyond them would silently stay
  * behind: a restored backup may carry rides without their history, or tickets whose stored
- * operation is no longer valid. Such rows get an operation of their own. The other way round,
- * entities that only the log knows appear in the tables. Returns the number of new operations.
+ * operation is no longer valid. Such rows get an operation of their own. Where the tables are
+ * merely behind the log, they catch up. Returns the number of new operations.
  */
 export async function reconcileLogWithTables(
   connection: LocalDbConnection,
@@ -351,7 +356,12 @@ export async function reconcileLogWithTables(
   const logged = buildJourneyBackup(tables.opLog);
   const mentioned = new Set(tables.opLog.map(({ entityId }) => entityId));
   const opIds = new Set(tables.opLog.map(({ opId }) => opId));
+  const behind = { ride: new Set<string>(), ticket: new Set<string>() };
   let written = 0;
+
+  /** Whether the log already holds this state, which then lost to a later operation. */
+  const isLogged = (entityId: string, matches: (op: SyncOpLogEntry) => boolean) =>
+    mentioned.has(entityId) && tables.opLog.some((op) => op.entityId === entityId && matches(op));
 
   async function record(
     entityType: 'ride' | 'ticket',
@@ -361,7 +371,7 @@ export async function reconcileLogWithTables(
   ) {
     written += 1;
     if (mentioned.has(entityId)) {
-      // The log says something else, but this is what the user sees here now.
+      // The log never held this, but it is what the user sees here now.
       await appendSyncOperation(db, installationId, now, entityType, entityId, payload);
       return;
     }
@@ -393,6 +403,11 @@ export async function reconcileLogWithTables(
     if (comparable(actual) === comparable(loggedRides.get(id))) {
       continue;
     }
+    const states = (op: SyncOpLogEntry) => ridesOf(buildJourneyBackup([op])).get(id);
+    if (isLogged(id, (op) => comparable(states(op)) === comparable(actual))) {
+      behind.ride.add(id);
+      continue;
+    }
     const { ride, rideSegments: segments, visitedStations: visits } = actual;
     const codes = new Set(visits.flatMap(({ municipalityCode }) => municipalityCode ?? []));
     await record(
@@ -416,14 +431,33 @@ export async function reconcileLogWithTables(
   const actualTickets = new Set<string>();
   for (const ticket of tables.tickets) {
     actualTickets.add(ticket.id);
-    if (comparable(ticket) !== comparable(loggedTickets.get(ticket.id))) {
+    if (comparable(ticket) === comparable(loggedTickets.get(ticket.id))) {
+      continue;
+    }
+    const matches = (op: SyncOpLogEntry) => {
+      const state = readStorableState(op);
+      // A deleted ride clears the link in the table only.
+      const rideId = ticket.rideId ?? (state?.kind === 'ticket' ? state.ticket.rideId : null);
+      return (
+        state?.kind === 'ticket' && comparable(state.ticket) === comparable({ ...ticket, rideId })
+      );
+    };
+    if (isLogged(ticket.id, matches)) {
+      behind.ticket.add(ticket.id);
+    } else {
       await record('ticket', ticket.id, ticket, 0);
     }
   }
-  await materialize(
-    connection,
-    new Set([...loggedRides.keys()].filter((id) => !actualRides.has(id))),
-    new Set([...loggedTickets.keys()].filter((id) => !actualTickets.has(id))),
-  );
+  for (const id of loggedRides.keys()) {
+    if (!actualRides.has(id)) {
+      behind.ride.add(id);
+    }
+  }
+  for (const id of loggedTickets.keys()) {
+    if (!actualTickets.has(id)) {
+      behind.ticket.add(id);
+    }
+  }
+  await materialize(connection, behind.ride, behind.ticket);
   return written;
 }

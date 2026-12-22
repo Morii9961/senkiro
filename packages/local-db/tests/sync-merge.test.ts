@@ -236,19 +236,37 @@ describe('reconciling tables and log', () => {
     expect(await reconcile()).toBe(0);
   });
 
-  it('prefers what the tables show over a log that says something else', async () => {
+  it('keeps a row that the log never held, and lets a logged deletion happen', async () => {
     const [a, b] = [rideId('a'), rideId('b')];
     await merge([syncOp(1, 'ride', a, rideFacts(a)), syncOp(2, 'ride', b, rideFacts(b))]);
     await driver.execute('UPDATE ride_records SET notes = ? WHERE id = ?', ['restored', a]);
     await createJourneyDb(driver)
       .insert(syncOpLog)
       .values([syncOp(3, 'ride', b, null)]);
-    expect(await reconcile()).toBe(2);
+    expect(await reconcile()).toBe(1);
     const after = await contents();
-    expect(after.rides.map(({ id, notes }) => [id, notes])).toEqual([
-      [a, 'restored'],
-      [b, null],
+    expect(after.rides.map(({ id, notes }) => [id, notes])).toEqual([[a, 'restored']]);
+    expect(after).toEqual(expected(after.opLog));
+  });
+
+  it('catches up instead where the log merely went on', async () => {
+    const [a, b, t] = [rideId('a'), rideId('b'), ticketId('t')];
+    await merge([
+      syncOp(1, 'ride', a, rideFacts(a, { notes: 'old' }, { municipality: 'old' })),
+      syncOp(2, 'ride', b, rideFacts(b)),
+      syncOp(3, 'ticket', t, ticket(t, b)),
     ]);
+    await driver.execute('UPDATE commemorative_tickets SET ride_id = NULL');
+    await createJourneyDb(driver)
+      .insert(syncOpLog)
+      .values([
+        syncOp(4, 'ride', a, rideFacts(a, { notes: 'new' }, { municipality: 'new' })),
+        syncOp(5, 'ride', rideId('c'), null),
+      ]);
+    expect(await reconcile()).toBe(0);
+    const after = await contents();
+    expect(after.rides.map(({ notes }) => notes)).toEqual(['new', null]);
+    expect(after.tickets.map((row) => row.rideId)).toEqual([b]);
     expect(after).toEqual(expected(after.opLog));
   });
 
