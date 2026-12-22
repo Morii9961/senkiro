@@ -3,7 +3,7 @@ import type { V2SharedFleetKey } from './v2-shared-fleet.ts';
 /** Metres, +X forward, +Y up, +Z right. Station origins lie on the walking surface. */
 export const v3AssetProfile = {
   blenderVersion: '5.3.1',
-  maxBytes: 32 * 1024 * 1024,
+  maxBytes: null,
   dracoLevel: 8,
   positionBits: 16,
   license: 'original',

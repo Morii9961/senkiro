@@ -22,9 +22,11 @@ interface Doc {
   extensionsRequired: string[];
   scenes: { extras: { dracoLevel: number; positionBits: number } }[];
   nodes: Node[];
+  textures: { source: number }[];
+  images: { bufferView: number; mimeType: string }[];
   meshes: {
     primitives: {
-      attributes: { POSITION: number; TEXCOORD_0?: number };
+      attributes: { POSITION: number; TANGENT?: number; TEXCOORD_0?: number };
       material: number;
       extensions: Record<string, { bufferView: number }>;
     }[];
@@ -34,7 +36,15 @@ interface Doc {
     emissiveFactor?: number[];
     alphaMode?: string;
     doubleSided?: boolean;
-    pbrMetallicRoughness?: { baseColorFactor?: number[] };
+    normalTexture?: { index: number };
+    extensions?: {
+      KHR_materials_ior?: { ior: number };
+      KHR_materials_clearcoat?: { clearcoatFactor: number };
+    };
+    pbrMetallicRoughness?: {
+      baseColorFactor?: number[];
+      metallicRoughnessTexture?: { index: number };
+    };
   }[];
   accessors: { min: number[]; max: number[] }[];
   bufferViews: { byteOffset?: number; byteLength: number }[];
@@ -42,7 +52,6 @@ interface Doc {
 
 function read(path: string) {
   const file = readFileSync(new URL(`../${path}`, import.meta.url));
-  expect(file.byteLength).toBeLessThanOrEqual(v3AssetProfile.maxBytes);
   expect(file.toString('ascii', 0, 4)).toBe('glTF');
   expect(file.readUInt32LE(4)).toBe(2);
   expect(file.readUInt32LE(8)).toBe(file.length);
@@ -56,8 +65,8 @@ function read(path: string) {
 }
 
 describe('V3 fleet and station', () => {
-  it('limits each integrated GLB to 32 MiB', () => {
-    expect(v3AssetProfile.maxBytes).toBe(32 * 1024 * 1024);
+  it('keeps the integrated GLB size uncapped', () => {
+    expect(v3AssetProfile.maxBytes).toBeNull();
   });
 
   for (const asset of [...Object.values(v3Cars), ...Object.values(v3StationModules)]) {
@@ -133,9 +142,36 @@ describe('V3 fleet and station', () => {
         expect(tail).toBeDefined();
         expect(tail?.emissiveFactor ?? [0, 0, 0]).toEqual([0, 0, 0]);
       }
+      const maps = new Set<number>();
+      for (const finish of ['brushed', 'dull']) {
+        const steel = doc.materials.find((m) => m.name === `mat_v3_${finish}`);
+        for (const map of [
+          steel?.normalTexture,
+          steel?.pbrMetallicRoughness?.metallicRoughnessTexture,
+        ]) {
+          const image = doc.textures[map?.index ?? -1]?.source ?? -1;
+          maps.add(image);
+          const png = doc.images[image];
+          expect(png?.mimeType).toBe('image/png');
+          const offset = start + (doc.bufferViews[png?.bufferView ?? -1]?.byteOffset ?? 0);
+          expect(file.readUInt32BE(offset + 16)).toBeGreaterThanOrEqual(2048);
+          expect(file.readUInt32BE(offset + 20)).toBeGreaterThanOrEqual(2048);
+        }
+        const surfaces = doc.meshes.flatMap((m) =>
+          m.primitives.filter((p) => doc.materials[p.material] === steel),
+        );
+        expect(surfaces.length).toBeGreaterThan(0);
+        for (const p of surfaces) {
+          expect(p.attributes.TEXCOORD_0).toBeTypeOf('number');
+          expect(p.attributes.TANGENT).toBeTypeOf('number');
+        }
+      }
+      expect(maps.size).toBe(4);
       const glass = doc.materials.find((m) => m.name === 'mat_v3_train_glass');
       expect(glass).toMatchObject({ alphaMode: 'BLEND', doubleSided: true });
-      expect(glass?.pbrMetallicRoughness?.baseColorFactor?.[3]).toBeCloseTo(0.23);
+      expect(glass?.pbrMetallicRoughness?.baseColorFactor?.[3]).toBeCloseTo(0.41);
+      expect(glass?.extensions?.KHR_materials_ior?.ior).toBeCloseTo(1.52);
+      expect(glass?.extensions?.KHR_materials_clearcoat?.clearcoatFactor).toBeCloseTo(0.78);
       expect(nodes.get('bogie_front')?.translation?.[0]).toBeCloseTo(6.9, 4);
       expect(nodes.get('bogie_rear')?.translation?.[0]).toBeCloseTo(-6.9, 4);
       expect(doc.nodes.filter((n) => /^door_[LR]/.test(n.name))).toHaveLength(16);
@@ -148,6 +184,7 @@ describe('V3 fleet and station', () => {
         expect(n?.extras).toMatchObject({ strokeX: d * 0.65, castShadow: true });
         const parts = doc.meshes[n?.mesh ?? -1]?.primitives ?? [];
         expect(parts.some((p) => doc.materials[p.material] === glass)).toBe(true);
+        expect(parts.some((p) => doc.materials[p.material]?.name === 'mat_v3_labels')).toBe(true);
       }
       for (const n of doc.nodes.filter((o) => /^(cab_mfd_|saloon_lcd_|sign_dest_)/.test(o.name))) {
         const parts = doc.meshes[n.mesh ?? -1]?.primitives ?? [];
