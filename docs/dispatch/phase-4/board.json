@@ -5,7 +5,7 @@
   "integration_branch": "integration/phase-4",
   "integration_worktree": "E:/SENKIRO/worktrees/integration-phase-4",
   "fork": "38ba910",
-  "updated_at": "2026-12-22T13:40:07+08:00",
+  "updated_at": "2026-12-22T23:01:51+08:00",
   "units": [
     {
       "id": "P4-W0-S1",
@@ -20,11 +20,15 @@
       "report": "docs/dispatch/reports/p4-w0-contracts.md",
       "depends_on": [],
       "owned_paths": [
-        "packages/contracts/**"
+        "packages/contracts/**",
+        "docs/01-domain-contract-v1.0.md",
+        "packages/route-engine/tests/benchmark.test.ts"
       ],
-      "status": "in_progress",
+      "status": "merged",
       "launch": "c21d4c8",
-      "session": "local_f4de8798-11dd-477d-b6a5-2e2a007cf347"
+      "session": "local_f4de8798-11dd-477d-b6a5-2e2a007cf347",
+      "head": "0ed9f6e",
+      "merge": "3e02cf8"
     },
     {
       "id": "P4-W0-R1",
@@ -41,9 +45,11 @@
       "owned_paths": [
         "docs/dispatch/phase-4/research/fleet-batch-1.md"
       ],
-      "status": "in_progress",
+      "status": "merged",
       "launch": "c21d4c8",
-      "session": "local_cad6d3eb-b87a-405a-a721-21e5b3fb3c1c"
+      "session": "local_cad6d3eb-b87a-405a-a721-21e5b3fb3c1c",
+      "head": "b460acd",
+      "merge": "aeb6308"
     },
     {
       "id": "P4-W0-R2",
@@ -60,9 +66,11 @@
       "owned_paths": [
         "docs/dispatch/phase-4/research/fare-and-passes.md"
       ],
-      "status": "in_progress",
+      "status": "merged",
       "launch": "c21d4c8",
-      "session": "local_e4bb0c1a-83a8-45f3-89b0-c260516bc551"
+      "session": "local_e4bb0c1a-83a8-45f3-89b0-c260516bc551",
+      "head": "06ab8bb",
+      "merge": "c238932"
     },
     {
       "id": "P4-W0-R3",
@@ -98,11 +106,15 @@
       "owned_paths": [
         "packages/data-japan/**",
         "packages/data-pipeline/src/ksj-national-*.ts",
+        "packages/data-pipeline/src/index.ts",
+        "packages/data-pipeline/tests/ksj-national*",
         "scripts/tiles/**"
       ],
-      "status": "in_progress",
+      "status": "merged",
       "launch": "c21d4c8",
-      "session": "local_8319596c-c435-4475-9475-de92dedf5e2b"
+      "session": "local_8319596c-c435-4475-9475-de92dedf5e2b",
+      "head": "8b28884",
+      "merge": "fe71cff"
     },
     {
       "id": "P4-S2",
@@ -113,7 +125,7 @@
       "trailer": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
       "branch": "feat/p4-hono-sync",
       "worktree": "E:/Workteree/SENKIRO/p4-hono-sync",
-      "brief": null,
+      "brief": "docs/dispatch/phase-4/s2-sync-backend.md",
       "report": "docs/dispatch/reports/p4-hono-sync.md",
       "depends_on": [
         "P4-W0-S1"
@@ -121,9 +133,12 @@
       "owned_paths": [
         "apps/api/**",
         "packages/sync-client/**",
+        "packages/local-db/**",
         "docker-compose.yml"
       ],
-      "status": "planned"
+      "status": "in_progress",
+      "launch": "8eae0fc",
+      "session": "local_3f0a176c-3ca1-403d-b961-aa968e82dc67"
     },
     {
       "id": "P4-S3",
@@ -134,7 +149,7 @@
       "trailer": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
       "branch": "feat/p4-pass-longfare",
       "worktree": "E:/Workteree/SENKIRO/p4-pass-longfare",
-      "brief": null,
+      "brief": "docs/dispatch/phase-4/s3-pass-longfare.md",
       "report": "docs/dispatch/reports/p4-pass-longfare.md",
       "depends_on": [
         "P4-W0-S1",
@@ -143,7 +158,9 @@
       "owned_paths": [
         "packages/fare-engine/**"
       ],
-      "status": "planned"
+      "status": "in_progress",
+      "launch": "8eae0fc",
+      "session": "local_a2474c07-e8b6-46ea-95d7-2a491f8ec484"
     },
     {
       "id": "P4-S5-A",
