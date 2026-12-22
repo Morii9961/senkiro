@@ -121,6 +121,25 @@ function bayMatrix(
   return m;
 }
 
+/**
+ * The board draws with `"Noto Sans JP", monospace`. Where only the kanji of that family are loaded,
+ * digits fall through to a hairline monospace whose strokes slip between the diodes ("11 cars" reads
+ * "1 cars"). A bold sans-serif keeps every stroke at least two diodes wide.
+ */
+function keepLatinSolid(image: unknown): void {
+  const canvas = image as { getContext?: (type: '2d') => CanvasRenderingContext2D | null } | null;
+  const ctx = canvas?.getContext?.('2d');
+  const native = ctx && Object.getOwnPropertyDescriptor(Object.getPrototypeOf(ctx), 'font');
+  if (!ctx || !native?.set || !native.get) {
+    return;
+  }
+  Object.defineProperty(ctx, 'font', {
+    configurable: true,
+    get: () => native.get?.call(ctx),
+    set: (font: string) => native.set?.call(ctx, font.replace('monospace', 'Arial, sans-serif')),
+  });
+}
+
 /** Platforms, canopies, boards, clocks and signals placed on the mapped platform faces. */
 export class StationLayer {
   readonly group = new THREE.Group();
@@ -468,6 +487,8 @@ export class StationLayer {
         uvOrigin: 'top_left',
         materialOptions: { apertureOnlyUv: true },
       });
+      keepLatinSolid(controller.texture.image);
+      controller.setState(this.#boardState(run, 12, null));
       this.#o.registry.trackDisposable(controller);
       this.#o.registry.trackMaterial(controller.material);
       this.#o.registry.trackTexture(controller.texture);

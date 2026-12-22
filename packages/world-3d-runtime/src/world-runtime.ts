@@ -132,6 +132,8 @@ const SHADOW_SIZE: Readonly<Record<QualityTier, number>> = {
   compat: 1024,
 };
 const SKY_RADIUS_M = 9000;
+/** A flight between two stations is over well within this. */
+const HEADING_S = 8;
 const LAMP_GAIN = 4.2;
 /** Clear sky at noon lights a surface about a fifth as strongly as the sun does. */
 const SUN_GAIN = 2.3;
@@ -232,6 +234,8 @@ export class WorldRuntime {
   readonly #six: SixViewCamera;
   readonly #sunTarget = new THREE.Object3D();
   readonly #sunDirection = new THREE.Vector3(0, 1, 0);
+  /** Station the person asked for while the eye is still on its way: it wins over the nearest. */
+  #headingFor: { readonly hubId: string; leftS: number } | null = null;
   readonly #lastEye = new THREE.Vector3();
   #eyeSpeed = 0;
   #chaseAligned = false;
@@ -503,6 +507,7 @@ export class WorldRuntime {
     this.#sky = this.#updateSky();
     this.#world.run.jumpTo(this.#hubId);
     this.#world.run.update(0);
+    this.#headingFor = { hubId: this.#hubId, leftS: HEADING_S };
     this.setViewMode(options.startMode ?? 'chase_360');
     if (this.#six.mode === 'free_fly') {
       // Open above the station itself, not somewhere on the way to it.
@@ -510,6 +515,9 @@ export class WorldRuntime {
       for (let t = 0; t < 12; t += 0.1) {
         this.#six.update(0.1, this.#cameraWorld());
       }
+    } else {
+      // Place the eye now: until the first frame it would report the scene origin as its position.
+      this.#six.update(1 / 60, this.#cameraWorld());
     }
     this.resize();
   }
@@ -518,7 +526,9 @@ export class WorldRuntime {
 
   setViewMode(mode: SixViewMode): void {
     if (mode === 'platform_walk') {
-      const spot = this.#world.platformSpot(this.#nearestHub() ?? this.#hubId);
+      const spot = this.#world.platformSpot(
+        this.#headingFor?.hubId ?? this.#nearestHub() ?? this.#hubId,
+      );
       this.#six.setMode('platform_walk', spot ?? {});
     } else if (mode === 'free_fly') {
       this.#six.setMode('free_fly');
@@ -570,6 +580,7 @@ export class WorldRuntime {
       throw new RangeError(`No hub ${hubId} in this city.`);
     }
     this.#hubId = hubId;
+    this.#headingFor = { hubId, leftS: HEADING_S };
     this.#world.run.jumpTo(hubId);
     this.#world.run.update(0);
     if (this.#six.mode === 'free_fly') {
@@ -728,6 +739,12 @@ export class WorldRuntime {
       this.#sky = this.#updateSky();
     }
     const poses = run.kinematics.cars;
+    if (this.#headingFor) {
+      this.#headingFor.leftS -= dt;
+      if (this.#headingFor.leftS <= 0 || this.#nearestHub() === this.#headingFor.hubId) {
+        this.#headingFor = null;
+      }
+    }
     this.#lastEye.copy(camera.position);
     this.#six.update(dt, this.#cameraWorld());
     this.#eyeSpeed = dt > 0 ? this.#lastEye.distanceTo(camera.position) / dt : 0;
@@ -787,7 +804,7 @@ export class WorldRuntime {
    * a daylight scene is never brightened as if it were dusk.
    */
   #meteredLuminance(night: number, inside: boolean): number {
-    const measured = (this.#meter.value ?? 0.18) * (1 + 1.1 * night) * (inside ? 1.35 : 1);
+    const measured = (this.#meter.value ?? 0.18) * (1 + 0.6 * night) * (inside ? 1.35 : 1);
     const brightest = 0.95 + 0.55 * smooth(12, -2, this.#sky.solar.apparentAltitudeDeg);
     return Math.max(measured, 0.18 / brightest);
   }

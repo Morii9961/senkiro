@@ -160,6 +160,15 @@ export class CorridorEnvelope {
   }
 }
 
+/** Needs `vWorldPos` and the two corridor uniforms. Every pass that draws a building uses this cut. */
+export const CORRIDOR_CUT_GLSL = /* glsl */ `{
+  vec2 senkCorridorUv = (vWorldPos.xz - uCorridorBounds.xy) * uCorridorBounds.z;
+  vec2 senkCorridor = texture2D(uCorridorMask, clamp(senkCorridorUv, 0.0, 1.0)).rg;
+  if (senkCorridor.r < 0.0 && vWorldPos.y < senkCorridor.g + ${CORRIDOR_CLEARANCE_M.toFixed(2)}) {
+    discard;
+  }
+}`;
+
 /**
  * Opens a building material along the corridor. Runs before any shading, so what is cut costs
  * nothing; the hall lining that closes the opening is built by the track layer.
@@ -187,14 +196,7 @@ export function applyCorridorOpening(
       )
       .replace(
         '#include <clipping_planes_fragment>',
-        `#include <clipping_planes_fragment>
-{
-  vec2 senkCorridorUv = (vWorldPos.xz - uCorridorBounds.xy) * uCorridorBounds.z;
-  vec2 senkCorridor = texture2D(uCorridorMask, clamp(senkCorridorUv, 0.0, 1.0)).rg;
-  if (senkCorridor.r < 0.0 && vWorldPos.y < senkCorridor.g + ${CORRIDOR_CLEARANCE_M.toFixed(2)}) {
-    discard;
-  }
-}`,
+        `#include <clipping_planes_fragment>\n${CORRIDOR_CUT_GLSL}`,
       );
   };
   material.customProgramCacheKey = () => `${previousKey}|senk-corridor-opening`;

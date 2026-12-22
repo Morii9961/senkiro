@@ -18,7 +18,7 @@ import { type ModelSource, mergeByMaterial, trackParts } from './glb-kit.ts';
 import { RoofHeightField, rasteriseRoofs } from './height-field.ts';
 import { applyGroundDetail, BALLAST_TINT, layerMaterial, scaleGroundSets } from './pbr-layers.ts';
 import { ProximityInstances } from './proximity-instances.ts';
-import { MIRROR_LAYER } from './reflection-buffers.ts';
+import { MIRROR_LAYER, matchBuildingInReflections } from './reflection-buffers.ts';
 import {
   CityTileStreamManager,
   type DrapedPayload,
@@ -531,7 +531,12 @@ export class CityLayer {
       this.#lit(tile, handle.material);
       tile.building = handle;
       tile.buildings = b.records.length;
-      this.#mesh(tile, g, handle.material, true).layers.enable(MIRROR_LAYER);
+      const buildings = this.#mesh(tile, g, handle.material, true);
+      buildings.layers.enable(MIRROR_LAYER);
+      matchBuildingInReflections(
+        buildings,
+        mask ? { mask, minX: roofs.minX, minZ: roofs.minZ, sizeM: roofs.sizeM } : null,
+      );
     }
     if (mesh.instances) {
       this.#addInstances(tile, mesh.instances);

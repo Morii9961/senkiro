@@ -4,6 +4,7 @@ import type {
   WorldRuntime,
   WorldSnapshot,
 } from '@senkiro/world-3d-runtime';
+import { useRail3dStore } from '../../features/rail-3d/rail-3d-store.ts';
 
 /** Read-only state and the same controls the HUD has, for end-to-end checks. */
 export interface World3dQaHook {
@@ -19,6 +20,8 @@ export interface World3dQaHook {
   readonly viewMode: SixViewMode | null;
   readonly gpuObjects: number;
   readonly notFound: number;
+  /** Whether leaving puts back a remembered map position (false for a direct link). */
+  readonly hasAtlasReturnSnapshot: boolean;
   /** Mounts so far, and whether the last unmount freed every tracked object. */
   readonly mounts: number;
   readonly lastDispose: ReturnType<WorldRuntime['dispose']> | null;
@@ -80,6 +83,9 @@ function hook(
     },
     get notFound() {
       return snap()?.assets.notFound ?? 0;
+    },
+    get hasAtlasReturnSnapshot() {
+      return useRail3dStore.getState().returnSnapshot !== null;
     },
     snapshot: snap,
     setViewMode: (mode) => runtime?.setViewMode(mode),

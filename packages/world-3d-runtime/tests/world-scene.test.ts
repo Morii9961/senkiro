@@ -1,6 +1,7 @@
 import { GpuResourceRegistry, isZeroGpuResourceCounts } from '@senkiro/world-3d-renderer';
 import * as THREE from 'three';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
+import { matchBuildingInReflections } from '../src/reflection-buffers.ts';
 import type { WorldScene } from '../src/world-scene.ts';
 import { buildWorld, GlbSkeletonSource, stubDocument } from './helpers.ts';
 
@@ -191,4 +192,32 @@ describe('no stand-ins', () => {
     });
     registry.disposeAll();
   }, 60_000);
+});
+
+describe('reflections', () => {
+  it('shows the same faces of a building in the reflection buffers as on screen', () => {
+    const mesh = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshStandardMaterial());
+    const mask = new THREE.Texture();
+    matchBuildingInReflections(mesh, { mask, minX: -128, minZ: -256, sizeM: 512 });
+    const pass = new THREE.ShaderMaterial({
+      side: THREE.DoubleSide,
+      uniforms: {
+        uCorridorMask: { value: null },
+        uCorridorBounds: { value: new THREE.Vector3() },
+        uCorridorCut: { value: 0 },
+      },
+    });
+    const call = (hook: 'onBeforeRender' | 'onAfterRender', material: THREE.Material) =>
+      (mesh[hook] as (...args: unknown[]) => void)(null, null, null, null, material, null);
+    call('onBeforeRender', pass);
+    expect(pass.side).toBe(THREE.FrontSide);
+    expect(pass.uniforms.uCorridorCut?.value).toBe(1);
+    expect(pass.uniforms.uCorridorMask?.value).toBe(mask);
+    expect(pass.uniforms.uCorridorBounds?.value.toArray()).toEqual([-128, -256, 1 / 512]);
+    // The next object drawn with the same shared material is neither cut nor culled.
+    call('onAfterRender', pass);
+    expect(pass.side).toBe(THREE.DoubleSide);
+    expect(pass.uniforms.uCorridorCut?.value).toBe(0);
+    expect(() => call('onBeforeRender', mesh.material)).not.toThrow();
+  });
 });

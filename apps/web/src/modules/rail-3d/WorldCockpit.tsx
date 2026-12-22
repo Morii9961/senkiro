@@ -48,6 +48,13 @@ const resume: { hour: number; mode: SixViewMode; quality: QualityTier; hub: stri
   hub: EXPLORER_HUB_ID,
 };
 
+/** A `camera` in the link, such as "back to the train" from the station, picks the first view. */
+const LINKED_VIEW: Readonly<Record<NonNullable<Rail3dSlotProps['camera']>, SixViewMode>> = {
+  forward: 'cab_look',
+  side_window: 'door_window',
+  platform_side: 'platform_walk',
+};
+
 interface Fault {
   readonly kind: Rail3dFallbackKind;
   readonly detail: string;
@@ -60,6 +67,9 @@ function faultOf(error: Error): Fault {
     }
     if (error.code === 'CONTEXT_LOST') {
       return { kind: 'context_lost', detail: error.message };
+    }
+    if (error.code === 'ASSET_MISSING' && error.detail?.includes('/packs/')) {
+      return { kind: 'bad_tile', detail: error.message };
     }
   }
   return { kind: 'runtime_error', detail: error.message };
@@ -88,7 +98,8 @@ const clock = (hour: number): string => {
 };
 
 export function WorldCockpit(props: Rail3dSlotProps) {
-  const { corridor, lang, onExitToAtlas, onEnterShinjukuStation, onOpenShinjukuFallback } = props;
+  const { corridor, camera, lang, onExitToAtlas, onEnterShinjukuStation, onOpenShinjukuFallback } =
+    props;
   const m = WORLD_3D_MESSAGES[lang];
   const host = useRef<HTMLDivElement>(null);
   const runtime = useRef<WorldRuntime | null>(null);
@@ -156,7 +167,7 @@ export function WorldCockpit(props: Rail3dSlotProps) {
       ...worldSource(),
       quality: resume.quality,
       localHour: resume.hour,
-      startMode: resume.mode,
+      startMode: camera ? LINKED_VIEW[camera] : resume.mode,
       startHubId: resume.hub,
       reducedMotion: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false,
       events: {

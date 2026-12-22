@@ -1,5 +1,6 @@
 import type { GpuResourceRegistry, ScreenSpaceReflectionPass } from '@senkiro/world-3d-renderer';
 import * as THREE from 'three';
+import { CORRIDOR_CUT_GLSL } from './corridor-envelope.ts';
 
 /** Everything is on layer 0; mirrors (curtain walls, water) are on this layer as well. */
 export const MIRROR_LAYER = 2;
@@ -13,6 +14,7 @@ attribute float aFacade;
 varying float vFacade;
 #endif
 varying vec3 vN;
+varying vec3 vWorldPos;
 void main() {
   #ifdef SENK_MIRROR
     vFacade = aFacade;
@@ -22,15 +24,21 @@ void main() {
   vN = transformedNormal;
   #include <begin_vertex>
   #include <project_vertex>
+  vWorldPos = (modelMatrix * vec4(transformed, 1.0)).xyz;
 }`;
 const FRAGMENT = /* glsl */ `
 layout(location = 0) out vec4 outNormal;
 layout(location = 1) out vec4 outMask;
 varying vec3 vN;
+varying vec3 vWorldPos;
+uniform sampler2D uCorridorMask;
+uniform vec3 uCorridorBounds;
+uniform float uCorridorCut;
 #ifdef SENK_MIRROR
 varying float vFacade;
 #endif
 void main() {
+  if (uCorridorCut > 0.5) ${CORRIDOR_CUT_GLSL}
   float mirror = 0.0;
   #ifdef SENK_MIRROR
     mirror = step(6.5, vFacade);
@@ -38,6 +46,56 @@ void main() {
   outNormal = vec4(normalize(vN) * 0.5 + 0.5, mix(1.0, 0.07, mirror));
   outMask = vec4(mirror);
 }`;
+
+/** Where a building tile is opened for the railway. */
+export interface ReflectionOpening {
+  readonly mask: THREE.Texture;
+  readonly minX: number;
+  readonly minZ: number;
+  readonly sizeM: number;
+}
+
+/**
+ * A building must have the same visible faces in these buffers as on screen: open where the railway
+ * passes, and nothing of its walls seen from behind. Otherwise a wall that is not drawn stays there
+ * as an invisible mirror in front of the track.
+ */
+export function matchBuildingInReflections(
+  mesh: THREE.Mesh,
+  opening: ReflectionOpening | null,
+): void {
+  const uniformsOf = (material: THREE.Material) => {
+    const shader = material as THREE.ShaderMaterial;
+    if (!shader.isShaderMaterial || !shader.uniforms.uCorridorCut) {
+      return null;
+    }
+    shader.uniformsNeedUpdate = true;
+    return shader.uniforms as Record<
+      'uCorridorMask' | 'uCorridorBounds' | 'uCorridorCut',
+      THREE.IUniform
+    >;
+  };
+  mesh.onBeforeRender = (_renderer, _scene, _camera, _geometry, material) => {
+    const u = uniformsOf(material);
+    if (!u) {
+      return;
+    }
+    material.side = THREE.FrontSide;
+    if (opening) {
+      u.uCorridorMask.value = opening.mask;
+      u.uCorridorBounds.value.set(opening.minX, opening.minZ, 1 / opening.sizeM);
+      u.uCorridorCut.value = 1;
+    }
+  };
+  mesh.onAfterRender = (_renderer, _scene, _camera, _geometry, material) => {
+    const u = uniformsOf(material);
+    if (u) {
+      material.side = THREE.DoubleSide;
+      u.uCorridorMask.value = null;
+      u.uCorridorCut.value = 0;
+    }
+  };
+}
 
 /** Half-resolution normal, roughness, mirror mask and depth for the screen-space reflections. */
 export class ReflectionBuffers {
@@ -64,6 +122,11 @@ export class ReflectionBuffers {
           vertexShader: VERTEX,
           fragmentShader: FRAGMENT,
           defines,
+          uniforms: {
+            uCorridorMask: { value: null },
+            uCorridorBounds: { value: new THREE.Vector3() },
+            uCorridorCut: { value: 0 },
+          },
           side: THREE.DoubleSide,
         }),
       );
