@@ -1,7 +1,7 @@
 {
   "snapshot": {
-    "hash": "33f7d25326312446664cad02e7100ef6992ec576",
-    "date": "2026-12-21T21:29:51+08:00",
+    "hash": "780ef314a011c2ba85ad8c7e9cdae42295638268",
+    "date": "2026-12-22T12:21:21+08:00",
     "at": "2026-12-17T21:29:56+08:00",
     "summary": "Phase 3.5 第二轮 15 单已合入集成线，E1、E3、E4、E7、E10 已修复。余 7 个 E 项，另列 WebKit 图库风险与发布前验收。main 仍为 a489c20。",
     "path": "docs/status/project-status.json"
@@ -18271,14 +18271,70 @@
             "insertions": 222,
             "deletions": 17
           }
+        },
+        {
+          "hash": "b314c32346523016ef2d033a82277207f911db13",
+          "parents": [
+            "33f7d25326312446664cad02e7100ef6992ec576"
+          ],
+          "date": "2026-12-21T21:34:18+08:00",
+          "author": "Morii9961",
+          "subject": "docs(status): refresh workflow-atlas for V3-W0 merge & Wave 1 Swarm launch",
+          "shortstat": {
+            "files": 3,
+            "insertions": 669,
+            "deletions": 95
+          }
+        },
+        {
+          "hash": "51f0ff8dbeb4ee048edb48a88466b19bd189758e",
+          "parents": [
+            "847ef11abc5220c199b6c6ae59798ada2957913b"
+          ],
+          "date": "2026-12-21T22:42:44+08:00",
+          "author": "Morii9961",
+          "subject": "chore(3d-v3): relock pnpm-lock and record P3.5-3D-V3-W1-S2 merge",
+          "shortstat": {
+            "files": 5,
+            "insertions": 35,
+            "deletions": 5
+          }
+        },
+        {
+          "hash": "18ddde57659ebfcb388cff8858a9cbc83a1c4764",
+          "parents": [
+            "af0957557a62d2adb07bfb7399f5eacb06e56c61"
+          ],
+          "date": "2026-12-21T23:09:11+08:00",
+          "author": "Morii9961",
+          "subject": "docs(dispatch): record P3.5-3D-V3-W1-S4 R1 acceptance merge",
+          "shortstat": {
+            "files": 4,
+            "insertions": 7,
+            "deletions": 5
+          }
+        },
+        {
+          "hash": "780ef314a011c2ba85ad8c7e9cdae42295638268",
+          "parents": [
+            "044c156099d13fbde8dd49f1a7475206bb569af1"
+          ],
+          "date": "2026-12-22T12:21:21+08:00",
+          "author": "Morii9961",
+          "subject": "chore(3d-v3): relock Wave 1 4/4 closure and release V3-W2-S1 & W1-S4 R2",
+          "shortstat": {
+            "files": 7,
+            "insertions": 162,
+            "deletions": 19
+          }
         }
       ],
       "signals": [],
       "milestones": [],
       "shortstat": {
-        "files": 327,
-        "insertions": 30710,
-        "deletions": 5444
+        "files": 346,
+        "insertions": 31583,
+        "deletions": 5568
       },
       "touched": [],
       "packages": [],
@@ -25373,48 +25429,131 @@
       "phase": "P3.5-R3",
       "lane": "parallel-1",
       "wave": "V3-W1",
-      "state": "ready",
+      "state": "merged",
       "title": "多城市离线 3D 城市编译器（PLATEAU CityGML + OSM + GSI 5m DEM + 航拍图集 → 256m 瓦片 + Worker 流式）与东京西首包",
       "branch": "feat/p35-3dv3-city-compiler",
-      "base": null,
-      "declaredBase": null,
+      "base": "b314c32346523016ef2d033a82277207f911db13",
+      "declaredBase": "b314c32346523016ef2d033a82277207f911db13",
       "worktree": "E:/Workteree/SENKIRO/p35-3dv3-city-compiler",
-      "crew": [],
-      "nextCrew": "Claude",
+      "crew": [
+        "Claude"
+      ],
+      "nextCrew": null,
       "relay": null,
-      "starts": null,
-      "merges": [],
-      "commits": [],
+      "starts": "7f6b8d308cf5b6eee8d4469802634691ddc781e6",
+      "merges": [
+        {
+          "hash": "044c156099d13fbde8dd49f1a7475206bb569af1",
+          "parents": [
+            "f1962ef81b448f9497e150884e53a8ec30266d85",
+            "e465054f07e38becc710ba00371375f133f364d8"
+          ],
+          "date": "2026-12-22T12:11:51+08:00",
+          "author": "Morii9961",
+          "subject": "Merge branch 'feat/p35-3dv3-city-compiler' into integration/phase-3.5-3d (P3.5-3D-V3-W1-S1)",
+          "kind": "unit",
+          "label": "多城市离线 3D 编译器、Worker 流式瓦片层与 53 瓦片/5,040 栋东京西实编包",
+          "packages": [
+            "city-3d-compiler"
+          ]
+        }
+      ],
+      "commits": [
+        {
+          "hash": "7f6b8d308cf5b6eee8d4469802634691ddc781e6",
+          "parents": [
+            "b314c32346523016ef2d033a82277207f911db13"
+          ],
+          "date": "2026-12-21T22:28:28+08:00",
+          "author": "Morii9961",
+          "subject": "docs(dispatch): pause P3.5-3D-V3-W1-S1 city compiler on quota",
+          "shortstat": {
+            "files": 1,
+            "insertions": 20,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "dc76501769b8c1768c63b950c3f218ca2f610d6c",
+          "parents": [
+            "7f6b8d308cf5b6eee8d4469802634691ddc781e6"
+          ],
+          "date": "2026-12-22T08:08:43+08:00",
+          "author": "Morii9961",
+          "subject": "feat(city-3d-compiler): add the city-agnostic offline city compiler (M1)",
+          "shortstat": {
+            "files": 49,
+            "insertions": 10451,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "91506c8714a19b256f99604f315a7d0317fbd11d",
+          "parents": [
+            "dc76501769b8c1768c63b950c3f218ca2f610d6c"
+          ],
+          "date": "2026-12-22T08:40:05+08:00",
+          "author": "Morii9961",
+          "subject": "feat(city-3d-compiler): add worker tile streaming and the first city pack (M2)",
+          "shortstat": {
+            "files": 235,
+            "insertions": 6005,
+            "deletions": 20
+          }
+        },
+        {
+          "hash": "e465054f07e38becc710ba00371375f133f364d8",
+          "parents": [
+            "91506c8714a19b256f99604f315a7d0317fbd11d"
+          ],
+          "date": "2026-12-22T08:40:28+08:00",
+          "author": "Morii9961",
+          "subject": "docs(dispatch): hand over P3.5-3D-V3-W1-S1 city compiler (M3)",
+          "shortstat": {
+            "files": 1,
+            "insertions": 104,
+            "deletions": 18
+          }
+        }
+      ],
       "signals": [],
       "milestones": [
         {
           "id": "M1",
-          "label": "离线多城市编译器核心（地形 + PLATEAU 建筑 + OSM 共面贴地 + 航拍图集 + 6 方向 3D GI 探针烘焙）与多城市单测（东京/大阪/札幌）",
-          "path": "docs/dispatch/phase-3.5/3d-v3/v3-w1-s1-city-compiler.md",
-          "hashes": [],
-          "recorded": false
+          "label": "",
+          "path": "docs/dispatch/reports/p35-3dv3-city-compiler.md",
+          "hashes": [
+            "dc76501769b8c1768c63b950c3f218ca2f610d6c"
+          ],
+          "recorded": true
         },
         {
           "id": "M2",
-          "label": "浏览器 Worker 解码器、流式 LRU 调度器与 `tokyo-yamanote-west` 实编走廊瓦片包落盘验证",
-          "path": "docs/dispatch/phase-3.5/3d-v3/v3-w1-s1-city-compiler.md",
-          "hashes": [],
-          "recorded": false
+          "label": "",
+          "path": "docs/dispatch/reports/p35-3dv3-city-compiler.md",
+          "hashes": [
+            "91506c8714a19b256f99604f315a7d0317fbd11d"
+          ],
+          "recorded": true
         },
         {
           "id": "M3",
-          "label": "全仓类型/Lint 校验与交接",
-          "path": "docs/dispatch/phase-3.5/3d-v3/v3-w1-s1-city-compiler.md",
-          "hashes": [],
-          "recorded": false
+          "label": "",
+          "path": "docs/dispatch/reports/p35-3dv3-city-compiler.md",
+          "hashes": [
+            "e465054f07e38becc710ba00371375f133f364d8"
+          ],
+          "recorded": true
         }
       ],
       "shortstat": {
-        "files": 0,
-        "insertions": 0,
-        "deletions": 0
+        "files": 286,
+        "insertions": 16580,
+        "deletions": 38
       },
-      "touched": [],
+      "touched": [
+        "city-3d-compiler"
+      ],
       "packages": [],
       "owned": [
         "docs/**"
@@ -25422,11 +25561,20 @@
       "phase0Details": [],
       "readOnly": [],
       "decisions": [],
-      "evidence": [],
+      "evidence": [
+        {
+          "path": "docs/dispatch/reports/p35-3dv3-city-compiler.md",
+          "text": "| `pnpm check` | `0` | Biome 检查 1,067 个文件无修正；`turbo run typecheck` 23/23 |"
+        }
+      ],
       "links": [
         {
           "path": "docs/dispatch/phase-3.5/3d-v3/v3-w1-s1-city-compiler.md",
           "label": "派单书"
+        },
+        {
+          "path": "docs/dispatch/reports/p35-3dv3-city-compiler.md",
+          "label": "交接报告"
         },
         {
           "path": "docs/dispatch/phase-3.5/3d-v3/README.md",
@@ -25443,8 +25591,8 @@
       ],
       "r3Dispatch": {
         "role": "V3-W1-S1",
-        "executor": "Claude Opus 5.5",
-        "status": "released"
+        "executor": "Claude Opus 5.5 → Claude Opus 5.6",
+        "status": "merged"
       }
     },
     {
@@ -25452,48 +25600,117 @@
       "phase": "P3.5-R3",
       "lane": "parallel-2",
       "wave": "V3-W1",
-      "state": "ready",
+      "state": "merged",
       "title": "真光影与写实材质引擎（10 套真 PBR DataArray + 室内视差/窗帘 + SSR + 双层街灯 + 物理大气 + N8AO + 6 方向 3D GI 探针与 CubeCamera 反射）",
       "branch": "feat/p35-3dv3-renderer",
-      "base": null,
-      "declaredBase": null,
+      "base": "b314c32346523016ef2d033a82277207f911db13",
+      "declaredBase": "b314c32346523016ef2d033a82277207f911db13",
       "worktree": "E:/Workteree/SENKIRO/p35-3dv3-renderer",
-      "crew": [],
-      "nextCrew": "Gemini",
+      "crew": [
+        "Gemini"
+      ],
+      "nextCrew": null,
       "relay": null,
-      "starts": null,
-      "merges": [],
-      "commits": [],
+      "starts": "13c3123a3e20f1ae90271a7eb7ba4e8e4159f37a",
+      "merges": [
+        {
+          "hash": "847ef11abc5220c199b6c6ae59798ada2957913b",
+          "parents": [
+            "b314c32346523016ef2d033a82277207f911db13",
+            "6d2b8e2f8c157f7c4850dc1ed366e6c0e1308736"
+          ],
+          "date": "2026-12-21T22:41:11+08:00",
+          "author": "Morii9961",
+          "subject": "Merge branch 'feat/p35-3dv3-renderer' into integration/phase-3.5-3d (P3.5-3D-V3-W1-S2)",
+          "kind": "unit",
+          "label": "真拍 PBR DataArray、Ray-Boxed 室内视差、SSR、物理大气、双层街灯与 6 方向 3D 体积 GI 渲染引擎",
+          "packages": [
+            "world-3d-renderer"
+          ]
+        }
+      ],
+      "commits": [
+        {
+          "hash": "13c3123a3e20f1ae90271a7eb7ba4e8e4159f37a",
+          "parents": [
+            "b314c32346523016ef2d033a82277207f911db13"
+          ],
+          "date": "2026-12-21T22:05:33+08:00",
+          "author": "Morii9961",
+          "subject": "feat(world-3d-renderer): M1 strict Poly Haven PBR DataArrayTexture, built-surface shader and ray-boxed interior parallax",
+          "shortstat": {
+            "files": 19,
+            "insertions": 2573,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "8e3cef6bddd09f56223035c90317a6f4deb9d6d2",
+          "parents": [
+            "13c3123a3e20f1ae90271a7eb7ba4e8e4159f37a"
+          ],
+          "date": "2026-12-21T22:12:54+08:00",
+          "author": "Morii9961",
+          "subject": "feat(world-3d-renderer): M2 physical atmosphere, dual-height lamplight, 6-dir GI probes, SSR and AgX postfx pipeline",
+          "shortstat": {
+            "files": 12,
+            "insertions": 3415,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "6d2b8e2f8c157f7c4850dc1ed366e6c0e1308736",
+          "parents": [
+            "8e3cef6bddd09f56223035c90317a6f4deb9d6d2"
+          ],
+          "date": "2026-12-21T22:17:25+08:00",
+          "author": "Morii9961",
+          "subject": "docs(dispatch): M3 handoff report for P3.5-3D-V3-W1-S2 (@senkiro/world-3d-renderer)",
+          "shortstat": {
+            "files": 1,
+            "insertions": 107,
+            "deletions": 0
+          }
+        }
+      ],
       "signals": [],
       "milestones": [
         {
           "id": "M1",
-          "label": "零兜底真 PBR `DataArrayTexture` 加载器（含 `0.2158605` 直染与 `built-surface` 微倒角/墙脚 AO）+ Ray-Boxed 室内视差/窗帘 Shader",
-          "path": "docs/dispatch/phase-3.5/3d-v3/v3-w1-s2-renderer.md",
-          "hashes": [],
-          "recorded": false
+          "label": "",
+          "path": "docs/dispatch/reports/p35-3dv3-renderer.md",
+          "hashes": [
+            "13c3123a3e20f1ae90271a7eb7ba4e8e4159f37a"
+          ],
+          "recorded": true
         },
         {
           "id": "M2",
-          "label": "物理大气 + 3 时段真 `.hdr` PMREM + 双层 2048² 街灯图 + 6 方向 3D 体积 GI 探针 + 站台 `CubeCamera` 反射混合 + `SSR / N8AO / SMAA / 非对称曝光` 后处理管线",
-          "path": "docs/dispatch/phase-3.5/3d-v3/v3-w1-s2-renderer.md",
-          "hashes": [],
-          "recorded": false
+          "label": "",
+          "path": "docs/dispatch/reports/p35-3dv3-renderer.md",
+          "hashes": [
+            "8e3cef6bddd09f56223035c90317a6f4deb9d6d2"
+          ],
+          "recorded": true
         },
         {
           "id": "M3",
-          "label": "全仓校验、构建与交接",
-          "path": "docs/dispatch/phase-3.5/3d-v3/v3-w1-s2-renderer.md",
-          "hashes": [],
-          "recorded": false
+          "label": "",
+          "path": "docs/dispatch/reports/p35-3dv3-renderer.md",
+          "hashes": [
+            "6d2b8e2f8c157f7c4850dc1ed366e6c0e1308736"
+          ],
+          "recorded": true
         }
       ],
       "shortstat": {
-        "files": 0,
-        "insertions": 0,
+        "files": 32,
+        "insertions": 6095,
         "deletions": 0
       },
-      "touched": [],
+      "touched": [
+        "world-3d-renderer"
+      ],
       "packages": [],
       "owned": [
         "docs/**"
@@ -25501,11 +25718,24 @@
       "phase0Details": [],
       "readOnly": [],
       "decisions": [],
-      "evidence": [],
+      "evidence": [
+        {
+          "path": "docs/dispatch/reports/p35-3dv3-renderer.md",
+          "text": "| `pnpm check` | `0` | Biome 检查 `1032` 个文件 0 错误 0 警告；`turbo run typecheck` `23/23` 包全部通过（0 cached，35.396 s） |"
+        },
+        {
+          "path": "docs/dispatch/reports/p35-3dv3-renderer.md",
+          "text": "| `pnpm build` | `0` | `turbo run build` `23/23` 包全部通过（0 cached，34.502 s）；`@senkiro/web` 生产构建通过（`index` `190.00 kB gzip < 200 KiB`） |"
+        }
+      ],
       "links": [
         {
           "path": "docs/dispatch/phase-3.5/3d-v3/v3-w1-s2-renderer.md",
           "label": "派单书"
+        },
+        {
+          "path": "docs/dispatch/reports/p35-3dv3-renderer.md",
+          "label": "交接报告"
         },
         {
           "path": "docs/dispatch/phase-3.5/3d-v3/README.md",
@@ -25523,7 +25753,7 @@
       "r3Dispatch": {
         "role": "V3-W1-S2",
         "executor": "Gemini 4 Neon",
-        "status": "released"
+        "status": "merged"
       }
     },
     {
@@ -25531,48 +25761,145 @@
       "phase": "P3.5-R3",
       "lane": "parallel-3",
       "wave": "V3-W1",
-      "state": "ready",
+      "state": "merged",
       "title": "丝滑 6 视角自由相机与铁道物理（Float64 高斯平滑 + 离心倾角 + 悬架微震 + 防穿模跟车/可转头乘车落座 + 扫掠轨床接触网 + rail-v4 遮蔽）",
       "branch": "feat/p35-3dv3-motion",
-      "base": null,
-      "declaredBase": null,
+      "base": "b314c32346523016ef2d033a82277207f911db13",
+      "declaredBase": "b314c32346523016ef2d033a82277207f911db13",
       "worktree": "E:/Workteree/SENKIRO/p35-3dv3-motion",
-      "crew": [],
-      "nextCrew": "Claude",
+      "crew": [
+        "Claude"
+      ],
+      "nextCrew": null,
       "relay": null,
-      "starts": null,
-      "merges": [],
-      "commits": [],
+      "starts": "f391645d60b327eb97acd85380ce63846038a0f5",
+      "merges": [
+        {
+          "hash": "f1962ef81b448f9497e150884e53a8ec30266d85",
+          "parents": [
+            "18ddde57659ebfcb388cff8858a9cbc83a1c4764",
+            "167fb12441a246a660a9c4554240c8e8f8fa4234"
+          ],
+          "date": "2026-12-22T12:11:49+08:00",
+          "author": "Morii9961",
+          "subject": "Merge branch 'feat/p35-3dv3-motion' into integration/phase-3.5-3d (P3.5-3D-V3-W1-S3)",
+          "kind": "unit",
+          "label": "Float64 高斯轨道动力学、11 节刚体与 6 视角自由相机 + 连续扫掠轨道与 rail-v4 阳光遮蔽",
+          "packages": [
+            "world-3d-motion"
+          ]
+        }
+      ],
+      "commits": [
+        {
+          "hash": "f391645d60b327eb97acd85380ce63846038a0f5",
+          "parents": [
+            "b314c32346523016ef2d033a82277207f911db13"
+          ],
+          "date": "2026-12-21T22:10:42+08:00",
+          "author": "Morii9961",
+          "subject": "feat(world-3d-motion): M1 Float64 Gaussian track and rigid consist dynamics",
+          "shortstat": {
+            "files": 16,
+            "insertions": 2748,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "af5520ef041659f8d6a597ba21b9818b065dd487",
+          "parents": [
+            "f391645d60b327eb97acd85380ce63846038a0f5"
+          ],
+          "date": "2026-12-21T22:20:21+08:00",
+          "author": "Morii9961",
+          "subject": "feat(world-3d-motion): M2 six-view free camera with anti-clipping",
+          "shortstat": {
+            "files": 6,
+            "insertions": 1834,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "b70bcc461dc875bbccd484540a356b7980ea3d21",
+          "parents": [
+            "af5520ef041659f8d6a597ba21b9818b065dd487"
+          ],
+          "date": "2026-12-21T22:28:16+08:00",
+          "author": "Morii9961",
+          "subject": "feat(world-3d-motion): M3 swept track corridor and rail-v4 sun occlusion",
+          "shortstat": {
+            "files": 8,
+            "insertions": 1592,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "efc6cbae44b92002f2178b9425b9f9d0411ee4fb",
+          "parents": [
+            "b70bcc461dc875bbccd484540a356b7980ea3d21"
+          ],
+          "date": "2026-12-21T22:28:34+08:00",
+          "author": "Morii9961",
+          "subject": "docs(dispatch): p35-3dv3-motion report (PAUSED_QUOTA)",
+          "shortstat": {
+            "files": 1,
+            "insertions": 39,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "167fb12441a246a660a9c4554240c8e8f8fa4234",
+          "parents": [
+            "efc6cbae44b92002f2178b9425b9f9d0411ee4fb"
+          ],
+          "date": "2026-12-22T07:47:30+08:00",
+          "author": "Morii9961",
+          "subject": "docs(dispatch): p35-3dv3-motion report READY_FOR_MERGE",
+          "shortstat": {
+            "files": 1,
+            "insertions": 126,
+            "deletions": 21
+          }
+        }
+      ],
       "signals": [],
       "milestones": [
         {
           "id": "M1",
-          "label": "Float64 2 m 高斯平滑轨道 + 抛物线竖曲线 + 离心超高倾角/俯仰/3 谐波微震/11 节刚体与车门驱动",
-          "path": "docs/dispatch/phase-3.5/3d-v3/v3-w1-s3-motion.md",
-          "hashes": [],
-          "recorded": false
+          "label": "",
+          "path": "docs/dispatch/reports/p35-3dv3-motion.md",
+          "hashes": [
+            "f391645d60b327eb97acd85380ce63846038a0f5"
+          ],
+          "recorded": true
         },
         {
           "id": "M2",
-          "label": "6 视角自由相机（含临界阻尼切换、FOV `[25°,92°]`、防穿模 360° 跟车、客室落座/切厢、站台漫步与 `StationExplorer` 触发）+ 连续扫掠轨道/接触网 + `rail-v4` 阳光遮蔽",
-          "path": "docs/dispatch/phase-3.5/3d-v3/v3-w1-s3-motion.md",
-          "hashes": [],
-          "recorded": false
+          "label": "",
+          "path": "docs/dispatch/reports/p35-3dv3-motion.md",
+          "hashes": [
+            "af5520ef041659f8d6a597ba21b9818b065dd487"
+          ],
+          "recorded": true
         },
         {
           "id": "M3",
-          "label": "全仓校验、构建与交接",
-          "path": "docs/dispatch/phase-3.5/3d-v3/v3-w1-s3-motion.md",
-          "hashes": [],
-          "recorded": false
+          "label": "",
+          "path": "docs/dispatch/reports/p35-3dv3-motion.md",
+          "hashes": [
+            "b70bcc461dc875bbccd484540a356b7980ea3d21"
+          ],
+          "recorded": true
         }
       ],
       "shortstat": {
-        "files": 0,
-        "insertions": 0,
-        "deletions": 0
+        "files": 32,
+        "insertions": 6339,
+        "deletions": 21
       },
-      "touched": [],
+      "touched": [
+        "world-3d-motion"
+      ],
       "packages": [],
       "owned": [
         "docs/**"
@@ -25580,11 +25907,20 @@
       "phase0Details": [],
       "readOnly": [],
       "decisions": [],
-      "evidence": [],
+      "evidence": [
+        {
+          "path": "docs/dispatch/reports/p35-3dv3-motion.md",
+          "text": "| `pnpm check` | `0` | Biome 检查 1032 个文件，无修正；`turbo run typecheck` 23/23 成功（0 cached，7.96 s） |"
+        }
+      ],
       "links": [
         {
           "path": "docs/dispatch/phase-3.5/3d-v3/v3-w1-s3-motion.md",
           "label": "派单书"
+        },
+        {
+          "path": "docs/dispatch/reports/p35-3dv3-motion.md",
+          "label": "交接报告"
         },
         {
           "path": "docs/dispatch/phase-3.5/3d-v3/README.md",
@@ -25602,7 +25938,7 @@
       "r3Dispatch": {
         "role": "V3-W1-S3",
         "executor": "Claude Opus 5.5",
-        "status": "released"
+        "status": "merged"
       }
     },
     {
@@ -25610,48 +25946,159 @@
       "phase": "P3.5-R3",
       "lane": "parallel-4",
       "wave": "V3-W1",
-      "state": "ready",
+      "state": "merged",
       "title": "Blender 5.3.1 一体化高精 E235-000 整车（外观/客室/双 MFD 驾驶室/动画门）与多城通用模块化高精站台套件",
       "branch": "feat/p35-3dv3-fleet-station",
-      "base": null,
-      "declaredBase": null,
+      "base": "eced5e05e83e0f1d45b1de09c75f45714d534b81",
+      "declaredBase": "eced5e05e83e0f1d45b1de09c75f45714d534b81",
       "worktree": "E:/Workteree/SENKIRO/p35-3dv3-fleet-station",
-      "crew": [],
-      "nextCrew": "Codex",
+      "crew": [
+        "Codex"
+      ],
+      "nextCrew": null,
       "relay": null,
-      "starts": null,
-      "merges": [],
-      "commits": [],
+      "starts": "9ab36a855b28ffe22a0096dc6068ee175d35a469",
+      "merges": [
+        {
+          "hash": "af0957557a62d2adb07bfb7399f5eacb06e56c61",
+          "parents": [
+            "51f0ff8dbeb4ee048edb48a88466b19bd189758e",
+            "a710090cedf7981cb8dfd25f604a0f4ba68fcb59"
+          ],
+          "date": "2026-12-21T23:07:58+08:00",
+          "author": "Morii9961",
+          "subject": "Merge branch 'feat/p35-3dv3-fleet-station' into integration/phase-3.5-3d (P3.5-3D-V3-W1-S4 R1)",
+          "kind": "unit",
+          "label": "Blender 5.3.1 一体化高精 E235-000 R1（1:1 扁长风挡/实车方向幕/驾驶室/客室/48 扇动画门）与多城通用站台高架套件",
+          "packages": [
+            "rail-3d-assets"
+          ]
+        }
+      ],
+      "commits": [
+        {
+          "hash": "9ab36a855b28ffe22a0096dc6068ee175d35a469",
+          "parents": [
+            "eced5e05e83e0f1d45b1de09c75f45714d534b81"
+          ],
+          "date": "2026-12-21T18:02:21+08:00",
+          "author": "Morii9961",
+          "subject": "feat(rail-3d-assets): integrate three E235 cars with sliding doors and accessible interiors (M1)",
+          "shortstat": {
+            "files": 7,
+            "insertions": 788,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "3e185d231e8aaf85a9aa999a874aac0275808472",
+          "parents": [
+            "9ab36a855b28ffe22a0096dc6068ee175d35a469"
+          ],
+          "date": "2026-12-21T18:10:43+08:00",
+          "author": "Morii9961",
+          "subject": "feat(rail-3d-assets): build modular platforms and viaduct with typed fleet and fixture contracts (M2)",
+          "shortstat": {
+            "files": 7,
+            "insertions": 664,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "4a1fe755acd64cd3a8b4ff0b5aecfb1765f3c486",
+          "parents": [
+            "3e185d231e8aaf85a9aa999a874aac0275808472"
+          ],
+          "date": "2026-12-21T18:20:15+08:00",
+          "author": "Morii9961",
+          "subject": "feat(rail-3d-assets): refine mechanical fittings and verify decoded assets in Cycles (M3)",
+          "shortstat": {
+            "files": 10,
+            "insertions": 158,
+            "deletions": 18
+          }
+        },
+        {
+          "hash": "aa08d51b57fd5e33d7606ad1fa3eb9a886bafd11",
+          "parents": [
+            "4a1fe755acd64cd3a8b4ff0b5aecfb1765f3c486"
+          ],
+          "date": "2026-12-21T18:20:53+08:00",
+          "author": "Morii9961",
+          "subject": "docs(dispatch): hand off V3 fleet and platform assets with validation evidence",
+          "shortstat": {
+            "files": 1,
+            "insertions": 113,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "36fd7bc6f7e066bad6196a55a6e277b1cf9b31ff",
+          "parents": [
+            "aa08d51b57fd5e33d7606ad1fa3eb9a886bafd11"
+          ],
+          "date": "2026-12-21T23:00:54+08:00",
+          "author": "Morii9961",
+          "subject": "feat(rail-3d-assets): rebuild the E235 nose and refine cab and platform details (R1)",
+          "shortstat": {
+            "files": 12,
+            "insertions": 364,
+            "deletions": 152
+          }
+        },
+        {
+          "hash": "a710090cedf7981cb8dfd25f604a0f4ba68fcb59",
+          "parents": [
+            "36fd7bc6f7e066bad6196a55a6e277b1cf9b31ff"
+          ],
+          "date": "2026-12-21T23:01:18+08:00",
+          "author": "Morii9961",
+          "subject": "docs(dispatch): record R1 fleet and platform review and validation",
+          "shortstat": {
+            "files": 1,
+            "insertions": 31,
+            "deletions": 19
+          }
+        }
+      ],
       "signals": [],
       "milestones": [
         {
           "id": "M1",
-          "label": "E235-000 一体化整车 3 件 GLB（外观 + 透光玻璃 + 可逛客室 + 双 MFD 驾驶室 + 独立动画车门）",
-          "path": "docs/dispatch/phase-3.5/3d-v3/v3-w1-s4-fleet-station.md",
-          "hashes": [],
-          "recorded": false
+          "label": "",
+          "path": "docs/dispatch/reports/p35-3dv3-fleet-station.md",
+          "hashes": [
+            "9ab36a855b28ffe22a0096dc6068ee175d35a469"
+          ],
+          "recorded": true
         },
         {
           "id": "M2",
-          "label": "多城通用高精日本站台与高架 3 件 GLB + 强类型清单与单测",
-          "path": "docs/dispatch/phase-3.5/3d-v3/v3-w1-s4-fleet-station.md",
-          "hashes": [],
-          "recorded": false
+          "label": "",
+          "path": "docs/dispatch/reports/p35-3dv3-fleet-station.md",
+          "hashes": [
+            "3e185d231e8aaf85a9aa999a874aac0275808472"
+          ],
+          "recorded": true
         },
         {
           "id": "M3",
-          "label": "高采样 10 图独立回读审片、Khronos 校验与全仓验证",
-          "path": "docs/dispatch/phase-3.5/3d-v3/v3-w1-s4-fleet-station.md",
-          "hashes": [],
-          "recorded": false
+          "label": "",
+          "path": "docs/dispatch/reports/p35-3dv3-fleet-station.md",
+          "hashes": [
+            "4a1fe755acd64cd3a8b4ff0b5aecfb1765f3c486"
+          ],
+          "recorded": true
         }
       ],
       "shortstat": {
-        "files": 0,
-        "insertions": 0,
-        "deletions": 0
+        "files": 38,
+        "insertions": 2118,
+        "deletions": 189
       },
-      "touched": [],
+      "touched": [
+        "rail-3d-assets"
+      ],
       "packages": [],
       "owned": [
         "docs/**"
@@ -25659,11 +26106,32 @@
       "phase0Details": [],
       "readOnly": [],
       "decisions": [],
-      "evidence": [],
+      "evidence": [
+        {
+          "path": "docs/dispatch/reports/p35-3dv3-fleet-station.md",
+          "text": "[x] M2 `3e185d231e8aaf85a9aa999a874aac0275808472`。三件标准跨、W2-S3 装配检查、强类型清单和 Vitest。斜撑端收回 24 m 边界，楼梯入口两侧分列支柱。包类型检查、109 项测试通过。"
+        },
+        {
+          "path": "docs/dispatch/reports/p35-3dv3-fleet-station.md",
+          "text": "Khronos `gltf-validator@2.0.0-dev.3.10` 退出 0，6/6 各 0 错、0 警。信息项含 UNSUPPORTED_EXTENSION、UNUSED_OBJECT、NODE_EMPTY、IMAGE_NPOT_DIMENSIONS。校验器不解码 Draco，实际几何另由 Blender 验证。导出固定 L8/Q16，Vitest 校对场景参数、每个 primitive 的扩展与 DRACO 数据头。压缩等级取自导出器，未声称能由位流反推。"
+        },
+        {
+          "path": "docs/dispatch/reports/p35-3dv3-fleet-station.md",
+          "text": "R1 最终 `pnpm check` 退出 0，Biome 与 20/20 类型检查任务通过。包测试 `pnpm --filter @senkiro/rail-3d-assets test` 退出 0，10 文件 110 项通过。新增或扩展断言覆盖 32 MiB 上限、风挡尺寸、三支雨刷、尾灯默认状态、单侧方向幕的位置和宽度，以及 AU737 外包尺寸。"
+        },
+        {
+          "path": "docs/dispatch/reports/p35-3dv3-fleet-station.md",
+          "text": "`pnpm build` 退出 0，20/20 任务通过。检查与构建各有 17 项命中缓存。Vite 提示有分块压缩后超过 1800 kB，未改 Web 分包配置。仓外日志为 `r1-validator.log`、`r1-check.log`、`r1-test.log` 和 `r1-build.log`。"
+        }
+      ],
       "links": [
         {
           "path": "docs/dispatch/phase-3.5/3d-v3/v3-w1-s4-fleet-station.md",
           "label": "派单书"
+        },
+        {
+          "path": "docs/dispatch/reports/p35-3dv3-fleet-station.md",
+          "label": "交接报告"
         },
         {
           "path": "docs/dispatch/phase-3.5/3d-v3/README.md",
@@ -25681,7 +26149,7 @@
       "r3Dispatch": {
         "role": "V3-W1-S4",
         "executor": "Codex GPT-6.3 Astra",
-        "status": "released"
+        "status": "merged"
       }
     },
     {
@@ -25689,7 +26157,7 @@
       "phase": "P3.5-R3",
       "lane": "parallel-1",
       "wave": "V3-W23",
-      "state": "waiting",
+      "state": "ready",
       "title": "垂直实景切片总装（新宿↔原宿↔涩谷 1:1 真东京 + 6 视角 + 24h 天光 + 足迹光带 + 站内联动）与本机 Chrome DevTools 硬件亲审",
       "branch": "feat/p35-3dv3-vertical-slice",
       "base": null,
@@ -25702,7 +26170,29 @@
       "merges": [],
       "commits": [],
       "signals": [],
-      "milestones": [],
+      "milestones": [
+        {
+          "id": "M1",
+          "label": "`@senkiro/world-3d-runtime` 多城市通用总装运行时（瓦片流式 + 真光影/PBR/HDRI/GI/SSR + 6 视角/动力学/E235 11 节编组/动态 MFD-LCD-ATOS + 10× 零泄漏回收）",
+          "path": "docs/dispatch/phase-3.5/3d-v3/v3-w2-s1-vertical-slice.md",
+          "hashes": [],
+          "recorded": false
+        },
+        {
+          "id": "M2",
+          "label": "`apps/web` V3 零圆角 6 视角控制舱 + 静态二进制/Draco 零 404 构建管线 + CJK 字体校验 + 实机 6 视角真图自检",
+          "path": "docs/dispatch/phase-3.5/3d-v3/v3-w2-s1-vertical-slice.md",
+          "hashes": [],
+          "recorded": false
+        },
+        {
+          "id": "M3",
+          "label": "全仓校验、构建、E2E 与实机审片交接",
+          "path": "docs/dispatch/phase-3.5/3d-v3/v3-w2-s1-vertical-slice.md",
+          "hashes": [],
+          "recorded": false
+        }
+      ],
       "shortstat": {
         "files": 0,
         "insertions": 0,
@@ -25719,6 +26209,10 @@
       "evidence": [],
       "links": [
         {
+          "path": "docs/dispatch/phase-3.5/3d-v3/v3-w2-s1-vertical-slice.md",
+          "label": "派单书"
+        },
+        {
           "path": "docs/dispatch/phase-3.5/3d-v3/README.md",
           "label": "3D V3 总纲"
         },
@@ -25733,8 +26227,8 @@
       ],
       "r3Dispatch": {
         "role": "V3-W2-S1",
-        "executor": "Claude Opus 5.5 + Gemini 4 Neon",
-        "status": "planned"
+        "executor": "Claude Opus 5.6",
+        "status": "released"
       }
     },
     {
@@ -25795,6 +26289,10 @@
     {
       "id": "web",
       "path": "apps/web"
+    },
+    {
+      "id": "city-3d-compiler",
+      "path": "packages/city-3d-compiler"
     },
     {
       "id": "city-3d-core",
@@ -25879,6 +26377,14 @@
     {
       "id": "world-3d-assets",
       "path": "packages/world-3d-assets"
+    },
+    {
+      "id": "world-3d-motion",
+      "path": "packages/world-3d-motion"
+    },
+    {
+      "id": "world-3d-renderer",
+      "path": "packages/world-3d-renderer"
     }
   ],
   "timeline": [
@@ -35206,6 +35712,274 @@
         "world-3d-assets"
       ],
       "validation": null
+    },
+    {
+      "hash": "b314c32346523016ef2d033a82277207f911db13",
+      "label": "docs(status): refresh workflow-atlas for V3-W0 merge & Wave 1 Swarm launch",
+      "phase": "P3.5-R3",
+      "unitId": "P3.5-R3-Coord",
+      "date": "2026-12-21T21:34:18+08:00",
+      "workspaces": [
+        "web",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit",
+        "rail-3d-core",
+        "rail-3d-assets",
+        "data-tokyo-3d",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "city-3d-core",
+        "world-3d-assets"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "847ef11abc5220c199b6c6ae59798ada2957913b",
+      "label": "真拍 PBR DataArray、Ray-Boxed 室内视差、SSR、物理大气、双层街灯与 6 方向 3D 体积 GI 渲染引擎",
+      "phase": "P3.5-R3",
+      "unitId": "P3.5-3D-V3-W1-S2",
+      "date": "2026-12-21T22:41:11+08:00",
+      "workspaces": [
+        "web",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit",
+        "rail-3d-core",
+        "rail-3d-assets",
+        "data-tokyo-3d",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "city-3d-core",
+        "world-3d-assets",
+        "world-3d-renderer"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "51f0ff8dbeb4ee048edb48a88466b19bd189758e",
+      "label": "chore(3d-v3): relock pnpm-lock and record P3.5-3D-V3-W1-S2 merge",
+      "phase": "P3.5-R3",
+      "unitId": "P3.5-R3-Coord",
+      "date": "2026-12-21T22:42:44+08:00",
+      "workspaces": [
+        "web",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit",
+        "rail-3d-core",
+        "rail-3d-assets",
+        "data-tokyo-3d",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "city-3d-core",
+        "world-3d-assets",
+        "world-3d-renderer"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "af0957557a62d2adb07bfb7399f5eacb06e56c61",
+      "label": "Blender 5.3.1 一体化高精 E235-000 R1（1:1 扁长风挡/实车方向幕/驾驶室/客室/48 扇动画门）与多城通用站台高架套件",
+      "phase": "P3.5-R3",
+      "unitId": "P3.5-3D-V3-W1-S4",
+      "date": "2026-12-21T23:07:58+08:00",
+      "workspaces": [
+        "web",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit",
+        "rail-3d-core",
+        "rail-3d-assets",
+        "data-tokyo-3d",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "city-3d-core",
+        "world-3d-assets",
+        "world-3d-renderer"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "18ddde57659ebfcb388cff8858a9cbc83a1c4764",
+      "label": "docs(dispatch): record P3.5-3D-V3-W1-S4 R1 acceptance merge",
+      "phase": "P3.5-R3",
+      "unitId": "P3.5-R3-Coord",
+      "date": "2026-12-21T23:09:11+08:00",
+      "workspaces": [
+        "web",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit",
+        "rail-3d-core",
+        "rail-3d-assets",
+        "data-tokyo-3d",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "city-3d-core",
+        "world-3d-assets",
+        "world-3d-renderer"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "f1962ef81b448f9497e150884e53a8ec30266d85",
+      "label": "Float64 高斯轨道动力学、11 节刚体与 6 视角自由相机 + 连续扫掠轨道与 rail-v4 阳光遮蔽",
+      "phase": "P3.5-R3",
+      "unitId": "P3.5-3D-V3-W1-S3",
+      "date": "2026-12-22T12:11:49+08:00",
+      "workspaces": [
+        "web",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit",
+        "rail-3d-core",
+        "rail-3d-assets",
+        "data-tokyo-3d",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "city-3d-core",
+        "world-3d-assets",
+        "world-3d-renderer",
+        "world-3d-motion"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "044c156099d13fbde8dd49f1a7475206bb569af1",
+      "label": "多城市离线 3D 编译器、Worker 流式瓦片层与 53 瓦片/5,040 栋东京西实编包",
+      "phase": "P3.5-R3",
+      "unitId": "P3.5-3D-V3-W1-S1",
+      "date": "2026-12-22T12:11:51+08:00",
+      "workspaces": [
+        "web",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit",
+        "rail-3d-core",
+        "rail-3d-assets",
+        "data-tokyo-3d",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "city-3d-core",
+        "world-3d-assets",
+        "world-3d-renderer",
+        "world-3d-motion",
+        "city-3d-compiler"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "780ef314a011c2ba85ad8c7e9cdae42295638268",
+      "label": "chore(3d-v3): relock Wave 1 4/4 closure and release V3-W2-S1 & W1-S4 R2",
+      "phase": "P3.5-R3",
+      "unitId": "P3.5-R3-Coord",
+      "date": "2026-12-22T12:21:21+08:00",
+      "workspaces": [
+        "web",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit",
+        "rail-3d-core",
+        "rail-3d-assets",
+        "data-tokyo-3d",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "city-3d-core",
+        "world-3d-assets",
+        "world-3d-renderer",
+        "world-3d-motion",
+        "city-3d-compiler"
+      ],
+      "validation": null
     }
   ],
   "matrix": [
@@ -35391,8 +36165,8 @@
     }
   ],
   "kpis": {
-    "commits": 870,
-    "merges": 113,
+    "commits": 892,
+    "merges": 117,
     "relays": 19,
     "parallelMean": 3,
     "parallelPeak": 4
