@@ -1,0 +1,4 @@
+# Compiled city packs are byte-exact: CRC-32 in packs/*/pack-manifest.json must match.
+*.senk3d binary
+*.bin binary
+*.jpg binary

@@ -1,0 +1,47 @@
+{
+  "name": "@senkiro/city-3d-compiler",
+  "version": "0.0.0",
+  "private": true,
+  "description": "SENKIRO V3 city-agnostic offline 3D city compiler (PLATEAU CityGML/3D Tiles + OSM + GSI DEM/ortho → SENK3D v1 256 m tiles with baked GI probes) and the browser Worker tile streamer.",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "bin": {
+    "senkiro-city-3d-compiler": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    },
+    "./streaming": {
+      "types": "./src/streaming/index.ts",
+      "default": "./src/streaming/index.ts"
+    },
+    "./worker": {
+      "types": "./src/streaming/city-tile.worker.ts",
+      "default": "./src/streaming/city-tile.worker.ts"
+    },
+    "./packs/*": "./packs/*",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "compile-pack": "node src/cli.ts compile",
+    "verify-pack": "node src/cli.ts verify"
+  },
+  "dependencies": {
+    "@senkiro/city-3d-core": "workspace:*",
+    "earcut": "3.2.4",
+    "jpeg-js": "0.4.4",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.4"
+  }
+}
