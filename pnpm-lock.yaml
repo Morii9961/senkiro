@@ -195,15 +195,27 @@ importers:
         specifier: workspace:*
         version: link:../contracts
     devDependencies:
+      '@electric-sql/pglite':
+        specifier: 0.6.3
+        version: 0.6.3
+      '@electric-sql/pglite-postgis':
+        specifier: 0.3.3
+        version: 0.3.3(@electric-sql/pglite@0.6.3)
       '@senkiro/data-kansai':
         specifier: workspace:*
         version: link:../data-kansai
       '@senkiro/data-pipeline':
         specifier: workspace:*
         version: link:../data-pipeline
+      '@senkiro/domain-core':
+        specifier: workspace:*
+        version: link:../domain-core
       '@types/node':
         specifier: ^24.19.4
         version: 24.19.4
+      pmtiles:
+        specifier: ^4.3.0
+        version: 4.5.0
 
   packages/data-kansai:
     dependencies:
@@ -297,7 +309,7 @@ importers:
         version: link:../local-db
       drizzle-orm:
         specifier: ^0.45.4
-        version: 0.45.4
+        version: 0.45.4(@electric-sql/pglite@0.6.3)
     devDependencies:
       '@senkiro/data-kansai':
         specifier: workspace:*
@@ -313,7 +325,7 @@ importers:
         version: 3.54.1-build1
       drizzle-orm:
         specifier: ^0.45.4
-        version: 0.45.4
+        version: 0.45.4(@electric-sql/pglite@0.6.3)
 
   packages/rail-3d-assets:
     dependencies:
@@ -707,6 +719,14 @@ packages:
 
   '@dimforge/rapier3d-compat@0.12.0':
     resolution: {integrity: sha512-uekIGetywIgopfD97oDL5PfeezkFpNhwlzlaEYNOA0N6ghdsOvh/HYjSMek5Q2O1PYvRSDFcqFVJl4r4ZBwOow==}
+
+  '@electric-sql/pglite-postgis@0.3.3':
+    resolution: {integrity: sha512-thoubpiLPmigRr7Q4CDmty7MXQ4rtNoVFyJJkeMu2B7LaJvOfx6frCEcqlHAVVLKBXoKSD+1aciVuKYYK0wddg==}
+    peerDependencies:
+      '@electric-sql/pglite': 0.6.3
+
+  '@electric-sql/pglite@0.6.3':
+    resolution: {integrity: sha512-iTCYXXUbH81ZxLZ2A79/pOSpVfPlP2lzxmWSCKTfvI6C6MoXuouHPl/PJwSPbvdq9YzJX+Vqp0SmsmykrUAYOQ==}
 
   '@exodus/bytes@1.16.0':
     resolution: {integrity: sha512-IcpW84uEn3N7ETtNZMlxKhfl6Pec8rUNGOTBtWbK1FKhJxIFAptZyVrvVRVBimAJxJCgc3PxepxkdWWG4DVzfA==}
@@ -2300,6 +2320,12 @@ snapshots:
 
   '@dimforge/rapier3d-compat@0.12.0': {}
 
+  '@electric-sql/pglite-postgis@0.3.3(@electric-sql/pglite@0.6.3)':
+    dependencies:
+      '@electric-sql/pglite': 0.6.3
+
+  '@electric-sql/pglite@0.6.3': {}
+
   '@exodus/bytes@1.16.0': {}
 
   '@floating-ui/core@1.8.0':
@@ -2980,7 +3006,9 @@ snapshots:
 
   dom-accessibility-api@0.6.3: {}
 
-  drizzle-orm@0.45.4: {}
+  drizzle-orm@0.45.4(@electric-sql/pglite@0.6.3):
+    optionalDependencies:
+      '@electric-sql/pglite': 0.6.3
 
   earcut@3.2.4: {}
 
