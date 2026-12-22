@@ -8,7 +8,9 @@ export type ContractViolationCode =
   | 'INVALID_ROUTE_ITINERARY'
   | 'DISHONEST_FARE_QUOTE'
   | 'INVALID_COMMEMORATIVE_TICKET'
-  | 'ODBL_ISOLATION_VIOLATION';
+  | 'ODBL_ISOLATION_VIOLATION'
+  | 'INVALID_SYNC_OP'
+  | 'INVALID_SYNC_MESSAGE';
 
 /** Thrown by every runtime guard in this package when a hard invariant is broken. */
 export class ContractViolationError extends Error {

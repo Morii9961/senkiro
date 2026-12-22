@@ -3,6 +3,7 @@
  * problem it finds and throws one {@link ContractViolationError} listing them all.
  */
 import type { Provenance, SourceRecord } from './base.ts';
+import { isPlainRecord } from './checks.ts';
 import { ContractViolationError } from './errors.ts';
 import { isSkId } from './ids.ts';
 import {
@@ -53,10 +54,6 @@ const FACE_STRING_FIELDS = [
   'seat',
 ] as const;
 const PART_SET_KEYS = new Set(['setId', 'part', 'partCount']);
-
-function isPlainRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value);
-}
 
 function validateFaceStructure(raw: unknown, expectedKind: unknown, issues: string[]): void {
   if (raw === null) {

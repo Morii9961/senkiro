@@ -3,6 +3,7 @@
  * explanation trees, region plug-ins and pass products.
  */
 import type { BaseEntity, DataNature, Provenance } from './base.ts';
+import { isBlank, isYenAmount } from './checks.ts';
 import { ContractViolationError } from './errors.ts';
 import type { SkId } from './ids.ts';
 import type { LocalizedNames } from './locale.ts';
@@ -203,14 +204,6 @@ export function createUnpricedFareQuote(
     totalAmountYen: null,
     breakdown: [],
   };
-}
-
-function isBlank(value: unknown): boolean {
-  return typeof value !== 'string' || value.trim().length === 0;
-}
-
-function isYenAmount(value: unknown): value is number {
-  return typeof value === 'number' && Number.isSafeInteger(value) && value >= 0;
 }
 
 /**
