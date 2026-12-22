@@ -144,14 +144,28 @@ export function validateConnectionCoverage(
   }
 }
 
-/** Marked events are all-or-nothing. An unmarked historical C13 is a regular ticket. */
+/**
+ * Marked events are all-or-nothing. An unmarked historical C13 is a regular ticket.
+ *
+ * Sync adds three situations that a single device never produced:
+ * - One backup restored on two devices yields the same collection twice under two `opId`s.
+ *   Identical events count once.
+ * - The ticket was deleted on another device while its collection stays in the log. That event
+ *   is skipped here; a backup is checked as a whole in `validateSnapshot`.
+ * - A foreign client stored an event this version cannot read. It is ignored once it carries
+ *   `syncedAt`, because it cannot be taken back and must not lock the album. Events of this
+ *   device are still held to the strict rules.
+ */
 export function readConnectionCoverages(
   tickets: readonly CommemorativeTicket[],
-  operations: readonly Pick<SyncOpLogEntry, 'entityType' | 'entityId' | 'op' | 'payloadJson'>[],
+  operations: readonly (Pick<SyncOpLogEntry, 'entityType' | 'entityId' | 'op' | 'payloadJson'> & {
+    syncedAt?: string | null;
+  })[],
 ): ReadonlyMap<SkId<'ticket'>, ConnectionTicketCoverage> {
   const byId = new Map<string, CommemorativeTicket>(tickets.map((ticket) => [ticket.id, ticket]));
   const coverages = new Map<SkId<'ticket'>, ConnectionTicketCoverage>();
-  const collectionCounts = new Map<string, number>();
+  const markedEvents = new Map<string, string>();
+  const collections = new Map<string, { events: Set<string>; synced: boolean }>();
   for (const operation of operations) {
     if (operation.payloadJson === null) {
       continue;
@@ -160,30 +174,74 @@ export function readConnectionCoverages(
     if (!record(payload)) {
       continue;
     }
+    const synced = typeof operation.syncedAt === 'string';
     if (operation.entityType === 'ticket' && payload.action === 'collect') {
-      collectionCounts.set(operation.entityId, (collectionCounts.get(operation.entityId) ?? 0) + 1);
+      const known = collections.get(operation.entityId) ?? { events: new Set(), synced: true };
+      known.events.add(operation.payloadJson);
+      known.synced &&= synced;
+      collections.set(operation.entityId, known);
     }
     if (!Object.hasOwn(payload, 'connectionCoverage')) {
       continue;
     }
     const ticket = byId.get(operation.entityId);
-    if (
-      !ticket ||
-      operation.entityType !== 'ticket' ||
-      operation.op !== 'upsert' ||
-      payload.action !== 'collect' ||
-      comparable(payload.ticket) !== comparable(ticket) ||
-      coverages.has(ticket.id)
-    ) {
-      throw new Error('The connection-ticket event conflicts with the saved ticket.');
+    if (operation.entityType === 'ticket' && !ticket) {
+      continue;
     }
-    validateConnectionCoverage(payload.connectionCoverage, ticket);
+    if (ticket && markedEvents.get(ticket.id) === operation.payloadJson) {
+      continue;
+    }
+    try {
+      if (
+        !ticket ||
+        operation.entityType !== 'ticket' ||
+        operation.op !== 'upsert' ||
+        payload.action !== 'collect' ||
+        comparable(payload.ticket) !== comparable(ticket) ||
+        coverages.has(ticket.id)
+      ) {
+        throw new Error('The connection-ticket event conflicts with the saved ticket.');
+      }
+      validateConnectionCoverage(payload.connectionCoverage, ticket);
+    } catch (error) {
+      if (synced) {
+        continue;
+      }
+      throw error;
+    }
     coverages.set(ticket.id, payload.connectionCoverage);
+    markedEvents.set(ticket.id, operation.payloadJson);
   }
   for (const id of coverages.keys()) {
-    if (collectionCounts.get(id) !== 1) {
+    const known = collections.get(id);
+    if (known?.events.size !== 1 && known?.synced !== true) {
       throw new Error('A connection ticket must have exactly one collection event.');
     }
   }
   return coverages;
+}
+
+/** A marked event may lack its ticket only if the log shows that the ticket was deleted. */
+export function requireCollectedTickets(
+  tickets: readonly CommemorativeTicket[],
+  operations: readonly Pick<
+    SyncOpLogEntry,
+    'entityType' | 'entityId' | 'op' | 'payloadJson' | 'syncedAt'
+  >[],
+): void {
+  const explained = new Set<string>(tickets.map(({ id }) => id));
+  for (const { entityType, entityId, op } of operations) {
+    if (entityType === 'ticket' && op === 'delete') {
+      explained.add(entityId);
+    }
+  }
+  for (const { entityType, entityId, payloadJson, syncedAt } of operations) {
+    if (entityType !== 'ticket' || payloadJson === null || explained.has(entityId)) {
+      continue;
+    }
+    const payload: unknown = JSON.parse(payloadJson);
+    if (record(payload) && Object.hasOwn(payload, 'connectionCoverage') && syncedAt === null) {
+      throw new Error('The connection-ticket event conflicts with the saved ticket.');
+    }
+  }
 }

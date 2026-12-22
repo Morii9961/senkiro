@@ -42,6 +42,31 @@ function isStorableText(value: string): boolean {
   return !value.includes('\0') && !/\p{Surrogate}/u.test(value);
 }
 
+/** Deeper than any payload of this project; SQLite's own limit on the devices is 1000. */
+const MAX_PAYLOAD_DEPTH = 200;
+
+function isTooDeep(json: string): boolean {
+  let depth = 0;
+  let inString = false;
+  for (let index = 0; index < json.length; index += 1) {
+    const char = json[index];
+    if (char === '"') {
+      inString = !inString;
+    } else if (inString) {
+      // The escaped character cannot end the string.
+      index += char === '\\' ? 1 : 0;
+    } else if (char === '[' || char === '{') {
+      depth += 1;
+      if (depth > MAX_PAYLOAD_DEPTH) {
+        return true;
+      }
+    } else if (char === ']' || char === '}') {
+      depth -= 1;
+    }
+  }
+  return false;
+}
+
 /**
  * Refuses text the database would alter or choke on. Letting it through would turn a later
  * retry of the identical operation into a conflict, or fail the whole batch with it.
@@ -56,6 +81,13 @@ function checkStorable(op: SyncOp): SyncOpRejection | null {
     if (!isStorableText(op[key] ?? '')) {
       return { code: 'MALFORMED_OP', message: `${key} contains text that cannot be stored` };
     }
+  }
+  if (op.payloadJson !== null && isTooDeep(op.payloadJson)) {
+    // A device could not insert it into its log, and every later pull would fail on it.
+    return {
+      code: 'INVALID_PAYLOAD',
+      message: `payloadJson nests over ${MAX_PAYLOAD_DEPTH} levels`,
+    };
   }
   return null;
 }

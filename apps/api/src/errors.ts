@@ -14,15 +14,18 @@ const DEFAULT_STATUS: Readonly<Record<SyncErrorCode, SyncErrorStatus>> = {
 export class SyncRequestError extends Error {
   readonly code: SyncErrorCode;
   readonly status: SyncErrorStatus;
+  readonly retryAfterSeconds: number | null;
 
   constructor(
     code: SyncErrorCode,
     message: string,
     status: SyncErrorStatus = DEFAULT_STATUS[code],
+    retryAfterSeconds: number | null = null,
   ) {
     super(message);
     this.name = 'SyncRequestError';
     this.code = code;
     this.status = status;
+    this.retryAfterSeconds = retryAfterSeconds;
   }
 }

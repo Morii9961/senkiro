@@ -34,6 +34,14 @@ export {
 } from './ride-facts.ts';
 export * from './schema.ts';
 export {
+  buildJourneyBackup,
+  type EntityWinner,
+  readStorableState,
+  resolveStorableOps,
+  type StorableRideFacts,
+  type StorableState,
+} from './sync-fold.ts';
+export {
   type ConnectionTicketCoverage,
   type ConnectionTicketLeg,
   readConnectionCoverages,

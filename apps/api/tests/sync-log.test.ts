@@ -137,7 +137,7 @@ describe('push', () => {
     expect(withoutMarker(await pullAll())).toEqual([good]);
   });
 
-  it('rejects text that PostgreSQL cannot return unchanged', async () => {
+  it('rejects text that a database behind it could not hold unchanged', async () => {
     const id = rideId('odd-text');
     const payloadJson = JSON.stringify(ridePayload(id, { notes: 'MARK' }));
     // Escaped inside the JSON text both are plain ASCII and travel safely.
@@ -151,6 +151,8 @@ describe('push', () => {
       rideOp({ opId: 'lone\ud800' }),
       rideOp({ opId: 'x'.repeat(5000) }),
       escaped,
+      rideOp({ op: 'delete', payloadJson: `${'['.repeat(1001)}${']'.repeat(1001)}` }),
+      rideOp({ op: 'delete', payloadJson: JSON.stringify('["'.repeat(1001)) }),
     ]);
     expect(statuses(results)).toEqual([
       'MALFORMED_OP',
@@ -158,8 +160,10 @@ describe('push', () => {
       'MALFORMED_OP',
       'MALFORMED_OP',
       'accepted',
+      'INVALID_PAYLOAD',
+      'accepted',
     ]);
-    expect(withoutMarker(await pullAll())).toEqual([escaped]);
+    expect(withoutMarker(await pullAll())[0]).toEqual(escaped);
   });
 
   it('still recognises a stored operation when the server clock was set back', async () => {

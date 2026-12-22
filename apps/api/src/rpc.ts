@@ -18,10 +18,9 @@ import {
   type SyncPushRequest,
   type SyncPushResponse,
 } from '@senkiro/contracts';
-import { Hono } from 'hono';
+import { Hono, type MiddlewareHandler } from 'hono';
 import { bodyLimit } from 'hono/body-limit';
 import { createMiddleware } from 'hono/factory';
-import { validator } from 'hono/validator';
 import { SyncRequestError } from './errors.ts';
 
 /**
@@ -66,7 +65,7 @@ export interface SyncApiServices {
   /** Resolves after the commit. */
   deleteAccount(accountId: string): Promise<AccountDeletionResponse>;
   /** Cookies that make the browser forget a session that no longer exists. */
-  expireSessionCookies(): readonly string[];
+  expireSessionCookies(): Promise<readonly string[]>;
 }
 
 type Env = { Variables: { account: AccountIdentity } };
@@ -79,8 +78,16 @@ function parseExportRequest(value: unknown): AccountExportRequest {
 }
 
 /** Reads a JSON message; an unknown protocol version is reported as such, not as bad input. */
-function message<In, Out>(parse: (value: unknown) => Out) {
-  return validator('json', (value: In): Out => {
+function message<In, Out extends object>(
+  parse: (value: unknown) => Out,
+): MiddlewareHandler<Env, string, { in: { json: In }; out: { json: Out } }> {
+  return async (c, next) => {
+    const value = await c.req.json().catch((error: unknown) => {
+      if (error instanceof SyntaxError) {
+        throw new SyncRequestError('INVALID_REQUEST', 'The body is not valid JSON.');
+      }
+      throw error;
+    });
     const { protocolVersion } = (value ?? {}) as { protocolVersion?: unknown };
     if (typeof protocolVersion !== 'number') {
       throw new SyncRequestError('INVALID_REQUEST', 'protocolVersion must be a number');
@@ -91,8 +98,9 @@ function message<In, Out>(parse: (value: unknown) => Out) {
         `This server speaks sync protocol ${SYNC_PROTOCOL_VERSION}.`,
       );
     }
-    return parse(value);
-  });
+    c.req.addValidatedData('json', parse(value));
+    await next();
+  };
 }
 
 const limitBody = (maxSize: number) =>
@@ -174,7 +182,7 @@ export function createSyncApi(services: SyncApiServices) {
         }
         const deletion = await services.deleteAccount(accountId);
         c.header('set-cookie', undefined);
-        for (const cookie of services.expireSessionCookies()) {
+        for (const cookie of await services.expireSessionCookies()) {
           c.header('set-cookie', cookie, { append: true });
         }
         return c.json(deletion, 200);

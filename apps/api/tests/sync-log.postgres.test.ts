@@ -12,6 +12,7 @@ import { drizzle } from 'drizzle-orm/node-postgres';
 import { migrate } from 'drizzle-orm/node-postgres/migrator';
 import { Pool } from 'pg';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { deleteAccount } from '../src/account.ts';
 import type { Database } from '../src/db/database.ts';
 import * as schema from '../src/db/schema.ts';
 import { pullOps, pushOps } from '../src/sync/store.ts';
@@ -142,5 +143,34 @@ describe.skipIf(url === undefined)('sequence numbers on PostgreSQL', () => {
       sql`select max(seq) - count(*) as gaps from sync_ops where account_id = ${accountId}`,
     )) as unknown as { rows: { gaps: string }[] };
     expect(Number(rows[0]?.gaps)).toBe(0);
+  });
+
+  it('leaves nothing behind when an account is deleted under running pushes', async () => {
+    for (let round = 0; round < 5; round += 1) {
+      const accountId = await insertUser(db);
+      const outcomes = await Promise.all([
+        ...Array.from({ length: 6 }, (_, writer) =>
+          (async () => {
+            for (let index = 0; index < 20; index += 1) {
+              // Some writers make first contact while the deletion is running.
+              await push(accountId, [rideOp()]).catch((error: { code?: string }) => {
+                expect(error.code, `writer ${writer}`).toBe('UNAUTHENTICATED');
+              });
+            }
+          })(),
+        ),
+        new Promise((resolve) => setTimeout(resolve, round * 8)).then(() =>
+          deleteAccount(db, accountId, () => NOW),
+        ),
+      ]);
+      expect(outcomes).toHaveLength(7);
+      const { rows } = await pool.query(
+        `select (select count(*) from sync_ops where account_id = $1)
+              + (select count(*) from sync_devices where account_id = $1)
+              + (select count(*) from sync_accounts where account_id = $1) as rest`,
+        [accountId],
+      );
+      expect(Number(rows[0]?.rest)).toBe(0);
+    }
   });
 });

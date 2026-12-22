@@ -25,7 +25,7 @@ import {
   syncOpLog,
   visitedStations,
 } from './schema.ts';
-import { readConnectionCoverages } from './ticket-connection-coverage.ts';
+import { readConnectionCoverages, requireCollectedTickets } from './ticket-connection-coverage.ts';
 import { validateRide, validateTicket } from './validation.ts';
 
 export type StoredStationVisit = typeof visitedStations.$inferSelect;
@@ -284,7 +284,7 @@ function unique<T>(rows: readonly T[], key: (row: T) => string): Set<string> {
   return keys;
 }
 
-function validateSnapshot(input: unknown): JourneyBackup {
+export function validateSnapshot(input: unknown): JourneyBackup {
   if (!isRecord(input) || !Object.hasOwn(input, 'schemaVersion')) {
     throw new Error('Missing journey backup version.');
   }
@@ -412,6 +412,7 @@ function validateSnapshot(input: unknown): JourneyBackup {
     }
   }
   readConnectionCoverages(snapshot.tickets, snapshot.opLog);
+  requireCollectedTickets(snapshot.tickets, snapshot.opLog);
   return snapshot;
 }
 
