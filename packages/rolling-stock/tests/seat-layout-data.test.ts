@@ -216,3 +216,95 @@ describe('validation rules', () => {
     expect(found).toContain('formation-total-mismatch');
   });
 });
+
+describe('223 series', () => {
+  const book = bookOf('sk:vehicle:jp:jr-west-223');
+
+  it('matches the published seats, and marks the rebuilt Hanwa toilet car as missing', () => {
+    expect(book.formations.map((entry) => entry.id)).toEqual([
+      '223-2000-8car',
+      '223-2000-4car',
+      '223-1000-aseat-4car',
+      '223-0-4car',
+      '223-2500-4car',
+    ]);
+    expect(seatsByCar(book, 0)).toEqual([48, 56, 56, 56, 56, 56, 56, 40]);
+    expect(seatsByCar(book, 1)).toEqual([48, 56, 56, 40]);
+    expect(seatsByCar(book, 2)).toEqual([48, 56, 56, 46]);
+    expect(seatsByCar(book, 3)).toEqual([44, 52, 52, null]);
+    expect(seatsByCar(book, 4)).toEqual([38, 46, 46, 30]);
+  });
+});
+
+describe('225 series', () => {
+  const book = bookOf('sk:vehicle:jp:jr-west-225');
+
+  it('matches the published seats by car', () => {
+    expect(seatsByCar(book, 0)).toEqual([44, 56, 56, 56, 56, 56, 56, 40]);
+    expect(seatsByCar(book, 1)).toEqual([44, 52, 52, 52, 52, 52, 52, 40]);
+    expect(seatsByCar(book, 2)).toEqual([44, 52, 52, 45]);
+    expect(seatsByCar(book, 3)).toEqual([44, 56, 56, 56, 56, 40]);
+    expect(seatsByCar(book, 4)).toEqual([34, 46, 46, 30]);
+    expect(seatsByCar(book, 5)).toEqual([34, 46, 46, 46, 46, 30]);
+  });
+
+  it('puts the women-only car third from the Wakayama end of six-car Hanwa sets', () => {
+    const womenOnly = book.formations.flatMap((entry) =>
+      entry.cars
+        .filter((item) => item.designations.some((use) => use.kind === 'women-only'))
+        .map((item) => `${entry.id} ${item.carNo}`),
+    );
+    expect(womenOnly).toEqual(['225-5100-6car 3']);
+  });
+
+  it('gives no seat numbers where none were found', () => {
+    expect(book.layouts.flatMap((layout) => layout.seats).every((s) => s.seatNo === null)).toBe(
+      true,
+    );
+  });
+});
+
+describe('281 series', () => {
+  const book = bookOf('sk:vehicle:jp:jr-west-281');
+
+  it('matches the seats printed on the official map', () => {
+    expect(seatsByCar(book)).toEqual([30, 48, 42, 48, 48, 32]);
+  });
+
+  it('has single seats for wheelchair users at the end of car 3', () => {
+    const numbers = layoutOf(book, '281-car3')
+      .seats.filter((seat) => seat.tags.includes('wheelchair-priority'))
+      .map((seat) => seat.seatNo);
+    expect(numbers).toEqual(['10D', '11D']);
+  });
+});
+
+describe('Keihan 8000', () => {
+  const book = bookOf('sk:vehicle:jp:keihan-8000');
+
+  it('stays within the published 40 and 52 to 78 seats', () => {
+    expect(seatsByCar(book)).toEqual([54, 58, 58, 78, 58, 40, 58, 52]);
+  });
+
+  it('spreads car 4 over the end, upper and lower decks', () => {
+    const onDeck = (deck: string) =>
+      layoutOf(book, 'keihan-8000-car4').seats.filter((seat) => seat.deck === deck).length;
+    expect([onDeck('main'), onDeck('upper'), onDeck('lower')]).toEqual([18, 32, 28]);
+  });
+
+  it('says when car 1 is women-only', () => {
+    const womenOnly = book.formations[0]?.cars[0]?.designations.find(
+      (entry) => entry.kind === 'women-only',
+    );
+    expect(womenOnly?.condition?.zh).toContain('工作日');
+  });
+});
+
+describe('Kintetsu 80000', () => {
+  const book = bookOf('sk:vehicle:jp:kintetsu-80000');
+
+  it('matches the published seats and leaves the wheelchair car undrawn', () => {
+    expect(seatsByCar(book, 0)).toEqual([21, 52, 52, null, 52, 21]);
+    expect(seatsByCar(book, 1)).toEqual([21, 52, 52, 40, 48, null, 52, 21]);
+  });
+});

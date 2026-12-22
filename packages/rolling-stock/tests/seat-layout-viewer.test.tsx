@@ -38,6 +38,7 @@ function bookOf(vehicleId: string): SeatLayoutBook {
 
 const N700S = bookOf('sk:vehicle:jp:shinkansen-n700s');
 const E235 = bookOf('sk:vehicle:jp:jr-east-e235-0');
+const KEIHAN = bookOf('sk:vehicle:jp:keihan-8000');
 
 function show(
   book: SeatLayoutBook,
@@ -82,7 +83,7 @@ describe('SeatLayoutViewer', () => {
   it('reads out car, number, class, type and status of a seat', () => {
     show(N700S, { defaultCarNo: 9 });
     expect(get('[data-seat-id="3A"]').getAttribute('aria-label')).toBe(
-      '9 号车，绿色车厢，3A 席，绿色席，回转式座席，朝向可变，非优先席',
+      '9 号车，绿色车厢，3A 席，绿色席，回转式座席，朝向可变，是否优先席未详',
     );
   });
 
@@ -152,6 +153,19 @@ describe('SeatLayoutViewer', () => {
     expect(get('[data-car-no="4"]').getAttribute('aria-label')).toContain('指定席（「希望」号）');
     expect(get('[data-car-no="4"]').textContent).toContain('※');
     expect(get('[data-car-no="9"]').textContent).toContain('绿');
+  });
+
+  it('spells out women-only in the car strip even when it depends on the time', () => {
+    show(KEIHAN);
+    expect(get('[data-car-no="1"]').textContent).toBe('1女性 ※');
+    expect(get('[data-car-no="1"]').getAttribute('aria-label')).toContain('工作日早晨');
+  });
+
+  it('shows both decks of a double-decker', () => {
+    show(KEIHAN, { defaultCarNo: 4 });
+    expect(host.querySelectorAll('[role="option"]')).toHaveLength(78);
+    expect(host.textContent).toContain('上层');
+    expect(host.textContent).toContain('下层');
   });
 
   it('shows a missing car as missing, with the reason and no plan', () => {

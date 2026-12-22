@@ -186,7 +186,7 @@ export const E235_0_BOOK: SeatLayoutBook = {
     ),
     factSource({
       id: COUNTS,
-      title: 'E235系0番台',
+      title: 'E235系一般形直流電車｜0番代',
       publisher: 'itreni.net',
       url: 'https://itreni.net/jnrkeishikipage/ec/ece235/jrece235_0.html',
       notes:
@@ -194,8 +194,8 @@ export const E235_0_BOOK: SeatLayoutBook = {
     }),
     factSource({
       id: INTERIOR,
-      title: 'E235系の車内',
-      publisher: '鉄道ラボ',
+      title: 'E235系0番台の車内(山手線の車内)',
+      publisher: 'tetsudoulab.com',
       url: 'https://tetsudoulab.com/e235-shanai/',
       notes: 'Interior photos: bench sizes at the car ends, by the cab and in car 10.',
     }),

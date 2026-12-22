@@ -292,6 +292,11 @@ const MIRRORED_FACING: Readonly<Record<SeatFacing, SeatFacing>> = {
   variable: 'variable',
 };
 
+/** The same areas seen from the other end of a car. */
+export function mirrorAreas(areas: readonly AreaRecord[], lengthMm: number): AreaRecord[] {
+  return areas.map((item) => ({ ...item, x: lengthMm - item.x - item.length }));
+}
+
 /** Same car seen with its ends swapped. Only for cars that carry no seat numbers. */
 export function mirrorCar(layout: CarLayout, id: string, names: LocalizedNames): CarLayout {
   const flip = (x: number, length: number) => layout.lengthMm - x - length;
@@ -313,7 +318,7 @@ export function mirrorCar(layout: CarLayout, id: string, names: LocalizedNames):
       x: flip(item.x, item.length),
       facing: MIRRORED_FACING[item.facing],
     })),
-    areas: layout.areas.map((item) => ({ ...item, x: flip(item.x, item.length) })),
+    areas: mirrorAreas(layout.areas, layout.lengthMm),
     aisles: layout.aisles.map((item) => ({ ...item, x: flip(item.x, item.length) })),
   };
 }

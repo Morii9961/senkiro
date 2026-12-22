@@ -88,7 +88,8 @@ function cabin(input: CabinInput): CabinParts {
       form: 'transverse-rotating',
       facing: 'variable',
       seatClass: input.green ? 'green' : 'ordinary',
-      priority: false,
+      // The seat map marks no priority seats, and no other source settles it.
+      priority: null,
       skip: input.skip ?? [],
     }),
     aisles: [
@@ -551,7 +552,7 @@ export const N700S_BOOK: SeatLayoutBook = {
   sources: [
     factSource({
       id: DIAGRAM,
-      title: 'N700S 座席表',
+      title: '車両のご案内（N700S 座席表）',
       publisher: 'JR東海',
       url: 'https://railway.jr-central.co.jp/train/shinkansen/n700s/seat.html',
       notes: 'Seat map of all 16 cars, with both versions of car 11. Measured, not reproduced.',
@@ -563,7 +564,7 @@ export const N700S_BOOK: SeatLayoutBook = {
     ),
     factSource({
       id: SERVICE,
-      title: 'N700系・N700S 列車編成',
+      title: 'N700系（16両編成）',
       publisher: 'JR西日本',
       url: 'https://www.jr-odekake.net/railroad/train/n700_16/',
       notes:

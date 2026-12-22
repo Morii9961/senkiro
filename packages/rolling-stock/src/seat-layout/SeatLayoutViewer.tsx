@@ -386,6 +386,10 @@ function TrainStrip({ formation, messages, say, carNo, onChange }: TrainStripPro
         {cars.map((entry, index) => {
           const always = entry.designations.filter((item) => item.condition === null);
           const varies = always.length < entry.designations.length;
+          // Boarding the wrong car matters here, so the mark is spelled out even when it varies.
+          const womenOnlyAtTimes = entry.designations.some(
+            (item) => item.kind === 'women-only' && item.condition !== null,
+          );
           const checked = entry.carNo === carNo;
           return (
             // biome-ignore lint/a11y/useSemanticElements: styled buttons with radio semantics and roving focus
@@ -421,6 +425,7 @@ function TrainStrip({ formation, messages, say, carNo, onChange }: TrainStripPro
                   ? messages.missingShort
                   : [
                       ...always.map((item) => messages.designationShort[item.kind]),
+                      ...(womenOnlyAtTimes ? [messages.designationShort['women-only']] : []),
                       ...(varies ? [messages.variesMark] : []),
                     ].join(' ') || '\u00a0'}
               </span>
