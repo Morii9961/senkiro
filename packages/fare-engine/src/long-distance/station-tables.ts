@@ -704,6 +704,15 @@ export const PARALLEL_CORRIDORS = {
 荒木=jp:ksj-009430 筑後船小屋=jp:ksj-009546 新大牟田=jp:ksj-009591 新玉名=jp:ksj-009638 上熊本=jp:ksj-009741
 熊本=jp:ksj-009779 西熊本=jp:ksj-009815 千丁=jp:ksj-009867 新八代=jp:ksj-009869
 `,
+  'kyushu-south': `
+川内=jp:ksj-009984 隈之城=jp:ksj-009991 木場茶屋=jp:ksj-009997 串木野=jp:ksj-010015 神村学園前=jp:ksj-010019
+市来=jp:ksj-010021 湯之元=jp:ksj-010023 東市来=jp:ksj-010024 伊集院=jp:ksj-010027 薩摩松元=jp:ksj-010029
+上伊集院=jp:ksj-010038 広木=jp:ksj-010058 鹿児島中央=jp:ksj-010047
+`,
+  nagasaki: `
+諫早=jp:ksj-009694 西諫早=jp:ksj-009708 喜々津=jp:ksj-009717 市布=jp:ksj-009734 肥前古賀=jp:ksj-009762
+現川=jp:ksj-009776 浦上=jp:ksj-009813 長崎=jp:ksj-009822
+`,
 } as const;
 
 /**
@@ -801,3 +810,151 @@ export const BRANCH_TURNBACKS = `
 宇多津=jp:ksj-008252 丸亀=jp:ksj-008271
 多度津=jp:ksj-008300 丸亀=jp:ksj-008271
 `;
+
+/**
+ * Article 16-2 (2): sections where the Shinkansen and the parallel line count as different lines
+ * for a ticket that starts, ends or connects between their ends. The ends come first, then every
+ * station between them on either line.
+ */
+export const DIFFERENT_LINE_SECTIONS = {
+  '三島–静岡': `
+静岡=jp:ksj-006128 三島=kanto:jr-central-mishima
+東静岡=jp:ksj-006085 草薙=jp:ksj-006002 清水=jp:ksj-005898 興津=jp:ksj-005825 由比=jp:ksj-005707
+蒲原=jp:ksj-005654 新蒲原=jp:ksj-005630 富士川=jp:ksj-005560 富士=jp:ksj-005522 新富士=jp:ksj-005554
+吉原=jp:ksj-005544 東田子の浦=jp:ksj-005570 原=jp:ksj-005609 片浜=jp:ksj-005635 沼津=jp:ksj-005689
+`,
+  '名古屋–米原': `
+米原=kansai:jr-central-ksj-005075 名古屋=jp:ksj-005447
+醒ヶ井=jp:ksj-005033 近江長岡=jp:ksj-004950 柏原=jp:ksj-004982 関ヶ原=jp:ksj-004934 垂井=jp:ksj-004914
+大垣=jp:ksj-004923 岐阜羽島=jp:ksj-005065 穂積=jp:ksj-004841 西岐阜=jp:ksj-004801 岐阜=jp:ksj-004788
+木曽川=jp:ksj-004974 尾張一宮=jp:ksj-005111 稲沢=jp:ksj-005226 清洲=jp:ksj-005290 枇杷島=jp:ksj-005349
+`,
+  '新大阪–西明石': `
+西明石=kansai:jr-west-ksj-007307 新大阪=kansai:jr-west-shinosaka
+明石=kansai:jr-west-ksj-007428 朝霧=kansai:jr-west-ksj-007453 舞子=kansai:jr-west-ksj-007497
+垂水=kansai:jr-west-ksj-007516 塩屋=kansai:jr-west-ksj-007495 須磨=kansai:jr-west-ksj-007466
+須磨海浜公園=kansai:jr-west-ksj-007441 鷹取=kansai:jr-west-ksj-007417 新長田=kansai:jr-west-ksj-007386
+兵庫=kansai:jr-west-ksj-007298 神戸=kansai:jr-west-kobe 元町=kansai:jr-west-ksj-007160
+三ノ宮=kansai:jr-west-sannomiya 新神戸=kansai:jr-west-ksj-007054 灘=kansai:jr-west-ksj-007046
+摩耶=kansai:jr-west-ksj-007033 六甲道=kansai:jr-west-ksj-007004 住吉=kansai:jr-west-ksj-006974
+摂津本山=kansai:jr-west-ksj-006941 甲南山手=kansai:jr-west-ksj-006926 芦屋=kansai:jr-west-ksj-006908
+さくら夙川=kansai:jr-west-ksj-006880 西宮=kansai:jr-west-ksj-006881 甲子園口=kansai:jr-west-ksj-006879
+立花=kansai:jr-west-ksj-006886 尼崎=kansai:jr-west-ksj-006918 塚本=kansai:jr-west-ksj-007009
+大阪=kansai:jr-west-osaka
+`,
+  '福山–三原': `
+三原=jp:ksj-008017 福山=jp:ksj-007862
+糸崎=jp:ksj-008068 新尾道=jp:ksj-007969 尾道=jp:ksj-008011 東尾道=jp:ksj-007962 松永=jp:ksj-007936
+備後赤坂=jp:ksj-007903
+`,
+  '三原–広島': `
+広島=jp:ksj-008025 三原=jp:ksj-008017
+天神川=jp:ksj-008077 向洋=jp:ksj-008109 海田市=jp:ksj-008122 安芸中野=jp:ksj-008071 中野東=jp:ksj-008015
+瀬野=jp:ksj-007979 八本松=jp:ksj-007941 寺家=jp:ksj-007951 西条=jp:ksj-007965 東広島=jp:ksj-008080
+西高屋=jp:ksj-007940 白市=jp:ksj-007947 入野=jp:ksj-007924 河内=jp:ksj-007907 本郷=jp:ksj-008000
+`,
+  '広島–徳山': `
+徳山=jp:ksj-008529 広島=jp:ksj-008025
+櫛ヶ浜=jp:ksj-008557 下松=jp:ksj-008574 光=jp:ksj-008598 島田=jp:ksj-008588 岩田=jp:ksj-008591
+田布施=jp:ksj-008619 柳井=jp:ksj-008613 柳井港=jp:ksj-008621 新岩国=jp:ksj-008430 大畠=jp:ksj-008615
+藤生=jp:ksj-008466 通津=jp:ksj-008505 南岩国=jp:ksj-008455 神代=jp:ksj-008586 由宇=jp:ksj-008538
+大竹=jp:ksj-008381 岩国=jp:ksj-008419 和木=jp:ksj-008401 玖波=jp:ksj-008326 大野浦=jp:ksj-008283
+前空=jp:ksj-008262 宮島口=jp:ksj-008243 阿品=jp:ksj-008221 宮内串戸=jp:ksj-008165 廿日市=jp:ksj-008148
+五日市=jp:ksj-008131 新井口=jp:ksj-008114 西広島=jp:ksj-008027 横川=jp:ksj-007998 新白島=jp:ksj-008002
+`,
+  '福島–仙台': `
+福島=jp:ksj-001370 仙台=jp:ksj-001177
+東福島=jp:ksj-001352 伊達=jp:ksj-001334 桑折=jp:ksj-001323 藤田=jp:ksj-001315 貝田=jp:ksj-001305
+越河=jp:ksj-001287 白石蔵王=jp:ksj-001272 白石=jp:ksj-001269 北白川=jp:ksj-001262 東白石=jp:ksj-001261
+大河原=jp:ksj-001255 船岡=jp:ksj-001246 槻木=jp:ksj-001236 岩沼=jp:ksj-001228 館腰=jp:ksj-001221
+名取=jp:ksj-001212 南仙台=jp:ksj-001207 太子堂=jp:ksj-001204 長町=jp:ksj-001201
+`,
+  '仙台–一ノ関': `
+仙台=jp:ksj-001177 一ノ関=jp:ksj-000975
+東仙台=jp:ksj-001158 陸前山王=jp:ksj-001142 岩切=jp:ksj-001141 国府多賀城=jp:ksj-001140 塩釜=jp:ksj-001133
+松島=jp:ksj-001107 愛宕=jp:ksj-001096 品井沼=jp:ksj-001087 鹿島台=jp:ksj-001073 松山町=jp:ksj-001066
+小牛田=jp:ksj-001060 古川=jp:ksj-001052 田尻=jp:ksj-001046 瀬峰=jp:ksj-001037 梅ヶ沢=jp:ksj-001033
+新田=jp:ksj-001027 くりこま高原=jp:ksj-001011 石越=jp:ksj-001000 油島=jp:ksj-000997 花泉=jp:ksj-000993
+清水原=jp:ksj-000989 有壁=jp:ksj-000987
+`,
+  '一ノ関–北上': `
+一ノ関=jp:ksj-000975 北上=jp:ksj-000911
+山ノ目=jp:ksj-000969 平泉=jp:ksj-000964 前沢=jp:ksj-000958 陸中折居=jp:ksj-000949 水沢=jp:ksj-000943
+水沢江刺=jp:ksj-000942 金ヶ崎=jp:ksj-000937 六原=jp:ksj-000933
+`,
+  '北上–盛岡': `
+北上=jp:ksj-000911 盛岡=jp:ksj-000790
+村崎野=jp:ksj-000886 花巻=jp:ksj-000866 新花巻=jp:ksj-000863 花巻空港=jp:ksj-000858 石鳥谷=jp:ksj-000851
+日詰=jp:ksj-000845 紫波中央=jp:ksj-000841 古館=jp:ksj-000836 矢幅=jp:ksj-000829 岩手飯岡=jp:ksj-000807
+仙北町=jp:ksj-000800
+`,
+  '熊谷–高崎': `
+熊谷=jp:ksj-002588 高崎=jp:ksj-002386
+籠原=jp:ksj-002561 深谷=jp:ksj-002553 岡部=jp:ksj-002541 本庄早稲田=jp:ksj-002525 本庄=jp:ksj-002503
+神保原=jp:ksj-002484 新町=jp:ksj-002458 倉賀野=jp:ksj-002426
+`,
+  '高崎–越後湯沢': `
+高崎=jp:ksj-002386 越後湯沢=jp:ksj-001717
+高崎問屋町=jp:ksj-002355 井野=jp:ksj-002340 新前橋=jp:ksj-002301 群馬総社=jp:ksj-002247 八木原=jp:ksj-002209
+渋川=jp:ksj-002188 敷島=jp:ksj-002144 津久田=jp:ksj-002112 岩本=jp:ksj-002071 沼田=jp:ksj-002035
+後閑=jp:ksj-001977 上毛高原=jp:ksj-001952 上牧=jp:ksj-001877 水上=jp:ksj-001813 湯檜曽=jp:ksj-001794
+土合=jp:ksj-001775 土樽=jp:ksj-001739 越後中里=jp:ksj-001728 岩原スキー場前=jp:ksj-001725
+`,
+  '長岡–新潟': `
+長岡=jp:ksj-001489 新潟=jp:ksj-001296
+北長岡=jp:ksj-001479 押切=jp:ksj-001458 見附=jp:ksj-001445 帯織=jp:ksj-001432 東光寺=jp:ksj-001427
+三条=jp:ksj-001418 東三条=jp:ksj-001415 保内=jp:ksj-001409 燕三条=jp:ksj-001406 加茂=jp:ksj-001403
+羽生田=jp:ksj-001392 田上=jp:ksj-001384 矢代田=jp:ksj-001375 古津=jp:ksj-001362 新津=jp:ksj-001349
+さつき野=jp:ksj-001340 荻川=jp:ksj-001330 亀田=jp:ksj-001316 越後石山=jp:ksj-001308
+`,
+  '博多–久留米': `
+久留米=jp:ksj-009383 博多=jp:ksj-009030
+肥前旭=jp:ksj-009353 新鳥栖=jp:ksj-009331 鳥栖=jp:ksj-009327 田代=jp:ksj-009322 弥生が丘=jp:ksj-009309
+基山=jp:ksj-009293 けやき台=jp:ksj-009286 原田=jp:ksj-009273 天拝山=jp:ksj-009263 二日市=jp:ksj-009254
+都府楼南=jp:ksj-009243 水城=jp:ksj-009228 大野城=jp:ksj-009220 春日=jp:ksj-009210 南福岡=jp:ksj-009198
+笹原=jp:ksj-009156 竹下=jp:ksj-009090
+`,
+  '筑後船小屋–熊本': `
+熊本=jp:ksj-009779 筑後船小屋=jp:ksj-009546
+上熊本=jp:ksj-009741 崇城大学前=jp:ksj-009719 西里=jp:ksj-009690 植木=jp:ksj-009670 田原坂=jp:ksj-009664
+肥後伊倉=jp:ksj-009660 木葉=jp:ksj-009658 大野下=jp:ksj-009657 玉名=jp:ksj-009654 長洲=jp:ksj-009645
+新玉名=jp:ksj-009638 南荒尾=jp:ksj-009632 荒尾=jp:ksj-009619 大牟田=jp:ksj-009610 銀水=jp:ksj-009600
+新大牟田=jp:ksj-009591 吉野=jp:ksj-009588 渡瀬=jp:ksj-009580 南瀬高=jp:ksj-009570 瀬高=jp:ksj-009561
+`,
+} as const;
+
+/** JR lines that a through ticket over another railway has to start or end on. */
+export const CONNECTING_LINE_STATIONS = {
+  nanao: `
+和倉温泉=jp:ksj-001649 七尾=jp:ksj-001669 徳田=jp:ksj-001683 能登二宮=jp:ksj-001696 良川=jp:ksj-001702
+能登部=jp:ksj-001708 金丸=jp:ksj-001713 千路=jp:ksj-001724 羽咋=jp:ksj-001731 南羽咋=jp:ksj-001750
+敷浪=jp:ksj-001766 宝達=jp:ksj-001780 免田=jp:ksj-001796 高松=jp:ksj-001830 横山=jp:ksj-001860
+宇野気=jp:ksj-001892 能瀬=jp:ksj-001951 本津幡=jp:ksj-001982 中津幡=jp:ksj-001989 津幡=jp:ksj-002010
+`,
+  ominato: `
+下北=jp:ksj-000479 大湊=jp:ksj-000480 赤川=jp:ksj-000481 金谷沢=jp:ksj-000484 近川=jp:ksj-000485
+有畑=jp:ksj-000492 陸奥横浜=jp:ksj-000493 吹越=jp:ksj-000498 有戸=jp:ksj-000512 北野辺地=jp:ksj-000520
+野辺地=jp:ksj-000523
+`,
+  hachinohe: `
+鮫=jp:ksj-000613 陸奥湊=jp:ksj-000615 白銀=jp:ksj-000616 長苗代=jp:ksj-000619 小中野=jp:ksj-000620
+陸奥白浜=jp:ksj-000621 本八戸=jp:ksj-000622 八戸=jp:ksj-000625 種差海岸=jp:ksj-000628 大久喜=jp:ksj-000629
+金浜=jp:ksj-000632 大蛇=jp:ksj-000634 階上=jp:ksj-000636 角の浜=jp:ksj-000638 平内=jp:ksj-000640
+種市=jp:ksj-000642 玉川=jp:ksj-000647 宿戸=jp:ksj-000650 陸中八木=jp:ksj-000653 有家=jp:ksj-000656
+陸中中野=jp:ksj-000658 侍浜=jp:ksj-000667 陸中夏井=jp:ksj-000688 久慈=jp:ksj-000694
+`,
+  himiJohana: `
+氷見=jp:ksj-001764 島尾=jp:ksj-001776 雨晴=jp:ksj-001781 越中国分=jp:ksj-001791 伏木=jp:ksj-001798
+能町=jp:ksj-001831 越中中川=jp:ksj-001855 高岡=jp:ksj-001873 新高岡=jp:ksj-001886 二塚=jp:ksj-001904
+林=jp:ksj-001913 戸出=jp:ksj-001972 油田=jp:ksj-002017 砺波=jp:ksj-002041 東野尻=jp:ksj-002057
+高儀=jp:ksj-002067 福野=jp:ksj-002081 東石黒=jp:ksj-002099 福光=jp:ksj-002117 越中山田=jp:ksj-002141
+城端=jp:ksj-002163
+`,
+  etsumiHoku: `
+越前花堂=jp:ksj-002714 六条=jp:ksj-002726 越前高田=jp:ksj-002727 足羽=jp:ksj-002732 市波=jp:ksj-002733
+越前東郷=jp:ksj-002735 小和清水=jp:ksj-002738 一乗谷=jp:ksj-002743 越前薬師=jp:ksj-002749 越前大宮=jp:ksj-002755
+牛ヶ原=jp:ksj-002759 美山=jp:ksj-002760 北大野=jp:ksj-002762 計石=jp:ksj-002763 越前富田=jp:ksj-002769
+越前田野=jp:ksj-002774 越前大野=jp:ksj-002779 下唯野=jp:ksj-002795 柿ヶ島=jp:ksj-002798 勝原=jp:ksj-002808
+越前下山=jp:ksj-002880 九頭竜湖=jp:ksj-002917
+`,
+} as const;

@@ -386,6 +386,31 @@ describe('prescribed distances: research §3', () => {
     expect(result.pathDiffSummary).toContain('357.2 km');
   });
 
+  it('判 (70+2): another way through central Tokyo costs the same', () => {
+    const viaAkihabara = [
+      ...niigataToTsudanuma.slice(0, 2),
+      ...legs(['east', 'T', '上野', '秋葉原', 1.6], ['east', 'T', '秋葉原', '錦糸町', 3.4]),
+      ...niigataToTsudanuma.slice(4),
+    ];
+    expect(quote(viaAkihabara, { distances: centralTokyo }).totalAmountYen).toBe(6270);
+  });
+
+  it('官例 K 1101 (69+2): both lines between Tokyo and Soga count 43.0 km', () => {
+    const beyond = ['east', 'T', '蘇我', '木更津', 31.3] as const;
+    const byKeiyo = legs(
+      ['east', 'T', '東京', '八丁堀', 1.2],
+      ['east', 'T', '八丁堀', '蘇我', 41.8],
+      beyond,
+    );
+    const bySobu = legs(
+      ['east', 'T', '東京', '錦糸町', 4.8],
+      ['east', 'T', '錦糸町', '蘇我', 38.2],
+      beyond,
+    );
+    expect(yen(byKeiyo)).toBe(yen(bySobu));
+    expect(yen(byKeiyo)).not.toBeNull();
+  });
+
   it('gives no fare through central Tokyo without the shortest distance', () => {
     const result = quote(niigataToTsudanuma);
     expect(result.status).toBe('MISSING_DATA');

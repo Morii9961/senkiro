@@ -9,6 +9,12 @@ export {
 } from './charges.ts';
 export { type CityZoneInput, resolveCityZones } from './city-zones.ts';
 export {
+  CONNECTING_RAILWAYS,
+  type OtherRailwayFare,
+  quoteThroughConnection,
+  type ThroughConnectionInput,
+} from './connections.ts';
+export {
   type BillingLeg,
   JR_OPERATORS,
   type JrCompany,
@@ -16,5 +22,13 @@ export {
   type OperatingKmSource,
 } from './route.ts';
 export { LONG_DISTANCE_RULES, LONG_DISTANCE_SOURCES, type LongDistanceRule } from './rules.ts';
+export { decideParallelRide, type ParallelRide, type ParallelRideDecision } from './same-line.ts';
+export {
+  quoteSplitTickets,
+  type SplitTicketInput,
+  type SplitTicketRoutePart,
+  splitRouteAt,
+} from './split.ts';
 export { FARE_CITY_ZONES } from './stations.ts';
+export { resolveStopover, type StopoverInput } from './stopover.ts';
 export { JR_FARE_VERSION } from './version.ts';

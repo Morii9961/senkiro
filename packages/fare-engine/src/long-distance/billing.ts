@@ -197,7 +197,10 @@ function throughCentralTokyo(route: readonly BillingLeg[], source?: OperatingKmS
       less(after, skippedAfter, { fromStationId: 赤羽 }),
       ...route.slice(end + 1),
     ],
-    steps: [cite('thickLine', 'APPLIED', `${operatingKm} km are counted inside central Tokyo.`)],
+    steps: [
+      cite('thickLine', 'APPLIED', `${operatingKm} km are counted inside central Tokyo.`),
+      cite('thickLineDetour'),
+    ],
   };
 }
 

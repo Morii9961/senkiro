@@ -73,25 +73,18 @@ export const LONG_DISTANCE_SOURCES = {
     'https://jr-central.co.jp/news/release/_pdf/000046069.pdf',
     '2026-10-16',
   ),
-  connectionIshikawa: source(
-    'jr-east-connection-ishikawa',
-    'JR東日本',
-    '連絡運輸の範囲 IRいしかわ鉄道',
-    'https://www.jreast.co.jp/kippu/pdf/connect_ishikawa.pdf',
+  connectionRules: source(
+    'jr-central-connection-rules',
+    'JR東海',
+    '旅客連絡運輸規則',
+    'https://railway.jr-central.co.jp/ticket-rule/carriage/_pdf/07.pdf',
     null,
   ),
-  connectionIgr: source(
-    'jr-east-connection-igr',
-    'JR東日本',
-    '連絡運輸の範囲 IGRいわて銀河鉄道',
-    'https://www.jreast.co.jp/kippu/pdf/connect_igr-iwate.pdf',
-    '2025-03-14',
-  ),
-  connectionAoimori: source(
-    'jr-east-connection-aoimori',
-    'JR東日本',
-    '連絡運輸の範囲 青い森鉄道',
-    'https://www.jreast.co.jp/kippu/pdf/connect_aoimori.pdf',
+  connections: source(
+    'jr-central-connection-tables',
+    'JR東海',
+    '旅客連絡運輸規則別表・旅客連絡運輸取扱細則別表',
+    'https://railway.jr-central.co.jp/ticket-rule/carriage/_pdf/07-02.pdf',
     null,
   ),
 } as const;
@@ -263,6 +256,12 @@ export const LONG_DISTANCE_RULES = {
     summary:
       'Two or more tickets used together may take the listed alternative route, but without a stopover on it.',
   },
+  thickLineDetour: {
+    source: 'validity',
+    articleRef: '旅客営業規則 第159条・第160条',
+    summary:
+      'Inside central Tokyo the ticket may take another route without extra fare. With an end inside, leaving a station on such a detour counts as a change of the ticket.',
+  },
   zoneTicketUse: {
     source: 'validity',
     articleRef: '旅客営業規則 第165条・第166条',
@@ -291,21 +290,27 @@ export const LONG_DISTANCE_RULES = {
     summary:
       'No article names split tickets. Each ticket stands on its own, and every part of the journey needs a valid one.',
   },
+  connectionFare: {
+    source: 'connectionRules',
+    articleRef: '旅客連絡運輸規則 第43条・第46条',
+    summary:
+      'The distances of the JR sections before and after another railway are added up, city zones included; the other railway adds its own fare.',
+  },
   connectionIshikawa: {
-    source: 'connectionIshikawa',
-    articleRef: '連絡運輸の範囲 IRいしかわ鉄道 ④・⑤',
+    source: 'connections',
+    articleRef: '取扱細則別表 (402) あいの風とやま鉄道 エ・オ、(403) IRいしかわ鉄道 エ・キ',
     summary:
       'Combinations accepted for through connection over IR Ishikawa Railway (and Ainokaze Toyama Railway).',
   },
   connectionIgr: {
-    source: 'connectionIgr',
-    articleRef: '連絡運輸の範囲 IGRいわて銀河鉄道 ④・⑤',
+    source: 'connections',
+    articleRef: '取扱細則別表 (201)の2 IGRいわて銀河鉄道 エ・オ',
     summary:
       'Combinations accepted for through connection over IGR Iwate Galaxy Railway (and Aoimori Railway).',
   },
   connectionAoimori: {
-    source: 'connectionAoimori',
-    articleRef: '連絡運輸の範囲 青い森鉄道 ④・⑤',
+    source: 'connections',
+    articleRef: '取扱細則別表 (201) 青い森鉄道 エ・オ',
     summary: 'Combinations accepted for through connection over Aoimori Railway.',
   },
 } as const satisfies Record<string, RuleText>;
