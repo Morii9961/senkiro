@@ -9,6 +9,7 @@
     ".": "./src/index.ts",
     "./materials-v2": "./src/materials-v2/index.ts",
     "./v2-shared": "./src/manifests/v2-shared-fleet.ts",
+    "./p4-fleet": "./src/manifests/p4-fleet.ts",
     "./assets/*": "./assets/*"
   },
   "scripts": {
