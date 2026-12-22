@@ -755,6 +755,7 @@ const hokurikuArch = definePass(
         clause: archClauses.open,
       },
     ],
+    openTrains: /サンライズ/,
     corridors: hokurikuCorridors(archClauses.ishikawa, archClauses.ainokaze, archClauses.hapiline),
     includedCharges: new Set(EXPRESS_CHARGES),
     area: archClauses.area,

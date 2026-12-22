@@ -1,11 +1,15 @@
+import { isSkId, type SurchargeType } from '@senkiro/contracts';
 import { describe, expect, it } from 'vitest';
+import { comparePassTrip } from '../src/passes/index.ts';
 import {
+  buildTrip,
   type JourneySpec,
   on,
   option,
   type RideSpec,
   ride,
   type Section,
+  section,
   statuses,
 } from './fixtures/pass-trip.ts';
 
@@ -273,6 +277,7 @@ describe('Hokuriku Arch Pass', () => {
       [YES, YES],
     ],
     ['Matsumoto', ARCH, '特急しなの', ['東 篠ノ井線 塩尻 松本'], [YES]],
+    ['Sunrise is not mentioned', ARCH, '特急サンライズ出雲', ['東 東海道線 東京 横浜'], [OPEN]],
     ['Tatsuno branch is not settled', ARCH, '普通', ['東 中央線 岡谷 辰野'], [OPEN]],
     ['Obama Line', ARCH, '普通', ['西 小浜線 敦賀 小浜'], [YES]],
     ['Keikyu is not listed', ARCH, '快特', ['京浜急行 本線 品川 横浜'], [NO]],
@@ -452,6 +457,15 @@ describe('Seishun 18 Ticket', () => {
     expect(dayOf(SEISHUN, ride('はやぶさ', '北 北海道新幹線 新青森 新函館北斗'))).toEqual([NO]);
   });
 
+  it('allows only unreserved seats of limited express trains on the listed sections', () => {
+    const tsugaru = (charge: SurchargeType): JourneySpec =>
+      on(DAY, { train: '特急つがる', over: ['東 奥羽線 新青森 青森'], charges: { [charge]: 760 } });
+    const status = (charge: SurchargeType) =>
+      statuses({ pass: SEISHUN, buy: DAY, journeys: [tsugaru(charge)] });
+    expect(status('limited_express_non_reserved')).toEqual([YES]);
+    expect(status('limited_express_reserved')).toEqual([OPEN]);
+  });
+
   it('charges for a Green Car but refuses the one of Marine Liner', () => {
     const green = (train: string, section: Section, amount: number): JourneySpec =>
       on(DAY, { train, over: [section], fare: 1980, charges: { green_car: amount } });
@@ -473,6 +487,35 @@ describe('Seishun 18 Ticket', () => {
 });
 
 describe('ride data', () => {
+  it('names a section of the national catalogue with a valid ID', () => {
+    expect(isSkId(section('東 山手線 新宿 渋谷').id, 'segment')).toBe(true);
+  });
+
+  it('does not judge a ride without sections', () => {
+    const [request, context] = buildTrip({
+      pass: JRP,
+      channel: 'official_online',
+      journeys: [on(DAY, ride('普通', '東 山手線 新宿 渋谷', 170))],
+    });
+    const [first] = request.journeys[0]?.itinerary.rides ?? [];
+    if (first === undefined) {
+      throw new Error('no ride');
+    }
+    first.segmentIds = [];
+    const [result] = comparePassTrip(request, context).options;
+    expect(result?.sections.map(({ status }) => status)).toEqual([OPEN]);
+    expect(result?.cost.totalAmountYen).toBeNull();
+    expect(result?.savingYen).toBeNull();
+  });
+
+  it('does not judge a section that the network data lack', () => {
+    const [request, context] = buildTrip({
+      pass: JRP,
+      journeys: [on(DAY, ride('普通', '東 山手線 新宿 渋谷', 170))],
+    });
+    const [result] = comparePassTrip(request, { ...context, getSegment: () => undefined }).options;
+    expect(result?.sections.map(({ status }) => status)).toEqual([OPEN]);
+  });
   it('does not judge a ride whose sections do not join up', () => {
     expect(
       statuses({

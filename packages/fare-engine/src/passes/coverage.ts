@@ -1,13 +1,15 @@
-import type {
-  FareExplanationStep,
-  ItineraryFareRide,
-  PassCoverageRule,
-  PassCoverageStatus,
-  PassSupplementKind,
-  PassTravellerCategory,
-  PassTripJourney,
-  SkId,
-  SurchargeType,
+import {
+  type FareExplanationStep,
+  type ItineraryFareRide,
+  makeSkId,
+  type PassCoverageRule,
+  type PassCoverageStatus,
+  type PassSupplementKind,
+  type PassTravellerCategory,
+  type PassTripJourney,
+  parseSkId,
+  type SkId,
+  type SurchargeType,
 } from '@senkiro/contracts';
 import { type StationId, samePlace } from '../long-distance/stations.ts';
 import {
@@ -43,9 +45,9 @@ export function lineSection(
   toStationId: StationId,
   operatorId: SkId<'operator'>,
 ): PassSegment {
-  const part = (id: string) => id.split(':').slice(2).join('-');
+  const slug = [railLineId, fromStationId, toStationId].map((id) => parseSkId(id).slug).join('--');
   return {
-    id: `sk:segment:${[railLineId, fromStationId, toStationId].map(part).join('--')}` as SegmentId,
+    id: makeSkId('segment', parseSkId(railLineId).scope, slug),
     fromStationId,
     toStationId,
     railLineIds: [railLineId],
@@ -331,7 +333,9 @@ function judgeTrain(
     ({ stations }) => stations.has(ride.boardStationId) && stations.has(ride.alightStationId),
   );
   if (express !== undefined && trainClassOf(ride.serviceCategory) === 'express') {
-    return verdict('covered', express.clause, 'Express trains are allowed for rides here.');
+    return listedCharges(ride).every((type) => type === 'limited_express_non_reserved')
+      ? verdict('covered', express.clause, 'Express trains are allowed for rides here.')
+      : verdict('unverified', express.clause, 'The terms name only unreserved seats here.');
   }
   if (terms.openTrains?.test(ride.serviceCategory)) {
     return verdict('unverified', trains, 'The terms do not say whether this train is included.');
