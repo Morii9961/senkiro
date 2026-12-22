@@ -88,10 +88,12 @@
     {
       "id": "P3.5-3D-V3-W3",
       "wave": "V3-W3",
-      "title": "扩编全东京都心 7 区 + 大阪/札幌多城配置干跑验证 + 60fps 审片录屏与全仓 Exit Gate 终签",
-      "executor": "Claude Opus 5.5 + Gemini 4 Neon",
+      "title": "5 项光影/站台/三段式案内板/清漆/运动模糊封神精修 + 东京都心 7 区仓外扩编 + 大阪/札幌多城实证 + 60fps 录屏与 Exit Gate 终签",
+      "executor": "Claude Opus 5.6 + Gemini 4 Neon",
       "branch": "feat/p35-3dv3-exit",
       "worktree": "E:/Workteree/SENKIRO/p35-3dv3-exit",
+      "brief": "docs/dispatch/phase-3.5/3d-v3/v3-w3-exit-polish.md",
+      "report": "docs/dispatch/reports/p35-3dv3-exit.md",
       "status": "planned"
     }
   ]
