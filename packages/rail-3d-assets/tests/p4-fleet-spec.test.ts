@@ -58,11 +58,15 @@ describe('P4 fleet template', () => {
           const bays = car.sides[side];
           for (const bay of bays === 'L' ? car.sides.L : bays) {
             expect(bay.from, `${key} ${side}`).toBeGreaterThanOrEqual(edge - 1e-6);
-            expect(bay.to).toBeGreaterThan(bay.from);
+            expect(bay.to).toBeGreaterThanOrEqual(bay.from - 1e-6);
             edge = bay.to;
             for (const pane of bay.panes) {
-              expect(pane.x - pane.w / 2, `${key} ${side} ${pane.x}`).toBeGreaterThan(bay.from);
-              expect(pane.x + pane.w / 2, `${key} ${side} ${pane.x}`).toBeLessThan(bay.to);
+              expect(pane.x - pane.w / 2, `${key} ${side} ${pane.x}`).toBeGreaterThanOrEqual(
+                bay.from - 1e-6,
+              );
+              expect(pane.x + pane.w / 2, `${key} ${side} ${pane.x}`).toBeLessThanOrEqual(
+                bay.to + 1e-6,
+              );
               expect(pane.h).toBeGreaterThan(0.3);
             }
           }

@@ -33,6 +33,16 @@ def side_window(m, x, s, w, depth=1.465, h=.98, y=2.42, r=.064, lining=1.365,
     m.face(tint, pane)
 
 
+def reveal(m, x, s, w, h, y, r, k):
+    """Moulded inner surround: fills the lining corners and rounds off towards the saloon."""
+    def ring(a, b, rad, z):
+        return [(x + s * u, y + v, s * z) for u, v in outline(a, b, rad)]
+    rows = [ring(w - .04, h - .04, r - .02, 1.40), ring(w - .03, h - .03, r - .015, 1.366),
+            ring(w + .012, h + .012, r + .006, 1.3585), ring(w + .05, h + .05, r + .025, 1.3585), ring(w + .066, h + .066, r + .033, 1.3645)]
+    for a, b in zip(rows, rows[1:]):
+        m.join(k, a, b)
+
+
 def columns(panes):
     """Group panes that share one vertical strip of wall."""
     strips = {}
@@ -41,11 +51,13 @@ def columns(panes):
     return [(x, w, sorted(ps, key=lambda p: p["y"])) for (x, w), ps in sorted(strips.items())]
 
 
-def wall(m, body, s, a, b, low, high, finish):
+def wall(m, body, s, a, b, low, high, finish, spec=None):
     if b <= a:
         return
     k = body["lining"]
-    m.box(k["material"], (a + b) / 2, (low + high) / 2, s * k["z"], b - a, high - low, k["t"])
+    base = max(low, k.get("low", low))
+    if high > base:
+        m.box((spec or {}).get("lining", k["material"]), (a + b) / 2, (base + high) / 2, s * k["z"], b - a, high - base, k["t"])
     # Finishes split at the rolled beads. The skin clears the swept limit of the door pockets.
     for mat, bottom, top in body["finishes"][finish]:
         l, h = max(low, bottom), min(high, top)
@@ -55,23 +67,27 @@ def wall(m, body, s, a, b, low, high, finish):
 
 def bay(m, windows, car, s, spec):
     body, a, b = car["body"], spec["from"], spec["to"]
-    low, high, finish = body["wall"][0], body["wall"][1], spec.get("finish", "main")
+    low, high, finish = spec.get("low", body["wall"][0]), spec.get("high", body["wall"][1]), spec.get("finish", "main")
     trim.bay_trim(m, a, b, s, spec, body)
     edge = a
     for x, w, panes in columns(spec["panes"]):
         l, r = x - w / 2, x + w / 2
-        wall(m, body, s, edge, l, low, high, finish)
+        wall(m, body, s, edge, l, low, high, finish, spec)
         y = low
         for p in panes:
-            wall(m, body, s, l, r, y, p["y"] - p["h"] / 2, finish)
+            wall(m, body, s, l, r, y, p["y"] - p["h"] / 2, finish, spec)
             y = p["y"] + p["h"] / 2
+            if p.get("open"):
+                continue
             side_window(windows, x, s, w, body["glazing"]["z"], p["h"], p["y"], p["r"],
                         corner=p.get("corner", "rubber"), tint=p.get("tint", "train_glass"))
+            if p.get("reveal"):
+                reveal(windows, x, s, w, p["h"], p["y"], p["r"], spec.get("lining", body["lining"]["material"]))
             t = p["h"] / 2 + .006
             windows.box("inox", x, p["y"] - t, s * 1.357, w, .027, .042, .007)
-        wall(m, body, s, l, r, y, high, finish)
+        wall(m, body, s, l, r, y, high, finish, spec)
         edge = r
-    wall(m, body, s, edge, b, low, high, finish)
+    wall(m, body, s, edge, b, low, high, finish, spec)
 
 
 def section(body):
@@ -115,8 +131,8 @@ def shell(car, parts=None):
     for s, side in SIDES:
         for k, y, z, h, d, r in body["rails"]:
             m.box(k, mid, y, s * z, length, h, d, r)
-        for l, r, z in body["sills"]:
-            m.box("dull", (l + r) / 2, 1.021, s * z, r - l, .19, .119, .036, 4)
+        for l, r, z, *rad in body["sills"]:
+            m.box("dull", (l + r) / 2, 1.021, s * z, r - l, .19, .119, rad[0] if rad else .036, 4)
             m.box("graphite", (l + r) / 2, .924, s * 1.376, r - l, .038, .074, .014)
         if nose:
             for x0, x1, t in nose["cheeks"]:
@@ -132,7 +148,7 @@ def shell(car, parts=None):
             led.emit("sign_dest_side_" + side)
         trim.sides(windows, car, s, side)
         if nose:
-            trim.crew(windows, car["crewDoor"], s)
+            {"flush": trim.crew, "recessed": trim.crew_recessed}[car["crewDoor"].get("type", "flush")](windows, car["crewDoor"], s)
     if parts and hasattr(parts, "body_extra"):
         parts.body_extra(car, m, windows)
     m.emit("body_shell")
@@ -149,7 +165,12 @@ def gangway(car, d):
     m = Batch()
     y, h, z, w = g["bulkhead"]
     for s in BOTH:
-        m.box(g["lining"], (e - .04) * d, y, s * z, .08, h, w, .018)
+        if "outer" in g:
+            # Metal end sheet outside, saloon lining inside.
+            m.box(g["lining"], (e - .055) * d, y, s * z, .05, h, w, .01)
+            m.box(g["outer"], (e - .015) * d, y, s * z, .03, h, w, .012)
+        else:
+            m.box(g["lining"], (e - .04) * d, y, s * z, .08, h, w, .018)
         m.box("inox", (e - .098) * d, 2.175, s * .508, .056, 2.09, .044, .01)
     for i in range(6):
         x = d * (e + .012 + i * .043)

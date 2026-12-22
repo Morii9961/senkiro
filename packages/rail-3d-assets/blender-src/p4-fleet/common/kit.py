@@ -117,6 +117,12 @@ def material(k):
         im.image = bpy.data.images.load(str(ART / (k + ".png")))
         for target in ["Base Color"] + (["Emission Color"] if len(extra) == 2 else []):
             m.node_tree.links.new(im.outputs["Color"], bs[target])
+        if opt.get("alphaClip"):
+            # A Round node is what the glTF exporter writes as alphaMode MASK.
+            clip = m.node_tree.nodes.new("ShaderNodeMath")
+            clip.operation = "ROUND"
+            m.node_tree.links.new(im.outputs["Alpha"], clip.inputs[0])
+            m.node_tree.links.new(clip.outputs[0], bs["Alpha"])
     return m
 
 
@@ -249,11 +255,11 @@ class Batch:
         self.face(k, [V(center) + V(u) * (w * (a - .5)) + V(v) * (h * (b - .5))
                       for a, b in ((0, 0), (1, 0), (1, 1), (0, 1))], [(0, 0), (1, 0), (1, 1), (0, 1)])
 
-    def plate(self, center, right, w, h, rect, up=UP, inset=3):
-        """Decal quad. rect is x, y, width, height in the 2048 px labels atlas."""
+    def plate(self, center, right, w, h, rect, up=UP, inset=3, k="labels"):
+        """Decal quad. rect is x, y, width, height in a 2048 px atlas: labels, or the clipped decals."""
         x, y, a, b = rect
-        self.face("labels", [V(center) + V(right) * ((u - .5) * w) + V(up) * ((v - .5) * h)
-                             for u, v in ((0, 0), (1, 0), (1, 1), (0, 1))],
+        self.face(k, [V(center) + V(right) * ((u - .5) * w) + V(up) * ((v - .5) * h)
+                      for u, v in ((0, 0), (1, 0), (1, 1), (0, 1))],
                   [((x + inset + (a - 2 * inset) * u) / 2048, 1 - (y + inset + (b - 2 * inset) * (1 - v)) / 2048)
                    for u, v in ((0, 0), (1, 0), (1, 1), (0, 1))])
 

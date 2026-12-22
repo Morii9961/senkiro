@@ -219,7 +219,7 @@ def cable_tray(m, x0, x1, z, y=.86, count=4):
         m.rod("rubber", (x0, y - .012 * (i % 2), z + .035 * i), (x1, y - .012 * (i % 2), z + .035 * i), .013, 8)
     n = int((x1 - x0) / .8)
     for i in range(n + 1):
-        m.box("alloy", x0 + (x1 - x0) * i / n, y + .02, z + .035 * (count - 1) / 2, .04, .06, .04 * count, .006)
+        m.box("graphite", x0 + (x1 - x0) * i / n, y + .012, z + .035 * (count - 1) / 2, .04, .05, .04 * count, .006)
 
 
 FITTINGS = {"fanBox": louvre_box, "cables": cable_tray}

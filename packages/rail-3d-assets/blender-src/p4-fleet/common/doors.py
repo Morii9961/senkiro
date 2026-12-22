@@ -1,5 +1,5 @@
 """Sliding doors. One moving node per leaf, with strokeX in its extras."""
-from kit import BOTH, SIDES, UP, Batch
+from kit import BOTH, SIDES, UP, Batch, V, outline
 from body import side_window
 
 
@@ -11,7 +11,7 @@ def leaf_trim(m, spec, c, d, s):
         for label in spec["leafLabels"]:
             if label.get("face", "both") in ("both", "out" if side > 0 else "in"):
                 m.plate((c + d * label.get("dx", 0), label["y"], s * z), (s * side, 0, 0),
-                        label["w"], label["h"], label["rect"])
+                        label["w"], label["h"], label["rect"], k=label.get("material", "labels"))
     # Keep all moving trim inside the pocket between the two fixed seals.
     for a in (-.304 * k, .304 * k):
         m.box("inox", c + a, y, s * 1.454, .009, h - .017, .004, .0016, 3)
@@ -85,9 +85,23 @@ def portals(car):
                                               ((-.648, 2.999), (.648, 2.999), (.648, 3.245), (-.648, 3.245))],
                             [(.005, .024), (.995, .024), (.995, .976), (.005, .976)])
             frames.box("ivory", x, 3.118, s * 1.404, 1.30, .266, .127)
-            frames.box(head["inner"], x, 3.128, s * 1.325, 1.23, .283, .06, .018)
-            for m, (_, k, dx, y, a, b) in zip(screens, spec["displays"]):
-                m.panel(k, (x + s * dx, y, s * 1.292), (-s, 0, 0), UP, a, b)
+            slope = head.get("slope")
+            if slope:
+                # Displays lie on the sloped cornice given as two (y, z) points.
+                (y0, z0), (y1, z1) = slope
+                up = V((0, y1 - y0, s * (z1 - z0))).normalized()
+                n = V((0, z1 - z0, -s * (y1 - y0))).normalized()
+                for m, (_, k, dx, t, a, b) in zip(screens, spec["displays"]):
+                    c = V((x + s * dx, y0 + (y1 - y0) * t, s * (z0 + (z1 - z0) * t)))
+                    rows = [[c + n * d + V((u, 0, 0)) + up * v for u, v in outline(a + g, b + g, .01, 3)] for d, g in ((0, .03), (.010, .03), (.012, .022))]
+                    for p, q in zip(rows, rows[1:]):
+                        frames.join("frit", p, q)
+                    frames.face("frit", rows[-1])
+                    m.panel(k, c + n * .013, (-s, 0, 0), up, a, b)
+            else:
+                frames.box(head["inner"], x, 3.128, s * 1.325, 1.23, .283, .06, .018)
+                for m, (_, k, dx, y, a, b) in zip(screens, spec["displays"]):
+                    m.panel(k, (x + s * dx, y, s * 1.292), (-s, 0, 0), UP, a, b)
             if head.get("indicator", True):
                 frames.box("amber", x, 2.989, s * 1.32, .2, .012, .04)
             frames.box("inox", x, 1.13, s * 1.39, 1.3, .008, .164, .002)

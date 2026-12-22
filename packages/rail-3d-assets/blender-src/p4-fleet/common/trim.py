@@ -1,5 +1,5 @@
 """Exterior fittings. Decal rectangles refer to the 2048 px labels atlas of the series art.ps1."""
-from kit import BOTH, UP, Batch
+from kit import BOTH, UP, Batch, rounded
 
 
 def bay_trim(m, a, b, s, spec, body):
@@ -12,8 +12,8 @@ def bay_trim(m, a, b, s, spec, body):
         for p in spec["panes"]:
             for t in BOTH:
                 m.box("seam", p["x"] + t * (p["w"] / 2 + .004), seams["y"], s * 1.47, .003, seams["h"], .002, .0008)
-    for x, y, h, screws in spec.get("mullions", []):
-        m.box("inox", x, y, s * 1.47, .024, h, .01, .003, 4)
+    for x, y, h, screws, *mat in spec.get("mullions", []):
+        m.box(mat[0] if mat else "inox", x, y, s * 1.47, .024, h, .01, .003, 4)
         for d in BOTH:
             m.box("rubber", x + d * .015, y, s * 1.47, .005, h - .01, .006, .002)
         for t in BOTH if screws else ():
@@ -30,7 +30,7 @@ def side_sign(m, led, sign, x, s):
 def decals(m, items, s, side):
     for d in items:
         if side in d.get("sides", "LR"):
-            m.plate((d["x"], d["y"], s * d["z"]), (s, 0, 0), d["w"], d["h"], d["rect"])
+            m.plate((d["x"], d["y"], s * d["z"]), (s, 0, 0), d["w"], d["h"], d["rect"], k=d.get("material", "labels"))
 
 
 def door_lamp(m, x, s, y=3.104):
@@ -155,6 +155,51 @@ def crew(m, spec, s):
         m.box("graphite", x, 1.581, s * 1.472, .51, .239, .006, .002)
         for i in range(8):
             m.box("alloy", x, 1.485 + i * .027, s * 1.479, .491, .012, .023, .004, 4)
+
+
+def crew_recessed(m, spec, s):
+    """Crew door set back in a stainless pocket with grab rails inside the recess."""
+    x, w, y0, y1, depth = spec["x"], spec["w"], spec["y0"], spec["y1"], spec["depth"]
+    zo, zi = 1.4695, 1.4695 - depth
+    for a, b in ((x - w / 2, 1), (x + w / 2, -1)):
+        m.box("inox", a + b * .006, (y0 + y1) / 2, s * (zo + zi) / 2, .012, y1 - y0, depth + .006, .003)
+        m.box("inox", a - b * .018, (y0 + y1) / 2, s * 1.4708, .04, y1 - y0 + .07, .004, .0018, 3)
+        for i in range(12):
+            y = y0 + .08 + i * (y1 - y0 - .16) / 11
+            m.rod("seam", (a - b * .02, y, s * 1.472), (a - b * .02, y, s * 1.4742), .006, 10)
+        r = a + b * .036
+        m.tube("inox", rounded([(r, spec["rails"][0], s * zi), (r, spec["rails"][0], s * (zo - .012)), (r, spec["rails"][1], s * (zo - .012)), (r, spec["rails"][1], s * zi)], .04, 6), .012, 16)
+    m.box("frit", x, y1 - .015, s * (zo + zi) / 2, w - .02, .03, depth, .004)
+    m.box("inox", x, y1 + .018, s * 1.4708, w + .07, .04, .004, .0018, 3)
+    m.box("cast", x, y0 - .012, s * (zo + zi) / 2, w, .024, depth + .03, .006)
+    # Leaf: frame around the window, handle, lock, pictogram, ventilation grille.
+    lw, low, top = w - .10, y0 + .004, y1 - .034
+    g = spec["window"]
+    gx0, gx1, gy0, gy1 = x - g["w"] / 2, x + g["w"] / 2, g["y"] - g["h"] / 2, g["y"] + g["h"] / 2
+    z = s * (zi + .012)
+    for a, b, c, d in ((x - lw / 2, x + lw / 2, low, gy0), (x - lw / 2, x + lw / 2, gy1, top), (x - lw / 2, gx0, gy0, gy1), (gx1, x + lw / 2, gy0, gy1)):
+        m.box("dull", (a + b) / 2, (c + d) / 2, z, b - a, d - c, .032, .002)
+    from body import side_window
+    side_window(m, x, s, g["w"], zi + .031, g["h"], g["y"], g["r"], zi - .006, "dull", "cab_glass")
+    zf = zi + .030
+    hx = x + spec.get("handle", -.19)
+    m.box("inox", hx, 1.80, s * zf, .062, .13, .008, .003, 3)
+    m.tube("inox", rounded([(hx, 1.83, s * zf), (hx, 1.83, s * (zf + .042)), (hx + .13, 1.83, s * (zf + .042)), (hx + .13, 1.822, s * (zf + .03))], .02, 5), .011, 14)
+    m.rod("cast", (hx, 1.77, s * zf), (hx, 1.77, s * (zf + .008)), .016, 20)
+    v = spec["vent"]
+    m.box("graphite", x, v, s * zf, .24, .15, .005, .002)
+    for i in range(6):
+        m.box("dull", x, v - .055 + i * .022, s * (zf + .005), .226, .009, .014, .003)
+    # Lining around the pocket on the cab side.
+    m.box("cabwall", x, (low + top) / 2, s * (zi - .012), lw + .05, .02, .02)
+    # Step under the sill.
+    m.box("cast", x, 1.0, s * 1.394, w - .04, .06, .05, .009)
+    for y in (.60, .32):
+        m.box("inox", x, y, s * 1.30, w - .12, .022, .12, .005)
+        for i in range(12):
+            m.box("graphite", x - (w - .2) / 2 + i * (w - .2) / 11, y + .012, s * 1.30, .012, .004, .11, .001)
+    for d in BOTH:
+        m.box("cast", x + d * (w / 2 - .075), .62, s * 1.27, .03, .66, .05, .006)
 
 
 def frame_rounded(m, spec, x, s):
