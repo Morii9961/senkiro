@@ -1,0 +1,61 @@
+# The SENKIRO sync server for self-hosting. Steps: apps/api/README.md
+#
+#   docker compose --env-file apps/api/.env up --detach --build
+name: senkiro
+
+services:
+  db:
+    # Official PostGIS image, amd64 only. A new major version of PostgreSQL needs dump and restore.
+    image: postgis/postgis:17-3.5
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: senkiro
+      POSTGRES_DB: senkiro
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set it in apps/api/.env}
+      POSTGRES_INITDB_ARGS: --encoding=UTF8
+    # Failed statements are logged without their text and details, which name people.
+    command:
+      - postgres
+      - -c
+      - log_error_verbosity=terse
+      - -c
+      - log_min_error_statement=panic
+    volumes:
+      - db:/var/lib/postgresql/data
+    healthcheck:
+      # Over TCP: during its first start the image answers on the socket too early.
+      test: [CMD, pg_isready, --host=127.0.0.1, --username=senkiro, --dbname=senkiro]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    image: senkiro-api
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://senkiro:${POSTGRES_PASSWORD}@db:5432/senkiro
+      AUTH_SECRET: ${AUTH_SECRET:?set it in apps/api/.env}
+      PUBLIC_URL: ${PUBLIC_URL:?set it in apps/api/.env}
+      WEB_ORIGINS: ${WEB_ORIGINS:-}
+      PASSKEY_RP_ID: ${PASSKEY_RP_ID:-}
+      ALLOW_SIGN_UP: ${ALLOW_SIGN_UP:-true}
+      TRUST_PROXY: ${TRUST_PROXY:-false}
+      GITHUB_CLIENT_ID: ${GITHUB_CLIENT_ID:-}
+      GITHUB_CLIENT_SECRET: ${GITHUB_CLIENT_SECRET:-}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+    ports:
+      # This machine only. A reverse proxy in front adds TLS.
+      - 127.0.0.1:${API_PORT:-8787}:8787
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+volumes:
+  db:

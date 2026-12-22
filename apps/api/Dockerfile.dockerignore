@@ -1,0 +1,19 @@
+# Only what the API is built from. Everything else, secrets included, stays out of the context.
+*
+!LICENSE
+!package.json
+!pnpm-lock.yaml
+!pnpm-workspace.yaml
+!tsconfig.base.json
+!apps
+apps/*
+!apps/api
+!packages
+packages/*
+!packages/contracts
+!packages/local-db
+**/node_modules
+**/dist
+**/.turbo
+**/.env
+**/.env.*

@@ -352,19 +352,27 @@ describe('interruptions', () => {
 
   it('sends everything again to a server that was restored from an older backup', async () => {
     const a = await signedIn();
+    const b = await signedIn(a.credentials, { pullLimit: 1 });
     await a.addRide(ride('early'));
     await a.sync();
+    await b.sync();
     await a.addRide(ride('lost-by-server'));
     await a.sync();
-    // What the restore instructions do: the old data under a new log epoch.
-    await server.db.execute(`DELETE FROM sync_ops WHERE entity_id = '${rideId('lost-by-server')}'`);
-    await server.db
-      .update(schema.syncAccounts)
-      .set({ logEpoch: crypto.randomUUID() })
-      .where(eq(schema.syncAccounts.accountId, a.accountId));
+    // What the restore instructions in apps/api/README.md do: old data, new log epoch.
+    await server.db.execute(`
+      DELETE FROM sync_ops WHERE account_id = '${a.accountId}' AND seq > 1;`);
+    await server.db.execute(`
+      UPDATE sync_accounts SET log_epoch = gen_random_uuid()::text, last_seq = 1
+      WHERE account_id = '${a.accountId}'`);
+    await b.addRide(ride('after-restore'));
+    await b.addRide(ride('after-restore-2'));
+    await b.sync();
     await a.sync();
-    expect((await serverContents(a)).rides).toHaveLength(2);
-    await expectConverged(a);
+    await b.sync();
+    await expectConverged(a, b);
+    expect((await serverContents(a)).rides).toHaveLength(4);
+    // The new epoch is an ordinary one from here on.
+    expect(await a.sync()).toMatchObject({ pushed: 0, pulled: 0 });
   });
 
   it('shares one further run between calls made during a sync', async () => {
