@@ -1,7 +1,7 @@
 {
   "snapshot": {
-    "hash": "dff5f4f5973826e0ef726ce8be6dfead584379e6",
-    "date": "2026-12-22T23:12:46+08:00",
+    "hash": "e924f10efb0d9efe8003c93ce1ad75921ee0bff4",
+    "date": "2026-12-22T23:21:44+08:00",
     "at": "2026-12-17T21:29:56+08:00",
     "summary": "Phase 3.5 第二轮 15 单已合入集成线，E1、E3、E4、E7、E10 已修复。余 7 个 E 项，另列 WebKit 图库风险与发布前验收。main 仍为 a489c20。",
     "path": "docs/status/project-status.json"
@@ -26579,14 +26579,42 @@
             "insertions": 101,
             "deletions": 16
           }
+        },
+        {
+          "hash": "c7ad66c62be96b717da1133e068eb8ac4c0167f7",
+          "parents": [
+            "dff5f4f5973826e0ef726ce8be6dfead584379e6"
+          ],
+          "date": "2026-12-22T23:16:59+08:00",
+          "author": "Morii9961",
+          "subject": "docs(status): add the underground platform unit to the workflow atlas",
+          "shortstat": {
+            "files": 2,
+            "insertions": 364,
+            "deletions": 22
+          }
+        },
+        {
+          "hash": "e924f10efb0d9efe8003c93ce1ad75921ee0bff4",
+          "parents": [
+            "c7ad66c62be96b717da1133e068eb8ac4c0167f7"
+          ],
+          "date": "2026-12-22T23:21:44+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): let the desktop app create unit worktrees from the next unit",
+          "shortstat": {
+            "files": 1,
+            "insertions": 4,
+            "deletions": 0
+          }
         }
       ],
       "signals": [],
       "milestones": [],
       "shortstat": {
-        "files": 47,
-        "insertions": 8959,
-        "deletions": 1821
+        "files": 50,
+        "insertions": 9327,
+        "deletions": 1843
       },
       "touched": [],
       "packages": [],
@@ -39012,6 +39040,76 @@
         "world-3d-renderer"
       ],
       "validation": null
+    },
+    {
+      "hash": "c7ad66c62be96b717da1133e068eb8ac4c0167f7",
+      "label": "docs(status): add the underground platform unit to the workflow atlas",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-22T23:16:59+08:00",
+      "workspaces": [
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "e924f10efb0d9efe8003c93ce1ad75921ee0bff4",
+      "label": "docs(phase-4): let the desktop app create unit worktrees from the next unit",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-22T23:21:44+08:00",
+      "workspaces": [
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer"
+      ],
+      "validation": null
     }
   ],
   "matrix": [
@@ -39192,7 +39290,7 @@
     }
   ],
   "kpis": {
-    "commits": 940,
+    "commits": 942,
     "merges": 124,
     "relays": 19,
     "parallelMean": 3,
