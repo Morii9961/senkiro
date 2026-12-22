@@ -199,7 +199,9 @@ export const roundThreeV2Merges = {
 
 export const roundThreeV3Merges = {
   'P3.5-3D-V3-W0': [['66bf5f8', '多城市 19 带空间与 SENK3D v1 契约 + 真拍 10 套 PBR 与 3 时段 HDRI 落盘硬门禁']],
+  'P3.5-3D-V3-W1-S1': [['044c156', '多城市离线 3D 编译器、Worker 流式瓦片层与 53 瓦片/5,040 栋东京西实编包']],
   'P3.5-3D-V3-W1-S2': [['847ef11', '真拍 PBR DataArray、Ray-Boxed 室内视差、SSR、物理大气、双层街灯与 6 方向 3D 体积 GI 渲染引擎']],
+  'P3.5-3D-V3-W1-S3': [['f1962ef', 'Float64 高斯轨道动力学、11 节刚体与 6 视角自由相机 + 连续扫掠轨道与 rail-v4 阳光遮蔽']],
   'P3.5-3D-V3-W1-S4': [['af09575', 'Blender 5.3.1 一体化高精 E235-000 R1（1:1 扁长风挡/实车方向幕/驾驶室/客室/48 扇动画门）与多城通用站台高架套件']],
 };
 

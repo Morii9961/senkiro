@@ -154,6 +154,25 @@ importers:
         specifier: ^8.4.0
         version: 8.4.0(@types/node@24.19.4)
 
+  packages/city-3d-compiler:
+    dependencies:
+      '@senkiro/city-3d-core':
+        specifier: workspace:*
+        version: link:../city-3d-core
+      earcut:
+        specifier: 3.2.4
+        version: 3.2.4
+      jpeg-js:
+        specifier: 0.4.4
+        version: 0.4.4
+      zod:
+        specifier: ^4.6.7
+        version: 4.6.7
+    devDependencies:
+      '@types/node':
+        specifier: ^24.19.4
+        version: 24.19.4
+
   packages/city-3d-core:
     dependencies:
       zod:
@@ -529,6 +548,22 @@ importers:
       jpeg-js:
         specifier: 0.4.4
         version: 0.4.4
+
+  packages/world-3d-motion:
+    dependencies:
+      '@senkiro/city-3d-core':
+        specifier: workspace:*
+        version: link:../city-3d-core
+      three:
+        specifier: 0.187.0
+        version: 0.187.0
+    devDependencies:
+      '@types/node':
+        specifier: ^24.19.4
+        version: 24.19.4
+      '@types/three':
+        specifier: 0.187.0
+        version: 0.187.0
 
   packages/world-3d-renderer:
     dependencies:
