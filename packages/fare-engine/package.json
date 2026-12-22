@@ -10,7 +10,8 @@
     ".": "./src/index.ts",
     "./packs/kanto-jr": "./src/packs/kanto-jr/index.ts",
     "./packs/kansai": "./src/packs/kansai/index.ts",
-    "./long-distance": "./src/long-distance/index.ts"
+    "./long-distance": "./src/long-distance/index.ts",
+    "./passes": "./src/passes/index.ts"
   },
   "publishConfig": {
     "exports": {
@@ -29,6 +30,10 @@
       "./long-distance": {
         "types": "./dist/long-distance/index.d.ts",
         "default": "./dist/long-distance/index.js"
+      },
+      "./passes": {
+        "types": "./dist/passes/index.d.ts",
+        "default": "./dist/passes/index.js"
       }
     }
   },
