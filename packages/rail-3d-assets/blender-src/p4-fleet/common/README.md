@@ -39,7 +39,7 @@ Use `pwsh` 7; Windows PowerShell reads these files in the wrong encoding. Cars b
 | `doors` | `kind` double or single; `x`; `leaf`, `height`, `centerY`, `glass`, `skin`, `leafLabels`, `edgeStrip`, `header`, `displays`, `threshold`, `jamb`, `surround`; single leaves need `slide` ±1 |
 | `crewDoor`, `nose` | Lead car. `crewDoor.type` recessed or flush; `nose` blends the body into the cab cap |
 | `decals`, `fittings`, `sideSign` | Outside plates, small parts (`doorButton`, `speaker`, `pilot`, `jackCover`, `cock`, `doorLamp`) and the destination sign |
-| `gangway` | End sheet, bellows and drawgear |
+| `gangway` | End sheet, bellows and drawgear. `frame` closes the open ends of skin, lining and roof |
 | `bogies` | `type` coil or beam, `centers`, `wheelbase`, `wheel`, `motors` |
 | `underfloor` | `cabinets.L/R` [x, w, h, z, doors, vent], `tanks` [x0, x1, y, z, r], `fittings`, `trunk` |
 | `hvac` | List. `type` arched or split; `from`, `to`, `split`, `half`, `bottom`, `top`, `slots`, `mirror` |
@@ -51,11 +51,11 @@ Use `pwsh` 7; Windows PowerShell reads these files in the wrong encoding. Cars b
 
 ### Double deck
 
-`deck.from/to` bound the two-storey part. `inset` narrows every shared side fitting from the 2.95 m body. `side` holds the curved upper wall section and its windows, `cover` the ribbed roof cowling, `skirt` the low tub, `floor` the three heights, `ceiling` both ceiling sections with lamps, metal panel and air slots, `ends.front/rear` the bulkhead, stair pivot, partition and end room (`service`, `washroom`) of each end, `rows` one entry per seat row.
+`deck.from/to` bound the two-storey part. `inset` narrows every shared side fitting from the 2.95 m body. `side` holds the curved upper wall section, its windows and `jointFrom`, the height above the door pockets where the end closing plates start, `cover` the ribbed roof cowling, `skirt` the low tub, `floor` the three heights, `ceiling` both ceiling sections with lamps, metal panel and air slots, `ends.front/rear` the bulkhead, stair pivot, partition and end room (`service`, `washroom`) of each end, `rows` one entry per seat row.
 
 ## parts.py
 
-Optional hooks: `body_extra(car, m, windows)` adds to the body and glazing meshes while they are being built, and `build(car)` emits further nodes. Build with `kit.Batch`: collect faces, then `emit(name, pivot, parent, **extras)`.
+Optional hooks: `body_extra(car, m, windows)` adds to the body and glazing meshes while they are being built, and `build(car)` emits further nodes. Build with `kit.Batch`: collect faces, then `emit(name, pivot, parent, **extras)`. Steel has a normal map, so mirrored outer panels need `face_out(start, side)`; the audit rejects steel that points inwards.
 
 ## Nodes the runtime may rely on
 

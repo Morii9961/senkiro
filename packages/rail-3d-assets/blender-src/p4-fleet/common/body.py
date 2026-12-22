@@ -179,7 +179,14 @@ def gangway(car, d):
             m.box(g["outer"], (e - .015) * d, y, s * z, .03, h, w, .012)
         else:
             m.box(g["lining"], (e - .04) * d, y, s * z, .08, h, w, .018)
+        if g.get("frame"):
+            # Corner posts cover the end of the skin and lining sandwich.
+            low, top, out = 1.11, car["body"]["wall"][1], car["body"]["skin"]["z"]
+            m.box(g["outer"], (e - .009) * d, (low + top) / 2, s * (out - .021), .022, top - low, .041, .003)
         m.box("inox", (e - .098) * d, 2.175, s * .508, .056, 2.09, .044, .01)
+    if g.get("frame"):
+        low, half, top = y + h / 2 - .02, car["body"]["roofInner"][1], car["body"]["roofInner"][2] + .004
+        m.box(g["outer"], (e - .009) * d, (low + top) / 2, 0, .022, top - low, half * 2, .003)
     for i in range(6):
         x = d * (e + .012 + i * .043)
         for s in BOTH:
