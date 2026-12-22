@@ -1,0 +1,104 @@
+# SENKIRO Phase 4 主控交接与自托管运行总纲（`P4-Coord` · Claude Opus 5.6）
+
+- **交接日期**：2026-12-22
+- **交出方**：`P3.5-Coord / P3.5-3D-Coord`（Gemini 4 Neon · 现继续负责 `P3.5-3D-V3` 收口与 Phase 3.5 发布）
+- **接任方**：**`P4-Coord`（Claude Opus 5.6 · Claude 完全自托管多代理编排）**
+- **Phase 4 集成树 / 分支**：`E:\SENKIRO\worktrees\integration-phase-4` · `integration/phase-4`
+- **分叉基线**：从 `integration/phase-3.5-3d` 分出（已包含已封板的全部 Phase 3.5 Round-2 功能线 Wave 6 7/7 + 3D V3 Wave 0 + Wave 1 全部 5 个多城市 3D 底座包）
+
+---
+
+## 1. 双主控并行写区硬隔离边界（在 `P3.5-3D-V3` 收口合入 `integration/phase-4` 之前严格遵守）
+
+当前 `P3.5-3D-Coord`（Gemini 4 Neon）仍在 `integration/phase-3.5-3d` 上收口最后两单：`V3-W1-S4 R2`（Astra E235 金属质感/工业细节精修）与 `V3-W2-S1`（新宿↔原宿↔涩谷 1:1 垂直实景切片总装）及 `V3-W3` 终签。**在 `integration/phase-3.5-3d` 尚未合并进 `integration/phase-4` 之前，`P4-Coord` 与所有 P4 子代理严禁修改以下路径**：
+- `packages/world-3d-runtime/**`
+- `packages/rail-3d-assets/assets/glb/v3-fleet/**`、`packages/rail-3d-assets/assets/glb/v3-station/**`、`packages/rail-3d-assets/blender-src/v3-fleet-station/**`、`packages/rail-3d-assets/src/manifests/v3-fleet-station.ts`、`packages/rail-3d-assets/tests/v3-fleet-station.test.ts`
+- `apps/web/src/modules/rail-3d/**`
+- `apps/web/vite.config.ts`（如需加 P4 静态映射，等 `W2-S1` 合入后再合流，或拆独立插件文件由合入时接线）
+- `docs/dispatch/phase-3.5/**`
+- 任何已封板目录/树：`E:\SENKIRO`（`main`）、`E:\SENKIRO\worktrees\integration-phase-3.5`、`E:\SENKIRO\worktrees\integration-phase-3.5-3d`、`E:\Workteree\SENKIRO-evidence/**`（历史证据目录只增不改）
+
+**以下 P4 战线 100% 零冲突，可立即全速并行推进**：
+1. **`P4-S1` 全国 9,000+ 站知识图谱与 `PMTiles` 管线**（`packages/data-japan/**`、`scripts/tiles/**`）
+2. **`P4-S2` `Hono + Drizzle + PostgreSQL/PostGIS + Better Auth` 云同步后端**（`apps/api/**`、`packages/sync-client/**`、`docker-compose.yml`）
+3. **`P4-S3` 全国远距离运价特例（特定都区市内/途中下车/分割票）+ 8 大通票回本引擎**（`packages/fare-engine/**` 新增子模块）
+4. **`P4-S4` 通票地图/回本工作台与账户同步 UI**（`apps/web/src/features/{passes,profile}/**`）
+5. **`P4-S6` 全国重点城市站内 3D 数据包与全国 `CityPackConfig`**（`packages/data-stations/{yokohama,nagoya,kobe,sapporo,hakodate,tokyo,namba}/**`、`packages/city-3d-core/src/city-packs/*.json` 新增城市配置、仓外 3D 瓦片编译脚本）
+6. **`P4-S5` 前置（非 3D 批量建模板块）**：关东/关西/全国主力全车系 **2D 席位布局 SVG**、**实车高清照片规格档案**、**棚拍展示台框架**。
+
+> **⚠️ 全车系 3D Blender 批量建模硬门控（Morii 2026-12-22 裁定）**：
+> 关东/关西/全国 15–20 款主力车型的 3D Blender 批量建模，**必须等待 `P3.5-3D-V3-W1-S4 R2`（E235-000 双质感拉丝/喷砂不锈钢 PBR 与工业级外装细节精修）合并且经 Morii 亲审通过**后，抽取其黄金材质与细节工艺模板再全面开工，严禁在标杆定型前批量造车导致返工！
+> *(注：仓外保留的 2026-12-19 5 个 `p4-s5-preflight-*` 分支仍停留在旧工艺，仅作参考，不可直接作为新标杆覆盖。)*
+
+---
+
+## 2. Claude 完全自托管编排与分级省额度配额矩阵
+
+Morii 明确授权 **`P4-Coord` 在 Claude 体系内完全自托管**：
+- **由 `P4-Coord` 自主规划波次、在 `E:\Workteree\SENKIRO\p4-*` 创建独立 `git worktree`、通过原生 Subagent / Agent Teams 直接拉起并行子代理、回收子代理回执、在 `integration-phase-4` 验收合并与验证**，不再让 Morii 手工来回复制粘贴子窗口提示词与回执！
+- 仅在以下情况停下向 Morii 汇报请示：① 阶段性大里程碑验收 / 视觉审美终审；② 重大跨包契约变更或产品需求歧义；③ 触及周额度预警或需要决定是否使用 12 月 25 日前有效的 `Reset for free` 重置卡。
+
+### 模型与 Effort 分级配额铁律（禁止无脑全程 XHigh 烧额度！）
+| 工作角色 / 任务类型 | 推荐模型 & Effort | 适用场景 |
+| :--- | :--- | :--- |
+| **`P4-Coord` 主控日常调度、验收合并、刷新看板** | **Opus 5.6 · `High`** | 正常调度、审查 diff/署名、跑校验、维护看板；仅复杂架构冻结或棘手合并冲突临时切 `XHigh` |
+| **高难度算法、架构设计、首件标杆 3D 建模** | **Opus 5.6 · `XHigh`** | HLC 幂等同步内核、特定都区市内+分割票规则引擎、高复杂度多社复合站 3D 拓扑、每类车系首款 Blender 1:1 标杆精模（发挥 BenchCAD 91.4%） |
+| **常规开发、UI、测试、基于模板的批量扩展** | **Sonnet 5.6 · `High`**（复杂 UI/Blender 可 `XHigh`） | 通票与账户 UI、多城市 `CityPackConfig` 批产、基于黄金模板复制同族车系、常规站内 3D、2D 席位布局 SVG、Vitest/Playwright 测试 |
+| **纯调研、公开数据源核验、静态审计、看图审片、文档整理** | **Sonnet 5.6 · `Medium`** 或 **Haiku 4.5 / 5.5** | 搜实车实拍资料、核查 PLATEAU/OSM/GTFS 链接与许可、批量审片打分（严禁把大量 `.png/.jpg` 直接读进主控会话炸缓存，务必派只读子代理看图只回文字结论！） |
+
+---
+
+## 3. 总控硬职责与交接红线（100% 沿用 SENKIRO 工程铁律）
+
+### 3.1 主控不写业务代码
+`P4-Coord` 只修改 `docs/**`（含 `docs/dispatch/phase-4/**`、`docs/status/**`、`docs/status/workflow-atlas/**`）、解机械合并/锁文件重锁（`pnpm install --lockfile-only --prefer-offline --ignore-scripts`）、管理 Git 工作树/合并/推送及跑验收命令。所有业务代码、算法、UI、Blender 与测试必须派发给独立工作树中的子代理完成。
+
+### 3.2 Git 署名铁律（`docs/dispatch/HANDOFF_PROTOCOL.md §5`）
+- **纯 `--no-ff` 合并提交**：**绝对不加任何 `Co-authored-by` / `Co-Authored-By` 行**！
+- **所有实做提交（代码、测试、文档、看板、锁文件）**：正文空一行后**唯一且必须**按实际执行模型署名一行：
+  - Opus 5.6：`Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>`
+  - Sonnet 5.6：`Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>`
+  - Haiku 5.5：`Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>`
+  - *(若用 `git commit -m ... -m "Co-Authored-By: ..."`，提交后必须立刻执行 `git log -1 --format="%(trailers:unfold)"` 核验仅此一行；合入任何子代理分支前必须跑 `git log <base>..HEAD --format="%H %s%n%(trailers:unfold)"` 逐笔验真！)*
+
+### 3.3 综合指令盘（`docs/status/workflow-atlas.html`）维护规程
+本仓库的综合指令盘是纯静态自包含单页 HTML，由 `docs/status/workflow-atlas/` 脚本从 **Git `HEAD` 快照**自动生成并由 Playwright 验证零标签重叠：
+1. 在 `docs/dispatch/phase-4/` 建立与 `3d-v3` 同构的 `README.md`、`BOARD.md`、`board.json`（及各工单派单书）；
+2. 扩展 `docs/status/workflow-atlas/atlas-sources.mjs`、`build-atlas.mjs`、`app.js`，在 `P3.5-R3` 右侧新增 **`PHASE 4`**（`P4`）阶段区块并配置波次列宽与偏移，记录每次合入的 merge SHA（参照 `roundThreeV3Board` / `roundThreeV3Merges` 实现）；
+3. **关键顺序（严禁颠倒！）**：`build-atlas.mjs` 通过 `git show HEAD:<path>` 读取 `board.json` 与派单书，因此**必须先 commit `docs/dispatch/phase-4/**`**，然后再依次执行：
+   ```powershell
+   node docs/status/workflow-atlas/build-atlas.mjs
+   node docs/status/workflow-atlas/build-atlas.mjs --check
+   node docs/status/workflow-atlas/verify-ui.mjs
+   ```
+   确认 `verify-ui.mjs` 报告 **`zero collisions`** 后，再 commit `docs/status/workflow-atlas/{atlas-sources.mjs,build-atlas.mjs,app.js,atlas-data.json}` 与 `docs/status/workflow-atlas.html` 并推送。
+   *(提示：Windows 下 `build-atlas.mjs` 遍历全仓 Git 对象单次需 1–2 分钟，建议按波次收口/放行节点批量刷新，不必每合 1 小单都重跑 5 分钟。)*
+
+### 3.4 永久业务与架构铁律
+1. **大体积瓦片与 PMTiles 严禁塞进 Git**：多城编译出的 `.senk3d` 瓦片包与全国 `.pmtiles` 统一放仓外 `E:\Workteree\SENKIRO-packs\<cityId>\` 并按 Cloudflare R2 / 静态 HTTP 协议加载；Git 只存轻量配置（`CityPackConfig`）、站内 3D JSON、编译脚本与小夹具。
+2. **车辆模型 1:1 实拍复刻与无体积上限铁律**：做任何车型前必须主动搜索实车高清照片（正前/正侧/斜 45°/驾驶室/客室/车底/车顶/前侧方向幕实拍）1:1 复刻；单件体积不设人为上限（按需懒加载，不污染 `< 200 KiB` 首包）；使用真实双质感不锈钢/车漆 PBR 与真实 HDRI 审片；严禁商业商标 Logo。
+3. **诚实数据边界（绝不编造）**：有公开合法 GTFS/ODPT 的城市接真实时刻表，其余诚实走「官方标准时分 + 发车间隔」并显式标注来源；无实测站门数据时 `doorSyncAllowed` 保持 `false`；纪念票保持 `SAMPLE · 記念用 · 乗車不可` 防伪守卫；未收录运价/通票诚实返回 `UNSUPPORTED / MISSING_DATA`。
+4. **入口包体与字体门禁**：`apps/web` 入口首包严守 `bundle.spec.ts` **`< 200 KiB gzip`**；任何 `apps/web` 新增中文 UI 文案必须跑 `pnpm --filter @senkiro/web fonts:check`（缺字则先跑 `fonts:subset` 再复检 0 缺字）。
+5. **本机环境实操备忘**：
+   - Windows PowerShell 5.1：不用 `&&`/`||`，用 `;` 并加 `$ErrorActionPreference = 'Stop'` 与 `if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }`；
+   - 每个工作树必设独立 `$env:TURBO_CACHE_DIR = '<worktree>\.turbo\<name>-cache'`，防止互相污染；
+   - 并行子代理新增 workspace 包时**严禁改动根 `pnpm-lock.yaml`**（本地用 `pnpm install --no-lockfile --prefer-offline --ignore-scripts` 链接），由 `P4-Coord` 合入后在 `integration-phase-4` 统一 `pnpm install --lockfile-only --prefer-offline --ignore-scripts` 干净重锁；
+   - 推送 GitHub 统一用 `$env:GIT_TERMINAL_PROMPT='0'` + `git -c http.postBuffer=524288000 -c http.version=HTTP/1.1 push`；
+   - 本机 Blender 路径：`E:\Program Files\Blender Foundation\Blender 5.3\blender.exe`（5.3.1 Release）；
+   - 既有计时脆弱性备忘：`packages/route-engine/tests/benchmark.test.ts` 与 `packages/data-kansai/tests/municipalities.test.ts` 在 40+ 包全仓并发时贴近 Vitest 5 s 默认超时，建议 `P4-W0` 顺手给这两条显式放宽用例超时（严禁修改任何断言）；
+   - 重型 WebGL/3D 预览与审片优先走本机 Chrome（Chrome DevTools），避免在内置浏览器并发打开多个重型 3D 页签。
+
+---
+
+## 4. 推荐 Phase 4 首波自托管开工顺序（`P4-W0` + `P4-W1`）
+
+1. **`P4-W0`（筑基契约冻结，Opus 5.6 `High` 主控 + 1 轻量单）**：
+   - 建立 `docs/dispatch/phase-4/{README.md,BOARD.md,board.json}`，把 `PHASE 4` 接入 `workflow-atlas.html` 并验证 0 碰撞；
+   - 冻结 `Hono RPC` / PostGIS / HLC 同步契约、全国重点城市清单与仓外 `SENKIRO-packs` 静态资源协议，顺手加固上述 2 条既有 Vitest 5 s 超时。
+2. **`P4-W1`（首批 4–5 线零冲突全速并行 Swarm）**：
+   - `P4-S1`（Opus 5.6 `High` + Sonnet 5.6 `High`）：全日本 KSJ N02 9,000+ 站 + 1,700 市区町村 PostGIS/`PMTiles` 管线 + 合规公开 GTFS/ODPT 适配器；
+   - `P4-S2`（Opus 5.6 `XHigh`）：`Hono + Drizzle + Better Auth` 后端与 SQLite `sync_oplog` ↔ Postgres HLC 幂等同步；
+   - `P4-S3`（Opus 5.6 `XHigh`）：特定都区市内/途中下车/分割票合法核验 + 首批 8 款通票回本引擎；
+   - `P4-S6a`（Sonnet 5.6 `High`）：京都/横滨/神户/名古屋/札幌/函馆 `CityPackConfig` 实查配置与第一批重点枢纽（横滨/名古屋/三宫/札幌/函馆/东京大手町/大阪难波）站内 3D 数据包；
+   - `P4-S5a`（Sonnet 5.6 `High`）：关东/关西/全国主力全车系 2D 席位布局 SVG + 实车高清规格资料库（**待 `P3.5-3D-V3-W1-S4 R2` 合入过审后再解锁 `P4-S5b` 批量 3D Blender 建模！**）。
+3. **双线汇流点**：当 `P3.5-3D-Coord` 通知 `P3.5-3D-V3`（含 `W1-S4 R2` + `W2-S1` + `W3`）封板发布后，`P4-Coord` 执行一次 `git merge --no-ff integration/phase-3.5-3d`，无缝继承完整 3D V3 实景引擎与 R2 黄金车模工艺，立刻全速开启 `P4-S5b`（全车系 1:1 精模舰队）与 `P4-S6b`（全国重点城市仓外 3D 瓦片包编译联调）！

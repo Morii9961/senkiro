@@ -250,40 +250,46 @@ flowchart LR
 
 以 Phase 3 发布版为起点，W0 三单核实事实、素材及站内性能，W1 五单修订乘客工作流，W2 验收正式 Web。关卡与原始问题逐项可追溯。[阶段规范](05-phase3.5-web-mvp-revision-spec.md) · [调度与接班](dispatch/phase-3.5/README.md)
 
-### Phase 4 · 全日本 `PMTiles` 扩展、通票回本计算与 `Hono + PostGIS` 多端同步（Public Beta）
-**—— 零流量费点亮全日本 9,000+ 车站，上线通票回本实验室与本地 SQLite ↔ 云端无损同步**
+### Phase 4 · 全日本 `PMTiles` 扩展、重点城市全功能部署、全主力车型 1:1 精模与 `Hono + PostGIS` 多端同步（Public Beta）
+**—— 零流量费点亮全日本 9,000+ 车站，把 SENKIRO 全套功能（线路图/时刻与频次/站内 3D/城市 3D/通票回本/全主力车系）推广至全国重点都市圈，并打通本地 SQLite ↔ 云端无损同步**
 
-- **覆盖需求**：`R-01`（全日本 47 都道府县铁道网）、`R-06`（带大件行李/通票优先策略）、`R-09`（特定都区市内 ≥201km、途中下车、合法分割乘车券核验）、`R-11`（通票覆盖地图）、`R-12`（通票回本计算器）、`R-16`（车型图鉴车厢席位布局、3D 半剖面内饰与棚拍展示台升级）、`R-21`（账户与多端同步）。
-- **前置输入**：Phase 3 已预埋 `sync_oplog` 的同构 SQLite 客户端与完整 Web MVP。
+- **覆盖需求**：`R-01`（全日本 47 都道府县铁道网与重点城市全功能部署）、`R-06`（带大件行李/通票优先策略）、`R-09`（特定都区市内 ≥201km、途中下车、合法分割乘车券核验）、`R-11`（通票覆盖地图）、`R-12`（通票回本计算器）、`R-16`（关东/关西/全国主力全车系 1:1 精细化 3D 外观+客室+驾驶室+2D 席位布局与棚拍展示台升级）、`R-21`（账户与多端同步）。
+- **前置输入**：已封板的 Phase 3.5 Web MVP（含预埋 `sync_oplog` 的同构 SQLite）、Phase 3.5-R3 3D V3 多城市通用 19 带底座（`@senkiro/city-3d-core` / `world-3d-assets` / `city-3d-compiler` / `world-3d-renderer` / `world-3d-motion`）。
+- **主控与并行编排（2026-12-22 经 Morii 拍板）**：
+  - **`P4-Coord` 由 Claude Opus 5.6 担任**，采用 **Claude 原生完全自托管多代理编排**（独立工作树 + 自动子代理调度/汇报/验收，按任务复杂度动态配档：**主控/常规 `High`，硬核算法/架构/首模 `XHigh`，批量铺量/常规 UI/单测交 `Sonnet 5.6 High`，检索与杂活交 `Sonnet 5.6 Medium / Haiku`**，避免全程 XHigh 浪费额度）；
+  - 与收口中的 `P3.5-3D-V3` 严守写区隔离，互不阻塞；正式交接规约见 [docs/dispatch/phase-4/COORD-HANDOFF.md](dispatch/phase-4/COORD-HANDOFF.md)。
 - **核心任务明细**：
   1. **全日本 9,000+ 站知识图谱与 `Cloudflare R2 + PMTiles` 瓦片管线（`packages/data-japan`）**：
      - 全量导入清洗 MLIT KSJ N02 全日本铁路（JR 六社 + 大手/中小私铁 + 第三部门 + 路面电车）及全国 1,700+ 市区町村边界，写入构建库 `PostgreSQL + PostGIS` 并通过 `Tippecanoe` 导出分级 `.pmtiles` 部署至 `Cloudflare R2`（出站流量费 \$0，AGPL 自托管亦可直接用本地静态文件/MinIO）。
-  2. **全国远距离运价特例 + 通票地图与多日回本计算器（`[REP-03]` + `[REP-04]`）**：
+  2. **全国重点城市全功能扩展部署（`P4-Cities` · 2026-12-22 纳入 Phase 4）**：
+     - 面向 **东京（扩编都心 7 区 + 东京·大手町站内 3D）、大阪（梅田 + 难波五社站内 3D + 环状线 3D）、京都（京都站 + 四条河原町 3D）、横滨（横滨 6 社复合体站内 3D + 港未来 3D）、神户（三宫复合体站内 3D + 湾岸 3D）、名古屋（名站 5 社站内 3D + 城景）、札幌（札幌/大通地下街站内 3D + 城景）、函馆（函馆站 + 函馆市电十字街/湾岸 3D）**，并预留博多/福冈、仙台、广岛第三梯队，部署 SENKIRO 全套功能（2D 交互线路图、诚实时刻表/频次方案、枢纽室内 3D `<StationExplorer />` 与 `3D V3` 1:1 真实城景）；
+     - **时刻表诚实边界**：有合法公开 GTFS/ODPT 的运营商与城市接入真实逐班时刻表（`timetable`），其余走官方标准区间时分+发车间隔（`frequency/standard`）并显式标注来源，严禁编造班次；
+     - **大瓦片禁入 Git 红线**：Git 仓库仅存放轻量 `CityPackConfig`（每城 ~10 KB）、站内 3D 数据包（每枢纽 ~150 KB）、编译器脚本与极小验证样本；各城市实编的 `.senk3d` 瓦片包与全国 `.pmtiles` 统一放仓外本地静态目录（`E:\Workteree\SENKIRO-packs\`）与 `Cloudflare R2` 流式加载，严禁向 Git 塞入 GB 级二进制瓦片。
+  3. **全国远距离运价特例 + 通票地图与多日回本计算器（`[REP-03]` + `[REP-04]`）**：
      - 实现 ≥201km `特定都区市内`（11 大都市区自动判定与中心站营业キロ计算）、`途中下車` 有效期与规则判定、新干线并行第三部门跨社计费，以及**合法 `分割乗車券` 核验器**（严格校验区间连续性与规则合法性）；
      - 上线首批高需求通票包（全国版 JR Pass、JR 西日本关西广域/北陆拱形/山阳山阴券、Kansai Railway Pass、东京/大阪地铁周游券、青春18きっぷ）：支持在地图一键着色覆盖范围（区分免费覆盖 / Nozomi 等需补特例券 / 第三部门需补票），并支持输入多日行程自动对比「单买总价 vs 各通票方案 + 附加补票额」。
-  3. **`Hono + Drizzle + PostgreSQL/PostGIS + Better Auth` 后端与幂等增量同步（`apps/api`）**：
+  4. **`Hono + Drizzle + PostgreSQL/PostGIS + Better Auth` 后端与幂等增量同步（`apps/api`）**：
      - 搭建零代码生成的 `Hono RPC` 服务与 `Better Auth` 自托管认证（邮箱/OAuth/Passkey）；
      - 实现客户端 SQLite `sync_oplog` ↔ 服务端 Postgres 的 **HLC 混合逻辑时钟幂等增量同步**：未登录积累的本地足迹在首次登录时零丢失合并上云，多设备离线增删自动收敛，并提供一键全量导出与彻底销户接口。
-  4. **车型探索·车厢布局与 3D 半剖面内饰升级（`packages/rolling-stock` + `apps/web/src/features/vehicles` · `R-16` / `[REP-05]`，2026-12-16 经 Morii 拍板纳入 Phase 4）**：
-     - **场景边界**：3D 实景走廊与英雄站场（`3D v2`）继续坚持单窗段精修客舱（`e235-cabin-bay.glb` 升级双排嵌入式顶灯、行李架与动态门上双 LCD），不做全列 11 节可行走车厢；完整车厢内饰与布局探索专属于车型探索界面（`VehicleGallery`），按需懒加载、零首包污染；
-     - **全车系 2D 席位布局平面图**：采用 Exhibition Timetable 风格纯 SVG 覆盖全部主力车型，标注座椅形式（长椅 / 转换交叉席 / 固定交叉席 / 双层车厢）、车门数、优先席、轮椅与婴儿车区、前面展望席及卫生间位置；
-     - **模块化 3D 半剖面车厢内饰与可选驾驶室（吸收模块化复用策略）**：车型详情支持 `外观 3D | 车厢内饰 | 席位布局`（及可选代表车系 `驾驶室`）切换，由 **Codex GPT-6.3 Astra / Gemini 4 Neon（Blender 5.3.1）** 沉淀「通勤长椅模板」「关西转换交叉席/双层模板」「特急/新干线模板」三套高精度模块化客室骨架（配双排顶灯、行李架、竖杆扶手、吊环、门上双 LCD、彩色过道地坪）与通用驾驶台基座，按各车系替换丝绒座椅配色、标贴与门屏，单件严格控在 `≤ 300 KB` Draco GLB 按需懒加载；首批试点 **山手线 E235-000** 与 **京阪 8000 系**；
-     - **3D 展示台质感升级**：为 `VehicleGallery` 引入棚拍级柔和渐变底、HDRI 金属车漆反射、精细转向架与真实地面接触阴影及高清车号/涂装标贴（Decals），全面提升单车近赏观感。
-  5. **站台动态运行设施与多规格 LED 案内系统（承接 3D v2 站台生态并向全国重点枢纽复用，2026-12-18 纳入路线）**：
-     - **多规格 ATOS 发车案内板（`発車標`）与 LED 点阵 Shader**：按真实硬件分代（16 点阵 3 色 / 16 点阵全彩 / 24 点阵高精 / FPD 拉伸 LCD）精确还原不同筐体与有效发光区黑边，以像素级点阵二极管 + 暗底网格 Shader + 选择性 HDR Bloom 渲染，支持日/英双语定时轮播、列车进站接近闪烁、发车翻滚下一班及未来授权实时延误红字；
-     - **全站台运行联动小件与棚下工业管线**：所有站台微件均与线路运行状态机和场景时间轴联动——包括 `出発時機表示器`（橙色点阵停站/发车联动）、随场景时间真实走针的站台方钟、随发车/出清切换红绿灯的出发信号机与车掌复示器（`下非K2`），配齐雨棚下连续镀锌梯式电缆桥架（`ケーブルラック`）、柱身 `テレスピ` 对讲箱与告示贴纸、`非常停止ボタン`、广播喇叭与发光自动贩卖机。
-- **并行 Session 拆解**：
+  5. **关东/关西/全国主力全车系 1:1 精细化 3D 建模舰队与车型探索升级（`packages/rolling-stock` + `packages/rail-3d-assets` + `apps/web/src/features/vehicles` · `R-16` / `[REP-05]`，2026-12-22 升级）**：
+     - **前置工艺门控**：全车系批量 3D 建模**必须待 `P3.5-3D-V3-W1-S4 R2`（E235-000 双质感金属拉丝/喷砂不锈钢与工业级外装细节精修）合入并经 Morii 亲审通过**后启动，复用该黄金工艺模板；此前可并行推进全车系 2D 席位布局 SVG、实车高清参考资料包与棚拍展示台框架；
+     - **1:1 实拍复刻与无体积上限铁律**：每款车型建模前必须主动搜索该车型正前/正侧/斜 45°/驾驶室/客室/车底/车顶/方向幕高清实拍图 1:1 复刻，**不设人为单件体积上限**（按车型独立 Draco GLB 懒加载，绝不污染 `< 200 KiB` 入口首包），使用真实 HDRI 环境与双质感金属/玻璃 PBR 审片；
+     - **全车系覆盖梯队**：关东主力（E235-000、E233-0/3000、E235-1000、E259、E353、东京 Metro 17000/18000/2000、东急 2020/小田急 GSE）、关西主力（JR 225 新快速、281 Haruka、京阪 8000 双层、阪急 9300/2300、近铁 80000 Hinotori、阪神 1000、Osaka Metro 400）、中京/北海道/新干线代表（N700S、E5/H5、JR 东海 315、名铁 μ-SKY、JR 北海道 733、函馆市电 9600）；全部配备 `外观 3D | 客室漫游 | 驾驶室 | 2D 席位布局` 与棚拍级展示台。
+  6. **站台动态运行设施与多规格 LED 案内系统全国复用（承接 3D V2/V3 站台生态）**：
+     - 将 3D V2/V3 的多规格 ATOS 点阵 Shader 发车牌、走针钟、出发信号、复示器与棚下工业管线套件泛化至全国主要运营社风格（JR 西日本、JR 东海、JR 北海道、私铁/地铁站牌模板），全部与运行状态机联动。
+- **并行 Session 拆解（`P4-Coord` 自托管按波次展开）**：
 
-| Session ID | 独占路径 / 工作树 | 核心交付内容 | 指定模型 | 类型 |
+| Session ID | 独占路径 / 工作树 | 核心交付内容 | 推荐模型 & Effort | 类型 |
 | --- | --- | --- | --- | --- |
-| **P4-Coord** | 主仓库 `integration/phase-4` | 冻结 `Hono RPC` 接口、PostGIS Schema、HLC 同步协议与全国站点 ID 对齐表 | **Gemini（主控）** | 主控集成 |
-| **P4-S1** | `worktrees/p4-japan-pmtiles`<br>`packages/data-japan` + `scripts/tiles` | 全日本 KSJ N02 + 1,700 市区町村清洗入 PostGIS、`PMTiles` 构建脚本与 Cloudflare R2 Worker 范围请求配置 | **Gemini** | `[REP-02]` |
-| **P4-S2** | `worktrees/p4-hono-sync`<br>`apps/api` + `packages/sync-client` + `docker-compose.yml` | `Hono + Drizzle + Better Auth` 后端、SQLite `sync_oplog` ↔ Postgres 幂等同步引擎、并发合并单测与一键自托管配置 | **GPT / Codex** | 后端与同步 |
-| **P4-S3** | `worktrees/p4-pass-longfare`<br>`packages/fare-engine/{long-distance,passes}` | 特定都区市内/途中下车/分割票合法核验引擎 + 首批 8 款通票规则包与多日行程回本对比引擎 | **GPT / Codex** | `[REP-03]` `[REP-04]` |
-| **P4-S4** | `worktrees/p4-pass-profile-ui`<br>`apps/web/src/features/{passes,profile}` | 通票覆盖地图着色层、多日行程通票回本交互工作台、行李/通票路由偏好、账户同步与隐私主权中心 UI | **Claude** | 核心产品 UI |
-| **P4-S5** | `worktrees/p4-vehicle-interiors`<br>`packages/rolling-stock` + `apps/web/src/features/vehicles` | 车型图鉴全车系 2D 席位布局 SVG、首批 2 款（E235-000 + 京阪 8000）3D 半剖面车厢内饰 Draco GLB（≤300 KB/件，按需加载）与棚拍展示台升级 | **Codex GPT-6.3 Astra**（Blender）+ **Gemini 4 Neon**（UI/舞台） | `[REP-05]` 文化扩展 |
+| **P4-Coord** | `worktrees/integration-phase-4`<br>`integration/phase-4` | Phase 4 全权自托管总控：冻结 `Hono RPC` / PostGIS / HLC / 全国城市与车型契约、自动调度子代理、严核署名与校验、维护看板与 `workflow-atlas.html` | **Claude Opus 5.6 (`High` 主控 / 难题 `XHigh`)** | 自托管总控 |
+| **P4-S1** | `worktrees/p4-japan-pmtiles`<br>`packages/data-japan` + `scripts/tiles` | 全日本 KSJ N02 9,000+ 站 + 1,700 市区町村清洗入 PostGIS、`PMTiles` 构建脚本、合规公开 GTFS/ODPT 时刻表适配器与 Cloudflare R2 静态协议 | **Opus 5.6 (`High`)** + **Sonnet 5.6 (`High`)** | `[REP-02]` |
+| **P4-S2** | `worktrees/p4-hono-sync`<br>`apps/api` + `packages/sync-client` + `docker-compose.yml` | `Hono + Drizzle + Better Auth` 后端、SQLite `sync_oplog` ↔ Postgres HLC 幂等同步引擎、并发合并单测与一键自托管配置 | **Opus 5.6 (`XHigh` 同步内核 / `High` 其余)** | 后端与同步 |
+| **P4-S3** | `worktrees/p4-pass-longfare`<br>`packages/fare-engine/{long-distance,passes}` | 特定都区市内/途中下车/分割票合法核验引擎 + 首批 8 款通票规则包与多日行程回本对比引擎 | **Opus 5.6 (`XHigh` 规则引擎)** + **Sonnet 5.6 (`High` 单测)** | `[REP-03]` `[REP-04]` |
+| **P4-S4** | `worktrees/p4-pass-profile-ui`<br>`apps/web/src/features/{passes,profile}` | 通票覆盖地图着色层、多日行程通票回本交互工作台、行李/通票路由偏好、账户同步与隐私主权中心 UI | **Sonnet 5.6 (`High`)** | 核心产品 UI |
+| **P4-S5** | `worktrees/p4-vehicle-fleet`<br>`packages/rolling-stock` + `apps/web/src/features/vehicles` | 关东/关西/全国主力全车系 2D 席位布局 SVG + 棚拍展示台升级 + **待 `W1-S4 R2` 黄金工艺签字后**批量 1:1 精细化 3D 建模（外观/客室/驾驶室，无体积上限按需加载） | **Opus 5.6 (`XHigh` 首模/BenchCAD)** + **Sonnet 5.6 (`High` 复刻/SVG)** | `[REP-05]` 全车系精模 |
+| **P4-S6** | `worktrees/p4-national-cities`<br>`packages/data-stations/{yokohama,nagoya,kobe,sapporo,hakodate,tokyo,namba}` + `packages/city-3d-core/src/city-packs/**` | 全国重点城市（京都/横滨/神户/名古屋/札幌/函馆/东京大手町/大阪难波）站内 3D 数据包、全国 `CityPackConfig` 清单与仓外/R2 3D 瓦片包编译发布管线 | **Opus 5.6 (`High`)** + **Sonnet 5.6 (`High`)** | 全国城市扩张 |
 
-- **Exit Gate 4（Public Beta 里程碑达成！）**：全国铁道网与 47 都道府县制霸热力图 60fps 流畅浏览；远距离都区市内与通票补票边界测试全过；双端离线并发修改后同步零丢数据；`docker compose up` 可完整本地复现全栈。
+- **Exit Gate 4（Public Beta 里程碑达成！）**：全国铁道网与 47 都道府县制霸热力图 60fps 流畅浏览；重点都市圈（东京/大阪/京都/横滨/神户/名古屋/札幌/函馆）2D/站内 3D/仓外流式 3D 城景完整可体验；远距离都区市内与通票补票边界测试全过；双端离线并发修改后同步零丢数据；关东/关西主力全车系 1:1 精模按需加载零污染首包；`docker compose up` 可完整本地复现全栈。
 
 ---
 
