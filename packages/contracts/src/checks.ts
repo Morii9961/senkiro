@@ -1,5 +1,6 @@
 /** Small predicates shared by the contract guards. Internal: not exported from `index.ts`. */
 import type { ZodError } from 'zod';
+import type { FareExplanationStep } from './fare.ts';
 
 export function isPlainRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -69,5 +70,21 @@ export function isInstant(value: unknown): value is string {
 export function zodIssues(error: ZodError): string[] {
   return error.issues.map(({ path, message }) =>
     path.length === 0 ? message : `${path.map(String).join('.')}: ${message}`,
+  );
+}
+
+export function isWebUrl(value: unknown): value is string {
+  return typeof value === 'string' && /^https?:\/\/[^\s/]+/.test(value);
+}
+
+/** Problems that keep an explanation from being traceable to a published rule. */
+export function citationIssues(steps: readonly FareExplanationStep[], label: string): string[] {
+  if (steps.length === 0) {
+    return [`${label} must cite at least one rule`];
+  }
+  return steps.flatMap(({ ruleId, articleRef, officialUrl, reason }, index) =>
+    isBlank(ruleId) || isBlank(articleRef) || isBlank(reason) || !isWebUrl(officialUrl)
+      ? [`${label}.explanation[${index}] needs ruleId, articleRef, officialUrl and reason`]
+      : [],
   );
 }

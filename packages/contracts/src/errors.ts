@@ -10,7 +10,10 @@ export type ContractViolationCode =
   | 'INVALID_COMMEMORATIVE_TICKET'
   | 'ODBL_ISOLATION_VIOLATION'
   | 'INVALID_SYNC_OP'
-  | 'INVALID_SYNC_MESSAGE';
+  | 'INVALID_SYNC_MESSAGE'
+  | 'INVALID_PASS_PRODUCT'
+  | 'DISHONEST_PASS_COMPARISON'
+  | 'DISHONEST_LONG_DISTANCE_RESULT';
 
 /** Thrown by every runtime guard in this package when a hard invariant is broken. */
 export class ContractViolationError extends Error {
