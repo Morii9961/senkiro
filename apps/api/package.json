@@ -1,0 +1,43 @@
+{
+  "name": "@senkiro/api",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Self-hostable sync server: Hono routes, Drizzle on PostgreSQL and Better Auth accounts.",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    },
+    "./rpc": {
+      "types": "./src/rpc.ts",
+      "default": "./src/rpc.ts"
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "vite build",
+    "start": "node dist/main.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "check": "biome check --error-on-warnings . && tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@better-auth/drizzle-adapter": "^1.7.31",
+    "@better-auth/passkey": "^1.7.31",
+    "@hono/node-server": "^2.1.13",
+    "@senkiro/contracts": "workspace:*",
+    "@senkiro/local-db": "workspace:*",
+    "better-auth": "^1.7.31",
+    "drizzle-orm": "^0.45.4",
+    "hono": "^5.0.5",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.3",
+    "@types/node": "^24.19.4",
+    "@types/pg": "^8.23.1",
+    "vite": "^8.4.0"
+  }
+}
