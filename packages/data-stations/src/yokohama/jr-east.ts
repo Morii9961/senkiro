@@ -1,5 +1,6 @@
 import type { PlatformTrack } from '@senkiro/contracts';
 import { installed, noDoors, sector, service, track } from './model.ts';
+import { centralPassage, cialFloor, northPassage, southPassage } from './public.ts';
 import { accessGuide, jrInfo, jrMap, jrTimetable, names, transferGuide } from './sources.ts';
 
 export const jrEast = sector([
@@ -9,7 +10,7 @@ export const jrEast = sector([
   accessGuide.id,
   transferGuide.id,
 ]);
-const { area } = jrEast;
+const { area, bank, gate, lift, walk } = jrEast;
 const paid = 'paid:jr-east';
 
 const negishi = service(
@@ -102,3 +103,196 @@ export const islands = {
     track('10', 'z-', [yokosukaNorth, shonanNorth, naritaExpress], noDoors),
   ]),
 };
+
+/**
+ * Three B1F gate areas. The South and Central South halls are joined inside the gates by the South
+ * Court; the north concourse and the North Gate hall meet the others on the platforms only.
+ */
+const southHall = area(
+  'jr-east-south-hall',
+  'B1F',
+  paid,
+  'concourse',
+  names('JR 南改札内', 'JR South Gate concourse', 'JR 南检票口内'),
+  [-42, -6, -28, 24],
+);
+const southCourt = area(
+  'jr-east-south-court',
+  'B1F',
+  paid,
+  'passage',
+  names('JR 改札内 南北通路（SOUTH COURT）', 'JR South Court', 'JR 检票口内通道（SOUTH COURT）'),
+  [-28, -6, -14, 24],
+);
+const centralSouthHall = area(
+  'jr-east-central-south-hall',
+  'B1F',
+  paid,
+  'concourse',
+  names('JR 南側コンコース', 'JR south concourse', 'JR 南侧大厅'),
+  [-14, -6, -5, 24],
+);
+export const centralNorthHall = area(
+  'jr-east-central-north-hall',
+  'B1F',
+  paid,
+  'concourse',
+  names('JR 北側コンコース', 'JR north concourse', 'JR 北侧大厅'),
+  [5, -6, 22, 24],
+);
+const northHall = area(
+  'jr-east-north-hall',
+  'B1F',
+  paid,
+  'concourse',
+  names('JR 北改札内', 'JR North Gate concourse', 'JR 北检票口内'),
+  [26, -6, 36, 24],
+);
+
+walk('jr-east-south-hall-south-court', southHall, southCourt);
+walk('jr-east-south-court-central-south', southCourt, centralSouthHall);
+
+gate(
+  'jr-east-south-gate',
+  southPassage,
+  southHall,
+  names('JR 南改札', 'JR South Gate', 'JR 南检票口'),
+  { x: -42, z: 6 },
+  true,
+);
+gate(
+  'jr-east-central-south-gate',
+  centralPassage,
+  centralSouthHall,
+  names('JR 中央南改札', 'JR Central South Gate', 'JR 中央南检票口'),
+  { x: -5, z: 9 },
+  true,
+);
+gate(
+  'jr-east-central-north-gate',
+  centralPassage,
+  centralNorthHall,
+  names('JR 中央北改札', 'JR Central North Gate', 'JR 中央北检票口'),
+  { x: 5, z: 9 },
+  true,
+);
+gate(
+  'jr-east-cial-gate',
+  cialFloor,
+  centralNorthHall,
+  names('JR シァル改札', 'JR Cial Gate', 'JR CIAL 检票口'),
+  { x: 9, z: -6 },
+  null,
+  { hoursNote: '07:00–22:30 JST', note: 'IC cards only, unstaffed.' },
+);
+gate(
+  'jr-east-north-gate',
+  northPassage,
+  northHall,
+  names('JR 北改札', 'JR North Gate', 'JR 北检票口'),
+  { x: 36, z: 6 },
+  null,
+  {
+    hoursNote: '05:35–last train JST',
+    note: 'JR states that no lift reaches the platforms from this gate.',
+  },
+);
+
+type Island = keyof typeof islands;
+type Side = 'south' | 'north' | 'escalator';
+
+const halls = {
+  south: { hall: southHall, label: names('南改札', 'South Gate', '南检票口') },
+  'central-south': {
+    hall: centralSouthHall,
+    label: names('南側コンコース', 'south concourse', '南侧大厅'),
+  },
+  'central-north': {
+    hall: centralNorthHall,
+    label: names('北側コンコース', 'north concourse', '北侧大厅'),
+  },
+  north: { hall: northHall, label: names('北改札', 'North Gate', '北检票口') },
+};
+const sides: Record<Side, ReturnType<typeof names>> = {
+  south: names('南側', 'south side', '南端'),
+  north: names('北側', 'north side', '北端'),
+  escalator: names('エスカレーター側', 'escalator side', '扶梯侧'),
+};
+/** Centre line of each island. */
+const centre: Record<Island, number> = { '9-10': -3, '7-8': 5, '5-6': 13, '3-4': 21 };
+
+function label(island: Island, hall: ReturnType<typeof names>, side?: Side) {
+  const suffix = side ? sides[side] : null;
+  return names(
+    `JR ${island.replace('-', '・')}番線 ${hall.ja}${suffix ? ` ${suffix.ja}` : ''}`,
+    `JR Tracks ${island.replace('-', '·')} ${hall.en}${suffix ? `, ${suffix.en}` : ''}`,
+    `JR ${island.replace('-', '·')} 号站台 ${hall.zh}${suffix ? ` ${suffix.zh}` : ''}`,
+  );
+}
+
+function flight(
+  island: Island,
+  from: keyof typeof halls,
+  side: Side | undefined,
+  [low, high]: readonly [number, number],
+  devices: readonly ('stairs' | 'escalator')[],
+  offset = 0,
+) {
+  const z = centre[island] + offset;
+  bank(
+    `jr-east-${from}-${island}${side ? `-${side}` : ''}`,
+    halls[from].hall,
+    islands[island],
+    label(island, halls[from].label, side),
+    [low, z],
+    [high, z],
+    devices,
+  );
+}
+
+const both = ['stairs', 'escalator'] as const;
+const stairs = ['stairs'] as const;
+
+for (const island of ['9-10', '3-4'] as const) {
+  flight(island, 'south', undefined, [-34, -31], both);
+}
+for (const island of ['7-8', '5-6'] as const) {
+  flight(island, 'south', 'south', [-39, -36], both);
+  flight(island, 'south', 'north', [-32, -29], both);
+}
+
+flight('9-10', 'central-south', 'escalator', [-12.5, -16.5], ['escalator'], -1.2);
+for (const island of ['9-10', '7-8', '5-6', '3-4'] as const) {
+  flight(island, 'central-south', 'south', [-11, -14], stairs, island === '9-10' ? 1.2 : 0);
+  flight(island, 'central-south', 'north', [-7, -3.5], island === '9-10' ? stairs : both);
+  flight(island, 'central-north', 'south', [7.5, 4], island === '9-10' ? stairs : both);
+  flight(island, 'central-north', 'north', [16, 19.5], island === '9-10' ? both : stairs);
+}
+
+flight('9-10', 'north', 'south', [31, 28], both);
+flight('9-10', 'north', 'north', [34, 37], stairs);
+flight('7-8', 'north', undefined, [30, 27], both);
+flight('5-6', 'north', undefined, [30, 27], both);
+flight('3-4', 'north', undefined, [31, 28], both);
+
+/** One lift per island in the South Court and one in the north concourse. */
+for (const [island, south] of [
+  ['9-10', -21],
+  ['7-8', -21],
+  ['5-6', -19.5],
+  ['3-4', -17.5],
+] as const) {
+  const z = centre[island];
+  lift(
+    `jr-east-south-court-lift-${island}`,
+    label(island, names('SOUTH COURT', 'South Court', 'SOUTH COURT')),
+    [
+      [southCourt, 'B1F', south, z],
+      [islands[island], '1F', south, z],
+    ],
+  );
+  lift(`jr-east-central-north-lift-${island}`, label(island, halls['central-north'].label), [
+    [centralNorthHall, 'B1F', 12, z],
+    [islands[island], '1F', 12, z],
+  ]);
+}

@@ -26,7 +26,7 @@ import {
 export type Bounds = readonly [x0: number, z0: number, x1: number, z1: number];
 type Marker = 'landing' | 'entrance';
 type Device = 'stairs' | 'escalator' | 'elevator';
-type Feature = Partial<Pick<StationPlace, 'tracks' | 'terminus' | 'manager' | 'leadsTo'>>;
+type Feature = Partial<Pick<StationPlace, 'tracks' | 'terminus' | 'manager'>>;
 type LinkExtra = Partial<
   Pick<
     StationLink,
@@ -260,7 +260,6 @@ export function sector(sourceIds: string[]) {
     };
     delete point.tracks;
     delete point.terminus;
-    delete point.leadsTo;
     places.push(point);
     walk(`${slug}-approach`, parent, point);
     return point;

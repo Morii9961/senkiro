@@ -1,8 +1,13 @@
 import { yokohamaHubDataset as data, yokohamaHub } from '@senkiro/data-stations/yokohama';
-import { validateStationHubDataset } from '@senkiro/station-3d';
+import {
+  buildIndoorGraph,
+  findStationRoutesFrom,
+  floorLayout,
+  validateStationHubDataset,
+} from '@senkiro/station-3d';
 import { describe, expect, it } from 'vitest';
 import { yokohamaHubDataset as barrelData, yokohamaHub as barrelHub } from '../src/index.ts';
-import { doorSync } from '../src/yokohama/unconfirmed.ts';
+import { doorSync, unconfirmedConnections } from '../src/yokohama/unconfirmed.ts';
 
 const stations = [
   'sk:station:kanto:jr-east-yokohama',
@@ -13,6 +18,16 @@ const stations = [
   'sk:station:kanto:yokohama-subway-yokohama',
 ] as const;
 const platforms = data.places.filter(({ kind }) => kind === 'platform');
+const graph = buildIndoorGraph(data);
+const links = new Map(data.links.map((link) => [link.id, link]));
+const short = (id: string) => id.replace(/^sk:(?:link|place|operator:jp):(?:yokohama:)?/, '');
+
+/** Operators whose trains use a platform, found through its lines because one platform has two. */
+function operatorsOf(platform: (typeof platforms)[number]) {
+  const owners = new Map(data.lines.map(({ id, operatorId }) => [id, operatorId]));
+  const lines = platform.tracks?.flatMap(({ services }) => services.map((s) => s.railLineId)) ?? [];
+  return [...new Set(lines.map((id) => short(owners.get(id) ?? '?')))];
+}
 
 describe('Yokohama Station', () => {
   it('validates both package exports and the six-operator registry', () => {
@@ -84,9 +99,16 @@ describe('Yokohama Station', () => {
   it('records platform doors per track and never claims measured door positions', () => {
     for (const { names, tracks } of platforms) {
       for (const { number, platformDoors } of tracks ?? []) {
-        const without = names.ja?.startsWith('JR') && Number(number) >= 5;
-        expect(platformDoors?.status, `${names.ja} ${number}`).toBe(without ? 'none' : 'installed');
-        expect(platformDoors?.since === null, `${names.ja} ${number}`).toBe(Boolean(without));
+        // JR tracks 5–10 have none. No source says whether Sotetsu's alighting faces have any.
+        const expected = names.ja?.endsWith('（降車専用）')
+          ? undefined
+          : names.ja?.startsWith('JR') && Number(number) >= 5
+            ? 'none'
+            : 'installed';
+        expect(platformDoors?.status, `${names.ja} ${number}`).toBe(expected);
+        expect(Boolean(platformDoors?.since), `${names.ja} ${number}`).toBe(
+          expected === 'installed',
+        );
       }
     }
     expect(doorSync.doorSyncAllowed).toBe(false);
@@ -110,6 +132,170 @@ describe('Yokohama Station', () => {
       expect(names.zh).toMatch(
         new RegExp(`^\\S.* ${numbers.join('·')} 号站台${arrivals ? '（仅下车）' : ''}$`),
       );
+    }
+  });
+
+  it('lists every official gate, with one transfer gate between JR and Keikyu', () => {
+    const gates = data.links.filter(({ kind }) => kind === 'gate');
+    expect(gates.map(({ id, stepFree }) => [short(id), stepFree]).toSorted()).toEqual([
+      ['jr-east-central-north-gate', true],
+      ['jr-east-central-south-gate', true],
+      ['jr-east-cial-gate', null],
+      ['jr-east-north-gate', null],
+      ['jr-east-south-gate', true],
+      ['jr-keikyu-transfer-gate', true],
+      ['keikyu-central-gate', true],
+      ['keikyu-north-gate', true],
+      ['keikyu-south-gate', null],
+      ['sotetsu-1f-gate', true],
+      ['sotetsu-2f-gate', true],
+      ['sotetsu-gobangai-gate', null],
+      ['subway-north-gate', null],
+      ['subway-south-gate', true],
+      ['tokyu-main-gate', true],
+      ['tokyu-south-gate', true],
+    ]);
+    expect(gates.filter(({ gateKind }) => gateKind === 'transfer').map(({ id }) => id)).toEqual([
+      'sk:link:yokohama:jr-keikyu-transfer-gate',
+    ]);
+    expect(
+      Object.fromEntries(
+        gates.flatMap(({ id, hoursNote }) => (hoursNote ? [[short(id), hoursNote]] : [])),
+      ),
+    ).toEqual({
+      'jr-east-cial-gate': '07:00–22:30 JST',
+      'jr-east-north-gate': '05:35–last train JST',
+      'sotetsu-gobangai-gate': '10:00–22:00 JST',
+    });
+  });
+
+  it('models each lift with its published stops and leaves out the disputed ones', () => {
+    const lifts = data.links.filter(({ kind }) => kind === 'elevator').map(({ id }) => short(id));
+    expect(lifts).toHaveLength(29);
+    expect(lifts.filter((id) => id.startsWith('west-lift-'))).toEqual([
+      'west-lift-b3f-b3f-b1f',
+      'west-lift-b3f-b1f-1f',
+      'west-lift-b1f-b1f-1f',
+      'west-lift-north-b1f-1f',
+    ]);
+    expect(lifts.filter((id) => id.startsWith('north-lift-'))).toEqual([
+      'north-lift-b3f-b3f-b2f',
+      'north-lift-b3f-b2f-b1f',
+    ]);
+    expect(lifts.filter((id) => id.startsWith('subway-exit-5-lift-'))).toEqual([
+      'subway-exit-5-lift-b2f-b1f',
+      'subway-exit-5-lift-b1f-1f',
+    ]);
+    // JR's North Gate and Keikyu's South Gate lead to stairs and escalators only.
+    expect(lifts.some((id) => id.startsWith('jr-east-north-'))).toBe(false);
+    expect(lifts.some((id) => id.startsWith('keikyu-south-'))).toBe(false);
+    expect(links.get('sk:link:yokohama:joinus-lift-1f-2f')?.hoursNote).toBe('07:00–23:00 JST');
+  });
+
+  it('keeps inferred links to the two that no plan draws, and explains every open question', () => {
+    const inferred = data.links.filter(({ connection }) => connection === 'inferred');
+    expect(inferred.map(({ id }) => short(id)).toSorted()).toEqual([
+      'central-passage-cial-floor',
+      'gobangai-street-south-west-plaza',
+    ]);
+    for (const { stepFree, provenance } of inferred) {
+      expect(stepFree).toBeNull();
+      expect(provenance.note).toBeTruthy();
+    }
+    const known = new Set(data.sources.map(({ id }) => id));
+    for (const { subject, reason, sourceIds } of [
+      ...unconfirmedConnections,
+      { subject: 'doorSync', ...doorSync },
+    ]) {
+      expect(reason.length, subject).toBeGreaterThan(40);
+      expect(
+        sourceIds.every((id) => known.has(id)),
+        subject,
+      ).toBe(true);
+    }
+  });
+
+  it('changes inside the gates only between JR and Keikyu, and never through a third company', () => {
+    const table = new Map<string, Set<string>>();
+    for (const from of platforms) {
+      const routeTo = findStationRoutesFrom(graph, {
+        complexId: data.complex.id,
+        fromPlaceId: from.id,
+        mode: 'standard',
+      });
+      for (const to of platforms) {
+        for (const a of operatorsOf(from)) {
+          for (const b of operatorsOf(to)) {
+            if (a === b) {
+              continue;
+            }
+            const gates: string[] = [];
+            if (from.id !== to.id) {
+              const route = routeTo(to.id);
+              if (!route.reachable) {
+                throw new Error(`${from.id} → ${to.id}: ${route.reason}`);
+              }
+              for (const { linkId, toPlaceId } of route.steps) {
+                gates.push(
+                  ...(links.get(linkId)?.gateKind ? [links.get(linkId)?.gateKind ?? ''] : []),
+                );
+                const zone = graph.nodes.get(toPlaceId)?.place.fareZone;
+                expect(['unpaid', from.fareZone, to.fareZone], `${from.id} → ${to.id}`).toContain(
+                  zone,
+                );
+              }
+            }
+            const key = [a, b].toSorted().join(' ↔ ');
+            table.set(key, (table.get(key) ?? new Set()).add(gates.join('+') || 'through'));
+          }
+        }
+      }
+    }
+    const outside = ['ticket+ticket'];
+    expect(
+      Object.fromEntries([...table].map(([pair, gates]) => [pair, [...gates]]).toSorted()),
+    ).toEqual({
+      'jr-east ↔ keikyu': ['transfer'],
+      'jr-east ↔ sotetsu': outside,
+      'jr-east ↔ tokyu': outside,
+      'jr-east ↔ yokohama-minatomirai': outside,
+      'jr-east ↔ yokohama-subway': outside,
+      'keikyu ↔ sotetsu': outside,
+      'keikyu ↔ tokyu': outside,
+      'keikyu ↔ yokohama-minatomirai': outside,
+      'keikyu ↔ yokohama-subway': outside,
+      'sotetsu ↔ tokyu': outside,
+      'sotetsu ↔ yokohama-minatomirai': outside,
+      'sotetsu ↔ yokohama-subway': outside,
+      'tokyu ↔ yokohama-minatomirai': ['through'],
+      'tokyu ↔ yokohama-subway': outside,
+      'yokohama-minatomirai ↔ yokohama-subway': outside,
+    });
+  });
+
+  it('partitions every deck without overlap and names everything once per language', () => {
+    const rectangles = data.places.flatMap(({ id, levelId, footprint }) =>
+      footprint.map((bounds) => ({ id, levelId, ...bounds })),
+    );
+    for (const [i, a] of rectangles.entries()) {
+      for (const b of rectangles.slice(i + 1)) {
+        if (
+          a.levelId === b.levelId &&
+          Math.min(a.x1, b.x1) > Math.max(a.x0, b.x0) &&
+          Math.min(a.z1, b.z1) > Math.max(a.z0, b.z0)
+        ) {
+          throw new Error(`Overlapping footprints: ${a.id} and ${b.id}`);
+        }
+      }
+    }
+    for (const { ordinal } of data.levels) {
+      expect(floorLayout(data, ordinal, data.planNorth)?.blocks.length).toBeGreaterThan(0);
+    }
+    const facilities = [...data.places, ...data.links];
+    for (const locale of ['zh', 'ja', 'en'] as const) {
+      const names = facilities.map(({ names }) => names[locale]);
+      expect(names.every((name) => name?.trim())).toBe(true);
+      expect(new Set(names).size).toBe(facilities.length);
     }
   });
 });

@@ -7,8 +7,9 @@ import type {
   StationHubDataset,
 } from '@senkiro/contracts';
 import { jrEast } from './jr-east.ts';
-import { keikyu } from './keikyu.ts';
+import { interchange, keikyu } from './keikyu.ts';
 import { levels } from './levels.ts';
+import { joinus, passages } from './public.ts';
 import { sotetsu } from './sotetsu.ts';
 import {
   cityMap,
@@ -30,7 +31,7 @@ import {
 import { subway } from './subway.ts';
 import { tokyuMinatomirai } from './tokyu-minatomirai.ts';
 
-const sectors = [jrEast, tokyuMinatomirai, keikyu, sotetsu, subway];
+const sectors = [jrEast, tokyuMinatomirai, keikyu, sotetsu, subway, interchange, joinus, passages];
 
 function operator(
   slug: YokohamaOperator,
