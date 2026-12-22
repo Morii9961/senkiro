@@ -23,6 +23,14 @@
       "types": "./src/prior-ids.ts",
       "default": "./src/prior-ids.ts"
     },
+    "./municipalities": {
+      "types": "./src/municipalities.ts",
+      "default": "./src/municipalities.ts"
+    },
+    "./tile-pack": {
+      "types": "./src/tile-pack.ts",
+      "default": "./src/tile-pack.ts"
+    },
     "./tiles/*.pmtiles": "./tiles/*.pmtiles",
     "./package.json": "./package.json"
   },
@@ -44,6 +52,14 @@
         "types": "./dist/prior-ids.d.ts",
         "default": "./dist/prior-ids.js"
       },
+      "./municipalities": {
+        "types": "./dist/municipalities.d.ts",
+        "default": "./dist/municipalities.js"
+      },
+      "./tile-pack": {
+        "types": "./dist/tile-pack.d.ts",
+        "default": "./dist/tile-pack.js"
+      },
       "./tiles/*.pmtiles": "./tiles/*.pmtiles",
       "./package.json": "./package.json"
     }
@@ -61,7 +77,9 @@
     "check": "biome check --error-on-warnings .",
     "test": "vitest run",
     "data:build": "node --max-old-space-size=8192 scripts/build-japan.ts && pnpm exec biome format --write src/generated",
-    "national:build": "node --max-old-space-size=8192 scripts/build-national.ts"
+    "national:build": "node --max-old-space-size=8192 scripts/build-national.ts",
+    "tiles:verify": "node scripts/verify-pack.ts",
+    "tiles:preview": "node scripts/preview-pack.ts"
   },
   "dependencies": {
     "@senkiro/contracts": "workspace:*"

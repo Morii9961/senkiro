@@ -15,6 +15,7 @@ import {
   type PriorStation,
   type ReviewedPriorMatch,
 } from '../../../data-pipeline/src/ksj-national-stations.ts';
+import { N02_25_CORRECTIONS } from '../../src/source-corrections.ts';
 import { verifiedArchive } from './archives.ts';
 
 const CATALOGS: readonly (readonly [string, TrackGraph])[] = [
@@ -45,17 +46,6 @@ const REVIEWED_MATCHES: readonly ReviewedPriorMatch[] = [
       'Both Toei stations at 新宿 list codes 003708 and 003715. N02 gives 003708 to 10号線新宿線, the only line of this station. N02 names 東京都 as operator; the catalogue names Keio, which runs the shared station.',
   },
 ];
-
-/** N02-25 records whose attributes contradict the rest of the same file. */
-export const N02_25_CORRECTIONS = [
-  {
-    kind: 'swapped-line-and-operator',
-    source: { lineName: 'えちぜん鉄道', operatorName: '三国芦原線' },
-    used: { lineName: '三国芦原線', operatorName: 'えちぜん鉄道' },
-    reason:
-      'Rail sections with 路線名 and 運営会社 exchanged; the same line appears the right way round in the other sections and in every station record.',
-  },
-] as const;
 
 function correct<T extends KsjNationalRailSection | KsjNationalStationFeature>(record: T): T {
   const fix = N02_25_CORRECTIONS.find(

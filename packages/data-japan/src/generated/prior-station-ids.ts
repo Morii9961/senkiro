@@ -1367,19 +1367,3 @@ sk:station:kanto:tokyu-shibuya	kanto	matched	003923,003926	渋谷	渋谷	0
 export const NAMESAKE_ROWS = `
 sk:station:jp:ksj-004297	sk:station:kanto:jr-east-musashi-kosugi	武蔵小杉	393
 `;
-
-export const N02_25_CORRECTIONS = [
-  {
-    kind: 'swapped-line-and-operator',
-    source: {
-      lineName: 'えちぜん鉄道',
-      operatorName: '三国芦原線',
-    },
-    used: {
-      lineName: '三国芦原線',
-      operatorName: 'えちぜん鉄道',
-    },
-    reason:
-      'Rail sections with 路線名 and 運営会社 exchanged; the same line appears the right way round in the other sections and in every station record.',
-  },
-] as const;

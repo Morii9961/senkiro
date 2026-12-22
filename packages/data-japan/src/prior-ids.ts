@@ -5,7 +5,7 @@
 import { NAMESAKE_ROWS, PRIOR_STATION_ROWS } from './generated/prior-station-ids.ts';
 import { list, parseTable } from './table.ts';
 
-export { N02_25_CORRECTIONS } from './generated/prior-station-ids.ts';
+export { N02_25_CORRECTIONS } from './source-corrections.ts';
 
 export type PriorStationStatus = 'matched' | 'matched-reviewed' | 'unmatched';
 

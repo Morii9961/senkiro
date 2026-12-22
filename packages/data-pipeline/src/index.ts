@@ -1,5 +1,6 @@
 export * from './alignment-pipeline.ts';
 export * from './corridor-slots.ts';
+export * from './ksj-national-municipalities.ts';
 export * from './ksj-national-reader.ts';
 export * from './ksj-national-stations.ts';
 export * from './ksj-reader.ts';
