@@ -22,7 +22,6 @@ export function createGlbSource(options: {
   manager.onError = (url) => options.ledger.failed('draco', url, null);
   const draco = new DRACOLoader(manager);
   draco.setDecoderPath(options.dracoDecoderUrl);
-  draco.setDecoderConfig({ type: 'wasm' });
   draco.setWorkerLimit(4);
   draco.preload();
   const gltf = new GLTFLoader().setDRACOLoader(draco);

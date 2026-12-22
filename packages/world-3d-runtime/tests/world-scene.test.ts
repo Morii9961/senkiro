@@ -46,6 +46,31 @@ describe('a whole city with its railway', () => {
     }
   });
 
+  it('lowers the drawn ground below the sleepers, so the track is never buried', () => {
+    world.scene.updateMatrixWorld(true);
+    const terrain: THREE.Mesh[] = [];
+    world.scene.traverse((o) => {
+      if (o instanceof THREE.Mesh && (o.material as THREE.Material).name === 'senk-terrain') {
+        terrain.push(o);
+      }
+    });
+    expect(terrain).toHaveLength(53);
+    const ray = new THREE.Raycaster();
+    let checked = 0;
+    for (const track of world.tracks.values()) {
+      for (let s = 60; s < track.lengthM; s += 400) {
+        const p = track.sample(s);
+        ray.set(new THREE.Vector3(p.x, p.y + 200, p.z), new THREE.Vector3(0, -1, 0));
+        const [hit] = ray.intersectObjects(terrain, false);
+        if (hit) {
+          expect(hit.point.y).toBeLessThan(p.y - 0.3);
+          checked += 1;
+        }
+      }
+    }
+    expect(checked).toBeGreaterThan(10);
+  });
+
   it('assembles eleven cars, turns only car 1 and marks one train end red', () => {
     const { train, run } = world;
     expect(train.cars.map((c) => c.number)).toEqual([11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1]);

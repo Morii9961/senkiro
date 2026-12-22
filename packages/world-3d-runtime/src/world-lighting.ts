@@ -28,15 +28,41 @@ vec4 senkLightWorld = vec4(transformed, 1.0);
 vSenkLightWorldPos = (modelMatrix * senkLightWorld).xyz;
 `;
 
+/**
+ * The light map stores lamp colour and lamp height per layer. Lamps shine down: nothing above the
+ * lamp is lit directly, walls take a grazing share, and the light ends a pole's length below. The lit
+ * floor sends a little back up to walls and canopies.
+ */
+const LAMP_PARS = /* glsl */ `
+vec3 senkLampLayer(vec2 uv, vec3 p, vec3 n, float layer) {
+  vec4 lamp = texture(uDualLamplightArray, vec3(uv, layer));
+  float drop = mix(uDualLamplightHeightCfg.x, uDualLamplightHeightCfg.y, lamp.a) - p.y;
+  float reach = smoothstep(-0.4, 0.5, drop) * (1.0 - smoothstep(9.0, 14.0, drop));
+  float bounce = 0.13 * (1.0 - max(n.y, 0.0)) * smoothstep(-5.0, -0.5, drop)
+    * (1.0 - smoothstep(9.0, 14.0, drop));
+  return lamp.rgb * (reach * (0.3 + 0.7 * max(n.y, 0.0)) + bounce);
+}
+vec3 senkLamplight(vec3 p, vec3 n) {
+  vec2 uv = (p.xz - uDualLamplightBounds.xy) / uDualLamplightBounds.z + 0.5;
+  vec2 edge = min(uv, vec2(1.0) - uv);
+  float fade = smoothstep(0.0, 0.05, min(edge.x, edge.y)) * uDualLamplightBounds.w;
+  if (fade <= 0.001) {
+    return vec3(0.0);
+  }
+  return (senkLampLayer(uv, p, n, 0.0) + senkLampLayer(uv, p, n, 1.0)) * fade;
+}
+`;
+
 const LIGHT_BODY = /* glsl */ `
 #if defined( STANDARD )
 {
   vec3 senkWorldN = inverseTransformDirection(normal, viewMatrix);
-  vec3 senkLamp = sampleDualHeightLamplight(vSenkLightWorldPos);
+  vec3 senkLamp = senkLamplight(vSenkLightWorldPos, senkWorldN);
   reflectedLight.indirectDiffuse += senkLamp * BRDF_Lambert(material.diffuseContribution);
   #ifdef SENK_GI
-    vec3 senkGi = sampleVolumetricGi(vSenkLightWorldPos, senkWorldN) * uSenkGiTint;
+    vec3 senkGi = sampleVolumetricGi(vSenkLightWorldPos, senkWorldN);
     float senkGiWeight = smoothstep(0.0, 0.02, max(senkGi.r, max(senkGi.g, senkGi.b)));
+    senkGi *= uSenkGiTint;
     #if defined( RE_IndirectDiffuse ) && defined( USE_ENVMAP )
       iblIrradiance = mix(iblIrradiance, senkGi, senkGiWeight);
     #endif
@@ -77,6 +103,8 @@ export interface WorldLightingOptions {
 
 export type GiUniformSource = Readonly<Record<keyof VolumetricGiUniforms, { value: unknown }>>;
 
+const lit = new WeakSet<THREE.Material>();
+
 /**
  * Patches a standard material; an earlier `onBeforeCompile` (building shader, rail-v4) runs first.
  * `gi` may be shared by many materials: its `value`s are read every frame, so moving objects follow
@@ -88,6 +116,11 @@ export function applyWorldLighting(
   gi: GiUniformSource | null,
   options: WorldLightingOptions = {},
 ): void {
+  // One material may be reached through several meshes; its shader takes the patch once.
+  if (lit.has(material)) {
+    return;
+  }
+  lit.add(material);
   const probe = options.stationProbe === true;
   const previous = material.onBeforeCompile;
   const previousKey = material.customProgramCacheKey.call(material);
@@ -115,6 +148,7 @@ export function applyWorldLighting(
           '#include <common>',
           VERTEX_PARS,
           DUAL_HEIGHT_LAMPLIGHT_GLSL_CHUNK,
+          LAMP_PARS,
           AERIAL_PERSPECTIVE_GLSL_CHUNK,
           probe
             ? '#define SENK_STATION_PROBE\nuniform samplerCube uSenkStationCube;\nuniform float uSenkStationWeight;'
@@ -190,9 +224,9 @@ export function giTintForSky(
   const { day_puresky: day, dusk_puresky: dusk, night_station: night } = weights;
   const sun = Math.min(1, sunIntensity / 3.8);
   out.setRGB(
-    day * (0.55 + 0.45 * sun) + dusk * 0.42 + night * 0.018,
-    day * (0.55 + 0.45 * sun) + dusk * 0.3 + night * 0.022,
-    day * (0.6 + 0.4 * sun) + dusk * 0.3 + night * 0.036,
+    day * (0.55 + 0.45 * sun) + dusk * 0.42 + night * 0.05,
+    day * (0.55 + 0.45 * sun) + dusk * 0.3 + night * 0.052,
+    day * (0.6 + 0.4 * sun) + dusk * 0.3 + night * 0.066,
   );
   return out;
 }

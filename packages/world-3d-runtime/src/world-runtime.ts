@@ -3,6 +3,7 @@ import type { CityPackConfig } from '@senkiro/city-3d-core';
 import { createFetchAssetReader } from '@senkiro/world-3d-assets';
 import {
   type CabTelemetry,
+  type CameraWorld,
   createCameraInputHandlers,
   SixViewCamera,
   type SixViewMode,
@@ -88,6 +89,8 @@ export interface WorldSnapshot {
   readonly doorSide: 'L' | 'R';
   readonly nearestHubId: string | null;
   readonly localHour: number;
+  /** Camera position in scene metres (east, up, south). */
+  readonly eye: readonly [number, number, number];
   readonly sunAltitudeDeg: number;
   readonly quality: QualityTier;
   readonly runRate: number;
@@ -129,12 +132,37 @@ const SHADOW_SIZE: Readonly<Record<QualityTier, number>> = {
   compat: 1024,
 };
 const SKY_RADIUS_M = 9000;
-const ELEVATED_LAMP_GAIN = 7;
+const LAMP_GAIN = 4.2;
+/** Clear sky at noon lights a surface about a fifth as strongly as the sun does. */
+const SUN_GAIN = 2.3;
+const SKY_LIGHT_GAIN = 0.72;
+/** The atmosphere's haze is tuned for tens of kilometres; a clear city day shows several. */
+const HAZE_GAIN = 0.42;
 
 const smooth = (a: number, b: number, x: number): number => {
   const t = Math.min(1, Math.max(0, (x - a) / (b - a)));
   return t * t * (3 - 2 * t);
 };
+
+/**
+ * The march takes steps of metres but accepts hits only centimetres thick, which leaves stripes of
+ * missed steps on large façades. Hits as thick as a step, started at a random phase, close them.
+ */
+function tuneReflections(pass: ScreenSpaceReflectionPass | null): void {
+  if (!pass) {
+    return;
+  }
+  const { uniforms } = pass.shaderMaterial;
+  const step = (uniforms.uMaxDistanceM?.value as number) / pass.raySteps;
+  if (uniforms.uThicknessM) {
+    uniforms.uThicknessM.value = step * 1.15;
+  }
+  pass.shaderMaterial.fragmentShader = pass.shaderMaterial.fragmentShader.replace(
+    'vec3 rayPos = viewPos + viewNormal * 0.04;',
+    `vec3 rayPos = viewPos + viewNormal * 0.04 - reflDir * stepLen *
+    fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))) * 0.9;`,
+  );
+}
 
 export function nightFactor(sunAltitudeDeg: number): number {
   return 1 - smooth(-6, 4, sunAltitudeDeg);
@@ -204,6 +232,11 @@ export class WorldRuntime {
   readonly #six: SixViewCamera;
   readonly #sunTarget = new THREE.Object3D();
   readonly #sunDirection = new THREE.Vector3(0, 1, 0);
+  readonly #lastEye = new THREE.Vector3();
+  #eyeSpeed = 0;
+  #chaseAligned = false;
+  readonly #groundHaze = { value: new THREE.Color() };
+  readonly #hazeGrey = new THREE.Color();
   readonly #skyTop = new THREE.Color();
   readonly #skyHorizon = new THREE.Color();
   readonly #v = new THREE.Vector3();
@@ -389,7 +422,7 @@ export class WorldRuntime {
     renderer.info.autoReset = false;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.shadowMap.type = THREE.PCFShadowMap;
 
     const { scene } = this.#world;
     const sun = this.#atmosphere.sunLight;
@@ -397,6 +430,30 @@ export class WorldRuntime {
     sun.shadow.bias = -0.00025;
     sun.shadow.normalBias = 0.06;
     sun.target = this.#sunTarget;
+    const dome = this.#atmosphere.skyMesh.material;
+    // The dome's sources carry their own version line, which three r187 no longer accepts below
+    // the defines it writes itself; `glslVersion` puts it first again.
+    dome.glslVersion = THREE.GLSL3;
+    dome.vertexShader = dome.vertexShader.replace(/^\s*#version 300 es\s*/, '');
+    // Below the horizon the dome shows the haze the far city fades into, not a dark void.
+    dome.uniforms.uGroundHaze = this.#groundHaze;
+    dome.fragmentShader = dome.fragmentShader
+      .replace(/^\s*#version 300 es\s*/, '')
+      .replace('void main() {', 'uniform vec3 uGroundHaze;\nvoid main() {')
+      .replace(
+        /if \(viewDir\.y < 0\.0\) \{[\s\S]*?\n {2}\}/,
+        `vec3 senkFar = uGroundHaze * mix(1.0, 0.6, 1.0 - smoothstep(-0.5, 0.0, viewDir.y));
+  finalRadiance = mix(finalRadiance, senkFar, 1.0 - smoothstep(-0.05, 0.02, viewDir.y));`,
+      )
+      // Twilight glow belongs to the side of the sky where the sun went down.
+      .replace(
+        'smoothstep(14.0, -2.0, uSunAltitudeDeg))',
+        `smoothstep(14.0, -2.0, uSunAltitudeDeg) *
+    mix(0.12, 1.0, pow(0.5 + 0.5 * dot(normalize(viewDir.xz + 1e-5), normalize(sunDir.xz + 1e-5)), 2.0)))`,
+      );
+    if (!dome.fragmentShader.includes('mix(finalRadiance, senkFar')) {
+      throw new Error('The sky dome no longer has the ground branch this runtime replaces.');
+    }
     this.#atmosphere.skyMesh.layers.set(SKY_LAYER);
     this.#atmosphere.skyMesh.frustumCulled = false;
     this.#world.footprints.group.traverse((o) => o.layers.set(SKY_LAYER));
@@ -427,12 +484,14 @@ export class WorldRuntime {
         width: 1,
         height: 1,
         fallbackEnvTexture: this.#library.hdris.day_puresky.texture,
+        autoExposure: { minExposure: 0.3, maxExposure: 1.5 },
         composerFactory: (ctx) => {
           const handle = createDefaultWorldComposerBackend(ctx);
           // Ambient occlusion and reflections each swap the two buffers once.
           const swaps = Number(ctx.policy.n8ao.enabled) + Number(ctx.policy.ssr.enabled);
           this.#frameTexture = handle.renderTargets[swaps % 2]?.texture;
           this.#ssr = handle.ssrPass;
+          tuneReflections(handle.ssrPass);
           return handle;
         },
       },
@@ -445,6 +504,13 @@ export class WorldRuntime {
     this.#world.run.jumpTo(this.#hubId);
     this.#world.run.update(0);
     this.setViewMode(options.startMode ?? 'chase_360');
+    if (this.#six.mode === 'free_fly') {
+      // Open above the station itself, not somewhere on the way to it.
+      this.#flyOver(this.#hubId);
+      for (let t = 0; t < 12; t += 0.1) {
+        this.#six.update(0.1, this.#cameraWorld());
+      }
+    }
     this.resize();
   }
 
@@ -458,6 +524,11 @@ export class WorldRuntime {
       this.#six.setMode('free_fly');
     } else {
       this.#six.setMode(mode);
+      if (mode === 'chase_360' && !this.#chaseAligned) {
+        // Straight behind the train there is a gap between the platform canopies.
+        this.#chaseAligned = true;
+        this.#six.input.rotateDx -= 45;
+      }
     }
     this.#o.events?.onViewModeChange?.(this.#six.mode);
   }
@@ -515,7 +586,7 @@ export class WorldRuntime {
     const spot = this.#world.platformSpot(hubId)?.position;
     const hub = this.hubs.find((h) => h.hubId === hubId);
     const target = spot ?? new THREE.Vector3(...(hub?.scene ?? [0, 0, 0]));
-    this.#six.flyTo(target, { distanceM: 420, yawRad: 0.75, pitchRad: 0.52 });
+    this.#six.flyTo(target, { distanceM: 520, yawRad: 0.75, pitchRad: 0.38 });
   }
 
   setLocalHour(hour: number): void {
@@ -629,12 +700,22 @@ export class WorldRuntime {
     cancelAnimationFrame(this.#raf);
   }
 
+  #cameraWorld(): CameraWorld {
+    const world = this.#world;
+    return {
+      cars: world.run.kinematics.cars,
+      collider: world.city.roofs,
+      ground: world.ground,
+      stationExplorerSockets: world.stations.explorerSockets,
+    };
+  }
+
   renderFrame(dt: number, elapsedMs = dt * 1000): void {
     if (this.#disposed) {
       return;
     }
     const world = this.#world;
-    const { run, train, stations, city } = world;
+    const { run, train, stations } = world;
     const { camera } = this.#six;
     if (elapsedMs > 0) {
       this.#frameMs += (Math.min(250, elapsedMs) - this.#frameMs) * 0.06;
@@ -647,12 +728,9 @@ export class WorldRuntime {
       this.#sky = this.#updateSky();
     }
     const poses = run.kinematics.cars;
-    this.#six.update(dt, {
-      cars: poses,
-      collider: city.roofs,
-      ground: world.ground,
-      stationExplorerSockets: stations.explorerSockets,
-    });
+    this.#lastEye.copy(camera.position);
+    this.#six.update(dt, this.#cameraWorld());
+    this.#eyeSpeed = dt > 0 ? this.#lastEye.distanceTo(camera.position) / dt : 0;
     camera.updateMatrixWorld();
     const eye = camera.position;
     const { mode } = this.#six;
@@ -694,11 +772,24 @@ export class WorldRuntime {
     this.#postfx.renderFrame({
       dtSec: dt,
       lastFrameTimeMs: this.#ready ? Math.min(100, elapsedMs) : 16,
-      ...(this.#meter.value === null ? {} : { sceneLuminanceLinear: this.#meter.value }),
+      // A night street should read as night, so the eye adapts only part of the way.
+      ...(this.#meter.value === null
+        ? {}
+        : { sceneLuminanceLinear: this.#meteredLuminance(night, inside) }),
     });
     this.#meter.sample(this.#renderer, this.#frameTexture);
     this.#drawCalls = this.#renderer.info.render.calls;
     this.#triangles = this.#renderer.info.render.triangles;
+  }
+
+  /**
+   * What the eye adapts to. From inside the train it is the view outside that must be readable, and
+   * a daylight scene is never brightened as if it were dusk.
+   */
+  #meteredLuminance(night: number, inside: boolean): number {
+    const measured = (this.#meter.value ?? 0.18) * (1 + 1.1 * night) * (inside ? 1.35 : 1);
+    const brightest = 0.95 + 0.55 * smooth(12, -2, this.#sky.solar.apparentAltitudeDeg);
+    return Math.max(measured, 0.18 / brightest);
   }
 
   #updateCity(eye: THREE.Vector3, dt: number): void {
@@ -720,6 +811,14 @@ export class WorldRuntime {
       const total = Math.max(1, stats.loadsStarted + stats.inflight, done);
       this.#o.events?.onProgress?.({ stage: 'tiles', fraction: 0.6 + 0.38 * (done / total) });
     }
+    if (!this.#ready && stats.inflight === 0 && stats.loadsFailed > 0) {
+      const [failure] = this.#ledger.snapshot().failures;
+      throw new WorldRuntimeError(
+        'ASSET_MISSING',
+        `${stats.loadsFailed} city tiles could not be loaded.`,
+        failure?.url ?? null,
+      );
+    }
     if (stats.inflight === 0 && stats.loadsCompleted > 0) {
       this.#world.updateHalls();
       if (!this.#tilesReady) {
@@ -734,20 +833,42 @@ export class WorldRuntime {
   #updateSky(): AtmosphereRigUpdateResult {
     this.#skyHour = this.#hour;
     const sky = this.#atmosphere.updateForCityPack(this.#o.config, this.#hour);
+    const altitude = sky.solar.apparentAltitudeDeg;
+    const { sunLight, aerialUniforms } = this.#atmosphere;
+    sunLight.intensity *= SUN_GAIN;
+    aerialUniforms.uAerialExtinctionDensity.value *=
+      HAZE_GAIN * (1 - 0.35 * sky.hdriWeights.dusk_puresky);
+    // At dusk the haze takes the sky's colour only towards the sun; elsewhere it stays muted.
+    const haze = aerialUniforms.uAerialHazeColor.value;
+    const { r, g, b } = haze;
+    const grey = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    const dusk = sky.hdriWeights.dusk_puresky;
+    haze.lerp(this.#hazeGrey.setRGB(grey * 0.98, grey * 0.94, grey * 1.02), 0.62 * dusk);
+    haze.multiplyScalar(1 - 0.45 * dusk);
+    // After sunset the light left in the air is blue; only the sky towards the sun stays warm.
+    const late = sky.hdriWeights.night_station;
+    this.#hazeGrey.setRGB(0.075 - 0.05 * late, 0.115 - 0.082 * late, 0.235 - 0.175 * late);
+    haze.lerp(this.#hazeGrey, smooth(2, -4, altitude));
+    this.#groundHaze.value.copy(haze).multiplyScalar(0.8);
     this.#atmosphere.applyToScene(this.#world.scene, sky);
     this.#sunDirection.set(...sky.solar.sunDirectionScene).normalize();
-    const altitude = sky.solar.apparentAltitudeDeg;
+    // The dusk and night photos were exposed for their own scenes: bring them to the scale of the
+    // probes, or whatever lies outside a probe volume would glow.
+    const { day_puresky, dusk_puresky, night_station } = sky.hdriWeights;
+    const skyLight = SKY_LIGHT_GAIN * (day_puresky + 0.45 * dusk_puresky + 0.2 * night_station);
+    this.#world.scene.environmentIntensity *= skyLight;
     giTintForSky(sky.hdriWeights, sky.aerial.sunIntensity, this.#lighting.giTint.value);
+    this.#lighting.giTint.value.multiplyScalar(SKY_LIGHT_GAIN);
     this.#skyTop.setRGB(...sky.aerial.zenithColorLinear);
     this.#skyHorizon.setRGB(...sky.aerial.hazeColorLinear);
-    this.#world.city.setSky(altitude, this.#skyTop, this.#skyHorizon);
+    this.#world.city.setSky(altitude, this.#skyTop, this.#skyHorizon, this.#hour);
     this.#world.stations.setTimeOfDay(altitude);
     const night = nightFactor(altitude);
     this.#world.footprints.setNight(night);
-    this.#lamplight.setGain(ELEVATED_LAMP_GAIN * night);
+    this.#lamplight.setGain(LAMP_GAIN * night);
     this.#postfx.setFallbackEnvironment(
       this.#library.hdris[sky.activePrimaryHdri].texture,
-      sky.aerial.environmentIntensity,
+      sky.aerial.environmentIntensity * skyLight,
     );
     this.#probeKey = '';
     return sky;
@@ -790,7 +911,10 @@ export class WorldRuntime {
       const fx = eye.x + this.#v.x * 120;
       const fz = eye.z + this.#v.z * 120;
       const moved = Math.hypot(fx - this.#lampFocus.x, fz - this.#lampFocus.y) > 96;
-      if (moved || (lampRevision !== this.#lampRevision && this.#sinceCity === 0)) {
+      if (
+        this.#eyeSpeed < 60 &&
+        (moved || (lampRevision !== this.#lampRevision && this.#sinceCity === 0))
+      ) {
         this.#lampRevision = lampRevision;
         this.#lampFocus.set(fx, fz);
         const lamps = [...world.city.lamps(), ...world.stations.lamps()].filter(
@@ -816,7 +940,7 @@ export class WorldRuntime {
     }
     const at = [near.position.x, near.position.y, near.position.z] as const;
     const blend = this.#probe.updateBlend(at, world.stations.probeAnchors);
-    this.#lighting.stationWeight.value = blend.localProbeWeight * 0.85;
+    this.#lighting.stationWeight.value = blend.localProbeWeight * 0.7;
     const key = blend.activeAnchorId ? `${blend.activeAnchorId}@${this.#skyHour}` : '';
     if (key && key !== this.#probeKey && this.#ready) {
       this.#probeKey = key;
@@ -864,6 +988,7 @@ export class WorldRuntime {
       doorSide: this.#six.doorSide,
       nearestHubId: this.#nearestHub(),
       localHour: this.#hour,
+      eye: this.#six.camera.position.toArray(),
       sunAltitudeDeg: this.#sky.solar.apparentAltitudeDeg,
       quality: this.#quality,
       runRate: run.rate,

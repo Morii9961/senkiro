@@ -8,7 +8,7 @@ import type { GpuResourceRegistry, RealWorldPbrLibrary } from '@senkiro/world-3d
 import * as THREE from 'three';
 import { CORRIDOR_CLEARANCE_M, type CorridorEnvelope } from './corridor-envelope.ts';
 import type { RoofHeightField } from './height-field.ts';
-import { layerMaterial } from './pbr-layers.ts';
+import { BALLAST_TINT, layerMaterial } from './pbr-layers.ts';
 import type { AlignmentTrack } from './rail-alignment.ts';
 import {
   applyWorldLighting,
@@ -31,6 +31,7 @@ export interface TrackLayerOptions {
   readonly registry: GpuResourceRegistry;
   readonly lighting: WorldLightingContext;
   readonly gi: SwitchableGi;
+  readonly envelope: CorridorEnvelope;
 }
 
 export class RibbonBuilder {
@@ -128,6 +129,7 @@ export class TrackLayer {
       ballast: lit(
         new THREE.MeshStandardMaterial({
           name: 'senk-ballast',
+          color: new THREE.Color(...BALLAST_TINT),
           map: ground.gravel_ballast.diffuseMap,
           normalMap: ground.gravel_ballast.normalMap,
           roughnessMap: ground.gravel_ballast.roughnessMap,
@@ -141,12 +143,11 @@ export class TrackLayer {
       catenary_steel: lit(
         new THREE.MeshStandardMaterial({
           name: 'senk-mast',
-          map: brushed.diffuseMap,
           normalMap: brushed.normalMap,
-          roughnessMap: brushed.roughnessMap,
-          color: 0xb9bdbf,
-          metalness: 0.7,
-          roughness: 0.7,
+          normalScale: new THREE.Vector2(0.15, 0.15),
+          color: 0x8f9698,
+          metalness: 0.35,
+          roughness: 0.58,
         }),
       ),
     };
@@ -180,6 +181,9 @@ export class TrackLayer {
             registry.trackDisposable(o);
           }
         });
+        if (corridor.catenary) {
+          this.#clearPoles(corridor.catenary.poles);
+        }
         registry.trackDisposable(corridor);
         corridors.push(corridor);
         this.group.add(corridor.group);
@@ -187,6 +191,22 @@ export class TrackLayer {
       this.#addSubstructure(spec, track);
     }
     this.corridors = corridors;
+  }
+
+  /** Portal masts are placed per track: drop those on a platform or in a neighbouring track. */
+  #clearPoles(poles: THREE.InstancedMesh): void {
+    const m = new THREE.Matrix4();
+    const none = new THREE.Matrix4().makeScale(0, 0, 0);
+    const origin = new THREE.Vector3();
+    poles.updateWorldMatrix(true, false);
+    for (let i = 0; i < poles.count; i += 1) {
+      poles.getMatrixAt(i, m);
+      origin.setFromMatrixPosition(m).applyMatrix4(poles.matrixWorld);
+      if (this.#o.envelope.contains(origin.x, origin.z)) {
+        poles.setMatrixAt(i, none);
+      }
+    }
+    poles.instanceMatrix.needsUpdate = true;
   }
 
   /** Retaining walls and deck where the rail runs above the bare-earth terrain. */

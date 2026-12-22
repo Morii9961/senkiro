@@ -5,6 +5,9 @@ import type {
 } from '@senkiro/world-3d-renderer';
 import * as THREE from 'three';
 
+/** Turns the photographed river gravel into the grey crushed stone under a railway. */
+export const BALLAST_TINT = [0.5, 0.56, 0.64] as const;
+
 /** One layer of the building texture arrays as an ordinary material (for walls, slabs, curbs). */
 export function layerMaterial(
   library: RealWorldPbrLibrary,
@@ -58,4 +61,42 @@ export function scaleGroundSets(library: RealWorldPbrLibrary, anisotropy: number
       t.anisotropy = anisotropy;
     }
   }
+}
+
+/**
+ * An aerial photo has half a metre per pixel. Near the camera the photographed grit gives the
+ * ground its grain; the photo keeps the colour.
+ */
+export function applyGroundDetail(
+  material: THREE.MeshStandardMaterial,
+  grit: THREE.Texture,
+  gritSizeM: number,
+): void {
+  const previousKey = material.customProgramCacheKey.call(material);
+  material.onBeforeCompile = (shader) => {
+    shader.uniforms.uSenkGrit = { value: grit };
+    shader.uniforms.uSenkGritScale = { value: 1 / gritSizeM };
+    shader.vertexShader = shader.vertexShader
+      .replace('#include <common>', '#include <common>\nvarying vec2 vSenkGround;')
+      .replace('#include <uv_vertex>', '#include <uv_vertex>\nvSenkGround = uv;');
+    shader.fragmentShader = shader.fragmentShader
+      .replace(
+        '#include <common>',
+        '#include <common>\nuniform sampler2D uSenkGrit;\nuniform float uSenkGritScale;\nvarying vec2 vSenkGround;',
+      )
+      .replace(
+        '#include <map_fragment>',
+        `#include <map_fragment>
+{
+  float near = 1.0 - smoothstep(25.0, 140.0, length(vViewPosition));
+  vec3 fine = texture2D(uSenkGrit, vSenkGround * uSenkGritScale).rgb;
+  vec3 broad = texture2D(uSenkGrit, vSenkGround * uSenkGritScale * 0.13).rgb;
+  float grain = dot(fine * 0.65 + broad * 0.35, vec3(0.333)) / 0.24;
+  diffuseColor.rgb *= mix(1.0, clamp(grain, 0.35, 1.7), 0.8 * near);
+  float grey = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722));
+  diffuseColor.rgb = max(vec3(0.0), mix(vec3(grey), diffuseColor.rgb, 1.35));
+}`,
+      );
+  };
+  material.customProgramCacheKey = () => `${previousKey}|senk-ground-detail`;
 }

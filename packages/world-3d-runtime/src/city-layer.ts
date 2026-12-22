@@ -16,7 +16,7 @@ import { applyCorridorOpening, type CorridorEnvelope } from './corridor-envelope
 import { WorldRuntimeError } from './errors.ts';
 import { type ModelSource, mergeByMaterial, trackParts } from './glb-kit.ts';
 import { RoofHeightField, rasteriseRoofs } from './height-field.ts';
-import { layerMaterial, scaleGroundSets } from './pbr-layers.ts';
+import { applyGroundDetail, BALLAST_TINT, layerMaterial, scaleGroundSets } from './pbr-layers.ts';
 import { ProximityInstances } from './proximity-instances.ts';
 import { MIRROR_LAYER } from './reflection-buffers.ts';
 import {
@@ -41,6 +41,10 @@ const TILE_M = 256;
 const KIND_LIGHT = 1;
 const KIND_TREE = 2;
 const LAMP_RADIUS_M = 15;
+/** Aerial photos are exposed for viewing; as a surface colour they are about twice too bright. */
+const ORTHO_ALBEDO = 0.42;
+/** Rail top to the underside of the ballast shoulder. */
+const BED_DEPTH_M = 0.95;
 
 export interface CityLayerOptions {
   readonly config: CityPackConfig;
@@ -92,6 +96,15 @@ const toMatrix = (x: number, y: number, z: number, yaw: number, scale: number): 
     .makeRotationY(yaw)
     .scale(new THREE.Vector3(scale, scale, scale))
     .setPosition(x, y, z);
+
+/**
+ * The room shader lights windows by sun altitude alone and ends with three in four lit. Holding the
+ * altitude it sees keeps a plausible share: about half in the evening, few in the small hours.
+ */
+export function windowAltitudeDeg(sunAltitudeDeg: number, hour: number): number {
+  const late = hour < 5 ? 1 : Math.min(1, Math.max(0, (hour - 20.5) / 3.5));
+  return Math.max(sunAltitudeDeg, -3.4 + 3.6 * late);
+}
 
 /** Streams the city pack and turns tile payloads into lit meshes. Knows nothing about any city. */
 export class CityLayer {
@@ -319,34 +332,57 @@ export class CityLayer {
     return mesh;
   }
 
+  /**
+   * The survey grid is 5 m wide and may pass through a track bed; this lowers what lies in the
+   * corridor under the ballast and slopes it back up beside it.
+   */
+  #cutToRail(tile: ResidentTile, positions: Float32Array): Float32Array {
+    const out = Float32Array.from(positions);
+    for (let i = 0; i < out.length; i += 3) {
+      const hit = this.#o.envelope.at(
+        tile.minX + (out[i] as number),
+        tile.southZ - (out[i + 1] as number),
+      );
+      if (hit) {
+        const top = hit.railY - BED_DEPTH_M + Math.max(0, hit.distanceM - 3.6) * 0.7;
+        out[i + 2] = Math.min(out[i + 2] as number, top);
+      }
+    }
+    return out;
+  }
+
   #addTerrain(tile: ResidentTile, terrain: NonNullable<TilePayload['terrain']>): void {
     tile.terrain = terrain;
     const g = new THREE.BufferGeometry();
-    g.setAttribute('position', new THREE.BufferAttribute(terrain.positions, 3));
+    g.setAttribute(
+      'position',
+      new THREE.BufferAttribute(this.#cutToRail(tile, terrain.positions), 3),
+    );
     const uv = new Float32Array((terrain.positions.length / 3) * 2);
     for (let i = 0; i < uv.length / 2; i += 1) {
-      uv[i * 2] = (terrain.positions[i * 3] as number) / TILE_M;
+      uv[i * 2] = terrain.positions[i * 3] as number;
       // Ortho rows run north to south and the image is uploaded unflipped.
-      uv[i * 2 + 1] = 1 - (terrain.positions[i * 3 + 1] as number) / TILE_M;
+      uv[i * 2 + 1] = TILE_M - (terrain.positions[i * 3 + 1] as number);
     }
     g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
     g.setIndex(new THREE.BufferAttribute(terrain.indices, 1));
     g.computeVertexNormals();
-    const material = this.#lit(
-      tile,
-      new THREE.MeshStandardMaterial({
-        name: 'senk-terrain',
-        color: 0x8c8a84,
-        roughness: 0.96,
-        polygonOffset: true,
-        polygonOffsetFactor: 1,
-        polygonOffsetUnits: 2,
-      }),
-    );
+    const grit = this.#o.library.groundSets.gravel_ballast;
+    const bare = new THREE.MeshStandardMaterial({
+      name: 'senk-terrain',
+      color: 0x6f6d68,
+      normalMap: grit.normalMap,
+      roughness: 0.96,
+      polygonOffset: true,
+      polygonOffsetFactor: 1,
+      polygonOffsetUnits: 2,
+    });
+    applyGroundDetail(bare, grit.diffuseMap, grit.physicalSizeM[0]);
+    const material = this.#lit(tile, bare);
     tile.terrainMaterial = material;
     if (tile.ortho) {
       material.map = tile.ortho;
-      material.color.setScalar(0.92);
+      material.color.setScalar(ORTHO_ALBEDO);
     }
     this.#mesh(tile, g, material, false);
     this.#rebuildGround();
@@ -389,13 +425,15 @@ export class CityLayer {
     texture.generateMipmaps = true;
     texture.minFilter = THREE.LinearMipmapLinearFilter;
     texture.needsUpdate = true;
+    // Terrain UVs are metres, like every other ground surface.
+    texture.repeat.setScalar(1 / TILE_M);
     texture.onUpdate = () => bitmap.close();
     this.#o.registry.trackTexture(texture);
     tile.textures.push(texture);
     tile.ortho = texture;
     if (tile.terrainMaterial) {
       tile.terrainMaterial.map = texture;
-      tile.terrainMaterial.color.setScalar(0.92);
+      tile.terrainMaterial.color.setScalar(ORTHO_ALBEDO);
       tile.terrainMaterial.needsUpdate = true;
     }
     tile.building?.setRoofOrthoAtlas(texture, [tile.minX, tile.minZ, TILE_M, TILE_M]);
@@ -411,7 +449,10 @@ export class CityLayer {
       return null;
     }
     const g = new THREE.BufferGeometry();
-    g.setAttribute('position', new THREE.BufferAttribute(surface.positions, 3));
+    g.setAttribute(
+      'position',
+      new THREE.BufferAttribute(this.#cutToRail(tile, surface.positions), 3),
+    );
     g.setAttribute('uv', new THREE.BufferAttribute(surface.uvs, 2));
     g.setIndex(new THREE.BufferAttribute(surface.indices, 1));
     g.computeVertexNormals();
@@ -427,7 +468,9 @@ export class CityLayer {
   #addMesh(tile: ResidentTile, mesh: NonNullable<TilePayload['mesh']>): void {
     const { registry, library, envelope } = this.#o;
     const ground = this.#groundSet.materials;
-    this.#drape(tile, mesh.railBeds, ground.gravel_ballast.clone(), 1);
+    const beds = ground.gravel_ballast.clone();
+    beds.color.setRGB(...BALLAST_TINT);
+    this.#drape(tile, mesh.railBeds, beds, 1);
     const water = this.#drape(
       tile,
       mesh.water,
@@ -454,7 +497,9 @@ export class CityLayer {
     paint.map = null;
     paint.color.setRGB(0.62, 0.62, 0.6);
     this.#drape(tile, mesh.crosswalks, paint, 4);
-    this.#drape(tile, mesh.sidewalks, ground.pavers_tactile.clone(), 5);
+    const pavers = ground.pavers_tactile.clone();
+    pavers.color.setRGB(0.5, 0.6, 0.7);
+    this.#drape(tile, mesh.sidewalks, pavers, 5);
     this.#drape(tile, mesh.curbs, this.#curb.clone(), 6);
 
     if (mesh.buildings) {
@@ -476,19 +521,17 @@ export class CityLayer {
         initialSunAltitudeDeg: this.#sunAltitudeDeg,
         registry,
       });
-      const mask = envelope.tileMask(tile.minX, tile.minZ, TILE_M);
+      const roofs = rasteriseRoofs(b.positions, b.indices, tile.minX, tile.southZ, TILE_M);
+      this.roofs.set(tile.key, roofs);
+      const mask = envelope.tileMask(roofs.minX, roofs.minZ, roofs.sizeM, roofs.resolution);
       if (mask) {
         tile.textures.push(registry.trackTexture(mask));
-        applyCorridorOpening(handle.material, mask, tile.minX, tile.minZ, TILE_M);
+        applyCorridorOpening(handle.material, mask, roofs.minX, roofs.minZ, roofs.sizeM);
       }
       this.#lit(tile, handle.material);
       tile.building = handle;
       tile.buildings = b.records.length;
       this.#mesh(tile, g, handle.material, true).layers.enable(MIRROR_LAYER);
-      this.roofs.set(
-        tile.key,
-        rasteriseRoofs(b.positions, b.indices, tile.minX, tile.southZ, TILE_M),
-      );
     }
     if (mesh.instances) {
       this.#addInstances(tile, mesh.instances);
@@ -614,10 +657,11 @@ export class CityLayer {
     return null;
   }
 
-  setSky(sunAltitudeDeg: number, top: THREE.Color, horizon: THREE.Color): void {
-    this.#sunAltitudeDeg = sunAltitudeDeg;
+  setSky(sunAltitudeDeg: number, top: THREE.Color, horizon: THREE.Color, hour: number): void {
+    const windows = windowAltitudeDeg(sunAltitudeDeg, hour);
+    this.#sunAltitudeDeg = windows;
     for (const t of this.#tiles.values()) {
-      t.building?.setSunAltitudeDeg(sunAltitudeDeg);
+      t.building?.setSunAltitudeDeg(windows);
       t.building?.setSkyReflectionColors(top, horizon);
     }
     const lit = sunAltitudeDeg < 2;

@@ -12,7 +12,8 @@ export interface RoofTile {
 
 /**
  * Rasterises the upward faces of one tile's buildings. Positions are tile-local (east, north, up);
- * `minX`/`minZ` place the tile's north-west corner in the scene.
+ * `minX`/`minZ` place the raster's north-west corner in the scene. A building belongs to one tile
+ * but may reach over its border, so the raster grows, cell size unchanged, to hold all of it.
  */
 export function rasteriseRoofs(
   positions: Float32Array,
@@ -20,11 +21,23 @@ export function rasteriseRoofs(
   tileEastX: number,
   tileSouthZ: number,
   sizeM: number,
-  resolution = 128,
+  tileResolution = 128,
 ): RoofTile {
+  const cell = sizeM / tileResolution;
+  let low = 0;
+  let high = sizeM;
+  for (let i = 0; i < positions.length; i += 3) {
+    const e = positions[i] as number;
+    const n = positions[i + 1] as number;
+    low = Math.min(low, e, n);
+    high = Math.max(high, e, n);
+  }
+  const first = Math.floor(low / cell);
+  const resolution = Math.ceil(high / cell) - first;
+  const shift = first * cell;
   const heights = new Float32Array(resolution * resolution).fill(Number.NEGATIVE_INFINITY);
-  const cell = sizeM / resolution;
-  const p = (i: number, k: number) => positions[(indices[i] as number) * 3 + k] as number;
+  const p = (i: number, k: number) =>
+    (positions[(indices[i] as number) * 3 + k] as number) - (k === 2 ? 0 : shift);
   for (let t = 0; t + 2 < indices.length; t += 3) {
     const ax = p(t, 0);
     const ay = p(t, 1);
@@ -56,7 +69,14 @@ export function rasteriseRoofs(
       }
     }
   }
-  return { minX: tileEastX, minZ: tileSouthZ - sizeM, sizeM, resolution, heights };
+  const size = resolution * cell;
+  return {
+    minX: tileEastX + shift,
+    minZ: tileSouthZ - shift - size,
+    sizeM: size,
+    resolution,
+    heights,
+  };
 }
 
 /** All resident roofs. Used for camera collision and to find buildings above the tracks. */
@@ -78,15 +98,15 @@ export class RoofHeightField implements CameraCollider {
   }
 
   roofAt(x: number, z: number): number | null {
+    let best = Number.NEGATIVE_INFINITY;
     for (const t of this.#tiles.values()) {
       const i = Math.floor(((x - t.minX) / t.sizeM) * t.resolution);
       const j = Math.floor(((z - t.minZ) / t.sizeM) * t.resolution);
       if (i >= 0 && j >= 0 && i < t.resolution && j < t.resolution) {
-        const h = t.heights[j * t.resolution + i] as number;
-        return Number.isFinite(h) ? h : null;
+        best = Math.max(best, t.heights[j * t.resolution + i] as number);
       }
     }
-    return null;
+    return Number.isFinite(best) ? best : null;
   }
 
   solidAt(x: number, y: number, z: number): boolean {

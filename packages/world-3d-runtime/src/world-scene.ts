@@ -214,6 +214,7 @@ export class WorldScene {
       registry,
       lighting,
       gi: this.fixedGi,
+      envelope: this.envelope,
     });
     this.scene.add(this.track.group);
     const main = specs[0] as (typeof specs)[number];

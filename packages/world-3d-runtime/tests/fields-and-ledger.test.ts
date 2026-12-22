@@ -1,7 +1,8 @@
 import { Vector3 } from 'three';
 import { describe, expect, it } from 'vitest';
 import { AssetLedger, fetchBinary } from '../src/asset-ledger.ts';
-import { RoofHeightField } from '../src/height-field.ts';
+import { windowAltitudeDeg } from '../src/city-layer.ts';
+import { RoofHeightField, rasteriseRoofs } from '../src/height-field.ts';
 import { trimmedLogMean } from '../src/luminance-meter.ts';
 import { dialAngleRad } from '../src/train-displays.ts';
 import { clockText, nightFactor } from '../src/world-runtime.ts';
@@ -50,7 +51,34 @@ describe('roof collider', () => {
   });
 });
 
+describe('roof raster', () => {
+  it('keeps the part of a building that reaches over its tile border', () => {
+    // A 20 m square roof at 30 m, half of it west of the tile's western edge.
+    const tile = rasteriseRoofs(
+      new Float32Array([-10, 100, 30, 10, 100, 30, 10, 120, 30, -10, 120, 30]),
+      new Uint32Array([0, 1, 2, 0, 2, 3]),
+      1000,
+      0,
+      256,
+    );
+    expect(tile.sizeM / tile.resolution).toBe(2);
+    const roofs = new RoofHeightField();
+    roofs.set('t', tile);
+    // Scene x = tile east + e, scene z = tile south − n.
+    expect(roofs.roofAt(995, -110)).toBe(30);
+    expect(roofs.roofAt(1005, -110)).toBe(30);
+    expect(roofs.roofAt(985, -110)).toBeNull();
+    expect(roofs.roofAt(995, -130)).toBeNull();
+  });
+});
+
 describe('small maths', () => {
+  it('lights fewer windows after midnight than in the evening, and none by day', () => {
+    expect(windowAltitudeDeg(45, 12)).toBe(45);
+    expect(windowAltitudeDeg(-30, 19.5)).toBeCloseTo(-3.4, 5);
+    expect(windowAltitudeDeg(-30, 2)).toBeGreaterThan(windowAltitudeDeg(-30, 19.5));
+  });
+
   it('meters a scene without letting a few lamps decide', () => {
     const values = Array.from({ length: 100 }, (_, i) => (i < 98 ? -2 : 6));
     expect(trimmedLogMean(values)).toBeCloseTo(0.25, 5);
