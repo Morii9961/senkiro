@@ -21,8 +21,14 @@ interface Car {
   sides: { L: Bay[]; R: Bay[] | 'L' };
   audit: { length: number; clear: number[][][]; glazing: number[][] };
 }
+interface Material {
+  paint?: boolean;
+  clearcoat?: number;
+  clearcoatRoughness?: number;
+}
 interface Spec {
   series: string;
+  materials?: Record<string, Material>;
   defaults: { body: { rear: number }; doors?: { leaf: number; kind: string } };
   cars: Record<string, Car>;
 }
@@ -41,6 +47,34 @@ describe('P4 fleet template', () => {
         .replaceAll(/#.*$/gm, '');
       expect(code, name).not.toMatch(/e235|yamanote|yokosuka/i);
     }
+  });
+
+  it('lacquers painted bodies within the agreed range and never bare steel', () => {
+    const kit = text('common/kit.py');
+    const preset = (key: string) =>
+      Number(new RegExp(`^PAINT = .*"${key}": ([\\d.]+)`, 'm').exec(kit)?.[1]);
+    const files = ['common/paint_sample.json', ...folders.map((name) => `${name}/spec.json`)];
+    let painted = 0;
+    for (const file of files) {
+      const { materials = {} } = JSON.parse(text(file)) as Spec;
+      for (const [name, material] of Object.entries(materials)) {
+        if (name === 'brushed' || name === 'dull') {
+          expect(material.paint, `${file} ${name}`).toBeUndefined();
+          expect(material.clearcoat, `${file} ${name}`).toBeUndefined();
+        }
+        if (!material.paint) {
+          continue;
+        }
+        painted += 1;
+        const coat = material.clearcoat ?? preset('clearcoat');
+        const rough = material.clearcoatRoughness ?? preset('clearcoatRoughness');
+        expect(coat, `${file} ${name}`).toBeGreaterThanOrEqual(0.85);
+        expect(coat, `${file} ${name}`).toBeLessThanOrEqual(1);
+        expect(rough, `${file} ${name}`).toBeGreaterThanOrEqual(0.05);
+        expect(rough, `${file} ${name}`).toBeLessThanOrEqual(0.1);
+      }
+    }
+    expect(painted).toBeGreaterThan(0);
   });
 
   for (const folder of folders) {

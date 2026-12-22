@@ -43,6 +43,8 @@ BASE_PALETTE = {
 BASE_TEXTURED = {"labels", "service_id", "header", "side_led", "speed", "monitor", "lcd", "exit",
                  "destination", "grip", "print", "front", "door", "moquette", "pad"}
 STEEL = {"brushed", "dull"}
+# "paint": true in a spec starts from these: a metallic base coat below a clear lacquer.
+PAINT = {"metallic": .45, "roughness": .38, "clearcoat": .92, "clearcoatRoughness": .06}
 FLAT_SPECULAR = {"side_led", "destination", "labels", "service_id"}
 UV_SCALE = {"grip": 5, "pad": 8, "moquette": 8, "brushed": .49, "dull": .49}
 PALETTE, TEX, OPTIONS, MESH = {}, set(), {}, {}
@@ -50,7 +52,7 @@ ART = Path()
 
 
 def setup(art, materials=None, mesh=None):
-    """materials: {name: {color, metallic, roughness, alpha, emission, texture, uvScale, ...}}"""
+    """materials: {name: {color, metallic, roughness, alpha, emission, texture, uvScale, paint, clearcoat, clearcoatRoughness, ...}}"""
     global ART
     ART = Path(art)
     PALETTE.clear()
@@ -61,6 +63,8 @@ def setup(art, materials=None, mesh=None):
     MESH.clear()
     MESH.update({"smoothAngleDeg": None, **(mesh or {})})
     for k, v in (materials or {}).items():
+        assert not (v.get("paint") and k in STEEL), k + ": bare steel is not lacquered"
+        v = {**(PAINT if v.get("paint") else {}), **v}
         old = PALETTE.get(k, ("ffffff", 0, .5))
         row = [v.get("color", old[0]), v.get("metallic", old[1]), v.get("roughness", old[2])]
         alpha = v.get("alpha", old[3] if len(old) > 3 else None)
@@ -101,9 +105,9 @@ def material(k):
         bs["Coat Weight"].default_value = .78
         bs["Coat Roughness"].default_value = .045
         bs["Specular IOR Level"].default_value = .58
-    if "coat" in opt:
-        bs["Coat Weight"].default_value = opt["coat"]
-        bs["Coat Roughness"].default_value = opt.get("coatRoughness", .06)
+    if "clearcoat" in opt:  # exported as KHR_materials_clearcoat
+        bs["Coat Weight"].default_value = opt["clearcoat"]
+        bs["Coat Roughness"].default_value = opt.get("clearcoatRoughness", .06)
     if extra and extra[0] < 1:
         m.surface_render_method = "BLENDED"
         bs["Alpha"].default_value = extra[0]

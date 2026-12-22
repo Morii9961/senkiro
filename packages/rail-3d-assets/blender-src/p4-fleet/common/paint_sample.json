@@ -1,0 +1,14 @@
+{
+  "series": "paint-sample",
+  "materials": {
+    "paint_body": { "color": "7a1420", "paint": true },
+    "paint_band": {
+      "color": "e9e2cf",
+      "paint": true,
+      "metallic": 0.2,
+      "clearcoat": 1,
+      "clearcoatRoughness": 0.05
+    },
+    "plain": { "color": "7a1420", "metallic": 0.45, "roughness": 0.38 }
+  }
+}

@@ -40,7 +40,7 @@ interface Doc {
     normalTexture?: { index: number };
     extensions?: {
       KHR_materials_ior?: { ior: number };
-      KHR_materials_clearcoat?: { clearcoatFactor: number };
+      KHR_materials_clearcoat?: { clearcoatFactor: number; clearcoatRoughnessFactor?: number };
     };
     pbrMetallicRoughness?: {
       baseColorFactor?: number[];
@@ -118,6 +118,27 @@ describe('P4 fleet manifest', () => {
       }
     });
   }
+});
+
+// Material sample of common/paint_sample.py: proves the lacquer of painted trains reaches the GLB.
+const sample = join(packs, 'p4-fleet', 'paint-sample', '2026.12.23-1');
+describe.skipIf(!existsSync(sample))('P4 fleet paint sample', () => {
+  it('carries KHR_materials_clearcoat on the painted materials only', () => {
+    const index = JSON.parse(readFileSync(join(sample, 'pack-index.json'), 'utf8'));
+    const file = readFileSync(join(sample, index.files[0].path));
+    expect(file.length).toBe(index.files[0].bytes);
+    expect(createHash('sha256').update(file).digest('hex')).toBe(index.files[0].sha256);
+    const { doc } = read(file);
+    const coats = new Map(
+      doc.materials.map((m) => [m.name, m.extensions?.KHR_materials_clearcoat]),
+    );
+    expect(coats.get('mat_v3_paint_body')?.clearcoatFactor).toBeCloseTo(0.92);
+    expect(coats.get('mat_v3_paint_body')?.clearcoatRoughnessFactor).toBeCloseTo(0.06);
+    expect(coats.get('mat_v3_paint_band')?.clearcoatFactor).toBeCloseTo(1);
+    expect(coats.get('mat_v3_paint_band')?.clearcoatRoughnessFactor).toBeCloseTo(0.05);
+    expect(coats.has('mat_v3_plain')).toBe(true);
+    expect(coats.get('mat_v3_plain')).toBeUndefined();
+  });
 });
 
 for (const [key, series] of Object.entries(p4Fleet)) {
@@ -203,6 +224,7 @@ for (const [key, series] of Object.entries(p4Fleet)) {
             expect(file.readUInt32BE(offset + 16)).toBeGreaterThanOrEqual(2048);
             expect(file.readUInt32BE(offset + 20)).toBeGreaterThanOrEqual(2048);
           }
+          expect(steel?.extensions?.KHR_materials_clearcoat).toBeUndefined();
           const surfaces = doc.meshes.flatMap((m) =>
             m.primitives.filter((p) => doc.materials[p.material] === steel),
           );

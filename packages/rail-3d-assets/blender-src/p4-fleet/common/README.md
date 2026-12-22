@@ -32,7 +32,7 @@ Use `pwsh` 7; Windows PowerShell reads these files in the wrong encoding. Cars b
 |---|---|
 | `series`, `title`, `sources`, `estimated`, `attributions` | Identity and provenance. `pack.py` copies them to the manifest and pack index |
 | `mesh.smoothAngleDeg` | Edge angle above which shading stays hard |
-| `materials` | New or changed materials: `color`, `metallic`, `roughness`, `texture`, `uvScale`. The common set is in `kit.py` |
+| `materials` | New or changed materials: `color`, `metallic`, `roughness`, `texture`, `uvScale`, `clearcoat`, `clearcoatRoughness`. `paint: true` marks a painted body, see below. The common set is in `kit.py` |
 | `couplingLength` | Distance between coupling faces, for placing cars in a consist |
 | `body` | `rear`, `front`, `width`; `wall` [low, high]; `glazing`, `skin`, `lining` planes; named `finishes` [material, y0, y1] and `beads` [material, y, z, height, depth]; `slabs`, `sills`, `eave`, `crown`, `roofInner`, `rails`; `spans` splits roof and floor of a double-deck car |
 | `sides.L/R` | Bays from rear to front. `panes` {x, w, y, h, r, corner, tint, reveal, open}; `mullions` [x, y, h, …]; `finish`, `beads`, `lining`, `low`, `high` override the body per bay |
@@ -48,6 +48,18 @@ Use `pwsh` 7; Windows PowerShell reads these files in the wrong encoding. Cars b
 | `saloon` | `kit` bench or moulded; `seats`, `screen`, `pole`, `straps`, `crossbars`, `freeSpaces`, `ceiling`, `lcds`, `floor`, `plates`, `posters`, `ends`, `toilet` |
 | `deck` | Double-deck car, see below. Replaces `saloon.kit` |
 | `audit` | What the car must satisfy: `length`, `clear` boxes, `glazing` ray positions, `screens` seen from the driver's eye, `steps`, `contactHeight` |
+
+### Painted bodies
+
+Stainless trains keep `brushed` and `dull` and get no lacquer. For a painted or metallic body give each colour `"paint": true`: it starts as a metallic base coat with `clearcoat` 0.92 and `clearcoatRoughness` 0.06, and every value can be overridden. Keep `clearcoat` within 0.85–1.0 and `clearcoatRoughness` within 0.05–0.10; the spec test checks both. Point the body at these materials through `body.skin`, `finishes` and the bay `finish`. The GLB carries the lacquer as `KHR_materials_clearcoat`.
+
+`paint_sample.py` builds a small body section from `paint_sample.json`, two lacquered colours beside an unlacquered one, and packs it:
+
+```sh
+blender -b --factory-startup --python-exit-code 1 -P common/paint_sample.py -- --out <packs>/p4-fleet --version <version> --commit <sha>
+```
+
+Take the `lamp` colour from saloon photos of the train. The common value is the warm white of the first series.
 
 ### Double deck
 
