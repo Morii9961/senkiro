@@ -127,7 +127,7 @@ def joints(m, car, deck, curve, s):
         a, b = curve.at(curve.arc(y))[1], roof(y)
         rows.append((y, min(a, b) - .08, max(a, b) - .001))
     for x, d in ((deck["from"], 1), (deck["to"], -1)):
-        for u in (x + d * .001, x + d * .006):
+        for u in (x + d * .001, x + d * .022):  # the wall lining reaches 20 mm past the joint
             m.strip("dull", *[[(u, r[0], s * r[k]) for r in rows] for k in (1, 2)])
 
 
