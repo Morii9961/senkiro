@@ -48,7 +48,7 @@
 
 每份派单书都默认包含本节。
 
-1. **只在自己的工作树里工作**。所有命令用绝对路径或 `git -C <工作树>`；不合并、不推送、不动其他工作树，不使用 `git stash`。工作树由主控加 `git worktree lock`；写完一段就提交，不攒未提交的内容。
+1. **只在自己的工作树里工作**。所有命令用绝对路径或 `git -C <工作树>`；不推送、不动其他工作树（合入时例外，见第 11 条），不使用 `git stash`。工作树由主控加 `git worktree lock`；写完一段就提交，不攒未提交的内容。
 2. **只改派单书列出的 `ownedPaths`**。需要改别处时写进报告的 `## Contract Requests`，由主控处理。
 3. **禁改区**（3D V3 收口期间）：
    - `packages/world-3d-runtime/**`、`apps/web/src/modules/rail-3d/**`、`apps/web/vite.config.ts`、`apps/web/package.json`
@@ -68,6 +68,12 @@
    提交后用 `git log -1 --format="%(trailers:unfold)"` 核对只有这一行。
 9. **报告**：按交接总规程 §4 写到派单书指定路径，只写真实跑过的命令与退出码，没跑的单独列出。
 10. **回交**：最后一条消息用中文，写明状态、分支 HEAD、每条验证命令的结果、偏离派单的地方和未解决的问题。不贴图片，不贴大段日志。
+11. **自己合入**（Morii，2026-12-22：「以后所有的都是，检查合并也是你的工作之一」）。做完的会话自己检查并合入 `integration/phase-4`，不碰 `main`，不推送。此条取代早先派单书里的「不合并」。步骤：
+    1. 在 `E:\SENKIRO\worktrees\integration-phase-4` 确认没有进行中的合并、暂存区为空；主控未提交的文件不动。
+    2. 用 `git merge-tree --write-tree` 预演，无冲突再 `git merge --no-ff`；合并提交不带署名。有冲突就停下，交主控处理。
+    3. 改过依赖的，合入后运行 `pnpm install --lockfile-only --prefer-offline --ignore-scripts`，单独提交锁文件，带一行署名。
+    4. 在集成树跑 `pnpm check`、`pnpm test`、`pnpm build`。失败先判断是不是本单引起；是就在自己分支修好再合一次。
+    5. 回交时写明合并提交号和三条命令的退出码。看板、指令盘与推送由主控处理。
 
 ## 4. 仓外资源包协议
 
@@ -114,7 +120,14 @@
 | P4-W0-R2 运价与通票条款 | `06ab8bb` | `c238932` |
 | P4-S1 全国车站与瓦片 | `8b28884` | `fe71cff` |
 
-重锁提交 `d59355d`。以下均在 `d59355d` 上实跑：
+重锁提交 `d59355d`。随后又合入两单：
+
+| 单号 | 分支头 | 合并提交 | 合入者 |
+|---|---|---|---|
+| P4-S6-A 横滨站内 3D | `b562c73` | `c893d31` | 施工会话。`pnpm check`、`build`、`test` 均退出 0，2,232 条测试 |
+| P4-S5-B 席位布局 | `db10ee9` | `7cd30ca` | 主控。Biome 与 `turbo run typecheck test build` 均退出 0，2,275 条测试 |
+
+以下均在 `d59355d` 上实跑：
 
 - `biome check --error-on-warnings .`：退出 0，1,178 个文件。
 - `turbo run check typecheck test build --continue`（无缓存，另有四个会话同时施工）：**退出 1**，105 个任务通过 104 个。失败的是 `apps/web` 的三处测试：`slots-integration` 的预加载钩子超过 10 秒，`p35v2-footprint` 与 `shell` 各一条。

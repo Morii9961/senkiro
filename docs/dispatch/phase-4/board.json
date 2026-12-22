@@ -5,7 +5,7 @@
   "integration_branch": "integration/phase-4",
   "integration_worktree": "E:/SENKIRO/worktrees/integration-phase-4",
   "fork": "38ba910",
-  "updated_at": "2026-12-22T23:01:51+08:00",
+  "updated_at": "2026-12-22T23:08:35+08:00",
   "units": [
     {
       "id": "P4-W0-S1",
@@ -197,9 +197,11 @@
       "owned_paths": [
         "packages/rolling-stock/src/seat-layout/**"
       ],
-      "status": "in_progress",
+      "status": "merged",
       "launch": "c21d4c8",
-      "session": "local_41449c44-cfff-45c1-966c-03ca1263a38f"
+      "session": "local_41449c44-cfff-45c1-966c-03ca1263a38f",
+      "head": "db10ee9",
+      "merge": "7cd30ca"
     },
     {
       "id": "P4-S6-A",
@@ -214,11 +216,17 @@
       "report": "docs/dispatch/reports/p4-hub-yokohama.md",
       "depends_on": [],
       "owned_paths": [
-        "packages/data-stations/src/yokohama/**"
+        "packages/data-stations/src/yokohama/**",
+        "packages/data-stations/src/yokohama.ts",
+        "packages/data-stations/src/index.ts",
+        "packages/data-stations/package.json",
+        "packages/data-stations/tests/yokohama.test.ts"
       ],
-      "status": "in_progress",
+      "status": "merged",
       "launch": "c21d4c8",
-      "session": "local_7f031f28-c01b-49cd-ae18-41a2dad73e9f"
+      "session": "local_7f031f28-c01b-49cd-ae18-41a2dad73e9f",
+      "head": "b562c73",
+      "merge": "c893d31"
     },
     {
       "id": "P4-S6-C",
