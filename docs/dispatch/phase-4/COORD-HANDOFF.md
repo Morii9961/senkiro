@@ -38,13 +38,13 @@ Morii 明确授权 **`P4-Coord` 在 Claude 体系内完全自托管**：
 - **由 `P4-Coord` 自主规划波次、在 `E:\Workteree\SENKIRO\p4-*` 创建独立 `git worktree`、通过原生 Subagent / Agent Teams 直接拉起并行子代理、回收子代理回执、在 `integration-phase-4` 验收合并与验证**，不再让 Morii 手工来回复制粘贴子窗口提示词与回执！
 - 仅在以下情况停下向 Morii 汇报请示：① 阶段性大里程碑验收 / 视觉审美终审；② 重大跨包契约变更或产品需求歧义；③ 触及周额度预警或需要决定是否使用 12 月 25 日前有效的 `Reset for free` 重置卡。
 
-### 模型与 Effort 分级配额铁律（禁止无脑全程 XHigh 烧额度！）
-| 工作角色 / 任务类型 | 推荐模型 & Effort | 适用场景 |
+### 模型与 Effort 分级配额铁律（2026-12-22 Morii 拍板：严控品质，不做低配敷衍）
+| 工作角色 / 任务类型 | 指定模型 & Effort | 适用场景 |
 | :--- | :--- | :--- |
-| **`P4-Coord` 主控日常调度、验收合并、刷新看板** | **Opus 5.6 · `High`** | 正常调度、审查 diff/署名、跑校验、维护看板；仅复杂架构冻结或棘手合并冲突临时切 `XHigh` |
-| **高难度算法、架构设计、首件标杆 3D 建模** | **Opus 5.6 · `XHigh`** | HLC 幂等同步内核、特定都区市内+分割票规则引擎、高复杂度多社复合站 3D 拓扑、每类车系首款 Blender 1:1 标杆精模（发挥 BenchCAD 91.4%） |
-| **常规开发、UI、测试、基于模板的批量扩展** | **Sonnet 5.6 · `High`**（复杂 UI/Blender 可 `XHigh`） | 通票与账户 UI、多城市 `CityPackConfig` 批产、基于黄金模板复制同族车系、常规站内 3D、2D 席位布局 SVG、Vitest/Playwright 测试 |
-| **纯调研、公开数据源核验、静态审计、看图审片、文档整理** | **Sonnet 5.6 · `Medium`** 或 **Haiku 4.5 / 5.5** | 搜实车实拍资料、核查 PLATEAU/OSM/GTFS 链接与许可、批量审片打分（严禁把大量 `.png/.jpg` 直接读进主控会话炸缓存，务必派只读子代理看图只回文字结论！） |
+| **`P4-Coord` 主控（全局架构治理、验收合并、指令盘维护）** | **Opus 5.6 · `XHigh`** | 保持最高全局判断力、跨包契约零漏洞与高质量调度审校 |
+| **困难任务（硬核算法、架构内核、复杂枢纽 3D、首款标杆 3D 建模）** | **Opus 5.6 · `XHigh`** | HLC 幂等同步内核、特定都区市内+分割票规则引擎、高复杂度多社复合站 3D 拓扑、每类车系首款 Blender 1:1 标杆精模（发挥 BenchCAD 91.4%） |
+| **普通任务（常规功能开发、产品 UI、模板化批产、常规站内 3D）** | **Opus 5.6 · `High`** | 通票与账户 UI、多城市 `CityPackConfig` 批产、基于黄金模板复制同族车系、常规站内 3D 数据包、2D 席位布局 SVG |
+| **小任务（测试编写、深度高质量调研、数据核验、静态审计、看图审片）** | **Sonnet 5.6 · `High`** | **有品质的深度调研同等重要**（实车高清照片与尺寸规格溯源、PLATEAU/OSM/GTFS 链接与许可核验）、Vitest/Playwright 测试编写、独立视觉审片（只回文字结论，绝不把大量 `.png/.jpg` 读进主控上下文）与文档整理 |
 
 ---
 
@@ -92,13 +92,13 @@ Morii 明确授权 **`P4-Coord` 在 Claude 体系内完全自托管**：
 
 ## 4. 推荐 Phase 4 首波自托管开工顺序（`P4-W0` + `P4-W1`）
 
-1. **`P4-W0`（筑基契约冻结，Opus 5.6 `High` 主控 + 1 轻量单）**：
+1. **`P4-W0`（筑基契约冻结，Opus 5.6 `XHigh` 主控 + 1 轻量单）**：
    - 建立 `docs/dispatch/phase-4/{README.md,BOARD.md,board.json}`，把 `PHASE 4` 接入 `workflow-atlas.html` 并验证 0 碰撞；
    - 冻结 `Hono RPC` / PostGIS / HLC 同步契约、全国重点城市清单与仓外 `SENKIRO-packs` 静态资源协议，顺手加固上述 2 条既有 Vitest 5 s 超时。
 2. **`P4-W1`（首批 4–5 线零冲突全速并行 Swarm）**：
-   - `P4-S1`（Opus 5.6 `High` + Sonnet 5.6 `High`）：全日本 KSJ N02 9,000+ 站 + 1,700 市区町村 PostGIS/`PMTiles` 管线 + 合规公开 GTFS/ODPT 适配器；
+   - `P4-S1`（Opus 5.6 `High` + Sonnet 5.6 `High` 调研/测试）：全日本 KSJ N02 9,000+ 站 + 1,700 市区町村 PostGIS/`PMTiles` 管线 + 合规公开 GTFS/ODPT 适配器；
    - `P4-S2`（Opus 5.6 `XHigh`）：`Hono + Drizzle + Better Auth` 后端与 SQLite `sync_oplog` ↔ Postgres HLC 幂等同步；
-   - `P4-S3`（Opus 5.6 `XHigh`）：特定都区市内/途中下车/分割票合法核验 + 首批 8 款通票回本引擎；
-   - `P4-S6a`（Sonnet 5.6 `High`）：京都/横滨/神户/名古屋/札幌/函馆 `CityPackConfig` 实查配置与第一批重点枢纽（横滨/名古屋/三宫/札幌/函馆/东京大手町/大阪难波）站内 3D 数据包；
-   - `P4-S5a`（Sonnet 5.6 `High`）：关东/关西/全国主力全车系 2D 席位布局 SVG + 实车高清规格资料库（**待 `P3.5-3D-V3-W1-S4 R2` 合入过审后再解锁 `P4-S5b` 批量 3D Blender 建模！**）。
+   - `P4-S3`（Opus 5.6 `XHigh` + Sonnet 5.6 `High` 测试）：特定都区市内/途中下车/分割票合法核验 + 首批 8 款通票回本引擎；
+   - `P4-S6a`（Opus 5.6 `High` + Sonnet 5.6 `High` 深度调研）：京都/横滨/神户/名古屋/札幌/函馆 `CityPackConfig` 实查配置与第一批重点枢纽（横滨/名古屋/三宫/札幌/函馆/东京大手町/大阪难波）站内 3D 数据包；
+   - `P4-S5a`（Opus 5.6 `High` SVG + Sonnet 5.6 `High` 实车深度调研）：关东/关西/全国主力全车系 2D 席位布局 SVG + 实车高清规格资料库（**待 `P3.5-3D-V3-W1-S4 R2` 合入过审后再解锁 `P4-S5b` 批量 3D Blender 建模！**）。
 3. **双线汇流点**：当 `P3.5-3D-Coord` 通知 `P3.5-3D-V3`（含 `W1-S4 R2` + `W2-S1` + `W3`）封板发布后，`P4-Coord` 执行一次 `git merge --no-ff integration/phase-3.5-3d`，无缝继承完整 3D V3 实景引擎与 R2 黄金车模工艺，立刻全速开启 `P4-S5b`（全车系 1:1 精模舰队）与 `P4-S6b`（全国重点城市仓外 3D 瓦片包编译联调）！

@@ -256,7 +256,7 @@ flowchart LR
 - **覆盖需求**：`R-01`（全日本 47 都道府县铁道网与重点城市全功能部署）、`R-06`（带大件行李/通票优先策略）、`R-09`（特定都区市内 ≥201km、途中下车、合法分割乘车券核验）、`R-11`（通票覆盖地图）、`R-12`（通票回本计算器）、`R-16`（关东/关西/全国主力全车系 1:1 精细化 3D 外观+客室+驾驶室+2D 席位布局与棚拍展示台升级）、`R-21`（账户与多端同步）。
 - **前置输入**：已封板的 Phase 3.5 Web MVP（含预埋 `sync_oplog` 的同构 SQLite）、Phase 3.5-R3 3D V3 多城市通用 19 带底座（`@senkiro/city-3d-core` / `world-3d-assets` / `city-3d-compiler` / `world-3d-renderer` / `world-3d-motion`）。
 - **主控与并行编排（2026-12-22 经 Morii 拍板）**：
-  - **`P4-Coord` 由 Claude Opus 5.6 担任**，采用 **Claude 原生完全自托管多代理编排**（独立工作树 + 自动子代理调度/汇报/验收，按任务复杂度动态配档：**主控/常规 `High`，硬核算法/架构/首模 `XHigh`，批量铺量/常规 UI/单测交 `Sonnet 5.6 High`，检索与杂活交 `Sonnet 5.6 Medium / Haiku`**，避免全程 XHigh 浪费额度）；
+  - **`P4-Coord` 由 Claude Opus 5.6 (`XHigh`) 担任**，采用 **Claude 原生完全自托管多代理编排**（独立工作树 + 自动子代理调度/汇报/验收），严格按 Morii 2026-12-22 拍板的三档模型策略配额：**主控 & 困难任务用 `Opus 5.6 XHigh`，普通开发/UI/批产任务用 `Opus 5.6 High`，测试与深度高质量调研/审计/审片用 `Sonnet 5.6 High`**；
   - 与收口中的 `P3.5-3D-V3` 严守写区隔离，互不阻塞；正式交接规约见 [docs/dispatch/phase-4/COORD-HANDOFF.md](dispatch/phase-4/COORD-HANDOFF.md)。
 - **核心任务明细**：
   1. **全日本 9,000+ 站知识图谱与 `Cloudflare R2 + PMTiles` 瓦片管线（`packages/data-japan`）**：
@@ -281,13 +281,13 @@ flowchart LR
 
 | Session ID | 独占路径 / 工作树 | 核心交付内容 | 推荐模型 & Effort | 类型 |
 | --- | --- | --- | --- | --- |
-| **P4-Coord** | `worktrees/integration-phase-4`<br>`integration/phase-4` | Phase 4 全权自托管总控：冻结 `Hono RPC` / PostGIS / HLC / 全国城市与车型契约、自动调度子代理、严核署名与校验、维护看板与 `workflow-atlas.html` | **Claude Opus 5.6 (`High` 主控 / 难题 `XHigh`)** | 自托管总控 |
-| **P4-S1** | `worktrees/p4-japan-pmtiles`<br>`packages/data-japan` + `scripts/tiles` | 全日本 KSJ N02 9,000+ 站 + 1,700 市区町村清洗入 PostGIS、`PMTiles` 构建脚本、合规公开 GTFS/ODPT 时刻表适配器与 Cloudflare R2 静态协议 | **Opus 5.6 (`High`)** + **Sonnet 5.6 (`High`)** | `[REP-02]` |
+| **P4-Coord** | `worktrees/integration-phase-4`<br>`integration/phase-4` | Phase 4 全权自托管总控：冻结 `Hono RPC` / PostGIS / HLC / 全国城市与车型契约、自动调度子代理、严核署名与校验、维护看板与 `workflow-atlas.html` | **Claude Opus 5.6 (`XHigh`)** | 自托管总控 |
+| **P4-S1** | `worktrees/p4-japan-pmtiles`<br>`packages/data-japan` + `scripts/tiles` | 全日本 KSJ N02 9,000+ 站 + 1,700 市区町村清洗入 PostGIS、`PMTiles` 构建脚本、合规公开 GTFS/ODPT 时刻表适配器与 Cloudflare R2 静态协议 | **Opus 5.6 (`High`)** + **Sonnet 5.6 (`High` 调研/测试)** | `[REP-02]` |
 | **P4-S2** | `worktrees/p4-hono-sync`<br>`apps/api` + `packages/sync-client` + `docker-compose.yml` | `Hono + Drizzle + Better Auth` 后端、SQLite `sync_oplog` ↔ Postgres HLC 幂等同步引擎、并发合并单测与一键自托管配置 | **Opus 5.6 (`XHigh` 同步内核 / `High` 其余)** | 后端与同步 |
-| **P4-S3** | `worktrees/p4-pass-longfare`<br>`packages/fare-engine/{long-distance,passes}` | 特定都区市内/途中下车/分割票合法核验引擎 + 首批 8 款通票规则包与多日行程回本对比引擎 | **Opus 5.6 (`XHigh` 规则引擎)** + **Sonnet 5.6 (`High` 单测)** | `[REP-03]` `[REP-04]` |
-| **P4-S4** | `worktrees/p4-pass-profile-ui`<br>`apps/web/src/features/{passes,profile}` | 通票覆盖地图着色层、多日行程通票回本交互工作台、行李/通票路由偏好、账户同步与隐私主权中心 UI | **Sonnet 5.6 (`High`)** | 核心产品 UI |
-| **P4-S5** | `worktrees/p4-vehicle-fleet`<br>`packages/rolling-stock` + `apps/web/src/features/vehicles` | 关东/关西/全国主力全车系 2D 席位布局 SVG + 棚拍展示台升级 + **待 `W1-S4 R2` 黄金工艺签字后**批量 1:1 精细化 3D 建模（外观/客室/驾驶室，无体积上限按需加载） | **Opus 5.6 (`XHigh` 首模/BenchCAD)** + **Sonnet 5.6 (`High` 复刻/SVG)** | `[REP-05]` 全车系精模 |
-| **P4-S6** | `worktrees/p4-national-cities`<br>`packages/data-stations/{yokohama,nagoya,kobe,sapporo,hakodate,tokyo,namba}` + `packages/city-3d-core/src/city-packs/**` | 全国重点城市（京都/横滨/神户/名古屋/札幌/函馆/东京大手町/大阪难波）站内 3D 数据包、全国 `CityPackConfig` 清单与仓外/R2 3D 瓦片包编译发布管线 | **Opus 5.6 (`High`)** + **Sonnet 5.6 (`High`)** | 全国城市扩张 |
+| **P4-S3** | `worktrees/p4-pass-longfare`<br>`packages/fare-engine/{long-distance,passes}` | 特定都区市内/途中下车/分割票合法核验引擎 + 首批 8 款通票规则包与多日行程回本对比引擎 | **Opus 5.6 (`XHigh` 规则引擎)** + **Sonnet 5.6 (`High` 调研/测试)** | `[REP-03]` `[REP-04]` |
+| **P4-S4** | `worktrees/p4-pass-profile-ui`<br>`apps/web/src/features/{passes,profile}` | 通票覆盖地图着色层、多日行程通票回本交互工作台、行李/通票路由偏好、账户同步与隐私主权中心 UI | **Opus 5.6 (`High`)** + **Sonnet 5.6 (`High` 测试)** | 核心产品 UI |
+| **P4-S5** | `worktrees/p4-vehicle-fleet`<br>`packages/rolling-stock` + `apps/web/src/features/vehicles` | 关东/关西/全国主力全车系 2D 席位布局 SVG + 棚拍展示台升级 + **待 `W1-S4 R2` 黄金工艺签字后**批量 1:1 精细化 3D 建模（外观/客室/驾驶室，无体积上限按需加载） | **Opus 5.6 (`XHigh` 首模 / `High` 批产复刻)** + **Sonnet 5.6 (`High` 实车深度调研/测试)** | `[REP-05]` 全车系精模 |
+| **P4-S6** | `worktrees/p4-national-cities`<br>`packages/data-stations/{yokohama,nagoya,kobe,sapporo,hakodate,tokyo,namba}` + `packages/city-3d-core/src/city-packs/**` | 全国重点城市（京都/横滨/神户/名古屋/札幌/函馆/东京大手町/大阪难波）站内 3D 数据包、全国 `CityPackConfig` 清单与仓外/R2 3D 瓦片包编译发布管线 | **Opus 5.6 (`XHigh` 复杂枢纽 / `High` 常规城包)** + **Sonnet 5.6 (`High` 数据调研/测试)** | 全国城市扩张 |
 
 - **Exit Gate 4（Public Beta 里程碑达成！）**：全国铁道网与 47 都道府县制霸热力图 60fps 流畅浏览；重点都市圈（东京/大阪/京都/横滨/神户/名古屋/札幌/函馆）2D/站内 3D/仓外流式 3D 城景完整可体验；远距离都区市内与通票补票边界测试全过；双端离线并发修改后同步零丢数据；关东/关西主力全车系 1:1 精模按需加载零污染首包；`docker compose up` 可完整本地复现全栈。
 
