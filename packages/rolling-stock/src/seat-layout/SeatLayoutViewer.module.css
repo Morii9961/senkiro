@@ -1,0 +1,608 @@
+/* Exhibition timetable: ink lines on paper, no cards, vermilion only for selection and 未詳. */
+.viewer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sk-space-4, 1rem);
+  min-width: 0;
+  color: var(--sk-color-text, #141414);
+  font-family: var(--sk-font-sans, sans-serif);
+  font-size: var(--sk-text-sm, 0.8125rem);
+  font-variant-numeric: tabular-nums lining-nums;
+  font-synthesis: none;
+  line-height: var(--sk-leading-body, 1.7);
+}
+
+.viewer p,
+.viewer h3,
+.viewer h4,
+.viewer ul,
+.viewer dl,
+.viewer dd {
+  margin: 0;
+  padding: 0;
+}
+
+.viewer ul {
+  list-style: none;
+}
+
+.viewer h4 {
+  font-size: var(--sk-text-2xs, 0.6875rem);
+  font-weight: 500;
+  color: var(--sk-color-text-subtle, #66635b);
+}
+
+.small,
+.hint {
+  font-size: var(--sk-text-xs, 0.75rem);
+  color: var(--sk-color-text-muted, #4b4943);
+}
+
+.formationName {
+  font-size: var(--sk-text-md, 0.9375rem);
+}
+
+/* --- choices ------------------------------------------------------------ */
+.choice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--sk-space-1, 0.25rem) var(--sk-space-4, 1rem);
+}
+
+.choiceOptions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--sk-space-4, 1rem);
+}
+
+.choiceOption {
+  min-height: 2rem;
+  padding: 0 0 2px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: none;
+  color: var(--sk-color-text-muted, #4b4943);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.choiceOption[aria-checked="true"] {
+  border-bottom-color: var(--sk-color-seal, #b23a26);
+  color: var(--sk-color-text, #141414);
+  font-weight: 600;
+}
+
+.choiceOption:hover {
+  color: var(--sk-color-text, #141414);
+}
+
+/* --- train strip -------------------------------------------------------- */
+.train {
+  position: relative;
+  overflow-x: auto;
+  /* Room for the focus ring, which would be cut by the scroll box. */
+  margin: -4px;
+  padding: 4px;
+}
+
+.trainCars {
+  display: flex;
+  min-width: max-content;
+  border-top: 2px solid var(--sk-color-rule, #141414);
+  border-bottom: 1px solid var(--sk-color-rule, #141414);
+}
+
+.trainCar {
+  display: grid;
+  flex: 1 0 3.5rem;
+  gap: 2px;
+  justify-items: center;
+  padding: 6px 4px 4px;
+  border: 0;
+  border-right: 1px solid var(--sk-color-hairline-strong, #9f9b8d);
+  border-bottom: 4px solid transparent;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.trainCar:first-child {
+  border-left: 1px solid var(--sk-color-hairline-strong, #9f9b8d);
+}
+
+.trainCar:hover {
+  background: var(--sk-color-surface-sunken, #f1efe6);
+}
+
+.trainCar[aria-checked="true"] {
+  border-bottom-color: var(--sk-color-seal, #b23a26);
+  background: var(--sk-color-surface-raised, #ffffff);
+}
+
+.trainCar[data-missing] {
+  background: repeating-linear-gradient(
+    -45deg,
+    transparent 0 5px,
+    var(--sk-color-hairline, #cfcbbe) 5px 6px
+  );
+}
+
+.trainNo {
+  font-family: var(--sk-font-num, sans-serif);
+  font-size: var(--sk-text-lg, 1.25rem);
+  font-stretch: 70%;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.trainCar[aria-checked="true"] .trainNo {
+  font-weight: 700;
+}
+
+.trainUse {
+  font-size: var(--sk-text-2xs, 0.6875rem);
+  line-height: 1.3;
+  color: var(--sk-color-text-muted, #4b4943);
+  white-space: nowrap;
+}
+
+/* --- car heading -------------------------------------------------------- */
+.heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--sk-space-3, 0.75rem) var(--sk-space-8, 2rem);
+}
+
+.headingName h3 {
+  font-family: var(--sk-font-serif, serif);
+  font-size: var(--sk-text-xl, 1.75rem);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.headingName .headingMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin-top: 6px;
+}
+
+.stampVerified,
+.stampInferred,
+.stampUnknown {
+  display: inline-block;
+  padding: 1px 6px;
+  border: 1px solid var(--sk-color-text, #141414);
+  font-size: var(--sk-text-2xs, 0.6875rem);
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.stampVerified {
+  background: var(--sk-color-text, #141414);
+  color: var(--sk-color-surface, #fffef8);
+}
+
+.stampInferred {
+  padding-left: 18px;
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      transparent 0 3px,
+      var(--sk-color-text-subtle, #66635b) 3px 4px
+    )
+    left / 12px 100% no-repeat;
+}
+
+.stampUnknown {
+  border-color: var(--sk-color-seal, #b23a26);
+  color: var(--sk-color-seal, #b23a26);
+}
+
+.viewer .figures {
+  display: flex;
+  margin-left: -15px;
+  flex-wrap: wrap;
+  row-gap: 8px;
+  /* Hides the divider of whichever figure starts a line. */
+  clip-path: inset(0 0 0 15px);
+}
+
+.figure {
+  padding: 0 14px;
+  border-left: 1px solid var(--sk-color-hairline, #cfcbbe);
+}
+
+.figure:last-child {
+  padding-right: 0;
+}
+
+.figure dt {
+  font-size: var(--sk-text-2xs, 0.6875rem);
+  color: var(--sk-color-text-subtle, #66635b);
+}
+
+.figure dd {
+  min-height: 1.75rem;
+  font-family: var(--sk-font-num, sans-serif);
+  font-size: var(--sk-text-xl, 1.75rem);
+  font-stretch: 70%;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.figure small {
+  margin-left: 3px;
+  font-size: var(--sk-text-xs, 0.75rem);
+}
+
+.figure .stampUnknown {
+  font-family: var(--sk-font-sans, sans-serif);
+  font-stretch: 100%;
+}
+
+/* --- plan --------------------------------------------------------------- */
+.directions {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: var(--sk-text-xs, 0.75rem);
+  color: var(--sk-color-text-muted, #4b4943);
+}
+
+.scroller {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--sk-color-hairline-strong, #9f9b8d) transparent;
+}
+
+.definitions {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.level + .level {
+  margin-top: var(--sk-space-3, 0.75rem);
+}
+
+.levelName {
+  position: sticky;
+  left: 0;
+  width: max-content;
+  font-size: var(--sk-text-xs, 0.75rem);
+  font-weight: 600;
+}
+
+.plan {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.plan text {
+  font-family: var(--sk-font-sans, sans-serif);
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+}
+
+.body {
+  fill: var(--sk-color-surface, #fffef8);
+  stroke: var(--sk-color-rule, #141414);
+  stroke-width: 2;
+}
+
+.wall {
+  fill: var(--sk-color-rule, #141414);
+}
+
+.wallUnknown {
+  fill: var(--sk-color-hairline-strong, #9f9b8d);
+}
+
+.window {
+  fill: var(--sk-color-surface, #fffef8);
+  stroke: var(--sk-color-rule, #141414);
+  stroke-width: 1;
+}
+
+.opening {
+  fill: var(--sk-color-surface, #fffef8);
+}
+
+.doorLeaf {
+  fill: none;
+  stroke: var(--sk-color-rule, #141414);
+  stroke-width: 1.5;
+}
+
+.doorMark {
+  fill: var(--sk-color-rule, #141414);
+}
+
+.gangway {
+  fill: var(--sk-color-surface, #fffef8);
+  stroke: var(--sk-color-rule, #141414);
+  stroke-width: 1;
+}
+
+.area,
+.areaOpen,
+.areaCab,
+.areaUnknown {
+  fill: var(--sk-color-surface-sunken, #f1efe6);
+  stroke: var(--sk-color-hairline-strong, #9f9b8d);
+  stroke-width: 1;
+}
+
+.areaOpen {
+  fill: none;
+  stroke: var(--sk-color-rule, #141414);
+  stroke-dasharray: 4 3;
+}
+
+.areaCab {
+  stroke: none;
+}
+
+.areaUnknown {
+  fill: none;
+  stroke-dasharray: 2 3;
+}
+
+.areaLabel {
+  font-size: 11px;
+  fill: var(--sk-color-text-muted, #4b4943);
+}
+
+.areaKey {
+  font-size: 12px;
+  font-weight: 600;
+  fill: var(--sk-color-text, #141414);
+}
+
+.stairs {
+  stroke: var(--sk-color-hairline-strong, #9f9b8d);
+  stroke-width: 1;
+}
+
+.ruler {
+  stroke: var(--sk-color-hairline-strong, #9f9b8d);
+  stroke-width: 1;
+}
+
+.plan .rulerText {
+  font-family: var(--sk-font-num, sans-serif);
+  font-size: 11px;
+  font-stretch: 70%;
+  fill: var(--sk-color-text-subtle, #66635b);
+}
+
+/* --- seats -------------------------------------------------------------- */
+.seat {
+  cursor: pointer;
+  outline: none;
+}
+
+.seatBox {
+  fill: var(--sk-color-surface-raised, #ffffff);
+  stroke: var(--sk-color-text, #141414);
+  stroke-width: 1;
+}
+
+.seatInner {
+  fill: none;
+  stroke: var(--sk-color-text, #141414);
+  stroke-width: 0.75;
+}
+
+.seatBack {
+  fill: var(--sk-color-text, #141414);
+}
+
+.seatStrike {
+  stroke: var(--sk-color-text, #141414);
+  stroke-width: 1;
+}
+
+.hatchLine {
+  fill: var(--sk-color-text-subtle, #66635b);
+}
+
+.plan .seatNo {
+  font-family: var(--sk-font-num, sans-serif);
+  font-size: 13px;
+  font-stretch: 70%;
+  font-weight: 600;
+  fill: var(--sk-color-text, #141414);
+  paint-order: stroke;
+  stroke: var(--sk-color-surface-raised, #ffffff);
+  stroke-width: 3px;
+}
+
+.glyphSelected .seatBox {
+  fill: var(--sk-color-text, #141414);
+}
+
+.glyphSelected .seatInner,
+.glyphSelected .seatStrike {
+  stroke: var(--sk-color-surface, #fffef8);
+}
+
+.glyphSelected .seatBack,
+.glyphSelected .hatchLine {
+  fill: var(--sk-color-surface, #fffef8);
+}
+
+.plan .glyphSelected .seatNo {
+  fill: var(--sk-color-surface, #fffef8);
+  stroke: var(--sk-color-text, #141414);
+}
+
+.glyphSelected .selectedBar {
+  fill: var(--sk-color-seal, #b23a26);
+}
+
+.seat:hover .seatBox {
+  stroke-width: 2;
+}
+
+.focusRing {
+  fill: none;
+  stroke: none;
+  pointer-events: none;
+}
+
+.seat:focus-visible .focusRing {
+  stroke: var(--sk-color-focus, #141414);
+  stroke-width: 2;
+}
+
+/* --- detail, legend, small print ---------------------------------------- */
+.detail {
+  min-height: 4.5rem;
+  padding: 8px 0;
+  border-top: 2px solid var(--sk-color-rule, #141414);
+  border-bottom: 1px solid var(--sk-color-hairline, #cfcbbe);
+}
+
+.detail dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 28px;
+}
+
+.detail dt {
+  font-size: var(--sk-text-2xs, 0.6875rem);
+  color: var(--sk-color-text-subtle, #66635b);
+}
+
+.detail dd {
+  font-size: var(--sk-text-md, 0.9375rem);
+  line-height: 1.4;
+}
+
+.detailEmpty {
+  color: var(--sk-color-text-muted, #4b4943);
+}
+
+.legend ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  margin-top: 4px;
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--sk-text-xs, 0.75rem);
+}
+
+.legend svg {
+  flex: none;
+}
+
+.reference {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: var(--sk-space-5, 1.25rem) var(--sk-space-8, 2rem);
+}
+
+.reference > .fold {
+  grid-column: 1 / -1;
+}
+
+.rows > div {
+  display: grid;
+  grid-template-columns: minmax(5.5rem, 34%) 1fr;
+  gap: 12px;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--sk-color-hairline, #cfcbbe);
+  font-size: var(--sk-text-xs, 0.75rem);
+}
+
+.rows dt {
+  color: var(--sk-color-text-muted, #4b4943);
+}
+
+.facilities li {
+  display: flex;
+  gap: 8px;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--sk-color-hairline, #cfcbbe);
+  font-size: var(--sk-text-xs, 0.75rem);
+}
+
+.facilityKey {
+  flex: none;
+  width: 0.8rem;
+  font-weight: 600;
+}
+
+.notes li {
+  position: relative;
+  padding: 4px 0 4px 1.4em;
+  font-size: var(--sk-text-xs, 0.75rem);
+  color: var(--sk-color-text-muted, #4b4943);
+}
+
+.notes li::before {
+  position: absolute;
+  left: 0;
+  content: "※" / "";
+}
+
+.fold > summary {
+  width: max-content;
+  min-height: 2rem;
+  align-content: center;
+  font-size: var(--sk-text-xs, 0.75rem);
+  cursor: pointer;
+}
+
+.plainList li {
+  padding: 6px 0;
+  border-top: 1px solid var(--sk-color-hairline, #cfcbbe);
+  font-size: var(--sk-text-xs, 0.75rem);
+  overflow-wrap: anywhere;
+}
+
+.viewer a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+.missing {
+  display: grid;
+  gap: 8px;
+  padding: 12px 0;
+  border-top: 2px solid var(--sk-color-rule, #141414);
+}
+
+.missingTitle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--sk-text-md, 0.9375rem);
+  font-weight: 600;
+}
+
+.choiceOption:focus-visible,
+.trainCar:focus-visible,
+.fold > summary:focus-visible,
+.viewer a:focus-visible {
+  outline: 2px solid var(--sk-color-focus, #141414);
+  outline-offset: 2px;
+}

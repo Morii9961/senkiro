@@ -1,10 +1,19 @@
 import { copyFile, mkdir } from 'node:fs/promises';
 
-const source = new URL('../src/ui/', import.meta.url);
-const destination = new URL('../dist/ui/', import.meta.url);
-await mkdir(destination, { recursive: true });
+const STYLES = [
+  ['ui', 'RollingStockStage.module.css'],
+  ['seat-layout', 'SeatLayoutViewer.module.css'],
+];
+
 await Promise.all(
-  ['RollingStockStage.module.css', 'RollingStockStage.module.css.d.ts'].map((file) =>
-    copyFile(new URL(file, source), new URL(file, destination)),
-  ),
+  STYLES.map(async ([folder, name]) => {
+    const source = new URL(`../src/${folder}/`, import.meta.url);
+    const destination = new URL(`../dist/${folder}/`, import.meta.url);
+    await mkdir(destination, { recursive: true });
+    await Promise.all(
+      [name, `${name}.d.ts`].map((file) =>
+        copyFile(new URL(file, source), new URL(file, destination)),
+      ),
+    );
+  }),
 );
