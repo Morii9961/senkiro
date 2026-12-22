@@ -341,6 +341,13 @@ importers:
       '@senkiro/domain-core':
         specifier: workspace:*
         version: link:../domain-core
+    devDependencies:
+      '@senkiro/data-japan':
+        specifier: workspace:*
+        version: link:../data-japan
+      '@senkiro/data-kansai':
+        specifier: workspace:*
+        version: link:../data-kansai
 
   packages/journey-store:
     dependencies:
