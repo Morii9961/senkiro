@@ -128,6 +128,18 @@ function isElevated(tags: OsmTags): boolean {
   return (tags.bridge !== undefined && tags.bridge !== 'no') || layerOf(tags) >= 1;
 }
 
+/** An elevated deck with a closed outline (footbridge plaza, station concourse roof, …). */
+function deckOver(id: string, tags: OsmTags, points: number[]): OverheadFeature {
+  return {
+    id,
+    shape: 'polygon',
+    points,
+    width: 0,
+    clearanceM: Math.max(1, layerOf(tags)) * LEVEL_HEIGHT_M,
+    thicknessM: 1.5,
+  };
+}
+
 function sidewalkSides(tags: OsmTags): { left: boolean; right: boolean } {
   const both = tags.sidewalk ?? tags['sidewalk:both'];
   let left = both === 'both' || both === 'left' || both === 'yes';
@@ -274,11 +286,17 @@ export function extractOsmFeatures(data: OsmData, epsg: JprcsEpsg): OsmFeatures 
         continue;
       }
     }
-    if (
-      highway &&
-      isElevated(t) &&
-      (ROAD_WIDTH_M[highway] !== undefined || highway === 'footway')
-    ) {
+    if (highway && isElevated(t)) {
+      // Decks of every kind, footbridges included; stairs and lifts leading up have no deck.
+      if (highway === 'steps' || highway === 'elevator' || highway === 'corridor') {
+        continue;
+      }
+      elevated += 1;
+      const deck = isArea ? closedRing(way.refs) : null;
+      if (deck) {
+        f.overhead.push(deckOver(id, t, deck));
+        continue;
+      }
       const width = parseWidth(t.width) ?? ROAD_WIDTH_M[highway] ?? 3;
       for (const run of runs(way.refs)) {
         f.overhead.push({
@@ -290,7 +308,6 @@ export function extractOsmFeatures(data: OsmData, epsg: JprcsEpsg): OsmFeatures 
           thicknessM: 1.5,
         });
       }
-      elevated += 1;
       continue;
     }
     if (t.railway && isElevated(t)) {
@@ -424,7 +441,7 @@ export function extractOsmFeatures(data: OsmData, epsg: JprcsEpsg): OsmFeatures 
       t.landuse === 'reservoir' ||
       t.landuse === 'basin';
     const pedestrian = t.highway === 'pedestrian' || t['area:highway'] !== undefined;
-    if (!water && !pedestrian) {
+    if ((!water && !pedestrian) || isUnderground(t)) {
       continue;
     }
     const outerSeg: number[][] = [];
@@ -455,6 +472,11 @@ export function extractOsmFeatures(data: OsmData, epsg: JprcsEpsg): OsmFeatures 
       const outer = toPlane(ring);
       if (!outer) {
         openRings += 1;
+        continue;
+      }
+      if (isElevated(t)) {
+        elevated += 1;
+        f.overhead.push(deckOver(`osm:relation/${rel.id}`, t, outer));
         continue;
       }
       const area = { id: `osm:relation/${rel.id}`, outer, holes };

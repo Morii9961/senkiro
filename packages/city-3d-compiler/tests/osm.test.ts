@@ -138,14 +138,27 @@ describe('OSM classification', () => {
       { id: 5, refs: [1, 4], tags: { railway: 'subway', tunnel: 'yes', layer: '-2' } },
       { id: 6, refs: [2, 4], tags: { railway: 'rail' } },
       { id: 7, refs: [1, 2, 3, 4, 1], tags: { building: 'roof', min_height: '5', height: '6' } },
+      { id: 8, refs: [1, 3], tags: { highway: 'pedestrian', bridge: 'yes', layer: '1' } },
+      {
+        id: 10,
+        refs: [1, 2, 3, 4, 1],
+        tags: { highway: 'pedestrian', area: 'yes', layer: '1' },
+      },
+      { id: 9, refs: [2, 4], tags: { highway: 'steps', layer: '1' } },
     ]);
+    expect(f.sidewalks).toEqual([]);
+    expect(f.pedestrianAreas).toEqual([]);
     expect(f.roads.map((r) => r.id)).toEqual(['osm:way/1']);
     expect(f.railways.map((r) => r.id)).toEqual(['osm:way/6']);
-    expect(f.overhead.map((o) => [o.id, o.shape, o.clearanceM])).toEqual([
-      ['osm:way/2', 'line', 12],
-      ['osm:way/4', 'line', 6],
-      ['osm:way/7', 'polygon', 5],
-    ]);
+    expect(new Set(f.overhead.map((o) => `${o.id} ${o.shape} ${o.clearanceM}`))).toEqual(
+      new Set([
+        'osm:way/2 line 12',
+        'osm:way/4 line 6',
+        'osm:way/7 polygon 5',
+        'osm:way/8 line 6',
+        'osm:way/10 polygon 6',
+      ]),
+    );
     expect(f.stats.tunnelsSkipped).toBe(2);
   });
 

@@ -11,6 +11,7 @@ import { SurfaceBuilder } from '../src/compiler/geometry/mesh-builder.ts';
 import { clipRect, signedArea2, triangulate2 } from '../src/compiler/geometry/polygon.ts';
 import { ribbonTriangles } from '../src/compiler/geometry/stroke.ts';
 import { TerrainField } from '../src/compiler/geometry/terrain-field.ts';
+import { StreetSceneCompiler } from '../src/compiler/osm-drape-compiler.ts';
 import { type DecodedCompiledCityTile, decodeCompiledCityTile } from '../src/pack-format.ts';
 import { buildTerrainMesh } from '../src/terrain-mesh.ts';
 import { type CompiledSyntheticPack, compileSyntheticPack } from './fixtures/compiled-pack.ts';
@@ -263,6 +264,59 @@ describe('compiled street scene', () => {
         expect(above).toBeLessThan(DRAPE_OFFSETS_M.curbTop + 0.012);
       }
     }
+  });
+
+  it('stops raised paving at the edge of the carriageway it meets', () => {
+    const o = tile.tx * 256;
+    const p = tile.ty * 256;
+    const tags = {};
+    const road = {
+      id: 'r',
+      points: [o, p + 100, o + 256, p + 100],
+      width: 8,
+      tags,
+      highway: 'tertiary',
+    };
+    const sides = { sidewalkLeft: false, sidewalkRight: false };
+    const none = { pedestrianAreas: [], crossings: [], kerbs: [], railways: [], waterAreas: [] };
+    const rest = { waterLines: [], overhead: [], points: [] };
+    const stats = {
+      tunnelsSkipped: 0,
+      elevatedAsOccluders: 0,
+      openRingsSkipped: 0,
+      truncatedLines: 0,
+    };
+    const scene = new StreetSceneCompiler(
+      {
+        ...none,
+        ...rest,
+        stats,
+        roads: [
+          { ...road, ...sides },
+          {
+            ...road,
+            ...sides,
+            id: 's',
+            highway: 'service',
+            points: [o, p + 200, o + 256, p + 200],
+          },
+        ],
+        // Crosses the tertiary road, then a driveway, and ends on nothing.
+        sidewalks: [{ id: 'w', points: [o + 50, p + 40, o + 50, p + 240], width: 2, tags }],
+      },
+      [],
+      ['osm'],
+    );
+    const walk = scene.compileTile(tile, new TerrainField((t) => makeGrid(t)))
+      .sidewalks as DrapedSurface;
+    let nearest = Infinity;
+    let area = 0;
+    for (let i = 1; i < walk.positions.length; i += 3) {
+      nearest = Math.min(nearest, Math.abs((walk.positions[i] as number) - 100));
+    }
+    area = planArea(walk);
+    expect(nearest).toBeCloseTo(4, 3);
+    expect(area).toBeCloseTo(2 * (200 - 8), 1);
   });
 
   it('stands every instance on the terrain and faces lamps toward the road', () => {

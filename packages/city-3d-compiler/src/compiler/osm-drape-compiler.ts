@@ -176,6 +176,70 @@ function clipSegmentToTile(
   return [s[0] + dx * t0, s[1] + dy * t0, s[0] + dx * t1, s[1] + dy * t1, t0];
 }
 
+/** Driveways and shared streets do not interrupt the pavement beside a main road. */
+const PAVEMENT_CONTINUES_ACROSS = new Set(['service', 'living_street']);
+
+/**
+ * OSM draws footways to the centre line of the road they meet. Raised paving must stop at the edge
+ * of the carriageway, so the stretch within half a road width of each crossing is removed.
+ */
+function cutAtCarriageways(
+  walk: LineFeature,
+  roads: readonly RoadFeature[],
+  boxes: readonly Bbox[],
+): LineFeature[] {
+  const box = bboxOf(walk.points);
+  const gaps: [number, number][] = [];
+  roads.forEach((road, r) => {
+    const b = boxes[r] as Bbox;
+    if (
+      PAVEMENT_CONTINUES_ACROSS.has(road.highway) ||
+      b.maxE < box.minE - 1 ||
+      b.minE > box.maxE + 1 ||
+      b.maxN < box.minN - 1 ||
+      b.minN > box.maxN + 1
+    ) {
+      return;
+    }
+    const q = road.points;
+    let along = 0;
+    for (let i = 0; i + 3 < walk.points.length; i += 2) {
+      const [px, py, p1x, p1y] = walk.points.slice(i, i + 4) as [number, number, number, number];
+      const [ux, uy] = [p1x - px, p1y - py];
+      const len = Math.hypot(ux, uy);
+      for (let k = 0; k + 3 < q.length; k += 2) {
+        const [qx, qy, q1x, q1y] = q.slice(k, k + 4) as [number, number, number, number];
+        const [vx, vy] = [q1x - qx, q1y - qy];
+        const cross = ux * vy - uy * vx;
+        const sin = Math.abs(cross) / (len * Math.hypot(vx, vy) || 1);
+        if (sin < 0.05) {
+          continue; // running alongside, not across
+        }
+        const t = ((qx - px) * vy - (qy - py) * vx) / cross;
+        const u = ((qx - px) * uy - (qy - py) * ux) / cross;
+        if (t >= -1e-6 && t <= 1 + 1e-6 && u >= -1e-6 && u <= 1 + 1e-6) {
+          const half = road.width / 2 / Math.max(sin, 0.35);
+          gaps.push([along + t * len - half, along + t * len + half]);
+        }
+      }
+      along += len;
+    }
+  });
+  if (gaps.length === 0) {
+    return [walk];
+  }
+  const total = pathLength(walk.points);
+  const out: LineFeature[] = [];
+  let from = 0;
+  for (const [a, b] of [...gaps.sort((x, y) => x[0] - y[0]), [total, total] as [number, number]]) {
+    if (a - from > 0.5) {
+      out.push({ ...walk, points: slicePolyline(walk.points, from, Math.min(a, total)) });
+    }
+    from = Math.max(from, b);
+  }
+  return out;
+}
+
 function vertexKey(e: number, n: number): string {
   return `${Math.round(e * 100)},${Math.round(n * 100)}`;
 }
@@ -187,6 +251,8 @@ export class StreetSceneCompiler {
   readonly #roadBoxes: Bbox[];
   /** Plane vertex → widest road half-width meeting there, for vertices shared by ≥ 2 roads. */
   readonly #junctions = new Map<string, number>();
+  /** Footways with the stretches that cross a carriageway removed. */
+  readonly #footways: LineFeature[];
   readonly #junctionPoints: [e: number, n: number, halfWidth: number][] = [];
 
   constructor(
@@ -198,6 +264,9 @@ export class StreetSceneCompiler {
     this.#points = points;
     this.#osmAttributionIds = osmAttributionIds;
     this.#roadBoxes = features.roads.map((r) => bboxOf(r.points));
+    this.#footways = features.sidewalks.flatMap((walk) =>
+      cutAtCarriageways(walk, features.roads, this.#roadBoxes),
+    );
     const counts = new Map<string, { roads: Set<string>; half: number; e: number; n: number }>();
     for (const road of features.roads) {
       for (let i = 0; i < road.points.length; i += 2) {
@@ -316,6 +385,15 @@ export class StreetSceneCompiler {
     const roads = this.#f.roads.filter((_, i) =>
       touches(this.#roadBoxes[i] as Bbox, tile, FEATURE_MARGIN_M),
     );
+    /** Closes both ends of a paved ribbon given its left and right edges. */
+    const caps = (left: readonly number[], right: readonly number[]): void => {
+      const n = left.length;
+      if (n >= 4 && right.length === n) {
+        lip([...left.slice(0, 2), ...right.slice(0, 2)], -1, DRAPE_OFFSETS_M.sidewalk, -0.05);
+        lip([...left.slice(n - 2), ...right.slice(n - 2)], 1, DRAPE_OFFSETS_M.sidewalk, -0.05);
+      }
+    };
+
     for (const r of roads) {
       const local = toLocal(r.points, tile);
       drape(ribbonTriangles(local, { width: r.width }), road, DRAPE_OFFSETS_M.road);
@@ -354,6 +432,9 @@ export class StreetSceneCompiler {
             DRAPE_OFFSETS_M.sidewalk,
             -0.05,
           );
+          const outer = offsetPolyline(lp, side * (half + SIDEWALK_WIDTH_M));
+          const inner = offsetPolyline(lp, side * half);
+          caps(side > 0 ? outer : inner, side > 0 ? inner : outer);
         }
       }
     }
@@ -383,11 +464,14 @@ export class StreetSceneCompiler {
       return tris;
     };
 
-    for (const s of lines(this.#f.sidewalks)) {
+    for (const s of lines(this.#footways)) {
       const lp = toLocal(s.points, tile);
       drape(ribbonTriangles(lp, { width: s.width }), walk, DRAPE_OFFSETS_M.sidewalk);
-      lip(offsetPolyline(lp, s.width / 2), 1, DRAPE_OFFSETS_M.sidewalk, -0.05);
-      lip(offsetPolyline(lp, -s.width / 2), -1, DRAPE_OFFSETS_M.sidewalk, -0.05);
+      const left = offsetPolyline(lp, s.width / 2);
+      const right = offsetPolyline(lp, -s.width / 2);
+      lip(left, 1, DRAPE_OFFSETS_M.sidewalk, -0.05);
+      lip(right, -1, DRAPE_OFFSETS_M.sidewalk, -0.05);
+      caps(left, right);
     }
     for (const a of areas(this.#f.pedestrianAreas)) {
       drape(areaTriangles(a), walk, DRAPE_OFFSETS_M.sidewalk);

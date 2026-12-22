@@ -42,6 +42,7 @@ import { DRAPE_OFFSETS_M } from './geometry/drape.ts';
 import { TerrainField } from './geometry/terrain-field.ts';
 import { DEFAULT_GI_OPTIONS, type GiOptions, GiProbeBaker } from './gi-probe-baker.ts';
 import { DatasetHeightGuard } from './height-policy.ts';
+import { formatJson } from './json-format.ts';
 import {
   DEFAULT_ORTHO_OPTIONS,
   OrthoAtlasBaker,
@@ -286,7 +287,10 @@ export async function compileCityPack(options: CompilePackOptions): Promise<Comp
   }
 
   const usedAttributions = new Set(manifestTiles.flatMap((t) => t.attributionIds));
-  usedAttributions.add(config.verticalDatum.geoidAttributionId);
+  // The geoid model is credited only if a dataset was actually converted with it.
+  if (guard.entries().some((e) => e.treatment === 'geoid-subtracted-once')) {
+    usedAttributions.add(config.verticalDatum.geoidAttributionId);
+  }
   for (const s of config.stationHeroAnchors) {
     usedAttributions.add(s.coordinateAttributionId);
   }
@@ -374,10 +378,7 @@ export async function compileCityPack(options: CompilePackOptions): Promise<Comp
     },
   };
   const validated = parsePackManifest(manifest);
-  await options.writer.write(
-    PACK_MANIFEST_FILE,
-    new TextEncoder().encode(`${JSON.stringify(validated, null, 2)}\n`),
-  );
+  await options.writer.write(PACK_MANIFEST_FILE, new TextEncoder().encode(formatJson(validated)));
   return { manifest: validated, tiles };
 }
 

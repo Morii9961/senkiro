@@ -1,0 +1,3805 @@
+{
+  "schema": "senkiro.city-3d-pack/1",
+  "cityId": "tokyo-yamanote-west",
+  "displayName": {
+    "ja": "山手線西側 新宿・原宿・渋谷",
+    "en": "Yamanote Line West: Shinjuku, Harajuku, Shibuya"
+  },
+  "epsg": 6677,
+  "tileSizeM": 256,
+  "generatedAt": "2026-12-22",
+  "compiler": {
+    "name": "@senkiro/city-3d-compiler",
+    "version": "0.1.0"
+  },
+  "scope": {
+    "kind": "corridor",
+    "bufferM": 300,
+    "corridorIds": ["jr-yamanote-shinjuku-shibuya"]
+  },
+  "origin": {
+    "lonLat": [139.70275, 35.67156],
+    "easting": -11821.322280842262,
+    "northing": -36430.875889820105
+  },
+  "layout": {
+    "tileDir": "tiles/{tx}_{ty}",
+    "mesh": "tile.senk3d",
+    "terrain": "terrain.bin",
+    "giProbes": "gi-probes.bin",
+    "ortho": "r_{tx}_{ty}.jpg"
+  },
+  "conventions": {
+    "axes": "Tile-local metres (east, north) from the tile south-west corner on the zone plane, up = orthometric T.P. metres; scene axes via enuToSceneXYZ (+X east, +Y up, -Z north).",
+    "terrainTriangulation": "sw-ne",
+    "drapeOffsetsM": {
+      "rail": 0.03,
+      "water": 0.04,
+      "road": 0.06,
+      "crosswalk": 0.09,
+      "sidewalk": 0.15,
+      "curbTop": 0.17
+    },
+    "extensionChunks": {
+      "WALK": "sidewalks, footways and pedestrian areas (draped-surface layout of ROAD)",
+      "RAIL": "ground-level railway trackbed corridors (draped-surface layout of ROAD)"
+    },
+    "orthoRows": "north-to-south",
+    "furnitureVariants": {
+      "bench": 1,
+      "vending_machine": 2,
+      "waste_basket": 3,
+      "post_box": 4,
+      "telephone": 5,
+      "fire_hydrant": 6,
+      "bus_stop": 7,
+      "bicycle_parking": 8,
+      "pole": 9,
+      "traffic_signal": 10,
+      "road_sign": 11,
+      "notice_board": 12,
+      "advertising_sign": 13
+    },
+    "instanceYaw": "radians counter-clockwise from grid east; street lights face the nearest road",
+    "facadeClassNote": "aFacade classes are a deterministic inference from PLATEAU bldg:usage and height; PLATEAU does not survey facade materials."
+  },
+  "ortho": {
+    "sizePx": 512,
+    "metersPerPixel": 0.5,
+    "jpegQuality": 72
+  },
+  "gi": {
+    "horizontalSpacingM": 16,
+    "raysPerDirection": 32,
+    "reference": {
+      "sunElevationDeg": 44.711368544847176,
+      "sunAzimuthDeg": 224.71424758817795,
+      "sunIrradiance": [3, 2.88, 2.64],
+      "skyZenithRadiance": [0.33, 0.5, 0.92],
+      "skyHorizonRadiance": [0.72, 0.8, 0.93],
+      "groundAlbedo": 0.2,
+      "roofAlbedo": 0.3,
+      "facadeAlbedo": {
+        "1": 0.35,
+        "2": 0.3,
+        "3": 0.55,
+        "4": 0.22,
+        "5": 0.35,
+        "6": 0.3,
+        "7": 0.12
+      },
+      "note": "Indirect light only (sky + one sun bounce); direct sun is left to the renderer. Equinox, 14:00 apparent solar time at the pack origin."
+    }
+  },
+  "heightLedger": [
+    {
+      "datasetKey": "gsi-dem10b-png/14 (8 tiles)",
+      "sourceKind": "gsi-dem",
+      "treatment": "orthometric-pass-through",
+      "geoidModel": null
+    },
+    {
+      "datasetKey": "gsi-dem5a-png/15 (12 tiles)",
+      "sourceKind": "gsi-dem",
+      "treatment": "orthometric-pass-through",
+      "geoidModel": null
+    },
+    {
+      "datasetKey": "https://assets.cms.plateau.reearth.io/assets/84/48ebed-93d8-4196-bdda-e1db9590d3d1/13104_shinjuku-ku_pref_2025_citygml_1_op.zip#udx/bldg/53394515_bldg_6697_op.gml",
+      "sourceKind": "plateau-citygml",
+      "treatment": "orthometric-pass-through",
+      "geoidModel": null
+    },
+    {
+      "datasetKey": "https://assets.cms.plateau.reearth.io/assets/84/48ebed-93d8-4196-bdda-e1db9590d3d1/13104_shinjuku-ku_pref_2025_citygml_1_op.zip#udx/bldg/53394525_bldg_6697_op.gml",
+      "sourceKind": "plateau-citygml",
+      "treatment": "orthometric-pass-through",
+      "geoidModel": null
+    },
+    {
+      "datasetKey": "https://assets.cms.plateau.reearth.io/assets/84/48ebed-93d8-4196-bdda-e1db9590d3d1/13104_shinjuku-ku_pref_2025_citygml_1_op.zip#udx/bldg/53394526_bldg_6697_op.gml",
+      "sourceKind": "plateau-citygml",
+      "treatment": "orthometric-pass-through",
+      "geoidModel": null
+    },
+    {
+      "datasetKey": "https://assets.cms.plateau.reearth.io/assets/84/48ebed-93d8-4196-bdda-e1db9590d3d1/13104_shinjuku-ku_pref_2025_citygml_1_op.zip#udx/bldg/53394535_bldg_6697_op.gml",
+      "sourceKind": "plateau-citygml",
+      "treatment": "orthometric-pass-through",
+      "geoidModel": null
+    },
+    {
+      "datasetKey": "https://assets.cms.plateau.reearth.io/assets/84/48ebed-93d8-4196-bdda-e1db9590d3d1/13104_shinjuku-ku_pref_2025_citygml_1_op.zip#udx/bldg/53394536_bldg_6697_op.gml",
+      "sourceKind": "plateau-citygml",
+      "treatment": "orthometric-pass-through",
+      "geoidModel": null
+    },
+    {
+      "datasetKey": "https://assets.cms.plateau.reearth.io/assets/84/48ebed-93d8-4196-bdda-e1db9590d3d1/13104_shinjuku-ku_pref_2025_citygml_1_op.zip#udx/frn/53394516_frn_6697_op.gml",
+      "sourceKind": "plateau-citygml",
+      "treatment": "orthometric-pass-through",
+      "geoidModel": null
+    },
+    {
+      "datasetKey": "https://assets.cms.plateau.reearth.io/assets/84/48ebed-93d8-4196-bdda-e1db9590d3d1/13104_shinjuku-ku_pref_2025_citygml_1_op.zip#udx/frn/53394525_frn_6697_op.gml",
+      "sourceKind": "plateau-citygml",
+      "treatment": "orthometric-pass-through",
+      "geoidModel": null
+    },
+    {
+      "datasetKey": "https://assets.cms.plateau.reearth.io/assets/84/48ebed-93d8-4196-bdda-e1db9590d3d1/13104_shinjuku-ku_pref_2025_citygml_1_op.zip#udx/frn/53394526_frn_6697_op.gml",
+      "sourceKind": "plateau-citygml",
+      "treatment": "orthometric-pass-through",
+      "geoidModel": null
+    },
+    {
+      "datasetKey": "https://assets.cms.plateau.reearth.io/assets/84/48ebed-93d8-4196-bdda-e1db9590d3d1/13104_shinjuku-ku_pref_2025_citygml_1_op.zip#udx/frn/53394535_frn_6697_op.gml",
+      "sourceKind": "plateau-citygml",
+      "treatment": "orthometric-pass-through",
+      "geoidModel": null
+    },
+    {
+      "datasetKey": "https://assets.cms.plateau.reearth.io/assets/84/48ebed-93d8-4196-bdda-e1db9590d3d1/13104_shinjuku-ku_pref_2025_citygml_1_op.zip#udx/frn/53394536_frn_6697_op.gml",
+      "sourceKind": "plateau-citygml",
+      "treatment": "orthometric-pass-through",
+      "geoidModel": null
+    },
+    {
+      "datasetKey": "https://assets.cms.plateau.reearth.io/assets/84/48ebed-93d8-4196-bdda-e1db9590d3d1/13104_shinjuku-ku_pref_2025_citygml_1_op.zip#udx/veg/53394536_veg_6697_op.gml",
+      "sourceKind": "plateau-citygml",
+      "treatment": "orthometric-pass-through",
+      "geoidModel": null
+    },
+    {
+      "datasetKey": "https://assets.cms.plateau.reearth.io/assets/fd/21cbf7-ee57-42bb-a445-ea9c46f8c1b3/13113_shibuya-ku_pref_2025_citygml_1_op.zip#udx/bldg/53393585_bldg_6697_op.gml",
+      "sourceKind": "plateau-citygml",
+      "treatment": "orthometric-pass-through",
+      "geoidModel": null
+    },
+    {
+      "datasetKey": "https://assets.cms.plateau.reearth.io/assets/fd/21cbf7-ee57-42bb-a445-ea9c46f8c1b3/13113_shibuya-ku_pref_2025_citygml_1_op.zip#udx/bldg/53393586_bldg_6697_op.gml",
+      "sourceKind": "plateau-citygml",
+      "treatment": "orthometric-pass-through",
+      "geoidModel": null
+    },
+    {
+      "datasetKey": "https://assets.cms.plateau.reearth.io/assets/fd/21cbf7-ee57-42bb-a445-ea9c46f8c1b3/13113_shibuya-ku_pref_2025_citygml_1_op.zip#udx/bldg/53393595_bldg_6697_op.gml",
+      "sourceKind": "plateau-citygml",
+      "treatment": "orthometric-pass-through",
+      "geoidModel": null
+    },
+    {
+      "datasetKey": "https://assets.cms.plateau.reearth.io/assets/fd/21cbf7-ee57-42bb-a445-ea9c46f8c1b3/13113_shibuya-ku_pref_2025_citygml_1_op.zip#udx/bldg/53393596_bldg_6697_op.gml",
+      "sourceKind": "plateau-citygml",
+      "treatment": "orthometric-pass-through",
+      "geoidModel": null
+    },
+    {
+      "datasetKey": "https://assets.cms.plateau.reearth.io/assets/fd/21cbf7-ee57-42bb-a445-ea9c46f8c1b3/13113_shibuya-ku_pref_2025_citygml_1_op.zip#udx/bldg/53394505_bldg_6697_op.gml",
+      "sourceKind": "plateau-citygml",
+      "treatment": "orthometric-pass-through",
+      "geoidModel": null
+    },
+    {
+      "datasetKey": "https://assets.cms.plateau.reearth.io/assets/fd/21cbf7-ee57-42bb-a445-ea9c46f8c1b3/13113_shibuya-ku_pref_2025_citygml_1_op.zip#udx/bldg/53394506_bldg_6697_op.gml",
+      "sourceKind": "plateau-citygml",
+      "treatment": "orthometric-pass-through",
+      "geoidModel": null
+    },
+    {
+      "datasetKey": "https://assets.cms.plateau.reearth.io/assets/fd/21cbf7-ee57-42bb-a445-ea9c46f8c1b3/13113_shibuya-ku_pref_2025_citygml_1_op.zip#udx/bldg/53394515_bldg_6697_op.gml",
+      "sourceKind": "plateau-citygml",
+      "treatment": "orthometric-pass-through",
+      "geoidModel": null
+    },
+    {
+      "datasetKey": "https://assets.cms.plateau.reearth.io/assets/fd/21cbf7-ee57-42bb-a445-ea9c46f8c1b3/13113_shibuya-ku_pref_2025_citygml_1_op.zip#udx/bldg/53394516_bldg_6697_op.gml",
+      "sourceKind": "plateau-citygml",
+      "treatment": "orthometric-pass-through",
+      "geoidModel": null
+    },
+    {
+      "datasetKey": "https://assets.cms.plateau.reearth.io/assets/fd/21cbf7-ee57-42bb-a445-ea9c46f8c1b3/13113_shibuya-ku_pref_2025_citygml_1_op.zip#udx/bldg/53394525_bldg_6697_op.gml",
+      "sourceKind": "plateau-citygml",
+      "treatment": "orthometric-pass-through",
+      "geoidModel": null
+    },
+    {
+      "datasetKey": "https://assets.cms.plateau.reearth.io/assets/fd/21cbf7-ee57-42bb-a445-ea9c46f8c1b3/13113_shibuya-ku_pref_2025_citygml_1_op.zip#udx/bldg/53394526_bldg_6697_op.gml",
+      "sourceKind": "plateau-citygml",
+      "treatment": "orthometric-pass-through",
+      "geoidModel": null
+    },
+    {
+      "datasetKey": "https://assets.cms.plateau.reearth.io/assets/fd/21cbf7-ee57-42bb-a445-ea9c46f8c1b3/13113_shibuya-ku_pref_2025_citygml_1_op.zip#udx/frn/53393586_frn_6697_op.gml",
+      "sourceKind": "plateau-citygml",
+      "treatment": "orthometric-pass-through",
+      "geoidModel": null
+    },
+    {
+      "datasetKey": "https://assets.cms.plateau.reearth.io/assets/fd/21cbf7-ee57-42bb-a445-ea9c46f8c1b3/13113_shibuya-ku_pref_2025_citygml_1_op.zip#udx/frn/53393596_frn_6697_op.gml",
+      "sourceKind": "plateau-citygml",
+      "treatment": "orthometric-pass-through",
+      "geoidModel": null
+    },
+    {
+      "datasetKey": "https://assets.cms.plateau.reearth.io/assets/fd/21cbf7-ee57-42bb-a445-ea9c46f8c1b3/13113_shibuya-ku_pref_2025_citygml_1_op.zip#udx/frn/53394516_frn_6697_op.gml",
+      "sourceKind": "plateau-citygml",
+      "treatment": "orthometric-pass-through",
+      "geoidModel": null
+    },
+    {
+      "datasetKey": "https://assets.cms.plateau.reearth.io/assets/fd/21cbf7-ee57-42bb-a445-ea9c46f8c1b3/13113_shibuya-ku_pref_2025_citygml_1_op.zip#udx/frn/53394525_frn_6697_op.gml",
+      "sourceKind": "plateau-citygml",
+      "treatment": "orthometric-pass-through",
+      "geoidModel": null
+    },
+    {
+      "datasetKey": "https://assets.cms.plateau.reearth.io/assets/fd/21cbf7-ee57-42bb-a445-ea9c46f8c1b3/13113_shibuya-ku_pref_2025_citygml_1_op.zip#udx/frn/53394526_frn_6697_op.gml",
+      "sourceKind": "plateau-citygml",
+      "treatment": "orthometric-pass-through",
+      "geoidModel": null
+    },
+    {
+      "datasetKey": "https://assets.cms.plateau.reearth.io/assets/fd/21cbf7-ee57-42bb-a445-ea9c46f8c1b3/13113_shibuya-ku_pref_2025_citygml_1_op.zip#udx/veg/53393596_veg_6697_op.gml",
+      "sourceKind": "plateau-citygml",
+      "treatment": "orthometric-pass-through",
+      "geoidModel": null
+    }
+  ],
+  "sources": {
+    "plateau": [
+      {
+        "catalogIds": ["13104_bldg_lod2"],
+        "attributionId": "plateau-13104-2025",
+        "kind": "citygml-zip",
+        "url": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/13104-latest/citygml.zip",
+        "resolvedUrl": "https://assets.cms.plateau.reearth.io/assets/84/48ebed-93d8-4196-bdda-e1db9590d3d1/13104_shinjuku-ku_pref_2025_citygml_1_op.zip",
+        "totalBytes": 772891910,
+        "entries": [
+          {
+            "name": "udx/bldg/53394515_bldg_6697_op.gml",
+            "crc32": "bd9fc154",
+            "compressedBytes": 1425213,
+            "uncompressedBytes": 32843690
+          },
+          {
+            "name": "udx/bldg/53394525_bldg_6697_op.gml",
+            "crc32": "17cf4373",
+            "compressedBytes": 9510155,
+            "uncompressedBytes": 94275150
+          },
+          {
+            "name": "udx/bldg/53394526_bldg_6697_op.gml",
+            "crc32": "b6876f8e",
+            "compressedBytes": 6079174,
+            "uncompressedBytes": 62700939
+          },
+          {
+            "name": "udx/bldg/53394535_bldg_6697_op.gml",
+            "crc32": "df4f14a8",
+            "compressedBytes": 11976780,
+            "uncompressedBytes": 124173341
+          },
+          {
+            "name": "udx/bldg/53394536_bldg_6697_op.gml",
+            "crc32": "cfdb591c",
+            "compressedBytes": 13515598,
+            "uncompressedBytes": 138190372
+          }
+        ],
+        "featureCount": 11185
+      },
+      {
+        "catalogIds": ["13113_bldg_lod2"],
+        "attributionId": "plateau-13113-2025",
+        "kind": "citygml-zip",
+        "url": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/13113-latest/citygml.zip",
+        "resolvedUrl": "https://assets.cms.plateau.reearth.io/assets/fd/21cbf7-ee57-42bb-a445-ea9c46f8c1b3/13113_shibuya-ku_pref_2025_citygml_1_op.zip",
+        "totalBytes": 649325272,
+        "entries": [
+          {
+            "name": "udx/bldg/53393585_bldg_6697_op.gml",
+            "crc32": "fa3ba42e",
+            "compressedBytes": 8443118,
+            "uncompressedBytes": 93256591
+          },
+          {
+            "name": "udx/bldg/53393586_bldg_6697_op.gml",
+            "crc32": "59162afc",
+            "compressedBytes": 7198016,
+            "uncompressedBytes": 81500744
+          },
+          {
+            "name": "udx/bldg/53393595_bldg_6697_op.gml",
+            "crc32": "235dfae4",
+            "compressedBytes": 8304207,
+            "uncompressedBytes": 86969338
+          },
+          {
+            "name": "udx/bldg/53393596_bldg_6697_op.gml",
+            "crc32": "46d2d504",
+            "compressedBytes": 10280484,
+            "uncompressedBytes": 102300141
+          },
+          {
+            "name": "udx/bldg/53394505_bldg_6697_op.gml",
+            "crc32": "3fa7b804",
+            "compressedBytes": 530533,
+            "uncompressedBytes": 12433081
+          },
+          {
+            "name": "udx/bldg/53394506_bldg_6697_op.gml",
+            "crc32": "881cc917",
+            "compressedBytes": 1345586,
+            "uncompressedBytes": 32589333
+          },
+          {
+            "name": "udx/bldg/53394515_bldg_6697_op.gml",
+            "crc32": "bd9fc154",
+            "compressedBytes": 1425213,
+            "uncompressedBytes": 32843690
+          },
+          {
+            "name": "udx/bldg/53394516_bldg_6697_op.gml",
+            "crc32": "af07c4a3",
+            "compressedBytes": 1537767,
+            "uncompressedBytes": 31716027
+          },
+          {
+            "name": "udx/bldg/53394525_bldg_6697_op.gml",
+            "crc32": "17cf4373",
+            "compressedBytes": 9510155,
+            "uncompressedBytes": 94275150
+          },
+          {
+            "name": "udx/bldg/53394526_bldg_6697_op.gml",
+            "crc32": "b6876f8e",
+            "compressedBytes": 6079174,
+            "uncompressedBytes": 62700939
+          }
+        ],
+        "featureCount": 14981
+      },
+      {
+        "catalogIds": ["13104_veg_SolitaryVegetationObject_lod3"],
+        "attributionId": "plateau-13104-2025",
+        "kind": "citygml-zip",
+        "url": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/13104-latest/citygml.zip",
+        "resolvedUrl": "https://assets.cms.plateau.reearth.io/assets/84/48ebed-93d8-4196-bdda-e1db9590d3d1/13104_shinjuku-ku_pref_2025_citygml_1_op.zip",
+        "totalBytes": 772891910,
+        "entries": [
+          {
+            "name": "udx/veg/53394536_veg_6697_op.gml",
+            "crc32": "32b5a766",
+            "compressedBytes": 1679529,
+            "uncompressedBytes": 14073521
+          }
+        ],
+        "featureCount": 37
+      },
+      {
+        "catalogIds": ["13113_veg_SolitaryVegetationObject_lod3"],
+        "attributionId": "plateau-13113-2025",
+        "kind": "citygml-zip",
+        "url": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/13113-latest/citygml.zip",
+        "resolvedUrl": "https://assets.cms.plateau.reearth.io/assets/fd/21cbf7-ee57-42bb-a445-ea9c46f8c1b3/13113_shibuya-ku_pref_2025_citygml_1_op.zip",
+        "totalBytes": 649325272,
+        "entries": [
+          {
+            "name": "udx/veg/53393596_veg_6697_op.gml",
+            "crc32": "13eea495",
+            "compressedBytes": 1448288,
+            "uncompressedBytes": 11779910
+          }
+        ],
+        "featureCount": 23
+      },
+      {
+        "catalogIds": ["13104_frn_lod3"],
+        "attributionId": "plateau-13104-2025",
+        "kind": "citygml-zip",
+        "url": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/13104-latest/citygml.zip",
+        "resolvedUrl": "https://assets.cms.plateau.reearth.io/assets/84/48ebed-93d8-4196-bdda-e1db9590d3d1/13104_shinjuku-ku_pref_2025_citygml_1_op.zip",
+        "totalBytes": 772891910,
+        "entries": [
+          {
+            "name": "udx/frn/53394516_frn_6697_op.gml",
+            "crc32": "4cda29c5",
+            "compressedBytes": 438433,
+            "uncompressedBytes": 3193856
+          },
+          {
+            "name": "udx/frn/53394525_frn_6697_op.gml",
+            "crc32": "a3bef17f",
+            "compressedBytes": 206744,
+            "uncompressedBytes": 1487872
+          },
+          {
+            "name": "udx/frn/53394526_frn_6697_op.gml",
+            "crc32": "2df6aef2",
+            "compressedBytes": 4992562,
+            "uncompressedBytes": 43201432
+          },
+          {
+            "name": "udx/frn/53394535_frn_6697_op.gml",
+            "crc32": "f6c54185",
+            "compressedBytes": 341929,
+            "uncompressedBytes": 2490697
+          },
+          {
+            "name": "udx/frn/53394536_frn_6697_op.gml",
+            "crc32": "a8c83979",
+            "compressedBytes": 14984536,
+            "uncompressedBytes": 153007776
+          }
+        ],
+        "featureCount": 5389
+      },
+      {
+        "catalogIds": ["13113_frn_lod3"],
+        "attributionId": "plateau-13113-2025",
+        "kind": "citygml-zip",
+        "url": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/13113-latest/citygml.zip",
+        "resolvedUrl": "https://assets.cms.plateau.reearth.io/assets/fd/21cbf7-ee57-42bb-a445-ea9c46f8c1b3/13113_shibuya-ku_pref_2025_citygml_1_op.zip",
+        "totalBytes": 649325272,
+        "entries": [
+          {
+            "name": "udx/frn/53393586_frn_6697_op.gml",
+            "crc32": "89b3982d",
+            "compressedBytes": 1751657,
+            "uncompressedBytes": 14615306
+          },
+          {
+            "name": "udx/frn/53393596_frn_6697_op.gml",
+            "crc32": "59e4295e",
+            "compressedBytes": 4944218,
+            "uncompressedBytes": 53332156
+          },
+          {
+            "name": "udx/frn/53394516_frn_6697_op.gml",
+            "crc32": "4cda29c5",
+            "compressedBytes": 438433,
+            "uncompressedBytes": 3193856
+          },
+          {
+            "name": "udx/frn/53394525_frn_6697_op.gml",
+            "crc32": "a3bef17f",
+            "compressedBytes": 206744,
+            "uncompressedBytes": 1487872
+          },
+          {
+            "name": "udx/frn/53394526_frn_6697_op.gml",
+            "crc32": "2df6aef2",
+            "compressedBytes": 4992562,
+            "uncompressedBytes": 43201432
+          }
+        ],
+        "featureCount": 2168
+      }
+    ],
+    "plateauFurnitureNotInstanced": {
+      "横断歩道": 190,
+      "車道中央線": 28,
+      "停止線": 106,
+      "規制標示": 205,
+      "車線境界線": 172,
+      "車道外側線": 45,
+      "柵・壁": 3726,
+      "マンホール": 334,
+      "道路標示": 23,
+      "地下出入口": 227,
+      "その他": 92,
+      "点字ブロック": 62,
+      "区画線": 94,
+      "側溝": 27,
+      "料金徴収施設": 25,
+      "指示標示": 1,
+      "アーケード": 15,
+      "道路情報管理施設": 16,
+      "電線共同溝": 24,
+      "視線誘導標": 5,
+      "灯ろう": 1,
+      "立像": 2
+    },
+    "osm": [
+      {
+        "sourceId": "osm-geofabrik-kanto",
+        "kind": "geofabrik-pbf",
+        "url": "https://download.geofabrik.de/asia/japan/kanto/kanto-latest.osm.pbf",
+        "resolvedUrl": "https://download.geofabrik.de/asia/japan/kanto/kanto-261220.osm.pbf",
+        "bytes": 531573486,
+        "replicationTimestamp": "2026-12-20T21:21:20.000Z",
+        "attributionId": "osm-odbl",
+        "nodes": 148035,
+        "ways": 31776,
+        "relations": 1630
+      }
+    ],
+    "gsiDem": [
+      {
+        "id": "gsi-dem5a-png",
+        "product": "dem5a",
+        "tileUrlTemplate": "https://cyberjapandata.gsi.go.jp/xyz/dem5a_png/{z}/{x}/{y}.png",
+        "zoom": 15,
+        "priority": 1,
+        "sourceId": "gsi-dem5a-png",
+        "fetchedTiles": 12,
+        "missingTiles": 0
+      },
+      {
+        "id": "gsi-dem10b-png",
+        "product": "dem10b",
+        "tileUrlTemplate": "https://cyberjapandata.gsi.go.jp/xyz/dem_png/{z}/{x}/{y}.png",
+        "zoom": 14,
+        "priority": 2,
+        "sourceId": "gsi-dem10b-png",
+        "fetchedTiles": 8,
+        "missingTiles": 0
+      }
+    ],
+    "gsiOrtho": {
+      "id": "gsi-seamlessphoto",
+      "tileUrlTemplate": "https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/{z}/{x}/{y}.jpg",
+      "zoom": 18,
+      "fetchedTiles": 392
+    }
+  },
+  "attributions": [
+    {
+      "id": "plateau-13104-2025",
+      "text": "出典：3D都市モデル（Project PLATEAU）新宿区（2025年度）（国土交通省・新宿区）を加工して作成",
+      "url": "https://www.geospatial.jp/ckan/dataset/plateau-13104-shinjuku-ku-2025",
+      "license": "公共データ利用規約（第1.0版）/ CC BY 4.0 互換（PLATEAU Site Policy）"
+    },
+    {
+      "id": "plateau-13113-2025",
+      "text": "出典：3D都市モデル（Project PLATEAU）渋谷区（2025年度）（国土交通省・渋谷区）を加工して作成",
+      "url": "https://www.geospatial.jp/ckan/dataset/plateau-13113-shibuya-ku-2025",
+      "license": "公共データ利用規約（第1.0版）/ CC BY 4.0 互換（PLATEAU Site Policy）"
+    },
+    {
+      "id": "osm-odbl",
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "id": "gsi-dem5a",
+      "text": "出典：国土地理院 地理院タイル（標高タイル・基盤地図情報数値標高モデル DEM5A）を加工して作成",
+      "url": "https://maps.gsi.go.jp/development/ichiran.html",
+      "license": "国土地理院コンテンツ利用規約（公共データ利用規約 第1.0版 準拠）"
+    },
+    {
+      "id": "gsi-dem10b",
+      "text": "出典：国土地理院 地理院タイル（標高タイル・基盤地図情報数値標高モデル DEM10B）を加工して作成",
+      "url": "https://maps.gsi.go.jp/development/ichiran.html",
+      "license": "国土地理院コンテンツ利用規約（公共データ利用規約 第1.0版 準拠）"
+    },
+    {
+      "id": "gsi-seamlessphoto",
+      "text": "出典：国土地理院 地理院タイル（全国最新写真（シームレス））",
+      "url": "https://maps.gsi.go.jp/development/ichiran.html",
+      "license": "国土地理院コンテンツ利用規約（公共データ利用規約 第1.0版 準拠）"
+    },
+    {
+      "id": "mlit-ksj-n02-24",
+      "text": "出典：国土数値情報（鉄道データ N02-24）（国土交通省）を加工して作成",
+      "url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2024.html",
+      "license": "公共データ利用規約（第1.0版）/ CC BY 4.0 互換"
+    }
+  ],
+  "tiles": [
+    {
+      "key": "6677/-48_-150",
+      "tx": -48,
+      "ty": -150,
+      "heightRangeM": [21.39, 94.08],
+      "files": {
+        "mesh": {
+          "path": "tiles/-48_-150/tile.senk3d",
+          "bytes": 903664,
+          "crc32": "cb1acb05"
+        },
+        "terrain": {
+          "path": "tiles/-48_-150/terrain.bin",
+          "bytes": 11388,
+          "crc32": "33184260"
+        },
+        "giProbes": {
+          "path": "tiles/-48_-150/gi-probes.bin",
+          "bytes": 171268,
+          "crc32": "94775694"
+        },
+        "ortho": {
+          "path": "tiles/-48_-150/r_-48_-150.jpg",
+          "bytes": 63514,
+          "crc32": "3b54a8c9"
+        }
+      },
+      "attributionIds": ["gsi-dem5a", "gsi-seamlessphoto", "osm-odbl", "plateau-13113-2025"],
+      "stats": {
+        "buildings": 157,
+        "buildingTriangles": 10328,
+        "skirtQuads": 476,
+        "buildingLods": {
+          "lod2": 131,
+          "lod1": 26
+        },
+        "roadTriangles": 6288,
+        "sidewalkTriangles": 2464,
+        "crosswalkTriangles": 391,
+        "curbTriangles": 1592,
+        "railTriangles": 0,
+        "waterTriangles": 0,
+        "instances": {
+          "streetlight": 0,
+          "tree": 0,
+          "furniture": 2
+        },
+        "terrainSamplesBySource": {
+          "gsi-dem5a-png": 2809,
+          "gsi-dem10b-png": 0
+        },
+        "terrainNoData": 0,
+        "drapeNoDataPieces": 0,
+        "giProbes": 4624,
+        "giValidProbes": 4130,
+        "giDims": [17, 17, 16],
+        "giMeanSkyVisibility": 0.471
+      }
+    },
+    {
+      "key": "6677/-47_-150",
+      "tx": -47,
+      "ty": -150,
+      "heightRangeM": [16.54, 154.78],
+      "files": {
+        "mesh": {
+          "path": "tiles/-47_-150/tile.senk3d",
+          "bytes": 1055652,
+          "crc32": "bab13d77"
+        },
+        "terrain": {
+          "path": "tiles/-47_-150/terrain.bin",
+          "bytes": 11388,
+          "crc32": "e402d8a5"
+        },
+        "giProbes": {
+          "path": "tiles/-47_-150/gi-probes.bin",
+          "bytes": 171268,
+          "crc32": "cf588858"
+        },
+        "ortho": {
+          "path": "tiles/-47_-150/r_-47_-150.jpg",
+          "bytes": 59657,
+          "crc32": "56273d22"
+        }
+      },
+      "attributionIds": ["gsi-dem5a", "gsi-seamlessphoto", "osm-odbl", "plateau-13113-2025"],
+      "stats": {
+        "buildings": 168,
+        "buildingTriangles": 14025,
+        "skirtQuads": 870,
+        "buildingLods": {
+          "lod2": 158,
+          "lod1": 10
+        },
+        "roadTriangles": 6666,
+        "sidewalkTriangles": 1390,
+        "crosswalkTriangles": 322,
+        "curbTriangles": 916,
+        "railTriangles": 252,
+        "waterTriangles": 0,
+        "instances": {
+          "streetlight": 0,
+          "tree": 0,
+          "furniture": 2
+        },
+        "terrainSamplesBySource": {
+          "gsi-dem5a-png": 2809,
+          "gsi-dem10b-png": 0
+        },
+        "terrainNoData": 0,
+        "drapeNoDataPieces": 0,
+        "giProbes": 4624,
+        "giValidProbes": 4102,
+        "giDims": [17, 17, 16],
+        "giMeanSkyVisibility": 0.452
+      }
+    },
+    {
+      "key": "6677/-46_-150",
+      "tx": -46,
+      "ty": -150,
+      "heightRangeM": [9.59, 82.5],
+      "files": {
+        "mesh": {
+          "path": "tiles/-46_-150/tile.senk3d",
+          "bytes": 919984,
+          "crc32": "d47b4e1d"
+        },
+        "terrain": {
+          "path": "tiles/-46_-150/terrain.bin",
+          "bytes": 11400,
+          "crc32": "c52addad"
+        },
+        "giProbes": {
+          "path": "tiles/-46_-150/gi-probes.bin",
+          "bytes": 171284,
+          "crc32": "3e3ea098"
+        },
+        "ortho": {
+          "path": "tiles/-46_-150/r_-46_-150.jpg",
+          "bytes": 62949,
+          "crc32": "ae9791ff"
+        }
+      },
+      "attributionIds": [
+        "gsi-dem10b",
+        "gsi-dem5a",
+        "gsi-seamlessphoto",
+        "osm-odbl",
+        "plateau-13113-2025"
+      ],
+      "stats": {
+        "buildings": 131,
+        "buildingTriangles": 9198,
+        "skirtQuads": 663,
+        "buildingLods": {
+          "lod2": 131
+        },
+        "roadTriangles": 5743,
+        "sidewalkTriangles": 3420,
+        "crosswalkTriangles": 146,
+        "curbTriangles": 1686,
+        "railTriangles": 3210,
+        "waterTriangles": 460,
+        "instances": {
+          "streetlight": 0,
+          "tree": 2,
+          "furniture": 4
+        },
+        "terrainSamplesBySource": {
+          "gsi-dem5a-png": 2756,
+          "gsi-dem10b-png": 53
+        },
+        "terrainNoData": 0,
+        "drapeNoDataPieces": 0,
+        "giProbes": 4624,
+        "giValidProbes": 4129,
+        "giDims": [17, 17, 16],
+        "giMeanSkyVisibility": 0.468
+      }
+    },
+    {
+      "key": "6677/-48_-149",
+      "tx": -48,
+      "ty": -149,
+      "heightRangeM": [15.57, 212.02],
+      "files": {
+        "mesh": {
+          "path": "tiles/-48_-149/tile.senk3d",
+          "bytes": 1034120,
+          "crc32": "2ae76e8b"
+        },
+        "terrain": {
+          "path": "tiles/-48_-149/terrain.bin",
+          "bytes": 11388,
+          "crc32": "660ab92e"
+        },
+        "giProbes": {
+          "path": "tiles/-48_-149/gi-probes.bin",
+          "bytes": 171268,
+          "crc32": "ab6f0e9e"
+        },
+        "ortho": {
+          "path": "tiles/-48_-149/r_-48_-149.jpg",
+          "bytes": 57331,
+          "crc32": "d2f97365"
+        }
+      },
+      "attributionIds": ["gsi-dem5a", "gsi-seamlessphoto", "osm-odbl", "plateau-13113-2025"],
+      "stats": {
+        "buildings": 100,
+        "buildingTriangles": 10129,
+        "skirtQuads": 352,
+        "buildingLods": {
+          "lod2": 100
+        },
+        "roadTriangles": 7442,
+        "sidewalkTriangles": 4648,
+        "crosswalkTriangles": 166,
+        "curbTriangles": 4015,
+        "railTriangles": 72,
+        "waterTriangles": 0,
+        "instances": {
+          "streetlight": 0,
+          "tree": 0,
+          "furniture": 13
+        },
+        "terrainSamplesBySource": {
+          "gsi-dem5a-png": 2809,
+          "gsi-dem10b-png": 0
+        },
+        "terrainNoData": 0,
+        "drapeNoDataPieces": 0,
+        "giProbes": 4624,
+        "giValidProbes": 3903,
+        "giDims": [17, 17, 16],
+        "giMeanSkyVisibility": 0.444
+      }
+    },
+    {
+      "key": "6677/-47_-149",
+      "tx": -47,
+      "ty": -149,
+      "heightRangeM": [11.92, 243.64],
+      "files": {
+        "mesh": {
+          "path": "tiles/-47_-149/tile.senk3d",
+          "bytes": 868536,
+          "crc32": "5b575d5b"
+        },
+        "terrain": {
+          "path": "tiles/-47_-149/terrain.bin",
+          "bytes": 11388,
+          "crc32": "caecf2d5"
+        },
+        "giProbes": {
+          "path": "tiles/-47_-149/gi-probes.bin",
+          "bytes": 171268,
+          "crc32": "04e5ca69"
+        },
+        "ortho": {
+          "path": "tiles/-47_-149/r_-47_-149.jpg",
+          "bytes": 60390,
+          "crc32": "e65c9364"
+        }
+      },
+      "attributionIds": ["gsi-dem5a", "gsi-seamlessphoto", "osm-odbl", "plateau-13113-2025"],
+      "stats": {
+        "buildings": 57,
+        "buildingTriangles": 6118,
+        "skirtQuads": 234,
+        "buildingLods": {
+          "lod2": 57
+        },
+        "roadTriangles": 8910,
+        "sidewalkTriangles": 4380,
+        "crosswalkTriangles": 353,
+        "curbTriangles": 2178,
+        "railTriangles": 3037,
+        "waterTriangles": 8,
+        "instances": {
+          "streetlight": 2,
+          "tree": 0,
+          "furniture": 66
+        },
+        "terrainSamplesBySource": {
+          "gsi-dem5a-png": 2809,
+          "gsi-dem10b-png": 0
+        },
+        "terrainNoData": 0,
+        "drapeNoDataPieces": 0,
+        "giProbes": 4624,
+        "giValidProbes": 3809,
+        "giDims": [17, 17, 16],
+        "giMeanSkyVisibility": 0.404
+      }
+    },
+    {
+      "key": "6677/-46_-149",
+      "tx": -46,
+      "ty": -149,
+      "heightRangeM": [10.88, 102.34],
+      "files": {
+        "mesh": {
+          "path": "tiles/-46_-149/tile.senk3d",
+          "bytes": 892000,
+          "crc32": "846a7252"
+        },
+        "terrain": {
+          "path": "tiles/-46_-149/terrain.bin",
+          "bytes": 11400,
+          "crc32": "5b344e56"
+        },
+        "giProbes": {
+          "path": "tiles/-46_-149/gi-probes.bin",
+          "bytes": 171284,
+          "crc32": "a9a95aab"
+        },
+        "ortho": {
+          "path": "tiles/-46_-149/r_-46_-149.jpg",
+          "bytes": 61220,
+          "crc32": "60840e77"
+        }
+      },
+      "attributionIds": [
+        "gsi-dem10b",
+        "gsi-dem5a",
+        "gsi-seamlessphoto",
+        "osm-odbl",
+        "plateau-13113-2025"
+      ],
+      "stats": {
+        "buildings": 105,
+        "buildingTriangles": 7799,
+        "skirtQuads": 94,
+        "buildingLods": {
+          "lod2": 105
+        },
+        "roadTriangles": 8299,
+        "sidewalkTriangles": 4546,
+        "crosswalkTriangles": 447,
+        "curbTriangles": 2372,
+        "railTriangles": 28,
+        "waterTriangles": 543,
+        "instances": {
+          "streetlight": 0,
+          "tree": 3,
+          "furniture": 24
+        },
+        "terrainSamplesBySource": {
+          "gsi-dem5a-png": 2727,
+          "gsi-dem10b-png": 82
+        },
+        "terrainNoData": 0,
+        "drapeNoDataPieces": 0,
+        "giProbes": 4624,
+        "giValidProbes": 4159,
+        "giDims": [17, 17, 16],
+        "giMeanSkyVisibility": 0.453
+      }
+    },
+    {
+      "key": "6677/-48_-148",
+      "tx": -48,
+      "ty": -148,
+      "heightRangeM": [14.99, 83.1],
+      "files": {
+        "mesh": {
+          "path": "tiles/-48_-148/tile.senk3d",
+          "bytes": 1513712,
+          "crc32": "78129725"
+        },
+        "terrain": {
+          "path": "tiles/-48_-148/terrain.bin",
+          "bytes": 11388,
+          "crc32": "8df6d075"
+        },
+        "giProbes": {
+          "path": "tiles/-48_-148/gi-probes.bin",
+          "bytes": 171268,
+          "crc32": "b95d8202"
+        },
+        "ortho": {
+          "path": "tiles/-48_-148/r_-48_-148.jpg",
+          "bytes": 60447,
+          "crc32": "1b1a4aa5"
+        }
+      },
+      "attributionIds": ["gsi-dem5a", "gsi-seamlessphoto", "osm-odbl", "plateau-13113-2025"],
+      "stats": {
+        "buildings": 162,
+        "buildingTriangles": 16092,
+        "skirtQuads": 510,
+        "buildingLods": {
+          "lod2": 162
+        },
+        "roadTriangles": 9830,
+        "sidewalkTriangles": 7917,
+        "crosswalkTriangles": 957,
+        "curbTriangles": 3471,
+        "railTriangles": 0,
+        "waterTriangles": 0,
+        "instances": {
+          "streetlight": 0,
+          "tree": 0,
+          "furniture": 15
+        },
+        "terrainSamplesBySource": {
+          "gsi-dem5a-png": 2809,
+          "gsi-dem10b-png": 0
+        },
+        "terrainNoData": 0,
+        "drapeNoDataPieces": 0,
+        "giProbes": 4624,
+        "giValidProbes": 4125,
+        "giDims": [17, 17, 16],
+        "giMeanSkyVisibility": 0.47
+      }
+    },
+    {
+      "key": "6677/-47_-148",
+      "tx": -47,
+      "ty": -148,
+      "heightRangeM": [14.21, 71.32],
+      "files": {
+        "mesh": {
+          "path": "tiles/-47_-148/tile.senk3d",
+          "bytes": 980256,
+          "crc32": "574c1842"
+        },
+        "terrain": {
+          "path": "tiles/-47_-148/terrain.bin",
+          "bytes": 11388,
+          "crc32": "474e0405"
+        },
+        "giProbes": {
+          "path": "tiles/-47_-148/gi-probes.bin",
+          "bytes": 171268,
+          "crc32": "05fbbba3"
+        },
+        "ortho": {
+          "path": "tiles/-47_-148/r_-47_-148.jpg",
+          "bytes": 53907,
+          "crc32": "a988cd34"
+        }
+      },
+      "attributionIds": ["gsi-dem5a", "gsi-seamlessphoto", "osm-odbl", "plateau-13113-2025"],
+      "stats": {
+        "buildings": 71,
+        "buildingTriangles": 5955,
+        "skirtQuads": 260,
+        "buildingLods": {
+          "lod2": 71
+        },
+        "roadTriangles": 7666,
+        "sidewalkTriangles": 9740,
+        "crosswalkTriangles": 790,
+        "curbTriangles": 2944,
+        "railTriangles": 2071,
+        "waterTriangles": 0,
+        "instances": {
+          "streetlight": 63,
+          "tree": 24,
+          "furniture": 223
+        },
+        "terrainSamplesBySource": {
+          "gsi-dem5a-png": 2809,
+          "gsi-dem10b-png": 0
+        },
+        "terrainNoData": 0,
+        "drapeNoDataPieces": 0,
+        "giProbes": 4624,
+        "giValidProbes": 4071,
+        "giDims": [17, 17, 16],
+        "giMeanSkyVisibility": 0.449
+      }
+    },
+    {
+      "key": "6677/-46_-148",
+      "tx": -46,
+      "ty": -148,
+      "heightRangeM": [15.96, 202],
+      "files": {
+        "mesh": {
+          "path": "tiles/-46_-148/tile.senk3d",
+          "bytes": 797900,
+          "crc32": "c3a0fefb"
+        },
+        "terrain": {
+          "path": "tiles/-46_-148/terrain.bin",
+          "bytes": 11388,
+          "crc32": "667700cf"
+        },
+        "giProbes": {
+          "path": "tiles/-46_-148/gi-probes.bin",
+          "bytes": 171268,
+          "crc32": "98a9083d"
+        },
+        "ortho": {
+          "path": "tiles/-46_-148/r_-46_-148.jpg",
+          "bytes": 58956,
+          "crc32": "e2a968fe"
+        }
+      },
+      "attributionIds": ["gsi-dem5a", "gsi-seamlessphoto", "osm-odbl", "plateau-13113-2025"],
+      "stats": {
+        "buildings": 83,
+        "buildingTriangles": 8031,
+        "skirtQuads": 216,
+        "buildingLods": {
+          "lod2": 83
+        },
+        "roadTriangles": 7039,
+        "sidewalkTriangles": 3661,
+        "crosswalkTriangles": 377,
+        "curbTriangles": 1550,
+        "railTriangles": 0,
+        "waterTriangles": 0,
+        "instances": {
+          "streetlight": 6,
+          "tree": 10,
+          "furniture": 15
+        },
+        "terrainSamplesBySource": {
+          "gsi-dem5a-png": 2809,
+          "gsi-dem10b-png": 0
+        },
+        "terrainNoData": 0,
+        "drapeNoDataPieces": 0,
+        "giProbes": 4624,
+        "giValidProbes": 3884,
+        "giDims": [17, 17, 16],
+        "giMeanSkyVisibility": 0.442
+      }
+    },
+    {
+      "key": "6677/-48_-147",
+      "tx": -48,
+      "ty": -147,
+      "heightRangeM": [16.42, 124.8],
+      "files": {
+        "mesh": {
+          "path": "tiles/-48_-147/tile.senk3d",
+          "bytes": 1093960,
+          "crc32": "08388be0"
+        },
+        "terrain": {
+          "path": "tiles/-48_-147/terrain.bin",
+          "bytes": 11388,
+          "crc32": "1e4f32bb"
+        },
+        "giProbes": {
+          "path": "tiles/-48_-147/gi-probes.bin",
+          "bytes": 171268,
+          "crc32": "2809cca0"
+        },
+        "ortho": {
+          "path": "tiles/-48_-147/r_-48_-147.jpg",
+          "bytes": 63473,
+          "crc32": "a8b2ff12"
+        }
+      },
+      "attributionIds": ["gsi-dem5a", "gsi-seamlessphoto", "osm-odbl", "plateau-13113-2025"],
+      "stats": {
+        "buildings": 126,
+        "buildingTriangles": 12657,
+        "skirtQuads": 348,
+        "buildingLods": {
+          "lod2": 126
+        },
+        "roadTriangles": 6975,
+        "sidewalkTriangles": 3592,
+        "crosswalkTriangles": 826,
+        "curbTriangles": 1874,
+        "railTriangles": 0,
+        "waterTriangles": 0,
+        "instances": {
+          "streetlight": 0,
+          "tree": 0,
+          "furniture": 13
+        },
+        "terrainSamplesBySource": {
+          "gsi-dem5a-png": 2809,
+          "gsi-dem10b-png": 0
+        },
+        "terrainNoData": 0,
+        "drapeNoDataPieces": 0,
+        "giProbes": 4624,
+        "giValidProbes": 3938,
+        "giDims": [17, 17, 16],
+        "giMeanSkyVisibility": 0.454
+      }
+    },
+    {
+      "key": "6677/-47_-147",
+      "tx": -47,
+      "ty": -147,
+      "heightRangeM": [13.69, 89.15],
+      "files": {
+        "mesh": {
+          "path": "tiles/-47_-147/tile.senk3d",
+          "bytes": 745572,
+          "crc32": "9f7d1344"
+        },
+        "terrain": {
+          "path": "tiles/-47_-147/terrain.bin",
+          "bytes": 11388,
+          "crc32": "f1f9772f"
+        },
+        "giProbes": {
+          "path": "tiles/-47_-147/gi-probes.bin",
+          "bytes": 171268,
+          "crc32": "0c2dda44"
+        },
+        "ortho": {
+          "path": "tiles/-47_-147/r_-47_-147.jpg",
+          "bytes": 59310,
+          "crc32": "779ca09d"
+        }
+      },
+      "attributionIds": ["gsi-dem5a", "gsi-seamlessphoto", "osm-odbl", "plateau-13113-2025"],
+      "stats": {
+        "buildings": 71,
+        "buildingTriangles": 7680,
+        "skirtQuads": 148,
+        "buildingLods": {
+          "lod2": 71
+        },
+        "roadTriangles": 4529,
+        "sidewalkTriangles": 2986,
+        "crosswalkTriangles": 891,
+        "curbTriangles": 1558,
+        "railTriangles": 1092,
+        "waterTriangles": 0,
+        "instances": {
+          "streetlight": 39,
+          "tree": 14,
+          "furniture": 58
+        },
+        "terrainSamplesBySource": {
+          "gsi-dem5a-png": 2809,
+          "gsi-dem10b-png": 0
+        },
+        "terrainNoData": 0,
+        "drapeNoDataPieces": 0,
+        "giProbes": 4624,
+        "giValidProbes": 3912,
+        "giDims": [17, 17, 16],
+        "giMeanSkyVisibility": 0.434
+      }
+    },
+    {
+      "key": "6677/-46_-147",
+      "tx": -46,
+      "ty": -147,
+      "heightRangeM": [16.33, 138.5],
+      "files": {
+        "mesh": {
+          "path": "tiles/-46_-147/tile.senk3d",
+          "bytes": 814396,
+          "crc32": "93adb165"
+        },
+        "terrain": {
+          "path": "tiles/-46_-147/terrain.bin",
+          "bytes": 11388,
+          "crc32": "fbb0b4e4"
+        },
+        "giProbes": {
+          "path": "tiles/-46_-147/gi-probes.bin",
+          "bytes": 160576,
+          "crc32": "2de1188a"
+        },
+        "ortho": {
+          "path": "tiles/-46_-147/r_-46_-147.jpg",
+          "bytes": 61322,
+          "crc32": "b2407ae1"
+        }
+      },
+      "attributionIds": ["gsi-dem5a", "gsi-seamlessphoto", "osm-odbl", "plateau-13113-2025"],
+      "stats": {
+        "buildings": 104,
+        "buildingTriangles": 10750,
+        "skirtQuads": 294,
+        "buildingLods": {
+          "lod2": 104
+        },
+        "roadTriangles": 4652,
+        "sidewalkTriangles": 1541,
+        "crosswalkTriangles": 282,
+        "curbTriangles": 872,
+        "railTriangles": 0,
+        "waterTriangles": 0,
+        "instances": {
+          "streetlight": 0,
+          "tree": 0,
+          "furniture": 1
+        },
+        "terrainSamplesBySource": {
+          "gsi-dem5a-png": 2809,
+          "gsi-dem10b-png": 0
+        },
+        "terrainNoData": 0,
+        "drapeNoDataPieces": 0,
+        "giProbes": 4335,
+        "giValidProbes": 3564,
+        "giDims": [17, 17, 15],
+        "giMeanSkyVisibility": 0.428
+      }
+    },
+    {
+      "key": "6677/-48_-146",
+      "tx": -48,
+      "ty": -146,
+      "heightRangeM": [21.18, 176.29],
+      "files": {
+        "mesh": {
+          "path": "tiles/-48_-146/tile.senk3d",
+          "bytes": 836140,
+          "crc32": "7c70c260"
+        },
+        "terrain": {
+          "path": "tiles/-48_-146/terrain.bin",
+          "bytes": 11388,
+          "crc32": "8728cf45"
+        },
+        "giProbes": {
+          "path": "tiles/-48_-146/gi-probes.bin",
+          "bytes": 171268,
+          "crc32": "14fd8dcd"
+        },
+        "ortho": {
+          "path": "tiles/-48_-146/r_-48_-146.jpg",
+          "bytes": 59238,
+          "crc32": "1a047315"
+        }
+      },
+      "attributionIds": ["gsi-dem5a", "gsi-seamlessphoto", "osm-odbl", "plateau-13113-2025"],
+      "stats": {
+        "buildings": 94,
+        "buildingTriangles": 7961,
+        "skirtQuads": 304,
+        "buildingLods": {
+          "lod2": 93,
+          "lod1": 1
+        },
+        "roadTriangles": 6505,
+        "sidewalkTriangles": 5175,
+        "crosswalkTriangles": 432,
+        "curbTriangles": 2040,
+        "railTriangles": 0,
+        "waterTriangles": 0,
+        "instances": {
+          "streetlight": 0,
+          "tree": 24,
+          "furniture": 11
+        },
+        "terrainSamplesBySource": {
+          "gsi-dem5a-png": 2809,
+          "gsi-dem10b-png": 0
+        },
+        "terrainNoData": 0,
+        "drapeNoDataPieces": 0,
+        "giProbes": 4624,
+        "giValidProbes": 3951,
+        "giDims": [17, 17, 16],
+        "giMeanSkyVisibility": 0.456
+      }
+    },
+    {
+      "key": "6677/-47_-146",
+      "tx": -47,
+      "ty": -146,
+      "heightRangeM": [15.07, 98.66],
+      "files": {
+        "mesh": {
+          "path": "tiles/-47_-146/tile.senk3d",
+          "bytes": 947868,
+          "crc32": "a636f8b4"
+        },
+        "terrain": {
+          "path": "tiles/-47_-146/terrain.bin",
+          "bytes": 11388,
+          "crc32": "4585af50"
+        },
+        "giProbes": {
+          "path": "tiles/-47_-146/gi-probes.bin",
+          "bytes": 171268,
+          "crc32": "48605110"
+        },
+        "ortho": {
+          "path": "tiles/-47_-146/r_-47_-146.jpg",
+          "bytes": 57848,
+          "crc32": "ab85d046"
+        }
+      },
+      "attributionIds": ["gsi-dem5a", "gsi-seamlessphoto", "osm-odbl", "plateau-13113-2025"],
+      "stats": {
+        "buildings": 132,
+        "buildingTriangles": 9493,
+        "skirtQuads": 271,
+        "buildingLods": {
+          "lod1": 47,
+          "lod2": 85
+        },
+        "roadTriangles": 6538,
+        "sidewalkTriangles": 3717,
+        "crosswalkTriangles": 624,
+        "curbTriangles": 2399,
+        "railTriangles": 1559,
+        "waterTriangles": 0,
+        "instances": {
+          "streetlight": 0,
+          "tree": 0,
+          "furniture": 6
+        },
+        "terrainSamplesBySource": {
+          "gsi-dem5a-png": 2809,
+          "gsi-dem10b-png": 0
+        },
+        "terrainNoData": 0,
+        "drapeNoDataPieces": 0,
+        "giProbes": 4624,
+        "giValidProbes": 3999,
+        "giDims": [17, 17, 16],
+        "giMeanSkyVisibility": 0.444
+      }
+    },
+    {
+      "key": "6677/-46_-146",
+      "tx": -46,
+      "ty": -146,
+      "heightRangeM": [15.07, 48.31],
+      "files": {
+        "mesh": {
+          "path": "tiles/-46_-146/tile.senk3d",
+          "bytes": 676508,
+          "crc32": "ff95d5be"
+        },
+        "terrain": {
+          "path": "tiles/-46_-146/terrain.bin",
+          "bytes": 11388,
+          "crc32": "27051762"
+        },
+        "giProbes": {
+          "path": "tiles/-46_-146/gi-probes.bin",
+          "bytes": 160576,
+          "crc32": "625ff624"
+        },
+        "ortho": {
+          "path": "tiles/-46_-146/r_-46_-146.jpg",
+          "bytes": 67525,
+          "crc32": "ca3ddd3c"
+        }
+      },
+      "attributionIds": ["gsi-dem5a", "gsi-seamlessphoto", "osm-odbl", "plateau-13113-2025"],
+      "stats": {
+        "buildings": 233,
+        "buildingTriangles": 6677,
+        "skirtQuads": 393,
+        "buildingLods": {
+          "lod1": 203,
+          "lod2": 30
+        },
+        "roadTriangles": 6307,
+        "sidewalkTriangles": 1336,
+        "crosswalkTriangles": 152,
+        "curbTriangles": 1809,
+        "railTriangles": 0,
+        "waterTriangles": 0,
+        "instances": {
+          "streetlight": 0,
+          "tree": 12,
+          "furniture": 2
+        },
+        "terrainSamplesBySource": {
+          "gsi-dem5a-png": 2809,
+          "gsi-dem10b-png": 0
+        },
+        "terrainNoData": 0,
+        "drapeNoDataPieces": 0,
+        "giProbes": 4335,
+        "giValidProbes": 3855,
+        "giDims": [17, 17, 15],
+        "giMeanSkyVisibility": 0.482
+      }
+    },
+    {
+      "key": "6677/-48_-145",
+      "tx": -48,
+      "ty": -145,
+      "heightRangeM": [22.37, 61.3],
+      "files": {
+        "mesh": {
+          "path": "tiles/-48_-145/tile.senk3d",
+          "bytes": 215980,
+          "crc32": "b610c870"
+        },
+        "terrain": {
+          "path": "tiles/-48_-145/terrain.bin",
+          "bytes": 11388,
+          "crc32": "c3a1f03e"
+        },
+        "giProbes": {
+          "path": "tiles/-48_-145/gi-probes.bin",
+          "bytes": 171268,
+          "crc32": "a18a7850"
+        },
+        "ortho": {
+          "path": "tiles/-48_-145/r_-48_-145.jpg",
+          "bytes": 48948,
+          "crc32": "4de5c70c"
+        }
+      },
+      "attributionIds": ["gsi-dem5a", "gsi-seamlessphoto", "osm-odbl", "plateau-13113-2025"],
+      "stats": {
+        "buildings": 10,
+        "buildingTriangles": 901,
+        "skirtQuads": 0,
+        "buildingLods": {
+          "lod1": 7,
+          "lod2": 3
+        },
+        "roadTriangles": 3879,
+        "sidewalkTriangles": 1351,
+        "crosswalkTriangles": 44,
+        "curbTriangles": 538,
+        "railTriangles": 0,
+        "waterTriangles": 0,
+        "instances": {
+          "streetlight": 0,
+          "tree": 53,
+          "furniture": 0
+        },
+        "terrainSamplesBySource": {
+          "gsi-dem5a-png": 2809,
+          "gsi-dem10b-png": 0
+        },
+        "terrainNoData": 0,
+        "drapeNoDataPieces": 0,
+        "giProbes": 4624,
+        "giValidProbes": 4193,
+        "giDims": [17, 17, 16],
+        "giMeanSkyVisibility": 0.492
+      }
+    },
+    {
+      "key": "6677/-47_-145",
+      "tx": -47,
+      "ty": -145,
+      "heightRangeM": [13.55, 66.01],
+      "files": {
+        "mesh": {
+          "path": "tiles/-47_-145/tile.senk3d",
+          "bytes": 265148,
+          "crc32": "df4467db"
+        },
+        "terrain": {
+          "path": "tiles/-47_-145/terrain.bin",
+          "bytes": 11388,
+          "crc32": "2edbce8e"
+        },
+        "giProbes": {
+          "path": "tiles/-47_-145/gi-probes.bin",
+          "bytes": 171268,
+          "crc32": "b7df0aaf"
+        },
+        "ortho": {
+          "path": "tiles/-47_-145/r_-47_-145.jpg",
+          "bytes": 54543,
+          "crc32": "7da1a11c"
+        }
+      },
+      "attributionIds": ["gsi-dem5a", "gsi-seamlessphoto", "osm-odbl", "plateau-13113-2025"],
+      "stats": {
+        "buildings": 41,
+        "buildingTriangles": 1159,
+        "skirtQuads": 117,
+        "buildingLods": {
+          "lod1": 39,
+          "lod2": 2
+        },
+        "roadTriangles": 2804,
+        "sidewalkTriangles": 1780,
+        "crosswalkTriangles": 132,
+        "curbTriangles": 1146,
+        "railTriangles": 1218,
+        "waterTriangles": 0,
+        "instances": {
+          "streetlight": 0,
+          "tree": 2,
+          "furniture": 8
+        },
+        "terrainSamplesBySource": {
+          "gsi-dem5a-png": 2809,
+          "gsi-dem10b-png": 0
+        },
+        "terrainNoData": 0,
+        "drapeNoDataPieces": 0,
+        "giProbes": 4624,
+        "giValidProbes": 3970,
+        "giDims": [17, 17, 16],
+        "giMeanSkyVisibility": 0.475
+      }
+    },
+    {
+      "key": "6677/-46_-145",
+      "tx": -46,
+      "ty": -145,
+      "heightRangeM": [13.96, 65.16],
+      "files": {
+        "mesh": {
+          "path": "tiles/-46_-145/tile.senk3d",
+          "bytes": 911544,
+          "crc32": "c9958140"
+        },
+        "terrain": {
+          "path": "tiles/-46_-145/terrain.bin",
+          "bytes": 11388,
+          "crc32": "c8edf047"
+        },
+        "giProbes": {
+          "path": "tiles/-46_-145/gi-probes.bin",
+          "bytes": 117804,
+          "crc32": "3d381b49"
+        },
+        "ortho": {
+          "path": "tiles/-46_-145/r_-46_-145.jpg",
+          "bytes": 65970,
+          "crc32": "c7751daf"
+        }
+      },
+      "attributionIds": ["gsi-dem5a", "gsi-seamlessphoto", "osm-odbl", "plateau-13113-2025"],
+      "stats": {
+        "buildings": 249,
+        "buildingTriangles": 5543,
+        "skirtQuads": 504,
+        "buildingLods": {
+          "lod1": 249
+        },
+        "roadTriangles": 7622,
+        "sidewalkTriangles": 8095,
+        "crosswalkTriangles": 188,
+        "curbTriangles": 4788,
+        "railTriangles": 0,
+        "waterTriangles": 0,
+        "instances": {
+          "streetlight": 11,
+          "tree": 29,
+          "furniture": 7
+        },
+        "terrainSamplesBySource": {
+          "gsi-dem5a-png": 2809,
+          "gsi-dem10b-png": 0
+        },
+        "terrainNoData": 0,
+        "drapeNoDataPieces": 0,
+        "giProbes": 3179,
+        "giValidProbes": 2497,
+        "giDims": [17, 17, 11],
+        "giMeanSkyVisibility": 0.449
+      }
+    },
+    {
+      "key": "6677/-48_-144",
+      "tx": -48,
+      "ty": -144,
+      "heightRangeM": [32.13, 41.28],
+      "files": {
+        "mesh": {
+          "path": "tiles/-48_-144/tile.senk3d",
+          "bytes": 179156,
+          "crc32": "f4b487fe"
+        },
+        "terrain": {
+          "path": "tiles/-48_-144/terrain.bin",
+          "bytes": 11388,
+          "crc32": "381d4b5f"
+        },
+        "giProbes": {
+          "path": "tiles/-48_-144/gi-probes.bin",
+          "bytes": 64340,
+          "crc32": "db59771f"
+        },
+        "ortho": {
+          "path": "tiles/-48_-144/r_-48_-144.jpg",
+          "bytes": 46885,
+          "crc32": "00f5d6e2"
+        }
+      },
+      "attributionIds": ["gsi-dem5a", "gsi-seamlessphoto", "osm-odbl", "plateau-13113-2025"],
+      "stats": {
+        "buildings": 11,
+        "buildingTriangles": 245,
+        "skirtQuads": 24,
+        "buildingLods": {
+          "lod1": 11
+        },
+        "roadTriangles": 2018,
+        "sidewalkTriangles": 2723,
+        "crosswalkTriangles": 0,
+        "curbTriangles": 1086,
+        "railTriangles": 0,
+        "waterTriangles": 0,
+        "instances": {
+          "streetlight": 1,
+          "tree": 9,
+          "furniture": 8
+        },
+        "terrainSamplesBySource": {
+          "gsi-dem5a-png": 2809,
+          "gsi-dem10b-png": 0
+        },
+        "terrainNoData": 0,
+        "drapeNoDataPieces": 0,
+        "giProbes": 1734,
+        "giValidProbes": 1534,
+        "giDims": [17, 17, 6],
+        "giMeanSkyVisibility": 0.493
+      }
+    },
+    {
+      "key": "6677/-47_-144",
+      "tx": -47,
+      "ty": -144,
+      "heightRangeM": [26.07, 51.79],
+      "files": {
+        "mesh": {
+          "path": "tiles/-47_-144/tile.senk3d",
+          "bytes": 325184,
+          "crc32": "3cf725b5"
+        },
+        "terrain": {
+          "path": "tiles/-47_-144/terrain.bin",
+          "bytes": 11388,
+          "crc32": "d17304cc"
+        },
+        "giProbes": {
+          "path": "tiles/-47_-144/gi-probes.bin",
+          "bytes": 96420,
+          "crc32": "1760d6f7"
+        },
+        "ortho": {
+          "path": "tiles/-47_-144/r_-47_-144.jpg",
+          "bytes": 51801,
+          "crc32": "14c88b95"
+        }
+      },
+      "attributionIds": ["gsi-dem5a", "gsi-seamlessphoto", "osm-odbl", "plateau-13113-2025"],
+      "stats": {
+        "buildings": 22,
+        "buildingTriangles": 538,
+        "skirtQuads": 76,
+        "buildingLods": {
+          "lod1": 22
+        },
+        "roadTriangles": 4738,
+        "sidewalkTriangles": 3680,
+        "crosswalkTriangles": 292,
+        "curbTriangles": 1871,
+        "railTriangles": 0,
+        "waterTriangles": 0,
+        "instances": {
+          "streetlight": 0,
+          "tree": 0,
+          "furniture": 8
+        },
+        "terrainSamplesBySource": {
+          "gsi-dem5a-png": 2809,
+          "gsi-dem10b-png": 0
+        },
+        "terrainNoData": 0,
+        "drapeNoDataPieces": 0,
+        "giProbes": 2601,
+        "giValidProbes": 2121,
+        "giDims": [17, 17, 9],
+        "giMeanSkyVisibility": 0.476
+      }
+    },
+    {
+      "key": "6677/-46_-144",
+      "tx": -46,
+      "ty": -144,
+      "heightRangeM": [18.98, 75.97],
+      "files": {
+        "mesh": {
+          "path": "tiles/-46_-144/tile.senk3d",
+          "bytes": 630532,
+          "crc32": "ea299078"
+        },
+        "terrain": {
+          "path": "tiles/-46_-144/terrain.bin",
+          "bytes": 11388,
+          "crc32": "0bb3b8fb"
+        },
+        "giProbes": {
+          "path": "tiles/-46_-144/gi-probes.bin",
+          "bytes": 149884,
+          "crc32": "0adb843e"
+        },
+        "ortho": {
+          "path": "tiles/-46_-144/r_-46_-144.jpg",
+          "bytes": 66440,
+          "crc32": "3f43da1c"
+        }
+      },
+      "attributionIds": ["gsi-dem5a", "gsi-seamlessphoto", "osm-odbl", "plateau-13113-2025"],
+      "stats": {
+        "buildings": 110,
+        "buildingTriangles": 2989,
+        "skirtQuads": 282,
+        "buildingLods": {
+          "lod1": 110
+        },
+        "roadTriangles": 8026,
+        "sidewalkTriangles": 3942,
+        "crosswalkTriangles": 358,
+        "curbTriangles": 3800,
+        "railTriangles": 0,
+        "waterTriangles": 0,
+        "instances": {
+          "streetlight": 1,
+          "tree": 40,
+          "furniture": 11
+        },
+        "terrainSamplesBySource": {
+          "gsi-dem5a-png": 2809,
+          "gsi-dem10b-png": 0
+        },
+        "terrainNoData": 0,
+        "drapeNoDataPieces": 0,
+        "giProbes": 4046,
+        "giValidProbes": 3426,
+        "giDims": [17, 17, 14],
+        "giMeanSkyVisibility": 0.467
+      }
+    },
+    {
+      "key": "6677/-48_-143",
+      "tx": -48,
+      "ty": -143,
+      "heightRangeM": [25.56, 39.14],
+      "files": {
+        "mesh": {
+          "path": "tiles/-48_-143/tile.senk3d",
+          "bytes": 167088,
+          "crc32": "744a2924"
+        },
+        "terrain": {
+          "path": "tiles/-48_-143/terrain.bin",
+          "bytes": 11400,
+          "crc32": "30818779"
+        },
+        "giProbes": {
+          "path": "tiles/-48_-143/gi-probes.bin",
+          "bytes": 42968,
+          "crc32": "374e3b87"
+        },
+        "ortho": {
+          "path": "tiles/-48_-143/r_-48_-143.jpg",
+          "bytes": 51795,
+          "crc32": "3215030e"
+        }
+      },
+      "attributionIds": [
+        "gsi-dem10b",
+        "gsi-dem5a",
+        "gsi-seamlessphoto",
+        "osm-odbl",
+        "plateau-13113-2025"
+      ],
+      "stats": {
+        "buildings": 5,
+        "buildingTriangles": 313,
+        "skirtQuads": 4,
+        "buildingLods": {
+          "lod1": 5
+        },
+        "roadTriangles": 685,
+        "sidewalkTriangles": 1806,
+        "crosswalkTriangles": 0,
+        "curbTriangles": 934,
+        "railTriangles": 0,
+        "waterTriangles": 2137,
+        "instances": {
+          "streetlight": 1,
+          "tree": 1,
+          "furniture": 1
+        },
+        "terrainSamplesBySource": {
+          "gsi-dem5a-png": 2581,
+          "gsi-dem10b-png": 228
+        },
+        "terrainNoData": 0,
+        "drapeNoDataPieces": 0,
+        "giProbes": 1156,
+        "giValidProbes": 777,
+        "giDims": [17, 17, 4],
+        "giMeanSkyVisibility": 0.495
+      }
+    },
+    {
+      "key": "6677/-47_-143",
+      "tx": -47,
+      "ty": -143,
+      "heightRangeM": [23.28, 61.42],
+      "files": {
+        "mesh": {
+          "path": "tiles/-47_-143/tile.senk3d",
+          "bytes": 282052,
+          "crc32": "8cf9d082"
+        },
+        "terrain": {
+          "path": "tiles/-47_-143/terrain.bin",
+          "bytes": 11400,
+          "crc32": "b984a1d6"
+        },
+        "giProbes": {
+          "path": "tiles/-47_-143/gi-probes.bin",
+          "bytes": 85740,
+          "crc32": "654689a4"
+        },
+        "ortho": {
+          "path": "tiles/-47_-143/r_-47_-143.jpg",
+          "bytes": 54115,
+          "crc32": "59df5ff1"
+        }
+      },
+      "attributionIds": [
+        "gsi-dem10b",
+        "gsi-dem5a",
+        "gsi-seamlessphoto",
+        "osm-odbl",
+        "plateau-13113-2025"
+      ],
+      "stats": {
+        "buildings": 11,
+        "buildingTriangles": 467,
+        "skirtQuads": 12,
+        "buildingLods": {
+          "lod1": 11
+        },
+        "roadTriangles": 1984,
+        "sidewalkTriangles": 3364,
+        "crosswalkTriangles": 176,
+        "curbTriangles": 1774,
+        "railTriangles": 699,
+        "waterTriangles": 1093,
+        "instances": {
+          "streetlight": 0,
+          "tree": 2,
+          "furniture": 6
+        },
+        "terrainSamplesBySource": {
+          "gsi-dem5a-png": 2694,
+          "gsi-dem10b-png": 115
+        },
+        "terrainNoData": 0,
+        "drapeNoDataPieces": 0,
+        "giProbes": 2312,
+        "giValidProbes": 1792,
+        "giDims": [17, 17, 8],
+        "giMeanSkyVisibility": 0.475
+      }
+    },
+    {
+      "key": "6677/-46_-143",
+      "tx": -46,
+      "ty": -143,
+      "heightRangeM": [21.16, 54.7],
+      "files": {
+        "mesh": {
+          "path": "tiles/-46_-143/tile.senk3d",
+          "bytes": 521488,
+          "crc32": "33c6566f"
+        },
+        "terrain": {
+          "path": "tiles/-46_-143/terrain.bin",
+          "bytes": 11388,
+          "crc32": "498ce631"
+        },
+        "giProbes": {
+          "path": "tiles/-46_-143/gi-probes.bin",
+          "bytes": 171268,
+          "crc32": "5253b300"
+        },
+        "ortho": {
+          "path": "tiles/-46_-143/r_-46_-143.jpg",
+          "bytes": 69034,
+          "crc32": "bc22720b"
+        }
+      },
+      "attributionIds": ["gsi-dem5a", "gsi-seamlessphoto", "osm-odbl", "plateau-13113-2025"],
+      "stats": {
+        "buildings": 176,
+        "buildingTriangles": 4781,
+        "skirtQuads": 409,
+        "buildingLods": {
+          "lod1": 176
+        },
+        "roadTriangles": 3593,
+        "sidewalkTriangles": 2749,
+        "crosswalkTriangles": 0,
+        "curbTriangles": 1642,
+        "railTriangles": 0,
+        "waterTriangles": 0,
+        "instances": {
+          "streetlight": 1,
+          "tree": 0,
+          "furniture": 5
+        },
+        "terrainSamplesBySource": {
+          "gsi-dem5a-png": 2809,
+          "gsi-dem10b-png": 0
+        },
+        "terrainNoData": 0,
+        "drapeNoDataPieces": 0,
+        "giProbes": 4624,
+        "giValidProbes": 4011,
+        "giDims": [17, 17, 16],
+        "giMeanSkyVisibility": 0.469
+      }
+    },
+    {
+      "key": "6677/-48_-142",
+      "tx": -48,
+      "ty": -142,
+      "heightRangeM": [25.46, 46.62],
+      "files": {
+        "mesh": {
+          "path": "tiles/-48_-142/tile.senk3d",
+          "bytes": 229648,
+          "crc32": "a260a27d"
+        },
+        "terrain": {
+          "path": "tiles/-48_-142/terrain.bin",
+          "bytes": 11400,
+          "crc32": "83e7febc"
+        },
+        "giProbes": {
+          "path": "tiles/-48_-142/gi-probes.bin",
+          "bytes": 64356,
+          "crc32": "ccb639ac"
+        },
+        "ortho": {
+          "path": "tiles/-48_-142/r_-48_-142.jpg",
+          "bytes": 54263,
+          "crc32": "e56a7c49"
+        }
+      },
+      "attributionIds": [
+        "gsi-dem10b",
+        "gsi-dem5a",
+        "gsi-seamlessphoto",
+        "osm-odbl",
+        "plateau-13113-2025"
+      ],
+      "stats": {
+        "buildings": 5,
+        "buildingTriangles": 135,
+        "skirtQuads": 11,
+        "buildingLods": {
+          "lod1": 5
+        },
+        "roadTriangles": 418,
+        "sidewalkTriangles": 3408,
+        "crosswalkTriangles": 0,
+        "curbTriangles": 2392,
+        "railTriangles": 0,
+        "waterTriangles": 1382,
+        "instances": {
+          "streetlight": 0,
+          "tree": 10,
+          "furniture": 5
+        },
+        "terrainSamplesBySource": {
+          "gsi-dem5a-png": 2575,
+          "gsi-dem10b-png": 234
+        },
+        "terrainNoData": 0,
+        "drapeNoDataPieces": 0,
+        "giProbes": 1734,
+        "giValidProbes": 1313,
+        "giDims": [17, 17, 6],
+        "giMeanSkyVisibility": 0.496
+      }
+    },
+    {
+      "key": "6677/-47_-142",
+      "tx": -47,
+      "ty": -142,
+      "heightRangeM": [25.59, 45.35],
+      "files": {
+        "mesh": {
+          "path": "tiles/-47_-142/tile.senk3d",
+          "bytes": 284344,
+          "crc32": "c4bb1f57"
+        },
+        "terrain": {
+          "path": "tiles/-47_-142/terrain.bin",
+          "bytes": 11400,
+          "crc32": "6c0e90fa"
+        },
+        "giProbes": {
+          "path": "tiles/-47_-142/gi-probes.bin",
+          "bytes": 75048,
+          "crc32": "163992bb"
+        },
+        "ortho": {
+          "path": "tiles/-47_-142/r_-47_-142.jpg",
+          "bytes": 52147,
+          "crc32": "76128ec6"
+        }
+      },
+      "attributionIds": [
+        "gsi-dem10b",
+        "gsi-dem5a",
+        "gsi-seamlessphoto",
+        "osm-odbl",
+        "plateau-13113-2025"
+      ],
+      "stats": {
+        "buildings": 16,
+        "buildingTriangles": 1234,
+        "skirtQuads": 16,
+        "buildingLods": {
+          "lod1": 16
+        },
+        "roadTriangles": 414,
+        "sidewalkTriangles": 3476,
+        "crosswalkTriangles": 0,
+        "curbTriangles": 2020,
+        "railTriangles": 752,
+        "waterTriangles": 597,
+        "instances": {
+          "streetlight": 0,
+          "tree": 7,
+          "furniture": 2
+        },
+        "terrainSamplesBySource": {
+          "gsi-dem5a-png": 2729,
+          "gsi-dem10b-png": 80
+        },
+        "terrainNoData": 0,
+        "drapeNoDataPieces": 0,
+        "giProbes": 2023,
+        "giValidProbes": 1550,
+        "giDims": [17, 17, 7],
+        "giMeanSkyVisibility": 0.493
+      }
+    },
+    {
+      "key": "6677/-46_-142",
+      "tx": -46,
+      "ty": -142,
+      "heightRangeM": [24.11, 56.16],
+      "files": {
+        "mesh": {
+          "path": "tiles/-46_-142/tile.senk3d",
+          "bytes": 439208,
+          "crc32": "eb876057"
+        },
+        "terrain": {
+          "path": "tiles/-46_-142/terrain.bin",
+          "bytes": 11388,
+          "crc32": "88737d2b"
+        },
+        "giProbes": {
+          "path": "tiles/-46_-142/gi-probes.bin",
+          "bytes": 128496,
+          "crc32": "0871a39c"
+        },
+        "ortho": {
+          "path": "tiles/-46_-142/r_-46_-142.jpg",
+          "bytes": 64331,
+          "crc32": "fef6a11a"
+        }
+      },
+      "attributionIds": ["gsi-dem5a", "gsi-seamlessphoto", "osm-odbl", "plateau-13113-2025"],
+      "stats": {
+        "buildings": 93,
+        "buildingTriangles": 2852,
+        "skirtQuads": 249,
+        "buildingLods": {
+          "lod1": 93
+        },
+        "roadTriangles": 4669,
+        "sidewalkTriangles": 2123,
+        "crosswalkTriangles": 212,
+        "curbTriangles": 1054,
+        "railTriangles": 1825,
+        "waterTriangles": 0,
+        "instances": {
+          "streetlight": 0,
+          "tree": 0,
+          "furniture": 3
+        },
+        "terrainSamplesBySource": {
+          "gsi-dem5a-png": 2809,
+          "gsi-dem10b-png": 0
+        },
+        "terrainNoData": 0,
+        "drapeNoDataPieces": 0,
+        "giProbes": 3468,
+        "giValidProbes": 2882,
+        "giDims": [17, 17, 12],
+        "giMeanSkyVisibility": 0.473
+      }
+    },
+    {
+      "key": "6677/-48_-141",
+      "tx": -48,
+      "ty": -141,
+      "heightRangeM": [27.8, 44.23],
+      "files": {
+        "mesh": {
+          "path": "tiles/-48_-141/tile.senk3d",
+          "bytes": 214656,
+          "crc32": "faffed7a"
+        },
+        "terrain": {
+          "path": "tiles/-48_-141/terrain.bin",
+          "bytes": 11400,
+          "crc32": "a1b5009d"
+        },
+        "giProbes": {
+          "path": "tiles/-48_-141/gi-probes.bin",
+          "bytes": 53684,
+          "crc32": "2a8dda16"
+        },
+        "ortho": {
+          "path": "tiles/-48_-141/r_-48_-141.jpg",
+          "bytes": 53482,
+          "crc32": "7d568244"
+        }
+      },
+      "attributionIds": [
+        "gsi-dem10b",
+        "gsi-dem5a",
+        "gsi-seamlessphoto",
+        "osm-odbl",
+        "plateau-13104-2025",
+        "plateau-13113-2025"
+      ],
+      "stats": {
+        "buildings": 28,
+        "buildingTriangles": 1003,
+        "skirtQuads": 68,
+        "buildingLods": {
+          "lod1": 28
+        },
+        "roadTriangles": 264,
+        "sidewalkTriangles": 3524,
+        "crosswalkTriangles": 0,
+        "curbTriangles": 1464,
+        "railTriangles": 0,
+        "waterTriangles": 145,
+        "instances": {
+          "streetlight": 0,
+          "tree": 24,
+          "furniture": 0
+        },
+        "terrainSamplesBySource": {
+          "gsi-dem5a-png": 2803,
+          "gsi-dem10b-png": 6
+        },
+        "terrainNoData": 0,
+        "drapeNoDataPieces": 0,
+        "giProbes": 1445,
+        "giValidProbes": 1079,
+        "giDims": [17, 17, 5],
+        "giMeanSkyVisibility": 0.486
+      }
+    },
+    {
+      "key": "6677/-47_-141",
+      "tx": -47,
+      "ty": -141,
+      "heightRangeM": [28.6, 44.31],
+      "files": {
+        "mesh": {
+          "path": "tiles/-47_-141/tile.senk3d",
+          "bytes": 205856,
+          "crc32": "bc953f9b"
+        },
+        "terrain": {
+          "path": "tiles/-47_-141/terrain.bin",
+          "bytes": 11400,
+          "crc32": "142731fd"
+        },
+        "giProbes": {
+          "path": "tiles/-47_-141/gi-probes.bin",
+          "bytes": 64356,
+          "crc32": "7c0b0d9e"
+        },
+        "ortho": {
+          "path": "tiles/-47_-141/r_-47_-141.jpg",
+          "bytes": 52275,
+          "crc32": "a1f4a5c4"
+        }
+      },
+      "attributionIds": [
+        "gsi-dem10b",
+        "gsi-dem5a",
+        "gsi-seamlessphoto",
+        "osm-odbl",
+        "plateau-13113-2025"
+      ],
+      "stats": {
+        "buildings": 13,
+        "buildingTriangles": 381,
+        "skirtQuads": 54,
+        "buildingLods": {
+          "lod1": 13
+        },
+        "roadTriangles": 980,
+        "sidewalkTriangles": 3204,
+        "crosswalkTriangles": 0,
+        "curbTriangles": 1554,
+        "railTriangles": 0,
+        "waterTriangles": 894,
+        "instances": {
+          "streetlight": 3,
+          "tree": 5,
+          "furniture": 0
+        },
+        "terrainSamplesBySource": {
+          "gsi-dem5a-png": 2734,
+          "gsi-dem10b-png": 75
+        },
+        "terrainNoData": 0,
+        "drapeNoDataPieces": 0,
+        "giProbes": 1734,
+        "giValidProbes": 1409,
+        "giDims": [17, 17, 6],
+        "giMeanSkyVisibility": 0.49
+      }
+    },
+    {
+      "key": "6677/-46_-141",
+      "tx": -46,
+      "ty": -141,
+      "heightRangeM": [26.99, 72.25],
+      "files": {
+        "mesh": {
+          "path": "tiles/-46_-141/tile.senk3d",
+          "bytes": 449648,
+          "crc32": "062168ad"
+        },
+        "terrain": {
+          "path": "tiles/-46_-141/terrain.bin",
+          "bytes": 11400,
+          "crc32": "5d51e623"
+        },
+        "giProbes": {
+          "path": "tiles/-46_-141/gi-probes.bin",
+          "bytes": 107128,
+          "crc32": "b2779236"
+        },
+        "ortho": {
+          "path": "tiles/-46_-141/r_-46_-141.jpg",
+          "bytes": 63246,
+          "crc32": "ba97ac45"
+        }
+      },
+      "attributionIds": [
+        "gsi-dem10b",
+        "gsi-dem5a",
+        "gsi-seamlessphoto",
+        "osm-odbl",
+        "plateau-13113-2025"
+      ],
+      "stats": {
+        "buildings": 145,
+        "buildingTriangles": 3954,
+        "skirtQuads": 263,
+        "buildingLods": {
+          "lod1": 145
+        },
+        "roadTriangles": 4452,
+        "sidewalkTriangles": 220,
+        "crosswalkTriangles": 0,
+        "curbTriangles": 160,
+        "railTriangles": 2738,
+        "waterTriangles": 130,
+        "instances": {
+          "streetlight": 0,
+          "tree": 0,
+          "furniture": 0
+        },
+        "terrainSamplesBySource": {
+          "gsi-dem5a-png": 2784,
+          "gsi-dem10b-png": 25
+        },
+        "terrainNoData": 0,
+        "drapeNoDataPieces": 0,
+        "giProbes": 2890,
+        "giValidProbes": 2382,
+        "giDims": [17, 17, 10],
+        "giMeanSkyVisibility": 0.463
+      }
+    },
+    {
+      "key": "6677/-48_-140",
+      "tx": -48,
+      "ty": -140,
+      "heightRangeM": [28.73, 40.74],
+      "files": {
+        "mesh": {
+          "path": "tiles/-48_-140/tile.senk3d",
+          "bytes": 57080,
+          "crc32": "e07afb70"
+        },
+        "terrain": {
+          "path": "tiles/-48_-140/terrain.bin",
+          "bytes": 11400,
+          "crc32": "2390b90e"
+        },
+        "giProbes": {
+          "path": "tiles/-48_-140/gi-probes.bin",
+          "bytes": 75024,
+          "crc32": "d743b02d"
+        },
+        "ortho": {
+          "path": "tiles/-48_-140/r_-48_-140.jpg",
+          "bytes": 51535,
+          "crc32": "ab573aa7"
+        }
+      },
+      "attributionIds": ["gsi-dem10b", "gsi-dem5a", "gsi-seamlessphoto", "osm-odbl"],
+      "stats": {
+        "buildings": 0,
+        "buildingTriangles": 0,
+        "skirtQuads": 0,
+        "buildingLods": {},
+        "roadTriangles": 381,
+        "sidewalkTriangles": 708,
+        "crosswalkTriangles": 0,
+        "curbTriangles": 306,
+        "railTriangles": 0,
+        "waterTriangles": 712,
+        "instances": {
+          "streetlight": 0,
+          "tree": 3,
+          "furniture": 0
+        },
+        "terrainSamplesBySource": {
+          "gsi-dem5a-png": 2740,
+          "gsi-dem10b-png": 69
+        },
+        "terrainNoData": 0,
+        "drapeNoDataPieces": 0,
+        "giProbes": 2023,
+        "giValidProbes": 1690,
+        "giDims": [17, 17, 7],
+        "giMeanSkyVisibility": 0.499
+      }
+    },
+    {
+      "key": "6677/-47_-140",
+      "tx": -47,
+      "ty": -140,
+      "heightRangeM": [30.75, 45.58],
+      "files": {
+        "mesh": {
+          "path": "tiles/-47_-140/tile.senk3d",
+          "bytes": 101412,
+          "crc32": "a7c1c1e8"
+        },
+        "terrain": {
+          "path": "tiles/-47_-140/terrain.bin",
+          "bytes": 11388,
+          "crc32": "47facbc5"
+        },
+        "giProbes": {
+          "path": "tiles/-47_-140/gi-probes.bin",
+          "bytes": 96420,
+          "crc32": "a74f6a1d"
+        },
+        "ortho": {
+          "path": "tiles/-47_-140/r_-47_-140.jpg",
+          "bytes": 55559,
+          "crc32": "29e7803e"
+        }
+      },
+      "attributionIds": ["gsi-dem5a", "gsi-seamlessphoto", "osm-odbl", "plateau-13113-2025"],
+      "stats": {
+        "buildings": 2,
+        "buildingTriangles": 92,
+        "skirtQuads": 0,
+        "buildingLods": {
+          "lod1": 2
+        },
+        "roadTriangles": 1220,
+        "sidewalkTriangles": 1609,
+        "crosswalkTriangles": 0,
+        "curbTriangles": 638,
+        "railTriangles": 0,
+        "waterTriangles": 0,
+        "instances": {
+          "streetlight": 0,
+          "tree": 1,
+          "furniture": 0
+        },
+        "terrainSamplesBySource": {
+          "gsi-dem5a-png": 2809,
+          "gsi-dem10b-png": 0
+        },
+        "terrainNoData": 0,
+        "drapeNoDataPieces": 0,
+        "giProbes": 2601,
+        "giValidProbes": 2312,
+        "giDims": [17, 17, 9],
+        "giMeanSkyVisibility": 0.499
+      }
+    },
+    {
+      "key": "6677/-46_-140",
+      "tx": -46,
+      "ty": -140,
+      "heightRangeM": [23.7, 70.17],
+      "files": {
+        "mesh": {
+          "path": "tiles/-46_-140/tile.senk3d",
+          "bytes": 490848,
+          "crc32": "dac53398"
+        },
+        "terrain": {
+          "path": "tiles/-46_-140/terrain.bin",
+          "bytes": 11388,
+          "crc32": "30c18be7"
+        },
+        "giProbes": {
+          "path": "tiles/-46_-140/gi-probes.bin",
+          "bytes": 171268,
+          "crc32": "cea7a573"
+        },
+        "ortho": {
+          "path": "tiles/-46_-140/r_-46_-140.jpg",
+          "bytes": 65981,
+          "crc32": "aee75c98"
+        }
+      },
+      "attributionIds": ["gsi-dem5a", "gsi-seamlessphoto", "osm-odbl", "plateau-13113-2025"],
+      "stats": {
+        "buildings": 138,
+        "buildingTriangles": 3557,
+        "skirtQuads": 330,
+        "buildingLods": {
+          "lod1": 138
+        },
+        "roadTriangles": 5691,
+        "sidewalkTriangles": 1195,
+        "crosswalkTriangles": 194,
+        "curbTriangles": 626,
+        "railTriangles": 2435,
+        "waterTriangles": 0,
+        "instances": {
+          "streetlight": 0,
+          "tree": 0,
+          "furniture": 0
+        },
+        "terrainSamplesBySource": {
+          "gsi-dem5a-png": 2809,
+          "gsi-dem10b-png": 0
+        },
+        "terrainNoData": 0,
+        "drapeNoDataPieces": 0,
+        "giProbes": 4624,
+        "giValidProbes": 3973,
+        "giDims": [17, 17, 16],
+        "giMeanSkyVisibility": 0.475
+      }
+    },
+    {
+      "key": "6677/-48_-139",
+      "tx": -48,
+      "ty": -139,
+      "heightRangeM": [26.76, 55.8],
+      "files": {
+        "mesh": {
+          "path": "tiles/-48_-139/tile.senk3d",
+          "bytes": 366352,
+          "crc32": "85894953"
+        },
+        "terrain": {
+          "path": "tiles/-48_-139/terrain.bin",
+          "bytes": 11400,
+          "crc32": "f652a21d"
+        },
+        "giProbes": {
+          "path": "tiles/-48_-139/gi-probes.bin",
+          "bytes": 96456,
+          "crc32": "d52f8e73"
+        },
+        "ortho": {
+          "path": "tiles/-48_-139/r_-48_-139.jpg",
+          "bytes": 53683,
+          "crc32": "c107dc5e"
+        }
+      },
+      "attributionIds": [
+        "gsi-dem10b",
+        "gsi-dem5a",
+        "gsi-seamlessphoto",
+        "osm-odbl",
+        "plateau-13104-2025",
+        "plateau-13113-2025"
+      ],
+      "stats": {
+        "buildings": 74,
+        "buildingTriangles": 1898,
+        "skirtQuads": 197,
+        "buildingLods": {
+          "lod1": 74
+        },
+        "roadTriangles": 5085,
+        "sidewalkTriangles": 1435,
+        "crosswalkTriangles": 0,
+        "curbTriangles": 742,
+        "railTriangles": 0,
+        "waterTriangles": 2269,
+        "instances": {
+          "streetlight": 0,
+          "tree": 9,
+          "furniture": 13
+        },
+        "terrainSamplesBySource": {
+          "gsi-dem5a-png": 2645,
+          "gsi-dem10b-png": 164
+        },
+        "terrainNoData": 0,
+        "drapeNoDataPieces": 0,
+        "giProbes": 2601,
+        "giValidProbes": 2072,
+        "giDims": [17, 17, 9],
+        "giMeanSkyVisibility": 0.483
+      }
+    },
+    {
+      "key": "6677/-47_-139",
+      "tx": -47,
+      "ty": -139,
+      "heightRangeM": [26.35, 92.13],
+      "files": {
+        "mesh": {
+          "path": "tiles/-47_-139/tile.senk3d",
+          "bytes": 512028,
+          "crc32": "38a97cd0"
+        },
+        "terrain": {
+          "path": "tiles/-47_-139/terrain.bin",
+          "bytes": 11388,
+          "crc32": "6ecc5035"
+        },
+        "giProbes": {
+          "path": "tiles/-47_-139/gi-probes.bin",
+          "bytes": 139192,
+          "crc32": "a45c5a20"
+        },
+        "ortho": {
+          "path": "tiles/-47_-139/r_-47_-139.jpg",
+          "bytes": 60611,
+          "crc32": "43302977"
+        }
+      },
+      "attributionIds": ["gsi-dem5a", "gsi-seamlessphoto", "osm-odbl", "plateau-13113-2025"],
+      "stats": {
+        "buildings": 143,
+        "buildingTriangles": 4263,
+        "skirtQuads": 304,
+        "buildingLods": {
+          "lod1": 121,
+          "lod2": 22
+        },
+        "roadTriangles": 6666,
+        "sidewalkTriangles": 1286,
+        "crosswalkTriangles": 226,
+        "curbTriangles": 750,
+        "railTriangles": 356,
+        "waterTriangles": 0,
+        "instances": {
+          "streetlight": 0,
+          "tree": 0,
+          "furniture": 2
+        },
+        "terrainSamplesBySource": {
+          "gsi-dem5a-png": 2809,
+          "gsi-dem10b-png": 0
+        },
+        "terrainNoData": 0,
+        "drapeNoDataPieces": 0,
+        "giProbes": 3757,
+        "giValidProbes": 3245,
+        "giDims": [17, 17, 13],
+        "giMeanSkyVisibility": 0.457
+      }
+    },
+    {
+      "key": "6677/-46_-139",
+      "tx": -46,
+      "ty": -139,
+      "heightRangeM": [25.94, 120.82],
+      "files": {
+        "mesh": {
+          "path": "tiles/-46_-139/tile.senk3d",
+          "bytes": 525892,
+          "crc32": "389e661c"
+        },
+        "terrain": {
+          "path": "tiles/-46_-139/terrain.bin",
+          "bytes": 11388,
+          "crc32": "1c07fb20"
+        },
+        "giProbes": {
+          "path": "tiles/-46_-139/gi-probes.bin",
+          "bytes": 160576,
+          "crc32": "1ba52a4e"
+        },
+        "ortho": {
+          "path": "tiles/-46_-139/r_-46_-139.jpg",
+          "bytes": 65036,
+          "crc32": "893ff5db"
+        }
+      },
+      "attributionIds": ["gsi-dem5a", "gsi-seamlessphoto", "osm-odbl", "plateau-13113-2025"],
+      "stats": {
+        "buildings": 110,
+        "buildingTriangles": 2986,
+        "skirtQuads": 276,
+        "buildingLods": {
+          "lod1": 110
+        },
+        "roadTriangles": 7010,
+        "sidewalkTriangles": 2103,
+        "crosswalkTriangles": 535,
+        "curbTriangles": 1038,
+        "railTriangles": 2024,
+        "waterTriangles": 0,
+        "instances": {
+          "streetlight": 0,
+          "tree": 0,
+          "furniture": 9
+        },
+        "terrainSamplesBySource": {
+          "gsi-dem5a-png": 2809,
+          "gsi-dem10b-png": 0
+        },
+        "terrainNoData": 0,
+        "drapeNoDataPieces": 0,
+        "giProbes": 4335,
+        "giValidProbes": 3714,
+        "giDims": [17, 17, 15],
+        "giMeanSkyVisibility": 0.432
+      }
+    },
+    {
+      "key": "6677/-48_-138",
+      "tx": -48,
+      "ty": -138,
+      "heightRangeM": [26.8, 61.32],
+      "files": {
+        "mesh": {
+          "path": "tiles/-48_-138/tile.senk3d",
+          "bytes": 672740,
+          "crc32": "cc8e538c"
+        },
+        "terrain": {
+          "path": "tiles/-48_-138/terrain.bin",
+          "bytes": 11388,
+          "crc32": "3940a5c1"
+        },
+        "giProbes": {
+          "path": "tiles/-48_-138/gi-probes.bin",
+          "bytes": 128520,
+          "crc32": "f77fff02"
+        },
+        "ortho": {
+          "path": "tiles/-48_-138/r_-48_-138.jpg",
+          "bytes": 65079,
+          "crc32": "6797940d"
+        }
+      },
+      "attributionIds": [
+        "gsi-dem5a",
+        "gsi-seamlessphoto",
+        "osm-odbl",
+        "plateau-13104-2025",
+        "plateau-13113-2025"
+      ],
+      "stats": {
+        "buildings": 290,
+        "buildingTriangles": 6748,
+        "skirtQuads": 649,
+        "buildingLods": {
+          "lod1": 290
+        },
+        "roadTriangles": 8212,
+        "sidewalkTriangles": 672,
+        "crosswalkTriangles": 95,
+        "curbTriangles": 330,
+        "railTriangles": 78,
+        "waterTriangles": 0,
+        "instances": {
+          "streetlight": 0,
+          "tree": 0,
+          "furniture": 4
+        },
+        "terrainSamplesBySource": {
+          "gsi-dem5a-png": 2809,
+          "gsi-dem10b-png": 0
+        },
+        "terrainNoData": 0,
+        "drapeNoDataPieces": 0,
+        "giProbes": 3468,
+        "giValidProbes": 2906,
+        "giDims": [17, 17, 12],
+        "giMeanSkyVisibility": 0.468
+      }
+    },
+    {
+      "key": "6677/-47_-138",
+      "tx": -47,
+      "ty": -138,
+      "heightRangeM": [27.25, 74.38],
+      "files": {
+        "mesh": {
+          "path": "tiles/-47_-138/tile.senk3d",
+          "bytes": 754200,
+          "crc32": "13a8a07f"
+        },
+        "terrain": {
+          "path": "tiles/-47_-138/terrain.bin",
+          "bytes": 11388,
+          "crc32": "5fa5e5cd"
+        },
+        "giProbes": {
+          "path": "tiles/-47_-138/gi-probes.bin",
+          "bytes": 171292,
+          "crc32": "0df77d88"
+        },
+        "ortho": {
+          "path": "tiles/-47_-138/r_-47_-138.jpg",
+          "bytes": 63745,
+          "crc32": "2e16f7d1"
+        }
+      },
+      "attributionIds": [
+        "gsi-dem5a",
+        "gsi-seamlessphoto",
+        "osm-odbl",
+        "plateau-13104-2025",
+        "plateau-13113-2025"
+      ],
+      "stats": {
+        "buildings": 185,
+        "buildingTriangles": 6277,
+        "skirtQuads": 319,
+        "buildingLods": {
+          "lod1": 115,
+          "lod2": 70
+        },
+        "roadTriangles": 6699,
+        "sidewalkTriangles": 2091,
+        "crosswalkTriangles": 558,
+        "curbTriangles": 990,
+        "railTriangles": 3299,
+        "waterTriangles": 0,
+        "instances": {
+          "streetlight": 0,
+          "tree": 0,
+          "furniture": 4
+        },
+        "terrainSamplesBySource": {
+          "gsi-dem5a-png": 2809,
+          "gsi-dem10b-png": 0
+        },
+        "terrainNoData": 0,
+        "drapeNoDataPieces": 0,
+        "giProbes": 4624,
+        "giValidProbes": 4262,
+        "giDims": [17, 17, 16],
+        "giMeanSkyVisibility": 0.487
+      }
+    },
+    {
+      "key": "6677/-46_-138",
+      "tx": -46,
+      "ty": -138,
+      "heightRangeM": [32.4, 79.13],
+      "files": {
+        "mesh": {
+          "path": "tiles/-46_-138/tile.senk3d",
+          "bytes": 616072,
+          "crc32": "d849473d"
+        },
+        "terrain": {
+          "path": "tiles/-46_-138/terrain.bin",
+          "bytes": 11388,
+          "crc32": "2bd88696"
+        },
+        "giProbes": {
+          "path": "tiles/-46_-138/gi-probes.bin",
+          "bytes": 171292,
+          "crc32": "61eea085"
+        },
+        "ortho": {
+          "path": "tiles/-46_-138/r_-46_-138.jpg",
+          "bytes": 68099,
+          "crc32": "8a7ba2fc"
+        }
+      },
+      "attributionIds": [
+        "gsi-dem5a",
+        "gsi-seamlessphoto",
+        "osm-odbl",
+        "plateau-13104-2025",
+        "plateau-13113-2025"
+      ],
+      "stats": {
+        "buildings": 242,
+        "buildingTriangles": 5067,
+        "skirtQuads": 524,
+        "buildingLods": {
+          "lod1": 242
+        },
+        "roadTriangles": 7687,
+        "sidewalkTriangles": 1365,
+        "crosswalkTriangles": 115,
+        "curbTriangles": 602,
+        "railTriangles": 1546,
+        "waterTriangles": 0,
+        "instances": {
+          "streetlight": 0,
+          "tree": 0,
+          "furniture": 1
+        },
+        "terrainSamplesBySource": {
+          "gsi-dem5a-png": 2809,
+          "gsi-dem10b-png": 0
+        },
+        "terrainNoData": 0,
+        "drapeNoDataPieces": 0,
+        "giProbes": 4624,
+        "giValidProbes": 4281,
+        "giDims": [17, 17, 16],
+        "giMeanSkyVisibility": 0.49
+      }
+    },
+    {
+      "key": "6677/-48_-137",
+      "tx": -48,
+      "ty": -137,
+      "heightRangeM": [27.27, 166.6],
+      "files": {
+        "mesh": {
+          "path": "tiles/-48_-137/tile.senk3d",
+          "bytes": 501612,
+          "crc32": "b735053e"
+        },
+        "terrain": {
+          "path": "tiles/-48_-137/terrain.bin",
+          "bytes": 11388,
+          "crc32": "e66bd352"
+        },
+        "giProbes": {
+          "path": "tiles/-48_-137/gi-probes.bin",
+          "bytes": 171268,
+          "crc32": "9cb69b08"
+        },
+        "ortho": {
+          "path": "tiles/-48_-137/r_-48_-137.jpg",
+          "bytes": 59993,
+          "crc32": "e34d83fc"
+        }
+      },
+      "attributionIds": ["gsi-dem5a", "gsi-seamlessphoto", "osm-odbl", "plateau-13104-2025"],
+      "stats": {
+        "buildings": 136,
+        "buildingTriangles": 5553,
+        "skirtQuads": 346,
+        "buildingLods": {
+          "lod1": 91,
+          "lod2": 45
+        },
+        "roadTriangles": 4695,
+        "sidewalkTriangles": 718,
+        "crosswalkTriangles": 0,
+        "curbTriangles": 536,
+        "railTriangles": 298,
+        "waterTriangles": 0,
+        "instances": {
+          "streetlight": 0,
+          "tree": 0,
+          "furniture": 1
+        },
+        "terrainSamplesBySource": {
+          "gsi-dem5a-png": 2809,
+          "gsi-dem10b-png": 0
+        },
+        "terrainNoData": 0,
+        "drapeNoDataPieces": 0,
+        "giProbes": 4624,
+        "giValidProbes": 4082,
+        "giDims": [17, 17, 16],
+        "giMeanSkyVisibility": 0.454
+      }
+    },
+    {
+      "key": "6677/-47_-137",
+      "tx": -47,
+      "ty": -137,
+      "heightRangeM": [33.81, 276.76],
+      "files": {
+        "mesh": {
+          "path": "tiles/-47_-137/tile.senk3d",
+          "bytes": 686872,
+          "crc32": "86162ac8"
+        },
+        "terrain": {
+          "path": "tiles/-47_-137/terrain.bin",
+          "bytes": 11388,
+          "crc32": "03ff4b90"
+        },
+        "giProbes": {
+          "path": "tiles/-47_-137/gi-probes.bin",
+          "bytes": 171268,
+          "crc32": "d0351a43"
+        },
+        "ortho": {
+          "path": "tiles/-47_-137/r_-47_-137.jpg",
+          "bytes": 55527,
+          "crc32": "cf6c27b5"
+        }
+      },
+      "attributionIds": ["gsi-dem5a", "gsi-seamlessphoto", "osm-odbl", "plateau-13104-2025"],
+      "stats": {
+        "buildings": 73,
+        "buildingTriangles": 4165,
+        "skirtQuads": 151,
+        "buildingLods": {
+          "lod2": 61,
+          "lod1": 12
+        },
+        "roadTriangles": 3555,
+        "sidewalkTriangles": 3316,
+        "crosswalkTriangles": 82,
+        "curbTriangles": 1266,
+        "railTriangles": 8087,
+        "waterTriangles": 0,
+        "instances": {
+          "streetlight": 0,
+          "tree": 25,
+          "furniture": 11
+        },
+        "terrainSamplesBySource": {
+          "gsi-dem5a-png": 2809,
+          "gsi-dem10b-png": 0
+        },
+        "terrainNoData": 0,
+        "drapeNoDataPieces": 0,
+        "giProbes": 4624,
+        "giValidProbes": 4131,
+        "giDims": [17, 17, 16],
+        "giMeanSkyVisibility": 0.468
+      }
+    },
+    {
+      "key": "6677/-46_-137",
+      "tx": -46,
+      "ty": -137,
+      "heightRangeM": [29.83, 83.4],
+      "files": {
+        "mesh": {
+          "path": "tiles/-46_-137/tile.senk3d",
+          "bytes": 622604,
+          "crc32": "d45dfefd"
+        },
+        "terrain": {
+          "path": "tiles/-46_-137/terrain.bin",
+          "bytes": 11400,
+          "crc32": "f3522f0a"
+        },
+        "giProbes": {
+          "path": "tiles/-46_-137/gi-probes.bin",
+          "bytes": 171284,
+          "crc32": "e6134930"
+        },
+        "ortho": {
+          "path": "tiles/-46_-137/r_-46_-137.jpg",
+          "bytes": 60775,
+          "crc32": "3c37ee1e"
+        }
+      },
+      "attributionIds": [
+        "gsi-dem10b",
+        "gsi-dem5a",
+        "gsi-seamlessphoto",
+        "osm-odbl",
+        "plateau-13104-2025"
+      ],
+      "stats": {
+        "buildings": 88,
+        "buildingTriangles": 2976,
+        "skirtQuads": 208,
+        "buildingLods": {
+          "lod1": 46,
+          "lod2": 42
+        },
+        "roadTriangles": 5829,
+        "sidewalkTriangles": 5932,
+        "crosswalkTriangles": 295,
+        "curbTriangles": 2596,
+        "railTriangles": 0,
+        "waterTriangles": 2098,
+        "instances": {
+          "streetlight": 0,
+          "tree": 0,
+          "furniture": 11
+        },
+        "terrainSamplesBySource": {
+          "gsi-dem5a-png": 2569,
+          "gsi-dem10b-png": 240
+        },
+        "terrainNoData": 0,
+        "drapeNoDataPieces": 0,
+        "giProbes": 4624,
+        "giValidProbes": 4235,
+        "giDims": [17, 17, 16],
+        "giMeanSkyVisibility": 0.48
+      }
+    },
+    {
+      "key": "6677/-48_-136",
+      "tx": -48,
+      "ty": -136,
+      "heightRangeM": [31.46, 197.6],
+      "files": {
+        "mesh": {
+          "path": "tiles/-48_-136/tile.senk3d",
+          "bytes": 505332,
+          "crc32": "da7f317c"
+        },
+        "terrain": {
+          "path": "tiles/-48_-136/terrain.bin",
+          "bytes": 11388,
+          "crc32": "b2a551b3"
+        },
+        "giProbes": {
+          "path": "tiles/-48_-136/gi-probes.bin",
+          "bytes": 171268,
+          "crc32": "7d9667b8"
+        },
+        "ortho": {
+          "path": "tiles/-48_-136/r_-48_-136.jpg",
+          "bytes": 54248,
+          "crc32": "1f3e6301"
+        }
+      },
+      "attributionIds": ["gsi-dem5a", "gsi-seamlessphoto", "osm-odbl", "plateau-13104-2025"],
+      "stats": {
+        "buildings": 67,
+        "buildingTriangles": 3865,
+        "skirtQuads": 213,
+        "buildingLods": {
+          "lod2": 67
+        },
+        "roadTriangles": 4203,
+        "sidewalkTriangles": 4385,
+        "crosswalkTriangles": 257,
+        "curbTriangles": 1546,
+        "railTriangles": 0,
+        "waterTriangles": 0,
+        "instances": {
+          "streetlight": 0,
+          "tree": 0,
+          "furniture": 15
+        },
+        "terrainSamplesBySource": {
+          "gsi-dem5a-png": 2809,
+          "gsi-dem10b-png": 0
+        },
+        "terrainNoData": 0,
+        "drapeNoDataPieces": 0,
+        "giProbes": 4624,
+        "giValidProbes": 3777,
+        "giDims": [17, 17, 16],
+        "giMeanSkyVisibility": 0.409
+      }
+    },
+    {
+      "key": "6677/-47_-136",
+      "tx": -47,
+      "ty": -136,
+      "heightRangeM": [33.81, 187.5],
+      "files": {
+        "mesh": {
+          "path": "tiles/-47_-136/tile.senk3d",
+          "bytes": 731228,
+          "crc32": "4450ba6a"
+        },
+        "terrain": {
+          "path": "tiles/-47_-136/terrain.bin",
+          "bytes": 11388,
+          "crc32": "49c53d5f"
+        },
+        "giProbes": {
+          "path": "tiles/-47_-136/gi-probes.bin",
+          "bytes": 171268,
+          "crc32": "0c53bae2"
+        },
+        "ortho": {
+          "path": "tiles/-47_-136/r_-47_-136.jpg",
+          "bytes": 54302,
+          "crc32": "b33a1445"
+        }
+      },
+      "attributionIds": ["gsi-dem5a", "gsi-seamlessphoto", "osm-odbl", "plateau-13104-2025"],
+      "stats": {
+        "buildings": 26,
+        "buildingTriangles": 2766,
+        "skirtQuads": 161,
+        "buildingLods": {
+          "lod2": 26
+        },
+        "roadTriangles": 4861,
+        "sidewalkTriangles": 7653,
+        "crosswalkTriangles": 381,
+        "curbTriangles": 1726,
+        "railTriangles": 7395,
+        "waterTriangles": 0,
+        "instances": {
+          "streetlight": 0,
+          "tree": 27,
+          "furniture": 2
+        },
+        "terrainSamplesBySource": {
+          "gsi-dem5a-png": 2809,
+          "gsi-dem10b-png": 0
+        },
+        "terrainNoData": 0,
+        "drapeNoDataPieces": 0,
+        "giProbes": 4624,
+        "giValidProbes": 3900,
+        "giDims": [17, 17, 16],
+        "giMeanSkyVisibility": 0.431
+      }
+    },
+    {
+      "key": "6677/-46_-136",
+      "tx": -46,
+      "ty": -136,
+      "heightRangeM": [31, 116.95],
+      "files": {
+        "mesh": {
+          "path": "tiles/-46_-136/tile.senk3d",
+          "bytes": 438672,
+          "crc32": "0320e3f9"
+        },
+        "terrain": {
+          "path": "tiles/-46_-136/terrain.bin",
+          "bytes": 11400,
+          "crc32": "a8fa2514"
+        },
+        "giProbes": {
+          "path": "tiles/-46_-136/gi-probes.bin",
+          "bytes": 171284,
+          "crc32": "a4830543"
+        },
+        "ortho": {
+          "path": "tiles/-46_-136/r_-46_-136.jpg",
+          "bytes": 59083,
+          "crc32": "126c2bff"
+        }
+      },
+      "attributionIds": [
+        "gsi-dem10b",
+        "gsi-dem5a",
+        "gsi-seamlessphoto",
+        "osm-odbl",
+        "plateau-13104-2025"
+      ],
+      "stats": {
+        "buildings": 69,
+        "buildingTriangles": 2867,
+        "skirtQuads": 200,
+        "buildingLods": {
+          "lod2": 58,
+          "lod1": 11
+        },
+        "roadTriangles": 3145,
+        "sidewalkTriangles": 4300,
+        "crosswalkTriangles": 51,
+        "curbTriangles": 1886,
+        "railTriangles": 0,
+        "waterTriangles": 556,
+        "instances": {
+          "streetlight": 0,
+          "tree": 0,
+          "furniture": 10
+        },
+        "terrainSamplesBySource": {
+          "gsi-dem5a-png": 2783,
+          "gsi-dem10b-png": 26
+        },
+        "terrainNoData": 0,
+        "drapeNoDataPieces": 0,
+        "giProbes": 4624,
+        "giValidProbes": 4237,
+        "giDims": [17, 17, 16],
+        "giMeanSkyVisibility": 0.482
+      }
+    },
+    {
+      "key": "6677/-49_-135",
+      "tx": -49,
+      "ty": -135,
+      "heightRangeM": [35.96, 168.7],
+      "files": {
+        "mesh": {
+          "path": "tiles/-49_-135/tile.senk3d",
+          "bytes": 750912,
+          "crc32": "effc703f"
+        },
+        "terrain": {
+          "path": "tiles/-49_-135/terrain.bin",
+          "bytes": 11388,
+          "crc32": "7ef657f2"
+        },
+        "giProbes": {
+          "path": "tiles/-49_-135/gi-probes.bin",
+          "bytes": 171268,
+          "crc32": "2a3505e9"
+        },
+        "ortho": {
+          "path": "tiles/-49_-135/r_-49_-135.jpg",
+          "bytes": 55009,
+          "crc32": "7fcea8ce"
+        }
+      },
+      "attributionIds": ["gsi-dem5a", "gsi-seamlessphoto", "osm-odbl", "plateau-13104-2025"],
+      "stats": {
+        "buildings": 98,
+        "buildingTriangles": 6282,
+        "skirtQuads": 287,
+        "buildingLods": {
+          "lod2": 98
+        },
+        "roadTriangles": 6872,
+        "sidewalkTriangles": 4866,
+        "crosswalkTriangles": 819,
+        "curbTriangles": 1868,
+        "railTriangles": 0,
+        "waterTriangles": 0,
+        "instances": {
+          "streetlight": 0,
+          "tree": 21,
+          "furniture": 9
+        },
+        "terrainSamplesBySource": {
+          "gsi-dem5a-png": 2809,
+          "gsi-dem10b-png": 0
+        },
+        "terrainNoData": 0,
+        "drapeNoDataPieces": 0,
+        "giProbes": 4624,
+        "giValidProbes": 4010,
+        "giDims": [17, 17, 16],
+        "giMeanSkyVisibility": 0.443
+      }
+    },
+    {
+      "key": "6677/-48_-135",
+      "tx": -48,
+      "ty": -135,
+      "heightRangeM": [36.28, 98.64],
+      "files": {
+        "mesh": {
+          "path": "tiles/-48_-135/tile.senk3d",
+          "bytes": 848624,
+          "crc32": "1e5c7e73"
+        },
+        "terrain": {
+          "path": "tiles/-48_-135/terrain.bin",
+          "bytes": 11388,
+          "crc32": "122fbfc6"
+        },
+        "giProbes": {
+          "path": "tiles/-48_-135/gi-probes.bin",
+          "bytes": 171268,
+          "crc32": "449d0209"
+        },
+        "ortho": {
+          "path": "tiles/-48_-135/r_-48_-135.jpg",
+          "bytes": 55263,
+          "crc32": "14879374"
+        }
+      },
+      "attributionIds": ["gsi-dem5a", "gsi-seamlessphoto", "osm-odbl", "plateau-13104-2025"],
+      "stats": {
+        "buildings": 70,
+        "buildingTriangles": 5201,
+        "skirtQuads": 324,
+        "buildingLods": {
+          "lod2": 70
+        },
+        "roadTriangles": 4458,
+        "sidewalkTriangles": 9869,
+        "crosswalkTriangles": 373,
+        "curbTriangles": 4421,
+        "railTriangles": 874,
+        "waterTriangles": 0,
+        "instances": {
+          "streetlight": 1,
+          "tree": 19,
+          "furniture": 21
+        },
+        "terrainSamplesBySource": {
+          "gsi-dem5a-png": 2809,
+          "gsi-dem10b-png": 0
+        },
+        "terrainNoData": 0,
+        "drapeNoDataPieces": 0,
+        "giProbes": 4624,
+        "giValidProbes": 4158,
+        "giDims": [17, 17, 16],
+        "giMeanSkyVisibility": 0.478
+      }
+    },
+    {
+      "key": "6677/-47_-135",
+      "tx": -47,
+      "ty": -135,
+      "heightRangeM": [34.15, 203.5],
+      "files": {
+        "mesh": {
+          "path": "tiles/-47_-135/tile.senk3d",
+          "bytes": 1030800,
+          "crc32": "748ff2b5"
+        },
+        "terrain": {
+          "path": "tiles/-47_-135/terrain.bin",
+          "bytes": 11388,
+          "crc32": "f2823eba"
+        },
+        "giProbes": {
+          "path": "tiles/-47_-135/gi-probes.bin",
+          "bytes": 171268,
+          "crc32": "0e066646"
+        },
+        "ortho": {
+          "path": "tiles/-47_-135/r_-47_-135.jpg",
+          "bytes": 56617,
+          "crc32": "eada9f8f"
+        }
+      },
+      "attributionIds": ["gsi-dem5a", "gsi-seamlessphoto", "osm-odbl", "plateau-13104-2025"],
+      "stats": {
+        "buildings": 115,
+        "buildingTriangles": 9486,
+        "skirtQuads": 599,
+        "buildingLods": {
+          "lod2": 115
+        },
+        "roadTriangles": 4003,
+        "sidewalkTriangles": 8009,
+        "crosswalkTriangles": 321,
+        "curbTriangles": 3166,
+        "railTriangles": 2198,
+        "waterTriangles": 0,
+        "instances": {
+          "streetlight": 4,
+          "tree": 5,
+          "furniture": 13
+        },
+        "terrainSamplesBySource": {
+          "gsi-dem5a-png": 2809,
+          "gsi-dem10b-png": 0
+        },
+        "terrainNoData": 0,
+        "drapeNoDataPieces": 0,
+        "giProbes": 4624,
+        "giValidProbes": 3955,
+        "giDims": [17, 17, 16],
+        "giMeanSkyVisibility": 0.443
+      }
+    },
+    {
+      "key": "6677/-46_-135",
+      "tx": -46,
+      "ty": -135,
+      "heightRangeM": [30.18, 116.5],
+      "files": {
+        "mesh": {
+          "path": "tiles/-46_-135/tile.senk3d",
+          "bytes": 753380,
+          "crc32": "9dfd0e24"
+        },
+        "terrain": {
+          "path": "tiles/-46_-135/terrain.bin",
+          "bytes": 11388,
+          "crc32": "47023388"
+        },
+        "giProbes": {
+          "path": "tiles/-46_-135/gi-probes.bin",
+          "bytes": 171268,
+          "crc32": "5aca0cf8"
+        },
+        "ortho": {
+          "path": "tiles/-46_-135/r_-46_-135.jpg",
+          "bytes": 63872,
+          "crc32": "3b78f4a9"
+        }
+      },
+      "attributionIds": ["gsi-dem5a", "gsi-seamlessphoto", "osm-odbl", "plateau-13104-2025"],
+      "stats": {
+        "buildings": 89,
+        "buildingTriangles": 6114,
+        "skirtQuads": 260,
+        "buildingLods": {
+          "lod2": 89
+        },
+        "roadTriangles": 8303,
+        "sidewalkTriangles": 3251,
+        "crosswalkTriangles": 883,
+        "curbTriangles": 2242,
+        "railTriangles": 0,
+        "waterTriangles": 0,
+        "instances": {
+          "streetlight": 0,
+          "tree": 0,
+          "furniture": 12
+        },
+        "terrainSamplesBySource": {
+          "gsi-dem5a-png": 2809,
+          "gsi-dem10b-png": 0
+        },
+        "terrainNoData": 0,
+        "drapeNoDataPieces": 0,
+        "giProbes": 4624,
+        "giValidProbes": 4059,
+        "giDims": [17, 17, 16],
+        "giMeanSkyVisibility": 0.47
+      }
+    },
+    {
+      "key": "6677/-49_-134",
+      "tx": -49,
+      "ty": -134,
+      "heightRangeM": [29.94, 255.32],
+      "files": {
+        "mesh": {
+          "path": "tiles/-49_-134/tile.senk3d",
+          "bytes": 722068,
+          "crc32": "be6cfd99"
+        },
+        "terrain": {
+          "path": "tiles/-49_-134/terrain.bin",
+          "bytes": 11388,
+          "crc32": "be91d2d5"
+        },
+        "giProbes": {
+          "path": "tiles/-49_-134/gi-probes.bin",
+          "bytes": 171268,
+          "crc32": "ecefcd14"
+        },
+        "ortho": {
+          "path": "tiles/-49_-134/r_-49_-134.jpg",
+          "bytes": 48107,
+          "crc32": "632bfb89"
+        }
+      },
+      "attributionIds": ["gsi-dem5a", "gsi-seamlessphoto", "osm-odbl", "plateau-13104-2025"],
+      "stats": {
+        "buildings": 25,
+        "buildingTriangles": 3008,
+        "skirtQuads": 105,
+        "buildingLods": {
+          "lod2": 25
+        },
+        "roadTriangles": 6389,
+        "sidewalkTriangles": 9541,
+        "crosswalkTriangles": 723,
+        "curbTriangles": 3394,
+        "railTriangles": 0,
+        "waterTriangles": 156,
+        "instances": {
+          "streetlight": 0,
+          "tree": 19,
+          "furniture": 7
+        },
+        "terrainSamplesBySource": {
+          "gsi-dem5a-png": 2809,
+          "gsi-dem10b-png": 0
+        },
+        "terrainNoData": 0,
+        "drapeNoDataPieces": 0,
+        "giProbes": 4624,
+        "giValidProbes": 3847,
+        "giDims": [17, 17, 16],
+        "giMeanSkyVisibility": 0.39
+      }
+    },
+    {
+      "key": "6677/-48_-134",
+      "tx": -48,
+      "ty": -134,
+      "heightRangeM": [32.18, 102.2],
+      "files": {
+        "mesh": {
+          "path": "tiles/-48_-134/tile.senk3d",
+          "bytes": 996576,
+          "crc32": "3efe2bd9"
+        },
+        "terrain": {
+          "path": "tiles/-48_-134/terrain.bin",
+          "bytes": 11388,
+          "crc32": "231af366"
+        },
+        "giProbes": {
+          "path": "tiles/-48_-134/gi-probes.bin",
+          "bytes": 171268,
+          "crc32": "f3569b5f"
+        },
+        "ortho": {
+          "path": "tiles/-48_-134/r_-48_-134.jpg",
+          "bytes": 52374,
+          "crc32": "9312ce9e"
+        }
+      },
+      "attributionIds": ["gsi-dem5a", "gsi-seamlessphoto", "osm-odbl", "plateau-13104-2025"],
+      "stats": {
+        "buildings": 73,
+        "buildingTriangles": 4848,
+        "skirtQuads": 925,
+        "buildingLods": {
+          "lod2": 73
+        },
+        "roadTriangles": 6819,
+        "sidewalkTriangles": 9925,
+        "crosswalkTriangles": 722,
+        "curbTriangles": 4612,
+        "railTriangles": 4996,
+        "waterTriangles": 0,
+        "instances": {
+          "streetlight": 9,
+          "tree": 0,
+          "furniture": 41
+        },
+        "terrainSamplesBySource": {
+          "gsi-dem5a-png": 2809,
+          "gsi-dem10b-png": 0
+        },
+        "terrainNoData": 0,
+        "drapeNoDataPieces": 0,
+        "giProbes": 4624,
+        "giValidProbes": 4199,
+        "giDims": [17, 17, 16],
+        "giMeanSkyVisibility": 0.473
+      }
+    },
+    {
+      "key": "6677/-47_-134",
+      "tx": -47,
+      "ty": -134,
+      "heightRangeM": [32.97, 94.3],
+      "files": {
+        "mesh": {
+          "path": "tiles/-47_-134/tile.senk3d",
+          "bytes": 1821680,
+          "crc32": "f8d1e18f"
+        },
+        "terrain": {
+          "path": "tiles/-47_-134/terrain.bin",
+          "bytes": 11388,
+          "crc32": "461173c1"
+        },
+        "giProbes": {
+          "path": "tiles/-47_-134/gi-probes.bin",
+          "bytes": 160576,
+          "crc32": "9fd7025f"
+        },
+        "ortho": {
+          "path": "tiles/-47_-134/r_-47_-134.jpg",
+          "bytes": 58932,
+          "crc32": "bd8bc145"
+        }
+      },
+      "attributionIds": ["gsi-dem5a", "gsi-seamlessphoto", "osm-odbl", "plateau-13104-2025"],
+      "stats": {
+        "buildings": 119,
+        "buildingTriangles": 9151,
+        "skirtQuads": 446,
+        "buildingLods": {
+          "lod2": 119
+        },
+        "roadTriangles": 9089,
+        "sidewalkTriangles": 25132,
+        "crosswalkTriangles": 1658,
+        "curbTriangles": 7569,
+        "railTriangles": 3848,
+        "waterTriangles": 0,
+        "instances": {
+          "streetlight": 314,
+          "tree": 57,
+          "furniture": 283
+        },
+        "terrainSamplesBySource": {
+          "gsi-dem5a-png": 2809,
+          "gsi-dem10b-png": 0
+        },
+        "terrainNoData": 0,
+        "drapeNoDataPieces": 0,
+        "giProbes": 4335,
+        "giValidProbes": 3602,
+        "giDims": [17, 17, 15],
+        "giMeanSkyVisibility": 0.438
+      }
+    },
+    {
+      "key": "6677/-46_-134",
+      "tx": -46,
+      "ty": -134,
+      "heightRangeM": [32.09, 91.23],
+      "files": {
+        "mesh": {
+          "path": "tiles/-46_-134/tile.senk3d",
+          "bytes": 968716,
+          "crc32": "f35b8399"
+        },
+        "terrain": {
+          "path": "tiles/-46_-134/terrain.bin",
+          "bytes": 11388,
+          "crc32": "cdb1f00a"
+        },
+        "giProbes": {
+          "path": "tiles/-46_-134/gi-probes.bin",
+          "bytes": 171268,
+          "crc32": "65e51e39"
+        },
+        "ortho": {
+          "path": "tiles/-46_-134/r_-46_-134.jpg",
+          "bytes": 66628,
+          "crc32": "86ace13a"
+        }
+      },
+      "attributionIds": ["gsi-dem5a", "gsi-seamlessphoto", "osm-odbl", "plateau-13104-2025"],
+      "stats": {
+        "buildings": 79,
+        "buildingTriangles": 7273,
+        "skirtQuads": 397,
+        "buildingLods": {
+          "lod2": 79
+        },
+        "roadTriangles": 9051,
+        "sidewalkTriangles": 7465,
+        "crosswalkTriangles": 1396,
+        "curbTriangles": 2908,
+        "railTriangles": 0,
+        "waterTriangles": 0,
+        "instances": {
+          "streetlight": 7,
+          "tree": 19,
+          "furniture": 47
+        },
+        "terrainSamplesBySource": {
+          "gsi-dem5a-png": 2809,
+          "gsi-dem10b-png": 0
+        },
+        "terrainNoData": 0,
+        "drapeNoDataPieces": 0,
+        "giProbes": 4624,
+        "giValidProbes": 3611,
+        "giDims": [17, 17, 16],
+        "giMeanSkyVisibility": 0.434
+      }
+    }
+  ],
+  "totals": {
+    "tiles": 53,
+    "bytes": 46296468,
+    "bytesByKind": {
+      "mesh": 34877500,
+      "terrain": 603720,
+      "giProbes": 7708828,
+      "ortho": 3106420
+    },
+    "buildings": 5040,
+    "buildingTriangles": 273831,
+    "instances": 1974,
+    "compileSeconds": 488
+  }
+}

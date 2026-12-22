@@ -17,6 +17,15 @@
       "types": "./src/index.ts",
       "default": "./src/index.ts"
     },
+    "./streaming": {
+      "types": "./src/streaming/index.ts",
+      "default": "./src/streaming/index.ts"
+    },
+    "./worker": {
+      "types": "./src/streaming/city-tile.worker.ts",
+      "default": "./src/streaming/city-tile.worker.ts"
+    },
+    "./packs/*": "./packs/*",
     "./package.json": "./package.json"
   },
   "scripts": {

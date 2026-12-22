@@ -140,6 +140,11 @@ describe.each(CITIES)('dry-run compile of $cityId (EPSG:$epsg)', ({ cityId, epsg
     expect(manifest.heightLedger.every((e) => e.treatment === 'orthometric-pass-through')).toBe(
       true,
     );
+    // No geoid was used, so none may be credited.
+    const { config } = get();
+    const credited = manifest.attributions.map((a) => a.id);
+    expect(credited).not.toContain(config.verticalDatum.geoidAttributionId);
+    expect(credited).toContain(config.gsiOrthoSource.attributionId);
   });
 
   it('bakes north-up aerial atlases', () => {
