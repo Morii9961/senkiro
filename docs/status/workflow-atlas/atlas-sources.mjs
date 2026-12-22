@@ -202,7 +202,12 @@ export const roundThreeV2Merges = {
 export const phaseFourBoard = 'docs/dispatch/phase-4/board.json';
 export const phaseFourDir = 'docs/dispatch/phase-4/';
 // Unit id -> [[merge SHA, label]], one entry per first-parent merge into integration/phase-4.
-export const phaseFourMerges = {};
+export const phaseFourMerges = {
+  'P4-W0-S1': [['3e02cf8', '同步、通票与长距离运价、仓外资源包契约 v1.3']],
+  'P4-W0-R1': [['aeb6308', '首批六款车型的实车资料']],
+  'P4-W0-R2': [['c238932', '长距离运价条文与八款通票条款']],
+  'P4-S1': [['fe71cff', '全国 9,515 站、1,898 市区町村与仓外瓦片包']],
+};
 // First-parent merges that bring in another integration line instead of a dispatch.
 export const phaseFourSyncs = [];
 

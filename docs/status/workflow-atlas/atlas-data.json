@@ -1,7 +1,7 @@
 {
   "snapshot": {
-    "hash": "9ae0cc2071ac1f21c3600014a8b5e1ccd681fb34",
-    "date": "2026-12-22T13:40:08+08:00",
+    "hash": "88eca6d15e443a6180ea71f8c1b05f41a59480af",
+    "date": "2026-12-22T23:01:52+08:00",
     "at": "2026-12-17T21:29:56+08:00",
     "summary": "Phase 3.5 第二轮 15 单已合入集成线，E1、E3、E4、E7、E10 已修复。余 7 个 E 项，另列 WebKit 图库风险与发布前验收。main 仍为 a489c20。",
     "path": "docs/status/project-status.json"
@@ -57,7 +57,7 @@
     }
   ],
   "phaseFour": {
-    "updatedAt": "2026-12-22T13:40:07+08:00",
+    "updatedAt": "2026-12-22T23:01:51+08:00",
     "branch": "integration/phase-4"
   },
   "environment": "Blender 5.3.1 已装好并核对（E:\\Program Files\\Blender Foundation\\Blender 5.3）",
@@ -26467,14 +26467,70 @@
             "insertions": 21,
             "deletions": 12
           }
+        },
+        {
+          "hash": "2143f196d9e70704a520f2f9005c7e50db2c4b0f",
+          "parents": [
+            "9ae0cc2071ac1f21c3600014a8b5e1ccd681fb34"
+          ],
+          "date": "2026-12-22T13:41:30+08:00",
+          "author": "Morii9961",
+          "subject": "docs(status): refresh the workflow atlas for the session-based dispatch",
+          "shortstat": {
+            "files": 2,
+            "insertions": 210,
+            "deletions": 14
+          }
+        },
+        {
+          "hash": "d59355dd59c7fc64c334472ca883f71824773123",
+          "parents": [
+            "fe71cff45893800b040f0804aa7a4a4bf6f51a3b"
+          ],
+          "date": "2026-12-22T22:51:05+08:00",
+          "author": "Morii9961",
+          "subject": "chore(lockfile): relock after merging the first four Phase 4 units",
+          "shortstat": {
+            "files": 1,
+            "insertions": 31,
+            "deletions": 3
+          }
+        },
+        {
+          "hash": "8eae0fcf52506c2db2db4038cd0fbff546c42ba0",
+          "parents": [
+            "d59355dd59c7fc64c334472ca883f71824773123"
+          ],
+          "date": "2026-12-22T22:57:17+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): record the first merges and dispatch S2 and S3",
+          "shortstat": {
+            "files": 3,
+            "insertions": 188,
+            "deletions": 4
+          }
+        },
+        {
+          "hash": "88eca6d15e443a6180ea71f8c1b05f41a59480af",
+          "parents": [
+            "8eae0fcf52506c2db2db4038cd0fbff546c42ba0"
+          ],
+          "date": "2026-12-22T23:01:52+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): mark the first four units merged and S2, S3 running",
+          "shortstat": {
+            "files": 2,
+            "insertions": 39,
+            "deletions": 22
+          }
         }
       ],
       "signals": [],
       "milestones": [],
       "shortstat": {
-        "files": 25,
-        "insertions": 5075,
-        "deletions": 847
+        "files": 33,
+        "insertions": 5543,
+        "deletions": 890
       },
       "touched": [],
       "packages": [],
@@ -26505,11 +26561,11 @@
       "phase": "P4",
       "lane": "parallel-1",
       "wave": "P4-W0",
-      "state": "running",
+      "state": "merged",
       "title": "冻结同步、通票与长距离运价、仓外资源包三组契约",
       "branch": "feat/p4-w0-contracts",
       "base": "c21d4c878b6b34c938567058045a8af6f62d7b9e",
-      "declaredBase": null,
+      "declaredBase": "c21d4c878b6b34c938567058045a8af6f62d7b9e",
       "worktree": "E:/Workteree/SENKIRO/p4-w0-contracts",
       "crew": [
         "Claude"
@@ -26517,50 +26573,160 @@
       "nextCrew": null,
       "relay": null,
       "starts": "c21d4c878b6b34c938567058045a8af6f62d7b9e",
-      "merges": [],
-      "commits": [],
+      "merges": [
+        {
+          "hash": "3e02cf81ce84e6b26d7463049c50bdbef850d7cd",
+          "parents": [
+            "2143f196d9e70704a520f2f9005c7e50db2c4b0f",
+            "0ed9f6eeaf12395edaf4811cfd88ea5b0434c55b"
+          ],
+          "date": "2026-12-22T22:50:35+08:00",
+          "author": "Morii9961",
+          "subject": "Merge P4-W0-S1 sync, pass and resource pack contracts into integration/phase-4",
+          "kind": "unit",
+          "label": "同步、通票与长距离运价、仓外资源包契约 v1.3",
+          "packages": [
+            "contracts",
+            "route-engine"
+          ]
+        }
+      ],
+      "commits": [
+        {
+          "hash": "3efda3794f1768bf76edc35ea1359bac1f8cfac3",
+          "parents": [
+            "c21d4c878b6b34c938567058045a8af6f62d7b9e"
+          ],
+          "date": "2026-12-22T13:46:06+08:00",
+          "author": "Morii9961",
+          "subject": "feat(contracts): add the sync contract and its merge invariants (P4-W0-S1 M1)",
+          "shortstat": {
+            "files": 7,
+            "insertions": 1344,
+            "deletions": 13
+          }
+        },
+        {
+          "hash": "dec114f2dfc4aa3e10e780bf008b9762be52a9e4",
+          "parents": [
+            "3efda3794f1768bf76edc35ea1359bac1f8cfac3"
+          ],
+          "date": "2026-12-22T17:41:57+08:00",
+          "author": "Morii9961",
+          "subject": "feat(contracts): add the pass and long-distance fare contracts (P4-W0-S1 M2)",
+          "shortstat": {
+            "files": 7,
+            "insertions": 2092,
+            "deletions": 1
+          }
+        },
+        {
+          "hash": "2bf687d7de49bc81d2504e202602b49081b81730",
+          "parents": [
+            "dec114f2dfc4aa3e10e780bf008b9762be52a9e4"
+          ],
+          "date": "2026-12-22T17:45:38+08:00",
+          "author": "Morii9961",
+          "subject": "feat(contracts): add the resource pack contract and release v1.3 (P4-W0-S1 M3)",
+          "shortstat": {
+            "files": 9,
+            "insertions": 380,
+            "deletions": 12
+          }
+        },
+        {
+          "hash": "0ed9f6eeaf12395edaf4811cfd88ea5b0434c55b",
+          "parents": [
+            "2bf687d7de49bc81d2504e202602b49081b81730"
+          ],
+          "date": "2026-12-22T17:59:05+08:00",
+          "author": "Morii9961",
+          "subject": "docs(dispatch): hand over the Phase 4 contracts (P4-W0-S1)",
+          "shortstat": {
+            "files": 1,
+            "insertions": 155,
+            "deletions": 0
+          }
+        }
+      ],
       "signals": [],
       "milestones": [
         {
           "id": "M1",
           "label": "同步契约与合并不变量",
           "path": "docs/dispatch/phase-4/w0-s1-contracts.md",
-          "hashes": [],
-          "recorded": false
+          "hashes": [
+            "3efda3794f1768bf76edc35ea1359bac1f8cfac3"
+          ],
+          "recorded": true
         },
         {
           "id": "M2",
           "label": "通票与长距离运价契约",
           "path": "docs/dispatch/phase-4/w0-s1-contracts.md",
-          "hashes": [],
-          "recorded": false
+          "hashes": [
+            "dec114f2dfc4aa3e10e780bf008b9762be52a9e4"
+          ],
+          "recorded": true
         },
         {
           "id": "M3",
           "label": "资源包校验器、超时复核与文档增补",
           "path": "docs/dispatch/phase-4/w0-s1-contracts.md",
-          "hashes": [],
-          "recorded": false
+          "hashes": [
+            "2bf687d7de49bc81d2504e202602b49081b81730"
+          ],
+          "recorded": true
         }
       ],
       "shortstat": {
-        "files": 0,
-        "insertions": 0,
-        "deletions": 0
+        "files": 24,
+        "insertions": 3971,
+        "deletions": 26
       },
-      "touched": [],
+      "touched": [
+        "contracts",
+        "route-engine"
+      ],
       "packages": [],
       "owned": [
-        "`packages/contracts/**`"
+        "`packages/contracts/**`",
+        "`docs/01-domain-contract-v1.0.md`",
+        "`packages/route-engine/tests/benchmark.test.ts`"
       ],
       "phase0Details": [],
       "readOnly": [],
       "decisions": [],
-      "evidence": [],
+      "evidence": [
+        {
+          "path": "docs/dispatch/reports/p4-w0-contracts.md",
+          "text": "**基准**：今天的读数都没到 5 秒，但断言允许的预算加起来可到约 19 s（构建 2 s、34 次站点查询各 100 ms、34 次区域查询各 400 ms），默认超时会先于断言截断，历史上也确实截断过。断言未改；Biome 重排了缩进。"
+        },
+        {
+          "path": "docs/dispatch/reports/p4-w0-contracts.md",
+          "text": "| `pnpm check` | `0` | Biome 检查 1134 个文件无问题；25 个任务成功（20 个取自本工作树缓存） |"
+        },
+        {
+          "path": "docs/dispatch/reports/p4-w0-contracts.md",
+          "text": "| `pnpm build` | `0` | 25 个任务成功，全部实跑 |"
+        },
+        {
+          "path": "docs/dispatch/reports/p4-w0-contracts.md",
+          "text": "| `pnpm exec turbo run test --force --continue`（热缓存） | `0` | 46 个任务成功，全部实跑 |"
+        },
+        {
+          "path": "docs/dispatch/reports/p4-w0-contracts.md",
+          "text": "每个里程碑提交前另跑过本包的 `biome check --error-on-warnings`、`tsc --noEmit` 与 `vitest run`；M3 时三条都退出 `0`，20 个文件、265 条测试。"
+        }
+      ],
       "links": [
         {
           "path": "docs/dispatch/phase-4/w0-s1-contracts.md",
           "label": "派单书"
+        },
+        {
+          "path": "docs/dispatch/reports/p4-w0-contracts.md",
+          "label": "交接报告"
         },
         {
           "path": "docs/dispatch/phase-4/BOARD.md",
@@ -26581,11 +26747,11 @@
       "phase": "P4",
       "lane": "parallel-2",
       "wave": "P4-W0",
-      "state": "running",
+      "state": "merged",
       "title": "首批六款车型的实车照片、尺寸与席位来源",
       "branch": "feat/p4-w0-fleet-research",
       "base": "c21d4c878b6b34c938567058045a8af6f62d7b9e",
-      "declaredBase": null,
+      "declaredBase": "c21d4c878b6b34c938567058045a8af6f62d7b9e",
       "worktree": "E:/Workteree/SENKIRO/p4-w0-fleet-research",
       "crew": [
         "Claude"
@@ -26593,8 +26759,149 @@
       "nextCrew": null,
       "relay": null,
       "starts": "c21d4c878b6b34c938567058045a8af6f62d7b9e",
-      "merges": [],
-      "commits": [],
+      "merges": [
+        {
+          "hash": "aeb6308100bd9f7ad624f726fd54de3e2396eb47",
+          "parents": [
+            "3e02cf81ce84e6b26d7463049c50bdbef850d7cd",
+            "b460acd73a4daba1d056bb32506016de2040cb78"
+          ],
+          "date": "2026-12-22T22:50:36+08:00",
+          "author": "Morii9961",
+          "subject": "Merge P4-W0-R1 first fleet research batch into integration/phase-4",
+          "kind": "unit",
+          "label": "首批六款车型的实车资料",
+          "packages": []
+        }
+      ],
+      "commits": [
+        {
+          "hash": "5abf8a1ca3a8ed6f4ff362a7593123a3df4beb67",
+          "parents": [
+            "c21d4c878b6b34c938567058045a8af6f62d7b9e"
+          ],
+          "date": "2026-12-22T17:43:24+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): add E235-1000 fleet research",
+          "shortstat": {
+            "files": 1,
+            "insertions": 184,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "a5150e6bac64c853c517e5725fee3cbfd03952f0",
+          "parents": [
+            "5abf8a1ca3a8ed6f4ff362a7593123a3df4beb67"
+          ],
+          "date": "2026-12-22T17:53:44+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): add 225-100 series fleet research",
+          "shortstat": {
+            "files": 1,
+            "insertions": 99,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "cc796ff55e8731f54b7eb9bab1ab95c05f74f4d4",
+          "parents": [
+            "a5150e6bac64c853c517e5725fee3cbfd03952f0"
+          ],
+          "date": "2026-12-22T17:59:21+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): add N700S fleet research",
+          "shortstat": {
+            "files": 1,
+            "insertions": 88,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "6e9d914fb3771d848318d633ee1665c9410c8611",
+          "parents": [
+            "cc796ff55e8731f54b7eb9bab1ab95c05f74f4d4"
+          ],
+          "date": "2026-12-22T18:03:56+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): add E233-0 and E233-3000 fleet research",
+          "shortstat": {
+            "files": 1,
+            "insertions": 77,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "e02d29bb5170fb32d531e7cbbb3efc2dc31041d3",
+          "parents": [
+            "6e9d914fb3771d848318d633ee1665c9410c8611"
+          ],
+          "date": "2026-12-22T18:07:19+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): add E259 fleet research",
+          "shortstat": {
+            "files": 1,
+            "insertions": 83,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "15fda69b06feb0396fd1ba8838184f7c9b028f93",
+          "parents": [
+            "e02d29bb5170fb32d531e7cbbb3efc2dc31041d3"
+          ],
+          "date": "2026-12-22T18:09:46+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): add Hankyu 9300 fleet research",
+          "shortstat": {
+            "files": 1,
+            "insertions": 87,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "80c23f51487880b9f1a43669120244eef23ffcf6",
+          "parents": [
+            "15fda69b06feb0396fd1ba8838184f7c9b028f93"
+          ],
+          "date": "2026-12-22T18:11:30+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): correct four statements in the fleet research",
+          "shortstat": {
+            "files": 1,
+            "insertions": 5,
+            "deletions": 5
+          }
+        },
+        {
+          "hash": "fed5e414c4fde91a368100e1ecedda9154541c74",
+          "parents": [
+            "80c23f51487880b9f1a43669120244eef23ffcf6"
+          ],
+          "date": "2026-12-22T18:11:48+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): report P4-W0-R1 fleet research hand-back",
+          "shortstat": {
+            "files": 1,
+            "insertions": 74,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "b460acd73a4daba1d056bb32506016de2040cb78",
+          "parents": [
+            "fed5e414c4fde91a368100e1ecedda9154541c74"
+          ],
+          "date": "2026-12-22T18:11:54+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): tighten the P4-W0-R1 report wording",
+          "shortstat": {
+            "files": 1,
+            "insertions": 2,
+            "deletions": 2
+          }
+        }
+      ],
       "signals": [],
       "milestones": [
         {
@@ -26620,9 +26927,9 @@
         }
       ],
       "shortstat": {
-        "files": 0,
-        "insertions": 0,
-        "deletions": 0
+        "files": 9,
+        "insertions": 699,
+        "deletions": 7
       },
       "touched": [],
       "packages": [],
@@ -26637,6 +26944,10 @@
         {
           "path": "docs/dispatch/phase-4/w0-r1-fleet-research.md",
           "label": "派单书"
+        },
+        {
+          "path": "docs/dispatch/reports/p4-w0-fleet-research.md",
+          "label": "交接报告"
         },
         {
           "path": "docs/dispatch/phase-4/BOARD.md",
@@ -26657,11 +26968,11 @@
       "phase": "P4",
       "lane": "parallel-3",
       "wave": "P4-W0",
-      "state": "running",
+      "state": "merged",
       "title": "都区市内、途中下车、分割票条文与 8 款通票官方条款",
       "branch": "feat/p4-w0-fare-research",
       "base": "c21d4c878b6b34c938567058045a8af6f62d7b9e",
-      "declaredBase": null,
+      "declaredBase": "c21d4c878b6b34c938567058045a8af6f62d7b9e",
       "worktree": "E:/Workteree/SENKIRO/p4-w0-fare-research",
       "crew": [
         "Claude"
@@ -26669,36 +26980,113 @@
       "nextCrew": null,
       "relay": null,
       "starts": "c21d4c878b6b34c938567058045a8af6f62d7b9e",
-      "merges": [],
-      "commits": [],
+      "merges": [
+        {
+          "hash": "c2389323d0e6111349495ac1630e2e4c3d3bc58f",
+          "parents": [
+            "aeb6308100bd9f7ad624f726fd54de3e2396eb47",
+            "06ab8bbbc23f2d1d1ed33a257f125f878779b6d2"
+          ],
+          "date": "2026-12-22T22:50:36+08:00",
+          "author": "Morii9961",
+          "subject": "Merge P4-W0-R2 fare rule and pass research into integration/phase-4",
+          "kind": "unit",
+          "label": "长距离运价条文与八款通票条款",
+          "packages": []
+        }
+      ],
+      "commits": [
+        {
+          "hash": "734c746fa2394f7dfff30cd7148e68e58c159e72",
+          "parents": [
+            "c21d4c878b6b34c938567058045a8af6f62d7b9e"
+          ],
+          "date": "2026-12-22T17:48:04+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): research long-distance fare rules (P4-W0-R2 M1)",
+          "shortstat": {
+            "files": 1,
+            "insertions": 291,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "4c80a91a445d17d786cb06dfb405b92ecf3742df",
+          "parents": [
+            "734c746fa2394f7dfff30cd7148e68e58c159e72"
+          ],
+          "date": "2026-12-22T18:06:48+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): research terms of the eight rail passes (P4-W0-R2 M2)",
+          "shortstat": {
+            "files": 1,
+            "insertions": 216,
+            "deletions": 1
+          }
+        },
+        {
+          "hash": "ca2949cfe04b726b7697a24696912f8a361af632",
+          "parents": [
+            "4c80a91a445d17d786cb06dfb405b92ecf3742df"
+          ],
+          "date": "2026-12-22T18:07:40+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): add fare-revision impact and golden-test notes (P4-W0-R2 M3)",
+          "shortstat": {
+            "files": 1,
+            "insertions": 76,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "06ab8bbbc23f2d1d1ed33a257f125f878779b6d2",
+          "parents": [
+            "ca2949cfe04b726b7697a24696912f8a361af632"
+          ],
+          "date": "2026-12-22T18:08:03+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): hand back P4-W0-R2",
+          "shortstat": {
+            "files": 1,
+            "insertions": 49,
+            "deletions": 0
+          }
+        }
+      ],
       "signals": [],
       "milestones": [
         {
           "id": "M1",
           "label": "都区市内、途中下车与分割票",
           "path": "docs/dispatch/phase-4/w0-r2-fare-research.md",
-          "hashes": [],
-          "recorded": false
+          "hashes": [
+            "734c746fa2394f7dfff30cd7148e68e58c159e72"
+          ],
+          "recorded": true
         },
         {
           "id": "M2",
           "label": "八款通票",
           "path": "docs/dispatch/phase-4/w0-r2-fare-research.md",
-          "hashes": [],
-          "recorded": false
+          "hashes": [
+            "4c80a91a445d17d786cb06dfb405b92ecf3742df"
+          ],
+          "recorded": true
         },
         {
           "id": "M3",
           "label": "正反例与运价改定影响",
           "path": "docs/dispatch/phase-4/w0-r2-fare-research.md",
-          "hashes": [],
-          "recorded": false
+          "hashes": [
+            "ca2949cfe04b726b7697a24696912f8a361af632"
+          ],
+          "recorded": true
         }
       ],
       "shortstat": {
-        "files": 0,
-        "insertions": 0,
-        "deletions": 0
+        "files": 4,
+        "insertions": 632,
+        "deletions": 1
       },
       "touched": [],
       "packages": [],
@@ -26713,6 +27101,10 @@
         {
           "path": "docs/dispatch/phase-4/w0-r2-fare-research.md",
           "label": "派单书"
+        },
+        {
+          "path": "docs/dispatch/reports/p4-w0-fare-research.md",
+          "label": "交接报告"
         },
         {
           "path": "docs/dispatch/phase-4/BOARD.md",
@@ -26809,11 +27201,11 @@
       "phase": "P4",
       "lane": "parallel-1",
       "wave": "P4-W1",
-      "state": "running",
+      "state": "merged",
       "title": "全国车站、市区町村与线路属性，PMTiles 管线，时刻表适配器",
       "branch": "feat/p4-japan-pmtiles",
       "base": "c21d4c878b6b34c938567058045a8af6f62d7b9e",
-      "declaredBase": null,
+      "declaredBase": "c21d4c878b6b34c938567058045a8af6f62d7b9e",
       "worktree": "E:/Workteree/SENKIRO/p4-japan-pmtiles",
       "crew": [
         "Claude"
@@ -26821,8 +27213,96 @@
       "nextCrew": null,
       "relay": null,
       "starts": "c21d4c878b6b34c938567058045a8af6f62d7b9e",
-      "merges": [],
-      "commits": [],
+      "merges": [
+        {
+          "hash": "fe71cff45893800b040f0804aa7a4a4bf6f51a3b",
+          "parents": [
+            "c2389323d0e6111349495ac1630e2e4c3d3bc58f",
+            "8b28884cacb4f8a352850106e576d83d9790ea62"
+          ],
+          "date": "2026-12-22T22:50:36+08:00",
+          "author": "Morii9961",
+          "subject": "Merge P4-S1 national stations, municipalities and tile pack into integration/phase-4",
+          "kind": "unit",
+          "label": "全国 9,515 站、1,898 市区町村与仓外瓦片包",
+          "packages": [
+            "data-japan",
+            "data-pipeline"
+          ]
+        }
+      ],
+      "commits": [
+        {
+          "hash": "be9cf72b485bae90741c3ef147dfd183172e8d47",
+          "parents": [
+            "c21d4c878b6b34c938567058045a8af6f62d7b9e"
+          ],
+          "date": "2026-12-22T13:47:24+08:00",
+          "author": "Morii9961",
+          "subject": "feat(data-japan): add the national station catalogue with kept station IDs",
+          "shortstat": {
+            "files": 18,
+            "insertions": 13150,
+            "deletions": 2
+          }
+        },
+        {
+          "hash": "a9f5badf207645a840971e0186a39c8cc7eff444",
+          "parents": [
+            "be9cf72b485bae90741c3ef147dfd183172e8d47"
+          ],
+          "date": "2026-12-22T17:45:36+08:00",
+          "author": "Morii9961",
+          "subject": "feat(data-japan): add national municipalities and the PMTiles pack",
+          "shortstat": {
+            "files": 32,
+            "insertions": 13476,
+            "deletions": 80
+          }
+        },
+        {
+          "hash": "e55e0ef73ec0995c1ccbe2a05e08db81bffaaeda",
+          "parents": [
+            "a9f5badf207645a840971e0186a39c8cc7eff444"
+          ],
+          "date": "2026-12-22T17:55:32+08:00",
+          "author": "Morii9961",
+          "subject": "feat(data-japan): add the PostGIS import and the GTFS adapter",
+          "shortstat": {
+            "files": 19,
+            "insertions": 1345,
+            "deletions": 2
+          }
+        },
+        {
+          "hash": "8210e7abc2ba9a50f79e61fb010c80a30023a8db",
+          "parents": [
+            "e55e0ef73ec0995c1ccbe2a05e08db81bffaaeda"
+          ],
+          "date": "2026-12-22T17:57:23+08:00",
+          "author": "Morii9961",
+          "subject": "fix(data-japan): keep the GTFS adapter free of environment types",
+          "shortstat": {
+            "files": 1,
+            "insertions": 6,
+            "deletions": 3
+          }
+        },
+        {
+          "hash": "8b28884cacb4f8a352850106e576d83d9790ea62",
+          "parents": [
+            "8210e7abc2ba9a50f79e61fb010c80a30023a8db"
+          ],
+          "date": "2026-12-22T17:59:24+08:00",
+          "author": "Morii9961",
+          "subject": "docs(dispatch): report the national station, municipality and tile work",
+          "shortstat": {
+            "files": 1,
+            "insertions": 168,
+            "deletions": 0
+          }
+        }
+      ],
       "signals": [],
       "milestones": [
         {
@@ -26848,25 +27328,39 @@
         }
       ],
       "shortstat": {
-        "files": 0,
-        "insertions": 0,
-        "deletions": 0
+        "files": 71,
+        "insertions": 28145,
+        "deletions": 87
       },
-      "touched": [],
+      "touched": [
+        "data-japan",
+        "data-pipeline"
+      ],
       "packages": [],
       "owned": [
         "`packages/data-japan/**`",
         "`packages/data-pipeline/src/ksj-national-*.ts`",
+        "`packages/data-pipeline/src/index.ts`",
+        "`packages/data-pipeline/tests/ksj-national*`",
         "`scripts/tiles/**`"
       ],
       "phase0Details": [],
       "readOnly": [],
       "decisions": [],
-      "evidence": [],
+      "evidence": [
+        {
+          "path": "docs/dispatch/reports/p4-japan-pmtiles.md",
+          "text": "Command: `pnpm check` → Exit `0`，Biome 无问题，25 个类型检查任务通过。"
+        }
+      ],
       "links": [
         {
           "path": "docs/dispatch/phase-4/s1-japan-tiles.md",
           "label": "派单书"
+        },
+        {
+          "path": "docs/dispatch/reports/p4-japan-pmtiles.md",
+          "label": "交接报告"
         },
         {
           "path": "docs/dispatch/phase-4/BOARD.md",
@@ -26887,20 +27381,51 @@
       "phase": "P4",
       "lane": "parallel-2",
       "wave": "P4-W1",
-      "state": "waiting",
+      "state": "running",
       "title": "Hono + Drizzle + Better Auth 后端与 HLC 幂等同步",
       "branch": "feat/p4-hono-sync",
-      "base": null,
+      "base": "8eae0fcf52506c2db2db4038cd0fbff546c42ba0",
       "declaredBase": null,
       "worktree": "E:/Workteree/SENKIRO/p4-hono-sync",
-      "crew": [],
-      "nextCrew": "Claude",
+      "crew": [
+        "Claude"
+      ],
+      "nextCrew": null,
       "relay": null,
-      "starts": null,
+      "starts": "8eae0fcf52506c2db2db4038cd0fbff546c42ba0",
       "merges": [],
       "commits": [],
       "signals": [],
-      "milestones": [],
+      "milestones": [
+        {
+          "id": "M1",
+          "label": "服务端存储与推拉内核",
+          "path": "docs/dispatch/phase-4/s2-sync-backend.md",
+          "hashes": [],
+          "recorded": false
+        },
+        {
+          "id": "M2",
+          "label": "认证、导出与销户",
+          "path": "docs/dispatch/phase-4/s2-sync-backend.md",
+          "hashes": [],
+          "recorded": false
+        },
+        {
+          "id": "M3",
+          "label": "同步客户端与本地库配套",
+          "path": "docs/dispatch/phase-4/s2-sync-backend.md",
+          "hashes": [],
+          "recorded": false
+        },
+        {
+          "id": "M4",
+          "label": "多设备收敛测试与自托管配置",
+          "path": "docs/dispatch/phase-4/s2-sync-backend.md",
+          "hashes": [],
+          "recorded": false
+        }
+      ],
       "shortstat": {
         "files": 0,
         "insertions": 0,
@@ -26911,6 +27436,7 @@
       "owned": [
         "`apps/api/**`",
         "`packages/sync-client/**`",
+        "`packages/local-db/**`",
         "`docker-compose.yml`"
       ],
       "phase0Details": [],
@@ -26923,6 +27449,10 @@
       ],
       "evidence": [],
       "links": [
+        {
+          "path": "docs/dispatch/phase-4/s2-sync-backend.md",
+          "label": "派单书"
+        },
         {
           "path": "docs/dispatch/phase-4/BOARD.md",
           "label": "Phase 4 看板"
@@ -26942,20 +27472,51 @@
       "phase": "P4",
       "lane": "parallel-3",
       "wave": "P4-W1",
-      "state": "waiting",
+      "state": "running",
       "title": "都区市内、途中下车、分割票核验与 8 款通票回本引擎",
       "branch": "feat/p4-pass-longfare",
-      "base": null,
+      "base": "8eae0fcf52506c2db2db4038cd0fbff546c42ba0",
       "declaredBase": null,
       "worktree": "E:/Workteree/SENKIRO/p4-pass-longfare",
-      "crew": [],
-      "nextCrew": "Claude",
+      "crew": [
+        "Claude"
+      ],
+      "nextCrew": null,
       "relay": null,
-      "starts": null,
+      "starts": "8eae0fcf52506c2db2db4038cd0fbff546c42ba0",
       "merges": [],
       "commits": [],
       "signals": [],
-      "milestones": [],
+      "milestones": [
+        {
+          "id": "M1",
+          "label": "JR 基本运价与都区市内",
+          "path": "docs/dispatch/phase-4/s3-pass-longfare.md",
+          "hashes": [],
+          "recorded": false
+        },
+        {
+          "id": "M2",
+          "label": "途中下车、有效期与分割票核验",
+          "path": "docs/dispatch/phase-4/s3-pass-longfare.md",
+          "hashes": [],
+          "recorded": false
+        },
+        {
+          "id": "M3",
+          "label": "八款通票数据包与覆盖判定",
+          "path": "docs/dispatch/phase-4/s3-pass-longfare.md",
+          "hashes": [],
+          "recorded": false
+        },
+        {
+          "id": "M4",
+          "label": "多日行程回本对比",
+          "path": "docs/dispatch/phase-4/s3-pass-longfare.md",
+          "hashes": [],
+          "recorded": false
+        }
+      ],
       "shortstat": {
         "files": 0,
         "insertions": 0,
@@ -26976,6 +27537,10 @@
       ],
       "evidence": [],
       "links": [
+        {
+          "path": "docs/dispatch/phase-4/s3-pass-longfare.md",
+          "label": "派单书"
+        },
         {
           "path": "docs/dispatch/phase-4/BOARD.md",
           "label": "Phase 4 看板"
@@ -37655,6 +38220,286 @@
         "city-3d-compiler"
       ],
       "validation": null
+    },
+    {
+      "hash": "2143f196d9e70704a520f2f9005c7e50db2c4b0f",
+      "label": "docs(status): refresh the workflow atlas for the session-based dispatch",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-22T13:41:30+08:00",
+      "workspaces": [
+        "web",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit",
+        "rail-3d-core",
+        "rail-3d-assets",
+        "data-tokyo-3d",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "city-3d-core",
+        "world-3d-assets",
+        "world-3d-renderer",
+        "world-3d-motion",
+        "city-3d-compiler"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "3e02cf81ce84e6b26d7463049c50bdbef850d7cd",
+      "label": "同步、通票与长距离运价、仓外资源包契约 v1.3",
+      "phase": "P4",
+      "unitId": "P4-W0-S1",
+      "date": "2026-12-22T22:50:35+08:00",
+      "workspaces": [
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "aeb6308100bd9f7ad624f726fd54de3e2396eb47",
+      "label": "首批六款车型的实车资料",
+      "phase": "P4",
+      "unitId": "P4-W0-R1",
+      "date": "2026-12-22T22:50:36+08:00",
+      "workspaces": [
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "c2389323d0e6111349495ac1630e2e4c3d3bc58f",
+      "label": "长距离运价条文与八款通票条款",
+      "phase": "P4",
+      "unitId": "P4-W0-R2",
+      "date": "2026-12-22T22:50:36+08:00",
+      "workspaces": [
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "fe71cff45893800b040f0804aa7a4a4bf6f51a3b",
+      "label": "全国 9,515 站、1,898 市区町村与仓外瓦片包",
+      "phase": "P4",
+      "unitId": "P4-S1",
+      "date": "2026-12-22T22:50:36+08:00",
+      "workspaces": [
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "d59355dd59c7fc64c334472ca883f71824773123",
+      "label": "chore(lockfile): relock after merging the first four Phase 4 units",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-22T22:51:05+08:00",
+      "workspaces": [
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "8eae0fcf52506c2db2db4038cd0fbff546c42ba0",
+      "label": "docs(phase-4): record the first merges and dispatch S2 and S3",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-22T22:57:17+08:00",
+      "workspaces": [
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "88eca6d15e443a6180ea71f8c1b05f41a59480af",
+      "label": "docs(phase-4): mark the first four units merged and S2, S3 running",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-22T23:01:52+08:00",
+      "workspaces": [
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer"
+      ],
+      "validation": null
     }
   ],
   "matrix": [
@@ -37835,8 +38680,8 @@
     }
   ],
   "kpis": {
-    "commits": 902,
-    "merges": 118,
+    "commits": 928,
+    "merges": 122,
     "relays": 19,
     "parallelMean": 3,
     "parallelPeak": 4
