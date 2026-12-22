@@ -1,3 +1,4 @@
+import type { StationRouteMode } from '@senkiro/contracts';
 import { yokohamaHubDataset as data, yokohamaHub } from '@senkiro/data-stations/yokohama';
 import {
   buildIndoorGraph,
@@ -18,6 +19,9 @@ const stations = [
   'sk:station:kanto:yokohama-subway-yokohama',
 ] as const;
 const platforms = data.places.filter(({ kind }) => kind === 'platform');
+const endpoints = data.places.filter(({ kind }) => kind === 'platform' || kind === 'entrance');
+/** Stairs only on the JR, city and accessibility plans, so it has no step-free route at all. */
+const stairsOnly = 'sk:place:yokohama:south-east-exit';
 const graph = buildIndoorGraph(data);
 const links = new Map(data.links.map((link) => [link.id, link]));
 const short = (id: string) => id.replace(/^sk:(?:link|place|operator:jp):(?:yokohama:)?/, '');
@@ -291,11 +295,103 @@ describe('Yokohama Station', () => {
     for (const { ordinal } of data.levels) {
       expect(floorLayout(data, ordinal, data.planNorth)?.blocks.length).toBeGreaterThan(0);
     }
+    // The 3D home camera faces the plan of the largest floor. From B1F's side every station shows;
+    // from 1F's side the B3F subway platform hides the B5F Tokyu one.
+    const floorArea = new Map<string, number>();
+    for (const { levelId, x0, x1, z0, z1 } of rectangles) {
+      floorArea.set(levelId, (floorArea.get(levelId) ?? 0) + (x1 - x0) * (z1 - z0));
+    }
+    const [largest] = [...floorArea].toSorted(([, a], [, b]) => b - a);
+    expect(data.levels.find(({ id }) => id === largest?.[0])?.ordinal).toBe(-1);
     const facilities = [...data.places, ...data.links];
     for (const locale of ['zh', 'ja', 'en'] as const) {
       const names = facilities.map(({ names }) => names[locale]);
       expect(names.every((name) => name?.trim())).toBe(true);
       expect(new Set(names).size).toBe(facilities.length);
+    }
+  });
+
+  it.each([
+    ['standard', 342, 0],
+    ['step_free', 306, 36],
+  ] satisfies [StationRouteMode, number, number][])(
+    'checks all 342 ordered platform and exit pairs in %s mode',
+    (mode, expectedRoutes, expectedGaps) => {
+      expect(endpoints).toHaveLength(19);
+      let routed = 0;
+      const gaps: string[] = [];
+      for (const from of endpoints) {
+        const routeTo = findStationRoutesFrom(graph, {
+          complexId: data.complex.id,
+          fromPlaceId: from.id,
+          mode,
+        });
+        for (const to of endpoints) {
+          if (from.id === to.id) {
+            continue;
+          }
+          const label = `${mode}: ${from.id} → ${to.id}`;
+          const result = routeTo(to.id);
+          if (!result.reachable) {
+            gaps.push(label);
+            expect([from.id, to.id], label).toContain(stairsOnly);
+            continue;
+          }
+          expect(result, label).toMatchObject({ distanceMeters: null, durationMinutes: null });
+          let at = from.id;
+          for (const step of result.steps) {
+            const edge = links.get(step.linkId);
+            const a = graph.nodes.get(step.fromPlaceId)?.place;
+            const b = graph.nodes.get(step.toPlaceId)?.place;
+            if (!edge || !a || !b || a.id !== at) {
+              throw new Error(`Missing or discontinuous edge ${step.linkId}: ${label}`);
+            }
+            expect(edge.connection, label).toBe('verified');
+            expect(['unpaid', from.fareZone, to.fareZone], label).toContain(b.fareZone);
+            if (a.fareZone !== b.fareZone) {
+              const exterior = a.fareZone === 'unpaid' || b.fareZone === 'unpaid';
+              expect(edge, label).toMatchObject({
+                kind: 'gate',
+                gateKind: exterior ? 'ticket' : 'transfer',
+              });
+            }
+            if (mode === 'step_free') {
+              expect(edge.stepFree, label).toBe(true);
+              if (a.levelId !== b.levelId) {
+                expect(edge.kind, label).toBe('elevator');
+              }
+            }
+            at = b.id;
+          }
+          expect(at, label).toBe(to.id);
+          routed += 1;
+        }
+      }
+      expect([routed, gaps.length]).toEqual([expectedRoutes, expectedGaps]);
+    },
+  );
+
+  it('still joins all twelve platforms step-free when the JOINUS lift is closed', () => {
+    const night = buildIndoorGraph({
+      ...data,
+      links: data.links.filter(({ id }) => id !== 'sk:link:yokohama:joinus-lift-1f-2f'),
+    });
+    for (const from of platforms) {
+      const routeTo = findStationRoutesFrom(night, {
+        complexId: data.complex.id,
+        fromPlaceId: from.id,
+        mode: 'step_free',
+        allowInferred: false,
+      });
+      for (const to of platforms) {
+        if (from.id !== to.id) {
+          expect(routeTo(to.id), `${from.id} → ${to.id}`).toMatchObject({
+            reachable: true,
+            unconfirmedStepFreeCount: 0,
+            inferredLinkCount: 0,
+          });
+        }
+      }
     }
   });
 });

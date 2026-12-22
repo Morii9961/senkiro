@@ -35,7 +35,7 @@ export const centralPassage = passages.area(
   'unpaid',
   'passage',
   names('中央通路', 'Central Passage', '中央通道'),
-  [-5, -16, 5, 52],
+  [-6, -26, 6, 52],
   { manager: 'railway' },
 );
 export const northPassage = passages.area(
@@ -53,7 +53,7 @@ export const keikyuPassage = passages.area(
   'unpaid',
   'passage',
   names('京急連絡通路', 'Keikyu Passage', '京急连接通道'),
-  [-42, 40, -5, 44],
+  [-42, 40, -6, 44],
 );
 const northEastPassage = passages.area(
   'north-east-passage',
@@ -69,7 +69,7 @@ export const cialFloor = passages.area(
   'unpaid',
   'concourse',
   names('CIAL横浜 地下1階', 'CIAL Yokohama B1F', 'CIAL横滨 B1F'),
-  [5, -16, 22, -6],
+  [6, -16, 22, -6],
   { manager: 'commercial' },
 );
 /** B2F, straight above the Tokyu and Minatomirai Line gates. */
@@ -79,7 +79,7 @@ const linkPassage = passages.area(
   'unpaid',
   'passage',
   names('南北連絡通路', 'North–South Passage', '南北连接通道'),
-  [-40, -18, 41, -8],
+  [-49, -18, 41, -8],
   { manager: 'railway' },
 );
 export const tokyuSouthFree = passages.area(
@@ -92,7 +92,7 @@ export const tokyuSouthFree = passages.area(
     'Tokyu / Minatomirai South Gate lobby',
     '东急・港未来线 南检票口外',
   ),
-  [-14, -19, -4, -7],
+  [-14, -26, -4, -7],
 );
 export const tokyuMainFree = passages.area(
   'tokyu-main-free',
@@ -137,7 +137,7 @@ const northWestPlaza = passages.area(
   'unpaid',
   'concourse',
   names('きた西口 1階', 'North West Exit 1F', '北西出口 1F'),
-  [34, -30, 46, -16],
+  [34, -30, 46, -13],
 );
 const northEastPlazaA = passages.area(
   'north-east-plaza-a',
@@ -145,7 +145,7 @@ const northEastPlazaA = passages.area(
   'unpaid',
   'concourse',
   names('きた東口A 1階', 'North East Exit A 1F', '北东出口A 1F'),
-  [36, 52, 48, 60],
+  [36, 48, 48, 60],
 );
 const northEastPlazaB = passages.area(
   'north-east-plaza-b',
@@ -153,7 +153,7 @@ const northEastPlazaB = passages.area(
   'unpaid',
   'concourse',
   names('きた東口B 1階', 'North East Exit B 1F', '北东出口B 1F'),
-  [23, 52, 35, 60],
+  [23, 46, 35, 60],
 );
 
 // The guide sends wheelchair users along ramps on the whole Keikyu Passage, about 90 m of it sloping.
@@ -175,17 +175,17 @@ passages.bank(
   centralPassage,
   westPlaza,
   names('西口 大階段', 'West Exit main stairs', '西出口 主楼梯'),
-  [0, -14.8],
   [0, -20],
+  [0, -27],
   ['stairs', 'escalator'],
 );
 passages.lift(
   'west-lift-b3f',
   names('西口 1F–B3F エレベーター', 'West Exit 1F–B3F lift', '西出口 1F–B3F 电梯'),
   [
-    [tokyuSouthFree, 'B3F', -9, -17],
-    [centralPassage, 'B1F', -4, -14.8],
-    [westPlaza, '1F', -6, -17],
+    [tokyuSouthFree, 'B3F', -5, -24],
+    [centralPassage, 'B1F', -5, -24],
+    [westPlaza, '1F', -5, -24],
   ],
   {
     note: 'JR, Tokyu and the accessibility guide give the stops as 1F, B1F and B3F. The Sotetsu plan also draws a B2F stop, which is not modelled.',
@@ -199,8 +199,8 @@ passages.lift(
     '西出口 1F–B1F 电梯（南侧）',
   ),
   [
-    [centralPassage, 'B1F', -4, -12.8],
-    [westPlaza, '1F', -6, -20],
+    [centralPassage, 'B1F', -5, -19.5],
+    [westPlaza, '1F', -5, -19.5],
   ],
 );
 passages.lift(
@@ -211,8 +211,8 @@ passages.lift(
     '西出口 1F–B1F 电梯（北侧）',
   ),
   [
-    [centralPassage, 'B1F', 4, -14.8],
-    [westPlaza, '1F', 8, -18],
+    [centralPassage, 'B1F', 4.8, -24],
+    [westPlaza, '1F', 4.8, -24],
   ],
   {
     note: 'The city plan shows the same shaft continuing to 3F inside the shopping building; upper stops are outside the model.',
@@ -223,8 +223,8 @@ passages.bank(
   linkPassage,
   centralPassage,
   names('中央通路 南側 B2F連絡', 'Central Passage south to B2F', '中央通道 南侧 通往 B2F'),
-  [-9, -12],
-  [-4, -9.5],
+  [-9.5, -12],
+  [-5, -14],
   ['stairs', 'escalator'],
 );
 passages.bank(
@@ -232,8 +232,8 @@ passages.bank(
   linkPassage,
   centralPassage,
   names('中央通路 北側 B2F連絡', 'Central Passage north to B2F', '中央通道 北侧 通往 B2F'),
-  [9, -12],
-  [4, -9.5],
+  [9.5, -12],
+  [4.8, -14],
   ['stairs', 'escalator'],
 );
 
@@ -243,7 +243,7 @@ passages.bank(
   centralPassage,
   eastPlaza,
   names('東口', 'East Exit', '东出口'),
-  [4, 50.5],
+  [4.8, 50],
   [8, 54],
   ['stairs'],
 );
@@ -251,8 +251,8 @@ passages.lift(
   'east-lift',
   names('東口 エレベーター', 'East Exit lift', '东出口 电梯'),
   [
-    [centralPassage, 'B1F', -4, 50.5],
-    [eastPlaza, '1F', -7, 53],
+    [centralPassage, 'B1F', -5, 50],
+    [eastPlaza, '1F', -5, 50],
   ],
   { note: 'The city plan and the accessibility guide also list a B2F stop, on the Porta side.' },
 );
@@ -265,8 +265,8 @@ passages.bank(
     'Stairs to 1F beside the Keikyu Central Gate',
     '京急中央检票口旁 通往 1F',
   ),
-  [4, 40],
-  [8, 45],
+  [4.8, 41],
+  [9, 45],
   ['stairs'],
 );
 
@@ -310,9 +310,9 @@ passages.lift(
   'north-lift-b3f',
   names('きた通路 B1F–B3F エレベーター', 'North Passage B1F–B3F lift', '北通道 B1F–B3F 电梯'),
   [
-    [tokyuMainFree, 'B3F', 36.5, -17],
-    [linkPassage, 'B2F', 39, -16.5],
-    [northPassage, 'B1F', 42, -14.8],
+    [tokyuMainFree, 'B3F', 37, -9.5],
+    [linkPassage, 'B2F', 37, -9.5],
+    [northPassage, 'B1F', 37, -9.5],
   ],
 );
 passages.bank(
@@ -320,8 +320,8 @@ passages.bank(
   linkPassage,
   northPassage,
   names('きた通路 B2F連絡', 'North Passage to B2F', '北通道 通往 B2F'),
-  [34, -12],
-  [38, -10],
+  [37, -15],
+  [41.5, -8],
   ['stairs', 'escalator'],
 );
 passages.bank(
@@ -329,15 +329,15 @@ passages.bank(
   linkPassage,
   southPassage,
   names('みなみ通路 B2F連絡', 'South Passage to B2F', '南通道 通往 B2F'),
-  [-37, -11],
-  [-43.5, -8],
+  [-38, -11],
+  [-43.5, -6.5],
   ['stairs', 'escalator'],
 );
 passages.lift(
   'south-lift-b2f',
   names('みなみ通路 B1F–B2F エレベーター', 'South Passage B1F–B2F lift', '南通道 B1F–B2F 电梯'),
   [
-    [linkPassage, 'B2F', -38, -16],
+    [linkPassage, 'B2F', -43.5, -12],
     [southPassage, 'B1F', -43.5, -12],
   ],
 );
@@ -357,16 +357,16 @@ passages.bank(
   northPassage,
   northWestPlaza,
   names('きた西口', 'North West Exit', '北西出口'),
-  [40, -14.8],
-  [40, -21],
+  [41.5, -14.5],
+  [41.5, -21],
   ['stairs', 'escalator'],
 );
 passages.lift(
   'north-west-lift',
   names('きた西口 エレベーター', 'North West Exit lift', '北西出口 电梯'),
   [
-    [northPassage, 'B1F', 37, -14.8],
-    [northWestPlaza, '1F', 37, -19],
+    [northPassage, 'B1F', 37, -14.5],
+    [northWestPlaza, '1F', 37, -14.5],
   ],
   {
     note: 'The city plan and the accessibility guide also list a 2F stop; where it leads is not stated.',
@@ -377,16 +377,16 @@ passages.bank(
   northPassage,
   northEastPlazaA,
   names('きた東口A', 'North East Exit A', '北东出口A'),
-  [41.5, 50.5],
-  [41.5, 56],
+  [41.5, 49],
+  [41.5, 55],
   ['stairs', 'escalator'],
 );
 passages.lift(
   'north-east-lift-a',
   names('きた東口A エレベーター', 'North East Exit A lift', '北东出口A 电梯'),
   [
-    [northPassage, 'B1F', 38, 50.5],
-    [northEastPlazaA, '1F', 38, 54],
+    [northPassage, 'B1F', 37, 49.5],
+    [northEastPlazaA, '1F', 37, 49.5],
   ],
 );
 passages.bank(
@@ -403,7 +403,7 @@ passages.lift(
   names('きた東口B エレベーター', 'North East Exit B lift', '北东出口B 电梯'),
   [
     [northEastPassage, 'B1F', 31, 48],
-    [northEastPlazaB, '1F', 31, 54],
+    [northEastPlazaB, '1F', 31, 48],
   ],
   { note: 'The city plan also lists a B2F stop at North East Exit C, which is not modelled.' },
 );
@@ -448,7 +448,7 @@ export const joinus1f = joinus.area(
   'unpaid',
   'concourse',
   names('ジョイナス 1階通路', 'JOINUS 1F walkway', 'JOINUS 1F 通道'),
-  [-48, -44, -12, -14],
+  [-48, -44, -12, -18],
   { manager: 'commercial' },
 );
 export const sotetsuLobby = joinus.area(
@@ -493,8 +493,8 @@ joinus.bank(
   southPassage,
   joinus1f,
   names('みなみ通路 1F連絡', 'South Passage to 1F', '南通道 通往 1F'),
-  [-45.5, -21.5],
-  [-45.5, -28],
+  [-46.8, -20.5],
+  [-44, -28],
   [
     'stairs',
     {
@@ -518,7 +518,7 @@ joinus.bank(
   centralPassage,
   sotetsuLobby,
   names('中央通路 相鉄線2F連絡', 'Central Passage to Sotetsu 2F', '中央通道 通往相铁线 2F'),
-  [-4, -6],
+  [-5, -8],
   [-16, -16],
   ['stairs', 'escalator'],
   ['B1F', '2F'],
@@ -528,8 +528,8 @@ joinus.bank(
   westPlaza,
   sotetsuLobby,
   names('西口 相鉄線2F連絡', 'West Exit to Sotetsu 2F', '西出口 通往相铁线 2F'),
-  [-3, -30],
-  [-8, -30],
+  [-3, -33],
+  [-8, -33],
   ['stairs', 'escalator'],
 );
 joinus.lift(

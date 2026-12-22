@@ -77,7 +77,7 @@ const centralHall = area(
   paid,
   'concourse',
   names('京急線 中央改札内', 'Keikyu Central Gate concourse', '京急线 中央检票口内'),
-  [5, 24, 21, 40],
+  [6, 24, 21, 40],
 );
 const southHall = area(
   'keikyu-south-hall',
@@ -104,7 +104,7 @@ gate(
   centralPassage,
   centralHall,
   names('京急線 中央改札', 'Keikyu Central Gate', '京急线 中央检票口'),
-  { x: 5, z: 33 },
+  { x: 6, z: 33 },
   true,
 );
 gate(
@@ -145,8 +145,8 @@ for (const [number, platform, z] of [
     northHall,
     platform,
     at(names('北改札 南側', 'North Gate, south side', '北检票口 南端')),
-    [27.5, z],
-    [24, z],
+    [26, z],
+    [24.8, z],
     ['stairs', 'escalator'],
   );
   bank(
@@ -154,8 +154,8 @@ for (const [number, platform, z] of [
     centralHall,
     platform,
     at(names('中央改札 北側', 'Central Gate, north side', '中央检票口 北端')),
-    [16.5, z],
-    [20, z],
+    [17.5, z],
+    [18.8, z],
     ['stairs', 'escalator'],
   );
   lift(`keikyu-central-lift-${number}`, at(names('中央改札', 'Central Gate', '中央检票口')), [
@@ -167,7 +167,7 @@ for (const [number, platform, z] of [
     centralHall,
     platform,
     at(names('中央改札 南側', 'Central Gate, south side', '中央检票口 南端')),
-    [9, z],
+    [8.5, z],
     [5.5, z],
     number === '1' ? ['stairs', 'escalator'] : ['stairs'],
   );

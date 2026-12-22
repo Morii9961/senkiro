@@ -68,7 +68,10 @@ const naritaExpress = service(
 
 const doors = installed('2019-11-13');
 
-/** Four 1F islands, numbered from the Keikyu side (east, z+) to the west. */
+/**
+ * Four 1F islands, numbered from the Keikyu side (east, z+) to the west. The south ends run past the
+ * last stairs, by a schematic length, so that the plan has room for each track label.
+ */
 function island(numbers: string, z: number, tracks: PlatformTrack[]) {
   return area(
     `jr-east-platform-${numbers}`,
@@ -80,7 +83,7 @@ function island(numbers: string, z: number, tracks: PlatformTrack[]) {
       `JR Platforms ${numbers.replace('-', '·')}`,
       `JR ${numbers.replace('-', '·')} 号站台`,
     ),
-    [-44, z, 40, z + 4],
+    [-54, z, 40, z + 4],
     { tracks },
   );
 }
@@ -130,7 +133,7 @@ const centralSouthHall = area(
   paid,
   'concourse',
   names('JR 南側コンコース', 'JR south concourse', 'JR 南侧大厅'),
-  [-14, -6, -5, 24],
+  [-14, -6, -6, 24],
 );
 export const centralNorthHall = area(
   'jr-east-central-north-hall',
@@ -138,7 +141,7 @@ export const centralNorthHall = area(
   paid,
   'concourse',
   names('JR 北側コンコース', 'JR north concourse', 'JR 北侧大厅'),
-  [5, -6, 22, 24],
+  [6, -6, 22, 24],
 );
 const northHall = area(
   'jr-east-north-hall',
@@ -165,7 +168,7 @@ gate(
   centralPassage,
   centralSouthHall,
   names('JR 中央南改札', 'JR Central South Gate', 'JR 中央南检票口'),
-  { x: -5, z: 9 },
+  { x: -6, z: 9 },
   true,
 );
 gate(
@@ -173,7 +176,7 @@ gate(
   centralPassage,
   centralNorthHall,
   names('JR 中央北改札', 'JR Central North Gate', 'JR 中央北检票口'),
-  { x: 5, z: 9 },
+  { x: 6, z: 9 },
   true,
 );
 gate(
@@ -236,15 +239,15 @@ function flight(
   side: Side | undefined,
   [low, high]: readonly [number, number],
   devices: readonly ('stairs' | 'escalator')[],
-  offset = 0,
+  lowOffset = 0,
 ) {
-  const z = centre[island] + offset;
+  const z = centre[island];
   bank(
     `jr-east-${from}-${island}${side ? `-${side}` : ''}`,
     halls[from].hall,
     islands[island],
     label(island, halls[from].label, side),
-    [low, z],
+    [low, z + lowOffset],
     [high, z],
     devices,
   );
@@ -261,12 +264,13 @@ for (const island of ['7-8', '5-6'] as const) {
   flight(island, 'south', 'north', [-32, -29], both);
 }
 
-flight('9-10', 'central-south', 'escalator', [-12.5, -16.5], ['escalator'], -1.2);
+flight('9-10', 'central-south', 'escalator', [-12.5, -18], ['escalator'], -1.9);
 for (const island of ['9-10', '7-8', '5-6', '3-4'] as const) {
-  flight(island, 'central-south', 'south', [-11, -14], stairs, island === '9-10' ? 1.2 : 0);
-  flight(island, 'central-south', 'north', [-7, -3.5], island === '9-10' ? stairs : both);
-  flight(island, 'central-north', 'south', [7.5, 4], island === '9-10' ? stairs : both);
-  flight(island, 'central-north', 'north', [16, 19.5], island === '9-10' ? both : stairs);
+  const west = island === '9-10';
+  flight(island, 'central-south', 'south', [-12.5, west ? -14 : -15.5], stairs, west ? 2 : 0);
+  flight(island, 'central-south', 'north', [-7.8, -4], west ? stairs : both);
+  flight(island, 'central-north', 'south', [8.5, 4.5], west ? stairs : both);
+  flight(island, 'central-north', 'north', [17.5, 21], west ? both : stairs);
 }
 
 flight('9-10', 'north', 'south', [31, 28], both);
@@ -292,7 +296,7 @@ for (const [island, south] of [
     ],
   );
   lift(`jr-east-central-north-lift-${island}`, label(island, halls['central-north'].label), [
-    [centralNorthHall, 'B1F', 12, z],
-    [islands[island], '1F', 12, z],
+    [centralNorthHall, 'B1F', 13, z],
+    [islands[island], '1F', 13, z],
   ]);
 }
