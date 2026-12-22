@@ -238,6 +238,9 @@ def hvac_split(car, spec):
             m.rod("cast", (u + (r + .03) * cos(a), y1 - .002, (r + .03) * sin(a)), (u + (r + .03) * cos(a), y1 + .006, (r + .03) * sin(a)), .011, 8)
     for z in (-.45, .45):
         m.box("seam", (xs + x1) / 2, y1 + .001, z, x1 - xs - .14, .004, .006, .001)
+    if spec.get("mirror"):
+        # Same unit turned round: louvred half towards +X.
+        m.verts = [(x0 + x1 - x, -y, z) for x, y, z in m.verts]
     m.emit(spec["node"])
 
 

@@ -5,6 +5,7 @@ the series spec before creating any material.
 """
 import json
 import struct
+from contextlib import contextmanager
 from functools import lru_cache
 from math import cos, pi, radians, sin
 from pathlib import Path
@@ -264,6 +265,11 @@ class Batch:
                    for u, v in ((0, 0), (1, 0), (1, 1), (0, 1))])
 
     def emit(self, name, pivot=(0, 0, 0), parent=None, **props):
+        inset = MESH.get("inset")
+        if inset:
+            # Narrower bodies reuse every side fitting: |Z| beyond 1.25 m moves in, blended from 1.10 m.
+            self.verts = [(x, y - (1 if y > 0 else -1) * inset * min(1, max(0, (abs(y) - 1.10) / .15)), z)
+                          for x, y, z in self.verts]
         mesh = bpy.data.meshes.new(name)
         origin = V(xyz(pivot))
         mesh.from_pydata([V(p) - origin for p in self.verts], [], self.faces)
@@ -293,6 +299,16 @@ class Batch:
             a, b, c = parent.location
             pos -= V((a, c, -b))
         return node(name, pos, mesh, parent, **props)
+
+
+@contextmanager
+def inset(value):
+    """Bring the car sides in by value while the block runs."""
+    MESH["inset"] = value
+    try:
+        yield
+    finally:
+        MESH.pop("inset")
 
 
 def export(path):

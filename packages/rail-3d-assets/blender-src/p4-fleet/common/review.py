@@ -4,7 +4,7 @@ blender -b --factory-startup --python-exit-code 1 -P common/review.py -- \
     --series ../e235-1000 --glb <pack> --out <folder> [--samples 40] [--scale 1] [--only 01-front ...]
 
 A shot: {"cars": {"lead": 0}, "eye": [...], "look": [...], "lens": 41, "size": [1600, 1000],
-"doors": 0..1, "hide": ["node"], "light": "day|cabin"}. cars maps a key to its X offset.
+"doors": 0..1, "ends": 0..1 (gangway doors), "hide": ["node"], "light": "day|cabin"}. cars maps a key to its X offset.
 """
 import argparse
 import json
@@ -33,7 +33,7 @@ def studio(cars, files, samples):
             o["car"] = key
             if o.parent is None:
                 o.location.x += offset
-            o["restX"] = o.location.x
+            o["restX"], o["restY"] = o.location.x, o.location.y
     sc.render.engine = "CYCLES"
     prefs = bpy.context.preferences.addons["cycles"].preferences
     prefs.compute_device_type = "OPTIX"
@@ -113,6 +113,8 @@ if __name__ == "__main__":
         for o in scene.objects:
             if "strokeX" in o:
                 o.location.x = o["restX"] + o["strokeX"] * shot.get("doors", 0)
+            if o.name.startswith("gangway_door"):
+                o.location.y = o["restY"] - o["slideZ"] * shot.get("ends", 0)
             if o.type == "MESH":
                 o.hide_render = any(o.name.startswith(h) for h in shot.get("hide", []))
         if "cab_master_controller" in bpy.data.objects:

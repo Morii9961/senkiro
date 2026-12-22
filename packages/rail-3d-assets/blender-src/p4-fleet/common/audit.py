@@ -119,6 +119,12 @@ def audit(car, folder):
                     assert hit and o.name == view["node"], (view["node"], a, b, o and o.name)
                     n += 1
         print(f"CHECK {key} {view['node']} visible {n}/{n}", flush=True)
+    # Stairs: a tread under every step point, and clear air above it for a walking passenger.
+    for x, y, z in want.get("steps", []):
+        for dx, dz in ((0, 0), (.08, 0), (-.08, 0), (0, .08), (0, -.08)):
+            hit, p, _, _, o, _ = ray((x + dx, y + 1.70, z + dz), (x + dx, y - .5, z + dz))
+            assert hit and p.z < y + .25, (key, "blocked step", x, y, z, dx, dz, o and o.name, p.z)
+            assert dx or dz or abs(p.z - y) < .003, (key, "tread height", x, y, z, p.z)
     # Cast across the car. Only the two panes may be hit: no backing plate, no wall.
     for x, y in want["glazing"]:
         z, hits = -2, []
@@ -130,7 +136,7 @@ def audit(car, folder):
             z = p.y + .0001
         assert len(hits) == 2 and all(h.startswith("mat_v3_train_glass") for h in hits), (x, y, hits)
     print(f"AUDIT {key} OK: {len(meshes)} meshes, {len(leaves)} door sweeps, {len(want['clear'])} walkway boxes, "
-          f"{len(want['glazing'])} glazing rays", flush=True)
+          f"{len(want['glazing'])} glazing rays, {len(want.get('steps', []))} stair treads", flush=True)
 
 
 if __name__ == "__main__":

@@ -288,7 +288,8 @@ def end_walls(car):
         m.box("inox", x, 3.01, 0, .09, .03, 2 * half, .006)
         m.box("inox", x, FLOOR + .006, 0, .12, .012, 2 * half, .004)
         if item.get("screen"):
-            m.box("frit", d * (e - .1), 3.15, 0, .012, .22, .38, .005, 3)
+            y = item.get("screenY", 3.15)
+            m.box("frit", d * (e - .1), y, 0, .012, .22, .38, .005, 3)
         for p in item.get("frames", []):
             m.box("alloy", d * (e - .099), p["y"], p["z"], .008, p["h"] + .03, p["w"] + .03, .003)
             m.panel(p["material"], (d * (e - .1045), p["y"], p["z"]), (0, 0, d), UP, p["w"], p["h"])
@@ -298,7 +299,7 @@ def end_walls(car):
         m.emit("saloon_end_" + label)
         if item.get("screen"):
             lcd = Batch()
-            lcd.panel(item["screen"], (d * (e - .1066), 3.15, 0), (0, 0, d), UP, .35, .197)
+            lcd.panel(item["screen"], (d * (e - .1066), item.get("screenY", 3.15), 0), (0, 0, d), UP, .35, .197)
             lcd.emit("saloon_lcd_end_" + label)
         door = Batch()
         w = 2 * half - .03
@@ -308,7 +309,10 @@ def end_walls(car):
             door.box("inox", xd, 2.065, z, .028, 1.85, dz, .006)
         for y, dy in ((1.24, .2), (2.96, .06)):
             door.box("inox", xd, y, c, .028, dy, w, .006)
-        door.panel("glass_door", (xd, 2.135, c), (0, 0, 1), UP, w - .14, 1.59)
+        if item.get("leaf"):
+            door.box(item["leaf"], xd, 2.12, c, .034, 1.74, w - .012, .004)
+        else:
+            door.panel(item.get("pane", "glass_door"), (xd, 2.135, c), (0, 0, 1), UP, w - .14, 1.59)
         for side in BOTH:
             door.box("inox", xd + side * .02, 2.05, c - d * (w / 2 - .035), .014, .4, .022, .006, 3)
         door.emit("gangway_door_" + label, (xd, 1.14, c), slideZ=-c)

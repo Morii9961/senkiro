@@ -183,10 +183,10 @@ foreach($v in @('pad','72767c','868b92','60646a'),@('pad_dark','2f3f45','3c4d53'
     Save-Art $v[0]
 }
 # Green car seat: overlapping arcs in magenta, violet and brick over plum.
-New-Canvas 1024 1024 '6d1f55'
-$tones='8a1f5c','5a2a78','9c2a4a','742063','a0304e','4b2a72','b03a52'
-foreach($i in 0..46){
-    $x=$rng.Next(0,1024); $y=$rng.Next(0,1024); $r=$rng.Next(90,210); $a=$rng.Next(0,360)
+New-Canvas 1024 1024 '66204f'
+$tones='7d2561','4a2b68','74303f','6a2058','8c3d38','40295e','8a2a5e','5b1f3f'
+foreach($i in 0..90){
+    $x=$rng.Next(0,1024); $y=$rng.Next(0,1024); $r=$rng.Next(70,170); $a=$rng.Next(0,360)
     $tone=$tones[$i%$tones.Count]
     foreach($dx in -1024,0,1024){foreach($dy in -1024,0,1024){
         $b=Get-Paint $tone
@@ -194,18 +194,18 @@ foreach($i in 0..46){
         $b.Dispose()
     }}
 }
-foreach($i in 0..34){
+foreach($i in 0..64){
     $x=$rng.Next(0,1024); $y=$rng.Next(0,1024); $r=$rng.Next(80,230); $a=$rng.Next(0,360)
-    $pen=[Drawing.Pen]::new([Drawing.ColorTranslator]::FromHtml("#$(@('d2553f','2e2350','c8406a')[$i%3])"),5)
+    $pen=[Drawing.Pen]::new([Drawing.ColorTranslator]::FromHtml("#$(@('2a1a33','33203c','a24a35')[$i%3])"),4)
     foreach($dx in -1024,0,1024){foreach($dy in -1024,0,1024){$g.DrawArc($pen,[float]($x+$dx-$r),[float]($y+$dy-$r),[float](2*$r),[float](2*$r),[float]$a,120)}}
     $pen.Dispose()
 }
 Save-Art 'green_fabric'
-New-Canvas 512 512 '8d929c'
-foreach($i in 0..5200){Add-Block $rng.Next(0,512) $rng.Next(0,512) 2 $rng.Next(3,9) @('a3a8b2','7a7f8a','989da7','858a95')[$i%4]}
+New-Canvas 512 512 '868c9b'
+foreach($i in 0..5200){Add-Block $rng.Next(0,512) $rng.Next(0,512) 2 $rng.Next(3,9) @('9aa1b1','737989','9097a7','7f8594')[$i%4]}
 Save-Art 'grey_fabric'
-New-Canvas 512 512 'b8432c'
-foreach($i in 0..9000){Add-Block $rng.Next(0,512) $rng.Next(0,512) 3 3 @('c65036','a93a25','bd4830','9f3521')[$i%4]}
+New-Canvas 512 512 'ab4f3a'
+foreach($i in 0..9000){Add-Block $rng.Next(0,512) $rng.Next(0,512) 3 3 @('b85a44','9c4531','b0543e','943f2d')[$i%4]}
 Save-Art 'carpet'
 New-Canvas 1024 1024 '29262a'
 foreach($i in 0..1500){$x=$rng.Next(0,1024); Add-Block $x $rng.Next(-300,1024) $rng.Next(1,4) $rng.Next(160,700) @('322e33','211e22','3a353a','1b191c')[$i%4]}
@@ -266,6 +266,8 @@ Write-Centered '4' 1050 1300 216 160 $paper; Write-Centered 'G' 1300 1300 216 16
 Add-Block 1024 1536 1024 256 '2a3442'
 foreach($i in 0..3){Add-Round (1050+250*$i) 1556 216 216 24 @('2457a8','1f8a4c','d8322a','6d7681')[$i]}
 Write-Centered '5' 1050 1556 216 160 $paper; Write-Centered 'G' 1300 1556 216 160 $paper; Write-Centered '禁煙' 1550 1606 216 84 $paper; Write-Centered 'Wi-Fi' 1800 1616 216 66 $paper
+Add-Block 1024 1792 1024 256 '2a3442'
+Write-Label 'お手洗・洗面所' 1060 1816 104 $paper; Write-Label 'Toilet / Washroom' 1064 1954 60 $paper
 Save-Art 'labels'
 
 # Clipped decals: lettering directly on steel, paint and floor.
@@ -302,4 +304,10 @@ Add-Pram 1536 640 512 'ffffff' 'clear'
 Write-Label 'F-01' 1040 1266 150 'f4f6f8'
 Write-Centered '優先席' 0 1160 1024 170 'ffffff'
 Write-Centered 'Priority Seat' 0 1350 1024 70 'ffffff'
+# Row numbers above the Green seats: one tile per seat pair, 1AB, 1CD, 2AB ...
+foreach($i in 0..45){
+    $x=256*($i%8); $y=1536+85*[math]::Floor($i/8); $n=[math]::Floor($i/2)+1
+    $t=if($i%2){"${n}C  ${n}D"}else{"${n}A  ${n}B"}
+    Write-Centered $t $x ($y+8) 256 50 '3a4148'
+}
 Save-Art 'decals'

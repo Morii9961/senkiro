@@ -66,8 +66,29 @@ def doors(car):
                 m = Batch()
                 leaf(m, spec, x - d * w / 2, x, d, s)
                 m.emit(f"door_{side}{i}_a", (x, 1.13, s * 1.435), strokeX=d * w, castShadow=True)
-    if spec["kind"] == "double":
-        portals(car)
+    {"double": portals, "single": portals_single}[spec["kind"]](car)
+
+
+def portals_single(car):
+    """Header, sill and seals of a single-leaf doorway. The leaf runs into the wall on one side."""
+    spec = car["doors"]
+    w, m = spec["leaf"], Batch()
+    top = spec["centerY"] + spec["height"] / 2
+    for s, _ in SIDES:
+        for x, d in zip(spec["x"], spec["slide"]):
+            m.box("rubber", x, top + .013, s * 1.467, w - .004, .021, .012, .003)
+            m.box("ivory", x, 3.118, s * 1.404, w, .266, .127)
+            m.box("ivory", x, 3.11, s * 1.31, w + .10, .25, .07, .015, 3)
+            m.box("inox", x, 1.13, s * 1.39, w, .008, .164, .002)
+            for t in range(5):
+                m.box("graphite", x, 1.1345, s * (1.33 + .027 * t), w - .01, .001, .004)
+            m.box("amber", x, 1.1315, s * 1.27, w + .02, .003, .09)
+            for e in BOTH:
+                for z in (1.387, 1.467):
+                    m.box("rubber", x + e * (w / 2 + .007), 2.055, s * z, .014, 1.85, .014)
+                m.box("inox", x + e * (w / 2 + .03), 2.055, s * 1.352, .05, 1.85, .018, .004)
+            m.tube("amber", [(x - d * (w / 2 + .09), 1.75, s * 1.30), (x - d * (w / 2 + .09), 2.55, s * 1.30)], .016, 12)
+    m.emit("door_headers_and_sills")
 
 
 def portals(car):

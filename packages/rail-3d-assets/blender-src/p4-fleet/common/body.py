@@ -21,9 +21,11 @@ def side_window(m, x, s, w, depth=1.465, h=.98, y=2.42, r=.064, lining=1.365,
         return [(x + s * u, y + v, s * z) for u, v in outline(a, b, rad)]
     edge = ring(w, h, r, depth)
     inner = ring(w - .046, h - .046, r - .02, depth - .007)
-    for i, (a, b, c) in enumerate(edge):
+    # Metal corners sit clear of the gasket, or smoothing would tilt their normals away from the wall.
+    metal = edge if corner == "rubber" else ring(w, h, r, depth + .0008)
+    for i, (a, b, c) in enumerate(metal):
         if i % 9:
-            m.face(corner, [edge[i - 1], edge[i],
+            m.face(corner, [metal[i - 1], metal[i],
                             (x + (w / 2 if a > x else -w / 2), y + (h / 2 if b > y else -h / 2), c)])
     m.join("rubber", edge, inner)
     m.join("alloy", inner, ring(w - .046, h - .046, r - .02, lining))
@@ -103,14 +105,17 @@ def section(body):
 def shell(car, parts=None):
     body = car["body"]
     rear, end = body["rear"], body["front"]
-    length, mid = end - rear, (end + rear) / 2
     nose = car.get("nose")
     m = Batch()
+    # A split body lists the X spans of its roof, floor slabs and rails.
+    spans = body.get("spans") or [[rear, end]]
     for k, y, h, w, r in body["slabs"]:
-        m.box(k, mid, y, 0, length, h, w, r)
+        for a, b in spans:
+            m.box(k, (a + b) / 2, y, 0, b - a, h, w, r)
     ring = section(body)
     crown = end - nose["blend"] if nose else end
-    m.solid("roof", *[[(x, y, z) for y, z in ring] for x in (rear, crown)])
+    for a, b in body.get("spans") or [[rear, crown]]:
+        m.solid("roof", *[[(x, y, z) for y, z in ring] for x in (a, b)])
     if nose:
         # Loft from the roof arc to the exact back edge of the cab cap.
         cap = nose["cap"]
@@ -130,7 +135,8 @@ def shell(car, parts=None):
     windows = Batch()
     for s, side in SIDES:
         for k, y, z, h, d, r in body["rails"]:
-            m.box(k, mid, y, s * z, length, h, d, r)
+            for a, b in spans:
+                m.box(k, (a + b) / 2, y, s * z, b - a, h, d, r)
         for l, r, z, *rad in body["sills"]:
             m.box("dull", (l + r) / 2, 1.021, s * z, r - l, .19, .119, rad[0] if rad else .036, 4)
             m.box("graphite", (l + r) / 2, .924, s * 1.376, r - l, .038, .074, .014)
