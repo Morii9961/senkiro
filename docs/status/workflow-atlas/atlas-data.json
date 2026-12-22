@@ -1,7 +1,7 @@
 {
   "snapshot": {
-    "hash": "88eca6d15e443a6180ea71f8c1b05f41a59480af",
-    "date": "2026-12-22T23:01:52+08:00",
+    "hash": "97b2b9b5e0a3483cfb06b0d61d17448075e3fba4",
+    "date": "2026-12-22T23:08:37+08:00",
     "at": "2026-12-17T21:29:56+08:00",
     "summary": "Phase 3.5 第二轮 15 单已合入集成线，E1、E3、E4、E7、E10 已修复。余 7 个 E 项，另列 WebKit 图库风险与发布前验收。main 仍为 a489c20。",
     "path": "docs/status/project-status.json"
@@ -57,7 +57,7 @@
     }
   ],
   "phaseFour": {
-    "updatedAt": "2026-12-22T23:01:51+08:00",
+    "updatedAt": "2026-12-22T23:08:35+08:00",
     "branch": "integration/phase-4"
   },
   "environment": "Blender 5.3.1 已装好并核对（E:\\Program Files\\Blender Foundation\\Blender 5.3）",
@@ -26523,14 +26523,42 @@
             "insertions": 39,
             "deletions": 22
           }
+        },
+        {
+          "hash": "2f22a34fb476efb13c9224c394a6b62bdc0ecf6a",
+          "parents": [
+            "c893d31dbf06e8c606bb9009972614b46b309de6"
+          ],
+          "date": "2026-12-22T23:06:28+08:00",
+          "author": "Morii9961",
+          "subject": "docs(status): show the first Phase 4 merges on the workflow atlas",
+          "shortstat": {
+            "files": 3,
+            "insertions": 2534,
+            "deletions": 839
+          }
+        },
+        {
+          "hash": "97b2b9b5e0a3483cfb06b0d61d17448075e3fba4",
+          "parents": [
+            "7cd30ca7ce8cbb69550e413057b80b75eb1517ac"
+          ],
+          "date": "2026-12-22T23:08:37+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): record two more merges and let units merge themselves",
+          "shortstat": {
+            "files": 3,
+            "insertions": 33,
+            "deletions": 12
+          }
         }
       ],
       "signals": [],
       "milestones": [],
       "shortstat": {
-        "files": 33,
-        "insertions": 5543,
-        "deletions": 890
+        "files": 39,
+        "insertions": 8110,
+        "deletions": 1741
       },
       "touched": [],
       "packages": [],
@@ -27637,11 +27665,11 @@
       "phase": "P4",
       "lane": "parallel-5",
       "wave": "P4-W1",
-      "state": "running",
+      "state": "merged",
       "title": "2D 席位布局数据与 SVG",
       "branch": "feat/p4-seat-layout",
       "base": "c21d4c878b6b34c938567058045a8af6f62d7b9e",
-      "declaredBase": null,
+      "declaredBase": "c21d4c878b6b34c938567058045a8af6f62d7b9e",
       "worktree": "E:/Workteree/SENKIRO/p4-seat-layout",
       "crew": [
         "Claude"
@@ -27649,38 +27677,119 @@
       "nextCrew": null,
       "relay": null,
       "starts": "c21d4c878b6b34c938567058045a8af6f62d7b9e",
-      "merges": [],
-      "commits": [],
+      "merges": [
+        {
+          "hash": "7cd30ca7ce8cbb69550e413057b80b75eb1517ac",
+          "parents": [
+            "2f22a34fb476efb13c9224c394a6b62bdc0ecf6a",
+            "db10ee9245828a3c26169bf9ef233bfb5093cee5"
+          ],
+          "date": "2026-12-22T23:07:38+08:00",
+          "author": "Morii9961",
+          "subject": "Merge P4-S5-B seat layout data and viewer into integration/phase-4",
+          "kind": "unit",
+          "label": "七款车的 2D 席位布局数据与 SVG 组件",
+          "packages": [
+            "rolling-stock"
+          ]
+        }
+      ],
+      "commits": [
+        {
+          "hash": "99b07599aef118b5766ba18bae58b7098d29431e",
+          "parents": [
+            "c21d4c878b6b34c938567058045a8af6f62d7b9e"
+          ],
+          "date": "2026-12-22T17:53:15+08:00",
+          "author": "Morii9961",
+          "subject": "feat(rolling-stock): add seat layout data format with E235-0 and N700S",
+          "shortstat": {
+            "files": 8,
+            "insertions": 1997,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "c0d6f1142d647ecb5166eb8d5aa22f7560ec9cb7",
+          "parents": [
+            "99b07599aef118b5766ba18bae58b7098d29431e"
+          ],
+          "date": "2026-12-22T18:00:30+08:00",
+          "author": "Morii9961",
+          "subject": "feat(rolling-stock): add the 2D seat layout viewer",
+          "shortstat": {
+            "files": 12,
+            "insertions": 2632,
+            "deletions": 10
+          }
+        },
+        {
+          "hash": "4e8111a532862ecb8ff961c4315a2094f8294236",
+          "parents": [
+            "c0d6f1142d647ecb5166eb8d5aa22f7560ec9cb7"
+          ],
+          "date": "2026-12-22T22:49:32+08:00",
+          "author": "Morii9961",
+          "subject": "feat(rolling-stock): add seat layouts for five Kansai trains",
+          "shortstat": {
+            "files": 14,
+            "insertions": 2513,
+            "deletions": 14
+          }
+        },
+        {
+          "hash": "db10ee9245828a3c26169bf9ef233bfb5093cee5",
+          "parents": [
+            "4e8111a532862ecb8ff961c4315a2094f8294236"
+          ],
+          "date": "2026-12-22T22:50:44+08:00",
+          "author": "Morii9961",
+          "subject": "docs(dispatch): report P4-S5-B seat layouts ready for merge",
+          "shortstat": {
+            "files": 1,
+            "insertions": 82,
+            "deletions": 0
+          }
+        }
+      ],
       "signals": [],
       "milestones": [
         {
           "id": "M1",
           "label": "数据格式、校验规则与 E235-0、N700S",
           "path": "docs/dispatch/phase-4/s5-b-seat-layout.md",
-          "hashes": [],
-          "recorded": false
+          "hashes": [
+            "99b07599aef118b5766ba18bae58b7098d29431e"
+          ],
+          "recorded": true
         },
         {
           "id": "M2",
           "label": "SVG 组件、键盘与无障碍",
           "path": "docs/dispatch/phase-4/s5-b-seat-layout.md",
-          "hashes": [],
-          "recorded": false
+          "hashes": [
+            "c0d6f1142d647ecb5166eb8d5aa22f7560ec9cb7"
+          ],
+          "recorded": true
         },
         {
           "id": "M3",
           "label": "其余五款车型与截图核看",
           "path": "docs/dispatch/phase-4/s5-b-seat-layout.md",
-          "hashes": [],
-          "recorded": false
+          "hashes": [
+            "4e8111a532862ecb8ff961c4315a2094f8294236"
+          ],
+          "recorded": true
         }
       ],
       "shortstat": {
-        "files": 0,
-        "insertions": 0,
-        "deletions": 0
+        "files": 35,
+        "insertions": 7224,
+        "deletions": 24
       },
-      "touched": [],
+      "touched": [
+        "rolling-stock"
+      ],
       "packages": [],
       "owned": [
         "`packages/rolling-stock/src/seat-layout/**`"
@@ -27693,6 +27802,10 @@
         {
           "path": "docs/dispatch/phase-4/s5-b-seat-layout.md",
           "label": "派单书"
+        },
+        {
+          "path": "docs/dispatch/reports/p4-seat-layout.md",
+          "label": "交接报告"
         },
         {
           "path": "docs/dispatch/phase-4/BOARD.md",
@@ -27713,11 +27826,11 @@
       "phase": "P4",
       "lane": "parallel-6",
       "wave": "P4-W1",
-      "state": "running",
+      "state": "merged",
       "title": "横滨六社复合体站内 3D 数据包",
       "branch": "feat/p4-hub-yokohama",
       "base": "c21d4c878b6b34c938567058045a8af6f62d7b9e",
-      "declaredBase": null,
+      "declaredBase": "c21d4c878b6b34c938567058045a8af6f62d7b9e",
       "worktree": "E:/Workteree/SENKIRO/p4-hub-yokohama",
       "crew": [
         "Claude"
@@ -27725,8 +27838,81 @@
       "nextCrew": null,
       "relay": null,
       "starts": "c21d4c878b6b34c938567058045a8af6f62d7b9e",
-      "merges": [],
-      "commits": [],
+      "merges": [
+        {
+          "hash": "c893d31dbf06e8c606bb9009972614b46b309de6",
+          "parents": [
+            "88eca6d15e443a6180ea71f8c1b05f41a59480af",
+            "b562c735be1d542c0842c8761045dca8abcbb003"
+          ],
+          "date": "2026-12-22T23:03:22+08:00",
+          "author": "Morii9961",
+          "subject": "Merge P4-S6-A Yokohama hub data package into integration/phase-4",
+          "kind": "unit",
+          "label": "横滨六社站内 3D 数据包",
+          "packages": [
+            "data-stations"
+          ]
+        }
+      ],
+      "commits": [
+        {
+          "hash": "c69e58941ffa6e6fde5f39a97ec0f3bb51bc16dc",
+          "parents": [
+            "c21d4c878b6b34c938567058045a8af6f62d7b9e"
+          ],
+          "date": "2026-12-22T18:06:57+08:00",
+          "author": "Morii9961",
+          "subject": "feat(data-stations): add Yokohama sources, levels and six operators' platforms",
+          "shortstat": {
+            "files": 14,
+            "insertions": 1604,
+            "deletions": 1
+          }
+        },
+        {
+          "hash": "42511a6f900d977ba3832bb9a1594a72c5c3f5f2",
+          "parents": [
+            "c69e58941ffa6e6fde5f39a97ec0f3bb51bc16dc"
+          ],
+          "date": "2026-12-22T18:13:33+08:00",
+          "author": "Morii9961",
+          "subject": "feat(data-stations): connect Yokohama gates, lifts, passages and exits",
+          "shortstat": {
+            "files": 10,
+            "insertions": 1495,
+            "deletions": 19
+          }
+        },
+        {
+          "hash": "b487686c1f38756a4a3b794aee04b6c375f6cdc6",
+          "parents": [
+            "42511a6f900d977ba3832bb9a1594a72c5c3f5f2"
+          ],
+          "date": "2026-12-22T22:53:55+08:00",
+          "author": "Morii9961",
+          "subject": "feat(data-stations): verify every Yokohama route and tune the 3D layout",
+          "shortstat": {
+            "files": 4,
+            "insertions": 171,
+            "deletions": 71
+          }
+        },
+        {
+          "hash": "b562c735be1d542c0842c8761045dca8abcbb003",
+          "parents": [
+            "b487686c1f38756a4a3b794aee04b6c375f6cdc6"
+          ],
+          "date": "2026-12-22T22:57:01+08:00",
+          "author": "Morii9961",
+          "subject": "docs(dispatch): report the Yokohama hub data package",
+          "shortstat": {
+            "files": 1,
+            "insertions": 176,
+            "deletions": 0
+          }
+        }
+      ],
       "signals": [],
       "milestones": [
         {
@@ -27752,23 +27938,38 @@
         }
       ],
       "shortstat": {
-        "files": 0,
-        "insertions": 0,
-        "deletions": 0
+        "files": 29,
+        "insertions": 3446,
+        "deletions": 91
       },
-      "touched": [],
+      "touched": [
+        "data-stations"
+      ],
       "packages": [],
       "owned": [
-        "`packages/data-stations/src/yokohama/**`"
+        "`packages/data-stations/src/yokohama/**`",
+        "`packages/data-stations/src/yokohama.ts`",
+        "`packages/data-stations/src/index.ts`",
+        "`packages/data-stations/package.json`",
+        "`packages/data-stations/tests/yokohama.test.ts`"
       ],
       "phase0Details": [],
       "readOnly": [],
       "decisions": [],
-      "evidence": [],
+      "evidence": [
+        {
+          "path": "docs/dispatch/reports/p4-hub-yokohama.md",
+          "text": "| `pnpm check` | `0` | Biome 1138 个文件无问题；类型检查 25/25，无缓存 |"
+        }
+      ],
       "links": [
         {
           "path": "docs/dispatch/phase-4/s6-a-yokohama.md",
           "label": "派单书"
+        },
+        {
+          "path": "docs/dispatch/reports/p4-hub-yokohama.md",
+          "label": "交接报告"
         },
         {
           "path": "docs/dispatch/phase-4/BOARD.md",
@@ -38500,6 +38701,146 @@
         "world-3d-renderer"
       ],
       "validation": null
+    },
+    {
+      "hash": "c893d31dbf06e8c606bb9009972614b46b309de6",
+      "label": "横滨六社站内 3D 数据包",
+      "phase": "P4",
+      "unitId": "P4-S6-A",
+      "date": "2026-12-22T23:03:22+08:00",
+      "workspaces": [
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "2f22a34fb476efb13c9224c394a6b62bdc0ecf6a",
+      "label": "docs(status): show the first Phase 4 merges on the workflow atlas",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-22T23:06:28+08:00",
+      "workspaces": [
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "7cd30ca7ce8cbb69550e413057b80b75eb1517ac",
+      "label": "七款车的 2D 席位布局数据与 SVG 组件",
+      "phase": "P4",
+      "unitId": "P4-S5-B",
+      "date": "2026-12-22T23:07:38+08:00",
+      "workspaces": [
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "97b2b9b5e0a3483cfb06b0d61d17448075e3fba4",
+      "label": "docs(phase-4): record two more merges and let units merge themselves",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-22T23:08:37+08:00",
+      "workspaces": [
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer"
+      ],
+      "validation": null
     }
   ],
   "matrix": [
@@ -38680,8 +39021,8 @@
     }
   ],
   "kpis": {
-    "commits": 928,
-    "merges": 122,
+    "commits": 938,
+    "merges": 124,
     "relays": 19,
     "parallelMean": 3,
     "parallelPeak": 4
