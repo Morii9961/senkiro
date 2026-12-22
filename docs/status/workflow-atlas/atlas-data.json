@@ -1,7 +1,7 @@
 {
   "snapshot": {
-    "hash": "f1bdbaa6e86295d955e8b8238424b30245459397",
-    "date": "2026-12-23T03:43:03+08:00",
+    "hash": "a760d014368c1eaadbf7c6b9e87e67a45b36a769",
+    "date": "2026-12-23T04:42:48+08:00",
     "at": "2026-12-17T21:29:56+08:00",
     "summary": "Phase 3.5 第二轮 15 单已合入集成线，E1、E3、E4、E7、E10 已修复。余 7 个 E 项，另列 WebKit 图库风险与发布前验收。main 仍为 a489c20。",
     "path": "docs/status/project-status.json"
@@ -57,7 +57,7 @@
     }
   ],
   "phaseFour": {
-    "updatedAt": "2026-12-23T03:43:02+08:00",
+    "updatedAt": "2026-12-23T04:42:48+08:00",
     "branch": "integration/phase-4"
   },
   "environment": "Blender 5.3.1 已装好并核对（E:\\Program Files\\Blender Foundation\\Blender 5.3）",
@@ -26635,14 +26635,70 @@
             "insertions": 84,
             "deletions": 12
           }
+        },
+        {
+          "hash": "758e32b6c5abeb5000cefd713709d7e436d46f7b",
+          "parents": [
+            "f1bdbaa6e86295d955e8b8238424b30245459397"
+          ],
+          "date": "2026-12-23T03:44:17+08:00",
+          "author": "Morii9961",
+          "subject": "docs(status): show the city research merge on the workflow atlas",
+          "shortstat": {
+            "files": 3,
+            "insertions": 541,
+            "deletions": 46
+          }
+        },
+        {
+          "hash": "9e3e6f224dd45325b4c03218277da51b897d4ad8",
+          "parents": [
+            "7884756297c33aa61d8374eb9c32a01ffbf5f19c"
+          ],
+          "date": "2026-12-23T04:06:47+08:00",
+          "author": "Morii9961",
+          "subject": "chore(lockfile): relock after merging the sync backend",
+          "shortstat": {
+            "files": 1,
+            "insertions": 763,
+            "deletions": 27
+          }
+        },
+        {
+          "hash": "73654987ded2d4b9eed049fc61b89524537c1928",
+          "parents": [
+            "b0e98b22a894f1459028af403cf5032bcde38a58"
+          ],
+          "date": "2026-12-23T04:40:16+08:00",
+          "author": "Morii9961",
+          "subject": "chore(lockfile): relock after merging the long-distance fares and rail passes",
+          "shortstat": {
+            "files": 1,
+            "insertions": 7,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "a760d014368c1eaadbf7c6b9e87e67a45b36a769",
+          "parents": [
+            "73654987ded2d4b9eed049fc61b89524537c1928"
+          ],
+          "date": "2026-12-23T04:42:48+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): record the train, sync and fare merges and add takeover notes",
+          "shortstat": {
+            "files": 3,
+            "insertions": 51,
+            "deletions": 15
+          }
         }
       ],
       "signals": [],
       "milestones": [],
       "shortstat": {
-        "files": 56,
-        "insertions": 9619,
-        "deletions": 1867
+        "files": 64,
+        "insertions": 10981,
+        "deletions": 1955
       },
       "touched": [],
       "packages": [],
@@ -27574,11 +27630,11 @@
       "phase": "P4",
       "lane": "parallel-2",
       "wave": "P4-W1",
-      "state": "running",
+      "state": "merged",
       "title": "Hono + Drizzle + Better Auth 后端与 HLC 幂等同步",
       "branch": "feat/p4-hono-sync",
       "base": "8eae0fcf52506c2db2db4038cd0fbff546c42ba0",
-      "declaredBase": null,
+      "declaredBase": "8eae0fcf52506c2db2db4038cd0fbff546c42ba0",
       "worktree": "E:/Workteree/SENKIRO/p4-hono-sync",
       "crew": [
         "Claude"
@@ -27586,8 +27642,139 @@
       "nextCrew": null,
       "relay": null,
       "starts": "8eae0fcf52506c2db2db4038cd0fbff546c42ba0",
-      "merges": [],
-      "commits": [],
+      "merges": [
+        {
+          "hash": "7884756297c33aa61d8374eb9c32a01ffbf5f19c",
+          "parents": [
+            "7ce67e97f066aab9d16c1eda8ccdfc0927f51190",
+            "736d47aacb46fd3087512c334acd199b1319e498"
+          ],
+          "date": "2026-12-23T04:06:21+08:00",
+          "author": "Morii9961",
+          "subject": "Merge P4-S2 sync backend and sync client into integration/phase-4",
+          "kind": "unit",
+          "label": "自托管同步后端与同步客户端",
+          "packages": [
+            "api",
+            "local-db",
+            "sync-client"
+          ]
+        }
+      ],
+      "commits": [
+        {
+          "hash": "f03e1652babad317edd03cec810d23f2b25c661e",
+          "parents": [
+            "8eae0fcf52506c2db2db4038cd0fbff546c42ba0"
+          ],
+          "date": "2026-12-22T23:28:23+08:00",
+          "author": "Morii9961",
+          "subject": "feat(api): store and serve the per-account sync log",
+          "shortstat": {
+            "files": 17,
+            "insertions": 2043,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "39b695c0fafdbe7a3f27f7d0011d715d7eea42f6",
+          "parents": [
+            "f03e1652babad317edd03cec810d23f2b25c661e"
+          ],
+          "date": "2026-12-22T23:41:39+08:00",
+          "author": "Morii9961",
+          "subject": "feat(api): add accounts, export and deletion",
+          "shortstat": {
+            "files": 25,
+            "insertions": 2033,
+            "deletions": 28
+          }
+        },
+        {
+          "hash": "b3eb066eb82f3f8ae492620eab9d4bc201feac5d",
+          "parents": [
+            "39b695c0fafdbe7a3f27f7d0011d715d7eea42f6"
+          ],
+          "date": "2026-12-23T03:44:01+08:00",
+          "author": "Morii9961",
+          "subject": "feat(local-db): add sync state, log repairs and merging",
+          "shortstat": {
+            "files": 11,
+            "insertions": 1610,
+            "deletions": 22
+          }
+        },
+        {
+          "hash": "3b8e2a268b2eab490cdd12439941c3d280f0a72a",
+          "parents": [
+            "b3eb066eb82f3f8ae492620eab9d4bc201feac5d"
+          ],
+          "date": "2026-12-23T03:51:23+08:00",
+          "author": "Morii9961",
+          "subject": "feat(sync-client): sync the local journey with an account",
+          "shortstat": {
+            "files": 14,
+            "insertions": 2114,
+            "deletions": 15
+          }
+        },
+        {
+          "hash": "7b7f4627b902ea83cc307af7cd83106395c5715c",
+          "parents": [
+            "3b8e2a268b2eab490cdd12439941c3d280f0a72a"
+          ],
+          "date": "2026-12-23T03:53:14+08:00",
+          "author": "Morii9961",
+          "subject": "test(sync-client): converge several devices over random histories",
+          "shortstat": {
+            "files": 1,
+            "insertions": 210,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "8c7f0fd3ceec7ac27a70e284f4f76330a7931e95",
+          "parents": [
+            "7b7f4627b902ea83cc307af7cd83106395c5715c"
+          ],
+          "date": "2026-12-23T03:59:24+08:00",
+          "author": "Morii9961",
+          "subject": "feat(api): add self-hosting files and restore instructions",
+          "shortstat": {
+            "files": 8,
+            "insertions": 385,
+            "deletions": 13
+          }
+        },
+        {
+          "hash": "0c1a6c890fac0d02bdc276a7631ce274719aa337",
+          "parents": [
+            "8c7f0fd3ceec7ac27a70e284f4f76330a7931e95"
+          ],
+          "date": "2026-12-23T04:03:12+08:00",
+          "author": "Morii9961",
+          "subject": "fix(local-db): show operations of newer versions after an update",
+          "shortstat": {
+            "files": 6,
+            "insertions": 131,
+            "deletions": 33
+          }
+        },
+        {
+          "hash": "736d47aacb46fd3087512c334acd199b1319e498",
+          "parents": [
+            "0c1a6c890fac0d02bdc276a7631ce274719aa337"
+          ],
+          "date": "2026-12-23T04:05:51+08:00",
+          "author": "Morii9961",
+          "subject": "docs(p4-hono-sync): report the sync backend and client",
+          "shortstat": {
+            "files": 1,
+            "insertions": 172,
+            "deletions": 0
+          }
+        }
+      ],
       "signals": [],
       "milestones": [
         {
@@ -27620,11 +27807,15 @@
         }
       ],
       "shortstat": {
-        "files": 0,
-        "insertions": 0,
-        "deletions": 0
+        "files": 83,
+        "insertions": 8698,
+        "deletions": 111
       },
-      "touched": [],
+      "touched": [
+        "api",
+        "local-db",
+        "sync-client"
+      ],
       "packages": [],
       "owned": [
         "`apps/api/**`",
@@ -27640,11 +27831,20 @@
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
-      "evidence": [],
+      "evidence": [
+        {
+          "path": "docs/dispatch/reports/p4-hono-sync.md",
+          "text": "| `pnpm check` | `0` | Biome 检查 1228 个文件无问题；27 个任务成功（22 个取自本工作树缓存） |"
+        }
+      ],
       "links": [
         {
           "path": "docs/dispatch/phase-4/s2-sync-backend.md",
           "label": "派单书"
+        },
+        {
+          "path": "docs/dispatch/reports/p4-hono-sync.md",
+          "label": "交接报告"
         },
         {
           "path": "docs/dispatch/phase-4/BOARD.md",
@@ -27665,11 +27865,11 @@
       "phase": "P4",
       "lane": "parallel-3",
       "wave": "P4-W1",
-      "state": "running",
+      "state": "merged",
       "title": "都区市内、途中下车、分割票核验与 8 款通票回本引擎",
       "branch": "feat/p4-pass-longfare",
       "base": "8eae0fcf52506c2db2db4038cd0fbff546c42ba0",
-      "declaredBase": null,
+      "declaredBase": "8eae0fcf52506c2db2db4038cd0fbff546c42ba0",
       "worktree": "E:/Workteree/SENKIRO/p4-pass-longfare",
       "crew": [
         "Claude"
@@ -27677,45 +27877,156 @@
       "nextCrew": null,
       "relay": null,
       "starts": "8eae0fcf52506c2db2db4038cd0fbff546c42ba0",
-      "merges": [],
-      "commits": [],
+      "merges": [
+        {
+          "hash": "b0e98b22a894f1459028af403cf5032bcde38a58",
+          "parents": [
+            "9e3e6f224dd45325b4c03218277da51b897d4ad8",
+            "d7360c1e9b11bfde296b1f011264dda81d6388b6"
+          ],
+          "date": "2026-12-23T04:39:58+08:00",
+          "author": "Morii9961",
+          "subject": "Merge P4-S3 long-distance fares and rail passes into integration/phase-4",
+          "kind": "unit",
+          "label": "长距离运价与八款通票回本引擎",
+          "packages": [
+            "fare-engine"
+          ]
+        }
+      ],
+      "commits": [
+        {
+          "hash": "aecc2f3b6006da6de503b9ec697ca944193b445c",
+          "parents": [
+            "8eae0fcf52506c2db2db4038cd0fbff546c42ba0"
+          ],
+          "date": "2026-12-23T03:42:58+08:00",
+          "author": "Morii9961",
+          "subject": "feat(fare-engine): price JR long-distance tickets for P4-S3 (M1)",
+          "shortstat": {
+            "files": 18,
+            "insertions": 5041,
+            "deletions": 1
+          }
+        },
+        {
+          "hash": "b1c4cba56fd5bb05e2bd03db1e11208fe8194297",
+          "parents": [
+            "aecc2f3b6006da6de503b9ec697ca944193b445c"
+          ],
+          "date": "2026-12-23T03:58:09+08:00",
+          "author": "Morii9961",
+          "subject": "feat(fare-engine): decide stopovers, split tickets and connections for P4-S3 (M2)",
+          "shortstat": {
+            "files": 11,
+            "insertions": 1708,
+            "deletions": 24
+          }
+        },
+        {
+          "hash": "8def417a339424a02f915b326dfce076d6f80b2d",
+          "parents": [
+            "b1c4cba56fd5bb05e2bd03db1e11208fe8194297"
+          ],
+          "date": "2026-12-23T04:31:51+08:00",
+          "author": "Morii9961",
+          "subject": "feat(fare-engine): add eight rail passes and judge their coverage for P4-S3 (M3)",
+          "shortstat": {
+            "files": 16,
+            "insertions": 5139,
+            "deletions": 1
+          }
+        },
+        {
+          "hash": "d44ee971a1b8d6df0e09943514874b8fcc4f6aae",
+          "parents": [
+            "8def417a339424a02f915b326dfce076d6f80b2d"
+          ],
+          "date": "2026-12-23T04:36:20+08:00",
+          "author": "Morii9961",
+          "subject": "feat(fare-engine): compare whole trips with rail passes for P4-S3 (M4)",
+          "shortstat": {
+            "files": 5,
+            "insertions": 991,
+            "deletions": 82
+          }
+        },
+        {
+          "hash": "31dafc830a3c0ed1ab050fbb6091460a12ade01d",
+          "parents": [
+            "d44ee971a1b8d6df0e09943514874b8fcc4f6aae"
+          ],
+          "date": "2026-12-23T04:37:53+08:00",
+          "author": "Morii9961",
+          "subject": "fix(fare-engine): leave open what the pass terms do not say",
+          "shortstat": {
+            "files": 3,
+            "insertions": 61,
+            "deletions": 13
+          }
+        },
+        {
+          "hash": "d7360c1e9b11bfde296b1f011264dda81d6388b6",
+          "parents": [
+            "31dafc830a3c0ed1ab050fbb6091460a12ade01d"
+          ],
+          "date": "2026-12-23T04:39:49+08:00",
+          "author": "Morii9961",
+          "subject": "docs(p4-pass-longfare): report the long-distance fares and rail passes",
+          "shortstat": {
+            "files": 1,
+            "insertions": 188,
+            "deletions": 0
+          }
+        }
+      ],
       "signals": [],
       "milestones": [
         {
           "id": "M1",
           "label": "JR 基本运价与都区市内",
           "path": "docs/dispatch/phase-4/s3-pass-longfare.md",
-          "hashes": [],
-          "recorded": false
+          "hashes": [
+            "aecc2f3b6006da6de503b9ec697ca944193b445c"
+          ],
+          "recorded": true
         },
         {
           "id": "M2",
           "label": "途中下车、有效期与分割票核验",
           "path": "docs/dispatch/phase-4/s3-pass-longfare.md",
-          "hashes": [],
-          "recorded": false
+          "hashes": [
+            "b1c4cba56fd5bb05e2bd03db1e11208fe8194297"
+          ],
+          "recorded": true
         },
         {
           "id": "M3",
           "label": "八款通票数据包与覆盖判定",
           "path": "docs/dispatch/phase-4/s3-pass-longfare.md",
-          "hashes": [],
-          "recorded": false
+          "hashes": [
+            "8def417a339424a02f915b326dfce076d6f80b2d"
+          ],
+          "recorded": true
         },
         {
           "id": "M4",
           "label": "多日行程回本对比",
           "path": "docs/dispatch/phase-4/s3-pass-longfare.md",
-          "hashes": [],
-          "recorded": false
+          "hashes": [
+            "d44ee971a1b8d6df0e09943514874b8fcc4f6aae"
+          ],
+          "recorded": true
         }
       ],
       "shortstat": {
-        "files": 0,
-        "insertions": 0,
-        "deletions": 0
+        "files": 54,
+        "insertions": 13128,
+        "deletions": 121
       },
-      "touched": [],
+      "touched": [
+        "fare-engine"
+      ],
       "packages": [],
       "owned": [
         "`packages/fare-engine/**`"
@@ -27728,11 +28039,36 @@
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
-      "evidence": [],
+      "evidence": [
+        {
+          "path": "docs/dispatch/reports/p4-pass-longfare.md",
+          "text": "| `pnpm check` | 0 | 25 个任务成功（23 个取自几分钟前同一工作树的缓存） |"
+        },
+        {
+          "path": "docs/dispatch/reports/p4-pass-longfare.md",
+          "text": "| `pnpm test` | 0 | 46 个任务成功（44 个取自缓存），`@senkiro/fare-engine` 569 条全部实跑通过 |"
+        },
+        {
+          "path": "docs/dispatch/reports/p4-pass-longfare.md",
+          "text": "本分支入口 `index-*.js` 为 602.42 kB（gzip 190.01 kB），路线 Worker 为 553.77 kB。"
+        },
+        {
+          "path": "docs/dispatch/reports/p4-pass-longfare.md",
+          "text": "合并前的集成线（`9e3e6f2`）入口为 602.42 kB（gzip 190.00 kB），路线 Worker 同为 553.77 kB，文件名哈希也相同。"
+        },
+        {
+          "path": "docs/dispatch/reports/p4-pass-longfare.md",
+          "text": "gzip 差 0.01 kB 来自两棵树的代码不同，不是本单引入的：网页没有引用本单新增的任何模块。"
+        }
+      ],
       "links": [
         {
           "path": "docs/dispatch/phase-4/s3-pass-longfare.md",
           "label": "派单书"
+        },
+        {
+          "path": "docs/dispatch/reports/p4-pass-longfare.md",
+          "label": "交接报告"
         },
         {
           "path": "docs/dispatch/phase-4/BOARD.md",
@@ -27753,11 +28089,11 @@
       "phase": "P4",
       "lane": "parallel-4",
       "wave": "P4-W1",
-      "state": "running",
+      "state": "merged",
       "title": "抽取 R2 工艺模板，交付 E235-1000",
       "branch": "feat/p4-fleet-e235-1000",
       "base": "c21d4c878b6b34c938567058045a8af6f62d7b9e",
-      "declaredBase": null,
+      "declaredBase": "c21d4c878b6b34c938567058045a8af6f62d7b9e",
       "worktree": "E:/Workteree/SENKIRO/p4-fleet-e235-1000",
       "crew": [
         "Claude"
@@ -27765,8 +28101,221 @@
       "nextCrew": null,
       "relay": null,
       "starts": "c21d4c878b6b34c938567058045a8af6f62d7b9e",
-      "merges": [],
-      "commits": [],
+      "merges": [
+        {
+          "hash": "7ce67e97f066aab9d16c1eda8ccdfc0927f51190",
+          "parents": [
+            "758e32b6c5abeb5000cefd713709d7e436d46f7b",
+            "690cb1eafe1c5e9b3ad215d7ba617680f31c0f1f"
+          ],
+          "date": "2026-12-23T03:49:45+08:00",
+          "author": "Morii9961",
+          "subject": "Merge P4-S5-A train template and E235-1000 models into integration/phase-4",
+          "kind": "unit",
+          "label": "车模工艺模板与 E235-1000 五节车",
+          "packages": [
+            "rail-3d-assets"
+          ]
+        }
+      ],
+      "commits": [
+        {
+          "hash": "65bc0f5d28c6dde0f3bc96b01b524ecbf5107eab",
+          "parents": [
+            "c21d4c878b6b34c938567058045a8af6f62d7b9e"
+          ],
+          "date": "2026-12-22T17:54:57+08:00",
+          "author": "Morii9961",
+          "subject": "feat(p4-fleet): extract a parametrised train template from the v3 fleet",
+          "shortstat": {
+            "files": 17,
+            "insertions": 3177,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "e273be8792d543abc36ede897bc287ee15449217",
+          "parents": [
+            "65bc0f5d28c6dde0f3bc96b01b524ecbf5107eab"
+          ],
+          "date": "2026-12-22T18:12:38+08:00",
+          "author": "Morii9961",
+          "subject": "feat(p4-fleet): model the E235-1000 lead and intermediate cars",
+          "shortstat": {
+            "files": 13,
+            "insertions": 5419,
+            "deletions": 37
+          }
+        },
+        {
+          "hash": "ebb6afa0f990505265f6d9b3b1a68d2f8dccfcc8",
+          "parents": [
+            "e273be8792d543abc36ede897bc287ee15449217"
+          ],
+          "date": "2026-12-22T23:22:33+08:00",
+          "author": "Morii9961",
+          "subject": "feat(p4-fleet): add the E235-1000 Green cars, manifest and pack tests",
+          "shortstat": {
+            "files": 17,
+            "insertions": 3775,
+            "deletions": 29
+          }
+        },
+        {
+          "hash": "d787bafb7543160e42e2a99b52fc6c4867bf1eeb",
+          "parents": [
+            "ebb6afa0f990505265f6d9b3b1a68d2f8dccfcc8"
+          ],
+          "date": "2026-12-22T23:22:52+08:00",
+          "author": "Morii9961",
+          "subject": "fix(p4-fleet): create the texture folder when it is missing",
+          "shortstat": {
+            "files": 1,
+            "insertions": 1,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "84a559df2524999538523f2bcea1613939186ab4",
+          "parents": [
+            "d787bafb7543160e42e2a99b52fc6c4867bf1eeb"
+          ],
+          "date": "2026-12-22T23:29:34+08:00",
+          "author": "Morii9961",
+          "subject": "fix(p4-fleet): turn outer steel faces towards the outside",
+          "shortstat": {
+            "files": 5,
+            "insertions": 34,
+            "deletions": 1
+          }
+        },
+        {
+          "hash": "8a3fdf54b4f1fc097b48cc0f2fa14f2ce5a0fa0f",
+          "parents": [
+            "84a559df2524999538523f2bcea1613939186ab4"
+          ],
+          "date": "2026-12-22T23:33:36+08:00",
+          "author": "Morii9961",
+          "subject": "fix(p4-fleet): close the open car ends of the E235-1000",
+          "shortstat": {
+            "files": 4,
+            "insertions": 12,
+            "deletions": 4
+          }
+        },
+        {
+          "hash": "aa457466a39a3779e1a1ffddbfda97d5d5d16472",
+          "parents": [
+            "8a3fdf54b4f1fc097b48cc0f2fa14f2ce5a0fa0f"
+          ],
+          "date": "2026-12-22T23:34:21+08:00",
+          "author": "Morii9961",
+          "subject": "chore(p4-fleet): refresh the E235-1000 manifest for pack 2026.12.22-1",
+          "shortstat": {
+            "files": 1,
+            "insertions": 15,
+            "deletions": 15
+          }
+        },
+        {
+          "hash": "5ea6e05be34a185b7461f54092e647b1ae86b1ce",
+          "parents": [
+            "aa457466a39a3779e1a1ffddbfda97d5d5d16472"
+          ],
+          "date": "2026-12-22T23:36:30+08:00",
+          "author": "Morii9961",
+          "subject": "fix(p4-fleet): cover the wall lining at the double-deck joint",
+          "shortstat": {
+            "files": 1,
+            "insertions": 1,
+            "deletions": 1
+          }
+        },
+        {
+          "hash": "26178ea93cfbf39e76ef66ff8212701b28be2f8f",
+          "parents": [
+            "5ea6e05be34a185b7461f54092e647b1ae86b1ce"
+          ],
+          "date": "2026-12-22T23:40:54+08:00",
+          "author": "Morii9961",
+          "subject": "fix(p4-fleet): seal the crew door and widen the end corner posts",
+          "shortstat": {
+            "files": 2,
+            "insertions": 4,
+            "deletions": 1
+          }
+        },
+        {
+          "hash": "f08014f68d89636acf073665a244b499e92bb033",
+          "parents": [
+            "26178ea93cfbf39e76ef66ff8212701b28be2f8f"
+          ],
+          "date": "2026-12-22T23:41:53+08:00",
+          "author": "Morii9961",
+          "subject": "chore(p4-fleet): refresh the E235-1000 manifest for the final pack",
+          "shortstat": {
+            "files": 1,
+            "insertions": 11,
+            "deletions": 11
+          }
+        },
+        {
+          "hash": "611f513a4c3f71d63b56f6cdda3b638f0584f22c",
+          "parents": [
+            "f08014f68d89636acf073665a244b499e92bb033"
+          ],
+          "date": "2026-12-22T23:45:59+08:00",
+          "author": "Morii9961",
+          "subject": "docs(p4-fleet): report the train template and the E235-1000",
+          "shortstat": {
+            "files": 1,
+            "insertions": 187,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "245e6be198ce400fc72da5c2bdb5db602185fb52",
+          "parents": [
+            "611f513a4c3f71d63b56f6cdda3b638f0584f22c"
+          ],
+          "date": "2026-12-23T03:45:27+08:00",
+          "author": "Morii9961",
+          "subject": "feat(p4-fleet): add the lacquered paint finish and neutral saloon lamps",
+          "shortstat": {
+            "files": 7,
+            "insertions": 162,
+            "deletions": 12
+          }
+        },
+        {
+          "hash": "30123638261cfefe68b74192f54ea3c5cb59f173",
+          "parents": [
+            "245e6be198ce400fc72da5c2bdb5db602185fb52"
+          ],
+          "date": "2026-12-23T03:45:30+08:00",
+          "author": "Morii9961",
+          "subject": "chore(p4-fleet): refresh the E235-1000 manifest for pack 2026.12.23-1",
+          "shortstat": {
+            "files": 1,
+            "insertions": 11,
+            "deletions": 11
+          }
+        },
+        {
+          "hash": "690cb1eafe1c5e9b3ad215d7ba617680f31c0f1f",
+          "parents": [
+            "30123638261cfefe68b74192f54ea3c5cb59f173"
+          ],
+          "date": "2026-12-23T03:49:23+08:00",
+          "author": "Morii9961",
+          "subject": "docs(p4-fleet): report the finish supplement and pack 2026.12.23-1",
+          "shortstat": {
+            "files": 1,
+            "insertions": 34,
+            "deletions": 19
+          }
+        }
+      ],
       "signals": [],
       "milestones": [
         {
@@ -27792,24 +28341,43 @@
         }
       ],
       "shortstat": {
-        "files": 0,
-        "insertions": 0,
-        "deletions": 0
+        "files": 72,
+        "insertions": 12843,
+        "deletions": 141
       },
-      "touched": [],
+      "touched": [
+        "rail-3d-assets"
+      ],
       "packages": [],
       "owned": [
         "`packages/rail-3d-assets/blender-src/p4-fleet/**`",
-        "`packages/rail-3d-assets/src/manifests/p4-fleet.ts`"
+        "`packages/rail-3d-assets/src/manifests/p4-fleet.ts`",
+        "`packages/rail-3d-assets/tests/p4-fleet-glb.test.ts`",
+        "`packages/rail-3d-assets/tests/p4-fleet-spec.test.ts`",
+        "`packages/rail-3d-assets/package.json`"
       ],
       "phase0Details": [],
       "readOnly": [],
-      "decisions": [],
-      "evidence": [],
+      "decisions": [
+        {
+          "text": "外观待 Morii 终审",
+          "path": "docs/dispatch/phase-4/board.json"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/dispatch/reports/p4-fleet-e235-1000.md",
+          "text": "| `pnpm check` | 0 | 25/25 个任务成功 |"
+        }
+      ],
       "links": [
         {
           "path": "docs/dispatch/phase-4/s5-a-e235-1000.md",
           "label": "派单书"
+        },
+        {
+          "path": "docs/dispatch/reports/p4-fleet-e235-1000.md",
+          "label": "交接报告"
         },
         {
           "path": "docs/dispatch/phase-4/BOARD.md",
@@ -28494,7 +29062,7 @@
           "path": "docs/dispatch/phase-4/board.json"
         },
         {
-          "text": "涂装车系启用清漆分支（README §7.1）",
+          "text": "等 E235-1000 外观终审；涂装车系启用清漆分支（README §7.1）",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
@@ -28684,6 +29252,10 @@
   ],
   "packages": [
     {
+      "id": "api",
+      "path": "apps/api"
+    },
+    {
       "id": "web",
       "path": "apps/web"
     },
@@ -28762,6 +29334,10 @@
     {
       "id": "station-3d",
       "path": "packages/station-3d"
+    },
+    {
+      "id": "sync-client",
+      "path": "packages/sync-client"
     },
     {
       "id": "ticket-museum",
@@ -39357,6 +39933,261 @@
         "world-3d-renderer"
       ],
       "validation": null
+    },
+    {
+      "hash": "758e32b6c5abeb5000cefd713709d7e436d46f7b",
+      "label": "docs(status): show the city research merge on the workflow atlas",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-23T03:44:17+08:00",
+      "workspaces": [
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "7ce67e97f066aab9d16c1eda8ccdfc0927f51190",
+      "label": "车模工艺模板与 E235-1000 五节车",
+      "phase": "P4",
+      "unitId": "P4-S5-A",
+      "date": "2026-12-23T03:49:45+08:00",
+      "workspaces": [
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "7884756297c33aa61d8374eb9c32a01ffbf5f19c",
+      "label": "自托管同步后端与同步客户端",
+      "phase": "P4",
+      "unitId": "P4-S2",
+      "date": "2026-12-23T04:06:21+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "9e3e6f224dd45325b4c03218277da51b897d4ad8",
+      "label": "chore(lockfile): relock after merging the sync backend",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-23T04:06:47+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "b0e98b22a894f1459028af403cf5032bcde38a58",
+      "label": "长距离运价与八款通票回本引擎",
+      "phase": "P4",
+      "unitId": "P4-S3",
+      "date": "2026-12-23T04:39:58+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "73654987ded2d4b9eed049fc61b89524537c1928",
+      "label": "chore(lockfile): relock after merging the long-distance fares and rail passes",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-23T04:40:16+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "a760d014368c1eaadbf7c6b9e87e67a45b36a769",
+      "label": "docs(phase-4): record the train, sync and fare merges and add takeover notes",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-23T04:42:48+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer"
+      ],
+      "validation": null
     }
   ],
   "matrix": [
@@ -39537,8 +40368,8 @@
     }
   ],
   "kpis": {
-    "commits": 948,
-    "merges": 125,
+    "commits": 980,
+    "merges": 128,
     "relays": 19,
     "parallelMean": 3,
     "parallelPeak": 4
