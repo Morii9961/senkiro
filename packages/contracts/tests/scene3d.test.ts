@@ -37,7 +37,7 @@ describe('rail scene search parameters', () => {
     expect(parseAppSearchParams({ region: 'kanto', module: 'journey', corridor: 'demo' })).toEqual(
       parseAppSearchParams({ region: 'kanto', module: 'journey' }),
     );
-    expect(DOMAIN_CONTRACT_VERSION).toBe('1.2');
+    expect(DOMAIN_CONTRACT_VERSION).toBe('1.3');
     expect(RAIL_RUN_FIDELITIES).toEqual([
       'demo_synthetic',
       'timetable_estimated',

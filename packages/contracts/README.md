@@ -1,7 +1,7 @@
 # @senkiro/contracts
 
 Authoritative TypeScript implementation of the
-[SENKIRO Domain Contract v1.2](../../docs/01-domain-contract-v1.0.md).
+[SENKIRO Domain Contract v1.3](../../docs/01-domain-contract-v1.0.md).
 Every cross-package type, ID validator, trilingual fallback and honesty guard lives here.
 
 - **Runtime dependencies:** only `zod`. No React, Three.js or Node-only APIs, so the package
@@ -23,6 +23,10 @@ Every cross-package type, ID validator, trilingual fallback and honesty guard li
 | `fare.ts` | Graph 4 `FarePassGraph`, six-state `FareQuote` union, `TariffProvider`, `RegionalFareRulePack` |
 | `journey.ts` | Graph 5 `JourneyGraph`, `passed_through`-safe visit counting, line coverage, `SyncOpLogEntry` |
 | `guards.ts` | `assertHonestFareQuote`, `assertValidCommemorativeTicket`, `assertOdbLIsolation` |
+| `sync.ts` | HLC order (`compareHlc`), push/pull messages, `SyncCursor`, `checkSyncOp`, `resolveSyncOps`, account export and deletion |
+| `pass.ts` | `PassProductDetail`, four-state segment coverage, `PassComparison`, `totalPassCost`, `assertPassComparison` |
+| `long-distance.ts` | City zone, stopover and split ticket results with their guards |
+| `resource-pack.ts` | `pack-index.json` of packs outside the repository: `parseResourcePackIndex`, `assertResourcePackFiles` |
 | `app-search-params.ts` | `AppSearchParams`, `appSearchParamsSchema` (Zod), `parseAppSearchParams`, `serializeAppSearchParams` |
 
 ## Design decisions beyond the contract text

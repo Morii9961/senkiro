@@ -13,7 +13,8 @@ export type ContractViolationCode =
   | 'INVALID_SYNC_MESSAGE'
   | 'INVALID_PASS_PRODUCT'
   | 'DISHONEST_PASS_COMPARISON'
-  | 'DISHONEST_LONG_DISTANCE_RESULT';
+  | 'DISHONEST_LONG_DISTANCE_RESULT'
+  | 'INVALID_RESOURCE_PACK';
 
 /** Thrown by every runtime guard in this package when a hard invariant is broken. */
 export class ContractViolationError extends Error {

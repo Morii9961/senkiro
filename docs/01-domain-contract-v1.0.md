@@ -343,3 +343,41 @@ export interface AppSearchParams {
 - **缺键的含义**：v1.1 写入的券面。按 `P3.5-F1` 的券面渲染，不在读取时推断补写。新版式只写入新票，或用户主动切换后保存。
 - **结构校验**：`assertValidCommemorativeTicket` 接受该键；键存在但不是枚举值时报 `unknown face.styleId`。
 - **存储与备份**：`face` 本就是 JSON 列，SQLite 表结构与 `SCHEMA_VERSION`（2）不变，备份格式版本仍为 2，无迁移。导入时 `styleId` 不合法视同券面校验失败：丢弃该 `face`、保留票；没有 `styleId` 的 v2 券面照常导入。
+
+## 10. v1.3 增补记录（`DOMAIN_CONTRACT_VERSION = '1.3'`，`P4-W0-S1` Phase 4 契约冻结）
+
+本节增补由 `P4-W0-S1` 实施，权威定义以 `@senkiro/contracts` 源码为准。已有类型只增不改，`SyncOpLogEntry`、`PassProduct`、`PassEligibility`、`FareQuote` 的形状不变，SQLite 与备份格式版本也不变。每个守卫收集全部问题后抛出一个 `ContractViolationError`。
+
+### 10.1 多设备同步（`sync.ts`）
+
+- **排序**：`compareHlc` 依次比较时间数值、计数器数值、`nodeId` 码点。计数器没有补零，时间又有毫秒和 ISO 两种写法，因此禁止按字符串排序 HLC。HLC 相同时再比 `opId` 码点（`compareSyncOps`）。
+- **合并**：`resolveSyncOps` 对每个 `(entityType, entityId)` 取排序最大的操作，`delete` 同等参与。结果与到达顺序、重复次数无关，也可以分批累积。墓碑必须永久保留，丢掉墓碑会让迟到的旧 `upsert` 把实体带回来。
+- **幂等**：同一 `opId` 且内容相同是重复；内容不同是冲突，服务端答 `OP_ID_CONFLICT`，不覆盖原操作。
+- **可同步实体**：`ride` 与 `ticket`。本地代码不写 `ride_segment`、`visited_station`、`municipality_visit` 操作，这三类答 `UNSUPPORTED_ENTITY_TYPE`；它们的行随 `ride` 的 `payload` 一起走。`municipality_visits` 是全部乘车的聚合，合并后重算。
+- **推送**：每次至多 200 条，逐条答 `accepted`、`duplicate` 或 `rejected`（带 `SyncRejectionCode`）。`checkSyncOp` 在客户端推送前和服务端入库前各跑一次；`dataNature: 'synthetic'` 的乘车不得离开设备。
+- **拉取**：每次至多 500 条。`SyncCursor` 是服务端按账户单调序号的不透明字符串，不是 HLC，也不能由 HLC 推出，否则迟到的旧时钟操作会被其他设备漏掉。
+- **时钟**：操作的 HLC 至多超前服务器 5 分钟，超过答 `CLOCK_TOO_FAR_AHEAD`；没有下限，离线多久都可以补推。
+- **账户**：`AccountExportResponse.backup` 就是现有 JSON 备份，可直接恢复。`AccountDeletionResponse` 只在物理删除提交之后发出。
+
+### 10.2 通票（`pass.ts`）
+
+- **`PassProductDetail`** 扩展 `PassProduct`：价格分旅客类别、购买渠道、使用日类型与购买日期；有效期分连续天数、任选天数、连续小时；发售期与利用期分开；`requirements` 外层全部满足、内层任选其一。查不到的一律为 `null`。
+- **覆盖例外 `PassCoverageRule`** 优先于覆盖名单：`train_supplement`（Nozomi、Mizuho 特例券）、`separate_fare_section`（第三部门等他社区间）、`pass_through_section`（通过特例区间，只可在列出的车站上下车）。
+- **逐段状态**：`covered`、`supplement_required`、`not_covered`、`unverified`。各段依次拼接必须正好等于该乘车段的 `segmentIds`；`unverified` 不得当作已覆盖。
+- **比较 `PassComparison`**：任何一项金额未知，`totalAmountYen` 与 `savingYen` 就为 `null`，并列入 `unknownItemIds`。总额一律由 `totalPassCost` 计算，结果须过 `assertPassComparison`。
+
+### 10.3 长距离运价（`long-distance.ts`）
+
+特定都区市内与山手线内（`CityZoneResult`）、途中下车与有效天数（`StopoverResult`）、分割乘车券（`SplitTicketResult`）沿用六态 `FareQuoteStatus`：
+
+- **`OK` 表示已判定**，“都区市内不适用”也是 `OK`。其余状态不得携带任何判定字段。
+- 除 `ERROR` 外，每个结果至少引用一条规则，且条文与官方网址齐全。
+- 都区市内按中心站的营业公里判断，不按乘车站判断。
+- 分割只比较基本运价；各部分必须首尾相接并正好拼成原路线。
+
+### 10.4 仓外资源包（`resource-pack.ts`）
+
+- **`parseResourcePackIndex`** 校验 `pack-index.json`，形状见 [Phase 4 看板 §4](dispatch/phase-4/README.md)。未知 `kind`、未知键、空文件、空署名都会报错。
+- **路径**：只允许由字母、数字、`.`、`_`、`-` 组成的相对路径段，段尾不能是点；忽略大小写后不得重复。
+- **SHA-256** 为 64 位小写十六进制，`builtFrom.commit` 为 40 位提交号。
+- **`assertResourcePackFiles`** 比较实际读到的字节数与 SHA-256。文件缺失或不符时抛错，调用方不得静默换成别的内容。
