@@ -213,7 +213,7 @@ const layouts: readonly CarLayout[] = [
     end: 'left-cab',
     doors: [8436, LEAD - WASHROOM_DOOR],
     areas: [
-      area('cab', 'cab', { x: 400, y: 400, length: 7500, width: WIDTH - 800 }),
+      area('cab', 'cab', { x: 60, y: 100, length: 7840, width: WIDTH - 200 }),
       ...washroomEnd(LEAD),
     ],
   }),
@@ -500,7 +500,7 @@ const layouts: readonly CarLayout[] = [
     doors: [450, 18433],
     areas: [
       ...serviceStart(1400),
-      area('cab', 'cab', { x: LEAD - 7900, y: 400, length: 7500, width: WIDTH - 800 }),
+      area('cab', 'cab', { x: LEAD - 7900, y: 100, length: 7840, width: WIDTH - 200 }),
     ],
   }),
 ];

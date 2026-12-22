@@ -223,8 +223,8 @@ export const E235_0_BOOK: SeatLayoutBook = {
       id: 'e235-0-11car',
       names: text('山手线 11 节编组', '山手線 11両編成', 'Yamanote Line, 11 cars'),
       ends: {
-        left: text('外环方向', '外回り', 'Outer loop'),
-        right: text('内环方向', '内回り', 'Inner loop'),
+        left: text('外环', '外回り', 'outer loop'),
+        right: text('内环', '内回り', 'inner loop'),
       },
       cars: [
         car(1, 'e235-lead-car1', MODEL_CODES[0]),

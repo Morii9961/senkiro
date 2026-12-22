@@ -1,5 +1,11 @@
 import type { SeatLayoutBook } from './types.ts';
 
+export { SEAT_LAYOUT_MESSAGES, type SeatLayoutMessages } from './messages.ts';
+export {
+  SeatLayoutViewer,
+  type SeatLayoutViewerProps,
+  type SeatSelection,
+} from './SeatLayoutViewer.tsx';
 export type * from './types.ts';
 export {
   countSeats,
