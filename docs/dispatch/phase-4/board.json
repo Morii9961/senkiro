@@ -5,7 +5,7 @@
   "integration_branch": "integration/phase-4",
   "integration_worktree": "E:/SENKIRO/worktrees/integration-phase-4",
   "fork": "38ba910",
-  "updated_at": "2026-12-22T13:30:00+08:00",
+  "updated_at": "2026-12-22T13:45:00+08:00",
   "units": [
     {
       "id": "P4-W0-S1",
@@ -22,7 +22,8 @@
       "owned_paths": [
         "packages/contracts/**"
       ],
-      "status": "in_progress"
+      "status": "in_progress",
+      "launch": "c21d4c8"
     },
     {
       "id": "P4-W0-R1",
@@ -39,7 +40,8 @@
       "owned_paths": [
         "docs/dispatch/phase-4/research/fleet-batch-1.md"
       ],
-      "status": "in_progress"
+      "status": "in_progress",
+      "launch": "c21d4c8"
     },
     {
       "id": "P4-W0-R2",
@@ -56,7 +58,8 @@
       "owned_paths": [
         "docs/dispatch/phase-4/research/fare-and-passes.md"
       ],
-      "status": "in_progress"
+      "status": "in_progress",
+      "launch": "c21d4c8"
     },
     {
       "id": "P4-W0-R3",
@@ -73,7 +76,8 @@
       "owned_paths": [
         "docs/dispatch/phase-4/research/cities.md"
       ],
-      "status": "in_progress"
+      "status": "in_progress",
+      "launch": "c21d4c8"
     },
     {
       "id": "P4-S1",
@@ -92,7 +96,8 @@
         "packages/data-pipeline/src/ksj-national-*.ts",
         "scripts/tiles/**"
       ],
-      "status": "in_progress"
+      "status": "in_progress",
+      "launch": "c21d4c8"
     },
     {
       "id": "P4-S2",
@@ -151,7 +156,8 @@
         "packages/rail-3d-assets/blender-src/p4-fleet/**",
         "packages/rail-3d-assets/src/manifests/p4-fleet.ts"
       ],
-      "status": "in_progress"
+      "status": "in_progress",
+      "launch": "c21d4c8"
     },
     {
       "id": "P4-S5-B",
@@ -168,7 +174,8 @@
       "owned_paths": [
         "packages/rolling-stock/src/seat-layout/**"
       ],
-      "status": "in_progress"
+      "status": "in_progress",
+      "launch": "c21d4c8"
     },
     {
       "id": "P4-S6-A",
@@ -185,7 +192,8 @@
       "owned_paths": [
         "packages/data-stations/src/yokohama/**"
       ],
-      "status": "in_progress"
+      "status": "in_progress",
+      "launch": "c21d4c8"
     },
     {
       "id": "P4-S6-C",
