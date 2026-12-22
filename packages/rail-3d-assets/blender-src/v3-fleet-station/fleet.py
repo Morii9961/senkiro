@@ -4,6 +4,8 @@ from pathlib import Path
 sys.dont_write_bytecode=True
 sys.path.insert(0,str(Path(__file__).parent))
 from kit import *
+import steel
+import trim
 
 UP=(0,1,0)
 SIDES=((-1,"L"),(1,"R"))
@@ -20,7 +22,10 @@ def side_window(m,x,s,w,depth=1.465,h=.98,y=2.42,leaf=False):
             m.face("rubber",[edge[i-1],edge[i],(x+(w/2 if a>x else -w/2),y+(h/2 if b>y else -h/2),c)])
     m.join("rubber",edge,inner)
     m.join("alloy",inner,ring(w-.046,h-.046,.044,1.418 if leaf else 1.365))
-    m.face("train_glass",inner)
+    pane=ring(w-.078,h-.078,.038,depth-.007)
+    m.join("frit",inner,pane)
+    m.join("inox",ring(w-.01,h-.01,.06,depth+.001),ring(w-.02,h-.02,.055,depth+.002))
+    m.face("train_glass",pane)
 
 
 def doors(xs):
@@ -39,11 +44,7 @@ def doors(xs):
                 for a in (.0065,.6435):
                     m.box("rubber",x+d*a,2.055,s*1.435,.013,1.838,.036,.002)
                 side_window(m,c,s,.43,1.452,.92,2.44,True)
-                for z in (1.417,1.453):
-                    m.box("amber",x+d*.041,1.85,s*z,.019,1.23,.001)
-                    m.box("ivory",c,1.875,s*z,.21,.074,.001)
-                    for j in range(3):
-                        m.box("red",c-.07+.07*j,1.875,s*(z+(.0008 if z>1.43 else -.0008)),.04,.009,.0004)
+                trim.leaf(m,c,d,s)
                 m.emit(f"door_{side}{i}_{letter}",(c,1.13,s*1.435),strokeX=d*.65,castShadow=True)
             frames.box("rubber",x,2.987,s*1.467,1.296,.021,.012,.003)
             frames.box("alloy",x,3.122,s*1.47,1.296,.246,.008,.003,4)
@@ -60,8 +61,8 @@ def doors(xs):
                 frames.box("graphite",x,1.134,s*(1.33+.027*t),1.29,.001,.004)
             frames.box("amber",x,1.131,s*1.241,1.32,.002,.13)
             for d in BOTH:
-                for z in (1.387,1.465):
-                    frames.box("rubber",x+d*.657,2.055,s*z,.014,1.85,.017)
+                for z in (1.387,1.467):
+                    frames.box("rubber",x+d*.657,2.055,s*z,.014,1.85,.014)
                 frames.box("inox",x+d*.71,2.08,s*1.342,.026,1.24,.036,.01)
     frames.emit("door_headers_and_sills")
     for m,side in zip(screens,("left","right")):
@@ -81,29 +82,48 @@ def shell(kind,xs):
     section += [(3.62-.137*(i/16)**2,i*1.23/16) for i in range(15,-17,-1)]
     section += [(h,-z) for h,z in section[:3][::-1]]
     section += [(3.25,-1.36),(3.376,-1.36),(3.376,1.36),(3.25,1.36)]
-    m.solid("roof",*[[(x,y,z) for y,z in section] for x in (-9.75,end)])
+    lead=kind=="lead"
+    crown=end-.56 if lead else end
+    m.solid("roof",*[[(x,y,z) for y,z in section] for x in (-9.75,crown)])
+    if lead:
+        # Loft from the steel roof arc to the exact back edge of the green cap.
+        def bridge(y,z):
+            if y<3.4:
+                return end,y,z
+            curve=max(0,abs(z)-1.08)
+            return (end-.026*(max(0,abs(z)-1.06)/.415)**2,
+                    3.225+max(0,.395**2-curve**2)**.5,z)
+        m.join("roof",[(crown,y,z) for y,z in section],[bridge(y,z) for y,z in section])
+    trim.roof(m,lead)
     windows=Batch()
     for s,side in SIDES:
-        m.box("brushed",mid,3.31,s*1.444,length,.12,.06,.009)
+        m.box("brushed",mid,3.31,s*1.44,length,.12,.06,.009)
         m.box("inox",mid,3.395,s*1.407,length,.029,.037,.008)
-        m.box("alloy",mid,1.021,s*1.40,length,.19,.119,.036,4)
-        m.box("graphite",mid,.924,s*1.376,length,.038,.074,.014)
+        for l,r in ([(-9.75,8.08),(8.656,9.28)] if lead else [(-9.75,end)]):
+            m.box("dull",(l+r)/2,1.021,s*(1.32 if l>8 else 1.396),r-l,.19,.119,.036,4)
+            m.box("graphite",(l+r)/2,.924,s*1.376,r-l,.038,.074,.014)
+        if lead:
+            m.solid("graphite",*[[(x,y,s*z) for y,z in
+                   ((1.12,1.38-t),(.94,1.38-t),(.94,1.268-t),(1.12,1.268-t))]
+                   for x,t in ((9.28,0),(9.59,.234))])
         def wall(a,b,low=1.13,high=3.25):
             if b<=a: return
-            for k,z,t in (("brushed",1.47,.01),("ivory",1.385,.04)):
-                # Leave 1 mm for flush displays and the cab door beads.
-                if k=="brushed" and (high>2.91 or a>=8):
-                    z-=.0005
-                    t-=.001
-                m.box(k,(a+b)/2,(low+high)/2,s*z,b-a,high-low,t)
+            m.box("ivory",(a+b)/2,(low+high)/2,s*1.385,b-a,high-low,.04)
+            for k,bottom,top in (("dull",1.13,1.898),("brushed",1.898,3.25)):
+                l,h=max(low,bottom),min(high,top)
+                if h<=l: continue
+                # Split the finishes at the rolled waist bead. Both skins
+                # clear the same 1.457 m swept limit inside the door pockets.
+                m.box(k,(a+b)/2,(l+h)/2,s*1.467,b-a,h-l,.005)
         def bay(a,b,panes):
+            trim.bay_trim(m,a,b,s,panes)
             p=a
             for x,w in panes:
                 l,r=x-w/2,x+w/2
                 wall(p,l)
                 wall(l,r,1.13,1.93)
                 wall(l,r,2.91,3.25)
-                side_window(windows,x,s,w,1.474)
+                side_window(windows,x,s,w,1.471)
                 windows.box("inox",x,1.924,s*1.357,w,.027,.042,.007)
                 p=r
             wall(p,b)
@@ -120,10 +140,9 @@ def shell(kind,xs):
         panes={"lead":[(8.367,.51),(9.106,.76)],"car10":[(8.444,.74),(9.364,.74)],
                "mid":[(9.204,.948)]}[kind]
         bay(xs[0]+.65,end,panes)
-        if kind=="lead":
-            for x in (8.064,8.674):
-                m.box("rubber",x,2.121,s*1.4745,.012,1.964,.001)
-            m.box("inox",8.195,1.817,s*1.474,.144,.033,.002)
+        trim.sides(windows,s,kind,xs)
+        if lead:
+            trim.crew(windows,s)
     m.emit("body_shell")
     windows.emit("side_glazing")
     for d in ([-1] if kind=="lead" else BOTH):
@@ -207,6 +226,7 @@ def apron(m):
               (.699,.635,.163),(1.143,.635,.163),(1.255,.635,.269)]
     def fold(z):
         return 9.732-.348*max(abs(z)-.699,0)-.036*abs(z)
+    trim.coupler(m,fold)
     rings=[[(fold(z)-t,y,z) for t,y in ((0,b),(0,h),(.402,h),(.402,b))]
            for z,h,b in stations]
     for a,b in zip(rings,rings[1:]):
@@ -271,6 +291,10 @@ def cab():
     for s,side in SIDES:
         m.box("mask",9.632,2.628,s*1.342,.118,1.216,.085,.024,5)
         m.box("green",9.622,1.059,s*.818,.237,.21,1.028,.086,6)
+        # Wrap the lower corner over the recessed end of the stainless sill.
+        m.solid("green",*[[(x,y,s*z) for z,y in
+                ((1.2,.956),(1.371,.956),(1.414,.992),(1.454,1.117),
+                 (1.454,1.198),(1.372,1.198),(1.2,1.112))] for x in (9.471,9.592)])
         # Recessed rectangular optics. Red lens unlit at the leading end.
         z=s*.935
         m.box("mask",9.761,3.356,z,.028,.172,.159,.013,6)
@@ -300,6 +324,9 @@ def cab():
     display=Batch()
     display.box("mask",9.76,3.358,0,.02,.268,1.452,.009,4)
     display.panel("destination",(9.772,3.358,0),(0,0,-1),UP,1.408,.234)
+    display.box("mask",9.757,3.012,.991,.021,.141,.473,.01,5)
+    display.panel("service_id",(9.769,3.012,.991),(0,0,-1),UP,.445,.111)
+    trim.print_plate(display,(9.783,2.109,1.085),(0,0,-1),.174,.087,(1024,1280,512,256))
     display.emit("sign_dest_front")
     desk=Batch()
     desk.box("console",9.44,1.545,0,.529,.81,2.631,.065,4)
@@ -506,6 +533,7 @@ def equipment(motor):
 
 if __name__=="__main__":
     assert bpy.app.version==(5,3,1)
+    steel.generate(ART)
     for kind in ("lead","mid","car10"):
         bpy.ops.wm.read_factory_settings(use_empty=True)
         xs=[7.41 if kind=="mid" else 6.72,2.47,-2.47,-7.41]
