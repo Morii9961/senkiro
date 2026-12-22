@@ -124,27 +124,39 @@ export const JOURNEY_DDL = [
   SYNC_OPLOG_DDL,
 ] as const;
 
+/**
+ * Sync bookkeeping of this installation. It is not part of `JOURNEY_DDL` and does not raise
+ * `SCHEMA_VERSION`: backups never contain it, and earlier versions of the app ignore it.
+ */
+export const SYNC_STATE_DDL = `CREATE TABLE IF NOT EXISTS sync_state (
+    key TEXT NOT NULL PRIMARY KEY,
+    value TEXT NOT NULL
+  ) STRICT`;
+
+/** The one `sync_state` entry that survives a restore. */
+export const INSTALLATION_ID_KEY = 'installation_id';
+
 export async function initializeJourneySchema(driver: LocalDbDriver): Promise<void> {
   await driver.execute('PRAGMA foreign_keys = ON');
   await driver.transaction(async (transaction) => {
     const version = (await transaction.execute('PRAGMA user_version'))[0]?.[0];
-    if (version === SCHEMA_VERSION) {
-      return;
+    const statements =
+      version === SCHEMA_VERSION
+        ? []
+        : version === 0
+          ? JOURNEY_DDL
+          : version === 1
+            ? MIGRATE_V1_TO_V2_SQL
+            : null;
+    if (statements === null) {
+      throw new Error(`Unsupported journey database schema version: ${String(version)}`);
     }
-    if (version === 0) {
-      for (const ddl of JOURNEY_DDL) {
+    if (statements.length > 0) {
+      for (const ddl of statements) {
         await transaction.execute(ddl);
       }
       await transaction.execute(`PRAGMA user_version = ${SCHEMA_VERSION}`);
-      return;
     }
-    if (version === 1) {
-      for (const ddl of MIGRATE_V1_TO_V2_SQL) {
-        await transaction.execute(ddl);
-      }
-      await transaction.execute(`PRAGMA user_version = ${SCHEMA_VERSION}`);
-      return;
-    }
-    throw new Error(`Unsupported journey database schema version: ${String(version)}`);
+    await transaction.execute(SYNC_STATE_DDL);
   });
 }

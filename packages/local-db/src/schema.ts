@@ -156,3 +156,9 @@ export const syncOpLog = sqliteTable(
     ),
   ],
 );
+
+/** See `SYNC_STATE_DDL`; the keys are listed in `sync-state.ts`. */
+export const syncState = sqliteTable('sync_state', {
+  key: text('key').primaryKey().notNull(),
+  value: text('value').notNull(),
+});

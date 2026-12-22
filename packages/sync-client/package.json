@@ -1,0 +1,43 @@
+{
+  "name": "@senkiro/sync-client",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Offline-first sync between the local journey database and the SENKIRO API. Transport and clock are injected; no React and no DOM.",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "publishConfig": {
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      }
+    }
+  },
+  "files": [
+    "dist",
+    "src"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "check": "biome check --error-on-warnings . && tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@senkiro/contracts": "workspace:*",
+    "@senkiro/local-db": "workspace:*",
+    "hono": "^5.0.5"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.3",
+    "@senkiro/api": "workspace:*",
+    "@senkiro/data-kansai": "workspace:*",
+    "@senkiro/journey-store": "workspace:*",
+    "@types/node": "^24.19.4",
+    "drizzle-orm": "^0.45.4"
+  }
+}

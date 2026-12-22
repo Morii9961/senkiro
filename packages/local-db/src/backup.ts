@@ -12,10 +12,10 @@ import {
   type RideSegment,
   type SyncOpLogEntry,
 } from '@senkiro/contracts';
-import { sql } from 'drizzle-orm';
+import { ne, sql } from 'drizzle-orm';
 import { JourneyBackupError } from './backup-error.ts';
 import { insertRows, type JourneyDb } from './db.ts';
-import { MUNICIPALITY_EVIDENCE_SQL, SCHEMA_VERSION } from './ddl.ts';
+import { INSTALLATION_ID_KEY, MUNICIPALITY_EVIDENCE_SQL, SCHEMA_VERSION } from './ddl.ts';
 import { readHlc } from './hlc.ts';
 import {
   commemorativeTickets,
@@ -23,9 +23,10 @@ import {
   rideRecords,
   rideSegments,
   syncOpLog,
+  syncState,
   visitedStations,
 } from './schema.ts';
-import { readConnectionCoverages } from './ticket-connection-coverage.ts';
+import { readConnectionCoverages, requireCollectedTickets } from './ticket-connection-coverage.ts';
 import { validateRide, validateTicket } from './validation.ts';
 
 export type StoredStationVisit = typeof visitedStations.$inferSelect;
@@ -284,7 +285,7 @@ function unique<T>(rows: readonly T[], key: (row: T) => string): Set<string> {
   return keys;
 }
 
-function validateSnapshot(input: unknown): JourneyBackup {
+export function validateSnapshot(input: unknown): JourneyBackup {
   if (!isRecord(input) || !Object.hasOwn(input, 'schemaVersion')) {
     throw new Error('Missing journey backup version.');
   }
@@ -412,6 +413,7 @@ function validateSnapshot(input: unknown): JourneyBackup {
     }
   }
   readConnectionCoverages(snapshot.tickets, snapshot.opLog);
+  requireCollectedTickets(snapshot.tickets, snapshot.opLog);
   return snapshot;
 }
 
@@ -442,6 +444,8 @@ export async function restoreJourneyJson(db: JourneyDb, snapshot: JourneyBackup)
   );
   await insertRows(snapshot.tickets, (rows) => db.insert(commemorativeTickets).values(rows));
   await insertRows(snapshot.opLog, (rows) => db.insert(syncOpLog).values(rows));
+  // The cursor and account belonged to the log that was just replaced.
+  await db.delete(syncState).where(ne(syncState.key, INSTALLATION_ID_KEY));
 
   const orphan = await db
     .select({ code: municipalityVisits.municipalityCode })

@@ -3,7 +3,14 @@ import type { Database, Sqlite3Static } from '@sqlite.org/sqlite-wasm';
 import { exportJourneyJson, parseJourneyJson } from './backup.ts';
 import { JourneyBackupError } from './backup-error.ts';
 import { createJourneyDb } from './db.ts';
-import { JOURNEY_DDL, JOURNEY_DDL_V1, MIGRATE_V1_TO_V2_SQL, SCHEMA_VERSION } from './ddl.ts';
+import {
+  INSTALLATION_ID_KEY,
+  JOURNEY_DDL,
+  JOURNEY_DDL_V1,
+  MIGRATE_V1_TO_V2_SQL,
+  SCHEMA_VERSION,
+  SYNC_STATE_DDL,
+} from './ddl.ts';
 import type { LocalDbConnection, SQLiteTransport, SQLiteValue } from './driver.ts';
 
 function canonicalizeSql(ddl: string): string {
@@ -21,6 +28,8 @@ const schemaDefinitionsV1 = new Set<string>(
 const schemaDefinitionsV2 = new Set<string>(
   JOURNEY_DDL.map((ddl) => canonicalizeSql(ddl.replace(' IF NOT EXISTS', ''))),
 );
+
+const syncStateDefinition = canonicalizeSql(SYNC_STATE_DDL.replace(' IF NOT EXISTS', ''));
 
 async function withValidatedSQLite(
   sqlite: Sqlite3Static,
@@ -66,9 +75,10 @@ async function withValidatedSQLite(
           );
         }
         const expectedSchema = version === 1 ? schemaDefinitionsV1 : schemaDefinitionsV2;
-        const schema = rawSource.selectValues(
-          "SELECT sql FROM sqlite_schema WHERE name NOT GLOB 'sqlite_*'",
-        );
+        const schema = rawSource
+          .selectValues("SELECT sql FROM sqlite_schema WHERE name NOT GLOB 'sqlite_*'")
+          // A raw copy of a database file still holds another installation's bookkeeping.
+          .filter((ddl) => typeof ddl !== 'string' || canonicalizeSql(ddl) !== syncStateDefinition);
         if (
           schema.length !== expectedSchema.size ||
           !schema.every(
@@ -100,6 +110,7 @@ async function withValidatedSQLite(
           'PRAGMA foreign_keys = ON; PRAGMA trusted_schema = OFF; PRAGMA temp_store = MEMORY',
         );
         replaceSQLite(sqlite, staged, rawSource);
+        staged.exec('DROP TABLE IF EXISTS sync_state');
 
         if (version === 1) {
           staged.exec('BEGIN IMMEDIATE');
@@ -179,6 +190,41 @@ function replaceSQLite(sqlite: Sqlite3Static, destination: Database, source: Dat
   }
 }
 
+function hasSyncState(db: Database): boolean {
+  return db.selectValue("SELECT 1 FROM sqlite_schema WHERE name = 'sync_state'") !== undefined;
+}
+
+/** A backup file names neither this installation nor the account it syncs with. */
+function exportWithoutSyncState(sqlite: Sqlite3Static, db: Database): Uint8Array {
+  const { capi } = sqlite;
+  if (!hasSyncState(db)) {
+    return capi.sqlite3_js_db_export(db);
+  }
+  const copy = new sqlite.oo1.DB(':memory:');
+  try {
+    replaceSQLite(sqlite, copy, db);
+    // VACUUM rebuilds the file, so the dropped rows are not left in its free pages.
+    copy.exec('DROP TABLE sync_state; VACUUM');
+    return capi.sqlite3_js_db_export(copy);
+  } finally {
+    copy.close();
+  }
+}
+
+/** The replacement keeps the installation's identity; account and cursor start over. */
+function carryInstallationId(from: Database, to: Database): void {
+  const id = hasSyncState(from)
+    ? from.selectValue('SELECT value FROM sync_state WHERE key = ?', [INSTALLATION_ID_KEY])
+    : undefined;
+  to.exec(SYNC_STATE_DDL);
+  if (typeof id === 'string') {
+    to.exec({
+      sql: 'INSERT INTO sync_state (key, value) VALUES (?, ?)',
+      bind: [INSTALLATION_ID_KEY, id],
+    });
+  }
+}
+
 function createExecute(db: Database): LocalDbConnection['execute'] {
   return async (sql, parameters = []) => {
     const statement = db.prepare(sql);
@@ -209,13 +255,16 @@ export function createWasmTransport(
   return {
     execute: createExecute(db),
     async exportSQLite() {
-      return sqlite.capi.sqlite3_js_db_export(db);
+      return exportWithoutSyncState(sqlite, db);
     },
     inspectSQLite(bytes) {
       return withValidatedSQLite(sqlite, bytes, () => {});
     },
     importSQLite(bytes) {
-      return withValidatedSQLite(sqlite, bytes, (source) => replaceSQLite(sqlite, db, source));
+      return withValidatedSQLite(sqlite, bytes, (source) => {
+        carryInstallationId(db, source);
+        replaceSQLite(sqlite, db, source);
+      });
     },
     async close() {
       db.close();

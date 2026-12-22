@@ -34,6 +34,46 @@ export {
 } from './ride-facts.ts';
 export * from './schema.ts';
 export {
+  buildJourneyBackup,
+  type EntityWinner,
+  readStorableState,
+  resolveStorableOps,
+  type StorableRideFacts,
+  type StorableState,
+} from './sync-fold.ts';
+export {
+  completeLegacyTicketOps,
+  findSyntheticRides,
+  listUnsyncedOps,
+  markOpsSynced,
+  readSyncOps,
+  rekeyConflictingOp,
+  rekeySharedOps,
+  repairFutureClock,
+  SHARED_NODE_IDS,
+  toSyncOp,
+  type UnsyncedOp,
+} from './sync-log.ts';
+export {
+  type MergeResult,
+  mergePulledOps,
+  reconcileLogWithTables,
+  refreshSyncedMunicipalities,
+  retryUnreadableOps,
+} from './sync-merge.ts';
+export {
+  bindSyncAccount,
+  clearSyncBinding,
+  createInstallationId,
+  ensureInstallationId,
+  readSyncBinding,
+  replaceInstallationId,
+  requireInstallationId,
+  resetSyncProgress,
+  type SyncBinding,
+  saveSyncCursor,
+} from './sync-state.ts';
+export {
   type ConnectionTicketCoverage,
   type ConnectionTicketLeg,
   readConnectionCoverages,
