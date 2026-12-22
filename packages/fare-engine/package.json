@@ -9,7 +9,9 @@
   "exports": {
     ".": "./src/index.ts",
     "./packs/kanto-jr": "./src/packs/kanto-jr/index.ts",
-    "./packs/kansai": "./src/packs/kansai/index.ts"
+    "./packs/kansai": "./src/packs/kansai/index.ts",
+    "./long-distance": "./src/long-distance/index.ts",
+    "./passes": "./src/passes/index.ts"
   },
   "publishConfig": {
     "exports": {
@@ -24,6 +26,14 @@
       "./packs/kansai": {
         "types": "./dist/packs/kansai/index.d.ts",
         "default": "./dist/packs/kansai/index.js"
+      },
+      "./long-distance": {
+        "types": "./dist/long-distance/index.d.ts",
+        "default": "./dist/long-distance/index.js"
+      },
+      "./passes": {
+        "types": "./dist/passes/index.d.ts",
+        "default": "./dist/passes/index.js"
       }
     }
   },
@@ -40,5 +50,9 @@
   "dependencies": {
     "@senkiro/contracts": "workspace:*",
     "@senkiro/domain-core": "workspace:*"
+  },
+  "devDependencies": {
+    "@senkiro/data-japan": "workspace:*",
+    "@senkiro/data-kansai": "workspace:*"
   }
 }
