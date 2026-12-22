@@ -2,7 +2,7 @@
   "name": "@senkiro/data-japan",
   "version": "0.1.0",
   "private": true,
-  "description": "SENKIRO national display layer for the footprint map: all-Japan railway lines (KSJ N02-25) and prefecture outlines (KSJ N03-2026) as one PMTiles archive, with the eight-region / prefecture table. CC BY 4.0 sources; display only, no counts.",
+  "description": "SENKIRO national data: the grey display layer of the footprint map (KSJ N02-25 rail, N03-2026 prefectures) and, on demand, the national catalogue of stations, lines and municipalities with an external PMTiles pack. CC BY 4.0 sources.",
   "license": "AGPL-3.0-only",
   "type": "module",
   "sideEffects": false,
@@ -30,6 +30,10 @@
     "./tile-pack": {
       "types": "./src/tile-pack.ts",
       "default": "./src/tile-pack.ts"
+    },
+    "./gtfs": {
+      "types": "./src/gtfs.ts",
+      "default": "./src/gtfs.ts"
     },
     "./tiles/*.pmtiles": "./tiles/*.pmtiles",
     "./package.json": "./package.json"
@@ -60,6 +64,10 @@
         "types": "./dist/tile-pack.d.ts",
         "default": "./dist/tile-pack.js"
       },
+      "./gtfs": {
+        "types": "./dist/gtfs.d.ts",
+        "default": "./dist/gtfs.js"
+      },
       "./tiles/*.pmtiles": "./tiles/*.pmtiles",
       "./package.json": "./package.json"
     }
@@ -68,6 +76,7 @@
     "dist",
     "src",
     "tiles",
+    "postgis",
     "SOURCES.md"
   ],
   "scripts": {
@@ -79,7 +88,8 @@
     "data:build": "node --max-old-space-size=8192 scripts/build-japan.ts && pnpm exec biome format --write src/generated",
     "national:build": "node --max-old-space-size=8192 scripts/build-national.ts",
     "tiles:verify": "node scripts/verify-pack.ts",
-    "tiles:preview": "node scripts/preview-pack.ts"
+    "tiles:preview": "node scripts/preview-pack.ts",
+    "postgis": "node --max-old-space-size=6144 scripts/postgis.ts"
   },
   "dependencies": {
     "@senkiro/contracts": "workspace:*"

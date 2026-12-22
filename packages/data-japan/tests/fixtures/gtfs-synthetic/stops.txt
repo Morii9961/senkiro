@@ -1,0 +1,7 @@
+stop_id,stop_name,stop_lat,stop_lon,location_type,parent_station,platform_code
+A,架空中央,35.0,135.0,1,,
+A1,架空中央,35.0,135.0,0,A,1
+B,架空公園,35.01,135.0,0,,
+S,架空信号場,35.015,135.0,0,,
+C,"架空港, 東口",35.02,135.0,0,,2
+X,架空未登録,35.03,135.0,0,,
