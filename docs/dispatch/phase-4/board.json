@@ -5,7 +5,7 @@
   "integration_branch": "integration/phase-4",
   "integration_worktree": "E:/SENKIRO/worktrees/integration-phase-4",
   "fork": "38ba910",
-  "updated_at": "2026-12-22T23:08:35+08:00",
+  "updated_at": "2026-12-22T23:12:46+08:00",
   "units": [
     {
       "id": "P4-W0-S1",
@@ -282,10 +282,12 @@
       "report": "docs/dispatch/reports/p4-city-tiles.md",
       "depends_on": [
         "P4-S6-C",
+        "P4-S6-E",
         "P3.5-3D-V3"
       ],
       "owned_paths": [],
-      "status": "planned"
+      "status": "planned",
+      "note": "地下站场使用 S6-E 套件（README §7.2）"
     },
     {
       "id": "P4-S6-D",
@@ -306,6 +308,27 @@
       "status": "planned"
     },
     {
+      "id": "P4-S6-E",
+      "wave": "P4-W2",
+      "title": "日本地下站台通用高精套件",
+      "executor": "Claude Opus 5.6",
+      "effort": "high",
+      "trailer": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+      "branch": "feat/p4-underground-platform",
+      "worktree": "E:/Workteree/SENKIRO/p4-underground-platform",
+      "brief": null,
+      "report": "docs/dispatch/reports/p4-underground-platform.md",
+      "depends_on": [
+        "P4-S5-A",
+        "P3.5-3D-V3"
+      ],
+      "owned_paths": [
+        "packages/rail-3d-assets/blender-src/p4-underground-platform/**"
+      ],
+      "status": "planned",
+      "note": "按 README §7.2 制作；开工前先给资源包契约补站台套件类别"
+    },
+    {
       "id": "P4-S5-C",
       "wave": "P4-W2",
       "title": "各类车系首款标杆与同族批产",
@@ -321,12 +344,13 @@
         "P4-W0-R1"
       ],
       "owned_paths": [],
-      "status": "planned"
+      "status": "planned",
+      "note": "涂装车系启用清漆分支（README §7.1）"
     },
     {
       "id": "P4-S7",
       "wave": "P4-W2",
-      "title": "各社风格的站台 LED 与动态设施",
+      "title": "各社风格的三段式站台案内板与动态设施",
       "executor": "Claude Opus 5.6",
       "effort": "high",
       "trailer": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
@@ -338,7 +362,8 @@
         "P3.5-3D-V3"
       ],
       "owned_paths": [],
-      "status": "planned"
+      "status": "planned",
+      "note": "在 V3-W3 首版总成上换肤（README §7.3）"
     },
     {
       "id": "P4-S5-D",
@@ -355,7 +380,8 @@
         "P4-S5-C"
       ],
       "owned_paths": [],
-      "status": "planned"
+      "status": "planned",
+      "note": "同 S5-C，按 README §7.1"
     },
     {
       "id": "P4-EXIT",

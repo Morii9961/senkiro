@@ -26,10 +26,11 @@
 | W1 | [P4-S6-A](s6-a-yokohama.md) | 横滨六社复合体站内 3D 数据包 | Opus 5.6 · XHigh | 无 |
 | W1 | P4-S6-C | 京都、横滨、神户、名古屋、函馆等城市的 `CityPackConfig` | Opus 5.6 · High | W0-R3 |
 | W2 | P4-S4 | 通票地图、回本工作台、账户同步界面，行李与通票优先路线 | Opus 5.6 · High | S2、S3、3D V3 合流 |
-| W2 | P4-S6-B | 重点城市 3D 瓦片编译与实景接入 | Opus 5.6 · High | S6-C、3D V3 合流 |
+| W2 | P4-S6-B | 重点城市 3D 瓦片编译与实景接入 | Opus 5.6 · High | S6-C、S6-E、3D V3 合流 |
 | W2 | P4-S6-D | 名古屋、三宫、札幌、函馆、大手町、难波站内 3D | Opus 5.6 · XHigh / High | S6-A |
+| W2 | P4-S6-E | 日本地下站台通用高精套件 | Opus 5.6 · High | S5-A、3D V3 合流 |
 | W2 | P4-S5-C | 各类车系首款标杆（225 系、N700S 等）与同族批产 | Opus 5.6 · XHigh / High | S5-A、W0-R1 |
-| W2 | P4-S7 | 各社风格的站台 LED 与动态设施（总规划 Phase 4 任务 6） | Opus 5.6 · High | 3D V3 合流 |
+| W2 | P4-S7 | 各社风格的三段式站台案内板与动态设施（总规划 Phase 4 任务 6） | Opus 5.6 · High | 3D V3 合流 |
 | W3 | P4-S5-D | 剩余车系批产 | Opus 5.6 · High | S5-C |
 | W3 | P4-EXIT | 全国制霸统计、全栈联调与 Exit Gate 4 | Opus 5.6 · XHigh | W2 全部 |
 
@@ -51,7 +52,7 @@
 1. **只在自己的工作树里工作**。所有命令用绝对路径或 `git -C <工作树>`；不推送、不动其他工作树（合入时例外，见第 11 条），不使用 `git stash`。工作树由主控加 `git worktree lock`；写完一段就提交，不攒未提交的内容。
 2. **只改派单书列出的 `ownedPaths`**。需要改别处时写进报告的 `## Contract Requests`，由主控处理。
 3. **禁改区**（3D V3 收口期间）：
-   - `packages/world-3d-runtime/**`、`apps/web/src/modules/rail-3d/**`、`apps/web/vite.config.ts`、`apps/web/package.json`
+   - `packages/world-3d-runtime/**`、`packages/world-3d-renderer/**`、`apps/web/src/modules/rail-3d/**`、`apps/web/vite.config.ts`、`apps/web/package.json`
    - `packages/rail-3d-assets/` 下的 `assets/glb/v3-*`、`blender-src/v3-fleet-station/**`、`src/manifests/v3-fleet-station.ts`、`tests/v3-fleet-station.test.ts`
    - `docs/dispatch/phase-3.5/**`、根目录配置与 `pnpm-lock.yaml`
 4. **依赖安装**：不新增依赖时用 `pnpm install --frozen-lockfile --prefer-offline --ignore-scripts`；新增包或依赖时用 `pnpm install --no-lockfile --prefer-offline --ignore-scripts`，锁文件由主控统一重锁。提交前确认 `pnpm-lock.yaml` 没有改动。
@@ -105,7 +106,7 @@
 
 ## 5. 与 3D V3 的合流点
 
-`integration/phase-3.5-3d` 封板后，主控执行一次 `git merge --no-ff integration/phase-3.5-3d`，再放行依赖它的 S4、S6-B 与 S7。
+3D 线主控在 V3-W2-S1 与 V3-W3 封板后发通知，此前不合并 `integration/phase-3.5-3d`。收到通知后，主控执行一次 `git merge --no-ff integration/phase-3.5-3d`，再放行依赖它的 S4、S6-B 与 S7。
 
 ## 6. 合入点
 
@@ -144,3 +145,35 @@
 3. JR 武藏小杉的南武线站台在 N02 中是另一站组，目前有自己的 ID。是否与既有 ID 合并待定。
 4. 契约 `ServiceGraph` 没有运行日历字段，适配器另行返回；接真实时刻表前补契约。
 5. 三个调研工作树在 2026-12-22 16:36 前后被清空并从 Git 注销，已提交内容没有丢失，来源未查明。施工中的工作树此后一律加锁。
+
+## 7. 写实质感标准
+
+来源：3D 线 `001e9c5`，全文见 [COORD-HANDOFF.md](COORD-HANDOFF.md) §5，2026-12-22 由 3D 线主控同步。P4-S5、P4-S6、P4-S7 的派单书默认包含本节。
+
+### 7.1 车辆（P4-S5）
+
+1. **不锈钢车系**（E235、E233、225、315 等）沿用 W1-S4 R2 的 2048² 拉丝与喷砂不锈钢材质，不加清漆。
+2. **涂装与金属漆车系**（京阪 8000、阪急 9300 / 2300、近铁 80000、E261、名铁、N700S、E5、H5 等）使用金属底漆加清漆层：`clearcoat` 0.85–1.0，`clearcoatRoughness` 0.05–0.10。在范围内按实车照片取值；照片明显不符时写进报告，由主控决定。
+3. 清漆随 GLB 以 `KHR_materials_clearcoat` 导出，验收时读回核对。渲染端的支持由 V3-W3 提供，合流前只看 Blender 审片图与 GLB 内容。
+4. **内外光比**：车内顶灯要明显亮于深绿或熏黑的 UV 玻璃。色温以该车的实车照片为准，不把冷白灯的通勤车做成暖光。
+5. **近景道具**：特急与包厢车补足折叠桌、木纹或金属扶手、暗槽灯带等，照片里有才做。
+
+### 7.2 地下站台套件（P4-S6-E 制作，P4-S6-B 使用）
+
+- 深色斑点半光花岗岩或水磨石地坪，`roughness` 0.22–0.42，随斑点与接缝微起伏。
+- 哑光黄色盲道；原创的彩色乘车位置贴花。
+- 嵌入式连续线形天花灯槽；玻璃斜桁架扶梯围护；彩色楼梯与电梯壁龛；隧道壁横向电缆管架。
+- 用于东京、涩谷、梅田、京都乌丸、三宫、名古屋、札幌等地下站场。各站是否使用某个部件，以该站照片为准。
+- 站内导览数据包（P4-S6-A、S6-D）是示意模型，不套用本节材质。
+
+### 7.3 三段式发车案内板（V3-W3 首版，P4-S7 换肤）
+
+- 自上而下：番线与方面灯箱、窄框高密度 LED 発車標、安全警示横条，三段连成一体吊挂。
+- LED 含红绿方向箭头、琥珀色时刻、彩色反白种别、行先与编成数。
+- 结构与点阵着色器由 V3-W3 完成；P4-S7 只做各运营者的版式与配色，不另起一套。
+
+### 7.4 归 3D 线的部分
+
+站台彩色反弹光、清漆渲染支持与高画质动态模糊由 V3-W3 在 `@senkiro/world-3d-renderer` 实现。合流前 P4 不改 `world-3d-renderer` 与 `world-3d-runtime`。
+
+以上各项都不得出现真实商业商标。
