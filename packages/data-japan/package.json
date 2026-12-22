@@ -11,6 +11,18 @@
       "types": "./src/index.ts",
       "default": "./src/index.ts"
     },
+    "./stations": {
+      "types": "./src/stations.ts",
+      "default": "./src/stations.ts"
+    },
+    "./lines": {
+      "types": "./src/lines.ts",
+      "default": "./src/lines.ts"
+    },
+    "./prior-ids": {
+      "types": "./src/prior-ids.ts",
+      "default": "./src/prior-ids.ts"
+    },
     "./tiles/*.pmtiles": "./tiles/*.pmtiles",
     "./package.json": "./package.json"
   },
@@ -19,6 +31,18 @@
       ".": {
         "types": "./dist/index.d.ts",
         "default": "./dist/index.js"
+      },
+      "./stations": {
+        "types": "./dist/stations.d.ts",
+        "default": "./dist/stations.js"
+      },
+      "./lines": {
+        "types": "./dist/lines.d.ts",
+        "default": "./dist/lines.js"
+      },
+      "./prior-ids": {
+        "types": "./dist/prior-ids.d.ts",
+        "default": "./dist/prior-ids.js"
       },
       "./tiles/*.pmtiles": "./tiles/*.pmtiles",
       "./package.json": "./package.json"
@@ -36,14 +60,19 @@
     "lint": "biome lint --error-on-warnings .",
     "check": "biome check --error-on-warnings .",
     "test": "vitest run",
-    "data:build": "node --max-old-space-size=8192 scripts/build-japan.ts && pnpm exec biome format --write src/generated"
+    "data:build": "node --max-old-space-size=8192 scripts/build-japan.ts && pnpm exec biome format --write src/generated",
+    "national:build": "node --max-old-space-size=8192 scripts/build-national.ts"
   },
   "dependencies": {
     "@senkiro/contracts": "workspace:*"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "0.6.3",
+    "@electric-sql/pglite-postgis": "0.3.3",
     "@senkiro/data-kansai": "workspace:*",
     "@senkiro/data-pipeline": "workspace:*",
-    "@types/node": "^24.19.4"
+    "@senkiro/domain-core": "workspace:*",
+    "@types/node": "^24.19.4",
+    "pmtiles": "^4.3.0"
   }
 }
