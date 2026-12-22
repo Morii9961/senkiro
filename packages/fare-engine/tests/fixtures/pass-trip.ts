@@ -121,7 +121,6 @@ export function buildTrip(spec: TripSpec): [PassTripRequest, PassTripContext] {
         kind,
         surchargeType,
         legs: [{ journeyId, legId }],
-        segmentIds: sections.map(({ id }) => id),
         label: kind,
         amountYen,
         unknownReason: amountYen === null ? 'not supplied by the test' : null,

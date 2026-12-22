@@ -1,24 +1,23 @@
 import {
   assertPassComparison,
   assertPassTripRequest,
-  type FareExplanationStep,
+  type ItineraryFareRide,
   type PassComparison,
   type PassCostItem,
   type PassEligibility,
   type PassOption,
   type PassSectionCoverage,
-  type PassTravellerCategory,
   type PassTripLegRef,
   type PassTripRequest,
   passSavingYen,
   type SkId,
-  type SurchargeType,
   serviceTimeToMinutes,
   totalPassCost,
 } from '@senkiro/contracts';
 import {
   judgeCoverage,
   type PassSegment,
+  type RiddenSection,
   type SectionVerdict,
   type SupplementNeed,
   type TripLeg,
@@ -27,6 +26,8 @@ import {
 import { PASS_DEFINITIONS } from './products.ts';
 import { type PassClause, type PassDefinition, type SegmentId, stepOf } from './terms.ts';
 import {
+  type PassSectionFare,
+  type PassSectionFareRequest,
   refKey,
   refOf,
   type SingleItem,
@@ -43,22 +44,6 @@ import {
   type UseOfPass,
   windowsOf,
 } from './validity.ts';
-
-/** A stretch of the trip that the pass does not cover, for which an ordinary ticket is due. */
-export interface PassSectionFareRequest {
-  /** Consecutive sections, in travel order; several legs when one fare pays for them. */
-  portions: (PassTripLegRef & { segmentIds: SegmentId[]; surcharges: SurchargeType[] })[];
-  travelDate: string;
-  travellerCategory: PassTravellerCategory;
-}
-
-export interface PassSectionFare {
-  /** Fare and charges of exactly these sections; `null` when it is not known. */
-  amountYen: number | null;
-  unknownReason: string | null;
-  isSample: boolean;
-  explanation: FareExplanationStep[];
-}
 
 export interface PassTripContext {
   /** Network data of the rides, e.g. `TrackGraphIndex.getSegment` or `lineSection` results. */
@@ -247,49 +232,54 @@ function supplementItem(
 
 interface Portion {
   leg: TripLeg;
-  segmentIds: SegmentId[];
+  sections: RiddenSection[];
 }
 
 function sameList(a: readonly string[], b: readonly string[]): boolean {
   return a.length === b.length && a.every((value, index) => value === b[index]);
 }
 
-/** The ordinary fare for a stretch that the pass leaves out. */
+/** The part of a ride that lies in the stretch; `null` when its end stations are not known. */
+function ridePart({ leg: { ride, sections }, sections: part }: Portion): ItineraryFareRide | null {
+  if (part.length === sections.length) {
+    return ride;
+  }
+  const first = part[0]?.ends;
+  const last = part.at(-1)?.ends;
+  if (!first || !last) {
+    return null;
+  }
+  const operators = part.flatMap(({ segment }) => (segment === null ? [] : [segment.operatorId]));
+  return {
+    ...ride,
+    segmentIds: part.map(({ segmentId }) => segmentId),
+    boardStationId: first.from,
+    alightStationId: last.to,
+    operatorIds: [...new Set(operators)],
+    railLineIds: [...new Set(part.flatMap(({ lines }) => lines))],
+  };
+}
+
+/**
+ * The ordinary fare for a stretch that the pass leaves out. The tickets of the trip without a pass
+ * do not tell it: they may pay for covered sections too, or include a discount for the transfer.
+ */
 function separateFare(
-  portions: readonly Portion[],
+  portions: readonly [Portion, ...Portion[]],
   { context, request }: Trip,
 ): Pick<PassCostItem, 'amountYen' | 'unknownReason' | 'explanation'> {
-  const { category } = request.traveller;
-  const [first] = portions;
-  const keys = portions.map(({ leg }) => refKey(refOf(leg)));
-  const segmentIds = portions.flatMap((portion) => portion.segmentIds);
-  const charges = portions.flatMap(({ leg }) =>
-    leg.ride.surcharges.filter((type) => type !== 'none'),
-  );
-  const ticket = context.tickets.find(
-    (entry) =>
-      entry.kind === 'base_fare' &&
-      entry.segmentIds !== null &&
-      sameList(entry.segmentIds, segmentIds) &&
-      sameList(entry.legs.map(refKey), keys),
-  );
-  if (ticket !== undefined && charges.length === 0) {
-    const problem = ticketProblem(ticket, category);
-    return {
-      amountYen: problem === null ? ticket.amountYen : null,
-      unknownReason: problem,
-      explanation: ticket.explanation,
-    };
-  }
-  const quoted = context.quoteSection?.({
-    portions: portions.map(({ leg, segmentIds: ids }) => ({
-      ...refOf(leg),
-      segmentIds: ids,
-      surcharges: leg.ride.surcharges,
-    })),
-    travelDate: first?.leg.journey.itinerary.travelDate ?? '',
-    travellerCategory: category,
-  });
+  const { journey } = portions[0].leg;
+  const rides = portions.flatMap((portion) => ridePart(portion) ?? []);
+  const quoted =
+    rides.length === portions.length
+      ? context.quoteSection?.({
+          journeyId: journey.journeyId,
+          rides,
+          travelDate: journey.itinerary.travelDate,
+          ticketType: journey.itinerary.ticketType,
+          travellerCategory: request.traveller.category,
+        })
+      : undefined;
   if (quoted === undefined || quoted.isSample || quoted.amountYen === null) {
     return {
       amountYen: null,
@@ -335,10 +325,19 @@ function evaluate(
     legs: [],
     amountYen: price.amountYen,
     unknownReason: price.amountYen === null ? price.reason : null,
-    explanation:
-      price.price === null
+    explanation: [
+      ...(price.price === null
         ? []
-        : [stepOf({ ...price.price.citation, summary: 'Published price of the pass.' })],
+        : [stepOf({ ...price.price.citation, summary: 'Published price of the pass.' })]),
+      ...(window === null
+        ? []
+        : [
+            {
+              ...stepOf(definition.terms.validity),
+              details: `First day of use: ${window.startDate}`,
+            },
+          ]),
+    ],
   };
 
   const separateIds = new Map<TripLeg, string[]>();
@@ -368,11 +367,11 @@ function evaluate(
   let stretch: Portion[] = [];
   let stretchIndex = 0;
   const closeStretch = () => {
-    const [first] = stretch;
+    const [first, ...rest] = stretch;
     if (first !== undefined) {
       const itemId = `separate:${stretchIndex}`;
       stretchIndex += 1;
-      const fare = separateFare(stretch, trip);
+      const fare = separateFare([first, ...rest], trip);
       for (const { leg } of stretch) {
         costs.owe(
           {
@@ -395,7 +394,10 @@ function evaluate(
       continue;
     }
     const previous = stretch.at(-1);
-    if (previous !== undefined && singleOf(previous.leg) !== singleOf(leg)) {
+    if (
+      previous !== undefined &&
+      (previous.leg.journey !== leg.journey || singleOf(previous.leg) !== singleOf(leg))
+    ) {
       closeStretch();
     }
     const ids = verdicts.map((verdict, index) => {
@@ -404,11 +406,11 @@ function evaluate(
         return '';
       }
       const last = stretch.at(-1);
-      const segmentId = leg.sections[index]?.segmentId as SegmentId;
+      const section = leg.sections[index] as RiddenSection;
       if (last?.leg === leg) {
-        last.segmentIds.push(segmentId);
+        last.sections.push(section);
       } else {
-        stretch.push({ leg, segmentIds: [segmentId] });
+        stretch.push({ leg, sections: [section] });
       }
       return `separate:${stretchIndex}`;
     });
@@ -667,7 +669,11 @@ export function comparePassTrip(
     provenance: {
       sourceIds: [...new Set(definitions.flatMap(({ product }) => product.provenance.sourceIds))],
       dataNature: 'derived',
-      lastVerifiedAt: definitions[0]?.product.provenance.lastVerifiedAt ?? null,
+      lastVerifiedAt:
+        definitions
+          .map(({ product }) => product.provenance.lastVerifiedAt)
+          .sort()
+          .at(0) ?? null,
     },
   };
   assertPassComparison(comparison, request);

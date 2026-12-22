@@ -1,13 +1,16 @@
 import type {
   FareExplanationStep,
+  FareQuote,
   ItineraryFare,
+  ItineraryFareRequest,
+  ItineraryFareRide,
   PassCostItem,
   PassTravellerCategory,
   PassTripLegRef,
   SurchargeType,
 } from '@senkiro/contracts';
 import { listedCharges, type TripLeg } from './coverage.ts';
-import { type SegmentId, trainClassOf } from './terms.ts';
+import { trainClassOf } from './terms.ts';
 
 /** An ordinary ticket, or a charge ticket, that the trip needs without a pass. */
 export interface TripTicket {
@@ -16,8 +19,7 @@ export interface TripTicket {
   surchargeType: SurchargeType | null;
   /** The legs it pays for; one fare may cover several. */
   legs: PassTripLegRef[];
-  /** The sections it pays for, when it does not pay for the whole legs. */
-  segmentIds: SegmentId[] | null;
+
   label: string;
   amountYen: number | null;
   /** Required when `amountYen` is `null`. */
@@ -28,20 +30,74 @@ export interface TripTicket {
   explanation: FareExplanationStep[];
 }
 
-/** Turns the fare of one journey into tickets. The fare engine prices adults only. */
-export function ticketsFromItineraryFare(journeyId: string, fare: ItineraryFare): TripTicket[] {
-  return fare.components.map(({ kind, legIds, quote }) => ({
-    kind,
-    surchargeType: kind === 'surcharge' ? (quote.request.surchargeType ?? null) : null,
-    legs: legIds.map((legId) => ({ journeyId, legId })),
-    segmentIds: quote.request.actualSegmentIds ?? null,
-    label: kind === 'base_fare' ? 'Fare' : 'Charge',
+/** A ticket priced by the fare engine, which knows adult fares only. */
+export function ticketFromQuote(legs: PassTripLegRef[], quote: FareQuote): TripTicket {
+  const surchargeType = quote.request.surchargeType ?? null;
+  return {
+    kind: surchargeType === null ? 'base_fare' : 'surcharge',
+    surchargeType,
+    legs,
+    label: surchargeType === null ? 'Fare' : 'Charge',
     amountYen: quote.totalAmountYen,
     unknownReason: quote.status === 'OK' ? null : quote.statusReason,
     travellerCategory: 'adult',
     isSample: quote.isSyntheticTariff,
     explanation: quote.explanation,
+  };
+}
+
+/** Turns the fare of one journey into tickets. */
+export function ticketsFromItineraryFare(journeyId: string, fare: ItineraryFare): TripTicket[] {
+  return fare.components.map(({ kind, legIds, quote }) => ({
+    ...ticketFromQuote(
+      legIds.map((legId) => ({ journeyId, legId })),
+      quote,
+    ),
+    // A charge that could not be chosen carries no type.
+    kind,
   }));
+}
+
+/** A stretch of the trip that the pass does not cover, for which an ordinary ticket is due. */
+export interface PassSectionFareRequest {
+  journeyId: string;
+  /**
+   * Consecutive parts of rides, in travel order. One item per leg; only the sections, end
+   * stations, railways and lines of the uncovered part are kept in it.
+   */
+  rides: ItineraryFareRide[];
+  travelDate: string;
+  ticketType: ItineraryFareRequest['ticketType'];
+  travellerCategory: PassTravellerCategory;
+}
+
+export interface PassSectionFare {
+  /** Fare and charges of exactly these sections; `null` when it is not known. */
+  amountYen: number | null;
+  unknownReason: string | null;
+  isSample: boolean;
+  explanation: FareExplanationStep[];
+}
+
+/** Prices uncovered stretches with the itinerary fare engine. */
+export function quoteSectionsWith(
+  calculate: (request: ItineraryFareRequest) => ItineraryFare,
+): (request: PassSectionFareRequest) => PassSectionFare {
+  return ({ journeyId, rides, travelDate, ticketType, travellerCategory }) => {
+    const fare = calculate({ itineraryId: `${journeyId}:section`, travelDate, ticketType, rides });
+    const quotes = fare.components.map(({ quote }) => quote);
+    const isAdult = travellerCategory === 'adult';
+    return {
+      amountYen: isAdult ? fare.totalAmountYen : null,
+      unknownReason: isAdult
+        ? fare.totalAmountYen === null
+          ? fare.statusReason
+          : null
+        : 'The fare engine knows adult fares only.',
+      isSample: quotes.some(({ isSyntheticTariff }) => isSyntheticTariff),
+      explanation: quotes.flatMap(({ explanation }) => explanation),
+    };
+  };
 }
 
 export function refKey({ journeyId, legId }: PassTripLegRef): string {
