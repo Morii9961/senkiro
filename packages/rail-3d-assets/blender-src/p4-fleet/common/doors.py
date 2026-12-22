@@ -1,0 +1,120 @@
+"""Sliding doors. One moving node per leaf, with strokeX in its extras."""
+from kit import BOTH, SIDES, UP, Batch
+from body import side_window
+
+
+def leaf_trim(m, spec, c, d, s):
+    w, h, y = spec["leaf"], spec["height"], spec["centerY"]
+    k = w / .65
+    for side in BOTH:
+        z = 1.455 if side > 0 else 1.415
+        for label in spec["leafLabels"]:
+            if label.get("face", "both") in ("both", "out" if side > 0 else "in"):
+                m.plate((c + d * label.get("dx", 0), label["y"], s * z), (s * side, 0, 0),
+                        label["w"], label["h"], label["rect"])
+    # Keep all moving trim inside the pocket between the two fixed seals.
+    for a in (-.304 * k, .304 * k):
+        m.box("inox", c + a, y, s * 1.454, .009, h - .017, .004, .0016, 3)
+    for v in (y - .905, y + .906):
+        m.box("inox", c, v, s * 1.454, .601 * k, .012, .004, .0015, 3)
+    if spec["kind"] == "double":
+        m.box("frit", c - d * .318 * k, y, s * 1.454, .013, h - .008, .005, .002, 4)
+    edge = spec.get("edgeStrip")
+    if edge:
+        m.box(edge["material"], c - d * edge["x"], edge["y"], s * edge.get("z", 1.454),
+              edge["w"], edge["h"], .002)
+    for u in (-.27 * k, .27 * k):
+        for v in (y - .875, y + .882):
+            m.rod("seam", (c + u, v, s * 1.453), (c + u, v, s * 1.456), .006, 12)
+
+
+def leaf(m, spec, x, c, d, s):
+    """Four frame members around the glazing; x is the meeting edge, d the opening direction."""
+    w, h, y, g = spec["leaf"], spec["height"], spec["centerY"], spec["glass"]
+    low, top = y - h / 2, y + h / 2
+    a0, a1 = .013, w - .013
+    g0, g1 = w / 2 - g["w"] / 2, w / 2 + g["w"] / 2
+    gy0, gy1 = g["y"] - g["h"] / 2, g["y"] + g["h"] / 2
+    out = spec["skin"]
+    for a, b, y0, y1 in ((a0, a1, low, gy0), (a0, a1, gy1, top), (a0, g0, gy0, gy1), (g1, a1, gy0, gy1)):
+        cy, dy = (y0 + y1) / 2, y1 - y0
+        m.box(spec.get("core", "alloy"), x + d * (a + b) / 2, cy, s * 1.435, b - a, dy, .034, .002)
+        quad = ((a, y0), (b, y0), (b, y1), (a, y1))
+        uv = [(u / w, (v - 1.13) / 1.85) for u, v in quad] if out["uv"] == "leaf" else None
+        m.face(out["material"], [(x + d * u, v, s * 1.453) for u, v in quad], uv)
+        if spec.get("inner"):
+            m.face(spec["inner"], [(x + d * u, v, s * 1.4165) for u, v in quad[::-1]])
+    for a in (.0065, w - .0065):
+        m.box("rubber", x + d * a, y, s * 1.435, .013, h, .036, .002)
+    side_window(m, c, s, g["w"], 1.452, g["h"], g["y"], g["r"], 1.418, spec.get("corner", "rubber"))
+    leaf_trim(m, spec, c, d, s)
+
+
+def doors(car):
+    spec = car["doors"]
+    w = spec["leaf"]
+    for s, side in SIDES:
+        for i, x in enumerate(spec["x"], 1):
+            if spec["kind"] == "double":
+                for d, letter in ((1, "a"), (-1, "b")):
+                    m = Batch()
+                    c = x + d * w / 2
+                    leaf(m, spec, x, c, d, s)
+                    m.emit(f"door_{side}{i}_{letter}", (c, 1.13, s * 1.435), strokeX=d * w, castShadow=True)
+            else:
+                d = spec["slide"][i - 1]
+                m = Batch()
+                leaf(m, spec, x - d * w / 2, x, d, s)
+                m.emit(f"door_{side}{i}_a", (x, 1.13, s * 1.435), strokeX=d * w, castShadow=True)
+    if spec["kind"] == "double":
+        portals(car)
+
+
+def portals(car):
+    """Fixed parts at each doorway: header, displays, pocket seals, sill, warning strip."""
+    spec = car["doors"]
+    frames = Batch()
+    screens = [Batch() for _ in spec["displays"]]
+    head = spec["header"]
+    for s, _ in SIDES:
+        for x in spec["x"]:
+            frames.box("rubber", x, 2.987, s * 1.467, 1.296, .021, .012, .003)
+            if head.get("texture"):
+                frames.box("alloy", x, 3.122, s * 1.47, 1.296, .246, .008, .003, 4)
+                frames.face(head["texture"], [(x + s * u, y, s * 1.475) for u, y in
+                                              ((-.648, 2.999), (.648, 2.999), (.648, 3.245), (-.648, 3.245))],
+                            [(.005, .024), (.995, .024), (.995, .976), (.005, .976)])
+            frames.box("ivory", x, 3.118, s * 1.404, 1.30, .266, .127)
+            frames.box(head["inner"], x, 3.128, s * 1.325, 1.23, .283, .06, .018)
+            for m, (_, k, dx, y, a, b) in zip(screens, spec["displays"]):
+                m.panel(k, (x + s * dx, y, s * 1.292), (-s, 0, 0), UP, a, b)
+            if head.get("indicator", True):
+                frames.box("amber", x, 2.989, s * 1.32, .2, .012, .04)
+            frames.box("inox", x, 1.13, s * 1.39, 1.3, .008, .164, .002)
+            for t in range(5):
+                frames.box("graphite", x, 1.134, s * (1.33 + .027 * t), 1.29, .001, .004)
+            y0, y1 = spec.get("threshold", (1.241, .13))
+            frames.box("amber", x, 1.131, s * y0, 1.32, .002, y1)
+            for d in BOTH:
+                for z in (1.387, 1.467):
+                    frames.box("rubber", x + d * .657, 2.055, s * z, .014, 1.85, .014)
+                post = spec.get("jamb")
+                if post:
+                    frames.box(post["material"], x + d * post["x"], 2.08, s * post["z"],
+                               post["w"], 1.24, .036, .01)
+    frames.emit("door_headers_and_sills")
+    nodes = {}
+    for m, (name, *_) in zip(screens, spec["displays"]):
+        nodes.setdefault(name, []).append(m)
+    for name, batches in nodes.items():
+        first = batches[0]
+        for other in batches[1:]:
+            offset = len(first.verts)
+            first.verts += other.verts
+            first.faces += [range(f.start + offset, f.stop + offset) for f in other.faces]
+            for index, uv in other.attrs:
+                k = other.slots[index]
+                if k not in first.slots:
+                    first.slots.append(k)
+                first.attrs.append((first.slots.index(k), uv))
+        first.emit(name)
