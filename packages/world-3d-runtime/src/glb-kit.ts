@@ -1,0 +1,165 @@
+import type { GpuResourceRegistry } from '@senkiro/world-3d-renderer';
+import * as THREE from 'three';
+import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { type AssetLedger, fetchBinary } from './asset-ledger.ts';
+import { WorldRuntimeError } from './errors.ts';
+
+export interface ModelSource {
+  /** Loads `path` (below the model base URL) and returns its scene root. */
+  load(path: string): Promise<THREE.Object3D>;
+  dispose(): void;
+}
+
+/** Draco-compressed GLB loader with an explicit decoder path and no silent fallback. */
+export function createGlbSource(options: {
+  readonly baseUrl: string;
+  readonly dracoDecoderUrl: string;
+  readonly fetchFn: typeof fetch;
+  readonly ledger: AssetLedger;
+}): ModelSource {
+  const manager = new THREE.LoadingManager();
+  manager.onError = (url) => options.ledger.failed('draco', url, null);
+  const draco = new DRACOLoader(manager);
+  draco.setDecoderPath(options.dracoDecoderUrl);
+  draco.setDecoderConfig({ type: 'wasm' });
+  draco.setWorkerLimit(4);
+  draco.preload();
+  const gltf = new GLTFLoader().setDRACOLoader(draco);
+  let decoded = false;
+  return {
+    async load(path) {
+      const url = `${options.baseUrl.replace(/\/+$/, '')}/${path}`;
+      const bytes = await fetchBinary(url, options.fetchFn);
+      const { scene } = await gltf.parseAsync(bytes, '');
+      if (!decoded) {
+        decoded = true;
+        options.ledger.succeeded('draco');
+      }
+      return scene;
+    },
+    dispose() {
+      draco.dispose();
+    },
+  };
+}
+
+export function requireNode(root: THREE.Object3D, name: string, model: string): THREE.Object3D {
+  const node = root.getObjectByName(name);
+  if (!node) {
+    throw new WorldRuntimeError('GLB_CONTRACT', `${model} has no node ${name}.`, name);
+  }
+  return node;
+}
+
+export interface MergedPart {
+  readonly materialName: string;
+  readonly material: THREE.Material;
+  readonly geometry: THREE.BufferGeometry;
+}
+
+export interface MergeOptions {
+  /** `false` leaves the node and everything below it out. */
+  readonly include?: (node: THREE.Object3D) => boolean;
+  /** Value of the `aPart` vertex attribute; 0 when absent. */
+  readonly partIndex?: (node: THREE.Object3D) => number;
+}
+
+/** Bakes a subtree into one geometry per material, in the coordinates of `root`. */
+export function mergeByMaterial(root: THREE.Object3D, options: MergeOptions = {}): MergedPart[] {
+  root.updateWorldMatrix(true, true);
+  const toRoot = root.matrixWorld.clone().invert();
+  const buckets = new Map<THREE.Material, { mesh: THREE.Mesh; part: number }[]>();
+  const visit = (node: THREE.Object3D, inherited: number): void => {
+    if (options.include && !options.include(node)) {
+      return;
+    }
+    const part = options.partIndex?.(node) || inherited;
+    if (node instanceof THREE.Mesh) {
+      const material = node.material as THREE.Material;
+      const bucket = buckets.get(material);
+      if (bucket) {
+        bucket.push({ mesh: node, part });
+      } else {
+        buckets.set(material, [{ mesh: node, part }]);
+      }
+    }
+    for (const child of node.children) {
+      visit(child, part);
+    }
+  };
+  visit(root, 0);
+
+  const m = new THREE.Matrix4();
+  const n = new THREE.Matrix3();
+  const v = new THREE.Vector3();
+  return [...buckets].map(([material, items]) => {
+    let vertices = 0;
+    let indices = 0;
+    for (const { mesh } of items) {
+      vertices += mesh.geometry.getAttribute('position').count;
+      indices += mesh.geometry.index?.count ?? mesh.geometry.getAttribute('position').count;
+    }
+    const position = new Float32Array(vertices * 3);
+    const normal = new Float32Array(vertices * 3);
+    const uv = new Float32Array(vertices * 2);
+    const part = new Float32Array(vertices);
+    const index = new Uint32Array(indices);
+    let vo = 0;
+    let io = 0;
+    for (const { mesh, part: partValue } of items) {
+      const g = mesh.geometry;
+      const gp = g.getAttribute('position');
+      const gn = g.getAttribute('normal');
+      const gt = g.getAttribute('uv');
+      m.multiplyMatrices(toRoot, mesh.matrixWorld);
+      n.getNormalMatrix(m);
+      for (let i = 0; i < gp.count; i += 1) {
+        v.fromBufferAttribute(gp, i)
+          .applyMatrix4(m)
+          .toArray(position, (vo + i) * 3);
+        if (gn) {
+          v.fromBufferAttribute(gn, i).applyMatrix3(n).normalize();
+          v.toArray(normal, (vo + i) * 3);
+        }
+        if (gt) {
+          uv[(vo + i) * 2] = gt.getX(i);
+          uv[(vo + i) * 2 + 1] = gt.getY(i);
+        }
+        part[vo + i] = partValue;
+      }
+      const flip = m.determinant() < 0;
+      const count = g.index?.count ?? gp.count;
+      for (let i = 0; i < count; i += 1) {
+        const k = flip ? i - (i % 3) + (2 - (i % 3)) : i;
+        index[io + i] = vo + (g.index ? g.index.getX(k) : k);
+      }
+      vo += gp.count;
+      io += count;
+    }
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute('position', new THREE.BufferAttribute(position, 3));
+    geometry.setAttribute('normal', new THREE.BufferAttribute(normal, 3));
+    geometry.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+    geometry.setAttribute('aPart', new THREE.BufferAttribute(part, 1));
+    geometry.setIndex(new THREE.BufferAttribute(index, 1));
+    geometry.computeBoundingSphere();
+    return { materialName: material.name, material, geometry };
+  });
+}
+
+/** Frees a loaded template once its parts have been baked; textures stay with their materials. */
+export function disposeTemplateGeometry(root: THREE.Object3D): void {
+  root.traverse((node) => {
+    if (node instanceof THREE.Mesh) {
+      node.geometry.dispose();
+    }
+  });
+}
+
+/** Tracks the materials of baked parts together with the textures they use. */
+export function trackParts(parts: readonly MergedPart[], registry: GpuResourceRegistry): void {
+  for (const part of parts) {
+    registry.trackObject3D(new THREE.Mesh(part.geometry, part.material));
+  }
+}

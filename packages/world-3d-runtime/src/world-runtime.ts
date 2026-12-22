@@ -1,0 +1,916 @@
+/// <reference path="../../world-3d-renderer/src/postfx/n8ao.d.ts" />
+import type { CityPackConfig } from '@senkiro/city-3d-core';
+import { createFetchAssetReader } from '@senkiro/world-3d-assets';
+import {
+  type CabTelemetry,
+  createCameraInputHandlers,
+  SixViewCamera,
+  type SixViewMode,
+} from '@senkiro/world-3d-motion';
+import {
+  type AtmosphereRigUpdateResult,
+  createDefaultWorldComposerBackend,
+  DualHeightLamplightMap,
+  detectWebGL2Capabilities,
+  type GpuResourceCounts,
+  GpuResourceRegistry,
+  isZeroGpuResourceCounts,
+  loadRealWorldPbrLibrary,
+  PhysicalAtmosphereAndHdriRig,
+  type QualityTier,
+  type RealWorldPbrLibrary,
+  type ScreenSpaceReflectionPass,
+  StationReflectionProbeRig,
+  WorldPostFxPipeline,
+  type WorldPostFxRendererLike,
+} from '@senkiro/world-3d-renderer';
+import * as THREE from 'three';
+import { type AssetCategory, AssetLedger, type AssetLedgerSnapshot } from './asset-ledger.ts';
+import { WorldRuntimeError } from './errors.ts';
+import type { RiddenSegment } from './footprint-layer.ts';
+import { createGlbSource, type ModelSource } from './glb-kit.ts';
+import { LuminanceMeter } from './luminance-meter.ts';
+import type { HubPlace, RailAlignment } from './rail-alignment.ts';
+import { ReflectionBuffers, SKY_LAYER } from './reflection-buffers.ts';
+import type { TrackApproach } from './station-layer.ts';
+import {
+  CityTileWorkerClient,
+  type StreamRings,
+  type TileDecoder,
+  type WorkerLike,
+} from './streaming-types.ts';
+import { giTintForSky, type WorldLightingContext } from './world-lighting.ts';
+import { WorldScene } from './world-scene.ts';
+
+export interface WorldAssetUrls {
+  /** Directory holding `hdri/` and `pbr/` of the world asset package. */
+  readonly pbr: string;
+  /** Directory holding `v3-fleet/`, `v3-station/` and `v2-shared/`. */
+  readonly models: string;
+  /** Draco decoder directory, with trailing slash. */
+  readonly draco: string;
+}
+
+export interface LoadProgress {
+  readonly stage: 'materials' | 'world' | 'tiles' | 'ready';
+  /** 0..1 over the whole load. */
+  readonly fraction: number;
+}
+
+export interface WorldRuntimeEvents {
+  readonly onProgress?: (progress: LoadProgress) => void;
+  readonly onStationExplorer?: (anchorId: string) => void;
+  readonly onViewModeChange?: (mode: SixViewMode) => void;
+  /** Unrecoverable: lost context or a missing asset. The caller shows it and disposes. */
+  readonly onError?: (error: Error) => void;
+}
+
+export interface WorldRuntimeOptions {
+  readonly canvas: HTMLCanvasElement;
+  readonly config: CityPackConfig;
+  readonly packUrl: string;
+  readonly alignment: RailAlignment;
+  readonly assets: WorldAssetUrls;
+  readonly createWorker: () => WorkerLike;
+  readonly quality?: QualityTier;
+  readonly localHour?: number;
+  readonly startHubId?: string;
+  readonly startMode?: SixViewMode;
+  readonly reducedMotion?: boolean;
+  readonly events?: WorldRuntimeEvents;
+}
+
+export interface WorldSnapshot {
+  readonly ready: boolean;
+  readonly viewMode: SixViewMode;
+  readonly carNumber: number;
+  readonly seated: boolean;
+  readonly doorSide: 'L' | 'R';
+  readonly nearestHubId: string | null;
+  readonly localHour: number;
+  readonly sunAltitudeDeg: number;
+  readonly quality: QualityTier;
+  readonly runRate: number;
+  readonly paused: boolean;
+  readonly footprintsVisible: boolean;
+  readonly footprintSpans: number;
+  readonly telemetry: CabTelemetry;
+  readonly board: {
+    readonly trackRef: string | null;
+    readonly stationJa: string;
+    readonly stationEn: string;
+    readonly phase: TrackApproach['phase'];
+    readonly distanceM: number | null;
+    readonly dwellRemainingS: number | null;
+  };
+  readonly tilesResident: number;
+  readonly tilesTotal: number;
+  readonly buildings: number;
+  readonly giVolumes: number;
+  readonly fps: number;
+  readonly frameMs: number;
+  readonly drawCalls: number;
+  readonly triangles: number;
+  readonly resolutionScale: number;
+  readonly exposure: number;
+  readonly gpu: GpuResourceCounts;
+  readonly assets: AssetLedgerSnapshot;
+}
+
+const RINGS: Readonly<Record<QualityTier, StreamRings>> = {
+  high: { nearM: 6000, midM: 7000, farM: 8000, hysteresis: 1.1 },
+  default: { nearM: 1400, midM: 6000, farM: 8000, hysteresis: 1.1 },
+  compat: { nearM: 384, midM: 1200, farM: 2560, hysteresis: 1.12 },
+};
+const PIXEL_CAP: Readonly<Record<QualityTier, number>> = { high: 1.5, default: 1.25, compat: 0.8 };
+const SHADOW_SIZE: Readonly<Record<QualityTier, number>> = {
+  high: 4096,
+  default: 2048,
+  compat: 1024,
+};
+const SKY_RADIUS_M = 9000;
+const ELEVATED_LAMP_GAIN = 7;
+
+const smooth = (a: number, b: number, x: number): number => {
+  const t = Math.min(1, Math.max(0, (x - a) / (b - a)));
+  return t * t * (3 - 2 * t);
+};
+
+export function nightFactor(sunAltitudeDeg: number): number {
+  return 1 - smooth(-6, 4, sunAltitudeDeg);
+}
+
+export function clockText(hour: number): string {
+  const minutes = Math.floor((((hour % 24) + 24) % 24) * 60 + 1e-6);
+  return `${String(Math.floor(minutes / 60)).padStart(2, '0')}:${String(minutes % 60).padStart(2, '0')}`;
+}
+
+function assetCategory(url: string): AssetCategory {
+  if (/\.hdr(\?|$)/.test(url)) {
+    return 'hdri';
+  }
+  return /\.jpe?g(\?|$)/.test(url) ? 'pbr' : 'other';
+}
+
+/** Counts what the tile worker fetched; it does its own requests, out of sight of the page. */
+class CountedDecoder implements TileDecoder {
+  readonly #inner: TileDecoder;
+  readonly #ledger: AssetLedger;
+
+  constructor(inner: TileDecoder, ledger: AssetLedger) {
+    this.#inner = inner;
+    this.#ledger = ledger;
+  }
+
+  async load(...args: Parameters<TileDecoder['load']>): ReturnType<TileDecoder['load']> {
+    try {
+      const payload = await this.#inner.load(...args);
+      this.#ledger.succeeded('tile', args[0].parts.length);
+      return payload;
+    } catch (error) {
+      const e = error as { code?: string; url?: string | null; message?: string };
+      if (e.code !== 'ABORTED') {
+        const status = /\b([45]\d\d)\b/.exec(e.message ?? '')?.[1];
+        this.#ledger.failed('tile', e.url ?? args[0].tile.key, status ? Number(status) : null);
+      }
+      throw error;
+    }
+  }
+
+  dispose(): void {
+    this.#inner.dispose();
+  }
+}
+
+/** The running world: owns the renderer, the frame loop and every GPU object. */
+export class WorldRuntime {
+  readonly hubs: readonly HubPlace[];
+  readonly #o: WorldRuntimeOptions;
+  readonly #registry: GpuResourceRegistry;
+  readonly #ledger: AssetLedger;
+  readonly #renderer: THREE.WebGLRenderer;
+  readonly #library: RealWorldPbrLibrary;
+  readonly #models: ModelSource;
+  readonly #workers: CityTileWorkerClient;
+  readonly #world: WorldScene;
+  readonly #lighting: WorldLightingContext;
+  readonly #lamplight: DualHeightLamplightMap;
+  readonly #probe: StationReflectionProbeRig;
+  readonly #dummyCube: THREE.CubeTexture;
+  readonly #atmosphere: PhysicalAtmosphereAndHdriRig;
+  readonly #postfx: WorldPostFxPipeline;
+  readonly #meter: LuminanceMeter;
+  readonly #buffers: ReflectionBuffers;
+  readonly #six: SixViewCamera;
+  readonly #sunTarget = new THREE.Object3D();
+  readonly #sunDirection = new THREE.Vector3(0, 1, 0);
+  readonly #skyTop = new THREE.Color();
+  readonly #skyHorizon = new THREE.Color();
+  readonly #v = new THREE.Vector3();
+  readonly #cullEye = new THREE.Vector3(1e9, 0, 0);
+  #frameTexture: THREE.Texture | undefined;
+  #ssr: ScreenSpaceReflectionPass | null = null;
+  #sky: AtmosphereRigUpdateResult;
+  #quality: QualityTier;
+  #hour: number;
+  #skyHour = Number.NaN;
+  #lampRevision = -1;
+  #lampFocus = new THREE.Vector2(1e9, 0);
+  #probeKey = '';
+  #sinceCity = 1;
+  #hubId: string;
+  #raf = 0;
+  #last = 0;
+  #frameMs = 16.7;
+  #drawCalls = 0;
+  #triangles = 0;
+  #ready = false;
+  #tilesReady = false;
+  #running = false;
+  #disposed = false;
+  #width = 1;
+  #height = 1;
+
+  static async create(options: WorldRuntimeOptions): Promise<WorldRuntime> {
+    const gl = options.canvas.getContext('webgl2', {
+      antialias: false,
+      alpha: false,
+      stencil: false,
+      powerPreference: 'high-performance',
+    });
+    if (!gl) {
+      throw new WorldRuntimeError('WEBGL2_UNAVAILABLE', 'This browser offers no WebGL2 context.');
+    }
+    const registry = new GpuResourceRegistry();
+    const ledger = new AssetLedger();
+    const renderer = new THREE.WebGLRenderer({ canvas: options.canvas, context: gl });
+    const cleanUp: (() => void)[] = [];
+    try {
+      const quality = options.quality ?? 'default';
+      const progress = (stage: LoadProgress['stage'], fraction: number) =>
+        options.events?.onProgress?.({ stage, fraction });
+      progress('materials', 0.02);
+      const plainFetch: typeof fetch = (input, init) => globalThis.fetch(input, init);
+      const caps = detectWebGL2Capabilities(gl);
+      const library = await loadRealWorldPbrLibrary({
+        read: createFetchAssetReader(options.assets.pbr, ledger.fetcher(assetCategory, plainFetch)),
+        registry,
+        maxAnisotropy: Math.min(8, caps.maxAnisotropy),
+      });
+      cleanUp.push(() => library.dispose());
+      progress('world', 0.35);
+      const models = createGlbSource({
+        baseUrl: options.assets.models,
+        dracoDecoderUrl: options.assets.draco,
+        fetchFn: ledger.fetcher(() => 'glb', plainFetch),
+        ledger,
+      });
+      cleanUp.push(() => models.dispose());
+      const workers = new CityTileWorkerClient(options.createWorker());
+      cleanUp.push(() => workers.dispose());
+
+      const atmosphere = new PhysicalAtmosphereAndHdriRig({
+        library,
+        registry,
+        renderer,
+        domeRadiusM: SKY_RADIUS_M,
+      });
+      const lamplight = new DualHeightLamplightMap(
+        {
+          qualityTier: quality,
+          resolution: quality === 'compat' ? 1024 : 2048,
+          coverageM: 768,
+          updateThresholdM: 96,
+        },
+        registry,
+      );
+      const probe = new StationReflectionProbeRig({ registry, resolution: 256 });
+      const black = new Uint8Array([0, 0, 0, 255]);
+      const dummyCube = registry.trackTexture(
+        new THREE.CubeTexture(
+          Array.from({ length: 6 }, () => {
+            const face = new THREE.DataTexture(black, 1, 1);
+            face.needsUpdate = true;
+            return face;
+          }) as unknown as HTMLImageElement[],
+        ),
+      );
+      dummyCube.needsUpdate = true;
+      const lighting: WorldLightingContext = {
+        lamplight: lamplight.uniforms,
+        aerial: atmosphere.aerialUniforms,
+        giTint: { value: new THREE.Color(1, 1, 1) },
+        stationCube: { value: dummyCube },
+        stationWeight: { value: 0 },
+      };
+      const world = await WorldScene.load({
+        config: options.config,
+        packUrl: options.packUrl,
+        alignment: options.alignment,
+        library,
+        registry,
+        models,
+        decoder: new CountedDecoder(workers, ledger),
+        fetchFn: ledger.fetcher(() => 'tile', plainFetch),
+        lighting,
+        rings: RINGS[quality],
+        anisotropy: Math.min(8, caps.maxAnisotropy),
+        decodeImage: (jpeg) =>
+          createImageBitmap(new Blob([jpeg as BlobPart], { type: 'image/jpeg' }), {
+            premultiplyAlpha: 'none',
+            colorSpaceConversion: 'none',
+          }),
+      });
+      cleanUp.push(() => world.dispose());
+      progress('tiles', 0.6);
+      return new WorldRuntime(options, {
+        registry,
+        ledger,
+        renderer,
+        library,
+        models,
+        workers,
+        world,
+        lighting,
+        lamplight,
+        probe,
+        dummyCube,
+        atmosphere,
+        quality,
+      });
+    } catch (error) {
+      for (const f of cleanUp.reverse()) {
+        f();
+      }
+      registry.disposeAll();
+      renderer.dispose();
+      renderer.forceContextLoss();
+      throw error;
+    }
+  }
+
+  private constructor(
+    options: WorldRuntimeOptions,
+    parts: {
+      registry: GpuResourceRegistry;
+      ledger: AssetLedger;
+      renderer: THREE.WebGLRenderer;
+      library: RealWorldPbrLibrary;
+      models: ModelSource;
+      workers: CityTileWorkerClient;
+      world: WorldScene;
+      lighting: WorldLightingContext;
+      lamplight: DualHeightLamplightMap;
+      probe: StationReflectionProbeRig;
+      dummyCube: THREE.CubeTexture;
+      atmosphere: PhysicalAtmosphereAndHdriRig;
+      quality: QualityTier;
+    },
+  ) {
+    this.#o = options;
+    this.#registry = parts.registry;
+    this.#ledger = parts.ledger;
+    this.#renderer = parts.renderer;
+    this.#library = parts.library;
+    this.#models = parts.models;
+    this.#workers = parts.workers;
+    this.#world = parts.world;
+    this.#lighting = parts.lighting;
+    this.#lamplight = parts.lamplight;
+    this.#probe = parts.probe;
+    this.#dummyCube = parts.dummyCube;
+    this.#atmosphere = parts.atmosphere;
+    this.#quality = parts.quality;
+    this.#hour = options.localHour ?? 12;
+    this.hubs = parts.world.hubs;
+
+    const renderer = this.#renderer;
+    renderer.setPixelRatio(1);
+    renderer.info.autoReset = false;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+    const { scene } = this.#world;
+    const sun = this.#atmosphere.sunLight;
+    sun.castShadow = true;
+    sun.shadow.bias = -0.00025;
+    sun.shadow.normalBias = 0.06;
+    sun.target = this.#sunTarget;
+    this.#atmosphere.skyMesh.layers.set(SKY_LAYER);
+    this.#atmosphere.skyMesh.frustumCulled = false;
+    this.#world.footprints.group.traverse((o) => o.layers.set(SKY_LAYER));
+    scene.add(this.#atmosphere.skyMesh, sun, this.#sunTarget);
+    this.#registry.trackDisposable(sun);
+
+    const camera = new THREE.PerspectiveCamera(50, 1, 0.12, SKY_RADIUS_M + 500);
+    camera.layers.enable(SKY_LAYER);
+    this.#probe.cubeCamera.layers.enable(SKY_LAYER);
+    for (const c of this.#probe.cubeCamera.children) {
+      c.layers.enable(SKY_LAYER);
+    }
+    this.#six = new SixViewCamera({
+      camera,
+      carCount: this.#world.service.carCount,
+      ...(options.reducedMotion ? { transitionOmega: 60 } : {}),
+      onEnterStationExplorer: (id) => options.events?.onStationExplorer?.(id),
+    });
+    this.#buffers = new ReflectionBuffers(this.#registry);
+    this.#meter = new LuminanceMeter(this.#registry);
+    this.#postfx = new WorldPostFxPipeline(
+      renderer as WorldPostFxRendererLike,
+      scene,
+      camera,
+      this.#registry,
+      {
+        qualityTier: this.#quality,
+        width: 1,
+        height: 1,
+        fallbackEnvTexture: this.#library.hdris.day_puresky.texture,
+        composerFactory: (ctx) => {
+          const handle = createDefaultWorldComposerBackend(ctx);
+          // Ambient occlusion and reflections each swap the two buffers once.
+          const swaps = Number(ctx.policy.n8ao.enabled) + Number(ctx.policy.ssr.enabled);
+          this.#frameTexture = handle.renderTargets[swaps % 2]?.texture;
+          this.#ssr = handle.ssrPass;
+          return handle;
+        },
+      },
+    );
+    this.#applyQuality();
+    this.#listen();
+
+    this.#hubId = options.startHubId ?? this.hubs[0]?.hubId ?? '';
+    this.#sky = this.#updateSky();
+    this.#world.run.jumpTo(this.#hubId);
+    this.#world.run.update(0);
+    this.setViewMode(options.startMode ?? 'chase_360');
+    this.resize();
+  }
+
+  // ---------------------------------------------------------------------------------- controls
+
+  setViewMode(mode: SixViewMode): void {
+    if (mode === 'platform_walk') {
+      const spot = this.#world.platformSpot(this.#nearestHub() ?? this.#hubId);
+      this.#six.setMode('platform_walk', spot ?? {});
+    } else if (mode === 'free_fly') {
+      this.#six.setMode('free_fly');
+    } else {
+      this.#six.setMode(mode);
+    }
+    this.#o.events?.onViewModeChange?.(this.#six.mode);
+  }
+
+  /** Painted car number, 1 to the length of the train. */
+  selectCar(carNumber: number): void {
+    const i = this.#world.train.indexOf(carNumber);
+    if (i < 0) {
+      throw new RangeError(`The train has no car ${carNumber}.`);
+    }
+    this.#six.selectCar(i + 1);
+    this.#six.setChaseCar(i);
+  }
+
+  sit(side: 'L' | 'R' = 'L'): void {
+    this.#six.sit(side);
+  }
+
+  stand(): void {
+    this.#six.stand();
+  }
+
+  setDoorSide(side: 'L' | 'R'): void {
+    this.#six.setDoorSide(side);
+  }
+
+  resetView(): void {
+    this.#six.resetLook();
+    if (this.#six.mode === 'free_fly') {
+      this.#flyOver(this.#hubId);
+    } else if (this.#six.mode === 'platform_walk') {
+      this.setViewMode('platform_walk');
+    }
+  }
+
+  /** Puts the train at a station and brings the camera along. */
+  flyToHub(hubId: string): void {
+    if (!this.hubs.some((h) => h.hubId === hubId)) {
+      throw new RangeError(`No hub ${hubId} in this city.`);
+    }
+    this.#hubId = hubId;
+    this.#world.run.jumpTo(hubId);
+    this.#world.run.update(0);
+    if (this.#six.mode === 'free_fly') {
+      this.#flyOver(hubId);
+    } else if (this.#six.mode === 'platform_walk') {
+      const spot = this.#world.platformSpot(hubId);
+      if (spot) {
+        this.#six.setMode('platform_walk', spot);
+      }
+    }
+  }
+
+  #flyOver(hubId: string): void {
+    const spot = this.#world.platformSpot(hubId)?.position;
+    const hub = this.hubs.find((h) => h.hubId === hubId);
+    const target = spot ?? new THREE.Vector3(...(hub?.scene ?? [0, 0, 0]));
+    this.#six.flyTo(target, { distanceM: 420, yawRad: 0.75, pitchRad: 0.52 });
+  }
+
+  setLocalHour(hour: number): void {
+    this.#hour = ((hour % 24) + 24) % 24;
+  }
+
+  setRunRate(rate: number): void {
+    this.#world.run.rate = Math.min(8, Math.max(0.25, rate));
+  }
+
+  setPaused(paused: boolean): void {
+    this.#world.run.paused = paused;
+  }
+
+  /** The person's own journeys; an empty list draws nothing. */
+  setFootprints(segments: readonly RiddenSegment[]): void {
+    this.#world.setFootprints(segments);
+    this.#world.footprints.group.traverse((o) => o.layers.set(SKY_LAYER));
+  }
+
+  setFootprintsVisible(visible: boolean): void {
+    this.#world.footprints.group.visible = visible;
+  }
+
+  setQuality(quality: QualityTier): void {
+    if (quality !== this.#quality) {
+      this.#quality = quality;
+      this.#postfx.setQualityTier(quality);
+      this.#applyQuality();
+      this.resize();
+    }
+  }
+
+  #applyQuality(): void {
+    const { shadow } = this.#atmosphere.sunLight;
+    shadow.mapSize.setScalar(SHADOW_SIZE[this.#quality]);
+    shadow.map?.dispose();
+    shadow.map = null;
+  }
+
+  resize(): void {
+    const { canvas } = this.#o;
+    const ratio = Math.min(globalThis.devicePixelRatio || 1, PIXEL_CAP[this.#quality]);
+    const cssWidth = canvas.clientWidth || canvas.width || 1;
+    const cssHeight = canvas.clientHeight || canvas.height || 1;
+    this.#width = Math.max(2, Math.round(cssWidth * ratio));
+    this.#height = Math.max(2, Math.round(cssHeight * ratio));
+    this.#postfx.setSize(this.#width, this.#height);
+    this.#buffers.setSize(this.#width, this.#height);
+    const { camera } = this.#six;
+    camera.aspect = cssWidth / cssHeight;
+    camera.updateProjectionMatrix();
+  }
+
+  #listen(): void {
+    const { canvas } = this.#o;
+    const input = createCameraInputHandlers(this.#six.input);
+    const on = (target: EventTarget, type: string, f: (event: never) => void) =>
+      this.#registry.trackDomListener(target, type, f as unknown as EventListener);
+    on(canvas, 'pointerdown', (e: PointerEvent) => {
+      canvas.focus({ preventScroll: true });
+      canvas.setPointerCapture?.(e.pointerId);
+      input.onPointerDown(e);
+    });
+    on(canvas, 'pointermove', input.onPointerMove as (e: never) => void);
+    on(canvas, 'pointerup', input.onPointerUp as (e: never) => void);
+    on(canvas, 'pointercancel', input.onPointerUp as (e: never) => void);
+    on(canvas, 'wheel', input.onWheel as (e: never) => void);
+    on(canvas, 'contextmenu', (e: Event) => e.preventDefault());
+    on(canvas, 'keydown', input.onKeyDown as (e: never) => void);
+    on(canvas, 'keyup', input.onKeyUp as (e: never) => void);
+    on(canvas, 'blur', () => input.onBlur());
+    on(canvas, 'webglcontextlost', (e: Event) => {
+      e.preventDefault();
+      if (!this.#disposed) {
+        this.stop();
+        this.#o.events?.onError?.(
+          new WorldRuntimeError('CONTEXT_LOST', 'The graphics context was lost.'),
+        );
+      }
+    });
+  }
+
+  // -------------------------------------------------------------------------------- frame loop
+
+  start(): void {
+    if (this.#running || this.#disposed) {
+      return;
+    }
+    this.#running = true;
+    this.#last = performance.now();
+    const loop = (now: number) => {
+      if (!this.#running) {
+        return;
+      }
+      this.#raf = requestAnimationFrame(loop);
+      const elapsed = now - this.#last;
+      this.#last = now;
+      try {
+        this.renderFrame(Math.min(0.1, Math.max(0, elapsed / 1000)), elapsed);
+      } catch (error) {
+        this.stop();
+        this.#o.events?.onError?.(error as Error);
+      }
+    };
+    this.#raf = requestAnimationFrame(loop);
+  }
+
+  stop(): void {
+    this.#running = false;
+    cancelAnimationFrame(this.#raf);
+  }
+
+  renderFrame(dt: number, elapsedMs = dt * 1000): void {
+    if (this.#disposed) {
+      return;
+    }
+    const world = this.#world;
+    const { run, train, stations, city } = world;
+    const { camera } = this.#six;
+    if (elapsedMs > 0) {
+      this.#frameMs += (Math.min(250, elapsedMs) - this.#frameMs) * 0.06;
+    }
+    run.update(dt);
+    if (!run.paused) {
+      this.#hour = (this.#hour + (dt * run.rate) / 3600) % 24;
+    }
+    if (!(Math.abs(this.#hour - this.#skyHour) < 0.02)) {
+      this.#sky = this.#updateSky();
+    }
+    const poses = run.kinematics.cars;
+    this.#six.update(dt, {
+      cars: poses,
+      collider: city.roofs,
+      ground: world.ground,
+      stationExplorerSockets: stations.explorerSockets,
+    });
+    camera.updateMatrixWorld();
+    const eye = camera.position;
+    const { mode } = this.#six;
+    const inside = mode === 'interior_roam' || mode === 'door_window' || mode === 'cab_look';
+    camera.near = inside
+      ? 0.12
+      : mode === 'free_fly'
+        ? Math.max(0.4, Math.min(6, eye.y / 60))
+        : 0.2;
+    camera.updateProjectionMatrix();
+
+    const night = nightFactor(this.#sky.solar.apparentAltitudeDeg);
+    train.update({
+      poses,
+      doorClockS: run.doorClockS,
+      eye,
+      sunDirection: this.#sunDirection,
+      dt,
+      insideIndex: mode === 'cab_look' ? 0 : inside ? this.#six.selectedCarNumber - 1 : null,
+      cabView: mode === 'cab_look',
+      night,
+    });
+    train.displays?.update(dt, {
+      telemetry: run.telemetry(),
+      stations: world.displayStations,
+      lineColorHex: world.service.lineColorHex,
+      lineNameJa: world.service.lineNameJa,
+      directionJa: world.service.directionJa,
+      clock: clockText(this.#hour),
+    });
+    stations.update(eye, dt, this.#hour, [run.approach()]);
+    this.#updateCity(eye, dt);
+    this.#updateLight(eye, night);
+
+    this.#renderer.info.reset();
+    if (this.#ssr) {
+      this.#buffers.render(this.#renderer, world.scene, camera, this.#ssr);
+    }
+    this.#postfx.renderFrame({
+      dtSec: dt,
+      lastFrameTimeMs: this.#ready ? Math.min(100, elapsedMs) : 16,
+      ...(this.#meter.value === null ? {} : { sceneLuminanceLinear: this.#meter.value }),
+    });
+    this.#meter.sample(this.#renderer, this.#frameTexture);
+    this.#drawCalls = this.#renderer.info.render.calls;
+    this.#triangles = this.#renderer.info.render.triangles;
+  }
+
+  #updateCity(eye: THREE.Vector3, dt: number): void {
+    const { city } = this.#world;
+    this.#sinceCity += dt;
+    if (this.#sinceCity < 0.4 && eye.distanceTo(this.#cullEye) < 12) {
+      return;
+    }
+    this.#sinceCity = 0;
+    this.#cullEye.copy(eye);
+    city.update(eye);
+    const giNear = city.giAt(eye.x, eye.z);
+    if (giNear) {
+      this.#world.fixedGi.use(giNear.uniforms);
+    }
+    const stats = city.manager.debugStats();
+    if (!this.#ready) {
+      const done = stats.loadsCompleted + stats.loadsFailed;
+      const total = Math.max(1, stats.loadsStarted + stats.inflight, done);
+      this.#o.events?.onProgress?.({ stage: 'tiles', fraction: 0.6 + 0.38 * (done / total) });
+    }
+    if (stats.inflight === 0 && stats.loadsCompleted > 0) {
+      this.#world.updateHalls();
+      if (!this.#tilesReady) {
+        this.#tilesReady = true;
+      } else if (!this.#ready) {
+        this.#ready = true;
+        this.#o.events?.onProgress?.({ stage: 'ready', fraction: 1 });
+      }
+    }
+  }
+
+  #updateSky(): AtmosphereRigUpdateResult {
+    this.#skyHour = this.#hour;
+    const sky = this.#atmosphere.updateForCityPack(this.#o.config, this.#hour);
+    this.#atmosphere.applyToScene(this.#world.scene, sky);
+    this.#sunDirection.set(...sky.solar.sunDirectionScene).normalize();
+    const altitude = sky.solar.apparentAltitudeDeg;
+    giTintForSky(sky.hdriWeights, sky.aerial.sunIntensity, this.#lighting.giTint.value);
+    this.#skyTop.setRGB(...sky.aerial.zenithColorLinear);
+    this.#skyHorizon.setRGB(...sky.aerial.hazeColorLinear);
+    this.#world.city.setSky(altitude, this.#skyTop, this.#skyHorizon);
+    this.#world.stations.setTimeOfDay(altitude);
+    const night = nightFactor(altitude);
+    this.#world.footprints.setNight(night);
+    this.#lamplight.setGain(ELEVATED_LAMP_GAIN * night);
+    this.#postfx.setFallbackEnvironment(
+      this.#library.hdris[sky.activePrimaryHdri].texture,
+      sky.aerial.environmentIntensity,
+    );
+    this.#probeKey = '';
+    return sky;
+  }
+
+  #updateLight(eye: THREE.Vector3, night: number): void {
+    const world = this.#world;
+    this.#atmosphere.skyMesh.position.copy(eye);
+
+    // Shadows follow what the camera looks at; the box grows as the camera rises.
+    const sun = this.#atmosphere.sunLight;
+    const { camera } = this.#six;
+    camera.getWorldDirection(this.#v);
+    const height = Math.max(0, eye.y - 40);
+    const reach = Math.min(1500, 90 + height * 1.6);
+    const focus = this.#sunTarget.position;
+    focus.copy(eye).addScaledVector(this.#v, reach * 0.8);
+    focus.y = Math.max(20, Math.min(focus.y, eye.y));
+    const texel = (2 * reach) / SHADOW_SIZE[this.#quality];
+    focus.set(
+      Math.round(focus.x / texel) * texel,
+      Math.round(focus.y / texel) * texel,
+      Math.round(focus.z / texel) * texel,
+    );
+    this.#sunTarget.updateMatrixWorld();
+    sun.position.copy(focus).addScaledVector(this.#sunDirection, 900);
+    sun.castShadow = this.#sunDirection.y > 0.015 && sun.intensity > 0.02;
+    const box = sun.shadow.camera;
+    if (box.right !== reach) {
+      box.left = box.bottom = -reach;
+      box.right = box.top = reach;
+      box.near = 10;
+      box.far = 2200;
+      box.updateProjectionMatrix();
+      sun.shadow.normalBias = Math.min(0.9, texel * 0.9);
+    }
+
+    if (night > 0.01) {
+      const { lampRevision } = world.city;
+      const fx = eye.x + this.#v.x * 120;
+      const fz = eye.z + this.#v.z * 120;
+      const moved = Math.hypot(fx - this.#lampFocus.x, fz - this.#lampFocus.y) > 96;
+      if (moved || (lampRevision !== this.#lampRevision && this.#sinceCity === 0)) {
+        this.#lampRevision = lampRevision;
+        this.#lampFocus.set(fx, fz);
+        const lamps = [...world.city.lamps(), ...world.stations.lamps()].filter(
+          (l) => Math.hypot(l.positionScene[0] - fx, l.positionScene[2] - fz) < 580,
+        );
+        this.#lamplight.update(fx, fz, lamps, true);
+      }
+    }
+
+    const cars = world.run.kinematics.cars;
+    let near = cars[0];
+    for (const c of cars) {
+      if (near && c.position.distanceToSquared(eye) < near.position.distanceToSquared(eye)) {
+        near = c;
+      }
+    }
+    if (!near) {
+      return;
+    }
+    const gi = world.city.giAt(near.position.x, near.position.z);
+    if (gi) {
+      world.trainGi.use(gi.uniforms);
+    }
+    const at = [near.position.x, near.position.y, near.position.z] as const;
+    const blend = this.#probe.updateBlend(at, world.stations.probeAnchors);
+    this.#lighting.stationWeight.value = blend.localProbeWeight * 0.85;
+    const key = blend.activeAnchorId ? `${blend.activeAnchorId}@${this.#skyHour}` : '';
+    if (key && key !== this.#probeKey && this.#ready) {
+      this.#probeKey = key;
+      const anchor = world.stations.probeAnchors.find((a) => a.id === blend.activeAnchorId);
+      if (anchor) {
+        world.train.group.visible = false;
+        this.#probe.captureAt(this.#renderer, world.scene, anchor.centerScene);
+        world.train.group.visible = true;
+        this.#lighting.stationCube.value = this.#probe.cubeRenderTarget.texture;
+      }
+    } else if (!this.#ready) {
+      this.#lighting.stationWeight.value = 0;
+      this.#lighting.stationCube.value = this.#dummyCube;
+    }
+  }
+
+  #nearestHub(): string | null {
+    const eye = this.#six.camera.position;
+    let best: { id: string; d: number } | null = null;
+    for (const h of this.hubs) {
+      const d = Math.hypot(h.scene[0] - eye.x, h.scene[2] - eye.z);
+      if (!best || d < best.d) {
+        best = { id: h.hubId, d };
+      }
+    }
+    return best?.id ?? null;
+  }
+
+  // -------------------------------------------------------------------------------- inspection
+
+  get camera(): THREE.PerspectiveCamera {
+    return this.#six.camera;
+  }
+
+  snapshot(): WorldSnapshot {
+    const { city, run, train, footprints } = this.#world;
+    const approach = run.approach();
+    const station = this.#world.displayStations.find((s) => s.anchorId === approach.anchorId);
+    const fx = this.#postfx.getDiagnostics();
+    return {
+      ready: this.#ready,
+      viewMode: this.#six.mode,
+      carNumber: train.cars[this.#six.selectedCarNumber - 1]?.number ?? 0,
+      seated: this.#six.isSeated,
+      doorSide: this.#six.doorSide,
+      nearestHubId: this.#nearestHub(),
+      localHour: this.#hour,
+      sunAltitudeDeg: this.#sky.solar.apparentAltitudeDeg,
+      quality: this.#quality,
+      runRate: run.rate,
+      paused: run.paused,
+      footprintsVisible: footprints.group.visible,
+      footprintSpans: footprints.spans.length,
+      telemetry: run.telemetry(),
+      board: {
+        trackRef: run.stops.find((s) => s.anchorId === approach.anchorId)?.trackRef ?? null,
+        stationJa: station?.ja ?? '',
+        stationEn: station?.en ?? '',
+        phase: approach.phase,
+        distanceM: approach.distanceM,
+        dwellRemainingS: approach.dwellRemainingS,
+      },
+      ...city.stats(),
+      fps: 1000 / this.#frameMs,
+      frameMs: this.#frameMs,
+      drawCalls: this.#drawCalls,
+      triangles: this.#triangles,
+      resolutionScale: fx.resolutionScale,
+      exposure: fx.exposure,
+      gpu: this.#registry.getCounts(),
+      assets: this.#ledger.snapshot(),
+    };
+  }
+
+  /** Frees everything and says so: the returned counts are all zero or the runtime leaked. */
+  dispose(): { readonly counts: GpuResourceCounts; readonly clean: boolean } {
+    if (!this.#disposed) {
+      this.#disposed = true;
+      this.stop();
+      this.#world.dispose();
+      this.#postfx.dispose();
+      this.#meter.dispose();
+      this.#buffers.dispose();
+      this.#probe.dispose();
+      this.#lamplight.dispose();
+      this.#atmosphere.dispose();
+      this.#workers.dispose();
+      this.#models.dispose();
+      this.#library.dispose();
+      this.#registry.disposeAll();
+      this.#renderer.dispose();
+      this.#renderer.forceContextLoss();
+    }
+    const counts = this.#registry.getCounts();
+    return { counts, clean: isZeroGpuResourceCounts(counts) };
+  }
+}

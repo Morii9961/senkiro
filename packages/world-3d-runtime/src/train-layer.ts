@@ -1,0 +1,493 @@
+import {
+  applyRailV4SunOcclusion,
+  type CarPose,
+  createSunOcclusionUniforms,
+  DOOR_LEAF_NAMES,
+  type DoorLeafName,
+  type DoorLeafRest,
+  type DoorSide,
+  doorLeafRestsFromNodes,
+  type SunOccluder,
+  SunOcclusionTracker,
+  TrainDoorDriver,
+} from '@senkiro/world-3d-motion';
+import type { GpuResourceRegistry } from '@senkiro/world-3d-renderer';
+import * as THREE from 'three';
+import {
+  disposeTemplateGeometry,
+  type MergedPart,
+  type ModelSource,
+  mergeByMaterial,
+  requireNode,
+  trackParts,
+} from './glb-kit.ts';
+import { TrainDisplays } from './train-displays.ts';
+import { consistIndexOfCar } from './train-run.ts';
+import {
+  applyWorldLighting,
+  type SwitchableGi,
+  type WorldLightingContext,
+} from './world-lighting.ts';
+
+const INTERIOR_NODES = new Set([
+  'saloon_benches',
+  'tsurikawa',
+  'luggage_racks',
+  'saloon_ceiling',
+  'cab_partition',
+  'cab_sliding_door',
+  'cab_partition_desk_seat',
+  'cab_master_controller',
+]);
+const SCREEN_NODES = [
+  'cab_mfd_left',
+  'cab_mfd_right',
+  'saloon_lcd_left',
+  'saloon_lcd_right',
+] as const;
+type ScreenNode = (typeof SCREEN_NODES)[number];
+const BOGIE_NODES = new Set(['bogie_front', 'bogie_rear']);
+/** Cars with a pantograph in the 11-car formation (docs/3d-research, E235-000). */
+const PANTOGRAPH_CARS = new Set([3, 6, 9]);
+const INTERIOR_DISTANCE_M = 70;
+const BOGIE_X = 6.9;
+
+type ModelKey = 'lead' | 'mid' | 'car10';
+
+interface CarModel {
+  readonly exterior: readonly MergedPart[];
+  readonly interior: readonly MergedPart[];
+  readonly pantograph: readonly MergedPart[];
+  readonly screens: readonly { readonly node: ScreenNode; readonly parts: readonly MergedPart[] }[];
+  readonly rests: readonly DoorLeafRest[];
+}
+
+interface Car {
+  readonly number: number;
+  /** Turned half round against the direction of travel. */
+  readonly flipped: boolean;
+  readonly group: THREE.Group;
+  readonly interior: THREE.Group;
+  readonly rests: readonly DoorLeafRest[];
+  readonly doorDx: { value: Float32Array };
+  readonly inverse: { value: THREE.Matrix4 };
+  readonly headLights: THREE.MeshStandardMaterial[];
+  readonly tailLights: THREE.MeshStandardMaterial[];
+  readonly cabGlass: THREE.MeshStandardMaterial[];
+}
+
+export interface TrainLayerOptions {
+  readonly carCount: number;
+  readonly headCarNumber: number;
+  readonly models: ModelSource;
+  readonly registry: GpuResourceRegistry;
+  readonly lighting: WorldLightingContext;
+  readonly gi: SwitchableGi;
+  readonly occluders: readonly SunOccluder[];
+}
+
+const TURN = new THREE.Matrix4().makeRotationY(Math.PI);
+
+/** The complete consist: body, doors, bogies, wheels, screens and cabin light. */
+export class TrainLayer {
+  readonly group = new THREE.Group();
+  readonly cars: Car[] = [];
+  readonly doors: TrainDoorDriver;
+  readonly sun: SunOcclusionTracker;
+  readonly displays: TrainDisplays | null;
+  readonly headlight = new THREE.SpotLight(0xfff1dc, 0, 170, 0.2, 0.7, 1.4);
+  readonly #registry: GpuResourceRegistry;
+  readonly #cabinLight = { value: new THREE.Color(1.5, 1.42, 1.28) };
+  readonly #bogies: THREE.InstancedMesh[];
+  readonly #wheels: THREE.InstancedMesh[];
+  readonly #scratch = new THREE.Matrix4();
+  readonly #spin = new THREE.Matrix4();
+  readonly #axles: readonly number[];
+
+  static async load(options: TrainLayerOptions): Promise<TrainLayer> {
+    const keys: readonly ModelKey[] = ['lead', 'mid', 'car10'];
+    const roots = await Promise.all(
+      keys.map((k) => options.models.load(`v3-fleet/e235-v3-${k}.glb`)),
+    );
+    const models = {} as Record<ModelKey, CarModel>;
+    keys.forEach((k, i) => {
+      models[k] = bakeCar(roots[i] as THREE.Object3D, k);
+    });
+    const layer = new TrainLayer(options, models, roots[1] as THREE.Object3D);
+    for (const root of roots) {
+      disposeTemplateGeometry(root);
+    }
+    return layer;
+  }
+
+  private constructor(
+    options: TrainLayerOptions,
+    models: Record<ModelKey, CarModel>,
+    midRoot: THREE.Object3D,
+  ) {
+    const { carCount, registry } = options;
+    this.#registry = registry;
+    this.group.name = 'senk-train';
+    this.displays = typeof document === 'undefined' ? null : new TrainDisplays();
+    if (this.displays) {
+      registry.trackDisposable(this.displays);
+    }
+    this.sun = new SunOcclusionTracker(carCount, options.occluders);
+    const sunUniforms = createSunOcclusionUniforms(this.sun);
+
+    for (let i = 0; i < carCount; i += 1) {
+      const number = consistIndexOfCar(i + 1, options.headCarNumber, carCount);
+      this.cars.push(this.#buildCar(number + 1, i, options, models, sunUniforms));
+    }
+    this.doors = new TrainDoorDriver({ cars: this.cars.map((c) => c.rests) });
+
+    const lit = (parts: readonly MergedPart[], count: number, name: string) => {
+      trackParts(parts, registry);
+      return parts.map((p) => {
+        applyWorldLighting(p.material, options.lighting, options.gi.uniforms, {
+          stationProbe: true,
+        });
+        const mesh = new THREE.InstancedMesh(p.geometry, p.material, count);
+        mesh.name = name;
+        mesh.frustumCulled = false;
+        mesh.castShadow = true;
+        mesh.receiveShadow = true;
+        registry.trackDisposable(mesh);
+        this.group.add(mesh);
+        return mesh;
+      });
+    };
+    const bogie = requireNode(midRoot, 'bogie_front', 'e235-v3-mid.glb');
+    const wheelsets = bogie.children.filter((c) => c.name.startsWith('wheelset_'));
+    this.#axles = wheelsets.map((w) => w.position.x);
+    const wheel = wheelsets[0];
+    if (!wheel) {
+      throw new Error('e235-v3-mid.glb: bogie_front has no wheelset.');
+    }
+    this.#wheelY = wheel.position.y;
+    this.#bogies = lit(
+      mergeByMaterial(bogie, { include: (n) => !n.name.startsWith('wheelset_') }),
+      carCount * 2,
+      'senk-bogies',
+    );
+    this.#wheels = lit(mergeByMaterial(wheel), carCount * 2 * wheelsets.length, 'senk-wheelsets');
+    this.headlight.name = 'senk-headlight';
+    this.group.add(this.headlight, this.headlight.target);
+  }
+
+  readonly #wheelY: number;
+
+  #buildCar(
+    number: number,
+    index: number,
+    options: TrainLayerOptions,
+    models: Record<ModelKey, CarModel>,
+    sunUniforms: ReturnType<typeof createSunOcclusionUniforms>,
+  ): Car {
+    const { carCount, registry, lighting, gi } = options;
+    const model =
+      models[
+        number === 1 || number === carCount ? 'lead' : number === carCount - 1 ? 'car10' : 'mid'
+      ];
+    // Models point towards the car with the highest number, except car 1, which faces outwards.
+    const travelIsUp = options.headCarNumber !== 1;
+    const flipped = number === 1 ? travelIsUp : !travelIsUp;
+    const group = new THREE.Group();
+    group.name = `senk-car-${number}`;
+    group.matrixAutoUpdate = false;
+    const interior = new THREE.Group();
+    interior.name = 'interior';
+    group.add(interior);
+    const car: Car = {
+      number,
+      flipped,
+      group,
+      interior,
+      rests: model.rests,
+      doorDx: { value: new Float32Array(DOOR_LEAF_NAMES.length + 1) },
+      inverse: { value: new THREE.Matrix4() },
+      headLights: [],
+      tailLights: [],
+      cabGlass: [],
+    };
+    const own = new Map<THREE.Material, THREE.Material>();
+    const material = (source: THREE.Material): THREE.Material => {
+      const done = own.get(source);
+      if (done) {
+        return done;
+      }
+      const m = source.clone() as THREE.MeshStandardMaterial;
+      own.set(source, m);
+      // Sun occlusion replaces the compile hook, so it goes first and the others chain onto it.
+      applyRailV4SunOcclusion(m, sunUniforms, index);
+      applyWorldLighting(m, lighting, gi.uniforms, { stationProbe: true });
+      this.#applyCar(m, car);
+      registry.trackMaterial(m);
+      if (source.name === 'mat_v3_head') {
+        car.headLights.push(m);
+      } else if (source.name === 'mat_v3_tail') {
+        m.emissive.setRGB(1, 0.06, 0.03);
+        car.tailLights.push(m);
+      } else if (source.name === 'mat_v3_cab_glass') {
+        car.cabGlass.push(m);
+      }
+      return m;
+    };
+    const add = (parent: THREE.Object3D, parts: readonly MergedPart[], shadow: boolean) => {
+      trackParts(parts, registry);
+      for (const p of parts) {
+        const mesh = new THREE.Mesh(p.geometry, material(p.material));
+        mesh.name = p.materialName;
+        mesh.castShadow = shadow && !mesh.material.transparent;
+        mesh.receiveShadow = true;
+        parent.add(mesh);
+      }
+    };
+    add(group, model.exterior, true);
+    add(interior, model.interior, false);
+    if (PANTOGRAPH_CARS.has(number)) {
+      add(group, model.pantograph, true);
+    }
+    for (const { node, parts } of model.screens) {
+      trackParts(parts, registry);
+      for (const p of parts) {
+        const live = this.displays?.textures[node];
+        const mesh = new THREE.Mesh(p.geometry, p.material);
+        mesh.name = node;
+        if (live) {
+          const m = new THREE.MeshStandardMaterial({
+            name: `senk-${node}`,
+            color: 0x050505,
+            emissive: 0xffffff,
+            emissiveMap: live,
+            emissiveIntensity: 0.85,
+            roughness: 0.25,
+            side: THREE.DoubleSide,
+          });
+          registry.trackMaterial(m);
+          mesh.material = m;
+        }
+        interior.add(mesh);
+      }
+    }
+    this.group.add(group);
+    return car;
+  }
+
+  /** Door leaves slide in the vertex stage; saloon lamps light only what is inside this car. */
+  #applyCar(material: THREE.Material, car: Car): void {
+    const previous = material.onBeforeCompile;
+    const previousKey = material.customProgramCacheKey.call(material);
+    const cabin = this.#cabinLight;
+    const slots = DOOR_LEAF_NAMES.length + 1;
+    material.onBeforeCompile = (shader, renderer) => {
+      previous.call(material, shader, renderer);
+      shader.uniforms.uSenkDoorDx = car.doorDx;
+      shader.uniforms.uSenkCarInverse = car.inverse;
+      shader.uniforms.uSenkCabinLight = cabin;
+      shader.vertexShader = shader.vertexShader
+        .replace(
+          '#include <common>',
+          `#include <common>\nattribute float aPart;\nuniform float uSenkDoorDx[${slots}];`,
+        )
+        .replace(
+          '#include <begin_vertex>',
+          '#include <begin_vertex>\ntransformed.x += uSenkDoorDx[int(aPart + 0.5)];',
+        );
+      shader.fragmentShader = shader.fragmentShader
+        .replace(
+          '#include <common>',
+          '#include <common>\nuniform mat4 uSenkCarInverse;\nuniform vec3 uSenkCabinLight;',
+        )
+        .replace(
+          '#include <lights_fragment_end>',
+          `#if defined( STANDARD )
+{
+  vec3 senkCar = (uSenkCarInverse * vec4(vSenkLightWorldPos, 1.0)).xyz;
+  float senkInside = step(abs(senkCar.x), 9.72) *
+    (1.0 - smoothstep(1.41, 1.44, abs(senkCar.z))) *
+    smoothstep(1.08, 1.14, senkCar.y) * (1.0 - smoothstep(3.36, 3.42, senkCar.y));
+  if (senkInside > 0.001) {
+    vec3 senkCabinN = inverseTransformDirection(normal, viewMatrix);
+    #if SENK_HAS_CAB
+      // Saloon lamps stop at the cab partition; drivers run with the cab light off.
+      float senkSaloon = 1.0 - smoothstep(7.5, 7.75, senkCar.x);
+    #else
+      float senkSaloon = 1.0;
+    #endif
+    #if defined( USE_ENVMAP )
+      iblIrradiance *= mix(1.0, 0.4, senkInside);
+      radiance *= mix(1.0, 0.45, senkInside);
+    #endif
+    reflectedLight.indirectDiffuse += uSenkCabinLight * (senkInside * mix(0.06, 1.0, senkSaloon) *
+      (0.62 + 0.38 * senkCabinN.y)) * BRDF_Lambert(material.diffuseContribution);
+  }
+}
+#endif
+#include <lights_fragment_end>`,
+        )
+        .replace(
+          '#include <common>',
+          `#define SENK_HAS_CAB ${this.#hasCab(car) ? 1 : 0}\n#include <common>`,
+        );
+    };
+    material.customProgramCacheKey = () =>
+      `${previousKey}|senk-car-${this.#hasCab(car) ? 'cab' : 'saloon'}`;
+  }
+
+  #hasCab(car: Car): boolean {
+    return car.number === 1 || car.number === this.#carCount;
+  }
+
+  get #carCount(): number {
+    return this.sun.carCount;
+  }
+
+  /** Consist index of a painted car number. */
+  indexOf(carNumber: number): number {
+    return this.cars.findIndex((c) => c.number === carNumber);
+  }
+
+  /** Door offset of one leaf, metres from closed. */
+  leafOffset(index: number, name: DoorLeafName, clockS: number): number {
+    const car = this.cars[index] as Car;
+    const rest = car.rests.find((r) => r.name === name) as DoorLeafRest;
+    const local = name.charAt(5) as DoorSide;
+    const travel: DoorSide = car.flipped ? (local === 'L' ? 'R' : 'L') : local;
+    return rest.strokeX * this.doors.progress(travel, clockS);
+  }
+
+  update(input: {
+    readonly poses: readonly CarPose[];
+    readonly doorClockS: number;
+    readonly eye: THREE.Vector3;
+    readonly sunDirection: THREE.Vector3;
+    readonly dt: number;
+    readonly insideIndex: number | null;
+    readonly cabView: boolean;
+    readonly night: number;
+  }): void {
+    const { poses, eye } = input;
+    const m = this.#scratch;
+    let bogie = 0;
+    let wheel = 0;
+    poses.forEach((pose, i) => {
+      const car = this.cars[i];
+      if (!car) {
+        return;
+      }
+      car.group.matrix.copy(pose.matrix);
+      if (car.flipped) {
+        car.group.matrix.multiply(TURN);
+      }
+      car.group.matrixWorldNeedsUpdate = true;
+      car.inverse.value.copy(car.group.matrix).invert();
+      DOOR_LEAF_NAMES.forEach((name, k) => {
+        car.doorDx.value[k + 1] = this.leafOffset(i, name, input.doorClockS);
+      });
+      const e = pose.matrix.elements;
+      const d = Math.hypot(e[12] - eye.x, e[13] - eye.y, e[14] - eye.z);
+      car.interior.visible =
+        d < INTERIOR_DISTANCE_M ||
+        (input.insideIndex !== null && Math.abs(input.insideIndex - i) <= 1);
+      const front = i === 0;
+      const rear = i === poses.length - 1;
+      for (const h of car.headLights) {
+        h.emissiveIntensity = front ? 8 : 0;
+      }
+      for (const t of car.tailLights) {
+        t.emissiveIntensity = rear ? 5 : 0;
+      }
+      for (const g of car.cabGlass) {
+        g.opacity = front && input.cabView ? 0.06 : 0.61;
+      }
+      for (const [x, yaw] of [
+        [BOGIE_X, pose.frontBogieYawRad],
+        [-BOGIE_X, pose.rearBogieYawRad],
+      ] as const) {
+        m.copy(pose.matrix)
+          .multiply(this.#spin.makeTranslation(x, 0, 0))
+          .multiply(this.#spin.makeRotationY(yaw));
+        for (const mesh of this.#bogies) {
+          mesh.setMatrixAt(bogie, m);
+        }
+        bogie += 1;
+        for (const axle of this.#axles) {
+          const w = m
+            .clone()
+            .multiply(this.#spin.makeTranslation(axle, this.#wheelY, 0))
+            .multiply(this.#spin.makeRotationZ(-pose.wheelSpinRad));
+          for (const mesh of this.#wheels) {
+            mesh.setMatrixAt(wheel, w);
+          }
+          wheel += 1;
+        }
+      }
+    });
+    for (const mesh of [...this.#bogies, ...this.#wheels]) {
+      mesh.instanceMatrix.needsUpdate = true;
+    }
+    this.sun.update(poses, input.sunDirection, input.dt);
+    const head = poses[0];
+    if (head) {
+      this.headlight.position.set(9.9, 2.9, 0).applyMatrix4(head.matrix);
+      this.headlight.target.position.set(60, 0, 0).applyMatrix4(head.matrix);
+      this.headlight.intensity = 900 * input.night;
+    }
+    this.#cabinLight.value.setRGB(1.5, 1.42, 1.28).multiplyScalar(0.55 + 0.45 * input.night);
+  }
+
+  dispose(): void {
+    this.group.removeFromParent();
+    this.headlight.dispose();
+    if (this.displays) {
+      this.#registry.untrackAndDispose(this.displays);
+    }
+  }
+}
+
+function bakeCar(root: THREE.Object3D, key: ModelKey): CarModel {
+  const file = `e235-v3-${key}.glb`;
+  const closed: Record<string, number> = {};
+  for (const name of DOOR_LEAF_NAMES) {
+    closed[name] = requireNode(root, name, file).position.x;
+  }
+  const partIndex = (n: THREE.Object3D) => DOOR_LEAF_NAMES.indexOf(n.name as DoorLeafName) + 1;
+  const isScreen = (n: THREE.Object3D) => SCREEN_NODES.includes(n.name as ScreenNode);
+  const top = (n: THREE.Object3D): string => {
+    let node = n;
+    while (node.parent && node.parent !== root) {
+      node = node.parent;
+    }
+    return node.name;
+  };
+  const skip = (n: THREE.Object3D) =>
+    n !== root && (isScreen(n) || BOGIE_NODES.has(n.name) || n.name === 'pantograph_main');
+  const baked: CarModel = {
+    exterior: mergeByMaterial(root, {
+      include: (n) => !skip(n) && (n === root || !INTERIOR_NODES.has(top(n))),
+      partIndex,
+    }),
+    interior: mergeByMaterial(root, {
+      include: (n) => !skip(n) && (n === root || INTERIOR_NODES.has(top(n))),
+    }),
+    pantograph: root.getObjectByName('pantograph_main')
+      ? mergeByMaterial(root, { include: (n) => n === root || top(n) === 'pantograph_main' })
+      : [],
+    screens: SCREEN_NODES.flatMap((node) =>
+      root.getObjectByName(node)
+        ? [
+            {
+              node,
+              parts: mergeByMaterial(root, { include: (n) => n === root || top(n) === node }),
+            },
+          ]
+        : [],
+    ),
+    rests: doorLeafRestsFromNodes(closed),
+  };
+  if (baked.exterior.length === 0 || baked.screens.length < 2) {
+    throw new Error(`${file} has no body or no saloon displays.`);
+  }
+  return baked;
+}
