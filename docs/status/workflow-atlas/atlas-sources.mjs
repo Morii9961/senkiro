@@ -208,6 +208,7 @@ export const phaseFourMerges = {
   'P4-W0-R2': [['c238932', '长距离运价条文与八款通票条款']],
   'P4-S6-A': [['c893d31', '横滨六社站内 3D 数据包']],
   'P4-S5-B': [['7cd30ca', '七款车的 2D 席位布局数据与 SVG 组件']],
+  'P4-W0-R3': [['108c3c2', '五城 3D 数据、时刻表许可与六处枢纽站内图来源']],
   'P4-S1': [['fe71cff', '全国 9,515 站、1,898 市区町村与仓外瓦片包']],
 };
 // First-parent merges that bring in another integration line instead of a dispatch.

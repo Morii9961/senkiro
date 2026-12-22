@@ -1,7 +1,7 @@
 {
   "snapshot": {
-    "hash": "e924f10efb0d9efe8003c93ce1ad75921ee0bff4",
-    "date": "2026-12-22T23:21:44+08:00",
+    "hash": "f1bdbaa6e86295d955e8b8238424b30245459397",
+    "date": "2026-12-23T03:43:03+08:00",
     "at": "2026-12-17T21:29:56+08:00",
     "summary": "Phase 3.5 第二轮 15 单已合入集成线，E1、E3、E4、E7、E10 已修复。余 7 个 E 项，另列 WebKit 图库风险与发布前验收。main 仍为 a489c20。",
     "path": "docs/status/project-status.json"
@@ -57,7 +57,7 @@
     }
   ],
   "phaseFour": {
-    "updatedAt": "2026-12-22T23:12:46+08:00",
+    "updatedAt": "2026-12-23T03:43:02+08:00",
     "branch": "integration/phase-4"
   },
   "environment": "Blender 5.3.1 已装好并核对（E:\\Program Files\\Blender Foundation\\Blender 5.3）",
@@ -26607,14 +26607,42 @@
             "insertions": 4,
             "deletions": 0
           }
+        },
+        {
+          "hash": "327d79e29959644c40e1f5f830973fdd53312c98",
+          "parents": [
+            "e924f10efb0d9efe8003c93ce1ad75921ee0bff4"
+          ],
+          "date": "2026-12-22T23:26:16+08:00",
+          "author": "Morii9961",
+          "subject": "docs(status): refresh the workflow atlas after the worktree rule",
+          "shortstat": {
+            "files": 2,
+            "insertions": 208,
+            "deletions": 12
+          }
+        },
+        {
+          "hash": "f1bdbaa6e86295d955e8b8238424b30245459397",
+          "parents": [
+            "108c3c25e10ecb4174ed5dddbe6df6924cd9217a"
+          ],
+          "date": "2026-12-23T03:43:03+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): record the city research merge and brief S6-C",
+          "shortstat": {
+            "files": 4,
+            "insertions": 84,
+            "deletions": 12
+          }
         }
       ],
       "signals": [],
       "milestones": [],
       "shortstat": {
-        "files": 50,
-        "insertions": 9327,
-        "deletions": 1843
+        "files": 56,
+        "insertions": 9619,
+        "deletions": 1867
       },
       "touched": [],
       "packages": [],
@@ -27209,11 +27237,11 @@
       "phase": "P4",
       "lane": "parallel-4",
       "wave": "P4-W0",
-      "state": "running",
+      "state": "merged",
       "title": "重点城市 PLATEAU、GTFS/ODPT 许可与站内图来源",
       "branch": "feat/p4-w0-city-research",
       "base": "c21d4c878b6b34c938567058045a8af6f62d7b9e",
-      "declaredBase": null,
+      "declaredBase": "c21d4c878b6b34c938567058045a8af6f62d7b9e",
       "worktree": "E:/Workteree/SENKIRO/p4-w0-city-research",
       "crew": [
         "Claude"
@@ -27221,35 +27249,112 @@
       "nextCrew": null,
       "relay": null,
       "starts": "c21d4c878b6b34c938567058045a8af6f62d7b9e",
-      "merges": [],
-      "commits": [],
+      "merges": [
+        {
+          "hash": "108c3c25e10ecb4174ed5dddbe6df6924cd9217a",
+          "parents": [
+            "327d79e29959644c40e1f5f830973fdd53312c98",
+            "e1de95b9cbfad6fff549ac0a3a2c5a2593d38097"
+          ],
+          "date": "2026-12-22T23:31:43+08:00",
+          "author": "Morii9961",
+          "subject": "Merge P4-W0-R3 city data and licence research into integration/phase-4",
+          "kind": "unit",
+          "label": "五城 3D 数据、时刻表许可与六处枢纽站内图来源",
+          "packages": []
+        }
+      ],
+      "commits": [
+        {
+          "hash": "53b3d7b72e97daf44810500dbfb6bd3e48fd69c6",
+          "parents": [
+            "c21d4c878b6b34c938567058045a8af6f62d7b9e"
+          ],
+          "date": "2026-12-22T18:00:27+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): record 3D city data fields and licences for P4-W0-R3 (M1)",
+          "shortstat": {
+            "files": 1,
+            "insertions": 357,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "524369d865bd89d11e669d0db2dd9cdf5a65e48d",
+          "parents": [
+            "53b3d7b72e97daf44810500dbfb6bd3e48fd69c6"
+          ],
+          "date": "2026-12-22T22:51:27+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): record public timetable data licences for P4-W0-R3 (M2)",
+          "shortstat": {
+            "files": 1,
+            "insertions": 143,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "006865aa73ca2ca04f8d50b0744781dafccce216",
+          "parents": [
+            "524369d865bd89d11e669d0db2dd9cdf5a65e48d"
+          ],
+          "date": "2026-12-22T23:28:34+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): record station map sources for six hubs for P4-W0-R3 (M3)",
+          "shortstat": {
+            "files": 1,
+            "insertions": 193,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "e1de95b9cbfad6fff549ac0a3a2c5a2593d38097",
+          "parents": [
+            "006865aa73ca2ca04f8d50b0744781dafccce216"
+          ],
+          "date": "2026-12-22T23:30:45+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): add dispatch report for P4-W0-R3",
+          "shortstat": {
+            "files": 1,
+            "insertions": 70,
+            "deletions": 0
+          }
+        }
+      ],
       "signals": [],
       "milestones": [
         {
           "id": "M1",
           "label": "五城 3D 数据字段",
           "path": "docs/dispatch/phase-4/w0-r3-city-research.md",
-          "hashes": [],
-          "recorded": false
+          "hashes": [
+            "53b3d7b72e97daf44810500dbfb6bd3e48fd69c6"
+          ],
+          "recorded": true
         },
         {
           "id": "M2",
           "label": "时刻表数据许可表",
           "path": "docs/dispatch/phase-4/w0-r3-city-research.md",
-          "hashes": [],
-          "recorded": false
+          "hashes": [
+            "524369d865bd89d11e669d0db2dd9cdf5a65e48d"
+          ],
+          "recorded": true
         },
         {
           "id": "M3",
           "label": "六处枢纽的站内图来源",
           "path": "docs/dispatch/phase-4/w0-r3-city-research.md",
-          "hashes": [],
-          "recorded": false
+          "hashes": [
+            "006865aa73ca2ca04f8d50b0744781dafccce216"
+          ],
+          "recorded": true
         }
       ],
       "shortstat": {
-        "files": 0,
-        "insertions": 0,
+        "files": 4,
+        "insertions": 763,
         "deletions": 0
       },
       "touched": [],
@@ -27265,6 +27370,10 @@
         {
           "path": "docs/dispatch/phase-4/w0-r3-city-research.md",
           "label": "派单书"
+        },
+        {
+          "path": "docs/dispatch/reports/p4-w0-city-research.md",
+          "label": "交接报告"
         },
         {
           "path": "docs/dispatch/phase-4/BOARD.md",
@@ -28047,7 +28156,7 @@
       "lane": "parallel-7",
       "wave": "P4-W1",
       "state": "waiting",
-      "title": "京都、横滨、神户、名古屋、函馆等城市的 CityPackConfig",
+      "title": "京都、横滨、名古屋与大阪难波的 CityPackConfig",
       "branch": "feat/p4-city-packs",
       "base": null,
       "declaredBase": null,
@@ -28059,7 +28168,29 @@
       "merges": [],
       "commits": [],
       "signals": [],
-      "milestones": [],
+      "milestones": [
+        {
+          "id": "M1",
+          "label": "京都、横滨、名古屋三份配置与登记",
+          "path": "docs/dispatch/phase-4/s6-c-city-packs.md",
+          "hashes": [],
+          "recorded": false
+        },
+        {
+          "id": "M2",
+          "label": "大阪难波配置",
+          "path": "docs/dispatch/phase-4/s6-c-city-packs.md",
+          "hashes": [],
+          "recorded": false
+        },
+        {
+          "id": "M3",
+          "label": "编译可行性与报告",
+          "path": "docs/dispatch/phase-4/s6-c-city-packs.md",
+          "hashes": [],
+          "recorded": false
+        }
+      ],
       "shortstat": {
         "files": 0,
         "insertions": 0,
@@ -28069,7 +28200,10 @@
       "packages": [],
       "owned": [
         "`packages/city-3d-core/src/city-packs/**`",
-        "`packages/city-3d-core/src/builtin-city-packs.ts`"
+        "`packages/city-3d-core/src/builtin-city-packs.ts`",
+        "`packages/city-3d-core/tests/city-pack-config.test.ts`",
+        "`packages/city-3d-compiler/tests/**`",
+        "`packages/world-3d-motion/tests/**`"
       ],
       "phase0Details": [],
       "readOnly": [],
@@ -28077,10 +28211,18 @@
         {
           "text": "前置：P4-W0-R3",
           "path": "docs/dispatch/phase-4/board.json"
+        },
+        {
+          "text": "神户、函馆没有 PLATEAU 数据，合流后另开一单",
+          "path": "docs/dispatch/phase-4/board.json"
         }
       ],
       "evidence": [],
       "links": [
+        {
+          "path": "docs/dispatch/phase-4/s6-c-city-packs.md",
+          "label": "派单书"
+        },
         {
           "path": "docs/dispatch/phase-4/BOARD.md",
           "label": "Phase 4 看板"
@@ -39110,6 +39252,111 @@
         "world-3d-renderer"
       ],
       "validation": null
+    },
+    {
+      "hash": "327d79e29959644c40e1f5f830973fdd53312c98",
+      "label": "docs(status): refresh the workflow atlas after the worktree rule",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-22T23:26:16+08:00",
+      "workspaces": [
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "108c3c25e10ecb4174ed5dddbe6df6924cd9217a",
+      "label": "五城 3D 数据、时刻表许可与六处枢纽站内图来源",
+      "phase": "P4",
+      "unitId": "P4-W0-R3",
+      "date": "2026-12-22T23:31:43+08:00",
+      "workspaces": [
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "f1bdbaa6e86295d955e8b8238424b30245459397",
+      "label": "docs(phase-4): record the city research merge and brief S6-C",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-23T03:43:03+08:00",
+      "workspaces": [
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer"
+      ],
+      "validation": null
     }
   ],
   "matrix": [
@@ -39290,8 +39537,8 @@
     }
   ],
   "kpis": {
-    "commits": 942,
-    "merges": 124,
+    "commits": 948,
+    "merges": 125,
     "relays": 19,
     "parallelMean": 3,
     "parallelPeak": 4
