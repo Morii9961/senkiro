@@ -5,6 +5,7 @@ import {
   type SkId,
   type SyncOpLogEntry,
 } from '@senkiro/contracts';
+import { validateTicket } from './validation.ts';
 
 export interface ConnectionTicketLeg {
   readonly rideId: SkId<'ride'>;
@@ -221,7 +222,11 @@ export function readConnectionCoverages(
   return coverages;
 }
 
-/** A marked event may lack its ticket only if the log shows that the ticket was deleted. */
+/**
+ * A marked event may lack its ticket if the ticket was deleted, or if this version cannot read
+ * the event and therefore never showed the ticket. The latter must not depend on `syncedAt`:
+ * leaving an account clears that, and the backup made afterwards has to stay restorable.
+ */
 export function requireCollectedTickets(
   tickets: readonly CommemorativeTicket[],
   operations: readonly Pick<
@@ -240,8 +245,22 @@ export function requireCollectedTickets(
       continue;
     }
     const payload: unknown = JSON.parse(payloadJson);
-    if (record(payload) && Object.hasOwn(payload, 'connectionCoverage') && syncedAt === null) {
+    if (
+      record(payload) &&
+      Object.hasOwn(payload, 'connectionCoverage') &&
+      syncedAt === null &&
+      isReadableCollection(payload)
+    ) {
       throw new Error('The connection-ticket event conflicts with the saved ticket.');
     }
+  }
+}
+
+function isReadableCollection({ ticket, connectionCoverage }: Record<string, unknown>): boolean {
+  try {
+    validateConnectionCoverage(connectionCoverage, validateTicket(ticket as CommemorativeTicket));
+    return true;
+  } catch {
+    return false;
   }
 }

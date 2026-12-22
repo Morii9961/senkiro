@@ -12,6 +12,7 @@ import {
   readSyncBinding,
   reconcileLogWithTables,
   refreshSyncedMunicipalities,
+  retryUnreadableOps,
   saveSyncCursor,
   syncOpLog,
 } from '../src/index.ts';
@@ -115,13 +116,29 @@ describe('merging pulled operations', () => {
     }
   });
 
-  it('reports operations it cannot show and keeps the state before them', async () => {
-    const a = rideId('a');
-    const good = syncOp(1, 'ride', a, rideFacts(a), { syncedAt: SYNCED });
-    const odd = syncOp(2, 'ride', a, { ...rideFacts(a), segments: [] }, { syncedAt: SYNCED });
-    expect(await merge([good, odd])).toEqual({ added: 2, unreadable: [odd.opId] });
-    const { rides, opLog } = await contents();
-    expect([rides.length, opLog.length]).toEqual([1, 2]);
+  it('keeps the state before an operation it cannot show, until an update can', async () => {
+    const [a, b] = [rideId('a'), rideId('b')];
+    const newer = (id: typeof a, tick: number) =>
+      syncOp(tick, 'ride', id, { ...rideFacts(id, { notes: 'new' }), segments: [] });
+    const odd = [newer(a, 2), newer(b, 3)] as const;
+    const page = [syncOp(1, 'ride', a, rideFacts(a, { notes: 'old' })), ...odd];
+    const unreadable = odd.map(({ opId }) => opId);
+    expect(await merge(page)).toEqual({ added: 3, unreadable });
+    const notes = async () => (await contents()).rides.map((ride) => ride.notes);
+    expect([await notes(), (await contents()).opLog.length]).toEqual([['old'], 3]);
+
+    // Later pages do not make it forget, except where they settle the matter.
+    const later = syncOp(4, 'ride', a, rideFacts(a, { notes: 'newest' }));
+    expect(await merge([later])).toEqual({ added: 1, unreadable: unreadable.slice(1) });
+    const retry = () => driver.transaction(retryUnreadableOps);
+    expect(await retry()).toEqual(unreadable.slice(1));
+    // Stands in for the update: the same operation is readable now.
+    await driver.execute('UPDATE sync_oplog SET payload_json = ? WHERE op_id = ?', [
+      JSON.stringify(rideFacts(b, { notes: 'shown' })),
+      odd[1].opId,
+    ]);
+    expect(await retry()).toEqual([]);
+    expect(await notes()).toEqual(['newest', 'shown']);
   });
 
   it('leaves a local ride alone when only unreadable operations arrive for it', async () => {
@@ -159,6 +176,19 @@ describe('merging pulled operations', () => {
       theirs,
     ]);
     expect(await ensureInstallationId(driver)).toBe('renamed');
+  });
+
+  it('leaves a backup restorable that holds a connection ticket of a newer version', async () => {
+    const t = ticketId('t');
+    const event = syncOp(1, 'ticket', t, {
+      action: 'collect',
+      ticket: ticket(t, null),
+      connectionCoverage: { version: 99 },
+    });
+    // Without `syncedAt`, as after leaving the account it came from.
+    expect((await merge([event])).unreadable).toEqual([event.opId]);
+    await repository.importJSON(await repository.exportJSON());
+    expect((await contents()).opLog).toEqual([event]);
   });
 
   it('stores a page and its cursor together or not at all', async () => {

@@ -30,6 +30,7 @@ import {
   repairFutureClock,
   requireInstallationId,
   resetSyncProgress,
+  retryUnreadableOps,
   type SyncBinding,
   saveSyncCursor,
   type UnsyncedOp,
@@ -56,7 +57,7 @@ export interface SyncReport {
   /** Operations that are new to this device. */
   pulled: number;
   held: HeldOp[];
-  /** Pulled operations that this app version cannot show. They are kept for a later one. */
+  /** `opId`s from a newer app version that this one cannot show. It does after an update. */
   unreadable: string[];
   /** Written while the sync was finishing; the next one sends them. */
   pending: number;
@@ -127,6 +128,7 @@ interface Session {
   bindingId: string;
   installationId: string;
   held: Map<string, HeldOp>;
+  unreadable: string[];
 }
 
 function toBatches(ops: readonly UnsyncedOp[]): string[][] {
@@ -210,7 +212,13 @@ export function createSyncClient({
       if (isNew) {
         await reconcileLogWithTables(connection, installationId, now());
       }
-      return { accountId, bindingId: binding.bindingId, installationId, held: new Map() };
+      return {
+        accountId,
+        bindingId: binding.bindingId,
+        installationId,
+        held: new Map(),
+        unreadable: await retryUnreadableOps(connection),
+      };
     });
   }
 
@@ -349,9 +357,8 @@ export function createSyncClient({
     return pushed;
   }
 
-  async function pull(session: Session): Promise<{ pulled: number; unreadable: string[] }> {
+  async function pull(session: Session): Promise<number> {
     let pulled = 0;
-    const unreadable: string[] = [];
     let cursor = await within(session, async (_connection, binding) => binding.cursor);
     for (let hasMore = true; hasMore; ) {
       const page = await transport.pull(session.accountId, {
@@ -366,18 +373,18 @@ export function createSyncClient({
           const merged = await mergePulledOps(connection, page.ops, createId);
           await saveSyncCursor(connection, nextCursor);
           session.installationId = await requireInstallationId(connection, createId);
+          session.unreadable = merged.unreadable;
           pulled += merged.added;
-          unreadable.push(...merged.unreadable);
         });
       }
       cursor = nextCursor;
       hasMore = page.hasMore;
     }
-    return { pulled, unreadable };
+    return pulled;
   }
 
   async function exchangeAll(session: Session): Promise<SyncReport> {
-    const total = { pushed: 0, pulled: 0, unreadable: [] as string[] };
+    const total = { pushed: 0, pulled: 0 };
     for (let round = 0; round < MAX_ROUNDS; round += 1) {
       const pushed = await push(session);
       total.pushed += pushed;
@@ -386,9 +393,7 @@ export function createSyncClient({
       }
       // Own operations come back as well: the cursor has to pass them, and a second push
       // round is due if one of the others took the name of an operation still waiting here.
-      const { pulled, unreadable } = await pull(session);
-      total.pulled += pulled;
-      total.unreadable.push(...unreadable);
+      total.pulled += await pull(session);
     }
     const left = await within(session, listUnsyncedOps);
     return {
@@ -396,6 +401,7 @@ export function createSyncClient({
       accountId: session.accountId,
       ...total,
       held: [...session.held.values()],
+      unreadable: session.unreadable,
       pending: left.filter(({ opId }) => !session.held.has(opId)).length,
     };
   }

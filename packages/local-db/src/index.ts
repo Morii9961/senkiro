@@ -59,6 +59,7 @@ export {
   mergePulledOps,
   reconcileLogWithTables,
   refreshSyncedMunicipalities,
+  retryUnreadableOps,
 } from './sync-merge.ts';
 export {
   bindSyncAccount,

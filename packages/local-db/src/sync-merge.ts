@@ -28,8 +28,8 @@ import {
   readStorableState,
   resolveStorableOps,
 } from './sync-fold.ts';
-import { rekeyConflictingOp } from './sync-log.ts';
-import { createInstallationId } from './sync-state.ts';
+import { readSyncOps, rekeyConflictingOp } from './sync-log.ts';
+import { createInstallationId, readUnreadableOps, saveUnreadableOps } from './sync-state.ts';
 import { comparable } from './ticket-connection-coverage.ts';
 import { ELIGIBLE_RIDE_SQL } from './validation.ts';
 
@@ -61,14 +61,14 @@ async function readWinners(
   db: JourneyDb,
   entityType: 'ride' | 'ticket',
   entityIds: Iterable<string>,
-): Promise<EntityWinner[]> {
+): Promise<{ winners: EntityWinner[]; unreadable: string[] }> {
   const ops = await inChunks(entityIds, (chunk) =>
     db
       .select()
       .from(syncOpLog)
       .where(and(eq(syncOpLog.entityType, entityType), inArray(syncOpLog.entityId, chunk))),
   );
-  return resolveStorableOps(ops).winners;
+  return resolveStorableOps(ops);
 }
 
 /**
@@ -124,7 +124,7 @@ export async function refreshSyncedMunicipalities(
         .from(ranked)
         .where(and(eq(ranked.rank, rank), inArray(ranked.code, chunk))),
     );
-    const winners = await readWinners(db, 'ride', new Set(current.map(({ rideId }) => rideId)));
+    const { winners } = await readWinners(db, 'ride', new Set(current.map(({ rideId }) => rideId)));
     const evidence = new Map(
       winners.map(({ entityId, state }) => [
         entityId,
@@ -159,14 +159,28 @@ export async function refreshSyncedMunicipalities(
   );
 }
 
-/** Writes the winning state of the given entities. Entities without a readable one are left. */
+/**
+ * Writes the winning state of the given entities and of those that could not be shown before,
+ * which an app update may have changed. Entities without a readable state are left alone.
+ * Returns the operations that still cannot be shown and remembers them.
+ */
 async function materialize(
   connection: LocalDbConnection,
   rideIds: ReadonlySet<string>,
   ticketIds: ReadonlySet<string>,
-): Promise<void> {
+): Promise<string[]> {
   const db = createJourneyDb(connection);
-  const rides = await readWinners(db, 'ride', rideIds);
+  const waiting = await readSyncOps(connection, await readUnreadableOps(connection));
+  const withWaiting = (type: SyncOpLogEntry['entityType'], ids: Iterable<string>) =>
+    new Set([
+      ...ids,
+      ...waiting.filter((op) => op.entityType === type).map(({ entityId }) => entityId),
+    ]);
+  const { winners: rides, unreadable: unreadableRides } = await readWinners(
+    db,
+    'ride',
+    withWaiting('ride', rideIds),
+  );
   const live = rides.flatMap(({ state }) => (state.kind === 'ride' ? [state.facts] : []));
   const settled = rides.map(({ entityId }) => entityId as `sk:ride:${string}:${string}`);
   const dead = rides
@@ -228,10 +242,10 @@ async function materialize(
         ),
       ),
   );
-  const tickets = await readWinners(
+  const { winners: tickets, unreadable: unreadableTickets } = await readWinners(
     db,
     'ticket',
-    new Set([...ticketIds, ...linked.map(({ id }) => id)]),
+    withWaiting('ticket', [...ticketIds, ...linked.map(({ id }) => id)]),
   );
   const collected = tickets.flatMap(({ state }) => (state.kind === 'ticket' ? [state.ticket] : []));
   const referenced = new Set(collected.flatMap(({ rideId }) => rideId ?? []));
@@ -264,12 +278,20 @@ async function materialize(
       .delete(commemorativeTickets)
       .where(inArray(commemorativeTickets.id, removed.slice(index, index + CHUNK)));
   }
+  const unreadable = [...unreadableRides, ...unreadableTickets].sort();
+  await saveUnreadableOps(connection, unreadable);
+  return unreadable;
+}
+
+/** Shows what an app update has made readable. Returns the operations that still are not. */
+export function retryUnreadableOps(connection: LocalDbConnection): Promise<string[]> {
+  return materialize(connection, new Set(), new Set());
 }
 
 export interface MergeResult {
   /** Operations this installation did not have yet. */
   added: number;
-  /** `opId`s kept in the log although this version cannot show them. */
+  /** `opId`s in the whole log that this version cannot show. They are kept for a later one. */
   unreadable: string[];
 }
 
@@ -319,8 +341,8 @@ export async function mergePulledOps(
   await insertRows(added, (rows) => db.insert(syncOpLog).values(rows));
   const idsOf = (type: SyncOpLogEntry['entityType']) =>
     new Set(added.filter(({ entityType }) => entityType === type).map(({ entityId }) => entityId));
-  await materialize(connection, idsOf('ride'), idsOf('ticket'));
-  return { added: added.length, unreadable: resolveStorableOps(added).unreadable };
+  const unreadable = await materialize(connection, idsOf('ride'), idsOf('ticket'));
+  return { added: added.length, unreadable };
 }
 
 interface TableRide extends Pick<JourneyBackup, 'rideSegments' | 'visitedStations'> {
@@ -458,6 +480,7 @@ export async function reconcileLogWithTables(
       behind.ticket.add(id);
     }
   }
+  await saveUnreadableOps(connection, resolveStorableOps(tables.opLog).unreadable);
   await materialize(connection, behind.ride, behind.ticket);
   return written;
 }

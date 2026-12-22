@@ -1,6 +1,6 @@
 /** What this installation knows about its own identity and about the account it syncs with. */
 import { asSyncCursor, type SyncCursor } from '@senkiro/contracts';
-import { inArray, isNotNull } from 'drizzle-orm';
+import { eq, inArray, isNotNull } from 'drizzle-orm';
 import { createJourneyDb, type JourneyDb } from './db.ts';
 import { INSTALLATION_ID_KEY, initializeJourneySchema } from './ddl.ts';
 import type { LocalDbConnection, LocalDbDriver } from './driver.ts';
@@ -9,6 +9,7 @@ import { syncOpLog, syncState } from './schema.ts';
 const ACCOUNT_KEY = 'account_id';
 const BINDING_KEY = 'binding_id';
 const CURSOR_KEY = 'cursor';
+const UNREADABLE_KEY = 'unreadable_ops';
 
 /**
  * 128 random bits in the character set of HLC node IDs. Platforms without
@@ -124,4 +125,22 @@ export async function saveSyncCursor(
   cursor: SyncCursor,
 ): Promise<void> {
   await writeState(createJourneyDb(connection), CURSOR_KEY, cursor);
+}
+
+/** `opId`s that would decide what an entity looks like, if this app version could read them. */
+export async function readUnreadableOps(connection: LocalDbConnection): Promise<string[]> {
+  const stored = (await readState(createJourneyDb(connection))).get(UNREADABLE_KEY);
+  return stored === undefined ? [] : (JSON.parse(stored) as string[]);
+}
+
+export async function saveUnreadableOps(
+  connection: LocalDbConnection,
+  opIds: readonly string[],
+): Promise<void> {
+  const db = createJourneyDb(connection);
+  if (opIds.length === 0) {
+    await db.delete(syncState).where(eq(syncState.key, UNREADABLE_KEY));
+  } else {
+    await writeState(db, UNREADABLE_KEY, JSON.stringify(opIds));
+  }
 }
