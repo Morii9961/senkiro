@@ -46,7 +46,7 @@ function names(value: unknown): value is LocalizedNames {
 }
 
 /** Compares snapshots from JSON and SQL without depending on property order. */
-function comparable(value: unknown): string {
+export function comparable(value: unknown): string {
   return JSON.stringify(value, (_key, field: unknown) =>
     record(field)
       ? Object.fromEntries(Object.entries(field).sort(([a], [b]) => a.localeCompare(b)))
