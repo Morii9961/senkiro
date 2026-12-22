@@ -179,6 +179,9 @@ def crew_recessed(m, spec, s):
     z = s * (zi + .012)
     for a, b, c, d in ((x - lw / 2, x + lw / 2, low, gy0), (x - lw / 2, x + lw / 2, gy1, top), (x - lw / 2, gx0, gy0, gy1), (gx1, x + lw / 2, gy0, gy1)):
         m.box("dull", (a + b) / 2, (c + d) / 2, z, b - a, d - c, .032, .002)
+    for d in BOTH:
+        # Seal between leaf and jamb.
+        m.box("rubber", x + d * (w / 2 - .031), (low + top) / 2, s * (zi + .006), .042, top - low, .022, .003)
     from body import side_window
     side_window(m, x, s, g["w"], zi + .031, g["h"], g["y"], g["r"], zi - .006, "dull", "cab_glass")
     zf = zi + .030
