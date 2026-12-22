@@ -154,11 +154,14 @@ function assertLicensed(source: SourceRecord): void {
   }
 }
 
-/** FNV-1a (64 bit) as 16 hex digits: a stable slug for IDs with other characters. */
+/** FNV-1a (64 bit) over UTF-16 code units, as 16 hex digits: a slug for IDs with other characters. */
 function hash(value: string): string {
   let result = 0xcbf29ce484222325n;
-  for (const byte of new TextEncoder().encode(value)) {
-    result = ((result ^ BigInt(byte)) * 0x100000001b3n) & 0xffffffffffffffffn;
+  for (let i = 0; i < value.length; i++) {
+    const unit = value.charCodeAt(i);
+    for (const byte of [unit & 0xff, unit >> 8]) {
+      result = ((result ^ BigInt(byte)) * 0x100000001b3n) & 0xffffffffffffffffn;
+    }
   }
   return result.toString(16).padStart(16, '0');
 }
