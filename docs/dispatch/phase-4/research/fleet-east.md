@@ -2,7 +2,7 @@
 
 查阅日期统一为 **2026-12-23**。照片只在浏览器中查看，没有下载入库。本文补充 [首批资料](fleet-batch-1.md)，未写到的项目以首批资料为准。
 
-**进度**：首批三款缺口（第 1–3 节）已查完；第二批按第 4 节起逐款续写，已写到 第 8 节（17000）。查不到的项标 `null`。
+**进度**：首批三款缺口（第 1–3 节）已查完；第二批按第 4 节起逐款续写，已写到 第 9 节（18000）。查不到的项标 `null`。
 
 链接核对：Commons 条目的作者与许可经 Commons API 返回。本文全部 URL 的请求结果见 [单元报告](../../reports/p4-w0-fleet-east.md)。
 
@@ -530,4 +530,50 @@ Commons 上没有看到完全正对的照片；完全正对用 §1.1 的 065（�
 - 默认画面：各駅停車 新木場行。车次号 `null`。
 - 发车标手册没有东京地下铁车身屏条目。
 - 与 R2 模板：同为 4 门长座 20 m 车；改前脸、色带、车门与屏位、车宽 2,800。
+- **开工判断：资料够建模。** 缺驾驶室、车底。
+
+---
+
+# 9. 东京 Metro 18000 系（半藏门线）
+
+依据：[日文维基](https://ja.wikipedia.org/wiki/%E6%9D%B1%E4%BA%AC%E3%83%A1%E3%83%88%E3%83%AD18000%E7%B3%BB%E9%9B%BB%E8%BB%8A)（修订 109928037，CC BY-SA 4.0）与 Commons 实拍。
+
+## 9.1 尺寸与编组
+
+| 项目 | 值 |
+|---|---|
+| 车体长 | 先头车 20,005 mm，中间车 19,500 mm |
+| 车体宽 | 一般部 2,780，车侧灯处 2,828 mm |
+| 车体高 / 地板高 | 3,635 / 1,140 mm；空调上面 4,022，受电弓折叠 4,080 mm |
+| 轨距 | 1,067 mm |
+| 车门 | 每侧 4 门；门宽 `null` |
+| 台车 | FS-781 单连杆有摇枕；台车中心距、轴距、轮径 `null`（同上查法） |
+| 编组 | 10 両，定员 1,508；先头车 142（座席 45）、中间车 153（座席 51） |
+| 受电弓 | 2、4、7、9 号车 |
+| 座席 | 门间 7 人、车端 3 人长座椅，座宽 460 mm，紫色桶形座 |
+
+厕所、绿色车：无。
+
+## 9.2 照片清单
+
+| 视角 | 文件 · 作者 · 许可 | 可见内容 |
+|---|---|---|
+| 斜前 | [18004](https://commons.wikimedia.org/wiki/File:Tokyo-Metro_Series18000-18004.jpg) · MaedaAkihiko · CC BY-SA 4.0 | 直线形前照灯、黑色前窗、紫色带、车号 |
+| 客室 | [客室](https://commons.wikimedia.org/wiki/File:Tokyo-Metro-Series18000_Inside.jpg) · MaedaAkihiko · CC BY-SA 4.0 | 紫色座面与吊环、玻璃行李架与袖隔板 |
+| 驾驶室、车顶俯视、车底 | `null` | 查过 Commons 本车分类 29 个文件 |
+
+## 9.3 屏幕各帧
+
+| 位置 | 画面 | 照片 |
+|---|---|---|
+| 侧面 | 蓝底「各停 / LOCAL」｜绿框「DT 22」｜「長津田 / NAGATSUTA」 | [各停](https://commons.wikimedia.org/wiki/File:Tokyo-Metro-Series18000_local_Nagatsuta_LED.jpg) · Rsa · CC BY-SA 3.0 |
+| 侧面 | 红底「急行 / EXPRESS」｜「DT 27」｜「中央林間 / CHUO-RINKAN」 | [急行](https://commons.wikimedia.org/wiki/File:Tokyo_Metoro_18000_distinction_information-Exp.DT27.jpg) · 特急スカイツリートレイン · CC0 |
+| 车内 | 门上两块 LCD：左广告；右白底「つぎは終点　02　久喜」+ 换乘「JR宇都宮線」 | [车内 LCD](https://commons.wikimedia.org/wiki/File:Tokyo-Metro-Series18000_Digital-Signage.jpg) · MaedaAkihiko · CC BY-SA 4.0 |
+
+轮换与停留秒数 `null`。
+
+## 9.4 默认画面、模板差异、开工判断
+
+- 默认画面：急行 中央林間行。车次号 `null`。
+- 与 17000 系同一平台（车体尺寸、台车一致），可共用车体模型，改前脸、紫色带与内装色。
 - **开工判断：资料够建模。** 缺驾驶室、车底。
