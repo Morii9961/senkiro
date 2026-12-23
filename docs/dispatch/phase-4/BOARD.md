@@ -2,9 +2,9 @@
 
 > 由 `render-board.mjs` 从 `board.json` 生成，不要手改本文件。
 
-更新时间：2026-12-23 09:27 · 集成线：`integration/phase-4` · 主控：P4-Coord (Claude Opus 5.6)
+更新时间：2026-12-23 11:00 · 集成线：`integration/phase-4` · 主控：P4-Coord (Claude Opus 5.6)
 
-共 19 单：等前置 8 · 进行中 1 · 已合入 10
+共 19 单：等前置 8 · 已合入 11
 
 ## W0 · 契约与调研
 
@@ -25,14 +25,14 @@
 | [P4-S5-A](s5-a-e235-1000.md) | 抽取 R2 工艺模板，交付 E235-1000 | Opus 5.6 · High | `feat/p4-fleet-e235-1000` | 无 | 已合入 `7ce67e9` | 外观待 Morii 终审 |
 | [P4-S5-B](s5-b-seat-layout.md) | 2D 席位布局数据与 SVG | Opus 5.6 · High | `feat/p4-seat-layout` | 无 | 已合入 `7cd30ca` |  |
 | [P4-S6-A](s6-a-yokohama.md) | 横滨六社复合体站内 3D 数据包 | Opus 5.6 · XHigh | `feat/p4-hub-yokohama` | 无 | 已合入 `c893d31` |  |
-| [P4-S6-C](s6-c-city-packs.md) | 京都、横滨、名古屋与大阪难波的 CityPackConfig | Opus 5.6 · High | `claude/p4-city-packs-c1bdd7` | P4-W0-R3 | 进行中 | 神户、函馆没有 PLATEAU 数据，合流后另开一单 |
+| [P4-S6-C](s6-c-city-packs.md) | 京都、横滨、名古屋与大阪难波的 CityPackConfig | Opus 5.6 · High | `claude/p4-city-packs-c1bdd7` | P4-W0-R3 | 已合入 `fd4f517` | 神户、函馆没有 PLATEAU 数据，合流后另开一单 |
 
 ## W2 · 界面、实景与批产
 
 | 单号 | 内容 | 模型 | 分支 | 前置 | 状态 | 备注 |
 |---|---|---|---|---|---|---|
 | P4-S4 | 通票地图、回本工作台、账户同步界面，行李与通票优先路线 | Opus 5.6 · High | `feat/p4-pass-profile-ui` | P4-S2、P4-S3、P3.5-3D-V3 | 等前置 |  |
-| P4-S6-B | 重点城市 3D 瓦片编译与实景接入 | Opus 5.6 · High | `feat/p4-city-tiles` | P4-S6-C、P4-S6-E、P3.5-3D-V3 | 等前置 | 地下站场使用 S6-E 套件（README §7.2） |
+| P4-S6-B | 重点城市 3D 瓦片编译与实景接入 | Opus 5.6 · High | `feat/p4-city-tiles` | P4-S6-C、P4-S6-E、P3.5-3D-V3 | 等前置 | 地下站场使用 S6-E 套件（README §7.2）；横滨不能用 --scope bbox（README §6 遗留 13） |
 | P4-S6-D | 名古屋、三宫、札幌、函馆、大手町、难波站内 3D | Opus 5.6 · XHigh | `feat/p4-hubs-national` | P4-S6-A、P4-W0-R3 | 等前置 |  |
 | P4-S6-E | 日本地下站台通用高精套件 | Opus 5.6 · High | `feat/p4-underground-platform` | P4-S5-A、P3.5-3D-V3 | 等前置 | 按 README §7.2 制作；开工前先给资源包契约补站台套件类别 |
 | P4-S5-C | 各类车系首款标杆与同族批产 | Opus 5.6 · XHigh | `feat/p4-fleet-batch-1` | P4-S5-A、P4-W0-R1 | 等前置 | 等 E235-1000 外观终审；涂装车系启用清漆分支（README §7.1） |
