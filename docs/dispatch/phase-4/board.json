@@ -5,7 +5,7 @@
   "integration_branch": "integration/phase-4",
   "integration_worktree": "E:/SENKIRO/worktrees/integration-phase-4",
   "fork": "38ba910",
-  "updated_at": "2026-12-23T04:42:48+08:00",
+  "updated_at": "2026-12-23T09:27:21+08:00",
   "units": [
     {
       "id": "P4-W0-S1",
@@ -247,8 +247,8 @@
       "executor": "Claude Opus 5.6",
       "effort": "high",
       "trailer": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
-      "branch": "feat/p4-city-packs",
-      "worktree": "E:/Workteree/SENKIRO/p4-city-packs",
+      "branch": "claude/p4-city-packs-c1bdd7",
+      "worktree": "E:/Workteree/SENKIRO/p4-city-packs-c1bdd7",
       "brief": "docs/dispatch/phase-4/s6-c-city-packs.md",
       "report": "docs/dispatch/reports/p4-city-packs.md",
       "depends_on": [
@@ -261,8 +261,10 @@
         "packages/city-3d-compiler/tests/**",
         "packages/world-3d-motion/tests/**"
       ],
-      "status": "planned",
-      "note": "神户、函馆没有 PLATEAU 数据，合流后另开一单"
+      "status": "in_progress",
+      "note": "神户、函馆没有 PLATEAU 数据，合流后另开一单",
+      "launch": "462d069",
+      "session": "local_8001e30d-b68a-4474-8019-19cb4e96012a"
     },
     {
       "id": "P4-S4",

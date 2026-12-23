@@ -2,9 +2,9 @@
 
 > 由 `render-board.mjs` 从 `board.json` 生成，不要手改本文件。
 
-更新时间：2026-12-23 04:42 · 集成线：`integration/phase-4` · 主控：P4-Coord (Claude Opus 5.6)
+更新时间：2026-12-23 09:27 · 集成线：`integration/phase-4` · 主控：P4-Coord (Claude Opus 5.6)
 
-共 19 单：等前置 9 · 已合入 10
+共 19 单：等前置 8 · 进行中 1 · 已合入 10
 
 ## W0 · 契约与调研
 
@@ -25,7 +25,7 @@
 | [P4-S5-A](s5-a-e235-1000.md) | 抽取 R2 工艺模板，交付 E235-1000 | Opus 5.6 · High | `feat/p4-fleet-e235-1000` | 无 | 已合入 `7ce67e9` | 外观待 Morii 终审 |
 | [P4-S5-B](s5-b-seat-layout.md) | 2D 席位布局数据与 SVG | Opus 5.6 · High | `feat/p4-seat-layout` | 无 | 已合入 `7cd30ca` |  |
 | [P4-S6-A](s6-a-yokohama.md) | 横滨六社复合体站内 3D 数据包 | Opus 5.6 · XHigh | `feat/p4-hub-yokohama` | 无 | 已合入 `c893d31` |  |
-| [P4-S6-C](s6-c-city-packs.md) | 京都、横滨、名古屋与大阪难波的 CityPackConfig | Opus 5.6 · High | `feat/p4-city-packs` | P4-W0-R3 | 等前置 | 神户、函馆没有 PLATEAU 数据，合流后另开一单 |
+| [P4-S6-C](s6-c-city-packs.md) | 京都、横滨、名古屋与大阪难波的 CityPackConfig | Opus 5.6 · High | `claude/p4-city-packs-c1bdd7` | P4-W0-R3 | 进行中 | 神户、函馆没有 PLATEAU 数据，合流后另开一单 |
 
 ## W2 · 界面、实景与批产
 
