@@ -10,6 +10,7 @@ import { jrEast } from './jr-east.ts';
 import { jrCentral, jrEastShinkansen } from './jr-shinkansen.ts';
 import { jrUnderground } from './jr-underground.ts';
 import { levels } from './levels.ts';
+import { streets, tokyoPublic } from './public.ts';
 import {
   complexId,
   entity,
@@ -35,6 +36,8 @@ const sectors = [
   metroTokyo,
   metroOtemachi,
   toei,
+  tokyoPublic,
+  streets,
 ];
 
 function operator(
