@@ -1,7 +1,7 @@
 {
   "snapshot": {
-    "hash": "198aae350ca87af8cbe33284e03776281194dbda",
-    "date": "2026-12-23T17:31:38+08:00",
+    "hash": "9b5e3573f1814bb83f1dffe4efdee90907ffe240",
+    "date": "2026-12-23T22:00:54+08:00",
     "at": "2026-12-17T21:29:56+08:00",
     "summary": "Phase 3.5 第二轮 15 单已合入集成线，E1、E3、E4、E7、E10 已修复。余 7 个 E 项，另列 WebKit 图库风险与发布前验收。main 仍为 a489c20。",
     "path": "docs/status/project-status.json"
@@ -57,7 +57,7 @@
     }
   ],
   "phaseFour": {
-    "updatedAt": "2026-12-23T17:31:37+08:00",
+    "updatedAt": "2026-12-23T22:00:53+08:00",
     "branch": "integration/phase-4"
   },
   "environment": "Blender 5.3.1 已装好并核对（E:\\Program Files\\Blender Foundation\\Blender 5.3）",
@@ -27097,14 +27097,56 @@
             "insertions": 35,
             "deletions": 24
           }
+        },
+        {
+          "hash": "136b801fa05260aba54cbe7e71ea6dc8f9138f6c",
+          "parents": [
+            "198aae350ca87af8cbe33284e03776281194dbda"
+          ],
+          "date": "2026-12-23T21:52:13+08:00",
+          "author": "Morii9961",
+          "subject": "docs(status): show the Tokyo hub and the Hakata and Shinagawa units on the workflow atlas",
+          "shortstat": {
+            "files": 2,
+            "insertions": 824,
+            "deletions": 66
+          }
+        },
+        {
+          "hash": "0f5dcbe3715bfc88ffbcab1955025c135355ae0d",
+          "parents": [
+            "136b801fa05260aba54cbe7e71ea6dc8f9138f6c"
+          ],
+          "date": "2026-12-23T21:53:10+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): record the Tokyo unit's full test run",
+          "shortstat": {
+            "files": 1,
+            "insertions": 2,
+            "deletions": 2
+          }
+        },
+        {
+          "hash": "9b5e3573f1814bb83f1dffe4efdee90907ffe240",
+          "parents": [
+            "94637148ac76b869d5d2509cf494e3bf0bec6a54"
+          ],
+          "date": "2026-12-23T22:00:54+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): record the first fleet gaps merge and brief its open points",
+          "shortstat": {
+            "files": 5,
+            "insertions": 14,
+            "deletions": 5
+          }
         }
       ],
       "signals": [],
       "milestones": [],
       "shortstat": {
-        "files": 158,
-        "insertions": 23658,
-        "deletions": 5656
+        "files": 166,
+        "insertions": 24498,
+        "deletions": 5729
       },
       "touched": [],
       "packages": [],
@@ -27868,14 +27910,71 @@
       "nextCrew": null,
       "relay": null,
       "starts": "2ad3cac4c1438fd1e841bdcdab3f7963b6f08475",
-      "merges": [],
-      "commits": [],
+      "merges": [
+        {
+          "hash": "94637148ac76b869d5d2509cf494e3bf0bec6a54",
+          "parents": [
+            "0f5dcbe3715bfc88ffbcab1955025c135355ae0d",
+            "e7e9c27843f59259f6aed386ed374ea2127e0b9c"
+          ],
+          "date": "2026-12-23T21:54:09+08:00",
+          "author": "Morii9961",
+          "subject": "Merge P4-W0-R4 gaps (N700S, 225-100, E259) into integration/phase-4",
+          "kind": "unit",
+          "label": "N700S、225 系 100 番台与 E259 资料缺口",
+          "packages": []
+        }
+      ],
+      "commits": [
+        {
+          "hash": "0f4d5a4f7c5775b5e98fffd72293c41fd848493d",
+          "parents": [
+            "2ad3cac4c1438fd1e841bdcdab3f7963b6f08475"
+          ],
+          "date": "2026-12-23T12:22:43+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): add N700S cab, front, underfloor and display references",
+          "shortstat": {
+            "files": 1,
+            "insertions": 90,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "11448c2cd57d45e255356afda9a6f120555cc612",
+          "parents": [
+            "0f4d5a4f7c5775b5e98fffd72293c41fd848493d"
+          ],
+          "date": "2026-12-23T21:53:08+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): fill the 225-100 and E259 cab, roof and display gaps",
+          "shortstat": {
+            "files": 1,
+            "insertions": 130,
+            "deletions": 12
+          }
+        },
+        {
+          "hash": "e7e9c27843f59259f6aed386ed374ea2127e0b9c",
+          "parents": [
+            "11448c2cd57d45e255356afda9a6f120555cc612"
+          ],
+          "date": "2026-12-23T21:53:59+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): report the first P4-W0-R4 batch",
+          "shortstat": {
+            "files": 1,
+            "insertions": 134,
+            "deletions": 0
+          }
+        }
+      ],
       "signals": [],
       "milestones": [],
       "shortstat": {
-        "files": 0,
-        "insertions": 0,
-        "deletions": 0
+        "files": 3,
+        "insertions": 354,
+        "deletions": 12
       },
       "touched": [],
       "packages": [],
@@ -27884,7 +27983,12 @@
       ],
       "phase0Details": [],
       "readOnly": [],
-      "decisions": [],
+      "decisions": [
+        {
+          "text": "首批三款缺口已合入 9463714；关东与新干线其余车型施工中",
+          "path": "docs/dispatch/phase-4/board.json"
+        }
+      ],
       "evidence": [],
       "links": [
         {
@@ -43568,6 +43672,154 @@
         "world-3d-renderer"
       ],
       "validation": null
+    },
+    {
+      "hash": "136b801fa05260aba54cbe7e71ea6dc8f9138f6c",
+      "label": "docs(status): show the Tokyo hub and the Hakata and Shinagawa units on the workflow atlas",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-23T21:52:13+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "0f5dcbe3715bfc88ffbcab1955025c135355ae0d",
+      "label": "docs(phase-4): record the Tokyo unit's full test run",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-23T21:53:10+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "94637148ac76b869d5d2509cf494e3bf0bec6a54",
+      "label": "N700S、225 系 100 番台与 E259 资料缺口",
+      "phase": "P4",
+      "unitId": "P4-W0-R4",
+      "date": "2026-12-23T21:54:09+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "9b5e3573f1814bb83f1dffe4efdee90907ffe240",
+      "label": "docs(phase-4): record the first fleet gaps merge and brief its open points",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-23T22:00:54+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer"
+      ],
+      "validation": null
     }
   ],
   "matrix": [
@@ -43748,8 +44000,8 @@
     }
   ],
   "kpis": {
-    "commits": 1040,
-    "merges": 135,
+    "commits": 1046,
+    "merges": 136,
     "relays": 19,
     "parallelMean": 3,
     "parallelPeak": 4
