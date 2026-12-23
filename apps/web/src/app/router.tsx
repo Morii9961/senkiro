@@ -19,6 +19,7 @@ import {
 } from '@tanstack/react-router';
 import { useEffect } from 'react';
 import { z } from 'zod';
+import { World3dSlotProvider } from '../modules/rail-3d/index.tsx';
 import { AppShell } from '../shell/AppShell.tsx';
 import { DocumentSync } from './DocumentSync.tsx';
 import { useMessages } from './hooks.ts';
@@ -86,10 +87,19 @@ const rootRoute = createRootRoute({
   notFoundComponent: NotFound,
 });
 
+/** The shell with the V3 world in its lazy 3D slot (P3.5-3D-V3-W2-S1). */
+function MapShell() {
+  return (
+    <World3dSlotProvider>
+      <AppShell />
+    </World3dSlotProvider>
+  );
+}
+
 const indexRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/',
-  component: AppShell,
+  component: MapShell,
   // `location.search` is the raw query; `CanonicalAddress` rewrites the address bar. An old
   // fare link also leaves Route a note to open the ordinary-fare lookup with its stations.
   beforeLoad: ({ location }) => {

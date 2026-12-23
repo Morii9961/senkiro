@@ -1,0 +1,49 @@
+{
+  "cityId": "tokyo-yamanote-west",
+  "corridorId": "jr-yamanote-shinjuku-shibuya",
+  "bboxMarginDeg": 0.006,
+  "heightMedianWindowM": 25,
+  "maxGrade": 0.012,
+  "platformFaceMaxM": 2.6,
+  "platformMinLengthM": 120,
+  "tracks": [
+    {
+      "trackId": "yamanote-inner",
+      "relationId": 1972960,
+      "travel": "forward",
+      "name": {
+        "ja": "山手線 内回り",
+        "en": "Yamanote Line inner loop"
+      },
+      "service": {
+        "lineNameJa": "山手線",
+        "lineNameEn": "Yamanote Line",
+        "lineColorHex": "#9acd32",
+        "carCount": 11,
+        "directionJa": "渋谷・品川 方面",
+        "directionEn": "for Shibuya, Shinagawa",
+        "headCarNumber": 11
+      }
+    },
+    {
+      "trackId": "yamanote-outer",
+      "relationId": 1972920,
+      "travel": "reverse",
+      "name": {
+        "ja": "山手線 外回り",
+        "en": "Yamanote Line outer loop"
+      },
+      "service": {
+        "lineNameJa": "山手線",
+        "lineNameEn": "Yamanote Line",
+        "lineColorHex": "#9acd32",
+        "carCount": 11,
+        "directionJa": "新宿・池袋 方面",
+        "directionEn": "for Shinjuku, Ikebukuro",
+        "headCarNumber": 1
+      }
+    }
+  ],
+  "attributionIds": ["osm-odbl", "gsi-dem5a", "gsi-dem10b"],
+  "notes": "Centrelines, bridges, stop positions and platform outlines are OpenStreetMap; rail heights are the pack's bare-earth terrain lattice (25 m running median, upper envelope at a 12 per mille grade limit) with straight lines across bridges. They are not surveyed track heights."
+}
