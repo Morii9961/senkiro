@@ -122,7 +122,7 @@ export const unconfirmedConnections = [
   {
     subject: '地上の歩道',
     reason:
-      'No plan draws the pavements between the exits. Each exit has its own patch of street, so an exit with stairs only has no step-free route in the model.',
+      'No plan draws the pavements between the exits. Each exit has its own patch of street; some are drawn longer to keep the 1F plan in one piece, but gaps remain and no link joins two patches. An exit with stairs only has no step-free route in the model.',
     sourceIds: [sapporoMap.id, odoriMap.id],
   },
   {

@@ -325,6 +325,14 @@ describe('Sapporo and Odori Stations', () => {
     for (const { ordinal } of data.levels) {
       expect(floorLayout(data, ordinal, data.planNorth)?.blocks.length).toBeGreaterThan(0);
     }
+    // Street level is one drawing, although the pavements of the exits are not linked to each other.
+    expect(floorLayout(data, 0, data.planNorth).blocks).toHaveLength(1);
+    const pavement = /-exit-[^/]*-street$/;
+    expect(
+      data.links.filter(
+        ({ fromPlaceId, toPlaceId }) => pavement.test(fromPlaceId) && pavement.test(toPlaceId),
+      ),
+    ).toEqual([]);
     const facilities = [...data.places, ...data.links];
     for (const locale of ['zh', 'ja', 'en'] as const) {
       const names = facilities.map(({ names }) => names[locale]);

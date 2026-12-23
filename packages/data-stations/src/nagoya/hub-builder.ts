@@ -398,7 +398,8 @@ export function createHubBuilder<Floor extends string>({
     /**
      * A numbered street exit: a small patch of street with the exit in the middle, the stair head beside
      * it and, where the plan shows one, a lift on the other side. The patches are not joined, because no
-     * station plan draws the streets between them.
+     * station plan draws the streets between them. `pavement` draws a longer patch than the default one;
+     * it still belongs to this exit alone and joins nothing.
      */
     function exit(
       slug: string,
@@ -408,6 +409,7 @@ export function createHubBuilder<Floor extends string>({
       [x, z]: Point,
       stairs: { at: Point; flights?: readonly Flight[] } | null,
       liftNote?: { hoursNote?: string; note?: string },
+      pavement: Bounds = [x - 2.4, z - 1.5, x + 2.4, z + 1.5],
     ) {
       const [lowFloor, street] = floors;
       const patch = area(
@@ -416,7 +418,7 @@ export function createHubBuilder<Floor extends string>({
         'unpaid',
         'passage',
         joined(label, names('地上', 'street level', '地面'), ' '),
-        [x - 2.4, z - 1.5, x + 2.4, z + 1.5],
+        pavement,
       );
       entrance(slug, patch, label, [x, z]);
       if (stairs) {

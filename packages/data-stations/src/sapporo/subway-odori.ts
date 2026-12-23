@@ -1,5 +1,5 @@
 import type { FareZone, LocalizedNames, SkId } from '@senkiro/contracts';
-import { names, platformNames, track } from '../nagoya/hub-builder.ts';
+import { type Bounds, names, platformNames, track } from '../nagoya/hub-builder.ts';
 import { lines, odoriMap, odoriSector, subwayPaid, wikipedia } from './sources.ts';
 import { directions, nambokuHall, platformDoors } from './subway-sapporo.ts';
 
@@ -662,6 +662,20 @@ for (const [slug, low, high, ja, en, zh] of [
 const exitName = (number: string) =>
   names(`大通 ${number}番出入口`, `Odori Exit ${number}`, `大通 ${number} 号出入口`);
 const street = ['B1F', '1F'] as const;
+/** Longer pavements, drawn for the same reason and with the same gaps as at Sapporo. */
+const pavements: Record<string, Bounds> = {
+  '1': [-75.4, 127.5, -70.6, 133.5],
+  '2': [-66, 122, -50, 125],
+  '5': [-44.4, 109, -39.6, 125],
+  '6': [-14.4, 113.5, -9.6, 120],
+  '10': [-44.4, 130, -39.6, 143],
+  '16': [-4.5, 122, 8.4, 125],
+  '23': [30.6, 136.5, 40, 139.5],
+  '24': [45.5, 136.5, 53.4, 139.5],
+  '27': [59.6, 122, 64.4, 131],
+  '31': [51.6, 113.5, 56.4, 119.5],
+  '34': [50.6, 152, 55.4, 157.5],
+};
 for (const [number, below, at, low] of [
   ['1', main, [-73, 132], [-68, 132]],
   ['2', main, [-57, 123.5], [-57, 129.2]],
@@ -685,12 +699,30 @@ for (const [number, below, at, low] of [
   ['35', southEastWay, [31, 149], [38, 149]],
   ['36', southEastWay, [31, 156], [38, 156]],
 ] as const) {
-  exit(`subway-odori-exit-${number}`, below, street, exitName(number), at, { at: low });
+  exit(
+    `subway-odori-exit-${number}`,
+    below,
+    street,
+    exitName(number),
+    at,
+    { at: low },
+    undefined,
+    pavements[number],
+  );
 }
-exit('subway-odori-exit-31', northEastWay, street, exitName('31'), [54, 115], {
-  at: [47, 115],
-  flights: ['stairs', 'escalator'],
-});
+exit(
+  'subway-odori-exit-31',
+  northEastWay,
+  street,
+  exitName('31'),
+  [54, 115],
+  {
+    at: [47, 115],
+    flights: ['stairs', 'escalator'],
+  },
+  undefined,
+  pavements['31'],
+);
 exit('subway-odori-exit-14', main, street, exitName('14'), [-9, 137.5], { at: [-11.5, 134.5] }, {});
 exit('subway-odori-exit-14b', main, street, exitName('14B'), [-3, 137.5], null, {});
 exit(

@@ -1,5 +1,5 @@
 import type { FareZone } from '@senkiro/contracts';
-import { names, platformNames, track } from '../nagoya/hub-builder.ts';
+import { type Bounds, names, platformNames, track } from '../nagoya/hub-builder.ts';
 import { southEast, southWest } from './public.ts';
 import {
   accessGuide,
@@ -313,6 +313,21 @@ lift('subway-sapporo-toho-lift', onToho('南改札口', 'South Gate', '南检票
 const exitName = (number: string) =>
   names(`さっぽろ ${number}番出入口`, `Sapporo Exit ${number}`, `札幌 ${number} 号出入口`);
 const street = ['B1F', '1F'] as const;
+/**
+ * Pavement drawn longer than the default patch, so that the 1F plan stays one drawing. Position and
+ * length are schematic. A gap always remains between two patches and no link joins them.
+ */
+const pavements: Record<string, Bounds> = {
+  '9': [-14.4, 90, -9.6, 109],
+  '10': [-44.4, 88, -39.6, 104],
+  '13': [-5, 83.5, 19, 86.5],
+  '16': [50.6, 49, 55.4, 62],
+  '19': [29.6, 70.5, 34.4, 79.5],
+  '21': [50.6, 89, 55.4, 97.5],
+  '22': [50.6, 102.5, 55.4, 109],
+  '23': [50.6, 67, 55.4, 84],
+  '24': [22.6, 95, 27.4, 101],
+};
 
 /** Exits 2 and 18 lead into the shops under the JR station, not to the street. */
 entrance('subway-sapporo-exit-2', southWest, exitName('2'), [-30.5, 57]);
@@ -338,14 +353,38 @@ for (const [number, at, low, flights] of [
   ['10', [-42, 101], [-35.5, 101], ['stairs']],
   ['9', [-12, 101], [-20, 101], ['stairs']],
 ] as const) {
-  exit(`subway-sapporo-exit-${number}`, nambokuHall, street, exitName(number), at, {
-    at: low,
-    flights,
-  });
+  exit(
+    `subway-sapporo-exit-${number}`,
+    nambokuHall,
+    street,
+    exitName(number),
+    at,
+    { at: low, flights },
+    undefined,
+    pavements[number],
+  );
 }
-exit('subway-sapporo-exit-13', corridor, street, exitName('13'), [6, 85], { at: [6, 91.2] });
+exit(
+  'subway-sapporo-exit-13',
+  corridor,
+  street,
+  exitName('13'),
+  [6, 85],
+  { at: [6, 91.2] },
+  undefined,
+  pavements['13'],
+);
 exit('subway-sapporo-exit-14', corridor, street, exitName('14'), [27, 88.5], { at: [25, 91] }, {});
-exit('subway-sapporo-exit-24', corridor, street, exitName('24'), [25, 99.5], null, {});
+exit(
+  'subway-sapporo-exit-24',
+  corridor,
+  street,
+  exitName('24'),
+  [25, 99.5],
+  null,
+  {},
+  pavements['24'],
+);
 exit(
   'subway-sapporo-exit-15',
   tohoNorthWay,
@@ -366,12 +405,27 @@ for (const [number, at, low, flights] of [
   ['21', [53, 96], [46.5, 96], ['stairs', 'escalator']],
   ['22', [53, 104], [46.5, 100.5], ['stairs']],
 ] as const) {
-  exit(`subway-sapporo-exit-${number}`, tohoHall, street, exitName(number), at, {
-    at: low,
-    flights,
-  });
+  exit(
+    `subway-sapporo-exit-${number}`,
+    tohoHall,
+    street,
+    exitName(number),
+    at,
+    { at: low, flights },
+    undefined,
+    pavements[number],
+  );
 }
-exit('subway-sapporo-exit-23', tohoHall, street, exitName('23'), [53, 80], { at: [47, 77.5] }, {});
+exit(
+  'subway-sapporo-exit-23',
+  tohoHall,
+  street,
+  exitName('23'),
+  [53, 80],
+  { at: [47, 77.5] },
+  {},
+  pavements['23'],
+);
 
 /** Exit 18: the way JR and the city opened on 15 May 2024. */
 export const jrTohoLink = sector([sapporoMap.id, jrTohoWay.id]);
