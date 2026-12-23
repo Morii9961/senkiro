@@ -2,6 +2,7 @@ import { Link } from '@tanstack/react-router';
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { useAppSearch, useMessages } from '../app/hooks.ts';
 import { applySearchPatch, type JourneyView, parseWebSearch } from '../app/search.ts';
+import entry from '../features/passes/entry.module.css';
 import { useJourneyRevision } from '../features/profile/journey-revision.ts';
 import { JOURNEY_WEB } from '../i18n/journey-web.ts';
 import { SlotBoundary, useShellSlots } from '../slots/slots.tsx';
@@ -13,17 +14,21 @@ const WebJourneyViews = lazy(() =>
   })),
 );
 
+const PassViews = lazy(() => import('../features/passes/PassViews.tsx'));
+
 const NewRidesNotice = lazy(() => import('../features/profile/NewRidesNotice.tsx'));
 
 /** A form for a new or changed ride: reading the journey again would discard its input. */
 const isEditingRide = () =>
   document.querySelector('[data-journey-workspace] :is(input, select, textarea)') !== null;
 
-/** `undefined` is the ride log; `record` opens it with the composer. */
-const TABS: readonly {
+interface Tab {
   view: JourneyView | undefined;
-  key: 'journey' | 'footprint' | 'museum' | 'vehicles';
-}[] = [
+  key: 'journey' | 'footprint' | 'museum' | 'vehicles' | 'passes';
+}
+
+/** `undefined` is the ride log; `record` opens it with the composer. */
+const TABS: readonly Tab[] = [
   { view: undefined, key: 'journey' },
   { view: 'footprint', key: 'footprint' },
   { view: 'museum', key: 'museum' },
@@ -41,7 +46,7 @@ export function JourneyModule() {
   const m = useMessages();
   const copy = JOURNEY_WEB[lang];
   const { localDbStatusProbe: LocalDbStatusProbe } = useShellSlots();
-  const current = view === 'record' ? undefined : view;
+  const current = view === 'record' ? undefined : view === 'payback' ? 'passes' : view;
   // A sync that brought in rides of other devices: show them, but never over unsaved input.
   const revision = useJourneyRevision((state) => state.revision);
   const [shown, setShown] = useState(revision);
@@ -50,34 +55,46 @@ export function JourneyModule() {
       setShown(revision);
     }
   }, [revision]);
+  const tab = ({ view: target, key }: Tab) => (
+    <li key={key}>
+      <Link
+        to="/"
+        search={(prev) =>
+          applySearchPatch(parseWebSearch(prev), {
+            view: target,
+            vehicle: undefined,
+            pass: undefined,
+          })
+        }
+        className={styles.tab}
+        data-journey-tab={target ?? 'log'}
+        aria-current={current === target ? 'page' : undefined}
+      >
+        {copy[key]}
+      </Link>
+    </li>
+  );
   return (
     <div className={styles.stack}>
-      {region === 'kansai' ? (
-        <nav aria-label={copy.sectionsLabel}>
-          <ul className={styles.tabs}>
-            {TABS.map((tab) => (
-              <li key={tab.key}>
-                <Link
-                  to="/"
-                  search={(prev) =>
-                    applySearchPatch(parseWebSearch(prev), { view: tab.view, vehicle: undefined })
-                  }
-                  className={styles.tab}
-                  data-journey-tab={tab.view ?? 'log'}
-                  aria-current={current === tab.view ? 'page' : undefined}
-                >
-                  {copy[tab.key]}
-                </Link>
-              </li>
-            ))}
+      <div className={styles.tabs}>
+        {region === 'kansai' ? (
+          <nav aria-label={copy.sectionsLabel} className={entry.group}>
+            <ul>{TABS.map(tab)}</ul>
+          </nav>
+        ) : null}
+        <nav aria-label={copy.passes} className={entry.group}>
+          <ul>
+            {/* Without the rides of Kansai the log is the way back from the passes. */}
+            {region === 'kansai' ? null : tab({ view: undefined, key: 'journey' })}
+            {tab({ view: 'passes', key: 'passes' })}
           </ul>
         </nav>
-      ) : null}
+      </div>
       <Suspense fallback={<p role="status">{copy.loading}</p>}>
-        {shown === revision ? null : (
+        {shown === revision || current === 'passes' ? null : (
           <NewRidesNotice lang={lang} onShow={() => setShown(revision)} />
         )}
-        <WebJourneyViews key={shown} />
+        {current === 'passes' ? <PassViews /> : <WebJourneyViews key={shown} />}
       </Suspense>
       {view === undefined || view === 'record' ? (
         // Phase 3.5 UI: diagnostics fold by default; shown only on the log and record views.
