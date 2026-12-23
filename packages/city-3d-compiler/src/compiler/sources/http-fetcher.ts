@@ -19,7 +19,7 @@ export interface HttpFetcherOptions {
   readonly onRequest?: (info: { url: string; range: ByteRange | null; bytes: number }) => void;
 }
 
-const DEFAULT_USER_AGENT = 'senkiro-city-3d-compiler/0 (offline city pack compiler)';
+const DEFAULT_USER_AGENT = 'city-pack-compiler/0';
 
 function cacheKey(url: string, range: ByteRange | null): string {
   const h = createHash('sha256')
