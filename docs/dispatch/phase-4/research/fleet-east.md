@@ -2,7 +2,7 @@
 
 查阅日期统一为 **2026-12-23**。照片只在浏览器中查看，没有下载入库。本文补充 [首批资料](fleet-batch-1.md)，未写到的项目以首批资料为准。
 
-**进度**：首批三款缺口（第 1–3 节）已查完；第二批按第 4 节起逐款续写，已写到 第 4 节（Y500）。查不到的项标 `null`。
+**进度**：首批三款缺口（第 1–3 节）已查完；第二批按第 4 节起逐款续写，已写到 第 5 节（E233-3000）。查不到的项标 `null`。
 
 链接核对：Commons 条目的作者与许可经 Commons API 返回。本文全部 URL 的请求结果见 [单元报告](../../reports/p4-w0-fleet-east.md)。
 
@@ -287,3 +287,41 @@ Commons 上没有看到完全正对的照片；完全正对用 §1.1 的 065（�
 - 默认画面：各停 元町・中華街。车次号 `null`，没有与公开时刻表核对。
 - 与 R2 模板（4 门长座 20 m 车）：门数、座席、车长级别一致；需改前面造型（贯通门偏置、大曲面 FRP）、涂装图案、车外屏（两窗或单窗 LCD）、车宽 2,800。
 - **开工判断：资料够建模。** 缺驾驶室与车底；门宽、台车尺寸没有数字。
+
+---
+
+# 5. E233-3000 差异补充
+
+车体、尺寸、编组、座席见 [首批资料 §4](fleet-batch-1.md)。本节只补屏幕、车顶和订正。
+
+## 5.1 订正：车内屏是 LED，不是液晶
+
+首批资料 §4.2 把 [3000 番台车内照](https://commons.wikimedia.org/wiki/File:JR_East_E233-3000_-_inside_-_sep_18_2016.jpg)（Nesnad · CC BY-SA 4.0）记为「门上液晶」。放大后是**橙色点阵 LED**。另两张同样：[门上 LED](https://commons.wikimedia.org/wiki/File:JRE_E233-3000_Door-LED.jpg)（Shokawasharyo-commons · CC BY-SA 3.0，2008）、[车内显示 2022](https://commons.wikimedia.org/wiki/File:Series-E233-3000_Inside_Display.jpg)（MaedaAkihiko · CC BY-SA 4.0）：门上一块单行 LED（如「宇都宮」），下面是纸质线路图。2022 年之后是否改装 `null`。
+
+## 5.2 侧面方向幕各帧
+
+全彩 LED 圆角横屏。左侧为种别色块，右上行先 +「行」，右下第二行。
+
+| 帧 | 种别块 | 上行 | 下行 | 照片 · 作者 · 许可 |
+|---|---|---|---|---|
+| 次站 | 红底白字「快速 / アクティー」 | 「熱海　行」白 | 「次は横浜」黄 | [アクティー](https://commons.wikimedia.org/wiki/File:JRE_E233-3000_LED.jpg) · Shokawasharyo-commons · CC BY-SA 3.0（列车类别现已停运，勿用作默认） |
+| 次站 | 蓝底白字「普通」 | 「宇都宮行」 | 「次は尾久」黄 | [宇都宮行](https://commons.wikimedia.org/wiki/File:JRE_E233-3000_LED_Utsunomiya_Line.jpg) · East Japan · CC BY-SA 3.0 |
+| 路线名 | 浅底「普通」 | 「宇都宮線」单行大字（青绿） | — | [路线名与行先](https://commons.wikimedia.org/wiki/File:JRE_seriesE233train_type3000_LEDdirectioninfomationboard_forkuroiso.jpg) · E3uematsu · CC BY-SA 3.0 |
+| 行先 + 英文 | 同上 | 「黒　磯」 | 「Kuroiso」 | 同上 |
+
+轮换顺序与停留秒数：`null`。
+
+## 5.3 前面方向幕
+
+窗内上部全彩 LED。[上野东京线帧](https://commons.wikimedia.org/wiki/File:Ueno_tokyo_line_E233_the_front_indicate.JPG)（Toshinori baba · CC BY-SA 4.0，2015）：左侧种别框，右侧两行「上野東京ライン / 東海道線直通」浅色字。其余斜前照片（[E11](https://commons.wikimedia.org/wiki/File:Series-E233-3000-E11.jpg)、[E6](https://commons.wikimedia.org/wiki/File:Series-E233-3000-E6.jpg)，MaedaAkihiko · CC BY-SA 4.0）受快门频闪影响读不全。行先单帧：`null`。前窗左下另有小窗显示编成号与车次号。
+
+## 5.4 车顶与前面
+
+- [受电弓与车顶](https://commons.wikimedia.org/wiki/File:JR_East_E233_pantograph_PS33D_M3403_20260213-IMG_1227.jpg)（SEMISAYAMASHI · CC BY-SA 4.0，2026-02）：PS33D 单臂弓、三只支持绝缘子、母线管，车顶灰色波纹板，两侧肩部有绿带。
+- 前面（E11 等照片）：黑色大前窗；窗下橙上绿下两条通宽横带；「EAST JAPAN RAILWAY COMPANY」字与 JR 标记（商标图形）；下部白色排障器两块。
+
+## 5.5 默认画面与开工判断
+
+- 默认画面：普通 小金井行，车次 **2548Y**（U626 编成）。出处是 [2026-04-16 的照片标题](https://commons.wikimedia.org/wiki/File:Treinstel_E233_U626_als_een_stoptrein_naar_Koganei_%28treinnummer%EF%BC%9A_2548Y%29_rijdt_in_de_bocht_tussen_Ikebukuro_en_%C5%8Ctsuka%2C_-16_april_2026_17%EF%BC%9A47.jpg)（トトト · CC BY-SA 2.1 JP；车次没有另对时刻表）。
+- 手册 §1.2 没有 E233-3000 条目；§1.2 的 E233-0「左色块 + 右大字」版式与 3000 实拍一致。
+- **开工判断：资料够建模**（与首批判断一致）。
