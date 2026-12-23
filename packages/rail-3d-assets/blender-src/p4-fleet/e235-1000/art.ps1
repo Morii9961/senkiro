@@ -34,9 +34,9 @@ Save-Art 'front'
 # Every screen with text shows its default frame from displays.json. Tail-lamp blocks are geometry.
 Save-DefaultFrames
 
-function Add-Dial($x,$y,$d,$max,$step,$value,$unit){
-    Add-Disc $x $y $d 'a9dcb4'
-    Add-Disc $x $y ($d-12) 'bfe8c6'
+function Add-Dial($x,$y,$d,$max,$step,$value,$unit,$needle='141a16'){
+    Add-Disc $x $y $d '4c9a6a'
+    Add-Disc $x $y ($d-12) '5aac78'
     $n=[int]($max/$step)
     for($i=0;$i -le $n*2;$i++){
         $a=(135+270*$i/($n*2))*[math]::PI/180
@@ -45,15 +45,15 @@ function Add-Dial($x,$y,$d,$max,$step,$value,$unit){
         if($i%2 -eq 0){Write-Centered "$([int]($i/2*$step))" ($x+[math]::Cos($a)*$d*.29-60) ($y+[math]::Sin($a)*$d*.29-$d*.055) 120 ($d*.075) '10281c'}
     }
     $a=(135+270*$value/$max)*[math]::PI/180
-    Add-Stroke $x $y ($x+[math]::Cos($a)*$d*.40) ($y+[math]::Sin($a)*$d*.40) ($d*.022) 'c03020'
+    Add-Stroke $x $y ($x+[math]::Cos($a)*$d*.40) ($y+[math]::Sin($a)*$d*.40) ($d*.03) $needle
     Add-Disc $x $y ($d*.09) '20302a'
     Write-Centered $unit ($x-100) ($y+$d*.27) 200 ($d*.07) '10281c'
 }
 # Left cab screen: two voltmeters, brake pressure, speed and one red lamp, as photographed.
 New-Canvas 1280 776 '0b0f0e'
-Add-Dial 200 170 230 2000 500 1500 'V'
-Add-Dial 520 180 230 120 30 100 'V'
-Add-Dial 330 540 400 1000 200 760 'kPa'
+Add-Dial 200 170 230 2000 500 1080 'V'
+Add-Dial 520 180 230 120 30 72 'V'
+Add-Dial 330 540 400 1000 200 760 'kPa' 'c8402c'
 Add-Dial 890 500 500 160 20 0 'km/h'
 Add-Block 1040 70 84 130 'd23a1e'
 Save-Art 'speed'

@@ -57,6 +57,13 @@
       "date": "published 2020-12-12",
       "shows": "Press preview: front 普通/Local JO 横須賀線 with every dot visible, side 横須賀線 and 久里浜 行, door screens at 東京"
     },
+    "f-1611s": {
+      "url": "https://commons.wikimedia.org/wiki/File:E235-1000.jpg",
+      "author": "Sakurayama 7",
+      "licence": "CC BY-SA 4.0",
+      "date": "2021-10-09",
+      "shows": "Front of 1611S: 普通/Local, JO, 横須賀線"
+    },
     "j12": {
       "url": "https://commons.wikimedia.org/wiki/File:JRE_Series-E235-1000_J12.jpg",
       "author": "MaedaAkihiko",
@@ -243,7 +250,7 @@
             "lineEn": "Yokosuka Line"
           },
           "seconds": null,
-          "source": ["traicy"],
+          "source": ["traicy", "f-1611s"],
           "zones": [
             { "rect": [36, 0, 58, 48], "color": "067a3c" },
             { "rect": [94, 35, 158, 13], "color": "02050c", "to": "0c3fb0" }
