@@ -4,6 +4,7 @@ import {
   parseRoutePlaceRef,
   type RouteItinerary,
   type RouteQuery,
+  type TicketType,
 } from '@senkiro/contracts';
 import { formatTemplate } from '@senkiro/ui-kit';
 import { type FormEvent, useState } from 'react';
@@ -20,6 +21,7 @@ import {
   todayInJapan,
 } from '../route/route-query.ts';
 import { useRoutePlan } from '../route/use-route-plan.ts';
+import { TicketTypeSelect } from './PassParts.tsx';
 import type { PassCopy } from './pass-messages.ts';
 import styles from './passes.module.css';
 import { useTrip } from './trip-store.ts';
@@ -35,6 +37,7 @@ export function AddRoute({ copy, lang }: { copy: PassCopy; lang: Locale }) {
   const [to, setTo] = useState<string>();
   const [date, setDate] = useState(todayInJapan);
   const [time, setTime] = useState('');
+  const [ticketType, setTicketType] = useState<TicketType>('ic_card');
   const [query, setQuery] = useState<RouteQuery | null>(null);
   const [added, setAdded] = useState<string | null>(null);
   const plan = useRoutePlan(routeService, query, 0);
@@ -52,22 +55,23 @@ export function AddRoute({ copy, lang }: { copy: PassCopy; lang: Locale }) {
       region: 'kansai',
       origin,
       destination,
+      ticketType,
       time: time === '' ? { kind: 'any_time', date } : { kind: 'depart_at', date, time },
     });
   };
   const addRoute = (itinerary: RouteItinerary, asked: RouteQuery) => {
-    const { time: when, ticketType } = asked;
+    const { time: when } = asked;
     add([
       {
         date: when.date,
         time: when.kind === 'any_time' ? null : when.time,
-        ticketType,
+        ticketType: asked.ticketType,
         source: 'route',
         rides: fareRequestOf(
           itinerary,
           selectionFromFare(itinerary, itinerary.fare),
           when.date,
-          ticketType,
+          asked.ticketType,
         ).rides,
       },
     ]);
@@ -122,6 +126,7 @@ export function AddRoute({ copy, lang }: { copy: PassCopy; lang: Locale }) {
               onChange={({ target }) => setTime(target.value)}
             />
           </label>
+          <TicketTypeSelect value={ticketType} onChange={setTicketType} lang={lang} />
           <button
             type="submit"
             className={styles.action}
@@ -142,7 +147,7 @@ export function AddRoute({ copy, lang }: { copy: PassCopy; lang: Locale }) {
         </p>
       ) : plan.status === 'done' && itineraries.length === 0 ? (
         <p className={styles.text} role="status">
-          {trip.noRoute}
+          {plan.result.status === 'OK' ? trip.noRoute : routeCopy.state.status[plan.result.status]}
         </p>
       ) : null}
       {plan.status !== 'done' || itineraries.length === 0 ? null : (

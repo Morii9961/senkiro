@@ -39,6 +39,8 @@ import {
 import {
   buildRouteNetwork,
   hubTransferProfiles,
+  type LuggageEffort,
+  luggageEffort,
   planRoute,
   type RouteNetwork,
 } from '@senkiro/route-engine';
@@ -118,8 +120,10 @@ export type PlanPreference = { kind: 'luggage' } | { kind: 'pass'; passId: PassI
 
 export interface PassPlan {
   result: RoutePlanResult;
-  /** Empty for the luggage preference. */
+  /** For a pass, in the order of the itineraries; empty for luggage. */
   verdicts: PassRouteVerdict[];
+  /** For luggage, in the order of the itineraries; empty for a pass. */
+  efforts: LuggageEffort[];
 }
 
 export interface PassService {
@@ -613,7 +617,7 @@ export function createPassEngine(data: PassEngineData): PassService {
               },
       });
       if (preference.kind === 'luggage') {
-        return { result, verdicts: [] };
+        return { result, verdicts: [], efforts: result.itineraries.map(luggageEffort) };
       }
       const judgedRoutes = result.itineraries.map((itinerary) => ({
         itinerary,
@@ -623,6 +627,7 @@ export function createPassEngine(data: PassEngineData): PassService {
       return {
         result: { ...result, itineraries: judgedRoutes.map(({ itinerary }) => itinerary) },
         verdicts: judgedRoutes.map(({ verdict }) => verdict),
+        efforts: [],
       };
     },
   };

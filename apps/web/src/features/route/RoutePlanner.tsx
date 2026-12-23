@@ -28,6 +28,7 @@ import { useAppSearch, useMessages, useUpdateSearch } from '../../app/hooks.ts';
 import type { LegacyFareArrival } from '../../app/legacy-arrival.ts';
 import { useShellSlots } from '../../slots/slots.tsx';
 import { useShellUi } from '../../state/ui-store.ts';
+import type { PassPlan } from '../passes/pass-engine.ts';
 import {
   canQuoteOrdinaryFare,
   type OrdinaryFareInputs,
@@ -45,13 +46,13 @@ import styles from './route.module.css';
 import { ENDPOINT_COPY } from './route-endpoint-copy.ts';
 import { ROUTE_COPY, type RouteCopy } from './route-messages.ts';
 import { useRoutePlaces } from './route-places.ts';
+import { routeQueryOf, timeModeOf, todayInJapan, type UrlTimeMode } from './route-query.ts';
 import {
-  queryKey,
-  routeQueryOf,
-  timeModeOf,
-  todayInJapan,
-  type UrlTimeMode,
-} from './route-query.ts';
+  type PreferredPlanState,
+  preferenceOf,
+  preferredKey,
+  usePreferredPlan,
+} from './use-preferred-plan.ts';
 import { useRoutePlan } from './use-route-plan.ts';
 
 type LookupMode = 'plan' | 'ordinary';
@@ -145,7 +146,14 @@ export function RoutePlanner({
     [search, today, ordinary, clearFrom, clearTo],
   );
   const fareInputs = { from, to, date: input.date ?? today };
-  const plan = useRoutePlan(connected ? routeService : undefined, query, nonce);
+  const preference = preferenceOf(search);
+  const ordinaryPlan = useRoutePlan(
+    connected && preference === null ? routeService : undefined,
+    query,
+    nonce,
+  );
+  const preferredPlan = usePreferredPlan(connected ? preference : null, query, nonce);
+  const plan = preference === null ? ordinaryPlan : preferredPlan;
   const timeMode = timeModeOf(search);
 
   useEffect(() => {
@@ -417,7 +425,7 @@ export function RoutePlanner({
           hasQuery={query !== null}
           samePlace={query !== null && search.from === search.to}
           plan={plan}
-          planKey={queryKey(query)}
+          planKey={preferredKey(preference, query)}
           onOpenOrdinaryFare={openOrdinaryFare}
         />
       )}
@@ -431,7 +439,7 @@ interface PlannerBodyProps {
   regionName: string;
   hasQuery: boolean;
   samePlace: boolean;
-  plan: ReturnType<typeof useRoutePlan>;
+  plan: PreferredPlanState;
   /** Key of the query on screen; a result for an older query is never shown. */
   planKey: string;
   onOpenOrdinaryFare: (seed: OrdinaryFareInputs) => void;
@@ -485,15 +493,24 @@ function PlannerBody({
       </p>
     );
   }
-  return <PlanOutcome result={plan.result} copy={copy} onOpenOrdinaryFare={onOpenOrdinaryFare} />;
+  return (
+    <PlanOutcome
+      result={plan.result}
+      preferred={plan.preferred}
+      copy={copy}
+      onOpenOrdinaryFare={onOpenOrdinaryFare}
+    />
+  );
 }
 
 function PlanOutcome({
   result,
+  preferred,
   copy,
   onOpenOrdinaryFare,
 }: {
   result: RoutePlanResult;
+  preferred: PassPlan | undefined;
   copy: RouteCopy;
   onOpenOrdinaryFare: (seed: OrdinaryFareInputs) => void;
 }) {
@@ -508,5 +525,7 @@ function PlanOutcome({
       </div>
     );
   }
-  return <RouteResults result={result} onOpenOrdinaryFare={onOpenOrdinaryFare} />;
+  return (
+    <RouteResults result={result} preferred={preferred} onOpenOrdinaryFare={onOpenOrdinaryFare} />
+  );
 }

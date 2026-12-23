@@ -44,7 +44,7 @@ interface TripState {
   entries: TripEntry[];
   conditions: TripConditions;
   add: (entries: readonly Omit<TripEntry, 'id'>[]) => void;
-  change: (id: string, patch: Partial<Pick<TripEntry, 'date' | 'time'>>) => void;
+  change: (id: string, patch: Partial<Pick<TripEntry, 'date' | 'time' | 'ticketType'>>) => void;
   /** Puts changed entries in order. Not while a date is typed: its row would move away. */
   settle: () => void;
   chooseTrain: (id: string, service: RideService) => void;

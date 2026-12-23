@@ -9,14 +9,14 @@ import {
   type PassTripRequest,
 } from '@senkiro/contracts';
 import { formatTemplate, SegmentedControl, VisuallyHidden } from '@senkiro/ui-kit';
-import { useDeferredValue, useEffect, useId, useState } from 'react';
+import { Fragment, useDeferredValue, useEffect, useId, useState } from 'react';
 import { useAppSearch } from '../../app/hooks.ts';
 import type { AtlasIndex } from '../atlas/atlas-index.ts';
 import { stationName, useRoutePlaces } from '../route/route-places.ts';
 import { todayInJapan } from '../route/route-query.ts';
 import { AddRecords } from './AddRecords.tsx';
 import { AddRoute } from './AddRoute.tsx';
-import { Reason, TaskNotice, Yen } from './PassParts.tsx';
+import { Reason, TaskNotice, TicketTypeSelect, Yen } from './PassParts.tsx';
 import type { PassComparisonView, PassSheet } from './pass-engine.ts';
 import { passName } from './pass-format.ts';
 import { type PassCopy, yen } from './pass-messages.ts';
@@ -172,6 +172,11 @@ function Entry({
             onBlur={settle}
           />
         </label>
+        <TicketTypeSelect
+          value={entry.ticketType}
+          onChange={(ticketType) => change(entry.id, { ticketType })}
+          lang={lang}
+        />
         {trains === undefined || trains.length < 2 ? null : (
           <label className={styles.field}>
             {trip.train}
@@ -384,7 +389,17 @@ function Comparison({
         });
   };
   const { singleTickets } = comparison;
-  const useful = comparison.options.filter(isOfUse).sort(byCost);
+  // A pass sold in several lengths takes one row; its other versions are folded away below it.
+  const families = new Map<string, [PassOption, ...PassOption[]]>();
+  for (const option of comparison.options.filter(isOfUse).sort(byCost)) {
+    const id = sheets.get(option.passId)?.familyId ?? option.passId;
+    const family = families.get(id);
+    if (family === undefined) {
+      families.set(id, [option]);
+    } else {
+      family.push(option);
+    }
+  }
   const useless = comparison.options.filter((option) => !isOfUse(option));
   const items = (list: readonly PassCostItem[]) => (
     <ul className={styles.rows}>
@@ -419,6 +434,90 @@ function Comparison({
       })}
     </ul>
   );
+  const optionRow = (option: PassOption) => {
+    const sheet = sheets.get(option.passId);
+    if (sheet === undefined) {
+      return null;
+    }
+    const name = passName(sheet, copy, lang);
+    const { eligible } = option.eligibility;
+    const who = <Reason reason={eligibilityReason(option.eligibility, sheet, lang)} copy={copy} />;
+    const first = option.cost.items
+      .flatMap(({ kind, explanation }) => (kind === 'pass_price' ? explanation : []))
+      .map(({ details }) => /^First day of use: (\S+)$/.exec(details ?? '')?.[1])
+      .find((date) => date !== undefined);
+    return (
+      <article key={option.passId} className={styles.option} data-option={option.passId}>
+        <div className={styles.optionHead}>
+          <h4 className={styles.entryTitle}>{name}</h4>
+          <Yen
+            amount={option.cost.totalAmountYen}
+            label={`${name} ${result.total}`}
+            copy={copy}
+            lang={lang}
+            large
+          />
+        </div>
+        <Verdict option={option} copy={copy} lang={lang} />
+        <p className={styles.small} data-eligible={String(eligible)}>
+          {eligible === true
+            ? result.eligible
+            : eligible === false
+              ? result.notEligible
+              : result.unverified}
+          {eligible === false ? (
+            <>
+              {' · '}
+              {who}
+            </>
+          ) : null}
+          {first === undefined ? null : (
+            <>
+              {' · '}
+              {formatTemplate(result.firstDay, { date: first })}
+            </>
+          )}
+        </p>
+        <details className={styles.more}>
+          <summary>
+            {copy.details}
+            <VisuallyHidden> {name}</VisuallyHidden>
+          </summary>
+          <div className={styles.breakdown}>
+            {eligible === 'unverified' ? <p className={styles.text}>{who}</p> : null}
+            <div>
+              <h5 className={styles.subtitle}>{result.items}</h5>
+              {items(option.cost.items)}
+            </div>
+            <div>
+              <h5 className={styles.subtitle}>{result.coverage}</h5>
+              <ul className={styles.rows}>
+                {option.sections.map((section, position) => {
+                  const ends = sectionEnds[option.passId]?.[position];
+                  return (
+                    <li key={section.segmentIds[0]} data-section={section.status}>
+                      <span className={styles.itemText}>
+                        {ends == null
+                          ? legText(section)
+                          : `${station(ends.from)} → ${station(ends.to)}`}
+                        <span className={styles.small}>
+                          <br />
+                          <Reason reason={sectionReason(section, lang)} copy={copy} />
+                        </span>
+                      </span>
+                      <span className={styles.status} data-status={section.status}>
+                        {result.status[section.status]}
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          </div>
+        </details>
+      </article>
+    );
+  };
   return (
     <div data-comparison="">
       <article className={styles.option} data-option="single">
@@ -440,88 +539,17 @@ function Comparison({
           {items(singleTickets.items)}
         </details>
       </article>
-      {useful.map((option) => {
-        const sheet = sheets.get(option.passId);
-        if (sheet === undefined) {
-          return null;
-        }
-        const name = passName(sheet, copy, lang);
-        const { eligible } = option.eligibility;
-        const first = option.cost.items
-          .flatMap(({ kind, explanation }) => (kind === 'pass_price' ? explanation : []))
-          .map(({ details }) => /^First day of use: (\S+)$/.exec(details ?? '')?.[1])
-          .find((date) => date !== undefined);
-        return (
-          <article key={option.passId} className={styles.option} data-option={option.passId}>
-            <div className={styles.optionHead}>
-              <h4 className={styles.entryTitle}>{name}</h4>
-              <Yen
-                amount={option.cost.totalAmountYen}
-                label={`${name} ${result.total}`}
-                copy={copy}
-                lang={lang}
-                large
-              />
-            </div>
-            <Verdict option={option} copy={copy} lang={lang} />
-            <p className={styles.small} data-eligible={String(eligible)}>
-              {eligible === true
-                ? result.eligible
-                : eligible === false
-                  ? result.notEligible
-                  : result.unverified}
-              {eligible === true ? null : (
-                <>
-                  {' · '}
-                  <Reason reason={eligibilityReason(option.eligibility, sheet, lang)} copy={copy} />
-                </>
-              )}
-              {first === undefined ? null : (
-                <>
-                  {' · '}
-                  {formatTemplate(result.firstDay, { date: first })}
-                </>
-              )}
-            </p>
-            <details className={styles.more}>
-              <summary>
-                {copy.details}
-                <VisuallyHidden> {name}</VisuallyHidden>
-              </summary>
-              <div className={styles.breakdown}>
-                <div>
-                  <h5 className={styles.subtitle}>{result.items}</h5>
-                  {items(option.cost.items)}
-                </div>
-                <div>
-                  <h5 className={styles.subtitle}>{result.coverage}</h5>
-                  <ul className={styles.rows}>
-                    {option.sections.map((section, position) => {
-                      const ends = sectionEnds[option.passId]?.[position];
-                      return (
-                        <li key={section.segmentIds[0]} data-section={section.status}>
-                          <span className={styles.itemText}>
-                            {ends == null
-                              ? legText(section)
-                              : `${station(ends.from)} → ${station(ends.to)}`}
-                            <span className={styles.small}>
-                              <br />
-                              <Reason reason={sectionReason(section, lang)} copy={copy} />
-                            </span>
-                          </span>
-                          <span className={styles.status} data-status={section.status}>
-                            {result.status[section.status]}
-                          </span>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </div>
-              </div>
+      {[...families.values()].map(([best, ...others]) => (
+        <Fragment key={best.passId}>
+          {optionRow(best)}
+          {others.length === 0 ? null : (
+            <details className={styles.more} data-variants="">
+              <summary>{formatTemplate(result.variants, { n: String(others.length) })}</summary>
+              {others.map(optionRow)}
             </details>
-          </article>
-        );
-      })}
+          )}
+        </Fragment>
+      ))}
       {useless.length === 0 ? null : (
         <details className={styles.more} data-useless="">
           <summary>{formatTemplate(result.noUse, { n: String(useless.length) })}</summary>

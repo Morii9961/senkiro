@@ -152,6 +152,10 @@ const REASONS: Readonly<Record<string, Pair>> = {
     'このきっぷの金額は分かりません。',
   ],
   'No fare was supplied for this ride.': ['没有这程乘车的票价。', 'この乗車の運賃がありません。'],
+  'Stored-value IC fares do not cover this Shinkansen journey.': [
+    'IC 卡票价不包含新干线，请把这程的票种改成纸质车票。',
+    'IC運賃は新幹線には使えません。この乗車のきっぷの種類を紙のきっぷに変えてください。',
+  ],
   'The fare does not include every charge of this ride.': [
     '票价没有包含这程乘车的全部费用。',
     'この運賃には、この乗車の料金がすべて含まれていません。',

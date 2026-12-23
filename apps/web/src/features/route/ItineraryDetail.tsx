@@ -48,6 +48,8 @@ export interface ItineraryDetailProps {
   onOpenOrdinaryFare: () => void;
   recordLabel?: string;
   onRecordRide?: (view: FareView) => void;
+  /** Further things to do with the itinerary, after «record this ride». */
+  actions?: ReactNode;
   index: AtlasIndex | null;
   lang: Locale;
   copy: RouteCopy;
@@ -71,6 +73,7 @@ export function ItineraryDetail({
   onOpenOrdinaryFare,
   recordLabel,
   onRecordRide,
+  actions,
   index,
   lang,
   copy,
@@ -190,6 +193,7 @@ export function ItineraryDetail({
             {recordLabel}
           </button>
         ) : null}
+        {actions}
       </section>
       <button type="button" className={styles.button} onClick={onClose}>
         {copy.card.collapse}

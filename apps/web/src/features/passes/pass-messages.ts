@@ -137,6 +137,7 @@ export interface PassCopy {
     coverage: string;
     noUse: string;
     noUseHint: string;
+    variants: string;
     status: Record<PassCoverageStatus, string>;
     separate: string;
     open: string;
@@ -173,10 +174,8 @@ export interface PassCopy {
     extraYen: string;
     extraUnknown: string;
     luggageDirect: string;
-    luggageTransfers: string;
     luggageSteps: string;
     luggageStepsUnknown: string;
-    luggageStepFree: string;
     luggageLevels: string;
     luggageLevelsUnknown: string;
     luggageWalking: string;
@@ -338,6 +337,7 @@ const ZH: PassCopy = {
     items: '费用',
     coverage: '每一段的覆盖情况',
     noUse: '没有覆盖这次行程的通票（{n} 种）',
+    variants: '同一种通票的其他 {n} 个版本',
     noUseHint: '这些通票在行程里用不上，所以不列金额。',
     status: {
       covered: '包含',
@@ -398,10 +398,8 @@ const ZH: PassCopy = {
     extraYen: '另付 {yen} 日元',
     extraUnknown: '另付金额未知',
     luggageDirect: '不用换乘',
-    luggageTransfers: '换乘 {n} 次',
     luggageSteps: '{n} 次换乘有台阶',
     luggageStepsUnknown: '{n} 次换乘不清楚有没有电梯',
-    luggageStepFree: '换乘全程无台阶',
     luggageLevels: '换层 {n} 次',
     luggageLevelsUnknown: '{n} 次换乘不清楚要换几层',
     luggageWalking: '换乘步行时间未知',
@@ -565,6 +563,7 @@ const JA: PassCopy = {
     items: '費用',
     coverage: '区間ごとの範囲',
     noUse: 'この旅程で使えないパス（{n}種類）',
+    variants: '同じパスのほかの{n}種類',
     noUseHint: 'これらのパスはこの旅程では使えないため、金額を出していません。',
     status: {
       covered: '範囲内',
@@ -626,10 +625,8 @@ const JA: PassCopy = {
     extraYen: '追加 {yen}円',
     extraUnknown: '追加の金額は不明',
     luggageDirect: '乗換なし',
-    luggageTransfers: '乗換{n}回',
     luggageSteps: '段差のある乗換{n}回',
     luggageStepsUnknown: 'エレベーターが不明な乗換{n}回',
-    luggageStepFree: '乗換はすべて段差なし',
     luggageLevels: '階の移動{n}回',
     luggageLevelsUnknown: '階の移動が不明な乗換{n}回',
     luggageWalking: '乗換の徒歩時間は不明',
@@ -794,6 +791,7 @@ const EN: PassCopy = {
     items: 'Costs',
     coverage: 'Coverage of each section',
     noUse: 'Passes that cover nothing on this trip ({n})',
+    variants: '{n} other versions of this pass',
     noUseHint: 'These passes are of no use on this trip, so no amounts are shown.',
     status: {
       covered: 'Covered',
@@ -855,12 +853,10 @@ const EN: PassCopy = {
     extraYen: '¥{yen} on top',
     extraUnknown: 'Amount on top not known',
     luggageDirect: 'No transfer',
-    luggageTransfers: '{n} transfers',
-    luggageSteps: 'Steps at {n} transfers',
-    luggageStepsUnknown: 'Lifts not checked at {n} transfers',
-    luggageStepFree: 'Step-free at every transfer',
-    luggageLevels: '{n} level changes',
-    luggageLevelsUnknown: 'Level changes not known at {n} transfers',
+    luggageSteps: 'Transfers with steps: {n}',
+    luggageStepsUnknown: 'Transfers where lifts are not checked: {n}',
+    luggageLevels: 'Level changes: {n}',
+    luggageLevelsUnknown: 'Transfers with unknown level changes: {n}',
     luggageWalking: 'Walking time at transfers not known',
     addToTrip: 'Add to the pass comparison',
     addedToTrip: 'Added to the trip of the comparison.',

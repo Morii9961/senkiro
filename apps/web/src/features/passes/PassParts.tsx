@@ -1,8 +1,9 @@
-import type { Locale } from '@senkiro/contracts';
+import type { Locale, TicketType } from '@senkiro/contracts';
 import { formatTemplate, UnknownValue } from '@senkiro/ui-kit';
 import { Link } from '@tanstack/react-router';
 import type { ReactNode } from 'react';
 import { applySearchPatch, parseWebSearch, type SearchPatch } from '../../app/search.ts';
+import { ROUTE_COPY } from '../route/route-messages.ts';
 import { type PassCopy, yen } from './pass-messages.ts';
 import type { ReasonText } from './pass-reasons.ts';
 import styles from './passes.module.css';
@@ -56,6 +57,35 @@ export function Yen({
     <UnknownValue lang={lang} label={label} />
   ) : (
     <Amount text={formatTemplate(copy.yen, { yen: yen(amount) })} large={large === true} />
+  );
+}
+
+/** Paper and IC fares differ, and IC cards are no use on the Shinkansen. */
+export function TicketTypeSelect({
+  value,
+  onChange,
+  lang,
+}: {
+  value: TicketType;
+  onChange: (ticketType: TicketType) => void;
+  lang: Locale;
+}) {
+  const { ticket, tickets } = ROUTE_COPY[lang].form;
+  return (
+    <label className={styles.field}>
+      {ticket}
+      <select
+        className={styles.input}
+        value={value}
+        data-ticket-type=""
+        onChange={({ target }) =>
+          onChange(target.value === 'ordinary_paper' ? 'ordinary_paper' : 'ic_card')
+        }
+      >
+        <option value="ic_card">{tickets.ic}</option>
+        <option value="ordinary_paper">{tickets.paper}</option>
+      </select>
+    </label>
   );
 }
 
