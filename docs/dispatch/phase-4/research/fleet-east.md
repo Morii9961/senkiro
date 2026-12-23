@@ -2,7 +2,7 @@
 
 查阅日期统一为 **2026-12-23**。照片只在浏览器中查看，没有下载入库。本文补充 [首批资料](fleet-batch-1.md)，未写到的项目以首批资料为准。
 
-**进度**：首批三款缺口（第 1–3 节）已查完；第二批按第 4 节起逐款续写，已写到 第 6 节（E353）。查不到的项标 `null`。
+**进度**：首批三款缺口（第 1–3 节）已查完；第二批按第 4 节起逐款续写，已写到 第 7 节（E5、H5）。查不到的项标 `null`。
 
 链接核对：Commons 条目的作者与许可经 Commons API 返回。本文全部 URL 的请求结果见 [单元报告](../../reports/p4-w0-fleet-east.md)。
 
@@ -395,3 +395,89 @@ Commons 上没有看到完全正对的照片；完全正对用 §1.1 的 065（�
 - 默认画面：特急かいじ35号 甲府行 指定席（出自 2021 年实拍；**没有对现行时刻表**，建模前可改用现行车次）。
 - 与 R2 模板：单开门特急车，门、座席、车头、高运转台、车长都要另做。
 - **开工判断：外观与客室资料够建模**；缺驾驶室、车内屏画面、台车近照。
+
+---
+
+# 7. E5 系与 H5 系（东北・北海道新干线）
+
+依据：[日文维基](https://ja.wikipedia.org/wiki/%E6%96%B0%E5%B9%B9%E7%B7%9AE5%E7%B3%BB%E3%83%BBH5%E7%B3%BB%E9%9B%BB%E8%BB%8A)（修订 112190102，CC BY-SA 4.0）与下列 Commons 实拍。
+
+## 7.1 E5 与 H5 的差异
+
+| 项目 | E5（JR 东日本） | H5（JR 北海道） |
+|---|---|---|
+| 中央色带 | はやてピンク `#df3687` | 彩香パープル `#6c5098` |
+| 先头车侧面标记 | はやぶさ图案 | 另一套北海道标记（[实拍](https://commons.wikimedia.org/wiki/File:Shinkansen_H5_Hokkaido%2BHayabusa_logo_%2830701758971%29.jpg)，Cheng-en Cheng · CC BY-SA 2.0；商标图形） |
+| 内装 | 暖色系 | 普通车地板雪花纹；门内侧萌黄色；遮阳帘用绳纹・阿伊努纹样 |
+| 台车代号 | DT209 / TR7008 | N-DT209 系 |
+| 基本结构、座位配置、车体 | 相同 | 相同 |
+
+共通色：上部常盘绿 `#489a83`，下部飞云白 `#d6dad9`。色值出自百科，未对涂料标准核实。
+
+## 7.2 尺寸与编组
+
+| 项目 | 值 |
+|---|---|
+| 车长 | 先头车 26,500 mm，中间车 25,000 mm |
+| 车宽 / 车体高 / 地板高 | 3,350 / 3,650 / 1,300 mm；装受电弓车最大高 4,490 mm |
+| 轨距 | 1,435 mm |
+| 鼻长 | 约 15 m（双尖形） |
+| 台车中心距、固定轴距、轮径、门宽 | `null`（查过日文维基本车条目） |
+| 车体 | 铝合金双层结构；下部全裙板 |
+| 编组 | 10 両（8M2T），定员 723（普通 650、绿色 55、GranClass 18） |
+
+- 9 号车绿色车，10 号车（新函馆北斗端）GranClass。无双层车。
+- 受电弓在 3、7 号车，营业时只升行进方向后侧 1 台。
+- 洗手间：奇数号车的新函馆北斗端，2 车一处；5、9 号车有无障碍设施，5 号车有多目的室。
+- 车门：普通车每车两端；绿色车与 GranClass 只在一端。
+
+## 7.3 座席
+
+普通车 3+2（A、C 席宽 440 mm，B 席 460 mm），绿色车 2+2，GranClass 2+1。座距 `null`（百科本条正文未写）。
+
+| 照片 · 作者 · 许可 | 可见内容 |
+|---|---|
+| [E5 普通车](https://commons.wikimedia.org/wiki/File:E5_Shinkansen_Ordinary_Class_Interior.jpg) · Alexander Klink · CC BY 4.0 | 灰褐面料、米色头枕套、拱形天花线灯 |
+| [E5 绿色车](https://commons.wikimedia.org/wiki/File:E5_Shinkansen_Green_Class_Interior_2.jpg) · Alexander Klink · CC BY 4.0 | 绿色车客室 |
+| [E5 GranClass 座椅](https://commons.wikimedia.org/wiki/File:Series_E5_Gran-class-seat.jpg) · MaedaAkihiko · CC BY-SA 4.0 | 米白壳式大座椅、红地毯 |
+| [H5 普通车](https://commons.wikimedia.org/wiki/File:H525-102_inside_20160406.jpg) · Rsa · CC BY-SA 3.0 | H5 客室 |
+| [H5 GranClass](https://commons.wikimedia.org/wiki/File:H5%E3%83%BBH514-3.jpg) · くるみ１２１１ · CC BY-SA 4.0 | 深蓝地毯、米白座椅 |
+
+## 7.4 外观照片
+
+| 照片 · 作者 · 许可 | 可见内容 |
+|---|---|
+| [E5 U2 はやぶさ30](https://commons.wikimedia.org/wiki/File:Series-E5-U2_Hayabusa-30.jpg) · MaedaAkihiko · CC BY-SA 4.0 | 整列、长鼻、粉色带、光面反射 |
+| [E5 那须盐原](https://commons.wikimedia.org/wiki/File:Shinkansen_E5_at_Nasu-Shiobara_Station.jpg) · Cheng-en Cheng · CC BY-SA 2.0 | 侧面分缝、裙板、受电弓罩 |
+| [H5 2020](https://commons.wikimedia.org/wiki/File:H5-Hayabusa.jpg) · MaedaAkihiko · CC BY-SA 4.0 | 紫带、前窗、前照灯 |
+| [H5 仙台](https://commons.wikimedia.org/wiki/File:H5%E7%B3%BB_H1%E7%B7%A8%E6%88%90_%E4%BB%99%E5%8F%B0%E9%A7%85%E5%85%A5%E7%B7%9A.JPG) · Sukhoi37 · CC BY-SA 4.0 | 接近正前：连结器罩缝线、两肩、雨刷 |
+
+- 涂装光泽强，照片有清楚的环境反射，适用清漆层参数（README §7.1）。
+- 色界：绿色覆盖车顶、鼻梁与前端圆盖；色带沿窗下走到鼻部两侧；下部白到裙板底。
+- 驾驶室、车顶正俯视、转向架实拍：`null`（查过 Commons E5、H5 分类及车内子分类）。
+- 前面没有行先屏。
+
+## 7.5 侧面 LED 与车内屏各帧
+
+侧面：全彩 LED，左为绿底列车名 + 车次，右为行先与第二行。停留秒数与轮换 `null`。
+
+| 帧 | 内容 | 照片 · 作者 · 许可 |
+|---|---|---|
+| 席别 | 绿底「なすの 270」｜「東　京」白、「指定席」绿、右下橙色禁烟环形图标 | [なすの270](https://commons.wikimedia.org/wiki/File:Series_E514-17_Outside-LED.jpg) · MaedaAkihiko · CC BY-SA 4.0 |
+| 席别 | 绿底「はやぶさ 28」｜「東　京」、「指定席」绿 | [H5 はやぶさ28](https://commons.wikimedia.org/wiki/File:Series_H525-404_Outside_LED.jpg) · MaedaAkihiko · CC BY-SA 4.0 |
+| 次站 | 绿底「はやぶさ 21」｜「新函館北斗」、「次は奥津軽いまべつ」（「次は」橙） | [はやぶさ21](https://commons.wikimedia.org/wiki/File:Shinkansen_E5_Hayabusa_LED_display_%2830790273805%29.jpg) · Cheng-en Cheng · CC BY-SA 2.0 |
+
+车内：端门上方横长全彩 LED，左端号车牌与席别块，右端禁烟与厕所图标。
+
+| 帧 | 内容 | 照片（作者 Cheng-en Cheng · CC BY-SA 2.0，另注除外） |
+|---|---|---|
+| 车次 | 「1」+ 蓝块「自由席」+ 绿字「NASUNO 270」 | [NASUNO](https://commons.wikimedia.org/wiki/File:JRE_Series-E5-E523-1_Inside-LED.jpg)（MaedaAkihiko · CC0） |
+| 现在站 | 「6」指定席 +「はやぶさ 16号」/「ただ今　奥津軽いまべつ」 | [ただ今](https://commons.wikimedia.org/wiki/File:Shinkansen_E5_LED_display_%2830699721201%29.jpg) |
+| 到站 | 「まもなく　新函館北斗」/ 橙色三角 +「こちらのドアが開きます」 | [まもなく](https://commons.wikimedia.org/wiki/File:Shinkansen_E5_LED_information_board_%2830154741313%29.jpg) |
+
+## 7.6 默认画面、模板差异、开工判断
+
+- 默认画面：はやぶさ21号 新函館北斗行（出自 2016 年照片；**没有对现行时刻表**）。
+- 发车标手册没有东北・北海道新干线车身屏条目（§6 只写东海道・山阳）。
+- 与 R2 模板：几乎全部另做；与 N700S 可共用的是 1,435 mm 轨距、全裙板、无前面屏的处理。
+- **开工判断：资料够建外观与客室。** 缺驾驶室、车顶俯视、转向架，台车尺寸无数字。
