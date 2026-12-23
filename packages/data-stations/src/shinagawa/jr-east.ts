@@ -202,7 +202,7 @@ const islands: Island[] = [
     z: 24,
     x: [-43, 61],
     tracks: [track('7', 'z-', northbound), track('8', 'z+', [])],
-    lift: ['D', -28.4],
+    lift: ['D', -26],
     southEnd: [-37, -30.5, stairs],
     central: [[-2, -7, both]],
     northA: stairs,

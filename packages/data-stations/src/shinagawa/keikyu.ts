@@ -215,8 +215,8 @@ const vertical: [
     gateHall,
     keikyuPlatform1,
     at('1番線・高輪口間', 'Track 1 to Takanawa Gate, lift side', '1 号站台与高轮口之间（电梯）'),
-    [-1.5, -10],
-    [-1.5, -10],
+    [1, -10],
+    [1, -10],
     ['elevator'],
   ],
   [
@@ -237,8 +237,8 @@ const vertical: [
       'Tracks 2 and 3 to Takanawa Gate, lift side',
       '2·3 号站台与高轮口之间（电梯）',
     ),
-    [-5, -21.4],
-    [-5, -21.4],
+    [-7, -21.4],
+    [-7, -21.4],
     ['elevator'],
   ],
   [
@@ -311,7 +311,7 @@ const transferLanding = transferSector.area(
     'JR landing at the Keikyu transfer gate',
     'JR 京急换乘检票口前',
   ),
-  [-18, -8, -10, -1.2],
+  [-15, -8, -7.5, -1.2],
 );
 const transferSteps = names(
   'JR 京急線のりかえ専用改札 階段側',
@@ -323,8 +323,8 @@ transferSector.bank(
   mainConcourse,
   transferLanding,
   transferSteps,
-  [-12, -1.8],
-  [-12, -5.6],
+  [-12.8, -1.8],
+  [-12.8, -5.6],
   ['stairs'],
 );
 transferSector.bank(
@@ -336,8 +336,8 @@ transferSector.bank(
     'JR to the Keikyu transfer gate, lift side',
     'JR 与京急换乘检票口之间（电梯）',
   ),
-  [-15.5, -2],
-  [-15.5, -2],
+  [-9.2, -2],
+  [-9.2, -2],
   ['elevator'],
 );
 transferSector.gate(
@@ -349,7 +349,7 @@ transferSector.gate(
     'Transfer to Keikyu Line (JR transfer gate)',
     '京急线换乘专用检票口（JR 联络口）',
   ),
-  [-14, -8],
+  [-11, -8],
   true,
   {
     gateKind: 'transfer',

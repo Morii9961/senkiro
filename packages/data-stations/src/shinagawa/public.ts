@@ -74,7 +74,7 @@ entrance(
   'konan-exit',
   konanPlaza,
   names('港南口（東口）', 'Konan Exit (East Exit)', '港南口（东口）'),
-  [9, 107.5],
+  [2, 107.5],
 );
 entrance(
   'konan-deck-south-exit',
