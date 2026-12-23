@@ -622,8 +622,8 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
   </dialog>
   <script id="atlas-data" type="application/json">{
   "snapshot": {
-    "hash": "b55682f7e730bc11a9ae4a6921d852d941937e44",
-    "date": "2026-12-23T11:36:06+08:00",
+    "hash": "539ba95548f8070e188a60e063e305e9d13d9224",
+    "date": "2026-12-23T11:48:44+08:00",
     "at": "2026-12-17T21:29:56+08:00",
     "summary": "Phase 3.5 第二轮 15 单已合入集成线，E1、E3、E4、E7、E10 已修复。余 7 个 E 项，另列 WebKit 图库风险与发布前验收。main 仍为 a489c20。",
     "path": "docs/status/project-status.json"
@@ -27481,14 +27481,42 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
             "insertions": 41,
             "deletions": 35
           }
+        },
+        {
+          "hash": "9009ce730e6bc05b5f53105c44bbd2439f9d1a89",
+          "parents": [
+            "b55682f7e730bc11a9ae4a6921d852d941937e44"
+          ],
+          "date": "2026-12-23T11:37:22+08:00",
+          "author": "Morii9961",
+          "subject": "docs(status): show the second Phase 4 wave on the workflow atlas",
+          "shortstat": {
+            "files": 2,
+            "insertions": 2544,
+            "deletions": 1142
+          }
+        },
+        {
+          "hash": "539ba95548f8070e188a60e063e305e9d13d9224",
+          "parents": [
+            "9009ce730e6bc05b5f53105c44bbd2439f9d1a89"
+          ],
+          "date": "2026-12-23T11:48:44+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): require the signage manual for train and platform displays",
+          "shortstat": {
+            "files": 8,
+            "insertions": 169,
+            "deletions": 14
+          }
         }
       ],
       "signals": [],
       "milestones": [],
       "shortstat": {
-        "files": 99,
-        "insertions": 14634,
-        "deletions": 2352
+        "files": 109,
+        "insertions": 17347,
+        "deletions": 3508
       },
       "touched": [],
       "packages": [],
@@ -29837,7 +29865,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
           "path": "docs/dispatch/phase-4/board.json"
         },
         {
-          "text": "地下站场使用 S6-E 套件（README §7.2）；横滨不能用 --scope bbox（README §6 遗留 13）",
+          "text": "地下站场使用 S6-E 套件（README §7.2）；横滨不能用 --scope bbox（README §6 遗留 13）；先读电子屏手册（README §7.5）",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
@@ -30281,7 +30309,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
           "path": "docs/dispatch/phase-4/board.json"
         },
         {
-          "text": "按 README §7.2 制作；开工前先给资源包契约补站台套件类别",
+          "text": "按 README §7.2 制作；开工前先给资源包契约补站台套件类别；先读电子屏手册（README §7.5）",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
@@ -30434,7 +30462,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
           "path": "docs/dispatch/phase-4/board.json"
         },
         {
-          "text": "N700S 与 E259 缺驾驶室照片，开工前先补",
+          "text": "N700S 与 E259 缺驾驶室照片，开工前先补；先读电子屏手册（README §7.5）",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
@@ -30491,7 +30519,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
           "path": "docs/dispatch/phase-4/board.json"
         },
         {
-          "text": "在 V3-W3 首版总成上换肤（README §7.3）",
+          "text": "在 V3-W3 首版总成上换肤（README §7.3）；先读电子屏手册（README §7.5）",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
@@ -30548,7 +30576,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
           "path": "docs/dispatch/phase-4/board.json"
         },
         {
-          "text": "同 S5-C，按 README §7.1",
+          "text": "同 S5-C，按 README §7.1；先读电子屏手册（README §7.5）",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
@@ -42041,6 +42069,80 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
         "world-3d-renderer"
       ],
       "validation": null
+    },
+    {
+      "hash": "9009ce730e6bc05b5f53105c44bbd2439f9d1a89",
+      "label": "docs(status): show the second Phase 4 wave on the workflow atlas",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-23T11:37:22+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "539ba95548f8070e188a60e063e305e9d13d9224",
+      "label": "docs(phase-4): require the signage manual for train and platform displays",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-23T11:48:44+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer"
+      ],
+      "validation": null
     }
   ],
   "matrix": [
@@ -42221,7 +42323,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
     }
   ],
   "kpis": {
-    "commits": 996,
+    "commits": 998,
     "merges": 129,
     "relays": 19,
     "parallelMean": 3,
