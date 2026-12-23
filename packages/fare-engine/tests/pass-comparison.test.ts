@@ -723,7 +723,7 @@ const tripOf = (journeys: JourneySpec[]): TripSpec => ({
   statements: { short_term_visitor: true, foreign_passport: true, other: true },
 });
 
-describe('properties', () => {
+describe('properties', { timeout: 30_000 }, () => {
   it('pays for every ride exactly once and adds up', () => {
     let known = 0;
     for (const seed of SEEDS) {
@@ -811,7 +811,7 @@ describe('properties', () => {
     }
     expect(compared).toBeGreaterThan(500);
     // About 2 s alone, but more than the default 5 s while the whole repository is tested.
-  }, 30_000);
+  });
 
   it('turns every total with an unknown fare into null', () => {
     for (const seed of SEEDS) {
