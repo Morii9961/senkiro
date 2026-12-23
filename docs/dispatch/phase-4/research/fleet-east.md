@@ -1,0 +1,208 @@
+# P4-W0-R4 · 首批缺口、关东与新干线实车资料
+
+查阅日期统一为 **2026-12-23**。照片只在浏览器中查看，没有下载入库。本文补充 [首批资料](fleet-batch-1.md)，未写到的项目以首批资料为准。
+
+**进度**：首批三款缺口（N700S、225-100、E259）已查完，查不到的项标 `null`。关东与新干线其余车系尚未开始。
+
+链接核对：Commons 条目的作者与许可经 Commons API 返回。本文全部 URL 的请求结果见 [单元报告](../../reports/p4-w0-fleet-east.md)。
+
+---
+
+# 1. N700S 缺口
+
+## 1.1 驾驶室、正前、车底（仅链接）
+
+来源页：[マイナビニュース 2018-03-10 确认试验车公开，写真 78 枚](https://news.mynavi.jp/article/20180310-n700s/)。版权归该媒体。大图地址为页面下 `images/NNNl.jpg`。拍摄对象是**确认试验车（9000 番台）**，量产车是否有改动 `null`。
+
+| 图号 | 内容 | 看到的具体特征 |
+|---|---|---|
+| 014、021 | 驾驶台全景 | 灰色台面；左侧银色长横杆手柄；中央屏在黑色面板上，右侧两块斜置大屏；台面右部两个黑色手柄；左端白色电话带螺旋线；前窗上沿蓝色遮阳帘、单臂雨刷；座椅为红褐色菱格布 |
+| 015 | 左侧仪表 | 两条竖式刻度表（架線、直流）、一只圆形压力表、扬声器孔、ATC 数字速度显示 |
+| 016 | 中央监控 | 方形屏、下方旋钮排、右侧 1–4 竖排指示灯、绿色「16両」牌 |
+| 017、018 | 左壁与座椅 | 带布帘的斜面柜、一排方形指示按钮、电话座；高背包裹式座椅 |
+| 065 | **正前（正对）** | 宽扁长鼻，下部深灰；两侧肩部隆起各一组前照灯；座舱气泡居中偏后，单雨刷。前面**没有行先显示屏** |
+| 077 | 正前（略远） | 同上，可看整车正面轮廓 |
+| 057、061、071 | 车底裙板 | 整面浅灰盖板，上有白字「ブレーキ制御」「車体傾斜」「MMBM」「空調」和小检修门 |
+| 059 | 车端下部 | 打开的盖板、车间横向减振器、脚踏 |
+| 058、073 | 转向架 | 裙板开口内可见两轴、横置减振器、轴端装置 |
+| 005、006 | 展示件 | 受电弓与床下机器单体展示 |
+
+## 1.2 可引用的正前向照片（Commons）
+
+| 页面 | 作者 · 许可 | 看到的内容 |
+|---|---|---|
+| [京都站确认试验车](https://commons.wikimedia.org/wiki/File:JR_Central_N700S_Front_Kyoto_20180727.jpg) | Hahifuheho · CC0 | 站台俯视斜前，鼻部与前照灯清楚 |
+| [东京站 22](https://commons.wikimedia.org/wiki/File:Shinkansen_platform_at_Tokyo_Station_22.jpg) | Syced · CC0 | 近正前，前照灯亮 |
+| [东京站 30](https://commons.wikimedia.org/wiki/File:Shinkansen_platform_at_Tokyo_Station_30.jpg) | Syced · CC0 | 近正前，尾灯红 |
+
+Commons 上没有看到完全正对的照片；完全正对用 §1.1 的 065（仅链接）。
+
+## 1.3 侧面方向幕各帧
+
+黑底圆角矩形全彩屏。左列上为种别名、下为车次号（同一色块底），右列上为行先、下为第二行信息。
+
+| 帧 | 文字 | 颜色与排法 | 实拍 |
+|---|---|---|---|
+| 东海道 · 次站 | 「ひかり / 631」「新大阪」「次は岐阜羽島」 | 红底白字种别；行先白字；第二行黄绿字 | [名古屋 012](https://commons.wikimedia.org/wiki/File:SN-Nagoya-station-platform-012.jpg)，HQA02330 · CC BY-SA 4.0 |
+| 东海道 · 席别 | 「ひかり / 633」「新大阪」「指定席」+ 禁烟图标 | 红底种别；席别绿字 | [名古屋 004](https://commons.wikimedia.org/wiki/File:SN-Nagoya-station-platform-004.jpg)，同上 |
+| 东海道 · 英文 | 「NOZOMI / 88」「Tōkyō」「Reserved」+ 绿色车与禁烟图标 | 黄底种别；行先白字；席别绿字 | [名古屋 008](https://commons.wikimedia.org/wiki/File:SN-Nagoya-station-platform-008.jpg)，同上 |
+| 停车站滚动 | 「のぞみ」「新大阪」「停車駅：…名古屋、京都」 | 黄色系种别框 | マイナビ 054（仅链接） |
+| 团体 | 「修学旅行」/「Reserved Train」 | 白字两行居中 | [8 号车](https://commons.wikimedia.org/wiki/File:%E4%BF%AE%E5%AD%A6%E6%97%85%E8%A1%8C%E5%B0%82%E7%94%A8%E5%88%97%E8%BB%8A.jpg)，あまになす · CC BY-SA 4.0 |
+| 试运转 | 「試運転」/「Out of Service」 | 淡色字两行 | [东京站](https://commons.wikimedia.org/wiki/File:Tokaido_Shinkansen_N700S_in_Tokyo_Station_-2.jpg)，電車(新幹線)でゴー！ · CC BY-SA 4.0 |
+| 西九州（8000 番台，不混用） | 「かもめ / 81」「長崎」「次は 諫早」；「かもめ / 34」「博多」「次は 諫早」 | 81 号蓝底、34 号红底；「諫早」黄字 | [727-8104](https://commons.wikimedia.org/wiki/File:N700S_727-8104_Outside-LED.jpg)，MaedaAkihiko · CC BY-SA 4.0；[34 号](https://commons.wikimedia.org/wiki/File:%E3%81%8B%E3%82%82%E3%82%81_34%E5%8F%B7_%E5%8D%9A%E5%A4%9A%E8%A1%8C%E3%81%8D.jpg)，そゆぽん · CC BY 4.0 |
+
+轮换顺序、停留秒数：`null`（只有静态照片）。こだま的车身帧、自由席帧：没有找到实拍。
+
+## 1.4 车内端门上屏
+
+マイナビ 032、051（仅链接）：黑色横长屏，上行「[号车蓝底] 指定席　のぞみ 999号　新大阪行」+ 禁烟图标（指定席绿字、列车名黄绿、行先橙字），蓝紫分隔线；下行「停車駅：新横浜、名古屋、京都、新大阪」橙色大字横向滚动。999 号是试验车演示号，不能当真实车次。
+
+## 1.5 手册核对（§6 东海道新干线）
+
+| 手册说法 | 结果 |
+|---|---|
+| のぞみ黄、ひかり红 | 实拍支持（车身屏与名古屋站台屏） |
+| こだま蓝 | 站台屏「KODAMA767」为蓝紫底，支持；车身屏没有找到照片 |
+| 车身屏含座席区分 | 实拍支持（指定席 / Reserved） |
+
+## 1.6 默认画面与开工判断
+
+- 默认车次：`null`。照片中的车次（ひかり631、633、のぞみ88）摄于较早时刻表，**没有核对现行时刻表**。
+- **开工判断：资料够建模。** 仍缺：台车中心距等尺寸（见首批资料）、量产车驾驶室实拍、车底全长逐箱布置。
+
+---
+
+# 2. 225 系 100 番台缺口
+
+## 2.1 驾驶台
+
+100 番台专属的运转台照片：`null`（查过 Commons 225 系相关分类与两轮网页搜索）。
+
+[日文维基](https://ja.wikipedia.org/wiki/JR%E8%A5%BF%E6%97%A5%E6%9C%AC225%E7%B3%BB%E9%9B%BB%E8%BB%8A)（修订 111802312，CC BY-SA 4.0）写明：100 番台运转台与 0 番台**几乎相同**，差别是单元动作灯由一段改两段（上段 1–3、下段 4・5）。因此可用下面的 0 番台照片建模，改这一处。
+
+| 文件 | 作者 · 许可 | 看到的具体特征 |
+|---|---|---|
+| [0 番台运转台（クモハ225-3）](https://commons.wikimedia.org/wiki/File:225-0_cab.jpg) | 221tamtam · CC BY-SA 4.0 | 深灰台面、棕灰色外罩；左右各一根横轴手柄；中部两块竖条表、两只圆表（速度 0–160、压力）；下方一排方形指示灯；右侧斜置彩色监视器；左壁白色带绳电话与雨刷旋钮；前窗上沿黑色遮阳帘；助士侧有贯通门与车号牌 |
+| [700 番台运转台（参考）](https://commons.wikimedia.org/wiki/File:225-700_cab.jpg) | 221tamtam · CC BY-SA 4.0 | 布局同类；前窗有时刻表夹。属 700 番台，只作参考 |
+
+## 2.2 车顶
+
+- 正上方照片：`null`（查过 Commons 分类与网页搜索「225系 屋根」）。
+- 斜前照片可见：每车两台白色箱形空调、单臂受电弓（见 §2.3 所列 6 张中的敦賀、永原、野洲各张）。
+- [日文维基](https://ja.wikipedia.org/wiki/JR%E8%A5%BF%E6%97%A5%E6%9C%AC225%E7%B3%BB%E9%9B%BB%E8%BB%8A)：空调为 WAU708，**每车 2 台**；受电弓装在クモハ225、モハ225 的上郡・和歌山端；100 番台仅 4 両编组的モハ225-100 在另一端多 1 台备用弓；屋顶高先头车 3,680 mm、中间车 3,630 mm。
+
+## 2.3 前面方向幕各帧
+
+两块全彩屏：贯通门上方是路线记号（蓝底方块字母）+ 种别，下带蓝紫底白字英文；右侧前窗内上部是行先，下附小字罗马字。以下各帧用 1920 px 图核对。作者许可：姫路、野洲、近江塩津、大阪四张为 Himeji-Higashi11184；敦賀为敦賀民；永原为 YuAXER；均 CC BY-SA 4.0。
+
+| 左屏 | 右屏 | 照片 |
+|---|---|---|
+| [A] 新快速 / Special Rapid Service | 姫路 / Himeji | [I12](https://commons.wikimedia.org/wiki/File:Series-225-100-I12-S.Rapid.jpg) |
+| [B] 新快速 / Special Rapid Service | 敦賀 / Tsuruga | [敦賀](https://commons.wikimedia.org/wiki/File:JR_West_225-100_S.Rapid_Tsuruga_20191115.jpg) |
+| [B] 普通 / Local | 永原 / Nagahara | [I9](https://commons.wikimedia.org/wiki/File:225-I9.jpg) |
+| [A] 普通 / Local | 野洲 / Yasu | [U9](https://commons.wikimedia.org/wiki/File:Series-225-100-U9-Local.jpg) |
+| [A] 新快速 / Special Rapid Service | 近江塩津 / Ōmi-Shiotsu | [U6](https://commons.wikimedia.org/wiki/File:Series225-U6-S.Rapid_(2021-11-24).jpg) |
+| 普通 | 大阪 | [I10（字小，只认出汉字）](https://commons.wikimedia.org/wiki/File:Series225-I10_(2021-09-29).jpg) |
+
+「新快速」实车为**黑底蓝色点阵字**，英文行是蓝紫底白字（[近摄](https://commons.wikimedia.org/wiki/File:225-100_S.Rapid.jpg)，日根野 · CC BY-SA 4.0）。轮换顺序、停留秒数：`null`。
+
+## 2.4 侧面方向幕
+
+- 100 番台侧屏清晰实拍：`null`（查过 Commons；上面 6 张斜前照片中侧屏认不清）。
+- 版式参考（**700 番台车**，不当作 100 番台实拍）：[种别・行先表示器](https://commons.wikimedia.org/wiki/File:225-700_Type_curtain%E3%83%BBdirection_curtain.jpg)，221tamtam · CC BY-SA 4.0。侧窗上方一块圆角黑色整屏：上行「[A] 普通　網干」右端车号「1」；下行蓝底「Local」与罗马字「Himeji・Aboshi」。
+- [日文维基](https://ja.wikipedia.org/wiki/JR%E8%A5%BF%E6%97%A5%E6%9C%AC225%E7%B3%BB%E9%9B%BB%E8%BB%8A)称「幕式种别 + 3 色 LED 行先」的组合到本系列 1 次车为止，即 100 番台不是该组合。
+
+## 2.5 车内屏
+
+[车内](https://commons.wikimedia.org/wiki/File:225-100_Inside_the_car.jpg)，221tamtam · CC BY-SA 4.0。天花板横梁吊装双联 LCD：左屏白底，「快速」橙色、「米原ゆき」、「まもなく」、站号 [A71] 与站名开头「まい」（舞子）、「1号車」、下部停车站竖排；右屏播广告。同一照片可见 2+2 转换座椅、米色头枕套、橙色吊环。其余帧（次站、换乘、外语）：`null`。
+
+## 2.6 前照灯细节
+
+[HID 225-100](https://commons.wikimedia.org/wiki/File:HID_225-100.jpg)，221tamtam · CC BY-SA 4.0：黑色椭圆框内两只投射式 HID 灯与红色 LED 尾灯，下方蓝、白、米色腰线。
+
+## 2.7 手册核对、默认画面、开工判断
+
+| 手册（§2 JR 西日本） | 实拍 |
+|---|---|
+| §2.2「蓝底白 A + 红/白 新快速」 | 蓝底白 A 支持；「新快速」字色**不同**：实拍为蓝色字 |
+| 前面屏分种别与行先两块 | 支持 |
+| 侧屏版式 | 100 番台无照片 |
+
+- 默认画面：新快速 姫路行（[A]）。车次号 `null`，没有与公开时刻表核对。
+- **开工判断：资料够建模。** 缺：100 番台侧屏实拍、车顶正上方照片。侧屏可先按 700 番台版式做并在模型说明中标注。
+
+---
+
+# 3. E259 缺口
+
+## 3.1 驾驶室
+
+照片：`null`。查过 Commons E259 分类、两轮网页搜索、[尾久车辆中心公开记事](http://b767-281.cocolog-nifty.com/blog/2015/02/2014-3-e259-ne0.html)（只有外观与转向架）。文字依据（[日文维基](https://ja.wikipedia.org/wiki/JR%E6%9D%B1%E6%97%A5%E6%9C%ACE259%E7%B3%BB%E9%9B%BB%E8%BB%8A)，修订 111780165，CC BY-SA 4.0）：高运转台、贯通式；仿 E351 的环形布局；与 E233 系相同的玻璃座舱，几乎没有指针仪表；左手单手柄主控器。
+
+## 3.2 正前与前面
+
+**E259 前面没有行先显示屏**，因此不存在前面方向幕帧。前面中央竖条有两种外观：
+
+| 外观 | 照片 · 作者 · 许可 |
+|---|---|
+| 「SERIES E259」银色字（2024–2025 年照片） | [Ne003](https://commons.wikimedia.org/wiki/File:JRE_Series-E259R-Ne003.jpg)（MaedaAkihiko · CC0）；[銚子駅](https://commons.wikimedia.org/wiki/File:JR%E6%9D%B1%E6%97%A5%E6%9C%AC%EF%BC%A5259%E7%B3%BB%E9%9B%BB%E8%BB%8A%EF%BC%88%E3%81%97%E3%81%8A%E3%81%95%E3%81%84%E3%83%BB%E9%8A%9A%E5%AD%90%E9%A7%85%EF%BC%8920250914-P1072809.jpg)（くろふね · CC BY 4.0）；[佐倉—物井](https://commons.wikimedia.org/wiki/File:JRE_E259_between_Sakura_and_Monoi_2024-09-22_2.jpg)（jason199567 · CC BY-SA 2.0）；[恵比寿](https://commons.wikimedia.org/wiki/File:JR_E259_%E6%88%90%E7%94%B0%E3%82%A8%E3%82%AF%E3%82%B9%E3%83%97%E3%83%AC%E3%82%B9_Narita_Express_%E6%81%B5%E6%AF%94%E5%AF%BF%E9%A7%85_(20251229).jpg)（Takeshi Aida · CC BY-SA 4.0） |
+| 黑底「N'EX」（早期） | [东京站 2016](https://commons.wikimedia.org/wiki/File:Narita_Express_Tokyo_Station_2016-12-29.jpg)（Antoine Imbert · CC BY 2.0）；[成田机场](https://commons.wikimedia.org/wiki/File:JR_East_E259_at_Narita_Airport_Terminal_1_Station.JPG)（Endlessrailroad · CC BY-SA 3.0）；[分割](https://commons.wikimedia.org/wiki/File:E259_series_Narita_Express_dividing_at_Tokyo_Station_20110211.jpg)（とく · CC BY-SA 2.1 JP） |
+
+完全正对照片（仅链接，旧涂装）：[尾久公开记事](http://b767-281.cocolog-nifty.com/blog/2015/02/2014-3-e259-ne0.html) 的 [正前图](http://b767-281.cocolog-nifty.com/blog/images/2015/02/24/e259_ne003_141115_12.jpg)。可见白色两肩、中央深色竖条、肩部竖置前照灯、下部黑色开口内的密着连结器与裙板。
+
+全部编组是否都已换新外观：`null`。
+
+## 3.3 车顶
+
+从天桥俯拍（惠比寿—涩谷间，RuinDig/Yuki Uchida · CC BY 4.0）：[127](https://commons.wikimedia.org/wiki/File:Tokyo---Ebisu-and-Shibuya---2026-02-04_127.jpg)、[130](https://commons.wikimedia.org/wiki/File:Tokyo---Ebisu-and-Shibuya---2026-02-04_130.jpg)、[133](https://commons.wikimedia.org/wiki/File:Tokyo---Ebisu-and-Shibuya---2026-02-04_133.jpg)。整面红色车顶，分布小天线与通风盖，5 号车受电弓区有成组设备，先头车鼻部顶面深色。
+
+[日文维基](https://ja.wikipedia.org/wiki/JR%E6%9D%B1%E6%97%A5%E6%9C%ACE259%E7%B3%BB%E9%9B%BB%E8%BB%8A)：受电弓 PS33D 单臂式，3(9) 号车 1 台、5(11) 号车 2 台（4(10) 号车侧的一台备用）；屋顶高 3,655 mm；屋顶装 WiMAX 与广播接收天线。涂装为极地白车身、窗周黑色带（窗下沿到车顶肩部）、车顶全红。
+
+## 3.4 车底与转向架
+
+- [床下空调](https://commons.wikimedia.org/wiki/File:JR-EastE259-AU302A.jpg)（The RW place · CC BY-SA 3.0）：带风扇的床下空调单元。
+- [TIMS 箱](https://commons.wikimedia.org/wiki/File:JR_east_E259_TIMS_box.jpg)（Mipsparc · CC BY-SA 4.0）：床下设备箱。
+- 仅链接：[尾久公开记事](http://b767-281.cocolog-nifty.com/blog/2015/02/2014-3-e259-ne0.html) 的 [设备箱](http://b767-281.cocolog-nifty.com/blog/images/2015/02/24/e259_ne003_141115_6.jpg)、[转向架侧面](http://b767-281.cocolog-nifty.com/blog/images/2015/02/24/e259_ne003_141115_7.jpg)、[TR262A 铭牌](http://b767-281.cocolog-nifty.com/blog/images/2015/02/25/tr262ae259_140524_3.jpg)。
+
+## 3.5 侧面方向幕各帧
+
+全彩 LED 圆角横屏，嵌在车门旁的黑色窗带内。停留秒数与轮换周期：`null`。
+
+| 帧 | 内容与颜色 | 来源（仅链接） |
+|---|---|---|
+| しおさい ① | 上行「特急」红、「しおさい」绿、「指定席」绿底白字；下行车号「1」蓝、「銚　子」白色大字 | [pass-case 图](https://pass-case.com/wp-content/uploads/2026/12/o1080060715413586906.jpg) |
+| しおさい ② | 上行「特急」红、「(総武本線経由)」暖白；下行同 ① | [pass-case 图](https://pass-case.com/wp-content/uploads/2026/12/o1080060715413586927.jpg) |
+| N'EX 标志动画 | 左白色纸飞机记号、右「N'EX」（X 红色） | [视频，トランペット](https://www.youtube.com/watch?v=ikGyOubT--4)（YouTube 标准许可，未核实） |
+| 回送 | 「回　送」大字，下「OUT OF SERVICE」，黑底淡粉白 | 同上 |
+| 成田エクスプレス 行先帧 | `null`。[博客 mirai-report](https://mirai-report.com/e/naritaexpress_e259train)（2011）只用文字说明显示列车名、行先、号车号与 N'EX 动画 | — |
+
+## 3.6 车内屏
+
+**现行版式（しおさい，2026-12-03 记事）**：门上双联屏，仅链接，来源 [pass-case](https://pass-case.com/area/kanto/chiba/p-15735)。顶栏深色，左端白字车号「4 号車 / Car No.」、右端时刻，下接红线。
+
+| 帧 | 左屏 | 右屏 |
+|---|---|---|
+| [行先](https://pass-case.com/wp-content/uploads/2026/12/o1080060715413625761.jpg) | 「特急しおさい 3号」黑条 + 红斜块；白底「銚　子　行」；「Limited Express SHIOSAI 3」；「for Chōshi」 | 黑底「EAST JAPAN RAILWAY COMPANY」、橙字「特急しおさい」、白字「Limited Express SHIOSAI」「SERIES E259」 |
+| [停车站](https://pass-case.com/wp-content/uploads/2026/12/o1080060715413587349.jpg) | 「停車駅案内」；白底竖排站名 東京・錦糸町・船橋・千葉・四街道（灰，不停）・佐倉・八街・成東・横芝・八日市場・旭・飯岡・銚子；下为红色带箭头的线路条与列车图标 | 同上 |
+| [次站](https://pass-case.com/wp-content/uploads/2026/12/o1080060715413590990.jpg) | 「つぎは　八街 / Yachimata」 | 同上 |
+| [换乘](https://pass-case.com/wp-content/uploads/2026/12/o1080060715413587692.jpg) | 「のりかえ案内 佐倉駅」「■成田線」（绿） | 「Transfer Information / Sakura Station」「■Narita Line」 |
+
+**N'EX 画面（2009–2012 年照片，是否仍在用 `null`）**：
+
+| 文件 · 作者 · 许可 | 内容 |
+|---|---|
+| [门上双屏](https://commons.wikimedia.org/wiki/File:N%27EX_E259_monitor.jpg)（Hitachi-Train · Public domain） | 左「9号車 停車駅案内 12:28」：横浜・品川・東京・千葉・四街道・成田・空港第2ビル・成田空港；右屏同内容韩文 |
+| [デッキ壁屏](https://commons.wikimedia.org/wiki/File:LCD_on_E259_entrance.JPG)（Hahifuheho · CC0） | 「3号車 停車駅案内 6:07」 |
+| [现在位置](https://commons.wikimedia.org/wiki/File:Location_indicator_E259.JPG)（Hahifuheho · CC0） | 「現在走行位置案内」线路图；到达预定 空港第2ビル 7:27、成田空港 7:30 |
+| [连结中](https://commons.wikimedia.org/wiki/File:LCD_JR_E259.JPG)（Hahifuheho · CC0） | 「2 NEX 12:56 ただいま車両を連結中です。しばらくお待ちください。/ Please wait. Train cars are being connected.」+ 1–12 号车条，2 号高亮 |
+| [实时位置与资讯](https://commons.wikimedia.org/wiki/File:JR_East_E259_Information_monitor.jpg)（Nhiteo · CC BY-SA 3.0） | 「4号車 Actual Location 19:02」英文地图；右屏新闻与广告 |
+
+[mirai-report](https://mirai-report.com/e/naritaexpress_e259train)：17 英寸液晶，日、英、中、韩四语，下行向机场时显示航班信息。
+
+客室陈设（[pass-case](https://pass-case.com/area/kanto/chiba/p-15735)，仅链接）：2+2 回转座椅，深灰格纹面料、红色头枕侧边、灰色「SERIES E259」头枕套；行李架上方为间接照明。
+
+## 3.7 手册核对、默认画面、开工判断
+
+- [发车标手册](../../../3d-research/jp-led-signage-reference.md) 没有 E259 专节。侧屏「特急」红、指定席绿底有实拍支持（JR 东日本通例）。
+- 默认画面：**特急しおさい3号 銚子行**（东京 10:10 发，6 両）。车次与时刻来自 [pass-case](https://pass-case.com/area/kanto/chiba/p-15735) 的站台屏与车内屏照片，没有另对官方时刻表。
+- **开工判断：可以开工，缺两项。** 驾驶室没有照片；成田エクスプレス 侧屏行先帧没有实拍（默认用しおさい帧即可）。外观、车顶、车底、车内屏资料够用。
