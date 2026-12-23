@@ -1,15 +1,25 @@
 /**
- * The three reference city packs shipped with the core. They are plain JSON configuration; the
+ * The reference city packs shipped with the core. They are plain JSON configuration; the
  * engine never branches on their ids. Adding a city means adding a JSON file here (or loading one
  * at runtime through `parseCityPackConfig`), not changing code.
  */
 
 import { type CityPackConfig, parseCityPackConfig } from './city-pack-config.ts';
+import kyotoStationShijo from './city-packs/kyoto-station-shijo.json' with { type: 'json' };
+import nagoyaMeiekiSakae from './city-packs/nagoya-meieki-sakae.json' with { type: 'json' };
 import osakaUmedaLoop from './city-packs/osaka-umeda-loop.json' with { type: 'json' };
 import sapporoChuo from './city-packs/sapporo-chuo.json' with { type: 'json' };
 import tokyoYamanoteWest from './city-packs/tokyo-yamanote-west.json' with { type: 'json' };
+import yokohamaMinatomirai from './city-packs/yokohama-minatomirai.json' with { type: 'json' };
 
-const RAW_BUILTIN_CITY_PACKS: readonly unknown[] = [tokyoYamanoteWest, osakaUmedaLoop, sapporoChuo];
+const RAW_BUILTIN_CITY_PACKS: readonly unknown[] = [
+  tokyoYamanoteWest,
+  osakaUmedaLoop,
+  sapporoChuo,
+  kyotoStationShijo,
+  yokohamaMinatomirai,
+  nagoyaMeiekiSakae,
+];
 
 let parsed: readonly CityPackConfig[] | null = null;
 

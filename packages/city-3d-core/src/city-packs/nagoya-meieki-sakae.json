@@ -1,0 +1,295 @@
+{
+  "schemaVersion": 1,
+  "cityId": "nagoya-meieki-sakae",
+  "displayName": {
+    "ja": "名古屋 名駅・栄",
+    "en": "Nagoya: Meieki and Sakae"
+  },
+  "epsgZone": 6675,
+  "originLonLat": [136.881364, 35.171012],
+  "bboxWgs84": {
+    "west": 136.874,
+    "south": 35.16,
+    "east": 136.915,
+    "north": 35.178
+  },
+  "tileSizeM": 256,
+  "verticalDatum": {
+    "target": "orthometric_tp",
+    "geoidModel": "JPGEO2024",
+    "geoidAttributionId": "gsi-jpgeo2024"
+  },
+  "sourceSnapshot": {
+    "plateauCatalogApiUrl": "https://api.plateauview.mlit.go.jp/datacatalog/plateau-datasets",
+    "retrievedAt": "2026-12-23"
+  },
+  "plateauDatasets": [
+    {
+      "catalogId": "23102_bldg_lod2",
+      "name": "建築物モデル（東区）",
+      "municipalityCode": "23102",
+      "featureType": "bldg",
+      "lod": "2",
+      "year": 2022,
+      "specVersion": "4.1",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/8c/61d87b-1235-4a68-8f92-d9fabc3a83a6/23100_nagoya-shi_city_2022_citygml_4_op_bldg_3dtiles_23102_higashi-ku_lod2/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/23100-latest/citygml.zip",
+      "attributionId": "plateau-23100-2022"
+    },
+    {
+      "catalogId": "23104_bldg_lod2",
+      "name": "建築物モデル（西区）",
+      "municipalityCode": "23104",
+      "featureType": "bldg",
+      "lod": "2",
+      "year": 2022,
+      "specVersion": "4.1",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/39/2a339e-9442-4e4e-bed6-ee48d5ca8feb/23100_nagoya-shi_city_2022_citygml_4_op_bldg_3dtiles_23104_nishi-ku_lod2/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/23100-latest/citygml.zip",
+      "attributionId": "plateau-23100-2022"
+    },
+    {
+      "catalogId": "23105_bldg_lod2",
+      "name": "建築物モデル（中村区）",
+      "municipalityCode": "23105",
+      "featureType": "bldg",
+      "lod": "2",
+      "year": 2022,
+      "specVersion": "4.1",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/e2/807542-e5d2-4f05-a1e2-85fa59db11b3/23100_nagoya-shi_city_2022_citygml_4_op_bldg_3dtiles_23105_nakamura-ku_lod2/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/23100-latest/citygml.zip",
+      "attributionId": "plateau-23100-2022"
+    },
+    {
+      "catalogId": "23106_bldg_lod2",
+      "name": "建築物モデル（中区）",
+      "municipalityCode": "23106",
+      "featureType": "bldg",
+      "lod": "2",
+      "year": 2022,
+      "specVersion": "4.1",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/40/8090fa-6b99-4e7c-b21c-0e2634f65e01/23100_nagoya-shi_city_2022_citygml_4_op_bldg_3dtiles_23106_naka-ku_lod2/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/23100-latest/citygml.zip",
+      "attributionId": "plateau-23100-2022"
+    },
+    {
+      "catalogId": "23110_bldg_lod2",
+      "name": "建築物モデル（中川区）",
+      "municipalityCode": "23110",
+      "featureType": "bldg",
+      "lod": "2",
+      "year": 2022,
+      "specVersion": "4.1",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/07/acbe1b-356a-47a1-8ea3-b6d7490f7989/23100_nagoya-shi_city_2022_citygml_4_op_bldg_3dtiles_23110_nakagawa-ku_lod2/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/23100-latest/citygml.zip",
+      "attributionId": "plateau-23100-2022"
+    },
+    {
+      "catalogId": "23100_tran_lod1",
+      "name": "交通（道路）モデル（名古屋市）",
+      "municipalityCode": "23100",
+      "featureType": "tran",
+      "lod": "1",
+      "year": 2022,
+      "specVersion": "4.1",
+      "textured": null,
+      "format": "mvt",
+      "url": "https://assets.cms.plateau.reearth.io/assets/bf/376fe4-747a-48a6-b119-5f63c4c44d3b/23100_nagoya-shi_city_2022_citygml_4_op_tran_mvt_lod1/{z}/{x}/{y}.mvt",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/23100-latest/citygml.zip",
+      "attributionId": "plateau-23100-2022"
+    }
+  ],
+  "osmSources": [
+    {
+      "id": "osm-geofabrik-chubu",
+      "kind": "geofabrik-pbf",
+      "url": "https://download.geofabrik.de/asia/japan/chubu/chubu-latest.osm.pbf",
+      "layers": [
+        "roads",
+        "crosswalks",
+        "curbs",
+        "sidewalks",
+        "railways",
+        "trees",
+        "streetlights",
+        "street_furniture",
+        "water"
+      ],
+      "attributionId": "osm-odbl"
+    }
+  ],
+  "gsiDemSources": [
+    {
+      "id": "gsi-dem5a-png",
+      "product": "dem5a",
+      "tileUrlTemplate": "https://cyberjapandata.gsi.go.jp/xyz/dem5a_png/{z}/{x}/{y}.png",
+      "zoom": 15,
+      "encoding": "gsi-elevation-png-0.01m",
+      "priority": 1,
+      "attributionId": "gsi-dem5a"
+    },
+    {
+      "id": "gsi-dem10b-png",
+      "product": "dem10b",
+      "tileUrlTemplate": "https://cyberjapandata.gsi.go.jp/xyz/dem_png/{z}/{x}/{y}.png",
+      "zoom": 14,
+      "encoding": "gsi-elevation-png-0.01m",
+      "priority": 2,
+      "attributionId": "gsi-dem10b"
+    }
+  ],
+  "gsiOrthoSource": {
+    "id": "gsi-seamlessphoto",
+    "tileUrlTemplate": "https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/{z}/{x}/{y}.jpg",
+    "zoom": 18,
+    "attributionId": "gsi-seamlessphoto"
+  },
+  "railCorridors": [
+    {
+      "corridorId": "nagoya-subway-higashiyama-nagoya-sakae",
+      "name": {
+        "ja": "名古屋市営地下鉄東山線 名古屋〜栄",
+        "en": "Higashiyama Line, Nagoya to Sakae"
+      },
+      "lineRefs": ["sk:line:jp:ksj-1d49d2a748"],
+      "anchorSequence": ["nagoya-subway", "fushimi", "sakae"],
+      "bufferM": 500
+    }
+  ],
+  "hubs": [
+    {
+      "hubId": "nagoya-station",
+      "name": {
+        "ja": "名古屋駅",
+        "en": "Nagoya Station"
+      },
+      "lonLat": [136.881364, 35.171012],
+      "radiusM": 700
+    },
+    {
+      "hubId": "sakae",
+      "name": {
+        "ja": "栄",
+        "en": "Sakae"
+      },
+      "lonLat": [136.908605, 35.169951],
+      "radiusM": 500
+    }
+  ],
+  "stationHeroAnchors": [
+    {
+      "anchorId": "nagoya",
+      "stationRef": "sk:station:jp:ksj-005447",
+      "name": {
+        "ja": "名古屋",
+        "en": "Nagoya (JR)"
+      },
+      "lonLat": [136.881364, 35.171012],
+      "coordinateAttributionId": "mlit-ksj-n02-25"
+    },
+    {
+      "anchorId": "nagoya-subway",
+      "stationRef": "sk:station:jp:ksj-005444",
+      "name": {
+        "ja": "名古屋",
+        "en": "Nagoya (Subway)"
+      },
+      "lonLat": [136.8837, 35.171605],
+      "coordinateAttributionId": "mlit-ksj-n02-25"
+    },
+    {
+      "anchorId": "meitetsu-nagoya",
+      "stationRef": "sk:station:jp:ksj-005457",
+      "name": {
+        "ja": "名鉄名古屋",
+        "en": "Meitetsu Nagoya"
+      },
+      "lonLat": [136.88387, 35.17044],
+      "coordinateAttributionId": "mlit-ksj-n02-25"
+    },
+    {
+      "anchorId": "kintetsu-nagoya",
+      "stationRef": "sk:station:jp:ksj-005463",
+      "name": {
+        "ja": "近鉄名古屋",
+        "en": "Kintetsu Nagoya"
+      },
+      "lonLat": [136.88375, 35.16936],
+      "coordinateAttributionId": "mlit-ksj-n02-25"
+    },
+    {
+      "anchorId": "fushimi",
+      "stationRef": "sk:station:jp:ksj-005464",
+      "name": {
+        "ja": "伏見",
+        "en": "Fushimi"
+      },
+      "lonLat": [136.897405, 35.169213],
+      "coordinateAttributionId": "mlit-ksj-n02-25"
+    },
+    {
+      "anchorId": "sakae",
+      "stationRef": "sk:station:jp:ksj-005459",
+      "name": {
+        "ja": "栄",
+        "en": "Sakae"
+      },
+      "lonLat": [136.908605, 35.169951],
+      "coordinateAttributionId": "mlit-ksj-n02-25"
+    }
+  ],
+  "attributions": [
+    {
+      "id": "plateau-23100-2022",
+      "text": "出典：3D都市モデル（Project PLATEAU）名古屋市（2022年度）（国土交通省・名古屋市）を加工して作成",
+      "url": "https://www.geospatial.jp/ckan/dataset/plateau-23100-nagoya-shi-2022",
+      "license": "公共データ利用規約（第1.0版）/ CC BY 4.0 互換（PLATEAU Site Policy）"
+    },
+    {
+      "id": "osm-odbl",
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "id": "gsi-dem5a",
+      "text": "出典：国土地理院 地理院タイル（標高タイル・基盤地図情報数値標高モデル DEM5A）を加工して作成",
+      "url": "https://maps.gsi.go.jp/development/ichiran.html",
+      "license": "国土地理院コンテンツ利用規約（公共データ利用規約 第1.0版 準拠）"
+    },
+    {
+      "id": "gsi-dem10b",
+      "text": "出典：国土地理院 地理院タイル（標高タイル・基盤地図情報数値標高モデル DEM10B）を加工して作成",
+      "url": "https://maps.gsi.go.jp/development/ichiran.html",
+      "license": "国土地理院コンテンツ利用規約（公共データ利用規約 第1.0版 準拠）"
+    },
+    {
+      "id": "gsi-seamlessphoto",
+      "text": "出典：国土地理院 地理院タイル（全国最新写真（シームレス））",
+      "url": "https://maps.gsi.go.jp/development/ichiran.html",
+      "license": "国土地理院コンテンツ利用規約（公共データ利用規約 第1.0版 準拠）"
+    },
+    {
+      "id": "gsi-jpgeo2024",
+      "text": "出典：国土地理院 ジオイド2024日本とその周辺（JPGEO2024）",
+      "url": "https://www.gsi.go.jp/buturisokuchi/grageo_reference.html",
+      "license": "基本測量成果：測量法第29条・第30条に基づく複製・使用承認が必要な場合あり"
+    },
+    {
+      "id": "mlit-ksj-n02-25",
+      "text": "出典：国土数値情報（鉄道データ N02-25）（国土交通省）を加工して作成",
+      "url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2025.html",
+      "license": "CC BY 4.0"
+    }
+  ]
+}

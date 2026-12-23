@@ -1,0 +1,341 @@
+{
+  "schemaVersion": 1,
+  "cityId": "yokohama-minatomirai",
+  "displayName": {
+    "ja": "横浜 横浜駅・みなとみらい",
+    "en": "Yokohama: Yokohama Station and Minato Mirai"
+  },
+  "epsgZone": 6677,
+  "originLonLat": [139.622492, 35.465756],
+  "bboxWgs84": {
+    "west": 139.612,
+    "south": 35.446,
+    "east": 139.646,
+    "north": 35.474
+  },
+  "tileSizeM": 256,
+  "verticalDatum": {
+    "target": "orthometric_tp",
+    "geoidModel": "JPGEO2024",
+    "geoidAttributionId": "gsi-jpgeo2024"
+  },
+  "sourceSnapshot": {
+    "plateauCatalogApiUrl": "https://api.plateauview.mlit.go.jp/datacatalog/plateau-datasets",
+    "retrievedAt": "2026-12-23"
+  },
+  "plateauDatasets": [
+    {
+      "catalogId": "14102_bldg_lod2",
+      "name": "建築物モデル（神奈川区）",
+      "municipalityCode": "14102",
+      "featureType": "bldg",
+      "lod": "2",
+      "year": 2024,
+      "specVersion": "4.1",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/67/51cc26-b148-4296-892d-807ba6798fa8/14100_yokohama-shi_city_2024_citygml_2_op_bldg_3dtiles_14102_kanagawa-ku_lod2/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/14100-latest/citygml.zip",
+      "attributionId": "plateau-14100-2024"
+    },
+    {
+      "catalogId": "14103_bldg_lod2",
+      "name": "建築物モデル（西区）",
+      "municipalityCode": "14103",
+      "featureType": "bldg",
+      "lod": "2",
+      "year": 2024,
+      "specVersion": "4.1",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/4a/84f474-71c4-4b33-a328-0c5798b79f2f/14100_yokohama-shi_city_2024_citygml_2_op_bldg_3dtiles_14103_nishi-ku_lod2/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/14100-latest/citygml.zip",
+      "attributionId": "plateau-14100-2024"
+    },
+    {
+      "catalogId": "14103_bldg_lod3",
+      "name": "建築物モデル（西区）",
+      "municipalityCode": "14103",
+      "featureType": "bldg",
+      "lod": "3",
+      "year": 2024,
+      "specVersion": "4.1",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/57/4b4e13-9239-4570-b4c3-18f695ef7035/14100_yokohama-shi_city_2024_citygml_2_op_bldg_3dtiles_14103_nishi-ku_lod3/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/14100-latest/citygml.zip",
+      "attributionId": "plateau-14100-2024"
+    },
+    {
+      "catalogId": "14104_bldg_lod2",
+      "name": "建築物モデル（中区）",
+      "municipalityCode": "14104",
+      "featureType": "bldg",
+      "lod": "2",
+      "year": 2024,
+      "specVersion": "4.1",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/94/a960a4-7e19-439f-8249-b743e939102a/14100_yokohama-shi_city_2024_citygml_2_op_bldg_3dtiles_14104_naka-ku_lod2/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/14100-latest/citygml.zip",
+      "attributionId": "plateau-14100-2024"
+    },
+    {
+      "catalogId": "14104_bldg_lod3",
+      "name": "建築物モデル（中区）",
+      "municipalityCode": "14104",
+      "featureType": "bldg",
+      "lod": "3",
+      "year": 2024,
+      "specVersion": "4.1",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/98/34e4f3-a849-4f12-8bd2-50826a53fa62/14100_yokohama-shi_city_2024_citygml_2_op_bldg_3dtiles_14104_naka-ku_lod3/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/14100-latest/citygml.zip",
+      "attributionId": "plateau-14100-2024"
+    },
+    {
+      "catalogId": "14100_tran_lod1",
+      "name": "交通（道路）モデル（横浜市）",
+      "municipalityCode": "14100",
+      "featureType": "tran",
+      "lod": "1",
+      "year": 2024,
+      "specVersion": "4.1",
+      "textured": null,
+      "format": "mvt",
+      "url": "https://assets.cms.plateau.reearth.io/assets/69/36a0fb-7483-4086-9e0e-ef5fa3c3672c/14100_yokohama-shi_city_2024_citygml_2_op_tran_mvt_lod1/{z}/{x}/{y}.mvt",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/14100-latest/citygml.zip",
+      "attributionId": "plateau-14100-2024"
+    },
+    {
+      "catalogId": "14100_tran_lod3",
+      "name": "交通（道路）モデル（横浜市）",
+      "municipalityCode": "14100",
+      "featureType": "tran",
+      "lod": "3",
+      "year": 2024,
+      "specVersion": "4.1",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/51/8e3f96-c5d3-4d89-9397-0aa810b096f7/14100_yokohama-shi_city_2024_citygml_2_op_tran_3dtiles_lod3/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/14100-latest/citygml.zip",
+      "attributionId": "plateau-14100-2024"
+    },
+    {
+      "catalogId": "14100_frn_lod3",
+      "name": "都市設備モデル（横浜市）",
+      "municipalityCode": "14100",
+      "featureType": "frn",
+      "lod": "3",
+      "year": 2024,
+      "specVersion": "4.1",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/b2/ad775b-a4bb-42f3-a86a-22e29d386130/14100_yokohama-shi_city_2024_citygml_2_op_frn_3dtiles_lod3/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/14100-latest/citygml.zip",
+      "attributionId": "plateau-14100-2024"
+    },
+    {
+      "catalogId": "14100_veg_SolitaryVegetationObject_lod3",
+      "name": "植生モデル 単独木（横浜市）",
+      "municipalityCode": "14100",
+      "featureType": "veg",
+      "lod": "3",
+      "year": 2024,
+      "specVersion": "4.1",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/83/75c1ef-9ab7-4e3a-87be-ba98230726d0/14100_yokohama-shi_city_2024_citygml_2_op_veg_SolitaryVegetationObject_3dtiles_lod3/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/14100-latest/citygml.zip",
+      "attributionId": "plateau-14100-2024"
+    },
+    {
+      "catalogId": "14100_brid_lod3",
+      "name": "橋梁モデル（横浜市）",
+      "municipalityCode": "14100",
+      "featureType": "brid",
+      "lod": "3",
+      "year": 2024,
+      "specVersion": "4.1",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/e5/3c3edb-548c-4d53-9bff-8085bd64946a/14100_yokohama-shi_city_2024_citygml_2_op_brid_3dtiles_lod3/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/14100-latest/citygml.zip",
+      "attributionId": "plateau-14100-2024"
+    }
+  ],
+  "osmSources": [
+    {
+      "id": "osm-geofabrik-kanto",
+      "kind": "geofabrik-pbf",
+      "url": "https://download.geofabrik.de/asia/japan/kanto/kanto-latest.osm.pbf",
+      "layers": [
+        "roads",
+        "crosswalks",
+        "curbs",
+        "sidewalks",
+        "railways",
+        "trees",
+        "streetlights",
+        "street_furniture",
+        "water"
+      ],
+      "attributionId": "osm-odbl"
+    }
+  ],
+  "gsiDemSources": [
+    {
+      "id": "gsi-dem5a-png",
+      "product": "dem5a",
+      "tileUrlTemplate": "https://cyberjapandata.gsi.go.jp/xyz/dem5a_png/{z}/{x}/{y}.png",
+      "zoom": 15,
+      "encoding": "gsi-elevation-png-0.01m",
+      "priority": 1,
+      "attributionId": "gsi-dem5a"
+    },
+    {
+      "id": "gsi-dem10b-png",
+      "product": "dem10b",
+      "tileUrlTemplate": "https://cyberjapandata.gsi.go.jp/xyz/dem_png/{z}/{x}/{y}.png",
+      "zoom": 14,
+      "encoding": "gsi-elevation-png-0.01m",
+      "priority": 2,
+      "attributionId": "gsi-dem10b"
+    }
+  ],
+  "gsiOrthoSource": {
+    "id": "gsi-seamlessphoto",
+    "tileUrlTemplate": "https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/{z}/{x}/{y}.jpg",
+    "zoom": 18,
+    "attributionId": "gsi-seamlessphoto"
+  },
+  "railCorridors": [
+    {
+      "corridorId": "minatomirai-line-yokohama-minatomirai",
+      "name": {
+        "ja": "みなとみらい線 横浜〜みなとみらい",
+        "en": "Minatomirai Line, Yokohama to Minatomirai"
+      },
+      "lineRefs": ["sk:line:jp:ksj-097ad7e71a"],
+      "anchorSequence": ["yokohama-minatomirai-line", "shin-takashima", "minatomirai"],
+      "bufferM": 500
+    }
+  ],
+  "hubs": [
+    {
+      "hubId": "yokohama-station",
+      "name": {
+        "ja": "横浜駅",
+        "en": "Yokohama Station"
+      },
+      "lonLat": [139.622492, 35.465756],
+      "radiusM": 700
+    },
+    {
+      "hubId": "minatomirai",
+      "name": {
+        "ja": "みなとみらい",
+        "en": "Minato Mirai"
+      },
+      "lonLat": [139.63246, 35.457675],
+      "radiusM": 700
+    }
+  ],
+  "stationHeroAnchors": [
+    {
+      "anchorId": "yokohama",
+      "stationRef": "sk:station:kanto:jr-east-yokohama",
+      "name": {
+        "ja": "横浜",
+        "en": "Yokohama (JR)"
+      },
+      "lonLat": [139.622492, 35.465756],
+      "coordinateAttributionId": "mlit-ksj-n02-25"
+    },
+    {
+      "anchorId": "yokohama-minatomirai-line",
+      "stationRef": "sk:station:jp:ksj-004629",
+      "name": {
+        "ja": "横浜",
+        "en": "Yokohama (Minatomirai Line)"
+      },
+      "lonLat": [139.62235, 35.466435],
+      "coordinateAttributionId": "mlit-ksj-n02-25"
+    },
+    {
+      "anchorId": "shin-takashima",
+      "stationRef": "sk:station:jp:ksj-004647",
+      "name": {
+        "ja": "新高島",
+        "en": "Shin-Takashima"
+      },
+      "lonLat": [139.626485, 35.461955],
+      "coordinateAttributionId": "mlit-ksj-n02-25"
+    },
+    {
+      "anchorId": "minatomirai",
+      "stationRef": "sk:station:jp:ksj-004656",
+      "name": {
+        "ja": "みなとみらい",
+        "en": "Minatomirai"
+      },
+      "lonLat": [139.63246, 35.457675],
+      "coordinateAttributionId": "mlit-ksj-n02-25"
+    },
+    {
+      "anchorId": "sakuragicho",
+      "stationRef": "sk:station:jp:ksj-004675",
+      "name": {
+        "ja": "桜木町",
+        "en": "Sakuragicho (JR)"
+      },
+      "lonLat": [139.63088, 35.4511],
+      "coordinateAttributionId": "mlit-ksj-n02-25"
+    }
+  ],
+  "attributions": [
+    {
+      "id": "plateau-14100-2024",
+      "text": "出典：3D都市モデル（Project PLATEAU）横浜市（2024年度）（国土交通省・横浜市）を加工して作成",
+      "url": "https://www.geospatial.jp/ckan/dataset/plateau-14100-yokohama-shi-2024",
+      "license": "公共データ利用規約（第1.0版）/ CC BY 4.0 互換（PLATEAU Site Policy）"
+    },
+    {
+      "id": "osm-odbl",
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "id": "gsi-dem5a",
+      "text": "出典：国土地理院 地理院タイル（標高タイル・基盤地図情報数値標高モデル DEM5A）を加工して作成",
+      "url": "https://maps.gsi.go.jp/development/ichiran.html",
+      "license": "国土地理院コンテンツ利用規約（公共データ利用規約 第1.0版 準拠）"
+    },
+    {
+      "id": "gsi-dem10b",
+      "text": "出典：国土地理院 地理院タイル（標高タイル・基盤地図情報数値標高モデル DEM10B）を加工して作成",
+      "url": "https://maps.gsi.go.jp/development/ichiran.html",
+      "license": "国土地理院コンテンツ利用規約（公共データ利用規約 第1.0版 準拠）"
+    },
+    {
+      "id": "gsi-seamlessphoto",
+      "text": "出典：国土地理院 地理院タイル（全国最新写真（シームレス））",
+      "url": "https://maps.gsi.go.jp/development/ichiran.html",
+      "license": "国土地理院コンテンツ利用規約（公共データ利用規約 第1.0版 準拠）"
+    },
+    {
+      "id": "gsi-jpgeo2024",
+      "text": "出典：国土地理院 ジオイド2024日本とその周辺（JPGEO2024）",
+      "url": "https://www.gsi.go.jp/buturisokuchi/grageo_reference.html",
+      "license": "基本測量成果：測量法第29条・第30条に基づく複製・使用承認が必要な場合あり"
+    },
+    {
+      "id": "mlit-ksj-n02-25",
+      "text": "出典：国土数値情報（鉄道データ N02-25）（国土交通省）を加工して作成",
+      "url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2025.html",
+      "license": "CC BY 4.0"
+    }
+  ]
+}

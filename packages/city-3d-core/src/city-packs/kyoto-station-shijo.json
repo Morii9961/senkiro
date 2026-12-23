@@ -1,0 +1,413 @@
+{
+  "schemaVersion": 1,
+  "cityId": "kyoto-station-shijo",
+  "displayName": {
+    "ja": "京都 京都駅・四条河原町",
+    "en": "Kyoto: Kyoto Station and Shijo-Kawaramachi"
+  },
+  "epsgZone": 6674,
+  "originLonLat": [135.758522, 34.985729],
+  "bboxWgs84": {
+    "west": 135.75,
+    "south": 34.979,
+    "east": 135.778,
+    "north": 35.012
+  },
+  "tileSizeM": 256,
+  "verticalDatum": {
+    "target": "orthometric_tp",
+    "geoidModel": "JPGEO2024",
+    "geoidAttributionId": "gsi-jpgeo2024"
+  },
+  "sourceSnapshot": {
+    "plateauCatalogApiUrl": "https://api.plateauview.mlit.go.jp/datacatalog/plateau-datasets",
+    "retrievedAt": "2026-12-23"
+  },
+  "plateauDatasets": [
+    {
+      "catalogId": "26103_bldg_lod2",
+      "name": "建築物モデル（左京区）",
+      "municipalityCode": "26103",
+      "featureType": "bldg",
+      "lod": "2",
+      "year": 2025,
+      "specVersion": "5.0",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/96/d17b9d-5527-4610-90c8-9e9c44d500c3/26100_kyoto-shi_city_2025_citygml_1_op_bldg_3dtiles_26103_sakyo-ku_lod2/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/26100-latest/citygml.zip",
+      "attributionId": "plateau-26100-2025"
+    },
+    {
+      "catalogId": "26104_bldg_lod2",
+      "name": "建築物モデル（中京区）",
+      "municipalityCode": "26104",
+      "featureType": "bldg",
+      "lod": "2",
+      "year": 2025,
+      "specVersion": "5.0",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/04/eaac56-936e-49e2-a91b-0db31a6ed192/26100_kyoto-shi_city_2025_citygml_1_op_bldg_3dtiles_26104_nakagyo-ku_lod2/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/26100-latest/citygml.zip",
+      "attributionId": "plateau-26100-2025"
+    },
+    {
+      "catalogId": "26104_bldg_lod3",
+      "name": "建築物モデル（中京区）",
+      "municipalityCode": "26104",
+      "featureType": "bldg",
+      "lod": "3",
+      "year": 2025,
+      "specVersion": "5.0",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/3b/cc2d98-1c15-46ee-b026-f7dc851d884a/26100_kyoto-shi_city_2025_citygml_1_op_bldg_3dtiles_26104_nakagyo-ku_lod3/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/26100-latest/citygml.zip",
+      "attributionId": "plateau-26100-2025"
+    },
+    {
+      "catalogId": "26105_bldg_lod2",
+      "name": "建築物モデル（東山区）",
+      "municipalityCode": "26105",
+      "featureType": "bldg",
+      "lod": "2",
+      "year": 2025,
+      "specVersion": "5.0",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/25/dd4c50-5342-4a0b-ac51-05ffb138b8b5/26100_kyoto-shi_city_2025_citygml_1_op_bldg_3dtiles_26105_higashiyama-ku_lod2/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/26100-latest/citygml.zip",
+      "attributionId": "plateau-26100-2025"
+    },
+    {
+      "catalogId": "26105_bldg_lod3",
+      "name": "建築物モデル（東山区）",
+      "municipalityCode": "26105",
+      "featureType": "bldg",
+      "lod": "3",
+      "year": 2025,
+      "specVersion": "5.0",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/dd/3e0851-94fb-4fed-8e44-289d0e3fb41f/26100_kyoto-shi_city_2025_citygml_1_op_bldg_3dtiles_26105_higashiyama-ku_lod3/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/26100-latest/citygml.zip",
+      "attributionId": "plateau-26100-2025"
+    },
+    {
+      "catalogId": "26106_bldg_lod2",
+      "name": "建築物モデル（下京区）",
+      "municipalityCode": "26106",
+      "featureType": "bldg",
+      "lod": "2",
+      "year": 2025,
+      "specVersion": "5.0",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/f0/2ed501-5480-4ccb-8293-9469a3856f9a/26100_kyoto-shi_city_2025_citygml_1_op_bldg_3dtiles_26106_shimogyo-ku_lod2/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/26100-latest/citygml.zip",
+      "attributionId": "plateau-26100-2025"
+    },
+    {
+      "catalogId": "26106_bldg_lod3",
+      "name": "建築物モデル（下京区）",
+      "municipalityCode": "26106",
+      "featureType": "bldg",
+      "lod": "3",
+      "year": 2025,
+      "specVersion": "5.0",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/d3/4c620c-1c8b-44fa-9168-b50ed86f27f1/26100_kyoto-shi_city_2025_citygml_1_op_bldg_3dtiles_26106_shimogyo-ku_lod3/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/26100-latest/citygml.zip",
+      "attributionId": "plateau-26100-2025"
+    },
+    {
+      "catalogId": "26107_bldg_lod2",
+      "name": "建築物モデル（南区）",
+      "municipalityCode": "26107",
+      "featureType": "bldg",
+      "lod": "2",
+      "year": 2025,
+      "specVersion": "5.0",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/1c/596e87-af58-4394-a4e7-ef429ba5732c/26100_kyoto-shi_city_2025_citygml_1_op_bldg_3dtiles_26107_minami-ku_lod2/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/26100-latest/citygml.zip",
+      "attributionId": "plateau-26100-2025"
+    },
+    {
+      "catalogId": "26100_tran_lod1",
+      "name": "交通（道路）モデル（京都市）",
+      "municipalityCode": "26100",
+      "featureType": "tran",
+      "lod": "1",
+      "year": 2025,
+      "specVersion": "5.0",
+      "textured": null,
+      "format": "mvt",
+      "url": "https://assets.cms.plateau.reearth.io/assets/89/762da6-8d40-490a-b9a9-20decdab2486/26100_kyoto-shi_city_2025_citygml_1_op_tran_mvt_lod1/{z}/{x}/{y}.mvt",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/26100-latest/citygml.zip",
+      "attributionId": "plateau-26100-2025"
+    },
+    {
+      "catalogId": "26100_tran_lod3",
+      "name": "交通（道路）モデル（京都市）",
+      "municipalityCode": "26100",
+      "featureType": "tran",
+      "lod": "3",
+      "year": 2025,
+      "specVersion": "5.0",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/4a/f6e465-35e4-400a-94e4-6ab417fc314d/26100_kyoto-shi_city_2025_citygml_1_op_tran_3dtiles_lod3/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/26100-latest/citygml.zip",
+      "attributionId": "plateau-26100-2025"
+    },
+    {
+      "catalogId": "26100_frn_lod3",
+      "name": "都市設備モデル（京都市）",
+      "municipalityCode": "26100",
+      "featureType": "frn",
+      "lod": "3",
+      "year": 2025,
+      "specVersion": "5.0",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/50/13f8b7-ee9c-4e1a-bd67-23a17e608049/26100_kyoto-shi_city_2025_citygml_1_op_frn_3dtiles_lod3/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/26100-latest/citygml.zip",
+      "attributionId": "plateau-26100-2025"
+    },
+    {
+      "catalogId": "26100_veg_SolitaryVegetationObject_lod3",
+      "name": "植生モデル 単独木（京都市）",
+      "municipalityCode": "26100",
+      "featureType": "veg",
+      "lod": "3",
+      "year": 2025,
+      "specVersion": "5.0",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/06/bfc6f1-ba49-4f40-84e8-595bac2f22a1/26100_kyoto-shi_city_2025_citygml_1_op_veg_SolitaryVegetationObject_3dtiles_lod3/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/26100-latest/citygml.zip",
+      "attributionId": "plateau-26100-2025"
+    },
+    {
+      "catalogId": "26100_brid_lod3",
+      "name": "橋梁モデル（京都市）",
+      "municipalityCode": "26100",
+      "featureType": "brid",
+      "lod": "3",
+      "year": 2025,
+      "specVersion": "5.0",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/9c/8616a4-ec1c-4970-9456-1c36e2d8ec85/26100_kyoto-shi_city_2025_citygml_1_op_brid_3dtiles_lod3/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/26100-latest/citygml.zip",
+      "attributionId": "plateau-26100-2025"
+    }
+  ],
+  "osmSources": [
+    {
+      "id": "osm-geofabrik-kansai",
+      "kind": "geofabrik-pbf",
+      "url": "https://download.geofabrik.de/asia/japan/kansai/kansai-latest.osm.pbf",
+      "layers": [
+        "roads",
+        "crosswalks",
+        "curbs",
+        "sidewalks",
+        "railways",
+        "trees",
+        "streetlights",
+        "street_furniture",
+        "water"
+      ],
+      "attributionId": "osm-odbl"
+    }
+  ],
+  "gsiDemSources": [
+    {
+      "id": "gsi-dem5a-png",
+      "product": "dem5a",
+      "tileUrlTemplate": "https://cyberjapandata.gsi.go.jp/xyz/dem5a_png/{z}/{x}/{y}.png",
+      "zoom": 15,
+      "encoding": "gsi-elevation-png-0.01m",
+      "priority": 1,
+      "attributionId": "gsi-dem5a"
+    },
+    {
+      "id": "gsi-dem10b-png",
+      "product": "dem10b",
+      "tileUrlTemplate": "https://cyberjapandata.gsi.go.jp/xyz/dem_png/{z}/{x}/{y}.png",
+      "zoom": 14,
+      "encoding": "gsi-elevation-png-0.01m",
+      "priority": 2,
+      "attributionId": "gsi-dem10b"
+    }
+  ],
+  "gsiOrthoSource": {
+    "id": "gsi-seamlessphoto",
+    "tileUrlTemplate": "https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/{z}/{x}/{y}.jpg",
+    "zoom": 18,
+    "attributionId": "gsi-seamlessphoto"
+  },
+  "railCorridors": [
+    {
+      "corridorId": "kyoto-subway-karasuma-kyoto-shijo",
+      "name": {
+        "ja": "京都市営地下鉄烏丸線 京都〜四条",
+        "en": "Karasuma Line, Kyoto to Shijo"
+      },
+      "lineRefs": ["sk:line:kansai:kyoto-subway-karasuma"],
+      "anchorSequence": ["kyoto-subway", "gojo", "shijo"],
+      "bufferM": 500
+    },
+    {
+      "corridorId": "hankyu-kyoto-karasuma-kawaramachi",
+      "name": {
+        "ja": "阪急京都線 烏丸〜京都河原町",
+        "en": "Hankyu Kyoto Line, Karasuma to Kyoto-Kawaramachi"
+      },
+      "lineRefs": ["sk:line:kansai:hankyu-kyoto"],
+      "anchorSequence": ["karasuma", "kyoto-kawaramachi"],
+      "bufferM": 400
+    }
+  ],
+  "hubs": [
+    {
+      "hubId": "kyoto-station",
+      "name": {
+        "ja": "京都駅",
+        "en": "Kyoto Station"
+      },
+      "lonLat": [135.758522, 34.985729],
+      "radiusM": 600
+    },
+    {
+      "hubId": "shijo-kawaramachi",
+      "name": {
+        "ja": "四条河原町",
+        "en": "Shijo-Kawaramachi"
+      },
+      "lonLat": [135.76868, 35.00378],
+      "radiusM": 600
+    }
+  ],
+  "stationHeroAnchors": [
+    {
+      "anchorId": "kyoto",
+      "stationRef": "sk:station:kansai:jr-west-kyoto",
+      "name": {
+        "ja": "京都",
+        "en": "Kyoto (JR)"
+      },
+      "lonLat": [135.758522, 34.985729],
+      "coordinateAttributionId": "mlit-ksj-n02-25"
+    },
+    {
+      "anchorId": "kyoto-subway",
+      "stationRef": "sk:station:kansai:kyoto-subway-kyoto",
+      "name": {
+        "ja": "京都",
+        "en": "Kyoto (Subway)"
+      },
+      "lonLat": [135.75988, 34.986565],
+      "coordinateAttributionId": "mlit-ksj-n02-25"
+    },
+    {
+      "anchorId": "gojo",
+      "stationRef": "sk:station:kansai:kyoto-subway-ksj-006029",
+      "name": {
+        "ja": "五条",
+        "en": "Gojo"
+      },
+      "lonLat": [135.759734, 34.99535],
+      "coordinateAttributionId": "mlit-ksj-n02-25"
+    },
+    {
+      "anchorId": "shijo",
+      "stationRef": "sk:station:kansai:kyoto-subway-shijo",
+      "name": {
+        "ja": "四条",
+        "en": "Shijo"
+      },
+      "lonLat": [135.759673, 35.00275],
+      "coordinateAttributionId": "mlit-ksj-n02-25"
+    },
+    {
+      "anchorId": "karasuma",
+      "stationRef": "sk:station:kansai:hankyu-karasuma",
+      "name": {
+        "ja": "烏丸",
+        "en": "Karasuma"
+      },
+      "lonLat": [135.760375, 35.0037],
+      "coordinateAttributionId": "mlit-ksj-n02-25"
+    },
+    {
+      "anchorId": "kyoto-kawaramachi",
+      "stationRef": "sk:station:kansai:hankyu-kyoto-kawaramachi",
+      "name": {
+        "ja": "京都河原町",
+        "en": "Kyoto-Kawaramachi"
+      },
+      "lonLat": [135.76868, 35.00378],
+      "coordinateAttributionId": "mlit-ksj-n02-25"
+    },
+    {
+      "anchorId": "gion-shijo",
+      "stationRef": "sk:station:kansai:keihan-gion-shijo",
+      "name": {
+        "ja": "祇園四条",
+        "en": "Gion-Shijo"
+      },
+      "lonLat": [135.771977, 35.003352],
+      "coordinateAttributionId": "mlit-ksj-n02-25"
+    }
+  ],
+  "attributions": [
+    {
+      "id": "plateau-26100-2025",
+      "text": "出典：3D都市モデル（Project PLATEAU）京都市（2025年度）（国土交通省・京都市）を加工して作成",
+      "url": "https://www.geospatial.jp/ckan/dataset/plateau-26100-kyoto-shi-2025",
+      "license": "公共データ利用規約（第1.0版）/ CC BY 4.0 互換（PLATEAU Site Policy）"
+    },
+    {
+      "id": "osm-odbl",
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "id": "gsi-dem5a",
+      "text": "出典：国土地理院 地理院タイル（標高タイル・基盤地図情報数値標高モデル DEM5A）を加工して作成",
+      "url": "https://maps.gsi.go.jp/development/ichiran.html",
+      "license": "国土地理院コンテンツ利用規約（公共データ利用規約 第1.0版 準拠）"
+    },
+    {
+      "id": "gsi-dem10b",
+      "text": "出典：国土地理院 地理院タイル（標高タイル・基盤地図情報数値標高モデル DEM10B）を加工して作成",
+      "url": "https://maps.gsi.go.jp/development/ichiran.html",
+      "license": "国土地理院コンテンツ利用規約（公共データ利用規約 第1.0版 準拠）"
+    },
+    {
+      "id": "gsi-seamlessphoto",
+      "text": "出典：国土地理院 地理院タイル（全国最新写真（シームレス））",
+      "url": "https://maps.gsi.go.jp/development/ichiran.html",
+      "license": "国土地理院コンテンツ利用規約（公共データ利用規約 第1.0版 準拠）"
+    },
+    {
+      "id": "gsi-jpgeo2024",
+      "text": "出典：国土地理院 ジオイド2024日本とその周辺（JPGEO2024）",
+      "url": "https://www.gsi.go.jp/buturisokuchi/grageo_reference.html",
+      "license": "基本測量成果：測量法第29条・第30条に基づく複製・使用承認が必要な場合あり"
+    },
+    {
+      "id": "mlit-ksj-n02-25",
+      "text": "出典：国土数値情報（鉄道データ N02-25）（国土交通省）を加工して作成",
+      "url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2025.html",
+      "license": "CC BY 4.0"
+    }
+  ]
+}
