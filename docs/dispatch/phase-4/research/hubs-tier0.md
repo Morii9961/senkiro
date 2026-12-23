@@ -121,7 +121,7 @@ JR（字母是图上的电梯编号）：
 已经反映在现行图上的近期变化（不用另外处理，但旧资料会与之矛盾）：
 
 - 2026-03-01 JR ハチ公口和山手线到改札的楼梯移位（[シブヤ経済新聞](https://www.shibukei.com/headline/19736/)；早于 JR 图的 2026-11，**晚于 Metro 图的 2025.8**）。
-- 2026-03-30 JR 南改札附近通路北移，年份取自该报道页内容（[シブヤ経済新聞](https://www.shibukei.com/headline/19043/)）。
+- 2025-03-30 JR 南改札附近通路北移（[シブヤ経済新聞](https://www.shibukei.com/headline/19043/)；页面只写“3 月 30 日”，年份由配图日期“2025 年 3 月撮影”推定）。
 
 图日期之后：
 
@@ -139,3 +139,63 @@ JR（字母是图上的电梯编号）：
 | 银座线改札的开放时间 | `null` | Metro 页面 |
 | 京王与 JR 之间通路的长度与台阶 | `null` | 京王图、JR 图 |
 | 开放许可的站内数据 | 无（见 §5） | G 空間情報センター、ODPT |
+
+## 2 池袋（未完成：东武、西武的图没有读）
+
+查阅日期 2026-12-23。
+
+### 2.1 来源
+
+| 运营商 | 页面 | 图上日期 | 状态 |
+|---|---|---|---|
+| JR 东日本 | <https://www.jreast.co.jp/estation/stations/108.html>（`img/floormap/0108_1f-2f.png`、`0108_b1.png`、`0108_all.png`） | 前两张 **2026 年 9 月**；立体图（交通新聞社）**2026.2** | 已读 |
+| 东京 Metro（丸ノ内 M25、有楽町 Y09、副都心 F09） | <https://www.tokyometro.jp/station/ikebukuro/yardmap/index_print.html>；无障碍 <https://www.tokyometro.jp/station/ikebukuro/accessibility/index.html> | **2026.10** | 已读 |
+| 东武东上线 | <https://www.tobu.co.jp/railway/guide/station/info/7105.html>；构内图 <https://www.tobu.co.jp/railway/guide/station/insidemap/?stationId=7105> | `null` | 页面 200，**图没有读** |
+| 西武池袋线 | <https://www.seiburailway.jp/railway/station/ikebukuro/> | `null` | 页面 200，**图没有读** |
+
+另有豊島区自制的池袋站构内图（非运营商资料，未读）：<https://www.city.toshima.lg.jp/documents/3071/ekikounaib2f-b1-02_1.pdf>、<https://www.city.toshima.lg.jp/documents/3071/ekikounai-bi-b4-03_1.pdf>。
+
+### 2.2 番线
+
+| 运营商 | 番线 | 线路与方向（图上原文） | 楼层 |
+|---|---|---|---|
+| JR | 1 | 埼京線（新宿・渋谷・大崎・りんかい線・相鉄線方面） | 1F |
+| JR | 2 | 湘南新宿ライン（横浜・小田原・鎌倉方面） | 1F |
+| JR | 3 | 湘南新宿ライン（大宮・宇都宮・高崎方面） | 1F |
+| JR | 4 | 埼京線（赤羽・武蔵浦和・大宮・川越方面） | 1F |
+| JR | 5、6 | 山手線（新宿・渋谷・品川方面） | 1F |
+| JR | 7、8 | 山手線（日暮里・上野・東京方面） | 1F |
+| Metro 丸ノ内 | 1、2 | 荻窪方面 | B2F |
+| Metro 有楽町 | 3 / 4 | 新木場方面 / 和光市方面 | B2F |
+| Metro 副都心 | 5 / 6 | 渋谷方面 / 和光市方面 | B4F |
+| 东武、西武 | `null` | 图没有读 | `null` |
+
+JR 站台层的“1F”是按同页 1F-2F 图的版面读的，站台平面图旁没有单独标层号。
+
+### 2.3 检票口、垂直移动与换乘
+
+- JR：北改札、中央2改札、中央1改札、南改札（B1F）；メトロポリタン改札（2F，7:00～23:00）。電梯 A（1·2 番线）、B（3·4）、C（5·6）、D（7·8），都是站台 ↔ B1F，位于南改札・中央1改札一侧。B1F 通道名：北通路、中央通路、南通路、チェリーロード、アゼリアロード、アップルロード、オレンジロード。
+- Metro 改札：西通路西・西通路東（副都心）；中央通路西・中央・東（丸ノ内）；南通路西・東（有楽町）。
+- Metro 电梯：丸ノ内站台 ↔ 中央通路西改札（改札内）、↔ 中央通路東改札；有楽町站台 ↔ 南通路西改札、南通路東改札，南通路西改札 ↔ 4 番出入口；副都心站台 ↔ 中二階 ↔ 西通路東改札，另有站台 ↔ 西通路西改札、与丸ノ内线的连络通路。
+- **丸ノ内 ↔ 副都心：站内**（连络通路，24:15 关闭后改为出站）。**有楽町 ↔ 丸ノ内・副都心：出站**。依据：[日语维基百科“池袋駅”](https://ja.wikipedia.org/wiki/%E6%B1%A0%E8%A2%8B%E9%A7%85)（CC BY-SA 4.0）与 Metro 无障碍页。
+- JR ↔ 其他公司：JR 图画的是经改札外通路换乘。东武与 JR 之间是否有联络改札口 `null`（本单没有核实）。
+- 西武：JR 图标在南侧 B1F 通路方向；西武页文字提到 1F 与 B1F 两处改札口。
+- 出入口：JR 图为西口（北・中央・南）、東口（北・中央・南）；Metro 图编号有 1a～9、19、27、34～43、C1～C10。
+
+### 2.4 楼层建议与缺口
+
+层序：2F（メトロポリタン改札）、1F（JR 站台、地面）、B1F（各社通路与改札）、B2F（丸ノ内、有楽町站台）、B4F（副都心站台）。B3F 在 Metro 图上没有单独标出。实际标高 `null`。
+
+图日期之后的站内变更：**没有查**。东武、西武的番线、改札、电梯与使用条款：**没有查**。
+
+## 3 品川、4 博多
+
+**没有开工**（额度用尽）。
+
+## 5 已读到的使用条款与开放数据（涩谷，部分适用于池袋、品川）
+
+- JR 东日本 <https://www.jreast.co.jp/en/site/rules.html/>、京王 <https://www.keio.co.jp/contact/site/>：图像等一律不许复制、转载。
+- 东急 <https://www.tokyu.co.jp/use/>、东京 Metro <https://www.tokyometro.jp/terms/index.html>：私人使用等法定范围以外不许。
+- G 空間情報センター 检索“渋谷駅、渋谷、池袋、品川駅、博多駅、博多、屋内地図”：没有这四站的室内地图。
+- ODPT 目录有 JR 东日本涩谷、池袋、品川站的歩行空間ネットワーク与构内地图数据（最后更新 2026/10/26，例：<https://ckan.odpt.org/dataset/jr>、<https://ckan.odpt.org/dataset/jrc_nwd_ikebukuro>、<https://ckan.odpt.org/dataset/jrc_nwd_shinagawa>）。许可是[チャレンジ限定ライセンス](https://developer.odpt.org/challenge_license)：只能用于参赛作品，**2027-03-12 终止并须删除**，下载要注册账号。**本项目不能用**，本单没有注册、没有下载。
+- ODPT 另有 JR 东日本 GTFS-Pathways（<https://ckan.odpt.org/dataset/jreast_tokyo_area>），同一限定许可。
