@@ -42,16 +42,16 @@
 | 单号 | 内容 | 模型 | 分支 | 前置 | 状态 | 备注 |
 |---|---|---|---|---|---|---|
 | P4-S4 | 通票地图、回本工作台、账户同步界面，行李与通票优先路线 | Opus 5.6 · High | `feat/p4-pass-profile-ui` | P4-S2、P4-S3、P3.5-3D-V3 | 等前置 |  |
-| P4-S6-B | 重点城市 3D 瓦片编译与实景接入 | Opus 5.6 · High | `feat/p4-city-tiles` | P4-S6-C、P4-S6-E、P3.5-3D-V3 | 等前置 | 地下站场使用 S6-E 套件（README §7.2）；横滨不能用 --scope bbox（README §6 遗留 13） |
+| P4-S6-B | 重点城市 3D 瓦片编译与实景接入 | Opus 5.6 · High | `feat/p4-city-tiles` | P4-S6-C、P4-S6-E、P3.5-3D-V3 | 等前置 | 地下站场使用 S6-E 套件（README §7.2）；横滨不能用 --scope bbox（README §6 遗留 13）；先读电子屏手册（README §7.5） |
 | P4-S6-F | 六处枢纽接入网页，站内 3D 与实景站台互跳 | Opus 5.6 · High | `claude/p4-hubs-wiring` | P4-S6-D1、P4-S6-D2、P4-S6-D3、P3.5-3D-V3 | 等前置 | 登记点见横滨报告 §4；跳转接口由 V3-W3 定 |
 | P4-S6-G | 涩谷、池袋、品川、博多站内 3D | Opus 5.6 · High | `claude/p4-hubs-tier0` | P4-S6-D3 | 等前置 | 分级标准新增的 S-Tier 0 枢纽，构内图来源待调研 |
-| P4-S6-E | 日本地下站台通用高精套件 | Opus 5.6 · High | `feat/p4-underground-platform` | P4-S5-A、P3.5-3D-V3 | 等前置 | 按 README §7.2 制作；开工前先给资源包契约补站台套件类别 |
-| P4-S5-C2 | N700S、225 系 100 番台与 E259 | Opus 5.6 · High | `claude/p4-fleet-batch-2` | P4-S5-C、P4-S5-A-R1 | 等前置 | N700S 与 E259 缺驾驶室照片，开工前先补 |
-| P4-S7 | 各社风格的三段式站台案内板与动态设施 | Opus 5.6 · High | `feat/p4-station-systems` | P3.5-3D-V3 | 等前置 | 在 V3-W3 首版总成上换肤（README §7.3） |
+| P4-S6-E | 日本地下站台通用高精套件 | Opus 5.6 · High | `feat/p4-underground-platform` | P4-S5-A、P3.5-3D-V3 | 等前置 | 按 README §7.2 制作；开工前先给资源包契约补站台套件类别；先读电子屏手册（README §7.5） |
+| P4-S5-C2 | N700S、225 系 100 番台与 E259 | Opus 5.6 · High | `claude/p4-fleet-batch-2` | P4-S5-C、P4-S5-A-R1 | 等前置 | N700S 与 E259 缺驾驶室照片，开工前先补；先读电子屏手册（README §7.5） |
+| P4-S7 | 各社风格的三段式站台案内板与动态设施 | Opus 5.6 · High | `feat/p4-station-systems` | P3.5-3D-V3 | 等前置 | 在 V3-W3 首版总成上换肤（README §7.3）；先读电子屏手册（README §7.5） |
 
 ## W4 · 收尾与出口验收
 
 | 单号 | 内容 | 模型 | 分支 | 前置 | 状态 | 备注 |
 |---|---|---|---|---|---|---|
-| P4-S5-D | 剩余车系批产 | Opus 5.6 · High | `feat/p4-fleet-batch-2` | P4-S5-C2 | 等前置 | 同 S5-C，按 README §7.1 |
+| P4-S5-D | 剩余车系批产 | Opus 5.6 · High | `feat/p4-fleet-batch-2` | P4-S5-C2 | 等前置 | 同 S5-C，按 README §7.1；先读电子屏手册（README §7.5） |
 | P4-EXIT | 全国制霸统计、全栈联调与 Exit Gate 4 | Opus 5.6 · XHigh | `feat/p4-exit` | P4-W2、P4-W3 | 等前置 |  |
