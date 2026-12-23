@@ -2,7 +2,7 @@
 
 查阅日期统一为 **2026-12-23**。照片只在浏览器中查看，没有下载入库。本文补充 [首批资料](fleet-batch-1.md)，未写到的项目以首批资料为准。
 
-**进度**：首批三款缺口（N700S、225-100、E259）已查完，查不到的项标 `null`。关东与新干线其余车系尚未开始。
+**进度**：首批三款缺口（第 1–3 节）已查完；第二批按第 4 节起逐款续写，已写到 第 4 节（Y500）。查不到的项标 `null`。
 
 链接核对：Commons 条目的作者与许可经 Commons API 返回。本文全部 URL 的请求结果见 [单元报告](../../reports/p4-w0-fleet-east.md)。
 
@@ -206,3 +206,84 @@ Commons 上没有看到完全正对的照片；完全正对用 §1.1 的 065（�
 - [发车标手册](../../../3d-research/jp-led-signage-reference.md) 没有 E259 专节。侧屏「特急」红、指定席绿底有实拍支持（JR 东日本通例）。
 - 默认画面：**特急しおさい3号 銚子行**（东京 10:10 发，6 両）。车次与时刻来自 [pass-case](https://pass-case.com/area/kanto/chiba/p-15735) 的站台屏与车内屏照片，没有另对官方时刻表。
 - **开工判断：可以开工，缺两项。** 驾驶室没有照片；成田エクスプレス 侧屏行先帧没有实拍（默认用しおさい帧即可）。外观、车顶、车底、车内屏资料够用。
+
+---
+
+# 4. 横滨高速铁道 Y500 系
+
+依据：[日文维基](https://ja.wikipedia.org/wiki/%E6%A8%AA%E6%B5%9C%E9%AB%98%E9%80%9F%E9%89%84%E9%81%93Y500%E7%B3%BB%E9%9B%BB%E8%BB%8A)（修订 110851953，CC BY-SA 4.0）与下列 Commons 实拍。未读厂家或运营商一手资料。
+
+## 4.1 尺寸与编组
+
+| 项目 | 值 |
+|---|---|
+| 车长 | 先头车 20,200 mm，中间车 20,000 mm |
+| 车宽 / 车体宽 | 2,800 / 2,778 mm |
+| 全高 / 屋顶高 / 地板高 | 4,050 / 3,640 / 1,130 mm |
+| 轨距 | 1,067 mm |
+| 车门 | 每侧 4 门；门宽 `null` |
+| 台车中心距、轴距、轮径 | `null`（查过本车与东急 5000 系日文维基条目） |
+| 台车型号 | TS-1019A / TS-1020A，轴梁式无摇枕 |
+| 材质 | 轻量不锈钢车体，前面 FRP |
+| 编组 | 8 両（4M4T）；钢轨方向 1 号车为涩谷侧 |
+
+| 号车 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|
+| 形式 | クハY510 | デハY540 | デハY550 | サハY560 | サハY570 | デハY580 | デハY590 | クハY500 |
+| 主要设备 | — | SIV、蓄电池、轮椅位 | VVVF、**受电弓** | 空压机 | 空压机 | SIV、蓄电池 | VVVF、**受电弓**、轮椅位 | — |
+
+定员：先头车 141（座席 48），中间车 152（座席 54，带轮椅位的车 51）。厕所、绿色车：无记载。
+
+## 4.2 座席与车内
+
+- 长座椅。普通席紫红色系、优先席蓝色系面料，带「横浜スカーフ」纹样；优先席只在车端。
+- 照片可见：门侧白色大隔板、吊环、行李架、直管灯。
+- 车椅子スペース在 2、7 号车车端。
+
+## 4.3 外观
+
+不锈钢本色车身。侧面幕板有浅蓝带；先头部与各连结处有蓝色「M」字渐变大图案（4、5 号车之间没有），图案内含黄色过渡与舵轮等纹样；前面 FRP 部为金属感浅蓝，窗下渐变带，裙板深蓝；前面与每侧一处有圆形「M」标记（商标图形）。贯通门偏在正面一侧，2019 年起换成大窗型（Y517F 除外）。
+
+## 4.4 照片清单
+
+| 视角 | 文件 · 作者 · 许可 | 可见内容 |
+|---|---|---|
+| 斜前 | [Y501/502 2022](https://commons.wikimedia.org/wiki/File:Yokohama-Series-Y502.jpg) · MaedaAkihiko · CC BY-SA 4.0 | 全车正面、屏位、受电弓 |
+| 斜前 | [2019 头牌](https://commons.wikimedia.org/wiki/File:Yokohama-Kosoku-Y500.jpg) · MaedaAkihiko · CC BY-SA 4.0 | 裙板、前照灯、贯通门 |
+| 斜前（夜） | [Y517F 新前面屏](https://commons.wikimedia.org/wiki/File:YOKOHAMA_MINATOMIRAI_Rwy_Y500series_Y517F_arriving_at_Shin-Takashima_station.jpg) · シンプルですけど機能的なベッド · CC BY-SA 4.0 | 全彩前面屏 |
+| 正侧 | [Y504 侧面](https://commons.wikimedia.org/wiki/File:Y504-side-tsunashima.jpg) · Linearcity · CC BY-SA 3.0 | 整车侧面、门窗分布、渐变图案、屋顶空调 |
+| 车门近景 | [轮椅标记](https://commons.wikimedia.org/wiki/File:Yokohama_Y500_kurumaisu_pictogram.jpg) · SEMISAYAMASHI · CC BY-SA 4.0 | 门、窗、蓝色竖带、号车牌 |
+| 车顶 | [受电弓与车顶](https://commons.wikimedia.org/wiki/File:Yokohama-Minatomirai-Y500-pantograph.jpg) · Yaguchi · CC BY-SA 3.0 | 单臂弓、绝缘子、母线，屋顶蓝灰色 |
+| 客室 | [客室 A](https://commons.wikimedia.org/wiki/File:Yokohama_Minatomirai_Railway_Y500_syanai.JPG) · JobanLineE531 · CC BY-SA 3.0；[客室 B](https://commons.wikimedia.org/wiki/File:Yokohama-Minatomirai-Y500-interior.jpg) · Yaguchi · CC BY-SA 3.0 | 座椅、隔板、吊环、扶手 |
+| 驾驶室 | `null` | 查过 Commons Y500 分类 30 个文件 |
+| 车底 | `null`（只有正侧照中的轮廓） | 同上 |
+
+## 4.5 方向幕与车内屏
+
+**Y517F 与其余编组的车外屏不同**，建模要先选编组。
+
+| 时期 / 编组 | 侧面 | 前面 |
+|---|---|---|
+| Y511–Y516（现行） | 种别全彩 LED（2018-11～2019-06 换装）与行先全彩 LED（2024-02～03 换装），**两个独立小窗** | 全彩 LED：运番、种别、行先 |
+| Y517F | 2025-11-21 起为 LCD「彩ビジョン」，一窗内种别、号车、行先 | 2026-02 起新全彩 LED |
+
+实拍帧：
+
+| 位置 | 画面 | 照片 |
+|---|---|---|
+| 侧面 LED（Y511–516） | 左窗蓝底白字「各停 / LOCAL」，右窗深底白字「元町・中華街」带吉祥物图 | [全彩侧屏](https://commons.wikimedia.org/wiki/File:Y500_full_color_LED.jpg) · 胃フィ · CC BY-SA 4.0（吉祥物显示到 2025-05） |
+| 侧面 LCD（Y517F） | 红块「急行 / EXPRESS」｜两个蓝框「運番 06」「号車 1」｜「元町・中華街 / Motomachi - Chūkagai」 | [侧面 LCD](https://commons.wikimedia.org/wiki/File:Minatomirai_LCD_Y517.jpg) · Kyogo210wiki · CC BY-SA 4.0 |
+| 前面（Y517F） | 橙字「12K」、蓝框「各停」、白字「WAKOSHI」 | 上表夜景照 |
+| 车内 LCD（更新后） | 顶栏「各停 元町・中華街 ゆき」「ただいま TY01 渋谷 Shibuya」「4 号車」「16:32」；中部车门与楼梯位置图；下部换乘标记 | [车内 LCD 2024](https://commons.wikimedia.org/wiki/File:Minatomirai_Line_Y500_inside_LCD.jpg) · Kyogo210wiki · CC BY-SA 4.0 |
+| 车内 LCD（停车站） | 左屏广告（TOQビジョン），右屏「ただいま TY16 菊名」+ 竖排站名与线路条 | [双屏](https://commons.wikimedia.org/wiki/File:YMR_seriesY500_information_LCD.jpg) · 特急スカイツリートレイン · CC BY-SA 4.0 |
+| 车内 LCD（运行信息） | 「各停 元町・中華街 ゆき」+「運行情報 Train Information」日文长文 | [运行信息](https://commons.wikimedia.org/wiki/File:Yokohama_Minatomirai_Railway_Y500_information_display_001.JPG) · JobanLineE531 · CC BY-SA 3.0（2009） |
+
+轮换周期、停留秒数：`null`。
+
+手册 §1.2（港未来线）：站台屏「各停蓝、急行红」，车上屏实拍一致；手册没有描述车身屏版式。
+
+## 4.6 默认画面、模板差异、开工判断
+
+- 默认画面：各停 元町・中華街。车次号 `null`，没有与公开时刻表核对。
+- 与 R2 模板（4 门长座 20 m 车）：门数、座席、车长级别一致；需改前面造型（贯通门偏置、大曲面 FRP）、涂装图案、车外屏（两窗或单窗 LCD）、车宽 2,800。
+- **开工判断：资料够建模。** 缺驾驶室与车底；门宽、台车尺寸没有数字。
