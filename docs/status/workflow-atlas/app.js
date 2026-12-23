@@ -122,7 +122,7 @@ renderDispatch();
 
 function renderPhaseFour() {
   const rows = data.units.filter((unit) => unit.p4Dispatch);
-  const names = { 'P4-W0': 'Wave 0 · 契约与调研', 'P4-W1': 'Wave 1 · 首批并行', 'P4-W2': 'Wave 2 · 枢纽与首批车系', 'P4-W3': 'Wave 3 · 合流后：界面、实景与批产', 'P4-W4': 'Wave 4 · 收尾与出口验收' };
+  const names = { 'P4-W0': 'Wave 0 · 契约与调研', 'P4-W1': 'Wave 1 · 首批并行', 'P4-W2': 'Wave 2 · 枢纽与首批车系', 'P4-W3': 'Wave 3 · 合流后：界面、实景与批产', 'P4-W4': 'Wave 4 · 其余枢纽、批产与出口' };
   const count = (name) => rows.filter((unit) => unit.state === name).length;
   $('#phase4-summary').textContent = '看板更新 ' + data.phaseFour.updatedAt.slice(0, 16).replace('T', ' ')
     + '　已合入 ' + count('merged') + '/' + rows.length + '　施工中 ' + count('running') + '　等待前置 ' + count('waiting');

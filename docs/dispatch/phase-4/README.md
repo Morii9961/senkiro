@@ -36,13 +36,16 @@
 | W2 | [P4-S4](s4-pass-profile-ui.md) | 通票地图、回本工作台、账户同步界面，行李与通票优先路线 | Opus 5.6 · High | S2、S3 |
 | W3 | P4-S6-B | 重点城市 3D 瓦片编译与实景接入 | Opus 5.6 · High | S6-C、S6-E、3D V3 合流 |
 | W3 | P4-S6-F | 横滨与上述五处枢纽接入网页，站内 3D 与实景站台互跳 | Opus 5.6 · High | S6-D1–D3、3D V3 合流 |
-| W3 | P4-S6-G | 其余 S-Tier 0 枢纽站内 3D：涩谷、池袋、品川、博多 | Opus 5.6 · High | S6-D3、W0-R6 |
 | W3 | P4-S6-E | 日本地下站台通用高精套件 | Opus 5.6 · High | S5-A、3D V3 合流 |
 | W3 | [P4-S5-C2](s5-c2-c3-fleet-batch-2.md) | N700S | Opus 5.6 · XHigh | S5-C、S5-A-R1、W0-R4 首次合入 |
 | W3 | [P4-S5-C3](s5-c2-c3-fleet-batch-2.md) | 225 系 100 番台、E259 | Opus 5.6 · High | S5-C、S5-A-R1、W0-R4 首次合入 |
 | W3 | P4-S7 | 各社风格的三段式站台案内板与动态设施（总规划 Phase 4 任务 6） | Opus 5.6 · High | 3D V3 合流 |
+| W4 | [P4-S6-G1](s6-g-hubs.md) | 博多站内 3D | Opus 5.6 · High | S6-D1、W0-R6 |
+| W4 | [P4-S6-G2](s6-g-hubs.md) | 品川站内 3D | Opus 5.6 · High | S6-D1、W0-R6 |
+| W4 | [P4-S6-G3](s6-g-hubs.md) | 池袋站内 3D | Opus 5.6 · High | S6-D1、W0-R6 |
+| W4 | [P4-S6-G4](s6-g-hubs.md) | 涩谷站内 3D | Opus 5.6 · XHigh | S6-D1、W0-R6 |
 | W4 | P4-S5-D | 剩余车系批产（含 C-Tier 1 需要的 323 系与 Y500 系） | Opus 5.6 · High | S5-C2、S5-C3、W0-R4、W0-R5 |
-| W4 | P4-EXIT | 全国制霸统计、全栈联调与 Exit Gate 4 | Opus 5.6 · XHigh | W2、W3 全部 |
+| W4 | P4-EXIT | 全国制霸统计、全栈联调与 Exit Gate 4 | Opus 5.6 · XHigh | 其余全部 |
 
 **并发不设上限**（Morii，2026-12-22）。前置已满足的单立即开工；没有派单书链接的单，由主控在前置落定后补写。
 
@@ -160,7 +163,8 @@
 | P4-S6-C 城市包配置 | `3539a2f` | `fd4f517` | 施工会话 |
 | P4-S6-D2 难波、三宫站内 3D | `41a929e` | `22ea288` | 施工会话 |
 | P4-S5-A-R1 E235-1000 方向幕返修 | `12d08ac` | `b747d20` | 施工会话 |
-| P4-S6-D1 名古屋、札幌站内 3D | `4605afc` | `edbf821` | 施工会话 |
+| P4-S6-D1 名古屋、札幌站内 3D | `4605afc`；时限返修 `95f692c` | `edbf821`、`e18cfdc` | 施工会话 |
+| P4-W0-R6 涩谷、池袋、品川、博多资料 | `4e00f5f` | `bf1d822` | 施工会话。只改文档 |
 
 后三单由主控在 `7365498` 上复核（2026-12-23 04:41）：28 个提交署名逐笔合规，没有瓦片、模型或图片进 Git；Biome 退出 0（1,307 个文件）；`turbo run typecheck test build` 退出 0，81 个任务全部取自施工会话刚跑完的缓存，共 2,752 条测试通过、22 条跳过；设了 `SENKIRO_PACKS_DIR` 的车模包测试实跑 14 条全过；网页入口包 602.42 kB，没有变大。
 
@@ -173,7 +177,7 @@ S5-A-R1 与 S6-D1 由主控在 `edbf821` 上复核（2026-12-23 17:10）：九�
 - 单独重跑后，`rail-3d-scene` 13 条与 `data-japan` 5 条全部通过。
 - `fare-engine` 的 `pass-comparison.test.ts` 属性测试仍有 2 条超过 5 秒：「never gets cheaper through a supplement」与「never loses advantage through one more covered ride」。
 - `apps/web` 仍有 4 条超过 5 秒：`p35v2-footprint`「lights by line only…」、`ride-entry`「rolls back a mixed-date SQLite batch…」、`atlas-camera`「restores saved camera…」与「centers on the returning station…」。
-- `data-stations` 不走缓存重跑，85 条中 2 条超时：`sapporo`「checks all 3782 ordered platform and exit pairs in standard mode」与 `hubs` 里新宿的「checks all ordered node pairs in step_free mode」。已请 S6-D1 加显式时限。
+- `data-stations` 不走缓存重跑，85 条中 2 条超时：`sapporo`「checks all 3782 ordered platform and exit pairs in standard mode」与 `hubs` 里新宿的「checks all ordered node pairs in step_free mode」。S6-D1 已加 60 秒时限并合入 `e18cfdc`；难波的同类用例在繁忙时也会超过 5 秒，由 P4-S6-G1 补。
 
 第一轮里网页另有两条是找不到或重复找到元素（`p35v2-footprint`「greys out the six regions…」与 `shell`「opens the Route panel…」），单独重跑没有再出现，其余全部是超时。电脑空闲后要在同一提交或之后的提交上补一次全量测试。
 
@@ -204,10 +208,10 @@ S5-A-R1 与 S6-D1 由主控在 `edbf821` 上复核（2026-12-23 17:10）：九�
 13. **城市包（S6-C）**：编译器读不了解压后超过 512 MB 的 GML，横滨因此不能用 `--scope bbox`，默认走廊范围不受影响；合流后改成分段解析。难波北纬 34.6667° 以南没有 LOD2 建筑。四城都只试编过一块瓦片，全量编译、接缝与画面未验证。走廊折线只用来选瓦片，不能当轨道。
 14. 编译器旧的默认客户端标识带项目名，`9738959` 已改为通用名。3D 线合流前仍是旧值，用它编瓦片时要另设标识。
 15. **站内 3D（S6-D2）**：JR 三ノ宮取不到现行官方图，用的是 2018 年以前的无障碍图加新闻，车站仍在施工；JR 难波改札内的楼梯扶梯没有资料。拿到新图后复查。契约缺口五条见该报告 §4，其中「列车接入时一条轨道两侧站台」要在 P4-S6-F 之前定。
-16. `packages/data-stations/src/namba/hub-model.ts` 已被难波、三宫共用。P4-S6-G 开工第一步把它移到公共目录。
+16. `packages/data-stations/src/namba/hub-model.ts` 已被难波、三宫共用。P4-S6-D3 合入后，由 P4-S6-G1 移到公共目录。
 17. `fare-engine` 的 `pass-comparison.test.ts` 有一条属性测试单独跑约 2 秒，全量并行时会超过 5 秒上限。由 P4-S4 放宽超时，不改断言。
 18. **方向幕运行时**：`displays.json` 已写明每帧内容和号车的位置，但各帧停留时间与切换顺序没有查到，都是 `null`。把车模接进网页实景的单要先定轮换规则，并由运行时补号车。E235-1000 前面屏的默认帧由两张实拍合成，已在数据里注明。
-19. **站内 3D（S6-D1）**：札幌站在施工，图是 2026-10-21 的，新干线工程推进后要复查。名古屋 7 处、さっぽろ 13 处、大通 22 处出入口在「只走电梯」时到不了，原因是出口本身没有电梯，出口之间的地面道路也没有图。名铁与札幌的部分无台阶路线标为「未核实」。契约请求六条见[报告](../reports/p4-hubs-nagoya-sapporo.md) §4；其中 `nagoya/hub-builder.ts` 与 `namba/hub-model.ts` 作用相近，由 P4-S6-G 第一步合并后移到公共目录。
+19. **站内 3D（S6-D1）**：札幌站在施工，图是 2026-10-21 的，新干线工程推进后要复查。名古屋 7 处、さっぽろ 13 处、大通 22 处出入口在「只走电梯」时到不了，原因是出口本身没有电梯，出口之间的地面道路也没有图。名铁与札幌的部分无台阶路线标为「未核实」。契约请求六条见[报告](../reports/p4-hubs-nagoya-sapporo.md) §4；其中 `nagoya/hub-builder.ts` 与 `namba/hub-model.ts` 作用相近，同样由 P4-S6-G1 移到公共目录。
 
 ## 7. 写实质感标准
 
@@ -277,18 +281,18 @@ S5-A-R1 与 S6-D1 由主控在 `edbf821` 上复核（2026-12-23 17:10）：九�
 
 供换主控时使用，启动提示词见 [COORD-START-PROMPT.md](COORD-START-PROMPT.md)。单元状态以 `board.json` 为准。
 
-截至 2026-12-23 傍晚：29 单里已合入 14 单，6 单施工中（16:50 额度重置后已全部叫醒）；E235-1000 外观通过，方向幕返修已合入，等 Morii 终审。Morii 已用重置卡，周额度从零开始。3D 线只差 V3-W3，施工中。
+截至 2026-12-23 傍晚：32 单里已合入 15 单，5 单施工中（16:50 额度重置后已全部叫醒）；E235-1000 外观通过，方向幕返修已合入，等 Morii 终审。Morii 已用重置卡，周额度从零开始。3D 线只差 V3-W3，施工中。
 
 P4-S4 原定等 3D 合流。核对后，3D 线的写区不含通票、账户与路线页面，所以提前开工，写区限制见派单书 §4。
 
-**正在施工**：P4-S5-C、P4-S6-D3、P4-S4、P4-W0-R4、P4-W0-R5、P4-W0-R6。会话编号见 `board.json`。
+**正在施工**：P4-S5-C、P4-S6-D3、P4-S4、P4-W0-R4、P4-W0-R5。会话编号见 `board.json`。
 
 **下一步**
 
 | 单号 | 条件 | 派单书 |
 |---|---|---|
 | P4-S5-C2、P4-S5-C3 | S5-C 两款车与 W0-R4 首次合入 | [已写](s5-c2-c3-fleet-batch-2.md)，两单并行 |
-| P4-S6-G | S6-D3 与 W0-R6 合入；按 W0-R6 的建议拆单 | 未写 |
+| P4-S6-G1–G4 | 前置已满足，先开博多、品川，再开池袋、涩谷 | [已写](s6-g-hubs.md)，一站一单 |
 | P4-S6-B、S6-E、S6-F、S7 | 3D V3 合流 | 未写 |
 
 3D 线主控通知封板后，按 §5 合并一次，更新 `atlas-sources.mjs` 的 `roundThreeEnd` 与 `phaseFourSyncs`，再写依赖它的派单书。
