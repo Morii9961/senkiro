@@ -5,7 +5,7 @@
   "integration_branch": "integration/phase-4",
   "integration_worktree": "E:/SENKIRO/worktrees/integration-phase-4",
   "fork": "38ba910",
-  "updated_at": "2026-12-23T11:31:32+08:00",
+  "updated_at": "2026-12-23T17:17:55+08:00",
   "units": [
     {
       "id": "P4-W0-S1",
@@ -92,6 +92,66 @@
       "session": "local_4dbd6da4-5026-4df9-bdf1-f092468c7bff",
       "head": "e1de95b",
       "merge": "108c3c2"
+    },
+    {
+      "id": "P4-W0-R4",
+      "wave": "P4-W0",
+      "title": "首批照片缺口、关东与新干线车系实车资料",
+      "executor": "Claude Sonnet 5.6",
+      "effort": "high",
+      "trailer": "Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>",
+      "branch": "claude/p4-w0-fleet-east-8da35c",
+      "worktree": "E:/Workteree/SENKIRO/p4-w0-fleet-east-8da35c",
+      "brief": "docs/dispatch/phase-4/w0-r4-r5-fleet-research.md",
+      "report": "docs/dispatch/reports/p4-w0-fleet-east.md",
+      "depends_on": [],
+      "owned_paths": [
+        "docs/dispatch/phase-4/research/fleet-east.md"
+      ],
+      "status": "in_progress",
+      "launch": "2ad3cac",
+      "session": "local_3ca869ce-9abf-4393-95b7-53e0ecc80ad5"
+    },
+    {
+      "id": "P4-W0-R5",
+      "wave": "P4-W0",
+      "title": "关西、中京与北海道车系实车资料",
+      "executor": "Claude Sonnet 5.6",
+      "effort": "high",
+      "trailer": "Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>",
+      "branch": "claude/p4-w0-fleet-west-d7c61a",
+      "worktree": "E:/Workteree/SENKIRO/p4-w0-fleet-west-d7c61a",
+      "brief": "docs/dispatch/phase-4/w0-r4-r5-fleet-research.md",
+      "report": "docs/dispatch/reports/p4-w0-fleet-west.md",
+      "depends_on": [],
+      "owned_paths": [
+        "docs/dispatch/phase-4/research/fleet-west.md"
+      ],
+      "status": "in_progress",
+      "launch": "2ad3cac",
+      "session": "local_83e82724-68cc-4ead-b705-280675ddfba7"
+    },
+    {
+      "id": "P4-W0-R6",
+      "wave": "P4-W0",
+      "title": "涩谷、池袋、品川、博多站内图来源",
+      "executor": "Claude Sonnet 5.6",
+      "effort": "high",
+      "trailer": "Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>",
+      "branch": "claude/p4-w0-hubs-tier0-1f9d13",
+      "worktree": "E:/Workteree/SENKIRO/p4-w0-hubs-tier0-1f9d13",
+      "brief": "docs/dispatch/phase-4/w0-r6-hub-research.md",
+      "report": "docs/dispatch/reports/p4-w0-hubs-tier0.md",
+      "depends_on": [],
+      "owned_paths": [
+        "docs/dispatch/phase-4/research/hubs-tier0.md"
+      ],
+      "status": "merged",
+      "launch": "2ad3cac",
+      "session": "local_34c7d66a-0aba-4137-a74d-3070bd11c6bd",
+      "head": "4e00f5f",
+      "merge": "bf1d822",
+      "note": "四站都没有可用的开放室内数据；建议一站一单"
     },
     {
       "id": "P4-S1",
@@ -196,7 +256,7 @@
     },
     {
       "id": "P4-S5-A-R1",
-      "wave": "P4-W1",
+      "wave": "P4-W2",
       "title": "E235-1000 方向幕与车内屏按实车重做",
       "executor": "Claude Opus 5.6",
       "effort": "high",
@@ -215,8 +275,12 @@
         "packages/rail-3d-assets/src/manifests/p4-fleet.ts",
         "packages/rail-3d-assets/tests/p4-fleet-spec.test.ts"
       ],
-      "status": "planned",
-      "note": "由 P4-S5-A 原会话返修"
+      "status": "merged",
+      "note": "资源包 2026.12.23-2；近景图已交 Morii 终审",
+      "launch": "e74c274",
+      "session": "local_c5e179cc-bdba-4ff5-8ddd-edb2e6724feb",
+      "head": "12d08ac",
+      "merge": "b747d20"
     },
     {
       "id": "P4-S5-B",
@@ -293,29 +357,8 @@
       "merge": "fd4f517"
     },
     {
-      "id": "P4-S4",
-      "wave": "P4-W2",
-      "title": "通票地图、回本工作台、账户同步界面，行李与通票优先路线",
-      "executor": "Claude Opus 5.6",
-      "effort": "high",
-      "trailer": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
-      "branch": "feat/p4-pass-profile-ui",
-      "worktree": "E:/Workteree/SENKIRO/p4-pass-profile-ui",
-      "brief": null,
-      "report": "docs/dispatch/reports/p4-pass-profile-ui.md",
-      "depends_on": [
-        "P4-S2",
-        "P4-S3",
-        "P3.5-3D-V3"
-      ],
-      "owned_paths": [
-        "apps/web/src/features/{passes,profile}/**"
-      ],
-      "status": "planned"
-    },
-    {
       "id": "P4-S6-B",
-      "wave": "P4-W2",
+      "wave": "P4-W3",
       "title": "重点城市 3D 瓦片编译与实景接入",
       "executor": "Claude Opus 5.6",
       "effort": "high",
@@ -331,7 +374,7 @@
       ],
       "owned_paths": [],
       "status": "planned",
-      "note": "地下站场使用 S6-E 套件（README §7.2）；横滨不能用 --scope bbox（README §6 遗留 13）"
+      "note": "地下站场使用 S6-E 套件（README §7.2）；横滨不能用 --scope bbox（README §6 遗留 13）；先读电子屏手册（README §7.5）"
     },
     {
       "id": "P4-S6-D1",
@@ -340,8 +383,8 @@
       "executor": "Claude Opus 5.6",
       "effort": "high",
       "trailer": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
-      "branch": "claude/p4-hubs-nagoya-sapporo",
-      "worktree": "E:/Workteree/SENKIRO/p4-hubs-nagoya-sapporo",
+      "branch": "claude/p4-hubs-nagoya-sapporo-f01682",
+      "worktree": "E:/Workteree/SENKIRO/p4-hubs-nagoya-sapporo-f01682",
       "brief": "docs/dispatch/phase-4/s6-d-hubs.md",
       "report": "docs/dispatch/reports/p4-hubs-nagoya-sapporo.md",
       "depends_on": [
@@ -358,8 +401,12 @@
         "packages/data-stations/src/index.ts",
         "packages/data-stations/package.json"
       ],
-      "status": "planned",
-      "note": "函馆按分级标准不做站内 3D"
+      "status": "merged",
+      "note": "札幌按 2026-10-21 的施工期案内图；出口之间的地面道路没有资料，不相连",
+      "launch": "e74c274",
+      "session": "local_873e935e-e770-4e1f-b285-8724c014067d",
+      "head": "95f692c",
+      "merge": "e18cfdc"
     },
     {
       "id": "P4-S6-D2",
@@ -368,8 +415,8 @@
       "executor": "Claude Opus 5.6",
       "effort": "high",
       "trailer": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
-      "branch": "claude/p4-hubs-namba-sannomiya",
-      "worktree": "E:/Workteree/SENKIRO/p4-hubs-namba-sannomiya",
+      "branch": "claude/p4-hubs-namba-sannomiya-733871",
+      "worktree": "E:/Workteree/SENKIRO/p4-hubs-namba-sannomiya-733871",
       "brief": "docs/dispatch/phase-4/s6-d-hubs.md",
       "report": "docs/dispatch/reports/p4-hubs-namba-sannomiya.md",
       "depends_on": [
@@ -386,8 +433,12 @@
         "packages/data-stations/src/index.ts",
         "packages/data-stations/package.json"
       ],
-      "status": "planned",
-      "note": "JR 西日本站内图打不开，不绕过，改查其他来源"
+      "status": "merged",
+      "note": "JR 三ノ宮按 2025-12-31 的图，车站仍在施工",
+      "launch": "e74c274",
+      "session": "local_b44cb8e8-6c25-48b1-ae7a-66267ccb26ef",
+      "head": "41a929e",
+      "merge": "22ea288"
     },
     {
       "id": "P4-S6-D3",
@@ -396,8 +447,8 @@
       "executor": "Claude Opus 5.6",
       "effort": "xhigh",
       "trailer": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
-      "branch": "claude/p4-hub-tokyo",
-      "worktree": "E:/Workteree/SENKIRO/p4-hub-tokyo",
+      "branch": "claude/p4-hub-tokyo-dc7c29",
+      "worktree": "E:/Workteree/SENKIRO/p4-hub-tokyo-dc7c29",
       "brief": "docs/dispatch/phase-4/s6-d-hubs.md",
       "report": "docs/dispatch/reports/p4-hub-tokyo.md",
       "depends_on": [
@@ -411,12 +462,14 @@
         "packages/data-stations/src/index.ts",
         "packages/data-stations/package.json"
       ],
-      "status": "planned",
-      "note": "都营页面是机器人验证，不绕过"
+      "status": "in_progress",
+      "note": "都营页面是机器人验证，不绕过",
+      "launch": "e74c274",
+      "session": "local_b768ceef-d93d-4106-8e12-a925b1c867c4"
     },
     {
       "id": "P4-S6-F",
-      "wave": "P4-W2",
+      "wave": "P4-W3",
       "title": "六处枢纽接入网页，站内 3D 与实景站台互跳",
       "executor": "Claude Opus 5.6",
       "effort": "high",
@@ -436,26 +489,8 @@
       "note": "登记点见横滨报告 §4；跳转接口由 V3-W3 定"
     },
     {
-      "id": "P4-S6-G",
-      "wave": "P4-W2",
-      "title": "涩谷、池袋、品川、博多站内 3D",
-      "executor": "Claude Opus 5.6",
-      "effort": "high",
-      "trailer": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
-      "branch": "claude/p4-hubs-tier0",
-      "worktree": "E:/Workteree/SENKIRO/p4-hubs-tier0",
-      "brief": null,
-      "report": "docs/dispatch/reports/p4-hubs-tier0.md",
-      "depends_on": [
-        "P4-S6-D3"
-      ],
-      "owned_paths": [],
-      "status": "planned",
-      "note": "分级标准新增的 S-Tier 0 枢纽，构内图来源待调研"
-    },
-    {
       "id": "P4-S6-E",
-      "wave": "P4-W2",
+      "wave": "P4-W3",
       "title": "日本地下站台通用高精套件",
       "executor": "Claude Opus 5.6",
       "effort": "high",
@@ -472,7 +507,7 @@
         "packages/rail-3d-assets/blender-src/p4-underground-platform/**"
       ],
       "status": "planned",
-      "note": "按 README §7.2 制作；开工前先给资源包契约补站台套件类别"
+      "note": "按 README §7.2 制作；开工前先给资源包契约补站台套件类别；先读电子屏手册（README §7.5）"
     },
     {
       "id": "P4-S5-C",
@@ -481,8 +516,8 @@
       "executor": "Claude Opus 5.6",
       "effort": "xhigh",
       "trailer": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
-      "branch": "claude/p4-fleet-batch-1",
-      "worktree": "E:/Workteree/SENKIRO/p4-fleet-batch-1",
+      "branch": "claude/p4-fleet-batch-1-744626",
+      "worktree": "E:/Workteree/SENKIRO/p4-fleet-batch-1-744626",
       "brief": "docs/dispatch/phase-4/s5-c-fleet-batch-1.md",
       "report": "docs/dispatch/reports/p4-fleet-batch-1.md",
       "depends_on": [
@@ -496,31 +531,89 @@
         "packages/rail-3d-assets/src/manifests/p4-fleet.ts",
         "packages/rail-3d-assets/tests/p4-fleet*.test.ts"
       ],
-      "status": "planned",
-      "note": "阪急启用清漆分支（README §7.1）；屏幕部分等 S5-A-R1 合入后照做"
+      "status": "in_progress",
+      "note": "阪急启用清漆分支（README §7.1）；屏幕部分等 S5-A-R1 合入后照做",
+      "launch": "e74c274",
+      "session": "local_46d81ed9-4516-4618-8865-1cdb2ee98ea2"
+    },
+    {
+      "id": "P4-S4",
+      "wave": "P4-W2",
+      "title": "通票地图、回本工作台、账户同步界面，行李与通票优先路线",
+      "executor": "Claude Opus 5.6",
+      "effort": "high",
+      "trailer": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+      "branch": "claude/p4-pass-profile-ui-2a5664",
+      "worktree": "E:/Workteree/SENKIRO/p4-pass-profile-ui-2a5664",
+      "brief": "docs/dispatch/phase-4/s4-pass-profile-ui.md",
+      "report": "docs/dispatch/reports/p4-pass-profile-ui.md",
+      "depends_on": [
+        "P4-S2",
+        "P4-S3"
+      ],
+      "owned_paths": [
+        "apps/web/src/features/{passes,profile,route,atlas}/**",
+        "packages/route-engine/**"
+      ],
+      "status": "in_progress",
+      "note": "不等 3D 合流提前开工，写区限制见派单书 §4",
+      "launch": "2ad3cac",
+      "session": "local_fea34e0d-375f-41b0-be24-cfa31a53f176"
     },
     {
       "id": "P4-S5-C2",
-      "wave": "P4-W2",
-      "title": "N700S、225 系 100 番台与 E259",
+      "wave": "P4-W3",
+      "title": "N700S",
+      "executor": "Claude Opus 5.6",
+      "effort": "xhigh",
+      "trailer": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+      "branch": "claude/p4-fleet-n700s",
+      "worktree": "E:/Workteree/SENKIRO/p4-fleet-n700s",
+      "brief": "docs/dispatch/phase-4/s5-c2-c3-fleet-batch-2.md",
+      "report": "docs/dispatch/reports/p4-fleet-n700s.md",
+      "depends_on": [
+        "P4-S5-C",
+        "P4-S5-A-R1",
+        "P4-W0-R4"
+      ],
+      "owned_paths": [
+        "packages/rail-3d-assets/blender-src/p4-fleet/n700s/**",
+        "packages/rail-3d-assets/blender-src/p4-fleet/common/**",
+        "packages/rail-3d-assets/src/manifests/p4-fleet.ts",
+        "packages/rail-3d-assets/tests/p4-fleet*.test.ts"
+      ],
+      "status": "planned",
+      "note": "自由曲面车头，第一台新干线；车头四角度先给 Morii 过目"
+    },
+    {
+      "id": "P4-S5-C3",
+      "wave": "P4-W3",
+      "title": "225 系 100 番台与 E259",
       "executor": "Claude Opus 5.6",
       "effort": "high",
       "trailer": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
       "branch": "claude/p4-fleet-batch-2",
       "worktree": "E:/Workteree/SENKIRO/p4-fleet-batch-2",
-      "brief": null,
+      "brief": "docs/dispatch/phase-4/s5-c2-c3-fleet-batch-2.md",
       "report": "docs/dispatch/reports/p4-fleet-batch-2.md",
       "depends_on": [
         "P4-S5-C",
-        "P4-S5-A-R1"
+        "P4-S5-A-R1",
+        "P4-W0-R4"
       ],
-      "owned_paths": [],
+      "owned_paths": [
+        "packages/rail-3d-assets/blender-src/p4-fleet/225-100/**",
+        "packages/rail-3d-assets/blender-src/p4-fleet/e259/**",
+        "packages/rail-3d-assets/blender-src/p4-fleet/common/**",
+        "packages/rail-3d-assets/src/manifests/p4-fleet.ts",
+        "packages/rail-3d-assets/tests/p4-fleet*.test.ts"
+      ],
       "status": "planned",
-      "note": "N700S 与 E259 缺驾驶室照片，开工前先补"
+      "note": "225 系做完先合入一次；与 S5-C2 并行，common/ 按派单书 §4 错开"
     },
     {
       "id": "P4-S7",
-      "wave": "P4-W2",
+      "wave": "P4-W3",
       "title": "各社风格的三段式站台案内板与动态设施",
       "executor": "Claude Opus 5.6",
       "effort": "high",
@@ -534,29 +627,133 @@
       ],
       "owned_paths": [],
       "status": "planned",
-      "note": "在 V3-W3 首版总成上换肤（README §7.3）"
+      "note": "在 V3-W3 首版总成上换肤（README §7.3）；先读电子屏手册（README §7.5）"
+    },
+    {
+      "id": "P4-S6-G1",
+      "wave": "P4-W4",
+      "title": "博多站内 3D",
+      "executor": "Claude Opus 5.6",
+      "effort": "high",
+      "trailer": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+      "branch": "claude/p4-hub-hakata",
+      "worktree": "E:/Workteree/SENKIRO/p4-hub-hakata",
+      "brief": "docs/dispatch/phase-4/s6-g-hubs.md",
+      "report": "docs/dispatch/reports/p4-hub-hakata.md",
+      "depends_on": [
+        "P4-S6-D1",
+        "P4-W0-R6"
+      ],
+      "owned_paths": [
+        "packages/data-stations/src/hakata/**",
+        "packages/data-stations/src/hakata.ts",
+        "packages/data-stations/tests/hakata.test.ts",
+        "packages/data-stations/src/index.ts",
+        "packages/data-stations/package.json",
+        "packages/data-stations/src/hub-kit/**"
+      ],
+      "status": "planned",
+      "note": "资料最全，先做样板；附带把录入工具移到公共目录"
+    },
+    {
+      "id": "P4-S6-G2",
+      "wave": "P4-W4",
+      "title": "品川站内 3D",
+      "executor": "Claude Opus 5.6",
+      "effort": "high",
+      "trailer": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+      "branch": "claude/p4-hub-shinagawa",
+      "worktree": "E:/Workteree/SENKIRO/p4-hub-shinagawa",
+      "brief": "docs/dispatch/phase-4/s6-g-hubs.md",
+      "report": "docs/dispatch/reports/p4-hub-shinagawa.md",
+      "depends_on": [
+        "P4-S6-D1",
+        "P4-W0-R6"
+      ],
+      "owned_paths": [
+        "packages/data-stations/src/shinagawa/**",
+        "packages/data-stations/src/shinagawa.ts",
+        "packages/data-stations/tests/shinagawa.test.ts",
+        "packages/data-stations/src/index.ts",
+        "packages/data-stations/package.json"
+      ],
+      "status": "planned",
+      "note": "京急按现状高架建，单独成文件以便日后替换"
+    },
+    {
+      "id": "P4-S6-G3",
+      "wave": "P4-W4",
+      "title": "池袋站内 3D",
+      "executor": "Claude Opus 5.6",
+      "effort": "high",
+      "trailer": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+      "branch": "claude/p4-hub-ikebukuro",
+      "worktree": "E:/Workteree/SENKIRO/p4-hub-ikebukuro",
+      "brief": "docs/dispatch/phase-4/s6-g-hubs.md",
+      "report": "docs/dispatch/reports/p4-hub-ikebukuro.md",
+      "depends_on": [
+        "P4-S6-D1",
+        "P4-W0-R6"
+      ],
+      "owned_paths": [
+        "packages/data-stations/src/ikebukuro/**",
+        "packages/data-stations/src/ikebukuro.ts",
+        "packages/data-stations/tests/ikebukuro.test.ts",
+        "packages/data-stations/src/index.ts",
+        "packages/data-stations/package.json"
+      ],
+      "status": "planned",
+      "note": "东武图没有日期且是简图，开工先重开"
+    },
+    {
+      "id": "P4-S6-G4",
+      "wave": "P4-W4",
+      "title": "涩谷站内 3D",
+      "executor": "Claude Opus 5.6",
+      "effort": "xhigh",
+      "trailer": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+      "branch": "claude/p4-hub-shibuya",
+      "worktree": "E:/Workteree/SENKIRO/p4-hub-shibuya",
+      "brief": "docs/dispatch/phase-4/s6-g-hubs.md",
+      "report": "docs/dispatch/reports/p4-hub-shibuya.md",
+      "depends_on": [
+        "P4-S6-D1",
+        "P4-W0-R6"
+      ],
+      "owned_paths": [
+        "packages/data-stations/src/shibuya/**",
+        "packages/data-stations/src/shibuya.ts",
+        "packages/data-stations/tests/shibuya.test.ts",
+        "packages/data-stations/src/index.ts",
+        "packages/data-stations/package.json"
+      ],
+      "status": "planned",
+      "note": "垂直关系最复杂；四家图日期相差约 14 个月"
     },
     {
       "id": "P4-S5-D",
-      "wave": "P4-W3",
+      "wave": "P4-W4",
       "title": "剩余车系批产",
       "executor": "Claude Opus 5.6",
       "effort": "high",
       "trailer": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
-      "branch": "feat/p4-fleet-batch-2",
-      "worktree": "E:/Workteree/SENKIRO/p4-fleet-batch-2",
+      "branch": "claude/p4-fleet-batch-3",
+      "worktree": "E:/Workteree/SENKIRO/p4-fleet-batch-3",
       "brief": null,
-      "report": "docs/dispatch/reports/p4-fleet-batch-2.md",
+      "report": "docs/dispatch/reports/p4-fleet-batch-3.md",
       "depends_on": [
-        "P4-S5-C2"
+        "P4-S5-C2",
+        "P4-S5-C3",
+        "P4-W0-R4",
+        "P4-W0-R5"
       ],
       "owned_paths": [],
       "status": "planned",
-      "note": "同 S5-C，按 README §7.1"
+      "note": "同 S5-C，按 README §7.1；先读电子屏手册（README §7.5）"
     },
     {
       "id": "P4-EXIT",
-      "wave": "P4-W3",
+      "wave": "P4-W4",
       "title": "全国制霸统计、全栈联调与 Exit Gate 4",
       "executor": "Claude Opus 5.6",
       "effort": "xhigh",
@@ -566,7 +763,13 @@
       "brief": null,
       "report": "docs/dispatch/reports/p4-exit.md",
       "depends_on": [
-        "P4-W2"
+        "P4-W2",
+        "P4-W3",
+        "P4-S5-D",
+        "P4-S6-G1",
+        "P4-S6-G2",
+        "P4-S6-G3",
+        "P4-S6-G4"
       ],
       "owned_paths": [],
       "status": "planned"

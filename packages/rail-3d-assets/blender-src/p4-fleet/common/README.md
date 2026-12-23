@@ -1,6 +1,6 @@
 # P4 fleet template
 
-One folder per series, one shared code base. A new train is `spec.json`, `art.ps1`, `shots.json` and, for its face and cab, `parts.py`. Nothing in `common/` names a series; `tests/p4-fleet-spec.test.ts` checks that.
+One folder per series, one shared code base. A new train is `spec.json`, `displays.json`, `art.ps1`, `shots.json` and, for its face and cab, `parts.py`. Nothing in `common/` names a series; `tests/p4-fleet-spec.test.ts` checks that.
 
 Axes are glTF metres: +X towards car 1, +Y up, +Z right, rail top Y=0. L is −Z.
 
@@ -9,10 +9,11 @@ Axes are glTF metres: +X towards car 1, +Y up, +Z right, rail top Y=0. L is −Z
 1. Copy the nearest series folder: `e235-000` (bench saloon, twin pantograph) or `e235-1000` (moulded saloon, crew door, double deck).
 2. Collect sharp photos first: front, square side elevation, roof, bogie, cab, saloon, car end. Measure openings, stripes and equipment on the side elevation; use the published body length as the scale.
 3. Fill `spec.json` with `cars.mid` only and run build, audit and a 10-sample review. An ordinary intermediate car needs no Python.
-4. Draw textures in `art.ps1` with the helpers of `artkit.ps1`. Label and decal rectangles in the spec are pixels of its 2048 px atlases.
-5. Write the front, cab and lamps in `parts.py`, then add the remaining cars.
-6. Run `compare.py` or rebuild `e235-000` whenever `common/` changes. The older trains must stay byte-identical.
-7. Pack, refresh the manifest, render at 40 samples and look at every plate next to its photo.
+4. Write the signs and screens in `displays.json`, see [Screens](#screens).
+5. Draw textures in `art.ps1` with the helpers of `artkit.ps1`. Label and decal rectangles in the spec are pixels of its 2048 px atlases.
+6. Write the front, cab and lamps in `parts.py`, then add the remaining cars.
+7. Run `compare.py` or rebuild `e235-000` whenever `common/` changes. The older trains must stay byte-identical.
+8. Pack, refresh the manifest, render at 40 samples and look at every plate next to its photo.
 
 ```sh
 pwsh -NoProfile -File e235-1000/art.ps1 -OutputDir <textures>
@@ -64,6 +65,60 @@ Take the `lamp` colour from saloon photos of the train. The common value is the 
 ### Double deck
 
 `deck.from/to` bound the two-storey part. `inset` narrows every shared side fitting from the 2.95 m body. `side` holds the curved upper wall section, its windows and `jointFrom`, the height above the door pockets where the end closing plates start, `cover` the ribbed roof cowling, `skirt` the low tub, `floor` the three heights, `ceiling` both ceiling sections with lamps, metal panel and air slots, `ends.front/rear` the bulkhead, stair pivot, partition and end room (`service`, `washroom`) of each end, `rows` one entry per seat row.
+
+## Screens
+
+`displays.json` holds every frame of every sign and screen. `art.ps1` draws the default frame of each from it and the GLB carries only that one; the other frames are there for the runtime. Screen textures are never drawn by hand in `art.ps1`, except gauges and original advertising.
+
+### 1. Photos first
+
+Collect at least three legible photos each of the front sign, the side sign and the screens above the doors, then the cab. Wikimedia Commons categories, press previews and one passenger's ride report are the best places: a ride report often shows the same train on every screen within an hour. Shoot times in the EXIF data identify the train in the timetable. Record page, author, licence, date and what is visible. Photos stay out of Git.
+
+Draw only what a photo shows. A screen or page without a photo goes on the `notPhotographed` list. Unknown dwell times are `null`; the frame time of a GIF or an edited clip is not the time of the sign.
+
+### 2. One real train
+
+Pick a train that runs today and check number, type, destination, stops and times in the operator's timetable. All default frames show this train at one station and minute. A default frame put together from two photos says so in `composed`.
+
+### 3. Count the dots
+
+Take the photo with separate dots and run `read_dots.py`, first used in `e235-1000/`:
+
+```sh
+python -I e235-1000/read_dots.py <photo> 128 32 428,659 1929,660 1962,1029 388,1030 --view fit.png
+```
+
+Try the likely sizes (rows are usually 24, 32 or 48) and keep the one with the best score whose first and last rows and columns are dots in `fit.png`. The printed raster needs correction by eye: overexposed centres look white, and thin gaps close. Where no photo is sharp enough, measure the ink boxes in dots and let `artkit.ps1` set a font into them.
+
+### 4. Write the file
+
+| Key | Meaning |
+|---|---|
+| `train`, `sources` | The chosen train with its timetable; one entry per photo page |
+| `fonts`, `inks` | Short names for font and style, and for LED colours. Ink `k` is an unlit dot |
+| `screens.<name>` | `nodes`, `material`, `kind` led or lcd, `dots` and `dotPx` or `canvas`, `default`, `rotation`, `frames`; `bind` names values that change per car |
+| `frames.<name>` | `content` in plain words, `seconds`, `source`, and one way to draw it |
+| `zones`, `dots`, `text`, `symbol`, `number` | LED: colour fields with an optional downward gradient, raster rows, fitted text, station number, train number |
+| `elements` | LCD: `rect`, `round`, `disc`, `poly`, `text`, `symbol`, `mark`, `pict`, `clover`, drawn in order |
+
+Boxes are `[x, y, width, height]`. A text `box` is the outline of the ink, so measure it straight from the rectified photo. Text with `at`, `size` and `rotate` starts on the baseline instead.
+
+Give each screen its own material and a panel whose UV fills 0–1 (`Batch.panel` does). Keep the node names of the last section. Set `dots × dotPx` to at least 1024 px across.
+
+```powershell
+Read-Displays (Join-Path $PSScriptRoot 'displays.json')
+if($FrameSheet){Save-FrameSheet $FrameSheet; return}
+Save-DefaultFrames
+```
+
+Do not draw operator logos or copy real advertising. Line and station marks that belong to the screen may be drawn.
+
+### 5. Acceptance
+
+- `art.ps1 -OutputDir <textures> -FrameSheet <png>` puts all frames on one sheet. Compare it with the photos at full size.
+- `tests/p4-fleet-spec.test.ts` picks up every `displays.json`: sources, raster sizes and one train on all default frames.
+- `compare.py` against the last pack shows the same triangles, nodes and bounds. Older trains rebuild byte for byte.
+- Add close-ups to `shots.json` with the camera near the photographer's place. Emission washes colours out in the render; darken filled LED fields until render and photo agree.
 
 ## parts.py
 

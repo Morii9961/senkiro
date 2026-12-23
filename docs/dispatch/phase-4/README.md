@@ -18,6 +18,9 @@
 | W0 | [P4-W0-R1](w0-r1-fleet-research.md) | 首批六款车型的实车照片、尺寸与席位来源 | Sonnet 5.6 · High | 无 |
 | W0 | [P4-W0-R2](w0-r2-fare-research.md) | 都区市内、途中下车、分割票条文与 8 款通票官方条款 | Sonnet 5.6 · High | 无 |
 | W0 | [P4-W0-R3](w0-r3-city-research.md) | 重点城市的 PLATEAU、GTFS/ODPT 许可与站内图来源 | Sonnet 5.6 · High | 无 |
+| W0 | [P4-W0-R4](w0-r4-r5-fleet-research.md) | 首批三款车的照片缺口，关东与新干线车系实车资料 | Sonnet 5.6 · High | 无 |
+| W0 | [P4-W0-R5](w0-r4-r5-fleet-research.md) | 关西、中京与北海道车系实车资料 | Sonnet 5.6 · High | 无 |
+| W0 | [P4-W0-R6](w0-r6-hub-research.md) | 涩谷、池袋、品川、博多站内图来源 | Sonnet 5.6 · High | 无 |
 | W1 | [P4-S1](s1-japan-tiles.md) | 全国车站、市区町村与线路属性，PMTiles 管线，时刻表适配器 | Opus 5.6 · High | 无 |
 | W1 | [P4-S2](s2-sync-backend.md) | Hono + Drizzle + Better Auth 后端与 HLC 幂等同步 | Opus 5.6 · XHigh | W0-S1 |
 | W1 | [P4-S3](s3-pass-longfare.md) | 都区市内、途中下车、分割票核验与 8 款通票回本引擎 | Opus 5.6 · XHigh | W0-S1、W0-R2 |
@@ -25,20 +28,24 @@
 | W1 | [P4-S5-B](s5-b-seat-layout.md) | 2D 席位布局数据与 SVG | Opus 5.6 · High | 无 |
 | W1 | [P4-S6-A](s6-a-yokohama.md) | 横滨六社复合体站内 3D 数据包 | Opus 5.6 · XHigh | 无 |
 | W1 | [P4-S6-C](s6-c-city-packs.md) | 京都、横滨、名古屋与大阪难波的 `CityPackConfig`（神户、函馆无 PLATEAU，合流后另开） | Opus 5.6 · High | W0-R3 |
-| W2 | P4-S4 | 通票地图、回本工作台、账户同步界面，行李与通票优先路线 | Opus 5.6 · High | S2、S3、3D V3 合流 |
-| W2 | P4-S6-B | 重点城市 3D 瓦片编译与实景接入 | Opus 5.6 · High | S6-C、S6-E、3D V3 合流 |
 | W2 | [P4-S6-D1](s6-d-hubs.md) | 名古屋、札幌（含大通）站内 3D | Opus 5.6 · High | S6-A |
 | W2 | [P4-S6-D2](s6-d-hubs.md) | 难波、三宫站内 3D | Opus 5.6 · High | S6-A |
 | W2 | [P4-S6-D3](s6-d-hubs.md) | 东京・大手町站内 3D | Opus 5.6 · XHigh | S6-A |
-| W2 | P4-S6-F | 横滨与上述五处枢纽接入网页，站内 3D 与实景站台互跳 | Opus 5.6 · High | S6-D1–D3、3D V3 合流 |
-| W2 | P4-S6-G | 其余 S-Tier 0 枢纽站内 3D：涩谷、池袋、品川、博多 | Opus 5.6 · High | S6-D3 |
-| W2 | P4-S6-E | 日本地下站台通用高精套件 | Opus 5.6 · High | S5-A、3D V3 合流 |
-| W1 | [P4-S5-A-R1](s5-a-r1-displays.md) | E235-1000 方向幕与车内屏按实车重做 | Opus 5.6 · High | S5-A |
+| W2 | [P4-S5-A-R1](s5-a-r1-displays.md) | E235-1000 方向幕与车内屏按实车重做 | Opus 5.6 · High | S5-A |
 | W2 | [P4-S5-C](s5-c-fleet-batch-1.md) | E233-0 与阪急 9300：不锈钢通勤车与涂装车两类标杆 | Opus 5.6 · XHigh | S5-A、W0-R1 |
-| W2 | P4-S5-C2 | N700S、225 系 100 番台、E259 | Opus 5.6 · High | S5-C、S5-A-R1 |
-| W2 | P4-S7 | 各社风格的三段式站台案内板与动态设施（总规划 Phase 4 任务 6） | Opus 5.6 · High | 3D V3 合流 |
-| W3 | P4-S5-D | 剩余车系批产 | Opus 5.6 · High | S5-C2 |
-| W3 | P4-EXIT | 全国制霸统计、全栈联调与 Exit Gate 4 | Opus 5.6 · XHigh | W2 全部 |
+| W2 | [P4-S4](s4-pass-profile-ui.md) | 通票地图、回本工作台、账户同步界面，行李与通票优先路线 | Opus 5.6 · High | S2、S3 |
+| W3 | P4-S6-B | 重点城市 3D 瓦片编译与实景接入 | Opus 5.6 · High | S6-C、S6-E、3D V3 合流 |
+| W3 | P4-S6-F | 横滨与上述五处枢纽接入网页，站内 3D 与实景站台互跳 | Opus 5.6 · High | S6-D1–D3、3D V3 合流 |
+| W3 | P4-S6-E | 日本地下站台通用高精套件 | Opus 5.6 · High | S5-A、3D V3 合流 |
+| W3 | [P4-S5-C2](s5-c2-c3-fleet-batch-2.md) | N700S | Opus 5.6 · XHigh | S5-C、S5-A-R1、W0-R4 首次合入 |
+| W3 | [P4-S5-C3](s5-c2-c3-fleet-batch-2.md) | 225 系 100 番台、E259 | Opus 5.6 · High | S5-C、S5-A-R1、W0-R4 首次合入 |
+| W3 | P4-S7 | 各社风格的三段式站台案内板与动态设施（总规划 Phase 4 任务 6） | Opus 5.6 · High | 3D V3 合流 |
+| W4 | [P4-S6-G1](s6-g-hubs.md) | 博多站内 3D | Opus 5.6 · High | S6-D1、W0-R6 |
+| W4 | [P4-S6-G2](s6-g-hubs.md) | 品川站内 3D | Opus 5.6 · High | S6-D1、W0-R6 |
+| W4 | [P4-S6-G3](s6-g-hubs.md) | 池袋站内 3D | Opus 5.6 · High | S6-D1、W0-R6 |
+| W4 | [P4-S6-G4](s6-g-hubs.md) | 涩谷站内 3D | Opus 5.6 · XHigh | S6-D1、W0-R6 |
+| W4 | P4-S5-D | 剩余车系批产（含 C-Tier 1 需要的 323 系与 Y500 系） | Opus 5.6 · High | S5-C2、S5-C3、W0-R4、W0-R5 |
+| W4 | P4-EXIT | 全国制霸统计、全栈联调与 Exit Gate 4 | Opus 5.6 · XHigh | 其余全部 |
 
 **并发不设上限**（Morii，2026-12-22）。前置已满足的单立即开工；没有派单书链接的单，由主控在前置落定后补写。
 
@@ -63,7 +70,7 @@
 1. **只在自己的工作树里工作**。所有命令用绝对路径或 `git -C <工作树>`；不推送、不动其他工作树（合入时例外，见第 11 条），不使用 `git stash`。工作树由主控加 `git worktree lock`；写完一段就提交，不攒未提交的内容。
 2. **只改派单书列出的 `ownedPaths`**。需要改别处时写进报告的 `## Contract Requests`，由主控处理。
 3. **禁改区**（3D V3 收口期间）：
-   - `packages/world-3d-runtime/**`、`packages/world-3d-renderer/**`、`apps/web/src/modules/rail-3d/**`、`apps/web/vite.config.ts`、`apps/web/package.json`
+   - `packages/world-3d-runtime/**`、`packages/world-3d-renderer/**`、`apps/web/src/modules/rail-3d/**`、`apps/web/vite.config.ts`、`apps/web/package.json`（P4-S4 例外：只加派单书写明的两行依赖）
    - `packages/rail-3d-assets/` 下的 `assets/glb/v3-*`、`blender-src/v3-fleet-station/**`、`src/manifests/v3-fleet-station.ts`、`tests/v3-fleet-station.test.ts`
    - `docs/dispatch/phase-3.5/**`、根目录配置与 `pnpm-lock.yaml`
 4. **依赖安装**：不新增依赖时用 `pnpm install --frozen-lockfile --prefer-offline --ignore-scripts`；新增包或依赖时用 `pnpm install --no-lockfile --prefer-offline --ignore-scripts`，锁文件由主控统一重锁。提交前确认 `pnpm-lock.yaml` 没有改动。
@@ -92,7 +99,11 @@
     - 主控收到后即复核、登记、推送；下一单的前置与额度都满足时直接开新会话，不再逐单请示。外观终审、重大契约决定和额度到 90% 仍要请示。
 13. **渲染锁**。本机只有一块显卡，Cycles 渲染一次一个进程。渲染前用 `New-Item -ItemType Directory E:\Workteree\.blender-render.lock` 取锁（目录已存在即为别人在用），在里面写 `owner.txt`：单号与开始时间。一批渲染完立即删除自己的锁，不占着锁改模型。
     - 只删自己建的锁。锁还在但连续 10 分钟没有 `blender` 进程的，可以接管，并在报告里记一笔。
-    - 构建、审计和测试不用取锁。
+    - 构建、审计和本包测试不用取锁；全量测试另取第 14 条的锁。
+14. **全量测试锁**（2026-12-23 起）。几个会话同时跑全量 `pnpm test` 会占满内存，让大批用例超时。跑全量测试前，在自己的工作树和集成树都一样，先用 `New-Item -ItemType Directory E:\Workteree\.full-test.lock` 取锁，写 `owner.txt`（单号与开始时间），跑完立即删除。
+    - 取不到锁就先做别的，稍后再试。只删自己建的锁；锁超过 20 分钟且没有 `vitest` 进程的可以接管，并在报告里记一笔。
+    - 只跑自己包的测试、`pnpm check` 和 `pnpm build` 不用取锁。
+    - 仍有用例超时的，等空闲后单独重跑该文件，两次结果都写进汇报；断言失败不能当超时处理。
 
 ## 4. 仓外资源包协议
 
@@ -150,10 +161,25 @@
 | P4-S2 同步后端与客户端 | `736d47a` | `7884756`，重锁 `9e3e6f2` | 施工会话 |
 | P4-S3 长距离运价与通票 | `d7360c1` | `b0e98b2`，重锁 `7365498` | 施工会话 |
 | P4-S6-C 城市包配置 | `3539a2f` | `fd4f517` | 施工会话 |
+| P4-S6-D2 难波、三宫站内 3D | `41a929e` | `22ea288` | 施工会话 |
+| P4-S5-A-R1 E235-1000 方向幕返修 | `12d08ac` | `b747d20` | 施工会话 |
+| P4-S6-D1 名古屋、札幌站内 3D | `4605afc`；时限返修 `95f692c` | `edbf821`、`e18cfdc` | 施工会话 |
+| P4-W0-R6 涩谷、池袋、品川、博多资料 | `4e00f5f` | `bf1d822` | 施工会话。只改文档 |
 
 后三单由主控在 `7365498` 上复核（2026-12-23 04:41）：28 个提交署名逐笔合规，没有瓦片、模型或图片进 Git；Biome 退出 0（1,307 个文件）；`turbo run typecheck test build` 退出 0，81 个任务全部取自施工会话刚跑完的缓存，共 2,752 条测试通过、22 条跳过；设了 `SENKIRO_PACKS_DIR` 的车模包测试实跑 14 条全过；网页入口包 602.42 kB，没有变大。
 
 S6-C 由主控在 `fd4f517` 上复核（2026-12-23 11:00）：Biome 与 `turbo run typecheck test build` 退出 0，2,789 条测试通过（结果取自施工会话刚跑完的缓存）；四城试编瓦片用 `verify` 重新校验，全部退出 0。
+
+S6-D2 由主控在 `22ea288` 上复核（2026-12-23 12:19）：四笔实做提交署名合规；Biome 退出 0（1,333 个文件）；`turbo run typecheck test build` 退出 0（81 个任务，全部取自施工会话的缓存）；`data-stations` 61 条测试不走缓存重跑通过。
+
+S5-A-R1 与 S6-D1 由主控在 `edbf821` 上复核（2026-12-23 17:10）：九笔实做提交署名合规，三笔合并无署名；改动只在各自的 `ownedPaths` 内，没有二进制文件；Biome 退出 0（1,357 个文件）；设了 `SENKIRO_PACKS_DIR` 的 `p4-fleet` 测试实跑 17 条通过。`turbo run typecheck test build --continue` **退出 1**：81 个任务通过 77 个，当时八个会话同时在跑，内存只剩约 1.7 GB。没过的四个包两单都没有改动：
+
+- 单独重跑后，`rail-3d-scene` 13 条与 `data-japan` 5 条全部通过。
+- `fare-engine` 的 `pass-comparison.test.ts` 属性测试仍有 2 条超过 5 秒：「never gets cheaper through a supplement」与「never loses advantage through one more covered ride」。
+- `apps/web` 仍有 4 条超过 5 秒：`p35v2-footprint`「lights by line only…」、`ride-entry`「rolls back a mixed-date SQLite batch…」、`atlas-camera`「restores saved camera…」与「centers on the returning station…」。
+- `data-stations` 不走缓存重跑，85 条中 2 条超时：`sapporo`「checks all 3782 ordered platform and exit pairs in standard mode」与 `hubs` 里新宿的「checks all ordered node pairs in step_free mode」。S6-D1 已加 60 秒时限并合入 `e18cfdc`；难波的同类用例在繁忙时也会超过 5 秒，由 P4-S6-G1 补。
+
+第一轮里网页另有两条是找不到或重复找到元素（`p35v2-footprint`「greys out the six regions…」与 `shell`「opens the Route panel…」），单独重跑没有再出现，其余全部是超时。电脑空闲后要在同一提交或之后的提交上补一次全量测试。
 
 以下均在 `d59355d` 上实跑：
 
@@ -167,7 +193,7 @@ S6-C 由主控在 `fd4f517` 上复核（2026-12-23 11:00）：Biome 与 `turbo r
 
 **留待处理**
 
-1. 冷缓存加高并发时，上述网页测试会偶发超时；`shell` 那条在基线 `c21d4c8` 上也能复现。由下一个改动 `apps/web` 的单（P4-S4）给它们加显式超时，不改断言。
+1. 冷缓存加高并发时，上述网页测试会偶发超时；`shell` 那条在基线 `c21d4c8` 上也能复现。由下一个改动 `apps/web` 的单（P4-S4）给它们加显式超时，不改断言。2026-12-23 17:05 又有同类超时，用例名见 §6.1 的 R1 与 D1 复核记录，已转 P4-S4。
 2. 网页端 `nodeId` 写死为 `web_journey`。P4-S2 提供安装标识与旧操作换号，P4-S4 接线；接好之前不开放同步。
 3. JR 武藏小杉的南武线站台在 N02 中是另一站组，目前有自己的 ID。是否与既有 ID 合并待定。
 4. 契约 `ServiceGraph` 没有运行日历字段，适配器另行返回；接真实时刻表前补契约。
@@ -178,9 +204,14 @@ S6-C 由主控在 `fd4f517` 上复核（2026-12-23 11:00）：Biome 与 `turbo r
 9. **同步（S2）**：`docker compose up`、`pg_dump` 备份恢复、GitHub 与 Google 真实登录、真实浏览器通行密钥都没有验证。没有邮件服务，忘记密码无法找回，界面要说明。换账户必须先得到用户同意。
 10. **运价（S3）**：全国营业公里没有数据，缺公里数的长距离票一律返回 `MISSING_DATA`。Tokyo Subway Ticket 的购买资格只读到搜索引擎收录的文字，上线前要人工打开官网核对。
 11. **下一版契约**：S2 报告 §6 四条，S3 报告 §4 十二条。S4 开工前先挑出界面必需的（购买日、限流错误码、集团发行者），其余再议。
-12. **车模（S5-A）**：还没有在浏览器里加载过，帧率与显存未测。默认的 `pnpm test` 会跳过 GLB 测试，验收时要设 `SENKIRO_PACKS_DIR=E:\Workteree\SENKIRO-packs`。旧包 `jr-east-e235-1000\2026.12.22-1` 已被 `2026.12.23-1` 取代，没有删除。
+12. **车模（S5-A）**：还没有在浏览器里加载过，帧率与显存未测。默认的 `pnpm test` 会跳过 GLB 测试，验收时要设 `SENKIRO_PACKS_DIR=E:\Workteree\SENKIRO-packs`。现行包是 `jr-east-e235-1000\2026.12.23-2`，两个旧包没有删除。
 13. **城市包（S6-C）**：编译器读不了解压后超过 512 MB 的 GML，横滨因此不能用 `--scope bbox`，默认走廊范围不受影响；合流后改成分段解析。难波北纬 34.6667° 以南没有 LOD2 建筑。四城都只试编过一块瓦片，全量编译、接缝与画面未验证。走廊折线只用来选瓦片，不能当轨道。
 14. 编译器旧的默认客户端标识带项目名，`9738959` 已改为通用名。3D 线合流前仍是旧值，用它编瓦片时要另设标识。
+15. **站内 3D（S6-D2）**：JR 三ノ宮取不到现行官方图，用的是 2018 年以前的无障碍图加新闻，车站仍在施工；JR 难波改札内的楼梯扶梯没有资料。拿到新图后复查。契约缺口五条见该报告 §4，其中「列车接入时一条轨道两侧站台」要在 P4-S6-F 之前定。
+16. `packages/data-stations/src/namba/hub-model.ts` 已被难波、三宫共用。P4-S6-D3 合入后，由 P4-S6-G1 移到公共目录。
+17. `fare-engine` 的 `pass-comparison.test.ts` 有一条属性测试单独跑约 2 秒，全量并行时会超过 5 秒上限。由 P4-S4 放宽超时，不改断言。
+18. **方向幕运行时**：`displays.json` 已写明每帧内容和号车的位置，但各帧停留时间与切换顺序没有查到，都是 `null`。把车模接进网页实景的单要先定轮换规则，并由运行时补号车。E235-1000 前面屏的默认帧由两张实拍合成，已在数据里注明。
+19. **站内 3D（S6-D1）**：札幌站在施工，图是 2026-10-21 的，新干线工程推进后要复查。名古屋 7 处、さっぽろ 13 处、大通 22 处出入口在「只走电梯」时到不了，原因是出口本身没有电梯，出口之间的地面道路也没有图。名铁与札幌的部分无台阶路线标为「未核实」。契约请求六条见[报告](../reports/p4-hubs-nagoya-sapporo.md) §4；其中 `nagoya/hub-builder.ts` 与 `namba/hub-model.ts` 作用相近，同样由 P4-S6-G1 移到公共目录。
 
 ## 7. 写实质感标准
 
@@ -222,6 +253,18 @@ S6-C 由主控在 `fd4f517` 上复核（2026-12-23 11:00）：Biome 与 `turbo r
 2. 同一列车的所有屏幕显示同一趟真实存在的车。
 3. 车辆的画面写成 `displays.json`，GLB 只内嵌默认帧，运行时按区段和下一站轮换。做法由 P4-S5-A-R1 写进 `blender-src/p4-fleet/common/README.md`。
 4. 查不到实拍的画面不做，报告里写明缺哪几张。
+5. **必读**：[电子屏手册](../../3d-research/jp-led-signage-reference.md)（3D 线 `061be7a`，2026-12-23）。凡是含车型、站台或电子屏的派单书，「先读」一栏都要列它。它用来了解各社版式、用语和 8 条常见错误。
+6. 手册只有 E235-000 一节写明了所据的 Commons 实拍（该车的方向幕由 3D 线 V3-W3 改，P4 不碰）；其余各节没有附照片或来源，不能当作出处。`displays.json` 的来源仍要填实拍；手册与实拍不一致时按实拍做，并在报告里记一条，由主控转给 3D 线。
+
+目前已知的差异：
+
+| 手册 | 核对结果 |
+|---|---|
+| §1.2 E235-1000 前面屏「路线名 + JO + 种别 + 目的地」同屏，侧面屏带 JO 并滚动停车站 | P4-S5-A-R1 按实拍核对：前面屏固定显示种别与 JO，其后线路名和目的地分两页交替；侧面屏没有 JO，只见「次は」加一个站名，没有滚动的停车站一览。出处见[报告](../reports/p4-fleet-e235-1000.md) §8.3、§8.4 |
+| §2.2 225 系 100 番台「新快速」为红或白字 | 调研单 §2 的 100 番台种别屏照片是蓝字「新快速」与蓝底白字英文。红色是站台发车案内板的种别色（手册 §2.1），不要直接套到车身方向幕 |
+| §3 阪急种别表没有「準特急」 | 京都线「快速急行」已在 2022-12-17 改称「準特急」，代表色与特急同为红色（[乘りものニュース](https://trafficnews.jp/post/122378)）；本仓库 `data-kansai` 的京都线、神户线也有这一种别 |
+| §2.1 大阪环状线 ○ / △ 的区分，§3 近铁急行与快速急行的颜色 | 简单检索没有找到能证实或否定的资料。用到时先找实拍 |
+| §4.2 名铁名古屋 2・3 番线是「特别车专用上下车站台」 | P4-S6-D1 按名铁官方图核对：所有乘客都在这里下车，只有特别车乘客在这里上车 |
 
 ### 7.6 分级标准（Morii，2026-12-23）
 
@@ -238,17 +281,19 @@ S6-C 由主控在 `fd4f517` 上复核（2026-12-23 11:00）：Biome 与 `turbo r
 
 供换主控时使用，启动提示词见 [COORD-START-PROMPT.md](COORD-START-PROMPT.md)。单元状态以 `board.json` 为准。
 
-截至 2026-12-23 中午：25 单里已合入 11 单；E235-1000 外观通过，方向幕退回重做。周额度 90%，Morii 会使用重置卡，要求不等重置继续派单。3D 线只差 V3-W3，已开工。
+截至 2026-12-23 傍晚：32 单里已合入 15 单，5 单施工中（16:50 额度重置后已全部叫醒）；E235-1000 外观通过，方向幕返修已合入，等 Morii 终审。Morii 已用重置卡，周额度从零开始。3D 线只差 V3-W3，施工中。
 
-**正在施工**：P4-S5-A-R1、P4-S5-C、P4-S6-D1、P4-S6-D2、P4-S6-D3。会话编号见 `board.json`。
+P4-S4 原定等 3D 合流。核对后，3D 线的写区不含通票、账户与路线页面，所以提前开工，写区限制见派单书 §4。
+
+**正在施工**：P4-S5-C、P4-S6-D3、P4-S4、P4-W0-R4、P4-W0-R5。会话编号见 `board.json`。
 
 **下一步**
 
 | 单号 | 条件 | 派单书 |
 |---|---|---|
-| P4-S5-C2 | S5-C 与 S5-A-R1 合入；N700S、E259 先补驾驶室照片 | 未写 |
-| P4-S6-G | S6-D3 合入；四站的构内图来源还没有调研 | 未写 |
-| P4-S4、S6-B、S6-E、S6-F、S7 | 3D V3 合流 | 未写 |
+| P4-S5-C2、P4-S5-C3 | S5-C 两款车与 W0-R4 首次合入 | [已写](s5-c2-c3-fleet-batch-2.md)，两单并行 |
+| P4-S6-G1–G4 | 前置已满足，先开博多、品川，再开池袋、涩谷 | [已写](s6-g-hubs.md)，一站一单 |
+| P4-S6-B、S6-E、S6-F、S7 | 3D V3 合流 | 未写 |
 
 3D 线主控通知封板后，按 §5 合并一次，更新 `atlas-sources.mjs` 的 `roundThreeEnd` 与 `phaseFourSyncs`，再写依赖它的派单书。
 
