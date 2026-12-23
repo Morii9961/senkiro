@@ -120,6 +120,14 @@ def shell(car, parts=None):
     crown = end - nose["blend"] if cap else end
     for a, b in body.get("spans") or [[rear, crown]]:
         m.solid("roof", *[[(x, y, z) for y, z in ring] for x in (a, b)])
+    if body.get("eaveSkin"):
+        # Side sheet carried on round the roof shoulder.
+        for s in BOTH:
+            start = len(m.faces)
+            pts = [(y + .0008, s * (z + .0014)) for y, z in body["eave"]]
+            for a, b in body.get("spans") or [[rear, crown]]:
+                m.strip(body["eaveSkin"], *[[(x, y, z) for y, z in pts] for x in (a, b)])
+            m.face_out(start, s)
     if cap:
         # Loft from the roof arc to the exact back edge of the cab cap.
         half, r = cap["w"] / 2 - cap["r"], cap["r"]

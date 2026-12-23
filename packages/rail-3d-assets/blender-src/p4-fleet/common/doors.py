@@ -171,7 +171,7 @@ def portals(car):
                     frames.box(foot["material"], x + d * foot["x"], (foot["foot"] + top) / 2, s * foot["z"], foot["w"], top - foot["foot"], foot["d"], .018, 4)
                     frames.box("inox", x + d * foot["x"], (1.133 + foot["foot"]) / 2, s * foot["z"], foot["w"] + .004, foot["foot"] - 1.133, foot["d"] + .004, .018, 4)
                 rail = spec.get("grab")
-                if rail:
+                if rail and not (rail.get("only") == "outer" and d * x < 0):
                     if rail.get("shortY1") and spec.get("controls") and d == (-s if spec["controls"]["side"] == "right" else s):
                         rail = {**rail, "y1": rail["shortY1"]}  # stops below the button plate
                     u, f = x + d * rail["x"], rail.get("face", 1.362)

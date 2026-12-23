@@ -357,6 +357,17 @@ def taper(points):
 
 
 @contextmanager
+def upright():
+    """Emit furniture that stands clear of the walls without the tumblehome."""
+    points = MESH["taper"]
+    MESH["taper"] = None
+    try:
+        yield
+    finally:
+        MESH["taper"] = points
+
+
+@contextmanager
 def inset(value):
     """Bring the car sides in by value while the block runs."""
     MESH["inset"] = value

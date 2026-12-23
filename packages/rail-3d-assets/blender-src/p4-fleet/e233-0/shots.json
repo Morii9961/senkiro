@@ -189,5 +189,131 @@
     "eye": [24, 2.0, -1.6],
     "look": [9.6, 1.95, -0.05],
     "lens": 75
+  },
+  "40-green4-side": {
+    "cars": {
+      "green-4": 0
+    },
+    "eye": [0, 2.1, -53],
+    "look": [0, 2.1, 0],
+    "lens": 86,
+    "size": [3840, 960]
+  },
+  "41-green4-quarter": {
+    "cars": {
+      "green-4": 0
+    },
+    "eye": [17.5, 3.6, -9.4],
+    "look": [3.4, 2.1, 0],
+    "lens": 38
+  },
+  "42-green4-upper": {
+    "cars": {
+      "green-4": 0
+    },
+    "eye": [4.3, 3.62, 0.02],
+    "look": [-4, 2.92, 0],
+    "lens": 20,
+    "exposure": 1.0
+  },
+  "43-green5-lower": {
+    "cars": {
+      "green-5": 0
+    },
+    "eye": [4.3, 1.78, 0.02],
+    "look": [-4, 1.1, 0],
+    "lens": 20,
+    "exposure": 1.0
+  },
+  "44-green4-end": {
+    "cars": {
+      "green-4": 0
+    },
+    "eye": [7.55, 2.7, 0],
+    "look": [10, 2.35, 0],
+    "lens": 18,
+    "exposure": 1.0,
+    "ends": 1
+  },
+  "45-green5-deck": {
+    "cars": {
+      "green-5": 0
+    },
+    "eye": [6.0, 2.7, 1.05],
+    "look": [7.45, 2.0, -0.25],
+    "lens": 15,
+    "exposure": 1.0,
+    "ends": 1
+  },
+  "46-green5-seat": {
+    "cars": {
+      "green-5": 0
+    },
+    "eye": [7.62, 2.35, -0.1],
+    "look": [8.9, 1.75, 0.75],
+    "lens": 24,
+    "exposure": 1.0
+  },
+  "47-green4-roof": {
+    "cars": {
+      "green-4": 0
+    },
+    "eye": [13.5, 7.6, -7.0],
+    "look": [3.4, 3.3, 0],
+    "lens": 38
+  },
+  "48-green4-stairs": {
+    "cars": {
+      "green-4": 0
+    },
+    "eye": [6.9, 2.7, 0.3],
+    "look": [5.2, 2.0, 0.3],
+    "lens": 15,
+    "exposure": 1.0
+  },
+  "49-green4-rooms": {
+    "cars": {
+      "green-4": 0
+    },
+    "eye": [-6.2, 2.7, -0.05],
+    "look": [-9.4, 2.15, 0.1],
+    "lens": 17,
+    "exposure": 1.0
+  },
+  "50-green5-photo": {
+    "cars": {
+      "green-5": 0
+    },
+    "eye": [12.6, 2.75, -6.4],
+    "look": [4.0, 2.25, -1.2],
+    "lens": 24
+  },
+  "51-green5-door": {
+    "cars": {
+      "green-5": 0
+    },
+    "eye": [4.6, 2.75, -4.6],
+    "look": [7.0, 2.2, -1.0],
+    "lens": 28,
+    "doors": 1,
+    "ends": 1
+  },
+  "52-green5-side-r": {
+    "cars": {
+      "green-5": 0
+    },
+    "eye": [0, 2.1, 53],
+    "look": [0, 2.1, 0],
+    "lens": 86,
+    "size": [3840, 960]
+  },
+  "55-green-underside": {
+    "cars": {
+      "green-5": 0
+    },
+    "eye": [13.2, 0.7, -4.6],
+    "look": [6.6, 0.75, -0.9],
+    "lens": 28,
+    "exposure": 0.5
   }
 }

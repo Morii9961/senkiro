@@ -92,8 +92,15 @@ def door_button(m, x, s, y=2.05):
     m.box("amber", x, y + .115, s * 1.4733, .05, .062, .001)
 
 
+def patch(m, x, s, y, w, h, k="brushed"):
+    """Bare field in a painted band, around a sign or a loudspeaker."""
+    start = len(m.faces)
+    m.face(k, [(x + u * w / 2, y + v * h / 2, s * 1.4699) for u, v in ((-1, -1), (1, -1), (1, 1), (-1, 1))])
+    m.face_out(start, s)
+
+
 FITTINGS = {"doorLamp": door_lamp, "cock": cock, "jackCover": jack_cover, "speaker": speaker,
-            "pilot": pilot, "doorButton": door_button}
+            "pilot": pilot, "doorButton": door_button, "patch": patch}
 
 
 def sides(m, car, s, side):
