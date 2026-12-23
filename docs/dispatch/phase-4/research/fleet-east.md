@@ -2,7 +2,7 @@
 
 查阅日期统一为 **2026-12-23**。照片只在浏览器中查看，没有下载入库。本文补充 [首批资料](fleet-batch-1.md)，未写到的项目以首批资料为准。
 
-**进度**：首批三款缺口（第 1–3 节）已查完；第二批按第 4 节起逐款续写，已写到 第 9 节（18000）。查不到的项标 `null`。
+**进度**：首批三款缺口（第 1–3 节）已查完；第二批按第 4 节起逐款续写，已写到 第 10 节（2000）。查不到的项标 `null`。
 
 链接核对：Commons 条目的作者与许可经 Commons API 返回。本文全部 URL 的请求结果见 [单元报告](../../reports/p4-w0-fleet-east.md)。
 
@@ -577,3 +577,54 @@ Commons 上没有看到完全正对的照片；完全正对用 §1.1 的 065（�
 - 默认画面：急行 中央林間行。车次号 `null`。
 - 与 17000 系同一平台（车体尺寸、台车一致），可共用车体模型，改前脸、紫色带与内装色。
 - **开工判断：资料够建模。** 缺驾驶室、车底。
+
+---
+
+# 10. 东京 Metro 2000 系（丸之内线）
+
+依据：[日文维基](https://ja.wikipedia.org/wiki/%E6%9D%B1%E4%BA%AC%E3%83%A1%E3%83%88%E3%83%AD2000%E7%B3%BB%E9%9B%BB%E8%BB%8A)（修订 111980486，CC BY-SA 4.0）与 Commons 实拍。
+
+## 10.1 尺寸与编组
+
+| 项目 | 值 |
+|---|---|
+| 车长 / 车宽 / 全高 / 地板高 | 18,000 / 2,780 / 3,480 / 1,065 mm |
+| 轨距 / 受电 | **1,435 mm**；**第三轨** 直流 600 V（车顶没有受电弓） |
+| 车门 | 照片中每侧 3 门；门宽 `null` |
+| 台车 | SC108 单连杆单轴转向台车；台车中心距、轴距、轮径 `null`（查过日文维基本车条目） |
+| 车体 | 铝合金双层结构 |
+| 编组 | 6 両（5M1T，其中部分轴为拖轴）；定员 752；先头车 122（座席 36）、中间车 137（座席 44） |
+| 座席 | 长座椅，黑底、靠背红黑渐变；优先席橙 |
+
+轮椅与自由空间：每车池袋方车端（2000 形在荻洼方）。
+
+## 10.2 外观
+
+车身为鲜红（グローイング・スカーレット），上部一条白色正弦波带；前面黑色大曲面窗区、圆角车头、两侧下方圆形前照灯；部分车厢有**大圆窗**（照片可见，分布位置逐车 `null`）。涂装光面，适用清漆层参数。
+
+## 10.3 照片清单
+
+| 视角 | 文件 · 作者 · 许可 | 可见内容 |
+|---|---|---|
+| 斜前 | [地面段整列](https://commons.wikimedia.org/wiki/File:Marunouchi-Line_Series2000-2025.jpg) · MaedaAkihiko · CC BY-SA 4.0 | 整列、车顶（无受电弓）、白带 |
+| 近正前 | [池袋方向](https://commons.wikimedia.org/wiki/File:Marunouchi_Line_2000_Front_20190224.jpg) · ソバ · CC BY-SA 4.0 | 前面屏、尾灯、连结器 |
+| 斜前 | [2134](https://commons.wikimedia.org/wiki/File:Tokyo-Metro_Series2000-2134.jpg) · MaedaAkihiko · CC BY-SA 4.0 | 车头曲面、前面屏、门分布 |
+| 车身近景 | [圆窗](https://commons.wikimedia.org/wiki/File:%E4%B8%B8%E3%81%84%E7%AA%93%E3%81%AE%E5%9C%B0%E4%B8%8B%E9%89%84%E4%B8%B8%E3%83%8E%E5%86%85%E7%B7%9A_%2853747424013%29.jpg) · Nori Norisa · CC BY 2.0 | 圆窗、轮椅与婴儿车标记 |
+| 客室 | [2118 车内](https://commons.wikimedia.org/wiki/File:Tokyo-Metro_Series2000-2118_Inside.jpg) · MaedaAkihiko · CC BY-SA 4.0 | 粉色内板与地板、网点玻璃袖隔板、圆形黑吊环 |
+| 驾驶室、车底 | `null` | 查过 Commons 本车分类 69 个文件名 |
+
+## 10.4 屏幕各帧
+
+| 位置 | 画面 | 照片 |
+|---|---|---|
+| 侧面 | 全彩 LED：红圈「M 01」｜「荻　窪 / OGIKUBO」 | [侧屏](https://commons.wikimedia.org/wiki/File:TokyoMetro2000-LED_For_Ogikubo.jpg) · ソバ · CC BY-SA 4.0 |
+| 前面 | 左运番「49」、红圈「M 25」、「池　袋 / IKEBUKURO」 | [前面屏](https://commons.wikimedia.org/wiki/File:TokyoMetro2000-LED_Front_For_Ikebukuro.jpg) · ソバ · CC BY-SA 4.0 |
+| 车内 | 门上 3 块 LCD：左广告视频；中「荻窪 ゆき」+ M01 与线路条；右同内容中文「开往 荻洼」 | [车内 LCD](https://commons.wikimedia.org/wiki/File:Tokyo-Metro_Series2000_LCD.jpg) · MaedaAkihiko · CC BY-SA 4.0 |
+
+轮换与停留秒数 `null`。
+
+## 10.5 默认画面、模板差异、开工判断
+
+- 默认画面：池袋行（M25）。运番「49」出自 2019 年照片，没有对时刻表。
+- 与 R2 模板：18 m、3 门、第三轨、标准轨，需另做长度、门位、台车集电靴、车头、圆窗。
+- **开工判断：资料够建模。** 缺驾驶室、车底、集电靴近照。
