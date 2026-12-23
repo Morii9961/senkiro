@@ -180,7 +180,7 @@ export const centralPassage = area(
   'M2F',
   paid,
   'passage',
-  names('JR 中2階 中央通路', 'JR M2F Central Passage', 'JR 中2阶 中央通道'),
+  names('JR 中2階 中央通路', 'JR M2F Central Passage', 'JR 中 2 层 中央通道'),
   [-10, -38, 0, 8],
 );
 export const eastPassage = area(
@@ -188,7 +188,7 @@ export const eastPassage = area(
   'M2F',
   paid,
   'passage',
-  names('JR 中2階 東通路', 'JR M2F East Passage', 'JR 中2阶 东通道'),
+  names('JR 中2階 東通路', 'JR M2F East Passage', 'JR 中 2 层 东通道'),
   [25, -38, 35, 8],
   { note: 'JR West prints 中二階東通路, JR Kyushu 中２階北通路, for the same passage.' },
 );

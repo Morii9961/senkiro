@@ -25,7 +25,7 @@ const hakataPlaza = area(
   unpaid,
   'passage',
   names('博多口 駅前広場', 'Hakata Exit plaza', '博多口 站前广场'),
-  [-40, -96, 44, -44],
+  [-30, -96, 28, -44],
 );
 const chikushiPlaza = area(
   'chikushi-plaza',
@@ -210,16 +210,16 @@ const west = (
   plazaExit(`subway-exit-w${number}`, exitName('西', number), below, low, hakataPlaza, at, flights);
 west(1, westConcourse, [14, -66], [14, -58], both);
 west(2, westConcourse, [20, -69], [20, -60]);
-west(3, westConcourse, [20, -75], [32, -56]);
-west(4, westConcourse, [8, -78], [32, -76]);
+west(3, westConcourse, [20, -75], [26, -54]);
+west(4, westConcourse, [8, -78], [26, -74]);
 west(7, gionPassage, [8, -88], [20, -86]);
 west(9, gionPassage, [8, -96], [18, -93]);
 west(10, westConcourse, [-10, -72], [3, -70]);
 west(13, westPassage, [-19, -74], [-2, -90]);
 west(14, westConcourse, [-10, -52], [-18, -53], both);
-west(16, kittePassage, [-22, -58], [-24, -78]);
+west(16, kittePassage, [-22, -58], [-26, -79]);
 west(17, westPassage, [-19, -82], [-20, -88], both);
-west(22, kittePassage, [-29, -56], [-33, -74], both);
+west(22, kittePassage, [-29, -56], [-27, -70], both);
 
 const streets = ['B1F', '1F'] as const;
 exit('subway-exit-w8', gionPassage, streets, exitName('西', 8), [28, -104], { at: [18, -100] });

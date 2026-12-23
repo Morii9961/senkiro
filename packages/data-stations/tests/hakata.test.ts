@@ -1,3 +1,4 @@
+import type { StationRouteMode } from '@senkiro/contracts';
 import { hakataHubDataset as data, hakataHub } from '@senkiro/data-stations/hakata';
 import {
   buildIndoorGraph,
@@ -6,10 +7,11 @@ import {
   validateStationHubDataset,
 } from '@senkiro/station-3d';
 import { describe, expect, it } from 'vitest';
-import { doorSync } from '../src/hakata/unconfirmed.ts';
+import { doorSync, unconfirmedConnections } from '../src/hakata/unconfirmed.ts';
 import { hakataHubDataset as barrelData, hakataHub as barrelHub } from '../src/index.ts';
 
 const platforms = data.places.filter(({ kind }) => kind === 'platform');
+const endpoints = data.places.filter(({ kind }) => kind === 'platform' || kind === 'entrance');
 const graph = buildIndoorGraph(data);
 const links = new Map(data.links.map((link) => [link.id, link]));
 const groups: Record<string, string> = {
@@ -19,6 +21,17 @@ const groups: Record<string, string> = {
 };
 const group = (zone: string) => groups[zone] ?? '?';
 const short = (id: string) => id.replace(/^sk:(?:link|place):hakata:/, '');
+
+/** Exits across a road with stairs or an escalator only, on pavements that no plan joins to a lift. */
+const withoutLift = new Set([
+  'subway-exit-w8',
+  'subway-exit-w11',
+  'subway-exit-w20',
+  'subway-exit-w21',
+  'subway-exit-e4',
+  'subway-exit-e5',
+  'subway-exit-e6',
+]);
 
 describe('Hakata Station', () => {
   it('validates both package exports and the three-operator registry', () => {
@@ -318,5 +331,120 @@ describe('Hakata Station', () => {
       expect(names.every((name) => name?.trim())).toBe(true);
       expect(new Set(names).size).toBe(facilities.length);
     }
+  });
+
+  it('infers nothing and explains every open question with a registered source', () => {
+    expect(data.links.every(({ connection }) => connection === 'verified')).toBe(true);
+    const known = new Set(data.sources.map(({ id }) => id));
+    for (const { subject, reason, sourceIds } of [
+      ...unconfirmedConnections,
+      { subject: 'doorSync', ...doorSync },
+    ]) {
+      expect(reason.length, subject).toBeGreaterThan(40);
+      expect(
+        sourceIds.every((id) => known.has(id)),
+        subject,
+      ).toBe(true);
+    }
+  });
+
+  it.each([
+    ['standard', 1190, 0],
+    // 28 endpoints reach each other; the seven exits without a lift reach nothing.
+    ['step_free', 756, 434],
+  ] satisfies [StationRouteMode, number, number][])(
+    'checks all 1190 ordered platform and exit pairs in %s mode',
+    (mode, expectedRoutes, expectedGaps) => {
+      expect(endpoints).toHaveLength(35);
+      let routed = 0;
+      let gaps = 0;
+      for (const from of endpoints) {
+        const routeTo = findStationRoutesFrom(graph, {
+          complexId: data.complex.id,
+          fromPlaceId: from.id,
+          mode,
+          allowInferred: false,
+        });
+        for (const to of endpoints) {
+          if (from.id === to.id) {
+            continue;
+          }
+          const label = `${mode}: ${from.id} → ${to.id}`;
+          const result = routeTo(to.id);
+          if (!result.reachable) {
+            gaps += 1;
+            expect(
+              [from.id, to.id].some((id) => withoutLift.has(short(id))),
+              label,
+            ).toBe(true);
+            continue;
+          }
+          expect(result, label).toMatchObject({ distanceMeters: null, durationMinutes: null });
+          let at = from.id;
+          for (const step of result.steps) {
+            const edge = links.get(step.linkId);
+            const a = graph.nodes.get(step.fromPlaceId)?.place;
+            const b = graph.nodes.get(step.toPlaceId)?.place;
+            if (!edge || !a || !b || a.id !== at) {
+              throw new Error(`Missing or discontinuous edge ${step.linkId}: ${label}`);
+            }
+            // No route crosses the paid area of a third company.
+            expect(['unpaid', from.fareZone, to.fareZone], label).toContain(b.fareZone);
+            if (mode === 'step_free') {
+              expect(edge.stepFree, label).not.toBe(false);
+              if (a.levelId !== b.levelId) {
+                expect(edge.kind, label).toBe('elevator');
+              }
+            }
+            at = b.id;
+          }
+          expect(at, label).toBe(to.id);
+          routed += 1;
+        }
+      }
+      expect([routed, gaps]).toEqual([expectedRoutes, expectedGaps]);
+    },
+    60_000,
+  );
+
+  it('sends lift users to tracks 1–8 through the North Gate, as JR does', () => {
+    for (const to of platforms.filter(({ fareZone }) => group(fareZone) === 'jr')) {
+      const route = findStationRoutesFrom(graph, {
+        complexId: data.complex.id,
+        fromPlaceId: 'sk:place:hakata:jr-hakata-exit',
+        mode: 'step_free',
+      })(to.id);
+      const gates = route.reachable
+        ? route.steps.filter(({ linkId }) => links.get(linkId)?.kind === 'gate')
+        : [];
+      expect(gates.map(({ linkId }) => short(linkId))).toEqual(['jr-kyushu-north-gate']);
+      expect(route).toMatchObject({ reachable: true, unconfirmedStepFreeCount: 0 });
+    }
+  });
+
+  it('flags the step-free routes that cross a forecourt no source calls level', () => {
+    const flagged = new Set<string>();
+    for (const from of platforms) {
+      const routeTo = findStationRoutesFrom(graph, {
+        complexId: data.complex.id,
+        fromPlaceId: from.id,
+        mode: 'step_free',
+      });
+      for (const to of platforms) {
+        const route = routeTo(to.id);
+        if (from.id !== to.id && route.reachable && route.unconfirmedStepFreeCount > 0) {
+          flagged.add([short(from.id), short(to.id)].toSorted().join(' ↔ '));
+        }
+      }
+    }
+    expect([...flagged].toSorted()).toEqual([
+      'jr-kyushu-platform-1-2 ↔ subway-nanakuma-platform-3-4',
+      'jr-kyushu-platform-3-4 ↔ subway-nanakuma-platform-3-4',
+      'jr-kyushu-platform-5-6 ↔ subway-nanakuma-platform-3-4',
+      'jr-kyushu-platform-7-8 ↔ subway-nanakuma-platform-3-4',
+      'shinkansen-platform-11-12 ↔ subway-nanakuma-platform-3-4',
+      'shinkansen-platform-13-14 ↔ subway-nanakuma-platform-3-4',
+      'shinkansen-platform-15-16 ↔ subway-nanakuma-platform-3-4',
+    ]);
   });
 });
