@@ -2,9 +2,9 @@
 
 > 由 `render-board.mjs` 从 `board.json` 生成，不要手改本文件。
 
-更新时间：2026-12-23 12:19 · 集成线：`integration/phase-4` · 主控：P4-Coord (Claude Opus 5.6)
+更新时间：2026-12-23 16:55 · 集成线：`integration/phase-4` · 主控：P4-Coord (Claude Opus 5.6)
 
-共 28 单：等前置 8 · 进行中 8 · 已合入 12
+共 29 单：等前置 9 · 进行中 8 · 已合入 12
 
 ## W0 · 契约与调研
 
@@ -49,12 +49,13 @@
 | P4-S6-F | 六处枢纽接入网页，站内 3D 与实景站台互跳 | Opus 5.6 · High | `claude/p4-hubs-wiring` | P4-S6-D1、P4-S6-D2、P4-S6-D3、P3.5-3D-V3 | 等前置 | 登记点见横滨报告 §4；跳转接口由 V3-W3 定 |
 | P4-S6-G | 涩谷、池袋、品川、博多站内 3D | Opus 5.6 · High | `claude/p4-hubs-tier0` | P4-S6-D3、P4-W0-R6 | 等前置 | 分级标准新增的 S-Tier 0 枢纽，按 W0-R6 的建议拆单 |
 | P4-S6-E | 日本地下站台通用高精套件 | Opus 5.6 · High | `feat/p4-underground-platform` | P4-S5-A、P3.5-3D-V3 | 等前置 | 按 README §7.2 制作；开工前先给资源包契约补站台套件类别；先读电子屏手册（README §7.5） |
-| P4-S5-C2 | N700S、225 系 100 番台与 E259 | Opus 5.6 · High | `claude/p4-fleet-batch-2` | P4-S5-C、P4-S5-A-R1、P4-W0-R4 | 等前置 | N700S 与 E259 的驾驶室照片由 W0-R4 补；先读电子屏手册（README §7.5） |
+| [P4-S5-C2](s5-c2-c3-fleet-batch-2.md) | N700S | Opus 5.6 · XHigh | `claude/p4-fleet-n700s` | P4-S5-C、P4-S5-A-R1、P4-W0-R4 | 等前置 | 自由曲面车头，第一台新干线；车头四角度先给 Morii 过目 |
+| [P4-S5-C3](s5-c2-c3-fleet-batch-2.md) | 225 系 100 番台与 E259 | Opus 5.6 · High | `claude/p4-fleet-batch-2` | P4-S5-C、P4-S5-A-R1、P4-W0-R4 | 等前置 | 225 系做完先合入一次；与 S5-C2 并行，common/ 按派单书 §4 错开 |
 | P4-S7 | 各社风格的三段式站台案内板与动态设施 | Opus 5.6 · High | `feat/p4-station-systems` | P3.5-3D-V3 | 等前置 | 在 V3-W3 首版总成上换肤（README §7.3）；先读电子屏手册（README §7.5） |
 
 ## W4 · 收尾与出口验收
 
 | 单号 | 内容 | 模型 | 分支 | 前置 | 状态 | 备注 |
 |---|---|---|---|---|---|---|
-| P4-S5-D | 剩余车系批产 | Opus 5.6 · High | `feat/p4-fleet-batch-2` | P4-S5-C2、P4-W0-R4、P4-W0-R5 | 等前置 | 同 S5-C，按 README §7.1；先读电子屏手册（README §7.5） |
+| P4-S5-D | 剩余车系批产 | Opus 5.6 · High | `claude/p4-fleet-batch-3` | P4-S5-C2、P4-S5-C3、P4-W0-R4、P4-W0-R5 | 等前置 | 同 S5-C，按 README §7.1；先读电子屏手册（README §7.5） |
 | P4-EXIT | 全国制霸统计、全栈联调与 Exit Gate 4 | Opus 5.6 · XHigh | `feat/p4-exit` | P4-W2、P4-W3 | 等前置 |  |
