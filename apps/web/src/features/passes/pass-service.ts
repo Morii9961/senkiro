@@ -1,15 +1,10 @@
 /** The pass Worker as a {@link PassService}: one call is one message there and one back. */
 import type { PassService } from './pass-engine.ts';
-
-export interface PassWorkerRequest {
-  id: number;
-  method: keyof PassService;
-  args: unknown[];
-}
-
-export type PassWorkerResponse =
-  | { id: number; ok: true; value: unknown }
-  | { id: number; ok: false; message: string };
+import {
+  PASS_WORKER_NAME,
+  type PassWorkerRequest,
+  type PassWorkerResponse,
+} from './pass-worker-protocol.ts';
 
 interface PassPort {
   postMessage(message: PassWorkerRequest): void;
@@ -60,7 +55,10 @@ let service: PassService | undefined;
 
 export function getPassService(): PassService {
   service ??= passServiceFromPort(
-    new Worker(new URL('../../workers/pass.worker.ts', import.meta.url), { type: 'module' }),
+    new Worker(new URL('../../workers/route.worker.ts', import.meta.url), {
+      type: 'module',
+      name: PASS_WORKER_NAME,
+    }),
   );
   return service;
 }

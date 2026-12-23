@@ -1,5 +1,5 @@
 /**
- * Pass calculations that run in `workers/pass.worker.ts`: the catalogue, the break-even
+ * Pass calculations that run in `workers/route.worker.ts`: the catalogue, the break-even
  * comparison, the coverage of a whole network and routes for a preference. Nothing here
  * decides what a pass covers; every verdict comes from `@senkiro/fare-engine/passes`.
  */
