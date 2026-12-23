@@ -1,5 +1,5 @@
 """Sliding doors. One moving node per leaf, with strokeX in its extras."""
-from kit import BOTH, SIDES, UP, Batch, V, outline
+from kit import BOTH, SIDES, UP, Batch, V, outline, rounded
 from body import side_window
 
 
@@ -46,6 +46,14 @@ def leaf(m, spec, x, c, d, s):
         m.face_out(start, s)
         if spec.get("inner"):
             m.face(spec["inner"], [(x + d * u, v, s * 1.4165) for u, v in quad[::-1]])
+        for k, v0, v1 in spec.get("bands", []):
+            # Colour film on the outer sheet, clipped to this frame member.
+            v0, v1 = max(v0, y0), min(v1, y1)
+            if v1 > v0:
+                m.face(k, [(x + d * u, v, s * 1.4534) for u, v in ((a, v0), (b, v0), (b, v1), (a, v1))])
+        kick = spec.get("kick")
+        if kick and y0 < kick["y1"]:
+            m.face(kick["material"], [(x + d * u, v, s * 1.4161) for u, v in ((a, y0 + .004), (a, kick["y1"]), (b, kick["y1"]), (b, y0 + .004))])
     for a in (.0065, w - .0065):
         m.box("rubber", x + d * a, y, s * 1.435, .013, h, .036, .002)
     side_window(m, c, s, g["w"], 1.452, g["h"], g["y"], g["r"], 1.418, spec.get("corner", "rubber"))
@@ -93,6 +101,23 @@ def portals_single(car):
     m.emit("door_headers_and_sills")
 
 
+def header_extras(m, head, x, s):
+    """Cover boxes and printed plates on the leaning face of a door header."""
+    (y0, z0), (y1, z1) = head["slope"]
+    up = V((0, y1 - y0, s * (z1 - z0))).normalized()
+    n = V((0, z1 - z0, -s * (y1 - y0))).normalized()
+    for item in head.get("extras", []):
+        c = V((x + s * item["dx"], y0 + (y1 - y0) * item["t"], s * (z0 + (z1 - z0) * item["t"])))
+        w, h = item["w"], item["h"]
+        if item.get("rect"):
+            m.plate(c + n * item.get("lift", .0015), (-s, 0, 0), w, h, item["rect"], up=up, k=item.get("k", "labels"))
+            continue
+        rows = [[c + n * d + V((u, 0, 0)) + up * v for u, v in outline(w - g, h - g, .018, 5)] for d, g in ((0, 0), (item["d"] * .6, 0), (item["d"] * .92, .014), (item["d"], .034))]
+        for a, b in zip(rows, rows[1:]):
+            m.join(item["material"], a, b)
+        m.face(item["material"], rows[-1])
+
+
 def portals(car):
     """Fixed parts at each doorway: header, displays, pocket seals, sill, warning strip."""
     spec = car["doors"]
@@ -109,14 +134,18 @@ def portals(car):
                             [(.005, .024), (.995, .024), (.995, .976), (.005, .976)])
             frames.box("ivory", x, 3.118, s * 1.404, 1.30, .266, .127)
             slope = head.get("slope")
+            if slope and head.get("box"):
+                frames.prism(head["inner"], [(v, s * z) for v, z in head["box"]["section"]], x - head["box"]["w"] / 2, x + head["box"]["w"] / 2)
+                header_extras(frames, head, x, s)
             if slope:
                 # Displays lie on the sloped cornice given as two (y, z) points.
+                bezel = head.get("bezel", .03)
                 (y0, z0), (y1, z1) = slope
                 up = V((0, y1 - y0, s * (z1 - z0))).normalized()
                 n = V((0, z1 - z0, -s * (y1 - y0))).normalized()
                 for m, (_, k, dx, t, a, b) in zip(screens, spec["displays"]):
                     c = V((x + s * dx, y0 + (y1 - y0) * t, s * (z0 + (z1 - z0) * t)))
-                    rows = [[c + n * d + V((u, 0, 0)) + up * v for u, v in outline(a + g, b + g, .01, 3)] for d, g in ((0, .03), (.010, .03), (.012, .022))]
+                    rows = [[c + n * d + V((u, 0, 0)) + up * v for u, v in outline(a + g, b + g, .01, 3)] for d, g in ((0, bezel), (.010, bezel), (.012, bezel - .008))]
                     for p, q in zip(rows, rows[1:]):
                         frames.join("frit", p, q)
                     frames.face("frit", rows[-1])
@@ -135,6 +164,32 @@ def portals(car):
             for d in BOTH:
                 for z in (1.387, 1.467):
                     frames.box("rubber", x + d * .657, 2.055, s * z, .014, 1.85, .014)
+                foot = spec.get("post")
+                if foot:
+                    # Moulded post between doorway and seat screen, on a steel foot.
+                    top = head["slope"][0][0] if slope else 2.985
+                    frames.box(foot["material"], x + d * foot["x"], (foot["foot"] + top) / 2, s * foot["z"], foot["w"], top - foot["foot"], foot["d"], .018, 4)
+                    frames.box("inox", x + d * foot["x"], (1.133 + foot["foot"]) / 2, s * foot["z"], foot["w"] + .004, foot["foot"] - 1.133, foot["d"] + .004, .018, 4)
+                rail = spec.get("grab")
+                if rail:
+                    if rail.get("shortY1") and spec.get("controls") and d == (-s if spec["controls"]["side"] == "right" else s):
+                        rail = {**rail, "y1": rail["shortY1"]}  # stops below the button plate
+                    u, f = x + d * rail["x"], rail.get("face", 1.362)
+                    frames.tube(rail.get("material", "inox"), rounded([(u, rail["y0"], s * f), (u, rail["y0"], s * rail["z"]), (u, rail["y1"], s * rail["z"]), (u, rail["y1"], s * f)], .055, 7), rail.get("r", .0145), 14)
+                    for v in (rail["y0"], rail["y1"]):
+                        frames.rod("inox", (u, v, s * (f - .012)), (u, v, s * (f + .004)), .026, 18)
+                panel = spec.get("controls")
+                if panel and d == (-s if panel["side"] == "right" else s):
+                    # Inside push buttons, on the passenger's right or left of the doorway.
+                    u, f = x + d * panel["x"], panel.get("face", 1.362)
+                    frames.box(panel.get("material", "bracket"), u, panel["y"], s * (f - .004), panel.get("w", .06), panel.get("h", .175), .012, .005, 3)
+                    for v in (.040, -.040):
+                        frames.rod("inox", (u, panel["y"] + v, s * (f - .010)), (u, panel["y"] + v, s * (f - .014)), .021, 28)
+                        frames.rod("frit", (u, panel["y"] + v, s * (f - .014)), (u, panel["y"] + v, s * (f - .0155)), .016, 28)
+                        for e in BOTH:
+                            # Open and close arrows.
+                            q = e if v > 0 else -e
+                            frames.face("white", [(u + e * .003 + q * .005, panel["y"] + v, s * (f - .0162)), (u + e * .0055 - q * .001, panel["y"] + v + .006, s * (f - .0162)), (u + e * .0055 - q * .001, panel["y"] + v - .006, s * (f - .0162))])
                 post = spec.get("jamb")
                 if post:
                     frames.box(post["material"], x + d * post["x"], 2.08, s * post["z"],

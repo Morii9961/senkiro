@@ -301,6 +301,8 @@ class Batch:
         angle = MESH["smoothAngleDeg"]
         bm = bmesh.new()
         bm.from_mesh(mesh)
+        if MESH.get("taper"):
+            lean(bm, origin, MESH["taper"])
         if angle:
             bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-5)
         # Tangent generation requires triangles or quads.
@@ -315,6 +317,43 @@ class Batch:
             a, b, c = parent.location
             pos -= V((a, c, -b))
         return node(name, pos, mesh, parent, **props)
+
+
+def taper_at(points, y):
+    """Inward shift of the car side at height y, linear between the given [y, shift] points."""
+    if y <= points[0][0]:
+        return points[0][1]
+    for (a, p), (b, q) in zip(points, points[1:]):
+        if y <= b:
+            return p + (q - p) * (y - a) / (b - a)
+    return points[-1][1]
+
+
+def lean(bm, origin, points):
+    """Bend side fittings to the body section: cut them at the given heights, then move |Z| > 1.25 m inwards."""
+    for y, _ in points:
+        faces = [f for f in bm.faces if max(abs(v.co.y + origin.y) for v in f.verts) > 1.10]
+        geom = {e for f in faces for e in (f, *f.edges, *f.verts)}
+        if not geom:
+            return
+        order = {"BMVert": 0, "BMEdge": 1, "BMFace": 2}
+        geom = sorted(geom, key=lambda g: (order[type(g).__name__], g.index))
+        bmesh.ops.bisect_plane(bm, geom=geom, dist=1e-6, plane_co=(0, 0, y - origin.z), plane_no=(0, 0, 1))
+        for seq in (bm.verts, bm.edges, bm.faces):
+            seq.index_update()
+    for v in bm.verts:
+        w = v.co.y + origin.y
+        v.co.y -= (1 if w > 0 else -1) * taper_at(points, v.co.z + origin.z) * min(1, max(0, (abs(w) - 1.10) / .15))
+
+
+@contextmanager
+def taper(points):
+    """Give the car sides a tumblehome while the block runs. points is None or [[y, inward shift], ...] upwards."""
+    MESH["taper"] = points
+    try:
+        yield
+    finally:
+        MESH.pop("taper")
 
 
 @contextmanager
