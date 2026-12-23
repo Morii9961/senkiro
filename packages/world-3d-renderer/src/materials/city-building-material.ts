@@ -178,6 +178,8 @@ vec4 fetchBuildingMetadata(float buildingId) {
 
 export const CITY_BUILDING_FRAGMENT_COLOR_BODY = /* glsl */ `
 vec4 senkMeta = fetchBuildingMetadata(vBuildingId);
+// Taken before any branch, where derivatives are defined; the window frames use it to stay smooth.
+senkInteriorPixelM = max(0.002, max(length(dFdx(vMetricUv)), length(dFdy(vMetricUv))));
 vec3 senkBldgColorLinear = senkMeta.rgb;
 float senkGroundTpY = senkMeta.a;
 
@@ -229,6 +231,7 @@ if (senkIsGlassCurtain) {
   );
   vec3 mullionAlbedo = senkBldgColorLinear * 0.22 * senkContactAo;
   senkAlbedo = mix(mullionAlbedo, senkGlass.glassReflection * 0.55, senkGlass.windowMask);
+  senkAlbedo = mix(senkAlbedo, vec3(0.03, 0.032, 0.036), senkGlass.frameMask);
   senkRoughness = mix(0.32, senkGlass.glassRoughness, senkGlass.windowMask);
   senkInteriorEmissive = senkGlass.interiorRadiance * senkGlass.windowMask;
 } else if (senkIsRoof < 0.25 && uPunchedWindowStrength > 0.01 && (vWorldPos.y - senkGroundTpY) > 3.2) {
@@ -243,6 +246,8 @@ if (senkIsGlassCurtain) {
   float winWeight = senkWin.windowMask * clamp(uPunchedWindowStrength, 0.0, 1.0);
   senkAlbedo = mix(senkAlbedo, senkWin.glassReflection * 0.45, winWeight * 0.85);
   senkRoughness = mix(senkRoughness, senkWin.glassRoughness, winWeight);
+  senkAlbedo = mix(senkAlbedo, vec3(0.035, 0.037, 0.04), senkWin.frameMask);
+  senkRoughness = mix(senkRoughness, 0.42, senkWin.frameMask);
   senkInteriorEmissive = senkWin.interiorRadiance * winWeight;
 }
 
@@ -321,6 +326,8 @@ export interface CityBuildingMaterialHandle {
   readonly material: THREE.MeshStandardMaterial;
   readonly uniforms: CityBuildingMaterialUniforms;
   setSunAltitudeDeg(altitudeDeg: number): void;
+  /** Brightness of lit rooms, 1 by default. */
+  setInteriorEmissiveGain(gain: number): void;
   setSkyReflectionColors(topLinear: THREE.Color, horizonLinear: THREE.Color): void;
   setRoofOrthoAtlas(
     texture: THREE.Texture | null,
@@ -384,8 +391,8 @@ export function createCityBuildingMaterial(
     uRoofOrthoBlend: { value: options.roofOrthoAtlas ? cfg.roofOrthoBlend : 0 },
     uSunAltitudeDeg: { value: options.initialSunAltitudeDeg ?? 25 },
     uInteriorEmissiveGain: { value: 1.0 },
-    uInteriorFloorHeightM: { value: options.floorHeightM ?? 3.4 },
-    uInteriorBayWidthM: { value: options.bayWidthM ?? 2.8 },
+    uInteriorFloorHeightM: { value: options.floorHeightM ?? 3.6 },
+    uInteriorBayWidthM: { value: options.bayWidthM ?? 2.1 },
     uInteriorSkyTopColor: { value: new THREE.Color(0.14, 0.34, 0.68) },
     uInteriorSkyHorizonColor: { value: new THREE.Color(0.58, 0.7, 0.84) },
     uPunchedWindowStrength: { value: 0.72 },
@@ -428,6 +435,9 @@ export function createCityBuildingMaterial(
   return {
     material,
     uniforms,
+    setInteriorEmissiveGain(gain: number) {
+      uniforms.uInteriorEmissiveGain.value = Math.max(0, gain);
+    },
     setSunAltitudeDeg(altitudeDeg: number) {
       uniforms.uSunAltitudeDeg.value = altitudeDeg;
     },
