@@ -1,3 +1,4 @@
+export { hakataHub, hakataHubDataset } from './hakata.ts';
 export { kyotoHub, kyotoHubDataset } from './kyoto.ts';
 export { nagoyaHub, nagoyaHubDataset } from './nagoya.ts';
 export { nambaHub, nambaHubDataset } from './namba.ts';
