@@ -164,7 +164,7 @@
 | P4-S6-D2 难波、三宫站内 3D | `41a929e` | `22ea288` | 施工会话 |
 | P4-S5-A-R1 E235-1000 方向幕返修 | `12d08ac` | `b747d20` | 施工会话 |
 | P4-S6-D1 名古屋、札幌站内 3D | `4605afc`；时限返修 `95f692c` | `edbf821`、`e18cfdc` | 施工会话 |
-| P4-W0-R6 涩谷、池袋、品川、博多资料 | `4e00f5f` | `bf1d822` | 施工会话。只改文档 |
+| P4-W0-R6 涩谷、池袋、品川、博多资料 | `4e00f5f` | `bf1d822` | 施工会话。只改文档，集成树 `pnpm check` 退出 0 |
 
 后三单由主控在 `7365498` 上复核（2026-12-23 04:41）：28 个提交署名逐笔合规，没有瓦片、模型或图片进 Git；Biome 退出 0（1,307 个文件）；`turbo run typecheck test build` 退出 0，81 个任务全部取自施工会话刚跑完的缓存，共 2,752 条测试通过、22 条跳过；设了 `SENKIRO_PACKS_DIR` 的车模包测试实跑 14 条全过；网页入口包 602.42 kB，没有变大。
 
@@ -180,6 +180,12 @@ S5-A-R1 与 S6-D1 由主控在 `edbf821` 上复核（2026-12-23 17:10）：九�
 - `data-stations` 不走缓存重跑，85 条中 2 条超时：`sapporo`「checks all 3782 ordered platform and exit pairs in standard mode」与 `hubs` 里新宿的「checks all ordered node pairs in step_free mode」。S6-D1 已加 60 秒时限并合入 `e18cfdc`；难波的同类用例在繁忙时也会超过 5 秒，由 P4-S6-G1 补。
 
 第一轮里网页另有两条是找不到或重复找到元素（`p35v2-footprint`「greys out the six regions…」与 `shell`「opens the Route panel…」），单独重跑没有再出现，其余全部是超时。电脑空闲后要在同一提交或之后的提交上补一次全量测试。
+
+两单施工会话随后的回执（没有由主控重跑）：
+
+- 集成树 `pnpm check` 与 `pnpm build` 退出 0；整套 `pnpm test` 跑了多次，没有一次退出 0。最后一次在 `0c7e62a` 上逐包串行，49 个任务过 48 个，只有 `apps/web` 失败 3 条：2 条超时，1 条是 `shell`「opens the Route panel…」等不到「出发」框（`findByRole` 默认只等 1 秒）。
+- 限制并行数后单独跑，`web` 358 条、`fare-engine` 569 条、`rail-3d-scene` 115 条、`data-japan` 94 条、`data-kansai` 82 条、`route-engine` 47 条，均退出 0。
+- `local-db` 的 `sync-merge`「ends where the whole log does…」单独跑也要约 5 秒，正好卡在上限。已转 P4-S4 放宽。
 
 以下均在 `d59355d` 上实跑：
 
@@ -212,6 +218,7 @@ S5-A-R1 与 S6-D1 由主控在 `edbf821` 上复核（2026-12-23 17:10）：九�
 17. `fare-engine` 的 `pass-comparison.test.ts` 有一条属性测试单独跑约 2 秒，全量并行时会超过 5 秒上限。由 P4-S4 放宽超时，不改断言。
 18. **方向幕运行时**：`displays.json` 已写明每帧内容和号车的位置，但各帧停留时间与切换顺序没有查到，都是 `null`。把车模接进网页实景的单要先定轮换规则，并由运行时补号车。E235-1000 前面屏的默认帧由两张实拍合成，已在数据里注明。
 19. **站内 3D（S6-D1）**：札幌站在施工，图是 2026-10-21 的，新干线工程推进后要复查。名古屋 7 处、さっぽろ 13 处、大通 22 处出入口在「只走电梯」时到不了，原因是出口本身没有电梯，出口之间的地面道路也没有图。名铁与札幌的部分无台阶路线标为「未核实」。契约请求六条见[报告](../reports/p4-hubs-nagoya-sapporo.md) §4；其中 `nagoya/hub-builder.ts` 与 `namba/hub-model.ts` 作用相近，同样由 P4-S6-G1 移到公共目录。
+20. **时刻表来源（W0-R6 顺带查到）**：福冈市交通局公开空港线与七隈线时刻表，许可为 CC BY 2.1 JP，不含站内结构。留给接真实时刻表的单，出处见[四站资料](research/hubs-tier0.md) §4.8。
 
 ## 7. 写实质感标准
 

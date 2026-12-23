@@ -36,7 +36,7 @@
 - JR 九州在来线、JR 西日本与 JR 九州新干线、福冈市地铁机场线与七隈线。
 - 「中央口」与「中央改札口」是两处，ID 与译名要能区分。中2F 通路有两种叫法，选一种并在备注写另一种。
 - **附加任务**：
-  - 给 `tests/namba.test.ts`、`tests/sannomiya.test.ts`、`tests/yokohama.test.ts` 的穷举用例补 60 秒时限，只改时限。
+  - 给 `tests/namba.test.ts`、`tests/sannomiya.test.ts`、`tests/kyoto.test.ts`、`tests/yokohama.test.ts` 的穷举用例补 60 秒时限，只改时限。
   - P4-S6-D3 合入后，把 `nagoya/hub-builder.ts` 与 `namba/hub-model.ts` 移到公共目录 `src/hub-kit/`，改好各站的引用。作用重复的函数能安全合并才合并。单独提交；移动前后各站导出的数据必须逐项相同，用测试或脚本证明。D3 到你完工时还没合入，就不做这一条，在汇报里说明。
 
 ### 品川（G2）
@@ -66,6 +66,6 @@
 - `packages/data-stations/tests/<hub>.test.ts`
 - `packages/data-stations/src/index.ts`、`packages/data-stations/package.json`（只加自己的登记项）
 - 自己的报告
-- 只限 G1，附加任务涉及的文件：上述三个测试文件，`src/hub-kit/**`，以及各站指向这两个工具的引用行
+- 只限 G1，附加任务涉及的文件：上述四个测试文件，`src/hub-kit/**`，以及各站指向这两个工具的引用行
 
 四单会同时改登记行。合入前先把最新的 `integration/phase-4` 合进自己的分支，登记行两边都保留，重跑测试后再合入。
