@@ -172,14 +172,21 @@ function Get-LedGrid($screen,$frame){
         for($y=0;$y -lt $sh;$y++){for($x=0;$x -lt $sw;$x++){
             $edge=[math]::Min([math]::Min($x,$sw-1-$x),[math]::Min($y,$sh-1-$y))
             $corner=[math]::Min($x,$sw-1-$x)+[math]::Min($y,$sh-1-$y)
-            if($corner -ge 2){$grid[($sy+$y)*$w+$sx+$x]=if($edge -eq 0 -or $corner -eq 2 -or $edge -ge 4){'f2f5ff'}else{'2a6ae6'}}
+            if($corner -ge 2){$grid[($sy+$y)*$w+$sx+$x]=if($edge -eq 0 -or $corner -eq 2 -or $edge -ge 4){'f2f5ff'}else{'1c58d8'}}
         }}
     }
     $texts=@($frame.text|Where-Object{$_})
-    if($frame.symbol){
-        $texts+=if($frame.symbol.bottom){
-            @{s=$frame.symbol.top;box=@(($sx+8),($sy+7),10,7);font='sym';ink='k'},@{s=$frame.symbol.bottom;box=@(($sx+6),($sy+16),14,10);font='sym';ink='k'}
-        }else{@{s=$frame.symbol.top;box=@(($sx+5),($sy+9),16,14);font='sym';ink='k'}}
+    if($frame.symbol -and -not $frame.symbol.bottom){$texts+=@{s=$frame.symbol.top;box=@(($sx+5),($sy+9),16,14);font='sym';ink='k'}}
+    if($frame.symbol.bottom){
+        # Small lettering is placed dot by dot; outline fonts break up at this size.
+        foreach($row in @($frame.symbol.top,7),@($frame.symbol.bottom,16)){
+            $cells=@($row[0].ToCharArray()|ForEach-Object{,$screen.symbolGlyphs["$_"]})
+            $ox=$sx+[math]::Floor(($sw-($cells|ForEach-Object{$_[0].Length}|Measure-Object -Sum).Sum-($cells.Count-1))/2)
+            foreach($cell in $cells){
+                for($y=0;$y -lt $cell.Count;$y++){for($x=0;$x -lt $cell[0].Length;$x++){if($cell[$y].Substring($x,1) -eq 'X'){$grid[($sy+$row[1]+$y)*$w+$ox+$x]=$null}}}
+                $ox+=$cell[0].Length+1
+            }
+        }
     }
     foreach($t in $texts){
         $bmp=[Drawing.Bitmap]::new($w,$h); $q=[Drawing.Graphics]::FromImage($bmp); $q.Clear([Drawing.Color]::Black)

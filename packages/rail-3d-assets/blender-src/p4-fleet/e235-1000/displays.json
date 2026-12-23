@@ -166,7 +166,47 @@
       "rotation": ["local-yokosuka", "local-yokosuka-line"],
       "rotationNote": "Destination and line name alternate; dwell time not found.",
       "tail": "The rear end lights both tail blocks in R beside the same frame. The model carries them as light_tail_* geometry, so they stay dark here.",
-      "glyphs": "Type is set from outline fonts on the dot raster at the photographed positions.",
+      "glyphs": "Type is set from outline fonts on the dot raster at the photographed positions. The small station number is drawn dot by dot from symbolGlyphs.",
+      "symbolGlyphs": {
+        "J": ["..X", "..X", "..X", "..X", "..X", "..X", "XX."],
+        "O": [".XXX.", "X...X", "X...X", "X...X", "X...X", "X...X", ".XXX."],
+        "0": [
+          ".XXXX.",
+          "XX..XX",
+          "XX..XX",
+          "XX..XX",
+          "XX..XX",
+          "XX..XX",
+          "XX..XX",
+          "XX..XX",
+          "XX..XX",
+          ".XXXX."
+        ],
+        "3": [
+          ".XXXX.",
+          "XX..XX",
+          "....XX",
+          "....XX",
+          "..XXX.",
+          "....XX",
+          "....XX",
+          "....XX",
+          "XX..XX",
+          ".XXXX."
+        ],
+        "6": [
+          "..XXX.",
+          ".XX...",
+          "XX....",
+          "XX....",
+          "XXXXX.",
+          "XX..XX",
+          "XX..XX",
+          "XX..XX",
+          "XX..XX",
+          ".XXXX."
+        ]
+      },
       "frames": {
         "local-yokosuka": {
           "content": {
@@ -179,8 +219,8 @@
           "seconds": null,
           "source": ["traicy", "f04-rear", "odekake"],
           "zones": [
-            { "rect": [36, 0, 58, 48], "color": "12a35a" },
-            { "rect": [94, 35, 158, 13], "color": "02060f", "to": "1a62e4" }
+            { "rect": [36, 0, 58, 48], "color": "067a3c" },
+            { "rect": [94, 35, 158, 13], "color": "02050c", "to": "0c3fb0" }
           ],
           "text": [
             { "s": "普通", "box": [46, 3, 38, 23], "font": "jp", "ink": "W", "halo": true },
@@ -205,8 +245,8 @@
           "seconds": null,
           "source": ["traicy"],
           "zones": [
-            { "rect": [36, 0, 58, 48], "color": "12a35a" },
-            { "rect": [94, 35, 158, 13], "color": "02060f", "to": "1a62e4" }
+            { "rect": [36, 0, 58, 48], "color": "067a3c" },
+            { "rect": [94, 35, 158, 13], "color": "02050c", "to": "0c3fb0" }
           ],
           "text": [
             { "s": "普通", "box": [46, 3, 38, 23], "font": "jp", "ink": "W", "halo": true },
@@ -227,8 +267,8 @@
           "seconds": null,
           "source": ["f04-rear"],
           "zones": [
-            { "rect": [36, 0, 58, 48], "color": "f0522b" },
-            { "rect": [94, 35, 158, 13], "color": "02060f", "to": "1a62e4" }
+            { "rect": [36, 0, 58, 48], "color": "d93c14" },
+            { "rect": [94, 35, 158, 13], "color": "02050c", "to": "0c3fb0" }
           ],
           "text": [
             { "s": "快速", "box": [46, 3, 38, 23], "font": "jp", "ink": "W", "halo": true },
@@ -252,8 +292,8 @@
           "seconds": null,
           "source": ["f35", "j12", "kinshicho"],
           "zones": [
-            { "rect": [36, 0, 58, 48], "color": "f0522b" },
-            { "rect": [94, 35, 158, 13], "color": "02060f", "to": "1a62e4" }
+            { "rect": [36, 0, 58, 48], "color": "d93c14" },
+            { "rect": [94, 35, 158, 13], "color": "02050c", "to": "0c3fb0" }
           ],
           "text": [
             { "s": "快速", "box": [46, 3, 38, 23], "font": "jp", "ink": "W", "halo": true },
@@ -274,8 +314,8 @@
           "seconds": null,
           "source": ["j10", "odekake"],
           "zones": [
-            { "rect": [36, 0, 58, 48], "color": "f0522b" },
-            { "rect": [94, 35, 158, 13], "color": "02060f", "to": "1a62e4" }
+            { "rect": [36, 0, 58, 48], "color": "d93c14" },
+            { "rect": [94, 35, 158, 13], "color": "02050c", "to": "0c3fb0" }
           ],
           "text": [
             { "s": "快速", "box": [46, 3, 38, 23], "font": "jp", "ink": "W", "halo": true },
@@ -297,8 +337,8 @@
           "seconds": null,
           "source": ["f01"],
           "zones": [
-            { "rect": [36, 0, 58, 48], "color": "f0522b" },
-            { "rect": [94, 35, 158, 13], "color": "02060f", "to": "1a62e4" }
+            { "rect": [36, 0, 58, 48], "color": "d93c14" },
+            { "rect": [94, 35, 158, 13], "color": "02050c", "to": "0c3fb0" }
           ],
           "text": [
             { "s": "快速", "box": [46, 3, 38, 23], "font": "jp", "ink": "W", "halo": true },
@@ -336,6 +376,8 @@
       "dotPx": 16,
       "counted": "12 lit rows and an advance of 9 to 10 dots per character, 0905F at Kinshichō.",
       "default": "1427S",
+      "rotation": ["1427S"],
+      "rotationNote": "Steady for the whole run.",
       "glyphs": {
         "size": [8, 12],
         "advance": 9.5,
@@ -578,8 +620,8 @@
           "seconds": null,
           "source": ["odekake"],
           "zones": [
-            { "rect": [0, 0, 42, 32], "color": "12a35a" },
-            { "rect": [42, 18, 86, 14], "color": "02060f", "to": "1a62e4" }
+            { "rect": [0, 0, 42, 32], "color": "067a3c" },
+            { "rect": [42, 18, 86, 14], "color": "02050c", "to": "0c3fb0" }
           ],
           "dots": [
             "..............................................................................................WW................................",
@@ -626,8 +668,8 @@
           "seconds": null,
           "source": ["odekake"],
           "zones": [
-            { "rect": [0, 0, 42, 32], "color": "12a35a" },
-            { "rect": [42, 18, 86, 14], "color": "02060f", "to": "1a62e4" }
+            { "rect": [0, 0, 42, 32], "color": "067a3c" },
+            { "rect": [42, 18, 86, 14], "color": "02050c", "to": "0c3fb0" }
           ],
           "dots": [
             "................................................................................................................................",
@@ -674,8 +716,8 @@
           "seconds": null,
           "source": ["odekake"],
           "zones": [
-            { "rect": [0, 0, 42, 32], "color": "f0522b" },
-            { "rect": [42, 18, 86, 14], "color": "02060f", "to": "1a62e4" }
+            { "rect": [0, 0, 42, 32], "color": "d93c14" },
+            { "rect": [42, 18, 86, 14], "color": "02050c", "to": "0c3fb0" }
           ],
           "dots": [
             "..............................................................................................WW................................",
@@ -722,8 +764,8 @@
           "seconds": null,
           "source": ["odekake"],
           "zones": [
-            { "rect": [0, 0, 42, 32], "color": "f0522b" },
-            { "rect": [42, 18, 86, 14], "color": "02060f", "to": "1a62e4" }
+            { "rect": [0, 0, 42, 32], "color": "d93c14" },
+            { "rect": [42, 18, 86, 14], "color": "02050c", "to": "0c3fb0" }
           ],
           "dots": [
             "................................................................................................................................",
@@ -770,8 +812,8 @@
           "seconds": null,
           "source": ["led-gif"],
           "zones": [
-            { "rect": [0, 0, 42, 32], "color": "f0522b" },
-            { "rect": [42, 18, 86, 14], "color": "02060f", "to": "1a62e4" }
+            { "rect": [0, 0, 42, 32], "color": "d93c14" },
+            { "rect": [42, 18, 86, 14], "color": "02050c", "to": "0c3fb0" }
           ],
           "dots": [
             "................................................................................................................................",
@@ -813,8 +855,8 @@
           "seconds": null,
           "source": ["led-gif"],
           "zones": [
-            { "rect": [0, 0, 42, 32], "color": "f0522b" },
-            { "rect": [42, 18, 86, 14], "color": "02060f", "to": "1a62e4" }
+            { "rect": [0, 0, 42, 32], "color": "d93c14" },
+            { "rect": [42, 18, 86, 14], "color": "02050c", "to": "0c3fb0" }
           ],
           "dots": [
             "................................................................................................................................",
@@ -861,8 +903,8 @@
           "seconds": null,
           "source": ["led-gif"],
           "zones": [
-            { "rect": [0, 0, 42, 32], "color": "f0522b" },
-            { "rect": [42, 18, 86, 14], "color": "02060f", "to": "1a62e4" }
+            { "rect": [0, 0, 42, 32], "color": "d93c14" },
+            { "rect": [42, 18, 86, 14], "color": "02050c", "to": "0c3fb0" }
           ],
           "dots": [
             "................................................................................................................................",
@@ -909,8 +951,8 @@
           "seconds": null,
           "source": ["traicy"],
           "zones": [
-            { "rect": [0, 0, 42, 32], "color": "12a35a" },
-            { "rect": [42, 18, 86, 14], "color": "02060f", "to": "1a62e4" }
+            { "rect": [0, 0, 42, 32], "color": "067a3c" },
+            { "rect": [42, 18, 86, 14], "color": "02050c", "to": "0c3fb0" }
           ],
           "dots": [
             "................................................................................................................................",
@@ -952,8 +994,8 @@
           "seconds": null,
           "source": ["traicy"],
           "zones": [
-            { "rect": [0, 0, 42, 32], "color": "12a35a" },
-            { "rect": [42, 18, 86, 14], "color": "02060f", "to": "1a62e4" }
+            { "rect": [0, 0, 42, 32], "color": "067a3c" },
+            { "rect": [42, 18, 86, 14], "color": "02050c", "to": "0c3fb0" }
           ],
           "dots": [
             "................................................................................................................................",
