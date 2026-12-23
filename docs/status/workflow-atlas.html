@@ -622,8 +622,8 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
   </dialog>
   <script id="atlas-data" type="application/json">{
   "snapshot": {
-    "hash": "40c61f334d1a6e2252523b506933572c6a47e372",
-    "date": "2026-12-23T09:29:46+08:00",
+    "hash": "b6de8e5189e226ce712e4112675943e729afc592",
+    "date": "2026-12-23T10:01:19+08:00",
     "at": "2026-12-17T21:29:56+08:00",
     "summary": "Phase 3.5 第二轮 15 单已合入集成线，E1、E3、E4、E7、E10 已修复。余 7 个 E 项，另列 WebKit 图库风险与发布前验收。main 仍为 a489c20。",
     "path": "docs/status/project-status.json"
@@ -27369,14 +27369,42 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
             "insertions": 3,
             "deletions": 3
           }
+        },
+        {
+          "hash": "111de11a718bd62caf5df9cbb83f54160420af42",
+          "parents": [
+            "40c61f334d1a6e2252523b506933572c6a47e372"
+          ],
+          "date": "2026-12-23T09:30:57+08:00",
+          "author": "Morii9961",
+          "subject": "docs(status): refresh the workflow atlas",
+          "shortstat": {
+            "files": 2,
+            "insertions": 216,
+            "deletions": 12
+          }
+        },
+        {
+          "hash": "b6de8e5189e226ce712e4112675943e729afc592",
+          "parents": [
+            "111de11a718bd62caf5df9cbb83f54160420af42"
+          ],
+          "date": "2026-12-23T10:01:19+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): have finished units report to the coordinator",
+          "shortstat": {
+            "files": 1,
+            "insertions": 4,
+            "deletions": 0
+          }
         }
       ],
       "signals": [],
       "milestones": [],
       "shortstat": {
-        "files": 72,
-        "insertions": 13095,
-        "deletions": 2194
+        "files": 75,
+        "insertions": 13315,
+        "deletions": 2206
       },
       "touched": [],
       "packages": [],
@@ -41016,6 +41044,80 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
         "world-3d-renderer"
       ],
       "validation": null
+    },
+    {
+      "hash": "111de11a718bd62caf5df9cbb83f54160420af42",
+      "label": "docs(status): refresh the workflow atlas",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-23T09:30:57+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "b6de8e5189e226ce712e4112675943e729afc592",
+      "label": "docs(phase-4): have finished units report to the coordinator",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-23T10:01:19+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer"
+      ],
+      "validation": null
     }
   ],
   "matrix": [
@@ -41196,7 +41298,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
     }
   ],
   "kpis": {
-    "commits": 984,
+    "commits": 986,
     "merges": 128,
     "relays": 19,
     "parallelMean": 3,
