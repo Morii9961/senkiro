@@ -622,8 +622,8 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
   </dialog>
   <script id="atlas-data" type="application/json">{
   "snapshot": {
-    "hash": "076cb46027950046b3f0919b0d3cdcf44cf267ba",
-    "date": "2026-12-23T12:19:40+08:00",
+    "hash": "de21ea022933b2c8a9a4e13179598913e7ef4962",
+    "date": "2026-12-23T16:55:35+08:00",
     "at": "2026-12-17T21:29:56+08:00",
     "summary": "Phase 3.5 第二轮 15 单已合入集成线，E1、E3、E4、E7、E10 已修复。余 7 个 E 项，另列 WebKit 图库风险与发布前验收。main 仍为 a489c20。",
     "path": "docs/status/project-status.json"
@@ -679,7 +679,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
     }
   ],
   "phaseFour": {
-    "updatedAt": "2026-12-23T12:19:39+08:00",
+    "updatedAt": "2026-12-23T16:55:14+08:00",
     "branch": "integration/phase-4"
   },
   "environment": "Blender 5.3.1 已装好并核对（E:\\Program Files\\Blender Foundation\\Blender 5.3）",
@@ -27579,14 +27579,42 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
             "insertions": 18,
             "deletions": 9
           }
+        },
+        {
+          "hash": "9d0b7009bbf11a4b8ddb9779d50a3bcb2562e8a5",
+          "parents": [
+            "076cb46027950046b3f0919b0d3cdcf44cf267ba"
+          ],
+          "date": "2026-12-23T12:21:37+08:00",
+          "author": "Morii9961",
+          "subject": "docs(status): show the Namba and Sannomiya merge on the workflow atlas",
+          "shortstat": {
+            "files": 2,
+            "insertions": 504,
+            "deletions": 36
+          }
+        },
+        {
+          "hash": "de21ea022933b2c8a9a4e13179598913e7ef4962",
+          "parents": [
+            "9d0b7009bbf11a4b8ddb9779d50a3bcb2562e8a5"
+          ],
+          "date": "2026-12-23T16:55:35+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): brief the N700S, 225-100 and E259 models as two units",
+          "shortstat": {
+            "files": 5,
+            "insertions": 157,
+            "deletions": 17
+          }
         }
       ],
       "signals": [],
       "milestones": [],
       "shortstat": {
-        "files": 126,
-        "insertions": 18771,
-        "deletions": 3749
+        "files": 133,
+        "insertions": 19432,
+        "deletions": 3802
       },
       "touched": [],
       "packages": [],
@@ -30798,7 +30826,71 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "lane": "parallel-5",
       "wave": "P4-W3",
       "state": "waiting",
-      "title": "N700S、225 系 100 番台与 E259",
+      "title": "N700S",
+      "branch": "claude/p4-fleet-n700s",
+      "base": null,
+      "declaredBase": null,
+      "worktree": "E:/Workteree/SENKIRO/p4-fleet-n700s",
+      "crew": [],
+      "nextCrew": "Claude",
+      "relay": null,
+      "starts": null,
+      "merges": [],
+      "commits": [],
+      "signals": [],
+      "milestones": [],
+      "shortstat": {
+        "files": 0,
+        "insertions": 0,
+        "deletions": 0
+      },
+      "touched": [],
+      "packages": [],
+      "owned": [
+        "`packages/rail-3d-assets/blender-src/p4-fleet/n700s/**`",
+        "`packages/rail-3d-assets/blender-src/p4-fleet/common/**`",
+        "`packages/rail-3d-assets/src/manifests/p4-fleet.ts`",
+        "`packages/rail-3d-assets/tests/p4-fleet*.test.ts`"
+      ],
+      "phase0Details": [],
+      "readOnly": [],
+      "decisions": [
+        {
+          "text": "前置：P4-S5-C、P4-S5-A-R1、P4-W0-R4",
+          "path": "docs/dispatch/phase-4/board.json"
+        },
+        {
+          "text": "自由曲面车头，第一台新干线；车头四角度先给 Morii 过目",
+          "path": "docs/dispatch/phase-4/board.json"
+        }
+      ],
+      "evidence": [],
+      "links": [
+        {
+          "path": "docs/dispatch/phase-4/s5-c2-c3-fleet-batch-2.md",
+          "label": "派单书"
+        },
+        {
+          "path": "docs/dispatch/phase-4/BOARD.md",
+          "label": "Phase 4 看板"
+        },
+        {
+          "path": "docs/dispatch/phase-4/README.md",
+          "label": "阶段调度归档"
+        }
+      ],
+      "p4Dispatch": {
+        "role": "S5-C2",
+        "executor": "Claude Opus 5.6 · XHigh"
+      }
+    },
+    {
+      "id": "P4-S5-C3",
+      "phase": "P4",
+      "lane": "parallel-6",
+      "wave": "P4-W3",
+      "state": "waiting",
+      "title": "225 系 100 番台与 E259",
       "branch": "claude/p4-fleet-batch-2",
       "base": null,
       "declaredBase": null,
@@ -30819,7 +30911,11 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "touched": [],
       "packages": [],
       "owned": [
-        "派单时确定"
+        "`packages/rail-3d-assets/blender-src/p4-fleet/225-100/**`",
+        "`packages/rail-3d-assets/blender-src/p4-fleet/e259/**`",
+        "`packages/rail-3d-assets/blender-src/p4-fleet/common/**`",
+        "`packages/rail-3d-assets/src/manifests/p4-fleet.ts`",
+        "`packages/rail-3d-assets/tests/p4-fleet*.test.ts`"
       ],
       "phase0Details": [],
       "readOnly": [],
@@ -30829,12 +30925,16 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
           "path": "docs/dispatch/phase-4/board.json"
         },
         {
-          "text": "N700S 与 E259 的驾驶室照片由 W0-R4 补；先读电子屏手册（README §7.5）",
+          "text": "225 系做完先合入一次；与 S5-C2 并行，common/ 按派单书 §4 错开",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
       "evidence": [],
       "links": [
+        {
+          "path": "docs/dispatch/phase-4/s5-c2-c3-fleet-batch-2.md",
+          "label": "派单书"
+        },
         {
           "path": "docs/dispatch/phase-4/BOARD.md",
           "label": "Phase 4 看板"
@@ -30845,14 +30945,14 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
         }
       ],
       "p4Dispatch": {
-        "role": "S5-C2",
+        "role": "S5-C3",
         "executor": "Claude Opus 5.6 · High"
       }
     },
     {
       "id": "P4-S7",
       "phase": "P4",
-      "lane": "parallel-6",
+      "lane": "parallel-7",
       "wave": "P4-W3",
       "state": "waiting",
       "title": "各社风格的三段式站台案内板与动态设施",
@@ -30913,10 +31013,10 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "wave": "P4-W4",
       "state": "waiting",
       "title": "剩余车系批产",
-      "branch": "feat/p4-fleet-batch-2",
+      "branch": "claude/p4-fleet-batch-3",
       "base": null,
       "declaredBase": null,
-      "worktree": "E:/Workteree/SENKIRO/p4-fleet-batch-2",
+      "worktree": "E:/Workteree/SENKIRO/p4-fleet-batch-3",
       "crew": [],
       "nextCrew": "Claude",
       "relay": null,
@@ -30939,7 +31039,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "readOnly": [],
       "decisions": [
         {
-          "text": "前置：P4-S5-C2、P4-W0-R4、P4-W0-R5",
+          "text": "前置：P4-S5-C2、P4-S5-C3、P4-W0-R4、P4-W0-R5",
           "path": "docs/dispatch/phase-4/board.json"
         },
         {
@@ -42732,6 +42832,80 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
         "world-3d-renderer"
       ],
       "validation": null
+    },
+    {
+      "hash": "9d0b7009bbf11a4b8ddb9779d50a3bcb2562e8a5",
+      "label": "docs(status): show the Namba and Sannomiya merge on the workflow atlas",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-23T12:21:37+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "de21ea022933b2c8a9a4e13179598913e7ef4962",
+      "label": "docs(phase-4): brief the N700S, 225-100 and E259 models as two units",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-23T16:55:35+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer"
+      ],
+      "validation": null
     }
   ],
   "matrix": [
@@ -42912,7 +43086,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
     }
   ],
   "kpis": {
-    "commits": 1007,
+    "commits": 1009,
     "merges": 130,
     "relays": 19,
     "parallelMean": 3,
