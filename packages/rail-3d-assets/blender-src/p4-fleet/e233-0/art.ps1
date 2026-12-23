@@ -156,8 +156,8 @@ foreach($i in 0..4000){Add-Block $rng.Next(0,512) $rng.Next(0,512) 2 2 @('b87366
 Save-Art 'floor_red'
 
 # Green cars. Cushion: curved shards in magenta, violet and brick, dark outlines.
-New-Canvas 1024 1024 '7a1f5e'
-$tones='8f2468','6a2a78','a03a3c','7d1d5a','5c2f85','9a2560','b04a35','742a6c'
+New-Canvas 1024 1024 '7a1a55'
+$tones='861d5c','64205f','93284a','74185a','532068','8f1f5e','9c3440','6b1e5c'
 foreach($i in 0..120){
     $x=$rng.Next(0,1024); $y=$rng.Next(0,1024); $r=$rng.Next(60,150); $a=$rng.Next(0,360); $w=$rng.Next(40,95)
     foreach($dx in -1024,0,1024){foreach($dy in -1024,0,1024){
@@ -168,13 +168,15 @@ foreach($i in 0..120){
 }
 foreach($i in 0..80){
     $x=$rng.Next(0,1024); $y=$rng.Next(0,1024); $r=$rng.Next(70,220); $a=$rng.Next(0,360)
-    $pen=[Drawing.Pen]::new([Drawing.ColorTranslator]::FromHtml("#$(@('3a1440','4a1a3c','c0563c')[$i%3])"),4)
+    $pen=[Drawing.Pen]::new([Drawing.ColorTranslator]::FromHtml("#$(@('3f1240','4d1640','b8484a')[$i%3])"),3)
     foreach($dx in -1024,0,1024){foreach($dy in -1024,0,1024){$g.DrawArc($pen,[float]($x+$dx-$r),[float]($y+$dy-$r),[float](2*$r),[float](2*$r),[float]$a,120)}}
     $pen.Dispose()
 }
 Save-Art 'green_fabric'
 New-Canvas 512 512 'a3a8b0'
-foreach($i in 0..6400){Add-Block $rng.Next(0,512) $rng.Next(0,512) 2 $rng.Next(3,10) @('b2b7bf','9299a3','aab0ba','989ea8')[$i%4]}
+foreach($i in 0..5200){Add-Block $rng.Next(0,512) $rng.Next(0,512) 3 3 @('adb2ba','989fa8','a9aeb7','9da3ac')[$i%4]}
+foreach($i in 0..420){$x=[math]::Floor($rng.Next(0,512)/11)*11; $y=$rng.Next(-80,512); $n=$rng.Next(30,110); $c=@('8b9199','959ba4','b0b5bc')[$i%3]
+    for($j=0;$j -lt $n;$j+=3){foreach($k in 0..2){Add-Block ($x+$rng.Next(0,9)) ($y+$j) 2 2 $c}}}
 Save-Art 'grey_fabric'
 foreach($v in @('carpet','c0452f','cc5038','b43c28','c74b33','aa3825'),@('cork','8a6a4c','947355','7f6044','8f6e50','77593e'),@('stair_floor','54585c','5e6266','4a4e52','66696d','44484b')){
     New-Canvas 512 512 $v[1]
