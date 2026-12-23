@@ -5,7 +5,7 @@
   "integration_branch": "integration/phase-4",
   "integration_worktree": "E:/SENKIRO/worktrees/integration-phase-4",
   "fork": "38ba910",
-  "updated_at": "2026-12-23T12:01:33+08:00",
+  "updated_at": "2026-12-23T12:19:39+08:00",
   "units": [
     {
       "id": "P4-W0-S1",
@@ -426,10 +426,12 @@
         "packages/data-stations/src/index.ts",
         "packages/data-stations/package.json"
       ],
-      "status": "in_progress",
-      "note": "JR 西日本站内图打不开，不绕过，改查其他来源",
+      "status": "merged",
+      "note": "JR 三ノ宮按 2025-12-31 的图，车站仍在施工",
       "launch": "e74c274",
-      "session": "local_b44cb8e8-6c25-48b1-ae7a-66267ccb26ef"
+      "session": "local_b44cb8e8-6c25-48b1-ae7a-66267ccb26ef",
+      "head": "41a929e",
+      "merge": "22ea288"
     },
     {
       "id": "P4-S6-D3",

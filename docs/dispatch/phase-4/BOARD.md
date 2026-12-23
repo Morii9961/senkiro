@@ -2,9 +2,9 @@
 
 > 由 `render-board.mjs` 从 `board.json` 生成，不要手改本文件。
 
-更新时间：2026-12-23 12:01 · 集成线：`integration/phase-4` · 主控：P4-Coord (Claude Opus 5.6)
+更新时间：2026-12-23 12:19 · 集成线：`integration/phase-4` · 主控：P4-Coord (Claude Opus 5.6)
 
-共 28 单：等前置 8 · 进行中 9 · 已合入 11
+共 28 单：等前置 8 · 进行中 8 · 已合入 12
 
 ## W0 · 契约与调研
 
@@ -36,7 +36,7 @@
 |---|---|---|---|---|---|---|
 | [P4-S5-A-R1](s5-a-r1-displays.md) | E235-1000 方向幕与车内屏按实车重做 | Opus 5.6 · High | `feat/p4-fleet-e235-1000` | P4-S5-A | 进行中 | 由 P4-S5-A 原会话返修 |
 | [P4-S6-D1](s6-d-hubs.md) | 名古屋、札幌（含大通）站内 3D | Opus 5.6 · High | `claude/p4-hubs-nagoya-sapporo-f01682` | P4-S6-A、P4-W0-R3 | 进行中 | 函馆按分级标准不做站内 3D |
-| [P4-S6-D2](s6-d-hubs.md) | 难波、三宫站内 3D | Opus 5.6 · High | `claude/p4-hubs-namba-sannomiya-733871` | P4-S6-A、P4-W0-R3 | 进行中 | JR 西日本站内图打不开，不绕过，改查其他来源 |
+| [P4-S6-D2](s6-d-hubs.md) | 难波、三宫站内 3D | Opus 5.6 · High | `claude/p4-hubs-namba-sannomiya-733871` | P4-S6-A、P4-W0-R3 | 已合入 `22ea288` | JR 三ノ宮按 2025-12-31 的图，车站仍在施工 |
 | [P4-S6-D3](s6-d-hubs.md) | 东京・大手町站内 3D | Opus 5.6 · XHigh | `claude/p4-hub-tokyo-dc7c29` | P4-S6-A、P4-W0-R3 | 进行中 | 都营页面是机器人验证，不绕过 |
 | [P4-S5-C](s5-c-fleet-batch-1.md) | E233-0 与阪急 9300 两类标杆车 | Opus 5.6 · XHigh | `claude/p4-fleet-batch-1-744626` | P4-S5-A、P4-W0-R1 | 进行中 | 阪急启用清漆分支（README §7.1）；屏幕部分等 S5-A-R1 合入后照做 |
 | [P4-S4](s4-pass-profile-ui.md) | 通票地图、回本工作台、账户同步界面，行李与通票优先路线 | Opus 5.6 · High | `claude/p4-pass-profile-ui-2a5664` | P4-S2、P4-S3 | 进行中 | 不等 3D 合流提前开工，写区限制见派单书 §4 |
