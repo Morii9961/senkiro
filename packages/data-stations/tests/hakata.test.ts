@@ -1,10 +1,23 @@
 import { hakataHubDataset as data, hakataHub } from '@senkiro/data-stations/hakata';
-import { validateStationHubDataset } from '@senkiro/station-3d';
+import {
+  buildIndoorGraph,
+  findStationRoutesFrom,
+  floorLayout,
+  validateStationHubDataset,
+} from '@senkiro/station-3d';
 import { describe, expect, it } from 'vitest';
 import { doorSync } from '../src/hakata/unconfirmed.ts';
 import { hakataHubDataset as barrelData, hakataHub as barrelHub } from '../src/index.ts';
 
 const platforms = data.places.filter(({ kind }) => kind === 'platform');
+const graph = buildIndoorGraph(data);
+const links = new Map(data.links.map((link) => [link.id, link]));
+const groups: Record<string, string> = {
+  'paid:ksj-17d69347c6': 'jr',
+  'paid:jr-west': 'shinkansen',
+  'paid:ksj-e57bc57dcc': 'subway',
+};
+const group = (zone: string) => groups[zone] ?? '?';
 const short = (id: string) => id.replace(/^sk:(?:link|place):hakata:/, '');
 
 describe('Hakata Station', () => {
@@ -157,5 +170,153 @@ describe('Hakata Station', () => {
       prefixes.set(stationId ?? '', (prefixes.get(stationId ?? '') ?? new Set()).add(prefix));
     }
     expect([...prefixes.values()].map((set) => [...set])).toEqual([['JR'], ['JR'], ['Subway']]);
+  });
+
+  it('lists every gate on its own floor and keeps the two central gates apart', () => {
+    const floors = new Map(data.levels.map(({ id, label }) => [id, label]));
+    const gates = data.links.filter(({ kind }) => kind === 'gate');
+    expect(
+      gates
+        .map(({ id, names, stepFree, fromPlaceId }) => [
+          short(id),
+          names.ja,
+          floors.get(graph.nodes.get(fromPlaceId)?.place.levelId ?? 'sk:level:hakata:none'),
+          stepFree,
+        ])
+        .toSorted(),
+    ).toEqual([
+      ['jr-kyushu-amu-plaza-gate', 'JR アミュプラザ口', 'M2F', null],
+      ['jr-kyushu-central-gate', 'JR 中央口改札', '1F', true],
+      ['jr-kyushu-city-gate', 'JR 博多シティ3階改札口', '3F', null],
+      ['jr-kyushu-hands-gate', 'JR 東急ハンズ口', 'M2F', null],
+      ['jr-kyushu-hankyu-gate', 'JR 阪急百貨店口', 'M2F', null],
+      ['jr-kyushu-ming-gate', 'JR マイング口', 'M2F', null],
+      ['jr-kyushu-north-gate', 'JR 北口改札', '1F', true],
+      ['shinkansen-central-gate', '新幹線中央口改札', '1F', true],
+      ['shinkansen-central-transfer-gate', '新幹線中央乗換口', '2F', true],
+      ['shinkansen-hikari-gate', '新幹線ひかり広場口改札', '2F', true],
+      ['shinkansen-north-transfer-gate', '新幹線北乗換口', '2F', true],
+      ['subway-central-gate', '地下鉄 中央改札口', 'B2F', true],
+      ['subway-chikushi-gate', '地下鉄 筑紫改札口', 'B1F', true],
+      ['subway-chikushi-lift-gate', '地下鉄 筑紫改札口（エレベーター側）', 'B1F', true],
+      ['subway-hakata-gate', '地下鉄 博多改札口', 'B1F', true],
+      ['subway-nanakuma-gate', '地下鉄 七隈線改札口', 'B4F', true],
+    ]);
+    expect(
+      gates.filter(({ gateKind }) => gateKind === 'transfer').map(({ id }) => short(id)),
+    ).toEqual(['shinkansen-central-transfer-gate', 'shinkansen-north-transfer-gate']);
+    const central = ['jr-kyushu-central-gate', 'subway-central-gate'].map(
+      (slug) => links.get(`sk:link:hakata:${slug}`)?.names,
+    );
+    for (const locale of ['ja', 'en', 'zh'] as const) {
+      expect(central[0]?.[locale]).toMatch(/^JR /);
+      expect(central[1]?.[locale]).not.toContain('JR');
+    }
+    // One passage, two printed names.
+    const east = data.places.filter(({ provenance }) => provenance.note?.includes('中２階北通路'));
+    expect(east.map(({ id }) => short(id))).toEqual(['jr-kyushu-east-passage']);
+  });
+
+  it('models each lift with its published stops', () => {
+    const lifts = data.links.filter(({ kind }) => kind === 'elevator').map(({ id }) => short(id));
+    expect(lifts.toSorted()).toEqual([
+      'jr-kyushu-1-2-lift-m2f-2f',
+      'jr-kyushu-3-4-lift-m2f-2f',
+      'jr-kyushu-5-6-lift-m2f-2f',
+      'jr-kyushu-7-8-lift-m2f-2f',
+      'jr-kyushu-lift-h-m2f-2f',
+      'jr-kyushu-lift-k-m2f-2f',
+      'jr-kyushu-lift-l-1f-m2f',
+      'jr-kyushu-lift-m-1f-m2f',
+      'shinkansen-11-12-lift-a-2f-3f',
+      'shinkansen-11-12-lift-b-2f-3f',
+      'shinkansen-13-14-lift-a-2f-3f',
+      'shinkansen-15-16-lift-a-2f-3f',
+      'shinkansen-lift-i-1f-2f',
+      'shinkansen-lift-j-1f-2f',
+      'subway-c1-lift-b1f-1f',
+      'subway-c1-lift-b2f-b1f',
+      'subway-central-gate-lift-b3f-b2f',
+      'subway-chikushi-gate-lift-b3f-b1f',
+      'subway-exit-e3-lift-b1f-1f',
+      'subway-exit-e7-lift-b1f-1f',
+      'subway-exit-w19-lift-b1f-1f',
+      'subway-hakata-gate-hall-lift-b2f-b1f',
+      'subway-hakata-gate-lift-b3f-b1f',
+      'subway-hakata-gate-lift-b4f-b3f',
+      'subway-nanakuma-lift-b5f-b4f',
+      'subway-w15-lift-b1f-1f',
+      'subway-w15-lift-b2f-b1f',
+      'subway-w15-lift-b4f-b2f',
+      'subway-west-concourse-lift-b2f-b1f',
+      'subway-west-concourse-lift-b4f-b2f',
+    ]);
+    // JR lists no escalator on the lift route from the North Gate to tracks 1–8.
+    expect(
+      data.links.filter(
+        ({ id, kind }) =>
+          /-(?:east-[ab]|38)-/.test(id) && short(id).startsWith('jr-') && kind === 'escalator',
+      ),
+    ).toEqual([]);
+  });
+
+  it('changes inside the gates only where the plans show a transfer gate', () => {
+    const table = new Map<string, Set<string>>();
+    for (const from of platforms) {
+      const routeTo = findStationRoutesFrom(graph, {
+        complexId: data.complex.id,
+        fromPlaceId: from.id,
+        mode: 'standard',
+      });
+      for (const to of platforms) {
+        if (from.id === to.id) {
+          continue;
+        }
+        const route = routeTo(to.id);
+        if (!route.reachable) {
+          throw new Error(`${from.id} → ${to.id}: ${route.reason}`);
+        }
+        const gates = route.steps.flatMap(({ linkId }) => links.get(linkId)?.gateKind ?? []);
+        const key = [group(from.fareZone), group(to.fareZone)].toSorted().join(' ↔ ');
+        table.set(key, (table.get(key) ?? new Set()).add(gates.join('+') || 'through'));
+      }
+    }
+    expect(
+      Object.fromEntries([...table].map(([pair, gates]) => [pair, [...gates]]).toSorted()),
+    ).toEqual({
+      'jr ↔ jr': ['through'],
+      'jr ↔ shinkansen': ['transfer'],
+      'jr ↔ subway': ['ticket+ticket'],
+      'shinkansen ↔ shinkansen': ['through'],
+      'shinkansen ↔ subway': ['ticket+ticket'],
+      // The Airport and Nanakuma Lines share one paid area.
+      'subway ↔ subway': ['through'],
+    });
+  });
+
+  it('partitions every deck without overlap and names everything once per language', () => {
+    const rectangles = data.places.flatMap(({ id, levelId, footprint }) =>
+      footprint.map((bounds) => ({ id, levelId, ...bounds })),
+    );
+    for (const [i, a] of rectangles.entries()) {
+      for (const b of rectangles.slice(i + 1)) {
+        if (
+          a.levelId === b.levelId &&
+          Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0) > 1e-9 &&
+          Math.min(a.z1, b.z1) - Math.max(a.z0, b.z0) > 1e-9
+        ) {
+          throw new Error(`Overlapping footprints: ${a.id} and ${b.id}`);
+        }
+      }
+    }
+    for (const { ordinal } of data.levels) {
+      expect(floorLayout(data, ordinal, data.planNorth)?.blocks.length).toBeGreaterThan(0);
+    }
+    const facilities = [...data.places, ...data.links];
+    for (const locale of ['zh', 'ja', 'en'] as const) {
+      const names = facilities.map(({ names }) => names[locale]);
+      expect(names.every((name) => name?.trim())).toBe(true);
+      expect(new Set(names).size).toBe(facilities.length);
+    }
   });
 });

@@ -10,6 +10,7 @@ import type {
 import { names } from '../nagoya/hub-builder.ts';
 import { jrKyushu } from './jr-kyushu.ts';
 import { levels } from './levels.ts';
+import { publicWays } from './public.ts';
 import { shinkansen } from './shinkansen.ts';
 import {
   complexId,
@@ -29,7 +30,7 @@ import {
 } from './sources.ts';
 import { subway } from './subway.ts';
 
-const sectors = [jrKyushu, shinkansen, subway];
+const sectors = [jrKyushu, shinkansen, subway, publicWays];
 
 const brand: Record<HakataOperator, string> = {
   'jr-kyushu': '#e50012',
