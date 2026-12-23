@@ -1,7 +1,8 @@
 import { Link } from '@tanstack/react-router';
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { useAppSearch, useMessages } from '../app/hooks.ts';
 import { applySearchPatch, type JourneyView, parseWebSearch } from '../app/search.ts';
+import { useJourneyRevision } from '../features/profile/journey-revision.ts';
 import { JOURNEY_WEB } from '../i18n/journey-web.ts';
 import { SlotBoundary, useShellSlots } from '../slots/slots.tsx';
 import styles from './modules.module.css';
@@ -11,6 +12,12 @@ const WebJourneyViews = lazy(() =>
     default: WebJourneyViews,
   })),
 );
+
+const NewRidesNotice = lazy(() => import('../features/profile/NewRidesNotice.tsx'));
+
+/** A form for a new or changed ride: reading the journey again would discard its input. */
+const isEditingRide = () =>
+  document.querySelector('[data-journey-workspace] :is(input, select, textarea)') !== null;
 
 /** `undefined` is the ride log; `record` opens it with the composer. */
 const TABS: readonly {
@@ -35,6 +42,14 @@ export function JourneyModule() {
   const copy = JOURNEY_WEB[lang];
   const { localDbStatusProbe: LocalDbStatusProbe } = useShellSlots();
   const current = view === 'record' ? undefined : view;
+  // A sync that brought in rides of other devices: show them, but never over unsaved input.
+  const revision = useJourneyRevision((state) => state.revision);
+  const [shown, setShown] = useState(revision);
+  useEffect(() => {
+    if (!isEditingRide()) {
+      setShown(revision);
+    }
+  }, [revision]);
   return (
     <div className={styles.stack}>
       {region === 'kansai' ? (
@@ -59,7 +74,10 @@ export function JourneyModule() {
         </nav>
       ) : null}
       <Suspense fallback={<p role="status">{copy.loading}</p>}>
-        <WebJourneyViews />
+        {shown === revision ? null : (
+          <NewRidesNotice lang={lang} onShow={() => setShown(revision)} />
+        )}
+        <WebJourneyViews key={shown} />
       </Suspense>
       {view === undefined || view === 'record' ? (
         // Phase 3.5 UI: diagnostics fold by default; shown only on the log and record views.

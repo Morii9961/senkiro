@@ -27,7 +27,7 @@ const copy = {
     planFrom: '从这里出发：规划路线与票价',
     planTo: '到这里去：规划路线与票价',
     recordHere: '记录在这里上车的乘车 · {line}',
-    recordHereHint: '打开 Journey 的乘车录入，线路和上车站已填好；记录只保存在本机。',
+    recordHereHint: '打开 Journey 的乘车录入，线路和上车站已填好；记录保存在本机。',
     jumpToStationActions: '跳到车站操作',
   },
   ja: {
@@ -59,7 +59,7 @@ const copy = {
     planTo: 'ここへ行く：経路と運賃を調べる',
     recordHere: 'この駅から乗った記録をつける · {line}',
     recordHereHint:
-      'Journey の乗車入力を開き、路線と乗車駅を入れます。記録は端末内だけに保存されます。',
+      'Journey の乗車入力を開き、路線と乗車駅を入れます。記録は端末内に保存されます。',
     jumpToStationActions: 'この駅でできることへ移動',
   },
   en: {
@@ -77,7 +77,7 @@ const copy = {
     storageError: 'Local journey data could not be read.',
     backups: 'Full backup',
     localNotice:
-      'Rides, footprints and tickets stay on this device. The map highlights confirmed rides.',
+      'Rides, footprints and tickets are stored on this device. The map highlights confirmed rides.',
     pickFile: 'Choose a JSON, CSV or SQLite backup',
     confirmReplace:
       'Backup verified. Restoring replaces your rides, footprint, collection and change log.',
@@ -91,7 +91,7 @@ const copy = {
     planTo: 'Go here: plan a route and fare',
     recordHere: 'Log a ride boarded here · {line}',
     recordHereHint:
-      'Opens Journey ride entry with the line and this boarding station filled in; rides stay on this device.',
+      'Opens Journey ride entry with the line and this boarding station filled in; rides are stored on this device.',
     jumpToStationActions: 'Jump to station actions',
   },
 } satisfies Record<Locale, Record<string, string>>;
