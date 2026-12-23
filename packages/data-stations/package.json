@@ -2,7 +2,7 @@
   "name": "@senkiro/data-stations",
   "version": "0.1.0",
   "private": true,
-  "description": "Source-traceable SENKIRO indoor station datasets for Umeda, Shinjuku, Kyoto and Yokohama.",
+  "description": "Source-traceable SENKIRO indoor station datasets for Umeda, Shinjuku, Kyoto, Yokohama, Nagoya, Sapporo, Namba and Sannomiya.",
   "license": "AGPL-3.0-only",
   "type": "module",
   "sideEffects": false,
@@ -14,6 +14,22 @@
     "./kyoto": {
       "types": "./src/kyoto.ts",
       "default": "./src/kyoto.ts"
+    },
+    "./nagoya": {
+      "types": "./src/nagoya.ts",
+      "default": "./src/nagoya.ts"
+    },
+    "./namba": {
+      "types": "./src/namba.ts",
+      "default": "./src/namba.ts"
+    },
+    "./sannomiya": {
+      "types": "./src/sannomiya.ts",
+      "default": "./src/sannomiya.ts"
+    },
+    "./sapporo": {
+      "types": "./src/sapporo.ts",
+      "default": "./src/sapporo.ts"
     },
     "./umeda": {
       "types": "./src/umeda.ts",
@@ -38,6 +54,22 @@
       "./kyoto": {
         "types": "./dist/kyoto.d.ts",
         "default": "./dist/kyoto.js"
+      },
+      "./nagoya": {
+        "types": "./dist/nagoya.d.ts",
+        "default": "./dist/nagoya.js"
+      },
+      "./namba": {
+        "types": "./dist/namba.d.ts",
+        "default": "./dist/namba.js"
+      },
+      "./sannomiya": {
+        "types": "./dist/sannomiya.d.ts",
+        "default": "./dist/sannomiya.js"
+      },
+      "./sapporo": {
+        "types": "./dist/sapporo.d.ts",
+        "default": "./dist/sapporo.js"
       },
       "./umeda": {
         "types": "./dist/umeda.d.ts",

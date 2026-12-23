@@ -1,0 +1,2958 @@
+{
+  "format": "senkiro-train-displays/1",
+  "series": "e235-1000",
+  "about": "Every screen of the train: matrix or canvas size, frames, colours, dwell time and the photo behind each frame. Boxes are [x, y, width, height] from the top left; LED boxes count dots, LCD boxes count canvas pixels. A text box is the outline of the ink. null means not found.",
+  "train": {
+    "number": "1427S",
+    "type": "普通",
+    "typeEn": "Local",
+    "destination": "横須賀",
+    "destinationEn": "Yokosuka",
+    "line": "横須賀線-総武線",
+    "day": "平日",
+    "arrivesAs": "1426F 快速, 千葉 14:12",
+    "station": "逗子",
+    "stationEn": "Zushi",
+    "stationNumber": "JO 06",
+    "time": "16:01",
+    "departs": "16:04",
+    "next": "東逗子",
+    "nextArrivals": { "東逗子": "16:07", "田浦": "16:11", "横須賀": "16:14" },
+    "source": ["jre-timetable", "odekake"],
+    "note": "The photographed ride of December 2020 ran as 1402F and stopped at the same stations within a few minutes of today’s 1426F/1427S. The timetable gives departure times."
+  },
+  "sources": {
+    "odekake": {
+      "url": "https://odekake.life/jreast_e235-1000/",
+      "author": "odekake.life",
+      "licence": "All rights reserved; consulted only",
+      "date": "published 2020-12-25",
+      "shows": "One ride on one train: side sign, saloon and Green car screens from Kinshichō 14:44 to Yokosuka 16:12"
+    },
+    "f04-rear": {
+      "url": "https://commons.wikimedia.org/wiki/File:Series_E235-1000_F-04_in_Tsudanuma_Station_04.jpg",
+      "author": "Wikimizuki",
+      "licence": "CC BY-SA 4.0",
+      "date": "2020-12-24 14:18",
+      "shows": "Rear end of 1402F: tail blocks, 快速/Rapid, JO 03, 横須賀/Yokosuka"
+    },
+    "f04-empty": {
+      "url": "https://commons.wikimedia.org/wiki/File:Series_E235-1000_F-04_in_Tsudanuma_Station_01.jpg",
+      "author": "Wikimizuki",
+      "licence": "CC BY-SA 4.0",
+      "date": "2020-12-24",
+      "shows": "回送 OUT OF SERVICE, 0803F"
+    },
+    "f01-test": {
+      "url": "https://commons.wikimedia.org/wiki/File:Series_E235-1000_F-01_in_Chiba_Station.jpg",
+      "author": "Wikimizuki",
+      "licence": "CC BY-SA 4.0",
+      "date": "2020-11-27",
+      "shows": "試運転 TEST RUN, 9283M"
+    },
+    "traicy": {
+      "url": "https://www.traicy.com/posts/20201212191576//2",
+      "author": "TRAICY",
+      "licence": "All rights reserved; consulted only",
+      "date": "published 2020-12-12",
+      "shows": "Press preview: front 普通/Local JO 横須賀線 with every dot visible, side 横須賀線 and 久里浜 行, door screens at 東京"
+    },
+    "f-1611s": {
+      "url": "https://commons.wikimedia.org/wiki/File:E235-1000.jpg",
+      "author": "Sakurayama 7",
+      "licence": "CC BY-SA 4.0",
+      "date": "2021-10-09",
+      "shows": "Front of 1611S: 普通/Local, JO, 横須賀線"
+    },
+    "j12": {
+      "url": "https://commons.wikimedia.org/wiki/File:JRE_Series-E235-1000_J12.jpg",
+      "author": "MaedaAkihiko",
+      "licence": "CC BY-SA 4.0",
+      "date": "2022-06-25",
+      "shows": "Front of 4616F: 快速/Rapid, JO, 横須賀線-総武線"
+    },
+    "f35": {
+      "url": "https://commons.wikimedia.org/wiki/File:Series-E235-1000_F35.jpg",
+      "author": "MaedaAkihiko",
+      "licence": "CC0",
+      "date": "2024-05-05",
+      "shows": "Front of 1452F: 快速/Rapid, JO, 横須賀線-総武線"
+    },
+    "j10": {
+      "url": "https://commons.wikimedia.org/wiki/File:Series-E235-1000_J10.jpg",
+      "author": "MaedaAkihiko",
+      "licence": "CC BY-SA 4.0",
+      "date": "2021-06-10",
+      "shows": "Front of 4412F: 快速/Rapid, line symbol, 逗子/Zushi"
+    },
+    "f01": {
+      "url": "https://commons.wikimedia.org/wiki/File:SeriesE235-1000-F01.jpg",
+      "author": "MaedaAkihiko",
+      "licence": "CC BY-SA 4.0",
+      "date": "2021-03-04",
+      "shows": "Front: 快速/Rapid 君津/Kimitsu without a line symbol"
+    },
+    "kinshicho": {
+      "url": "https://commons.wikimedia.org/wiki/File:Photo-with-Xiaomi17Ultra_0483.jpg",
+      "author": "RuinDig/Yuki Uchida",
+      "licence": "CC BY 4.0",
+      "date": "2026-04-29 10:13",
+      "shows": "Front of 0905F at Kinshichō; rear of the same train in 0485"
+    },
+    "led-gif": {
+      "url": "https://commons.wikimedia.org/wiki/File:E235-1000_LED.gif",
+      "author": "MaedaAkihiko",
+      "licence": "CC BY-SA 4.0",
+      "date": "2021-10-24",
+      "shows": "Side sign of a rapid train for Sakura, three frames"
+    },
+    "door-narita": {
+      "url": "https://commons.wikimedia.org/wiki/File:Series-E235-1000-Digital_signage-On_the_door.jpg",
+      "author": "MaedaAkihiko",
+      "licence": "CC BY-SA 4.0",
+      "date": "2021-03-23 17:53",
+      "shows": "Both door screens at Narita Airport Terminal 1, for Kurihama"
+    },
+    "door-kinshicho": {
+      "url": "https://commons.wikimedia.org/wiki/File:20201227_LCD_passenger_information_displays_above_the_doorways_on_a_JR_East_E235-1000.jpg",
+      "author": "Rsa",
+      "licence": "CC BY-SA 3.0",
+      "date": "2020-12-27 14:29",
+      "shows": "Both door screens at Kinshichō, rapid for Tōkyō"
+    },
+    "cab-on": {
+      "url": "https://commons.wikimedia.org/wiki/File:E235%E7%B3%BB%E9%81%8B%E8%BB%A2%E5%B8%AD.jpg",
+      "author": "Sakurayama 7",
+      "licence": "CC BY-SA 4.0",
+      "date": "2021-11-13 13:39",
+      "shows": "Cab displays: gauges left, train data centre, right screen dark"
+    },
+    "cab-off": {
+      "url": "https://commons.wikimedia.org/wiki/File:E235-1000-driving_seat.jpg",
+      "author": "MaedaAkihiko",
+      "licence": "CC BY-SA 4.0",
+      "date": "2021-01-09",
+      "shows": "Cab with all three screens dark"
+    },
+    "jre-timetable": {
+      "url": "https://timetables.jreast.co.jp/2701/timetable-v/222d1.html",
+      "author": "JR East",
+      "licence": "All rights reserved; consulted only",
+      "date": "January 2027 edition, read 2026-12-23",
+      "shows": "Weekday 1426F/1427S: stations and times"
+    }
+  },
+  "fonts": {
+    "jp": ["BIZ UDPGothic", "bold"],
+    "jpm": ["Noto Sans JP Medium", "regular"],
+    "jpr": ["Noto Sans JP", "regular"],
+    "en": ["Arial", "bold"],
+    "enm": ["Arial", "bold"],
+    "enr": ["Arial", "regular"],
+    "enl": ["Segoe UI Light", "regular"],
+    "sym": ["Segoe UI Semibold", "regular"],
+    "led": ["Segoe UI", "bold"]
+  },
+  "inks": { "W": "f2f5ff", "C": "fff0cf", "Y": "ffc62e", "L": "c4f03a", "R": "ff2a18", "k": "off" },
+  "screens": {
+    "front": {
+      "nodes": ["sign_dest_front"],
+      "material": "destination",
+      "kind": "led",
+      "dots": [288, 48],
+      "dotPx": 8,
+      "counted": "48 rows and 272 columns between the outer edges of the two tail blocks (press photo); 8 dark columns outside each block follow from the 6.1:1 panel.",
+      "zones": {
+        "tail lamps": [8, 0, 22, 48],
+        "tail lamps right": [258, 0, 22, 48],
+        "type": [36, 0, 58, 48],
+        "symbol": [95, 9, 26, 32],
+        "text": [122, 0, 130, 48]
+      },
+      "default": "local-yokosuka",
+      "rotation": ["local-yokosuka", "local-yokosuka-line"],
+      "rotationNote": "Destination and line name alternate; dwell time not found.",
+      "tail": "The rear end lights both tail blocks in R beside the same frame. The model carries them as light_tail_* geometry, so they stay dark here.",
+      "glyphs": "Type is set from outline fonts on the dot raster at the photographed positions. The small station number is drawn dot by dot from symbolGlyphs.",
+      "symbolGlyphs": {
+        "J": ["..X", "..X", "..X", "..X", "..X", "..X", "XX."],
+        "O": [".XXX.", "X...X", "X...X", "X...X", "X...X", "X...X", ".XXX."],
+        "0": [
+          ".XXXX.",
+          "XX..XX",
+          "XX..XX",
+          "XX..XX",
+          "XX..XX",
+          "XX..XX",
+          "XX..XX",
+          "XX..XX",
+          "XX..XX",
+          ".XXXX."
+        ],
+        "3": [
+          ".XXXX.",
+          "XX..XX",
+          "....XX",
+          "....XX",
+          "..XXX.",
+          "....XX",
+          "....XX",
+          "....XX",
+          "XX..XX",
+          ".XXXX."
+        ],
+        "6": [
+          "..XXX.",
+          ".XX...",
+          "XX....",
+          "XX....",
+          "XXXXX.",
+          "XX..XX",
+          "XX..XX",
+          "XX..XX",
+          "XX..XX",
+          ".XXXX."
+        ]
+      },
+      "frames": {
+        "local-yokosuka": {
+          "content": {
+            "type": "普通",
+            "typeEn": "Local",
+            "symbol": "JO 03",
+            "destination": "横須賀",
+            "destinationEn": "Yokosuka"
+          },
+          "seconds": null,
+          "source": ["traicy", "f04-rear", "odekake"],
+          "zones": [
+            { "rect": [36, 0, 58, 48], "color": "067a3c" },
+            { "rect": [94, 35, 158, 13], "color": "02050c", "to": "0c3fb0" }
+          ],
+          "text": [
+            { "s": "普通", "box": [46, 3, 38, 23], "font": "jp", "ink": "W", "halo": true },
+            { "s": "Local", "box": [46, 28, 38, 15], "font": "led", "ink": "C", "halo": true },
+            { "s": "横", "box": [149, 3, 21, 23], "font": "jp", "ink": "W" },
+            { "s": "須", "box": [177, 3, 21, 23], "font": "jp", "ink": "W" },
+            { "s": "賀", "box": [205, 3, 21, 23], "font": "jp", "ink": "W" },
+            { "s": "Yokosuka", "box": [153, 28, 68, 15], "font": "led", "ink": "C" }
+          ],
+          "symbol": { "at": [95, 9], "size": [26, 32], "top": "JO", "bottom": "03" },
+          "composed": "The type block comes from the press photo, symbol and destination from the 1402F photo; no single photo shows both together.",
+          "tailLamps": false
+        },
+        "local-yokosuka-line": {
+          "content": {
+            "type": "普通",
+            "typeEn": "Local",
+            "symbol": "JO",
+            "line": "横須賀線",
+            "lineEn": "Yokosuka Line"
+          },
+          "seconds": null,
+          "source": ["traicy", "f-1611s"],
+          "zones": [
+            { "rect": [36, 0, 58, 48], "color": "067a3c" },
+            { "rect": [94, 35, 158, 13], "color": "02050c", "to": "0c3fb0" }
+          ],
+          "text": [
+            { "s": "普通", "box": [46, 3, 38, 23], "font": "jp", "ink": "W", "halo": true },
+            { "s": "Local", "box": [46, 28, 38, 15], "font": "led", "ink": "C", "halo": true },
+            { "s": "横須賀線", "box": [147, 3, 76, 23], "font": "jp", "ink": "W" },
+            { "s": "Yokosuka Line", "box": [133, 28, 103, 15], "font": "led", "ink": "C" }
+          ],
+          "symbol": { "at": [95, 9], "size": [26, 32], "top": "JO" }
+        },
+        "rapid-yokosuka": {
+          "content": {
+            "type": "快速",
+            "typeEn": "Rapid",
+            "symbol": "JO 03",
+            "destination": "横須賀",
+            "destinationEn": "Yokosuka"
+          },
+          "seconds": null,
+          "source": ["f04-rear"],
+          "zones": [
+            { "rect": [36, 0, 58, 48], "color": "d93c14" },
+            { "rect": [94, 35, 158, 13], "color": "02050c", "to": "0c3fb0" }
+          ],
+          "text": [
+            { "s": "快速", "box": [46, 3, 38, 23], "font": "jp", "ink": "W", "halo": true },
+            { "s": "Rapid", "box": [46, 28, 38, 18], "font": "led", "ink": "C", "halo": true },
+            { "s": "横", "box": [149, 3, 21, 23], "font": "jp", "ink": "W" },
+            { "s": "須", "box": [177, 3, 21, 23], "font": "jp", "ink": "W" },
+            { "s": "賀", "box": [205, 3, 21, 23], "font": "jp", "ink": "W" },
+            { "s": "Yokosuka", "box": [153, 28, 68, 15], "font": "led", "ink": "C" }
+          ],
+          "symbol": { "at": [95, 9], "size": [26, 32], "top": "JO", "bottom": "03" },
+          "tailLamps": false
+        },
+        "rapid-line": {
+          "content": {
+            "type": "快速",
+            "typeEn": "Rapid",
+            "symbol": "JO",
+            "line": "横須賀線-総武線",
+            "lineEn": "Yokosuka Line-Sōbu Line"
+          },
+          "seconds": null,
+          "source": ["f35", "j12", "kinshicho"],
+          "zones": [
+            { "rect": [36, 0, 58, 48], "color": "d93c14" },
+            { "rect": [94, 35, 158, 13], "color": "02050c", "to": "0c3fb0" }
+          ],
+          "text": [
+            { "s": "快速", "box": [46, 3, 38, 23], "font": "jp", "ink": "W", "halo": true },
+            { "s": "Rapid", "box": [46, 28, 38, 18], "font": "led", "ink": "C", "halo": true },
+            { "s": "横須賀線-総武線", "box": [123, 3, 129, 23], "font": "jp", "ink": "W" },
+            { "s": "Yokosuka Line-Sōbu Line", "box": [123, 28, 127, 15], "font": "led", "ink": "C" }
+          ],
+          "symbol": { "at": [95, 9], "size": [26, 32], "top": "JO" }
+        },
+        "rapid-zushi": {
+          "content": {
+            "type": "快速",
+            "typeEn": "Rapid",
+            "symbol": "JO 06",
+            "destination": "逗子",
+            "destinationEn": "Zushi"
+          },
+          "seconds": null,
+          "source": ["j10", "odekake"],
+          "zones": [
+            { "rect": [36, 0, 58, 48], "color": "d93c14" },
+            { "rect": [94, 35, 158, 13], "color": "02050c", "to": "0c3fb0" }
+          ],
+          "text": [
+            { "s": "快速", "box": [46, 3, 38, 23], "font": "jp", "ink": "W", "halo": true },
+            { "s": "Rapid", "box": [46, 28, 38, 18], "font": "led", "ink": "C", "halo": true },
+            { "s": "逗", "box": [149, 3, 20, 23], "font": "jp", "ink": "W" },
+            { "s": "子", "box": [206, 3, 19, 23], "font": "jp", "ink": "W" },
+            { "s": "Zushi", "box": [170, 28, 36, 15], "font": "led", "ink": "C" }
+          ],
+          "symbol": { "at": [95, 9], "size": [26, 32], "top": "JO", "bottom": "06" }
+        },
+        "rapid-kimitsu": {
+          "content": {
+            "type": "快速",
+            "typeEn": "Rapid",
+            "symbol": null,
+            "destination": "君津",
+            "destinationEn": "Kimitsu"
+          },
+          "seconds": null,
+          "source": ["f01"],
+          "zones": [
+            { "rect": [36, 0, 58, 48], "color": "d93c14" },
+            { "rect": [94, 35, 158, 13], "color": "02050c", "to": "0c3fb0" }
+          ],
+          "text": [
+            { "s": "快速", "box": [46, 3, 38, 23], "font": "jp", "ink": "W", "halo": true },
+            { "s": "Rapid", "box": [46, 28, 38, 18], "font": "led", "ink": "C", "halo": true },
+            { "s": "君", "box": [149, 3, 20, 23], "font": "jp", "ink": "W" },
+            { "s": "津", "box": [206, 3, 20, 23], "font": "jp", "ink": "W" },
+            { "s": "Kimitsu", "box": [159, 28, 53, 15], "font": "led", "ink": "C" }
+          ]
+        },
+        "out-of-service": {
+          "content": { "status": "回送", "statusEn": "OUT OF SERVICE" },
+          "seconds": null,
+          "source": ["f04-empty"],
+          "text": [
+            { "s": "回送", "box": [36, 8, 59, 33], "font": "jp", "ink": "W" },
+            { "s": "OUT OF SERVICE", "box": [102, 14, 150, 21], "font": "led", "ink": "W" }
+          ]
+        },
+        "test-run": {
+          "content": { "status": "試運転", "statusEn": "TEST RUN" },
+          "seconds": null,
+          "source": ["f01-test"],
+          "text": [
+            { "s": "試運転", "box": [46, 8, 87, 32], "font": "jp", "ink": "W" },
+            { "s": "TEST RUN", "box": [147, 15, 85, 17], "font": "led", "ink": "W" }
+          ]
+        }
+      }
+    },
+    "number": {
+      "nodes": ["sign_dest_front"],
+      "material": "service_id",
+      "kind": "led",
+      "dots": [48, 12],
+      "dotPx": 16,
+      "counted": "12 lit rows and an advance of 9 to 10 dots per character, 0905F at Kinshichō.",
+      "default": "1427S",
+      "rotation": ["1427S"],
+      "rotationNote": "Steady for the whole run.",
+      "glyphs": {
+        "size": [8, 12],
+        "advance": 9.5,
+        "note": "Drawn dot by dot after the photographed numbers",
+        "map": {
+          "0": [
+            "..XXXX..",
+            ".XXXXXX.",
+            "XXX..XXX",
+            "XX....XX",
+            "XX....XX",
+            "XX....XX",
+            "XX....XX",
+            "XX....XX",
+            "XX....XX",
+            "XXX..XXX",
+            ".XXXXXX.",
+            "..XXXX.."
+          ],
+          "1": [
+            "...XX...",
+            "..XXX...",
+            ".XXXX...",
+            ".XXXX...",
+            "...XX...",
+            "...XX...",
+            "...XX...",
+            "...XX...",
+            "...XX...",
+            "...XX...",
+            "...XX...",
+            "...XX..."
+          ],
+          "2": [
+            "..XXXX..",
+            ".XXXXXX.",
+            "XXX..XXX",
+            "XX....XX",
+            "......XX",
+            ".....XXX",
+            "....XXX.",
+            "...XXX..",
+            "..XXX...",
+            ".XXX....",
+            "XXXXXXXX",
+            "XXXXXXXX"
+          ],
+          "3": [
+            "XXXXXXXX",
+            "XXXXXXXX",
+            "....XXX.",
+            "...XXX..",
+            "..XXXX..",
+            "..XXXXX.",
+            ".....XXX",
+            "......XX",
+            "XX....XX",
+            "XXX..XXX",
+            ".XXXXXX.",
+            "..XXXX.."
+          ],
+          "4": [
+            ".....XX.",
+            "....XXX.",
+            "...XXXX.",
+            "...XXXX.",
+            "..XX.XX.",
+            ".XXX.XX.",
+            ".XX..XX.",
+            "XX...XX.",
+            "XXXXXXXX",
+            "XXXXXXXX",
+            ".....XX.",
+            ".....XX."
+          ],
+          "5": [
+            "XXXXXXX.",
+            "XXXXXXX.",
+            "XX......",
+            "XX......",
+            "XXXXXX..",
+            "XXXXXXX.",
+            ".....XXX",
+            "......XX",
+            "XX....XX",
+            "XXX..XXX",
+            ".XXXXXX.",
+            "..XXXX.."
+          ],
+          "6": [
+            "...XXX..",
+            "..XXX...",
+            ".XXX....",
+            ".XX.....",
+            "XXXXXX..",
+            "XXXXXXX.",
+            "XXX..XXX",
+            "XX....XX",
+            "XX....XX",
+            "XXX..XXX",
+            ".XXXXXX.",
+            "..XXXX.."
+          ],
+          "7": [
+            "XXXXXXXX",
+            "XXXXXXXX",
+            "XX....XX",
+            "XX...XXX",
+            ".....XX.",
+            "....XXX.",
+            "....XX..",
+            "...XXX..",
+            "...XX...",
+            "...XX...",
+            "...XX...",
+            "...XX..."
+          ],
+          "8": [
+            "..XXXX..",
+            ".XXXXXX.",
+            "XXX..XXX",
+            "XX....XX",
+            "XXX..XXX",
+            ".XXXXXX.",
+            ".XXXXXX.",
+            "XXX..XXX",
+            "XX....XX",
+            "XXX..XXX",
+            ".XXXXXX.",
+            "..XXXX.."
+          ],
+          "9": [
+            "..XXXX..",
+            ".XXXXXX.",
+            "XXX..XXX",
+            "XX....XX",
+            "XX....XX",
+            "XXX..XXX",
+            ".XXXXXXX",
+            "..XXXXXX",
+            ".....XX.",
+            "....XXX.",
+            "...XXX..",
+            "..XXX..."
+          ],
+          "F": [
+            "XXXXXXXX",
+            "XXXXXXXX",
+            "XX......",
+            "XX......",
+            "XX......",
+            "XXXXXXX.",
+            "XXXXXXX.",
+            "XX......",
+            "XX......",
+            "XX......",
+            "XX......",
+            "XX......"
+          ],
+          "S": [
+            "..XXXX..",
+            ".XXXXXX.",
+            "XXX..XXX",
+            "XX....XX",
+            "XXX.....",
+            ".XXXXX..",
+            "..XXXXX.",
+            ".....XXX",
+            "XX....XX",
+            "XXX..XXX",
+            ".XXXXXX.",
+            "..XXXX.."
+          ],
+          "M": [
+            "XX....XX",
+            "XXX..XXX",
+            "XXXXXXXX",
+            "XXXXXXXX",
+            "XX.XX.XX",
+            "XX.XX.XX",
+            "XX....XX",
+            "XX....XX",
+            "XX....XX",
+            "XX....XX",
+            "XX....XX",
+            "XX....XX"
+          ]
+        }
+      },
+      "frames": {
+        "1427S": {
+          "content": { "trainNumber": "1427S" },
+          "seconds": null,
+          "source": ["kinshicho", "f04-rear", "jre-timetable"],
+          "number": "1427S"
+        },
+        "1402F": {
+          "content": { "trainNumber": "1402F" },
+          "seconds": null,
+          "source": ["f04-rear"],
+          "number": "1402F"
+        },
+        "0905F": {
+          "content": { "trainNumber": "0905F" },
+          "seconds": null,
+          "source": ["kinshicho"],
+          "number": "0905F"
+        },
+        "4616F": {
+          "content": { "trainNumber": "4616F" },
+          "seconds": null,
+          "source": ["j12"],
+          "number": "4616F"
+        }
+      }
+    },
+    "side": {
+      "nodes": ["sign_dest_side_L", "sign_dest_side_R"],
+      "material": "side_led",
+      "kind": "led",
+      "dots": [128, 32],
+      "dotPx": 10,
+      "counted": "128 x 32, dot pitch 18.9 px in the 2992 px photo; every dot of these frames was read from its photo.",
+      "zones": {
+        "type": [0, 0, 42, 32],
+        "upper line": [42, 0, 86, 18],
+        "lower line": [42, 18, 86, 14]
+      },
+      "default": "local-yokosuka-next",
+      "rotation": ["local-line", "local-yokosuka-next"],
+      "rotationNote": "The Sakura photo set adds an English frame after these two. Its GIF shows each for 1.5 s, which is the speed of the GIF, not of the sign.",
+      "frames": {
+        "local-yokosuka-next": {
+          "content": {
+            "type": "普通",
+            "destination": "横須賀",
+            "next": "東逗子",
+            "language": "ja"
+          },
+          "seconds": null,
+          "source": ["odekake"],
+          "zones": [
+            { "rect": [0, 0, 42, 32], "color": "067a3c" },
+            { "rect": [42, 18, 86, 14], "color": "02050c", "to": "0c3fb0" }
+          ],
+          "dots": [
+            "..............................................................................................WW................................",
+            "...................................................WW.....WW..WW..........W..WWWWWWWWWW.....WWWWWWW.WWWWWWW.....................",
+            "...................................................WW...WWWWWWWWWW.......WWW.WWWWWWWWWW.......WW.WW.WW...WW.....................",
+            "...................................................WW...WWWWWWWWWW......WWW......WW..........WWW.WW.WW...WW.....................",
+            ".................................................WWWWWW...WW..WW.......WWW....WWWWWWWW......WWW.WWW.WWWWWWW...........L.........",
+            ".................................................WWWWWW.WWWWWWWWWW......W..W..WWWWWWWW.......W.......................L...LLLLL..",
+            "......kkk....kkkk..........kkkkkkkkkkkkk..........WWWW..WWWWWWWWWW........WWW.WW....WW........WWWWWWWWWWW...........L...........",
+            ".....kWWWk..kWWWk.....kkk..kWWWWWWWWWWWk..........WWWW......WW...........WWW..WWWWWWWW........WW.......WW..........L..L.........",
+            "..kkkkWWWWkk.WW.kkkk.kkWk..kWWWWWWWWWWWk..........WWWWW.WWWWWWWWWW......WWW...WW....WW........WWWWWWWWWWW............L..LLLLLLL.",
+            "..kWWWWWWWWWWWWWWWWk.kWWWk.kkWWWkkkWWWkk.........WWWWWW.WW..WW..WW.....WWW....WWWWWWWW........WW.......WW...........LL......L...",
+            "..kWWWWWWWWWWWWWWWWk.kkWWWk.kkWWWkWWWk...........WWWW.W.WWWWWWWWWW......W..W..WW....WW........WWWWWWWWWWW..........L.L......L...",
+            "..kkWkkkWWkkWWkkkWkk..kkWkkkkkkWWWWWkkkk.........W.WW...WW..WW..WW........WWW.WWWWWWWW........WW.......WW............L......L...",
+            "..kWWWkkWWkkWWkkWWWk....kk.kWWWWWWWWWWWWk..........WW...WWWWWWWWWW.......WWW..WWWWWWWW........WWWWWWWWWWW............L......L...",
+            "..kkWWWkWWkkWWkWWWkk.......kWWWWWWWWWWWWk..........WW....WWW.WWWW.......WWW...WWWWWWWW.........WWW...WWW.............L......L...",
+            ".kkkkWkkWWkkWWkkWkkkkkkkkkkkWWkkkWWkkkWWk..........WW..WWWW...WWWW.....WWW...WWWW..WWWW.....WWWWWW...WWWWWW..........L......L...",
+            ".kWWWWWWWWWWWWWWWWWWkkWWWWWkWWWWWWWWWWWWk..........WW...WW......W.......W....WW......WW......WWW.......WWW...........L....LLL...",
+            ".kWWWWWWWWWWWWWWWWWWkkWWWWWkWWWWWWWWWWWWk.......................................................................................",
+            ".kkkkkkkkkkkkkkkkkkkk.kkkWWkWWkkkWWkkkWWk.......................................................................................",
+            "....kWWWWWWWWWWWWk......kWWkWWWWWWWWWWWWk.......................................................................................",
+            "....kWWWWWWWWWWWWk......kWWkWWWWWWWWWWWWk......................................C.............C..CCCCCCCCC......CCCCCCCCCC.......",
+            "....kWWkkkkkkkkWWk......kWWkWWkkkWWkkkWWk.......Y........................CCCCCCCCCCCCC........C........................C........",
+            "....kWWWWWWWWWWWWk......kWWkWWk.kWWkWWWWk..Y...YY.......Y......Y...............C.................CCCCCCC.............CC.........",
+            "....kWWWWWWWWWWWWk.....kWWWWWWk.kWWkWWWW....Y..YYYYYYY..Y......Y..........CCCCCCCCCCC........C...C.....C...........CCC..........",
+            "....kWWkkkkkkkkWWk....kWWWWWWWkkkkkkkkkk.....YYY..Y..Y..Y..YYYYYYY........C....C....C.........C..C.....C...........C............",
+            "....kWWWWWWWWWWWWk...kWWWkWWWWWWWWWWWWWWk.....Y...Y.YY..Y......Y..........CCCCCCCCCCC............CCCCCCC......CCCCCCCCCCCC......",
+            "....kWWWWWWWWWWWWk....kWk...WWWWWWWWWWWWk.........Y.Y...Y......Y..........C....C....C.......CCC...C...C............C............",
+            ".....kkkkkkkkkkkk......k.....kkkkkkkkkkk.........YYY....Y.....YY..........CCCCCCCCCCC.........C...CC.CC............C............",
+            ".............................................Y..YYYY....Y..YYYYY.............CCCCC............C....C.C.............C............",
+            "............................................Y...Y..YY...Y..Y...YY...........CC.C.CC...........C.CCCCCCCCC..........C............",
+            "...........................................Y...Y....Y...Y..Y...Y.Y........CCC..C..CCC........CCC...................C............",
+            "..............................................Y......Y..Y..YYYYY.........CC....C....CC......C...CCCCCCCCC........CCC............",
+            "................................................................................................................................"
+          ]
+        },
+        "local-line": {
+          "content": {
+            "type": "普通",
+            "line": "横須賀線-総武線",
+            "lineEn": "Yokosuka Line-Sōbu Line",
+            "language": "ja+en"
+          },
+          "seconds": null,
+          "source": ["odekake"],
+          "zones": [
+            { "rect": [0, 0, 42, 32], "color": "067a3c" },
+            { "rect": [42, 18, 86, 14], "color": "02050c", "to": "0c3fb0" }
+          ],
+          "dots": [
+            "................................................................................................................................",
+            "................................................................................................................................",
+            "................................................................................................................................",
+            ".............................................W...W.W....W.WWWWWW..W..........W...W............W....W.W.........W......W...W.....",
+            ".............................................W..WWWWW...W....W...WWWW.WWWW..WW..WWWWW........WW...WW.W....WWWW.W.W...WW..WWWWW..",
+            ".............................................W...W.W...W....W.....W.W.W..W..W...W...W........W....W...W........W..W..W...W...W..",
+            "......kkk....kkkk..........kkkkkkkkkkkkk...WWWW.WWWWW..W..WWWWWW.WW.W.W..W.W..W.W...W.......W..W..W...W........W....W..W.W...W..",
+            ".....kWWWk..kWWWk.....kkk..kWWWWWWWWWWWk.....W....W...W.W.W....W.W.WW.WWWW..WWW.WWWWW........WWW.W..W..W.WWWWWWWWWW..WWW.WWWWW..",
+            "..kkkkWWWWkk.WW.kkkk.kkWk..kWWWWWWWWWWWk....WW..WWWWW...W.W....W.............W..W...W.........W....WW.W........W......W..W...W..",
+            "..kWWWWWWWWWWWWWWWWk.kWWWk.kkWWWkkkWWWkk....WWW.W.W.W..W..WWWWWW..WWWWWWW...W.WWW...W........W.WW..W..W.....W..W.....W.WWW...W..",
+            "..kWWWWWWWWWWWWWWWWk.kkWWWk.kkWWWkWWWk......WWWWW.W.W..W..W....W..W.....W..WWWWWWWWWW..WWWW.WWWWW..WWWWW..W.W..WW...WWWWWWWWWW..",
+            "..kkWkkkWWkkWWkkkWkk..kkWkkkkkkWWWWWkkkk...WWW.WWWWWW.W...W....W..WWWWWWW....W.W..WW..........W.W.WWW..W..W.WWWWW.....W.W..WW...",
+            "..kWWWkkWWkkWWkkWWWk....kk.kWWWWWWWWWWWWk..WWW..W.W.W...W.WWWWWW..W.....W...WWW.WWWW.W.......WWW..........W.W...W....WWW.WWWW.W.",
+            "..kkWWWkWWkkWWkWWWkk.......kWWWWWWWWWWWWk..W.W..W.W.W...W.W....W..WWWWWWW..WWW.W.WWWW.......WWW.W..W.W.W..W.W...W...WWW.W.WWWW..",
+            ".kkkkWkkWWkkWWkkWkkkkkkkkkkkWWkkkWWkkkWWk....W..WWWWW..W..W....W..W.....W..WWW.W.WWW........WWW.W..W.W.W..W.W...W.W.WWW.W.WWW...",
+            ".kWWWWWWWWWWWWWWWWWWkkWWWWWkWWWWWWWWWWWWk....W...W.W...W..WWWWWW..WWWWWWW..W.W..WWWWW.......W.W..W.W...W..W.WWW.W.W.W.W..WWWWW..",
+            ".kWWWWWWWWWWWWWWWWWWkkWWWWWkWWWWWWWWWWWWk....W..WW.WW.W....W..W....WW.WW...W.W.WW.W.W.......W.W..W.W..W...WWW...W.W.W.W.WW.W.WW.",
+            ".kkkkkkkkkkkkkkkkkkkk.kkkWWkWWkkkWWkkkWWk....W..W...W.W...W....W.WWW....WW...W.W.WW..W........W..W.WWWW..WW.....WW....W.W.WW..W.",
+            "....kWWWWWWWWWWWWk......kWWkWWWWWWWWWWWWk.......................................................................................",
+            "....kWWWWWWWWWWWWk......kWWkWWWWWWWWWWWWk.......................................................................................",
+            "....kWWkkkkkkkkWWk......kWWkWWkkkWWkkkWWk.......................................................................................",
+            "....kWWWWWWWWWWWWk......kWWkWWk.kWWkWWWWk.......................................................................................",
+            "....kWWWWWWWWWWWWk.....kWWWWWWk.kWWkWWWW...C.C.....C...............C........C...C...............CCC.CCC.C........C...C..........",
+            "....kWWkkkkkkkkWWk....kWWWWWWWkkkkkkkkkk...C.C.....C...............C........C...................C.......C........C..............",
+            "....kWWWWWWWWWWWWk...kWWWkWWWWWWWWWWWWWWk..C.C.CCC.C.C.CCC.CCC.C.C.C.C.CCC..C..CC..CCC.CCC......C...CCC.CCC.C.C..C..CC..CCC.CCC.",
+            "....kWWWWWWWWWWWWk....kWk...WWWWWWWWWWWWk..CCC.C.C.CCC.C.C.C...C.C.CCC...C..C...C..C.C.C.C......CCC.C.C.C.C.C.C..C...C..C.C.CCC.",
+            ".....kkkkkkkkkkkk......k.....kkkkkkkkkkk....CC.C.C.CC..C.C.CCC.C.C.CC..CCC..C...C..C.C.CCC..CC....C.C.C.C.C.C.C..C...C..C.C.CCC.",
+            "............................................C..C.C.CCC.C.C...C.C.C.CCC.C.C..C...C..C.C.C..........C.C.C.C.C.C.C..C...C..C.C.C...",
+            "............................................C..CCC.C.C..CC.CCC.CCC.C.C.CCC..CC.CCC.C.C.CCC......CC..CCC.CC..CCC..CC.CCC.C.C.CCC.",
+            "................................................................................................................................",
+            "................................................................................................................................",
+            "................................................................................................................................"
+          ]
+        },
+        "rapid-yokosuka-next": {
+          "content": {
+            "type": "快速",
+            "destination": "横須賀",
+            "next": "馬喰町",
+            "language": "ja"
+          },
+          "seconds": null,
+          "source": ["odekake"],
+          "zones": [
+            { "rect": [0, 0, 42, 32], "color": "d93c14" },
+            { "rect": [42, 18, 86, 14], "color": "02050c", "to": "0c3fb0" }
+          ],
+          "dots": [
+            "..............................................................................................WW................................",
+            "...................................................WW.....WW..WW..........W..WWWWWWWWWW.....WWWWWWW.WWWWWWW.....................",
+            "...................................................WW...WWWWWWWWWW.......WWW.WWWWWWWWWW.......WW.WW.WW...WW.....................",
+            "...................................................WW...WWWWWWWWWW......WWW......WW..........WW..WW.WW...WW.....................",
+            ".................................................WWWWWW...WW..WW.......WWW....WWWWWWWW......WWW.WWW.WWWWWWW...........L.........",
+            ".................................................WWWWWW.WWWWWWWWWW......W..W..WWWWWWWW.......W.......................L...LLLLL..",
+            ".....kkk....kkk.......kkk.......kkkk..............WWWW..WWWWWWWWWW........WWW.WW....WW........WWWWWWWWWWW...........L...........",
+            "....WWWk...kWWk......kkWkk..kkkkkWWkkkkkk.........WWWW......WW...........WWW..WWWWWWWW........WW.......WW..........L..L.........",
+            "....kWWk...kWWk......kWWWkkkWWWWWWWWWWWWk.........WWWWW.WWWWWWWWWW......WWW...WW....WW........WWWWWWWWWWW............L..LLLLLLL.",
+            "....kWWkk.kkWWkkkkk...kWWWkkWWWWWWWWWWWWk........WWWWWW.WW..WW..WW.....WWW....WWWWWWWW........WW.......WW...........LL......L...",
+            "..kkkWWWWkWWWWWWWWk...kkWkkkkkkkkWWkkkkkk........WWWW.W.WWWWWWWWWW......W..W..WW....WW........WWWWWWWWWWW..........L.L......L...",
+            ".kWWkWWWWWWWWWWWWWk....kkk..kWWWWWWWWWWk.........W.WW...WW..WW..WW........WWW.WWWWWWWW........WW.......WW............L......L...",
+            ".kWWkWWWWWkkWWkkWWk.........kWWWWWWWWWWk...........WW...WWWWWWWWWW.......WWW..WWWWWWWW........WWWWWWWWWWW............L......L...",
+            ".kWWkWWkWWkkWWkkWWk.........kWWkkWWkkWWk...........WW....WWW.WWWW.......WWW...WWWWWWW..........WWW...WWW.............L......L...",
+            ".kWWkWWkWWkkWWkkWWk...kkkkkkkWWkkWWkkWWk...........WW..WWWW...WWWW.....WWW...WWWW..WWWW.....WWWWWW...WWWWWW..........L......L...",
+            ".kWWkWWkkkkkWWkkWWkkkkWWWWWkkWWWWWWWWWWk...........WW...WW......W.......W....WW......WW......WWW.......WWW...........L....LLL...",
+            ".kWWkWWkkWWWWWWWWWWWkkWWWWWkkWWWWWWWWWWk........................................................................................",
+            "..kkkWWkkWWWWWWWWWWWkkkkkWWkkkkkWWWWkkk.........................................................................................",
+            "....kWWkkkkWWWWWkkkk....kWWk.kkWWWWWWk..........................................................................................",
+            "....kWWk..kWWWWWk.......kWWk.kWWWWWWWWk....................................CCCCCCCCCCC..............CC........CCCCCCC...........",
+            "....kWWk.kWWWkWWWk......kWWkkWWWkWWkWWWk........Y..........................C....C............CCCC..C..CC......C..C..C.CCCCC.....",
+            "....kWWkk.WWW.WWW.k.....kWWkWWWkkWWkkWWWk..Y...YY.......Y......Y...........CCCCCCCCCC........C..CCC.C..CC.....C..C..C...C.......",
+            "....kWWkkWWWk.kWWWkk..kkWWWWkWkkkWWkkkWk....Y..YYYYYYY..Y......Y...........C....C............C..C.CCCCCC......C..C..C...C.......",
+            "....kWWkWWWk...kWWWk.kkWWWWWWkkkkkkkkkkk.....YYY..Y..Y..Y..YYYYYYY.........CCCCCCCCCC........C..C.C....C......CCCCCCC...C.......",
+            "....kWWWWWk.....kWWWkkWWWkWWWWWWWWWWWWWWk.....Y...Y.YY..Y......Y...........C....C............C..C.CCCCCC......C..C..C...C.......",
+            "....kWWkWkk.....kkWk.kkWk.k.WWWWWWWWWWWWk.........Y.Y...Y......Y...........CCCCCCCCCCC.......C..C.C....C......C..C..C...C.......",
+            ".....kk.kk........k....k....kkkkkkkkkkkk.........YYY....Y.....YY.....................C.......CCCC.CCCCCC......C..C..C...C.......",
+            ".............................................Y..YYYY....Y..YYYYY...........C.C.C..C..C.......C....C..C..C.....C..C..C...C.......",
+            "............................................Y...Y..YY...Y..Y...YY.........C..C..C..C.C............C..CCC......CCCCCCC...C.......",
+            "...........................................Y...Y....Y...Y..Y...Y.Y........C..C..C....C...........CCCC.CC......C.....C...C.......",
+            "..............................................Y......Y..Y..YYYYY.................CCCCC..........CCC....CC............CCCC.......",
+            "................................................................................................................................"
+          ]
+        },
+        "rapid-line": {
+          "content": {
+            "type": "快速",
+            "line": "横須賀線-総武線",
+            "lineEn": "Yokosuka Line-Sōbu Line",
+            "language": "ja+en"
+          },
+          "seconds": null,
+          "source": ["odekake"],
+          "zones": [
+            { "rect": [0, 0, 42, 32], "color": "d93c14" },
+            { "rect": [42, 18, 86, 14], "color": "02050c", "to": "0c3fb0" }
+          ],
+          "dots": [
+            "................................................................................................................................",
+            "................................................................................................................................",
+            "................................................................................................................................",
+            ".............................................W...W.W....W.WWWWWW..W..........W...W............W....W.W.........W......W...W.....",
+            ".............................................W..WWWWW...W....W...WWWW.WWWW..WW..WWWWW.........W....W.W....WWWW.W.W...WW..WWWWW..",
+            ".............................................W...W.W...W....W.....W.W.W..W..W...W...W........W....W...W........W..W..W...W...W..",
+            ".....kkk....kkk.......kkk.......kkkk.......WWWW.WWWWW..W..WWWWWW.WW.W.W..W.W..W.W...W.......W..W..W...W........W....W..W.W...W..",
+            "....WWWk...kWWk......kkWkk..kkkkkWWkkkkkk....W....W...W.W.W....W.W.WW.WWWW..WWW.WWWWW........WWW.W..W..W.WWWWWWWWWW..WWW.WWWWW..",
+            "....kWWk...kWWk......kWWWkkkWWWWWWWWWWWWk...WW..WWWWW...W.W....W.............W..W...W.........W.....W.W........W......W..W...W..",
+            "....kWWkk.kkWWkkkkk...kWWWkkWWWWWWWWWWWWk...WWW.W.W.W..W..WWWWWW..WWWWWWW...W.WWW...W........W.WW..W..W.....W..W.....W.WWW...W..",
+            "..kkkWWWWkWWWWWWWWk...kkWkkkkkkkkWWkkkkkk...WWWWW.W.W..W..W....W..W.....W..WWWWWWWWWW..WWWW.WWWWW..WWWWW..W.W..WW...WWWWWWWWWW..",
+            ".kWWkWWWWWWWWWWWWWk....kkk..kWWWWWWWWWWk...WWW.WWWWWW.W...W....W..WWWWWWW....W.W..W...........W.W.WWW..W..W.WWW.W.....W.W..W....",
+            ".kWWkWWWWWkkWWkkWWk.........kWWWWWWWWWWk...WWW..W.W.W...W.WWWWWW..W.....W...WWW.WWWW.W.......WWW..........W.W...W....WWW.WWWW.W.",
+            ".kWWkWWkWWkkWWkkWWk.........kWWkkWWkkWWk...W.W..W.W.W...W.W....W..WWWWWWW..WWW.W.WWWW.......WWW.W..W.W.W..W.W...W...WWW.W.WWWW..",
+            ".kWWkWWkWWkkWWkkWWk...kkkkkkkWWkkWWkkWWk.....W..WWWWW..W..W....W..W.....W..W.W.W.WWW........W.W.W..W.W.W..W.W...W.W.WWW.W.WWW...",
+            ".kWWkWWkkkkkWWkkWWkkkkWWWWWkkWWWWWWWWWWk.....W...W.W...W..WWWWWW..WWWWWWW..W.W..WWWWW.......W.W..W.W...W..W.WWW.W.W.W.W..WWWWW..",
+            ".kWWkWWkkWWWWWWWWWWWkkWWWWWkkWWWWWWWWWWk.....W..WW.WW.W....W..W....WW.WW...W.W..W.W.W.......W.W..W.W..W...WWW...W.W.W.W.WW.W.WW.",
+            "..kkkWWkkWWWWWWWWWWWkkkkkWWkkkkkWWWWkkk......W..W...W.W...W....W.WW.....WW...W.W.WW..W........W..W.WWWW..WW.....WW....W.W.WW..W.",
+            "....kWWkkkkWWWWWkkkk....kWWk.kkWWWWWWk..........................................................................................",
+            "....kWWk..kWWWWWk.......kWWk.kWWWWWWWWk.........................................................................................",
+            "....kWWk.kWWWkWWWk......kWWkkWWWkWWkWWWk........................................................................................",
+            "....kWWkk.WWW.WWW.k.....kWWkWWWkkWWkkWWWk.......................................................................................",
+            "....kWWkkWWWk.kWWWkk..kkWWWWkWkkkWWkkkWk...C.C.....C...............C........C...C...............CCC.CCC.C........C...C..........",
+            "....kWWkWWWk...kWWWk.kkWWWWWWkkkkkkkkkkk...C.C.....C...............C........C...................C.......C........C..............",
+            "....kWWWWWk.....kWWWkkWWWkWWWWWWWWWWWWWWk..C.C.CCC.C.C.CCC.CCC.C.C.C.C.CCC..C..CC..CCC.CCC......C...CCC.CCC.C.C..C..CC..CCC.CCC.",
+            "....kWWkWkk.....kkWk.kkWk.k.WWWWWWWWWWWWk..CCC.C.C.CCC.C.C.C...C.C.CCC...C..C...C..C.C.C.C......CCC.C.C.C.C.C.C..C...C..C.C.C.C.",
+            ".....kk.kk........k....k....kkkkkkkkkkkk...CCC.C.C.CC..C.C.CCC.C.C.CC..CCC..C...C..C.C.CCC..CC....C.C.C.C.C.C.C..C...C..C.C.CCC.",
+            "............................................C..C.C.CCC.C.C...C.C.C.CCC.C.C..C...C..C.C.C..........C.C.C.C.C.C.C..C...C..C.C.C...",
+            "............................................C..CCC.C.C.CCC.CCC.CCC.C.C.CCC..CC.CCC.C.C.CCC......CC..CCC.CCC.CCC..CC.CCC.C.C.CCC.",
+            "................................................................................................................................",
+            "................................................................................................................................",
+            "................................................................................................................................"
+          ]
+        },
+        "rapid-sobu-line": {
+          "content": {
+            "type": "快速",
+            "line": "総武本線",
+            "lineEn": "Sōbu Line",
+            "language": "ja+en"
+          },
+          "seconds": null,
+          "source": ["led-gif"],
+          "zones": [
+            { "rect": [0, 0, 42, 32], "color": "d93c14" },
+            { "rect": [42, 18, 86, 14], "color": "02050c", "to": "0c3fb0" }
+          ],
+          "dots": [
+            "................................................................................................................................",
+            "................................................................................................................................",
+            "................................................................................................................................",
+            ".....................................................W....WW.WW..............WW.WW...........WW............W......WW............",
+            "....................................................WWW...WW.WWW.....WWWWWWW.WW.WWW..........WW...........WWW..WWWWWWWW.........",
+            "...................................................WWW...WW...WWW....WWWWWWW.WW..WW...WWWWWWWWWWWWWWWW...WWW...WWWWWWWW.........",
+            ".....kkk....kkk.......kkk.......kkkk...............WWWWWWW.WW.WWWW...........WW.......WWWWWWWWWWWWWWWW...WWWWW.WW....WW.........",
+            "....WWWk...kWWk......kkWkk..kkkkkWWkkkkkk.........WWW.WW.W.WW...W...WWWWWWWWWWWWWWW.........WWWW........WWW.WW.WWWWWWWW.........",
+            "....kWWk...kWWk......kWWWkkkWWWWWWWWWWWWk..........WWWW...WWWWW.....WWWWWWWWWWWWWWW........WWWWWW........WWWW..WW....WW.........",
+            "....kWWkk.kkWWkkkkk...kWWWkkWWWWWWWWWWWWk...........WW.W..WW..WW........WW...WW...........WWWWWWWW........WW.W.WWWWWWWW.........",
+            "..kkkWWWWkWWWWWWWWk...kkWkkkkkkkkWWkkkkkk.........WWWWWWWWWWWWWWW....WW.WW...WW..........WWWWWWWWWW.....WWWWWW....WW............",
+            ".kWWkWWWWWWWWWWWWWk....kkk..kWWWWWWWWWWk..........WWWWWWWWWWW..WW....WW.WWWW.WWW.........WWW.WW.WWW.....WWWWWWWWWWWWW.W.........",
+            ".kWWkWWWWWkkWWkkWWk.........kWWWWWWWWWWk............WW......WW.......WW.WWWW.WWW........WWW..WW..WWW......WW..WWWWWWWWWW........",
+            ".kWWkWWkWWkkWWkkWWk.........kWWkkWWkkWWk..........WWWWWWW.WWWW..WW...WW.WW....WWW......WWW.W.WW...WWW...WWWWWW..WWWWWWW.........",
+            ".kWWkWWkWWkkWWkkWWk...kkkkkkkWWkkWWkkWWk..........WWWWWWWWWW.W.WWW...WW.WW..W.WWW.WW..WWW.WWWWWWWW.WWW..WWWWWW.WWWWWWW..........",
+            ".kWWkWWkkkkkWWkkWWkkkkWWWWWkkWWWWWWWWWWk..........WWWW.WWWWW...W.W...WW.WWWWW.WWW.WW...W..WWWWWWWW..W...WWWW.W.WW.WWWWW.........",
+            ".kWWkWWkkWWWWWWWWWWWkkWWWWWkkWWWWWWWWWWk..........W.WW..W.WWWWWW....WWWWWWWWW..WWWWW.........WW.........W.WW..WW..WW.WWW........",
+            "..kkkWWkkWWWWWWWWWWWkkkkkWWkkkkkWWWWkkk.............WW....WWWWWW....WWWWWWW.....WWWW.........WW...........WW..W..WWW..WW........",
+            "....kWWkkkkWWWWWkkkk....kWWk.kkWWWWWWk..........................................................................................",
+            "....kWWk..kWWWWWk.......kWWk.kWWWWWWWWk.........................................................................................",
+            "....kWWk.kWWWkWWWk......kWWkkWWWkWWkWWWk........................................................................................",
+            "....kWWkk.WWW.WWW.k.....kWWkWWWkkWWkkWWWk.......................................................................................",
+            "....kWWkkWWWk.kWWWkk..kkWWWWkWkkkWWkkkWk....................CCCCC..CCC..C...............C......C................................",
+            "....kWWkWWWk...kWWWk.kkWWWWWWkkkkkkkkkkk....................C...C.......C...............C.......................................",
+            "....kWWWWWk.....kWWWkkWWWkWWWWWWWWWWWWWWk...................CC.....CCC..CCCC..C...C.....C.....CC..CCCCC..CCC....................",
+            "....kWWkWkk.....kkWk.kkWk.k.WWWWWWWWWWWWk...................CCCCC.CC.CC.CC.CC.C...C.....C......C..CC.CC.CC.CC...................",
+            ".....kk.kk........k....k....kkkkkkkkkkkk.......................CC.C...C.C...C.C...C.....C......C..C...C.CCCCC...................",
+            "............................................................C...C.CC.CC.CC.CC.CC.CC.....C......C..C...C.CC......................",
+            "............................................................CCCCC..CCC..CCCC...CCCC.....CCCCC.CCC.C...C..CCCC...................",
+            "................................................................................................................................",
+            "................................................................................................................................",
+            "................................................................................................................................"
+          ]
+        },
+        "rapid-sakura-next": {
+          "content": { "type": "快速", "destination": "佐倉", "next": "都賀", "language": "ja" },
+          "seconds": null,
+          "source": ["led-gif"],
+          "zones": [
+            { "rect": [0, 0, 42, 32], "color": "d93c14" },
+            { "rect": [42, 18, 86, 14], "color": "02050c", "to": "0c3fb0" }
+          ],
+          "dots": [
+            "................................................................................................................................",
+            "...........................................................WW....WW........................WWWW.................................",
+            "...........................................................WW....WW......................WWWWWWWW...............................",
+            "..........................................................WWW.WWWWWWWWWW...............WWWW....WWWW.............................",
+            "..........................................................WWW.WWWWWWWWWW.............WWWWWWWWWWWWWWWW.................L.........",
+            ".........................................................WWW....WW...................WWWW.........WWW................L...LLLLL..",
+            ".....kkk....kkk.......kkk.......kkkk.....................WWW...WWW.....................WWWWWWWWWWWW.................L...........",
+            "....WWWk...kWWk......kkWkk..kkkkkWWkkkkkk...............WWWW..WWWW.....................WW........WW................L..L.........",
+            "....kWWk...kWWk......kWWWkkkWWWWWWWWWWWWk...............WWWW..WWWWWWWWW................WWWWWWWWWWWW..................L..LLLLLLL.",
+            "....kWWkk.kkWWkkkkk...kWWWkkWWWWWWWWWWWWk...............W.WW.WWWWWWWWWW................WW........WW.................LL......L...",
+            "..kkkWWWWkWWWWWWWWk...kkWkkkkkkkkWWkkkkkk.................WW.WWW..WW...................WWWWWWWWWWWW................L.L......L...",
+            ".kWWkWWWWWWWWWWWWWk....kkk..kWWWWWWWWWWk..................WWWWW...WW..................WWW............................L......L...",
+            ".kWWkWWWWWkkWWkkWWk.........kWWWWWWWWWWk..................WW.W....WW..................WWWWWWWWWWWWW..................L......L...",
+            ".kWWkWWkWWkkWWkkWWk.........kWWkkWWkkWWk..................WW......WW..W...............WWWWW......WW..................L......L...",
+            ".kWWkWWkWWkkWWkkWWk...kkkkkkkWWkkWWkkWWk..................WW.WWWWWWWWWWW.............WWW.WWWWWWWWWW..................L......L...",
+            ".kWWkWWkkkkkWWkkWWkkkkWWWWWkkWWWWWWWWWWk..................WW.WWWWWWWWWWW..............WW.WW......WW..................L....LLL...",
+            ".kWWkWWkkWWWWWWWWWWWkkWWWWWkkWWWWWWWWWWk........................................................................................",
+            "..kkkWWkkWWWWWWWWWWWkkkkkWWkkkkkWWWWkkk.........................................................................................",
+            "....kWWkkkkWWWWWkkkk....kWWk.kkWWWWWWk..................................................................C.......................",
+            "....kWWk..kWWWWWk.......kWWk.kWWWWWWWWk...........................................C.....CCCC..........CCCCCC.CCCCC..............",
+            "....kWWk.kWWWkWWWk......kWWkkWWWkWWkWWWk........Y...............................CCCCC.C.C..C...........CC..C.C...C..............",
+            "....kWWkk.WWW.WWW.k.....kWWkWWWkkWWkkWWWk..Y...YY.......Y......Y..................C..C..C.C............C..CC.CCCCC..............",
+            "....kWWkkWWWk.kWWWkk..kkWWWWkWkkkWWkkkWk....Y..YYYYYYY..Y......Y..................C.C...CC............C.........................",
+            "....kWWkWWWk...kWWWk.kkWWWWWWkkkkkkkkkkk.....YYY..Y..Y..Y..YYYYYYY.............CCCCCCCC.CCC.............CCCCCCCCC...............",
+            "....kWWWWWk.....kWWWkkWWWkWWWWWWWWWWWWWWk.....Y...Y.YY..Y......Y.................CC.....C.CC............C.......C...............",
+            "....kWWkWkk.....kkWk.kkWk.k.WWWWWWWWWWWWk.........Y.Y...Y......Y................CCCCCC..C.CC............CCCCCCCCC...............",
+            ".....kk.kk........k....k....kkkkkkkkkkkk.........YYY....Y.....YY...............C.C...C..C..C............C.......C...............",
+            ".............................................Y..YYYY....Y..YYYYY.................CCCCC..C..C............CCCCCCCCC...............",
+            "............................................Y...Y..YY...Y..Y...YY................C...C..CCCC............C.......C...............",
+            "...........................................Y...Y....Y...Y..Y...Y.Y...............CCCCC..C...............CCCCCCCCC...............",
+            "..............................................Y......Y..Y..YYYYY.................C...C..C..............CCCC...CCCC..............",
+            "................................................................................................................................"
+          ]
+        },
+        "rapid-sakura-next-en": {
+          "content": {
+            "type": "Rapid",
+            "destination": "Sakura",
+            "next": "Tsuga",
+            "language": "en"
+          },
+          "seconds": null,
+          "source": ["led-gif"],
+          "zones": [
+            { "rect": [0, 0, 42, 32], "color": "d93c14" },
+            { "rect": [42, 18, 86, 14], "color": "02050c", "to": "0c3fb0" }
+          ],
+          "dots": [
+            "................................................................................................................................",
+            "................................................................................................................................",
+            ".......................................................................WWWWWW...........WW......................................",
+            "......................................................................WWWWWWW...........WW......................................",
+            "......................................................................WWW..WW...........WW......................................",
+            "...........................................LLLLL......................WW........WWWWWW..WW...WWW.WW....WW.WWWWW..WWWWWW.........",
+            "...........................................LLLLL......................WWWW......WWWWWWW.WW..WWW..WW....WW.WWWWW..WWWWWWW........",
+            "...........................................LL.....LLLL..LLLLL..........WWWWW....WW..WWW.WW.WWW...WW....WW.WWWW...WW..WWW........",
+            "...........................................LL....LLLLLL.LLLLL...........WWWWW...WWWWWWW.WWWWW....WW....WW.WWW....WWWWWWW........",
+            ".kkkkkkkk...................kkkk.....kkkk..LLLLL.LLLLLL.LLLL..............WWWW.WWWWWWWW.WWWW.....WW....WW.WW....WWWWWWWW........",
+            ".kWWWWWWkk..................kWWk.....kWWk..LLLLL.LL..LL.LLL.................WW.WWWW..WW.WWWWW....WW...WWW.WW....WWWW..WW........",
+            ".kWWWWWWWkk.................kWWk.....kWWk..LL....LLLLLL.LL............WW...WWW.WW...WWW.WW.WWW...WWW.WWWW.WW....WW...WWW........",
+            ".kWWkkkWWWkkkkkkkk.kkkkkkkkkkkkk.kkkkkWWk..LL....LLLLLL.LL............WWWWWWWW.WWWWWWWW.WW..WWW..WWWWWWWW.WW....WWWWWWWW........",
+            ".kWWk.kkWWkkWWWWWkkkWWWWWWkkWWWkkkWWWWWWk..LL.....LLLL..LL............WWWWWWW...WWWWWWW.WW...WWW..WWWWWWW.WW.....WWWWWWW........",
+            ".kWWkkkWWWkkWWWWWWkkWWWWWWWkWWWkkWWWWWWWk.......................................................................................",
+            ".kWWWWWWWkkWWkkkWWkkWWWkWWWWkWWkkWWWkWWWk.......................................................................................",
+            ".kWWWWWWkkkWWWWWWWkkWWWWWWWkkWWkkWWWWWWWk.......................................................................................",
+            ".kWWkWWWk.kWWWWWWWkkWWkWkWWkkWWkkWWkWkWWk.......................................................................................",
+            ".kWWkkWWkkkWWWkkWWkkWWWWWWWkkWWkkWWWWWWWk.......................................................................................",
+            ".kWWkkkWWkkWWkkWWWkkWWWkWWWWkWWkWWWWkWWWk.......................................................................................",
+            ".kWWk.kWWWkWWWWWWWkkWWWWWWWkWWWWkWWWWWWWk...YY....Y...............Y...............CCCCCCC.......................................",
+            ".kWWk.kkWWkWWWWWWWkkWWWWWWWkWWWWkkWWWWWWk...YYY...Y...............Y..................C..........................................",
+            ".kkkk..kkkkkkkkkkkkkWWkkkkkkkkkkkkkkkkkkk...YYYY..Y..YYYY..Y...Y.YYYY................C...CCCCC.C...C..CCCCC.CCCCC...............",
+            "...................kWWk.....................Y.YY..Y.YY..YY.YY.YY..Y..................C...C..CC.C...C.CC..CC.CC.CC...............",
+            "...................kWWk.....................Y.YYY.Y.Y....Y..YYY...Y..................C...CC....C...C.C....C.....C...............",
+            "...................kkkk.....................Y..YY.Y.YYYYYY...Y....Y..................C...CCCCC.C...C.C....C.CCCCC...............",
+            "............................................Y...YYY.Y.......YYY...Y..................C......CC.C...C.C....C.CC..C...............",
+            "............................................Y...YYY.YY..YY.YY.YY..YY.................C...CC..C.CC.CC.CC..CC.C..CC...............",
+            "............................................Y....YY..YYYYY.Y...Y...YY................C...CCCCC..CCCC..CCCCC.CCCCC...............",
+            "........................................................................................................CCC.....................",
+            "......................................................................................................CCCC......................",
+            "................................................................................................................................"
+          ]
+        },
+        "local-yokosuka-line": {
+          "content": {
+            "type": "普通",
+            "line": "横須賀線",
+            "lineEn": "Yokosuka Line",
+            "language": "ja+en"
+          },
+          "seconds": null,
+          "source": ["traicy"],
+          "zones": [
+            { "rect": [0, 0, 42, 32], "color": "067a3c" },
+            { "rect": [42, 18, 86, 14], "color": "02050c", "to": "0c3fb0" }
+          ],
+          "dots": [
+            "................................................................................................................................",
+            "................................................................................................................................",
+            ".........................................................................................WW.....................................",
+            "....................................................WW.....WW..WW.......W..WWWWWWWWWW..WWWWWWW.WWWWWWW.....W......WW............",
+            "....................................................WW...WWWWWWWWWW....WWW.WWWWWWWWWW....WW.WW.WW...WW....WWW..WWWWWWWW.........",
+            "....................................................WW...WWWWWWWWWW...WWW......WW.......WW..WW.WW...WW...WWW...WWWWWWWW.........",
+            "......kkk....kkkk..........kkkkkkkkkkkkk..........WWWWWW...WW..WW....WWW....WWWWWWWW...WWW.WWW.WWWWWWW...WW.WW.WW....WW.........",
+            ".....kWWWk..kWWWk.....kkk..kWWWWWWWWWWWk..........WWWWWW.WWWWWWWWWW...W..W..WWWWWWWW....W...............WWW.WW.WWWWWWWW.........",
+            "..kkkkWWWWkk.WW.kkkk.kkWk..kWWWWWWWWWWWk...........WWWW..WWWWWWWWWW.....WWW.WW....WW.....WWWWWWWWWWW.....WWWW..WW....WW.........",
+            "..kWWWWWWWWWWWWWWWWk.kWWWk.kkWWWkkkWWWkk...........WWWW......WW........WWW..WWWWWWWW.....WW.......WW......WW.W.WWWWWWWW.........",
+            "..kWWWWWWWWWWWWWWWWk.kkWWWk.kkWWWkWWWk............WWWWWW.WWWWWWWWWW...WWW...WW....WW.....WWWWWWWWWWW.....WWWWW....WW............",
+            "..kkWkkkWWkkWWkkkWkk..kkWkkkkkkWWWWWkkkk..........WWWWWW.WW..WW..WW..WWW....WWWWWWWW.....WW.......WW....WWWW.WWWWWWWW.W.........",
+            "..kWWWkkWWkkWWkkWWWk....kk.kWWWWWWWWWWWWk.........WWWW.W.WWWWWWWWWW...W..W..WW....WW.....WWWWWWWWWWW......WW..WWWWWWWWWW........",
+            "..kkWWWkWWkkWWkWWWkk.......kWWWWWWWWWWWWk.........W.WW...WW..WW..WW.....WWW.WWWWWWWW.....WW.......WW....WWWWW...WWWWWWW.........",
+            ".kkkkWkkWWkkWWkkWkkkkkkkkkkkWWkkkWWkkkWWk...........WW...WWWWWWWWWW....WWW..WWWWWWWW.....WWWWWWWWWWW....WWWW.W..W.WWWW..........",
+            ".kWWWWWWWWWWWWWWWWWWkkWWWWWkWWWWWWWWWWWWk...........WW...WWWW.WWWW....WWW...WWWWWWWW......WWW...WWW.....W.WW.W.WW.WW.WW.........",
+            ".kWWWWWWWWWWWWWWWWWWkkWWWWWkWWWWWWWWWWWWk...........WW..WWWW...WWWW..WWW...WWWW..WWWW..WWWWWW...WWWWWW..W.WW..WW..WW.WWW........",
+            ".kkkkkkkkkkkkkkkkkkkk.kkkWWkWWkkkWWkkkWWk...........WW...WW.....WW....W....WWW....WWW...WWW.......WWW.....WW..W..WW...W.........",
+            "....kWWWWWWWWWWWWk......kWWkWWWWWWWWWWWWk.......................................................................................",
+            "....kWWWWWWWWWWWWk......kWWkWWWWWWWWWWWWk.......................................................................................",
+            "....kWWkkkkkkkkWWk......kWWkWWkkkWWkkkWWk.......................................................................................",
+            "....kWWWWWWWWWWWWk......kWWkWWk.kWWkWWWWk.......................................................................................",
+            "....kWWWWWWWWWWWWk.....kWWWWWWk.kWWkWWWW..........C.....C.......C.....................C............C......C.....................",
+            "....kWWkkkkkkkkWWk....kWWWWWWWkkkkkkkkkk..........CC...CC.......C.....................C............C............................",
+            "....kWWWWWWWWWWWWk...kWWWkWWWWWWWWWWWWWWk..........CC.CC...CCC..C..C..CCC..CCCC.C...C.C..C.CCCC....C.....CC..CCCC...CCC.........",
+            "....kWWWWWWWWWWWWk....kWk...WWWWWWWWWWWWk...........C.C...CC.CC.C.C..CC.CC.C....C...C.C.C.....C....C......C..CC.CC.CC.CC........",
+            ".....kkkkkkkkkkkk......k.....kkkkkkkkkkk............CCC...C...C.CC...C...C.CCCC.C...C.CC...CCCC....C......C..C...C.CCCCC........",
+            ".....................................................C....CC.CC.C.C..CC.CC....C.CC.CC.C.C..C..C....C......C..C...C.CC...........",
+            ".....................................................C.....CCC..C..C..CCC..CCCC..CC.C.C..C.CCCC....CCCCC.CCC.C...C..CCCC........",
+            "................................................................................................................................",
+            "................................................................................................................................",
+            "................................................................................................................................"
+          ]
+        },
+        "local-kurihama-next": {
+          "content": { "type": "普通", "destination": "久里浜", "next": "新橋", "language": "ja" },
+          "seconds": null,
+          "source": ["traicy"],
+          "zones": [
+            { "rect": [0, 0, 42, 32], "color": "067a3c" },
+            { "rect": [42, 18, 86, 14], "color": "02050c", "to": "0c3fb0" }
+          ],
+          "dots": [
+            "................................................................................................................................",
+            ".......................................................WW...................................WW.......WWWW.......................",
+            "......................................................WWW..............WWWWWWWWWWWW.........WWWW.WWWWWWWW.......................",
+            "......................................................WWWWWWWW.........WWWWWWWWWWWW...........WW.WWWWWW.........................",
+            ".....................................................WWWWWWWWW.........WW...WW...WW........WW....WW...................L.........",
+            "....................................................WWWW..WWWW.........WWWWWWWWWWWW........WWWW..WWWWWWWWW...........L...LLLLL..",
+            "......kkk....kkkk..........kkkkkkkkkkkkk............WWW...WWW..........WWWWWWWWWWWW..........WW..WWWWWWWWW..........L...........",
+            ".....kWWWk..kWWWk.....kkk..kWWWWWWWWWWWk...........WWW....WWW..........WW...WW...WW..............WW...WW...........L..L.........",
+            "..kkkkWWWWkk.WW.kkkk.kkWk..kWWWWWWWWWWWk..........WWW....WWW...........WWWWWWWWWWWW..........W...WW...WW.............L..LLLLLLL.",
+            "..kWWWWWWWWWWWWWWWWk.kWWWk.kkWWWkkkWWWkk...........W....WWWW...........WWWWWWWWWWWW..........WW.WWWWWWWWWW..........LL......L...",
+            "..kWWWWWWWWWWWWWWWWk.kkWWWk.kkWWWkWWWk..................WWWW................WW...............WW.WWWWWWWWWW.........L.L......L...",
+            "..kkWkkkWWkkWWkkkWkk..kkWkkkkkkWWWWWkkkk...............WWWWWW..........WWWWWWWWWWWW.........WWW...W...W..............L......L...",
+            "..kWWWkkWWkkWWkkWWWk....kk.kWWWWWWWWWWWWk............WWWW.WWWW.........WWWWWWWWWWWW.........WW...WWW.WWW.............L......L...",
+            "..kkWWWkWWkkWWkWWWkk.......kWWWWWWWWWWWWk..........WWWWW...WWWW.............WW.............WWW..WWW...WWW............L......L...",
+            ".kkkkWkkWWkkWWkkWkkkkkkkkkkkWWkkkWWkkkWWk.........WWWWW.....WWWWW.....WWWWWWWWWWWWWW.......WWW.WWW.....WWW...........L......L...",
+            ".kWWWWWWWWWWWWWWWWWWkkWWWWWkWWWWWWWWWWWWk..........WWW.......WWW......WWWWWWWWWWWWWW........W...W.......W............L....LLL...",
+            ".kWWWWWWWWWWWWWWWWWWkkWWWWWkWWWWWWWWWWWWk.......................................................................................",
+            ".kkkkkkkkkkkkkkkkkkkk.kkkWWkWWkkkWWkkkWWk.......................................................................................",
+            "....kWWWWWWWWWWWWk......kWWkWWWWWWWWWWWWk.......................................................................................",
+            "....kWWWWWWWWWWWWk......kWWkWWWWWWWWWWWWk.........................................C....CCCC............C..CCCCCCCC..............",
+            "....kWWkkkkkkkkWWk......kWWkWWkkkWWkkkWWk.......Y..............................CCCCCC.CCC..............C.....C..................",
+            "....kWWWWWWWWWWWWk......kWWkWWk.kWWkWWWWk..Y...YY.......Y......Y................C...C.C..............CCCCCCCCCCCCC..............",
+            "....kWWWWWWWWWWWWk.....kWWWWWWk.kWWkWWWW....Y..YYYYYYY..Y......Y................CC.CC.C...............CC....C..C................",
+            "....kWWkkkkkkkkWWk....kWWWWWWWkkkkkkkkkk.....YYY..Y..Y..Y..YYYYYYY...............C.C..CCCCC...........CCC..CCCCCC...............",
+            "....kWWWWWWWWWWWWk...kWWWkWWWWWWWWWWWWWWk.....Y...Y.YY..Y......Y...............CCCCCC.C..C...........CCCCCC.C..C.C..............",
+            "....kWWWWWWWWWWWWk....kWk...WWWWWWWWWWWWk.........Y.Y...Y......Y..................C...C..C...........C.C.C..CCCC................",
+            ".....kkkkkkkkkkkk......k.....kkkkkkkkkkk.........YYY....Y.....YY...............CCCCCC.C..C...........C.C..CCCCCCCC..............",
+            ".............................................Y..YYYY....Y..YYYYY.................CCC..C..C.............C..C.CCCC.C..............",
+            "............................................Y...Y..YY...Y..Y...YY...............C.C.CC...C.............C..C.C..C.C..............",
+            "...........................................Y...Y....Y...Y..Y...Y.Y.............C..C..C...C.............C..C.CCCC.C..............",
+            "..............................................Y......Y..Y..YYYYY..............C...C.............................................",
+            "................................................................................................................................"
+          ]
+        }
+      }
+    },
+    "doorRight": {
+      "nodes": ["saloon_lcd_right"],
+      "material": "lcd_info",
+      "kind": "lcd",
+      "canvas": [1280, 720],
+      "default": "zushi-map",
+      "rotation": ["zushi-map"],
+      "rotationNote": "Japanese and English pages alternate; order and dwell time not found.",
+      "bind": {
+        "carNumber": "Upper right corner, 号車 or Car No. with a thin numeral. Left out of the baked frame because one car file serves several cars."
+      },
+      "frames": {
+        "zushi-map": {
+          "content": {
+            "type": "普通",
+            "destination": "横須賀",
+            "station": "逗子",
+            "stationNumber": "JO 06",
+            "time": "16:01",
+            "language": "ja header, en map"
+          },
+          "seconds": null,
+          "source": ["odekake"],
+          "elements": [
+            { "t": "rect", "box": [0, 0, 1280, 214], "color": "25282d" },
+            { "t": "rect", "box": [27, 15, 267, 53], "color": "f4f3ff", "radius": 4 },
+            {
+              "t": "text",
+              "s": "普",
+              "box": [89, 20, 46, 43],
+              "color": "3b3d37",
+              "font": "jp",
+              "slant": 0.12
+            },
+            {
+              "t": "text",
+              "s": "通",
+              "box": [185, 20, 46, 43],
+              "color": "3b3d37",
+              "font": "jp",
+              "slant": 0.12
+            },
+            {
+              "t": "text",
+              "s": "横須賀",
+              "box": [65, 101, 187, 58],
+              "color": "ffffff",
+              "font": "jp"
+            },
+            {
+              "t": "text",
+              "s": "ゆき",
+              "box": [233, 172, 58, 29],
+              "color": "ffffff",
+              "font": "jp"
+            },
+            { "t": "rect", "box": [309, 2, 55, 198], "color": "1f61e8" },
+            {
+              "t": "text",
+              "s": "ただいま",
+              "box": [382, 14, 163, 36],
+              "color": "ffffff",
+              "font": "jpr"
+            },
+            { "t": "symbol", "top": "JO", "bottom": "06", "box": [384, 98, 105] },
+            {
+              "t": "text",
+              "s": "16:01",
+              "box": [960, 13, 118, 36],
+              "color": "ffffff",
+              "font": "enl"
+            },
+            { "t": "text", "s": "逗", "box": [638, 66, 142, 137], "color": "ffffff", "font": "jp" },
+            { "t": "text", "s": "子", "box": [924, 66, 140, 137], "color": "ffffff", "font": "jp" },
+            { "t": "rect", "box": [0, 212, 1280, 508], "color": "e4e3fb" },
+            {
+              "t": "rect",
+              "box": [22, 464, 502, 75],
+              "color": "1272d4",
+              "to": "0b4ed0",
+              "along": "x"
+            },
+            { "t": "rect", "box": [633, 464, 558, 75], "color": "66658a" },
+            {
+              "t": "poly",
+              "points": [632, 461, 518, 461, 502, 501.5, 518, 542, 632, 542],
+              "color": "ffffff"
+            },
+            {
+              "t": "poly",
+              "points": [627, 464, 523, 464, 508, 501.5, 523, 539, 627, 539],
+              "color": "b0182c"
+            },
+            { "t": "disc", "at": [147, 501.5], "d": 60, "color": "ffffff" },
+            {
+              "t": "text",
+              "s": "10",
+              "box": [125, 485.5, 44, 32],
+              "color": "15161a",
+              "font": "en"
+            },
+            {
+              "t": "text",
+              "s": "Yokosuka",
+              "at": [153, 452],
+              "size": 37.5,
+              "color": "14141a",
+              "font": "en",
+              "rotate": -60
+            },
+            { "t": "symbol", "top": "JO", "bottom": "03", "box": [131, 547, 32] },
+            { "t": "disc", "at": [286, 501.5], "d": 60, "color": "ffffff" },
+            { "t": "text", "s": "7", "box": [275, 485.5, 22, 32], "color": "15161a", "font": "en" },
+            {
+              "t": "text",
+              "s": "Taura",
+              "at": [292, 452],
+              "size": 37.5,
+              "color": "14141a",
+              "font": "en",
+              "rotate": -60
+            },
+            { "t": "symbol", "top": "JO", "bottom": "04", "box": [270, 547, 32] },
+            { "t": "disc", "at": [426, 501.5], "d": 60, "color": "ffffff" },
+            { "t": "text", "s": "3", "box": [415, 485.5, 22, 32], "color": "15161a", "font": "en" },
+            {
+              "t": "text",
+              "s": "Higashi-Zushi",
+              "at": [432, 452],
+              "size": 37.5,
+              "color": "14141a",
+              "font": "en",
+              "rotate": -60
+            },
+            { "t": "symbol", "top": "JO", "bottom": "05", "box": [410, 547, 32] },
+            { "t": "disc", "at": [564, 501.5], "d": 27, "color": "ffffff" },
+            {
+              "t": "text",
+              "s": "Zushi",
+              "at": [570, 452],
+              "size": 37.5,
+              "color": "14141a",
+              "font": "en",
+              "rotate": -60
+            },
+            { "t": "symbol", "top": "JO", "bottom": "06", "box": [548, 547, 32] },
+            { "t": "disc", "at": [703, 501.5], "d": 27, "color": "d6c8fa" },
+            {
+              "t": "text",
+              "s": "Kamakura",
+              "at": [709, 452],
+              "size": 37.5,
+              "color": "6b6a86",
+              "font": "en",
+              "rotate": -60
+            },
+            { "t": "symbol", "top": "JO", "bottom": "07", "box": [687, 547, 32] },
+            { "t": "disc", "at": [842, 501.5], "d": 27, "color": "d6c8fa" },
+            {
+              "t": "text",
+              "s": "Kita-Kamakura",
+              "at": [848, 452],
+              "size": 37.5,
+              "color": "6b6a86",
+              "font": "en",
+              "rotate": -60
+            },
+            { "t": "symbol", "top": "JO", "bottom": "08", "box": [826, 547, 32] },
+            { "t": "disc", "at": [981, 501.5], "d": 27, "color": "d6c8fa" },
+            {
+              "t": "text",
+              "s": "Ōfuna",
+              "at": [987, 452],
+              "size": 37.5,
+              "color": "6b6a86",
+              "font": "en",
+              "rotate": -60
+            },
+            { "t": "symbol", "top": "JO", "bottom": "09", "box": [965, 547, 32] },
+            { "t": "disc", "at": [1120, 501.5], "d": 27, "color": "d6c8fa" },
+            {
+              "t": "text",
+              "s": "Totsuka",
+              "at": [1126, 452],
+              "size": 37.5,
+              "color": "6b6a86",
+              "font": "en",
+              "rotate": -60
+            },
+            { "t": "symbol", "top": "JO", "bottom": "10", "box": [1104, 547, 32] },
+            {
+              "t": "text",
+              "s": "min",
+              "box": [187, 490.5, 32, 18],
+              "color": "ffffff",
+              "font": "enr"
+            },
+            { "t": "mark", "s": "", "box": [649, 583, 15], "color": "17171d", "shape": "train" },
+            {
+              "t": "text",
+              "s": "Enoshima-",
+              "at": [666, 596],
+              "size": 17,
+              "color": "17171d",
+              "font": "enm"
+            },
+            {
+              "t": "text",
+              "s": "Dentetsu Line",
+              "at": [666, 612],
+              "size": 17,
+              "color": "17171d",
+              "font": "enm"
+            },
+            { "t": "mark", "s": "JT", "box": [927, 583, 15], "color": "e87a1e", "shape": "box" },
+            {
+              "t": "text",
+              "s": "Tōkaidō Line",
+              "at": [944, 596],
+              "size": 17,
+              "color": "17171d",
+              "font": "enm"
+            },
+            { "t": "mark", "s": "JK", "box": [927, 603, 15], "color": "1f8fd8", "shape": "box" },
+            {
+              "t": "text",
+              "s": "Negishi Line",
+              "at": [944, 616],
+              "size": 17,
+              "color": "17171d",
+              "font": "enm"
+            },
+            { "t": "mark", "s": "", "box": [927, 623, 15], "color": "17171d", "shape": "train" },
+            {
+              "t": "text",
+              "s": "Shōnan",
+              "at": [944, 636],
+              "size": 17,
+              "color": "17171d",
+              "font": "enm"
+            },
+            {
+              "t": "text",
+              "s": "Monorail Line",
+              "at": [944, 652],
+              "size": 17,
+              "color": "17171d",
+              "font": "enm"
+            },
+            { "t": "mark", "s": "JT", "box": [1066, 583, 15], "color": "e87a1e", "shape": "box" },
+            {
+              "t": "text",
+              "s": "Tōkaidō Line",
+              "at": [1083, 596],
+              "size": 17,
+              "color": "17171d",
+              "font": "enm"
+            },
+            { "t": "mark", "s": "", "box": [1066, 603, 15], "color": "17171d", "shape": "train" },
+            {
+              "t": "text",
+              "s": "Yokohama",
+              "at": [1083, 616],
+              "size": 17,
+              "color": "17171d",
+              "font": "enm"
+            },
+            {
+              "t": "text",
+              "s": "Subway",
+              "at": [1083, 632],
+              "size": 17,
+              "color": "17171d",
+              "font": "enm"
+            },
+            {
+              "t": "text",
+              "s": "Blue Line",
+              "at": [1083, 648],
+              "size": 17,
+              "color": "17171d",
+              "font": "enm"
+            },
+            {
+              "t": "text",
+              "s": "Transfer and waiting times are not included. Times may differ by train. In the part of journey, time is not shown.",
+              "box": [543, 695, 718, 16],
+              "color": "17171d",
+              "font": "enm"
+            }
+          ]
+        },
+        "kinshicho-map-en": {
+          "content": {
+            "type": "Rapid",
+            "destination": "Tōkyō",
+            "station": "Kinshichō",
+            "stationNumber": "JO 22",
+            "time": "14:29",
+            "language": "en"
+          },
+          "seconds": null,
+          "source": ["door-kinshicho"],
+          "elements": [
+            { "t": "rect", "box": [0, 0, 1280, 214], "color": "25282d" },
+            { "t": "rect", "box": [27, 20, 275, 57], "color": "f4f3ff", "radius": 4 },
+            {
+              "t": "text",
+              "s": "Rapid",
+              "box": [78, 30, 170, 45],
+              "color": "1f61e8",
+              "font": "en",
+              "slant": 0.18
+            },
+            { "t": "text", "s": "for", "box": [17, 105, 40, 25], "color": "c9cad6", "font": "enr" },
+            {
+              "t": "text",
+              "s": "Tōkyō",
+              "box": [107, 134, 122, 36],
+              "color": "ffffff",
+              "font": "enm"
+            },
+            { "t": "rect", "box": [306, 7, 55, 203], "color": "1f61e8" },
+            {
+              "t": "text",
+              "s": "Now stopping at",
+              "box": [376, 20, 381, 44],
+              "color": "ffffff",
+              "font": "enm"
+            },
+            { "t": "symbol", "top": "JO", "bottom": "22", "box": [384, 104, 105] },
+            {
+              "t": "text",
+              "s": "14:29",
+              "box": [954, 20, 128, 38],
+              "color": "ffffff",
+              "font": "enl"
+            },
+            {
+              "t": "text",
+              "s": "Kinshichō",
+              "box": [528, 90, 672, 103],
+              "color": "ffffff",
+              "font": "en"
+            },
+            { "t": "rect", "box": [0, 212, 1280, 508], "color": "e4e3fb" },
+            { "t": "rect", "box": [89, 464, 548, 75], "color": "66658a" },
+            { "t": "rect", "box": [747, 464, 502, 75], "color": "0b48d8" },
+            {
+              "t": "poly",
+              "points": [641, 461, 753, 461, 769, 501.5, 753, 542, 641, 542],
+              "color": "ffffff"
+            },
+            {
+              "t": "poly",
+              "points": [645, 464, 748, 464, 763, 501.5, 748, 539, 645, 539],
+              "color": "b0182c"
+            },
+            { "t": "disc", "at": [157, 501.5], "d": 27, "color": "d6c8fa" },
+            {
+              "t": "text",
+              "s": "Tsudanuma",
+              "at": [163, 452],
+              "size": 37.5,
+              "color": "6b6a86",
+              "font": "en",
+              "rotate": -60
+            },
+            { "t": "symbol", "top": "JO", "bottom": "26", "box": [141, 547, 32] },
+            { "t": "disc", "at": [294, 501.5], "d": 27, "color": "d6c8fa" },
+            {
+              "t": "text",
+              "s": "Funabashi",
+              "at": [300, 452],
+              "size": 37.5,
+              "color": "6b6a86",
+              "font": "en",
+              "rotate": -60
+            },
+            { "t": "symbol", "top": "JO", "bottom": "25", "box": [278, 547, 32] },
+            { "t": "disc", "at": [431, 501.5], "d": 27, "color": "d6c8fa" },
+            {
+              "t": "text",
+              "s": "Ichikawa",
+              "at": [437, 452],
+              "size": 37.5,
+              "color": "6b6a86",
+              "font": "en",
+              "rotate": -60
+            },
+            { "t": "symbol", "top": "JO", "bottom": "24", "box": [415, 547, 32] },
+            { "t": "disc", "at": [568, 501.5], "d": 27, "color": "d6c8fa" },
+            {
+              "t": "text",
+              "s": "Shin-Koiwa",
+              "at": [574, 452],
+              "size": 37.5,
+              "color": "6b6a86",
+              "font": "en",
+              "rotate": -60
+            },
+            { "t": "symbol", "top": "JO", "bottom": "23", "box": [552, 547, 32] },
+            { "t": "disc", "at": [707, 501.5], "d": 27, "color": "ffffff" },
+            {
+              "t": "text",
+              "s": "Kinshichō",
+              "at": [713, 452],
+              "size": 37.5,
+              "color": "14141a",
+              "font": "en",
+              "rotate": -60
+            },
+            { "t": "symbol", "top": "JO", "bottom": "22", "box": [691, 547, 32] },
+            { "t": "disc", "at": [845, 501.5], "d": 60, "color": "ffffff" },
+            { "t": "text", "s": "3", "box": [834, 485.5, 22, 32], "color": "15161a", "font": "en" },
+            {
+              "t": "text",
+              "s": "Bakurochō",
+              "at": [851, 452],
+              "size": 37.5,
+              "color": "14141a",
+              "font": "en",
+              "rotate": -60
+            },
+            { "t": "symbol", "top": "JO", "bottom": "21", "box": [829, 547, 32] },
+            { "t": "disc", "at": [985, 501.5], "d": 60, "color": "ffffff" },
+            { "t": "text", "s": "6", "box": [974, 485.5, 22, 32], "color": "15161a", "font": "en" },
+            {
+              "t": "text",
+              "s": "Shin-",
+              "at": [977, 452],
+              "size": 37.5,
+              "color": "14141a",
+              "font": "en",
+              "rotate": -60
+            },
+            {
+              "t": "text",
+              "s": "Nihombashi",
+              "at": [1027, 440],
+              "size": 37.5,
+              "color": "14141a",
+              "font": "en",
+              "rotate": -60
+            },
+            { "t": "symbol", "top": "JO", "bottom": "20", "box": [969, 547, 32] },
+            { "t": "disc", "at": [1125, 501.5], "d": 60, "color": "ffffff" },
+            {
+              "t": "text",
+              "s": "9",
+              "box": [1114, 485.5, 22, 32],
+              "color": "15161a",
+              "font": "en"
+            },
+            {
+              "t": "text",
+              "s": "Tōkyō",
+              "at": [1131, 452],
+              "size": 37.5,
+              "color": "14141a",
+              "font": "en",
+              "rotate": -60
+            },
+            { "t": "symbol", "top": "JO", "bottom": "19", "box": [1109, 547, 32] },
+            {
+              "t": "text",
+              "s": "min",
+              "box": [1165, 490.5, 32, 18],
+              "color": "ffffff",
+              "font": "enr"
+            },
+            { "t": "mark", "s": "JB", "box": [102, 583, 15], "color": "e8b800", "shape": "box" },
+            {
+              "t": "text",
+              "s": "Sōbu Line",
+              "at": [120, 596],
+              "size": 17,
+              "color": "17171d",
+              "font": "enm"
+            },
+            {
+              "t": "text",
+              "s": "(Local)",
+              "at": [120, 612],
+              "size": 17,
+              "color": "17171d",
+              "font": "enm"
+            },
+            { "t": "mark", "s": "", "box": [102, 619, 15], "color": "17171d", "shape": "train" },
+            {
+              "t": "text",
+              "s": "Shin-Keisei",
+              "at": [120, 632],
+              "size": 17,
+              "color": "17171d",
+              "font": "enm"
+            },
+            {
+              "t": "text",
+              "s": "Line",
+              "at": [120, 648],
+              "size": 17,
+              "color": "17171d",
+              "font": "enm"
+            },
+            { "t": "mark", "s": "JB", "box": [239, 583, 15], "color": "e8b800", "shape": "box" },
+            {
+              "t": "text",
+              "s": "Sōbu Line",
+              "at": [257, 596],
+              "size": 17,
+              "color": "17171d",
+              "font": "enm"
+            },
+            {
+              "t": "text",
+              "s": "(Local)",
+              "at": [257, 612],
+              "size": 17,
+              "color": "17171d",
+              "font": "enm"
+            },
+            { "t": "mark", "s": "", "box": [239, 619, 15], "color": "17171d", "shape": "train" },
+            {
+              "t": "text",
+              "s": "Tōbu Urban Park",
+              "at": [257, 632],
+              "size": 17,
+              "color": "17171d",
+              "font": "enm"
+            },
+            {
+              "t": "text",
+              "s": "Line",
+              "at": [257, 648],
+              "size": 17,
+              "color": "17171d",
+              "font": "enm"
+            },
+            { "t": "mark", "s": "", "box": [239, 655, 15], "color": "17171d", "shape": "train" },
+            {
+              "t": "text",
+              "s": "Keisei Line",
+              "at": [257, 668],
+              "size": 17,
+              "color": "17171d",
+              "font": "enm"
+            },
+            { "t": "mark", "s": "JB", "box": [376, 583, 15], "color": "e8b800", "shape": "box" },
+            {
+              "t": "text",
+              "s": "Sōbu Line",
+              "at": [394, 596],
+              "size": 17,
+              "color": "17171d",
+              "font": "enm"
+            },
+            {
+              "t": "text",
+              "s": "(Local)",
+              "at": [394, 612],
+              "size": 17,
+              "color": "17171d",
+              "font": "enm"
+            },
+            { "t": "mark", "s": "JB", "box": [513, 583, 15], "color": "e8b800", "shape": "box" },
+            {
+              "t": "text",
+              "s": "Sōbu Line",
+              "at": [531, 596],
+              "size": 17,
+              "color": "17171d",
+              "font": "enm"
+            },
+            {
+              "t": "text",
+              "s": "(Local)",
+              "at": [531, 612],
+              "size": 17,
+              "color": "17171d",
+              "font": "enm"
+            },
+            { "t": "mark", "s": "JB", "box": [652, 583, 15], "color": "e8b800", "shape": "box" },
+            {
+              "t": "text",
+              "s": "Sōbu Line",
+              "at": [670, 596],
+              "size": 17,
+              "color": "17171d",
+              "font": "enm"
+            },
+            {
+              "t": "text",
+              "s": "(Local)",
+              "at": [670, 612],
+              "size": 17,
+              "color": "17171d",
+              "font": "enm"
+            },
+            { "t": "mark", "s": "Z", "box": [652, 619, 15], "color": "8f76d6", "shape": "ring" },
+            {
+              "t": "text",
+              "s": "Hanzōmon Line",
+              "at": [670, 632],
+              "size": 17,
+              "color": "17171d",
+              "font": "enm"
+            },
+            { "t": "mark", "s": "A", "box": [790, 583, 15], "color": "e85298", "shape": "ring" },
+            {
+              "t": "text",
+              "s": "Toei Asakusa",
+              "at": [808, 596],
+              "size": 17,
+              "color": "17171d",
+              "font": "enm"
+            },
+            {
+              "t": "text",
+              "s": "Line",
+              "at": [808, 612],
+              "size": 17,
+              "color": "17171d",
+              "font": "enm"
+            },
+            { "t": "mark", "s": "S", "box": [790, 619, 15], "color": "6cbb5a", "shape": "ring" },
+            {
+              "t": "text",
+              "s": "Toei Shinjuku",
+              "at": [808, 632],
+              "size": 17,
+              "color": "17171d",
+              "font": "enm"
+            },
+            {
+              "t": "text",
+              "s": "Line",
+              "at": [808, 648],
+              "size": 17,
+              "color": "17171d",
+              "font": "enm"
+            },
+            { "t": "mark", "s": "G", "box": [930, 583, 15], "color": "ff9500", "shape": "ring" },
+            {
+              "t": "text",
+              "s": "Ginza Line",
+              "at": [948, 596],
+              "size": 17,
+              "color": "17171d",
+              "font": "enm"
+            },
+            { "t": "mark", "s": "Z", "box": [930, 603, 15], "color": "8f76d6", "shape": "ring" },
+            {
+              "t": "text",
+              "s": "Hanzōmon",
+              "at": [948, 616],
+              "size": 17,
+              "color": "17171d",
+              "font": "enm"
+            },
+            {
+              "t": "text",
+              "s": "Line",
+              "at": [948, 632],
+              "size": 17,
+              "color": "17171d",
+              "font": "enm"
+            },
+            {
+              "t": "text",
+              "s": "Shinkansen, Yamanote,",
+              "at": [1088, 596],
+              "size": 17,
+              "color": "17171d",
+              "font": "enm"
+            },
+            {
+              "t": "text",
+              "s": "Keihin-Tōhoku, Chūō,",
+              "at": [1088, 616],
+              "size": 17,
+              "color": "17171d",
+              "font": "enm"
+            },
+            {
+              "t": "text",
+              "s": "Tōkaidō, Ueno-Tōkyō,",
+              "at": [1088, 636],
+              "size": 17,
+              "color": "17171d",
+              "font": "enm"
+            },
+            {
+              "t": "text",
+              "s": "Yokosuka, Keiyō Line",
+              "at": [1088, 656],
+              "size": 17,
+              "color": "17171d",
+              "font": "enm"
+            },
+            { "t": "mark", "s": "M", "box": [1070, 663, 15], "color": "e60012", "shape": "ring" },
+            {
+              "t": "text",
+              "s": "Marunouchi Line",
+              "at": [1088, 676],
+              "size": 17,
+              "color": "17171d",
+              "font": "enm"
+            },
+            {
+              "t": "text",
+              "s": "Transfer and waiting times are not included. Times may differ by train. In the part of journey, time is not shown.",
+              "box": [543, 695, 718, 16],
+              "color": "17171d",
+              "font": "enm"
+            }
+          ],
+          "simplified": "The transfer list under Tōkyō is too small to read mark by mark in the photo; its line names are set as plain text."
+        },
+        "narita-info": {
+          "content": {
+            "type": "Rapid",
+            "destination": "Kurihama",
+            "station": "Narita Airport Terminal 1",
+            "stationNumber": "JO 37",
+            "time": "17:53",
+            "via": "総武線快速 経由 横須賀線 直通",
+            "language": "en header, ja body"
+          },
+          "seconds": null,
+          "source": ["door-narita"],
+          "elements": [
+            { "t": "rect", "box": [0, 0, 1280, 214], "color": "25282d" },
+            { "t": "rect", "box": [27, 20, 275, 57], "color": "f4f3ff", "radius": 4 },
+            {
+              "t": "text",
+              "s": "Rapid",
+              "box": [78, 30, 170, 45],
+              "color": "1f61e8",
+              "font": "en",
+              "slant": 0.18
+            },
+            { "t": "text", "s": "for", "box": [17, 105, 40, 25], "color": "c9cad6", "font": "enr" },
+            {
+              "t": "text",
+              "s": "Kurihama",
+              "box": [59, 134, 193, 29],
+              "color": "ffffff",
+              "font": "enm"
+            },
+            { "t": "rect", "box": [306, 7, 55, 203], "color": "1f61e8" },
+            {
+              "t": "text",
+              "s": "Now stopping at",
+              "box": [376, 20, 381, 44],
+              "color": "ffffff",
+              "font": "enm"
+            },
+            { "t": "symbol", "top": "JO", "bottom": "37", "box": [384, 104, 105] },
+            {
+              "t": "text",
+              "s": "17:53",
+              "box": [954, 20, 128, 38],
+              "color": "ffffff",
+              "font": "enl"
+            },
+            {
+              "t": "text",
+              "s": "Narita Airport",
+              "box": [510, 74, 552, 74],
+              "color": "ffffff",
+              "font": "en"
+            },
+            {
+              "t": "text",
+              "s": "Terminal 1",
+              "box": [789, 152, 409, 57],
+              "color": "ffffff",
+              "font": "en"
+            },
+            { "t": "rect", "box": [0, 214, 1280, 506], "color": "e4e3fb" },
+            { "t": "rect", "box": [0, 222, 1280, 63], "color": "c3c2ec" },
+            {
+              "t": "text",
+              "s": "発車までしばらくお待ちください",
+              "box": [300, 234, 672, 39],
+              "color": "2a2b38",
+              "font": "jpr"
+            },
+            {
+              "t": "text",
+              "s": "この電車は 総武線快速 経由 横須賀線 直通",
+              "box": [59, 340, 1153, 53],
+              "color": "1d1e27",
+              "font": "jpr"
+            },
+            { "t": "rect", "box": [54, 444, 456, 227], "color": "17181d", "radius": 5 },
+            { "t": "text", "s": "快", "box": [127, 471, 108, 98], "color": "ffffff", "font": "jp" },
+            { "t": "text", "s": "速", "box": [328, 471, 109, 98], "color": "ffffff", "font": "jp" },
+            {
+              "t": "text",
+              "s": "Rapid",
+              "box": [185, 595, 197, 62],
+              "color": "ffffff",
+              "font": "enm"
+            },
+            {
+              "t": "text",
+              "s": "久里浜",
+              "box": [571, 442, 469, 141],
+              "color": "17181d",
+              "font": "jp"
+            },
+            {
+              "t": "text",
+              "s": "ゆき",
+              "box": [1074, 506, 155, 73],
+              "color": "17181d",
+              "font": "jp"
+            },
+            {
+              "t": "text",
+              "s": "for",
+              "box": [719, 632, 55, 40],
+              "color": "17181d",
+              "font": "enm"
+            },
+            {
+              "t": "text",
+              "s": "Kurihama",
+              "box": [789, 632, 268, 40],
+              "color": "17181d",
+              "font": "jp"
+            }
+          ]
+        },
+        "tokyo-info": {
+          "content": {
+            "type": "普通",
+            "destination": "久里浜",
+            "station": "東京",
+            "stationNumber": "JO 19",
+            "time": "14:37",
+            "language": "ja"
+          },
+          "seconds": null,
+          "source": ["traicy"],
+          "elements": [
+            { "t": "rect", "box": [0, 0, 1280, 214], "color": "25282d" },
+            { "t": "rect", "box": [27, 15, 267, 53], "color": "f4f3ff", "radius": 4 },
+            {
+              "t": "text",
+              "s": "普",
+              "box": [89, 20, 46, 43],
+              "color": "3b3d37",
+              "font": "jp",
+              "slant": 0.12
+            },
+            {
+              "t": "text",
+              "s": "通",
+              "box": [185, 20, 46, 43],
+              "color": "3b3d37",
+              "font": "jp",
+              "slant": 0.12
+            },
+            {
+              "t": "text",
+              "s": "久里浜",
+              "box": [65, 101, 187, 58],
+              "color": "ffffff",
+              "font": "jp"
+            },
+            {
+              "t": "text",
+              "s": "ゆき",
+              "box": [233, 172, 58, 29],
+              "color": "ffffff",
+              "font": "jp"
+            },
+            { "t": "rect", "box": [309, 2, 55, 198], "color": "1f61e8" },
+            {
+              "t": "text",
+              "s": "ただいま",
+              "box": [382, 14, 163, 36],
+              "color": "ffffff",
+              "font": "jpr"
+            },
+            { "t": "symbol", "top": "JO", "bottom": "19", "box": [384, 98, 105] },
+            {
+              "t": "text",
+              "s": "14:37",
+              "box": [960, 13, 118, 36],
+              "color": "ffffff",
+              "font": "enl"
+            },
+            { "t": "text", "s": "東", "box": [638, 66, 142, 137], "color": "ffffff", "font": "jp" },
+            { "t": "text", "s": "京", "box": [924, 66, 140, 137], "color": "ffffff", "font": "jp" },
+            { "t": "text", "s": "TYO", "box": [402, 60, 68, 22], "color": "ffffff", "font": "enm" },
+            { "t": "rect", "box": [0, 214, 1280, 506], "color": "e4e3fb" },
+            { "t": "rect", "box": [0, 222, 1280, 63], "color": "c3c2ec" },
+            {
+              "t": "text",
+              "s": "発車までしばらくお待ちください",
+              "box": [300, 234, 672, 39],
+              "color": "2a2b38",
+              "font": "jpr"
+            },
+            {
+              "t": "text",
+              "s": "この電車は",
+              "box": [59, 340, 262, 53],
+              "color": "1d1e27",
+              "font": "jpr"
+            },
+            { "t": "rect", "box": [54, 444, 456, 227], "color": "17181d", "radius": 5 },
+            { "t": "text", "s": "普", "box": [127, 471, 108, 98], "color": "ffffff", "font": "jp" },
+            { "t": "text", "s": "通", "box": [328, 471, 109, 98], "color": "ffffff", "font": "jp" },
+            {
+              "t": "text",
+              "s": "Local",
+              "box": [185, 595, 197, 62],
+              "color": "ffffff",
+              "font": "enm"
+            },
+            {
+              "t": "text",
+              "s": "久里浜",
+              "box": [571, 442, 469, 141],
+              "color": "17181d",
+              "font": "jp"
+            },
+            {
+              "t": "text",
+              "s": "ゆき",
+              "box": [1074, 506, 155, 73],
+              "color": "17181d",
+              "font": "jp"
+            },
+            {
+              "t": "text",
+              "s": "for",
+              "box": [719, 632, 55, 40],
+              "color": "17181d",
+              "font": "enm"
+            },
+            {
+              "t": "text",
+              "s": "Kurihama",
+              "box": [789, 632, 268, 40],
+              "color": "17181d",
+              "font": "jp"
+            }
+          ]
+        }
+      }
+    },
+    "doorLeft": {
+      "nodes": ["saloon_lcd_left"],
+      "material": "lcd_promo",
+      "kind": "lcd",
+      "canvas": [1280, 720],
+      "default": "original",
+      "rotation": ["original"],
+      "rotationNote": "Advertising in every photo; the model shows its own artwork.",
+      "frames": {
+        "original": {
+          "content": { "original": true },
+          "seconds": null,
+          "source": ["door-narita", "door-kinshicho"],
+          "art": "lcd_promo"
+        }
+      }
+    },
+    "greenEnd": {
+      "nodes": ["saloon_lcd_end_*", "saloon_lcd_walls"],
+      "material": "lcd",
+      "kind": "lcd",
+      "canvas": [1280, 720],
+      "default": "zushi-now",
+      "rotation": ["zushi-now", "taura-platform"],
+      "rotationNote": "Order and dwell time not found.",
+      "frames": {
+        "zushi-now": {
+          "content": {
+            "type": "普通",
+            "destination": "横須賀",
+            "station": "逗子",
+            "stationNumber": "JO 06",
+            "time": "16:01",
+            "language": "ja"
+          },
+          "seconds": null,
+          "source": ["odekake"],
+          "composed": "Layout photographed at 錦糸町 on the same ride; station, number, time and type set for 逗子 from the door screen photo taken there.",
+          "elements": [
+            { "t": "rect", "box": [0, 0, 1280, 720], "color": "30352f" },
+            {
+              "t": "text",
+              "s": "ただいま",
+              "box": [563, 55, 444, 87],
+              "color": "ffffff",
+              "font": "jp"
+            },
+            {
+              "t": "text",
+              "s": "16:01",
+              "box": [1082, 28, 184, 56],
+              "color": "ffffff",
+              "font": "enl"
+            },
+            { "t": "round", "box": [77, 204, 204, 204], "radius": 26, "color": "22261f" },
+            { "t": "symbol", "top": "JO", "bottom": "06", "box": [92, 217, 176] },
+            {
+              "t": "text",
+              "s": "逗",
+              "box": [500, 220, 186, 190],
+              "color": "ffffff",
+              "font": "jp"
+            },
+            {
+              "t": "text",
+              "s": "子",
+              "box": [890, 220, 186, 190],
+              "color": "ffffff",
+              "font": "jp"
+            },
+            { "t": "rect", "box": [0, 562, 1280, 4], "color": "15181a" },
+            { "t": "rect", "box": [52, 590, 642, 104], "color": "fbfaff", "radius": 8 },
+            {
+              "t": "text",
+              "s": "普",
+              "box": [210, 602, 110, 82],
+              "color": "3b3d37",
+              "font": "jp",
+              "slant": 0.12
+            },
+            {
+              "t": "text",
+              "s": "通",
+              "box": [435, 602, 112, 82],
+              "color": "3b3d37",
+              "font": "jp",
+              "slant": 0.12
+            },
+            {
+              "t": "text",
+              "s": "横須賀",
+              "box": [740, 596, 372, 100],
+              "color": "ffffff",
+              "font": "jp"
+            },
+            {
+              "t": "text",
+              "s": "ゆき",
+              "box": [1136, 618, 116, 72],
+              "color": "ffffff",
+              "font": "jp"
+            }
+          ]
+        },
+        "kinshicho-now": {
+          "content": {
+            "type": "快速",
+            "destination": "横須賀",
+            "station": "錦糸町",
+            "stationNumber": "JO 22",
+            "time": "14:44",
+            "language": "ja"
+          },
+          "seconds": null,
+          "source": ["odekake"],
+          "elements": [
+            { "t": "rect", "box": [0, 0, 1280, 720], "color": "30352f" },
+            {
+              "t": "text",
+              "s": "ただいま",
+              "box": [563, 55, 444, 87],
+              "color": "ffffff",
+              "font": "jp"
+            },
+            {
+              "t": "text",
+              "s": "14:44",
+              "box": [1082, 28, 184, 56],
+              "color": "ffffff",
+              "font": "enl"
+            },
+            { "t": "round", "box": [77, 204, 204, 204], "radius": 26, "color": "22261f" },
+            { "t": "symbol", "top": "JO", "bottom": "22", "box": [92, 217, 176] },
+            {
+              "t": "text",
+              "s": "錦",
+              "box": [420, 222, 217, 186],
+              "color": "ffffff",
+              "font": "jp"
+            },
+            {
+              "t": "text",
+              "s": "糸",
+              "box": [669, 222, 219, 186],
+              "color": "ffffff",
+              "font": "jp"
+            },
+            {
+              "t": "text",
+              "s": "町",
+              "box": [920, 222, 218, 186],
+              "color": "ffffff",
+              "font": "jp"
+            },
+            { "t": "rect", "box": [0, 562, 1280, 4], "color": "15181a" },
+            { "t": "rect", "box": [52, 590, 642, 104], "color": "fbfaff", "radius": 8 },
+            {
+              "t": "text",
+              "s": "快",
+              "box": [206, 602, 110, 84],
+              "color": "1f61e8",
+              "font": "jp",
+              "slant": 0.12
+            },
+            {
+              "t": "text",
+              "s": "速",
+              "box": [433, 602, 112, 84],
+              "color": "1f61e8",
+              "font": "jp",
+              "slant": 0.12
+            },
+            {
+              "t": "text",
+              "s": "横須賀",
+              "box": [740, 596, 372, 100],
+              "color": "ffffff",
+              "font": "jp"
+            },
+            {
+              "t": "text",
+              "s": "ゆき",
+              "box": [1136, 618, 116, 72],
+              "color": "ffffff",
+              "font": "jp"
+            }
+          ]
+        },
+        "kinshicho-now-en": {
+          "content": {
+            "type": "Rapid",
+            "destination": "Yokosuka",
+            "station": "Kinshichō",
+            "stationNumber": "JO 22",
+            "time": "14:44",
+            "language": "en"
+          },
+          "seconds": null,
+          "source": ["odekake"],
+          "elements": [
+            { "t": "rect", "box": [0, 0, 1280, 720], "color": "30352f" },
+            {
+              "t": "text",
+              "s": "Now stopping at",
+              "box": [278, 52, 733, 92],
+              "color": "ffffff",
+              "font": "enm"
+            },
+            {
+              "t": "text",
+              "s": "14:44",
+              "box": [1082, 28, 184, 56],
+              "color": "ffffff",
+              "font": "enl"
+            },
+            { "t": "round", "box": [60, 204, 204, 204], "radius": 26, "color": "22261f" },
+            { "t": "symbol", "top": "JO", "bottom": "22", "box": [73, 217, 176] },
+            {
+              "t": "text",
+              "s": "Kinshichō",
+              "box": [287, 235, 898, 152],
+              "color": "ffffff",
+              "font": "en"
+            },
+            { "t": "rect", "box": [0, 562, 1280, 4], "color": "15181a" },
+            { "t": "rect", "box": [41, 583, 535, 106], "color": "fbfaff", "radius": 8 },
+            {
+              "t": "text",
+              "s": "Rapid",
+              "box": [152, 592, 315, 94],
+              "color": "1f61e8",
+              "font": "en",
+              "slant": 0.18
+            },
+            {
+              "t": "text",
+              "s": "for",
+              "box": [613, 612, 120, 64],
+              "color": "ffffff",
+              "font": "enm"
+            },
+            {
+              "t": "text",
+              "s": "Yokosuka",
+              "box": [770, 612, 476, 66],
+              "color": "ffffff",
+              "font": "en"
+            }
+          ]
+        },
+        "bakurocho-list": {
+          "content": {
+            "next": "馬喰町",
+            "nextKana": "ばくろちょう",
+            "stationNumber": "JO 21",
+            "language": "ja+en"
+          },
+          "seconds": null,
+          "source": ["odekake"],
+          "elements": [
+            { "t": "rect", "box": [0, 0, 1280, 196], "color": "30352f" },
+            { "t": "rect", "box": [0, 196, 1280, 524], "color": "46516b", "to": "3f4767" },
+            {
+              "t": "text",
+              "s": "つぎは",
+              "box": [185, 92, 222, 68],
+              "color": "ffffff",
+              "font": "jpr"
+            },
+            { "t": "round", "box": [430, 50, 124, 116], "radius": 16, "color": "1d211c" },
+            { "t": "symbol", "top": "JO", "bottom": "21", "box": [443, 60, 98] },
+            {
+              "t": "text",
+              "s": "ばくろちょう",
+              "box": [604, 24, 610, 130],
+              "color": "ffffff",
+              "font": "jpr"
+            },
+            {
+              "t": "poly",
+              "points": [455, 250, 514, 206, 573, 250, 573, 720, 455, 720],
+              "color": "3f86d6"
+            },
+            {
+              "t": "text",
+              "s": "東京",
+              "box": [235, 268, 190, 88],
+              "color": "ffffff",
+              "font": "jpm"
+            },
+            { "t": "disc", "at": [514, 312], "d": 90, "color": "fdfdff" },
+            { "t": "text", "s": "9", "box": [496, 284, 36, 54], "color": "4a5a3a", "font": "enr" },
+            { "t": "round", "box": [600, 256, 112, 112], "radius": 14, "color": "262c3c" },
+            { "t": "symbol", "top": "JO", "bottom": "19", "box": [611, 267, 90] },
+            {
+              "t": "text",
+              "s": "Tōkyō",
+              "box": [726, 276, 258, 72],
+              "color": "ffffff",
+              "font": "enr"
+            },
+            {
+              "t": "text",
+              "s": "新日本橋",
+              "box": [52, 405, 375, 88],
+              "color": "ffffff",
+              "font": "jpm"
+            },
+            { "t": "disc", "at": [514, 449], "d": 90, "color": "fdfdff" },
+            { "t": "text", "s": "6", "box": [496, 421, 36, 54], "color": "4a5a3a", "font": "enr" },
+            { "t": "round", "box": [600, 393, 112, 112], "radius": 14, "color": "262c3c" },
+            { "t": "symbol", "top": "JO", "bottom": "20", "box": [611, 404, 90] },
+            {
+              "t": "text",
+              "s": "Shin-Nihombashi",
+              "box": [726, 413, 525, 70],
+              "color": "ffffff",
+              "font": "enr"
+            },
+            {
+              "t": "text",
+              "s": "馬喰町",
+              "box": [146, 542, 280, 88],
+              "color": "ffffff",
+              "font": "jpm"
+            },
+            { "t": "disc", "at": [514, 586], "d": 100, "color": "ffe000" },
+            { "t": "text", "s": "3", "box": [496, 558, 36, 54], "color": "4a5a3a", "font": "enr" },
+            { "t": "round", "box": [600, 530, 112, 112], "radius": 14, "color": "262c3c" },
+            { "t": "symbol", "top": "JO", "bottom": "21", "box": [611, 541, 90] },
+            {
+              "t": "text",
+              "s": "Bakurochō",
+              "box": [726, 550, 472, 72],
+              "color": "ffffff",
+              "font": "enr"
+            },
+            { "t": "text", "s": "分", "box": [463, 357, 22, 20], "color": "ffffff", "font": "jpm" },
+            {
+              "t": "text",
+              "s": "min",
+              "box": [536, 355, 33, 20],
+              "color": "ffffff",
+              "font": "enr"
+            },
+            {
+              "t": "poly",
+              "points": [442, 694, 514, 634, 586, 694, 586, 734, 514, 674, 442, 734],
+              "color": "ffffff"
+            },
+            {
+              "t": "poly",
+              "points": [450, 698, 514, 646, 578, 698, 578, 730, 514, 680, 450, 730],
+              "color": "b01a78"
+            },
+            {
+              "t": "text",
+              "s": "のりかえ、待合せ時間は含まれません。電車により多少時間が異なります。",
+              "box": [24, 679, 380, 13],
+              "color": "ffffff",
+              "font": "jpm"
+            },
+            {
+              "t": "text",
+              "s": "一部区間では時間を表示しません。",
+              "box": [24, 696, 176, 13],
+              "color": "ffffff",
+              "font": "jpm"
+            },
+            {
+              "t": "text",
+              "s": "Transfer and waiting times are not included. Times may differ by train.",
+              "box": [754, 678, 506, 16],
+              "color": "ffffff",
+              "font": "enm"
+            },
+            {
+              "t": "text",
+              "s": "In the part of journey, time is not shown.",
+              "box": [970, 695, 290, 16],
+              "color": "ffffff",
+              "font": "enm"
+            }
+          ]
+        },
+        "taura-platform": {
+          "content": {
+            "next": "田浦",
+            "stationNumber": "JO 04",
+            "exitCar": 8,
+            "language": "ja+en"
+          },
+          "seconds": null,
+          "source": ["odekake"],
+          "elements": [
+            { "t": "rect", "box": [0, 0, 1280, 192], "color": "30352f" },
+            { "t": "rect", "box": [0, 192, 1280, 528], "color": "47465f" },
+            { "t": "rect", "box": [0, 352, 1280, 200], "color": "8b8197" },
+            { "t": "rect", "box": [312, 352, 746, 200], "color": "9d92a9" },
+            { "t": "rect", "box": [310, 352, 3, 200], "color": "35344a" },
+            { "t": "rect", "box": [1057, 352, 3, 200], "color": "35344a" },
+            { "t": "rect", "box": [320, 357, 14, 4], "color": "f2dc3a" },
+            { "t": "rect", "box": [342, 357, 14, 4], "color": "f2dc3a" },
+            { "t": "rect", "box": [364, 357, 14, 4], "color": "f2dc3a" },
+            { "t": "rect", "box": [386, 357, 14, 4], "color": "f2dc3a" },
+            { "t": "rect", "box": [408, 357, 14, 4], "color": "f2dc3a" },
+            { "t": "rect", "box": [430, 357, 14, 4], "color": "f2dc3a" },
+            { "t": "rect", "box": [452, 357, 14, 4], "color": "f2dc3a" },
+            { "t": "rect", "box": [474, 357, 14, 4], "color": "f2dc3a" },
+            { "t": "rect", "box": [496, 357, 14, 4], "color": "f2dc3a" },
+            { "t": "rect", "box": [518, 357, 14, 4], "color": "f2dc3a" },
+            { "t": "rect", "box": [540, 357, 14, 4], "color": "f2dc3a" },
+            { "t": "rect", "box": [562, 357, 14, 4], "color": "f2dc3a" },
+            { "t": "rect", "box": [584, 357, 14, 4], "color": "f2dc3a" },
+            { "t": "rect", "box": [606, 357, 14, 4], "color": "f2dc3a" },
+            { "t": "rect", "box": [628, 357, 14, 4], "color": "f2dc3a" },
+            { "t": "rect", "box": [650, 357, 14, 4], "color": "f2dc3a" },
+            { "t": "rect", "box": [672, 357, 14, 4], "color": "f2dc3a" },
+            { "t": "rect", "box": [694, 357, 14, 4], "color": "f2dc3a" },
+            { "t": "rect", "box": [716, 357, 14, 4], "color": "f2dc3a" },
+            { "t": "rect", "box": [738, 357, 14, 4], "color": "f2dc3a" },
+            { "t": "rect", "box": [760, 357, 14, 4], "color": "f2dc3a" },
+            { "t": "rect", "box": [782, 357, 14, 4], "color": "f2dc3a" },
+            { "t": "rect", "box": [804, 357, 14, 4], "color": "f2dc3a" },
+            { "t": "rect", "box": [826, 357, 14, 4], "color": "f2dc3a" },
+            { "t": "rect", "box": [848, 357, 14, 4], "color": "f2dc3a" },
+            { "t": "rect", "box": [870, 357, 14, 4], "color": "f2dc3a" },
+            { "t": "rect", "box": [892, 357, 14, 4], "color": "f2dc3a" },
+            { "t": "rect", "box": [914, 357, 14, 4], "color": "f2dc3a" },
+            { "t": "rect", "box": [936, 357, 14, 4], "color": "f2dc3a" },
+            { "t": "rect", "box": [958, 357, 14, 4], "color": "f2dc3a" },
+            { "t": "rect", "box": [980, 357, 14, 4], "color": "f2dc3a" },
+            { "t": "rect", "box": [1002, 357, 14, 4], "color": "f2dc3a" },
+            { "t": "rect", "box": [1024, 357, 14, 4], "color": "f2dc3a" },
+            { "t": "rect", "box": [320, 540, 14, 4], "color": "f2dc3a" },
+            { "t": "rect", "box": [342, 540, 14, 4], "color": "f2dc3a" },
+            { "t": "rect", "box": [364, 540, 14, 4], "color": "f2dc3a" },
+            { "t": "rect", "box": [386, 540, 14, 4], "color": "f2dc3a" },
+            { "t": "rect", "box": [408, 540, 14, 4], "color": "f2dc3a" },
+            { "t": "rect", "box": [430, 540, 14, 4], "color": "f2dc3a" },
+            { "t": "rect", "box": [452, 540, 14, 4], "color": "f2dc3a" },
+            { "t": "rect", "box": [474, 540, 14, 4], "color": "f2dc3a" },
+            { "t": "rect", "box": [496, 540, 14, 4], "color": "f2dc3a" },
+            { "t": "rect", "box": [518, 540, 14, 4], "color": "f2dc3a" },
+            { "t": "rect", "box": [540, 540, 14, 4], "color": "f2dc3a" },
+            { "t": "rect", "box": [562, 540, 14, 4], "color": "f2dc3a" },
+            { "t": "rect", "box": [584, 540, 14, 4], "color": "f2dc3a" },
+            { "t": "rect", "box": [606, 540, 14, 4], "color": "f2dc3a" },
+            { "t": "rect", "box": [628, 540, 14, 4], "color": "f2dc3a" },
+            { "t": "rect", "box": [650, 540, 14, 4], "color": "f2dc3a" },
+            { "t": "rect", "box": [672, 540, 14, 4], "color": "f2dc3a" },
+            { "t": "rect", "box": [694, 540, 14, 4], "color": "f2dc3a" },
+            { "t": "rect", "box": [716, 540, 14, 4], "color": "f2dc3a" },
+            { "t": "rect", "box": [738, 540, 14, 4], "color": "f2dc3a" },
+            { "t": "rect", "box": [760, 540, 14, 4], "color": "f2dc3a" },
+            { "t": "rect", "box": [782, 540, 14, 4], "color": "f2dc3a" },
+            { "t": "rect", "box": [804, 540, 14, 4], "color": "f2dc3a" },
+            { "t": "rect", "box": [826, 540, 14, 4], "color": "f2dc3a" },
+            { "t": "rect", "box": [848, 540, 14, 4], "color": "f2dc3a" },
+            { "t": "rect", "box": [870, 540, 14, 4], "color": "f2dc3a" },
+            { "t": "rect", "box": [892, 540, 14, 4], "color": "f2dc3a" },
+            { "t": "rect", "box": [914, 540, 14, 4], "color": "f2dc3a" },
+            { "t": "rect", "box": [936, 540, 14, 4], "color": "f2dc3a" },
+            { "t": "rect", "box": [958, 540, 14, 4], "color": "f2dc3a" },
+            { "t": "rect", "box": [980, 540, 14, 4], "color": "f2dc3a" },
+            { "t": "rect", "box": [1002, 540, 14, 4], "color": "f2dc3a" },
+            { "t": "rect", "box": [1024, 540, 14, 4], "color": "f2dc3a" },
+            {
+              "t": "text",
+              "s": "次は",
+              "box": [240, 90, 150, 72],
+              "color": "ffffff",
+              "font": "jpm"
+            },
+            { "t": "round", "box": [415, 52, 124, 124], "radius": 16, "color": "15181a" },
+            { "t": "symbol", "top": "JO", "bottom": "04", "box": [427, 64, 100] },
+            {
+              "t": "text",
+              "s": "田",
+              "box": [684, 40, 126, 120],
+              "color": "ffffff",
+              "font": "jpm"
+            },
+            {
+              "t": "text",
+              "s": "浦",
+              "box": [966, 32, 140, 136],
+              "color": "ffffff",
+              "font": "jpm"
+            },
+            { "t": "rect", "box": [732, 235, 186, 108], "color": "f7ee12" },
+            {
+              "t": "text",
+              "s": "改札口",
+              "box": [748, 247, 152, 48],
+              "color": "17171d",
+              "font": "jpm"
+            },
+            {
+              "t": "text",
+              "s": "Exit",
+              "box": [796, 304, 60, 28],
+              "color": "17171d",
+              "font": "enm"
+            },
+            { "t": "rect", "box": [752, 410, 74, 76], "color": "fbfaff", "radius": 4 },
+            { "t": "pict", "s": "stairs", "box": [756, 414, 66] },
+            { "t": "rect", "box": [830, 410, 74, 76], "color": "fbfaff", "radius": 4 },
+            { "t": "pict", "s": "lift", "box": [834, 414, 66] },
+            { "t": "rect", "box": [222, 568, 72, 44], "color": "e9e6f2", "radius": 10 },
+            { "t": "rect", "box": [224, 570, 68, 40], "color": "2c2d3a", "radius": 9 },
+            {
+              "t": "text",
+              "s": "1",
+              "box": [246, 577, 24, 27],
+              "color": "ffffff",
+              "font": "en",
+              "slant": 0.15
+            },
+            { "t": "rect", "box": [298, 568, 72, 44], "color": "e9e6f2", "radius": 1 },
+            { "t": "rect", "box": [300, 570, 68, 40], "color": "2c2d3a", "radius": 1 },
+            {
+              "t": "text",
+              "s": "2",
+              "box": [322, 577, 24, 27],
+              "color": "ffffff",
+              "font": "en",
+              "slant": 0.15
+            },
+            { "t": "rect", "box": [374, 568, 72, 44], "color": "e9e6f2", "radius": 1 },
+            { "t": "rect", "box": [376, 570, 68, 40], "color": "2c2d3a", "radius": 1 },
+            {
+              "t": "text",
+              "s": "3",
+              "box": [398, 577, 24, 27],
+              "color": "ffffff",
+              "font": "en",
+              "slant": 0.15
+            },
+            { "t": "rect", "box": [450, 568, 72, 44], "color": "e9e6f2", "radius": 1 },
+            { "t": "rect", "box": [452, 570, 68, 40], "color": "d8382e", "radius": 1 },
+            {
+              "t": "text",
+              "s": "4",
+              "box": [458, 577, 24, 27],
+              "color": "ffffff",
+              "font": "en",
+              "slant": 0.15
+            },
+            { "t": "clover", "box": [490, 575, 30] },
+            { "t": "rect", "box": [526, 568, 72, 44], "color": "e9e6f2", "radius": 1 },
+            { "t": "rect", "box": [528, 570, 68, 40], "color": "2c2d3a", "radius": 1 },
+            {
+              "t": "text",
+              "s": "5",
+              "box": [534, 577, 24, 27],
+              "color": "ffffff",
+              "font": "en",
+              "slant": 0.15
+            },
+            { "t": "clover", "box": [566, 575, 30] },
+            { "t": "rect", "box": [602, 568, 72, 44], "color": "e9e6f2", "radius": 1 },
+            { "t": "rect", "box": [604, 570, 68, 40], "color": "2c2d3a", "radius": 1 },
+            {
+              "t": "text",
+              "s": "6",
+              "box": [626, 577, 24, 27],
+              "color": "ffffff",
+              "font": "en",
+              "slant": 0.15
+            },
+            { "t": "rect", "box": [678, 568, 72, 44], "color": "e9e6f2", "radius": 1 },
+            { "t": "rect", "box": [680, 570, 68, 40], "color": "2c2d3a", "radius": 1 },
+            {
+              "t": "text",
+              "s": "7",
+              "box": [702, 577, 24, 27],
+              "color": "ffffff",
+              "font": "en",
+              "slant": 0.15
+            },
+            { "t": "rect", "box": [754, 568, 72, 44], "color": "e9e6f2", "radius": 1 },
+            { "t": "rect", "box": [756, 570, 68, 40], "color": "2c2d3a", "radius": 1 },
+            {
+              "t": "text",
+              "s": "8",
+              "box": [778, 577, 24, 27],
+              "color": "ffffff",
+              "font": "en",
+              "slant": 0.15
+            },
+            { "t": "rect", "box": [830, 568, 72, 44], "color": "e9e6f2", "radius": 1 },
+            { "t": "rect", "box": [832, 570, 68, 40], "color": "2c2d3a", "radius": 1 },
+            {
+              "t": "text",
+              "s": "9",
+              "box": [854, 577, 24, 27],
+              "color": "ffffff",
+              "font": "en",
+              "slant": 0.15
+            },
+            { "t": "rect", "box": [906, 568, 72, 44], "color": "e9e6f2", "radius": 1 },
+            { "t": "rect", "box": [908, 570, 68, 40], "color": "2c2d3a", "radius": 1 },
+            {
+              "t": "text",
+              "s": "10",
+              "box": [920, 577, 44, 27],
+              "color": "ffffff",
+              "font": "en",
+              "slant": 0.15
+            },
+            { "t": "rect", "box": [982, 568, 72, 44], "color": "e9e6f2", "radius": 10 },
+            { "t": "rect", "box": [984, 570, 68, 40], "color": "2c2d3a", "radius": 9 },
+            {
+              "t": "text",
+              "s": "11",
+              "box": [996, 577, 44, 27],
+              "color": "ffffff",
+              "font": "en",
+              "slant": 0.15
+            },
+            {
+              "t": "text",
+              "s": "2019年9月現在",
+              "box": [925, 628, 152, 20],
+              "color": "ffffff",
+              "font": "jpm"
+            },
+            { "t": "rect", "box": [1086, 628, 2, 20], "color": "d8d6e4" },
+            {
+              "t": "text",
+              "s": "As of September, 2019",
+              "box": [1098, 629, 166, 19],
+              "color": "ffffff",
+              "font": "enm"
+            }
+          ]
+        }
+      }
+    },
+    "cabLeft": {
+      "nodes": ["cab_mfd_left"],
+      "material": "speed",
+      "kind": "lcd",
+      "canvas": [1280, 776],
+      "default": "gauges",
+      "rotation": ["gauges"],
+      "rotationNote": "",
+      "frames": {
+        "gauges": {
+          "content": { "speed": "0 km/h" },
+          "seconds": null,
+          "source": ["cab-on"],
+          "art": "speed"
+        }
+      }
+    },
+    "cabCentre": {
+      "nodes": ["cab_mfd_right"],
+      "material": "monitor",
+      "kind": "lcd",
+      "canvas": [1280, 776],
+      "default": "car-data",
+      "rotation": ["car-data"],
+      "rotationNote": "",
+      "unread": "Two short fields at the upper left and a green line below them cannot be read and are left out.",
+      "frames": {
+        "car-data": {
+          "content": { "time": "16:01", "speed": "0 km/h", "cars": 11 },
+          "seconds": null,
+          "source": ["cab-on"],
+          "elements": [
+            { "t": "rect", "box": [0, 0, 1280, 776], "color": "0b0d10" },
+            { "t": "rect", "box": [0, 232, 1280, 544], "color": "4a4d45" },
+            { "t": "rect", "box": [248, 62, 72, 72], "color": "3a4a30" },
+            { "t": "rect", "box": [252, 66, 64, 64], "color": "10160e" },
+            {
+              "t": "text",
+              "s": "運行",
+              "box": [262, 72, 44, 24],
+              "color": "a6d84a",
+              "font": "jpm"
+            },
+            {
+              "t": "text",
+              "s": "情報",
+              "box": [262, 100, 44, 24],
+              "color": "a6d84a",
+              "font": "jpm"
+            },
+            {
+              "t": "text",
+              "s": "16時01分00秒",
+              "box": [392, 56, 206, 24],
+              "color": "f2f2f2",
+              "font": "jpr"
+            },
+            { "t": "text", "s": "0", "box": [508, 88, 14, 20], "color": "f2f2f2", "font": "enr" },
+            {
+              "t": "text",
+              "s": "km/h",
+              "box": [548, 88, 50, 22],
+              "color": "f2f2f2",
+              "font": "enr"
+            },
+            { "t": "text", "s": "km", "box": [544, 118, 28, 18], "color": "f2f2f2", "font": "enr" },
+            { "t": "rect", "box": [480, 126, 16, 3], "color": "f2f2f2" },
+            { "t": "rect", "box": [516, 164, 18, 30], "color": "e8d050" },
+            { "t": "rect", "box": [608, 166, 18, 30], "color": "d8402c" },
+            {
+              "t": "text",
+              "s": "18.2",
+              "box": [1188, 150, 62, 20],
+              "color": "f2f2f2",
+              "font": "enr"
+            },
+            { "t": "rect", "box": [1180, 62, 80, 72], "color": "56585c" },
+            { "t": "rect", "box": [1184, 66, 72, 64], "color": "14161a" },
+            {
+              "t": "text",
+              "s": "初期",
+              "box": [1196, 72, 48, 24],
+              "color": "f2f2f2",
+              "font": "jpm"
+            },
+            {
+              "t": "text",
+              "s": "選択",
+              "box": [1196, 100, 48, 24],
+              "color": "f2f2f2",
+              "font": "jpm"
+            },
+            { "t": "rect", "box": [166, 236, 766, 24], "color": "3a68d8" },
+            { "t": "rect", "box": [166, 280, 18, 28], "color": "f0dc78" },
+            { "t": "rect", "box": [322, 280, 46, 28], "color": "f0dc78" },
+            { "t": "rect", "box": [376, 280, 62, 28], "color": "f0dc78" },
+            { "t": "rect", "box": [462, 280, 46, 28], "color": "f0dc78" },
+            { "t": "rect", "box": [516, 280, 62, 28], "color": "f0dc78" },
+            { "t": "rect", "box": [632, 280, 18, 28], "color": "f0dc78" },
+            { "t": "rect", "box": [704, 280, 18, 28], "color": "f0dc78" },
+            { "t": "rect", "box": [760, 280, 32, 28], "color": "f0dc78" },
+            { "t": "rect", "box": [802, 280, 36, 28], "color": "f0dc78" },
+            { "t": "rect", "box": [888, 280, 18, 28], "color": "f0dc78" },
+            { "t": "rect", "box": [918, 280, 18, 28], "color": "f0dc78" },
+            { "t": "rect", "box": [246, 264, 7, 7], "color": "f4f4f4" },
+            { "t": "rect", "box": [290, 264, 7, 7], "color": "f4f4f4" },
+            { "t": "rect", "box": [316, 264, 7, 7], "color": "f4f4f4" },
+            { "t": "rect", "box": [358, 264, 7, 7], "color": "f4f4f4" },
+            { "t": "rect", "box": [456, 264, 7, 7], "color": "f4f4f4" },
+            { "t": "rect", "box": [500, 264, 7, 7], "color": "f4f4f4" },
+            { "t": "rect", "box": [526, 264, 7, 7], "color": "f4f4f4" },
+            { "t": "rect", "box": [568, 264, 7, 7], "color": "f4f4f4" },
+            { "t": "rect", "box": [740, 264, 7, 7], "color": "f4f4f4" },
+            { "t": "rect", "box": [784, 264, 7, 7], "color": "f4f4f4" },
+            { "t": "rect", "box": [810, 264, 7, 7], "color": "f4f4f4" },
+            { "t": "rect", "box": [854, 264, 7, 7], "color": "f4f4f4" },
+            { "t": "rect", "box": [160, 326, 69, 25], "color": "f0dc8c" },
+            { "t": "rect", "box": [160, 352, 69, 25], "color": "f0cd8c" },
+            { "t": "rect", "box": [160, 378, 69, 25], "color": "58c8c0" },
+            { "t": "rect", "box": [160, 404, 69, 25], "color": "6cbc5c" },
+            {
+              "t": "text",
+              "s": "23.0",
+              "box": [191, 464, 31, 16],
+              "color": "f0f0f0",
+              "font": "enr"
+            },
+            { "t": "text", "s": "23", "box": [204, 491, 18, 16], "color": "f0f0f0", "font": "enr" },
+            { "t": "text", "s": "0", "box": [213, 518, 9, 16], "color": "f0f0f0", "font": "enr" },
+            { "t": "text", "s": "0", "box": [213, 545, 9, 16], "color": "f0f0f0", "font": "enr" },
+            { "t": "rect", "box": [230, 326, 69, 25], "color": "f0dc8c" },
+            { "t": "rect", "box": [230, 352, 69, 25], "color": "f0cd8c" },
+            { "t": "rect", "box": [230, 378, 69, 25], "color": "58c8c0" },
+            { "t": "rect", "box": [230, 404, 69, 25], "color": "6cbc5c" },
+            {
+              "t": "text",
+              "s": "23.4",
+              "box": [261, 464, 31, 16],
+              "color": "f0f0f0",
+              "font": "enr"
+            },
+            { "t": "text", "s": "25", "box": [274, 491, 18, 16], "color": "f0f0f0", "font": "enr" },
+            { "t": "text", "s": "2", "box": [283, 518, 9, 16], "color": "f0f0f0", "font": "enr" },
+            { "t": "text", "s": "2", "box": [283, 545, 9, 16], "color": "f0f0f0", "font": "enr" },
+            { "t": "rect", "box": [300, 326, 69, 25], "color": "f0dc8c" },
+            { "t": "rect", "box": [300, 352, 69, 25], "color": "f0cd8c" },
+            { "t": "rect", "box": [300, 378, 69, 25], "color": "58c8c0" },
+            { "t": "rect", "box": [300, 404, 69, 25], "color": "6cbc5c" },
+            {
+              "t": "text",
+              "s": "22.6",
+              "box": [331, 464, 31, 16],
+              "color": "f0f0f0",
+              "font": "enr"
+            },
+            { "t": "text", "s": "23", "box": [344, 491, 18, 16], "color": "f0f0f0", "font": "enr" },
+            { "t": "text", "s": "0", "box": [353, 518, 9, 16], "color": "f0f0f0", "font": "enr" },
+            { "t": "text", "s": "0", "box": [353, 545, 9, 16], "color": "f0f0f0", "font": "enr" },
+            { "t": "rect", "box": [370, 326, 69, 25], "color": "f0dc8c" },
+            { "t": "rect", "box": [370, 352, 69, 25], "color": "f0cd8c" },
+            { "t": "rect", "box": [370, 378, 69, 25], "color": "58c8c0" },
+            { "t": "rect", "box": [370, 404, 69, 25], "color": "6cbc5c" },
+            {
+              "t": "text",
+              "s": "22.0",
+              "box": [401, 464, 31, 16],
+              "color": "f0f0f0",
+              "font": "enr"
+            },
+            { "t": "text", "s": "22", "box": [414, 491, 18, 16], "color": "f0f0f0", "font": "enr" },
+            { "t": "text", "s": "0", "box": [423, 518, 9, 16], "color": "f0f0f0", "font": "enr" },
+            { "t": "text", "s": "0", "box": [423, 545, 9, 16], "color": "f0f0f0", "font": "enr" },
+            { "t": "rect", "box": [440, 326, 69, 25], "color": "f0dc8c" },
+            { "t": "rect", "box": [440, 352, 69, 25], "color": "f0cd8c" },
+            { "t": "rect", "box": [440, 378, 69, 25], "color": "58c8c0" },
+            { "t": "rect", "box": [440, 404, 69, 25], "color": "6cbc5c" },
+            {
+              "t": "text",
+              "s": "22.6",
+              "box": [471, 464, 31, 16],
+              "color": "f0f0f0",
+              "font": "enr"
+            },
+            { "t": "text", "s": "23", "box": [484, 491, 18, 16], "color": "f0f0f0", "font": "enr" },
+            { "t": "text", "s": "2", "box": [493, 518, 9, 16], "color": "f0f0f0", "font": "enr" },
+            { "t": "text", "s": "4", "box": [493, 545, 9, 16], "color": "f0f0f0", "font": "enr" },
+            { "t": "rect", "box": [510, 326, 69, 25], "color": "f0dc8c" },
+            { "t": "rect", "box": [510, 352, 69, 25], "color": "f0cd8c" },
+            { "t": "rect", "box": [510, 378, 69, 25], "color": "58c8c0" },
+            { "t": "rect", "box": [510, 404, 69, 25], "color": "6cbc5c" },
+            { "t": "rect", "box": [510, 430, 69, 24], "color": "58c8c0" },
+            {
+              "t": "text",
+              "s": "22.6",
+              "box": [541, 464, 31, 16],
+              "color": "f0f0f0",
+              "font": "enr"
+            },
+            { "t": "text", "s": "24", "box": [554, 491, 18, 16], "color": "f0f0f0", "font": "enr" },
+            { "t": "text", "s": "12", "box": [554, 518, 18, 16], "color": "f0f0f0", "font": "enr" },
+            { "t": "text", "s": "10", "box": [554, 545, 18, 16], "color": "f0f0f0", "font": "enr" },
+            { "t": "rect", "box": [580, 326, 69, 25], "color": "f0dc8c" },
+            { "t": "rect", "box": [580, 352, 69, 25], "color": "f0cd8c" },
+            { "t": "rect", "box": [580, 404, 69, 25], "color": "6cbc5c" },
+            { "t": "rect", "box": [580, 430, 69, 24], "color": "58c8c0" },
+            { "t": "text", "s": "2", "box": [633, 518, 9, 16], "color": "f0f0f0", "font": "enr" },
+            { "t": "text", "s": "2", "box": [633, 545, 9, 16], "color": "f0f0f0", "font": "enr" },
+            { "t": "rect", "box": [650, 326, 69, 25], "color": "f0dc8c" },
+            { "t": "rect", "box": [650, 352, 69, 25], "color": "f0cd8c" },
+            { "t": "rect", "box": [650, 404, 69, 25], "color": "6cbc5c" },
+            { "t": "text", "s": "0", "box": [703, 518, 9, 16], "color": "f0f0f0", "font": "enr" },
+            { "t": "text", "s": "0", "box": [703, 545, 9, 16], "color": "f0f0f0", "font": "enr" },
+            { "t": "rect", "box": [720, 326, 69, 25], "color": "f0dc8c" },
+            { "t": "rect", "box": [720, 352, 69, 25], "color": "f0cd8c" },
+            { "t": "rect", "box": [720, 378, 69, 25], "color": "58c8c0" },
+            { "t": "rect", "box": [720, 404, 69, 25], "color": "6cbc5c" },
+            {
+              "t": "text",
+              "s": "22.8",
+              "box": [751, 464, 31, 16],
+              "color": "f0f0f0",
+              "font": "enr"
+            },
+            { "t": "text", "s": "25", "box": [764, 491, 18, 16], "color": "f0f0f0", "font": "enr" },
+            { "t": "text", "s": "0", "box": [773, 518, 9, 16], "color": "f0f0f0", "font": "enr" },
+            { "t": "text", "s": "0", "box": [773, 545, 9, 16], "color": "f0f0f0", "font": "enr" },
+            { "t": "rect", "box": [790, 326, 69, 25], "color": "f0dc8c" },
+            { "t": "rect", "box": [790, 352, 69, 25], "color": "f0cd8c" },
+            { "t": "rect", "box": [790, 378, 69, 25], "color": "58c8c0" },
+            { "t": "rect", "box": [790, 404, 69, 25], "color": "6cbc5c" },
+            {
+              "t": "text",
+              "s": "22.6",
+              "box": [821, 464, 31, 16],
+              "color": "f0f0f0",
+              "font": "enr"
+            },
+            { "t": "text", "s": "23", "box": [834, 491, 18, 16], "color": "f0f0f0", "font": "enr" },
+            { "t": "text", "s": "2", "box": [843, 518, 9, 16], "color": "f0f0f0", "font": "enr" },
+            { "t": "text", "s": "2", "box": [843, 545, 9, 16], "color": "f0f0f0", "font": "enr" },
+            { "t": "rect", "box": [860, 326, 69, 25], "color": "f0dc8c" },
+            { "t": "rect", "box": [860, 352, 69, 25], "color": "f0cd8c" },
+            { "t": "rect", "box": [860, 378, 69, 25], "color": "58c8c0" },
+            { "t": "rect", "box": [860, 404, 69, 25], "color": "6cbc5c" },
+            { "t": "rect", "box": [860, 430, 69, 24], "color": "58c8c0" },
+            {
+              "t": "text",
+              "s": "21.8",
+              "box": [891, 464, 31, 16],
+              "color": "f0f0f0",
+              "font": "enr"
+            },
+            { "t": "text", "s": "26", "box": [904, 491, 18, 16], "color": "f0f0f0", "font": "enr" },
+            { "t": "text", "s": "2", "box": [913, 518, 9, 16], "color": "f0f0f0", "font": "enr" },
+            { "t": "text", "s": "2", "box": [913, 545, 9, 16], "color": "f0f0f0", "font": "enr" },
+            {
+              "t": "text",
+              "s": "※グリーン車の情報は、次画面を参照して下さい。",
+              "box": [24, 622, 520, 24],
+              "color": "6fd6c4",
+              "font": "jpr"
+            },
+            {
+              "t": "text",
+              "s": "車両情報",
+              "box": [110, 690, 104, 24],
+              "color": "f0f0f0",
+              "font": "jpm"
+            },
+            { "t": "rect", "box": [930, 600, 150, 72], "color": "5d6058" },
+            { "t": "rect", "box": [933, 603, 144, 66], "color": "3f423b" },
+            {
+              "t": "text",
+              "s": "次画面",
+              "box": [966, 622, 78, 26],
+              "color": "f4f4f4",
+              "font": "jpm"
+            },
+            { "t": "rect", "box": [1088, 676, 84, 80], "color": "5d6058" },
+            { "t": "rect", "box": [1091, 679, 78, 74], "color": "3f423b" },
+            { "t": "poly", "points": [1118, 716, 1144, 702, 1144, 730], "color": "f4f4f4" },
+            { "t": "rect", "box": [1184, 676, 84, 80], "color": "5d6058" },
+            { "t": "rect", "box": [1187, 679, 78, 74], "color": "3f423b" },
+            {
+              "t": "poly",
+              "points": [1226, 704, 1238, 716, 1226, 728, 1214, 716],
+              "color": "f4f4f4"
+            }
+          ]
+        }
+      }
+    },
+    "cabRight": {
+      "nodes": ["cab_mfd_aux"],
+      "material": "monitor_aux",
+      "kind": "lcd",
+      "canvas": [1280, 776],
+      "default": "dark",
+      "rotation": ["dark"],
+      "rotationNote": "",
+      "frames": {
+        "dark": {
+          "content": { "dark": true },
+          "seconds": null,
+          "source": ["cab-on", "cab-off"],
+          "elements": [{ "t": "rect", "box": [0, 0, 1280, 776], "color": "15171a", "to": "1d2024" }]
+        }
+      }
+    }
+  },
+  "notPhotographed": [
+    "Side sign: English frames for Yokosuka (For Yokosuka / Next Higashi-Zushi). Only the Sakura train was found.",
+    "Front sign: 普通 together with 横須賀 as one picture; flower pictures at the rear end after departure.",
+    "Door screen: Japanese route map, English pages at 逗子, transfer and delay pages.",
+    "Dwell time and page order of every screen.",
+    "Cab: train number and destination fields."
+  ]
+}

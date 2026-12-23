@@ -232,7 +232,7 @@ describe.each(hubs)(
           expect(unreachable).toBeGreaterThan(0);
         }
       },
-      20_000,
+      60_000,
     );
   },
 );

@@ -4,7 +4,7 @@
 - **署名行**：`Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>`
 - **分支 / 工作树**：沿用 `feat/p4-fleet-e235-1000` · `E:\Workteree\SENKIRO\p4-fleet-e235-1000`。先 `git merge --ff-only integration/phase-4`
 - **报告**：在 `docs/dispatch/reports/p4-fleet-e235-1000.md` 末尾加「R1 返修」一节
-- **先读**：[README](README.md) §3、§7.5；`docs/architecture/3d-tiering-standard.md` §4 第 1 条
+- **先读**：[README](README.md) §3、§7.5；`docs/architecture/3d-tiering-standard.md` §4 第 1 条；[电子屏手册](../../3d-research/jp-led-signage-reference.md) §0、§1.2（开工后补列，与实拍不一致时按实拍，见 README §7.5）
 
 ## 1. 起因
 

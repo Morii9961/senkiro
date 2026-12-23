@@ -4,7 +4,7 @@
 - **署名行**：`Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>`
 - **分支 / 工作树**：以会话实际目录为准（桌面版创建）
 - **报告**：`docs/dispatch/reports/p4-fleet-batch-1.md`
-- **先读**：[README](README.md) §3、§4、§7；`packages/rail-3d-assets/blender-src/p4-fleet/common/README.md`；[S5-A 报告](../reports/p4-fleet-e235-1000.md) §5、§6；[调研单](research/fleet-batch-1.md) §4 与 §6；`docs/architecture/3d-tiering-standard.md`
+- **先读**：[README](README.md) §3、§4、§7；`packages/rail-3d-assets/blender-src/p4-fleet/common/README.md`；[S5-A 报告](../reports/p4-fleet-e235-1000.md) §5、§6；[调研单](research/fleet-batch-1.md) §4 与 §6；`docs/architecture/3d-tiering-standard.md`；[电子屏手册](../../3d-research/jp-led-signage-reference.md) §0、§1.2、§3、§7（开工后补列，与实拍不一致时按实拍，见 README §7.5）
 
 ## 1. 目标
 
@@ -15,7 +15,7 @@
 | **E233-0**（中央线快速） | 中央快速是 C-Tier 1 旗舰走廊 | 不锈钢通勤车，换前脸和内装 |
 | **阪急 9300 系**（京都线特急） | C-Tier 2，梅田与河原町都会用到 | 第一台涂装车，也是第一台标准轨、三门、转换座椅的车 |
 
-225 系、N700S、E259 留给下一单 P4-S5-C2。
+N700S 留给 P4-S5-C2，225 系与 E259 留给 P4-S5-C3。
 
 外观标准以 E235-1000 为准，Morii 已于 2026-12-23 通过。精度不得低于它。
 
