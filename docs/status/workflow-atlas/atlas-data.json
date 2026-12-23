@@ -1,7 +1,7 @@
 {
   "snapshot": {
-    "hash": "780ef314a011c2ba85ad8c7e9cdae42295638268",
-    "date": "2026-12-22T12:21:21+08:00",
+    "hash": "4431a4b22763da5c19474075864ff2c84562a0fc",
+    "date": "2026-12-23T10:33:42+08:00",
     "at": "2026-12-17T21:29:56+08:00",
     "summary": "Phase 3.5 第二轮 15 单已合入集成线，E1、E3、E4、E7、E10 已修复。余 7 个 E 项，另列 WebKit 图库风险与发布前验收。main 仍为 a489c20。",
     "path": "docs/status/project-status.json"
@@ -18327,14 +18327,98 @@
             "insertions": 162,
             "deletions": 19
           }
+        },
+        {
+          "hash": "17ab2b98376449f26d8beeab82b1c010935bf0c6",
+          "parents": [
+            "780ef314a011c2ba85ad8c7e9cdae42295638268"
+          ],
+          "date": "2026-12-22T12:22:42+08:00",
+          "author": "Morii9961",
+          "subject": "docs(status): refresh workflow-atlas for Wave 1 4/4 merged & V3-W2-S1 launch",
+          "shortstat": {
+            "files": 2,
+            "insertions": 2226,
+            "deletions": 678
+          }
+        },
+        {
+          "hash": "ce561c3557cf0fbf8bce4e1cf99ba2b1b7861d51",
+          "parents": [
+            "17ab2b98376449f26d8beeab82b1c010935bf0c6"
+          ],
+          "date": "2026-12-22T13:00:15+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): expand Phase 4 national cities/fleet roadmap and add P4-Coord handoff manual",
+          "shortstat": {
+            "files": 2,
+            "insertions": 136,
+            "deletions": 26
+          }
+        },
+        {
+          "hash": "0dfbb5d925e526b12721290a3ac43fc82cf1f574",
+          "parents": [
+            "ce561c3557cf0fbf8bce4e1cf99ba2b1b7861d51"
+          ],
+          "date": "2026-12-22T13:05:47+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): update P4 model/effort matrix (Opus 5.6 XHigh/High + Sonnet 5.6 High)",
+          "shortstat": {
+            "files": 2,
+            "insertions": 18,
+            "deletions": 18
+          }
+        },
+        {
+          "hash": "38ba9101d15eddf8f977cabd708d8c8fb35aebb0",
+          "parents": [
+            "a228690cb12c714191c4464275bd050042242a6d"
+          ],
+          "date": "2026-12-22T13:11:17+08:00",
+          "author": "Morii9961",
+          "subject": "docs(3d-v3,phase-4): accept V3-W1-S4 R2 Gold Benchmark and unlock P4 full fleet gate",
+          "shortstat": {
+            "files": 6,
+            "insertions": 18,
+            "deletions": 15
+          }
+        },
+        {
+          "hash": "001e9c58d041a669b2b885b11b6eabc9c1fc32c1",
+          "parents": [
+            "38ba9101d15eddf8f977cabd708d8c8fb35aebb0"
+          ],
+          "date": "2026-12-22T22:25:11+08:00",
+          "author": "Morii9961",
+          "subject": "docs(3d-v3,phase-4): add 5-item photoreal station/train/ATOS polish spec to V3-W3 and P4 handoff",
+          "shortstat": {
+            "files": 5,
+            "insertions": 62,
+            "deletions": 5
+          }
+        },
+        {
+          "hash": "4431a4b22763da5c19474075864ff2c84562a0fc",
+          "parents": [
+            "1778633c74cf10ec1c327a6daee3ba1fcbe00540"
+          ],
+          "date": "2026-12-23T10:33:42+08:00",
+          "author": "Morii9961",
+          "subject": "chore(3d-v3): relock pnpm-lock and record P3.5-3D-V3-W2-S1 R1 acceptance merge",
+          "shortstat": {
+            "files": 5,
+            "insertions": 51,
+            "deletions": 6
+          }
         }
       ],
       "signals": [],
       "milestones": [],
       "shortstat": {
-        "files": 346,
-        "insertions": 31583,
-        "deletions": 5568
+        "files": 368,
+        "insertions": 34094,
+        "deletions": 6316
       },
       "touched": [],
       "packages": [],
@@ -25973,6 +26057,21 @@
           "packages": [
             "rail-3d-assets"
           ]
+        },
+        {
+          "hash": "a228690cb12c714191c4464275bd050042242a6d",
+          "parents": [
+            "0dfbb5d925e526b12721290a3ac43fc82cf1f574",
+            "e14f1c58b9f1f24bf71be36caf503a6be1a95126"
+          ],
+          "date": "2026-12-22T13:08:47+08:00",
+          "author": "Morii9961",
+          "subject": "Merge branch 'feat/p35-3dv3-fleet-station' into integration/phase-3.5-3d (P3.5-3D-V3-W1-S4 R2 Gold Benchmark)",
+          "kind": "unit",
+          "label": "R2 取消体积上限：2048² 双质感拉丝/喷砂不锈钢 PBR、屋顶天线/表示灯/扶手/标贴/熏黑玻璃（晋升 P4 全车系黄金标杆）",
+          "packages": [
+            "rail-3d-assets"
+          ]
         }
       ],
       "commits": [
@@ -26059,6 +26158,34 @@
             "insertions": 31,
             "deletions": 19
           }
+        },
+        {
+          "hash": "dbe4d437848cbf662e7b38fd2412adc51b40418b",
+          "parents": [
+            "a710090cedf7981cb8dfd25f604a0f4ba68fcb59"
+          ],
+          "date": "2026-12-22T13:03:02+08:00",
+          "author": "Morii9961",
+          "subject": "feat(rail-3d-assets): add dual stainless finishes and industrial E235 fittings (R2)",
+          "shortstat": {
+            "files": 12,
+            "insertions": 512,
+            "deletions": 67
+          }
+        },
+        {
+          "hash": "e14f1c58b9f1f24bf71be36caf503a6be1a95126",
+          "parents": [
+            "dbe4d437848cbf662e7b38fd2412adc51b40418b"
+          ],
+          "date": "2026-12-22T13:03:18+08:00",
+          "author": "Morii9961",
+          "subject": "docs(dispatch): record R2 material and clearance checks with 19 Cycles views",
+          "shortstat": {
+            "files": 1,
+            "insertions": 30,
+            "deletions": 15
+          }
         }
       ],
       "signals": [],
@@ -26092,9 +26219,9 @@
         }
       ],
       "shortstat": {
-        "files": 38,
-        "insertions": 2118,
-        "deletions": 189
+        "files": 51,
+        "insertions": 2660,
+        "deletions": 271
       },
       "touched": [
         "rail-3d-assets"
@@ -26113,15 +26240,15 @@
         },
         {
           "path": "docs/dispatch/reports/p35-3dv3-fleet-station.md",
-          "text": "Khronos `gltf-validator@2.0.0-dev.3.10` 退出 0，6/6 各 0 错、0 警。信息项含 UNSUPPORTED_EXTENSION、UNUSED_OBJECT、NODE_EMPTY、IMAGE_NPOT_DIMENSIONS。校验器不解码 Draco，实际几何另由 Blender 验证。导出固定 L8/Q16，Vitest 校对场景参数、每个 primitive 的扩展与 DRACO 数据头。压缩等级取自导出器，未声称能由位流反推。"
+          "text": "Khronos `gltf-validator@2.0.0-dev.3.10` 退出 0，6/6 各 0 错、0 警。信息项含 UNSUPPORTED_EXTENSION、UNUSED_MESH_TANGENT、UNUSED_OBJECT、NODE_EMPTY、IMAGE_NPOT_DIMENSIONS。校验器不解码 Draco，实际几何另由 Blender 验证。导出固定 L8/Q16，Vitest 校对场景参数、每个 primitive 的扩展与 DRACO 数据头。压缩等级取自导出器，未声称能由位流反推。"
         },
         {
           "path": "docs/dispatch/reports/p35-3dv3-fleet-station.md",
-          "text": "R1 最终 `pnpm check` 退出 0，Biome 与 20/20 类型检查任务通过。包测试 `pnpm --filter @senkiro/rail-3d-assets test` 退出 0，10 文件 110 项通过。新增或扩展断言覆盖 32 MiB 上限、风挡尺寸、三支雨刷、尾灯默认状态、单侧方向幕的位置和宽度，以及 AU737 外包尺寸。"
+          "text": "R2 最终 `pnpm check` 退出 0，Biome 与 20/20 类型检查任务通过。包测试 `pnpm --filter @senkiro/rail-3d-assets test` 退出 0，10 文件 110 项通过。断言覆盖 `maxBytes: null`、四张钢材数据贴图的分辨率、表面切线、玻璃 IOR 和清漆、随门贴花、风挡尺寸、三支雨刷、尾灯默认状态、单侧方向幕的位置和宽度，以及 AU737 外包尺寸。"
         },
         {
           "path": "docs/dispatch/reports/p35-3dv3-fleet-station.md",
-          "text": "`pnpm build` 退出 0，20/20 任务通过。检查与构建各有 17 项命中缓存。Vite 提示有分块压缩后超过 1800 kB，未改 Web 分包配置。仓外日志为 `r1-validator.log`、`r1-check.log`、`r1-test.log` 和 `r1-build.log`。"
+          "text": "`pnpm build` 退出 0，20/20 任务通过。检查与构建各有 17 项命中缓存。Vite 提示有分块压缩后超过 1800 kB，并报告了插件耗时，未改 Web 分包配置。仓外日志为 `r2-validator.log`、`r2-check.log`、`r2-test.log` 和 `r2-build.log`。"
         }
       ],
       "links": [
@@ -26157,48 +26284,207 @@
       "phase": "P3.5-R3",
       "lane": "parallel-1",
       "wave": "V3-W23",
-      "state": "ready",
+      "state": "merged",
       "title": "垂直实景切片总装（新宿↔原宿↔涩谷 1:1 真东京 + 6 视角 + 24h 天光 + 足迹光带 + 站内联动）与本机 Chrome DevTools 硬件亲审",
       "branch": "feat/p35-3dv3-vertical-slice",
-      "base": null,
-      "declaredBase": null,
+      "base": "17ab2b98376449f26d8beeab82b1c010935bf0c6",
+      "declaredBase": "17ab2b98376449f26d8beeab82b1c010935bf0c6",
       "worktree": "E:/Workteree/SENKIRO/p35-3dv3-vertical-slice",
-      "crew": [],
-      "nextCrew": "Claude",
+      "crew": [
+        "Claude"
+      ],
+      "nextCrew": null,
       "relay": null,
-      "starts": null,
-      "merges": [],
-      "commits": [],
+      "starts": "b2dfa004c864ca96beb2c37d8a3a907912eb29a3",
+      "merges": [
+        {
+          "hash": "1778633c74cf10ec1c327a6daee3ba1fcbe00540",
+          "parents": [
+            "001e9c58d041a669b2b885b11b6eabc9c1fc32c1",
+            "24e1934b82c7e0e9a14ec08223e6fd7fa364499a"
+          ],
+          "date": "2026-12-23T10:29:30+08:00",
+          "author": "Morii9961",
+          "subject": "Merge branch 'feat/p35-3dv3-vertical-slice' into integration/phase-3.5-3d (P3.5-3D-V3-W2-S1 R1)",
+          "kind": "unit",
+          "label": "新宿↔原宿↔涩谷 1:1 垂直实景切片总装 R1（53 瓦片/5,040 栋零 404/R2 黄金 E235/6 视角 75–225 FPS）",
+          "packages": [
+            "web",
+            "world-3d-renderer",
+            "world-3d-runtime"
+          ]
+        }
+      ],
+      "commits": [
+        {
+          "hash": "b2dfa004c864ca96beb2c37d8a3a907912eb29a3",
+          "parents": [
+            "17ab2b98376449f26d8beeab82b1c010935bf0c6"
+          ],
+          "date": "2026-12-22T13:34:11+08:00",
+          "author": "Morii9961",
+          "subject": "feat(world-3d-runtime): assemble the V3 world runtime for any city pack (P3.5-3D-V3-W2-S1 M1)",
+          "shortstat": {
+            "files": 36,
+            "insertions": 8924,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "440d1565b07c2a3faa14d406319e04405da0cc01",
+          "parents": [
+            "b2dfa004c864ca96beb2c37d8a3a907912eb29a3"
+          ],
+          "date": "2026-12-22T17:44:40+08:00",
+          "author": "Morii9961",
+          "subject": "feat(rail-3d): put the V3 world in the app with a zero-radius cockpit",
+          "shortstat": {
+            "files": 35,
+            "insertions": 2387,
+            "deletions": 136
+          }
+        },
+        {
+          "hash": "62ba097b72ca3ec34e844ad3934082ef3e32d44b",
+          "parents": [
+            "440d1565b07c2a3faa14d406319e04405da0cc01"
+          ],
+          "date": "2026-12-22T23:30:27+08:00",
+          "author": "Morii9961",
+          "subject": "fix(rail-3d): prove the V3 slice end to end and clear what the review found (P3.5-3D-V3-W2-S1 M3)",
+          "shortstat": {
+            "files": 13,
+            "insertions": 804,
+            "deletions": 358
+          }
+        },
+        {
+          "hash": "b3ab693e6ab1d773a87a1ece05c1179c93d1591f",
+          "parents": [
+            "62ba097b72ca3ec34e844ad3934082ef3e32d44b"
+          ],
+          "date": "2026-12-22T23:30:40+08:00",
+          "author": "Morii9961",
+          "subject": "docs(dispatch): hand off the V3 vertical slice (P3.5-3D-V3-W2-S1)",
+          "shortstat": {
+            "files": 1,
+            "insertions": 100,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "e01992a4a31e92eadd12ef3d462530a864d4cd5a",
+          "parents": [
+            "b3ab693e6ab1d773a87a1ece05c1179c93d1591f",
+            "001e9c58d041a669b2b885b11b6eabc9c1fc32c1"
+          ],
+          "date": "2026-12-22T23:42:02+08:00",
+          "author": "Morii9961",
+          "subject": "Merge branch 'integration/phase-3.5-3d' into feat/p35-3dv3-vertical-slice",
+          "shortstat": null
+        },
+        {
+          "hash": "93aceb7db9ee848f26c3144224a55f39dc318726",
+          "parents": [
+            "e01992a4a31e92eadd12ef3d462530a864d4cd5a"
+          ],
+          "date": "2026-12-23T10:19:15+08:00",
+          "author": "Morii9961",
+          "subject": "fix(world-3d-renderer): give windows real bay, floor and frame sizes",
+          "shortstat": {
+            "files": 2,
+            "insertions": 126,
+            "deletions": 71
+          }
+        },
+        {
+          "hash": "edd8c7a14fdcc73b557ba8536594d9aa7338a947",
+          "parents": [
+            "93aceb7db9ee848f26c3144224a55f39dc318726"
+          ],
+          "date": "2026-12-23T10:19:16+08:00",
+          "author": "Morii9961",
+          "subject": "fix(world-3d-runtime): correct night light, canopy moire, default views and platform clearance",
+          "shortstat": {
+            "files": 20,
+            "insertions": 1147,
+            "deletions": 76
+          }
+        },
+        {
+          "hash": "51440191e26b99246f30307e2971786a7ea953bd",
+          "parents": [
+            "edd8c7a14fdcc73b557ba8536594d9aa7338a947"
+          ],
+          "date": "2026-12-23T10:19:16+08:00",
+          "author": "Morii9961",
+          "subject": "fix(web): keep every control of the 3D deck reachable on phones and beside the drawer",
+          "shortstat": {
+            "files": 4,
+            "insertions": 335,
+            "deletions": 172
+          }
+        },
+        {
+          "hash": "6d9637ba0ca07b78f5eacb042d383fcc9996be99",
+          "parents": [
+            "51440191e26b99246f30307e2971786a7ea953bd"
+          ],
+          "date": "2026-12-23T10:21:25+08:00",
+          "author": "Morii9961",
+          "subject": "docs(dispatch): hand off the R1 fixes of the V3 vertical slice (P3.5-3D-V3-W2-S1)",
+          "shortstat": {
+            "files": 1,
+            "insertions": 94,
+            "deletions": 9
+          }
+        },
+        {
+          "hash": "24e1934b82c7e0e9a14ec08223e6fd7fa364499a",
+          "parents": [
+            "6d9637ba0ca07b78f5eacb042d383fcc9996be99"
+          ],
+          "date": "2026-12-23T10:24:36+08:00",
+          "author": "Morii9961",
+          "subject": "docs(dispatch): correct two root causes and a capture position in the R1 report",
+          "shortstat": {
+            "files": 1,
+            "insertions": 4,
+            "deletions": 4
+          }
+        }
+      ],
       "signals": [],
       "milestones": [
         {
           "id": "M1",
-          "label": "`@senkiro/world-3d-runtime` 多城市通用总装运行时（瓦片流式 + 真光影/PBR/HDRI/GI/SSR + 6 视角/动力学/E235 11 节编组/动态 MFD-LCD-ATOS + 10× 零泄漏回收）",
-          "path": "docs/dispatch/phase-3.5/3d-v3/v3-w2-s1-vertical-slice.md",
-          "hashes": [],
-          "recorded": false
-        },
-        {
-          "id": "M2",
-          "label": "`apps/web` V3 零圆角 6 视角控制舱 + 静态二进制/Draco 零 404 构建管线 + CJK 字体校验 + 实机 6 视角真图自检",
-          "path": "docs/dispatch/phase-3.5/3d-v3/v3-w2-s1-vertical-slice.md",
-          "hashes": [],
-          "recorded": false
+          "label": "",
+          "path": "docs/dispatch/reports/p35-3dv3-vertical-slice.md",
+          "hashes": [
+            "b2dfa004c864ca96beb2c37d8a3a907912eb29a3"
+          ],
+          "recorded": true
         },
         {
           "id": "M3",
-          "label": "全仓校验、构建、E2E 与实机审片交接",
-          "path": "docs/dispatch/phase-3.5/3d-v3/v3-w2-s1-vertical-slice.md",
-          "hashes": [],
-          "recorded": false
+          "label": "",
+          "path": "docs/dispatch/reports/p35-3dv3-vertical-slice.md",
+          "hashes": [
+            "62ba097b72ca3ec34e844ad3934082ef3e32d44b"
+          ],
+          "recorded": true
         }
       ],
       "shortstat": {
-        "files": 0,
-        "insertions": 0,
-        "deletions": 0
+        "files": 113,
+        "insertions": 13921,
+        "deletions": 826
       },
-      "touched": [],
+      "touched": [
+        "web",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
       "packages": [],
       "owned": [
         "docs/**"
@@ -26206,11 +26492,76 @@
       "phase0Details": [],
       "readOnly": [],
       "decisions": [],
-      "evidence": [],
+      "evidence": [
+        {
+          "path": "docs/dispatch/reports/p35-3dv3-vertical-slice.md",
+          "text": "**切到夜景会卡住 8.3 秒**。原因是切换投影开关触发全部材质重编译。改为只停止阴影更新后，最差一帧 133 ms（调试构建实测，未在生产 dist 上单测这一项）。"
+        },
+        {
+          "path": "docs/dispatch/reports/p35-3dv3-vertical-slice.md",
+          "text": "**站台边缘与列车穿插**。统一的 1.6 m 边缘在曲线上与车外扶手（|Z| 1.534 m）相交，最深处在涩谷外侧，约 100 mm。现在按每段曲率计算边缘，最宽 1.766 m；四站 8 个站台/线路组合的最小净空为 55–66 mm，并有单测守护。"
+        },
+        {
+          "path": "docs/dispatch/reports/p35-3dv3-vertical-slice.md",
+          "text": "| `pnpm check` | `0` | 26/26（21 个命中缓存） |"
+        },
+        {
+          "path": "docs/dispatch/reports/p35-3dv3-vertical-slice.md",
+          "text": "| `pnpm --filter @senkiro/web fonts:check` | `0` | 9 个子集，1,904 个 CJK 码位全覆盖 |"
+        },
+        {
+          "path": "docs/dispatch/reports/p35-3dv3-vertical-slice.md",
+          "text": "| `pnpm build` | `0` | 26/26（21 个命中缓存）；入口 `index-*.js` 190.28 kB gzip |"
+        },
+        {
+          "path": "docs/dispatch/reports/p35-3dv3-vertical-slice.md",
+          "text": "| `pnpm test`（全仓） | `0` | 51/51 个任务（46 个命中缓存）；web 364/364 |"
+        },
+        {
+          "path": "docs/dispatch/reports/p35-3dv3-vertical-slice.md",
+          "text": "| Playwright Chromium：V3 切片、`p35-3d-*` 三个规格、`bundle.spec` | `0` | 29/29，2.4 分钟 |"
+        },
+        {
+          "path": "docs/dispatch/reports/p35-3dv3-vertical-slice.md",
+          "text": "**已批准的例外**：`apps/web/src/assets/fonts/**`（11 个文件：9 个 woff2 子集、`fonts-cjk.css`、`manifest.json`）。派单写的是 `apps/web/public/fonts/**`，但仓库里的 `fonts:subset` 脚本实际写到 `src/assets/fonts/`。新增界面文案让 `fonts:check` 报缺字，所以按派单要求只用脚本重新生成，没有手改。"
+        },
+        {
+          "path": "docs/dispatch/reports/p35-3dv3-vertical-slice.md",
+          "text": "[x] **M3 · 实机验证与审片**：新增 5 条 V3 E2E，迁移 3 个旧 3D 规格，18 张截图逐张核看，修掉下面的缺陷。"
+        },
+        {
+          "path": "docs/dispatch/reports/p35-3dv3-vertical-slice.md",
+          "text": "| `pnpm --filter @senkiro/web fonts:check` | `0` | 9 个子集，1,904 个 CJK 码位全覆盖 |"
+        },
+        {
+          "path": "docs/dispatch/reports/p35-3dv3-vertical-slice.md",
+          "text": "| `pnpm check` | `0` | 26/26（24 个命中缓存） |"
+        },
+        {
+          "path": "docs/dispatch/reports/p35-3dv3-vertical-slice.md",
+          "text": "| `pnpm build` | `0` | 26/26（24 个命中缓存）；入口 `index-*.js` 190.28 kB gzip（上限 200 KiB） |"
+        },
+        {
+          "path": "docs/dispatch/reports/p35-3dv3-vertical-slice.md",
+          "text": "| `turbo run test`（全仓单测，含 `world-3d-runtime` 59 条） | `0` | 51/51 个任务（49 个命中缓存）；web 364/364，runtime 59/59 |"
+        },
+        {
+          "path": "docs/dispatch/reports/p35-3dv3-vertical-slice.md",
+          "text": "| Playwright：V3 切片、`p35-3d-*` 三个规格、`bundle.spec` | `0` | 29/29 通过，3.3 分钟 |"
+        },
+        {
+          "path": "docs/dispatch/reports/p35-3dv3-vertical-slice.md",
+          "text": "| Playwright：Atlas、exit-gate、museum、route、`p35v2-*`（四个浏览器项目） | `1` | **336 通过、1 失败**、2 跳过，12.1 分钟；失败项见 §3.2 |"
+        }
+      ],
       "links": [
         {
           "path": "docs/dispatch/phase-3.5/3d-v3/v3-w2-s1-vertical-slice.md",
           "label": "派单书"
+        },
+        {
+          "path": "docs/dispatch/reports/p35-3dv3-vertical-slice.md",
+          "label": "交接报告"
         },
         {
           "path": "docs/dispatch/phase-3.5/3d-v3/README.md",
@@ -26228,7 +26579,7 @@
       "r3Dispatch": {
         "role": "V3-W2-S1",
         "executor": "Claude Opus 5.6",
-        "status": "released"
+        "status": "merged"
       }
     },
     {
@@ -26237,7 +26588,7 @@
       "lane": "parallel-2",
       "wave": "V3-W23",
       "state": "waiting",
-      "title": "扩编全东京都心 7 区 + 大阪/札幌多城配置干跑验证 + 60fps 审片录屏与全仓 Exit Gate 终签",
+      "title": "5 项光影/站台/三段式案内板/清漆/运动模糊封神精修 + 东京都心 7 区仓外扩编 + 大阪/札幌多城实证 + 60fps 录屏与 Exit Gate 终签",
       "branch": "feat/p35-3dv3-exit",
       "base": null,
       "declaredBase": null,
@@ -26266,6 +26617,10 @@
       "evidence": [],
       "links": [
         {
+          "path": "docs/dispatch/phase-3.5/3d-v3/v3-w3-exit-polish.md",
+          "label": "派单书"
+        },
+        {
           "path": "docs/dispatch/phase-3.5/3d-v3/README.md",
           "label": "3D V3 总纲"
         },
@@ -26280,7 +26635,7 @@
       ],
       "r3Dispatch": {
         "role": "V3-W3",
-        "executor": "Claude Opus 5.5 + Gemini 4 Neon",
+        "executor": "Claude Opus 5.6 + Gemini 4 Neon",
         "status": "planned"
       }
     }
@@ -26385,6 +26740,10 @@
     {
       "id": "world-3d-renderer",
       "path": "packages/world-3d-renderer"
+    },
+    {
+      "id": "world-3d-runtime",
+      "path": "packages/world-3d-runtime"
     }
   ],
   "timeline": [
@@ -35980,6 +36339,288 @@
         "city-3d-compiler"
       ],
       "validation": null
+    },
+    {
+      "hash": "17ab2b98376449f26d8beeab82b1c010935bf0c6",
+      "label": "docs(status): refresh workflow-atlas for Wave 1 4/4 merged & V3-W2-S1 launch",
+      "phase": "P3.5-R3",
+      "unitId": "P3.5-R3-Coord",
+      "date": "2026-12-22T12:22:42+08:00",
+      "workspaces": [
+        "web",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit",
+        "rail-3d-core",
+        "rail-3d-assets",
+        "data-tokyo-3d",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "city-3d-core",
+        "world-3d-assets",
+        "world-3d-renderer",
+        "world-3d-motion",
+        "city-3d-compiler"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "ce561c3557cf0fbf8bce4e1cf99ba2b1b7861d51",
+      "label": "docs(phase-4): expand Phase 4 national cities/fleet roadmap and add P4-Coord handoff manual",
+      "phase": "P3.5-R3",
+      "unitId": "P3.5-R3-Coord",
+      "date": "2026-12-22T13:00:15+08:00",
+      "workspaces": [
+        "web",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit",
+        "rail-3d-core",
+        "rail-3d-assets",
+        "data-tokyo-3d",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "city-3d-core",
+        "world-3d-assets",
+        "world-3d-renderer",
+        "world-3d-motion",
+        "city-3d-compiler"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "0dfbb5d925e526b12721290a3ac43fc82cf1f574",
+      "label": "docs(phase-4): update P4 model/effort matrix (Opus 5.6 XHigh/High + Sonnet 5.6 High)",
+      "phase": "P3.5-R3",
+      "unitId": "P3.5-R3-Coord",
+      "date": "2026-12-22T13:05:47+08:00",
+      "workspaces": [
+        "web",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit",
+        "rail-3d-core",
+        "rail-3d-assets",
+        "data-tokyo-3d",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "city-3d-core",
+        "world-3d-assets",
+        "world-3d-renderer",
+        "world-3d-motion",
+        "city-3d-compiler"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "a228690cb12c714191c4464275bd050042242a6d",
+      "label": "R2 取消体积上限：2048² 双质感拉丝/喷砂不锈钢 PBR、屋顶天线/表示灯/扶手/标贴/熏黑玻璃（晋升 P4 全车系黄金标杆）",
+      "phase": "P3.5-R3",
+      "unitId": "P3.5-3D-V3-W1-S4",
+      "date": "2026-12-22T13:08:47+08:00",
+      "workspaces": [
+        "web",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit",
+        "rail-3d-core",
+        "rail-3d-assets",
+        "data-tokyo-3d",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "city-3d-core",
+        "world-3d-assets",
+        "world-3d-renderer",
+        "world-3d-motion",
+        "city-3d-compiler"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "38ba9101d15eddf8f977cabd708d8c8fb35aebb0",
+      "label": "docs(3d-v3,phase-4): accept V3-W1-S4 R2 Gold Benchmark and unlock P4 full fleet gate",
+      "phase": "P3.5-R3",
+      "unitId": "P3.5-R3-Coord",
+      "date": "2026-12-22T13:11:17+08:00",
+      "workspaces": [
+        "web",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit",
+        "rail-3d-core",
+        "rail-3d-assets",
+        "data-tokyo-3d",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "city-3d-core",
+        "world-3d-assets",
+        "world-3d-renderer",
+        "world-3d-motion",
+        "city-3d-compiler"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "001e9c58d041a669b2b885b11b6eabc9c1fc32c1",
+      "label": "docs(3d-v3,phase-4): add 5-item photoreal station/train/ATOS polish spec to V3-W3 and P4 handoff",
+      "phase": "P3.5-R3",
+      "unitId": "P3.5-R3-Coord",
+      "date": "2026-12-22T22:25:11+08:00",
+      "workspaces": [
+        "web",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit",
+        "rail-3d-core",
+        "rail-3d-assets",
+        "data-tokyo-3d",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "city-3d-core",
+        "world-3d-assets",
+        "world-3d-renderer",
+        "world-3d-motion",
+        "city-3d-compiler"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "1778633c74cf10ec1c327a6daee3ba1fcbe00540",
+      "label": "新宿↔原宿↔涩谷 1:1 垂直实景切片总装 R1（53 瓦片/5,040 栋零 404/R2 黄金 E235/6 视角 75–225 FPS）",
+      "phase": "P3.5-R3",
+      "unitId": "P3.5-3D-V3-W2-S1",
+      "date": "2026-12-23T10:29:30+08:00",
+      "workspaces": [
+        "web",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit",
+        "rail-3d-core",
+        "rail-3d-assets",
+        "data-tokyo-3d",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "city-3d-core",
+        "world-3d-assets",
+        "world-3d-renderer",
+        "world-3d-motion",
+        "city-3d-compiler",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "4431a4b22763da5c19474075864ff2c84562a0fc",
+      "label": "chore(3d-v3): relock pnpm-lock and record P3.5-3D-V3-W2-S1 R1 acceptance merge",
+      "phase": "P3.5-R3",
+      "unitId": "P3.5-R3-Coord",
+      "date": "2026-12-23T10:33:42+08:00",
+      "workspaces": [
+        "web",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit",
+        "rail-3d-core",
+        "rail-3d-assets",
+        "data-tokyo-3d",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "city-3d-core",
+        "world-3d-assets",
+        "world-3d-renderer",
+        "world-3d-motion",
+        "city-3d-compiler",
+        "world-3d-runtime"
+      ],
+      "validation": null
     }
   ],
   "matrix": [
@@ -36165,8 +36806,8 @@
     }
   ],
   "kpis": {
-    "commits": 892,
-    "merges": 117,
+    "commits": 909,
+    "merges": 119,
     "relays": 19,
     "parallelMean": 3,
     "parallelPeak": 4
