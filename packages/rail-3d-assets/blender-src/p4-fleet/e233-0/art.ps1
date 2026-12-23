@@ -1,102 +1,75 @@
 # Original printable graphics for E233-0. No operator or maker logos. Atlas rectangles match spec.json.
-param([Parameter(Mandatory)][string]$OutputDir)
+# -FrameSheet <file> draws every frame of displays.json on one review sheet and stops.
+param([Parameter(Mandatory)][string]$OutputDir,[string]$FrameSheet)
 . (Join-Path $PSScriptRoot '../common/artkit.ps1')
+Read-Displays (Join-Path $PSScriptRoot 'displays.json')
+if($FrameSheet){Save-FrameSheet $FrameSheet; return}
 $rng=[Random]::new(233)
 $ink='1a2230'; $paper='ffffff'; $orange='f0661e'
 
-# Provisional displays: rapid service for Tokyo on every screen.
-New-Canvas 1536 256 '020303'
-Write-Label '838T' 20 70 84 'f4f1e4'
-Add-Block 330 20 400 216 $orange
-Write-Centered '快速' 330 26 400 176 'ffffff'
-Write-Centered '東京' 760 4 700 160 'f4f1e4'
-Write-Centered 'Tōkyō' 760 176 700 58 'f4f1e4'
-Add-LedGrid 1536 256 8 '020303'
-Save-Art 'destination'
+# Every screen with text shows its default frame from displays.json. Tail-lamp blocks are geometry.
+Save-DefaultFrames
 
-New-Canvas 1024 256 '020303'
-Add-Block 14 22 330 212 $orange
-Write-Centered '快速' 14 34 330 140 'ffffff'
-Write-Centered '東京行' 356 0 660 140 'f4f1e4'
-Write-Label '豊田、日野、立川、国立' 366 158 62 'ffb03a'
-Add-LedGrid 1024 256 8 '020303'
-Save-Art 'side_led'
-
-# Driver's displays: round instruments on black, then two blue monitor pages.
-function Add-Dial($x,$y,$d,$max,$step,$value,$unit){
-    Add-Disc $x $y $d 'd7dcda'
-    Add-Disc $x $y ($d-10) '15191b'
-    $n=[int]($max/$step)
-    for($i=0;$i -le $n*2;$i++){
-        $a=(135+270*$i/($n*2))*[math]::PI/180
-        $len=if($i%2){.06}else{.11}
-        Add-Stroke ($x+[math]::Cos($a)*$d*.46) ($y+[math]::Sin($a)*$d*.46) ($x+[math]::Cos($a)*$d*(.46-$len)) ($y+[math]::Sin($a)*$d*(.46-$len)) ([math]::Max(2,$d*.012)) 'f2f4f2'
-        if($i%2 -eq 0){Write-Centered "$([int]($i/2*$step))" ($x+[math]::Cos($a)*$d*.29-60) ($y+[math]::Sin($a)*$d*.29-$d*.05) 120 ($d*.072) 'f2f4f2'}
+# Meter page of the driver's left screen, drawn after the E233-2000 photo: a train at rest.
+function Add-Arc($x,$y,$r,$from,$sweep,$t,$c){
+    $pen=[Drawing.Pen]::new([Drawing.ColorTranslator]::FromHtml("#$c"),[float]$t)
+    $g.DrawArc($pen,[float]($x-$r),[float]($y-$r),[float]($r*2),[float]($r*2),[float]$from,[float]$sweep); $pen.Dispose()
+}
+function Add-Ray($x,$y,$a,$r,$q,$t,$c){
+    $a*=[math]::PI/180
+    Add-Stroke ($x+[math]::Cos($a)*$r) ($y+[math]::Sin($a)*$r) ($x+[math]::Cos($a)*$q) ($y+[math]::Sin($a)*$q) $t $c
+}
+$line='eef2fb'
+New-Canvas 1280 960 '3c4c86'
+Add-Block 0 0 1280 960 '3a4a84'
+Add-Block 632 24 640 316 '5570ae'
+Add-Block 6 6 62 50 '2348a0'; Write-Ink 'Q:' 'enm' @(18,14,38,32) $paper
+# Control voltage, current, line voltage.
+foreach($m in @(150,250,84,'V',.45,@('0','50','100','150')),@(342,162,92,'kA',.5,@('','1','0','1','')),@(520,268,84,'kV',.72,@('0','1','2'))){
+    $x,$y,$r,$unit,$at,$marks=$m
+    Add-Arc $x $y $r 170 200 5 $line
+    foreach($i in 0..20){Add-Ray $x $y (170+10*$i) ($r-$(if($i%5){10}else{18})) $r 3 $line}
+    Add-Ray $x $y (170+200*$at) 0 ($r-8) 7 $line
+    for($i=0;$i -lt $marks.Count;$i++){
+        $a=(170+200*$i/($marks.Count-1))*[math]::PI/180
+        if($marks[$i]){Write-Centered $marks[$i] ($x+[math]::Cos($a)*($r+24)-30) ($y+[math]::Sin($a)*($r+24)-15) 60 22 $line}
     }
-    $a=(135+270*$value/$max)*[math]::PI/180
-    Add-Stroke $x $y ($x+[math]::Cos($a)*$d*.38) ($y+[math]::Sin($a)*$d*.38) ($d*.020) 'ff6a3c'
-    Add-Disc $x $y ($d*.09) 'c8cecb'
-    Write-Centered $unit ($x-100) ($y+$d*.25) 200 ($d*.07) 'c8cecb'
+    Write-Centered $unit ($x-40) ($y+22) 80 30 $line
 }
-New-Canvas 1280 776 '0a0d0f'
-Add-Dial 880 430 600 140 20 0 'km/h'
-Add-Dial 290 530 430 1000 200 740 'kPa'
-foreach($i in 0..1){
-    Add-Round 60 (50+110*$i) 460 84 10 '1c2a34'
-    Write-Label @('架線電圧','制御電圧')[$i] 78 (62+110*$i) 42 'bcd3df'
-    Write-Label @('1550 V','100 V')[$i] 320 (58+110*$i) 48 '7dff9a'
+# Protection lamps, all dark but the parking brake.
+foreach($i in 0..7){
+    Add-Block (654+38*$i) 60 30 172 '26346a'
+    foreach($j in 0..3){Write-Centered "$(@('P電源入','ATSP','ブレーキ','パターン','保安通信','定速運転','回生開放','故　障')[$i][$j])" (654+38*$i) (72+38*$j) 30 23 $line}
 }
-foreach($i in 0..5){Add-Round (590+110*$i) 40 98 66 8 '24302e'; Write-Centered @('ATS-P','P電源','パターン','ブレーキ','故障','戸閉')[$i] (590+110*$i) 56 98 22 $(if($i -in 1,5){'7dff9a'}else{'71807c'})}
+Add-Block 962 40 74 224 $paper; Add-Block 969 47 60 210 'e8413c'
+foreach($j in 0..5){Write-Centered "$('駐車ブレーキ'[$j])" 969 (54+33*$j) 60 27 $paper}
+# Brake cylinder and main reservoir bars.
+Write-Centered 'BC' 170 392 110 42 $line; Write-Centered 'kPa' 300 396 90 34 $line; Write-Centered 'MR' 400 392 100 42 $line; Write-Centered 'kPa' 500 396 90 34 $line
+Add-Block 158 446 134 468 '2a3164'; Add-Block 420 446 60 468 '2a3164'
+Add-Block 164 696 122 218 'd9e6e8'; Add-Block 158 686 134 14 $paper
+Add-Block 422 636 56 150 'f0463e'; Add-Block 412 740 76 20 'f0463e'
+foreach($i in 0..40){$y=446+468*$i/40; Add-Block 300 ($y-1.5) $(if($i%10){16}else{54}) 3 $line}
+foreach($i in 0..4){Write-Label "$(800-200*$i)" 356 (430+117*$i) 27 $line}
+foreach($i in 0..30){$y=446+468*$i/30; Add-Block 488 ($y-1.5) $(if($i%10){14}else{44}) 3 $line}
+foreach($i in 0..3){Write-Label "$(1000-100*$i)" 534 (430+156*$i) 27 $line}
+Add-Round 24 446 118 44 6 'e8413c'; Add-Round 28 450 110 36 5 '3a3f78'; Write-Centered '非常' 28 452 110 26 $paper
+foreach($i in 0..7){Add-Block 34 (520+50*$i) 98 28 '2a3568'}
+# Speed, 0 to 120 km/h.
+Add-Disc 936 692 424 '2b3264'
+Add-Arc 936 692 212 157 246 9 $line; Add-Arc 936 692 98 157 246 4 'aab6d8'
+foreach($i in 0..60){Add-Ray 936 692 (157+4.1*$i) $(if($i%10 -eq 0){178}elseif($i%5 -eq 0){186}else{194}) 210 $(if($i%10 -eq 0){6}else{3}) $line}
+foreach($i in 1..6){$a=(157+41*$i)*[math]::PI/180; Write-Centered "$(20*$i)" (936+[math]::Cos($a)*150-50) (692+[math]::Sin($a)*150-24) 100 36 $line; Add-Ray 936 692 (157+41*$i) 98 126 4 'aab6d8'}
+foreach($i in 0..12){Add-Ray 936 692 (157+20.5*$i) 236 250 5 '27336c'}
+$a=157*[math]::PI/180; $u=[math]::Cos($a); $v=[math]::Sin($a)
+Add-Poly @((936-$v*13-$u*24),(692+$u*13-$v*24),(936+$v*13-$u*24),(692-$u*13-$v*24),(936+$v*13+$u*120),(692-$u*13+$v*120),(936+$u*204),(692+$v*204),(936-$v*13+$u*120),(692+$u*13+$v*120)) $paper
+Write-Ink '0' 'en' @(962,830,54,78) $paper; Write-Ink 'km/h' 'en' @(1030,874,86,34) $line
+Add-Block 1204 896 60 52 '2348a0'; Write-Label '画面切替' 1070 910 28 $line
 Save-Art 'speed'
 
-foreach($id in 'monitor','monitor_aux'){
-    New-Canvas 1280 776 '10204e'
-    Add-Block 0 0 1280 84 '0a1434'
-    Write-Label $(if($id -eq 'monitor'){'運転士   838T   快速   東京'}else{'車両状態   12両'}) 24 8 50 'ffffff'
-    Write-Label '7:02' 1140 14 44 'ffd34a'
-    if($id -eq 'monitor'){
-        foreach($i in 0..5){
-            $y=108+$i*92
-            Add-Round 30 $y 760 80 8 '1f3a7e'
-            Write-Label @('神田','東京','御茶ノ水','四ツ谷','新宿','中野')[$i] 50 ($y+4) 50 'ffffff'
-        }
-        foreach($i in 0..3){Add-Round 830 (108+$i*138) 420 122 12 @('3b57b0','2f8a5c','3b57b0','87642a')[$i]; Write-Centered @('案内設定','空調 自動','室内灯','列車番号')[$i] 830 (132+$i*138) 420 54 'ffffff'}
-    }else{
-        foreach($i in 0..11){
-            $x=24+$i*103
-            Add-Round $x 150 95 120 10 'c7d2e6'
-            Write-Centered "$(12-$i)" $x 156 95 58 '1b2a4a'
-            foreach($j in 0..3){Add-Block ($x+7+21*$j) 290 16 34 '6fe08a'}
-            Add-Block $x 350 95 (30+($i*37)%60) '4aa3e0'
-        }
-        Write-Label '戸閉   ブレーキ   力行' 30 500 60 'dfe8ff'
-        foreach($i in 0..5){Add-Round (30+205*$i) 620 190 110 12 '2c468f'}
-    }
-    foreach($i in 0..5){Add-Round (20+208*$i) 690 196 72 8 '27407f'; Write-Centered @('メニュー','運転','車掌','検修','記録','戻る')[$i] (20+208*$i) 698 196 40 'ffffff'}
-    Save-Art $id
-}
-
-# Saloon displays, 4:3.
-New-Canvas 1024 768 'eef1f3'
-Add-Block 0 0 1024 230 '20262c'
-Add-Block 20 24 250 104 $orange; Write-Centered '快速' 20 26 250 80 $paper
-Add-Round 300 24 110 104 12 $orange; Add-Round 312 36 86 80 6 $paper; Write-Centered 'JC' 300 34 110 40 $ink; Write-Centered '01' 300 72 110 42 $ink
-Write-Label '東京' 430 4 104 $paper; Write-Label '行' 680 50 56 $paper
-Write-Label '7:02' 880 20 48 $paper
-Write-Label '次は 神田' 24 136 66 $paper
-Add-Block 40 420 944 46 $orange
-foreach($i in 0..7){
-    $x=90+120*$i
-    Add-Disc $x 443 38 $paper
-    foreach($j in 0..3){$t=@('三鷹','荻窪','中野','新宿','四ツ谷','御茶水','神田','東京')[$i]; if($j -lt $t.Length){Write-Centered "$($t[$j])" ($x-50) (480+58*$j) 100 48 $ink}}
-    Write-Centered @('','','','','','','2','4')[$i] ($x-50) 340 100 46 $orange
-}
-Write-Label '（分）' 890 270 36 '55606e'
-Save-Art 'lcd_map'
 foreach($k in 0..4){
     # Original travel sheets in five palettes.
     $p=@(@('0f5f78','f2c14e','f8f3e6'),@('b5452c','f4e3c1','2b2b33'),@('355e3b','e9d8a6','ffffff'),@('283a6b','f08a5d','fdf6ec'),@('f3e9d2','d8572a','31424f'))[$k]
-    $w=if($k -eq 0){1024}else{1280}; $h=if($k -eq 0){768}elseif($k -eq 4){480}else{900}
+    $w=1280; $h=if($k -eq 0){960}elseif($k -eq 4){480}else{900}
     New-Canvas $w $h $p[0]
     Add-Disc ($w*.74) ($h*.36) ($h*.42) $p[1]
     foreach($i in 0..5){
@@ -186,12 +159,6 @@ foreach($v in @('carpet','c0452f','cc5038','b43c28','c74b33','aa3825'),@('cork',
 New-Canvas 1024 1024 '2c2b2c'
 foreach($i in 0..2600){$x=$rng.Next(0,1024); Add-Block $x $rng.Next(-300,1024) $rng.Next(1,3) $rng.Next(120,600) @('373536','232223','413e3d','1c1b1c')[$i%4]}
 Save-Art 'wood'
-# Provisional Green car screen.
-New-Canvas 1024 576 'eef1f3'
-Add-Block 0 0 1024 176 '20262e'; Add-Block 0 0 1024 12 'e8481e'; Add-Block 0 170 1024 10 'e8481e'
-Write-Centered '東京' 200 24 700 120 $paper
-Save-Art 'lcd_green'
-
 # Opaque labels.
 New-Canvas 2048 2048 'f1f3f4'
 Add-Block 0 0 1024 256 '1f8a4c'

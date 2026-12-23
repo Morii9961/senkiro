@@ -6,7 +6,7 @@ Axes are glTF metres: +X towards car 1, +Y up, +Z right, rail top Y=0. L is −Z
 
 ## Making a train
 
-1. Copy the nearest series folder: `e235-000` (bench saloon, twin pantograph) or `e235-1000` (moulded saloon, crew door, double deck).
+1. Copy the nearest series folder: `e235-000` (bench saloon, twin pantograph), `e235-1000` (moulded saloon, crew door, double deck) or `e233-0` (moulded saloon with coved ceiling, shared cab, single-arm pantograph, double deck with end rooms).
 2. Collect sharp photos first: front, square side elevation, roof, bogie, cab, saloon, car end. Measure openings, stripes and equipment on the side elevation; use the published body length as the scale.
 3. Fill `spec.json` with `cars.mid` only and run build, audit and a 10-sample review. An ordinary intermediate car needs no Python.
 4. Write the signs and screens in `displays.json`, see [Screens](#screens).
@@ -36,6 +36,7 @@ Use `pwsh` 7; Windows PowerShell reads these files in the wrong encoding. Cars b
 | `materials` | New or changed materials: `color`, `metallic`, `roughness`, `texture`, `uvScale`, `clearcoat`, `clearcoatRoughness`. `paint: true` marks a painted body, see below. The common set is in `kit.py` |
 | `couplingLength` | Distance between coupling faces, for placing cars in a consist |
 | `body` | `rear`, `front`, `width`; `wall` [low, high]; `glazing`, `skin`, `lining` planes; named `finishes` [material, y0, y1] and `beads` [material, y, z, height, depth]; `slabs`, `sills`, `eave`, `crown`, `roofInner`, `rails`; `spans` splits roof and floor of a double-deck car |
+| `body.taper` | [y, inset] pairs that lean the lower body side inwards. Skin, beads, doors and decals follow |
 | `sides.L/R` | Bays from rear to front. `panes` {x, w, y, h, r, corner, tint, reveal, open}; `mullions` [x, y, h, …]; `finish`, `beads`, `lining`, `low`, `high` override the body per bay |
 | `doors` | `kind` double or single; `x`; `leaf`, `height`, `centerY`, `glass`, `skin`, `leafLabels`, `edgeStrip`, `header`, `displays`, `threshold`, `jamb`, `surround`; single leaves need `slide` ±1 |
 | `crewDoor`, `nose` | Lead car. `crewDoor.type` recessed or flush; `nose` blends the body into the cab cap |
@@ -43,10 +44,11 @@ Use `pwsh` 7; Windows PowerShell reads these files in the wrong encoding. Cars b
 | `gangway` | End sheet, bellows and drawgear. `frame` closes the open ends of skin, lining and roof |
 | `bogies` | `type` coil or beam, `centers`, `wheelbase`, `wheel`, `motors` |
 | `underfloor` | `cabinets.L/R` [x, w, h, z, doors, vent], `tanks` [x0, x1, y, z, r], `fittings`, `trunk` |
-| `hvac` | List. `type` arched or split; `from`, `to`, `split`, `half`, `bottom`, `top`, `slots`, `mirror` |
-| `roof` | `ribs` or walkways, and `fittings` (`antennaDrum`, `antennaDisc`, `antennaFin`, `flare`, `vent`, `cable`, `tank`, `conduit`) |
-| `pantograph` | `type` twin or single; `head`, `contact`, `base`, `pivot`, `knee` |
-| `saloon` | `kit` bench or moulded; `seats`, `screen`, `pole`, `straps`, `crossbars`, `freeSpaces`, `ceiling`, `lcds`, `floor`, `plates`, `posters`, `ends`, `toilet` |
+| `hvac` | List. `type` arched, split or domed; `from`, `to`, `split`, `half`, `bottom`, `top`, `slots`, `mirror`. `domed` adds `band`, `bolts`, `grid` and `fan` |
+| `roof` | `ribs` (one set or a list), `strips` or walkways, and `fittings` (`antennaDrum`, `antennaDisc`, `antennaFin`, `flare`, `vent`, `cable`, `tank`, `conduit`, `ventBox`, `grab`, `pad`, `arrester`, `signalTube`) |
+| `cab` | Shared driving cab of `cab.py`: `front`, `header`, `seat`, `desk`, `partition`. The series `parts.py` calls it; trains with another desk draw their own |
+| `pantograph` | `type` twin or single; `head`, `contact`, `base`, `pivot`, `knee`; `turn` points the single arm the other way |
+| `saloon` | `kit` bench or moulded; `seats`, `screen`, `pole`, `stanchion`, `rackEnds`, `straps`, `crossbars`, `freeSpaces`, `ceiling`, `lcds`, `floor`, `plates`, `posters`, `ends`, `toilet`. `ceiling.type` `coved` bends the walls into a flat ceiling and carries posters on the cove |
 | `deck` | Double-deck car, see below. Replaces `saloon.kit` |
 | `audit` | What the car must satisfy: `length`, `clear` boxes, `glazing` ray positions, `screens` seen from the driver's eye, `steps`, `contactHeight` |
 
@@ -65,6 +67,8 @@ Take the `lamp` colour from saloon photos of the train. The common value is the 
 ### Double deck
 
 `deck.from/to` bound the two-storey part. `inset` narrows every shared side fitting from the 2.95 m body. `side` holds the curved upper wall section, its windows and `jointFrom`, the height above the door pockets where the end closing plates start, `cover` the ribbed roof cowling, `skirt` the low tub, `floor` the three heights, `ceiling` both ceiling sections with lamps, metal panel and air slots, `ends.front/rear` the bulkhead, stair pivot, partition and end room (`service`, `washroom`) of each end, `rows` one entry per seat row.
+
+Optional parts, all used by `e233-0`: `cornice` runs a service unit above the windows and takes the lamps off the seat backs, `posts` puts grab posts at the aisle ends, `screen` {material, w, h, frame, dy, sign} builds one housing for the picture and the car marks, `ends.*.pocket` opens the partition for a sliding door, `ends.*.saloonEnd` moves the last wall of a side, and `skirt` {foot, head, end, hooks, vents} shapes a tub that narrows downwards.
 
 ## Screens
 
@@ -99,7 +103,7 @@ Try the likely sizes (rows are usually 24, 32 or 48) and keep the one with the b
 | `screens.<name>` | `nodes`, `material`, `kind` led or lcd, `dots` and `dotPx` or `canvas`, `default`, `rotation`, `frames`; `bind` names values that change per car |
 | `frames.<name>` | `content` in plain words, `seconds`, `source`, and one way to draw it |
 | `zones`, `dots`, `text`, `symbol`, `number` | LED: colour fields with an optional downward gradient, raster rows, fitted text, station number, train number |
-| `elements` | LCD: `rect`, `round`, `disc`, `poly`, `text`, `symbol`, `mark`, `pict`, `clover`, drawn in order |
+| `elements` | LCD: `rect`, `round`, `disc`, `poly`, `text`, `symbol`, `mark`, `pict`, `clover`, drawn in order. `symbol` takes `ring` for the line colour, `edge` for an outer rim and `code` for the three-letter station code |
 
 Boxes are `[x, y, width, height]`. A text `box` is the outline of the ink, so measure it straight from the rectified photo. Text with `at`, `size` and `rotate` starts on the baseline instead.
 

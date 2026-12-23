@@ -147,8 +147,14 @@ function Get-Mix($from,$to,$t){
     $a=[Convert]::FromHexString($from); $b=[Convert]::FromHexString($to)
     return -join(0..2|ForEach-Object{([int]($a[$_]+($b[$_]-$a[$_])*$t)).ToString('x2')})
 }
-function Add-Symbol($top,$bottom,$x,$y,$s,$blue){
-    # Station number mark: blue ring, white field, dark lettering.
+function Add-Symbol($top,$bottom,$x,$y,$s,$blue,$edge,$code){
+    # Station number mark: coloured ring, white field, dark lettering. edge draws an outer rim;
+    # code puts the ring into a dark frame with a three-letter station code on top.
+    if($edge){Add-Round ($x-$s*.035) ($y-$s*.035) ($s*1.07) ($s*1.07) ($s*.12) $edge}
+    if($code){
+        Add-Round ($x-$s*.11) ($y-$s*.34) ($s*1.22) ($s*1.45) ($s*.16) '1b1d22'
+        Write-Ink $code 'en' @(($x+$s*.12),($y-$s*.25),($s*.76),($s*.19)) 'ffffff'
+    }
     Add-Round $x $y $s $s ($s*.10) $blue
     $t=[math]::Max(1.6,$s*.085)
     Add-Round ($x+$t) ($y+$t) ($s-2*$t) ($s-2*$t) ($s*.03) 'ffffff'
@@ -245,7 +251,7 @@ function Add-LcdFrame($screen,$frame){
             'round'{Add-Round $e.box[0] $e.box[1] $e.box[2] $e.box[3] $e.radius $e.color}
             'disc'{Add-Disc $e.at[0] $e.at[1] $e.d $e.color}
             'poly'{Add-Poly $e.points $e.color}
-            'symbol'{Add-Symbol $e.top $e.bottom $e.box[0] $e.box[1] $e.box[2] '1f55e0'}
+            'symbol'{Add-Symbol $e.top $e.bottom $e.box[0] $e.box[1] $e.box[2] ($e.ring ?? '1f55e0') $e.edge $e.code}
             'text'{
                 if($e.box){Write-Ink $e.s $e.font $e.box $e.color $e.slant}
                 else{

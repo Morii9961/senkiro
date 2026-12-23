@@ -608,7 +608,7 @@
       },
       "displays": [
         ["saloon_lcd_left", "lcd_ad", 0.345, 0.48, 0.304, 0.228],
-        ["saloon_lcd_right", "lcd_map", -0.12, 0.48, 0.304, 0.228]
+        ["saloon_lcd_right", "lcd_info", -0.12, 0.48, 0.304, 0.228]
       ],
       "threshold": [1.375, 0.012],
       "post": {
@@ -1196,16 +1196,16 @@
               "node": "left",
               "material": "speed",
               "z": -0.74,
-              "w": 0.392,
-              "h": 0.238,
+              "w": 0.304,
+              "h": 0.228,
               "up": 0.2
             },
             {
               "node": "right",
               "material": "monitor",
               "z": -0.145,
-              "w": 0.392,
-              "h": 0.238,
+              "w": 0.304,
+              "h": 0.228,
               "up": 0.2
             }
           ],
@@ -1221,7 +1221,7 @@
             "material": "monitor_aux",
             "x": 9.255,
             "z": 0.8,
-            "w": 0.365,
+            "w": 0.296,
             "h": 0.222,
             "up": 0.2,
             "hood": [0.52, 1.24],
@@ -2381,8 +2381,8 @@
             "center": [9.3165, 2.1126, -0.74],
             "right": [0, 0, 1],
             "up": [0.40776, 0.91309, 0],
-            "w": 0.388,
-            "h": 0.234,
+            "w": 0.3,
+            "h": 0.224,
             "eye": [8.56, 2.46, -0.58],
             "controller": [0, 0.35]
           },
@@ -2391,8 +2391,8 @@
             "center": [9.3165, 2.1126, -0.145],
             "right": [0, 0, 1],
             "up": [0.40776, 0.91309, 0],
-            "w": 0.388,
-            "h": 0.234,
+            "w": 0.3,
+            "h": 0.224,
             "eye": [8.56, 2.46, -0.58],
             "controller": [0, 0.35]
           }
@@ -4020,9 +4020,9 @@
             "half": 0.38,
             "material": "wood",
             "screen": "lcd_green",
-            "screenY": 3.125,
+            "screenY": 3.088,
             "screenFrame": [0.74, 0.27],
-            "screenSize": [0.42, 0.236],
+            "screenSize": [0.385, 0.217],
             "leaf": "wood",
             "plates": [
               {
@@ -4845,9 +4845,9 @@
             "half": 0.38,
             "material": "wood",
             "screen": "lcd_green",
-            "screenY": 3.125,
+            "screenY": 3.088,
             "screenFrame": [0.74, 0.27],
-            "screenSize": [0.42, 0.236],
+            "screenSize": [0.385, 0.217],
             "leaf": "wood",
             "plates": [
               {
@@ -4947,9 +4947,9 @@
             "half": 0.38,
             "material": "wood",
             "screen": "lcd_green",
-            "screenY": 3.125,
+            "screenY": 3.088,
             "screenFrame": [0.74, 0.27],
-            "screenSize": [0.42, 0.236],
+            "screenSize": [0.385, 0.217],
             "leaf": "wood",
             "plates": [
               {

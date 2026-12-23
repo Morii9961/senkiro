@@ -1,7 +1,7 @@
 """Driving cab for commuter trains with a full-width desk and a left-hand T-grip controller.
 
-car["cab"] keys: top (desk height), desk {front, bay}, screens, aux, partition, post, header, door.
-Every node keeps the names the runtime binds: cab_mfd_*, cab_master_controller, cab_reverser, cab_seat.
+car["cab"] keys: front and header (windscreen foot and lintel), seat, desk {top, fascia, hood, screens, alarmZ, grilleZ,
+slotZ, radioZ, controller, switchZ, handsetZ, aux, lids, panels} and partition {x, door, window}. Every node keeps the names the runtime binds: cab_mfd_*, cab_master_controller, cab_reverser, cab_seat.
 """
 from kit import BOTH, UP, Batch, V, cos, pi, rounded, sin
 
