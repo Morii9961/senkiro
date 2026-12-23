@@ -23,7 +23,7 @@ const blockDefs = [
   { id: 'Lab', title: '先行原型', note: '東京 / 梅田 / 新宿', width: 142 },
   ...data.phases.map((phase, i) => ({
     ...phase, title: phase.label ?? ('PHASE ' + phase.id.slice(1).padStart(2, '0')), note: phase.title,
-    width: [269, 281, 385, 300, 430, 1080, 2320, 1250][i] ?? 320,
+    width: [269, 281, 385, 300, 430, 1080, 2320, 1590][i] ?? 320,
   })),
   { id: 'future', title: 'PHASE 05–06', note: '远景预留 · 蓝图', width: 145 },
 ];
@@ -31,7 +31,7 @@ const blockDefs = [
 const waveOffsets = {
   'P3.5-R2': { W3: 28, W4: 215, W5: 530, W6: 740 },
   'P3.5-R3': { 'V1-W0': 28, 'V1-W1': 190, 'V1-W2': 390, 'V1-W34': 595, 'V2-W0': 785, 'V2-W1': 965, 'V2-W2': 1215, 'V2-W34': 1405, 'V3-W0': 1615, 'V3-W1': 1835, 'V3-W23': 2095 },
-  P4: { 'P4-W0': 28, 'P4-W1': 290, 'P4-W2': 640, 'P4-W3': 960 },
+  P4: { 'P4-W0': 28, 'P4-W1': 290, 'P4-W2': 640, 'P4-W3': 960, 'P4-W4': 1300 },
 };
 const tracks = [
   ['coord', '主控', 77], ['merge', '集成线', 107], ['contract', '契约 / 取证', 146],
@@ -122,7 +122,7 @@ renderDispatch();
 
 function renderPhaseFour() {
   const rows = data.units.filter((unit) => unit.p4Dispatch);
-  const names = { 'P4-W0': 'Wave 0 · 契约与调研', 'P4-W1': 'Wave 1 · 首批并行', 'P4-W2': 'Wave 2 · 界面、实景与批产', 'P4-W3': 'Wave 3 · 收尾与出口验收' };
+  const names = { 'P4-W0': 'Wave 0 · 契约与调研', 'P4-W1': 'Wave 1 · 首批并行', 'P4-W2': 'Wave 2 · 枢纽与首批车系', 'P4-W3': 'Wave 3 · 合流后：界面、实景与批产', 'P4-W4': 'Wave 4 · 收尾与出口验收' };
   const count = (name) => rows.filter((unit) => unit.state === name).length;
   $('#phase4-summary').textContent = '看板更新 ' + data.phaseFour.updatedAt.slice(0, 16).replace('T', ' ')
     + '　已合入 ' + count('merged') + '/' + rows.length + '　施工中 ' + count('running') + '　等待前置 ' + count('waiting');
@@ -132,7 +132,7 @@ function renderPhaseFour() {
       + escape(unit.p4Dispatch.role) + '</b><span>' + escape(unit.title) + '</span><small>' + stateNames[unit.state]
       + '</small></button>').join('') + '</div></div>';
   $('#phase4-items').innerHTML = wave('P4-W0') + wave('P4-W1');
-  $('#phase4-later').innerHTML = wave('P4-W2') + wave('P4-W3');
+  $('#phase4-later').innerHTML = wave('P4-W2') + wave('P4-W3') + wave('P4-W4');
   $('#phase4-dispatch').addEventListener('click', (event) => {
     const target = event.target.closest('[data-phase4]');
     if (target) openDrawer(byId.get(target.dataset.phase4));

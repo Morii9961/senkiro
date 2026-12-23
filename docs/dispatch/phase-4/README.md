@@ -25,20 +25,20 @@
 | W1 | [P4-S5-B](s5-b-seat-layout.md) | 2D 席位布局数据与 SVG | Opus 5.6 · High | 无 |
 | W1 | [P4-S6-A](s6-a-yokohama.md) | 横滨六社复合体站内 3D 数据包 | Opus 5.6 · XHigh | 无 |
 | W1 | [P4-S6-C](s6-c-city-packs.md) | 京都、横滨、名古屋与大阪难波的 `CityPackConfig`（神户、函馆无 PLATEAU，合流后另开） | Opus 5.6 · High | W0-R3 |
-| W2 | P4-S4 | 通票地图、回本工作台、账户同步界面，行李与通票优先路线 | Opus 5.6 · High | S2、S3、3D V3 合流 |
-| W2 | P4-S6-B | 重点城市 3D 瓦片编译与实景接入 | Opus 5.6 · High | S6-C、S6-E、3D V3 合流 |
 | W2 | [P4-S6-D1](s6-d-hubs.md) | 名古屋、札幌（含大通）站内 3D | Opus 5.6 · High | S6-A |
 | W2 | [P4-S6-D2](s6-d-hubs.md) | 难波、三宫站内 3D | Opus 5.6 · High | S6-A |
 | W2 | [P4-S6-D3](s6-d-hubs.md) | 东京・大手町站内 3D | Opus 5.6 · XHigh | S6-A |
-| W2 | P4-S6-F | 横滨与上述五处枢纽接入网页，站内 3D 与实景站台互跳 | Opus 5.6 · High | S6-D1–D3、3D V3 合流 |
-| W2 | P4-S6-G | 其余 S-Tier 0 枢纽站内 3D：涩谷、池袋、品川、博多 | Opus 5.6 · High | S6-D3 |
-| W2 | P4-S6-E | 日本地下站台通用高精套件 | Opus 5.6 · High | S5-A、3D V3 合流 |
-| W1 | [P4-S5-A-R1](s5-a-r1-displays.md) | E235-1000 方向幕与车内屏按实车重做 | Opus 5.6 · High | S5-A |
+| W2 | [P4-S5-A-R1](s5-a-r1-displays.md) | E235-1000 方向幕与车内屏按实车重做 | Opus 5.6 · High | S5-A |
 | W2 | [P4-S5-C](s5-c-fleet-batch-1.md) | E233-0 与阪急 9300：不锈钢通勤车与涂装车两类标杆 | Opus 5.6 · XHigh | S5-A、W0-R1 |
-| W2 | P4-S5-C2 | N700S、225 系 100 番台、E259 | Opus 5.6 · High | S5-C、S5-A-R1 |
-| W2 | P4-S7 | 各社风格的三段式站台案内板与动态设施（总规划 Phase 4 任务 6） | Opus 5.6 · High | 3D V3 合流 |
-| W3 | P4-S5-D | 剩余车系批产 | Opus 5.6 · High | S5-C2 |
-| W3 | P4-EXIT | 全国制霸统计、全栈联调与 Exit Gate 4 | Opus 5.6 · XHigh | W2 全部 |
+| W3 | P4-S4 | 通票地图、回本工作台、账户同步界面，行李与通票优先路线 | Opus 5.6 · High | S2、S3、3D V3 合流 |
+| W3 | P4-S6-B | 重点城市 3D 瓦片编译与实景接入 | Opus 5.6 · High | S6-C、S6-E、3D V3 合流 |
+| W3 | P4-S6-F | 横滨与上述五处枢纽接入网页，站内 3D 与实景站台互跳 | Opus 5.6 · High | S6-D1–D3、3D V3 合流 |
+| W3 | P4-S6-G | 其余 S-Tier 0 枢纽站内 3D：涩谷、池袋、品川、博多 | Opus 5.6 · High | S6-D3 |
+| W3 | P4-S6-E | 日本地下站台通用高精套件 | Opus 5.6 · High | S5-A、3D V3 合流 |
+| W3 | P4-S5-C2 | N700S、225 系 100 番台、E259 | Opus 5.6 · High | S5-C、S5-A-R1 |
+| W3 | P4-S7 | 各社风格的三段式站台案内板与动态设施（总规划 Phase 4 任务 6） | Opus 5.6 · High | 3D V3 合流 |
+| W4 | P4-S5-D | 剩余车系批产 | Opus 5.6 · High | S5-C2 |
+| W4 | P4-EXIT | 全国制霸统计、全栈联调与 Exit Gate 4 | Opus 5.6 · XHigh | W2、W3 全部 |
 
 **并发不设上限**（Morii，2026-12-22）。前置已满足的单立即开工；没有派单书链接的单，由主控在前置落定后补写。
 

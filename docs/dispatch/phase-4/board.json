@@ -5,7 +5,7 @@
   "integration_branch": "integration/phase-4",
   "integration_worktree": "E:/SENKIRO/worktrees/integration-phase-4",
   "fork": "38ba910",
-  "updated_at": "2026-12-23T11:33:28+08:00",
+  "updated_at": "2026-12-23T11:36:06+08:00",
   "units": [
     {
       "id": "P4-W0-S1",
@@ -196,7 +196,7 @@
     },
     {
       "id": "P4-S5-A-R1",
-      "wave": "P4-W1",
+      "wave": "P4-W2",
       "title": "E235-1000 方向幕与车内屏按实车重做",
       "executor": "Claude Opus 5.6",
       "effort": "high",
@@ -296,7 +296,7 @@
     },
     {
       "id": "P4-S4",
-      "wave": "P4-W2",
+      "wave": "P4-W3",
       "title": "通票地图、回本工作台、账户同步界面，行李与通票优先路线",
       "executor": "Claude Opus 5.6",
       "effort": "high",
@@ -317,7 +317,7 @@
     },
     {
       "id": "P4-S6-B",
-      "wave": "P4-W2",
+      "wave": "P4-W3",
       "title": "重点城市 3D 瓦片编译与实景接入",
       "executor": "Claude Opus 5.6",
       "effort": "high",
@@ -424,7 +424,7 @@
     },
     {
       "id": "P4-S6-F",
-      "wave": "P4-W2",
+      "wave": "P4-W3",
       "title": "六处枢纽接入网页，站内 3D 与实景站台互跳",
       "executor": "Claude Opus 5.6",
       "effort": "high",
@@ -445,7 +445,7 @@
     },
     {
       "id": "P4-S6-G",
-      "wave": "P4-W2",
+      "wave": "P4-W3",
       "title": "涩谷、池袋、品川、博多站内 3D",
       "executor": "Claude Opus 5.6",
       "effort": "high",
@@ -463,7 +463,7 @@
     },
     {
       "id": "P4-S6-E",
-      "wave": "P4-W2",
+      "wave": "P4-W3",
       "title": "日本地下站台通用高精套件",
       "executor": "Claude Opus 5.6",
       "effort": "high",
@@ -511,7 +511,7 @@
     },
     {
       "id": "P4-S5-C2",
-      "wave": "P4-W2",
+      "wave": "P4-W3",
       "title": "N700S、225 系 100 番台与 E259",
       "executor": "Claude Opus 5.6",
       "effort": "high",
@@ -530,7 +530,7 @@
     },
     {
       "id": "P4-S7",
-      "wave": "P4-W2",
+      "wave": "P4-W3",
       "title": "各社风格的三段式站台案内板与动态设施",
       "executor": "Claude Opus 5.6",
       "effort": "high",
@@ -548,7 +548,7 @@
     },
     {
       "id": "P4-S5-D",
-      "wave": "P4-W3",
+      "wave": "P4-W4",
       "title": "剩余车系批产",
       "executor": "Claude Opus 5.6",
       "effort": "high",
@@ -566,7 +566,7 @@
     },
     {
       "id": "P4-EXIT",
-      "wave": "P4-W3",
+      "wave": "P4-W4",
       "title": "全国制霸统计、全栈联调与 Exit Gate 4",
       "executor": "Claude Opus 5.6",
       "effort": "xhigh",
@@ -576,7 +576,8 @@
       "brief": null,
       "report": "docs/dispatch/reports/p4-exit.md",
       "depends_on": [
-        "P4-W2"
+        "P4-W2",
+        "P4-W3"
       ],
       "owned_paths": [],
       "status": "planned"
