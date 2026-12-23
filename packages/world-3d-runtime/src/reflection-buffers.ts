@@ -4,6 +4,8 @@ import { CORRIDOR_CUT_GLSL } from './corridor-envelope.ts';
 
 /** Everything is on layer 0; mirrors (curtain walls, water) are on this layer as well. */
 export const MIRROR_LAYER = 2;
+/** Small parts no mirror can resolve: seen by the camera, left out of the auxiliary buffers. */
+export const DETAIL_LAYER = 3;
 /** Sky and light effects: seen by the camera, left out of the auxiliary buffers. */
 export const SKY_LAYER = 1;
 

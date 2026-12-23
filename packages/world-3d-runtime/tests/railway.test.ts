@@ -1,9 +1,10 @@
 import { createCityFrame } from '@senkiro/city-3d-core';
-import { buildSmoothTrack } from '@senkiro/world-3d-motion';
+import { buildSmoothTrack, ConsistKinematics } from '@senkiro/world-3d-motion';
+import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
 import { CorridorEnvelope } from '../src/corridor-envelope.ts';
 import { placeRiddenSegments } from '../src/footprint-layer.ts';
-import { planPlatforms, planStops } from '../src/platform-plan.ts';
+import { planPlatforms, planStops, TRAIN_HALF_WIDTH_M } from '../src/platform-plan.ts';
 import {
   alignmentControlPoints,
   parseRailAlignment,
@@ -67,7 +68,7 @@ describe('platforms and stops', () => {
     const at = runs.flatMap((r) =>
       r.bays.map((b) => {
         const p = tracks.get(r.trackId)?.sample(b.chainageM);
-        const k = (r.side === 'left' ? 1 : -1) * (1.6 + b.widthM / 2);
+        const k = (r.side === 'left' ? 1 : -1) * (b.edgeM + b.widthM / 2);
         return { x: (p?.x ?? 0) + (p?.lx ?? 0) * k, z: (p?.z ?? 0) + (p?.lz ?? 0) * k };
       }),
     );
@@ -92,6 +93,57 @@ describe('platforms and stops', () => {
       expect(s.headChainageM).toBeLessThan(s.platformToM + 12);
     }
   });
+
+  it('keeps every train clear of both edges of every platform', () => {
+    const inverse = new THREE.Matrix4();
+    const v = new THREE.Vector3();
+    const gaps = new Map<string, number>();
+    for (const [trackId, track] of tracks) {
+      const train = new ConsistKinematics(track, { carCount: 11 });
+      const edges = runs.flatMap((run) =>
+        run.bays.flatMap((bay) => {
+          const p = tracks.get(run.trackId)?.sample(bay.chainageM);
+          return p
+            ? [bay.edgeM, bay.edgeM + bay.widthM].flatMap((offset) =>
+                [-6, -3, 0, 3, 6].map((u) => {
+                  const k = (run.side === 'left' ? 1 : -1) * offset;
+                  const at = new THREE.Vector3(
+                    p.x + p.lx * k + p.hx * u,
+                    p.y,
+                    p.z + p.lz * k + p.hz * u,
+                  );
+                  return { at, key: `${run.anchorId} ${trackId}` };
+                }),
+              )
+            : [];
+        }),
+      );
+      for (let head = 221; head < track.lengthM - 1; head += 4) {
+        train.update({ headChainageM: head, speedMps: 0, accelMps2: 0 }, 0);
+        // The lead car sweeps the whole line; the tail car leads the other way round.
+        for (const i of [0, 10]) {
+          const car = train.cars[i] as (typeof train.cars)[number];
+          inverse.copy(car.matrix).invert();
+          for (const { at, key } of edges) {
+            if (at.distanceToSquared(car.position) < 180) {
+              v.copy(at).applyMatrix4(inverse);
+              if (Math.abs(v.x) <= 9.8) {
+                const gap = Math.abs(v.z) - TRAIN_HALF_WIDTH_M;
+                gaps.set(key, Math.min(gap, gaps.get(key) ?? 9));
+              }
+            }
+          }
+        }
+      }
+    }
+    expect(gaps.size).toBeGreaterThanOrEqual(8);
+    for (const [key, gap] of gaps) {
+      expect(gap, key).toBeGreaterThan(0.055);
+    }
+    for (const bay of runs.flatMap((r) => r.bays)) {
+      expect(bay.edgeM).toBeLessThan(1.85);
+    }
+  }, 30_000);
 
   it('maps painted car numbers to places in the train, both ways round', () => {
     expect(consistIndexOfCar(11, 11, 11)).toBe(0);

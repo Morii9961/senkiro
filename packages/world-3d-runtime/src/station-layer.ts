@@ -28,13 +28,14 @@ import {
 import {
   BAY_PITCH_M,
   BAY_WIDTH_M,
-  PLATFORM_EDGE_M,
   PLATFORM_HEIGHT_M,
   type PlatformBay,
   type PlatformRun,
 } from './platform-plan.ts';
 import { type InstancePart, ProximityInstances } from './proximity-instances.ts';
 import type { AlignmentService } from './rail-alignment.ts';
+import { DETAIL_LAYER } from './reflection-buffers.ts';
+import { calmFarNormals, reflectCanopyTubes } from './station-materials.ts';
 import { RibbonBuilder } from './track-layer.ts';
 import {
   applyWorldLighting,
@@ -43,10 +44,14 @@ import {
 } from './world-lighting.ts';
 
 /** Fine floor geometry (individual pavers, tactile domes, grates) is only drawn this close. */
-const FLOOR_DETAIL_M = 34;
+const FLOOR_DETAIL_M = 30;
 const FIXTURE_M = 130;
 const CANOPY_M = 900;
 const FLOOR_NODES = new Set(['paving', 'tactile_tiles', 'edge_grates']);
+const ROOF_NODE = 'standing_seam_roof';
+/** The models' pavers are nearly white; platforms are laid with weathered grey granite. */
+const GRANITE = new THREE.Color(0.225, 0.237, 0.265);
+const PAVER_MATERIALS = new Set(['mat_v3_paver', 'mat_v3_clay', 'mat_v3_sand']);
 
 export interface StationNames {
   readonly ja: string;
@@ -109,7 +114,7 @@ function bayMatrix(
   stretch: boolean,
 ): THREE.Matrix4 {
   const p = track.sample(bay.chainageM);
-  const k = (run.side === 'left' ? 1 : -1) * (PLATFORM_EDGE_M + bay.widthM / 2);
+  const k = (run.side === 'left' ? 1 : -1) * (bay.edgeM + bay.widthM / 2);
   const t = new THREE.Vector3(p.tx, p.ty, p.tz).normalize();
   const right = new THREE.Vector3(-p.lx, 0, -p.lz);
   const up = new THREE.Vector3().crossVectors(right, t).normalize();
@@ -154,6 +159,8 @@ export class StationLayer {
   readonly #signals: SignalSet[] = [];
   readonly #lampMaterials: THREE.MeshStandardMaterial[] = [];
   readonly #detail: { readonly object: THREE.Object3D; readonly maxM: number }[] = [];
+  /** Brightness of the canopy tubes as the floor mirrors them. */
+  readonly #tubeGlow = { value: 0 };
   #boardMinute = -1;
 
   constructor(options: StationLayerOptions) {
@@ -202,7 +209,7 @@ export class StationLayer {
           bottomAboveRailM: PLATFORM_HEIGHT_M + 4,
           topAboveRailM: PLATFORM_HEIGHT_M + 4.4,
           widthM: middle.widthM,
-          offsetM: (run.side === 'left' ? -1 : 1) * (PLATFORM_EDGE_M + middle.widthM / 2),
+          offsetM: (run.side === 'left' ? -1 : 1) * (middle.edgeM + middle.widthM / 2),
           segmentM: 24,
         }),
       );
@@ -268,6 +275,7 @@ export class StationLayer {
         map: pavers.diffuseMap,
         normalMap: pavers.normalMap,
         roughnessMap: pavers.roughnessMap,
+        color: GRANITE,
       }),
     );
     const side = this.#lit(
@@ -337,9 +345,28 @@ export class StationLayer {
         include: (n) => n === root || !n.name || this.#isFloor(n, root),
       });
       const rest = mergeByMaterial(root, {
-        include: (n) => n === root || !this.#isFloor(n, root),
+        include: (n) => n === root || (!this.#isFloor(n, root) && n.name !== ROOF_NODE),
       });
-      trackParts([...floor, ...rest], this.#o.registry);
+      // The roof shares its paints with the trusses but needs its own treatment far away.
+      const own = new Map<THREE.Material, THREE.Material>();
+      const roof = mergeByMaterial(root, {
+        include: (n) => n === root || n.name === ROOF_NODE || n.parent?.name === ROOF_NODE,
+      }).map((p) => {
+        const material = own.get(p.material) ?? p.material.clone();
+        own.set(p.material, material);
+        calmFarNormals(material as THREE.MeshStandardMaterial);
+        return { ...p, material };
+      });
+      for (const p of floor) {
+        if (PAVER_MATERIALS.has(p.materialName) && !own.has(p.material)) {
+          own.set(p.material, p.material);
+          const m = p.material as THREE.MeshStandardMaterial;
+          m.color.multiply(GRANITE);
+          m.roughness = 0.62;
+          reflectCanopyTubes(m, this.#tubeGlow);
+        }
+      }
+      trackParts([...floor, ...rest, ...roof], this.#o.registry);
       const litOnce = new Map<THREE.Material, THREE.Material>();
       const lit = (p: MergedPart) => {
         if (!litOnce.has(p.material)) {
@@ -355,8 +382,9 @@ export class StationLayer {
           geometry: p.geometry,
           material: lit(p),
           maxDistanceM: FLOOR_DETAIL_M,
+          layer: DETAIL_LAYER,
         })),
-        ...rest.map((p) => ({
+        ...[...rest, ...roof].map((p) => ({
           geometry: p.geometry,
           material: lit(p),
           maxDistanceM: CANOPY_M,
@@ -430,6 +458,7 @@ export class StationLayer {
           geometry: p.geometry,
           material: this.#lit(p.material),
           maxDistanceM: FIXTURE_M,
+          layer: DETAIL_LAYER,
         })),
         this.#o.registry,
         8,
@@ -452,6 +481,7 @@ export class StationLayer {
     root.matrixAutoUpdate = false;
     root.matrix.copy(matrix);
     root.matrixWorldNeedsUpdate = true;
+    root.traverse((n) => n.layers.set(DETAIL_LAYER));
     this.group.add(root);
     this.#detail.push({ object: root, maxM });
   }
@@ -704,9 +734,9 @@ export class StationLayer {
         for (const k of [-3, 3]) {
           yield {
             positionScene: [m[12] + m[0] * k, m[13] + 0.4, m[14] + m[2] * k],
-            radiusM: 7.5,
+            radiusM: 13,
             colorLinear: [1, 0.95, 0.86],
-            intensity: 0.5,
+            intensity: 0.046,
             layer: 'elevated',
           };
         }
@@ -719,6 +749,7 @@ export class StationLayer {
     for (const m of this.#lampMaterials) {
       m.emissiveIntensity = on ? 5 : 1.1;
     }
+    this.#tubeGlow.value = on ? 1 : 0.25;
     for (const b of this.#boards) {
       b.controller.setBrightnessScale(on ? 0.75 : 1.3);
     }

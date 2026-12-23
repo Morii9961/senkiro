@@ -18,9 +18,12 @@ import {
   type MergedPart,
   type ModelSource,
   mergeByMaterial,
+  mergePlainPaints,
+  readSurfaceAttribute,
   requireNode,
   trackParts,
 } from './glb-kit.ts';
+import { DETAIL_LAYER } from './reflection-buffers.ts';
 import { TrainDisplays } from './train-displays.ts';
 import { consistIndexOfCar } from './train-run.ts';
 import {
@@ -46,6 +49,12 @@ const SCREEN_NODES = [
   'saloon_lcd_right',
 ] as const;
 type ScreenNode = (typeof SCREEN_NODES)[number];
+/** All untextured paints and bare metals of a car, joined into one draw. */
+const PAINT = 'senk-car-paint';
+/** The outer green of the nose is recoloured in the driver's view, so it stays on its own. */
+const NOSE_GREEN = 'mat_v3_green';
+/** What a glass front or a puddle can show of a passing car. */
+const REFLECTED = new Set([PAINT, 'mat_v3_brushed', 'mat_v3_dull', 'mat_v3_front']);
 const BOGIE_NODES = new Set(['bogie_front', 'bogie_rear']);
 /** Cars with a pantograph in the 11-car formation (docs/3d-research, E235-000). */
 const PANTOGRAPH_CARS = new Set([3, 6, 9]);
@@ -74,6 +83,9 @@ interface Car {
   readonly headLights: THREE.MeshStandardMaterial[];
   readonly tailLights: THREE.MeshStandardMaterial[];
   readonly cabGlass: THREE.MeshStandardMaterial[];
+  readonly noseGreen: THREE.MeshStandardMaterial[];
+  /** Printed film on the outside of the door leaves. */
+  readonly doorFilm: THREE.MeshStandardMaterial[];
 }
 
 export interface TrainLayerOptions {
@@ -86,6 +98,8 @@ export interface TrainLayerOptions {
   readonly occluders: readonly SunOccluder[];
 }
 
+const NOSE_PAINT = new THREE.Color(0.2462, 0.5647, 0.0252);
+const CAB_TRIM = new THREE.Color(0.03, 0.033, 0.036);
 const TURN = new THREE.Matrix4().makeRotationY(Math.PI);
 
 /** The complete consist: body, doors, bogies, wheels, screens and cabin light. */
@@ -95,7 +109,10 @@ export class TrainLayer {
   readonly doors: TrainDoorDriver;
   readonly sun: SunOcclusionTracker;
   readonly displays: TrainDisplays | null;
-  readonly headlight = new THREE.SpotLight(0xfff1dc, 0, 170, 0.2, 0.7, 1.4);
+  /** Middle of one door pane at each of the four doors, where a passenger looks out. */
+  readonly doorPaneCentersX: readonly number[];
+  /** A wide cone with no visible rim: a narrow one draws arcs on every wall beside the track. */
+  readonly headlight = new THREE.SpotLight(0xfff1dc, 0, 190, 0.36, 1, 1.4);
   readonly #registry: GpuResourceRegistry;
   readonly #cabinLight = { value: new THREE.Color(1.5, 1.42, 1.28) };
   readonly #bogies: THREE.InstancedMesh[];
@@ -139,6 +156,9 @@ export class TrainLayer {
       const number = consistIndexOfCar(i + 1, options.headCarNumber, carCount);
       this.cars.push(this.#buildCar(number + 1, i, options, models, sunUniforms));
     }
+    this.doorPaneCentersX = [1, 2, 3, 4].map(
+      (n) => models.mid.rests.find((r) => r.name === `door_L${n}_b`)?.x0 ?? 0,
+    );
     this.doors = new TrainDoorDriver({ cars: this.cars.map((c) => c.rests) });
 
     const lit = (parts: readonly MergedPart[], count: number, name: string) => {
@@ -209,6 +229,8 @@ export class TrainLayer {
       headLights: [],
       tailLights: [],
       cabGlass: [],
+      noseGreen: [],
+      doorFilm: [],
     };
     const own = new Map<THREE.Material, THREE.Material>();
     const material = (source: THREE.Material): THREE.Material => {
@@ -220,6 +242,9 @@ export class TrainLayer {
       own.set(source, m);
       // Sun occlusion replaces the compile hook, so it goes first and the others chain onto it.
       applyRailV4SunOcclusion(m, sunUniforms, index);
+      if (source.name === PAINT) {
+        readSurfaceAttribute(m);
+      }
       applyWorldLighting(m, lighting, gi.uniforms, { stationProbe: true });
       this.#applyCar(m, car);
       registry.trackMaterial(m);
@@ -230,6 +255,10 @@ export class TrainLayer {
         car.tailLights.push(m);
       } else if (source.name === 'mat_v3_cab_glass') {
         car.cabGlass.push(m);
+      } else if (source.name === NOSE_GREEN) {
+        car.noseGreen.push(m);
+      } else if (source.name === 'mat_v3_door') {
+        car.doorFilm.push(m);
       }
       return m;
     };
@@ -240,6 +269,9 @@ export class TrainLayer {
         mesh.name = p.materialName;
         mesh.castShadow = shadow && !mesh.material.transparent;
         mesh.receiveShadow = true;
+        if (parent === interior || !REFLECTED.has(p.materialName)) {
+          mesh.layers.set(DETAIL_LAYER);
+        }
         parent.add(mesh);
       }
     };
@@ -267,6 +299,7 @@ export class TrainLayer {
           registry.trackMaterial(m);
           mesh.material = m;
         }
+        mesh.layers.set(DETAIL_LAYER);
         interior.add(mesh);
       }
     }
@@ -365,6 +398,8 @@ export class TrainLayer {
     readonly dt: number;
     readonly insideIndex: number | null;
     readonly cabView: boolean;
+    /** Looking out of a door of the car at `insideIndex`. */
+    readonly doorView: boolean;
     readonly night: number;
   }): void {
     const { poses, eye } = input;
@@ -397,6 +432,13 @@ export class TrainLayer {
       }
       for (const t of car.tailLights) {
         t.emissiveIntensity = rear ? 5 : 0;
+      }
+      // From a cab or a door one looks past the inside of the shell: dark trim, not the livery.
+      for (const g of car.noseGreen) {
+        g.color.copy(front && input.cabView ? CAB_TRIM : NOSE_PAINT);
+      }
+      for (const f of car.doorFilm) {
+        f.color.setScalar(input.doorView && input.insideIndex === i ? 0.04 : 1);
       }
       for (const g of car.cabGlass) {
         g.opacity = front && input.cabView ? 0.06 : 0.61;
@@ -432,7 +474,7 @@ export class TrainLayer {
     if (head) {
       this.headlight.position.set(9.9, 2.9, 0).applyMatrix4(head.matrix);
       this.headlight.target.position.set(60, 0, 0).applyMatrix4(head.matrix);
-      this.headlight.intensity = 900 * input.night;
+      this.headlight.intensity = 620 * input.night;
     }
     this.#cabinLight.value.setRGB(1.5, 1.42, 1.28).multiplyScalar(0.55 + 0.45 * input.night);
   }
@@ -463,14 +505,24 @@ function bakeCar(root: THREE.Object3D, key: ModelKey): CarModel {
   };
   const skip = (n: THREE.Object3D) =>
     n !== root && (isScreen(n) || BOGIE_NODES.has(n.name) || n.name === 'pantograph_main');
+  const special = (name: string) =>
+    name === NOSE_GREEN || name === 'mat_v3_head' || name === 'mat_v3_tail';
   const baked: CarModel = {
-    exterior: mergeByMaterial(root, {
-      include: (n) => !skip(n) && (n === root || !INTERIOR_NODES.has(top(n))),
-      partIndex,
-    }),
-    interior: mergeByMaterial(root, {
-      include: (n) => !skip(n) && (n === root || INTERIOR_NODES.has(top(n))),
-    }),
+    exterior: mergePlainPaints(
+      mergeByMaterial(root, {
+        include: (n) => !skip(n) && (n === root || !INTERIOR_NODES.has(top(n))),
+        partIndex,
+      }),
+      PAINT,
+      special,
+    ),
+    interior: mergePlainPaints(
+      mergeByMaterial(root, {
+        include: (n) => !skip(n) && (n === root || INTERIOR_NODES.has(top(n))),
+      }),
+      PAINT,
+      special,
+    ),
     pantograph: root.getObjectByName('pantograph_main')
       ? mergeByMaterial(root, { include: (n) => n === root || top(n) === 'pantograph_main' })
       : [],

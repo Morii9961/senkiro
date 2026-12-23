@@ -2,6 +2,7 @@ import type { GpuResourceRegistry } from '@senkiro/world-3d-renderer';
 import * as THREE from 'three';
 import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { type AssetLedger, fetchBinary } from './asset-ledger.ts';
 import { WorldRuntimeError } from './errors.ts';
 
@@ -17,6 +18,8 @@ export function createGlbSource(options: {
   readonly dracoDecoderUrl: string;
   readonly fetchFn: typeof fetch;
   readonly ledger: AssetLedger;
+  /** Texture anisotropy of every map in the models; 1 when absent. */
+  readonly anisotropy?: number;
 }): ModelSource {
   const manager = new THREE.LoadingManager();
   manager.onError = (url) => options.ledger.failed('draco', url, null);
@@ -35,12 +38,29 @@ export function createGlbSource(options: {
         decoded = true;
         options.ledger.succeeded('draco');
       }
+      sharpenAtGrazingAngles(scene, options.anisotropy ?? 1);
       return scene;
     },
     dispose() {
       draco.dispose();
     },
   };
+}
+
+/** Brushed steel and paving are mostly seen along their length, where plain mipmaps turn to mush. */
+function sharpenAtGrazingAngles(root: THREE.Object3D, anisotropy: number): void {
+  root.traverse((node) => {
+    if (!(node instanceof THREE.Mesh)) {
+      return;
+    }
+    for (const material of [node.material].flat() as THREE.MeshStandardMaterial[]) {
+      for (const map of [material.map, material.normalMap, material.roughnessMap]) {
+        if (map) {
+          map.anisotropy = anisotropy;
+        }
+      }
+    }
+  });
 }
 
 export function requireNode(root: THREE.Object3D, name: string, model: string): THREE.Object3D {
@@ -145,6 +165,94 @@ export function mergeByMaterial(root: THREE.Object3D, options: MergeOptions = {}
     geometry.computeBoundingSphere();
     return { materialName: material.name, material, geometry };
   });
+}
+
+/**
+ * Joins the parts whose material is nothing but a colour, a metalness and a roughness into one part:
+ * those three go into vertex attributes (`color`, `aSurface`). A detailed model with thirty paints
+ * then costs one draw. The material reads `aSurface` through `readSurfaceAttribute`.
+ */
+export function mergePlainPaints(
+  parts: readonly MergedPart[],
+  name: string,
+  keep: (materialName: string) => boolean,
+): MergedPart[] {
+  const plain = parts.filter(({ material, materialName }) => {
+    const m = material as THREE.MeshStandardMaterial & { isMeshPhysicalMaterial?: boolean };
+    return (
+      m.isMeshStandardMaterial &&
+      !m.isMeshPhysicalMaterial &&
+      !m.transparent &&
+      !m.map &&
+      !m.normalMap &&
+      !m.roughnessMap &&
+      !m.emissiveMap &&
+      m.emissive.r + m.emissive.g + m.emissive.b === 0 &&
+      !keep(materialName)
+    );
+  });
+  if (plain.length < 2) {
+    return [...parts];
+  }
+  const geometry = mergeGeometries(
+    plain.map(({ geometry: g, material }) => {
+      const m = material as THREE.MeshStandardMaterial;
+      const n = g.getAttribute('position').count;
+      const color = new Uint8Array(n * 3);
+      const surface = new Uint8Array(n * 2);
+      const byte = (v: number) => Math.round(Math.min(1, Math.max(0, v)) * 255);
+      // The square root keeps dark paints apart in eight bits; the shader squares it again.
+      const rgb = [m.color.r, m.color.g, m.color.b].map((v) => byte(Math.sqrt(v)));
+      const ms = [byte(m.metalness), byte(m.roughness)];
+      for (let i = 0; i < n; i += 1) {
+        color.set(rgb, i * 3);
+        surface.set(ms, i * 2);
+      }
+      g.setAttribute('aPaint', new THREE.BufferAttribute(color, 3, true));
+      g.setAttribute('aSurface', new THREE.BufferAttribute(surface, 2, true));
+      return g;
+    }),
+  );
+  if (!geometry) {
+    return [...parts];
+  }
+  geometry.computeBoundingSphere();
+  for (const p of plain) {
+    p.geometry.dispose();
+  }
+  const material = new THREE.MeshStandardMaterial({ name, side: THREE.DoubleSide });
+  return [{ materialName: name, material, geometry }, ...parts.filter((p) => !plain.includes(p))];
+}
+
+/** Makes a material take colour, metalness and roughness from the attributes written above. */
+export function readSurfaceAttribute(material: THREE.Material): void {
+  const previous = material.onBeforeCompile;
+  const previousKey = material.customProgramCacheKey.call(material);
+  material.onBeforeCompile = (shader, renderer) => {
+    previous.call(material, shader, renderer);
+    shader.vertexShader = shader.vertexShader
+      .replace(
+        '#include <common>',
+        `#include <common>
+attribute vec3 aPaint;
+attribute vec2 aSurface;
+varying vec3 vSenkPaint;
+varying vec2 vSenkSurface;`,
+      )
+      .replace(
+        '#include <begin_vertex>',
+        '#include <begin_vertex>\nvSenkPaint = aPaint * aPaint;\nvSenkSurface = aSurface;',
+      );
+    shader.fragmentShader = shader.fragmentShader
+      .replace(
+        '#include <common>',
+        '#include <common>\nvarying vec3 vSenkPaint;\nvarying vec2 vSenkSurface;',
+      )
+      .replace('#include <map_fragment>', 'diffuseColor.rgb = vSenkPaint;')
+      .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = vSenkSurface.y;')
+      .replace('#include <metalnessmap_fragment>', 'float metalnessFactor = vSenkSurface.x;');
+  };
+  material.customProgramCacheKey = () => `${previousKey}|senk-paint`;
 }
 
 /** Frees a loaded template once its parts have been baked; textures stay with their materials. */

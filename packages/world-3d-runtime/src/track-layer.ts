@@ -99,7 +99,9 @@ export class TrackLayer {
   readonly corridors: readonly TrackCorridor[];
   readonly #o: TrackLayerOptions;
   readonly #concrete: THREE.MeshStandardMaterial;
+  readonly #portalMaterial: THREE.MeshStandardMaterial;
   #hall: THREE.Mesh | null = null;
+  #portals: THREE.Mesh | null = null;
   #hallTiles = -1;
 
   constructor(options: TrackLayerOptions) {
@@ -112,6 +114,11 @@ export class TrackLayer {
     };
     const ground = library.groundSets;
     this.#concrete = lit(layerMaterial(library, 'wall_concrete', registry));
+    const portal = layerMaterial(library, 'wall_concrete', registry);
+    portal.color.setRGB(0.72, 0.74, 0.76);
+    // Seen from both ends of the opening, so which way a face winds does not matter.
+    portal.side = THREE.DoubleSide;
+    this.#portalMaterial = lit(portal);
     const brushed = ground.metal_plate_brushed;
     const materials: Record<TrackMaterialSlot, THREE.Material> = {
       rail_steel: lit(
@@ -267,9 +274,17 @@ export class TrackLayer {
       this.#o.registry.untrackAndDisposeGeometry(this.#hall.geometry);
       this.#hall = null;
     }
+    if (this.#portals) {
+      this.#portals.removeFromParent();
+      this.#o.registry.untrackAndDisposeGeometry(this.#portals.geometry);
+      this.#portals = null;
+    }
     const out = new RibbonBuilder();
+    const frame = new RibbonBuilder();
     const step = 3;
     for (const { spec, track } of this.#o.tracks) {
+      /** Ends of the opening in the section before this one; `null` in the open. */
+      let before: { from: number; to: number; ceiling: number } | null = null;
       for (let s = 0; s < track.lengthM - step; s += step) {
         const a = track.sample(s);
         const b = track.sample(s + step);
@@ -284,10 +299,14 @@ export class TrackLayer {
           new THREE.Vector3(p.x + p.lx * k, y, p.z + p.lz * k);
         // Strips about 3 m wide, so a building over half the line covers half the line.
         const strips = Math.max(1, Math.round((left - right) / 3));
+        let from = Number.POSITIVE_INFINITY;
+        let to = Number.NEGATIVE_INFINITY;
         for (let i = 0; i < strips; i += 1) {
           const k0 = right + ((left - right) * i) / strips;
           const k1 = right + ((left - right) * (i + 1)) / strips;
           if (covered((k0 + k1) / 2)) {
+            from = Math.min(from, k0);
+            to = Math.max(to, k1);
             out.quad(
               at(a, k0, ceiling),
               at(b, k0, ceiling),
@@ -296,6 +315,12 @@ export class TrackLayer {
             );
           }
         }
+        const now = to > from ? { from, to, ceiling } : null;
+        if ((now === null) !== (before === null)) {
+          const mouth = (now ?? before) as { from: number; to: number; ceiling: number };
+          this.#addPortal(frame, a, mouth, now ? -1 : 1);
+        }
+        before = now;
         for (const [k, sign] of [
           [left, 1],
           [right, -1],
@@ -320,6 +345,58 @@ export class TrackLayer {
       this.#hall.name = 'senk-over-track-hall';
       this.#hall.receiveShadow = true;
       this.group.add(this.#hall);
+    }
+    if (!frame.empty) {
+      this.#portals = new THREE.Mesh(
+        this.#o.registry.trackGeometry(frame.build()),
+        this.#portalMaterial,
+      );
+      this.#portals.name = 'senk-over-track-portals';
+      this.#portals.castShadow = true;
+      this.#portals.receiveShadow = true;
+      this.group.add(this.#portals);
+    }
+  }
+
+  /**
+   * The surround where a building is opened for the line: a deep lintel, two jambs and a steel
+   * edge, set just outside the cut so that no ragged wall end shows.
+   */
+  #addPortal(
+    out: RibbonBuilder,
+    at: { x: number; y: number; z: number; hx: number; hz: number; lx: number; lz: number },
+    mouth: { readonly from: number; readonly to: number; readonly ceiling: number },
+    outward: 1 | -1,
+  ): void {
+    const box = (k0: number, k1: number, y0: number, y1: number, d0: number, d1: number) => {
+      const p = (k: number, y: number, d: number) =>
+        new THREE.Vector3(
+          at.x + at.lx * k + at.hx * d * outward,
+          y,
+          at.z + at.lz * k + at.hz * d * outward,
+        );
+      const c = (i: number) => p(i & 1 ? k1 : k0, i & 2 ? y1 : y0, i & 4 ? d1 : d0);
+      for (const [q, r, s, t] of [
+        [0, 1, 3, 2],
+        [5, 4, 6, 7],
+        [4, 0, 2, 6],
+        [1, 5, 7, 3],
+        [2, 3, 7, 6],
+        [4, 5, 1, 0],
+      ] as const) {
+        out.quad(c(q), c(r), c(s), c(t));
+      }
+    };
+    const { from, to, ceiling } = mouth;
+    const foot = at.y - 1.4;
+    box(from - 0.5, to + 0.5, ceiling - 0.1, ceiling + 1.5, -1.6, 0.35);
+    box(from - 0.5, to + 0.5, ceiling - 0.22, ceiling - 0.1, -0.1, 0.42);
+    const clear = (k: number) => !this.#o.envelope.contains(at.x + at.lx * k, at.z + at.lz * k);
+    if (clear(from - 0.35)) {
+      box(from - 0.6, from - 0.05, foot, ceiling, -1.6, 0.35);
+    }
+    if (clear(to + 0.35)) {
+      box(to + 0.05, to + 0.6, foot, ceiling, -1.6, 0.35);
     }
   }
 

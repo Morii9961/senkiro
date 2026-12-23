@@ -88,6 +88,7 @@ describe('a whole city with its railway', () => {
         dt: 0.05,
         insideIndex: null,
         cabView: false,
+        doorView: false,
         night: 0,
       });
     };

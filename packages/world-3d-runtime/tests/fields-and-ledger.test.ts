@@ -1,3 +1,4 @@
+import { evaluateInteriorRoomParams, evaluateNightRoomLitFactor } from '@senkiro/world-3d-renderer';
 import { Vector3 } from 'three';
 import { describe, expect, it } from 'vitest';
 import { AssetLedger, fetchBinary } from '../src/asset-ledger.ts';
@@ -77,6 +78,21 @@ describe('small maths', () => {
     expect(windowAltitudeDeg(45, 12)).toBe(45);
     expect(windowAltitudeDeg(-30, 19.5)).toBeCloseTo(-3.4, 5);
     expect(windowAltitudeDeg(-30, 2)).toBeGreaterThan(windowAltitudeDeg(-30, 19.5));
+  });
+
+  it('has a third to a half of the rooms lit in the last sun of the day', () => {
+    const altitude = windowAltitudeDeg(5.3, 16.6);
+    let lit = 0;
+    for (let i = 0; i < 4000; i += 1) {
+      const room = evaluateInteriorRoomParams(i % 97, 2 + (i % 23), 2 * (i % 41));
+      const { nightProgress, roomLit } = evaluateNightRoomLitFactor(
+        altitude,
+        room.activationThreshold,
+      );
+      lit += roomLit > nightProgress / 2 ? 1 : 0;
+    }
+    expect(lit / 4000).toBeGreaterThan(0.3);
+    expect(lit / 4000).toBeLessThan(0.5);
   });
 
   it('meters a scene without letting a few lamps decide', () => {

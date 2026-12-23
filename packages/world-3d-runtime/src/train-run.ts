@@ -7,6 +7,7 @@ import {
   type TrainDoorDriver,
   TrainRunController,
 } from '@senkiro/world-3d-motion';
+import * as THREE from 'three';
 import type { StationStopPlan } from './platform-plan.ts';
 import type { TrackApproach } from './station-layer.ts';
 
@@ -159,6 +160,31 @@ export class TrainRun {
       doorsRight: this.#doors.state('R', this.#doorClockS),
       doorSyncAllowed: false,
     };
+  }
+
+  /** Side the doors open on where the train stands now; `null` on the way. */
+  get platformSide(): DoorSide | null {
+    const { phase, currentStationId } = this.#controller.telemetry();
+    return phase === 'dwell'
+      ? (this.stops.find((s) => s.anchorId === currentStationId)?.doorSide ?? null)
+      : null;
+  }
+
+  /** Level car frames (X ahead, Z right) this many metres in front of the head of the train. */
+  framesAhead(metres: readonly number[]): THREE.Matrix4[] {
+    const from = this.#controller.motion.headChainageM;
+    return metres
+      .filter((d) => from + d < this.#track.lengthM)
+      .map((d) => {
+        const p = this.#track.sample(from + d);
+        return new THREE.Matrix4()
+          .makeBasis(
+            new THREE.Vector3(p.hx, 0, p.hz),
+            new THREE.Vector3(0, 1, 0),
+            new THREE.Vector3(-p.lx, 0, -p.lz),
+          )
+          .setPosition(p.x, p.y, p.z);
+      });
   }
 
   approach(): TrackApproach {

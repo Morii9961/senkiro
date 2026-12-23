@@ -8,12 +8,13 @@ import {
 } from '@senkiro/world-3d-motion';
 import type { GpuResourceRegistry, RealWorldPbrLibrary } from '@senkiro/world-3d-renderer';
 import * as THREE from 'three';
+import { Scenery } from './camera-director.ts';
 import { CityLayer, type CityLayerOptions } from './city-layer.ts';
 import { CorridorEnvelope, PLAIN_HALF_WIDTH_M } from './corridor-envelope.ts';
 import { WorldRuntimeError } from './errors.ts';
 import { FootprintLayer, placeRiddenSegments, type RiddenSegment } from './footprint-layer.ts';
 import type { ModelSource } from './glb-kit.ts';
-import { PLATFORM_EDGE_M, type PlatformRun, planPlatforms, planStops } from './platform-plan.ts';
+import { type PlatformRun, planPlatforms, planStops } from './platform-plan.ts';
 import {
   type AlignmentService,
   alignmentControlPoints,
@@ -62,7 +63,7 @@ export function corridorHalfWidth(
     if (run.trackId === trackId && run.side === side && s >= run.fromM && s <= run.toM) {
       for (const bay of run.bays) {
         if (Math.abs(bay.chainageM - s) <= 8) {
-          width = Math.max(width, PLATFORM_EDGE_M + bay.widthM + 0.4);
+          width = Math.max(width, bay.edgeM + bay.widthM + 0.4);
         }
       }
     }
@@ -82,6 +83,14 @@ export class WorldScene {
   readonly trainGi: SwitchableGi;
   readonly fixedGi: SwitchableGi;
   readonly footprints: FootprintLayer;
+  /** What stands around the train, for views that look for room. */
+  readonly scenery = new Scenery({
+    roofAt: (x, z) => this.city.roofs.roofAt(x, z),
+    solidAt: (x, y, z) => this.city.roofs.solidAt(x, y, z),
+    groundAt: (x, z) => this.city.ground.heightAt(x, z),
+    platformAt: (x, z) => this.#platforms?.heightAt(x, z) ?? null,
+  });
+  #platforms: WalkableSurfaceSampler | null = null;
   city!: CityLayer;
   track!: TrackLayer;
   stations!: StationLayer;
@@ -126,7 +135,7 @@ export class WorldScene {
             side: r.side,
             fromM: r.fromM,
             toM: r.toM,
-            halfWidthM: PLATFORM_EDGE_M + Math.max(...r.bays.map((b) => b.widthM)) + 0.4,
+            halfWidthM: Math.max(...r.bays.map((b) => b.edgeM + b.widthM)) + 0.4,
           })),
       })),
     );
@@ -226,6 +235,7 @@ export class WorldScene {
       carCount: this.service.carCount,
     });
     const platforms = new WalkableSurfaceSampler(this.stations.walkable);
+    this.#platforms = platforms;
     this.ground = composeGroundSamplers(platforms, {
       heightAt: (x, z) => city.ground.heightAt(x, z),
     });
@@ -259,7 +269,7 @@ export class WorldScene {
       return null;
     }
     const p = track.sample(bay.chainageM);
-    const k = (run.side === 'left' ? 1 : -1) * (PLATFORM_EDGE_M + Math.min(2.4, bay.widthM / 2));
+    const k = (run.side === 'left' ? 1 : -1) * (bay.edgeM + Math.min(2.4, bay.widthM / 2));
     const surface = this.stations.walkable.find((w) => w.id === `${run.platformId}:${at}`);
     return {
       position: new THREE.Vector3(p.x + p.lx * k, surface?.heightY ?? p.y, p.z + p.lz * k),

@@ -5,6 +5,8 @@ export interface InstancePart {
   readonly geometry: THREE.BufferGeometry;
   readonly material: THREE.Material;
   readonly castShadow?: boolean;
+  /** Render layer; 0 when absent. */
+  readonly layer?: number;
   /** Drawn only this close to the eye. */
   readonly maxDistanceM: number;
   /** Drawn only beyond this distance (far level of detail). */
@@ -77,6 +79,7 @@ export class ProximityInstances {
         mesh.castShadow = part.castShadow ?? false;
         mesh.receiveShadow = true;
         mesh.count = 0;
+        mesh.layers.set(part.layer ?? 0);
         this.group.add(mesh);
         this.#registry.trackDisposable(mesh);
         return mesh;

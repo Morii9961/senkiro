@@ -19,7 +19,7 @@ import {
 import * as THREE from 'three';
 import type { ModelSource } from '../src/glb-kit.ts';
 import { parseRailAlignment, type RailAlignment } from '../src/rail-alignment.ts';
-import type { WorldLightingContext } from '../src/world-lighting.ts';
+import { TRAIN_LINE_POINTS, type WorldLightingContext } from '../src/world-lighting.ts';
 import { WorldScene } from '../src/world-scene.ts';
 
 const here = (p: string) => fileURLToPath(new URL(p, import.meta.url));
@@ -156,6 +156,9 @@ export async function buildWorld(
     giTint: { value: new THREE.Color(1, 1, 1) },
     stationCube: { value: cube },
     stationWeight: { value: 0 },
+    night: { value: 0 },
+    stationCentre: { value: new THREE.Vector3() },
+    trainLine: { value: Array.from({ length: TRAIN_LINE_POINTS }, () => new THREE.Vector3()) },
   };
   const world = await WorldScene.load({
     config: CITY,

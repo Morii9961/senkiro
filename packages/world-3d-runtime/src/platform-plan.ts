@@ -1,18 +1,25 @@
-import type { SmoothTrack } from '@senkiro/world-3d-motion';
+import { DEFAULT_CONSIST_LAYOUT, type SmoothTrack } from '@senkiro/world-3d-motion';
 import type { AlignmentPlatform, RailAlignment } from './rail-alignment.ts';
 
 /** Walking surface above the rail, as on JR commuter platforms. */
 export const PLATFORM_HEIGHT_M = 1.1;
-/** Track centre to platform edge. Mapped outlines are too coarse to place an edge. */
+/** Track centre to platform edge on straight track. Mapped outlines are too coarse to place it. */
 export const PLATFORM_EDGE_M = 1.6;
 export const BAY_PITCH_M = 12;
 export const BAY_WIDTH_M = 7.2;
+/** Widest part of the train beside a platform: the handrails at the cab doors. */
+export const TRAIN_HALF_WIDTH_M = 1.534;
+const GAP_M = PLATFORM_EDGE_M - TRAIN_HALF_WIDTH_M;
+/** Where those handrails sit, from the middle of a 20 m car. */
+const CAR_HALF_LENGTH_M = 9.8;
 const MIN_WIDTH_M = 3.4;
 const MAX_WIDTH_M = 11;
 
 export interface PlatformBay {
   readonly chainageM: number;
   readonly widthM: number;
+  /** Track centre to the edge of this bay: wider on curves, where cars swing out. */
+  readonly edgeM: number;
 }
 
 export interface PlatformRun {
@@ -58,14 +65,47 @@ function outlineCrossings(
   return hits.sort((m, n) => m - n);
 }
 
-function lateralDistance(from: SmoothTrack, s: number, to: SmoothTrack): number {
-  const p = from.sample(s);
+type Point = readonly [x: number, z: number];
+
+/**
+ * How far a train on `track` stays from a straight platform edge while it runs past, in metres. A car
+ * is a chord between its bogies, so its middle cuts into a curve and its ends swing out of it.
+ */
+function clearance(track: SmoothTrack, nearM: number, edge: readonly Point[]): number {
+  const half = DEFAULT_CONSIST_LAYOUT.bogieCentreDistanceM / 2;
+  let gap = Number.POSITIVE_INFINITY;
+  for (let s = nearM - 24; s <= nearM + 24; s += 1) {
+    if (s - half < 0 || s + half > track.lengthM) {
+      continue;
+    }
+    const a = track.sample(s - half);
+    const b = track.sample(s + half);
+    const l = Math.hypot(b.x - a.x, b.z - a.z);
+    const hx = (b.x - a.x) / l;
+    const hz = (b.z - a.z) / l;
+    for (const [x, z] of edge) {
+      const dx = x - (a.x + b.x) / 2;
+      const dz = z - (a.z + b.z) / 2;
+      if (Math.abs(dx * hx + dz * hz) <= CAR_HALF_LENGTH_M) {
+        gap = Math.min(gap, Math.abs(dz * hx - dx * hz) - TRAIN_HALF_WIDTH_M);
+      }
+    }
+  }
+  return gap;
+}
+
+function nearestChainage(to: SmoothTrack, [x, z]: Point): number {
   let best = Number.POSITIVE_INFINITY;
+  let at = 0;
   for (let k = 0; k <= to.lengthM; k += 4) {
     const q = to.sample(k);
-    best = Math.min(best, Math.hypot(q.x - p.x, q.z - p.z));
+    const d = Math.hypot(q.x - x, q.z - z);
+    if (d < best) {
+      best = d;
+      at = k;
+    }
   }
-  return best;
+  return at;
 }
 
 /**
@@ -108,22 +148,38 @@ export function planPlatforms(
       if (far === undefined) {
         continue;
       }
-      let width = far - PLATFORM_EDGE_M;
-      if (otherTrack) {
-        width = Math.min(width, lateralDistance(track, s, otherTrack) - 2 * PLATFORM_EDGE_M);
-      }
+      const p = track.sample(s);
+      const sign = face.side === 'left' ? 1 : -1;
+      const line = (offsetM: number): Point[] =>
+        [-0.5, -0.25, 0, 0.25, 0.5].map((u) => [
+          p.x + p.lx * sign * offsetM + p.hx * u * BAY_PITCH_M,
+          p.z + p.lz * sign * offsetM + p.hz * u * BAY_PITCH_M,
+        ]);
+      const edgeM =
+        PLATFORM_EDGE_M + Math.max(0, GAP_M - clearance(track, s, line(PLATFORM_EDGE_M)));
+      let width = far - edgeM;
       if (width < MIN_WIDTH_M * 0.75) {
         continue;
       }
       width = Math.min(MAX_WIDTH_M, Math.max(MIN_WIDTH_M, width));
-      const p = track.sample(s);
-      const k = (face.side === 'left' ? 1 : -1) * (PLATFORM_EDGE_M + width / 2);
+      if (otherTrack) {
+        const q = otherTrack.sample(nearestChainage(otherTrack, [p.x, p.z]));
+        const apart = Math.hypot(q.x - p.x, q.z - p.z);
+        width = Math.min(width, apart - edgeM - PLATFORM_EDGE_M);
+        const back = line(edgeM + width);
+        const near = nearestChainage(otherTrack, back[2] as Point);
+        width -= Math.max(0, GAP_M - clearance(otherTrack, near, back));
+        if (width < MIN_WIDTH_M * 0.75) {
+          continue;
+        }
+      }
+      const k = sign * (edgeM + width / 2);
       const x = p.x + p.lx * k;
       const z = p.z + p.lz * k;
       if (taken.some((t) => Math.hypot(t.x - x, t.z - z) < 8)) {
         continue;
       }
-      bays.push({ chainageM: s, widthM: width });
+      bays.push({ chainageM: s, widthM: width, edgeM });
     }
     // A leftover of one or two bays is the tail of a neighbouring platform, not a platform.
     if (bays.length < 3) {
@@ -131,7 +187,7 @@ export function planPlatforms(
     }
     for (const bay of bays) {
       const p = track.sample(bay.chainageM);
-      const k = (face.side === 'left' ? 1 : -1) * (PLATFORM_EDGE_M + bay.widthM / 2);
+      const k = (face.side === 'left' ? 1 : -1) * (bay.edgeM + bay.widthM / 2);
       taken.push({ x: p.x + p.lx * k, z: p.z + p.lz * k });
     }
     runs.push({

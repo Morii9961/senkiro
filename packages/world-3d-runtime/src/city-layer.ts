@@ -28,6 +28,7 @@ import {
   type TilePayload,
   type TileReadyEvent,
 } from './streaming-types.ts';
+import { applyStreetGlow, applyStreetGlowOnWalls } from './street-glow.ts';
 import { buildStreetKit, treeCrownGeometry, treeTrunkGeometry } from './street-kit.ts';
 import {
   applyWorldLighting,
@@ -40,7 +41,7 @@ const TILE_M = 256;
 /** `STREET_INSTANCE_KIND` values of the tile format. */
 const KIND_LIGHT = 1;
 const KIND_TREE = 2;
-const LAMP_RADIUS_M = 15;
+const LAMP_RADIUS_M = 19;
 /** Aerial photos are exposed for viewing; as a surface colour they are about twice too bright. */
 const ORTHO_ALBEDO = 0.42;
 /** Rail top to the underside of the ballast shoulder. */
@@ -99,11 +100,14 @@ const toMatrix = (x: number, y: number, z: number, yaw: number, scale: number): 
 
 /**
  * The room shader lights windows by sun altitude alone and ends with three in four lit. Holding the
- * altitude it sees keeps a plausible share: about half in the evening, few in the small hours.
+ * altitude it sees keeps a plausible share: about half in the evening, few in the small hours. Lamps
+ * go on indoors well before the sun is down, so a low sun counts as several degrees lower.
  */
 export function windowAltitudeDeg(sunAltitudeDeg: number, hour: number): number {
   const late = hour < 5 ? 1 : Math.min(1, Math.max(0, (hour - 20.5) / 3.5));
-  return Math.max(sunAltitudeDeg, -3.4 + 3.6 * late);
+  const t = Math.min(1, Math.max(0, (10 - sunAltitudeDeg) / 4.5));
+  const lead = 7.6 * t * t * (3 - 2 * t);
+  return Math.max(sunAltitudeDeg - lead, -3.4 + 3.6 * late);
 }
 
 /** Streams the city pack and turns tile payloads into lit meshes. Knows nothing about any city. */
@@ -116,6 +120,7 @@ export class CityLayer {
   readonly #tiles = new Map<string, ResidentTile>();
   readonly #groundSet: GroundSurfaceMaterialSet;
   readonly #curb: THREE.MeshStandardMaterial;
+  #windowGain = 1;
   readonly #fields: Record<string, ProximityInstances> = {};
   readonly #variantNames: Readonly<Record<number, string>>;
   readonly #ownGeometries: THREE.BufferGeometry[] = [];
@@ -491,14 +496,19 @@ export class CityLayer {
       );
       water.layers.enable(MIRROR_LAYER);
     }
-    this.#drape(tile, mesh.roads, ground.asphalt_worn.clone(), 3);
+    const { night } = this.#o.lighting;
+    const road = ground.asphalt_worn.clone();
+    applyStreetGlow(road, night);
+    this.#drape(tile, mesh.roads, road, 3);
     const paint = ground.asphalt_worn.clone();
     paint.name = 'senk-road-paint';
     paint.map = null;
     paint.color.setRGB(0.62, 0.62, 0.6);
+    applyStreetGlow(paint, night);
     this.#drape(tile, mesh.crosswalks, paint, 4);
     const pavers = ground.pavers_tactile.clone();
     pavers.color.setRGB(0.5, 0.6, 0.7);
+    applyStreetGlow(pavers, night);
     this.#drape(tile, mesh.sidewalks, pavers, 5);
     this.#drape(tile, mesh.curbs, this.#curb.clone(), 6);
 
@@ -521,6 +531,7 @@ export class CityLayer {
         initialSunAltitudeDeg: this.#sunAltitudeDeg,
         registry,
       });
+      handle.setInteriorEmissiveGain(this.#windowGain);
       const roofs = rasteriseRoofs(b.positions, b.indices, tile.minX, tile.southZ, TILE_M);
       this.roofs.set(tile.key, roofs);
       const mask = envelope.tileMask(roofs.minX, roofs.minZ, roofs.sizeM, roofs.resolution);
@@ -528,6 +539,7 @@ export class CityLayer {
         tile.textures.push(registry.trackTexture(mask));
         applyCorridorOpening(handle.material, mask, roofs.minX, roofs.minZ, roofs.sizeM);
       }
+      applyStreetGlowOnWalls(handle.material, night);
       this.#lit(tile, handle.material);
       tile.building = handle;
       tile.buildings = b.records.length;
@@ -580,7 +592,7 @@ export class CityLayer {
           positionScene: [x + Math.cos(yaw) * reach, y + 0.1, z - Math.sin(yaw) * reach],
           radiusM: LAMP_RADIUS_M,
           colorLinear: [1, 0.78, 0.52],
-          intensity: 0.62,
+          intensity: 0.95,
           layer: 'ground',
         });
       }
@@ -665,9 +677,12 @@ export class CityLayer {
   setSky(sunAltitudeDeg: number, top: THREE.Color, horizon: THREE.Color, hour: number): void {
     const windows = windowAltitudeDeg(sunAltitudeDeg, hour);
     this.#sunAltitudeDeg = windows;
+    // Rooms lit at dusk still have daylight outside to stand up to.
+    this.#windowGain = 1 + 1.6 * Math.max(0, 1 - Math.abs(sunAltitudeDeg - 4) / 7);
     for (const t of this.#tiles.values()) {
       t.building?.setSunAltitudeDeg(windows);
       t.building?.setSkyReflectionColors(top, horizon);
+      t.building?.setInteriorEmissiveGain(this.#windowGain);
     }
     const lit = sunAltitudeDeg < 2;
     for (const m of this.#lampHeads) {
