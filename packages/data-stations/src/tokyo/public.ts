@@ -402,7 +402,7 @@ function streetExit(
 const forum = streetExit(
   'tokyo-international-forum-exit',
   names('東京国際フォーラム方面', 'Tokyo International Forum exit', '东京国际论坛方向'),
-  [-116, -76, -106, -66],
+  [-116, -76, -102, -66],
 );
 bank(
   'forum-exit',
@@ -462,7 +462,7 @@ const sanchomeWest = streetExit(
     'Marunouchi 3-chome exit, west side',
     '丸之内三丁目方向（丸之内口侧）',
   ),
-  [-126, -58, -117, -48],
+  [-126, -61, -117, -48],
 );
 bank(
   'sanchome-west-exit',
@@ -510,7 +510,7 @@ export const marunouchiStreet = streets.area(
   'unpaid',
   'passage',
   names('丸の内一丁目 歩道', 'Marunouchi 1-chome pavement', '丸之内一丁目 人行道'),
-  [46, -110, 62, -58],
+  [46, -110, 62, -50],
   street,
 );
 streets.walk(

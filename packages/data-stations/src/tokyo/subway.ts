@@ -1455,7 +1455,7 @@ const exits: readonly ExitLift[] = [
     'b2c',
     open,
     names('B2c 出口（丸の内オアゾ）', 'Exit B2c (Marunouchi OAZO)', 'B2c 进出口（OAZO）'),
-    [68, -49, 74, -41],
+    [66, -49, 74, -41],
     [[centralLobby, 'B2F']],
     71,
     -45,
@@ -1474,7 +1474,7 @@ const exits: readonly ExitLift[] = [
     'c14',
     open,
     names('C14 出口', 'Exit C14', 'C14 进出口'),
-    [81, -120, 87, -112],
+    [76, -120, 87, -112],
     [
       [westArm, 'B2F'],
       [cPassage, 'B1F'],
