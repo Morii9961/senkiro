@@ -7,7 +7,7 @@ import type {
   Station,
   StationHubDataset,
 } from '@senkiro/contracts';
-import { names } from '../nagoya/hub-builder.ts';
+import { names } from '../hub-kit/hub-builder.ts';
 import { jrKyushu } from './jr-kyushu.ts';
 import { levels } from './levels.ts';
 import { publicWays } from './public.ts';

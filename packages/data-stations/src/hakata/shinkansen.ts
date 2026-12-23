@@ -1,4 +1,4 @@
-import { names, platformNames, track } from '../nagoya/hub-builder.ts';
+import { names, platformNames, track } from '../hub-kit/hub-builder.ts';
 import { centralTransferHall, northTransferHall } from './jr-kyushu.ts';
 import { concourse } from './public.ts';
 import { jrAccess, jrMap, lines, sector, wikipedia, paid as zoneOf } from './sources.ts';

@@ -7,7 +7,7 @@ import type {
   Station,
   StationHubDataset,
 } from '@senkiro/contracts';
-import { names } from './hub-model.ts';
+import { names } from '../hub-kit/hub-model.ts';
 import { jrWest } from './jr-west.ts';
 import { kintetsuHanshin } from './kintetsu-hanshin.ts';
 import { levels } from './levels.ts';

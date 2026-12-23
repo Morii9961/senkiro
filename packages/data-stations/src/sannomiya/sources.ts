@@ -1,5 +1,5 @@
 import type { LocalizedNames, SkId, SourceRecord, StationExternalLink } from '@senkiro/contracts';
-import { hubModel, ksjRecord, names, reserved, sourceRegistry } from '../namba/hub-model.ts';
+import { hubModel, ksjRecord, names, reserved, sourceRegistry } from '../hub-kit/hub-model.ts';
 
 export const checkedAt = '2026-12-23';
 export const complexId = 'sk:complex:kansai:kobe-sannomiya';

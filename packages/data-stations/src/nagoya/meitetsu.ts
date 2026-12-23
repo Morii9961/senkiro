@@ -1,4 +1,4 @@
-import { names, platformNames, track } from './hub-builder.ts';
+import { names, platformNames, track } from '../hub-kit/hub-builder.ts';
 import { kintetsuEastHall, kintetsuFront } from './kintetsu.ts';
 import {
   exit11Passage,

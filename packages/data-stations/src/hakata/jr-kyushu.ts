@@ -1,5 +1,5 @@
 import type { LocalizedNames } from '@senkiro/contracts';
-import { names, platformNames, track } from '../nagoya/hub-builder.ts';
+import { names, platformNames, track } from '../hub-kit/hub-builder.ts';
 import { concourse } from './public.ts';
 import { jrKyushuMap, jrMap, lines, sector, wikipedia, paid as zoneOf } from './sources.ts';
 

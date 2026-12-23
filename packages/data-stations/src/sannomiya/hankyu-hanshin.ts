@@ -1,4 +1,4 @@
-import { doors, names } from '../namba/hub-model.ts';
+import { doors, names } from '../hub-kit/hub-model.ts';
 import { hankyuEastLobby, hankyuWestLobby, hanshinEastLobby, hanshinWestLobby } from './public.ts';
 import {
   accessGuide,

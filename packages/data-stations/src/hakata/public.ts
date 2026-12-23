@@ -1,5 +1,5 @@
 import type { FareZone, StationPlace } from '@senkiro/contracts';
-import { names, type Point } from '../nagoya/hub-builder.ts';
+import { names, type Point } from '../hub-kit/hub-builder.ts';
 import { jrMap, sector, subwayMap } from './sources.ts';
 
 /** Public floors at street level and below. Paid halls are entered with their own operator. */

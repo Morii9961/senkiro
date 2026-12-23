@@ -1,4 +1,4 @@
-import { names } from './hub-model.ts';
+import { names } from '../hub-kit/hub-model.ts';
 import { ocatPassage } from './public.ts';
 import { cityMap, cityText, jrArticle, osm, sector } from './sources.ts';
 

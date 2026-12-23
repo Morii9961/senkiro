@@ -1,5 +1,5 @@
 import type { PlatformTrack } from '@senkiro/contracts';
-import { names, platformNames, track } from '../nagoya/hub-builder.ts';
+import { names, platformNames, track } from '../hub-kit/hub-builder.ts';
 import { centralLobby, eastConcourse, nanakumaLobby, westConcourse } from './public.ts';
 import { accessGuide, lines, sector, subwayMap, wikipedia, paid as zoneOf } from './sources.ts';
 

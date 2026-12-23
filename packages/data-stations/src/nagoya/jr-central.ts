@@ -1,5 +1,5 @@
 import type { LocalizedNames, PlatformTrack } from '@senkiro/contracts';
-import { names, type Point, platformNames, track } from './hub-builder.ts';
+import { names, type Point, platformNames, track } from '../hub-kit/hub-builder.ts';
 import { centralConcourse, frontConcourse, hirokojiStreet, taikoSouthConcourse } from './public.ts';
 import {
   accessGuide,
