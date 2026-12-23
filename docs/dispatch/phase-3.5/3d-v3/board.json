@@ -4,7 +4,7 @@
   "coordinator": "P3.5-3D-Coord (Gemini 4 Neon)",
   "integration_branch": "integration/phase-3.5-3d",
   "integration_worktree": "E:/SENKIRO/worktrees/integration-phase-3.5-3d",
-  "updated_at": "2026-12-23T10:33:00+08:00",
+  "updated_at": "2026-12-23T11:20:00+08:00",
   "multi_city_crs": "Japan Plane Rectangular CS I-XIX (EPSG:6669..6687) + CityPackConfig (Tokyo MVP -> Osaka/Sapporo/Kyoto/Nagoya/Fukuoka)",
   "architecture": "Option A (MIT jeantimex/tokyo multi-city offline compiler) + real Poly Haven PBR/HDRI (zero procedural noise silent fallback) + Ray-Boxed interior parallax + SSR + 6-dir 3D volumetric GI probes + CubeCamera PMREM + tokyo-subway-sim-13r smooth 6-view free camera & Float64 Gaussian track dynamics + Astra unified exterior/interior/cab trains",
   "units": [
@@ -89,13 +89,14 @@
     {
       "id": "P3.5-3D-V3-W3",
       "wave": "V3-W3",
-      "title": "5 项光影/站台/三段式案内板/清漆/运动模糊封神精修 + 东京都心 7 区仓外扩编 + 大阪/札幌多城实证 + 60fps 录屏与 Exit Gate 终签",
-      "executor": "Claude Opus 5.6 + Gemini 4 Neon",
+      "title": "实机亲审 6 项精修（代々木建筑/1:1 真实 LED/正午蓝调光影/新宿站内 3D 双向联动）+ 多城实证与 Exit Gate 终签",
+      "executor": "Claude Opus 5.6",
+      "trailer": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
       "branch": "feat/p35-3dv3-exit",
       "worktree": "E:/Workteree/SENKIRO/p35-3dv3-exit",
       "brief": "docs/dispatch/phase-3.5/3d-v3/v3-w3-exit-polish.md",
       "report": "docs/dispatch/reports/p35-3dv3-exit.md",
-      "status": "planned"
+      "status": "released"
     }
   ]
 }
