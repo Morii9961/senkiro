@@ -1,5 +1,5 @@
 import type { StationLevel } from '@senkiro/contracts';
-import { names, type Point, platformNames, track } from '../nagoya/hub-builder.ts';
+import { names, type Point, platformNames, track } from '../hub-kit/hub-builder.ts';
 import { mainConcourse } from './jr-east.ts';
 import { takanawaHall } from './public.ts';
 import { doors, line, operator, service, station } from './registry.ts';
