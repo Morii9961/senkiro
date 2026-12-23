@@ -2,7 +2,7 @@
 
 查阅日期统一为 **2026-12-23**。照片只在浏览器中查看，没有下载入库。本文补充 [首批资料](fleet-batch-1.md)，未写到的项目以首批资料为准。
 
-**进度**：首批三款缺口（第 1–3 节）已查完；第二批按第 4 节起逐款续写，已写到 第 7 节（E5、H5）。查不到的项标 `null`。
+**进度**：首批三款缺口（第 1–3 节）已查完；第二批按第 4 节起逐款续写，已写到 第 8 节（17000）。查不到的项标 `null`。
 
 链接核对：Commons 条目的作者与许可经 Commons API 返回。本文全部 URL 的请求结果见 [单元报告](../../reports/p4-w0-fleet-east.md)。
 
@@ -481,3 +481,53 @@ Commons 上没有看到完全正对的照片；完全正对用 §1.1 的 065（�
 - 发车标手册没有东北・北海道新干线车身屏条目（§6 只写东海道・山阳）。
 - 与 R2 模板：几乎全部另做；与 N700S 可共用的是 1,435 mm 轨距、全裙板、无前面屏的处理。
 - **开工判断：资料够建外观与客室。** 缺驾驶室、车顶俯视、转向架，台车尺寸无数字。
+
+---
+
+# 8. 东京 Metro 17000 系（有乐町・副都心线）
+
+依据：[日文维基](https://ja.wikipedia.org/wiki/%E6%9D%B1%E4%BA%AC%E3%83%A1%E3%83%88%E3%83%AD17000%E7%B3%BB%E9%9B%BB%E8%BB%8A)（修订 111525804，CC BY-SA 4.0）与 Commons 实拍。
+
+## 8.1 尺寸与编组
+
+| 项目 | 值 |
+|---|---|
+| 车长（连结面间） | 先头车 20,470 mm，中间车 20,000 mm；车体长 20,005 / 19,500 mm |
+| 车宽 | 车体 2,800，最大 2,848 mm |
+| 车体高 / 地板高 | 3,635 / 1,140 mm；空调上面 4,022，受电弓折叠 4,080 mm |
+| 轨距 | 1,067 mm |
+| 车门 | 每侧 4 门；门宽 `null` |
+| 台车 | FS781 单连杆有摇枕；台车中心距、轴距、轮径 `null`（查过日文维基本车条目） |
+| 编组 | 10 両与 8 両；10 両定员 1,518，8 両 1,210；先头车 143、中间车 154 |
+| 受电弓（10 両） | 2、4、7、9 号车 |
+| 座席 | 长座椅，座宽 460 mm；金色靠背、棕色吊环 |
+
+厕所、绿色车：无。
+
+## 8.2 照片清单
+
+| 视角 | 文件 · 作者 · 许可 | 可见内容 |
+|---|---|---|
+| 斜前 | [17103](https://commons.wikimedia.org/wiki/File:Tokyo-Metro_Series17000-17103.jpg) · MaedaAkihiko · CC BY-SA 4.0；[17188（8 両）](https://commons.wikimedia.org/wiki/File:Tokyo-Metro_Series17000-17188.jpg) · MaedaAkihiko · CC BY-SA 4.0 | 圆形前照灯、大曲面前窗、橙褐色前缘 |
+| 客室 | [客室](https://commons.wikimedia.org/wiki/File:Tokyo-Metro-Series17000_Inside.jpg) · MaedaAkihiko · CC BY-SA 4.0 | 黄色靠背、深灰座面、玻璃袖隔板、深红吊环、玻璃行李架 |
+| 车顶 | [受电弓](https://commons.wikimedia.org/wiki/File:Tokyo_Metro_17000_series_pantograph_PT7174-B_M17202_20260306-IMG_0590.jpg) · SEMISAYAMASHI · CC BY-SA 4.0 | PT7174-B 单臂弓 |
+| 驾驶室、车底 | `null` | 查过 Commons 本车分类 26 个文件 |
+
+外观：不锈钢系银白车身，车门上方橙褐与金黄色带（副都心线棕、有乐町线金）。
+
+## 8.3 屏幕各帧
+
+| 位置 | 画面 | 照片 |
+|---|---|---|
+| 侧面 | 全彩 LED 整屏：蓝底「各駅停車 / LOCAL」｜圆圈站号「Y24」｜「新木場 / SHIN-KIBA」 | [侧屏](https://commons.wikimedia.org/wiki/File:Tokyo-Metro-Series17000_LED.jpg) · MaedaAkihiko · CC BY-SA 4.0 |
+| 车内 | 门上两块 LCD：左广告；右白底，顶栏「Local　for Shin-kiba」，「Soon ⓨ21 Tsukishima」，下部站台设备图 | [车内 LCD](https://commons.wikimedia.org/wiki/File:Tokyo-Metro-Series17000_Inside_Digital-Signage.jpg) · MaedaAkihiko · CC BY-SA 4.0 |
+| 前面 | 单帧特写 `null`（整车照中种别、行先分两区） | 上表斜前照 |
+
+轮换与停留秒数 `null`。
+
+## 8.4 默认画面、模板差异、开工判断
+
+- 默认画面：各駅停車 新木場行。车次号 `null`。
+- 发车标手册没有东京地下铁车身屏条目。
+- 与 R2 模板：同为 4 门长座 20 m 车；改前脸、色带、车门与屏位、车宽 2,800。
+- **开工判断：资料够建模。** 缺驾驶室、车底。
