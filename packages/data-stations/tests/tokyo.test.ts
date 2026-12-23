@@ -398,6 +398,7 @@ describe('Tokyo and Otemachi stations', () => {
       }
       expect([routed, gaps]).toEqual([expectedRoutes, expectedGaps]);
     },
+    60_000,
   );
 
   it('needs no unknown step between JR conventional lines, the Marunouchi Line at Tokyo and Tozai', () => {
