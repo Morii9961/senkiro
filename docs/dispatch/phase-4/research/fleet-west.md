@@ -521,3 +521,151 @@
 ## 3.11 开工判断
 
 **可以开工**。外观、两种客室、驾驶室、台车、受电弓、车内屏都有清晰照片，主要尺寸齐。缺：转向架三项尺寸、车顶正俯视、侧面屏的行先帧与英文帧（默认只显示已见帧）。
+
+---
+
+# 4. 阪急 2300 系（2 代，京都线特急车）
+
+## 4.1 对建模最重要的发现
+
+1. **阪急マルーン全涂装，上部车顶肩部为象牙白**，高光泽镜面。车身上没有金属色带（PRiVACE 车例外，裾部一条浅棕/金色细带）。
+2. **前面是两块带圆角的大侧窗＋中央贯通门**，左窗上部是行先屏、右窗上部是种别屏；中央上方是小型前照灯盒，下方左右各一条横向灯。车号白字在左窗下。
+3. **4 号车（2350 形）是 PRiVACE 指定席车**：每侧只有 1 扇双开门（门窗菱形）、逐排一个小窗、侧面屏是嵌在车窗里的液晶。不能用普通中间车模板。
+4. 一般车是 3 门、门间转换横座、车端长座；座椅是金橄榄色绒面，内装是木纹化妆板。
+5. 有受电弓的是 2800、2850 两节，各 2 台单臂。
+
+## 4.2 照片清单
+
+作者与许可按 Wikimedia Commons 页面元数据。
+
+| 角度 | 页面 | 作者 · 许可 | 看到的具体特征 |
+|---|---|---|---|
+| 斜 45° | [2303](https://commons.wikimedia.org/wiki/File:Hankyu_Series2300-2303.jpg) | MaedaAkihiko · CC0 | マルーン车体、象牙白车顶肩部、成对受电弓、屋顶空调盒、白色排障裙 |
+| 正前 | [2400](https://commons.wikimedia.org/wiki/File:%E9%98%AA%E6%80%A52300F_C-2400.jpg) | はんきゅーのとりてつ · CC BY-SA 4.0 | 两侧大窗、中央门上的 PRiVACE 圆角标牌、左行先右种别 |
+| 正侧（PRiVACE） | [2351](https://commons.wikimedia.org/wiki/File:Hankyu_2300_2301F_2351_OutView.jpg) | にぶさま · CC BY-SA 4.0 | 逐排小窗、单扇双开门菱形窗、金色细带与标记、有摇枕转向架与床下白色箱体 |
+| 尾部斜视 | [2302 河原町](https://commons.wikimedia.org/wiki/File:202506_Platform_of_Kyoto-Kawaramachi_Station_03.jpg) | Jonashtand · CC BY-SA 4.0 | 乘务门与侧门、尾灯红色、车头圆角 |
+| 驾驶室 | [运转台](https://commons.wikimedia.org/wiki/File:Hankyu_2300_2302F_2302_Driving_Cab.jpg) | にぶさま · CC BY-SA 4.0 | 中央单手柄 T 形主控、两块液晶屏、黑色台面、右侧听筒 |
+| 客室（一般） | [车内纵深](https://commons.wikimedia.org/wiki/File:Hankyu2300new-shanai.jpg) | 小倉商事 · CC0 | 转换横座 2＋2、橙黄木纹端板、方格地板、行李架两条 |
+| 客室（车端） | [长座区](https://commons.wikimedia.org/wiki/File:Hankyu2300_2300F_long_seat_area.jpg) | にぶさま · CC BY-SA 4.0 | 绿色长座、玻璃隔板、贯通门竖长窗 |
+| 车椅子空间 | [扶手区](https://commons.wikimedia.org/wiki/File:Hankyu_2300_Wheelchair_Area.jpg) | にぶさま · CC BY-SA 4.0 | 两段酒红色软包扶手 |
+| 客室（PRiVACE） | [2352 车内](https://commons.wikimedia.org/wiki/File:Hankyu_Series2300-2352_Inside.jpg) | MaedaAkihiko · CC0 | 2＋1 绿色绒面回转座、白色头枕套、条纹地毯、每排一窗 |
+| 车内屏 | [门上 LCD](https://commons.wikimedia.org/wiki/File:Hankyu_2300_LCD_Information_Board.jpg) | にぶさま · CC BY-SA 4.0 | 见 §4.8.3 |
+| 侧面屏 | [PRiVACE LCD 特急](https://commons.wikimedia.org/wiki/File:Hankyu_Series2300-2352_LED.jpg)（MaedaAkihiko · CC0）、[PRiVACE LCD 準特急](https://commons.wikimedia.org/wiki/File:Hankyu_2300_PRiVACE_Semi-Limited-Express_Kyoto-kawaramachi.jpg)（にぶさま · CC BY-SA 4.0） | | 见 §4.8.2 |
+
+缺：一般车正侧全长照、车顶正俯视、车底逐箱、一般车侧面行先屏。查过 Commons `Hankyu 2300 series (II)` 分类全部 24 个文件名。
+
+## 4.3 尺寸
+
+来源：[厂] [阪急车辆图鉴 2300 系](https://www.hankyu.co.jp/railfan/maroon/2300.html)；[百科] [日文维基](https://ja.wikipedia.org/wiki/%E9%98%AA%E6%80%A52300%E7%B3%BB%E9%9B%BB%E8%BB%8A_(2%E4%BB%A3))。
+
+| 项目 | 值 |
+|---|---|
+| 轨距 | 1435 mm |
+| 全长 / 车体长 | 18900 / 18380 mm |
+| 全幅 / 车体宽 | 2830 / 2780 mm |
+| 全高 | 4095 mm |
+| 车门 | 一般车每侧 3 扇双开，PRiVACE 车每侧 1 扇 |
+| 门宽、地板面高、转向架中心距、固定轴距、车轮直径 | `null` |
+
+`null` 查过：阪急车辆图鉴页、日文维基全文。转向架：有摇枕单连杆空气弹簧，动力 FS579M、附随 FS579T；主电动机 190 kW。车体铝合金。
+
+## 4.4 编组
+
+[百科]。从大阪梅田方起。
+
+| 号车 | 形式 | 受电弓 | 设备 | 定员（座席） |
+|---|---|---|---|---|
+| 1 | 2300（Tc） | — | 压缩机、蓄电池 | 112（37） |
+| 2 | 2800（M） | 2 | 控制装置 | 124（48） |
+| 3 | 2900（M'） | — | 辅助电源 | 124（48） |
+| 4 | 2350（T） | — | **PRiVACE** | 41（40） |
+| 5 | 2450（T） | — | | 124（48） |
+| 6 | 2850（M） | 2 | 控制装置 | 124（48） |
+| 7 | 2950（M'） | — | 辅助电源 | 124（48） |
+| 8 | 2400（Tc） | — | 压缩机、蓄电池 | 112（37） |
+
+4M4T。全车无厕所。
+
+## 4.5 席位
+
+| 车 | 布置 |
+|---|---|
+| 一般车 | 门间转换横座 2＋2（部分固定）、车端长座；每车长座区设优先席与轮椅空间；先头车驾驶室后一排座位省略、轮椅空间加大 |
+| PRiVACE（4 号车） | 2＋1 回转座，中门两侧各 7 排，两个客室左右交错；各有一排省去单人座，做轮椅空间与行李架 |
+
+座椅编号、逐座坐标：`null`（S5 线的 `seat-layout` 目前没有 2300 系数据）。PRiVACE 座席表官方页：[车辆案内](https://www.hankyu.co.jp/privace/train/) [厂]。
+
+## 4.6 外观材质
+
+| 部位 | 观察与来源 |
+|---|---|
+| 车体 | 铝合金全涂装。[照] 镜面级高光（倒映站台与天空清晰），按 README §7.1 加强清漆层、低粗糙度 |
+| 主色 | 阪急マルーン（深酒红）。色值：`null`（没有官方色值；照片受光差异大） |
+| 车顶肩部 | [百科][照] 象牙白（アイボリー），与侧墙交界在车顶弧面起点 |
+| PRiVACE 带 | [百科] 浅棕（有文献称金色）；[照] 裾部一条细金线，中央折成小徽记；门两侧 `PRiVACE` 金色标（商标） |
+| 车窗框 | [照] 银白色圆角窗框，是外观识别点 |
+| 排障裙 | [照] 浅灰白 |
+
+## 4.7 与 R2 模板的差异
+
+**可复用**：批处理/导出/审计、车门行程检查、单臂受电弓。
+
+**须重做**：清漆涂装铝车体、圆角独立窗框、曲线前窗三分前脸、PRiVACE 整车、木纹内装与转换横座、有摇枕台车、单手柄双液晶驾驶台。
+
+## 4.8 电子屏
+
+### 4.8.1 前面
+
+左右前窗上部各一块全彩 LED（[百科] 车外表示器以 LED 为基本）。
+
+| 实拍帧 | 左窗（行先） | 右窗（种别） | 依据 |
+|---|---|---|---|
+| 特急 | `京都河原町`／`Kyoto-kawaramachi`，黑底白字 | `特急`／`Limited Exp.`，红底白字 | [照] [2400](https://commons.wikimedia.org/wiki/File:%E9%98%AA%E6%80%A52300F_C-2400.jpg) |
+| 特急（反向） | `大阪梅田` | `特急`（照片中因扫描残缺呈灰） | [照] [2303](https://commons.wikimedia.org/wiki/File:Hankyu_Series2300-2303.jpg) |
+
+中央上方的小方盒是前照灯，不是屏。種別屏点亮频率在 1000 系后期车基础上做过调整（[百科]），停留秒数：`null`。
+
+### 4.8.2 侧面（PRiVACE 车）
+
+车窗内 LCD，黑蓝底，三层横线分区 [照]：
+
+| 帧 | 上行左 | 上行右 | 中行 | 下行 |
+|---|---|---|---|---|
+| 特急 大阪梅田ゆき | 橙底白字 `特急`／`Limited Express` | `大阪梅田`／`Osaka-umeda` | `10011 号`＋白框 `指定席`／`Reserved` | `PRiVACE` 标 |
+| 準特急 京都河原町ゆき | 红底白字 `準特急`／`Semi-Limited Exp.` | `京都河原町`／`Kyoto-kawaramachi` | `18000 号`＋`指定席`／`Reserved` | 同上 |
+
+两张照片里特急底色（橙）与前面 LED 的红不同，如实保留。一般车侧面行先屏：`null`。停留秒数：`null`。
+
+### 4.8.3 车内屏
+
+门上单块宽屏 LCD（[照] [实拍](https://commons.wikimedia.org/wiki/File:Hankyu_2300_LCD_Information_Board.jpg)）：
+
+- 顶栏（绿底）：红框白字 `Limited Express`｜`Bound for Kyoto-kawaramachi`｜`Next Juso`＋站号 `HK03`。
+- 主区（浅蓝白底）：`おおさか うめだ`／大字 `大阪梅田`／`Osaka-umeda`＋绿色站号 `HK01`。
+
+日文页面顶栏与其他语言页：`null`。轮换秒数：`null`。
+
+## 4.9 默认画面用的真实列车
+
+**特急 京都河原町ゆき，大阪梅田 10:50 发（平日，PRiVACE 连结）**。
+
+- 来源：[厂] [PRiVACE 时刻表页](https://www.hankyu.co.jp/privace/info) 的发车时刻 PDF [大阪梅田 平日 上り](https://www.hankyu.co.jp/privace/pdf/pr/osaka-umeda_weekday_up.pdf)，10 时列有 50 分；种别与 PRiVACE 标记取自阪急新闻稿的时刻表图（[厂]，经 [发布页](https://www.zaikei.co.jp/releases/3044241/) 2025-08-06；分钟数与现行 PDF 一致）。
+- 指定席号：[推] `10500 号`。依据只有一例：准特急 18:00 发的实拍为 `18000 号`。
+- 该班当天是否由 2300 系担当：`null`。
+- 各屏：前面 `特急／京都河原町`；PRiVACE 侧面 `特急｜京都河原町｜10500号 指定席`；车内 `Limited Express｜Bound for Kyoto-kawaramachi｜Next Juso HK03｜大阪梅田 HK01`。
+
+## 4.10 电子屏手册核对
+
+| 手册说法 | 结果 |
+|---|---|
+| §3 阪急：特急（红） | 支持前面 LED；**PRiVACE 侧面 LCD 的特急是橙底** |
+| 急行（蓝） | **实拍不同**：阪急一般车急行为 **黄/橙底黑字**（[照] [8020 急行](https://commons.wikimedia.org/wiki/File:%E6%80%A5%E8%A1%8C%E7%A5%9E%E6%88%B8%E4%B8%89%E5%AE%AE%E8%A1%8C.jpg)，わいは宇宙人 · CC BY 4.0）。[刊] [乗りものニュース](https://trafficnews.jp/post/99858/2) 也写急行组为黄色 |
+| 快速急行（手册未列） | 黄橙底黑字（[照] [8400](https://commons.wikimedia.org/wiki/File:%E5%BF%AB%E9%80%9F%E6%80%A5%E8%A1%8C_8300%C3%978R.jpg)，Katsura raku · CC BY-SA 4.0） |
+| 準特急（手册**未列**） | 现行有此种别：PRiVACE 侧面屏红底白字 `Semi-Limited Exp.`；官方时刻表图例列特急、通勤特急、準特急三种 |
+| 通勤特急（橙/红）、準急（绿） | 2300 系照片中没有出现 |
+| 「传统丸哥特风格排版」「左 3 字宽种别栏＋右目的地」 | 2300 系前面实际是**行先在左、种别在右**两块独立屏；侧面 LCD 是种别左、行先右 |
+| 终点名 `京都河原町`、`大阪梅田` | 支持 |
+
+## 4.11 开工判断
+
+**可以开工**。前脸、PRiVACE 车外内、一般车客室、驾驶室、车内屏和主要尺寸都有依据。缺：一般车侧面行先屏实拍、车顶俯视与车底、转向架三项尺寸、马龙色的色值。
