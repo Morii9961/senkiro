@@ -2,9 +2,9 @@
 
 > 由 `render-board.mjs` 从 `board.json` 生成，不要手改本文件。
 
-更新时间：2026-12-23 22:00 · 集成线：`integration/phase-4` · 主控：P4-Coord (Claude Opus 5.6)
+更新时间：2026-12-23 22:48 · 集成线：`integration/phase-4` · 主控：P4-Coord (Claude Opus 5.6)
 
-共 32 单：等前置 10 · 进行中 6 · 已合入 16
+共 32 单：等前置 10 · 进行中 4 · 已合入 18
 
 ## W0 · 契约与调研
 
@@ -14,7 +14,7 @@
 | [P4-W0-R1](w0-r1-fleet-research.md) | 首批六款车型的实车照片、尺寸与席位来源 | Sonnet 5.6 · High | `feat/p4-w0-fleet-research` | 无 | 已合入 `aeb6308` |  |
 | [P4-W0-R2](w0-r2-fare-research.md) | 都区市内、途中下车、分割票条文与 8 款通票官方条款 | Sonnet 5.6 · High | `feat/p4-w0-fare-research` | 无 | 已合入 `c238932` |  |
 | [P4-W0-R3](w0-r3-city-research.md) | 重点城市 PLATEAU、GTFS/ODPT 许可与站内图来源 | Sonnet 5.6 · High | `feat/p4-w0-city-research` | 无 | 已合入 `108c3c2` |  |
-| [P4-W0-R4](w0-r4-r5-fleet-research.md) | 首批照片缺口、关东与新干线车系实车资料 | Sonnet 5.6 · High | `claude/p4-w0-fleet-east-8da35c` | 无 | 进行中 | 首批三款缺口已合入 9463714；关东与新干线其余车型施工中 |
+| [P4-W0-R4](w0-r4-r5-fleet-research.md) | 首批照片缺口、关东与新干线车系实车资料 | Sonnet 5.6 · High | `claude/p4-w0-fleet-east-8da35c` | 无 | 进行中 | 两批资料已合入 9463714、0b2f8dd；第二批缺正前、正侧、驾驶室与车底，补查中 |
 | [P4-W0-R5](w0-r4-r5-fleet-research.md) | 关西、中京与北海道车系实车资料 | Sonnet 5.6 · High | `claude/p4-w0-fleet-west-d7c61a` | 无 | 进行中 |  |
 | [P4-W0-R6](w0-r6-hub-research.md) | 涩谷、池袋、品川、博多站内图来源 | Sonnet 5.6 · High | `claude/p4-w0-hubs-tier0-1f9d13` | 无 | 已合入 `bf1d822` | 四站都没有可用的开放室内数据；建议一站一单 |
 
@@ -38,7 +38,7 @@
 | [P4-S6-D1](s6-d-hubs.md) | 名古屋、札幌（含大通）站内 3D | Opus 5.6 · High | `claude/p4-hubs-nagoya-sapporo-f01682` | P4-S6-A、P4-W0-R3 | 已合入 `e18cfdc` | 札幌按 2026-10-21 的施工期案内图；出口之间的地面道路没有资料，不相连 |
 | [P4-S6-D2](s6-d-hubs.md) | 难波、三宫站内 3D | Opus 5.6 · High | `claude/p4-hubs-namba-sannomiya-733871` | P4-S6-A、P4-W0-R3 | 已合入 `22ea288` | JR 三ノ宮按 2025-12-31 的图，车站仍在施工 |
 | [P4-S6-D3](s6-d-hubs.md) | 东京・大手町站内 3D | Opus 5.6 · XHigh | `claude/p4-hub-tokyo-dc7c29` | P4-S6-A、P4-W0-R3 | 已合入 `d31ab5c` | 四条地面人行道为推定；不少路段有无台阶没有资料，界面标「未核实」 |
-| [P4-S5-C](s5-c-fleet-batch-1.md) | E233-0 与阪急 9300 两类标杆车 | Opus 5.6 · XHigh | `claude/p4-fleet-batch-1-744626` | P4-S5-A、P4-W0-R1 | 进行中 | 阪急启用清漆分支（README §7.1）；屏幕部分等 S5-A-R1 合入后照做 |
+| [P4-S5-C](s5-c-fleet-batch-1.md) | E233-0 与阪急 9300 两类标杆车 | Opus 5.6 · XHigh | `claude/p4-fleet-batch-1-744626` | P4-S5-A、P4-W0-R1 | 进行中 | E233-0 已合入 f038945，等 Morii 终审外观；阪急 9300 施工中 |
 | [P4-S4](s4-pass-profile-ui.md) | 通票地图、回本工作台、账户同步界面，行李与通票优先路线 | Opus 5.6 · High | `claude/p4-pass-profile-ui-2a5664` | P4-S2、P4-S3 | 进行中 | 不等 3D 合流提前开工，写区限制见派单书 §4 |
 
 ## W3 · 合流后：界面、实景与批产
@@ -56,8 +56,8 @@
 
 | 单号 | 内容 | 模型 | 分支 | 前置 | 状态 | 备注 |
 |---|---|---|---|---|---|---|
-| [P4-S6-G1](s6-g-hubs.md) | 博多站内 3D | Opus 5.6 · High | `claude/p4-hub-hakata-a4432f` | P4-S6-D1、P4-W0-R6 | 进行中 | 资料最全，先做样板；附带把录入工具移到公共目录 |
-| [P4-S6-G2](s6-g-hubs.md) | 品川站内 3D | Opus 5.6 · High | `claude/p4-hub-shinagawa-86bf6a` | P4-S6-D1、P4-W0-R6 | 进行中 | 京急按现状高架建，单独成文件以便日后替换 |
+| [P4-S6-G1](s6-g-hubs.md) | 博多站内 3D | Opus 5.6 · High | `claude/p4-hub-hakata-a4432f` | P4-S6-D1、P4-W0-R6 | 已合入 `41c94f9` | 七处地铁出口「只走电梯」到不了；JR 九州网站拒绝访问，事实取自同日资料单 |
+| [P4-S6-G2](s6-g-hubs.md) | 品川站内 3D | Opus 5.6 · High | `claude/p4-hub-shinagawa-86bf6a` | P4-S6-D1、P4-W0-R6 | 已合入 `88c8361` | 京急单独成文件，可整体替换；新干线与京急之间照官方图经过 JR 东日本改札内 |
 | [P4-S6-G3](s6-g-hubs.md) | 池袋站内 3D | Opus 5.6 · High | `claude/p4-hub-ikebukuro` | P4-S6-D1、P4-W0-R6 | 等前置 | 东武图没有日期且是简图，开工先重开 |
 | [P4-S6-G4](s6-g-hubs.md) | 涩谷站内 3D | Opus 5.6 · XHigh | `claude/p4-hub-shibuya` | P4-S6-D1、P4-W0-R6 | 等前置 | 垂直关系最复杂；四家图日期相差约 14 个月 |
 | P4-S5-D | 剩余车系批产 | Opus 5.6 · High | `claude/p4-fleet-batch-3` | P4-S5-C2、P4-S5-C3、P4-W0-R4、P4-W0-R5 | 等前置 | 同 S5-C，按 README §7.1；先读电子屏手册（README §7.5） |

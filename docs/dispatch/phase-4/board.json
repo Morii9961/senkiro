@@ -5,7 +5,7 @@
   "integration_branch": "integration/phase-4",
   "integration_worktree": "E:/SENKIRO/worktrees/integration-phase-4",
   "fork": "38ba910",
-  "updated_at": "2026-12-23T22:00:53+08:00",
+  "updated_at": "2026-12-23T22:48:08+08:00",
   "units": [
     {
       "id": "P4-W0-S1",
@@ -111,7 +111,7 @@
       "status": "in_progress",
       "launch": "2ad3cac",
       "session": "local_3ca869ce-9abf-4393-95b7-53e0ecc80ad5",
-      "note": "首批三款缺口已合入 9463714；关东与新干线其余车型施工中"
+      "note": "两批资料已合入 9463714、0b2f8dd；第二批缺正前、正侧、驾驶室与车底，补查中"
     },
     {
       "id": "P4-W0-R5",
@@ -535,7 +535,7 @@
         "packages/rail-3d-assets/tests/p4-fleet*.test.ts"
       ],
       "status": "in_progress",
-      "note": "阪急启用清漆分支（README §7.1）；屏幕部分等 S5-A-R1 合入后照做",
+      "note": "E233-0 已合入 f038945，等 Morii 终审外观；阪急 9300 施工中",
       "launch": "e74c274",
       "session": "local_46d81ed9-4516-4618-8865-1cdb2ee98ea2"
     },
@@ -655,10 +655,12 @@
         "packages/data-stations/package.json",
         "packages/data-stations/src/hub-kit/**"
       ],
-      "status": "in_progress",
-      "note": "资料最全，先做样板；附带把录入工具移到公共目录",
+      "status": "merged",
+      "note": "七处地铁出口「只走电梯」到不了；JR 九州网站拒绝访问，事实取自同日资料单",
       "launch": "d31ab5c",
-      "session": "local_05f3992c-5858-4a81-9a59-dda66d2fd42b"
+      "session": "local_05f3992c-5858-4a81-9a59-dda66d2fd42b",
+      "head": "cc73f11",
+      "merge": "41c94f9"
     },
     {
       "id": "P4-S6-G2",
@@ -682,10 +684,12 @@
         "packages/data-stations/src/index.ts",
         "packages/data-stations/package.json"
       ],
-      "status": "in_progress",
-      "note": "京急按现状高架建，单独成文件以便日后替换",
+      "status": "merged",
+      "note": "京急单独成文件，可整体替换；新干线与京急之间照官方图经过 JR 东日本改札内",
       "launch": "d31ab5c",
-      "session": "local_66eee8b2-60ab-4163-9545-94d05b7b2911"
+      "session": "local_66eee8b2-60ab-4163-9545-94d05b7b2911",
+      "head": "08961d0",
+      "merge": "88c8361"
     },
     {
       "id": "P4-S6-G3",
