@@ -37,7 +37,7 @@
 - 「中央口」与「中央改札口」是两处，ID 与译名要能区分。中2F 通路有两种叫法，选一种并在备注写另一种。
 - **附加任务**：
   - 给 `tests/namba.test.ts`、`tests/sannomiya.test.ts`、`tests/kyoto.test.ts`、`tests/yokohama.test.ts` 的穷举用例补 60 秒时限，只改时限。
-  - P4-S6-D3 合入后，把 `nagoya/hub-builder.ts` 与 `namba/hub-model.ts` 移到公共目录 `src/hub-kit/`，改好各站的引用。作用重复的函数能安全合并才合并。单独提交；移动前后各站导出的数据必须逐项相同，用测试或脚本证明。D3 到你完工时还没合入，就不做这一条，在汇报里说明。
+  - 把 `nagoya/hub-builder.ts`、`namba/hub-model.ts` 与 `tokyo/model.ts` 里的通用部分移到公共目录 `src/hub-kit/`，改好各站的引用。作用重复的函数能安全合并才合并。单独提交；移动前后各站导出的数据必须逐项相同，用测试或脚本证明。旧路径先各留一行转出，品川、池袋、涩谷都合入后再删，免得并行的单编译失败。
 
 ### 品川（G2）
 

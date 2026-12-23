@@ -5,7 +5,7 @@
   "integration_branch": "integration/phase-4",
   "integration_worktree": "E:/SENKIRO/worktrees/integration-phase-4",
   "fork": "38ba910",
-  "updated_at": "2026-12-23T17:17:55+08:00",
+  "updated_at": "2026-12-23T17:31:37+08:00",
   "units": [
     {
       "id": "P4-W0-S1",
@@ -276,7 +276,7 @@
         "packages/rail-3d-assets/tests/p4-fleet-spec.test.ts"
       ],
       "status": "merged",
-      "note": "资源包 2026.12.23-2；近景图已交 Morii 终审",
+      "note": "资源包 2026.12.23-2；方向幕 2026-12-23 由 Morii 通过",
       "launch": "e74c274",
       "session": "local_c5e179cc-bdba-4ff5-8ddd-edb2e6724feb",
       "head": "12d08ac",
@@ -462,10 +462,12 @@
         "packages/data-stations/src/index.ts",
         "packages/data-stations/package.json"
       ],
-      "status": "in_progress",
-      "note": "都营页面是机器人验证，不绕过",
+      "status": "merged",
+      "note": "四条地面人行道为推定；不少路段有无台阶没有资料，界面标「未核实」",
       "launch": "e74c274",
-      "session": "local_b768ceef-d93d-4106-8e12-a925b1c867c4"
+      "session": "local_b768ceef-d93d-4106-8e12-a925b1c867c4",
+      "head": "8af0ee5",
+      "merge": "d31ab5c"
     },
     {
       "id": "P4-S6-F",
@@ -636,8 +638,8 @@
       "executor": "Claude Opus 5.6",
       "effort": "high",
       "trailer": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
-      "branch": "claude/p4-hub-hakata",
-      "worktree": "E:/Workteree/SENKIRO/p4-hub-hakata",
+      "branch": "claude/p4-hub-hakata-a4432f",
+      "worktree": "E:/Workteree/SENKIRO/p4-hub-hakata-a4432f",
       "brief": "docs/dispatch/phase-4/s6-g-hubs.md",
       "report": "docs/dispatch/reports/p4-hub-hakata.md",
       "depends_on": [
@@ -652,8 +654,10 @@
         "packages/data-stations/package.json",
         "packages/data-stations/src/hub-kit/**"
       ],
-      "status": "planned",
-      "note": "资料最全，先做样板；附带把录入工具移到公共目录"
+      "status": "in_progress",
+      "note": "资料最全，先做样板；附带把录入工具移到公共目录",
+      "launch": "d31ab5c",
+      "session": "local_05f3992c-5858-4a81-9a59-dda66d2fd42b"
     },
     {
       "id": "P4-S6-G2",
@@ -662,8 +666,8 @@
       "executor": "Claude Opus 5.6",
       "effort": "high",
       "trailer": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
-      "branch": "claude/p4-hub-shinagawa",
-      "worktree": "E:/Workteree/SENKIRO/p4-hub-shinagawa",
+      "branch": "claude/p4-hub-shinagawa-86bf6a",
+      "worktree": "E:/Workteree/SENKIRO/p4-hub-shinagawa-86bf6a",
       "brief": "docs/dispatch/phase-4/s6-g-hubs.md",
       "report": "docs/dispatch/reports/p4-hub-shinagawa.md",
       "depends_on": [
@@ -677,8 +681,10 @@
         "packages/data-stations/src/index.ts",
         "packages/data-stations/package.json"
       ],
-      "status": "planned",
-      "note": "京急按现状高架建，单独成文件以便日后替换"
+      "status": "in_progress",
+      "note": "京急按现状高架建，单独成文件以便日后替换",
+      "launch": "d31ab5c",
+      "session": "local_66eee8b2-60ab-4163-9545-94d05b7b2911"
     },
     {
       "id": "P4-S6-G3",
