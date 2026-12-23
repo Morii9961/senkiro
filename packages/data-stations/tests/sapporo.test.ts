@@ -397,6 +397,7 @@ describe('Sapporo and Odori Stations', () => {
       }
       expect([routed, gaps]).toEqual([expectedRoutes, expectedGaps]);
     },
+    60_000,
   );
 
   it('flags the step-free routes that rest on passages no source calls step-free', () => {

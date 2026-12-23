@@ -489,6 +489,7 @@ describe('Nagoya Station', () => {
       }
       expect([routed, gaps]).toEqual([expectedRoutes, expectedGaps]);
     },
+    60_000,
   );
 
   it('flags the step-free routes that rest on a street no source calls step-free', () => {

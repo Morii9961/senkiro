@@ -9,7 +9,7 @@
 
 ## 1. Owned Paths Check
 
-改动全部在 `ownedPaths` 内：`YES`。没有新增依赖，`pnpm-lock.yaml` 未改。
+改动在 `ownedPaths` 内，另有一处例外：`tests/hubs.test.ts` 的穷举用例时限由 20 秒改为 60 秒，由主控授权。没有新增依赖，`pnpm-lock.yaml` 未改。
 
 ```text
 docs/dispatch/reports/p4-hubs-nagoya-sapporo.md
@@ -18,6 +18,7 @@ packages/data-stations/src/index.ts          （只加两行导出）
 packages/data-stations/src/nagoya.ts、src/nagoya/**
 packages/data-stations/src/sapporo.ts、src/sapporo/**
 packages/data-stations/tests/nagoya.test.ts、tests/sapporo.test.ts
+packages/data-stations/tests/hubs.test.ts    （只改一处时限）
 ```
 
 `src/nagoya/hub-builder.ts` 是通用录入工具，不含名古屋内容，札幌直接引用。这是两个数据包之间唯一的依赖。
@@ -184,6 +185,8 @@ packages/data-stations/tests/nagoya.test.ts、tests/sapporo.test.ts
 | `pnpm --filter @senkiro/data-stations test` | `0` | 8 个文件、85 项通过，其中名古屋 12 项、札幌 12 项 |
 | `pnpm build` | `0` | 27/27，无缓存 |
 | 预览截图脚本（仓外，两处枢纽） | `0` | 页面报错 0 |
+
+首次合入后，主控在多会话并行时测得穷举用例超时，断言没有失败。名古屋、札幌的穷举用例随后加了 60 秒时限，断言和数据没有改。改后 `vitest run --maxWorkers=2` 85 项全过；机器繁忙时用默认并行数跑过两次，名古屋与札幌通过，难波的同类用例超过默认的 5 秒。
 
 集成树上的 `pnpm check`、`pnpm test`、`pnpm build` 在合入后运行，结果写在回交消息里。`pnpm test:e2e` 没有运行，派单未要求。
 
