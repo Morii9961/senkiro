@@ -394,10 +394,53 @@ JR 电梯（编号只在 JR 西日本图上有，站内不标示）：
 
 开放数据：福冈市交通局公开**时刻表**（空港·箱崎线与七隈线全站版，[资料页](https://subway.city.fukuoka.lg.jp/subway/about/material.php)，CC BY 2.1 JP，依福冈市开放数据网站利用规约）。不含站内结构；本单没有下载，留给时刻表单使用。
 
-## 5 已读到的使用条款与开放数据（涩谷，部分适用于池袋、品川）
+## 5 使用条款与开放数据
 
-- JR 东日本 <https://www.jreast.co.jp/en/site/rules.html/>、京王 <https://www.keio.co.jp/contact/site/>：图像等一律不许复制、转载。
-- 东急 <https://www.tokyu.co.jp/use/>、东京 Metro <https://www.tokyometro.jp/terms/index.html>：私人使用等法定范围以外不许。
+### 5.1 使用条款
+
+查阅日期 2026-12-23。结论对全部运营商一致处理：**只读事实、自己画示意，不复制、不描摹、不截图、不入库原图。**
+
+| 运营商 | 条款页 | 读到的内容 |
+|---|---|---|
+| JR 东日本 | <https://www.jreast.co.jp/en/site/rules.html/> | 图像等一律不许复制、转载 |
+| 京王 | <https://www.keio.co.jp/contact/site/> | 同上 |
+| 东急 | <https://www.tokyu.co.jp/use/> | 私人使用等法定范围以外不许 |
+| 东京 Metro | <https://www.tokyometro.jp/terms/index.html> | 同上 |
+| 东武 | <https://www.tobu.co.jp/sitepolicy/> 第 7 条 | 同上 |
+| 西武 | <https://www.seiburailway.jp/policy/> | 同上 |
+| 福冈市地铁 | <https://subway.city.fukuoka.lg.jp/utility/> | 同上 |
+| JR 东海、京急、JR 西日本、JR 九州 | `null` | 查过各自首页的链接（京急另看了 IR 站点说明页），没有找到全站著作权条款页 |
+
+### 5.2 开放许可的站内数据
+
+**结论：四站都没有本项目能用的开放室内数据。**
+
 - G 空間情報センター 检索“渋谷駅、渋谷、池袋、品川駅、博多駅、博多、屋内地図”：没有这四站的室内地图。
-- ODPT 目录有 JR 东日本涩谷、池袋、品川站的歩行空間ネットワーク与构内地图数据（最后更新 2026/10/26，例：<https://ckan.odpt.org/dataset/jr>、<https://ckan.odpt.org/dataset/jrc_nwd_ikebukuro>、<https://ckan.odpt.org/dataset/jrc_nwd_shinagawa>）。许可是[チャレンジ限定ライセンス](https://developer.odpt.org/challenge_license)：只能用于参赛作品，**2027-03-12 终止并须删除**，下载要注册账号。**本项目不能用**，本单没有注册、没有下载。
-- ODPT 另有 JR 东日本 GTFS-Pathways（<https://ckan.odpt.org/dataset/jreast_tokyo_area>），同一限定许可。
+- ODPT 目录有 JR 东日本涩谷、池袋、品川站的歩行空間ネットワーク与构内地图数据（最后更新 2026/10/26，例：<https://ckan.odpt.org/dataset/jrc_nwd_ikebukuro>、<https://ckan.odpt.org/dataset/jrc_nwd_shinagawa>），另有 JR 东日本 GTFS-Pathways（<https://ckan.odpt.org/dataset/jreast_tokyo_area>）。许可是[公共交通オープンデータチャレンジ限定ライセンス](https://developer.odpt.org/challenge_license)：只能用于参赛作品，**2027-03-12 终止，数据须删除**，下载要注册账号。本单没有注册、没有下载。
+- 福冈市交通局的开放数据只有时刻表（见 §4.8），不含站内结构。
+
+## 6 P4-S6-G 规模估计与拆单建议
+
+### 6.1 规模
+
+番线、楼层按上文各节清点；“检票口”按图上分别标出的口计，开工时逐图复核。对照基准是横滨（12 条番线、6 层、385 条连接，一张单做完）。
+
+| 枢纽 | 番线 | 站台体 | 楼层 | 检票口（约） | 资料状况 |
+|---|---|---|---|---|---|
+| 涩谷 | 14（另有京王降车专用） | 约 8 | 9（4F～B5F） | 16 | 图多且细，但四家图日期差 14 个月、JR 仍在施工 |
+| 池袋 | 26 | 约 14 | 5（2F～B4F） | 19 | **偏弱**：东武图无日期且是简图；JR 站台层号靠版面读出 |
+| 品川 | 21 | 约 12 | 2 层加京急中间层 | 9 | **够**：JR 图最新（2026-11）且带电梯编号与无障碍路线；京急层号缺 |
+| 博多 | 18 | 9 | 9（3F～B5F） | 15 | **最好**：分层平面带电梯与楼梯编号，地下铁有阶层图，站内无大改造 |
+
+### 6.2 建议拆 4 张单，一站一张
+
+四站番线数都超过横滨，不建议两站合一张。四单都要改 `packages/data-stations/src/index.ts` 与 `package.json`，并行时按 S6-D 的做法：合入前先合最新集成分支，登记行两边都保留。
+
+| 顺序 | 单 | 建议档位 | 理由与开工提示 |
+|---|---|---|---|
+| 1 | G1 博多（`hakata`） | Opus High | 资料最全，先做出样板。注意“中央口／中央改札口”重名、中2F 通路两种叫法 |
+| 2 | G2 品川（`shinagawa`） | Opus High | 结构平（两层），难点是番线多、北コンコース无电梯、南北改札内不相通；京急按现状高架建，整体可替换 |
+| 3 | G3 池袋（`ikebukuro`） | Opus High | 开工先重开东武页面与図；番线数不等于股道数；西武只有一部电梯，无台阶路线要如实 |
+| 4 | G4 涩谷（`shibuya`） | Opus XHigh | 垂直关系最复杂；放最后，开工时重开 JR 图（2026 年度内有启用）。两个“ハチ公改札”要带运营商前缀 |
+
+每张单沿用 S6-D 的三个里程碑和验收条件即可。
