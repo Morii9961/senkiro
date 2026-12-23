@@ -1,7 +1,7 @@
 {
   "snapshot": {
-    "hash": "0c7e62a66f21898c6fca26f3bc4bcc92e4b37366",
-    "date": "2026-12-23T17:20:11+08:00",
+    "hash": "198aae350ca87af8cbe33284e03776281194dbda",
+    "date": "2026-12-23T17:31:38+08:00",
     "at": "2026-12-17T21:29:56+08:00",
     "summary": "Phase 3.5 第二轮 15 单已合入集成线，E1、E3、E4、E7、E10 已修复。余 7 个 E 项，另列 WebKit 图库风险与发布前验收。main 仍为 a489c20。",
     "path": "docs/status/project-status.json"
@@ -57,7 +57,7 @@
     }
   ],
   "phaseFour": {
-    "updatedAt": "2026-12-23T17:17:55+08:00",
+    "updatedAt": "2026-12-23T17:31:37+08:00",
     "branch": "integration/phase-4"
   },
   "environment": "Blender 5.3.1 已装好并核对（E:\\Program Files\\Blender Foundation\\Blender 5.3）",
@@ -27041,14 +27041,70 @@
             "insertions": 3,
             "deletions": 3
           }
+        },
+        {
+          "hash": "53c953924ccba7bddc79ca9142633fbe02ba84f4",
+          "parents": [
+            "0c7e62a66f21898c6fca26f3bc4bcc92e4b37366"
+          ],
+          "date": "2026-12-23T17:25:59+08:00",
+          "author": "Morii9961",
+          "subject": "docs(status): show the hub research and the four remaining hubs on the workflow atlas",
+          "shortstat": {
+            "files": 2,
+            "insertions": 3545,
+            "deletions": 1735
+          }
+        },
+        {
+          "hash": "443892a6806177a3d0568c25e5e0bc23f749bc79",
+          "parents": [
+            "53c953924ccba7bddc79ca9142633fbe02ba84f4"
+          ],
+          "date": "2026-12-23T17:26:41+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): note the Fukuoka subway timetable source",
+          "shortstat": {
+            "files": 1,
+            "insertions": 2,
+            "deletions": 1
+          }
+        },
+        {
+          "hash": "4f69349f73da7322c85fb4da5405213375082c5c",
+          "parents": [
+            "443892a6806177a3d0568c25e5e0bc23f749bc79"
+          ],
+          "date": "2026-12-23T17:27:03+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): record the unit sessions' own test results",
+          "shortstat": {
+            "files": 2,
+            "insertions": 8,
+            "deletions": 2
+          }
+        },
+        {
+          "hash": "198aae350ca87af8cbe33284e03776281194dbda",
+          "parents": [
+            "d31ab5cc5ac39d4840d961b9786b999a6df01fad"
+          ],
+          "date": "2026-12-23T17:31:38+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): record the Tokyo hub, approved displays and two new hub units",
+          "shortstat": {
+            "files": 5,
+            "insertions": 35,
+            "deletions": 24
+          }
         }
       ],
       "signals": [],
       "milestones": [],
       "shortstat": {
-        "files": 148,
-        "insertions": 20068,
-        "deletions": 3894
+        "files": 158,
+        "insertions": 23658,
+        "deletions": 5656
       },
       "touched": [],
       "packages": [],
@@ -29164,7 +29220,7 @@
           "path": "docs/dispatch/phase-4/board.json"
         },
         {
-          "text": "资源包 2026.12.23-2；近景图已交 Morii 终审",
+          "text": "资源包 2026.12.23-2；方向幕 2026-12-23 由 Morii 通过",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
@@ -30159,11 +30215,11 @@
       "phase": "P4",
       "lane": "parallel-4",
       "wave": "P4-W2",
-      "state": "running",
+      "state": "merged",
       "title": "东京・大手町站内 3D",
       "branch": "claude/p4-hub-tokyo-dc7c29",
       "base": "e74c274521996ca5e5fc8d8e97b82d7fe3622b54",
-      "declaredBase": null,
+      "declaredBase": "e74c274521996ca5e5fc8d8e97b82d7fe3622b54",
       "worktree": "E:/Workteree/SENKIRO/p4-hub-tokyo-dc7c29",
       "crew": [
         "Claude"
@@ -30171,8 +30227,131 @@
       "nextCrew": null,
       "relay": null,
       "starts": "e74c274521996ca5e5fc8d8e97b82d7fe3622b54",
-      "merges": [],
-      "commits": [],
+      "merges": [
+        {
+          "hash": "d31ab5cc5ac39d4840d961b9786b999a6df01fad",
+          "parents": [
+            "4f69349f73da7322c85fb4da5405213375082c5c",
+            "8af0ee5a8e9429f10c75bc15454cdb5ea8745618"
+          ],
+          "date": "2026-12-23T17:29:10+08:00",
+          "author": "Morii9961",
+          "subject": "Merge P4-S6-D3 Tokyo and Otemachi indoor pack into integration/phase-4",
+          "kind": "unit",
+          "label": "东京与大手町站内 3D 数据包",
+          "packages": [
+            "data-stations"
+          ]
+        }
+      ],
+      "commits": [
+        {
+          "hash": "367ef3708e1d0428249ba8953c2404b7e29fb098",
+          "parents": [
+            "e74c274521996ca5e5fc8d8e97b82d7fe3622b54"
+          ],
+          "date": "2026-12-23T16:53:51+08:00",
+          "author": "Morii9961",
+          "subject": "docs(p4-hub-tokyo): record sources, floor datum and track sides",
+          "shortstat": {
+            "files": 1,
+            "insertions": 58,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "039bd6db1a12c4bd67960d4250c47b3d72870229",
+          "parents": [
+            "367ef3708e1d0428249ba8953c2404b7e29fb098"
+          ],
+          "date": "2026-12-23T17:11:45+08:00",
+          "author": "Morii9961",
+          "subject": "feat(data-stations): add Tokyo and Otemachi sources, floors and platforms",
+          "shortstat": {
+            "files": 13,
+            "insertions": 1875,
+            "deletions": 1
+          }
+        },
+        {
+          "hash": "ef2354fc4333585593ecdfabbbb3c37651233865",
+          "parents": [
+            "039bd6db1a12c4bd67960d4250c47b3d72870229"
+          ],
+          "date": "2026-12-23T17:20:20+08:00",
+          "author": "Morii9961",
+          "subject": "feat(data-stations): add Tokyo and Otemachi gates, lifts, stairs and transfers",
+          "shortstat": {
+            "files": 7,
+            "insertions": 3183,
+            "deletions": 2
+          }
+        },
+        {
+          "hash": "46cde2c711ab8cecf1b55e9d2cd0faf51cf89b0c",
+          "parents": [
+            "ef2354fc4333585593ecdfabbbb3c37651233865"
+          ],
+          "date": "2026-12-23T17:26:28+08:00",
+          "author": "Morii9961",
+          "subject": "test(data-stations): cover Tokyo and Otemachi routes, gates and transfers",
+          "shortstat": {
+            "files": 3,
+            "insertions": 313,
+            "deletions": 7
+          }
+        },
+        {
+          "hash": "22f29b057339635964f4a76168b19dcccc7edbb6",
+          "parents": [
+            "46cde2c711ab8cecf1b55e9d2cd0faf51cf89b0c",
+            "53c953924ccba7bddc79ca9142633fbe02ba84f4"
+          ],
+          "date": "2026-12-23T17:26:46+08:00",
+          "author": "Morii9961",
+          "subject": "Merge branch 'integration/phase-4' into claude/p4-hub-tokyo-dc7c29",
+          "shortstat": null
+        },
+        {
+          "hash": "4c49c6b8f96c683399d7d4cf5a00688e0746eca9",
+          "parents": [
+            "22f29b057339635964f4a76168b19dcccc7edbb6"
+          ],
+          "date": "2026-12-23T17:27:08+08:00",
+          "author": "Morii9961",
+          "subject": "test(data-stations): give the Tokyo route sweep the same time limit as Nagoya",
+          "shortstat": {
+            "files": 1,
+            "insertions": 1,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "d6ab15f0b92d333ff1a320a6b394387e24d27070",
+          "parents": [
+            "4c49c6b8f96c683399d7d4cf5a00688e0746eca9"
+          ],
+          "date": "2026-12-23T17:28:59+08:00",
+          "author": "Morii9961",
+          "subject": "docs(p4-hub-tokyo): report the finished Tokyo and Otemachi pack",
+          "shortstat": {
+            "files": 1,
+            "insertions": 171,
+            "deletions": 16
+          }
+        },
+        {
+          "hash": "8af0ee5a8e9429f10c75bc15454cdb5ea8745618",
+          "parents": [
+            "d6ab15f0b92d333ff1a320a6b394387e24d27070",
+            "4f69349f73da7322c85fb4da5405213375082c5c"
+          ],
+          "date": "2026-12-23T17:29:05+08:00",
+          "author": "Morii9961",
+          "subject": "Merge branch 'integration/phase-4' into claude/p4-hub-tokyo-dc7c29",
+          "shortstat": null
+        }
+      ],
       "signals": [],
       "milestones": [
         {
@@ -30198,11 +30377,13 @@
         }
       ],
       "shortstat": {
-        "files": 0,
-        "insertions": 0,
-        "deletions": 0
+        "files": 26,
+        "insertions": 5601,
+        "deletions": 26
       },
-      "touched": [],
+      "touched": [
+        "data-stations"
+      ],
       "packages": [],
       "owned": [
         "`packages/data-stations/src/tokyo/**`",
@@ -30219,15 +30400,24 @@
           "path": "docs/dispatch/phase-4/board.json"
         },
         {
-          "text": "都营页面是机器人验证，不绕过",
+          "text": "四条地面人行道为推定；不少路段有无台阶没有资料，界面标「未核实」",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
-      "evidence": [],
+      "evidence": [
+        {
+          "path": "docs/dispatch/reports/p4-hub-tokyo.md",
+          "text": "| `pnpm check` | `0` | Biome 1,369 个文件无问题；类型检查 27/27，无缓存 |"
+        }
+      ],
       "links": [
         {
           "path": "docs/dispatch/phase-4/s6-d-hubs.md",
           "label": "派单书"
+        },
+        {
+          "path": "docs/dispatch/reports/p4-hub-tokyo.md",
+          "label": "交接报告"
         },
         {
           "path": "docs/dispatch/phase-4/BOARD.md",
@@ -30737,16 +30927,18 @@
       "phase": "P4",
       "lane": "parallel-1",
       "wave": "P4-W4",
-      "state": "waiting",
+      "state": "running",
       "title": "博多站内 3D",
-      "branch": "claude/p4-hub-hakata",
-      "base": null,
+      "branch": "claude/p4-hub-hakata-a4432f",
+      "base": "d31ab5cc5ac39d4840d961b9786b999a6df01fad",
       "declaredBase": null,
-      "worktree": "E:/Workteree/SENKIRO/p4-hub-hakata",
-      "crew": [],
-      "nextCrew": "Claude",
+      "worktree": "E:/Workteree/SENKIRO/p4-hub-hakata-a4432f",
+      "crew": [
+        "Claude"
+      ],
+      "nextCrew": null,
       "relay": null,
-      "starts": null,
+      "starts": "d31ab5cc5ac39d4840d961b9786b999a6df01fad",
       "merges": [],
       "commits": [],
       "signals": [],
@@ -30803,16 +30995,18 @@
       "phase": "P4",
       "lane": "parallel-2",
       "wave": "P4-W4",
-      "state": "waiting",
+      "state": "running",
       "title": "品川站内 3D",
-      "branch": "claude/p4-hub-shinagawa",
-      "base": null,
+      "branch": "claude/p4-hub-shinagawa-86bf6a",
+      "base": "d31ab5cc5ac39d4840d961b9786b999a6df01fad",
       "declaredBase": null,
-      "worktree": "E:/Workteree/SENKIRO/p4-hub-shinagawa",
-      "crew": [],
-      "nextCrew": "Claude",
+      "worktree": "E:/Workteree/SENKIRO/p4-hub-shinagawa-86bf6a",
+      "crew": [
+        "Claude"
+      ],
+      "nextCrew": null,
       "relay": null,
-      "starts": null,
+      "starts": "d31ab5cc5ac39d4840d961b9786b999a6df01fad",
       "merges": [],
       "commits": [],
       "signals": [],
@@ -43189,6 +43383,191 @@
         "world-3d-renderer"
       ],
       "validation": null
+    },
+    {
+      "hash": "53c953924ccba7bddc79ca9142633fbe02ba84f4",
+      "label": "docs(status): show the hub research and the four remaining hubs on the workflow atlas",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-23T17:25:59+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "443892a6806177a3d0568c25e5e0bc23f749bc79",
+      "label": "docs(phase-4): note the Fukuoka subway timetable source",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-23T17:26:41+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "4f69349f73da7322c85fb4da5405213375082c5c",
+      "label": "docs(phase-4): record the unit sessions' own test results",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-23T17:27:03+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "d31ab5cc5ac39d4840d961b9786b999a6df01fad",
+      "label": "东京与大手町站内 3D 数据包",
+      "phase": "P4",
+      "unitId": "P4-S6-D3",
+      "date": "2026-12-23T17:29:10+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "198aae350ca87af8cbe33284e03776281194dbda",
+      "label": "docs(phase-4): record the Tokyo hub, approved displays and two new hub units",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-23T17:31:38+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer"
+      ],
+      "validation": null
     }
   ],
   "matrix": [
@@ -43369,8 +43748,8 @@
     }
   ],
   "kpis": {
-    "commits": 1030,
-    "merges": 134,
+    "commits": 1040,
+    "merges": 135,
     "relays": 19,
     "parallelMean": 3,
     "parallelPeak": 4
