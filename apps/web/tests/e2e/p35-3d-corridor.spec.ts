@@ -9,12 +9,17 @@ import { snapshot, waitForReady, waitForWorld } from './world-3d-cases.ts';
 const corridor = 'shin-okubo-to-shinjuku-yamanote-inner';
 const departure = 'sk:station:kanto:jr-east-shin-okubo';
 const track14 = 'sk:place:shinjuku:jr-east-shinjuku-13-14';
-const level1f = 'sk:level:shinjuku:jr-east-shinjuku-1f';
 const atlasUrl = `/?region=kanto&lang=en&theme=light&station=${departure}`;
 const entry = `[data-enter-rail-3d="${corridor}"]`;
 const search = (page: Page) => new URL(page.url()).searchParams;
 const overlay = (page: Page) => page.locator('[data-rail-3d-overlay]');
-const bridge = (page: Page) => page.locator('[data-shinjuku-rail-bridge][data-track-number="14"]');
+const enterWorld = (page: Page) => page.locator(`[data-station-enter-world="${track14}"]`);
+/** Closing the station panel goes back to the map as it was before the world was opened. */
+const closeStation = (page: Page) =>
+  page
+    .getByRole('dialog', { name: /^(Shinjuku|新宿)$/ })
+    .getByRole('button', { name: /^(Close|閉じる)$/ })
+    .click();
 
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => Reflect.set(window, '__SENKIRO_ATLAS_DEBUG__', true));
@@ -48,10 +53,11 @@ async function cameraDelta(page: Page, before: Awaited<ReturnType<typeof atlasCa
 async function openTrack14(page: Page) {
   await expect(page.locator('[data-rail-3d-enter-shinjuku="14"]')).toBeVisible();
   await page.locator('[data-rail-3d-enter-shinjuku="14"]').click();
-  await expect(bridge(page)).toBeVisible();
-  await expect(page.locator('[data-station-explorer]')).toHaveAttribute('data-active-level', '1F');
+  await expect(enterWorld(page)).toBeVisible();
+  // All floors: the platform is highlighted, not cut out of the station.
+  await expect(page.locator('[data-station-explorer]')).toHaveAttribute('data-active-level', '');
   expect(search(page).get('selection')).toBe(track14);
-  expect(search(page).get('level')).toBe(level1f);
+  expect(search(page).get('level')).toBeNull();
   expect(search(page).get('trackNumber')).toBe('14');
 }
 
@@ -121,13 +127,13 @@ for (let batch = 0; batch < 4; batch += 1) {
         await page.locator(entry).click();
         await arrive(page);
         await openTrack14(page);
-        await page.locator('[data-shinjuku-return-train="platform_side"]').click();
+        await enterWorld(page).click();
         expect(await readPlayback(page)).toEqual(ARRIVED);
         await expect(page.locator('[data-rail-3d-live-board]')).toContainText('Demonstration');
         await openTrack14(page);
-        await page.locator('[data-shinjuku-return-atlas]').click();
+        await closeStation(page);
         await expect(overlay(page)).toHaveCount(0);
-        await expect(bridge(page)).toHaveCount(0);
+        await expect(enterWorld(page)).toHaveCount(0);
         await expect(page.locator(entry)).toBeFocused();
         await waitForMap(page);
         expect(search(page).get('station')).toBe(departure);
@@ -165,7 +171,7 @@ test('language and theme keep corridor dwell and Atlas camera', async ({ page })
   await openTrack14(page);
   await expect(page.locator('[data-station-explorer]')).toHaveAttribute('lang', 'ja');
   await expect(page.locator('[data-station-explorer]')).toHaveAttribute('data-theme', 'dark');
-  await page.locator('[data-shinjuku-return-atlas]').click();
+  await closeStation(page);
   await waitForMap(page);
   const delta = await cameraDelta(page, before);
   expect(delta.cssPx).toBeLessThanOrEqual(1);

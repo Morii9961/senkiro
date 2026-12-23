@@ -1,8 +1,3 @@
-import {
-  AtosDisplayController,
-  type AtosPlatformState,
-  createDemoAtosPlatformState,
-} from '@senkiro/rail-3d-assets/materials-v2';
 import type {
   SmoothTrack,
   StationExplorerSocket,
@@ -17,6 +12,7 @@ import type {
   StationCanopyProbeAnchor,
 } from '@senkiro/world-3d-renderer';
 import * as THREE from 'three';
+import { DepartureBoard } from './departure-board.ts';
 import {
   disposeTemplateGeometry,
   type MergedPart,
@@ -35,6 +31,7 @@ import {
 import { type InstancePart, ProximityInstances } from './proximity-instances.ts';
 import type { AlignmentService } from './rail-alignment.ts';
 import { DETAIL_LAYER } from './reflection-buffers.ts';
+import { type BoardContent, boardContent } from './signage.ts';
 import { calmFarNormals, reflectCanopyTubes } from './station-materials.ts';
 import { RibbonBuilder } from './track-layer.ts';
 import {
@@ -81,10 +78,17 @@ export interface TrackApproach {
   readonly dwellRemainingS: number | null;
 }
 
+interface BoardTrack {
+  readonly anchorId: string;
+  readonly trackId: string;
+  readonly trackRef: string | null;
+}
+
 interface Board {
-  readonly run: PlatformRun;
-  readonly controller: AtosDisplayController;
-  readonly windows: THREE.Mesh[];
+  readonly track: BoardTrack;
+  readonly live: DepartureBoard;
+  /** Where the housings hang; each has two faces. */
+  readonly places: readonly THREE.Matrix4[];
 }
 
 interface ClockFace {
@@ -100,11 +104,6 @@ interface SignalSet {
   readonly green: THREE.MeshStandardMaterial;
   readonly repeater: THREE.MeshStandardMaterial;
 }
-
-const clockText = (hour: number): string => {
-  const minutes = Math.floor((((hour % 24) + 24) % 24) * 60);
-  return `${String(Math.floor(minutes / 60)).padStart(2, '0')}:${String(minutes % 60).padStart(2, '0')}`;
-};
 
 /** Frame of a bay: X along the track, Y up, Z right; `widthScale` stretches it to the map width. */
 function bayMatrix(
@@ -126,25 +125,6 @@ function bayMatrix(
   return m;
 }
 
-/**
- * The board draws with `"Noto Sans JP", monospace`. Where only the kanji of that family are loaded,
- * digits fall through to a hairline monospace whose strokes slip between the diodes ("11 cars" reads
- * "1 cars"). A bold sans-serif keeps every stroke at least two diodes wide.
- */
-function keepLatinSolid(image: unknown): void {
-  const canvas = image as { getContext?: (type: '2d') => CanvasRenderingContext2D | null } | null;
-  const ctx = canvas?.getContext?.('2d');
-  const native = ctx && Object.getOwnPropertyDescriptor(Object.getPrototypeOf(ctx), 'font');
-  if (!ctx || !native?.set || !native.get) {
-    return;
-  }
-  Object.defineProperty(ctx, 'font', {
-    configurable: true,
-    get: () => native.get?.call(ctx),
-    set: (font: string) => native.set?.call(ctx, font.replace('monospace', 'Arial, sans-serif')),
-  });
-}
-
 /** Platforms, canopies, boards, clocks and signals placed on the mapped platform faces. */
 export class StationLayer {
   readonly group = new THREE.Group();
@@ -161,7 +141,6 @@ export class StationLayer {
   readonly #detail: { readonly object: THREE.Object3D; readonly maxM: number }[] = [];
   /** Brightness of the canopy tubes as the floor mirrors them. */
   readonly #tubeGlow = { value: 0 };
-  #boardMinute = -1;
 
   constructor(options: StationLayerOptions) {
     this.#o = options;
@@ -508,68 +487,51 @@ export class StationLayer {
   }
 
   #addBoards(bay: THREE.Object3D, board: THREE.Object3D): void {
+    if (typeof document === 'undefined') {
+      return;
+    }
     const template = this.#prepare(board);
-    requireNode(template, 'atos_window_front', 'atos-24-full.glb');
-    for (const run of this.#o.runs) {
-      const controller = new AtosDisplayController({
-        specId: '24dot-fullcolor',
-        initialState: this.#boardState(run, 12, null),
-        uvOrigin: 'top_left',
-        materialOptions: { apertureOnlyUv: true },
-      });
-      keepLatinSolid(controller.texture.image);
-      controller.setState(this.#boardState(run, 12, null));
-      this.#o.registry.trackDisposable(controller);
-      this.#o.registry.trackMaterial(controller.material);
-      this.#o.registry.trackTexture(controller.texture);
-      const windows: THREE.Mesh[] = [];
+    // The model's own window panes make way for the live header and LED panel.
+    for (const n of ['atos_window_front', 'atos_window_back']) {
+      requireNode(template, n, 'atos-24-full.glb').visible = false;
+    }
+    // An island between two tracks has boards for both, by turns along the platform.
+    const shown = this.#o.runs.flatMap((run) => [
+      { run, trackId: run.trackId, trackRef: run.trackRef, turn: 0 },
+      ...(run.shared ? [{ run, ...run.shared, turn: 1 }] : []),
+    ]);
+    for (const { run, trackId, trackRef, turn } of shown) {
+      const track = { anchorId: run.anchorId, trackId, trackRef };
+      const live = new DepartureBoard(this.#o.registry, this.#boardContent(track, 12, null), (m) =>
+        this.#lit(m),
+      );
+      const faces = live.faces();
+      const places: THREE.Matrix4[] = [];
       this.#eachBay(
         4,
         1,
         (_, i) => {
-          const copy = template.clone(true);
-          for (const n of ['atos_window_front', 'atos_window_back']) {
-            requireNode(copy, n, 'atos-24-full.glb').traverse((w) => {
-              if (w instanceof THREE.Mesh) {
-                w.material = controller.material;
-                windows.push(w);
-              }
-            });
+          if (run.shared && (i >> 2) % 2 !== turn) {
+            return;
           }
+          const copy = template.clone(true);
+          copy.add(faces.clone(true));
           // The board reads across the platform axis, so passengers walking along it can see it.
           const m = this.#socket(bay, 'socket_atos', run, i);
-          this.#place(copy, m.multiply(new THREE.Matrix4().makeRotationY(Math.PI / 2)), FIXTURE_M);
+          m.multiply(new THREE.Matrix4().makeRotationY(Math.PI / 2));
+          places.push(m);
+          this.#place(copy, m, FIXTURE_M);
         },
         [run],
       );
-      this.#boards.push({ run, controller, windows });
+      this.#boards.push({ track, live, places });
     }
   }
 
-  #boardState(run: PlatformRun, hour: number, approach: TrackApproach | null): AtosPlatformState {
-    const service = this.#o.services.get(run.trackId) as AlignmentService;
-    const here = approach?.anchorId === run.anchorId ? approach : null;
-    const first = Math.ceil(hour * 60 + 1);
-    return createDemoAtosPlatformState({
-      mode: 'demo_schedule',
-      stationCode: this.#o.stationCodes.get(run.anchorId) ?? '',
-      trackNumber: Number.parseInt(run.trackRef ?? '0', 10) || 0,
-      lineNameJa: service.lineNameJa,
-      lineNameEn: service.lineNameEn,
-      lineColorHex: service.lineColorHex,
-      trainPhase: here?.phase ?? 'idle',
-      approachDistanceM: here?.distanceM ?? null,
-      departures: [0, 4, 8].map((d) => ({
-        serviceJa: '各駅停車',
-        serviceEn: 'Local',
-        departureTimeText: clockText((first + d) / 60),
-        destinationJa: service.directionJa,
-        destinationEn: service.directionEn,
-        carsTextJa: `${service.carCount}両`,
-        carsTextEn: `${service.carCount} cars`,
-        serviceColorHex: service.lineColorHex,
-      })),
-    });
+  #boardContent(track: BoardTrack, hour: number, approach: TrackApproach | null): BoardContent {
+    const service = this.#o.services.get(track.trackId) as AlignmentService;
+    const here = approach?.anchorId === track.anchorId ? approach : null;
+    return boardContent(service, track.anchorId, track.trackRef, hour, here?.phase ?? 'idle');
   }
 
   #addClocks(bay: THREE.Object3D, clock: THREE.Object3D, timing: THREE.Object3D): void {
@@ -751,7 +713,7 @@ export class StationLayer {
     }
     this.#tubeGlow.value = on ? 1 : 0.25;
     for (const b of this.#boards) {
-      b.controller.setBrightnessScale(on ? 0.75 : 1.3);
+      b.live.setGlow(on ? 1.5 : 3.4, on ? 0.16 : 0.12);
     }
   }
 
@@ -774,18 +736,9 @@ export class StationLayer {
         }
       }
     }
-    const minute = Math.floor(seconds / 60);
-    const newMinute = minute !== this.#boardMinute;
-    this.#boardMinute = minute;
     for (const board of this.#boards) {
-      const approach = approaches.find((a) => a.trackId === board.run.trackId) ?? null;
-      const state = this.#boardState(board.run, hour, approach);
-      const shown = this.boardSnapshots.get(board.run);
-      if (newMinute || shown?.trainPhase !== state.trainPhase) {
-        board.controller.setState(state);
-        this.boardSnapshots.set(board.run, state);
-      }
-      board.controller.update(dt);
+      const approach = approaches.find((a) => a.trackId === board.track.trackId) ?? null;
+      board.live.update(dt, this.#boardContent(board.track, hour, approach));
     }
     for (const s of this.#signals) {
       const a = approaches.find((x) => x.trackId === s.run.trackId);
@@ -797,11 +750,21 @@ export class StationLayer {
     }
   }
 
-  readonly boardSnapshots = new Map<PlatformRun, AtosPlatformState>();
+  /** What every platform's board says now. */
+  boardContents(): readonly { readonly track: BoardTrack; readonly content: BoardContent }[] {
+    return this.#boards.map((b) => ({ track: b.track, content: b.live.content }));
+  }
 
-  /** Shaders of the boards, for tests that must see the real display material on screen. */
   get boardCount(): number {
-    return this.#boards.reduce((n, b) => n + b.windows.length, 0);
+    return this.#boards.reduce((n, b) => n + b.places.length * 2, 0);
+  }
+
+  /** Frame of one departure board of a station, for a close look at it. */
+  boardPlace(anchorId: string, trackId: string): THREE.Matrix4 | null {
+    const board = this.#boards.find(
+      (b) => b.track.anchorId === anchorId && b.track.trackId === trackId,
+    );
+    return board?.places[board.places.length >> 1] ?? null;
   }
 
   dispose(): void {
@@ -809,7 +772,7 @@ export class StationLayer {
       f.dispose();
     }
     for (const b of this.#boards) {
-      this.#o.registry.untrackAndDispose(b.controller);
+      b.live.dispose();
     }
     this.group.removeFromParent();
     this.group.clear();

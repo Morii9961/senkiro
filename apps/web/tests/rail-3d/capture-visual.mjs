@@ -232,18 +232,17 @@ async function run() {
           doorSyncAllowed: arrStats.doorSyncAllowed,
         });
 
-        // 05 · Enter Shinjuku 1F Track 14 StationExplorer + B1F North Concourse route
+        // 05 · Enter Shinjuku station on all floors with the 13/14 platform selected
         await page.click('[data-rail-3d-enter-shinjuku="14"]');
-        await page.waitForSelector('[data-shinjuku-rail-bridge][data-track-number="14"]');
+        await page.waitForSelector('[data-station-enter-world]');
         await page.waitForSelector('[data-station-explorer]', { timeout: 45_000 });
-        await page.click('[data-shinjuku-route-north-concourse]');
         await page.waitForTimeout(1200);
-        await shot('05-shinjuku-1f', {
+        await shot('05-shinjuku-station', {
           url: page.url(),
         });
 
         // 06 · Return to 2D Atlas snapshot and measure exact camera delta
-        await page.click('[data-shinjuku-return-atlas]');
+        await page.keyboard.press('Escape');
         await waitForAtlasReady(page);
         await page.waitForSelector('[data-rail-3d-entry="shin-okubo-to-shinjuku-yamanote-inner"]');
         await page.waitForTimeout(900);

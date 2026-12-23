@@ -159,6 +159,56 @@ describe('buildings beside the railway are whole or absent', () => {
   });
 });
 
+describe('nothing hangs in the air beside the line', () => {
+  let world: WorldScene;
+  let free: () => void;
+
+  beforeAll(async () => {
+    vi.stubGlobal('document', stubDocument());
+    ({ world, free } = await buildWorld(
+      new GpuResourceRegistry(),
+      new GlbSkeletonSource(),
+      12_000,
+    ));
+    world.city.update(new THREE.Vector3(0, 60, 0));
+    await world.city.manager.idle();
+    world.updateHalls();
+    world.scene.updateMatrixWorld(true);
+  }, 120_000);
+  afterAll(() => {
+    free();
+    vi.unstubAllGlobals();
+  });
+
+  it('draws no overhead beam without a mast under it', () => {
+    const shown = (mesh: THREE.InstancedMesh, i: number) => {
+      const m = new THREE.Matrix4();
+      mesh.getMatrixAt(i, m);
+      return Math.abs(m.determinant()) > 1e-9;
+    };
+    let beams = 0;
+    for (const { catenary } of world.track.corridors) {
+      for (let i = 0; catenary && i < catenary.beams.count; i += 1) {
+        if (shown(catenary.beams, i)) {
+          beams += 1;
+          expect(shown(catenary.poles, i * 2) || shown(catenary.poles, i * 2 + 1)).toBe(true);
+        }
+      }
+    }
+    expect(beams).toBeGreaterThan(20);
+  });
+
+  it('closes openings only under buildings that stand over the tracks', () => {
+    const hall = world.track.group.getObjectByName('senk-over-track-hall') as THREE.Mesh;
+    const p = hall.geometry.getAttribute('position');
+    const at = world.platformSpot('yoyogi')?.position as THREE.Vector3;
+    expect(p.count).toBeGreaterThan(0);
+    for (let i = 0; i < p.count; i += 1) {
+      expect(Math.hypot(p.getX(i) - at.x, p.getZ(i) - at.z)).toBeGreaterThan(250);
+    }
+  });
+});
+
 describe('what happens to a building', () => {
   const base = { insideM2: 80, depthM: 2.5, farSideM2: 0, topAboveRailM: 38 };
   it.each([

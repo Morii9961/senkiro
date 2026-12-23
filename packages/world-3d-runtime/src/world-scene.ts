@@ -80,6 +80,8 @@ export class WorldScene {
   readonly envelope: CorridorEnvelope;
   readonly service: AlignmentService;
   readonly displayStations: readonly DisplayStation[];
+  /** The track the train runs on. */
+  readonly trainTrackId: string;
   readonly trainGi: SwitchableGi;
   readonly fixedGi: SwitchableGi;
   readonly footprints: FootprintLayer;
@@ -140,6 +142,7 @@ export class WorldScene {
       })),
     );
     this.service = first.service;
+    this.trainTrackId = first.trackId;
     this.displayStations = first.stops.map((s) => {
       const hub = this.hubs.find((h) => h.hubId === s.anchorId);
       return {

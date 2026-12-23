@@ -4,7 +4,7 @@
  * Atlas data status. Chromium only.
  *
  * - Route, Kintetsu Osaka-Namba → Kintetsu-Nara: the card's line strip shows the operator's own
- *   Kintetsu mark (served with HTTP 200 and decoded); the ride leg badges Osaka-Namba A01.
+ *   Kintetsu mark (served with HTTP 200, or 304 from the cache, and decoded); the ride leg badges Osaka-Namba A01.
  * - Route, Hankyu Umeda → Kyoto-Kawaramachi: the Commons HK mark; Shinkansen falls back to the
  *   SENKIRO strip. No "?" anywhere on the cards or legs.
  * - Vehicle detail (Keihan 8000): the assigned Keihan lines as Commons marks.
@@ -41,7 +41,8 @@ test.beforeEach(({ page }) => {
 test.afterEach(() => {
   expect(errors).toEqual([]);
   for (const response of symbolResponses) {
-    expect(response.status, response.url).toBe(200);
+    // A mark already in the browser cache is confirmed with 304.
+    expect([200, 304], response.url).toContain(response.status);
   }
 });
 

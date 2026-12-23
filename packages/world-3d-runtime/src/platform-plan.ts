@@ -28,6 +28,8 @@ export interface PlatformRun {
   readonly trackId: string;
   readonly side: 'left' | 'right';
   readonly trackRef: string | null;
+  /** The track on the other side of an island platform, when trains stop there too. */
+  readonly shared: { readonly trackId: string; readonly trackRef: string | null } | null;
   readonly fromM: number;
   readonly toM: number;
   readonly bays: readonly PlatformBay[];
@@ -196,6 +198,7 @@ export function planPlatforms(
       trackId: face.trackId,
       side: face.side,
       trackRef: stop.trackRef,
+      shared: opposite(alignment, stop.anchorId, other?.trackId),
       fromM: (bays[0] as PlatformBay).chainageM - BAY_PITCH_M / 2,
       toM: (bays.at(-1) as PlatformBay).chainageM + BAY_PITCH_M / 2,
       bays,
@@ -203,6 +206,17 @@ export function planPlatforms(
     });
   }
   return runs;
+}
+
+function opposite(
+  alignment: RailAlignment,
+  anchorId: string,
+  trackId: string | undefined,
+): PlatformRun['shared'] {
+  const stop = alignment.tracks
+    .find((t) => t.trackId === trackId)
+    ?.stops.find((s) => s.anchorId === anchorId);
+  return trackId && stop ? { trackId, trackRef: stop.trackRef } : null;
 }
 
 const length = (p: AlignmentPlatform): number =>

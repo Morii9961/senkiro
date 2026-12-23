@@ -223,7 +223,8 @@ export function WorldCockpit(props: Rail3dSlotProps) {
       quality: resume.quality,
       localHour: resume.hour,
       startMode: camera ? LINKED_VIEW[camera] : resume.mode,
-      startHubId: resume.hub,
+      // A link with a view comes from the station explorer, which only this hub has.
+      startHubId: camera ? EXPLORER_HUB_ID : resume.hub,
       reducedMotion: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false,
       events: {
         onProgress: (p) => {

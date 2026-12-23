@@ -23,7 +23,6 @@ import {
  */
 const SHIN_OKUBO_STATION = 'sk:station:kanto:jr-east-shin-okubo';
 const SHINJUKU_TRACK_14 = 'sk:place:shinjuku:jr-east-shinjuku-13-14';
-const SHINJUKU_1F = 'sk:level:shinjuku:jr-east-shinjuku-1f';
 const KANTO_ATLAS_URL = `/?region=kanto&lang=zh-CN&theme=light&station=${SHIN_OKUBO_STATION}`;
 
 const EVIDENCE_DIR = process.env.SENKIRO_W3_S1_EVIDENCE_DIR;
@@ -117,14 +116,14 @@ test('enters Tokyo Core 3D from Kanto Atlas, flies across its hubs, scrubs 24h s
   expect((await snapshot(page)).telemetry.doorSyncAllowed).toBe(false);
   await maybeCapture(page, 'desktop-1440-light-platform.png');
 
-  // Shinjuku platform -> Shinjuku 1F Track 14 StationExplorer -> Return to Atlas
+  // Shinjuku platform -> the whole station with that platform selected -> back to the map
   await page.locator('[data-rail-3d-enter-shinjuku="14"]').click();
-  await expect(page.locator('[data-station-explorer]')).toHaveAttribute('data-active-level', '1F');
+  await expect(page.locator('[data-station-explorer]')).toHaveAttribute('data-active-level', '');
   expect(searchParams(page).get('selection')).toBe(SHINJUKU_TRACK_14);
-  expect(searchParams(page).get('level')).toBe(SHINJUKU_1F);
+  expect(searchParams(page).get('level')).toBeNull();
   expect(searchParams(page).get('trackNumber')).toBe('14');
 
-  await page.locator('[data-shinjuku-return-atlas]').click();
+  await page.getByRole('dialog', { name: '新宿' }).getByRole('button', { name: '关闭' }).click();
   await expect(overlay(page)).toHaveCount(0);
   await waitForMap(page);
   const delta = await cameraDelta(page, beforeCamera);

@@ -189,7 +189,7 @@ export class TrackLayer {
           }
         });
         if (corridor.catenary) {
-          this.#clearPoles(corridor.catenary.poles);
+          this.#clearPoles(corridor.catenary.poles, corridor.catenary.beams);
         }
         registry.trackDisposable(corridor);
         corridors.push(corridor);
@@ -200,20 +200,32 @@ export class TrackLayer {
     this.corridors = corridors;
   }
 
-  /** Portal masts are placed per track: drop those on a platform or in a neighbouring track. */
-  #clearPoles(poles: THREE.InstancedMesh): void {
+  /**
+   * Portal masts are placed per track: drop those on a platform or in a neighbouring track. Poles
+   * come in pairs, one pair to a beam; a beam that lost both would hang in the air, so it goes too.
+   */
+  #clearPoles(poles: THREE.InstancedMesh, beams: THREE.InstancedMesh): void {
     const m = new THREE.Matrix4();
     const none = new THREE.Matrix4().makeScale(0, 0, 0);
     const origin = new THREE.Vector3();
     poles.updateWorldMatrix(true, false);
+    const standing = new Uint8Array(beams.count);
     for (let i = 0; i < poles.count; i += 1) {
       poles.getMatrixAt(i, m);
       origin.setFromMatrixPosition(m).applyMatrix4(poles.matrixWorld);
       if (this.#o.envelope.contains(origin.x, origin.z)) {
         poles.setMatrixAt(i, none);
+      } else {
+        standing[i >> 1] = 1;
+      }
+    }
+    for (let i = 0; i < beams.count; i += 1) {
+      if (!standing[i]) {
+        beams.setMatrixAt(i, none);
       }
     }
     poles.instanceMatrix.needsUpdate = true;
+    beams.instanceMatrix.needsUpdate = true;
   }
 
   /** Retaining walls and deck where the rail runs above the bare-earth terrain. */
@@ -290,8 +302,10 @@ export class TrackLayer {
         const b = track.sample(s + step);
         const ceiling = Math.min(a.y, b.y) + CORRIDOR_CLEARANCE_M;
         const covered = (k: number) => {
-          const roof = roofs.roofAt(a.x + a.lx * k, a.z + a.lz * k);
-          return roof !== null && roof > ceiling + 0.3;
+          const x = a.x + a.lx * k;
+          const z = a.z + a.lz * k;
+          const roof = roofs.roofAt(x, z);
+          return roof !== null && roof > ceiling + 0.3 && (roofs.overTrack?.(x, z) ?? true);
         };
         const left = halfWidth(spec.trackId, 'left', s + step / 2);
         const right = -halfWidth(spec.trackId, 'right', s + step / 2);

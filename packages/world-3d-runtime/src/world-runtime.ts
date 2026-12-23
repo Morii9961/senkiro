@@ -76,6 +76,8 @@ export interface WorldRuntimeOptions {
   readonly createWorker: () => WorkerLike;
   readonly quality?: QualityTier;
   readonly localHour?: number;
+  /** Month shown by the seasonal rear sign; the sun is always that of mid-October. */
+  readonly month?: number;
   readonly startHubId?: string;
   readonly startMode?: SixViewMode;
   readonly reducedMotion?: boolean;
@@ -223,6 +225,9 @@ class CountedDecoder implements TileDecoder {
   }
 }
 
+/** Things worth a look from right in front of them. */
+export type InspectionSubject = 'board' | 'front_sign' | 'rear_sign' | 'side_sign';
+
 /** The running world: owns the renderer, the frame loop and every GPU object. */
 export class WorldRuntime {
   readonly hubs: readonly HubPlace[];
@@ -263,6 +268,7 @@ export class WorldRuntime {
   #sky: AtmosphereRigUpdateResult;
   #quality: QualityTier;
   #hour: number;
+  readonly #month: number;
   #skyHour = Number.NaN;
   #lampRevision = -1;
   #lampFocus = new THREE.Vector2(1e9, 0);
@@ -439,6 +445,7 @@ export class WorldRuntime {
     this.#atmosphere = parts.atmosphere;
     this.#quality = parts.quality;
     this.#hour = options.localHour ?? 12;
+    this.#month = options.month ?? 10;
     this.hubs = parts.world.hubs;
 
     const renderer = this.#renderer;
@@ -807,6 +814,9 @@ export class WorldRuntime {
       this.#chase.steer(this.#six.input, chased.matrix, this.#world.scenery, dt);
     }
     this.#six.update(dt, this.#cameraWorld());
+    if (this.#inspecting) {
+      this.#placeInspection(this.#inspecting);
+    }
     this.#eyeSpeed = dt > 0 ? this.#lastEye.distanceTo(camera.position) / dt : 0;
     camera.updateMatrixWorld();
     const eye = camera.position;
@@ -838,6 +848,12 @@ export class WorldRuntime {
       lineNameJa: world.service.lineNameJa,
       directionJa: world.service.directionJa,
       clock: clockText(this.#hour),
+    });
+    train.signs?.update(dt, {
+      telemetry: run.telemetry(),
+      stations: world.displayStations,
+      service: world.service,
+      month: this.#month,
     });
     stations.update(eye, dt, this.#hour, [run.approach()]);
     this.#updateCity(eye, dt);
@@ -956,6 +972,47 @@ export class WorldRuntime {
     );
     this.#probeKey = '';
     return sky;
+  }
+
+  /**
+   * Holds the camera in front of a board or a train sign, or gives it back with `null`. The six
+   * views are for people; this one is for checking what the signs say.
+   */
+  inspect(subject: InspectionSubject | null, hubId: string | null = null): void {
+    this.#inspecting = subject ? { subject, hubId: hubId ?? this.#nearestHub() } : null;
+  }
+
+  /** What the departure boards and the train's signs say now. */
+  signTexts() {
+    return {
+      boards: this.#world.stations
+        .boardContents()
+        .map(({ track, content }) => ({ hubId: track.anchorId, trackId: track.trackId, content })),
+      train: this.#world.train.signs?.shown ?? null,
+    };
+  }
+
+  #inspecting: { readonly subject: InspectionSubject; readonly hubId: string | null } | null = null;
+
+  #placeInspection({ subject, hubId }: { subject: InspectionSubject; hubId: string | null }): void {
+    const { stations, train, trainTrackId } = this.#world;
+    const { camera } = this.#six;
+    const { cars } = train;
+    type Point = readonly [number, number, number];
+    const [frame, eye, target]: readonly [THREE.Matrix4 | null | undefined, Point, Point] =
+      subject === 'board'
+        ? [stations.boardPlace(hubId ?? '', trainTrackId), [0.5, -1, 2.5], [0, -0.82, 0]]
+        : subject === 'side_sign'
+          ? [cars[1]?.group.matrix, [0.12, 3, 2.3], [0, 3.05, 1.475]]
+          : [
+              cars[subject === 'front_sign' ? 0 : cars.length - 1]?.group.matrix,
+              [12.2, 3.2, 0.5],
+              [9.77, 3.1, 0.15],
+            ];
+    if (frame) {
+      camera.position.set(...eye).applyMatrix4(frame);
+      camera.lookAt(this.#v.set(...target).applyMatrix4(frame));
+    }
   }
 
   #updateLight(eye: THREE.Vector3): void {

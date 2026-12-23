@@ -12,7 +12,7 @@ import {
   VolumetricGiProbeVolume,
 } from '@senkiro/world-3d-renderer';
 import * as THREE from 'three';
-import { clearCorridor } from './building-clearance.ts';
+import { type ClearedBuildings, clearCorridor } from './building-clearance.ts';
 import { applyCorridorOpening, type CorridorEnvelope } from './corridor-envelope.ts';
 import { WorldRuntimeError } from './errors.ts';
 import { type ModelSource, mergeByMaterial, trackParts } from './glb-kit.ts';
@@ -83,6 +83,8 @@ interface ResidentTile {
   readonly textures: THREE.Texture[];
   building: CityBuildingMaterialHandle | null;
   buildings: number;
+  /** Where the tile has a building over the tracks; `null` when no track is near. */
+  opensAt: ClearedBuildings['opensAt'] | null;
   terrain: TilePayload['terrain'] | null;
   terrainMaterial: THREE.MeshStandardMaterial | null;
   ortho: THREE.Texture | null;
@@ -172,6 +174,14 @@ export class CityLayer {
     this.roofs.openBelow = (x, z) => {
       const hit = options.envelope.at(x, z);
       return hit && hit.distanceM < 0 ? hit.railY + 6.6 : null;
+    };
+    this.roofs.overTrack = (x, z) => {
+      for (const t of this.#tiles.values()) {
+        if (t.opensAt?.(x, z, 1)) {
+          return true;
+        }
+      }
+      return false;
     };
   }
 
@@ -271,6 +281,7 @@ export class CityLayer {
       textures: [],
       building: null,
       buildings: 0,
+      opensAt: null,
       terrain: null,
       terrainMaterial: null,
       ortho: null,
@@ -519,6 +530,7 @@ export class CityLayer {
       const cleared = envelope.near(tile.minX, tile.minZ, TILE_M)
         ? clearCorridor(b, tile.minX, tile.southZ, envelope)
         : null;
+      tile.opensAt = cleared?.fates.includes('over_track') ? cleared.opensAt : null;
       const indices = cleared?.indices ?? b.indices;
       const g = new THREE.BufferGeometry();
       g.setAttribute('position', new THREE.BufferAttribute(b.positions, 3));
