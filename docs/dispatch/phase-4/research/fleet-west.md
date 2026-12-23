@@ -204,3 +204,172 @@
 ## 1.11 开工判断
 
 **可以开工**。外观、客室、驾驶室、电子屏的照片充足，主要尺寸有来源。缺：转向架三项尺寸与门宽（可沿用同社 225 系模板值并标注「未核实」）、车顶正俯视与车底照片（按斜俯视和侧视推定）、车内屏非日文页面（先只做日文）。
+
+---
+
+# 2. 京阪 8000 系（京阪本线特急，8 辆编组）
+
+## 2.1 对建模最重要的发现
+
+1. **涂装车，上红下黄夹金线**。腰线不是一条直线：前脸是大圆弧黑面罩，4 号车（双层车）车体中部有下凹的深色大弧板。
+2. **8 节里有两节特殊车体**：4 号车是双层车（上下两排连续窗，普通钢），6 号车是 Premium Car（只有 1 扇门、通体红色、金色格纹门板），两节都不能用普通中间车模板。
+3. **普通车厢是 2 门单扇门（片开，1100 mm）**＋转换式横座，门边另有收起座椅。
+4. **受电弓是下框交叉式（菱形系），1、7 号车各 2 台**，全编成 4 台。
+5. **前面的鸠标识是嵌在贯通门上的电动幕**，可显可藏；洛楽等列车另挂圆形标牌和「ノンストップ」贴纸。
+6. 更新车（2018 年起）的种别、行先屏换成全彩 LED，涂装不变。
+
+## 2.2 照片清单
+
+作者与许可按 Wikimedia Commons 页面元数据。
+
+| 角度 | 页面 | 作者 · 许可 | 拍摄对象 | 看到的具体特征 |
+|---|---|---|---|---|
+| 正前 | [8051 正面](https://commons.wikimedia.org/wiki/File:Keihan_Series8000-8051.jpg) | MaedaAkihiko · CC0 | 8051 | 红色顶部圆角；黑色大弧面罩；三分窗（中央贯通门窗内嵌鸠标识）；上角白色前照灯、下方两侧尾灯框；黄色下部与金线；银灰色排障裙与密着连结器 |
+| 斜 45°（鸠标识＋标牌） | [8005F 洛楽](https://commons.wikimedia.org/wiki/File:8005F_%E5%BF%AB%E9%80%9F%E7%89%B9%E6%80%A5%E6%B4%9B%E6%A5%BD.jpg) | KNT3220 · CC BY-SA 4.0 | 8005（出町柳方先头） | 贯通门鸠标识；右下圆形「洛楽」标牌；左窗内「ノンストップ 京橋−七条」；车顶两台交叉式受电弓与空调、通风器 |
+| 斜 45° | [8053 快速急行](https://commons.wikimedia.org/wiki/File:Keihan_8000_Series_Rapid_Express.jpg) | ガラスパゴス · CC BY-SA 4.0 | 8053（淀屋桥方先头） | 侧面：红窗带、黄下部、金线；每节两端单扇门；车顶成排通风罩 |
+| 斜 45°（远景） | [8057 特急](https://commons.wikimedia.org/wiki/File:Keihan_8000_series_at_Noe_Station_2019-11-16_(49904232016).jpg) | Cheng-en Cheng · CC BY-SA 2.0 | 8057 | 鸠标识显示状态；床下灰色设备箱与转向架 |
+| 正侧（双层车） | [4 号车侧面](https://commons.wikimedia.org/wiki/File:The_executive_class_car_of_the_railcar_train_(48743682076).jpg) | shankar s. · CC BY 2.0 | 8800 形 | 上下两层连续窗；下层窗嵌在下凹的深色弧板里；金色「4号車」字样；车顶端部弧形收边 |
+| 正侧（Premium Car） | [8551](https://commons.wikimedia.org/wiki/File:Keihan8551.jpg) | 小倉商事 · CC BY-SA 4.0 | 8551 | 通体红＋两条细金线；下部压筋；单扇门整面金色格纹并写「PREMIUM CAR」、椭圆窗；可见空气弹簧无摇枕台车与轴箱 |
+| 驾驶室 | [8059 司机台](https://commons.wikimedia.org/wiki/File:Keihan_8059_cabin.JPG) | Hahifuheho · CC0 | 8059 | 单手柄 T 形主控；棕色台面；指针式仪表；黑色听筒 |
+| 客室（标准） | [8505 车内](https://commons.wikimedia.org/wiki/File:Keihan_Series8000-8505_Inside.jpg) | MaedaAkihiko · CC0 | 8505 | 红色头枕套、深色花纹绒面转换座、深灰方砖地板、金色窗帘、两条连续灯带 |
+| 座椅 | [8505 横座](https://commons.wikimedia.org/wiki/File:Keihan_Series8000-8505_Inside_2-Cross-seat.jpg) | MaedaAkihiko · CC0 | 8505 | 分体头枕、半包椅背；门边收起座 |
+| 优先席 | [8505 优先席](https://commons.wikimedia.org/wiki/File:Keihan_Series8000-8505_Inside_Priority-seat.jpg) | MaedaAkihiko · CC0 | 8505 | 车端长座，米色头枕套 |
+| 双层车内 | [1F](https://commons.wikimedia.org/wiki/File:Keihan_Series8000-8803_Inside_1F.jpg)、[2F](https://commons.wikimedia.org/wiki/File:Keihan_Series8000-8805_Inside_2F.jpg)、[车端](https://commons.wikimedia.org/wiki/File:Keihan_Series8000-8807_Inside_End.jpg) | MaedaAkihiko · CC0 | 8803、8805、8807 | 上下层花纹地毯、椅背橙红扶手圈；车端长座；门上金字「ELEGANT SALOON 8000 SERIES DOUBLE DECKER」 |
+| Premium 客室 | [座椅](https://commons.wikimedia.org/wiki/File:Keihan-premium-seat.jpg)；[车内全景](https://commons.wikimedia.org/wiki/File:Keihan_Premium_Car_inside20170909.jpg) | 小倉商事 · CC BY-SA 4.0；Hahifuheho · CC0 | 8550 形 | 2＋1 黑色高背座、红色头枕套、金色握球、圆纹地毯 |
+
+缺：车顶正俯视、转向架正侧特写、车底逐箱。查过 Commons 分类 `Keihan 8000 series`（107 个文件名），没有专拍台车或车顶的文件。
+
+## 2.3 尺寸
+
+来源：[百科] [日文维基 京阪8000系](https://ja.wikipedia.org/wiki/%E4%BA%AC%E9%98%AA8000%E7%B3%BB%E9%9B%BB%E8%BB%8A)（注京阪官方规格）；[厂] [京阪 8000 系车辆页](https://www.keihan.co.jp/traffic/railfan/vehicle/8000.html)。
+
+| 项目 | 值 |
+|---|---|
+| 轨距 | 1435 mm |
+| 车体长（先头 / 中间） | 18900 / 18700 mm |
+| 车体宽 | 2780 mm |
+| 全高 | 4205 mm |
+| 编成长（8 辆） | [推] 2×18900＋6×18700＝150000 mm。维基信息框写 112200 mm，正好是 6 节中间车之和，对 8 辆编组不成立 |
+| 车门 | 每侧 2 扇单扇拉门，宽 1100 mm（Premium Car 每侧 1 扇） |
+| 座位宽 / 座椅间距 | 430 / 920 mm |
+| 通道宽 | 550 mm |
+| 转向架中心距、固定轴距、车轮直径、地板面高 | `null` |
+
+`null` 各项查过：日文维基全文、京阪官方车辆页。鉄道ホビダスの台車近影（[KW-88](https://rail.hobidas.com/library/7512/)、[FS517D](https://rail.hobidas.com/library/7511/)）是维基引用的出处，本单未取到其中的尺寸数字。
+
+转向架：动力车与双层车 KW-88 / KW-88B（轴梁式），附随车 FS517D（SU 闵登式）。主电动机 175 kW；界磁位相控制。车体：铝合金，双层车（8800 形）为普通钢。
+
+## 2.4 编组
+
+[百科]（2026-03-31 现在）。从出町柳方起。
+
+| 号车 | 形式 | 受电弓（交叉式） | 设备 | 备注 |
+|---|---|---|---|---|
+| 1 | 8000（Mc1） | 2 | 控制装置、辅助电源、压缩机 | 工作日早晨特急为女性专用车 |
+| 2 | 8100（M2） | — | | 弱冷房车 |
+| 3 | 8500（T2） | — | | |
+| 4 | 8800（TD） | — | | 双层车 |
+| 5 | 8750（T3） | — | | |
+| 6 | 8550（T） | — | | **Premium Car** |
+| 7 | 8150（M1） | 2 | 控制装置、辅助电源、压缩机 | |
+| 8 | 8050（Mc2） | — | | 淀屋桥方先头 |
+
+4M4T。全车无厕所。车顶空调台数与位置：`null`（维基正文与官方页未写；照片上只看得到成排的罩体，数不清台数）。
+
+## 2.5 席位
+
+沿用 S5-B 已核对的数据 `packages/rolling-stock/src/seat-layout/data/keihan-8000.ts`（座席图取自京阪官方 [ライナー 8000系 座席表](https://www.keihan.co.jp/traffic/liner/pdf/seatlist-aug2023.pdf) [厂]）。
+
+| 车 | 布置 |
+|---|---|
+| 1 号车 | 驾驶室后 2 排横座、两门之间转换横座 2＋2、大阪端长座（优先席） |
+| 2、3、5、7 号车 | 京都端长座、门间转换横座 2＋2、大阪端长座（优先席）；2 号车大阪端有轮椅空间 |
+| 4 号车（双层） | 上层 2＋2（31–38 排），下层 2＋2（11–17 排），车端长座；楼梯上方 31C、31D、38A、38B 推定为固定席 |
+| 6 号车（Premium） | 2＋1 回转座，官方 40 席 |
+| 8 号车 | 京都端长座、门间横座（一侧 9 排、另一侧 7 排，空出处为轮椅空间，优先席也在门间）、驾驶室后 2 排横座 |
+
+官方只公布普通车厢 52–78 席，逐车数字不公开。门附近收起座不计入座席数。
+
+## 2.6 外观材质
+
+| 部位 | 观察与来源 |
+|---|---|
+| 车体 | 铝合金（双层车为钢），**全面涂装**。[照] 侧面有清晰的镜面反射条，属高光泽涂层，按 README §7.1 应加清漆层 |
+| 配色 | [百科] 上部「エレガント・レッド」`#b90b00`、下部「エレガント・イエロー」`#e8d105`、中间「エレガント・ゴールド」`#828502` 腰带（屏幕色值，非色卡实测） |
+| 金带质感 | [照] 比红黄两色暗、偏橄榄的金属色带，反光弱于两侧大面 |
+| 色带位置 | [照] 侧面：金带在侧窗下沿以下，带上为红、带下为黄；前脸：红顶帽＋黑色大弧面罩，面罩下缘是弧线，弧线以下为黄 |
+| 双层车 | [照] 下层窗区是下凹的深灰褐弧板，金带在弧板两侧断开 |
+| Premium Car | [照] 通体红、无黄色下裙，两条细金线；门板金色格纹（哑金属感） |
+| 排障裙、床下 | [照] 银灰；设备箱灰色带褐色积尘 |
+| 车顶 | [照] 灰白 |
+| 文字与标记 | 前面「KEIHAN」社标与车号为白字；「PREMIUM CAR」、号车数字为金字。社标是商标，是否进模型由主控定 |
+
+## 2.7 与 R2 模板的差异
+
+**可复用**：批处理/导出/审计、车门行程检查、座席模块思路。
+
+**须重做**：铝合金涂装车体与清漆材质（R2 只有不锈钢）、单扇门 2 门车体、双层车整车、Premium Car 整车、弧形前脸与三分窗、交叉式受电弓、转换横座、1435 mm 轨距转向架（轴梁式与 SU 闵登式两种）、单手柄指针仪表驾驶台、鸠标识。
+
+## 2.8 电子屏
+
+### 2.8.1 前面
+
+贯通门上方一条黑色窗带内左右两块全彩 LED：左种别、右行先，日英上下排。
+
+| 实拍帧 | 种别底色与字 | 行先 | 依据 |
+|---|---|---|---|
+| 特急 / `Limited Exp.` | 粉红（玫红）底白字 | `淀屋橋` / `Yodoyabashi` | [照] [8051](https://commons.wikimedia.org/wiki/File:Keihan_Series8000-8051.jpg)、[8057](https://commons.wikimedia.org/wiki/File:Keihan_8000_series_at_Noe_Station_2019-11-16_(49904232016).jpg) |
+| 快速急行 / `Rapid Exp.` | 紫蓝底白字 | `淀屋橋` / `Yodoyabashi` | [照] [8053](https://commons.wikimedia.org/wiki/File:Keihan_8000_Series_Rapid_Express.jpg) |
+| 快速特急 | 玫红底（照片中字被抓拍残缺） | `出町柳` / `Demachiyanagi` | [照] [8005F](https://commons.wikimedia.org/wiki/File:8005F_%E5%BF%AB%E9%80%9F%E7%89%B9%E6%80%A5%E6%B4%9B%E6%A5%BD.jpg) |
+
+鸠标识在贯通门窗内：蓝底白鸽，上有红色「特急」圆章 [照]。前面 LED 是否做中英帧轮换：`null`（静态照片只见日英同屏）。
+
+### 2.8.2 侧面
+
+每节每侧 1 块，窗带上方车体内嵌黑框。
+
+| 实拍帧 | 版式与颜色 | 依据 |
+|---|---|---|
+| 快速特急洛楽 | 左：玫红底白字 `快速特急`＋`Rapid Limited Exp.`，`洛楽`/`RAKURAKU` 为白底玫红字小框；右：黑底白字 `出町柳`/`Demachiyanagi` | [照] [侧面屏](https://commons.wikimedia.org/wiki/File:20201220_Keihan_Rapid_Limited_express-rakuraku_for_Demachiyanagi.jpg)（Rsa · CC BY-SA 3.0） |
+| 临时特急 | 左：橙底白字 `臨時特急`；中：白框小字 `大阪`；右：`中之島`。单行日文，无英文帧同屏 | [照] [8109 侧面](https://commons.wikimedia.org/wiki/File:Keihan_Series8000-8109_Outside-LED.jpg)（MaedaAkihiko · CC0） |
+| Premium Car：特急 | 上行玫红底 `特急`＋`淀屋橋`；下行橙框 `1011号`＋橙字 `指定席`＋`11:38当駅発` | [爱好者，只链接] [博客](https://yohei223-1000.hatenablog.jp/entry/20181114/p1) |
+| 同上英文帧 | `Limited Exp.｜Yodoyabashi`／`No.1011 Reserved Dep.11:38` | 同上 |
+| 出町柳方向 | 目的地前有白框小字 `京都`／`Kyoto` | 同上 |
+
+轮换顺序：日文 → 英文（[爱好者] [寝屋川つーしん](https://www.neyagawa-np.jp/town/keihan-8000-series-20180417.html)）。停留秒数：`null`。普通车厢的常规「特急」侧面屏没有找到 8000 系的实拍，只有上面的 Premium 与临时特急帧。
+
+### 2.8.3 车内屏
+
+**普通车厢**：妻面深色木纹板上 `ELEGANT SALOON 8000 SERIES` 金字，右侧一块小液晶 [照] [8505 LCD](https://commons.wikimedia.org/wiki/File:Keihan_Series8000-8505_Inside_LCD.jpg)（MaedaAkihiko · CC0）：左上红底 `特急`、右上 `3号車`、蓝带大字 `淀屋橋`＋小字 `よどやばし ゆき`、下方白底站序线 `淀屋橋—北浜`，站下带 Osaka Metro 换乘标。
+
+**Premium Car**：门上大液晶。
+
+- 页面 A（[照] [快速特急洛楽](https://commons.wikimedia.org/wiki/File:Keihan_8000_series_Premium-car_LCD.jpg)，さりと · CC BY-SA 4.0）：顶栏 `快速特急洛楽｜淀屋橋ゆき｜6号車`；蓝带 `KH40 つぎは 三条（さんじょう）です`；下部线路条带换乘标。
+- 页面 B（[照] [乘客信息屏](https://commons.wikimedia.org/wiki/File:Keihan_Premium_Car_Passenger_information_display.jpg)，Hahifuheho · CC0）：`特急｜淀屋橋ゆき｜6号車`／`KH39 まもなく 祇園四条です`／站台图（左大阪方面、右京都方面、8→1 号车条，本车 6 高亮、乘车位置标记）。
+
+英文等页面与停留时间：`null`。
+
+## 2.9 默认画面用的真实列车
+
+**京阪本线 特急 淀屋橋ゆき，时刻表列车番号 B1205A（8000 系车担当）**，平日下行。
+
+- 时刻：出町柳 12:25 → 三条 12:28 → 祇園四条 12:30 → 七条 12:32 → 丹波橋 12:39 → 中書島 12:41 → 樟葉 12:52 → 枚方市 12:58 → 京橋 13:12 → 天満橋 13:15 → 北浜 13:17 → 淀屋橋。
+- 来源：[厂] 京阪官方 Premium Car 时刻表页的[说明页](https://www.keihan.co.jp/traffic/premiumcar/about/)与其数据文件 [timetable-down-weekday-aug2026.json](https://www.keihan.co.jp/traffic/premiumcar/js/data/timetable-down-weekday-aug2026.json)（字段 `ressya_bangou`、`train`＝8000；时刻旁的 `p` 是积分活动标记，不是种别）。2026-12-23 为周三。
+- 淀屋橋到达时刻：`null`（该数据只列 Premium Car 发售站，到北浜为止）。
+- 指定席屏上的「号」：[推] `1205号`。依据是同一套数据中 B0809A 的发时与京阪时刻 PDF 里的「特急 0809号」一致（[PDF](https://www.keihan.co.jp/traffic/premiumcar/pdf/20260918a.pdf)），只对过这一例。
+- 各屏：前面 `特急 Limited Exp.`＋`淀屋橋 Yodoyabashi`；侧面 6 号车 `特急 淀屋橋`／`1205号 指定席`；车内普通车厢 `特急 淀屋橋 よどやばし ゆき`；鸠标识显示。
+
+## 2.10 电子屏手册核对
+
+手册 §3 京阪部分。
+
+| 手册说法 | 结果 |
+|---|---|
+| 特急：红底白字＋鸽子标志 | **支持**（实拍偏玫红，不是正红） |
+| 快速特急洛楽：橙红 | **实拍不同**：前面与侧面屏都是玫红，`洛楽` 另有白底小框 |
+| 快速急行：紫/蓝 | 支持（紫蓝） |
+| 急行：绿；准急：水蓝；普通：黑/白 | 没有找到 8000 系挂这些种别的照片 |
+
+## 2.11 开工判断
+
+**可以开工**。外观、客室、座席、主要屏面都有照片和来源。缺：转向架三项尺寸、车顶空调台数与车顶正俯视、车底照片、普通车厢常规特急侧面屏实拍（可按前面屏配色做并标注「推定」）。
