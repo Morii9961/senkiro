@@ -46,7 +46,7 @@ const rows: { width: number; west?: Face; east?: Face; arrivals?: true }[] = [
 const trackGap = 1.4;
 const zFar = 114;
 
-let x = 10;
+let x = 38;
 const platforms = rows.map(({ width, west, east, arrivals }) => {
   const x0 = x;
   const x1 = Math.round((x0 + width) * 10) / 10;
@@ -100,7 +100,7 @@ const metroSide = area(
   'unpaid',
   'passage',
   names('南海なんば駅 地下1階', 'Nankai Namba B1F', '南海难波站 B1F'),
-  [14, 44, 30, 54],
+  [14, 44, 58, 54],
 );
 walk(
   'exit-4-slope',
@@ -116,7 +116,7 @@ const street = area(
   'unpaid',
   'concourse',
   names('南海なんば駅 1階', 'Nankai Namba 1F', '南海难波站 1F'),
-  [14, 47, 46, 66],
+  [42, 47, 74, 66],
 );
 const centralLobby = area(
   'nankai-2f-lobby',
@@ -124,7 +124,7 @@ const centralLobby = area(
   'unpaid',
   'concourse',
   names('南海 2階中央改札前', 'Nankai 2F Central Gate lobby', '南海 2F 中央检票口外'),
-  [12, 48, 50, 66],
+  [40, 48, 78, 66],
 );
 const northLobby = area(
   'nankai-3f-lobby',
@@ -132,7 +132,7 @@ const northLobby = area(
   'unpaid',
   'concourse',
   names('南海 3階北改札前', 'Nankai 3F North Gate lobby', '南海 3F 北检票口外'),
-  [10, 48, 50, 66],
+  [38, 48, 78, 66],
 );
 const southLobby = area(
   'nankai-2f-south-lobby',
@@ -140,7 +140,7 @@ const southLobby = area(
   'unpaid',
   'concourse',
   names('南海 2階南改札前', 'Nankai 2F South Gate lobby', '南海 2F 南检票口外'),
-  [12, 112, 50, 118],
+  [40, 112, 78, 118],
 );
 const northHall = area(
   'nankai-3f-hall',
@@ -148,7 +148,7 @@ const northHall = area(
   paid,
   'concourse',
   names('南海 3階北改札内', 'Nankai 3F North Gate concourse', '南海 3F 北检票口内'),
-  [10, 66, 50, 72],
+  [38, 66, 78, 72],
 );
 const centralHall = area(
   'nankai-2f-hall',
@@ -156,7 +156,7 @@ const centralHall = area(
   paid,
   'concourse',
   names('南海 2階中央改札内', 'Nankai 2F Central Gate concourse', '南海 2F 中央检票口内'),
-  [10, 66, 50, 86],
+  [38, 66, 78, 86],
 );
 const hallPassage = area(
   'nankai-2f-passage',
@@ -164,7 +164,7 @@ const hallPassage = area(
   paid,
   'passage',
   names('南海 2階改札内連絡通路', 'Nankai 2F paid passage', '南海 2F 检票口内连接通道'),
-  [26, 86, 34, 97],
+  [54, 86, 62, 97],
 );
 const southHall = area(
   'nankai-2f-south-hall',
@@ -172,7 +172,7 @@ const southHall = area(
   paid,
   'concourse',
   names('南海 2階南改札内', 'Nankai 2F South Gate concourse', '南海 2F 南检票口内'),
-  [10, 97, 50, 112],
+  [38, 97, 78, 112],
 );
 walk('nankai-hall-passage-north', centralHall, hallPassage, false);
 walk('nankai-hall-passage-south', hallPassage, southHall, false);
@@ -181,21 +181,21 @@ entrance(
   'nankai-north-exit',
   street,
   names('南海 北出口', 'Nankai North Exit', '南海 北出口'),
-  15.5,
+  43.5,
   48.5,
 );
 entrance(
   'nankai-east-exit',
   street,
   names('南海 東出口', 'Nankai East Exit', '南海 东出口'),
-  44.5,
+  72.5,
   64.5,
 );
 entrance(
   'nankai-west-exit',
   street,
   names('南海 西出口', 'Nankai West Exit', '南海 西出口'),
-  15.5,
+  43.5,
   64.5,
 );
 
@@ -204,7 +204,7 @@ gate(
   northLobby,
   northHall,
   names('南海 3階北改札口', 'Nankai 3F North Gate', '南海 3F 北检票口'),
-  { x: 30, z: 66 },
+  { x: 58, z: 66 },
   true,
 );
 gate(
@@ -212,7 +212,7 @@ gate(
   centralLobby,
   centralHall,
   names('南海 2階中央改札口', 'Nankai 2F Central Gate', '南海 2F 中央检票口'),
-  { x: 30, z: 66 },
+  { x: 58, z: 66 },
   null,
   { note: 'No lift to the platforms behind this gate.' },
 );
@@ -221,7 +221,7 @@ gate(
   southLobby,
   southHall,
   names('南海 2階南改札口', 'Nankai 2F South Gate', '南海 2F 南检票口'),
-  { x: 30, z: 112 },
+  { x: 58, z: 112 },
   null,
   { hoursNote: '07:00–23:30 JST', note: 'No lift to the platforms behind this gate.' },
 );
@@ -258,8 +258,8 @@ lift(
   'nankai-lift-6',
   names('南海 地下鉄連絡側', 'Nankai, subway side', '南海 地铁连接侧'),
   [
-    [metroSide, 20, 52],
-    [street, 20, 52],
+    [metroSide, 48, 52],
+    [street, 48, 52],
   ],
   { note: 'City lift 6.' },
 );
@@ -268,16 +268,16 @@ bank(
   metroSide,
   street,
   names('南海 地下鉄連絡側', 'Nankai, subway side', '南海 地铁连接侧'),
-  [25, 49],
-  [25, 53],
+  [53, 49],
+  [53, 53],
   ['stairs', 'escalator'],
 );
 lift(
   'nankai-direct-lift',
   names('南海 北改札直通', 'Nankai, North Gate direct', '南海 北检票口直达'),
   [
-    [street, 24, 62],
-    [northLobby, 24, 62],
+    [street, 52, 62],
+    [northLobby, 52, 62],
   ],
   { note: 'City lift 2. It does not stop at 2F.' },
 );
@@ -285,9 +285,9 @@ lift(
   'nankai-lift-1',
   names('南海 なんばCITY側', 'Nankai, Namba CITY side', '南海 なんばCITY侧'),
   [
-    [street, 38, 52],
-    [centralLobby, 38, 52],
-    [northLobby, 38, 52],
+    [street, 66, 52],
+    [centralLobby, 66, 52],
+    [northLobby, 66, 52],
   ],
   { note: 'City lift 1. Its B1F stop at Namba CITY is left out.' },
 );
@@ -296,8 +296,8 @@ bank(
   street,
   northLobby,
   names('南海 大階段', 'Nankai grand stairway', '南海 大楼梯'),
-  [30, 50],
-  [30, 60],
+  [58, 50],
+  [58, 60],
   ['stairs', 'escalator'],
 );
 bank(
@@ -305,7 +305,7 @@ bank(
   street,
   centralLobby,
   names('南海 1階・2階間', 'Nankai 1F–2F', '南海 1F–2F 之间'),
-  [34, 60],
-  [34, 56],
+  [62, 60],
+  [62, 56],
   ['stairs', 'escalator'],
 );
