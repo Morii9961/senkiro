@@ -12,6 +12,7 @@ import {
   VolumetricGiProbeVolume,
 } from '@senkiro/world-3d-renderer';
 import * as THREE from 'three';
+import { clearCorridor } from './building-clearance.ts';
 import { applyCorridorOpening, type CorridorEnvelope } from './corridor-envelope.ts';
 import { WorldRuntimeError } from './errors.ts';
 import { type ModelSource, mergeByMaterial, trackParts } from './glb-kit.ts';
@@ -514,13 +515,18 @@ export class CityLayer {
 
     if (mesh.buildings) {
       const b = mesh.buildings;
+      // Whole buildings only: one that stands in the way goes, its records and vertices stay.
+      const cleared = envelope.near(tile.minX, tile.minZ, TILE_M)
+        ? clearCorridor(b, tile.minX, tile.southZ, envelope)
+        : null;
+      const indices = cleared?.indices ?? b.indices;
       const g = new THREE.BufferGeometry();
       g.setAttribute('position', new THREE.BufferAttribute(b.positions, 3));
       g.setAttribute('normal', new THREE.BufferAttribute(b.normals, 3, true));
       g.setAttribute('uv', new THREE.BufferAttribute(b.uvs, 2));
       g.setAttribute('aFacade', new THREE.Float32BufferAttribute(Float32Array.from(b.aFacade), 1));
       g.setAttribute('aBldg', new THREE.Float32BufferAttribute(Float32Array.from(b.aBldg), 1));
-      g.setIndex(new THREE.BufferAttribute(b.indices, 1));
+      g.setIndex(new THREE.BufferAttribute(indices, 1));
       const metadata = buildBuildingMetadataTexture(b.records, registry);
       tile.textures.push(metadata);
       const handle = createCityBuildingMaterial({
@@ -532,9 +538,15 @@ export class CityLayer {
         registry,
       });
       handle.setInteriorEmissiveGain(this.#windowGain);
-      const roofs = rasteriseRoofs(b.positions, b.indices, tile.minX, tile.southZ, TILE_M);
+      const roofs = rasteriseRoofs(b.positions, indices, tile.minX, tile.southZ, TILE_M);
       this.roofs.set(tile.key, roofs);
-      const mask = envelope.tileMask(roofs.minX, roofs.minZ, roofs.sizeM, roofs.resolution);
+      const mask = envelope.tileMask(
+        roofs.minX,
+        roofs.minZ,
+        roofs.sizeM,
+        roofs.resolution,
+        cleared?.opensAt,
+      );
       if (mask) {
         tile.textures.push(registry.trackTexture(mask));
         applyCorridorOpening(handle.material, mask, roofs.minX, roofs.minZ, roofs.sizeM);
