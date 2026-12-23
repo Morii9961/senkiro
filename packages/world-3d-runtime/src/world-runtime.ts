@@ -965,20 +965,19 @@ export class WorldRuntime {
   #inspecting: { readonly subject: InspectionSubject; readonly hubId: string | null } | null = null;
 
   #placeInspection({ subject, hubId }: { subject: InspectionSubject; hubId: string | null }): void {
-    const { stations, train, trainTrackId } = this.#world;
+    const { stations, run, train, trainTrackId } = this.#world;
     const { camera } = this.#six;
-    const { cars } = train;
+    // Where the cars are now: their models follow only later in the frame.
+    const { cars } = run.kinematics;
+    const index = subject === 'side_sign' ? 1 : subject === 'front_sign' ? 0 : cars.length - 1;
+    const turn = train.cars[index]?.flipped ? -1 : 1;
     type Point = readonly [number, number, number];
     const [frame, eye, target]: readonly [THREE.Matrix4 | null | undefined, Point, Point] =
       subject === 'board'
         ? [stations.boardPlace(hubId ?? '', trainTrackId), [0.5, -1, 2.5], [0, -0.82, 0]]
         : subject === 'side_sign'
-          ? [cars[1]?.group.matrix, [0.12, 3, 2.3], [0, 3.05, 1.475]]
-          : [
-              cars[subject === 'front_sign' ? 0 : cars.length - 1]?.group.matrix,
-              [12.2, 3.2, 0.5],
-              [9.77, 3.1, 0.15],
-            ];
+          ? [cars[index]?.matrix, [0.12 * turn, 3, 2.3 * turn], [0, 3.05, 1.475 * turn]]
+          : [cars[index]?.matrix, [12.2 * turn, 3.2, 0.5 * turn], [9.77 * turn, 3.1, 0.15 * turn]];
     if (frame) {
       camera.position.set(...eye).applyMatrix4(frame);
       camera.lookAt(this.#v.set(...target).applyMatrix4(frame));
