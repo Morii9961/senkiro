@@ -1,7 +1,7 @@
 {
   "snapshot": {
-    "hash": "ab467db912e42c5426009e7a057a7d9ca74d7d26",
-    "date": "2026-12-23T12:01:34+08:00",
+    "hash": "076cb46027950046b3f0919b0d3cdcf44cf267ba",
+    "date": "2026-12-23T12:19:40+08:00",
     "at": "2026-12-17T21:29:56+08:00",
     "summary": "Phase 3.5 第二轮 15 单已合入集成线，E1、E3、E4、E7、E10 已修复。余 7 个 E 项，另列 WebKit 图库风险与发布前验收。main 仍为 a489c20。",
     "path": "docs/status/project-status.json"
@@ -57,7 +57,7 @@
     }
   ],
   "phaseFour": {
-    "updatedAt": "2026-12-23T12:01:33+08:00",
+    "updatedAt": "2026-12-23T12:19:39+08:00",
     "branch": "integration/phase-4"
   },
   "environment": "Blender 5.3.1 已装好并核对（E:\\Program Files\\Blender Foundation\\Blender 5.3）",
@@ -26929,14 +26929,42 @@
             "insertions": 28,
             "deletions": 20
           }
+        },
+        {
+          "hash": "3f5046479635078686dfa0d8371f4022aa934249",
+          "parents": [
+            "ab467db912e42c5426009e7a057a7d9ca74d7d26"
+          ],
+          "date": "2026-12-23T12:03:05+08:00",
+          "author": "Morii9961",
+          "subject": "docs(status): show the early Phase 4 units on the workflow atlas",
+          "shortstat": {
+            "files": 2,
+            "insertions": 852,
+            "deletions": 142
+          }
+        },
+        {
+          "hash": "076cb46027950046b3f0919b0d3cdcf44cf267ba",
+          "parents": [
+            "22ea28893d7cc5442d31865651153cf9c9d3183a"
+          ],
+          "date": "2026-12-23T12:19:40+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): record the Namba and Sannomiya merge",
+          "shortstat": {
+            "files": 4,
+            "insertions": 18,
+            "deletions": 9
+          }
         }
       ],
       "signals": [],
       "milestones": [],
       "shortstat": {
-        "files": 120,
-        "insertions": 17901,
-        "deletions": 3598
+        "files": 126,
+        "insertions": 18771,
+        "deletions": 3749
       },
       "touched": [],
       "packages": [],
@@ -29511,11 +29539,11 @@
       "phase": "P4",
       "lane": "parallel-3",
       "wave": "P4-W2",
-      "state": "running",
+      "state": "merged",
       "title": "难波、三宫站内 3D",
       "branch": "claude/p4-hubs-namba-sannomiya-733871",
       "base": "e74c274521996ca5e5fc8d8e97b82d7fe3622b54",
-      "declaredBase": null,
+      "declaredBase": "e74c274521996ca5e5fc8d8e97b82d7fe3622b54",
       "worktree": "E:/Workteree/SENKIRO/p4-hubs-namba-sannomiya-733871",
       "crew": [
         "Claude"
@@ -29523,8 +29551,92 @@
       "nextCrew": null,
       "relay": null,
       "starts": "e74c274521996ca5e5fc8d8e97b82d7fe3622b54",
-      "merges": [],
-      "commits": [],
+      "merges": [
+        {
+          "hash": "22ea28893d7cc5442d31865651153cf9c9d3183a",
+          "parents": [
+            "3f5046479635078686dfa0d8371f4022aa934249",
+            "41a929ecd97a25ba600abfb6fe0950b4724ed896"
+          ],
+          "date": "2026-12-23T12:15:56+08:00",
+          "author": "Morii9961",
+          "subject": "Merge P4-S6-D2 Namba and Sannomiya station packs",
+          "kind": "unit",
+          "label": "难波与三宫站内 3D 数据包",
+          "packages": [
+            "data-stations"
+          ]
+        }
+      ],
+      "commits": [
+        {
+          "hash": "d650f8763f9397077fde630a8af836db0cfd8b9b",
+          "parents": [
+            "e74c274521996ca5e5fc8d8e97b82d7fe3622b54"
+          ],
+          "date": "2026-12-23T11:59:20+08:00",
+          "author": "Morii9961",
+          "subject": "feat(data-stations): add the Namba station pack",
+          "shortstat": {
+            "files": 14,
+            "insertions": 2933,
+            "deletions": 1
+          }
+        },
+        {
+          "hash": "13ae5d9654ae8814d7bd1fcdd7f9bd106abd06b7",
+          "parents": [
+            "d650f8763f9397077fde630a8af836db0cfd8b9b"
+          ],
+          "date": "2026-12-23T12:01:26+08:00",
+          "author": "Morii9961",
+          "subject": "fix(data-stations): move Nankai Namba clear of the Midosuji Line",
+          "shortstat": {
+            "files": 1,
+            "insertions": 29,
+            "deletions": 29
+          }
+        },
+        {
+          "hash": "b801a0b6b78cf3203bc7a02e0b36911ef33617d1",
+          "parents": [
+            "13ae5d9654ae8814d7bd1fcdd7f9bd106abd06b7"
+          ],
+          "date": "2026-12-23T12:14:03+08:00",
+          "author": "Morii9961",
+          "subject": "feat(data-stations): add the Sannomiya station pack",
+          "shortstat": {
+            "files": 12,
+            "insertions": 2412,
+            "deletions": 1
+          }
+        },
+        {
+          "hash": "5f82a2b4b746fef3889ffa18c950953c8946bc59",
+          "parents": [
+            "b801a0b6b78cf3203bc7a02e0b36911ef33617d1"
+          ],
+          "date": "2026-12-23T12:15:39+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): report the Namba and Sannomiya station packs",
+          "shortstat": {
+            "files": 1,
+            "insertions": 183,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "41a929ecd97a25ba600abfb6fe0950b4724ed896",
+          "parents": [
+            "5f82a2b4b746fef3889ffa18c950953c8946bc59",
+            "3f5046479635078686dfa0d8371f4022aa934249"
+          ],
+          "date": "2026-12-23T12:15:40+08:00",
+          "author": "Morii9961",
+          "subject": "Merge integration/phase-4 into the Namba and Sannomiya packs",
+          "shortstat": null
+        }
+      ],
       "signals": [],
       "milestones": [
         {
@@ -29550,11 +29662,13 @@
         }
       ],
       "shortstat": {
-        "files": 0,
-        "insertions": 0,
-        "deletions": 0
+        "files": 28,
+        "insertions": 5557,
+        "deletions": 31
       },
-      "touched": [],
+      "touched": [
+        "data-stations"
+      ],
       "packages": [],
       "owned": [
         "`packages/data-stations/src/namba/**`",
@@ -29574,15 +29688,24 @@
           "path": "docs/dispatch/phase-4/board.json"
         },
         {
-          "text": "JR 西日本站内图打不开，不绕过，改查其他来源",
+          "text": "JR 三ノ宮按 2025-12-31 的图，车站仍在施工",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
-      "evidence": [],
+      "evidence": [
+        {
+          "path": "docs/dispatch/reports/p4-hubs-namba-sannomiya.md",
+          "text": "| `pnpm check` | `0` | Biome 1333 个文件无问题；类型检查 27/27，无缓存 |"
+        }
+      ],
       "links": [
         {
           "path": "docs/dispatch/phase-4/s6-d-hubs.md",
           "label": "派单书"
+        },
+        {
+          "path": "docs/dispatch/reports/p4-hubs-namba-sannomiya.md",
+          "label": "交接报告"
         },
         {
           "path": "docs/dispatch/phase-4/BOARD.md",
@@ -41876,6 +41999,117 @@
         "world-3d-renderer"
       ],
       "validation": null
+    },
+    {
+      "hash": "3f5046479635078686dfa0d8371f4022aa934249",
+      "label": "docs(status): show the early Phase 4 units on the workflow atlas",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-23T12:03:05+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "22ea28893d7cc5442d31865651153cf9c9d3183a",
+      "label": "难波与三宫站内 3D 数据包",
+      "phase": "P4",
+      "unitId": "P4-S6-D2",
+      "date": "2026-12-23T12:15:56+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "076cb46027950046b3f0919b0d3cdcf44cf267ba",
+      "label": "docs(phase-4): record the Namba and Sannomiya merge",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-23T12:19:40+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer"
+      ],
+      "validation": null
     }
   ],
   "matrix": [
@@ -42056,8 +42290,8 @@
     }
   ],
   "kpis": {
-    "commits": 1001,
-    "merges": 129,
+    "commits": 1007,
+    "merges": 130,
     "relays": 19,
     "parallelMean": 3,
     "parallelPeak": 4
