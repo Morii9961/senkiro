@@ -4,7 +4,7 @@
 - **署名行**：`Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>`
 - **分支 / 工作树**：以会话实际目录为准（桌面版创建）
 - **报告**：`docs/dispatch/reports/p4-fleet-batch-1.md`
-- **先读**：[README](README.md) §3、§4、§7；`packages/rail-3d-assets/blender-src/p4-fleet/common/README.md`；[S5-A 报告](../reports/p4-fleet-e235-1000.md) §5、§6；[调研单](research/fleet-batch-1.md) §4 与 §6；`docs/architecture/3d-tiering-standard.md`
+- **先读**：[README](README.md) §3、§4、§7；`packages/rail-3d-assets/blender-src/p4-fleet/common/README.md`；[S5-A 报告](../reports/p4-fleet-e235-1000.md) §5、§6；[调研单](research/fleet-batch-1.md) §4 与 §6；`docs/architecture/3d-tiering-standard.md`；[电子屏手册](../../3d-research/jp-led-signage-reference.md) §0、§1.2、§3、§7（开工后补列，与实拍不一致时按实拍，见 README §7.5）
 
 ## 1. 目标
 
