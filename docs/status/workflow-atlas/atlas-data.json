@@ -1,7 +1,7 @@
 {
   "snapshot": {
-    "hash": "b1060e260545de956a0c5fbbd58045cbf62f7888",
-    "date": "2026-12-23T09:27:22+08:00",
+    "hash": "40c61f334d1a6e2252523b506933572c6a47e372",
+    "date": "2026-12-23T09:29:46+08:00",
     "at": "2026-12-17T21:29:56+08:00",
     "summary": "Phase 3.5 第二轮 15 单已合入集成线，E1、E3、E4、E7、E10 已修复。余 7 个 E 项，另列 WebKit 图库风险与发布前验收。main 仍为 a489c20。",
     "path": "docs/status/project-status.json"
@@ -26719,14 +26719,42 @@
             "insertions": 10,
             "deletions": 8
           }
+        },
+        {
+          "hash": "ee2d13b3010959dec7e5858f678160f2eb4cc8cb",
+          "parents": [
+            "b1060e260545de956a0c5fbbd58045cbf62f7888"
+          ],
+          "date": "2026-12-23T09:28:32+08:00",
+          "author": "Morii9961",
+          "subject": "docs(status): show S6-C running on the workflow atlas",
+          "shortstat": {
+            "files": 2,
+            "insertions": 236,
+            "deletions": 28
+          }
+        },
+        {
+          "hash": "40c61f334d1a6e2252523b506933572c6a47e372",
+          "parents": [
+            "ee2d13b3010959dec7e5858f678160f2eb4cc8cb"
+          ],
+          "date": "2026-12-23T09:29:46+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): keep app-created worktrees for every unit",
+          "shortstat": {
+            "files": 1,
+            "insertions": 3,
+            "deletions": 3
+          }
         }
       ],
       "signals": [],
       "milestones": [],
       "shortstat": {
-        "files": 69,
-        "insertions": 12856,
-        "deletions": 2163
+        "files": 72,
+        "insertions": 13095,
+        "deletions": 2194
       },
       "touched": [],
       "packages": [],
@@ -40292,6 +40320,80 @@
         "world-3d-renderer"
       ],
       "validation": null
+    },
+    {
+      "hash": "ee2d13b3010959dec7e5858f678160f2eb4cc8cb",
+      "label": "docs(status): show S6-C running on the workflow atlas",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-23T09:28:32+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "40c61f334d1a6e2252523b506933572c6a47e372",
+      "label": "docs(phase-4): keep app-created worktrees for every unit",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-23T09:29:46+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer"
+      ],
+      "validation": null
     }
   ],
   "matrix": [
@@ -40472,7 +40574,7 @@
     }
   ],
   "kpis": {
-    "commits": 982,
+    "commits": 984,
     "merges": 128,
     "relays": 19,
     "parallelMean": 3,
