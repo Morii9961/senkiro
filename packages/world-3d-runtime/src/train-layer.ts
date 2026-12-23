@@ -11,7 +11,11 @@ import {
   SunOcclusionTracker,
   TrainDoorDriver,
 } from '@senkiro/world-3d-motion';
-import type { GpuResourceRegistry } from '@senkiro/world-3d-renderer';
+import {
+  createClearcoatPaint,
+  type GpuResourceRegistry,
+  keepClearcoatOffMetal,
+} from '@senkiro/world-3d-renderer';
 import * as THREE from 'three';
 import {
   disposeTemplateGeometry,
@@ -254,7 +258,10 @@ export class TrainLayer {
       if (done) {
         return done;
       }
-      const m = source.clone() as THREE.MeshStandardMaterial;
+      const lacquered = source.name === PAINT || source.name === NOSE_GREEN;
+      const m = lacquered
+        ? createClearcoatPaint(source as THREE.MeshStandardMaterial)
+        : (source.clone() as THREE.MeshStandardMaterial);
       own.set(source, m);
       if (this.signs && (source.name === NOSE_SIGN || source.name === SIDE_SIGN)) {
         const role = source.name === SIDE_SIGN ? 'side' : index === 0 ? 'front' : 'rear';
@@ -273,6 +280,9 @@ export class TrainLayer {
       }
       if (source.name === PAINT) {
         readSurfaceAttribute(m);
+      }
+      if (m instanceof THREE.MeshPhysicalMaterial) {
+        keepClearcoatOffMetal(m);
       }
       applyWorldLighting(m, lighting, gi.uniforms, { stationProbe: true });
       this.#applyCar(m, car);
@@ -334,6 +344,27 @@ export class TrainLayer {
     }
     this.group.add(group);
     return car;
+  }
+
+  /**
+   * Takes the cars out of a picture without the headlight: a scene with another number of lights
+   * makes three compile every material again, which freezes the picture for seconds.
+   */
+  without<T>(draw: () => T): T {
+    const { intensity } = this.headlight;
+    const shown = this.cars.map((c) => c.group.visible);
+    this.headlight.intensity = 0;
+    for (const c of this.cars) {
+      c.group.visible = false;
+    }
+    try {
+      return draw();
+    } finally {
+      this.headlight.intensity = intensity;
+      this.cars.forEach((c, i) => {
+        c.group.visible = shown[i] as boolean;
+      });
+    }
   }
 
   /** Door leaves slide in the vertex stage; saloon lamps light only what is inside this car. */

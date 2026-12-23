@@ -4,7 +4,7 @@ import type {
   SunOccluder,
   WalkableSurface,
 } from '@senkiro/world-3d-motion';
-import { trackSpanOccluders } from '@senkiro/world-3d-motion';
+import { DEFAULT_CONSIST_LAYOUT, trackSpanOccluders } from '@senkiro/world-3d-motion';
 import type {
   DualLayerLampSource,
   GpuResourceRegistry,
@@ -12,6 +12,7 @@ import type {
   StationCanopyProbeAnchor,
 } from '@senkiro/world-3d-renderer';
 import * as THREE from 'three';
+import { type BoardingDoor, BoardingMarks, planBoardingDoors } from './boarding-marks.ts';
 import { DepartureBoard } from './departure-board.ts';
 import {
   disposeTemplateGeometry,
@@ -27,12 +28,13 @@ import {
   PLATFORM_HEIGHT_M,
   type PlatformBay,
   type PlatformRun,
+  type StationStopPlan,
 } from './platform-plan.ts';
 import { type InstancePart, ProximityInstances } from './proximity-instances.ts';
 import type { AlignmentService } from './rail-alignment.ts';
-import { DETAIL_LAYER } from './reflection-buffers.ts';
+import { DETAIL_LAYER, MIRROR_CLASS, MIRROR_LAYER } from './reflection-buffers.ts';
 import { type BoardContent, boardContent } from './signage.ts';
-import { calmFarNormals, reflectCanopyTubes } from './station-materials.ts';
+import { calmFarNormals, polishStone, reflectCanopyTubes } from './station-materials.ts';
 import { RibbonBuilder } from './track-layer.ts';
 import {
   applyWorldLighting,
@@ -46,8 +48,8 @@ const FIXTURE_M = 130;
 const CANOPY_M = 900;
 const FLOOR_NODES = new Set(['paving', 'tactile_tiles', 'edge_grates']);
 const ROOF_NODE = 'standing_seam_roof';
-/** The models' pavers are nearly white; platforms are laid with weathered grey granite. */
-const GRANITE = new THREE.Color(0.225, 0.237, 0.265);
+/** The models' pavers are nearly white; platforms are laid with grey granite, honed to a satin. */
+const GRANITE = new THREE.Color(0.31, 0.322, 0.35);
 const PAVER_MATERIALS = new Set(['mat_v3_paver', 'mat_v3_clay', 'mat_v3_sand']);
 
 export interface StationNames {
@@ -203,7 +205,8 @@ export class StationLayer {
     return this.#o.tracks.get(run.trackId) as SmoothTrack;
   }
 
-  #lit<T extends THREE.Material>(material: T): T {
+  #lit<T extends THREE.Material>(material: T, prepare?: (material: T) => void): T {
+    prepare?.(material);
     applyWorldLighting(material, this.#o.lighting, this.#o.gi.uniforms);
     return this.#o.registry.trackMaterial(material);
   }
@@ -253,9 +256,10 @@ export class StationLayer {
         name: 'senk-platform-slab',
         map: pavers.diffuseMap,
         normalMap: pavers.normalMap,
-        roughnessMap: pavers.roughnessMap,
         color: GRANITE,
+        roughness: 0.34,
       }),
+      polishStone,
     );
     const side = this.#lit(
       new THREE.MeshStandardMaterial({
@@ -306,9 +310,18 @@ export class StationLayer {
         [strip, line],
         [wall, side],
       ] as const) {
-        const mesh = new THREE.Mesh(this.#o.registry.trackGeometry(builder.build()), material);
+        const geometry = this.#o.registry.trackGeometry(builder.build());
+        const mesh = new THREE.Mesh(geometry, material);
         mesh.receiveShadow = true;
         mesh.castShadow = builder === slab;
+        if (builder === slab) {
+          const count = geometry.getAttribute('position').count;
+          geometry.setAttribute(
+            'aFacade',
+            new THREE.BufferAttribute(new Float32Array(count).fill(MIRROR_CLASS.satinFloor), 1),
+          );
+          mesh.layers.enable(MIRROR_LAYER);
+        }
         this.group.add(mesh);
       }
     }
@@ -341,7 +354,9 @@ export class StationLayer {
           own.set(p.material, p.material);
           const m = p.material as THREE.MeshStandardMaterial;
           m.color.multiply(GRANITE);
-          m.roughness = 0.62;
+          m.roughness = 0.34;
+          m.roughnessMap = null;
+          polishStone(m);
           reflectCanopyTubes(m, this.#tubeGlow);
         }
       }
@@ -384,6 +399,39 @@ export class StationLayer {
     build(bay, 'senk-bays', (run, i) => i !== run.stairBay);
     build(stair, 'senk-stairs', (run, i) => i === run.stairBay);
   }
+
+  /** Marks in front of the doors of a standing train; called once its stops are known. */
+  addBoardingMarks(options: {
+    readonly stops: ReadonlyMap<string, readonly StationStopPlan[]>;
+    readonly doorCentersM: readonly number[];
+    readonly anisotropy: number;
+  }): void {
+    const { runs, tracks, services, registry } = this.#o;
+    const marks = new BoardingMarks({
+      doors: planBoardingDoors({
+        runs,
+        tracks,
+        services,
+        stops: options.stops,
+        carPitchM: DEFAULT_CONSIST_LAYOUT.couplerPitchM,
+        doorCentersM: options.doorCentersM,
+      }),
+      services,
+      doorsPerCar: options.doorCentersM.length,
+      frame: (d: BoardingDoor) =>
+        bayMatrix(this.#track(d.run), d.run, { ...d.bay, chainageM: d.chainageM }, false),
+      registry,
+      anisotropy: options.anisotropy,
+      lit: (m) => this.#lit(m),
+    });
+    this.#marks = marks;
+    if (marks.mesh) {
+      marks.mesh.layers.set(DETAIL_LAYER);
+      this.group.add(marks.mesh);
+    }
+  }
+
+  #marks: BoardingMarks | null = null;
 
   #isFloor(node: THREE.Object3D, root: THREE.Object3D): boolean {
     for (let n: THREE.Object3D | null = node; n && n !== root; n = n.parent) {
@@ -768,6 +816,7 @@ export class StationLayer {
   }
 
   dispose(): void {
+    this.#marks?.dispose();
     for (const f of this.#fields) {
       f.dispose();
     }

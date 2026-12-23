@@ -8,6 +8,7 @@ import {
   type DualLayerLampSource,
   type GpuResourceRegistry,
   type GroundSurfaceMaterialSet,
+  type PhysicalAtmosphereAndHdriRig,
   type RealWorldPbrLibrary,
   VolumetricGiProbeVolume,
 } from '@senkiro/world-3d-renderer';
@@ -17,9 +18,10 @@ import { applyCorridorOpening, type CorridorEnvelope } from './corridor-envelope
 import { WorldRuntimeError } from './errors.ts';
 import { type ModelSource, mergeByMaterial, trackParts } from './glb-kit.ts';
 import { RoofHeightField, rasteriseRoofs } from './height-field.ts';
+import { HorizonSkirt } from './horizon-skirt.ts';
 import { applyGroundDetail, BALLAST_TINT, layerMaterial, scaleGroundSets } from './pbr-layers.ts';
 import { ProximityInstances } from './proximity-instances.ts';
-import { MIRROR_LAYER, matchBuildingInReflections } from './reflection-buffers.ts';
+import { MIRROR_CLASS, MIRROR_LAYER, matchBuildingInReflections } from './reflection-buffers.ts';
 import {
   CityTileStreamManager,
   type DrapedPayload,
@@ -62,6 +64,8 @@ export interface CityLayerOptions {
   /** Zero-intensity probe volume for surfaces whose tile has none yet. */
   readonly emptyGi: VolumetricGiProbeVolume;
   readonly anisotropy: number;
+  /** The sky of the scene, for what the window panes mirror. */
+  readonly sky?: PhysicalAtmosphereAndHdriRig;
   /** Turns an ortho JPEG into an image; absent in tests, where roofs keep their PBR colour. */
   readonly decodeImage?: (jpeg: Uint8Array) => Promise<ImageBitmap>;
   readonly onTile?: (event: {
@@ -123,6 +127,7 @@ export class CityLayer {
   readonly #tiles = new Map<string, ResidentTile>();
   readonly #groundSet: GroundSurfaceMaterialSet;
   readonly #curb: THREE.MeshStandardMaterial;
+  readonly #skirt: HorizonSkirt;
   #windowGain = 1;
   readonly #fields: Record<string, ProximityInstances> = {};
   readonly #variantNames: Readonly<Record<number, string>>;
@@ -171,6 +176,17 @@ export class CityLayer {
     this.#variantNames = Object.fromEntries(
       Object.entries(variants).map(([name, id]) => [id, name]),
     );
+    this.#skirt = new HorizonSkirt(
+      manager.manifest.tiles.map((t) => ({
+        minX: t.tx * TILE_M - this.#origin.easting,
+        minZ: -(t.ty * TILE_M - this.#origin.northing) - TILE_M,
+        sizeM: TILE_M,
+        groundM: t.heightRangeM[0],
+      })),
+      options.registry,
+      options.lighting,
+    );
+    this.group.add(this.#skirt.group);
     this.roofs.openBelow = (x, z) => {
       const hit = options.envelope.at(x, z);
       return hit && hit.distanceM < 0 ? hit.railY + 6.6 : null;
@@ -327,8 +343,8 @@ export class CityLayer {
     this.#o.onTile?.({ key: event.key, ok: true });
   }
 
-  #lit<T extends THREE.Material>(tile: ResidentTile, material: T): T {
-    applyWorldLighting(material, this.#o.lighting, tile.giUniforms.uniforms);
+  #lit<T extends THREE.Material>(tile: ResidentTile, material: T, skyMirror = false): T {
+    applyWorldLighting(material, this.#o.lighting, tile.giUniforms.uniforms, { skyMirror });
     tile.litMaterials.push(this.#o.registry.trackMaterial(material));
     return material;
   }
@@ -461,6 +477,7 @@ export class CityLayer {
     surface: DrapedPayload | null,
     material: THREE.MeshStandardMaterial,
     order: number,
+    skyMirror = false,
   ): THREE.Mesh | null {
     if (!surface || surface.indices.length === 0) {
       return null;
@@ -477,7 +494,7 @@ export class CityLayer {
     material.polygonOffset = true;
     material.polygonOffsetFactor = -order;
     material.polygonOffsetUnits = -order * 4;
-    const mesh = this.#mesh(tile, g, this.#lit(tile, material), false);
+    const mesh = this.#mesh(tile, g, this.#lit(tile, material, skyMirror), false);
     mesh.renderOrder = order;
     return mesh;
   }
@@ -498,13 +515,13 @@ export class CityLayer {
         metalness: 0,
       }),
       2,
+      true,
     );
     if (water) {
-      // Class 7 is the mirror class of the façades; water reflects the same way.
       const count = water.geometry.getAttribute('position').count;
       water.geometry.setAttribute(
         'aFacade',
-        new THREE.BufferAttribute(new Float32Array(count).fill(7), 1),
+        new THREE.BufferAttribute(new Float32Array(count).fill(MIRROR_CLASS.water), 1),
       );
       water.layers.enable(MIRROR_LAYER);
     }
@@ -550,6 +567,9 @@ export class CityLayer {
         registry,
       });
       handle.setInteriorEmissiveGain(this.#windowGain);
+      if (this.#o.sky) {
+        handle.bindSky(this.#o.sky.skyGradient, this.#o.sky.skyUniforms.uSunDirection);
+      }
       const roofs = rasteriseRoofs(b.positions, indices, tile.minX, tile.southZ, TILE_M);
       this.roofs.set(tile.key, roofs);
       const mask = envelope.tileMask(
@@ -698,14 +718,13 @@ export class CityLayer {
     return null;
   }
 
-  setSky(sunAltitudeDeg: number, top: THREE.Color, horizon: THREE.Color, hour: number): void {
+  setSky(sunAltitudeDeg: number, hour: number): void {
     const windows = windowAltitudeDeg(sunAltitudeDeg, hour);
     this.#sunAltitudeDeg = windows;
     // Rooms lit at dusk still have daylight outside to stand up to.
     this.#windowGain = 1 + 1.6 * Math.max(0, 1 - Math.abs(sunAltitudeDeg - 4) / 7);
     for (const t of this.#tiles.values()) {
       t.building?.setSunAltitudeDeg(windows);
-      t.building?.setSkyReflectionColors(top, horizon);
       t.building?.setInteriorEmissiveGain(this.#windowGain);
     }
     const lit = sunAltitudeDeg < 2;
@@ -752,6 +771,7 @@ export class CityLayer {
       f.dispose();
     }
     this.#groundSet.dispose();
+    this.#skirt.dispose();
     this.group.removeFromParent();
   }
 }

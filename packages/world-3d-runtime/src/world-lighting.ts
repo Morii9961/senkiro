@@ -117,6 +117,10 @@ const LIGHT_BODY = /* glsl */ `
       iblIrradiance = max(iblIrradiance, senkNightSky * uSenkNight);
     #endif
   #endif
+  #if defined( SENK_SKY_MIRROR ) && defined( RE_IndirectSpecular )
+    radiance = senkMirroredSky(
+      reflect(normalize(vSenkLightWorldPos - cameraPosition), senkWorldN), normalize(uAerialSunDir), 0.05);
+  #endif
   #if defined( SENK_STATION_PROBE ) && defined( RE_IndirectSpecular )
     if (uSenkStationWeight > 0.001) {
       vec3 senkView = normalize(cameraPosition - vSenkLightWorldPos);
@@ -127,6 +131,11 @@ const LIGHT_BODY = /* glsl */ `
       float senkFacing = mix(
         smoothstep(-0.1, 0.35, dot(senkWorldN.xz, senkToProbe)), 1.0, senkWorldN.y * senkWorldN.y);
       radiance = mix(radiance, senkLocal, uSenkStationWeight * senkFacing);
+      #ifdef USE_CLEARCOAT
+        clearcoatRadiance = mix(clearcoatRadiance,
+          textureLod(uSenkStationCube, senkMirror, material.clearcoatRoughness * 6.0).rgb,
+          uSenkStationWeight * senkFacing);
+      #endif
     }
   #endif
 }
@@ -159,6 +168,8 @@ export interface WorldLightingOptions {
   /** Blend specular reflections towards the station cube (rolling stock). Never set it on
    * anything the cube itself sees: that would read a texture while it is being written. */
   readonly stationProbe?: boolean;
+  /** The surface mirrors the scene's sky: open water. */
+  readonly skyMirror?: boolean;
 }
 
 export type GiUniformSource = Readonly<Record<keyof VolumetricGiUniforms, { value: unknown }>>;
@@ -217,6 +228,7 @@ export function applyWorldLighting(
           probe
             ? '#define SENK_STATION_PROBE\nuniform samplerCube uSenkStationCube;\nuniform float uSenkStationWeight;\nuniform vec3 uSenkStationCentre;'
             : '',
+          options.skyMirror ? '#define SENK_SKY_MIRROR' : '',
           'uniform vec3 uSenkGiTint;\nuniform float uSenkNight;',
           gi ? `#define SENK_GI\n${VOLUMETRIC_GI_GLSL_CHUNK}` : '',
         ].join('\n'),
@@ -225,7 +237,7 @@ export function applyWorldLighting(
       .replace('#include <opaque_fragment>', OUTPUT_BODY);
   };
   material.customProgramCacheKey = () =>
-    `${previousKey}|senk-world-light-${gi ? 'gi' : 'nogi'}${probe ? '-probe' : ''}`;
+    `${previousKey}|senk-world-light-${gi ? 'gi' : 'nogi'}${probe ? '-probe' : ''}${options.skyMirror ? '-water' : ''}`;
   material.needsUpdate = true;
 }
 
@@ -288,10 +300,13 @@ export function giTintForSky(
 ): THREE.Color {
   const { day_puresky: day, dusk_puresky: dusk, night_station: night } = weights;
   const sun = Math.min(1, sunIntensity / 3.8);
+  // The low sun warms every wall; once it is down, the light of the sky is indigo.
+  const low = Math.min(1, sunIntensity / 0.8);
+  const warm = (gold: number, blue: number) => dusk * (blue + (gold - blue) * low);
   out.setRGB(
-    day * (0.55 + 0.45 * sun) + dusk * 0.62 + night * 0.1,
-    day * (0.55 + 0.45 * sun) + dusk * 0.45 + night * 0.112,
-    day * (0.6 + 0.4 * sun) + dusk * 0.36 + night * 0.15,
+    day * (0.55 + 0.45 * sun) + warm(0.62, 0.17) + night * 0.1,
+    day * (0.55 + 0.45 * sun) + warm(0.45, 0.23) + night * 0.112,
+    day * (0.6 + 0.4 * sun) + warm(0.36, 0.44) + night * 0.15,
   );
   return out;
 }
