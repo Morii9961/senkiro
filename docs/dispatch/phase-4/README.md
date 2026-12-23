@@ -44,11 +44,11 @@
 4. **车模 GLB**：先放仓外 `SENKIRO-packs\p4-fleet\`，Git 只收 Blender 源码、清单和 SHA-256。估算依据：E235-000 三节合计 58.5 MiB，其余 24 款按此约 1.4 GiB。Morii 若改回入库，再由主控补提交。
 5. **数据库验证**：本机没有 Docker 与 PostGIS，单元与集成测试用 PGlite 及其 PostGIS 扩展。`docker compose up` 须等 Docker 装好后实跑，此前一律标记「未验证」。
 6. **派单形式**：每单开一个独立会话，直接在该单的工作树里施工，不用子代理。主控按派单书设定模型与推理档，会话编号记在 `board.json` 的 `session` 字段；返修发回原会话。首批八单曾短暂以子代理启动，Morii 要求后改为独立会话，工作树里的草稿已保留。
-   - **由桌面版建工作树**（Morii 2026-12-22 同意，从下一单起试行，目的是不必每单手动点「信任工作区」）：`start_session` 的 `cwd` 填 `E:\SENKIRO`，`use_worktree: true`，`source_branch: integration/phase-4`，`branch_name` 填该单短名。主控不再预先 `git worktree add`。
+   - **由桌面版建工作树**（Morii 2026-12-22 同意，目的是不必每单手动点「信任工作区」；P4-S6-C 试行时 Morii 不在电脑前，会话照常开工，此后各单照用）：`start_session` 的 `cwd` 填 `E:\SENKIRO`，`use_worktree: true`，`source_branch: integration/phase-4`，`branch_name` 填该单短名。主控不再预先 `git worktree add`。
    - 桌面版把工作树建在 `E:\Workteree` 下，分支名会加 `claude/` 前缀和后缀。看板里未开工各单的分支与路径只是预定值，开工后按实际填写。
    - 开工后主控核对工作树路径、分支、基线提交和模型，再 `git worktree lock`，并更新 `board.json`。派单书写「以会话实际目录为准」。
    - 应用只在 Morii 本人发话的那一轮允许开会话；由会话通知触发的轮次会拒绝，而提案卡片不能指定基线分支。所以新单都要等 Morii 说一声再开。
-   - 试行只先开一单，由 Morii 确认是否还弹窗，再决定后面是否照用。不改 `.claude.json` 预写信任。
+   - 不改 `.claude.json` 预写信任。
 
 ## 3. 施工会话共同规则
 
@@ -204,7 +204,7 @@
 
 | 单号 | 条件 | 派单书 |
 |---|---|---|
-| P4-S6-C 城市包配置 | 已齐，用来试行「桌面版建工作树」 | [已写](s6-c-city-packs.md) |
+| P4-S6-C 城市包配置 | 施工中，会话 `local_8001e30d-b68a-4474-8019-19cb4e96012a` | [已写](s6-c-city-packs.md) |
 | P4-S6-D 六处枢纽站内 3D | 已齐；资料见 `research/cities.md` §3，做法照 P4-S6-A 报告 | 未写 |
 | P4-S5-C 首批车系 | 等 Morii 对 E235-1000 外观终审；模板用法见 `blender-src/p4-fleet/common/README.md` | 未写 |
 
