@@ -5,7 +5,7 @@
   "integration_branch": "integration/phase-4",
   "integration_worktree": "E:/SENKIRO/worktrees/integration-phase-4",
   "fork": "38ba910",
-  "updated_at": "2026-12-23T22:48:08+08:00",
+  "updated_at": "2026-12-24T04:28:19+08:00",
   "units": [
     {
       "id": "P4-W0-S1",
@@ -698,8 +698,8 @@
       "executor": "Claude Opus 5.6",
       "effort": "high",
       "trailer": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
-      "branch": "claude/p4-hub-ikebukuro",
-      "worktree": "E:/Workteree/SENKIRO/p4-hub-ikebukuro",
+      "branch": "claude/p4-hub-ikebukuro-d13e31",
+      "worktree": "E:/Workteree/SENKIRO/p4-hub-ikebukuro-d13e31",
       "brief": "docs/dispatch/phase-4/s6-g-hubs.md",
       "report": "docs/dispatch/reports/p4-hub-ikebukuro.md",
       "depends_on": [
@@ -713,8 +713,10 @@
         "packages/data-stations/src/index.ts",
         "packages/data-stations/package.json"
       ],
-      "status": "planned",
-      "note": "东武图没有日期且是简图，开工先重开"
+      "status": "in_progress",
+      "note": "东武图没有日期且是简图，开工先重开",
+      "launch": "45b2ce1",
+      "session": "local_3127b65e-c751-4937-9d8d-cb500731ddc1"
     },
     {
       "id": "P4-S6-G4",
@@ -723,8 +725,8 @@
       "executor": "Claude Opus 5.6",
       "effort": "xhigh",
       "trailer": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
-      "branch": "claude/p4-hub-shibuya",
-      "worktree": "E:/Workteree/SENKIRO/p4-hub-shibuya",
+      "branch": "claude/p4-hub-shibuya-aee380",
+      "worktree": "E:/Workteree/SENKIRO/p4-hub-shibuya-aee380",
       "brief": "docs/dispatch/phase-4/s6-g-hubs.md",
       "report": "docs/dispatch/reports/p4-hub-shibuya.md",
       "depends_on": [
@@ -738,8 +740,10 @@
         "packages/data-stations/src/index.ts",
         "packages/data-stations/package.json"
       ],
-      "status": "planned",
-      "note": "垂直关系最复杂；四家图日期相差约 14 个月"
+      "status": "in_progress",
+      "note": "垂直关系最复杂；四家图日期相差约 14 个月",
+      "launch": "45b2ce1",
+      "session": "local_d8faa212-a6ec-4fb7-be75-ea84a1eabac1"
     },
     {
       "id": "P4-S5-D",

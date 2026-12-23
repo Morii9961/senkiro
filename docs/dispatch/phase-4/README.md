@@ -201,6 +201,8 @@ S6-G2、S6-G1、S5-C（E233-0）与 W0-R4 第二批由主控在 `88c8361` 至 `0
 
 S6-G2 自报集成树 `pnpm check`、`pnpm build` 退出 0，`pnpm test` 两次都退出 1，停在 `route-engine`；拆开单独跑，除 `fare-engine` 那条已知超时外都能通过。`route-engine` 的 benchmark 是断言失败：p95 为 106–145 毫秒，上限 100，机器空闲时 9–104 毫秒。先不放宽这个上限，等电脑空闲后重测。
 
+S6-G1 与 W0-R4 第二批的回执（主控没有重跑）：集成树 `pnpm check`、`pnpm build` 都退出 0，`pnpm test` 都退出 1，起因都是 `fare-engine` 的 `pass-comparison` 超过 5 秒。R4 逐包串行全跑，49 个任务只有它失败；S6-G1 把时限放到 60 秒后 569 条全过，那一条繁忙时用了 10.9 秒，已请 P4-S4 改为 60 秒。S6-G1 另跑 `apps/web`，有 6 个文件超时或等不到界面元素，单进程重跑 75 条全过。
+
 以下均在 `d59355d` 上实跑：
 
 - `biome check --error-on-warnings .`：退出 0，1,178 个文件。
@@ -306,20 +308,19 @@ S6-G2 自报集成树 `pnpm check`、`pnpm build` 退出 0，`pnpm test` 两次�
 
 供换主控时使用，启动提示词见 [COORD-START-PROMPT.md](COORD-START-PROMPT.md)。单元状态以 `board.json` 为准。
 
-截至 2026-12-23 23:00：32 单里已合入 18 单，4 单施工中；E235-1000 外观通过，方向幕返修也已由 Morii 通过。Morii 已用重置卡，周额度从零开始。3D 线只差 V3-W3，施工中。
+截至 2026-12-24 04:35：32 单里已合入 18 单，6 单施工中；E235-1000 外观通过，方向幕返修也已由 Morii 通过。Morii 已用重置卡，周额度从零开始。3D 线的 V3-W3 已在 2026-12-24 02:59 交回（`feat/p35-3dv3-exit` 的 `7c1f558`，READY_FOR_MERGE），等 3D 线主控验收封板。
 
 P4-S4 原定等 3D 合流。核对后，3D 线的写区不含通票、账户与路线页面，所以提前开工，写区限制见派单书 §4。
 
-**正在施工**：P4-S5-C（阪急 9300）、P4-S4、P4-W0-R4（补查）、P4-W0-R5。会话编号见 `board.json`。
+**正在施工**：P4-S5-C（阪急 9300）、P4-S4、P4-W0-R4（补查）、P4-W0-R5、P4-S6-G3、P4-S6-G4。会话编号见 `board.json`。
 
 **下一步**
 
 | 单号 | 条件 | 派单书 |
 |---|---|---|
 | P4-S5-C2、P4-S5-C3 | 只差 S5-C 的阪急 9300 合入 | [已写](s5-c2-c3-fleet-batch-2.md)，两单并行 |
-| P4-S6-G3、G4 | 前置全部满足，Morii 发话即可开 | [已写](s6-g-hubs.md)，一站一单，可并行 |
 | P4-S6-B、S6-E、S6-F、S7 | 3D V3 合流 | 未写 |
 
-3D 线主控通知封板后，按 §5 合并一次，更新 `atlas-sources.mjs` 的 `roundThreeEnd` 与 `phaseFourSyncs`，再写依赖它的派单书。
+3D 线主控通知封板后，按 §5 合并一次（2026-12-24 试算与 `7c1f558` 的合并，只有 `COORD-HANDOFF.md` 与指令盘两个生成文件冲突，没有代码冲突），更新 `atlas-sources.mjs` 的 `roundThreeEnd` 与 `phaseFourSyncs`，再写依赖它的派单书。
 
 **等 Morii 决定**：是否注册 ODPT 与 G 空間情報センター 账号；是否安装 Docker 以验收同步后端。
