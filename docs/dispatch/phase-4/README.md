@@ -181,6 +181,12 @@ S5-A-R1 与 S6-D1 由主控在 `edbf821` 上复核（2026-12-23 17:10）：九�
 
 第一轮里网页另有两条是找不到或重复找到元素（`p35v2-footprint`「greys out the six regions…」与 `shell`「opens the Route panel…」），单独重跑没有再出现，其余全部是超时。电脑空闲后要在同一提交或之后的提交上补一次全量测试。
 
+两单施工会话随后的回执（没有由主控重跑）：
+
+- 集成树 `pnpm check` 与 `pnpm build` 退出 0；整套 `pnpm test` 跑了多次，没有一次退出 0。最后一次在 `0c7e62a` 上逐包串行，49 个任务过 48 个，只有 `apps/web` 失败 3 条：2 条超时，1 条是 `shell`「opens the Route panel…」等不到「出发」框（`findByRole` 默认只等 1 秒）。
+- 限制并行数后单独跑，`web` 358 条、`fare-engine` 569 条、`rail-3d-scene` 115 条、`data-japan` 94 条、`data-kansai` 82 条、`route-engine` 47 条，均退出 0。
+- `local-db` 的 `sync-merge`「ends where the whole log does…」单独跑也要约 5 秒，正好卡在上限。已转 P4-S4 放宽。
+
 以下均在 `d59355d` 上实跑：
 
 - `biome check --error-on-warnings .`：退出 0，1,178 个文件。
