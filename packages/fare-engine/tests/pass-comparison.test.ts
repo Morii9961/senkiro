@@ -810,7 +810,8 @@ describe('properties', () => {
       }
     }
     expect(compared).toBeGreaterThan(500);
-  });
+    // About 2 s alone, but more than the default 5 s while the whole repository is tested.
+  }, 30_000);
 
   it('turns every total with an unknown fare into null', () => {
     for (const seed of SEEDS) {
