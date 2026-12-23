@@ -5,7 +5,7 @@
 import { readdirSync, statSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { expect, test } from '@playwright/test';
+import { expect, type Page, test } from '@playwright/test';
 import type { Map as AtlasMap } from 'maplibre-gl';
 import type { World3dQaHook } from '../../src/modules/rail-3d/qa-hook.ts';
 import {
@@ -34,6 +34,17 @@ const VIEWS = [
   'platform_walk',
 ] as const;
 const HUBS = ['shinjuku', 'yoyogi', 'harajuku', 'shibuya'] as const;
+
+/** Controls of these groups that lie outside the window or under something else. */
+const cutOff = (page: Page, groups: string): Promise<number> =>
+  page.locator(`${groups} :is(button, input)`).evaluateAll(
+    (all) =>
+      all.filter((el) => {
+        const r = el.getBoundingClientRect();
+        const top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+        return r.left < 0 || r.right > innerWidth || r.bottom > innerHeight || !el.contains(top);
+      }).length,
+  );
 
 test.beforeEach(async ({ page }) => {
   test.setTimeout(180_000);
@@ -320,9 +331,23 @@ test('three languages, both themes, desktop and phone: square and without sidewa
         );
       expect(small).toEqual([]);
     }
+    if (width < 768) {
+      for (const group of ['hub', 'sun', 'run', 'quality', 'view']) {
+        await page.locator(`[data-world-3d-jump="${group}"]`).click();
+        await expect
+          .poll(() => cutOff(page, `fieldset[data-group="${group}"]`), {
+            message: `${lang} ${group}`,
+          })
+          .toBe(0);
+      }
+    }
     await page.locator('[data-rail-3d-open-attribution]').click();
     await expect(page.locator('[data-rail-3d-attribution-drawer]')).toBeVisible();
     await expectNoOverflow(page, `${lang} ${width} drawer`);
+    if (width >= 1024) {
+      // The open drawer pushes the deck aside instead of covering its last groups.
+      expect(await cutOff(page, 'fieldset[data-group]')).toBe(0);
+    }
     await expectSquareHud(page);
     await page.locator('[data-rail-3d-attribution-close]').click();
     await expect(page.locator('[data-rail-3d-attribution-drawer]')).toHaveCount(0);

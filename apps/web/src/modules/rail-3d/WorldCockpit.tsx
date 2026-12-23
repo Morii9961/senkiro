@@ -40,6 +40,61 @@ const QUALITIES: readonly QualityTier[] = ['compat', 'default', 'high'];
 const RATES = [1, 2, 4] as const;
 const CARS = Array.from({ length: 11 }, (_, i) => i + 1);
 
+const DECK_GROUPS = ['view', 'car', 'hub', 'sun', 'run', 'quality'] as const;
+type DeckGroup = (typeof DECK_GROUPS)[number];
+const GROUND_GROUPS = DECK_GROUPS.filter((g) => g !== 'car');
+
+/**
+ * On a phone the deck shows one group at a time; these buttons bring each into view, and a swipe
+ * does the same. Hidden where the whole deck fits.
+ */
+function DeckJump({
+  groups,
+  label,
+  labels,
+}: {
+  readonly groups: readonly DeckGroup[];
+  readonly label: string;
+  readonly labels: Readonly<Record<DeckGroup, string>>;
+}) {
+  const nav = useRef<HTMLElement>(null);
+  const [current, setCurrent] = useState<DeckGroup>('view');
+  useEffect(() => {
+    const strip = nav.current?.parentElement?.querySelector<HTMLElement>('[data-world-3d-groups]');
+    if (!strip) {
+      return undefined;
+    }
+    const onScroll = () => {
+      const at = Math.round(strip.scrollLeft / Math.max(1, strip.clientWidth));
+      setCurrent(groups[Math.min(groups.length - 1, at)] ?? 'view');
+    };
+    onScroll();
+    strip.addEventListener('scroll', onScroll, { passive: true });
+    return () => strip.removeEventListener('scroll', onScroll);
+  }, [groups]);
+  return (
+    <nav ref={nav} className={styles.jump} aria-label={label}>
+      {groups.map((g) => (
+        <button
+          key={g}
+          type="button"
+          data-world-3d-jump={g}
+          aria-current={current === g}
+          onClick={() => {
+            const strip =
+              nav.current?.parentElement?.querySelector<HTMLElement>('[data-world-3d-groups]');
+            if (strip) {
+              strip.scrollLeft = groups.indexOf(g) * strip.clientWidth;
+            }
+          }}
+        >
+          {labels[g]}
+        </button>
+      ))}
+    </nav>
+  );
+}
+
 /** Where the person left the world, so coming back from the station continues there. */
 const resume: { hour: number; mode: SixViewMode; quality: QualityTier; hub: string } = {
   hour: 12,
@@ -303,6 +358,7 @@ export function WorldCockpit(props: Rail3dSlotProps) {
       data-world-3d=""
       data-world-3d-ready={ready}
       data-view-mode={mode}
+      data-drawer={drawer ? 'open' : undefined}
     >
       {ready ? null : (
         <div className={styles.loading} role="status" data-world-3d-loading={progress.stage}>
@@ -405,205 +461,212 @@ export function WorldCockpit(props: Rail3dSlotProps) {
 
       {hud && ready ? (
         <section className={styles.deck} data-rail-3d-controls="" aria-label={m.title}>
-          <fieldset className={styles.group} data-group="view">
-            <legend>{m.groups.view}</legend>
-            <div className={styles.row}>
-              {SIX_VIEW_MODES.map((v) => (
-                <button
-                  key={v}
-                  type="button"
-                  className={styles.tab}
-                  data-world-3d-view={v}
-                  aria-pressed={mode === v}
-                  onClick={act((w) => w.setViewMode(v))}
-                >
-                  {m.views[v]}
-                </button>
-              ))}
-              <button
-                type="button"
-                className={styles.tab}
-                data-world-3d-reset=""
-                onClick={act((w) => w.resetView())}
-              >
-                {m.reset}
-              </button>
-            </div>
-            <p className={styles.hint}>{m.viewHints[mode]}</p>
-          </fieldset>
-
-          {aboard ? (
-            <fieldset className={styles.group} data-group="car">
-              <legend>{m.groups.car}</legend>
+          <DeckJump
+            groups={aboard ? DECK_GROUPS : GROUND_GROUPS}
+            label={m.title}
+            labels={m.groups}
+          />
+          <div className={styles.groups} data-world-3d-groups="">
+            <fieldset className={styles.group} data-group="view">
+              <legend>{m.groups.view}</legend>
               <div className={styles.row}>
-                {CARS.map((n) => (
+                {SIX_VIEW_MODES.map((v) => (
                   <button
-                    key={n}
-                    type="button"
-                    className={styles.car}
-                    data-world-3d-car={n}
-                    aria-label={fill(m.carLabel, { n })}
-                    aria-pressed={state?.carNumber === n}
-                    onClick={act((w) => w.selectCar(n))}
-                  >
-                    {n}
-                  </button>
-                ))}
-              </div>
-              {mode === 'interior_roam' ? (
-                <div className={styles.row}>
-                  <button
+                    key={v}
                     type="button"
                     className={styles.tab}
-                    data-world-3d-seat={state?.seated ? 'stand' : 'sit'}
-                    onClick={act((w) => (state?.seated ? w.stand() : w.sit('L')))}
+                    data-world-3d-view={v}
+                    aria-pressed={mode === v}
+                    onClick={act((w) => w.setViewMode(v))}
                   >
-                    {state?.seated ? m.stand : m.sit}
+                    {m.views[v]}
                   </button>
-                </div>
-              ) : null}
-              {mode === 'door_window' ? (
+                ))}
+                <button
+                  type="button"
+                  className={styles.tab}
+                  data-world-3d-reset=""
+                  onClick={act((w) => w.resetView())}
+                >
+                  {m.reset}
+                </button>
+              </div>
+              <p className={styles.hint}>{m.viewHints[mode]}</p>
+            </fieldset>
+
+            {aboard ? (
+              <fieldset className={styles.group} data-group="car">
+                <legend>{m.groups.car}</legend>
                 <div className={styles.row}>
-                  {(['L', 'R'] as const).map((side) => (
+                  {CARS.map((n) => (
                     <button
-                      key={side}
+                      key={n}
                       type="button"
-                      className={styles.tab}
-                      data-world-3d-window={side}
-                      aria-pressed={state?.doorSide === side}
-                      onClick={act((w) => w.setDoorSide(side))}
+                      className={styles.car}
+                      data-world-3d-car={n}
+                      aria-label={fill(m.carLabel, { n })}
+                      aria-pressed={state?.carNumber === n}
+                      onClick={act((w) => w.selectCar(n))}
                     >
-                      {side === 'L' ? m.leftWindow : m.rightWindow}
+                      {n}
                     </button>
                   ))}
                 </div>
-              ) : null}
+                {mode === 'interior_roam' ? (
+                  <div className={styles.row}>
+                    <button
+                      type="button"
+                      className={styles.tab}
+                      data-world-3d-seat={state?.seated ? 'stand' : 'sit'}
+                      onClick={act((w) => (state?.seated ? w.stand() : w.sit('L')))}
+                    >
+                      {state?.seated ? m.stand : m.sit}
+                    </button>
+                  </div>
+                ) : null}
+                {mode === 'door_window' ? (
+                  <div className={styles.row}>
+                    {(['L', 'R'] as const).map((side) => (
+                      <button
+                        key={side}
+                        type="button"
+                        className={styles.tab}
+                        data-world-3d-window={side}
+                        aria-pressed={state?.doorSide === side}
+                        onClick={act((w) => w.setDoorSide(side))}
+                      >
+                        {side === 'L' ? m.leftWindow : m.rightWindow}
+                      </button>
+                    ))}
+                  </div>
+                ) : null}
+              </fieldset>
+            ) : null}
+
+            <fieldset className={styles.group} data-group="hub">
+              <legend>{m.groups.hub}</legend>
+              <div className={styles.row}>
+                {WORLD_CITY.stationHeroAnchors.map((a) => (
+                  <button
+                    key={a.anchorId}
+                    type="button"
+                    className={styles.tab}
+                    data-rail-3d-hub={a.anchorId}
+                    aria-pressed={state?.nearestHubId === a.anchorId}
+                    onClick={act((w) => w.flyToHub(a.anchorId))}
+                  >
+                    {lang === 'en' ? a.name.en : a.name.ja}
+                  </button>
+                ))}
+              </div>
             </fieldset>
-          ) : null}
 
-          <fieldset className={styles.group} data-group="hub">
-            <legend>{m.groups.hub}</legend>
-            <div className={styles.row}>
-              {WORLD_CITY.stationHeroAnchors.map((a) => (
+            <fieldset className={styles.group} data-group="sun">
+              <legend>{m.groups.sun}</legend>
+              <label className={styles.slider}>
+                <output data-rail-3d-solar-readout="">{clock(hour)}</output>
+                <input
+                  type="range"
+                  min={0}
+                  max={1439}
+                  step={1}
+                  value={Math.floor(hour * 60) % 1440}
+                  aria-label={m.time}
+                  aria-valuetext={clock(hour)}
+                  data-rail-3d-solar-slider=""
+                  onChange={(e) => {
+                    const next = Number(e.currentTarget.value) / 60;
+                    act((w) => w.setLocalHour(next))();
+                  }}
+                />
+              </label>
+              <div className={styles.row}>
+                {PRESETS.map(([id, h]) => (
+                  <button
+                    key={id}
+                    type="button"
+                    className={styles.tab}
+                    data-world-3d-sun={id}
+                    aria-pressed={Math.abs(hour - h) < 0.1}
+                    onClick={act((w) => w.setLocalHour(h))}
+                  >
+                    {m.presets[id]}
+                  </button>
+                ))}
+              </div>
+            </fieldset>
+
+            <fieldset className={styles.group} data-group="run">
+              <legend>{m.groups.run}</legend>
+              <div className={styles.row}>
                 <button
-                  key={a.anchorId}
                   type="button"
                   className={styles.tab}
-                  data-rail-3d-hub={a.anchorId}
-                  aria-pressed={state?.nearestHubId === a.anchorId}
-                  onClick={act((w) => w.flyToHub(a.anchorId))}
+                  data-world-3d-pause=""
+                  aria-pressed={state?.paused === true}
+                  onClick={act((w) => w.setPaused(!state?.paused))}
                 >
-                  {lang === 'en' ? a.name.en : a.name.ja}
+                  {state?.paused ? m.resume : m.pause}
                 </button>
-              ))}
-            </div>
-          </fieldset>
-
-          <fieldset className={styles.group} data-group="sun">
-            <legend>{m.groups.sun}</legend>
-            <label className={styles.slider}>
-              <output data-rail-3d-solar-readout="">{clock(hour)}</output>
-              <input
-                type="range"
-                min={0}
-                max={1439}
-                step={1}
-                value={Math.floor(hour * 60) % 1440}
-                aria-label={m.time}
-                aria-valuetext={clock(hour)}
-                data-rail-3d-solar-slider=""
-                onChange={(e) => {
-                  const next = Number(e.currentTarget.value) / 60;
-                  act((w) => w.setLocalHour(next))();
-                }}
-              />
-            </label>
-            <div className={styles.row}>
-              {PRESETS.map(([id, h]) => (
+                {RATES.map((r) => (
+                  <button
+                    key={r}
+                    type="button"
+                    className={styles.tab}
+                    data-world-3d-rate={r}
+                    aria-label={`${m.rate} ${r}×`}
+                    aria-pressed={state?.runRate === r}
+                    onClick={act((w) => w.setRunRate(r))}
+                  >
+                    {r}×
+                  </button>
+                ))}
+              </div>
+              <div className={styles.row}>
                 <button
-                  key={id}
                   type="button"
                   className={styles.tab}
-                  data-world-3d-sun={id}
-                  aria-pressed={Math.abs(hour - h) < 0.1}
-                  onClick={act((w) => w.setLocalHour(h))}
+                  data-world-3d-footprints=""
+                  aria-pressed={footprints}
+                  disabled={ridden === null || ridden.segments.length === 0}
+                  onClick={() => setFootprints((v) => !v)}
                 >
-                  {m.presets[id]}
+                  {m.footprints}
                 </button>
-              ))}
-            </div>
-          </fieldset>
+                <span
+                  className={styles.hint}
+                  data-world-3d-footprint-state={ridden?.source ?? 'loading'}
+                >
+                  {ridden === null
+                    ? ''
+                    : ridden.source === 'unavailable'
+                      ? m.footprintsUnavailable
+                      : ridden.segments.length === 0
+                        ? m.footprintsNone
+                        : fill(m.footprintsCount, { n: ridden.segments.length })}
+                </span>
+              </div>
+            </fieldset>
 
-          <fieldset className={styles.group} data-group="run">
-            <legend>{m.groups.run}</legend>
-            <div className={styles.row}>
-              <button
-                type="button"
-                className={styles.tab}
-                data-world-3d-pause=""
-                aria-pressed={state?.paused === true}
-                onClick={act((w) => w.setPaused(!state?.paused))}
-              >
-                {state?.paused ? m.resume : m.pause}
-              </button>
-              {RATES.map((r) => (
-                <button
-                  key={r}
-                  type="button"
-                  className={styles.tab}
-                  data-world-3d-rate={r}
-                  aria-label={`${m.rate} ${r}×`}
-                  aria-pressed={state?.runRate === r}
-                  onClick={act((w) => w.setRunRate(r))}
-                >
-                  {r}×
-                </button>
-              ))}
-            </div>
-            <div className={styles.row}>
-              <button
-                type="button"
-                className={styles.tab}
-                data-world-3d-footprints=""
-                aria-pressed={footprints}
-                disabled={ridden === null || ridden.segments.length === 0}
-                onClick={() => setFootprints((v) => !v)}
-              >
-                {m.footprints}
-              </button>
-              <span
-                className={styles.hint}
-                data-world-3d-footprint-state={ridden?.source ?? 'loading'}
-              >
-                {ridden === null
-                  ? ''
-                  : ridden.source === 'unavailable'
-                    ? m.footprintsUnavailable
-                    : ridden.segments.length === 0
-                      ? m.footprintsNone
-                      : fill(m.footprintsCount, { n: ridden.segments.length })}
-              </span>
-            </div>
-          </fieldset>
-
-          <fieldset className={styles.group} data-group="quality">
-            <legend>{m.groups.quality}</legend>
-            <div className={styles.row}>
-              {QUALITIES.map((q) => (
-                <button
-                  key={q}
-                  type="button"
-                  className={styles.tab}
-                  data-world-3d-quality={q}
-                  aria-pressed={state?.quality === q}
-                  onClick={act((w) => w.setQuality(q))}
-                >
-                  {m.quality[q]}
-                </button>
-              ))}
-            </div>
-            <p className={styles.hint}>{Math.round(state?.fps ?? 0)} fps</p>
-          </fieldset>
+            <fieldset className={styles.group} data-group="quality">
+              <legend>{m.groups.quality}</legend>
+              <div className={styles.row}>
+                {QUALITIES.map((q) => (
+                  <button
+                    key={q}
+                    type="button"
+                    className={styles.tab}
+                    data-world-3d-quality={q}
+                    aria-pressed={state?.quality === q}
+                    onClick={act((w) => w.setQuality(q))}
+                  >
+                    {m.quality[q]}
+                  </button>
+                ))}
+              </div>
+              <p className={styles.hint}>{Math.round(state?.fps ?? 0)} fps</p>
+            </fieldset>
+          </div>
         </section>
       ) : null}
 

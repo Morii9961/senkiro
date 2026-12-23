@@ -209,10 +209,28 @@
   position: absolute;
   inset: auto var(--sk-space-3) var(--sk-space-3);
   z-index: 2;
-  display: flex;
-  flex-wrap: wrap;
   border: var(--sk-hairline) solid var(--sk-color-rule);
   background: var(--sk-color-surface);
+}
+
+.groups {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.jump {
+  display: none;
+}
+
+/* The open drawer takes its width from the deck, which wraps instead of hiding under it. */
+@media (min-width: 60.01rem) {
+  .viewport[data-drawer="open"] .deck {
+    right: calc(28rem + var(--sk-space-3));
+  }
+
+  .viewport[data-drawer="open"] .top {
+    right: calc(28rem + var(--sk-space-3));
+  }
 }
 
 .group {
@@ -401,16 +419,64 @@
 
   .deck {
     inset: auto 0 0;
+    border-width: var(--sk-hairline) 0 0;
+  }
+
+  .groups {
     flex-wrap: nowrap;
     overflow-x: auto;
-    border-width: var(--sk-hairline) 0 0;
+    overscroll-behavior-x: contain;
+    scroll-behavior: smooth;
     scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
   }
 
   .group {
     flex: 0 0 auto;
-    max-width: 100vw;
+    min-width: 100%;
+    max-width: 100%;
     scroll-snap-align: start;
+  }
+
+  /* Rows wrap inside a group, so every button of a group is in view at once. */
+  .row {
+    flex-wrap: wrap;
+  }
+
+  .jump {
+    display: flex;
+    border-bottom: var(--sk-hairline) solid var(--sk-color-rule);
+  }
+
+  .jump button {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: var(--sk-touch-target);
+    padding: 0 var(--sk-space-1);
+    border: 0;
+    border-right: var(--sk-hairline) solid var(--sk-color-hairline);
+    border-radius: 0;
+    background: transparent;
+    color: var(--sk-color-text);
+    font: inherit;
+    font-size: var(--sk-text-xs);
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .jump button:focus-visible {
+    outline: 2px solid var(--sk-color-focus);
+    outline-offset: -2px;
+  }
+
+  .jump button[aria-current="true"] {
+    background: var(--sk-color-text);
+    color: var(--sk-color-surface);
+  }
+
+  .group legend {
+    display: none;
   }
 
   .tab,
@@ -418,5 +484,11 @@
   .button,
   .primary {
     min-height: var(--sk-touch-target);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .groups {
+    scroll-behavior: auto;
   }
 }
