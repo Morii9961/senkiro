@@ -40,6 +40,7 @@ describe('built-in city packs', () => {
       'kyoto-station-shijo',
       'yokohama-minatomirai',
       'nagoya-meieki-sakae',
+      'osaka-namba',
     ]);
     expect(new Set(ids).size).toBe(ids.length);
     const files = readdirSync(join(SRC_DIR, 'city-packs')).sort();
@@ -63,6 +64,7 @@ describe('built-in city packs', () => {
     ['kyoto-station-shijo', 6674, 'VI'],
     ['yokohama-minatomirai', 6677, 'IX'],
     ['nagoya-meieki-sakae', 6675, 'VII'],
+    ['osaka-namba', 6674, 'VI'],
   ] as const)('%s is declared in EPSG:%i (zone %s)', (cityId, epsg, roman) => {
     const pack = getBuiltinCityPack(cityId);
     expect(pack.epsgZone).toBe(epsg);
@@ -132,6 +134,7 @@ const NATIONAL_REF_PACKS = [
   'kyoto-station-shijo',
   'yokohama-minatomirai',
   'nagoya-meieki-sakae',
+  'osaka-namba',
 ] as const;
 
 describe.each(NATIONAL_REF_PACKS)('%s against the national station catalogue', (cityId) => {
@@ -201,6 +204,9 @@ describe('neighbouring anchors lie as far apart as the operating kilometres say'
     ['yokohama-minatomirai', 'shin-takashima', 'minatomirai', 0.9],
     ['nagoya-meieki-sakae', 'nagoya-subway', 'fushimi', 1.4],
     ['nagoya-meieki-sakae', 'fushimi', 'sakae', 1.0],
+    ['osaka-namba', 'sakuragawa', 'namba', 1.1],
+    ['osaka-namba', 'namba', 'nippombashi', 0.7],
+    ['osaka-namba', 'osaka-namba', 'kintetsu-nippombashi', 0.8],
   ] as const)('%s: %s to %s is %f km', (cityId, from, to, km) => {
     const chordKm = anchorDistanceM(cityId, from, to) / 1000;
     expect(chordKm).toBeLessThan(km + 0.1);
