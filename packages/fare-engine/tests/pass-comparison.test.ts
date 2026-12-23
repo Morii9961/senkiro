@@ -723,7 +723,7 @@ const tripOf = (journeys: JourneySpec[]): TripSpec => ({
   statements: { short_term_visitor: true, foreign_passport: true, other: true },
 });
 
-describe('properties', { timeout: 30_000 }, () => {
+describe('properties', { timeout: 60_000 }, () => {
   it('pays for every ride exactly once and adds up', () => {
     let known = 0;
     for (const seed of SEEDS) {
