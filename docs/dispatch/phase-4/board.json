@@ -5,7 +5,7 @@
   "integration_branch": "integration/phase-4",
   "integration_worktree": "E:/SENKIRO/worktrees/integration-phase-4",
   "fork": "38ba910",
-  "updated_at": "2026-12-23T11:31:32+08:00",
+  "updated_at": "2026-12-23T11:33:28+08:00",
   "units": [
     {
       "id": "P4-W0-S1",
@@ -215,8 +215,10 @@
         "packages/rail-3d-assets/src/manifests/p4-fleet.ts",
         "packages/rail-3d-assets/tests/p4-fleet-spec.test.ts"
       ],
-      "status": "planned",
-      "note": "由 P4-S5-A 原会话返修"
+      "status": "in_progress",
+      "note": "由 P4-S5-A 原会话返修",
+      "launch": "e74c274",
+      "session": "local_c5e179cc-bdba-4ff5-8ddd-edb2e6724feb"
     },
     {
       "id": "P4-S5-B",
@@ -340,8 +342,8 @@
       "executor": "Claude Opus 5.6",
       "effort": "high",
       "trailer": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
-      "branch": "claude/p4-hubs-nagoya-sapporo",
-      "worktree": "E:/Workteree/SENKIRO/p4-hubs-nagoya-sapporo",
+      "branch": "claude/p4-hubs-nagoya-sapporo-f01682",
+      "worktree": "E:/Workteree/SENKIRO/p4-hubs-nagoya-sapporo-f01682",
       "brief": "docs/dispatch/phase-4/s6-d-hubs.md",
       "report": "docs/dispatch/reports/p4-hubs-nagoya-sapporo.md",
       "depends_on": [
@@ -358,8 +360,10 @@
         "packages/data-stations/src/index.ts",
         "packages/data-stations/package.json"
       ],
-      "status": "planned",
-      "note": "函馆按分级标准不做站内 3D"
+      "status": "in_progress",
+      "note": "函馆按分级标准不做站内 3D",
+      "launch": "e74c274",
+      "session": "local_873e935e-e770-4e1f-b285-8724c014067d"
     },
     {
       "id": "P4-S6-D2",
@@ -368,8 +372,8 @@
       "executor": "Claude Opus 5.6",
       "effort": "high",
       "trailer": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
-      "branch": "claude/p4-hubs-namba-sannomiya",
-      "worktree": "E:/Workteree/SENKIRO/p4-hubs-namba-sannomiya",
+      "branch": "claude/p4-hubs-namba-sannomiya-733871",
+      "worktree": "E:/Workteree/SENKIRO/p4-hubs-namba-sannomiya-733871",
       "brief": "docs/dispatch/phase-4/s6-d-hubs.md",
       "report": "docs/dispatch/reports/p4-hubs-namba-sannomiya.md",
       "depends_on": [
@@ -386,8 +390,10 @@
         "packages/data-stations/src/index.ts",
         "packages/data-stations/package.json"
       ],
-      "status": "planned",
-      "note": "JR 西日本站内图打不开，不绕过，改查其他来源"
+      "status": "in_progress",
+      "note": "JR 西日本站内图打不开，不绕过，改查其他来源",
+      "launch": "e74c274",
+      "session": "local_b44cb8e8-6c25-48b1-ae7a-66267ccb26ef"
     },
     {
       "id": "P4-S6-D3",
@@ -396,8 +402,8 @@
       "executor": "Claude Opus 5.6",
       "effort": "xhigh",
       "trailer": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
-      "branch": "claude/p4-hub-tokyo",
-      "worktree": "E:/Workteree/SENKIRO/p4-hub-tokyo",
+      "branch": "claude/p4-hub-tokyo-dc7c29",
+      "worktree": "E:/Workteree/SENKIRO/p4-hub-tokyo-dc7c29",
       "brief": "docs/dispatch/phase-4/s6-d-hubs.md",
       "report": "docs/dispatch/reports/p4-hub-tokyo.md",
       "depends_on": [
@@ -411,8 +417,10 @@
         "packages/data-stations/src/index.ts",
         "packages/data-stations/package.json"
       ],
-      "status": "planned",
-      "note": "都营页面是机器人验证，不绕过"
+      "status": "in_progress",
+      "note": "都营页面是机器人验证，不绕过",
+      "launch": "e74c274",
+      "session": "local_b768ceef-d93d-4106-8e12-a925b1c867c4"
     },
     {
       "id": "P4-S6-F",
@@ -481,8 +489,8 @@
       "executor": "Claude Opus 5.6",
       "effort": "xhigh",
       "trailer": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
-      "branch": "claude/p4-fleet-batch-1",
-      "worktree": "E:/Workteree/SENKIRO/p4-fleet-batch-1",
+      "branch": "claude/p4-fleet-batch-1-744626",
+      "worktree": "E:/Workteree/SENKIRO/p4-fleet-batch-1-744626",
       "brief": "docs/dispatch/phase-4/s5-c-fleet-batch-1.md",
       "report": "docs/dispatch/reports/p4-fleet-batch-1.md",
       "depends_on": [
@@ -496,8 +504,10 @@
         "packages/rail-3d-assets/src/manifests/p4-fleet.ts",
         "packages/rail-3d-assets/tests/p4-fleet*.test.ts"
       ],
-      "status": "planned",
-      "note": "阪急启用清漆分支（README §7.1）；屏幕部分等 S5-A-R1 合入后照做"
+      "status": "in_progress",
+      "note": "阪急启用清漆分支（README §7.1）；屏幕部分等 S5-A-R1 合入后照做",
+      "launch": "e74c274",
+      "session": "local_46d81ed9-4516-4618-8865-1cdb2ee98ea2"
     },
     {
       "id": "P4-S5-C2",
