@@ -13,6 +13,7 @@ import passStyles from '../passes/passes.module.css';
 import { useTrip } from '../passes/trip-store.ts';
 import { usePassCatalogue } from '../passes/use-pass-task.ts';
 import styles from './route.module.css';
+import { stationName, useRoutePlaces } from './route-places.ts';
 import { fareRequestOf, type SeatSelection } from './route-query.ts';
 
 export function PreferenceBar() {
@@ -135,7 +136,7 @@ export function PreferenceNote({
 }
 
 function PassNote({
-  verdict: { status, extraYen, sections },
+  verdict: { status, extraYen, sections, sectionEnds },
   copy,
   lang,
 }: {
@@ -144,18 +145,9 @@ function PassNote({
   lang: Locale;
 }) {
   const { route } = copy;
-  const reasons = new Map(
-    status === 'outside'
-      ? []
-      : sections
-          .filter((section) => section.status !== 'covered')
-          .map((section) => {
-            const reason = sectionReason(section, lang);
-            return [reason.text, reason] as const;
-          }),
-  );
+  const { index } = useRoutePlaces('kansai');
   return (
-    <div data-pass-verdict={status} data-extra-yen={extraYen ?? ''}>
+    <div className={passStyles.note} data-pass-verdict={status} data-extra-yen={extraYen ?? ''}>
       <p className={passStyles.status} data-status={status}>
         {route.verdict[status]}
         {status === 'covered' || status === 'outside' ? null : (
@@ -166,11 +158,19 @@ function PassNote({
           </strong>
         )}
       </p>
-      {[...reasons.values()].map((reason) => (
-        <p key={reason.text} className={styles.sortNote}>
-          <Reason reason={reason} copy={copy} />
-        </p>
-      ))}
+      {status === 'outside'
+        ? null
+        : sections.map((section, position) => {
+            const ends = sectionEnds[position];
+            return section.status === 'covered' ? null : (
+              <p key={section.segmentIds[0]} className={styles.sortNote}>
+                {ends == null
+                  ? null
+                  : `${stationName(index, ends.from, lang)} → ${stationName(index, ends.to, lang)} · `}
+                <Reason reason={sectionReason(section, lang)} copy={copy} />
+              </p>
+            );
+          })}
     </div>
   );
 }

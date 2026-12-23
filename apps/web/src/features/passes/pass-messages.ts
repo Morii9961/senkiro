@@ -336,9 +336,10 @@ const ZH: PassCopy = {
     firstDay: '从 {date} 开始使用时',
     items: '费用',
     coverage: '每一段的覆盖情况',
-    noUse: '没有覆盖这次行程的通票（{n} 种）',
+    noUse: '这次行程用不上的通票（{n} 种）',
     variants: '同一种通票的其他 {n} 个版本',
-    noUseHint: '这些通票在行程里用不上，所以不列金额。',
+    noUseHint:
+      '按最合适的开始日期算，也没有一程用到这些通票，所以不列金额。要另买票、而那张票没有公布价格的乘车，不算用到。',
     status: {
       covered: '包含',
       supplement_required: '包含，需补票',
@@ -564,7 +565,8 @@ const JA: PassCopy = {
     coverage: '区間ごとの範囲',
     noUse: 'この旅程で使えないパス（{n}種類）',
     variants: '同じパスのほかの{n}種類',
-    noUseHint: 'これらのパスはこの旅程では使えないため、金額を出していません。',
+    noUseHint:
+      '最も合う利用開始日で計算しても、どの乗車にも使われないため、金額を出していません。別のきっぷが必要で、その価格が公表されていない乗車は、使われないものとして扱います。',
     status: {
       covered: '範囲内',
       supplement_required: '範囲内・別券が必要',
@@ -790,9 +792,10 @@ const EN: PassCopy = {
     firstDay: 'Started on {date}',
     items: 'Costs',
     coverage: 'Coverage of each section',
-    noUse: 'Passes that cover nothing on this trip ({n})',
+    noUse: 'Passes of no use on this trip ({n})',
     variants: '{n} other versions of this pass',
-    noUseHint: 'These passes are of no use on this trip, so no amounts are shown.',
+    noUseHint:
+      'Even from the best first day, no ride uses these passes, so no amounts are shown. A ride that needs an extra ticket without a published price does not count as used.',
     status: {
       covered: 'Covered',
       supplement_required: 'Covered, extra ticket needed',

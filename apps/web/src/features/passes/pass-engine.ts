@@ -104,6 +104,8 @@ export interface RideService {
 export type RidePath = Pick<ItineraryFareRide, 'boardStationId' | 'alightStationId' | 'segmentIds'>;
 
 /** What one itinerary costs a traveller who already holds the pass. */
+type SectionEnds = ({ from: StationId; to: StationId } | null)[];
+
 export interface PassRouteVerdict {
   itineraryId: string;
   /**
@@ -114,6 +116,8 @@ export interface PassRouteVerdict {
   /** Paid on top of the pass; `null` when it is not known. */
   extraYen: number | null;
   sections: PassOption['sections'];
+  /** Where each of the sections begins and ends, if that is known. */
+  sectionEnds: SectionEnds;
 }
 
 export type PlanPreference = { kind: 'luggage' } | { kind: 'pass'; passId: PassId };
@@ -370,7 +374,7 @@ function sectionEndsOf(
   { sections }: PassOption,
   request: PassTripRequest,
   index: TrackGraphIndex,
-): PassComparisonView['sectionEnds'][PassId] {
+): SectionEnds {
   const rides = new Map<string, ItineraryFareRide>(
     request.journeys.flatMap(({ journeyId, itinerary }) =>
       itinerary.rides.map((ride) => [`${journeyId}\n${ride.legId}`, ride] as const),
@@ -517,6 +521,7 @@ export function createPassEngine(data: PassEngineData): PassService {
     return {
       itineraryId: itinerary.id,
       sections,
+      sectionEnds: option === undefined ? [] : sectionEndsOf(option, request, track.index),
       status: !isUsable
         ? 'outside'
         : sections.some(({ status }) => status === 'unverified')

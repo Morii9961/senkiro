@@ -103,3 +103,15 @@
     min-height: var(--sk-touch-target);
   }
 }
+
+/* Laid out like the section around it, whose children these would otherwise be. */
+.top {
+  display: grid;
+  gap: var(--sk-space-2);
+}
+
+/* Both take the focus from code only, to be read out and scrolled to. */
+.top:focus,
+.decision:focus {
+  outline: none;
+}

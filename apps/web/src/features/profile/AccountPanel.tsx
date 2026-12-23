@@ -20,6 +20,12 @@ function describeError(error: unknown, copy: ProfileMessages): string {
   return error instanceof PasskeyError ? copy.passkeyErrors[error.reason] : copy.errors.server;
 }
 
+/** Focus follows to what a finished action has put above the control that is gone now. */
+function moveTo(target: HTMLElement | null) {
+  target?.focus({ preventScroll: true });
+  target?.scrollIntoView?.({ block: 'nearest' });
+}
+
 /** The account section of a build with a sync server. */
 export function AccountPanel({
   controller,
@@ -34,6 +40,9 @@ export function AccountPanel({
   const state = useStore(controller.store);
   const [notice, setNotice] = useState<string | null>(null);
   const [oauthReturned, setOauthReturned] = useState(false);
+  const top = useRef<HTMLDivElement>(null);
+  const accountId = state.account?.accountId;
+  const shownAccountId = useRef(accountId);
 
   useEffect(() => {
     const pending = sessionStorage.getItem(OAUTH_PENDING_KEY) !== null;
@@ -49,23 +58,35 @@ export function AccountPanel({
     };
   }, [controller]);
 
+  useEffect(() => {
+    // Signing in, signing out and deleting replace the form that had the focus.
+    if (shownAccountId.current !== accountId && document.activeElement === document.body) {
+      if (controller.store.getState().result.status !== 'unknown') {
+        moveTo(top.current);
+      }
+    }
+    shownAccountId.current = accountId;
+  }, [accountId, controller]);
+
   return (
     <>
-      <SyncStatus state={state} controller={controller} lang={lang} />
-      {state.result.status === 'account-changed' && state.account !== null ? (
-        <AccountSwitch
-          email={state.account.email}
-          declined={state.declinedAccountId === state.result.accountId}
-          busy={state.busy}
-          controller={controller}
-          copy={copy}
-        />
-      ) : null}
-      {notice === null ? null : (
-        <p className={styles.notice} role="status" data-account-notice="">
-          {notice}
-        </p>
-      )}
+      <div ref={top} tabIndex={-1} className={own.top}>
+        <SyncStatus state={state} controller={controller} lang={lang} />
+        {state.result.status === 'account-changed' && state.account !== null ? (
+          <AccountSwitch
+            email={state.account.email}
+            declined={state.declinedAccountId === state.result.accountId}
+            busy={state.busy}
+            controller={controller}
+            copy={copy}
+          />
+        ) : null}
+        {notice === null ? null : (
+          <p className={styles.notice} role="status" data-account-notice="">
+            {notice}
+          </p>
+        )}
+      </div>
       {state.account !== null ? (
         <SignedIn
           key={state.account.accountId}
@@ -212,6 +233,8 @@ function AccountSwitch({
 }) {
   const title = useId();
   const body = useId();
+  const question = useRef<HTMLElement>(null);
+  useEffect(() => moveTo(question.current), []);
   if (declined) {
     return (
       <div className={styles.section} data-account-switch="declined">
@@ -232,6 +255,8 @@ function AccountSwitch({
   }
   return (
     <section
+      ref={question}
+      tabIndex={-1}
       className={own.decision}
       role="alertdialog"
       aria-labelledby={title}
@@ -555,9 +580,8 @@ function SignedIn({
           {copy.signOut}
         </button>
       </div>
-      <p className={own.hint}>
-        {copy.exportAccountNote} {copy.signOutNote}
-      </p>
+      <p className={own.hint}>{copy.exportAccountNote}</p>
+      <p className={own.hint}>{copy.signOutNote}</p>
       {message === null ? null : (
         <p className={styles.notice} role={message.failed ? 'alert' : 'status'}>
           {message.text}
