@@ -5,7 +5,7 @@
   "integration_branch": "integration/phase-4",
   "integration_worktree": "E:/SENKIRO/worktrees/integration-phase-4",
   "fork": "38ba910",
-  "updated_at": "2026-12-23T11:00:47+08:00",
+  "updated_at": "2026-12-23T11:31:32+08:00",
   "units": [
     {
       "id": "P4-W0-S1",
@@ -192,7 +192,31 @@
       "session": "local_c5e179cc-bdba-4ff5-8ddd-edb2e6724feb",
       "head": "690cb1e",
       "merge": "7ce67e9",
-      "note": "外观待 Morii 终审"
+      "note": "E235-1000 外观 2026-12-23 由 Morii 通过；方向幕另开 P4-S5-A-R1 返修"
+    },
+    {
+      "id": "P4-S5-A-R1",
+      "wave": "P4-W1",
+      "title": "E235-1000 方向幕与车内屏按实车重做",
+      "executor": "Claude Opus 5.6",
+      "effort": "high",
+      "trailer": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+      "branch": "feat/p4-fleet-e235-1000",
+      "worktree": "E:/Workteree/SENKIRO/p4-fleet-e235-1000",
+      "brief": "docs/dispatch/phase-4/s5-a-r1-displays.md",
+      "report": "docs/dispatch/reports/p4-fleet-e235-1000.md",
+      "depends_on": [
+        "P4-S5-A"
+      ],
+      "owned_paths": [
+        "packages/rail-3d-assets/blender-src/p4-fleet/e235-1000/**",
+        "packages/rail-3d-assets/blender-src/p4-fleet/common/artkit.ps1",
+        "packages/rail-3d-assets/blender-src/p4-fleet/common/README.md",
+        "packages/rail-3d-assets/src/manifests/p4-fleet.ts",
+        "packages/rail-3d-assets/tests/p4-fleet-spec.test.ts"
+      ],
+      "status": "planned",
+      "note": "由 P4-S5-A 原会话返修"
     },
     {
       "id": "P4-S5-B",
@@ -310,22 +334,124 @@
       "note": "地下站场使用 S6-E 套件（README §7.2）；横滨不能用 --scope bbox（README §6 遗留 13）"
     },
     {
-      "id": "P4-S6-D",
+      "id": "P4-S6-D1",
       "wave": "P4-W2",
-      "title": "名古屋、三宫、札幌、函馆、大手町、难波站内 3D",
+      "title": "名古屋、札幌（含大通）站内 3D",
       "executor": "Claude Opus 5.6",
-      "effort": "xhigh",
+      "effort": "high",
       "trailer": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
-      "branch": "feat/p4-hubs-national",
-      "worktree": "E:/Workteree/SENKIRO/p4-hubs-national",
-      "brief": null,
-      "report": "docs/dispatch/reports/p4-hubs-national.md",
+      "branch": "claude/p4-hubs-nagoya-sapporo",
+      "worktree": "E:/Workteree/SENKIRO/p4-hubs-nagoya-sapporo",
+      "brief": "docs/dispatch/phase-4/s6-d-hubs.md",
+      "report": "docs/dispatch/reports/p4-hubs-nagoya-sapporo.md",
       "depends_on": [
         "P4-S6-A",
         "P4-W0-R3"
       ],
+      "owned_paths": [
+        "packages/data-stations/src/nagoya/**",
+        "packages/data-stations/src/nagoya.ts",
+        "packages/data-stations/tests/nagoya.test.ts",
+        "packages/data-stations/src/sapporo/**",
+        "packages/data-stations/src/sapporo.ts",
+        "packages/data-stations/tests/sapporo.test.ts",
+        "packages/data-stations/src/index.ts",
+        "packages/data-stations/package.json"
+      ],
+      "status": "planned",
+      "note": "函馆按分级标准不做站内 3D"
+    },
+    {
+      "id": "P4-S6-D2",
+      "wave": "P4-W2",
+      "title": "难波、三宫站内 3D",
+      "executor": "Claude Opus 5.6",
+      "effort": "high",
+      "trailer": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+      "branch": "claude/p4-hubs-namba-sannomiya",
+      "worktree": "E:/Workteree/SENKIRO/p4-hubs-namba-sannomiya",
+      "brief": "docs/dispatch/phase-4/s6-d-hubs.md",
+      "report": "docs/dispatch/reports/p4-hubs-namba-sannomiya.md",
+      "depends_on": [
+        "P4-S6-A",
+        "P4-W0-R3"
+      ],
+      "owned_paths": [
+        "packages/data-stations/src/namba/**",
+        "packages/data-stations/src/namba.ts",
+        "packages/data-stations/tests/namba.test.ts",
+        "packages/data-stations/src/sannomiya/**",
+        "packages/data-stations/src/sannomiya.ts",
+        "packages/data-stations/tests/sannomiya.test.ts",
+        "packages/data-stations/src/index.ts",
+        "packages/data-stations/package.json"
+      ],
+      "status": "planned",
+      "note": "JR 西日本站内图打不开，不绕过，改查其他来源"
+    },
+    {
+      "id": "P4-S6-D3",
+      "wave": "P4-W2",
+      "title": "东京・大手町站内 3D",
+      "executor": "Claude Opus 5.6",
+      "effort": "xhigh",
+      "trailer": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+      "branch": "claude/p4-hub-tokyo",
+      "worktree": "E:/Workteree/SENKIRO/p4-hub-tokyo",
+      "brief": "docs/dispatch/phase-4/s6-d-hubs.md",
+      "report": "docs/dispatch/reports/p4-hub-tokyo.md",
+      "depends_on": [
+        "P4-S6-A",
+        "P4-W0-R3"
+      ],
+      "owned_paths": [
+        "packages/data-stations/src/tokyo/**",
+        "packages/data-stations/src/tokyo.ts",
+        "packages/data-stations/tests/tokyo.test.ts",
+        "packages/data-stations/src/index.ts",
+        "packages/data-stations/package.json"
+      ],
+      "status": "planned",
+      "note": "都营页面是机器人验证，不绕过"
+    },
+    {
+      "id": "P4-S6-F",
+      "wave": "P4-W2",
+      "title": "六处枢纽接入网页，站内 3D 与实景站台互跳",
+      "executor": "Claude Opus 5.6",
+      "effort": "high",
+      "trailer": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+      "branch": "claude/p4-hubs-wiring",
+      "worktree": "E:/Workteree/SENKIRO/p4-hubs-wiring",
+      "brief": null,
+      "report": "docs/dispatch/reports/p4-hubs-wiring.md",
+      "depends_on": [
+        "P4-S6-D1",
+        "P4-S6-D2",
+        "P4-S6-D3",
+        "P3.5-3D-V3"
+      ],
       "owned_paths": [],
-      "status": "planned"
+      "status": "planned",
+      "note": "登记点见横滨报告 §4；跳转接口由 V3-W3 定"
+    },
+    {
+      "id": "P4-S6-G",
+      "wave": "P4-W2",
+      "title": "涩谷、池袋、品川、博多站内 3D",
+      "executor": "Claude Opus 5.6",
+      "effort": "high",
+      "trailer": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+      "branch": "claude/p4-hubs-tier0",
+      "worktree": "E:/Workteree/SENKIRO/p4-hubs-tier0",
+      "brief": null,
+      "report": "docs/dispatch/reports/p4-hubs-tier0.md",
+      "depends_on": [
+        "P4-S6-D3"
+      ],
+      "owned_paths": [],
+      "status": "planned",
+      "note": "分级标准新增的 S-Tier 0 枢纽，构内图来源待调研"
     },
     {
       "id": "P4-S6-E",
@@ -351,21 +477,46 @@
     {
       "id": "P4-S5-C",
       "wave": "P4-W2",
-      "title": "各类车系首款标杆与同族批产",
+      "title": "E233-0 与阪急 9300 两类标杆车",
       "executor": "Claude Opus 5.6",
       "effort": "xhigh",
       "trailer": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
-      "branch": "feat/p4-fleet-batch-1",
+      "branch": "claude/p4-fleet-batch-1",
       "worktree": "E:/Workteree/SENKIRO/p4-fleet-batch-1",
-      "brief": null,
+      "brief": "docs/dispatch/phase-4/s5-c-fleet-batch-1.md",
       "report": "docs/dispatch/reports/p4-fleet-batch-1.md",
       "depends_on": [
         "P4-S5-A",
         "P4-W0-R1"
       ],
+      "owned_paths": [
+        "packages/rail-3d-assets/blender-src/p4-fleet/common/**",
+        "packages/rail-3d-assets/blender-src/p4-fleet/e233-0/**",
+        "packages/rail-3d-assets/blender-src/p4-fleet/hankyu-9300/**",
+        "packages/rail-3d-assets/src/manifests/p4-fleet.ts",
+        "packages/rail-3d-assets/tests/p4-fleet*.test.ts"
+      ],
+      "status": "planned",
+      "note": "阪急启用清漆分支（README §7.1）；屏幕部分等 S5-A-R1 合入后照做"
+    },
+    {
+      "id": "P4-S5-C2",
+      "wave": "P4-W2",
+      "title": "N700S、225 系 100 番台与 E259",
+      "executor": "Claude Opus 5.6",
+      "effort": "high",
+      "trailer": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+      "branch": "claude/p4-fleet-batch-2",
+      "worktree": "E:/Workteree/SENKIRO/p4-fleet-batch-2",
+      "brief": null,
+      "report": "docs/dispatch/reports/p4-fleet-batch-2.md",
+      "depends_on": [
+        "P4-S5-C",
+        "P4-S5-A-R1"
+      ],
       "owned_paths": [],
       "status": "planned",
-      "note": "等 E235-1000 外观终审；涂装车系启用清漆分支（README §7.1）"
+      "note": "N700S 与 E259 缺驾驶室照片，开工前先补"
     },
     {
       "id": "P4-S7",
@@ -397,7 +548,7 @@
       "brief": null,
       "report": "docs/dispatch/reports/p4-fleet-batch-2.md",
       "depends_on": [
-        "P4-S5-C"
+        "P4-S5-C2"
       ],
       "owned_paths": [],
       "status": "planned",
