@@ -153,7 +153,7 @@ JR（字母是图上的电梯编号）：
 | 东武东上线 TJ01 | <https://www.tobu.co.jp/railway/guide/station/info/7105.html>；构内图 <https://www.tobu.co.jp/railway/guide/station/insidemap/?stationId=7105> | 图上无日期（`null`；图片文件名以 20231221 开头，只能当上传时间的线索） |
 | 西武池袋线 SI01 | <https://www.seiburailway.jp/railway/station/ikebukuro/>（图 `image/SI01_1.png`） | **2026.8.1** |
 
-另有豊島区自制的池袋站构内图（非运营商资料，未读）：<https://www.city.toshima.lg.jp/documents/3071/ekikounaib2f-b1-02_1.pdf>、<https://www.city.toshima.lg.jp/documents/3071/ekikounai-bi-b4-03_1.pdf>。
+另查到豊島区自制构内图的两个旧链接（非运营商资料），2026-12-23 请求均为 404：<https://www.city.toshima.lg.jp/documents/3071/ekikounaib2f-b1-02_1.pdf>、<https://www.city.toshima.lg.jp/documents/3071/ekikounai-bi-b4-03_1.pdf>。
 
 ### 2.2 番线
 
