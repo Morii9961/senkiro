@@ -68,7 +68,7 @@ Take the `lamp` colour from saloon photos of the train. The common value is the 
 
 `deck.from/to` bound the two-storey part. `inset` narrows every shared side fitting from the 2.95 m body. `side` holds the curved upper wall section, its windows and `jointFrom`, the height above the door pockets where the end closing plates start, `cover` the ribbed roof cowling, `skirt` the low tub, `floor` the three heights, `ceiling` both ceiling sections with lamps, metal panel and air slots, `ends.front/rear` the bulkhead, stair pivot, partition and end room (`service`, `washroom`) of each end, `rows` one entry per seat row.
 
-Optional parts, all used by `e233-0`: `cornice` runs a service unit above the windows and takes the lamps off the seat backs, `posts` puts grab posts at the aisle ends, `screen` {material, w, h, frame, dy, sign} builds one housing for the picture and the car marks, `ends.*.pocket` opens the partition for a sliding door, `ends.*.saloonEnd` moves the last wall of a side, and `skirt` {foot, head, end, hooks, vents} shapes a tub that narrows downwards.
+Optional parts, all used by `e233-0`: `cornice` {from, to, lift, vents, hooks} is a leaning band with air outlets and coat hooks above the upper windows, `posts` puts grab posts at the aisle ends, `screen` {material, w, h, frame, dy, sign} builds one housing for the picture and the car marks, `ends.*.pocket` opens the partition for a sliding door, `ends.*.saloonEnd` moves the last wall of a side, and `skirt` {low, top, foot, head, r, end} shapes a tub that narrows downwards.
 
 ## Screens
 
