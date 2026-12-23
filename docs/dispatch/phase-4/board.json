@@ -94,6 +94,57 @@
       "merge": "108c3c2"
     },
     {
+      "id": "P4-W0-R4",
+      "wave": "P4-W0",
+      "title": "首批照片缺口、关东与新干线车系实车资料",
+      "executor": "Claude Sonnet 5.6",
+      "effort": "high",
+      "trailer": "Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>",
+      "branch": "claude/p4-w0-fleet-east",
+      "worktree": "E:/Workteree/SENKIRO/p4-w0-fleet-east",
+      "brief": "docs/dispatch/phase-4/w0-r4-r5-fleet-research.md",
+      "report": "docs/dispatch/reports/p4-w0-fleet-east.md",
+      "depends_on": [],
+      "owned_paths": [
+        "docs/dispatch/phase-4/research/fleet-east.md"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "P4-W0-R5",
+      "wave": "P4-W0",
+      "title": "关西、中京与北海道车系实车资料",
+      "executor": "Claude Sonnet 5.6",
+      "effort": "high",
+      "trailer": "Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>",
+      "branch": "claude/p4-w0-fleet-west",
+      "worktree": "E:/Workteree/SENKIRO/p4-w0-fleet-west",
+      "brief": "docs/dispatch/phase-4/w0-r4-r5-fleet-research.md",
+      "report": "docs/dispatch/reports/p4-w0-fleet-west.md",
+      "depends_on": [],
+      "owned_paths": [
+        "docs/dispatch/phase-4/research/fleet-west.md"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "P4-W0-R6",
+      "wave": "P4-W0",
+      "title": "涩谷、池袋、品川、博多站内图来源",
+      "executor": "Claude Sonnet 5.6",
+      "effort": "high",
+      "trailer": "Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>",
+      "branch": "claude/p4-w0-hubs-tier0",
+      "worktree": "E:/Workteree/SENKIRO/p4-w0-hubs-tier0",
+      "brief": "docs/dispatch/phase-4/w0-r6-hub-research.md",
+      "report": "docs/dispatch/reports/p4-w0-hubs-tier0.md",
+      "depends_on": [],
+      "owned_paths": [
+        "docs/dispatch/phase-4/research/hubs-tier0.md"
+      ],
+      "status": "planned"
+    },
+    {
       "id": "P4-S1",
       "wave": "P4-W1",
       "title": "全国车站、市区町村与线路属性，PMTiles 管线，时刻表适配器",
@@ -295,27 +346,6 @@
       "merge": "fd4f517"
     },
     {
-      "id": "P4-S4",
-      "wave": "P4-W3",
-      "title": "通票地图、回本工作台、账户同步界面，行李与通票优先路线",
-      "executor": "Claude Opus 5.6",
-      "effort": "high",
-      "trailer": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
-      "branch": "feat/p4-pass-profile-ui",
-      "worktree": "E:/Workteree/SENKIRO/p4-pass-profile-ui",
-      "brief": null,
-      "report": "docs/dispatch/reports/p4-pass-profile-ui.md",
-      "depends_on": [
-        "P4-S2",
-        "P4-S3",
-        "P3.5-3D-V3"
-      ],
-      "owned_paths": [
-        "apps/web/src/features/{passes,profile}/**"
-      ],
-      "status": "planned"
-    },
-    {
       "id": "P4-S6-B",
       "wave": "P4-W3",
       "title": "重点城市 3D 瓦片编译与实景接入",
@@ -455,11 +485,12 @@
       "brief": null,
       "report": "docs/dispatch/reports/p4-hubs-tier0.md",
       "depends_on": [
-        "P4-S6-D3"
+        "P4-S6-D3",
+        "P4-W0-R6"
       ],
       "owned_paths": [],
       "status": "planned",
-      "note": "分级标准新增的 S-Tier 0 枢纽，构内图来源待调研"
+      "note": "分级标准新增的 S-Tier 0 枢纽，按 W0-R6 的建议拆单"
     },
     {
       "id": "P4-S6-E",
@@ -510,6 +541,28 @@
       "session": "local_46d81ed9-4516-4618-8865-1cdb2ee98ea2"
     },
     {
+      "id": "P4-S4",
+      "wave": "P4-W2",
+      "title": "通票地图、回本工作台、账户同步界面，行李与通票优先路线",
+      "executor": "Claude Opus 5.6",
+      "effort": "high",
+      "trailer": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+      "branch": "feat/p4-pass-profile-ui",
+      "worktree": "E:/Workteree/SENKIRO/p4-pass-profile-ui",
+      "brief": "docs/dispatch/phase-4/s4-pass-profile-ui.md",
+      "report": "docs/dispatch/reports/p4-pass-profile-ui.md",
+      "depends_on": [
+        "P4-S2",
+        "P4-S3"
+      ],
+      "owned_paths": [
+        "apps/web/src/features/{passes,profile,route,atlas}/**",
+        "packages/route-engine/**"
+      ],
+      "status": "planned",
+      "note": "不等 3D 合流提前开工，写区限制见派单书 §4"
+    },
+    {
       "id": "P4-S5-C2",
       "wave": "P4-W3",
       "title": "N700S、225 系 100 番台与 E259",
@@ -522,11 +575,12 @@
       "report": "docs/dispatch/reports/p4-fleet-batch-2.md",
       "depends_on": [
         "P4-S5-C",
-        "P4-S5-A-R1"
+        "P4-S5-A-R1",
+        "P4-W0-R4"
       ],
       "owned_paths": [],
       "status": "planned",
-      "note": "N700S 与 E259 缺驾驶室照片，开工前先补；先读电子屏手册（README §7.5）"
+      "note": "N700S 与 E259 的驾驶室照片由 W0-R4 补；先读电子屏手册（README §7.5）"
     },
     {
       "id": "P4-S7",
@@ -558,7 +612,9 @@
       "brief": null,
       "report": "docs/dispatch/reports/p4-fleet-batch-2.md",
       "depends_on": [
-        "P4-S5-C2"
+        "P4-S5-C2",
+        "P4-W0-R4",
+        "P4-W0-R5"
       ],
       "owned_paths": [],
       "status": "planned",

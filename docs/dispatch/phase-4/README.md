@@ -18,6 +18,9 @@
 | W0 | [P4-W0-R1](w0-r1-fleet-research.md) | 首批六款车型的实车照片、尺寸与席位来源 | Sonnet 5.6 · High | 无 |
 | W0 | [P4-W0-R2](w0-r2-fare-research.md) | 都区市内、途中下车、分割票条文与 8 款通票官方条款 | Sonnet 5.6 · High | 无 |
 | W0 | [P4-W0-R3](w0-r3-city-research.md) | 重点城市的 PLATEAU、GTFS/ODPT 许可与站内图来源 | Sonnet 5.6 · High | 无 |
+| W0 | [P4-W0-R4](w0-r4-r5-fleet-research.md) | 首批三款车的照片缺口，关东与新干线车系实车资料 | Sonnet 5.6 · High | 无 |
+| W0 | [P4-W0-R5](w0-r4-r5-fleet-research.md) | 关西、中京与北海道车系实车资料 | Sonnet 5.6 · High | 无 |
+| W0 | [P4-W0-R6](w0-r6-hub-research.md) | 涩谷、池袋、品川、博多站内图来源 | Sonnet 5.6 · High | 无 |
 | W1 | [P4-S1](s1-japan-tiles.md) | 全国车站、市区町村与线路属性，PMTiles 管线，时刻表适配器 | Opus 5.6 · High | 无 |
 | W1 | [P4-S2](s2-sync-backend.md) | Hono + Drizzle + Better Auth 后端与 HLC 幂等同步 | Opus 5.6 · XHigh | W0-S1 |
 | W1 | [P4-S3](s3-pass-longfare.md) | 都区市内、途中下车、分割票核验与 8 款通票回本引擎 | Opus 5.6 · XHigh | W0-S1、W0-R2 |
@@ -30,14 +33,14 @@
 | W2 | [P4-S6-D3](s6-d-hubs.md) | 东京・大手町站内 3D | Opus 5.6 · XHigh | S6-A |
 | W2 | [P4-S5-A-R1](s5-a-r1-displays.md) | E235-1000 方向幕与车内屏按实车重做 | Opus 5.6 · High | S5-A |
 | W2 | [P4-S5-C](s5-c-fleet-batch-1.md) | E233-0 与阪急 9300：不锈钢通勤车与涂装车两类标杆 | Opus 5.6 · XHigh | S5-A、W0-R1 |
-| W3 | P4-S4 | 通票地图、回本工作台、账户同步界面，行李与通票优先路线 | Opus 5.6 · High | S2、S3、3D V3 合流 |
+| W2 | [P4-S4](s4-pass-profile-ui.md) | 通票地图、回本工作台、账户同步界面，行李与通票优先路线 | Opus 5.6 · High | S2、S3 |
 | W3 | P4-S6-B | 重点城市 3D 瓦片编译与实景接入 | Opus 5.6 · High | S6-C、S6-E、3D V3 合流 |
 | W3 | P4-S6-F | 横滨与上述五处枢纽接入网页，站内 3D 与实景站台互跳 | Opus 5.6 · High | S6-D1–D3、3D V3 合流 |
-| W3 | P4-S6-G | 其余 S-Tier 0 枢纽站内 3D：涩谷、池袋、品川、博多 | Opus 5.6 · High | S6-D3 |
+| W3 | P4-S6-G | 其余 S-Tier 0 枢纽站内 3D：涩谷、池袋、品川、博多 | Opus 5.6 · High | S6-D3、W0-R6 |
 | W3 | P4-S6-E | 日本地下站台通用高精套件 | Opus 5.6 · High | S5-A、3D V3 合流 |
-| W3 | P4-S5-C2 | N700S、225 系 100 番台、E259 | Opus 5.6 · High | S5-C、S5-A-R1 |
+| W3 | P4-S5-C2 | N700S、225 系 100 番台、E259 | Opus 5.6 · High | S5-C、S5-A-R1、W0-R4 |
 | W3 | P4-S7 | 各社风格的三段式站台案内板与动态设施（总规划 Phase 4 任务 6） | Opus 5.6 · High | 3D V3 合流 |
-| W4 | P4-S5-D | 剩余车系批产 | Opus 5.6 · High | S5-C2 |
+| W4 | P4-S5-D | 剩余车系批产（含 C-Tier 1 需要的 323 系与 Y500 系） | Opus 5.6 · High | S5-C2、W0-R4、W0-R5 |
 | W4 | P4-EXIT | 全国制霸统计、全栈联调与 Exit Gate 4 | Opus 5.6 · XHigh | W2、W3 全部 |
 
 **并发不设上限**（Morii，2026-12-22）。前置已满足的单立即开工；没有派单书链接的单，由主控在前置落定后补写。
@@ -63,7 +66,7 @@
 1. **只在自己的工作树里工作**。所有命令用绝对路径或 `git -C <工作树>`；不推送、不动其他工作树（合入时例外，见第 11 条），不使用 `git stash`。工作树由主控加 `git worktree lock`；写完一段就提交，不攒未提交的内容。
 2. **只改派单书列出的 `ownedPaths`**。需要改别处时写进报告的 `## Contract Requests`，由主控处理。
 3. **禁改区**（3D V3 收口期间）：
-   - `packages/world-3d-runtime/**`、`packages/world-3d-renderer/**`、`apps/web/src/modules/rail-3d/**`、`apps/web/vite.config.ts`、`apps/web/package.json`
+   - `packages/world-3d-runtime/**`、`packages/world-3d-renderer/**`、`apps/web/src/modules/rail-3d/**`、`apps/web/vite.config.ts`、`apps/web/package.json`（P4-S4 例外：只加派单书写明的两行依赖）
    - `packages/rail-3d-assets/` 下的 `assets/glb/v3-*`、`blender-src/v3-fleet-station/**`、`src/manifests/v3-fleet-station.ts`、`tests/v3-fleet-station.test.ts`
    - `docs/dispatch/phase-3.5/**`、根目录配置与 `pnpm-lock.yaml`
 4. **依赖安装**：不新增依赖时用 `pnpm install --frozen-lockfile --prefer-offline --ignore-scripts`；新增包或依赖时用 `pnpm install --no-lockfile --prefer-offline --ignore-scripts`，锁文件由主控统一重锁。提交前确认 `pnpm-lock.yaml` 没有改动。
@@ -222,8 +225,8 @@ S6-C 由主控在 `fd4f517` 上复核（2026-12-23 11:00）：Biome 与 `turbo r
 2. 同一列车的所有屏幕显示同一趟真实存在的车。
 3. 车辆的画面写成 `displays.json`，GLB 只内嵌默认帧，运行时按区段和下一站轮换。做法由 P4-S5-A-R1 写进 `blender-src/p4-fleet/common/README.md`。
 4. 查不到实拍的画面不做，报告里写明缺哪几张。
-5. **必读**：[电子屏手册](../../3d-research/jp-led-signage-reference.md)（3D 线 `33a957e`，2026-12-23）。凡是含车型、站台或电子屏的派单书，「先读」一栏都要列它。它用来了解各社版式、用语和 8 条常见错误。
-6. 手册没有附照片或来源链接，不能当作出处。`displays.json` 的来源仍要填实拍；手册与实拍不一致时按实拍做，并在报告里记一条，由主控转给 3D 线。
+5. **必读**：[电子屏手册](../../3d-research/jp-led-signage-reference.md)（3D 线 `061be7a`，2026-12-23）。凡是含车型、站台或电子屏的派单书，「先读」一栏都要列它。它用来了解各社版式、用语和 8 条常见错误。
+6. 手册只有 E235-000 一节写明了所据的 Commons 实拍（该车的方向幕由 3D 线 V3-W3 改，P4 不碰）；其余各节没有附照片或来源，不能当作出处。`displays.json` 的来源仍要填实拍；手册与实拍不一致时按实拍做，并在报告里记一条，由主控转给 3D 线。
 
 目前已知的差异：
 
@@ -249,17 +252,19 @@ S6-C 由主控在 `fd4f517` 上复核（2026-12-23 11:00）：Biome 与 `turbo r
 
 供换主控时使用，启动提示词见 [COORD-START-PROMPT.md](COORD-START-PROMPT.md)。单元状态以 `board.json` 为准。
 
-截至 2026-12-23 中午：25 单里已合入 11 单；E235-1000 外观通过，方向幕退回重做。周额度 90%，Morii 会使用重置卡，要求不等重置继续派单。3D 线只差 V3-W3，已开工。
+截至 2026-12-23 中午：28 单里已合入 11 单，9 单施工中；E235-1000 外观通过，方向幕退回重做。Morii 已用重置卡，周额度从零开始。3D 线只差 V3-W3，因额度暂停在第一个里程碑，报告在 `feat/p35-3dv3-exit`。
 
-**正在施工**：P4-S5-A-R1、P4-S5-C、P4-S6-D1、P4-S6-D2、P4-S6-D3。会话编号见 `board.json`。
+P4-S4 原定等 3D 合流。核对后，3D 线的写区不含通票、账户与路线页面，所以提前开工，写区限制见派单书 §4。
+
+**正在施工**：P4-S5-A-R1、P4-S5-C、P4-S6-D1、P4-S6-D2、P4-S6-D3、P4-S4、P4-W0-R4、P4-W0-R5、P4-W0-R6。会话编号见 `board.json`。
 
 **下一步**
 
 | 单号 | 条件 | 派单书 |
 |---|---|---|
-| P4-S5-C2 | S5-C 与 S5-A-R1 合入；N700S、E259 先补驾驶室照片 | 未写 |
-| P4-S6-G | S6-D3 合入；四站的构内图来源还没有调研 | 未写 |
-| P4-S4、S6-B、S6-E、S6-F、S7 | 3D V3 合流 | 未写 |
+| P4-S5-C2 | S5-C、S5-A-R1 与 W0-R4 首次合入 | 未写 |
+| P4-S6-G | S6-D3 与 W0-R6 合入；按 W0-R6 的建议拆单 | 未写 |
+| P4-S6-B、S6-E、S6-F、S7 | 3D V3 合流 | 未写 |
 
 3D 线主控通知封板后，按 §5 合并一次，更新 `atlas-sources.mjs` 的 `roundThreeEnd` 与 `phaseFourSyncs`，再写依赖它的派单书。
 
