@@ -5,7 +5,7 @@
   "integration_branch": "integration/phase-4",
   "integration_worktree": "E:/SENKIRO/worktrees/integration-phase-4",
   "fork": "38ba910",
-  "updated_at": "2026-12-23T11:36:06+08:00",
+  "updated_at": "2026-12-23T12:01:33+08:00",
   "units": [
     {
       "id": "P4-W0-S1",
@@ -100,15 +100,17 @@
       "executor": "Claude Sonnet 5.6",
       "effort": "high",
       "trailer": "Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>",
-      "branch": "claude/p4-w0-fleet-east",
-      "worktree": "E:/Workteree/SENKIRO/p4-w0-fleet-east",
+      "branch": "claude/p4-w0-fleet-east-8da35c",
+      "worktree": "E:/Workteree/SENKIRO/p4-w0-fleet-east-8da35c",
       "brief": "docs/dispatch/phase-4/w0-r4-r5-fleet-research.md",
       "report": "docs/dispatch/reports/p4-w0-fleet-east.md",
       "depends_on": [],
       "owned_paths": [
         "docs/dispatch/phase-4/research/fleet-east.md"
       ],
-      "status": "planned"
+      "status": "in_progress",
+      "launch": "2ad3cac",
+      "session": "local_3ca869ce-9abf-4393-95b7-53e0ecc80ad5"
     },
     {
       "id": "P4-W0-R5",
@@ -117,15 +119,17 @@
       "executor": "Claude Sonnet 5.6",
       "effort": "high",
       "trailer": "Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>",
-      "branch": "claude/p4-w0-fleet-west",
-      "worktree": "E:/Workteree/SENKIRO/p4-w0-fleet-west",
+      "branch": "claude/p4-w0-fleet-west-d7c61a",
+      "worktree": "E:/Workteree/SENKIRO/p4-w0-fleet-west-d7c61a",
       "brief": "docs/dispatch/phase-4/w0-r4-r5-fleet-research.md",
       "report": "docs/dispatch/reports/p4-w0-fleet-west.md",
       "depends_on": [],
       "owned_paths": [
         "docs/dispatch/phase-4/research/fleet-west.md"
       ],
-      "status": "planned"
+      "status": "in_progress",
+      "launch": "2ad3cac",
+      "session": "local_83e82724-68cc-4ead-b705-280675ddfba7"
     },
     {
       "id": "P4-W0-R6",
@@ -134,15 +138,17 @@
       "executor": "Claude Sonnet 5.6",
       "effort": "high",
       "trailer": "Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>",
-      "branch": "claude/p4-w0-hubs-tier0",
-      "worktree": "E:/Workteree/SENKIRO/p4-w0-hubs-tier0",
+      "branch": "claude/p4-w0-hubs-tier0-1f9d13",
+      "worktree": "E:/Workteree/SENKIRO/p4-w0-hubs-tier0-1f9d13",
       "brief": "docs/dispatch/phase-4/w0-r6-hub-research.md",
       "report": "docs/dispatch/reports/p4-w0-hubs-tier0.md",
       "depends_on": [],
       "owned_paths": [
         "docs/dispatch/phase-4/research/hubs-tier0.md"
       ],
-      "status": "planned"
+      "status": "in_progress",
+      "launch": "2ad3cac",
+      "session": "local_34c7d66a-0aba-4137-a74d-3070bd11c6bd"
     },
     {
       "id": "P4-S1",
@@ -547,8 +553,8 @@
       "executor": "Claude Opus 5.6",
       "effort": "high",
       "trailer": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
-      "branch": "feat/p4-pass-profile-ui",
-      "worktree": "E:/Workteree/SENKIRO/p4-pass-profile-ui",
+      "branch": "claude/p4-pass-profile-ui-2a5664",
+      "worktree": "E:/Workteree/SENKIRO/p4-pass-profile-ui-2a5664",
       "brief": "docs/dispatch/phase-4/s4-pass-profile-ui.md",
       "report": "docs/dispatch/reports/p4-pass-profile-ui.md",
       "depends_on": [
@@ -559,8 +565,10 @@
         "apps/web/src/features/{passes,profile,route,atlas}/**",
         "packages/route-engine/**"
       ],
-      "status": "planned",
-      "note": "不等 3D 合流提前开工，写区限制见派单书 §4"
+      "status": "in_progress",
+      "note": "不等 3D 合流提前开工，写区限制见派单书 §4",
+      "launch": "2ad3cac",
+      "session": "local_fea34e0d-375f-41b0-be24-cfa31a53f176"
     },
     {
       "id": "P4-S5-C2",
