@@ -19,10 +19,12 @@ import { useAppSearch, useUpdateSearch } from '../../app/hooks.ts';
 import { JOURNEY_WEB } from '../../i18n/journey-web.ts';
 import { useShellSlots } from '../../slots/slots.tsx';
 import { useWebJourneyState } from '../journey/web-journey-state.ts';
+import type { PassPlan } from '../passes/pass-engine.ts';
 import type { OrdinaryFareInputs } from '../tickets-calc/OrdinaryFareResults.tsx';
 import { AreaComparison } from './AreaComparison.tsx';
 import { type FareView, ItineraryCard } from './ItineraryCard.tsx';
 import { ItineraryDetail } from './ItineraryDetail.tsx';
+import { AddToTrip, PreferenceBar, PreferenceNote } from './RoutePreference.tsx';
 import { itineraryToRideDrafts } from './ride-draft.ts';
 import styles from './route.module.css';
 import { isRouteServiceError } from './route-errors.ts';
@@ -43,6 +45,8 @@ import { errorText } from './use-route-plan.ts';
 
 export interface RouteResultsProps {
   result: RoutePlanResult;
+  /** Set when the itineraries are in the order of a preference instead of `sort`. */
+  preferred?: PassPlan | undefined;
   onOpenOrdinaryFare: (seed: OrdinaryFareInputs) => void;
 }
 
@@ -182,7 +186,7 @@ function useAlternativeFare(
   return routeService === undefined ? { status: 'ready', fare: null } : { status: 'repricing' };
 }
 
-export function RouteResults({ result, onOpenOrdinaryFare }: RouteResultsProps) {
+export function RouteResults({ result, preferred, onOpenOrdinaryFare }: RouteResultsProps) {
   const search = useAppSearch();
   const update = useUpdateSearch();
   const copy = ROUTE_COPY[search.lang];
@@ -193,6 +197,7 @@ export function RouteResults({ result, onOpenOrdinaryFare }: RouteResultsProps) 
   const seats = useSeatFares(result);
   const [planChanged, setPlanChanged] = useState(false);
   const sort = sortOf(search);
+  const showsSortNote = search.prefer === undefined && sort === 'step_free';
   const expanded = result.itineraries.find((itinerary) => itinerary.id === search.plan);
   const initialTicket = result.query.ticketType;
   const [ticketChoices, setTicketChoices] = useState<{
@@ -267,7 +272,7 @@ export function RouteResults({ result, onOpenOrdinaryFare }: RouteResultsProps) 
   };
 
   const chooseSort = (next: RouteSortStrategy) =>
-    update({ sort: next === 'fastest' ? undefined : next });
+    update({ sort: next === 'fastest' ? undefined : next, prefer: undefined, pass: undefined });
 
   return (
     <section className={styles.results} data-route-state="results">
@@ -277,7 +282,7 @@ export function RouteResults({ result, onOpenOrdinaryFare }: RouteResultsProps) 
         </h3>
         <fieldset
           className={styles.sortTabs}
-          aria-describedby={sort === 'step_free' ? sortNoteId : undefined}
+          aria-describedby={showsSortNote ? sortNoteId : undefined}
         >
           <legend className={styles.srOnly}>{copy.sort.label}</legend>
           {ROUTE_SORT_STRATEGIES.map((strategy) => (
@@ -285,7 +290,7 @@ export function RouteResults({ result, onOpenOrdinaryFare }: RouteResultsProps) 
               key={strategy}
               type="button"
               className={styles.sortTab}
-              aria-pressed={sort === strategy}
+              aria-pressed={search.prefer === undefined && sort === strategy}
               data-sort={strategy}
               title={strategy === 'step_free' ? copy.sort.stepFreeNote : undefined}
               onClick={() => chooseSort(strategy)}
@@ -294,7 +299,8 @@ export function RouteResults({ result, onOpenOrdinaryFare }: RouteResultsProps) 
             </button>
           ))}
         </fieldset>
-        {sort === 'step_free' ? (
+        <PreferenceBar />
+        {showsSortNote ? (
           <p id={sortNoteId} className={styles.sortNote} data-sort-note="step_free">
             {copy.sort.stepFreeNote}
           </p>
@@ -338,6 +344,11 @@ export function RouteResults({ result, onOpenOrdinaryFare }: RouteResultsProps) 
                 copy={copy}
                 pickedOrigin={pickedOrigin}
                 pickedDestination={pickedDestination}
+                preference={
+                  preferred === undefined ? null : (
+                    <PreferenceNote plan={preferred} position={position} lang={search.lang} />
+                  )
+                }
               />
               {isOpen ? (
                 <ItineraryDetail
@@ -372,6 +383,14 @@ export function RouteResults({ result, onOpenOrdinaryFare }: RouteResultsProps) 
                   onOpenTour={openTour}
                   recordLabel={JOURNEY_WEB[search.lang].recordRoute}
                   onRecordRide={(view) => recordRide(itinerary, view)}
+                  actions={
+                    <AddToTrip
+                      itinerary={itinerary}
+                      selection={seats.selection(itinerary)}
+                      query={result.query}
+                      lang={search.lang}
+                    />
+                  }
                   onOpenOrdinaryFare={() =>
                     onOpenOrdinaryFare({
                       from: itinerary.originStationId,

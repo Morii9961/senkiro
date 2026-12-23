@@ -11,7 +11,7 @@ import {
   type TicketType,
 } from '@senkiro/contracts';
 import { formatTemplate, ProvenanceTag, safeLineColor } from '@senkiro/ui-kit';
-import type { CSSProperties } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { type AtlasIndex, nameOf } from '../atlas/atlas-index.ts';
 import { RailLineSymbol, type SymbolLine } from '../official-symbols/rail-marks.tsx';
 import { formatYen, UnpricedFareReason } from './FareTree.tsx';
@@ -161,6 +161,8 @@ export interface ItineraryCardProps {
   /** The station the user picked, when the origin / destination is a single station. */
   pickedOrigin: string | null;
   pickedDestination: string | null;
+  /** What the chosen preference says about this itinerary (P4-S4). */
+  preference?: ReactNode;
 }
 
 export function ItineraryCard({
@@ -176,6 +178,7 @@ export function ItineraryCard({
   copy,
   pickedOrigin,
   pickedDestination,
+  preference,
 }: ItineraryCardProps) {
   const range =
     itinerary.duration.expectedMinutes !== null && itinerary.duration.maxMinutes !== null
@@ -246,6 +249,7 @@ export function ItineraryCard({
         ) : null}
       </ul>
       <FareSummary view={fare} ticket={ticket} lang={lang} copy={copy} />
+      {preference}
       <p className={styles.stepFree} data-step-free={String(itinerary.stepFree)}>
         <span className={styles.stepFreeMark} aria-hidden="true" />
         {stepFreeText(itinerary.stepFree, copy)}

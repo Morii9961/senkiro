@@ -32,6 +32,7 @@ import {
   ATLAS_BASEMAP_SOURCE,
   ATLAS_CJK_FONT_FAMILIES,
   ATLAS_CLICK_LAYERS,
+  type AtlasCoverage,
   type AtlasSelection,
   type AtlasSource,
   absoluteTileUrl,
@@ -57,6 +58,8 @@ export interface AtlasMapViewProps {
   lang: Locale;
   hiddenOperatorIds: readonly string[];
   selection: AtlasSelection;
+  /** What the rail pass on display covers (P4-S4). */
+  coverage?: AtlasCoverage | null;
   onStatus: (status: AtlasMapStatus, error?: string) => void;
   onPick: (pick: AtlasPick) => void;
   onChoose?: (choice: AtlasPendingChoice) => void;
@@ -219,6 +222,7 @@ export default function AtlasMapView({
   lang,
   hiddenOperatorIds,
   selection,
+  coverage = null,
   onStatus,
   onPick,
   onChoose,
@@ -298,6 +302,7 @@ export default function AtlasMapView({
         attribution,
         basemap,
         ...(kantoNames === undefined ? {} : { kantoNames }),
+        coverage,
       }),
     [
       theme,
@@ -310,6 +315,7 @@ export default function AtlasMapView({
       attribution,
       basemap,
       kantoNames,
+      coverage,
     ],
   );
   const latestStyle = useRef(style);

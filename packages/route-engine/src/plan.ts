@@ -9,9 +9,15 @@ import {
 import { serviceDate } from './calendar.ts';
 import { type FareCalculator, type ResolveFareProducts, toItinerary } from './itinerary.ts';
 import type { RouteNetwork } from './network.ts';
+import { compareByPreference, type RoutePreference } from './preference.ts';
 import { type Arrival, activeRuns, searchRoutes, stepFreeRank } from './search.ts';
 
 export interface RoutePlanOptions {
+  /**
+   * Ranks by what matters to this traveller instead of `query.sort`, and keeps the itineraries
+   * that are better in that respect although a faster one exists.
+   */
+  preference?: RoutePreference;
   fareCalculator?: FareCalculator;
   resolveFareProducts?: ResolveFareProducts;
 }
@@ -30,24 +36,32 @@ function timeRank(value: number | null) {
   return value ?? Number.POSITIVE_INFINITY;
 }
 
-function dominates(a: Arrival, b: Arrival, query: RouteQuery): boolean {
+function dominates(
+  a: Arrival,
+  b: Arrival,
+  query: RouteQuery,
+  preference: RoutePreference | undefined,
+): boolean {
   const aExpected = timeRank(a.frequency ? a.expected : a.latest);
   const bExpected = timeRank(b.frequency ? b.expected : b.latest);
-  const aAccess = query.sort === 'step_free' ? stepFreeRank(a.stepFree) : 0;
-  const bAccess = query.sort === 'step_free' ? stepFreeRank(b.stepFree) : 0;
+  const usesAccess = query.sort === 'step_free' || preference?.kind === 'luggage';
+  const aAccess = usesAccess ? stepFreeRank(a.stepFree) : 0;
+  const bAccess = usesAccess ? stepFreeRank(b.stepFree) : 0;
   return (
     aExpected <= bExpected &&
     a.rides <= b.rides &&
     Number(a.requiresSurcharge) <= Number(b.requiresSurcharge) &&
     aAccess <= bAccess &&
+    a.extraRides <= b.extraRides &&
     (aExpected < bExpected ||
       a.rides < b.rides ||
       a.requiresSurcharge !== b.requiresSurcharge ||
-      aAccess < bAccess)
+      aAccess < bAccess ||
+      a.extraRides < b.extraRides)
   );
 }
 
-function compare(query: RouteQuery, hasFare: boolean) {
+function compare(query: RouteQuery, hasFare: boolean, preference: RoutePreference | undefined) {
   return (a: RouteItinerary, b: RouteItinerary): number => {
     const transfers = a.transfers - b.transfers;
     const time = timeRank(a.duration.expectedMinutes) - timeRank(b.duration.expectedMinutes);
@@ -55,6 +69,9 @@ function compare(query: RouteQuery, hasFare: boolean) {
     const fare =
       timeRank(a.fare?.totalAmountYen ?? null) - timeRank(b.fare?.totalAmountYen ?? null);
     const fallback = time || min || transfers || fare || a.id.localeCompare(b.id);
+    if (preference !== undefined) {
+      return compareByPreference(preference, a, b) || fallback;
+    }
     if (query.sort === 'step_free') {
       return stepFreeRank(a.stepFree) - stepFreeRank(b.stepFree) || transfers || fallback;
     }
@@ -119,15 +136,27 @@ export function planRoute(
   const targets = new Set(toStationIndexes(reverse ? expandedOriginIds : expandedDestinationIds));
   const enabled = activeRuns(network, query, minute);
 
+  const { preference } = options;
+  const needsExtraTicket = preference?.kind === 'pass' ? preference.needsExtraTicket : undefined;
+
   const itineraries = new Map<string, RouteItinerary>();
   for (const start of starts) {
     const byTarget = new Map<number, Arrival[]>();
-    for (const found of searchRoutes(network, query, minute, start, targets, enabled)) {
+    const arrivals = searchRoutes(
+      network,
+      query,
+      minute,
+      start,
+      targets,
+      enabled,
+      needsExtraTicket,
+    );
+    for (const found of arrivals) {
       const group = byTarget.get(found.station) ?? [];
-      if (!group.some((other) => dominates(other, found, query))) {
+      if (!group.some((other) => dominates(other, found, query, preference))) {
         byTarget.set(
           found.station,
-          group.filter((other) => !dominates(found, other, query)).concat(found),
+          group.filter((other) => !dominates(found, other, query, preference)).concat(found),
         );
       }
     }
@@ -147,7 +176,7 @@ export function planRoute(
     }
   }
 
-  const sorter = compare(query, options.fareCalculator !== undefined);
+  const sorter = compare(query, options.fareCalculator !== undefined, preference);
   const ranked = [...itineraries.values()].sort(sorter);
   const selected = new Set<RouteItinerary>();
   const origins = new Set<SkId<'station'>>();
@@ -164,7 +193,8 @@ export function planRoute(
     selected.add(itinerary);
   }
 
-  const degraded = query.sort === 'cheapest' && options.fareCalculator === undefined;
+  const degraded =
+    preference === undefined && query.sort === 'cheapest' && options.fareCalculator === undefined;
   if (ranked.length === 0) {
     return result('NO_ROUTE', 'No route meets the query constraints.');
   }
