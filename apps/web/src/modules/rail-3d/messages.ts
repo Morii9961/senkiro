@@ -25,6 +25,7 @@ export interface World3dMessages {
   readonly resume: string;
   readonly rate: string;
   readonly quality: Record<'compat' | 'default' | 'high', string>;
+  readonly motionBlur: string;
   readonly footprints: string;
   readonly footprintsNone: string;
   readonly footprintsUnavailable: string;
@@ -97,6 +98,7 @@ export const WORLD_3D_MESSAGES: Record<Locale, World3dMessages> = {
     resume: '继续',
     rate: '倍率',
     quality: { compat: '兼容', default: '默认', high: '高档' },
+    motionBlur: '拖影',
     footprints: '我的足迹',
     footprintsNone: '本机没有这段线路的乘车记录',
     footprintsUnavailable: '无法读取本机记录',
@@ -179,6 +181,7 @@ export const WORLD_3D_MESSAGES: Record<Locale, World3dMessages> = {
     resume: '再開',
     rate: '倍率',
     quality: { compat: '互換', default: '標準', high: '高画質' },
+    motionBlur: 'モーションブラー',
     footprints: '自分の足跡',
     footprintsNone: 'この区間の乗車記録はこの端末にありません',
     footprintsUnavailable: '端末の記録を読み込めません',
@@ -268,6 +271,7 @@ export const WORLD_3D_MESSAGES: Record<Locale, World3dMessages> = {
     resume: 'Resume',
     rate: 'Rate',
     quality: { compat: 'Compatible', default: 'Default', high: 'High' },
+    motionBlur: 'Motion blur',
     footprints: 'My footprint',
     footprintsNone: 'No rides on this stretch are saved on this device',
     footprintsUnavailable: 'Saved rides cannot be read',

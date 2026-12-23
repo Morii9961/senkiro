@@ -17,6 +17,7 @@ import {
   GpuResourceRegistry,
   isZeroGpuResourceCounts,
   loadRealWorldPbrLibrary,
+  type MotionBlurPass,
   PhysicalAtmosphereAndHdriRig,
   type QualityTier,
   type RealWorldPbrLibrary,
@@ -81,6 +82,8 @@ export interface WorldRuntimeOptions {
   readonly startHubId?: string;
   readonly startMode?: SixViewMode;
   readonly reducedMotion?: boolean;
+  /** Smear of a rushing train or city on the `high` tier; off by default with reduced motion. */
+  readonly motionBlur?: boolean;
   readonly events?: WorldRuntimeEvents;
 }
 
@@ -98,6 +101,8 @@ export interface WorldSnapshot {
   readonly quality: QualityTier;
   readonly runRate: number;
   readonly paused: boolean;
+  /** Whether the `high` tier smears what rushes past. */
+  readonly motionBlur: boolean;
   readonly footprintsVisible: boolean;
   readonly footprintSpans: number;
   readonly telemetry: CabTelemetry;
@@ -144,6 +149,8 @@ const SKY_RADIUS_M = 9000;
 /** A flight between two stations is over well within this. */
 const HEADING_S = 8;
 const LAMP_GAIN = 4.2;
+/** Room a car takes up around its own axes, pantograph included. */
+const CAR_BOX = { halfLengthM: 10, halfWidthM: 1.52, bottomM: 0.2, topM: 5.4 } as const;
 /** Standing back from the door, so its frame and posts stay in the picture; the glass is at 1.43. */
 const DOOR_EYE_Z_M = 1.05;
 /** Wheel travel that narrows the default field of view from 64° to 52° at a door. */
@@ -240,6 +247,9 @@ export class WorldRuntime {
   #frameTarget: THREE.WebGLRenderTarget | undefined;
   #compiledTiles = -1;
   #ssr: ScreenSpaceReflectionPass | null = null;
+  #blur: MotionBlurPass | null = null;
+  #motionBlur = true;
+  readonly #velocity = new THREE.Vector3();
   #sky: AtmosphereRigUpdateResult;
   #quality: QualityTier;
   #hour: number;
@@ -420,6 +430,7 @@ export class WorldRuntime {
     this.#dummyCube = parts.dummyCube;
     this.#atmosphere = parts.atmosphere;
     this.#quality = parts.quality;
+    this.#motionBlur = options.motionBlur ?? !options.reducedMotion;
     this.#hour = options.localHour ?? 12;
     this.#month = options.month ?? 10;
     this.hubs = parts.world.hubs;
@@ -479,6 +490,7 @@ export class WorldRuntime {
           this.#frameTexture = handle.renderTargets[swaps % 2]?.texture;
           this.#frameTarget = handle.renderTargets[0];
           this.#ssr = handle.ssrPass;
+          this.#blur = handle.motionBlurPass ?? null;
           handle.ssrPass?.setSky(
             this.#atmosphere.skyGradient,
             this.#atmosphere.skyUniforms.uSunDirection,
@@ -644,6 +656,10 @@ export class WorldRuntime {
       this.#applyQuality();
       this.resize();
     }
+  }
+
+  setMotionBlur(on: boolean): void {
+    this.#motionBlur = on;
   }
 
   #applyQuality(): void {
@@ -814,6 +830,7 @@ export class WorldRuntime {
     stations.update(eye, dt, this.#hour, [run.approach()]);
     this.#updateCity(eye, dt);
     this.#updateLight(eye);
+    this.#updateMotion(eye);
 
     this.#compileAhead();
     this.#renderer.info.reset();
@@ -968,6 +985,40 @@ export class WorldRuntime {
     }
   }
 
+  /** The eye rides with the train in every view but the platform and the bird's eye. */
+  #updateMotion(eye: THREE.Vector3): void {
+    const { run, train } = this.#world;
+    const { cars } = run.kinematics;
+    if (!this.#blur) {
+      return;
+    }
+    // Through a curve the cars head different ways; the nearest one fills the picture.
+    let near: THREE.Matrix4 | null = null;
+    let nearest = Number.POSITIVE_INFINITY;
+    for (const { matrix } of cars) {
+      const d = this.#v.setFromMatrixPosition(matrix).distanceToSquared(eye);
+      if (d < nearest) {
+        nearest = d;
+        near = matrix;
+      }
+    }
+    if (!this.#motionBlur || run.paused || !near) {
+      this.#blur.setMotion(null);
+      return;
+    }
+    const { mode } = this.#six;
+    this.#blur.setMotion({
+      velocity: this.#velocity
+        .setFromMatrixColumn(near, 0)
+        .setLength(Math.max(1e-6, run.telemetry().speedKmh / 3.6)),
+      riding: this.#inspecting
+        ? this.#inspecting.subject !== 'board'
+        : mode !== 'platform_walk' && mode !== 'free_fly',
+      movers: train.cars.map((c) => c.group.matrix),
+      box: CAR_BOX,
+    });
+  }
+
   #updateLight(eye: THREE.Vector3): void {
     const world = this.#world;
     this.#atmosphere.skyMesh.position.copy(eye);
@@ -1098,6 +1149,7 @@ export class WorldRuntime {
       quality: this.#quality,
       runRate: run.rate,
       paused: run.paused,
+      motionBlur: this.#motionBlur,
       footprintsVisible: footprints.group.visible,
       footprintSpans: footprints.spans.length,
       telemetry: run.telemetry(),

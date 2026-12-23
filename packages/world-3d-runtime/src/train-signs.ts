@@ -144,25 +144,34 @@ function drawFront(
     c.fillText(service.lineNameJa, x, 188);
     return;
   }
-  c.fillStyle = service.lineColorHex;
-  c.fillRect(0, 244, FRONT.width, 12);
+  glow(s, service.lineColorHex, 0.27);
   c.fillStyle = WHITE;
-  c.font = `500 172px ${SIGN_FONT}`;
-  const width = fitText(c, direction.ja, 48, 186, 860);
+  c.font = `500 176px ${SIGN_FONT}`;
+  // The dot between two names is set narrow, so both names stay large.
+  let end = 20;
+  direction.ja.split('・').forEach((name, i) => {
+    if (i > 0) {
+      c.fillText('・', end - 52, 194);
+      end += 72;
+    }
+    end += fitText(c, name, end, 194, 420);
+  });
   if (direction.ja === '—') {
     return;
   }
-  c.fillStyle = AMBER;
-  c.font = `500 44px ${SIGN_FONT}`;
-  c.fillText('for', 72 + width, 92);
-  c.font = `500 72px ${SIGN_FONT}`;
-  c.fillText('方面', 68 + width, 182);
+  c.fillStyle = YELLOW;
+  c.font = `500 56px ${SIGN_FONT}`;
+  fitText(c, 'Bound for', end + 22, 92, 214);
+  c.font = `500 88px ${SIGN_FONT}`;
+  c.fillText('方面', end + 20, 192);
   const at = direction.en.lastIndexOf(' ') + 1;
   c.fillStyle = WHITE;
-  c.font = `500 92px ${SIGN_FONT}`;
-  const x = 68 + width + 176;
-  fitText(c, direction.en.slice(0, at).trim(), x, 102, FRONT.width - x - 36);
-  fitText(c, direction.en.slice(at), x, 206, FRONT.width - x - 36);
+  c.font = `500 96px ${SIGN_FONT}`;
+  c.textAlign = 'right';
+  const right = FRONT.width - 20;
+  const room = right - end - 250;
+  fitText(c, direction.en.slice(0, at).trim(), right, 98, room);
+  fitText(c, direction.en.slice(at), right, 194, room);
 }
 
 function drawSide(
@@ -172,7 +181,7 @@ function drawSide(
   frame: number,
 ): void {
   const { ctx: c } = s;
-  glow(s, service.lineColorHex, frame === 0 ? 0.34 : 0.16);
+  glow(s, service.lineColorHex, 0.35);
   c.textBaseline = 'alphabetic';
   c.textAlign = 'left';
   c.fillStyle = WHITE;
