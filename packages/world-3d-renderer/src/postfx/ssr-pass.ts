@@ -264,8 +264,10 @@ void main() {
     // A floor under a roof: only what is really seen in it, on top of its own colour.
     composited = baseColor.rgb + ssrColor * (ssrConfidence * reflWeight);
   } else if (uHasSky > 0.5) {
-    // Glass and water already show this sky; a hit takes its place.
-    composited = max(vec3(0.0), baseColor.rgb + (resolvedReflection - envFallback) * reflWeight);
+    // Glass and water already show this sky; a hit takes its place. A tilted pane may show a darker
+    // part of it than the flat normal here predicts, and must not be driven to black.
+    composited = max(
+      baseColor.rgb * 0.4, baseColor.rgb + (resolvedReflection - envFallback) * reflWeight);
   }
   gl_FragColor = vec4(composited, baseColor.a);
 }

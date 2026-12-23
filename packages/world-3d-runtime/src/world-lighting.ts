@@ -77,7 +77,9 @@ vec3 senkTrainSpill(vec3 p, vec3 n) {
   float off = max(0.0, abs(near.y + 2.4) - 0.6);
   float band = 1.0 / (1.0 + pow(off / (0.7 + 0.55 * d), 2.0));
   float facing = 0.2 + 0.8 * max(0.0, dot(n, normalize(near + vec3(0.0, 2.4, 0.0))));
-  float reach = smoothstep(1.3, 1.9, d) * (1.0 - smoothstep(16.0, 26.0, d)) / (1.0 + d * d / 12.0);
+  // The body stands in the way right above and below the windows, the wider the farther off.
+  float clear = smoothstep(1.3, 1.3 + max(0.6, 0.9 * off), d);
+  float reach = clear * (1.0 - smoothstep(16.0, 26.0, d)) / (1.0 + d * d / 12.0);
   return vec3(1.0, 0.95, 0.85) * (reach * band * facing);
 }
 `;

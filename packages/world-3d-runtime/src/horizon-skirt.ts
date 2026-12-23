@@ -192,8 +192,9 @@ function skirtMaterial(name: string, color: number, windows: boolean): THREE.Mes
     float near = 1.0 - smoothstep(0.8, 2.6, pixel);
     diffuseColor.rgb *= mix(0.86, mix(1.0, 0.35, pane), near);
     vec3 lamp = mix(vec3(1.0, 0.54, 0.22), vec3(1.0, 0.7, 0.41), step(0.5, fract(r * 7.0)));
-    // From afar single windows melt into the mean of the wall.
-    totalEmissiveRadiance += lamp * (uSenkNight * mix(0.022, step(r, 0.3) * pane * 0.27, near));
+    // From afar single windows melt into the mean of the wall, too faint to colour the night air.
+    totalEmissiveRadiance += mix(vec3(0.0052, 0.0044, 0.0046), lamp * (step(r, 0.3) * pane * 0.27), near)
+      * uSenkNight;
   }
 }`
           : '#include <emissivemap_fragment>',
