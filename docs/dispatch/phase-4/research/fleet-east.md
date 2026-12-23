@@ -2,7 +2,7 @@
 
 查阅日期统一为 **2026-12-23**。照片只在浏览器中查看，没有下载入库。本文补充 [首批资料](fleet-batch-1.md)，未写到的项目以首批资料为准。
 
-**进度**：首批三款缺口（第 1–3 节）已查完；第二批按第 4 节起逐款续写，已写到 第 5 节（E233-3000）。查不到的项标 `null`。
+**进度**：首批三款缺口（第 1–3 节）已查完；第二批按第 4 节起逐款续写，已写到 第 6 节（E353）。查不到的项标 `null`。
 
 链接核对：Commons 条目的作者与许可经 Commons API 返回。本文全部 URL 的请求结果见 [单元报告](../../reports/p4-w0-fleet-east.md)。
 
@@ -325,3 +325,73 @@ Commons 上没有看到完全正对的照片；完全正对用 §1.1 的 065（�
 - 默认画面：普通 小金井行，车次 **2548Y**（U626 编成）。出处是 [2026-04-16 的照片标题](https://commons.wikimedia.org/wiki/File:Treinstel_E233_U626_als_een_stoptrein_naar_Koganei_%28treinnummer%EF%BC%9A_2548Y%29_rijdt_in_de_bocht_tussen_Ikebukuro_en_%C5%8Ctsuka%2C_-16_april_2026_17%EF%BC%9A47.jpg)（トトト · CC BY-SA 2.1 JP；车次没有另对时刻表）。
 - 手册 §1.2 没有 E233-3000 条目；§1.2 的 E233-0「左色块 + 右大字」版式与 3000 实拍一致。
 - **开工判断：资料够建模**（与首批判断一致）。
+
+---
+
+# 6. JR 东日本 E353（特急あずさ・かいじ）
+
+依据：[日文维基](https://ja.wikipedia.org/wiki/JR%E6%9D%B1%E6%97%A5%E6%9C%ACE353%E7%B3%BB%E9%9B%BB%E8%BB%8A)（修订 111780145，CC BY-SA 4.0）与下列 Commons 实拍。
+
+## 6.1 尺寸与编组
+
+| 项目 | 值 |
+|---|---|
+| 车长 / 台车中心距 | 先头车 21,430 mm，中间车 20,500 mm / 14,150 mm |
+| 车宽 / 屋顶高 / 地板高 | 2,920 / 3,540 / 1,130 mm |
+| 最大高 | 空调上面 4,054；受电弓折叠 3,950；先头部 4,045 mm |
+| 轨距 | 1,067 mm |
+| 车门 | 照片中先头车每侧 1 处单开门；中间车逐车位置与门宽 `null` |
+| 轴距、轮径 | `null`（查过日文维基本车条目） |
+| 台车 | DT81、DT82A（动力），TR265、TR265A（拖车），轴梁式、带抗蛇行减振器 |
+| 车体 | 铝合金中空型材双层结构；先头构体为 FRP；高运转台（比客室高 1,350 mm） |
+| 车体倾斜 | 空气弹簧式 |
+| 编组 | 基本 9 両（4–12 号车，定员 524，含绿色车 30）+ 付属 3 両（1–3 号车，定员 150） |
+
+- 绿色车：9 号车。无双层车。
+- 受电弓 PS39 单臂：2 号车 2 台、5 号车 2 台（各有备用）、7 号车 1 台、10 号车 1 台。
+- 厕所：2、9 号车为无障碍厕所；另有多个车端厕所与洗面所。
+- 空调：AU738 集中式，每车 1 台（屋顶）。
+
+## 6.2 座席
+
+- 普通车：2+2 回转倾斜座，座距 960 mm；蓝色横纹面料、浅蓝头枕套。
+- 绿色车：2+2，座距 1,160 mm；暗红面料、粉色头枕套、红色通道地毯。
+- 量产车在 1、3、5、7、10、12 号车各少 1 组座位，改为大件行李架。
+- 轮椅位：10 号车靠 9 号车侧 2 处，2 号车亦有。
+- 座席上方有指定席状态灯（[实拍](https://commons.wikimedia.org/wiki/File:E353_Seat_Occupied_State_Lamp.jpg)，Kazehayashi · CC BY-SA 4.0）。
+
+## 6.3 外观
+
+阿尔卑斯白车身，上缘紫色（あずさバイオレット）细带；前面与车窗带为黑色，前面中央有「E353」标记，**没有前面行先屏**。白色与黑色部分为光面涂装（照片有清晰反光）。
+
+## 6.4 照片清单
+
+| 视角 | 文件 · 作者 · 许可 | 可见内容 |
+|---|---|---|
+| 斜前 | [新宿 S101](https://commons.wikimedia.org/wiki/File:Series_E353_S101_in_Shinjuku_Station_03.jpg) · Wikimizuki · CC BY-SA 4.0 | 前面、紫带、车门 |
+| 斜侧 | [付属编组](https://commons.wikimedia.org/wiki/File:JRE_Series-E353-S211_Fuji-kaiyu-15.jpg) · MaedaAkihiko · CC0 | 3 辆全长、窗分布、车底设备 |
+| 端部正侧 | [连结部](https://commons.wikimedia.org/wiki/File:SeriesE353-S210%EF%BC%8BS117_Train_coupling_part.jpg) · D.Rapid · CC BY-SA 4.0 | 两先头车侧面轮廓、贯通幌 |
+| 车顶 | [12 号车车顶](https://commons.wikimedia.org/wiki/File:JR_East_E353_rooftop_T%27c-8_20260307-IMG_1596.jpg)、[受电弓](https://commons.wikimedia.org/wiki/File:JR_East_E353_pantograph_PS39_M-14_20260307-IMG_1604.jpg) · SEMISAYAMASHI · CC BY-SA 4.0 | 空调鼓包、天线、弓与绝缘子 |
+| 客室 | [普通车](https://commons.wikimedia.org/wiki/File:JRE_Kuha-E352-9_Inside.jpg)、[绿色车](https://commons.wikimedia.org/wiki/File:JRE_Saro-E353-9_Inside.jpg) · MaedaAkihiko · CC BY-SA 4.0 | 见 6.2；白色天花、间接照明 |
+| 驾驶室 | `null` | 查过 Commons E353 分类（93 个文件）与车内子分类 |
+| 车底与转向架 | 只有斜侧照中的轮廓 | 同上 |
+
+## 6.5 侧面方向幕各帧
+
+黑底圆角全彩 LED。上行左端大号车号（蓝）、「特急」（红）、列车名与号数（白）；下行「指定席」（绿底白字）、行先（大字）。
+
+| 帧 | 内容 | 照片 · 作者 · 许可 |
+|---|---|---|
+| あずさ | 「8 特急 あずさ 81号 / 指定席 松　本」 | [松本](https://commons.wikimedia.org/wiki/File:JRE_Saha-E353-20_Outside-LED.jpg) · MaedaAkihiko · CC0 |
+| あずさ | 「4 特急 あずさ 5号 / 指定席 南小谷」 | [南小谷](https://commons.wikimedia.org/wiki/File:Series_E353_LED_Destination_display.jpg) · D.Rapid · CC BY-SA 4.0 |
+| かいじ | 「12 特急 かいじ 35号 / 指定席 甲　府」 | [甲府](https://commons.wikimedia.org/wiki/File:Series_E353-LED_Kaiji-35.jpg) · MaedaAkihiko · CC BY-SA 4.0 |
+| 英文（おうめ） | 「4 … LTD. EXPRESS OME 2 / for Shinjuku & Tokyo」 | [おうめ](https://commons.wikimedia.org/wiki/File:Ome-limited-express-e353-destination.jpg) · Meon43 · CC BY-SA 4.0 |
+
+轮换顺序与停留秒数 `null`。车内情报屏画面 `null`（客室照中端墙上方屏太小读不出）。
+
+## 6.6 手册、默认画面、开工判断
+
+- 发车标手册没有 E353 条目。
+- 默认画面：特急かいじ35号 甲府行 指定席（出自 2021 年实拍；**没有对现行时刻表**，建模前可改用现行车次）。
+- 与 R2 模板：单开门特急车，门、座席、车头、高运转台、车长都要另做。
+- **开工判断：外观与客室资料够建模**；缺驾驶室、车内屏画面、台车近照。
