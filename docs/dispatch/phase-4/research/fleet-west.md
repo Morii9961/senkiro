@@ -373,3 +373,149 @@
 ## 2.11 开工判断
 
 **可以开工**。外观、客室、座席、主要屏面都有照片和来源。缺：转向架三项尺寸、车顶空调台数与车顶正俯视、车底照片、普通车厢常规特急侧面屏实拍（可按前面屏配色做并标注「推定」）。
+
+---
+
+# 3. 近铁 80000 系「ひのとり」
+
+## 3.1 对建模最重要的发现
+
+1. **先头车是高地板（比平地板高 720 mm）的 Premium 车**，驾驶室全室非贯通，司机坐在大风挡下方，客室在其后上方可以看到前方。前面是上下两块风挡式的大玻璃。
+2. **金属红是 5 层涂装**（3 层金属红＋清漆），反射接近镜面，是本车外观的关键，清漆层必做。
+3. **前面没有任何种别/行先屏**，只有上下两排各 20 个的直线 LED 前照灯。
+4. 侧面只有号车兼行先的全彩 LED，列车名与列车番号是它的一个切换帧。
+5. 6 辆与 8 辆两种编组（8＋3 列）；默认做 6 辆。
+6. 侧面金色细带＋窗下红色渐疏细横线，车端有金色凤凰标与 `HINOTORI` 字样（商标性图案，是否进模型由主控定）。
+
+## 3.2 照片清单
+
+作者与许可按 Wikimedia Commons 页面元数据。
+
+| 角度 | 页面 | 作者 · 许可 | 看到的具体特征 |
+|---|---|---|---|
+| 正前 | [名古屋站正面](https://commons.wikimedia.org/wiki/File:Kintetsu_80000_series_Nagoya_Station_(49703548326).jpg) | Hiroaki Sakuma · CC BY-SA 2.0 | 上下两块大玻璃、上窗内两侧竖向灯条、下方一整条黑带内两排直线 LED、车钩收在凹槽内；无行先屏 |
+| 斜 45° | [走行中](https://commons.wikimedia.org/wiki/File:Kintetsu_Series80000_Hinotori-10.jpg) | MaedaAkihiko · CC BY-SA 4.0 | 流线形车头、深灰车顶罩从头部延续、金色细带、床下灰褐设备箱 |
+| 斜 45° | [HV52](https://commons.wikimedia.org/wiki/File:Kintetsu_Series80000-HV52_Hinotori-65.jpg) | MaedaAkihiko · CC0 | 高光金属红、窗下红色细横线向后渐疏、乘务门与竖扶手、HINOTORI 标 |
+| 正侧（长条） | [过道口侧面](https://commons.wikimedia.org/wiki/File:KINTETSU80000-Hinotori_side1.jpg) | Hinotori 80000 · CC BY-SA 4.0 | 两节衔接处：连续长条窗带、车端凤凰标、无裙板的床下 |
+| 侧面细部 | [标记与乘务门](https://commons.wikimedia.org/wiki/File:Kintetsu_80000_series_side_view_(49703547941).jpg) | Hiroaki Sakuma · CC BY-SA 2.0 | 镜面反射、金色凤凰＋`HINOTORI`、红细横线、金带 |
+| 台车 | [KD323](https://commons.wikimedia.org/wiki/File:KD323%E5%8F%B0%E8%BB%8A.jpg) | ちょろ · CC BY-SA 4.0 | 无摇枕空气弹簧台车、轴距短粗的侧梁、两侧减振器、灰褐色；旁边大型设备箱 |
+| 车顶（受电弓） | [PT-7126A](https://commons.wikimedia.org/wiki/File:%E8%BF%91%E9%89%8480000%E7%B3%BB%E3%83%91%E3%83%B3%E3%82%BF%E3%82%B0%E3%83%A9%E3%83%95.jpg) | ちょろ · CC BY-SA 4.0 | 单臂受电弓、黑色基座、车端位置 |
+| 驾驶室 | [运转台](https://commons.wikimedia.org/wiki/File:Kintetsu_80000_series_driver%27s_cab_(49703862567).jpg)；[全景](https://commons.wikimedia.org/wiki/File:%E8%BF%91%E9%89%8480000%E7%B3%BB%E9%9B%BB%E8%BB%8A%E3%81%AE%E9%81%8B%E8%BB%A2%E5%B8%AD.jpg) | Hiroaki Sakuma · CC BY-SA 2.0；ちょろ · CC BY-SA 4.0 | 酒红色台面、横轴双手柄、两块圆形指针表、右侧触摸屏、左侧听筒 |
+| 客室（Premium） | [80103 车内](https://commons.wikimedia.org/wiki/File:Kintetsu_Series80000-80103_Inside.jpg) | MaedaAkihiko · CC0 | 2＋1 米色真皮背壳座、红色地毯、玻璃行李架、天花中央整条发光 |
+| 客室（Regular） | [80203 车内](https://commons.wikimedia.org/wiki/File:Kintetsu_Series80000-80203_Inside.jpg) | MaedaAkihiko · CC0 | 2＋2 灰色条纹织物背壳座、灰紫头枕套带金色标、灰地板 |
+| 车内屏 | [Regular](https://commons.wikimedia.org/wiki/File:Kintetsu_80000_LCD_Regular.jpg)、[Premium](https://commons.wikimedia.org/wiki/File:Kintetsu_80000_LCD_Premium.jpg)、[1 号车屏](https://commons.wikimedia.org/wiki/File:%E8%BF%91%E9%89%84%E7%89%B9%E6%80%A5%E3%81%B2%E3%81%AE%E3%81%A8%E3%82%8A1%E5%8F%B7%E8%BB%8ALCD%E3%83%A2%E3%83%8B%E3%82%BF%E3%83%BC.jpg) | ちょろ · CC BY-SA 4.0；暇・カキコ · CC0 | 见 §3.8.3 |
+| 侧面方向幕 | [号车行先屏](https://commons.wikimedia.org/wiki/File:Kintetsu_80000_LED.jpg) | ちょろ · CC BY-SA 4.0 | 见 §3.8.2 |
+
+缺：车顶正俯视、车底逐箱。查过 Commons 分类 `Kintetsu 80000 series` 与 `Interiors of Kintetsu 80000 series` 全部文件名。
+
+## 3.3 尺寸
+
+来源：[百科] [日文维基 80000 系](https://ja.wikipedia.org/wiki/%E8%BF%91%E9%89%8480000%E7%B3%BB%E9%9B%BB%E8%BB%8A)（注《鉄道ファン》2020 年 4 月号及付图）。
+
+| 项目 | 值 |
+|---|---|
+| 轨距 | 1435 mm |
+| 全长（先头 / 中间） | 21600 / 20500 mm |
+| 车体长（先头 / 中间） | 21350 / 20000 mm |
+| 全宽 / 车体宽 | 2800 / 2790 mm |
+| 全高 / 车顶高 | 4135 / 3740 mm |
+| 受电弓折叠高 | 4150 mm |
+| 地板面高 | 1140 mm；高地板部 1860 mm |
+| 车门有效宽 | 900 mm（拉门） |
+| 编成长 | 6 辆 126 m，8 辆 168 m |
+| 座椅间距 | Premium 1300 mm，Regular 1160 mm |
+| 转向架中心距、固定轴距、车轮直径 | `null`（查过日文维基全文） |
+
+转向架：无摇枕，动力车 KD323、附随车 KD323A，带抗蛇行、轴箱、横向减振器与抗侧滚装置；Premium 车装全主动悬挂。车体普通钢。
+
+## 3.4 编组
+
+[百科]。名古屋方为 1 号车，大阪难波方为末号车。
+
+| 6 辆 | 形式 | 受电弓 | 定员 | 设备 |
+|---|---|---|---|---|
+| 1 | ク80600（Tc2） | — | 21 | Premium，咖啡角、厕所 |
+| 2 | モ80500（M3） | 1 | 52 | 长凳空间 |
+| 3 | モ80400（M2） | 1 | 52 | 自动贩卖机、原吸烟室（2024-03 废止） |
+| 4 | サ80300（T1） | — | 41（含轮椅 2） | 多功能厕所、AED |
+| 5 | モ80200（M1） | 1 | 52 | 长凳空间 |
+| 6 | ク80100（Tc1） | — | 21 | Premium，咖啡角、厕所 |
+
+8 辆在 3、4 号车间插入 モ80700（48 席，带受电弓和简易运转台）与 サ80800（40 席，厕所），定员 327；6 辆 239。全车指定席，无绿色车名称（用 Premium / Regular）。空调装在床下（Premium 车 2 台 CU7041A），**车顶没有大型空调罩**。
+
+## 3.5 席位
+
+沿用 S5-B 数据 `packages/rolling-stock/src/seat-layout/data/kintetsu-80000.ts`：Premium 2＋1、Regular 2＋2；Premium 依官方座席图，Regular 排布为推定。来源含 [近铁 FAQ](https://kintetsu-faq.dga.jp/faq_detail.html?id=1043) [厂]。注意该数据的 6、8 辆编组都缺 サ80300 一节（41 席车），建模前应以本节编组表为准，由 S5 线补齐。
+
+## 3.6 外观材质
+
+| 部位 | 观察与来源 |
+|---|---|
+| 车体 | 普通钢；金属红 3 层＋清漆，合计 5 层（[百科]，引《鉄道ファン》2020-04）。按 README §7.1 加强清漆层，低粗糙度、带金属颗粒感 |
+| 颜色 | [百科] 金属红 `#ad2320`，金带 `#c29d3b`（屏幕色值） |
+| 金带 | [照] 单条细带，贯穿车头到车尾，头部随前脸弧线上扬 |
+| 红细横线 | [照] 乘务门附近窗下一组细横线，向上渐细 |
+| 车头上部与车顶 | [照] 深灰/黑色罩体 |
+| 窗带 | [百科][照] 半透明黑涂装围框；车端妻面钢琴黑 |
+| 排障裙与床下 | [照] 车头下部红色导流裙；床下设备箱灰褐 |
+
+## 3.7 与 R2 模板的差异
+
+**可复用**：批处理/导出/审计、车门行程检查、单臂受电弓。
+
+**须重做**：高地板流线形先头车（双层前窗）、金属红清漆材质、连续长窗带车体、单门中间车、两种背壳座椅与开放式天花、横轴双手柄驾驶台、KD323 台车、前照灯点阵。
+
+## 3.8 电子屏
+
+### 3.8.1 前面
+
+**没有种别、行先显示**（[照] 多张正面照）。可发光的只有：下部两排直线 LED 前照灯，上部风挡两侧竖向灯条（[照] 前行端为白/琥珀色，尾端为红色）。
+
+### 3.8.2 侧面
+
+单块全彩 LED，黑底。实拍一帧（[照] [号车行先屏](https://commons.wikimedia.org/wiki/File:Kintetsu_80000_LED.jpg)，2020-12-28）：
+
+- 左：大号车数字 `5`，白色圆角方框。
+- 中上：`特急`，橙红底白字；中下：`全席指定`，白字。
+- 右：淡黄字两行右对齐 `ひのとり` ／ `14列車`。
+
+按 [百科]，它在「常规行先显示」与「列车名称＋列车番号」之间切换。行先帧（如 `名古屋`）和英文帧的实拍：`null`（查过 Commons 两个分类、站内搜索与两次网络检索）。停留时间：`null`。
+
+### 3.8.3 车内屏
+
+客室两端贯通门上方，2 屏并排（Regular 21.5 英寸，Premium 17.5 英寸），左侧另有点阵号车数字与厕所使用灯、禁烟标、摄像头标。[百科] 称日、英、中（简繁）、韩四语。
+
+实拍帧（[照] 名古屋行）：
+
+| 帧 | 左屏 | 右屏 |
+|---|---|---|
+| 次站（日/英） | `名古屋 ゆき`／`つぎは`／`名古屋` | `For Nagoya`＋蓝色站号 `E01`／`Next`／`Nagoya E01`；底部滚动文字 |
+| 车内设备图（日/中） | `名古屋 ゆき` | `開往 名古屋 E01`；两屏下半为全车设备示意（号车、厕所、AED、咖啡角） |
+| 设备图（英） | `大阪難波 行き` | `For Osaka-Namba A01` |
+
+底部一行滚动文字与设备图语言一致。页面停留时间：`null`。
+
+## 3.9 默认画面用的真实列车
+
+**名阪特急 ひのとり 14 列车，大阪难波 14:00 发 → 近铁名古屋 16:08 着**（平日）。
+
+- 途中：上本町 14:03、鹤桥 14:06、津 15:24。
+- 来源：[厂] [近铁官方名阪特急时刻表 PDF](https://www.kintetsu.co.jp/railway/Dia/pdf/A_osakanamba_nagoya.pdf)（「令和8年3月14日変更」，平日用）给出列车番号与时刻；[ひのとり官方页](https://www.kintetsu.co.jp/senden/hinotori/) 列出平日难波 14:00 为ひのとり。
+- 侧面实拍照片正好就是「ひのとり 14列車」。
+- 当天用 6 辆还是 8 辆：`null`；默认按 6 辆。
+- 各屏：侧面 `5｜特急 全席指定｜ひのとり 14列車`（5 号车按本车号替换）；车内 `名古屋 ゆき／For Nagoya`，次站帧 `津`（津的站号实拍没有，填屏前按近铁官方站号核对）。
+
+## 3.10 电子屏手册核对
+
+| 手册说法 | 结果 |
+|---|---|
+| §3 近铁 80000：金属红车身配高对比全彩 LED | **支持** |
+| 支持 `NONSTOP 名古屋`／`NONSTOP 大阪難波` | **没有找到照片**；且现行时刻表上全部名阪特急停津，默认画面不应出现「NONSTOP」 |
+| 号车、车名（`ひのとり`）高密度显示 | 支持（侧面屏） |
+| 特急橙/红 | 支持（80000 侧面屏为橙红底白字） |
+| 急行红（手册记在 8A 系条目下） | 旁证支持：近铁一般车前面种别灯箱的急行为红底白字（[照] [9020 系](https://commons.wikimedia.org/wiki/File:Kintetsu_9020_and_5800_series_Nara_Line_express_2014-01-25_(12364980433).jpg)，松原 誠 · CC BY 2.0） |
+| 快速急行颜色（手册未写） | 实拍有两种：奈良线系统 **蓝底白字**（[照] [三宫站](https://commons.wikimedia.org/wiki/File:Rapid_Express_bound_for_Nara_stopping_at_Sannomiya_Station_(Hanshin).jpg)，そらみみ · CC BY-SA 3.0）；大阪线 5820 系为 **红底白字**（[照] [DH51](https://commons.wikimedia.org/wiki/File:Kintetsu_5820_DH51_Rapid_Express.jpg)，KLDH · CC BY-SA 4.0）。80000 系本身只挂特急 |
+
+## 3.11 开工判断
+
+**可以开工**。外观、两种客室、驾驶室、台车、受电弓、车内屏都有清晰照片，主要尺寸齐。缺：转向架三项尺寸、车顶正俯视、侧面屏的行先帧与英文帧（默认只显示已见帧）。
