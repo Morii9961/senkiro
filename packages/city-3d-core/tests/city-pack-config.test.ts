@@ -1,7 +1,10 @@
+import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
+import { JAPAN_LINES } from '../../data-japan/src/lines.ts';
+import { JAPAN_STATIONS } from '../../data-japan/src/stations.ts';
 import {
   builtinCityPacks,
   CITY_TILE_SIZE_M,
@@ -28,21 +31,40 @@ function rawPack(file: string): Record<string, unknown> {
 }
 
 describe('built-in city packs', () => {
-  it('ships exactly the three reference configs and all of them validate', () => {
+  it('ships exactly the registered configs, in order, and all of them validate', () => {
     const ids = builtinCityPacks().map((p) => p.cityId);
-    expect(ids).toEqual(['tokyo-yamanote-west', 'osaka-umeda-loop', 'sapporo-chuo']);
-    const files = readdirSync(join(SRC_DIR, 'city-packs')).sort();
-    expect(files).toEqual([
-      'osaka-umeda-loop.json',
-      'sapporo-chuo.json',
-      'tokyo-yamanote-west.json',
+    expect(ids).toEqual([
+      'tokyo-yamanote-west',
+      'osaka-umeda-loop',
+      'sapporo-chuo',
+      'kyoto-station-shijo',
+      'yokohama-minatomirai',
+      'nagoya-meieki-sakae',
+      'osaka-namba',
     ]);
+    expect(new Set(ids).size).toBe(ids.length);
+    const files = readdirSync(join(SRC_DIR, 'city-packs')).sort();
+    expect(files).toEqual(ids.map((id) => `${id}.json`).sort());
+  });
+
+  // Hash of the parsed JSON, so checkout line endings do not matter.
+  it.each([
+    ['tokyo-yamanote-west', 'b1e7b20e495695ed12afb6000d25013be0a8a3da8e330a4bcb8500384d691ec7'],
+    ['osaka-umeda-loop', '2f31f06c93910b4ed2f06aa5a33c6c85893e18e5935c6783701dfb1a927fdba8'],
+    ['sapporo-chuo', 'dc532929097e1949196ce5d673fd2324066a3bc74a17cd2a79995d60913d74bf'],
+  ])('leaves the content of %s unchanged', (cityId, sha256) => {
+    const content = JSON.stringify(rawPack(`${cityId}.json`));
+    expect(createHash('sha256').update(content).digest('hex')).toBe(sha256);
   });
 
   it.each([
     ['tokyo-yamanote-west', 6677, 'IX'],
     ['osaka-umeda-loop', 6674, 'VI'],
     ['sapporo-chuo', 6680, 'XII'],
+    ['kyoto-station-shijo', 6674, 'VI'],
+    ['yokohama-minatomirai', 6677, 'IX'],
+    ['nagoya-meieki-sakae', 6675, 'VII'],
+    ['osaka-namba', 6674, 'VI'],
   ] as const)('%s is declared in EPSG:%i (zone %s)', (cityId, epsg, roman) => {
     const pack = getBuiltinCityPack(cityId);
     expect(pack.epsgZone).toBe(epsg);
@@ -91,6 +113,104 @@ describe('built-in city packs', () => {
 
   it('getBuiltinCityPack names the known packs when the id is unknown', () => {
     expect(() => getBuiltinCityPack('nagoya-meieki')).toThrow(/tokyo-yamanote-west/);
+  });
+});
+
+/** Metres between two anchors of a pack on its zone plane. */
+function anchorDistanceM(cityId: string, from: string, to: string): number {
+  const pack = getBuiltinCityPack(cityId);
+  const frame = createCityFrame(pack);
+  const [a, b] = [from, to].map((id) => {
+    const anchor = pack.stationHeroAnchors.find((candidate) => candidate.anchorId === id);
+    if (!anchor) {
+      throw new Error(`missing anchor ${id}`);
+    }
+    return frame.lonLatToJprcs(anchor.lonLat[0], anchor.lonLat[1]);
+  }) as [{ easting: number; northing: number }, { easting: number; northing: number }];
+  return Math.hypot(b.easting - a.easting, b.northing - a.northing);
+}
+
+const NATIONAL_REF_PACKS = [
+  'kyoto-station-shijo',
+  'yokohama-minatomirai',
+  'nagoya-meieki-sakae',
+  'osaka-namba',
+] as const;
+
+describe.each(NATIONAL_REF_PACKS)('%s against the national station catalogue', (cityId) => {
+  const pack = getBuiltinCityPack(cityId);
+  const stations = new Map(JAPAN_STATIONS.map((s) => [s.id, s]));
+  const lines = new Map(JAPAN_LINES.map((l) => [l.id, l]));
+
+  it('keeps the origin, hubs and anchors inside the bbox', () => {
+    const { west, south, east, north } = pack.bboxWgs84;
+    for (const [lon, lat] of [
+      pack.originLonLat,
+      ...pack.hubs.map((h) => h.lonLat),
+      ...pack.stationHeroAnchors.map((a) => a.lonLat),
+    ]) {
+      expect(lon).toBeGreaterThan(west);
+      expect(lon).toBeLessThan(east);
+      expect(lat).toBeGreaterThan(south);
+      expect(lat).toBeLessThan(north);
+    }
+  });
+
+  // Anchors and catalogue both use N02-25 platform midpoints; the catalogue rounds to 1e-5 degrees
+  // (about 1 m), so 5 m still tells apart the platforms of neighbouring lines.
+  it('resolves every stationRef to a station within 5 m', () => {
+    const frame = createCityFrame(pack);
+    for (const anchor of pack.stationHeroAnchors) {
+      if (anchor.stationRef === null) {
+        continue;
+      }
+      const station = stations.get(anchor.stationRef);
+      expect(station, anchor.stationRef).toBeDefined();
+      const [lon, lat] = station?.coordinates ?? [0, 0];
+      const a = frame.lonLatToLocal(anchor.lonLat[0], anchor.lonLat[1]);
+      const b = frame.lonLatToLocal(lon, lat);
+      expect(Math.hypot(b.east - a.east, b.north - a.north), anchor.anchorId).toBeLessThan(5);
+    }
+  });
+
+  it('runs each corridor through stations of its own line', () => {
+    for (const corridor of pack.railCorridors) {
+      expect(corridor.lineRefs).toHaveLength(1);
+      for (const anchorId of corridor.anchorSequence) {
+        const anchor = pack.stationHeroAnchors.find((a) => a.anchorId === anchorId);
+        const served = stations.get(anchor?.stationRef ?? '')?.lineIds ?? [];
+        const ids = served.flatMap((id) => [id, ...(lines.get(id)?.relatedLineIds ?? [])]);
+        expect(ids, `${corridor.corridorId} at ${anchorId}`).toContain(corridor.lineRefs[0]);
+      }
+    }
+  });
+});
+
+/**
+ * Operating kilometres between neighbouring stations. Kyoto and Kintetsu values are the ones in
+ * `data-kansai` (`operating-km.ts`); the others come from the station tables of the Japanese
+ * Wikipedia line articles (read 2026-12-23), whose totals agree with N02-25 track lengths.
+ *
+ * A straight chord is shorter than the track, so it may exceed the published figure only by its
+ * 0.1 km rounding, and may fall short by up to 30 %: curves (Minatomirai Line at Yokohama), plus
+ * platform midpoints that differ from the kilometre posts (Sennichimae Line at Namba, 25 %).
+ */
+describe('neighbouring anchors lie as far apart as the operating kilometres say', () => {
+  it.each([
+    ['kyoto-station-shijo', 'kyoto-subway', 'gojo', 1.0],
+    ['kyoto-station-shijo', 'gojo', 'shijo', 0.8],
+    ['kyoto-station-shijo', 'karasuma', 'kyoto-kawaramachi', 0.9],
+    ['yokohama-minatomirai', 'yokohama-minatomirai-line', 'shin-takashima', 0.8],
+    ['yokohama-minatomirai', 'shin-takashima', 'minatomirai', 0.9],
+    ['nagoya-meieki-sakae', 'nagoya-subway', 'fushimi', 1.4],
+    ['nagoya-meieki-sakae', 'fushimi', 'sakae', 1.0],
+    ['osaka-namba', 'sakuragawa', 'namba', 1.1],
+    ['osaka-namba', 'namba', 'nippombashi', 0.7],
+    ['osaka-namba', 'osaka-namba', 'kintetsu-nippombashi', 0.8],
+  ] as const)('%s: %s to %s is %f km', (cityId, from, to, km) => {
+    const chordKm = anchorDistanceM(cityId, from, to) / 1000;
+    expect(chordKm).toBeLessThan(km + 0.1);
+    expect(chordKm).toBeGreaterThan(km * 0.7);
   });
 });
 
@@ -228,7 +348,7 @@ describe('engine sources stay city-agnostic', () => {
   it('no TypeScript source outside the pack registry names a city, station or city coordinate', () => {
     const offenders: string[] = [];
     const cityWords =
-      /\b(tokyo|shinjuku|shibuya|harajuku|yamanote|osaka|umeda|sapporo|odori|kyoto|nagoya|fukuoka)\b|東京|新宿|渋谷|大阪|札幌/i;
+      /\b(tokyo|shinjuku|shibuya|harajuku|yamanote|osaka|umeda|sapporo|odori|kyoto|yokohama|minatomirai|nagoya|sakae|namba|fukuoka)\b|東京|新宿|渋谷|大阪|札幌|京都|横浜|名古屋|難波/i;
     const decimalCoord = /\b1[2-5]\d\.\d{3,}|\b[2-4]\d\.\d{4,}/;
     // The scanner itself must bite.
     expect(cityWords.test('if (cityId === "osaka") {}')).toBe(true);

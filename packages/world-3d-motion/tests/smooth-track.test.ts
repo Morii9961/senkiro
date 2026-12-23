@@ -229,8 +229,16 @@ describe('parabolic vertical curves', () => {
 describe('multi-city corridors (same code path, any JPRCS zone)', () => {
   const corridors = allCityCorridors();
 
-  it('builds Tokyo, Osaka and Sapporo corridors with continuous tangent and curvature', () => {
-    expect(corridors.map((c) => c.epsg).sort()).toEqual([6674, 6677, 6680]);
+  it('builds every built-in corridor with continuous tangent and curvature', () => {
+    expect(corridors.map((c) => [c.cityId, c.epsg])).toEqual([
+      ['tokyo-yamanote-west', 6677],
+      ['osaka-umeda-loop', 6674],
+      ['sapporo-chuo', 6680],
+      ['kyoto-station-shijo', 6674],
+      ['yokohama-minatomirai', 6677],
+      ['nagoya-meieki-sakae', 6675],
+      ['osaka-namba', 6674],
+    ]);
     for (const { track } of corridors) {
       expect(track.lengthM).toBeGreaterThan(500);
       expect(Math.abs(track.lengthM - track.diagnostics.rawLengthM) / track.lengthM).toBeLessThan(
