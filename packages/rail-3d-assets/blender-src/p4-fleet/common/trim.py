@@ -92,8 +92,15 @@ def door_button(m, x, s, y=2.05):
     m.box("amber", x, y + .115, s * 1.4733, .05, .062, .001)
 
 
+def patch(m, x, s, y, w, h, k="brushed"):
+    """Bare field in a painted band, around a sign or a loudspeaker."""
+    start = len(m.faces)
+    m.face(k, [(x + u * w / 2, y + v * h / 2, s * 1.4699) for u, v in ((-1, -1), (1, -1), (1, 1), (-1, 1))])
+    m.face_out(start, s)
+
+
 FITTINGS = {"doorLamp": door_lamp, "cock": cock, "jackCover": jack_cover, "speaker": speaker,
-            "pilot": pilot, "doorButton": door_button}
+            "pilot": pilot, "doorButton": door_button, "patch": patch}
 
 
 def sides(m, car, s, side):
@@ -185,6 +192,10 @@ def crew_recessed(m, spec, s):
     from body import side_window
     side_window(m, x, s, g["w"], zi + .031, g["h"], g["y"], g["r"], zi - .006, "dull", "cab_glass")
     zf = zi + .030
+    for k, v0, v1 in spec.get("bands", []):
+        for c, d in ((max(v0, low), min(v1, gy0)), (max(v0, gy1), min(v1, top))):
+            if d > c:
+                m.box(k, x, (c + d) / 2, s * (zi + .0285), lw - .012, d - c, .0012)
     hx = x + spec.get("handle", -.19)
     m.box("inox", hx, 1.80, s * zf, .062, .13, .008, .003, 3)
     m.tube("inox", rounded([(hx, 1.83, s * zf), (hx, 1.83, s * (zf + .042)), (hx + .13, 1.83, s * (zf + .042)), (hx + .13, 1.822, s * (zf + .03))], .02, 5), .011, 14)
