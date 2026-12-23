@@ -4,7 +4,7 @@
   "coordinator": "P3.5-3D-Coord (Gemini 4 Neon)",
   "integration_branch": "integration/phase-3.5-3d",
   "integration_worktree": "E:/SENKIRO/worktrees/integration-phase-3.5-3d",
-  "updated_at": "2026-12-22T13:10:00+08:00",
+  "updated_at": "2026-12-23T10:33:00+08:00",
   "multi_city_crs": "Japan Plane Rectangular CS I-XIX (EPSG:6669..6687) + CityPackConfig (Tokyo MVP -> Osaka/Sapporo/Kyoto/Nagoya/Fukuoka)",
   "architecture": "Option A (MIT jeantimex/tokyo multi-city offline compiler) + real Poly Haven PBR/HDRI (zero procedural noise silent fallback) + Ray-Boxed interior parallax + SSR + 6-dir 3D volumetric GI probes + CubeCamera PMREM + tokyo-subway-sim-13r smooth 6-view free camera & Float64 Gaussian track dynamics + Astra unified exterior/interior/cab trains",
   "units": [
@@ -83,7 +83,8 @@
       "worktree": "E:/Workteree/SENKIRO/p35-3dv3-vertical-slice",
       "brief": "docs/dispatch/phase-3.5/3d-v3/v3-w2-s1-vertical-slice.md",
       "report": "docs/dispatch/reports/p35-3dv3-vertical-slice.md",
-      "status": "released"
+      "head": "24e1934b82c7e0e9a14ec08223e6fd7fa364499a",
+      "status": "merged"
     },
     {
       "id": "P3.5-3D-V3-W3",
