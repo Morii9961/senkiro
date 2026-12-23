@@ -1,5 +1,5 @@
 import type { StationPlace } from '@senkiro/contracts';
-import { type Bounds, names, platformNames, track } from './hub-builder.ts';
+import { type Bounds, names, platformNames, track } from '../hub-kit/hub-builder.ts';
 import { kintetsuTransferHall } from './jr-central.ts';
 import { kintetsuLobby, kintetsuStreet } from './public.ts';
 import {

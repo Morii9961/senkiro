@@ -7,8 +7,8 @@ import type {
   Station,
   StationHubDataset,
 } from '@senkiro/contracts';
+import { names } from '../hub-kit/hub-builder.ts';
 import { aonami } from './aonami.ts';
-import { names } from './hub-builder.ts';
 import { jrCentral } from './jr-central.ts';
 import { kintetsu, kintetsuJr } from './kintetsu.ts';
 import { levels } from './levels.ts';

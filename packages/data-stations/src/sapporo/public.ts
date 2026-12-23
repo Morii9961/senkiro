@@ -1,5 +1,5 @@
 import type { FareZone } from '@senkiro/contracts';
-import { names } from '../nagoya/hub-builder.ts';
+import { names } from '../hub-kit/hub-builder.ts';
 import { eastConcourse, westConcourse } from './jr-hokkaido.ts';
 import { jrMap, jrNarrowing, jrTohoWay, sector } from './sources.ts';
 

@@ -1,4 +1,4 @@
-import { doors, names } from '../namba/hub-model.ts';
+import { doors, names } from '../hub-kit/hub-model.ts';
 import { jrCentralSquare, jrEastSquare, jrWestLobby } from './public.ts';
 import { accessGuide, cityMap, jrArticle, jrNews, osm, sector } from './sources.ts';
 

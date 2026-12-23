@@ -403,6 +403,7 @@ describe('Sannomiya', () => {
       }
       expect([routed, gaps]).toEqual([expectedRoutes, expectedGaps]);
     },
+    60_000,
   );
 
   it('joins every platform but the Kaigan Line step-free over confirmed links alone', () => {

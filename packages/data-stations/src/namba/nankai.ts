@@ -1,5 +1,5 @@
 import type { LocalizedNames, PlatformTrack, SkId } from '@senkiro/contracts';
-import { buffer, doors, names } from './hub-model.ts';
+import { buffer, doors, names } from '../hub-kit/hub-model.ts';
 import { eastConcourse } from './public.ts';
 import { cityMap, cityText, nankaiArticle, nankaiMap, osm, sector } from './sources.ts';
 

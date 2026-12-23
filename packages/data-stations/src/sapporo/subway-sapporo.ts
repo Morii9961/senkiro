@@ -1,5 +1,5 @@
 import type { FareZone } from '@senkiro/contracts';
-import { type Bounds, names, platformNames, track } from '../nagoya/hub-builder.ts';
+import { type Bounds, names, platformNames, track } from '../hub-kit/hub-builder.ts';
 import { southEast, southWest } from './public.ts';
 import {
   accessGuide,

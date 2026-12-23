@@ -7,7 +7,7 @@ import type {
   Station,
   StationHubDataset,
 } from '@senkiro/contracts';
-import { names } from '../namba/hub-model.ts';
+import { names } from '../hub-kit/hub-model.ts';
 import { hankyu, hanshin } from './hankyu-hanshin.ts';
 import { jrWest } from './jr-west.ts';
 import { kaigan, portLiner, seishin } from './kobe-city.ts';

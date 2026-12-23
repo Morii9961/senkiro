@@ -1,4 +1,4 @@
-import { buffer, doors, names } from '../namba/hub-model.ts';
+import { buffer, doors, names } from '../hub-kit/hub-model.ts';
 import { kaiganLobby, portLinerLobby, seishinEastLobby, seishinWestLobby } from './public.ts';
 import {
   accessGuide,

@@ -1,5 +1,5 @@
 import type { FareZone, PlatformTrack } from '@senkiro/contracts';
-import { type Bounds, names, type Point, platformNames, track } from '../nagoya/hub-builder.ts';
+import { type Bounds, names, type Point, platformNames, track } from '../hub-kit/hub-builder.ts';
 import { jrMap, jrPaid, jrPlatform11, lines, sector, wikipedia } from './sources.ts';
 
 export const jrHokkaido = sector([jrMap.id, jrPlatform11.id, wikipedia.id]);

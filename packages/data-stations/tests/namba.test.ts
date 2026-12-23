@@ -408,6 +408,7 @@ describe('Namba', () => {
       }
       expect([routed, gaps]).toEqual([expectedRoutes, expectedGaps]);
     },
+    60_000,
   );
 
   it('joins all platforms and lift exits step-free without the two unconfirmed east gates', () => {

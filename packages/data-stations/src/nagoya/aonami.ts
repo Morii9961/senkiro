@@ -1,4 +1,4 @@
-import { names, platformNames, track } from './hub-builder.ts';
+import { names, platformNames, track } from '../hub-kit/hub-builder.ts';
 import { taikoSouthHall } from './jr-central.ts';
 import { taikoSouthConcourse } from './public.ts';
 import { accessGuide, aonamiMap, jrMap, lines, sector, paid as zoneOf } from './sources.ts';
