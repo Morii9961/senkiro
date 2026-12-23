@@ -5,7 +5,7 @@
   "integration_branch": "integration/phase-4",
   "integration_worktree": "E:/SENKIRO/worktrees/integration-phase-4",
   "fork": "38ba910",
-  "updated_at": "2026-12-23T16:55:14+08:00",
+  "updated_at": "2026-12-23T17:10:30+08:00",
   "units": [
     {
       "id": "P4-W0-S1",
@@ -272,10 +272,12 @@
         "packages/rail-3d-assets/src/manifests/p4-fleet.ts",
         "packages/rail-3d-assets/tests/p4-fleet-spec.test.ts"
       ],
-      "status": "in_progress",
-      "note": "由 P4-S5-A 原会话返修",
+      "status": "merged",
+      "note": "资源包 2026.12.23-2；近景图已交 Morii 终审",
       "launch": "e74c274",
-      "session": "local_c5e179cc-bdba-4ff5-8ddd-edb2e6724feb"
+      "session": "local_c5e179cc-bdba-4ff5-8ddd-edb2e6724feb",
+      "head": "12d08ac",
+      "merge": "b747d20"
     },
     {
       "id": "P4-S5-B",
@@ -396,10 +398,12 @@
         "packages/data-stations/src/index.ts",
         "packages/data-stations/package.json"
       ],
-      "status": "in_progress",
-      "note": "函馆按分级标准不做站内 3D",
+      "status": "merged",
+      "note": "札幌按 2026-10-21 的施工期案内图；出口之间的地面道路没有资料，不相连",
       "launch": "e74c274",
-      "session": "local_873e935e-e770-4e1f-b285-8724c014067d"
+      "session": "local_873e935e-e770-4e1f-b285-8724c014067d",
+      "head": "4605afc",
+      "merge": "edbf821"
     },
     {
       "id": "P4-S6-D2",
