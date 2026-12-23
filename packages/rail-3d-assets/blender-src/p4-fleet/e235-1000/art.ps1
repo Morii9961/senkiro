@@ -1,6 +1,9 @@
 # Original printable graphics for E235-1000. No operator or maker logos. Atlas rectangles match spec.json.
-param([Parameter(Mandatory)][string]$OutputDir)
+# -FrameSheet <file> draws every frame of displays.json on one review sheet and stops.
+param([Parameter(Mandatory)][string]$OutputDir,[string]$FrameSheet)
 . (Join-Path $PSScriptRoot '../common/artkit.ps1')
+Read-Displays (Join-Path $PSScriptRoot 'displays.json')
+if($FrameSheet){Save-FrameSheet $FrameSheet; return}
 $rng=[Random]::new(1000)
 
 # Front panel, 2.72 m by 0.60 m: cream squares and blue squares swap roles at the middle row.
@@ -28,35 +31,9 @@ for($r=0;$r -lt 16;$r++){
 }
 Save-Art 'front'
 
-# Destination display. Tail-lamp blocks at both ends stay black here; they are geometry.
-New-Canvas 2048 336 '020405'
-Add-Block 330 34 330 268 '0b7a3c'
-Write-Centered '普通' 330 14 330 132 'ffffff'
-Write-Centered 'Local' 330 176 330 84 'ffffff'
-Add-Round 690 74 190 190 26 '2f6fd6'
-Add-Round 706 90 158 158 14 'ffffff'
-Write-Centered 'JO' 690 104 194 92 '15223a'
-Write-Centered '横須賀線' 900 8 800 142 'ffffff'
-Write-Centered 'Yokosuka Line' 900 176 800 86 'ffffff'
-foreach($i in 0..5){Add-Block 660 (276+$i*8) 1080 8 @('0a1a3a','10285c','173a86','1f4cae','2a5fd0','3a74ea')[$i]}
-Add-LedGrid 2048 336 8 '020405'
-Save-Art 'destination'
+# Every screen with text shows its default frame from displays.json. Tail-lamp blocks are geometry.
+Save-DefaultFrames
 
-New-Canvas 1024 256 '020405'
-Add-Block 14 26 300 204 '0b7a3c'
-Write-Centered '普通' 14 8 300 122 'ffffff'
-Write-Centered 'Local' 14 140 300 66 'ffffff'
-Write-Centered '横須賀線' 326 0 690 138 'ffffff'
-Write-Centered 'for Kurihama' 326 142 690 74 'ffffff'
-Add-LedGrid 1024 256 7 '020405'
-Save-Art 'side_led'
-
-New-Canvas 512 128 '050505'
-Write-Label '1611S' 34 -10 108 'ffd9a0'
-Add-LedGrid 512 128 6 '050505'
-Save-Art 'service_id'
-
-# Driver's display: pale green dials on black.
 function Add-Dial($x,$y,$d,$max,$step,$value,$unit){
     Add-Disc $x $y $d 'a9dcb4'
     Add-Disc $x $y ($d-12) 'bfe8c6'
@@ -72,73 +49,18 @@ function Add-Dial($x,$y,$d,$max,$step,$value,$unit){
     Add-Disc $x $y ($d*.09) '20302a'
     Write-Centered $unit ($x-100) ($y+$d*.27) 200 ($d*.07) '10281c'
 }
+# Left cab screen: two voltmeters, brake pressure, speed and one red lamp, as photographed.
 New-Canvas 1280 776 '0b0f0e'
 Add-Dial 200 170 230 2000 500 1500 'V'
-Add-Dial 470 170 230 120 30 100 'V'
-Add-Dial 300 530 410 1000 200 760 'kPa'
-Add-Dial 850 470 540 160 20 0 'km/h'
-Add-Block 1180 60 60 200 'd23a1e'
-foreach($i in 0..6){Add-Round (680+70*$i) 60 58 74 8 '24302e'}
-Write-Centered 'DEMO' 1120 690 150 44 'ffb343'
+Add-Dial 520 180 230 120 30 100 'V'
+Add-Dial 330 540 400 1000 200 760 'kPa'
+Add-Dial 890 500 500 160 20 0 'km/h'
+Add-Block 1040 70 84 130 'd23a1e'
 Save-Art 'speed'
 
-foreach($id in 'monitor','monitor_aux'){
-    New-Canvas 1280 776 '1b2a6a'
-    Add-Block 0 0 1280 84 '0d1540'
-    Write-Label $(if($id -eq 'monitor'){'運行情報   次駅  東京'}else{'車両状態   11両'}) 24 8 50 'ffffff'
-    Write-Label 'DEMO' 1100 14 44 'ffb343'
-    if($id -eq 'monitor'){
-        foreach($i in 0..5){
-            $y=108+$i*92
-            Add-Round 30 $y 760 80 8 '2c3f8c'
-            Write-Label @('東京','新橋','品川','西大井','武蔵小杉','新川崎')[$i] 50 ($y+4) 50 'ffffff'
-            Write-Label @('17:42','17:46','17:52','17:58','18:02','18:06')[$i] 520 ($y+4) 50 'e6f0ff'
-        }
-        foreach($i in 0..3){Add-Round 830 (108+$i*138) 420 122 12 @('4a5fb8','3b8a5c','4a5fb8','87642a')[$i]; Write-Centered @('案内放送','空調 自動','室内灯','列車番号')[$i] 830 (132+$i*138) 420 54 'ffffff'}
-    }else{
-        foreach($i in 0..10){
-            $x=30+$i*111
-            Add-Round $x 150 102 130 10 'c7d2e6'
-            Write-Centered "$(11-$i)" $x 160 102 60 '1b2a4a'
-            foreach($j in 0..3){Add-Block ($x+8+23*$j) 300 17 34 '6fe08a'}
-            Add-Block $x 360 102 (30+($i*37)%60) '4aa3e0'
-        }
-        Write-Label '戸閉   ブレーキ   力行' 30 500 60 'dfe8ff'
-        foreach($i in 0..5){Add-Round (30+205*$i) 620 190 110 12 '3a4f9c'}
-    }
-    foreach($i in 0..5){Add-Round (20+208*$i) 690 196 72 8 '31448f'; Write-Centered @('メニュー','運転','車掌','検修','記録','戻る')[$i] (20+208*$i) 698 196 40 'ffffff'}
-    Save-Art $id
-}
-
-# Saloon displays.
-New-Canvas 1280 720 'f4f6f8'
-Add-Block 0 0 1280 250 '1c2f6e'
-Write-Label 'ただいま' 30 6 50 'ffffff'
-Write-Label '東 京' 420 -4 190 'ffffff'
-Add-Round 250 50 130 160 16 '2f6fd6'; Write-Centered 'JO' 250 56 130 62 'ffffff'; Write-Centered '19' 250 122 130 70 'ffffff'
-Write-Label 'この電車は' 30 270 56 '1c2f6e'
-Add-Round 40 370 380 280 20 'ffffff'
-Add-Round 40 370 380 280 20 '0b7a3c'
-Write-Centered '普通' 40 370 380 150 'ffffff'; Write-Centered 'Local' 40 550 380 72 'ffffff'
-Write-Label '久里浜 ゆき' 460 360 132 '16202e'
-Write-Label 'for Kurihama' 470 550 92 '16202e'
-Save-Art 'lcd'
-New-Canvas 1280 720 'ffffff'
-Add-Block 0 0 1280 110 '1c2f6e'
-Write-Label '横須賀線・総武快速線' 30 10 70 'ffffff'
-Add-Block 60 330 1160 34 '2f5fc4'
-foreach($i in 0..8){
-    $x=100+$i*135
-    Add-Disc $x 347 54 '1c2f6e'; Add-Disc $x 347 34 $(if($i -eq 4){'ff5030'}else{'ffffff'})
-    $n=@('千葉','稲毛','津田沼','船橋','東京','新橋','品川','大船','久里浜')[$i]
-    Write-Centered $n ($x-90) 390 180 44 '16202e'
-    Write-Centered @('42','36','28','24','','3','9','43','70')[$i] ($x-60) 250 120 44 '2f5fc4'
-}
-Write-Centered '所要時間（分）' 0 560 1280 50 '55606e'
-Save-Art 'lcd_map'
-foreach($k in 0..3){
-    # Original travel posters in four palettes.
-    $p=@(@('0f5f78','f2c14e','f8f3e6'),@('b5452c','f4e3c1','2b2b33'),@('355e3b','e9d8a6','ffffff'),@('283a6b','f08a5d','fdf6ec'))[$k]
+foreach($k in 0..4){
+    # Original travel posters in five palettes.
+    $p=@(@('0f5f78','f2c14e','f8f3e6'),@('b5452c','f4e3c1','2b2b33'),@('355e3b','e9d8a6','ffffff'),@('283a6b','f08a5d','fdf6ec'),@('6a4c7d','f6c9a0','fff8ee'))[$k]
     New-Canvas 1280 720 $p[0]
     Add-Disc 960 250 300 $p[1]
     foreach($i in 0..5){
@@ -146,9 +68,9 @@ foreach($k in 0..3){
         $g.DrawBezier($pen,0,(430+50*$i),(380+40*$k),(300+44*$i),(720-50*$k),(600+30*$i),1280,(400+52*$i))
         $pen.Dispose()
     }
-    Write-Label @('海へ、ひと駅。','秋、鎌倉。','緑の半島','港のあかり')[$k] 50 40 118 $p[2]
-    Write-Label @('ONE STOP TO THE SEA','AUTUMN WALKS','GREEN PENINSULA','HARBOUR LIGHTS')[$k] 58 210 48 $p[2]
-    Save-Art @('lcd_ad','ad1','ad2','ad3')[$k]
+    Write-Label @('海へ、ひと駅。','秋、鎌倉。','緑の半島','港のあかり','朝の電車で')[$k] 50 40 118 $p[2]
+    Write-Label @('ONE STOP TO THE SEA','AUTUMN WALKS','GREEN PENINSULA','HARBOUR LIGHTS','THE MORNING TRAIN')[$k] 58 210 48 $p[2]
+    Save-Art @('lcd_ad','ad1','ad2','ad3','lcd_promo')[$k]
 }
 
 # Fabrics. Tiles repeat, so shapes that cross an edge are drawn again on the other side.
