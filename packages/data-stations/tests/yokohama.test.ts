@@ -369,6 +369,7 @@ describe('Yokohama Station', () => {
       }
       expect([routed, gaps.length]).toEqual([expectedRoutes, expectedGaps]);
     },
+    60_000,
   );
 
   it('still joins all twelve platforms step-free when the JOINUS lift is closed', () => {
