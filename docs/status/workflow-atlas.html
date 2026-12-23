@@ -622,8 +622,8 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
   </dialog>
   <script id="atlas-data" type="application/json">{
   "snapshot": {
-    "hash": "b6de8e5189e226ce712e4112675943e729afc592",
-    "date": "2026-12-23T10:01:19+08:00",
+    "hash": "453f3dbf81666c31f06161456a8ca8ce12a24a2e",
+    "date": "2026-12-23T11:00:50+08:00",
     "at": "2026-12-17T21:29:56+08:00",
     "summary": "Phase 3.5 第二轮 15 单已合入集成线，E1、E3、E4、E7、E10 已修复。余 7 个 E 项，另列 WebKit 图库风险与发布前验收。main 仍为 a489c20。",
     "path": "docs/status/project-status.json"
@@ -679,7 +679,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
     }
   ],
   "phaseFour": {
-    "updatedAt": "2026-12-23T09:27:21+08:00",
+    "updatedAt": "2026-12-23T11:00:47+08:00",
     "branch": "integration/phase-4"
   },
   "environment": "Blender 5.3.1 已装好并核对（E:\\Program Files\\Blender Foundation\\Blender 5.3）",
@@ -27397,14 +27397,42 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
             "insertions": 4,
             "deletions": 0
           }
+        },
+        {
+          "hash": "b4cea9aca687dae3c2aedee73922dc0f893e9d07",
+          "parents": [
+            "b6de8e5189e226ce712e4112675943e729afc592"
+          ],
+          "date": "2026-12-23T10:02:44+08:00",
+          "author": "Morii9961",
+          "subject": "docs(status): refresh the workflow atlas",
+          "shortstat": {
+            "files": 2,
+            "insertions": 216,
+            "deletions": 12
+          }
+        },
+        {
+          "hash": "453f3dbf81666c31f06161456a8ca8ce12a24a2e",
+          "parents": [
+            "fd4f517a55c0912abd79356c575efbbe337964bd"
+          ],
+          "date": "2026-12-23T11:00:50+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): record the city pack merge and prepare the coordinator handoff",
+          "shortstat": {
+            "files": 4,
+            "insertions": 61,
+            "deletions": 10
+          }
         }
       ],
       "signals": [],
       "milestones": [],
       "shortstat": {
-        "files": 75,
-        "insertions": 13315,
-        "deletions": 2206
+        "files": 81,
+        "insertions": 13592,
+        "deletions": 2228
       },
       "touched": [],
       "packages": [],
@@ -29429,11 +29457,11 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "phase": "P4",
       "lane": "parallel-7",
       "wave": "P4-W1",
-      "state": "running",
+      "state": "merged",
       "title": "京都、横滨、名古屋与大阪难波的 CityPackConfig",
       "branch": "claude/p4-city-packs-c1bdd7",
       "base": "462d069264ece8420f4752ac8066bba4e3e93783",
-      "declaredBase": null,
+      "declaredBase": "462d069264ece8420f4752ac8066bba4e3e93783",
       "worktree": "E:/Workteree/SENKIRO/p4-city-packs-c1bdd7",
       "crew": [
         "Claude"
@@ -29441,8 +29469,83 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "nextCrew": null,
       "relay": null,
       "starts": "462d069264ece8420f4752ac8066bba4e3e93783",
-      "merges": [],
-      "commits": [],
+      "merges": [
+        {
+          "hash": "fd4f517a55c0912abd79356c575efbbe337964bd",
+          "parents": [
+            "b4cea9aca687dae3c2aedee73922dc0f893e9d07",
+            "3539a2f3b79e8f308864fd13635a722025776cac"
+          ],
+          "date": "2026-12-23T10:57:32+08:00",
+          "author": "Morii9961",
+          "subject": "Merge P4-S6-C Kyoto, Yokohama, Nagoya and Namba city packs into integration/phase-4",
+          "kind": "unit",
+          "label": "京都、横滨、名古屋与大阪难波的城市包配置",
+          "packages": [
+            "city-3d-compiler",
+            "city-3d-core",
+            "world-3d-motion"
+          ]
+        }
+      ],
+      "commits": [
+        {
+          "hash": "2887d6ebb2f8ee97f365d4fd9aa1fe123a14b679",
+          "parents": [
+            "462d069264ece8420f4752ac8066bba4e3e93783"
+          ],
+          "date": "2026-12-23T09:39:25+08:00",
+          "author": "Morii9961",
+          "subject": "feat(p4-city-packs): add Kyoto, Yokohama and Nagoya city pack configs",
+          "shortstat": {
+            "files": 6,
+            "insertions": 1192,
+            "deletions": 12
+          }
+        },
+        {
+          "hash": "dc15715465f9c0b6a672074eea4e5cda4f8df013",
+          "parents": [
+            "2887d6ebb2f8ee97f365d4fd9aa1fe123a14b679"
+          ],
+          "date": "2026-12-23T09:39:55+08:00",
+          "author": "Morii9961",
+          "subject": "feat(p4-city-packs): add the Osaka Namba city pack config",
+          "shortstat": {
+            "files": 4,
+            "insertions": 315,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "973895987a4dcc8a77d45d5a2a2df3d771c11640",
+          "parents": [
+            "dc15715465f9c0b6a672074eea4e5cda4f8df013"
+          ],
+          "date": "2026-12-23T09:46:06+08:00",
+          "author": "Morii9961",
+          "subject": "fix(city-3d-compiler): send a client id without the project name",
+          "shortstat": {
+            "files": 1,
+            "insertions": 1,
+            "deletions": 1
+          }
+        },
+        {
+          "hash": "3539a2f3b79e8f308864fd13635a722025776cac",
+          "parents": [
+            "973895987a4dcc8a77d45d5a2a2df3d771c11640"
+          ],
+          "date": "2026-12-23T10:57:21+08:00",
+          "author": "Morii9961",
+          "subject": "docs(p4-city-packs): report sources, trial compiles and gaps",
+          "shortstat": {
+            "files": 1,
+            "insertions": 213,
+            "deletions": 0
+          }
+        }
+      ],
       "signals": [],
       "milestones": [
         {
@@ -29468,11 +29571,15 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
         }
       ],
       "shortstat": {
-        "files": 0,
-        "insertions": 0,
-        "deletions": 0
+        "files": 12,
+        "insertions": 1721,
+        "deletions": 13
       },
-      "touched": [],
+      "touched": [
+        "city-3d-compiler",
+        "city-3d-core",
+        "world-3d-motion"
+      ],
       "packages": [],
       "owned": [
         "`packages/city-3d-core/src/city-packs/**`",
@@ -29498,6 +29605,10 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
         {
           "path": "docs/dispatch/phase-4/s6-c-city-packs.md",
           "label": "派单书"
+        },
+        {
+          "path": "docs/dispatch/reports/p4-city-packs.md",
+          "label": "交接报告"
         },
         {
           "path": "docs/dispatch/phase-4/BOARD.md",
@@ -29603,7 +29714,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
           "path": "docs/dispatch/phase-4/board.json"
         },
         {
-          "text": "地下站场使用 S6-E 套件（README §7.2）",
+          "text": "地下站场使用 S6-E 套件（README §7.2）；横滨不能用 --scope bbox（README §6 遗留 13）",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
@@ -41118,6 +41229,117 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
         "world-3d-renderer"
       ],
       "validation": null
+    },
+    {
+      "hash": "b4cea9aca687dae3c2aedee73922dc0f893e9d07",
+      "label": "docs(status): refresh the workflow atlas",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-23T10:02:44+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "fd4f517a55c0912abd79356c575efbbe337964bd",
+      "label": "京都、横滨、名古屋与大阪难波的城市包配置",
+      "phase": "P4",
+      "unitId": "P4-S6-C",
+      "date": "2026-12-23T10:57:32+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "453f3dbf81666c31f06161456a8ca8ce12a24a2e",
+      "label": "docs(phase-4): record the city pack merge and prepare the coordinator handoff",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-23T11:00:50+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer"
+      ],
+      "validation": null
     }
   ],
   "matrix": [
@@ -41298,8 +41520,8 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
     }
   ],
   "kpis": {
-    "commits": 986,
-    "merges": 128,
+    "commits": 992,
+    "merges": 129,
     "relays": 19,
     "parallelMean": 3,
     "parallelPeak": 4
