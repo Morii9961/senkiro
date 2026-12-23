@@ -1,9 +1,9 @@
 # Dispatch Report — p4-w0-fleet-east（P4-W0-R4）
 
-- **Status**: 第一批 `READY_FOR_MERGE`（N700S、225-100、E259 缺口）。第二批（Y500、E233-3000、E353、E5/H5、东京 Metro 17000/18000/2000、东急 2020、小田急 70000）**未开始**
+- **Status**: `READY_FOR_MERGE`。第一批（N700S、225-100、E259 缺口）已合入 `9463714`；第二批（Y500、E233-3000、E353、E5/H5、东京 Metro 17000/18000/2000、东急 2020、小田急 70000）已写完
 - **Branch**: `claude/p4-w0-fleet-east-8da35c`
 - **Base Commit**: `2ad3cac`
-- **Head Commit**: 资料内容止于 `11448c2`；本报告是其后的提交
+- **Head Commit**: 资料内容止于 `d31770c`；本报告是其后的提交
 - **Model Used**: Claude Sonnet 5.6
 
 ## 1. Owned Paths Check
@@ -16,13 +16,27 @@
 
 - [x] N700S 缺口（`0f4d5a4`）
 - [x] 225-100、E259 缺口（`11448c2`）
-- [ ] 关东与新干线其余车型
+- [x] Y500（`29c1dca`）、E233-3000（`af7bf0c`）、E353（`851b959`）、E5/H5（`f790508`）
+- [x] 17000（`61af512`）、18000（`6f4864d`）、2000（`81e6fa0`）
+- [x] 东急 2020（`b3e9d48`）、小田急 70000（`28404e1`）、视角总表（`b916496`、`d31770c`）
 
 | 车型 | 开工判断 | 仍为 `null` |
 |---|---|---|
 | N700S | 够建模 | 量产车驾驶室实拍、こだま与自由席侧屏帧、轮换秒数、默认车次 |
 | 225-100 | 够建模 | 100 番台专属运转台照（用 0 番台照片 + 文字差异）、车顶正上方照、100 番台侧屏实拍、车次号 |
 | E259 | 可开工，缺两项 | 驾驶室照片、成田エクスプレス 侧屏行先帧、现行 N'EX 车内画面 |
+
+| Y500 | 够建模 | 驾驶室、车底、门宽与台车尺寸 |
+| E233-3000 | 够建模 | 行先单帧、轮换秒数 |
+| E353 | 外观与客室够建模 | 驾驶室、车内屏画面、台车近照 |
+| E5 / H5 | 外观与客室够建模 | 驾驶室、车顶、转向架、座距 |
+| 17000 / 18000 / 2000 | 够建模 | 驾驶室、车底 |
+| 东急 2020 | 够建模 | 驾驶室、车底、侧屏实拍 |
+| 小田急 70000 | 外观与客室够建模 | **屏幕实拍帧**、运转室 |
+
+**订正首批资料**：E233-3000 门上车内屏是点阵 LED，不是液晶（`fleet-batch-1.md` §4.2 不在本单写入范围，订正写在 `fleet-east.md` §5.1）。
+
+**第二批偏离**：只查了日文维基与 Commons 分类，没有逐车查链接级来源；多数车的正前、正侧为 `null`（见 §13）；默认车次只有 E233-3000 带车次号，各车都没有对官方时刻表。
 
 **与发车标手册的差异**（给 3D 线）
 
@@ -39,7 +53,7 @@
 - しおさい侧屏与现行车内屏、尾久公开照片、N700S 驾驶台只有链接级来源（版权归原站）。
 - 照片在内置浏览器中查看，没有下载入库。
 - 一张图片首次请求返回 502，重试返回 200。
-- 上游会话额度两次中断，分段提交。
+- 会话额度中断过，分段提交。
 
 ## 3. Verification Results (Real Runs Only)
 
@@ -62,14 +76,14 @@
 
 ## 6. Resume Instructions
 
-从 Y500 系开始，在 `fleet-east.md` 末尾续写，每款一次提交。
+不适用。可继续补的项见 `fleet-east.md` §13。
 
 ## 7. 已运行的检查
 
-- 文档内全部 http(s) 链接逐个请求（2026-12-23，一次性脚本，仓外，客户端标识 `research-client/1.0`）：56 个，状态如下。
+- 文档内全部 http(s) 链接逐个请求（2026-12-23，一次性脚本，仓外，客户端标识 `research-client/1.0`）：去重 146 个，146 个返回 200。
 - `git log -1 --format="%(trailers:unfold)"`：提交后运行，只有一行署名。
 - `pnpm install --frozen-lockfile --prefer-offline --ignore-scripts`（本工作树，`pnpm-lock.yaml` 未变）→ 完成。
-- `pnpm check`（本工作树）→ Exit `0`，27/27 任务成功。
+- `pnpm check`（本工作树）→ Exit `0`，27/27 任务成功（第一批、第二批合入前各运行一次）。
 - 本工作树未运行 `pnpm test`、`pnpm build`（本单只改文档）；合入后在集成树运行。
 
 ## 8. 链接请求结果（2026-12-23）
@@ -132,3 +146,93 @@
 | 200 | <https://commons.wikimedia.org/wiki/File:Location_indicator_E259.JPG> |
 | 200 | <https://commons.wikimedia.org/wiki/File:LCD_JR_E259.JPG> |
 | 200 | <https://commons.wikimedia.org/wiki/File:JR_East_E259_Information_monitor.jpg> |
+| 200 | <https://ja.wikipedia.org/wiki/%E6%A8%AA%E6%B5%9C%E9%AB%98%E9%80%9F%E9%89%84%E9%81%93Y500%E7%B3%BB%E9%9B%BB%E8%BB%8A> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Yokohama-Series-Y502.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Yokohama-Kosoku-Y500.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:YOKOHAMA_MINATOMIRAI_Rwy_Y500series_Y517F_arriving_at_Shin-Takashima_station.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Y504-side-tsunashima.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Yokohama_Y500_kurumaisu_pictogram.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Yokohama-Minatomirai-Y500-pantograph.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Yokohama_Minatomirai_Railway_Y500_syanai.JPG> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Yokohama-Minatomirai-Y500-interior.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Y500_full_color_LED.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Minatomirai_LCD_Y517.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Minatomirai_Line_Y500_inside_LCD.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:YMR_seriesY500_information_LCD.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Yokohama_Minatomirai_Railway_Y500_information_display_001.JPG> |
+| 200 | <https://commons.wikimedia.org/wiki/File:JR_East_E233-3000_-_inside_-_sep_18_2016.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:JRE_E233-3000_Door-LED.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Series-E233-3000_Inside_Display.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:JRE_E233-3000_LED.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:JRE_E233-3000_LED_Utsunomiya_Line.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:JRE_seriesE233train_type3000_LEDdirectioninfomationboard_forkuroiso.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Ueno_tokyo_line_E233_the_front_indicate.JPG> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Series-E233-3000-E11.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Series-E233-3000-E6.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:JR_East_E233_pantograph_PS33D_M3403_20260213-IMG_1227.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Treinstel_E233_U626_als_een_stoptrein_naar_Koganei_%28treinnummer%EF%BC%9A_2548Y%29_rijdt_in_de_bocht_tussen_Ikebukuro_en_%C5%8Ctsuka%2C_-16_april_2026_17%EF%BC%9A47.jpg> |
+| 200 | <https://ja.wikipedia.org/wiki/JR%E6%9D%B1%E6%97%A5%E6%9C%ACE353%E7%B3%BB%E9%9B%BB%E8%BB%8A> |
+| 200 | <https://commons.wikimedia.org/wiki/File:E353_Seat_Occupied_State_Lamp.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Series_E353_S101_in_Shinjuku_Station_03.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:JRE_Series-E353-S211_Fuji-kaiyu-15.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:SeriesE353-S210%EF%BC%8BS117_Train_coupling_part.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:JR_East_E353_rooftop_T%27c-8_20260307-IMG_1596.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:JR_East_E353_pantograph_PS39_M-14_20260307-IMG_1604.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:JRE_Kuha-E352-9_Inside.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:JRE_Saro-E353-9_Inside.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:JRE_Saha-E353-20_Outside-LED.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Series_E353_LED_Destination_display.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Series_E353-LED_Kaiji-35.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Ome-limited-express-e353-destination.jpg> |
+| 200 | <https://ja.wikipedia.org/wiki/%E6%96%B0%E5%B9%B9%E7%B7%9AE5%E7%B3%BB%E3%83%BBH5%E7%B3%BB%E9%9B%BB%E8%BB%8A> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Shinkansen_H5_Hokkaido%2BHayabusa_logo_%2830701758971%29.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:E5_Shinkansen_Ordinary_Class_Interior.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:E5_Shinkansen_Green_Class_Interior_2.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Series_E5_Gran-class-seat.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:H525-102_inside_20160406.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:H5%E3%83%BBH514-3.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Series-E5-U2_Hayabusa-30.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Shinkansen_E5_at_Nasu-Shiobara_Station.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:H5-Hayabusa.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:H5%E7%B3%BB_H1%E7%B7%A8%E6%88%90_%E4%BB%99%E5%8F%B0%E9%A7%85%E5%85%A5%E7%B7%9A.JPG> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Series_E514-17_Outside-LED.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Series_H525-404_Outside_LED.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Shinkansen_E5_Hayabusa_LED_display_%2830790273805%29.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:JRE_Series-E5-E523-1_Inside-LED.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Shinkansen_E5_LED_display_%2830699721201%29.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Shinkansen_E5_LED_information_board_%2830154741313%29.jpg> |
+| 200 | <https://ja.wikipedia.org/wiki/%E6%9D%B1%E4%BA%AC%E3%83%A1%E3%83%88%E3%83%AD17000%E7%B3%BB%E9%9B%BB%E8%BB%8A> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Tokyo-Metro_Series17000-17103.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Tokyo-Metro_Series17000-17188.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Tokyo-Metro-Series17000_Inside.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Tokyo_Metro_17000_series_pantograph_PT7174-B_M17202_20260306-IMG_0590.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Tokyo-Metro-Series17000_LED.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Tokyo-Metro-Series17000_Inside_Digital-Signage.jpg> |
+| 200 | <https://ja.wikipedia.org/wiki/%E6%9D%B1%E4%BA%AC%E3%83%A1%E3%83%88%E3%83%AD18000%E7%B3%BB%E9%9B%BB%E8%BB%8A> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Tokyo-Metro_Series18000-18004.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Tokyo-Metro-Series18000_Inside.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Tokyo-Metro-Series18000_local_Nagatsuta_LED.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Tokyo_Metoro_18000_distinction_information-Exp.DT27.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Tokyo-Metro-Series18000_Digital-Signage.jpg> |
+| 200 | <https://ja.wikipedia.org/wiki/%E6%9D%B1%E4%BA%AC%E3%83%A1%E3%83%88%E3%83%AD2000%E7%B3%BB%E9%9B%BB%E8%BB%8A> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Marunouchi-Line_Series2000-2025.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Marunouchi_Line_2000_Front_20190224.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Tokyo-Metro_Series2000-2134.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:%E4%B8%B8%E3%81%84%E7%AA%93%E3%81%AE%E5%9C%B0%E4%B8%8B%E9%89%84%E4%B8%B8%E3%83%8E%E5%86%85%E7%B7%9A_%2853747424013%29.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Tokyo-Metro_Series2000-2118_Inside.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:TokyoMetro2000-LED_For_Ogikubo.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:TokyoMetro2000-LED_Front_For_Ikebukuro.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Tokyo-Metro_Series2000_LCD.jpg> |
+| 200 | <https://ja.wikipedia.org/wiki/%E6%9D%B1%E6%80%A52020%E7%B3%BB%E9%9B%BB%E8%BB%8A> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Tokyu-Series2020-2141F.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Tokyu-Series2020-2126F.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Tokyu_2020_kei_interior.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:%E6%9D%B1%E6%80%A52020%E7%B3%BB%E3%82%AF%E3%83%8F2141%E8%BB%8A%E5%86%85.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Tokyu_2020_kei_display.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Tokyu_2020_kei_tsumamen_display.jpg> |
+| 200 | <https://ja.wikipedia.org/wiki/%E5%B0%8F%E7%94%B0%E6%80%A570000%E5%BD%A2%E9%9B%BB%E8%BB%8A> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Odakyu_Series70000_Hakone-7.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:OER_70000_series_GSE_at_Odawara_Station_2025-03-19.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:70000_Series_GSE_EMU_Odakyu_Electric_Railway.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Odakyu_Series70000-70001_Inside.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Odakyu_Series70000-70051_Observation-seat.jpg> |

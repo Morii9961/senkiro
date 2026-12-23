@@ -2,7 +2,7 @@
 
 查阅日期统一为 **2026-12-23**。照片只在浏览器中查看，没有下载入库。本文补充 [首批资料](fleet-batch-1.md)，未写到的项目以首批资料为准。
 
-**进度**：首批三款缺口（N700S、225-100、E259）已查完，查不到的项标 `null`。关东与新干线其余车系尚未开始。
+**进度**：派单所列车系已全部写完（第 1–3 节为首批缺口，第 4–12 节为第二批，第 13 节为视角总表）。查不到的项标 `null`。
 
 链接核对：Commons 条目的作者与许可经 Commons API 返回。本文全部 URL 的请求结果见 [单元报告](../../reports/p4-w0-fleet-east.md)。
 
@@ -206,3 +206,549 @@ Commons 上没有看到完全正对的照片；完全正对用 §1.1 的 065（�
 - [发车标手册](../../../3d-research/jp-led-signage-reference.md) 没有 E259 专节。侧屏「特急」红、指定席绿底有实拍支持（JR 东日本通例）。
 - 默认画面：**特急しおさい3号 銚子行**（东京 10:10 发，6 両）。车次与时刻来自 [pass-case](https://pass-case.com/area/kanto/chiba/p-15735) 的站台屏与车内屏照片，没有另对官方时刻表。
 - **开工判断：可以开工，缺两项。** 驾驶室没有照片；成田エクスプレス 侧屏行先帧没有实拍（默认用しおさい帧即可）。外观、车顶、车底、车内屏资料够用。
+
+---
+
+# 4. 横滨高速铁道 Y500 系
+
+依据：[日文维基](https://ja.wikipedia.org/wiki/%E6%A8%AA%E6%B5%9C%E9%AB%98%E9%80%9F%E9%89%84%E9%81%93Y500%E7%B3%BB%E9%9B%BB%E8%BB%8A)（修订 110851953，CC BY-SA 4.0）与下列 Commons 实拍。未读厂家或运营商一手资料。
+
+## 4.1 尺寸与编组
+
+| 项目 | 值 |
+|---|---|
+| 车长 | 先头车 20,200 mm，中间车 20,000 mm |
+| 车宽 / 车体宽 | 2,800 / 2,778 mm |
+| 全高 / 屋顶高 / 地板高 | 4,050 / 3,640 / 1,130 mm |
+| 轨距 | 1,067 mm |
+| 车门 | 每侧 4 门；门宽 `null` |
+| 台车中心距、轴距、轮径 | `null`（查过本车与东急 5000 系日文维基条目） |
+| 台车型号 | TS-1019A / TS-1020A，轴梁式无摇枕 |
+| 材质 | 轻量不锈钢车体，前面 FRP |
+| 编组 | 8 両（4M4T）；钢轨方向 1 号车为涩谷侧 |
+
+| 号车 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|
+| 形式 | クハY510 | デハY540 | デハY550 | サハY560 | サハY570 | デハY580 | デハY590 | クハY500 |
+| 主要设备 | — | SIV、蓄电池、轮椅位 | VVVF、**受电弓** | 空压机 | 空压机 | SIV、蓄电池 | VVVF、**受电弓**、轮椅位 | — |
+
+定员：先头车 141（座席 48），中间车 152（座席 54，带轮椅位的车 51）。厕所、绿色车：无记载。
+
+## 4.2 座席与车内
+
+- 长座椅。普通席紫红色系、优先席蓝色系面料，带「横浜スカーフ」纹样；优先席只在车端。
+- 照片可见：门侧白色大隔板、吊环、行李架、直管灯。
+- 车椅子スペース在 2、7 号车车端。
+
+## 4.3 外观
+
+不锈钢本色车身。侧面幕板有浅蓝带；先头部与各连结处有蓝色「M」字渐变大图案（4、5 号车之间没有），图案内含黄色过渡与舵轮等纹样；前面 FRP 部为金属感浅蓝，窗下渐变带，裙板深蓝；前面与每侧一处有圆形「M」标记（商标图形）。贯通门偏在正面一侧，2019 年起换成大窗型（Y517F 除外）。
+
+## 4.4 照片清单
+
+| 视角 | 文件 · 作者 · 许可 | 可见内容 |
+|---|---|---|
+| 斜前 | [Y501/502 2022](https://commons.wikimedia.org/wiki/File:Yokohama-Series-Y502.jpg) · MaedaAkihiko · CC BY-SA 4.0 | 全车正面、屏位、受电弓 |
+| 斜前 | [2019 头牌](https://commons.wikimedia.org/wiki/File:Yokohama-Kosoku-Y500.jpg) · MaedaAkihiko · CC BY-SA 4.0 | 裙板、前照灯、贯通门 |
+| 斜前（夜） | [Y517F 新前面屏](https://commons.wikimedia.org/wiki/File:YOKOHAMA_MINATOMIRAI_Rwy_Y500series_Y517F_arriving_at_Shin-Takashima_station.jpg) · シンプルですけど機能的なベッド · CC BY-SA 4.0 | 全彩前面屏 |
+| 正侧 | [Y504 侧面](https://commons.wikimedia.org/wiki/File:Y504-side-tsunashima.jpg) · Linearcity · CC BY-SA 3.0 | 整车侧面、门窗分布、渐变图案、屋顶空调 |
+| 车门近景 | [轮椅标记](https://commons.wikimedia.org/wiki/File:Yokohama_Y500_kurumaisu_pictogram.jpg) · SEMISAYAMASHI · CC BY-SA 4.0 | 门、窗、蓝色竖带、号车牌 |
+| 车顶 | [受电弓与车顶](https://commons.wikimedia.org/wiki/File:Yokohama-Minatomirai-Y500-pantograph.jpg) · Yaguchi · CC BY-SA 3.0 | 单臂弓、绝缘子、母线，屋顶蓝灰色 |
+| 客室 | [客室 A](https://commons.wikimedia.org/wiki/File:Yokohama_Minatomirai_Railway_Y500_syanai.JPG) · JobanLineE531 · CC BY-SA 3.0；[客室 B](https://commons.wikimedia.org/wiki/File:Yokohama-Minatomirai-Y500-interior.jpg) · Yaguchi · CC BY-SA 3.0 | 座椅、隔板、吊环、扶手 |
+| 驾驶室 | `null` | 查过 Commons Y500 分类 30 个文件 |
+| 车底 | `null`（只有正侧照中的轮廓） | 同上 |
+
+## 4.5 方向幕与车内屏
+
+**Y517F 与其余编组的车外屏不同**，建模要先选编组。
+
+| 时期 / 编组 | 侧面 | 前面 |
+|---|---|---|
+| Y511–Y516（现行） | 种别全彩 LED（2018-11～2019-06 换装）与行先全彩 LED（2024-02～03 换装），**两个独立小窗** | 全彩 LED：运番、种别、行先 |
+| Y517F | 2025-11-21 起为 LCD「彩ビジョン」，一窗内种别、号车、行先 | 2026-02 起新全彩 LED |
+
+实拍帧：
+
+| 位置 | 画面 | 照片 |
+|---|---|---|
+| 侧面 LED（Y511–516） | 左窗蓝底白字「各停 / LOCAL」，右窗深底白字「元町・中華街」带吉祥物图 | [全彩侧屏](https://commons.wikimedia.org/wiki/File:Y500_full_color_LED.jpg) · 胃フィ · CC BY-SA 4.0（吉祥物显示到 2025-05） |
+| 侧面 LCD（Y517F） | 红块「急行 / EXPRESS」｜两个蓝框「運番 06」「号車 1」｜「元町・中華街 / Motomachi - Chūkagai」 | [侧面 LCD](https://commons.wikimedia.org/wiki/File:Minatomirai_LCD_Y517.jpg) · Kyogo210wiki · CC BY-SA 4.0 |
+| 前面（Y517F） | 橙字「12K」、蓝框「各停」、白字「WAKOSHI」 | 上表夜景照 |
+| 车内 LCD（更新后） | 顶栏「各停 元町・中華街 ゆき」「ただいま TY01 渋谷 Shibuya」「4 号車」「16:32」；中部车门与楼梯位置图；下部换乘标记 | [车内 LCD 2024](https://commons.wikimedia.org/wiki/File:Minatomirai_Line_Y500_inside_LCD.jpg) · Kyogo210wiki · CC BY-SA 4.0 |
+| 车内 LCD（停车站） | 左屏广告（TOQビジョン），右屏「ただいま TY16 菊名」+ 竖排站名与线路条 | [双屏](https://commons.wikimedia.org/wiki/File:YMR_seriesY500_information_LCD.jpg) · 特急スカイツリートレイン · CC BY-SA 4.0 |
+| 车内 LCD（运行信息） | 「各停 元町・中華街 ゆき」+「運行情報 Train Information」日文长文 | [运行信息](https://commons.wikimedia.org/wiki/File:Yokohama_Minatomirai_Railway_Y500_information_display_001.JPG) · JobanLineE531 · CC BY-SA 3.0（2009） |
+
+轮换周期、停留秒数：`null`。
+
+手册 §1.2（港未来线）：站台屏「各停蓝、急行红」，车上屏实拍一致；手册没有描述车身屏版式。
+
+## 4.6 默认画面、模板差异、开工判断
+
+- 默认画面：各停 元町・中華街。车次号 `null`，没有与公开时刻表核对。
+- 与 R2 模板（4 门长座 20 m 车）：门数、座席、车长级别一致；需改前面造型（贯通门偏置、大曲面 FRP）、涂装图案、车外屏（两窗或单窗 LCD）、车宽 2,800。
+- **开工判断：资料够建模。** 缺驾驶室与车底；门宽、台车尺寸没有数字。
+
+---
+
+# 5. E233-3000 差异补充
+
+车体、尺寸、编组、座席见 [首批资料 §4](fleet-batch-1.md)。本节只补屏幕、车顶和订正。
+
+## 5.1 订正：车内屏是 LED，不是液晶
+
+首批资料 §4.2 把 [3000 番台车内照](https://commons.wikimedia.org/wiki/File:JR_East_E233-3000_-_inside_-_sep_18_2016.jpg)（Nesnad · CC BY-SA 4.0）记为「门上液晶」。放大后是**橙色点阵 LED**。另两张同样：[门上 LED](https://commons.wikimedia.org/wiki/File:JRE_E233-3000_Door-LED.jpg)（Shokawasharyo-commons · CC BY-SA 3.0，2008）、[车内显示 2022](https://commons.wikimedia.org/wiki/File:Series-E233-3000_Inside_Display.jpg)（MaedaAkihiko · CC BY-SA 4.0）：门上一块单行 LED（如「宇都宮」），下面是纸质线路图。2022 年之后是否改装 `null`。
+
+## 5.2 侧面方向幕各帧
+
+全彩 LED 圆角横屏。左侧为种别色块，右上行先 +「行」，右下第二行。
+
+| 帧 | 种别块 | 上行 | 下行 | 照片 · 作者 · 许可 |
+|---|---|---|---|---|
+| 次站 | 红底白字「快速 / アクティー」 | 「熱海　行」白 | 「次は横浜」黄 | [アクティー](https://commons.wikimedia.org/wiki/File:JRE_E233-3000_LED.jpg) · Shokawasharyo-commons · CC BY-SA 3.0（列车类别现已停运，勿用作默认） |
+| 次站 | 蓝底白字「普通」 | 「宇都宮行」 | 「次は尾久」黄 | [宇都宮行](https://commons.wikimedia.org/wiki/File:JRE_E233-3000_LED_Utsunomiya_Line.jpg) · East Japan · CC BY-SA 3.0 |
+| 路线名 | 浅底「普通」 | 「宇都宮線」单行大字（青绿） | — | [路线名与行先](https://commons.wikimedia.org/wiki/File:JRE_seriesE233train_type3000_LEDdirectioninfomationboard_forkuroiso.jpg) · E3uematsu · CC BY-SA 3.0 |
+| 行先 + 英文 | 同上 | 「黒　磯」 | 「Kuroiso」 | 同上 |
+
+轮换顺序与停留秒数：`null`。
+
+## 5.3 前面方向幕
+
+窗内上部全彩 LED。[上野东京线帧](https://commons.wikimedia.org/wiki/File:Ueno_tokyo_line_E233_the_front_indicate.JPG)（Toshinori baba · CC BY-SA 4.0，2015）：左侧种别框，右侧两行「上野東京ライン / 東海道線直通」浅色字。其余斜前照片（[E11](https://commons.wikimedia.org/wiki/File:Series-E233-3000-E11.jpg)、[E6](https://commons.wikimedia.org/wiki/File:Series-E233-3000-E6.jpg)，MaedaAkihiko · CC BY-SA 4.0）受快门频闪影响读不全。行先单帧：`null`。前窗左下另有小窗显示编成号与车次号。
+
+## 5.4 车顶与前面
+
+- [受电弓与车顶](https://commons.wikimedia.org/wiki/File:JR_East_E233_pantograph_PS33D_M3403_20260213-IMG_1227.jpg)（SEMISAYAMASHI · CC BY-SA 4.0，2026-02）：PS33D 单臂弓、三只支持绝缘子、母线管，车顶灰色波纹板，两侧肩部有绿带。
+- 前面（E11 等照片）：黑色大前窗；窗下橙上绿下两条通宽横带；「EAST JAPAN RAILWAY COMPANY」字与 JR 标记（商标图形）；下部白色排障器两块。
+
+## 5.5 默认画面与开工判断
+
+- 默认画面：普通 小金井行，车次 **2548Y**（U626 编成）。出处是 [2026-04-16 的照片标题](https://commons.wikimedia.org/wiki/File:Treinstel_E233_U626_als_een_stoptrein_naar_Koganei_%28treinnummer%EF%BC%9A_2548Y%29_rijdt_in_de_bocht_tussen_Ikebukuro_en_%C5%8Ctsuka%2C_-16_april_2026_17%EF%BC%9A47.jpg)（トトト · CC BY-SA 2.1 JP；车次没有另对时刻表）。
+- 手册 §1.2 没有 E233-3000 条目；§1.2 的 E233-0「左色块 + 右大字」版式与 3000 实拍一致。
+- **开工判断：资料够建模**（与首批判断一致）。
+
+---
+
+# 6. JR 东日本 E353（特急あずさ・かいじ）
+
+依据：[日文维基](https://ja.wikipedia.org/wiki/JR%E6%9D%B1%E6%97%A5%E6%9C%ACE353%E7%B3%BB%E9%9B%BB%E8%BB%8A)（修订 111780145，CC BY-SA 4.0）与下列 Commons 实拍。
+
+## 6.1 尺寸与编组
+
+| 项目 | 值 |
+|---|---|
+| 车长 / 台车中心距 | 先头车 21,430 mm，中间车 20,500 mm / 14,150 mm |
+| 车宽 / 屋顶高 / 地板高 | 2,920 / 3,540 / 1,130 mm |
+| 最大高 | 空调上面 4,054；受电弓折叠 3,950；先头部 4,045 mm |
+| 轨距 | 1,067 mm |
+| 车门 | 照片中先头车每侧 1 处单开门；中间车逐车位置与门宽 `null` |
+| 轴距、轮径 | `null`（查过日文维基本车条目） |
+| 台车 | DT81、DT82A（动力），TR265、TR265A（拖车），轴梁式、带抗蛇行减振器 |
+| 车体 | 铝合金中空型材双层结构；先头构体为 FRP；高运转台（比客室高 1,350 mm） |
+| 车体倾斜 | 空气弹簧式 |
+| 编组 | 基本 9 両（4–12 号车，定员 524，含绿色车 30）+ 付属 3 両（1–3 号车，定员 150） |
+
+- 绿色车：9 号车。无双层车。
+- 受电弓 PS39 单臂：2 号车 2 台、5 号车 2 台（各有备用）、7 号车 1 台、10 号车 1 台。
+- 厕所：2、9 号车为无障碍厕所；另有多个车端厕所与洗面所。
+- 空调：AU738 集中式，每车 1 台（屋顶）。
+
+## 6.2 座席
+
+- 普通车：2+2 回转倾斜座，座距 960 mm；蓝色横纹面料、浅蓝头枕套。
+- 绿色车：2+2，座距 1,160 mm；暗红面料、粉色头枕套、红色通道地毯。
+- 量产车在 1、3、5、7、10、12 号车各少 1 组座位，改为大件行李架。
+- 轮椅位：10 号车靠 9 号车侧 2 处，2 号车亦有。
+- 座席上方有指定席状态灯（[实拍](https://commons.wikimedia.org/wiki/File:E353_Seat_Occupied_State_Lamp.jpg)，Kazehayashi · CC BY-SA 4.0）。
+
+## 6.3 外观
+
+阿尔卑斯白车身，上缘紫色（あずさバイオレット）细带；前面与车窗带为黑色，前面中央有「E353」标记，**没有前面行先屏**。白色与黑色部分为光面涂装（照片有清晰反光）。
+
+## 6.4 照片清单
+
+| 视角 | 文件 · 作者 · 许可 | 可见内容 |
+|---|---|---|
+| 斜前 | [新宿 S101](https://commons.wikimedia.org/wiki/File:Series_E353_S101_in_Shinjuku_Station_03.jpg) · Wikimizuki · CC BY-SA 4.0 | 前面、紫带、车门 |
+| 斜侧 | [付属编组](https://commons.wikimedia.org/wiki/File:JRE_Series-E353-S211_Fuji-kaiyu-15.jpg) · MaedaAkihiko · CC0 | 3 辆全长、窗分布、车底设备 |
+| 端部正侧 | [连结部](https://commons.wikimedia.org/wiki/File:SeriesE353-S210%EF%BC%8BS117_Train_coupling_part.jpg) · D.Rapid · CC BY-SA 4.0 | 两先头车侧面轮廓、贯通幌 |
+| 车顶 | [12 号车车顶](https://commons.wikimedia.org/wiki/File:JR_East_E353_rooftop_T%27c-8_20260307-IMG_1596.jpg)、[受电弓](https://commons.wikimedia.org/wiki/File:JR_East_E353_pantograph_PS39_M-14_20260307-IMG_1604.jpg) · SEMISAYAMASHI · CC BY-SA 4.0 | 空调鼓包、天线、弓与绝缘子 |
+| 客室 | [普通车](https://commons.wikimedia.org/wiki/File:JRE_Kuha-E352-9_Inside.jpg)、[绿色车](https://commons.wikimedia.org/wiki/File:JRE_Saro-E353-9_Inside.jpg) · MaedaAkihiko · CC BY-SA 4.0 | 见 6.2；白色天花、间接照明 |
+| 驾驶室 | `null` | 查过 Commons E353 分类（93 个文件）与车内子分类 |
+| 车底与转向架 | 只有斜侧照中的轮廓 | 同上 |
+
+## 6.5 侧面方向幕各帧
+
+黑底圆角全彩 LED。上行左端大号车号（蓝）、「特急」（红）、列车名与号数（白）；下行「指定席」（绿底白字）、行先（大字）。
+
+| 帧 | 内容 | 照片 · 作者 · 许可 |
+|---|---|---|
+| あずさ | 「8 特急 あずさ 81号 / 指定席 松　本」 | [松本](https://commons.wikimedia.org/wiki/File:JRE_Saha-E353-20_Outside-LED.jpg) · MaedaAkihiko · CC0 |
+| あずさ | 「4 特急 あずさ 5号 / 指定席 南小谷」 | [南小谷](https://commons.wikimedia.org/wiki/File:Series_E353_LED_Destination_display.jpg) · D.Rapid · CC BY-SA 4.0 |
+| かいじ | 「12 特急 かいじ 35号 / 指定席 甲　府」 | [甲府](https://commons.wikimedia.org/wiki/File:Series_E353-LED_Kaiji-35.jpg) · MaedaAkihiko · CC BY-SA 4.0 |
+| 英文（おうめ） | 「4 … LTD. EXPRESS OME 2 / for Shinjuku & Tokyo」 | [おうめ](https://commons.wikimedia.org/wiki/File:Ome-limited-express-e353-destination.jpg) · Meon43 · CC BY-SA 4.0 |
+
+轮换顺序与停留秒数 `null`。车内情报屏画面 `null`（客室照中端墙上方屏太小读不出）。
+
+## 6.6 手册、默认画面、开工判断
+
+- 发车标手册没有 E353 条目。
+- 默认画面：特急かいじ35号 甲府行 指定席（出自 2021 年实拍；**没有对现行时刻表**，建模前可改用现行车次）。
+- 与 R2 模板：单开门特急车，门、座席、车头、高运转台、车长都要另做。
+- **开工判断：外观与客室资料够建模**；缺驾驶室、车内屏画面、台车近照。
+
+---
+
+# 7. E5 系与 H5 系（东北・北海道新干线）
+
+依据：[日文维基](https://ja.wikipedia.org/wiki/%E6%96%B0%E5%B9%B9%E7%B7%9AE5%E7%B3%BB%E3%83%BBH5%E7%B3%BB%E9%9B%BB%E8%BB%8A)（修订 112190102，CC BY-SA 4.0）与下列 Commons 实拍。
+
+## 7.1 E5 与 H5 的差异
+
+| 项目 | E5（JR 东日本） | H5（JR 北海道） |
+|---|---|---|
+| 中央色带 | はやてピンク `#df3687` | 彩香パープル `#6c5098` |
+| 先头车侧面标记 | はやぶさ图案 | 另一套北海道标记（[实拍](https://commons.wikimedia.org/wiki/File:Shinkansen_H5_Hokkaido%2BHayabusa_logo_%2830701758971%29.jpg)，Cheng-en Cheng · CC BY-SA 2.0；商标图形） |
+| 内装 | 暖色系 | 普通车地板雪花纹；门内侧萌黄色；遮阳帘用绳纹・阿伊努纹样 |
+| 台车代号 | DT209 / TR7008 | N-DT209 系 |
+| 基本结构、座位配置、车体 | 相同 | 相同 |
+
+共通色：上部常盘绿 `#489a83`，下部飞云白 `#d6dad9`。色值出自百科，未对涂料标准核实。
+
+## 7.2 尺寸与编组
+
+| 项目 | 值 |
+|---|---|
+| 车长 | 先头车 26,500 mm，中间车 25,000 mm |
+| 车宽 / 车体高 / 地板高 | 3,350 / 3,650 / 1,300 mm；装受电弓车最大高 4,490 mm |
+| 轨距 | 1,435 mm |
+| 鼻长 | 约 15 m（双尖形） |
+| 台车中心距、固定轴距、轮径、门宽 | `null`（查过日文维基本车条目） |
+| 车体 | 铝合金双层结构；下部全裙板 |
+| 编组 | 10 両（8M2T），定员 723（普通 650、绿色 55、GranClass 18） |
+
+- 9 号车绿色车，10 号车（新函馆北斗端）GranClass。无双层车。
+- 受电弓在 3、7 号车，营业时只升行进方向后侧 1 台。
+- 洗手间：奇数号车的新函馆北斗端，2 车一处；5、9 号车有无障碍设施，5 号车有多目的室。
+- 车门：普通车每车两端；绿色车与 GranClass 只在一端。
+
+## 7.3 座席
+
+普通车 3+2（A、C 席宽 440 mm，B 席 460 mm），绿色车 2+2，GranClass 2+1。座距 `null`（百科本条正文未写）。
+
+| 照片 · 作者 · 许可 | 可见内容 |
+|---|---|
+| [E5 普通车](https://commons.wikimedia.org/wiki/File:E5_Shinkansen_Ordinary_Class_Interior.jpg) · Alexander Klink · CC BY 4.0 | 灰褐面料、米色头枕套、拱形天花线灯 |
+| [E5 绿色车](https://commons.wikimedia.org/wiki/File:E5_Shinkansen_Green_Class_Interior_2.jpg) · Alexander Klink · CC BY 4.0 | 绿色车客室 |
+| [E5 GranClass 座椅](https://commons.wikimedia.org/wiki/File:Series_E5_Gran-class-seat.jpg) · MaedaAkihiko · CC BY-SA 4.0 | 米白壳式大座椅、红地毯 |
+| [H5 普通车](https://commons.wikimedia.org/wiki/File:H525-102_inside_20160406.jpg) · Rsa · CC BY-SA 3.0 | H5 客室 |
+| [H5 GranClass](https://commons.wikimedia.org/wiki/File:H5%E3%83%BBH514-3.jpg) · くるみ１２１１ · CC BY-SA 4.0 | 深蓝地毯、米白座椅 |
+
+## 7.4 外观照片
+
+| 照片 · 作者 · 许可 | 可见内容 |
+|---|---|
+| [E5 U2 はやぶさ30](https://commons.wikimedia.org/wiki/File:Series-E5-U2_Hayabusa-30.jpg) · MaedaAkihiko · CC BY-SA 4.0 | 整列、长鼻、粉色带、光面反射 |
+| [E5 那须盐原](https://commons.wikimedia.org/wiki/File:Shinkansen_E5_at_Nasu-Shiobara_Station.jpg) · Cheng-en Cheng · CC BY-SA 2.0 | 侧面分缝、裙板、受电弓罩 |
+| [H5 2020](https://commons.wikimedia.org/wiki/File:H5-Hayabusa.jpg) · MaedaAkihiko · CC BY-SA 4.0 | 紫带、前窗、前照灯 |
+| [H5 仙台](https://commons.wikimedia.org/wiki/File:H5%E7%B3%BB_H1%E7%B7%A8%E6%88%90_%E4%BB%99%E5%8F%B0%E9%A7%85%E5%85%A5%E7%B7%9A.JPG) · Sukhoi37 · CC BY-SA 4.0 | 接近正前：连结器罩缝线、两肩、雨刷 |
+
+- 涂装光泽强，照片有清楚的环境反射，适用清漆层参数（README §7.1）。
+- 色界：绿色覆盖车顶、鼻梁与前端圆盖；色带沿窗下走到鼻部两侧；下部白到裙板底。
+- 驾驶室、车顶正俯视、转向架实拍：`null`（查过 Commons E5、H5 分类及车内子分类）。
+- 前面没有行先屏。
+
+## 7.5 侧面 LED 与车内屏各帧
+
+侧面：全彩 LED，左为绿底列车名 + 车次，右为行先与第二行。停留秒数与轮换 `null`。
+
+| 帧 | 内容 | 照片 · 作者 · 许可 |
+|---|---|---|
+| 席别 | 绿底「なすの 270」｜「東　京」白、「指定席」绿、右下橙色禁烟环形图标 | [なすの270](https://commons.wikimedia.org/wiki/File:Series_E514-17_Outside-LED.jpg) · MaedaAkihiko · CC BY-SA 4.0 |
+| 席别 | 绿底「はやぶさ 28」｜「東　京」、「指定席」绿 | [H5 はやぶさ28](https://commons.wikimedia.org/wiki/File:Series_H525-404_Outside_LED.jpg) · MaedaAkihiko · CC BY-SA 4.0 |
+| 次站 | 绿底「はやぶさ 21」｜「新函館北斗」、「次は奥津軽いまべつ」（「次は」橙） | [はやぶさ21](https://commons.wikimedia.org/wiki/File:Shinkansen_E5_Hayabusa_LED_display_%2830790273805%29.jpg) · Cheng-en Cheng · CC BY-SA 2.0 |
+
+车内：端门上方横长全彩 LED，左端号车牌与席别块，右端禁烟与厕所图标。
+
+| 帧 | 内容 | 照片（作者 Cheng-en Cheng · CC BY-SA 2.0，另注除外） |
+|---|---|---|
+| 车次 | 「1」+ 蓝块「自由席」+ 绿字「NASUNO 270」 | [NASUNO](https://commons.wikimedia.org/wiki/File:JRE_Series-E5-E523-1_Inside-LED.jpg)（MaedaAkihiko · CC0） |
+| 现在站 | 「6」指定席 +「はやぶさ 16号」/「ただ今　奥津軽いまべつ」 | [ただ今](https://commons.wikimedia.org/wiki/File:Shinkansen_E5_LED_display_%2830699721201%29.jpg) |
+| 到站 | 「まもなく　新函館北斗」/ 橙色三角 +「こちらのドアが開きます」 | [まもなく](https://commons.wikimedia.org/wiki/File:Shinkansen_E5_LED_information_board_%2830154741313%29.jpg) |
+
+## 7.6 默认画面、模板差异、开工判断
+
+- 默认画面：はやぶさ21号 新函館北斗行（出自 2016 年照片；**没有对现行时刻表**）。
+- 发车标手册没有东北・北海道新干线车身屏条目（§6 只写东海道・山阳）。
+- 与 R2 模板：几乎全部另做；与 N700S 可共用的是 1,435 mm 轨距、全裙板、无前面屏的处理。
+- **开工判断：资料够建外观与客室。** 缺驾驶室、车顶俯视、转向架，台车尺寸无数字。
+
+---
+
+# 8. 东京 Metro 17000 系（有乐町・副都心线）
+
+依据：[日文维基](https://ja.wikipedia.org/wiki/%E6%9D%B1%E4%BA%AC%E3%83%A1%E3%83%88%E3%83%AD17000%E7%B3%BB%E9%9B%BB%E8%BB%8A)（修订 111525804，CC BY-SA 4.0）与 Commons 实拍。
+
+## 8.1 尺寸与编组
+
+| 项目 | 值 |
+|---|---|
+| 车长（连结面间） | 先头车 20,470 mm，中间车 20,000 mm；车体长 20,005 / 19,500 mm |
+| 车宽 | 车体 2,800，最大 2,848 mm |
+| 车体高 / 地板高 | 3,635 / 1,140 mm；空调上面 4,022，受电弓折叠 4,080 mm |
+| 轨距 | 1,067 mm |
+| 车门 | 每侧 4 门；门宽 `null` |
+| 台车 | FS781 单连杆有摇枕；台车中心距、轴距、轮径 `null`（查过日文维基本车条目） |
+| 编组 | 10 両与 8 両；10 両定员 1,518，8 両 1,210；先头车 143、中间车 154 |
+| 受电弓（10 両） | 2、4、7、9 号车 |
+| 座席 | 长座椅，座宽 460 mm；金色靠背、棕色吊环 |
+
+厕所、绿色车：无。
+
+## 8.2 照片清单
+
+| 视角 | 文件 · 作者 · 许可 | 可见内容 |
+|---|---|---|
+| 斜前 | [17103](https://commons.wikimedia.org/wiki/File:Tokyo-Metro_Series17000-17103.jpg) · MaedaAkihiko · CC BY-SA 4.0；[17188（8 両）](https://commons.wikimedia.org/wiki/File:Tokyo-Metro_Series17000-17188.jpg) · MaedaAkihiko · CC BY-SA 4.0 | 圆形前照灯、大曲面前窗、橙褐色前缘 |
+| 客室 | [客室](https://commons.wikimedia.org/wiki/File:Tokyo-Metro-Series17000_Inside.jpg) · MaedaAkihiko · CC BY-SA 4.0 | 黄色靠背、深灰座面、玻璃袖隔板、深红吊环、玻璃行李架 |
+| 车顶 | [受电弓](https://commons.wikimedia.org/wiki/File:Tokyo_Metro_17000_series_pantograph_PT7174-B_M17202_20260306-IMG_0590.jpg) · SEMISAYAMASHI · CC BY-SA 4.0 | PT7174-B 单臂弓 |
+| 驾驶室、车底 | `null` | 查过 Commons 本车分类 26 个文件 |
+
+外观：不锈钢系银白车身，车门上方橙褐与金黄色带（副都心线棕、有乐町线金）。
+
+## 8.3 屏幕各帧
+
+| 位置 | 画面 | 照片 |
+|---|---|---|
+| 侧面 | 全彩 LED 整屏：蓝底「各駅停車 / LOCAL」｜圆圈站号「Y24」｜「新木場 / SHIN-KIBA」 | [侧屏](https://commons.wikimedia.org/wiki/File:Tokyo-Metro-Series17000_LED.jpg) · MaedaAkihiko · CC BY-SA 4.0 |
+| 车内 | 门上两块 LCD：左广告；右白底，顶栏「Local　for Shin-kiba」，「Soon ⓨ21 Tsukishima」，下部站台设备图 | [车内 LCD](https://commons.wikimedia.org/wiki/File:Tokyo-Metro-Series17000_Inside_Digital-Signage.jpg) · MaedaAkihiko · CC BY-SA 4.0 |
+| 前面 | 单帧特写 `null`（整车照中种别、行先分两区） | 上表斜前照 |
+
+轮换与停留秒数 `null`。
+
+## 8.4 默认画面、模板差异、开工判断
+
+- 默认画面：各駅停車 新木場行。车次号 `null`。
+- 发车标手册没有东京地下铁车身屏条目。
+- 与 R2 模板：同为 4 门长座 20 m 车；改前脸、色带、车门与屏位、车宽 2,800。
+- **开工判断：资料够建模。** 缺驾驶室、车底。
+
+---
+
+# 9. 东京 Metro 18000 系（半藏门线）
+
+依据：[日文维基](https://ja.wikipedia.org/wiki/%E6%9D%B1%E4%BA%AC%E3%83%A1%E3%83%88%E3%83%AD18000%E7%B3%BB%E9%9B%BB%E8%BB%8A)（修订 109928037，CC BY-SA 4.0）与 Commons 实拍。
+
+## 9.1 尺寸与编组
+
+| 项目 | 值 |
+|---|---|
+| 车体长 | 先头车 20,005 mm，中间车 19,500 mm |
+| 车体宽 | 一般部 2,780，车侧灯处 2,828 mm |
+| 车体高 / 地板高 | 3,635 / 1,140 mm；空调上面 4,022，受电弓折叠 4,080 mm |
+| 轨距 | 1,067 mm |
+| 车门 | 每侧 4 门；门宽 `null` |
+| 台车 | FS-781 单连杆有摇枕；台车中心距、轴距、轮径 `null`（同上查法） |
+| 编组 | 10 両，定员 1,508；先头车 142（座席 45）、中间车 153（座席 51） |
+| 受电弓 | 2、4、7、9 号车 |
+| 座席 | 门间 7 人、车端 3 人长座椅，座宽 460 mm，紫色桶形座 |
+
+厕所、绿色车：无。
+
+## 9.2 照片清单
+
+| 视角 | 文件 · 作者 · 许可 | 可见内容 |
+|---|---|---|
+| 斜前 | [18004](https://commons.wikimedia.org/wiki/File:Tokyo-Metro_Series18000-18004.jpg) · MaedaAkihiko · CC BY-SA 4.0 | 直线形前照灯、黑色前窗、紫色带、车号 |
+| 客室 | [客室](https://commons.wikimedia.org/wiki/File:Tokyo-Metro-Series18000_Inside.jpg) · MaedaAkihiko · CC BY-SA 4.0 | 紫色座面与吊环、玻璃行李架与袖隔板 |
+| 驾驶室、车顶俯视、车底 | `null` | 查过 Commons 本车分类 29 个文件 |
+
+## 9.3 屏幕各帧
+
+| 位置 | 画面 | 照片 |
+|---|---|---|
+| 侧面 | 蓝底「各停 / LOCAL」｜绿框「DT 22」｜「長津田 / NAGATSUTA」 | [各停](https://commons.wikimedia.org/wiki/File:Tokyo-Metro-Series18000_local_Nagatsuta_LED.jpg) · Rsa · CC BY-SA 3.0 |
+| 侧面 | 红底「急行 / EXPRESS」｜「DT 27」｜「中央林間 / CHUO-RINKAN」 | [急行](https://commons.wikimedia.org/wiki/File:Tokyo_Metoro_18000_distinction_information-Exp.DT27.jpg) · 特急スカイツリートレイン · CC0 |
+| 车内 | 门上两块 LCD：左广告；右白底「つぎは終点　02　久喜」+ 换乘「JR宇都宮線」 | [车内 LCD](https://commons.wikimedia.org/wiki/File:Tokyo-Metro-Series18000_Digital-Signage.jpg) · MaedaAkihiko · CC BY-SA 4.0 |
+
+轮换与停留秒数 `null`。
+
+## 9.4 默认画面、模板差异、开工判断
+
+- 默认画面：急行 中央林間行。车次号 `null`。
+- 与 17000 系同一平台（车体尺寸、台车一致），可共用车体模型，改前脸、紫色带与内装色。
+- **开工判断：资料够建模。** 缺驾驶室、车底。
+
+---
+
+# 10. 东京 Metro 2000 系（丸之内线）
+
+依据：[日文维基](https://ja.wikipedia.org/wiki/%E6%9D%B1%E4%BA%AC%E3%83%A1%E3%83%88%E3%83%AD2000%E7%B3%BB%E9%9B%BB%E8%BB%8A)（修订 111980486，CC BY-SA 4.0）与 Commons 实拍。
+
+## 10.1 尺寸与编组
+
+| 项目 | 值 |
+|---|---|
+| 车长 / 车宽 / 全高 / 地板高 | 18,000 / 2,780 / 3,480 / 1,065 mm |
+| 轨距 / 受电 | **1,435 mm**；**第三轨** 直流 600 V（车顶没有受电弓） |
+| 车门 | 照片中每侧 3 门；门宽 `null` |
+| 台车 | SC108 单连杆单轴转向台车；台车中心距、轴距、轮径 `null`（查过日文维基本车条目） |
+| 车体 | 铝合金双层结构 |
+| 编组 | 6 両（5M1T，其中部分轴为拖轴）；定员 752；先头车 122（座席 36）、中间车 137（座席 44） |
+| 座席 | 长座椅，黑底、靠背红黑渐变；优先席橙 |
+
+轮椅与自由空间：每车池袋方车端（2000 形在荻洼方）。
+
+## 10.2 外观
+
+车身为鲜红（グローイング・スカーレット），上部一条白色正弦波带；前面黑色大曲面窗区、圆角车头、两侧下方圆形前照灯；部分车厢有**大圆窗**（照片可见，分布位置逐车 `null`）。涂装光面，适用清漆层参数。
+
+## 10.3 照片清单
+
+| 视角 | 文件 · 作者 · 许可 | 可见内容 |
+|---|---|---|
+| 斜前 | [地面段整列](https://commons.wikimedia.org/wiki/File:Marunouchi-Line_Series2000-2025.jpg) · MaedaAkihiko · CC BY-SA 4.0 | 整列、车顶（无受电弓）、白带 |
+| 近正前 | [池袋方向](https://commons.wikimedia.org/wiki/File:Marunouchi_Line_2000_Front_20190224.jpg) · ソバ · CC BY-SA 4.0 | 前面屏、尾灯、连结器 |
+| 斜前 | [2134](https://commons.wikimedia.org/wiki/File:Tokyo-Metro_Series2000-2134.jpg) · MaedaAkihiko · CC BY-SA 4.0 | 车头曲面、前面屏、门分布 |
+| 车身近景 | [圆窗](https://commons.wikimedia.org/wiki/File:%E4%B8%B8%E3%81%84%E7%AA%93%E3%81%AE%E5%9C%B0%E4%B8%8B%E9%89%84%E4%B8%B8%E3%83%8E%E5%86%85%E7%B7%9A_%2853747424013%29.jpg) · Nori Norisa · CC BY 2.0 | 圆窗、轮椅与婴儿车标记 |
+| 客室 | [2118 车内](https://commons.wikimedia.org/wiki/File:Tokyo-Metro_Series2000-2118_Inside.jpg) · MaedaAkihiko · CC BY-SA 4.0 | 粉色内板与地板、网点玻璃袖隔板、圆形黑吊环 |
+| 驾驶室、车底 | `null` | 查过 Commons 本车分类 69 个文件名 |
+
+## 10.4 屏幕各帧
+
+| 位置 | 画面 | 照片 |
+|---|---|---|
+| 侧面 | 全彩 LED：红圈「M 01」｜「荻　窪 / OGIKUBO」 | [侧屏](https://commons.wikimedia.org/wiki/File:TokyoMetro2000-LED_For_Ogikubo.jpg) · ソバ · CC BY-SA 4.0 |
+| 前面 | 左运番「49」、红圈「M 25」、「池　袋 / IKEBUKURO」 | [前面屏](https://commons.wikimedia.org/wiki/File:TokyoMetro2000-LED_Front_For_Ikebukuro.jpg) · ソバ · CC BY-SA 4.0 |
+| 车内 | 门上 3 块 LCD：左广告视频；中「荻窪 ゆき」+ M01 与线路条；右同内容中文「开往 荻洼」 | [车内 LCD](https://commons.wikimedia.org/wiki/File:Tokyo-Metro_Series2000_LCD.jpg) · MaedaAkihiko · CC BY-SA 4.0 |
+
+轮换与停留秒数 `null`。
+
+## 10.5 默认画面、模板差异、开工判断
+
+- 默认画面：池袋行（M25）。运番「49」出自 2019 年照片，没有对时刻表。
+- 与 R2 模板：18 m、3 门、第三轨、标准轨，需另做长度、门位、台车集电靴、车头、圆窗。
+- **开工判断：资料够建模。** 缺驾驶室、车底、集电靴近照。
+
+---
+
+# 11. 东急 2020 系（田园都市线）
+
+依据：[日文维基](https://ja.wikipedia.org/wiki/%E6%9D%B1%E6%80%A52020%E7%B3%BB%E9%9B%BB%E8%BB%8A)（修订 112108762，CC BY-SA 4.0）与 Commons 实拍。派生的 6020 系（大井町线）、3020 系（目黑线）不混用。
+
+## 11.1 尺寸与编组
+
+| 项目 | 值 |
+|---|---|
+| 车长 | 先头车 20,470 mm，中间车 20,000 mm |
+| 车体宽 / 侧灯处宽 | 2,778 / 2,826 mm |
+| 车体高 / 全高 / 地板高 | 3,620 / 4,046 / 1,130 mm |
+| 轨距 | 1,067 mm |
+| 车门 | 每侧 4 门；门宽 `null` |
+| 台车 | TS-1041（动力）、TS-1042 / 1042A（拖车），轴梁式无摇枕；台车中心距、轴距、轮径 `null`（查过日文维基本车条目） |
+| 车体 | 轻量不锈钢（sustina S24） |
+| 编组 | 10 両 |
+| 受电弓 | PT7108-E 单臂；3、6、9 号车（6 号车单只记号） |
+| 座席 | 高背长座椅，门间 7 人、车端 3 人（部分车门间 6 人）；车端 3 人座全部为优先席 |
+
+轮椅空间：每车 1 处，2 号车 2 处。厕所、绿色车：无。
+
+## 11.2 照片清单
+
+| 视角 | 文件 · 作者 · 许可 | 可见内容 |
+|---|---|---|
+| 斜前 | [2141F](https://commons.wikimedia.org/wiki/File:Tokyu-Series2020-2141F.jpg)、[2126F](https://commons.wikimedia.org/wiki/File:Tokyu-Series2020-2126F.jpg) · MaedaAkihiko · CC BY-SA 4.0 | 黑色椭圆大前脸、白色下缘与绿色弧线、两侧点状灯组、车号、前面屏 |
+| 客室 | [客室](https://commons.wikimedia.org/wiki/File:Tokyu_2020_kei_interior.jpg) · Toshinori baba · CC BY-SA 4.0 | 绿色草纹靠背、灰座面、木纹地板、白色扶手环、窗上广告屏 |
+| 客室 | [クハ2141 车内](https://commons.wikimedia.org/wiki/File:%E6%9D%B1%E6%80%A52020%E7%B3%BB%E3%82%AF%E3%83%8F2141%E8%BB%8A%E5%86%85.jpg) · Odakyu1254 · CC0 | 先头车客室 |
+| 驾驶室、车顶俯视、车底 | `null` | 查过 Commons 本车分类 28 个文件名 |
+
+## 11.3 屏幕各帧
+
+| 位置 | 画面 | 照片 |
+|---|---|---|
+| 前面 | 左红框「急行」+ 白字「中央林間」；左窗上角运番「26K」 | 上表斜前照 |
+| 侧面 | `null`（本车分类里没有侧屏特写） | — |
+| 车内门上 | 17 英寸 LCD 两台：左「TOQビジョン」广告，右停车站与行先案内 | 百科文字 |
+| 车内窗上 | 21.5 英寸液晶三连，新闻画面（标题条红底白字） | [窗上三连屏](https://commons.wikimedia.org/wiki/File:Tokyu_2020_kei_display.jpg) · Toshinori baba · CC BY-SA 4.0 |
+| 车端墙上 | 「TOQ ビジョンニュース」新闻画面 | [妻面屏](https://commons.wikimedia.org/wiki/File:Tokyu_2020_kei_tsumamen_display.jpg) · Toshinori baba · CC BY-SA 4.0 |
+
+## 11.4 默认画面、模板差异、开工判断
+
+- 默认画面：急行 中央林間行。运番 26K 出自 2021 年照片，没有对时刻表。
+- 与 R2 模板：同为 4 门长座 20 m 车；改前脸、绿色细带、高背座与窗上三连屏。
+- **开工判断：资料够建模。** 缺驾驶室、车底、侧屏实拍。
+
+---
+
+# 12. 小田急 70000 形（GSE）
+
+依据：[日文维基](https://ja.wikipedia.org/wiki/%E5%B0%8F%E7%94%B0%E6%80%A570000%E5%BD%A2%E9%9B%BB%E8%BB%8A)（修订 112017609，CC BY-SA 4.0）与 Commons 实拍。
+
+## 12.1 尺寸与编组
+
+| 项目 | 值 |
+|---|---|
+| 车长 | 1、7 号车 21,300 mm；2–6 号车 20,000 mm |
+| 车宽 / 屋顶高 / 地板高 | 2,878 / 3,700 / 1,150 mm；全高 4,057，受电弓折叠 4,100 mm |
+| 轨距 | 1,067 mm |
+| 台车 | NS-101（动力）、NS-101T / TA / TB（拖车），串联层叠橡胶式无摇枕（非连接式）；轮径动力 860、拖车 810 mm；台车中心距、轴距 `null` |
+| 车体 | 铝合金双层结构 |
+| 车门 | 照片中每侧车门为单开；逐车位置与门宽 `null` |
+| 编组 | 7 両（4M3T），定员 400 |
+| 受电弓 | 2、4、6 号车 |
+
+| 号车（小田原方 1 → 新宿方 7） | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|---|
+| 定员 | 56 | 60 | 64 | 40 | 64 | 60 | 56 |
+
+厕所：2、6 号车女性专用与男用小便间；4 号车大型无障碍厕所、男用小便间。4 号车有多目的室与车内销售准备室。无绿色车、无双层车。
+
+## 12.2 座席
+
+回转倾斜座 2+2；座宽 475 mm（展望席第 1 排除外），座高 440 mm，座距 983 mm。1、7 号车前端为展望席（各 16 席），无行李架，驾驶室在展望席上方二层。
+
+## 12.3 照片清单
+
+| 视角 | 文件 · 作者 · 许可 | 可见内容 |
+|---|---|---|
+| 斜前 | [はこね](https://commons.wikimedia.org/wiki/File:Odakyu_Series70000_Hakone-7.jpg) · MaedaAkihiko · CC0 | 朱红车身、展望大窗、上方驾驶室、连续侧窗、裙板 |
+| 侧面 | [小田原站](https://commons.wikimedia.org/wiki/File:OER_70000_series_GSE_at_Odawara_Station_2025-03-19.jpg) · ERIC SALARD · CC BY-SA 2.0 | 车头侧面轮廓、车门 |
+| 斜前 | [GSE](https://commons.wikimedia.org/wiki/File:70000_Series_GSE_EMU_Odakyu_Electric_Railway.jpg) · Samson Ng · CC BY-SA 4.0 | 整车外观 |
+| 客室 | [中间车](https://commons.wikimedia.org/wiki/File:Odakyu_Series70000-70001_Inside.jpg) · MaedaAkihiko · CC0 | 彩色格纹座椅、米色头枕套、拱形木色天花、大窗 |
+| 展望席 | [展望席](https://commons.wikimedia.org/wiki/File:Odakyu_Series70000-70051_Observation-seat.jpg) · MaedaAkihiko · CC0 | 灰色座椅、三面大窗 |
+| 运转室、车底、车顶俯视 | `null` | 查过 Commons GSE 分类 21 个文件名与车内子分类 13 个 |
+
+涂装为光面朱红（清漆层参数适用），下部有银灰色带。
+
+## 12.4 屏幕
+
+| 位置 | 内容 | 依据 |
+|---|---|---|
+| 前面 | 没有行先屏 | 照片 |
+| 侧面上部（每车） | 全彩 LED，爱称・列车号与行先**交替**；停车前和发车后有动画，可显示图片 | 百科文字；实拍帧 `null` |
+| 车内妻面通道上方 | 19.2 英寸横长 LCD：列车名、行先、停车站、换乘、设备案内（日、英） | 百科文字；实拍帧 `null` |
+
+## 12.5 默认画面、模板差异、开工判断
+
+- 默认画面：特急はこね（行先与号数 `null`，没有实拍屏帧，也没有对时刻表）。
+- 与 R2 模板：展望席、上层运转室、长侧窗、单开门，需整车另做。
+- **开工判断：外观与客室资料够建模；屏幕画面缺实拍帧**，建模时侧屏只能按文字描述做并标注。
+
+---
+
+# 13. 第二批照片视角覆盖总表
+
+「有」= 本文列出了看过的照片；`null` = 在各节写明的查找范围内没有找到；「无此部位」= 该车没有这个设备。
+
+| 车型 | 正前 | 正侧 | 斜前 | 驾驶室 | 客室 | 车顶 | 车底与转向架 | 前面屏 | 侧面屏 |
+|---|---|---|---|---|---|---|---|---|---|
+| Y500 | `null` | 有 | 有 | `null` | 有 | 有 | `null` | 有 | 有 |
+| E233-3000 | `null` | 有（首批） | 有 | 有（首批，0 番台） | 有 | 有 | 有（首批，0 番台台车） | 有 | 有 |
+| E353 | `null` | 只有端部近景 | 有 | `null` | 有 | 有 | `null` | 无此部位 | 有 |
+| E5 / H5 | 近正前（H5） | `null` | 有 | `null` | 有 | `null` | `null` | 无此部位 | 有 |
+| 17000 | `null` | `null` | 有 | `null` | 有 | 只有受电弓 | `null` | `null` | 有 |
+| 18000 | `null` | `null` | 有 | `null` | 有 | `null` | `null` | `null` | 有 |
+| 2000 | 有 | `null` | 有 | `null` | 有 | 斜俯视 | `null` | 有 | 有 |
+| 东急 2020 | `null` | `null` | 有 | `null` | 有 | `null` | `null` | 有 | `null` |
+| 小田急 70000 | `null` | `null` | 有 | `null` | 有 | `null` | `null` | 无此部位 | `null` |
+
+第二批的普遍缺口是驾驶室与车底。第二批只查了 Commons 分类（按文件名挑选后查看）与日文维基，没有逐车查铁道公开活动报道等链接级来源；首批三款查过的那类来源（见第 1–3 节）可以照同样方法补。
