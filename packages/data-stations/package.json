@@ -2,7 +2,7 @@
   "name": "@senkiro/data-stations",
   "version": "0.1.0",
   "private": true,
-  "description": "Source-traceable SENKIRO indoor station datasets for Umeda, Shinjuku, Kyoto and Yokohama.",
+  "description": "Source-traceable SENKIRO indoor station datasets for Umeda, Shinjuku, Kyoto, Yokohama and Nagoya.",
   "license": "AGPL-3.0-only",
   "type": "module",
   "sideEffects": false,
@@ -14,6 +14,10 @@
     "./kyoto": {
       "types": "./src/kyoto.ts",
       "default": "./src/kyoto.ts"
+    },
+    "./nagoya": {
+      "types": "./src/nagoya.ts",
+      "default": "./src/nagoya.ts"
     },
     "./umeda": {
       "types": "./src/umeda.ts",
@@ -38,6 +42,10 @@
       "./kyoto": {
         "types": "./dist/kyoto.d.ts",
         "default": "./dist/kyoto.js"
+      },
+      "./nagoya": {
+        "types": "./dist/nagoya.d.ts",
+        "default": "./dist/nagoya.js"
       },
       "./umeda": {
         "types": "./dist/umeda.d.ts",
