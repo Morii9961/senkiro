@@ -115,12 +115,21 @@ def shell(car, parts=None):
         for a, b in spans:
             m.box(k, (a + b) / 2, y, 0, b - a, h, w, r)
     ring = section(body)
-    crown = end - nose["blend"] if nose else end
+    # A front without a cap ring takes the plain roof section and builds its own hood.
+    cap = nose.get("cap") if nose else None
+    crown = end - nose["blend"] if cap else end
     for a, b in body.get("spans") or [[rear, crown]]:
         m.solid("roof", *[[(x, y, z) for y, z in ring] for x in (a, b)])
-    if nose:
+    if body.get("eaveSkin"):
+        # Side sheet carried on round the roof shoulder.
+        for s in BOTH:
+            start = len(m.faces)
+            pts = [(y + .0008, s * (z + .0014)) for y, z in body["eave"]]
+            for a, b in body.get("spans") or [[rear, crown]]:
+                m.strip(body["eaveSkin"], *[[(x, y, z) for y, z in pts] for x in (a, b)])
+            m.face_out(start, s)
+    if cap:
         # Loft from the roof arc to the exact back edge of the cab cap.
-        cap = nose["cap"]
         half, r = cap["w"] / 2 - cap["r"], cap["r"]
         base = cap["y"] + cap["h"] / 2 - r
 
@@ -143,7 +152,7 @@ def shell(car, parts=None):
             m.box("dull", (l + r) / 2, 1.021, s * z, r - l, .19, .119, rad[0] if rad else .036, 4)
             m.box("graphite", (l + r) / 2, .924, s * 1.376, r - l, .038, .074, .014)
         if nose:
-            for x0, x1, t in nose["cheeks"]:
+            for x0, x1, t in nose.get("cheeks", []):
                 m.solid("graphite", *[[(x, y, s * z) for y, z in
                                       ((1.12, 1.38 - u), (.94, 1.38 - u), (.94, 1.268 - u), (1.12, 1.268 - u))]
                                       for x, u in ((x0, 0), (x1, t))])

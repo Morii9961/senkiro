@@ -15,6 +15,7 @@
  * still accepted; the probe then says the cause was not reported instead of guessing one.
  */
 import {
+  ensureInstallationId,
   JOURNEY_DDL,
   JourneyRepository,
   type LocalDbDriver,
@@ -31,7 +32,6 @@ export type OpenLocalDb = () => Promise<LocalDbDriver>;
 /** IDs of synthetic self-check rows; never a real ride. */
 export const PROBE_RIDE_PREFIX = 'sk:ride:local:probe-';
 const PROBE_STATION = 'sk:station:local:probe';
-const PROBE_NODE_ID = 'web_probe';
 const CLOSE_GRACE_MS = 250;
 
 /** Table names in the journey schema, read from the package's own DDL. */
@@ -68,7 +68,8 @@ export function acquireLocalDb(open: OpenLocalDb = openWebLocalDb): Promise<Sess
   const session = (closing.get(open) ?? Promise.resolve()).then(async () => {
     const driver = await open();
     try {
-      const repository = await JourneyRepository.open(driver, { nodeId: PROBE_NODE_ID });
+      const nodeId = await ensureInstallationId(driver);
+      const repository = await JourneyRepository.open(driver, { nodeId });
       return { driver, repository };
     } catch (error) {
       await driver.close();

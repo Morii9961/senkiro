@@ -256,7 +256,7 @@ describe('M1 · Built-Surface Direct Tint (0.2158605), 12 cm Contact AO & 2.9 mm
 });
 
 describe('M1 · Ray-Boxed Interior Parallax, Blinds & Gradual Sunset Lighting', () => {
-  it('produces diverse room depths, curtain ratios, and 2700K/4200K/6500K temperatures across rooms', () => {
+  it('produces diverse room depths, curtain ratios, and 2700K/3500K/5000K temperatures across rooms', () => {
     const depths = new Set<number>();
     const blinds = new Set<number>();
     const temps = new Set<number>();
@@ -281,7 +281,7 @@ describe('M1 · Ray-Boxed Interior Parallax, Blinds & Gradual Sunset Lighting', 
 
     expect(depths.size).toBeGreaterThan(10);
     expect(blinds.size).toBeGreaterThan(5);
-    expect([...temps].sort((a, b) => a - b)).toEqual([2700, 4200, 6500]);
+    expect([...temps].sort((a, b) => a - b)).toEqual([2700, 3500, 5000]);
     expect(styles.has('roller')).toBe(true);
     expect(styles.has('curtain')).toBe(true);
   });

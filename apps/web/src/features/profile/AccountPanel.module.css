@@ -1,0 +1,117 @@
+.status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--sk-space-1) var(--sk-space-2);
+  padding: var(--sk-space-2) 0;
+  border-top: 2px solid var(--sk-color-rule);
+  border-bottom: var(--sk-hairline) solid var(--sk-color-hairline);
+  font-size: var(--sk-text-md);
+}
+
+/* The shape tells the states apart, not the colour: filled, hollow, half, struck. */
+.mark {
+  align-self: center;
+  width: 0.625rem;
+  height: 0.625rem;
+  border: 2px solid var(--sk-color-rule);
+}
+
+.mark[data-mark="synced"] {
+  background: var(--sk-color-rule);
+}
+
+.mark[data-mark="syncing"] {
+  background: linear-gradient(90deg, var(--sk-color-rule) 50%, transparent 50%);
+}
+
+.mark[data-mark="offline"],
+.mark[data-mark="failed"],
+.mark[data-mark="blocked"],
+.mark[data-mark="local"] {
+  background: linear-gradient(
+    45deg,
+    transparent 40%,
+    var(--sk-color-rule) 40%,
+    var(--sk-color-rule) 60%,
+    transparent 60%
+  );
+}
+
+.when {
+  margin-left: auto;
+  color: var(--sk-color-text-muted);
+  font-family: var(--sk-font-mono);
+  font-size: var(--sk-text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.flush {
+  margin: 0;
+}
+
+.list {
+  margin: var(--sk-space-1) 0;
+  padding-left: 1.1rem;
+}
+
+.hint {
+  margin: 0;
+  color: var(--sk-color-text-subtle);
+  font-size: var(--sk-text-xs);
+  line-height: 1.6;
+}
+
+.email {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.submit {
+  border-color: var(--sk-color-seal);
+  background: var(--sk-color-seal);
+  color: var(--sk-color-seal-ink);
+}
+
+.decision {
+  display: grid;
+  gap: var(--sk-space-3);
+  padding: var(--sk-space-4);
+  border: 2px solid var(--sk-color-rule);
+  background: var(--sk-color-surface-raised);
+}
+
+.decisionTitle {
+  margin: 0;
+  font-size: var(--sk-text-md);
+  font-weight: 600;
+}
+
+.decisionBody {
+  display: grid;
+  gap: var(--sk-space-2);
+  font-size: var(--sk-text-sm);
+  line-height: var(--sk-leading-body);
+}
+
+.decisionBody p {
+  margin: 0;
+}
+
+@media (max-width: 767px) {
+  .decision button {
+    min-height: var(--sk-touch-target);
+  }
+}
+
+/* Laid out like the section around it, whose children these would otherwise be. */
+.top {
+  display: grid;
+  gap: var(--sk-space-2);
+}
+
+/* Both take the focus from code only, to be read out and scrolled to. */
+.top:focus,
+.decision:focus {
+  outline: none;
+}

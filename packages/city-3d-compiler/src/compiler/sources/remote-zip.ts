@@ -167,7 +167,8 @@ export class RemoteZip {
     if (entry.method === 0) {
       out = raw;
     } else if (entry.method === 8) {
-      out = new Uint8Array(inflateRawSync(raw));
+      const inflated = inflateRawSync(raw);
+      out = new Uint8Array(inflated.buffer, inflated.byteOffset, inflated.byteLength);
     } else {
       throw new ZipFormatError(`${entry.name}: unsupported zip method ${entry.method}.`);
     }

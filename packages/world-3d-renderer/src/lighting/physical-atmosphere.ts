@@ -4,6 +4,7 @@ import * as THREE from 'three';
 
 import type { GpuResourceRegistry } from '../gpu/lifecycle.ts';
 import type { RealWorldPbrLibrary } from '../materials/strict-pbr-library.ts';
+import { SKY_GRADIENT_GLSL_CHUNK, type SkyPalette, skyPaletteAt } from './sky-palette.ts';
 import {
   computeSolarEphemerisFromLocalTime,
   type LocalSolarTimeInput,
@@ -11,9 +12,8 @@ import {
 } from './solar-ephemeris.ts';
 
 /**
- * Zero-external-dependency GPU Physical Rayleigh + Mie Atmospheric Scattering Sky Dome,
- * Sun Disk, Physical Aerial Perspective Fog, and 3-Period Real Poly Haven `.hdr` PMREM Blender
- * (`P3.5-3D-V3-W1-S2` M2).
+ * Sky dome with sun disk, aerial perspective and 3-period real Poly Haven `.hdr` PMREM blending
+ * (`P3.5-3D-V3-W1-S2` M2; sky colours from `sky-palette.ts` since `P3.5-3D-V3-W3`).
  *
  * - 100% city-agnostic: sun position is driven exclusively by `CityPackConfig.originLonLat` + 24h
  *   local time (`computeSolarEphemerisFromLocalTime`) or explicit `SolarEphemerisState`.
@@ -24,10 +24,12 @@ import {
 export type RealHdriWeights = Readonly<Record<HdriId, number>>;
 
 export interface AerialPerspectiveParams {
-  /** Linear in-scattering horizon haze color coupled to solar altitude & azimuth. */
+  /** Linear in-scattering haze: the horizon away from the sun. */
   readonly hazeColorLinear: readonly [number, number, number];
   /** Linear zenith sky color for upper-hemisphere aerial scattering. */
   readonly zenithColorLinear: readonly [number, number, number];
+  /** The whole sky the haze belongs to. */
+  readonly sky: SkyPalette;
   /** Exponential optical extinction density (1/m). */
   readonly extinctionDensity: number;
   /** Mie forward-scattering anisotropy g (`0.68..0.86`). */
@@ -97,44 +99,35 @@ export function evaluateAerialPerspectiveParams(
   const dusk = weights.dusk_puresky;
   const night = weights.night_station;
 
-  const dayHorizon: readonly [number, number, number] = [0.56, 0.71, 0.88];
-  const duskHorizon: readonly [number, number, number] = [0.95, 0.44, 0.19];
-  const nightHorizon: readonly [number, number, number] = [0.028, 0.036, 0.062];
+  // Far buildings fade into the horizon behind them, so the haze is the horizon colour itself.
+  const sky = skyPaletteAt(solarAltitudeDeg);
 
-  const dayZenith: readonly [number, number, number] = [0.11, 0.29, 0.68];
-  const duskZenith: readonly [number, number, number] = [0.09, 0.14, 0.34];
-  const nightZenith: readonly [number, number, number] = [0.008, 0.013, 0.028];
-
-  const hazeColorLinear: [number, number, number] = [
-    dayHorizon[0] * day + duskHorizon[0] * dusk + nightHorizon[0] * night,
-    dayHorizon[1] * day + duskHorizon[1] * dusk + nightHorizon[1] * night,
-    dayHorizon[2] * day + duskHorizon[2] * dusk + nightHorizon[2] * night,
-  ];
-  const zenithColorLinear: [number, number, number] = [
-    dayZenith[0] * day + duskZenith[0] * dusk + nightZenith[0] * night,
-    dayZenith[1] * day + duskZenith[1] * dusk + nightZenith[1] * night,
-    dayZenith[2] * day + duskZenith[2] * dusk + nightZenith[2] * night,
-  ];
-
-  // Direct sun color shifts via Rayleigh optical air-mass reddening near horizon
-  const sunWarmth = clamp01(1 - smoothstep(0, 22, solarAltitudeDeg));
-  const sunColorLinear = lerpRgb([1.0, 0.96, 0.91], [1.0, 0.48, 0.18], sunWarmth);
+  // Direct sun color shifts via Rayleigh optical air-mass reddening near the
+  // horizon; the last hour of sun is gold rather than white.
+  const sunWarmth = clamp01(1 - smoothstep(0, 24, solarAltitudeDeg));
+  const golden = smoothstep(14, 6, solarAltitudeDeg) * smoothstep(-1, 3, solarAltitudeDeg);
+  const sunColorLinear = lerpRgb(
+    lerpRgb([1.0, 0.93, 0.82], [1.0, 0.48, 0.18], sunWarmth),
+    [1, 0.5, 0.19],
+    0.6 * golden,
+  );
   const aboveHorizon = smoothstep(-2.5, 4.5, solarAltitudeDeg);
   const highAltitudeFactor = smoothstep(0, 45, solarAltitudeDeg);
-  const sunIntensity = aboveHorizon * lerp(0.85, 3.8, highAltitudeFactor);
+  const sunIntensity = aboveHorizon * lerp(0.85, 3.8, highAltitudeFactor) * (1 + 0.9 * golden);
 
-  // Optical extinction density increases gently with turbidity and low sun angle
+  // Tuned for the several kilometres one sees across a clear city, not for tens of them.
   const clampedTurbidity = Math.max(1.0, Math.min(8.0, turbidity));
   const extinctionDensity =
-    0.00018 * clampedTurbidity * lerp(0.85, 1.35, dusk) * lerp(1.0, 0.72, night);
+    0.000076 * clampedTurbidity * lerp(0.55, 0.62, dusk) * lerp(1.0, 0.72, night);
 
   const mieG = lerp(0.76, 0.84, dusk);
-  const sunInscatterGain = aboveHorizon * lerp(0.65, 1.35, dusk);
+  const sunInscatterGain = aboveHorizon * lerp(0.4, 0.55, dusk);
   const environmentIntensity = 0.95 * day + 0.68 * dusk + 0.38 * night;
 
   return {
-    hazeColorLinear,
-    zenithColorLinear,
+    hazeColorLinear: sky.horizon,
+    zenithColorLinear: sky.zenith,
+    sky,
     extinctionDensity,
     mieG,
     sunInscatterGain,
@@ -162,8 +155,8 @@ void main() {
 `;
 
 /**
- * Zero-dependency GPU physical Rayleigh + Mie + Ozone single-scattering atmosphere sky dome
- * with limb-darkened solar disk and astronomical twilight transition. Outputs linear HDR radiance.
+ * Sky dome: the palette gradient, a Mie halo and a limb-darkened solar disk. Below the horizon it
+ * shows the haze the far city fades into, not a dark void. Outputs linear HDR radiance.
  */
 export const PHYSICAL_ATMOSPHERE_FRAGMENT_SHADER = /* glsl */ `#version 300 es
 precision highp float;
@@ -173,24 +166,12 @@ out vec4 fragColor;
 
 uniform vec3 uSunDirection;
 uniform float uSunAltitudeDeg;
-uniform float uTurbidity;
-uniform float uRayleighScale;
-uniform float uMieScale;
 uniform float uMieG;
-uniform vec3 uNightZenithColor;
-uniform vec3 uNightHorizonColor;
+uniform vec3 uSunColor;
 uniform float uSunIntensity;
 
 const float PI = 3.14159265359;
-// Physical Earth sea-level Rayleigh scattering coefficients (m^-1 scaled to atmosphere thickness)
-const vec3 BETA_RAYLEIGH = vec3(5.802e-3, 13.558e-3, 33.100e-3);
-// Ozone absorption creates authentic cobalt twilight / Chappuis band
-const vec3 BETA_OZONE = vec3(0.650e-3, 1.881e-3, 0.085e-3);
-const float BETA_MIE_BASE = 3.996e-3;
-
-float rayleighPhase(float cosTheta) {
-  return (3.0 / (16.0 * PI)) * (1.0 + cosTheta * cosTheta);
-}
+${SKY_GRADIENT_GLSL_CHUNK}
 
 float henyeyGreensteinPhase(float cosTheta, float g) {
   float g2 = g * g;
@@ -198,75 +179,26 @@ float henyeyGreensteinPhase(float cosTheta, float g) {
   return (1.0 / (4.0 * PI)) * ((1.0 - g2) / denom);
 }
 
-// Kasten-Young optical air mass approximation
-float opticalAirMass(float cosZenith) {
-  float zenithDeg = degrees(acos(clamp(cosZenith, -1.0, 1.0)));
-  if (zenithDeg >= 92.0) {
-    return 38.0;
-  }
-  float elev = max(0.25, 90.0 - zenithDeg);
-  return 1.0 / (max(0.02, cosZenith) + 0.50572 * pow(elev + 6.07995, -1.6364));
-}
-
 void main() {
   vec3 viewDir = normalize(vWorldDir);
   vec3 sunDir = normalize(uSunDirection);
-  float viewY = max(0.002, viewDir.y);
   float cosTheta = dot(viewDir, sunDir);
+  vec3 sky = senkSkyGradient(viewDir, sunDir);
+  // A clear sky is darkest at a right angle to the sun.
+  sky *= 0.9 + 0.1 * cosTheta * cosTheta;
 
-  float viewAirMass = opticalAirMass(viewY);
-  float sunCosZenith = max(-0.08, sunDir.y);
-  float sunAirMass = opticalAirMass(max(0.01, sunCosZenith));
+  float up = smoothstep(-0.015, 0.02, viewDir.y);
+  float sunUp = smoothstep(-1.2, 1.5, uSunAltitudeDeg);
+  float halo = henyeyGreensteinPhase(cosTheta, clamp(uMieG, 0.0, 0.96));
+  sky += uSunColor * (halo * 0.16 * uSunIntensity * up * smoothstep(-4.0, 4.0, uSunAltitudeDeg));
 
-  vec3 rayleighCoeff = BETA_RAYLEIGH * max(0.25, uRayleighScale);
-  float mieCoeff = BETA_MIE_BASE * max(0.2, uMieScale) * max(1.0, uTurbidity * 0.45);
+  // Solar disk of 0.53 degrees with a darker limb.
+  float disk = smoothstep(0.99974, 0.99996, cosTheta);
+  sky += uSunColor * (disk * up * sunUp * 18.0 * max(0.1, uSunIntensity));
 
-  vec3 tauSun = (rayleighCoeff + BETA_OZONE) * sunAirMass * 8.2 + vec3(mieCoeff) * sunAirMass * 2.2;
-  vec3 tauView = (rayleighCoeff + BETA_OZONE) * viewAirMass * 4.8 + vec3(mieCoeff) * viewAirMass * 1.4;
-
-  vec3 sunTransmittance = exp(-tauSun);
-  vec3 viewTransmittance = exp(-tauView);
-
-  float pR = rayleighPhase(cosTheta);
-  float pM = henyeyGreensteinPhase(cosTheta, clamp(uMieG, 0.0, 0.96));
-
-  vec3 inScatterR = rayleighCoeff * pR;
-  vec3 inScatterM = vec3(mieCoeff) * pM;
-  vec3 totalCoeff = max(vec3(1e-4), rayleighCoeff + vec3(mieCoeff));
-
-  float twilightFactor = smoothstep(-11.0, 5.0, uSunAltitudeDeg);
-  vec3 scatteredSky =
-    ((inScatterR + inScatterM) / totalCoeff) *
-    (vec3(1.0) - viewTransmittance) *
-    sunTransmittance *
-    (12.5 * twilightFactor);
-
-  // Subtle multi-scattering twilight bounce along horizon
-  float horizonGlow = pow(1.0 - clamp(viewDir.y, 0.0, 1.0), 4.0);
-  vec3 multiScatter =
-    mix(vec3(0.14, 0.24, 0.48), vec3(0.95, 0.42, 0.16), smoothstep(14.0, -2.0, uSunAltitudeDeg)) *
-    horizonGlow *
-    twilightFactor *
-    0.42;
-
-  // Limb-darkened physical solar disk (~0.53° angular diameter -> cos(0.265°) ~ 0.999989)
-  float sunCosRadius = 0.99992;
-  float sunDiskMask = smoothstep(sunCosRadius - 0.00018, sunCosRadius + 0.00004, cosTheta);
-  float aboveHorizonMask = smoothstep(-0.015, 0.02, viewDir.y) * smoothstep(-1.2, 1.5, uSunAltitudeDeg);
-  vec3 sunDisk = sunTransmittance * sunDiskMask * aboveHorizonMask * (18.0 * max(0.1, uSunIntensity));
-
-  // Deep physical night dome blended smoothly below twilight
-  float nightMix = 1.0 - smoothstep(-10.0, -1.0, uSunAltitudeDeg);
-  vec3 nightSky = mix(uNightHorizonColor, uNightZenithColor, pow(clamp(viewDir.y, 0.0, 1.0), 0.55));
-
-  vec3 finalRadiance = scatteredSky + multiScatter + sunDisk + nightSky * nightMix;
-  // Below-horizon ground hemisphere smoothly fades into horizon haze
-  if (viewDir.y < 0.0) {
-    float belowFade = smoothstep(0.0, -0.25, viewDir.y);
-    finalRadiance = mix(finalRadiance, uNightHorizonColor * nightMix + multiScatter * 0.4, belowFade);
-  }
-
-  fragColor = vec4(max(vec3(0.0), finalRadiance), 1.0);
+  vec3 ground = senkSkyHorizon(viewDir, sunDir) * mix(1.0, 0.55, smoothstep(0.0, -0.5, viewDir.y));
+  sky = mix(ground, sky, smoothstep(-0.04, 0.01, viewDir.y));
+  fragColor = vec4(max(vec3(0.0), sky), 1.0);
 }
 `;
 
@@ -280,6 +212,7 @@ uniform vec3 uAerialSunDir;
 uniform float uAerialExtinctionDensity;
 uniform float uAerialMieG;
 uniform float uAerialSunInscatterGain;
+${SKY_GRADIENT_GLSL_CHUNK}
 
 vec3 applyPhysicalAerialPerspective(vec3 surfaceRadiance, vec3 worldPos, vec3 camPos) {
   vec3 toFrag = worldPos - camPos;
@@ -297,9 +230,14 @@ vec3 applyPhysicalAerialPerspective(vec3 surfaceRadiance, vec3 worldPos, vec3 ca
   float cosTheta = dot(viewDir, normalize(uAerialSunDir));
   float g = clamp(uAerialMieG, 0.0, 0.94);
   float mieLobe = (1.0 - g * g) / max(0.05, pow(1.0 + g * g - 2.0 * g * cosTheta, 1.5));
-  float elevBlend = clamp(viewDir.y * 1.4 + 0.15, 0.0, 1.0);
-  vec3 baseFog = mix(uAerialHazeColor, uAerialZenithColor, elevBlend * 0.65);
-  vec3 inScatter = baseFog + uAerialHazeColor * (mieLobe * 0.06 * uAerialSunInscatterGain);
+  vec3 sunDir = normalize(uAerialSunDir);
+  // The sun lights the air right in front of us. Once it is down the glow belongs to the far
+  // horizon only, and the air over the next few blocks has the colour of the sky.
+  float glowShare = max(smoothstep(0.08, 0.7, 1.0 - transmittance), 1.6 * uAerialSunInscatterGain);
+  vec3 horizon = mix(uSkyHorizon, senkSkyHorizon(viewDir, sunDir), min(1.0, glowShare));
+  vec3 baseFog = mix(
+    horizon, uAerialZenithColor, clamp(viewDir.y * 1.4, 0.0, 1.0) * 0.5);
+  vec3 inScatter = baseFog * (1.0 + mieLobe * 0.05 * uAerialSunInscatterGain);
 
   return surfaceRadiance * transmittance + inScatter * (1.0 - transmittance);
 }
@@ -313,6 +251,14 @@ export interface PhysicalAtmosphereAndHdriRigOptions {
   readonly renderer?: THREE.WebGLRenderer | null;
   readonly domeRadiusM?: number;
   readonly turbidity?: number;
+}
+
+export interface SkyGradientUniforms {
+  [uniform: string]: THREE.IUniform;
+  uSkyZenith: { value: THREE.Color };
+  uSkyHorizon: { value: THREE.Color };
+  uSkyGlow: { value: THREE.Color };
+  uSkyShape: { value: THREE.Vector3 };
 }
 
 export interface AtmosphereRigUpdateResult {
@@ -330,16 +276,13 @@ export class PhysicalAtmosphereAndHdriRig {
   readonly skyMesh: THREE.Mesh<THREE.SphereGeometry, THREE.RawShaderMaterial>;
   readonly sunLight: THREE.DirectionalLight;
   readonly skyUniforms: {
+    [uniform: string]: THREE.IUniform;
     uSunDirection: { value: THREE.Vector3 };
     uSunAltitudeDeg: { value: number };
-    uTurbidity: { value: number };
-    uRayleighScale: { value: number };
-    uMieScale: { value: number };
     uMieG: { value: number };
-    uNightZenithColor: { value: THREE.Color };
-    uNightHorizonColor: { value: THREE.Color };
+    uSunColor: { value: THREE.Color };
     uSunIntensity: { value: number };
-  };
+  } & SkyGradientUniforms;
   readonly aerialUniforms: {
     uAerialHazeColor: { value: THREE.Color };
     uAerialZenithColor: { value: THREE.Color };
@@ -347,6 +290,13 @@ export class PhysicalAtmosphereAndHdriRig {
     uAerialExtinctionDensity: { value: number };
     uAerialMieG: { value: number };
     uAerialSunInscatterGain: { value: number };
+  } & SkyGradientUniforms;
+  /** Shared by the dome, the haze and whatever mirrors the sky. */
+  readonly skyGradient: SkyGradientUniforms = {
+    uSkyZenith: { value: new THREE.Color() },
+    uSkyHorizon: { value: new THREE.Color() },
+    uSkyGlow: { value: new THREE.Color() },
+    uSkyShape: { value: new THREE.Vector3() },
   };
 
   private readonly library: RealWorldPbrLibrary;
@@ -377,13 +327,10 @@ export class PhysicalAtmosphereAndHdriRig {
     this.skyUniforms = {
       uSunDirection: { value: new THREE.Vector3(0, 1, 0) },
       uSunAltitudeDeg: { value: 35 },
-      uTurbidity: { value: this.turbidity },
-      uRayleighScale: { value: 1.0 },
-      uMieScale: { value: 1.0 },
       uMieG: { value: 0.78 },
-      uNightZenithColor: { value: new THREE.Color(0.008, 0.013, 0.028) },
-      uNightHorizonColor: { value: new THREE.Color(0.028, 0.036, 0.062) },
+      uSunColor: { value: new THREE.Color(1, 0.93, 0.82) },
       uSunIntensity: { value: 3.2 },
+      ...this.skyGradient,
     };
 
     this.aerialUniforms = {
@@ -392,14 +339,18 @@ export class PhysicalAtmosphereAndHdriRig {
       uAerialSunDir: { value: new THREE.Vector3(0, 1, 0) },
       uAerialExtinctionDensity: { value: 0.0004 },
       uAerialMieG: { value: 0.78 },
-      uAerialSunInscatterGain: { value: 0.75 },
+      uAerialSunInscatterGain: { value: 0.4 },
+      ...this.skyGradient,
     };
 
     const domeGeo = new THREE.SphereGeometry(options.domeRadiusM ?? 18_000, 32, 20);
+    // three writes its own defines first, so the version line has to come from `glslVersion`.
+    const withoutVersion = (source: string) => source.replace(/^\s*#version 300 es\s*/, '');
     const domeMat = new THREE.RawShaderMaterial({
       name: 'senk-physical-atmosphere-dome',
-      vertexShader: PHYSICAL_ATMOSPHERE_VERTEX_SHADER,
-      fragmentShader: PHYSICAL_ATMOSPHERE_FRAGMENT_SHADER,
+      glslVersion: THREE.GLSL3,
+      vertexShader: withoutVersion(PHYSICAL_ATMOSPHERE_VERTEX_SHADER),
+      fragmentShader: withoutVersion(PHYSICAL_ATMOSPHERE_FRAGMENT_SHADER),
       uniforms: this.skyUniforms,
       side: THREE.BackSide,
       depthWrite: false,
@@ -467,6 +418,15 @@ export class PhysicalAtmosphereAndHdriRig {
     this.skyUniforms.uSunAltitudeDeg.value = solar.apparentAltitudeDeg;
     this.skyUniforms.uMieG.value = aerial.mieG;
     this.skyUniforms.uSunIntensity.value = aerial.sunIntensity;
+    this.skyUniforms.uSunColor.value.setRGB(...aerial.sunColorLinear);
+    this.skyGradient.uSkyZenith.value.setRGB(...aerial.sky.zenith);
+    this.skyGradient.uSkyHorizon.value.setRGB(...aerial.sky.horizon);
+    this.skyGradient.uSkyGlow.value.setRGB(...aerial.sky.glow);
+    this.skyGradient.uSkyShape.value.set(
+      aerial.sky.glowAmount,
+      aerial.sky.glowFalloff,
+      aerial.sky.riseFalloff,
+    );
 
     this.aerialUniforms.uAerialHazeColor.value.setRGB(...aerial.hazeColorLinear);
     this.aerialUniforms.uAerialZenithColor.value.setRGB(...aerial.zenithColorLinear);

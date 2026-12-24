@@ -16,7 +16,9 @@ import { decodeCompiledCityTile } from './pack-format.ts';
 import {
   crc32Hex,
   PACK_MANIFEST_FILE,
+  type PackFileRef,
   type PackManifest,
+  type PackTile,
   parsePackManifest,
 } from './pack-manifest.ts';
 
@@ -33,6 +35,74 @@ export class PackVerifyError extends Error {
   override readonly name = 'PackVerifyError';
 }
 
+export interface VerifiedTile {
+  readonly terrain: DecodedTerrainGrid;
+  readonly files: number;
+  readonly bytes: number;
+}
+
+/** Checks the four files of one tile: size, CRC-32, strict decoding and header agreement. */
+export async function verifyTileFiles(
+  tile: PackTile,
+  pack: { readonly epsg: number; readonly cityId: string },
+  read: (relativePath: string) => Promise<Uint8Array>,
+): Promise<VerifiedTile> {
+  let files = 0;
+  let bytes = 0;
+  const load = async (ref: PackFileRef): Promise<Uint8Array> => {
+    const data = await read(ref.path);
+    if (data.length !== ref.bytes) {
+      throw new PackVerifyError(`${ref.path}: ${data.length} bytes, manifest says ${ref.bytes}.`);
+    }
+    const crc = crc32Hex(crc32(data));
+    if (crc !== ref.crc32) {
+      throw new PackVerifyError(`${ref.path}: CRC-32 ${crc}, manifest says ${ref.crc32}.`);
+    }
+    files += 1;
+    bytes += data.length;
+    return data;
+  };
+  const check = (
+    label: string,
+    header: { epsg: number; tile: { tx: number; ty: number } },
+    cityId: string,
+  ): void => {
+    if (header.epsg !== pack.epsg || header.tile.tx !== tile.tx || header.tile.ty !== tile.ty) {
+      throw new PackVerifyError(
+        `${tile.key} ${label}: header names EPSG:${header.epsg} ${header.tile.tx}_${header.tile.ty}.`,
+      );
+    }
+    if (cityId !== pack.cityId) {
+      throw new PackVerifyError(`${tile.key} ${label}: META cityId ${cityId} ≠ ${pack.cityId}.`);
+    }
+  };
+  const meshBytes = await load(tile.files.mesh);
+  decodeSenK3dContainer(meshBytes, SENK3D_KIND.CITY_TILE);
+  const mesh = decodeCompiledCityTile(meshBytes);
+  check('tile.senk3d', mesh.header, mesh.meta.cityId);
+  if ((mesh.buildings?.records.length ?? 0) !== tile.stats.buildings) {
+    throw new PackVerifyError(`${tile.key}: building count differs from the manifest.`);
+  }
+  const terrainBytes = await load(tile.files.terrain);
+  decodeSenK3dContainer(terrainBytes, SENK3D_KIND.TERRAIN_GRID);
+  const terrain = decodeTerrainGrid(terrainBytes);
+  check('terrain.bin', terrain.header, terrain.meta.cityId);
+  const giBytes = await load(tile.files.giProbes);
+  decodeSenK3dContainer(giBytes, SENK3D_KIND.GI_PROBE_VOLUME);
+  const gi = decodeGiProbeVolume(giBytes);
+  check('gi-probes.bin', gi.header, gi.meta.cityId);
+  const jpg = await load(tile.files.ortho);
+  if (
+    jpg[0] !== 0xff ||
+    jpg[1] !== 0xd8 ||
+    jpg[jpg.length - 2] !== 0xff ||
+    jpg[jpg.length - 1] !== 0xd9
+  ) {
+    throw new PackVerifyError(`${tile.files.ortho.path} is not a complete JPEG.`);
+  }
+  return { terrain, files, bytes };
+}
+
 export async function verifyPack(
   read: (relativePath: string) => Promise<Uint8Array>,
 ): Promise<PackVerifyReport> {
@@ -44,69 +114,11 @@ export async function verifyPack(
   let buildings = 0;
   const terrains = new Map<string, DecodedTerrainGrid>();
   for (const tile of manifest.tiles) {
-    const load = async (ref: {
-      path: string;
-      bytes: number;
-      crc32: string;
-    }): Promise<Uint8Array> => {
-      const data = await read(ref.path);
-      if (data.length !== ref.bytes) {
-        throw new PackVerifyError(`${ref.path}: ${data.length} bytes, manifest says ${ref.bytes}.`);
-      }
-      const crc = crc32Hex(crc32(data));
-      if (crc !== ref.crc32) {
-        throw new PackVerifyError(`${ref.path}: CRC-32 ${crc}, manifest says ${ref.crc32}.`);
-      }
-      files += 1;
-      bytes += data.length;
-      return data;
-    };
-    const check = (
-      label: string,
-      header: { epsg: number; tile: { tx: number; ty: number } },
-      cityId: string,
-    ): void => {
-      if (
-        header.epsg !== manifest.epsg ||
-        header.tile.tx !== tile.tx ||
-        header.tile.ty !== tile.ty
-      ) {
-        throw new PackVerifyError(
-          `${tile.key} ${label}: header names EPSG:${header.epsg} ${header.tile.tx}_${header.tile.ty}.`,
-        );
-      }
-      if (cityId !== manifest.cityId) {
-        throw new PackVerifyError(
-          `${tile.key} ${label}: META cityId ${cityId} ≠ ${manifest.cityId}.`,
-        );
-      }
-    };
-    const meshBytes = await load(tile.files.mesh);
-    decodeSenK3dContainer(meshBytes, SENK3D_KIND.CITY_TILE);
-    const mesh = decodeCompiledCityTile(meshBytes);
-    check('tile.senk3d', mesh.header, mesh.meta.cityId);
-    if ((mesh.buildings?.records.length ?? 0) !== tile.stats.buildings) {
-      throw new PackVerifyError(`${tile.key}: building count differs from the manifest.`);
-    }
+    const checked = await verifyTileFiles(tile, manifest, read);
+    files += checked.files;
+    bytes += checked.bytes;
     buildings += tile.stats.buildings;
-    const terrainBytes = await load(tile.files.terrain);
-    decodeSenK3dContainer(terrainBytes, SENK3D_KIND.TERRAIN_GRID);
-    const terrain = decodeTerrainGrid(terrainBytes);
-    check('terrain.bin', terrain.header, terrain.meta.cityId);
-    terrains.set(`${tile.tx}_${tile.ty}`, terrain);
-    const giBytes = await load(tile.files.giProbes);
-    decodeSenK3dContainer(giBytes, SENK3D_KIND.GI_PROBE_VOLUME);
-    const gi = decodeGiProbeVolume(giBytes);
-    check('gi-probes.bin', gi.header, gi.meta.cityId);
-    const jpg = await load(tile.files.ortho);
-    if (
-      jpg[0] !== 0xff ||
-      jpg[1] !== 0xd8 ||
-      jpg[jpg.length - 2] !== 0xff ||
-      jpg[jpg.length - 1] !== 0xd9
-    ) {
-      throw new PackVerifyError(`${tile.files.ortho.path} is not a complete JPEG.`);
-    }
+    terrains.set(`${tile.tx}_${tile.ty}`, checked.terrain);
   }
   let seams = 0;
   let maxDiff = 0;

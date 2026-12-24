@@ -25,6 +25,8 @@ export interface Arrival {
   rides: number;
   requiresSurcharge: boolean;
   stepFree: boolean | null;
+  /** Rides that a preferred pass does not pay for in full; 0 without such a preference. */
+  extraRides: number;
   frequency: boolean;
   previous: Arrival | null;
   choice: RideChoice | null;
@@ -144,6 +146,7 @@ function dominatesForContinuation(a: Arrival, b: Arrival): boolean {
     a.frequency === b.frequency &&
     Number(a.requiresSurcharge) <= Number(b.requiresSurcharge) &&
     stepFreeRank(a.stepFree) <= stepFreeRank(b.stepFree) &&
+    a.extraRides <= b.extraRides &&
     a.min <= b.min &&
     aExpected <= bExpected &&
     aMax <= bMax &&
@@ -160,6 +163,9 @@ function loopsBack(label: Arrival, station: number): boolean {
   return false;
 }
 
+/** Whether a train of this category costs extra on the section in spite of a chosen pass. */
+export type NeedsExtraTicket = (serviceCategory: string, segmentId: SkId<'segment'>) => boolean;
+
 /** A marked-station RAPTOR scan. Round k consumes one ride from the previous round. */
 export function searchRoutes(
   network: RouteNetwork,
@@ -168,6 +174,7 @@ export function searchRoutes(
   start: number,
   targets: ReadonlySet<number>,
   enabled: ReadonlyMap<number, ActiveRun>,
+  needsExtraTicket?: NeedsExtraTicket,
 ): Arrival[] {
   const direction = query.time.kind === 'arrive_by' ? -1 : 1;
   const anchor = direction * minute;
@@ -185,6 +192,7 @@ export function searchRoutes(
     rides: 0,
     requiresSurcharge: false,
     stepFree: true,
+    extraRides: 0,
     frequency: false,
     previous: null,
     choice: null,
@@ -256,12 +264,18 @@ export function searchRoutes(
 
             const headway = active.headway;
             const waitExpected = headway === null ? undefined : (headway.min + headway.max) / 4;
+            const category = network.patterns[run.pattern]?.serviceCategory ?? '';
             let rodeTrack = false;
+            let isExtra = false;
 
             for (let stop = at + direction; stop !== limit; stop += direction) {
               const section = network.rideSections[direction === 1 ? stop : stop + 1];
               if (section?.hasTrack) {
                 rodeTrack = true;
+              }
+              if (needsExtraTicket !== undefined && !isExtra) {
+                isExtra =
+                  section?.segments?.some(({ id }) => needsExtraTicket(category, id)) ?? true;
               }
               const to = network.stopStations[stop] ?? -1;
               const endTime = alightTimes[stop] ?? Number.NaN;
@@ -296,6 +310,7 @@ export function searchRoutes(
                 rides: round,
                 requiresSurcharge: label.requiresSurcharge || active.requiresSurcharge,
                 stepFree,
+                extraRides: label.extraRides + Number(isExtra),
                 frequency: label.frequency || !exact,
                 previous: label,
                 choice: { run: runIndex, board, alight, headway, transfer },

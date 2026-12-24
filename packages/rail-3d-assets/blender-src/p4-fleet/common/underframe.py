@@ -222,7 +222,27 @@ def cable_tray(m, x0, x1, z, y=.86, count=4):
         m.box("graphite", x0 + (x1 - x0) * i / n, y + .012, z + .035 * (count - 1) / 2, .04, .05, .04 * count, .006)
 
 
-FITTINGS = {"fanBox": louvre_box, "cables": cable_tray}
+def grille_box(m, side, x, w, h, z, top=.80, tray=0, paint="service", rows=6, cols=11):
+    """Resistor or reactor in an open cage, hung low, with an optional heat shield above it."""
+    s = -1 if side == "L" else 1
+    y = top - h / 2
+    m.box("graphite", x, y, s * (z - .30), w - .03, h - .03, .56, .01)
+    for v in (y - h / 2, y + h / 2):
+        m.box(paint, x, v, s * (z - .28), w, .03, .62, .006)
+    for d in BOTH:
+        m.box(paint, x + d * w / 2, y, s * (z - .28), .03, h, .62, .006)
+    for i in range(1, cols):
+        m.box("cast", x - w / 2 + w * i / cols, y, s * z, .010, h - .03, .012, .002)
+    for i in range(1, rows):
+        m.box("cast", x, y - h / 2 + h * i / rows, s * (z + .004), w - .03, .008, .012, .002)
+    for d in BOTH:
+        m.box("cast", x + d * (w / 2 - .06), (top + .90) / 2, s * (z - .1), .05, .90 - top, .05, .006)
+    if tray:
+        m.solid(paint, *[[(u, v, s * q) for u, v in ((x - tray / 2, .872), (x + tray / 2, .872), (x + tray / 2 + .10, .79), (x + tray / 2 + .085, .782), (x + tray / 2 - .01, .850), (x - tray / 2 + .01, .850), (x - tray / 2 - .085, .782), (x - tray / 2 - .10, .79))]
+                          for q in sorted((z - .50, z + .02))])
+
+
+FITTINGS = {"fanBox": louvre_box, "cables": cable_tray, "grilleBox": grille_box}
 BOGIES = {"coil": bogie, "beam": bogie_beam}
 
 

@@ -5,7 +5,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 const dir = new URL('./', import.meta.url);
 const board = JSON.parse(readFileSync(new URL('board.json', dir), 'utf8'));
 const labels = { planned: '等前置', in_progress: '进行中', review: '待验收', returned: '退回返修', merged: '已合入' };
-const waves = { 'P4-W0': '契约与调研', 'P4-W1': '首批并行', 'P4-W2': '界面、实景与批产', 'P4-W3': '收尾与出口验收' };
+const waves = { 'P4-W0': '契约与调研', 'P4-W1': '首批并行', 'P4-W2': '枢纽与首批车系', 'P4-W3': '合流后：界面、实景与批产', 'P4-W4': '其余枢纽、批产与出口' };
 const count = (status) => board.units.filter((unit) => unit.status === status).length;
 const label = (unit) => {
   if (!labels[unit.status]) throw new Error(`Unknown status ${unit.status} on ${unit.id}`);

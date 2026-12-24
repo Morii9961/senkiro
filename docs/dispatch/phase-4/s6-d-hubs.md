@@ -10,7 +10,7 @@
 
 - **署名行**：`Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>`
 - **分支 / 工作树**：以会话实际目录为准（桌面版创建）
-- **先读**：[README](README.md) §3；技能 `transit-station-3d`；[横滨报告](../reports/p4-hub-yokohama.md)全文，尤其 §4 与 §6；`packages/data-stations/src/yokohama/**` 与 `tests/yokohama.test.ts`（结构样板）；[资料单](research/cities.md) §3；`docs/architecture/3d-tiering-standard.md`
+- **先读**：[README](README.md) §3；技能 `transit-station-3d`；[横滨报告](../reports/p4-hub-yokohama.md)全文，尤其 §4 与 §6；`packages/data-stations/src/yokohama/**` 与 `tests/yokohama.test.ts`（结构样板）；[资料单](research/cities.md) §3；`docs/architecture/3d-tiering-standard.md`；[电子屏手册](../../3d-research/jp-led-signage-reference.md) §3–§5（开工后补列。站内数据包不画电子屏，只用它核对番线方向与现行站名，出处仍写官方构内图）
 
 函馆原在本单范围。按 2026-12-23 的分级标准它是 S-Tier 1，不做站内 3D。
 

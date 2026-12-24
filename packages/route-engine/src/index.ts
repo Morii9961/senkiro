@@ -8,6 +8,8 @@ export { hubTransferProfiles } from './generated/hub-transfers.ts';
 export type { FareCalculator } from './itinerary.ts';
 export { buildRouteNetwork, type RouteNetwork, type RouteNetworkInput } from './network.ts';
 export { planRoute, type RoutePlanOptions } from './plan.ts';
+export { type LuggageEffort, luggageEffort, type RoutePreference } from './preference.ts';
+export type { NeedsExtraTicket } from './search.ts';
 export {
   createRouteWorkerHandler,
   type QuoteCalculator,

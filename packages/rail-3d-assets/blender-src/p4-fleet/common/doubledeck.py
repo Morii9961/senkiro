@@ -2,7 +2,13 @@
 
 car["deck"] holds every dimension; heights are above rail top. The ends reuse body.py, doors.py
 and the moulded kit. Side coordinates are those of a 2.95 m body, brought in by deck["inset"].
+
+Optional keys: finish (materials by part), labels (atlas rectangles), screen (size of the saloon displays),
+skirt.end (wheel-arch wings), cover.duct "full", posts, vents, seat.cloth, and for each end pocket (sliding
+door between vestibule and saloon) and room.
 """
+from contextlib import nullcontext
+
 import kit
 import body
 import doors
@@ -11,6 +17,17 @@ from kit import BOTH, SIDES, UP, Batch, V, cos, pi, rounded, sin, spline
 
 FLOOR = 1.13
 WALL = 1.365  # inner face of the side lining
+FINISH = {"side": "dull", "skirt": "dull", "dado": "wood", "lower": "carpet", "upper": "carpet", "end": "carpet"}
+LABELS = {"seatBack": [416, 1536, 512, 256], "seatSide": [160, 1792, 768, 256], "alarm": [0, 1024, 1024, 256], "panel": [160, 1792, 768, 256],
+          "wall": [160, 1792, 768, 256], "mark": [160, 1536, 256, 256], "door": [160, 1792, 768, 256], "washroom": [1024, 1792, 1024, 256]}
+
+
+def finish(deck, part):
+    return deck.get("finish", {}).get(part, FINISH[part])
+
+
+def label(deck, part):
+    return deck.get("labels", {}).get(part, LABELS[part])
 
 
 class Curve:
@@ -67,7 +84,7 @@ def curved_side(m, glass, deck, s, side):
         rows = [lo + (hi - lo) * i / n for i in range(n + 1)]
         m.strip(k, [P(x0, a, d) for a in rows], [P(x1, a, d) for a in rows])
 
-    for k, d in (("dull", 0), ("ivory", depth)):
+    for k, d in ((finish(deck, "side"), 0), ("ivory", depth)):
         edge = deck["from"]
         for p in sorted(panes, key=lambda p: p["x"]):
             l, q = p["x"] - p["w"] / 2, p["x"] + p["w"] / 2
@@ -120,6 +137,8 @@ def joints(m, car, deck, curve, s):
             if a <= y <= c:
                 return b + (e - b) * (y - a) / (c - a)
         return crown["half"] * max(0, (crown["y"] - y) / crown["drop"]) ** .5
+    if not deck["side"].get("jointFrom"):
+        return  # one section from end to end
     low, top = deck["side"]["jointFrom"], curve.p[-1][0]  # clear of the door pockets
     rows = []
     for i in range(33):
@@ -165,14 +184,56 @@ def cover(m, deck):
     for s in BOTH:
         a, b = deck["from"], deck["to"]
         m.strip("seam", *[[(x, top[0], s * top[1]), (x, top[0] + .008, s * (top[1] - .012)), (x, y, s * z)] for x in (a, b)])
-        for x0, x1 in deck["cover"]["ducts"]:
+        for x0, x1 in deck["cover"]["ducts"] if spec.get("duct") != "full" else []:
             m.box("hvac", (x0 + x1) / 2, 3.66, s * .40, x1 - x0, .30, .62, .03, 3)
             m.box("seam", (x0 + x1) / 2, 3.60, s * .715, x1 - x0 - .08, .012, .01, .002)
+
+
+    if spec.get("duct") == "full":
+        # Smooth hood of the same section between cowling and roof unit, two slots low on each side.
+        hood = [curve.at(curve.length * i / 24, .010) for i in range(25)]
+        ring = hood + [(y, -z) for y, z in hood[-2::-1]]
+        for x0, x1 in spec["ducts"]:
+            m.solid("hvac", *[[(x, y, z) for y, z in ring] for x in (x0, x1)])
+            a = curve.length * .10
+            (y0, z0), (y1, z1) = curve.at(a - .02, .0085), curve.at(a + .02, .0085)
+            for s in BOTH:
+                for u in (x0 + (x1 - x0) * .27, x0 + (x1 - x0) * .73):
+                    m.face("rubber", [(u - .07, y0, s * z0), (u + .07, y0, s * z0), (u + .07, y1, s * z1), (u - .07, y1, s * z1)])
+
+
+def winged_well(m, deck):
+    """Low floor tub in painted side sheets that run on past its end plates as wheel-arch wings."""
+    k = deck["skirt"]
+    low, top, foot, mat = k["low"], k["top"], k["foot"], finish(deck, "skirt")
+    edge = spline([(x, y, 0) for x, y in k["end"]], 4)
+    reach = k["end"][-1][0]
+
+    def side(y):
+        return foot + (k["head"] - foot) * (y - low) / (top - low)
+    for s in BOTH:
+        for d, z in ((0, 0), (1, .022)):
+            for a, b in zip(edge, edge[1:]):
+                m.face(mat if not d else "graphite", [(-a[0], a[1], s * (side(a[1]) - z)), (a[0], a[1], s * (side(a[1]) - z)),
+                                                      (b[0], b[1], s * (side(b[1]) - z)), (-b[0], b[1], s * (side(b[1]) - z))])
+        for e in BOTH:
+            m.strip(mat, *[[(e * a[0], a[1], s * (side(a[1]) - z)) for a in edge] for z in (0, .022)])
+        m.box("seam", 0, top + .004, s * (k["head"] - .010), 2 * k["end"][0][0], .012, .05)
+        m.box("ivory", 0, (deck["floor"]["lower"] + 1.10) / 2, s * 1.385, 2 * reach - .10, 1.14 - deck["floor"]["lower"], .04)
+        m.rod(mat, (-reach, low + .012, s * (foot - .014)), (reach, low + .012, s * (foot - .014)), .014, 12)
+    for e in BOTH:
+        m.face("skirt", [(e * reach, y, z) for y, z in ((low, -foot), (low, foot), (top, k["head"]), (top, -k["head"]))])
+        for s in BOTH:
+            m.box("seam", e * (reach + .002), .60, s * .95, .004, .34, .26, .001)
+            m.box("skirt", e * (reach + .004), .60, s * .95, .004, .325, .245, .001)
+    m.face("skirt", [(-reach, low, -foot), (reach, low, -foot), (reach, low, foot), (-reach, low, foot)])
 
 
 def well(m, deck):
     """Low floor tub between the bogies: stainless sides leaning inwards, rounded ends."""
     k = deck["skirt"]
+    if k.get("end"):
+        return winged_well(m, deck)
     a, b, low, top = k["from"], k["to"], k["low"], k["top"]
     foot, r = k["foot"], k["r"]
 
@@ -226,8 +287,9 @@ def sheet(m, k, x, t, pts):
         m.solid(k, *[[(u, y, z) for y, z in pts] for u in (x - t / 2, x + t / 2)])
 
 
-def upholster(m, k, profile, z0, z1, x, y, uv=2.0, n=7, dish=.012, taper=0.0, wing=0.0):
-    """Cushion swept across one seat place. profile is (dx, dy, dish weight)."""
+def upholster(m, k, profile, z0, z1, x, y, uv=2.0, n=7, dish=.012, taper=0.0, wing=0.0, shoulder=0.0):
+    """Cushion swept across one seat place. profile is (dx, dy, dish weight). shoulder rounds the upper corners."""
+    crown = max(p[1] for p in profile) + .001
     rows, length = [], [0]
     for a, b in zip(profile, profile[1:]):
         length.append(length[-1] + ((b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2) ** .5)
@@ -238,6 +300,8 @@ def upholster(m, k, profile, z0, z1, x, y, uv=2.0, n=7, dish=.012, taper=0.0, wi
         for u, v, w in profile:
             up = max(0, min(1, (v - .75) / .40))
             half = (z1 - z0) / 2 - taper * up
+            if shoulder and v > crown - shoulder:
+                half -= shoulder - (shoulder ** 2 - (v - crown + shoulder) ** 2) ** .5
             fwd = wing * abs(t) ** 8 * (w > 0) * max(0, 1 - abs(v - 1.0) / .17)
             row.append((x + u - (dish * dip + .012 * edge) * w * (v > .45) + fwd,
                         y + v - (dish * dip + .012 * edge) * w * (v <= .45), (z0 + z1) / 2 + half * t))
@@ -254,6 +318,10 @@ CUSHION = [(-.20, .30, 0), (.20, .30, 0), (.262, .33, 0), (.282, .375, 0), (.268
 LOWER = [(-.262, .40, 0), (-.150, .405, 0), (-.142, .50, 1), (-.160, .60, 1), (-.176, .675, 1), (-.292, .675, 0)]
 UPPER = [(-.292, .675, 0), (-.176, .675, 1), (-.196, .80, 1), (-.216, .92, 1), (-.226, 1.03, 1), (-.246, 1.10, .6), (-.282, 1.148, 0),
          (-.322, 1.152, 0), (-.352, 1.12, 0), (-.356, 1.04, 0), (-.338, .90, 0), (-.304, .675, 0), (-.266, .41, 0)]
+# Back with a headrest roll and two sewn seams.
+ROLL = [(-.292, .675, 0), (-.170, .675, 1), (-.173, .71, 1), (-.189, .792, 1), (-.203, .802, 1), (-.193, .813, 1), (-.206, .912, 1), (-.221, .923, 1),
+        (-.205, .936, 1), (-.199, .985, 1), (-.206, 1.035, 1), (-.222, 1.078, .8), (-.242, 1.110, .5), (-.264, 1.133, .2), (-.288, 1.147, 0),
+        (-.316, 1.151, 0), (-.338, 1.140, 0), (-.352, 1.115, 0), (-.356, 1.07, 0), (-.354, 1.02, 0), (-.338, .90, 0), (-.304, .675, 0), (-.266, .41, 0)]
 CLOTH = [(-.2135, .935), (-.2235, 1.03), (-.243, 1.104), (-.281, 1.1535), (-.323, 1.158), (-.3565, 1.124), (-.3605, 1.085)]
 
 
@@ -266,17 +334,21 @@ def seat_pair(m, x, y, s, spec):
         c = (z0 + z1) / 2
         upholster(m, "green_fabric", CUSHION, z0 + .004, z1 - .004, x, y, 1.6)
         upholster(m, "green_fabric", LOWER, z0 + .006, z1 - .006, x, y, 1.6)
-        upholster(m, "grey_fabric", UPPER, z0 + .006, z1 - .006, x, y, 6, taper=.018, wing=.035)
-        m.strip("cloth", *[[(x + u - .010 * (v < 1.05 and u > -.23), y + v, c + e * .126) for u, v in CLOTH] for e in BOTH])
-        for u, v in ((-.2243, .952), (-.2252, .961)):
-            m.box("stripe_blue", x + u, y + v, c, .0012, .0045, .25)
+        if spec.get("shoulder"):
+            upholster(m, "grey_fabric", ROLL, z0 + .006, z1 - .006, x, y, 3, 11, taper=.012, wing=.030, shoulder=spec["shoulder"])
+        else:
+            upholster(m, "grey_fabric", UPPER, z0 + .006, z1 - .006, x, y, 6, taper=.018, wing=.035)
+        if spec.get("cloth", True):
+            m.strip("cloth", *[[(x + u - .010 * (v < 1.05 and u > -.23), y + v, c + e * .126) for u, v in CLOTH] for e in BOTH])
+            for u, v in ((-.2243, .952), (-.2252, .961)):
+                m.box("stripe_blue", x + u, y + v, c, .0012, .0045, .25)
         # Table folded on the seat back, latch, notice plates, magazine net.
         back = [(-.306, .66), (-.352, .975), (-.374, .975), (-.334, .66)]
         m.solid("shell", *[[(x + u, y + v, z) for u, v in back] for z in (c - .19, c + .19)])
         up = V((-.040, .315, 0)).normalized()
         right = (0, 0, 1)
-        m.plate((x - .3475, y + .745, c - .055), right, .17, .085, [416, 1536, 512, 256], up=up)
-        m.plate((x - .3535, y + .79, c + .125), right, .055, .14, [160, 1792, 768, 256], up=up)
+        m.plate((x - .3475, y + .745, c - .055), right, .17, .085, label(spec, "seatBack"), up=up)
+        m.plate((x - .3535, y + .79, c + .125), right, .055, .14, label(spec, "seatSide"), up=up)
         m.rod("shell", (x - .350, y + .985, c), (x - .366, y + .985, c), .034, 20)
         m.box("alloy", x - .372, y + .985, c, .012, .045, .014, .004)
         m.box("graphite", x - .288, y + .50, c + .02, .016, .13, .27, .005)
@@ -323,6 +395,49 @@ def number(m, spec, item, s, a, b):
     q = 2 * (item["number"] - 1) + (s > 0)
     m.plate((item["x"] - .12, y + dz / n * .004, s * (z - dy / n * .004)), (-s, 0, 0), .20, .062,
             [256 * (q % 8), 1536 + 85 * (q // 8), 256, 80], up=up, k="decals")
+
+
+def slab(m, k, center, up, n, w, h, t):
+    """Flat block on a surface leaning along X: up runs along the slope, n away from it."""
+    c, up, n = V(center), V(up), V(n)
+    m.solid(k, *[[c + V((u * w / 2, 0, 0)) + up * (v * h / 2) + n * q for u, v in ((-1, -1), (1, -1), (1, 1), (-1, 1))] for q in (0, t)])
+
+
+def cornice(m, spec, s, a, b):
+    """Leaning band over the upper windows with louvred outlets and coat hooks. Returns its face, both (y, z)."""
+    p, q, t = V((0, *spec["from"])), V((0, *spec["to"])), spec["lift"]
+    d = (q - p).normalized()
+    n = V((0, d.z, -d.y)) if d.z < 0 else V((0, -d.z, d.y))
+    side = lambda v: V((v.x, v.y, s * v.z))
+    face = [p + n * t, q + n * t]
+    section = [p, p + n * (t - .008) + d * .001, p + n * t + d * .010, q + n * t - d * .010, q + n * (t - .008), q]
+    m.join("ivory", *[[side(v) + V((x, 0, 0)) for v in section] for x in (a, b)])
+    mid = (face[0] + face[1]) / 2
+    for x in spec["vents"]:
+        slab(m, "ivory", side(mid) + V((x, 0, 0)), side(d), side(n), .165, (q - p).length + .012, .018)
+        slab(m, "graphite", side(mid + n * .018) + V((x, 0, 0)), side(d), side(n), .118, .118, .001)
+        for j in range(6):
+            slab(m, "alloy", side(mid + n * .019 + d * (-.050 + j * .020)) + V((x, 0, 0)), side(d), side(n), .114, .009, .004)
+    for x in spec["hooks"]:
+        c = side(mid - d * .010) + V((x, 0, 0))
+        slab(m, "white", c, side(d), side(n), .026, .046, .006)
+        out = lambda u, v: c + side(d) * u + side(n) * v
+        m.tube("white", rounded([out(-.012, .004), out(-.030, .030), out(.006, .046)], .010, 4), .006, 10)
+    return [(v.y, v.z) for v in face]
+
+
+def units(m, x, s, y, z0, slope):
+    """Seat status readers and lamps lying in the sloped metal panel."""
+    d = V((0, slope, -s)).normalized()
+    n = V((0, -1, -s * slope)).normalized()
+    for j in range(2):
+        c = V((x, y - slope * j * .115, s * (z0 + j * .115)))
+        slab(m, "alloy", c + V((.02, 0, 0)), d, n, .175, .096, .003)
+        slab(m, "frit", c + V((-.02, 0, 0)) + n * .003, d, n, .070, .080, .002)
+        slab(m, "green", c + V((-.02, 0, 0)) + n * .005, d, n, .050, .040, .001)
+        slab(m, "red" if (j + round(x * 3)) % 3 else "cyan", c + V((.06, 0, 0)) + n * .003, d, n, .012, .014, .002)
+        m.rod("alloy", c + V((.15, 0, 0)), c + V((.15, 0, 0)) + n * .016, .028, 20, .023)
+        m.rod("rubber", c + V((.15, 0, 0)) + n * .016, c + V((.15, 0, 0)) + n * .017, .015, 14)
 
 
 def status(m, x, s, y, z0, slope=0.0):
@@ -431,14 +546,30 @@ def stairs(m, deck, d, end, section):
         m.rod("alloy", (f, y - .0, z + w * .36), (f + d * .009, y, z + w * .36), .010, 12)
     m.box("inox", f + d * .006, 1.72, 0, .008, .17, .36, .004)
     m.box("rubber", f + d * .011, 1.72, 0, .004, .11, .28, .002)
-    m.plate((f + d * .004, 2.60, .20), (0, 0, -d), .15, .0375, [0, 1024, 1024, 256])
-    m.plate((f + d * .002, 2.92, 0), (0, 0, -d), .13, .10, [160, 1792, 768, 256])
+    m.plate((f + d * .004, 2.60, .20), (0, 0, -d), .15, .0375, label(deck, "alarm"))
+    m.plate((f + d * .002, 2.92, 0), (0, 0, -d), .13, .10, label(deck, "panel"))
     for y in (2.2, 3.0):
         m.box("seam", f, y, 0, .002, .003, 2 * core - .01)
     # Header between the low vestibule ceiling and the tall stair well.
     prof = [(y, z) for y, z in section if y > 3.22]
     prof = [(3.22, limit(section, 3.22))] + prof
     sheet(m, "ivory", d * (px + .06), .03, prof + [(y, -z) for y, z in prof[::-1]])
+
+
+def display(m, screens, deck, f, y, z, d, sign):
+    """Saloon information screen on a wall whose face f looks towards -d; car and service marks go with it."""
+    spec = deck.get("screen")
+    if not spec:
+        m.box("frit", f - d * .012, y, z, .026, .30, .50, .008, 3)
+        screens.panel("lcd", (f - d * .0262, y, z), (0, 0, d), UP, .46, .259)
+        m.plate((f - d * .002, y + .235, z), (0, 0, d), .40, .10, sign)
+        return
+    # Screen and marks share one large black housing.
+    w, h = spec["frame"]
+    m.box("frit", f - d * .020, y, z, .040, h, w, .012, 4)
+    g = f - d * .0402
+    screens.panel(spec["material"], (g, y + spec["dy"], z), (0, 0, d), UP, spec["w"], spec["h"])
+    m.plate((g, y + spec["sign"][0], z), (0, 0, d), spec["sign"][1], spec["sign"][2], sign)
 
 
 def deck_walls(m, screens, deck, d, end, section):
@@ -465,12 +596,15 @@ def deck_walls(m, screens, deck, d, end, section):
         f = x - d * .022
         z = -d * .74
         y = y0 + (1.02 if y0 == upper else 1.20)
-        m.box("frit", f - d * .012, y, z, .026, .30, .50, .008, 3)
-        screens.panel("lcd", (f - d * .0262, y, z), (0, 0, d), UP, .46, .259)
-        m.plate((f - d * .002, y + .235, z), (0, 0, d), .40, .10, end["sign"])
-        m.plate((f - d * .002, y - .10, -z), (0, 0, d), .17, .10, [160, 1792, 768, 256])
-        m.plate((f - d * .002, y + .08, -z), (0, 0, d), .13, .13, [160, 1536, 256, 256])
+        display(m, screens, deck, f, y, z, d, end["sign"])
+        m.plate((f - d * .002, y - .10, -z), (0, 0, d), .17, .10, label(deck, "wall"))
+        m.plate((f - d * .002, y + .08, -z), (0, 0, d), .13, .13, label(deck, "mark"))
         m.box("ivory", f - d * .003, y - .32, -z, .010, .13, .09, .004)
+
+
+def hook(m, x, y, s, z):
+    m.box("white", x, y, s * (z - .006), .028, .044, .014, .006, 3)
+    m.tube("white", rounded([(x, y - .008, s * (z - .010)), (x, y - .020, s * (z - .040)), (x, y + .012, s * (z - .052))], .010, 4), .006, 10)
 
 
 def lined(m, pts, metal, s, x0, x1):
@@ -490,8 +624,8 @@ def saloons(car, section, curve_side):
     lower, upper, platform = (deck["floor"][k] for k in ("lower", "upper", "platform"))
     aisle = deck["aisle"]
     # Lower saloon: sunken aisle between two seat platforms with yellow edges.
-    flat(floor, "carpet", a, b, -aisle, aisle, lower + .001)
-    flat(floor, "carpet", a, b, -aisle, aisle, upper + .001)
+    flat(floor, finish(deck, "lower"), a, b, -aisle, aisle, lower + .001)
+    flat(floor, finish(deck, "upper"), a, b, -aisle, aisle, upper + .001)
     for s in BOTH:
         z0, z1 = sorted((s * aisle, s * WALL))
         flat(floor, "deck_floor", a, b, z0, z1, platform)
@@ -502,7 +636,7 @@ def saloons(car, section, curve_side):
         # Wood dado, window shelf, heater strip at the foot of the wall.
         for y0, y1 in ((platform, .955), (upper, 2.655)):
             q = kit.OPTIONS.get("wood", {}).get("uvScale", 1)
-            trim_.face("wood", [(x, y, s * 1.352) for x, y in ((a, y0), (b, y0), (b, y1), (a, y1))], [(x * q, y * q) for x, y in ((a, y0), (b, y0), (b, y1), (a, y1))])
+            trim_.face(finish(deck, "dado"), [(x, y, s * 1.352) for x, y in ((a, y0), (b, y0), (b, y1), (a, y1))], [(x * q, y * q) for x, y in ((a, y0), (b, y0), (b, y1), (a, y1))])
             trim_.box("ivory", (a + b) / 2, y1 + .008, s * 1.347, b - a, .022, .03, .006, 3)
             trim_.box("alloy", (a + b) / 2, y0 + .05, s * 1.34, b - a, .07, .02, .004)
     m = ceiling
@@ -528,6 +662,15 @@ def saloons(car, section, curve_side):
         for p in deck["side"]["panes"]:
             if p.get("mullion"):
                 m.rod("white", (p["x"], .97, s * 1.315), (p["x"], low[0][0] + .004, s * 1.315), .013, 14)
+        posts = deck.get("posts")
+        for x in posts["x"] if posts else []:
+            # Moulded cover between two lower windows, a coat hook at each edge.
+            y0, y1 = posts["y"]
+            trim_.box(posts["material"], x, (y0 + y1) / 2, s * 1.345, posts["w"], y1 - y0, .05, .014, 4)
+            trim_.box("seam", x, (y0 + y1) / 2, s * 1.3195, .004, y1 - y0 - .02, .002)
+            for e in BOTH:
+                hook(trim_, x + e * posts["w"] * .27, y1 - .17, s, 1.32)
+        band = cornice(trim_, deck["cornice"], s, a, b) if deck.get("cornice") else top[:2]
         y = low[-1][0] - .008
         for i in range(8):
             w = (b - a) / 8
@@ -538,15 +681,15 @@ def saloons(car, section, curve_side):
     for i in range(1, 8):
         u = a + (b - a) * i / 8
         for s in BOTH:
-            m.tube("seam", [(u, y - .001, s * z) for y, z in top], .0022, 4)
-    spec = deck["seat"]
+            m.tube("seam", [(u, y - .001, s * z) for y, z in top], deck["ceiling"].get("ring", .0022), 4)
+    spec = {**deck["seat"], "labels": deck.get("labels", {})}
     for item in deck["rows"]:
         for s, side in SIDES:
             if side in item.get("sides", "LR"):
                 seat_pair(seats, item["x"], item["y"], s, spec)
                 if item["deck"] == "upper":
-                    number(m, spec, item, s, top[0], top[1])
-                    status(m, item["x"], s, *deck["ceiling"]["statusUpper"])
+                    number(m, spec, item, s, *band)
+                    (units if deck.get("cornice") else status)(m, item["x"], s, *deck["ceiling"]["statusUpper"])
                 elif item["deck"] == "lower":
                     number(m, spec, item, s, low[0], low[1])
                     status(m, item["x"], s, *deck["ceiling"]["statusLower"])
@@ -563,7 +706,8 @@ def saloons(car, section, curve_side):
         deck_walls(trim_, screens, deck, d, end, section)
         flat_end(car, d, end, floor, trim_, ceiling, screens)
     for name, batch in (("saloon_floor", floor), ("saloon_benches", seats), ("saloon_fittings", trim_), ("saloon_ceiling", ceiling), ("saloon_lcd_walls", screens)):
-        batch.emit(name)
+        with kit.upright() if batch is seats else nullcontext():
+            batch.emit(name)
 
 
 def flat_end(car, d, end, floor, m, ceiling, screens):
@@ -572,15 +716,17 @@ def flat_end(car, d, end, floor, m, ceiling, screens):
     aisle = car["deck"]["aisle"]
     px, top = end["pivot"], 3.24
     x0, x1 = sorted((d * px, d * p))
+    deck = car["deck"]
     flat(floor, "stair_floor", x0, x1, -1.37, 1.37, FLOOR + .0012)
     a, b = sorted((d * p, d * q))
-    flat(floor, "carpet", a, b, -aisle, aisle, FLOOR + .002)
-    for s in BOTH:
+    if q > p:
+        flat(floor, finish(deck, "end"), a, b, -aisle, aisle, FLOOR + .002)
+    for s in BOTH if q > p else ():
         flat(floor, "deck_floor", a, b, *sorted((s * aisle, s * 1.37)), FLOOR + .0015)
         floor.box("alloy", (a + b) / 2, FLOOR + .002, s * (aisle + .008), b - a, .004, .016, .001)
         u = kit.OPTIONS.get("wood", {}).get("uvScale", 1)
         quad = ((a, FLOOR), (b, FLOOR), (b, 1.86), (a, 1.86))
-        m.face("wood", [(x, y, s * 1.352) for x, y in quad], [(x * u, y * u) for x, y in quad])
+        m.face(finish(deck, "dado"), [(x, y, s * 1.352) for x, y in quad], [(x * u, y * u) for x, y in quad])
         m.box("ivory", (a + b) / 2, 1.868, s * 1.347, b - a, .022, .03, .006, 3)
         # Rack with a lit edge, cornice above it.
         m.box("ivory", (a + b) / 2, 2.752, s * 1.17, b - a, .03, .39, .008, 3)
@@ -601,6 +747,12 @@ def flat_end(car, d, end, floor, m, ceiling, screens):
         ceiling.rod("alloy", (v, 3.236, z), (v, 3.226, z), .095, 32)
         ceiling.rod("lamp", (v, 3.226, z), (v, 3.222, z), .075, 32)
     walls = [(p, end["sign"], True)] + ([(q, end["sign"], False)] if end.get("room") else [])
+    if end.get("pocket"):
+        saloon_door(m, screens, deck, d, end)
+        walls = walls[1:]
+    if q <= p:
+        walls = []
+        passage(m, d, p, half)
     for x, sign, face in walls:
         x = d * x
         for s in BOTH:
@@ -618,8 +770,62 @@ def flat_end(car, d, end, floor, m, ceiling, screens):
         m.box("alloy", f + k * .003, 2.35, -z, .008, .34, .48, .003)
         m.box("wood", f + k * .006, 2.35, -z, .006, .31, .45, .001)
         g = x - k * .022
-        m.plate((g - k * .002, 2.50, k * .62), (0, 0, k), .34, .20, [160, 1792, 768, 256])
-    {"service": service_rooms, "washroom": washroom, None: lambda *_: None}[end.get("room")](car, m, screens, d, end)
+        m.plate((g - k * .002, 2.50, k * .62), (0, 0, k), .34, .20, label(deck, "door"))
+    {"service": service_rooms, "washroom": washroom, "shared": shared_rooms, None: lambda *_: None}[end.get("room")](car, m, screens, d, end)
+
+
+def steel_foot(m, x, d, z0, z1):
+    """Kick plate and yellow grab rail on the vestibule side of a wall."""
+    for s in BOTH:
+        m.box("inox", x - d * .002, FLOOR + .10, s * (z0 + z1) / 2, .004, .20, z1 - z0, .001)
+        rail(m, rounded([(x, 2.06, s * (z0 + .05)), (x - d * .055, 2.06, s * (z0 + .05)), (x - d * .055, 2.06, s * (z1 - .10)), (x, 2.06, s * (z1 - .10))], .03, 5), .016)
+
+
+def passage(m, d, p, half):
+    """Open wall between the vestibule and a passage with rooms on both sides."""
+    x = d * p
+    for s in BOTH:
+        m.box("panel_beige", x, (FLOOR + 3.24) / 2, s * (half + WALL) / 2, .04, 3.24 - FLOOR, WALL - half)
+        m.box("shell", x, (FLOOR + 2.98) / 2, s * (half - .009), .06, 2.98 - FLOOR, .018, .004)
+    m.box("panel_beige", x, 3.11, 0, .04, .26, 2 * half)
+    m.box("shell", x, 2.971, 0, .06, .018, 2 * half, .004)
+    steel_foot(m, x - d * .0205, d, half + .01, WALL - .005)
+
+
+def saloon_door(m, screens, deck, d, end):
+    """Pocket wall with a louvred sliding door: beige towards the doors, wood towards the seats. Parked open."""
+    p, half, top = end["partition"], end["door"], 3.24
+    near, far = d * p, d * (p + .080)
+    for s in BOTH:
+        m.box("panel_beige", near, (FLOOR + top) / 2, s * (half + WALL) / 2, .020, top - FLOOR, WALL - half)
+        sheet(m, "wood", far, .020, [(y, s * z) for y, z in ((FLOOR, half), (FLOOR, WALL), (top, WALL), (top, half))])
+        for x in (near, far):
+            m.box("shell", x, (FLOOR + 2.98) / 2, s * (half - .006), .036, 2.98 - FLOOR, .014, .004)
+    m.box("panel_beige", near, 3.11, 0, .020, .26, 2 * half)
+    sheet(m, "wood", far, .020, [(2.98, half), (top, half), (top, -half), (2.98, -half)])
+    m.box("shell", (near + far) / 2, 2.976, 0, .116, .016, 2 * half, .004)
+    m.box("inox", (near + far) / 2, FLOOR + .005, 0, .09, .010, 2 * half, .003)
+    steel_foot(m, near - d * .0105, d, half + .01, WALL - .005)
+    m.plate((near - d * .0125, 2.52, d * .60), (0, 0, d), .13, .13, label(deck, "door"))
+    f, z = far + d * .010, d * .80
+    display(m, screens, deck, f, 2.52, z, -d, end["sign"])
+    m.box("alloy", f + d * .003, 2.35, -z, .008, .34, .48, .003)
+    m.box("wood", f + d * .006, 2.35, -z, .006, .31, .45, .001)
+    leaf, w = Batch(), 2 * half - .02
+    x, c = (near + far) / 2, d * (half + half - .01 + .008)
+    leaf.box("door_dark", x, 2.05, c - .5 * (w / 2 + .09), .030, 1.83, w / 2 - .09, .004)
+    leaf.box("door_dark", x, 2.05, c + .5 * (w / 2 + .09), .030, 1.83, w / 2 - .09, .004)
+    leaf.box("door_dark", x, 1.41, c, .030, .55, .18)
+    leaf.box("door_dark", x, 2.925, c, .030, .08, .18)
+    leaf.panel("glass_door", (x, 2.285, c), (0, 0, 1), UP, .18, 1.20)
+    for e in BOTH:
+        leaf.box("inox", x + e * .0155, 1.215, c, .002, .15, w - .01, .0008)
+        for v in BOTH:
+            z = c + v * (w / 2 + .09) / 2
+            for i in range(26):
+                leaf.box("rubber", x + e * .0152, 1.46 + i * .052, z, .002, .026, .115, .0008)
+                leaf.box("graphite", x + e * .0165, 1.474 + i * .052, z, .004, .006, .125, .001)
+    leaf.emit("gangway_door_saloon_" + ("front" if d > 0 else "rear"), (x, 1.14, c), slideZ=-c)
 
 
 def room_wall(m, k, x0, x1, z, s):
@@ -651,10 +857,37 @@ def service_rooms(car, m, screens, d, end):
     m.box("glass_door", b - d * .59, 1.64, s * 1.05, .006, .76, .46)
 
 
+def shared_rooms(car, m, screens, d, end):
+    """Attendant's room along one side; wash basin and toilet pod along the other."""
+    pod = car["saloon"]["toilet"]
+    s = -1 if pod["side"] == "R" else 1
+    a, b, z = d * (end["saloonEnd"] + .02), d * 9.90, .44
+    c, door = (a + b) / 2, d * end["roomDoor"]
+    room_wall(m, "wood", a, b, z, s)
+    m.box("ivory", c, (FLOOR + 3.24) / 2, s * (z + .022), abs(b - a), 3.24 - FLOOR, .012)
+    m.box("seam", door, 2.05, s * (z - .017), .66, 1.84, .004, .001)
+    m.box("wood", door, 2.05, s * (z - .02), .64, 1.82, .008, .002)
+    m.box("inox", door + d * .24, 2.02, s * (z - .03), .035, .13, .016, .005, 3)
+    # Desk under the window, half-drawn curtain, radio, cupboard.
+    u = end["roomWindow"]
+    m.box("cabwall", u, 1.84, s * 1.16, 1.2, .03, .38, .008, 3)
+    m.box("cabwall", u, 1.48, s * 1.33, 1.2, .70, .05)
+    m.rod("alloy", (u - .30, 2.93, s * 1.31), (u + .30, 2.93, s * 1.31), .009, 10)
+    fold = [(u - .27 + i * .54 / 36, s * (1.315 + .012 * (1 if i % 2 else -1))) for i in range(37)]
+    m.strip("cloth", *[[(x, y, w) for x, w in fold] for y in (2.915, 2.42)])
+    m.box("rubber", u + .42, 1.95, s * 1.27, .055, .20, .05, .014, 4)
+    m.box("white", b - d * .30, 1.62, s * 1.05, .56, .96, .52, .012, 3)
+    washstand(m, d, a, d * end["basinEnd"], -s, label(car["deck"], "washroom"))
+
+
 def washroom(car, m, screens, d, end):
     """Open wash basin opposite the toilet, which is the moulded pod in a square plan."""
-    a, b, z = d * (end["saloonEnd"] + .02), d * 9.90, .46
-    s = -1 if car["saloon"]["toilet"]["side"] == "R" else 1
+    a, b = d * (end["saloonEnd"] + .02), d * 9.90
+    washstand(m, d, a, b, -1 if car["saloon"]["toilet"]["side"] == "R" else 1, label(car["deck"], "washroom"))
+
+
+def washstand(m, d, a, b, s, sign):
+    z = .46
     c = (a + b) / 2
     room_wall(m, "wood", a, a + d * .22, z, s)
     room_wall(m, "wood", b - d * .22, b, z, s)
@@ -667,7 +900,7 @@ def washroom(car, m, screens, d, end):
     m.box("inox", c, 2.58, s * 1.35, .78, .72, .012, .004)
     m.box("lamp", c, 2.99, s * 1.335, .74, .05, .03, .008, 3)
     m.box("inox", c + d * .36, 2.22, s * 1.33, .16, .20, .07, .012, 3)
-    m.plate((a - d * .023, 2.90, s * .80), (0, 0, d), .36, .09, [1024, 1792, 1024, 256])
+    m.plate((a - d * .023, 2.90, s * .80), (0, 0, d), .36, .09, sign)
 
 
 def build(car, parts=None):

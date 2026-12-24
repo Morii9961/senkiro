@@ -47,6 +47,21 @@ def steel_channels():
                 assert rgb[:, 1].std() > .005 and rgb[:, 2].min() > .98
 
 
+# Built outside the tapered body section.
+UPRIGHT = ("bogie", "wheelset", "underfloor", "cab_", "light_", "sign_dest_front", "pantograph", "hvac", "roof")
+
+
+def upright(p, points):
+    """Undo the tumblehome, so that swept boxes compare parts of one vertical side."""
+    q = p.copy()
+    shift = np.interp(p[:, 1], [a for a, _ in points], [b for _, b in points])
+    z = np.abs(p[:, 2])
+    blend = (z - 1.10) / (1 - shift / .15) + 1.10
+    out = np.where(z + shift >= 1.25, z + shift, np.where(z > 1.10, blend, z))
+    q[:, 2] = np.sign(p[:, 2]) * out
+    return q
+
+
 def triangles(name, p):
     obj = bpy.data.objects[name]
     idx = np.empty(len(obj.data.loop_triangles) * 3, dtype=np.int32)
@@ -62,6 +77,9 @@ def audit(car, folder):
     tip = meshes["cab_front_assembly"] if car.get("nose") else body
     tip = tip[tip[:, 1] > 1.13]  # coupler below the floor reaches the pitch plane
     shell = np.concatenate([body, meshes["side_glazing"]]) if want.get("widthWithTrim") else body
+    lean = car["body"].get("taper")
+    if lean:
+        meshes = {k: p if k.startswith(UPRIGHT) else upright(p, lean) for k, p in meshes.items()}
     width, length = np.ptp(shell[:, 2]), tip[:, 0].max() - body[body[:, 1] > .9][:, 0].min()
     print(f"CHECK {key} width {width:.4f} length {length:.4f}", flush=True)
     # A 20 m primitive has a Q16 position grid of 0.3 mm.

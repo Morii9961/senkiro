@@ -9,7 +9,8 @@
  *   plan    --city <cityId> | --config <file.json> [--scope …] [--buffer <m>]
  *   verify  --pack <dir>
  *
- * The city is always named by the caller; there is no default city.
+ * An interrupted compile continues when the same command is run again: finished tiles are checked
+ * and kept. The city is always named by the caller; there is no default city.
  */
 
 import { readFile } from 'node:fs/promises';
@@ -22,7 +23,7 @@ import {
 } from '@senkiro/city-3d-core';
 import { createCompileContext } from './compiler/context.ts';
 import { DEFAULT_GI_OPTIONS } from './compiler/gi-probe-baker.ts';
-import { NodeFsPackWriter, nodeFsPackReader } from './compiler/node-io.ts';
+import { NodeFsCheckpointStore, NodeFsPackWriter, nodeFsPackReader } from './compiler/node-io.ts';
 import { DEFAULT_ORTHO_OPTIONS } from './compiler/ortho-atlas-baker.ts';
 import { compileCityPack } from './compiler/pack-compiler.ts';
 import { CachingHttpFetcher } from './compiler/sources/http-fetcher.ts';
@@ -130,6 +131,7 @@ async function main(): Promise<void> {
         config,
         fetcher,
         writer: new NodeFsPackWriter(outDir),
+        checkpoints: new NodeFsCheckpointStore(outDir),
         scope: scopeOf(flags),
         generatedAt: flags.get('generated-at') ?? new Date().toISOString().slice(0, 10),
         ortho: {
@@ -146,7 +148,7 @@ async function main(): Promise<void> {
       });
       const t = result.manifest.totals;
       out(
-        `done: ${t.tiles} tiles, ${(t.bytes / 1048576).toFixed(1)} MiB, ${t.buildings} buildings, ${t.instances} instances, ${t.compileSeconds}s (network ${fetcher.networkRequests} requests / ${(fetcher.networkBytes / 1048576).toFixed(1)} MiB, cache hits ${fetcher.cacheHits})`,
+        `done: ${t.tiles} tiles, ${(t.bytes / 1048576).toFixed(1)} MiB, ${t.buildings} buildings, ${t.instances} instances, ${t.compileSeconds}s (network ${fetcher.networkRequests} requests / ${(fetcher.networkBytes / 1048576).toFixed(1)} MiB, cache hits ${fetcher.cacheHits}, ${result.resumedTiles} tiles kept from an earlier run)`,
       );
       return;
     }

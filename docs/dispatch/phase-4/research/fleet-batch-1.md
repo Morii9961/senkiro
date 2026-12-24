@@ -399,7 +399,7 @@
 | 侧面（3000 绿色车） | [サロE233-3005](https://commons.wikimedia.org/wiki/File:Saro_E233-3005.JPG) | Toshinori baba · CC BY-SA 3.0 | サロE233-3005 | 单开门、双层段上下各一排窗、绿橙带夹在两层之间、绿色车标记 |
 | 驾驶室 | [运转台](https://commons.wikimedia.org/wiki/File:Driver%27s_cabs_of_JR_East_E233_series_EMU-KuHa_E232-506-P1000720.JPG) | User:Ellery · CC BY-SA 4.0 | クハE232-506 | 浅灰台面、三块液晶屏、单手柄区域、蓝色驾驶椅、背后仕切窗 |
 | 客室（0） | [中央线车内](https://commons.wikimedia.org/wiki/File:Interior_of_a_train_on_Chuo_Line.jpg) | Dick Thomas Johnson · CC BY 2.0 | 0 番台 | 两侧长座（紫灰、靠背花纹）、座席间弯曲扶手柱、黑色三角吊环双排、奶色地板、车门区黄色条 |
-| 客室（3000） | [车内](https://commons.wikimedia.org/wiki/File:JR_East_E233-3000_-_inside_-_sep_18_2016.jpg) | Nesnad · CC BY-SA 4.0 | 3000 番台 | 门上液晶、吊环、座端隔板 |
+| 客室（3000） | [车内](https://commons.wikimedia.org/wiki/File:JR_East_E233-3000_-_inside_-_sep_18_2016.jpg) | Nesnad · CC BY-SA 4.0 | 3000 番台 | 门上点阵 LED（订正，原写液晶，依据见 [fleet-east.md](fleet-east.md) §5.1）、吊环、座端隔板 |
 | 半横向座（3000） | [包厢座](https://commons.wikimedia.org/wiki/File:JRE_E233-3000_Semi-Cross-Seat.jpg) | Shokawasharyo-commons · CC BY-SA 3.0 | 3000 番台 | 深蓝对坐两人×2、座侧黑色把手、大固定窗分两格 |
 | 绿色车 2 层 | [サロE233-15 2F](https://commons.wikimedia.org/wiki/File:JRE_Saro-E233-15_Inside_2F.jpg) | MaedaAkihiko · CC0 | サロE233-15（0） | 灰色高背回转椅 2+2、紫色座面、红色通道地毯、弧形窗 |
 | 厕所 | [3000 厕所](https://commons.wikimedia.org/wiki/File:JR_East_E233-3000_-_rolling_stock_toilet_-_sep_18_2016.jpg) | Nesnad · CC BY 4.0 | 3000 番台 | 不锈钢坐便器、可动扶手 |

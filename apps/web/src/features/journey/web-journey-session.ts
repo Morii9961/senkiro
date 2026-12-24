@@ -1,6 +1,7 @@
 import {
   type JourneyAccess,
   type JourneyQuery,
+  type JourneyResult,
   type JourneyTicketCandidate,
   makeLocalizedNames,
   type TrackGraph,
@@ -11,11 +12,12 @@ import {
   kansaiMunicipalities,
 } from '@senkiro/data-kansai/municipalities';
 import { type JourneyConnectionTicketAccess, openJourneyStore } from '@senkiro/journey-store';
-import type { LocalDbDriver } from '@senkiro/local-db';
+import { ensureInstallationId, type LocalDbDriver } from '@senkiro/local-db';
 import { resolveVehicleChoices } from '@senkiro/rolling-stock/catalog';
 import { kansaiAtlasBundle } from '../../slots/adapters/atlas-kansai.ts';
 import { acquireLocalDb, releaseLocalDb } from '../../slots/adapters/local-db-probe.tsx';
 import type { RouteService } from '../../slots/slots.tsx';
+import { requestSync } from '../profile/request-sync.ts';
 import { todayInJapan } from '../route/route-query.ts';
 import type { MuseumFaceContext } from '../tickets-museum/ticket-museum-api.ts';
 import { orderJourneyRide } from './journey-ride-order.ts';
@@ -48,6 +50,19 @@ export function getWebJourneySession(): Promise<WebJourneySession> {
   return session;
 }
 
+/** The same write, followed by a sync in the background when it succeeded. */
+function synced<Input, Value>(
+  write: (input: Input) => Promise<JourneyResult<Value>>,
+): (input: Input) => Promise<JourneyResult<Value>> {
+  return async (input) => {
+    const result = await write(input);
+    if (result.ok) {
+      requestSync('write');
+    }
+    return result;
+  };
+}
+
 async function openSession(): Promise<WebJourneySession> {
   const { driver } = await acquireLocalDb();
   const graph = kansaiAtlasBundle.trackGraph;
@@ -58,8 +73,11 @@ async function openSession(): Promise<WebJourneySession> {
     catalogDate: todayInJapan(),
   };
   try {
+    // Every installation signs its operations with its own ID. Rides saved under the shared
+    // `web_journey` of earlier versions stay as they are; the first sync renames theirs.
+    const nodeId = await ensureInstallationId(driver);
     const access = await openJourneyStore(driver, {
-      nodeId: 'web_journey',
+      nodeId,
       catalogs: [
         {
           region: query.region,
@@ -78,6 +96,13 @@ async function openSession(): Promise<WebJourneySession> {
     const track = new Map(graph.segments.map((segment) => [segment.id, segment]));
     const orderedAccess: WebJourneySession['access'] = {
       ...access,
+      confirmRides: synced(access.confirmRides),
+      editRide: synced(access.editRide),
+      undoRide: synced(access.undoRide),
+      deleteRide: synced(access.deleteRide),
+      saveTicket: synced(access.saveTicket),
+      saveConnectionTicket: synced(access.saveConnectionTicket),
+      restoreBackup: synced(access.restoreBackup),
       async readJourney(scope) {
         const result = await access.readJourney(scope);
         if (!result.ok) {
@@ -92,6 +117,7 @@ async function openSession(): Promise<WebJourneySession> {
         };
       },
     };
+    requestSync('open');
     return { access: orderedAccess, driver, graph, query };
   } catch (error) {
     releaseLocalDb();
