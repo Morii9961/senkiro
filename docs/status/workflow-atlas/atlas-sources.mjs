@@ -161,7 +161,7 @@ export const phases = [
 export const roundTwoEnd = 'f21f272';
 export const roundThreeFork = 'b5a55e1';
 // Last R3 commit on this line; raise it when integration/phase-3.5-3d is merged back.
-export const roundThreeEnd = '38ba910';
+export const roundThreeEnd = 'f209c38';
 export const roundThreeBoard = 'docs/dispatch/phase-3.5/3d-v2/board.json';
 export const roundThreeDir = 'docs/dispatch/phase-3.5/3d-v2/';
 export const roundThreeV3Board = 'docs/dispatch/phase-3.5/3d-v3/board.json';
@@ -229,7 +229,7 @@ export const phaseFourMerges = {
   'P4-S1': [['fe71cff', '全国 9,515 站、1,898 市区町村与仓外瓦片包']],
 };
 // First-parent merges that bring in another integration line instead of a dispatch.
-export const phaseFourSyncs = [];
+export const phaseFourSyncs = ['d128265'];
 
 export const roundThreeV3Merges = {
   'P3.5-3D-V3-W0': [['66bf5f8', '多城市 19 带空间与 SENK3D v1 契约 + 真拍 10 套 PBR 与 3 时段 HDRI 落盘硬门禁']],

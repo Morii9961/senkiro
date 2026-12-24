@@ -5,7 +5,7 @@
   "integration_branch": "integration/phase-4",
   "integration_worktree": "E:/SENKIRO/worktrees/integration-phase-4",
   "fork": "38ba910",
-  "updated_at": "2026-12-24T09:25:51+08:00",
+  "updated_at": "2026-12-24T09:57:15+08:00",
   "units": [
     {
       "id": "P4-W0-S1",
@@ -358,9 +358,32 @@
       "merge": "fd4f517"
     },
     {
+      "id": "P4-S6-B1",
+      "wave": "P4-W3",
+      "title": "城市编译器加固与六城瓦片编译",
+      "executor": "Claude Opus 5.6",
+      "effort": "high",
+      "trailer": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+      "branch": "claude/p4-city-tiles-build",
+      "worktree": "E:/Workteree/SENKIRO/p4-city-tiles-build",
+      "brief": "docs/dispatch/phase-4/s6-b1-city-tiles.md",
+      "report": "docs/dispatch/reports/p4-city-tiles-build.md",
+      "depends_on": [
+        "P4-S6-C",
+        "P3.5-3D-V3"
+      ],
+      "owned_paths": [
+        "packages/city-3d-compiler/{src,tests}/**",
+        "packages/city-3d-core/src/city-packs/*.json",
+        "packages/city-3d-core/src/builtin-city-packs.ts"
+      ],
+      "status": "planned",
+      "note": "一次只编一城；瓦片只放仓外"
+    },
+    {
       "id": "P4-S6-B",
       "wave": "P4-W3",
-      "title": "重点城市 3D 瓦片编译与实景接入",
+      "title": "重点城市实景接入：六城瓦片、地下站台、列车与案内板",
       "executor": "Claude Opus 5.6",
       "effort": "high",
       "trailer": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
@@ -369,13 +392,14 @@
       "brief": null,
       "report": "docs/dispatch/reports/p4-city-tiles.md",
       "depends_on": [
-        "P4-S6-C",
+        "P4-S6-B1",
         "P4-S6-E",
+        "P4-S7",
         "P3.5-3D-V3"
       ],
       "owned_paths": [],
       "status": "planned",
-      "note": "地下站场使用 S6-E 套件（README §7.2）；横滨不能用 --scope bbox（README §6 遗留 13）；先读电子屏手册（README §7.5）"
+      "note": "瓦片编译拆到 S6-B1；地下站场用 S6-E 套件（README §7.2）；先读电子屏手册（README §7.5）"
     },
     {
       "id": "P4-S6-D1",
@@ -473,23 +497,34 @@
     {
       "id": "P4-S6-F",
       "wave": "P4-W3",
-      "title": "六处枢纽接入网页，站内 3D 与实景站台互跳",
+      "title": "八处枢纽接入网页，站内 3D 与实景站台互跳",
       "executor": "Claude Opus 5.6",
       "effort": "high",
       "trailer": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
       "branch": "claude/p4-hubs-wiring",
       "worktree": "E:/Workteree/SENKIRO/p4-hubs-wiring",
-      "brief": null,
+      "brief": "docs/dispatch/phase-4/s6-f-hubs-wiring.md",
       "report": "docs/dispatch/reports/p4-hubs-wiring.md",
       "depends_on": [
+        "P4-S6-A",
         "P4-S6-D1",
         "P4-S6-D2",
         "P4-S6-D3",
+        "P4-S6-G1",
+        "P4-S6-G2",
         "P3.5-3D-V3"
       ],
-      "owned_paths": [],
+      "owned_paths": [
+        "packages/station-3d/**",
+        "packages/route-engine/**",
+        "packages/contracts/src/{app-search-params,station,route,route-worker}.ts",
+        "apps/web/src/{shell,slots,i18n}/**",
+        "apps/web/src/data/hubs.ts",
+        "apps/web/src/features/atlas/**",
+        "apps/web/tests/**"
+      ],
       "status": "planned",
-      "note": "登记点见横滨报告 §4；跳转接口由 V3-W3 定"
+      "note": "地区不新增，名古屋、札幌、博多不绑定地区；池袋、涩谷合入后各加一行"
     },
     {
       "id": "P4-S6-E",
@@ -498,19 +533,22 @@
       "executor": "Claude Opus 5.6",
       "effort": "high",
       "trailer": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
-      "branch": "feat/p4-underground-platform",
+      "branch": "claude/p4-underground-platform",
       "worktree": "E:/Workteree/SENKIRO/p4-underground-platform",
-      "brief": null,
+      "brief": "docs/dispatch/phase-4/s6-e-underground-platform.md",
       "report": "docs/dispatch/reports/p4-underground-platform.md",
       "depends_on": [
         "P4-S5-A",
         "P3.5-3D-V3"
       ],
       "owned_paths": [
-        "packages/rail-3d-assets/blender-src/p4-underground-platform/**"
+        "packages/rail-3d-assets/blender-src/p4-underground-platform/**",
+        "packages/rail-3d-assets/src/manifests/p4-underground-platform.ts",
+        "packages/rail-3d-assets/tests/p4-underground-platform*.test.ts",
+        "packages/contracts/src/resource-pack.ts"
       ],
       "status": "planned",
-      "note": "按 README §7.2 制作；开工前先给资源包契约补站台套件类别；先读电子屏手册（README §7.5）"
+      "note": "先补契约类别与实拍清单；运行时接入归 P4-S6-B"
     },
     {
       "id": "P4-S5-C",
@@ -623,16 +661,21 @@
       "executor": "Claude Opus 5.6",
       "effort": "high",
       "trailer": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
-      "branch": "feat/p4-station-systems",
+      "branch": "claude/p4-station-systems",
       "worktree": "E:/Workteree/SENKIRO/p4-station-systems",
-      "brief": null,
+      "brief": "docs/dispatch/phase-4/s7-station-systems.md",
       "report": "docs/dispatch/reports/p4-station-systems.md",
       "depends_on": [
         "P3.5-3D-V3"
       ],
-      "owned_paths": [],
+      "owned_paths": [
+        "packages/world-3d-runtime/src/{departure-board,led-surface,signage,rail-alignment,station-layer}.ts",
+        "packages/world-3d-runtime/src/boards/**",
+        "packages/world-3d-runtime/tests/**",
+        "packages/world-3d-runtime/preview/**"
+      ],
       "status": "planned",
-      "note": "在 V3-W3 首版总成上换肤（README §7.3）；先读电子屏手册（README §7.5）"
+      "note": "在 V3-W3 首版总成上改为数据决定版式；每种版式都要有实拍"
     },
     {
       "id": "P4-S6-G1",
