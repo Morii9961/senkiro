@@ -145,6 +145,18 @@ export const unconfirmedConnections = [
     sourceIds: [keioMap.id, markCity.id],
   },
   {
+    subject: '出口A12（MAGNET by SHIBUYA109）',
+    reason:
+      'The Tokyu plan draws one stair up from B2F beside the Hachiko Gate and labels it with the name of the shopping building. It appears neither on the B1F plan nor at the street, and no source was found that says on which floor it ends. The exit is not modelled and no route ends there.',
+    sourceIds: [tokyuMap.id],
+  },
+  {
+    subject: '東急フードショー脇の番号のない出口',
+    reason:
+      'The B1F plan marks an exit without a number at the south side of the food hall. It is reached through the shop, so it is not modelled.',
+    sourceIds: [tokyuMap.id],
+  },
+  {
     subject: '東急フードショー〜渋谷マークシティ',
     reason:
       'The Tokyu plan points from B1F through the food hall to Shibuya Mark City. The way runs through a shop with its own opening hours and is not modelled.',
