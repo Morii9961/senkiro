@@ -17,6 +17,7 @@ under `src/` names a city, zone or municipality (`tests/source-scan.test.ts`).
 node src/cli.ts plan    --city tokyo-yamanote-west --buffer 300
 node src/cli.ts compile --city tokyo-yamanote-west --buffer 300 --out packs/tokyo-yamanote-west
 node src/cli.ts verify  --pack packs/tokyo-yamanote-west
+node src/cli.ts index   --pack <dir> --version 2026.12.24-1 --commit <full sha> --command "<compile command>"
 ```
 
 `--config <file.json>` compiles any other city from its own config. `--scope bbox` takes the whole
@@ -31,6 +32,9 @@ decoding) and kept, provided the configuration, options and source files are unc
 lives in `<out>/.compile-state/` and is removed when the pack is complete, so `compileSeconds` in the
 manifest covers the last run only. After changing the compiler's code, delete that folder before
 continuing.
+
+`index` verifies a pack kept outside the repository and writes the `pack-index.json` that
+`@senkiro/contracts` validates. It refuses files the manifest does not list.
 
 ## Pack layout
 

@@ -8,14 +8,15 @@
  *           [--gi-spacing 16] [--gi-rays 32] [--concurrency 6] [--generated-at YYYY-MM-DD]
  *   plan    --city <cityId> | --config <file.json> [--scope …] [--buffer <m>]
  *   verify  --pack <dir>
+ *   index   --pack <dir> --version <v> --commit <full sha> --command <text>
  *
  * An interrupted compile continues when the same command is run again: finished tiles are checked
  * and kept. The city is always named by the caller; there is no default city.
  */
 
-import { readFile } from 'node:fs/promises';
+import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { join, relative } from 'node:path';
 import {
   type CityPackConfig,
   getBuiltinCityPack,
@@ -23,11 +24,13 @@ import {
 } from '@senkiro/city-3d-core';
 import { createCompileContext } from './compiler/context.ts';
 import { DEFAULT_GI_OPTIONS } from './compiler/gi-probe-baker.ts';
+import { formatJson } from './compiler/json-format.ts';
 import { NodeFsCheckpointStore, NodeFsPackWriter, nodeFsPackReader } from './compiler/node-io.ts';
 import { DEFAULT_ORTHO_OPTIONS } from './compiler/ortho-atlas-baker.ts';
 import { compileCityPack } from './compiler/pack-compiler.ts';
 import { CachingHttpFetcher } from './compiler/sources/http-fetcher.ts';
 import { type PackScope, selectPackTiles } from './compiler/tile-selection.ts';
+import { buildPackIndex, PACK_INDEX_FILE } from './pack-index.ts';
 import { verifyPack } from './pack-verify.ts';
 
 function out(line: string): void {
@@ -65,6 +68,14 @@ function num(flags: Map<string, string>, key: string, fallback: number): number 
   const value = Number(raw);
   if (!Number.isFinite(value) || value <= 0) {
     throw new Error(`--${key} must be a positive number.`);
+  }
+  return value;
+}
+
+function required(flags: Map<string, string>, key: string): string {
+  const value = flags.get(key);
+  if (!value) {
+    throw new Error(`--${key} is required.`);
   }
   return value;
 }
@@ -163,8 +174,24 @@ async function main(): Promise<void> {
       );
       return;
     }
+    case 'index': {
+      const pack = required(flags, 'pack');
+      const present = (await readdir(pack, { recursive: true, withFileTypes: true }))
+        .filter((f) => !f.isDirectory())
+        .map((f) => relative(pack, join(f.parentPath, f.name)).replaceAll('\\', '/'));
+      const index = await buildPackIndex({
+        read: nodeFsPackReader(pack),
+        present,
+        version: required(flags, 'version'),
+        commit: required(flags, 'commit'),
+        command: required(flags, 'command'),
+      });
+      await writeFile(join(pack, PACK_INDEX_FILE), formatJson(index));
+      out(`${PACK_INDEX_FILE}: ${index.packId} ${index.version}, ${index.files.length} files`);
+      return;
+    }
     default:
-      out('usage: senkiro-city-3d-compiler <compile|plan|verify> [flags]; see src/cli.ts');
+      out('usage: senkiro-city-3d-compiler <compile|plan|verify|index> [flags]; see src/cli.ts');
   }
 }
 
