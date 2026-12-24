@@ -12,6 +12,7 @@ import {
   useEffect,
   useId,
   useMemo,
+  useRef,
   useState,
 } from 'react';
 import { StationNumberMarks, stationNumbersFor } from '../official-symbols/rail-marks.tsx';
@@ -71,6 +72,7 @@ export function PlacePicker({
   const [text, setText] = useState(committedText);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
+  const closing = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   // A map confirmation also replaces the draft when the confirmed station stayed the same.
   // biome-ignore lint/correctness/useExhaustiveDependencies: resetDraft is the explicit map confirmation revision.
@@ -146,10 +148,14 @@ export function PlacePicker({
             setActive(0);
             setOpen(true);
           }}
-          onFocus={(event) => event.currentTarget.select()}
+          onFocus={(event) => {
+            // Back before the list closed: it would close on what is typed now.
+            clearTimeout(closing.current);
+            event.currentTarget.select();
+          }}
           onBlur={() => {
             // Let a pointer choice land first.
-            setTimeout(() => {
+            closing.current = setTimeout(() => {
               setOpen(false);
             }, 120);
           }}
