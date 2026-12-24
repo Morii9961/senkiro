@@ -378,6 +378,20 @@ Commons 上没有看到完全正对的照片；完全正对用 §1.1 的 065（�
 | [Y504](https://commons.wikimedia.org/wiki/File:Yokohama_Minatomirai_Railway_Y500.JPG) | 前照灯亮，下部灯条为灰色 | 2009-03-19 · Y504 | JobanLineE531 · CC BY-SA 3.0 |
 | [Y511](https://commons.wikimedia.org/wiki/File:Y511.JPG) | **尾灯亮**（下部红条），上部圆灯熄 | 2005-07-02（照片元数据）· Y511 | Rsa · CC BY-SA 3.0 |
 
+## 4.8 屏面比例（2026-12-25 量图）
+
+**量法**（4.8 起各节通用）：在放大的原图上逐点数；点距用灯点的周期拟合，横竖点距相差不超过 1% 时认为正对，点亮区宽高比就是列数比行数。外框比是照片上黑色窗口外缘的像素宽高比，误差约 ±3%。照片只在浏览器里查看。
+
+| 面 | 点阵（列 × 行） | 点亮区宽:高 | 黑色外框宽:高 | 量自 |
+|---|---|---|---|---|
+| 侧面左窗（种别） | **64 × 32** | 2.0 | `null`（仰拍，有梯形畸变） | [全彩侧屏](https://commons.wikimedia.org/wiki/File:Y500_full_color_LED.jpg)（2024-02-16，胃フィ · CC BY-SA 4.0） |
+| 侧面右窗（行先） | **96 × 32** | 3.0 | `null`（同上） | 同一张 |
+| 前面左窗 | 种别块 **48 × 32**；运番部分列数 `null` | 种别块 1.5 | `null` | [Y507](https://commons.wikimedia.org/wiki/File:Yokohama-Kosoku-Y500.jpg)（2019-08-20，MaedaAkihiko · CC BY-SA 4.0） |
+| 前面右窗（行先） | **96 × 32** | 3.0 | `null` | 同一张 |
+
+- 侧面右窗最下一两行被框边遮住，行数按 32 记。
+- 前面两窗是 2019 年的状态，其后是否换过屏 `null`。
+
 ---
 
 ## 4.补 补查（2026-12-24）
@@ -465,6 +479,15 @@ Commons 上没有看到完全正对的照片；完全正对用 §1.1 的 065（�
 | [E-62](https://commons.wikimedia.org/wiki/File:Syonan-Shinjuku_Line_E233-3000_Series_20190924.jpg) | 前照灯亮（透镜清楚） | 文件名 2019-09-24（Commons 日期栏 2020-09-24）· E-62 | 超南無 · CC BY-SA 4.0 |
 | [U224](https://commons.wikimedia.org/wiki/File:SeriesE233-3000-U224.jpg) | 前照灯亮，尾灯方块熄灭可见 | 2021-02-17 · U224 | MaedaAkihiko · CC BY-SA 4.0 |
 | [funini 图 00](https://funini.com/train/tokyo/jre/e233_tokaido/00.jpg)、[图 04](https://funini.com/train/tokyo/jre/e233_tokaido/04.jpg)（[页面](https://funini.com/train/tokyo/jre/e233_tokaido/)） | **尾灯亮**（两块红方灯清楚），前照灯熄 | 2008-06–2010-02（页面所记区间）· E-51 | funini.com · 版权归原站，只记链接 |
+
+## 5.8 屏面比例（2026-12-25 量图）
+
+| 面 | 点阵（列 × 行） | 点亮区宽:高 | 黑色外框宽:高 | 量自 |
+|---|---|---|---|---|
+| 侧面 | **128 × 32** | 4.0 | 约 3.9 | [快速アクティー帧](https://commons.wikimedia.org/wiki/File:JRE_E233-3000_LED.jpg)（2008-03-26，Shokawasharyo-commons · GFDL）；[宇都宮帧](https://commons.wikimedia.org/wiki/File:JRE_E233-3000_LED_Utsunomiya_Line.jpg)点数相同 |
+| 前面 | **160 × 32** | 5.0 | `null`（屏在前窗玻璃后，看不到独立外框） | [上野东京线帧](https://commons.wikimedia.org/wiki/File:Ueno_tokyo_line_E233_the_front_indicate.JPG)（2015-03-15，Toshinori baba · CC BY-SA 4.0） |
+
+- 前面照片是仰拍斜向的，按四角做透视校正后数点：行数两端都是 32；列数算出 159.2，按 160 记。左起 48 列是种别块。
 
 ---
 
@@ -561,6 +584,13 @@ Commons 上没有看到完全正对的照片；完全正对用 §1.1 的 065（�
 | [S107](https://commons.wikimedia.org/wiki/File:Series_E353_S107.jpg) | 前照灯亮（3 段） | 2022-01-22 · S107 | MaedaAkihiko · CC BY-SA 4.0 |
 | [S116](https://commons.wikimedia.org/wiki/File:Series-E353-S116.jpg) | 前照灯亮（3 段，每段点阵清楚） | 2020-11-17 · S116 | MaedaAkihiko · CC BY-SA 4.0 |
 | [新宿站](https://ameblo.jp/yamaguche2008/entry-12833095636.html) | **尾灯亮**（灯槽上端红条清楚） | 2023-12-17 · 编成 `null` | やまぶさ鉄道日記 · 版权归原作者，只记链接 |
+
+## 6.8 屏面比例（2026-12-25 量图）
+
+| 面 | 点阵（列 × 行） | 点亮区宽:高 | 黑色外框宽:高 | 量自 |
+|---|---|---|---|---|
+| 侧面 | **128 × 32** | 4.0 | 约 3.55 | [松本帧](https://commons.wikimedia.org/wiki/File:JRE_Saha-E353-20_Outside-LED.jpg)（2026-02-22，MaedaAkihiko · CC0） |
+| 前面 | 没有方向幕 | — | — | [S107](https://commons.wikimedia.org/wiki/File:Series_E353_S107.jpg) |
 
 ---
 
@@ -682,6 +712,15 @@ Commons 上没有看到完全正对的照片；完全正对用 §1.1 的 065（�
 | [H5 H2](https://commons.wikimedia.org/wiki/File:H5%E7%B3%BB_H2%E7%B7%A8%E6%88%90_%E7%9B%9B%E5%B2%A1%E9%A7%85%E5%85%A5%E7%B7%9A.JPG) | 前照灯亮 | 2015-11-17 · H2 | Sukhoi37 · CC BY-SA 4.0 |
 | [大宫站 E5](https://www.cafe-dragoon.net/trip/train/e5/e5_02.html)（图 e5_2024_13） | **尾灯亮**（灯带两端红灯） | 2024-02-22 · 编成 `null` | cafe-dragoon · 版权归原站，只记链接 |
 
+## 7.8 屏面比例（2026-12-25 量图）
+
+| 面 | 点阵（列 × 行） | 点亮区宽:高 | 黑色外框宽:高 | 量自 |
+|---|---|---|---|---|
+| 侧面 | **168 × 48** | 3.5 | 约 3.25 | [E514-17](https://commons.wikimedia.org/wiki/File:Series_E514-17_Outside-LED.jpg)（2023-10-26，MaedaAkihiko · CC BY-SA 4.0）；[H525-404](https://commons.wikimedia.org/wiki/File:Series_H525-404_Outside_LED.jpg)（2022-09-08）点数相同 |
+| 前面 | 没有方向幕 | — | — | 见 7.7 的照片 |
+
+- E5 与 H5 的侧屏点数相同。行列都不是 128×32 或 160×32 的常见规格，建模不要沿用通勤车贴图。
+
 ---
 
 ## 7.补 补查（2026-12-24）
@@ -768,6 +807,13 @@ Commons 上没有看到完全正对的照片；完全正对用 §1.1 的 065（�
 | [17102](https://commons.wikimedia.org/wiki/File:Tokyo_Metro_17000_series_T%C5%8Dky%C5%AB_T%C5%8Dyoko_Line_20210423.jpg) | 前照灯亮（两颗圆灯清楚） | 2021-04-23 · 17102F | Cfktj1596 · CC BY-SA 4.0 |
 | [トラベル Watch 17000 系首发](https://travel.watch.impress.co.jp/docs/news/1307783.html)（图 002、003） | **尾灯亮**（红弯条清楚），圆灯同时亮 | 2021-02（报道日期 2021-02-22）· 17101F | 版权归原站，只记链接 |
 
+## 8.6 屏面比例（2026-12-25 量图）
+
+| 面 | 点阵（列 × 行） | 点亮区宽:高 | 黑色外框宽:高 | 量自 |
+|---|---|---|---|---|
+| 侧面 | **160 × 32** | 5.0 | 约 4.4 | [新木场帧](https://commons.wikimedia.org/wiki/File:Tokyo-Metro-Series17000_LED.jpg)（2021-06-06，MaedaAkihiko · CC BY-SA 4.0） |
+| 前面 | `null` | `null` | `null` | 查过 17103、17188 两张车头照：灯点糊在一起，未点亮的灯点看不见 |
+
 ---
 
 ## 8.补 正前、正侧、驾驶室、车底（2026-12-24）
@@ -851,6 +897,13 @@ Commons 上没有看到完全正对的照片；完全正对用 §1.1 的 065（�
 |---|---|---|---|
 | [18101F](https://commons.wikimedia.org/wiki/File:Tokyo_Metro_18000_Series_18101F_20210807.jpg) | 前照灯亮（每侧 4 颗），下缘 6 颗暗 | 2021-08-07 · 18101F | 腹鍛治 · CC BY-SA 4.0 |
 | [2nd-train 18112F](https://2nd-train.net/topicsphotos/id/106161/) | **尾灯亮**（红横条与下缘红点清楚） | 2025-02-09 · 18112F | トンネル · 版权归原作者，只记链接 |
+
+## 9.6 屏面比例（2026-12-25 量图）
+
+| 面 | 点阵（列 × 行） | 点亮区宽:高 | 黑色外框宽:高 | 量自 |
+|---|---|---|---|---|
+| 侧面 | **160 × 32** | 5.0 | 4.4 | [直通帧](https://commons.wikimedia.org/wiki/File:Tokyo_Metoro_18000_distinction_information-Line.jpg)（2021-09-16，特急スカイツリートレイン · CC0）；[长津田帧](https://commons.wikimedia.org/wiki/File:Tokyo-Metro-Series18000_local_Nagatsuta_LED.jpg)外框比相同 |
+| 前面 | 行约 32（按点距推得）；列 `null` | `null` | `null` | [18101F](https://commons.wikimedia.org/wiki/File:Tokyo_Metro_18000_Series_18101F_20210807.jpg)：点距约 3.6 像素，屏两端被遮、未点亮灯点看不清 |
 
 ---
 
@@ -944,6 +997,15 @@ Commons 上没有看到完全正对的照片；完全正对用 §1.1 的 065（�
 | [2126](https://commons.wikimedia.org/wiki/File:Tokyo-Metro_Series2000-2026.jpg) | 前照灯亮 | 2022-07-01 · 2126F | MaedaAkihiko · CC BY-SA 4.0 |
 | [2002 池袋](https://commons.wikimedia.org/wiki/File:Marunouchi_Line_2000_Front_20190224.jpg) | **尾灯亮**（屏两端红灯），下部白灯同时亮 | 2019-02-24 · 2102F | ソバ · CC BY-SA 4.0 |
 
+## 10.7 屏面比例（2026-12-25 量图）
+
+| 面 | 点阵（列 × 行） | 点亮区宽:高 | 黑色外框宽:高 | 量自 |
+|---|---|---|---|---|
+| 侧面 | **128 × 32** | 4.0 | 约 3.75 | [荻洼帧](https://commons.wikimedia.org/wiki/File:TokyoMetro2000-LED_For_Ogikubo.jpg)（2019-02-24，ソバ · CC BY-SA 4.0） |
+| 前面（两块） | 运番 **32 × 32**；行先 **128 × 32** | 1.0；4.0 | `null`（夜景，外框看不出） | [池袋帧](https://commons.wikimedia.org/wiki/File:TokyoMetro2000-LED_Front_For_Ikebukuro.jpg)（2019-02-24，ソバ · CC BY-SA 4.0） |
+
+- 前面两块之间空着约 32 个点距的无灯区，运番在左。
+
 ---
 
 ## 10.补 正前、正侧、车顶、驾驶室、车底（2026-12-24）
@@ -1025,6 +1087,15 @@ Commons 上没有看到完全正对的照片；完全正对用 §1.1 的 065（�
 |---|---|---|---|
 | [2141F](https://commons.wikimedia.org/wiki/File:Tokyu-Series2020-2141F.jpg) | 下部前照灯亮，上部簇与尾灯熄灭可见 | 2021-10-14 · 2141F | MaedaAkihiko · CC BY-SA 4.0 |
 | [レイルラボ 2127F 押上](https://raillab.jp/photo/278992) | **尾灯亮**（屏两端红灯），下部白灯同时亮 | 2023-06-17 · 2127F | トレイン · 版权归原作者，只记链接 |
+
+## 11.6 屏面比例（2026-12-25 量图）
+
+| 面 | 点阵（列 × 行） | 点亮区宽:高 | 黑色外框宽:高 | 量自 |
+|---|---|---|---|---|
+| 侧面 | **128 × 32**（列数为推得） | 4.0 | `null`（斜拍） | [6.jpg](http://www.ekimeguri.com/lines/private-kanto/tokyu-dento/2020/6.jpg)（日本駅巡り紀行，只记链接） |
+| 前面 | `null` | `null` | `null` | 查过 2141F、2126F：5199 像素原图上单个灯点仍分不开 |
+
+- 侧面实测的是左端种别块 32 × 32 点（两个方向都是）。下行「次はつきみ野」6 个字从种别块右缘排到屏右端，按 16 点字占 96 列，合计 128。
 
 ---
 
@@ -1117,7 +1188,15 @@ Commons 上没有看到完全正对的照片；完全正对用 §1.1 的 065（�
 | 照片 | 状态 | 拍摄日期 · 编成 | 作者 · 许可 |
 |---|---|---|---|
 | [はこね15号](https://commons.wikimedia.org/wiki/File:Odakyu-Series70000_GSE.jpg) | 前照灯亮（上角） | 2021-11-24 · 编成 `null` | MaedaAkihiko · CC BY-SA 4.0 |
+| [新宿站正对](https://commons.wikimedia.org/wiki/File:Odakyu70000series_20200321_200744.jpg) | **尾灯亮**（正对，两颗红灯），前照灯熄 | 2020-03-21 · 编成 `null` | Ka23 13 · CC BY 4.0 |
 | [YouTube 回送发车](https://www.youtube.com/watch?v=FMyce64beNU) | **尾灯亮**（车头下部两颗红灯清楚），前照灯熄 | 2022-09-30（上传日）· 编成 `null` | 版权归原作者，只记链接 |
+
+## 12.7 屏面比例（2026-12-25 量图）
+
+| 面 | 点阵（列 × 行） | 点亮区宽:高 | 黑色外框宽:高 | 量自 |
+|---|---|---|---|---|
+| 侧面 | `null` | `null` | `null` | 查过乗りものニュース写真集第 70 张（600×400 斜拍，数不出点）与 Commons 检索 |
+| 前面 | 没有方向幕 | — | — | 见 12.6 的照片 |
 
 ---
 
