@@ -2,7 +2,7 @@
 
 > 由 `render-board.mjs` 从 `board.json` 生成，不要手改本文件。
 
-更新时间：2026-12-24 14:50 · 集成线：`integration/phase-4` · 主控：P4-Coord (Claude Opus 5.6)
+更新时间：2026-12-24 15:11 · 集成线：`integration/phase-4` · 主控：P4-Coord (Claude Opus 5.6)
 
 共 33 单：等前置 5 · 进行中 6 · 已合入 22
 
@@ -34,7 +34,7 @@
 
 | 单号 | 内容 | 模型 | 分支 | 前置 | 状态 | 备注 |
 |---|---|---|---|---|---|---|
-| [P4-S5-A-R1](s5-a-r1-displays.md) | E235-1000 方向幕与车内屏按实车重做 | Opus 5.6 · High | `feat/p4-fleet-e235-1000` | P4-S5-A | 已合入 `b747d20` | 资源包 2026.12.23-2；方向幕 2026-12-23 由 Morii 通过 |
+| [P4-S5-A-R1](s5-a-r1-displays.md) | E235-1000 方向幕与车内屏按实车重做 | Opus 5.6 · High | `feat/p4-fleet-e235-1000` | P4-S5-A | 已合入 `f3e1e46` | 资源包 2026.12.24-1；灯组已按实拍返工，方向幕比例续改中，新图待 Morii 过目 |
 | [P4-S6-D1](s6-d-hubs.md) | 名古屋、札幌（含大通）站内 3D | Opus 5.6 · High | `claude/p4-hubs-nagoya-sapporo-f01682` | P4-S6-A、P4-W0-R3 | 已合入 `e18cfdc` | 札幌按 2026-10-21 的施工期案内图；出口之间的地面道路没有资料，不相连 |
 | [P4-S6-D2](s6-d-hubs.md) | 难波、三宫站内 3D | Opus 5.6 · High | `claude/p4-hubs-namba-sannomiya-733871` | P4-S6-A、P4-W0-R3 | 已合入 `22ea288` | JR 三ノ宮按 2025-12-31 的图，车站仍在施工 |
 | [P4-S6-D3](s6-d-hubs.md) | 东京・大手町站内 3D | Opus 5.6 · XHigh | `claude/p4-hub-tokyo-dc7c29` | P4-S6-A、P4-W0-R3 | 已合入 `d31ab5c` | 四条地面人行道为推定；不少路段有无台阶没有资料，界面标「未核实」 |

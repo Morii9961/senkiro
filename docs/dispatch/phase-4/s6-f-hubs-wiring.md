@@ -42,7 +42,7 @@
 - `packages/contracts/src/{app-search-params,station,route,route-worker}.ts` 与对应测试
 - `apps/web/src/{data/hubs.ts,main.tsx,shell/**,slots/**,i18n/**}`、`apps/web/src/features/atlas/**`（只改枢纽登记与入口）、`apps/web/src/features/rail-3d/{ShinjukuTrackBridge*,coverage*,entry-messages.ts,return-snapshot.ts}`、`apps/web/src/assets/fonts/**`（只由脚本生成）
 - `apps/web/tests/**`（新用例；写死三座枢纽的旧断言可改，逐条写进报告）
-- `packages/station-3d/**`、`packages/route-engine/{scripts,src,tests}/**`
+- `packages/station-3d/**`（另给 `kyoto-render`、`plan-chips` 两个慢用例加显式时限，不改断言）、`packages/route-engine/{scripts,src,tests}/**`
 - `packages/data-stations/tests/{hubs,platform-names}.test.ts`、`packages/data-stations/src/` 下十处新枢纽的 `presentation` 与新契约字段
 - `packages/data-kansai` 中生成 `kanto-meta.ts` 的脚本与生成物
 - 主控 2026-12-24 追加，只为补建涩谷 B2F ↔ B3F 的坡道与动く歩道：`packages/data-stations/src/hub-kit/{parts,hub-builder}.ts`（只增不改）、`packages/data-stations/src/shibuya/{underground,unconfirmed}.ts`、`packages/data-stations/tests/shibuya.test.ts`。坡度没有来源，无台阶写「未核实」；其余枢纽的数据逐字节不变

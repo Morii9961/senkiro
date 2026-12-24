@@ -203,7 +203,10 @@ export const phaseFourBoard = 'docs/dispatch/phase-4/board.json';
 export const phaseFourDir = 'docs/dispatch/phase-4/';
 // Unit id -> [[merge SHA, label]], one entry per first-parent merge into integration/phase-4.
 export const phaseFourMerges = {
-  'P4-S5-A-R1': [['b747d20', 'E235-1000 方向幕与车内屏按实拍重做']],
+  'P4-S5-A-R1': [
+    ['b747d20', 'E235-1000 方向幕与车内屏按实拍重做'],
+    ['f3e1e46', 'E235-1000 灯组按七个编成的实拍返工'],
+  ],
   'P4-S6-D3': [['d31ab5c', '东京与大手町站内 3D 数据包']],
   'P4-S4': [['e34aba2', '通票工作台、覆盖地图与账户同步界面']],
   'P4-S5-C': [['f038945', 'E233-0 中央线快速六件车模']],

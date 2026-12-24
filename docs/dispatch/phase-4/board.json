@@ -5,7 +5,7 @@
   "integration_branch": "integration/phase-4",
   "integration_worktree": "E:/SENKIRO/worktrees/integration-phase-4",
   "fork": "38ba910",
-  "updated_at": "2026-12-24T14:50:07+08:00",
+  "updated_at": "2026-12-24T15:11:58+08:00",
   "units": [
     {
       "id": "P4-W0-S1",
@@ -279,11 +279,11 @@
         "packages/rail-3d-assets/tests/p4-fleet-spec.test.ts"
       ],
       "status": "merged",
-      "note": "资源包 2026.12.23-2；方向幕 2026-12-23 由 Morii 通过",
+      "note": "资源包 2026.12.24-1；灯组已按实拍返工，方向幕比例续改中，新图待 Morii 过目",
       "launch": "e74c274",
       "session": "local_c5e179cc-bdba-4ff5-8ddd-edb2e6724feb",
-      "head": "12d08ac",
-      "merge": "b747d20"
+      "head": "5112a27",
+      "merge": "f3e1e46"
     },
     {
       "id": "P4-S5-B",
