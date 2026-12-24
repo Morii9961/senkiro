@@ -31,6 +31,7 @@ import {
   parsePackManifest,
 } from '../pack-manifest.ts';
 import { compileBuildingTile, projectBuildings } from './building-compiler.ts';
+import { type CheckpointStore, fingerprintOf, saveTile, takeOverTile } from './checkpoint.ts';
 import {
   type CompileLogger,
   createCompileContext,
@@ -85,9 +86,13 @@ export interface CompilePackOptions {
   readonly geoid?: GeoidSampler | null;
   readonly log?: CompileLogger;
   readonly concurrency?: number;
+  /** Lets an interrupted compile continue with the tiles it had finished. */
+  readonly checkpoints?: CheckpointStore;
 }
 
 export interface CompilePackResult {
+  /** Tiles taken over from an earlier, interrupted run. */
+  readonly resumedTiles: number;
   readonly manifest: PackManifest;
   readonly tiles: readonly TileIndex[];
 }
@@ -187,12 +192,35 @@ export async function compileCityPack(options: CompilePackOptions): Promise<Comp
   let totalBuildings = 0;
   let totalBuildingTriangles = 0;
   let totalInstances = 0;
+  let resumedTiles = 0;
   let lastRow: number | null = null;
 
   const writeFile = async (path: string, bytes: Uint8Array): Promise<PackFileRef> => {
     await options.writer.write(path, bytes);
     return { path, bytes: bytes.length, crc32: crc32Hex(crc32(bytes)) };
   };
+
+  const addTile = (entry: PackTile): void => {
+    const { files, stats } = entry;
+    bytesByKind.mesh += files.mesh.bytes;
+    bytesByKind.terrain += files.terrain.bytes;
+    bytesByKind.giProbes += files.giProbes.bytes;
+    bytesByKind.ortho += files.ortho.bytes;
+    totalBuildings += stats.buildings;
+    totalBuildingTriangles += stats.buildingTriangles;
+    totalInstances += instanceCount(stats);
+    manifestTiles.push(entry);
+  };
+  const store = options.checkpoints;
+  const fingerprint = fingerprintOf({
+    compiler: COMPILER_VERSION,
+    config,
+    tiles,
+    ortho: orthoOpts,
+    gi: giOpts,
+    plateau: plateau.provenance,
+    osm: osm.provenance,
+  });
 
   for (const [index, tile] of tiles.entries()) {
     if (lastRow !== null && tile.ty !== lastRow) {
@@ -204,6 +232,25 @@ export async function compileCityPack(options: CompilePackOptions): Promise<Comp
     const t = terrainTiles.get(`${tile.tx}_${tile.ty}`);
     if (!t) {
       throw new Error(`Terrain for ${key} was not compiled.`);
+    }
+    const terrainBytes = encodeTerrainGrid(t.grid);
+    if (store) {
+      const earlier = await takeOverTile(store, tile, {
+        fingerprint,
+        epsg: ctx.epsg,
+        cityId: config.cityId,
+        terrainCrc32: crc32Hex(crc32(terrainBytes)),
+      });
+      if (earlier.tile) {
+        ortho.countSourceTiles(tile);
+        addTile(earlier.tile);
+        resumedTiles += 1;
+        log(`[${index + 1}/${tiles.length}] ${key}: verified, kept from an earlier run`);
+        continue;
+      }
+      if (earlier.reason !== null) {
+        log(`${key}: compiling again (${earlier.reason})`);
+      }
     }
     const bldg = compileBuildingTile(tile, buildings, field);
     const street = scene.compileTile(tile, field);
@@ -233,27 +280,16 @@ export async function compileCityPack(options: CompilePackOptions): Promise<Comp
     const orthoImg = await ortho.bake(tile);
     const files = {
       mesh: await writeFile(paths.mesh, meshBytes),
-      terrain: await writeFile(paths.terrain, encodeTerrainGrid(t.grid)),
+      terrain: await writeFile(paths.terrain, terrainBytes),
       giProbes: await writeFile(paths.giProbes, encodeGiProbeVolume(baked.volume)),
       ortho: await writeFile(`${paths.dir}/${orthoFileName(tile)}`, orthoImg.jpeg),
     };
-    bytesByKind.mesh += files.mesh.bytes;
-    bytesByKind.terrain += files.terrain.bytes;
-    bytesByKind.giProbes += files.giProbes.bytes;
-    bytesByKind.ortho += files.ortho.bytes;
-    const instanceCount =
-      street.stats.instances.streetlight +
-      street.stats.instances.tree +
-      street.stats.instances.furniture;
-    totalBuildings += bldg.stats.buildings;
-    totalBuildingTriangles += bldg.stats.triangles;
-    totalInstances += instanceCount;
     const minZ = Math.min(t.stats.minHeightM ?? 0, ...bldg.buildings.map((b) => b.baseZ));
     const maxZ = Math.max(
       t.stats.maxHeightM ?? 0,
       bldg.stats.maxTopTpM ?? Number.NEGATIVE_INFINITY,
     );
-    manifestTiles.push({
+    const entry: PackTile = {
       key,
       tx: tile.tx,
       ty: tile.ty,
@@ -280,9 +316,13 @@ export async function compileCityPack(options: CompilePackOptions): Promise<Comp
         giDims: [...baked.stats.dims] as [number, number, number],
         giMeanSkyVisibility: Math.round(baked.stats.meanSkyVisibility * 1000) / 1000,
       },
-    });
+    };
+    addTile(entry);
+    if (store) {
+      await saveTile(store, tile, fingerprint, entry);
+    }
     log(
-      `[${index + 1}/${tiles.length}] ${key}: ${bldg.stats.buildings} bldg / ${bldg.stats.triangles} tri, roads ${street.stats.roadTriangles}, inst ${instanceCount}, ${(files.mesh.bytes / 1024).toFixed(0)} KiB mesh`,
+      `[${index + 1}/${tiles.length}] ${key}: ${bldg.stats.buildings} bldg / ${bldg.stats.triangles} tri, roads ${street.stats.roadTriangles}, inst ${instanceCount(entry.stats)}, ${(files.mesh.bytes / 1024).toFixed(0)} KiB mesh`,
     );
   }
 
@@ -379,7 +419,12 @@ export async function compileCityPack(options: CompilePackOptions): Promise<Comp
   };
   const validated = parsePackManifest(manifest);
   await options.writer.write(PACK_MANIFEST_FILE, new TextEncoder().encode(formatJson(validated)));
-  return { manifest: validated, tiles };
+  await store?.clear();
+  return { manifest: validated, tiles, resumedTiles };
+}
+
+function instanceCount({ instances }: PackTile['stats']): number {
+  return instances.streetlight + instances.tree + instances.furniture;
 }
 
 /** Collapses per-file ledger entries into one line per source file family. */

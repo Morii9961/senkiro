@@ -9,7 +9,7 @@ import {
   tileIndexForJprcs,
   unprojectFromJprcs,
 } from '@senkiro/city-3d-core';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import {
   compileBuildingTile,
   inferFacadeClass,
@@ -25,6 +25,7 @@ import {
   parseCityFurniture,
   parseCodeList,
   parsePosList,
+  parseSolitaryVegetation,
 } from '../src/compiler/plateau/citygml-parser.ts';
 import {
   classifyFurniture,
@@ -159,6 +160,45 @@ describe('CityGML scanner', () => {
     ]) {
       expect(classifyFurniture(flat)).toBeNull();
     }
+  });
+
+  it('reads undecoded bytes exactly like text, one feature at a time', () => {
+    // A BOM, multi-byte text around and inside the features, a look-alike tag, an empty element.
+    const note = '<gen:value>北三条西四丁目 𠮷野ビル</gen:value>';
+    const building = (id: string): string =>
+      buildingXml(ll, box({ id })).replace('</bldg:Building>', `${note}</bldg:Building>`);
+    const tree =
+      '<veg:SolitaryVegetationObject gml:id="veg_木"><veg:height>4.5</veg:height><gml:pos>43.06 141.35 12.5</gml:pos></veg:SolitaryVegetationObject>';
+    const lamp =
+      '<frn:CityFurniture gml:id="frn_1"><frn:function>4900</frn:function><gml:pos>43.06 141.35 12.5</gml:pos></frn:CityFurniture>';
+    const xml = `\ufeff${wrap(
+      `${note}<bldg:BuildingInstallation>札幌</bldg:BuildingInstallation><bldg:Building gml:id="empty"/>${building('bldg_a')}${note}${tree}${building('bldg_駅')}${lamp}`,
+    )}`;
+    const bytes = new TextEncoder().encode(xml);
+    // The view must be honoured when the bytes sit inside a larger buffer.
+    const padded = new Uint8Array(bytes.length + 32).fill(60);
+    padded.set(bytes, 16);
+    const view = padded.subarray(16, 16 + bytes.length);
+
+    const fromText = parseBuildings(xml);
+    expect(fromText.map((b) => b.gmlId)).toEqual(['bldg_a', 'bldg_駅']);
+    const decode = vi.spyOn(TextDecoder.prototype, 'decode');
+    try {
+      expect(parseBuildings(view)).toEqual(fromText);
+      // No call ever sees the whole file: that is what lets files exceed the string limit.
+      const longest = Math.max(
+        ...decode.mock.calls.map(([input]) => (input as Uint8Array).byteLength),
+      );
+      expect(decode).toHaveBeenCalledTimes(2);
+      expect(longest).toBeLessThan(bytes.length / 2);
+    } finally {
+      decode.mockRestore();
+    }
+    expect(parseSolitaryVegetation(view)).toEqual(parseSolitaryVegetation(xml));
+    expect(parseCityFurniture(view)).toEqual(parseCityFurniture(xml));
+    expect(parseSolitaryVegetation(view)[0]?.gmlId).toBe('veg_木');
+    const cut = bytes.subarray(0, bytes.length - 60);
+    expect(() => parseCityFurniture(cut)).toThrow(/Unterminated/);
   });
 
   it('reads PLATEAU code lists', () => {
