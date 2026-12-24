@@ -55,6 +55,20 @@ describe('parseResourcePackIndex', () => {
     );
   });
 
+  it('accepts a station kit in the shape of README §4', () => {
+    const kit = {
+      schemaVersion: 1,
+      packId: 'p4-station-kit/underground',
+      kind: 'station-kit',
+      version: '2026.12.24-1',
+      files: [{ ...lead, path: 'jp-ug-island-bay.glb' }],
+      attributions: [{ text: 'SENKIRO original model', url: null, license: 'original' }],
+      builtFrom: { commit: '08c8528'.padEnd(40, '0'), command: 'blender -b -P build.py' },
+    };
+    expect(parseResourcePackIndex(kit)).toEqual(kit);
+    expect(RESOURCE_PACK_KINDS).toEqual(['pmtiles', 'city-3d', 'fleet-glb', 'station-kit']);
+  });
+
   it('refuses an unknown kind, schema version or key', () => {
     expect(issuesOf(() => parseResourcePackIndex({ ...example, kind: 'fleet-gltf' }))).toEqual([
       expect.stringContaining('kind'),

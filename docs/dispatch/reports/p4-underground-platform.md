@@ -1,0 +1,95 @@
+# Dispatch Report — P4-S6-E 日本地下站台通用高精套件
+
+- **Status**: `IN_PROGRESS`（M1 已完成，M2 至 M4 施工中）
+- **Branch**: `claude/p4-underground-platform-f5eb1d`
+- **Base Commit**: `da7881d`（含 `08c8528`）
+- **Model Used**: Claude Opus 5.6
+- **资料查阅日**: 2026-12-24
+
+## 1. 实拍清单
+
+照片都在 Wikimedia Commons，只用来观察，不入库，也没有复制进贴图。拍摄日取自文件页，没写的记「未注明」。
+
+| 站 | 看什么 | 照片 | 作者 | 拍摄日 | 许可 |
+|---|---|---|---|---|---|
+| 大阪 大日 | 岛式、双排柱、无站台门、不锈钢与瓷板柱 | [Osaka-Metro Dainichi-STA Platform1-2](https://commons.wikimedia.org/wiki/File:Osaka-Metro_Dainichi-STA_Platform1-2.jpg) | MaedaAkihiko | 2024-12-28 | CC0 |
+| 大阪 中百舌鳥 | 岛式、双排柱、天花中央拱形灯槽、有半高门 | [Osaka-metro Nakamozu-STA Platform1-2](https://commons.wikimedia.org/wiki/File:Osaka-metro_Nakamozu-STA_Platform1-2.jpg) | MaedaAkihiko | 2023-10-29 | CC0 |
+| 大阪 京橋 | 岛式、单排中柱、两侧连续灯槽、有半高门 | [Osaka Metro Kyobashi station platform](https://commons.wikimedia.org/wiki/File:Osaka_Metro_Kyobashi_station_platform.jpg) | Niiryoku2910 | 2025-01-17 | CC BY-SA 4.0 |
+| 大阪 鴫野 | 岛式、深灰地坪、弧形端板、有半高门 | [Osaka Metro Shigino station platform](https://commons.wikimedia.org/wiki/File:Osaka_Metro_Shigino_station_platform.jpg) | Niiryoku2910 | 2025-01-19 | CC BY-SA 4.0 |
+| 大阪 清水 | 岛式、单柱、半高门戸袋 | [Osaka Metro Shimizu station platform](https://commons.wikimedia.org/wiki/File:Osaka_Metro_Shimizu_station_platform.jpg) | Niiryoku2910 | 2025-02-15 | CC BY-SA 4.0 |
+| 大阪 今里 | 玻璃栏板扶梯与楼梯、瓷板墙 | [Imazatosuji line Imazato station platform](https://commons.wikimedia.org/wiki/File:Imazatosuji_line_Imazato_station_platform.jpg) | Niiryoku2910 | 2024-12-21 | CC BY 4.0 |
+| 大阪 阿倍野 | 侧式、无柱、无站台门、圆弧轨侧墙 | [Osaka Metro Abeno Station platform](https://commons.wikimedia.org/wiki/File:Osaka_Metro_Abeno_Station_platform.jpg) | Niiryoku2910 | 2024-12-21 | CC BY 4.0 |
+| 大阪 扇町 | 侧式、站台侧墙、有半高门 | [Osaka Metro Ogimachi station platform](https://commons.wikimedia.org/wiki/File:Osaka_Metro_Ogimachi_station_platform.jpg) | Niiryoku2910 | 2025-02-12 | CC BY-SA 4.0 |
+| 大阪 梅田 | 岛式、无柱大拱顶 | [大阪メトロ梅田駅2番線ホーム](https://commons.wikimedia.org/wiki/File:%E5%A4%A7%E9%98%AA%E3%83%A1%E3%83%88%E3%83%AD%E6%A2%85%E7%94%B0%E9%A7%852%E7%95%AA%E7%B7%9A%E3%83%9B%E3%83%BC%E3%83%A0.jpg) | 小田急4000系ファン | 2023-11-23 | CC0 |
+| 名古屋 名古屋（桜通線） | 楼梯、扶梯与电梯并列，电梯门与瓷板墙 | [名古屋市営地下鉄名古屋駅桜通線ホーム 01](https://commons.wikimedia.org/wiki/File:%E5%90%8D%E5%8F%A4%E5%B1%8B%E5%B8%82%E5%96%B6%E5%9C%B0%E4%B8%8B%E9%89%84%E5%90%8D%E5%8F%A4%E5%B1%8B%E9%A7%85%E6%A1%9C%E9%80%9A%E7%B7%9A%E3%83%9B%E3%83%BC%E3%83%A0_01.jpg) | 経済特区 | 2020-12-07 | CC BY-SA 4.0 |
+| 名古屋 名古屋（桜通線） | 岛式、双排包板柱、连续灯槽 | [名古屋市営地下鉄名古屋駅桜通線ホーム 05](https://commons.wikimedia.org/wiki/File:%E5%90%8D%E5%8F%A4%E5%B1%8B%E5%B8%82%E5%96%B6%E5%9C%B0%E4%B8%8B%E9%89%84%E5%90%8D%E5%8F%A4%E5%B1%8B%E9%A7%85%E6%A1%9C%E9%80%9A%E7%B7%9A%E3%83%9B%E3%83%BC%E3%83%A0_05.jpg) | 経済特区 | 2020-12-07 | CC BY-SA 4.0 |
+| 名古屋 徳重 | 扶梯口粉色门形壁龛、彩色柱头、有半高门 | [Tokushige station platform](https://commons.wikimedia.org/wiki/File:Tokushige_station_platform.jpg) | Niiryoku2910 | 2025-03-16 | CC BY-SA 4.0 |
+| 名古屋 自由ヶ丘 | 半高门戸袋与门扇近景 | [NGO Chikusa Jiyugaoka Sta 20220704](https://commons.wikimedia.org/wiki/File:NGO_Chikusa_Jiyugaoka_Sta_20220704.jpg) | 円周率３パーセント | 2022-07-04 | CC BY-SA 4.0 |
+| 名古屋 黒川 | 半高门开口、踏板与盲道 | [Kurokawa 20220513-02](https://commons.wikimedia.org/wiki/File:Kurokawa_20220513-02.jpg) | 円周率３パーセント | 2022-05-13 | CC BY-SA 4.0 |
+| 名古屋 名古屋城（旧 市役所） | 无站台门的站台边、开缝边条与白色护栏 | [NGO Shiyakusho Sta 20200816-03](https://commons.wikimedia.org/wiki/File:NGO_Shiyakusho_Sta_20200816-03.jpg) | 円周率３パーセント | 2020-08-16 | CC BY-SA 4.0 |
+| 札幌 麻生 | 岛式、双排圆柱、有半高门 | [Asabu station platform 20160207 201111](https://commons.wikimedia.org/wiki/File:Asabu_station_platform_20160207_201111.jpg) | Chuoterminal 02 from jawp | 2016-02-07 | CC BY 3.0 |
+| 札幌 さっぽろ（東豊線） | 岛式、红色石材柱、抛光浅色地坪、有半高门 | [Toho-line Sapporo sta Platform](https://commons.wikimedia.org/wiki/File:Toho-line_Sapporo_sta_Platform.jpg) | Chuoterminal 02 | 2017-02-18 | CC BY-SA 4.0 |
+| 札幌 すすきの | 侧式、线间混凝土柱、有半高门 | [Sapporo subway Susukino station platform 20160](https://commons.wikimedia.org/wiki/File:Sapporo_subway_Susukino_station_platform_20160207_203954.jpg) | Chuoterminal 02 from jawp | 2016-02-07 | CC BY 3.0 |
+| 横浜高速 元町・中華街 | 岛式、无柱拱顶、双扶梯、有半高门 | [Motomachi-Chukagai-STA Home](https://commons.wikimedia.org/wiki/File:Motomachi-Chukagai-STA_Home.jpg) | MaedaAkihiko | 2021-12-18 | CC BY-SA 4.0 |
+| 横浜高速 元町・中華街 | 岛式、无柱、加装站台门之前 | [Motomachi-Chukagai Station Platform](https://commons.wikimedia.org/wiki/File:Motomachi-Chukagai_Station_Platform.jpg) | RGB256 | 2010-03-15 | CC BY-SA 3.0 |
+| 横浜高速 みなとみらい | 岛式、楼梯与扶梯口、玻璃边屏、彩色天花条 | [Minatomirai-STA Home](https://commons.wikimedia.org/wiki/File:Minatomirai-STA_Home.jpg) | MaedaAkihiko | 2021-12-18 | CC BY-SA 4.0 |
+| 京都 烏丸御池（東西線） | 全高门正立面，用来量门扇、门楣与固定窗的比例 | [京都市営地下鉄烏丸御池駅東西線1番線ホームドア](https://commons.wikimedia.org/wiki/File:%E4%BA%AC%E9%83%BD%E5%B8%82%E5%96%B6%E5%9C%B0%E4%B8%8B%E9%89%84%E7%83%8F%E4%B8%B8%E5%BE%A1%E6%B1%A0%E9%A7%85%E6%9D%B1%E8%A5%BF%E7%B7%9A1%E7%95%AA%E7%B7%9A%E3%83%9B%E3%83%BC%E3%83%A0%E3%83%89%E3%82%A2.jpg) | NatsuTV | 2025-06-29 | CC0 |
+| 京都 烏丸御池（東西線） | 岛式、有柱、有全高门、地面乘车位置带 | [Karasuma-Oike-STA Tozai-Line Platform1-2](https://commons.wikimedia.org/wiki/File:Karasuma-Oike-STA_Tozai-Line_Platform1-2.jpg) | MaedaAkihiko | 2026-06-20 | CC0 |
+| 京都 烏丸御池（烏丸線） | 侧式、无柱、连续灯槽、浅色板墙、有半高门 | [Karasuma-oike-STA Karasuma-Line Platform1](https://commons.wikimedia.org/wiki/File:Karasuma-oike-STA_Karasuma-Line_Platform1.jpg) | MaedaAkihiko | 2026-06-20 | CC0 |
+| 京都 東山 | 岛式、扶梯口瓷砖门形龛 | [京都市営地下鉄東山駅ホーム](https://commons.wikimedia.org/wiki/File:%E4%BA%AC%E9%83%BD%E5%B8%82%E5%96%B6%E5%9C%B0%E4%B8%8B%E9%89%84%E6%9D%B1%E5%B1%B1%E9%A7%85%E3%83%9B%E3%83%BC%E3%83%A0.jpg) | NatsuTV | 2025-06-29 | CC0 |
+| 京都 太秦天神川 | 箱形断面：壁灯、电缆槽支架、立管、刚性接触轨 | [京都市営地下鉄太秦天神川駅2番線車止め](https://commons.wikimedia.org/wiki/File:%E4%BA%AC%E9%83%BD%E5%B8%82%E5%96%B6%E5%9C%B0%E4%B8%8B%E9%89%84%E5%A4%AA%E7%A7%A6%E5%A4%A9%E7%A5%9E%E5%B7%9D%E9%A7%852%E7%95%AA%E7%B7%9A%E8%BB%8A%E6%AD%A2%E3%82%81.jpg) | NatsuTV | 2025-06-29 | CC0 |
+| 京阪 中之島 | 车站端墙与单线圆形洞口、管片、三层电缆槽 | [Tunnel for Nakanoshima Terminal - panoramio](https://commons.wikimedia.org/wiki/File:Tunnel_for_Nakanoshima_Terminal_-_panoramio.jpg) | Nagono | 2008-12-13 | CC BY-SA 3.0 |
+| 東京メトロ 錦糸町 | 圆形断面管片、手孔、壁灯、架缆钩、人行道 | [Hanzomon-Kinshicho1](https://commons.wikimedia.org/wiki/File:Hanzomon-Kinshicho1.JPG) | The RW place | 未注明 | CC BY-SA 3.0 |
+| 東京メトロ 住吉 | 站端墙上的单线圆形洞口、壁灯、刚性接触轨 | [Hanzomon-Sumiyoshi1](https://commons.wikimedia.org/wiki/File:Hanzomon-Sumiyoshi1.JPG) | The RW place | 未注明 | CC BY-SA 3.0 |
+| 横浜市営 高田 | 侧式、半高门、轨侧墙灯带与管线 | [Yokohama-municipal-subway-G08-Takata-station-p](https://commons.wikimedia.org/wiki/File:Yokohama-municipal-subway-G08-Takata-station-platform-1.jpg) | LERK (talk · contribs) | 未注明 | CC BY 3.0 |
+
+覆盖情况：
+
+| 要求 | 照片 |
+|---|---|
+| 岛式 / 侧式 | 大日、中百舌鳥、京橋等 / 阿倍野、扇町、すすきの、烏丸御池（烏丸線） |
+| 有柱 / 无柱 | 大日、麻生、さっぽろ / 梅田、元町・中華街、阿倍野 |
+| 半高门 / 全高门 / 无门 | 中百舌鳥、黒川、烏丸線 / 烏丸御池（東西線） / 大日、阿倍野、名古屋城 |
+
+两条隧道圆形断面取自东京地铁半藏门线，一条取自京阪中之岛线。大阪、名古屋、札幌没有找到能看清管片的开放许可照片，用到这几座城市时以圆形断面的通用外形对待。
+
+## 2. 尺寸依据
+
+| 项目 | 取值 | 依据 |
+|---|---|---|
+| 线路中心到站台边 | 1.6 m | `platform-plan.ts` 的 `PLATFORM_EDGE_M` |
+| 站台面高于轨面 | 1.1 m | 同上，`PLATFORM_HEIGHT_M` |
+| 列车半宽 | 1.534 m | 同上，`TRAIN_HALF_WIDTH_M` |
+| 站台边盲道 | 距站台边 0.8 m 起，宽 0.3 m，内侧加一条内方线 | 国土交通省资料：距边 80 至 100 cm，宽 30 或 40 cm（[资料一](https://www.mlit.go.jp/sogoseisaku/barrierfree/content/001734094.pdf)、[资料二](https://www.mlit.go.jp/common/001209413.pdf)） |
+| 站台门开口处盲道 | 与开口同宽，与固定部分的间隙不超过 0.3 m | 同上：开口全宽，进深约 60 cm，间隙不超过 30 cm |
+| 半高门戸袋 | 高 1.3 m，厚 0.2 m；开口 2.0 m | [ニュースイッチ](https://newswitch.jp/p/19759)：戸袋宽 2320、深 200、高 1300 mm，开口 2000 至 3400 mm |
+| 单线圆形隧道 | 外径 6.6 m；内径取 6.0 m | [建设机械施工 2007 年 6 月号](https://jcmanet.or.jp/bunken/kikanshi/2007/06/088.pdf)：东京的地铁单线管片外径 6,600 mm。管片厚 0.3 m 是推定 |
+
+**出处的可靠程度**：后五行的数字来自检索结果的摘要。原文没有打开：抓取工具拒绝了 `newswitch.jp`、`jcmanet.or.jp` 与国交省的一个地址，另一个国交省地址返回 404。摘要没有逐条标明国交省的数字出自哪一份，两个链接是检索列出的候选。
+
+**推定值**（没有找到公开数字，按照片比例估计）：天花高度、灯槽宽度、全高门的门扇与门楣高度、站台门到站台边的距离、线间距 4.4 m、箱形断面净空、电缆槽与壁灯的高度、管片分块。
+
+## 3. 模组尺寸表
+
+坐标与现有套件一致：米制，X 沿线路，Y 向上，Z 向右。节距 12 m，X 从 −6 到 6。
+
+| 模组 | 原点 | 本体宽 | 说明 |
+|---|---|---|---|
+| `jp-ug-island-bay` 岛式标准节 | 站台面中心 | 7.2 m | 与 `BAY_WIDTH_M` 相同，运行时按 `widthM / 7.2` 缩放 Z |
+| `jp-ug-side-bay` 侧式标准节 | 站台面中心，站台边在 +Z | 4.8 m | 同样缩放 Z，除数改用清单里的 `widthM` |
+| `jp-ug-island-end` 端头节 | 站台面中心，尽头在 +X | 7.2 m | 另一端转 180° |
+| `jp-ug-island-stair` 楼梯扶梯节 | 站台面中心，向 +X 上行 | 7.2 m | 楼梯与扶梯并列，玻璃斜桁架围护，上到站厅 |
+| `jp-ug-island-lift` 电梯节 | 站台面中心 | 7.2 m | 门扇是可动节点 |
+| `jp-ug-niche` 彩色壁龛 | 楼梯节或电梯节的 `socket_niche` | 不缩放 | 主色是单独一种材质，可由运行时换色 |
+| `jp-ug-column-*` 立柱三种 | `socket_column_*` | 不缩放 | 不锈钢、瓷板、石材 |
+| `jp-ug-psd-half`、`jp-ug-psd-full` 站台门 | 站台边线、门中心 | 不缩放 | 见下 |
+| `jp-ug-trackway-single`、`-double` 站内轨行区 | 轨面，线路中心或两线中央 | 不缩放 | 岛式两侧各一条单线；侧式中间一段双线 |
+| `jp-ug-tunnel-circle` 单线圆形隧道 | 轨面、线路中心 | 不缩放 | |
+| `jp-ug-tunnel-box` 双线箱形隧道 | 轨面、两线中央 | 不缩放 | 线路中心在 Z = ±2.2 |
+| `jp-ug-portal-circle` 圆形洞口端墙 | 轨面、线路中心 | 不缩放 | 站台尽头与圆形隧道之间 |
+
+**站台门不按 12 m 做**：20 m 车的门距约 4.94 m，与 12 m 节距对不上，做进标准节里门会错位。所以每套门是一个以门中心为原点的单元，放在 `planBoardingDoors` 算出的每个车门处，相邻单元之间用一块可沿 X 伸缩的固定屏补满。
+
+## 4. Contract Requests
+
+无。契约改动只有派单书写明的一项：`RESOURCE_PACK_KINDS` 增加 `station-kit`，并补一条用例。
