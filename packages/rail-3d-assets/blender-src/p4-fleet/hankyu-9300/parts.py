@@ -91,17 +91,17 @@ def cluster(f, on, dish, s):
     w, h = n["frame"]
     c = plan.u(n["z"] + n.get("shift", 0))
     rim = loop([(c + a * w / 2, n["y"] + b * h / 2, .034) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))])
-    frame(m, "sash", plan, on(rim), .021, .036, deep)
+    frame(m, "sash", plan, on(rim), .019, .036, deep)
     # frame() stands on the face; the unit's rim ends flush with the paint.
-    fill(m, "frit", plan, on(offset(rim, -.018)), step=.06, lift=-.012)
+    fill(m, "frit", plan, on(offset(rim, -.016)), step=.06, lift=-.004)
     head, tail = Batch(), Batch()
     lw, lh, gap = n["lens"]
-    for b, k, d in ((head, "head_low", -1), (tail, "tail", 1)):
+    for b, k, d in ((head, "head", -1), (tail, "tail", 1)):
         u = c + d * (lw / 2 + gap)
-        box(b, k, plan, s * u, n["y"], lw, lh, -.011, -.006, .008)
+        box(b, k, plan, s * u, n["y"], lw, lh, -.004, .0005, .008)
     f.lights.setdefault(s, {}).update({"head": head, "tail": tail})
     # Lamp glass over both halves.
-    fill(f.glass, "lamp_glass", plan, on(offset(rim, -.020)), step=.06, lift=-.003)
+    fill(f.glass, "lamp_glass", plan, on(offset(rim, -.017)), step=.06, lift=.002)
 
 
 def surround(car, f):
@@ -122,9 +122,11 @@ def surround(car, f):
     m.join("champagne", ring(plan, opening, lift), ring(plan, opening, -.022))
     # Lamp panel: bright frame, pale plate, two dishes with two lenses each.
     frame(m, "sash", plan, panel, h["frame"], .006 + lift, lift)
+    # The dishes sit a little below the middle of the panel.
+    mid = h["y"] - h["drop"]
     holes = []
     for s in BOTH:
-        holes.append(loop([(s * h["dish"][0] + a * h["dish"][1] / 2, h["y"] + b * h["dish"][2] / 2, .030) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))]))
+        holes.append(loop([(s * h["dish"][0] + a * h["dish"][1] / 2, mid + b * h["dish"][2] / 2, .030) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))]))
     fill(m, "frit", plan, offset(panel, -h["frame"] + .002), holes, .05, lift - .012)
     zone = offset(panel, -h["frame"] - h["gap"])
     m.join("lamp_plate", ring(plan, zone, lift - .012), ring(plan, zone, lift - .005))
@@ -132,11 +134,12 @@ def surround(car, f):
     for s, hole in zip(BOTH, holes):
         m.join("lamp_plate", ring(plan, hole, lift - .005), ring(plan, offset(hole, -.010), -.030))
         fill(m, "lamp_dish", plan, offset(hole, -.010), step=.05, lift=-.030)
+        r = h["lens"][2]
         for z, lit in ((h["lens"][0], True), (h["lens"][1], False)):
-            c = V(plan.place(s * z, h["y"], -.030))
-            m.lathe("inox", c, (1, 0, 0), [(0, .0335), (.016, .0335), (.018, .0305), (.010, .0290)], 32)
+            c = V(plan.place(s * z, mid, -.030))
+            m.lathe("inox", c, (1, 0, 0), [(0, r), (.016, r), (.017, r - .0015), (.010, r - .0025)], 32)
             b = f.lights.setdefault(s, {}).setdefault("top", Batch()) if lit else m
-            b.lathe("head" if lit else "lens_dark", c + V((.004, 0, 0)), (1, 0, 0), [(0, .0290), (.006, .0290), (.011, .022), (.0135, .010)], 28)
+            b.lathe("head" if lit else "lens_dark", c + V((.004, 0, 0)), (1, 0, 0), [(0, r - .0025), (.006, r - .0025), (.011, r - .010), (.0135, .010)], 28)
     # Arched rain gutter over the door.
     gut = n["gutter"]
     path = [(z, gut["y"] - gut["drop"] * (abs(z) / gut["half"]) ** 2.4) for z in (gut["half"] * i / 12 for i in range(-12, 13))]
@@ -505,6 +508,9 @@ def front(car):
         q = f.lights[s]
         head = q["head"]
         extra = q["top"]
+        # One material for all lit lenses, as the runtime switches it; the texture halves carry the two whites.
+        for b, mid in ((head, .75), (extra, .25)):
+            b.attrs = [(i, [(mid + .2 * (p[1] - b.verts[0][1]), .5 + p[2] - b.verts[0][2]) for p in (b.verts[v] for v in face)]) for (i, _), face in zip(b.attrs, b.faces)]
         start = len(head.verts)
         head.verts += extra.verts
         head.faces += [range(a.start + start, a.stop + start) for a in extra.faces]

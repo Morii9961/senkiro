@@ -52,7 +52,10 @@ ART = Path()
 
 
 def setup(art, materials=None, mesh=None):
-    """materials: {name: {color, metallic, roughness, alpha, emission, texture, uvScale, paint, clearcoat, clearcoatRoughness, ...}}"""
+    """materials: {name: {color, metallic, roughness, alpha, emission, texture, uvScale, paint, clearcoat, clearcoatRoughness, ...}}
+
+    unlit: colour of a lamp lens that is switched off; color and texture then feed the emission only.
+    """
     global ART
     ART = Path(art)
     PALETTE.clear()
@@ -114,13 +117,15 @@ def material(k):
     if len(extra) == 2:
         bs["Emission Color"].default_value = rgba
         bs["Emission Strength"].default_value = extra[1]
+    if "unlit" in opt:
+        bs["Base Color"].default_value = (*[((v / 255 + .055) / 1.055) ** 2.4 for v in bytes.fromhex(opt["unlit"])], 1)
     if k in STEEL:
         import steel
         steel.connect(m, bs, k, ART)
     elif k in TEX:
         im = m.node_tree.nodes.new("ShaderNodeTexImage")
         im.image = bpy.data.images.load(str(ART / (k + ".png")))
-        for target in ["Base Color"] + (["Emission Color"] if len(extra) == 2 else []):
+        for target in (["Base Color"] if "unlit" not in opt else []) + (["Emission Color"] if len(extra) == 2 else []):
             m.node_tree.links.new(im.outputs["Color"], bs[target])
         if opt.get("alphaClip"):
             # A Round node is what the glTF exporter writes as alphaMode MASK.

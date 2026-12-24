@@ -255,7 +255,8 @@ def gangway(car, d):
         if g.get("frame"):
             # Corner posts cover the end of the skin and lining sandwich.
             low, top, out = 1.11, car["body"]["wall"][1], car["body"]["skin"]["z"]
-            m.box(g["outer"], (e - .009) * d, (low + top) / 2, s * (out - .0565), .022, top - low, .112, .003)
+            wide = g.get("post", .112)
+            m.box(g["outer"], (e - .009) * d, (low + top) / 2, s * (out - .0005 - wide / 2), .022, top - low, wide, .003)
         m.box("inox", (e - .098) * d, 2.175, s * .508, .056, 2.09, .044, .01)
     if g.get("endPlate"):
         # Painted end sheet up to the roof line, behind the end of the headlining.

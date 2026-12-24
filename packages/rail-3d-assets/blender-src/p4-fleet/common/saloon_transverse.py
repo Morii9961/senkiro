@@ -106,7 +106,14 @@ def seat_pair(m, spec, floor, wall, x, d, s, fixed=False):
             a = z0 - s * (z - rest["w"] / 2)
             pillow(m, turned(prof, x, d), [(-s * rest["w"], k)], a, uv, .035)
             cover = offset(prof, .004)
-            low = y0 + .035
+            low = y0 + rest.get("hem", .035)
+            # Points at the hem itself, so that both faces are covered down to it.
+            cut = []
+            for a, b in zip(cover, cover[1:] + cover[:1]):
+                cut.append(a)
+                if (a[1] > low) != (b[1] > low):
+                    cut.append((a[0] + (b[0] - a[0]) * (low + .0001 - a[1]) / (b[1] - a[1]), low + .0001))
+            cover = cut
             path = [i for i, (_, y) in enumerate(cover) if y > low]
             # The part of the outline above low, in order, without the bottom run.
             start = next(i for i in path if (i - 1) % len(cover) not in path)
@@ -268,7 +275,7 @@ def bench_end(m, b, x, d, s, floor, wall, k, uv):
 def floor_sheet(m, car, spec, floor, wall):
     f = spec["floor"]
     a, b = f["from"], f["to"]
-    out = wall + .06
+    out = wall + f.get("under", .028)  # ends short of the path of the door leaves
     m.face("floor", [(a, floor + .001, out), (b, floor + .001, out), (b, floor + .001, -out), (a, floor + .001, -out)],
            [(x * f["uv"], z * f["uv"]) for x, z in ((a, out), (b, out), (b, -out), (a, -out))])
     for p in f.get("patches", []):
@@ -294,6 +301,13 @@ def overhead(m, car, spec, floor, wall):
     for s in BOTH:
         beam = [(q.x, q.y) for q in spline([(y, z, 0) for y, z in c["section"]], c.get("steps", 4))]
         m.strip(c["material"], *[[(x, y, s * z) for y, z in beam] for x in ((a, b) if s > 0 else (b, a))])
+        # Removable panels over the doorways: a hairline round each, [x0, x1, y of the upper edge].
+        for x0, x1, yt in c.get("panels", []):
+            line = [(y, z - .0008) for y, z in beam if y <= yt]
+            for x in (x0, x1):
+                ends = [[(x + q, y, s * z) for y, z in line] for q in ((-.0016, .0016) if s > 0 else (.0016, -.0016))]
+                m.strip("seam_dark", *ends)
+            m.box("seam_dark", (x0 + x1) / 2, line[-1][0], s * line[-1][1], x1 - x0, .0032, .0016, 0)
         for x, f in ((a, 1), (b, -1)):
             m.face(c["material"], [(x, y, s * z) for y, z in beam] + [(x, beam[-1][0], s * (wall + .05)), (x, beam[0][0], s * (wall + .05))])
         # Cove behind the beam and the outer ceiling field, lit by the hidden tubes.
@@ -442,7 +456,11 @@ def end_walls(car, spec, floor, wall):
             z0, z1 = half, wall + .02
             c, a, b = g["z"], g["z"] - g["w"] / 2, g["z"] + g["w"] / 2
             y0, yb = floor + g["y"] - g["h"] / 2, floor + g["y"] + g["h"] / 2
-            for za, zb, ya, yc in ((z0, z1, floor, y0), (z0, z1, yb, top), (z0, a, y0, yb), (b, z1, y0, yb)):
+            # shoulder: [[z, y], ...] of the headlining, so that the upper corners stay under a low roof edge.
+            low_top = item["shoulder"][0][1] if item.get("shoulder") else top
+            if item.get("shoulder"):
+                m.solid(k, *[[(x + q, y, s * z) for z, y in [(z0, low_top - .01), (item["shoulder"][0][0], low_top - .01), *item["shoulder"], (z0, item["shoulder"][-1][1])]] for q in (-.010, .010)])
+            for za, zb, ya, yc in ((z0, z1, floor, y0), (z0, z1, yb, low_top), (z0, a, y0, yb), (b, z1, y0, yb)):
                 m.box(k, x, (ya + yc) / 2, s * (za + zb) / 2, .020, yc - ya, zb - za, .001)
             framed_hole(m, "alloy", x - d * .010, -d, s * c, floor + g["y"], g["w"] - .004, g["h"] - .004, .07, .024, "cab_glass")
             ring = [(x - d * .0102, floor + g["y"] + v, s * c + u) for u, v in outline(g["w"], g["h"], .07, 8)]

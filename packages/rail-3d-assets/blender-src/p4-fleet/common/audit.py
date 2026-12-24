@@ -117,7 +117,7 @@ def audit(car, folder):
         clear(f"walk {i}", np.array(a), np.array(b))
     for k, p in meshes.items():
         if k.startswith("wheelset"):
-            assert abs(p[:, 1].min()) < .0002, k
+            assert abs(p[:, 1].min() + want.get("flange", 0)) < .0002, k  # treads stand on the rail, flanges hang below it
     if car.get("pantograph"):
         assert abs(meshes["pantograph_main"][:, 1].max() - want["contactHeight"]) < .0003
     scene = bpy.context.scene
