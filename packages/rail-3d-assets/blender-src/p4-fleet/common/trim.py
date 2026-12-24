@@ -1,5 +1,5 @@
 """Exterior fittings. Decal rectangles refer to the 2048 px labels atlas of the series art.ps1."""
-from kit import BOTH, UP, Batch, rounded
+from kit import BOTH, UP, Batch, cos, outline, pi, rounded, sin
 
 
 def bay_trim(m, a, b, s, spec, body):
@@ -21,10 +21,29 @@ def bay_trim(m, a, b, s, spec, body):
 
 
 def side_sign(m, led, sign, x, s):
+    if sign.get("r"):
+        # Matrix seen through a rounded cut-out with a dark rim.
+        w, h, z = sign["w"], sign["h"], sign["z"]
+        for k, g, d in (("frit", .009, -.0006), (sign.get("material", "side_led"), 0, 0)):
+            pts = outline(w + 2 * g, h + 2 * g, sign["r"] + g, 7)
+            led.face(k, [(x + s * a, sign["y"] + b, s * (z + d)) for a, b in pts], [(a / (w + 2 * g) + .5, b / (h + 2 * g) + .5) for a, b in pts])
+        return
     if sign.get("case"):
         w, h, z = sign["case"]
         led.box("frit", x, sign["y"], s * z, w, h, .004, .0018, 3)
-    led.panel("side_led", (x, sign["y"], s * sign["z"]), (s, 0, 0), UP, sign["w"], sign["h"])
+    led.panel(sign.get("material", "side_led"), (x, sign["y"], s * sign["z"]), (s, 0, 0), UP, sign["w"], sign["h"])
+
+
+def window_bars(m, x, s, pane):
+    """Centre pillar and slim guides behind a wide pane: [dx, width, depth from the skin, material]."""
+    for dx, w, d, k in pane.get("bars", []):
+        m.box(k, x + dx, pane["y"], s * (1.4695 - d), w, pane["h"] - .02, .012, .003)
+    for dx, w, drop in pane.get("blinds", []):
+        # Roller blind let down by drop from the top of the opening, with a metal foot bar.
+        top = pane["y"] + pane["h"] / 2
+        z = s * pane.get("blindZ", 1.40)
+        m.box("blind", x + dx, top - drop / 2, z, w, drop, .003)
+        m.box("alloy", x + dx, top - drop, z, w, .022, .012, .004, 3)
 
 
 def decals(m, items, s, side):
@@ -112,7 +131,7 @@ def sides(m, car, s, side):
                 FITTINGS[f["type"]](m, x, s, **opts)
     frame = car["doors"].get("frame", "posts")
     for x in car["doors"]["x"]:
-        {"posts": frame_posts, "rounded": frame_rounded}[frame](m, car["doors"], x, s)
+        {"posts": frame_posts, "rounded": frame_rounded, "painted": frame_painted}[frame](m, car["doors"], x, s)
 
 
 def frame_posts(m, spec, x, s):
@@ -162,6 +181,30 @@ def crew(m, spec, s):
         m.box("graphite", x, 1.581, s * 1.472, .51, .239, .006, .002)
         for i in range(8):
             m.box("alloy", x, 1.485 + i * .027, s * 1.479, .491, .012, .023, .004, 4)
+
+
+def crew_painted(m, spec, s):
+    """Flush painted crew door: dark joint, framed drop window, handle, pull rails on the posts, bright sill."""
+    x, w, y0, y1 = spec["x"], spec["w"], spec["y0"], spec["y1"]
+    z = 1.4695
+    for d in BOTH:
+        m.box("rubber", x + d * w / 2, (y0 + y1) / 2, s * (z - .001), .010, y1 - y0, .004, .001)
+        u = x + d * (w / 2 + spec.get("railX", .055))
+        lo, hi = spec["rails"]
+        m.tube(spec.get("rail", "inox"), rounded([(u, lo, s * (z - .01)), (u, lo, s * (z + spec.get("railOut", .04))), (u, hi, s * (z + spec.get("railOut", .04))), (u, hi, s * (z - .01))], .03, 6), .0115, 16)
+        for y in (lo, hi):
+            m.rod("inox", (u, y, s * (z - .001)), (u, y, s * (z + .007)), .021, 22)
+    m.box("rubber", x, y1, s * (z - .001), w, .010, .004, .001)
+    hx, hy = x + spec["handle"][0], spec["handle"][1]
+    m.box("inox", hx, hy, s * (z + .002), .055, .150, .008, .003, 3)
+    m.tube("inox", rounded([(hx, hy + .035, s * z), (hx, hy + .035, s * (z + .034)), (hx - spec["handle"][0] / abs(spec["handle"][0]) * .115, hy + .035, s * (z + .034)),
+                            (hx - spec["handle"][0] / abs(spec["handle"][0]) * .115, hy + .030, s * (z + .022))], .018, 5), .0095, 14)
+    m.rod("cast", (hx, hy - .035, s * (z + .004)), (hx, hy - .035, s * (z + .011)), .014, 20)
+    m.box(spec.get("sill", "sash"), x, y0 - .010, s * (z + .001), w + .02, .028, .012, .004, 3)
+    for y in spec.get("steps", []):
+        m.box("cast", x, y, s * (z - .10), w - .08, .022, .12, .005)
+        for d in BOTH:
+            m.box("cast", x + d * (w / 2 - .055), (y + .90) / 2, s * (z - .13), .022, .90 - y, .035, .005)
 
 
 def crew_recessed(m, spec, s):
@@ -216,9 +259,27 @@ def crew_recessed(m, spec, s):
         m.box("cast", x + d * (w / 2 - .075), .62, s * 1.27, .03, .66, .05, .006)
 
 
+def frame_painted(m, spec, x, s):
+    """Plain doorway in a painted side: body-coloured returns, bright sill strip."""
+    half, top, low, depth = spec["opening"]
+    k = spec.get("jambMaterial", "maroon")
+    z = 1.4668 - depth / 2
+    for d in BOTH:
+        m.box(k, x + d * (half + .004), (top + low) / 2, s * z, .008, top - low, depth)
+    m.box(k, x, top + .004, s * z, 2 * half + .016, .008, depth)
+    r = spec.get("openingR", 0)
+    if r:
+        # Rounded upper corners, flush with the side sheet.
+        for d in BOTH:
+            arc = [(x + d * (half - r + r * sin(t)), top - r + r * cos(t)) for t in (i * pi / 20 for i in range(11))]
+            pts = [(x + d * (half + .002), top + .002)] + arc[::-1]
+            m.solid(k, *[[(a, b, s * e) for a, b in pts] for e in (1.4669 - depth, 1.4692)])
+    sill = spec["sill"]
+    m.box(sill["material"], x, sill["y"], s * (1.4695 + sill["t"] / 2 - .002), sill["w"], sill["h"], sill["t"], .004, 3)
+
+
 def frame_rounded(m, spec, x, s):
     """Pressed stainless surround with radiused upper corners, one sweep per door."""
-    from kit import cos, pi, sin
     half, top, low, r = spec["surround"]
     w = spec.get("surroundW", .05)
 
