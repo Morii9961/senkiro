@@ -1,6 +1,6 @@
 # P4-W0-R5 · 关西、中京与北海道车系实车资料
 
-查阅日期统一为 **2026-12-23**。照片只作目视参照，没有下载入库；下文只记页面网址、作者与许可。链接状态见文末附表。
+查阅日期为 **2026-12-23 至 12-24**。照片只作目视参照，没有下载入库；下文只记页面网址、作者与许可。链接状态见文末附表。
 
 ## 0. 读法
 
@@ -232,8 +232,8 @@
 | 正侧（Premium Car） | [8551](https://commons.wikimedia.org/wiki/File:Keihan8551.jpg) | 小倉商事 · CC BY-SA 4.0 | 8551 | 通体红＋两条细金线；下部压筋；单扇门整面金色格纹并写「PREMIUM CAR」、椭圆窗；可见空气弹簧无摇枕台车与轴箱 |
 | 驾驶室 | [8059 司机台](https://commons.wikimedia.org/wiki/File:Keihan_8059_cabin.JPG) | Hahifuheho · CC0 | 8059 | 单手柄 T 形主控；棕色台面；指针式仪表；黑色听筒 |
 | 客室（标准） | [8505 车内](https://commons.wikimedia.org/wiki/File:Keihan_Series8000-8505_Inside.jpg) | MaedaAkihiko · CC0 | 8505 | 红色头枕套、深色花纹绒面转换座、深灰方砖地板、金色窗帘、两条连续灯带 |
-| 座椅 | [8505 横座](https://commons.wikimedia.org/wiki/File:Keihan_Series8000-8505_Inside_2-Cross-seat.jpg) | MaedaAkihiko · CC0 | 8505 | 分体头枕、半包椅背；门边收起座 |
-| 优先席 | [8505 优先席](https://commons.wikimedia.org/wiki/File:Keihan_Series8000-8505_Inside_Priority-seat.jpg) | MaedaAkihiko · CC0 | 8505 | 车端长座，米色头枕套 |
+| 座椅 | [8505 横座](https://commons.wikimedia.org/wiki/File:Keihan_Series8000-8505_2-Cross-seat.jpg) | MaedaAkihiko · CC0 | 8505 | 分体头枕、半包椅背；门边收起座 |
+| 优先席 | [8505 优先席](https://commons.wikimedia.org/wiki/File:Keihan_Series8000-8505_Priority-seat.jpg) | MaedaAkihiko · CC0 | 8505 | 车端长座，米色头枕套 |
 | 双层车内 | [1F](https://commons.wikimedia.org/wiki/File:Keihan_Series8000-8803_Inside_1F.jpg)、[2F](https://commons.wikimedia.org/wiki/File:Keihan_Series8000-8805_Inside_2F.jpg)、[车端](https://commons.wikimedia.org/wiki/File:Keihan_Series8000-8807_Inside_End.jpg) | MaedaAkihiko · CC0 | 8803、8805、8807 | 上下层花纹地毯、椅背橙红扶手圈；车端长座；门上金字「ELEGANT SALOON 8000 SERIES DOUBLE DECKER」 |
 | Premium 客室 | [座椅](https://commons.wikimedia.org/wiki/File:Keihan-premium-seat.jpg)；[车内全景](https://commons.wikimedia.org/wiki/File:Keihan_Premium_Car_inside20170909.jpg) | 小倉商事 · CC BY-SA 4.0；Hahifuheho · CC0 | 8550 形 | 2＋1 黑色高背座、红色头枕套、金色握球、圆纹地毯 |
 | 正侧（全车） | [8001 侧视](https://railfile.jp/keihan/car/2017/06/8001.html) | RailFile.jp · 未标自由许可，只记链接 | 8001（1 号车） | 司机室门与两扇客门、上红下黄分界与金线、车端两台菱形受电弓、屋顶空调长箱、两端转向架与床下箱体排列 |
@@ -704,7 +704,7 @@
 | 自由空间 | [原吸烟室](https://commons.wikimedia.org/wiki/File:JRW_281_Haruka_passenger_standing_area_2020-01-29.jpg) | Tzuhsun Hsu · CC BY-SA 2.0 | 窗下台面、立柱 |
 | 洗面处 | [多功能卫生间外](https://commons.wikimedia.org/wiki/File:JRW_series281_all-purposeroom.jpg) | W0746203-1 · CC BY-SA 3.0 | 婴儿台、洗面台 |
 
-缺：**驾驶室**（Commons `JR West 281` 分类 81 个文件名里没有看出驾驶台照片，全文检索 `281系 はるか 運転台` 也没有结果）、车底逐箱、转向架特写。
+缺：**驾驶室**（Commons `JR West 281` 分类 81 个文件名里没有看出驾驶台照片，全文检索 `281系 はるか 運転台` 也没有结果）、车底逐箱、转向架特写。另查过网页搜索（含“クロ280 運転台 乗務員室”）与四个爱好者车辆页 [J鉄](https://j-tetsu.online/2022/12/post-5534/)、[jrrollingstock](https://jrrollingstock.travel.coocan.jp/intercity/281~jp.html)、[ameblo](https://ameblo.jp/sanri-2019/entry-12483975807.html)、[express22](https://express22.xsrv.jp/maintarminal/jr281haruka/)，页内文字均未提到驾驶台；RailFile 不收 281 系。驾驶台面板 `null`。
 
 ## 5.3 尺寸
 
@@ -1557,3 +1557,295 @@
 ## 11.11 开工判断
 
 **可以开工**。缺驾驶台近景、台车中心距、车门尺寸（按照片比例估定并标注）。
+
+---
+
+# 12. 电子屏手册差异汇总（供 3D 线）
+
+对照 `docs/3d-research/jp-led-signage-reference.md`。只列与实拍不一致、手册缺失、或无法证实的条目；逐条依据见各节的“电子屏手册核对”。各节照片年份不一，改手册前以节内链接为准。
+
+## 12.1 实拍与手册不同
+
+| 车系 | 手册说法 | 实拍或官方资料 | 节 |
+|---|---|---|---|
+| JR 323 系 | `[O] 普通 大阪･京橋方面（或 天王寺･新今宮方面）` | 上排固定 `O 普通 大阪環状線`，下排轮换 `京橋･鶴橋`／`西九条･新今宮`／`新今宮･天王寺`；手册的两种组合未见到 | 1.10 |
+| JR 323 系 | 一块“种别＋目的地”屏 | 前面两块屏；侧面另有号车数字与英文三帧轮换 | 1.10 |
+| 京阪 8000 系 | 快速特急洛楽为橙红 | 玫红，`洛楽` 另有白底小框 | 2.10 |
+| 阪急 2300 系 | 急行为蓝 | 一般车急行为黄／橙底黑字 | 4.10 |
+| 阪急 2300 系 | 特急为红 | 前面 LED 是红；PRiVACE 侧面 LCD 的特急是橙底 | 4.10 |
+| 阪急 2300 系 | 左种别栏＋右目的地 | 车头是行先在左、种别在右两块独立屏（侧面 LCD 才是种别左、行先右） | 4.10 |
+| 近铁 80000 系 | 支持 `NONSTOP 名古屋／大阪難波` | 无照片；现行名阪特急都停津，默认画面不应出现 `NONSTOP` | 3.10 |
+| JR 281 系 | 特急はるか用红色种别 | 车体上没有种别屏，不要在车头车侧加红色种别块（手册所指应是站台发车牌） | 5.10 |
+| JR 北海道 733 系 3000 番台 | 全彩 LED | 爱好者资料称“セレクトカラー LED”，照片无法判定 | 10.10 |
+
+## 12.2 手册没有写、建议补充
+
+| 车系 | 实拍内容 | 节 |
+|---|---|---|
+| 阪急 2300 系 | 現行有「準特急」（侧面屏红底白字 `Semi-Limited Exp.`）；快速急行为黄橙底黑字 | 4.10 |
+| 近铁（一般车） | 快速急行颜色分两种：奈良线系统蓝底白字，大阪线 5820 系红底白字 | 3.10 |
+| 阪神 1000 系 | 手册无阪神条目；快速急行往奈良蓝底、往神户三宫红底（两帧年份不同） | 6.10 |
+| Osaka Metro 400 系 | 手册无车载屏条目；侧面屏带绿底站号框，车内成对 LCD、四语 | 7.10 |
+| JR 东海 315 系 | 侧面屏还有号车号与“次は”下行帧 | 8.10 |
+| JR 北海道 733 系 | 机场行在行先前带飞机图标；前面屏只显示种别 | 10.10 |
+| 函馆 9600 形 | 9601–9603 车头屏单色橙，系统号没有红蓝区分；全彩屏是 9604 起 | 11.10 |
+
+## 12.3 没有照片可证实（保持手册或留空，不要据此画）
+
+| 车系 | 条目 | 节 |
+|---|---|---|
+| 京阪 8000 系 | 急行绿、准急水蓝、普通黑／白 | 2.10 |
+| 阪急 2300 系 | 通勤特急、准急 | 4.10 |
+| JR 东海 315 系 | 区间快速绿（仅时刻表为绿） | 8.10 |
+| 函馆 9600 形 | 全彩屏上 2 系統的红色号框 | 11.10 |
+
+派单书点名的三项：近铁急行／快速急行见 12.2 与 3.10（急行红由一般车灯箱旁证支持）；阪急「準特急」见 12.2；大阪环状线 `○`／`△` **支持**（1.10），不算差异。
+
+---
+
+# 13. 链接状态
+
+文档里的 240 个网址逐个请求过（HEAD，个别改用 GET；客户端标识 `research-fetch/1.0`）。访问日期 2026-12-24。全部返回 200。 200 只说明页面可达，页面内容以正文所记为准。
+
+| 状态 | 网址 |
+|---|---|
+| 200 | <https://www.katomodels.com/product/n/323_osakaloop> |
+| 200 | <https://commons.wikimedia.org/wiki/File:JR_West_Mc_323-1_Front_Morinmiya.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Series323-LS21.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Kumoha323-2-2017-1-4.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Kumoha322-2-2017-1-4.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Moha322-5-2017-1-4.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Moha323-503-2017-1-4.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Moha323-4-2017-1-4.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Moha322-7-2017-1-4.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:323_Series_EMU_JR_West.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Driver%27s_cabin_JR_West_Mc322-1.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Inside_JR_West_M322-2.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:JR_West_323_ordinary_seats.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:JR_West_323_Priority_seats.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:JRW_Series323_Car_No.8_interior.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Inside_JR_West_M323-501_end.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:LCD_over_passenger_doors_on_JR_West_Mc322-1.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:LCD_behind_driver_cabin_on_JR_West_Mc322-1.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:JRW_323_series_LCD_info_display_2019-11-18_(50100234713).jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:JRW_323_series_LCD_info_display_2019-11-18_(50100816286).jpg> |
+| 200 | <https://ja.wikipedia.org/wiki/JR%E8%A5%BF%E6%97%A5%E6%9C%AC323%E7%B3%BB%E9%9B%BB%E8%BB%8A> |
+| 200 | <https://www.westjr.co.jp/company/action/technology/technical/pdf/36_3.pdf> |
+| 200 | <https://commons.wikimedia.org/wiki/File:JR_West_323_series_EMU_train_type.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:JRW_series323_destination-01.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:JRW_series323_destination-02.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:JRW_series323_destination-03.jpg> |
+| 200 | <https://ameblo.jp/terarin-tetsu/entry-12247020199.html> |
+| 200 | <https://ameblo.jp/terarin-tetsu/entry-12249630859.html> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Kumoha_322-9_Christmas_tree_version.jpg> |
+| 200 | <https://timetable.jr-odekake.net/line-timetable/2863> |
+| 200 | <https://news.mynavi.jp/article/20210204-1694106/> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Keihan_Series8000-8051.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:8005F_%E5%BF%AB%E9%80%9F%E7%89%B9%E6%80%A5%E6%B4%9B%E6%A5%BD.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Keihan_8000_Series_Rapid_Express.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Keihan_8000_series_at_Noe_Station_2019-11-16_(49904232016).jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:The_executive_class_car_of_the_railcar_train_(48743682076).jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Keihan8551.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Keihan_8059_cabin.JPG> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Keihan_Series8000-8505_Inside.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Keihan_Series8000-8505_2-Cross-seat.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Keihan_Series8000-8505_Priority-seat.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Keihan_Series8000-8803_Inside_1F.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Keihan_Series8000-8805_Inside_2F.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Keihan_Series8000-8807_Inside_End.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Keihan-premium-seat.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Keihan_Premium_Car_inside20170909.jpg> |
+| 200 | <https://railfile.jp/keihan/car/2017/06/8001.html> |
+| 200 | <https://ja.wikipedia.org/wiki/%E4%BA%AC%E9%98%AA8000%E7%B3%BB%E9%9B%BB%E8%BB%8A> |
+| 200 | <https://www.keihan.co.jp/traffic/railfan/vehicle/8000.html> |
+| 200 | <https://rail.hobidas.com/library/7512/> |
+| 200 | <https://rail.hobidas.com/library/7511/> |
+| 200 | <https://www.keihan.co.jp/traffic/liner/pdf/seatlist-aug2023.pdf> |
+| 200 | <https://commons.wikimedia.org/wiki/File:20201220_Keihan_Rapid_Limited_express-rakuraku_for_Demachiyanagi.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Keihan_Series8000-8109_Outside-LED.jpg> |
+| 200 | <https://yohei223-1000.hatenablog.jp/entry/20181114/p1> |
+| 200 | <https://www.neyagawa-np.jp/town/keihan-8000-series-20180417.html> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Keihan_Series8000-8505_Inside_LCD.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Keihan_8000_series_Premium-car_LCD.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Keihan_Premium_Car_Passenger_information_display.jpg> |
+| 200 | <https://www.keihan.co.jp/traffic/premiumcar/about/> |
+| 200 | <https://www.keihan.co.jp/traffic/premiumcar/js/data/timetable-down-weekday-aug2026.json> |
+| 200 | <https://www.keihan.co.jp/traffic/premiumcar/pdf/20260918a.pdf> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Kintetsu_80000_series_Nagoya_Station_(49703548326).jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Kintetsu_Series80000_Hinotori-10.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Kintetsu_Series80000-HV52_Hinotori-65.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:KINTETSU80000-Hinotori_side1.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Kintetsu_80000_series_side_view_(49703547941).jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:KD323%E5%8F%B0%E8%BB%8A.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:%E8%BF%91%E9%89%8480000%E7%B3%BB%E3%83%91%E3%83%B3%E3%82%BF%E3%82%B0%E3%83%A9%E3%83%95.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Kintetsu_80000_series_driver%27s_cab_(49703862567).jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:%E8%BF%91%E9%89%8480000%E7%B3%BB%E9%9B%BB%E8%BB%8A%E3%81%AE%E9%81%8B%E8%BB%A2%E5%B8%AD.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Kintetsu_Series80000-80103_Inside.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Kintetsu_Series80000-80203_Inside.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Kintetsu_80000_LCD_Regular.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Kintetsu_80000_LCD_Premium.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:%E8%BF%91%E9%89%84%E7%89%B9%E6%80%A5%E3%81%B2%E3%81%AE%E3%81%A8%E3%82%8A1%E5%8F%B7%E8%BB%8ALCD%E3%83%A2%E3%83%8B%E3%82%BF%E3%83%BC.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Kintetsu_80000_LED.jpg> |
+| 200 | <https://railfile.jp/kintetsu/car/2020/04/80204.html> |
+| 200 | <https://ja.wikipedia.org/wiki/%E8%BF%91%E9%89%8480000%E7%B3%BB%E9%9B%BB%E8%BB%8A> |
+| 200 | <https://kintetsu-faq.dga.jp/faq_detail.html?id=1043> |
+| 200 | <https://www.kintetsu.co.jp/railway/Dia/pdf/A_osakanamba_nagoya.pdf> |
+| 200 | <https://www.kintetsu.co.jp/senden/hinotori/> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Kintetsu_9020_and_5800_series_Nara_Line_express_2014-01-25_(12364980433).jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Rapid_Express_bound_for_Nara_stopping_at_Sannomiya_Station_(Hanshin).jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Kintetsu_5820_DH51_Rapid_Express.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Hankyu_Series2300-2303.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:%E9%98%AA%E6%80%A52300F_C-2400.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Hankyu_2300_2301F_2351_OutView.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:202506_Platform_of_Kyoto-Kawaramachi_Station_03.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Hankyu_2300_2302F_2302_Driving_Cab.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Hankyu2300new-shanai.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Hankyu2300_2300F_long_seat_area.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Hankyu_2300_Wheelchair_Area.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Hankyu_Series2300-2352_Inside.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Hankyu_2300_LCD_Information_Board.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Hankyu_Series2300-2352_LED.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Hankyu_2300_PRiVACE_Semi-Limited-Express_Kyoto-kawaramachi.jpg> |
+| 200 | <https://railfile.jp/hankyu/car/2024/07/2800.html> |
+| 200 | <https://www.hankyu.co.jp/railfan/maroon/2300.html> |
+| 200 | <https://ja.wikipedia.org/wiki/%E9%98%AA%E6%80%A52300%E7%B3%BB%E9%9B%BB%E8%BB%8A_(2%E4%BB%A3)> |
+| 200 | <https://www.hankyu.co.jp/privace/train/> |
+| 200 | <https://www.hankyu.co.jp/privace/info> |
+| 200 | <https://www.hankyu.co.jp/privace/pdf/pr/osaka-umeda_weekday_up.pdf> |
+| 200 | <https://www.zaikei.co.jp/releases/3044241/> |
+| 200 | <https://commons.wikimedia.org/wiki/File:%E6%80%A5%E8%A1%8C%E7%A5%9E%E6%88%B8%E4%B8%89%E5%AE%AE%E8%A1%8C.jpg> |
+| 200 | <https://trafficnews.jp/post/99858/2> |
+| 200 | <https://commons.wikimedia.org/wiki/File:%E5%BF%AB%E9%80%9F%E6%80%A5%E8%A1%8C_8300%C3%978R.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Kuro280-1-2017-6-17.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Kuha281-8-2019-1-20.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:JRW_serie281_Umeda-freight.JPG> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Saha281-7-2019-6-22.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Moha281-7-2017-1-9.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:JRW_series281_roof.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Haruka_bodysign.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:JRW_series281_ordinarycar-inside.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:JRW_series281_greencar-inside.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:%ED%95%98%EB%A3%A8%EC%B9%B4_%EC%B0%A8%EB%82%B4.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:JRW_281_Haruka_passenger_standing_area_2020-01-29.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:JRW_series281_all-purposeroom.jpg> |
+| 200 | <https://j-tetsu.online/2022/12/post-5534/> |
+| 200 | <https://jrrollingstock.travel.coocan.jp/intercity/281~jp.html> |
+| 200 | <https://ameblo.jp/sanri-2019/entry-12483975807.html> |
+| 200 | <https://express22.xsrv.jp/maintarminal/jr281haruka/> |
+| 200 | <https://ja.wikipedia.org/wiki/JR%E8%A5%BF%E6%97%A5%E6%9C%AC281%E7%B3%BB%E9%9B%BB%E8%BB%8A> |
+| 200 | <https://www.jr-odekake.net/railroad/train/haruka/> |
+| 200 | <https://timetable.jr-odekake.net/train-timetable/271?date=20261223> |
+| 200 | <https://commons.wikimedia.org/wiki/File:HS1000-RAPID.EXPRESS.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Hanshin_Series1000-1212.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Hanshin_1000_1202F_Re_Vermilion.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Hanshin_Series1000R-1205.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Hanshin_1000_series_at_Kintetsu-Nara_2023-07-07.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Hanshin_1000_Series_cab.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:%E9%98%AA%E7%A5%9E1608%E7%B3%BB%E5%BA%A7%E5%B8%AD.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:%E9%98%AA%E7%A5%9E1608%E7%B3%BB%E5%84%AA%E5%85%88%E5%BA%A7%E5%B8%AD.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:%E9%98%AA%E7%A5%9E1608%E7%B3%BB%E3%83%89%E3%82%A2.jpg> |
+| 200 | <https://railfile.jp/hanshin/car/2010/02/1111.html> |
+| 200 | <https://ja.wikipedia.org/wiki/%E9%98%AA%E7%A5%9E1000%E7%B3%BB%E9%9B%BB%E8%BB%8A> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Hanshin_1202F_at_Kobe-Sannomiya_Station.JPG> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Hanshin_Series1000-1256.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Hanshin1254_LocalAmagasaki_Nukata_20200628.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:%E9%98%AA%E7%A5%9E1000%E7%B3%BB%E7%9B%B4%E9%80%9A%E7%89%B9%E6%80%A5.JPG> |
+| 200 | <https://www.hanshin.co.jp/search/amagasaki_n1.pdf> |
+| 200 | <https://commons.wikimedia.org/wiki/File:406-18f.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Osaka_Metro_400_series_406-04.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Osaka-Metro_Series400-402-07_Outside-LED.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Osaka-Metro_Series400-409-07_Cab.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Osaka-Metro_Series400-402-07_Inside.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Osaka-Metro_Series400-402-07_5-Long-seat.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Osaka-Metro_Series400-408-07_Priority-seat.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Osaka-Metro_Series400-408-07_Cross-seat.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Osaka-Metro_Series400-406-07_Inside-End.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Series400_lcd.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:%E5%A4%A7%E9%98%AA%E3%83%A1%E3%83%88%E3%83%AD400%E7%B3%BB%E5%A4%A2%E6%B4%B2%E8%A1%8C%E3%81%8D%E6%AC%A1%E3%81%AF%E5%A4%A2%E6%B4%B2%E9%A7%85.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Osaka-Metro_Series400-408-07_Inside-LCD.jpg> |
+| 200 | <https://naniwa-subway.net/car/400/series400.html> |
+| 200 | <https://naniwa-subway.net/car/400/series400_daisha_01.jpg> |
+| 200 | <https://naniwa-subway.net/car/400/series400_daisha_02.jpg> |
+| 200 | <https://ja.wikipedia.org/wiki/Osaka_Metro400%E7%B3%BB%E9%9B%BB%E8%BB%8A> |
+| 200 | <https://www.aluminum.or.jp/railway_vehicle/meeting/20/files/20_02.pdf> |
+| 200 | <https://kensaku.osakametro.co.jp/timetable/ja/subway/dia/station/26182/1022/1/> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Series315_C6.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:JR_C315_01_Kuha314-4_20220313.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:JR_C315_02_Moha315-508_20220313.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:JRC_Series315-3000_U1.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:JRC_Kuha314-4_Cab.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:JRC_Kuha315-3041_Inside.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:JRC_Moha315-23_Long-seat.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:JRC_Moha315-23_Priority-seat.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:JRC_Kuha314-4_Wheelchair-space.jpg> |
+| 200 | <https://news.railway-pressnet.com/archives/36798> |
+| 200 | <https://railfile.jp/central/car/2024/06/m315-3034.html> |
+| 200 | <https://railway.jr-central.co.jp/315s/> |
+| 200 | <https://ja.wikipedia.org/wiki/JR%E6%9D%B1%E6%B5%B7315%E7%B3%BB%E9%9B%BB%E8%BB%8A> |
+| 200 | <https://commons.wikimedia.org/wiki/File:JR_Central_315_C5-C4_20220313.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:315%E7%B3%BB_%E6%96%B0%E5%BF%AB%E9%80%9F_%E5%A4%A7%E5%9E%A3%EF%BC%88%E6%AC%A1%E3%81%AF%E4%B8%89%E6%B2%B3%E4%B8%89%E8%B0%B7%EF%BC%89.gif> |
+| 200 | <https://commons.wikimedia.org/wiki/File:JRC_Kuha315-15_Outside-LED.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:JRCentral315_sideLEDboard_Rapid_for_nagoya_20220313.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:JRC_Kuha314-4_Inside-LCD.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:JRC_Kuha315-3041_Inside_LCD.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:JRCentral315_LCD_information_board.jpg> |
+| 200 | <https://railway.jr-central.co.jp/time-schedule/srch/_pdf/data/202603/chuo_Nagoya_A_w_d.pdf> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Aichi_Konan_c20260623_1633b.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Meitetsu_2000_series_012.JPG> |
+| 200 | <https://commons.wikimedia.org/wiki/File:NGO_Nakagawa_c20260701_1321.jpg> |
+| 200 | <https://railfile.jp/meitetsu/car/2006/04/2102.html> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Meitetsu_2000_series_006.JPG> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Aichi_Konan_c20260623_1636.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Nagoya_Railroad_-_Series_2000_-_Cabin_-_01.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:%E5%90%8D%E9%89%842000%E7%B3%BB%E9%9B%BB%E8%BB%8A-%E8%BB%8A%E5%86%85.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:%CE%9C_sky_01.JPG> |
+| 200 | <https://ameblo.jp/skidousyokrel21842021/entry-12710657736.html> |
+| 200 | <https://shonan-color-train.blog.jp/37709840> |
+| 200 | <https://ja.wikipedia.org/wiki/%E5%90%8D%E9%89%842000%E7%B3%BB%E9%9B%BB%E8%BB%8A> |
+| 200 | <http://www.yamatyuu.net/other/train/meitetsu2000/index.html> |
+| 200 | <https://rail.hobidas.com/bogie/archives/2005/09/ss0642000.html> |
+| 200 | <https://commons.wikimedia.org/wiki/File:LED_Outside_Information_Board_of_Meitetsu_2003_Formation.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Meitetsu_2000_series_Reflection_Type_of_Train_Destination_Board.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Nagoya_Railroad_%CE%BCSky_Ltd.Exp._Rollsign.JPG> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Inside_of_Meitetsu_2000_series_-_Driver%27s_View_(LCD).JPG> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Meitetsu2006_LCD.JPG> |
+| 200 | <https://commons.wikimedia.org/wiki/File:%E5%90%8D%E9%89%842000%E7%B3%BB%E3%83%87%E3%82%A3%E3%82%B9%E3%83%97%E3%83%AC%E3%82%A4.JPG> |
+| 200 | <https://www.n-sharyo.co.jp/business/tetsudo/pages/meit2000.htm> |
+| 200 | <https://www.meitetsu.co.jp/train/timetable/__icsFiles/afieldfile/2026/02/25/20260314_TA_W1.pdf> |
+| 200 | <https://www.meitetsu.co.jp/train/centrair/station_1201/index.html> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Kuha_733-3110_Airport_at_Sapporo_Station.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:JR_Hokkaido733_Airport_Rapid_train_B-3203_20140921.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:733%E7%B3%BB4000%E7%95%AA%E5%8F%B0.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:733_B-102_Hyogo_20120208.JPG> |
+| 200 | <https://commons.wikimedia.org/wiki/File:JR_Hokkaido_Saha733-3201.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:EC733_3000_u_seat.JPG> |
+| 200 | <https://commons.wikimedia.org/wiki/File:N-DT733_bogie_733_Hyogo_20120208.JPG> |
+| 200 | <https://yukurino-d.hatenablog.com/entry/2024/11/10/175911> |
+| 200 | <https://commons.wikimedia.org/wiki/File:JRH-733_inside_20120901.jpg> |
+| 200 | <https://www.jrhokkaido.co.jp/airport/> |
+| 200 | <https://ja.wikipedia.org/wiki/JR%E5%8C%97%E6%B5%B7%E9%81%93733%E7%B3%BB%E9%9B%BB%E8%BB%8A> |
+| 200 | <https://jrrollingstock.travel.coocan.jp/Urban/733-3000~jp.html> |
+| 200 | <https://commons.wikimedia.org/wiki/File:JRH-733.Rollsign-AP-Japanese.B3102%2B3202.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:JRH-733.Rollsign-AP-English.B3102%2B3202.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:JR_733_Series_Full_color_Side_curtain_(Local_New_Chitose_Airport,_Japanese_Version).jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:733_series_B-116_LED_destination_indicator_Sapporo_20131115.JPG> |
+| 200 | <https://commons.wikimedia.org/wiki/File:733%E7%B3%BB4000%E7%95%AA%E5%8F%B0%E3%81%AE%E6%B6%B2%E6%99%B6%E3%83%87%E3%82%A3%E3%82%B9%E3%83%97%E3%83%AC%E3%82%A4%EF%BC%88LCD%EF%BC%89.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:733%E7%B3%BB4000%E7%95%AA%E5%8F%B0u%E3%82%B7%E3%83%BC%E3%83%88%E8%BB%8A%E4%B8%A1%E3%81%AE%E6%B6%B2%E6%99%B6%E3%83%87%E3%82%A3%E3%82%B9%E3%83%97%E3%83%AC%E3%82%A4%EF%BC%88LCD%EF%BC%89.jpg> |
+| 200 | <https://jrhokkaidonorikae.com/vtime/vtime.php?s=9651> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Hakodate_Transportation_Bureau_type_9600_110826.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Hakodate_Transportation_Bureau_9600_series_9603.jpg> |
+| 200 | <https://ameblo.jp/seventhheaven1992/entry-12457817645.html> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Hakodate_Tram_9600_inside.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Hakodate_Tram_9601B_inside.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:%E5%87%BD%E9%A4%A8%E5%B8%82%E4%BA%A4%E9%80%9A%E5%B1%809600%E5%BD%A2%E9%9B%BB%E8%BB%8A%E3%83%BB%E9%81%8B%E8%BB%A2%E5%B8%AD%E5%8F%B3%E5%BE%8C%E9%83%A8%E3%81%AE2%E4%BA%BA%E6%8E%9B%E3%81%91%E3%82%B7%E3%83%BC%E3%83%88.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:9602-KOBAC.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Hakodate-City-Tram_Type9600-9604_Dec_2023.jpg> |
+| 200 | <https://www.city.hakodate.hokkaido.jp/docs/2015070300040/> |
+| 200 | <https://ja.wikipedia.org/wiki/%E5%87%BD%E9%A4%A8%E5%B8%82%E4%BA%A4%E9%80%9A%E5%B1%809600%E5%BD%A2%E9%9B%BB%E8%BB%8A> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Hakodate_City_Tram_type_9600_near_Hakodate_Station.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Hakodate-City-Tram_Type9600-9603A.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:%E5%87%BD%E9%A4%A8%E5%B8%82%E4%BA%A4%E9%80%9A%E5%B1%809600%E5%BD%A2%E9%9B%BB%E8%BB%8A%E3%83%BB%E3%83%95%E3%83%AB%E3%82%AB%E3%83%A9%E3%83%BC%E8%A1%A8%E7%A4%BA%E3%81%AE%E8%A1%8C%E5%85%88%E3%83%BB%E7%B3%BB%E7%B5%B1%E8%A1%A8%E7%A4%BA%E5%99%A8%E3%81%A8%E3%81%AA%E3%81%A3%E3%81%A6%E3%81%84%E3%82%8B9604%E5%8F%B7-2.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:%E5%87%BD%E9%A4%A8%E5%B8%82%E4%BA%A4%E9%80%9A%E5%B1%809600%E5%BD%A2%E9%9B%BB%E8%BB%8A%E3%83%BB9604%E5%8F%B7%E8%BB%8A%E5%86%85%E3%81%AE%E6%B6%B2%E6%99%B6%E3%83%87%E3%82%A3%E3%82%B9%E3%83%97%E3%83%AC%E3%82%A4%E3%82%BF%E3%82%A4%E3%83%97%E9%81%8B%E8%B3%83%E8%A1%A8%E7%A4%BA%E5%99%A8.jpg> |
+| 200 | <https://www.city.hakodate.hokkaido.jp/docs/2014012100939/> |
+| 200 | <https://www.city.hakodate.hokkaido.jp/docs/2014012100939/file_contents/teishou_weekday_20260510.pdf> |
+| 200 | <https://www.city.hakodate.hokkaido.jp/docs/2014012100939/file_contents/rosen20260510.jpg> |
