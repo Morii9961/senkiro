@@ -47,6 +47,8 @@ export class OrthoAtlasBaker {
   readonly #ctx: CompileContext;
   readonly #opts: OrthoOptions;
   readonly #cache = new Map<string, Promise<Rgba>>();
+  readonly #counted = new Set<string>();
+  /** Source photo tiles used, counted once per tile row (the lifetime of the decode cache). */
   fetchedTiles = 0;
 
   constructor(ctx: CompileContext, opts: OrthoOptions = DEFAULT_ORTHO_OPTIONS) {
@@ -61,7 +63,6 @@ export class OrthoAtlasBaker {
       const src = this.#ctx.config.gsiOrthoSource;
       const url = xyzTileUrl(src.tileUrlTemplate, src.zoom, x, y);
       pending = this.#ctx.fetcher.fetch(url).then((bytes) => {
-        this.fetchedTiles += 1;
         const img = jpeg.decode(bytes, {
           useTArray: true,
           formatAsRGBA: true,
@@ -80,13 +81,30 @@ export class OrthoAtlasBaker {
   /** Drops decoded source tiles (call between tile rows to bound memory). */
   releaseCache(): void {
     this.#cache.clear();
+    this.#counted.clear();
+  }
+
+  #sourceTiles(tile: TileIndex): { x: number; y: number }[] {
+    const box = planeRectToLonLatBox(this.#ctx.frame, tilePlaneRect(tile, 2));
+    return xyzTilesCovering(box, this.#ctx.config.gsiOrthoSource.zoom);
+  }
+
+  /** Books the source tiles of `tile` without baking it (tile taken over from an earlier run). */
+  countSourceTiles(tile: TileIndex): void {
+    for (const t of this.#sourceTiles(tile)) {
+      const key = `${t.x}/${t.y}`;
+      if (!this.#counted.has(key)) {
+        this.#counted.add(key);
+        this.fetchedTiles += 1;
+      }
+    }
   }
 
   async bake(tile: TileIndex): Promise<BakedOrtho> {
     const src = this.#ctx.config.gsiOrthoSource;
     const size = this.#opts.sizePx;
-    const box = planeRectToLonLatBox(this.#ctx.frame, tilePlaneRect(tile, 2));
-    const needed = xyzTilesCovering(box, src.zoom);
+    const needed = this.#sourceTiles(tile);
+    this.countSourceTiles(tile);
     const tiles = new Map<string, Rgba>();
     await mapLimit(needed, this.#ctx.concurrency, async (t) => {
       tiles.set(`${t.x}/${t.y}`, await this.#tile(t.x, t.y));
