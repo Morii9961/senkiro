@@ -79,13 +79,13 @@ def front(car):
     for s in BOTH:
         m.box("bar", 9.750, 2.67, s * 1.332, .024, .96, .035, .006, 3)
     m.box("mask", 9.62, 1.60, 0, .06, 1.0, 2.5, .03, 3)
-    # Head lamps: a pale plate with four by four lenses in two halves, lower corners cut.
+    # Head lamps: a pale plate with four by four lenses in two halves, corners cut.
     # Only the upper eight are lit in photos of trains in service, so the rest stay clear glass.
     for s, side in SIDES:
         y, z = 3.364, s * .930
         m.box("frit", 9.753, y, z, .010, .129, .130, .004, 3)
-        plate = [(-.0575, .0535), (-.0545, .0565), (.0545, .0565), (.0575, .0535),
-                 (.0575, -.0445), (.0455, -.0565), (-.0455, -.0565), (-.0575, -.0445)]
+        plate = [(a * u, b * v) for a, b, ends in ((-1, 1, 1), (1, 1, -1), (1, -1, 1), (-1, -1, -1))
+                 for u, v in ((.0575, .0485), (.0495, .0565))[::ends]]
         m.solid("lamp_plate", *[[(x, y + v, z - u) for u, v in plate] for x in (9.757, 9.7595)])
         m.box("seam", 9.7596, y, z, .0006, .0012, .115)
         head, tail = Batch(), Batch()

@@ -290,9 +290,9 @@
       "roughness": 0.1
     },
     "tail": {
-      "color": "180506",
-      "metallic": 0.1,
-      "roughness": 0.3
+      "color": "0c0708",
+      "metallic": 0,
+      "roughness": 0.8
     },
     "cab_glass": {
       "color": "0e1c22",
