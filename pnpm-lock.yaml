@@ -75,6 +75,12 @@ importers:
       '@fontsource-variable/hanken-grotesk':
         specifier: ^5.3.0
         version: 5.3.0
+      '@senkiro/city-3d-compiler':
+        specifier: workspace:*
+        version: link:../../packages/city-3d-compiler
+      '@senkiro/city-3d-core':
+        specifier: workspace:*
+        version: link:../../packages/city-3d-core
       '@senkiro/contracts':
         specifier: workspace:*
         version: link:../../packages/contracts
@@ -129,6 +135,12 @@ importers:
       '@senkiro/ui-kit':
         specifier: workspace:*
         version: link:../../packages/ui-kit
+      '@senkiro/world-3d-assets':
+        specifier: workspace:*
+        version: link:../../packages/world-3d-assets
+      '@senkiro/world-3d-runtime':
+        specifier: workspace:*
+        version: link:../../packages/world-3d-runtime
       '@tanstack/react-router':
         specifier: ^1.170.46
         version: 1.170.46(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -691,6 +703,37 @@ importers:
       jpeg-js:
         specifier: 0.4.4
         version: 0.4.4
+
+  packages/world-3d-runtime:
+    dependencies:
+      '@senkiro/city-3d-compiler':
+        specifier: workspace:*
+        version: link:../city-3d-compiler
+      '@senkiro/city-3d-core':
+        specifier: workspace:*
+        version: link:../city-3d-core
+      '@senkiro/rail-3d-assets':
+        specifier: workspace:*
+        version: link:../rail-3d-assets
+      '@senkiro/world-3d-assets':
+        specifier: workspace:*
+        version: link:../world-3d-assets
+      '@senkiro/world-3d-motion':
+        specifier: workspace:*
+        version: link:../world-3d-motion
+      '@senkiro/world-3d-renderer':
+        specifier: workspace:*
+        version: link:../world-3d-renderer
+      three:
+        specifier: 0.187.0
+        version: 0.187.0
+    devDependencies:
+      '@types/node':
+        specifier: ^24.19.4
+        version: 24.19.4
+      '@types/three':
+        specifier: 0.187.0
+        version: 0.187.0
 
 packages:
 

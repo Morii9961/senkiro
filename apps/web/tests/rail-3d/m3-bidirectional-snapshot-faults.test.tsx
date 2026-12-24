@@ -11,18 +11,13 @@ import {
   SHIN_OKUBO_SHINJUKU_CORRIDOR_ID,
   SHIN_OKUBO_SHINJUKU_SCENE_VERSION,
   SHIN_OKUBO_STATION_ID,
-  SHINJUKU_1F_LEVEL_ID,
-  SHINJUKU_B1F_NORTH_CONCOURSE_ID,
   SHINJUKU_PLATFORM_13_14_ID,
   SHINJUKU_STATION_ID,
+  TOKYO_CORE_SANDBOX_CORRIDOR_ID,
 } from '../../src/features/rail-3d/coverage.ts';
 import { Rail3dViewport } from '../../src/features/rail-3d/Rail3dViewport.tsx';
 import { useRail3dStore } from '../../src/features/rail-3d/rail-3d-store.ts';
-import {
-  CORRIDOR_ARRIVAL_DWELL_MS,
-  RAIL_3D_QA_GLOBAL,
-  type Rail3dWindowQaHook,
-} from '../../src/features/rail-3d/runtime/corridor-runtime.ts';
+import { RAIL_3D_QA_GLOBAL } from '../../src/features/rail-3d/runtime/corridor-runtime.ts';
 import {
   type RegionalAtlasBundleProvider,
   type ShellSlots,
@@ -188,7 +183,7 @@ describe('M3 · Shinjuku 14 bidirectional linkage, exact Atlas return snapshot, 
     Reflect.deleteProperty(globalThis, RAIL_3D_QA_GLOBAL);
   });
 
-  it('completes Atlas → 3D → Shinjuku 1F Track 14 → B1F North Concourse (preserving stepFree) → Platform reverse jump → exact Atlas snapshot restore', async () => {
+  it('completes Atlas → 3D → Shinjuku station on all floors (preserving stepFree) → back to the platform in 3D → exact Atlas snapshot restore', async () => {
     const user = userEvent.setup();
     const provider = makeKantoProvider();
 
@@ -216,38 +211,30 @@ describe('M3 · Shinjuku 14 bidirectional linkage, exact Atlas return snapshot, 
     );
     await screen.findByRole('button', { name: /来源与归因/ });
 
-    // Seek to K4 arrival, then enter Shinjuku 1F Track 14 StationExplorer.
+    // Seek to K4 arrival, then enter the station: every floor, with the 13/14 platform selected.
     await user.click(app.container.querySelector('[data-rail-3d-checkpoint="K4"]') as Element);
     await user.click(app.container.querySelector('[data-rail-3d-enter-shinjuku="14"]') as Element);
 
     const explorer = app.container.querySelector('[data-mock-station-explorer="shinjuku"]');
     expect(explorer).not.toBeNull();
-    expect(explorer?.getAttribute('data-level')).toBe(SHINJUKU_1F_LEVEL_ID);
+    expect(explorer?.getAttribute('data-level')).toBe('');
     expect(explorer?.getAttribute('data-selection')).toBe(SHINJUKU_PLATFORM_13_14_ID);
     expect(explorer?.getAttribute('data-step-free')).toBe('true');
     expect(app.searchStr()).toContain('trackNumber=14');
     expect(app.searchStr()).toContain('stepFree=true');
-    expect(
-      app.container.querySelector('[data-shinjuku-rail-bridge][data-track-number="14"]'),
-    ).not.toBeNull();
+    expect(app.searchStr()).not.toContain('level=');
 
-    // Trigger route to B1F North Concourse without mutating stepFree.
-    await user.click(
-      app.container.querySelector('[data-shinjuku-route-north-concourse]') as Element,
-    );
-    expect(explorer?.getAttribute('data-route-from')).toBe(SHINJUKU_PLATFORM_13_14_ID);
-    expect(explorer?.getAttribute('data-route-to')).toBe(SHINJUKU_B1F_NORTH_CONCOURSE_ID);
-    expect(explorer?.getAttribute('data-step-free')).toBe('true');
-
-    // Reverse jump back to platform_side at the exact stopped script moment (62,000 ms).
-    await user.click(
-      app.container.querySelector('[data-shinjuku-return-train="platform_side"]') as Element,
-    );
-    await screen.findByRole('button', { name: /来源与归因/ });
-    const qaHook = Reflect.get(globalThis, RAIL_3D_QA_GLOBAL) as Rail3dWindowQaHook | undefined;
-    expect(qaHook?.getUiState().cameraPreset).toBe('platform_side');
-    expect(qaHook?.getUiState().scriptTimeMs).toBe(CORRIDOR_ARRIVAL_DWELL_MS);
-    expect(qaHook?.getUiState().arrived).toBe(true);
+    // Back to the platform in the 3D world, by the one button the selected platform offers.
+    const enter = app.container.querySelector(
+      `[data-station-enter-world="${SHINJUKU_PLATFORM_13_14_ID}"]`,
+    ) as Element;
+    expect(enter.textContent).toBe('进入该站台 3D 实景');
+    await user.click(enter);
+    const inWorld = new URLSearchParams(app.searchStr());
+    expect(inWorld.get('corridor')).toBe(TOKYO_CORE_SANDBOX_CORRIDOR_ID);
+    expect(inWorld.get('camera')).toBe('platform_side');
+    expect(inWorld.get('stepFree')).toBe('true');
+    expect(inWorld.get('hub')).toBeNull();
 
     // Exit via Esc back to exact Atlas return snapshot (center, zoom, hidden operators, station).
     await user.keyboard('{Escape}');
@@ -261,6 +248,28 @@ describe('M3 · Shinjuku 14 bidirectional linkage, exact Atlas return snapshot, 
     expect(restoredCam?.zoom).toBeCloseTo(14.37, 4);
     expect(useAtlasUi.getState().hiddenOperators.kanto).toContain('sk:operator:jp:tokyo-metro');
   }, 20_000);
+
+  it('offers the platform in 3D from a plain link, and leaving 3D ends at the map', async () => {
+    const user = userEvent.setup();
+    const app = await renderApp(
+      `/?region=kanto&hub=shinjuku&selection=${SHINJUKU_PLATFORM_13_14_ID}`,
+      {
+        atlasDataSource: makeKantoProvider(),
+        stationExplorer: MockStationExplorer,
+        rail3d: ({ camera }) => <div data-mock-world={camera} />,
+      },
+    );
+    expect(app.container.querySelectorAll('[data-station-enter-world]')).toHaveLength(1);
+    await user.click(app.container.querySelector('[data-station-enter-world]') as Element);
+    expect(app.container.querySelector('[data-mock-world="platform_side"]')).not.toBeNull();
+    await user.keyboard('{Escape}');
+    const left = new URLSearchParams(app.searchStr());
+    expect([left.get('corridor'), left.get('hub'), left.get('station')]).toEqual([
+      null,
+      null,
+      null,
+    ]);
+  });
 
   it('honors verified Shinjuku street exit stepFree rules and strictly excludes underground malls', async () => {
     expect(getVerifiedShinjukuExit('sk:place:shinjuku:west-exit-underground-plaza')).toBeNull();
@@ -303,7 +312,8 @@ describe('M3 · Shinjuku 14 bidirectional linkage, exact Atlas return snapshot, 
       '/?region=kanto&hub=shinjuku&selection=sk:place:shinjuku:subnade-underground-mall',
       { atlasDataSource: provider, stationExplorer: MockStationExplorer },
     );
-    expect(excluded.container.querySelector('[data-shinjuku-rail-bridge]')).toBeNull();
+    expect(excluded.container.querySelector('[data-shinjuku-street-exit]')).toBeNull();
+    expect(excluded.container.querySelector('[data-station-enter-world]')).toBeNull();
     excluded.unmount();
   });
 

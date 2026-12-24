@@ -24,12 +24,14 @@ import {
   type DynamicResolutionScalerConfig,
   type DynamicResolutionState,
 } from './auto-exposure-and-scaler.ts';
+import { MotionBlurPass } from './motion-blur-pass.ts';
 import { ScreenSpaceReflectionPass, SSR_TIER_POLICIES } from './ssr-pass.ts';
 
 /**
  * Full V3 Post-Processing Pipeline (`P3.5-3D-V3-W1-S2` M2):
  * - `N8AO` (`high`: full-res, `default`: half-res, `compat`: downsampled half-res performance)
  * - `SSR` (`ScreenSpaceReflectionPass`: 56 / 40 / 32 adaptive ray steps + `.hdr` PMREM fallback)
+ * - Light motion blur of a passing train or a passing city (`high` only, switchable)
  * - Restrained selective `HDR Bloom` (`luminanceThreshold > 1.05`, never washes out daylight)
  * - `SMAA` anti-aliasing (`HIGH` / `MEDIUM` / `LOW`)
  * - 8-bit Triangular-PDF Dithering (`DitheringEffect`) eliminating sky/fog gradient banding
@@ -74,6 +76,7 @@ export interface WorldPostFxQualityPolicy {
     readonly enabled: boolean;
     readonly preset: SmaaPresetName;
   };
+  readonly motionBlur: { readonly enabled: boolean; readonly samples: number };
   readonly ditheringEnabled: boolean;
   readonly toneMapping: 'AGX';
 }
@@ -111,6 +114,7 @@ export const WORLD_POSTFX_POLICIES: Readonly<Record<QualityTier, WorldPostFxQual
         enabled: true,
         preset: 'HIGH',
       },
+      motionBlur: { enabled: true, samples: 10 },
       ditheringEnabled: true,
       toneMapping: 'AGX',
     },
@@ -145,6 +149,7 @@ export const WORLD_POSTFX_POLICIES: Readonly<Record<QualityTier, WorldPostFxQual
         enabled: true,
         preset: 'MEDIUM',
       },
+      motionBlur: { enabled: false, samples: 0 },
       ditheringEnabled: true,
       toneMapping: 'AGX',
     },
@@ -179,6 +184,7 @@ export const WORLD_POSTFX_POLICIES: Readonly<Record<QualityTier, WorldPostFxQual
         enabled: true,
         preset: 'LOW',
       },
+      motionBlur: { enabled: false, samples: 0 },
       ditheringEnabled: true,
       toneMapping: 'AGX',
     },
@@ -223,6 +229,7 @@ export interface WorldPostFxRendererLike {
 export interface WorldComposerBackendHandle {
   readonly passCount: number;
   readonly ssrPass: ScreenSpaceReflectionPass | null;
+  readonly motionBlurPass?: MotionBlurPass | null;
   readonly renderTargets: readonly THREE.WebGLRenderTarget[];
   render(deltaSec?: number): void;
   setSize(width: number, height: number): void;
@@ -259,7 +266,7 @@ function mapSmaaPreset(preset: SmaaPresetName): SMAAPreset {
 
 /**
  * Default production backend assembling:
- * `RenderPass` → `N8AOPostPass` → `ScreenSpaceReflectionPass` → `EffectPass(Bloom + AgX + SMAA + 8-bit Dithering)`.
+ * `RenderPass` → `N8AOPostPass` → `ScreenSpaceReflectionPass` → `MotionBlurPass` → `EffectPass(Bloom + AgX + SMAA + 8-bit Dithering)`.
  */
 export function createDefaultWorldComposerBackend(
   ctx: WorldComposerFactoryContext,
@@ -306,6 +313,14 @@ export function createDefaultWorldComposerBackend(
     passes.push(ssrPass);
   }
 
+  let motionBlurPass: MotionBlurPass | null = null;
+  if (policy.motionBlur.enabled) {
+    motionBlurPass = new MotionBlurPass(camera, policy.motionBlur.samples, registry);
+    motionBlurPass.setSize(width, height);
+    composer.addPass(motionBlurPass);
+    passes.push(motionBlurPass);
+  }
+
   let bloomEffect: BloomEffect | null = null;
   const effects: Effect[] = [];
 
@@ -350,6 +365,7 @@ export function createDefaultWorldComposerBackend(
   return {
     passCount: passes.length,
     ssrPass,
+    motionBlurPass,
     renderTargets,
     render(deltaSec?: number) {
       if (!disposed) {
@@ -361,6 +377,7 @@ export function createDefaultWorldComposerBackend(
         composer.setSize(nextW, nextH, false);
         n8aoPass?.setSize(nextW, nextH);
         ssrPass?.setSize(nextW, nextH);
+        motionBlurPass?.setSize(nextW, nextH);
       }
     },
     setBloomThreshold(threshold: number, intensity?: number) {
@@ -376,6 +393,7 @@ export function createDefaultWorldComposerBackend(
         return;
       }
       disposed = true;
+      motionBlurPass?.dispose();
       ssrPass?.dispose();
       n8aoPass?.dispose();
       composer.dispose();
