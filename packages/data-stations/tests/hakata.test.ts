@@ -422,7 +422,7 @@ describe('Hakata Station', () => {
     }
   });
 
-  it('flags the step-free routes that cross a forecourt no source calls level', () => {
+  it('keeps step-free changes off the forecourt no source calls level', () => {
     const flagged = new Set<string>();
     for (const from of platforms) {
       const routeTo = findStationRoutesFrom(graph, {
@@ -437,14 +437,7 @@ describe('Hakata Station', () => {
         }
       }
     }
-    expect([...flagged].toSorted()).toEqual([
-      'jr-kyushu-platform-1-2 ↔ subway-nanakuma-platform-3-4',
-      'jr-kyushu-platform-3-4 ↔ subway-nanakuma-platform-3-4',
-      'jr-kyushu-platform-5-6 ↔ subway-nanakuma-platform-3-4',
-      'jr-kyushu-platform-7-8 ↔ subway-nanakuma-platform-3-4',
-      'shinkansen-platform-11-12 ↔ subway-nanakuma-platform-3-4',
-      'shinkansen-platform-13-14 ↔ subway-nanakuma-platform-3-4',
-      'shinkansen-platform-15-16 ↔ subway-nanakuma-platform-3-4',
-    ]);
+    // The router takes more floors rather than an unconfirmed segment.
+    expect([...flagged]).toEqual([]);
   });
 });

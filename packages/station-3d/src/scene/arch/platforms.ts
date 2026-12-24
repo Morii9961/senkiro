@@ -17,6 +17,14 @@ function edge(rect: PlanRect, side: PlatformSide, y: number, offset = 0): [Point
   ];
 }
 
+/** Whether `rect` is the part of the platform that reaches furthest towards `end`. */
+function isOuterEnd(place: StationPlace, rect: PlanRect, end: PlatformSide) {
+  const outer = end === 'x-' ? 'x0' : end === 'x+' ? 'x1' : end === 'z-' ? 'z0' : 'z1';
+  return place.footprint.every((r) =>
+    end.endsWith('-') ? r[outer] >= rect[outer] : r[outer] <= rect[outer],
+  );
+}
+
 export function platforms(draw: Brushes, place: StationPlace, base: number, top: number) {
   for (const rect of place.footprint) {
     for (const track of place.tracks ?? []) {
@@ -46,14 +54,22 @@ export function platforms(draw: Brushes, place: StationPlace, base: number, top:
       if (track.platformDoors?.status === 'installed') {
         draw.bar('platformDoor', ...edge(rect, side, top + 0.28, -0.14), 0.12, 0.56);
       }
+      const closed = track.terminus?.end;
+      if (closed && isOuterEnd(place, rect, closed)) {
+        // Across this track only: the platform's other tracks run on.
+        const at = closed.endsWith('-') ? 0 : 1;
+        draw.bar(
+          'bufferStop',
+          edge(rect, side, base + 0.12, 0.2)[at],
+          edge(rect, side, base + 0.12, 1.18)[at],
+          0.18,
+          0.42,
+        );
+      }
     }
     const end = place.terminus?.end;
     if (end) {
-      const outer = end === 'x-' ? 'x0' : end === 'x+' ? 'x1' : end === 'z-' ? 'z0' : 'z1';
-      const isOuter = place.footprint.every((r) =>
-        end.endsWith('-') ? r[outer] >= rect[outer] : r[outer] <= rect[outer],
-      );
-      if (isOuter) {
+      if (isOuterEnd(place, rect, end)) {
         draw.bar('bufferStop', ...edge(rect, end, top + 0.21, -0.09), 0.18, 0.42);
       }
     }

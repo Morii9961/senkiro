@@ -665,6 +665,7 @@ function HubExplorer({
             <RoutePanel
               route={route}
               graph={graph}
+              operators={dataset.operators}
               locale={locale}
               active={activeStep?.index ?? (activePlanStep ? activePlanStep.index : null)}
               stepFree={stepFree}

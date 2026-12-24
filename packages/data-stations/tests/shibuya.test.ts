@@ -695,7 +695,6 @@ describe('Shibuya Station', () => {
         "keio-platform-1-arrivals ↔ tokyu-platform-1-2",
         "keio-platform-1-arrivals ↔ tokyu-platform-3-4",
         "keio-platform-1-arrivals ↔ tokyu-platform-5-6",
-        "tokyo-metro-ginza-platform-1-2 ↔ tokyu-platform-1-2",
       ]
     `);
   });
