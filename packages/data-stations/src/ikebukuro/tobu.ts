@@ -90,7 +90,9 @@ const platforms = [
   { platform: tobu12, slug: 'tobu-1-2', z: -29.2, north: 3 },
 ] as const;
 for (const { platform, slug, z, north } of platforms) {
-  walk(`${slug}-slope`, southHall, platform, true, 'Slopes on Tobu’s wheelchair route.');
+  walk(`${slug}-slope`, southHall, platform, true, 'Slopes on Tobu’s wheelchair route.', {
+    ways: ['ramp'],
+  });
   const { ja, en, zh } = platform.names;
   const point = (x: number): Point => [x, z];
   lift(`${slug}-lift`, names(`${ja} エレベーター`, `${en}, lift`, `${zh} 电梯`), [

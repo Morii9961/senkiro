@@ -212,7 +212,14 @@ const eastEnd = area(
   names('中央通路 東端', 'Central Passage, east end', '中央通道 东端'),
   [21, 48, 33, 64],
 );
-walk('east-end-slope', centralPassage, eastEnd, true, 'A slope on the step-free line of the plan.');
+walk(
+  'east-end-slope',
+  centralPassage,
+  eastEnd,
+  true,
+  'A slope on the step-free line of the plan.',
+  { ways: ['ramp'] },
+);
 exit('exit-34', eastEnd, floors, numbered('34'), [39, 54], { at: [32.2, 54] });
 exit(
   'exit-35',
@@ -275,7 +282,9 @@ const southFarEast = area(
   names('南通路 39～41番出口方面', 'South Passage toward Exits 39–41', '南通道 39～41 号出口方向'),
   [-16, 40, -4, 72],
 );
-walk('south-far-east-steps', southEastCorridor, southFarEast, false, 'Steps down after exit 38.');
+walk('south-far-east-steps', southEastCorridor, southFarEast, false, 'Steps down after exit 38.', {
+  ways: ['steps'],
+});
 exit('exit-41', southFarEast, floors, numbered('41'), [2, 46], { at: [-4.8, 46] });
 exit('exit-40', southFarEast, floors, numbered('40'), [2, 60], {
   at: [-4.8, 60],
@@ -297,7 +306,9 @@ const esola = area(
   [-4, -74, 8, -62.8],
   { note: 'A slope joins it to the passage.' },
 );
-walk('esola-slope', southPassage, esola, true, 'A slope is marked on the plan.');
+walk('esola-slope', southPassage, esola, true, 'A slope is marked on the plan.', {
+  ways: ['ramp'],
+});
 const esolaStreet = exit(
   'exit-5',
   esola,
@@ -340,7 +351,9 @@ const espaceArt = area(
   names('エスパス・アール', 'ESPACE ART', 'ESPACE ART'),
   [-14, -112, -4, -92],
 );
-walk('espace-art-slope', southWest, espaceArt, true, 'A slope is marked on the plan.');
+walk('espace-art-slope', southWest, espaceArt, true, 'A slope is marked on the plan.', {
+  ways: ['ramp'],
+});
 entrance('exit-2b', espaceArt, numbered('2b'), [-13, -98]);
 exit('exit-2a', espaceArt, floors, numbered('2a'), [2, -111], {
   at: [-5, -111],
@@ -354,7 +367,9 @@ const espaceArtEnd = area(
   names('エスパス・アール 西端', 'ESPACE ART, west end', 'ESPACE ART 西端'),
   [-14, -126, -4, -115],
 );
-walk('espace-art-steps', espaceArt, espaceArtEnd, false, 'Steps after exit 2a.');
+walk('espace-art-steps', espaceArt, espaceArtEnd, false, 'Steps after exit 2a.', {
+  ways: ['steps'],
+});
 exit('exit-1b', espaceArtEnd, floors, numbered('1b'), [2, -118], {
   at: [-5, -118],
   flights: [{ kind: 'stairs', hoursNote: limited }],
@@ -380,6 +395,7 @@ walk(
   centralPassage,
   false,
   'Stairs, an up and a down escalator and a stairlift, by exit 8. Both passages are printed B1F, so the steps are kept on one floor. A stairlift is not a step-free route in this model.',
+  { ways: ['steps', 'escalator'] },
 );
 const passageDeMetro = area(
   'passage-de-metro',
@@ -453,7 +469,9 @@ const westEnd = area(
   ),
   [21, -152, 33, -143],
 );
-walk('west-end-steps', westPassage, westEnd, false, 'Steps down at the west end.');
+walk('west-end-steps', westPassage, westEnd, false, 'Steps down at the west end.', {
+  ways: ['steps'],
+});
 exit('exit-c2', westEnd, floors, numbered('C2'), [39, -148], { at: [32.2, -148] });
 exit('exit-c3', westEnd, floors, numbered('C3'), [15, -148], { at: [21.8, -148] });
 

@@ -5,6 +5,7 @@ import type {
   StationHubDataset,
   StationPlace,
   StationRouteFound,
+  StationRouteQuery,
   StationRouteStep,
 } from '@senkiro/contracts';
 import {
@@ -20,7 +21,7 @@ import { buildIndoorGraph } from '../graph/build.ts';
 import { langTag, nameText, t } from '../i18n.ts';
 import { floorForLevelParam, floorsTopDown, levelParamForFloor } from '../plan2d/layout.ts';
 import { StationPlan2D, type StationSelectionId } from '../plan2d/StationPlan2D.tsx';
-import { findStationRoute } from '../route/search.ts';
+import { findConfirmedAlternative, findStationRoute } from '../route/search.ts';
 import { platformTransfers } from '../route/transfers.ts';
 import { floorDisplayName, presentationOf } from '../scene/presentation.ts';
 import { StationSceneController } from '../scene/StationSceneController.ts';
@@ -57,6 +58,8 @@ export interface StationExplorerProps {
   onStepFreeChange?: (stepFree: boolean) => void;
   onSceneFrame?: SceneFrameListener;
   onNavigateExternalLine?: (lineId: SkId<'line'>) => void;
+  /** Lines the host can open; the others show their name only. Default: every line. */
+  isExternalLine?: ((lineId: SkId<'line'>) => boolean) | undefined;
   /**
    * Prefilled route (e.g. a Route-module transfer preview). When both IDs are routable
    * places of this dataset the explorer opens with that route and its steps; `stepFree`
@@ -179,6 +182,7 @@ function HubExplorer({
   stepFree: stepFreeProp,
   onStepFreeChange,
   onNavigateExternalLine,
+  isExternalLine,
   onSceneFrame,
   routeFromId,
   routeToId,
@@ -274,20 +278,32 @@ function HubExplorer({
     (fullView ? fullView.selection : selectedId !== undefined ? selectedId : internalSelection) ??
       '',
   );
-  const route = useMemo(() => {
+  const [usual, confirmed] = useMemo(() => {
     if (!from || !to) {
-      return null;
+      return [null, null];
     }
-    return findStationRoute(graph, {
+    const query: StationRouteQuery = {
       complexId: dataset.complex.id,
       fromPlaceId: from as SkId<'place'>,
       toPlaceId: to as SkId<'place'>,
       mode: stepFree ? 'step_free' : 'standard',
-    });
+    };
+    const result = findStationRoute(graph, query);
+    return [
+      result,
+      stepFree && result.reachable && result.unconfirmedStepFreeCount > 0
+        ? findConfirmedAlternative(graph, query)
+        : null,
+    ];
   }, [dataset.complex.id, from, to, stepFree, graph]);
+  // The pair whose fully confirmed way the user asked to see; another pair starts afresh.
+  const pair = JSON.stringify([from, to]);
+  const [confirmedPair, setConfirmedPair] = useState<string | null>(null);
+  const showsConfirmed = confirmed !== null && confirmedPair === pair;
+  const route = showsConfirmed ? confirmed : usual;
   const found = route?.reachable ? route : null;
   // A round trip through another route can recompute the same preview path.
-  const routeKey = JSON.stringify([from, to, stepFree]);
+  const routeKey = JSON.stringify([from, to, stepFree, showsConfirmed]);
   const focused =
     routeFocus?.routeKey === routeKey && routeFocus.floor === floor
       ? found?.steps[routeFocus.step.index]
@@ -669,6 +685,19 @@ function HubExplorer({
               locale={locale}
               active={activeStep?.index ?? (activePlanStep ? activePlanStep.index : null)}
               stepFree={stepFree}
+              confirmedWay={
+                usual?.reachable && confirmed
+                  ? {
+                      usual,
+                      confirmed,
+                      showing: showsConfirmed,
+                      onToggle: () => {
+                        setRouteFocus(null);
+                        setConfirmedPair(showsConfirmed ? null : pair);
+                      },
+                    }
+                  : undefined
+              }
               onStep={navigateToStep}
             />
           </fieldset>
@@ -683,6 +712,7 @@ function HubExplorer({
             onFrom={place && canRouteFrom(place) ? () => setEndpoint(place, 'from') : undefined}
             onTo={place && canRouteFrom(place) ? () => setEndpoint(place, 'to') : undefined}
             onNavigateExternalLine={onNavigateExternalLine}
+            isExternalLine={isExternalLine}
             transfers={transfers}
             onSelectFacility={selectFacility}
           />

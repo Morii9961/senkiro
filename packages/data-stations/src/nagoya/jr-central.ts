@@ -170,9 +170,13 @@ export const taikoSouthHall = area(
   [36, 30, 50, 38],
 );
 const ramp = 'Steps with a ramp beside them.';
-walk('jr-central-north-central-north', northPassage, centralNorthHall, true, ramp);
+walk('jr-central-north-central-north', northPassage, centralNorthHall, true, ramp, {
+  ways: ['steps', 'ramp'],
+});
 walk('jr-central-central-hall-passage', centralHall, centralPassage);
-walk('jr-central-south-taiko', southPassage, taikoSouthHall, true, ramp);
+walk('jr-central-south-taiko', southPassage, taikoSouthHall, true, ramp, {
+  ways: ['steps', 'ramp'],
+});
 
 gate(
   'jr-central-sakuradori-gate',
@@ -343,6 +347,7 @@ walk(
   shinkansenNorth,
   true,
   'An escalator, steps and a ramp join the gate hall to the higher concourse.',
+  { ways: ['escalator', 'steps', 'ramp'] },
 );
 walk(
   'shinkansen-south-hall-concourse',

@@ -125,8 +125,111 @@ def bogie_beam(car, sign, label):
     return x, b, m.emit("bogie_" + ("rear" if sign < 0 else "front"), (x, 0, 0))
 
 
+def bogie_bolster(car, sign, label):
+    """Bolster bogie with single-link axle guidance: arched side frame, axle-box springs in the frame ends,
+    a drag link from the bolster bracket on one side of the centre. Written for 1435 mm gauge."""
+    from kit import rounded
+    spec = car["bogies"]
+    x = spec["centers"][0 if sign < 0 else 1]
+    b, r = spec["wheelbase"] / 2, spec["wheel"] / 2
+    zf = spec.get("frameZ", 1.02)
+    m = Batch()
+    # Cross beams, bolster, centre pivot, traction gear.
+    for d in BOTH:
+        m.rod("bogie", (x + d * .27, .56, -zf), (x + d * .27, .56, zf), .080, 28)
+    m.box("bogie", x, .735, 0, .46, .17, 2 * zf + .10, .04, 4)
+    m.rod("bogie", (x, .80, 0), (x, .90, 0), .17, 32)
+    for s in BOTH:
+        z = s * zf
+        # Pressed side frame: low in the middle, horns raised over both axles.
+        half = [(0, .655), (.40, .655), (.62, .70), (b - .20, .765), (b + .20, .775), (b + .245, .74), (b + .245, .655), (b + .19, .635), (b - .19, .625), (.60, .50), (.42, .455), (0, .455)]
+        pts = half + [(-u, y) for u, y in half[::-1][1:-1]]
+        loop = rounded([(x + u, y, 0) for u, y in pts] + [(x + pts[0][0], pts[0][1], 0)], .045, 5)[:-1]
+        rows = [[(p[0], p[1], z + s * t) for p in loop] for t in (-.080, .080)]
+        inner = [[(x + (p[0] - x) * .993, .63 + (p[1] - .63) * .94, z + s * t) for p in loop] for t in (-.090, .090)]
+        m.join("bogie", rows[0], rows[1])
+        for a, c in zip(rows, inner):
+            m.join("bogie", a, c)
+            m.face("bogie", c)
+        # Air spring between bolster end and body, tucked under the sill.
+        m.lathe("rubber", (x, .655, z), (0, 1, 0), [(0, .19), (.012, .235), (.045, .258), (.095, .262), (.135, .245), (.155, .21), (.165, .21)], 44)
+        m.lathe("bogie", (x, .82, z), (0, 1, 0), [(0, .262), (.014, .262), (.016, .22), (.05, .22)], 40)
+        out = z + s * .115
+        # Bolster bracket reaching down outside the frame, and the drag link running to the frame lug.
+        # "outer": towards the car end on both sides, otherwise the same hand on each side of the bogie.
+        side = spec.get("linkSide", 1)
+        q = sign if side == "outer" else side * s
+        tan = spec.get("bracket", "bogie")
+
+        def cast(pts, r):
+            """Flanged casting outside the frame, outline in bogie coordinates."""
+            loop = rounded([(x + q * a, b, 0) for a, b in pts] + [(x + q * pts[0][0], pts[0][1], 0)], r, 5)[:-1]
+            cx, cy = sum(p[0] for p in loop) / len(loop), sum(p[1] for p in loop) / len(loop)
+            m.solid(tan, *[[(p[0], p[1], out + s * t) for p in loop] for t in (-.02, .030)])
+            rim = [[(cx + (p[0] - cx) * k, cy + (p[1] - cy) * k, out + s * t) for p in loop] for k, t in ((1, .030), (1, .048), (.88, .048), (.88, .030))]
+            for a, c in zip(rim, rim[1:]):
+                m.join(tan, a, c)
+        cast([(.20, .86), (.56, .86), (.41, .50), (.385, .455), (.30, .455), (.275, .50)], .035)
+        cast([(.14, .82), (-.13, .82), (-.22, .77), (-.42, .52), (-.435, .46), (-.345, .445), (-.30, .50), (-.16, .65), (-.09, .68), (.11, .69)], .030)
+        # Folded bearer above the bracket, stiffened with gussets.
+        m.box(tan, x + q * .38, .885, z + s * .06, .47, .035, .20, .008)
+        for i in range(5):
+            m.solid(tan, *[[(x + q * (.18 + i * .10) + a, b, z + s * t) for a, b in ((-.035, .87), (.035, .87), (0, .815))] for t in (.150, .162)])
+        link = .490
+        m.rod(tan, (x + q * .345, link, out + s * .070), (x - q * .385, link, out + s * .070), .030, 20)
+        for u in (x + q * .345, x - q * .385):
+            m.rod("rubber", (u, link, out + s * .012), (u, link, out + s * .100), .050, 26)
+            m.rod(tan, (u, link, out + s * .100), (u, link, out + s * .114), .040, 22)
+            m.rod("bogie", (u, link, out + s * .114), (u, link, out + s * .126), .020, 6)
+        # Lateral damper bracket and the height-control rod.
+        m.box("bogie", x, .40, z, .62, .045, .12, .012, 3)
+        m.rod("cast", (x - q * .02, .58, out + s * .02), (x - q * .02, .86, out + s * .02), .011, 12)
+        for d in BOTH:
+            u = x + b * d
+            # Spring pot, axle box with ribbed cover, link down to the frame.
+            m.rod("bogie", (u, .60, z), (u, .765, z), .125, 32)
+            m.rod("rubber", (u, .555, z), (u, .605, z), .112, 28)
+            m.box("bogie", u, .525, z, .285, .070, .215, .020, 4)
+            # Spring casing above the box; round cover on a square flange.
+            m.box("bogie", u, .765, z + s * .012, .335, .225, .245, .022, 4)
+            m.box("bogie", u, .871, z + s * .012, .355, .018, .262, .006)
+            m.box("bogie", u, r + .010, z, .285, .275, .250, .030, 4)
+            m.lathe(tan, (u, r, z + s * .120), (0, 0, s), [(0, .135), (.018, .135), (.024, .128), (.030, .112), (.100, .108), (.112, .100), (.118, .082), (.112, .076), (.112, .0)], 40)
+            for i in range(4):
+                a = i * pi / 2 + pi / 4
+                m.rod("cast", (u + .158 * cos(a), r + .010 + .150 * sin(a), z + s * .120), (u + .158 * cos(a), r + .010 + .150 * sin(a), z + s * .136), .012, 6)
+            # Single link towards the centre of the bogie.
+            e = u - d * .47
+            m.rod("bogie", (u - d * .10, r - .035, z + s * .055), (e, r - .035, z + s * .055), .034, 20)
+            for v in (u - d * .13, e):
+                m.rod("rubber", (v, r - .035, z + s * .005), (v, r - .035, z + s * .105), .058, 26)
+                m.rod("bogie", (v, r - .035, z + s * .105), (v, r - .035, z + s * .118), .020, 6)
+            m.solid("bogie", *[[(e + a, y, z + s * t) for a, y in ((-.075, .60), (.075, .60), (.045, r - .085), (-.045, r - .085))] for t in (-.045, .010)])
+            m.box("bogie", u, .345, z, .20, .045, .16, .012, 3)
+            # Tread brake: unit on the frame, hanger, shoe on the wheel.
+            w = u - d * (r + .075)
+            zt = .752
+            m.box("bogie", w - d * .075, .50, s * zt, .18, .20, .20, .03, 3)
+            m.box("bogie", w + d * .005, .56, s * zt, .05, .30, .07, .012, 3)
+            m.solid("graphite", *[[(u - d * (r + g) * cos(t), r + (r + g) * sin(t), s * k)
+                                   for g, t in [(.006, j * .09) for j in range(-3, 4)] + [(.045, j * .09) for j in range(3, -4, -1)]]
+                                  for k in (.695, .785)])
+            m.tube("rubber", [(u + d * .05, r + .06, z + s * .13), (u + d * .19, r + .16, z + s * .14), (u + d * .25, .60, z + s * .10), (u + d * .24, .74, z + s * .02)], .010, 8)
+    if spec.get("motors", True):
+        for d in BOTH:
+            u = x + d * (b - .37)
+            m.rod("service", (u, .46, -.40), (u, .46, .34), .225, 36)
+            for i in range(9):
+                m.rod("graphite", (u, .46, -.34 + i * .075), (u, .46, -.315 + i * .075), .235, 36)
+            m.rod("bogie", (x + d * b, r, .37), (x + d * b, r, .52), .23, 32)
+            m.rod("bogie", (u, .46, .37), (u, .46, .52), .14, 28)
+    return x, b, m.emit("bogie_" + ("rear" if sign < 0 else "front"), (x, 0, 0))
+
+
 def wheelsets(car, x, b, label, pivot):
     r = car["bogies"].get("wheel", .86) / 2
+    if car["bogies"].get("gauge", 1.067) != 1.067:
+        return wheelsets_wide(car, x, b, label, pivot, r, (car["bogies"]["gauge"] - 1.067) / 2)
     for d in BOTH:
         w = Batch()
         u = x + d * b
@@ -140,6 +243,24 @@ def wheelsets(car, x, b, label, pivot):
                 a = i * pi / 6
                 w.rod("graphite", (u + .237 * cos(a), r + .237 * sin(a), s * .656),
                       (u + .237 * cos(a), r + .237 * sin(a), s * .662), .014, 10)
+        w.emit("wheelset_" + label + str(d + 2), (u, r, 0), pivot)
+
+
+def wheelsets_wide(car, x, b, label, pivot, r, shift):
+    """Same wheel profile on a wider gauge; the axle ends stay inside the axle boxes."""
+    for d in BOTH:
+        w = Batch()
+        u = x + d * b
+        end = car["bogies"].get("frameZ", 1.02) + .02
+        w.rod("graphite", (u, r, -end), (u, r, end), .082, 32)
+        w.rod("graphite", (u, r, -.70), (u, r, .70), .098, 32)
+        for s in BOTH:
+            # Plain rolled wheel for tread brakes: flange, bright tread, dished web, hub.
+            k, z = car["bogies"].get("wheelMaterial", "cast"), .496 + shift
+            w.lathe("inox", (u, r, s * z), (0, 0, s), [(0, r - .06), (0, r + .018), (.010, r + .027), (.022, r + .022), (.034, r + .003), (.118, r - .002), (.125, r - .008), (.125, r - .02)], 72)
+            for lift, turn, web in ((.126, 1, [(0, r - .012), (0, r - .066), (-.012, r - .078), (-.048, r - .105), (-.066, .24), (-.050, .165), (-.022, .135), (.010, .128), (.030, .122), (.030, .02)]),
+                                    (-.001, -1, [(0, r - .01), (0, r - .060), (-.012, r - .072), (-.034, r - .10), (-.026, .22), (-.010, .16), (.014, .13), (.020, .12), (.020, .02)])):
+                w.lathe(k, (u, r, s * (z + lift)), (0, 0, s * turn), web, 72)
         w.emit("wheelset_" + label + str(d + 2), (u, r, 0), pivot)
 
 
@@ -172,7 +293,16 @@ def cabinet(m, s, x, w, h, z, n, vent, body="service"):
                       (x + .4, y, s * (z - .115))], .021)
 
 
-def tank(m, x0, x1, y, z, r, pipe=True):
+def tank(m, x0, x1, y, z, r, pipe=True, k=None):
+    if k:
+        # Painted reservoir with dished ends on two straps.
+        m.lathe(k, (x0, y, z), (1, 0, 0), [(0, .02), (.012, r * .55), (.035, r * .85), (.075, r), (x1 - x0 - .075, r), (x1 - x0 - .035, r * .85), (x1 - x0 - .012, r * .55), (x1 - x0, .02)], 44)
+        for x in (x0 + .24, x1 - .24):
+            m.rod("graphite", (x - .02, y, z), (x + .02, y, z), r + .006, 40)
+            m.box("graphite", x, y + r + .06, z, .05, .16, .12, .006)
+        m.rod("cast", (x0 + .55 * (x1 - x0), y - r - .10, z), (x0 + .55 * (x1 - x0), y - r + .01, z), .022, 16)
+        m.box("cast", x0 + .55 * (x1 - x0), y - r - .09, z, .09, .05, .07, .01)
+        return
     m.rod("graphite", (x0, y, z), (x1, y, z), r, 40)
     for x in (x0 + .184, x1 - .183):
         m.rod("cast", (x, y, z), (x + .063, y, z), r + .013, 40)
@@ -243,7 +373,7 @@ def grille_box(m, side, x, w, h, z, top=.80, tray=0, paint="service", rows=6, co
 
 
 FITTINGS = {"fanBox": louvre_box, "cables": cable_tray, "grilleBox": grille_box}
-BOGIES = {"coil": bogie, "beam": bogie_beam}
+BOGIES = {"coil": bogie, "beam": bogie_beam, "bolster": bogie_bolster}
 
 
 def build(car):

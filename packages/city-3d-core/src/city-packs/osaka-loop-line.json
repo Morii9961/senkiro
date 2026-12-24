@@ -1,0 +1,665 @@
+{
+  "schemaVersion": 1,
+  "cityId": "osaka-loop-line",
+  "displayName": {
+    "ja": "大阪環状線 全周",
+    "en": "Osaka Loop Line, Full Loop"
+  },
+  "epsgZone": 6674,
+  "originLonLat": [135.49498, 34.7025],
+  "bboxWgs84": {
+    "west": 135.452,
+    "south": 34.638,
+    "east": 135.545,
+    "north": 34.714
+  },
+  "tileSizeM": 256,
+  "verticalDatum": {
+    "target": "orthometric_tp",
+    "geoidModel": "JPGEO2024",
+    "geoidAttributionId": "gsi-jpgeo2024"
+  },
+  "sourceSnapshot": {
+    "plateauCatalogApiUrl": "https://api.plateauview.mlit.go.jp/datacatalog/plateau-datasets",
+    "retrievedAt": "2026-12-24"
+  },
+  "plateauDatasets": [
+    {
+      "catalogId": "27102_bldg_lod2",
+      "name": "建築物モデル（都島区）",
+      "municipalityCode": "27102",
+      "featureType": "bldg",
+      "lod": "2",
+      "year": 2025,
+      "specVersion": "5.0",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/f6/438555-e27f-4fb7-bce3-7a11906ce06a/27100_osaka-shi_city_2025_citygml_1_op_bldg_3dtiles_27102_miyakojima-ku_lod2/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/27100-latest/citygml.zip",
+      "attributionId": "plateau-27100-2025"
+    },
+    {
+      "catalogId": "27103_bldg_lod2",
+      "name": "建築物モデル（福島区）",
+      "municipalityCode": "27103",
+      "featureType": "bldg",
+      "lod": "2",
+      "year": 2025,
+      "specVersion": "5.0",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/72/90e183-bf4b-463e-b8d9-11936f32d256/27100_osaka-shi_city_2025_citygml_1_op_bldg_3dtiles_27103_fukushima-ku_lod2/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/27100-latest/citygml.zip",
+      "attributionId": "plateau-27100-2025"
+    },
+    {
+      "catalogId": "27104_bldg_lod2",
+      "name": "建築物モデル（此花区）",
+      "municipalityCode": "27104",
+      "featureType": "bldg",
+      "lod": "2",
+      "year": 2025,
+      "specVersion": "5.0",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/1b/2acef6-47d7-46b1-a391-050836fe0a96/27100_osaka-shi_city_2025_citygml_1_op_bldg_3dtiles_27104_konohana-ku_lod2/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/27100-latest/citygml.zip",
+      "attributionId": "plateau-27100-2025"
+    },
+    {
+      "catalogId": "27106_bldg_lod2",
+      "name": "建築物モデル（西区）",
+      "municipalityCode": "27106",
+      "featureType": "bldg",
+      "lod": "2",
+      "year": 2025,
+      "specVersion": "5.0",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/32/6117a6-a930-4fe1-bce2-7cbdddc6c52f/27100_osaka-shi_city_2025_citygml_1_op_bldg_3dtiles_27106_nishi-ku_lod2/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/27100-latest/citygml.zip",
+      "attributionId": "plateau-27100-2025"
+    },
+    {
+      "catalogId": "27107_bldg_lod1",
+      "name": "建築物モデル（港区）",
+      "municipalityCode": "27107",
+      "featureType": "bldg",
+      "lod": "1",
+      "year": 2025,
+      "specVersion": "5.0",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/58/e2ff4e-4afe-40d9-97ff-f12371127bb9/27100_osaka-shi_city_2025_citygml_1_op_bldg_3dtiles_27107_minato-ku_lod1/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/27100-latest/citygml.zip",
+      "attributionId": "plateau-27100-2025"
+    },
+    {
+      "catalogId": "27108_bldg_lod1",
+      "name": "建築物モデル（大正区）",
+      "municipalityCode": "27108",
+      "featureType": "bldg",
+      "lod": "1",
+      "year": 2025,
+      "specVersion": "5.0",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/06/2458e8-5ace-4b51-9f99-c4a048852a11/27100_osaka-shi_city_2025_citygml_1_op_bldg_3dtiles_27108_taisho-ku_lod1/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/27100-latest/citygml.zip",
+      "attributionId": "plateau-27100-2025"
+    },
+    {
+      "catalogId": "27109_bldg_lod1",
+      "name": "建築物モデル（天王寺区）",
+      "municipalityCode": "27109",
+      "featureType": "bldg",
+      "lod": "1",
+      "year": 2025,
+      "specVersion": "5.0",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/84/435ce6-00dd-47fe-87db-19958af5a6ac/27100_osaka-shi_city_2025_citygml_1_op_bldg_3dtiles_27109_tennoji-ku_lod1/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/27100-latest/citygml.zip",
+      "attributionId": "plateau-27100-2025"
+    },
+    {
+      "catalogId": "27111_bldg_lod2",
+      "name": "建築物モデル（浪速区）",
+      "municipalityCode": "27111",
+      "featureType": "bldg",
+      "lod": "2",
+      "year": 2025,
+      "specVersion": "5.0",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/32/d6ef51-5aac-4519-a690-aea78e8bd039/27100_osaka-shi_city_2025_citygml_1_op_bldg_3dtiles_27111_naniwa-ku_lod2/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/27100-latest/citygml.zip",
+      "attributionId": "plateau-27100-2025"
+    },
+    {
+      "catalogId": "27115_bldg_lod2",
+      "name": "建築物モデル（東成区）",
+      "municipalityCode": "27115",
+      "featureType": "bldg",
+      "lod": "2",
+      "year": 2025,
+      "specVersion": "5.0",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/62/c35aea-229b-4345-9535-7d9f9146d433/27100_osaka-shi_city_2025_citygml_1_op_bldg_3dtiles_27115_higashinari-ku_lod2/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/27100-latest/citygml.zip",
+      "attributionId": "plateau-27100-2025"
+    },
+    {
+      "catalogId": "27116_bldg_lod1",
+      "name": "建築物モデル（生野区）",
+      "municipalityCode": "27116",
+      "featureType": "bldg",
+      "lod": "1",
+      "year": 2025,
+      "specVersion": "5.0",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/4a/9f6675-d430-4170-8a40-df8308ee9984/27100_osaka-shi_city_2025_citygml_1_op_bldg_3dtiles_27116_ikuno-ku_lod1/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/27100-latest/citygml.zip",
+      "attributionId": "plateau-27100-2025"
+    },
+    {
+      "catalogId": "27118_bldg_lod2",
+      "name": "建築物モデル（城東区）",
+      "municipalityCode": "27118",
+      "featureType": "bldg",
+      "lod": "2",
+      "year": 2025,
+      "specVersion": "5.0",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/02/821890-fea9-4a5b-b480-6e14102b6eb0/27100_osaka-shi_city_2025_citygml_1_op_bldg_3dtiles_27118_joto-ku_lod2/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/27100-latest/citygml.zip",
+      "attributionId": "plateau-27100-2025"
+    },
+    {
+      "catalogId": "27119_bldg_lod1",
+      "name": "建築物モデル（阿倍野区）",
+      "municipalityCode": "27119",
+      "featureType": "bldg",
+      "lod": "1",
+      "year": 2025,
+      "specVersion": "5.0",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/43/2982ec-f91c-4d81-a70f-d13c997f520a/27100_osaka-shi_city_2025_citygml_1_op_bldg_3dtiles_27119_abeno-ku_lod1/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/27100-latest/citygml.zip",
+      "attributionId": "plateau-27100-2025"
+    },
+    {
+      "catalogId": "27121_bldg_lod1",
+      "name": "建築物モデル（東住吉区）",
+      "municipalityCode": "27121",
+      "featureType": "bldg",
+      "lod": "1",
+      "year": 2025,
+      "specVersion": "5.0",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/e6/22e19a-e2d1-4334-8b5c-85eb5401c0ce/27100_osaka-shi_city_2025_citygml_1_op_bldg_3dtiles_27121_higashisumiyoshi-ku_lod1/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/27100-latest/citygml.zip",
+      "attributionId": "plateau-27100-2025"
+    },
+    {
+      "catalogId": "27122_bldg_lod1",
+      "name": "建築物モデル（西成区）",
+      "municipalityCode": "27122",
+      "featureType": "bldg",
+      "lod": "1",
+      "year": 2025,
+      "specVersion": "5.0",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/33/62510b-6c6f-4937-94d4-777874906ac8/27100_osaka-shi_city_2025_citygml_1_op_bldg_3dtiles_27122_nishinari-ku_lod1/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/27100-latest/citygml.zip",
+      "attributionId": "plateau-27100-2025"
+    },
+    {
+      "catalogId": "27127_bldg_lod2",
+      "name": "建築物モデル（北区）",
+      "municipalityCode": "27127",
+      "featureType": "bldg",
+      "lod": "2",
+      "year": 2025,
+      "specVersion": "5.0",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/92/1459fa-4102-4cfe-a56f-6fe5c7764178/27100_osaka-shi_city_2025_citygml_1_op_bldg_3dtiles_27127_kita-ku_lod2/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/27100-latest/citygml.zip",
+      "attributionId": "plateau-27100-2025"
+    },
+    {
+      "catalogId": "27127_bldg_lod3",
+      "name": "建築物モデル（北区）",
+      "municipalityCode": "27127",
+      "featureType": "bldg",
+      "lod": "3",
+      "year": 2025,
+      "specVersion": "5.0",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/cf/c419c0-bee1-4810-b9ae-529bafd07124/27100_osaka-shi_city_2025_citygml_1_op_bldg_3dtiles_27127_kita-ku_lod3/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/27100-latest/citygml.zip",
+      "attributionId": "plateau-27100-2025"
+    },
+    {
+      "catalogId": "27128_bldg_lod2",
+      "name": "建築物モデル（中央区）",
+      "municipalityCode": "27128",
+      "featureType": "bldg",
+      "lod": "2",
+      "year": 2025,
+      "specVersion": "5.0",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/6b/bea10b-2d85-46e6-8786-4ef504aeeb28/27100_osaka-shi_city_2025_citygml_1_op_bldg_3dtiles_27128_chuo-ku_lod2/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/27100-latest/citygml.zip",
+      "attributionId": "plateau-27100-2025"
+    },
+    {
+      "catalogId": "27128_bldg_lod3",
+      "name": "建築物モデル（中央区）",
+      "municipalityCode": "27128",
+      "featureType": "bldg",
+      "lod": "3",
+      "year": 2025,
+      "specVersion": "5.0",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/8b/99ba46-8479-4392-aecb-bf5e98e23987/27100_osaka-shi_city_2025_citygml_1_op_bldg_3dtiles_27128_chuo-ku_lod3/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/27100-latest/citygml.zip",
+      "attributionId": "plateau-27100-2025"
+    },
+    {
+      "catalogId": "27100_tran_lod3",
+      "name": "交通（道路）モデル（大阪市）",
+      "municipalityCode": "27100",
+      "featureType": "tran",
+      "lod": "3",
+      "year": 2025,
+      "specVersion": "5.0",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/e8/d32287-d29d-4d20-ac8e-fb48594d42fc/27100_osaka-shi_city_2025_citygml_1_op_tran_3dtiles_lod3/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/27100-latest/citygml.zip",
+      "attributionId": "plateau-27100-2025"
+    },
+    {
+      "catalogId": "27100_frn_lod3",
+      "name": "都市設備モデル（大阪市）",
+      "municipalityCode": "27100",
+      "featureType": "frn",
+      "lod": "3",
+      "year": 2025,
+      "specVersion": "5.0",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/b4/2b8936-3fcb-4980-86c8-0aa2dd502797/27100_osaka-shi_city_2025_citygml_1_op_frn_3dtiles_lod3/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/27100-latest/citygml.zip",
+      "attributionId": "plateau-27100-2025"
+    },
+    {
+      "catalogId": "27100_veg_SolitaryVegetationObject_lod3",
+      "name": "植生モデル 単独木（大阪市）",
+      "municipalityCode": "27100",
+      "featureType": "veg",
+      "lod": "3",
+      "year": 2025,
+      "specVersion": "5.0",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/23/fd02f7-cc1e-476c-8c7d-01dce94cb9bb/27100_osaka-shi_city_2025_citygml_1_op_veg_SolitaryVegetationObject_3dtiles_lod3/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/27100-latest/citygml.zip",
+      "attributionId": "plateau-27100-2025"
+    }
+  ],
+  "osmSources": [
+    {
+      "id": "osm-geofabrik-kansai",
+      "kind": "geofabrik-pbf",
+      "url": "https://download.geofabrik.de/asia/japan/kansai/kansai-latest.osm.pbf",
+      "layers": [
+        "roads",
+        "crosswalks",
+        "curbs",
+        "sidewalks",
+        "railways",
+        "trees",
+        "streetlights",
+        "street_furniture",
+        "water"
+      ],
+      "attributionId": "osm-odbl"
+    }
+  ],
+  "gsiDemSources": [
+    {
+      "id": "gsi-dem5a-png",
+      "product": "dem5a",
+      "tileUrlTemplate": "https://cyberjapandata.gsi.go.jp/xyz/dem5a_png/{z}/{x}/{y}.png",
+      "zoom": 15,
+      "encoding": "gsi-elevation-png-0.01m",
+      "priority": 1,
+      "attributionId": "gsi-dem5a"
+    },
+    {
+      "id": "gsi-dem10b-png",
+      "product": "dem10b",
+      "tileUrlTemplate": "https://cyberjapandata.gsi.go.jp/xyz/dem_png/{z}/{x}/{y}.png",
+      "zoom": 14,
+      "encoding": "gsi-elevation-png-0.01m",
+      "priority": 2,
+      "attributionId": "gsi-dem10b"
+    }
+  ],
+  "gsiOrthoSource": {
+    "id": "gsi-seamlessphoto",
+    "tileUrlTemplate": "https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/{z}/{x}/{y}.jpg",
+    "zoom": 18,
+    "attributionId": "gsi-seamlessphoto"
+  },
+  "railCorridors": [
+    {
+      "corridorId": "jr-osaka-loop",
+      "name": {
+        "ja": "JR大阪環状線 全周",
+        "en": "JR Osaka Loop Line, Full Loop"
+      },
+      "lineRefs": ["sk:line:kansai:jr-west-loop"],
+      "anchorSequence": [
+        "osaka",
+        "temma",
+        "sakuranomiya",
+        "kyobashi",
+        "osakajokoen",
+        "morinomiya",
+        "tamatsukuri",
+        "tsuruhashi",
+        "momodani",
+        "teradacho",
+        "tennoji",
+        "shin-imamiya",
+        "imamiya",
+        "ashiharabashi",
+        "taisho",
+        "bentencho",
+        "nishikujo",
+        "noda",
+        "fukushima",
+        "osaka"
+      ],
+      "bufferM": 600
+    }
+  ],
+  "hubs": [
+    {
+      "hubId": "osaka",
+      "name": {
+        "ja": "大阪",
+        "en": "Osaka"
+      },
+      "lonLat": [135.49498, 34.7025],
+      "radiusM": 700
+    },
+    {
+      "hubId": "kyobashi",
+      "name": {
+        "ja": "京橋",
+        "en": "Kyobashi"
+      },
+      "lonLat": [135.53409, 34.69601],
+      "radiusM": 700
+    },
+    {
+      "hubId": "tennoji",
+      "name": {
+        "ja": "天王寺",
+        "en": "Tennoji"
+      },
+      "lonLat": [135.51562, 34.64675],
+      "radiusM": 700
+    }
+  ],
+  "stationHeroAnchors": [
+    {
+      "anchorId": "osaka",
+      "stationRef": "sk:station:kansai:jr-west-osaka",
+      "name": {
+        "ja": "大阪",
+        "en": "Osaka"
+      },
+      "lonLat": [135.49498, 34.7025],
+      "coordinateAttributionId": "mlit-ksj-n02-25"
+    },
+    {
+      "anchorId": "temma",
+      "stationRef": "sk:station:kansai:jr-west-ksj-007051",
+      "name": {
+        "ja": "天満",
+        "en": "Temma"
+      },
+      "lonLat": [135.51237, 34.70494],
+      "coordinateAttributionId": "mlit-ksj-n02-25"
+    },
+    {
+      "anchorId": "sakuranomiya",
+      "stationRef": "sk:station:kansai:jr-west-ksj-007050",
+      "name": {
+        "ja": "桜ノ宮",
+        "en": "Sakuranomiya"
+      },
+      "lonLat": [135.52095, 34.70504],
+      "coordinateAttributionId": "mlit-ksj-n02-25"
+    },
+    {
+      "anchorId": "kyobashi",
+      "stationRef": "sk:station:kansai:jr-west-kyobashi",
+      "name": {
+        "ja": "京橋",
+        "en": "Kyobashi"
+      },
+      "lonLat": [135.53409, 34.69601],
+      "coordinateAttributionId": "mlit-ksj-n02-25"
+    },
+    {
+      "anchorId": "osakajokoen",
+      "stationRef": "sk:station:kansai:jr-west-ksj-007164",
+      "name": {
+        "ja": "大阪城公園",
+        "en": "Osakajokoen"
+      },
+      "lonLat": [135.53438, 34.68784],
+      "coordinateAttributionId": "mlit-ksj-n02-25"
+    },
+    {
+      "anchorId": "morinomiya",
+      "stationRef": "sk:station:kansai:jr-west-ksj-007202",
+      "name": {
+        "ja": "森ノ宮",
+        "en": "Morinomiya"
+      },
+      "lonLat": [135.53402, 34.68046],
+      "coordinateAttributionId": "mlit-ksj-n02-25"
+    },
+    {
+      "anchorId": "tamatsukuri",
+      "stationRef": "sk:station:kansai:jr-west-ksj-007260",
+      "name": {
+        "ja": "玉造",
+        "en": "Tamatsukuri"
+      },
+      "lonLat": [135.53287, 34.67352],
+      "coordinateAttributionId": "mlit-ksj-n02-25"
+    },
+    {
+      "anchorId": "tsuruhashi",
+      "stationRef": "sk:station:kansai:jr-west-ksj-007330",
+      "name": {
+        "ja": "鶴橋",
+        "en": "Tsuruhashi"
+      },
+      "lonLat": [135.53037, 34.66575],
+      "coordinateAttributionId": "mlit-ksj-n02-25"
+    },
+    {
+      "anchorId": "momodani",
+      "stationRef": "sk:station:kansai:jr-west-ksj-007380",
+      "name": {
+        "ja": "桃谷",
+        "en": "Momodani"
+      },
+      "lonLat": [135.528, 34.65853],
+      "coordinateAttributionId": "mlit-ksj-n02-25"
+    },
+    {
+      "anchorId": "teradacho",
+      "stationRef": "sk:station:kansai:jr-west-ksj-007434",
+      "name": {
+        "ja": "寺田町",
+        "en": "Teradacho"
+      },
+      "lonLat": [135.5236, 34.64794],
+      "coordinateAttributionId": "mlit-ksj-n02-25"
+    },
+    {
+      "anchorId": "tennoji",
+      "stationRef": "sk:station:kansai:jr-west-tennoji",
+      "name": {
+        "ja": "天王寺",
+        "en": "Tennoji"
+      },
+      "lonLat": [135.51562, 34.64675],
+      "coordinateAttributionId": "mlit-ksj-n02-25"
+    },
+    {
+      "anchorId": "shin-imamiya",
+      "stationRef": "sk:station:kansai:jr-west-ksj-007423",
+      "name": {
+        "ja": "新今宮",
+        "en": "Shin-Imamiya"
+      },
+      "lonLat": [135.50179, 34.64991],
+      "coordinateAttributionId": "mlit-ksj-n02-25"
+    },
+    {
+      "anchorId": "imamiya",
+      "stationRef": "sk:station:kansai:jr-west-ksj-007407",
+      "name": {
+        "ja": "今宮",
+        "en": "Imamiya"
+      },
+      "lonLat": [135.49266, 34.65403],
+      "coordinateAttributionId": "mlit-ksj-n02-25"
+    },
+    {
+      "anchorId": "ashiharabashi",
+      "stationRef": "sk:station:kansai:jr-west-ksj-007379",
+      "name": {
+        "ja": "芦原橋",
+        "en": "Ashiharabashi"
+      },
+      "lonLat": [135.48919, 34.65858],
+      "coordinateAttributionId": "mlit-ksj-n02-25"
+    },
+    {
+      "anchorId": "taisho",
+      "stationRef": "sk:station:kansai:jr-west-ksj-007327",
+      "name": {
+        "ja": "大正",
+        "en": "Taisho"
+      },
+      "lonLat": [135.48, 34.66552],
+      "coordinateAttributionId": "mlit-ksj-n02-25"
+    },
+    {
+      "anchorId": "bentencho",
+      "stationRef": "sk:station:kansai:jr-west-ksj-007285",
+      "name": {
+        "ja": "弁天町",
+        "en": "Bentencho"
+      },
+      "lonLat": [135.46198, 34.67003],
+      "coordinateAttributionId": "mlit-ksj-n02-25"
+    },
+    {
+      "anchorId": "nishikujo",
+      "stationRef": "sk:station:kansai:jr-west-ksj-007187",
+      "name": {
+        "ja": "西九条",
+        "en": "Nishikujo"
+      },
+      "lonLat": [135.46694, 34.68279],
+      "coordinateAttributionId": "mlit-ksj-n02-25"
+    },
+    {
+      "anchorId": "noda",
+      "stationRef": "sk:station:kansai:jr-west-ksj-007159",
+      "name": {
+        "ja": "野田",
+        "en": "Noda"
+      },
+      "lonLat": [135.47493, 34.68894],
+      "coordinateAttributionId": "mlit-ksj-n02-25"
+    },
+    {
+      "anchorId": "fukushima",
+      "stationRef": "sk:station:kansai:jr-west-ksj-007091",
+      "name": {
+        "ja": "福島",
+        "en": "Fukushima"
+      },
+      "lonLat": [135.48658, 34.69718],
+      "coordinateAttributionId": "mlit-ksj-n02-25"
+    }
+  ],
+  "attributions": [
+    {
+      "id": "plateau-27100-2025",
+      "text": "出典：3D都市モデル（Project PLATEAU）大阪市（2025年度）（国土交通省・大阪市）を加工して作成",
+      "url": "https://www.geospatial.jp/ckan/dataset/plateau-27100-osaka-shi-2025",
+      "license": "公共データ利用規約（第1.0版）/ CC BY 4.0 互換（PLATEAU Site Policy）"
+    },
+    {
+      "id": "osm-odbl",
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "id": "gsi-dem5a",
+      "text": "出典：国土地理院 地理院タイル（標高タイル・基盤地図情報数値標高モデル DEM5A）を加工して作成",
+      "url": "https://maps.gsi.go.jp/development/ichiran.html",
+      "license": "国土地理院コンテンツ利用規約（公共データ利用規約 第1.0版 準拠）"
+    },
+    {
+      "id": "gsi-dem10b",
+      "text": "出典：国土地理院 地理院タイル（標高タイル・基盤地図情報数値標高モデル DEM10B）を加工して作成",
+      "url": "https://maps.gsi.go.jp/development/ichiran.html",
+      "license": "国土地理院コンテンツ利用規約（公共データ利用規約 第1.0版 準拠）"
+    },
+    {
+      "id": "gsi-seamlessphoto",
+      "text": "出典：国土地理院 地理院タイル（全国最新写真（シームレス））",
+      "url": "https://maps.gsi.go.jp/development/ichiran.html",
+      "license": "国土地理院コンテンツ利用規約（公共データ利用規約 第1.0版 準拠）"
+    },
+    {
+      "id": "gsi-jpgeo2024",
+      "text": "出典：国土地理院 ジオイド2024日本とその周辺（JPGEO2024）",
+      "url": "https://www.gsi.go.jp/buturisokuchi/grageo_reference.html",
+      "license": "基本測量成果：測量法第29条・第30条に基づく複製・使用承認が必要な場合あり"
+    },
+    {
+      "id": "mlit-ksj-n02-25",
+      "text": "出典：国土数値情報（鉄道データ N02-25）（国土交通省）を加工して作成",
+      "url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2025.html",
+      "license": "CC BY 4.0"
+    }
+  ]
+}

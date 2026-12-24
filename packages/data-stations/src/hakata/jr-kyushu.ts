@@ -107,16 +107,23 @@ const islands = [
           names('特急 直方方面', 'Limited express toward Nogata', '特急 往直方'),
         ),
       ]),
-      track('8', 'z+', [
-        service(
-          lines.sasaguri,
-          names(
-            '篠栗・新飯塚・直方方面',
-            'Toward Sasaguri, Shin-Iizuka, Nogata',
-            '往篠栗、新饭冢、直方',
+      {
+        ...track('8', 'z+', [
+          service(
+            lines.sasaguri,
+            names(
+              '篠栗・新飯塚・直方方面',
+              'Toward Sasaguri, Shin-Iizuka, Nogata',
+              '往篠栗、新饭冢、直方',
+            ),
           ),
-        ),
-      ]),
+        ]),
+        terminus: {
+          end: 'x-' as const,
+          sourceIds: [wikipedia.id],
+          note: 'Bay track, closed at the Kumamoto end. The buffer is schematic.',
+        },
+      },
     ],
   },
 ].map(({ id, z, x0, tracks, note }) => ({

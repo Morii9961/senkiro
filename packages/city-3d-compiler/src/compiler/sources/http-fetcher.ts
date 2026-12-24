@@ -14,6 +14,7 @@ export interface HttpFetcherOptions {
   /** Directory for cached responses (outside the repository). */
   readonly cacheDir: string;
   readonly concurrency?: number;
+  /** Further attempts after the first (default 3), 0.5 s apart and doubling up to 30 s. */
   readonly retries?: number;
   /** Generic client id; never personal data. */
   readonly userAgent?: string;
@@ -23,6 +24,7 @@ export interface HttpFetcherOptions {
 const DEFAULT_USER_AGENT = 'city-pack-compiler/0';
 
 const MAX_REDIRECTS = 8;
+const MAX_BACKOFF_MS = 30_000;
 
 function statusError(url: string, status: number, message: string): SourceFetchError {
   return status === 404
@@ -89,7 +91,7 @@ export class CachingHttpFetcher implements ByteFetcher {
         if (!transient || attempt >= retries) {
           throw failure;
         }
-        await new Promise((r) => setTimeout(r, 500 * 2 ** attempt));
+        await new Promise((r) => setTimeout(r, Math.min(MAX_BACKOFF_MS, 500 * 2 ** attempt)));
       }
     }
   }

@@ -87,14 +87,14 @@ const field = new TerrainField((t) => {
     heights,
   } satisfies TerrainGridData;
 });
-const compile = (xml: string) => {
+const compile = (xml: string, at = tile) => {
   const ctx = createCompileContext(config, new MemoryFetcher());
   const parsed = parseBuildings(wrap(xml)).map((b) => ({
     ...b,
     attributionId: 'src',
     datum: 'orthometric_tp' as const,
   }));
-  return compileBuildingTile(tile, projectBuildings(ctx, parsed), field);
+  return compileBuildingTile(at, projectBuildings(ctx, parsed), field);
 };
 
 describe('CityGML scanner', () => {
@@ -269,6 +269,62 @@ describe('building tiles', () => {
       }
     }
     expect(min).toBeCloseTo(32 - SKIRT_BELOW_TERRAIN_M, 2);
+  });
+
+  it('cuts a building too long for the tile margin at the tile edges, losing nothing', () => {
+    // 900 m along the easting: no tile could hold it whole (the format allows 768 m).
+    const long = box({ w: 900, d: 60, base: 90, courtyard: true });
+    const west = Math.floor((centre.e - 450) / 256);
+    const east = Math.floor((centre.e + 450) / 256);
+    let roof = 0;
+    let walls = 0;
+    let skirts = 0;
+    for (let tx = west - 1; tx <= east + 1; tx += 1) {
+      const { mesh, stats } = compile(buildingXml(ll, long), { tx, ty: tile.ty });
+      if (tx < west || tx > east) {
+        expect(stats.buildings).toBe(0);
+        continue;
+      }
+      if (!mesh) {
+        throw new Error('no mesh');
+      }
+      expect(mesh.records.map((r) => r.gmlId)).toEqual(['bldg_a']);
+      const p = mesh.positions;
+      const at = (i: number, k: number): number => p[(mesh.indices[i] as number) * 3 + k] as number;
+      for (let i = 0; i < p.length; i += 3) {
+        expect(p[i]).toBeGreaterThanOrEqual(0);
+        expect(p[i]).toBeLessThanOrEqual(256);
+      }
+      for (let i = 0; i < mesh.indices.length; i += 3) {
+        const u = [0, 1, 2].map((k) => at(i + 1, k) - at(i, k)) as [number, number, number];
+        const v = [0, 1, 2].map((k) => at(i + 2, k) - at(i, k)) as [number, number, number];
+        const nx = u[1] * v[2] - u[2] * v[1];
+        const ny = u[2] * v[0] - u[0] * v[2];
+        const nz = u[0] * v[1] - u[1] * v[0];
+        const area = Math.hypot(nx, ny, nz) / 2;
+        const low = Math.min(at(i, 2), at(i + 1, 2), at(i + 2, 2));
+        if (nz / 2 > area * 0.7) {
+          roof += area;
+        } else if (low >= 90 - 1e-3) {
+          walls += area;
+        } else {
+          skirts += area;
+        }
+        // Neither the walls nor the skirts close the cut with an inner partition.
+        const onCut = (x: number): boolean => [0, 1, 2].every((k) => at(i + k, 0) === x);
+        expect(onCut(0) || onCut(256)).toBe(false);
+      }
+    }
+    expect(roof / (900 * 60 - 300 * 20)).toBeCloseTo(1, 3);
+    expect(walls / (2 * (900 + 60) * 12)).toBeCloseTo(1, 3);
+    expect(skirts).toBeGreaterThan(0);
+  });
+
+  it('leaves a building that fits the margin whole in its centroid tile', () => {
+    const wide = buildingXml(ll, box({ w: 600, d: 60 }));
+    expect(compile(wide).stats.buildings).toBe(1);
+    expect(compile(wide, { tx: tile.tx + 1, ty: tile.ty }).stats.buildings).toBe(0);
+    expect(Math.min(...(compile(wide).mesh?.positions ?? []))).toBeLessThan(-150);
   });
 
   it('adds no skirt where the building already reaches into the ground', () => {

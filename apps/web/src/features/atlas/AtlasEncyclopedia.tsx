@@ -19,7 +19,7 @@ import {
 import { formatTemplate, LineSymbol, ProvenanceTag, StationNumberBadge } from '@senkiro/ui-kit';
 import { type ReactNode, Suspense } from 'react';
 import { useAppSearch, useMessages, useUpdateSearch } from '../../app/hooks.ts';
-import { getHub } from '../../data/hubs.ts';
+import { getHub, hubOpening } from '../../data/hubs.ts';
 import type { Messages } from '../../i18n/messages.ts';
 import { useShellUi } from '../../state/ui-store.ts';
 import { hasCorridorEntry } from '../rail-3d/coverage-ids.ts';
@@ -32,7 +32,7 @@ import {
   stationLineCodes,
   stationStoppingServices,
 } from './atlas-facts.ts';
-import { hubForComplex } from './atlas-geojson.ts';
+import { hubForComplex, hubForStation } from './atlas-geojson.ts';
 import { type AtlasIndex, complexOperators, exclusionDisplay, nameOf } from './atlas-index.ts';
 import { ATLAS_EXTRA_MESSAGES, shortOperatorLabel } from './atlas-messages.ts';
 import { useAtlasUi } from './atlas-store.ts';
@@ -234,8 +234,19 @@ function SymbolCredits({ ctx, lineIds }: { ctx: EntryContext; lineIds: readonly 
   );
 }
 
-function HubButton({ ctx, complex }: { ctx: EntryContext; complex: StationComplex }) {
-  const hub = hubForComplex(complex.id);
+function HubButton({
+  ctx,
+  complex,
+  station,
+}: {
+  ctx: EntryContext;
+  complex: StationComplex | undefined;
+  station?: Station;
+}) {
+  const hub =
+    station === undefined
+      ? hubForComplex(complex?.id ?? '')
+      : hubForStation(station.id, complex?.id ?? null);
   if (hub === null || !hubFitsRegion(hub, ctx.index.bundle.region)) {
     return null;
   }
@@ -250,8 +261,9 @@ function HubButton({ ctx, complex }: { ctx: EntryContext; complex: StationComple
           ctx.update({
             region: HUB_REGION[hub] ?? ctx.index.bundle.region,
             hub,
-            complex: complex.id,
-            station: undefined,
+            ...hubOpening(station?.id, complex?.id),
+            // A station without a complex stays open beside its hub.
+            ...(complex === undefined ? {} : { complex: complex.id, station: undefined }),
             line: undefined,
           })
         }
@@ -633,7 +645,7 @@ function StationEntry({ ctx, station }: { ctx: EntryContext; station: Station })
           </button>
         </Section>
       )}
-      {complex === undefined ? null : <HubButton ctx={ctx} complex={complex} />}
+      <HubButton ctx={ctx} complex={complex} station={station} />
       <InterchangeList ctx={ctx} items={interchanges} />
       {complex === undefined ? null : <ExternalTransfersSection ctx={ctx} complexId={complex.id} />}
       <ThroughList ctx={ctx} items={ctx.index.throughByStation.get(station.id) ?? []} />

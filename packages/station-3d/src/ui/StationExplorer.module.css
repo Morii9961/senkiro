@@ -720,6 +720,18 @@
   color: var(--sk-color-text-muted);
   margin: 0.23rem 0;
 }
+.wayToggle {
+  display: inline;
+  padding: 0.2rem 0;
+  border: 0;
+  background: none;
+  color: var(--sk-color-text);
+  font: inherit;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
 .steps {
   list-style: none;
   padding: 0;

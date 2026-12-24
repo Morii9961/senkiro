@@ -161,12 +161,19 @@ export const keikyuPlatform23 = area(
         ),
         fence,
       ),
-      track(
-        '3',
-        'z-',
-        main('横浜・横須賀中央方面', 'Toward Yokohama and Yokosuka-Chuo', '往横滨、横须贺中央'),
-        fence,
-      ),
+      {
+        ...track(
+          '3',
+          'z-',
+          main('横浜・横須賀中央方面', 'Toward Yokohama and Yokosuka-Chuo', '往横滨、横须贺中央'),
+          fence,
+        ),
+        terminus: {
+          end: 'x+',
+          sourceIds: [keikyuMap.id, wikipedia.id],
+          note: 'Closed at the Sengakuji end. The buffer is schematic.',
+        },
+      },
     ],
     note: 'Track 3 ends here on the Sengakuji (north) side; track 2 runs through. Evening Wing trains board at track 3.',
   },
@@ -410,12 +417,6 @@ export const keikyu = {
       reason:
         'Keikyu plans a street-level station with two platforms and four tracks. No plan of its gates, stairs or lifts is published. The elevated station of today is modelled and nothing of the new one.',
       sourceIds: [keikyuInvestment.id, wikipedia.id],
-    },
-    {
-      subject: '京急 3番線の行き止まり',
-      reason:
-        'Only track 3 ends at the Sengakuji side. The contract states a buffer for a whole platform, which would also close track 2, so the model keeps it as a note on the platform and draws no buffer stop.',
-      sourceIds: [keikyuMap.id, wikipedia.id],
     },
     {
       subject: '京急 2・3番線ホームへの階段の向き',

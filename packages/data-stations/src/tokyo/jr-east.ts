@@ -250,7 +250,7 @@ walk(
   marunouchiHall,
   centralUnderpass,
   true,
-  {},
+  { ways: ['ramp'] },
   'JR East draws a slope between the two; both are marked B1F.',
 );
 walk('jr-east-central-underpass-gransta', centralUnderpass, gransta);
