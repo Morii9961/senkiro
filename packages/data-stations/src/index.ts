@@ -5,6 +5,7 @@ export { nagoyaHub, nagoyaHubDataset } from './nagoya.ts';
 export { nambaHub, nambaHubDataset } from './namba.ts';
 export { sannomiyaHub, sannomiyaHubDataset } from './sannomiya.ts';
 export { sapporoHub, sapporoHubDataset } from './sapporo.ts';
+export { shibuyaHub, shibuyaHubDataset } from './shibuya.ts';
 export { shinagawaHub, shinagawaHubDataset } from './shinagawa.ts';
 export { shinjukuHub, shinjukuHubDataset } from './shinjuku.ts';
 export { tokyoHub, tokyoHubDataset } from './tokyo.ts';
