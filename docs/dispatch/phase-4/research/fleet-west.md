@@ -1176,3 +1176,130 @@
 ## 8.11 开工判断
 
 **可以开工，资料充分**。仅缺车轮直径、车顶俯视与转向架特写。
+
+---
+
+# 9. 名铁 2000 系（μSKY）
+
+## 9.1 对建模最重要的发现
+
+1. **车头是“两块黑色大玻璃夹一条银色竖向门盖”**：连结用贯通门平时被银色盖板遮住，盖板上有蓝色 `centrair` 字标；下部蓝色裙板，裙板上方一道白线。
+2. 车身白底，**两端车门整块涂蓝（从地板到车顶）**，中间一条长联窗。
+3. 显示器已从三菱 Aurora Vision 彩色液晶换为**全彩 LED**（2025-01 起陆续更换 [百科]）。前面是上下两段版式，与旧液晶一致。
+4. 全车特别车：2＋2 回转靠背椅，座距 1000 mm。
+5. 官方时刻表带列车番号，默认车次可以精确到番号。
+
+## 9.2 照片清单
+
+| 角度 | 页面 | 作者 · 许可 | 看到的具体特征 |
+|---|---|---|---|
+| 斜 45° | [2006F 站内](https://commons.wikimedia.org/wiki/File:Aichi_Konan_c20260623_1633b.jpg) | 円周率３パーセント · CC BY-SA 4.0 | 编号 `2006`、蓝色门区、长联窗、蓝裙板、乘务员小门 |
+| 正前／后 | [2108 高架](https://commons.wikimedia.org/wiki/File:Meitetsu_2000_series_012.JPG) | Tennen-Gas · CC BY-SA 3.0 | 银色门盖、黑色玻璃、红色尾灯条、两副受电弓 |
+| 端部 | [2110](https://commons.wikimedia.org/wiki/File:NGO_Nakagawa_c20260701_1321.jpg) | 円周率３パーセント · CC BY-SA 4.0 | 左窗内种别屏、右窗内车号、屋顶空调 |
+| 正侧（两面） | [モ2102 侧视](https://railfile.jp/meitetsu/car/2006/04/2102.html) | RailFile.jp · 未标自由许可，只记链接 | 门位、窗区分格、床下箱体排列、两端转向架、单臂弓、号车 7 段显示位置 |
+| 转向架 | [SS164 近景](https://commons.wikimedia.org/wiki/File:Meitetsu_2000_series_006.JPG) | Tennen-Gas · CC BY-SA 3.0 | 轴箱、抗蛇行减振器、踏面制动 |
+| 车侧标章 | [金色徽章](https://commons.wikimedia.org/wiki/File:Aichi_Konan_c20260623_1636.jpg) | 円周率３パーセント · CC BY-SA 4.0 | `Series 2000` 金色椭圆标 |
+| 客室 | [车内](https://commons.wikimedia.org/wiki/File:Nagoya_Railroad_-_Series_2000_-_Cabin_-_01.jpg) | JKT-c · CC BY 3.0 | 青绿色波纹面料、白色头枕套印 `ミュースカイ`、通道条纹地板、拱形分隔 |
+| 客室灯光 | [车内（蓝灯）](https://commons.wikimedia.org/wiki/File:%E5%90%8D%E9%89%842000%E7%B3%BB%E9%9B%BB%E8%BB%8A-%E8%BB%8A%E5%86%85.jpg) | Gnsin · CC BY-SA 3.0 | 荷物架沿蓝色点灯、中央间接照明 |
+| 车内布置图 | [小桌板](https://commons.wikimedia.org/wiki/File:%CE%9C_sky_01.JPG) | Asacyan · CC BY-SA 3.0 | 1–4（5–8）号车的行李架、卫生间（2/6 号车）、乘务员室位置 |
+| 驾驶室 | [舞木检查场见学](https://ameblo.jp/skidousyokrel21842021/entry-12710657736.html) | 電N · 页面图标注“保存・転載禁止”，只记链接 | 深灰台面、右手单手柄、中央液晶屏、右侧两只圆表与指示灯排、左侧小手柄、蓝色座椅、顶部电压电流表 |
+| 车头种别屏 | 见 9.8.1 | | |
+
+缺：车顶正俯视照片。侧面屏换装 LED 后的照片：查过 Commons 分类、网页搜索、[換装目击博文](https://shonan-color-train.blog.jp/37709840)，未取得可看清的侧屏照片，`null`。
+
+## 9.3 尺寸
+
+来源：[百科] [日文维基 名鉄2000系](https://ja.wikipedia.org/wiki/%E5%90%8D%E9%89%842000%E7%B3%BB%E9%9B%BB%E8%BB%8A)；[爱好者] [yamatyuu 车辆页](http://www.yamatyuu.net/other/train/meitetsu2000/index.html)；[刊] [鉄道ホビダス 台車近影 SS064](https://rail.hobidas.com/bogie/archives/2005/09/ss0642000.html)。
+
+| 项目 | 值 |
+|---|---|
+| 轨距 | 1067 mm |
+| 全长 | 先头车 19415、中间车 19600 mm |
+| 车体长 | 先头车 18900、中间车 19000 mm [爱好者] |
+| 车体宽 | 2700 mm |
+| 高 | 屋顶 3638.5；空调上面 4038.5；受电弓折叠 4095 mm |
+| **转向架中心距** | **13200 mm** [爱好者] |
+| **固定轴距** | **2100 mm** [刊][爱好者] |
+| **车轮直径** | 动力台车 SS164：810 mm [百科]；附随台车 SS064：860 mm [刊][百科] |
+| **车门** | 每侧 2 扇双开，宽 1000、高 1900 mm [百科] |
+| 客室天花高 | 2240 mm [百科] |
+| 车体倾斜 | 空气弹簧式，最大 2° [百科] |
+
+## 9.4 编组
+
+[百科]；[爱好者]。4 辆固定编成，可两组连成 8 辆；共 12 编成 48 辆。1 号车在中部国际空港方。
+
+| 号车 | 形式 | 区分 |
+|---|---|---|
+| 1 | ク2000 | Tc |
+| 2 | モ2050 | M，卫生间与洗面、轮椅座 |
+| 3 | モ2150 | M（2006 年增结车） |
+| 4 | モ2100 | Mc（名鉄岐阜／新鵜沼方） |
+
+受电弓位置与台数：以 RailFile 侧视与 012 照片为准逐车核对；各车台数 `null`。
+
+## 9.5 席位
+
+- 编组定员 181（全部特别车）[百科]。
+- 1、2、4 号车 11 排，3 号车 12 排，2＋2（A–D）；2 号车另有 `12D` 单人轮椅座 [爱好者]。
+- 按此推算 44／45／48／44 = 181 [推]（与编组定员一致，但逐车数字未见官方来源）。
+- 座距 1000 mm [百科]。客室两端有大型行李架，部分窗因后加行李架常年拉帘 [爱好者][RailFile]。
+
+## 9.6 外观材质
+
+| 部位 | 观察与来源 |
+|---|---|
+| 车体 | 钢制轻量车体、**涂装**，白底＋蓝 [百科]；[照] 高光泽，非金属漆；色值官方 `null`（百科页用 `#0037bc` 标蓝，仅供参考） |
+| 色彩分界 | [照] 车门区整幅蓝；裙板蓝，裙板与车体间白线；长联窗黑色框 |
+| 前脸 | [爱好者] 黑色涂装钢板外覆 8 mm 透明聚碳酸酯；中央银色盖板 |
+| 特殊编成 | 2003F 自 2024 年起为蓝白反转的 `ブルーミュースカイ` [百科]。默认模型用标准白色 |
+
+## 9.7 与 R2 模板的差异
+
+**可复用**：批处理/导出/审计、单臂受电弓、回转座椅实例化。
+
+**须重做**：前头曲面与银色门盖、黑色大玻璃、蓝色门区、两门车体与长联窗、带抗蛇行减振器的台车外观、单手柄驾驶台。
+
+## 9.8 电子屏
+
+停留秒数全部 `null`。
+
+### 9.8.1 前面（左侧玻璃内）
+
+| 帧 | 版式 | 依据 |
+|---|---|---|
+| `ミュースカイ`＋`μSKY Ltd.Exp.`／`名古屋`＋`Nagoya` | 上段白底红色斜体字，下段深色底白字（底色深浅照片无法定准） | [照] [换装后 LED](https://commons.wikimedia.org/wiki/File:LED_Outside_Information_Board_of_Meitetsu_2003_Formation.jpg)（ButuCC · CC BY-SA 4.0） |
+| `ミュースカイ`（带飞机图标）／`中部国際空港`＋`Central Japan Int'l Airport` | 上白下蓝 | [照] [旧液晶屏](https://commons.wikimedia.org/wiki/File:Meitetsu_2000_series_Reflection_Type_of_Train_Destination_Board.jpg)（ButuCC · CC BY-SA 4.0）；换装后的空港行帧没有照片 |
+
+### 9.8.2 侧面
+
+旧液晶屏：横长单块，左半白底 `ミュースカイ／μSKY Ltd.Exp.`（飞机图标），右半蓝底 `中部国際空港／Central Japan Int'l Airport`（[照] [侧屏](https://commons.wikimedia.org/wiki/File:Nagoya_Railroad_%CE%BCSky_Ltd.Exp._Rollsign.JPG)，ButuCC · CC BY-SA 3.0）。换装 LED 后的帧 `null`。另有独立的 7 段号车显示 [爱好者]。
+
+### 9.8.3 车内（客室端门上方 22 英寸液晶）
+
+| 帧 | 内容 | 依据 |
+|---|---|---|
+| 前方展望 | 驾驶台摄像机画面，右上蓝框 `3号車`＋卫生间图标，左下橙字 `68km/h` | [照] [展望画面](https://commons.wikimedia.org/wiki/File:Inside_of_Meitetsu_2000_series_-_Driver%27s_View_(LCD).JPG)（ButuCC · CC BY-SA 4.0） |
+| `回送`／`Not in Service` | 左上 `2号車`，蓝底中央浅蓝框 | [照] [回送](https://commons.wikimedia.org/wiki/File:Meitetsu2006_LCD.JPG)（Meitetsutrain · CC BY-SA 4.0） |
+| `団体`／`Charter` | 左上 `1号車`，同版式 | [照] [团体](https://commons.wikimedia.org/wiki/File:%E5%90%8D%E9%89%842000%E7%B3%BB%E3%83%87%E3%82%A3%E3%82%B9%E3%83%97%E3%83%AC%E3%82%A4.JPG)（Hamachu1111 · CC BY-SA 3.0） |
+
+营业中的停车站指引帧：`null`（仅查到文字说明 [刊] [日本车辆 2000 系页](https://www.n-sharyo.co.jp/business/tetsudo/pages/meit2000.htm)：运行指引、新闻、观光信息）。
+
+## 9.9 默认画面用的真实列车
+
+**ミュースカイ 中部国際空港ゆき，列车番号 `2`，名鉄名古屋 6:00 发（平日）**，金山 6:05、神宮前 6:08、中部国際空港 6:30。
+
+- 来源：[厂] [名铁 常滑・空港线平日下行时刻表 2026-03-14 版](https://www.meitetsu.co.jp/train/timetable/__icsFiles/afieldfile/2026/02/25/20260314_TA_W1.pdf) 第 70 页。
+- 该班用哪一编成、是否 8 辆：`null`。
+- 各屏：前面与侧面 `ミュースカイ／中部国際空港`；车内默认前方展望＋号车框。
+
+## 9.10 电子屏手册核对
+
+| 手册说法 | 结果 |
+|---|---|
+| 名铁名古屋站 2·3 番线供 μ-SKY 与特别车上下车 | **支持**：[厂] [车站指引](https://www.meitetsu.co.jp/train/centrair/station_1201/index.html) 照片中立柱标 `2·3 特別車・ミュースカイのりば` |
+| 车辆显示屏本身 | 手册未记载。本节 9.8 为新增信息 |
+
+## 9.11 开工判断
+
+**可以开工**。缺侧面 LED 新帧（暂按旧液晶版式）、营业中车内指引帧、车顶俯视。
