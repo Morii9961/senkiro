@@ -1,12 +1,47 @@
+import type { StationRouteMode } from '@senkiro/contracts';
 import { ikebukuroHubDataset as data, ikebukuroHub } from '@senkiro/data-stations/ikebukuro';
-import { buildIndoorGraph, floorLayout, validateStationHubDataset } from '@senkiro/station-3d';
+import {
+  buildIndoorGraph,
+  findStationRoutesFrom,
+  floorLayout,
+  validateStationHubDataset,
+} from '@senkiro/station-3d';
 import { describe, expect, it } from 'vitest';
 import { doorSync, unconfirmedConnections } from '../src/ikebukuro/unconfirmed.ts';
 import { ikebukuroHubDataset as barrelData, ikebukuroHub as barrelHub } from '../src/index.ts';
 
 const platforms = data.places.filter(({ kind }) => kind === 'platform');
+const endpoints = data.places.filter(({ kind }) => kind === 'platform' || kind === 'entrance');
 const graph = buildIndoorGraph(data);
+const links = new Map(data.links.map((link) => [link.id, link]));
+const routesFrom = (fromPlaceId: (typeof endpoints)[number]['id'], mode: StationRouteMode) =>
+  findStationRoutesFrom(graph, {
+    complexId: data.complex.id,
+    fromPlaceId,
+    mode,
+    allowInferred: false,
+  });
 const short = (id: string) => id.replace(/^sk:(?:link|place):ikebukuro:/, '');
+
+/** Street exits without a lift. No plan joins their pavements to a lift. */
+const withoutLift = new Set(
+  [
+    ...['1a', '1b', '2a', '3', '6a', '6b', '7', '8', '9', '27', '34', '36', '39', '40', '41', '42'],
+    ...['43', 'c1a', 'c2', 'c3', 'c6', 'c7', 'c8', 'c10'],
+  ].map((n) => `exit-${n}`),
+);
+withoutLift.add('west-exit-north').add('east-exit-north');
+
+/**
+ * The named exceptions to “never through a third company”, in step-free mode only. These exits have
+ * stairs to the public passages; the operator’s own step-free line runs from the exit through its
+ * ground gate, down its lift and out of its B1F gate.
+ */
+const throughOperator: Record<string, string> = {
+  'east-exit-central': 'paid:seibu',
+  'east-exit-south': 'paid:seibu',
+  'west-exit-south': 'paid:tobu',
+};
 
 describe('Ikebukuro Station', () => {
   it('validates both package exports and the four-operator registry', () => {
@@ -343,5 +378,199 @@ describe('Ikebukuro Station', () => {
         subject,
       ).toBe(true);
     }
+  });
+
+  it('changes between companies outside the gates, and inside only where one area is shared', () => {
+    const table = new Map<string, Set<string>>();
+    const group = ({ id, fareZone }: (typeof platforms)[number]) =>
+      fareZone === 'paid:tokyo-metro' ? short(id).split('-')[1] : fareZone.slice('paid:'.length);
+    for (const mode of ['standard', 'step_free'] as const) {
+      for (const from of platforms) {
+        const routeTo = routesFrom(from.id, mode);
+        for (const to of platforms) {
+          if (from.id === to.id) {
+            continue;
+          }
+          const route = routeTo(to.id);
+          if (!route.reachable) {
+            throw new Error(`${from.id} → ${to.id}: ${route.reason}`);
+          }
+          const gates = route.steps.flatMap(({ linkId }) => links.get(linkId)?.gateKind ?? []);
+          const key = [group(from), group(to)].toSorted().join(' ↔ ');
+          table.set(key, (table.get(key) ?? new Set()).add(gates.join('+') || 'through'));
+        }
+      }
+    }
+    const outside = ['ticket+ticket'];
+    expect(
+      Object.fromEntries([...table].map(([pair, gates]) => [pair, [...gates]]).toSorted()),
+    ).toEqual({
+      'fukutoshin ↔ jr-east': outside,
+      // The Marunouchi and Fukutoshin Lines share one paid area; the Yurakucho Line is apart.
+      'fukutoshin ↔ marunouchi': ['through'],
+      'fukutoshin ↔ seibu': outside,
+      'fukutoshin ↔ tobu': outside,
+      'fukutoshin ↔ yurakucho': outside,
+      'jr-east ↔ jr-east': ['through'],
+      'jr-east ↔ marunouchi': outside,
+      'jr-east ↔ seibu': outside,
+      // Two gates face each other across Orange Road, a public way.
+      'jr-east ↔ tobu': outside,
+      'jr-east ↔ yurakucho': outside,
+      'marunouchi ↔ seibu': outside,
+      'marunouchi ↔ tobu': outside,
+      'marunouchi ↔ yurakucho': outside,
+      'seibu ↔ seibu': ['through'],
+      'seibu ↔ tobu': outside,
+      'seibu ↔ yurakucho': outside,
+      'tobu ↔ tobu': ['through'],
+      'tobu ↔ yurakucho': outside,
+    });
+  });
+
+  it.each([
+    // The up-only escalator of exit C8 leads out and never in.
+    ['standard', 2500, 50],
+    // 25 endpoints reach each other; the 26 exits without a lift reach nothing.
+    ['step_free', 600, 1950],
+  ] satisfies [StationRouteMode, number, number][])(
+    'checks all 2550 ordered platform and exit pairs in %s mode',
+    (mode, expectedRoutes, expectedGaps) => {
+      expect(endpoints).toHaveLength(51);
+      let routed = 0;
+      let gaps = 0;
+      for (const from of endpoints) {
+        const routeTo = routesFrom(from.id, mode);
+        for (const to of endpoints) {
+          if (from.id === to.id) {
+            continue;
+          }
+          const label = `${mode}: ${from.id} → ${to.id}`;
+          const result = routeTo(to.id);
+          if (!result.reachable) {
+            gaps += 1;
+            expect(
+              mode === 'standard'
+                ? short(from.id) === 'exit-c8'
+                : [from.id, to.id].some((id) => withoutLift.has(short(id))),
+              label,
+            ).toBe(true);
+            continue;
+          }
+          expect(result, label).toMatchObject({ distanceMeters: null, durationMinutes: null });
+          const third = new Set<string>();
+          let at = from.id;
+          for (const step of result.steps) {
+            const edge = links.get(step.linkId);
+            const a = graph.nodes.get(step.fromPlaceId)?.place;
+            const b = graph.nodes.get(step.toPlaceId)?.place;
+            if (!edge || !a || !b || a.id !== at) {
+              throw new Error(`Missing or discontinuous edge ${step.linkId}: ${label}`);
+            }
+            if (!['unpaid', from.fareZone, to.fareZone].includes(b.fareZone)) {
+              third.add(b.fareZone);
+            }
+            if (mode === 'step_free') {
+              expect(edge.stepFree, label).not.toBe(false);
+              if (a.levelId !== b.levelId) {
+                expect(edge.kind, label).toBe('elevator');
+              }
+            }
+            at = b.id;
+          }
+          expect(at, label).toBe(to.id);
+          // Between the two east exits there is no gate at all.
+          const allowed = new Set(
+            mode === 'step_free' && third.size > 0
+              ? [from, to]
+                  .map(({ id }) => throughOperator[short(id)])
+                  .filter((zone) => zone && zone !== from.fareZone && zone !== to.fareZone)
+              : [],
+          );
+          expect([...third].toSorted(), label).toEqual([...allowed].toSorted());
+          routed += 1;
+        }
+      }
+      expect([routed, gaps]).toEqual([expectedRoutes, expectedGaps]);
+    },
+    60_000,
+  );
+
+  it('joins all platforms by the step-free lines that the operators publish', () => {
+    // Without the links whose step-free state no source gives.
+    const published = buildIndoorGraph({
+      ...data,
+      links: data.links.filter(({ stepFree }) => stepFree === true),
+    });
+    const gatesOf = (from: string, to: string) => {
+      const route = findStationRoutesFrom(published, {
+        complexId: data.complex.id,
+        fromPlaceId: `sk:place:ikebukuro:${from}`,
+        mode: 'step_free',
+      })(`sk:place:ikebukuro:${to}`);
+      if (!route.reachable) {
+        throw new Error(`${from} → ${to}: ${route.reason}`);
+      }
+      return route.steps
+        .filter(({ linkId }) => links.get(linkId)?.kind === 'gate')
+        .map(({ linkId }) => short(linkId));
+    };
+    for (const from of platforms) {
+      for (const to of platforms) {
+        if (from.id !== to.id) {
+          gatesOf(short(from.id), short(to.id));
+        }
+      }
+    }
+    // JR: only the South Gate and Central Gate 1 lead to lifts.
+    expect(gatesOf('west-exit-central', 'jr-east-platform-7-8')).toEqual([
+      'jr-east-central-gate-1',
+    ]);
+    // Tokyo Metro: the Fukutoshin Line meets the others by its transfer passage and the west gate.
+    expect(gatesOf('metro-fukutoshin-platform-5-6', 'jr-east-platform-5-6')).toEqual([
+      'metro-central-west-gate',
+      'jr-east-central-gate-1',
+    ]);
+    expect(gatesOf('exit-c9', 'metro-fukutoshin-platform-5-6')).toEqual(['metro-west-east-gate']);
+    // Seibu: to other companies by the platform 1 lift and the B1F gate.
+    expect(gatesOf('seibu-platform-2-3', 'tobu-platform-1-2')).toEqual([
+      'seibu-lower-gate',
+      'tobu-jr-transfer-gate',
+    ]);
+  });
+
+  it('flags the platform pairs whose shortest lift route uses a passage no source calls level', () => {
+    const flagged = new Set<string>();
+    for (const from of platforms) {
+      const routeTo = routesFrom(from.id, 'step_free');
+      for (const to of platforms) {
+        const route = routeTo(to.id);
+        if (from.id !== to.id && route.reachable && route.unconfirmedStepFreeCount > 0) {
+          flagged.add([short(from.id), short(to.id)].toSorted().join(' ↔ '));
+        }
+      }
+    }
+    // The router prefers one lift less over a confirmed floor, so it leaves by the West Passage. The
+    // published way through the transfer passage exists too (see the test above).
+    const fukutoshin = 'metro-fukutoshin-platform-5-6';
+    expect([...flagged].toSorted()).toEqual(
+      platforms
+        .map(({ id }) => short(id))
+        .filter((id) => id !== fukutoshin && id !== 'metro-marunouchi-platform-1-2')
+        .map((id) => [id, fukutoshin].toSorted().join(' ↔ '))
+        .toSorted(),
+    );
+  });
+
+  it('starts no route at the Seibu South Gate, whose street joins nothing else', () => {
+    const outside = data.places.find(({ id }) => short(id) === 'seibu-south-outside');
+    expect(outside?.kind).toBe('passage');
+    expect(
+      data.links
+        .filter(({ fromPlaceId, toPlaceId }) =>
+          [fromPlaceId, toPlaceId].includes(outside?.id ?? fromPlaceId),
+        )
+        .map(({ id }) => short(id)),
+    ).toEqual(['seibu-south-gate']);
   });
 });
