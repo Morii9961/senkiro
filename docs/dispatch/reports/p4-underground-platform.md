@@ -176,6 +176,14 @@
 
 M1 合入时的命令结果（集成树，合并提交 `5e61635`）：`pnpm check` 退出 0，`pnpm build` 退出 0；`pnpm test` 第一次退出 1，`rail-3d-pipeline` 的 vitest 进程内存不足，不是断言失败，单独重跑 19 条全过；改 `--concurrency=4` 再跑全量退出 0。
 
+### 4.1 轮廓与扫掠接口的初步核对
+
+2026-12-25 查，V3-W4 还没合入，正式核对仍在 M4 做。
+
+- 集成线已有的 `world-3d-motion` `sweepProfile` 能直接用清单里的轮廓：99 条（两侧对称的另加镜像）在半径 300 m 的弯道上全部扫过，绕向与法线一致，没有翻面。
+- UV 单位是米，运行时把贴图的 `repeat` 设成 `1 / textureRepeatM`。
+- W4-S2 分支（`528ebd8`，只读查看）的站台扫掠写死在 `station-layer.ts` 里，不接受外部轮廓。P4-S6-B 接入地下站时要改用 `sweepProfile`，或给它加一个轮廓入口。
+
 ## 5. Contract Requests
 
 无。契约改动只有派单书写明的一项：`RESOURCE_PACK_KINDS` 增加 `station-kit`，并补一条用例。
