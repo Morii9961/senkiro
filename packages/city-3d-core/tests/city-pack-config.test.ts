@@ -8,6 +8,7 @@ import { JAPAN_STATIONS } from '../../data-japan/src/stations.ts';
 import {
   builtinCityPacks,
   CITY_TILE_SIZE_M,
+  type CityPackConfig,
   CityPackConfigError,
   cityTilePaths,
   createCityFrame,
@@ -30,6 +31,19 @@ function rawPack(file: string): Record<string, unknown> {
   >;
 }
 
+/**
+ * Configs kept for planning only (`--config <file>`). Their corridors are closed loops of station
+ * chords, with corners no train could take, so they stay unregistered until they are compiled and
+ * have a real alignment.
+ */
+const PLANNED_PACKS = ['tokyo-yamanote-loop', 'osaka-loop-line'] as const;
+
+function packOf(cityId: string): CityPackConfig {
+  return PLANNED_PACKS.some((id) => id === cityId)
+    ? parseCityPackConfig(rawPack(`${cityId}.json`))
+    : getBuiltinCityPack(cityId);
+}
+
 describe('built-in city packs', () => {
   it('ships exactly the registered configs, in order, and all of them validate', () => {
     const ids = builtinCityPacks().map((p) => p.cityId);
@@ -41,12 +55,16 @@ describe('built-in city packs', () => {
       'yokohama-minatomirai',
       'nagoya-meieki-sakae',
       'osaka-namba',
-      'tokyo-yamanote-loop',
-      'osaka-loop-line',
     ]);
     expect(new Set(ids).size).toBe(ids.length);
     const files = readdirSync(join(SRC_DIR, 'city-packs')).sort();
-    expect(files).toEqual(ids.map((id) => `${id}.json`).sort());
+    expect(files).toEqual([...ids, ...PLANNED_PACKS].map((id) => `${id}.json`).sort());
+  });
+
+  it.each(PLANNED_PACKS)('keeps %s valid but unregistered', (cityId) => {
+    expect(packOf(cityId).cityId).toBe(cityId);
+    expect(builtinCityPacks().map((p) => p.cityId)).not.toContain(cityId);
+    expect(() => getBuiltinCityPack(cityId)).toThrow(/No built-in city pack/);
   });
 
   // Hash of the parsed JSON, so checkout line endings do not matter.
@@ -70,7 +88,7 @@ describe('built-in city packs', () => {
     ['tokyo-yamanote-loop', 6677, 'IX'],
     ['osaka-loop-line', 6674, 'VI'],
   ] as const)('%s is declared in EPSG:%i (zone %s)', (cityId, epsg, roman) => {
-    const pack = getBuiltinCityPack(cityId);
+    const pack = packOf(cityId);
     expect(pack.epsgZone).toBe(epsg);
     expect(getJprcsZoneByEpsg(pack.epsgZone).roman).toBe(roman);
     expect(pack.tileSizeM).toBe(256);
@@ -78,7 +96,7 @@ describe('built-in city packs', () => {
   });
 
   it('cites a source for every dataset and station anchor', () => {
-    for (const pack of builtinCityPacks()) {
+    for (const pack of [...builtinCityPacks(), ...PLANNED_PACKS.map(packOf)]) {
       const attributionIds = new Set(pack.attributions.map((a) => a.id));
       for (const d of pack.plateauDatasets) {
         expect(attributionIds.has(d.attributionId)).toBe(true);
@@ -122,7 +140,7 @@ describe('built-in city packs', () => {
 
 /** Metres between two anchors of a pack on its zone plane. */
 function anchorDistanceM(cityId: string, from: string, to: string): number {
-  const pack = getBuiltinCityPack(cityId);
+  const pack = packOf(cityId);
   const frame = createCityFrame(pack);
   const [a, b] = [from, to].map((id) => {
     const anchor = pack.stationHeroAnchors.find((candidate) => candidate.anchorId === id);
@@ -152,7 +170,7 @@ const TRACK_OWNING_LINES: Readonly<Record<string, readonly string[]>> = {
 };
 
 describe.each(NATIONAL_REF_PACKS)('%s against the national station catalogue', (cityId) => {
-  const pack = getBuiltinCityPack(cityId);
+  const pack = packOf(cityId);
   const stations = new Map(JAPAN_STATIONS.map((s) => [s.id, s]));
   const lines = new Map(JAPAN_LINES.map((l) => [l.id, l]));
 
@@ -238,7 +256,7 @@ describe.each([
   ['tokyo-yamanote-loop', 'jr-yamanote-loop', 30, 34.5],
   ['osaka-loop-line', 'jr-osaka-loop', 19, 21.7],
 ] as const)('%s', (cityId, corridorId, stationCount, km) => {
-  const pack = getBuiltinCityPack(cityId);
+  const pack = packOf(cityId);
   const sequence = pack.railCorridors.find((c) => c.corridorId === corridorId)?.anchorSequence;
 
   it('visits every station once and returns to the first', () => {
@@ -377,7 +395,7 @@ describe('city frame and tile grid', () => {
       const tiles = frame.coveringTiles();
       const keys = new Set(tiles.map((t) => `${t.tx}_${t.ty}`));
       expect(tiles.length).toBeGreaterThan(20);
-      expect(tiles.length).toBeLessThan(2_500);
+      expect(tiles.length).toBeLessThan(1_000);
       for (const anchor of pack.stationHeroAnchors) {
         const p = frame.lonLatToJprcs(anchor.lonLat[0], anchor.lonLat[1]);
         const t = tileIndexForJprcs(p.easting, p.northing, CITY_TILE_SIZE_M);

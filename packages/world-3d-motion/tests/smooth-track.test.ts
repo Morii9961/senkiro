@@ -238,8 +238,6 @@ describe('multi-city corridors (same code path, any JPRCS zone)', () => {
       ['yokohama-minatomirai', 6677],
       ['nagoya-meieki-sakae', 6675],
       ['osaka-namba', 6674],
-      ['tokyo-yamanote-loop', 6677],
-      ['osaka-loop-line', 6674],
     ]);
     for (const { track } of corridors) {
       expect(track.lengthM).toBeGreaterThan(500);

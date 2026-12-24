@@ -2,7 +2,7 @@ import type * as THREE from 'three';
 
 /**
  * Open data maps only some of the street lamps. The mapped ones are in the lamplight map; the rest
- * of a city street is lit by shop fronts and lamps on power poles nobody surveyed. This stands in
+ * of a Tokyo street is lit by shop fronts and lamps on power poles nobody surveyed. This stands in
  * for them: soft pools about every 24 m on mapped roads and pavements, and nowhere else. It is
  * representative, not a survey.
  */
