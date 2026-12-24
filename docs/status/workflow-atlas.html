@@ -622,8 +622,8 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
   </dialog>
   <script id="atlas-data" type="application/json">{
   "snapshot": {
-    "hash": "c41fd24b58ac13d7d8c5f625a204ed7fdd4a64a3",
-    "date": "2026-12-24T21:14:47+08:00",
+    "hash": "184e8f35bdc85f9224e210e2ecb699f3890958ca",
+    "date": "2026-12-24T21:32:16+08:00",
     "at": "2026-12-17T21:29:56+08:00",
     "summary": "Phase 3.5 第二轮 15 单已合入集成线，E1、E3、E4、E7、E10 已修复。余 7 个 E 项，另列 WebKit 图库风险与发布前验收。main 仍为 a489c20。",
     "path": "docs/status/project-status.json"
@@ -679,7 +679,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
     }
   ],
   "phaseFour": {
-    "updatedAt": "2026-12-24T21:14:46+08:00",
+    "updatedAt": "2026-12-24T21:32:13+08:00",
     "branch": "integration/phase-4"
   },
   "environment": "Blender 5.3.1 已装好并核对（E:\\Program Files\\Blender Foundation\\Blender 5.3）",
@@ -28679,14 +28679,70 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
             "insertions": 16,
             "deletions": 10
           }
+        },
+        {
+          "hash": "e9e6ae15645bfefd058c761ae01dfdf06248a002",
+          "parents": [
+            "c41fd24b58ac13d7d8c5f625a204ed7fdd4a64a3"
+          ],
+          "date": "2026-12-24T21:15:38+08:00",
+          "author": "Morii9961",
+          "subject": "docs(status): show the lamp rework and the place list fix on the workflow atlas",
+          "shortstat": {
+            "files": 2,
+            "insertions": 1110,
+            "deletions": 34
+          }
+        },
+        {
+          "hash": "fa2e65352316ca10f6e592903ef9a8b4f0f078b7",
+          "parents": [
+            "e9e6ae15645bfefd058c761ae01dfdf06248a002"
+          ],
+          "date": "2026-12-24T21:19:29+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): settle the order of the step-free indoor routes",
+          "shortstat": {
+            "files": 1,
+            "insertions": 1,
+            "deletions": 1
+          }
+        },
+        {
+          "hash": "06f1b4a19db47f90206e7e21ab8f9a693c0950dd",
+          "parents": [
+            "5e61635d8505e1abbfe9b90452912c2a13f12276"
+          ],
+          "date": "2026-12-24T21:29:41+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): record the first step of the hub wiring",
+          "shortstat": {
+            "files": 4,
+            "insertions": 9,
+            "deletions": 4
+          }
+        },
+        {
+          "hash": "184e8f35bdc85f9224e210e2ecb699f3890958ca",
+          "parents": [
+            "06f1b4a19db47f90206e7e21ab8f9a693c0950dd"
+          ],
+          "date": "2026-12-24T21:32:16+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): record the first step of the underground kit and add a memory rule",
+          "shortstat": {
+            "files": 4,
+            "insertions": 9,
+            "deletions": 4
+          }
         }
       ],
       "signals": [],
       "milestones": [],
       "shortstat": {
-        "files": 267,
-        "insertions": 36653,
-        "deletions": 8611
+        "files": 278,
+        "insertions": 37782,
+        "deletions": 8654
       },
       "touched": [],
       "packages": [],
@@ -32813,16 +32869,92 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "nextCrew": null,
       "relay": null,
       "starts": "da7881d03b8a1b9349e45b0a227d5c5522131e0e",
-      "merges": [],
-      "commits": [],
+      "merges": [
+        {
+          "hash": "ee1ab3ca09eee42be14e957ab4d62b29eb9a45fc",
+          "parents": [
+            "fa2e65352316ca10f6e592903ef9a8b4f0f078b7",
+            "d0ad7d61a36977e1f88e1dd86c1b49030247669c"
+          ],
+          "date": "2026-12-24T21:23:55+08:00",
+          "author": "Morii9961",
+          "subject": "Merge P4-S6-F M1 (ten hubs in the contract and routing) into integration/phase-4",
+          "kind": "unit",
+          "label": "十处枢纽进契约与网页，路线避开第三家付费区",
+          "packages": [
+            "web",
+            "contracts",
+            "data-stations",
+            "route-engine",
+            "station-3d"
+          ]
+        }
+      ],
+      "commits": [
+        {
+          "hash": "360f35e783bc52946180db22e0fa7d7b1c239d0f",
+          "parents": [
+            "da7881d03b8a1b9349e45b0a227d5c5522131e0e"
+          ],
+          "date": "2026-12-24T15:12:03+08:00",
+          "author": "Morii9961",
+          "subject": "feat(P4-S6-F): M1 ten hubs in the contract, routes that avoid other companies' gates",
+          "shortstat": {
+            "files": 45,
+            "insertions": 8086,
+            "deletions": 208
+          }
+        },
+        {
+          "hash": "50667aeb8cf9a3b9865c2a62690571595fa97465",
+          "parents": [
+            "360f35e783bc52946180db22e0fa7d7b1c239d0f"
+          ],
+          "date": "2026-12-24T21:18:59+08:00",
+          "author": "Morii9961",
+          "subject": "test(station-3d): give the two slow plan and scene tests an explicit limit",
+          "shortstat": {
+            "files": 2,
+            "insertions": 4,
+            "deletions": 4
+          }
+        },
+        {
+          "hash": "abe020e2b574174becf04abd7359422e01b0786d",
+          "parents": [
+            "50667aeb8cf9a3b9865c2a62690571595fa97465",
+            "e9e6ae15645bfefd058c761ae01dfdf06248a002"
+          ],
+          "date": "2026-12-24T21:18:59+08:00",
+          "author": "Morii9961",
+          "subject": "Merge branch 'integration/phase-4' into claude/p4-hubs-wiring-4e5756",
+          "shortstat": null
+        },
+        {
+          "hash": "d0ad7d61a36977e1f88e1dd86c1b49030247669c",
+          "parents": [
+            "abe020e2b574174becf04abd7359422e01b0786d"
+          ],
+          "date": "2026-12-24T21:20:02+08:00",
+          "author": "Morii9961",
+          "subject": "style(station-3d): format the timed plan test",
+          "shortstat": {
+            "files": 1,
+            "insertions": 25,
+            "deletions": 21
+          }
+        }
+      ],
       "signals": [],
       "milestones": [
         {
           "id": "M1",
           "label": "契约与寻路规则**：可选字段、枢纽登记、第三家付费区规则；现有三座枢纽的寻路结果先不变，提交后合入一次；随后单独一笔提交，把三座也换成 §2 第 3 条的规则。",
           "path": "docs/dispatch/phase-4/s6-f-hubs-wiring.md",
-          "hashes": [],
-          "recorded": false
+          "hashes": [
+            "360f35e783bc52946180db22e0fa7d7b1c239d0f"
+          ],
+          "recorded": true
         },
         {
           "id": "M2",
@@ -32847,11 +32979,17 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
         }
       ],
       "shortstat": {
-        "files": 0,
-        "insertions": 0,
-        "deletions": 0
+        "files": 48,
+        "insertions": 8115,
+        "deletions": 233
       },
-      "touched": [],
+      "touched": [
+        "web",
+        "contracts",
+        "data-stations",
+        "route-engine",
+        "station-3d"
+      ],
       "packages": [],
       "owned": [
         "`packages/station-3d/**`",
@@ -32870,7 +33008,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
           "path": "docs/dispatch/phase-4/board.json"
         },
         {
-          "text": "全屏跳转按钮改由 V3-W4-S2 做；通用跳转组件等 V3-W4 合流后再改；地区不新增",
+          "text": "第一阶段已合入 ee1ab3c，之后统一十三座的路线排序；通用跳转组件等 V3-W4 合流后再改",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
@@ -32911,8 +33049,64 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "nextCrew": null,
       "relay": null,
       "starts": "da7881d03b8a1b9349e45b0a227d5c5522131e0e",
-      "merges": [],
-      "commits": [],
+      "merges": [
+        {
+          "hash": "5e61635d8505e1abbfe9b90452912c2a13f12276",
+          "parents": [
+            "ee1ab3ca09eee42be14e957ab4d62b29eb9a45fc",
+            "944cbc8548c2f197f233c158ac3a10e9216870eb"
+          ],
+          "date": "2026-12-24T21:28:22+08:00",
+          "author": "Morii9961",
+          "subject": "Merge P4-S6-E M1 (station-kit contract and underground platform sources) into integration/phase-4",
+          "kind": "unit",
+          "label": "站台套件包契约、三十张实拍与尺寸依据",
+          "packages": [
+            "contracts"
+          ]
+        }
+      ],
+      "commits": [
+        {
+          "hash": "0ddcb7a24655f795ca0522726b2577f668b82ab1",
+          "parents": [
+            "da7881d03b8a1b9349e45b0a227d5c5522131e0e"
+          ],
+          "date": "2026-12-24T21:24:14+08:00",
+          "author": "Morii9961",
+          "subject": "feat(contracts): add the station-kit pack kind and record the underground platform sources",
+          "shortstat": {
+            "files": 3,
+            "insertions": 110,
+            "deletions": 1
+          }
+        },
+        {
+          "hash": "30c7c715028a22524a57f88a55223f0015d7ace5",
+          "parents": [
+            "0ddcb7a24655f795ca0522726b2577f668b82ab1",
+            "ee1ab3ca09eee42be14e957ab4d62b29eb9a45fc"
+          ],
+          "date": "2026-12-24T21:24:14+08:00",
+          "author": "Morii9961",
+          "subject": "Merge integration/phase-4 into P4-S6-E",
+          "shortstat": null
+        },
+        {
+          "hash": "944cbc8548c2f197f233c158ac3a10e9216870eb",
+          "parents": [
+            "30c7c715028a22524a57f88a55223f0015d7ace5"
+          ],
+          "date": "2026-12-24T21:27:47+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): split the underground kit into swept and placed parts",
+          "shortstat": {
+            "files": 1,
+            "insertions": 45,
+            "deletions": 17
+          }
+        }
+      ],
       "signals": [],
       "milestones": [
         {
@@ -32945,11 +33139,13 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
         }
       ],
       "shortstat": {
-        "files": 0,
-        "insertions": 0,
-        "deletions": 0
+        "files": 4,
+        "insertions": 155,
+        "deletions": 18
       },
-      "touched": [],
+      "touched": [
+        "contracts"
+      ],
       "packages": [],
       "owned": [
         "`packages/rail-3d-assets/blender-src/p4-underground-platform/**`",
@@ -32965,7 +33161,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
           "path": "docs/dispatch/phase-4/board.json"
         },
         {
-          "text": "地坪、边沿、盲道与隧道壁要能沿曲线连续扫掠；出包前按 V3-W4 的接口核对",
+          "text": "第一阶段已合入 5e61635；地坪、边沿、盲道与隧道壁要能沿曲线连续扫掠；出包前按 V3-W4 的接口核对",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
@@ -49120,6 +49316,234 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
         "world-3d-runtime"
       ],
       "validation": null
+    },
+    {
+      "hash": "e9e6ae15645bfefd058c761ae01dfdf06248a002",
+      "label": "docs(status): show the lamp rework and the place list fix on the workflow atlas",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-24T21:15:38+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "fa2e65352316ca10f6e592903ef9a8b4f0f078b7",
+      "label": "docs(phase-4): settle the order of the step-free indoor routes",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-24T21:19:29+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "ee1ab3ca09eee42be14e957ab4d62b29eb9a45fc",
+      "label": "十处枢纽进契约与网页，路线避开第三家付费区",
+      "phase": "P4",
+      "unitId": "P4-S6-F",
+      "date": "2026-12-24T21:23:55+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "5e61635d8505e1abbfe9b90452912c2a13f12276",
+      "label": "站台套件包契约、三十张实拍与尺寸依据",
+      "phase": "P4",
+      "unitId": "P4-S6-E",
+      "date": "2026-12-24T21:28:22+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "06f1b4a19db47f90206e7e21ab8f9a693c0950dd",
+      "label": "docs(phase-4): record the first step of the hub wiring",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-24T21:29:41+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "184e8f35bdc85f9224e210e2ecb699f3890958ca",
+      "label": "docs(phase-4): record the first step of the underground kit and add a memory rule",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-24T21:32:16+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
     }
   ],
   "matrix": [
@@ -49300,8 +49724,8 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
     }
   ],
   "kpis": {
-    "commits": 1183,
-    "merges": 149,
+    "commits": 1192,
+    "merges": 151,
     "relays": 19,
     "parallelMean": 3,
     "parallelPeak": 4
