@@ -32,6 +32,12 @@ export const unconfirmedConnections = [
     sourceIds: [tobuMap.id, jrMap.id],
   },
   {
+    subject: 'JR ホームの階数',
+    reason:
+      'JR prints 1F as the heading of the sheet with the platforms, not beside each platform. Wikipedia calls the station ground-level (地上駅), and JR’s oblique drawing puts the platforms one floor above the B1F gates. All three agree on 1F, which the model uses.',
+    sourceIds: [jrMap.id, wikipedia.id],
+  },
+  {
     subject: '東武ホームのエスカレーター',
     reason:
       'Tobu’s station page lists escalators among the facilities, while Tobu’s plan and the JR drawing show only stairs and lifts between the platforms and B1F. No escalator is modelled there.',
