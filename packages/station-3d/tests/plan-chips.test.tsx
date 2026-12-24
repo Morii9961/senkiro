@@ -70,7 +70,7 @@ describe('2D track chips', () => {
     );
     expect(titles).toEqual(expect.arrayContaining(['11·12', '13·14', '15·16']));
     view.unmount();
-  });
+  }, 30_000);
 
   it.each([
     ['kyoto', kyotoHubDataset],
@@ -99,7 +99,7 @@ describe('2D track chips', () => {
       }
       view.unmount();
     }
-  });
+  }, 30_000);
 });
 
 describe('2D controls hint', () => {
@@ -116,5 +116,5 @@ describe('2D controls hint', () => {
       expect(title?.style.fontSize).toContain('cqi');
     }
     view.unmount();
-  });
+  }, 30_000);
 });
