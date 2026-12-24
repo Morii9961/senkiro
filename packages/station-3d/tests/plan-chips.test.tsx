@@ -76,30 +76,34 @@ describe('2D track chips', () => {
     ['kyoto', kyotoHubDataset],
     ['umeda', umedaHubDataset],
     ['shinjuku', shinjukuHubDataset],
-  ] as const)('%s: no chip rectangle touches an icon badge and chips draw on top', (_, dataset) => {
-    for (const floor of floorsTopDown(dataset.levels)) {
-      const view = renderFloor(dataset, floor);
-      for (const panel of view.container.querySelectorAll('svg')) {
-        const chips = [...panel.querySelectorAll('[data-plan-track-chip]')];
-        const icons = [...panel.querySelectorAll('[data-portal-place]')];
-        const order = [...panel.querySelectorAll('[data-plan-track-chip], [data-portal-place]')];
-        for (const chip of chips) {
-          const box = chipBox(chip);
-          for (const icon of icons) {
-            expect(
-              intersects(box, iconBox(icon)),
-              `${floor} ${chip.textContent} × ${icon.getAttribute('data-kind')}`,
-            ).toBe(false);
+  ] as const)(
+    '%s: no chip rectangle touches an icon badge and chips draw on top',
+    (_, dataset) => {
+      for (const floor of floorsTopDown(dataset.levels)) {
+        const view = renderFloor(dataset, floor);
+        for (const panel of view.container.querySelectorAll('svg')) {
+          const chips = [...panel.querySelectorAll('[data-plan-track-chip]')];
+          const icons = [...panel.querySelectorAll('[data-portal-place]')];
+          const order = [...panel.querySelectorAll('[data-plan-track-chip], [data-portal-place]')];
+          for (const chip of chips) {
+            const box = chipBox(chip);
+            for (const icon of icons) {
+              expect(
+                intersects(box, iconBox(icon)),
+                `${floor} ${chip.textContent} × ${icon.getAttribute('data-kind')}`,
+              ).toBe(false);
+            }
+            // Painted after (above) every icon of the panel.
+            expect(order.indexOf(chip)).toBeGreaterThan(
+              Math.max(-1, ...icons.map((icon) => order.indexOf(icon))),
+            );
           }
-          // Painted after (above) every icon of the panel.
-          expect(order.indexOf(chip)).toBeGreaterThan(
-            Math.max(-1, ...icons.map((icon) => order.indexOf(icon))),
-          );
         }
+        view.unmount();
       }
-      view.unmount();
-    }
-  }, 30_000);
+    },
+    30_000,
+  );
 });
 
 describe('2D controls hint', () => {
