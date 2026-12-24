@@ -52,6 +52,8 @@ export type SignItem =
   | {
       readonly kind: 'polygon';
       readonly points: readonly (readonly [number, number])[];
+      /** An open line instead of a closed shape. */
+      readonly open?: boolean;
       readonly fill?: SignColour;
       readonly stroke?: SignColour;
       readonly lineWidth?: number;
@@ -71,13 +73,10 @@ export type SignItem =
       readonly baseline?: 'alphabetic' | 'middle';
       /** Extra space between characters, in pixels. */
       readonly tracking?: number;
-      /** Smaller text right behind a left-aligned one, wherever that ends. */
-      readonly after?: {
-        readonly text: SignTemplate;
-        readonly size: number;
-        readonly gap: number;
-        readonly dy?: number;
-      };
+      /** Extra space by number of characters, in ems: short names are set wide on many signs. */
+      readonly gaps?: readonly number[];
+      /** Items that stand behind the text wherever it ends, placed from there. */
+      readonly trail?: readonly SignItem[];
       readonly when?: SignWhen;
     }
   | {
@@ -96,6 +95,8 @@ export type SignItem =
       readonly align?: 'left' | 'center' | 'right';
       /** Two characters stand one character apart, as Japanese boards set short names. */
       readonly spread?: boolean;
+      /** Width of a letter's cell on a matrix; half the height unless given. */
+      readonly halfW?: number;
       readonly when?: SignWhen;
     }
   | {

@@ -1,43 +1,10 @@
 import type { GpuResourceRegistry } from '@senkiro/world-3d-renderer';
 import * as THREE from 'three';
 import { type SignSurface, signSurface, whenSignFontReady } from '../led-surface.ts';
-import type { SignText } from '../rail-alignment.ts';
 import { housingMeshes } from './housing.ts';
 import type { NameSignLayout } from './layout.ts';
+import type { NameSignFields } from './name-sign-fields.ts';
 import { contentKey, paintPanel, panelInputs } from './painter.ts';
-
-export interface NameSignFields {
-  readonly name: SignText;
-  readonly left: SignText;
-  readonly right: SignText;
-  readonly code: string;
-  readonly codeLetters: string;
-  readonly codeNumber: string;
-  readonly lineColorHex: string;
-}
-
-const NONE: SignText = { ja: '', en: '' };
-
-/** Neighbours are left out at the end of a line, numbers where there is none. */
-export function nameSignFields(input: {
-  readonly name: SignText;
-  readonly left?: SignText | undefined;
-  readonly right?: SignText | undefined;
-  readonly code?: string | undefined;
-  readonly lineColorHex: string;
-}): NameSignFields {
-  const code = input.code ?? '';
-  const letters = /^\D*/.exec(code)?.[0] ?? '';
-  return {
-    name: input.name,
-    left: input.left ?? NONE,
-    right: input.right ?? NONE,
-    code,
-    codeLetters: letters,
-    codeNumber: code.slice(letters.length),
-    lineColorHex: input.lineColorHex,
-  };
-}
 
 /** The name board of one platform: drawn once, and again when the web font arrives. */
 export class NameSign {

@@ -306,12 +306,12 @@ export interface DotCell {
 }
 
 /** One cell per character: full or half the height wide, all narrowed alike when space is short. */
-export function dotCells(text: string, h: number, room: number): readonly DotCell[] {
+export function dotCells(text: string, h: number, room: number, halfW = h / 2): readonly DotCell[] {
   const natural = [...text].map((c) => {
     if (!isHalf(c)) {
       return h;
     }
-    return h < 12 ? (isSlim(c) ? 4 : 6) : h / 2;
+    return h < 12 ? (isSlim(c) ? 4 : 6) : halfW;
   });
   const total = natural.reduce((sum, w) => sum + w, 0);
   const narrow = Math.min(1, room / total);

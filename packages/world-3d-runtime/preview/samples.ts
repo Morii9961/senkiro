@@ -1,11 +1,13 @@
 import type { BoardFields, TrainFields } from '../src/boards/fields.ts';
 import { jrWestIslandBoard, jrWestLoopBoard } from '../src/boards/jr-west.ts';
 import type { BoardLayout } from '../src/boards/layout.ts';
+import { osakaMetroBoard } from '../src/boards/osaka-metro.ts';
 
 // Trains and times here are made up for the preview. Station and line names are real.
 
 export interface Sample {
   readonly layout: BoardLayout;
+  readonly note?: string;
   readonly fields: Omit<BoardFields, 'phase'>;
 }
 
@@ -31,6 +33,34 @@ const kyoto = (
   minute: string,
   more: Partial<TrainFields> & Pick<TrainFields, 'destination'>,
 ): TrainFields => ({ hour, minute, ...local, mark: '⬆', from: '1', to: '12', ...more });
+
+const midosuji: Sample['fields'] = {
+  track: '1',
+  header: {
+    lineCode: 'M',
+    lineColorHex: '#e5171f',
+    line: { ja: '御堂筋線', en: 'Midosuji Line' },
+    direction: { ja: 'なかもず', en: 'Nakamozu' },
+  },
+  rows: [
+    {
+      hour: '14',
+      minute: '27',
+      ...local,
+      destination: { ja: 'なかもず', en: 'Nakamozu' },
+      destinationReading: 'なかもず',
+      destinationCode: 'M30',
+    },
+    {
+      hour: '14',
+      minute: '31',
+      ...local,
+      destination: { ja: '天王寺', en: 'Tennoji' },
+      destinationReading: 'てんのうじ',
+      destinationCode: 'M23',
+    },
+  ],
+};
 
 export const BOARDS: readonly Sample[] = [
   {
@@ -107,4 +137,17 @@ export const BOARDS: readonly Sample[] = [
       ],
     },
   },
+  {
+    layout: osakaMetroBoard,
+    fields: {
+      ...midosuji,
+      here: { ja: '心斎橋', en: 'Shinsaibashi' },
+      hereReading: 'しんさいばし',
+      hereCode: 'M19',
+      previous: { ja: '本町', en: 'Hommachi' },
+      previousReading: 'ほんまち',
+      previousCode: 'M18',
+    },
+  },
+  { layout: osakaMetroBoard, note: '无在线位置', fields: midosuji },
 ];

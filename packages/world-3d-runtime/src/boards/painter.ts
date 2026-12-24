@@ -42,10 +42,17 @@ function drawText(
 function drawDots(
   c: CanvasRenderingContext2D,
   text: string,
-  box: { x: number; y: number; w: number; h: number; align: 'left' | 'center' | 'right' },
+  box: {
+    x: number;
+    y: number;
+    w: number;
+    h: number;
+    align: 'left' | 'center' | 'right';
+    halfW?: number | undefined;
+  },
   weight: number,
 ): void {
-  const cells = dotCells(text, box.h, box.w);
+  const cells = dotCells(text, box.h, box.w, box.halfW);
   const last = cells.at(-1);
   const free = box.w - (last ? last.x + last.w : 0);
   const left =
@@ -182,8 +189,8 @@ export function panelInputs(panel: SignPanel): PanelInputs {
       colour(item.fill, row);
       if ('text' in item) {
         text(item.text, row);
-        if (item.kind === 'text' && item.after) {
-          text(item.after.text, row);
+        if (item.kind === 'text' && item.trail) {
+          visit(item.trail, row);
         }
       } else {
         colour(item.stroke, row);
@@ -294,30 +301,36 @@ export function paintPanel(
           for (const [i, [x, y]] of item.points.entries()) {
             c[i === 0 ? 'moveTo' : 'lineTo'](x, dy + y);
           }
-          c.closePath();
+          if (!item.open) {
+            c.closePath();
+          }
           strokeAndFill(item);
           break;
         case 'text': {
+          const text = say(item.text);
+          const align = item.align ?? 'left';
+          const tracking = item.tracking ?? (item.gaps?.[[...text].length] ?? 0) * item.size;
           c.fillStyle = colour(item.fill ?? '#ffffff');
-          c.textAlign = item.align ?? 'left';
+          c.textAlign = align;
           c.textBaseline = item.baseline ?? 'alphabetic';
           c.font = `${item.weight ?? 500} ${item.size}px ${family}`;
-          if (item.tracking) {
-            c.letterSpacing = `${item.tracking}px`;
+          if (tracking) {
+            c.letterSpacing = `${tracking}px`;
           }
-          const width = drawText(c, say(item.text), item.x, dy + item.y, item.w);
-          if (item.after) {
-            const { size, gap } = item.after;
-            c.font = `${item.weight ?? 500} ${size}px ${family}`;
-            drawText(
-              c,
-              say(item.after.text),
-              item.x + width + gap,
-              dy + item.y + (item.after.dy ?? 0),
-            );
-          }
-          if (item.tracking) {
+          // The space behind the last character does not count.
+          const shift = align === 'center' ? tracking / 2 : align === 'right' ? tracking : 0;
+          const width = drawText(c, text, item.x + shift, dy + item.y, item.w) - tracking;
+          if (tracking) {
             c.letterSpacing = '0px';
+          }
+          if (item.trail) {
+            c.save();
+            c.translate(
+              item.x + (align === 'left' ? width : align === 'center' ? width / 2 : 0),
+              dy + item.y,
+            );
+            paint(item.trail, row, 0);
+            c.restore();
           }
           break;
         }

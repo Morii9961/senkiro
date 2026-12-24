@@ -3,11 +3,12 @@ import { fileURLToPath } from 'node:url';
 import { builtinCityPacks } from '@senkiro/city-3d-core';
 import { GpuResourceRegistry } from '@senkiro/world-3d-renderer';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { NAME_SIGNS } from '../preview/name-samples.ts';
 import { BOARDS } from '../preview/samples.ts';
 import { StationBoard } from '../src/boards/board.ts';
 import { dotCells, dotGlyph, thin } from '../src/boards/dot-glyphs.ts';
 import type { BoardFields } from '../src/boards/fields.ts';
-import { BOARD_LAYOUTS } from '../src/boards/index.ts';
+import { BOARD_LAYOUTS, NAME_SIGN_LAYOUTS, type NameSignFields } from '../src/boards/index.ts';
 import type { SignItem, SignPanel } from '../src/boards/layout.ts';
 import { contentKey, paintPanel, panelInputs, signText, stateKey } from '../src/boards/painter.ts';
 import { stubDocument } from './helpers.ts';
@@ -15,7 +16,7 @@ import { stubDocument } from './helpers.ts';
 const SRC = fileURLToPath(new URL('../src/boards/', import.meta.url));
 
 /** Files and layouts are named after their operators, some of which are named after their city. */
-const OPERATORS = /\b(?:osaka-metro|sapporo-subway|nagoya-subway|kyoto-subway|tokyo-metro)\b/g;
+const OPERATORS = /(?:osaka|sapporo|nagoya|kyoto|tokyo)[- ]?(?:metro|subway)|minatomirai/g;
 
 describe('board sources know no place', () => {
   const terms = new Set(
@@ -62,6 +63,9 @@ function recorder() {
     stroke: () => undefined,
     ellipse: () => undefined,
     roundRect: () => undefined,
+    save: () => undefined,
+    restore: () => undefined,
+    translate: () => undefined,
     moveTo: () => undefined,
     lineTo: () => undefined,
     createLinearGradient: () => ({ addColorStop: () => undefined }),
@@ -87,7 +91,8 @@ describe.each(Object.values(BOARD_LAYOUTS).map((l) => [l.id, l] as const))('%s',
     }
   });
 
-  it('tells an approaching train from the others', () => {
+  // No photograph shows what this operator's board does while a train comes in.
+  it.skipIf(id === 'osaka-metro')('tells an approaching train from the others', () => {
     expect(layout.panels.some((p) => panelInputs(p).phase)).toBe(true);
   });
 
@@ -128,6 +133,33 @@ describe.each(Object.values(BOARD_LAYOUTS).map((l) => [l.id, l] as const))('%s',
     }
   });
 });
+
+describe.each(Object.values(NAME_SIGN_LAYOUTS).map((l) => [l.id, l] as const))(
+  'name sign %s',
+  (id, { panel }) => {
+    const fields = NAME_SIGNS[id] as NameSignFields;
+    const say = (content: NameSignFields) => {
+      const { said, context } = recorder();
+      paintPanel(context, panel, content, { language: 'ja', phase: 'idle', elapsedS: 0 });
+      return said;
+    };
+
+    it('names the station and both neighbours, with no dash', () => {
+      const said = say(fields).join(' ');
+      expect(said).not.toContain('—');
+      for (const place of [fields, fields.left, fields.right]) {
+        const names = [place?.name.ja, place?.name.en, place?.reading, place?.nameCapitals];
+        expect(names.some((n) => n && said.includes(n))).toBe(true);
+      }
+    });
+
+    it('leaves out the neighbour at the end of a line and points either way', () => {
+      const { left: _, code: __, ...end } = fields;
+      expect(say(end).join('')).not.toContain('—');
+      expect(say({ ...fields, towards: 'left' }).join('')).not.toContain('—');
+    });
+  },
+);
 
 describe('sign content', () => {
   const panel: SignPanel = {
@@ -212,7 +244,8 @@ describe('station boards', () => {
       board.update(0.016, { ...content });
       expect(board.redraws).toBe(layout.panels.length);
       board.update(0.016, { ...content, phase: 'approaching' });
-      expect(board.redraws).toBe(layout.panels.length + 1);
+      const reacts = layout.panels.filter((p) => panelInputs(p).phase).length;
+      expect(board.redraws).toBe(layout.panels.length + reacts);
       expect(board.faces().children).toHaveLength(2);
       board.dispose();
     }

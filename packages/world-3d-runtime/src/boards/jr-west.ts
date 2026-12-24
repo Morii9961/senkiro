@@ -298,12 +298,17 @@ function headerBlock(
     p.text(`{${field}.line.en}`, [at.line, lineEn], size.line[1], { w: room.line, when }),
     p.text(`{${field}.direction.ja}`, [at.direction, directionJa], size.direction[0], {
       w: room.direction - 2.6 * size.direction[2],
-      after: {
-        text: '方面',
-        size: size.direction[2] * PRINT,
-        gap: size.direction[2] * 0.5 * PRINT,
-        dy: 0.4 * PRINT,
-      },
+      trail: [
+        {
+          kind: 'text',
+          text: '方面',
+          x: size.direction[2] * 0.5 * PRINT,
+          y: 0.4 * PRINT,
+          size: size.direction[2] * PRINT,
+          baseline: 'middle',
+          fill: WHITE,
+        },
+      ],
       when,
     }),
     p.text(`for {${field}.direction.en}`, [at.direction, directionEn], size.direction[1], {

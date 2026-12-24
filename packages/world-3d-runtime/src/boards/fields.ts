@@ -41,6 +41,8 @@ export interface HeaderFields {
 
 /** Everything a board can show. Row 0 is always the train that really comes next. */
 export interface BoardFields {
+  /** The track, on boards that always show it in one place. */
+  readonly track?: string;
   /** Track numbers by the side of the board they stand on. */
   readonly left?: string;
   readonly right?: string;
@@ -51,8 +53,9 @@ export interface BoardFields {
   readonly rows: readonly TrainFields[];
   /** This station and the one before it, for boards with a train position row. */
   readonly here?: SignText;
+  readonly hereReading?: string;
   readonly hereCode?: string;
   readonly previous?: SignText;
+  readonly previousReading?: string;
   readonly previousCode?: string;
-  readonly message?: SignText;
 }
