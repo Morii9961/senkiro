@@ -387,6 +387,11 @@ export interface RoutesFrom {
   mode: StationRouteMode;
   /** Best route to `target`, or `null` when no allowed path exists. */
   to(target: SkId<'place'>): StationRouteFound | null;
+  /**
+   * In `step_free` mode, when the best route has unconfirmed links: the best route on confirmed
+   * links only, whatever it costs in gates or foreign areas. `null` when there is no such choice.
+   */
+  confirmedAlternative(target: SkId<'place'>): StationRouteFound | null;
   /** Places reachable from the origin (the origin included). */
   reachable(): ReadonlySet<SkId<'place'>>;
 }
@@ -417,6 +422,24 @@ export function routesFrom(
     }
     return tree;
   };
+  const homeFor = (target: SkId<'place'>) => new Set([...originOperators, ...operatorsAt(target)]);
+  const routeIn = (tree: Tree, target: SkId<'place'>, home: HomeOperators) => {
+    const key = tree.bestState.get(target);
+    if (key === undefined) {
+      return null;
+    }
+    const path: GraphEdge[] = [];
+    for (let at = key; ; ) {
+      const step = tree.prev.get(at);
+      if (step === undefined) {
+        break;
+      }
+      path.push(step.edge);
+      at = step.from;
+    }
+    path.reverse();
+    return assemble(graph, mode, origin, path, home);
+  };
   let reachable: ReadonlySet<SkId<'place'>> | undefined;
   return {
     origin,
@@ -427,25 +450,18 @@ export function routesFrom(
       return reachable;
     },
     to(target) {
-      const home = new Set([...originOperators, ...operatorsAt(target)]);
+      const home = homeFor(target);
       const all = treeFor(home, false);
       const confirmed = mode === 'step_free' ? treeFor(home, true) : all;
       const tree = faresOf(confirmed, target) === faresOf(all, target) ? confirmed : all;
-      const key = tree.bestState.get(target);
-      if (key === undefined) {
+      return routeIn(tree, target, home);
+    },
+    confirmedAlternative(target) {
+      if (mode !== 'step_free' || !this.to(target)?.unconfirmedStepFreeCount) {
         return null;
       }
-      const path: GraphEdge[] = [];
-      for (let at = key; ; ) {
-        const step = tree.prev.get(at);
-        if (step === undefined) {
-          break;
-        }
-        path.push(step.edge);
-        at = step.from;
-      }
-      path.reverse();
-      return assemble(graph, mode, origin, path, home);
+      const home = homeFor(target);
+      return routeIn(treeFor(home, true), target, home);
     },
   };
 }
@@ -504,4 +520,17 @@ export function findStationRoutesFrom(
 /** Contract entry point for one pair of places. */
 export function findStationRoute(graph: IndoorGraph, query: StationRouteQuery): StationRouteResult {
   return findStationRoutesFrom(graph, query)(query.toPlaceId);
+}
+
+/**
+ * The fully confirmed way beside a `step_free` route that has unconfirmed links, if there is one.
+ * It costs more gates or a third company's area, or the search would have chosen it itself.
+ */
+export function findConfirmedAlternative(
+  graph: IndoorGraph,
+  { complexId, fromPlaceId, toPlaceId, mode, allowInferred = true }: StationRouteQuery,
+): StationRouteFound | null {
+  return complexId === graph.complexId && mode === 'step_free'
+    ? routesFrom(graph, fromPlaceId, mode, allowInferred).confirmedAlternative(toPlaceId)
+    : null;
 }
