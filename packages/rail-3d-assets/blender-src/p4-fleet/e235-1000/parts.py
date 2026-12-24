@@ -96,11 +96,12 @@ def front(car):
                 (head if row > 1 else m).lathe("head" if row > 1 else "head_dark", (9.7605, c[1], c[2]), (1, 0, 0),
                                                [(0, .0118), (.0025, .0104), (.0042, .0055)], 18)
         head.emit("light_head_" + side)
-        # Tail lamps are the outer 27 x 48 dots of the display matrix; dark on the leading end.
-        tail.panel("frit", (9.7690, 3.372, s * .623), (0, 0, -1), UP, .112, .195)
-        for col in range(27):
+        # Tail lamps are the outer 24 of the 336 x 48 display dots; dark on the leading end.
+        dot = 1.43 / 354
+        tail.panel("frit", (9.7690, 3.372, s * 156 * dot), (0, 0, -1), UP, 24 * dot, 48 * dot)
+        for col in range(24):
             for row in range(48):
-                tail.panel("tail", (9.7700, 3.372 + (row - 23.5) * .00402, s * .623 + (col - 13) * .00404),
+                tail.panel("tail", (9.7700, 3.372 + (row - 23.5) * dot, s * (144.5 + col) * dot),
                            (0, 0, -1), UP, .0034, .0034)
         tail.emit("light_tail_" + side)
     display = Batch()
