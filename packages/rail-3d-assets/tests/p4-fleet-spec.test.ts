@@ -40,7 +40,7 @@ interface Frame {
   dots?: string[];
   number?: string;
   text?: { s: string; box: number[]; ink: string }[];
-  zones?: { rect: number[] }[];
+  zones?: { rect: [number, number, number, number] }[];
   elements?: { t: string; s?: string }[];
 }
 interface Screen {
