@@ -135,6 +135,16 @@ export const HUB_COMPLEX_IDS: Readonly<Record<AppHub, readonly SkId<'complex'>[]
   shibuya: ['sk:complex:kanto:shibuya'],
 };
 
+/** Hub stations that stand alone in the atlas: Yokohama has no complex there. */
+const HUB_BY_STATION: Readonly<Record<string, AppHub>> = {
+  'sk:station:kanto:jr-east-yokohama': 'yokohama',
+};
+
+/** The hub an atlas station belongs to, by itself or through its complex. */
+export function hubForStation(stationId: string, complexId: string | null): AppHub | null {
+  return HUB_BY_STATION[stationId] ?? (complexId === null ? null : hubForComplex(complexId));
+}
+
 export function hubForComplex(complexId: string): AppHub | null {
   for (const [hub, ids] of Object.entries(HUB_COMPLEX_IDS) as [AppHub, readonly string[]][]) {
     if (ids.includes(complexId)) {

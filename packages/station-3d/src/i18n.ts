@@ -278,7 +278,7 @@ export function confirmedWayNotice(
   return showing
     ? { text: '正在显示每一段都已核实无台阶的走法。', action: '回到推荐走法' }
     : {
-        text: `另有一条每一段都已核实无台阶的走法：过 ${gates} 次检票口（这条 ${usualGates} 次）${foreign ? '，途经其他公司的检票口内' : ''}。`,
+        text: `另有一条每一段都已核实无台阶的走法：过 ${gates} 次闸机（这条 ${usualGates} 次）${foreign ? '，途经其他公司的检票口内' : ''}。`,
         action: '查看已核实走法',
       };
 }

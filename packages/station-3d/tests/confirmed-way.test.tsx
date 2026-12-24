@@ -69,7 +69,7 @@ describe('confirmed way', () => {
       ).length;
     expect(notice()).toBeNull();
     view.rerender(element(true));
-    expect(notice()?.textContent).toContain('过 4 次检票口（这条 2 次）');
+    expect(notice()?.textContent).toContain('过 4 次闸机（这条 2 次）');
     expect(unverified()).toBeGreaterThan(0);
     act(() => notice()?.querySelector('button')?.click());
     expect(notice()?.dataset.routeConfirmedWay).toBe('true');
