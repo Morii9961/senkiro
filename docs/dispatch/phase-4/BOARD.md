@@ -2,9 +2,9 @@
 
 > 由 `render-board.mjs` 从 `board.json` 生成，不要手改本文件。
 
-更新时间：2026-12-24 22:11 · 集成线：`integration/phase-4` · 主控：P4-Coord (Claude Opus 5.6)
+更新时间：2026-12-25 07:43 · 集成线：`integration/phase-4` · 主控：P4-Coord (Claude Opus 5.6)
 
-共 33 单：等前置 5 · 进行中 6 · 已合入 22
+共 33 单：等前置 3 · 进行中 8 · 已合入 22
 
 ## W0 · 契约与调研
 
@@ -49,8 +49,8 @@
 | P4-S6-B | 重点城市实景接入：六城瓦片、地下站台、列车与案内板 | Opus 5.6 · High | `feat/p4-city-tiles` | P4-S6-B1、P4-S6-E、P4-S7、P3.5-3D-V3 | 等前置 | 瓦片编译拆到 S6-B1；地下站场用 S6-E 套件（README §7.2）；先读电子屏手册（README §7.5）；站台底座等 V3-W4 合流 |
 | [P4-S6-F](s6-f-hubs-wiring.md) | 十处枢纽接入网页，站内 3D 与实景站台互跳 | Opus 5.6 · High | `claude/p4-hubs-wiring-4e5756` | P4-S6-A、P4-S6-D1、P4-S6-D2、P4-S6-D3、P4-S6-G1、P4-S6-G2、P4-S6-G3、P4-S6-G4、P3.5-3D-V3 | 进行中 | 第一阶段已合入 ee1ab3c，之后统一十三座的路线排序；通用跳转组件等 V3-W4 合流后再改 |
 | [P4-S6-E](s6-e-underground-platform.md) | 日本地下站台通用高精套件 | Opus 5.6 · High | `claude/p4-underground-platform-f5eb1d` | P4-S5-A、P3.5-3D-V3 | 进行中 | 第一阶段已合入 5e61635；地坪、边沿、盲道与隧道壁要能沿曲线连续扫掠；出包前按 V3-W4 的接口核对 |
-| [P4-S5-C2](s5-c2-c3-fleet-batch-2.md) | N700S | Opus 5.6 · XHigh | `claude/p4-fleet-n700s` | P4-S5-C、P4-S5-A-R1、P4-W0-R4 | 等前置 | 自由曲面车头，第一台新干线；车头四角度先给 Morii 过目 |
-| [P4-S5-C3](s5-c2-c3-fleet-batch-2.md) | 225 系 100 番台与 E259 | Opus 5.6 · High | `claude/p4-fleet-batch-2` | P4-S5-C、P4-S5-A-R1、P4-W0-R4 | 等前置 | 225 系做完先合入一次；与 S5-C2 并行，common/ 按派单书 §4 错开 |
+| [P4-S5-C2](s5-c2-c3-fleet-batch-2.md) | N700S | Opus 5.6 · XHigh | `claude/p4-fleet-n700s-48fa45` | P4-S5-C、P4-S5-A-R1、P4-W0-R4 | 进行中 | 自由曲面车头，第一台新干线；车头四角度先给 Morii 过目 |
+| [P4-S5-C3](s5-c2-c3-fleet-batch-2.md) | 225 系 100 番台与 E259 | Opus 5.6 · High | `claude/p4-fleet-batch-2-aefb12` | P4-S5-C、P4-S5-A-R1、P4-W0-R4 | 进行中 | 225 系做完先合入一次；与 S5-C2 并行，common/ 按派单书 §4 错开 |
 | [P4-S7](s7-station-systems.md) | 各社风格的三段式站台案内板与动态设施 | Opus 5.6 · High | `claude/p4-station-systems-d71d48` | P3.5-3D-V3 | 进行中 | 第一阶段已合入 5439d11，待补报告与实拍出处；V3-W4 合流前只新增 src/boards；增加悬吊导视牌与五家公司；JR 东日本搬迁放最后 |
 
 ## W4 · 其余枢纽、批产与出口
