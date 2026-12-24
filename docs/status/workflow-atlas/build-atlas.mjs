@@ -6,7 +6,7 @@ import {
   validationPoints, matrixSlices, readOnly, sectionRefs, roundTwoMerges, roundTwoChecks,
   roundTwoEnd, roundThreeFork, roundThreeBoard, roundThreeDir, roundThreeV1Dir, roundThreeV1Units, roundThreeV2Merges,
   roundThreeV3Board, roundThreeV3Dir, roundThreeV3Merges, roundThreeEnd,
-  phaseFourBoard, phaseFourDir, phaseFourMerges, phaseFourSyncs,
+  phaseFourBoard, phaseFourDir, phaseFourFork, phaseFourMerges, phaseFourSyncs,
 } from './atlas-sources.mjs';
 
 const directory = import.meta.dirname;
@@ -114,6 +114,7 @@ for (const ref of phases.flatMap(({ units }) => units.flatMap(([, , , , entries]
   for (const hash of firstParent(gate + '^1..' + gate + '^2')) ancestry.add(hash);
 }
 for (const hash of firstParent(sha('a489c20') + '..' + sha(roundTwoEnd))) ancestry.add(hash);
+for (const hash of firstParent(sha(roundThreeFork) + '..' + sha(roundThreeEnd))) ancestry.add(hash);
 const labRows = linesOf(document(labScores));
 
 function labUnit(meta) {
@@ -461,7 +462,7 @@ function phaseFourUnits() {
       [phaseFourDir + 'COORD-HANDOFF.md', '主控交接总纲'],
     ],
   }]);
-  coord.base = r3EndHash;
+  coord.base = sha(phaseFourFork);
   coord.commits = history(['--first-parent', '--no-merges', range]);
   coord.starts = coord.commits[0]?.hash ?? snapshot;
   coord.shortstat = coord.commits.reduce((sum, c) => addStat(sum, c.shortstat), zero);
@@ -551,16 +552,18 @@ function runMetrics() {
 
 const points = runMetrics();
 // Replay order: the snapshot's first-parent line, with each phase merge into main
-// preceded by the integration line it brought in.
+// and each merge between integration lines preceded by the line it brought in.
 const mainMerges = new Set(phases.flatMap(({ gate, units }) => [
   ...(gate ? [sha(gate)] : []),
   ...units.flatMap(([, , , , entries]) => entries.filter(([, , kind]) => kind === 'gate').map(([ref]) => sha(ref))),
 ]));
+const syncMerges = new Set(phaseFourSyncs.map(sha));
 const chronological = unique([
   ...firstParent(byId.get('P0-Coord').base + '..' + sha('a489c20')).flatMap((hash) =>
     mainMerges.has(hash) ? [...firstParent(hash + '^1..' + hash + '^2'), hash] : [hash]),
   ...firstParent(sha('a489c20') + '..' + r2EndHash),
-  ...firstParent(r3ForkHash + '..' + snapshot),
+  ...firstParent(r3ForkHash + '..' + snapshot).flatMap((hash) =>
+    syncMerges.has(hash) ? [...firstParent(hash + '^1..' + hash + '^2'), hash] : [hash]),
 ]);
 const rank = new Map(chronological.map((hash, index) => [hash, index]));
 const timeline = [{
@@ -571,7 +574,8 @@ requireFact(workspacePaths(timeline[0].hash).length === 0, 'Baseline has workspa
 // Only changes to workspace manifests can alter the R2/R3 package inventory.
 const manifestChanges = new Set([
   ...git('log', '--first-parent', '--format=%H', 'a489c20..' + r2EndHash, '--', 'apps/*/package.json', 'packages/*/package.json').split('\n'),
-  ...git('log', '--first-parent', '--format=%H', r3ForkHash + '..' + snapshot, '--', 'apps/*/package.json', 'packages/*/package.json').split('\n'),
+  ...[r3EndHash, snapshot].flatMap((end) =>
+    git('log', '--first-parent', '--format=%H', r3ForkHash + '..' + end, '--', 'apps/*/package.json', 'packages/*/package.json').split('\n')),
 ].filter(Boolean));
 for (const hash of chronological) {
   for (const unit of units) {

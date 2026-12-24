@@ -160,7 +160,7 @@ export const phases = [
 // Round 2 is sealed at f21f272 (Wave 6 7/7) and merged into integration/phase-3.5-3d via 0502b01.
 export const roundTwoEnd = 'f21f272';
 export const roundThreeFork = 'b5a55e1';
-// Last R3 commit on this line; raise it when integration/phase-3.5-3d is merged back.
+// Where integration/phase-3.5-3d was sealed; phaseFourSyncs lists the merge that brought it in.
 export const roundThreeEnd = 'f209c38';
 export const roundThreeBoard = 'docs/dispatch/phase-3.5/3d-v2/board.json';
 export const roundThreeDir = 'docs/dispatch/phase-3.5/3d-v2/';
@@ -230,6 +230,8 @@ export const phaseFourMerges = {
 };
 // First-parent merges that bring in another integration line instead of a dispatch.
 export const phaseFourSyncs = ['d128265'];
+// The commit integration/phase-4 was cut from.
+export const phaseFourFork = '38ba910';
 
 export const roundThreeV3Merges = {
   'P3.5-3D-V3-W0': [['66bf5f8', '多城市 19 带空间与 SENK3D v1 契约 + 真拍 10 套 PBR 与 3 时段 HDRI 落盘硬门禁']],
