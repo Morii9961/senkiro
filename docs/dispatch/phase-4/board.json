@@ -5,7 +5,7 @@
   "integration_branch": "integration/phase-4",
   "integration_worktree": "E:/SENKIRO/worktrees/integration-phase-4",
   "fork": "38ba910",
-  "updated_at": "2026-12-25T07:48:46+08:00",
+  "updated_at": "2026-12-25T07:58:10+08:00",
   "units": [
     {
       "id": "P4-W0-S1",
@@ -380,7 +380,7 @@
         "packages/city-3d-core/src/builtin-city-packs.ts"
       ],
       "status": "in_progress",
-      "note": "一次只编一城；瓦片只放仓外",
+      "note": "札幌、难波、梅田已编完并合入 04094cc；京都、横滨、名古屋待编，瓦片只放仓外",
       "launch": "3db9624",
       "session": "local_ab2a4cd7-4163-409e-910e-f4a15ae15d80"
     },
@@ -530,7 +530,7 @@
         "apps/web/tests/**"
       ],
       "status": "in_progress",
-      "note": "第一阶段已合入 ee1ab3c，之后统一十三座的路线排序；通用跳转组件等 V3-W4 合流后再改",
+      "note": "前两批已合入 ee1ab3c、b2a0ea0；通用跳转组件等 V3-W4 合流后再改；报告未写",
       "session": "local_831d75de-c865-47ef-b89f-b3a4c49a490d",
       "launch": "da7881d"
     },
