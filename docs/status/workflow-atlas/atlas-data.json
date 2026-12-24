@@ -1,7 +1,7 @@
 {
   "snapshot": {
-    "hash": "ca1d3b488fe065d97527ed0cc7b7d5f4b450bf8e",
-    "date": "2026-12-25T07:43:06+08:00",
+    "hash": "860a838957cf13641f225c6844a2650aec6b4973",
+    "date": "2026-12-25T07:48:47+08:00",
     "at": "2026-12-17T21:29:56+08:00",
     "summary": "Phase 3.5 第二轮 15 单已合入集成线，E1、E3、E4、E7、E10 已修复。余 7 个 E 项，另列 WebKit 图库风险与发布前验收。main 仍为 a489c20。",
     "path": "docs/status/project-status.json"
@@ -57,7 +57,7 @@
     }
   ],
   "phaseFour": {
-    "updatedAt": "2026-12-25T07:43:05+08:00",
+    "updatedAt": "2026-12-25T07:48:46+08:00",
     "branch": "integration/phase-4"
   },
   "environment": "Blender 5.3.1 已装好并核对（E:\\Program Files\\Blender Foundation\\Blender 5.3）",
@@ -28239,14 +28239,42 @@
             "insertions": 19,
             "deletions": 16
           }
+        },
+        {
+          "hash": "409093929fea7bbf1bc58bcb501f4f6fc820b62e",
+          "parents": [
+            "ca1d3b488fe065d97527ed0cc7b7d5f4b450bf8e"
+          ],
+          "date": "2026-12-25T07:45:15+08:00",
+          "author": "Morii9961",
+          "subject": "docs(status): show the N700S and 225/E259 units on the workflow atlas",
+          "shortstat": {
+            "files": 2,
+            "insertions": 362,
+            "deletions": 42
+          }
+        },
+        {
+          "hash": "860a838957cf13641f225c6844a2650aec6b4973",
+          "parents": [
+            "dbbdd948f62a1a91b92f1840c7846c8651a71b49"
+          ],
+          "date": "2026-12-25T07:48:47+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): record the E235-1000 side sign proportions",
+          "shortstat": {
+            "files": 4,
+            "insertions": 13,
+            "deletions": 8
+          }
         }
       ],
       "signals": [],
       "milestones": [],
       "shortstat": {
-        "files": 302,
-        "insertions": 40494,
-        "deletions": 8814
+        "files": 308,
+        "insertions": 40869,
+        "deletions": 8864
       },
       "touched": [],
       "packages": [],
@@ -30964,6 +30992,21 @@
           "packages": [
             "rail-3d-assets"
           ]
+        },
+        {
+          "hash": "dbbdd948f62a1a91b92f1840c7846c8651a71b49",
+          "parents": [
+            "409093929fea7bbf1bc58bcb501f4f6fc820b62e",
+            "7e1fe2c5003f957f19a456ba1d77ddcbb86ffd2e"
+          ],
+          "date": "2026-12-25T07:46:38+08:00",
+          "author": "Morii9961",
+          "subject": "Merge P4-S5-A side sign proportions (E235-1000) into integration/phase-4",
+          "kind": "unit",
+          "label": "E235-1000 侧面方向幕改成 4:1",
+          "packages": [
+            "rail-3d-assets"
+          ]
         }
       ],
       "commits": [
@@ -31209,14 +31252,67 @@
             "insertions": 78,
             "deletions": 5
           }
+        },
+        {
+          "hash": "12eb2b8b152534ad7652d143e39a54092ea94af5",
+          "parents": [
+            "f2b7f0694d958914605b993e42720e92c55baa79",
+            "031651f90d1609c49ee19f984cd89ab7f1961c15"
+          ],
+          "date": "2026-12-25T07:42:03+08:00",
+          "author": "Morii9961",
+          "subject": "Merge integration/phase-4 into feat/p4-fleet-e235-1000",
+          "shortstat": null
+        },
+        {
+          "hash": "3d182cd048a1c10a2986b70f86f26501929cbddb",
+          "parents": [
+            "12eb2b8b152534ad7652d143e39a54092ea94af5"
+          ],
+          "date": "2026-12-25T07:44:01+08:00",
+          "author": "Morii9961",
+          "subject": "fix(p4-fleet): give the E235-1000 side signs square dots",
+          "shortstat": {
+            "files": 4,
+            "insertions": 53,
+            "deletions": 3
+          }
+        },
+        {
+          "hash": "f5b9c39ad98b5fc786dc44797440d52b4d08d8ea",
+          "parents": [
+            "3d182cd048a1c10a2986b70f86f26501929cbddb"
+          ],
+          "date": "2026-12-25T07:46:14+08:00",
+          "author": "Morii9961",
+          "subject": "feat(p4-fleet): publish the E235-1000 pack with square side signs",
+          "shortstat": {
+            "files": 1,
+            "insertions": 11,
+            "deletions": 11
+          }
+        },
+        {
+          "hash": "7e1fe2c5003f957f19a456ba1d77ddcbb86ffd2e",
+          "parents": [
+            "f5b9c39ad98b5fc786dc44797440d52b4d08d8ea"
+          ],
+          "date": "2026-12-25T07:46:30+08:00",
+          "author": "Morii9961",
+          "subject": "docs(p4-fleet): report the side sign proportions of the E235-1000",
+          "shortstat": {
+            "files": 1,
+            "insertions": 59,
+            "deletions": 4
+          }
         }
       ],
       "signals": [],
       "milestones": [],
       "shortstat": {
-        "files": 32,
-        "insertions": 4383,
-        "deletions": 312
+        "files": 38,
+        "insertions": 4506,
+        "deletions": 330
       },
       "touched": [
         "rail-3d-assets"
@@ -31237,7 +31333,7 @@
           "path": "docs/dispatch/phase-4/board.json"
         },
         {
-          "text": "灯组与前面方向幕比例已改；侧面方向幕高度 0.115 改 0.125 米，施工中",
+          "text": "灯组与前面、侧面方向幕比例都已改；侧面外框圆角等余下不符正在逐项清点",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
@@ -49921,6 +50017,120 @@
         "world-3d-runtime"
       ],
       "validation": null
+    },
+    {
+      "hash": "409093929fea7bbf1bc58bcb501f4f6fc820b62e",
+      "label": "docs(status): show the N700S and 225/E259 units on the workflow atlas",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-25T07:45:15+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "dbbdd948f62a1a91b92f1840c7846c8651a71b49",
+      "label": "E235-1000 侧面方向幕改成 4:1",
+      "phase": "P4",
+      "unitId": "P4-S5-A-R1",
+      "date": "2026-12-25T07:46:38+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "860a838957cf13641f225c6844a2650aec6b4973",
+      "label": "docs(phase-4): record the E235-1000 side sign proportions",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-25T07:48:47+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
     }
   ],
   "matrix": [
@@ -50101,8 +50311,8 @@
     }
   ],
   "kpis": {
-    "commits": 1221,
-    "merges": 155,
+    "commits": 1226,
+    "merges": 156,
     "relays": 19,
     "parallelMean": 3,
     "parallelPeak": 4
