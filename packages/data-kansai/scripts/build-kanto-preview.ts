@@ -452,8 +452,9 @@ export function buildKantoPreviewDataset(): KantoPreviewBuildOutput {
     });
   }
 
+  // `verifiedAt` defaults to the first batch's date.
   const VERIFIED_KANTO_INTERCHANGES: Readonly<
-    Record<string, { gateType: Interchange['gateType']; notes: string }>
+    Record<string, { gateType: Interchange['gateType']; notes: string; verifiedAt?: string }>
   > = {
     'sk:interchange:kanto:tokyo-metro-003650--toei-003657': {
       gateType: 'in_gate',
@@ -466,6 +467,41 @@ export function buildKantoPreviewDataset(): KantoPreviewBuildOutput {
     'sk:interchange:kanto:tokyo-metro-iidabashi--toei-iidabashi': {
       gateType: 'out_of_gate',
       notes: 'I-C01/I-C02: 東京メトロ東西線・有楽町線・南北線と都営大江戸線の改札外乗換。',
+    },
+    'sk:interchange:kanto:jr-east-shinagawa--keikyu-shinagawa': {
+      gateType: 'in_gate',
+      notes: 'JR東日本・京急の構内図：京急線のりかえ専用改札（乗換改札 1 か所、駅の外に出ない）。',
+      verifiedAt: '2026-12-24',
+    },
+    'sk:interchange:kanto:jr-east-ikebukuro--tokyo-metro-ikebukuro': {
+      gateType: 'out_of_gate',
+      notes: 'JR東日本・東京メトロの構内図：それぞれの改札を通る改札外乗換。',
+      verifiedAt: '2026-12-24',
+    },
+    'sk:interchange:kanto:jr-east-ikebukuro--seibu-ikebukuro': {
+      gateType: 'out_of_gate',
+      notes: 'JR東日本・西武鉄道の構内図：それぞれの改札を通る改札外乗換。',
+      verifiedAt: '2026-12-24',
+    },
+    'sk:interchange:kanto:jr-east-ikebukuro--tobu-ikebukuro': {
+      gateType: 'out_of_gate',
+      notes: 'JR東日本・東武鉄道の構内図：それぞれの改札を通る改札外乗換（オレンジロード経由）。',
+      verifiedAt: '2026-12-24',
+    },
+    'sk:interchange:kanto:tokyo-metro-ikebukuro--seibu-ikebukuro': {
+      gateType: 'out_of_gate',
+      notes: '東京メトロ・西武鉄道の構内図：それぞれの改札を通る改札外乗換。',
+      verifiedAt: '2026-12-24',
+    },
+    'sk:interchange:kanto:tokyo-metro-ikebukuro--tobu-ikebukuro': {
+      gateType: 'out_of_gate',
+      notes: '東京メトロ・東武鉄道の構内図：それぞれの改札を通る改札外乗換。',
+      verifiedAt: '2026-12-24',
+    },
+    'sk:interchange:kanto:seibu-ikebukuro--tobu-ikebukuro': {
+      gateType: 'out_of_gate',
+      notes: '西武鉄道・東武鉄道の構内図：それぞれの改札を通る改札外乗換。',
+      verifiedAt: '2026-12-24',
     },
   };
 
@@ -488,7 +524,7 @@ export function buildKantoPreviewDataset(): KantoPreviewBuildOutput {
           : {
               sourceIds: ['sk:source:kanto:manual-verified-tokyo-ref'],
               dataNature: 'manual-verified',
-              lastVerifiedAt: '2026-12-04',
+              lastVerifiedAt: verified.verifiedAt ?? '2026-12-04',
             },
       validFrom: ic.validFrom ?? null,
       validTo: ic.validTo ?? null,

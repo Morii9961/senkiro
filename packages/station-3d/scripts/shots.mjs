@@ -32,7 +32,37 @@ const hubs = {
     '1F',
     18,
   ],
+  yokohama: [
+    'jr-east-platform-3-4',
+    'tokyu-minatomirai-platform-1-2',
+    'jr-east-platform-3-4',
+    'B3F',
+    18,
+  ],
+  nagoya: ['jr-central-platform-2', 'meitetsu-platform-1', 'jr-central-platform-2', 'B1F', 18],
+  sapporo: ['jr-platform-2', 'subway-sapporo-namboku-platform-1-2', 'jr-platform-2', 'B2F', 18],
+  namba: ['midosuji-platform-1', 'kintetsu-platform-1-2', 'midosuji-platform-1', 'B1F', 18],
+  sannomiya: ['jr-platform-1-2', 'hankyu-platform-3-4', 'jr-platform-1-2', '2F', 18],
+  tokyo: ['jr-east-platform-1-2', 'jr-central-platform-14-15', 'jr-east-platform-1-2', '1F', 18],
+  hakata: [
+    'jr-kyushu-platform-1-2',
+    'shinkansen-platform-11-12',
+    'jr-kyushu-platform-1-2',
+    '2F',
+    18,
+  ],
+  shinagawa: ['jr-east-platform-1', 'jr-central-platform-21-22', 'jr-east-platform-1', '2F', 18],
+  ikebukuro: ['jr-east-platform-1-2', 'tobu-platform-5', 'jr-east-platform-1-2', 'B1F', 18],
+  shibuya: [
+    'jr-east-platform-1-2',
+    'tokyo-metro-ginza-platform-1-2',
+    'jr-east-platform-1-2',
+    '3F',
+    18,
+  ],
 };
+/** Hubs without a B1F skip the shots of that floor. */
+const noB1F = new Set(['shinagawa']);
 
 const selectedHubs = Object.entries(hubs).filter(
   ([hub]) => requestedHub === 'all' || hub === requestedHub,
@@ -84,6 +114,11 @@ const extras = {
   umeda: umedaExtra,
   shinjuku: shinjukuExtra,
 };
+
+const matrixOf = (hub) =>
+  [...common, ...(extras[hub] ?? [])].filter(
+    ([, { level }]) => !(noB1F.has(hub) && level === 'B1F'),
+  );
 
 const launch = { args: ['--use-angle=d3d11'] };
 let browser;
@@ -338,7 +373,7 @@ try {
   });
   page.setDefaultTimeout(10000);
   for (const [hub, hubData] of selectedHubs) {
-    const matrix = [...common, ...(extras[hub] ?? [])];
+    const matrix = matrixOf(hub);
     for (const [name, options] of matrix) {
       await capture(page, hub, name, options, hubData);
     }
@@ -382,7 +417,7 @@ try {
 }
 assert.equal(
   shots.length,
-  selectedHubs.reduce((count, [hub]) => count + common.length + (extras[hub]?.length ?? 0), 0),
+  selectedHubs.reduce((count, [hub]) => count + matrixOf(hub).length, 0),
 );
 const gates = args
   .find((arg) => arg.startsWith('--gates='))

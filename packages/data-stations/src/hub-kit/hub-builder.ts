@@ -208,7 +208,7 @@ export function createHubBuilder<Floor extends string>({
       return patch;
     }
 
-    return { places, links, area, walk, gate, entrance, bank, lift, exit };
+    return { places, links, area, walk, gate, entrance, bank, slope: parts.slope, lift, exit };
   }
 
   return { entity, levelId, level, sector };

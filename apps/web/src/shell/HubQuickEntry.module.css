@@ -1,4 +1,4 @@
-/* Foot of the label column: three hubs as a row of exhibit names. */
+/* Foot of the label column: the hubs as exhibit names, one ruled group per region. */
 .anchor {
   position: fixed;
   bottom: 0;
@@ -12,29 +12,76 @@
   width: 100%;
 }
 
+.toggle {
+  min-height: var(--sk-control-height);
+  margin: calc(-1 * var(--sk-space-2)) 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--sk-color-text);
+  font: inherit;
+  font-size: var(--sk-text-xs);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--sk-color-hairline-strong);
+  text-underline-offset: 0.25em;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.toggle:hover {
+  text-decoration-color: currentColor;
+}
+
+/* The whole list never reaches the dock: on a short screen it scrolls in place. */
+.groups {
+  max-height: max(9rem, calc(100dvh - var(--sk-dock-bottom, 15rem) - 7rem));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.group + .group {
+  margin-top: var(--sk-space-3);
+}
+
+.groupName {
+  margin: 0;
+  padding-bottom: var(--sk-space-1);
+  border-bottom: var(--sk-hairline) solid var(--sk-color-hairline);
+  color: var(--sk-color-text-subtle);
+  font-size: var(--sk-text-2xs);
+  font-weight: 500;
+  line-height: var(--sk-leading-tight);
+}
+
 .list {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--sk-space-6);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.list > li + li {
-  border-left: var(--sk-hairline) solid var(--sk-color-hairline);
-}
-
 .hub {
   display: grid;
+  align-content: center;
   gap: 2px;
-  width: 100%;
   height: 100%;
-  padding: var(--sk-space-1) var(--sk-space-3) var(--sk-space-1);
+  min-height: 2.5rem;
+  padding: var(--sk-space-1) 0;
   border: 0;
-  border-top: 2px solid transparent;
+  border-bottom: 2px solid transparent;
   background: transparent;
+  color: var(--sk-color-text);
   text-align: left;
   cursor: pointer;
+}
+
+.hub:focus-visible,
+.toggle:focus-visible {
+  outline: 2px solid var(--sk-color-text);
+  outline-offset: -2px;
 }
 
 .name {
@@ -42,33 +89,25 @@
   font-size: var(--sk-text-lg);
   font-weight: 600;
   line-height: var(--sk-leading-tight);
+  white-space: nowrap;
 }
 
 .hub:hover {
-  border-top-color: var(--sk-color-hairline-strong);
+  border-bottom-color: var(--sk-color-hairline-strong);
 }
 
 .hub[data-active="true"] {
-  border-top-color: var(--sk-color-rule);
+  border-bottom-color: var(--sk-color-rule);
 }
 
 .hub[data-status="phase-1-placeholder"] .name {
   color: var(--sk-color-text-muted);
 }
 
-.region,
-.status {
-  color: var(--sk-color-text-subtle);
-  font-size: var(--sk-text-2xs);
-  line-height: var(--sk-leading-tight);
-}
-
 .status {
   color: var(--sk-color-text-muted);
-}
-
-.list > li:first-child .hub {
-  padding-left: 0;
+  font-size: var(--sk-text-2xs);
+  line-height: var(--sk-leading-tight);
 }
 
 @media (max-width: 767px) {
@@ -78,11 +117,23 @@
     border-right: 0;
   }
 
+  .card {
+    --sk-column-pad: var(--sk-space-4);
+    padding-top: var(--sk-space-3);
+    padding-bottom: max(var(--sk-space-3), env(safe-area-inset-bottom));
+  }
+
   .card header {
     margin-bottom: var(--sk-space-2);
   }
 
-  .region {
-    display: none;
+  .toggle,
+  .hub {
+    min-height: var(--sk-touch-target);
+  }
+
+  /* Leaves the strip under the dock free: the attribution and the map's own buttons. */
+  .groups {
+    max-height: max(7rem, calc(100dvh - var(--sk-dock-bottom, 10.5rem) - 14rem));
   }
 }

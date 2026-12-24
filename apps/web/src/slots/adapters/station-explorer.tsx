@@ -87,6 +87,7 @@ function HubStationExplorer({
   onSelectionChange,
   onStepFreeChange,
   onNavigateExternalLine,
+  isExternalLine,
   routeFromId,
   routeToId,
 }: StationExplorerSlotProps & { pending: TrackedPromise<StationHubDataset> }) {
@@ -107,6 +108,7 @@ function HubStationExplorer({
       stepFree={stepFree}
       onStepFreeChange={onStepFreeChange}
       {...(onNavigateExternalLine === undefined ? {} : { onNavigateExternalLine })}
+      isExternalLine={isExternalLine}
       routeFromId={routeFromId ?? null}
       routeToId={routeToId ?? null}
     />
