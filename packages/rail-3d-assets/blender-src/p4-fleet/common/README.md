@@ -124,7 +124,7 @@ Take the photo with separate dots and run `read_dots.py`, first used in `e235-10
 python -I e235-1000/read_dots.py <photo> 128 32 428,659 1929,660 1962,1029 388,1030 --view fit.png
 ```
 
-Try the likely sizes (rows are usually 24, 32 or 48) and keep the one with the best score whose first and last rows and columns are dots in `fit.png`. The printed raster needs correction by eye: overexposed centres look white, and thin gaps close. Where no photo is sharp enough, measure the ink boxes in dots and let `artkit.ps1` set a font into them.
+Try a wide range of sizes, not only those near the first guess (rows are usually 24, 32 or 48), and keep the one with the best score whose first and last rows and columns are dots in `fit.png`. The printed raster needs correction by eye: overexposed centres look white, and thin gaps close. Check the count against the shape: dots are square, so columns to rows must match width to height in a photo taken straight on. If a long sign fits several counts equally well, the lens bends the row of dots; follow the dots from end to end before counting. Where no photo is sharp enough, measure the ink boxes in dots and let `artkit.ps1` set a font into them.
 
 ### 4. Write the file
 
@@ -132,7 +132,7 @@ Try the likely sizes (rows are usually 24, 32 or 48) and keep the one with the b
 |---|---|
 | `train`, `sources` | The chosen train with its timetable; one entry per photo page |
 | `fonts`, `inks` | Short names for font and style, and for LED colours. Ink `k` is an unlit dot |
-| `screens.<name>` | `nodes`, `material`, `kind` led or lcd, `dots` and `dotPx` or `canvas`, `default`, `rotation`, `frames`; `bind` names values that change per car |
+| `screens.<name>` | `nodes`, `material`, `kind` led or lcd, `dots` and `dotPx` or `canvas`, `margin` for plain window around a dot field in dots [each side, above and below], `default`, `rotation`, `frames`; `bind` names values that change per car |
 | `frames.<name>` | `content` in plain words, `seconds`, `source`, and one way to draw it |
 | `zones`, `dots`, `text`, `symbol`, `number` | LED: colour fields with an optional downward gradient, raster rows, fitted text, station number, train number |
 | `elements` | LCD: `rect`, `round`, `disc`, `poly`, `text`, `symbol`, `mark`, `pict`, `clover`, drawn in order. `symbol` takes `ring` for the line colour, `edge` for an outer rim and `code` for the three-letter station code |
