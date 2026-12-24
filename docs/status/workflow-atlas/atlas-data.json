@@ -1,7 +1,7 @@
 {
   "snapshot": {
-    "hash": "a49a8667103f6b0f04b4ec37046ec508ff9669ac",
-    "date": "2026-12-24T09:47:10+08:00",
+    "hash": "4b387db36676e1a090e6b2294d425024a7e5da29",
+    "date": "2026-12-24T14:39:27+08:00",
     "at": "2026-12-17T21:29:56+08:00",
     "summary": "Phase 3.5 第二轮 15 单已合入集成线，E1、E3、E4、E7、E10 已修复。余 7 个 E 项，另列 WebKit 图库风险与发布前验收。main 仍为 a489c20。",
     "path": "docs/status/project-status.json"
@@ -18481,14 +18481,42 @@
             "insertions": 19,
             "deletions": 6
           }
+        },
+        {
+          "hash": "f209c389db7b703a443de23ab95fea92d54ee17c",
+          "parents": [
+            "a49a8667103f6b0f04b4ec37046ec508ff9669ac"
+          ],
+          "date": "2026-12-24T09:49:59+08:00",
+          "author": "Morii9961",
+          "subject": "docs(status): refresh workflow-atlas for P3.5-3D-V3 7/7 closure",
+          "shortstat": {
+            "files": 2,
+            "insertions": 934,
+            "deletions": 46
+          }
+        },
+        {
+          "hash": "4b387db36676e1a090e6b2294d425024a7e5da29",
+          "parents": [
+            "f209c389db7b703a443de23ab95fea92d54ee17c"
+          ],
+          "date": "2026-12-24T14:39:27+08:00",
+          "author": "Morii9961",
+          "subject": "docs(3d-v3): add verified station signage manual and release P3.5-3D-V3-W4 final polish briefs",
+          "shortstat": {
+            "files": 8,
+            "insertions": 262,
+            "deletions": 8
+          }
         }
       ],
       "signals": [],
       "milestones": [],
       "shortstat": {
-        "files": 384,
-        "insertions": 35764,
-        "deletions": 6447
+        "files": 394,
+        "insertions": 36960,
+        "deletions": 6501
       },
       "touched": [],
       "packages": [],
@@ -26865,6 +26893,142 @@
         "role": "V3-W3",
         "executor": "Claude Opus 5.6",
         "status": "merged"
+      }
+    },
+    {
+      "id": "P3.5-3D-V3-W4-S1",
+      "phase": "P3.5-R3",
+      "lane": "parallel-1",
+      "wave": "V3-W4",
+      "state": "ready",
+      "title": "E235-000 前照灯/竖条红尾灯 1:1 实拍重建与静态 GLB 方向幕校准",
+      "branch": "feat/p35-3dv3-e235-lights",
+      "base": null,
+      "declaredBase": null,
+      "worktree": "E:/Workteree/SENKIRO/p35-3dv3-e235-lights",
+      "crew": [],
+      "nextCrew": "Gemini",
+      "relay": null,
+      "starts": null,
+      "merges": [],
+      "commits": [],
+      "signals": [],
+      "milestones": [],
+      "shortstat": {
+        "files": 0,
+        "insertions": 0,
+        "deletions": 0
+      },
+      "touched": [],
+      "packages": [],
+      "owned": [
+        "docs/**"
+      ],
+      "phase0Details": [],
+      "readOnly": [],
+      "decisions": [],
+      "evidence": [],
+      "links": [
+        {
+          "path": "docs/dispatch/phase-3.5/3d-v3/v3-w4-s1-e235-lights.md",
+          "label": "派单书"
+        },
+        {
+          "path": "docs/dispatch/phase-3.5/3d-v3/README.md",
+          "label": "3D V3 总纲"
+        },
+        {
+          "path": "docs/dispatch/phase-3.5/3d-v3/BOARD.md",
+          "label": "3D V3 看板"
+        },
+        {
+          "path": "docs/dispatch/phase-3.5/README.md",
+          "label": "阶段调度归档"
+        }
+      ],
+      "r3Dispatch": {
+        "role": "V3-W4-S1",
+        "executor": "Gemini 4 Neon",
+        "status": "released"
+      }
+    },
+    {
+      "id": "P3.5-3D-V3-W4-S2",
+      "phase": "P3.5-R3",
+      "lane": "parallel-2",
+      "wave": "V3-W4",
+      "state": "ready",
+      "title": "连续曲线扫掠站台与统一地砖 + SSR 防鬼影 + JR 东日本 1:1 站牌/导视 + ATOS/LED 校准 + 楼梯两级提示与全屏站内 3D 过渡",
+      "branch": "feat/p35-3dv3-platform-ssr-ux",
+      "base": null,
+      "declaredBase": null,
+      "worktree": "E:/Workteree/SENKIRO/p35-3dv3-platform-ssr-ux",
+      "crew": [],
+      "nextCrew": "Gemini",
+      "relay": null,
+      "starts": null,
+      "merges": [],
+      "commits": [],
+      "signals": [],
+      "milestones": [
+        {
+          "id": "M1",
+          "label": "几何与渲染根治",
+          "path": "docs/dispatch/phase-3.5/3d-v3/v3-w4-s2-platform-ssr-ux.md",
+          "hashes": [],
+          "recorded": false
+        },
+        {
+          "id": "M2",
+          "label": "1:1 实拍标牌与 LED 校准",
+          "path": "docs/dispatch/phase-3.5/3d-v3/v3-w4-s2-platform-ssr-ux.md",
+          "hashes": [],
+          "recorded": false
+        },
+        {
+          "id": "M3",
+          "label": "站台楼梯两级交互 + 加载/切换过渡动画 + `<StationExplorer />` 默认全屏与全屏返场按钮 + 审片与全套校验",
+          "path": "docs/dispatch/phase-3.5/3d-v3/v3-w4-s2-platform-ssr-ux.md",
+          "hashes": [],
+          "recorded": false
+        }
+      ],
+      "shortstat": {
+        "files": 0,
+        "insertions": 0,
+        "deletions": 0
+      },
+      "touched": [],
+      "packages": [],
+      "owned": [
+        "docs/**"
+      ],
+      "phase0Details": [],
+      "readOnly": [],
+      "decisions": [],
+      "evidence": [],
+      "links": [
+        {
+          "path": "docs/dispatch/phase-3.5/3d-v3/v3-w4-s2-platform-ssr-ux.md",
+          "label": "派单书"
+        },
+        {
+          "path": "docs/dispatch/phase-3.5/3d-v3/README.md",
+          "label": "3D V3 总纲"
+        },
+        {
+          "path": "docs/dispatch/phase-3.5/3d-v3/BOARD.md",
+          "label": "3D V3 看板"
+        },
+        {
+          "path": "docs/dispatch/phase-3.5/README.md",
+          "label": "阶段调度归档"
+        }
+      ],
+      "r3Dispatch": {
+        "role": "V3-W4-S2",
+        "executor": "Gemini 4 Neon",
+        "status": "released"
       }
     }
   ],
@@ -37065,6 +37229,78 @@
         "world-3d-runtime"
       ],
       "validation": null
+    },
+    {
+      "hash": "f209c389db7b703a443de23ab95fea92d54ee17c",
+      "label": "docs(status): refresh workflow-atlas for P3.5-3D-V3 7/7 closure",
+      "phase": "P3.5-R3",
+      "unitId": "P3.5-R3-Coord",
+      "date": "2026-12-24T09:49:59+08:00",
+      "workspaces": [
+        "web",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit",
+        "rail-3d-core",
+        "rail-3d-assets",
+        "data-tokyo-3d",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "city-3d-core",
+        "world-3d-assets",
+        "world-3d-renderer",
+        "world-3d-motion",
+        "city-3d-compiler",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "4b387db36676e1a090e6b2294d425024a7e5da29",
+      "label": "docs(3d-v3): add verified station signage manual and release P3.5-3D-V3-W4 final polish briefs",
+      "phase": "P3.5-R3",
+      "unitId": "P3.5-R3-Coord",
+      "date": "2026-12-24T14:39:27+08:00",
+      "workspaces": [
+        "web",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "ticket-museum",
+        "ui-kit",
+        "rail-3d-core",
+        "rail-3d-assets",
+        "data-tokyo-3d",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "city-3d-core",
+        "world-3d-assets",
+        "world-3d-renderer",
+        "world-3d-motion",
+        "city-3d-compiler",
+        "world-3d-runtime"
+      ],
+      "validation": null
     }
   ],
   "matrix": [
@@ -37250,7 +37486,7 @@
     }
   ],
   "kpis": {
-    "commits": 922,
+    "commits": 924,
     "merges": 120,
     "relays": 19,
     "parallelMean": 3,
