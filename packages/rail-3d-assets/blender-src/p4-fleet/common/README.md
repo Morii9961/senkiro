@@ -124,7 +124,16 @@ Take the photo with separate dots and run `read_dots.py`, first used in `e235-10
 python -I e235-1000/read_dots.py <photo> 128 32 428,659 1929,660 1962,1029 388,1030 --view fit.png
 ```
 
-Try a wide range of sizes, not only those near the first guess (rows are usually 24, 32 or 48), and keep the one with the best score whose first and last rows and columns are dots in `fit.png`. The printed raster needs correction by eye: overexposed centres look white, and thin gaps close. Check the count against the shape: dots are square, so columns to rows must match width to height in a photo taken straight on. If a long sign fits several counts equally well, the lens bends the row of dots; follow the dots from end to end before counting. Where no photo is sharp enough, measure the ink boxes in dots and let `artkit.ps1` set a font into them.
+Try a wide range of sizes, not only those near the first guess (rows are usually 24, 32 or 48), and keep the one with the best score whose first and last rows and columns are dots in `fit.png`. The printed raster needs correction by eye: overexposed centres look white, and thin gaps close. If a long sign fits several counts equally well, the lens bends the row of dots; follow the dots from end to end before counting. Where no photo is sharp enough, measure the ink boxes in dots and let `artkit.ps1` set a font into them.
+
+Then check the shape of every sign, front and side:
+
+1. Dots are square, so the lit field is as wide to its height as columns to rows. A count that breaks this is wrong.
+2. Measure the lit field in the photo, from the outer edges of the first and last dots. Bright LEDs spill over by a pixel or two, so take the ratio from the count when both are known.
+3. Correct the camera angle with the body. Find two known lengths in the same photo close to the plane of the sign, one across and one up, such as the width of the front panel and the height of its frame. Pixels per metre across and up give the true ratio: (sign height ÷ scale up) ÷ (sign width ÷ scale across). A difference of more than about 3 % between the two scales means the photo is too oblique; take another.
+4. Compare the ratio of the panel in the model, `w` to `h`, and that of the case or window around it. Leave the dark border of the window as `margin` or as a case larger than the panel; never stretch the picture to fill it.
+5. Lamps that are part of the sign, like the tail lamps of E235-1000, use the same dot pitch.
+6. Write photo, pixels, scales and both ratios into the report.
 
 ### 4. Write the file
 
@@ -165,6 +174,7 @@ Fronts with a vertical face that is curved in plan use `surface.py`: a `Plan` ma
 ## Lamps
 
 - Photograph check first: number, shape, rows and columns, order from left to right, distance to signs and edges, colour lit and unlit, differences between batches. Use at least two sets, one with head lamps lit and one with tail lamps lit.
+- Take sizes from the photo with the same correction as the signs: one known length across and one up on the body, see Screens, step 3.
 - The runtime finds lamps by the exact material names `mat_v3_head` and `mat_v3_tail`. Every lens that is lit while running uses the one material `head`; two tones of white go into the halves of its texture. Lenses that stay dark use another material.
 - Give `head` an `unlit` colour, so that the lens looks right on the rear of the train. The GLB stores head lamps on and tail lamps off.
 - The review option `"rear": true` switches both for one plate.
