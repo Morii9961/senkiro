@@ -15,7 +15,7 @@
 
 1. **地区**：`AppRegion` 仍只有关西与关东，不新增地区。横滨、东京、品川、池袋、涩谷归关东，难波、三宫归关西；名古屋、札幌、博多不属任何一个，`HUB_REGION` 允许为 `null`，表示在哪个地区都能打开，不因地区不符被丢掉。
 2. **大手町**：东京与大手町是两个车站复合体、一个数据包、一个枢纽 `tokyo`。从大手町打开时，默认选中大手町一侧的楼层与位置。`HUB_COMPLEX_IDS` 因此要允许一个枢纽对应多个复合体。
-3. **第三家付费区**：寻路默认不穿过既非起点也非终点的公司付费区。只有这样才走得通时仍给出路线，但要在步骤里写明经过哪家的改札内、车票未核实。品川，以及池袋「只走电梯」时去東口（中央）、東口（南）、西口（南），按此显示。「只走电梯」时，全程无台阶都已核实的路线最优先；没有这样的路线时，先比换层次数，再比未核实段数。十三座枢纽用同一套规则，新宿、梅田、京都也改，改动单独一笔提交并在报告里逐类说明（主控 2026-12-24 定）。两家共用的改札内不算第三家。
+3. **第三家付费区**：寻路默认不穿过既非起点也非终点的公司付费区。只有这样才走得通时仍给出路线，但要在步骤里写明经过哪家的改札内、车票未核实。池袋「只走电梯」时去東口（中央）、東口（南）、西口（南）按此显示；品川有站外走法，不再借道，「只走电梯」时须先确认站外那条已核实无台阶。「只走电梯」时，全程无台阶都已核实的路线最优先；没有这样的路线时，先比换层次数，再比未核实段数。十三座枢纽用同一套规则，新宿、梅田、京都也改，改动单独一笔提交并在报告里逐类说明（主控 2026-12-24 定）。两家共用的改札内不算第三家。
 4. **不确定的内容照实显示**：台阶未知写「未核实」，不当成无台阶。
 
 ## 3. 交付内容
@@ -46,6 +46,7 @@
 - `packages/data-stations/tests/{hubs,platform-names}.test.ts`、`packages/data-stations/src/` 下十处新枢纽的 `presentation` 与新契约字段
 - `packages/data-kansai` 中生成 `kanto-meta.ts` 的脚本与生成物
 - 主控 2026-12-24 追加，只为补建涩谷 B2F ↔ B3F 的坡道与动く歩道：`packages/data-stations/src/hub-kit/{parts,hub-builder}.ts`（只增不改）、`packages/data-stations/src/shibuya/{underground,unconfirmed}.ts`、`packages/data-stations/tests/shibuya.test.ts`。坡度没有来源，无台阶写「未核实」；其余枢纽的数据逐字节不变
+- `packages/data-stations/tests/{hakata,ikebukuro,shibuya,shinagawa}.test.ts`：只改因新寻路规则而变的期望值，不删用例、不放宽检查，逐条写进报告；以后同类改动不必再申请
 - 本单报告
 
 **不碰**：`packages/data-stations/src/hub-kit/**` 的其余改动；`apps/web/src/features/{passes,route}/**`（P4-S4 正在返修选站候选）；`packages/world-3d-runtime/**`；`apps/web/src/modules/rail-3d/**`。
