@@ -25,7 +25,7 @@
       "大阪梅田": "15:02"
     },
     "source": ["timetable"],
-    "note": "Weekday limited express leaving Kyoto-kawaramachi at 14:20. The timetable marks trains with a PRiVACE reserved car; this one carries no such mark, as fits a set in the original layout. No train number is published. The model shows the minutes between Nagaoka-tenjin (14:33) and Takatsuki-shi."
+    "note": "Weekday limited express leaving Kyoto-kawaramachi at 14:20. The timetable marks trains with a PRiVACE reserved car; this one carries no such mark. No train number is published. Times are those of the timetable read in December 2026, while the model shows set 9304F in its original form: general cars with transverse seats only left regular service on 2025-08-29, and set 9304F now runs with PRiVACE car 2359 in place of 9884. The model shows the minutes between Nagaoka-tenjin (14:33) and Takatsuki-shi."
   },
   "sources": {
     "timetable": {
