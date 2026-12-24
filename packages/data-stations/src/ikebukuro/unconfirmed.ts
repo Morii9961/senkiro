@@ -56,6 +56,12 @@ export const unconfirmedConnections = [
     sourceIds: [metroMap.id, metroAccess.id],
   },
   {
+    subject: '34番出口と35番出口のエレベーター',
+    reason:
+      'Tokyo Metro’s accessibility page runs the lift east of the Central Passage East Gate to exit 34 and the escalators to exit 35, while its exit list gives the lift to exit 35. One lift is modelled, beside exit 35.',
+    sourceIds: [metroAccess.id, metroMap.id],
+  },
+  {
     subject: '4番出口と西口（南）の対応',
     reason:
       'Tokyo Metro prints 4 at the end of a short way south of the South Passage West Gate; Tobu prints 西口（南） beside the Yurakucho Line gate. That they are the same exit was read only as a search extract of the ward’s sign guideline.',
