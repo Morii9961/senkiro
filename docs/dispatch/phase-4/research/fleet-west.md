@@ -236,8 +236,9 @@
 | 优先席 | [8505 优先席](https://commons.wikimedia.org/wiki/File:Keihan_Series8000-8505_Inside_Priority-seat.jpg) | MaedaAkihiko · CC0 | 8505 | 车端长座，米色头枕套 |
 | 双层车内 | [1F](https://commons.wikimedia.org/wiki/File:Keihan_Series8000-8803_Inside_1F.jpg)、[2F](https://commons.wikimedia.org/wiki/File:Keihan_Series8000-8805_Inside_2F.jpg)、[车端](https://commons.wikimedia.org/wiki/File:Keihan_Series8000-8807_Inside_End.jpg) | MaedaAkihiko · CC0 | 8803、8805、8807 | 上下层花纹地毯、椅背橙红扶手圈；车端长座；门上金字「ELEGANT SALOON 8000 SERIES DOUBLE DECKER」 |
 | Premium 客室 | [座椅](https://commons.wikimedia.org/wiki/File:Keihan-premium-seat.jpg)；[车内全景](https://commons.wikimedia.org/wiki/File:Keihan_Premium_Car_inside20170909.jpg) | 小倉商事 · CC BY-SA 4.0；Hahifuheho · CC0 | 8550 形 | 2＋1 黑色高背座、红色头枕套、金色握球、圆纹地毯 |
+| 正侧（全车） | [8001 侧视](https://railfile.jp/keihan/car/2017/06/8001.html) | RailFile.jp · 未标自由许可，只记链接 | 8001（1 号车） | 司机室门与两扇客门、上红下黄分界与金线、车端两台菱形受电弓、屋顶空调长箱、两端转向架与床下箱体排列 |
 
-缺：车顶正俯视、转向架正侧特写、车底逐箱。查过 Commons 分类 `Keihan 8000 series`（107 个文件名），没有专拍台车或车顶的文件。
+缺：车顶正俯视、车底逐箱特写。转向架与床下箱体的侧面轮廓见上表正侧图；另查过 Commons 分类 `Keihan 8000 series`（107 个文件名），没有专拍台车或车顶的文件。
 
 ## 2.3 尺寸
 
@@ -405,6 +406,7 @@
 | 客室（Regular） | [80203 车内](https://commons.wikimedia.org/wiki/File:Kintetsu_Series80000-80203_Inside.jpg) | MaedaAkihiko · CC0 | 2＋2 灰色条纹织物背壳座、灰紫头枕套带金色标、灰地板 |
 | 车内屏 | [Regular](https://commons.wikimedia.org/wiki/File:Kintetsu_80000_LCD_Regular.jpg)、[Premium](https://commons.wikimedia.org/wiki/File:Kintetsu_80000_LCD_Premium.jpg)、[1 号车屏](https://commons.wikimedia.org/wiki/File:%E8%BF%91%E9%89%84%E7%89%B9%E6%80%A5%E3%81%B2%E3%81%AE%E3%81%A8%E3%82%8A1%E5%8F%B7%E8%BB%8ALCD%E3%83%A2%E3%83%8B%E3%82%BF%E3%83%BC.jpg) | ちょろ · CC BY-SA 4.0；暇・カキコ · CC0 | 见 §3.8.3 |
 | 侧面方向幕 | [号车行先屏](https://commons.wikimedia.org/wiki/File:Kintetsu_80000_LED.jpg) | ちょろ · CC BY-SA 4.0 | 见 §3.8.2 |
+| 正侧（全车） | [モ80204 侧视](https://railfile.jp/kintetsu/car/2020/04/80204.html) | RailFile.jp · 未标自由许可，只记链接 | 一端单臂受电弓、连续大窗带、车端一扇客门、屋顶长设备罩、两端转向架与密排床下箱体 |
 
 缺：车顶正俯视、车底逐箱。查过 Commons 分类 `Kintetsu 80000 series` 与 `Interiors of Kintetsu 80000 series` 全部文件名。
 
@@ -551,8 +553,9 @@
 | 客室（PRiVACE） | [2352 车内](https://commons.wikimedia.org/wiki/File:Hankyu_Series2300-2352_Inside.jpg) | MaedaAkihiko · CC0 | 2＋1 绿色绒面回转座、白色头枕套、条纹地毯、每排一窗 |
 | 车内屏 | [门上 LCD](https://commons.wikimedia.org/wiki/File:Hankyu_2300_LCD_Information_Board.jpg) | にぶさま · CC BY-SA 4.0 | 见 §4.8.3 |
 | 侧面屏 | [PRiVACE LCD 特急](https://commons.wikimedia.org/wiki/File:Hankyu_Series2300-2352_LED.jpg)（MaedaAkihiko · CC0）、[PRiVACE LCD 準特急](https://commons.wikimedia.org/wiki/File:Hankyu_2300_PRiVACE_Semi-Limited-Express_Kyoto-kawaramachi.jpg)（にぶさま · CC BY-SA 4.0） | | 见 §4.8.2 |
+| 正侧（一般车全长） | [C#2800 侧视](https://railfile.jp/hankyu/car/2024/07/2800.html) | RailFile.jp · 未标自由许可，只记链接 | 每侧 3 扇双开门、门间三连窗、车端双连窗、两端各一台单臂受电弓、两台白色空调、象牙白肩带、床下箱体与两端转向架 |
 
-缺：一般车正侧全长照、车顶正俯视、车底逐箱、一般车侧面行先屏。查过 Commons `Hankyu 2300 series (II)` 分类全部 24 个文件名。
+缺：车顶正俯视、车底逐箱特写、一般车侧面行先屏的可读内容。查过 Commons `Hankyu 2300 series (II)` 分类全部 24 个文件名与 RailFile 2300 系页。
 
 ## 4.3 尺寸
 
@@ -821,8 +824,9 @@
 | 客室（一般席） | [长座](https://commons.wikimedia.org/wiki/File:%E9%98%AA%E7%A5%9E1608%E7%B3%BB%E5%BA%A7%E5%B8%AD.jpg) | NatsuTV · CC0 | 橄榄绿桶形长座、车端弯扶手、袖隔板白色木纹 |
 | 客室（优先席） | [优先座](https://commons.wikimedia.org/wiki/File:%E9%98%AA%E7%A5%9E1608%E7%B3%BB%E5%84%AA%E5%85%88%E5%BA%A7%E5%B8%AD.jpg) | NatsuTV · CC0 | 灰色座椅、白色吊环、车端固定窗 |
 | 客室（车门） | [车门](https://commons.wikimedia.org/wiki/File:%E9%98%AA%E7%A5%9E1608%E7%B3%BB%E3%83%89%E3%82%A2.jpg) | NatsuTV · CC0 | 双开门、门内黄色防夹边、门上小型 LED 屏 |
+| 正侧（全车） | [1111 侧视](https://railfile.jp/hanshin/car/2010/02/1111.html) | RailFile.jp · 未标自由许可，只记链接 | 不锈钢波纹侧板、3 扇橙色门与门上橙色块、门间三连窗、一端单臂受电弓、两台空调、两端转向架与床下箱体 |
 
-缺：**正侧全长照**、车顶俯视、车底逐箱、转向架特写。
+缺：车顶正俯视、车底逐箱特写、转向架特写。
 
 ## 6.3 尺寸
 
@@ -946,8 +950,12 @@
 | 横座 | [408-07](https://commons.wikimedia.org/wiki/File:Osaka-Metro_Series400-408-07_Cross-seat.jpg) | MaedaAkihiko · CC0 | 灰色单人高背座、黑扶手、座下网状箱、绿色轮椅地贴 |
 | 先头车车端 | [USB 台面](https://commons.wikimedia.org/wiki/File:Osaka-Metro_Series400-406-07_Inside-End.jpg) | MaedaAkihiko · CC0 | 白色台面、设备柜、贯通门 |
 | 车内屏 | [到终点](https://commons.wikimedia.org/wiki/File:Series400_lcd.jpg)（Yakipana · CC BY-SA 4.0）、[下一站梦洲](https://commons.wikimedia.org/wiki/File:%E5%A4%A7%E9%98%AA%E3%83%A1%E3%83%88%E3%83%AD400%E7%B3%BB%E5%A4%A2%E6%B4%B2%E8%A1%8C%E3%81%8D%E6%AC%A1%E3%81%AF%E5%A4%A2%E6%B4%B2%E9%A7%85.jpg)（NatsuTV · CC0）、[学研奈良登美丘](https://commons.wikimedia.org/wiki/File:Osaka-Metro_Series400-408-07_Inside-LCD.jpg)（MaedaAkihiko · CC0） | | 见 §7.8.3 |
+| 正侧（全车） | [406-06 等侧视](https://naniwa-subway.net/car/400/series400.html) | なにわの地下鉄 · 个人站点，只记链接 | 长座车 4 门（车端两门蓝、中间两门绿）、408 形中间两门灰、车端单窗、门间固定窗、床下箱体连续 |
+| 车端与贯通道 | 同上页面外观组 | なにわの地下鉄 · 个人站点，只记链接 | 风挡布蓬、车号位置、车端形式铭牌（定員・自重・製造年月） |
+| 转向架（带集电靴／不带） | [带集电靴](https://naniwa-subway.net/car/400/series400_daisha_01.jpg)、[不带](https://naniwa-subway.net/car/400/series400_daisha_02.jpg) | なにわの地下鉄 · 个人站点，只记链接 | 单连杆轴箱支持、波浪形构架；带靴者轮间有棕色绝缘梁、东芝集电靴箱 |
+| 车头下部 | 同上页面外观组 | なにわの地下鉄 · 个人站点，只记链接 | 密接车钩、乘务员踏步、下部设备 |
 
-缺：正侧全长照、车顶俯视、车底逐箱、转向架与集电靴特写。
+缺：车顶正俯视、车底逐箱特写。
 
 ## 7.3 尺寸
 
@@ -958,8 +966,8 @@
 | 轨距 | 1435 mm |
 | 全长 | 先头 18900、中间 18700 mm |
 | 车体长 | 先头 18200、中间 18000 mm |
-| 车体宽 | 2800 mm |
-| 高度 | 车顶 3735、先头前头部 3745 mm |
+| 车体宽 | 2800 mm [百科]；先头 2880、中间 2878 mm [爱好者]（两说并列，建模时先头／中间差 2 mm 可忽略，2800 与 2880 之差须按照片比例复核） |
+| 高度 | 车顶 3735、先头前头部 3745 mm [百科]；车体高各车 3745 mm [爱好者] |
 | 地板面高 | 1150 mm |
 | 车门 | 每侧 4 扇双开（照片：长座车扉间 5 人座） |
 | 门宽、转向架中心距、固定轴距、车轮直径 | `null` |
@@ -979,7 +987,12 @@
 | 5 | 401（Mb1） | 控制装置、集电靴 | 长座 |
 | 6 | 406（Tc1） | 辅助电源、压缩机、集电靴 | 长座 |
 
-无卫生间（长座通勤车）。各车定员数值：`null`。
+无卫生间（长座通勤车）。各车定员与自重见下表（[爱好者] [なにわの地下鉄 400系](https://naniwa-subway.net/car/400/series400.html) 的编成表；401 形与 406 形的数值与车端铭牌照片一致：401＝139 人・34.8 t・2023 年 7 月，406＝125 人・31.4 t・2023 年 8 月）。
+
+| 形式 | 406 | 401 | 408 | 403 | 402 | 409 |
+|---|---|---|---|---|---|---|
+| 定员（座席） | 125（27） | 139（39） | 140（27） | 139（39） | 139（39） | 125（27） |
+| 自重 t | 31.4 | 34.8 | 24.8 | 33.6 | 33.9 | 31.4 |
 
 ## 7.5 席位
 
@@ -1067,8 +1080,9 @@
 | 优先席 | [Moha315-23](https://commons.wikimedia.org/wiki/File:JRC_Moha315-23_Priority-seat.jpg) | MaedaAkihiko · CC0 | 橙色座面与地贴、黄色扶手 |
 | 轮椅空间与卫生间侧 | [Kuha314-4](https://commons.wikimedia.org/wiki/File:JRC_Kuha314-4_Wheelchair-space.jpg) | MaedaAkihiko · CC0 | 白色卫生间外壁、灭火器、地面标识、车端小窗 |
 | 图纸 | [形式图（文章内）](https://news.railway-pressnet.com/archives/36798) | 资料：国土交通省；只记链接 | 六种车的三视图与平面布置 |
+| 正侧（全车，高清） | [モハ315-3034 侧视](https://railfile.jp/central/car/2024/06/m315-3034.html) | RailFile.jp · 未标自由许可，只记链接 | 三门、橙色腰带与门上橙条、一端单臂受电弓、两台空调与中央小罩、床下箱体逐个轮廓、两端转向架 |
 
-缺：车顶正俯视照片（形式图只给侧视轮廓）、转向架特写照片。
+缺：车顶正俯视照片（形式图只给侧视轮廓）、转向架特写（侧面轮廓见上表）。
 
 ## 8.3 尺寸
 
