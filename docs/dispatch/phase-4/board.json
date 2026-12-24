@@ -5,7 +5,7 @@
   "integration_branch": "integration/phase-4",
   "integration_worktree": "E:/SENKIRO/worktrees/integration-phase-4",
   "fork": "38ba910",
-  "updated_at": "2026-12-24T09:58:11+08:00",
+  "updated_at": "2026-12-24T14:23:12+08:00",
   "units": [
     {
       "id": "P4-W0-S1",
@@ -499,7 +499,7 @@
     {
       "id": "P4-S6-F",
       "wave": "P4-W3",
-      "title": "八处枢纽接入网页，站内 3D 与实景站台互跳",
+      "title": "九处枢纽接入网页，站内 3D 与实景站台互跳",
       "executor": "Claude Opus 5.6",
       "effort": "high",
       "trailer": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
@@ -514,6 +514,7 @@
         "P4-S6-D3",
         "P4-S6-G1",
         "P4-S6-G2",
+        "P4-S6-G3",
         "P3.5-3D-V3"
       ],
       "owned_paths": [
@@ -526,7 +527,7 @@
         "apps/web/tests/**"
       ],
       "status": "planned",
-      "note": "地区不新增，名古屋、札幌、博多不绑定地区；池袋、涩谷合入后各加一行"
+      "note": "地区不新增，名古屋、札幌、博多不绑定地区；涩谷合入后加一行"
     },
     {
       "id": "P4-S6-E",
@@ -599,7 +600,7 @@
         "packages/route-engine/**"
       ],
       "status": "merged",
-      "note": "截图已交 Morii 终审；GitHub、Google 真实登录与实体通行密钥没有验证",
+      "note": "截图已交 Morii 终审；GitHub、Google 真实登录与实体通行密钥没有验证；2026-12-24 返修：选站候选有时不出现",
       "launch": "2ad3cac",
       "session": "local_fea34e0d-375f-41b0-be24-cfa31a53f176",
       "head": "96558f3",
@@ -760,10 +761,12 @@
         "packages/data-stations/src/index.ts",
         "packages/data-stations/package.json"
       ],
-      "status": "in_progress",
-      "note": "东武图没有日期且是简图，开工先重开",
+      "status": "merged",
+      "note": "只走电梯时三个出口借道西武或东武付费区，照官方无障碍路线建，测试逐个点名",
       "launch": "45b2ce1",
-      "session": "local_3127b65e-c751-4937-9d8d-cb500731ddc1"
+      "session": "local_3127b65e-c751-4937-9d8d-cb500731ddc1",
+      "head": "161b93e",
+      "merge": "0766178"
     },
     {
       "id": "P4-S6-G4",
