@@ -2,9 +2,9 @@
 
 > 由 `render-board.mjs` 从 `board.json` 生成，不要手改本文件。
 
-更新时间：2026-12-24 09:57 · 集成线：`integration/phase-4` · 主控：P4-Coord (Claude Opus 5.6)
+更新时间：2026-12-24 09:58 · 集成线：`integration/phase-4` · 主控：P4-Coord (Claude Opus 5.6)
 
-共 33 单：等前置 9 · 进行中 5 · 已合入 19
+共 33 单：等前置 8 · 进行中 6 · 已合入 19
 
 ## W0 · 契约与调研
 
@@ -45,7 +45,7 @@
 
 | 单号 | 内容 | 模型 | 分支 | 前置 | 状态 | 备注 |
 |---|---|---|---|---|---|---|
-| [P4-S6-B1](s6-b1-city-tiles.md) | 城市编译器加固与六城瓦片编译 | Opus 5.6 · High | `claude/p4-city-tiles-build` | P4-S6-C、P3.5-3D-V3 | 等前置 | 一次只编一城；瓦片只放仓外 |
+| [P4-S6-B1](s6-b1-city-tiles.md) | 城市编译器加固与六城瓦片编译 | Opus 5.6 · High | `claude/p4-city-tiles-build-a20817` | P4-S6-C、P3.5-3D-V3 | 进行中 | 一次只编一城；瓦片只放仓外 |
 | P4-S6-B | 重点城市实景接入：六城瓦片、地下站台、列车与案内板 | Opus 5.6 · High | `feat/p4-city-tiles` | P4-S6-B1、P4-S6-E、P4-S7、P3.5-3D-V3 | 等前置 | 瓦片编译拆到 S6-B1；地下站场用 S6-E 套件（README §7.2）；先读电子屏手册（README §7.5） |
 | [P4-S6-F](s6-f-hubs-wiring.md) | 八处枢纽接入网页，站内 3D 与实景站台互跳 | Opus 5.6 · High | `claude/p4-hubs-wiring` | P4-S6-A、P4-S6-D1、P4-S6-D2、P4-S6-D3、P4-S6-G1、P4-S6-G2、P3.5-3D-V3 | 等前置 | 地区不新增，名古屋、札幌、博多不绑定地区；池袋、涩谷合入后各加一行 |
 | [P4-S6-E](s6-e-underground-platform.md) | 日本地下站台通用高精套件 | Opus 5.6 · High | `claude/p4-underground-platform` | P4-S5-A、P3.5-3D-V3 | 等前置 | 先补契约类别与实拍清单；运行时接入归 P4-S6-B |
