@@ -11,7 +11,7 @@ import numpy as np
 
 SPAN = {  # metres across and along one repeat, as sections.TILE
     "paving": (2.4, 2.4), "edge_stone": (1.2, 1.2), "tactile": (.3, .3), "tactile_bar": (.1, .3),
-    "concrete": (3.0, 3.0), "segment": (pi, 2.4), "wall_tile": (1.2, 1.2), "wall_panel": (2.4, 2.4),
+    "concrete": (3.0, 3.0), "segment": (3.15, 2.4), "wall_tile": (1.2, 1.2), "wall_panel": (2.4, 2.4),
     "vault": (2.4, 2.4), "accent": (.6, .6), "steel": (1.0, 1.0), "stone": (1.2, 1.2), "porcelain": (1.2, 1.2),
 }
 SIZE = {"tactile": (512, 512), "tactile_bar": (128, 512), "accent": (1024, 1024), "steel": (1024, 1024),

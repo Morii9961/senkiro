@@ -47,6 +47,7 @@ def material(k):
         return bpy.data.materials[name]
     m = bpy.data.materials.new(name)
     m.use_nodes = True
+    m.use_backface_culling = "glass" not in k      # written as doubleSided: false
     tree = m.node_tree
     bs = tree.nodes.get("Principled BSDF").inputs
 

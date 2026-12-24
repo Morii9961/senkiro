@@ -164,7 +164,7 @@ def portal_circle():
 
     def band(z0, z1, a0, a1, c0, c1):
         if max(c0 - a0, c1 - a1) > 1e-4:
-            b.face("concrete", [(0, a0, z0), (0, a1, z1), (0, c1, z1), (0, c0, z0)][::-1])
+            b.face("concrete", [(0, a0, z0), (0, a1, z1), (0, c1, z1), (0, c0, z0)])
     for z0, z1 in zip(zs, zs[1:]):
         h = [(r * r - z * z) ** .5 if abs(z) < r else 0 for z in (z0, z1)]
         if abs((z0 + z1) / 2) >= r:
@@ -183,9 +183,9 @@ def portal_circle():
         i0, i1 = ring(r, -.07)
         w0, w1 = ring(r + .16, 0)
         d0, d1 = ring(r, .02)
-        lip.face("concrete", [i0, i1, o1, o0])
-        lip.face("concrete", [o0, o1, w1, w0])
-        lip.face("concrete", [d0, d1, i1, i0])
+        lip.face("concrete", [o0, o1, i1, i0])
+        lip.face("concrete", [w0, w1, o1, o0])
+        lip.face("concrete", [i0, i1, d1, d0])
     lip.emit("portal_ring")
     fit = Batch()
     fit.box("green", -.012, 3.1, 2.98, .016, .26, .26, .006)

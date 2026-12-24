@@ -61,10 +61,12 @@ def island(finish="steel", rows=2, stair=0, psd=None, lift=None, columns=True):
             for a, b in zip(xs, xs[1:]):
                 out.append((f"psd-{psd}-filler", (a + b) / 2, 0, s * sec.ISLAND_WIDTH / 2, turn, b - a))
     else:
-        for s, turn in ((1, 180), (-1, 0)):
+        for s, turn in ((1, 0), (-1, 180)):
             # No mark where a column would stand on it, or beside the stairs and the lift.
             posts = [i[1] for i in out if i[0].startswith("column")]
             spots = [car * 20 + x for car in (-1, 0, 1) for x, _ in DOORS]
+            taken = [(i * P + o["fromX"] - .6, i * P + o["toX"] + .6) for i, k in kinds.items() if k in sec.OPENINGS for o in (sec.OPENINGS[k]["footprint"],)]
+            spots = [x for x in spots if not any(a < x < b for a, b in taken)]
             out += [("boarding-mark", x, 0, s * sec.ISLAND_WIDTH / 2, turn) for x in spots
                     if rows == 1 or all(abs(x - p) > 1.3 for p in posts)]
     for i, name, at in ((1, "bench", (0, 0, 0)), (-1, "bench", (0, 0, 0)), (2, "vending", (-4.587, 0, 0)), (-2, "bins", (4.806, 0, 0)),
@@ -106,10 +108,10 @@ SHOTS = {
     "10-escalator": ("stair", (-9.4, 1.6, .25), (0, 2.0, 0), 24, {}),
     "11-stair-side": ("stair", (-7.4, 1.6, 3.0), (4, 1.7, 1.3), 24, {}),
     "12-lift": ("stair", (-31.6, 1.6, -1.6), (-24.5, 1.5, .1), 26, {}),
-    "13-psd-half": ("psd-half", (12.4, 1.6, 1.2), (17.6, .8, 3.7), 26, {"doors": .55}),
-    "14-psd-full": ("psd-full", (12.4, 1.6, .9), (17.8, 1.3, 3.7), 24, {"doors": .55}),
+    "13-psd-half": ("psd-half", (15.75, 1.6, .7), (18.3, .85, 3.6), 22, {"doors": .55}),
+    "14-psd-full": ("psd-full", (15.75, 1.6, .4), (18.3, 1.3, 3.6), 21, {"doors": .55}),
     "15-side": ("side", (-16, 1.6, -5.4), (4, 1.4, -4.2), 24, {}),
-    "16-side-box": ("side", (27.2, 1.5, -4.0), (40, .4, 0), 24, {"exposure": 3.2}),
+    "16-side-box": ("side", (31, .9, -1.0), (50, .4, .3), 22, {"exposure": 3.2}),
     "17-station": ("psd-half", (-19.5, 1.62, -1.2), (2, 1.5, .3), 21, {}),
     "18-landing": ("stair", (8.6, 6.1, -.3), (0, 2.2, .1), 22, {}),
 }

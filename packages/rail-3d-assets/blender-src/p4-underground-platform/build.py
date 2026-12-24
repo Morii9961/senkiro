@@ -18,7 +18,7 @@ import ug  # noqa: E402
 MODULES = {
     "island-bay": station.island_bay, "side-bay": station.side_bay, "island-end": station.island_end,
     **{"column-" + k: (lambda k=k: station.column(k)) for k in ("steel", "tile", "stone")},
-    "sign-hanger": station.sign_hanger, "boarding-mark": station.boarding_mark,
+    "sign-hanger": station.sign_hanger, "boarding-mark": station.boarding_mark, "tactile-studs": station.tactile_studs,
     "trackway-single": tunnel.trackway_single, "trackway-double": tunnel.trackway_double,
     "tunnel-circle": tunnel.tunnel_circle, "tunnel-box": tunnel.tunnel_box, "portal-circle": tunnel.portal_circle,
 }

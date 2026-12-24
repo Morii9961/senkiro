@@ -382,11 +382,18 @@ def sign_hanger():
     node("socket_face_back", (-d / 2, -h / 2, 0), widthM=w - .036, heightM=h - .036)
 
 
+def tactile_studs():
+    """Raised dots and bars of two blocks, 0.6 m, for tactile lines that are swept along a curve. Origin at the platform edge, track towards +z."""
+    b = Batch()
+    studs(b, -.3, .3, 1, 0)
+    b.emit("tactile_studs")
+
+
 def boarding_mark():
-    """Decal on the floor inside the tactile line. Origin at the platform edge, z away from the train."""
+    """Decal on the floor inside the tactile line. Origin at the platform edge, track towards +z."""
     b = Batch()
     y = .0012
     for x in (-.68, .68):
-        b.face("mark", [(x - .3, y, 1.27 + 1.2), (x + .3, y, 1.27 + 1.2), (x + .3, y, 1.27), (x - .3, y, 1.27)],
+        b.face("mark", [(x + .3, y, -2.47), (x - .3, y, -2.47), (x - .3, y, -1.27), (x + .3, y, -1.27)],
                [(0, 0), (1, 0), (1, 1), (0, 1)])
     b.emit("boarding_marks")

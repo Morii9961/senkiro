@@ -6,7 +6,7 @@ import argparse
 import json
 import struct
 import sys
-from math import radians
+from math import cos, radians, sin
 from pathlib import Path
 
 sys.dont_write_bytecode = True
@@ -27,6 +27,60 @@ ON_RAIL = {"trackway-single", "tunnel-circle", "portal-circle", "trackway-double
 ATTACH = {"atos": ["atos-24-full", "atos-16-full", "atos-fpd-lcd"], "clock": ["station-clock"], "timing": ["timing-display"],
           "repeater": ["conductor-repeater"], "telespi": ["telespi-box"], "stop_button": ["stop-button"],
           "vending": ["vending-machine"], "bins": ["trash-bins"]}
+
+
+def viewpoints(key):
+    """Places a viewer can reach, as (x, y, z) in GLB coordinates."""
+    if key in ON_RAIL:
+        return [(x, y, z + dz) for x in (-5, 0, 5) for y in (1.2, 2.6) for z in TRAINS[key] for dz in (-.9, .9)] if key != "portal-circle" else [(-3, 2, 0), (-3, 1, 1)]
+    if key.startswith("psd"):
+        return [(x, y, z) for x in (-2.5, 0, 2.5) for y in (.5, 1.6) for z in (-1.5, 1.2)]
+    if key.startswith("column"):
+        return [(1.5 * x, y, 1.5 * z) for x, z in ((1, 0), (-1, 0), (0, 1), (0, -1), (.7, .7)) for y in (.6, 1.6)]
+    if key == "sign-hanger":
+        return [(x, 1.6, z) for x in (-3, 3) for z in (-1, 1)]
+    if key in ("boarding-mark", "tactile-studs"):
+        return [(x, 1.6, -2) for x in (-1.5, 0, 1.5)]
+    if key == "niche":
+        return [(-3, 1.6, z) for z in (-1.2, 0, 1.2)] + [(-1, 1.6, z) for z in (-3, 3)] + [(-.3, 1.5, 0), (1, 1.5, 0)]
+    if key == "side-bay":
+        return [(x, y, z) for x in (-5, 0, 5) for y, z in ((1.6, -1.5), (1.6, 1.8), (.6, 4), (2.4, 4.6))]
+    out = [(x, y, s * z) for x in (-5, -1.5, 1.5, 4) for s in (-1, 1) for y, z in ((1.6, 3.2), (.6, 5.2), (2.4, 5.8))]
+    if key == "island-stair":
+        out += [(-4.4, 1.6, z) for z in (-.8, .8)] + [(x, 1.6 + max(0, x + 3) * .55, z) for x in (-2, 1, 4) for z in (-.8, .8)]
+        out += [(8, 6.1, z) for z in (-.9, .9)] + [(9, 1.6, z) for z in (-1, 1, 3)]
+    if key in ("island-bay", "island-end"):
+        out += [(x, 1.6, 0) for x in (-5, 0, 3.5)]
+    return out
+
+
+def backfaces(key, objects):
+    """Single-sided faces seen from behind. A fan of rays from every viewpoint; glass and lamps are looked through."""
+    verts, faces, owner = [], [], []
+    for o in objects:
+        clear = ["glass" in s.material.name for s in o.material_slots]
+        base = len(verts)
+        verts += [o.matrix_world @ v.co for v in o.data.vertices]
+        for f in o.data.polygons:
+            if not clear[f.material_index]:
+                faces.append([base + i for i in f.vertices])
+                owner.append((o.name, o.material_slots[f.material_index].material.name))
+    bvh, seen, n = BVHTree.FromPolygons(verts, faces), {}, 1500
+    for p in viewpoints(key):
+        start = Vector((p[0], -p[2], p[1]))
+        for i in range(n):
+            h, a = 1 - 2 * (i + .5) / n, i * 2.399963
+            r = (1 - h * h) ** .5
+            d = Vector((r * cos(a), r * sin(a), h))
+            at, normal, index, _ = bvh.ray_cast(start, d, 30)
+            # The next bay and the ceiling slab of the trackway are not in this file; what they cover does not count.
+            next_bay = at and (at.x > sec.PITCH / 2 + .01 if p[0] < sec.PITCH / 2 else not -.01 < at.x - sec.PITCH / 2 < .1)
+            covered = at and key == "island-stair" and p[1] < sec.CEILING and (next_bay or abs(p[2]) > sec.STAIR_HALF and at.z > sec.SOFFIT)
+            if at and normal.dot(d) > .02 and not covered:
+                hit = seen.setdefault(owner[index], [0, (round(at.x, 2), round(at.z, 2), round(-at.y, 2)), p])
+                hit[0] += 1
+    # One or two rays of tens of thousands slip through a shared edge.
+    return {k: v for k, v in seen.items() if v[0] > 2}
 
 
 def read(path):
@@ -77,6 +131,8 @@ def check(key, path, shared):
         reach = {"island-stair": 9.4}.get(key, sec.PITCH / 2)
         if abs(lo[0] + sec.PITCH / 2) > .002 or abs(hi[0] - reach) > (.03 if key == "island-stair" else .002):
             problems.append(f"length {lo[0]:.4f}..{hi[0]:.4f}")
+    for (name, material), (count, at, eye) in sorted(backfaces(key, meshes).items(), key=lambda i: -i[1][0]):
+        problems.append(f"back of {name} [{material}] seen {count}x, at {at} from {eye}")
     moving = [o for o in meshes if "strokeX" in o or "strokeZ" in o or "swingYDeg" in o]
     fixed = [o for o in meshes if o not in moving]
     # Train envelope.
@@ -122,14 +178,24 @@ def check(key, path, shared):
     for im in doc.get("images", []):
         view = doc["bufferViews"][im["bufferView"]]
         images.append((im.get("name"), view["byteLength"]))
-    size = {i.name: tuple(i.size) for i in bpy.data.images}
-    memory = sum(w * h * 4 * 4 / 3 for w, h in size.values()) if key not in ("island-bay", "side-bay") else None
     tris = {n["name"]: sum(doc["accessors"][p["indices"]]["count"] // 3 for p in doc["meshes"][n["mesh"]]["primitives"]) for n in doc["nodes"] if "mesh" in n}
     info = {"bytes": len(raw), "triangles": sum(tris.values()), "nodes": tris, "textures": len(images), "textureBytes": sum(b for _, b in images),
             "materials": sorted(m["name"] for m in doc.get("materials", [])),
             "min": [round(lo[0], 3), round(lo[2], 3), round(-hi[1], 3)], "max": [round(hi[0], 3), round(hi[2], 3), round(-lo[1], 3)],
             "sockets": {n["name"]: [round(v, 4) for v in n.get("translation", (0, 0, 0))] for n in doc["nodes"] if n["name"].startswith("socket_")}}
-    del memory
+    # README 7.2: roughness of the floor, read back from the exported texture.
+    if key == "island-bay":
+        import numpy as np
+        im = next(i for i in bpy.data.images if i.name.startswith("paving_orm"))
+        px = np.empty(len(im.pixels), np.float32)
+        im.pixels.foreach_get(px)
+        low, high = np.percentile(px[1::4], (.1, 99.9))
+        print("    floor roughness", round(float(low), 3), round(float(high), 3), flush=True)
+        if low < .21 or high > .43:
+            problems.append(f"floor roughness {low:.3f}..{high:.3f}")
+    both = sorted(m["name"] for m in doc["materials"] if m.get("doubleSided") != ("glass" in m["name"] or None))
+    if both:
+        problems.append(f"wrong doubleSided flag on {both}")
     bad = [n["name"] for n in doc["nodes"] if "." in n["name"]]
     if bad:
         problems.append(f"renamed nodes {bad}")

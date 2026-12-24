@@ -30,7 +30,7 @@ STAIR_HALF = 1.7
 # Metres covered by one repeat of the texture, across and along.
 TILE = {
     "paving": (2.4, 2.4), "edge_stone": (1.2, 1.2), "tactile": (.3, .3), "tactile_bar": (.1, .3),
-    "concrete": (3.0, 3.0), "segment": (TUNNEL_R * pi / 3, 2.4), "wall_tile": (1.2, 1.2),
+    "concrete": (3.0, 3.0), "segment": (3.15, 2.4), "wall_tile": (1.2, 1.2),
     "wall_panel": (2.4, 2.4), "vault": (2.4, 2.4), "accent": (.6, .6), "steel": (1.0, 1.0),
     "stone": (1.2, 1.2), "porcelain": (1.2, 1.2),
 }
@@ -249,14 +249,15 @@ def perimeter(points, closed):
     return out
 
 
-# Openings and solid footprints of the stair and lift bays, in bay coordinates (x along, z across).
+# Openings and occupied floor of the stair and lift bays, in bay coordinates (x along, z across).
+# The stairs climb, so nothing cuts the floor.
 OPENINGS = {
     "island-stair": {
         "floor": None,
         "ceiling": {"fromX": -3.6, "toX": 6.0, "halfWidthM": STAIR_HALF + .12},
-        "footprint": {"fromX": -3.3, "toX": 6.0, "halfWidthM": STAIR_HALF + .12},
+        "footprint": {"fromX": -4.95, "toX": 6.0, "halfWidthM": 1.97},
     },
-    "island-lift": {"floor": None, "ceiling": None, "footprint": {"fromX": -1.2, "toX": 1.6, "halfWidthM": 1.35}},
+    "island-lift": {"floor": None, "ceiling": None, "footprint": {"fromX": -2.1, "toX": 1.63, "halfWidthM": 1.45}},
 }
 
 if __name__ == "__main__":
