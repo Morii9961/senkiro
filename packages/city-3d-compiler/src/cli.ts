@@ -5,7 +5,8 @@
  *   compile --city <cityId> | --config <file.json>  --out <dir>
  *           [--scope corridor|bbox] [--buffer <m>] [--tiles tx_ty,tx_ty]
  *           [--cache-dir <dir>] [--ortho-px 512] [--ortho-quality 72]
- *           [--gi-spacing 16] [--gi-rays 32] [--concurrency 6] [--generated-at YYYY-MM-DD]
+ *           [--gi-spacing 16] [--gi-rays 32] [--concurrency 6] [--retries 3]
+ *           [--generated-at YYYY-MM-DD]
  *   plan    --city <cityId> | --config <file.json> [--scope …] [--buffer <m>]
  *   verify  --pack <dir>
  *   index   --pack <dir> --version <v> --commit <full sha> --command <text>
@@ -122,7 +123,11 @@ function scopeOf(flags: Map<string, string>): PackScope {
 async function main(): Promise<void> {
   const { command, flags } = parseArgs(process.argv.slice(2));
   const cacheDir = flags.get('cache-dir') ?? join(tmpdir(), 'senkiro-city-3d-cache');
-  const fetcher = new CachingHttpFetcher({ cacheDir, concurrency: num(flags, 'concurrency', 6) });
+  const fetcher = new CachingHttpFetcher({
+    cacheDir,
+    concurrency: num(flags, 'concurrency', 6),
+    retries: num(flags, 'retries', 3),
+  });
   switch (command) {
     case 'plan': {
       const config = await loadConfig(flags);
