@@ -7,16 +7,17 @@
  *   1. fewest paid areas of a company at neither end. Such an area is entered only when nothing
  *      else connects, and the result names it: no source says which ticket allows it;
  *   2. fewest gate passes      — never leave a paid area and come back in;
- *   3. (`step_free` only) fewest links whose step-free status no source confirms;
- *   4. fewest floors changed   — a lift past three floors counts three;
- *   5. fewest boardings        — consecutive stairs / escalator / lift links of one kind are
+ *   3. fewest floors changed   — a lift past three floors counts three;
+ *   4. fewest boardings        — consecutive stairs / escalator / lift links of one kind are
  *                                one ride, so one lift through three floors beats two lifts;
+ *   5. (`step_free` only) fewest links whose step-free status no source confirms;
  *   6. fewest segments;
  *   7. (`standard` only) a mild preference escalator < stairs < lift, so lifts stay free for
  *      those who need them. It only ever breaks ties.
  *
- * Umeda, Kyoto and Shinjuku keep the order their published routes were checked in: rule 1 is off
- * and rule 3 comes after 5 ({@link KEPT_ORDER}).
+ * In `step_free` mode rule 2 is followed by "every link is confirmed step-free". That is no sum,
+ * so it cannot be a slot: a second search uses confirmed links only, and its route wins unless it
+ * enters more foreign areas or passes more gates (a second ticket) than the best over all links.
  *
  * Lexicographic order on additive, non-negative tuples is compatible with addition, so a
  * plain Dijkstra stays optimal. Ties resolve by state key, so results are deterministic.
@@ -70,13 +71,6 @@ function addCost(a: Cost, b: Cost): Cost {
     a[6] + b[6],
   ];
 }
-
-/** Hubs whose routes must stay as published until they are checked again under the full order. */
-const KEPT_ORDER: ReadonlySet<SkId<'complex'>> = new Set<SkId<'complex'>>([
-  'sk:complex:kansai:osaka-umeda',
-  'sk:complex:kansai:kyoto',
-  'sk:complex:kanto:shinjuku',
-]);
 
 const PREFERENCE: Readonly<Partial<Record<StationLinkKind, number>>> = {
   escalator: 0,
@@ -165,9 +159,7 @@ function edgeCost(
   const boarding = vertical && ride !== link.kind ? 1 : 0;
   const segment = vertical ? boarding : 1;
   const preference = mode === 'standard' && boarding === 1 ? (PREFERENCE[link.kind] ?? 0) : 0;
-  return KEPT_ORDER.has(graph.complexId)
-    ? [0, gate, edge.floorSpan, boarding, unconfirmed, segment, preference]
-    : [foreign, gate, unconfirmed, edge.floorSpan, boarding, segment, preference];
+  return [foreign, gate, edge.floorSpan, boarding, unconfirmed, segment, preference];
 }
 
 /** Minimal binary heap ordered by (cost, state key). */
@@ -255,6 +247,7 @@ function shortestPathTree(
   mode: StationRouteMode,
   allowInferred: boolean,
   home: HomeOperators,
+  confirmedOnly: boolean,
 ): Tree {
   const dist = new Map<string, Cost>();
   const prev = new Map<string, { edge: GraphEdge; from: string }>();
@@ -284,7 +277,10 @@ function shortestPathTree(
       bestState.set(state.place, state.key);
     }
     for (const edge of graph.outgoing.get(state.place) ?? []) {
-      if (!edgeAllowed(graph, edge, mode, allowInferred)) {
+      if (
+        !edgeAllowed(graph, edge, mode, allowInferred) ||
+        (confirmedOnly && effectiveStepFree(edge.link) !== true)
+      ) {
         continue;
       }
       const nextRide: RideKind = isVerticalLinkKind(edge.link.kind) ? edge.link.kind : 'none';
@@ -302,6 +298,12 @@ function shortestPathTree(
     }
   }
   return { dist, prev, bestState };
+}
+
+/** Foreign areas and gates on the best route of `tree` to `target`, or `undefined` without one. */
+function faresOf(tree: Tree, target: SkId<'place'>): string | undefined {
+  const key = tree.bestState.get(target);
+  return key === undefined ? undefined : tree.dist.get(key)?.slice(0, 2).join('/');
 }
 
 function notFound(
@@ -353,8 +355,7 @@ function assemble(
   for (const edge of path) {
     levelChanges += edge.floorSpan;
   }
-  const named = KEPT_ORDER.has(graph.complexId) ? [] : path;
-  const viaPaidAreas = named.flatMap((edge, stepIndex) => {
+  const viaPaidAreas = path.flatMap((edge, stepIndex) => {
     const zone = graph.nodes.get(edge.to)?.zone;
     return zone !== undefined && entersForeignArea(graph, edge, home)
       ? [
@@ -392,7 +393,8 @@ export interface RoutesFrom {
 
 /**
  * Single-source search. What counts as another company's paid area depends on the target, so
- * there is one Dijkstra per company of the targets asked for, run on first use.
+ * there is one Dijkstra per company of the targets asked for, run on first use (in `step_free`
+ * mode up to two: confirmed links only, then all).
  */
 export function routesFrom(
   graph: IndoorGraph,
@@ -402,20 +404,18 @@ export function routesFrom(
 ): RoutesFrom {
   const operatorsAt = (id: SkId<'place'>) => {
     const zone = graph.nodes.get(id)?.zone;
-    return zone === undefined || KEPT_ORDER.has(graph.complexId) ? [] : operatorsOf(graph, zone);
+    return zone === undefined ? [] : operatorsOf(graph, zone);
   };
   const originOperators = operatorsAt(origin);
-  const trees = new Map<string, { tree: Tree; home: HomeOperators }>();
-  const searchFor = (operators: readonly string[]) => {
-    const home = new Set([...originOperators, ...operators]);
-    const key = [...home].sort().join(' ');
-    const known = trees.get(key);
-    if (known !== undefined) {
-      return known;
+  const trees = new Map<string, Tree>();
+  const treeFor = (home: HomeOperators, confirmedOnly: boolean) => {
+    const key = [confirmedOnly, ...[...home].sort()].join(' ');
+    let tree = trees.get(key);
+    if (tree === undefined) {
+      tree = shortestPathTree(graph, origin, mode, allowInferred, home, confirmedOnly);
+      trees.set(key, tree);
     }
-    const search = { tree: shortestPathTree(graph, origin, mode, allowInferred, home), home };
-    trees.set(key, search);
-    return search;
+    return tree;
   };
   let reachable: ReadonlySet<SkId<'place'>> | undefined;
   return {
@@ -423,11 +423,14 @@ export function routesFrom(
     mode,
     // Costs decide which way, never whether: any one tree knows every reachable place.
     reachable() {
-      reachable ??= new Set(searchFor([]).tree.bestState.keys());
+      reachable ??= new Set(treeFor(new Set(originOperators), false).bestState.keys());
       return reachable;
     },
     to(target) {
-      const { tree, home } = searchFor(operatorsAt(target));
+      const home = new Set([...originOperators, ...operatorsAt(target)]);
+      const all = treeFor(home, false);
+      const confirmed = mode === 'step_free' ? treeFor(home, true) : all;
+      const tree = faresOf(confirmed, target) === faresOf(all, target) ? confirmed : all;
       const key = tree.bestState.get(target);
       if (key === undefined) {
         return null;
