@@ -58,7 +58,7 @@ export const p4Fleet: Readonly<Record<string, P4FleetSeries>> = {
   // jr-east-e235-1000
   'jr-east-e235-1000': {
     packId: 'p4-fleet/jr-east-e235-1000',
-    version: '2026.12.24-1',
+    version: '2026.12.24-2',
     title: 'E235-1000, Yokosuka and Sobu Rapid Line, basic set F-01 as delivered in 2020',
     sources: [
       {
@@ -124,9 +124,9 @@ export const p4Fleet: Readonly<Record<string, P4FleetSeries>> = {
         file: 'lead.glb',
         number: 'クハE234-1001',
         position: 1,
-        bytes: 21591384,
-        sha256: 'c7434624dc31143fcc989927aadb28c54f5d17ae4b251878df8a6615f1d506f4',
-        triangles: 455500,
+        bytes: 21595712,
+        sha256: 'cab02c43a002aace5f4412faba3c0353bd8e8cbc6f4a68479c195f91b9fd436c',
+        triangles: 454924,
         bodyLengthM: 19.57,
         couplingLengthM: 20.0,
         bodyWidthM: 2.95,
