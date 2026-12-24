@@ -5,7 +5,7 @@
   "integration_branch": "integration/phase-4",
   "integration_worktree": "E:/SENKIRO/worktrees/integration-phase-4",
   "fork": "38ba910",
-  "updated_at": "2026-12-24T14:40:06+08:00",
+  "updated_at": "2026-12-24T14:41:53+08:00",
   "units": [
     {
       "id": "P4-W0-S1",
@@ -128,9 +128,11 @@
       "owned_paths": [
         "docs/dispatch/phase-4/research/fleet-west.md"
       ],
-      "status": "in_progress",
+      "status": "merged",
       "launch": "2ad3cac",
-      "session": "local_83e82724-68cc-4ead-b705-280675ddfba7"
+      "session": "local_83e82724-68cc-4ead-b705-280675ddfba7",
+      "head": "34f6ed6",
+      "merge": "1a9c913"
     },
     {
       "id": "P4-W0-R6",
