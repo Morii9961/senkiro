@@ -1,0 +1,79 @@
+import '../../../apps/web/src/assets/fonts/fonts-cjk.css';
+import { GpuResourceRegistry } from '@senkiro/world-3d-renderer';
+import * as THREE from 'three';
+import { StationBoard } from '../src/boards/board.ts';
+import { housingMeshes } from '../src/boards/housing.ts';
+import type { SignLanguage } from '../src/boards/layout.ts';
+import type { BoardPhase } from '../src/signage.ts';
+import { BOARDS, type Sample } from './samples.ts';
+
+// ?board=<layout id>&language=ja|en&phase=idle|approaching|dwelling&turn=1&angle=30
+const query = new URLSearchParams(location.search);
+const pick = <T extends string>(name: string, all: readonly T[]): readonly T[] => {
+  const value = query.get(name);
+  return value ? all.filter((v) => v === value) : all;
+};
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+const registry = new GpuResourceRegistry();
+const angle = (Number(query.get('angle') ?? 0) * Math.PI) / 180;
+
+function show(sample: Sample, language: SignLanguage, phase: BoardPhase, width: number): void {
+  const { layout } = sample;
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x8c9296);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8a8a, 3));
+  const fields = { ...sample.fields, phase };
+  const board = new StationBoard(registry, layout, fields, (m) => m);
+  board.setGlow({ led: 1, lcd: 1, lightbox: 1, print: 0.5 });
+  let before = 0;
+  for (const [l, seconds] of layout.languages) {
+    if (l === language) {
+      break;
+    }
+    before += seconds;
+  }
+  before += Number(query.get('turn') ?? 0) * 2;
+  board.update(before, fields);
+  const body = new THREE.Group();
+  body.add(board.faces(), ...housingMeshes(layout.housing ?? [], registry, (m) => m)());
+  scene.add(body);
+  const size = new THREE.Box3().setFromObject(body).getSize(new THREE.Vector3());
+  const height = Math.round((width * (size.y + 0.05)) / (size.x + 0.05));
+  const camera = new THREE.PerspectiveCamera(12, width / height, 0.1, 100);
+  const distance = (size.y + 0.05) / 2 / Math.tan((6 * Math.PI) / 180) + size.z / 2;
+  const middle = new THREE.Box3().setFromObject(body).getCenter(new THREE.Vector3());
+  camera.position.set(Math.sin(angle) * distance, middle.y, Math.cos(angle) * distance);
+  camera.lookAt(middle);
+  const figure = document.createElement('figure');
+  const canvas = document.createElement('canvas');
+  canvas.width = width;
+  canvas.height = height;
+  const caption = document.createElement('figcaption');
+  caption.textContent = `${layout.id} / ${language} / ${phase}`;
+  figure.append(caption, canvas);
+  document.querySelector('main')?.append(figure);
+  // Until the web font is in, the board is drawn with a system font: draw once more after it.
+  board.update(0, fields);
+  renderer.setSize(width, height, false);
+  renderer.render(scene, camera);
+  canvas.getContext('2d')?.drawImage(renderer.domElement, 0, 0);
+}
+
+await Promise.all(
+  ['300', '500'].map((weight) =>
+    document.fonts.load(`${weight} 32px "Noto Sans JP"`, JSON.stringify(BOARDS)),
+  ),
+);
+const samples = BOARDS.filter((b) => !query.has('board') || b.layout.id === query.get('board'));
+const languages = pick('language', ['ja', 'en'] as const);
+const phases = pick('phase', ['idle', 'approaching', 'dwelling'] as const);
+const one = samples.length * languages.length * phases.length === 1;
+for (const sample of samples) {
+  for (const phase of phases) {
+    for (const language of languages) {
+      show(sample, language, phase, Number(query.get('width') ?? (one ? 1476 : 733)));
+    }
+  }
+}
+document.body.dataset.ready = 'true';

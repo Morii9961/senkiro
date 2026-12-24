@@ -1,7 +1,7 @@
 {
   "snapshot": {
-    "hash": "184e8f35bdc85f9224e210e2ecb699f3890958ca",
-    "date": "2026-12-24T21:32:16+08:00",
+    "hash": "12f3221395f5254d0beeb483c308759489bebfe1",
+    "date": "2026-12-24T21:44:13+08:00",
     "at": "2026-12-17T21:29:56+08:00",
     "summary": "Phase 3.5 第二轮 15 单已合入集成线，E1、E3、E4、E7、E10 已修复。余 7 个 E 项，另列 WebKit 图库风险与发布前验收。main 仍为 a489c20。",
     "path": "docs/status/project-status.json"
@@ -57,7 +57,7 @@
     }
   ],
   "phaseFour": {
-    "updatedAt": "2026-12-24T21:32:13+08:00",
+    "updatedAt": "2026-12-24T21:44:11+08:00",
     "branch": "integration/phase-4"
   },
   "environment": "Blender 5.3.1 已装好并核对（E:\\Program Files\\Blender Foundation\\Blender 5.3）",
@@ -28113,14 +28113,70 @@
             "insertions": 9,
             "deletions": 4
           }
+        },
+        {
+          "hash": "3a8e4751bdf07406eb87fec05f9fcfc04c4b9182",
+          "parents": [
+            "184e8f35bdc85f9224e210e2ecb699f3890958ca"
+          ],
+          "date": "2026-12-24T21:37:43+08:00",
+          "author": "Morii9961",
+          "subject": "docs(status): show the hub wiring and underground kit first steps on the workflow atlas",
+          "shortstat": {
+            "files": 2,
+            "insertions": 896,
+            "deletions": 48
+          }
+        },
+        {
+          "hash": "63acb4afb0a9e2eedf90127c689fbd6b537f279a",
+          "parents": [
+            "bb229a70720cbcb8bb17d0cf1a7f8fa40a4a5f4a"
+          ],
+          "date": "2026-12-24T21:38:49+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): size the memory rule by measured peaks",
+          "shortstat": {
+            "files": 1,
+            "insertions": 1,
+            "deletions": 1
+          }
+        },
+        {
+          "hash": "d9d2dd26a1820e981a298f001eb242a739d5d745",
+          "parents": [
+            "5439d11ab1eacf290bc332789659aac0f5c3075d"
+          ],
+          "date": "2026-12-24T21:40:45+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): record the lamp layouts for the next three trains",
+          "shortstat": {
+            "files": 5,
+            "insertions": 15,
+            "deletions": 8
+          }
+        },
+        {
+          "hash": "12f3221395f5254d0beeb483c308759489bebfe1",
+          "parents": [
+            "d9d2dd26a1820e981a298f001eb242a739d5d745"
+          ],
+          "date": "2026-12-24T21:44:13+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): record the first step of the station boards",
+          "shortstat": {
+            "files": 4,
+            "insertions": 9,
+            "deletions": 5
+          }
         }
       ],
       "signals": [],
       "milestones": [],
       "shortstat": {
-        "files": 278,
-        "insertions": 37782,
-        "deletions": 8654
+        "files": 290,
+        "insertions": 38703,
+        "deletions": 8716
       },
       "touched": [],
       "packages": [],
@@ -28910,6 +28966,19 @@
           "kind": "unit",
           "label": "关东与新干线其余车型资料",
           "packages": []
+        },
+        {
+          "hash": "bb229a70720cbcb8bb17d0cf1a7f8fa40a4a5f4a",
+          "parents": [
+            "3a8e4751bdf07406eb87fec05f9fcfc04c4b9182",
+            "5ccaaa8ab60101f873f8456a398e9e4d2dc5cebd"
+          ],
+          "date": "2026-12-24T21:38:43+08:00",
+          "author": "Morii9961",
+          "subject": "merge: P4-W0-R4 fleet-east supplements, timetable checks and first lamp layouts",
+          "kind": "unit",
+          "label": "三款车的灯组排布、默认车次核对与各车系补查",
+          "packages": []
         }
       ],
       "commits": [
@@ -29122,14 +29191,154 @@
             "insertions": 111,
             "deletions": 7
           }
+        },
+        {
+          "hash": "8e282bf9a4e6999754eefb7b5e81ba35cd9169f6",
+          "parents": [
+            "461d70aa8783bbbabbd5e1614e527f2ace56768b"
+          ],
+          "date": "2026-12-24T09:29:20+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): add Y500 front, cab and running gear references",
+          "shortstat": {
+            "files": 1,
+            "insertions": 30,
+            "deletions": 1
+          }
+        },
+        {
+          "hash": "ac8a66c5ca7dd4bd64be51299f5b216f232d7d86",
+          "parents": [
+            "8e282bf9a4e6999754eefb7b5e81ba35cd9169f6"
+          ],
+          "date": "2026-12-24T09:44:18+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): add E353 and E5/H5 side, cab and bogie references",
+          "shortstat": {
+            "files": 1,
+            "insertions": 34,
+            "deletions": 2
+          }
+        },
+        {
+          "hash": "e9a6594ecb1101f7c32d4a7c7b9bd39a2cb3ae91",
+          "parents": [
+            "ac8a66c5ca7dd4bd64be51299f5b216f232d7d86"
+          ],
+          "date": "2026-12-24T10:07:41+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): add Metro 17000 front, side, cab and bogie references",
+          "shortstat": {
+            "files": 1,
+            "insertions": 20,
+            "deletions": 1
+          }
+        },
+        {
+          "hash": "c0a2963bcf80dc8da501ed5961e84f893efee08b",
+          "parents": [
+            "e9a6594ecb1101f7c32d4a7c7b9bd39a2cb3ae91"
+          ],
+          "date": "2026-12-24T14:22:58+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): add Metro 18000 front, side, cab and bogie references",
+          "shortstat": {
+            "files": 1,
+            "insertions": 19,
+            "deletions": 1
+          }
+        },
+        {
+          "hash": "cf30f6cc958e33b77f89940e51a3bae3851756f4",
+          "parents": [
+            "c0a2963bcf80dc8da501ed5961e84f893efee08b"
+          ],
+          "date": "2026-12-24T14:28:44+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): add Metro 2000 front, side, roof, cab and bogie references",
+          "shortstat": {
+            "files": 1,
+            "insertions": 16,
+            "deletions": 1
+          }
+        },
+        {
+          "hash": "f4c1312984c3f4b58bcbba9c270f16a02ff999b1",
+          "parents": [
+            "cf30f6cc958e33b77f89940e51a3bae3851756f4"
+          ],
+          "date": "2026-12-24T14:31:36+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): add Odakyu 70000 dimensions, front, side, cab and display references",
+          "shortstat": {
+            "files": 1,
+            "insertions": 46,
+            "deletions": 1
+          }
+        },
+        {
+          "hash": "09b6d5247c873ebc7c01ddc768dd954f018f160b",
+          "parents": [
+            "f4c1312984c3f4b58bcbba9c270f16a02ff999b1"
+          ],
+          "date": "2026-12-24T14:33:35+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): add Tokyu 2020 front, side, cab, underfloor and display references",
+          "shortstat": {
+            "files": 1,
+            "insertions": 18,
+            "deletions": 1
+          }
+        },
+        {
+          "hash": "27804ea23c3f3023e523a2d6e0ad0bc6a1ed814d",
+          "parents": [
+            "09b6d5247c873ebc7c01ddc768dd954f018f160b"
+          ],
+          "date": "2026-12-24T14:36:52+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): add E233-3000 front reference",
+          "shortstat": {
+            "files": 1,
+            "insertions": 9,
+            "deletions": 1
+          }
+        },
+        {
+          "hash": "780b5a87ff8bfe9aa4a766513bb070d145b98fd6",
+          "parents": [
+            "27804ea23c3f3023e523a2d6e0ad0bc6a1ed814d"
+          ],
+          "date": "2026-12-24T21:24:55+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): verify fleet-east default trains against current timetables",
+          "shortstat": {
+            "files": 1,
+            "insertions": 22,
+            "deletions": 19
+          }
+        },
+        {
+          "hash": "5ccaaa8ab60101f873f8456a398e9e4d2dc5cebd",
+          "parents": [
+            "780b5a87ff8bfe9aa4a766513bb070d145b98fd6"
+          ],
+          "date": "2026-12-24T21:38:33+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): add lamp layouts for N700S, 225-100 and E259",
+          "shortstat": {
+            "files": 2,
+            "insertions": 173,
+            "deletions": 15
+          }
         }
       ],
       "signals": [],
       "milestones": [],
       "shortstat": {
-        "files": 15,
-        "insertions": 1022,
-        "deletions": 30
+        "files": 26,
+        "insertions": 1409,
+        "deletions": 73
       },
       "touched": [],
       "packages": [],
@@ -29140,7 +29349,7 @@
       "readOnly": [],
       "decisions": [
         {
-          "text": "两批资料已合入 9463714、0b2f8dd；第二批缺正前、正侧、驾驶室与车底，补查中",
+          "text": "三批资料已合入 9463714、0b2f8dd、bb229a7；其余 9 款车的灯组排布补写中",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
@@ -33275,8 +33484,39 @@
       "nextCrew": null,
       "relay": null,
       "starts": "da7881d03b8a1b9349e45b0a227d5c5522131e0e",
-      "merges": [],
-      "commits": [],
+      "merges": [
+        {
+          "hash": "5439d11ab1eacf290bc332789659aac0f5c3075d",
+          "parents": [
+            "63acb4afb0a9e2eedf90127c689fbd6b537f279a",
+            "68bb2d900953324ec6a2fd5680e068d5ed727a35"
+          ],
+          "date": "2026-12-24T21:40:26+08:00",
+          "author": "Morii9961",
+          "subject": "Merge P4-S7 M1 (sign engine and two JR West boards) into integration/phase-4",
+          "kind": "unit",
+          "label": "数据驱动的案内板引擎与两块 JR 西日本发车板",
+          "packages": [
+            "world-3d-runtime"
+          ]
+        }
+      ],
+      "commits": [
+        {
+          "hash": "68bb2d900953324ec6a2fd5680e068d5ed727a35",
+          "parents": [
+            "ee1ab3ca09eee42be14e957ab4d62b29eb9a45fc"
+          ],
+          "date": "2026-12-24T21:40:02+08:00",
+          "author": "Morii9961",
+          "subject": "feat(world-3d-runtime): add a data-driven sign engine with the first two JR West boards",
+          "shortstat": {
+            "files": 15,
+            "insertions": 2299,
+            "deletions": 0
+          }
+        }
+      ],
       "signals": [],
       "milestones": [
         {
@@ -33309,11 +33549,13 @@
         }
       ],
       "shortstat": {
-        "files": 0,
-        "insertions": 0,
+        "files": 15,
+        "insertions": 2299,
         "deletions": 0
       },
-      "touched": [],
+      "touched": [
+        "world-3d-runtime"
+      ],
       "packages": [],
       "owned": [
         "`packages/world-3d-runtime/src/{departure-board,led-surface,signage,rail-alignment,station-layer}.ts`",
@@ -33329,7 +33571,7 @@
           "path": "docs/dispatch/phase-4/board.json"
         },
         {
-          "text": "V3-W4 合流前只新增 src/boards；增加悬吊导视牌与五家公司；JR 东日本搬迁放最后",
+          "text": "第一阶段已合入 5439d11，待补报告与实拍出处；V3-W4 合流前只新增 src/boards；增加悬吊导视牌与五家公司；JR 东日本搬迁放最后",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
@@ -48922,6 +49164,234 @@
         "world-3d-runtime"
       ],
       "validation": null
+    },
+    {
+      "hash": "3a8e4751bdf07406eb87fec05f9fcfc04c4b9182",
+      "label": "docs(status): show the hub wiring and underground kit first steps on the workflow atlas",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-24T21:37:43+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "bb229a70720cbcb8bb17d0cf1a7f8fa40a4a5f4a",
+      "label": "三款车的灯组排布、默认车次核对与各车系补查",
+      "phase": "P4",
+      "unitId": "P4-W0-R4",
+      "date": "2026-12-24T21:38:43+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "63acb4afb0a9e2eedf90127c689fbd6b537f279a",
+      "label": "docs(phase-4): size the memory rule by measured peaks",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-24T21:38:49+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "5439d11ab1eacf290bc332789659aac0f5c3075d",
+      "label": "数据驱动的案内板引擎与两块 JR 西日本发车板",
+      "phase": "P4",
+      "unitId": "P4-S7",
+      "date": "2026-12-24T21:40:26+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "d9d2dd26a1820e981a298f001eb242a739d5d745",
+      "label": "docs(phase-4): record the lamp layouts for the next three trains",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-24T21:40:45+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "12f3221395f5254d0beeb483c308759489bebfe1",
+      "label": "docs(phase-4): record the first step of the station boards",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-24T21:44:13+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
     }
   ],
   "matrix": [
@@ -49102,8 +49572,8 @@
     }
   ],
   "kpis": {
-    "commits": 1192,
-    "merges": 151,
+    "commits": 1207,
+    "merges": 153,
     "relays": 19,
     "parallelMean": 3,
     "parallelPeak": 4
