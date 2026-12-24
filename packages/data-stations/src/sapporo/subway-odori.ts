@@ -1,5 +1,5 @@
 import type { FareZone, LocalizedNames, SkId } from '@senkiro/contracts';
-import { type Bounds, names, platformNames, track } from '../nagoya/hub-builder.ts';
+import { type Bounds, names, platformNames, track } from '../hub-kit/hub-builder.ts';
 import { lines, odoriMap, odoriSector, subwayPaid, wikipedia } from './sources.ts';
 import { directions, nambokuHall, platformDoors } from './subway-sapporo.ts';
 

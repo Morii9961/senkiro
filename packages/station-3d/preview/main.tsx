@@ -1,19 +1,18 @@
-import type { Locale } from '@senkiro/contracts';
-import { kyotoHubDataset } from '@senkiro/data-stations/kyoto';
-import { shinjukuHubDataset } from '@senkiro/data-stations/shinjuku';
-import { umedaHubDataset } from '@senkiro/data-stations/umeda';
+import { APP_HUBS, type Locale, type StationHubDataset } from '@senkiro/contracts';
+import * as published from '@senkiro/data-stations';
 import { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { StationExplorer, t } from '../src/index.ts';
 
 const parameters = new URLSearchParams(location.search);
-const datasets = new Map([
-  ['kyoto', kyotoHubDataset],
-  ['umeda', umedaHubDataset],
-  ['shinjuku', shinjukuHubDataset],
-]);
+const datasets = new Map(
+  APP_HUBS.map((hub): [string, StationHubDataset] => [
+    hub,
+    (published as Record<string, unknown>)[`${hub}HubDataset`] as StationHubDataset,
+  ]),
+);
 const hub = parameters.get('hub') ?? location.pathname.split('/').find(Boolean) ?? 'kyoto';
-const dataset = datasets.get(hub) ?? kyotoHubDataset;
+const dataset = datasets.get(hub) ?? published.kyotoHubDataset;
 const requestedLocale = parameters.get('locale');
 const locale: Locale =
   requestedLocale === 'ja' || requestedLocale === 'en' ? requestedLocale : 'zh-CN';

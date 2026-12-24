@@ -195,7 +195,7 @@ describe('§3.2 layers from trackGraph', () => {
       (f) => f.properties.id === 'sk:station:kansai:jr-west-kyoto',
     );
     expect(jr?.properties.importance_rank).toBe(1);
-    expect(HUB_COMPLEX_IDS.kyoto).toBe(KYOTO);
+    expect(HUB_COMPLEX_IDS.kyoto).toEqual([KYOTO]);
   });
 
   it('flags shinkansen and keeps unknown station codes empty, not guessed', () => {

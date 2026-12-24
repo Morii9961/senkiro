@@ -1,5 +1,5 @@
 import type { PlatformSide } from '@senkiro/contracts';
-import { doors, names } from './hub-model.ts';
+import { doors, names } from '../hub-kit/hub-model.ts';
 import {
   eastLobby,
   middleConcourse,

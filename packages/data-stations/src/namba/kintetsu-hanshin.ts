@@ -1,4 +1,4 @@
-import { names } from './hub-model.ts';
+import { names } from '../hub-kit/hub-model.ts';
 import { eastLobby, westLobby } from './public.ts';
 import { cityMap, hanshinMap, kintetsuAccess, kintetsuMap, sector } from './sources.ts';
 

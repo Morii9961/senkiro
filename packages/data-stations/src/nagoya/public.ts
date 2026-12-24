@@ -1,5 +1,5 @@
 import type { StationPlace } from '@senkiro/contracts';
-import { type Bounds, names } from './hub-builder.ts';
+import { type Bounds, names } from '../hub-kit/hub-builder.ts';
 import {
   aonamiMap,
   jrMap,

@@ -1,9 +1,10 @@
-import type {
-  FareZone,
-  SkId,
-  StationHubDataset,
-  StationLink,
-  StationRouteMode,
+import {
+  APP_HUBS,
+  type FareZone,
+  type SkId,
+  type StationHubDataset,
+  type StationLink,
+  type StationRouteMode,
 } from '@senkiro/contracts';
 import {
   buildIndoorGraph,
@@ -11,6 +12,7 @@ import {
   validateStationHubDataset,
 } from '@senkiro/station-3d';
 import { describe, expect, it } from 'vitest';
+import * as published from '../src/index.ts';
 import { shinjukuHub, shinjukuHubDataset, umedaHub, umedaHubDataset } from '../src/index.ts';
 
 const KSJ = 'sk:source:jp:mlit-ksj-n02-24';
@@ -236,6 +238,17 @@ describe.each(hubs)(
     );
   },
 );
+
+it('publishes a valid dataset of its own complex for every hub of the app', () => {
+  const datasets = APP_HUBS.map(
+    (hub) => (published as Record<string, unknown>)[`${hub}HubDataset`] as StationHubDataset,
+  );
+  for (const [index, dataset] of datasets.entries()) {
+    expect(dataset, APP_HUBS[index]).toBeDefined();
+    expect(validateStationHubDataset(dataset), APP_HUBS[index]).toEqual([]);
+  }
+  expect(new Set(datasets.map(({ complex }) => complex.id)).size).toBe(APP_HUBS.length);
+});
 
 it('preserves Shinjuku exit-only gate orientation, landings and non-railway levels', () => {
   const data = shinjukuHubDataset;

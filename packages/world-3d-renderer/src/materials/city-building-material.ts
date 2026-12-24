@@ -2,6 +2,8 @@ import type { BuildingRecord } from '@senkiro/city-3d-core';
 import * as THREE from 'three';
 
 import type { GpuResourceRegistry } from '../gpu/lifecycle.ts';
+import type { SkyGradientUniforms } from '../lighting/physical-atmosphere.ts';
+import { SKY_GRADIENT_GLSL_CHUNK, skyPaletteAt } from '../lighting/sky-palette.ts';
 import { INTERIOR_PARALLAX_GLSL_CHUNK } from '../shaders/interior-parallax.ts';
 import {
   BUILT_SURFACE_GLSL_CHUNK,
@@ -95,8 +97,11 @@ export interface CityBuildingMaterialUniforms {
   uInteriorEmissiveGain: { value: number };
   uInteriorFloorHeightM: { value: number };
   uInteriorBayWidthM: { value: number };
-  uInteriorSkyTopColor: { value: THREE.Color };
-  uInteriorSkyHorizonColor: { value: THREE.Color };
+  uSkyZenith: { value: THREE.Color };
+  uSkyHorizon: { value: THREE.Color };
+  uSkyGlow: { value: THREE.Color };
+  uSkyShape: { value: THREE.Vector3 };
+  uSkySunDir: { value: THREE.Vector3 };
   uPunchedWindowStrength: { value: number };
 }
 
@@ -153,6 +158,7 @@ uniform vec2 uBuildingLayerScales[6];
 uniform sampler2D uBuildingMetaTex;
 uniform vec2 uBuildingMetaTexSize;
 uniform float uPunchedWindowStrength;
+uniform vec3 uSkySunDir;
 
 varying float vFacadeClass;
 varying float vBuildingId;
@@ -165,6 +171,17 @@ varying vec3 vWorldBitangent;
 ${BUILT_SURFACE_GLSL_CHUNK}
 
 ${INTERIOR_PARALLAX_GLSL_CHUNK}
+
+${SKY_GRADIENT_GLSL_CHUNK}
+
+/** Panes never hang exactly in one plane: each mirrors a slightly different piece of sky. */
+vec3 senkPaneNormal(vec3 n, vec3 t, vec3 b, vec2 uvM, float buildingId) {
+  vec2 pane = floor(uvM / vec2(max(1.8, uInteriorBayWidthM), max(2.6, uInteriorFloorHeightM)));
+  float a = senkInteriorHash21(pane * 1.37 + buildingId * 0.713);
+  float c = senkInteriorHash21(pane * 2.11 + buildingId * 0.317 + 9.7);
+  float near = 1.0 - smoothstep(0.35, 1.4, senkInteriorPixelM);
+  return normalize(n + (t * (a - 0.5) + b * (c - 0.5)) * 0.022 * near);
+}
 
 vec4 fetchBuildingMetadata(float buildingId) {
   float idx = floor(max(0.0, buildingId) + 0.5);
@@ -180,22 +197,36 @@ export const CITY_BUILDING_FRAGMENT_COLOR_BODY = /* glsl */ `
 vec4 senkMeta = fetchBuildingMetadata(vBuildingId);
 vec3 senkBldgColorLinear = senkMeta.rgb;
 float senkGroundTpY = senkMeta.a;
+vec3 senkWorldN = normalize(vWorldNormal);
+vec3 senkTangent = normalize(vWorldTangent);
+vec3 senkBitangent = normalize(vWorldBitangent);
+vec2 senkMetricUv = vMetricUv;
+// Surveys file the steep faces of a tapering tower under "roof", and an aerial photo smeared over
+// one is a pale blank. High above the street a leaning face is a curtain wall.
+bool senkLeans = senkWorldN.y > 0.035 && senkWorldN.y < 0.6 && vWorldPos.y - senkGroundTpY > 14.0;
+if (senkLeans) {
+  senkTangent = normalize(vec3(-senkWorldN.z, 0.0, senkWorldN.x));
+  senkBitangent = cross(senkWorldN, senkTangent);
+  senkBitangent *= sign(senkBitangent.y);
+  senkMetricUv = vec2(dot(vWorldPos, senkTangent), vWorldPos.y - senkGroundTpY);
+}
+// Taken before any branch, where derivatives are defined; the window frames use it to stay smooth.
+senkInteriorPixelM = max(0.002, max(length(dFdx(senkMetricUv)), length(dFdy(senkMetricUv))));
 
-int senkFacadeId = int(floor(vFacadeClass + 0.5));
+int senkFacadeId = senkLeans ? 7 : int(floor(vFacadeClass + 0.5));
 bool senkIsGlassCurtain = (senkFacadeId == 7);
 int senkLayerIdx = clamp(senkFacadeId - 1, 0, 5);
 vec2 senkPhysSize = max(vec2(0.25), uBuildingLayerScales[senkLayerIdx]);
-vec2 senkTiledUv = vMetricUv / senkPhysSize;
+vec2 senkTiledUv = senkMetricUv / senkPhysSize;
 
-vec3 senkWorldN = normalize(vWorldNormal);
 vec3 senkBeveledN = applyBuiltSurfaceMicroBevelNormal(vWorldPos, senkWorldN);
 float senkIsRoof = (senkFacadeId == 6) ? 1.0 : smoothstep(0.62, 0.84, senkWorldN.y);
 vec3 senkWorldViewDir = normalize(cameraPosition - vWorldPos);
 
 // Tangent-space view direction for Ray-Boxed interior rooms
 vec3 senkViewDirTS = vec3(
-  dot(senkWorldViewDir, normalize(vWorldTangent)),
-  dot(senkWorldViewDir, normalize(vWorldBitangent)),
+  dot(senkWorldViewDir, senkTangent),
+  dot(senkWorldViewDir, senkBitangent),
   dot(senkWorldViewDir, senkBeveledN)
 );
 
@@ -218,32 +249,39 @@ senkAlbedo *= senkContactAo;
 // Evaluate Ray-Boxed interior room parallax on glass curtain walls (aFacade == 7)
 // and upper-storey punched windows on vertical walls (aFacade 1..5).
 vec3 senkInteriorEmissive = vec3(0.0);
+// Share of glass in this pixel and how strongly it mirrors: coated curtain walls more than sashes.
+float senkGlassShare = 0.0;
+float senkGlassF0 = 0.04;
 if (senkIsGlassCurtain) {
   InteriorParallaxResult senkGlass = evaluateRayBoxedInterior(
-    vMetricUv,
+    senkMetricUv,
     senkViewDirTS,
-    senkBeveledN,
-    senkWorldViewDir,
     vBuildingId,
     1.0
   );
   vec3 mullionAlbedo = senkBldgColorLinear * 0.22 * senkContactAo;
-  senkAlbedo = mix(mullionAlbedo, senkGlass.glassReflection * 0.55, senkGlass.windowMask);
+  // Glass has no colour of its own in daylight: the pane is dark, and the sky in it is a reflection.
+  senkAlbedo = mix(mullionAlbedo, vec3(0.012, 0.015, 0.018), senkGlass.windowMask);
+  senkAlbedo = mix(senkAlbedo, vec3(0.03, 0.032, 0.036), senkGlass.frameMask);
   senkRoughness = mix(0.32, senkGlass.glassRoughness, senkGlass.windowMask);
   senkInteriorEmissive = senkGlass.interiorRadiance * senkGlass.windowMask;
+  senkGlassShare = senkGlass.windowMask;
+  senkGlassF0 = 0.17;
 } else if (senkIsRoof < 0.25 && uPunchedWindowStrength > 0.01 && (vWorldPos.y - senkGroundTpY) > 3.2) {
   InteriorParallaxResult senkWin = evaluateRayBoxedInterior(
-    vMetricUv,
+    senkMetricUv,
     senkViewDirTS,
-    senkBeveledN,
-    senkWorldViewDir,
     vBuildingId,
     0.0
   );
   float winWeight = senkWin.windowMask * clamp(uPunchedWindowStrength, 0.0, 1.0);
-  senkAlbedo = mix(senkAlbedo, senkWin.glassReflection * 0.45, winWeight * 0.85);
+  senkAlbedo = mix(senkAlbedo, vec3(0.014, 0.016, 0.018), winWeight);
   senkRoughness = mix(senkRoughness, senkWin.glassRoughness, winWeight);
+  senkAlbedo = mix(senkAlbedo, vec3(0.035, 0.037, 0.04), senkWin.frameMask);
+  senkRoughness = mix(senkRoughness, 0.42, senkWin.frameMask);
   senkInteriorEmissive = senkWin.interiorRadiance * winWeight;
+  senkGlassShare = winWeight;
+  senkGlassF0 = 0.09;
 }
 
 diffuseColor.rgb = senkAlbedo;
@@ -256,18 +294,40 @@ roughnessFactor = senkRoughness;
 export const CITY_BUILDING_FRAGMENT_NORMAL_BODY = /* glsl */ `
 if (!senkIsGlassCurtain) {
   vec3 senkPerturbedWorldN = normalize(
-    normalize(vWorldTangent) * (senkNormalTS.x * 0.85) +
-    normalize(vWorldBitangent) * (senkNormalTS.y * 0.85) +
+    senkTangent * (senkNormalTS.x * 0.85) +
+    senkBitangent * (senkNormalTS.y * 0.85) +
     senkBeveledN * max(0.25, senkNormalTS.z)
   );
   normal = normalize((viewMatrix * vec4(senkPerturbedWorldN, 0.0)).xyz);
 } else {
-  normal = normalize((viewMatrix * vec4(senkBeveledN, 0.0)).xyz);
+  vec3 senkPaneN = senkPaneNormal(senkBeveledN, senkTangent, senkBitangent, senkMetricUv, vBuildingId);
+  normal = normalize((viewMatrix * vec4(senkPaneN, 0.0)).xyz);
 }
 `;
 
 export const CITY_BUILDING_FRAGMENT_EMISSIVE_BODY = /* glsl */ `
 totalEmissiveRadiance += senkInteriorEmissive;
+`;
+
+/** Runs once the material is set up and before any light is added. */
+export const CITY_BUILDING_FRAGMENT_GLASS_F0_BODY = /* glsl */ `
+material.specularColor = mix(material.specularColor, vec3(senkGlassF0), senkGlassShare);
+material.specularColorBlended = mix(material.specularColorBlended, vec3(senkGlassF0), senkGlassShare);
+`;
+
+/**
+ * Panes mirror the sky of the scene, not the photo of another sky that lights the walls. Around the
+ * lower floors other buildings stand in front of it.
+ */
+export const CITY_BUILDING_FRAGMENT_GLASS_SKY_BODY = /* glsl */ `
+#if defined( RE_IndirectSpecular )
+if (senkGlassShare > 0.01) {
+  vec3 senkMirrorDir = reflect(-senkWorldViewDir, inverseTransformDirection(normal, viewMatrix));
+  float senkSkyline = clamp((24.0 - (vWorldPos.y - senkGroundTpY)) / 46.0, -0.04, 0.46);
+  radiance = mix(
+    radiance, senkMirroredSky(senkMirrorDir, normalize(uSkySunDir), senkSkyline), senkGlassShare);
+}
+#endif
 `;
 
 /**
@@ -321,7 +381,10 @@ export interface CityBuildingMaterialHandle {
   readonly material: THREE.MeshStandardMaterial;
   readonly uniforms: CityBuildingMaterialUniforms;
   setSunAltitudeDeg(altitudeDeg: number): void;
-  setSkyReflectionColors(topLinear: THREE.Color, horizonLinear: THREE.Color): void;
+  /** Brightness of lit rooms, 1 by default. */
+  setInteriorEmissiveGain(gain: number): void;
+  /** Takes over the scene's sky; its values are read every frame. */
+  bindSky(sky: SkyGradientUniforms, sunDirection: { value: THREE.Vector3 }): void;
   setRoofOrthoAtlas(
     texture: THREE.Texture | null,
     boundsM: readonly [number, number, number, number] | null,
@@ -367,6 +430,7 @@ export function createCityBuildingMaterial(
       )
     : new THREE.Vector4(0, 0, 0, 0);
 
+  const noon = skyPaletteAt(45);
   const uniforms: CityBuildingMaterialUniforms = {
     uBuildingAlbedoArray: { value: options.library.buildingAlbedoArray },
     uBuildingNormalArray: { value: options.library.buildingNormalArray },
@@ -384,10 +448,13 @@ export function createCityBuildingMaterial(
     uRoofOrthoBlend: { value: options.roofOrthoAtlas ? cfg.roofOrthoBlend : 0 },
     uSunAltitudeDeg: { value: options.initialSunAltitudeDeg ?? 25 },
     uInteriorEmissiveGain: { value: 1.0 },
-    uInteriorFloorHeightM: { value: options.floorHeightM ?? 3.4 },
-    uInteriorBayWidthM: { value: options.bayWidthM ?? 2.8 },
-    uInteriorSkyTopColor: { value: new THREE.Color(0.14, 0.34, 0.68) },
-    uInteriorSkyHorizonColor: { value: new THREE.Color(0.58, 0.7, 0.84) },
+    uInteriorFloorHeightM: { value: options.floorHeightM ?? 3.6 },
+    uInteriorBayWidthM: { value: options.bayWidthM ?? 2.1 },
+    uSkyZenith: { value: new THREE.Color(...noon.zenith) },
+    uSkyHorizon: { value: new THREE.Color(...noon.horizon) },
+    uSkyGlow: { value: new THREE.Color(...noon.glow) },
+    uSkyShape: { value: new THREE.Vector3(noon.glowAmount, noon.glowFalloff, noon.riseFalloff) },
+    uSkySunDir: { value: new THREE.Vector3(0, 1, 0) },
     uPunchedWindowStrength: { value: 0.72 },
   };
 
@@ -396,7 +463,7 @@ export function createCityBuildingMaterial(
     roughness: 0.85,
     metalness: 0.04,
   });
-  material.customProgramCacheKey = () => 'senkiro-v3-city-building-pbr-v1';
+  material.customProgramCacheKey = () => 'senkiro-v3-city-building-pbr-v2';
 
   material.onBeforeCompile = (shader) => {
     Object.assign(shader.uniforms, uniforms);
@@ -419,6 +486,14 @@ export function createCityBuildingMaterial(
       .replace(
         '#include <emissivemap_fragment>',
         `#include <emissivemap_fragment>\n${CITY_BUILDING_FRAGMENT_EMISSIVE_BODY}`,
+      )
+      .replace(
+        '#include <lights_physical_fragment>',
+        `#include <lights_physical_fragment>\n${CITY_BUILDING_FRAGMENT_GLASS_F0_BODY}`,
+      )
+      .replace(
+        '#include <lights_fragment_maps>',
+        `#include <lights_fragment_maps>\n${CITY_BUILDING_FRAGMENT_GLASS_SKY_BODY}`,
       );
   };
 
@@ -428,12 +503,14 @@ export function createCityBuildingMaterial(
   return {
     material,
     uniforms,
+    setInteriorEmissiveGain(gain: number) {
+      uniforms.uInteriorEmissiveGain.value = Math.max(0, gain);
+    },
     setSunAltitudeDeg(altitudeDeg: number) {
       uniforms.uSunAltitudeDeg.value = altitudeDeg;
     },
-    setSkyReflectionColors(topLinear: THREE.Color, horizonLinear: THREE.Color) {
-      uniforms.uInteriorSkyTopColor.value.copy(topLinear);
-      uniforms.uInteriorSkyHorizonColor.value.copy(horizonLinear);
+    bindSky(sky, sunDirection) {
+      Object.assign(uniforms, sky, { uSkySunDir: sunDirection });
     },
     setRoofOrthoAtlas(texture, boundsM, blend = cfg.roofOrthoBlend) {
       uniforms.uRoofOrthoAtlas.value = texture;

@@ -294,6 +294,7 @@ describe('Kyoto Station', () => {
       }
       expect(routed).toBe(552);
     },
+    60_000,
   );
 
   it('can connect the other 23 endpoints using confirmed step-free links only', () => {

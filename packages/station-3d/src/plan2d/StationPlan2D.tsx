@@ -11,11 +11,12 @@ import type {
 } from '@senkiro/contracts';
 import { type CSSProperties, type KeyboardEvent, useMemo, useState } from 'react';
 import { isVerticalLinkKind } from '../graph/build.ts';
-import { linkKindLabel, nameText, placeKindLabel, t } from '../i18n.ts';
+import { linkKindLabel, nameText, passageWayLabel, placeKindLabel, t } from '../i18n.ts';
 import {
   clampToFootprint,
   deckWalls,
   footprintBounds,
+  joinsFloors,
   linkPorts,
   openingsFor,
   PASSAGE_WIDTH,
@@ -100,7 +101,9 @@ function accessMarks(place: StationPlace, bank: readonly StationLink[]): AccessK
   if (place.kind === 'entrance') {
     return ['entrance'];
   }
-  const kinds = new Set(bank.map(({ kind }) => kind));
+  const kinds = new Set(
+    bank.flatMap(({ kind, ways }) => (kind === 'passage' ? (ways ?? []) : kind)),
+  );
   const marks = ACCESS_KINDS.filter((kind) => kinds.has(kind));
   return marks.length ? marks : ['landing'];
 }
@@ -165,6 +168,17 @@ export function StationPlan2D({
     () => new Map(dataset.places.map((place) => [place.id, place])),
     [dataset.places],
   );
+  // Ramps and moving walkways join the legend only where one changes floors.
+  const shownKinds = new Set<AccessKind>([
+    'stairs',
+    'escalator',
+    'elevator',
+    ...dataset.links.flatMap((link) =>
+      joinsFloors(link, placeById, floorOf)
+        ? (link.ways ?? []).flatMap((way) => (way === 'steps' ? [] : way))
+        : [],
+    ),
+  ]);
   const routePoints = useMemo(
     () => (route ? buildRoutePoints(dataset, route) : []),
     [dataset, route],
@@ -668,7 +682,7 @@ export function StationPlan2D({
     const ids = new Set(places.map(({ id }) => id));
     const bank = new Map<SkId<'place'>, StationLink[]>();
     for (const link of dataset.links) {
-      if (isVerticalLinkKind(link.kind)) {
+      if (isVerticalLinkKind(link.kind) || joinsFloors(link, placeById, floorOf)) {
         for (const endpoint of [link.fromPlaceId, link.toPlaceId]) {
           if (ids.has(endpoint)) {
             const current = bank.get(endpoint) ?? [];
@@ -992,12 +1006,14 @@ export function StationPlan2D({
               {t(locale, 'schematicPassage')}
             </li>
           ) : null}
-          {ACCESS_KINDS.map((kind) => (
+          {ACCESS_KINDS.filter((kind) => shownKinds.has(kind)).map((kind) => (
             <li key={kind}>
               <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
                 <AccessSymbol kind={kind} />
               </svg>
-              {linkKindLabel(locale, kind)}
+              {kind === 'ramp' || kind === 'moving_walkway'
+                ? passageWayLabel(locale, kind)
+                : linkKindLabel(locale, kind)}
             </li>
           ))}
         </ul>

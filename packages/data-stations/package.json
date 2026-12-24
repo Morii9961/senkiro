@@ -2,7 +2,7 @@
   "name": "@senkiro/data-stations",
   "version": "0.1.0",
   "private": true,
-  "description": "Source-traceable SENKIRO indoor station datasets for Umeda, Shinjuku, Kyoto, Yokohama, Nagoya, Sapporo, Namba, Sannomiya, Tokyo and Shinagawa.",
+  "description": "Source-traceable SENKIRO indoor station datasets for Umeda, Shinjuku, Kyoto, Yokohama, Nagoya, Sapporo, Namba, Sannomiya, Tokyo, Shinagawa, Hakata, Ikebukuro and Shibuya.",
   "license": "AGPL-3.0-only",
   "type": "module",
   "sideEffects": false,
@@ -10,6 +10,14 @@
     ".": {
       "types": "./src/index.ts",
       "default": "./src/index.ts"
+    },
+    "./hakata": {
+      "types": "./src/hakata.ts",
+      "default": "./src/hakata.ts"
+    },
+    "./ikebukuro": {
+      "types": "./src/ikebukuro.ts",
+      "default": "./src/ikebukuro.ts"
     },
     "./kyoto": {
       "types": "./src/kyoto.ts",
@@ -35,6 +43,10 @@
       "types": "./src/umeda.ts",
       "default": "./src/umeda.ts"
     },
+    "./shibuya": {
+      "types": "./src/shibuya.ts",
+      "default": "./src/shibuya.ts"
+    },
     "./shinagawa": {
       "types": "./src/shinagawa.ts",
       "default": "./src/shinagawa.ts"
@@ -59,6 +71,14 @@
         "types": "./dist/index.d.ts",
         "default": "./dist/index.js"
       },
+      "./hakata": {
+        "types": "./dist/hakata.d.ts",
+        "default": "./dist/hakata.js"
+      },
+      "./ikebukuro": {
+        "types": "./dist/ikebukuro.d.ts",
+        "default": "./dist/ikebukuro.js"
+      },
       "./kyoto": {
         "types": "./dist/kyoto.d.ts",
         "default": "./dist/kyoto.js"
@@ -82,6 +102,10 @@
       "./umeda": {
         "types": "./dist/umeda.d.ts",
         "default": "./dist/umeda.js"
+      },
+      "./shibuya": {
+        "types": "./dist/shibuya.d.ts",
+        "default": "./dist/shibuya.js"
       },
       "./shinagawa": {
         "types": "./dist/shinagawa.d.ts",

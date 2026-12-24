@@ -1,4 +1,4 @@
-import { names, type Point, platformNames, track } from '../nagoya/hub-builder.ts';
+import { names, type Point, platformNames, track } from '../hub-kit/hub-builder.ts';
 import { northTransferHall, southTransferHall } from './jr-east.ts';
 import { freePassage } from './public.ts';
 import { doors, line, operator, service, station } from './registry.ts';

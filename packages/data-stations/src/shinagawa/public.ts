@@ -1,4 +1,4 @@
-import { names } from '../nagoya/hub-builder.ts';
+import { names } from '../hub-kit/hub-builder.ts';
 import { jrCentralMap, jrMap, jrMapEn, sector } from './sources.ts';
 
 /**

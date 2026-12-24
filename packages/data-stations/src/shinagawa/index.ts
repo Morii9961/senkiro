@@ -1,5 +1,5 @@
 import type { StationHubDataset } from '@senkiro/contracts';
-import { names } from '../nagoya/hub-builder.ts';
+import { names } from '../hub-kit/hub-builder.ts';
 import { jrEast, jrEastLines, jrEastOperator, jrEastStation } from './jr-east.ts';
 import { keikyu } from './keikyu.ts';
 import { levels } from './levels.ts';

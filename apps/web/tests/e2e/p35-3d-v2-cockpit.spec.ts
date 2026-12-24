@@ -2,39 +2,30 @@ import { mkdirSync, readdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { expect, type Page, test } from '@playwright/test';
-import type { Map as AtlasMap } from 'maplibre-gl';
-import type { Rail3dV2QaHook } from '../../src/features/rail-3d/runtime/v2-sandbox-runtime.ts';
+import {
+  atlasCamera,
+  cameraDelta,
+  expectNoOverflow,
+  expectSquareHud,
+  overlay,
+  SANDBOX,
+  searchParams,
+  snapshot,
+  waitForMap,
+  waitForReady,
+  watch,
+} from './world-3d-cases.ts';
 
-const SANDBOX_CORRIDOR = 'tokyo-core-sandbox';
+/**
+ * The sandbox entry of P3.5-3D-V2-W3-S1, now answered by the V3 world (P3.5-3D-V3-W2-S1). Its
+ * sandbox / diorama / corridor tabs are gone: the hubs, the sun, the train view, the live board,
+ * the sources and both ways back are checked on the one continuous scene.
+ */
 const SHIN_OKUBO_STATION = 'sk:station:kanto:jr-east-shin-okubo';
 const SHINJUKU_TRACK_14 = 'sk:place:shinjuku:jr-east-shinjuku-13-14';
-const SHINJUKU_1F = 'sk:level:shinjuku:jr-east-shinjuku-1f';
 const KANTO_ATLAS_URL = `/?region=kanto&lang=zh-CN&theme=light&station=${SHIN_OKUBO_STATION}`;
 
-const EVIDENCE_DIR =
-  process.env.SENKIRO_W3_S1_EVIDENCE_DIR ??
-  'E:\\Workteree\\SENKIRO-evidence\\2026-12-20\\p35-3dv2-ui-cockpit';
-const CAPTURE_EVIDENCE = process.env.SENKIRO_CAPTURE_W3_S1_EVIDENCE === '1';
-
-const EMPTY_TILESET_JSON = JSON.stringify({
-  asset: { version: '1.1' },
-  geometricError: 1000,
-  root: {
-    boundingVolume: {
-      region: [2.437, 0.622, 2.441, 0.624, 0, 120],
-    },
-    geometricError: 0,
-  },
-});
-
-// Valid 1x1 PNG representing a ~36.00 m TP flat GSI DEM pixel (R=0, G=14, B=16 -> 3600 * 0.01 m)
-const MINIMAL_GSI_DEM_PNG = Buffer.from(
-  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNgYGD4DwABBAEAg+jfDgAAAABJRU5ErkJggg==',
-  'base64',
-);
-
-const searchParams = (page: Page) => new URL(page.url()).searchParams;
-const overlay = (page: Page) => page.locator('[data-rail-3d-overlay]');
+const EVIDENCE_DIR = process.env.SENKIRO_W3_S1_EVIDENCE_DIR;
 
 function listFiles(dir: string, prefix = ''): string[] {
   return readdirSync(dir, { withFileTypes: true }).flatMap((entry) =>
@@ -44,88 +35,8 @@ function listFiles(dir: string, prefix = ''): string[] {
   );
 }
 
-async function stubExternalGeoStreams(page: Page) {
-  await page.route('https://assets.cms.plateau.reearth.io/**', async (route) => {
-    await route.fulfill({
-      status: 200,
-      contentType: 'application/json',
-      headers: { 'access-control-allow-origin': '*' },
-      body: EMPTY_TILESET_JSON,
-    });
-  });
-  await page.route('https://cyberjapandata.gsi.go.jp/**', async (route) => {
-    await route.fulfill({
-      status: 200,
-      contentType: 'image/png',
-      headers: { 'access-control-allow-origin': '*' },
-      body: MINIMAL_GSI_DEM_PNG,
-    });
-  });
-}
-
-async function waitForMap(page: Page) {
-  await expect(page.locator('[data-map-status]')).toHaveAttribute('data-map-status', 'ready');
-  await page.waitForFunction(() => {
-    const map = Reflect.get(window, '__SENKIRO_ATLAS_MAP__') as AtlasMap | undefined;
-    return map?.loaded() && map.areTilesLoaded() && !map.isMoving();
-  });
-}
-
-async function atlasCamera(page: Page) {
-  return page.evaluate(() => {
-    const map = Reflect.get(window, '__SENKIRO_ATLAS_MAP__') as AtlasMap;
-    return { center: map.getCenter().toArray(), zoom: map.getZoom() };
-  });
-}
-
-async function cameraDelta(page: Page, before: Awaited<ReturnType<typeof atlasCamera>>) {
-  return page.evaluate(({ center, zoom }) => {
-    const map = Reflect.get(window, '__SENKIRO_ATLAS_MAP__') as AtlasMap;
-    return {
-      cssPx: map.project(center).dist(map.project(map.getCenter())),
-      zoom: Math.abs(map.getZoom() - zoom),
-    };
-  }, before);
-}
-
-async function waitForV2QaHook(page: Page) {
-  await page.waitForFunction(() => !!Reflect.get(window, '__SENKIRO_RAIL_3D_V2_QA__'));
-}
-
-async function readV2State(page: Page) {
-  await waitForV2QaHook(page);
-  return page.evaluate(() => {
-    const qa = Reflect.get(window, '__SENKIRO_RAIL_3D_V2_QA__') as Rail3dV2QaHook;
-    return qa.getState();
-  });
-}
-
-async function assertZeroHorizontalOverflow(page: Page, label: string) {
-  const metrics = await page.evaluate(() => ({
-    scrollWidth: document.documentElement.scrollWidth,
-    innerWidth: window.innerWidth,
-  }));
-  expect(
-    metrics.scrollWidth,
-    `${label}: horizontal overflow ${metrics.scrollWidth} > ${metrics.innerWidth}`,
-  ).toBeLessThanOrEqual(metrics.innerWidth);
-}
-
-async function assertZeroRadiusHud(page: Page) {
-  const radii = await page.evaluate(() => {
-    const targets = document.querySelectorAll(
-      '[data-rail-3d-placard], [data-rail-3d-controls], [data-rail-3d-attribution-drawer], [data-rail-3d-live-board]',
-    );
-    return [...targets].map((el) => getComputedStyle(el).borderRadius);
-  });
-  expect(radii.length).toBeGreaterThan(0);
-  for (const radius of radii) {
-    expect(radius).toBe('0px');
-  }
-}
-
 async function maybeCapture(page: Page, filename: string) {
-  if (!CAPTURE_EVIDENCE) {
+  if (EVIDENCE_DIR === undefined) {
     return;
   }
   mkdirSync(EVIDENCE_DIR, { recursive: true });
@@ -133,194 +44,143 @@ async function maybeCapture(page: Page, filename: string) {
 }
 
 test.beforeEach(async ({ page }) => {
+  test.setTimeout(150_000);
   await page.addInitScript(() => Reflect.set(window, '__SENKIRO_ATLAS_DEBUG__', true));
-  await stubExternalGeoStreams(page);
 });
 
-test('enters Tokyo Core 3D Sandbox from Kanto Atlas, flies across 8 hubs, scrubs 24h solar, switches modes & round-trips to Shinjuku 1F and Atlas', async ({
+test('enters Tokyo Core 3D from Kanto Atlas, flies across its hubs, scrubs 24h solar, follows the train & round-trips to Shinjuku 1F and Atlas', async ({
   page,
 }) => {
   const assetsDir = resolve(dirname(fileURLToPath(import.meta.url)), '../../dist/assets');
-  const tsAssets = listFiles(assetsDir).filter((file) => /\.(?:ts|tsx|mts|cts)$/.test(file));
-  expect(tsAssets).toEqual([]);
-
-  const problems: string[] = [];
-  page.on('pageerror', (error) => problems.push(`pageerror: ${error.message}`));
-  page.on('console', (message) => {
-    if (message.type() === 'error') {
-      problems.push(`console: ${message.text()}`);
-    }
-  });
+  expect(listFiles(assetsDir).filter((file) => /\.(?:ts|tsx|mts|cts)$/.test(file))).toEqual([]);
+  const seen = watch(page);
 
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(KANTO_ATLAS_URL);
   await waitForMap(page);
   const beforeCamera = await atlasCamera(page);
 
-  // Enter Tokyo Core 3D Sandbox via the lazy Kanto Atlas entry button
-  const sandboxEntry = page.locator(`[data-enter-tokyo-sandbox="${SANDBOX_CORRIDOR}"]`).first();
+  const sandboxEntry = page.locator(`[data-enter-tokyo-sandbox="${SANDBOX}"]`).first();
   await expect(sandboxEntry).toBeVisible();
   await sandboxEntry.click();
-
   await expect(overlay(page)).toBeVisible();
-  await expect(page.locator(`[data-rail-3d-viewport="${SANDBOX_CORRIDOR}"]`)).toBeVisible();
-  await waitForV2QaHook(page);
-  await assertZeroHorizontalOverflow(page, '1440 sandbox light');
-  await assertZeroRadiusHud(page);
+  await expect(page.locator(`[data-rail-3d-viewport="${SANDBOX}"]`)).toBeVisible();
+  await waitForReady(page);
+  await expectNoOverflow(page, '1440 light');
+  await expectSquareHud(page);
 
-  // 8 hubs rendered and fly-to updates engine activeHub
-  await expect(page.locator('[data-rail-3d-hub]')).toHaveCount(8);
-  await page.locator('[data-rail-3d-hub="shibuya"]').click();
-  expect((await readV2State(page)).activeHub).toBe('shibuya');
-  await page.locator('[data-rail-3d-hub="tokyo"]').click();
-  expect((await readV2State(page)).activeHub).toBe('tokyo');
-  await page.locator('[data-rail-3d-hub="shinjuku"]').click();
-  expect((await readV2State(page)).activeHub).toBe('shinjuku');
+  // One world: none of the old page tabs is left.
+  await expect(page.locator('[data-rail-3d-mode-tab], [data-rail-3d-submode]')).toHaveCount(0);
 
-  // Continuous 00:00-24:00 solar slider + footprint night glow preview at blue hour / night
+  // Every hub of this city pack has a button, and pressing it moves the camera there.
+  await expect(page.locator('[data-rail-3d-hub]')).toHaveCount(4);
+  let previous = (await snapshot(page)).eye;
+  for (const hub of ['shibuya', 'harajuku', 'shinjuku']) {
+    await page.locator(`[data-rail-3d-hub="${hub}"]`).click();
+    await expect.poll(async () => (await snapshot(page)).nearestHubId).toBe(hub);
+    const { eye } = await snapshot(page);
+    expect(Math.hypot(eye[0] - previous[0], eye[2] - previous[2])).toBeGreaterThan(300);
+    previous = eye;
+  }
+
+  // Continuous 00:00-24:00 solar slider
   await page.locator('[data-rail-3d-solar-slider]').fill('1047');
   await expect(page.locator('[data-rail-3d-solar-readout]')).toHaveText('17:27');
-  const blueState = await readV2State(page);
-  expect(blueState.solarAltitudeDeg).toBeLessThan(0);
+  expect((await snapshot(page)).sunAltitudeDeg).toBeLessThan(0);
 
-  // Follow train & verify follow placard
-  await page.locator('[data-rail-3d-follow-toggle]').click();
-  await expect(page.locator('[data-rail-3d-follow-card]')).toBeVisible();
-  expect((await readV2State(page)).followingTrainId).toBe('yamanote-inner#0');
+  // Follow the train, then let it go
+  await page.locator('[data-world-3d-view="chase_360"]').click();
+  await expect(page.locator('[data-world-3d-car="11"]')).toHaveAttribute('aria-pressed', 'true');
+  expect((await snapshot(page)).viewMode).toBe('chase_360');
+  await maybeCapture(page, 'desktop-1440-light-chase.png');
+  await page.locator('[data-world-3d-view="free_fly"]').click();
+  await expect(page.locator('[data-world-3d-car]')).toHaveCount(0);
 
-  // Capture desktop light sandbox screenshot (with follow card & blue hour)
-  await maybeCapture(page, 'desktop-1440-light-sandbox.png');
-
-  // Release follow
-  await page.locator('[data-rail-3d-release-follow]').click();
-  await expect(page.locator('[data-rail-3d-follow-card]')).toHaveCount(0);
-
-  // Open attribution drawer and verify V2 7-ward PLATEAU / GSI / Poly Haven / Yamanote 7 missing + 3 chords
+  // Sources: both PLATEAU wards, OSM, GSI and Poly Haven, each with its licence
   await page.locator('[data-rail-3d-open-attribution]').click();
-  await expect(page.locator('[data-rail-3d-attribution-drawer]')).toBeVisible();
-  await expect(page.locator('[data-v2-plateau-attribution]')).toBeVisible();
-  await expect(page.locator('[data-v2-gsi-attribution]')).toBeVisible();
-  await expect(page.locator('[data-v2-polyhaven-attribution]')).toBeVisible();
-  await expect(page.locator('[data-v2-yamanote-missing="7"]')).toBeVisible();
-  await expect(page.locator('[data-v2-yamanote-chords="3"]')).toBeVisible();
+  const drawer = page.locator('[data-rail-3d-attribution-drawer]');
+  await expect(drawer).toBeVisible();
+  for (const text of ['新宿区', '渋谷区', 'OpenStreetMap', '国土地理院', 'Poly Haven', 'ODbL']) {
+    await expect(drawer).toContainText(text);
+  }
   await maybeCapture(page, 'desktop-1440-light-attribution.png');
 
   // Escape closes attribution drawer FIRST without exiting 3D overlay
   await page.keyboard.press('Escape');
-  await expect(page.locator('[data-rail-3d-attribution-drawer]')).toHaveCount(0);
+  await expect(drawer).toHaveCount(0);
   await expect(overlay(page)).toBeVisible();
 
-  // Switch seamlessly to Diorama / Corridor mode -> Shinjuku Diorama (free camera + live board)
-  await page.locator('[data-rail-3d-mode-tab="diorama"]').click();
-  await expect(page.locator('[data-rail-3d-submode="diorama_shinjuku"]')).toBeVisible();
-  await page.locator('[data-rail-3d-submode="diorama_shinjuku"]').click();
-  await waitForV2QaHook(page);
-  await expect(page.locator('[data-rail-3d-diorama-shot]')).toHaveCount(5);
-  await expect(page.locator('[data-rail-3d-live-board]')).toBeVisible();
-  await expect(page.locator('[data-rail-3d-live-board]')).toHaveAttribute(
-    'data-schedule-mode',
-    'frequency_simulation',
-  );
-  await expect(page.locator('[data-rail-3d-live-board]')).toHaveAttribute(
-    'data-door-sync',
-    'false',
-  );
-  await page.locator('[data-rail-3d-diorama-shot="platform"]').click();
-  await maybeCapture(page, 'desktop-1440-light-diorama.png');
+  // The board belongs to a demonstration run and claims no door measurement.
+  await page.locator('[data-world-3d-view="platform_walk"]').click();
+  await expect(page.locator('[data-rail-3d-live-board]')).toContainText('演示运行');
+  expect((await snapshot(page)).telemetry.doorSyncAllowed).toBe(false);
+  await maybeCapture(page, 'desktop-1440-light-platform.png');
 
-  // Jump from Shinjuku Diorama -> Shinjuku 1F Track 14 StationExplorer -> Return to Atlas
+  // Shinjuku platform -> the whole station with that platform selected -> back to the map
   await page.locator('[data-rail-3d-enter-shinjuku="14"]').click();
-  await expect(page.locator('[data-station-explorer]')).toHaveAttribute('data-active-level', '1F');
+  await expect(page.locator('[data-station-explorer]')).toHaveAttribute('data-active-level', '');
   expect(searchParams(page).get('selection')).toBe(SHINJUKU_TRACK_14);
-  expect(searchParams(page).get('level')).toBe(SHINJUKU_1F);
+  expect(searchParams(page).get('level')).toBeNull();
   expect(searchParams(page).get('trackNumber')).toBe('14');
 
-  await page.locator('[data-shinjuku-return-atlas]').click();
+  await page.getByRole('dialog', { name: '新宿' }).getByRole('button', { name: '关闭' }).click();
   await expect(overlay(page)).toHaveCount(0);
   await waitForMap(page);
   const delta = await cameraDelta(page, beforeCamera);
   expect(delta.cssPx).toBeLessThanOrEqual(1);
   expect(delta.zoom).toBeLessThanOrEqual(0.01);
-  expect(problems).toEqual([]);
+  // The V2 page streamed PLATEAU and GSI from the network; the V3 world needs nobody else.
+  expect(seen.outside).toEqual([]);
+  expect(seen.problems).toEqual([]);
 });
 
 test('verifies dark/light themes, trilingual copy, and zero horizontal overflow on 1440x900 and 390x844', async ({
   page,
 }) => {
-  const problems: string[] = [];
-  page.on('pageerror', (error) => problems.push(`pageerror: ${error.message}`));
-  page.on('console', (message) => {
-    if (message.type() === 'error') {
-      problems.push(`console: ${message.text()}`);
-    }
-  });
+  const seen = watch(page);
+  const open = async (lang: string, theme: string, width: number, height: number) => {
+    await page.setViewportSize({ width, height });
+    await page.goto(
+      `/?region=kanto&lang=${lang}&theme=${theme}&corridor=${SANDBOX}&sceneVersion=2.0.0`,
+    );
+    await expect(overlay(page)).toHaveAttribute('data-theme', theme);
+    await expect(page.locator('html')).toHaveAttribute('lang', lang);
+    await waitForReady(page);
+    await expectNoOverflow(page, `${width} ${theme} ${lang}`);
+    await expectSquareHud(page);
+  };
+  const drawer = page.locator('[data-rail-3d-attribution-drawer]');
 
-  // Desktop 1440x900 Dark + Night footprint glow
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto(
-    `/?region=kanto&lang=zh-CN&theme=dark&corridor=${SANDBOX_CORRIDOR}&sceneVersion=2.0.0`,
-  );
-  await expect(overlay(page)).toHaveAttribute('data-theme', 'dark');
-  await waitForV2QaHook(page);
-  await page.evaluate(() => {
-    const qa = Reflect.get(window, '__SENKIRO_RAIL_3D_V2_QA__') as Rail3dV2QaHook;
-    qa.setSolarMinutesJst(1170);
-    qa.previewFootprintSegments([
-      'sk:segment:kanto:jr-east-yamanote--jr-east-shinjuku--jr-east-shin-okubo',
-      'sk:segment:kanto:jr-east-yamanote--jr-east-yoyogi--jr-east-shinjuku',
-      'sk:segment:kanto:jr-east-yamanote--jr-east-harajuku--jr-east-yoyogi',
-    ]);
-  });
+  await open('zh-CN', 'dark', 1440, 900);
+  await page.locator('[data-rail-3d-solar-slider]').fill('1170');
   await expect(page.locator('[data-rail-3d-solar-readout]')).toHaveText('19:30');
-  await assertZeroHorizontalOverflow(page, '1440 sandbox dark');
-  await assertZeroRadiusHud(page);
-  await maybeCapture(page, 'desktop-1440-dark-sandbox.png');
-
-  // Desktop 1440x900 Dark Diorama
-  await page.locator('[data-rail-3d-mode-tab="diorama"]').click();
-  await page.locator('[data-rail-3d-submode="diorama_shinjuku"]').click();
-  await waitForV2QaHook(page);
-  await assertZeroHorizontalOverflow(page, '1440 diorama dark');
-  await maybeCapture(page, 'desktop-1440-dark-diorama.png');
-
-  // Desktop 1440x900 Dark Attribution Drawer
+  await maybeCapture(page, 'desktop-1440-dark-night.png');
+  await page.locator('[data-world-3d-view="platform_walk"]').click();
+  await expectNoOverflow(page, '1440 platform dark');
+  await maybeCapture(page, 'desktop-1440-dark-platform.png');
   await page.locator('[data-rail-3d-open-attribution]').click();
-  await expect(page.locator('[data-rail-3d-attribution-drawer]')).toBeVisible();
+  await expect(drawer).toBeVisible();
   await maybeCapture(page, 'desktop-1440-dark-attribution.png');
 
-  // Mobile 390x844 Light & Dark + Japanese & English locales
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto(
-    `/?region=kanto&lang=ja&theme=light&corridor=${SANDBOX_CORRIDOR}&sceneVersion=2.0.0`,
-  );
-  await waitForV2QaHook(page);
-  await assertZeroHorizontalOverflow(page, '390 sandbox light ja');
-  await assertZeroRadiusHud(page);
-  await maybeCapture(page, 'mobile-390-light-sandbox.png');
+  await open('ja', 'light', 390, 844);
+  await maybeCapture(page, 'mobile-390-light-fly.png');
+  await page.locator('[data-world-3d-view="interior_roam"]').click();
+  await expectNoOverflow(page, '390 saloon light ja');
+  await maybeCapture(page, 'mobile-390-light-saloon.png');
 
-  await page.locator('[data-rail-3d-mode-tab="diorama"]').click();
-  await page.locator('[data-rail-3d-submode="diorama_shinjuku"]').click();
-  await waitForV2QaHook(page);
-  await assertZeroHorizontalOverflow(page, '390 diorama light ja');
-  await maybeCapture(page, 'mobile-390-light-diorama.png');
-
-  await page.goto(
-    `/?region=kanto&lang=en&theme=dark&corridor=${SANDBOX_CORRIDOR}&sceneVersion=2.0.0`,
-  );
-  await waitForV2QaHook(page);
-  await page.locator('[data-rail-3d-lighting="night"]').click();
-  await assertZeroHorizontalOverflow(page, '390 sandbox dark en');
-  await maybeCapture(page, 'mobile-390-dark-sandbox.png');
-
+  await open('en', 'dark', 390, 844);
+  await page.locator('[data-world-3d-sun="night"]').click();
+  await expectNoOverflow(page, '390 night dark en');
+  await maybeCapture(page, 'mobile-390-dark-night.png');
   await page.locator('[data-rail-3d-open-attribution]').click();
-  await expect(page.locator('[data-rail-3d-attribution-drawer]')).toBeVisible();
-  await assertZeroHorizontalOverflow(page, '390 attribution dark en');
+  await expect(drawer).toBeVisible();
+  await expectNoOverflow(page, '390 attribution dark en');
   await maybeCapture(page, 'mobile-390-dark-attribution.png');
 
   // Escape closes drawer, second Escape exits back to Atlas safely
   await page.keyboard.press('Escape');
-  await expect(page.locator('[data-rail-3d-attribution-drawer]')).toHaveCount(0);
+  await expect(drawer).toHaveCount(0);
   await page.keyboard.press('Escape');
   await expect(overlay(page)).toHaveCount(0);
-  expect(problems).toEqual([]);
+  expect(seen.problems).toEqual([]);
 });

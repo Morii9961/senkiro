@@ -22,12 +22,14 @@
 
 ## 1. 与 S6-D 不同的地方
 
-1. **录入工具**直接引用 `src/nagoya/hub-builder.ts`，不另写一份，也不改它的行为。缺能力就写进 `Contract Requests`。
+1. **录入工具**直接引用 `src/hub-kit/hub-builder.ts`（博多单移过去的，用法见[博多报告](../reports/p4-hub-hakata.md)），不另写一份，也不改它的行为。缺能力就写进 `Contract Requests`。
 2. **穷举用例**写显式 60 秒时限，不用默认的 5 秒。
 3. **资料是 2026-12-23 查的**。开工先重开官方图，核对图上日期；和资料单不同的，以新图为准并记下。
 4. **ODPT 的站内数据不能用**：许可只限参赛作品，2027-03-12 终止，且要注册。不注册、不下载。
 5. 截图放 `E:\Workteree\SENKIRO-evidence\<开工日期>\p4-hub-<hub>\`，汇报里写明 3D 首页的路径。
 6. 跑全量 `pnpm test` 前按 README §3 第 14 条取锁。
+7. **第三家公司付费区**：默认不许穿过。只有官方图把站内换乘路线连续画出、两端闸机都存在时才照实建，在测试里写成点名的例外，并在汇报里写明。先例见[品川报告](../reports/p4-hub-shinagawa.md)「寻路穷举」。
+8. **收尾**：池袋、涩谷两单里最后合入的一单，删掉 `nagoya/hub-builder.ts` 与 `namba/hub-model.ts` 两个转出文件；先确认没有引用，再单独提交。
 
 ## 2. 各站要点
 
@@ -66,6 +68,7 @@
 - `packages/data-stations/tests/<hub>.test.ts`
 - `packages/data-stations/src/index.ts`、`packages/data-stations/package.json`（只加自己的登记项）
 - 自己的报告
+- 最后合入的一单：上述两个转出文件（只删除）
 - 只限 G1，附加任务涉及的文件：上述四个测试文件，`src/hub-kit/**`，以及各站指向这两个工具的引用行
 
 四单会同时改登记行。合入前先把最新的 `integration/phase-4` 合进自己的分支，登记行两边都保留，重跑测试后再合入。

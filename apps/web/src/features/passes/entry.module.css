@@ -1,0 +1,9 @@
+/* The Journey tab row holds two navigations: the passenger's rides, and rail passes. */
+.group,
+.group ul {
+  display: flex;
+  gap: inherit;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

@@ -1,5 +1,5 @@
 /**
- * Hub quick-entry catalogue (decision D-02: Umeda + Kyoto in Kansai, Shinjuku in Kanto).
+ * Hub catalogue: Kansai, Kanto and the cities without an atlas region (Nagoya, Sapporo, Hakata).
  *
  * Only place names live here; no station, platform or structure facts. `status` records
  * honestly whether in-station data can be shown:
@@ -22,7 +22,8 @@ export type HubStatus = 'station-3d' | 'phase-1-placeholder';
 
 export interface HubEntry {
   id: AppHub;
-  region: AppRegion;
+  /** `null` = the city has no atlas region; the hub opens over the region being shown. */
+  region: AppRegion | null;
   names: LocalizedNames;
   status: HubStatus;
 }
@@ -31,19 +32,38 @@ const NAMES: Readonly<Record<AppHub, LocalizedNames>> = {
   umeda: makeLocalizedNames({ ja: '梅田', ja_kana: 'うめだ', en: 'Umeda', zh: '梅田' }),
   kyoto: makeLocalizedNames({ ja: '京都', ja_kana: 'きょうと', en: 'Kyoto', zh: '京都' }),
   shinjuku: makeLocalizedNames({ ja: '新宿', ja_kana: 'しんじゅく', en: 'Shinjuku', zh: '新宿' }),
-};
-
-const STATUS: Readonly<Record<AppHub, HubStatus>> = {
-  umeda: 'station-3d',
-  kyoto: 'station-3d',
-  shinjuku: 'station-3d',
+  yokohama: makeLocalizedNames({ ja: '横浜', ja_kana: 'よこはま', en: 'Yokohama', zh: '横滨' }),
+  nagoya: makeLocalizedNames({ ja: '名古屋', ja_kana: 'なごや', en: 'Nagoya', zh: '名古屋' }),
+  sapporo: makeLocalizedNames({ ja: '札幌', ja_kana: 'さっぽろ', en: 'Sapporo', zh: '札幌' }),
+  namba: makeLocalizedNames({ ja: '難波', ja_kana: 'なんば', en: 'Namba', zh: '难波' }),
+  sannomiya: makeLocalizedNames({
+    ja: '三宮',
+    ja_kana: 'さんのみや',
+    en: 'Sannomiya',
+    zh: '三宫',
+  }),
+  tokyo: makeLocalizedNames({
+    ja: '東京・大手町',
+    ja_kana: 'とうきょう・おおてまち',
+    en: 'Tokyo · Otemachi',
+    zh: '东京·大手町',
+  }),
+  hakata: makeLocalizedNames({ ja: '博多', ja_kana: 'はかた', en: 'Hakata', zh: '博多' }),
+  shinagawa: makeLocalizedNames({ ja: '品川', ja_kana: 'しながわ', en: 'Shinagawa', zh: '品川' }),
+  ikebukuro: makeLocalizedNames({
+    ja: '池袋',
+    ja_kana: 'いけぶくろ',
+    en: 'Ikebukuro',
+    zh: '池袋',
+  }),
+  shibuya: makeLocalizedNames({ ja: '渋谷', ja_kana: 'しぶや', en: 'Shibuya', zh: '涩谷' }),
 };
 
 export const HUBS: readonly HubEntry[] = APP_HUBS.map((id) => ({
   id,
   region: HUB_REGION[id],
   names: NAMES[id],
-  status: STATUS[id],
+  status: 'station-3d',
 }));
 
 export function getHub(id: AppHub): HubEntry {

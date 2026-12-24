@@ -1,6 +1,6 @@
 import type { LocalizedNames } from '@senkiro/contracts';
-import type { Bounds } from './hub-model.ts';
-import { names } from './hub-model.ts';
+import type { Bounds } from '../hub-kit/hub-model.ts';
+import { names } from '../hub-kit/hub-model.ts';
 import {
   accessGuide,
   cityMap,

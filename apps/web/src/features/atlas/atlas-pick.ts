@@ -13,14 +13,14 @@
  * Distance only decides what is under the pointer. Membership comes from
  * `Station.stationComplexId`, which the data took from verified complex specs.
  */
-import { type AppHub, isSkId, type SkId } from '@senkiro/contracts';
+import { APP_HUBS, type AppHub, isSkId, type SkId } from '@senkiro/contracts';
 
 export type AtlasPick =
   | { kind: 'station'; id: SkId<'station'> }
   | { kind: 'complex'; id: SkId<'complex'>; hub: AppHub | null }
   | { kind: 'line'; id: SkId<'line'> };
 
-const HUB_KEYS: readonly string[] = ['umeda', 'kyoto', 'shinjuku'];
+const HUB_KEYS: readonly string[] = APP_HUBS;
 
 /** From this zoom on, complex members are drawn, labelled and picked one by one. */
 export const MEMBER_ZOOM = 15;

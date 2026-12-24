@@ -1,5 +1,5 @@
 import type { LocalizedNames, PlatformTrack } from '@senkiro/contracts';
-import { names, platformNames, track } from '../nagoya/hub-builder.ts';
+import { names, platformNames, track } from '../hub-kit/hub-builder.ts';
 import { freePassage } from './public.ts';
 import { doors, line, operator, service, station } from './registry.ts';
 import { accessGuide, jrMap, jrMapEn, jrTrack3, paid, sector, wikipedia } from './sources.ts';

@@ -1,9 +1,12 @@
 import { APP_THEMES, LOCALES } from '@senkiro/contracts';
 import { SegmentedControl } from '@senkiro/ui-kit';
+import { lazy } from 'react';
 import { useAppSearch, useMessages, useUpdateSearch } from '../app/hooks.ts';
 import { LANGUAGE_NAMES } from '../i18n/messages.ts';
 import { SlotBoundary, useShellSlots } from '../slots/slots.tsx';
 import styles from './modules.module.css';
+
+const AccountSection = lazy(() => import('../features/profile/AccountSection.tsx'));
 
 export function ProfileModule() {
   const { lang, theme } = useAppSearch();
@@ -33,6 +36,9 @@ export function ProfileModule() {
         <h3 className={styles.heading}>{m.profile.dataSovereignty}</h3>
         <p className={styles.lead}>{m.profile.dataSovereigntyBody}</p>
       </section>
+      <SlotBoundary fallback={m.slots.localDbError} loading={m.hubs.loading}>
+        <AccountSection lang={lang} />
+      </SlotBoundary>
       {/* Phase 3.5: storage diagnostics are folded by default. */}
       <details className={styles.about} data-diagnostics="">
         <summary className={styles.aboutSummary}>{m.profile.localDb}</summary>

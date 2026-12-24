@@ -9,15 +9,16 @@ import {
   shijo,
   umeda,
 } from './exit-gate-2-cases.ts';
+import { waitForWorld } from './world-3d-cases.ts';
 
 const corridor = 'shin-okubo-to-shinjuku-yamanote-inner';
 const station = 'sk:station:kanto:jr-east-shin-okubo';
 const atlas = `/?region=kanto&lang=en&station=${station}`;
 const entry = '[data-enter-rail-3d]';
 const overlay = '[data-rail-3d-overlay]';
-const glbs = /\/assets\/[^/?]+\.glb(?:\?|$)/;
-const shinjukuTrackSign = /\/assets\/track-sign-(?!jy16-)[^/]+\.glb$/;
-const missingAtlas = /\/assets\/qa-missing-track-atlas\.png$/;
+const glbs = /\/world-3d\/models\/[^?]+\.glb(?:\?|$)/;
+const leadCar = /\/world-3d\/models\/v3-fleet\/e235-v3-lead\.glb$/;
+const cityOrtho = /\/world-3d\/packs\/[^/]+\/.*\/?r_-?\d+_-?\d+\.jpg$/;
 const journey = '/?region=kansai&module=journey&view=record&lang=en';
 const eastExit = 'sk:place:shinjuku:jr-east-exit';
 const unknownExit = `${atlas}&hub=shinjuku&selection=${encodeURIComponent(eastExit)}&stepFree=true`;
@@ -142,30 +143,6 @@ async function expectKantoUnpriced(page: Page) {
   expect(await takeReplies(page)).toEqual([]);
 }
 
-function externalizeTrackAtlas(glb: Buffer): Buffer {
-  // Remove only the selected image's embedded buffer view. Rebuild the JSON chunk and
-  // keep the original geometry, material references and entire binary chunk intact.
-  expect(glb.readUInt32LE(0)).toBe(0x46546c67);
-  expect(glb.readUInt32LE(16)).toBe(0x4e4f534a);
-  const oldJsonBytes = glb.readUInt32LE(12);
-  const gltf = JSON.parse(glb.toString('utf8', 20, 20 + oldJsonBytes)) as {
-    images: { name: string; bufferView?: number; uri?: string }[];
-  };
-  const image = gltf.images.find(({ name }) => name === 'track_canvas');
-  if (image?.bufferView === undefined) {
-    throw new Error('Shinjuku track sign no longer has its expected embedded track atlas.');
-  }
-  delete image.bufferView;
-  image.uri = 'qa-missing-track-atlas.png';
-  const json = Buffer.from(JSON.stringify(gltf));
-  const padding = Buffer.alloc((4 - (json.length % 4)) % 4, 0x20);
-  const bin = glb.subarray(20 + oldJsonBytes);
-  const header = Buffer.from(glb.subarray(0, 20));
-  header.writeUInt32LE(json.length + padding.length, 12);
-  header.writeUInt32LE(header.length + json.length + padding.length + bin.length, 8);
-  return Buffer.concat([header, json, padding, bin]);
-}
-
 const faults = [
   'bad_tile',
   'atlas_404',
@@ -203,28 +180,18 @@ for (const fault of faults) {
         }
       });
     } else if (fault === 'atlas_404') {
-      // This build has no HTTP building atlas. Expose the real Shinjuku sign texture
-      // as a same-origin image in this isolated fixture, then let GLTFLoader request it.
+      // The city's aerial photographs are its real image atlas: one per tile.
       page.on('response', (response) => {
-        if (missingAtlas.test(response.url())) {
+        if (cityOrtho.test(response.url()) && response.status() !== 200) {
           missingAtlasStatus = response.status();
         }
       });
-      await page.route(shinjukuTrackSign, async (route) => {
-        const response = await route.fetch();
-        expect(response.ok()).toBe(true);
-        await route.fulfill({
-          status: 200,
-          contentType: 'model/gltf-binary',
-          body: externalizeTrackAtlas(await response.body()),
-        });
-      });
-      await page.route(missingAtlas, async (route) => {
+      await page.route(cityOrtho, async (route) => {
         intercepted += 1;
-        await route.fulfill({ status: 404, body: 'QA Track 14 texture atlas missing' });
+        await route.fulfill({ status: 404, body: 'QA city ortho missing' });
       });
     } else if (fault === 'missing_model') {
-      await page.route(/\/assets\/e235-lead-lod0-[^/]+\.glb$/, async (route) => {
+      await page.route(leadCar, async (route) => {
         intercepted += 1;
         await route.fulfill({ status: 404, body: 'QA lead car missing' });
       });
@@ -268,7 +235,7 @@ for (const fault of faults) {
       await expect(page.locator(overlay)).toBeVisible();
 
       if (fault === 'context_lost') {
-        await page.waitForFunction(() => !!Reflect.get(window, '__SENKIRO_RAIL_3D_QA__'));
+        await waitForWorld(page);
         const lost = await page.locator('[data-rail-3d-canvas]').evaluate((canvas) => {
           if (!(canvas instanceof HTMLCanvasElement)) {
             return false;
@@ -280,33 +247,27 @@ for (const fault of faults) {
         expect(lost).toBe(true);
       }
 
+      // V3 draws no stand-in for a missing file: every fault ends on the same honest panel.
+      if (fault === 'offline') {
+        await expect.poll(() => page.evaluate(() => navigator.onLine)).toBe(false);
+      }
+      const panel = {
+        atlas_404: 'bad_tile',
+        missing_model: 'runtime_error',
+        offline: 'runtime_error',
+      }[fault as string];
+      await expect(page.locator(`[data-rail-3d-fallback="${panel ?? fault}"]`)).toBeVisible({
+        timeout: 45_000,
+      });
+      await expect(page.locator('[data-rail-3d-canvas]')).toHaveCount(0);
       if (fault === 'atlas_404') {
-        await page.waitForFunction(() => {
-          const qa = Reflect.get(window, '__SENKIRO_RAIL_3D_QA__');
-          return (
-            qa?.getUiState().e235SourceKind === 'glb_draco' ||
-            !!document.querySelector('[data-rail-3d-degraded="asset"]')
-          );
-        });
-        await expect.poll(() => missingAtlasStatus).toBe(404);
-        expect(intercepted).toBe(1);
-        await expect(page.locator('[data-rail-3d-canvas]')).toBeVisible();
-      } else if (fault === 'missing_model' || fault === 'offline') {
-        if (fault === 'offline') {
-          await expect.poll(() => page.evaluate(() => navigator.onLine)).toBe(false);
-        }
-        await expect(page.locator('[data-rail-3d-degraded="asset"]')).toBeVisible();
+        expect(missingAtlasStatus).toBe(404);
         expect(intercepted).toBeGreaterThan(0);
-        modelFailed = await page.evaluate(() => {
-          const qa = Reflect.get(window, '__SENKIRO_RAIL_3D_QA__');
-          return qa?.getUiState().e235SourceKind === 'parametric_fallback';
-        });
-        expect(modelFailed).toBe(true);
-      } else {
-        await expect(page.locator(`[data-rail-3d-fallback="${fault}"]`)).toBeVisible();
-        if (fault === 'bad_tile') {
-          expect(intercepted).toBe(1);
-        }
+      } else if (fault === 'missing_model' || fault === 'offline') {
+        expect(intercepted).toBeGreaterThan(0);
+        modelFailed = true;
+      } else if (fault === 'bad_tile') {
+        expect(intercepted).toBe(1);
       }
 
       const exitStartedAt = performance.now();

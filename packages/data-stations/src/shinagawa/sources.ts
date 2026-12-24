@@ -5,7 +5,7 @@ import type {
   SourceRecord,
   StationExternalLink,
 } from '@senkiro/contracts';
-import { createHubBuilder, names } from '../nagoya/hub-builder.ts';
+import { createHubBuilder, names } from '../hub-kit/hub-builder.ts';
 
 export const checkedAt = '2026-12-23';
 export const complexId = 'sk:complex:kanto:shinagawa';

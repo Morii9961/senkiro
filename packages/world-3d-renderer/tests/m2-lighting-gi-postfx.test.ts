@@ -228,7 +228,10 @@ describe('M2 · Multi-City Solar Ephemeris, Physical Atmosphere & 3-Period Real 
     const nightAerial = evaluateAerialPerspectiveParams(-14);
     expect(dayAerial.sunIntensity).toBeGreaterThan(duskAerial.sunIntensity);
     expect(nightAerial.sunIntensity).toBe(0);
-    expect(duskAerial.hazeColorLinear[0]).toBeGreaterThan(duskAerial.hazeColorLinear[2]);
+    // Dusk is warm where the sun goes down and blue everywhere else, never brown all around.
+    expect(duskAerial.sky.glow[0]).toBeGreaterThan(2 * duskAerial.sky.glow[2]);
+    expect(duskAerial.hazeColorLinear[2]).toBeGreaterThan(duskAerial.hazeColorLinear[0]);
+    expect(duskAerial.hazeColorLinear).toEqual(duskAerial.sky.horizon);
 
     // Missing HDRI in library must throw MissingRealWorldAssetError
     const brokenLib = { hdris: {} } as unknown as RealWorldPbrLibrary;
@@ -470,7 +473,7 @@ describe('M2 · Auto-Exposure (0.365s / 0.76s), Dynamic Resolution Scaler, SSR &
     expect(
       validateGlslShaderSource(PHYSICAL_ATMOSPHERE_FRAGMENT_SHADER, {
         requireMain: true,
-        requiredTokens: ['rayleighPhase', 'henyeyGreensteinPhase', 'BETA_OZONE'],
+        requiredTokens: ['senkSkyGradient', 'henyeyGreensteinPhase', 'senkSkyHorizon'],
       }).errors,
     ).toEqual([]);
     expect(
