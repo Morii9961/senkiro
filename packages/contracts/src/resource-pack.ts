@@ -13,7 +13,7 @@ import { ContractViolationError } from './errors.ts';
 export const RESOURCE_PACK_INDEX_FILE = 'pack-index.json';
 export const RESOURCE_PACK_SCHEMA_VERSION = 1;
 
-export const RESOURCE_PACK_KINDS = ['pmtiles', 'city-3d', 'fleet-glb'] as const;
+export const RESOURCE_PACK_KINDS = ['pmtiles', 'city-3d', 'fleet-glb', 'station-kit'] as const;
 export type ResourcePackKind = (typeof RESOURCE_PACK_KINDS)[number];
 
 export interface ResourcePackFile {
