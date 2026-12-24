@@ -18,9 +18,7 @@ export function startHubPreview() {
     root: fileURLToPath(new URL('../preview/', import.meta.url)),
     resolve: {
       alias: {
-        '@senkiro/data-stations/kyoto': `${paths}kyoto.ts`,
-        '@senkiro/data-stations/umeda': `${paths}umeda.ts`,
-        '@senkiro/data-stations/shinjuku': `${paths}shinjuku.ts`,
+        '@senkiro/data-stations': `${paths}index.ts`,
       },
     },
     server: {

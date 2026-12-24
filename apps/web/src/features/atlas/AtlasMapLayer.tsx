@@ -103,7 +103,7 @@ export function AtlasMapLayer({ region }: { region: AppRegion }) {
     if (pick.kind === 'complex' && pick.hub !== null) {
       // Spec §5.2.2: a 3D hub badge opens the hub preview and the complex entry together.
       update({
-        region: HUB_REGION[pick.hub],
+        region: HUB_REGION[pick.hub] ?? region,
         hub: pick.hub,
         complex: pick.id,
         station: undefined,

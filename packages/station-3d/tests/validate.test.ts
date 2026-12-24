@@ -49,6 +49,42 @@ describe('validateHubDataset', () => {
     expect(found).toContain('vertical-flat');
   });
 
+  it('lets a ramp change floor, but not steps, and wants ways on passages only', () => {
+    const hub = fixtureHub();
+    hub.links.push(link('ramp', 'passage', 'hall', 'b-free', { ways: ['ramp', 'steps'] }));
+    expect(rules(hub)).toEqual([]);
+    hub.links.push(link('half', 'passage', 'hall', 'b-free', { ways: ['steps'], hasSteps: true }));
+    hub.links.push(link('lift', 'elevator', 'hall', 'b-free', { ways: ['elevator'] }));
+    hub.links.push(link('honest', 'passage', 'entrance', 'hall', { ways: ['steps'] }));
+    expect(rules(hub)).toEqual(['level-change', 'passage-ways', 'passage-ways']);
+  });
+
+  it('checks shared stations, single track ends and tracks with two faces', () => {
+    const hub = fixtureHub();
+    const platform = (slug: string) => {
+      const found = hub.places.find(({ id }) => id === pl(slug));
+      if (!found) {
+        throw new Error(slug);
+      }
+      return found;
+    };
+    const a = platform('a-plat');
+    const b = platform('b-plat');
+    const end = { end: 'x+' as const, sourceIds: [hub.sources[0]?.id ?? ''], note: 'synthetic' };
+    a.stationId = 'sk:station:test:a';
+    a.sharedStationIds = ['sk:station:test:b'];
+    a.tracks = [
+      { number: '1', services: [], terminus: end },
+      { number: '2', services: [], sameTrackAs: [{ placeId: b.id, number: '3' }] },
+    ];
+    b.tracks = [{ number: '3', services: [], sameTrackAs: [{ placeId: a.id, number: '2' }] }];
+    expect(validateHubDataset(hub)).toEqual([]);
+    b.tracks = [{ number: '3', services: [] }];
+    a.sharedStationIds = ['sk:station:test:a'];
+    a.terminus = end;
+    expect(rules(hub).toSorted()).toEqual(['reference', 'same-track', 'terminus']);
+  });
+
   it('needs a declaredSpan for a link that skips a floor', () => {
     const hub = fixtureHub();
     hub.links.push(link('express', 'elevator', 'hall', 'b-plat'));

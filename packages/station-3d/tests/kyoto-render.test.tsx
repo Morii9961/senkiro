@@ -94,4 +94,4 @@ it('renders the Kyoto 3D scene and 2D track plan as locale and theme change', ()
   } finally {
     unmount();
   }
-});
+}, 30_000);

@@ -82,6 +82,8 @@ export interface Messages {
   };
   hubs: {
     sectionTitle: string;
+    /** Group of the hubs in cities without an atlas region. */
+    otherCities: string;
     open: string;
     panelDescription: string;
     status: { slotPending: string; connected: string; phase1: string };
@@ -293,6 +295,7 @@ const zhCN: Messages = {
   },
   hubs: {
     sectionTitle: '枢纽快速入口',
+    otherCities: '其他城市',
     open: '打开枢纽预览：{hub}',
     panelDescription: '站内 3D/2D 枢纽预览',
     status: { slotPending: '待连接枢纽槽位', connected: '站内示意模型', phase1: 'Phase 1 建设中' },
@@ -539,6 +542,7 @@ const ja: Messages = {
   },
   hubs: {
     sectionTitle: 'ハブへの入口',
+    otherCities: 'その他の都市',
     open: 'ハブのプレビューを開く：{hub}',
     panelDescription: '駅構内 3D/2D ハブのプレビュー',
     status: {
@@ -813,6 +817,7 @@ const en: Messages = {
   },
   hubs: {
     sectionTitle: 'Hub quick entry',
+    otherCities: 'Other cities',
     open: 'Open hub preview: {hub}',
     panelDescription: 'In-station 3D/2D hub preview',
     status: {

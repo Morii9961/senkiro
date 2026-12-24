@@ -5,7 +5,7 @@
   "integration_branch": "integration/phase-4",
   "integration_worktree": "E:/SENKIRO/worktrees/integration-phase-4",
   "fork": "38ba910",
-  "updated_at": "2026-12-24T14:50:07+08:00",
+  "updated_at": "2026-12-24T21:44:11+08:00",
   "units": [
     {
       "id": "P4-W0-S1",
@@ -111,7 +111,7 @@
       "status": "in_progress",
       "launch": "2ad3cac",
       "session": "local_3ca869ce-9abf-4393-95b7-53e0ecc80ad5",
-      "note": "两批资料已合入 9463714、0b2f8dd；第二批缺正前、正侧、驾驶室与车底，补查中"
+      "note": "三批资料已合入 9463714、0b2f8dd、bb229a7；其余 9 款车的灯组排布补写中"
     },
     {
       "id": "P4-W0-R5",
@@ -279,11 +279,11 @@
         "packages/rail-3d-assets/tests/p4-fleet-spec.test.ts"
       ],
       "status": "merged",
-      "note": "资源包 2026.12.23-2；方向幕 2026-12-23 由 Morii 通过",
+      "note": "资源包 2026.12.24-1；灯组已按实拍返工，方向幕比例续改中，新图待 Morii 过目",
       "launch": "e74c274",
       "session": "local_c5e179cc-bdba-4ff5-8ddd-edb2e6724feb",
-      "head": "12d08ac",
-      "merge": "b747d20"
+      "head": "5112a27",
+      "merge": "f3e1e46"
     },
     {
       "id": "P4-S5-B",
@@ -530,7 +530,7 @@
         "apps/web/tests/**"
       ],
       "status": "in_progress",
-      "note": "全屏跳转按钮改由 V3-W4-S2 做；通用跳转组件等 V3-W4 合流后再改；地区不新增",
+      "note": "第一阶段已合入 ee1ab3c，之后统一十三座的路线排序；通用跳转组件等 V3-W4 合流后再改",
       "session": "local_831d75de-c865-47ef-b89f-b3a4c49a490d",
       "launch": "da7881d"
     },
@@ -556,7 +556,7 @@
         "packages/contracts/src/resource-pack.ts"
       ],
       "status": "in_progress",
-      "note": "地坪、边沿、盲道与隧道壁要能沿曲线连续扫掠；出包前按 V3-W4 的接口核对",
+      "note": "第一阶段已合入 5e61635；地坪、边沿、盲道与隧道壁要能沿曲线连续扫掠；出包前按 V3-W4 的接口核对",
       "session": "local_8ba5bdc0-4481-4b29-b54b-654a35bf7223",
       "launch": "da7881d"
     },
@@ -607,11 +607,11 @@
         "packages/route-engine/**"
       ],
       "status": "merged",
-      "note": "截图已交 Morii 终审；GitHub、Google 真实登录与实体通行密钥没有验证；2026-12-24 返修：选站候选有时不出现",
+      "note": "截图已交 Morii 终审；GitHub、Google 真实登录与实体通行密钥没有验证；选站候选的返修已合入",
       "launch": "2ad3cac",
       "session": "local_fea34e0d-375f-41b0-be24-cfa31a53f176",
-      "head": "96558f3",
-      "merge": "e34aba2"
+      "head": "46e0496",
+      "merge": "feb4fe2"
     },
     {
       "id": "P4-S5-C2",
@@ -685,7 +685,7 @@
         "packages/world-3d-runtime/preview/**"
       ],
       "status": "in_progress",
-      "note": "V3-W4 合流前只新增 src/boards；增加悬吊导视牌与五家公司；JR 东日本搬迁放最后",
+      "note": "第一阶段已合入 5439d11，待补报告与实拍出处；V3-W4 合流前只新增 src/boards；增加悬吊导视牌与五家公司；JR 东日本搬迁放最后",
       "session": "local_5fa0bc1f-f231-4a26-9326-7d19e178ed80",
       "launch": "da7881d"
     },
