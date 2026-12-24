@@ -2,7 +2,7 @@
 
 > 由 `render-board.mjs` 从 `board.json` 生成，不要手改本文件。
 
-更新时间：2026-12-24 21:40 · 集成线：`integration/phase-4` · 主控：P4-Coord (Claude Opus 5.6)
+更新时间：2026-12-24 21:44 · 集成线：`integration/phase-4` · 主控：P4-Coord (Claude Opus 5.6)
 
 共 33 单：等前置 5 · 进行中 6 · 已合入 22
 
@@ -51,7 +51,7 @@
 | [P4-S6-E](s6-e-underground-platform.md) | 日本地下站台通用高精套件 | Opus 5.6 · High | `claude/p4-underground-platform-f5eb1d` | P4-S5-A、P3.5-3D-V3 | 进行中 | 第一阶段已合入 5e61635；地坪、边沿、盲道与隧道壁要能沿曲线连续扫掠；出包前按 V3-W4 的接口核对 |
 | [P4-S5-C2](s5-c2-c3-fleet-batch-2.md) | N700S | Opus 5.6 · XHigh | `claude/p4-fleet-n700s` | P4-S5-C、P4-S5-A-R1、P4-W0-R4 | 等前置 | 自由曲面车头，第一台新干线；车头四角度先给 Morii 过目 |
 | [P4-S5-C3](s5-c2-c3-fleet-batch-2.md) | 225 系 100 番台与 E259 | Opus 5.6 · High | `claude/p4-fleet-batch-2` | P4-S5-C、P4-S5-A-R1、P4-W0-R4 | 等前置 | 225 系做完先合入一次；与 S5-C2 并行，common/ 按派单书 §4 错开 |
-| [P4-S7](s7-station-systems.md) | 各社风格的三段式站台案内板与动态设施 | Opus 5.6 · High | `claude/p4-station-systems-d71d48` | P3.5-3D-V3 | 进行中 | V3-W4 合流前只新增 src/boards；增加悬吊导视牌与五家公司；JR 东日本搬迁放最后 |
+| [P4-S7](s7-station-systems.md) | 各社风格的三段式站台案内板与动态设施 | Opus 5.6 · High | `claude/p4-station-systems-d71d48` | P3.5-3D-V3 | 进行中 | 第一阶段已合入 5439d11，待补报告与实拍出处；V3-W4 合流前只新增 src/boards；增加悬吊导视牌与五家公司；JR 东日本搬迁放最后 |
 
 ## W4 · 其余枢纽、批产与出口
 
