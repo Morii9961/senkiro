@@ -5,7 +5,7 @@
   "integration_branch": "integration/phase-4",
   "integration_worktree": "E:/SENKIRO/worktrees/integration-phase-4",
   "fork": "38ba910",
-  "updated_at": "2026-12-24T09:57:15+08:00",
+  "updated_at": "2026-12-24T09:58:11+08:00",
   "units": [
     {
       "id": "P4-W0-S1",
@@ -364,8 +364,8 @@
       "executor": "Claude Opus 5.6",
       "effort": "high",
       "trailer": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
-      "branch": "claude/p4-city-tiles-build",
-      "worktree": "E:/Workteree/SENKIRO/p4-city-tiles-build",
+      "branch": "claude/p4-city-tiles-build-a20817",
+      "worktree": "E:/Workteree/SENKIRO/p4-city-tiles-build-a20817",
       "brief": "docs/dispatch/phase-4/s6-b1-city-tiles.md",
       "report": "docs/dispatch/reports/p4-city-tiles-build.md",
       "depends_on": [
@@ -377,8 +377,10 @@
         "packages/city-3d-core/src/city-packs/*.json",
         "packages/city-3d-core/src/builtin-city-packs.ts"
       ],
-      "status": "planned",
-      "note": "一次只编一城；瓦片只放仓外"
+      "status": "in_progress",
+      "note": "一次只编一城；瓦片只放仓外",
+      "launch": "3db9624",
+      "session": "local_ab2a4cd7-4163-409e-910e-f4a15ae15d80"
     },
     {
       "id": "P4-S6-B",
