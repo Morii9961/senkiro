@@ -5,7 +5,7 @@
   "integration_branch": "integration/phase-4",
   "integration_worktree": "E:/SENKIRO/worktrees/integration-phase-4",
   "fork": "38ba910",
-  "updated_at": "2026-12-24T21:29:39+08:00",
+  "updated_at": "2026-12-24T21:32:13+08:00",
   "units": [
     {
       "id": "P4-W0-S1",
@@ -556,7 +556,7 @@
         "packages/contracts/src/resource-pack.ts"
       ],
       "status": "in_progress",
-      "note": "地坪、边沿、盲道与隧道壁要能沿曲线连续扫掠；出包前按 V3-W4 的接口核对",
+      "note": "第一阶段已合入 5e61635；地坪、边沿、盲道与隧道壁要能沿曲线连续扫掠；出包前按 V3-W4 的接口核对",
       "session": "local_8ba5bdc0-4481-4b29-b54b-654a35bf7223",
       "launch": "da7881d"
     },
