@@ -1,6 +1,13 @@
+import { hankyuBoard } from './hankyu.ts';
 import { jrWestIslandBoard, jrWestLoopBoard } from './jr-west.ts';
+import { kintetsuBoard } from './kintetsu.ts';
+import { kyotoSubwayBoard } from './kyoto-subway.ts';
 import type { BoardLayout } from './layout.ts';
+import { meitetsuBoard } from './meitetsu.ts';
+import { minatomiraiBoards } from './minatomirai.ts';
+import { nagoyaSubwayBoard } from './nagoya-subway.ts';
 import { osakaMetroBoard } from './osaka-metro.ts';
+import { sapporoSubwayBoard } from './sapporo-subway.ts';
 
 export { StationBoard } from './board.ts';
 export type { BoardFields, HeaderFields, TrainFields } from './fields.ts';
@@ -12,5 +19,16 @@ export { NAME_SIGN_LAYOUTS } from './name-signs.ts';
 
 /** Every departure board there is, by id. A station chooses one and brings its content. */
 export const BOARD_LAYOUTS: Readonly<Record<string, BoardLayout>> = Object.fromEntries(
-  [jrWestLoopBoard, jrWestIslandBoard, osakaMetroBoard].map((layout) => [layout.id, layout]),
+  [
+    jrWestLoopBoard,
+    jrWestIslandBoard,
+    osakaMetroBoard,
+    ...minatomiraiBoards,
+    nagoyaSubwayBoard,
+    meitetsuBoard,
+    sapporoSubwayBoard,
+    hankyuBoard,
+    kintetsuBoard,
+    kyotoSubwayBoard,
+  ].map((layout) => [layout.id, layout]),
 );

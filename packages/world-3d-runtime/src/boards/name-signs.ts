@@ -1,121 +1,15 @@
 import type { HousingBox, NameSignLayout, SignColour, SignItem, SignWhen } from './layout.ts';
+import { pen } from './pen.ts';
 
 // Name signs, measured on near head-on photographs of each operator's own signs. Positions are
 // parts of the face's width and height, sizes parts of its height. Company marks are left out.
 
 type Side = 'left' | 'right';
-type TextItem = Extract<SignItem, { kind: 'text' }>;
 
 /** Space between the characters of a name with 0, 1, 2 … of them, in ems. */
 const WIDE = [0, 0, 1.1, 0.5, 0.15];
 
 const other = (side: Side): Side => (side === 'left' ? 'right' : 'left');
-
-/** `weight` is the usual weight of the operator's lettering. */
-function pen(W: number, H: number, weight = 500) {
-  const text = (
-    template: string,
-    x: number,
-    y: number,
-    size: number,
-    fill: SignColour,
-    more: Partial<TextItem> & { readonly room?: number } = {},
-  ): SignItem => {
-    const { room, ...rest } = more;
-    return {
-      kind: 'text',
-      text: template,
-      x: x * W,
-      y: y * H,
-      size: size * H,
-      weight,
-      fill,
-      align: 'center',
-      baseline: 'middle',
-      ...(room ? { w: room * W } : {}),
-      ...rest,
-    };
-  };
-  const rect = (
-    x0: number,
-    y0: number,
-    x1: number,
-    y1: number,
-    fill: SignColour,
-    more: { readonly radius?: number; readonly when?: SignWhen } = {},
-  ): SignItem => ({
-    kind: 'rect',
-    x: x0 * W,
-    y: y0 * H,
-    w: (x1 - x0) * W,
-    h: (y1 - y0) * H,
-    fill,
-    ...more,
-  });
-  const disc = (
-    x: number,
-    y: number,
-    r: number,
-    fill: SignColour,
-    more: {
-      readonly stroke?: SignColour;
-      readonly lineWidth?: number;
-      readonly when?: SignWhen;
-    } = {},
-  ): SignItem => ({ kind: 'ellipse', x: x * W, y: y * H, rx: r * H, ry: r * H, fill, ...more });
-  /** Straight arrow from `x0` to its tip, `h` high. */
-  const arrow = (
-    tip: number,
-    tail: number,
-    y: number,
-    h: number,
-    line: number,
-    stroke: SignColour,
-    when: SignWhen,
-  ): SignItem[] => {
-    const back = (tip < tail ? 1 : -1) * h * 0.5 * H;
-    const stroked = { kind: 'polygon', open: true, stroke, lineWidth: line * H, when } as const;
-    return [
-      {
-        ...stroked,
-        points: [
-          [tail * W, y * H],
-          [tip * W, y * H],
-        ],
-      },
-      {
-        ...stroked,
-        points: [
-          [tip * W + back, (y - h / 2) * H],
-          [tip * W, y * H],
-          [tip * W + back, (y + h / 2) * H],
-        ],
-      },
-    ];
-  };
-  /** Letters over digits in a disc. */
-  const code = (
-    field: string,
-    x: number,
-    y: number,
-    r: number,
-    ink: SignColour,
-    ground: SignColour,
-    more: {
-      readonly stroke?: SignColour;
-      readonly lineWidth?: number;
-      readonly when?: SignWhen;
-    } = {},
-  ): SignItem[] => {
-    const when = { ...more.when, known: [...(more.when?.known ?? []), `${field}.whole`] };
-    return [
-      disc(x, y, r, ground, { ...more, when }),
-      text(`{${field}.letters}`, x, y - r * 0.45, r * 0.72, ink, { when }),
-      text(`{${field}.digits}`, x, y + r * 0.3, r * 1.05, ink, { when }),
-    ];
-  };
-  return { text, rect, disc, arrow, code, x: (f: number) => f * W, y: (f: number) => f * H };
-}
 
 const BOX_DEPTH_M = 0.09;
 

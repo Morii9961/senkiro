@@ -92,18 +92,18 @@ function train(row: number): SignItem {
         w: 66,
         h: 25,
         fill: '$header.lineColorHex',
-        when: { known: ['row.destinationCode'] },
+        when: { known: ['row.destinationCode.whole'] },
       },
       {
         kind: 'text',
-        text: '{row.destinationCode}',
+        text: '{row.destinationCode.whole}',
         x: 407,
         y: 28,
         w: 60,
         size: 24,
         align: 'center',
         fill: WHITE,
-        when: { known: ['row.destinationCode'] },
+        when: { known: ['row.destinationCode.whole'] },
       },
     ],
   };
@@ -151,7 +151,16 @@ function position(
       when: { ...when, language: 'en' },
     },
     { kind: 'rect', x: x + 54.5, y: y - 0.5, w: 24, h: 16, stroke: WHITE, when },
-    { ...small, text: `{${field}Code}`, x: x + 56, y: y + 2, w: 21, h: 12, align: 'center', when },
+    {
+      ...small,
+      text: `{${field}Code.whole}`,
+      x: x + 56,
+      y: y + 2,
+      w: 21,
+      h: 12,
+      align: 'center',
+      when,
+    },
     {
       kind: 'polygon',
       points: [
@@ -181,7 +190,9 @@ const dotted = (y: number, when: SignWhen = {}): SignItem[] =>
     when,
   }));
 
-const WITH_POSITION: SignWhen = { known: ['here', 'hereCode', 'previous', 'previousCode'] };
+const WITH_POSITION: SignWhen = {
+  known: ['here', 'hereCode.whole', 'previous', 'previousCode.whole'],
+};
 const WITHOUT_POSITION: SignWhen = { unknown: ['previous'] };
 
 const m = (dots: number) => dots * PITCH_M;

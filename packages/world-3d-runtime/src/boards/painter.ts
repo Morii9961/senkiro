@@ -186,6 +186,11 @@ export function panelInputs(panel: SignPanel): PanelInputs {
         visit(item.items, item.row);
         continue;
       }
+      if (item.kind === 'hands') {
+        field(item.time, row);
+        colour(item.stroke, row);
+        continue;
+      }
       colour(item.fill, row);
       if ('text' in item) {
         text(item.text, row);
@@ -306,6 +311,26 @@ export function paintPanel(
           }
           strokeAndFill(item);
           break;
+        case 'hands': {
+          const time = /^(\d+):(\d+)$/.exec(inLanguage(lookUp(fields, item.time, row), 'ja'));
+          if (time) {
+            const turns = Number(time[1]) / 12 + Number(time[2]) / 720;
+            for (const [part, [length, width]] of [
+              [turns, item.hour],
+              [turns * 12, item.minute],
+            ] as const) {
+              const angle = part * Math.PI * 2;
+              c.beginPath();
+              // A clock's hands reach a little beyond their axle.
+              const reach = (r: number) =>
+                [item.x + Math.sin(angle) * r, dy + item.y - Math.cos(angle) * r] as const;
+              c.moveTo(...reach(-length * 0.18));
+              c.lineTo(...reach(length));
+              strokeAndFill({ stroke: item.stroke, lineWidth: width });
+            }
+          }
+          break;
+        }
         case 'text': {
           const text = say(item.text);
           const align = item.align ?? 'left';
@@ -335,7 +360,8 @@ export function paintPanel(
           break;
         }
         case 'box': {
-          const lines = say(item.text).split('\n');
+          const said = say(item.text);
+          const lines = (item.capitals ? said.toUpperCase() : said).split('\n');
           const size = item.h / lines.length;
           const align = item.align ?? 'left';
           const x = item.x + (align === 'left' ? 0 : align === 'center' ? item.w / 2 : item.w);

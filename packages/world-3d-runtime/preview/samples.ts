@@ -1,6 +1,8 @@
 import type { BoardFields, TrainFields } from '../src/boards/fields.ts';
+import { BOARD_LAYOUTS } from '../src/boards/index.ts';
 import { jrWestIslandBoard, jrWestLoopBoard } from '../src/boards/jr-west.ts';
 import type { BoardLayout } from '../src/boards/layout.ts';
+import { stationCode } from '../src/boards/name-sign-fields.ts';
 import { osakaMetroBoard } from '../src/boards/osaka-metro.ts';
 
 // Trains and times here are made up for the preview. Station and line names are real.
@@ -49,7 +51,7 @@ const midosuji: Sample['fields'] = {
       ...local,
       destination: { ja: 'なかもず', en: 'Nakamozu' },
       destinationReading: 'なかもず',
-      destinationCode: 'M30',
+      destinationCode: stationCode('M30'),
     },
     {
       hour: '14',
@@ -57,10 +59,43 @@ const midosuji: Sample['fields'] = {
       ...local,
       destination: { ja: '天王寺', en: 'Tennoji' },
       destinationReading: 'てんのうじ',
-      destinationCode: 'M23',
+      destinationCode: stationCode('M23'),
     },
   ],
 };
+
+const layout = (id: string): BoardLayout => {
+  const found = BOARD_LAYOUTS[id];
+  if (!found) {
+    throw new Error(`no board ${id}`);
+  }
+  return found;
+};
+
+type Pair = readonly [ja: string, en: string];
+const pair = ([ja, en]: Pair) => ({ ja, en });
+
+const header = (lineCode: string, lineColorHex: string, line: Pair, direction: Pair) => ({
+  lineCode,
+  lineColorHex,
+  line: pair(line),
+  direction: pair(direction),
+});
+
+const train = (
+  hour: string,
+  minute: string,
+  type: Pair,
+  destination: Pair,
+  more: Partial<TrainFields> = {},
+): TrainFields => ({
+  hour,
+  minute,
+  type: pair(type),
+  typeColour: GREEN,
+  destination: pair(destination),
+  ...more,
+});
 
 export const BOARDS: readonly Sample[] = [
   {
@@ -143,11 +178,182 @@ export const BOARDS: readonly Sample[] = [
       ...midosuji,
       here: { ja: '心斎橋', en: 'Shinsaibashi' },
       hereReading: 'しんさいばし',
-      hereCode: 'M19',
+      hereCode: stationCode('M19'),
       previous: { ja: '本町', en: 'Hommachi' },
       previousReading: 'ほんまち',
-      previousCode: 'M18',
+      previousCode: stationCode('M18'),
     },
   },
   { layout: osakaMetroBoard, note: '无在线位置', fields: midosuji },
+  ...(['left', 'right'] as const).map((side) => ({
+    layout: layout(`minatomirai-${side}`),
+    fields: {
+      track: side === 'left' ? '1' : '2',
+      clock: '19:50',
+      header: header(
+        'MM',
+        '#1d50b4',
+        ['みなとみらい線', 'Minatomirai Line'],
+        side === 'left'
+          ? ['元町・中華街', 'Motomachi-Chūkagai']
+          : ['横浜 渋谷 池袋', 'Yokohama, Shibuya, Ikebukuro'],
+      ),
+      rows:
+        side === 'left'
+          ? [
+              train('19', '51', ['急行', 'EXP'], ['元町・中華街', 'Motomachi'], {
+                typeGround: '#ff1f3a',
+                cars: '10',
+              }),
+              train('19', '56', ['各停', 'LOCAL'], ['元町・中華街', 'Motomachi'], { cars: '8' }),
+            ]
+          : [
+              train('19', '54', ['各停', 'LOCAL'], ['和光市', 'Wakōshi'], { cars: '8' }),
+              train('19', '59', ['急行', 'EXP'], ['和光市', 'Wakōshi'], {
+                typeGround: '#ff1f3a',
+                cars: '10',
+              }),
+            ],
+    },
+  })),
+  {
+    layout: layout('nagoya-subway'),
+    fields: {
+      track: '1',
+      clock: '22:43',
+      header: header(
+        'H',
+        '#f5c300',
+        ['東山線', 'Higashiyama Line'],
+        ['栄・藤が丘', 'Sakae・Fujigaoka'],
+      ),
+      rows: [
+        train('22', '50', ['普通', 'Local'], ['藤が丘', 'Fujigaoka']),
+        train('22', '59', ['普通', 'Local'], ['藤が丘', 'Fujigaoka']),
+      ],
+    },
+  },
+  {
+    layout: layout('meitetsu'),
+    fields: {
+      left: '3',
+      clock: '5:47',
+      header: header(
+        'NH',
+        '#d6203a',
+        ['名古屋本線', 'Nagoya Line'],
+        ['豊橋・河和', 'Toyohashi, Kōwa'],
+      ),
+      rows: [
+        train('5', '47', ['準急', 'Semi Exp.'], ['豊橋', 'Toyohashi'], {
+          typeShort: '準',
+          typeColour: '#1f7a3c',
+          destinationColour: '#4a5fd8',
+          name: { ja: '東岡崎から急行', en: '' },
+          cars: '8',
+        }),
+        train('5', '54', ['普通', 'Local'], ['伊奈', 'Ina'], {
+          typeShort: '普',
+          typeColour: '#15140f',
+          destinationColour: '#d8c83a',
+          cars: '4',
+        }),
+        train('5', '58', ['急行', 'Express'], ['河和', 'Kōwa'], {
+          typeShort: '急',
+          typeColour: '#33409a',
+          destinationColour: '#2fae4e',
+          name: { ja: '知多半田から普通', en: '' },
+          cars: '6',
+        }),
+      ],
+    },
+  },
+  {
+    layout: layout('sapporo-subway'),
+    fields: {
+      track: '2',
+      header: header('T', '#f08300', ['東西線', 'Tozai Line'], ['新さっぽろ', 'Shin Sapporo']),
+      rows: [
+        train('18', '13', ['普通', 'Local'], ['新さっぽろ', 'Shin Sapporo'], {
+          destinationCode: stationCode('T19'),
+          destinationColour: '#f08300',
+        }),
+        train('18', '20', ['普通', 'Local'], ['新さっぽろ', 'Shin Sapporo'], {
+          destinationCode: stationCode('T19'),
+          destinationColour: '#f08300',
+        }),
+      ],
+    },
+  },
+  {
+    layout: layout('hankyu'),
+    fields: {
+      track: '3',
+      previous: { ja: '烏丸', en: 'Karasuma' },
+      header: header('HK', '#1b8f5a', ['京都線', 'Kyoto Line'], ['大阪梅田', 'Osaka-umeda']),
+      rows: [
+        train('9', '32', ['準特急', 'Rapid\nLimitedExp.'], ['大阪梅田', 'Osaka-umeda'], {
+          typeGround: '#e01f3a',
+        }),
+      ],
+    },
+  },
+  {
+    layout: layout('kintetsu'),
+    fields: {
+      track: '1',
+      header: header('B', '#f0a000', ['京都線', 'Kyoto Line'], ['大和西大寺', 'Yamato-Saidaiji']),
+      rows: [
+        train('9', '15', ['特急', 'Ltd. Exp.'], ['賢島', 'Kashikojima'], {
+          typeGround: '#d8321e',
+          name: { ja: '伊勢志摩ライナー', en: 'Ise-Shima\nLiner' },
+          destinationCode: stationCode('M93'),
+          destinationColour: '#2a9fd0',
+          cars: '6',
+          stops: [
+            '丹波橋　大和西大寺　大和八木　名張　伊勢中川　松阪',
+            '伊勢市　宇治山田　五十鈴川　鳥羽　志摩磯部　鵜方',
+          ],
+        }),
+      ],
+    },
+  },
+  {
+    layout: layout('kyoto-subway'),
+    fields: {
+      track: '1',
+      header: {
+        ...header(
+          'K',
+          '#14a06a',
+          ['烏丸線', 'Karasuma Line'],
+          ['竹田・新田辺', 'Takeda, Shin-Tanabe'],
+        ),
+        direction2: { ja: '近鉄奈良', en: 'Kintetsu-Nara' },
+        next: stationCode('K13'),
+        last: stationCode('K15'),
+      },
+      here: { ja: '九条', en: 'Kujo' },
+      hereCode: stationCode('K12'),
+      previous: { ja: '京都', en: 'Kyoto' },
+      previousCode: stationCode('K11'),
+      earlier: { ja: '五条', en: 'Gojo' },
+      earlierCode: stationCode('K10'),
+      rows: [
+        train('16', '06', ['普通', 'Local'], ['竹田', 'Takeda'], {
+          destinationReading: 'たけだ',
+          destinationCode: stationCode('K15'),
+          destinationColour: '#14b07a',
+          destinationInk: '#ffffff',
+        }),
+        train('16', '14', ['普通', 'Local'], ['新田辺', 'Shin-Tanabe'], {
+          typeReading: 'ふつう',
+          destinationReading: 'しんたなべ',
+          destinationCode: stationCode('B16'),
+          destinationColour: '#f7d63a',
+          destinationInk: '#26282a',
+        }),
+      ],
+    },
+  },
 ];

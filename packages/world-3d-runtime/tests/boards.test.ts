@@ -38,6 +38,16 @@ describe('board sources know no place', () => {
   });
 });
 
+/** Boards whose approach display no photograph shows: they keep their normal rows. */
+const NO_APPROACH_PHOTOGRAPH = new Set([
+  'osaka-metro',
+  'minatomirai-left',
+  'minatomirai-right',
+  'nagoya-subway',
+  'meitetsu',
+  'sapporo-subway',
+]);
+
 function texts(items: readonly SignItem[]): string[] {
   return items.flatMap((item) => {
     if (item.kind === 'row') {
@@ -91,9 +101,9 @@ describe.each(Object.values(BOARD_LAYOUTS).map((l) => [l.id, l] as const))('%s',
     }
   });
 
-  // No photograph shows what this operator's board does while a train comes in.
-  it.skipIf(id === 'osaka-metro')('tells an approaching train from the others', () => {
-    expect(layout.panels.some((p) => panelInputs(p).phase)).toBe(true);
+  it('tells an approaching train from the others, where a photograph shows how', () => {
+    const reacts = layout.panels.some((p) => panelInputs(p).phase);
+    expect(reacts).toBe(!NO_APPROACH_PHOTOGRAPH.has(id));
   });
 
   it('shows no dash when all its content is known', () => {
@@ -187,6 +197,41 @@ describe('sign content', () => {
     const at = (elapsedS: number) => stateKey(inputs, { language: 'ja', phase: 'idle', elapsedS });
     expect(at(0)).toBe(at(1.9));
     expect(at(1.9)).not.toBe(at(2));
+  });
+});
+
+describe('clock hands', () => {
+  it('point to the time and stay away while it is unknown', () => {
+    const tips: [number, number][] = [];
+    const { context } = recorder();
+    const c = { ...context, lineTo: (x: number, y: number) => tips.push([x, y]) };
+    const clock: SignPanel = {
+      id: 'c',
+      kind: 'print',
+      px: [100, 100],
+      background: '#ffffff',
+      items: [
+        {
+          kind: 'hands',
+          time: 'clock',
+          x: 50,
+          y: 50,
+          hour: [20, 4],
+          minute: [40, 2],
+          stroke: '#000000',
+        },
+      ],
+    };
+    const at = (time: string): object => ({ clock: time });
+    const state = { language: 'ja', phase: 'idle', elapsedS: 0 } as const;
+    paintPanel(c as unknown as CanvasRenderingContext2D, clock, at('9:00'), state);
+    expect(tips.map((t) => t.map(Math.round))).toEqual([
+      [30, 50],
+      [50, 10],
+    ]);
+    paintPanel(c as unknown as CanvasRenderingContext2D, clock, {}, state);
+    expect(tips).toHaveLength(2);
+    expect(contentKey(panelInputs(clock), at('9:05'))).toBe('9:05');
   });
 });
 

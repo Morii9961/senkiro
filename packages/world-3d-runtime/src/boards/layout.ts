@@ -95,8 +95,21 @@ export type SignItem =
       readonly align?: 'left' | 'center' | 'right';
       /** Two characters stand one character apart, as Japanese boards set short names. */
       readonly spread?: boolean;
+      readonly capitals?: boolean;
       /** Width of a letter's cell on a matrix; half the height unless given. */
       readonly halfW?: number;
+      readonly when?: SignWhen;
+    }
+  | {
+      /** The two hands of a clock around `x`, `y`; `time` names a field such as `9:05`. */
+      readonly kind: 'hands';
+      readonly time: string;
+      readonly x: number;
+      readonly y: number;
+      /** Length and width of the hour hand and of the minute hand. */
+      readonly hour: readonly [number, number];
+      readonly minute: readonly [number, number];
+      readonly stroke: SignColour;
       readonly when?: SignWhen;
     }
   | {
