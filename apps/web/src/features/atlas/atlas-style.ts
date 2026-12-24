@@ -24,6 +24,7 @@ import type {
   FilterSpecification,
   GeoJSONSourceSpecification,
   LayerSpecification,
+  LineLayerSpecification,
   SourceSpecification,
   StyleSpecification,
 } from 'maplibre-gl';
@@ -121,6 +122,29 @@ export interface AtlasBasemapOptions {
   attribution: string;
 }
 
+/** How a rail pass treats a section of track; everything not listed needs a separate ticket. */
+export const ATLAS_COVERAGE_CLASSES = [
+  'covered',
+  'supplement',
+  'conditional',
+  'unverified',
+] as const;
+export type AtlasCoverageClass = (typeof ATLAS_COVERAGE_CLASSES)[number];
+export type AtlasCoverage = Readonly<Record<AtlasCoverageClass, readonly string[]>>;
+
+/**
+ * Colour and dash of each class, in line widths. The dash alone tells them apart, so the map
+ * also reads without colour; the legend draws the same marks.
+ */
+export const ATLAS_COVERAGE_MARKS: Readonly<
+  Record<AtlasCoverageClass, Readonly<Record<AppTheme, string>> & { dash: readonly number[] }>
+> = {
+  covered: { light: '#1d6b4f', dark: '#7fd1a8', dash: [] },
+  supplement: { light: '#a65b00', dark: '#f2b35c', dash: [3, 1] },
+  conditional: { light: '#2a5f9e', dark: '#8fb9ec', dash: [1.2, 1.2] },
+  unverified: { light: '#7a3f8f', dark: '#cf9fe0', dash: [0.4, 1.4] },
+};
+
 export interface AtlasStyleOptions {
   theme: AppTheme;
   lang: Locale;
@@ -133,6 +157,8 @@ export interface AtlasStyleOptions {
   attribution: string;
   /** Optional isolated ODbL vector basemap archive (`*-basemap.odbl.pmtiles`). */
   basemap?: AtlasBasemapOptions | null;
+  /** Colours the lines by what a rail pass covers instead of by their own colour (P4-S4). */
+  coverage?: AtlasCoverage | null;
 }
 
 /** Vector source ID (PMTiles); GeoJSON mode uses one source per layer name. */
@@ -694,10 +720,40 @@ function basemapLayers(theme: AppTheme, lang: Locale, palette: AtlasPalette): La
   ];
 }
 
+/** One layer per class, since a dash cannot depend on the feature. */
+function coverageLayers(
+  coverage: AtlasCoverage,
+  theme: AppTheme,
+  base: Pick<LineLayerSpecification, 'source'> & { 'source-layer'?: string },
+  visible: ExpressionSpecification,
+  opacity: DataDrivenPropertyValueSpecification<number>,
+): LayerSpecification[] {
+  return ATLAS_COVERAGE_CLASSES.map((name): LayerSpecification => {
+    const { dash, [theme]: color } = ATLAS_COVERAGE_MARKS[name];
+    return {
+      id: `sk-pass-${name}`,
+      type: 'line',
+      ...base,
+      filter: all(visible, ['in', ['get', 'id'], ['literal', [...coverage[name]]]]),
+      layout: { 'line-cap': 'butt', 'line-join': 'round' },
+      paint: {
+        'line-color': color,
+        'line-width': byZoom(scaled(RAIL_WIDTH, (w) => w * 1.7)),
+        'line-offset': offsetByZoom(),
+        'line-opacity': opacity,
+        ...(dash.length === 0 ? {} : { 'line-dasharray': [...dash] }),
+      },
+    };
+  });
+}
+
 export function buildAtlasStyle(options: AtlasStyleOptions): StyleSpecification {
   const { theme, lang, source, hiddenOperatorIds, selection, attribution, basemap, kantoNames } =
     options;
   const palette = ATLAS_PALETTES[theme];
+  const coverage = options.coverage ?? null;
+  // Under a pass, the sections without coverage recede to one plain thin line.
+  const railColor = coverage === null ? lineColor(palette) : palette.hairlineStrong;
   const visible = operatorVisible(hiddenOperatorIds);
   const lineSelected = selection.lineId === undefined ? null : onLineExpression(selection.lineId);
   const dim = lineSelected === null ? 0.92 : ['case', lineSelected, 1, 0.22];
@@ -764,8 +820,8 @@ export function buildAtlasStyle(options: AtlasStyleOptions): StyleSpecification 
       filter: all(visible, ['!', IS_SHINKANSEN]),
       layout: { 'line-cap': 'round', 'line-join': 'round' },
       paint: {
-        'line-color': lineColor(palette),
-        'line-width': width,
+        'line-color': railColor,
+        'line-width': coverage === null ? width : byZoom(scaled(RAIL_WIDTH, (w) => w * 0.6)),
         'line-offset': offset,
         'line-opacity': dim as DataDrivenPropertyValueSpecification<number>,
       },
@@ -777,7 +833,7 @@ export function buildAtlasStyle(options: AtlasStyleOptions): StyleSpecification 
       filter: all(visible, IS_SHINKANSEN),
       layout: { 'line-cap': 'butt', 'line-join': 'round' },
       paint: {
-        'line-color': lineColor(palette),
+        'line-color': railColor,
         'line-width': byZoom(scaled(RAIL_WIDTH, (w) => w * 1.7)),
         'line-offset': offset,
         'line-opacity': dim as DataDrivenPropertyValueSpecification<number>,
@@ -797,6 +853,15 @@ export function buildAtlasStyle(options: AtlasStyleOptions): StyleSpecification 
         'line-dasharray': [2.4, 1.2],
       },
     },
+    ...(coverage === null
+      ? []
+      : coverageLayers(
+          coverage,
+          theme,
+          seg,
+          visible,
+          dim as DataDrivenPropertyValueSpecification<number>,
+        )),
     {
       id: 'sk-rail-line-label',
       type: 'symbol',

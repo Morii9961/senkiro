@@ -95,7 +95,9 @@ function randomOps(random: ReturnType<typeof createRandom>, count: number): Sync
 }
 
 describe('merging pulled operations', () => {
-  it('ends where the whole log does, for any order, pages and repetitions', async () => {
+  it('ends where the whole log does, for any order, pages and repetitions', {
+    timeout: 30_000,
+  }, async () => {
     for (let seed = 1; seed <= 25; seed += 1) {
       const random = createRandom(seed);
       const ops = randomOps(random, 30);

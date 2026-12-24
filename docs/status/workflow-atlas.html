@@ -622,8 +622,8 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
   </dialog>
   <script id="atlas-data" type="application/json">{
   "snapshot": {
-    "hash": "28ddcdfcd3a01585fc8bba29065fde8312d49a77",
-    "date": "2026-12-23T22:48:10+08:00",
+    "hash": "c5a98ff4a8fac31d4c9edf5ba77bfdb683628931",
+    "date": "2026-12-24T09:25:51+08:00",
     "at": "2026-12-17T21:29:56+08:00",
     "summary": "Phase 3.5 第二轮 15 单已合入集成线，E1、E3、E4、E7、E10 已修复。余 7 个 E 项，另列 WebKit 图库风险与发布前验收。main 仍为 a489c20。",
     "path": "docs/status/project-status.json"
@@ -679,7 +679,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
     }
   ],
   "phaseFour": {
-    "updatedAt": "2026-12-23T22:48:08+08:00",
+    "updatedAt": "2026-12-24T09:25:51+08:00",
     "branch": "integration/phase-4"
   },
   "environment": "Blender 5.3.1 已装好并核对（E:\\Program Files\\Blender Foundation\\Blender 5.3）",
@@ -27789,14 +27789,84 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
             "insertions": 44,
             "deletions": 23
           }
+        },
+        {
+          "hash": "45b2ce18aa658506f235c5b1cfd9a0c07b91464b",
+          "parents": [
+            "28ddcdfcd3a01585fc8bba29065fde8312d49a77"
+          ],
+          "date": "2026-12-23T22:57:17+08:00",
+          "author": "Morii9961",
+          "subject": "docs(status): show Hakata, Shinagawa and the E233-0 models on the workflow atlas",
+          "shortstat": {
+            "files": 2,
+            "insertions": 2040,
+            "deletions": 358
+          }
+        },
+        {
+          "hash": "578c1fa792dd3ff3ee4663c344e8c3644051b347",
+          "parents": [
+            "45b2ce18aa658506f235c5b1cfd9a0c07b91464b"
+          ],
+          "date": "2026-12-24T04:28:20+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): start Ikebukuro and Shibuya and correct two research notes",
+          "shortstat": {
+            "files": 5,
+            "insertions": 24,
+            "deletions": 19
+          }
+        },
+        {
+          "hash": "150910f0332c8bc7d32c05b1cb08db146e2999aa",
+          "parents": [
+            "578c1fa792dd3ff3ee4663c344e8c3644051b347"
+          ],
+          "date": "2026-12-24T04:29:07+08:00",
+          "author": "Morii9961",
+          "subject": "docs(status): show the Ikebukuro and Shibuya units on the workflow atlas",
+          "shortstat": {
+            "files": 2,
+            "insertions": 254,
+            "deletions": 42
+          }
+        },
+        {
+          "hash": "ed2e165dc7a3ed0aa8c01988340128ca3b4f6c2f",
+          "parents": [
+            "e34aba2d594d569d03f205a43d8bfecae1f7dd50"
+          ],
+          "date": "2026-12-24T04:34:01+08:00",
+          "author": "Morii9961",
+          "subject": "chore: lock the dependencies of the pass and account pages",
+          "shortstat": {
+            "files": 1,
+            "insertions": 6,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "c5a98ff4a8fac31d4c9edf5ba77bfdb683628931",
+          "parents": [
+            "ed2e165dc7a3ed0aa8c01988340128ca3b4f6c2f"
+          ],
+          "date": "2026-12-24T09:25:51+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): record the pass workbench and account pages merge",
+          "shortstat": {
+            "files": 4,
+            "insertions": 17,
+            "deletions": 9
+          }
         }
       ],
       "signals": [],
       "milestones": [],
       "shortstat": {
-        "files": 173,
-        "insertions": 25074,
-        "deletions": 5780
+        "files": 187,
+        "insertions": 27415,
+        "deletions": 6208
       },
       "touched": [],
       "packages": [],
@@ -31733,11 +31803,11 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "phase": "P4",
       "lane": "parallel-6",
       "wave": "P4-W2",
-      "state": "running",
+      "state": "merged",
       "title": "通票地图、回本工作台、账户同步界面，行李与通票优先路线",
       "branch": "claude/p4-pass-profile-ui-2a5664",
       "base": "2ad3cac4c1438fd1e841bdcdab3f7963b6f08475",
-      "declaredBase": null,
+      "declaredBase": "2ad3cac4c1438fd1e841bdcdab3f7963b6f08475",
       "worktree": "E:/Workteree/SENKIRO/p4-pass-profile-ui-2a5664",
       "crew": [
         "Claude"
@@ -31745,8 +31815,183 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "nextCrew": null,
       "relay": null,
       "starts": "2ad3cac4c1438fd1e841bdcdab3f7963b6f08475",
-      "merges": [],
-      "commits": [],
+      "merges": [
+        {
+          "hash": "e34aba2d594d569d03f205a43d8bfecae1f7dd50",
+          "parents": [
+            "150910f0332c8bc7d32c05b1cb08db146e2999aa",
+            "96558f3118343b9aa8650b294b2ce6621c123628"
+          ],
+          "date": "2026-12-24T04:33:37+08:00",
+          "author": "Morii9961",
+          "subject": "Merge P4-S4 pass workbench and account pages into integration/phase-4",
+          "kind": "unit",
+          "label": "通票工作台、覆盖地图与账户同步界面",
+          "packages": [
+            "web",
+            "data-kansai",
+            "fare-engine",
+            "local-db",
+            "route-engine"
+          ]
+        }
+      ],
+      "commits": [
+        {
+          "hash": "f1d3ca2ebbbff6b0eb8dec0ece77dd8e1ed55276",
+          "parents": [
+            "2ad3cac4c1438fd1e841bdcdab3f7963b6f08475"
+          ],
+          "date": "2026-12-23T12:16:41+08:00",
+          "author": "Morii9961",
+          "subject": "feat(web): connect accounts and journey sync to Profile",
+          "shortstat": {
+            "files": 23,
+            "insertions": 2271,
+            "deletions": 11
+          }
+        },
+        {
+          "hash": "b2fa06e8b4221597cc9e473d87b54f6cb9a2d1c5",
+          "parents": [
+            "f1d3ca2ebbbff6b0eb8dec0ece77dd8e1ed55276"
+          ],
+          "date": "2026-12-23T12:22:24+08:00",
+          "author": "Morii9961",
+          "subject": "feat(route-engine): rank routes for heavy luggage or a chosen pass",
+          "shortstat": {
+            "files": 5,
+            "insertions": 183,
+            "deletions": 10
+          }
+        },
+        {
+          "hash": "148be0e7a606a69e44957a0d1a716cfe1c5f2ee3",
+          "parents": [
+            "b2fa06e8b4221597cc9e473d87b54f6cb9a2d1c5"
+          ],
+          "date": "2026-12-23T16:54:35+08:00",
+          "author": "Morii9961",
+          "subject": "test(fare-engine): give the slow pass property test an explicit time limit",
+          "shortstat": {
+            "files": 1,
+            "insertions": 2,
+            "deletions": 1
+          }
+        },
+        {
+          "hash": "b26970969b8b567bcfdfe8e96eef4943cacb55d7",
+          "parents": [
+            "148be0e7a606a69e44957a0d1a716cfe1c5f2ee3"
+          ],
+          "date": "2026-12-23T17:17:36+08:00",
+          "author": "Morii9961",
+          "subject": "feat(web): list rail passes and compare them with single tickets",
+          "shortstat": {
+            "files": 25,
+            "insertions": 4957,
+            "deletions": 34
+          }
+        },
+        {
+          "hash": "edb28abe412cb38ce6a627598c58c15f6c72bf9d",
+          "parents": [
+            "b26970969b8b567bcfdfe8e96eef4943cacb55d7"
+          ],
+          "date": "2026-12-23T17:30:14+08:00",
+          "author": "Morii9961",
+          "subject": "feat(web): colour the map by pass and order routes for luggage or a pass",
+          "shortstat": {
+            "files": 21,
+            "insertions": 1191,
+            "deletions": 166
+          }
+        },
+        {
+          "hash": "d146454491448217cb00dfc067942d37144d0beb",
+          "parents": [
+            "edb28abe412cb38ce6a627598c58c15f6c72bf9d"
+          ],
+          "date": "2026-12-23T21:53:25+08:00",
+          "author": "Morii9961",
+          "subject": "build(web): regenerate the font subsets for the pass and account copy",
+          "shortstat": {
+            "files": 11,
+            "insertions": 76,
+            "deletions": 76
+          }
+        },
+        {
+          "hash": "ad362fd3a9fcc58c6eda0b560a7d50ccd5230643",
+          "parents": [
+            "d146454491448217cb00dfc067942d37144d0beb"
+          ],
+          "date": "2026-12-23T21:54:40+08:00",
+          "author": "Morii9961",
+          "subject": "test: give slow tests more time on a busy machine",
+          "shortstat": {
+            "files": 4,
+            "insertions": 15,
+            "deletions": 5
+          }
+        },
+        {
+          "hash": "c214e81046fb0b4e8a2da032c0301d4ca0121b19",
+          "parents": [
+            "ad362fd3a9fcc58c6eda0b560a7d50ccd5230643"
+          ],
+          "date": "2026-12-23T22:15:30+08:00",
+          "author": "Morii9961",
+          "subject": "feat(web): check accounts, passes and routes end to end and fix what it showed",
+          "shortstat": {
+            "files": 18,
+            "insertions": 557,
+            "deletions": 60
+          }
+        },
+        {
+          "hash": "ff60be092070460a1b55bd8084caccf9660cd26b",
+          "parents": [
+            "c214e81046fb0b4e8a2da032c0301d4ca0121b19"
+          ],
+          "date": "2026-12-23T22:38:18+08:00",
+          "author": "Morii9961",
+          "subject": "refactor(web): answer about passes from the route Worker file",
+          "shortstat": {
+            "files": 5,
+            "insertions": 67,
+            "deletions": 44
+          }
+        },
+        {
+          "hash": "0873a2dc97fb54edc64a43a4676394e47f42c61e",
+          "parents": [
+            "ff60be092070460a1b55bd8084caccf9660cd26b"
+          ],
+          "date": "2026-12-24T04:31:13+08:00",
+          "author": "Morii9961",
+          "subject": "test: widen the last slow-test limits for full runs on a busy machine",
+          "shortstat": {
+            "files": 3,
+            "insertions": 13,
+            "deletions": 7
+          }
+        },
+        {
+          "hash": "96558f3118343b9aa8650b294b2ce6621c123628",
+          "parents": [
+            "0873a2dc97fb54edc64a43a4676394e47f42c61e"
+          ],
+          "date": "2026-12-24T04:33:26+08:00",
+          "author": "Morii9961",
+          "subject": "docs(p4-pass-profile-ui): report the pass workbench and account pages",
+          "shortstat": {
+            "files": 1,
+            "insertions": 146,
+            "deletions": 0
+          }
+        }
+      ],
       "signals": [],
       "milestones": [
         {
@@ -31779,11 +32024,17 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
         }
       ],
       "shortstat": {
-        "files": 0,
-        "insertions": 0,
-        "deletions": 0
+        "files": 117,
+        "insertions": 9478,
+        "deletions": 414
       },
-      "touched": [],
+      "touched": [
+        "web",
+        "data-kansai",
+        "fare-engine",
+        "local-db",
+        "route-engine"
+      ],
       "packages": [],
       "owned": [
         "`apps/web/src/features/{passes,profile,route,atlas}/**`",
@@ -31797,15 +32048,32 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
           "path": "docs/dispatch/phase-4/board.json"
         },
         {
-          "text": "不等 3D 合流提前开工，写区限制见派单书 §4",
+          "text": "截图已交 Morii 终审；GitHub、Google 真实登录与实体通行密钥没有验证",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
-      "evidence": [],
+      "evidence": [
+        {
+          "path": "docs/dispatch/reports/p4-pass-profile-ui.md",
+          "text": "| `pnpm check` | `0` | Biome 检查 1359 个文件无问题；27 个任务成功 |"
+        },
+        {
+          "path": "docs/dispatch/reports/p4-pass-profile-ui.md",
+          "text": "| `pnpm build` | `0` | 27 个任务成功；入口 `index-*.js` 191.57 kB gzip |"
+        },
+        {
+          "path": "docs/dispatch/reports/p4-pass-profile-ui.md",
+          "text": "| `pnpm --filter @senkiro/web fonts:check` | `0` | 9 个子集，2455 个汉字全部覆盖 |"
+        }
+      ],
       "links": [
         {
           "path": "docs/dispatch/phase-4/s4-pass-profile-ui.md",
           "label": "派单书"
+        },
+        {
+          "path": "docs/dispatch/reports/p4-pass-profile-ui.md",
+          "label": "交接报告"
         },
         {
           "path": "docs/dispatch/phase-4/BOARD.md",
@@ -32407,16 +32675,18 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "phase": "P4",
       "lane": "parallel-3",
       "wave": "P4-W4",
-      "state": "waiting",
+      "state": "running",
       "title": "池袋站内 3D",
-      "branch": "claude/p4-hub-ikebukuro",
-      "base": null,
+      "branch": "claude/p4-hub-ikebukuro-d13e31",
+      "base": "45b2ce18aa658506f235c5b1cfd9a0c07b91464b",
       "declaredBase": null,
-      "worktree": "E:/Workteree/SENKIRO/p4-hub-ikebukuro",
-      "crew": [],
-      "nextCrew": "Claude",
+      "worktree": "E:/Workteree/SENKIRO/p4-hub-ikebukuro-d13e31",
+      "crew": [
+        "Claude"
+      ],
+      "nextCrew": null,
       "relay": null,
-      "starts": null,
+      "starts": "45b2ce18aa658506f235c5b1cfd9a0c07b91464b",
       "merges": [],
       "commits": [],
       "signals": [],
@@ -32472,16 +32742,18 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "phase": "P4",
       "lane": "parallel-4",
       "wave": "P4-W4",
-      "state": "waiting",
+      "state": "running",
       "title": "涩谷站内 3D",
-      "branch": "claude/p4-hub-shibuya",
-      "base": null,
+      "branch": "claude/p4-hub-shibuya-aee380",
+      "base": "45b2ce18aa658506f235c5b1cfd9a0c07b91464b",
       "declaredBase": null,
-      "worktree": "E:/Workteree/SENKIRO/p4-hub-shibuya",
-      "crew": [],
-      "nextCrew": "Claude",
+      "worktree": "E:/Workteree/SENKIRO/p4-hub-shibuya-aee380",
+      "crew": [
+        "Claude"
+      ],
+      "nextCrew": null,
       "relay": null,
-      "starts": null,
+      "starts": "45b2ce18aa658506f235c5b1cfd9a0c07b91464b",
       "merges": [],
       "commits": [],
       "signals": [],
@@ -45283,6 +45555,228 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
         "world-3d-renderer"
       ],
       "validation": null
+    },
+    {
+      "hash": "45b2ce18aa658506f235c5b1cfd9a0c07b91464b",
+      "label": "docs(status): show Hakata, Shinagawa and the E233-0 models on the workflow atlas",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-23T22:57:17+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "578c1fa792dd3ff3ee4663c344e8c3644051b347",
+      "label": "docs(phase-4): start Ikebukuro and Shibuya and correct two research notes",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-24T04:28:20+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "150910f0332c8bc7d32c05b1cb08db146e2999aa",
+      "label": "docs(status): show the Ikebukuro and Shibuya units on the workflow atlas",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-24T04:29:07+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "e34aba2d594d569d03f205a43d8bfecae1f7dd50",
+      "label": "通票工作台、覆盖地图与账户同步界面",
+      "phase": "P4",
+      "unitId": "P4-S4",
+      "date": "2026-12-24T04:33:37+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "ed2e165dc7a3ed0aa8c01988340128ca3b4f6c2f",
+      "label": "chore: lock the dependencies of the pass and account pages",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-24T04:34:01+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "c5a98ff4a8fac31d4c9edf5ba77bfdb683628931",
+      "label": "docs(phase-4): record the pass workbench and account pages merge",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-24T09:25:51+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer"
+      ],
+      "validation": null
     }
   ],
   "matrix": [
@@ -45463,8 +45957,8 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
     }
   ],
   "kpis": {
-    "commits": 1078,
-    "merges": 140,
+    "commits": 1094,
+    "merges": 141,
     "relays": 19,
     "parallelMean": 3,
     "parallelPeak": 4

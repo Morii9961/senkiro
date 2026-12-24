@@ -1,5 +1,6 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { useLegacyArrival } from '../app/legacy-arrival.ts';
+import { requestSync } from '../features/profile/request-sync.ts';
 import type { RouteMapSurfaceProps } from '../features/route/MapEndpointPicker.tsx';
 import { RoutePlanner } from '../features/route/RoutePlanner.tsx';
 
@@ -18,5 +19,6 @@ function RouteMapSurface(props: RouteMapSurfaceProps) {
 
 export default function RoutePage() {
   const legacyArrival = useLegacyArrival((state) => state.fares);
+  useEffect(() => requestSync('open'), []);
   return <RoutePlanner MapSurface={RouteMapSurface} legacyArrival={legacyArrival} />;
 }

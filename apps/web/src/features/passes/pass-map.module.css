@@ -1,0 +1,109 @@
+.panel {
+  position: fixed;
+  right: var(--sk-space-4);
+  bottom: var(--sk-space-6);
+  z-index: 80;
+  display: grid;
+  gap: var(--sk-space-3);
+  box-sizing: border-box;
+  width: min(21rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 8rem);
+  overflow-y: auto;
+  padding: var(--sk-space-3) var(--sk-space-4) var(--sk-space-4);
+  border: var(--sk-hairline) solid var(--sk-color-hairline-strong);
+  border-top: 2px solid var(--sk-color-rule);
+  background: var(--sk-color-surface);
+  color: var(--sk-color-text);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.title {
+  margin: 0;
+  font-size: var(--sk-text-md);
+  font-weight: 600;
+}
+
+.close {
+  width: var(--sk-touch-target);
+  height: var(--sk-touch-target);
+  margin: calc(-1 * var(--sk-space-2)) calc(-1 * var(--sk-space-3)) calc(-1 * var(--sk-space-2)) 0;
+  border: 0;
+  background: transparent;
+  color: var(--sk-color-text-muted);
+  font-size: var(--sk-text-lg);
+  cursor: pointer;
+}
+
+.close:hover {
+  color: var(--sk-color-text);
+}
+
+.legend {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.legend li {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: var(--sk-space-3);
+  padding: var(--sk-space-1) 0;
+  border-top: var(--sk-hairline) solid var(--sk-color-hairline);
+  font-size: var(--sk-text-sm);
+}
+
+.legend strong {
+  display: block;
+  font-weight: 500;
+}
+
+.mark {
+  align-self: center;
+}
+
+.hint,
+.count {
+  margin: 0;
+  color: var(--sk-color-text-subtle);
+  font-size: var(--sk-text-xs);
+  line-height: 1.5;
+}
+
+.count {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.link {
+  color: var(--sk-color-text);
+  font-size: var(--sk-text-sm);
+  text-underline-offset: 0.2em;
+}
+
+@media (max-width: 767px) {
+  /* The map keeps the upper half; what a class means stays one tap away on the terms page. */
+  .panel {
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: auto;
+    max-height: 50dvh;
+    gap: var(--sk-space-2);
+    border-width: 2px 0 0;
+  }
+
+  .legend .hint {
+    display: none;
+  }
+
+  .legend li {
+    padding: 2px 0;
+  }
+}

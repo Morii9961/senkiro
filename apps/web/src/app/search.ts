@@ -16,7 +16,12 @@ import {
   serializeAppSearchParams,
 } from '@senkiro/contracts';
 
-export type JourneyView = 'footprint' | 'record' | 'vehicles' | 'museum';
+/** Journey views that need the rides of the Kansai catalogue. */
+const RIDE_VIEWS = ['footprint', 'record', 'vehicles', 'museum'] as const;
+/** Rail passes and the break-even comparison (P4-S4); passes exist for every region. */
+const PASS_VIEWS = ['passes', 'payback'] as const;
+
+export type JourneyView = (typeof RIDE_VIEWS)[number] | (typeof PASS_VIEWS)[number];
 
 /**
  * How the current module is shown (P3.5-W4-S1, round-2 feedback #3). `half` is the label
@@ -25,15 +30,22 @@ export type JourneyView = 'footprint' | 'record' | 'vehicles' | 'museum';
  */
 export type PaneMode = 'half' | 'full';
 
+/** Route order beyond `sort`, whose values belong to the shared contract (P4-S4). */
+export type RoutePreferenceParam = 'luggage' | 'pass';
+
 export interface WebSearchParams extends AppSearchParams {
-  view?: JourneyView;
+  /** `pass-map` colours the Atlas map by what `pass` covers; every other view is Journey's. */
+  view?: JourneyView | 'pass-map';
   vehicle?: SkId<'vehicle'>;
+  prefer?: RoutePreferenceParam;
+  /** The pass of the pass views, the pass map and `prefer=pass`. */
+  pass?: SkId<'pass'>;
   /** Only present when chosen; {@link paneOf} supplies the module's default otherwise. */
   pane?: PaneMode;
 }
 
-function isJourneyView(value: unknown): value is JourneyView {
-  return value === 'footprint' || value === 'record' || value === 'vehicles' || value === 'museum';
+function isOneOf<T extends string>(values: readonly T[], value: unknown): value is T {
+  return (values as readonly unknown[]).includes(value);
 }
 
 function isPaneMode(value: unknown): value is PaneMode {
@@ -64,12 +76,23 @@ export function migrateLegacySearch(params: object): Record<string, unknown> | n
 export function parseWebSearch(params: object): WebSearchParams {
   const current = migrateLegacySearch(params) ?? (params as Record<string, unknown>);
   const search: WebSearchParams = parseAppSearchParams(current);
-  const { view, vehicle, pane } = current;
-  if (isJourneyView(view) && search.module === 'journey' && search.region === 'kansai') {
-    search.view = view;
-    if (view === 'vehicles' && isSkId(vehicle, 'vehicle')) {
+  const { view, vehicle, pane, prefer, pass } = current;
+  if (search.module === 'journey') {
+    if (isOneOf(PASS_VIEWS, view) || (search.region === 'kansai' && isOneOf(RIDE_VIEWS, view))) {
+      search.view = view;
+    }
+    if (search.view === 'vehicles' && isSkId(vehicle, 'vehicle')) {
       search.vehicle = vehicle;
     }
+  } else if (search.module === 'atlas' && view === 'pass-map') {
+    search.view = view;
+  } else if (search.module === 'route' && isOneOf(['luggage', 'pass'], prefer)) {
+    search.prefer = prefer;
+  }
+  const usesPass =
+    search.view === 'passes' || search.view === 'pass-map' || search.prefer === 'pass';
+  if (usesPass && isSkId(pass, 'pass')) {
+    search.pass = pass;
   }
   // `tickets` is never shown itself (old links move to Route or Journey), so it has no pane.
   if (isPaneMode(pane) && search.module !== 'tickets') {
@@ -95,6 +118,12 @@ export function stringifySearchRecord(search: object): string {
   }
   if (parsed.vehicle) {
     query.set('vehicle', parsed.vehicle);
+  }
+  if (parsed.prefer) {
+    query.set('prefer', parsed.prefer);
+  }
+  if (parsed.pass) {
+    query.set('pass', parsed.pass);
   }
   if (parsed.pane) {
     query.set('pane', parsed.pane);
