@@ -5,7 +5,7 @@
   "integration_branch": "integration/phase-4",
   "integration_worktree": "E:/SENKIRO/worktrees/integration-phase-4",
   "fork": "38ba910",
-  "updated_at": "2026-12-24T21:44:11+08:00",
+  "updated_at": "2026-12-24T22:11:06+08:00",
   "units": [
     {
       "id": "P4-W0-S1",
@@ -279,11 +279,11 @@
         "packages/rail-3d-assets/tests/p4-fleet-spec.test.ts"
       ],
       "status": "merged",
-      "note": "资源包 2026.12.24-1；灯组已按实拍返工，方向幕比例续改中，新图待 Morii 过目",
+      "note": "灯组与前面方向幕比例已改；侧面方向幕高度 0.115 改 0.125 米，施工中",
       "launch": "e74c274",
       "session": "local_c5e179cc-bdba-4ff5-8ddd-edb2e6724feb",
-      "head": "5112a27",
-      "merge": "f3e1e46"
+      "head": "f2b7f06",
+      "merge": "91337b9"
     },
     {
       "id": "P4-S5-B",
@@ -583,7 +583,7 @@
         "packages/rail-3d-assets/tests/p4-fleet*.test.ts"
       ],
       "status": "in_progress",
-      "note": "E233-0 已合入 f038945，等 Morii 终审外观；阪急 9300 施工中",
+      "note": "E233-0 已合入 f038945，阪急 9300 已合入 c179f66；E233-0 灯组与实拍不符，返工中，并补 2 号车备用受电弓与 12 号车车底",
       "launch": "e74c274",
       "session": "local_46d81ed9-4516-4618-8865-1cdb2ee98ea2"
     },
