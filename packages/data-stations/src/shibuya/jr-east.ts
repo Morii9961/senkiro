@@ -196,8 +196,11 @@ gate(
   hachikoPassage,
   names('JR ハチ公改札（出口専用）', 'JR Hachiko Gate, exit only', 'JR 八公检票口（仅出站）'),
   [-21, 8],
-  true,
-  { oneWay: true },
+  null,
+  {
+    oneWay: true,
+    note: 'A guide of November 2025 found no wide gate here; wheelchairs use the main line of gates beside it.',
+  },
 );
 
 /** Stair heads lie on the centre line of each platform; z runs south. */

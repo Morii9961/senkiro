@@ -10,13 +10,20 @@ import {
   sector,
   tokyuMap,
   walkingGuide,
+  wheelchairGuide,
 } from './sources.ts';
 
 /**
  * Street level. Only streets that a source joins are joined, and no source says that any of these ways
  * is level, so each walk along the street has an unknown step-free state.
  */
-export const streets = sector([jrMap.id, jrNotice.id, matcha.id, walkingGuide.id]);
+export const streets = sector([
+  jrMap.id,
+  jrNotice.id,
+  matcha.id,
+  walkingGuide.id,
+  wheelchairGuide.id,
+]);
 const { area, entrance, walk } = streets;
 const unpaid = 'unpaid' satisfies FareZone;
 
@@ -116,7 +123,7 @@ walk(
   miyamasuzakaPlaza,
   eastPlaza,
   null,
-  'Under the Ginza Line viaduct. Two walking guides describe it; neither says whether it is level.',
+  'Under the Ginza Line viaduct. A wheelchair user’s guide of November 2025 goes this way; no operator confirms that it is level.',
 );
 
 /** Shibuya Mark City and the Keio gates, west of the JR line. */
@@ -126,6 +133,7 @@ export const markCityStreets = sector([
   tokyuMap.id,
   walkingGuide.id,
   liftGuide.id,
+  wheelchairGuide.id,
 ]);
 export const markCityStreet = markCityStreets.area(
   'mark-city-street',
@@ -151,14 +159,14 @@ markCityStreets.walk(
   markCityStreet,
   hachikoSquare,
   null,
-  'Across the road at the pedestrian crossing. An unofficial guide calls it the lift route from the Inokashira Line to JR; no operator confirms that it is level.',
+  'Across the road at the pedestrian crossing. Two unofficial guides give it as the lift route between the Inokashira Line and JR; no operator confirms that it is level.',
 );
 markCityStreets.walk(
   'street-mark-city-west',
   markCityStreet,
   westPlaza,
   null,
-  'Across the road and under the viaduct, from an unofficial walking guide.',
+  'Across the road at the lights under the viaduct. A wheelchair user’s guide of November 2025 goes this way; no operator confirms that it is level.',
 );
 markCityStreets.walk(
   'street-keio-west-mark-city',

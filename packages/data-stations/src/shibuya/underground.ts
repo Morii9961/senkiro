@@ -1,6 +1,6 @@
 import type { FareZone, LocalizedNames, StationPlace } from '@senkiro/contracts';
 import { names, type Point } from '../hub-kit/hub-builder.ts';
-import { metroMap, sector, tokyuMap } from './sources.ts';
+import { goodStream, metroMap, sector, tokyuMap } from './sources.ts';
 import {
   eastPlaza,
   hachikoSquare,
@@ -16,7 +16,7 @@ import {
  * and the moving walkway beside the western one. They cross a floor without a stair or a lift, and the
  * contract has no link for that (see unconfirmed.ts). The two floors still meet through B1F.
  */
-export const underground = sector([tokyuMap.id, metroMap.id]);
+export const underground = sector([tokyuMap.id, metroMap.id, goodStream.id]);
 const { area, bank, entrance, exit, lift, walk } = underground;
 const unpaid = 'unpaid' satisfies FareZone;
 
@@ -383,7 +383,7 @@ export const c2Street = exit(
     })),
   },
   undefined,
-  [14, 102, 30, 114],
+  [12, 96, 30, 120],
 );
 
 /** Numbered exits on a street that a gate or another exit opens onto as well. */
@@ -517,20 +517,29 @@ lift(
   ],
   { note: `${labelB2F} It adds that a change to JR goes by the street.` },
 );
-for (const [code, at] of [
-  ['31', [50, 107.5]],
-  ['32', [14, 98]],
-] as const) {
-  lift(
-    `tokyu-lift-${code}`,
-    liftName(code),
-    [
-      [routePassage, 'B3F', at],
-      [liftHead(`tokyu-lift-${code}`, code, '2F', at), '2F', at],
-    ],
-    { note: `${labelB2F} The upper stop is 2F; a stop at the street is not stated.` },
-  );
-}
+const lift31: Point = [50, 107.5];
+lift(
+  'tokyu-lift-31',
+  liftName('31'),
+  [
+    [routePassage, 'B3F', lift31],
+    [liftHead('tokyu-lift-31', '31', '2F', lift31), '2F', lift31],
+  ],
+  { note: `${labelB2F} The upper stop is 2F; a stop at the street is not stated.` },
+);
+const lift32: Point = [14, 98];
+lift(
+  'tokyu-lift-32',
+  liftName('32'),
+  [
+    [routePassage, 'B3F', lift32],
+    [c2Street, '1F', lift32],
+    [liftHead('tokyu-lift-32', '32', '2F', lift32), '2F', lift32],
+  ],
+  {
+    note: `${labelB2F} It gives 2F as the upper end. The stop at the street comes from the venue in Shibuya Stream.`,
+  },
+);
 
 /** Lift 23, the car that also serves 3F, is entered with the 3F concourse in upper.ts. */
 export const lift23 = {

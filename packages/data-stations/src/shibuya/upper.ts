@@ -1,6 +1,7 @@
 import type { FareZone } from '@senkiro/contracts';
 import { names } from '../hub-kit/hub-builder.ts';
 import {
+  goodStream,
   jrMap,
   keioMap,
   markCity,
@@ -12,6 +13,7 @@ import {
   streamGuide,
   tokyuMap,
   walkingGuide,
+  wheelchairGuide,
 } from './sources.ts';
 import { eastPlaza, keioWestStreet, markCityStreet } from './streets.ts';
 import { c2Street, lift23 } from './underground.ts';
@@ -95,8 +97,11 @@ const deck = area(
     '2F deck at Shibuya Scramble Square',
     '2 层 涩谷 Scramble Square 平台',
   ),
-  [2, 54, 22, 74],
-  { note: 'Goes on toward Shibuya Hikarie. No plan draws where it arrives there.' },
+  [
+    [2, 46, 22, 74],
+    [18, 74, 22, 101],
+  ],
+  { note: 'Also goes on toward Shibuya Hikarie. No plan draws where it arrives there.' },
 );
 bank(
   'upper-3f-deck',
@@ -118,22 +123,29 @@ bank(
 );
 
 /** The public lift beside the Ginza Line gate. Tokyu numbers it 23. */
-const publicLift = sector([tokyuMap.id, metroMap.id, metroAccess.id, walkingGuide.id]);
+const publicLift = sector([
+  tokyuMap.id,
+  metroMap.id,
+  metroAccess.id,
+  walkingGuide.id,
+  wheelchairGuide.id,
+]);
 publicLift.lift(
   'tokyu-lift-23',
   lift23.name,
   [
     [lift23.below, 'B3F', [8.8, 48.7]],
     [eastPlaza, '1F', [8.8, 48.7]],
+    [deck, '2F', [8.8, 48.7]],
     [concourse3f, '3F', [8.8, 48.7]],
   ],
   {
-    note: `${lift23.note} Tokyo Metro lists a lift from its Scramble Square Gate to the street without a number; an unofficial guide says that it is lift 23. Whether it stops at the 2F deck is not stated.`,
+    note: `${lift23.note} Tokyo Metro lists a lift from its Scramble Square Gate to the street without a number; two unofficial guides say that it is lift 23, and one of them shows its stop on the 2F deck.`,
   },
 );
 
 /** Shibuya Mark City: from the Central Gate to the street and up to the Avenue Gate. */
-const markCityWays = sector([keioMap.id, metroMap.id, markCity.id]);
+const markCityWays = sector([keioMap.id, metroMap.id, markCity.id, goodStream.id]);
 export const avenue = markCityWays.area(
   'mark-city-avenue',
   '4F',
@@ -175,13 +187,19 @@ markCityWays.entrance(
 const cityLift = [-62, 45] as const;
 markCityWays.lift(
   'mark-city-lift',
-  names('渋谷マークシティ エレベーター', 'Shibuya Mark City lift', '涩谷 Mark City 电梯'),
+  names(
+    'エレベーター5（渋谷マークシティ）',
+    'Lift 5 (Shibuya Mark City)',
+    '5 号电梯（涩谷 Mark City）',
+  ),
   [
     [markCityStreet, '1F', cityLift],
     [keioConcourse, '2F', cityLift],
     [avenue, '4F', cityLift],
   ],
-  { note: 'On Keio’s barrier-free route from the Central Gate to the street.' },
+  {
+    note: 'On Keio’s barrier-free route from the Central Gate to the street. The number comes from the venue in Shibuya Stream.',
+  },
 );
 markCityWays.bank(
   'mark-city-escalator',
@@ -223,7 +241,7 @@ markCityWays.entrance(
 );
 
 /** 3F passage at the JR New South Gate, and the way down through Shibuya Stream to exit C2. */
-const south = sector([jrMap.id, newSouthGate.id, streamAccess.id, streamGuide.id]);
+const south = sector([jrMap.id, newSouthGate.id, streamAccess.id, streamGuide.id, goodStream.id]);
 export const newSouthPassage = south.area(
   'upper-3f-new-south-passage',
   '3F',
@@ -276,4 +294,26 @@ south.bank(
   ['escalator'],
 );
 
-export const upperSectors = [upper, publicLift, markCityWays, south];
+south.lift(
+  'stream-lift',
+  names('渋谷ストリーム エレベーター', 'Shibuya Stream lift', '涩谷 Stream 电梯'),
+  [
+    [c2Street, '1F', [15, 118]],
+    [newSouthPassage, '3F', [15, 118]],
+  ],
+  {
+    note: 'The venue’s route without stairs from the JR New South Gate to the street. Whether it stops at 2F is not stated.',
+  },
+);
+
+/** The deck over National Route 246. */
+const deckWay = sector([wheelchairGuide.id]);
+deckWay.walk(
+  'deck-stream',
+  deck,
+  stream2f,
+  null,
+  'From lift 23 on 2F over the deck to Shibuya Stream, as a wheelchair user’s guide of November 2025 goes. No operator confirms that it is level.',
+);
+
+export const upperSectors = [upper, publicLift, markCityWays, south, deckWay];

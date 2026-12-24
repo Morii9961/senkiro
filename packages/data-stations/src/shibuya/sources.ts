@@ -114,7 +114,7 @@ export const jrMap = source(
 export const jrNotice = source(
   'jr-east-notice-2025-02',
   'JR東日本',
-  '渋谷駅 ハチ公改札移設に伴うご案内',
+  '渋谷駅からのお願い',
   'https://www.jreast.co.jp/estation/stations/pdf/202502_808_notice.pdf',
   'The street way from the South Gate through the West Exit and round the works to Hachiko Square, about 250 m. Dated by its file name, February 2025.',
   terms.jr,
@@ -183,7 +183,7 @@ export const wikipedia = source(
 export const doorPlan = source(
   'shibuya-keizai-2025-03',
   'シブヤ経済新聞',
-  '山手線・渋谷駅のホームドア',
+  'JR東日本、山手線・渋谷駅にホームドア設置へ　2028年度までに',
   'https://www.shibukei.com/headline/19004/',
   'The Yamanote Line platform at Shibuya has no platform doors yet; JR East plans them by fiscal 2028.',
   terms.unknown,
@@ -192,7 +192,7 @@ export const doorPlan = source(
 export const newSouthGate = source(
   'impress-watch-2024-04',
   'Impress Watch',
-  'JR渋谷駅 新南改札を移設',
+  'JR渋谷駅に新駅舎・新南改札　7月21日使用開始',
   'https://www.watch.impress.co.jp/docs/news/1586628.html',
   'Reproduces JR East’s plan of the 3F New South Gate: the gate opens onto an east–west passage, Shibuya Sakura Stage to the west and Shibuya Stream to the east.',
   terms.unknown,
@@ -201,7 +201,7 @@ export const newSouthGate = source(
 export const matcha = source(
   'matcha-jr-gates',
   'MATCHA',
-  'JR渋谷駅・ホームから改札へはどう行く？',
+  'JR渋谷駅・ホームから改札(ハチ公・中央・南・新南)へはどう行く？',
   'https://matcha-jp.com/jp/1166',
   'Photo guide on foot: left from the Hachiko Exit to the stairs of exit A8, left from the East Exit to the Miyamasuzaka Exit, and the ways from the 3F gates.',
   terms.unknown,
@@ -211,7 +211,7 @@ export const matcha = source(
 export const walkingGuide = source(
   'eki-kara-access',
   '駅からアクセス',
-  '渋谷駅 乗り換え・エレベーター案内',
+  '【渋谷駅乗り換え】JR線→京王井の頭線への全パターン経路',
   'https://eki-kara-access.tokyo/shibuyaeki-norikae-jr-keioinogashirasen/',
   'Unofficial photo guide on foot, with its sister pages on the West Exit and on the lifts: West Exit, Moyai statue, under the viaduct and across the road to Shibuya Mark City; exit A5 opposite Mark City; lift 23 from 3F to the street. It is older than the plans in places (it knows no lift inside the Keio gates), and the plans win wherever both speak.',
   terms.unknown,
@@ -219,7 +219,7 @@ export const walkingGuide = source(
 export const liftGuide = source(
   'shibutama-lift-route',
   'しぶたま',
-  '井の頭線から湘南新宿ラインの乗り換え（エレベーター編）',
+  '渋谷駅の井の頭線から湘南新宿ラインの乗り換え！何号車か＆エレベーターでの行き方',
   'https://shibuyascrambledeggs.com/2025/03/10/渋谷駅の井の頭線から湘南新宿ラインの乗り換え/',
   'Unofficial description of the change with lifts only: Mark City lift, the street crossing, Hachiko Square, the Hachiko and Miyamasuzaka Exits, and the lift behind the Hachiko Gate. Written after the gate moved in January 2025.',
   terms.unknown,
@@ -237,11 +237,31 @@ export const streamAccess = source(
 export const streamGuide = source(
   'ceres-sakura-stage-route',
   '株式会社セレス',
-  '渋谷サクラステージへのアクセス（地下鉄編）',
+  '【ご案内｜地下鉄編】セレス新オフィス（渋谷サクラステージ SHIBUYAタワー21階）へのアクセスと入館方法',
   'https://note.com/ceres_inc/n/n57b4133a9817',
   'Floor by floor: exit C2 to the plaza of Shibuya Stream, stairs from 1F to 2F, escalator from 2F to 3F, and the bridge past the JR New South Gate to Shibuya Sakura Stage. A company’s guide for visitors, updated 24 July 2024 after the gate opened there.',
   terms.unknown,
   '2024-07-24',
+);
+
+export const goodStream = source(
+  'good-stream-step-free',
+  'shibuya good stream（渋谷ストリーム）',
+  '階段を使わない会場へのアクセス方法',
+  'https://good-stream.com/articles/welcome/',
+  'Routes without stairs, published by the venue in Shibuya Stream: from the JR New South Gate by the building’s own lift to the street, and from the underground station toward exit C2 and by lift 32 to the street. It also calls the Shibuya Mark City lift number 5.',
+  terms.unknown,
+  '2026-04-15',
+);
+/** Unofficial, but written from a wheelchair and with a photo of every lift stop that it names. */
+export const wheelchairGuide = source(
+  'rakuyuku-shibuya',
+  'らくゆく',
+  '車いすで行く 山手線バリアフリー情報 渋谷駅編（2025改訂版）',
+  'https://rakuyuku.com/?actmode=BlogPageDetail&pageid=735',
+  'A wheelchair user’s guide of November 2025, based on the JR plan of that time: lift 23 with its stops at 1F, 2F, 3F and below ground, the ways between the exits along the street, the wide gate at the Hachiko Gate, and the way over the 2F deck to Shibuya Stream. JR has added a lift since then.',
+  terms.unknown,
+  '2025-11-21',
 );
 
 export const ksjSource = {
@@ -331,4 +351,6 @@ export const sources: SourceRecord[] = [
   liftGuide,
   streamAccess,
   streamGuide,
+  goodStream,
+  wheelchairGuide,
 ];
