@@ -792,6 +792,23 @@ Commons 上没有看到完全正对的照片；完全正对用 §1.1 的 065（�
 
 ---
 
+## 11.补 正前、正侧、车顶、驾驶室、车底、侧面屏（2026-12-24）
+
+同 8.补：换查个人站与整编侧面照网站。以下照片许可不明，只记链接。
+
+| 视角 | 来源 · 作者 | 可见内容 |
+|---|---|---|
+| 正前 | [img_5619](https://blog-nanpyong.cocolog-nifty.com/blog/images/2017/11/28/img_5619.jpg)、[前窗近照 img_5624](https://blog-nanpyong.cocolog-nifty.com/blog/images/2017/11/28/img_5624.jpg) · [鉄分補給ブログ 2017-11-28](https://blog-nanpyong.cocolog-nifty.com/blog/2017/11/2020-3b62.html)（甲种运送中拍摄） | 2121 号车正对车头：黑色大曲面前脸，前窗左窄（贯通门）右宽两片、共 3 支雨刷，顶部前面屏框，两侧小灯组，下部连结器（运送中挂着两块红色圆牌） |
+| 正侧（先头车前部） | [img_5673](https://blog-nanpyong.cocolog-nifty.com/blog/images/2017/11/28/img_5673.jpg)（同上） | 流线车头侧面轮廓、运转台侧小窗、乘务员门、绿色弧线、东急标志、客室门 |
+| 正侧（中间车整节两面，含车下） | [RailFile デハ2921](https://railfile.jp/tokyu/car/2017/12/2921.html) | 9 号车：4 门、窗分块、受电弓、车下机器箱与转向架 |
+| 车顶（俯瞰） | [img_5840](https://blog-nanpyong.cocolog-nifty.com/blog/images/2017/11/28/img_5840.jpg)（同上博客） | 单臂受电弓底座与配线、空调装置外形 |
+| 驾驶室 | [16.jpg](http://www.ekimeguri.com/lines/private-kanto/tokyu-dento/2020/16.jpg) · [日本駅巡り紀行 2020 系页](http://www.ekimeguri.com/lines/private-kanto/tokyu-dento/2020.html) | 灰色驾驶台：中央偏左 T 字单手柄、左与中两块液晶（速度计、状态）、右侧斜置第三块液晶、鹅颈话筒与手持话筒 |
+| 车底与转向架 | [img_5866](https://blog-nanpyong.cocolog-nifty.com/blog/images/2017/11/28/img_5866.jpg)、[img_5923](https://blog-nanpyong.cocolog-nifty.com/blog/images/2017/11/28/img_5923.jpg)、[机器箱 img_5649_2](https://blog-nanpyong.cocolog-nifty.com/blog/images/2017/11/28/img_5649_2.jpg)、[铭牌 img_5635](https://blog-nanpyong.cocolog-nifty.com/blog/images/2017/11/28/img_5635.jpg)（同上博客） | 无摇枕转向架侧面近照、车下机器箱；铭牌读作「TS-1042A台車」 |
+| 侧面屏 | [6.jpg](http://www.ekimeguri.com/lines/private-kanto/tokyu-dento/2020/6.jpg)（日本駅巡り紀行） | 侧窗上方全彩 LED，上下两行：左蓝块「各停」占两行；上行站号「TN 03」+「南栗橋」，下行黄字「次はつきみ野」 |
+| 车内门上 LCD | [14.jpg](http://www.ekimeguri.com/lines/private-kanto/tokyu-dento/2020/14.jpg)（同上） | 门上两块：左屏（拍摄时暗），右屏深蓝顶栏大字「中央林間」（种别小字在此图上读不清）+ 停车站线路图 |
+
+门宽、台车中心距、轴距、轮径仍为 `null`。查过：日文维基本车条目、上述两个个人站正文、RailFile 车辆页。
+
 # 12. 小田急 70000 形（GSE）
 
 依据：[日文维基](https://ja.wikipedia.org/wiki/%E5%B0%8F%E7%94%B0%E6%80%A570000%E5%BD%A2%E9%9B%BB%E8%BB%8A)（修订 112017609，CC BY-SA 4.0）与 Commons 实拍。
@@ -906,7 +923,7 @@ Commons 上没有看到完全正对的照片；完全正对用 §1.1 的 065（�
 | 17000 | 有 | 有 | 有 | 有 | 有 | 只有受电弓 | 有 | 有 | 有 |
 | 18000 | 有 | 有 | 有 | 有 | 有 | 侧上方 | 有 | 有 | 有 |
 | 2000 | 有 | 有 | 有 | 有 | 有 | 俯瞰 | 有 | 有 | 有 |
-| 东急 2020 | `null` | `null` | 有 | `null` | 有 | `null` | `null` | 有 | `null` |
+| 东急 2020 | 有 | 有 | 有 | 有 | 有 | 俯瞰 | 有 | 有 | 有 |
 | 小田急 70000 | 有 | 有 | 有 | 有 | 有 | `null` | 有 | 无此部位 | 只有标志帧 |
 
 第二批的普遍缺口是驾驶室与车底。第二批只查了 Commons 分类（按文件名挑选后查看）与日文维基，没有逐车查铁道公开活动报道等链接级来源；首批三款查过的那类来源（见第 1–3 节）可以照同样方法补。
