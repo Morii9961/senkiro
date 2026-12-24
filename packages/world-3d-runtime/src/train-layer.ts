@@ -11,7 +11,11 @@ import {
   SunOcclusionTracker,
   TrainDoorDriver,
 } from '@senkiro/world-3d-motion';
-import type { GpuResourceRegistry } from '@senkiro/world-3d-renderer';
+import {
+  createClearcoatPaint,
+  type GpuResourceRegistry,
+  keepClearcoatOffMetal,
+} from '@senkiro/world-3d-renderer';
 import * as THREE from 'three';
 import {
   disposeTemplateGeometry,
@@ -23,9 +27,11 @@ import {
   requireNode,
   trackParts,
 } from './glb-kit.ts';
+import { applyLedDots } from './led-surface.ts';
 import { DETAIL_LAYER } from './reflection-buffers.ts';
 import { TrainDisplays } from './train-displays.ts';
 import { consistIndexOfCar } from './train-run.ts';
+import { TrainSigns } from './train-signs.ts';
 import {
   applyWorldLighting,
   type SwitchableGi,
@@ -53,6 +59,13 @@ type ScreenNode = (typeof SCREEN_NODES)[number];
 const PAINT = 'senk-car-paint';
 /** The outer green of the nose is recoloured in the driver's view, so it stays on its own. */
 const NOSE_GREEN = 'mat_v3_green';
+/** Destination signs baked into the models; the running train draws its own. */
+const NOSE_SIGN = 'mat_v3_destination';
+const SIDE_SIGN = 'mat_v3_side_led';
+const SIGN_DOTS = {
+  front: new THREE.Vector2(576, 96),
+  side: new THREE.Vector2(256, 64),
+} as const;
 /** What a glass front or a puddle can show of a passing car. */
 const REFLECTED = new Set([PAINT, 'mat_v3_brushed', 'mat_v3_dull', 'mat_v3_front']);
 const BOGIE_NODES = new Set(['bogie_front', 'bogie_rear']);
@@ -86,6 +99,7 @@ interface Car {
   readonly noseGreen: THREE.MeshStandardMaterial[];
   /** Printed film on the outside of the door leaves. */
   readonly doorFilm: THREE.MeshStandardMaterial[];
+  readonly signs: THREE.MeshStandardMaterial[];
 }
 
 export interface TrainLayerOptions {
@@ -109,6 +123,7 @@ export class TrainLayer {
   readonly doors: TrainDoorDriver;
   readonly sun: SunOcclusionTracker;
   readonly displays: TrainDisplays | null;
+  readonly signs: TrainSigns | null;
   /** Middle of one door pane at each of the four doors, where a passenger looks out. */
   readonly doorPaneCentersX: readonly number[];
   /** A wide cone with no visible rim: a narrow one draws arcs on every wall beside the track. */
@@ -148,6 +163,10 @@ export class TrainLayer {
     this.displays = typeof document === 'undefined' ? null : new TrainDisplays();
     if (this.displays) {
       registry.trackDisposable(this.displays);
+    }
+    this.signs = typeof document === 'undefined' ? null : new TrainSigns();
+    if (this.signs) {
+      registry.trackDisposable(this.signs);
     }
     this.sun = new SunOcclusionTracker(carCount, options.occluders);
     const sunUniforms = createSunOcclusionUniforms(this.sun);
@@ -231,6 +250,7 @@ export class TrainLayer {
       cabGlass: [],
       noseGreen: [],
       doorFilm: [],
+      signs: [],
     };
     const own = new Map<THREE.Material, THREE.Material>();
     const material = (source: THREE.Material): THREE.Material => {
@@ -238,12 +258,31 @@ export class TrainLayer {
       if (done) {
         return done;
       }
-      const m = source.clone() as THREE.MeshStandardMaterial;
+      const lacquered = source.name === PAINT || source.name === NOSE_GREEN;
+      const m = lacquered
+        ? createClearcoatPaint(source as THREE.MeshStandardMaterial)
+        : (source.clone() as THREE.MeshStandardMaterial);
       own.set(source, m);
+      if (this.signs && (source.name === NOSE_SIGN || source.name === SIDE_SIGN)) {
+        const role = source.name === SIDE_SIGN ? 'side' : index === 0 ? 'front' : 'rear';
+        m.name = `senk-sign-${role}`;
+        m.map = null;
+        m.color.setHex(0x040404);
+        m.emissive.setHex(0xffffff);
+        m.emissiveMap = this.signs.texture(role);
+        m.emissiveIntensity = 1.5;
+        car.signs.push(m);
+      }
       // Sun occlusion replaces the compile hook, so it goes first and the others chain onto it.
       applyRailV4SunOcclusion(m, sunUniforms, index);
+      if (car.signs.includes(m)) {
+        applyLedDots(m, source.name === SIDE_SIGN ? SIGN_DOTS.side : SIGN_DOTS.front);
+      }
       if (source.name === PAINT) {
         readSurfaceAttribute(m);
+      }
+      if (m instanceof THREE.MeshPhysicalMaterial) {
+        keepClearcoatOffMetal(m);
       }
       applyWorldLighting(m, lighting, gi.uniforms, { stationProbe: true });
       this.#applyCar(m, car);
@@ -305,6 +344,27 @@ export class TrainLayer {
     }
     this.group.add(group);
     return car;
+  }
+
+  /**
+   * Takes the cars out of a picture without the headlight: a scene with another number of lights
+   * makes three compile every material again, which freezes the picture for seconds.
+   */
+  without<T>(draw: () => T): T {
+    const { intensity } = this.headlight;
+    const shown = this.cars.map((c) => c.group.visible);
+    this.headlight.intensity = 0;
+    for (const c of this.cars) {
+      c.group.visible = false;
+    }
+    try {
+      return draw();
+    } finally {
+      this.headlight.intensity = intensity;
+      this.cars.forEach((c, i) => {
+        c.group.visible = shown[i] as boolean;
+      });
+    }
   }
 
   /** Door leaves slide in the vertex stage; saloon lamps light only what is inside this car. */
@@ -437,6 +497,9 @@ export class TrainLayer {
       for (const g of car.noseGreen) {
         g.color.copy(front && input.cabView ? CAB_TRIM : NOSE_PAINT);
       }
+      for (const sign of car.signs) {
+        sign.emissiveIntensity = 2.6 - 1.2 * input.night;
+      }
       for (const f of car.doorFilm) {
         f.color.setScalar(input.doorView && input.insideIndex === i ? 0.04 : 1);
       }
@@ -484,6 +547,9 @@ export class TrainLayer {
     this.headlight.dispose();
     if (this.displays) {
       this.#registry.untrackAndDispose(this.displays);
+    }
+    if (this.signs) {
+      this.#registry.untrackAndDispose(this.signs);
     }
   }
 }

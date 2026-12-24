@@ -96,7 +96,13 @@ function DeckJump({
 }
 
 /** Where the person left the world, so coming back from the station continues there. */
-const resume: { hour: number; mode: SixViewMode; quality: QualityTier; hub: string } = {
+const resume: {
+  hour: number;
+  mode: SixViewMode;
+  quality: QualityTier;
+  hub: string;
+  motionBlur?: boolean;
+} = {
   hour: 12,
   mode: 'free_fly',
   quality: 'default',
@@ -210,6 +216,7 @@ export function WorldCockpit(props: Rail3dSlotProps) {
         resume.hour = s.localHour;
         resume.mode = s.viewMode;
         resume.quality = s.quality;
+        resume.motionBlur = s.motionBlur;
         resume.hub = s.nearestHubId ?? resume.hub;
         retireQaHook(world.dispose());
       }
@@ -221,9 +228,11 @@ export function WorldCockpit(props: Rail3dSlotProps) {
       canvas,
       ...worldSource(),
       quality: resume.quality,
+      ...(resume.motionBlur === undefined ? {} : { motionBlur: resume.motionBlur }),
       localHour: resume.hour,
       startMode: camera ? LINKED_VIEW[camera] : resume.mode,
-      startHubId: resume.hub,
+      // A link with a view comes from the station explorer, which only this hub has.
+      startHubId: camera ? EXPLORER_HUB_ID : resume.hub,
       reducedMotion: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false,
       events: {
         onProgress: (p) => {
@@ -664,7 +673,20 @@ export function WorldCockpit(props: Rail3dSlotProps) {
                   </button>
                 ))}
               </div>
-              <p className={styles.hint}>{Math.round(state?.fps ?? 0)} fps</p>
+              <div className={styles.row}>
+                {state?.quality === 'high' ? (
+                  <button
+                    type="button"
+                    className={styles.tab}
+                    data-world-3d-motion-blur=""
+                    aria-pressed={state.motionBlur}
+                    onClick={act((w) => w.setMotionBlur(!state.motionBlur))}
+                  >
+                    {m.motionBlur}
+                  </button>
+                ) : null}
+                <span className={styles.hint}>{Math.round(state?.fps ?? 0)} fps</span>
+              </div>
             </fieldset>
           </div>
         </section>

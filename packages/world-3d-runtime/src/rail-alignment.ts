@@ -22,6 +22,29 @@ export interface AlignmentStop {
   readonly stationCode: string | null;
 }
 
+export interface SignText {
+  readonly ja: string;
+  readonly en: string;
+}
+
+/** Texts shown at, or by a train that last stopped at, one station. */
+export interface SignageStation {
+  /** Direction on the printed header of a departure board; its LED rows show `board`. */
+  readonly header: SignText;
+  readonly board: SignText;
+  /** Direction on the train from this station onwards. */
+  readonly train: SignText;
+  readonly next: SignText;
+}
+
+/** Sign texts checked against photographs. Without them the signs show a dash. */
+export interface AlignmentSignage {
+  readonly lineCode: string;
+  readonly lineVariantJa: string;
+  readonly doorsPerSide: number;
+  readonly stations: Readonly<Record<string, SignageStation>>;
+}
+
 /** What the boards and the fleet need to know about the service on a track. */
 export interface AlignmentService {
   readonly lineNameJa: string;
@@ -32,6 +55,7 @@ export interface AlignmentService {
   readonly carCount: number;
   /** Number painted on the car that leads in the direction of travel: 1 or `carCount`. */
   readonly headCarNumber: number;
+  readonly signage?: AlignmentSignage;
 }
 
 export interface AlignmentTrack {
@@ -121,6 +145,12 @@ export function parseRailAlignment(input: unknown, config: CityPackConfig): Rail
     const { headCarNumber, carCount } = track.service;
     if (carCount < 2 || (headCarNumber !== 1 && headCarNumber !== carCount)) {
       invalid(`Track ${track.trackId} has an impossible formation.`);
+    }
+    const unsigned = track.stops.find(
+      (s: AlignmentStop) => track.service.signage && !track.service.signage.stations[s.anchorId],
+    );
+    if (unsigned) {
+      invalid(`Track ${track.trackId} has sign texts but none for ${unsigned.anchorId}.`);
     }
     for (const stop of track.stops) {
       if (!anchors.has(stop.anchorId)) {

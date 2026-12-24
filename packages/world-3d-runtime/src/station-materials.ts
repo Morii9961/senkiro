@@ -44,6 +44,31 @@ export function calmFarNormals(material: THREE.MeshStandardMaterial): void {
   });
 }
 
+/**
+ * Honed granite: every slab took its polish a little differently, between 0.22 and 0.42. The sky
+ * photo that lights the scene knows no canopy, so little of it is left in the sheen.
+ */
+export function polishStone(material: THREE.MeshStandardMaterial): void {
+  extend(material, 'senk-honed-stone', (shader) => {
+    shader.fragmentShader = shader.fragmentShader
+      .replace(
+        '#include <normal_fragment_maps>',
+        `#include <normal_fragment_maps>
+{
+  vec2 senkSlab = floor(vSenkLightWorldPos.xz / vec2(0.62, 0.41));
+  float senkPolish = fract(sin(dot(senkSlab, vec2(41.31, 289.17))) * 24634.6345);
+  float senkStonePixel = max(length(dFdx(vViewPosition)), length(dFdy(vViewPosition)));
+  senkPolish = mix(senkPolish, 0.5, smoothstep(0.12, 0.5, senkStonePixel));
+  roughnessFactor = mix(0.22, 0.42, senkPolish);
+}`,
+      )
+      .replace(
+        '#include <lights_fragment_maps>',
+        '#include <lights_fragment_maps>\nradiance *= 0.3;',
+      );
+  });
+}
+
 /** Worn stone mirrors the tubes above it as soft streaks, strongest at a grazing view. */
 export function reflectCanopyTubes(
   material: THREE.MeshStandardMaterial,
@@ -88,7 +113,7 @@ export function reflectCanopyTubes(
     float senkAlong = abs(abs(mod(senkHit.x + 6.0, 12.0) - 6.0) - ${TUBE_X_M.toFixed(1)}) - ${TUBE_HALF_M.toFixed(2)};
     float senkAcross = abs(senkHit.y) - ${TUBE_Z_M.toFixed(2)};
     // The stone is not polished: the image of a tube widens with its distance from the surface.
-    float senkBlur = 0.1 + 0.11 * senkT;
+    float senkBlur = 0.07 + 0.085 * senkT;
     float senkStreak = exp(-(senkAcross * senkAcross) / (senkBlur * senkBlur))
       * (1.0 - smoothstep(-senkBlur, senkBlur, senkAlong));
     float senkFresnel = 0.035 + 0.965 * pow(1.0 - senkRay.y, 5.0);

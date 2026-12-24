@@ -84,6 +84,8 @@ export class RoofHeightField implements CameraCollider {
   readonly #tiles = new Map<string, RoofTile>();
   /** Height below which a building is open (the railway passes through it), or `null`. */
   openBelow: ((x: number, z: number) => number | null) | null = null;
+  /** Whether the roof here belongs to a building that really stands over the tracks. */
+  overTrack: ((x: number, z: number) => boolean) | null = null;
 
   set(key: string, tile: RoofTile): void {
     this.#tiles.set(key, tile);

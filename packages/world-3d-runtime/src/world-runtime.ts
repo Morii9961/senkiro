@@ -17,6 +17,7 @@ import {
   GpuResourceRegistry,
   isZeroGpuResourceCounts,
   loadRealWorldPbrLibrary,
+  type MotionBlurPass,
   PhysicalAtmosphereAndHdriRig,
   type QualityTier,
   type RealWorldPbrLibrary,
@@ -76,9 +77,13 @@ export interface WorldRuntimeOptions {
   readonly createWorker: () => WorkerLike;
   readonly quality?: QualityTier;
   readonly localHour?: number;
+  /** Month shown by the seasonal rear sign; the sun is always that of mid-October. */
+  readonly month?: number;
   readonly startHubId?: string;
   readonly startMode?: SixViewMode;
   readonly reducedMotion?: boolean;
+  /** Smear of a rushing train or city on the `high` tier; off by default with reduced motion. */
+  readonly motionBlur?: boolean;
   readonly events?: WorldRuntimeEvents;
 }
 
@@ -96,6 +101,8 @@ export interface WorldSnapshot {
   readonly quality: QualityTier;
   readonly runRate: number;
   readonly paused: boolean;
+  /** Whether the `high` tier smears what rushes past. */
+  readonly motionBlur: boolean;
   readonly footprintsVisible: boolean;
   readonly footprintSpans: number;
   readonly telemetry: CabTelemetry;
@@ -142,6 +149,8 @@ const SKY_RADIUS_M = 9000;
 /** A flight between two stations is over well within this. */
 const HEADING_S = 8;
 const LAMP_GAIN = 4.2;
+/** Room a car takes up around its own axes, pantograph included. */
+const CAR_BOX = { halfLengthM: 10, halfWidthM: 1.52, bottomM: 0.2, topM: 5.4 } as const;
 /** Standing back from the door, so its frame and posts stay in the picture; the glass is at 1.43. */
 const DOOR_EYE_Z_M = 1.05;
 /** Wheel travel that narrows the default field of view from 64° to 52° at a door. */
@@ -149,33 +158,10 @@ const DOOR_WHEEL = Math.log(52 / 64) / 0.0012;
 /** Clear sky at noon lights a surface about a fifth as strongly as the sun does. */
 const SUN_GAIN = 2.3;
 const SKY_LIGHT_GAIN = 0.72;
-/** The atmosphere's haze is tuned for tens of kilometres; a clear city day shows several. */
-const HAZE_GAIN = 0.42;
-
 const smooth = (a: number, b: number, x: number): number => {
   const t = Math.min(1, Math.max(0, (x - a) / (b - a)));
   return t * t * (3 - 2 * t);
 };
-
-/**
- * The march takes steps of metres but accepts hits only centimetres thick, which leaves stripes of
- * missed steps on large façades. Hits as thick as a step, started at a random phase, close them.
- */
-function tuneReflections(pass: ScreenSpaceReflectionPass | null): void {
-  if (!pass) {
-    return;
-  }
-  const { uniforms } = pass.shaderMaterial;
-  const step = (uniforms.uMaxDistanceM?.value as number) / pass.raySteps;
-  if (uniforms.uThicknessM) {
-    uniforms.uThicknessM.value = step * 1.15;
-  }
-  pass.shaderMaterial.fragmentShader = pass.shaderMaterial.fragmentShader.replace(
-    'vec3 rayPos = viewPos + viewNormal * 0.04;',
-    `vec3 rayPos = viewPos + viewNormal * 0.04 - reflDir * stepLen *
-    fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))) * 0.9;`,
-  );
-}
 
 export function nightFactor(sunAltitudeDeg: number): number {
   return 1 - smooth(-6, 4, sunAltitudeDeg);
@@ -223,6 +209,9 @@ class CountedDecoder implements TileDecoder {
   }
 }
 
+/** Things worth a look from right in front of them. */
+export type InspectionSubject = 'board' | 'front_sign' | 'rear_sign' | 'side_sign';
+
 /** The running world: owns the renderer, the frame loop and every GPU object. */
 export class WorldRuntime {
   readonly hubs: readonly HubPlace[];
@@ -252,17 +241,19 @@ export class WorldRuntime {
   readonly #chase = new ChaseDirector();
   #chaseCar = 0;
   #doorFramed = false;
-  readonly #groundHaze = { value: new THREE.Color() };
-  readonly #hazeGrey = new THREE.Color();
-  readonly #skyTop = new THREE.Color();
-  readonly #skyHorizon = new THREE.Color();
   readonly #v = new THREE.Vector3();
   readonly #cullEye = new THREE.Vector3(1e9, 0, 0);
   #frameTexture: THREE.Texture | undefined;
+  #frameTarget: THREE.WebGLRenderTarget | undefined;
+  #compiledTiles = -1;
   #ssr: ScreenSpaceReflectionPass | null = null;
+  #blur: MotionBlurPass | null = null;
+  #motionBlur = true;
+  readonly #velocity = new THREE.Vector3();
   #sky: AtmosphereRigUpdateResult;
   #quality: QualityTier;
   #hour: number;
+  readonly #month: number;
   #skyHour = Number.NaN;
   #lampRevision = -1;
   #lampFocus = new THREE.Vector2(1e9, 0);
@@ -372,6 +363,7 @@ export class WorldRuntime {
         lighting,
         rings: RINGS[quality],
         anisotropy,
+        sky: atmosphere,
         decodeImage: (jpeg) =>
           createImageBitmap(new Blob([jpeg as BlobPart], { type: 'image/jpeg' }), {
             premultiplyAlpha: 'none',
@@ -438,7 +430,9 @@ export class WorldRuntime {
     this.#dummyCube = parts.dummyCube;
     this.#atmosphere = parts.atmosphere;
     this.#quality = parts.quality;
+    this.#motionBlur = options.motionBlur ?? !options.reducedMotion;
     this.#hour = options.localHour ?? 12;
+    this.#month = options.month ?? 10;
     this.hubs = parts.world.hubs;
 
     const renderer = this.#renderer;
@@ -454,30 +448,6 @@ export class WorldRuntime {
     sun.shadow.bias = -0.00025;
     sun.shadow.normalBias = 0.06;
     sun.target = this.#sunTarget;
-    const dome = this.#atmosphere.skyMesh.material;
-    // The dome's sources carry their own version line, which three r187 no longer accepts below
-    // the defines it writes itself; `glslVersion` puts it first again.
-    dome.glslVersion = THREE.GLSL3;
-    dome.vertexShader = dome.vertexShader.replace(/^\s*#version 300 es\s*/, '');
-    // Below the horizon the dome shows the haze the far city fades into, not a dark void.
-    dome.uniforms.uGroundHaze = this.#groundHaze;
-    dome.fragmentShader = dome.fragmentShader
-      .replace(/^\s*#version 300 es\s*/, '')
-      .replace('void main() {', 'uniform vec3 uGroundHaze;\nvoid main() {')
-      .replace(
-        /if \(viewDir\.y < 0\.0\) \{[\s\S]*?\n {2}\}/,
-        `vec3 senkFar = uGroundHaze * mix(1.0, 0.6, 1.0 - smoothstep(-0.5, 0.0, viewDir.y));
-  finalRadiance = mix(finalRadiance, senkFar, 1.0 - smoothstep(-0.05, 0.02, viewDir.y));`,
-      )
-      // Twilight glow belongs to the side of the sky where the sun went down.
-      .replace(
-        'smoothstep(14.0, -2.0, uSunAltitudeDeg))',
-        `smoothstep(14.0, -2.0, uSunAltitudeDeg) *
-    mix(0.12, 1.0, pow(0.5 + 0.5 * dot(normalize(viewDir.xz + 1e-5), normalize(sunDir.xz + 1e-5)), 2.0)))`,
-      );
-    if (!dome.fragmentShader.includes('mix(finalRadiance, senkFar')) {
-      throw new Error('The sky dome no longer has the ground branch this runtime replaces.');
-    }
     this.#atmosphere.skyMesh.layers.set(SKY_LAYER);
     this.#atmosphere.skyMesh.frustumCulled = false;
     this.#world.footprints.group.traverse((o) => o.layers.set(SKY_LAYER));
@@ -518,8 +488,13 @@ export class WorldRuntime {
           // Ambient occlusion and reflections each swap the two buffers once.
           const swaps = Number(ctx.policy.n8ao.enabled) + Number(ctx.policy.ssr.enabled);
           this.#frameTexture = handle.renderTargets[swaps % 2]?.texture;
+          this.#frameTarget = handle.renderTargets[0];
           this.#ssr = handle.ssrPass;
-          tuneReflections(handle.ssrPass);
+          this.#blur = handle.motionBlurPass ?? null;
+          handle.ssrPass?.setSky(
+            this.#atmosphere.skyGradient,
+            this.#atmosphere.skyUniforms.uSunDirection,
+          );
           return handle;
         },
       },
@@ -683,6 +658,10 @@ export class WorldRuntime {
     }
   }
 
+  setMotionBlur(on: boolean): void {
+    this.#motionBlur = on;
+  }
+
   #applyQuality(): void {
     const { shadow } = this.#atmosphere.sunLight;
     shadow.mapSize.setScalar(SHADOW_SIZE[this.#quality]);
@@ -807,6 +786,9 @@ export class WorldRuntime {
       this.#chase.steer(this.#six.input, chased.matrix, this.#world.scenery, dt);
     }
     this.#six.update(dt, this.#cameraWorld());
+    if (this.#inspecting) {
+      this.#placeInspection(this.#inspecting);
+    }
     this.#eyeSpeed = dt > 0 ? this.#lastEye.distanceTo(camera.position) / dt : 0;
     camera.updateMatrixWorld();
     const eye = camera.position;
@@ -839,10 +821,18 @@ export class WorldRuntime {
       directionJa: world.service.directionJa,
       clock: clockText(this.#hour),
     });
+    train.signs?.update(dt, {
+      telemetry: run.telemetry(),
+      stations: world.displayStations,
+      service: world.service,
+      month: this.#month,
+    });
     stations.update(eye, dt, this.#hour, [run.approach()]);
     this.#updateCity(eye, dt);
     this.#updateLight(eye);
+    this.#updateMotion(eye);
 
+    this.#compileAhead();
     this.#renderer.info.reset();
     if (this.#ssr) {
       this.#buffers.render(this.#renderer, world.scene, camera, this.#ssr);
@@ -858,6 +848,23 @@ export class WorldRuntime {
     this.#meter.sample(this.#renderer, this.#frameTexture);
     this.#drawCalls = this.#renderer.info.render.calls;
     this.#triangles = this.#renderer.info.render.triangles;
+  }
+
+  /**
+   * Hands the shaders of everything in the scene to the driver at once. Left to the first frame that
+   * needs them they compile one after the other, half a second each; the driver works in parallel.
+   */
+  #compileAhead(): void {
+    const tiles = this.#world.city.stats().tilesResident;
+    if (this.#ready || (this.#compiledTiles >= 0 && this.#compiledTiles > 0 === tiles > 0)) {
+      return;
+    }
+    this.#compiledTiles = tiles;
+    const previous = this.#renderer.getRenderTarget();
+    // Programs differ between the screen and a linear target; frames are drawn to the latter.
+    this.#renderer.setRenderTarget(this.#frameTarget ?? null);
+    this.#renderer.compile(this.#world.scene, this.#six.camera);
+    this.#renderer.setRenderTarget(previous);
   }
 
   /**
@@ -912,26 +919,7 @@ export class WorldRuntime {
     this.#skyHour = this.#hour;
     const sky = this.#atmosphere.updateForCityPack(this.#o.config, this.#hour);
     const altitude = sky.solar.apparentAltitudeDeg;
-    const { sunLight, aerialUniforms } = this.#atmosphere;
-    sunLight.intensity *= SUN_GAIN;
-    // The last hour of sun is gold rather than white, and all there is to light the façades.
-    const golden = smooth(14, 6, altitude) * smooth(-1, 3, altitude);
-    sunLight.intensity *= 1 + 0.9 * golden;
-    sunLight.color.lerp(this.#hazeGrey.setRGB(1, 0.5, 0.19), 0.6 * golden);
-    aerialUniforms.uAerialExtinctionDensity.value *=
-      HAZE_GAIN * (1 - 0.6 * sky.hdriWeights.dusk_puresky);
-    // At dusk the haze takes the sky's colour only towards the sun; elsewhere it stays muted.
-    const haze = aerialUniforms.uAerialHazeColor.value;
-    const { r, g, b } = haze;
-    const grey = 0.2126 * r + 0.7152 * g + 0.0722 * b;
-    const dusk = sky.hdriWeights.dusk_puresky;
-    haze.lerp(this.#hazeGrey.setRGB(grey * 1.38, grey * 0.92, grey * 0.74), 0.7 * dusk);
-    haze.multiplyScalar(1 - 0.45 * dusk);
-    // After sunset the light left in the air is blue; only the sky towards the sun stays warm.
-    const late = sky.hdriWeights.night_station;
-    this.#hazeGrey.setRGB(0.075 - 0.05 * late, 0.115 - 0.082 * late, 0.235 - 0.175 * late);
-    haze.lerp(this.#hazeGrey, smooth(2, -4, altitude));
-    this.#groundHaze.value.copy(haze).multiplyScalar(0.8);
+    this.#atmosphere.sunLight.intensity *= SUN_GAIN;
     this.#atmosphere.applyToScene(this.#world.scene, sky);
     this.#sunDirection.set(...sky.solar.sunDirectionScene).normalize();
     // The dusk and night photos were exposed for their own scenes: bring them to the scale of the
@@ -941,9 +929,7 @@ export class WorldRuntime {
     this.#world.scene.environmentIntensity *= skyLight;
     giTintForSky(sky.hdriWeights, sky.aerial.sunIntensity, this.#lighting.giTint.value);
     this.#lighting.giTint.value.multiplyScalar(SKY_LIGHT_GAIN);
-    this.#skyTop.setRGB(...sky.aerial.zenithColorLinear);
-    this.#skyHorizon.setRGB(...sky.aerial.hazeColorLinear);
-    this.#world.city.setSky(altitude, this.#skyTop, this.#skyHorizon, this.#hour);
+    this.#world.city.setSky(altitude, this.#hour);
     this.#world.stations.setTimeOfDay(altitude);
     const night = nightFactor(altitude);
     this.#world.footprints.setNight(night);
@@ -956,6 +942,80 @@ export class WorldRuntime {
     );
     this.#probeKey = '';
     return sky;
+  }
+
+  /**
+   * Holds the camera in front of a board or a train sign, or gives it back with `null`. The six
+   * views are for people; this one is for checking what the signs say.
+   */
+  inspect(subject: InspectionSubject | null, hubId: string | null = null): void {
+    this.#inspecting = subject ? { subject, hubId: hubId ?? this.#nearestHub() } : null;
+  }
+
+  /** What the departure boards and the train's signs say now. */
+  signTexts() {
+    return {
+      boards: this.#world.stations
+        .boardContents()
+        .map(({ track, content }) => ({ hubId: track.anchorId, trackId: track.trackId, content })),
+      train: this.#world.train.signs?.shown ?? null,
+    };
+  }
+
+  #inspecting: { readonly subject: InspectionSubject; readonly hubId: string | null } | null = null;
+
+  #placeInspection({ subject, hubId }: { subject: InspectionSubject; hubId: string | null }): void {
+    const { stations, run, train, trainTrackId } = this.#world;
+    const { camera } = this.#six;
+    // Where the cars are now: their models follow only later in the frame.
+    const { cars } = run.kinematics;
+    const index = subject === 'side_sign' ? 1 : subject === 'front_sign' ? 0 : cars.length - 1;
+    const turn = train.cars[index]?.flipped ? -1 : 1;
+    type Point = readonly [number, number, number];
+    const [frame, eye, target]: readonly [THREE.Matrix4 | null | undefined, Point, Point] =
+      subject === 'board'
+        ? [stations.boardPlace(hubId ?? '', trainTrackId), [0.5, -1, 2.5], [0, -0.82, 0]]
+        : subject === 'side_sign'
+          ? [cars[index]?.matrix, [0.12 * turn, 3, 2.3 * turn], [0, 3.05, 1.475 * turn]]
+          : [cars[index]?.matrix, [12.2 * turn, 3.2, 0.5 * turn], [9.77 * turn, 3.1, 0.15 * turn]];
+    if (frame) {
+      camera.position.set(...eye).applyMatrix4(frame);
+      camera.lookAt(this.#v.set(...target).applyMatrix4(frame));
+    }
+  }
+
+  /** The eye rides with the train in every view but the platform and the bird's eye. */
+  #updateMotion(eye: THREE.Vector3): void {
+    const { run, train } = this.#world;
+    const { cars } = run.kinematics;
+    if (!this.#blur) {
+      return;
+    }
+    // Through a curve the cars head different ways; the nearest one fills the picture.
+    let near: THREE.Matrix4 | null = null;
+    let nearest = Number.POSITIVE_INFINITY;
+    for (const { matrix } of cars) {
+      const d = this.#v.setFromMatrixPosition(matrix).distanceToSquared(eye);
+      if (d < nearest) {
+        nearest = d;
+        near = matrix;
+      }
+    }
+    if (!this.#motionBlur || run.paused || !near) {
+      this.#blur.setMotion(null);
+      return;
+    }
+    const { mode } = this.#six;
+    this.#blur.setMotion({
+      velocity: this.#velocity
+        .setFromMatrixColumn(near, 0)
+        .setLength(Math.max(1e-6, run.telemetry().speedKmh / 3.6)),
+      riding: this.#inspecting
+        ? this.#inspecting.subject !== 'board'
+        : mode !== 'platform_walk' && mode !== 'free_fly',
+      movers: train.cars.map((c) => c.group.matrix),
+      box: CAR_BOX,
+    });
   }
 
   #updateLight(eye: THREE.Vector3): void {
@@ -1040,9 +1100,9 @@ export class WorldRuntime {
       this.#probeKey = key;
       const anchor = world.stations.probeAnchors.find((a) => a.id === blend.activeAnchorId);
       if (anchor) {
-        world.train.group.visible = false;
-        this.#probe.captureAt(this.#renderer, world.scene, anchor.centerScene);
-        world.train.group.visible = true;
+        world.train.without(() =>
+          this.#probe.captureAt(this.#renderer, world.scene, anchor.centerScene),
+        );
         this.#lighting.stationCube.value = this.#probe.cubeRenderTarget.texture;
         this.#lighting.stationCentre.value.copy(this.#probe.cubeCamera.position);
       }
@@ -1088,6 +1148,7 @@ export class WorldRuntime {
       quality: this.#quality,
       runRate: run.rate,
       paused: run.paused,
+      motionBlur: this.#motionBlur,
       footprintsVisible: footprints.group.visible,
       footprintSpans: footprints.spans.length,
       telemetry: run.telemetry(),

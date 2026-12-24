@@ -4,19 +4,19 @@
  * - Deterministic per-building (`aBldg`) + per-room hash varies:
  *   - Room depth (2.2 m – 5.8 m)
  *   - Curtain / venetian blind occlusion ratio (0.0 – 0.85) and drop style
- *   - Correlated color temperature: 2700K (warm), 4200K (neutral office), 6500K (cool daylight)
+ *   - Correlated color temperature: 2700K and 3500K (warm), 5000K (a few offices)
  *   - Gradual sunset-to-night lighting activation with lower-floor retail vs upper-floor office
  *     occupancy differentiation — eliminates flat uniform window sticker grids.
  */
 
-export type InteriorColorTemperatureK = 2700 | 4200 | 6500;
+export type InteriorColorTemperatureK = 2700 | 3500 | 5000;
 
 export const INTERIOR_COLOR_TEMP_LINEAR_RGB: Readonly<
   Record<InteriorColorTemperatureK, readonly [number, number, number]>
 > = Object.freeze({
   2700: [1.0, 0.54, 0.22],
-  4200: [1.0, 0.86, 0.68],
-  6500: [0.82, 0.91, 1.0],
+  3500: [1.0, 0.7, 0.41],
+  5000: [1.0, 0.86, 0.71],
 });
 
 export interface InteriorRoomParams {
@@ -76,13 +76,13 @@ export function evaluateInteriorRoomParams(
 
   let colorTempK: InteriorColorTemperatureK;
   if (isRetailZone) {
-    colorTempK = hTemp < 0.65 ? 2700 : 4200;
-  } else if (hTemp < 0.36) {
+    colorTempK = hTemp < 0.65 ? 2700 : 3500;
+  } else if (hTemp < 0.44) {
     colorTempK = 2700;
-  } else if (hTemp < 0.78) {
-    colorTempK = 4200;
+  } else if (hTemp < 0.86) {
+    colorTempK = 3500;
   } else {
-    colorTempK = 6500;
+    colorTempK = 5000;
   }
 
   // Office floors correlate in horizontal clusters so lit suites look like real occupied rooms.
@@ -130,8 +130,6 @@ uniform float uSunAltitudeDeg;
 uniform float uInteriorEmissiveGain;
 uniform float uInteriorFloorHeightM;
 uniform float uInteriorBayWidthM;
-uniform vec3 uInteriorSkyTopColor;
-uniform vec3 uInteriorSkyHorizonColor;
 
 float senkInteriorHash21(vec2 p) {
   vec3 p3 = fract(vec3(p.xyx) * 0.1031);
@@ -141,20 +139,19 @@ float senkInteriorHash21(vec2 p) {
 
 vec3 senkInteriorColorTempRgb(float hTemp, float isRetail) {
   if (isRetail > 0.5) {
-    return hTemp < 0.65 ? vec3(1.0, 0.54, 0.22) : vec3(1.0, 0.86, 0.68);
+    return hTemp < 0.65 ? vec3(1.0, 0.54, 0.22) : vec3(1.0, 0.7, 0.41);
   }
-  if (hTemp < 0.36) {
-    return vec3(1.0, 0.54, 0.22); // 2700K warm
+  if (hTemp < 0.44) {
+    return vec3(1.0, 0.54, 0.22); // 2700K
   }
-  if (hTemp < 0.78) {
-    return vec3(1.0, 0.86, 0.68); // 4200K neutral office
+  if (hTemp < 0.86) {
+    return vec3(1.0, 0.7, 0.41); // 3500K
   }
-  return vec3(0.82, 0.91, 1.0); // 6500K cool daylight
+  return vec3(1.0, 0.86, 0.71); // 5000K office
 }
 
 struct InteriorParallaxResult {
   vec3 interiorRadiance;
-  vec3 glassReflection;
   float windowMask;
   float frameMask; // dark sashes, mullions and reveals inside the opening
   float glassRoughness;
@@ -181,14 +178,11 @@ float senkBar(float x, float at, float halfWidth) {
 InteriorParallaxResult evaluateRayBoxedInterior(
   vec2 wallUvM,
   vec3 viewDirTS,
-  vec3 worldNormal,
-  vec3 worldViewDir,
   float buildingId,
   float isCurtainWall
 ) {
   InteriorParallaxResult res;
   res.interiorRadiance = vec3(0.0);
-  res.glassReflection = vec3(0.0);
   res.windowMask = 0.0;
   res.frameMask = 0.0;
   res.glassRoughness = 0.08;
@@ -310,12 +304,6 @@ InteriorParallaxResult evaluateRayBoxedInterior(
   float reveal = smoothstep(0.0, 0.22, openY.y - g.y) * smoothstep(0.0, 0.1, edgeX);
   res.interiorRadiance = finalInterior * mix(0.45, 1.0, reveal) * max(0.0, uInteriorEmissiveGain);
 
-  // Exterior glazing Fresnel sky reflection (SSR pass blends on top for near reflections)
-  float nDotV = clamp(dot(normalize(worldNormal), normalize(worldViewDir)), 0.0, 1.0);
-  float fresnel = 0.04 + 0.96 * pow(1.0 - nDotV, 5.0);
-  vec3 reflDir = reflect(-normalize(worldViewDir), normalize(worldNormal));
-  vec3 skyRefl = mix(uInteriorSkyHorizonColor, uInteriorSkyTopColor, clamp(reflDir.y * 0.65 + 0.25, 0.0, 1.0));
-  res.glassReflection = skyRefl * fresnel;
   res.glassRoughness = mix(0.06, 0.14, isCurtainWall * 0.4);
   return res;
 }

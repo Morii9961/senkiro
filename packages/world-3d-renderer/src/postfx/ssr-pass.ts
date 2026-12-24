@@ -2,6 +2,8 @@ import { Pass } from 'postprocessing';
 import * as THREE from 'three';
 
 import type { GpuResourceRegistry } from '../gpu/lifecycle.ts';
+import type { SkyGradientUniforms } from '../lighting/physical-atmosphere.ts';
+import { SKY_GRADIENT_GLSL_CHUNK } from '../lighting/sky-palette.ts';
 import type { QualityTier } from '../types.ts';
 
 /**
@@ -90,7 +92,9 @@ precision highp float;
 uniform sampler2D uColorBuffer;
 uniform sampler2D uDepthBuffer;
 uniform sampler2D uNormalRoughnessBuffer; // rgb = view-space normal * 0.5 + 0.5, a = roughness
-uniform sampler2D uSurfaceMaskBuffer; // r = reflective glass/water/wet-tile mask (0..1)
+uniform sampler2D uSceneDepth; // full scene, small parts included
+uniform float uHasSceneDepth;
+uniform sampler2D uSurfaceMaskBuffer; // r = mirror mask, g = F0, b = satin floor (0..1)
 uniform sampler2D uFallbackEnvEquirect; // Real Poly Haven .hdr equirectangular fallback
 uniform float uHasFallbackEnv;
 uniform mat4 uProjectionMatrix;
@@ -102,6 +106,9 @@ uniform float uThicknessM;
 uniform float uRoughnessCutoff;
 uniform float uEnvIntensity;
 uniform float uSsrStrength;
+uniform float uHasSky;
+uniform vec3 uSkySunDir;
+${SKY_GRADIENT_GLSL_CHUNK}
 
 varying vec2 vUv;
 
@@ -121,9 +128,12 @@ vec3 projectViewToScreen(vec3 viewPos) {
 
 vec3 sampleEquirectFallback(vec3 worldReflDir) {
   vec3 d = normalize(worldReflDir);
+  if (uHasSky > 0.5) {
+    return senkMirroredSky(d, uSkySunDir, 0.0);
+  }
   float u = atan(d.z, d.x) / (2.0 * PI) + 0.5;
   float v = asin(clamp(d.y, -1.0, 1.0)) / PI + 0.5;
-  return texture2D(uFallbackEnvEquirect, vec2(u, v)).rgb * uEnvIntensity;
+  return textureLod(uFallbackEnvEquirect, vec2(u, v), 0.0).rgb * uEnvIntensity;
 }
 
 float computeScreenEdgeFade(vec2 uv) {
@@ -133,16 +143,17 @@ float computeScreenEdgeFade(vec2 uv) {
 }
 
 void main() {
-  vec4 baseColor = texture2D(uColorBuffer, vUv);
-  float depth = texture2D(uDepthBuffer, vUv).r;
+  vec4 baseColor = textureLod(uColorBuffer, vUv, 0.0);
+  float depth = textureLod(uDepthBuffer, vUv, 0.0).r;
   if (depth >= 0.99995 || uSsrStrength <= 0.001) {
     gl_FragColor = baseColor;
     return;
   }
 
-  vec4 normalRough = texture2D(uNormalRoughnessBuffer, vUv);
+  vec4 normalRough = textureLod(uNormalRoughnessBuffer, vUv, 0.0);
   float roughness = normalRough.a;
-  float mask = texture2D(uSurfaceMaskBuffer, vUv).r;
+  vec3 surface = textureLod(uSurfaceMaskBuffer, vUv, 0.0).rgb;
+  float mask = surface.r;
   if (mask <= 0.01 || roughness >= uRoughnessCutoff) {
     gl_FragColor = baseColor;
     return;
@@ -150,13 +161,22 @@ void main() {
 
   vec3 viewNormal = normalize(normalRough.rgb * 2.0 - 1.0);
   vec3 viewPos = reconstructViewPos(vUv, depth);
+  if (uHasSceneDepth > 0.5) {
+    // Something that is not in the buffers may stand in front of the mirror.
+    vec3 seen = reconstructViewPos(vUv, textureLod(uSceneDepth, vUv, 0.0).r);
+    if (abs(dot(seen - viewPos, viewNormal)) > 0.16 + 0.004 * abs(viewPos.z)) {
+      gl_FragColor = baseColor;
+      return;
+    }
+  }
   vec3 viewDir = normalize(viewPos);
   vec3 reflDir = normalize(reflect(viewDir, viewNormal));
 
   // Schlick Fresnel weighting for dielectric glass / water / wet stone
   float nDotV = clamp(dot(viewNormal, -viewDir), 0.0, 1.0);
-  float fresnel = 0.04 + 0.96 * pow(1.0 - nDotV, 5.0);
-  float roughnessAtten = 1.0 - smoothstep(0.05, uRoughnessCutoff, roughness);
+  float f0 = surface.g > 0.0 ? surface.g : 0.04;
+  float fresnel = f0 + (1.0 - f0) * pow(1.0 - nDotV, 5.0);
+  float roughnessAtten = 1.0 - smoothstep(0.6 * uRoughnessCutoff, uRoughnessCutoff, roughness);
 
   // Real .hdr environment reflection fallback direction in world space
   vec3 worldReflDir = normalize((uCameraWorldMatrix * vec4(reflDir, 0.0)).xyz);
@@ -166,7 +186,9 @@ void main() {
 
   // Linear ray march in view space (32–56 adaptive steps)
   float stepLen = uMaxDistanceM / float(SENK_SSR_STEPS);
-  vec3 rayPos = viewPos + viewNormal * 0.04;
+  // Every pixel starts at its own phase, or large façades show the steps as stripes.
+  float phase = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))));
+  vec3 rayPos = viewPos + viewNormal * 0.04 - reflDir * stepLen * phase * 0.9;
   vec3 hitUvDepth = vec3(0.0);
   bool hit = false;
   float prevDelta = 0.0;
@@ -180,7 +202,7 @@ void main() {
     if (screen.x < 0.0 || screen.x > 1.0 || screen.y < 0.0 || screen.y > 1.0) {
       break;
     }
-    float sceneDepth = texture2D(uDepthBuffer, screen.xy).r;
+    float sceneDepth = textureLod(uDepthBuffer, screen.xy, 0.0).r;
     if (sceneDepth >= 0.99995) {
       continue;
     }
@@ -193,7 +215,7 @@ void main() {
       for (int r = 0; r < SENK_SSR_REFINE_STEPS; r++) {
         vec3 mid = 0.5 * (lo + hi);
         vec3 midScreen = projectViewToScreen(mid);
-        float midDepth = texture2D(uDepthBuffer, midScreen.xy).r;
+        float midDepth = textureLod(uDepthBuffer, midScreen.xy, 0.0).r;
         vec3 midScene = reconstructViewPos(midScreen.xy, midDepth);
         if (midScene.z - mid.z >= 0.0) {
           hi = mid;
@@ -212,7 +234,23 @@ void main() {
   vec3 ssrColor = envFallback;
   float ssrConfidence = 0.0;
   if (hit) {
-    ssrColor = texture2D(uColorBuffer, hitUvDepth.xy).rgb;
+    ssrColor = textureLod(uColorBuffer, hitUvDepth.xy, 0.0).rgb;
+    if (roughness > 0.14) {
+      // A satin floor draws lamps out into streaks towards the viewer.
+      vec2 streak = (hitUvDepth.xy - vUv) * roughness * 0.55;
+      // Close by, the stone's own shader draws the lamps, sharper than half-size buffers can.
+      vec3 ceiling = vec3(mix(1.4, 12.0, smoothstep(22.0, 34.0, -viewPos.z)));
+      vec3 sum = min(ssrColor, ceiling);
+      float weight = 1.0;
+      for (int k = -4; k <= 4; k++) {
+        float at = (float(k) + phase - 0.5) / 4.0;
+        vec2 uvAt = hitUvDepth.xy + streak * at;
+        float w = (1.0 - at * at * 0.7) * step(0.0, min(min(uvAt.x, uvAt.y), min(1.0 - uvAt.x, 1.0 - uvAt.y)));
+        sum += min(textureLod(uColorBuffer, uvAt, 0.0).rgb, ceiling) * w;
+        weight += w;
+      }
+      ssrColor = sum / weight;
+    }
     float edgeFade = computeScreenEdgeFade(hitUvDepth.xy);
     float backFacingFade = smoothstep(-0.2, 0.25, reflDir.z * -1.0 + 0.5);
     ssrConfidence = clamp(edgeFade * backFacingFade, 0.0, 1.0);
@@ -222,6 +260,15 @@ void main() {
   vec3 resolvedReflection = mix(envFallback, ssrColor, ssrConfidence);
   float reflWeight = clamp(fresnel * roughnessAtten * mask * uSsrStrength, 0.0, 0.92);
   vec3 composited = mix(baseColor.rgb, resolvedReflection, reflWeight);
+  if (surface.b > 0.5) {
+    // A floor under a roof: only what is really seen in it, on top of its own colour.
+    composited = baseColor.rgb + ssrColor * (ssrConfidence * reflWeight);
+  } else if (uHasSky > 0.5) {
+    // Glass and water already show this sky; a hit takes its place. A tilted pane may show a darker
+    // part of it than the flat normal here predicts, and must not be driven to black.
+    composited = max(
+      baseColor.rgb * 0.4, baseColor.rgb + (resolvedReflection - envFallback) * reflWeight);
+  }
   gl_FragColor = vec4(composited, baseColor.a);
 }
 `;
@@ -256,6 +303,7 @@ export class ScreenSpaceReflectionPass extends Pass {
 
   constructor(camera: THREE.Camera, options: ScreenSpaceReflectionPassOptions = {}) {
     super('ScreenSpaceReflectionPass');
+    this.needsDepthTexture = true;
     this.targetCamera = camera;
     this.registry = options.registry;
     this.policy = SSR_TIER_POLICIES[options.qualityTier ?? 'default'];
@@ -290,10 +338,24 @@ export class ScreenSpaceReflectionPass extends Pass {
         uCameraWorldMatrix: { value: new THREE.Matrix4() },
         uResolution: { value: new THREE.Vector2(1280, 720) },
         uMaxDistanceM: { value: this.policy.maxDistanceM },
-        uThicknessM: { value: this.policy.thicknessM },
+        // Hits count as thick as one step of the march; anything thinner leaves gaps.
+        uThicknessM: {
+          value: Math.max(
+            this.policy.thicknessM,
+            (this.policy.maxDistanceM / this.raySteps) * 1.15,
+          ),
+        },
         uRoughnessCutoff: { value: this.policy.roughnessCutoff },
         uEnvIntensity: { value: options.envIntensity ?? 1.0 },
         uSsrStrength: { value: options.ssrStrength ?? 0.85 },
+        uSceneDepth: { value: this.dummyDepthTex },
+        uHasSceneDepth: { value: 0 },
+        uHasSky: { value: 0 },
+        uSkySunDir: { value: new THREE.Vector3(0, 1, 0) },
+        uSkyZenith: { value: new THREE.Color() },
+        uSkyHorizon: { value: new THREE.Color() },
+        uSkyGlow: { value: new THREE.Color() },
+        uSkyShape: { value: new THREE.Vector3() },
       },
       depthWrite: false,
       depthTest: false,
@@ -314,6 +376,21 @@ export class ScreenSpaceReflectionPass extends Pass {
     if (u.uEnvIntensity) {
       u.uEnvIntensity.value = envIntensity;
     }
+  }
+
+  override setDepthTexture(depthTexture: THREE.Texture): void {
+    Object.assign(this.shaderMaterial.uniforms, {
+      uSceneDepth: { value: depthTexture },
+      uHasSceneDepth: { value: 1 },
+    });
+  }
+
+  /** Rays that hit nothing see the scene's own sky instead of the fallback photo. */
+  setSky(sky: SkyGradientUniforms, sunDirection: { value: THREE.Vector3 }): void {
+    Object.assign(this.shaderMaterial.uniforms, sky, {
+      uSkySunDir: sunDirection,
+      uHasSky: { value: 1 },
+    });
   }
 
   setAuxiliaryBuffers(buffers: {

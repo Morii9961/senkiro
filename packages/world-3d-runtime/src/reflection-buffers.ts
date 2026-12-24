@@ -4,6 +4,8 @@ import { CORRIDOR_CUT_GLSL } from './corridor-envelope.ts';
 
 /** Everything is on layer 0; mirrors (curtain walls, water) are on this layer as well. */
 export const MIRROR_LAYER = 2;
+/** Values of `aFacade` on mirrors: 7 is the glass class of the tile format, the others are ours. */
+export const MIRROR_CLASS = { glass: 7, satinFloor: 8, water: 9 } as const;
 /** Small parts no mirror can resolve: seen by the camera, left out of the auxiliary buffers. */
 export const DETAIL_LAYER = 3;
 /** Sky and light effects: seen by the camera, left out of the auxiliary buffers. */
@@ -42,11 +44,15 @@ varying float vFacade;
 void main() {
   if (uCorridorCut > 0.5) ${CORRIDOR_CUT_GLSL}
   float mirror = 0.0;
+  float satin = 0.0;
+  float f0 = 0.0;
   #ifdef SENK_MIRROR
     mirror = step(6.5, vFacade);
+    satin = step(7.5, vFacade) * step(vFacade, 8.5);
+    f0 = mix(vFacade > 8.5 ? 0.03 : 0.17, 0.06, satin);
   #endif
-  outNormal = vec4(normalize(vN) * 0.5 + 0.5, mix(1.0, 0.07, mirror));
-  outMask = vec4(mirror);
+  outNormal = vec4(normalize(vN) * 0.5 + 0.5, mix(1.0, mix(0.07, 0.29, satin), mirror));
+  outMask = vec4(mirror, f0 * mirror, satin, 1.0);
 }`;
 
 /** Where a building tile is opened for the railway. */

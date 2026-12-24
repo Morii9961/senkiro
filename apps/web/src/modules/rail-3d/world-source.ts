@@ -4,6 +4,7 @@ import TileWorker from '@senkiro/city-3d-compiler/worker?worker';
 import { getBuiltinCityPack } from '@senkiro/city-3d-core';
 import { parseRailAlignment, type WorldRuntimeOptions } from '@senkiro/world-3d-runtime';
 import alignmentJson from '@senkiro/world-3d-runtime/rail-alignments/tokyo-yamanote-west.json';
+import { cityPackUrl } from './pack-url.ts';
 
 export const WORLD_CITY = getBuiltinCityPack('tokyo-yamanote-west');
 /** The only hub of this city with an in-station 3D view. */
@@ -17,7 +18,12 @@ export function worldSource(): Pick<
   const url = (path: string) => new URL(`${root}/${path}`, window.location.href).href;
   return {
     config: WORLD_CITY,
-    packUrl: url(`packs/${WORLD_CITY.cityId}`),
+    packUrl: cityPackUrl(
+      WORLD_CITY.cityId,
+      root,
+      window.location.href,
+      import.meta.env.VITE_SENKIRO_PACK_BASE_URL,
+    ),
     alignment: parseRailAlignment(alignmentJson, WORLD_CITY),
     assets: { pbr: url('materials'), models: url('models'), draco: url('draco/') },
     createWorker: () => new TileWorker(),

@@ -37,6 +37,9 @@ export interface EnvelopeHit {
   /** Negative inside the corridor, positive outside, metres. */
   readonly distanceM: number;
   readonly railY: number;
+  /** Unit direction from the nearest track to this side of it. */
+  readonly outX: number;
+  readonly outZ: number;
 }
 
 /**
@@ -90,6 +93,8 @@ export class CorridorEnvelope {
     const cz = Math.floor(z / this.#cellM);
     let best = FAR_M;
     let railY = 0;
+    let outX = 0;
+    let outZ = 0;
     let found = false;
     for (let i = -1; i <= 1; i += 1) {
       for (let j = -1; j <= 1; j += 1) {
@@ -105,12 +110,14 @@ export class CorridorEnvelope {
           if (d < best) {
             best = d;
             railY = s.y;
+            outX = lateral >= 0 ? s.lx : -s.lx;
+            outZ = lateral >= 0 ? s.lz : -s.lz;
             found = true;
           }
         }
       }
     }
-    return found ? { distanceM: best, railY } : null;
+    return found ? { distanceM: best, railY, outX, outZ } : null;
   }
 
   contains(x: number, z: number, marginM = 0): boolean {
@@ -118,17 +125,30 @@ export class CorridorEnvelope {
     return hit !== null && hit.distanceM < -marginM;
   }
 
-  /** RG half-float map of one tile: signed distance and rail height. `null` when no track is near. */
-  tileMask(minX: number, minZ: number, sizeM: number, resolution = 128): THREE.DataTexture | null {
-    let near = false;
+  /** Whether any track runs through or beside this square. */
+  near(minX: number, minZ: number, sizeM: number): boolean {
     for (let x = minX - this.#cellM; x <= minX + sizeM + this.#cellM; x += this.#cellM) {
       for (let z = minZ - this.#cellM; z <= minZ + sizeM + this.#cellM; z += this.#cellM) {
-        near ||= this.#cells.has(
-          this.#key(Math.floor(x / this.#cellM), Math.floor(z / this.#cellM)),
-        );
+        if (this.#cells.has(this.#key(Math.floor(x / this.#cellM), Math.floor(z / this.#cellM)))) {
+          return true;
+        }
       }
     }
-    if (!near) {
+    return false;
+  }
+
+  /**
+   * RG half-float map of one tile: signed distance and rail height. `null` when no track is near.
+   * Where `opens` says no the map reads "far away", so what stands there is never cut.
+   */
+  tileMask(
+    minX: number,
+    minZ: number,
+    sizeM: number,
+    resolution = 128,
+    opens: (x: number, z: number, withinM: number) => boolean = () => true,
+  ): THREE.DataTexture | null {
+    if (!this.near(minX, minZ, sizeM)) {
       return null;
     }
     const data = new Uint16Array(resolution * resolution * 2);
@@ -136,10 +156,13 @@ export class CorridorEnvelope {
     const step = sizeM / resolution;
     for (let j = 0; j < resolution; j += 1) {
       for (let i = 0; i < resolution; i += 1) {
-        const hit = this.at(minX + (i + 0.5) * step, minZ + (j + 0.5) * step);
+        const x = minX + (i + 0.5) * step;
+        const z = minZ + (j + 0.5) * step;
+        const hit = this.at(x, z);
+        const cut = hit !== null && (hit.distanceM >= 0 || opens(x, z, step));
         const k = (j * resolution + i) * 2;
-        any ||= hit !== null;
-        data[k] = THREE.DataUtils.toHalfFloat(hit?.distanceM ?? FAR_M);
+        any ||= cut && hit.distanceM < 0;
+        data[k] = THREE.DataUtils.toHalfFloat(cut ? hit.distanceM : FAR_M);
         data[k + 1] = THREE.DataUtils.toHalfFloat(hit?.railY ?? 0);
       }
     }

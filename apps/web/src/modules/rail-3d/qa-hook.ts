@@ -1,4 +1,5 @@
 import type {
+  InspectionSubject,
   QualityTier,
   SixViewMode,
   WorldRuntime,
@@ -31,6 +32,10 @@ export interface World3dQaHook {
   setQuality(quality: QualityTier): void;
   flyToHub(hubId: string): void;
   selectCar(carNumber: number): void;
+  /** Close look at a departure board or a train sign; `null` gives the camera back. */
+  inspect(subject: InspectionSubject | null, hubId?: string): void;
+  /** Texts now on every departure board and on the train's signs. */
+  signs(): ReturnType<WorldRuntime['signTexts']> | null;
 }
 
 const KEY = '__SENKIRO_3D_V3_QA__';
@@ -93,6 +98,8 @@ function hook(
     setQuality: (quality) => runtime?.setQuality(quality),
     flyToHub: (hubId) => runtime?.flyToHub(hubId),
     selectCar: (carNumber) => runtime?.selectCar(carNumber),
+    inspect: (subject, hubId) => runtime?.inspect(subject, hubId ?? null),
+    signs: () => runtime?.signTexts() ?? null,
   };
 }
 

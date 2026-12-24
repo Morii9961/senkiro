@@ -292,9 +292,10 @@ test('enters Shinjuku station from the world, comes back to the train, then to t
   await waitForReady(page);
   await page.locator('[data-world-3d-sun="night"]').click();
   await page.locator('[data-rail-3d-enter-shinjuku="14"]').click();
-  await expect(page.locator('[data-station-explorer]')).toHaveAttribute('data-active-level', '1F');
+  await expect(page.locator('[data-station-explorer]')).toHaveAttribute('data-active-level', '');
+  await expect(page.locator('[data-station-details] h3')).toContainText('13');
   await expect(page.locator('canvas[data-rail-3d-canvas]')).toHaveCount(0);
-  await page.locator('[data-shinjuku-return-train="platform_side"]').click();
+  await page.locator('[data-station-enter-world]').click();
   await waitForWorld(page);
   const back = await snapshot(page);
   expect(back).toMatchObject({ viewMode: 'platform_walk', nearestHubId: 'shinjuku' });

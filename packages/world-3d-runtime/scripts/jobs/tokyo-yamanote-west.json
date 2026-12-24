@@ -22,7 +22,86 @@
         "carCount": 11,
         "directionJa": "渋谷・品川 方面",
         "directionEn": "for Shibuya, Shinagawa",
-        "headCarNumber": 11
+        "headCarNumber": 11,
+        "signage": {
+          "lineCode": "JY",
+          "lineVariantJa": "内回り",
+          "doorsPerSide": 4,
+          "stations": {
+            "shinjuku": {
+              "header": {
+                "ja": "原宿・渋谷・品川",
+                "en": "Harajuku, Shibuya & Shinagawa"
+              },
+              "board": {
+                "ja": "渋谷・品川",
+                "en": "Shibuya & Shinagawa"
+              },
+              "train": {
+                "ja": "渋谷・品川",
+                "en": "Shibuya & Shinagawa"
+              },
+              "next": {
+                "ja": "代々木",
+                "en": "Yoyogi"
+              }
+            },
+            "yoyogi": {
+              "header": {
+                "ja": "原宿・渋谷・品川",
+                "en": "Harajuku, Shibuya & Shinagawa"
+              },
+              "board": {
+                "ja": "渋谷・品川",
+                "en": "Shibuya & Shinagawa"
+              },
+              "train": {
+                "ja": "渋谷・品川",
+                "en": "Shibuya & Shinagawa"
+              },
+              "next": {
+                "ja": "原宿",
+                "en": "Harajuku"
+              }
+            },
+            "harajuku": {
+              "header": {
+                "ja": "渋谷・品川・浜松町・東京",
+                "en": "Shibuya, Shinagawa, Hamamatsuchō & Tōkyō"
+              },
+              "board": {
+                "ja": "渋谷・品川",
+                "en": "Shibuya & Shinagawa"
+              },
+              "train": {
+                "ja": "渋谷・品川",
+                "en": "Shibuya & Shinagawa"
+              },
+              "next": {
+                "ja": "渋谷",
+                "en": "Shibuya"
+              }
+            },
+            "shibuya": {
+              "header": {
+                "ja": "目黒・品川・東京",
+                "en": "Meguro, Shinagawa & Tōkyō"
+              },
+              "board": {
+                "ja": "品川・東京",
+                "en": "Shinagawa & Tōkyō"
+              },
+              "train": {
+                "ja": "品川・東京",
+                "en": "Shinagawa & Tōkyō"
+              },
+              "next": {
+                "ja": "恵比寿",
+                "en": "Ebisu"
+              }
+            }
+          }
+        }
       }
     },
     {
@@ -40,10 +119,89 @@
         "carCount": 11,
         "directionJa": "新宿・池袋 方面",
         "directionEn": "for Shinjuku, Ikebukuro",
-        "headCarNumber": 1
+        "headCarNumber": 1,
+        "signage": {
+          "lineCode": "JY",
+          "lineVariantJa": "外回り",
+          "doorsPerSide": 4,
+          "stations": {
+            "shibuya": {
+              "header": {
+                "ja": "新宿・池袋・上野",
+                "en": "Shinjuku, Ikebukuro & Ueno"
+              },
+              "board": {
+                "ja": "新宿・池袋",
+                "en": "Shinjuku & Ikebukuro"
+              },
+              "train": {
+                "ja": "新宿・池袋",
+                "en": "Shinjuku & Ikebukuro"
+              },
+              "next": {
+                "ja": "原宿",
+                "en": "Harajuku"
+              }
+            },
+            "harajuku": {
+              "header": {
+                "ja": "新宿・池袋・上野",
+                "en": "Shinjuku, Ikebukuro & Ueno"
+              },
+              "board": {
+                "ja": "新宿・池袋",
+                "en": "Shinjuku & Ikebukuro"
+              },
+              "train": {
+                "ja": "新宿・池袋",
+                "en": "Shinjuku & Ikebukuro"
+              },
+              "next": {
+                "ja": "代々木",
+                "en": "Yoyogi"
+              }
+            },
+            "yoyogi": {
+              "header": {
+                "ja": "新宿・池袋・上野",
+                "en": "Shinjuku, Ikebukuro & Ueno"
+              },
+              "board": {
+                "ja": "新宿・池袋",
+                "en": "Shinjuku & Ikebukuro"
+              },
+              "train": {
+                "ja": "新宿・池袋",
+                "en": "Shinjuku & Ikebukuro"
+              },
+              "next": {
+                "ja": "新宿",
+                "en": "Shinjuku"
+              }
+            },
+            "shinjuku": {
+              "header": {
+                "ja": "池袋・田端・上野",
+                "en": "Ikebukuro, Tabata & Ueno"
+              },
+              "board": {
+                "ja": "池袋・上野",
+                "en": "Ikebukuro & Ueno"
+              },
+              "train": {
+                "ja": "池袋・上野",
+                "en": "Ikebukuro & Ueno"
+              },
+              "next": {
+                "ja": "新大久保",
+                "en": "Shin-Ōkubo"
+              }
+            }
+          }
+        }
       }
     }
   ],
   "attributionIds": ["osm-odbl", "gsi-dem5a", "gsi-dem10b"],
-  "notes": "Centrelines, bridges, stop positions and platform outlines are OpenStreetMap; rail heights are the pack's bare-earth terrain lattice (25 m running median, upper envelope at a 12 per mille grade limit) with straight lines across bridges. They are not surveyed track heights."
+  "notes": "Centrelines, bridges, stop positions and platform outlines are OpenStreetMap; rail heights are the pack's bare-earth terrain lattice (25 m running median, upper envelope at a 12 per mille grade limit) with straight lines across bridges. They are not surveyed track heights. Sign texts (service.signage) follow photographs: E235-000 side and front signs, LED departure boards as recorded in 2020; see docs/dispatch/reports/p35-3dv3-exit.md."
 }

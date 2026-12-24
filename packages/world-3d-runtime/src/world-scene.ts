@@ -6,7 +6,11 @@ import {
   type SmoothTrack,
   WalkableSurfaceSampler,
 } from '@senkiro/world-3d-motion';
-import type { GpuResourceRegistry, RealWorldPbrLibrary } from '@senkiro/world-3d-renderer';
+import type {
+  GpuResourceRegistry,
+  PhysicalAtmosphereAndHdriRig,
+  RealWorldPbrLibrary,
+} from '@senkiro/world-3d-renderer';
 import * as THREE from 'three';
 import { Scenery } from './camera-director.ts';
 import { CityLayer, type CityLayerOptions } from './city-layer.ts';
@@ -47,6 +51,7 @@ export interface WorldSceneOptions {
   readonly lighting: WorldLightingContext;
   readonly rings: StreamRings;
   readonly anisotropy: number;
+  readonly sky?: PhysicalAtmosphereAndHdriRig;
   readonly decodeImage?: CityLayerOptions['decodeImage'];
   readonly onTile?: CityLayerOptions['onTile'];
 }
@@ -80,6 +85,8 @@ export class WorldScene {
   readonly envelope: CorridorEnvelope;
   readonly service: AlignmentService;
   readonly displayStations: readonly DisplayStation[];
+  /** The track the train runs on. */
+  readonly trainTrackId: string;
   readonly trainGi: SwitchableGi;
   readonly fixedGi: SwitchableGi;
   readonly footprints: FootprintLayer;
@@ -140,6 +147,7 @@ export class WorldScene {
       })),
     );
     this.service = first.service;
+    this.trainTrackId = first.trackId;
     this.displayStations = first.stops.map((s) => {
       const hub = this.hubs.find((h) => h.hubId === s.anchorId);
       return {
@@ -196,6 +204,7 @@ export class WorldScene {
         rings: o.rings,
         emptyGi: this.#emptyGi,
         anisotropy: o.anisotropy,
+        ...(o.sky ? { sky: o.sky } : {}),
         ...(o.decodeImage ? { decodeImage: o.decodeImage } : {}),
         ...(o.onTile ? { onTile: o.onTile } : {}),
       }),
@@ -226,6 +235,16 @@ export class WorldScene {
       envelope: this.envelope,
     });
     this.scene.add(this.track.group);
+    this.stations.addBoardingMarks({
+      stops: new Map(
+        specs.map((t) => [
+          t.trackId,
+          planStops(alignment, t.trackId, trainLengthM(t.service.carCount)),
+        ]),
+      ),
+      doorCentersM: train.doorPaneCentersX,
+      anisotropy: o.anisotropy,
+    });
     const main = specs[0] as (typeof specs)[number];
     this.run = new TrainRun({
       trackId: main.trackId,
