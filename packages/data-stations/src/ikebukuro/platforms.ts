@@ -6,6 +6,7 @@ import {
   jrMap,
   jrMapEn,
   lineId,
+  metroAccess,
   metroMap,
   metroMapEn,
   metroMapZh,
@@ -20,10 +21,11 @@ import {
  * North (Ueno) is x+, east z+. From west to east on 1F: Tobu 5, 4·3, 2·1, then JR 8·7, 6·5, 4·3, 2·1,
  * then Seibu 7·6, 5·4, 3·2, 1. The Tokyo Metro platforms lie across them, below the three passages.
  */
-export const jrPlatforms = sector([jrMap.id, jrMapEn.id, wikipedia.id]);
-export const tobuPlatforms = sector([tobuMap.id, wikipedia.id]);
-export const seibuPlatforms = sector([seibuMap.id, wikipedia.id]);
-export const metroPlatforms = sector([metroMap.id, metroMapEn.id, metroMapZh.id]);
+/** One sector per operator; its gates and stairs are added to the same sector in its own file. */
+export const jrEast = sector([jrMap.id, jrMapEn.id, accessGuide.id, wikipedia.id]);
+export const tobuRailway = sector([tobuMap.id, accessGuide.id, wikipedia.id]);
+export const seibuRailway = sector([seibuMap.id, accessGuide.id, wikipedia.id]);
+export const tokyoMetro = sector([metroMap.id, metroMapEn.id, metroMapZh.id, metroAccess.id]);
 
 type Doors = NonNullable<PlatformTrack['platformDoors']>;
 const doors = (
@@ -51,7 +53,7 @@ const yamanoteNorth = service(
   'jr-east-yamanote',
   names('日暮里・上野・東京方面', 'Toward Nippori, Ueno, Tokyo', '往日暮里、上野、东京'),
 );
-export const jr12 = jrPlatforms.area(
+export const jr12 = jrEast.area(
   'jr-east-platform-1-2',
   '1F',
   paid('jr-east'),
@@ -93,7 +95,7 @@ export const jr12 = jrPlatforms.area(
     ],
   },
 );
-export const jr34 = jrPlatforms.area(
+export const jr34 = jrEast.area(
   'jr-east-platform-3-4',
   '1F',
   paid('jr-east'),
@@ -135,7 +137,7 @@ export const jr34 = jrPlatforms.area(
     ],
   },
 );
-export const jr56 = jrPlatforms.area(
+export const jr56 = jrEast.area(
   'jr-east-platform-5-6',
   '1F',
   paid('jr-east'),
@@ -149,7 +151,7 @@ export const jr56 = jrPlatforms.area(
     ],
   },
 );
-export const jr78 = jrPlatforms.area(
+export const jr78 = jrEast.area(
   'jr-east-platform-7-8',
   '1F',
   paid('jr-east'),
@@ -173,7 +175,7 @@ const tojo = [
 const tobuBuffer = buffer('x-', tobuMap.id);
 const shared = (others: string) =>
   `${others} Numbers belong to platform faces, so there are more numbers than tracks.`;
-export const tobu5 = tobuPlatforms.area(
+export const tobu5 = tobuRailway.area(
   'tobu-platform-5',
   '1F',
   paid('tobu'),
@@ -190,7 +192,7 @@ export const tobu5 = tobuPlatforms.area(
     ],
   },
 );
-export const tobu34 = tobuPlatforms.area(
+export const tobu34 = tobuRailway.area(
   'tobu-platform-3-4',
   '1F',
   paid('tobu'),
@@ -206,7 +208,7 @@ export const tobu34 = tobuPlatforms.area(
     ],
   },
 );
-export const tobu12 = tobuPlatforms.area(
+export const tobu12 = tobuRailway.area(
   'tobu-platform-1-2',
   '1F',
   paid('tobu'),
@@ -248,7 +250,7 @@ const noSeibuDoors = doors(
   'The accessibility guide and Wikipedia name 1, 7 and the limited express platform as the ones without doors.',
 );
 const seibuBuffer = buffer('x+', seibuMap.id);
-export const seibu1 = seibuPlatforms.area(
+export const seibu1 = seibuRailway.area(
   'seibu-platform-1',
   '1F',
   paid('seibu'),
@@ -261,7 +263,7 @@ export const seibu1 = seibuPlatforms.area(
     tracks: [track('1', 'z-', seibuIn, noSeibuDoors)],
   },
 );
-export const seibu23 = seibuPlatforms.area(
+export const seibu23 = seibuRailway.area(
   'seibu-platform-2-3',
   '1F',
   paid('seibu'),
@@ -276,7 +278,7 @@ export const seibu23 = seibuPlatforms.area(
     ],
   },
 );
-export const seibu45 = seibuPlatforms.area(
+export const seibu45 = seibuRailway.area(
   'seibu-platform-4-5',
   '1F',
   paid('seibu'),
@@ -289,7 +291,7 @@ export const seibu45 = seibuPlatforms.area(
     tracks: [track('4', 'z+', seibuIn, seibuDoors), track('5', 'z-', seibuOut, seibuDoors)],
   },
 );
-export const seibu67 = seibuPlatforms.area(
+export const seibu67 = seibuRailway.area(
   'seibu-platform-6-7',
   '1F',
   paid('seibu'),
@@ -301,7 +303,7 @@ export const seibu67 = seibuPlatforms.area(
     tracks: [track('6', 'z+', seibuIn, seibuDoors), track('7', 'z-', seibuOut, noSeibuDoors)],
   },
 );
-export const seibuExpress = seibuPlatforms.area(
+export const seibuExpress = seibuRailway.area(
   'seibu-platform-limited-express',
   '1F',
   paid('seibu'),
@@ -333,7 +335,7 @@ export const seibuExpress = seibuPlatforms.area(
 
 /* Tokyo Metro: three islands that run from west to east. */
 
-export const marunouchi = metroPlatforms.area(
+export const marunouchi = tokyoMetro.area(
   'metro-marunouchi-platform-1-2',
   'B2F',
   paid('tokyo-metro'),
@@ -360,7 +362,7 @@ export const marunouchi = metroPlatforms.area(
     ),
   },
 );
-export const yurakucho = metroPlatforms.area(
+export const yurakucho = tokyoMetro.area(
   'metro-yurakucho-platform-3-4',
   'B2F',
   paid('tokyo-metro'),
@@ -384,7 +386,7 @@ export const yurakucho = metroPlatforms.area(
     ],
   },
 );
-export const fukutoshin = metroPlatforms.area(
+export const fukutoshin = tokyoMetro.area(
   'metro-fukutoshin-platform-5-6',
   'B4F',
   paid('tokyo-metro'),

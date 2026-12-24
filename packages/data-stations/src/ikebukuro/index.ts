@@ -1,8 +1,11 @@
 import type { StationHubDataset } from '@senkiro/contracts';
 import { names } from '../hub-kit/hub-builder.ts';
+import { jrEastParts } from './jr-east.ts';
 import { levels } from './levels.ts';
-import { jrPlatforms, metroPlatforms, seibuPlatforms, tobuPlatforms } from './platforms.ts';
+import { metroParts } from './metro.ts';
+import { publicSectors } from './public.ts';
 import { lines, operators, stations } from './registry.ts';
+import { seibuParts } from './seibu.ts';
 import {
   complexId,
   entity,
@@ -15,8 +18,9 @@ import {
   tobuMap,
   wardOrCity,
 } from './sources.ts';
+import { tobuParts } from './tobu.ts';
 
-const sectors = [jrPlatforms, tobuPlatforms, seibuPlatforms, metroPlatforms];
+const sectors = [jrEastParts, tobuParts, seibuParts, metroParts, ...publicSectors];
 
 /** North is towards Ueno and Akabane; the West Exits are on the z− side and the East Exits on z+. */
 const planNorth = 'x+';
