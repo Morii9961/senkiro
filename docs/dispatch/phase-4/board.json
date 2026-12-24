@@ -5,7 +5,7 @@
   "integration_branch": "integration/phase-4",
   "integration_worktree": "E:/SENKIRO/worktrees/integration-phase-4",
   "fork": "38ba910",
-  "updated_at": "2026-12-24T14:23:12+08:00",
+  "updated_at": "2026-12-24T14:40:06+08:00",
   "units": [
     {
       "id": "P4-W0-S1",
@@ -499,7 +499,7 @@
     {
       "id": "P4-S6-F",
       "wave": "P4-W3",
-      "title": "九处枢纽接入网页，站内 3D 与实景站台互跳",
+      "title": "十处枢纽接入网页，站内 3D 与实景站台互跳",
       "executor": "Claude Opus 5.6",
       "effort": "high",
       "trailer": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
@@ -515,6 +515,7 @@
         "P4-S6-G1",
         "P4-S6-G2",
         "P4-S6-G3",
+        "P4-S6-G4",
         "P3.5-3D-V3"
       ],
       "owned_paths": [
@@ -527,7 +528,7 @@
         "apps/web/tests/**"
       ],
       "status": "planned",
-      "note": "地区不新增，名古屋、札幌、博多不绑定地区；涩谷合入后加一行"
+      "note": "地区不新增，名古屋、札幌、博多不绑定地区"
     },
     {
       "id": "P4-S6-E",
@@ -790,10 +791,12 @@
         "packages/data-stations/src/index.ts",
         "packages/data-stations/package.json"
       ],
-      "status": "in_progress",
-      "note": "垂直关系最复杂；四家图日期相差约 14 个月",
+      "status": "merged",
+      "note": "B2F 与 B3F 之间的坡道和动く歩道缺契约类型，没有建模；公共录入工具的两个转出文件已删除",
       "launch": "45b2ce1",
-      "session": "local_d8faa212-a6ec-4fb7-be75-ea84a1eabac1"
+      "session": "local_d8faa212-a6ec-4fb7-be75-ea84a1eabac1",
+      "head": "6d6cf1f",
+      "merge": "69dd2a1"
     },
     {
       "id": "P4-S5-D",
