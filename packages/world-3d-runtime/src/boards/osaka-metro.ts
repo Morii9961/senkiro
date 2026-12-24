@@ -1,6 +1,7 @@
 import type { BoardLayout, SignItem, SignWhen } from './layout.ts';
 
-// Full-colour matrix boards of Osaka Metro, measured on photographs of April 2024 and April 2026.
+// Full-colour matrix boards of Osaka Metro, measured on photographs of April 2024 and April 2026;
+// the bands for a train coming in and leaving are from photographs of February 2021.
 // Sizes are counted in diodes; the pitch is an estimate, as no drawing gives it.
 
 const PITCH_M = 0.004;
@@ -20,16 +21,17 @@ const HOUSING = 0x15171a;
 
 const small = { kind: 'box', weight: 300, fill: WHITE } as const;
 
-function train(row: number): SignItem {
-  const first = row === 0;
-  const colour = first ? FIRST : SECOND;
+/** `line` is the place on the board: the upper one is larger. */
+function train(row: number, line: 0 | 1, when: SignWhen): SignItem {
+  const first = line === 0;
+  const colour = row === 0 ? FIRST : SECOND;
   const size = first ? 34 : 26;
   const gap = first ? 20 : 26;
   return {
     kind: 'row',
     row,
-    y: row * 52,
-    when: { known: ['row.hour'] },
+    y: line * 52,
+    when: { ...when, known: ['row.hour', ...(when.known ?? [])] },
     items: [
       {
         kind: 'text',
@@ -41,10 +43,10 @@ function train(row: number): SignItem {
         align: 'right',
         fill: WHITE,
       },
-      { ...small, text: first ? '先発' : '次発', x: 104, y: 12, w: 32, h: 16, fill: colour },
+      { ...small, text: row === 0 ? '先発' : '次発', x: 104, y: 12, w: 32, h: 16, fill: colour },
       {
         ...small,
-        text: first ? '1st.' : '2nd.',
+        text: row === 0 ? '1st.' : '2nd.',
         x: 104,
         y: 38,
         w: 32,
@@ -190,10 +192,47 @@ const dotted = (y: number, when: SignWhen = {}): SignItem[] =>
     when,
   }));
 
+const IDLE: SignWhen = { phase: ['idle'] };
 const WITH_POSITION: SignWhen = {
+  ...IDLE,
   known: ['here', 'hereCode.whole', 'previous', 'previousCode.whole'],
 };
-const WITHOUT_POSITION: SignWhen = { unknown: ['previous'] };
+const WITHOUT_POSITION: SignWhen = { ...IDLE, unknown: ['previous'] };
+
+const COMING: SignWhen = { phase: ['approaching'] };
+const LEAVING: SignWhen = { phase: ['dwelling'] };
+
+/** One coach from the side, in dots, with the line's stripe. */
+const coach = (x: number, cabLeft: boolean): SignItem[] => {
+  const part = (px: number, y: number, w: number, h: number, fill: string): SignItem => ({
+    kind: 'rect',
+    x: x + px,
+    y: 62 + y,
+    w,
+    h,
+    fill,
+    when: COMING,
+  });
+  return [
+    part(cabLeft ? 3 : 0, 3, cabLeft ? 65 : 68, 26, '#c9c6cc'),
+    ...(cabLeft ? [part(0, 9, 3, 20, '#c9c6cc'), part(1, 10, 4, 9, '#3f7fc0')] : []),
+    part(0, 4, 68, 2, '$header.lineColorHex'),
+    part(0, 20, 68, 3, '$header.lineColorHex'),
+    ...[9, 27, 45].map((d) => part(d, 9, 11, 9, '#4d8fd0')),
+    ...[21, 39, 57].flatMap((d) => [part(d, 7, 5, 22, '#8b8890'), part(d + 1, 9, 3, 8, '#2f5f94')]),
+    ...[6, 14, 48, 56].map((d) => part(d, 30, 6, 4, '#55555c')),
+  ];
+};
+
+const band = (x: number, w: number, when: SignWhen): SignItem => ({
+  kind: 'rect',
+  x,
+  y: 62,
+  w,
+  h: 37,
+  fill: ORANGE,
+  when,
+});
 
 const m = (dots: number) => dots * PITCH_M;
 const X0 = -(LEFT + W + RIGHT) / 2;
@@ -294,8 +333,45 @@ export const osakaMetroBoard: BoardLayout = {
       background: '#000000',
       matrix: { rowDots: H, gapDots: 0, unlit: 0x0b0b10 },
       items: [
-        train(0),
-        { ...train(1), when: { known: ['row.hour'], ...WITHOUT_POSITION } },
+        train(0, 0, { notPhase: ['dwelling'] }),
+        train(1, 1, WITHOUT_POSITION),
+        // Once the train stands here, the line above is for the one after it.
+        train(1, 0, LEAVING),
+        ...coach(66, true),
+        ...coach(136, false),
+        band(208, 238, COMING),
+        {
+          kind: 'box',
+          text: '電車が到着します',
+          x: 216,
+          y: 67,
+          w: 216,
+          h: 27,
+          fill: '#000000',
+          when: COMING,
+        },
+        band(2, 444, LEAVING),
+        {
+          kind: 'box',
+          text: '電車が発車します',
+          x: 18,
+          y: 67,
+          w: 208,
+          h: 27,
+          fill: '#000000',
+          when: LEAVING,
+        },
+        {
+          kind: 'box',
+          text: 'Train Departing',
+          x: 252,
+          y: 67,
+          w: 182,
+          h: 27,
+          halfW: 12,
+          fill: '#000000',
+          when: LEAVING,
+        },
         ...dotted(51, WITHOUT_POSITION),
         ...position('here', 42, 173, WITH_POSITION),
         ...position('previous', 261, 401, WITH_POSITION),

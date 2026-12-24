@@ -43,6 +43,12 @@ export interface TrainFields {
 }
 
 /** One line of a header: its symbol, its name and where it goes. */
+export interface ThroughLine {
+  readonly letter: string;
+  readonly colorHex: string;
+  readonly inkHex: string;
+}
+
 export interface HeaderFields {
   readonly lineCode: string;
   readonly lineColorHex: string;
@@ -50,6 +56,8 @@ export interface HeaderFields {
   readonly direction: SignText;
   /** Second line of a direction that is set in two. */
   readonly direction2?: SignText;
+  /** Codes of the lines that trains run on to, drawn small under the line's own. */
+  readonly through?: readonly ThroughLine[];
   /** Next station and terminus, on boards that print the way there. */
   readonly next?: StationCode;
   readonly last?: StationCode;

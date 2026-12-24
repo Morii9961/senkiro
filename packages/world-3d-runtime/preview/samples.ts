@@ -100,6 +100,58 @@ const train = (
 export const BOARDS: readonly Sample[] = [
   {
     layout: jrWestLoopBoard,
+    note: '番号が左',
+    fields: {
+      left: '1',
+      header: {
+        lineCode: 'O',
+        lineColorHex: '#dd1f38',
+        line: { ja: '大阪環状線（内回り）', en: 'Ōsaka Loop Line' },
+        direction: {
+          ja: '西九条・新今宮・天王寺・ユニバーサルシティ・奈良・関西空港・和歌山',
+          en: 'Nishikujō, Shin-Imamiya, Tennōji, Universal-city, Nara, Kansai-airport, Wakayama',
+        },
+        through: [
+          { letter: 'P', colorHex: '#1b3f9c', inkHex: '#ffffff' },
+          { letter: 'Q', colorHex: '#17876d', inkHex: '#ffffff' },
+          { letter: 'R', colorHex: '#f39a1e', inkHex: '#101214' },
+          { letter: 'S', colorHex: '#1a57b0', inkHex: '#ffffff' },
+        ],
+      },
+      previous: { ja: '天満', en: 'Temma' },
+      earlier: { ja: '桜ノ宮', en: 'Sakuranomiya' },
+      rows: [
+        loopTrain('21', '54', {
+          type: { ja: '快速', en: 'Rapid' },
+          typeColour: AMBER,
+          mark: '△',
+          destination: { ja: '東岸和田', en: 'Higashi-\nKishiwada' },
+        }),
+        loopTrain('22', '02', {
+          destination: { ja: '西九条・新今宮', en: 'For Nishikujō\n・Shin-Imamiya' },
+          destinationWord: '方面',
+        }),
+        loopTrain('22', '09', {
+          type: { ja: '関空快速', en: 'Airport Rapid' },
+          typeColour: AMBER,
+          mark: '△',
+          destination: { ja: '関西空港', en: 'Kansai-airport' },
+        }),
+        loopTrain('22', '12', {
+          type: { ja: '区間快速', en: 'R.Rapid' },
+          typeColour: AMBER,
+          mark: '△',
+          destination: { ja: '奈良', en: 'Nara' },
+        }),
+        loopTrain('22', '20', {
+          destination: { ja: '西九条・新今宮', en: 'For Nishikujō\n・Shin-Imamiya' },
+          destinationWord: '方面',
+        }),
+      ],
+    },
+  },
+  {
+    layout: jrWestLoopBoard,
     fields: {
       right: '2',
       header: {
@@ -108,6 +160,8 @@ export const BOARDS: readonly Sample[] = [
         line: { ja: '大阪環状線（外回り）', en: 'Ōsaka Loop Line' },
         direction: { ja: '京橋・鶴橋', en: 'Kyōbashi, Tsuruhashi' },
       },
+      previous: { ja: '福島', en: 'Fukushima' },
+      earlier: { ja: '野田', en: 'Noda' },
       rows: [
         loopTrain('17', '33', viaKyobashi),
         loopTrain('17', '37', { destination: tennoji }),

@@ -19,6 +19,9 @@ export interface NeighbourFields {
 export interface NameSignFields extends NeighbourFields {
   /** Smaller first part of a name, such as a company or a province. */
   readonly namePrefix?: string;
+  /** Simplified Chinese and Korean names, for signs that carry them. */
+  readonly nameZh?: string;
+  readonly nameKo?: string;
   readonly left?: NeighbourFields;
   readonly right?: NeighbourFields;
   /** The side trains of this platform run towards. */

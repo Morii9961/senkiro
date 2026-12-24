@@ -809,10 +809,14 @@ const sapporoSubway = (() => {
   );
 })();
 
-/** Minatomirai Line: the terminus shares its board with the line it runs through to. */
+/**
+ * Minatomirai Line, read off a photograph of November 2025: a band with a white upper edge that
+ * stops short of every number. The terminus shares it with the line it runs through to.
+ */
 const minatomirai = (() => {
-  const W = 1530;
+  const W = 1740;
   const H = 500;
+  const GROUND = '#1c1b1b';
   const p = pen(W, H);
   const code = (
     field: string,
@@ -820,51 +824,88 @@ const minatomirai = (() => {
     x: number,
     r: number,
     when: SignWhen,
+    { corner = 0.14, letters = 0.5, weight = 500 } = {},
   ): SignItem[] => {
-    const known = { ...when, known: [...(when.known ?? []), `${field}.whole`] };
+    const known = { when: { ...when, known: [...(when.known ?? []), `${field}.whole`] } };
     const w = (r * H) / W;
-    const y = 0.585;
+    const y = 0.613;
     return [
-      p.rect(x - w, y - r, x + w, y + r, '#ffffff', { radius: r * 160, when: known }),
-      p.rect(x - w * 0.88, y - r * 0.88, x + w * 0.88, y + r * 0.88, colour, {
-        radius: r * 130,
-        when: known,
+      p.rect(x - w - 0.009, 0.53, x + w + 0.009, 0.7, GROUND, known),
+      p.rect(x - w, y - r, x + w, y + r, '#ffffff', { radius: r * H * 2 * corner, ...known }),
+      p.rect(x - w * 0.94, y - r * 0.94, x + w * 0.94, y + r * 0.94, colour, {
+        radius: r * H * 1.85 * corner,
+        ...known,
       }),
-      p.text(`{${field}.letters}`, x, y - r * 0.42, r * 0.68, '#ffffff', { when: known }),
-      p.text(`{${field}.digits}`, x, y + r * 0.36, r * 1.05, '#ffffff', { when: known }),
+      p.text(`{${field}.letters}`, x, y - r * 0.58, r * letters, '#ffffff', {
+        weight: 700,
+        ...known,
+      }),
+      p.text(`{${field}.digits}`, x, y + r * 0.32, r * 1.08, '#ffffff', { weight, ...known }),
     ];
   };
+  /** The other company's number is rounder and bolder. */
+  const other = { corner: 0.24, letters: 0.68, weight: 700 };
   const through = { known: ['lineColor2Hex'] };
+  const alone = { unknown: ['lineColor2Hex'] };
+  const latin = { room: 0.3 };
   return sign(
     'minatomirai',
     [W, H],
     1.6,
-    '#262220',
+    GROUND,
     [
-      p.text('{name.ja}', 0.5, 0.19, 0.25, '#ffffff', { gaps: [0, 0, 0.45, 0.15], room: 0.7 }),
-      p.text('{name.en}', 0.5, 0.395, 0.105, '#ffffff', { room: 0.7 }),
-      p.rect(0.01, 0.52, 0.99, 0.65, '$lineColorHex'),
-      p.rect(0.5, 0.52, 0.99, 0.65, '$lineColor2Hex', { when: through }),
-      ...code('code', '$lineColorHex', 0.5, 0.125, { unknown: ['lineColor2Hex'] }),
-      ...code('code', '$lineColorHex', 0.456, 0.125, through),
-      ...code('code2', '$lineColor2Hex', 0.546, 0.125, through),
-      p.text('{reading}', 0.5, 0.8, 0.115, '#ffffff', { room: 0.4 }),
+      p.text('{name.ja}', 0.5, 0.205, 0.255, '#ffffff', { gaps: [0, 0, 0.5, 0.2], room: 0.7 }),
+      p.text('{name.en}', 0.5, 0.41, 0.1, '#ffffff', {
+        room: 0.7,
+        when: { unknown: ['nameZh'] },
+      }),
+      p.text('{name.en}', 0.485, 0.41, 0.1, '#ffffff', {
+        ...latin,
+        align: 'right',
+        when: { known: ['nameZh'] },
+      }),
+      p.text('{nameZh}', 0.53, 0.41, 0.082, '#ffffff', {
+        room: 0.1,
+        when: { known: ['nameZh'] },
+      }),
+      p.text('{nameKo}', 0.62, 0.41, 0.082, '#ffffff', {
+        room: 0.13,
+        when: { known: ['nameKo'] },
+      }),
+      p.rect(0, 0.537, 1, 0.557, '#ffffff'),
+      p.rect(0, 0.557, 1, 0.695, '$lineColorHex'),
+      p.rect(0.5, 0.557, 1, 0.695, '$lineColor2Hex', { when: through }),
+      ...code('code', '$lineColorHex', 0.5, 0.14, alone),
+      ...code('code', '$lineColorHex', 0.449, 0.14, through),
+      ...code('code2', '$lineColor2Hex', 0.539, 0.14, through, other),
+      p.text('{reading}', 0.5, 0.86, 0.115, '#ffffff', { room: 0.28 }),
       ...both((side) => {
-        const own = { when: { known: [`${side}.name`] }, room: 0.26 } as const;
-        const x = at(side, 0.12);
+        const own = { when: { known: [`${side}.name`] }, room: 0.17 } as const;
+        const x = at(side, 0.1);
         return [
-          p.text(`{${side}.name.ja}`, x, 0.745, 0.115, '#ffffff', own),
-          p.text(`{${side}.name.en}`, x, 0.84, 0.075, '#ffffff', own),
-          ...p.arrow(at(side, 0.2), at(side, 0.255), 0.775, 0.15, 0.03, '#ffffff', next(side)),
-          ...code(`${side}.code`, '$lineColorHex', x, 0.09, {
-            ...next(side),
-            unknown: ['lineColor2Hex'],
-          }),
-          ...code(`${side}.code`, '$lineColor2Hex', x, 0.09, { ...next(side), ...through }),
+          p.text(`{${side}.name.ja}`, x, 0.8, 0.105, '#ffffff', own),
+          p.text(`{${side}.name.en}`, x, 0.915, 0.075, '#ffffff', own),
+          ...p.arrow(at(side, 0.202), at(side, 0.255), 0.845, 0.17, 0.036, '#ffffff', next(side)),
+          ...(side === 'left'
+            ? code('left.code', '$lineColorHex', 0.103, 0.105, next('left'))
+            : [
+                ...code('right.code', '$lineColorHex', 0.897, 0.105, {
+                  ...next('right'),
+                  ...alone,
+                }),
+                ...code(
+                  'right.code',
+                  '$lineColor2Hex',
+                  0.897,
+                  0.105,
+                  { ...next('right'), ...through },
+                  other,
+                ),
+              ]),
         ];
       }),
     ],
-    { colour: 0x4a4644, rimM: 0.03 },
+    { colour: 0x38383a, rimM: 0.02 },
   );
 })();
 

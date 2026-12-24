@@ -40,7 +40,6 @@ describe('board sources know no place', () => {
 
 /** Boards whose approach display no photograph shows: they keep their normal rows. */
 const NO_APPROACH_PHOTOGRAPH = new Set([
-  'osaka-metro',
   'minatomirai-left',
   'minatomirai-right',
   'nagoya-subway',

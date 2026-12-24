@@ -144,8 +144,8 @@ export const NAME_SIGNS: Readonly<Record<string, NameSignFields>> = {
     '横浜|よこはま|Yokohama|MM01',
     '新高島||Shin-takashima|MM02',
     '反町||Tammachi|TY20',
-    'right',
+    'left',
     '#1d50b4',
-    { code2: stationCode('TY21'), lineColor2Hex: '#d8203a' },
+    { code2: stationCode('TY21'), lineColor2Hex: '#d8203a', nameZh: '横滨', nameKo: '요코하마' },
   ),
 };
