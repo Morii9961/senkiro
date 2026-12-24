@@ -1,0 +1,5332 @@
+{
+  "series": "hankyu-9300",
+  "title": "Hankyu 9300 series, set 9304F as 8 cars in its original three-door semi-transverse layout",
+  "axes": "Metres. +X points towards car 1 (Osaka-umeda end) in every car, +Y up, +Z right, rail top Y=0. L is -Z.",
+  "provenance": {},
+  "mesh": {
+    "smoothAngleDeg": 38
+  },
+  "materials": {
+    "maroon": {
+      "paint": true,
+      "color": "53252a",
+      "metallic": 0.04,
+      "roughness": 0.34,
+      "clearcoat": 0.95,
+      "clearcoatRoughness": 0.05
+    },
+    "cream": {
+      "paint": true,
+      "color": "e6dcc6",
+      "metallic": 0.02,
+      "roughness": 0.4,
+      "clearcoat": 0.88,
+      "clearcoatRoughness": 0.07
+    },
+    "sash": {
+      "color": "d3d6d7",
+      "metallic": 0.55,
+      "roughness": 0.34
+    },
+    "champagne": {
+      "color": "aaa396",
+      "metallic": 0.72,
+      "roughness": 0.36
+    },
+    "lamp_plate": {
+      "color": "cfd8da",
+      "metallic": 0.05,
+      "roughness": 0.3
+    },
+    "lamp_dish": {
+      "color": "9ba6ab",
+      "metallic": 0.25,
+      "roughness": 0.32
+    },
+    "lamp_glass": {
+      "color": "dfe8ea",
+      "metallic": 0,
+      "roughness": 0.05,
+      "alpha": 0.16
+    },
+    "lens_dark": {
+      "color": "20262a",
+      "metallic": 0.3,
+      "roughness": 0.07
+    },
+    "head_low": {
+      "color": "f4f8ff",
+      "metallic": 0,
+      "roughness": 0.15,
+      "emission": 5
+    },
+    "tail": {
+      "color": "7d8a90",
+      "metallic": 0.15,
+      "roughness": 0.14
+    },
+    "kick": {
+      "color": "54404f",
+      "metallic": 0.25,
+      "roughness": 0.42
+    },
+    "skirt": {
+      "color": "a3a9ab",
+      "metallic": 0.12,
+      "roughness": 0.5
+    },
+    "coupler": {
+      "color": "4c4d4c",
+      "metallic": 0.45,
+      "roughness": 0.6
+    },
+    "mask": {
+      "color": "0a0c0f",
+      "metallic": 0.1,
+      "roughness": 0.08
+    },
+    "roof": {
+      "color": "6d7070",
+      "metallic": 0.1,
+      "roughness": 0.72
+    },
+    "hvac": {
+      "color": "b9bcb8",
+      "metallic": 0.25,
+      "roughness": 0.52
+    },
+    "seam_light": {
+      "color": "a49d8d",
+      "metallic": 0.1,
+      "roughness": 0.5
+    },
+    "seam_dark": {
+      "color": "2b3a2a",
+      "metallic": 0,
+      "roughness": 0.9
+    },
+    "insulator": {
+      "color": "dcdedb",
+      "metallic": 0,
+      "roughness": 0.3
+    },
+    "bogie": {
+      "color": "685a50",
+      "metallic": 0.18,
+      "roughness": 0.72
+    },
+    "bogie_light": {
+      "color": "8d7c6d",
+      "metallic": 0.12,
+      "roughness": 0.72
+    },
+    "wheel": {
+      "color": "594a41",
+      "metallic": 0.35,
+      "roughness": 0.62
+    },
+    "ladder": {
+      "color": "8f8d88",
+      "metallic": 0.3,
+      "roughness": 0.55
+    },
+    "roof_box": {
+      "color": "484c50",
+      "metallic": 0.3,
+      "roughness": 0.6
+    },
+    "service": {
+      "color": "6c5f55",
+      "metallic": 0.2,
+      "roughness": 0.68
+    },
+    "under_dark": {
+      "color": "3a3531",
+      "metallic": 0.2,
+      "roughness": 0.72
+    },
+    "graphite": {
+      "color": "35322f",
+      "metallic": 0.3,
+      "roughness": 0.62
+    },
+    "cast": {
+      "color": "5a534d",
+      "metallic": 0.4,
+      "roughness": 0.62
+    },
+    "decals": {
+      "color": "ffffff",
+      "metallic": 0,
+      "roughness": 0.4,
+      "texture": true,
+      "alphaClip": true,
+      "flatSpecular": true
+    },
+    "wood": {
+      "color": "ffffff",
+      "metallic": 0,
+      "roughness": 0.34,
+      "texture": true,
+      "uvScale": 0.55
+    },
+    "wood_dark": {
+      "color": "ffffff",
+      "metallic": 0,
+      "roughness": 0.34,
+      "texture": true,
+      "uvScale": 0.55
+    },
+    "post": {
+      "color": "3b2920",
+      "metallic": 0.02,
+      "roughness": 0.36
+    },
+    "velour": {
+      "color": "ffffff",
+      "metallic": 0,
+      "roughness": 0.96,
+      "texture": true,
+      "uvScale": 4
+    },
+    "velour_dot": {
+      "color": "ffffff",
+      "metallic": 0,
+      "roughness": 0.96,
+      "texture": true,
+      "uvScale": 4
+    },
+    "velour_priority": {
+      "color": "ffffff",
+      "metallic": 0,
+      "roughness": 0.96,
+      "texture": true,
+      "uvScale": 4
+    },
+    "headcloth": {
+      "color": "e9e6dc",
+      "metallic": 0,
+      "roughness": 0.92
+    },
+    "wood_light": {
+      "color": "b9834f",
+      "metallic": 0,
+      "roughness": 0.32,
+      "clearcoat": 0.4,
+      "clearcoatRoughness": 0.12
+    },
+    "chrome": {
+      "color": "e8ecee",
+      "metallic": 0.96,
+      "roughness": 0.13
+    },
+    "floor": {
+      "color": "ffffff",
+      "metallic": 0,
+      "roughness": 0.42,
+      "texture": true,
+      "uvScale": 1
+    },
+    "aisle": {
+      "color": "ffffff",
+      "metallic": 0,
+      "roughness": 0.42,
+      "texture": true
+    },
+    "ivory": {
+      "color": "eae5d8",
+      "metallic": 0.02,
+      "roughness": 0.42
+    },
+    "ceiling": {
+      "color": "f1f0ea",
+      "metallic": 0.02,
+      "roughness": 0.44
+    },
+    "cove_light": {
+      "color": "fff1d8",
+      "metallic": 0,
+      "roughness": 0.5,
+      "emission": 2.2
+    },
+    "lens": {
+      "color": "f7ead0",
+      "metallic": 0,
+      "roughness": 0.24,
+      "alpha": 0.72
+    },
+    "lamp": {
+      "color": "fff0d6",
+      "metallic": 0,
+      "roughness": 0.5,
+      "emission": 3.2
+    },
+    "lens_rim": {
+      "color": "ddd7c8",
+      "metallic": 0.1,
+      "roughness": 0.4
+    },
+    "vane": {
+      "color": "dadcda",
+      "metallic": 0.5,
+      "roughness": 0.36
+    },
+    "speckle": {
+      "color": "8f8a80",
+      "metallic": 0.1,
+      "roughness": 0.8
+    },
+    "belt": {
+      "color": "77797a",
+      "metallic": 0,
+      "roughness": 0.8
+    },
+    "strap": {
+      "color": "ebe5d2",
+      "metallic": 0,
+      "roughness": 0.38
+    },
+    "blind": {
+      "color": "c9cdc6",
+      "metallic": 0,
+      "roughness": 0.86
+    },
+    "glass_door": {
+      "color": "20302f",
+      "metallic": 0.1,
+      "roughness": 0.06,
+      "alpha": 0.3
+    },
+    "cabwall": {
+      "color": "a97f58",
+      "metallic": 0,
+      "roughness": 0.45
+    },
+    "skirting": {
+      "color": "8e8a83",
+      "metallic": 0.5,
+      "roughness": 0.45
+    },
+    "amber": {
+      "color": "d8b04a",
+      "metallic": 0.05,
+      "roughness": 0.45
+    },
+    "poster1": {
+      "color": "ffffff",
+      "metallic": 0,
+      "roughness": 0.55,
+      "texture": true
+    },
+    "poster2": {
+      "color": "ffffff",
+      "metallic": 0,
+      "roughness": 0.55,
+      "texture": true
+    },
+    "poster3": {
+      "color": "ffffff",
+      "metallic": 0,
+      "roughness": 0.55,
+      "texture": true
+    },
+    "side_type": {
+      "color": "ffffff",
+      "metallic": 0,
+      "roughness": 0.42,
+      "emission": 1.5,
+      "texture": true,
+      "flatSpecular": true
+    },
+    "side_dest": {
+      "color": "ffffff",
+      "metallic": 0,
+      "roughness": 0.42,
+      "emission": 1.5,
+      "texture": true,
+      "flatSpecular": true
+    },
+    "front_type": {
+      "color": "ffffff",
+      "metallic": 0,
+      "roughness": 0.42,
+      "emission": 1.5,
+      "texture": true,
+      "flatSpecular": true
+    },
+    "front_dest": {
+      "color": "ffffff",
+      "metallic": 0,
+      "roughness": 0.42,
+      "emission": 1.5,
+      "texture": true,
+      "flatSpecular": true
+    },
+    "lcd_info": {
+      "color": "ffffff",
+      "metallic": 0,
+      "roughness": 0.25,
+      "emission": 0.9,
+      "texture": true
+    },
+    "lcd_ad": {
+      "color": "ffffff",
+      "metallic": 0,
+      "roughness": 0.25,
+      "emission": 0.9,
+      "texture": true
+    }
+  },
+  "defaults": {
+    "body": {
+      "rear": -9.1485,
+      "width": 2.78,
+      "inset": 0.0795,
+      "wall": [0.93, 3.25],
+      "glazing": {
+        "z": 1.4698,
+        "frame": {
+          "material": "sash",
+          "w": 0.031,
+          "t": 0.0045,
+          "seal": 0.008,
+          "inner": "alloy"
+        }
+      },
+      "skin": {
+        "z": 1.467,
+        "t": 0.005
+      },
+      "lining": {
+        "material": "wood",
+        "z": 1.367,
+        "t": 0.034,
+        "low": 1.13
+      },
+      "finishes": {
+        "main": [["maroon", 0.93, 3.25]]
+      },
+      "beads": {
+        "main": []
+      },
+      "slabs": [
+        ["graphite", 1.028, 0.17, 2.6, 0.03],
+        ["floor", 1.122, 0.014, 2.66, 0],
+        ["ceiling", 3.5, 0.02, 1.5, 0]
+      ],
+      "eave": [
+        [3.25, 1.4681],
+        [3.335, 1.4465],
+        [3.41, 1.3795],
+        [3.475, 1.18511],
+        [3.565, 0.93],
+        [3.6, 0.8]
+      ],
+      "eaveSkin": "cream",
+      "crown": {
+        "y": 3.66,
+        "drop": 0.06,
+        "half": 0.8
+      },
+      "roofInner": [[3.25, 1.35], [3.32, 1.32], [3.43, 1.08], [3.54, 0.8], [3.58, 0.2]],
+      "rails": [["graphite", 0.99, 1.36, 0.1, 0.1, 0.01]],
+      "sills": []
+    },
+    "doors": {
+      "kind": "double",
+      "leaf": 0.65,
+      "height": 1.85,
+      "centerY": 2.0625,
+      "recess": 0.032,
+      "trim": false,
+      "glass": {
+        "w": 0.492,
+        "h": 1.022,
+        "y": 2.356,
+        "r": 0.065,
+        "frame": {
+          "material": "sash",
+          "w": 0.024,
+          "t": 0.004,
+          "seal": 0.007
+        },
+        "inside": {
+          "material": "alloy",
+          "w": 0.02
+        }
+      },
+      "skin": {
+        "material": "maroon",
+        "uv": "none"
+      },
+      "core": "alloy",
+      "inner": "wood_dark",
+      "corner": "maroon",
+      "strips": [["cream", 0.3, 2.0625, 0.026, 1.836]],
+      "leafLabels": [],
+      "kick": {
+        "y1": 1.27,
+        "material": "inox"
+      },
+      "frame": "painted",
+      "opening": [0.65, 2.985, 1.125, 0.072],
+      "openingR": 0.085,
+      "jambMaterial": "maroon",
+      "sill": {
+        "material": "sash",
+        "y": 1.108,
+        "w": 1.24,
+        "h": 0.032,
+        "t": 0.01
+      },
+      "portal": "plain",
+      "floor": 1.143,
+      "threshold": [1.262, 1.386],
+      "warning": {
+        "material": "amber",
+        "z": 1.225,
+        "w": 0.055
+      },
+      "post": {
+        "material": "post",
+        "w": 0.075,
+        "z": 1.335,
+        "d": 0.04,
+        "r": 0.01
+      },
+      "header": {
+        "bottom": 2.975,
+        "w": 1.53,
+        "material": "wood_dark",
+        "section": [[2.975, 1.384], [2.975, 1.3], [3.01, 1.285], [3.29, 1.285], [3.29, 1.384]],
+        "strips": [["alloy", 2.99, 1.29, 0.02, 0.024]],
+        "housings": [
+          {
+            "node": "saloon_lcd_right",
+            "material": "lcd_info",
+            "shell": "ivory",
+            "dx": 0.185,
+            "w": 0.32,
+            "h": 0.24,
+            "y": 3.135,
+            "z": 1.115,
+            "tilt": 0.2,
+            "frame": 0.022,
+            "depth": 0.01,
+            "back": 0.15
+          },
+          {
+            "node": "saloon_lcd_left",
+            "material": "lcd_ad",
+            "shell": "ivory",
+            "dx": -0.185,
+            "w": 0.32,
+            "h": 0.24,
+            "y": 3.135,
+            "z": 1.115,
+            "tilt": 0.2,
+            "frame": 0.022,
+            "depth": 0.01,
+            "back": 0.15
+          }
+        ]
+      }
+    },
+    "sideSign": [
+      {
+        "x": {
+          "L": [3.59],
+          "R": [-3.59]
+        },
+        "y": 3.095,
+        "z": 1.4712,
+        "w": 0.56,
+        "h": 0.16,
+        "r": 0.045,
+        "material": "side_type",
+        "node": "sign_type_side_"
+      },
+      {
+        "x": {
+          "L": [2.12],
+          "R": [-2.12]
+        },
+        "y": 3.095,
+        "z": 1.4712,
+        "w": 0.56,
+        "h": 0.16,
+        "r": 0.045,
+        "material": "side_dest",
+        "node": "sign_dest_side_"
+      }
+    ],
+    "gangway": {
+      "lining": "wood_dark",
+      "outer": "maroon",
+      "frame": true,
+      "endPlate": "maroon",
+      "lintel": [3.2, 1.36, 3.235],
+      "bulkhead": [2.165, 2.11, 0.985, 0.95],
+      "window": {
+        "z": 0.84,
+        "y": 2.385,
+        "w": 0.5,
+        "h": 0.9,
+        "r": 0.07,
+        "frame": "sash"
+      },
+      "fittings": []
+    },
+    "bogies": {
+      "type": "bolster",
+      "centers": [-6.35, 6.35],
+      "wheelbase": 2.1,
+      "wheel": 0.86,
+      "gauge": 1.435,
+      "frameZ": 1.02,
+      "linkSide": "outer",
+      "bracket": "bogie_light",
+      "wheelMaterial": "wheel"
+    },
+    "hvac": [
+      {
+        "type": "vault",
+        "node": "hvac_front",
+        "x": 2.775,
+        "length": 3.53,
+        "half": 0.82,
+        "spring": 3.74,
+        "crest": 3.985,
+        "base": 3.6,
+        "material": "hvac",
+        "taper": 0.05,
+        "plates": [[-1.7, -0.72, "hvac"], [-0.66, 0.84, "hvac"], [0.9, 1.7, "hvac"]],
+        "plateIn": 0.06,
+        "grids": [
+          {
+            "x": 0.09,
+            "w": 1.3,
+            "z": [0.36, 0.7],
+            "cols": 26,
+            "rows": 9
+          },
+          {
+            "x": -1.21,
+            "w": 0.8,
+            "z": [0.3, 0.66],
+            "cols": 16,
+            "rows": 8
+          }
+        ],
+        "seams": [-0.69, 0.87],
+        "lugs": [-1.5, -0.5, 0.5, 1.5]
+      },
+      {
+        "type": "vault",
+        "node": "hvac_rear",
+        "x": -2.747,
+        "length": 3.53,
+        "half": 0.82,
+        "spring": 3.74,
+        "crest": 3.985,
+        "base": 3.6,
+        "material": "hvac",
+        "taper": 0.05,
+        "plates": [[0.72, 1.7, "hvac"], [-0.84, 0.66, "hvac"], [-1.7, -0.9, "hvac"]],
+        "plateIn": 0.06,
+        "grids": [
+          {
+            "x": -0.09,
+            "w": 1.3,
+            "z": [0.36, 0.7],
+            "cols": 26,
+            "rows": 9
+          },
+          {
+            "x": 1.21,
+            "w": 0.8,
+            "z": [0.3, 0.66],
+            "cols": 16,
+            "rows": 8
+          }
+        ],
+        "seams": [0.69, -0.87],
+        "lugs": [-1.5, -0.5, 0.5, 1.5]
+      }
+    ],
+    "couplingLength": 18.9
+  },
+  "cars": {
+    "lead": {
+      "file": "lead.glb",
+      "number": "9304",
+      "position": 1,
+      "sides": {
+        "L": [
+          {
+            "from": -9.1485,
+            "to": -6.34,
+            "panes": [
+              {
+                "x": -7.98,
+                "w": 1.802,
+                "y": 2.354,
+                "h": 1.046,
+                "r": 0.075,
+                "bars": [[0, 0.03, 0.018, "alloy"]],
+                "blinds": [[-0.46, 0.86, 0.3]],
+                "blindZ": 1.3945
+              }
+            ]
+          },
+          {
+            "from": -6.34,
+            "to": -5.04,
+            "panes": [
+              {
+                "x": -5.69,
+                "w": 1.2999,
+                "y": 2.06,
+                "h": 1.85,
+                "r": 0.02,
+                "open": true
+              }
+            ]
+          },
+          {
+            "from": -5.04,
+            "to": -0.65,
+            "panes": [
+              {
+                "x": -2.845,
+                "w": 2.882,
+                "y": 2.354,
+                "h": 1.046,
+                "r": 0.075,
+                "bars": [
+                  [0, 0.068, 0.016, "frit"],
+                  [-0.722, 0.016, 0.03, "alloy"],
+                  [0.722, 0.016, 0.03, "alloy"]
+                ],
+                "blinds": [[-1.08, 0.69, 0.75], [-0.36, 0.69, 0.75], [1.08, 0.69, 0.52]],
+                "blindZ": 1.3945
+              }
+            ]
+          },
+          {
+            "from": -0.65,
+            "to": 0.65,
+            "panes": [
+              {
+                "x": 0,
+                "w": 1.2999,
+                "y": 2.06,
+                "h": 1.85,
+                "r": 0.02,
+                "open": true
+              }
+            ]
+          },
+          {
+            "from": 0.65,
+            "to": 5.04,
+            "panes": [
+              {
+                "x": 2.845,
+                "w": 2.882,
+                "y": 2.354,
+                "h": 1.046,
+                "r": 0.075,
+                "bars": [
+                  [0, 0.068, 0.016, "frit"],
+                  [-0.722, 0.016, 0.03, "alloy"],
+                  [0.722, 0.016, 0.03, "alloy"]
+                ],
+                "blinds": [
+                  [-1.08, 0.69, 0.86],
+                  [-0.36, 0.69, 0.93],
+                  [0.36, 0.69, 0.95],
+                  [1.08, 0.69, 0.6]
+                ],
+                "blindZ": 1.3945
+              }
+            ]
+          },
+          {
+            "from": 5.04,
+            "to": 6.34,
+            "panes": [
+              {
+                "x": 5.69,
+                "w": 1.2999,
+                "y": 2.06,
+                "h": 1.85,
+                "r": 0.02,
+                "open": true
+              }
+            ]
+          },
+          {
+            "from": 6.34,
+            "to": 7.95,
+            "panes": [
+              {
+                "x": 7.35,
+                "w": 0.502,
+                "y": 2.354,
+                "h": 1.046,
+                "r": 0.075,
+                "blinds": [],
+                "blindZ": 1.3945
+              }
+            ]
+          },
+          {
+            "from": 7.95,
+            "to": 8.9,
+            "panes": [
+              {
+                "x": 8.232,
+                "w": 0.402,
+                "y": 2.43,
+                "h": 0.846,
+                "r": 0.055,
+                "trim": false,
+                "tint": "cab_glass"
+              }
+            ],
+            "lining": "cabwall"
+          }
+        ],
+        "R": [
+          {
+            "from": -9.1485,
+            "to": -6.34,
+            "panes": [
+              {
+                "x": -7.98,
+                "w": 1.802,
+                "y": 2.354,
+                "h": 1.046,
+                "r": 0.075,
+                "bars": [[0, 0.03, 0.018, "alloy"]],
+                "blinds": [[0.46, 0.86, 0.26]],
+                "blindZ": 1.3945
+              }
+            ]
+          },
+          {
+            "from": -6.34,
+            "to": -5.04,
+            "panes": [
+              {
+                "x": -5.69,
+                "w": 1.2999,
+                "y": 2.06,
+                "h": 1.85,
+                "r": 0.02,
+                "open": true
+              }
+            ]
+          },
+          {
+            "from": -5.04,
+            "to": -0.65,
+            "panes": [
+              {
+                "x": -2.845,
+                "w": 2.882,
+                "y": 2.354,
+                "h": 1.046,
+                "r": 0.075,
+                "bars": [
+                  [0, 0.068, 0.016, "frit"],
+                  [-0.722, 0.016, 0.03, "alloy"],
+                  [0.722, 0.016, 0.03, "alloy"]
+                ],
+                "blinds": [[-0.36, 0.69, 0.98], [0.36, 0.69, 0.6]],
+                "blindZ": 1.3945
+              }
+            ]
+          },
+          {
+            "from": -0.65,
+            "to": 0.65,
+            "panes": [
+              {
+                "x": 0,
+                "w": 1.2999,
+                "y": 2.06,
+                "h": 1.85,
+                "r": 0.02,
+                "open": true
+              }
+            ]
+          },
+          {
+            "from": 0.65,
+            "to": 5.04,
+            "panes": [
+              {
+                "x": 2.845,
+                "w": 2.882,
+                "y": 2.354,
+                "h": 1.046,
+                "r": 0.075,
+                "bars": [
+                  [0, 0.068, 0.016, "frit"],
+                  [-0.722, 0.016, 0.03, "alloy"],
+                  [0.722, 0.016, 0.03, "alloy"]
+                ],
+                "blinds": [[1.08, 0.69, 0.32], [-1.08, 0.69, 0.55]],
+                "blindZ": 1.3945
+              }
+            ]
+          },
+          {
+            "from": 5.04,
+            "to": 6.34,
+            "panes": [
+              {
+                "x": 5.69,
+                "w": 1.2999,
+                "y": 2.06,
+                "h": 1.85,
+                "r": 0.02,
+                "open": true
+              }
+            ]
+          },
+          {
+            "from": 6.34,
+            "to": 7.95,
+            "panes": [
+              {
+                "x": 7.35,
+                "w": 0.502,
+                "y": 2.354,
+                "h": 1.046,
+                "r": 0.075,
+                "blinds": [],
+                "blindZ": 1.3945
+              }
+            ]
+          },
+          {
+            "from": 7.95,
+            "to": 8.9,
+            "panes": [
+              {
+                "x": 8.232,
+                "w": 0.402,
+                "y": 2.43,
+                "h": 0.846,
+                "r": 0.055,
+                "trim": false,
+                "tint": "cab_glass"
+              }
+            ],
+            "lining": "cabwall"
+          }
+        ]
+      },
+      "body": {
+        "front": 8.9
+      },
+      "doors": {
+        "x": [5.69, 0, -5.69]
+      },
+      "nose": {
+        "plan": [
+          [0, 9.205],
+          [0.22, 9.205],
+          [0.44, 9.203],
+          [0.7, 9.17],
+          [1.0, 9.102],
+          [1.22, 9.02],
+          [1.32, 8.968],
+          [1.372, 8.925],
+          [1.39, 8.89]
+        ],
+        "foot": 0.93,
+        "roofEnd": 8.05,
+        "brow": [
+          [0.435, 3.491],
+          [0.6, 3.483],
+          [0.8, 3.46],
+          [0.97, 3.409],
+          [1.12, 3.338],
+          [1.24, 3.268],
+          [1.33, 3.248],
+          [1.39, 3.248]
+        ],
+        "surround": {
+          "half": 0.435,
+          "foot": 1.052,
+          "lift": 0.01,
+          "arch": [[0, 3.678], [0.16, 3.674], [0.298, 3.656], [0.382, 3.581], [0.435, 3.491]]
+        },
+        "lampPanel": {
+          "w": 0.618,
+          "h": 0.292,
+          "y": 3.463,
+          "r": 0.055,
+          "bow": 0.022,
+          "frame": 0.028,
+          "gap": 0.014,
+          "dish": [0.139, 0.188, 0.132],
+          "lens": [0.1765, 0.1015]
+        },
+        "gutter": {
+          "y": 3.154,
+          "drop": 0.07,
+          "half": 0.387
+        },
+        "door": {
+          "half": 0.374,
+          "y0": 1.157,
+          "y1": 3.084,
+          "window": [0.588, 1.212, 2.358, -0.006],
+          "hinges": [2.836, 2.106, 1.388],
+          "handle": [0.3235, 1.848],
+          "kick": [1.171, 1.264],
+          "tread": [0.045, 0.105],
+          "cover": [-0.004, 1.696, 0.1, 0.094]
+        },
+        "window": {
+          "outline": [
+            [0.452, 1.941, 0.05],
+            [1.254, 1.941, 0.05],
+            [1.254, 3.298, 0.23],
+            [0.86, 3.414, 0.5],
+            [0.452, 3.443, 0.042]
+          ],
+          "frame": [0.027, 0.009],
+          "clear": 2.859
+        },
+        "cluster": {
+          "z": 0.8365,
+          "y": 1.454,
+          "recess": [0.479, 0.258],
+          "shift": 0.006,
+          "frame": [0.42, 0.181],
+          "lens": [0.153, 0.1, 0.003]
+        },
+        "signs": [
+          {
+            "node": "sign_dest_front",
+            "material": "front_dest",
+            "z": 0.845,
+            "y": 3.071,
+            "w": 0.53,
+            "h": 0.24,
+            "r": 0.048
+          },
+          {
+            "node": "sign_type_front",
+            "material": "front_type",
+            "z": -0.862,
+            "y": 3.071,
+            "w": 0.53,
+            "h": 0.24,
+            "r": 0.03
+          }
+        ],
+        "grab": {
+          "z": [0.519, 1.187],
+          "y": 1.846,
+          "out": 0.045
+        },
+        "step": {
+          "z": [0.576, 1.174],
+          "y": [1.052, 1.1],
+          "out": 0.055
+        },
+        "number": {
+          "z": 0.857,
+          "y": 1.712,
+          "w": 0.492,
+          "h": 0.191,
+          "rect": [0, 0, 1024, 326]
+        },
+        "wipers": [
+          {
+            "name": "center",
+            "pivot": [0.012, 2.981],
+            "tip": [-0.225, 2.596],
+            "blade": [[-0.226, 2.831], [-0.236, 2.386]],
+            "out": 0.038
+          },
+          {
+            "name": "driver",
+            "pivot": [-0.868, 1.888],
+            "tip": [-0.597, 2.326],
+            "blade": [[-0.588, 2.616], [-0.578, 2.056]],
+            "out": 0.046
+          }
+        ],
+        "dome": {
+          "front": [[0, 3.678], [0.16, 3.674], [0.298, 3.656], [0.382, 3.581], [0.435, 3.491]],
+          "rear": [
+            [0, 3.965],
+            [0.25, 3.95],
+            [0.445, 3.895],
+            [0.676, 3.8],
+            [0.775, 3.715],
+            [0.8, 3.66]
+          ],
+          "run": 0.55,
+          "shoulder": [
+            [3.66, 0.8],
+            [3.635, 0.9],
+            [3.58, 1.0],
+            [3.505, 1.1],
+            [3.475, 1.14],
+            [3.41, 1.3],
+            [3.335, 1.367],
+            [3.25, 1.389]
+          ],
+          "cover": {
+            "x0": 8.36,
+            "x1": 7.97,
+            "section": [[3.5, 1.105], [3.6, 1.052], [3.72, 0.968], [3.775, 0.898], [3.797, 0.852]],
+            "dots": [8.6]
+          },
+          "well": {
+            "x": 8.62,
+            "r": 0.235,
+            "deep": 0.085
+          },
+          "fin": {
+            "x0": 8.5,
+            "x1": 8.74,
+            "top": 3.935,
+            "t": 0.04,
+            "material": "roof"
+          }
+        },
+        "skirt": {
+          "x": 8.92,
+          "lip": 9.2,
+          "top": 0.94,
+          "fold": 0.4,
+          "bottom": 0.186,
+          "outerTop": 1.244,
+          "outerBottom": 1.082,
+          "inner": 0.62,
+          "sweep": 0.1,
+          "bar": 0.329,
+          "rear": [8.435, 8.83]
+        },
+        "coupler": {
+          "face": 9.45,
+          "y": 0.772,
+          "beam": 0.594,
+          "electric": {
+            "dx": 0.02,
+            "y": 0.505
+          }
+        },
+        "ladders": [
+          {
+            "x": 8.23,
+            "w": 0.235,
+            "y0": 0.285,
+            "y1": 0.93,
+            "z": 1.21,
+            "rungs": 4
+          }
+        ]
+      },
+      "crewDoor": {
+        "type": "painted",
+        "x": 8.232,
+        "w": 0.49,
+        "y0": 1.15,
+        "y1": 2.985,
+        "rails": [1.41, 2.45],
+        "railX": 0.014,
+        "railOut": 0.045,
+        "rail": "sash",
+        "handle": [-0.175, 1.92],
+        "sill": "sash",
+        "steps": []
+      },
+      "decals": [
+        {
+          "sides": "L",
+          "x": 2.85,
+          "y": 1.38,
+          "w": 0.75,
+          "h": 0.2388,
+          "rect": [0, 0, 1024, 326],
+          "z": 1.4704,
+          "material": "decals"
+        },
+        {
+          "sides": "R",
+          "x": -2.85,
+          "y": 1.38,
+          "w": 0.75,
+          "h": 0.2388,
+          "rect": [0, 0, 1024, 326],
+          "z": 1.4704,
+          "material": "decals"
+        },
+        {
+          "sides": "L",
+          "x": -8.52,
+          "y": 3.08,
+          "w": 0.568,
+          "h": 0.181,
+          "rect": [0, 0, 1024, 326],
+          "z": 1.4704,
+          "material": "decals"
+        },
+        {
+          "sides": "R",
+          "x": -8.52,
+          "y": 3.08,
+          "w": 0.568,
+          "h": 0.181,
+          "rect": [0, 0, 1024, 326],
+          "z": 1.4704,
+          "material": "decals"
+        },
+        {
+          "sides": "LR",
+          "x": 7.86,
+          "y": 0.985,
+          "w": 0.09,
+          "h": 0.08,
+          "rect": [1040, 700, 180, 160],
+          "z": 1.4704,
+          "material": "decals"
+        },
+        {
+          "sides": "LR",
+          "x": 6.43,
+          "y": 2.7,
+          "w": 0.11,
+          "h": 0.11,
+          "rect": [1240, 700, 160, 160],
+          "z": 1.4704,
+          "material": "decals"
+        },
+        {
+          "sides": "LR",
+          "x": -6.43,
+          "y": 2.7,
+          "w": 0.11,
+          "h": 0.11,
+          "rect": [1240, 700, 160, 160],
+          "z": 1.4704,
+          "material": "decals"
+        }
+      ],
+      "fittings": [
+        {
+          "type": "pilot",
+          "sides": "L",
+          "x": [-2.1, -3.55],
+          "y": 3.1,
+          "k": "frit"
+        },
+        {
+          "type": "pilot",
+          "sides": "R",
+          "x": [2.1, 3.55],
+          "y": 3.1,
+          "k": "frit"
+        }
+      ],
+      "saloon": {
+        "kit": "transverse",
+        "floorY": 1.15,
+        "wallZ": 1.2705,
+        "seat": {
+          "width": 0.9,
+          "wallGap": 0.018,
+          "depth": 0.46,
+          "height": 0.42,
+          "backTop": 0.84,
+          "backT": 0.085,
+          "lean": 0.125,
+          "edge": 0.075,
+          "middle": 0.095,
+          "plain": "velour",
+          "pattern": "velour_dot",
+          "uv": 4,
+          "rest": {
+            "top": 1.075,
+            "w": 0.37,
+            "t": 0.085,
+            "cover": 0.3,
+            "material": "headcloth"
+          },
+          "arm": {
+            "panel": [[-0.2, 0.2], [0.19, 0.2], [0.235, 0.6], [-0.265, 0.6]],
+            "t": 0.036,
+            "band": "inox",
+            "cap": "wood_light",
+            "capL": 0.43,
+            "capX": -0.015,
+            "tilt": 0
+          },
+          "handle": {
+            "material": "chrome",
+            "r": 0.0115
+          },
+          "board": {
+            "material": "wood",
+            "bottom": 0.06,
+            "top": 1.13,
+            "w": 0.93,
+            "t": 0.03,
+            "wing": 0.16,
+            "r": 0.1,
+            "pad": {
+              "y": 0.86,
+              "h": 0.15,
+              "t": 0.03,
+              "from": 0.1,
+              "to": 0.84,
+              "material": "velour"
+            },
+            "rail": {
+              "material": "chrome",
+              "y": 1.02,
+              "r": 0.0135,
+              "in": 0.05,
+              "bend": 0.07
+            }
+          },
+          "pedestal": {
+            "material": "inox",
+            "r": 0.05,
+            "at": 0.47
+          }
+        },
+        "rows": [
+          {
+            "x": 4.27,
+            "dir": -1,
+            "board": true
+          },
+          {
+            "x": 3.32,
+            "dir": 1
+          },
+          {
+            "x": 2.37,
+            "dir": 1
+          },
+          {
+            "x": 1.42,
+            "dir": 1,
+            "board": true
+          },
+          {
+            "x": -1.42,
+            "dir": -1,
+            "board": true
+          },
+          {
+            "x": -2.37,
+            "dir": 1
+          },
+          {
+            "x": -3.32,
+            "dir": 1
+          },
+          {
+            "x": -4.27,
+            "dir": 1,
+            "board": true
+          }
+        ],
+        "bench": {
+          "pitch": 0.48,
+          "height": 0.42,
+          "depth": 0.47,
+          "backTop": 0.86,
+          "material": "velour",
+          "uv": 4,
+          "edge": 0.022,
+          "under": "graphite",
+          "casing": {
+            "material": "skirting",
+            "h": 0.3,
+            "d": 0.36
+          },
+          "end": {
+            "bottom": 0.2,
+            "top": 0.66,
+            "depth": 0.47,
+            "t": 0.034,
+            "frame": "inox",
+            "bow": {
+              "y": 1.02,
+              "r": 0.0125
+            }
+          }
+        },
+        "benches": [
+          {
+            "side": "L",
+            "from": -8.98,
+            "seats": 4,
+            "arms": "front"
+          },
+          {
+            "side": "R",
+            "from": -8.98,
+            "seats": 3,
+            "arms": "both"
+          }
+        ],
+        "floor": {
+          "from": -9.02,
+          "to": 7.7,
+          "uv": 1.0,
+          "patches": [
+            {
+              "rect": [-9.02, -0.33, 7.7, 0.33],
+              "material": "aisle",
+              "uv": 1.5151515151515151
+            }
+          ],
+          "skirting": {
+            "material": "skirting",
+            "h": 0.1,
+            "cove": true
+          },
+          "skirtSpans": [[-9.02, -6.44], [-4.94, -0.75], [0.75, 4.94], [6.44, 7.7]]
+        },
+        "cornice": {
+          "material": "ivory",
+          "section": [
+            [2.975, 1.268],
+            [2.982, 1.1],
+            [3.01, 1.02],
+            [3.08, 0.975],
+            [3.18, 0.965],
+            [3.27, 0.985],
+            [3.3, 1.02]
+          ],
+          "steps": 4
+        },
+        "ceiling": {
+          "from": -9.02,
+          "to": 7.7,
+          "panels": 9,
+          "cove": [[3.3, 1.02], [3.345, 1.1], [3.4, 1.06], [3.44, 0.95], [3.455, 0.84]],
+          "coveMaterial": "ceiling",
+          "glow": {
+            "y": 3.315,
+            "z": 1.075,
+            "w": 0.035,
+            "h": 0.022
+          },
+          "lens": {
+            "x": [
+              -8.4341, -7.4624, -6.4906, -5.5188, -4.5471, -3.5753, -2.6035, -1.6318, -0.66, 0.3118,
+              1.2835, 2.2553, 3.2271, 4.1988, 5.1706, 6.1424, 7.1141
+            ],
+            "w": 0.38,
+            "d": 0.2,
+            "y": 3.325,
+            "z": 0.985,
+            "rise": 0.1,
+            "sag": 0.02
+          },
+          "edge": 0.84,
+          "slot": 0.5,
+          "duct": 0.23,
+          "y": 3.455,
+          "vanes": 9
+        },
+        "rack": {
+          "y": 1.72,
+          "front": 0.93,
+          "t": 0.028,
+          "cheek": 0.13,
+          "material": "ivory"
+        },
+        "racks": [
+          [-8.969999999999999, -6.49, "LR"],
+          [-4.890000000000001, -0.8, "LR"],
+          [0.8, 4.890000000000001, "LR"],
+          [6.49, 7.65, "LR"]
+        ],
+        "straps": {
+          "y": 1.93,
+          "z": 0.72,
+          "spans": [[-8.87, 7.55]],
+          "pitch": 0.3,
+          "drop": 0.13,
+          "ring": 0.052,
+          "hang": 0.33,
+          "r": 0.0145
+        },
+        "hangers": [
+          {
+            "x": -7.6,
+            "y": 2.24,
+            "w": 0.515,
+            "h": 0.364,
+            "materials": ["poster1", "poster2"]
+          },
+          {
+            "x": -4.27,
+            "y": 2.24,
+            "w": 0.515,
+            "h": 0.364,
+            "materials": ["poster3", "poster1"]
+          },
+          {
+            "x": -1.42,
+            "y": 2.24,
+            "w": 0.515,
+            "h": 0.364,
+            "materials": ["poster2", "poster3"]
+          },
+          {
+            "x": 1.42,
+            "y": 2.24,
+            "w": 0.515,
+            "h": 0.364,
+            "materials": ["poster1", "poster3"]
+          },
+          {
+            "x": 4.27,
+            "y": 2.24,
+            "w": 0.515,
+            "h": 0.364,
+            "materials": ["poster2", "poster1"]
+          }
+        ],
+        "frames": [],
+        "trim": {
+          "w": 0.03,
+          "low": 0.62,
+          "joints": []
+        },
+        "poles": [
+          {
+            "x": -6.41,
+            "out": 0.075,
+            "y0": 0.92,
+            "y1": 1.8
+          },
+          {
+            "x": -4.970000000000001,
+            "out": 0.075,
+            "y0": 0.92,
+            "y1": 1.8
+          },
+          {
+            "x": -0.72,
+            "out": 0.075,
+            "y0": 0.92,
+            "y1": 1.8
+          },
+          {
+            "x": 0.72,
+            "out": 0.075,
+            "y0": 0.92,
+            "y1": 1.8
+          },
+          {
+            "x": 4.970000000000001,
+            "out": 0.075,
+            "y0": 0.92,
+            "y1": 1.8
+          },
+          {
+            "x": 6.41,
+            "out": 0.075,
+            "y0": 0.92,
+            "y1": 1.8
+          }
+        ],
+        "ends": [
+          {
+            "end": -1,
+            "depth": 0.13,
+            "material": "wood_dark",
+            "half": 0.36,
+            "top": 2.33,
+            "doorTop": 1.9,
+            "window": {
+              "z": 0.84,
+              "y": 1.235,
+              "w": 0.5,
+              "h": 0.9
+            },
+            "leaf": {
+              "w": 0.4,
+              "h": 1.42,
+              "y": 1.02,
+              "r": 0.07
+            }
+          }
+        ]
+      },
+      "bogies": {
+        "motors": true
+      },
+      "underfloor": {
+        "cabinets": {
+          "L": [
+            [3.875, 1.29, 0.68, 0.8, 1, "sealed", "under_dark"],
+            [2.795, 0.49, 0.67, 1.2, 1, "sealed", "service"],
+            [2.415, 0.17, 0.16, 1.16, 1, "sealed", "service"],
+            [1.015, 0.95, 0.67, 1.2, 1, "sealed", "service"],
+            [0.4, 0.26, 0.66, 1.19, 1, "sealed", "service"],
+            [-1.315, 0.99, 0.64, 1.2, 1, "sealed", "service"],
+            [-1.94, 0.22, 0.64, 0.9, 1, "sealed", "under_dark"],
+            [-2.205, 0.27, 0.6, 1.17, 1, "sealed", "service"],
+            [-3.28, 0.72, 0.7, 1.05, 1, "sealed", "under_dark"],
+            [-4.26, 0.58, 0.27, 1.15, 1, "sealed", "service"],
+            [-4.24, 0.42, 0.4, 1.05, 1, "sealed", "under_dark"],
+            [-8.665, 0.51, 0.65, 1.16, 1, "sealed", "service"]
+          ],
+          "R": [
+            [-4.175, 0.35, 0.24, 1.15, 1, "sealed", "service"],
+            [-4.255, 0.39, 0.36, 1.0, 1, "sealed", "under_dark"],
+            [-3.295, 0.75, 0.7, 1.05, 1, "sealed", "under_dark"],
+            [-2.33, 0.2, 0.5, 1.16, 1, "sealed", "service"],
+            [-1.45, 1.54, 0.56, 1.2, 1, "sealed", "service"],
+            [-0.335, 0.43, 0.66, 1.18, 1, "sealed", "service"],
+            [0.085, 0.39, 0.66, 1.18, 1, "sealed", "service"],
+            [1.39, 1.98, 0.66, 1.2, 3, "sealed", "service"],
+            [2.735, 0.61, 0.28, 1.18, 1, "horizontal", "service"],
+            [2.735, 0.53, 0.66, 0.92, 1, "sealed", "under_dark"],
+            [3.84, 1.26, 0.67, 1.2, 1, "sealed", "service"]
+          ]
+        },
+        "tanks": [[3.33, 4.51, 0.6, -1.0, 0.135, false, "service"]],
+        "trunkZ": 0.3,
+        "fittings": [
+          {
+            "type": "grilleBox",
+            "side": "L",
+            "x": 1.875,
+            "w": 0.63,
+            "h": 0.43,
+            "z": 1.2,
+            "top": 0.84,
+            "tray": 0,
+            "paint": "service",
+            "rows": 10,
+            "cols": 14
+          },
+          {
+            "type": "grilleBox",
+            "side": "L",
+            "x": -0.145,
+            "w": 0.63,
+            "h": 0.43,
+            "z": 1.2,
+            "top": 0.84,
+            "tray": 0,
+            "paint": "service",
+            "rows": 10,
+            "cols": 14
+          },
+          {
+            "type": "cables",
+            "x0": -5.2,
+            "x1": 5.2,
+            "z": 0.3
+          },
+          {
+            "type": "cables",
+            "x0": -5.2,
+            "x1": 5.2,
+            "z": -0.42
+          }
+        ]
+      },
+      "roof": {
+        "covers": {
+          "material": "cream",
+          "section": [[3.5, 1.105], [3.6, 1.052], [3.72, 0.968], [3.775, 0.898], [3.797, 0.852]],
+          "spans": [[-9.0, 7.97]],
+          "joint": 1.905,
+          "rivets": 0.32,
+          "dots": [7.8, 6.65, 4.75, 2.86, 0.96, -0.94, -2.84, -4.72, -6.6, -8.5],
+          "dotAt": 0.28,
+          "vents": [
+            {
+              "x": 4.45,
+              "n": 3,
+              "pitch": 0.055,
+              "t": 0.5,
+              "r": 0.019
+            },
+            {
+              "x": -4.4,
+              "n": 3,
+              "pitch": 0.055,
+              "t": 0.5,
+              "r": 0.019
+            }
+          ],
+          "steps": [[6.36, 0.4], [-6.32, 0.4]]
+        },
+        "fittings": [
+          {
+            "type": "roofBox",
+            "x": [5.62],
+            "w": 0.6,
+            "d": 0.42,
+            "h": 0.24,
+            "k": "roof_box",
+            "ends": "graphite",
+            "lid": "roof_box"
+          },
+          {
+            "type": "roofBox",
+            "x": [-8.0],
+            "w": 0.6,
+            "d": 0.42,
+            "h": 0.24,
+            "k": "roof_box",
+            "ends": "graphite",
+            "lid": "roof_box"
+          },
+          {
+            "type": "roofBox",
+            "x": [-5.77],
+            "w": 0.4,
+            "d": 0.36,
+            "h": 0.12,
+            "k": "hvac"
+          },
+          {
+            "type": "insulator",
+            "x": [5.1, -7.52],
+            "z": 0.3,
+            "h": 0.15
+          },
+          {
+            "type": "cable",
+            "x": [0],
+            "path": [[6.1, 3.85, 0.3], [6.02, 3.8, 0.34], [5.93, 3.8, 0.2]],
+            "r": 0.016
+          },
+          {
+            "type": "cable",
+            "x": [0],
+            "path": [[5.32, 3.78, 0.2], [5.2, 3.84, 0.28], [5.1, 3.85, 0.3]],
+            "r": 0.016
+          },
+          {
+            "type": "cable",
+            "x": [0],
+            "path": [[-7.05, 3.85, 0.3], [-7.3, 3.8, 0.34], [-7.52, 3.85, 0.3], [-7.7, 3.8, 0.2]],
+            "r": 0.016
+          },
+          {
+            "type": "cable",
+            "x": [0],
+            "path": [
+              [5.1, 3.72, -0.46],
+              [4.72, 3.665, -0.74],
+              [-4.72, 3.665, -0.74],
+              [-5.6, 3.72, -0.46]
+            ],
+            "r": 0.018
+          }
+        ]
+      },
+      "pantograph": {
+        "type": "single",
+        "node": "pantograph_main",
+        "head": 6.3,
+        "contact": 5.1,
+        "pivot": 6.62,
+        "knee": [7.5, 4.55],
+        "base": [5.98, 6.98],
+        "frame": 3.84,
+        "tail": {
+          "at": [7.7, 4.43],
+          "anchor": [7.1, 3.9]
+        }
+      },
+      "pantographs": [
+        {
+          "type": "single",
+          "node": "pantograph_second",
+          "head": 6.3,
+          "contact": 5.1,
+          "pivot": 6.62,
+          "knee": [7.5, 4.55],
+          "base": [5.98, 6.98],
+          "frame": 3.84,
+          "tail": {
+            "at": [7.7, 4.43],
+            "anchor": [7.1, 3.9]
+          },
+          "turn": true
+        }
+      ],
+      "audit": {
+        "length": 18.3635,
+        "steel": false,
+        "clear": [[[-8.85, 1.17, -0.3], [7.55, 2.95, 0.3]]],
+        "glazing": [[-3.2, 2.05], [2.5, 2.05], [-7.6, 2.05]],
+        "contactHeight": 5.1
+      }
+    },
+    "lead-rear": {
+      "file": "lead-rear.glb",
+      "number": "9404",
+      "position": 8,
+      "sides": {
+        "L": [
+          {
+            "from": -9.1485,
+            "to": -6.34,
+            "panes": [
+              {
+                "x": -7.98,
+                "w": 1.802,
+                "y": 2.354,
+                "h": 1.046,
+                "r": 0.075,
+                "bars": [[0, 0.03, 0.018, "alloy"]],
+                "blinds": [[-0.46, 0.86, 0.3]],
+                "blindZ": 1.3945
+              }
+            ]
+          },
+          {
+            "from": -6.34,
+            "to": -5.04,
+            "panes": [
+              {
+                "x": -5.69,
+                "w": 1.2999,
+                "y": 2.06,
+                "h": 1.85,
+                "r": 0.02,
+                "open": true
+              }
+            ]
+          },
+          {
+            "from": -5.04,
+            "to": -0.65,
+            "panes": [
+              {
+                "x": -2.845,
+                "w": 2.882,
+                "y": 2.354,
+                "h": 1.046,
+                "r": 0.075,
+                "bars": [
+                  [0, 0.068, 0.016, "frit"],
+                  [-0.722, 0.016, 0.03, "alloy"],
+                  [0.722, 0.016, 0.03, "alloy"]
+                ],
+                "blinds": [[-1.08, 0.69, 0.75], [-0.36, 0.69, 0.75], [1.08, 0.69, 0.52]],
+                "blindZ": 1.3945
+              }
+            ]
+          },
+          {
+            "from": -0.65,
+            "to": 0.65,
+            "panes": [
+              {
+                "x": 0,
+                "w": 1.2999,
+                "y": 2.06,
+                "h": 1.85,
+                "r": 0.02,
+                "open": true
+              }
+            ]
+          },
+          {
+            "from": 0.65,
+            "to": 5.04,
+            "panes": [
+              {
+                "x": 2.845,
+                "w": 2.882,
+                "y": 2.354,
+                "h": 1.046,
+                "r": 0.075,
+                "bars": [
+                  [0, 0.068, 0.016, "frit"],
+                  [-0.722, 0.016, 0.03, "alloy"],
+                  [0.722, 0.016, 0.03, "alloy"]
+                ],
+                "blinds": [
+                  [-1.08, 0.69, 0.86],
+                  [-0.36, 0.69, 0.93],
+                  [0.36, 0.69, 0.95],
+                  [1.08, 0.69, 0.6]
+                ],
+                "blindZ": 1.3945
+              }
+            ]
+          },
+          {
+            "from": 5.04,
+            "to": 6.34,
+            "panes": [
+              {
+                "x": 5.69,
+                "w": 1.2999,
+                "y": 2.06,
+                "h": 1.85,
+                "r": 0.02,
+                "open": true
+              }
+            ]
+          },
+          {
+            "from": 6.34,
+            "to": 7.95,
+            "panes": [
+              {
+                "x": 7.35,
+                "w": 0.502,
+                "y": 2.354,
+                "h": 1.046,
+                "r": 0.075,
+                "blinds": [],
+                "blindZ": 1.3945
+              }
+            ]
+          },
+          {
+            "from": 7.95,
+            "to": 8.9,
+            "panes": [
+              {
+                "x": 8.232,
+                "w": 0.402,
+                "y": 2.43,
+                "h": 0.846,
+                "r": 0.055,
+                "trim": false,
+                "tint": "cab_glass"
+              }
+            ],
+            "lining": "cabwall"
+          }
+        ],
+        "R": [
+          {
+            "from": -9.1485,
+            "to": -6.34,
+            "panes": [
+              {
+                "x": -7.98,
+                "w": 1.802,
+                "y": 2.354,
+                "h": 1.046,
+                "r": 0.075,
+                "bars": [[0, 0.03, 0.018, "alloy"]],
+                "blinds": [[0.46, 0.86, 0.26]],
+                "blindZ": 1.3945
+              }
+            ]
+          },
+          {
+            "from": -6.34,
+            "to": -5.04,
+            "panes": [
+              {
+                "x": -5.69,
+                "w": 1.2999,
+                "y": 2.06,
+                "h": 1.85,
+                "r": 0.02,
+                "open": true
+              }
+            ]
+          },
+          {
+            "from": -5.04,
+            "to": -0.65,
+            "panes": [
+              {
+                "x": -2.845,
+                "w": 2.882,
+                "y": 2.354,
+                "h": 1.046,
+                "r": 0.075,
+                "bars": [
+                  [0, 0.068, 0.016, "frit"],
+                  [-0.722, 0.016, 0.03, "alloy"],
+                  [0.722, 0.016, 0.03, "alloy"]
+                ],
+                "blinds": [[-0.36, 0.69, 0.98], [0.36, 0.69, 0.6]],
+                "blindZ": 1.3945
+              }
+            ]
+          },
+          {
+            "from": -0.65,
+            "to": 0.65,
+            "panes": [
+              {
+                "x": 0,
+                "w": 1.2999,
+                "y": 2.06,
+                "h": 1.85,
+                "r": 0.02,
+                "open": true
+              }
+            ]
+          },
+          {
+            "from": 0.65,
+            "to": 5.04,
+            "panes": [
+              {
+                "x": 2.845,
+                "w": 2.882,
+                "y": 2.354,
+                "h": 1.046,
+                "r": 0.075,
+                "bars": [
+                  [0, 0.068, 0.016, "frit"],
+                  [-0.722, 0.016, 0.03, "alloy"],
+                  [0.722, 0.016, 0.03, "alloy"]
+                ],
+                "blinds": [[1.08, 0.69, 0.32], [-1.08, 0.69, 0.55]],
+                "blindZ": 1.3945
+              }
+            ]
+          },
+          {
+            "from": 5.04,
+            "to": 6.34,
+            "panes": [
+              {
+                "x": 5.69,
+                "w": 1.2999,
+                "y": 2.06,
+                "h": 1.85,
+                "r": 0.02,
+                "open": true
+              }
+            ]
+          },
+          {
+            "from": 6.34,
+            "to": 7.95,
+            "panes": [
+              {
+                "x": 7.35,
+                "w": 0.502,
+                "y": 2.354,
+                "h": 1.046,
+                "r": 0.075,
+                "blinds": [],
+                "blindZ": 1.3945
+              }
+            ]
+          },
+          {
+            "from": 7.95,
+            "to": 8.9,
+            "panes": [
+              {
+                "x": 8.232,
+                "w": 0.402,
+                "y": 2.43,
+                "h": 0.846,
+                "r": 0.055,
+                "trim": false,
+                "tint": "cab_glass"
+              }
+            ],
+            "lining": "cabwall"
+          }
+        ]
+      },
+      "body": {
+        "front": 8.9
+      },
+      "doors": {
+        "x": [5.69, 0, -5.69]
+      },
+      "nose": {
+        "plan": [
+          [0, 9.205],
+          [0.22, 9.205],
+          [0.44, 9.203],
+          [0.7, 9.17],
+          [1.0, 9.102],
+          [1.22, 9.02],
+          [1.32, 8.968],
+          [1.372, 8.925],
+          [1.39, 8.89]
+        ],
+        "foot": 0.93,
+        "roofEnd": 8.05,
+        "brow": [
+          [0.435, 3.491],
+          [0.6, 3.483],
+          [0.8, 3.46],
+          [0.97, 3.409],
+          [1.12, 3.338],
+          [1.24, 3.268],
+          [1.33, 3.248],
+          [1.39, 3.248]
+        ],
+        "surround": {
+          "half": 0.435,
+          "foot": 1.052,
+          "lift": 0.01,
+          "arch": [[0, 3.678], [0.16, 3.674], [0.298, 3.656], [0.382, 3.581], [0.435, 3.491]]
+        },
+        "lampPanel": {
+          "w": 0.618,
+          "h": 0.292,
+          "y": 3.463,
+          "r": 0.055,
+          "bow": 0.022,
+          "frame": 0.028,
+          "gap": 0.014,
+          "dish": [0.139, 0.188, 0.132],
+          "lens": [0.1765, 0.1015]
+        },
+        "gutter": {
+          "y": 3.154,
+          "drop": 0.07,
+          "half": 0.387
+        },
+        "door": {
+          "half": 0.374,
+          "y0": 1.157,
+          "y1": 3.084,
+          "window": [0.588, 1.212, 2.358, -0.006],
+          "hinges": [2.836, 2.106, 1.388],
+          "handle": [0.3235, 1.848],
+          "kick": [1.171, 1.264],
+          "tread": [0.045, 0.105],
+          "cover": [-0.004, 1.696, 0.1, 0.094]
+        },
+        "window": {
+          "outline": [
+            [0.452, 1.941, 0.05],
+            [1.254, 1.941, 0.05],
+            [1.254, 3.298, 0.23],
+            [0.86, 3.414, 0.5],
+            [0.452, 3.443, 0.042]
+          ],
+          "frame": [0.027, 0.009],
+          "clear": 2.859
+        },
+        "cluster": {
+          "z": 0.8365,
+          "y": 1.454,
+          "recess": [0.479, 0.258],
+          "shift": 0.006,
+          "frame": [0.42, 0.181],
+          "lens": [0.153, 0.1, 0.003]
+        },
+        "signs": [
+          {
+            "node": "sign_dest_front",
+            "material": "front_dest",
+            "z": 0.845,
+            "y": 3.071,
+            "w": 0.53,
+            "h": 0.24,
+            "r": 0.048
+          },
+          {
+            "node": "sign_type_front",
+            "material": "front_type",
+            "z": -0.862,
+            "y": 3.071,
+            "w": 0.53,
+            "h": 0.24,
+            "r": 0.03
+          }
+        ],
+        "grab": {
+          "z": [0.519, 1.187],
+          "y": 1.846,
+          "out": 0.045
+        },
+        "step": {
+          "z": [0.576, 1.174],
+          "y": [1.052, 1.1],
+          "out": 0.055
+        },
+        "number": {
+          "z": 0.857,
+          "y": 1.712,
+          "w": 0.492,
+          "h": 0.191,
+          "rect": [1024, 0, 1024, 326]
+        },
+        "wipers": [
+          {
+            "name": "center",
+            "pivot": [0.012, 2.981],
+            "tip": [-0.225, 2.596],
+            "blade": [[-0.226, 2.831], [-0.236, 2.386]],
+            "out": 0.038
+          },
+          {
+            "name": "driver",
+            "pivot": [-0.868, 1.888],
+            "tip": [-0.597, 2.326],
+            "blade": [[-0.588, 2.616], [-0.578, 2.056]],
+            "out": 0.046
+          }
+        ],
+        "dome": {
+          "front": [[0, 3.678], [0.16, 3.674], [0.298, 3.656], [0.382, 3.581], [0.435, 3.491]],
+          "rear": [
+            [0, 3.965],
+            [0.25, 3.95],
+            [0.445, 3.895],
+            [0.676, 3.8],
+            [0.775, 3.715],
+            [0.8, 3.66]
+          ],
+          "run": 0.55,
+          "shoulder": [
+            [3.66, 0.8],
+            [3.635, 0.9],
+            [3.58, 1.0],
+            [3.505, 1.1],
+            [3.475, 1.14],
+            [3.41, 1.3],
+            [3.335, 1.367],
+            [3.25, 1.389]
+          ],
+          "cover": {
+            "x0": 8.36,
+            "x1": 7.97,
+            "section": [[3.5, 1.105], [3.6, 1.052], [3.72, 0.968], [3.775, 0.898], [3.797, 0.852]],
+            "dots": [8.6]
+          },
+          "well": {
+            "x": 8.62,
+            "r": 0.235,
+            "deep": 0.085
+          },
+          "fin": {
+            "x0": 8.5,
+            "x1": 8.74,
+            "top": 3.935,
+            "t": 0.04,
+            "material": "roof"
+          }
+        },
+        "skirt": {
+          "x": 8.92,
+          "lip": 9.2,
+          "top": 0.94,
+          "fold": 0.4,
+          "bottom": 0.186,
+          "outerTop": 1.244,
+          "outerBottom": 1.082,
+          "inner": 0.62,
+          "sweep": 0.1,
+          "bar": 0.329,
+          "rear": [8.435, 8.83]
+        },
+        "coupler": {
+          "face": 9.45,
+          "y": 0.772,
+          "beam": 0.594
+        },
+        "ladders": [
+          {
+            "x": 8.23,
+            "w": 0.235,
+            "y0": 0.285,
+            "y1": 0.93,
+            "z": 1.21,
+            "rungs": 4
+          }
+        ]
+      },
+      "crewDoor": {
+        "type": "painted",
+        "x": 8.232,
+        "w": 0.49,
+        "y0": 1.15,
+        "y1": 2.985,
+        "rails": [1.41, 2.45],
+        "railX": 0.014,
+        "railOut": 0.045,
+        "rail": "sash",
+        "handle": [-0.175, 1.92],
+        "sill": "sash",
+        "steps": []
+      },
+      "decals": [
+        {
+          "sides": "L",
+          "x": 2.85,
+          "y": 1.38,
+          "w": 0.75,
+          "h": 0.2388,
+          "rect": [1024, 0, 1024, 326],
+          "z": 1.4704,
+          "material": "decals"
+        },
+        {
+          "sides": "R",
+          "x": -2.85,
+          "y": 1.38,
+          "w": 0.75,
+          "h": 0.2388,
+          "rect": [1024, 0, 1024, 326],
+          "z": 1.4704,
+          "material": "decals"
+        },
+        {
+          "sides": "L",
+          "x": -8.52,
+          "y": 3.08,
+          "w": 0.568,
+          "h": 0.181,
+          "rect": [1024, 0, 1024, 326],
+          "z": 1.4704,
+          "material": "decals"
+        },
+        {
+          "sides": "R",
+          "x": -8.52,
+          "y": 3.08,
+          "w": 0.568,
+          "h": 0.181,
+          "rect": [1024, 0, 1024, 326],
+          "z": 1.4704,
+          "material": "decals"
+        },
+        {
+          "sides": "LR",
+          "x": 7.86,
+          "y": 0.985,
+          "w": 0.09,
+          "h": 0.08,
+          "rect": [1040, 700, 180, 160],
+          "z": 1.4704,
+          "material": "decals"
+        },
+        {
+          "sides": "LR",
+          "x": 6.43,
+          "y": 2.7,
+          "w": 0.11,
+          "h": 0.11,
+          "rect": [1750, 870, 160, 160],
+          "z": 1.4704,
+          "material": "decals"
+        },
+        {
+          "sides": "LR",
+          "x": -6.43,
+          "y": 2.7,
+          "w": 0.11,
+          "h": 0.11,
+          "rect": [1750, 870, 160, 160],
+          "z": 1.4704,
+          "material": "decals"
+        }
+      ],
+      "fittings": [
+        {
+          "type": "pilot",
+          "sides": "L",
+          "x": [-2.1, -3.55],
+          "y": 3.1,
+          "k": "frit"
+        },
+        {
+          "type": "pilot",
+          "sides": "R",
+          "x": [2.1, 3.55],
+          "y": 3.1,
+          "k": "frit"
+        }
+      ],
+      "saloon": {
+        "kit": "transverse",
+        "floorY": 1.15,
+        "wallZ": 1.2705,
+        "seat": {
+          "width": 0.9,
+          "wallGap": 0.018,
+          "depth": 0.46,
+          "height": 0.42,
+          "backTop": 0.84,
+          "backT": 0.085,
+          "lean": 0.125,
+          "edge": 0.075,
+          "middle": 0.095,
+          "plain": "velour",
+          "pattern": "velour_dot",
+          "uv": 4,
+          "rest": {
+            "top": 1.075,
+            "w": 0.37,
+            "t": 0.085,
+            "cover": 0.3,
+            "material": "headcloth"
+          },
+          "arm": {
+            "panel": [[-0.2, 0.2], [0.19, 0.2], [0.235, 0.6], [-0.265, 0.6]],
+            "t": 0.036,
+            "band": "inox",
+            "cap": "wood_light",
+            "capL": 0.43,
+            "capX": -0.015,
+            "tilt": 0
+          },
+          "handle": {
+            "material": "chrome",
+            "r": 0.0115
+          },
+          "board": {
+            "material": "wood",
+            "bottom": 0.06,
+            "top": 1.13,
+            "w": 0.93,
+            "t": 0.03,
+            "wing": 0.16,
+            "r": 0.1,
+            "pad": {
+              "y": 0.86,
+              "h": 0.15,
+              "t": 0.03,
+              "from": 0.1,
+              "to": 0.84,
+              "material": "velour"
+            },
+            "rail": {
+              "material": "chrome",
+              "y": 1.02,
+              "r": 0.0135,
+              "in": 0.05,
+              "bend": 0.07
+            }
+          },
+          "pedestal": {
+            "material": "inox",
+            "r": 0.05,
+            "at": 0.47
+          }
+        },
+        "rows": [
+          {
+            "x": 4.27,
+            "dir": -1,
+            "board": true
+          },
+          {
+            "x": 3.32,
+            "dir": 1
+          },
+          {
+            "x": 2.37,
+            "dir": 1
+          },
+          {
+            "x": 1.42,
+            "dir": 1,
+            "board": true
+          },
+          {
+            "x": -1.42,
+            "dir": -1,
+            "board": true
+          },
+          {
+            "x": -2.37,
+            "dir": 1
+          },
+          {
+            "x": -3.32,
+            "dir": 1
+          },
+          {
+            "x": -4.27,
+            "dir": 1,
+            "board": true
+          }
+        ],
+        "bench": {
+          "pitch": 0.48,
+          "height": 0.42,
+          "depth": 0.47,
+          "backTop": 0.86,
+          "material": "velour",
+          "uv": 4,
+          "edge": 0.022,
+          "under": "graphite",
+          "casing": {
+            "material": "skirting",
+            "h": 0.3,
+            "d": 0.36
+          },
+          "end": {
+            "bottom": 0.2,
+            "top": 0.66,
+            "depth": 0.47,
+            "t": 0.034,
+            "frame": "inox",
+            "bow": {
+              "y": 1.02,
+              "r": 0.0125
+            }
+          }
+        },
+        "benches": [
+          {
+            "side": "L",
+            "from": -8.98,
+            "seats": 4,
+            "arms": "front"
+          },
+          {
+            "side": "R",
+            "from": -8.98,
+            "seats": 3,
+            "arms": "both"
+          }
+        ],
+        "floor": {
+          "from": -9.02,
+          "to": 7.7,
+          "uv": 1.0,
+          "patches": [
+            {
+              "rect": [-9.02, -0.33, 7.7, 0.33],
+              "material": "aisle",
+              "uv": 1.5151515151515151
+            }
+          ],
+          "skirting": {
+            "material": "skirting",
+            "h": 0.1,
+            "cove": true
+          },
+          "skirtSpans": [[-9.02, -6.44], [-4.94, -0.75], [0.75, 4.94], [6.44, 7.7]]
+        },
+        "cornice": {
+          "material": "ivory",
+          "section": [
+            [2.975, 1.268],
+            [2.982, 1.1],
+            [3.01, 1.02],
+            [3.08, 0.975],
+            [3.18, 0.965],
+            [3.27, 0.985],
+            [3.3, 1.02]
+          ],
+          "steps": 4
+        },
+        "ceiling": {
+          "from": -9.02,
+          "to": 7.7,
+          "panels": 9,
+          "cove": [[3.3, 1.02], [3.345, 1.1], [3.4, 1.06], [3.44, 0.95], [3.455, 0.84]],
+          "coveMaterial": "ceiling",
+          "glow": {
+            "y": 3.315,
+            "z": 1.075,
+            "w": 0.035,
+            "h": 0.022
+          },
+          "lens": {
+            "x": [
+              -8.4341, -7.4624, -6.4906, -5.5188, -4.5471, -3.5753, -2.6035, -1.6318, -0.66, 0.3118,
+              1.2835, 2.2553, 3.2271, 4.1988, 5.1706, 6.1424, 7.1141
+            ],
+            "w": 0.38,
+            "d": 0.2,
+            "y": 3.325,
+            "z": 0.985,
+            "rise": 0.1,
+            "sag": 0.02
+          },
+          "edge": 0.84,
+          "slot": 0.5,
+          "duct": 0.23,
+          "y": 3.455,
+          "vanes": 9
+        },
+        "rack": {
+          "y": 1.72,
+          "front": 0.93,
+          "t": 0.028,
+          "cheek": 0.13,
+          "material": "ivory"
+        },
+        "racks": [
+          [-8.969999999999999, -6.49, "LR"],
+          [-4.890000000000001, -0.8, "LR"],
+          [0.8, 4.890000000000001, "LR"],
+          [6.49, 7.65, "LR"]
+        ],
+        "straps": {
+          "y": 1.93,
+          "z": 0.72,
+          "spans": [[-8.87, 7.55]],
+          "pitch": 0.3,
+          "drop": 0.13,
+          "ring": 0.052,
+          "hang": 0.33,
+          "r": 0.0145
+        },
+        "hangers": [
+          {
+            "x": -7.6,
+            "y": 2.24,
+            "w": 0.515,
+            "h": 0.364,
+            "materials": ["poster1", "poster2"]
+          },
+          {
+            "x": -4.27,
+            "y": 2.24,
+            "w": 0.515,
+            "h": 0.364,
+            "materials": ["poster3", "poster1"]
+          },
+          {
+            "x": -1.42,
+            "y": 2.24,
+            "w": 0.515,
+            "h": 0.364,
+            "materials": ["poster2", "poster3"]
+          },
+          {
+            "x": 1.42,
+            "y": 2.24,
+            "w": 0.515,
+            "h": 0.364,
+            "materials": ["poster1", "poster3"]
+          },
+          {
+            "x": 4.27,
+            "y": 2.24,
+            "w": 0.515,
+            "h": 0.364,
+            "materials": ["poster2", "poster1"]
+          }
+        ],
+        "frames": [],
+        "trim": {
+          "w": 0.03,
+          "low": 0.62,
+          "joints": []
+        },
+        "poles": [
+          {
+            "x": -6.41,
+            "out": 0.075,
+            "y0": 0.92,
+            "y1": 1.8
+          },
+          {
+            "x": -4.970000000000001,
+            "out": 0.075,
+            "y0": 0.92,
+            "y1": 1.8
+          },
+          {
+            "x": -0.72,
+            "out": 0.075,
+            "y0": 0.92,
+            "y1": 1.8
+          },
+          {
+            "x": 0.72,
+            "out": 0.075,
+            "y0": 0.92,
+            "y1": 1.8
+          },
+          {
+            "x": 4.970000000000001,
+            "out": 0.075,
+            "y0": 0.92,
+            "y1": 1.8
+          },
+          {
+            "x": 6.41,
+            "out": 0.075,
+            "y0": 0.92,
+            "y1": 1.8
+          }
+        ],
+        "ends": [
+          {
+            "end": -1,
+            "depth": 0.13,
+            "material": "wood_dark",
+            "half": 0.36,
+            "top": 2.33,
+            "doorTop": 1.9,
+            "window": {
+              "z": 0.84,
+              "y": 1.235,
+              "w": 0.5,
+              "h": 0.9
+            },
+            "leaf": {
+              "w": 0.4,
+              "h": 1.42,
+              "y": 1.02,
+              "r": 0.07
+            }
+          }
+        ]
+      },
+      "bogies": {
+        "motors": false
+      },
+      "underfloor": {
+        "cabinets": {
+          "L": [
+            [4.175, 0.35, 0.24, 1.15, 1, "sealed", "service"],
+            [4.255, 0.39, 0.36, 1.0, 1, "sealed", "under_dark"],
+            [3.295, 0.75, 0.7, 1.05, 1, "sealed", "under_dark"],
+            [2.33, 0.2, 0.5, 1.16, 1, "sealed", "service"],
+            [1.45, 1.54, 0.56, 1.2, 1, "sealed", "service"],
+            [0.335, 0.43, 0.66, 1.18, 1, "sealed", "service"],
+            [-0.085, 0.39, 0.66, 1.18, 1, "sealed", "service"],
+            [-1.39, 1.98, 0.66, 1.2, 3, "sealed", "service"],
+            [-2.735, 0.61, 0.28, 1.18, 1, "horizontal", "service"],
+            [-2.735, 0.53, 0.66, 0.92, 1, "sealed", "under_dark"],
+            [-3.84, 1.26, 0.67, 1.2, 1, "sealed", "service"]
+          ],
+          "R": [
+            [-3.875, 1.29, 0.68, 0.8, 1, "sealed", "under_dark"],
+            [-2.795, 0.49, 0.67, 1.2, 1, "sealed", "service"],
+            [-2.415, 0.17, 0.16, 1.16, 1, "sealed", "service"],
+            [-1.015, 0.95, 0.67, 1.2, 1, "sealed", "service"],
+            [-0.4, 0.26, 0.66, 1.19, 1, "sealed", "service"],
+            [1.315, 0.99, 0.64, 1.2, 1, "sealed", "service"],
+            [1.94, 0.22, 0.64, 0.9, 1, "sealed", "under_dark"],
+            [2.205, 0.27, 0.6, 1.17, 1, "sealed", "service"],
+            [3.28, 0.72, 0.7, 1.05, 1, "sealed", "under_dark"],
+            [4.26, 0.58, 0.27, 1.15, 1, "sealed", "service"],
+            [4.24, 0.42, 0.4, 1.05, 1, "sealed", "under_dark"],
+            [-8.665, 0.51, 0.65, 1.16, 1, "sealed", "service"]
+          ]
+        },
+        "tanks": [[-4.51, -3.33, 0.6, 1.0, 0.135, false, "service"]],
+        "trunkZ": -0.3,
+        "fittings": [
+          {
+            "type": "grilleBox",
+            "side": "R",
+            "x": -1.875,
+            "w": 0.63,
+            "h": 0.43,
+            "z": 1.2,
+            "top": 0.84,
+            "tray": 0,
+            "paint": "service",
+            "rows": 10,
+            "cols": 14
+          },
+          {
+            "type": "grilleBox",
+            "side": "R",
+            "x": 0.145,
+            "w": 0.63,
+            "h": 0.43,
+            "z": 1.2,
+            "top": 0.84,
+            "tray": 0,
+            "paint": "service",
+            "rows": 10,
+            "cols": 14
+          },
+          {
+            "type": "cables",
+            "x0": -5.2,
+            "x1": 5.2,
+            "z": -0.3
+          },
+          {
+            "type": "cables",
+            "x0": -5.2,
+            "x1": 5.2,
+            "z": 0.42
+          }
+        ]
+      },
+      "roof": {
+        "covers": {
+          "material": "cream",
+          "section": [[3.5, 1.105], [3.6, 1.052], [3.72, 0.968], [3.775, 0.898], [3.797, 0.852]],
+          "spans": [[-8.86, 7.97]],
+          "joint": 1.905,
+          "rivets": 0.32,
+          "dots": [7.8, 6.65, 4.75, 2.86, 0.96, -0.94, -2.84, -4.72, -6.6, -8.5],
+          "dotAt": 0.28,
+          "vents": [
+            {
+              "x": 4.45,
+              "n": 3,
+              "pitch": 0.055,
+              "t": 0.5,
+              "r": 0.019
+            },
+            {
+              "x": -4.4,
+              "n": 3,
+              "pitch": 0.055,
+              "t": 0.5,
+              "r": 0.019
+            }
+          ],
+          "steps": []
+        },
+        "fittings": [
+          {
+            "type": "pad",
+            "x": [7.3],
+            "w": 0.34,
+            "d": 0.7,
+            "h": 0.16,
+            "k": "cream"
+          }
+        ]
+      },
+      "audit": {
+        "length": 18.3635,
+        "steel": false,
+        "clear": [[[-8.85, 1.17, -0.3], [7.55, 2.95, 0.3]]],
+        "glazing": [[-3.2, 2.05], [2.5, 2.05], [-7.6, 2.05]],
+        "contactHeight": 5.1
+      }
+    },
+    "mid": {
+      "file": "mid.glb",
+      "number": "9874",
+      "position": 3,
+      "sides": {
+        "L": [
+          {
+            "from": -9.1485,
+            "to": -6.34,
+            "panes": [
+              {
+                "x": -7.98,
+                "w": 1.802,
+                "y": 2.354,
+                "h": 1.046,
+                "r": 0.075,
+                "bars": [[0, 0.03, 0.018, "alloy"]],
+                "blinds": [[-0.46, 0.86, 0.3]],
+                "blindZ": 1.3945
+              }
+            ]
+          },
+          {
+            "from": -6.34,
+            "to": -5.04,
+            "panes": [
+              {
+                "x": -5.69,
+                "w": 1.2999,
+                "y": 2.06,
+                "h": 1.85,
+                "r": 0.02,
+                "open": true
+              }
+            ]
+          },
+          {
+            "from": -5.04,
+            "to": -0.65,
+            "panes": [
+              {
+                "x": -2.845,
+                "w": 2.882,
+                "y": 2.354,
+                "h": 1.046,
+                "r": 0.075,
+                "bars": [
+                  [0, 0.068, 0.016, "frit"],
+                  [-0.722, 0.016, 0.03, "alloy"],
+                  [0.722, 0.016, 0.03, "alloy"]
+                ],
+                "blinds": [[-1.08, 0.69, 0.75], [-0.36, 0.69, 0.75], [1.08, 0.69, 0.52]],
+                "blindZ": 1.3945
+              }
+            ]
+          },
+          {
+            "from": -0.65,
+            "to": 0.65,
+            "panes": [
+              {
+                "x": 0,
+                "w": 1.2999,
+                "y": 2.06,
+                "h": 1.85,
+                "r": 0.02,
+                "open": true
+              }
+            ]
+          },
+          {
+            "from": 0.65,
+            "to": 5.04,
+            "panes": [
+              {
+                "x": 2.845,
+                "w": 2.882,
+                "y": 2.354,
+                "h": 1.046,
+                "r": 0.075,
+                "bars": [
+                  [0, 0.068, 0.016, "frit"],
+                  [-0.722, 0.016, 0.03, "alloy"],
+                  [0.722, 0.016, 0.03, "alloy"]
+                ],
+                "blinds": [
+                  [-1.08, 0.69, 0.86],
+                  [-0.36, 0.69, 0.93],
+                  [0.36, 0.69, 0.95],
+                  [1.08, 0.69, 0.6]
+                ],
+                "blindZ": 1.3945
+              }
+            ]
+          },
+          {
+            "from": 5.04,
+            "to": 6.34,
+            "panes": [
+              {
+                "x": 5.69,
+                "w": 1.2999,
+                "y": 2.06,
+                "h": 1.85,
+                "r": 0.02,
+                "open": true
+              }
+            ]
+          },
+          {
+            "from": 6.34,
+            "to": 9.1485,
+            "panes": [
+              {
+                "x": 7.98,
+                "w": 1.802,
+                "y": 2.354,
+                "h": 1.046,
+                "r": 0.075,
+                "bars": [[0, 0.03, 0.018, "alloy"]],
+                "blinds": [[-0.46, 0.86, 0.3]],
+                "blindZ": 1.3945
+              }
+            ]
+          }
+        ],
+        "R": [
+          {
+            "from": -9.1485,
+            "to": -6.34,
+            "panes": [
+              {
+                "x": -7.98,
+                "w": 1.802,
+                "y": 2.354,
+                "h": 1.046,
+                "r": 0.075,
+                "bars": [[0, 0.03, 0.018, "alloy"]],
+                "blinds": [[0.46, 0.86, 0.26]],
+                "blindZ": 1.3945
+              }
+            ]
+          },
+          {
+            "from": -6.34,
+            "to": -5.04,
+            "panes": [
+              {
+                "x": -5.69,
+                "w": 1.2999,
+                "y": 2.06,
+                "h": 1.85,
+                "r": 0.02,
+                "open": true
+              }
+            ]
+          },
+          {
+            "from": -5.04,
+            "to": -0.65,
+            "panes": [
+              {
+                "x": -2.845,
+                "w": 2.882,
+                "y": 2.354,
+                "h": 1.046,
+                "r": 0.075,
+                "bars": [
+                  [0, 0.068, 0.016, "frit"],
+                  [-0.722, 0.016, 0.03, "alloy"],
+                  [0.722, 0.016, 0.03, "alloy"]
+                ],
+                "blinds": [[-0.36, 0.69, 0.98], [0.36, 0.69, 0.6]],
+                "blindZ": 1.3945
+              }
+            ]
+          },
+          {
+            "from": -0.65,
+            "to": 0.65,
+            "panes": [
+              {
+                "x": 0,
+                "w": 1.2999,
+                "y": 2.06,
+                "h": 1.85,
+                "r": 0.02,
+                "open": true
+              }
+            ]
+          },
+          {
+            "from": 0.65,
+            "to": 5.04,
+            "panes": [
+              {
+                "x": 2.845,
+                "w": 2.882,
+                "y": 2.354,
+                "h": 1.046,
+                "r": 0.075,
+                "bars": [
+                  [0, 0.068, 0.016, "frit"],
+                  [-0.722, 0.016, 0.03, "alloy"],
+                  [0.722, 0.016, 0.03, "alloy"]
+                ],
+                "blinds": [[1.08, 0.69, 0.32], [-1.08, 0.69, 0.55]],
+                "blindZ": 1.3945
+              }
+            ]
+          },
+          {
+            "from": 5.04,
+            "to": 6.34,
+            "panes": [
+              {
+                "x": 5.69,
+                "w": 1.2999,
+                "y": 2.06,
+                "h": 1.85,
+                "r": 0.02,
+                "open": true
+              }
+            ]
+          },
+          {
+            "from": 6.34,
+            "to": 9.1485,
+            "panes": [
+              {
+                "x": 7.98,
+                "w": 1.802,
+                "y": 2.354,
+                "h": 1.046,
+                "r": 0.075,
+                "bars": [[0, 0.03, 0.018, "alloy"]],
+                "blinds": [[0.46, 0.86, 0.26]],
+                "blindZ": 1.3945
+              }
+            ]
+          }
+        ]
+      },
+      "body": {
+        "front": 9.1485
+      },
+      "doors": {
+        "x": [5.69, 0, -5.69]
+      },
+      "decals": [
+        {
+          "sides": "L",
+          "x": 2.85,
+          "y": 1.38,
+          "w": 0.75,
+          "h": 0.2388,
+          "rect": [0, 336, 1024, 326],
+          "z": 1.4704,
+          "material": "decals"
+        },
+        {
+          "sides": "R",
+          "x": -2.85,
+          "y": 1.38,
+          "w": 0.75,
+          "h": 0.2388,
+          "rect": [0, 336, 1024, 326],
+          "z": 1.4704,
+          "material": "decals"
+        },
+        {
+          "sides": "L",
+          "x": -8.52,
+          "y": 3.08,
+          "w": 0.568,
+          "h": 0.181,
+          "rect": [0, 336, 1024, 326],
+          "z": 1.4704,
+          "material": "decals"
+        },
+        {
+          "sides": "R",
+          "x": 8.52,
+          "y": 3.08,
+          "w": 0.568,
+          "h": 0.181,
+          "rect": [0, 336, 1024, 326],
+          "z": 1.4704,
+          "material": "decals"
+        },
+        {
+          "sides": "LR",
+          "x": 8.4,
+          "y": 0.985,
+          "w": 0.09,
+          "h": 0.08,
+          "rect": [1040, 700, 180, 160],
+          "z": 1.4704,
+          "material": "decals"
+        },
+        {
+          "sides": "LR",
+          "x": 6.43,
+          "y": 2.7,
+          "w": 0.11,
+          "h": 0.11,
+          "rect": [1580, 700, 160, 160],
+          "z": 1.4704,
+          "material": "decals"
+        },
+        {
+          "sides": "LR",
+          "x": -6.43,
+          "y": 2.7,
+          "w": 0.11,
+          "h": 0.11,
+          "rect": [1580, 700, 160, 160],
+          "z": 1.4704,
+          "material": "decals"
+        }
+      ],
+      "fittings": [
+        {
+          "type": "pilot",
+          "sides": "L",
+          "x": [-2.1, -3.55],
+          "y": 3.1,
+          "k": "frit"
+        },
+        {
+          "type": "pilot",
+          "sides": "R",
+          "x": [2.1, 3.55],
+          "y": 3.1,
+          "k": "frit"
+        }
+      ],
+      "saloon": {
+        "kit": "transverse",
+        "floorY": 1.15,
+        "wallZ": 1.2705,
+        "seat": {
+          "width": 0.9,
+          "wallGap": 0.018,
+          "depth": 0.46,
+          "height": 0.42,
+          "backTop": 0.84,
+          "backT": 0.085,
+          "lean": 0.125,
+          "edge": 0.075,
+          "middle": 0.095,
+          "plain": "velour",
+          "pattern": "velour_dot",
+          "uv": 4,
+          "rest": {
+            "top": 1.075,
+            "w": 0.37,
+            "t": 0.085,
+            "cover": 0.3,
+            "material": "headcloth"
+          },
+          "arm": {
+            "panel": [[-0.2, 0.2], [0.19, 0.2], [0.235, 0.6], [-0.265, 0.6]],
+            "t": 0.036,
+            "band": "inox",
+            "cap": "wood_light",
+            "capL": 0.43,
+            "capX": -0.015,
+            "tilt": 0
+          },
+          "handle": {
+            "material": "chrome",
+            "r": 0.0115
+          },
+          "board": {
+            "material": "wood",
+            "bottom": 0.06,
+            "top": 1.13,
+            "w": 0.93,
+            "t": 0.03,
+            "wing": 0.16,
+            "r": 0.1,
+            "pad": {
+              "y": 0.86,
+              "h": 0.15,
+              "t": 0.03,
+              "from": 0.1,
+              "to": 0.84,
+              "material": "velour"
+            },
+            "rail": {
+              "material": "chrome",
+              "y": 1.02,
+              "r": 0.0135,
+              "in": 0.05,
+              "bend": 0.07
+            }
+          },
+          "pedestal": {
+            "material": "inox",
+            "r": 0.05,
+            "at": 0.47
+          }
+        },
+        "rows": [
+          {
+            "x": 4.27,
+            "dir": -1,
+            "board": true
+          },
+          {
+            "x": 3.32,
+            "dir": 1
+          },
+          {
+            "x": 2.37,
+            "dir": 1
+          },
+          {
+            "x": 1.42,
+            "dir": 1,
+            "board": true
+          },
+          {
+            "x": -1.42,
+            "dir": -1,
+            "board": true
+          },
+          {
+            "x": -2.37,
+            "dir": 1
+          },
+          {
+            "x": -3.32,
+            "dir": 1
+          },
+          {
+            "x": -4.27,
+            "dir": 1,
+            "board": true
+          },
+          {
+            "x": 8.62,
+            "dir": -1
+          },
+          {
+            "x": 7.02,
+            "dir": 1,
+            "board": true
+          }
+        ],
+        "bench": {
+          "pitch": 0.48,
+          "height": 0.42,
+          "depth": 0.47,
+          "backTop": 0.86,
+          "material": "velour",
+          "uv": 4,
+          "edge": 0.022,
+          "under": "graphite",
+          "casing": {
+            "material": "skirting",
+            "h": 0.3,
+            "d": 0.36
+          },
+          "end": {
+            "bottom": 0.2,
+            "top": 0.66,
+            "depth": 0.47,
+            "t": 0.034,
+            "frame": "inox",
+            "bow": {
+              "y": 1.02,
+              "r": 0.0125
+            }
+          }
+        },
+        "benches": [
+          {
+            "side": "L",
+            "from": -8.98,
+            "seats": 4,
+            "arms": "front"
+          },
+          {
+            "side": "R",
+            "from": -8.98,
+            "seats": 3,
+            "arms": "both"
+          }
+        ],
+        "floor": {
+          "from": -9.02,
+          "to": 9.02,
+          "uv": 1.0,
+          "patches": [
+            {
+              "rect": [-9.02, -0.33, 9.02, 0.33],
+              "material": "aisle",
+              "uv": 1.5151515151515151
+            }
+          ],
+          "skirting": {
+            "material": "skirting",
+            "h": 0.1,
+            "cove": true
+          },
+          "skirtSpans": [[-9.02, -6.44], [-4.94, -0.75], [0.75, 4.94], [6.44, 9.02]]
+        },
+        "cornice": {
+          "material": "ivory",
+          "section": [
+            [2.975, 1.268],
+            [2.982, 1.1],
+            [3.01, 1.02],
+            [3.08, 0.975],
+            [3.18, 0.965],
+            [3.27, 0.985],
+            [3.3, 1.02]
+          ],
+          "steps": 4
+        },
+        "ceiling": {
+          "from": -9.02,
+          "to": 9.02,
+          "panels": 10,
+          "cove": [[3.3, 1.02], [3.345, 1.1], [3.4, 1.06], [3.44, 0.95], [3.455, 0.84]],
+          "coveMaterial": "ceiling",
+          "glow": {
+            "y": 3.315,
+            "z": 1.075,
+            "w": 0.035,
+            "h": 0.022
+          },
+          "lens": {
+            "x": [
+              -8.4244, -7.4333, -6.4422, -5.4511, -4.46, -3.4689, -2.4778, -1.4867, -0.4956, 0.4956,
+              1.4867, 2.4778, 3.4689, 4.46, 5.4511, 6.4422, 7.4333, 8.4244
+            ],
+            "w": 0.38,
+            "d": 0.2,
+            "y": 3.325,
+            "z": 0.985,
+            "rise": 0.1,
+            "sag": 0.02
+          },
+          "edge": 0.84,
+          "slot": 0.5,
+          "duct": 0.23,
+          "y": 3.455,
+          "vanes": 9
+        },
+        "rack": {
+          "y": 1.72,
+          "front": 0.93,
+          "t": 0.028,
+          "cheek": 0.13,
+          "material": "ivory"
+        },
+        "racks": [
+          [-8.969999999999999, -6.49, "LR"],
+          [-4.890000000000001, -0.8, "LR"],
+          [0.8, 4.890000000000001, "LR"],
+          [6.49, 8.969999999999999, "LR"]
+        ],
+        "straps": {
+          "y": 1.93,
+          "z": 0.72,
+          "spans": [[-8.87, 8.87]],
+          "pitch": 0.3,
+          "drop": 0.13,
+          "ring": 0.052,
+          "hang": 0.33,
+          "r": 0.0145
+        },
+        "hangers": [
+          {
+            "x": -7.6,
+            "y": 2.24,
+            "w": 0.515,
+            "h": 0.364,
+            "materials": ["poster1", "poster2"]
+          },
+          {
+            "x": -4.27,
+            "y": 2.24,
+            "w": 0.515,
+            "h": 0.364,
+            "materials": ["poster3", "poster1"]
+          },
+          {
+            "x": -1.42,
+            "y": 2.24,
+            "w": 0.515,
+            "h": 0.364,
+            "materials": ["poster2", "poster3"]
+          },
+          {
+            "x": 1.42,
+            "y": 2.24,
+            "w": 0.515,
+            "h": 0.364,
+            "materials": ["poster1", "poster3"]
+          },
+          {
+            "x": 4.27,
+            "y": 2.24,
+            "w": 0.515,
+            "h": 0.364,
+            "materials": ["poster2", "poster1"]
+          },
+          {
+            "x": 7.6,
+            "y": 2.24,
+            "w": 0.515,
+            "h": 0.364,
+            "materials": ["poster3", "poster2"]
+          }
+        ],
+        "frames": [],
+        "trim": {
+          "w": 0.03,
+          "low": 0.62,
+          "joints": []
+        },
+        "poles": [
+          {
+            "x": -6.41,
+            "out": 0.075,
+            "y0": 0.92,
+            "y1": 1.8
+          },
+          {
+            "x": -4.970000000000001,
+            "out": 0.075,
+            "y0": 0.92,
+            "y1": 1.8
+          },
+          {
+            "x": -0.72,
+            "out": 0.075,
+            "y0": 0.92,
+            "y1": 1.8
+          },
+          {
+            "x": 0.72,
+            "out": 0.075,
+            "y0": 0.92,
+            "y1": 1.8
+          },
+          {
+            "x": 4.970000000000001,
+            "out": 0.075,
+            "y0": 0.92,
+            "y1": 1.8
+          },
+          {
+            "x": 6.41,
+            "out": 0.075,
+            "y0": 0.92,
+            "y1": 1.8
+          }
+        ],
+        "ends": [
+          {
+            "end": -1,
+            "depth": 0.13,
+            "material": "wood_dark",
+            "half": 0.36,
+            "top": 2.33,
+            "doorTop": 1.9,
+            "window": {
+              "z": 0.84,
+              "y": 1.235,
+              "w": 0.5,
+              "h": 0.9
+            },
+            "leaf": {
+              "w": 0.4,
+              "h": 1.42,
+              "y": 1.02,
+              "r": 0.07
+            }
+          },
+          {
+            "end": 1,
+            "depth": 0.13,
+            "material": "wood_dark",
+            "half": 0.36,
+            "top": 2.33,
+            "doorTop": 1.9,
+            "window": {
+              "z": 0.84,
+              "y": 1.235,
+              "w": 0.5,
+              "h": 0.9
+            },
+            "leaf": {
+              "w": 0.4,
+              "h": 1.42,
+              "y": 1.02,
+              "r": 0.07
+            }
+          }
+        ]
+      },
+      "bogies": {
+        "motors": false
+      },
+      "underfloor": {
+        "cabinets": {
+          "L": [
+            [3.875, 1.29, 0.68, 0.8, 1, "sealed", "under_dark"],
+            [2.785, 0.49, 0.67, 1.2, 1, "sealed", "service"],
+            [1.37, 1.96, 0.68, 0.8, 1, "sealed", "under_dark"],
+            [8.665, 0.51, 0.65, 1.16, 1, "sealed", "service"]
+          ],
+          "R": [
+            [1.39, 1.98, 0.66, 1.2, 3, "sealed", "service"],
+            [2.735, 0.61, 0.28, 1.18, 1, "horizontal", "service"],
+            [2.735, 0.53, 0.66, 0.92, 1, "sealed", "under_dark"],
+            [3.84, 1.26, 0.67, 1.2, 1, "sealed", "service"]
+          ]
+        },
+        "tanks": [
+          [3.33, 4.51, 0.6, -1.0, 0.135, false, "service"],
+          [0.79, 1.97, 0.6, -1.0, 0.135, false, "service"]
+        ],
+        "trunkZ": 0.3,
+        "fittings": [
+          {
+            "type": "cables",
+            "x0": -5.2,
+            "x1": 5.2,
+            "z": 0.3
+          },
+          {
+            "type": "cables",
+            "x0": -5.2,
+            "x1": 5.2,
+            "z": -0.42
+          }
+        ]
+      },
+      "roof": {
+        "covers": {
+          "material": "cream",
+          "section": [[3.5, 1.105], [3.6, 1.052], [3.72, 0.968], [3.775, 0.898], [3.797, 0.852]],
+          "spans": [[-8.86, 8.86]],
+          "joint": 1.905,
+          "rivets": 0.32,
+          "dots": [8.55, 6.65, 4.75, 2.86, 0.96, -0.94, -2.84, -4.72, -6.6, -8.5],
+          "dotAt": 0.28,
+          "vents": [
+            {
+              "x": 4.45,
+              "n": 3,
+              "pitch": 0.055,
+              "t": 0.5,
+              "r": 0.019
+            },
+            {
+              "x": -4.4,
+              "n": 3,
+              "pitch": 0.055,
+              "t": 0.5,
+              "r": 0.019
+            }
+          ],
+          "steps": []
+        },
+        "fittings": []
+      },
+      "audit": {
+        "length": 18.3,
+        "steel": false,
+        "clear": [[[-8.85, 1.17, -0.3], [8.85, 2.95, 0.3]]],
+        "glazing": [[-3.2, 2.05], [2.5, 2.05], [-7.6, 2.05]],
+        "contactHeight": 5.1
+      }
+    },
+    "mid-siv": {
+      "file": "mid-siv.glb",
+      "number": "9854",
+      "position": 2,
+      "sides": {
+        "L": [
+          {
+            "from": -9.1485,
+            "to": -6.34,
+            "panes": [
+              {
+                "x": -7.98,
+                "w": 1.802,
+                "y": 2.354,
+                "h": 1.046,
+                "r": 0.075,
+                "bars": [[0, 0.03, 0.018, "alloy"]],
+                "blinds": [[-0.46, 0.86, 0.3]],
+                "blindZ": 1.3945
+              }
+            ]
+          },
+          {
+            "from": -6.34,
+            "to": -5.04,
+            "panes": [
+              {
+                "x": -5.69,
+                "w": 1.2999,
+                "y": 2.06,
+                "h": 1.85,
+                "r": 0.02,
+                "open": true
+              }
+            ]
+          },
+          {
+            "from": -5.04,
+            "to": -0.65,
+            "panes": [
+              {
+                "x": -2.845,
+                "w": 2.882,
+                "y": 2.354,
+                "h": 1.046,
+                "r": 0.075,
+                "bars": [
+                  [0, 0.068, 0.016, "frit"],
+                  [-0.722, 0.016, 0.03, "alloy"],
+                  [0.722, 0.016, 0.03, "alloy"]
+                ],
+                "blinds": [[-1.08, 0.69, 0.75], [-0.36, 0.69, 0.75], [1.08, 0.69, 0.52]],
+                "blindZ": 1.3945
+              }
+            ]
+          },
+          {
+            "from": -0.65,
+            "to": 0.65,
+            "panes": [
+              {
+                "x": 0,
+                "w": 1.2999,
+                "y": 2.06,
+                "h": 1.85,
+                "r": 0.02,
+                "open": true
+              }
+            ]
+          },
+          {
+            "from": 0.65,
+            "to": 5.04,
+            "panes": [
+              {
+                "x": 2.845,
+                "w": 2.882,
+                "y": 2.354,
+                "h": 1.046,
+                "r": 0.075,
+                "bars": [
+                  [0, 0.068, 0.016, "frit"],
+                  [-0.722, 0.016, 0.03, "alloy"],
+                  [0.722, 0.016, 0.03, "alloy"]
+                ],
+                "blinds": [
+                  [-1.08, 0.69, 0.86],
+                  [-0.36, 0.69, 0.93],
+                  [0.36, 0.69, 0.95],
+                  [1.08, 0.69, 0.6]
+                ],
+                "blindZ": 1.3945
+              }
+            ]
+          },
+          {
+            "from": 5.04,
+            "to": 6.34,
+            "panes": [
+              {
+                "x": 5.69,
+                "w": 1.2999,
+                "y": 2.06,
+                "h": 1.85,
+                "r": 0.02,
+                "open": true
+              }
+            ]
+          },
+          {
+            "from": 6.34,
+            "to": 9.1485,
+            "panes": [
+              {
+                "x": 7.98,
+                "w": 1.802,
+                "y": 2.354,
+                "h": 1.046,
+                "r": 0.075,
+                "bars": [[0, 0.03, 0.018, "alloy"]],
+                "blinds": [[-0.46, 0.86, 0.3]],
+                "blindZ": 1.3945
+              }
+            ]
+          }
+        ],
+        "R": [
+          {
+            "from": -9.1485,
+            "to": -6.34,
+            "panes": [
+              {
+                "x": -7.98,
+                "w": 1.802,
+                "y": 2.354,
+                "h": 1.046,
+                "r": 0.075,
+                "bars": [[0, 0.03, 0.018, "alloy"]],
+                "blinds": [[0.46, 0.86, 0.26]],
+                "blindZ": 1.3945
+              }
+            ]
+          },
+          {
+            "from": -6.34,
+            "to": -5.04,
+            "panes": [
+              {
+                "x": -5.69,
+                "w": 1.2999,
+                "y": 2.06,
+                "h": 1.85,
+                "r": 0.02,
+                "open": true
+              }
+            ]
+          },
+          {
+            "from": -5.04,
+            "to": -0.65,
+            "panes": [
+              {
+                "x": -2.845,
+                "w": 2.882,
+                "y": 2.354,
+                "h": 1.046,
+                "r": 0.075,
+                "bars": [
+                  [0, 0.068, 0.016, "frit"],
+                  [-0.722, 0.016, 0.03, "alloy"],
+                  [0.722, 0.016, 0.03, "alloy"]
+                ],
+                "blinds": [[-0.36, 0.69, 0.98], [0.36, 0.69, 0.6]],
+                "blindZ": 1.3945
+              }
+            ]
+          },
+          {
+            "from": -0.65,
+            "to": 0.65,
+            "panes": [
+              {
+                "x": 0,
+                "w": 1.2999,
+                "y": 2.06,
+                "h": 1.85,
+                "r": 0.02,
+                "open": true
+              }
+            ]
+          },
+          {
+            "from": 0.65,
+            "to": 5.04,
+            "panes": [
+              {
+                "x": 2.845,
+                "w": 2.882,
+                "y": 2.354,
+                "h": 1.046,
+                "r": 0.075,
+                "bars": [
+                  [0, 0.068, 0.016, "frit"],
+                  [-0.722, 0.016, 0.03, "alloy"],
+                  [0.722, 0.016, 0.03, "alloy"]
+                ],
+                "blinds": [[1.08, 0.69, 0.32], [-1.08, 0.69, 0.55]],
+                "blindZ": 1.3945
+              }
+            ]
+          },
+          {
+            "from": 5.04,
+            "to": 6.34,
+            "panes": [
+              {
+                "x": 5.69,
+                "w": 1.2999,
+                "y": 2.06,
+                "h": 1.85,
+                "r": 0.02,
+                "open": true
+              }
+            ]
+          },
+          {
+            "from": 6.34,
+            "to": 9.1485,
+            "panes": [
+              {
+                "x": 7.98,
+                "w": 1.802,
+                "y": 2.354,
+                "h": 1.046,
+                "r": 0.075,
+                "bars": [[0, 0.03, 0.018, "alloy"]],
+                "blinds": [[0.46, 0.86, 0.26]],
+                "blindZ": 1.3945
+              }
+            ]
+          }
+        ]
+      },
+      "body": {
+        "front": 9.1485
+      },
+      "doors": {
+        "x": [5.69, 0, -5.69]
+      },
+      "decals": [
+        {
+          "sides": "L",
+          "x": 2.85,
+          "y": 1.38,
+          "w": 0.75,
+          "h": 0.2388,
+          "rect": [1024, 336, 1024, 326],
+          "z": 1.4704,
+          "material": "decals"
+        },
+        {
+          "sides": "R",
+          "x": -2.85,
+          "y": 1.38,
+          "w": 0.75,
+          "h": 0.2388,
+          "rect": [1024, 336, 1024, 326],
+          "z": 1.4704,
+          "material": "decals"
+        },
+        {
+          "sides": "L",
+          "x": -8.52,
+          "y": 3.08,
+          "w": 0.568,
+          "h": 0.181,
+          "rect": [1024, 336, 1024, 326],
+          "z": 1.4704,
+          "material": "decals"
+        },
+        {
+          "sides": "R",
+          "x": 8.52,
+          "y": 3.08,
+          "w": 0.568,
+          "h": 0.181,
+          "rect": [1024, 336, 1024, 326],
+          "z": 1.4704,
+          "material": "decals"
+        },
+        {
+          "sides": "LR",
+          "x": 8.4,
+          "y": 0.985,
+          "w": 0.09,
+          "h": 0.08,
+          "rect": [1040, 700, 180, 160],
+          "z": 1.4704,
+          "material": "decals"
+        },
+        {
+          "sides": "LR",
+          "x": 6.43,
+          "y": 2.7,
+          "w": 0.11,
+          "h": 0.11,
+          "rect": [1410, 700, 160, 160],
+          "z": 1.4704,
+          "material": "decals"
+        },
+        {
+          "sides": "LR",
+          "x": -6.43,
+          "y": 2.7,
+          "w": 0.11,
+          "h": 0.11,
+          "rect": [1410, 700, 160, 160],
+          "z": 1.4704,
+          "material": "decals"
+        }
+      ],
+      "fittings": [
+        {
+          "type": "pilot",
+          "sides": "L",
+          "x": [-2.1, -3.55],
+          "y": 3.1,
+          "k": "frit"
+        },
+        {
+          "type": "pilot",
+          "sides": "R",
+          "x": [2.1, 3.55],
+          "y": 3.1,
+          "k": "frit"
+        }
+      ],
+      "saloon": {
+        "kit": "transverse",
+        "floorY": 1.15,
+        "wallZ": 1.2705,
+        "seat": {
+          "width": 0.9,
+          "wallGap": 0.018,
+          "depth": 0.46,
+          "height": 0.42,
+          "backTop": 0.84,
+          "backT": 0.085,
+          "lean": 0.125,
+          "edge": 0.075,
+          "middle": 0.095,
+          "plain": "velour",
+          "pattern": "velour_dot",
+          "uv": 4,
+          "rest": {
+            "top": 1.075,
+            "w": 0.37,
+            "t": 0.085,
+            "cover": 0.3,
+            "material": "headcloth"
+          },
+          "arm": {
+            "panel": [[-0.2, 0.2], [0.19, 0.2], [0.235, 0.6], [-0.265, 0.6]],
+            "t": 0.036,
+            "band": "inox",
+            "cap": "wood_light",
+            "capL": 0.43,
+            "capX": -0.015,
+            "tilt": 0
+          },
+          "handle": {
+            "material": "chrome",
+            "r": 0.0115
+          },
+          "board": {
+            "material": "wood",
+            "bottom": 0.06,
+            "top": 1.13,
+            "w": 0.93,
+            "t": 0.03,
+            "wing": 0.16,
+            "r": 0.1,
+            "pad": {
+              "y": 0.86,
+              "h": 0.15,
+              "t": 0.03,
+              "from": 0.1,
+              "to": 0.84,
+              "material": "velour"
+            },
+            "rail": {
+              "material": "chrome",
+              "y": 1.02,
+              "r": 0.0135,
+              "in": 0.05,
+              "bend": 0.07
+            }
+          },
+          "pedestal": {
+            "material": "inox",
+            "r": 0.05,
+            "at": 0.47
+          }
+        },
+        "rows": [
+          {
+            "x": 4.27,
+            "dir": -1,
+            "board": true
+          },
+          {
+            "x": 3.32,
+            "dir": 1
+          },
+          {
+            "x": 2.37,
+            "dir": 1
+          },
+          {
+            "x": 1.42,
+            "dir": 1,
+            "board": true
+          },
+          {
+            "x": -1.42,
+            "dir": -1,
+            "board": true
+          },
+          {
+            "x": -2.37,
+            "dir": 1
+          },
+          {
+            "x": -3.32,
+            "dir": 1
+          },
+          {
+            "x": -4.27,
+            "dir": 1,
+            "board": true
+          },
+          {
+            "x": 8.62,
+            "dir": -1
+          },
+          {
+            "x": 7.02,
+            "dir": 1,
+            "board": true
+          }
+        ],
+        "bench": {
+          "pitch": 0.48,
+          "height": 0.42,
+          "depth": 0.47,
+          "backTop": 0.86,
+          "material": "velour",
+          "uv": 4,
+          "edge": 0.022,
+          "under": "graphite",
+          "casing": {
+            "material": "skirting",
+            "h": 0.3,
+            "d": 0.36
+          },
+          "end": {
+            "bottom": 0.2,
+            "top": 0.66,
+            "depth": 0.47,
+            "t": 0.034,
+            "frame": "inox",
+            "bow": {
+              "y": 1.02,
+              "r": 0.0125
+            }
+          }
+        },
+        "benches": [
+          {
+            "side": "L",
+            "from": -8.98,
+            "seats": 4,
+            "arms": "front"
+          },
+          {
+            "side": "R",
+            "from": -8.98,
+            "seats": 3,
+            "arms": "both"
+          }
+        ],
+        "floor": {
+          "from": -9.02,
+          "to": 9.02,
+          "uv": 1.0,
+          "patches": [
+            {
+              "rect": [-9.02, -0.33, 9.02, 0.33],
+              "material": "aisle",
+              "uv": 1.5151515151515151
+            }
+          ],
+          "skirting": {
+            "material": "skirting",
+            "h": 0.1,
+            "cove": true
+          },
+          "skirtSpans": [[-9.02, -6.44], [-4.94, -0.75], [0.75, 4.94], [6.44, 9.02]]
+        },
+        "cornice": {
+          "material": "ivory",
+          "section": [
+            [2.975, 1.268],
+            [2.982, 1.1],
+            [3.01, 1.02],
+            [3.08, 0.975],
+            [3.18, 0.965],
+            [3.27, 0.985],
+            [3.3, 1.02]
+          ],
+          "steps": 4
+        },
+        "ceiling": {
+          "from": -9.02,
+          "to": 9.02,
+          "panels": 10,
+          "cove": [[3.3, 1.02], [3.345, 1.1], [3.4, 1.06], [3.44, 0.95], [3.455, 0.84]],
+          "coveMaterial": "ceiling",
+          "glow": {
+            "y": 3.315,
+            "z": 1.075,
+            "w": 0.035,
+            "h": 0.022
+          },
+          "lens": {
+            "x": [
+              -8.4244, -7.4333, -6.4422, -5.4511, -4.46, -3.4689, -2.4778, -1.4867, -0.4956, 0.4956,
+              1.4867, 2.4778, 3.4689, 4.46, 5.4511, 6.4422, 7.4333, 8.4244
+            ],
+            "w": 0.38,
+            "d": 0.2,
+            "y": 3.325,
+            "z": 0.985,
+            "rise": 0.1,
+            "sag": 0.02
+          },
+          "edge": 0.84,
+          "slot": 0.5,
+          "duct": 0.23,
+          "y": 3.455,
+          "vanes": 9
+        },
+        "rack": {
+          "y": 1.72,
+          "front": 0.93,
+          "t": 0.028,
+          "cheek": 0.13,
+          "material": "ivory"
+        },
+        "racks": [
+          [-8.969999999999999, -6.49, "LR"],
+          [-4.890000000000001, -0.8, "LR"],
+          [0.8, 4.890000000000001, "LR"],
+          [6.49, 8.969999999999999, "LR"]
+        ],
+        "straps": {
+          "y": 1.93,
+          "z": 0.72,
+          "spans": [[-8.87, 8.87]],
+          "pitch": 0.3,
+          "drop": 0.13,
+          "ring": 0.052,
+          "hang": 0.33,
+          "r": 0.0145
+        },
+        "hangers": [
+          {
+            "x": -7.6,
+            "y": 2.24,
+            "w": 0.515,
+            "h": 0.364,
+            "materials": ["poster1", "poster2"]
+          },
+          {
+            "x": -4.27,
+            "y": 2.24,
+            "w": 0.515,
+            "h": 0.364,
+            "materials": ["poster3", "poster1"]
+          },
+          {
+            "x": -1.42,
+            "y": 2.24,
+            "w": 0.515,
+            "h": 0.364,
+            "materials": ["poster2", "poster3"]
+          },
+          {
+            "x": 1.42,
+            "y": 2.24,
+            "w": 0.515,
+            "h": 0.364,
+            "materials": ["poster1", "poster3"]
+          },
+          {
+            "x": 4.27,
+            "y": 2.24,
+            "w": 0.515,
+            "h": 0.364,
+            "materials": ["poster2", "poster1"]
+          },
+          {
+            "x": 7.6,
+            "y": 2.24,
+            "w": 0.515,
+            "h": 0.364,
+            "materials": ["poster3", "poster2"]
+          }
+        ],
+        "frames": [],
+        "trim": {
+          "w": 0.03,
+          "low": 0.62,
+          "joints": []
+        },
+        "poles": [
+          {
+            "x": -6.41,
+            "out": 0.075,
+            "y0": 0.92,
+            "y1": 1.8
+          },
+          {
+            "x": -4.970000000000001,
+            "out": 0.075,
+            "y0": 0.92,
+            "y1": 1.8
+          },
+          {
+            "x": -0.72,
+            "out": 0.075,
+            "y0": 0.92,
+            "y1": 1.8
+          },
+          {
+            "x": 0.72,
+            "out": 0.075,
+            "y0": 0.92,
+            "y1": 1.8
+          },
+          {
+            "x": 4.970000000000001,
+            "out": 0.075,
+            "y0": 0.92,
+            "y1": 1.8
+          },
+          {
+            "x": 6.41,
+            "out": 0.075,
+            "y0": 0.92,
+            "y1": 1.8
+          }
+        ],
+        "ends": [
+          {
+            "end": -1,
+            "depth": 0.13,
+            "material": "wood_dark",
+            "half": 0.36,
+            "top": 2.33,
+            "doorTop": 1.9,
+            "window": {
+              "z": 0.84,
+              "y": 1.235,
+              "w": 0.5,
+              "h": 0.9
+            },
+            "leaf": {
+              "w": 0.4,
+              "h": 1.42,
+              "y": 1.02,
+              "r": 0.07
+            }
+          },
+          {
+            "end": 1,
+            "depth": 0.13,
+            "material": "wood_dark",
+            "half": 0.36,
+            "top": 2.33,
+            "doorTop": 1.9,
+            "window": {
+              "z": 0.84,
+              "y": 1.235,
+              "w": 0.5,
+              "h": 0.9
+            },
+            "leaf": {
+              "w": 0.4,
+              "h": 1.42,
+              "y": 1.02,
+              "r": 0.07
+            }
+          }
+        ]
+      },
+      "bogies": {
+        "motors": false
+      },
+      "underfloor": {
+        "cabinets": {
+          "L": [
+            [3.875, 1.29, 0.68, 0.8, 1, "sealed", "under_dark"],
+            [2.785, 0.49, 0.67, 1.2, 1, "sealed", "service"],
+            [2.355, 0.23, 0.3, 1.16, 1, "sealed", "service"],
+            [1.37, 1.96, 0.68, 0.8, 1, "sealed", "under_dark"],
+            [-0.4575, 1.575, 0.62, 1.2, 1, "sealed", "service"],
+            [-1.68, 0.6, 0.66, 1.2, 1, "sealed", "service"],
+            [-2.9425, 1.915, 0.66, 1.2, 2, "sealed", "service"],
+            [-4.4, 0.6, 0.52, 1.0, 1, "sealed", "under_dark"],
+            [8.665, 0.51, 0.65, 1.16, 1, "sealed", "service"]
+          ],
+          "R": [
+            [-4.41, 0.49, 0.52, 1.12, 1, "sealed", "service"],
+            [-3.7875, 0.295, 0.52, 1.17, 1, "sealed", "service"],
+            [-3.51, 0.18, 0.66, 0.9, 1, "sealed", "under_dark"],
+            [-3.2275, 0.315, 0.66, 1.2, 1, "sealed", "service"],
+            [-2.6125, 0.895, 0.66, 1.2, 1, "sealed", "service"],
+            [-1.0, 0.85, 0.66, 1.2, 2, "sealed", "service"],
+            [1.39, 1.98, 0.66, 1.2, 3, "sealed", "service"],
+            [2.735, 0.61, 0.28, 1.18, 1, "horizontal", "service"],
+            [2.735, 0.53, 0.66, 0.92, 1, "sealed", "under_dark"],
+            [3.84, 1.26, 0.67, 1.2, 1, "sealed", "service"]
+          ]
+        },
+        "tanks": [
+          [3.33, 4.51, 0.6, -1.0, 0.135, false, "service"],
+          [0.79, 1.97, 0.6, -1.0, 0.135, false, "service"]
+        ],
+        "trunkZ": 0.3,
+        "fittings": [
+          {
+            "type": "grilleBox",
+            "side": "R",
+            "x": -1.7775,
+            "w": 0.625,
+            "h": 0.43,
+            "z": 1.2,
+            "top": 0.84,
+            "tray": 0,
+            "paint": "service",
+            "rows": 10,
+            "cols": 14
+          },
+          {
+            "type": "grilleBox",
+            "side": "R",
+            "x": -0.2225,
+            "w": 0.625,
+            "h": 0.43,
+            "z": 1.2,
+            "top": 0.84,
+            "tray": 0,
+            "paint": "service",
+            "rows": 10,
+            "cols": 14
+          },
+          {
+            "type": "cables",
+            "x0": -5.2,
+            "x1": 5.2,
+            "z": 0.3
+          },
+          {
+            "type": "cables",
+            "x0": -5.2,
+            "x1": 5.2,
+            "z": -0.42
+          }
+        ]
+      },
+      "roof": {
+        "covers": {
+          "material": "cream",
+          "section": [[3.5, 1.105], [3.6, 1.052], [3.72, 0.968], [3.775, 0.898], [3.797, 0.852]],
+          "spans": [[-8.86, 8.86]],
+          "joint": 1.905,
+          "rivets": 0.32,
+          "dots": [8.55, 6.65, 4.75, 2.86, 0.96, -0.94, -2.84, -4.72, -6.6, -8.5],
+          "dotAt": 0.28,
+          "vents": [
+            {
+              "x": 4.45,
+              "n": 3,
+              "pitch": 0.055,
+              "t": 0.5,
+              "r": 0.019
+            },
+            {
+              "x": -4.4,
+              "n": 3,
+              "pitch": 0.055,
+              "t": 0.5,
+              "r": 0.019
+            }
+          ],
+          "steps": []
+        },
+        "fittings": []
+      },
+      "audit": {
+        "length": 18.3,
+        "steel": false,
+        "clear": [[[-8.85, 1.17, -0.3], [8.85, 2.95, 0.3]]],
+        "glazing": [[-3.2, 2.05], [2.5, 2.05], [-7.6, 2.05]],
+        "contactHeight": 5.1
+      }
+    },
+    "mid-pantograph": {
+      "file": "mid-pantograph.glb",
+      "number": "9804",
+      "position": 7,
+      "sides": {
+        "L": [
+          {
+            "from": -9.1485,
+            "to": -6.34,
+            "panes": [
+              {
+                "x": -7.98,
+                "w": 1.802,
+                "y": 2.354,
+                "h": 1.046,
+                "r": 0.075,
+                "bars": [[0, 0.03, 0.018, "alloy"]],
+                "blinds": [[-0.46, 0.86, 0.3]],
+                "blindZ": 1.3945
+              }
+            ]
+          },
+          {
+            "from": -6.34,
+            "to": -5.04,
+            "panes": [
+              {
+                "x": -5.69,
+                "w": 1.2999,
+                "y": 2.06,
+                "h": 1.85,
+                "r": 0.02,
+                "open": true
+              }
+            ]
+          },
+          {
+            "from": -5.04,
+            "to": -0.65,
+            "panes": [
+              {
+                "x": -2.845,
+                "w": 2.882,
+                "y": 2.354,
+                "h": 1.046,
+                "r": 0.075,
+                "bars": [
+                  [0, 0.068, 0.016, "frit"],
+                  [-0.722, 0.016, 0.03, "alloy"],
+                  [0.722, 0.016, 0.03, "alloy"]
+                ],
+                "blinds": [[-1.08, 0.69, 0.75], [-0.36, 0.69, 0.75], [1.08, 0.69, 0.52]],
+                "blindZ": 1.3945
+              }
+            ]
+          },
+          {
+            "from": -0.65,
+            "to": 0.65,
+            "panes": [
+              {
+                "x": 0,
+                "w": 1.2999,
+                "y": 2.06,
+                "h": 1.85,
+                "r": 0.02,
+                "open": true
+              }
+            ]
+          },
+          {
+            "from": 0.65,
+            "to": 5.04,
+            "panes": [
+              {
+                "x": 2.845,
+                "w": 2.882,
+                "y": 2.354,
+                "h": 1.046,
+                "r": 0.075,
+                "bars": [
+                  [0, 0.068, 0.016, "frit"],
+                  [-0.722, 0.016, 0.03, "alloy"],
+                  [0.722, 0.016, 0.03, "alloy"]
+                ],
+                "blinds": [
+                  [-1.08, 0.69, 0.86],
+                  [-0.36, 0.69, 0.93],
+                  [0.36, 0.69, 0.95],
+                  [1.08, 0.69, 0.6]
+                ],
+                "blindZ": 1.3945
+              }
+            ]
+          },
+          {
+            "from": 5.04,
+            "to": 6.34,
+            "panes": [
+              {
+                "x": 5.69,
+                "w": 1.2999,
+                "y": 2.06,
+                "h": 1.85,
+                "r": 0.02,
+                "open": true
+              }
+            ]
+          },
+          {
+            "from": 6.34,
+            "to": 9.1485,
+            "panes": [
+              {
+                "x": 7.98,
+                "w": 1.802,
+                "y": 2.354,
+                "h": 1.046,
+                "r": 0.075,
+                "bars": [[0, 0.03, 0.018, "alloy"]],
+                "blinds": [[-0.46, 0.86, 0.3]],
+                "blindZ": 1.3945
+              }
+            ]
+          }
+        ],
+        "R": [
+          {
+            "from": -9.1485,
+            "to": -6.34,
+            "panes": [
+              {
+                "x": -7.98,
+                "w": 1.802,
+                "y": 2.354,
+                "h": 1.046,
+                "r": 0.075,
+                "bars": [[0, 0.03, 0.018, "alloy"]],
+                "blinds": [[0.46, 0.86, 0.26]],
+                "blindZ": 1.3945
+              }
+            ]
+          },
+          {
+            "from": -6.34,
+            "to": -5.04,
+            "panes": [
+              {
+                "x": -5.69,
+                "w": 1.2999,
+                "y": 2.06,
+                "h": 1.85,
+                "r": 0.02,
+                "open": true
+              }
+            ]
+          },
+          {
+            "from": -5.04,
+            "to": -0.65,
+            "panes": [
+              {
+                "x": -2.845,
+                "w": 2.882,
+                "y": 2.354,
+                "h": 1.046,
+                "r": 0.075,
+                "bars": [
+                  [0, 0.068, 0.016, "frit"],
+                  [-0.722, 0.016, 0.03, "alloy"],
+                  [0.722, 0.016, 0.03, "alloy"]
+                ],
+                "blinds": [[-0.36, 0.69, 0.98], [0.36, 0.69, 0.6]],
+                "blindZ": 1.3945
+              }
+            ]
+          },
+          {
+            "from": -0.65,
+            "to": 0.65,
+            "panes": [
+              {
+                "x": 0,
+                "w": 1.2999,
+                "y": 2.06,
+                "h": 1.85,
+                "r": 0.02,
+                "open": true
+              }
+            ]
+          },
+          {
+            "from": 0.65,
+            "to": 5.04,
+            "panes": [
+              {
+                "x": 2.845,
+                "w": 2.882,
+                "y": 2.354,
+                "h": 1.046,
+                "r": 0.075,
+                "bars": [
+                  [0, 0.068, 0.016, "frit"],
+                  [-0.722, 0.016, 0.03, "alloy"],
+                  [0.722, 0.016, 0.03, "alloy"]
+                ],
+                "blinds": [[1.08, 0.69, 0.32], [-1.08, 0.69, 0.55]],
+                "blindZ": 1.3945
+              }
+            ]
+          },
+          {
+            "from": 5.04,
+            "to": 6.34,
+            "panes": [
+              {
+                "x": 5.69,
+                "w": 1.2999,
+                "y": 2.06,
+                "h": 1.85,
+                "r": 0.02,
+                "open": true
+              }
+            ]
+          },
+          {
+            "from": 6.34,
+            "to": 9.1485,
+            "panes": [
+              {
+                "x": 7.98,
+                "w": 1.802,
+                "y": 2.354,
+                "h": 1.046,
+                "r": 0.075,
+                "bars": [[0, 0.03, 0.018, "alloy"]],
+                "blinds": [[0.46, 0.86, 0.26]],
+                "blindZ": 1.3945
+              }
+            ]
+          }
+        ]
+      },
+      "body": {
+        "front": 9.1485
+      },
+      "doors": {
+        "x": [5.69, 0, -5.69]
+      },
+      "decals": [
+        {
+          "sides": "L",
+          "x": 2.85,
+          "y": 1.38,
+          "w": 0.75,
+          "h": 0.2388,
+          "rect": [0, 672, 1024, 326],
+          "z": 1.4704,
+          "material": "decals"
+        },
+        {
+          "sides": "R",
+          "x": -2.85,
+          "y": 1.38,
+          "w": 0.75,
+          "h": 0.2388,
+          "rect": [0, 672, 1024, 326],
+          "z": 1.4704,
+          "material": "decals"
+        },
+        {
+          "sides": "L",
+          "x": -8.52,
+          "y": 3.08,
+          "w": 0.568,
+          "h": 0.181,
+          "rect": [0, 672, 1024, 326],
+          "z": 1.4704,
+          "material": "decals"
+        },
+        {
+          "sides": "R",
+          "x": 8.52,
+          "y": 3.08,
+          "w": 0.568,
+          "h": 0.181,
+          "rect": [0, 672, 1024, 326],
+          "z": 1.4704,
+          "material": "decals"
+        },
+        {
+          "sides": "LR",
+          "x": 8.4,
+          "y": 0.985,
+          "w": 0.09,
+          "h": 0.08,
+          "rect": [1040, 700, 180, 160],
+          "z": 1.4704,
+          "material": "decals"
+        },
+        {
+          "sides": "LR",
+          "x": 6.43,
+          "y": 2.7,
+          "w": 0.11,
+          "h": 0.11,
+          "rect": [1580, 870, 160, 160],
+          "z": 1.4704,
+          "material": "decals"
+        },
+        {
+          "sides": "LR",
+          "x": -6.43,
+          "y": 2.7,
+          "w": 0.11,
+          "h": 0.11,
+          "rect": [1580, 870, 160, 160],
+          "z": 1.4704,
+          "material": "decals"
+        }
+      ],
+      "fittings": [
+        {
+          "type": "pilot",
+          "sides": "L",
+          "x": [-2.1, -3.55],
+          "y": 3.1,
+          "k": "frit"
+        },
+        {
+          "type": "pilot",
+          "sides": "R",
+          "x": [2.1, 3.55],
+          "y": 3.1,
+          "k": "frit"
+        }
+      ],
+      "saloon": {
+        "kit": "transverse",
+        "floorY": 1.15,
+        "wallZ": 1.2705,
+        "seat": {
+          "width": 0.9,
+          "wallGap": 0.018,
+          "depth": 0.46,
+          "height": 0.42,
+          "backTop": 0.84,
+          "backT": 0.085,
+          "lean": 0.125,
+          "edge": 0.075,
+          "middle": 0.095,
+          "plain": "velour",
+          "pattern": "velour_dot",
+          "uv": 4,
+          "rest": {
+            "top": 1.075,
+            "w": 0.37,
+            "t": 0.085,
+            "cover": 0.3,
+            "material": "headcloth"
+          },
+          "arm": {
+            "panel": [[-0.2, 0.2], [0.19, 0.2], [0.235, 0.6], [-0.265, 0.6]],
+            "t": 0.036,
+            "band": "inox",
+            "cap": "wood_light",
+            "capL": 0.43,
+            "capX": -0.015,
+            "tilt": 0
+          },
+          "handle": {
+            "material": "chrome",
+            "r": 0.0115
+          },
+          "board": {
+            "material": "wood",
+            "bottom": 0.06,
+            "top": 1.13,
+            "w": 0.93,
+            "t": 0.03,
+            "wing": 0.16,
+            "r": 0.1,
+            "pad": {
+              "y": 0.86,
+              "h": 0.15,
+              "t": 0.03,
+              "from": 0.1,
+              "to": 0.84,
+              "material": "velour"
+            },
+            "rail": {
+              "material": "chrome",
+              "y": 1.02,
+              "r": 0.0135,
+              "in": 0.05,
+              "bend": 0.07
+            }
+          },
+          "pedestal": {
+            "material": "inox",
+            "r": 0.05,
+            "at": 0.47
+          }
+        },
+        "rows": [
+          {
+            "x": 4.27,
+            "dir": -1,
+            "board": true
+          },
+          {
+            "x": 3.32,
+            "dir": 1
+          },
+          {
+            "x": 2.37,
+            "dir": 1
+          },
+          {
+            "x": 1.42,
+            "dir": 1,
+            "board": true
+          },
+          {
+            "x": -1.42,
+            "dir": -1,
+            "board": true
+          },
+          {
+            "x": -2.37,
+            "dir": 1
+          },
+          {
+            "x": -3.32,
+            "dir": 1
+          },
+          {
+            "x": -4.27,
+            "dir": 1,
+            "board": true
+          },
+          {
+            "x": 8.62,
+            "dir": -1
+          },
+          {
+            "x": 7.02,
+            "dir": 1,
+            "board": true
+          }
+        ],
+        "bench": {
+          "pitch": 0.48,
+          "height": 0.42,
+          "depth": 0.47,
+          "backTop": 0.86,
+          "material": "velour",
+          "uv": 4,
+          "edge": 0.022,
+          "under": "graphite",
+          "casing": {
+            "material": "skirting",
+            "h": 0.3,
+            "d": 0.36
+          },
+          "end": {
+            "bottom": 0.2,
+            "top": 0.66,
+            "depth": 0.47,
+            "t": 0.034,
+            "frame": "inox",
+            "bow": {
+              "y": 1.02,
+              "r": 0.0125
+            }
+          }
+        },
+        "benches": [
+          {
+            "side": "L",
+            "from": -8.98,
+            "seats": 4,
+            "arms": "front"
+          },
+          {
+            "side": "R",
+            "from": -8.98,
+            "seats": 3,
+            "arms": "both"
+          }
+        ],
+        "floor": {
+          "from": -9.02,
+          "to": 9.02,
+          "uv": 1.0,
+          "patches": [
+            {
+              "rect": [-9.02, -0.33, 9.02, 0.33],
+              "material": "aisle",
+              "uv": 1.5151515151515151
+            }
+          ],
+          "skirting": {
+            "material": "skirting",
+            "h": 0.1,
+            "cove": true
+          },
+          "skirtSpans": [[-9.02, -6.44], [-4.94, -0.75], [0.75, 4.94], [6.44, 9.02]]
+        },
+        "cornice": {
+          "material": "ivory",
+          "section": [
+            [2.975, 1.268],
+            [2.982, 1.1],
+            [3.01, 1.02],
+            [3.08, 0.975],
+            [3.18, 0.965],
+            [3.27, 0.985],
+            [3.3, 1.02]
+          ],
+          "steps": 4
+        },
+        "ceiling": {
+          "from": -9.02,
+          "to": 9.02,
+          "panels": 10,
+          "cove": [[3.3, 1.02], [3.345, 1.1], [3.4, 1.06], [3.44, 0.95], [3.455, 0.84]],
+          "coveMaterial": "ceiling",
+          "glow": {
+            "y": 3.315,
+            "z": 1.075,
+            "w": 0.035,
+            "h": 0.022
+          },
+          "lens": {
+            "x": [
+              -8.4244, -7.4333, -6.4422, -5.4511, -4.46, -3.4689, -2.4778, -1.4867, -0.4956, 0.4956,
+              1.4867, 2.4778, 3.4689, 4.46, 5.4511, 6.4422, 7.4333, 8.4244
+            ],
+            "w": 0.38,
+            "d": 0.2,
+            "y": 3.325,
+            "z": 0.985,
+            "rise": 0.1,
+            "sag": 0.02
+          },
+          "edge": 0.84,
+          "slot": 0.5,
+          "duct": 0.23,
+          "y": 3.455,
+          "vanes": 9
+        },
+        "rack": {
+          "y": 1.72,
+          "front": 0.93,
+          "t": 0.028,
+          "cheek": 0.13,
+          "material": "ivory"
+        },
+        "racks": [
+          [-8.969999999999999, -6.49, "LR"],
+          [-4.890000000000001, -0.8, "LR"],
+          [0.8, 4.890000000000001, "LR"],
+          [6.49, 8.969999999999999, "LR"]
+        ],
+        "straps": {
+          "y": 1.93,
+          "z": 0.72,
+          "spans": [[-8.87, 8.87]],
+          "pitch": 0.3,
+          "drop": 0.13,
+          "ring": 0.052,
+          "hang": 0.33,
+          "r": 0.0145
+        },
+        "hangers": [
+          {
+            "x": -7.6,
+            "y": 2.24,
+            "w": 0.515,
+            "h": 0.364,
+            "materials": ["poster1", "poster2"]
+          },
+          {
+            "x": -4.27,
+            "y": 2.24,
+            "w": 0.515,
+            "h": 0.364,
+            "materials": ["poster3", "poster1"]
+          },
+          {
+            "x": -1.42,
+            "y": 2.24,
+            "w": 0.515,
+            "h": 0.364,
+            "materials": ["poster2", "poster3"]
+          },
+          {
+            "x": 1.42,
+            "y": 2.24,
+            "w": 0.515,
+            "h": 0.364,
+            "materials": ["poster1", "poster3"]
+          },
+          {
+            "x": 4.27,
+            "y": 2.24,
+            "w": 0.515,
+            "h": 0.364,
+            "materials": ["poster2", "poster1"]
+          },
+          {
+            "x": 7.6,
+            "y": 2.24,
+            "w": 0.515,
+            "h": 0.364,
+            "materials": ["poster3", "poster2"]
+          }
+        ],
+        "frames": [],
+        "trim": {
+          "w": 0.03,
+          "low": 0.62,
+          "joints": []
+        },
+        "poles": [
+          {
+            "x": -6.41,
+            "out": 0.075,
+            "y0": 0.92,
+            "y1": 1.8
+          },
+          {
+            "x": -4.970000000000001,
+            "out": 0.075,
+            "y0": 0.92,
+            "y1": 1.8
+          },
+          {
+            "x": -0.72,
+            "out": 0.075,
+            "y0": 0.92,
+            "y1": 1.8
+          },
+          {
+            "x": 0.72,
+            "out": 0.075,
+            "y0": 0.92,
+            "y1": 1.8
+          },
+          {
+            "x": 4.970000000000001,
+            "out": 0.075,
+            "y0": 0.92,
+            "y1": 1.8
+          },
+          {
+            "x": 6.41,
+            "out": 0.075,
+            "y0": 0.92,
+            "y1": 1.8
+          }
+        ],
+        "ends": [
+          {
+            "end": -1,
+            "depth": 0.13,
+            "material": "wood_dark",
+            "half": 0.36,
+            "top": 2.33,
+            "doorTop": 1.9,
+            "window": {
+              "z": 0.84,
+              "y": 1.235,
+              "w": 0.5,
+              "h": 0.9
+            },
+            "leaf": {
+              "w": 0.4,
+              "h": 1.42,
+              "y": 1.02,
+              "r": 0.07
+            }
+          },
+          {
+            "end": 1,
+            "depth": 0.13,
+            "material": "wood_dark",
+            "half": 0.36,
+            "top": 2.33,
+            "doorTop": 1.9,
+            "window": {
+              "z": 0.84,
+              "y": 1.235,
+              "w": 0.5,
+              "h": 0.9
+            },
+            "leaf": {
+              "w": 0.4,
+              "h": 1.42,
+              "y": 1.02,
+              "r": 0.07
+            }
+          }
+        ]
+      },
+      "bogies": {
+        "motors": true
+      },
+      "underfloor": {
+        "cabinets": {
+          "L": [
+            [3.875, 1.29, 0.68, 0.8, 1, "sealed", "under_dark"],
+            [2.795, 0.49, 0.67, 1.2, 1, "sealed", "service"],
+            [2.415, 0.17, 0.16, 1.16, 1, "sealed", "service"],
+            [1.015, 0.95, 0.67, 1.2, 1, "sealed", "service"],
+            [0.4, 0.26, 0.66, 1.19, 1, "sealed", "service"],
+            [-1.315, 0.99, 0.64, 1.2, 1, "sealed", "service"],
+            [-1.94, 0.22, 0.64, 0.9, 1, "sealed", "under_dark"],
+            [-2.205, 0.27, 0.6, 1.17, 1, "sealed", "service"],
+            [-3.28, 0.72, 0.7, 1.05, 1, "sealed", "under_dark"],
+            [-4.26, 0.58, 0.27, 1.15, 1, "sealed", "service"],
+            [-4.24, 0.42, 0.4, 1.05, 1, "sealed", "under_dark"],
+            [8.665, 0.51, 0.65, 1.16, 1, "sealed", "service"]
+          ],
+          "R": [
+            [-4.175, 0.35, 0.24, 1.15, 1, "sealed", "service"],
+            [-4.255, 0.39, 0.36, 1.0, 1, "sealed", "under_dark"],
+            [-3.295, 0.75, 0.7, 1.05, 1, "sealed", "under_dark"],
+            [-2.33, 0.2, 0.5, 1.16, 1, "sealed", "service"],
+            [-1.45, 1.54, 0.56, 1.2, 1, "sealed", "service"],
+            [-0.335, 0.43, 0.66, 1.18, 1, "sealed", "service"],
+            [0.085, 0.39, 0.66, 1.18, 1, "sealed", "service"],
+            [1.39, 1.98, 0.66, 1.2, 3, "sealed", "service"],
+            [2.735, 0.61, 0.28, 1.18, 1, "horizontal", "service"],
+            [2.735, 0.53, 0.66, 0.92, 1, "sealed", "under_dark"],
+            [3.84, 1.26, 0.67, 1.2, 1, "sealed", "service"]
+          ]
+        },
+        "tanks": [[3.33, 4.51, 0.6, -1.0, 0.135, false, "service"]],
+        "trunkZ": 0.3,
+        "fittings": [
+          {
+            "type": "grilleBox",
+            "side": "L",
+            "x": 1.875,
+            "w": 0.63,
+            "h": 0.43,
+            "z": 1.2,
+            "top": 0.84,
+            "tray": 0,
+            "paint": "service",
+            "rows": 10,
+            "cols": 14
+          },
+          {
+            "type": "grilleBox",
+            "side": "L",
+            "x": -0.145,
+            "w": 0.63,
+            "h": 0.43,
+            "z": 1.2,
+            "top": 0.84,
+            "tray": 0,
+            "paint": "service",
+            "rows": 10,
+            "cols": 14
+          },
+          {
+            "type": "cables",
+            "x0": -5.2,
+            "x1": 5.2,
+            "z": 0.3
+          },
+          {
+            "type": "cables",
+            "x0": -5.2,
+            "x1": 5.2,
+            "z": -0.42
+          }
+        ]
+      },
+      "roof": {
+        "covers": {
+          "material": "cream",
+          "section": [[3.5, 1.105], [3.6, 1.052], [3.72, 0.968], [3.775, 0.898], [3.797, 0.852]],
+          "spans": [[-9.0, 8.86]],
+          "joint": 1.905,
+          "rivets": 0.32,
+          "dots": [8.55, 6.65, 4.75, 2.86, 0.96, -0.94, -2.84, -4.72, -6.6, -8.5],
+          "dotAt": 0.28,
+          "vents": [
+            {
+              "x": 4.45,
+              "n": 3,
+              "pitch": 0.055,
+              "t": 0.5,
+              "r": 0.019
+            },
+            {
+              "x": -4.4,
+              "n": 3,
+              "pitch": 0.055,
+              "t": 0.5,
+              "r": 0.019
+            }
+          ],
+          "steps": [[6.36, 0.4], [-6.32, 0.4]]
+        },
+        "fittings": [
+          {
+            "type": "roofBox",
+            "x": [5.62],
+            "w": 0.6,
+            "d": 0.42,
+            "h": 0.24,
+            "k": "roof_box",
+            "ends": "graphite",
+            "lid": "roof_box"
+          },
+          {
+            "type": "roofBox",
+            "x": [-8.0],
+            "w": 0.6,
+            "d": 0.42,
+            "h": 0.24,
+            "k": "roof_box",
+            "ends": "graphite",
+            "lid": "roof_box"
+          },
+          {
+            "type": "roofBox",
+            "x": [-5.77],
+            "w": 0.4,
+            "d": 0.36,
+            "h": 0.12,
+            "k": "hvac"
+          },
+          {
+            "type": "insulator",
+            "x": [5.1, -7.52],
+            "z": 0.3,
+            "h": 0.15
+          },
+          {
+            "type": "cable",
+            "x": [0],
+            "path": [[6.1, 3.85, 0.3], [6.02, 3.8, 0.34], [5.93, 3.8, 0.2]],
+            "r": 0.016
+          },
+          {
+            "type": "cable",
+            "x": [0],
+            "path": [[5.32, 3.78, 0.2], [5.2, 3.84, 0.28], [5.1, 3.85, 0.3]],
+            "r": 0.016
+          },
+          {
+            "type": "cable",
+            "x": [0],
+            "path": [[-7.05, 3.85, 0.3], [-7.3, 3.8, 0.34], [-7.52, 3.85, 0.3], [-7.7, 3.8, 0.2]],
+            "r": 0.016
+          },
+          {
+            "type": "cable",
+            "x": [0],
+            "path": [
+              [5.1, 3.72, -0.46],
+              [4.72, 3.665, -0.74],
+              [-4.72, 3.665, -0.74],
+              [-5.6, 3.72, -0.46]
+            ],
+            "r": 0.018
+          }
+        ]
+      },
+      "pantograph": {
+        "type": "single",
+        "node": "pantograph_main",
+        "head": 6.3,
+        "contact": 5.1,
+        "pivot": 6.62,
+        "knee": [7.5, 4.55],
+        "base": [5.98, 6.98],
+        "frame": 3.84,
+        "tail": {
+          "at": [7.7, 4.43],
+          "anchor": [7.1, 3.9]
+        }
+      },
+      "pantographs": [
+        {
+          "type": "single",
+          "node": "pantograph_second",
+          "head": 6.3,
+          "contact": 5.1,
+          "pivot": 6.62,
+          "knee": [7.5, 4.55],
+          "base": [5.98, 6.98],
+          "frame": 3.84,
+          "tail": {
+            "at": [7.7, 4.43],
+            "anchor": [7.1, 3.9]
+          },
+          "turn": true
+        }
+      ],
+      "audit": {
+        "length": 18.3,
+        "steel": false,
+        "clear": [[[-8.85, 1.17, -0.3], [8.85, 2.95, 0.3]]],
+        "glazing": [[-3.2, 2.05], [2.5, 2.05], [-7.6, 2.05]],
+        "contactHeight": 5.1
+      }
+    }
+  }
+}

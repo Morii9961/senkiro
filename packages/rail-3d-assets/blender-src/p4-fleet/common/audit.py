@@ -72,7 +72,11 @@ def triangles(name, p):
 def audit(car, folder):
     key = car["key"]
     meshes = load(folder / car["file"])
-    steel_channels()
+    if car["audit"].get("steel", True):
+        steel_channels()
+    else:
+        # A painted car has no bare steel sheet left on it.
+        assert not any(m.name in ("mat_v3_brushed", "mat_v3_dull") for m in bpy.data.materials), key
     body, want = meshes["body_shell"], car["audit"]
     tip = meshes["cab_front_assembly"] if car.get("nose") else body
     tip = tip[tip[:, 1] > 1.13]  # coupler below the floor reaches the pitch plane

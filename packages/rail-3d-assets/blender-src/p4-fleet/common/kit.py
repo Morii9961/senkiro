@@ -370,11 +370,23 @@ def upright():
 @contextmanager
 def inset(value):
     """Bring the car sides in by value while the block runs."""
+    old = MESH.get("inset")
     MESH["inset"] = value
     try:
         yield
     finally:
-        MESH.pop("inset")
+        MESH["inset"] = old
+
+
+@contextmanager
+def plain():
+    """Emit parts written in true coordinates: neither tumblehome nor inset applies."""
+    old = {k: MESH.get(k) for k in ("taper", "inset")}
+    MESH.update({"taper": None, "inset": None})
+    try:
+        yield
+    finally:
+        MESH.update(old)
 
 
 def export(path):

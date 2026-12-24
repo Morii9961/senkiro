@@ -185,12 +185,19 @@ describe('P4 fleet template', () => {
 
     it(`${folder} default frames show one train on every screen`, () => {
       const { train } = displays;
-      const shared = ['type', 'destination', 'next', 'station', 'stationNumber', 'time'];
+      // Some screens write long vowels with a macron and others do not.
+      const plain = (value: unknown) =>
+        String(value)
+          .normalize('NFD')
+          .replaceAll(/\u0304/g, '');
+      const shared = 'type typeEn destination destinationEn next station stationNumber time'.split(
+        ' ',
+      );
       let checked = 0;
       for (const [name, screen] of screens) {
         const frame = screen.frames[screen.default] as Frame;
         for (const key of shared.filter((item) => item in frame.content)) {
-          expect(frame.content[key], `${name} ${key}`).toBe(train[key]);
+          expect(plain(frame.content[key]), `${name} ${key}`).toBe(plain(train[key]));
           checked += 1;
         }
         // What is drawn, not only what the frame says about itself.

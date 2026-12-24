@@ -1,6 +1,6 @@
 """Sliding doors. One moving node per leaf, with strokeX in its extras."""
-from kit import BOTH, SIDES, UP, Batch, V, outline, rounded
-from body import side_window
+from kit import BOTH, SIDES, UP, Batch, V, cos, outline, rounded, sin
+from body import framed_window, side_window
 
 
 def leaf_trim(m, spec, c, d, s):
@@ -12,6 +12,11 @@ def leaf_trim(m, spec, c, d, s):
             if label.get("face", "both") in ("both", "out" if side > 0 else "in"):
                 m.plate((c + d * label.get("dx", 0), label["y"], s * z), (s * side, 0, 0),
                         label["w"], label["h"], label["rect"], k=label.get("material", "labels"))
+    for k, dx, v, a, b in spec.get("strips", []):
+        # Colour strips on the outer sheet, dx towards the meeting edge.
+        m.box(k, c - d * dx, v, s * 1.4538, a, b, .0014)
+    if spec.get("trim") is False:
+        return
     # Keep all moving trim inside the pocket between the two fixed seals.
     for a in (-.304 * k, .304 * k):
         m.box("inox", c + a, y, s * 1.454, .009, h - .017, .004, .0016, 3)
@@ -56,8 +61,27 @@ def leaf(m, spec, x, c, d, s):
             m.face(kick["material"], [(x + d * u, v, s * 1.4161) for u, v in ((a, y0 + .004), (a, kick["y1"]), (b, kick["y1"]), (b, y0 + .004))])
     for a in (.0065, w - .0065):
         m.box("rubber", x + d * a, y, s * 1.435, .013, h, .036, .002)
-    side_window(m, c, s, g["w"], 1.452, g["h"], g["y"], g["r"], 1.418, spec.get("corner", "rubber"))
+    if g.get("frame"):
+        framed_window(m, c, s, g["w"], 1.453, g["h"], g["y"], g["r"], 1.418, g["frame"])
+        for k, z, side in ((out["material"], 1.453, s), (spec.get("inner") or "alloy", 1.4165, -s)):
+            ring = [(c + a, g["y"] + b, s * z) for a, b in outline(g["w"], g["h"], g["r"])]
+            for i, (a, b, _) in enumerate(ring):
+                if i % 9:
+                    tri = [ring[i - 1], ring[i], (c + (g["w"] / 2 if a > c else -g["w"] / 2), g["y"] + (g["h"] / 2 if b > g["y"] else -g["h"] / 2), s * z)]
+                    m.face(k, tri[::-1] if side > 0 else tri)
+        band = g.get("inside")
+        if band:
+            # Trim ring round the glass on the saloon side.
+            rows = [[(c + a, g["y"] + b, s * z) for a, b in outline(g["w"] - 2 * q, g["h"] - 2 * q, max(.004, g["r"] - q))]
+                    for q, z in ((-band["w"], 1.4165), (-band["w"] + .003, 1.4135), (-.002, 1.4135), (0, 1.418))]
+            for a, b in zip(rows, rows[1:]):
+                m.join(band["material"], a, b)
+    else:
+        side_window(m, c, s, g["w"], 1.452, g["h"], g["y"], g["r"], 1.418, spec.get("corner", "rubber"))
     leaf_trim(m, spec, c, d, s)
+    if spec.get("recess"):
+        # Leaf set deeper in the wall than the flush default.
+        m.verts = [(a, b + s * spec["recess"], e) for a, b, e in m.verts]  # Blender axes: +Z of the model is -Y
 
 
 def doors(car):
@@ -76,7 +100,7 @@ def doors(car):
                 m = Batch()
                 leaf(m, spec, x - d * w / 2, x, d, s)
                 m.emit(f"door_{side}{i}_a", (x, 1.13, s * 1.435), strokeX=d * w, castShadow=True)
-    {"double": portals, "single": portals_single}[spec["kind"]](car)
+    {"double": portals, "single": portals_single, "plain": portals_plain}[spec.get("portal", spec["kind"])](car)
 
 
 def portals_single(car):
@@ -116,6 +140,58 @@ def header_extras(m, head, x, s):
         for a, b in zip(rows, rows[1:]):
             m.join(item["material"], a, b)
         m.face(item["material"], rows[-1])
+
+
+def portals_plain(car):
+    """Doorway of a painted car: rubber pocket seals, steel threshold, wood posts and a moulded header with screen housings.
+
+    header: section [[y, z], ...] of the cornice, w its width; housings [{node, material, dx, sides, w, h, y, z, tilt, frame}].
+    """
+    spec, head = car["doors"], car["doors"]["header"]
+    floor, half, r = spec.get("floor", 1.13), spec["opening"][0], spec.get("recess", 0)
+    top = spec["centerY"] + spec["height"] / 2
+    m, nodes = Batch(), {}
+    for s, side in SIDES:
+        for i, x in enumerate(spec["x"]):
+            m.box("rubber", x, top + .013, s * (1.455 - r), 2 * half - .004, .020, .010, .002)
+            for d in BOTH:
+                for z in (1.4085 - r, 1.4640 - r):
+                    m.box("rubber", x + d * (half + .008), spec["centerY"], s * z, .014, spec["height"], .008, .002)
+            z0, z1 = spec["threshold"]
+            m.box("inox", x, floor, s * (z0 + z1) / 2, 2 * half - .01, .010, z1 - z0, .002)
+            for t in range(6):
+                m.box("graphite", x, floor + .0052, s * (z0 + .016 + (z1 - z0 - .032) * t / 5), 2 * half - .03, .0012, .004)
+            strip = spec.get("warning")
+            if strip:
+                m.box(strip["material"], x, floor + .002, s * strip["z"], 2 * half - .01, .003, strip["w"], .001)
+            post = spec["post"]
+            for d in BOTH:
+                # Full-height door pocket post with a kick plate of steel.
+                u, w = x + d * (half + post["w"] / 2 + .012), post["w"]
+                m.box(post["material"], u, (floor + head["bottom"]) / 2, s * post["z"], w, head["bottom"] - floor, post["d"], post.get("r", .012), 3)
+                m.box("inox", u, floor + .06, s * (post["z"] - post["d"] / 2 - .001), w - .004, .11, .004, .001)
+            w = head["w"]
+            m.prism(head["material"], [(y, s * z) for y, z in head["section"]], x - w / 2, x + w / 2)
+            for k, y, z, h, t in head.get("strips", []):
+                m.box(k, x, y, s * z, w - .01, h, t, .003)
+            for item in head.get("housings", []):
+                if side not in item.get("sides", "LR") or i not in item.get("doors", range(len(spec["x"]))):
+                    continue
+                # Screen set back in its own moulded surround; tilt leans the face down towards the saloon.
+                a, b, lip, deep = item["w"], item["h"], item["frame"], item["depth"]
+                c = V((x + s * item["dx"], item["y"], s * item["z"]))
+                n = V((0, -sin(item["tilt"]), -s * cos(item["tilt"])))
+                up = V((0, cos(item["tilt"]), -s * sin(item["tilt"])))
+                rings = [[c + n * q + V((u, 0, 0)) + up * v for u, v in outline(a + 2 * g, b + 2 * g, e, 5)] for q, g, e in
+                         ((-item["back"], lip, .022), (-.006, lip, .022), (0, lip - .006, .018), (0, .004, .010), (-.004, .001, .008), (-deep, 0, .006))]
+                for p, q in zip(rings, rings[1:]):
+                    m.join(item["shell"], p, q)
+                m.face("frit", rings[-1])
+                pane = Batch()
+                pane.panel(item["material"], c + n * (.002 - deep), (-s, 0, 0), up, a - .012, b - .012)
+                nodes.setdefault(item["node"], []).append(pane)
+    m.emit("door_headers_and_sills")
+    combine(nodes)
 
 
 def portals(car):
@@ -198,6 +274,11 @@ def portals(car):
     nodes = {}
     for m, (name, *_) in zip(screens, spec["displays"]):
         nodes.setdefault(name, []).append(m)
+    combine(nodes)
+
+
+def combine(nodes):
+    """One mesh per screen node, however many doors show it."""
     for name, batches in nodes.items():
         first = batches[0]
         for other in batches[1:]:
