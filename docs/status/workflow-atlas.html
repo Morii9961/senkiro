@@ -622,8 +622,8 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
   </dialog>
   <script id="atlas-data" type="application/json">{
   "snapshot": {
-    "hash": "12f3221395f5254d0beeb483c308759489bebfe1",
-    "date": "2026-12-24T21:44:13+08:00",
+    "hash": "0d35c6e60b024ff0748b7b2eb2040dba7d844540",
+    "date": "2026-12-24T22:11:08+08:00",
     "at": "2026-12-17T21:29:56+08:00",
     "summary": "Phase 3.5 第二轮 15 单已合入集成线，E1、E3、E4、E7、E10 已修复。余 7 个 E 项，另列 WebKit 图库风险与发布前验收。main 仍为 a489c20。",
     "path": "docs/status/project-status.json"
@@ -679,7 +679,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
     }
   ],
   "phaseFour": {
-    "updatedAt": "2026-12-24T21:44:11+08:00",
+    "updatedAt": "2026-12-24T22:11:06+08:00",
     "branch": "integration/phase-4"
   },
   "environment": "Blender 5.3.1 已装好并核对（E:\\Program Files\\Blender Foundation\\Blender 5.3）",
@@ -28791,14 +28791,42 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
             "insertions": 9,
             "deletions": 5
           }
+        },
+        {
+          "hash": "4d6444ab2241915b11b1d316c3e2ad79bbc46da2",
+          "parents": [
+            "12f3221395f5254d0beeb483c308759489bebfe1"
+          ],
+          "date": "2026-12-24T21:50:24+08:00",
+          "author": "Morii9961",
+          "subject": "docs(status): show the lamp research and the first station boards on the workflow atlas",
+          "shortstat": {
+            "files": 2,
+            "insertions": 976,
+            "deletions": 36
+          }
+        },
+        {
+          "hash": "0d35c6e60b024ff0748b7b2eb2040dba7d844540",
+          "parents": [
+            "91337b9c38e5cd035bc6a900d4cecd009ac28797"
+          ],
+          "date": "2026-12-24T22:11:08+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): record the Hankyu 9300 and the E235-1000 front sign",
+          "shortstat": {
+            "files": 4,
+            "insertions": 22,
+            "deletions": 12
+          }
         }
       ],
       "signals": [],
       "milestones": [],
       "shortstat": {
-        "files": 290,
-        "insertions": 38703,
-        "deletions": 8716
+        "files": 296,
+        "insertions": 39701,
+        "deletions": 8764
       },
       "touched": [],
       "packages": [],
@@ -31501,6 +31529,21 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
           "packages": [
             "rail-3d-assets"
           ]
+        },
+        {
+          "hash": "91337b9c38e5cd035bc6a900d4cecd009ac28797",
+          "parents": [
+            "c179f6601782985086702fd07e2d24828fc9839b",
+            "f2b7f0694d958914605b993e42720e92c55baa79"
+          ],
+          "date": "2026-12-24T22:08:14+08:00",
+          "author": "Morii9961",
+          "subject": "Merge P4-S5-A front sign proportions (E235-1000) into integration/phase-4",
+          "kind": "unit",
+          "label": "E235-1000 前面方向幕按 336×48 点改正比例",
+          "packages": [
+            "rail-3d-assets"
+          ]
         }
       ],
       "commits": [
@@ -31679,14 +31722,81 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
             "insertions": 3,
             "deletions": 2
           }
+        },
+        {
+          "hash": "8be82ad87615ea8477d0e3e4227b642119ad9a57",
+          "parents": [
+            "5112a273ae6080893ca800b4d4b6a0438eb10877"
+          ],
+          "date": "2026-12-24T21:53:25+08:00",
+          "author": "Morii9961",
+          "subject": "fix(p4-fleet): give the E235-1000 front sign its real proportions",
+          "shortstat": {
+            "files": 5,
+            "insertions": 483,
+            "deletions": 106
+          }
+        },
+        {
+          "hash": "4e6df3d348fb03746bc970f1be416781aa4ffc35",
+          "parents": [
+            "8be82ad87615ea8477d0e3e4227b642119ad9a57",
+            "4d6444ab2241915b11b1d316c3e2ad79bbc46da2"
+          ],
+          "date": "2026-12-24T21:53:33+08:00",
+          "author": "Morii9961",
+          "subject": "Merge integration/phase-4 into feat/p4-fleet-e235-1000",
+          "shortstat": null
+        },
+        {
+          "hash": "99f1197f710a85880a6e7e83c6db8e25d2130b81",
+          "parents": [
+            "4e6df3d348fb03746bc970f1be416781aa4ffc35"
+          ],
+          "date": "2026-12-24T21:59:32+08:00",
+          "author": "Morii9961",
+          "subject": "feat(p4-fleet): publish the E235-1000 pack with the corrected front sign",
+          "shortstat": {
+            "files": 1,
+            "insertions": 4,
+            "deletions": 4
+          }
+        },
+        {
+          "hash": "9c57034446d6bc3fb2b110f60156058cee5205d3",
+          "parents": [
+            "99f1197f710a85880a6e7e83c6db8e25d2130b81"
+          ],
+          "date": "2026-12-24T22:06:19+08:00",
+          "author": "Morii9961",
+          "subject": "test(p4-fleet): type the display zones as rectangles",
+          "shortstat": {
+            "files": 1,
+            "insertions": 1,
+            "deletions": 1
+          }
+        },
+        {
+          "hash": "f2b7f0694d958914605b993e42720e92c55baa79",
+          "parents": [
+            "9c57034446d6bc3fb2b110f60156058cee5205d3"
+          ],
+          "date": "2026-12-24T22:07:59+08:00",
+          "author": "Morii9961",
+          "subject": "docs(p4-fleet): report the front sign proportions of the E235-1000",
+          "shortstat": {
+            "files": 1,
+            "insertions": 78,
+            "deletions": 5
+          }
         }
       ],
       "signals": [],
       "milestones": [],
       "shortstat": {
-        "files": 24,
-        "insertions": 3817,
-        "deletions": 196
+        "files": 32,
+        "insertions": 4383,
+        "deletions": 312
       },
       "touched": [
         "rail-3d-assets"
@@ -31707,7 +31817,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
           "path": "docs/dispatch/phase-4/board.json"
         },
         {
-          "text": "资源包 2026.12.24-1；灯组已按实拍返工，方向幕比例续改中，新图待 Morii 过目",
+          "text": "灯组与前面方向幕比例已改；侧面方向幕高度 0.115 改 0.125 米，施工中",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
@@ -33426,6 +33536,21 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
           "packages": [
             "rail-3d-assets"
           ]
+        },
+        {
+          "hash": "c179f6601782985086702fd07e2d24828fc9839b",
+          "parents": [
+            "4d6444ab2241915b11b1d316c3e2ad79bbc46da2",
+            "c9b2682547b774890f05146c545798f4eed50f47"
+          ],
+          "date": "2026-12-24T22:05:11+08:00",
+          "author": "Morii9961",
+          "subject": "Merge P4-S5-C M4 (Hankyu 9300 pack and painted-train template) into integration/phase-4",
+          "kind": "unit",
+          "label": "阪急 9300 五件车模与涂装车模板",
+          "packages": [
+            "rail-3d-assets"
+          ]
         }
       ],
       "commits": [
@@ -33559,6 +33684,98 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
             "insertions": 139,
             "deletions": 0
           }
+        },
+        {
+          "hash": "fb2f71688ebe238b5bc5c1c1ca345f55ce719331",
+          "parents": [
+            "bb199d88f806cc54aaa22cd2e36700c053bd7ffe"
+          ],
+          "date": "2026-12-24T14:33:43+08:00",
+          "author": "Morii9961",
+          "subject": "feat(p4-fleet): start the Hankyu 9300 on the shared template",
+          "shortstat": {
+            "files": 17,
+            "insertions": 10224,
+            "deletions": 29
+          }
+        },
+        {
+          "hash": "2c9a171e1428a2f99bacc805fb648ab93fd9e690",
+          "parents": [
+            "fb2f71688ebe238b5bc5c1c1ca345f55ce719331"
+          ],
+          "date": "2026-12-24T21:39:19+08:00",
+          "author": "Morii9961",
+          "subject": "feat(p4-fleet): finish the Hankyu 9300 body, front and lamps",
+          "shortstat": {
+            "files": 12,
+            "insertions": 3528,
+            "deletions": 1283
+          }
+        },
+        {
+          "hash": "117f376939c95c2c6722a7e6c61c8b33ecaa3a4b",
+          "parents": [
+            "2c9a171e1428a2f99bacc805fb648ab93fd9e690",
+            "63acb4afb0a9e2eedf90127c689fbd6b537f279a"
+          ],
+          "date": "2026-12-24T21:39:26+08:00",
+          "author": "Morii9961",
+          "subject": "Merge branch 'integration/phase-4' into claude/p4-fleet-batch-1-744626",
+          "shortstat": null
+        },
+        {
+          "hash": "ada79962b0acd1a93b2a7046c878cc6dd856c8e5",
+          "parents": [
+            "117f376939c95c2c6722a7e6c61c8b33ecaa3a4b"
+          ],
+          "date": "2026-12-24T21:42:59+08:00",
+          "author": "Morii9961",
+          "subject": "docs(p4-fleet): describe painted bodies, transverse saloons and lamps",
+          "shortstat": {
+            "files": 1,
+            "insertions": 61,
+            "deletions": 16
+          }
+        },
+        {
+          "hash": "099af8c93fbfc1f4e2e105f5dc4f582846932ed0",
+          "parents": [
+            "ada79962b0acd1a93b2a7046c878cc6dd856c8e5"
+          ],
+          "date": "2026-12-24T21:46:06+08:00",
+          "author": "Morii9961",
+          "subject": "feat(p4-fleet): publish the Hankyu 9300 pack",
+          "shortstat": {
+            "files": 1,
+            "insertions": 451,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "b9506e23ffd624586b5bbd9cac5a5ef1305d03f8",
+          "parents": [
+            "099af8c93fbfc1f4e2e105f5dc4f582846932ed0"
+          ],
+          "date": "2026-12-24T22:04:41+08:00",
+          "author": "Morii9961",
+          "subject": "docs(p4-fleet): report the Hankyu 9300 and its lamp check",
+          "shortstat": {
+            "files": 2,
+            "insertions": 311,
+            "deletions": 4
+          }
+        },
+        {
+          "hash": "c9b2682547b774890f05146c545798f4eed50f47",
+          "parents": [
+            "b9506e23ffd624586b5bbd9cac5a5ef1305d03f8",
+            "4d6444ab2241915b11b1d316c3e2ad79bbc46da2"
+          ],
+          "date": "2026-12-24T22:04:48+08:00",
+          "author": "Morii9961",
+          "subject": "Merge branch 'integration/phase-4' into claude/p4-fleet-batch-1-744626",
+          "shortstat": null
         }
       ],
       "signals": [],
@@ -33593,9 +33810,9 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
         }
       ],
       "shortstat": {
-        "files": 36,
-        "insertions": 15906,
-        "deletions": 540
+        "files": 69,
+        "insertions": 30481,
+        "deletions": 1872
       },
       "touched": [
         "rail-3d-assets"
@@ -33616,7 +33833,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
           "path": "docs/dispatch/phase-4/board.json"
         },
         {
-          "text": "E233-0 已合入 f038945，等 Morii 终审外观；阪急 9300 施工中",
+          "text": "E233-0 已合入 f038945，阪急 9300 已合入 c179f66；E233-0 灯组与实拍不符，返工中，并补 2 号车备用受电弓与 12 号车车底",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
@@ -50014,6 +50231,158 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
         "world-3d-runtime"
       ],
       "validation": null
+    },
+    {
+      "hash": "4d6444ab2241915b11b1d316c3e2ad79bbc46da2",
+      "label": "docs(status): show the lamp research and the first station boards on the workflow atlas",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-24T21:50:24+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "c179f6601782985086702fd07e2d24828fc9839b",
+      "label": "阪急 9300 五件车模与涂装车模板",
+      "phase": "P4",
+      "unitId": "P4-S5-C",
+      "date": "2026-12-24T22:05:11+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "91337b9c38e5cd035bc6a900d4cecd009ac28797",
+      "label": "E235-1000 前面方向幕按 336×48 点改正比例",
+      "phase": "P4",
+      "unitId": "P4-S5-A-R1",
+      "date": "2026-12-24T22:08:14+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "0d35c6e60b024ff0748b7b2eb2040dba7d844540",
+      "label": "docs(phase-4): record the Hankyu 9300 and the E235-1000 front sign",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-24T22:11:08+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
     }
   ],
   "matrix": [
@@ -50194,8 +50563,8 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
     }
   ],
   "kpis": {
-    "commits": 1207,
-    "merges": 153,
+    "commits": 1218,
+    "merges": 155,
     "relays": 19,
     "parallelMean": 3,
     "parallelPeak": 4

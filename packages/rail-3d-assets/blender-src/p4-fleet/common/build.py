@@ -53,7 +53,7 @@ def build_car(car, parts):
     import doors
     import roof
     import underframe
-    with kit.taper(car["body"].get("taper")):
+    with kit.taper(car["body"].get("taper")), kit.inset(car["body"].get("inset")):
         if car.get("deck"):
             import doubledeck
             doubledeck.build(car, parts)
