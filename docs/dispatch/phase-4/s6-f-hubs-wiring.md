@@ -26,7 +26,7 @@
 4. **站内跳实景**：把 `ShinjukuTrackBridge` 改成按数据登记的通用组件。新宿行为不变；没有实景的站台不显示按钮，也不显示「即将推出」之类的文字。P4-S6-B 之后只加登记。
 5. **全屏模式**：`station-3d` 全屏时也能看到「进入该站台 3D 实景」。由外部传入操作，`station-3d` 不依赖 3D 世界的包。
 6. **默认全部楼层**，没有调试文字；横滨登记固定镜头。
-7. **品川换乘类型**：按 README 第 22 条，从生成源改正 `kanto-meta.ts`，重新生成，不手改生成物。池袋四站的 `gateType` 现在是 `unknown`，按[池袋报告](../reports/p4-hub-ikebukuro.md) §3 的换乘判定一并补上。
+7. **品川换乘类型**：按 README 第 22 条，从生成源改正 `kanto-meta.ts`，重新生成，不手改生成物。池袋四站的 `gateType` 现在是 `unknown`，按[池袋报告](../reports/p4-hub-ikebukuro.md) §2「换乘判定」一并补上。
 8. **打开应用即同步**：`main.tsx` 调用一次 `requestSync('open')`（README 第 25 条），不增加入口首包的同步代码。
 
 ## 4. 界面要求
