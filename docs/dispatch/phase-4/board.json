@@ -5,7 +5,7 @@
   "integration_branch": "integration/phase-4",
   "integration_worktree": "E:/SENKIRO/worktrees/integration-phase-4",
   "fork": "38ba910",
-  "updated_at": "2026-12-24T22:11:06+08:00",
+  "updated_at": "2026-12-25T07:48:46+08:00",
   "units": [
     {
       "id": "P4-W0-S1",
@@ -279,11 +279,11 @@
         "packages/rail-3d-assets/tests/p4-fleet-spec.test.ts"
       ],
       "status": "merged",
-      "note": "灯组与前面方向幕比例已改；侧面方向幕高度 0.115 改 0.125 米，施工中",
+      "note": "灯组与前面、侧面方向幕比例都已改；侧面外框圆角等余下不符正在逐项清点",
       "launch": "e74c274",
       "session": "local_c5e179cc-bdba-4ff5-8ddd-edb2e6724feb",
-      "head": "f2b7f06",
-      "merge": "91337b9"
+      "head": "7e1fe2c",
+      "merge": "dbbdd94"
     },
     {
       "id": "P4-S5-B",
@@ -620,8 +620,8 @@
       "executor": "Claude Opus 5.6",
       "effort": "xhigh",
       "trailer": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
-      "branch": "claude/p4-fleet-n700s",
-      "worktree": "E:/Workteree/SENKIRO/p4-fleet-n700s",
+      "branch": "claude/p4-fleet-n700s-48fa45",
+      "worktree": "E:/Workteree/SENKIRO/p4-fleet-n700s-48fa45",
       "brief": "docs/dispatch/phase-4/s5-c2-c3-fleet-batch-2.md",
       "report": "docs/dispatch/reports/p4-fleet-n700s.md",
       "depends_on": [
@@ -635,8 +635,10 @@
         "packages/rail-3d-assets/src/manifests/p4-fleet.ts",
         "packages/rail-3d-assets/tests/p4-fleet*.test.ts"
       ],
-      "status": "planned",
-      "note": "自由曲面车头，第一台新干线；车头四角度先给 Morii 过目"
+      "status": "in_progress",
+      "note": "自由曲面车头，第一台新干线；车头四角度先给 Morii 过目",
+      "launch": "b0ab754",
+      "session": "local_146e400b-8a12-45c6-8c93-4f251604ca88"
     },
     {
       "id": "P4-S5-C3",
@@ -645,8 +647,8 @@
       "executor": "Claude Opus 5.6",
       "effort": "high",
       "trailer": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
-      "branch": "claude/p4-fleet-batch-2",
-      "worktree": "E:/Workteree/SENKIRO/p4-fleet-batch-2",
+      "branch": "claude/p4-fleet-batch-2-aefb12",
+      "worktree": "E:/Workteree/SENKIRO/p4-fleet-batch-2-aefb12",
       "brief": "docs/dispatch/phase-4/s5-c2-c3-fleet-batch-2.md",
       "report": "docs/dispatch/reports/p4-fleet-batch-2.md",
       "depends_on": [
@@ -661,8 +663,10 @@
         "packages/rail-3d-assets/src/manifests/p4-fleet.ts",
         "packages/rail-3d-assets/tests/p4-fleet*.test.ts"
       ],
-      "status": "planned",
-      "note": "225 系做完先合入一次；与 S5-C2 并行，common/ 按派单书 §4 错开"
+      "status": "in_progress",
+      "note": "225 系做完先合入一次；与 S5-C2 并行，common/ 按派单书 §4 错开",
+      "launch": "b0ab754",
+      "session": "local_622e2a50-a43a-4241-8f10-115ebf54772f"
     },
     {
       "id": "P4-S7",

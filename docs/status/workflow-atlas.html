@@ -622,8 +622,8 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
   </dialog>
   <script id="atlas-data" type="application/json">{
   "snapshot": {
-    "hash": "0d35c6e60b024ff0748b7b2eb2040dba7d844540",
-    "date": "2026-12-24T22:11:08+08:00",
+    "hash": "ca1d3b488fe065d97527ed0cc7b7d5f4b450bf8e",
+    "date": "2026-12-25T07:43:06+08:00",
     "at": "2026-12-17T21:29:56+08:00",
     "summary": "Phase 3.5 第二轮 15 单已合入集成线，E1、E3、E4、E7、E10 已修复。余 7 个 E 项，另列 WebKit 图库风险与发布前验收。main 仍为 a489c20。",
     "path": "docs/status/project-status.json"
@@ -679,7 +679,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
     }
   ],
   "phaseFour": {
-    "updatedAt": "2026-12-24T22:11:06+08:00",
+    "updatedAt": "2026-12-25T07:43:05+08:00",
     "branch": "integration/phase-4"
   },
   "environment": "Blender 5.3.1 已装好并核对（E:\\Program Files\\Blender Foundation\\Blender 5.3）",
@@ -28819,14 +28819,56 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
             "insertions": 22,
             "deletions": 12
           }
+        },
+        {
+          "hash": "031651f90d1609c49ee19f984cd89ab7f1961c15",
+          "parents": [
+            "0d35c6e60b024ff0748b7b2eb2040dba7d844540"
+          ],
+          "date": "2026-12-24T22:14:47+08:00",
+          "author": "Morii9961",
+          "subject": "docs(status): show the Hankyu 9300 and the E235-1000 front sign on the workflow atlas",
+          "shortstat": {
+            "files": 2,
+            "insertions": 770,
+            "deletions": 32
+          }
+        },
+        {
+          "hash": "b0ab754ee0e8442eeef4b18f5b2ef36d2ab69a98",
+          "parents": [
+            "031651f90d1609c49ee19f984cd89ab7f1961c15"
+          ],
+          "date": "2026-12-25T07:42:13+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): add display proportions and in-service sets to the next train briefs",
+          "shortstat": {
+            "files": 1,
+            "insertions": 4,
+            "deletions": 2
+          }
+        },
+        {
+          "hash": "ca1d3b488fe065d97527ed0cc7b7d5f4b450bf8e",
+          "parents": [
+            "b0ab754ee0e8442eeef4b18f5b2ef36d2ab69a98"
+          ],
+          "date": "2026-12-25T07:43:06+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): start the N700S and the 225/E259 units",
+          "shortstat": {
+            "files": 3,
+            "insertions": 19,
+            "deletions": 16
+          }
         }
       ],
       "signals": [],
       "milestones": [],
       "shortstat": {
-        "files": 296,
-        "insertions": 39701,
-        "deletions": 8764
+        "files": 302,
+        "insertions": 40494,
+        "deletions": 8814
       },
       "touched": [],
       "packages": [],
@@ -34182,16 +34224,18 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "phase": "P4",
       "lane": "parallel-5",
       "wave": "P4-W3",
-      "state": "waiting",
+      "state": "running",
       "title": "N700S",
-      "branch": "claude/p4-fleet-n700s",
-      "base": null,
+      "branch": "claude/p4-fleet-n700s-48fa45",
+      "base": "b0ab754ee0e8442eeef4b18f5b2ef36d2ab69a98",
       "declaredBase": null,
-      "worktree": "E:/Workteree/SENKIRO/p4-fleet-n700s",
-      "crew": [],
-      "nextCrew": "Claude",
+      "worktree": "E:/Workteree/SENKIRO/p4-fleet-n700s-48fa45",
+      "crew": [
+        "Claude"
+      ],
+      "nextCrew": null,
       "relay": null,
-      "starts": null,
+      "starts": "b0ab754ee0e8442eeef4b18f5b2ef36d2ab69a98",
       "merges": [],
       "commits": [],
       "signals": [],
@@ -34246,16 +34290,18 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "phase": "P4",
       "lane": "parallel-6",
       "wave": "P4-W3",
-      "state": "waiting",
+      "state": "running",
       "title": "225 系 100 番台与 E259",
-      "branch": "claude/p4-fleet-batch-2",
-      "base": null,
+      "branch": "claude/p4-fleet-batch-2-aefb12",
+      "base": "b0ab754ee0e8442eeef4b18f5b2ef36d2ab69a98",
       "declaredBase": null,
-      "worktree": "E:/Workteree/SENKIRO/p4-fleet-batch-2",
-      "crew": [],
-      "nextCrew": "Claude",
+      "worktree": "E:/Workteree/SENKIRO/p4-fleet-batch-2-aefb12",
+      "crew": [
+        "Claude"
+      ],
+      "nextCrew": null,
       "relay": null,
-      "starts": null,
+      "starts": "b0ab754ee0e8442eeef4b18f5b2ef36d2ab69a98",
       "merges": [],
       "commits": [],
       "signals": [],
@@ -50383,6 +50429,120 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
         "world-3d-runtime"
       ],
       "validation": null
+    },
+    {
+      "hash": "031651f90d1609c49ee19f984cd89ab7f1961c15",
+      "label": "docs(status): show the Hankyu 9300 and the E235-1000 front sign on the workflow atlas",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-24T22:14:47+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "b0ab754ee0e8442eeef4b18f5b2ef36d2ab69a98",
+      "label": "docs(phase-4): add display proportions and in-service sets to the next train briefs",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-25T07:42:13+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "ca1d3b488fe065d97527ed0cc7b7d5f4b450bf8e",
+      "label": "docs(phase-4): start the N700S and the 225/E259 units",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-25T07:43:06+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
     }
   ],
   "matrix": [
@@ -50563,7 +50723,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
     }
   ],
   "kpis": {
-    "commits": 1218,
+    "commits": 1221,
     "merges": 155,
     "relays": 19,
     "parallelMean": 3,
