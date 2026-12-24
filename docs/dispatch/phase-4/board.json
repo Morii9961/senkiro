@@ -5,7 +5,7 @@
   "integration_branch": "integration/phase-4",
   "integration_worktree": "E:/SENKIRO/worktrees/integration-phase-4",
   "fork": "38ba910",
-  "updated_at": "2026-12-24T04:28:19+08:00",
+  "updated_at": "2026-12-24T09:25:51+08:00",
   "units": [
     {
       "id": "P4-W0-S1",
@@ -558,10 +558,12 @@
         "apps/web/src/features/{passes,profile,route,atlas}/**",
         "packages/route-engine/**"
       ],
-      "status": "in_progress",
-      "note": "不等 3D 合流提前开工，写区限制见派单书 §4",
+      "status": "merged",
+      "note": "截图已交 Morii 终审；GitHub、Google 真实登录与实体通行密钥没有验证",
       "launch": "2ad3cac",
-      "session": "local_fea34e0d-375f-41b0-be24-cfa31a53f176"
+      "session": "local_fea34e0d-375f-41b0-be24-cfa31a53f176",
+      "head": "96558f3",
+      "merge": "e34aba2"
     },
     {
       "id": "P4-S5-C2",
