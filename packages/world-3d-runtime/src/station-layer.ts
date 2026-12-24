@@ -35,6 +35,7 @@ import type { AlignmentService } from './rail-alignment.ts';
 import { DETAIL_LAYER, MIRROR_CLASS, MIRROR_LAYER } from './reflection-buffers.ts';
 import { type BoardContent, boardContent } from './signage.ts';
 import { calmFarNormals, polishStone, reflectCanopyTubes } from './station-materials.ts';
+import { drawJrEastExitTransferSign, drawJrEastStationNameSign } from './station-signage-canvas.ts';
 import {
   applyWorldLighting,
   type SwitchableGi,
@@ -44,6 +45,7 @@ import {
 const FIXTURE_M = 130;
 const CANOPY_M = 900;
 const FLOOR_NODES = new Set(['paving', 'tactile_tiles', 'edge_grates']);
+const REPLACED_STAIR_NODES = new Set(['exit_lightbox']);
 const ROOF_NODE = 'standing_seam_roof';
 /** Continuous curved platform sweep step length (m) along SmoothTrack. */
 const SWEEP_STEP_M = 2.0;
@@ -409,6 +411,7 @@ export class StationLayer {
     this.#addClocks(root(0), root(3), root(4));
     this.#addSignals(root(0), root(5), root(6));
     this.#addNameSigns(root(0));
+    this.#addExitTransferSigns();
     for (const r of loaded) {
       disposeTemplateGeometry(r);
     }
@@ -893,9 +896,12 @@ export class StationLayer {
       pick: (run: PlatformRun, i: number) => boolean,
     ) => {
       // Floor geometry (paving, tactile_tiles, edge_grates) is replaced by the continuous curved
-      // sweep in `#addBody()` so curved platforms never step, Z-fight, or pop colour at 30 m.
+      // sweep in `#addBody()`, and the generic stair `exit_lightbox` is replaced by station-specific
+      // GK-Graphics exit/transfer boards in `#addExitTransferSigns()`.
       const rest = mergeByMaterial(root, {
-        include: (n) => n === root || (!this.#isFloor(n, root) && n.name !== ROOF_NODE),
+        include: (n) =>
+          n === root ||
+          (!this.#isFloor(n, root) && !this.#isReplacedStairNode(n, root) && n.name !== ROOF_NODE),
       });
       // The roof shares its paints with the trusses but needs its own treatment far away.
       const own = new Map<THREE.Material, THREE.Material>();
@@ -975,6 +981,15 @@ export class StationLayer {
   #isFloor(node: THREE.Object3D, root: THREE.Object3D): boolean {
     for (let n: THREE.Object3D | null = node; n && n !== root; n = n.parent) {
       if (FLOOR_NODES.has(n.name)) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  #isReplacedStairNode(node: THREE.Object3D, root: THREE.Object3D): boolean {
+    for (let n: THREE.Object3D | null = node; n && n !== root; n = n.parent) {
+      if (REPLACED_STAIR_NODES.has(n.name)) {
         return true;
       }
     }
@@ -1196,34 +1211,71 @@ export class StationLayer {
     if (typeof document === 'undefined') {
       return;
     }
+    const anisotropy = this.#o.anisotropy ?? 8;
     const frame = this.#lit(
-      new THREE.MeshStandardMaterial({ color: 0x2b2f32, metalness: 0.5, roughness: 0.5 }),
+      new THREE.MeshStandardMaterial({ color: 0x1e2226, metalness: 0.45, roughness: 0.48 }),
     );
-    const box = this.#o.registry.trackGeometry(new THREE.BoxGeometry(2.5, 0.74, 0.09));
-    const face = this.#o.registry.trackGeometry(new THREE.PlaneGeometry(2.42, 0.66));
+    const rodMat = this.#lit(
+      new THREE.MeshStandardMaterial({ color: 0x8b9297, metalness: 0.72, roughness: 0.35 }),
+    );
+    const box = this.#o.registry.trackGeometry(new THREE.BoxGeometry(2.66, 0.76, 0.095));
+    const face = this.#o.registry.trackGeometry(new THREE.PlaneGeometry(2.58, 0.7));
+    const rod = this.#o.registry.trackGeometry(new THREE.CylinderGeometry(0.016, 0.016, 0.42, 8));
     for (const run of this.#o.runs) {
-      const texture = this.#o.registry.trackTexture(this.#drawNameSign(run));
-      const material = this.#lit(
-        new THREE.MeshStandardMaterial({
-          map: texture,
-          emissiveMap: texture,
-          emissive: 0xffffff,
-          emissiveIntensity: 0.55,
-          roughness: 0.4,
-        }),
+      const service = this.#o.services.get(run.trackId) as AlignmentService;
+      const fallbackName = this.#o.names.get(run.anchorId) ?? {
+        ja: run.anchorId,
+        en: run.anchorId,
+      };
+      const at = this.#o.order.indexOf(run.anchorId);
+      const near = (d: number) => this.#o.names.get(this.#o.order[at + d] ?? '') ?? null;
+      const reverseDirection = run.trackId.includes('outer');
+      const baseParams = {
+        anchorId: run.anchorId,
+        lineColorHex: service.lineColorHex,
+        fallbackName,
+        fallbackCode: this.#o.stationCodes.get(run.anchorId) ?? null,
+        fallbackPrev: near(-1),
+        fallbackNext: near(1),
+        reverseDirection,
+        anisotropy,
+      };
+      // Each face points its arrow in the actual physical forward (+X) direction of the track.
+      const frontTex = this.#o.registry.trackTexture(
+        drawJrEastStationNameSign({ ...baseParams, arrowDirection: 'right' }),
       );
+      const backTex = this.#o.registry.trackTexture(
+        drawJrEastStationNameSign({ ...baseParams, arrowDirection: 'left' }),
+      );
+      const makeFaceMat = (texture: THREE.CanvasTexture) =>
+        this.#lit(
+          new THREE.MeshStandardMaterial({
+            map: texture,
+            emissiveMap: texture,
+            emissive: 0xffffff,
+            emissiveIntensity: 0.42,
+            roughness: 0.45,
+          }),
+        );
+      const frontMat = makeFaceMat(frontTex);
+      const backMat = makeFaceMat(backTex);
       this.#eachBay(
         3,
         2,
         (_, i) => {
           const sign = new THREE.Group();
           sign.add(new THREE.Mesh(box, frame));
-          for (const turn of [0, Math.PI]) {
-            const plane = new THREE.Mesh(face, material);
-            plane.rotation.y = turn;
-            plane.position.z = turn === 0 ? 0.048 : -0.048;
-            sign.add(plane);
+          for (const rx of [-0.95, 0.95]) {
+            const hanger = new THREE.Mesh(rod, rodMat);
+            hanger.position.set(rx, 0.56, 0);
+            sign.add(hanger);
           }
+          const front = new THREE.Mesh(face, frontMat);
+          front.position.z = 0.05;
+          const back = new THREE.Mesh(face, backMat);
+          back.rotation.y = Math.PI;
+          back.position.z = -0.05;
+          sign.add(front, back);
           const m = this.#socket(bay, 'socket_station_sign', run, i);
           this.#place(sign, m.multiply(new THREE.Matrix4().makeTranslation(0, -0.75, 0)), 160);
         },
@@ -1232,46 +1284,82 @@ export class StationLayer {
     }
   }
 
-  #drawNameSign(run: PlatformRun): THREE.CanvasTexture {
-    const service = this.#o.services.get(run.trackId) as AlignmentService;
-    const name = this.#o.names.get(run.anchorId) ?? { ja: run.anchorId, en: run.anchorId };
-    const at = this.#o.order.indexOf(run.anchorId);
-    const near = (d: number) => this.#o.names.get(this.#o.order[at + d] ?? '');
-    const canvas = document.createElement('canvas');
-    canvas.width = 1024;
-    canvas.height = 280;
-    const c = canvas.getContext('2d') as CanvasRenderingContext2D;
-    c.fillStyle = '#f6f6f2';
-    c.fillRect(0, 0, 1024, 280);
-    c.fillStyle = service.lineColorHex;
-    c.fillRect(0, 186, 1024, 34);
-    c.fillStyle = '#16191b';
-    c.textAlign = 'center';
-    c.textBaseline = 'alphabetic';
-    const family = '"Noto Sans JP", "Yu Gothic", "Hiragino Sans", sans-serif';
-    c.font = `700 96px ${family}`;
-    c.fillText(name.ja, 512, 112);
-    c.font = `600 34px ${family}`;
-    c.fillText(name.en, 512, 162);
-    c.font = `500 30px ${family}`;
-    c.textAlign = 'left';
-    c.fillText(near(-1)?.ja ?? '', 26, 256);
-    c.textAlign = 'right';
-    c.fillText(near(1)?.ja ?? '', 998, 256);
-    const code = this.#o.stationCodes.get(run.anchorId);
-    if (code) {
-      c.strokeStyle = service.lineColorHex;
-      c.lineWidth = 9;
-      c.strokeRect(40, 38, 104, 104);
-      c.textAlign = 'center';
-      c.font = `700 36px ${family}`;
-      c.fillText(code.slice(0, 2), 92, 84);
-      c.fillText(code.slice(2), 92, 126);
+  /**
+   * 1:1 JR East GK-Graphics suspended Exit (bright yellow + concrete exit names) & Transfer
+   * (white + colored JR line badges) wayfinding boards above the stair/escalator entrance and
+   * nearby approach bays.
+   */
+  #addExitTransferSigns(): void {
+    if (typeof document === 'undefined') {
+      return;
     }
-    const texture = new THREE.CanvasTexture(canvas);
-    texture.colorSpace = THREE.SRGBColorSpace;
-    texture.anisotropy = 8;
-    return texture;
+    const anisotropy = this.#o.anisotropy ?? 8;
+    const housingMat = this.#lit(
+      new THREE.MeshStandardMaterial({ color: 0x1e2226, metalness: 0.42, roughness: 0.48 }),
+    );
+    const rodMat = this.#lit(
+      new THREE.MeshStandardMaterial({ color: 0x8b9297, metalness: 0.72, roughness: 0.35 }),
+    );
+    // Spans across the stair mouth width (~2.42 m × 0.66 m), readable from both directions.
+    const box = this.#o.registry.trackGeometry(new THREE.BoxGeometry(2.46, 0.68, 0.14));
+    const face = this.#o.registry.trackGeometry(new THREE.PlaneGeometry(2.38, 0.62));
+    const rod = this.#o.registry.trackGeometry(new THREE.CylinderGeometry(0.02, 0.02, 1.05, 8));
+    const turnAcross = new THREE.Matrix4().makeRotationY(Math.PI / 2);
+
+    for (const run of this.#o.runs) {
+      const stair = run.bays[run.stairBay];
+      if (!stair) {
+        continue;
+      }
+      const texture = this.#o.registry.trackTexture(
+        drawJrEastExitTransferSign(run.anchorId, anisotropy),
+      );
+      const faceMat = this.#lit(
+        new THREE.MeshStandardMaterial({
+          map: texture,
+          emissiveMap: texture,
+          emissive: 0xffffff,
+          emissiveIntensity: 0.36,
+          roughness: 0.44,
+        }),
+      );
+
+      const makeSign = () => {
+        const sign = new THREE.Group();
+        sign.name = `senk-exit-transfer-sign-${run.anchorId}`;
+        sign.add(new THREE.Mesh(box, housingMat));
+        for (const rx of [-0.76, 0.76]) {
+          const hanger = new THREE.Mesh(rod, rodMat);
+          hanger.position.set(rx, 0.84, 0);
+          sign.add(hanger);
+        }
+        for (const turn of [0, Math.PI]) {
+          const plane = new THREE.Mesh(face, faceMat);
+          plane.rotation.y = turn;
+          plane.position.z = turn === 0 ? 0.073 : -0.073;
+          sign.add(plane);
+        }
+        return sign;
+      };
+
+      const track = this.#track(run);
+      // Primary board hung directly over the stair/escalator entrance (`x = +3.656, y = 2.86`).
+      const stairFrame = bayMatrix(track, run, stair, false)
+        .multiply(new THREE.Matrix4().makeTranslation(3.656, 2.86, 0))
+        .multiply(turnAcross);
+      this.#place(makeSign(), stairFrame, 160);
+
+      // Secondary approach board two bays away so platform walkers spot exits & transfers early.
+      const approachIdx =
+        run.stairBay >= 2 ? run.stairBay - 2 : Math.min(run.bays.length - 1, run.stairBay + 2);
+      const approachBay = run.bays[approachIdx];
+      if (approachBay && approachIdx !== run.stairBay) {
+        const approachFrame = bayMatrix(track, run, approachBay, false)
+          .multiply(new THREE.Matrix4().makeTranslation(0, 2.86, 0))
+          .multiply(turnAcross);
+        this.#place(makeSign(), approachFrame, 160);
+      }
+    }
   }
 
   /** Canopy luminaires for the elevated layer of the lamp map; heights are the lit floor. */
