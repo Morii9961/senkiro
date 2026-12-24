@@ -138,3 +138,19 @@ Morii 明确授权 **`P4-Coord` 在 Claude 体系内完全自托管**：
   2. `packages/city-3d-compiler` 的 `http-fetcher.ts` 跳转解析请求建议增加重试，避免大规模城市编译偶发断网；
   3. 外部瓦片包托管（Cloudflare R2）上线前须配置 `Access-Control-Allow-Origin`（运行时已通过 `VITE_SENKIRO_PACK_BASE_URL` 跨端口 53/53 瓦片实测）；
   4. 新建站台/车系均已具备 `world-3d-renderer` 的晴空/蓝调调色板、半光花岗岩 SSR、彩色乘车贴花、`clearcoat` 金属漆与高档位可选运动模糊，以及 `world-3d-runtime` 的 1:1 真实 LED/発車標框架。
+
+---
+
+## 8. 2026-12-24 终审事实核查增补 & 全日本 `駅名標` / 站内导视系统 1:1 宪法（需 `P4-Coord` 同步并自查返工）
+
+Morii 实机亲审 `V3-W3` 后，已由 `P3.5-3D-Coord` 完成 Wikimedia Commons 一手实拍核验并更新/新增两份全局规范文档，Phase 4 全部进行中与后续城市/车系任务**必须对照自查，凡不符合者须立刻返工**：
+
+1. **新增《全日本主要铁道运营社 `駅名標` 与站内导视系统 1:1 实拍复刻规范手册》**：[docs/3d-research/jp-station-signage-reference.md](../../3d-research/jp-station-signage-reference.md)
+   - 覆盖 JR 东日本（4 国语 LED 背光 `駅名標` + GK-Graphics 亮黄具体出口块 & 白底彩色线标换乘牌）、JR 西日本（白/黑底 + `[O][A][S][R]`）、JR 东海（すみ丸ゴシック + 橙带）、JR 北海道（大号平假名 + 萌黄）、京阪（优雅红紫+金）、阪急（栗色+丸哥特）、南海（蓝+橙）、近铁、名铁（猩红+4–5 色排队行灯）、东京地铁/港未来线。
+2. **更新《全日本主要铁道运营社 発車標与列车方向幕 1:1 实拍复刻规范手册》**：[docs/3d-research/jp-led-signage-reference.md](../../3d-research/jp-led-signage-reference.md)
+   - **ATOS 英文实拍红线**：严禁臆造 `"Now stopping"` 或孤立 `"停車致します。"`！接近用 `電車がまいります` / `Train Approaching`，停车中保持正常班次或现代 LCD `停車中 / Now Boarding`；
+   - **E235 系灯组与前面 `方面` 实拍红线**：前照灯与尾灯为**左右并排（2×2 圆形白灯 + 纵向通高竖条红尾灯）**，绝非上下横排（注意 E235-1000 等同类家族车亦须核对实车灯组！）；E235-000 前面 `Bound for / 方面` 为**浅黄绿/山手绿色**；
+3. **几何/渲染/交互架构红线（将随 `V3-W4` 合入后继承给 Phase 4）**：
+   - 曲线站台必须连续扫掠地坪/外墙/边沿/黄盲道，严禁折线拼接刚性直块导致错位、断黄线与边缘闪烁；
+   - `ssr-pass.ts` 已立项修复前景遮挡与 `streak` 深度防鬼影；
+   - 3D 实景切入 `<StationExplorer />` 统一**默认全屏** + 平滑过渡动画 + 全屏态保留原生「进入该站台 3D 实景」返场按钮，站台楼梯采用两级微提示防误触发。

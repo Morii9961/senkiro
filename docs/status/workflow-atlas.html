@@ -622,8 +622,8 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
   </dialog>
   <script id="atlas-data" type="application/json">{
   "snapshot": {
-    "hash": "08c852834a83f45db9c2bfeef2c42679a86d9390",
-    "date": "2026-12-24T14:41:54+08:00",
+    "hash": "cf6b92e984ee15e1d687c0f7687e98d4b63c47a9",
+    "date": "2026-12-24T14:50:30+08:00",
     "at": "2026-12-17T21:29:56+08:00",
     "summary": "Phase 3.5 第二轮 15 单已合入集成线，E1、E3、E4、E7、E10 已修复。余 7 个 E 项，另列 WebKit 图库风险与发布前验收。main 仍为 a489c20。",
     "path": "docs/status/project-status.json"
@@ -679,7 +679,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
     }
   ],
   "phaseFour": {
-    "updatedAt": "2026-12-24T14:41:53+08:00",
+    "updatedAt": "2026-12-24T14:50:07+08:00",
     "branch": "integration/phase-4"
   },
   "environment": "Blender 5.3.1 已装好并核对（E:\\Program Files\\Blender Foundation\\Blender 5.3）",
@@ -28553,14 +28553,56 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
             "insertions": 16,
             "deletions": 9
           }
+        },
+        {
+          "hash": "da7881d03b8a1b9349e45b0a227d5c5522131e0e",
+          "parents": [
+            "08c852834a83f45db9c2bfeef2c42679a86d9390"
+          ],
+          "date": "2026-12-24T14:42:53+08:00",
+          "author": "Morii9961",
+          "subject": "docs(status): show the Shibuya and western fleet research merges on the workflow atlas",
+          "shortstat": {
+            "files": 2,
+            "insertions": 2562,
+            "deletions": 952
+          }
+        },
+        {
+          "hash": "f281aa5e308c12b60e754a5d524be64a0fff6770",
+          "parents": [
+            "da7881d03b8a1b9349e45b0a227d5c5522131e0e"
+          ],
+          "date": "2026-12-24T14:50:06+08:00",
+          "author": "Morii9961",
+          "subject": "docs(3d-research): copy the verified signage rules from the 3D line",
+          "shortstat": {
+            "files": 3,
+            "insertions": 91,
+            "deletions": 4
+          }
+        },
+        {
+          "hash": "cf6b92e984ee15e1d687c0f7687e98d4b63c47a9",
+          "parents": [
+            "f281aa5e308c12b60e754a5d524be64a0fff6770"
+          ],
+          "date": "2026-12-24T14:50:30+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): start S6-E, S6-F and S7 under the new signage and lamp rules",
+          "shortstat": {
+            "files": 7,
+            "insertions": 73,
+            "deletions": 43
+          }
         }
       ],
       "signals": [],
       "milestones": [],
       "shortstat": {
-        "files": 240,
-        "insertions": 33489,
-        "deletions": 7513
+        "files": 252,
+        "insertions": 36215,
+        "deletions": 8512
       },
       "touched": [],
       "packages": [],
@@ -31903,7 +31945,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
           "path": "docs/dispatch/phase-4/board.json"
         },
         {
-          "text": "瓦片编译拆到 S6-B1；地下站场用 S6-E 套件（README §7.2）；先读电子屏手册（README §7.5）",
+          "text": "瓦片编译拆到 S6-B1；地下站场用 S6-E 套件（README §7.2）；先读电子屏手册（README §7.5）；站台底座等 V3-W4 合流",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
@@ -32554,16 +32596,18 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "phase": "P4",
       "lane": "parallel-3",
       "wave": "P4-W3",
-      "state": "waiting",
+      "state": "running",
       "title": "十处枢纽接入网页，站内 3D 与实景站台互跳",
-      "branch": "claude/p4-hubs-wiring",
-      "base": null,
+      "branch": "claude/p4-hubs-wiring-4e5756",
+      "base": "da7881d03b8a1b9349e45b0a227d5c5522131e0e",
       "declaredBase": null,
-      "worktree": "E:/Workteree/SENKIRO/p4-hubs-wiring",
-      "crew": [],
-      "nextCrew": "Claude",
+      "worktree": "E:/Workteree/SENKIRO/p4-hubs-wiring-4e5756",
+      "crew": [
+        "Claude"
+      ],
+      "nextCrew": null,
       "relay": null,
-      "starts": null,
+      "starts": "da7881d03b8a1b9349e45b0a227d5c5522131e0e",
       "merges": [],
       "commits": [],
       "signals": [],
@@ -32584,7 +32628,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
         },
         {
           "id": "M3",
-          "label": "互跳与同步**：通用跳转组件、全屏按钮、品川换乘类型、打开即同步。",
+          "label": "互跳与同步**：品川与池袋换乘类型、打开即同步；V3-W4 合流后做通用跳转组件。",
           "path": "docs/dispatch/phase-4/s6-f-hubs-wiring.md",
           "hashes": [],
           "recorded": false
@@ -32621,7 +32665,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
           "path": "docs/dispatch/phase-4/board.json"
         },
         {
-          "text": "地区不新增，名古屋、札幌、博多不绑定地区",
+          "text": "全屏跳转按钮改由 V3-W4-S2 做；通用跳转组件等 V3-W4 合流后再改；地区不新增",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
@@ -32650,16 +32694,18 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "phase": "P4",
       "lane": "parallel-4",
       "wave": "P4-W3",
-      "state": "waiting",
+      "state": "running",
       "title": "日本地下站台通用高精套件",
-      "branch": "claude/p4-underground-platform",
-      "base": null,
+      "branch": "claude/p4-underground-platform-f5eb1d",
+      "base": "da7881d03b8a1b9349e45b0a227d5c5522131e0e",
       "declaredBase": null,
-      "worktree": "E:/Workteree/SENKIRO/p4-underground-platform",
-      "crew": [],
-      "nextCrew": "Claude",
+      "worktree": "E:/Workteree/SENKIRO/p4-underground-platform-f5eb1d",
+      "crew": [
+        "Claude"
+      ],
+      "nextCrew": null,
       "relay": null,
-      "starts": null,
+      "starts": "da7881d03b8a1b9349e45b0a227d5c5522131e0e",
       "merges": [],
       "commits": [],
       "signals": [],
@@ -32687,7 +32733,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
         },
         {
           "id": "M4",
-          "label": "出包**：清单、测试、审计与整站审片图。",
+          "label": "出包**（V3-W4 合流后，先按它的扫掠接口核对轮廓格式）：清单、测试、审计与整站审片图。",
           "path": "docs/dispatch/phase-4/s6-e-underground-platform.md",
           "hashes": [],
           "recorded": false
@@ -32714,7 +32760,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
           "path": "docs/dispatch/phase-4/board.json"
         },
         {
-          "text": "先补契约类别与实拍清单；运行时接入归 P4-S6-B",
+          "text": "地坪、边沿、盲道与隧道壁要能沿曲线连续扫掠；出包前按 V3-W4 的接口核对",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
@@ -33409,30 +33455,32 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "phase": "P4",
       "lane": "parallel-7",
       "wave": "P4-W3",
-      "state": "waiting",
+      "state": "running",
       "title": "各社风格的三段式站台案内板与动态设施",
-      "branch": "claude/p4-station-systems",
-      "base": null,
+      "branch": "claude/p4-station-systems-d71d48",
+      "base": "da7881d03b8a1b9349e45b0a227d5c5522131e0e",
       "declaredBase": null,
-      "worktree": "E:/Workteree/SENKIRO/p4-station-systems",
-      "crew": [],
-      "nextCrew": "Claude",
+      "worktree": "E:/Workteree/SENKIRO/p4-station-systems-d71d48",
+      "crew": [
+        "Claude"
+      ],
+      "nextCrew": null,
       "relay": null,
-      "starts": null,
+      "starts": "da7881d03b8a1b9349e45b0a227d5c5522131e0e",
       "merges": [],
       "commits": [],
       "signals": [],
       "milestones": [
         {
           "id": "M1",
-          "label": "版式引擎**：JR 东日本画面不变，测试通过；提交后先合入一次。",
+          "label": "版式引擎**：连同一种 JR 西日本版式；提交后先合入一次。",
           "path": "docs/dispatch/phase-4/s7-station-systems.md",
           "hashes": [],
           "recorded": false
         },
         {
           "id": "M2",
-          "label": "JR 西日本与 Osaka Metro**：案内板与站名牌。",
+          "label": "JR 西日本与 Osaka Metro**：案内板、站名牌与导视牌。",
           "path": "docs/dispatch/phase-4/s7-station-systems.md",
           "hashes": [],
           "recorded": false
@@ -33473,7 +33521,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
           "path": "docs/dispatch/phase-4/board.json"
         },
         {
-          "text": "在 V3-W3 首版总成上改为数据决定版式；每种版式都要有实拍",
+          "text": "V3-W4 合流前只新增 src/boards；增加悬吊导视牌与五家公司；JR 东日本搬迁放最后",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
@@ -48420,6 +48468,120 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
         "world-3d-runtime"
       ],
       "validation": null
+    },
+    {
+      "hash": "da7881d03b8a1b9349e45b0a227d5c5522131e0e",
+      "label": "docs(status): show the Shibuya and western fleet research merges on the workflow atlas",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-24T14:42:53+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "f281aa5e308c12b60e754a5d524be64a0fff6770",
+      "label": "docs(3d-research): copy the verified signage rules from the 3D line",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-24T14:50:06+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "cf6b92e984ee15e1d687c0f7687e98d4b63c47a9",
+      "label": "docs(phase-4): start S6-E, S6-F and S7 under the new signage and lamp rules",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-24T14:50:30+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
     }
   ],
   "matrix": [
@@ -48600,7 +48762,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
     }
   ],
   "kpis": {
-    "commits": 1167,
+    "commits": 1170,
     "merges": 147,
     "relays": 19,
     "parallelMean": 3,
