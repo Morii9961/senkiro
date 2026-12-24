@@ -41,6 +41,8 @@ describe('built-in city packs', () => {
       'yokohama-minatomirai',
       'nagoya-meieki-sakae',
       'osaka-namba',
+      'tokyo-yamanote-loop',
+      'osaka-loop-line',
     ]);
     expect(new Set(ids).size).toBe(ids.length);
     const files = readdirSync(join(SRC_DIR, 'city-packs')).sort();
@@ -65,6 +67,8 @@ describe('built-in city packs', () => {
     ['yokohama-minatomirai', 6677, 'IX'],
     ['nagoya-meieki-sakae', 6675, 'VII'],
     ['osaka-namba', 6674, 'VI'],
+    ['tokyo-yamanote-loop', 6677, 'IX'],
+    ['osaka-loop-line', 6674, 'VI'],
   ] as const)('%s is declared in EPSG:%i (zone %s)', (cityId, epsg, roman) => {
     const pack = getBuiltinCityPack(cityId);
     expect(pack.epsgZone).toBe(epsg);
@@ -135,7 +139,17 @@ const NATIONAL_REF_PACKS = [
   'yokohama-minatomirai',
   'nagoya-meieki-sakae',
   'osaka-namba',
+  'tokyo-yamanote-loop',
+  'osaka-loop-line',
 ] as const;
+
+/**
+ * N02 files the eastern half of the Yamanote loop (Shinagawa, Tokyo, Ueno, Tabata) under the lines
+ * that own the track, so its stations are not on N02's 山手線 there.
+ */
+const TRACK_OWNING_LINES: Readonly<Record<string, readonly string[]>> = {
+  'jr-yamanote-loop': ['東海道線', '東北線'],
+};
 
 describe.each(NATIONAL_REF_PACKS)('%s against the national station catalogue', (cityId) => {
   const pack = getBuiltinCityPack(cityId);
@@ -179,6 +193,10 @@ describe.each(NATIONAL_REF_PACKS)('%s against the national station catalogue', (
       for (const anchorId of corridor.anchorSequence) {
         const anchor = pack.stationHeroAnchors.find((a) => a.anchorId === anchorId);
         const served = stations.get(anchor?.stationRef ?? '')?.lineIds ?? [];
+        const owners = TRACK_OWNING_LINES[corridor.corridorId] ?? [];
+        if (served.some((id) => owners.includes(lines.get(id)?.nameJa ?? ''))) {
+          continue;
+        }
         const ids = served.flatMap((id) => [id, ...(lines.get(id)?.relatedLineIds ?? [])]);
         expect(ids, `${corridor.corridorId} at ${anchorId}`).toContain(corridor.lineRefs[0]);
       }
@@ -211,6 +229,37 @@ describe('neighbouring anchors lie as far apart as the operating kilometres say'
     const chordKm = anchorDistanceM(cityId, from, to) / 1000;
     expect(chordKm).toBeLessThan(km + 0.1);
     expect(chordKm).toBeGreaterThan(km * 0.7);
+  });
+});
+
+/** Full loops: closed polylines whose chords add up to a little less than the published length. */
+describe.each([
+  // 34.5 km and 21.7 km: loop lengths in operating kilometres.
+  ['tokyo-yamanote-loop', 'jr-yamanote-loop', 30, 34.5],
+  ['osaka-loop-line', 'jr-osaka-loop', 19, 21.7],
+] as const)('%s', (cityId, corridorId, stationCount, km) => {
+  const pack = getBuiltinCityPack(cityId);
+  const sequence = pack.railCorridors.find((c) => c.corridorId === corridorId)?.anchorSequence;
+
+  it('visits every station once and returns to the first', () => {
+    expect(sequence?.[0]).toBe(sequence?.at(-1));
+    expect(new Set(sequence).size).toBe(stationCount);
+    expect(sequence).toHaveLength(stationCount + 1);
+    expect(pack.stationHeroAnchors).toHaveLength(stationCount);
+  });
+
+  it('is as long as the line, less the curves the chords cut off', () => {
+    let metres = 0;
+    for (const [i, id] of (sequence ?? []).entries()) {
+      const next = sequence?.[i + 1];
+      if (next) {
+        const chord = anchorDistanceM(cityId, id, next);
+        expect(chord, `${id} to ${next}`).toBeLessThan(2_600);
+        metres += chord;
+      }
+    }
+    expect(metres / 1000).toBeLessThan(km);
+    expect(metres / 1000).toBeGreaterThan(km * 0.93);
   });
 });
 
@@ -328,7 +377,7 @@ describe('city frame and tile grid', () => {
       const tiles = frame.coveringTiles();
       const keys = new Set(tiles.map((t) => `${t.tx}_${t.ty}`));
       expect(tiles.length).toBeGreaterThan(20);
-      expect(tiles.length).toBeLessThan(1_000);
+      expect(tiles.length).toBeLessThan(2_500);
       for (const anchor of pack.stationHeroAnchors) {
         const p = frame.lonLatToJprcs(anchor.lonLat[0], anchor.lonLat[1]);
         const t = tileIndexForJprcs(p.easting, p.northing, CITY_TILE_SIZE_M);
