@@ -45,9 +45,10 @@
 - `packages/station-3d/**`、`packages/route-engine/{scripts,src,tests}/**`
 - `packages/data-stations/tests/{hubs,platform-names}.test.ts`、`packages/data-stations/src/` 下十处新枢纽的 `presentation` 与新契约字段
 - `packages/data-kansai` 中生成 `kanto-meta.ts` 的脚本与生成物
+- 主控 2026-12-24 追加，只为补建涩谷 B2F ↔ B3F 的坡道与动く歩道：`packages/data-stations/src/hub-kit/{parts,hub-builder}.ts`（只增不改）、`packages/data-stations/src/shibuya/{underground,unconfirmed}.ts`、`packages/data-stations/tests/shibuya.test.ts`。坡度没有来源，无台阶写「未核实」；其余枢纽的数据逐字节不变
 - 本单报告
 
-**不碰**：`packages/data-stations/src/hub-kit/**`（要支持新的连接类型时，先写进汇报再改）；`apps/web/src/features/{passes,route}/**`（P4-S4 正在返修选站候选）；`packages/world-3d-runtime/**`；`apps/web/src/modules/rail-3d/**`。
+**不碰**：`packages/data-stations/src/hub-kit/**` 的其余改动；`apps/web/src/features/{passes,route}/**`（P4-S4 正在返修选站候选）；`packages/world-3d-runtime/**`；`apps/web/src/modules/rail-3d/**`。
 
 ## 6. 里程碑
 
