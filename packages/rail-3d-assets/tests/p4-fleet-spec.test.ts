@@ -40,12 +40,14 @@ interface Frame {
   dots?: string[];
   number?: string;
   text?: { s: string; box: number[]; ink: string }[];
+  zones?: { rect: [number, number, number, number] }[];
   elements?: { t: string; s?: string }[];
 }
 interface Screen {
   nodes: string[];
   material: string;
   dots?: [number, number];
+  margin?: [number, number];
   default: string;
   rotation: string[];
   frames: Record<string, Frame>;
@@ -155,8 +157,16 @@ describe('P4 fleet template', () => {
         for (const key of [screen.default, ...screen.rotation]) {
           expect(Object.keys(screen.frames), name).toContain(key);
         }
+        for (const dots of screen.margin ?? []) {
+          expect(Number.isInteger(dots) && dots >= 0, name).toBe(true);
+        }
         for (const [key, frame] of Object.entries(screen.frames)) {
           const label = `${name}/${key}`;
+          for (const { rect } of (screen.dots && frame.zones) || []) {
+            const [x, y, w, h] = rect;
+            expect(x + w, label).toBeLessThanOrEqual(screen.dots?.[0] ?? 0);
+            expect(y + h, label).toBeLessThanOrEqual(screen.dots?.[1] ?? 0);
+          }
           expect(frame.source.length, label).toBeGreaterThan(0);
           for (const id of frame.source) {
             expect(Object.keys(displays.sources), label).toContain(id);
@@ -185,12 +195,19 @@ describe('P4 fleet template', () => {
 
     it(`${folder} default frames show one train on every screen`, () => {
       const { train } = displays;
-      const shared = ['type', 'destination', 'next', 'station', 'stationNumber', 'time'];
+      // Some screens write long vowels with a macron and others do not.
+      const plain = (value: unknown) =>
+        String(value)
+          .normalize('NFD')
+          .replaceAll(/\u0304/g, '');
+      const shared = 'type typeEn destination destinationEn next station stationNumber time'.split(
+        ' ',
+      );
       let checked = 0;
       for (const [name, screen] of screens) {
         const frame = screen.frames[screen.default] as Frame;
         for (const key of shared.filter((item) => item in frame.content)) {
-          expect(frame.content[key], `${name} ${key}`).toBe(train[key]);
+          expect(plain(frame.content[key]), `${name} ${key}`).toBe(plain(train[key]));
           checked += 1;
         }
         // What is drawn, not only what the frame says about itself.
