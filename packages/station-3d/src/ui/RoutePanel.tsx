@@ -1,6 +1,13 @@
-import type { Locale, SkId, StationRouteResult, StationRouteStep } from '@senkiro/contracts';
+import type {
+  Locale,
+  Operator,
+  SkId,
+  StationRouteResult,
+  StationRouteStep,
+  StationRouteViaPaidArea,
+} from '@senkiro/contracts';
 import type { IndoorGraph } from '../graph/build.ts';
-import { linkKindLabel, nameText, placeKindLabel, t } from '../i18n.ts';
+import { linkWayLabel, nameText, placeKindLabel, t, viaPaidAreaNotice } from '../i18n.ts';
 import { floorLabel } from '../plan2d/layout.ts';
 import { AccessSymbol } from '../plan2d/symbols.tsx';
 import styles from './StationExplorer.module.css';
@@ -25,6 +32,7 @@ function StepIcon({ kind, entrance }: { kind: StationRouteStep['kind']; entrance
 export function RoutePanel({
   route,
   graph,
+  operators,
   locale,
   active,
   stepFree,
@@ -32,6 +40,7 @@ export function RoutePanel({
 }: {
   route: StationRouteResult | null;
   graph: IndoorGraph;
+  operators: readonly Operator[];
   locale: Locale;
   active: number | null;
   stepFree: boolean;
@@ -43,6 +52,13 @@ export function RoutePanel({
     const level = id === undefined ? undefined : graph.levels.get(id);
     return level ? floorLabel(levels, level.ordinal, locale) : undefined;
   };
+  const viaNotice = ({ operatorIds }: StationRouteViaPaidArea) =>
+    viaPaidAreaNotice(
+      locale,
+      operators.flatMap(({ id, names }) =>
+        operatorIds.includes(id) ? (nameText(names, locale) ?? []) : [],
+      ),
+    );
   return (
     <div aria-live="polite" data-station-route-mode={route?.mode} data-reachable={route?.reachable}>
       {route?.reachable ? (
@@ -96,6 +112,11 @@ export function RoutePanel({
               {t(locale, 'unconfirmedStepFree')} {route.unconfirmedStepFreeCount}
             </p>
           ) : null}
+          {[...new Set(route.viaPaidAreas?.map(viaNotice))].map((notice) => (
+            <p key={notice} className={styles.routeNotice} data-route-via-paid-area="">
+              {notice}
+            </p>
+          ))}
           <ol className={styles.steps}>
             {route.steps.map((step) => {
               const from = graph.nodes.get(step.fromPlaceId);
@@ -112,7 +133,8 @@ export function RoutePanel({
               const toFloor = floorName(to?.level.id);
               const floor =
                 fromFloor === toFloor ? toFloor : [fromFloor, toFloor].filter(Boolean).join(' → ');
-              const way = linkKindLabel(locale, step.kind);
+              const way = linkWayLabel(locale, step.kind, facility?.ways, stepFree);
+              const via = route.viaPaidAreas?.find(({ stepIndex }) => stepIndex === step.index);
               const instruction =
                 locale === 'zh-CN'
                   ? step.kind === 'passage'
@@ -152,6 +174,7 @@ export function RoutePanel({
                           <span className={styles.unverified}>{t(locale, 'unverified')}</span>
                         ) : null}
                       </span>
+                      {via ? <span className={styles.stepNotice}>{viaNotice(via)}</span> : null}
                     </span>
                   </button>
                 </li>

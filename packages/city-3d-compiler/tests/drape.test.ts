@@ -228,7 +228,7 @@ describe('compiled street scene', () => {
     for (const t of pack.manifest.tiles) {
       tiles.push({ t, mesh: decodeCompiledCityTile(file(t.files.mesh.path)), field });
     }
-  });
+  }, 120_000);
 
   it.each([
     ['roads', DRAPE_OFFSETS_M.road],

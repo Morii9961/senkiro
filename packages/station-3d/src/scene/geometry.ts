@@ -1,11 +1,11 @@
 import type { StationHubDataset } from '@senkiro/contracts';
 import { Vector3 } from 'three';
 import type { StationSelectionId } from '../plan2d/StationPlan2D.tsx';
-import { linkPorts, passageSpans } from '../planGeometry.ts';
+import { joinsFloors, linkPorts, passageSpans } from '../planGeometry.ts';
 import { brushes, deckTop, type StationInstance } from './arch/context.ts';
 import { platformFittings } from './arch/fittings.ts';
 import { gates } from './arch/gates.ts';
-import { walkway } from './arch/passages.ts';
+import { ramp, walkway } from './arch/passages.ts';
 import { platforms } from './arch/platforms.ts';
 import { entrance, slabs } from './arch/slabs.ts';
 import { vertical, verticalCuts } from './arch/vertical.ts';
@@ -41,6 +41,7 @@ export function buildStationInstances(
         (typeof active === 'number' ? level.ordinal === active : active.has(level.ordinal)))
     );
   };
+  const slopes = (link: (typeof dataset.links)[number]) => joinsFloors(link, places, ctx.floorOf);
   const cuts = verticalCuts(ctx);
 
   for (const place of dataset.places) {
@@ -84,7 +85,7 @@ export function buildStationInstances(
   for (const link of dataset.links) {
     const a = places.get(link.fromPlaceId);
     const b = places.get(link.toPlaceId);
-    if (!a || !b || (!visible(a) && !visible(b)) || link.kind === 'passage') {
+    if (!a || !b || (!visible(a) && !visible(b)) || (link.kind === 'passage' && !slopes(link))) {
       continue;
     }
     const [entry, exit] = linkPorts(link, a, b);
@@ -99,6 +100,8 @@ export function buildStationInstances(
     const draw = brushes(instances, link.id);
     if (link.kind === 'gate') {
       gates(draw, link, a, b, center);
+    } else if (link.kind === 'passage') {
+      ramp(draw, link, a.fareZone, start, end, both, shown);
     } else {
       vertical(draw, link.kind, start, end, center, both, shown);
     }

@@ -108,25 +108,20 @@ export class PlateauSource {
     ];
   }
 
-  async #readMeshEntries(
-    zipUrl: string,
+  /** The mesh files of one feature type inside `box`, inflated one at a time. */
+  async *#meshFiles(
+    zip: RemoteZip,
     kind: PlateauFeatureKind,
     box: LonLatBox,
-  ): Promise<{ zip: RemoteZip; files: { entry: ZipEntry; text: string }[] }> {
-    const zip = await this.#zip(zipUrl);
+  ): AsyncGenerator<{ entry: ZipEntry; bytes: Uint8Array }> {
     const meshes = new Set(mesh3CodesCovering(box));
-    const wanted = zip.entries.filter((e) => {
-      const m = new RegExp(`^udx/${kind}/(\\d{8})_${kind}_\\d+(_[A-Za-z0-9]+)*\\.gml$`).exec(
-        e.name,
-      );
-      return m !== null && meshes.has(m[1] as string);
-    });
-    const files: { entry: ZipEntry; text: string }[] = [];
-    for (const entry of wanted) {
-      this.#ctx.log(`  PLATEAU ${entry.name} (${(entry.compressedSize / 1e6).toFixed(1)} MB)`);
-      files.push({ entry, text: utf8(await zip.read(entry)) });
+    const name = new RegExp(`^udx/${kind}/(\\d{8})_${kind}_\\d+(_[A-Za-z0-9]+)*\\.gml$`);
+    for (const entry of zip.entries) {
+      if (meshes.has(name.exec(entry.name)?.[1] ?? '')) {
+        this.#ctx.log(`  PLATEAU ${entry.name} (${(entry.compressedSize / 1e6).toFixed(1)} MB)`);
+        yield { entry, bytes: await zip.read(entry) };
+      }
     }
-    return { zip, files };
   }
 
   #record(
@@ -160,10 +155,12 @@ export class PlateauSource {
     for (const group of this.#groups('bldg')) {
       const first = group.datasets[0] as PlateauDatasetSource;
       if (group.zipUrl) {
-        const { zip, files } = await this.#readMeshEntries(group.zipUrl, 'bldg', box);
+        const zip = await this.#zip(group.zipUrl);
+        const entries: ZipEntry[] = [];
         let count = 0;
-        for (const { entry, text } of files) {
-          const parsed = parseBuildings(text);
+        for await (const { entry, bytes } of this.#meshFiles(zip, 'bldg', box)) {
+          entries.push(entry);
+          const parsed = parseBuildings(bytes);
           const heights = new Float64Array(
             parsed.reduce(
               (n, b) => n + b.polygons.reduce((m, p) => m + p.exterior.length / 3, 0),
@@ -197,7 +194,7 @@ export class PlateauSource {
           group.zipUrl,
           zip.url,
           zip.totalBytes,
-          files.map((f) => f.entry),
+          entries,
           count,
         );
       } else {
@@ -259,7 +256,8 @@ export class PlateauSource {
         continue; // Point features are read from CityGML only.
       }
       const first = group.datasets[0] as PlateauDatasetSource;
-      const { zip, files } = await this.#readMeshEntries(group.zipUrl, kind, box);
+      const zip = await this.#zip(group.zipUrl);
+      const entries: ZipEntry[] = [];
       let labels = new Map<string, string>();
       if (kind === 'frn') {
         const codeList = zip.entry('codelists/CityFurniture_function.xml');
@@ -268,8 +266,9 @@ export class PlateauSource {
         }
       }
       let count = 0;
-      for (const { entry, text } of files) {
-        const parsed = kind === 'veg' ? parseSolitaryVegetation(text) : parseCityFurniture(text);
+      for await (const { entry, bytes } of this.#meshFiles(zip, kind, box)) {
+        entries.push(entry);
+        const parsed = kind === 'veg' ? parseSolitaryVegetation(bytes) : parseCityFurniture(bytes);
         this.#guard.passThrough(
           `${zip.url}#${entry.name}`,
           'plateau-citygml',
@@ -292,7 +291,7 @@ export class PlateauSource {
         group.zipUrl,
         zip.url,
         zip.totalBytes,
-        files.map((f) => f.entry),
+        entries,
         count,
       );
     }

@@ -2,7 +2,7 @@
   "name": "@senkiro/data-stations",
   "version": "0.1.0",
   "private": true,
-  "description": "Source-traceable SENKIRO indoor station datasets for Umeda, Shinjuku, Kyoto and Yokohama.",
+  "description": "Source-traceable SENKIRO indoor station datasets for Umeda, Shinjuku, Kyoto, Yokohama, Nagoya, Sapporo, Namba, Sannomiya, Tokyo, Shinagawa, Hakata, Ikebukuro and Shibuya.",
   "license": "AGPL-3.0-only",
   "type": "module",
   "sideEffects": false,
@@ -11,17 +11,53 @@
       "types": "./src/index.ts",
       "default": "./src/index.ts"
     },
+    "./hakata": {
+      "types": "./src/hakata.ts",
+      "default": "./src/hakata.ts"
+    },
+    "./ikebukuro": {
+      "types": "./src/ikebukuro.ts",
+      "default": "./src/ikebukuro.ts"
+    },
     "./kyoto": {
       "types": "./src/kyoto.ts",
       "default": "./src/kyoto.ts"
+    },
+    "./nagoya": {
+      "types": "./src/nagoya.ts",
+      "default": "./src/nagoya.ts"
+    },
+    "./namba": {
+      "types": "./src/namba.ts",
+      "default": "./src/namba.ts"
+    },
+    "./sannomiya": {
+      "types": "./src/sannomiya.ts",
+      "default": "./src/sannomiya.ts"
+    },
+    "./sapporo": {
+      "types": "./src/sapporo.ts",
+      "default": "./src/sapporo.ts"
     },
     "./umeda": {
       "types": "./src/umeda.ts",
       "default": "./src/umeda.ts"
     },
+    "./shibuya": {
+      "types": "./src/shibuya.ts",
+      "default": "./src/shibuya.ts"
+    },
+    "./shinagawa": {
+      "types": "./src/shinagawa.ts",
+      "default": "./src/shinagawa.ts"
+    },
     "./shinjuku": {
       "types": "./src/shinjuku.ts",
       "default": "./src/shinjuku.ts"
+    },
+    "./tokyo": {
+      "types": "./src/tokyo.ts",
+      "default": "./src/tokyo.ts"
     },
     "./yokohama": {
       "types": "./src/yokohama.ts",
@@ -35,17 +71,53 @@
         "types": "./dist/index.d.ts",
         "default": "./dist/index.js"
       },
+      "./hakata": {
+        "types": "./dist/hakata.d.ts",
+        "default": "./dist/hakata.js"
+      },
+      "./ikebukuro": {
+        "types": "./dist/ikebukuro.d.ts",
+        "default": "./dist/ikebukuro.js"
+      },
       "./kyoto": {
         "types": "./dist/kyoto.d.ts",
         "default": "./dist/kyoto.js"
+      },
+      "./nagoya": {
+        "types": "./dist/nagoya.d.ts",
+        "default": "./dist/nagoya.js"
+      },
+      "./namba": {
+        "types": "./dist/namba.d.ts",
+        "default": "./dist/namba.js"
+      },
+      "./sannomiya": {
+        "types": "./dist/sannomiya.d.ts",
+        "default": "./dist/sannomiya.js"
+      },
+      "./sapporo": {
+        "types": "./dist/sapporo.d.ts",
+        "default": "./dist/sapporo.js"
       },
       "./umeda": {
         "types": "./dist/umeda.d.ts",
         "default": "./dist/umeda.js"
       },
+      "./shibuya": {
+        "types": "./dist/shibuya.d.ts",
+        "default": "./dist/shibuya.js"
+      },
+      "./shinagawa": {
+        "types": "./dist/shinagawa.d.ts",
+        "default": "./dist/shinagawa.js"
+      },
       "./shinjuku": {
         "types": "./dist/shinjuku.d.ts",
         "default": "./dist/shinjuku.js"
+      },
+      "./tokyo": {
+        "types": "./dist/tokyo.d.ts",
+        "default": "./dist/tokyo.js"
       },
       "./yokohama": {
         "types": "./dist/yokohama.d.ts",

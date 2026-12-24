@@ -1,5 +1,6 @@
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
+import { world3dAssets } from './src/modules/rail-3d/vite/world-3d-assets.ts';
 import { senkiroTiles } from './vite/senkiro-tiles.ts';
 
 /**
@@ -14,7 +15,8 @@ const CROSS_ORIGIN_ISOLATION = {
 
 export default defineConfig({
   // `/tiles/*.pmtiles` come straight from `@senkiro/data-kansai` (no copy under `public/`).
-  plugins: [react(), senkiroTiles()],
+  // `/world-3d/**` (city packs, PBR + HDRI, V3 models, Draco decoder) likewise.
+  plugins: [react(), senkiroTiles(), world3dAssets()],
   server: { headers: CROSS_ORIGIN_ISOLATION },
   preview: { headers: CROSS_ORIGIN_ISOLATION },
   // The SQLite WASM build locates `sqlite3.wasm` relative to its own module URL; prebundling

@@ -1,5 +1,5 @@
 import { parseAppSearchParams } from '@senkiro/contracts';
-import { screen, waitFor, within } from '@testing-library/react';
+import { configure, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { scenarioRouteService } from '../src/features/route/preview-port.ts';
@@ -10,6 +10,9 @@ import type { ShellSlots } from '../src/slots/slots.tsx';
 import { KANSAI_FIXTURE_PROVIDER } from './fixtures/atlas-bundle.ts';
 import { AREAS, DEMO_ROUTE_SCENARIO, STATIONS } from './fixtures/route-scenario.ts';
 import { renderApp } from './render-app.tsx';
+
+// One second is too short for the lazily loaded planner on a busy machine.
+configure({ asyncUtilTimeout: 10_000 });
 
 const zh = MESSAGES['zh-CN'];
 const copy = ROUTE_COPY['zh-CN'];

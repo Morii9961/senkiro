@@ -37,6 +37,22 @@ def side_window(m, x, s, w, depth=1.465, h=.98, y=2.42, r=.064, lining=1.365,
     m.face(tint, pane)
 
 
+def framed_window(m, x, s, w, depth, h, y, r, lining, spec, tint="train_glass"):
+    """Glazing behind a raised rounded frame, as on painted cars. w x h is the cut-out covered by the frame."""
+    def ring(g, z):
+        return [(x + s * u, y + v, s * z) for u, v in outline(w - 2 * g, h - 2 * g, max(.004, r - g))]
+    k, a, t = spec["material"], spec["w"], spec["t"]
+    rows = [(-.004, 0), (-.004, t * .6), (-.001, t), (a - .003, t), (a, t * .6), (a, -.006)]
+    rings = [ring(g, depth + d) for g, d in rows]
+    for p, q in zip(rings, rings[1:]):
+        m.join(k, p, q)
+    seal, pane = ring(a + spec.get("seal", .008), depth - .006), ring(a + spec.get("seal", .008) + .004, depth - .008)
+    m.join("rubber", rings[-1], seal)
+    m.join("rubber", seal, pane)
+    m.join(spec.get("inner", "alloy"), ring(a, depth - .010), ring(a, lining))
+    m.face(tint, pane)
+
+
 def reveal(m, x, s, w, h, y, r, k):
     """Moulded inner surround: fills the lining corners and rounds off towards the saloon."""
     def ring(a, b, rad, z):
@@ -69,6 +85,20 @@ def wall(m, body, s, a, b, low, high, finish, spec=None):
             m.box(mat, (a + b) / 2, (l + h) / 2, s * body["skin"]["z"], b - a, h - l, body["skin"]["t"])
 
 
+def wall_corners(m, windows, body, s, x, w, p, finish, spec):
+    """Skin behind the rounded corners of a framed window, outside and on the lining."""
+    y, h = p["y"], p["h"]
+    skin = next(k for k, a, b in body["finishes"][finish] if a <= y < b)
+    lining = body["lining"]
+    for k, z, r, side in ((skin, body["skin"]["z"] + body["skin"]["t"] / 2, p["r"], s),
+                          (spec.get("lining") or lining["material"], lining["z"] - lining["t"] / 2, p["r"], -s)):
+        ring = [(x + u, y + v, s * z) for u, v in outline(w, h, r)]
+        for i, (a, b, c) in enumerate(ring):
+            if i % 9:
+                tri = [ring[i - 1], ring[i], (x + (w / 2 if a > x else -w / 2), y + (h / 2 if b > y else -h / 2), c)]
+                windows.face(k, tri[::-1] if side > 0 else tri)
+
+
 def bay(m, windows, car, s, spec):
     body, a, b = car["body"], spec["from"], spec["to"]
     low, high, finish = spec.get("low", body["wall"][0]), spec.get("high", body["wall"][1]), spec.get("finish", "main")
@@ -82,6 +112,12 @@ def bay(m, windows, car, s, spec):
             wall(m, body, s, l, r, y, p["y"] - p["h"] / 2, finish, spec)
             y = p["y"] + p["h"] / 2
             if p.get("open"):
+                continue
+            if body["glazing"].get("frame"):
+                framed_window(windows, x, s, w, body["glazing"]["z"], p["h"], p["y"], p["r"], body["lining"]["z"] - body["lining"]["t"] / 2,
+                              body["glazing"]["frame"], p.get("tint", "train_glass"))
+                trim.window_bars(windows, x, s, p)
+                wall_corners(m, windows, body, s, x, w, p, finish, spec)
                 continue
             side_window(windows, x, s, w, body["glazing"]["z"], p["h"], p["y"], p["r"],
                         corner=p.get("corner", "rubber"), tint=p.get("tint", "train_glass"))
@@ -100,6 +136,10 @@ def section(body):
     pts = [tuple(p) for p in eave]
     pts += [(crown["y"] - crown["drop"] * (i / 16) ** 2, i * crown["half"] / 16) for i in range(15, -17, -1)]
     pts += [(h, -z) for h, z in eave[:-1][::-1]]
+    if isinstance(inner[0], (list, tuple)):
+        # Headlining cavity as a polyline from the wall to the crown, for roofs with a low shoulder.
+        side = [tuple(p) for p in inner]
+        return pts + [(y, -z) for y, z in side] + side[::-1]
     y, z, top = inner
     return pts + [(y, -z), (top, -z), (top, z), (y, z)]
 
@@ -115,12 +155,21 @@ def shell(car, parts=None):
         for a, b in spans:
             m.box(k, (a + b) / 2, y, 0, b - a, h, w, r)
     ring = section(body)
-    crown = end - nose["blend"] if nose else end
+    # A front without a cap ring takes the plain roof section and builds its own hood.
+    cap = nose.get("cap") if nose else None
+    crown = end - nose["blend"] if cap else nose.get("roofEnd", end) if nose else end
     for a, b in body.get("spans") or [[rear, crown]]:
         m.solid("roof", *[[(x, y, z) for y, z in ring] for x in (a, b)])
-    if nose:
+    if body.get("eaveSkin"):
+        # Side sheet carried on round the roof shoulder.
+        for s in BOTH:
+            start = len(m.faces)
+            pts = [(y + .0008, s * (z + .0014)) for y, z in body["eave"]]
+            for a, b in body.get("spans") or [[rear, crown]]:
+                m.strip(body["eaveSkin"], *[[(x, y, z) for y, z in pts] for x in (a, b)])
+            m.face_out(start, s)
+    if cap:
         # Loft from the roof arc to the exact back edge of the cab cap.
-        cap = nose["cap"]
         half, r = cap["w"] / 2 - cap["r"], cap["r"]
         base = cap["y"] + cap["h"] / 2 - r
 
@@ -143,26 +192,48 @@ def shell(car, parts=None):
             m.box("dull", (l + r) / 2, 1.021, s * z, r - l, .19, .119, rad[0] if rad else .036, 4)
             m.box("graphite", (l + r) / 2, .924, s * 1.376, r - l, .038, .074, .014)
         if nose:
-            for x0, x1, t in nose["cheeks"]:
+            for x0, x1, t in nose.get("cheeks", []):
                 m.solid("graphite", *[[(x, y, s * z) for y, z in
                                       ((1.12, 1.38 - u), (.94, 1.38 - u), (.94, 1.268 - u), (1.12, 1.268 - u))]
                                       for x, u in ((x0, 0), (x1, t))])
         for spec in car["sides"][side]:
             bay(m, windows, car, s, spec)
-        sign = car.get("sideSign")
-        for x in (sign["x"][side] if sign else []):
-            led = Batch()
-            trim.side_sign(m, led, sign, x, s)
-            led.emit("sign_dest_side_" + side)
+        signs = car.get("sideSign") or []
+        for sign in signs if isinstance(signs, list) else [signs]:
+            for x in sign["x"][side]:
+                led = Batch()
+                trim.side_sign(m, led, sign, x, s)
+                led.emit(sign.get("node", "sign_dest_side_") + side)
         trim.sides(windows, car, s, side)
         if nose:
-            {"flush": trim.crew, "recessed": trim.crew_recessed}[car["crewDoor"].get("type", "flush")](windows, car["crewDoor"], s)
+            {"flush": trim.crew, "recessed": trim.crew_recessed, "painted": trim.crew_painted}[car["crewDoor"].get("type", "flush")](windows, car["crewDoor"], s)
     if parts and hasattr(parts, "body_extra"):
         parts.body_extra(car, m, windows)
     m.emit("body_shell")
     windows.emit("side_glazing")
     for d in ([-1] if nose else BOTH):
         gangway(car, d)
+
+
+def end_window(m, g, d, e, s):
+    """End wall beside the gangway with a rounded window through both sheets."""
+    y, h, z, w = g["bulkhead"]
+    q = g["window"]
+    y0, y1, z0, z1 = q["y"] - q["h"] / 2, q["y"] + q["h"] / 2, q["z"] - q["w"] / 2, q["z"] + q["w"] / 2
+    for k, x, t in ((g["lining"], e - .055, .05), (g["outer"], e - .015, .03)):
+        for a, b, lo, hi in ((z - w / 2, z + w / 2, y - h / 2, y0), (z - w / 2, z + w / 2, y1, y + h / 2), (z - w / 2, z0, y0, y1), (z1, z + w / 2, y0, y1)):
+            m.box(k, x * d, (lo + hi) / 2, s * (a + b) / 2, t, hi - lo, b - a, .001)
+
+    def ring(r, x):
+        return [(d * x, q["y"] + v, s * q["z"] + u) for u, v in outline(q["w"] - 2 * r, q["h"] - 2 * r, max(.01, q["r"] - r))]
+    rows = [ring(-.022, e), ring(-.020, e + .006), ring(.002, e + .006), ring(.004, e - .006), ring(.016, e - .008)]
+    for a, b in zip(rows, rows[1:]):
+        m.join(q["frame"], a, b)
+    m.face("cab_glass", rows[-1])
+    corner = ring(0, e + .0004)
+    for i, (_, b, c) in enumerate(corner):
+        if i % 9:
+            m.face(g["outer"], [corner[i - 1], corner[i], (corner[i][0], y1 if b > q["y"] else y0, s * q["z"] + (q["w"] / 2 if c > s * q["z"] else -q["w"] / 2))])
 
 
 def gangway(car, d):
@@ -173,7 +244,9 @@ def gangway(car, d):
     m = Batch()
     y, h, z, w = g["bulkhead"]
     for s in BOTH:
-        if "outer" in g:
+        if g.get("window"):
+            end_window(m, g, d, e, s)
+        elif "outer" in g:
             # Metal end sheet outside, saloon lining inside.
             m.box(g["lining"], (e - .055) * d, y, s * z, .05, h, w, .01)
             m.box(g["outer"], (e - .015) * d, y, s * z, .03, h, w, .012)
@@ -182,10 +255,16 @@ def gangway(car, d):
         if g.get("frame"):
             # Corner posts cover the end of the skin and lining sandwich.
             low, top, out = 1.11, car["body"]["wall"][1], car["body"]["skin"]["z"]
-            m.box(g["outer"], (e - .009) * d, (low + top) / 2, s * (out - .0565), .022, top - low, .112, .003)
+            wide = g.get("post", .112)
+            m.box(g["outer"], (e - .009) * d, (low + top) / 2, s * (out - .0005 - wide / 2), .022, top - low, wide, .003)
         m.box("inox", (e - .098) * d, 2.175, s * .508, .056, 2.09, .044, .01)
+    if g.get("endPlate"):
+        # Painted end sheet up to the roof line, behind the end of the headlining.
+        b = car["body"]
+        arch = section({**b, "roofInner": [b["eave"][0][0], 1, b["eave"][0][0]]})[:-4]
+        m.solid(g["endPlate"], *[[(d * q, y - .001, z * .9995) for y, z in arch] for q in ((e - .03, e + .0015) if d > 0 else (e + .0015, e - .03))])
     if g.get("frame"):
-        low, half, top = y + h / 2 - .02, car["body"]["roofInner"][1], car["body"]["roofInner"][2] + .004
+        low, half, top = g["lintel"] if "lintel" in g else (y + h / 2 - .02, car["body"]["roofInner"][1], car["body"]["roofInner"][2] + .004)
         m.box(g["outer"], (e - .009) * d, (low + top) / 2, 0, .022, top - low, half * 2, .003)
     for i in range(6):
         x = d * (e + .012 + i * .043)

@@ -52,7 +52,10 @@ ART = Path()
 
 
 def setup(art, materials=None, mesh=None):
-    """materials: {name: {color, metallic, roughness, alpha, emission, texture, uvScale, paint, clearcoat, clearcoatRoughness, ...}}"""
+    """materials: {name: {color, metallic, roughness, alpha, emission, texture, uvScale, paint, clearcoat, clearcoatRoughness, ...}}
+
+    unlit: colour of a lamp lens that is switched off; color and texture then feed the emission only.
+    """
     global ART
     ART = Path(art)
     PALETTE.clear()
@@ -114,13 +117,15 @@ def material(k):
     if len(extra) == 2:
         bs["Emission Color"].default_value = rgba
         bs["Emission Strength"].default_value = extra[1]
+    if "unlit" in opt:
+        bs["Base Color"].default_value = (*[((v / 255 + .055) / 1.055) ** 2.4 for v in bytes.fromhex(opt["unlit"])], 1)
     if k in STEEL:
         import steel
         steel.connect(m, bs, k, ART)
     elif k in TEX:
         im = m.node_tree.nodes.new("ShaderNodeTexImage")
         im.image = bpy.data.images.load(str(ART / (k + ".png")))
-        for target in ["Base Color"] + (["Emission Color"] if len(extra) == 2 else []):
+        for target in (["Base Color"] if "unlit" not in opt else []) + (["Emission Color"] if len(extra) == 2 else []):
             m.node_tree.links.new(im.outputs["Color"], bs[target])
         if opt.get("alphaClip"):
             # A Round node is what the glTF exporter writes as alphaMode MASK.
@@ -301,6 +306,8 @@ class Batch:
         angle = MESH["smoothAngleDeg"]
         bm = bmesh.new()
         bm.from_mesh(mesh)
+        if MESH.get("taper"):
+            lean(bm, origin, MESH["taper"])
         if angle:
             bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-5)
         # Tangent generation requires triangles or quads.
@@ -317,14 +324,74 @@ class Batch:
         return node(name, pos, mesh, parent, **props)
 
 
+def taper_at(points, y):
+    """Inward shift of the car side at height y, linear between the given [y, shift] points."""
+    if y <= points[0][0]:
+        return points[0][1]
+    for (a, p), (b, q) in zip(points, points[1:]):
+        if y <= b:
+            return p + (q - p) * (y - a) / (b - a)
+    return points[-1][1]
+
+
+def lean(bm, origin, points):
+    """Bend side fittings to the body section: cut them at the given heights, then move |Z| > 1.25 m inwards."""
+    for y, _ in points:
+        faces = [f for f in bm.faces if max(abs(v.co.y + origin.y) for v in f.verts) > 1.10]
+        geom = {e for f in faces for e in (f, *f.edges, *f.verts)}
+        if not geom:
+            return
+        order = {"BMVert": 0, "BMEdge": 1, "BMFace": 2}
+        geom = sorted(geom, key=lambda g: (order[type(g).__name__], g.index))
+        bmesh.ops.bisect_plane(bm, geom=geom, dist=1e-6, plane_co=(0, 0, y - origin.z), plane_no=(0, 0, 1))
+        for seq in (bm.verts, bm.edges, bm.faces):
+            seq.index_update()
+    for v in bm.verts:
+        w = v.co.y + origin.y
+        v.co.y -= (1 if w > 0 else -1) * taper_at(points, v.co.z + origin.z) * min(1, max(0, (abs(w) - 1.10) / .15))
+
+
+@contextmanager
+def taper(points):
+    """Give the car sides a tumblehome while the block runs. points is None or [[y, inward shift], ...] upwards."""
+    MESH["taper"] = points
+    try:
+        yield
+    finally:
+        MESH.pop("taper")
+
+
+@contextmanager
+def upright():
+    """Emit furniture that stands clear of the walls without the tumblehome."""
+    points = MESH["taper"]
+    MESH["taper"] = None
+    try:
+        yield
+    finally:
+        MESH["taper"] = points
+
+
 @contextmanager
 def inset(value):
     """Bring the car sides in by value while the block runs."""
+    old = MESH.get("inset")
     MESH["inset"] = value
     try:
         yield
     finally:
-        MESH.pop("inset")
+        MESH["inset"] = old
+
+
+@contextmanager
+def plain():
+    """Emit parts written in true coordinates: neither tumblehome nor inset applies."""
+    old = {k: MESH.get(k) for k in ("taper", "inset")}
+    MESH.update({"taper": None, "inset": None})
+    try:
+        yield
+    finally:
+        MESH.update(old)
 
 
 def export(path):

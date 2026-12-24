@@ -4,6 +4,7 @@
  */
 
 export * from './compiler/building-compiler.ts';
+export * from './compiler/checkpoint.ts';
 export * from './compiler/context.ts';
 export * from './compiler/geometry/drape.ts';
 export * from './compiler/geometry/terrain-field.ts';

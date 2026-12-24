@@ -6,7 +6,7 @@
  * graticule stays, with an honest status line (see `MapCanvas`).
  */
 import { type AppRegion, HUB_REGION } from '@senkiro/contracts';
-import { lazy, useCallback, useEffect, useMemo, useRef } from 'react';
+import { lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useAppSearch, useUpdateSearch } from '../../app/hooks.ts';
 import { SlotBoundary, useShellSlots } from '../../slots/slots.tsx';
@@ -15,9 +15,11 @@ import { AtlasCandidateList } from './AtlasCandidateList.tsx';
 import type { AtlasPick } from './atlas-pick.ts';
 import { pickToSearchPatch } from './atlas-route-candidate.ts';
 import { type AtlasCamera, useAtlasUi } from './atlas-store.ts';
+import type { AtlasCoverage } from './atlas-style.ts';
 import { useAtlasBundle } from './use-atlas-bundle.ts';
 
 const AtlasMapView = lazy(() => import('./AtlasMapView.tsx'));
+const PassMapPanel = lazy(() => import('../passes/PassMapPanel.tsx'));
 
 /** WebGL probe that never logs: jsdom and locked-down browsers simply report `false`. */
 export function hasWebGL(): boolean {
@@ -60,6 +62,9 @@ export function AtlasMapLayer({ region }: { region: AppRegion }) {
   );
   const webgl = useMemo(() => provider !== undefined && hasWebGL(), [provider]);
 
+  const showsPass = search.view === 'pass-map';
+  const [coverage, setCoverage] = useState<AtlasCoverage | null>(null);
+
   const prevRegion = useRef(region);
   useEffect(() => {
     if (prevRegion.current !== region) {
@@ -77,8 +82,17 @@ export function AtlasMapLayer({ region }: { region: AppRegion }) {
     }
   }, [provider, webgl, setMapStatus]);
 
+  // The legend and its counts are of use without the engine too.
+  const passPanel = showsPass
+    ? createPortal(
+        <SlotBoundary fallback={null} loading={null}>
+          <PassMapPanel onCoverage={setCoverage} />
+        </SlotBoundary>,
+        document.body,
+      )
+    : null;
   if (provider === undefined || !webgl) {
-    return null;
+    return passPanel;
   }
 
   const ready = state.status === 'ready' ? state : null;
@@ -89,7 +103,7 @@ export function AtlasMapLayer({ region }: { region: AppRegion }) {
     if (pick.kind === 'complex' && pick.hub !== null) {
       // Spec §5.2.2: a 3D hub badge opens the hub preview and the complex entry together.
       update({
-        region: HUB_REGION[pick.hub],
+        region: HUB_REGION[pick.hub] ?? region,
         hub: pick.hub,
         complex: pick.id,
         station: undefined,
@@ -101,44 +115,48 @@ export function AtlasMapLayer({ region }: { region: AppRegion }) {
   };
 
   return (
-    <SlotBoundary
-      fallback={null}
-      loading={null}
-      onError={(error) =>
-        setMapStatus('error', error instanceof Error ? error.message : String(error))
-      }
-    >
-      <AtlasMapView
-        bundle={ready?.bundle ?? null}
-        index={ready?.index ?? null}
-        region={region}
-        theme={search.theme}
-        lang={search.lang}
-        hiddenOperatorIds={hidden}
-        selection={{
-          ...(search.line === undefined ? {} : { lineId: search.line }),
-          ...(search.station === undefined ? {} : { stationId: search.station }),
-          ...(search.complex === undefined ? {} : { complexId: search.complex }),
-        }}
-        onStatus={setMapStatus}
-        onPick={onPick}
-        onChoose={(choice) => setPendingChoice(choice)}
-        onClearChoice={() => setPendingChoice(null)}
-        initialCamera={initialCamera}
-        onCameraChange={onCameraChange}
-      />
-      {pendingChoice !== null && ready !== null
-        ? createPortal(
-            <AtlasCandidateList
-              choice={pendingChoice}
-              index={ready.index}
-              lang={search.lang}
-              onSelect={onPick}
-              onCancel={() => setPendingChoice(null)}
-            />,
-            document.body,
-          )
-        : null}
-    </SlotBoundary>
+    <>
+      {passPanel}
+      <SlotBoundary
+        fallback={null}
+        loading={null}
+        onError={(error) =>
+          setMapStatus('error', error instanceof Error ? error.message : String(error))
+        }
+      >
+        <AtlasMapView
+          bundle={ready?.bundle ?? null}
+          index={ready?.index ?? null}
+          region={region}
+          theme={search.theme}
+          lang={search.lang}
+          hiddenOperatorIds={hidden}
+          selection={{
+            ...(search.line === undefined ? {} : { lineId: search.line }),
+            ...(search.station === undefined ? {} : { stationId: search.station }),
+            ...(search.complex === undefined ? {} : { complexId: search.complex }),
+          }}
+          coverage={showsPass ? coverage : null}
+          onStatus={setMapStatus}
+          onPick={onPick}
+          onChoose={(choice) => setPendingChoice(choice)}
+          onClearChoice={() => setPendingChoice(null)}
+          initialCamera={initialCamera}
+          onCameraChange={onCameraChange}
+        />
+        {pendingChoice !== null && ready !== null
+          ? createPortal(
+              <AtlasCandidateList
+                choice={pendingChoice}
+                index={ready.index}
+                lang={search.lang}
+                onSelect={onPick}
+                onCancel={() => setPendingChoice(null)}
+              />,
+              document.body,
+            )
+          : null}
+      </SlotBoundary>
+    </>
   );
 }

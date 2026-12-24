@@ -117,6 +117,20 @@ if __name__ == "__main__":
                 o.location.y = o["restY"] - o["slideZ"] * shot.get("ends", 0)
             if o.type == "MESH":
                 o.hide_render = any(o.name.startswith(h) for h in shot.get("hide", []))
+        # A car at the rear end of the train: white lamps out, red lamps lit.
+        for m in bpy.data.materials:
+            if m.name.startswith(("mat_v3_head", "mat_v3_tail")) and m.node_tree:
+                bs = m.node_tree.nodes.get("Principled BSDF").inputs
+                if "runningStrength" not in m:
+                    m["runningStrength"], m["runningColor"] = bs["Emission Strength"].default_value, list(bs["Emission Color"].default_value)
+                lit = m.name.startswith("mat_v3_tail")
+                rear = shot.get("rear", False)
+                bs["Emission Color"].default_value = (1, .012, .015, 1) if lit and rear else m["runningColor"]
+                if lit:
+                    if "runningBase" not in m:
+                        m["runningBase"] = list(bs["Base Color"].default_value)
+                    bs["Base Color"].default_value = (.10, .002, .004, 1) if rear else m["runningBase"]
+                bs["Emission Strength"].default_value = (1.1 if lit else 0) if rear else m["runningStrength"]
         if "cab_master_controller" in bpy.data.objects:
             bpy.data.objects["cab_master_controller"].rotation_euler.y = shot.get("controller", 0)
         point(scene.camera, shot["eye"], shot["look"])

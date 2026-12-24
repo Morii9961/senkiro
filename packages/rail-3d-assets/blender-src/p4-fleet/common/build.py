@@ -53,13 +53,14 @@ def build_car(car, parts):
     import doors
     import roof
     import underframe
-    if car.get("deck"):
-        import doubledeck
-        doubledeck.build(car, parts)
-    else:
-        body.shell(car, parts)
-        doors.doors(car)
-        importlib.import_module("saloon_" + car["saloon"]["kit"]).build(car)
+    with kit.taper(car["body"].get("taper")), kit.inset(car["body"].get("inset")):
+        if car.get("deck"):
+            import doubledeck
+            doubledeck.build(car, parts)
+        else:
+            body.shell(car, parts)
+            doors.doors(car)
+            importlib.import_module("saloon_" + car["saloon"]["kit"]).build(car)
     underframe.build(car)
     roof.equipment(car)
     if parts and hasattr(parts, "build"):

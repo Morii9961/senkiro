@@ -130,7 +130,11 @@ export function HubPanel({ container }: HubPanelProps) {
       lang={search.lang}
       container={container}
       className={connected ? `${styles.panel} ${styles.panelWide}` : styles.panel}
-      eyebrow={<span className={styles.eyebrow}>HUB · {m.regions[hub.region].name}</span>}
+      eyebrow={
+        <span className={styles.eyebrow}>
+          HUB · {hub.region === null ? m.hubs.otherCities : m.regions[hub.region].name}
+        </span>
+      }
       title={name.text}
       description={m.hubs.panelDescription}
       footer={m.brand.notOfficial}

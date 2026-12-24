@@ -1,12 +1,7 @@
 import { useEffect } from 'react';
 import { useAppSearch, useUpdateSearch } from '../../app/hooks.ts';
 import { SlotBoundary, useShellSlots } from '../../slots/slots.tsx';
-import {
-  getCorridorById,
-  isTokyoSandboxCorridor,
-  SHINJUKU_1F_LEVEL_ID,
-  SHINJUKU_PLATFORM_13_14_ID,
-} from './coverage.ts';
+import { getCorridorById, isTokyoSandboxCorridor, SHINJUKU_PLATFORM_13_14_ID } from './coverage.ts';
 import { RAIL_3D_ENTRY_MESSAGES } from './entry-messages.ts';
 import styles from './Rail3dOverlay.module.css';
 import { restoreAtlasSnapshot } from './return-snapshot.ts';
@@ -34,7 +29,7 @@ export function Rail3dOverlay() {
       sceneVersion: undefined,
       camera: undefined,
       hub: 'shinjuku',
-      level: SHINJUKU_1F_LEVEL_ID,
+      level: undefined,
       selection: SHINJUKU_PLATFORM_13_14_ID,
       trackNumber: '14',
     });
@@ -136,7 +131,7 @@ export function Rail3dOverlay() {
             stepFree={search.stepFree === true}
             onCameraChange={(camera) => update({ camera }, { replace: true })}
             onExitToAtlas={exitToAtlas}
-            onEnterShinjukuStation={({ level, selection, trackNumber }) => {
+            onEnterShinjukuStation={({ selection, trackNumber }) => {
               update({
                 region: 'kanto',
                 module: 'atlas',
@@ -144,7 +139,8 @@ export function Rail3dOverlay() {
                 sceneVersion: undefined,
                 camera: undefined,
                 hub: 'shinjuku',
-                level,
+                // All floors, with the platform highlighted. One floor alone hides where it is.
+                level: undefined,
                 selection,
                 trackNumber,
                 stepFree: search.stepFree,

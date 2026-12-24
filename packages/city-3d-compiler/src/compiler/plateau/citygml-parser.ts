@@ -3,6 +3,9 @@
  * (100+ MB per third-level mesh) and very regular, so the scanner walks element blocks with
  * `indexOf` instead of building a DOM. Coordinates are EPSG:6697 (JGD2011 latitude, longitude +
  * T.P. orthometric height); they are returned as interleaved [lon, lat, h].
+ *
+ * Whole files are scanned as UTF-8 bytes and decoded one feature at a time: a JavaScript string
+ * cannot hold more than about 512 Mi characters, and some mesh files are larger than that.
  */
 
 export type SurfaceKind = 'roof' | 'wall' | 'ground' | 'ceiling' | 'floor' | 'closure' | 'unknown';
@@ -47,9 +50,42 @@ const SURFACE_TAGS: readonly [string, SurfaceKind][] = [
   ['ClosureSurface', 'closure'],
 ];
 
+/** The part of `string` the scanner uses, so that it also runs over undecoded bytes. */
+export type XmlSource = Pick<string, 'length' | 'indexOf' | 'charCodeAt' | 'slice'>;
+
+/**
+ * UTF-8 bytes as an `XmlSource` with byte offsets. Only `slice` decodes. Searching for ASCII tags
+ * is safe because no byte of a multi-byte UTF-8 sequence is an ASCII code.
+ */
+export function utf8Source(bytes: Uint8Array): XmlSource {
+  const buffer = Buffer.from(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  const decoder = new TextDecoder('utf-8');
+  return {
+    length: buffer.length,
+    indexOf(needle, from = 0) {
+      // Buffer.indexOf clamps its start offset to 2^31 − 1; a view has no such limit.
+      const found = buffer.subarray(from).indexOf(needle, 0, 'latin1');
+      return found < 0 ? -1 : from + found;
+    },
+    charCodeAt: (index) => buffer[index] ?? Number.NaN,
+    slice: (start, end) => decoder.decode(buffer.subarray(start, end)),
+  };
+}
+
+function sourceOf(xml: string | Uint8Array): XmlSource {
+  return typeof xml === 'string' ? xml : utf8Source(xml);
+}
+
+/** Copies a short value out of its block; a plain slice would keep the whole block in memory. */
+function detached(text: string): string;
+function detached(text: string | null): string | null;
+function detached(text: string | null): string | null {
+  return text === null ? null : Buffer.from(text, 'utf8').toString('utf8');
+}
+
 /** Yields the text of every `<tag …>…</tag>` block (non-nesting tags only). */
 export function* elementBlocks(
-  xml: string,
+  xml: XmlSource,
   tag: string,
   from = 0,
   to = xml.length,
@@ -197,10 +233,10 @@ function boundedSurfaces(block: string, lodTag: string): GmlPolygon[] {
 }
 
 /** Parses every `bldg:Building` (BuildingParts merged into their parent). */
-export function parseBuildings(xml: string): PlateauBuilding[] {
+export function parseBuildings(xml: string | Uint8Array): PlateauBuilding[] {
   const out: PlateauBuilding[] = [];
-  for (const block of elementBlocks(xml, 'bldg:Building')) {
-    const gmlId = gmlIdOf(block);
+  for (const block of elementBlocks(sourceOf(xml), 'bldg:Building')) {
+    const gmlId = detached(gmlIdOf(block));
     let lod: 1 | 2 | 3 = 2;
     let polygons = boundedSurfaces(block, 'bldg:lod2MultiSurface');
     if (polygons.length === 0) {
@@ -219,7 +255,7 @@ export function parseBuildings(xml: string): PlateauBuilding[] {
     const storeys = firstNumber(block, 'bldg:storeysAboveGround');
     out.push({
       gmlId,
-      usage: firstText(block, 'bldg:usage'),
+      usage: detached(firstText(block, 'bldg:usage')),
       measuredHeightM: firstNumber(block, 'bldg:measuredHeight'),
       storeysAboveGround:
         storeys !== null && Number.isInteger(storeys) && storeys >= 0 ? storeys : null,
@@ -266,40 +302,40 @@ function basePoint(block: string): [number, number, number] | null {
 }
 
 /** `veg:SolitaryVegetationObject` (single trees) as base points with height and crown. */
-export function parseSolitaryVegetation(xml: string): PlateauPointFeature[] {
+export function parseSolitaryVegetation(xml: string | Uint8Array): PlateauPointFeature[] {
   const out: PlateauPointFeature[] = [];
-  for (const block of elementBlocks(xml, 'veg:SolitaryVegetationObject')) {
+  for (const block of elementBlocks(sourceOf(xml), 'veg:SolitaryVegetationObject')) {
     const p = basePoint(block);
     if (!p) {
       continue;
     }
     out.push({
-      gmlId: gmlIdOf(block),
+      gmlId: detached(gmlIdOf(block)),
       lonLatH: p,
       heightM: firstNumber(block, 'veg:height'),
       crownDiameterM: firstNumber(block, 'veg:crownDiameter'),
-      classCode: firstText(block, 'veg:class'),
-      functionCode: firstText(block, 'veg:function'),
+      classCode: detached(firstText(block, 'veg:class')),
+      functionCode: detached(firstText(block, 'veg:function')),
     });
   }
   return out;
 }
 
 /** `frn:CityFurniture` as base points with class/function codes (resolved via code lists). */
-export function parseCityFurniture(xml: string): PlateauPointFeature[] {
+export function parseCityFurniture(xml: string | Uint8Array): PlateauPointFeature[] {
   const out: PlateauPointFeature[] = [];
-  for (const block of elementBlocks(xml, 'frn:CityFurniture')) {
+  for (const block of elementBlocks(sourceOf(xml), 'frn:CityFurniture')) {
     const p = basePoint(block);
     if (!p) {
       continue;
     }
     out.push({
-      gmlId: gmlIdOf(block),
+      gmlId: detached(gmlIdOf(block)),
       lonLatH: p,
       heightM: null,
       crownDiameterM: null,
-      classCode: firstText(block, 'frn:class'),
-      functionCode: firstText(block, 'frn:function'),
+      classCode: detached(firstText(block, 'frn:class')),
+      functionCode: detached(firstText(block, 'frn:function')),
     });
   }
   return out;

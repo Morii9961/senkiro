@@ -1,5 +1,5 @@
 """Roof: walkways, gutter, antennas, air conditioners, pantographs."""
-from kit import BOTH, Batch, cos, pi, rounded, sin, spline
+from kit import BOTH, Batch, cos, outline, pi, rounded, sin, spline
 
 
 def camber(car, z):
@@ -92,6 +92,17 @@ def flare(m, car, x, z=0):
     m.rod("alloy", (x, y + .17, z), (x, y + .188, z), .08, 32, .066)
 
 
+def signal_tube(m, car, x, z=0, h=.19):
+    """Emergency flare on a slim post: notched crown, dark cap."""
+    y = camber(car, z)
+    m.lathe("graphite", (x, y - .01, z), (0, 1, 0), [(0, .062), (.018, .062), (.022, .038), (h, .038)], 24)
+    m.rod("alloy", (x, y + h - .01, z), (x, y + h + .024, z), .068, 28)
+    for i in range(8):
+        a = i * pi / 4
+        m.rod("alloy", (x + .050 * cos(a), y + h + .02, z + .050 * sin(a)), (x + .050 * cos(a), y + h + .060, z + .050 * sin(a)), .013, 10)
+    m.rod("graphite", (x, y + h + .02, z), (x, y + h + .085, z), .032, 20, .026)
+
+
 def vent(m, car, x, z=0, r=.07):
     y = camber(car, z)
     m.lathe("alloy", (x, y - .01, z), (0, 1, 0), [(0, r), (.05, r), (.055, r * 1.5), (.075, r * 1.5), (.095, r * .8)], 28)
@@ -118,10 +129,6 @@ def tank(m, car, x, to, z, r=.13):
         m.rod("cast", (u - .02, y, z), (u + .02, y, z), r + .006, 36)
 
 
-FITTINGS = {"cable": cable, "tank": tank, "antennaFin": antenna_fin, "antennaPod": antenna_pod, "conduit": conduit, "antennaDrum": antenna_drum,
-            "antennaDisc": antenna_disc, "flare": flare, "vent": vent}
-
-
 def ribs(m, car, spec):
     """Longitudinal corrugation pressed into the roof sheet."""
     for i in range(spec["count"]):
@@ -133,9 +140,152 @@ def ribs(m, car, spec):
             m.face("roof", [rows[0][j], rows[1][j], rows[1][j + 1], rows[0][j + 1]])
 
 
+def strips(m, car, spec):
+    """Non-slip walking strip along each roof shoulder, following the camber."""
+    a, b = spec["z"] - spec["w"] / 2, spec["z"] + spec["w"] / 2
+    across = [a + (b - a) * i / 4 for i in range(5)]
+    for s in BOTH:
+        rows = [[(x, camber(car, z) + .0025, s * z) for z in across] for x in (spec["from"], spec["to"])]
+        m.strip(spec["material"], rows[0], rows[1])
+
+
+def arrester(m, car, x, z=0, r=.16, h=.34):
+    """Lightning arrester: painted drum on a bracket, terminal insulator on top."""
+    y = camber(car, z)
+    m.box("cast", x, y + .03, z, r * 2.7, .06, r * 2.2, .012, 3)
+    m.lathe("insulator", (x, y + .06, z), (0, 1, 0), [(0, r * .92), (.012, r), (h - .02, r), (h, r * .92)], 40)
+    m.lathe("insulator", (x, y + .06 + h, z), (0, 1, 0), [(0, r * .4), (.02, r * .6), (.04, r * .4), (.06, r * .6), (.08, r * .4), (.10, r * .3)], 28)
+    m.rod("cast", (x, y + .16 + h, z), (x, y + .20 + h, z), .02, 14)
+
+
+def vent_box(m, car, x, z=0, w=.40, d=.52, h=.17):
+    """Forced ventilator: chamfered lid over a finned tray on four rubber feet."""
+    y = camber(car, 0)
+    for a in BOTH:
+        for b in BOTH:
+            m.rod("rubber", (x + a * w * .34, y - .02, z + b * d * .34), (x + a * w * .34, y + .06, z + b * d * .34), .028, 14)
+    m.box("cast", x, y + .065, z, w * .92, .02, d * .92, .005)
+    for i in range(3):
+        m.box("seam", x, y + .082 + i * .014, z, w * .80, .007, d * .84, .002)
+    lid = [((x + a, y + .125 + v, z + b), k) for k, (g, v) in enumerate(((1, 0), (1, h * .22), (.80, h * .55), (.72, h * .60)))
+           for a, b in outline(w * g, d * g, .03, 4)]
+    n = len(lid) // 4
+    rows = [[p for p, k in lid if k == i] for i in range(4)]
+    assert all(len(r) == n for r in rows)
+    m.face("hvac", rows[0][::-1])
+    for a, b in zip(rows, rows[1:]):
+        m.join("hvac", a, b)
+    m.face("hvac", rows[-1])
+    m.tube("rubber", spline([(x + w * .4, y + .10, z), (x + w * .75, y + .09, z + .05), (x + w * .95, y + .02, z + .12)], 6), .016, 10)
+
+
+def grab(m, car, x, z=1.12, along="x", w=.24):
+    """Low handrail at the roof edge."""
+    for s in BOTH:
+        y = camber(car, z)
+        a, b = ((x - w / 2, s * z), (x + w / 2, s * z)) if along == "x" else ((x, s * (z - w / 2)), (x, s * (z + w / 2)))
+        m.tube("alloy", rounded([(a[0], y - .005, a[1]), (a[0], y + .06, a[1]), (b[0], y + .06, b[1]), (b[0], y - .005, b[1])], .025, 5), .009, 10)
+
+
+def pad(m, car, x, w, d, z=0, h=.03, k="roof"):
+    """Raised plate that carries roof equipment."""
+    rows = [z - d / 2 + d * i / 8 for i in range(9)]
+    top = [(camber(car, v) + h, v) for v in rows]
+    m.prism(k, [(camber(car, v) - .005, v) for v in rows[::-1]] + top, x - w / 2, x + w / 2)
+
+
+def roof_box(m, car, x, z=0, w=.5, d=.4, y=None, h=.14, k="hvac", ends=None, lid=None, feet=.04):
+    """Switchgear or arrester box on short feet: body, optional dark end pieces, raised lid."""
+    y = camber(car, 0) if y is None else y
+    for a in BOTH:
+        for b in BOTH:
+            m.box("cast", x + a * w * .36, y + feet / 2, z + b * d * .36, .05, feet, .06, .005)
+    m.box(k, x, y + feet + h / 2, z, w, h, d, .014, 3)
+    if ends:
+        for a in BOTH:
+            m.box(ends, x + a * (w / 2 + .012), y + feet + h * .46, z, .030, h * .78, d * .88, .006)
+    if lid:
+        m.box(lid, x, y + feet + h + .010, z, w * .86, .024, d * .86, .008, 3)
+        for a in BOTH:
+            for b in BOTH:
+                m.rod("cast", (x + a * w * .38, y + feet + h + .020, z + b * d * .36), (x + a * w * .38, y + feet + h + .030, z + b * d * .36), .011, 6)
+
+
+def insulators(m, car, x, z=0, h=.16, r=.045, y=None):
+    """Post insulator with sheds and a terminal cap."""
+    y = camber(car, z) if y is None else y
+    n = 5
+    m.lathe("insulator", (x, y, z), (0, 1, 0), [(0, r)] + [(.012 + (h - .03) * (i + t) / n, r * q) for i in range(n) for t, q in ((0, .8), (.25, 1.35), (.45, 1.35), (.8, .8))] + [(h, r * .8)], 24)
+    m.rod("cast", (x, y + h, z), (x, y + h + .03, z), r * .7, 16)
+
+
+def covers(car, spec):
+    """Curved side covers standing along both roof shoulders, a sheet with folded edges, rivets and vent dots."""
+    m = Batch()
+    outer = [(q.x, q.y) for q in spline([(y, z, 0) for y, z in spec["section"]], 5)]
+    back = [(y - (.012 if i else 0), z - .014) for i, (y, z) in enumerate(outer)]
+    loop = outer + back[::-1]
+    run = [0]
+    for p, q in zip(outer, outer[1:]):
+        run.append(run[-1] + ((p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2) ** .5)
+
+    def at(t, lift=0.0):
+        """Point and outward normal at the share t of the cover height."""
+        d = t * run[-1]
+        i = next((j for j in range(1, len(run)) if run[j] >= d), len(run) - 1)
+        q = (d - run[i - 1]) / (run[i] - run[i - 1])
+        a, b = outer[i - 1], outer[i]
+        n = (-(b[1] - a[1]), b[0] - a[0])
+        k = (n[0] ** 2 + n[1] ** 2) ** .5
+        return a[0] + (b[0] - a[0]) * q + n[0] / k * lift, a[1] + (b[1] - a[1]) * q + n[1] / k * lift
+
+    def dot(s, x, t, r, k):
+        (y0, z0), (y1, z1) = at(t, -.004), at(t, .0035)
+        m.rod(k, (x, y0, s * z0), (x, y1, s * z1), r, 10)
+    for s in BOTH:
+        for a, b in spec["spans"]:
+            m.solid(spec["material"], *[[(x, y, s * z) for y, z in (loop if s > 0 else loop)] for x in (a, b)])
+            n = max(1, round((b - a) / spec["joint"]))
+            for i in range(1, n):
+                # Butt joint: a dark hairline with a row of rivets on either side.
+                u = a + (b - a) * i / n
+                m.strip("seam_light", [(u - .002, *(lambda p: (p[0], s * p[1]))(at(t, .0008))) for t in (0, .25, .5, .75, 1)],
+                        [(u + .002, *(lambda p: (p[0], s * p[1]))(at(t, .0008))) for t in (0, .25, .5, .75, 1)])
+                for e in (-.03, .03):
+                    for t in (.12, .37, .63, .88):
+                        dot(s, u + e, t, .0065, spec["material"])
+            for t in (.07, .93):
+                k = round((b - a) / spec["rivets"])
+                for i in range(k + 1):
+                    dot(s, a + .04 + (b - a - .08) * i / k, t, .0055, spec["material"])
+            # Stays down to the roof.
+            for i in range(max(2, round((b - a) / 1.6)) + 1):
+                u = a + .08 + (b - a - .16) * i / max(2, round((b - a) / 1.6))
+                y1, z1 = at(.55, -.016)
+                m.solid("cast", *[[(u + e * .010, y, s * z) for y, z in ((y1 - .06, z1), (y1 + .06, z1 - .02), (camber(car, z1 - .22), z1 - .22), (camber(car, z1 - .16), z1 - .16))] for e in BOTH])
+        for x in spec.get("dots", []):
+            dot(s, x, spec.get("dotAt", .30), .016, "graphite")
+        for item in spec.get("vents", []):
+            for i in range(item["n"]):
+                for j in range(item["n"]):
+                    dot(s, item["x"] + (i - (item["n"] - 1) / 2) * item["pitch"], item["t"] + (j - (item["n"] - 1) / 2) * item["pitch"] / run[-1], item["r"], "graphite")
+        for x, w in spec.get("steps", []):
+            rows = [[(x + e * w / 2, y, s * z) for y, z in (at(t, .004) for t in (.70, .80, .90, .99))] for e in BOTH]
+            m.strip("graphite", *(rows if s < 0 else rows[::-1]))
+    m.emit("roof_covers")
+
+
+FITTINGS = {"cable": cable, "roofBox": roof_box, "insulator": insulators, "tank": tank, "antennaFin": antenna_fin, "antennaPod": antenna_pod, "conduit": conduit, "antennaDrum": antenna_drum,
+            "antennaDisc": antenna_disc, "flare": flare, "signalTube": signal_tube, "vent": vent, "arrester": arrester, "ventBox": vent_box, "grab": grab, "pad": pad}
+
+
 def fittings(m, car):
     if car["roof"].get("ribs"):
-        ribs(m, car, car["roof"]["ribs"])
+        spec = car["roof"]["ribs"]
+        for item in spec if isinstance(spec, list) else [spec]:
+            ribs(m, car, item)
+    for item in car["roof"].get("strips", []):
+        strips(m, car, item)
     for f in car["roof"].get("fittings", []):
         opts = {k: v for k, v in f.items() if k not in ("type", "x")}
         for x in f["x"]:
@@ -244,13 +394,133 @@ def hvac_split(car, spec):
     m.emit(spec["node"])
 
 
+def hvac_domed(car, spec):
+    """Vaulted roof unit: plain half, and a condenser half with two mesh fans and louvre grids on its slopes."""
+    m = Batch()
+    x0, x1, xs, w, y0, y1 = (spec[k] for k in ("from", "to", "split", "half", "bottom", "top"))
+    band = spec["band"]  # height where the slotted apron meets the vault
+    inner = w - .02
+    rise = y1 - band - .012
+    radius = (inner ** 2 + rise ** 2) / (2 * rise)
+
+    def arc(z, d=0.0):
+        return y1 - radius + (radius ** 2 - z ** 2) ** .5 + d
+
+    def vault(a, b, k, d=0.0, g=0.0):
+        pts = [(band, -inner + g)] + [(arc(-(inner - g) + 2 * (inner - g) * i / 32, d), -(inner - g) + 2 * (inner - g) * i / 32) for i in range(33)] + [(band, inner - g)]
+        m.solid(k, *[[(x, y, z) for y, z in pts] for x in (a, b)])
+    vault(x0 + .012, xs - .004, "hvac")
+    vault(xs + .004, x1 - .012, "hvac")
+    vault(xs - .004, xs + .004, "seam", -.010, .010)
+    under = [(camber(car, z) - .02, z) for z in [w * i / 12 for i in range(-12, 13)]]
+    apron = spec.get("apron", "hvac")
+    m.solid(apron, *[[(x, y, z) for y, z in [(band, w), (band, -w)] + under] for x in (x0, x1)])
+    for s in BOTH:
+        m.box("seam", (x0 + x1) / 2, band + .004, s * (w - .012), x1 - x0 - .01, .008, .012, .002)
+        # Two staggered rows of slots in groups along the apron.
+        for a, b in spec["slots"]:
+            n = max(1, round((b - a) / .075))
+            for i in range(n):
+                for j in range(spec.get("slotRows", 2)):
+                    u = a + (b - a) * (i + .5) / n + (.018 if j % 2 else -.018)
+                    m.box("rubber", u, band - .055 - j * .030, s * (w + .0005), .050, .014, .003, .001)
+        for u in spec.get("bolts", []):
+            m.box("alloy", u, y0 + .035, s * (w + .004), .05, .05, .02, .004)
+            m.rod("cast", (u, y0 + .035, s * (w + .014)), (u, y0 + .035, s * (w + .024)), .012, 6)
+        # Louvre grid on the slope: dark opening behind crossing bars.
+        g = spec["grid"]
+        lo, hi = g["z"]
+        n = 8
+        across = [lo + (hi - lo) * i / n for i in range(n + 1)]
+        m.strip("graphite", *[[(x, arc(z, .002), s * z) for z in across] for x in (g["from"], g["to"])])
+        for i in range(g["cols"] + 1):
+            u = g["from"] + (g["to"] - g["from"]) * i / g["cols"]
+            t = g.get("bar", .014)
+            m.strip("hvac", *[[(x, arc(z, .008), s * z) for z in across] for x in (u - t, u + t)])
+        for j in range(g["rows"] + 1):
+            z = lo + (hi - lo) * j / g["rows"]
+            m.box("hvac", (g["from"] + g["to"]) / 2, arc(z, .006), s * z, g["to"] - g["from"] + .03, .007, .020, .002)
+    # Mesh discs bent over the crown, blades hinted below.
+    r = spec["fan"]["r"]
+    for u in spec["fan"]["x"]:
+        rim = [(cos(i * pi / 24), sin(i * pi / 24)) for i in range(48)]
+        for a, b, k, d0, d1 in ((r + .035, r, "hvac", .002, .014), (r, r - .012, "hvac", .014, .004)):
+            m.join(k, *[[(u + q * c, arc(q * t, d), q * t) for c, t in rim] for q, d in ((a, d0), (b, d1))])
+        for q0, q1 in ((0, .3), (.3, .6), (.6, 1)):
+            m.join("graphite", *[[(u + q * r * c, arc(q * r * t, .003), q * r * t) for c, t in rim] for q in (q0 or .001, q1)])
+        m.join("cast", *[[(u + q * c, arc(q * t, .006), q * t) for c, t in rim] for q in (.10, .001)])
+        n = spec["fan"].get("wires", 25)
+        for i in range(n):
+            v = -r + 2 * r * (i + .5) / n
+            half = (r * r - v * v) ** .5
+            m.tube("cast", [(u - half + 2 * half * j / 2, arc(v, .010), v) for j in range(3)], .0035, 5)
+            m.tube("cast", [(u + v, arc(-half + 2 * half * j / 8, .010), -half + 2 * half * j / 8) for j in range(9)], .0035, 5)
+    if spec.get("mirror"):
+        # Same unit turned round about its own centre.
+        m.verts = [(x0 + x1 - x, -y, z) for x, y, z in m.verts]
+    m.emit(spec["node"])
+
+
+def hvac_vault(car, spec):
+    """Low barrel-shaped unit that fills the roof between two side covers: panelled skin, slot grids, tapered ends."""
+    m = Batch()
+    cx, half, w = spec["x"], spec["length"] / 2, spec["half"]
+    y0, y1, base = spec["spring"], spec["crest"], spec["base"]
+    rise = y1 - y0
+    radius = (w * w + rise * rise) / (2 * rise)
+
+    def arc(z, d=0.0, k=1.0):
+        return y0 + (y1 - radius + (radius ** 2 - z * z) ** .5 - y0) * k + d
+    zs = [-w + 2 * w * i / 40 for i in range(41)]
+
+    def section(x, k=1.0, g=0.0):
+        pts = [(arc(z * (1 - g / w), 0, k) - (0 if k == 1 else .004), z * (1 - g / w)) for z in zs]
+        return [(x, base, -w + g)] + [(x, y, z) for y, z in pts] + [(x, base, w - g)]
+    t = spec.get("taper", .10)
+    rows = [section(cx - half, .72, .03), section(cx - half + t * .35, .92, .008), section(cx - half + t), section(cx + half - t), section(cx + half - t * .35, .92, .008), section(cx + half, .72, .03)]
+    k = spec.get("material", "hvac")
+    for a, b in zip(rows, rows[1:]):
+        m.join(k, a, b)
+    m.face(k, rows[0][::-1])
+    m.face(k, rows[-1])
+
+    def sheet(mat, x0, x1, z0, z1, d, n=14):
+        across = [z0 + (z1 - z0) * i / n for i in range(n + 1)]
+        m.strip(mat, *[[(x, arc(z, d), z) for z in across] for x in (x1, x0)])
+    for x0, x1, mat in spec.get("plates", []):
+        # Raised cover plates with a visible edge.
+        zp = w - spec.get("plateIn", .05)
+        sheet(mat, cx + x0, cx + x1, -zp, zp, .010, 32)
+        for x in (cx + x0, cx + x1):
+            m.strip(mat, [(x, arc(z, .010), z) for z in (-zp + 2 * zp * i / 32 for i in range(33))], [(x, arc(z, -.002), z) for z in (-zp + 2 * zp * i / 32 for i in range(33))])
+        for x in (cx + x0 + .03, cx + x1 - .03):
+            for i in range(9):
+                z = -zp + .05 + (2 * zp - .10) * i / 8
+                m.rod("cast", (x, arc(z, .008), z), (x, arc(z, .016), z), .009, 6)
+    for g in spec.get("grids", []):
+        # Field of short slots punched through a plate, in crosswise groups.
+        for side in BOTH if g.get("both", True) else (1,):
+            for i in range(g["cols"]):
+                for j in range(g["rows"]):
+                    x = cx + g["x"] + ((i + .5) / g["cols"] - .5) * g["w"]
+                    z = side * (g["z"][0] + (g["z"][1] - g["z"][0]) * (j + .5) / g["rows"])
+                    a, b = g["w"] / g["cols"] * .32, abs(g["z"][1] - g["z"][0]) / g["rows"] * .30
+                    m.face("frit", [(x + p * a, arc(z + q * b, g.get("lift", .0112)), z + q * b) for p, q in ((-1, 1), (1, 1), (1, -1), (-1, -1))])
+    for x in spec.get("seams", []):
+        sheet("seam_light", cx + x - .003, cx + x + .003, -w + .004, w - .004, .0012, 32)
+    for x in spec.get("lugs", []):
+        for s in BOTH:
+            m.box("cast", cx + x, base + .03, s * (w + .012), .09, .06, .05, .008)
+    m.emit(spec["node"])
+
+
 def panto_single(car, spec):
     """Single-arm pantograph: insulated base frame, lower arm, thrust rod, tubular upper frame, twin strips."""
     m = Batch()
     x, top = spec["head"], spec["contact"]
     px, kx, ky = spec["pivot"], spec["knee"][0], spec["knee"][1]
     b0, b1 = spec["base"]
-    y = 3.79
+    y = spec.get("frame", 3.79)
     for u in (b0 + .12, b1 - .12):
         for s in BOTH:
             m.lathe("insulator", (u, camber(car, .52) - .01, s * .52), (0, 1, 0),
@@ -263,13 +533,24 @@ def panto_single(car, spec):
     m.rod("cast", (px, y + .04, -.30), (px, y + .04, .30), .062, 28)
     # Lower arm tapers to the knee, with cylinder and thrust rod alongside.
     m.rod("cast", (px, y + .04, 0), (kx, ky, 0), .058, 24, .045)
-    m.rod("inox", (px - .32, y + .01, .13), (kx + .09, ky - .10, .07), .018, 14)
-    m.rod("cast", (px - .32, y + .01, .05), (px - .32, y + .01, .2), .035, 16)
+    tail = spec.get("tail")
+    if tail:
+        # Upper arm carried on past the knee; the thrust rod pulls on that tail.
+        (tx, ty), (ax, ay) = tail["at"], tail["anchor"]
+        m.rod("cast", (kx, ky, 0), (tx, ty, 0), .036, 20, .026)
+        m.rod("cast", (tx, ty, -.05), (tx, ty, .11), .030, 18)
+        m.rod("inox", (ax, ay, .09), (tx, ty, .09), .016, 14)
+        m.rod("cast", (ax, ay, .02), (ax, ay, .16), .032, 16)
+        m.box("cast", ax, (ay + y) / 2, .09, .07, abs(ay - y) + .05, .05, .008)
+    else:
+        m.rod("inox", (px - .32, y + .01, .13), (kx + .09, ky - .10, .07), .018, 14)
+        m.rod("cast", (px - .32, y + .01, .05), (px - .32, y + .01, .2), .035, 16)
     m.rod("graphite", (px + .12, y + .03, -.16), (px + .62, y + .06, -.10), .062, 24)
     m.rod("inox", (px + .62, y + .06, -.10), (px + .84, y + .16, -.05), .022, 16)
     m.box("graphite", b1 - .22, y + .10, 0, .26, .2, .34, .03, 3)
     m.rod("cast", (kx, ky, -.17), (kx, ky, .17), .05, 24)
-    m.tube("cast", [(kx, ky, 0), (kx + .09, ky - .05, .035), (kx + .09, ky - .10, .07)], .022, 10)
+    if not tail:
+        m.tube("cast", [(kx, ky, 0), (kx + .09, ky - .05, .035), (kx + .09, ky - .10, .07)], .022, 10)
     hy = top - .10
     for s in BOTH:
         m.rod("cast", (kx, ky, s * .15), (x + .04, hy, s * .27), .026, 18, .021)
@@ -289,18 +570,27 @@ def panto_single(car, spec):
         m.box("alloy", u, top - .033, 0, .05, .02, 1.16, .006, 3)
         for s in BOTH:
             m.tube("cast", spline([(u, top - .03, s * .56), (u, top - .034, s * .66), (u, top - .075, s * .78), (u, top - .15, s * .87), (u, top - .23, s * .905)], 5), .014, 12)
-    m.emit("pantograph_main", (x, 3.58, 0))
+    if spec.get("turn"):
+        # Written as if it stood at the front end; turned round about the middle of the car.
+        m.verts = [(-a, -b, c) for a, b, c in m.verts]
+        x = -x
+    m.emit(spec.get("node", "pantograph_main"), (x, 3.58, 0))
 
 
-HVAC = {"arched": hvac_arched, "split": hvac_split}
+HVAC = {"arched": hvac_arched, "split": hvac_split, "domed": hvac_domed, "vault": hvac_vault}
 PANTO = {"twin": panto_twin, "single": panto_single}
 
 
 def equipment(car):
     for spec in car["hvac"]:
         HVAC[spec["type"]](car, spec)
+    if car["roof"].get("covers"):
+        covers(car, car["roof"]["covers"])
     if car.get("pantograph"):
         PANTO[car["pantograph"]["type"]](car, car["pantograph"])
+    # Further pantographs of the same car, for example a folded spare. Each names its own node.
+    for spec in car.get("pantographs", []):
+        PANTO[spec["type"]](car, spec)
 
 
 __all__ = ["camber", "equipment", "fittings", "gutter", "walkways"]
