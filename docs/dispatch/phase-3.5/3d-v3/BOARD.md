@@ -2,7 +2,7 @@
 
 更新时间：2026-12-24 · 集成线：`integration/phase-3.5-3d`（树 `E:\SENKIRO\worktrees\integration-phase-3.5-3d`） · 主控：**P3.5-3D-Coord**（Gemini 4 Neon）
 
-**总览**：共 7 单（4 波 Swarm） · **已验收合入 7/7（全绿收官！`V3-W0` + `W1` 四线 + `W2-S1 R1` + `W3` Exit Gate）** · **56 张 `final/` 截图独立审计 `PASS`（0 P0 / 0 P1），已起最新本地预览待 Morii 终审放行 `main` 与通知 `P4-Coord` 整体合流**
+**总览**：共 9 单（5 波 Swarm） · **已验收合入 7/9（`V3-W0` + `W1` 四线 + `W2-S1 R1` + `W3`）** · **Morii 亲审 `V3-W3` 认可整体效果并追加最后 6 项实拍/渲染/交互精细打磨，已并行放行 `V3-W4-S1` + `V3-W4-S2`（写区 100% 零重叠，由 Gemini 4 Neon 执行）终极收官**
 
 | 波次 | 单号 | 内容 | 指定模型 | 署名行 | 工作树 | 状态 | 下一步 |
 |---|---|---|---|---|---|---|---|
@@ -12,4 +12,6 @@
 | V3-W1 | [P3.5-3D-V3-W1-S3](v3-w1-s3-motion.md) | 丝滑 6 视角自由相机与铁道物理（`2 m Float64` ±34 m 高斯平滑 + 抛物线竖曲线 + ±2.06° 离心倾角 + 3 谐波微震 + 防穿模 360° 跟车/可转头乘车落座 + 连续扫掠轨道/道砟/接触网 + `rail-v4` 阳光遮蔽） | **Claude Opus 5.5 (XHigh)** | Claude Opus 5.5 | `p35-3dv3-motion` | **已验收合入 (`f1962ef`)** | 64/64 实跑全绿，零漂移 11 节刚体 + 6 视角弹簧切换 + `rail-v4` 遮蔽 |
 | V3-W1 | [P3.5-3D-V3-W1-S4](v3-w1-s4-fleet-station.md) | **Blender 5.3.1 一体化高精整车与通用站台**：E235-000 外观/透光玻璃/可逛客室/双 MFD 驾驶室/动画车门一体 + 日本通用模块化高精站台（融合 21 件动态微件） | **Codex GPT-6.3 Astra (High)** | Codex | `p35-3dv3-fleet-station` | **R2 已验收合入 (`a228690`) · P4 黄金标杆** | 19 图独立实车核验 `PASS_GOLD_BENCHMARK`，2048² 双质感不锈钢 + 全外装细节，已同步解锁 P4 全车系建模 |
 | V3-W2 | [P3.5-3D-V3-W2-S1](v3-w2-s1-vertical-slice.md) | 垂直实景切片总装（新宿↔原宿↔涩谷 1:1 真东京 + 6 视角 + 24h 天光 + 足迹光带 + 站内 3D 联动）+ 本机 Chrome DevTools 硬件加速亲审 | **Claude Opus 5.6 (XHigh)** | Claude Opus 5.6 | `p35-3dv3-vertical-slice` | **R1 已验收合入 (`1778633`) · 待 Morii 亲审** | 53 瓦片/5,040 栋零 404、6 视角 75–225 FPS、20 图审计通过；已起 `127.0.0.1:4173` 本地预览 |
-| V3-W3 | [P3.5-3D-V3-W3](v3-w3-exit-polish.md) | 实机 6 项精修（代々木建筑截断 / JR 东日本 1:1 真实 ATOS 与 E235 动态方向幕 / 正午脱灰模与蓝调重校 / 新宿站内 3D 去测试条与双向联动 / 站台半光 SSR 倒影与乘车贴花）+ 多城实证与 Exit Gate 终签 | **Claude Opus 5.6 (XHigh)** | Claude Opus 5.6 | `p35-3dv3-exit` | **已验收合入 (`1f3f7ec`) · 7/7 封板** | 56 图独立审计 `PASS`（0 P0/0 P1），全仓 2,142 单测 + 37/37 E2E + 大阪/札幌实编通过，待 Morii 终审发布 `main` |
+| V3-W3 | [P3.5-3D-V3-W3](v3-w3-exit-polish.md) | 实机 6 项精修（代々木建筑截断 / JR 东日本 1:1 真实 ATOS 与 E235 动态方向幕 / 正午脱灰模与蓝调重校 / 新宿站内 3D 去测试条与双向联动 / 站台半光 SSR 倒影与乘车贴花）+ 多城实证与 Exit Gate 终签 | **Claude Opus 5.6 (XHigh)** | Claude Opus 5.6 | `p35-3dv3-exit` | **已验收合入 (`1f3f7ec`)** | 56 图独立审计 `PASS`（0 P0/0 P1），全仓 2,142 单测 + 37/37 E2E + 大阪/札幌实编通过 |
+| V3-W4 | [P3.5-3D-V3-W4-S1](v3-w4-s1-e235-lights.md) | E235-000 前照灯（2×2 白灯）与纵向竖条红尾灯 1:1 实拍重建 + 静态 GLB 方向幕校准 | **Gemini 4 Neon (High)** | Gemini | `p35-3dv3-e235-lights` | **已建树放行 · 立即开窗** | Blender 5.3.1 重建灯组与底模方向幕，与 `W4-S2` 写区零重叠 |
+| V3-W4 | [P3.5-3D-V3-W4-S2](v3-w4-s2-platform-ssr-ux.md) | 连续曲线扫掠站台（除错位/断黄线/边缘闪烁/30 m 地砖色差）+ SSR 深度防鬼影 + JR 东日本 1:1 站牌/导视 + ATOS 去假词/E235 浅黄绿 `方面` + 楼梯两级提示/丝滑过渡/全屏 3D 车站 | **Gemini 4 Neon (High)** | Gemini | `p35-3dv3-platform-ssr-ux` | **已建树放行 · 立即开窗** | 彻底清零 Morii 终审 6 图全部渲染/事实/交互缺陷，收官发布 `main` |
