@@ -35,7 +35,8 @@
 1. **能拼出整列车**。先按形式、设备和受电弓列出整编里互不相同的车，再决定做几种 GLB。报告附一张表，写明每个车号用哪个 GLB。外观或室内看得出差别的，不合并。
 2. **方向幕与车内屏**：按 README §7.5 和 `common/README.md` 的做法，每款一份 `displays.json`，选一趟真实列车，所有屏幕显示同一趟。实车前面没有方向幕的，不要加。
 3. **清单与资源包**：`src/manifests/p4-fleet.ts` 每款一段；GLB 写到 `E:\Workteree\SENKIRO-packs\p4-fleet\<series>\<version>\`，不进 Git。
-4. **不画**公司标志、社章、列车徽标和爱称标识。
+4. **灯组**（README §7.1 第 6 条）：建模前先写出前照灯与尾灯的数量、形状、行列、左右与上下关系，附前照灯亮、尾灯亮的实拍各一张；不从 `e235-000/` 复制灯组。
+5. **不画**公司标志、社章、列车徽标和爱称标识。
 
 ### P4-S5-C2 · N700S（目录 `n700s/`）
 
@@ -102,7 +103,7 @@
 
 ## 7. 验收
 
-- 每款审片至少覆盖：正前、正侧、斜 45°、车顶、车底、驾驶室、客室、座椅、开关门、方向幕近景、车内屏近景；有绿色车的加绿色车客室。40 采样，每张写明对照照片和仍有的差异。图放 `E:\Workteree\SENKIRO-evidence\<开工日期>\p4-fleet-<series>\`。
+- 每款审片至少覆盖：正前、正侧、斜 45°、车顶、车底、驾驶室、客室、座椅、开关门、方向幕近景、车内屏近景、前照灯亮与尾灯亮的车头近景；有绿色车的加绿色车客室。40 采样，每张写明对照照片和仍有的差异。图放 `E:\Workteree\SENKIRO-evidence\<开工日期>\p4-fleet-<series>\`。
 - GLB 读回：涂装材质带 `KHR_materials_clearcoat`，不锈钢与室内不误带。
 - 模型审计与 `gltf-validator` 全部通过；GLB 测试设 `SENKIRO_PACKS_DIR` 实跑。
 - `pnpm check`、`pnpm --filter @senkiro/rail-3d-assets test`、`pnpm build` 退出 0。

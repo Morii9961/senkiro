@@ -15,19 +15,52 @@ import { isServiceTime } from './service.ts';
 export const APP_REGIONS = ['kansai', 'kanto'] as const;
 export const APP_MODULES = ['atlas', 'route', 'tickets', 'journey', 'profile'] as const;
 export const APP_THEMES = ['light', 'dark'] as const;
-export const APP_HUBS = ['umeda', 'kyoto', 'shinjuku'] as const;
+export const APP_HUBS = [
+  'umeda',
+  'kyoto',
+  'shinjuku',
+  'yokohama',
+  'nagoya',
+  'sapporo',
+  'namba',
+  'sannomiya',
+  'tokyo',
+  'hakata',
+  'shinagawa',
+  'ikebukuro',
+  'shibuya',
+] as const;
 
 export type AppRegion = (typeof APP_REGIONS)[number];
 export type AppModule = (typeof APP_MODULES)[number];
 export type AppTheme = (typeof APP_THEMES)[number];
 export type AppHub = (typeof APP_HUBS)[number];
 
-/** Region each 3D hub belongs to; a hub that contradicts an explicit region is dropped. */
-export const HUB_REGION: Readonly<Record<AppHub, AppRegion>> = {
+/**
+ * Region each 3D hub belongs to; a hub that contradicts an explicit region is dropped.
+ * `null` = the city has no atlas region: the hub opens over whichever region is shown.
+ */
+export const HUB_REGION: Readonly<Record<AppHub, AppRegion | null>> = {
   umeda: 'kansai',
   kyoto: 'kansai',
   shinjuku: 'kanto',
+  yokohama: 'kanto',
+  nagoya: null,
+  sapporo: null,
+  namba: 'kansai',
+  sannomiya: 'kansai',
+  tokyo: 'kanto',
+  hakata: null,
+  shinagawa: 'kanto',
+  ikebukuro: 'kanto',
+  shibuya: 'kanto',
 };
+
+/** Whether a hub may be open while the atlas shows `region`. */
+export function hubFitsRegion(hub: AppHub, region: AppRegion): boolean {
+  const own = HUB_REGION[hub];
+  return own === null || own === region;
+}
 
 export interface AppSearchParams {
   region: AppRegion;
@@ -132,7 +165,8 @@ export function createAppSearchParamsSchema(defaults: Partial<AppSearchParamDefa
     .preprocess((input) => (isRecord(input) ? input : {}), fields)
     .transform((raw): AppSearchParams => {
       // A hub alone implies its region; a hub contradicting an explicit region is dropped.
-      const region = raw.region ?? (raw.hub === undefined ? fallback.region : HUB_REGION[raw.hub]);
+      const implied = raw.hub === undefined ? null : HUB_REGION[raw.hub];
+      const region = raw.region ?? implied ?? fallback.region;
       const out: AppSearchParams = {
         region,
         module: raw.module,
@@ -148,7 +182,7 @@ export function createAppSearchParamsSchema(defaults: Partial<AppSearchParamDefa
       if (raw.line !== undefined) {
         out.line = raw.line;
       }
-      if (raw.hub !== undefined && HUB_REGION[raw.hub] === region) {
+      if (raw.hub !== undefined && hubFitsRegion(raw.hub, region)) {
         out.hub = raw.hub;
       }
       if (raw.level !== undefined) {

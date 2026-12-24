@@ -60,6 +60,10 @@ export interface PlatformTrack {
   side?: PlatformSide | null;
   /** Absent = not established by any source (not the same as "no doors"). */
   platformDoors?: SourcedFact<{ status: 'installed' | 'planned' | 'none'; since: string | null }>;
+  /** This track alone ends here, while others at the platform run through. */
+  terminus?: SourcedFact<{ end: PlatformSide }>;
+  /** Other numbers of the same pair of rails: the platform across the track or further along it. */
+  sameTrackAs?: { placeId: SkId<'place'>; number: string }[];
 }
 
 export type StationPlaceKind = 'platform' | 'concourse' | 'passage' | 'entrance' | 'landing';
@@ -69,6 +73,8 @@ export interface StationPlace extends BaseEntity<'place'> {
   complexId: SkId<'complex'>;
   levelId: SkId<'level'>;
   stationId: SkId<'station'> | null;
+  /** Further stations that share this place, e.g. two companies' stations at one platform. */
+  sharedStationIds?: SkId<'station'>[];
   kind: StationPlaceKind;
   fareZone: FareZone;
   manager: StationPlaceManager | null;
@@ -78,11 +84,14 @@ export interface StationPlace extends BaseEntity<'place'> {
   geometryConfidence: GeometryConfidence;
   asOf: string | null;
   tracks?: PlatformTrack[];
+  /** Every track of the platform ends here. One of several: `PlatformTrack.terminus`. */
   terminus?: SourcedFact<{ end: PlatformSide }>;
   leadsTo?: LocalizedNames;
 }
 
 export type StationLinkKind = 'passage' | 'gate' | 'stairs' | 'escalator' | 'elevator';
+/** What a `passage` uses to overcome a height difference. */
+export type PassageWay = 'ramp' | 'moving_walkway' | 'steps' | 'escalator' | 'elevator';
 export type StationLinkDirection = 'both' | 'forward' | 'unknown';
 
 export interface StationLink extends BaseEntity<'link'> {
@@ -95,6 +104,11 @@ export interface StationLink extends BaseEntity<'link'> {
   stepFree: StepFree;
   hasSteps: boolean | null;
   gateKind?: 'ticket' | 'transfer';
+  /**
+   * `passage` only: how it climbs, every way listed. On one floor this records a half-level
+   * difference; only a `ramp` or `moving_walkway` may join two floors. Absent = nothing recorded.
+   */
+  ways?: PassageWay[];
   position?: PlanPoint;
   hoursNote?: string | null;
   declaredSpan?: [SkId<'level'>, SkId<'level'>] | null;
@@ -167,6 +181,15 @@ export interface StationRouteStep {
   connection: ConnectionConfidence;
 }
 
+/** A paid area on the way that belongs to neither end's company. */
+export interface StationRouteViaPaidArea {
+  /** Index of the step whose gate enters the area. */
+  stepIndex: number;
+  fareZone: FareZone;
+  /** Companies running the area; empty when the dataset does not say. */
+  operatorIds: SkId<'operator'>[];
+}
+
 export interface StationRouteFound {
   reachable: true;
   mode: StationRouteMode;
@@ -178,6 +201,11 @@ export interface StationRouteFound {
   inferredLinkCount: number;
   /** Steps whose step-free status no source confirms. */
   unconfirmedStepFreeCount: number;
+  /**
+   * Present only when no route avoids another company's paid area. Whether a ticket allows
+   * passing through is not verified.
+   */
+  viaPaidAreas?: StationRouteViaPaidArea[];
   /** No surveyed distances/durations exist yet; stay `null` until a source provides them. */
   distanceMeters: number | null;
   durationMinutes: number | null;

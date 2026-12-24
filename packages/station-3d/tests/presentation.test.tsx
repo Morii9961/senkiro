@@ -98,6 +98,7 @@ it('prints localized floor names in the route panel and picker (no 中2F in Engl
       <RoutePanel
         route={route}
         graph={graph}
+        operators={umedaHubDataset.operators}
         locale={locale}
         active={null}
         stepFree

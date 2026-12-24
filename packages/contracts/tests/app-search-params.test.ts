@@ -1,9 +1,11 @@
 import { describe, expect, expectTypeOf, it } from 'vitest';
 import type { z } from 'zod';
 import {
+  APP_REGIONS,
   type AppSearchParams,
   type appSearchParamsSchema,
   DEFAULT_APP_SEARCH_PARAMS,
+  HUB_REGION,
   MAX_SEARCH_PARAM_LENGTH,
   parseAppSearchParams,
   serializeAppSearchParams,
@@ -98,6 +100,19 @@ describe('appSearchParamsSchema / parseAppSearchParams', () => {
     const mismatch = parseAppSearchParams({ region: 'kansai', hub: 'shinjuku' });
     expect(mismatch.region).toBe('kansai');
     expect(mismatch.hub).toBeUndefined();
+  });
+
+  it('opens a hub of a city without an atlas region over either region', () => {
+    for (const hub of ['nagoya', 'sapporo', 'hakata'] as const) {
+      expect(HUB_REGION[hub]).toBeNull();
+      expect(parseAppSearchParams({ hub })).toMatchObject({ region: 'kansai', hub });
+      for (const region of APP_REGIONS) {
+        const params = parseAppSearchParams({ region, hub, level: '1F' });
+        expect(params).toMatchObject({ region, hub, level: '1F' });
+        expect(parseAppSearchParams(serializeAppSearchParams(params))).toEqual(params);
+      }
+    }
+    expect(parseAppSearchParams({ region: 'kansai', hub: 'yokohama' }).hub).toBeUndefined();
   });
 
   it('honours caller defaults such as a system light theme', () => {

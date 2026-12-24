@@ -2,9 +2,9 @@
 
 > 由 `render-board.mjs` 从 `board.json` 生成，不要手改本文件。
 
-更新时间：2026-12-24 14:41 · 集成线：`integration/phase-4` · 主控：P4-Coord (Claude Opus 5.6)
+更新时间：2026-12-24 21:14 · 集成线：`integration/phase-4` · 主控：P4-Coord (Claude Opus 5.6)
 
-共 33 单：等前置 8 · 进行中 3 · 已合入 22
+共 33 单：等前置 5 · 进行中 6 · 已合入 22
 
 ## W0 · 契约与调研
 
@@ -34,24 +34,24 @@
 
 | 单号 | 内容 | 模型 | 分支 | 前置 | 状态 | 备注 |
 |---|---|---|---|---|---|---|
-| [P4-S5-A-R1](s5-a-r1-displays.md) | E235-1000 方向幕与车内屏按实车重做 | Opus 5.6 · High | `feat/p4-fleet-e235-1000` | P4-S5-A | 已合入 `b747d20` | 资源包 2026.12.23-2；方向幕 2026-12-23 由 Morii 通过 |
+| [P4-S5-A-R1](s5-a-r1-displays.md) | E235-1000 方向幕与车内屏按实车重做 | Opus 5.6 · High | `feat/p4-fleet-e235-1000` | P4-S5-A | 已合入 `f3e1e46` | 资源包 2026.12.24-1；灯组已按实拍返工，方向幕比例续改中，新图待 Morii 过目 |
 | [P4-S6-D1](s6-d-hubs.md) | 名古屋、札幌（含大通）站内 3D | Opus 5.6 · High | `claude/p4-hubs-nagoya-sapporo-f01682` | P4-S6-A、P4-W0-R3 | 已合入 `e18cfdc` | 札幌按 2026-10-21 的施工期案内图；出口之间的地面道路没有资料，不相连 |
 | [P4-S6-D2](s6-d-hubs.md) | 难波、三宫站内 3D | Opus 5.6 · High | `claude/p4-hubs-namba-sannomiya-733871` | P4-S6-A、P4-W0-R3 | 已合入 `22ea288` | JR 三ノ宮按 2025-12-31 的图，车站仍在施工 |
 | [P4-S6-D3](s6-d-hubs.md) | 东京・大手町站内 3D | Opus 5.6 · XHigh | `claude/p4-hub-tokyo-dc7c29` | P4-S6-A、P4-W0-R3 | 已合入 `d31ab5c` | 四条地面人行道为推定；不少路段有无台阶没有资料，界面标「未核实」 |
 | [P4-S5-C](s5-c-fleet-batch-1.md) | E233-0 与阪急 9300 两类标杆车 | Opus 5.6 · XHigh | `claude/p4-fleet-batch-1-744626` | P4-S5-A、P4-W0-R1 | 进行中 | E233-0 已合入 f038945，等 Morii 终审外观；阪急 9300 施工中 |
-| [P4-S4](s4-pass-profile-ui.md) | 通票地图、回本工作台、账户同步界面，行李与通票优先路线 | Opus 5.6 · High | `claude/p4-pass-profile-ui-2a5664` | P4-S2、P4-S3 | 已合入 `e34aba2` | 截图已交 Morii 终审；GitHub、Google 真实登录与实体通行密钥没有验证；2026-12-24 返修：选站候选有时不出现 |
+| [P4-S4](s4-pass-profile-ui.md) | 通票地图、回本工作台、账户同步界面，行李与通票优先路线 | Opus 5.6 · High | `claude/p4-pass-profile-ui-2a5664` | P4-S2、P4-S3 | 已合入 `feb4fe2` | 截图已交 Morii 终审；GitHub、Google 真实登录与实体通行密钥没有验证；选站候选的返修已合入 |
 
 ## W3 · 合流后：界面、实景与批产
 
 | 单号 | 内容 | 模型 | 分支 | 前置 | 状态 | 备注 |
 |---|---|---|---|---|---|---|
 | [P4-S6-B1](s6-b1-city-tiles.md) | 城市编译器加固与六城瓦片编译 | Opus 5.6 · High | `claude/p4-city-tiles-build-a20817` | P4-S6-C、P3.5-3D-V3 | 进行中 | 一次只编一城；瓦片只放仓外 |
-| P4-S6-B | 重点城市实景接入：六城瓦片、地下站台、列车与案内板 | Opus 5.6 · High | `feat/p4-city-tiles` | P4-S6-B1、P4-S6-E、P4-S7、P3.5-3D-V3 | 等前置 | 瓦片编译拆到 S6-B1；地下站场用 S6-E 套件（README §7.2）；先读电子屏手册（README §7.5） |
-| [P4-S6-F](s6-f-hubs-wiring.md) | 十处枢纽接入网页，站内 3D 与实景站台互跳 | Opus 5.6 · High | `claude/p4-hubs-wiring` | P4-S6-A、P4-S6-D1、P4-S6-D2、P4-S6-D3、P4-S6-G1、P4-S6-G2、P4-S6-G3、P4-S6-G4、P3.5-3D-V3 | 等前置 | 地区不新增，名古屋、札幌、博多不绑定地区 |
-| [P4-S6-E](s6-e-underground-platform.md) | 日本地下站台通用高精套件 | Opus 5.6 · High | `claude/p4-underground-platform` | P4-S5-A、P3.5-3D-V3 | 等前置 | 先补契约类别与实拍清单；运行时接入归 P4-S6-B |
+| P4-S6-B | 重点城市实景接入：六城瓦片、地下站台、列车与案内板 | Opus 5.6 · High | `feat/p4-city-tiles` | P4-S6-B1、P4-S6-E、P4-S7、P3.5-3D-V3 | 等前置 | 瓦片编译拆到 S6-B1；地下站场用 S6-E 套件（README §7.2）；先读电子屏手册（README §7.5）；站台底座等 V3-W4 合流 |
+| [P4-S6-F](s6-f-hubs-wiring.md) | 十处枢纽接入网页，站内 3D 与实景站台互跳 | Opus 5.6 · High | `claude/p4-hubs-wiring-4e5756` | P4-S6-A、P4-S6-D1、P4-S6-D2、P4-S6-D3、P4-S6-G1、P4-S6-G2、P4-S6-G3、P4-S6-G4、P3.5-3D-V3 | 进行中 | 全屏跳转按钮改由 V3-W4-S2 做；通用跳转组件等 V3-W4 合流后再改；地区不新增 |
+| [P4-S6-E](s6-e-underground-platform.md) | 日本地下站台通用高精套件 | Opus 5.6 · High | `claude/p4-underground-platform-f5eb1d` | P4-S5-A、P3.5-3D-V3 | 进行中 | 地坪、边沿、盲道与隧道壁要能沿曲线连续扫掠；出包前按 V3-W4 的接口核对 |
 | [P4-S5-C2](s5-c2-c3-fleet-batch-2.md) | N700S | Opus 5.6 · XHigh | `claude/p4-fleet-n700s` | P4-S5-C、P4-S5-A-R1、P4-W0-R4 | 等前置 | 自由曲面车头，第一台新干线；车头四角度先给 Morii 过目 |
 | [P4-S5-C3](s5-c2-c3-fleet-batch-2.md) | 225 系 100 番台与 E259 | Opus 5.6 · High | `claude/p4-fleet-batch-2` | P4-S5-C、P4-S5-A-R1、P4-W0-R4 | 等前置 | 225 系做完先合入一次；与 S5-C2 并行，common/ 按派单书 §4 错开 |
-| [P4-S7](s7-station-systems.md) | 各社风格的三段式站台案内板与动态设施 | Opus 5.6 · High | `claude/p4-station-systems` | P3.5-3D-V3 | 等前置 | 在 V3-W3 首版总成上改为数据决定版式；每种版式都要有实拍 |
+| [P4-S7](s7-station-systems.md) | 各社风格的三段式站台案内板与动态设施 | Opus 5.6 · High | `claude/p4-station-systems-d71d48` | P3.5-3D-V3 | 进行中 | V3-W4 合流前只新增 src/boards；增加悬吊导视牌与五家公司；JR 东日本搬迁放最后 |
 
 ## W4 · 其余枢纽、批产与出口
 
