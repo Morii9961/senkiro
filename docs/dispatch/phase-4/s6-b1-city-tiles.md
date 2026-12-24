@@ -44,6 +44,7 @@
 
 - `packages/city-3d-compiler/{src,tests}/**`、`packages/city-3d-compiler/README.md`
 - `packages/city-3d-core/src/city-packs/*.json`（只新增两份全环配置）、`builtin-city-packs.ts`、`packages/city-3d-core/tests/**`
+- 主控 2026-12-24 追加：`packages/world-3d-motion/tests/smooth-track.test.ts`（只在内置城市清单加两份全环配置，阈值不动）；`packages/world-3d-runtime/src/street-glow.ts`（只改第 5 行注释里的城市名）
 - 仓外 `E:\Workteree\SENKIRO-packs\{六城}\`
 - 本单报告
 
