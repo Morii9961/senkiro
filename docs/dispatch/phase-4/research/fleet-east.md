@@ -72,6 +72,26 @@ Commons 上没有看到完全正对的照片；完全正对用 §1.1 的 065（�
 - 照片里的车次（ひかり631、633、のぞみ88）是较早时刻表的，不用作默认。
 - **开工判断：资料够建模。** 仍缺：台车中心距等尺寸（见首批资料）、量产车驾驶室实拍、车底全长逐箱布置。
 
+## 1.7 灯组排布（量产车，2026-12-24 看图）
+
+左右指站在车头正对面看到的左右。
+
+| 项目 | 内容 |
+|---|---|
+| 组数与位置 | 共 **2 组**，鼻端两肩各一组，左右镜像对称，在驾驶室前窗下方靠前。车头没有行先显示屏，也没有第三组或中央灯 |
+| 灯罩形状 | 尖叶形透明灯罩：靠外、靠后上方一端宽而圆，向鼻尖方向（内下方）收尖 |
+| 灯单元 | 每组 **2 个圆形单元横向并排**，位于灯罩宽端；灯罩尖端部分没有独立灯单元 |
+| 前照灯与尾灯关系 | **同一对单元兼用**。[日文维基](https://ja.wikipedia.org/wiki/%E6%96%B0%E5%B9%B9%E7%B7%9AN700S%E7%B3%BB%E9%9B%BB%E8%BB%8A)：每个单元是 6 颗白色前照灯 LED 围成一圈、中心为红色尾灯 LED，每侧横向 2 个单元 |
+| 点亮颜色 | 前照：白，略偏暖；尾灯：红，灯罩内下部也映红 |
+| 批次差异 | 看过的 J0（确认试验车）、J1、J30 灯位与单元数相同，没有发现互换；8000 番台（西九州）与 JR 西日本编成的灯组 `null`（没有逐张核对） |
+
+| 照片 | 状态 | 拍摄日期 · 编成 | 作者 · 许可 |
+|---|---|---|---|
+| [J1](https://commons.wikimedia.org/wiki/File:JRC_N700S_series_J1.jpg) | 前照灯亮 | 2021-04-18 · J1 | Mitsuki-2368 · CC BY-SA 4.0 |
+| [J30](https://commons.wikimedia.org/wiki/File:JR_Series-N700S-J30_Nozomi-4.jpg) | 前照灯亮 | 2022-09-29 · J30 | MaedaAkihiko · CC BY-SA 4.0 |
+| [东京站 22](https://commons.wikimedia.org/wiki/File:Shinkansen_platform_at_Tokyo_Station_22.jpg) | 前照灯亮（单元内花纹清楚） | 2022-01-16 · 编成 `null` | Syced · CC0 |
+| [东京站 30](https://commons.wikimedia.org/wiki/File:Shinkansen_platform_at_Tokyo_Station_30.jpg) | **尾灯亮**（两个红色圆单元清楚） | 2022-01-16 · 编成 `null` | Syced · CC0 |
+
 ---
 
 # 2. 225 系 100 番台缺口
@@ -120,7 +140,7 @@ Commons 上没有看到完全正对的照片；完全正对用 §1.1 的 065（�
 
 ## 2.6 前照灯细节
 
-[HID 225-100](https://commons.wikimedia.org/wiki/File:HID_225-100.jpg)，221tamtam · CC BY-SA 4.0：黑色椭圆框内两只投射式 HID 灯与红色 LED 尾灯，下方蓝、白、米色腰线。
+[HID 225-100](https://commons.wikimedia.org/wiki/File:HID_225-100.jpg)，221tamtam · CC BY-SA 4.0：黑色椭圆框内两只投射式灯单元与红色 LED 尾灯，下方蓝、白、米色腰线（上传者题为 HID；两只圆灯的分工见 2.8）。
 
 ## 2.7 手册核对、默认画面、开工判断
 
@@ -132,6 +152,29 @@ Commons 上没有看到完全正对的照片；完全正对用 §1.1 的 065（�
 
 - 默认画面：**新快速 姫路行**（[A]），默认车次 **3431M**（土曜・休日运休；大阪 10:15 发 → 三ノ宮 10:38 发 → 姫路 11:18 着）。按现行时刻表核对于 2026-12-24：[JR 西日本官方列车时刻表](https://timetable.jr-odekake.net/train-timetable/64141?date=20261224)。官方页不写担当车系，225 系 100 番台是否担当该车次无法核对。
 - **开工判断：资料够建模。** 缺：100 番台侧屏实拍、车顶正上方照片。侧屏可先按 700 番台版式做并在模型说明中标注。
+
+## 2.8 灯组排布（100 番台，2026-12-24 看图）
+
+左右指站在车头正对面看到的左右。
+
+| 项目 | 内容 |
+|---|---|
+| 组数与位置 | 共 **2 组**，贯通门左右各一组，在两侧前窗下方、蓝白米色腰线之上；左右镜像对称。车头上部没有其他灯 |
+| 与屏幕、前窗的关系 | 种别屏在贯通门上方中央，行先屏在右侧前窗内上部；灯组在它们下方，不与屏幕相邻 |
+| 灯罩形状 | 横长圆角（近椭圆）熏黑灯罩，略倾斜，靠贯通门一端低 |
+| 灯单元排列 | 每组由内向外一行：**雾灯（圆）→ 前照灯（圆）→ 尾灯（红色 LED 面发光块）**。内 = 靠贯通门 |
+| 点亮颜色 | 前照灯白至黄白；雾灯 3 次车为**橙色**，此前批次为黄色；尾灯红 |
+| 批次差异 | [日文维基](https://ja.wikipedia.org/wiki/JR%E8%A5%BF%E6%97%A5%E6%9C%AC225%E7%B3%BB%E9%9B%BB%E8%BB%8A)：前部标识灯指前照灯与雾灯，原为 HID；100 番台 **3 次车（I10 起）前照灯改 LED、雾灯由黄改橙**。照片中灯位与排列没有互换 |
+
+按维基，上表每组里的两只圆灯分别是雾灯和前照灯，不是两只前照灯；哪一只是雾灯由 3 次车照片里靠内一只发橙光判定。
+
+| 照片 | 状态 | 拍摄日期 · 编成 | 作者 · 许可 |
+|---|---|---|---|
+| [U9](https://commons.wikimedia.org/wiki/File:Series-225-100-U9-Local.jpg) | 前照灯与雾灯亮（内橙外白） | 2021-03-10 · U9 | Himeji-Higashi11184 · CC BY-SA 4.0 |
+| [I10 试运转](https://commons.wikimedia.org/wiki/File:JRW_Series_225-100_set_I10_Test_Run_passing_through_Maiko_station.jpg) | 前照灯与雾灯亮 | 2020-09-02 · I10 | SNK5578 · CC BY-SA 4.0 |
+| [I8](https://commons.wikimedia.org/wiki/File:Series-225-100-I8.jpg) | 前照灯与雾灯亮（偏黄） | 2021-01-31 · I8 | MaedaAkihiko · CC BY-SA 4.0 |
+| [クモハ225-106](https://commons.wikimedia.org/wiki/File:JRW_Series_225-100_set_U6_Mc225106.jpg) | **尾灯亮**（灯罩外端红色） | 2020-09-24 · U6 | SNK5578 · CC BY-SA 4.0 |
+| [灯组特写](https://commons.wikimedia.org/wiki/File:HID_225-100.jpg) | **尾灯亮**，两只圆灯熄灭 | 2026-03-26 · 编成 `null` | 221tamtam · CC BY-SA 4.0 |
 
 ---
 
@@ -208,6 +251,30 @@ Commons 上没有看到完全正对的照片；完全正对用 §1.1 的 065（�
 - [发车标手册](../../../3d-research/jp-led-signage-reference.md) 没有 E259 专节。侧屏「特急」红、指定席绿底有实拍支持（JR 东日本通例）。
 - 默认画面：**特急しおさい3号 銚子行**（列车番号 4003M；东京 10:10 发 → 銚子 12:00 着，6 両）。按现行时刻表核对于 2026-12-24：[JR 东日本官方列车页](https://www.jreast-timetable.jp/2701/train/035/038151.html)。站台屏与车内屏照片见 [pass-case](https://pass-case.com/area/kanto/chiba/p-15735)。
 - **开工判断：可以开工，缺两项。** 驾驶室没有照片；成田エクスプレス 侧屏行先帧没有实拍（默认用しおさい帧即可）。外观、车顶、车底、车内屏资料够用。
+
+## 3.8 灯组排布（2026-12-24 看图）
+
+左右指站在车头正对面看到的左右。
+
+| 项目 | 内容 |
+|---|---|
+| 组数与位置 | 共 **2 组**，中央黑色竖带（新涂装为银灰竖带）两侧的白色车肩上各一组，左右镜像对称，高度在中央前窗下沿以下、连结器以上。车头没有行先显示屏 |
+| 灯罩形状 | 竖长、窄的多边形熏黑灯罩（上下两端收窄），带黑色胶条框 |
+| 灯单元排列 | 自上而下三层：**上 1 颗小灯 → 中 2 颗圆灯左右并排 → 下 2 块长方形红色尾灯左右并排** |
+| 点亮颜色 | 上灯偏白（蓝白）；中部两颗偏暖黄白；尾灯红 |
+| 光源 | [日文维基](https://ja.wikipedia.org/wiki/JR%E6%9D%B1%E6%97%A5%E6%9C%ACE259%E7%B3%BB%E9%9B%BB%E8%BB%8A)：前部标识灯为 HID 与封闭式灯束（sealed beam）并用，后部标识灯为 LED。哪颗灯用哪种光源、上端小灯的名称 `null` |
+| 批次差异 | 看过的新旧涂装（含 Ne001、Ne007、Ne015）灯位相同，没有发现互换 |
+
+侧向拍摄时中部两颗常叠成一团光，以正对灯罩的照片（东京站、品川站）为准。
+
+| 照片 | 状态 | 拍摄日期 · 编成 | 作者 · 许可 |
+|---|---|---|---|
+| [东京站](https://commons.wikimedia.org/wiki/File:Narita_Express_Tokyo_Station_2016-12-29.jpg) | 前照灯亮（三颗分明） | 2016-12-29 · 编成 `null` | Antoine Imbert · CC BY 2.0 |
+| [品川站](https://commons.wikimedia.org/wiki/File:2010-07-05_E259_at_Shinagawa_station.jpg) | 前照灯亮 | 2010-07-05 · 编成 `null` | t-mizo · CC BY 2.0 |
+| [Ne007](https://commons.wikimedia.org/wiki/File:JRE_Series-E259-Ne007.jpg) | 前照灯亮 | 2022-06-25 · Ne007 | MaedaAkihiko · CC BY-SA 4.0 |
+| [Ne001 新涂装](https://commons.wikimedia.org/wiki/File:E259%E7%B3%BB_Ne001%E7%B7%A8%E6%88%90%28%E6%96%B0%E5%A1%97%E8%A3%85%296%E4%B8%A1%E3%81%AB%E3%82%88%E3%82%8B%E3%81%97%E3%81%8A%E3%81%95%E3%81%841%E5%8F%B7%E9%8A%9A%E5%AD%90%E8%A1%8C%E3%80%82%E5%B0%8F%E5%B2%A9%E9%A7%85%E3%81%AB%E3%81%A6.jpg) | 前照灯亮 | 2024-05-12 · Ne001 | Cookie0829 · CC BY-SA 4.0 |
+| [涩谷站](https://commons.wikimedia.org/wiki/File:Narita_Express_at_Shibuya_station,_heading_towards_Shinjuku.jpg) | **尾灯亮**（下部两块红灯） | 2023-04-19 · Ne015 | Syced · CC0 |
+| [N'EX 49](https://commons.wikimedia.org/wiki/File:Narita_EXP.49_CE91A474-4238-41D2-9311-D47F00206CC8.jpg) | **尾灯亮** | 2021-04-04 · 编成 `null` | Duke Admiral · CC BY-SA 4.0 |
 
 ---
 
