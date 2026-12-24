@@ -25,6 +25,13 @@ bounding box; `--tiles=tx_ty,tx_ty` a hand-picked set. Downloads are cached in
 53-tile Tokyo corridor takes about 8 minutes from a warm cache and peaks at 3.4 GiB of memory (run
 with `--max-old-space-size=12288`). Compiling twice from the same sources gives identical files.
 
+Lost connections and 5xx answers are retried with back-off; a 404 fails at once. If a compile stops
+halfway, run the same command again: every finished tile is read back, checked (size, CRC-32,
+decoding) and kept, provided the configuration, options and source files are unchanged. The state
+lives in `<out>/.compile-state/` and is removed when the pack is complete, so `compileSeconds` in the
+manifest covers the last run only. After changing the compiler's code, delete that folder before
+continuing.
+
 ## Pack layout
 
 ```

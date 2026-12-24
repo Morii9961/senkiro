@@ -160,8 +160,8 @@ export const phases = [
 // Round 2 is sealed at f21f272 (Wave 6 7/7) and merged into integration/phase-3.5-3d via 0502b01.
 export const roundTwoEnd = 'f21f272';
 export const roundThreeFork = 'b5a55e1';
-// Last R3 commit on this line; raise it when integration/phase-3.5-3d is merged back.
-export const roundThreeEnd = '38ba910';
+// Where integration/phase-3.5-3d was sealed; phaseFourSyncs lists the merge that brought it in.
+export const roundThreeEnd = 'f209c38';
 export const roundThreeBoard = 'docs/dispatch/phase-3.5/3d-v2/board.json';
 export const roundThreeDir = 'docs/dispatch/phase-3.5/3d-v2/';
 export const roundThreeV3Board = 'docs/dispatch/phase-3.5/3d-v3/board.json';
@@ -205,8 +205,10 @@ export const phaseFourDir = 'docs/dispatch/phase-4/';
 export const phaseFourMerges = {
   'P4-S5-A-R1': [['b747d20', 'E235-1000 方向幕与车内屏按实拍重做']],
   'P4-S6-D3': [['d31ab5c', '东京与大手町站内 3D 数据包']],
+  'P4-S4': [['e34aba2', '通票工作台、覆盖地图与账户同步界面']],
   'P4-S5-C': [['f038945', 'E233-0 中央线快速六件车模']],
   'P4-S6-G1': [['41c94f9', '博多站内 3D 数据包与公共录入工具']],
+  'P4-S6-G3': [['0766178', '池袋站内 3D 数据包']],
   'P4-S6-G2': [['88c8361', '品川站内 3D 数据包']],
   'P4-W0-R4': [['9463714', 'N700S、225 系 100 番台与 E259 资料缺口'], ['0b2f8dd', '关东与新干线其余车型资料']],
   'P4-W0-R6': [['bf1d822', '涩谷、池袋、品川、博多站内图来源']],
@@ -228,7 +230,9 @@ export const phaseFourMerges = {
   'P4-S1': [['fe71cff', '全国 9,515 站、1,898 市区町村与仓外瓦片包']],
 };
 // First-parent merges that bring in another integration line instead of a dispatch.
-export const phaseFourSyncs = [];
+export const phaseFourSyncs = ['d128265'];
+// The commit integration/phase-4 was cut from.
+export const phaseFourFork = '38ba910';
 
 export const roundThreeV3Merges = {
   'P3.5-3D-V3-W0': [['66bf5f8', '多城市 19 带空间与 SENK3D v1 契约 + 真拍 10 套 PBR 与 3 时段 HDRI 落盘硬门禁']],
@@ -239,6 +243,8 @@ export const roundThreeV3Merges = {
     ['af09575', 'Blender 5.3.1 一体化高精 E235-000 R1（1:1 扁长风挡/实车方向幕/驾驶室/客室/48 扇动画门）与多城通用站台高架套件'],
     ['a228690', 'R2 取消体积上限：2048² 双质感拉丝/喷砂不锈钢 PBR、屋顶天线/表示灯/扶手/标贴/熏黑玻璃（晋升 P4 全车系黄金标杆）'],
   ],
+  'P3.5-3D-V3-W2-S1': [['1778633', '新宿↔原宿↔涩谷 1:1 垂直实景切片总装 R1（53 瓦片/5,040 栋零 404/R2 黄金 E235/6 视角 75–225 FPS）']],
+  'P3.5-3D-V3-W3': [['1f3f7ec', '实机 6 项精修（代々木建筑/1:1 ATOS 与 E235 方向幕/晴空与蓝调/站内 3D 双向联动/半光 SSR 与拖影）+ 大阪/札幌实编与 Exit Gate 7/7 封板']],
 };
 
 export const roundTwoMerges = {

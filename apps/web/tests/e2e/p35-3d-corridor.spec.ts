@@ -3,17 +3,23 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { expect, type Page, test } from '@playwright/test';
 import type { Map as AtlasMap } from 'maplibre-gl';
-import type { Rail3dWindowQaHook } from '../../src/features/rail-3d/runtime/corridor-runtime.ts';
+import type { World3dQaHook } from '../../src/modules/rail-3d/qa-hook.ts';
+import { snapshot, waitForReady, waitForWorld } from './world-3d-cases.ts';
 
 const corridor = 'shin-okubo-to-shinjuku-yamanote-inner';
 const departure = 'sk:station:kanto:jr-east-shin-okubo';
 const track14 = 'sk:place:shinjuku:jr-east-shinjuku-13-14';
-const level1f = 'sk:level:shinjuku:jr-east-shinjuku-1f';
 const atlasUrl = `/?region=kanto&lang=en&theme=light&station=${departure}`;
 const entry = `[data-enter-rail-3d="${corridor}"]`;
 const search = (page: Page) => new URL(page.url()).searchParams;
 const overlay = (page: Page) => page.locator('[data-rail-3d-overlay]');
-const bridge = (page: Page) => page.locator('[data-shinjuku-rail-bridge][data-track-number="14"]');
+const enterWorld = (page: Page) => page.locator(`[data-station-enter-world="${track14}"]`);
+/** Closing the station panel goes back to the map as it was before the world was opened. */
+const closeStation = (page: Page) =>
+  page
+    .getByRole('dialog', { name: /^(Shinjuku|新宿)$/ })
+    .getByRole('button', { name: /^(Close|閉じる)$/ })
+    .click();
 
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => Reflect.set(window, '__SENKIRO_ATLAS_DEBUG__', true));
@@ -47,32 +53,54 @@ async function cameraDelta(page: Page, before: Awaited<ReturnType<typeof atlasCa
 async function openTrack14(page: Page) {
   await expect(page.locator('[data-rail-3d-enter-shinjuku="14"]')).toBeVisible();
   await page.locator('[data-rail-3d-enter-shinjuku="14"]').click();
-  await expect(bridge(page)).toBeVisible();
-  await expect(page.locator('[data-station-explorer]')).toHaveAttribute('data-active-level', '1F');
+  await expect(enterWorld(page)).toBeVisible();
+  // All floors: the platform is highlighted, not cut out of the station.
+  await expect(page.locator('[data-station-explorer]')).toHaveAttribute('data-active-level', '');
   expect(search(page).get('selection')).toBe(track14);
-  expect(search(page).get('level')).toBe(level1f);
+  expect(search(page).get('level')).toBeNull();
   expect(search(page).get('trackNumber')).toBe('14');
 }
 
+/** What the person left in the world, read from the running scene. */
 async function readPlayback(page: Page) {
-  await page.waitForFunction(() => !!Reflect.get(window, '__SENKIRO_RAIL_3D_QA__'));
-  return page.evaluate(() => {
-    const qa = Reflect.get(window, '__SENKIRO_RAIL_3D_QA__') as Rail3dWindowQaHook;
-    return qa.getUiState();
-  });
+  await waitForWorld(page);
+  const { viewMode, quality, nearestHubId, telemetry, localHour } = await snapshot(page);
+  const hasAtlasReturnSnapshot = await page.evaluate(
+    () => (Reflect.get(window, '__SENKIRO_3D_V3_QA__') as World3dQaHook).hasAtlasReturnSnapshot,
+  );
+  return {
+    viewMode,
+    quality,
+    nearestHubId,
+    hasAtlasReturnSnapshot,
+    clock: `${Math.floor(localHour)}h`,
+    phase: telemetry.phase,
+    speedKmh: telemetry.speedKmh,
+    doorSyncAllowed: telemetry.doorSyncAllowed,
+  };
 }
 
+/** Stand on the Shinjuku platform beside the stopped train, in the evening, at compat quality. */
 async function arrive(page: Page) {
-  await readPlayback(page);
+  await waitForWorld(page);
   await page.evaluate(() => {
-    const qa = Reflect.get(window, '__SENKIRO_RAIL_3D_QA__') as Rail3dWindowQaHook;
-    qa.applyDeterministicState({
-      checkpointName: 'K4',
-      cameraPreset: 'platform_side',
-      qualityTier: 'compat',
-    });
+    const qa = Reflect.get(window, '__SENKIRO_3D_V3_QA__') as World3dQaHook;
+    qa.setQuality('compat');
+    qa.flyToHub('shinjuku');
+    qa.setViewMode('platform_walk');
+    qa.setLocalHour(18.5);
   });
 }
+const ARRIVED = {
+  viewMode: 'platform_walk',
+  quality: 'compat',
+  nearestHubId: 'shinjuku',
+  clock: '18h',
+  phase: 'dwell',
+  speedKmh: 0,
+  doorSyncAllowed: false,
+  hasAtlasReturnSnapshot: true,
+};
 
 for (let batch = 0; batch < 4; batch += 1) {
   test(`preserves Track 14 and displaced Atlas camera, round trips ${batch * 5 + 1}–${batch * 5 + 5}`, async ({
@@ -99,18 +127,13 @@ for (let batch = 0; batch < 4; batch += 1) {
         await page.locator(entry).click();
         await arrive(page);
         await openTrack14(page);
-        await page.locator('[data-shinjuku-return-train="platform_side"]').click();
-        expect(await readPlayback(page)).toMatchObject({
-          cameraPreset: 'platform_side',
-          scriptTimeMs: 62_000,
-          paused: true,
-          doorSyncAllowed: false,
-          arrivalFidelity: 'schematic',
-        });
+        await enterWorld(page).click();
+        expect(await readPlayback(page)).toEqual(ARRIVED);
+        await expect(page.locator('[data-rail-3d-live-board]')).toContainText('Demonstration');
         await openTrack14(page);
-        await page.locator('[data-shinjuku-return-atlas]').click();
+        await closeStation(page);
         await expect(overlay(page)).toHaveCount(0);
-        await expect(bridge(page)).toHaveCount(0);
+        await expect(enterWorld(page)).toHaveCount(0);
         await expect(page.locator(entry)).toBeFocused();
         await waitForMap(page);
         expect(search(page).get('station')).toBe(departure);
@@ -144,15 +167,11 @@ test('language and theme keep corridor dwell and Atlas camera', async ({ page })
   });
   await expect(page.locator('html')).toHaveAttribute('lang', 'ja');
   await expect(overlay(page)).toHaveAttribute('data-theme', 'dark');
-  expect(await readPlayback(page)).toMatchObject({
-    cameraPreset: 'platform_side',
-    scriptTimeMs: 62_000,
-    hasAtlasReturnSnapshot: true,
-  });
+  expect(await readPlayback(page)).toEqual(ARRIVED);
   await openTrack14(page);
   await expect(page.locator('[data-station-explorer]')).toHaveAttribute('lang', 'ja');
   await expect(page.locator('[data-station-explorer]')).toHaveAttribute('data-theme', 'dark');
-  await page.locator('[data-shinjuku-return-atlas]').click();
+  await closeStation(page);
   await waitForMap(page);
   const delta = await cameraDelta(page, before);
   expect(delta.cssPx).toBeLessThanOrEqual(1);
@@ -212,7 +231,7 @@ test('production decode worker ships as JavaScript and decodes on its own thread
   });
   const workerResponses: { url: string; contentType: string }[] = [];
   page.on('response', (response) => {
-    if (/decode\.worker/.test(response.url())) {
+    if (/(?:decode|city-tile)\.worker/.test(response.url())) {
       workerResponses.push({
         url: response.url(),
         contentType: response.headers()['content-type'] ?? '',
@@ -226,7 +245,7 @@ test('production decode worker ships as JavaScript and decodes on its own thread
     window.Worker = class extends NativeWorker {
       constructor(url: string | URL, options?: WorkerOptions) {
         super(url, options);
-        if (options?.name === 'senkiro-rail-3d-decode') {
+        if (/city-tile\.worker/.test(String(url))) {
           const record = { url: new URL(url, location.href).href, errors: [] as string[] };
           spawned.push(record);
           this.addEventListener('error', (event) => {
@@ -241,7 +260,9 @@ test('production decode worker ships as JavaScript and decodes on its own thread
   await page.goto(atlasUrl);
   await waitForMap(page);
   await page.locator(entry).click();
-  await arrive(page);
+  // Ready means this worker decoded every tile of the city and handed the buffers over.
+  await waitForReady(page);
+  expect((await snapshot(page)).tilesResident).toBe(53);
   await expect(overlay(page)).toBeVisible();
   await expect(page.locator('[data-rail-3d-fallback]')).toHaveCount(0);
 
@@ -251,7 +272,7 @@ test('production decode worker ships as JavaScript and decodes on its own thread
   );
   expect(spawned.length).toBeGreaterThanOrEqual(1);
   for (const worker of spawned) {
-    expect(worker.url).toMatch(/\/assets\/decode\.worker-[\w-]+\.js$/);
+    expect(worker.url).toMatch(/\/assets\/city-tile\.worker-[\w-]+\.js$/);
     expect(worker.errors).toEqual([]);
     const served = await request.get(worker.url);
     expect(served.ok()).toBe(true);
@@ -263,12 +284,16 @@ test('production decode worker ships as JavaScript and decodes on its own thread
     expect(response.contentType).toMatch(/javascript/);
   }
 
-  // Probe the shipped worker script itself on a fresh thread with one real tile chunk, so the
-  // corridor's own worker and its generation counters stay untouched.
-  const firstWorker = spawned[0];
-  if (firstWorker === undefined) {
-    throw new Error('The corridor did not spawn its decode worker.');
+  // The V1 decode worker still ships with the V1/V2 viewport code. Probe that script on a fresh
+  // thread with one real tile chunk.
+  const decodeWorker = listFiles(assets).find((file) => /^decode\.worker-[\w-]+\.js$/.test(file));
+  if (decodeWorker === undefined) {
+    throw new Error('The build has no decode worker.');
   }
+  const decodeWorkerUrl = new URL(`/assets/${decodeWorker}`, page.url()).href;
+  const decodeServed = await request.get(decodeWorkerUrl);
+  expect(decodeServed.ok()).toBe(true);
+  expect(decodeServed.headers()['content-type'] ?? '').toMatch(/javascript/);
   const probe = await page.evaluate(async (url) => {
     const vertexCount = 3;
     const indexCount = 3;
@@ -322,7 +347,7 @@ test('production decode worker ships as JavaScript and decodes on its own thread
     } finally {
       worker.terminate();
     }
-  }, firstWorker.url);
+  }, decodeWorkerUrl);
   expect(probe).toEqual({ ok: true, vertexCount: 3, triangleCount: 1 });
 
   await expect(page.locator('[data-rail-3d-fallback]')).toHaveCount(0);

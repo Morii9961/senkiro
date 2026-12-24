@@ -16,12 +16,10 @@ export interface Rail3dEntryMessages {
   };
   readonly shinjukuBridge: {
     readonly track14Title: string;
-    readonly track14Note: string;
-    readonly routeToNorthConcourse: string;
-    readonly returnToPlatformTrain: string;
+    readonly platformLabel: string;
+    readonly enterPlatform: string;
+    readonly enterStreet: string;
     readonly returnToAtlas: string;
-    readonly streetExitTitle: string;
-    readonly streetExitAction: string;
     readonly streetExitStepFreeBlocked: string;
   };
   readonly sandboxEntry: {
@@ -50,12 +48,10 @@ export const RAIL_3D_ENTRY_MESSAGES: Readonly<Record<Locale, Rail3dEntryMessages
     },
     shinjukuBridge: {
       track14Title: 'JR 14 番线 · 山手线内环（13/14 岛台西侧）',
-      track14Note: '已保留 14 番线上下文，不与 13 番线混淆。',
-      routeToNorthConcourse: '查看至 B1F 北通道换乘指引',
-      returnToPlatformTrain: '站台侧回看列车',
+      platformLabel: 'JR 13·14 号站台',
+      enterPlatform: '进入该站台 3D 实景',
+      enterStreet: '进入地面 3D 实景',
       returnToAtlas: '返回 2D Atlas',
-      streetExitTitle: '已核实街面出口',
-      streetExitAction: '从 {exit} 返回街面视景',
       streetExitStepFreeBlocked: '※ {exit} 无障碍状态未核实，无台阶模式不建议直出。',
     },
     sandboxEntry: {
@@ -82,12 +78,10 @@ export const RAIL_3D_ENTRY_MESSAGES: Readonly<Record<Locale, Rail3dEntryMessages
     },
     shinjukuBridge: {
       track14Title: 'JR 14 番線 · 山手線内回り（13/14 番線ホーム）',
-      track14Note: '14 番線コンテキストを保持しています（13 番線と分離）。',
-      routeToNorthConcourse: 'B1F 北通路への乗換経路を見る',
-      returnToPlatformTrain: 'ホーム視点で列車へ戻る',
+      platformLabel: 'JR 13・14 番線ホーム',
+      enterPlatform: 'このホームの 3D 実景へ',
+      enterStreet: '地上の 3D 実景へ',
       returnToAtlas: '2D Atlas へ戻る',
-      streetExitTitle: '確認済み地上出口',
-      streetExitAction: '{exit} から地上ビューへ戻る',
       streetExitStepFreeBlocked:
         '※ {exit} は段差なし経路が未確認のため無段差モードでは非推奨です。',
     },
@@ -115,12 +109,10 @@ export const RAIL_3D_ENTRY_MESSAGES: Readonly<Record<Locale, Rail3dEntryMessages
     },
     shinjukuBridge: {
       track14Title: 'JR Track 14 · Yamanote Inner Loop (13/14 Island)',
-      track14Note: 'Track 14 context preserved separately from Track 13.',
-      routeToNorthConcourse: 'Route to B1F North Concourse',
-      returnToPlatformTrain: 'Return to Platform View',
+      platformLabel: 'JR Tracks 13·14 platform',
+      enterPlatform: 'See this platform in 3D',
+      enterStreet: 'See the street in 3D',
       returnToAtlas: 'Return to 2D Atlas',
-      streetExitTitle: 'Verified street exit',
-      streetExitAction: 'Return to street view via {exit}',
       streetExitStepFreeBlocked:
         '※ Step-free status for {exit} is unverified; avoid direct exit in step-free mode.',
     },
