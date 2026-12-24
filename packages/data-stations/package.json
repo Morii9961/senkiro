@@ -2,7 +2,7 @@
   "name": "@senkiro/data-stations",
   "version": "0.1.0",
   "private": true,
-  "description": "Source-traceable SENKIRO indoor station datasets for Umeda, Shinjuku, Kyoto, Yokohama, Nagoya, Sapporo, Namba, Sannomiya, Tokyo, Shinagawa and Hakata.",
+  "description": "Source-traceable SENKIRO indoor station datasets for Umeda, Shinjuku, Kyoto, Yokohama, Nagoya, Sapporo, Namba, Sannomiya, Tokyo, Shinagawa, Hakata and Ikebukuro.",
   "license": "AGPL-3.0-only",
   "type": "module",
   "sideEffects": false,
@@ -14,6 +14,10 @@
     "./hakata": {
       "types": "./src/hakata.ts",
       "default": "./src/hakata.ts"
+    },
+    "./ikebukuro": {
+      "types": "./src/ikebukuro.ts",
+      "default": "./src/ikebukuro.ts"
     },
     "./kyoto": {
       "types": "./src/kyoto.ts",
@@ -66,6 +70,10 @@
       "./hakata": {
         "types": "./dist/hakata.d.ts",
         "default": "./dist/hakata.js"
+      },
+      "./ikebukuro": {
+        "types": "./dist/ikebukuro.d.ts",
+        "default": "./dist/ikebukuro.js"
       },
       "./kyoto": {
         "types": "./dist/kyoto.d.ts",
