@@ -23,6 +23,12 @@ const sanyo = {
   towards: names('新大阪・東京方面', 'Toward Shin-Osaka, Tokyo', '往新大阪、东京'),
 };
 
+const bayEnd = {
+  end: 'x+' as const,
+  sourceIds: [wikipedia.id],
+  note: 'Bay track, closed at the Kokura end. The buffer is schematic.',
+};
+
 const islands = (
   [
     ['11', '12', 12],
@@ -42,7 +48,10 @@ const islands = (
     {
       // Track 11 is a bay that starts southbound trains only.
       tracks: [
-        track(near, 'z-', near === '11' ? southbound : [...southbound, sanyo]),
+        {
+          ...track(near, 'z-', near === '11' ? southbound : [...southbound, sanyo]),
+          ...(near === '11' ? { terminus: bayEnd } : {}),
+        },
         track(far, 'z+', [...southbound, sanyo]),
       ],
       ...(near === '11'

@@ -76,7 +76,7 @@ export interface IndoorGraph {
   levels: ReadonlyMap<SkId<'level'>, StationLevel>;
   /** Distinct level ordinals of the hub, ascending: the hub's floors. */
   floors: readonly number[];
-  /** Companies running each paid area, read from the stations of its places. */
+  /** Companies behind each paid area: of its stations and of the lines that stop in it. */
   paidAreaOperators: ReadonlyMap<FareZone, readonly SkId<'operator'>[]>;
 }
 
@@ -103,22 +103,29 @@ export function floorSpanBetween(floors: readonly number[], a: number, b: number
 }
 
 /**
- * Companies behind each paid area. One company may run several areas (JR East's conventional
- * and Shinkansen areas), and one area may serve two companies (Tokyu and Minatomirai).
+ * Companies behind each paid area: those of its stations, and those whose lines stop at its
+ * platforms. One company may run several areas (JR East's conventional and Shinkansen areas), and
+ * one area may serve two (Keio's New Line and the Toei Shinjuku Line behind Keio's gates).
  */
 function paidAreaOperators(source: IndoorGraphSource): Map<FareZone, SkId<'operator'>[]> {
-  const operatorOf = new Map(
+  const ofStation = new Map(
     'stations' in source ? source.stations.map(({ id, operatorId }) => [id, operatorId]) : [],
   );
+  const ofLine = new Map(
+    'lines' in source ? source.lines.map(({ id, operatorId }) => [id, operatorId]) : [],
+  );
   const areas = new Map<FareZone, SkId<'operator'>[]>();
-  for (const { fareZone, stationId, sharedStationIds = [] } of source.places) {
+  for (const { fareZone, stationId, sharedStationIds = [], tracks = [] } of source.places) {
     if (!isPaidFareZone(fareZone)) {
       continue;
     }
     const operators = areas.get(fareZone) ?? [];
     areas.set(fareZone, operators);
-    for (const id of stationId === null ? sharedStationIds : [stationId, ...sharedStationIds]) {
-      const operator = operatorOf.get(id);
+    for (const operator of [
+      ...(stationId === null ? [] : [ofStation.get(stationId)]),
+      ...sharedStationIds.map((id) => ofStation.get(id)),
+      ...tracks.flatMap(({ services }) => services.map((entry) => ofLine.get(entry.railLineId))),
+    ]) {
       if (operator !== undefined && !operators.includes(operator)) {
         operators.push(operator);
       }

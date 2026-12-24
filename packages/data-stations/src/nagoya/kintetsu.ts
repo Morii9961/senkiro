@@ -36,22 +36,40 @@ const track3Doors = {
   note: 'Track 2 is planned to follow in fiscal 2026. Door positions are schematic.',
 };
 
+/** The face across the same pair of rails. */
+const face = (slug: string, number: string) => ({
+  placeId: `sk:place:nagoya:kintetsu-platform-${slug}` as const,
+  number,
+});
+
 /** Four platform faces from west (z+) to east. The second one is for getting off only. */
 const platforms = {
   '4-5': [
     [66, 1, 104, 4.5],
     platformNames(prefix, ['4', '5']),
-    [track('4', 'z-', services), track('5', 'z+', services)],
+    [
+      { ...track('4', 'z-', services), sameTrackAs: [face('3-4-arrivals', '4')] },
+      track('5', 'z+', services),
+    ],
   ],
   '3-4-arrivals': [
     [66, -6, 104, -2.5],
     platformNames(prefix, ['3', '4'], true),
-    [track('3', 'z-', []), track('4', 'z+', [])],
+    [
+      { ...track('3', 'z-', []), sameTrackAs: [face('2-3', '3')] },
+      { ...track('4', 'z+', []), sameTrackAs: [face('4-5', '4')] },
+    ],
   ],
   '2-3': [
     [66, -13, 104, -9.5],
     platformNames(prefix, ['2', '3']),
-    [track('2', 'z-', services), track('3', 'z+', services, track3Doors)],
+    [
+      track('2', 'z-', services),
+      {
+        ...track('3', 'z+', services, track3Doors),
+        sameTrackAs: [face('3-4-arrivals', '3')],
+      },
+    ],
   ],
   '1': [[66, -20, 104, -16.5], platformNames(prefix, ['1']), [track('1', 'z-', services)]],
 } as const satisfies Record<

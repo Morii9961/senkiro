@@ -26,11 +26,11 @@ import {
 export type Bounds = readonly [x0: number, z0: number, x1: number, z1: number];
 type Marker = 'landing' | 'entrance';
 type Device = 'stairs' | 'escalator' | 'elevator';
-type Feature = Partial<Pick<StationPlace, 'tracks' | 'terminus' | 'manager'>>;
+type Feature = Partial<Pick<StationPlace, 'tracks' | 'terminus' | 'manager' | 'sharedStationIds'>>;
 type LinkExtra = Partial<
   Pick<
     StationLink,
-    'gateKind' | 'position' | 'declaredSpan' | 'hoursNote' | 'connection' | 'direction'
+    'ways' | 'gateKind' | 'position' | 'declaredSpan' | 'hoursNote' | 'connection' | 'direction'
   >
 >;
 /** One flight or lift car. Opening hours and one-way running belong to a device, not to the bank. */

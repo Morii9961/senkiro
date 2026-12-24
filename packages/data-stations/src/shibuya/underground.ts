@@ -18,7 +18,7 @@ import {
  * contract has no link for that (see unconfirmed.ts). The two floors still meet through B1F.
  */
 export const underground = sector([tokyuMap.id, metroMap.id, goodStream.id]);
-const { area, bank, entrance, lift, walk } = underground;
+const { area, bank, entrance, lift, slope, walk } = underground;
 const unpaid = 'unpaid' satisfies FareZone;
 
 const up = { kind: 'escalator', direction: 'forward' } as const;
@@ -218,6 +218,32 @@ walk('tokyu-b3f-ring-national-road', b3fRing, routePassage);
 /** Ways between the public floors. The label says where the plan sends the stair. */
 const way = (ja: string, en: string, zh: string) =>
   names(`地下連絡 ${ja}`, `Underground way ${en}`, `地下连接 ${zh}`);
+const slopeNote =
+  'The plan draws a slope down to B3F outside the gates and gives no gradient. Its step-free line uses the lifts instead.';
+slope(
+  'tokyu-slope-west',
+  b3fRing,
+  b2fEast,
+  way('B2F・B3F西側スロープ', 'west slope B2F–B3F', 'B2F–B3F 西侧坡道'),
+  [22, 43.2],
+  [22, 22.8],
+  {
+    note: slopeNote,
+    walkway: {
+      direction: 'forward',
+      note: 'The arrow on the plan points up to B2F. No source gives running hours or a gradient.',
+    },
+  },
+);
+slope(
+  'tokyu-slope-east',
+  b3fRing,
+  b2fNorth,
+  way('B2F・B3F東側スロープ', 'east slope B2F–B3F', 'B2F–B3F 东侧坡道'),
+  [41, 43.2],
+  [41, 12.8],
+  { note: slopeNote },
+);
 bank(
   'tokyu-way-a2',
   b2fWest,

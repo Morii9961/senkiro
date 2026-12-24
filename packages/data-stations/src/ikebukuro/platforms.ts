@@ -172,6 +172,11 @@ const tobu = names('東武', 'Tobu', '东武');
 const tojo = [
   service('tobu-tojo', names('川越・小川町方面', 'Toward Kawagoe, Ogawamachi', '往川越、小川町')),
 ];
+/** The face across, or further along, the same pair of rails. */
+const face = (slug: string, number: string) => ({
+  placeId: `sk:place:ikebukuro:${slug}` as const,
+  number,
+});
 const tobuBuffer = buffer('x-', tobuMap.id);
 const shared = (others: string) =>
   `${others} Numbers belong to platform faces, so there are more numbers than tracks.`;
@@ -188,7 +193,10 @@ export const tobu5 = tobuRailway.area(
       'Tracks 4 and 5 are the two faces of one track. TJ Liner trains leave from 5; before 16:00 this face is for arrivals only, according to Wikipedia.',
     ),
     tracks: [
-      track('5', 'z+', tojo, doors('none', null, 'The accessibility guide lists 1–4 only.')),
+      {
+        ...track('5', 'z+', tojo, doors('none', null, 'The accessibility guide lists 1–4 only.')),
+        sameTrackAs: [face('tobu-platform-3-4', '4')],
+      },
     ],
   },
 );
@@ -203,8 +211,14 @@ export const tobu34 = tobuRailway.area(
     terminus: tobuBuffer,
     note: shared('Tracks 2 and 3 are the two faces of one track, and so are 4 and 5.'),
     tracks: [
-      track('3', 'z+', tojo, doors('installed', '2019-03-02')),
-      track('4', 'z-', tojo, doors('installed', '2019-12-21')),
+      {
+        ...track('3', 'z+', tojo, doors('installed', '2019-03-02')),
+        sameTrackAs: [face('tobu-platform-1-2', '2')],
+      },
+      {
+        ...track('4', 'z-', tojo, doors('installed', '2019-12-21')),
+        sameTrackAs: [face('tobu-platform-5', '5')],
+      },
     ],
   },
 );
@@ -220,7 +234,10 @@ export const tobu12 = tobuRailway.area(
     note: shared('Tracks 2 and 3 are the two faces of one track; 1 has a track to itself.'),
     tracks: [
       track('1', 'z+', tojo, doors('installed', '2018-04-21')),
-      track('2', 'z-', tojo, doors('installed', '2019-03-02')),
+      {
+        ...track('2', 'z-', tojo, doors('installed', '2019-03-02')),
+        sameTrackAs: [face('tobu-platform-3-4', '3')],
+      },
     ],
   },
 );
@@ -260,7 +277,12 @@ export const seibu1 = seibuRailway.area(
   {
     terminus: seibuBuffer,
     note: 'The arrivals face of the track that departs from platform 2.',
-    tracks: [track('1', 'z-', seibuIn, noSeibuDoors)],
+    tracks: [
+      {
+        ...track('1', 'z-', seibuIn, noSeibuDoors),
+        sameTrackAs: [face('seibu-platform-2-3', '2')],
+      },
+    ],
   },
 );
 export const seibu23 = seibuRailway.area(
@@ -273,8 +295,11 @@ export const seibu23 = seibuRailway.area(
   {
     terminus: seibuBuffer,
     tracks: [
-      track('2', 'z+', seibuOut, doors('installed', '2016-03-05')),
-      track('3', 'z-', seibuOut, seibuDoors),
+      {
+        ...track('2', 'z+', seibuOut, doors('installed', '2016-03-05')),
+        sameTrackAs: [face('seibu-platform-1', '1')],
+      },
+      { ...track('3', 'z-', seibuOut, seibuDoors), sameTrackAs: [face('seibu-platform-4-5', '4')] },
     ],
   },
 );
@@ -288,7 +313,10 @@ export const seibu45 = seibuRailway.area(
   {
     terminus: seibuBuffer,
     note: 'Face 4 is for arrivals only; its trains depart from 3 on the other side of the track.',
-    tracks: [track('4', 'z+', seibuIn, seibuDoors), track('5', 'z-', seibuOut, seibuDoors)],
+    tracks: [
+      { ...track('4', 'z+', seibuIn, seibuDoors), sameTrackAs: [face('seibu-platform-2-3', '3')] },
+      { ...track('5', 'z-', seibuOut, seibuDoors), sameTrackAs: [face('seibu-platform-6-7', '6')] },
+    ],
   },
 );
 export const seibu67 = seibuRailway.area(
@@ -300,7 +328,13 @@ export const seibu67 = seibuRailway.area(
   [-88, 12, -38, 16],
   {
     note: 'Face 6 is for arrivals only; its trains depart from 5 on the other side of the track. The track of 7 runs on to the limited express platform, so no buffer is drawn here.',
-    tracks: [track('6', 'z+', seibuIn, seibuDoors), track('7', 'z-', seibuOut, noSeibuDoors)],
+    tracks: [
+      { ...track('6', 'z+', seibuIn, seibuDoors), sameTrackAs: [face('seibu-platform-4-5', '5')] },
+      {
+        ...track('7', 'z-', seibuOut, noSeibuDoors),
+        sameTrackAs: [face('seibu-platform-limited-express', '特急')],
+      },
+    ],
   },
 );
 export const seibuExpress = seibuRailway.area(
@@ -314,21 +348,24 @@ export const seibuExpress = seibuRailway.area(
     terminus: seibuBuffer,
     note: 'Has no platform number. In line with track 7, on the same track; a fence separates it from platform 7 and passengers enter from the hall behind the ground gate.',
     tracks: [
-      track(
-        '特急',
-        'z-',
-        [
-          service(
-            'seibu-ikebukuro',
-            names(
-              '特急 所沢・飯能・西武秩父方面',
-              'Limited express toward Tokorozawa, Hanno, Seibu-Chichibu',
-              '特急 往所泽、饭能、西武秩父',
+      {
+        ...track(
+          '特急',
+          'z-',
+          [
+            service(
+              'seibu-ikebukuro',
+              names(
+                '特急 所沢・飯能・西武秩父方面',
+                'Limited express toward Tokorozawa, Hanno, Seibu-Chichibu',
+                '特急 往所泽、饭能、西武秩父',
+              ),
             ),
-          ),
-        ],
-        noSeibuDoors,
-      ),
+          ],
+          noSeibuDoors,
+        ),
+        sameTrackAs: [face('seibu-platform-6-7', '7')],
+      },
     ],
   },
 );

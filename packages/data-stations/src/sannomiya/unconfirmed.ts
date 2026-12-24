@@ -105,9 +105,9 @@ export const unconfirmedConnections = [
     sourceIds: [kaiganStation.id, kaiganArticle.id],
   },
   {
-    subject: '阪神2番のりばの降車側と車止め',
+    subject: '阪神2番のりばの降車側',
     reason:
-      'The article describes boarding on the north side of track 2 and arrivals on the south side, beside platform 3. The south face is not modelled as a second platform 2. A buffer can only be recorded for a whole platform, so the end of track 2 is not marked either.',
+      'The article describes boarding on the north side of track 2 and arrivals on the south side, beside platform 3. The south face is not modelled as a second platform 2.',
     sourceIds: [hanshinArticle.id, hanshinMap.id],
   },
   {

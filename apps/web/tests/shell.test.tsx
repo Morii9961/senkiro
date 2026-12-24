@@ -156,6 +156,7 @@ describe('region switching (kansai / kanto)', () => {
   it('choosing a hub in the other region switches the region', async () => {
     const user = userEvent.setup();
     const { searchStr } = await renderApp('/');
+    await user.click(screen.getByRole('button', { name: '全部 13 座' }));
     await user.click(screen.getByRole('button', { name: '打开枢纽预览：新宿' }));
     await waitFor(() => expect(searchStr()).toBe('?region=kanto&hub=shinjuku'));
     expect(screen.getByRole('radio', { name: '关东预览区' })).toHaveAttribute(
