@@ -226,6 +226,24 @@ export const liftGuide = source(
   '2025-03-10',
 );
 
+export const streamAccess = source(
+  'stream-access',
+  '渋谷ストリーム',
+  'ACCESS',
+  'https://shibuyastream.jp/access/',
+  'The building’s own statement that it joins exit C2 of the underground station and the JR New South Exit directly.',
+  terms.unknown,
+);
+export const streamGuide = source(
+  'ceres-sakura-stage-route',
+  '株式会社セレス',
+  '渋谷サクラステージへのアクセス（地下鉄編）',
+  'https://note.com/ceres_inc/n/n57b4133a9817',
+  'Floor by floor: exit C2 to the plaza of Shibuya Stream, stairs from 1F to 2F, escalator from 2F to 3F, and the bridge past the JR New South Gate to Shibuya Sakura Stage. A company’s guide for visitors, updated 24 July 2024 after the gate opened there.',
+  terms.unknown,
+  '2024-07-24',
+);
+
 export const ksjSource = {
   id: 'sk:source:jp:mlit-ksj-n02-24',
   title: '国土数値情報 鉄道データ（N02・令和6年度 / 2024年版）',
@@ -311,4 +329,6 @@ export const sources: SourceRecord[] = [
   matcha,
   walkingGuide,
   liftGuide,
+  streamAccess,
+  streamGuide,
 ];

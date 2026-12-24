@@ -25,9 +25,22 @@ import {
   tokyuMap,
   wardOrCity,
 } from './sources.ts';
+import { hikarieStreets, markCityStreets, streets } from './streets.ts';
 import { tokyu } from './tokyu.ts';
+import { underground } from './underground.ts';
+import { upperSectors } from './upper.ts';
 
-const sectors = [jrEast, tokyu, ginza, keio];
+const sectors = [
+  jrEast,
+  tokyu,
+  ginza,
+  keio,
+  underground,
+  streets,
+  markCityStreets,
+  hikarieStreets,
+  ...upperSectors,
+];
 
 function operator(
   owner: ShibuyaOperator,
