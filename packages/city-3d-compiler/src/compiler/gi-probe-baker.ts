@@ -299,11 +299,13 @@ export class GiProbeBaker {
     const maxE = minE + ras.size * RASTER_M;
     const maxN = minN + ras.size * RASTER_M;
     for (const b of buildings) {
+      // A building too long for one tile is judged by its extent, not by its far-away centroid.
+      const x = b.cutExtent;
       if (
-        b.centroidE < minE - 200 ||
-        b.centroidE > maxE + 200 ||
-        b.centroidN < minN - 200 ||
-        b.centroidN > maxN + 200
+        (x?.maxE ?? b.centroidE) < minE - 200 ||
+        (x?.minE ?? b.centroidE) > maxE + 200 ||
+        (x?.maxN ?? b.centroidN) < minN - 200 ||
+        (x?.minN ?? b.centroidN) > maxN + 200
       ) {
         continue;
       }
