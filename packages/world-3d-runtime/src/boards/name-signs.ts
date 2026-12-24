@@ -205,12 +205,12 @@ const kyotoSubwayLight = (() => {
     '#fffdf8',
     [
       ...p.code('code', 0.26, 0.245, 0.135, '#ffffff', '$lineColorHex'),
-      p.text('{name.ja}', 0.49, 0.27, 0.225, ink, { room: 0.36 }),
-      p.text('{name.en}', 0.49, 0.45, 0.145, ink, { room: 0.36 }),
+      p.text('{name.ja}', 0.495, 0.27, 0.225, ink, { room: 0.35 }),
+      p.text('{name.en}', 0.495, 0.45, 0.145, ink, { room: 0.35 }),
       p.rect(0, 0.645, 1, 1, '$lineColorHex'),
       p.text('{reading}', 0.484, 0.83, 0.185, '#ffffff', { tracking: 5 }),
       ...both((side) => {
-        const own = { align: side, when: { known: [`${side}.name`] }, room: 0.27 } as const;
+        const own = { align: side, when: { known: [`${side}.name`] }, room: 0.255 } as const;
         return [
           p.text(`{${side}.name.ja}`, at(side, 0.045), 0.467, 0.14, ink, own),
           p.text(`{${side}.name.en}`, at(side, 0.045), 0.58, 0.08, ink, own),
@@ -441,7 +441,16 @@ const meitetsu = (() => {
     [
       p.text('{name.ja}', 0.492, 0.215, 0.235, ink, { room: 0.62 }),
       p.text('{reading}', 0.492, 0.42, 0.108, ink, { room: 0.62 }),
-      p.text('{nameCapitals}', 0.492, 0.555, 0.09, ink, { room: 0.62 }),
+      p.text('{nameCapitals}', 0.492, 0.555, 0.09, ink, {
+        room: 0.62,
+        when: { unknown: ['nameZh'] },
+      }),
+      p.text('{nameCapitals}', 0.27, 0.555, 0.09, ink, {
+        room: 0.27,
+        when: { known: ['nameZh'] },
+      }),
+      p.text('{nameZh}', 0.51, 0.555, 0.09, ink, { room: 0.16, when: { known: ['nameZh'] } }),
+      p.text('{nameKo}', 0.745, 0.555, 0.09, ink, { room: 0.24, when: { known: ['nameKo'] } }),
       ...box('code', 0.88, 0.105, 0.092),
       ribbon(0.01, 0.39, 0.05, 0.05, '#35b5b8'),
       ribbon(0.38, 0.585, 0.05, 0.05, '#e0245c'),

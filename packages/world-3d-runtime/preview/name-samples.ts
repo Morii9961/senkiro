@@ -91,11 +91,12 @@ export const NAME_SIGNS: Readonly<Record<string, NameSignFields>> = {
     { namePrefix: '河内' },
   ),
   meitetsu: at(
-    '名鉄名古屋|めいてつなごや|Meitetsu Nagoya|NH36',
-    '山王||Sannō|NH35',
-    '栄生||Sakō|NH37',
+    '犬山遊園|いぬやまゆうえん|Inuyamayūen|IY16',
+    '新鵜沼||Shin Unuma|IY17',
+    '犬山||Inuyama|IY15',
     'right',
-    '#d6203a',
+    '#15803f',
+    { nameZh: '犬山游园', nameKo: '이누야마유엔' },
   ),
   keihan: at(
     '天満橋|てんまばし|Temmabashi|KH03',
