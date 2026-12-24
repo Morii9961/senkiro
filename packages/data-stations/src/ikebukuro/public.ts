@@ -1,5 +1,6 @@
 import type { FareZone } from '@senkiro/contracts';
 import { names } from '../hub-kit/hub-builder.ts';
+import type { Bounds } from '../hub-kit/parts.ts';
 import {
   accessGuide,
   jrMap,
@@ -33,7 +34,7 @@ const signedExits = sector([metroMap.id, jrMap.id, jrMapEn.id, accessGuide.id, s
 const westSquare = sector([tobuMap.id, jrMap.id, signGuide.id]);
 export const publicSectors = [publicWays, signedExits, westSquare];
 
-const { area, entrance, exit, lift, walk } = publicWays;
+const { area, entrance, lift, walk } = publicWays;
 const unpaid = 'unpaid' satisfies FareZone;
 const road = (slug: string, ja: string, en: string, bounds: Parameters<typeof area>[5]) =>
   // The Chinese Tokyo Metro plan keeps the English road names.
@@ -116,6 +117,49 @@ const linkCorridor = area(
 walk('corridor-central', linkCorridor, centralPassage);
 walk('corridor-south', linkCorridor, southPassage);
 
+/**
+ * Street slabs around the exits. They are drawn wide enough to keep 1F in one panel of the 2D plan. Their
+ * size says nothing about the pavement, and no two of them are linked: no source describes the streets.
+ */
+const pavements: Record<string, Bounds> = {
+  'exit-9': [35.6, -78, 40.4, -60],
+  'exit-7': [13.6, -77, 18.4, -69],
+  'exit-6a': [10.6, -67.5, 15.4, -62],
+  'exit-6b': [5.6, -57, 10.4, -46],
+  'west-exit-central': [24.6, -60, 30, -46],
+  'west-exit-north': [51.1, -53, 55.9, -46],
+  'exit-3': [-22.4, -82, -17.6, -67],
+  'exit-2a': [-0.4, -112.5, 7.4, -107],
+  'exit-1b': [-1.4, -120, 4.4, -115],
+  'exit-1a': [-11.4, -133, -6.6, -122],
+  'exit-8': [12.6, -88, 17.4, -80],
+  'exit-c8': [12.6, -103, 17.4, -93],
+  'exit-c7': [12.6, -118, 17.4, -108],
+  'exit-c4': [21.6, -130, 26.4, -121],
+  'exit-c3': [12.6, -150, 17.4, -134],
+  'exit-c1b': [28.1, -137, 32.9, -131],
+  'exit-c1a': [36.6, -142, 41.4, -136],
+  'exit-c2': [36.6, -150, 41.4, -146.5],
+  'exit-c9': [28.1, -116, 32.9, -104],
+  'exit-c6': [36.6, -119, 41.4, -111],
+  'exit-c10': [36.6, -106, 41.4, -98],
+  'exit-27': [36.6, 12.5, 41.4, 29],
+  'east-exit-north': [47, 23, 61.4, 28],
+  'exit-42': [3.6, 38, 8.4, 43],
+  'exit-43': [13.6, 45, 18.4, 56],
+  'exit-41': [-0.4, 45, 4.4, 51],
+  'exit-40': [-0.4, 56, 4.4, 68],
+  'exit-39': [-12.4, 69, -5.8, 79],
+  'exit-35': [23.5, 58, 29.4, 64],
+  'exit-34': [35, 50, 41.4, 60],
+};
+const onStreet =
+  (owner: typeof publicWays): typeof publicWays.exit =>
+  (slug, below, storeys, label, at, stairs, car, pavement = pavements[slug]) =>
+    owner.exit(slug, below, storeys, label, at, stairs, car, pavement);
+const exit = onStreet(publicWays);
+const signedExit = onStreet(signedExits);
+
 /** Numbered exits as Tokyo Metro prints them. An asterisk there means limited hours, not stated. */
 const limited = '利用時間に制限あり（時間は構内図に記載なし）';
 const numbered = (n: string) => names(`${n}番出口`, `Exit ${n}`, `${n} 号出口`);
@@ -128,7 +172,7 @@ exit('exit-9', centralPassage, floors, numbered('9'), [38, -74], { at: [32.2, -7
 exit('exit-7', centralPassage, floors, numbered('7'), [16, -72], { at: [21.8, -72] });
 exit('exit-6a', linkCorridor, floors, numbered('6a'), [13, -66], { at: [13, -61] });
 exit('exit-6b', linkCorridor, floors, numbered('6b'), [8, -51], { at: [8, -57] });
-signedExits.exit(
+signedExit(
   'west-exit-central',
   centralPassage,
   floors,
@@ -185,7 +229,7 @@ exit(
 
 /* North side: West Exit (North) and East Exit (North) */
 
-signedExits.exit(
+signedExit(
   'west-exit-north',
   northPassage,
   floors,
@@ -193,7 +237,7 @@ signedExits.exit(
   [53.5, -50],
   { at: [53.5, -44] },
 );
-signedExits.exit(
+signedExit(
   'east-exit-north',
   cherryRoad,
   floors,

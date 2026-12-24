@@ -355,7 +355,10 @@ describe('Ikebukuro Station', () => {
       }
     }
     for (const { ordinal } of data.levels) {
-      expect(floorLayout(data, ordinal, data.planNorth)?.blocks.length).toBeGreaterThan(0);
+      // B2F is drawn in two panels; every other floor is one block.
+      expect(floorLayout(data, ordinal, data.planNorth)?.blocks).toHaveLength(
+        ordinal === -2 ? 2 : 1,
+      );
     }
     const facilities = [...data.places, ...data.links];
     for (const locale of ['zh', 'ja', 'en'] as const) {
