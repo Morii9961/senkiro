@@ -2,7 +2,7 @@
 
 > 由 `render-board.mjs` 从 `board.json` 生成，不要手改本文件。
 
-更新时间：2026-12-24 21:32 · 集成线：`integration/phase-4` · 主控：P4-Coord (Claude Opus 5.6)
+更新时间：2026-12-24 21:40 · 集成线：`integration/phase-4` · 主控：P4-Coord (Claude Opus 5.6)
 
 共 33 单：等前置 5 · 进行中 6 · 已合入 22
 
@@ -14,7 +14,7 @@
 | [P4-W0-R1](w0-r1-fleet-research.md) | 首批六款车型的实车照片、尺寸与席位来源 | Sonnet 5.6 · High | `feat/p4-w0-fleet-research` | 无 | 已合入 `aeb6308` |  |
 | [P4-W0-R2](w0-r2-fare-research.md) | 都区市内、途中下车、分割票条文与 8 款通票官方条款 | Sonnet 5.6 · High | `feat/p4-w0-fare-research` | 无 | 已合入 `c238932` |  |
 | [P4-W0-R3](w0-r3-city-research.md) | 重点城市 PLATEAU、GTFS/ODPT 许可与站内图来源 | Sonnet 5.6 · High | `feat/p4-w0-city-research` | 无 | 已合入 `108c3c2` |  |
-| [P4-W0-R4](w0-r4-r5-fleet-research.md) | 首批照片缺口、关东与新干线车系实车资料 | Sonnet 5.6 · High | `claude/p4-w0-fleet-east-8da35c` | 无 | 进行中 | 两批资料已合入 9463714、0b2f8dd；第二批缺正前、正侧、驾驶室与车底，补查中 |
+| [P4-W0-R4](w0-r4-r5-fleet-research.md) | 首批照片缺口、关东与新干线车系实车资料 | Sonnet 5.6 · High | `claude/p4-w0-fleet-east-8da35c` | 无 | 进行中 | 三批资料已合入 9463714、0b2f8dd、bb229a7；其余 9 款车的灯组排布补写中 |
 | [P4-W0-R5](w0-r4-r5-fleet-research.md) | 关西、中京与北海道车系实车资料 | Sonnet 5.6 · High | `claude/p4-w0-fleet-west-d7c61a` | 无 | 已合入 `1a9c913` |  |
 | [P4-W0-R6](w0-r6-hub-research.md) | 涩谷、池袋、品川、博多站内图来源 | Sonnet 5.6 · High | `claude/p4-w0-hubs-tier0-1f9d13` | 无 | 已合入 `bf1d822` | 四站都没有可用的开放室内数据；建议一站一单 |
 

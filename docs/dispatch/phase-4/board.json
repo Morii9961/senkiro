@@ -5,7 +5,7 @@
   "integration_branch": "integration/phase-4",
   "integration_worktree": "E:/SENKIRO/worktrees/integration-phase-4",
   "fork": "38ba910",
-  "updated_at": "2026-12-24T21:32:13+08:00",
+  "updated_at": "2026-12-24T21:40:41+08:00",
   "units": [
     {
       "id": "P4-W0-S1",
@@ -111,7 +111,7 @@
       "status": "in_progress",
       "launch": "2ad3cac",
       "session": "local_3ca869ce-9abf-4393-95b7-53e0ecc80ad5",
-      "note": "两批资料已合入 9463714、0b2f8dd；第二批缺正前、正侧、驾驶室与车底，补查中"
+      "note": "三批资料已合入 9463714、0b2f8dd、bb229a7；其余 9 款车的灯组排布补写中"
     },
     {
       "id": "P4-W0-R5",
