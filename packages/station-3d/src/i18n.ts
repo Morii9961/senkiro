@@ -251,7 +251,16 @@ export function viaPaidAreaNotice(locale: Locale, companies: readonly string[]):
 export function confirmedWayNotice(
   locale: Locale,
   showing: boolean,
-  { gates, usualGates, foreign }: { gates: number; usualGates: number; foreign: boolean },
+  {
+    gates,
+    usualGates,
+    companies,
+  }: {
+    gates: number;
+    usualGates: number;
+    /** Companies whose paid areas only the confirmed way passes; `null` = none. */
+    companies: readonly string[] | null;
+  },
 ): { text: string; action: string } {
   if (locale === 'ja') {
     return showing
@@ -260,7 +269,7 @@ export function confirmedWayNotice(
           action: '通常のルートに戻る',
         }
       : {
-          text: `全区間で段差なしを確認済みの別ルートがあります。改札は${gates}回（このルートは${usualGates}回）${foreign ? '、他社の改札内を通ります' : ''}。`,
+          text: `全区間で段差なしを確認済みの別ルートがあります。改札は${gates}回（このルートは${usualGates}回）${companies ? `、${companies.join('・') || '他社'}の改札内を通ります` : ''}。`,
           action: '確認済みのルートを見る',
         };
   }
@@ -271,14 +280,14 @@ export function confirmedWayNotice(
           action: 'Back to the usual way',
         }
       : {
-          text: `Another way is confirmed step-free throughout: ${gates} ticket gates instead of ${usualGates}${foreign ? ', through another company’s paid area' : ''}.`,
+          text: `Another way is confirmed step-free throughout: ${gates} ticket gates instead of ${usualGates}${companies ? `, through the paid area of ${companies.join(' and ') || 'another company'}` : ''}.`,
           action: 'Show the confirmed way',
         };
   }
   return showing
     ? { text: '正在显示每一段都已核实无台阶的走法。', action: '回到推荐走法' }
     : {
-        text: `另有一条每一段都已核实无台阶的走法：过 ${gates} 次闸机（这条 ${usualGates} 次）${foreign ? '，途经其他公司的检票口内' : ''}。`,
+        text: `另有一条每一段都已核实无台阶的走法：过 ${gates} 次闸机（这条 ${usualGates} 次）${companies ? `，途经${companies.join('、') || '其他公司'}的检票口内` : ''}。`,
         action: '查看已核实走法',
       };
 }

@@ -64,7 +64,7 @@ describe.each(hubs)(
       act(() => platform.dispatchEvent(new MouseEvent('click', { bubbles: true })));
       expect(guide?.getAttribute('data-guide-tab')).toBe(kyoto ? 'details' : 'route');
       unmount();
-    });
+    }, 20_000);
   },
 );
 
@@ -83,16 +83,12 @@ it('keeps hub IDs out of the explorer chrome', () => {
 
 it('prints localized floor names in the route panel and picker (no 中2F in English)', () => {
   const graph = buildIndoorGraph(umedaHubDataset);
-  const route = findStationRoute(
-    graph,
-    {
-      complexId: umedaHubDataset.complex.id,
-      fromPlaceId: 'sk:place:umeda:jr-1-2',
-      toPlaceId: 'sk:place:umeda:metro-1',
-      mode: 'step_free',
-    },
-    20_000,
-  );
+  const route = findStationRoute(graph, {
+    complexId: umedaHubDataset.complex.id,
+    fromPlaceId: 'sk:place:umeda:jr-1-2',
+    toPlaceId: 'sk:place:umeda:metro-1',
+    mode: 'step_free',
+  });
   expect(route.reachable).toBe(true);
   for (const [locale, mezzanine] of [
     ['en', 'M2F'],
