@@ -79,22 +79,29 @@ def front(car):
     for s in BOTH:
         m.box("bar", 9.750, 2.67, s * 1.332, .024, .96, .035, .006, 3)
     m.box("mask", 9.62, 1.60, 0, .06, 1.0, 2.5, .03, 3)
-    # Lamp units: grey housing with three by four LED lenses.
+    # Head lamps: a pale plate with four by four lenses in two halves, lower corners cut.
+    # Only the upper eight are lit in photos of trains in service, so the rest stay clear glass.
     for s, side in SIDES:
-        z = s * .952
-        m.box("frit", 9.754, 3.372, z, .014, .172, .172, .006, 3)
-        m.box("alloy", 9.761, 3.372, z, .004, .146, .146, .002)
+        y, z = 3.364, s * .930
+        m.box("frit", 9.753, y, z, .010, .129, .130, .004, 3)
+        plate = [(-.0575, .0535), (-.0545, .0565), (.0545, .0565), (.0575, .0535),
+                 (.0575, -.0445), (.0455, -.0565), (-.0455, -.0565), (-.0575, -.0445)]
+        m.solid("lamp_plate", *[[(x, y + v, z - u) for u, v in plate] for x in (9.757, 9.7595)])
+        m.box("seam", 9.7596, y, z, .0006, .0012, .115)
         head, tail = Batch(), Batch()
         for col in range(4):
-            for row in range(4):
-                c = (9.763, 3.372 + (row - 1.5) * .0355, z + (col - 1.5) * .0355)
-                m.rod("cast", c, (9.765, c[1], c[2]), .0172, 20)
-                head.lathe("head", (9.765, c[1], c[2]), (1, 0, 0), [(0, .0148), (.003, .013), (.0052, .007)], 18)
+            for row, v in enumerate((-.0420, -.0155, .0155, .0420)):
+                c = (9.7595, y + v, z + (col - 1.5) * .0272)
+                m.rod("cast", c, (9.7605, c[1], c[2]), .0128, 20)
+                (head if row > 1 else m).lathe("head" if row > 1 else "head_dark", (9.7605, c[1], c[2]), (1, 0, 0),
+                                               [(0, .0118), (.0025, .0104), (.0042, .0055)], 18)
         head.emit("light_head_" + side)
-        # Tail lamps are red blocks at both ends of the display; dark on the leading end.
-        for col in range(9):
-            for row in range(17):
-                tail.box("tail", 9.7715, 3.372 + (row - 8) * .0112, s * .635 + (col - 4) * .0112, .0016, .0088, .0088)
+        # Tail lamps are the outer 27 x 48 dots of the display matrix; dark on the leading end.
+        tail.panel("frit", (9.7690, 3.372, s * .623), (0, 0, -1), UP, .112, .195)
+        for col in range(27):
+            for row in range(48):
+                tail.panel("tail", (9.7700, 3.372 + (row - 23.5) * .00402, s * .623 + (col - 13) * .00404),
+                           (0, 0, -1), UP, .0034, .0034)
         tail.emit("light_tail_" + side)
     display = Batch()
     display.box("frit", 9.758, 3.372, 0, .016, .262, 1.50, .006, 3)
