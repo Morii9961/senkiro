@@ -35,22 +35,28 @@ import type { AlignmentService } from './rail-alignment.ts';
 import { DETAIL_LAYER, MIRROR_CLASS, MIRROR_LAYER } from './reflection-buffers.ts';
 import { type BoardContent, boardContent } from './signage.ts';
 import { calmFarNormals, polishStone, reflectCanopyTubes } from './station-materials.ts';
-import { RibbonBuilder } from './track-layer.ts';
 import {
   applyWorldLighting,
   type SwitchableGi,
   type WorldLightingContext,
 } from './world-lighting.ts';
 
-/** Fine floor geometry (individual pavers, tactile domes, grates) is only drawn this close. */
-const FLOOR_DETAIL_M = 30;
 const FIXTURE_M = 130;
 const CANOPY_M = 900;
 const FLOOR_NODES = new Set(['paving', 'tactile_tiles', 'edge_grates']);
 const ROOF_NODE = 'standing_seam_roof';
-/** The models' pavers are nearly white; platforms are laid with grey granite, honed to a satin. */
-const GRANITE = new THREE.Color(0.31, 0.322, 0.35);
-const PAVER_MATERIALS = new Set(['mat_v3_paver', 'mat_v3_clay', 'mat_v3_sand']);
+/** Continuous curved platform sweep step length (m) along SmoothTrack. */
+const SWEEP_STEP_M = 2.0;
+/** Edge coping + drainage grate width (m) inward from each platform edge. */
+const COPING_WIDTH_M = 0.58;
+/** JIS T 9251 yellow tactile paving strip width (m), two 30 cm tile rows. */
+const TACTILE_WIDTH_M = 0.6;
+/** Stairwell opening extents (m) matching jp-platform-stair-escalator-v3.glb. */
+const STAIR_OPEN_START_M = -4.5;
+const STAIR_OPEN_END_M = 3.3;
+const STAIR_OPEN_HALF_Z_M = 1.5;
+/** Unified honed grey granite tint applied across the entire platform length (0–220 m). */
+const GRANITE = new THREE.Color(0.34, 0.352, 0.375);
 
 export interface StationNames {
   readonly ja: string;
@@ -70,6 +76,7 @@ export interface StationLayerOptions {
   readonly registry: GpuResourceRegistry;
   readonly lighting: WorldLightingContext;
   readonly gi: SwitchableGi;
+  readonly anisotropy?: number;
 }
 
 export interface TrackApproach {
@@ -105,6 +112,165 @@ interface SignalSet {
   readonly red: THREE.MeshStandardMaterial;
   readonly green: THREE.MeshStandardMaterial;
   readonly repeater: THREE.MeshStandardMaterial;
+}
+
+/** Builds curved swept platform geometry with continuous UVs and optional bay-frame attributes. */
+class PlatformSweepBuilder {
+  readonly #p: number[] = [];
+  readonly #uv: number[] = [];
+  readonly #platCoord: number[] = [];
+  readonly #platTangent: number[] = [];
+  readonly #i: number[] = [];
+  readonly #withPlatFrame: boolean;
+
+  constructor(withPlatFrame = false) {
+    this.#withPlatFrame = withPlatFrame;
+  }
+
+  quad(
+    a: THREE.Vector3,
+    b: THREE.Vector3,
+    c: THREE.Vector3,
+    d: THREE.Vector3,
+    uvA: readonly [number, number],
+    uvB: readonly [number, number],
+    uvC: readonly [number, number],
+    uvD: readonly [number, number],
+    platCoords?: readonly [
+      readonly [number, number, number],
+      readonly [number, number, number],
+      readonly [number, number, number],
+      readonly [number, number, number],
+    ],
+    platTangents?: readonly [THREE.Vector3, THREE.Vector3, THREE.Vector3, THREE.Vector3],
+  ): void {
+    const base = this.#p.length / 3;
+    const verts = [a, b, c, d] as const;
+    const uvs = [uvA, uvB, uvC, uvD] as const;
+    for (let k = 0; k < 4; k += 1) {
+      const v = verts[k] as THREE.Vector3;
+      const uv = uvs[k] as readonly [number, number];
+      this.#p.push(v.x, v.y, v.z);
+      this.#uv.push(uv[0], uv[1]);
+      if (this.#withPlatFrame && platCoords && platTangents) {
+        const pc = platCoords[k] as readonly [number, number, number];
+        const pt = platTangents[k] as THREE.Vector3;
+        this.#platCoord.push(pc[0], pc[1], pc[2]);
+        this.#platTangent.push(pt.x, pt.y, pt.z);
+      }
+    }
+    this.#i.push(base, base + 2, base + 1, base, base + 3, base + 2);
+  }
+
+  get empty(): boolean {
+    return this.#i.length === 0;
+  }
+
+  build(): THREE.BufferGeometry {
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(this.#p, 3));
+    g.setAttribute('uv', new THREE.Float32BufferAttribute(this.#uv, 2));
+    if (this.#withPlatFrame) {
+      g.setAttribute('aPlatCoord', new THREE.Float32BufferAttribute(this.#platCoord, 3));
+      g.setAttribute('aPlatTangent', new THREE.Float32BufferAttribute(this.#platTangent, 3));
+    }
+    g.setIndex(this.#i);
+    g.computeVertexNormals();
+    return g;
+  }
+}
+
+interface PlatformSection {
+  readonly s: number;
+  readonly widthM: number;
+  readonly halfWidthM: number;
+  readonly zScale: number;
+  readonly tangent: THREE.Vector3;
+  readonly at: (y: number, z: number) => THREE.Vector3;
+  readonly platCoord: (z: number) => readonly [number, number, number];
+}
+
+/** Smoothly interpolates `edgeM` and `widthM` between bay centres along a platform run. */
+function interpolateBayProfile(
+  bays: readonly PlatformBay[],
+  s: number,
+): { readonly edgeM: number; readonly widthM: number } {
+  const first = bays[0] as PlatformBay;
+  const last = bays.at(-1) as PlatformBay;
+  if (s <= first.chainageM) {
+    return { edgeM: first.edgeM, widthM: first.widthM };
+  }
+  if (s >= last.chainageM) {
+    return { edgeM: last.edgeM, widthM: last.widthM };
+  }
+  for (let i = 0; i < bays.length - 1; i += 1) {
+    const a = bays[i] as PlatformBay;
+    const b = bays[i + 1] as PlatformBay;
+    if (s <= b.chainageM) {
+      const span = b.chainageM - a.chainageM;
+      const t = span > 1e-5 ? (s - a.chainageM) / span : 0;
+      return {
+        edgeM: a.edgeM + (b.edgeM - a.edgeM) * t,
+        widthM: a.widthM + (b.widthM - a.widthM) * t,
+      };
+    }
+  }
+  return { edgeM: last.edgeM, widthM: last.widthM };
+}
+
+function samplePlatformSection(track: SmoothTrack, run: PlatformRun, s: number): PlatformSection {
+  const clampedS = Math.min(track.lengthM, Math.max(0, s));
+  const p = track.sample(clampedS);
+  const { edgeM, widthM } = interpolateBayProfile(run.bays, s);
+  const sign = run.side === 'left' ? 1 : -1;
+  const centerK = sign * (edgeM + widthM / 2);
+  const zScale = widthM / BAY_WIDTH_M;
+  const tangent = new THREE.Vector3(p.tx, p.ty, p.tz).normalize();
+  return {
+    s,
+    widthM,
+    halfWidthM: widthM / 2,
+    zScale,
+    tangent,
+    at: (y: number, z: number) =>
+      new THREE.Vector3(
+        p.x + p.lx * (centerK - z),
+        p.y + PLATFORM_HEIGHT_M + y,
+        p.z + p.lz * (centerK - z),
+      ),
+    platCoord: (z: number) => [s - run.fromM - BAY_PITCH_M / 2, z / zScale, 1 / zScale] as const,
+  };
+}
+
+/** Sorted unique chainages along a platform run, including exact stairwell opening cuts. */
+export function buildPlatformSlices(run: PlatformRun): number[] {
+  const cuts = new Set<number>([run.fromM, run.toM]);
+  const length = run.toM - run.fromM;
+  const steps = Math.max(1, Math.ceil(length / SWEEP_STEP_M));
+  for (let i = 1; i < steps; i += 1) {
+    cuts.add(run.fromM + (length * i) / steps);
+  }
+  const stair = run.bays[run.stairBay];
+  if (stair) {
+    for (const offset of [STAIR_OPEN_START_M, STAIR_OPEN_END_M]) {
+      const cut = stair.chainageM + offset;
+      if (cut > run.fromM + 0.05 && cut < run.toM - 0.05) {
+        cuts.add(cut);
+      }
+    }
+  }
+  const sorted = [...cuts].sort((a, b) => a - b);
+  const out: number[] = [];
+  for (const s of sorted) {
+    const prev = out.at(-1);
+    if (prev === undefined || s - prev > 0.02) {
+      out.push(s);
+    }
+  }
+  if (out.length > 0 && Math.abs((out.at(-1) as number) - run.toM) > 1e-4) {
+    out[out.length - 1] = run.toM;
+  }
+  return out;
 }
 
 /** Frame of a bay: X along the track, Y up, Z right; `widthScale` stretches it to the map width. */
@@ -248,18 +414,157 @@ export class StationLayer {
     }
   }
 
-  /** Slab and side walls: always drawn, so a platform never thins out into nothing far away. */
+  /** Anti-aliased coping stone + drainage grate strip texture (mipmapped, zero far-edge shimmer). */
+  #createCopingTexture(anisotropy: number): THREE.CanvasTexture | null {
+    if (typeof document === 'undefined') {
+      return null;
+    }
+    const canvas = document.createElement('canvas');
+    canvas.width = 512;
+    canvas.height = 512;
+    const c = canvas.getContext('2d');
+    if (!c) {
+      return null;
+    }
+    // u (X) = 1.2 m along track (two 0.6 m coping blocks); v (Y) = 0.58 m edge -> inward
+    // Outer chamfered nosing (0..8%)
+    c.fillStyle = '#75797d';
+    c.fillRect(0, 0, 512, 42);
+    // Honed stone coping block (8..56%)
+    c.fillStyle = '#c8c5bc';
+    c.fillRect(0, 42, 512, 244);
+    // Subtle anti-slip grooves (soft contrast to avoid distant aliasing)
+    c.fillStyle = '#b4b0a7';
+    for (let i = 0; i < 6; i += 1) {
+      c.fillRect(0, 74 + i * 32, 512, 9);
+    }
+    // 0.6 m transverse coping slab joints
+    c.fillStyle = '#99968e';
+    c.fillRect(0, 42, 4, 244);
+    c.fillRect(254, 42, 4, 244);
+    // Outer alloy trim of drain channel (56..60%)
+    c.fillStyle = '#9aa0a3';
+    c.fillRect(0, 286, 512, 20);
+    // Brushed metallic drainage grate (60..95%)
+    c.fillStyle = '#60666b';
+    c.fillRect(0, 306, 512, 182);
+    c.fillStyle = '#7b8287';
+    for (let x = 6; x < 512; x += 16) {
+      c.fillRect(x, 314, 9, 166);
+    }
+    // Inner alloy trim abutting tactile blocks (95..100%)
+    c.fillStyle = '#9aa0a3';
+    c.fillRect(0, 488, 512, 24);
+    const texture = new THREE.CanvasTexture(canvas);
+    texture.wrapS = THREE.RepeatWrapping;
+    texture.wrapT = THREE.ClampToEdgeWrapping;
+    texture.colorSpace = THREE.SRGBColorSpace;
+    texture.minFilter = THREE.LinearMipmapLinearFilter;
+    texture.magFilter = THREE.LinearFilter;
+    texture.anisotropy = anisotropy;
+    return this.#o.registry.trackTexture(texture);
+  }
+
+  /** JIS T 9251 yellow tactile paving strip (outer warning dots + inner guidance bars). */
+  #createTactileTexture(anisotropy: number): THREE.CanvasTexture | null {
+    if (typeof document === 'undefined') {
+      return null;
+    }
+    const canvas = document.createElement('canvas');
+    canvas.width = 512;
+    canvas.height = 512;
+    const c = canvas.getContext('2d');
+    if (!c) {
+      return null;
+    }
+    // 0.60 m along track (two 30 cm tiles) × 0.60 m across (outer dot row + inner bar row)
+    c.fillStyle = '#ebb816';
+    c.fillRect(0, 0, 512, 512);
+    // Tile joint lines (30 cm grid)
+    c.fillStyle = '#b98b09';
+    c.fillRect(0, 0, 512, 4);
+    c.fillRect(0, 254, 512, 5);
+    c.fillRect(0, 508, 512, 4);
+    c.fillRect(0, 0, 4, 512);
+    c.fillRect(254, 0, 5, 512);
+    // Outer row (v = 0..0.5): 5×5 truncated warning domes per 30 cm tile
+    for (let tile = 0; tile < 2; tile += 1) {
+      const ox = tile * 256;
+      for (let gx = 0; gx < 5; gx += 1) {
+        for (let gy = 0; gy < 5; gy += 1) {
+          const cx = ox + 30 + gx * 49;
+          const cy = 28 + gy * 49;
+          c.fillStyle = '#c5960b';
+          c.beginPath();
+          c.arc(cx + 2, cy + 3, 13, 0, Math.PI * 2);
+          c.fill();
+          c.fillStyle = '#f8d247';
+          c.beginPath();
+          c.arc(cx, cy, 11.5, 0, Math.PI * 2);
+          c.fill();
+        }
+      }
+      // Inner row (v = 0.5..1.0): 4 longitudinal directional guidance ribs per 30 cm tile
+      for (let gy = 0; gy < 4; gy += 1) {
+        const ry = 278 + gy * 58;
+        c.fillStyle = '#c5960b';
+        c.fillRect(ox + 12, ry + 5, 232, 22);
+        c.fillStyle = '#f8d247';
+        c.fillRect(ox + 10, ry, 232, 18);
+      }
+    }
+    const texture = new THREE.CanvasTexture(canvas);
+    texture.wrapS = THREE.RepeatWrapping;
+    texture.wrapT = THREE.ClampToEdgeWrapping;
+    texture.colorSpace = THREE.SRGBColorSpace;
+    texture.minFilter = THREE.LinearMipmapLinearFilter;
+    texture.magFilter = THREE.LinearFilter;
+    texture.anisotropy = anisotropy;
+    return this.#o.registry.trackTexture(texture);
+  }
+
+  /**
+   * Continuous curved platform sweep along SmoothTrack:
+   * unified honed granite paving (0–220 m with zero 30 m material pop), anti-aliased edge coping
+   * and drainage grates, continuous unbroken yellow tactile lines, recessed outer concrete apron
+   * walls, and exact stairwell cutout in `stairBay`.
+   */
   #addBody(): void {
+    const anisotropy = this.#o.anisotropy ?? 8;
     const pavers = this.#o.library.groundSets.pavers_tactile;
+    const [paverU, paverV] = pavers.physicalSizeM;
     const top = this.#lit(
       new THREE.MeshStandardMaterial({
         name: 'senk-platform-slab',
         map: pavers.diffuseMap,
         normalMap: pavers.normalMap,
+        normalScale: new THREE.Vector2(0.45, 0.45),
         color: GRANITE,
         roughness: 0.34,
       }),
-      polishStone,
+      (m) => {
+        polishStone(m);
+        reflectCanopyTubes(m, this.#tubeGlow);
+      },
+    );
+    const copingTex = this.#createCopingTexture(anisotropy);
+    const coping = this.#lit(
+      new THREE.MeshStandardMaterial({
+        name: 'senk-platform-coping',
+        ...(copingTex ? { map: copingTex } : {}),
+        color: copingTex ? 0xdedbd4 : 0x9b9890,
+        roughness: 0.62,
+        metalness: 0.08,
+      }),
+    );
+    const tactileTex = this.#createTactileTexture(anisotropy);
+    const tactile = this.#lit(
+      new THREE.MeshStandardMaterial({
+        name: 'senk-platform-tactile',
+        ...(tactileTex ? { map: tactileTex } : {}),
+        color: tactileTex ? 0xf2eeea : 0xeab816,
+        roughness: 0.52,
+      }),
     );
     const side = this.#lit(
       new THREE.MeshStandardMaterial({
@@ -268,52 +573,306 @@ export class StationLayer {
         roughness: 0.9,
       }),
     );
-    const line = this.#lit(
-      new THREE.MeshStandardMaterial({
-        name: 'senk-platform-line',
-        color: 0xe0a400,
-        roughness: 0.6,
-      }),
-    );
+
+    const addHorizontalBand = (
+      builder: PlatformSweepBuilder,
+      sec0: PlatformSection,
+      sec1: PlatformSection,
+      z0a: number,
+      z0b: number,
+      z1a: number,
+      z1b: number,
+      u0: number,
+      u1: number,
+      vA0: number,
+      vB0: number,
+      vA1: number,
+      vB1: number,
+      withFrame: boolean,
+    ) => {
+      builder.quad(
+        sec0.at(0, z0a),
+        sec1.at(0, z1a),
+        sec1.at(0, z1b),
+        sec0.at(0, z0b),
+        [u0, vA0],
+        [u1, vA1],
+        [u1, vB1],
+        [u0, vB0],
+        withFrame
+          ? [sec0.platCoord(z0a), sec1.platCoord(z1a), sec1.platCoord(z1b), sec0.platCoord(z0b)]
+          : undefined,
+        withFrame ? [sec0.tangent, sec1.tangent, sec1.tangent, sec0.tangent] : undefined,
+      );
+    };
+
     for (const run of this.#o.runs) {
       const track = this.#track(run);
-      const slab = new RibbonBuilder();
-      const wall = new RibbonBuilder();
-      const strip = new RibbonBuilder();
-      run.bays.forEach((bay, i) => {
-        const m = bayMatrix(track, run, bay, false);
-        const v = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z).applyMatrix4(m);
-        const h = BAY_PITCH_M / 2;
-        const w = bay.widthM / 2;
-        if (i !== run.stairBay) {
-          slab.quad(v(-h, -0.06, -w), v(h, -0.06, -w), v(h, -0.06, w), v(-h, -0.06, w));
-          for (const z of [-w + 0.95, w - 0.95]) {
-            strip.quad(
-              v(-h, -0.045, z - 0.15),
-              v(h, -0.045, z - 0.15),
-              v(h, -0.045, z + 0.15),
-              v(-h, -0.045, z + 0.15),
+      const slices = buildPlatformSlices(run);
+      const sections = slices.map((s) => samplePlatformSection(track, run, s));
+      const stair = run.bays[run.stairBay];
+      const openStart = stair ? stair.chainageM + STAIR_OPEN_START_M : Number.POSITIVE_INFINITY;
+      const openEnd = stair ? stair.chainageM + STAIR_OPEN_END_M : Number.NEGATIVE_INFINITY;
+      const stairOpenHalfZ = stair ? STAIR_OPEN_HALF_Z_M * (stair.widthM / BAY_WIDTH_M) : 0;
+
+      const slab = new PlatformSweepBuilder(true);
+      const copingSweep = new PlatformSweepBuilder(false);
+      const tactileSweep = new PlatformSweepBuilder(false);
+      const wall = new PlatformSweepBuilder(false);
+
+      for (let i = 0; i < sections.length - 1; i += 1) {
+        const s0 = sections[i] as PlatformSection;
+        const s1 = sections[i + 1] as PlatformSection;
+        const midS = 0.5 * (s0.s + s1.s);
+        const w0 = s0.halfWidthM;
+        const w1 = s1.halfWidthM;
+        const copingIn0 = w0 - COPING_WIDTH_M;
+        const copingIn1 = w1 - COPING_WIDTH_M;
+        const inner0 = Math.max(0.25, w0 - COPING_WIDTH_M - TACTILE_WIDTH_M);
+        const inner1 = Math.max(0.25, w1 - COPING_WIDTH_M - TACTILE_WIDTH_M);
+
+        // 1. Continuous coping stone + drainage grates along both platform edges (zero overlap)
+        const cu0 = (s0.s - run.fromM) / 1.2;
+        const cu1 = (s1.s - run.fromM) / 1.2;
+        // Left edge: z = -w (outer, v=0) to -copingIn (inner, v=1)
+        addHorizontalBand(
+          copingSweep,
+          s0,
+          s1,
+          -w0,
+          -copingIn0,
+          -w1,
+          -copingIn1,
+          cu0,
+          cu1,
+          0,
+          1,
+          0,
+          1,
+          false,
+        );
+        // Right edge: z = +copingIn (inner, v=1) to +w (outer, v=0)
+        addHorizontalBand(
+          copingSweep,
+          s0,
+          s1,
+          copingIn0,
+          w0,
+          copingIn1,
+          w1,
+          cu0,
+          cu1,
+          1,
+          0,
+          1,
+          0,
+          false,
+        );
+
+        // 2. Continuous unbroken JIS yellow tactile strip (点字ブロック) along both edges
+        const tu0 = (s0.s - run.fromM) / 0.6;
+        const tu1 = (s1.s - run.fromM) / 0.6;
+        addHorizontalBand(
+          tactileSweep,
+          s0,
+          s1,
+          -copingIn0,
+          -inner0,
+          -copingIn1,
+          -inner1,
+          tu0,
+          tu1,
+          0,
+          1,
+          0,
+          1,
+          false,
+        );
+        addHorizontalBand(
+          tactileSweep,
+          s0,
+          s1,
+          inner0,
+          copingIn0,
+          inner1,
+          copingIn1,
+          tu0,
+          tu1,
+          1,
+          0,
+          1,
+          0,
+          false,
+        );
+
+        // 3. Unified honed granite paving deck (with exact stairwell cutout in stairBay)
+        const pu0 = (s0.s - run.fromM) / paverU;
+        const pu1 = (s1.s - run.fromM) / paverU;
+        const inStairOpening = midS > openStart && midS < openEnd;
+        if (inStairOpening) {
+          const cut0 = Math.min(inner0 - 0.1, stairOpenHalfZ);
+          const cut1 = Math.min(inner1 - 0.1, stairOpenHalfZ);
+          if (cut0 > 0.1 && cut1 > 0.1) {
+            addHorizontalBand(
+              slab,
+              s0,
+              s1,
+              -inner0,
+              -cut0,
+              -inner1,
+              -cut1,
+              pu0,
+              pu1,
+              -inner0 / paverV,
+              -cut0 / paverV,
+              -inner1 / paverV,
+              -cut1 / paverV,
+              true,
+            );
+            addHorizontalBand(
+              slab,
+              s0,
+              s1,
+              cut0,
+              inner0,
+              cut1,
+              inner1,
+              pu0,
+              pu1,
+              cut0 / paverV,
+              inner0 / paverV,
+              cut1 / paverV,
+              inner1 / paverV,
+              true,
             );
           }
+        } else {
+          addHorizontalBand(
+            slab,
+            s0,
+            s1,
+            -inner0,
+            inner0,
+            -inner1,
+            inner1,
+            pu0,
+            pu1,
+            -inner0 / paverV,
+            inner0 / paverV,
+            -inner1 / paverV,
+            inner1 / paverV,
+            true,
+          );
         }
-        wall.quad(v(-h, -1.75, -w + 0.1), v(h, -1.75, -w + 0.1), v(h, -0.06, -w), v(-h, -0.06, -w));
-        wall.quad(v(h, -1.75, w - 0.1), v(-h, -1.75, w - 0.1), v(-h, -0.06, w), v(h, -0.06, w));
-        if (i === 0) {
-          wall.quad(v(-h, -1.75, w), v(-h, -1.75, -w), v(-h, -0.06, -w), v(-h, -0.06, w));
-        }
-        if (i === run.bays.length - 1) {
-          wall.quad(v(h, -1.75, -w), v(h, -1.75, w), v(h, -0.06, w), v(h, -0.06, -w));
-        }
-      });
+
+        // 4. Recessed concrete apron skirt walls along both curved edges (overhang lip + recessed wall)
+        const wu0 = s0.s - run.fromM;
+        const wu1 = s1.s - run.fromM;
+        const lipY = -0.14;
+        const botY = -1.75;
+        const recess = 0.18;
+        // Left edge (-w): upper nosing face, soffit, and recessed concrete apron
+        wall.quad(
+          s0.at(lipY, -w0),
+          s1.at(lipY, -w1),
+          s1.at(0, -w1),
+          s0.at(0, -w0),
+          [wu0, 0],
+          [wu1, 0],
+          [wu1, 0.14],
+          [wu0, 0.14],
+        );
+        wall.quad(
+          s0.at(lipY, -w0 + recess),
+          s1.at(lipY, -w1 + recess),
+          s1.at(lipY, -w1),
+          s0.at(lipY, -w0),
+          [wu0, 0],
+          [wu1, 0],
+          [wu1, recess],
+          [wu0, recess],
+        );
+        wall.quad(
+          s0.at(botY, -w0 + recess),
+          s1.at(botY, -w1 + recess),
+          s1.at(lipY, -w1 + recess),
+          s0.at(lipY, -w0 + recess),
+          [wu0, 0],
+          [wu1, 0],
+          [wu1, 1.61],
+          [wu0, 1.61],
+        );
+        // Right edge (+w): upper nosing face, soffit, and recessed concrete apron
+        wall.quad(
+          s1.at(lipY, w1),
+          s0.at(lipY, w0),
+          s0.at(0, w0),
+          s1.at(0, w1),
+          [wu1, 0],
+          [wu0, 0],
+          [wu0, 0.14],
+          [wu1, 0.14],
+        );
+        wall.quad(
+          s1.at(lipY, w1 - recess),
+          s0.at(lipY, w0 - recess),
+          s0.at(lipY, w0),
+          s1.at(lipY, w1),
+          [wu1, 0],
+          [wu0, 0],
+          [wu0, recess],
+          [wu1, recess],
+        );
+        wall.quad(
+          s1.at(botY, w1 - recess),
+          s0.at(botY, w0 - recess),
+          s0.at(lipY, w0 - recess),
+          s1.at(lipY, w1 - recess),
+          [wu1, 0],
+          [wu0, 0],
+          [wu0, 1.61],
+          [wu1, 1.61],
+        );
+      }
+
+      // Platform start & end concrete cap walls
+      const firstSec = sections[0] as PlatformSection;
+      const lastSec = sections.at(-1) as PlatformSection;
+      wall.quad(
+        firstSec.at(-1.75, firstSec.halfWidthM),
+        firstSec.at(-1.75, -firstSec.halfWidthM),
+        firstSec.at(0, -firstSec.halfWidthM),
+        firstSec.at(0, firstSec.halfWidthM),
+        [0, 0],
+        [firstSec.widthM, 0],
+        [firstSec.widthM, 1.75],
+        [0, 1.75],
+      );
+      wall.quad(
+        lastSec.at(-1.75, -lastSec.halfWidthM),
+        lastSec.at(-1.75, lastSec.halfWidthM),
+        lastSec.at(0, lastSec.halfWidthM),
+        lastSec.at(0, -lastSec.halfWidthM),
+        [0, 0],
+        [lastSec.widthM, 0],
+        [lastSec.widthM, 1.75],
+        [0, 1.75],
+      );
+
       for (const [builder, material] of [
         [slab, top],
-        [strip, line],
+        [copingSweep, coping],
+        [tactileSweep, tactile],
         [wall, side],
       ] as const) {
+        if (builder.empty) {
+          continue;
+        }
         const geometry = this.#o.registry.trackGeometry(builder.build());
         const mesh = new THREE.Mesh(geometry, material);
+        mesh.name = material.name;
         mesh.receiveShadow = true;
-        mesh.castShadow = builder === slab;
+        mesh.castShadow = builder === slab || builder === wall;
         if (builder === slab) {
           const count = geometry.getAttribute('position').count;
           geometry.setAttribute(
@@ -333,9 +892,8 @@ export class StationLayer {
       name: string,
       pick: (run: PlatformRun, i: number) => boolean,
     ) => {
-      const floor = mergeByMaterial(root, {
-        include: (n) => n === root || !n.name || this.#isFloor(n, root),
-      });
+      // Floor geometry (paving, tactile_tiles, edge_grates) is replaced by the continuous curved
+      // sweep in `#addBody()` so curved platforms never step, Z-fight, or pop colour at 30 m.
       const rest = mergeByMaterial(root, {
         include: (n) => n === root || (!this.#isFloor(n, root) && n.name !== ROOF_NODE),
       });
@@ -349,18 +907,7 @@ export class StationLayer {
         calmFarNormals(material as THREE.MeshStandardMaterial);
         return { ...p, material };
       });
-      for (const p of floor) {
-        if (PAVER_MATERIALS.has(p.materialName) && !own.has(p.material)) {
-          own.set(p.material, p.material);
-          const m = p.material as THREE.MeshStandardMaterial;
-          m.color.multiply(GRANITE);
-          m.roughness = 0.34;
-          m.roughnessMap = null;
-          polishStone(m);
-          reflectCanopyTubes(m, this.#tubeGlow);
-        }
-      }
-      trackParts([...floor, ...rest, ...roof], this.#o.registry);
+      trackParts([...rest, ...roof], this.#o.registry);
       const litOnce = new Map<THREE.Material, THREE.Material>();
       const lit = (p: MergedPart) => {
         if (!litOnce.has(p.material)) {
@@ -371,20 +918,12 @@ export class StationLayer {
         }
         return p.material;
       };
-      const parts: InstancePart[] = [
-        ...floor.map((p) => ({
-          geometry: p.geometry,
-          material: lit(p),
-          maxDistanceM: FLOOR_DETAIL_M,
-          layer: DETAIL_LAYER,
-        })),
-        ...[...rest, ...roof].map((p) => ({
-          geometry: p.geometry,
-          material: lit(p),
-          maxDistanceM: CANOPY_M,
-          castShadow: p.materialName !== 'mat_v3_lamp',
-        })),
-      ];
+      const parts: InstancePart[] = [...rest, ...roof].map((p) => ({
+        geometry: p.geometry,
+        material: lit(p),
+        maxDistanceM: CANOPY_M,
+        castShadow: p.materialName !== 'mat_v3_lamp',
+      }));
       const field = new ProximityInstances(name, parts, this.#o.registry, 4);
       for (const run of this.#o.runs) {
         const track = this.#track(run);
