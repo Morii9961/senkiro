@@ -5,7 +5,7 @@
  * Worker + OPFS path is covered by the Playwright Exit Gate 0 spec).
  */
 
-import { parseAppSearchParams } from '@senkiro/contracts';
+import { APP_HUBS, parseAppSearchParams } from '@senkiro/contracts';
 import { openNodeLocalDb } from '@senkiro/local-db/node';
 import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
@@ -94,8 +94,8 @@ describe('registry', () => {
     expect(DEFAULT_SHELL_SLOTS.atlasDataSource?.preview).toBeUndefined();
   });
 
-  it('publishes dataset loaders for all three hubs (Kyoto since P1-W2)', async () => {
-    expect(Object.keys(HUB_DATASET_LOADERS).sort()).toEqual(['kyoto', 'shinjuku', 'umeda']);
+  it('publishes a dataset loader for every hub', async () => {
+    expect(Object.keys(HUB_DATASET_LOADERS).sort()).toEqual([...APP_HUBS].sort());
     const kyoto = await loadHubDataset('kyoto');
     expect(kyoto?.complex.id).toBe('sk:complex:kansai:kyoto');
     expect(kyoto?.complex.stationIds).toHaveLength(4);

@@ -752,6 +752,10 @@
   min-width: 0;
   gap: var(--sk-space-1);
 }
+.stepNotice {
+  color: var(--sk-color-text-secondary);
+  font-size: var(--sk-text-2xs);
+}
 .unverified {
   padding-inline: var(--sk-space-1);
   border: 1px dashed currentColor;

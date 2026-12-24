@@ -1,4 +1,4 @@
-export const ACCESS_KINDS = ['stairs', 'escalator', 'elevator'] as const;
+export const ACCESS_KINDS = ['stairs', 'escalator', 'elevator', 'ramp', 'moving_walkway'] as const;
 export type AccessKind = (typeof ACCESS_KINDS)[number] | 'entrance' | 'landing';
 
 export function AccessSymbol({ kind }: { kind: AccessKind }) {
@@ -6,6 +6,8 @@ export function AccessSymbol({ kind }: { kind: AccessKind }) {
     stairs: 'M1 10h3V7h3V4h3V1',
     escalator: 'M1 10h2l6-8h2M1 8h1l6-8h3',
     elevator: 'M1 1h10v10H1z',
+    ramp: 'M1 10h10V4z',
+    moving_walkway: 'M1 9.5 11 6M2 6.5l4.5-3M4 3.2l3 .1-1 2.7',
     entrance: 'M2 10V2h8v8M4 7h4M6 5l2 2-2 2',
     landing: 'M6 3v6M3 6h6',
   }[kind];

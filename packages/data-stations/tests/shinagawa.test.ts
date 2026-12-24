@@ -400,10 +400,8 @@ describe('Shinagawa Station', () => {
           }
           expect(at, label).toBe(to.id);
           const pair = [from, to].map(({ fareZone }) => owner(fareZone)).toSorted();
-          // JR East lies between the Shinkansen and Keikyu; its plan draws that way as one line.
-          expect([...third], label).toEqual(
-            pair.join() === 'jr-central,keikyu' && gates[0] === 'transfer' ? ['paid:jr-east'] : [],
-          );
+          // JR East lies between the Shinkansen and Keikyu, but the way outside needs no more gates.
+          expect([...third], label).toEqual([]);
           const key = pair.join(' ↔ ');
           between.set(key, (between.get(key) ?? new Set()).add(gates.join('+') || 'through'));
           routed += 1;
@@ -415,8 +413,8 @@ describe('Shinagawa Station', () => {
       ).toEqual({
         'jr-central ↔ jr-central': ['through'],
         'jr-central ↔ jr-east': ['transfer'],
-        // Two gates either way, inside or outside; the plans allow both.
-        'jr-central ↔ keikyu': ['ticket+ticket', 'transfer+transfer'],
+        // The way inside, through JR East's paid area, also has two gates; the router avoids it.
+        'jr-central ↔ keikyu': ['ticket+ticket'],
         'jr-central ↔ unpaid': ['ticket'],
         'jr-east ↔ jr-east': ['through'],
         'jr-east ↔ keikyu': ['transfer'],

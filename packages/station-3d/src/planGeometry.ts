@@ -1,4 +1,5 @@
 import type { PlanPoint, PlanRect, StationLink, StationPlace } from '@senkiro/contracts';
+import { isSlopedPassage } from './graph/build.ts';
 
 const EPSILON = 1e-7;
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
@@ -91,6 +92,22 @@ function nearestPorts(a: StationPlace, b: StationPlace, hint?: PlanPoint): [Plan
     }
   }
   return ports;
+}
+
+/** A ramp or moving walkway between two floors. On one floor it is an ordinary passage. */
+export function joinsFloors(
+  link: StationLink,
+  places: ReadonlyMap<StationPlace['id'], StationPlace>,
+  floorOf: (levelId: StationPlace['levelId']) => number | undefined,
+): boolean {
+  const from = places.get(link.fromPlaceId);
+  const to = places.get(link.toPlaceId);
+  return (
+    isSlopedPassage(link) &&
+    from !== undefined &&
+    to !== undefined &&
+    floorOf(from.levelId) !== floorOf(to.levelId)
+  );
 }
 
 /** Plan-space interfaces shared by walls, route overlays and floor-plan facilities. */

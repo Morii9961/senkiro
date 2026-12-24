@@ -542,7 +542,7 @@ describe('Ikebukuro Station', () => {
     ]);
   });
 
-  it('flags the platform pairs whose shortest lift route uses a passage no source calls level', () => {
+  it('keeps lift routes between platforms off the passages no source calls level', () => {
     const flagged = new Set<string>();
     for (const from of platforms) {
       const routeTo = routesFrom(from.id, 'step_free');
@@ -553,16 +553,8 @@ describe('Ikebukuro Station', () => {
         }
       }
     }
-    // The router prefers one lift less over a confirmed floor, so it leaves by the West Passage. The
-    // published way through the transfer passage exists too (see the test above).
-    const fukutoshin = 'metro-fukutoshin-platform-5-6';
-    expect([...flagged].toSorted()).toEqual(
-      platforms
-        .map(({ id }) => short(id))
-        .filter((id) => id !== fukutoshin && id !== 'metro-marunouchi-platform-1-2')
-        .map((id) => [id, fukutoshin].toSorted().join(' ↔ '))
-        .toSorted(),
-    );
+    // It leaves by the published way through the transfer passage, not by the West Passage.
+    expect([...flagged]).toEqual([]);
   });
 
   it('starts no route at the Seibu South Gate, whose street joins nothing else', () => {

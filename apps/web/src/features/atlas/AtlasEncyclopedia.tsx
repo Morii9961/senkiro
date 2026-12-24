@@ -7,6 +7,7 @@
  */
 import {
   HUB_REGION,
+  hubFitsRegion,
   type Interchange,
   type Locale,
   type RailLine,
@@ -235,7 +236,7 @@ function SymbolCredits({ ctx, lineIds }: { ctx: EntryContext; lineIds: readonly 
 
 function HubButton({ ctx, complex }: { ctx: EntryContext; complex: StationComplex }) {
   const hub = hubForComplex(complex.id);
-  if (hub === null || HUB_REGION[hub] !== ctx.index.bundle.region) {
+  if (hub === null || !hubFitsRegion(hub, ctx.index.bundle.region)) {
     return null;
   }
   const pending = getHub(hub).status === 'phase-1-placeholder';
@@ -247,7 +248,7 @@ function HubButton({ ctx, complex }: { ctx: EntryContext; complex: StationComple
         data-enter-hub={hub}
         onClick={() =>
           ctx.update({
-            region: HUB_REGION[hub],
+            region: HUB_REGION[hub] ?? ctx.index.bundle.region,
             hub,
             complex: complex.id,
             station: undefined,

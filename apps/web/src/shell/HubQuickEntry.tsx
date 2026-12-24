@@ -39,7 +39,7 @@ export function HubQuickEntry({ onHeightChange }: HubQuickEntryProps = {}) {
   const m = useMessages();
   const update = useUpdateSearch();
   const explorerConnected = useShellSlots().stationExplorer !== undefined;
-  const ordered = [...HUBS].sort(
+  const ordered = HUBS.slice(0, 3).toSorted(
     (a, b) => Number(b.region === search.region) - Number(a.region === search.region),
   );
 
@@ -75,7 +75,7 @@ export function HubQuickEntry({ onHeightChange }: HubQuickEntryProps = {}) {
                   onClick={() =>
                     update({
                       hub: hub.id,
-                      region: hub.region,
+                      region: hub.region ?? search.region,
                       level: undefined,
                       selection: undefined,
                     })
@@ -84,7 +84,9 @@ export function HubQuickEntry({ onHeightChange }: HubQuickEntryProps = {}) {
                   <span className={styles.name} lang={name.isFallback ? 'ja' : undefined}>
                     {name.text}
                   </span>
-                  <span className={styles.region}>{m.regions[hub.region].name}</span>
+                  <span className={styles.region}>
+                    {hub.region === null ? m.hubs.otherCities : m.regions[hub.region].name}
+                  </span>
                   <span className={styles.status}>{statusText}</span>
                 </button>
               </li>

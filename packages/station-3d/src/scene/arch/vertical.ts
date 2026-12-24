@@ -1,15 +1,17 @@
 import type { PlanRect, StationLevel, StationLinkKind } from '@senkiro/contracts';
-import { linkPorts } from '../../planGeometry.ts';
+import { joinsFloors, linkPorts } from '../../planGeometry.ts';
 import { type Point3, stairTurn } from '../shape.ts';
 import type { ArchitectureContext, Brushes } from './context.ts';
 
 type VerticalKind = Exclude<StationLinkKind, 'gate' | 'passage'>;
+type StairKind = Extract<StationLinkKind, 'stairs' | 'escalator'>;
 const RUN_LIMIT = 12;
 
 export function verticalCuts(ctx: ArchitectureContext) {
   const cuts = new Map<StationLevel['id'], PlanRect[]>();
   for (const link of ctx.dataset.links) {
-    if (link.kind !== 'stairs' && link.kind !== 'escalator') {
+    const slope = joinsFloors(link, ctx.places, ctx.floorOf);
+    if (link.kind !== 'stairs' && link.kind !== 'escalator' && !slope) {
       continue;
     }
     const from = ctx.places.get(link.fromPlaceId);
@@ -22,7 +24,7 @@ export function verticalCuts(ctx: ArchitectureContext) {
     const upper = a <= b ? to : from;
     const [p, q] = linkPorts(link, from, to);
     const run = Math.hypot(p.x - q.x, p.z - q.z);
-    if (run > RUN_LIMIT) {
+    if (run > RUN_LIMIT && !slope) {
       continue;
     }
     const [lower, higher]: [Point3, Point3] =
@@ -35,7 +37,7 @@ export function verticalCuts(ctx: ArchitectureContext) {
             [q.x, b, q.z],
             [p.x, a, p.z],
           ];
-    const turn = stairTurn(lower, higher, link.kind);
+    const turn = link.kind === 'passage' ? lower : stairTurn(lower, higher, link.kind as StairKind);
     const [x, , z] = higher;
     const dx = turn[0] - x;
     const dz = turn[2] - z;

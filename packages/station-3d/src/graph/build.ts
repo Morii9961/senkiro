@@ -5,15 +5,16 @@
  * the 3D scene and the router all read this one structure, so what is drawn and what is
  * routable cannot drift apart.
  */
-import type {
-  FareZone,
-  SkId,
-  StationGraph,
-  StationHubDataset,
-  StationLevel,
-  StationLink,
-  StationLinkKind,
-  StationPlace,
+import {
+  type FareZone,
+  isPaidFareZone,
+  type SkId,
+  type StationGraph,
+  type StationHubDataset,
+  type StationLevel,
+  type StationLink,
+  type StationLinkKind,
+  type StationPlace,
 } from '@senkiro/contracts';
 
 /** Levels, places and links: what layout code needs from a hub. */
@@ -34,6 +35,15 @@ export const VERTICAL_LINK_KINDS: ReadonlySet<StationLinkKind> = new Set([
 
 export function isVerticalLinkKind(kind: StationLinkKind): boolean {
   return VERTICAL_LINK_KINDS.has(kind);
+}
+
+/** A passage that may join two floors: a ramp or a moving walkway, never by steps alone. */
+export function isSlopedPassage(link: Pick<StationLink, 'kind' | 'ways'>): boolean {
+  return (
+    link.kind === 'passage' &&
+    link.ways !== undefined &&
+    link.ways.some((way) => way === 'ramp' || way === 'moving_walkway')
+  );
 }
 
 export interface GraphNode {
@@ -66,6 +76,8 @@ export interface IndoorGraph {
   levels: ReadonlyMap<SkId<'level'>, StationLevel>;
   /** Distinct level ordinals of the hub, ascending: the hub's floors. */
   floors: readonly number[];
+  /** Companies running each paid area, read from the stations of its places. */
+  paidAreaOperators: ReadonlyMap<FareZone, readonly SkId<'operator'>[]>;
 }
 
 function compareText(a: string, b: string): number {
@@ -88,6 +100,31 @@ export function floorSpanBetween(floors: readonly number[], a: number, b: number
     }
   }
   return span;
+}
+
+/**
+ * Companies behind each paid area. One company may run several areas (JR East's conventional
+ * and Shinkansen areas), and one area may serve two companies (Tokyu and Minatomirai).
+ */
+function paidAreaOperators(source: IndoorGraphSource): Map<FareZone, SkId<'operator'>[]> {
+  const operatorOf = new Map(
+    'stations' in source ? source.stations.map(({ id, operatorId }) => [id, operatorId]) : [],
+  );
+  const areas = new Map<FareZone, SkId<'operator'>[]>();
+  for (const { fareZone, stationId, sharedStationIds = [] } of source.places) {
+    if (!isPaidFareZone(fareZone)) {
+      continue;
+    }
+    const operators = areas.get(fareZone) ?? [];
+    areas.set(fareZone, operators);
+    for (const id of stationId === null ? sharedStationIds : [stationId, ...sharedStationIds]) {
+      const operator = operatorOf.get(id);
+      if (operator !== undefined && !operators.includes(operator)) {
+        operators.push(operator);
+      }
+    }
+  }
+  return areas;
 }
 
 /**
@@ -138,7 +175,15 @@ export function buildIndoorGraph(input: IndoorGraphSource): IndoorGraph {
     }
   }
 
-  return { complexId: complexIdOf(input), nodes, outgoing, edges, levels, floors };
+  return {
+    complexId: complexIdOf(input),
+    nodes,
+    outgoing,
+    edges,
+    levels,
+    floors,
+    paidAreaOperators: paidAreaOperators(input),
+  };
 }
 
 /** Effective step-free status of a link: a link known to have steps is never step-free. */

@@ -84,6 +84,85 @@ describe('findStationRoute', () => {
     expect(findStationRoute(g, query('road', 'hall')).reachable).toBe(false);
   });
 
+  it('avoids the paid area of a third company, and names it when nothing else connects', () => {
+    const hub = fixtureHub();
+    // A lift hall of company C between the street hall and B's free area.
+    hub.places.push(
+      place('c-top', 'a-1f', 'concourse', 'paid:c', { x0: 0, z0: 5, x1: 4, z1: 8 }),
+      place('c-low', 'b-b1', 'concourse', 'paid:c', { x0: 0, z0: 5, x1: 4, z1: 8 }),
+    );
+    const known = { stepFree: true, hasSteps: false } as const;
+    hub.links.push(
+      link('c-in', 'gate', 'hall', 'c-top', { gateKind: 'ticket', ...known }),
+      link('c-lift', 'elevator', 'c-top', 'c-low'),
+      link('c-out', 'gate', 'c-low', 'b-free', { gateKind: 'ticket', ...known }),
+    );
+    const g = buildIndoorGraph(hub);
+    const stairs = found(findStationRoute(g, query('hall', 'b-free')));
+    expect(stairs.steps.map((s) => s.linkId)).toEqual([lk('hall-b-stairs')]);
+    expect(stairs).not.toHaveProperty('viaPaidAreas');
+    const lift = found(findStationRoute(g, query('hall', 'b-free', 'step_free')));
+    expect(lift.steps.map((s) => s.linkId)).toEqual([lk('c-in'), lk('c-lift'), lk('c-out')]);
+    expect(lift.viaPaidAreas).toEqual([{ stepIndex: 0, fareZone: 'paid:c', operatorIds: [] }]);
+    // C's own passengers have business there.
+    expect(found(findStationRoute(g, query('c-top', 'b-free', 'step_free')))).not.toHaveProperty(
+      'viaPaidAreas',
+    );
+  });
+
+  it('prefers a longer way round over two transfer gates through a third company', () => {
+    const hub = fixtureHub();
+    hub.places.push(
+      place('c-hall', 'b-b1', 'concourse', 'paid:c', { x0: 11, z0: 4, x1: 20, z1: 8 }),
+    );
+    hub.links.push(
+      link('a-c', 'gate', 'a-plat', 'c-hall', { gateKind: 'transfer' }),
+      link('c-b', 'gate', 'c-hall', 'b-hall', { gateKind: 'transfer' }),
+    );
+    const route = found(findStationRoute(buildIndoorGraph(hub), query('a-plat', 'b-hall')));
+    expect(route.gatePasses).toBe(2);
+    expect(route.steps.map((s) => s.linkId)).not.toContain(lk('a-c'));
+    // Two areas of one company are not a third company.
+    hub.places = hub.places.map((p) =>
+      p.fareZone === 'paid:a' || p.fareZone === 'paid:c'
+        ? { ...p, stationId: 'sk:station:test:a' }
+        : p,
+    );
+    const same = found(findStationRoute(buildIndoorGraph(hub), query('a-plat', 'b-hall')));
+    expect(same.steps.map((s) => s.linkId)).toEqual([lk('a-c'), lk('c-b')]);
+    expect(same).not.toHaveProperty('viaPaidAreas');
+  });
+
+  it('takes a lift more rather than a link no source calls step-free', () => {
+    const hub = fixtureHub();
+    const rect = { x0: 0, z0: 20, x1: 2, z1: 22 };
+    hub.places.push(
+      place('low', 'b-b2', 'concourse', 'unpaid', rect),
+      place('up', 'b-b1', 'landing', 'unpaid', { x0: 0, z0: 30, x1: 1, z1: 31 }, null),
+      place('far', 'b-b2', 'concourse', 'unpaid', { x0: 5, z0: 20, x1: 9, z1: 22 }),
+    );
+    hub.links.push(
+      link('unknown-walk', 'passage', 'low', 'far', { stepFree: null, hasSteps: null }),
+      link('lift-up', 'elevator', 'low', 'up'),
+      link('lift-down', 'elevator', 'up', 'far'),
+    );
+    const g = buildIndoorGraph(hub);
+    const route = found(findStationRoute(g, query('low', 'far', 'step_free')));
+    expect(route.steps.map((s) => s.linkId)).toEqual([lk('lift-up'), lk('lift-down')]);
+    expect(route.unconfirmedStepFreeCount).toBe(0);
+    expect(found(findStationRoute(g, query('low', 'far'))).steps).toHaveLength(1);
+  });
+
+  it('walks a ramp between floors and counts the floor, not a ride', () => {
+    const hub = fixtureHub();
+    hub.links.push(link('ramp', 'passage', 'hall', 'b-free', { ways: ['ramp'] }));
+    const route = found(
+      findStationRoute(buildIndoorGraph(hub), query('hall', 'b-free', 'step_free')),
+    );
+    expect(route.steps.map((s) => [s.linkId, s.kind])).toEqual([[lk('ramp'), 'passage']]);
+    expect(route.levelChanges).toBe(1);
+  });
+
   it('respects forward-only links', () => {
     const hub = fixtureHub();
     hub.links = hub.links.map((l) =>

@@ -1,6 +1,6 @@
-import type { StationHubDataset } from '@senkiro/contracts';
+import { APP_HUBS, type StationHubDataset } from '@senkiro/contracts';
 import { describe, expect, it } from 'vitest';
-import { kyotoHubDataset, shinjukuHubDataset, umedaHubDataset } from '../src/index.ts';
+import * as published from '../src/index.ts';
 
 /** Track numbers as printed: split merged labels such as `3・4`, de-duplicate and sort. */
 function trackNumbers(tracks: readonly string[]): string[] {
@@ -21,18 +21,25 @@ function trackLabel(numbers: readonly string[], sep: string): string {
 
 const escapeRegExp = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/gu, '\\$&');
 
-const hubs: Array<[string, StationHubDataset]> = [
-  ['kyoto', kyotoHubDataset],
-  ['umeda', umedaHubDataset],
-  ['shinjuku', shinjukuHubDataset],
-];
+const hubs = APP_HUBS.map((hub): [string, StationHubDataset] => [
+  hub,
+  (published as Record<string, unknown>)[`${hub}HubDataset`] as StationHubDataset,
+]);
 
-describe.each(hubs)('%s platform names follow the R1 template', (_hub, dataset) => {
+/** Written before stations with several lines and prefixes («御堂筋線», «中央線») were modelled. */
+const onePrefixHubs = new Set(['umeda', 'kyoto', 'shinjuku']);
+
+describe.each(hubs)('%s platform names follow the R1 template', (hub, dataset) => {
   const platforms = dataset.places.filter(({ kind }) => kind === 'platform');
 
   it('prints operator prefix, the platform numbers and an optional arrivals-only note', () => {
     expect(platforms.length).toBeGreaterThan(0);
     for (const platform of platforms) {
+      if (platform.tracks?.every(({ number }) => !/\d/u.test(number))) {
+        // The Seibu limited express platform has no number to print.
+        expect(platform.id).toBe('sk:place:ikebukuro:seibu-platform-limited-express');
+        continue;
+      }
       const numbers = trackNumbers(platform.tracks?.map(({ number }) => number) ?? []);
       expect(numbers.length, platform.id).toBeGreaterThan(0);
       const { ja, en, zh } = platform.names;
@@ -56,14 +63,14 @@ describe.each(hubs)('%s platform names follow the R1 template', (_hub, dataset) 
     }
   });
 
-  it('keeps one prefix per station and unique names in every language', () => {
+  it('keeps unique names in every language, and one prefix per station in the first hubs', () => {
     const prefixes = new Map<string, Set<string>>();
     for (const platform of platforms) {
       const prefix = platform.names.en?.replace(/ Platforms? .*$/u, '') ?? '';
       const key = platform.stationId ?? 'none';
       prefixes.set(key, (prefixes.get(key) ?? new Set()).add(prefix));
     }
-    for (const [station, set] of prefixes) {
+    for (const [station, set] of onePrefixHubs.has(hub) ? prefixes : []) {
       // Shinjuku-sanchome lists its Marunouchi and Fukutoshin platforms under one Tokyo Metro station.
       expect(set.size, station).toBeLessThanOrEqual(
         station === 'sk:station:kanto:tokyo-metro-shinjuku-sanchome' ? 2 : 1,

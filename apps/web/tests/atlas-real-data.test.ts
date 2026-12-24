@@ -7,7 +7,7 @@
 import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import type { SkId, StationHubDataset } from '@senkiro/contracts';
+import { APP_HUBS, HUB_REGION, type SkId, type StationHubDataset } from '@senkiro/contracts';
 import { kansaiAtlasBundle } from '@senkiro/data-kansai';
 import { atlasLineForHubLine, HUB_LINE_ALIASES } from '@senkiro/data-kansai/hub-lines';
 import { kantoPreviewAtlasBundle } from '@senkiro/data-kansai/kanto-preview';
@@ -20,7 +20,7 @@ import {
   stationLineCodes,
   stationStoppingServices,
 } from '../src/features/atlas/atlas-facts.ts';
-import { HUB_COMPLEX_IDS } from '../src/features/atlas/atlas-geojson.ts';
+import { HUB_COMPLEX_IDS, hubForComplex } from '../src/features/atlas/atlas-geojson.ts';
 import { buildAtlasIndex, searchAtlas } from '../src/features/atlas/atlas-index.ts';
 import {
   cancelRouteSelection,
@@ -28,6 +28,7 @@ import {
   searchToPick,
   toRouteCandidate,
 } from '../src/features/atlas/atlas-route-candidate.ts';
+import { loadHubDataset } from '../src/slots/adapters/station-explorer.tsx';
 
 const kansai = buildAtlasIndex(kansaiAtlasBundle);
 const kanto = buildAtlasIndex(kantoPreviewAtlasBundle);
@@ -128,13 +129,30 @@ function navigableLineIds(dataset: StationHubDataset): Set<SkId<'line'>> {
   return out;
 }
 
+it('names the complex of every hub dataset, and only complexes of the right atlas', async () => {
+  for (const hub of APP_HUBS) {
+    const dataset = await loadHubDataset(hub);
+    const ids = HUB_COMPLEX_IDS[hub];
+    expect(ids[0], hub).toBe(dataset?.complex.id);
+    const region = HUB_REGION[hub];
+    for (const id of ids) {
+      expect(hubForComplex(id)).toBe(hub);
+      const known = [kansai, kanto].filter((index) => index.complexes.has(id));
+      // Yokohama is a single station in the atlas; Nagoya, Sapporo and Hakata are outside it.
+      const expected =
+        region === null || hub === 'yokohama' ? [] : [region === 'kansai' ? kansai : kanto];
+      expect(known, id).toEqual(expected);
+    }
+  }
+}, 30_000);
+
 describe.each([
   ['umeda', umedaHubDataset, kansai],
   ['kyoto', kyotoHubDataset, kansai],
   ['shinjuku', shinjukuHubDataset, kanto],
 ] as const)('%s hub ↔ atlas ID alignment', (hub, dataset, index) => {
   it('uses the same complex ID and exactly the same member stations', () => {
-    expect(dataset.complex.id).toBe(HUB_COMPLEX_IDS[hub]);
+    expect(HUB_COMPLEX_IDS[hub]).toEqual([dataset.complex.id]);
     const complex = index.complexes.get(dataset.complex.id);
     expect(complex).toBeDefined();
     expect([...(complex?.stationIds ?? [])].sort()).toEqual([...dataset.complex.stationIds].sort());
