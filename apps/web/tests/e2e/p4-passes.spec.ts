@@ -146,6 +146,24 @@ test('compares a trip with the passes and never turns an unknown amount into 0',
   await shot(page, 'payback-unknown', '[data-comparison]', `[data-option="${JRP}"]`);
 });
 
+test('keeps the station list open after a quick look at the other field', async ({ page }) => {
+  await page.goto('/?module=journey&view=payback&lang=zh-CN');
+  await page.getByRole('button', { name: copy.trip.addRoute }).click();
+  const form = page.locator('[data-add-route]');
+  const from = form.getByRole('combobox', { name: copy.trip.from, exact: true });
+  const options = page.locator('[role="option"][data-kind="station"]');
+  await from.fill('大阪');
+  await expect(options.first()).toBeVisible();
+  // In one step, so that the return always comes before the list of the first visit would close.
+  await from.evaluate((input: HTMLInputElement) => {
+    input.blur();
+    input.focus();
+  });
+  await from.fill('京都');
+  await page.waitForTimeout(500);
+  await expect(options.filter({ hasText: '京都' }).first()).toBeVisible();
+});
+
 test('colours the map by the chosen pass @render', async ({ page }) => {
   await page.goto(`/?view=pass-map&pass=${LITE}&lang=zh-CN`);
   const panel = page.locator('[data-pass-map]');

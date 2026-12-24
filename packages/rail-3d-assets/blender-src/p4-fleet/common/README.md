@@ -6,7 +6,7 @@ Axes are glTF metres: +X towards car 1, +Y up, +Z right, rail top Y=0. L is −Z
 
 ## Making a train
 
-1. Copy the nearest series folder: `e235-000` (bench saloon, twin pantograph), `e235-1000` (moulded saloon, crew door, double deck) or `e233-0` (moulded saloon with coved ceiling, shared cab, single-arm pantograph, double deck with end rooms).
+1. Copy the nearest series folder: `e235-000` (bench saloon, twin pantograph), `e235-1000` (moulded saloon, crew door, double deck) or `e233-0` (moulded saloon with coved ceiling, shared cab, single-arm pantograph, double deck with end rooms). Do not copy the lamps of `e235-000`: it repeats an older model whose head and tail lamps are wrong. Measure lamps for every new train on photos with the head lamps lit and with the tail lamps lit.
 2. Collect sharp photos first: front, square side elevation, roof, bogie, cab, saloon, car end. Measure openings, stripes and equipment on the side elevation; use the published body length as the scale.
 3. Fill `spec.json` with `cars.mid` only and run build, audit and a 10-sample review. An ordinary intermediate car needs no Python.
 4. Write the signs and screens in `displays.json`, see [Screens](#screens).

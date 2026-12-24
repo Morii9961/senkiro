@@ -139,7 +139,29 @@
 - 通行密钥只有添加和登录，不能在界面里查看或删除。
 - 未登录时，带服务器的构建每次检查登录状态，浏览器控制台都会记一条 401。
 
-## 7. Open-Source & Honesty Self-Check
+## 7. 返修：「添加路线」的候选列表有时不出现
+
+**现象**：主控在 `6a6b65d` 上跑 `p4-passes.spec.ts` 的「compares a trip…」，第三程填「大阪」后等不到候选，4 次里失败 3 次。
+
+**原因**：`PlacePicker` 失去焦点 120 毫秒后才关列表，但焦点回来时没有取消这个定时器。上一次离开留下的定时器会把新打开的列表关掉。失败的 trace 里，「出发」在填「大阪」前约 114 毫秒失去焦点，列表打开后几毫秒就被关掉。只有第三程出错，是因为第一条路线要先加载线网，来回一趟不会这么快。机器越空闲，越容易失败。
+
+**真实用户也会遇到**：离开输入框后 120 毫秒内回来接着输入，就会打了字却没有候选。Route 页用的是同一个控件，也受影响。
+
+**修复**：焦点回来时取消定时器（`apps/web/src/features/route/PlacePicker.tsx`）。120 毫秒的缓冲保留。没有加长任何超时，也没有加重试，原用例一字未改。
+
+| 用例 | 修复前 | 修复后 |
+|---|---|---|
+| 原用例「compares a trip…」 | 16 次失败 2 次（另一轮 16 次全过） | 20 次全过 |
+| 新增浏览器用例「keeps the station list open…」 | 21 次全部失败（其中 16 次是忘了重新构建、误在旧构建上跑的） | 10 次全过 |
+| 新增组件测试 `tests/pass-profile/place-picker.test.tsx` | 失败 | 通过 |
+
+返修后在本工作树跑过：
+
+- `pnpm check` 退出 0。
+- `turbo run test --filter=@senkiro/web` 退出 0，416 条通过。
+- `playwright test bundle p4-passes route.spec p35v2-route p35v2-entry` **退出 1**：28 条通过，1 条失败。失败的是 `bundle.spec.ts` 的字形覆盖：300 字重缺「委」（U+59D4）。这个字来自 `5439be3` 加入的池袋来源标题（`packages/data-stations/src/ikebukuro/sources.ts:175`），返修没有增加文案。`fonts:check` 也因此退出 1。字体不在返修写区，没有重新生成。
+
+## 8. Open-Source & Honesty Self-Check
 
 - 没有写入真实账号、密钥或邮箱；测试邮箱用保留域名 `example.test`。
 - 新增依赖是 `@better-auth/passkey` 和 `@senkiro/sync-client`（工作区包）。
