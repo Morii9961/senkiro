@@ -84,7 +84,7 @@
 
 ### 3.1 连续构件（横断面轮廓）
 
-轮廓采用 `world-3d-motion/src/track-geometry/profiles.ts` 的 `Profile2`：`u` 是线路中心线右侧的米数，`v` 是高于轨面的米数，开口轮廓从左到右列点时法线朝上。唯一的数据源是 `blender-src/p4-underground-platform/sections.json`，GLB 里的直线段由它挤出，清单收同一份数据，测试核对两者一致。
+轮廓采用 `world-3d-motion/src/track-geometry/profiles.ts` 的 `Profile2`：`u` 是线路中心线右侧的米数，`v` 是高于轨面的米数，开口轮廓从左到右列点时法线朝上。唯一的数据源是 `blender-src/p4-underground-platform/sections.py`，GLB 里的直线段由它挤出，清单收同一份数据，测试核对两者一致。
 
 | 构件 | 坐标基准 | 说明 |
 |---|---|---|
