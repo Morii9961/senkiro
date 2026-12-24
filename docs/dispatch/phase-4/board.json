@@ -5,7 +5,7 @@
   "integration_branch": "integration/phase-4",
   "integration_worktree": "E:/SENKIRO/worktrees/integration-phase-4",
   "fork": "38ba910",
-  "updated_at": "2026-12-24T21:14:46+08:00",
+  "updated_at": "2026-12-24T21:29:39+08:00",
   "units": [
     {
       "id": "P4-W0-S1",
@@ -530,7 +530,7 @@
         "apps/web/tests/**"
       ],
       "status": "in_progress",
-      "note": "全屏跳转按钮改由 V3-W4-S2 做；通用跳转组件等 V3-W4 合流后再改；地区不新增",
+      "note": "第一阶段已合入 ee1ab3c，之后统一十三座的路线排序；通用跳转组件等 V3-W4 合流后再改",
       "session": "local_831d75de-c865-47ef-b89f-b3a4c49a490d",
       "launch": "da7881d"
     },
