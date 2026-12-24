@@ -196,7 +196,7 @@ const tohoSouth = area(
   [39.5, 86.5, 45, 99],
 );
 walk('subway-sapporo-corridor-west', nambokuHall, corridor);
-walk('subway-sapporo-corridor-east', corridor, tohoHall);
+walk('subway-sapporo-corridor-east', corridor, tohoHall, true, undefined, { ways: ['ramp'] });
 walk('subway-sapporo-toho-north', tohoHall, tohoNorthWay);
 
 /** The plan’s barrier-free route leads to the South Gates; only stairs lie behind the North Gates. */

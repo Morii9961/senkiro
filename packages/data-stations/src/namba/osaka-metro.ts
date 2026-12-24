@@ -205,7 +205,7 @@ const yotsubashiSouthHall = area(
   [-66, 31, -54, 40],
 );
 walk('sennichimae-east-slope', eastHall, slope);
-walk('midosuji-2-slope', slope, midosuji2);
+walk('midosuji-2-slope', slope, midosuji2, true, { ways: ['ramp'] });
 walk('sennichimae-transfer-hall', transferHall, sennichimaePlatform);
 walk('sennichimae-west-line-link', westHall, lineLink);
 

@@ -174,6 +174,11 @@ const hanshin12 = hanshin.area(
           ),
         ],
         platformDoors: hanshinDoors('2022-03-28', rope),
+        terminus: {
+          end: 'x-',
+          sourceIds: [hanshinArticle.id],
+          note: 'Bay track. The buffer is schematic.',
+        },
       },
     ],
   },

@@ -28,7 +28,7 @@ export const unconfirmedConnections = [
   {
     subject: 'JR難波駅 OCAT連絡通路の階（B1F と B2F）',
     reason:
-      'The passage leaves the subway concourse on B1F, slopes down and is printed B2F by the city where it meets the OCAT lift; the JR gate above it is printed B1F. A passage cannot change floor in the station model, so it stays on B1F and the JR gate floor is a separate “OCAT B1F” half a floor higher.',
+      'The passage leaves the subway concourse on B1F, slopes down and is printed B2F by the city where it meets the OCAT lift; the JR gate above it is printed B1F. No plan says where along the way the floor changes, so the whole passage stays on B1F and the JR gate floor is a separate “OCAT B1F” half a floor higher.',
     sourceIds: [cityMap.id, cityText.id],
   },
   {
