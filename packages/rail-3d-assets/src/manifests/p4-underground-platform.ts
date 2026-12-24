@@ -2076,6 +2076,7 @@ export const undergroundPlatformKit = {
   /** Dimensions without a published value. The report lists how each was read from photographs. */
   estimated: [
     'ceiling and vault heights, light slot width',
+    'inner diameter of the circular tunnel (outer 6.6 m is published)',
     'full-height door leaf and header heights',
     'distance from the platform edge to the screen doors',
     'track spacing 4.4 m of the double-track sections and the box tunnel clearances',
@@ -2088,6 +2089,25 @@ export const undergroundPlatformKit = {
       url: 'https://commons.wikimedia.org/wiki/Category:Metro_stations_in_Japan',
       license: 'CC0, CC BY and CC BY-SA; observation only',
       accessed: '2026-12-24',
+    },
+    {
+      title: 'MLIT barrier-free guideline for stations, 2025: tactile blocks at edges and doors',
+      url: 'https://www.mlit.go.jp/sogoseisaku/barrierfree/content/002028275.pdf',
+      license: 'facts only',
+      accessed: '2026-12-25',
+    },
+    {
+      title: 'Mitsubishi Denki Giho 84-10, 2010: half-height door, 1.3 m high, 2.0 m opening',
+      url: 'https://www.giho.mitsubishielectric.co.jp/giho/pdf/2010/1010153.pdf',
+      license: 'facts only',
+      accessed: '2026-12-25',
+    },
+    {
+      title:
+        'QuizKnock at the Tokyo Metro Museum: single-track shield tunnel, 6.6 m outer diameter',
+      url: 'https://web.quizknock.com/chikahaku-repo',
+      license: 'facts only',
+      accessed: '2026-12-25',
     },
   ],
 } as const satisfies {
