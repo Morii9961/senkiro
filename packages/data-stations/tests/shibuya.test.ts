@@ -545,7 +545,10 @@ describe('Shibuya Station', () => {
       }
     }
     for (const { ordinal } of data.levels) {
-      expect(floorLayout(data, ordinal, data.planNorth)?.blocks.length).toBeGreaterThan(0);
+      const blocks = floorLayout(data, ordinal, data.planNorth)?.blocks.length ?? 0;
+      expect(blocks).toBeGreaterThan(0);
+      // The street floor has twenty exits; more than a few panels would make the 2D plan unreadable.
+      expect(blocks).toBeLessThanOrEqual(ordinal === 0 ? 1 : 4);
     }
     const facilities = [...data.places, ...data.links];
     for (const locale of ['zh', 'ja', 'en'] as const) {

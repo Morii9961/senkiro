@@ -1,5 +1,6 @@
 import type { FareZone, LocalizedNames, StationPlace } from '@senkiro/contracts';
 import { names, type Point } from '../hub-kit/hub-builder.ts';
+import type { Bounds } from '../hub-kit/parts.ts';
 import { goodStream, metroMap, sector, tokyuMap } from './sources.ts';
 import {
   eastPlaza,
@@ -17,7 +18,7 @@ import {
  * contract has no link for that (see unconfirmed.ts). The two floors still meet through B1F.
  */
 export const underground = sector([tokyuMap.id, metroMap.id, goodStream.id]);
-const { area, bank, entrance, exit, lift, walk } = underground;
+const { area, bank, entrance, lift, walk } = underground;
 const unpaid = 'unpaid' satisfies FareZone;
 
 const up = { kind: 'escalator', direction: 'forward' } as const;
@@ -330,61 +331,90 @@ bank(
 const exitName = (code: string) => names(`${code}出口`, `Exit ${code}`, `${code} 出口`);
 const liftName = (code: string) => names(`エレベーター${code}`, `Lift ${code}`, `${code} 号电梯`);
 
+/**
+ * Street slabs around the exits, drawn wide enough to keep 1F in one panel of the 2D plan. Their size says
+ * nothing about the pavement, and no two of them are linked: no source describes the streets between them.
+ */
+const pavements = {
+  a0: [-131, -3, -119, 3],
+  a1: [-115, -1, -106, 16],
+  a2: [-109, -17, -93, -12],
+  a3: [-88, -17, -73, -10],
+  a4: [-74, -1, -66, 12],
+  a6: [-58, -20, -50, -9],
+  a7: [-36, -14, -28, -9],
+  b1: [41, -61, 49, -48],
+  b2: [12, -16, 22, -11],
+  b3: [27, -12, 47, -6],
+  b4: [27, 19, 48, 25],
+  c1: [35, 95, 57, 101],
+  c2: [12, 88, 30, 120],
+  c3: [19, 65, 27, 83],
+} satisfies Record<string, Bounds>;
+
 /** Numbered exits with a patch of street of their own. */
 const [b1f, b3f, street] = ['B1F', 'B3F', '1F'] as const;
-exit('tokyu-exit-a0', b1fWest, [b1f, street], exitName('A0'), [-127, 0], {
+const exit = (
+  code: keyof typeof pavements,
+  below: StationPlace,
+  low: 'B1F' | 'B3F',
+  at: Point,
+  stairs: Parameters<typeof underground.exit>[5],
+) =>
+  underground.exit(
+    `tokyu-exit-${code}`,
+    below,
+    [low, street],
+    exitName(code.toUpperCase()),
+    at,
+    stairs,
+    undefined,
+    pavements[code],
+  );
+exit('a0', b1fWest, b1f, [-127, 0], {
   at: [-128, 6],
   flights: ['stairs', up].map((flight) => ({
     ...(typeof flight === 'string' ? { kind: 'stairs' as const } : flight),
     hoursNote: 'Weekdays 4:35–0:45, weekends and holidays 4:35–0:35.',
   })),
 });
-exit('tokyu-exit-a1', b1fWest, [b1f, street], exitName('A1'), [-110, 13], { at: [-112, 7] });
-exit('tokyu-exit-a2', b1fA2, [b1f, street], exitName('A2'), [-105, -14], { at: [-107, -8] });
-exit('tokyu-exit-a3', b1fWest, [b1f, street], exitName('A3'), [-84, -14], { at: [-85.5, -8.5] });
-exit('tokyu-exit-a4', b1fWest, [b1f, street], exitName('A4'), [-70, 3], { at: [-67, 3.5] });
-exit('tokyu-exit-a6', b1fA6, [b1f, street], exitName('A6'), [-54, -18], {
+exit('a1', b1fWest, b1f, [-110, 13], { at: [-112, 7] });
+exit('a2', b1fA2, b1f, [-105, -14], { at: [-107, -8] });
+exit('a3', b1fWest, b1f, [-84, -14], { at: [-85.5, -8.5] });
+exit('a4', b1fWest, b1f, [-70, 3], { at: [-67, 3.5] });
+exit('a6', b1fA6, b1f, [-54, -18], {
   at: [-56, -13],
   flights: [{ kind: 'stairs', note: 'The plan draws three mouths under one number.' }],
 });
-exit('tokyu-exit-a7', shibuchika, [b1f, street], exitName('A7'), [-32, -12], {
+exit('a7', shibuchika, b1f, [-32, -12], {
   at: [-34, -5.5],
   flights: [{ kind: 'stairs', note: 'The plan draws two mouths under one number.' }],
 });
-exit('tokyu-exit-b1', b3fNorth, [b3f, street], exitName('B1'), [45, -58], {
+exit('b1', b3fNorth, b3f, [45, -58], {
   at: [44, -52],
   flights: ['stairs', up],
 });
-exit('tokyu-exit-b2', b1fB2, [b1f, street], exitName('B2'), [17, -13], {
+exit('b2', b1fB2, b1f, [17, -13], {
   at: [15.5, -0.5],
   flights: ['stairs', up],
 });
-exit('tokyu-exit-b3', b1fB3, [b1f, street], exitName('B3'), [44, -9], {
+exit('b3', b1fB3, b1f, [44, -9], {
   at: [42.7, -1],
   flights: ['stairs', up],
 });
-exit('tokyu-exit-b4', b1fB3, [b1f, street], exitName('B4'), [44.5, 22], { at: [43, 14.5] });
-exit('tokyu-exit-c1', routePassage, [b3f, street], exitName('C1'), [54, 98], {
+exit('b4', b1fB3, b1f, [44.5, 22], { at: [43, 14.5] });
+exit('c1', routePassage, b3f, [54, 98], {
   at: [48.5, 98],
   flights: ['stairs', 'escalator'],
 });
-exit('tokyu-exit-c3', routePassage, [b3f, street], exitName('C3'), [23, 74], { at: [21.3, 77] });
-export const c2Street = exit(
-  'tokyu-exit-c2',
-  routePassage,
-  [b3f, street],
-  exitName('C2'),
-  [20, 104.5],
-  {
-    at: [19.5, 100],
-    flights: (['stairs', 'escalator'] as const).map((kind) => ({
-      kind,
-      hoursNote: 'First train to last train.',
-    })),
-  },
-  undefined,
-  [12, 96, 30, 120],
-);
+exit('c3', routePassage, b3f, [23, 74], { at: [21.3, 77] });
+export const c2Street = exit('c2', routePassage, b3f, [20, 104.5], {
+  at: [19.5, 100],
+  flights: (['stairs', 'escalator'] as const).map((kind) => ({
+    kind,
+    hoursNote: 'First train to last train.',
+  })),
+});
 
 /** Numbered exits on a street that a gate or another exit opens onto as well. */
 function sharedExit(
@@ -423,7 +453,13 @@ sharedExit('B6', b1fEastExit, eastPlaza, [0, 46], [0, 40], [0, 43], ['stairs', '
 sharedExit('B7', b1fEastExit, eastPlaza, [0, 14], [0, 20], [0, 17], ['stairs', 'escalator']);
 
 /** Street patches of the lifts that are not beside a numbered exit. */
-function liftHead(slug: string, code: string, floor: '1F' | '2F', [x, z]: Point) {
+function liftHead(
+  slug: string,
+  code: string,
+  floor: '1F' | '2F',
+  [x, z]: Point,
+  bounds: Bounds = [x - 1.5, z - 1.5, x + 3.5, z + 1.5],
+) {
   const patch = area(
     `${slug}-head`,
     floor,
@@ -434,7 +470,7 @@ function liftHead(slug: string, code: string, floor: '1F' | '2F', [x, z]: Point)
       `${floor} landing of lift ${code}`,
       `${code} 号电梯 ${floor} 门前`,
     ),
-    [x - 1.5, z - 1.5, x + 3.5, z + 1.5],
+    bounds,
   );
   entrance(
     `${slug}-exit`,
@@ -484,7 +520,7 @@ lift('tokyu-lift-20b', liftName('20b'), [
 const lift20a: Point = [44, -41];
 lift('tokyu-lift-20a', liftName('20a'), [
   [b3fNorth, 'B3F', lift20a],
-  [liftHead('tokyu-lift-20a', '20a', '1F', lift20a), '1F', lift20a],
+  [liftHead('tokyu-lift-20a', '20a', '1F', lift20a, [41, -43, 48, -17]), '1F', lift20a],
 ]);
 lift(
   'tokyu-lift-21',
@@ -523,7 +559,7 @@ lift(
   liftName('31'),
   [
     [routePassage, 'B3F', lift31],
-    [liftHead('tokyu-lift-31', '31', '2F', lift31), '2F', lift31],
+    [liftHead('tokyu-lift-31', '31', '2F', lift31, [35, 105, 54, 110]), '2F', lift31],
   ],
   { note: `${labelB2F} The upper stop is 2F; a stop at the street is not stated.` },
 );
