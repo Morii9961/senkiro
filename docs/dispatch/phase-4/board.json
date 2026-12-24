@@ -5,7 +5,7 @@
   "integration_branch": "integration/phase-4",
   "integration_worktree": "E:/SENKIRO/worktrees/integration-phase-4",
   "fork": "38ba910",
-  "updated_at": "2026-12-25T07:43:05+08:00",
+  "updated_at": "2026-12-25T07:48:46+08:00",
   "units": [
     {
       "id": "P4-W0-S1",
@@ -279,11 +279,11 @@
         "packages/rail-3d-assets/tests/p4-fleet-spec.test.ts"
       ],
       "status": "merged",
-      "note": "灯组与前面方向幕比例已改；侧面方向幕高度 0.115 改 0.125 米，施工中",
+      "note": "灯组与前面、侧面方向幕比例都已改；侧面外框圆角等余下不符正在逐项清点",
       "launch": "e74c274",
       "session": "local_c5e179cc-bdba-4ff5-8ddd-edb2e6724feb",
-      "head": "f2b7f06",
-      "merge": "91337b9"
+      "head": "7e1fe2c",
+      "merge": "dbbdd94"
     },
     {
       "id": "P4-S5-B",
