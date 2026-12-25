@@ -51,6 +51,13 @@ const withoutLift = new Set([
   'tokyu-exit-c3',
 ]);
 
+/** Ways between B2F and B3F that are neither stairs nor a lift. */
+const slopes: readonly string[] = [
+  'tokyu-slope-west-ramp',
+  'tokyu-slope-west-walkway',
+  'tokyu-slope-east-ramp',
+];
+
 describe('Shibuya Station', () => {
   it('validates both package exports and the four-operator registry', () => {
     expect(barrelHub).toBe(shibuyaHub);
@@ -622,8 +629,10 @@ describe('Shibuya Station', () => {
             expect(['unpaid', from.fareZone, to.fareZone], label).toContain(b.fareZone);
             if (mode === 'step_free') {
               expect(edge.stepFree, label).not.toBe(false);
-              if (a.levelId !== b.levelId) {
-                expect(edge.kind, label).toBe('elevator');
+              if (a.levelId !== b.levelId && edge.kind !== 'elevator') {
+                // The slopes between B2F and B3F are the only other way, and they stay flagged.
+                expect(slopes, label).toContain(short(edge.id));
+                expect(result.unconfirmedStepFreeCount, label).toBeGreaterThan(0);
               }
             }
             at = b.id;
@@ -669,6 +678,53 @@ describe('Shibuya Station', () => {
         }
       }
     }
+  });
+
+  it('models the slopes between B2F and B3F outside the gates, without calling them step-free', () => {
+    expect(
+      slopes.map((slug) => {
+        const link = data.links.find(({ id }) => short(id) === slug);
+        const ends = [link?.fromPlaceId, link?.toPlaceId].map(
+          (id) =>
+            data.places
+              .find((place) => place.id === id)
+              ?.levelId.split(':')
+              .at(-1) ?? null,
+        );
+        return [
+          slug,
+          link?.kind,
+          link?.ways,
+          link?.hasSteps,
+          link?.stepFree,
+          link?.direction,
+          ends,
+        ];
+      }),
+    ).toEqual([
+      ['tokyu-slope-west-ramp', 'passage', ['ramp'], false, null, 'both', ['b3f', 'b2f']],
+      // The arrow on the plan points up.
+      [
+        'tokyu-slope-west-walkway',
+        'passage',
+        ['moving_walkway'],
+        false,
+        null,
+        'forward',
+        ['b3f', 'b2f'],
+      ],
+      ['tokyu-slope-east-ramp', 'passage', ['ramp'], false, null, 'both', ['b3f', 'b2f']],
+    ]);
+    // On foot the slope is the direct way between the two floors.
+    const down = routesFrom('tokyu-exit-b5', 'standard')('tokyu-dogenzaka-hall');
+    expect(down.steps.map(({ linkId }) => short(linkId))).toContain('tokyu-slope-west-ramp');
+  });
+
+  it('prefers a confirmed lift route to a slope, also from the Ginza to the Den-en-toshi Line', () => {
+    const route = routesFrom('tokyo-metro-ginza-platform-1-2', 'step_free')('tokyu-platform-1-2');
+    expect(route.unconfirmedStepFreeCount).toBe(0);
+    const used = route.steps.map(({ linkId }) => short(linkId));
+    expect(slopes.filter((slug) => used.includes(slug))).toEqual([]);
   });
 
   it('flags the step-free changes that cross a street no operator calls level', () => {

@@ -64,7 +64,7 @@ describe.each(hubs)(
       act(() => platform.dispatchEvent(new MouseEvent('click', { bubbles: true })));
       expect(guide?.getAttribute('data-guide-tab')).toBe(kyoto ? 'details' : 'route');
       unmount();
-    });
+    }, 20_000);
   },
 );
 

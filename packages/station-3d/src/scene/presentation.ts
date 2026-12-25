@@ -1,4 +1,4 @@
-import type { Locale, StationHubDataset } from '@senkiro/contracts';
+import type { Locale, SkId, StationHubDataset } from '@senkiro/contracts';
 import { nameText } from '../i18n.ts';
 import { floorLabel } from '../plan2d/layout.ts';
 
@@ -23,6 +23,11 @@ export interface StationPresentation {
     | { north: 'up' | 'left'; polar: number; azimuth: number }
     | { north: 'up' | 'left'; vector: readonly [number, number, number] }
     | null;
+  /**
+   * Stations that share the model with a bigger one. Opened with a place of one of these
+   * picked (a link from the atlas, a refresh), the view starts on those stations.
+   */
+  openOnStations: readonly SkId<'station'>[];
   /** Station names float above the station's whole footprint, without line chips (Lab C). */
   stationLabelsOverFootprint: boolean;
   /** Floor buttons and titles use each level's own localized name instead of the shared label. */
@@ -38,6 +43,7 @@ export const DEFAULT_PRESENTATION: StationPresentation = {
   explode: { step: 7.5 },
   explodedByDefault: true,
   home: null,
+  openOnStations: [],
   stationLabelsOverFootprint: false,
   localizedFloorNames: false,
   detailsOnSelect: false,
@@ -67,6 +73,15 @@ const PRESENTATIONS: Readonly<Record<string, Partial<StationPresentation>>> = {
     explodedByDefault: false,
     home: { north: 'left', polar: 1.1, azimuth: -0.36 },
     stationLabelsOverFootprint: true,
+  },
+  // Yokohama: the derived camera follows the largest floor, and the schematic areas of B1F and
+  // 1F are close enough to swap; this pins the south-west view its review settled on.
+  'sk:complex:kanto:yokohama': {
+    home: { north: 'up', vector: [-0.805, 0.465, 0.369] },
+  },
+  // Tokyo and Otemachi are two complexes in the atlas and one model here.
+  'sk:complex:kanto:tokyo': {
+    openOnStations: ['sk:station:kanto:tokyo-metro-otemachi', 'sk:station:kanto:toei-otemachi'],
   },
 };
 

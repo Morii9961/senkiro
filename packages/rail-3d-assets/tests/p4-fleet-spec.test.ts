@@ -26,10 +26,20 @@ interface Material {
   clearcoat?: number;
   clearcoatRoughness?: number;
 }
+interface Sign {
+  w: number;
+  h: number;
+  case?: [number, number, number];
+  material?: string;
+}
 interface Spec {
   series: string;
   materials?: Record<string, Material>;
-  defaults: { body: { rear: number }; doors?: { leaf: number; kind: string } };
+  defaults: {
+    body: { rear: number };
+    doors?: { leaf: number; kind: string };
+    sideSign?: Sign | Sign[];
+  };
   cars: Record<string, Car>;
 }
 
@@ -142,6 +152,22 @@ describe('P4 fleet template', () => {
   )) {
     const displays = JSON.parse(text(`${folder}/displays.json`)) as Displays;
     const screens = Object.entries(displays.screens);
+
+    it(`${folder} side signs in a case have square dots`, () => {
+      const { sideSign = [] } = (JSON.parse(text(`${folder}/spec.json`)) as Spec).defaults;
+      for (const sign of [sideSign].flat()) {
+        const screen = screens.find(
+          ([, { material }]) => material === (sign.material ?? 'side_led'),
+        );
+        const dots = screen?.[1].dots;
+        if (!sign.case || !dots) {
+          continue;
+        }
+        expect(Math.abs((sign.w * dots[1]) / (sign.h * dots[0]) - 1)).toBeLessThan(0.02);
+        expect(sign.w).toBeLessThan(sign.case[0]);
+        expect(sign.h).toBeLessThan(sign.case[1]);
+      }
+    });
 
     it(`${folder} display frames all name their photos`, () => {
       expect(displays.series).toBe(folder);

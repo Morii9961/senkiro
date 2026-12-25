@@ -186,7 +186,9 @@ bank(
   ['stairs'],
 );
 // Exit 3 has a ramp beside its stairs; the transfer guide uses it between JR, Keikyu and the subway.
-walk('subway-exit-3-south-passage', southUnderpass, southPassage);
+walk('subway-exit-3-south-passage', southUnderpass, southPassage, true, {
+  ways: ['steps', 'ramp'],
+});
 
 bank(
   'subway-exit-7-side',

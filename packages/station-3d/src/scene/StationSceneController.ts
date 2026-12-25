@@ -38,6 +38,7 @@ import { buildEdges, edgeColor } from './edges.ts';
 import { buildStationInstances, type SceneLayer, type StationInstance } from './geometry.ts';
 import { StationLabels } from './labels.ts';
 import { architecturalMaterial, contactMaterial } from './materials.ts';
+import { presentationOf } from './presentation.ts';
 import { buildRoutePoints, routeMeshes, routeSegments } from './route3d.ts';
 
 interface SceneOptions {
@@ -152,6 +153,8 @@ export class StationSceneController {
   private route: StationRouteFound | null = null;
   private routeOwners = new Set<StationSelectionId>();
   private focusedStep: number | undefined;
+  /** True until the first frame of a dataset: only then may the selection place the camera. */
+  private opening = false;
   private stepLevels: ReadonlySet<number> | null = null;
   private theme: StationTheme = 'light';
   private locale: Locale = 'ja';
@@ -256,6 +259,7 @@ export class StationSceneController {
       this.routeOwners.clear();
       this.stepLevels = null;
       this.focusedStep = undefined;
+      this.opening = true;
     }
     this.dataset = dataset;
     this.updateLabel();
@@ -290,6 +294,9 @@ export class StationSceneController {
     }
     this.selection = id;
     this.paint();
+    if (this.openingExtent()) {
+      this.refit();
+    }
   }
 
   setRoute(route: StationRouteFound | null): void {
@@ -385,6 +392,27 @@ export class StationSceneController {
     this.atHome = false;
     const box = new Box3().setFromPoints([anchor]);
     this.transition(focusPose(box, this.aspect, this.currentPose()));
+  }
+
+  /** A hub opened at one of its smaller stations starts on that station, not on the whole. */
+  private openingExtent() {
+    const dataset = this.dataset;
+    if (!this.opening || !dataset) {
+      return null;
+    }
+    const near = new Set<string>(presentationOf(dataset).openOnStations);
+    const inside = (place: StationHubDataset['places'][number]) =>
+      place.stationId !== null && near.has(place.stationId);
+    const picked = dataset.places.find(({ id }) => id === this.selection);
+    if (!picked || !inside(picked)) {
+      return null;
+    }
+    const places = dataset.places.filter(inside);
+    const extent = sceneExtent(
+      { ...dataset, places },
+      { activeLevel: this.activeLevel, exploded: this.exploded },
+    );
+    return extent.length ? extent : null;
   }
 
   zoomBy(factor: number): void {
@@ -745,6 +773,7 @@ export class StationSceneController {
       );
     }
     this.framesRendered += 1;
+    this.opening = false;
     this.frame = null;
     this.options.onFrame?.(this.getStats());
     if (this.focus) {
@@ -801,7 +830,11 @@ export class StationSceneController {
     if (!this.controls || !this.dataset) {
       return;
     }
-    const next = refitPose(this.currentPose(), this.extent, this.aspect);
+    const opening = this.openingExtent();
+    if (opening) {
+      this.atHome = false;
+    }
+    const next = refitPose(this.currentPose(), opening ?? this.extent, this.aspect);
     this.homeZoom = next.zoom;
     // Also move synchronously until the first frame, before the initial layout is visible.
     if (this.framesRendered === 0) {

@@ -23,6 +23,8 @@ interface DetailsProps {
   onFrom?: (() => void) | undefined;
   onTo?: (() => void) | undefined;
   onNavigateExternalLine?: ((id: SkId<'line'>) => void) | undefined;
+  /** Lines the host can open; the others show their name only. */
+  isExternalLine?: ((id: SkId<'line'>) => boolean) | undefined;
   /** Derived transfers from the selected platform (route search, schematic). */
   transfers?: readonly PlatformTransfer[] | undefined;
   onSelectFacility?: ((id: SkId<'place'>) => void) | undefined;
@@ -109,6 +111,7 @@ export function StationDetails({
   onFrom,
   onTo,
   onNavigateExternalLine,
+  isExternalLine = () => true,
   transfers = [],
   onSelectFacility,
 }: DetailsProps) {
@@ -256,7 +259,7 @@ export function StationDetails({
                     const lineName = line ? nameText(line.names, locale) : null;
                     return (
                       <div key={`${railLineId}-${towards.ja}-${towards.en}`}>
-                        {lineName && onNavigateExternalLine ? (
+                        {lineName && onNavigateExternalLine && isExternalLine(railLineId) ? (
                           <button
                             type="button"
                             onClick={() => onNavigateExternalLine(railLineId)}

@@ -45,13 +45,13 @@ export const unconfirmedConnections = [
   {
     subject: '地下2階〜地下3階のスロープと動く歩道',
     reason:
-      'The Tokyu plan draws a slope on each side of the paid hall between the Miyamasuzaka Central Gate and the Hikarie Gates, with a moving walkway on the western one. The contract has no link that changes floors without a stair, an escalator or a lift, so these ways are not modelled. Public routes between the two floors go over B1F or the street instead.',
+      'The Tokyu plan draws a slope on each side of the paid hall between the Miyamasuzaka Central Gate and the Hikarie Gates, with a moving walkway on the western one whose arrow points up to B2F. No source gives a gradient or running hours, and the plan’s step-free line uses the lifts, so all three ways have an unknown step-free state. Their ends are schematic.',
     sourceIds: [tokyuMap.id, wheelchairGuide.id],
   },
   {
     subject: 'エレベーター23・31・32の地下側の階',
     reason:
-      'The Tokyu plan prints B2F as the lower stop of these lifts but draws them on the floor that it calls B3F at the Hikarie Gates. The slope between the two explains the label. The model puts all three stops on B3F.',
+      'The Tokyu plan prints B2F as the lower stop of these lifts but draws them on the floor that it calls B3F at the Hikarie Gates. The floor slopes from B2F down to the gates, which explains the label. The model puts all three stops on B3F.',
     sourceIds: [tokyuMap.id, wheelchairGuide.id],
   },
   {

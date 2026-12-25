@@ -157,8 +157,12 @@ const northEastPlazaB = passages.area(
 );
 
 // The guide sends wheelchair users along ramps on the whole Keikyu Passage, about 90 m of it sloping.
-passages.walk('south-passage-keikyu-passage', southPassage, keikyuPassage);
-passages.walk('keikyu-passage-central-passage', keikyuPassage, centralPassage);
+passages.walk('south-passage-keikyu-passage', southPassage, keikyuPassage, true, {
+  ways: ['ramp'],
+});
+passages.walk('keikyu-passage-central-passage', keikyuPassage, centralPassage, true, {
+  ways: ['ramp'],
+});
 passages.walk('north-passage-north-east-passage', northPassage, northEastPassage);
 passages.walk(
   'central-passage-cial-floor',

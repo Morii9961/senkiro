@@ -9,6 +9,7 @@ import { type AppRegion, HUB_REGION } from '@senkiro/contracts';
 import { lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useAppSearch, useUpdateSearch } from '../../app/hooks.ts';
+import { hubOpening } from '../../data/hubs.ts';
 import { SlotBoundary, useShellSlots } from '../../slots/slots.tsx';
 import { useShellUi } from '../../state/ui-store.ts';
 import { AtlasCandidateList } from './AtlasCandidateList.tsx';
@@ -105,6 +106,7 @@ export function AtlasMapLayer({ region }: { region: AppRegion }) {
       update({
         region: HUB_REGION[pick.hub] ?? region,
         hub: pick.hub,
+        ...hubOpening(pick.id),
         complex: pick.id,
         station: undefined,
         line: undefined,

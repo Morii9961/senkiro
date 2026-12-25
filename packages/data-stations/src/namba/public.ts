@@ -133,7 +133,7 @@ walk(
   westConcourse,
   ocatPassage,
   true,
-  {},
+  { ways: ['ramp', 'moving_walkway'] },
   'A long slope with a moving walkway beside it. The city prints B1F at this end and B2F at the west end; the whole passage is drawn on B1F.',
 );
 
