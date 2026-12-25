@@ -379,5 +379,47 @@
     "size": [1600, 1000],
     "exposure": 0.7,
     "ends": 0
+  },
+  "75-lamps-head": {
+    "cars": {
+      "lead": 0
+    },
+    "eye": [18.5, 2.75, 0],
+    "look": [9.5, 3.24, 0],
+    "lens": 108,
+    "size": [1920, 760],
+    "exposure": -0.4
+  },
+  "76-lamps-tail": {
+    "cars": {
+      "lead": 0
+    },
+    "eye": [18.5, 2.75, 0],
+    "look": [9.5, 3.24, 0],
+    "lens": 108,
+    "size": [1920, 760],
+    "exposure": -0.4,
+    "rear": true
+  },
+  "77-lamp-close": {
+    "cars": {
+      "lead": 0
+    },
+    "eye": [14.2, 2.55, 3.0],
+    "look": [9.5, 3.3, 0.84],
+    "lens": 330,
+    "size": [1600, 1200],
+    "exposure": -0.6
+  },
+  "78-lamp-close-rear": {
+    "cars": {
+      "lead": 0
+    },
+    "eye": [14.2, 2.55, 3.0],
+    "look": [9.5, 3.3, 0.84],
+    "lens": 330,
+    "size": [1600, 1200],
+    "exposure": -0.2,
+    "rear": true
   }
 }

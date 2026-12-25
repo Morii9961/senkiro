@@ -213,6 +213,16 @@
       "metallic": 0.25,
       "roughness": 0.72
     },
+    "lamp_plate": {
+      "color": "33434a",
+      "metallic": 0.1,
+      "roughness": 0.5
+    },
+    "head_dark": {
+      "color": "b9bd92",
+      "metallic": 0.1,
+      "roughness": 0.18
+    },
     "tail": {
       "color": "2a0506",
       "metallic": 0.1,
@@ -351,6 +361,19 @@
       "metallic": 0,
       "roughness": 0.5,
       "texture": true
+    },
+    "head": {
+      "unlit": "b9bd92"
+    },
+    "sign_case": {
+      "color": "2b373a",
+      "metallic": 0,
+      "roughness": 0.5
+    },
+    "sign_sill": {
+      "color": "42514f",
+      "metallic": 0,
+      "roughness": 0.5
     },
     "service_id": {
       "texture": false
@@ -1117,16 +1140,24 @@
           "top": 1.05
         },
         "lamps": {
-          "y": 3.31,
-          "z": 0.94,
-          "tailZ": 0.67,
-          "tail": [0.08, 0.115]
+          "y": 3.3,
+          "z": 0.933,
+          "r": 0.066,
+          "depth": 0.062,
+          "pitch": 0.0186,
+          "bead": 0.0091,
+          "tailZ": 0.685,
+          "tail": [0.101, 0.138],
+          "tailGrid": [7, 10]
         },
         "display": {
-          "y": 3.31,
-          "case": [1.57, 0.26],
-          "w": 1.16,
-          "h": 0.195
+          "y": 3.3,
+          "w": 1.148,
+          "h": 0.1913,
+          "case": [1.55, 0.24],
+          "caseY": 3.273,
+          "caseTop": [1.2, 0.017],
+          "sill": 0.034
         },
         "setNumber": {
           "y": 2.39,
