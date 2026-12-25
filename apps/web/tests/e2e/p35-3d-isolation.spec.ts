@@ -120,8 +120,8 @@ async function expectNoRide(page: Page) {
 
 async function expectUnknownStepFree(page: Page) {
   await visitInApp(page, unknownExit);
-  await expect(page.locator(`[data-shinjuku-exit-blocked="${eastExit}"]`)).toBeVisible();
-  await expect(page.locator(`[data-shinjuku-street-exit="${eastExit}"]`)).toHaveCount(0);
+  await expect(page.locator(`[data-hub-exit-blocked="${eastExit}"]`)).toBeVisible();
+  await expect(page.locator(`[data-hub-street-exit="${eastExit}"]`)).toHaveCount(0);
   expect(new URL(page.url()).searchParams.get('stepFree')).toBe('true');
 }
 

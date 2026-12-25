@@ -9,10 +9,10 @@ import { StationExplorer } from '@senkiro/station-3d';
 import { use, useCallback, useEffect, useState } from 'react';
 import { useAppSearch, useUpdateSearch } from '../../app/hooks.ts';
 import {
-  getVerifiedShinjukuExit,
-  SHINJUKU_PLATFORM_13_14_ID,
-  TOKYO_CORE_SANDBOX_CORRIDOR_ID,
-  TOKYO_CORE_SANDBOX_SCENE_VERSION,
+  buildHubWorldSearchPatch,
+  getHubWorldBridge,
+  isHubPlaceEligibleForWorld,
+  resolveHubWorldBridgeTarget,
 } from '../../features/rail-3d/coverage.ts';
 import { useRail3dStore } from '../../features/rail-3d/rail-3d-store.ts';
 import { captureAtlasReturnSnapshot } from '../../features/rail-3d/return-snapshot.ts';
@@ -44,8 +44,9 @@ function HubStationExplorerBridge({
 }: StationExplorerSlotProps & { pending: TrackedPromise<StationHubDataset> }) {
   const search = useAppSearch();
   const update = useUpdateSearch();
+  const bridge = getHubWorldBridge(hub);
   const [startFullscreen] = useState(
-    () => hub === 'shinjuku' && useRail3dStore.getState().openStationFullscreen,
+    () => bridge !== null && useRail3dStore.getState().openStationFullscreen,
   );
 
   useEffect(() => {
@@ -58,43 +59,23 @@ function HubStationExplorerBridge({
   }, [startFullscreen]);
 
   const canEnterPlatform3d = useCallback(
-    (place: StationPlace): boolean => {
-      if (hub !== 'shinjuku') {
-        return false;
-      }
-      if (place.id === SHINJUKU_PLATFORM_13_14_ID) {
-        return true;
-      }
-      const exit = getVerifiedShinjukuExit(place.id);
-      if (exit === null) {
-        return false;
-      }
-      return !(stepFree && !exit.eligibleForStepFreeMode);
-    },
+    (place: StationPlace): boolean => isHubPlaceEligibleForWorld(hub, place.id, stepFree),
     [hub, stepFree],
   );
 
   const onEnterPlatform3d = useCallback(
     (placeId: string) => {
+      const target = resolveHubWorldBridgeTarget(hub, placeId);
+      if (target === null) {
+        return;
+      }
       if (useRail3dStore.getState().returnSnapshot === null) {
         captureAtlasReturnSnapshot(search);
       }
       useRail3dStore.getState().setStationFullscreenActive(false);
-      update({
-        region: 'kanto',
-        module: 'atlas',
-        corridor: TOKYO_CORE_SANDBOX_CORRIDOR_ID,
-        sceneVersion: TOKYO_CORE_SANDBOX_SCENE_VERSION,
-        camera: placeId === SHINJUKU_PLATFORM_13_14_ID ? 'platform_side' : undefined,
-        hub: undefined,
-        level: undefined,
-        selection: undefined,
-        hubFrom: undefined,
-        hubTo: undefined,
-        trackNumber: undefined,
-      });
+      update(buildHubWorldSearchPatch(target));
     },
-    [search, update],
+    [hub, search, update],
   );
 
   const dataset =
@@ -118,11 +99,11 @@ function HubStationExplorerBridge({
       routeToId={routeToId ?? null}
       defaultFullscreen={startFullscreen}
       onFullscreenChange={(active) => useRail3dStore.getState().setStationFullscreenActive(active)}
-      {...(hub === 'shinjuku'
+      {...(bridge !== null
         ? {
             onEnterPlatform3d,
             canEnterPlatform3d,
-            platform3dDefaultPlaceId: SHINJUKU_PLATFORM_13_14_ID,
+            platform3dDefaultPlaceId: bridge.defaultPlatformPlaceId,
           }
         : {})}
     />

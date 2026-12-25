@@ -1,10 +1,10 @@
 # Dispatch Report — P4-S6-F 新枢纽接入网页，站内 3D 与实景互跳
 
-- **Status**: `READY_FOR_MERGE`（通用跳转组件除外，等 V3-W4 合流）
+- **Status**: `READY_FOR_MERGE`
 - **Branch**: `claude/p4-hubs-wiring-4e5756`
-- **Base Commit**: `08c8528`
+- **Base Commit**: `08c8528`（收尾阶段已同步合入 `integration/phase-4` 的 `0be377a`，含 P3.5-3D-V3-W4）
 - **Head Commit**: 本报告所在提交
-- **Model Used**: Claude Opus 5.6
+- **Model Used**: Claude Opus 5.6（收尾阶段：Gemini 4）
 - **日期**: 2026-12-24 至 2026-12-25
 
 ## 1. 交付情况
@@ -14,7 +14,7 @@
 | 1 契约 | 完成 | 只加可选字段，M1 已合入（`ee1ab3c`） |
 | 2 登记 | 完成 | 十座按需加载、各自分块；生成器、预览、截图脚本都已列入 |
 | 3 入口 | 完成 | 按地区分组、可收起，当前地区在前，另有「其他城市」；横滨从车站百科进入 |
-| 4 通用跳转组件 | **未做** | 主控定为等 V3-W4 合入集成线后再做 |
+| 4 通用跳转组件 | 完成 | 合入 `0be377a` 后以数据驱动的 `HUB_WORLD_BRIDGES` + `HubWorldBridge` 取代写死的 `ShinjukuTrackBridge` |
 | 5 全屏 | 不属本单 | V3-W4-S2 |
 | 6 默认全部楼层、横滨镜头 | 完成 | 横滨登记了固定镜头；界面里没有调试文字 |
 | 7 换乘类型 | 完成 | 改生成源后重新生成，没有手改生成物 |
@@ -29,6 +29,7 @@
 | M2 入口、大手町、横滨镜头 | `a685922` |
 | M4 浏览器验收与截图后的两处修正 | `844db24`、`63f6515`、`425ffdd` |
 | 字体子集、截图脚本 | `beeb5fc`、`a7a749c` |
+| 通用 3D 站台↔站内双向桥接 & §9 崩溃排查 | 本次收尾提交（同步合并基线 `05a9181`） |
 
 ## 2. 统一寻路规则：变化逐类说明
 
@@ -106,12 +107,21 @@
 
 ## 7. 验证
 
-本分支（`9eef3fa`，已含最新集成线）：
+本分支收尾（同步合入 `0be377a` -> `05a9181`，并完成通用桥接与 §9 缓解）：
 
 | 命令 | 退出码 | 说明 |
 | --- | --- | --- |
-| `pnpm --filter @senkiro/web fonts:check` | 0 | 2484 个汉字全部覆盖。「委」出自池袋来源标题，「訂」出自 `shibuya/sources.ts` |
-| `pnpm check` | 0 | |
+| `pnpm --filter @senkiro/web fonts:check` | 0 | 9 个子集，2484 个汉字 100% 覆盖 |
+| `pnpm check` | 0 | Biome 1575 个文件通过 + 28/28 包 typecheck 通过 |
+| `pnpm --filter @senkiro/station-3d test` | 0 | 24/24 文件，193/193 用例通过（13.81s；更早一次在构建并发高负载下 `confirmed-way` 与 `new-hubs-view` 触碰 5s 默认时限超时，空闲重跑全过） |
+| `pnpm --filter @senkiro/web test tests/rail-3d/` | 0 | 7/7 文件，25/25 用例通过（含新增 `hub-world-bridge.test.tsx`） |
+| `pnpm --filter @senkiro/web build` | 0 | 入口首包 `assets/index-PL1fp4G8.js` = `191,393 B`（**186.91 KiB** gzip，严格 < 200 KiB / 204,800 B） |
+| `assets-plugin.test.ts` 30 轮连续回归（含 `--no-maglev` 与句柄清理） | — | 29/30 通过，1/30 仍触发上游原生 `0xC0000409`（基线 12/55 = 21.8%，详见 §9） |
+
+此前在 `9eef3fa`（已含最新集成线）上的历史验证：
+
+| 命令 | 退出码 | 说明 |
+| --- | --- | --- |
 | `npx turbo run test --concurrency=2 --continue` | 0 | 55/55。上一轮（`c045266`）退出 1：54/55，见第 9 节 |
 | `pnpm build` | 0 | 入口首包 193.04 kB（约 188.5 KiB）gzip |
 | Playwright Chromium：`p4-hubs`、`bundle`、`exit-gate-1`、`p35-3d-corridor` | 0 | 50 条通过 |
@@ -122,15 +132,42 @@
 
 集成树：第二批合入 `b2a0ea0` 后，`fonts:check` 0、`pnpm check` 0、`pnpm build` 0；全量测试在 `7ca3067`（含本批）上为 0，55/55。M1 合入时 `pnpm build` 曾退出 1，是另一个 Vite 进程占着锁；这次已重跑通过。
 
-## 8. 没有做或没有核实的
+## 8. 通用 3D 站台↔站内双向桥接与边界
 
-- 通用跳转组件：等 V3-W4 合流。十座新枢纽的站台现在没有「进入实景」按钮，也没有占位文字。
-- 浏览器用例只在 Chromium 跑过，Firefox 与 WebKit 没有跑。
-- 手机画面是 390×844、390×664、360×640 的模拟视口，没有用真机。
-- 站内事实没有重新核对，沿用各枢纽报告；本单新查的只有涩谷坡道、品川与池袋的换乘类型。
+- **已完成数据驱动重构**（取代写死的 `ShinjukuTrackBridge.{tsx,module.css}`）：
+  - `apps/web/src/features/rail-3d/coverage-ids.ts`：新增入口首包轻量索引 `HUB_WORLD_BRIDGE_TRACK_PLACES`、`hasHubWorldBridge`、`isHubWorldTrackPlace`，与 `coverage.ts` 中的 `HUB_WORLD_BRIDGES` 由单测严格校验键与 `trackNumber` 站台列表一致。
+  - `apps/web/src/features/rail-3d/coverage.ts`：新增单一登记表 `HUB_WORLD_BRIDGES` 与 `getHubWorldBridge`、`resolveHubWorldBridgeTarget`、`isHubPlaceEligibleForWorld`、`buildHubWorldSearchPatch`。当前仅登记具备 3D 实景的新宿（13·14 番线与核实地面出口，排除地下商场）；后续 P4-S6-B 接入新枢纽只需在两张数据表加登记即可自动获得双向全屏无缝跳转（保留全部楼层默认展开与 V3-W4 过渡动画）。
+  - `apps/web/src/features/rail-3d/HubWorldBridge.{tsx,module.css}`、`apps/web/src/modules/rail-3d/StationExplorerBridgeSlot.tsx`、`apps/web/src/shell/HubPanel.tsx`：全部改用数据表查询，零写死 `'shinjuku'`；未登记枢纽及未列出站台保持完全静默，无「敬请期待 / coming soon」占位按钮。出口测试属性统一为 `data-hub-street-exit` / `data-hub-exit-blocked`，已同步更新 `p35-3d-isolation.spec.ts` 与 `m3-bidirectional-snapshot-faults.test.tsx`。
+- **尚未覆盖**：
+  - 浏览器用例本轮未重跑全套 Playwright（仅更新 `p35-3d-isolation.spec.ts` 选择器，未在真机/Firefox/WebKit 复验；`p4-hubs` 等在 `9eef3fa` 上已 50/50 通过）。
+  - 手机画面是 390×844、390×664、360×640 的模拟视口，没有用真机。
+  - 站内事实没有重新核对，沿用各枢纽报告；本单新查的只有涩谷坡道、品川与池袋的换乘类型。
+  - `world-source.ts` / `WorldCockpit.tsx` 中 `onEnterShinjukuStation` 接口留待 P4-S6-B 新增其他城市实景数据包时一并泛化。
 
 证据图：`E:\Workteree\SENKIRO-evidence\2026-12-25\P4-S6-F\`
 
-## 9. `assets-plugin.test.ts` 子进程崩溃
+## 9. `assets-plugin.test.ts` 子进程崩溃排查（`0xC0000409` / `3221226505`）
 
-调查中。
+- **环境**：Windows 11 `Microsoft Windows NT 10.0.26300.0`、Node.js `v24.15.0`、Vitest `5.1.2`。复现期间可用虚拟内存 `3.31–4.87 GB`（单 worker 远未耗尽内存），Windows Event Log `Id=1000` 无对应记录，Node `--report-on-fatalerror` 也未生成报告——确认为绕过 SEH/V8 FatalError 的原生 `__fastfail` 退出码 `0xC0000409`。
+- **受控对照实验矩阵**（每次崩溃均精准停在 `Tests 1 passed (4)`，即第 2 个用例 `277` 次连续 HTTP `HEAD` + `statSync` 中途）：
+
+| 实验组 | 崩溃次数 | 结论 |
+| --- | --- | --- |
+| 基线（`pool: 'forks'`，原测试） | 12/55（21.8%：`task-71` 1/10、`task-84` 6/30、`task-100` 5/15） | 稳定可复现 |
+| 独立 Node.js `v24.15.0`（无 Vitest，40 轮 × 277 次 `fetch HEAD` = 11,080 次） | 0/40 | 需 Vitest worker 环境组合触发 |
+| `pool: 'threads'` | 1/15 | 非 `forks` 独有 |
+| `fetch` + 每步 `appendFileSync`（降速 ~10×） | 0/15 | 与高频执行时序相关 |
+| 改用 `node:http` `request`（`agent: false`，排除 `undici`/`fetch`） | 4/15 | 排除 `undici`/`fetch` |
+| 去掉 `setup.ts`（`setupFiles: []`） | 3/15 | 排除 `@testing-library/*` |
+| 仅 `statSync`（无 HTTP） | 0/15 | 单独 `statSync` 不触发 |
+| 纯 HTTP `HEAD`（短 URL、无 `stat`/middleware） | 0/15 | 单独 HTTP 不触发 |
+| 异步 `fs/promises stat` + middleware | 3/15 | 排除同步 `statSync` 专属 |
+| 无 middleware（仅 `http + statSync + listWorld3dFiles`） | 1/15 | 排除 `world3dMiddleware` 专属 |
+| `execArgv: ['--no-concurrent-recompilation']` | 3/15 | 排除后台并发重编译 |
+| `execArgv: ['--jitless']` | 15/15 | Vitest worker 在 `--jitless` 下不兼容 |
+| `execArgv: ['--no-maglev']`（已验证传入 `process.execArgv`） | **1/45（2.2%）**（`0/15` + `1/30`） | 崩溃率下降约 10 倍，但未完全归零 |
+
+- **根因判定**：属于 **Node.js `v24.15.0` 在 Windows 11 新构建（`26300`）上的上游原生运行时行为**（与报告中 `scripts/tiles/verify.ts` 及 Playwright runner 偶发 `0xC0000409` 属同类原生崩溃；本仓库业务代码、`world3dMiddleware`、`undici` 与 `setup.ts` 均已逐项排除）。
+- **已加措施（不以重试掩盖）**：
+  1. 在 `apps/web/vitest.config.ts` 仅针对 `process.platform === 'win32' && nodeMajor === 24` 加入 `execArgv: ['--no-maglev']`，保留 TurboFan 与全部断言，将复现崩溃率由 21.8% 降至 2.2%，并如实注释尚非根治（待宿主升级至修复后的 Node.js 24/LTS 构建）。
+  2. 在 `apps/web/tests/world-3d/assets-plugin.test.ts` 补齐未读响应体 `await response.body?.cancel()` 与 `afterAll` 中的 `server.closeAllConnections()`，规范套接字回收。
