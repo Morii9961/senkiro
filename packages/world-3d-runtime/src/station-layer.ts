@@ -1277,16 +1277,15 @@ export class StationLayer {
         drawStationNameSign({ ...baseParams, arrowDirection: 'left' }),
       );
       const makeFaceMat = (texture: THREE.CanvasTexture) => {
-        const mat = this.#lit(
+        const mat = this.#o.registry.trackMaterial(
           new THREE.MeshStandardMaterial({
-            map: texture,
+            color: 0x000000,
             emissiveMap: texture,
-            color: 0x64686e,
             emissive: 0xffffff,
-            emissiveIntensity: 0.26,
-            roughness: 0.94,
-            metalness: 0,
-            envMapIntensity: 0.05,
+            emissiveIntensity: 0.95,
+            roughness: 1.0,
+            metalness: 0.0,
+            envMapIntensity: 0.0,
           }),
         );
         this.#signMaterials.push(mat);
@@ -1354,16 +1353,15 @@ export class StationLayer {
         continue;
       }
       const texture = this.#o.registry.trackTexture(drawExitTransferSign(spec, anisotropy));
-      const faceMat = this.#lit(
+      const faceMat = this.#o.registry.trackMaterial(
         new THREE.MeshStandardMaterial({
-          map: texture,
+          color: 0x000000,
           emissiveMap: texture,
-          color: 0x64686e,
           emissive: 0xffffff,
-          emissiveIntensity: 0.26,
-          roughness: 0.94,
-          metalness: 0,
-          envMapIntensity: 0.05,
+          emissiveIntensity: 0.95,
+          roughness: 1.0,
+          metalness: 0.0,
+          envMapIntensity: 0.0,
         }),
       );
       this.#signMaterials.push(faceMat);
@@ -1431,7 +1429,7 @@ export class StationLayer {
       m.emissiveIntensity = on ? 5 : 1.1;
     }
     for (const m of this.#signMaterials) {
-      m.emissiveIntensity = on ? 0.72 : 0.26;
+      m.emissiveIntensity = on ? 0.78 : 0.95;
     }
     this.#tubeGlow.value = on ? 1 : 0.25;
     for (const b of this.#boards) {

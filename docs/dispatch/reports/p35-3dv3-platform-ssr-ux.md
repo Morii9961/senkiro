@@ -3,7 +3,7 @@
 - **Status**: `READY_FOR_MERGE`
 - **Branch**: `feat/p35-3dv3-platform-ssr-ux`
 - **Base Commit**: `5fdfa462cb35ddd2e454312961115277b563b96b`
-- **Head Commit**: Updated upon R1 report commit (see `git rev-parse HEAD`; includes R1 daytime signage AgX contrast fix)
+- **Head Commit**: Updated upon R2 report commit (see `git rev-parse HEAD`; includes R2 self-lit backlit signboard fix)
 - **Model Used**: Gemini 4 Neon (High)
 
 ---
@@ -63,6 +63,11 @@
   - Deepened dark ink, arrows, pictograms, and header bar in `station-signage-canvas.ts` to `#0b0d10` (secondary `#1a1e24`) and added a crisp `#0b0d10` outline on non-white-text badges (`[JB]`) for strong daytime legibility.
   - Recaptured and pixel-audited `05-shinjuku-exit-sign-and-stair-prompt.png` (noon 12:00) and `06-shinjuku-night-signage-no-ssr-ghost.png` (night 19:30): both **PASS**.
 
+- [x] **R2 · Backlit Signboard Self-Lit Acrylic Material Fix (Eliminating Lamp Specular Haze)**
+  - Root cause: wrapping backlit signboard faces in `this.#lit(...)` added `world-lighting.ts`'s `senkLamp * specularColorBlended * (0.1 + 0.16 * roughness)` haze on top of `#0b0d10` ink while `color: 0x64686e` muted bright yellows and whites.
+  - Removed `this.#lit(...)` from `drawStationNameSign` and `drawExitTransferSign` face materials in `packages/world-3d-runtime/src/station-layer.ts` (keeping `frame`/`housingMat` and `rodMat` lit), replacing them with a clean self-lit backlit acrylic `MeshStandardMaterial` (`color: 0x000000`, `emissiveMap: texture`, `emissive: 0xffffff`, `emissiveIntensity: 0.95` day / `0.78` night in `setTimeOfDay`, `roughness: 1.0`, `metalness: 0.0`, `envMapIntensity: 0.0`) tracked directly via `this.#o.registry.trackMaterial(...)` (0 GPU leaks across 10× mount/dispose).
+  - Re-ran `pnpm check`, `pnpm --filter @senkiro/world-3d-runtime test` (8/8 files, 104/104 tests), and `pnpm build` (26/26 packages), then re-captured and inspected `05-shinjuku-exit-sign-and-stair-prompt.png` (jet-black `#0b0d10` ink/arrows, vivid GK-Graphics yellow, deep charcoal header, saturated `[JC][JB][JA][JS]` badges) and `06-shinjuku-night-signage-no-ssr-ghost.png` (crisp, bright, non-blinding night signage with zero SSR ghosting): both **PASS**.
+
 ---
 
 ## 3. Verification Results (Real Runs Only)
@@ -71,7 +76,7 @@ All checks ran inside `E:\Workteree\SENKIRO\p35-3dv3-platform-ssr-ux` with isola
 
 - `pnpm --filter @senkiro/web fonts:check` → Exit `0` (`fonts:check OK (9 subsets, 1903 CJK codepoints covered 100%)`)
 - `pnpm check` (`biome check --error-on-warnings . && turbo run typecheck`) → Exit `0` (1,199 files clean, 26/26 packages typechecked)
-- `pnpm build` (`turbo run build`) → Exit `0` (26/26 packages built; web entry chunk `dist/assets/index-Dg3LBpxZ.js` = `603.32 kB` / **`190.40 kB` gzip < 200 KiB gzip**)
+- `pnpm build` (`turbo run build`) → Exit `0` (26/26 packages built; web entry chunk `dist/assets/index-B0BVFjVU.js` = `603.32 kB` / **`190.40 kB` gzip < 200 KiB gzip**)
 - `pnpm --filter @senkiro/world-3d-renderer test` → Exit `0` (4/4 files, 26/26 tests passed)
 - `pnpm --filter @senkiro/world-3d-runtime test` → Exit `0` (8/8 files, 104/104 tests passed, including `city-agnostic.test.ts` 41/41, `signage.test.ts` 11/11, `world-scene.test.ts` 12/12 with 10× zero-leak; re-verified 64/64 after final polish commit `3e844e3`)
 - `pnpm --filter @senkiro/station-3d test` → Exit `0` (20/20 files, 141/141 tests passed, including new `fullscreen-platform-3d.test.tsx`)
