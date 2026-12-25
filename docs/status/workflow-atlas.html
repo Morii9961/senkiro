@@ -622,8 +622,8 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
   </dialog>
   <script id="atlas-data" type="application/json">{
   "snapshot": {
-    "hash": "860a838957cf13641f225c6844a2650aec6b4973",
-    "date": "2026-12-25T07:48:47+08:00",
+    "hash": "8b3ed0719f11d2ffc06224e26a7d1aa2dd74ee17",
+    "date": "2026-12-25T07:59:20+08:00",
     "at": "2026-12-17T21:29:56+08:00",
     "summary": "Phase 3.5 第二轮 15 单已合入集成线，E1、E3、E4、E7、E10 已修复。余 7 个 E 项，另列 WebKit 图库风险与发布前验收。main 仍为 a489c20。",
     "path": "docs/status/project-status.json"
@@ -679,7 +679,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
     }
   ],
   "phaseFour": {
-    "updatedAt": "2026-12-25T07:48:46+08:00",
+    "updatedAt": "2026-12-25T07:59:20+08:00",
     "branch": "integration/phase-4"
   },
   "environment": "Blender 5.3.1 已装好并核对（E:\\Program Files\\Blender Foundation\\Blender 5.3）",
@@ -28889,14 +28889,70 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
             "insertions": 13,
             "deletions": 8
           }
+        },
+        {
+          "hash": "4dd88ce04dec1854f587e626dc375abe62a5bc7f",
+          "parents": [
+            "860a838957cf13641f225c6844a2650aec6b4973"
+          ],
+          "date": "2026-12-25T07:50:05+08:00",
+          "author": "Morii9961",
+          "subject": "docs(status): show the E235-1000 side sign on the workflow atlas",
+          "shortstat": {
+            "files": 2,
+            "insertions": 444,
+            "deletions": 24
+          }
+        },
+        {
+          "hash": "9a6a15cb33a0322739a73c2c19a3f87570b28ef2",
+          "parents": [
+            "b2a0ea0a0499e5b40b9318031874f2e90e3ebf86"
+          ],
+          "date": "2026-12-25T07:55:50+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): plan the remaining E235-1000 exterior fixes",
+          "shortstat": {
+            "files": 1,
+            "insertions": 1,
+            "deletions": 1
+          }
+        },
+        {
+          "hash": "d2d523599aee5a41298501ca243926b5c4afc371",
+          "parents": [
+            "7ca3067156893b5aa6fce0bb25888c6859a1a8ac"
+          ],
+          "date": "2026-12-25T07:58:12+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): record three city packs and the unified indoor routes",
+          "shortstat": {
+            "files": 4,
+            "insertions": 19,
+            "deletions": 9
+          }
+        },
+        {
+          "hash": "8b3ed0719f11d2ffc06224e26a7d1aa2dd74ee17",
+          "parents": [
+            "d2d523599aee5a41298501ca243926b5c4afc371"
+          ],
+          "date": "2026-12-25T07:59:20+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): close the eastern fleet research unit",
+          "shortstat": {
+            "files": 4,
+            "insertions": 14,
+            "deletions": 8
+          }
         }
       ],
       "signals": [],
       "milestones": [],
       "shortstat": {
-        "files": 308,
-        "insertions": 40869,
-        "deletions": 8864
+        "files": 319,
+        "insertions": 41347,
+        "deletions": 8906
       },
       "touched": [],
       "packages": [],
@@ -29648,11 +29704,11 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "phase": "P4",
       "lane": "parallel-5",
       "wave": "P4-W0",
-      "state": "running",
+      "state": "merged",
       "title": "首批照片缺口、关东与新干线车系实车资料",
       "branch": "claude/p4-w0-fleet-east-8da35c",
       "base": "2ad3cac4c1438fd1e841bdcdab3f7963b6f08475",
-      "declaredBase": null,
+      "declaredBase": "2ad3cac4c1438fd1e841bdcdab3f7963b6f08475",
       "worktree": "E:/Workteree/SENKIRO/p4-w0-fleet-east-8da35c",
       "crew": [
         "Claude"
@@ -29698,6 +29754,19 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
           "subject": "merge: P4-W0-R4 fleet-east supplements, timetable checks and first lamp layouts",
           "kind": "unit",
           "label": "三款车的灯组排布、默认车次核对与各车系补查",
+          "packages": []
+        },
+        {
+          "hash": "7ca3067156893b5aa6fce0bb25888c6859a1a8ac",
+          "parents": [
+            "9a6a15cb33a0322739a73c2c19a3f87570b28ef2",
+            "c26eb75718cc990e81c662e9fe55b919db189a39"
+          ],
+          "date": "2026-12-25T07:57:56+08:00",
+          "author": "Morii9961",
+          "subject": "merge: P4-W0-R4 lamp layouts and sign proportions for nine fleet-east models",
+          "kind": "unit",
+          "label": "其余九款车的灯组排布与屏面比例",
           "packages": []
         }
       ],
@@ -30051,14 +30120,53 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
             "insertions": 173,
             "deletions": 15
           }
+        },
+        {
+          "hash": "c71771375608d339b05f689530eddf3735648d8e",
+          "parents": [
+            "5ccaaa8ab60101f873f8456a398e9e4d2dc5cebd"
+          ],
+          "date": "2026-12-25T07:42:23+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): add lamp layouts for the other nine fleet-east models",
+          "shortstat": {
+            "files": 1,
+            "insertions": 180,
+            "deletions": 2
+          }
+        },
+        {
+          "hash": "2549d9d33d76d5571849ba40ebf2d00ea37df431",
+          "parents": [
+            "c71771375608d339b05f689530eddf3735648d8e",
+            "b0ab754ee0e8442eeef4b18f5b2ef36d2ab69a98"
+          ],
+          "date": "2026-12-25T07:42:27+08:00",
+          "author": "Morii9961",
+          "subject": "merge: integration/phase-4 into P4-W0-R4 branch",
+          "shortstat": null
+        },
+        {
+          "hash": "c26eb75718cc990e81c662e9fe55b919db189a39",
+          "parents": [
+            "2549d9d33d76d5571849ba40ebf2d00ea37df431"
+          ],
+          "date": "2026-12-25T07:57:53+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): measure destination sign proportions for nine fleet-east models",
+          "shortstat": {
+            "files": 2,
+            "insertions": 167,
+            "deletions": 3
+          }
         }
       ],
       "signals": [],
       "milestones": [],
       "shortstat": {
-        "files": 26,
-        "insertions": 1409,
-        "deletions": 73
+        "files": 29,
+        "insertions": 1756,
+        "deletions": 78
       },
       "touched": [],
       "packages": [],
@@ -30069,15 +30177,24 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "readOnly": [],
       "decisions": [
         {
-          "text": "三批资料已合入 9463714、0b2f8dd、bb229a7；其余 9 款车的灯组排布补写中",
+          "text": "四批资料全部合入；仍缺的照片见报告 §6",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
-      "evidence": [],
+      "evidence": [
+        {
+          "path": "docs/dispatch/reports/p4-w0-fleet-east.md",
+          "text": "`pnpm check`（本工作树）→ Exit `0`，27/27 任务成功（第一批、第二批合入前各运行一次）。"
+        }
+      ],
       "links": [
         {
           "path": "docs/dispatch/phase-4/w0-r4-r5-fleet-research.md",
           "label": "派单书"
+        },
+        {
+          "path": "docs/dispatch/reports/p4-w0-fleet-east.md",
+          "label": "交接报告"
         },
         {
           "path": "docs/dispatch/phase-4/BOARD.md",
@@ -32517,6 +32634,22 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
           "packages": [
             "city-3d-compiler"
           ]
+        },
+        {
+          "hash": "04094cca9a41fd4b2acdb7f884c9b364fe66a76f",
+          "parents": [
+            "4dd88ce04dec1854f587e626dc375abe62a5bc7f",
+            "cb4a1585edb4ef1abb40df2fb9fb45ab9c727ab1"
+          ],
+          "date": "2026-12-25T07:51:31+08:00",
+          "author": "Morii9961",
+          "subject": "Merge P4-S6-B1 city compiler hardening and first three city packs into integration/phase-4",
+          "kind": "unit",
+          "label": "札幌、难波、梅田三城瓦片，超长建筑按瓦片边界切开",
+          "packages": [
+            "city-3d-compiler",
+            "city-3d-core"
+          ]
         }
       ],
       "commits": [
@@ -32546,6 +32679,90 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
             "files": 4,
             "insertions": 116,
             "deletions": 40
+          }
+        },
+        {
+          "hash": "e438db3a3eb397216218d66ba3b7ac516eea59b4",
+          "parents": [
+            "0b09131c8d479229ca1d6f670e26929be76662fb"
+          ],
+          "date": "2026-12-24T14:33:26+08:00",
+          "author": "Morii9961",
+          "subject": "feat(city-3d-core): add full-loop configs for the Yamanote and Osaka Loop lines",
+          "shortstat": {
+            "files": 6,
+            "insertions": 1901,
+            "deletions": 2
+          }
+        },
+        {
+          "hash": "0d7cbcd808bb72d78f2b1c7b078f46933be1adfc",
+          "parents": [
+            "e438db3a3eb397216218d66ba3b7ac516eea59b4"
+          ],
+          "date": "2026-12-24T14:33:27+08:00",
+          "author": "Morii9961",
+          "subject": "feat(city-3d-compiler): write the pack-index.json of a compiled pack",
+          "shortstat": {
+            "files": 5,
+            "insertions": 172,
+            "deletions": 3
+          }
+        },
+        {
+          "hash": "117599be885720218d5b17eef2d15e0ac803dd9d",
+          "parents": [
+            "0d7cbcd808bb72d78f2b1c7b078f46933be1adfc"
+          ],
+          "date": "2026-12-24T14:37:30+08:00",
+          "author": "Morii9961",
+          "subject": "fix(city-3d-core): keep the full-loop configs out of the built-in list",
+          "shortstat": {
+            "files": 4,
+            "insertions": 28,
+            "deletions": 16
+          }
+        },
+        {
+          "hash": "d972e4989a8f2dd6e09fc039d04b701bf2ec106f",
+          "parents": [
+            "117599be885720218d5b17eef2d15e0ac803dd9d"
+          ],
+          "date": "2026-12-24T21:25:36+08:00",
+          "author": "Morii9961",
+          "subject": "feat(city-3d-compiler): let the caller raise the retry count",
+          "shortstat": {
+            "files": 3,
+            "insertions": 12,
+            "deletions": 4
+          }
+        },
+        {
+          "hash": "2572382bc33f68865102af247688ed679f50d116",
+          "parents": [
+            "d972e4989a8f2dd6e09fc039d04b701bf2ec106f"
+          ],
+          "date": "2026-12-25T07:46:40+08:00",
+          "author": "Morii9961",
+          "subject": "fix(city-3d-compiler): cut buildings too long for one tile at the tile edges",
+          "shortstat": {
+            "files": 4,
+            "insertions": 248,
+            "deletions": 23
+          }
+        },
+        {
+          "hash": "cb4a1585edb4ef1abb40df2fb9fb45ab9c727ab1",
+          "parents": [
+            "2572382bc33f68865102af247688ed679f50d116"
+          ],
+          "date": "2026-12-25T07:51:21+08:00",
+          "author": "Morii9961",
+          "subject": "docs(dispatch): report P4-S6-B1 for the first three cities",
+          "shortstat": {
+            "files": 1,
+            "insertions": 160,
+            "deletions": 0
           }
         }
       ],
@@ -32581,12 +32798,13 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
         }
       ],
       "shortstat": {
-        "files": 16,
-        "insertions": 719,
-        "deletions": 221
+        "files": 39,
+        "insertions": 3240,
+        "deletions": 269
       },
       "touched": [
-        "city-3d-compiler"
+        "city-3d-compiler",
+        "city-3d-core"
       ],
       "packages": [],
       "owned": [
@@ -32602,7 +32820,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
           "path": "docs/dispatch/phase-4/board.json"
         },
         {
-          "text": "一次只编一城；瓦片只放仓外",
+          "text": "札幌、难波、梅田已编完并合入 04094cc；京都、横滨、名古屋待编，瓦片只放仓外",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
@@ -33345,6 +33563,25 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
             "route-engine",
             "station-3d"
           ]
+        },
+        {
+          "hash": "b2a0ea0a0499e5b40b9318031874f2e90e3ebf86",
+          "parents": [
+            "04094cca9a41fd4b2acdb7f884c9b364fe66a76f",
+            "a7a749c3e11ee39494ff5fd7b1fda79e517ccfca"
+          ],
+          "date": "2026-12-25T07:51:50+08:00",
+          "author": "Morii9961",
+          "subject": "Merge branch 'claude/p4-hubs-wiring-4e5756' into integration/phase-4",
+          "kind": "unit",
+          "label": "十三座统一路线规则、按地区列枢纽、涩谷坡道与已核实走法提示",
+          "packages": [
+            "web",
+            "data-kansai",
+            "data-stations",
+            "route-engine",
+            "station-3d"
+          ]
         }
       ],
       "commits": [
@@ -33400,6 +33637,140 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
             "insertions": 25,
             "deletions": 21
           }
+        },
+        {
+          "hash": "947f96d270d0129cfcd0100062094bcce79bb1dd",
+          "parents": [
+            "d0ad7d61a36977e1f88e1dd86c1b49030247669c"
+          ],
+          "date": "2026-12-24T21:29:02+08:00",
+          "author": "Morii9961",
+          "subject": "feat(P4-S6-F): one indoor routing rule for all thirteen hubs",
+          "shortstat": {
+            "files": 5,
+            "insertions": 188,
+            "deletions": 69
+          }
+        },
+        {
+          "hash": "527c3173cf6e0226a0de5618b92f2696faec814e",
+          "parents": [
+            "947f96d270d0129cfcd0100062094bcce79bb1dd",
+            "5e61635d8505e1abbfe9b90452912c2a13f12276"
+          ],
+          "date": "2026-12-24T21:29:03+08:00",
+          "author": "Morii9961",
+          "subject": "Merge branch 'integration/phase-4' into claude/p4-hubs-wiring-4e5756",
+          "shortstat": null
+        },
+        {
+          "hash": "eaf113514161ffbd15d5329197102e35f4a24ef2",
+          "parents": [
+            "527c3173cf6e0226a0de5618b92f2696faec814e"
+          ],
+          "date": "2026-12-24T21:37:50+08:00",
+          "author": "Morii9961",
+          "subject": "feat(P4-S6-F): Shibuya slopes between B2F and B3F, ramps and track ends in the new hubs",
+          "shortstat": {
+            "files": 28,
+            "insertions": 362,
+            "deletions": 86
+          }
+        },
+        {
+          "hash": "6cbbc6b9c46b19e3b65313e68cb430511c2091b0",
+          "parents": [
+            "eaf113514161ffbd15d5329197102e35f4a24ef2"
+          ],
+          "date": "2026-12-24T22:03:13+08:00",
+          "author": "Morii9961",
+          "subject": "feat(P4-S6-F): transfer types of Shinagawa and Ikebukuro, sync on open, confirmed way",
+          "shortstat": {
+            "files": 12,
+            "insertions": 337,
+            "deletions": 66
+          }
+        },
+        {
+          "hash": "a685922187199815400003f1149d1d6bfd642dc2",
+          "parents": [
+            "6cbbc6b9c46b19e3b65313e68cb430511c2091b0"
+          ],
+          "date": "2026-12-24T22:07:56+08:00",
+          "author": "Morii9961",
+          "subject": "feat(P4-S6-F): M2 thirteen hubs by region, Otemachi's own opening, Yokohama camera",
+          "shortstat": {
+            "files": 30,
+            "insertions": 703,
+            "deletions": 154
+          }
+        },
+        {
+          "hash": "2ad2bb98947f0bc33f1eeaa0ac829ffe114c7ad5",
+          "parents": [
+            "a685922187199815400003f1149d1d6bfd642dc2"
+          ],
+          "date": "2026-12-25T07:42:58+08:00",
+          "author": "Morii9961",
+          "subject": "feat(P4-S6-F): name the company the confirmed way passes, plain names for unlinked lines",
+          "shortstat": {
+            "files": 4,
+            "insertions": 95,
+            "deletions": 25
+          }
+        },
+        {
+          "hash": "844db24b56b04a4f1164396b58eacae63898dae1",
+          "parents": [
+            "2ad2bb98947f0bc33f1eeaa0ac829ffe114c7ad5"
+          ],
+          "date": "2026-12-25T07:42:59+08:00",
+          "author": "Morii9961",
+          "subject": "test(P4-S6-F): browser acceptance of the ten hubs",
+          "shortstat": {
+            "files": 1,
+            "insertions": 149,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "c04526618d899d54864fbd7455f4c7b9a4ae966e",
+          "parents": [
+            "844db24b56b04a4f1164396b58eacae63898dae1",
+            "b0ab754ee0e8442eeef4b18f5b2ef36d2ab69a98"
+          ],
+          "date": "2026-12-25T07:42:59+08:00",
+          "author": "Morii9961",
+          "subject": "Merge branch 'integration/phase-4' into claude/p4-hubs-wiring-4e5756",
+          "shortstat": null
+        },
+        {
+          "hash": "beeb5fce4429f0edee13d52e29c9bb80aa9e794b",
+          "parents": [
+            "c04526618d899d54864fbd7455f4c7b9a4ae966e"
+          ],
+          "date": "2026-12-25T07:44:59+08:00",
+          "author": "Morii9961",
+          "subject": "chore(P4-S6-F): rebuild the font subsets for the new hubs and the platform boards",
+          "shortstat": {
+            "files": 11,
+            "insertions": 74,
+            "deletions": 74
+          }
+        },
+        {
+          "hash": "a7a749c3e11ee39494ff5fd7b1fda79e517ccfca",
+          "parents": [
+            "beeb5fce4429f0edee13d52e29c9bb80aa9e794b"
+          ],
+          "date": "2026-12-25T07:45:00+08:00",
+          "author": "Morii9961",
+          "subject": "chore(P4-S6-F): capture script knows the ten new hubs",
+          "shortstat": {
+            "files": 1,
+            "insertions": 37,
+            "deletions": 2
+          }
         }
       ],
       "signals": [],
@@ -33417,8 +33788,10 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
           "id": "M2",
           "label": "十处可打开**：按需加载、入口列表、大手町、横滨镜头。",
           "path": "docs/dispatch/phase-4/s6-f-hubs-wiring.md",
-          "hashes": [],
-          "recorded": false
+          "hashes": [
+            "a685922187199815400003f1149d1d6bfd642dc2"
+          ],
+          "recorded": true
         },
         {
           "id": "M3",
@@ -33436,16 +33809,17 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
         }
       ],
       "shortstat": {
-        "files": 48,
-        "insertions": 8115,
-        "deletions": 233
+        "files": 140,
+        "insertions": 10060,
+        "deletions": 709
       },
       "touched": [
         "web",
         "contracts",
         "data-stations",
         "route-engine",
-        "station-3d"
+        "station-3d",
+        "data-kansai"
       ],
       "packages": [],
       "owned": [
@@ -33465,7 +33839,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
           "path": "docs/dispatch/phase-4/board.json"
         },
         {
-          "text": "第一阶段已合入 ee1ab3c，之后统一十三座的路线排序；通用跳转组件等 V3-W4 合流后再改",
+          "text": "前两批已合入 ee1ab3c、b2a0ea0；通用跳转组件等 V3-W4 合流后再改；报告未写",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
@@ -50753,6 +51127,272 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
         "world-3d-runtime"
       ],
       "validation": null
+    },
+    {
+      "hash": "4dd88ce04dec1854f587e626dc375abe62a5bc7f",
+      "label": "docs(status): show the E235-1000 side sign on the workflow atlas",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-25T07:50:05+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "04094cca9a41fd4b2acdb7f884c9b364fe66a76f",
+      "label": "札幌、难波、梅田三城瓦片，超长建筑按瓦片边界切开",
+      "phase": "P4",
+      "unitId": "P4-S6-B1",
+      "date": "2026-12-25T07:51:31+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "b2a0ea0a0499e5b40b9318031874f2e90e3ebf86",
+      "label": "十三座统一路线规则、按地区列枢纽、涩谷坡道与已核实走法提示",
+      "phase": "P4",
+      "unitId": "P4-S6-F",
+      "date": "2026-12-25T07:51:50+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "9a6a15cb33a0322739a73c2c19a3f87570b28ef2",
+      "label": "docs(phase-4): plan the remaining E235-1000 exterior fixes",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-25T07:55:50+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "7ca3067156893b5aa6fce0bb25888c6859a1a8ac",
+      "label": "其余九款车的灯组排布与屏面比例",
+      "phase": "P4",
+      "unitId": "P4-W0-R4",
+      "date": "2026-12-25T07:57:56+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "d2d523599aee5a41298501ca243926b5c4afc371",
+      "label": "docs(phase-4): record three city packs and the unified indoor routes",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-25T07:58:12+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "8b3ed0719f11d2ffc06224e26a7d1aa2dd74ee17",
+      "label": "docs(phase-4): close the eastern fleet research unit",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-25T07:59:20+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
     }
   ],
   "matrix": [
@@ -50933,8 +51573,8 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
     }
   ],
   "kpis": {
-    "commits": 1226,
-    "merges": 156,
+    "commits": 1246,
+    "merges": 159,
     "relays": 19,
     "parallelMean": 3,
     "parallelPeak": 4

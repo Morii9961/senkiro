@@ -5,7 +5,7 @@
   "integration_branch": "integration/phase-4",
   "integration_worktree": "E:/SENKIRO/worktrees/integration-phase-4",
   "fork": "38ba910",
-  "updated_at": "2026-12-25T07:48:46+08:00",
+  "updated_at": "2026-12-25T07:59:20+08:00",
   "units": [
     {
       "id": "P4-W0-S1",
@@ -108,10 +108,12 @@
       "owned_paths": [
         "docs/dispatch/phase-4/research/fleet-east.md"
       ],
-      "status": "in_progress",
+      "status": "merged",
       "launch": "2ad3cac",
       "session": "local_3ca869ce-9abf-4393-95b7-53e0ecc80ad5",
-      "note": "三批资料已合入 9463714、0b2f8dd、bb229a7；其余 9 款车的灯组排布补写中"
+      "note": "四批资料全部合入；仍缺的照片见报告 §6",
+      "head": "c26eb75",
+      "merge": "7ca3067"
     },
     {
       "id": "P4-W0-R5",
@@ -380,7 +382,7 @@
         "packages/city-3d-core/src/builtin-city-packs.ts"
       ],
       "status": "in_progress",
-      "note": "一次只编一城；瓦片只放仓外",
+      "note": "札幌、难波、梅田已编完并合入 04094cc；京都、横滨、名古屋待编，瓦片只放仓外",
       "launch": "3db9624",
       "session": "local_ab2a4cd7-4163-409e-910e-f4a15ae15d80"
     },
@@ -530,7 +532,7 @@
         "apps/web/tests/**"
       ],
       "status": "in_progress",
-      "note": "第一阶段已合入 ee1ab3c，之后统一十三座的路线排序；通用跳转组件等 V3-W4 合流后再改",
+      "note": "前两批已合入 ee1ab3c、b2a0ea0；通用跳转组件等 V3-W4 合流后再改；报告未写",
       "session": "local_831d75de-c865-47ef-b89f-b3a4c49a490d",
       "launch": "da7881d"
     },
