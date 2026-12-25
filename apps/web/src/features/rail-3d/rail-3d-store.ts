@@ -38,10 +38,16 @@ export interface Rail3dStoreState {
   readonly mapRestoreVersion: number;
   /** Optional fault injection for deterministic isolation tests. */
   readonly injectedFault: Rail3dFaultInjection | null;
+  /** One-shot flag: open `<StationExplorer />` directly in fullscreen when arriving from 3D world. */
+  readonly openStationFullscreen: boolean;
+  /** True while `<StationExplorer />` is currently showing its top-layer fullscreen modal. */
+  readonly stationFullscreenActive: boolean;
   setReturnSnapshot: (snapshot: StoredAtlasSnapshot | null) => void;
   setSavedPlayback: (playback: SavedCorridorPlayback | null) => void;
   bumpMapRestoreVersion: () => void;
   setInjectedFault: (fault: Rail3dFaultInjection | null) => void;
+  setOpenStationFullscreen: (open: boolean) => void;
+  setStationFullscreenActive: (active: boolean) => void;
   reset: () => void;
 }
 
@@ -50,6 +56,8 @@ const INITIAL = {
   savedPlayback: null,
   mapRestoreVersion: 0,
   injectedFault: null,
+  openStationFullscreen: false,
+  stationFullscreenActive: false,
 } as const;
 
 export const useRail3dStore = create<Rail3dStoreState>()((set) => ({
@@ -58,5 +66,7 @@ export const useRail3dStore = create<Rail3dStoreState>()((set) => ({
   setSavedPlayback: (savedPlayback) => set({ savedPlayback }),
   bumpMapRestoreVersion: () => set((state) => ({ mapRestoreVersion: state.mapRestoreVersion + 1 })),
   setInjectedFault: (injectedFault) => set({ injectedFault }),
+  setOpenStationFullscreen: (openStationFullscreen) => set({ openStationFullscreen }),
+  setStationFullscreenActive: (stationFullscreenActive) => set({ stationFullscreenActive }),
   reset: () => set({ ...INITIAL }),
 }));

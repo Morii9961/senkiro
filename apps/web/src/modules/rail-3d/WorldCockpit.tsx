@@ -158,6 +158,9 @@ const clock = (hour: number): string => {
   return `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
 };
 
+const prefersReducedMotion = (): boolean =>
+  window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+
 export function WorldCockpit(props: Rail3dSlotProps) {
   const { corridor, camera, lang, onExitToAtlas, onEnterShinjukuStation, onOpenShinjukuFallback } =
     props;
@@ -173,14 +176,39 @@ export function WorldCockpit(props: Rail3dSlotProps) {
   const [notice, setNotice] = useState<string | null>(null);
   const [ridden, setRidden] = useState<RiddenRead | null>(null);
   const [footprints, setFootprints] = useState(false);
+  const [curtainMounted, setCurtainMounted] = useState(true);
+  const [leavingToStation, setLeavingToStation] = useState(false);
+  const leavingTimerRef = useRef<number | null>(null);
 
   const enterStation = useCallback(() => {
-    onEnterShinjukuStation({
-      level: SHINJUKU_1F_LEVEL_ID,
-      selection: SHINJUKU_PLATFORM_13_14_ID,
-      trackNumber: '14',
-    });
+    if (leavingTimerRef.current !== null) {
+      return;
+    }
+    const commit = () => {
+      leavingTimerRef.current = null;
+      onEnterShinjukuStation({
+        level: SHINJUKU_1F_LEVEL_ID,
+        selection: SHINJUKU_PLATFORM_13_14_ID,
+        trackNumber: '14',
+      });
+    };
+    if (prefersReducedMotion()) {
+      commit();
+      return;
+    }
+    setLeavingToStation(true);
+    leavingTimerRef.current = window.setTimeout(commit, 200);
   }, [onEnterShinjukuStation]);
+
+  useEffect(
+    () => () => {
+      if (leavingTimerRef.current !== null) {
+        window.clearTimeout(leavingTimerRef.current);
+        leavingTimerRef.current = null;
+      }
+    },
+    [],
+  );
   const onSocket = useRef<(hubId: string) => void>(() => undefined);
   onSocket.current = (hubId) => {
     if (hubId === EXPLORER_HUB_ID) {
@@ -297,6 +325,47 @@ export function WorldCockpit(props: Rail3dSlotProps) {
   }, []);
   const ready = state?.ready === true;
   useEffect(() => {
+    if (!ready) {
+      setCurtainMounted(true);
+      return undefined;
+    }
+    if (prefersReducedMotion()) {
+      setCurtainMounted(false);
+      return undefined;
+    }
+    const timer = window.setTimeout(() => setCurtainMounted(false), 440);
+    return () => window.clearTimeout(timer);
+  }, [ready]);
+
+  const nearbyStair = state?.nearbyStair ?? null;
+  useEffect(() => {
+    if (!ready || state?.viewMode !== 'platform_walk' || nearbyStair === null || leavingToStation) {
+      return undefined;
+    }
+    const onKey = (event: KeyboardEvent) => {
+      if (
+        event.defaultPrevented ||
+        event.repeat ||
+        event.ctrlKey ||
+        event.metaKey ||
+        event.altKey
+      ) {
+        return;
+      }
+      if (event.key !== 'e' && event.key !== 'E') {
+        return;
+      }
+      const target = event.target as HTMLElement | null;
+      if (target && /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName)) {
+        return;
+      }
+      event.preventDefault();
+      runtime.current?.enterNearbyStair();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [ready, state?.viewMode, nearbyStair, leavingToStation]);
+  useEffect(() => {
     if (ready && ridden) {
       runtime.current?.setFootprints(ridden.segments);
       runtime.current?.setFootprintsVisible(footprints);
@@ -369,8 +438,13 @@ export function WorldCockpit(props: Rail3dSlotProps) {
       data-view-mode={mode}
       data-drawer={drawer ? 'open' : undefined}
     >
-      {ready ? null : (
-        <div className={styles.loading} role="status" data-world-3d-loading={progress.stage}>
+      {curtainMounted ? (
+        <div
+          className={styles.loading}
+          role="status"
+          data-world-3d-loading={ready ? undefined : progress.stage}
+          data-leaving={ready ? 'true' : undefined}
+        >
           <p className={styles.loadingTitle}>{m.title}</p>
           <div className={styles.loadingTrack}>
             <span style={{ transform: `scaleX(${progress.fraction})` }} />
@@ -380,7 +454,9 @@ export function WorldCockpit(props: Rail3dSlotProps) {
             <span>{Math.round(progress.fraction * 100)}%</span>
           </p>
         </div>
-      )}
+      ) : null}
+
+      {leavingToStation ? <div className={styles.transitionVeil} aria-hidden="true" /> : null}
 
       <header className={styles.top}>
         {hud && board ? (
@@ -466,6 +542,33 @@ export function WorldCockpit(props: Rail3dSlotProps) {
         <p className={styles.notice} role="status" data-world-3d-notice="">
           {notice}
         </p>
+      ) : null}
+
+      {ready && mode === 'platform_walk' && nearbyStair && !leavingToStation ? (
+        <div
+          className={styles.stairPrompt}
+          role="status"
+          data-world-3d-stair-prompt={nearbyStair.anchorId}
+        >
+          <span className={styles.stairPromptText}>
+            {fill(m.stairPrompt, {
+              station: (() => {
+                const hub = WORLD_CITY.stationHeroAnchors.find(
+                  (a) => a.anchorId === nearbyStair.anchorId,
+                );
+                return lang === 'en' ? (hub?.name.en ?? '') : (hub?.name.ja ?? '');
+              })(),
+            })}
+          </span>
+          <button
+            type="button"
+            className={styles.stairPromptAction}
+            data-world-3d-stair-enter={nearbyStair.anchorId}
+            onClick={() => runtime.current?.enterNearbyStair()}
+          >
+            {m.stairAction} <kbd>E</kbd>
+          </button>
+        </div>
       ) : null}
 
       {hud && ready ? (
