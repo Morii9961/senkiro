@@ -1,0 +1,1179 @@
+{
+  "schemaVersion": 1,
+  "cityId": "tokyo-yamanote-loop",
+  "displayName": {
+    "ja": "山手線 全周",
+    "en": "Yamanote Line, Full Loop"
+  },
+  "epsgZone": 6677,
+  "originLonLat": [139.76669, 35.68097],
+  "bboxWgs84": {
+    "west": 139.69,
+    "south": 35.611,
+    "east": 139.788,
+    "north": 35.746
+  },
+  "tileSizeM": 256,
+  "verticalDatum": {
+    "target": "orthometric_tp",
+    "geoidModel": "JPGEO2024",
+    "geoidAttributionId": "gsi-jpgeo2024"
+  },
+  "sourceSnapshot": {
+    "plateauCatalogApiUrl": "https://api.plateauview.mlit.go.jp/datacatalog/plateau-datasets",
+    "retrievedAt": "2026-12-24"
+  },
+  "plateauDatasets": [
+    {
+      "catalogId": "13101_bldg_lod2",
+      "name": "建築物モデル（千代田区）",
+      "municipalityCode": "13101",
+      "featureType": "bldg",
+      "lod": "2",
+      "year": 2025,
+      "specVersion": "5.0",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/28/07d0a1-b6be-46ef-bd87-4f0683b5ef6e/13101_chiyoda-ku_pref_2025_citygml_1_op_bldg_3dtiles_13101_chiyoda-ku_lod2/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/13101-latest/citygml.zip",
+      "attributionId": "plateau-13101-2025"
+    },
+    {
+      "catalogId": "13101_tran_lod3",
+      "name": "交通（道路）モデル（千代田区）",
+      "municipalityCode": "13101",
+      "featureType": "tran",
+      "lod": "3",
+      "year": 2025,
+      "specVersion": "5.0",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/c6/9e8877-46d9-45a4-aebf-aa8d6105d698/13101_chiyoda-ku_pref_2025_citygml_1_op_tran_3dtiles_lod3/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/13101-latest/citygml.zip",
+      "attributionId": "plateau-13101-2025"
+    },
+    {
+      "catalogId": "13101_frn_lod3",
+      "name": "都市設備モデル（千代田区）",
+      "municipalityCode": "13101",
+      "featureType": "frn",
+      "lod": "3",
+      "year": 2025,
+      "specVersion": "5.0",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/1d/ce83e7-3781-4f35-9045-c781d4f72013/13101_chiyoda-ku_pref_2025_citygml_1_op_frn_3dtiles_lod3/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/13101-latest/citygml.zip",
+      "attributionId": "plateau-13101-2025"
+    },
+    {
+      "catalogId": "13101_veg_SolitaryVegetationObject_lod3",
+      "name": "植生モデル 単独木（千代田区）",
+      "municipalityCode": "13101",
+      "featureType": "veg",
+      "lod": "3",
+      "year": 2025,
+      "specVersion": "5.0",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/30/bfc035-aadf-458b-b713-9d8c7b7fee0b/13101_chiyoda-ku_pref_2025_citygml_1_op_veg_SolitaryVegetationObject_3dtiles_lod3/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/13101-latest/citygml.zip",
+      "attributionId": "plateau-13101-2025"
+    },
+    {
+      "catalogId": "13102_bldg_lod2",
+      "name": "建築物モデル（中央区）",
+      "municipalityCode": "13102",
+      "featureType": "bldg",
+      "lod": "2",
+      "year": 2025,
+      "specVersion": "5.0",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/09/83a3f6-6605-477c-84dc-a973008b5a27/13102_chuo-ku_pref_2025_citygml_1_op_bldg_3dtiles_13102_chuo-ku_lod2/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/13102-latest/citygml.zip",
+      "attributionId": "plateau-13102-2025"
+    },
+    {
+      "catalogId": "13102_tran_lod3",
+      "name": "交通（道路）モデル（中央区）",
+      "municipalityCode": "13102",
+      "featureType": "tran",
+      "lod": "3",
+      "year": 2025,
+      "specVersion": "5.0",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/fd/6d5973-8a48-4470-8665-592242f1a718/13102_chuo-ku_pref_2025_citygml_1_op_tran_3dtiles_lod3/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/13102-latest/citygml.zip",
+      "attributionId": "plateau-13102-2025"
+    },
+    {
+      "catalogId": "13102_frn_lod3",
+      "name": "都市設備モデル（中央区）",
+      "municipalityCode": "13102",
+      "featureType": "frn",
+      "lod": "3",
+      "year": 2025,
+      "specVersion": "5.0",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/ec/f1c5d7-6508-4809-8c6a-fb953933766d/13102_chuo-ku_pref_2025_citygml_1_op_frn_3dtiles_lod3/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/13102-latest/citygml.zip",
+      "attributionId": "plateau-13102-2025"
+    },
+    {
+      "catalogId": "13102_veg_SolitaryVegetationObject_lod3",
+      "name": "植生モデル 単独木（中央区）",
+      "municipalityCode": "13102",
+      "featureType": "veg",
+      "lod": "3",
+      "year": 2025,
+      "specVersion": "5.0",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/4d/c1608e-c715-4418-a8e7-7f41259fa94b/13102_chuo-ku_pref_2025_citygml_1_op_veg_SolitaryVegetationObject_3dtiles_lod3/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/13102-latest/citygml.zip",
+      "attributionId": "plateau-13102-2025"
+    },
+    {
+      "catalogId": "13103_bldg_lod2",
+      "name": "建築物モデル（港区）",
+      "municipalityCode": "13103",
+      "featureType": "bldg",
+      "lod": "2",
+      "year": 2025,
+      "specVersion": "5.0",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/b5/b5f79e-0c6c-4fc7-adde-6522014243a2/13103_minato-ku_pref_2025_citygml_1_op_bldg_3dtiles_13103_minato-ku_lod2/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/13103-latest/citygml.zip",
+      "attributionId": "plateau-13103-2025"
+    },
+    {
+      "catalogId": "13103_bldg_lod3",
+      "name": "建築物モデル（港区）",
+      "municipalityCode": "13103",
+      "featureType": "bldg",
+      "lod": "3",
+      "year": 2025,
+      "specVersion": "5.0",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/c7/ffcc73-1d33-434b-a49a-aa0289160814/13103_minato-ku_pref_2025_citygml_1_op_bldg_3dtiles_13103_minato-ku_lod3/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/13103-latest/citygml.zip",
+      "attributionId": "plateau-13103-2025"
+    },
+    {
+      "catalogId": "13103_tran_lod3",
+      "name": "交通（道路）モデル（港区）",
+      "municipalityCode": "13103",
+      "featureType": "tran",
+      "lod": "3",
+      "year": 2025,
+      "specVersion": "5.0",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/87/884fad-ac86-4b58-8672-9f3d7bdbd44c/13103_minato-ku_pref_2025_citygml_1_op_tran_3dtiles_lod3/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/13103-latest/citygml.zip",
+      "attributionId": "plateau-13103-2025"
+    },
+    {
+      "catalogId": "13103_frn_lod3",
+      "name": "都市設備モデル（港区）",
+      "municipalityCode": "13103",
+      "featureType": "frn",
+      "lod": "3",
+      "year": 2025,
+      "specVersion": "5.0",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/d7/01868c-2598-405b-9449-19d1ffee7295/13103_minato-ku_pref_2025_citygml_1_op_frn_3dtiles_lod3/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/13103-latest/citygml.zip",
+      "attributionId": "plateau-13103-2025"
+    },
+    {
+      "catalogId": "13103_veg_SolitaryVegetationObject_lod3",
+      "name": "植生モデル 単独木（港区）",
+      "municipalityCode": "13103",
+      "featureType": "veg",
+      "lod": "3",
+      "year": 2025,
+      "specVersion": "5.0",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/8f/9d2891-8d53-44ef-8bf2-419cb3f09100/13103_minato-ku_pref_2025_citygml_1_op_veg_SolitaryVegetationObject_3dtiles_lod3/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/13103-latest/citygml.zip",
+      "attributionId": "plateau-13103-2025"
+    },
+    {
+      "catalogId": "13104_bldg_lod2",
+      "name": "建築物モデル（新宿区）",
+      "municipalityCode": "13104",
+      "featureType": "bldg",
+      "lod": "2",
+      "year": 2025,
+      "specVersion": "5.0",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/bd/b65e04-6bec-44ac-9320-da09ce196d06/13104_shinjuku-ku_pref_2025_citygml_1_op_bldg_3dtiles_13104_shinjuku-ku_lod2/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/13104-latest/citygml.zip",
+      "attributionId": "plateau-13104-2025"
+    },
+    {
+      "catalogId": "13104_tran_lod3",
+      "name": "交通（道路）モデル（新宿区）",
+      "municipalityCode": "13104",
+      "featureType": "tran",
+      "lod": "3",
+      "year": 2025,
+      "specVersion": "5.0",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/5d/8e46a6-98de-4829-8e4f-656c7cc89348/13104_shinjuku-ku_pref_2025_citygml_1_op_tran_3dtiles_lod3/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/13104-latest/citygml.zip",
+      "attributionId": "plateau-13104-2025"
+    },
+    {
+      "catalogId": "13104_frn_lod3",
+      "name": "都市設備モデル（新宿区）",
+      "municipalityCode": "13104",
+      "featureType": "frn",
+      "lod": "3",
+      "year": 2025,
+      "specVersion": "5.0",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/73/b39ed2-77ae-43fd-a874-6d24f22d8cd2/13104_shinjuku-ku_pref_2025_citygml_1_op_frn_3dtiles_lod3/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/13104-latest/citygml.zip",
+      "attributionId": "plateau-13104-2025"
+    },
+    {
+      "catalogId": "13104_veg_SolitaryVegetationObject_lod3",
+      "name": "植生モデル 単独木（新宿区）",
+      "municipalityCode": "13104",
+      "featureType": "veg",
+      "lod": "3",
+      "year": 2025,
+      "specVersion": "5.0",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/14/eaba66-7161-4b43-96b5-7a140bce6cbf/13104_shinjuku-ku_pref_2025_citygml_1_op_veg_SolitaryVegetationObject_3dtiles_lod3/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/13104-latest/citygml.zip",
+      "attributionId": "plateau-13104-2025"
+    },
+    {
+      "catalogId": "13105_bldg_lod2",
+      "name": "建築物モデル（文京区）",
+      "municipalityCode": "13105",
+      "featureType": "bldg",
+      "lod": "2",
+      "year": 2025,
+      "specVersion": "5.0",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/c6/c5c89a-859d-4dce-8e25-04e02a39b270/13105_bunkyo-ku_pref_2025_citygml_1_op_bldg_3dtiles_13105_bunkyo-ku_lod2/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/13105-latest/citygml.zip",
+      "attributionId": "plateau-13105-2025"
+    },
+    {
+      "catalogId": "13105_tran_lod3",
+      "name": "交通（道路）モデル（文京区）",
+      "municipalityCode": "13105",
+      "featureType": "tran",
+      "lod": "3",
+      "year": 2025,
+      "specVersion": "5.0",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/b5/f0bb98-0772-4f13-b108-2f2b52f8aeb9/13105_bunkyo-ku_pref_2025_citygml_1_op_tran_3dtiles_lod3/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/13105-latest/citygml.zip",
+      "attributionId": "plateau-13105-2025"
+    },
+    {
+      "catalogId": "13106_bldg_lod2",
+      "name": "建築物モデル（台東区）",
+      "municipalityCode": "13106",
+      "featureType": "bldg",
+      "lod": "2",
+      "year": 2025,
+      "specVersion": "5.0",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/75/76c6bc-df54-4bf4-a869-b513526b5bd2/13106_taito-ku_city_2025_citygml_1_op_bldg_3dtiles_lod2/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/13106-latest/citygml.zip",
+      "attributionId": "plateau-13106-2025"
+    },
+    {
+      "catalogId": "13106_bldg_lod3",
+      "name": "建築物モデル（台東区）",
+      "municipalityCode": "13106",
+      "featureType": "bldg",
+      "lod": "3",
+      "year": 2025,
+      "specVersion": "5.0",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/db/8ef7d4-2a4c-42e0-8701-ac85aa28238e/13106_taito-ku_city_2025_citygml_1_op_bldg_3dtiles_lod3/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/13106-latest/citygml.zip",
+      "attributionId": "plateau-13106-2025"
+    },
+    {
+      "catalogId": "13106_tran_lod3",
+      "name": "交通（道路）モデル（台東区）",
+      "municipalityCode": "13106",
+      "featureType": "tran",
+      "lod": "3",
+      "year": 2025,
+      "specVersion": "5.0",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/fc/5c3d9a-c7df-4a91-9102-f0ef936d8df9/13106_taito-ku_city_2025_citygml_1_op_tran_3dtiles_lod3/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/13106-latest/citygml.zip",
+      "attributionId": "plateau-13106-2025"
+    },
+    {
+      "catalogId": "13106_frn_lod3",
+      "name": "都市設備モデル（台東区）",
+      "municipalityCode": "13106",
+      "featureType": "frn",
+      "lod": "3",
+      "year": 2025,
+      "specVersion": "5.0",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/27/ead7d6-3da8-4545-b901-e6edf358d28a/13106_taito-ku_city_2025_citygml_1_op_frn_3dtiles_lod3/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/13106-latest/citygml.zip",
+      "attributionId": "plateau-13106-2025"
+    },
+    {
+      "catalogId": "13106_veg_SolitaryVegetationObject_lod2",
+      "name": "植生モデル 単独木（台東区）",
+      "municipalityCode": "13106",
+      "featureType": "veg",
+      "lod": "2",
+      "year": 2025,
+      "specVersion": "5.0",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/d4/f7f9da-b4b6-4c05-a794-ca560dfd841d/13106_taito-ku_city_2025_citygml_1_op_veg_SolitaryVegetationObject_3dtiles_lod2/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/13106-latest/citygml.zip",
+      "attributionId": "plateau-13106-2025"
+    },
+    {
+      "catalogId": "13109_bldg_lod2",
+      "name": "建築物モデル（品川区）",
+      "municipalityCode": "13109",
+      "featureType": "bldg",
+      "lod": "2",
+      "year": 2025,
+      "specVersion": "5.0",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/e3/6b15f6-43f5-442f-abb8-dea27f5b16c3/13109_shinagawa-ku_pref_2025_citygml_1_op_bldg_3dtiles_13109_shinagawa-ku_lod2/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/13109-latest/citygml.zip",
+      "attributionId": "plateau-13109-2025"
+    },
+    {
+      "catalogId": "13109_tran_lod3",
+      "name": "交通（道路）モデル（品川区）",
+      "municipalityCode": "13109",
+      "featureType": "tran",
+      "lod": "3",
+      "year": 2025,
+      "specVersion": "5.0",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/e6/a33e41-e9e8-46b6-8c39-6e433df8ed32/13109_shinagawa-ku_pref_2025_citygml_1_op_tran_3dtiles_lod3/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/13109-latest/citygml.zip",
+      "attributionId": "plateau-13109-2025"
+    },
+    {
+      "catalogId": "13109_frn_lod3",
+      "name": "都市設備モデル（品川区）",
+      "municipalityCode": "13109",
+      "featureType": "frn",
+      "lod": "3",
+      "year": 2025,
+      "specVersion": "5.0",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/d5/37a3b4-4287-4fee-94e8-476528d51e5c/13109_shinagawa-ku_pref_2025_citygml_1_op_frn_3dtiles_lod3/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/13109-latest/citygml.zip",
+      "attributionId": "plateau-13109-2025"
+    },
+    {
+      "catalogId": "13110_bldg_lod2",
+      "name": "建築物モデル（目黒区）",
+      "municipalityCode": "13110",
+      "featureType": "bldg",
+      "lod": "2",
+      "year": 2025,
+      "specVersion": "5.0",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/66/f1f857-965f-4850-827e-4d7aae84d879/13110_meguro-ku_pref_2025_citygml_1_op_bldg_3dtiles_13110_meguro-ku_lod2/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/13110-latest/citygml.zip",
+      "attributionId": "plateau-13110-2025"
+    },
+    {
+      "catalogId": "13110_tran_lod3",
+      "name": "交通（道路）モデル（目黒区）",
+      "municipalityCode": "13110",
+      "featureType": "tran",
+      "lod": "3",
+      "year": 2025,
+      "specVersion": "5.0",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/4e/efd6d8-9086-4560-9668-e29e57f1ac0d/13110_meguro-ku_pref_2025_citygml_1_op_tran_3dtiles_lod3/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/13110-latest/citygml.zip",
+      "attributionId": "plateau-13110-2025"
+    },
+    {
+      "catalogId": "13113_bldg_lod2",
+      "name": "建築物モデル（渋谷区）",
+      "municipalityCode": "13113",
+      "featureType": "bldg",
+      "lod": "2",
+      "year": 2025,
+      "specVersion": "5.0",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/16/b016d3-42ef-4428-ad99-d229310b39fd/13113_shibuya-ku_pref_2025_citygml_1_op_bldg_3dtiles_13113_shibuya-ku_lod2/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/13113-latest/citygml.zip",
+      "attributionId": "plateau-13113-2025"
+    },
+    {
+      "catalogId": "13113_tran_lod3",
+      "name": "交通（道路）モデル（渋谷区）",
+      "municipalityCode": "13113",
+      "featureType": "tran",
+      "lod": "3",
+      "year": 2025,
+      "specVersion": "5.0",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/ba/3b3ca7-270b-4fd9-b355-27b1ea7d7df5/13113_shibuya-ku_pref_2025_citygml_1_op_tran_3dtiles_lod3/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/13113-latest/citygml.zip",
+      "attributionId": "plateau-13113-2025"
+    },
+    {
+      "catalogId": "13113_frn_lod3",
+      "name": "都市設備モデル（渋谷区）",
+      "municipalityCode": "13113",
+      "featureType": "frn",
+      "lod": "3",
+      "year": 2025,
+      "specVersion": "5.0",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/ec/00bf52-fdbf-4c0c-8ed8-3a9e1f5ea146/13113_shibuya-ku_pref_2025_citygml_1_op_frn_3dtiles_lod3/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/13113-latest/citygml.zip",
+      "attributionId": "plateau-13113-2025"
+    },
+    {
+      "catalogId": "13113_veg_SolitaryVegetationObject_lod3",
+      "name": "植生モデル 単独木（渋谷区）",
+      "municipalityCode": "13113",
+      "featureType": "veg",
+      "lod": "3",
+      "year": 2025,
+      "specVersion": "5.0",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/9f/a51d8e-3d44-447d-82f4-9a59ad51dfb9/13113_shibuya-ku_pref_2025_citygml_1_op_veg_SolitaryVegetationObject_3dtiles_lod3/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/13113-latest/citygml.zip",
+      "attributionId": "plateau-13113-2025"
+    },
+    {
+      "catalogId": "13116_bldg_lod2",
+      "name": "建築物モデル（豊島区）",
+      "municipalityCode": "13116",
+      "featureType": "bldg",
+      "lod": "2",
+      "year": 2025,
+      "specVersion": "5.0",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/a6/85dfbe-994a-4da4-90fc-ec7f4661d469/13116_toshima-ku_pref_2025_citygml_1_op_bldg_3dtiles_13116_toshima-ku_lod2/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/13116-latest/citygml.zip",
+      "attributionId": "plateau-13116-2025"
+    },
+    {
+      "catalogId": "13116_tran_lod3",
+      "name": "交通（道路）モデル（豊島区）",
+      "municipalityCode": "13116",
+      "featureType": "tran",
+      "lod": "3",
+      "year": 2025,
+      "specVersion": "5.0",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/38/08ee01-30ae-44a2-a31e-b56b47527b02/13116_toshima-ku_pref_2025_citygml_1_op_tran_3dtiles_lod3/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/13116-latest/citygml.zip",
+      "attributionId": "plateau-13116-2025"
+    },
+    {
+      "catalogId": "13116_frn_lod3",
+      "name": "都市設備モデル（豊島区）",
+      "municipalityCode": "13116",
+      "featureType": "frn",
+      "lod": "3",
+      "year": 2025,
+      "specVersion": "5.0",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/c0/c75580-f382-4dc6-8c50-97900c3cbfcb/13116_toshima-ku_pref_2025_citygml_1_op_frn_3dtiles_lod3/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/13116-latest/citygml.zip",
+      "attributionId": "plateau-13116-2025"
+    },
+    {
+      "catalogId": "13116_veg_SolitaryVegetationObject_lod3",
+      "name": "植生モデル 単独木（豊島区）",
+      "municipalityCode": "13116",
+      "featureType": "veg",
+      "lod": "3",
+      "year": 2025,
+      "specVersion": "5.0",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/9d/5736f3-ce9d-4498-981a-606b4e33f9b2/13116_toshima-ku_pref_2025_citygml_1_op_veg_SolitaryVegetationObject_3dtiles_lod3/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/13116-latest/citygml.zip",
+      "attributionId": "plateau-13116-2025"
+    },
+    {
+      "catalogId": "13117_bldg_lod2",
+      "name": "建築物モデル（北区）",
+      "municipalityCode": "13117",
+      "featureType": "bldg",
+      "lod": "2",
+      "year": 2025,
+      "specVersion": "5.0",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/fc/e0156d-7dbe-45a0-a379-0d62ae2348d8/13117_kita-ku_pref_2025_citygml_1_op_bldg_3dtiles_13117_kita-ku_lod2/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/13117-latest/citygml.zip",
+      "attributionId": "plateau-13117-2025"
+    },
+    {
+      "catalogId": "13117_tran_lod3",
+      "name": "交通（道路）モデル（北区）",
+      "municipalityCode": "13117",
+      "featureType": "tran",
+      "lod": "3",
+      "year": 2025,
+      "specVersion": "5.0",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/e8/fe4f69-1724-4cbb-9894-08b849e88906/13117_kita-ku_pref_2025_citygml_1_op_tran_3dtiles_lod3/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/13117-latest/citygml.zip",
+      "attributionId": "plateau-13117-2025"
+    },
+    {
+      "catalogId": "13118_bldg_lod2",
+      "name": "建築物モデル（荒川区）",
+      "municipalityCode": "13118",
+      "featureType": "bldg",
+      "lod": "2",
+      "year": 2025,
+      "specVersion": "5.0",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/0f/762e7a-da56-427d-827b-2c9dfc29edab/13118_arakawa-ku_pref_2025_citygml_1_op_bldg_3dtiles_13118_arakawa-ku_lod2/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/13118-latest/citygml.zip",
+      "attributionId": "plateau-13118-2025"
+    },
+    {
+      "catalogId": "13119_bldg_lod2",
+      "name": "建築物モデル（板橋区）",
+      "municipalityCode": "13119",
+      "featureType": "bldg",
+      "lod": "2",
+      "year": 2025,
+      "specVersion": "5.0",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/17/6b90ce-370e-4787-9c83-4c7905d0d82a/13119_itabashi-ku_pref_2025_citygml_1_op_bldg_3dtiles_13119_itabashi-ku_lod2/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/13119-latest/citygml.zip",
+      "attributionId": "plateau-13119-2025"
+    },
+    {
+      "catalogId": "13119_tran_lod3",
+      "name": "交通（道路）モデル（板橋区）",
+      "municipalityCode": "13119",
+      "featureType": "tran",
+      "lod": "3",
+      "year": 2025,
+      "specVersion": "5.0",
+      "textured": true,
+      "format": "3dtiles",
+      "url": "https://assets.cms.plateau.reearth.io/assets/7e/89ecd5-95a5-4de3-b279-e0fd8a6bf0ca/13119_itabashi-ku_pref_2025_citygml_1_op_tran_3dtiles_lod3/tileset.json",
+      "citygmlZipUrl": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/13119-latest/citygml.zip",
+      "attributionId": "plateau-13119-2025"
+    }
+  ],
+  "osmSources": [
+    {
+      "id": "osm-geofabrik-kanto",
+      "kind": "geofabrik-pbf",
+      "url": "https://download.geofabrik.de/asia/japan/kanto/kanto-latest.osm.pbf",
+      "layers": [
+        "roads",
+        "crosswalks",
+        "curbs",
+        "sidewalks",
+        "railways",
+        "trees",
+        "streetlights",
+        "street_furniture",
+        "water"
+      ],
+      "attributionId": "osm-odbl"
+    }
+  ],
+  "gsiDemSources": [
+    {
+      "id": "gsi-dem5a-png",
+      "product": "dem5a",
+      "tileUrlTemplate": "https://cyberjapandata.gsi.go.jp/xyz/dem5a_png/{z}/{x}/{y}.png",
+      "zoom": 15,
+      "encoding": "gsi-elevation-png-0.01m",
+      "priority": 1,
+      "attributionId": "gsi-dem5a"
+    },
+    {
+      "id": "gsi-dem10b-png",
+      "product": "dem10b",
+      "tileUrlTemplate": "https://cyberjapandata.gsi.go.jp/xyz/dem_png/{z}/{x}/{y}.png",
+      "zoom": 14,
+      "encoding": "gsi-elevation-png-0.01m",
+      "priority": 2,
+      "attributionId": "gsi-dem10b"
+    }
+  ],
+  "gsiOrthoSource": {
+    "id": "gsi-seamlessphoto",
+    "tileUrlTemplate": "https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/{z}/{x}/{y}.jpg",
+    "zoom": 18,
+    "attributionId": "gsi-seamlessphoto"
+  },
+  "railCorridors": [
+    {
+      "corridorId": "jr-yamanote-loop",
+      "name": {
+        "ja": "JR山手線 全周",
+        "en": "JR Yamanote Line, Full Loop"
+      },
+      "lineRefs": ["sk:line:kanto:jr-east-yamanote"],
+      "anchorSequence": [
+        "tokyo",
+        "yurakucho",
+        "shimbashi",
+        "hamamatsucho",
+        "tamachi",
+        "takanawa-gateway",
+        "shinagawa",
+        "osaki",
+        "gotanda",
+        "meguro",
+        "ebisu",
+        "shibuya",
+        "harajuku",
+        "yoyogi",
+        "shinjuku",
+        "shin-okubo",
+        "takadanobaba",
+        "mejiro",
+        "ikebukuro",
+        "otsuka",
+        "sugamo",
+        "komagome",
+        "tabata",
+        "nishi-nippori",
+        "nippori",
+        "uguisudani",
+        "ueno",
+        "okachimachi",
+        "akihabara",
+        "kanda",
+        "tokyo"
+      ],
+      "bufferM": 600
+    }
+  ],
+  "hubs": [
+    {
+      "hubId": "tokyo",
+      "name": {
+        "ja": "東京",
+        "en": "Tokyo"
+      },
+      "lonLat": [139.76669, 35.68097],
+      "radiusM": 700
+    },
+    {
+      "hubId": "shinagawa",
+      "name": {
+        "ja": "品川",
+        "en": "Shinagawa"
+      },
+      "lonLat": [139.73904, 35.6285],
+      "radiusM": 700
+    },
+    {
+      "hubId": "shibuya",
+      "name": {
+        "ja": "渋谷",
+        "en": "Shibuya"
+      },
+      "lonLat": [139.70164, 35.65811],
+      "radiusM": 700
+    },
+    {
+      "hubId": "shinjuku",
+      "name": {
+        "ja": "新宿",
+        "en": "Shinjuku"
+      },
+      "lonLat": [139.70062, 35.69019],
+      "radiusM": 700
+    },
+    {
+      "hubId": "ikebukuro",
+      "name": {
+        "ja": "池袋",
+        "en": "Ikebukuro"
+      },
+      "lonLat": [139.71109, 35.73028],
+      "radiusM": 700
+    },
+    {
+      "hubId": "ueno",
+      "name": {
+        "ja": "上野",
+        "en": "Ueno"
+      },
+      "lonLat": [139.77619, 35.71339],
+      "radiusM": 700
+    }
+  ],
+  "stationHeroAnchors": [
+    {
+      "anchorId": "tokyo",
+      "stationRef": "sk:station:kanto:jr-east-tokyo",
+      "name": {
+        "ja": "東京",
+        "en": "Tokyo"
+      },
+      "lonLat": [139.76669, 35.68097],
+      "coordinateAttributionId": "mlit-ksj-n02-25"
+    },
+    {
+      "anchorId": "yurakucho",
+      "stationRef": "sk:station:jp:ksj-003798",
+      "name": {
+        "ja": "有楽町",
+        "en": "Yurakucho"
+      },
+      "lonLat": [139.76326, 35.67504],
+      "coordinateAttributionId": "mlit-ksj-n02-25"
+    },
+    {
+      "anchorId": "shimbashi",
+      "stationRef": "sk:station:kanto:jr-east-shimbashi",
+      "name": {
+        "ja": "新橋",
+        "en": "Shimbashi"
+      },
+      "lonLat": [139.7582, 35.66639],
+      "coordinateAttributionId": "mlit-ksj-n02-25"
+    },
+    {
+      "anchorId": "hamamatsucho",
+      "stationRef": "sk:station:jp:ksj-003949",
+      "name": {
+        "ja": "浜松町",
+        "en": "Hamamatsucho"
+      },
+      "lonLat": [139.75713, 35.65541],
+      "coordinateAttributionId": "mlit-ksj-n02-25"
+    },
+    {
+      "anchorId": "tamachi",
+      "stationRef": "sk:station:jp:ksj-004000",
+      "name": {
+        "ja": "田町",
+        "en": "Tamachi"
+      },
+      "lonLat": [139.74761, 35.64574],
+      "coordinateAttributionId": "mlit-ksj-n02-25"
+    },
+    {
+      "anchorId": "takanawa-gateway",
+      "stationRef": "sk:station:jp:ksj-004061",
+      "name": {
+        "ja": "高輪ゲートウェイ",
+        "en": "Takanawa Gateway"
+      },
+      "lonLat": [139.74064, 35.63538],
+      "coordinateAttributionId": "mlit-ksj-n02-25"
+    },
+    {
+      "anchorId": "shinagawa",
+      "stationRef": "sk:station:kanto:jr-east-shinagawa",
+      "name": {
+        "ja": "品川",
+        "en": "Shinagawa"
+      },
+      "lonLat": [139.73904, 35.6285],
+      "coordinateAttributionId": "mlit-ksj-n02-25"
+    },
+    {
+      "anchorId": "osaki",
+      "stationRef": "sk:station:kanto:jr-east-osaki",
+      "name": {
+        "ja": "大崎",
+        "en": "Osaki"
+      },
+      "lonLat": [139.72825, 35.61995],
+      "coordinateAttributionId": "mlit-ksj-n02-25"
+    },
+    {
+      "anchorId": "gotanda",
+      "stationRef": "sk:station:kanto:jr-east-gotanda",
+      "name": {
+        "ja": "五反田",
+        "en": "Gotanda"
+      },
+      "lonLat": [139.72354, 35.6263],
+      "coordinateAttributionId": "mlit-ksj-n02-25"
+    },
+    {
+      "anchorId": "meguro",
+      "stationRef": "sk:station:kanto:jr-east-meguro",
+      "name": {
+        "ja": "目黒",
+        "en": "Meguro"
+      },
+      "lonLat": [139.71583, 35.63293],
+      "coordinateAttributionId": "mlit-ksj-n02-25"
+    },
+    {
+      "anchorId": "ebisu",
+      "stationRef": "sk:station:kanto:jr-east-ebisu",
+      "name": {
+        "ja": "恵比寿",
+        "en": "Ebisu"
+      },
+      "lonLat": [139.71013, 35.64668],
+      "coordinateAttributionId": "mlit-ksj-n02-25"
+    },
+    {
+      "anchorId": "shibuya",
+      "stationRef": "sk:station:kanto:jr-east-shibuya",
+      "name": {
+        "ja": "渋谷",
+        "en": "Shibuya"
+      },
+      "lonLat": [139.70164, 35.65811],
+      "coordinateAttributionId": "mlit-ksj-n02-25"
+    },
+    {
+      "anchorId": "harajuku",
+      "stationRef": "sk:station:kanto:jr-east-harajuku",
+      "name": {
+        "ja": "原宿",
+        "en": "Harajuku"
+      },
+      "lonLat": [139.70269, 35.67132],
+      "coordinateAttributionId": "mlit-ksj-n02-25"
+    },
+    {
+      "anchorId": "yoyogi",
+      "stationRef": "sk:station:kanto:jr-east-yoyogi",
+      "name": {
+        "ja": "代々木",
+        "en": "Yoyogi"
+      },
+      "lonLat": [139.70221, 35.6838],
+      "coordinateAttributionId": "mlit-ksj-n02-25"
+    },
+    {
+      "anchorId": "shinjuku",
+      "stationRef": "sk:station:kanto:jr-east-shinjuku",
+      "name": {
+        "ja": "新宿",
+        "en": "Shinjuku"
+      },
+      "lonLat": [139.70062, 35.69019],
+      "coordinateAttributionId": "mlit-ksj-n02-25"
+    },
+    {
+      "anchorId": "shin-okubo",
+      "stationRef": "sk:station:kanto:jr-east-shin-okubo",
+      "name": {
+        "ja": "新大久保",
+        "en": "Shin-Okubo"
+      },
+      "lonLat": [139.70026, 35.70093],
+      "coordinateAttributionId": "mlit-ksj-n02-25"
+    },
+    {
+      "anchorId": "takadanobaba",
+      "stationRef": "sk:station:kanto:jr-east-takadanobaba",
+      "name": {
+        "ja": "高田馬場",
+        "en": "Takadanobaba"
+      },
+      "lonLat": [139.70383, 35.7129],
+      "coordinateAttributionId": "mlit-ksj-n02-25"
+    },
+    {
+      "anchorId": "mejiro",
+      "stationRef": "sk:station:kanto:jr-east-mejiro",
+      "name": {
+        "ja": "目白",
+        "en": "Mejiro"
+      },
+      "lonLat": [139.70628, 35.72039],
+      "coordinateAttributionId": "mlit-ksj-n02-25"
+    },
+    {
+      "anchorId": "ikebukuro",
+      "stationRef": "sk:station:kanto:jr-east-ikebukuro",
+      "name": {
+        "ja": "池袋",
+        "en": "Ikebukuro"
+      },
+      "lonLat": [139.71109, 35.73028],
+      "coordinateAttributionId": "mlit-ksj-n02-25"
+    },
+    {
+      "anchorId": "otsuka",
+      "stationRef": "sk:station:kanto:jr-east-otsuka",
+      "name": {
+        "ja": "大塚",
+        "en": "Otsuka"
+      },
+      "lonLat": [139.72794, 35.73179],
+      "coordinateAttributionId": "mlit-ksj-n02-25"
+    },
+    {
+      "anchorId": "sugamo",
+      "stationRef": "sk:station:kanto:jr-east-sugamo",
+      "name": {
+        "ja": "巣鴨",
+        "en": "Sugamo"
+      },
+      "lonLat": [139.74035, 35.73372],
+      "coordinateAttributionId": "mlit-ksj-n02-25"
+    },
+    {
+      "anchorId": "komagome",
+      "stationRef": "sk:station:kanto:jr-east-komagome",
+      "name": {
+        "ja": "駒込",
+        "en": "Komagome"
+      },
+      "lonLat": [139.74805, 35.73686],
+      "coordinateAttributionId": "mlit-ksj-n02-25"
+    },
+    {
+      "anchorId": "tabata",
+      "stationRef": "sk:station:kanto:jr-east-tabata",
+      "name": {
+        "ja": "田端",
+        "en": "Tabata"
+      },
+      "lonLat": [139.76158, 35.73748],
+      "coordinateAttributionId": "mlit-ksj-n02-25"
+    },
+    {
+      "anchorId": "nishi-nippori",
+      "stationRef": "sk:station:jp:ksj-003373",
+      "name": {
+        "ja": "西日暮里",
+        "en": "Nishi-Nippori"
+      },
+      "lonLat": [139.76678, 35.73208],
+      "coordinateAttributionId": "mlit-ksj-n02-25"
+    },
+    {
+      "anchorId": "nippori",
+      "stationRef": "sk:station:kanto:jr-east-nippori",
+      "name": {
+        "ja": "日暮里",
+        "en": "Nippori"
+      },
+      "lonLat": [139.77133, 35.72787],
+      "coordinateAttributionId": "mlit-ksj-n02-25"
+    },
+    {
+      "anchorId": "uguisudani",
+      "stationRef": "sk:station:jp:ksj-003460",
+      "name": {
+        "ja": "鶯谷",
+        "en": "Uguisudani"
+      },
+      "lonLat": [139.77803, 35.72146],
+      "coordinateAttributionId": "mlit-ksj-n02-25"
+    },
+    {
+      "anchorId": "ueno",
+      "stationRef": "sk:station:kanto:jr-east-ueno",
+      "name": {
+        "ja": "上野",
+        "en": "Ueno"
+      },
+      "lonLat": [139.77619, 35.71339],
+      "coordinateAttributionId": "mlit-ksj-n02-25"
+    },
+    {
+      "anchorId": "okachimachi",
+      "stationRef": "sk:station:jp:ksj-003555",
+      "name": {
+        "ja": "御徒町",
+        "en": "Okachimachi"
+      },
+      "lonLat": [139.77472, 35.7072],
+      "coordinateAttributionId": "mlit-ksj-n02-25"
+    },
+    {
+      "anchorId": "akihabara",
+      "stationRef": "sk:station:kanto:jr-east-akihabara",
+      "name": {
+        "ja": "秋葉原",
+        "en": "Akihabara"
+      },
+      "lonLat": [139.77305, 35.69854],
+      "coordinateAttributionId": "mlit-ksj-n02-25"
+    },
+    {
+      "anchorId": "kanda",
+      "stationRef": "sk:station:kanto:jr-east-kanda",
+      "name": {
+        "ja": "神田",
+        "en": "Kanda"
+      },
+      "lonLat": [139.77087, 35.69177],
+      "coordinateAttributionId": "mlit-ksj-n02-25"
+    }
+  ],
+  "attributions": [
+    {
+      "id": "plateau-13101-2025",
+      "text": "出典：3D都市モデル（Project PLATEAU）千代田区（2025年度）（国土交通省・千代田区）を加工して作成",
+      "url": "https://www.geospatial.jp/ckan/dataset/plateau-13101-chiyoda-ku-2025",
+      "license": "公共データ利用規約（第1.0版）/ CC BY 4.0 互換（PLATEAU Site Policy）"
+    },
+    {
+      "id": "plateau-13102-2025",
+      "text": "出典：3D都市モデル（Project PLATEAU）中央区（2025年度）（国土交通省・中央区）を加工して作成",
+      "url": "https://www.geospatial.jp/ckan/dataset/plateau-13102-chuo-ku-2025",
+      "license": "公共データ利用規約（第1.0版）/ CC BY 4.0 互換（PLATEAU Site Policy）"
+    },
+    {
+      "id": "plateau-13103-2025",
+      "text": "出典：3D都市モデル（Project PLATEAU）港区（2025年度）（国土交通省・港区）を加工して作成",
+      "url": "https://www.geospatial.jp/ckan/dataset/plateau-13103-minato-ku-2025",
+      "license": "公共データ利用規約（第1.0版）/ CC BY 4.0 互換（PLATEAU Site Policy）"
+    },
+    {
+      "id": "plateau-13104-2025",
+      "text": "出典：3D都市モデル（Project PLATEAU）新宿区（2025年度）（国土交通省・新宿区）を加工して作成",
+      "url": "https://www.geospatial.jp/ckan/dataset/plateau-13104-shinjuku-ku-2025",
+      "license": "公共データ利用規約（第1.0版）/ CC BY 4.0 互換（PLATEAU Site Policy）"
+    },
+    {
+      "id": "plateau-13105-2025",
+      "text": "出典：3D都市モデル（Project PLATEAU）文京区（2025年度）（国土交通省・文京区）を加工して作成",
+      "url": "https://www.geospatial.jp/ckan/dataset/plateau-13105-bunkyo-ku-2025",
+      "license": "公共データ利用規約（第1.0版）/ CC BY 4.0 互換（PLATEAU Site Policy）"
+    },
+    {
+      "id": "plateau-13106-2025",
+      "text": "出典：3D都市モデル（Project PLATEAU）台東区（2025年度）（国土交通省・台東区）を加工して作成",
+      "url": "https://www.geospatial.jp/ckan/dataset/plateau-13106-taito-ku-2025",
+      "license": "公共データ利用規約（第1.0版）/ CC BY 4.0 互換（PLATEAU Site Policy）"
+    },
+    {
+      "id": "plateau-13109-2025",
+      "text": "出典：3D都市モデル（Project PLATEAU）品川区（2025年度）（国土交通省・品川区）を加工して作成",
+      "url": "https://www.geospatial.jp/ckan/dataset/plateau-13109-shinagawa-ku-2025",
+      "license": "公共データ利用規約（第1.0版）/ CC BY 4.0 互換（PLATEAU Site Policy）"
+    },
+    {
+      "id": "plateau-13110-2025",
+      "text": "出典：3D都市モデル（Project PLATEAU）目黒区（2025年度）（国土交通省・目黒区）を加工して作成",
+      "url": "https://www.geospatial.jp/ckan/dataset/plateau-13110-meguro-ku-2025",
+      "license": "公共データ利用規約（第1.0版）/ CC BY 4.0 互換（PLATEAU Site Policy）"
+    },
+    {
+      "id": "plateau-13113-2025",
+      "text": "出典：3D都市モデル（Project PLATEAU）渋谷区（2025年度）（国土交通省・渋谷区）を加工して作成",
+      "url": "https://www.geospatial.jp/ckan/dataset/plateau-13113-shibuya-ku-2025",
+      "license": "公共データ利用規約（第1.0版）/ CC BY 4.0 互換（PLATEAU Site Policy）"
+    },
+    {
+      "id": "plateau-13116-2025",
+      "text": "出典：3D都市モデル（Project PLATEAU）豊島区（2025年度）（国土交通省・豊島区）を加工して作成",
+      "url": "https://www.geospatial.jp/ckan/dataset/plateau-13116-toshima-ku-2025",
+      "license": "公共データ利用規約（第1.0版）/ CC BY 4.0 互換（PLATEAU Site Policy）"
+    },
+    {
+      "id": "plateau-13117-2025",
+      "text": "出典：3D都市モデル（Project PLATEAU）北区（2025年度）（国土交通省・北区）を加工して作成",
+      "url": "https://www.geospatial.jp/ckan/dataset/plateau-13117-kita-ku-2025",
+      "license": "公共データ利用規約（第1.0版）/ CC BY 4.0 互換（PLATEAU Site Policy）"
+    },
+    {
+      "id": "plateau-13118-2025",
+      "text": "出典：3D都市モデル（Project PLATEAU）荒川区（2025年度）（国土交通省・荒川区）を加工して作成",
+      "url": "https://www.geospatial.jp/ckan/dataset/plateau-13118-arakawa-ku-2025",
+      "license": "公共データ利用規約（第1.0版）/ CC BY 4.0 互換（PLATEAU Site Policy）"
+    },
+    {
+      "id": "plateau-13119-2025",
+      "text": "出典：3D都市モデル（Project PLATEAU）板橋区（2025年度）（国土交通省・板橋区）を加工して作成",
+      "url": "https://www.geospatial.jp/ckan/dataset/plateau-13119-itabashi-ku-2025",
+      "license": "公共データ利用規約（第1.0版）/ CC BY 4.0 互換（PLATEAU Site Policy）"
+    },
+    {
+      "id": "osm-odbl",
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "id": "gsi-dem5a",
+      "text": "出典：国土地理院 地理院タイル（標高タイル・基盤地図情報数値標高モデル DEM5A）を加工して作成",
+      "url": "https://maps.gsi.go.jp/development/ichiran.html",
+      "license": "国土地理院コンテンツ利用規約（公共データ利用規約 第1.0版 準拠）"
+    },
+    {
+      "id": "gsi-dem10b",
+      "text": "出典：国土地理院 地理院タイル（標高タイル・基盤地図情報数値標高モデル DEM10B）を加工して作成",
+      "url": "https://maps.gsi.go.jp/development/ichiran.html",
+      "license": "国土地理院コンテンツ利用規約（公共データ利用規約 第1.0版 準拠）"
+    },
+    {
+      "id": "gsi-seamlessphoto",
+      "text": "出典：国土地理院 地理院タイル（全国最新写真（シームレス））",
+      "url": "https://maps.gsi.go.jp/development/ichiran.html",
+      "license": "国土地理院コンテンツ利用規約（公共データ利用規約 第1.0版 準拠）"
+    },
+    {
+      "id": "gsi-jpgeo2024",
+      "text": "出典：国土地理院 ジオイド2024日本とその周辺（JPGEO2024）",
+      "url": "https://www.gsi.go.jp/buturisokuchi/grageo_reference.html",
+      "license": "基本測量成果：測量法第29条・第30条に基づく複製・使用承認が必要な場合あり"
+    },
+    {
+      "id": "mlit-ksj-n02-25",
+      "text": "出典：国土数値情報（鉄道データ N02-25）（国土交通省）を加工して作成",
+      "url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2025.html",
+      "license": "CC BY 4.0"
+    }
+  ]
+}

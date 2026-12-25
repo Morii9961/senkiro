@@ -17,6 +17,7 @@ under `src/` names a city, zone or municipality (`tests/source-scan.test.ts`).
 node src/cli.ts plan    --city tokyo-yamanote-west --buffer 300
 node src/cli.ts compile --city tokyo-yamanote-west --buffer 300 --out packs/tokyo-yamanote-west
 node src/cli.ts verify  --pack packs/tokyo-yamanote-west
+node src/cli.ts index   --pack <dir> --version 2026.12.24-1 --commit <full sha> --command "<compile command>"
 ```
 
 `--config <file.json>` compiles any other city from its own config. `--scope bbox` takes the whole
@@ -25,12 +26,20 @@ bounding box; `--tiles=tx_ty,tx_ty` a hand-picked set. Downloads are cached in
 53-tile Tokyo corridor takes about 8 minutes from a warm cache and peaks at 3.4 GiB of memory (run
 with `--max-old-space-size=12288`). Compiling twice from the same sources gives identical files.
 
-Lost connections and 5xx answers are retried with back-off; a 404 fails at once. If a compile stops
+Lost connections and 5xx answers are retried with back-off (three
+times; `--retries 10` for a poor connection); a 404 fails at once. If a compile stops
 halfway, run the same command again: every finished tile is read back, checked (size, CRC-32,
 decoding) and kept, provided the configuration, options and source files are unchanged. The state
 lives in `<out>/.compile-state/` and is removed when the pack is complete, so `compileSeconds` in the
 manifest covers the last run only. After changing the compiler's code, delete that folder before
 continuing.
+
+A building belongs to the tile that holds its centroid and may overhang it by the 256 m the format
+allows. One that reaches further is cut at the tile edges: each tile it touches holds its own piece
+under the same `gml:id`, so the building counts of those tiles add up to more than one.
+
+`index` verifies a pack kept outside the repository and writes the `pack-index.json` that
+`@senkiro/contracts` validates. It refuses files the manifest does not list.
 
 ## Pack layout
 

@@ -30,11 +30,21 @@ const ORANGE = '#ff8a14';
 const GREEN = '#35ff4e';
 const RED = '#ff2a14';
 const WHITE = '#ffffff';
-/** Platform messages; the row above keeps showing the train they are about. */
-const MESSAGES = {
-  approaching: { text: { ja: '電車がまいります', en: 'Train approaching' }, colour: RED },
-  dwelling: { text: { ja: '停車致します。', en: 'Now stopping' }, colour: ORANGE },
+/**
+ * Real JR East ATOS platform messages:
+ * - `approaching`: blinking red `電車がまいります` / `Train Approaching` on row 2 while row 1 stays.
+ * - `dwelling`: keeps normal 2 departure rows (real ATOS never prints "Now stopping" or standalone "停車致します。").
+ */
+export const ATOS_APPROACHING_MESSAGE = {
+  text: { ja: '電車がまいります', en: 'Train Approaching' },
+  colour: RED,
 } as const;
+
+export function atosBoardMessage(
+  phase: BoardContent['phase'],
+): typeof ATOS_APPROACHING_MESSAGE | null {
+  return phase === 'approaching' ? ATOS_APPROACHING_MESSAGE : null;
+}
 
 /** One platform's departure board: a printed metal header over two rows of 24-dot LED. */
 export class DepartureBoard {
@@ -133,7 +143,7 @@ export class DepartureBoard {
     }
     const language = Math.floor(this.#elapsed / LANGUAGE_S) % 2 === 0 ? 'ja' : 'en';
     const cars = Math.floor(this.#elapsed / FIELD_S) % 2 === 0;
-    const message = content.phase === 'approaching' || content.phase === 'dwelling';
+    const message = atosBoardMessage(content.phase) !== null;
     const lit = !message || Math.floor(this.#elapsed / BLINK_S) % 3 !== 2;
     const ledKey = [
       this.#fontRevision,
@@ -163,7 +173,7 @@ export class DepartureBoard {
       row.cars.ja,
       row.doors.ja,
       '方面0123456789:',
-      ...Object.values(MESSAGES).map((m) => m.text.ja),
+      ATOS_APPROACHING_MESSAGE.text.ja,
     ].join('');
   }
 
@@ -211,10 +221,7 @@ export class DepartureBoard {
     const { ctx: c, texture } = this.#led;
     c.fillStyle = '#000000';
     c.fillRect(0, 0, DOTS[0], DOTS[1]);
-    const message =
-      content.phase === 'approaching' || content.phase === 'dwelling'
-        ? MESSAGES[content.phase]
-        : null;
+    const message = atosBoardMessage(content.phase);
     this.#drawRow(c, content.rows[0], 3, language, cars);
     if (!message) {
       this.#drawRow(c, content.rows[1], 30, language, cars);

@@ -536,7 +536,7 @@ open.walk(
   nichomePassage,
   aLobby,
   false,
-  {},
+  { ways: ['steps'] },
   'A few steps. A stair lift operated by staff runs beside them.',
 );
 open.walk(
@@ -777,7 +777,7 @@ open.walk(
   otemon,
   paidPassage,
   true,
-  {},
+  { ways: ['steps', 'escalator', 'elevator'] },
   'A short flight of stairs, two escalators and a lift join the two. Both ends are marked B1F.',
 );
 open.walk('otemachi-hanzomon-transfer', hanzomonEast, hanzomonTransfer);
@@ -786,7 +786,7 @@ open.walk(
   sankei,
   marunouchiPlatforms['2'],
   true,
-  {},
+  { ways: ['ramp'] },
   'Tokyo Metro draws a step-free line down a slope. Both ends are counted as B1F.',
 );
 open.walk(
@@ -794,7 +794,7 @@ open.walk(
   nichome,
   marunouchiPlatforms['1'],
   true,
-  {},
+  { ways: ['steps', 'escalator', 'elevator'] },
   'Stairs, an escalator and a lift lead half a floor down. Both ends are counted as B1F.',
 );
 open.walk(
@@ -802,7 +802,7 @@ open.walk(
   nichome,
   marunouchiPlatforms['2'],
   false,
-  {},
+  { ways: ['steps', 'escalator'] },
   'Stairs and an escalator lead half a floor down. The lift serves platform 1 only.',
 );
 open.walk(

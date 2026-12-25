@@ -214,8 +214,25 @@
   align-items: center;
   gap: var(--sk-space-2);
 }
+.explorer button.enterWorldAction {
+  border-color: var(--sk-color-seal);
+  background: var(--sk-color-seal);
+  color: var(--sk-color-seal-ink);
+  font-weight: 700;
+}
+.explorer button.enterWorldAction:hover {
+  filter: brightness(0.94);
+}
 .fullscreen {
   color: inherit;
+}
+@keyframes fullscreenEnter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 .fullscreen[open] {
   position: fixed;
@@ -229,6 +246,12 @@
   border: 0;
   background: var(--sk-color-surface, Canvas);
   overscroll-behavior: contain;
+  animation: fullscreenEnter 240ms var(--sk-ease-out);
+}
+@media (prefers-reduced-motion: reduce) {
+  .fullscreen[open] {
+    animation: none;
+  }
 }
 .fullscreen[open] > .explorer[data-station-explorer] {
   --station-stage-height: max(20rem, calc(100dvh - 11rem));
@@ -719,6 +742,18 @@
   font-size: var(--sk-text-xs);
   color: var(--sk-color-text-muted);
   margin: 0.23rem 0;
+}
+.wayToggle {
+  display: inline;
+  padding: 0.2rem 0;
+  border: 0;
+  background: none;
+  color: var(--sk-color-text);
+  font: inherit;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
 }
 .steps {
   list-style: none;

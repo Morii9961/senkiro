@@ -34,6 +34,10 @@ export interface World3dQaHook {
   selectCar(carNumber: number): void;
   /** Close look at a departure board or a train sign; `null` gives the camera back. */
   inspect(subject: InspectionSubject | null, hubId?: string): void;
+  /** Places the platform walker ~4 m before a station's stair mouth (outer prompt zone). */
+  approachStair(hubId: string): boolean;
+  /** Enters the nearby station explorer from the outer stair prompt zone (same as pressing E). */
+  enterNearbyStair(): boolean;
   /** Texts now on every departure board and on the train's signs. */
   signs(): ReturnType<WorldRuntime['signTexts']> | null;
 }
@@ -99,6 +103,8 @@ function hook(
     flyToHub: (hubId) => runtime?.flyToHub(hubId),
     selectCar: (carNumber) => runtime?.selectCar(carNumber),
     inspect: (subject, hubId) => runtime?.inspect(subject, hubId ?? null),
+    approachStair: (hubId) => runtime?.approachStair(hubId) ?? false,
+    enterNearbyStair: () => runtime?.enterNearbyStair() ?? false,
     signs: () => runtime?.signTexts() ?? null,
   };
 }

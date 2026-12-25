@@ -30,6 +30,7 @@ export const tokyuPlatform = area(
   ),
   [-12, -15, 32, -11],
   {
+    sharedStationIds: ['sk:station:kanto:yokohama-minatomirai-yokohama'],
     tracks: [
       track(
         '1',

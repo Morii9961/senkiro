@@ -151,6 +151,34 @@ describe('findStationRoute', () => {
     expect(route.steps.map((s) => s.linkId)).toEqual([lk('lift-up'), lk('lift-down')]);
     expect(route.unconfirmedStepFreeCount).toBe(0);
     expect(found(findStationRoute(g, query('low', 'far'))).steps).toHaveLength(1);
+    // Without a confirmed way the fewest floors decide, not the fewest unconfirmed links.
+    hub.links = hub.links.map((l) => (l.id === lk('lift-up') ? { ...l, stepFree: null } : l));
+    hub.places.push(place('mid', 'b-b2', 'concourse', 'unpaid', { x0: 2, z0: 20, x1: 3, z1: 22 }));
+    hub.links = hub.links.filter((l) => l.id !== lk('unknown-walk'));
+    hub.links.push(
+      link('unknown-1', 'passage', 'low', 'mid', { stepFree: null, hasSteps: null }),
+      link('unknown-2', 'passage', 'mid', 'far', { stepFree: null, hasSteps: null }),
+    );
+    const flat = found(findStationRoute(buildIndoorGraph(hub), query('low', 'far', 'step_free')));
+    expect(flat.steps.map((s) => s.linkId)).toEqual([lk('unknown-1'), lk('unknown-2')]);
+  });
+
+  it('keeps out of a third company even when only its lifts are confirmed', () => {
+    const hub = fixtureHub();
+    const rect = { x0: 0, z0: 20, x1: 2, z1: 22 };
+    hub.places.push(
+      place('low', 'b-b2', 'concourse', 'unpaid', rect),
+      place('far', 'b-b2', 'concourse', 'unpaid', { x0: 5, z0: 20, x1: 9, z1: 22 }),
+      place('c-hall', 'b-b2', 'concourse', 'paid:c', { x0: 2, z0: 24, x1: 5, z1: 28 }),
+    );
+    hub.links.push(
+      link('street', 'passage', 'low', 'far', { stepFree: null, hasSteps: null }),
+      link('c-in', 'gate', 'low', 'c-hall', { gateKind: 'ticket' }),
+      link('c-out', 'gate', 'c-hall', 'far', { gateKind: 'ticket' }),
+    );
+    const route = found(findStationRoute(buildIndoorGraph(hub), query('low', 'far', 'step_free')));
+    expect(route.steps.map((s) => s.linkId)).toEqual([lk('street')]);
+    expect(route.unconfirmedStepFreeCount).toBe(1);
   });
 
   it('walks a ramp between floors and counts the floor, not a ride', () => {

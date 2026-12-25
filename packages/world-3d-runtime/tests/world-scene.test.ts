@@ -141,18 +141,36 @@ describe('a whole city with its railway', () => {
     expect(world.footprints.group.children).toHaveLength(0);
   });
 
-  it('faces platform tops up', () => {
-    const meshes: THREE.Mesh[] = [];
+  it('faces platform tops up and sweeps continuous coping and tactile lines with stair cutout', () => {
+    const slabs: THREE.Mesh[] = [];
+    const copings: THREE.Mesh[] = [];
+    const tactiles: THREE.Mesh[] = [];
     world.stations.group.traverse((o) => {
       const m = o as THREE.Mesh;
-      if (m.isMesh && (m.material as THREE.Material).name === 'senk-platform-slab') {
-        meshes.push(m);
+      if (!m.isMesh) {
+        return;
+      }
+      const name = (m.material as THREE.Material).name;
+      if (name === 'senk-platform-slab') {
+        slabs.push(m);
+      } else if (name === 'senk-platform-coping') {
+        copings.push(m);
+      } else if (name === 'senk-platform-tactile') {
+        tactiles.push(m);
       }
     });
-    expect(meshes).toHaveLength(world.runs.length);
-    for (const m of meshes) {
+    expect(slabs).toHaveLength(world.runs.length);
+    expect(copings).toHaveLength(world.runs.length);
+    expect(tactiles).toHaveLength(world.runs.length);
+    for (const m of [...slabs, ...copings, ...tactiles]) {
       const n = m.geometry.getAttribute('normal');
       expect(n.getY(0)).toBeGreaterThan(0.95);
+    }
+    for (const m of slabs) {
+      expect(m.geometry.getAttribute('aPlatCoord')).toBeDefined();
+      expect(m.geometry.getAttribute('aPlatTangent')).toBeDefined();
+      // Continuous curve sweep has far more vertices than 1 quad per bay
+      expect(m.geometry.getAttribute('position').count).toBeGreaterThan(200);
     }
   });
 });

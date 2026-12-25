@@ -16,6 +16,7 @@ import {
   HUB_REGION,
   type LocalizedNames,
   makeLocalizedNames,
+  type SkId,
 } from '@senkiro/contracts';
 
 export type HubStatus = 'station-3d' | 'phase-1-placeholder';
@@ -72,4 +73,38 @@ export function getHub(id: AppHub): HubEntry {
     throw new Error(`unknown hub ${id}`);
   }
   return hub;
+}
+
+/** Where a hub opens when the user comes from one part of it. */
+export interface HubOpening {
+  level: string;
+  selection: SkId<'place'>;
+}
+
+/**
+ * Tokyo and Otemachi are two complexes but one in-station model. Coming from Otemachi, the
+ * hub opens on Otemachi's own floor with one of its halls picked, not on Tokyo Station.
+ */
+const HUB_OPENINGS: Readonly<Record<string, HubOpening>> = {
+  'sk:complex:kanto:otemachi': {
+    level: 'B1F',
+    selection: 'sk:place:tokyo:otemachi-otemon-hall',
+  },
+  'sk:station:kanto:tokyo-metro-otemachi': {
+    level: 'B1F',
+    selection: 'sk:place:tokyo:otemachi-otemon-hall',
+  },
+  'sk:station:kanto:toei-otemachi': {
+    level: 'B1F',
+    selection: 'sk:place:tokyo:toei-otemachi-central-hall',
+  },
+};
+
+/** URL fields for opening a hub from an atlas station or complex; empty = the hub's default. */
+export function hubOpening(...from: readonly (string | undefined)[]): {
+  [Field in keyof HubOpening]: HubOpening[Field] | undefined;
+} {
+  const known = from.find((id) => id !== undefined && HUB_OPENINGS[id] !== undefined);
+  const opening = known === undefined ? undefined : HUB_OPENINGS[known];
+  return { level: opening?.level, selection: opening?.selection };
 }

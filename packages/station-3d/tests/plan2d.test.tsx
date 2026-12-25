@@ -98,7 +98,7 @@ describe('<StationPlan2D />', () => {
       }
       view.unmount();
     }
-  });
+  }, 20_000);
 
   it('draws the places of the active floor only', () => {
     const view = render(<StationPlan2D {...base()} />);

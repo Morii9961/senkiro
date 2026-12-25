@@ -58,26 +58,38 @@ for($y=0;$y -le 256;$y+=12){
     }
 }
 Save-Art 'header'
-# Independent matrices so the same glyphs are not stretched to fit two aspect ratios.
+# Independent matrices matching Wikimedia Commons E235-000 photos (no [JY] or [内回り] boxes).
 foreach($id in 'destination','side_led'){
     $front=$id -eq 'destination'
     $width=if($front){1536}else{1024}
     New-Canvas $width 256 '030609'
-    $off=if($front){-18}else{0}
-    Add-Block ($off+50) 34 181 181 '9fef38'
-    Add-Block ($off+65) 49 151 151 '071309'
-    Write-Label 'JY' ($off+74) 53 94 'ffffff'
     if($front){
-        Add-Block 245 40 366 166 '86dc25'
-        Write-Label '内回り' 269 51 102 '09110a'
-        Write-Label '山 手 線' 742 -19 132 'f9ffff'
-        Write-Label 'YAMANOTE LINE' 706 145 56 'e7f6ff'
-        Add-Block 180 231 1176 12 '9cfa34'
+        $fJp=[Drawing.Font]::new('Meiryo',144,[Drawing.FontStyle]::Bold,[Drawing.GraphicsUnit]::Pixel)
+        $fEn=[Drawing.Font]::new('Meiryo',72,[Drawing.FontStyle]::Bold,[Drawing.GraphicsUnit]::Pixel)
+        $wJp=$g.MeasureString('山手線',$fJp).Width
+        $wEn=$g.MeasureString('Yamanote Line',$fEn).Width
+        $gap=36.0
+        $startX=($width-($wJp+$gap+$wEn))/2.0
+        $bJp=Get-Paint 'f9ffff'
+        $bEn=Get-Paint 'eef7ff'
+        $g.DrawString('山手線',$fJp,$bJp,[float]$startX,[float]10)
+        $g.DrawString('Yamanote Line',$fEn,$bEn,[float]($startX+$wJp+$gap),[float]92)
+        $fJp.Dispose(); $fEn.Dispose(); $bJp.Dispose(); $bEn.Dispose()
+        Add-Block 96 226 1344 16 '99ec34'
     }else{
-        Write-Label '山手線' 265 4 142 'f9ffff'
-        Write-Label 'Yamanote' 716 44 49 'e7f6ff'
-        Write-Label 'Line' 716 104 49 'e7f6ff'
-        for($i=0;$i -lt 6;$i++){ Add-Block 259 (176+9*$i) 718 10 @('192711','304e18','4e811a','6ba422','89d433','a4f340')[$i] }
+        # Bottom ~35% full-width Yamanote green dot-matrix fade upward into pure black.
+        $fade=@('091206','11210a','1a330e','244712','305e17','3d761b','4b8f20','5aa824','6abf29','7ad42d','8ae631','96f236','9ef83a')
+        for($i=0;$i -lt $fade.Count;$i++){
+            Add-Block 0 (166+7*$i) $width 7 $fade[$i]
+        }
+        $fJp=[Drawing.Font]::new('Meiryo',156,[Drawing.FontStyle]::Bold,[Drawing.GraphicsUnit]::Pixel)
+        $fEn=[Drawing.Font]::new('Meiryo',62,[Drawing.FontStyle]::Bold,[Drawing.GraphicsUnit]::Pixel)
+        $bJp=Get-Paint 'f9ffff'
+        $bEn=Get-Paint 'eef7ff'
+        $g.DrawString('山手線',$fJp,$bJp,[float]44,[float]16)
+        $g.DrawString('Yamanote',$fEn,$bEn,[float]604,[float]46)
+        $g.DrawString('Line',$fEn,$bEn,[float]604,[float]122)
+        $fJp.Dispose(); $fEn.Dispose(); $bJp.Dispose(); $bEn.Dispose()
     }
     for($x=0;$x -lt $width;$x+=5){Add-Block $x 0 1 256 '030609'}
     for($y=0;$y -lt 256;$y+=5){Add-Block 0 $y $width 1 '030609'}
