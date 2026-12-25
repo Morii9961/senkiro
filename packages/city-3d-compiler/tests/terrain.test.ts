@@ -160,14 +160,19 @@ describe('5 m absolute lattice', () => {
     );
   });
 
-  it('refuses to invent a flat terrain when no product covers a tile', async () => {
+  it('writes "no data" throughout, not a flat terrain, when no product covers a tile', async () => {
     const empty = new TerrainCompiler(
       createCompileContext(config, new MemoryFetcher()),
       new DatasetHeightGuard(),
     );
     const t = city.tiles[0] as (typeof city.tiles)[number];
     await empty.prepare([t]);
-    expect(() => empty.compileTile(t)).toThrow(/no GSI DEM source has any data/);
+    const { grid, stats, attributionIds } = empty.compileTile(t);
+    expect(stats).toMatchObject({ noData: stats.samples, minHeightM: null, maxHeightM: null });
+    expect(attributionIds.length).toBeGreaterThan(0);
+    const back = decodeTerrainGrid(encodeTerrainGrid(grid));
+    expect(back.noDataCount).toBe(stats.samples);
+    expect(back.heights.every(Number.isNaN)).toBe(true);
   });
 
   it('fails loudly on a damaged DEM tile', async () => {

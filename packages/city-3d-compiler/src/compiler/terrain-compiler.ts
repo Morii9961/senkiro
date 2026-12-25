@@ -4,6 +4,8 @@
  * `terrain.bin` (SENK3D kind 2). Lattice samples sit on absolute multiples of the spacing on the
  * zone plane, so two neighbouring tiles evaluate bit-identical heights on their shared edge.
  *
+ * Samples without data in every product stay "no data"; no height is ever made up.
+ *
  * GSI DEM tiles are orthometric T.P. heights; they pass through the datum guard untouched and are
  * never geoid-corrected.
  */
@@ -211,12 +213,12 @@ export class TerrainCompiler {
         max = Math.max(max, f);
       }
     }
-    if (noData === count) {
-      throw new Error(
-        `Tile ${tile.tx}_${tile.ty}: no GSI DEM source has any data; refusing to write a flat placeholder terrain.`,
-      );
-    }
-    const used = this.#layers.filter((l) => (bySource[l.source.id] as number) > 0);
+    // Open water has no elevation in any product: the grid then says "no data" throughout, credited
+    // to the products that say so. Whether that is plausible is the pack compiler's decision.
+    const used =
+      noData === count
+        ? this.#layers
+        : this.#layers.filter((l) => (bySource[l.source.id] as number) > 0);
     const attributionIds = [...new Set(used.map((l) => l.source.attributionId))];
     return {
       tile,

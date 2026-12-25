@@ -2,15 +2,18 @@ import {
   decodeGiProbeVolume,
   decodeSenK3dContainer,
   decodeTerrainGrid,
+  getBuiltinCityPack,
   SENK3D_KIND,
   STREET_INSTANCE_KIND,
 } from '@senkiro/city-3d-core';
 import jpeg from 'jpeg-js';
 import { beforeAll, describe, expect, it } from 'vitest';
+import { compileCityPack, MemoryPackWriter } from '../src/compiler/pack-compiler.ts';
 import { decodeCompiledCityTile } from '../src/pack-format.ts';
 import { PACK_MANIFEST_FILE, type PackManifest } from '../src/pack-manifest.ts';
 import { verifyPack } from '../src/pack-verify.ts';
 import { type CompiledSyntheticPack, compileSyntheticPack } from './fixtures/compiled-pack.ts';
+import { createSyntheticCity } from './fixtures/synthetic-city.ts';
 
 const CITIES = [
   { cityId: 'tokyo-yamanote-west', epsg: 6677 },
@@ -168,5 +171,50 @@ describe.each(CITIES)('dry-run compile of $cityId (EPSG:$epsg)', ({ cityId, epsg
       expect(t.stats.giMeanSkyVisibility).toBeGreaterThan(0.2);
       expect(t.stats.giMeanSkyVisibility).toBeLessThan(1);
     }
+  });
+});
+
+describe('tiles without any elevation', () => {
+  const config = getBuiltinCityPack('yokohama-minatomirai');
+  // Buildings stand on columns 0 and 2; column 1 is empty. The sea starts at column 1.
+  const city = createSyntheticCity(
+    config,
+    [
+      { dx: 0, dy: 0 },
+      { dx: 2, dy: 0 },
+    ],
+    1,
+  );
+  const [land, built] = city.tiles as [(typeof city.tiles)[number], (typeof city.tiles)[number]];
+  const water = { tx: land.tx + 1, ty: land.ty };
+  const compile = async (tiles: readonly (typeof land)[]) => {
+    const writer = new MemoryPackWriter();
+    const { manifest } = await compileCityPack({
+      config,
+      fetcher: city.fetcher,
+      writer,
+      scope: { kind: 'tiles', tiles: [...tiles] },
+      generatedAt: '2026-12-25',
+      ortho: { sizePx: 64, jpegQuality: 70 },
+      gi: { horizontalSpacingM: 64, maxLayers: 4, minVerticalSpacingM: 8, raysPerDirection: 4 },
+    });
+    return { manifest, writer };
+  };
+
+  it('compiles open water as "no data" beside ordinary tiles', async () => {
+    const { manifest, writer } = await compile([land, water]);
+    const tile = manifest.tiles.find((t) => t.tx === water.tx) as PackManifest['tiles'][number];
+    const grid = decodeTerrainGrid(writer.files.get(tile.files.terrain.path) as Uint8Array);
+    expect(grid.noDataCount).toBe(grid.heights.length);
+    expect(tile.stats).toMatchObject({ buildings: 0, giValidProbes: 0 });
+    const report = await verifyPack(async (path) => writer.files.get(path) as Uint8Array);
+    expect(report.seamsChecked).toBe(1);
+  });
+
+  it('refuses a tile that has buildings but no elevation, and a pack without any', async () => {
+    await expect(compile([land, built])).rejects.toThrow(
+      /no GSI DEM source.*under its 2 buildings/,
+    );
+    await expect(compile([water])).rejects.toThrow(/any tile of the pack/);
   });
 });
