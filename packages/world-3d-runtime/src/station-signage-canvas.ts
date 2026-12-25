@@ -8,6 +8,8 @@ import { fitText, SIGN_FONT, whenSignFontReady } from './led-surface.ts';
 import type { StationNeighborSignSpec, StationPlatformSignage } from './rail-alignment.ts';
 
 const SIGN_SANS = `${SIGN_FONT}, "Noto Sans SC", "Noto Sans KR", "Malgun Gothic", sans-serif`;
+const SIGN_INK = '#0b0d10';
+const SIGN_INK_SUB = '#1a1e24';
 
 export interface StationNameSignParams {
   readonly spec: StationPlatformSignage | null;
@@ -57,7 +59,7 @@ export function drawStationNameSign(params: StationNameSignParams): THREE.Canvas
   const rightNeighbor = params.arrowDirection === 'right' ? nextNeighbor : prevNeighbor;
 
   const paint = () => {
-    c.fillStyle = '#1e2226';
+    c.fillStyle = SIGN_INK;
     c.fillRect(0, 0, W, H);
     c.fillStyle = '#f8f9f7';
     c.fillRect(10, 10, W - 20, H - 20);
@@ -68,7 +70,7 @@ export function drawStationNameSign(params: StationNameSignParams): THREE.Canvas
     const stationNum =
       spec?.stationNumber ?? (params.fallbackCode ? params.fallbackCode.slice(2).trim() : '');
     if (spec?.threeLetterCode) {
-      c.fillStyle = '#181b1e';
+      c.fillStyle = SIGN_INK;
       c.beginPath();
       c.roundRect(codeLeft, 26, codeW, 48, 6);
       c.fill();
@@ -89,7 +91,7 @@ export function drawStationNameSign(params: StationNameSignParams): THREE.Canvas
       c.beginPath();
       c.roundRect(codeLeft + 13, boxTop + 13, codeW - 26, boxH - 26, 3);
       c.fill();
-      c.fillStyle = '#14171a';
+      c.fillStyle = SIGN_INK;
       c.textAlign = 'center';
       c.textBaseline = 'alphabetic';
       c.font = `700 34px ${SIGN_SANS}`;
@@ -107,16 +109,16 @@ export function drawStationNameSign(params: StationNameSignParams): THREE.Canvas
       badges.forEach((badge, idx) => {
         const bx = startX + idx * stride;
         if (badge.filled) {
-          c.fillStyle = '#181b1e';
+          c.fillStyle = SIGN_INK;
           c.fillRect(bx, badgeY, badgeSize, badgeSize);
           c.fillStyle = '#ffffff';
         } else {
           c.fillStyle = '#ffffff';
           c.fillRect(bx, badgeY, badgeSize, badgeSize);
-          c.strokeStyle = '#181b1e';
+          c.strokeStyle = SIGN_INK;
           c.lineWidth = 4;
           c.strokeRect(bx + 2, badgeY + 2, badgeSize - 4, badgeSize - 4);
-          c.fillStyle = '#181b1e';
+          c.fillStyle = SIGN_INK;
         }
         c.textAlign = 'center';
         c.textBaseline = 'middle';
@@ -126,7 +128,7 @@ export function drawStationNameSign(params: StationNameSignParams): THREE.Canvas
     }
 
     const centerX = W / 2;
-    c.fillStyle = '#14171a';
+    c.fillStyle = SIGN_INK;
     c.textAlign = 'center';
     c.textBaseline = 'alphabetic';
     c.font = `700 112px ${SIGN_SANS}`;
@@ -140,7 +142,7 @@ export function drawStationNameSign(params: StationNameSignParams): THREE.Canvas
 
     if (spec) {
       const multiX = Math.max(centerX + kanjiW / 2 + 38, 1020);
-      c.fillStyle = '#25292e';
+      c.fillStyle = SIGN_INK_SUB;
       c.textAlign = 'left';
       c.font = `600 34px ${SIGN_SANS}`;
       fitText(c, spec.zhHans, multiX, 82, 220);
@@ -176,7 +178,7 @@ export function drawStationNameSign(params: StationNameSignParams): THREE.Canvas
     c.fillStyle = darkBandColor;
     c.fillRect(centerX - 184, bandY, 368, bandH);
 
-    c.fillStyle = '#14171a';
+    c.fillStyle = SIGN_INK;
     c.textBaseline = 'middle';
     c.font = `700 44px ${SIGN_SANS}`;
     if (leftNeighbor.ja) {
@@ -201,7 +203,7 @@ export function drawStationNameSign(params: StationNameSignParams): THREE.Canvas
     }
 
     const botBaseline = 372;
-    c.fillStyle = '#14171a';
+    c.fillStyle = SIGN_INK;
     c.textAlign = 'center';
     c.textBaseline = 'alphabetic';
     c.font = `700 48px ${SIGN_SANS}`;
@@ -220,7 +222,7 @@ export function drawStationNameSign(params: StationNameSignParams): THREE.Canvas
       c.fill();
       c.fillStyle = '#ffffff';
       c.fillRect(x + 6, y + 6, w - 12, h - 12);
-      c.fillStyle = '#14171a';
+      c.fillStyle = SIGN_INK;
       c.textAlign = 'center';
       c.textBaseline = 'alphabetic';
       c.font = `700 17px ${SIGN_SANS}`;
@@ -229,7 +231,7 @@ export function drawStationNameSign(params: StationNameSignParams): THREE.Canvas
       c.fillText(num, x + w / 2, y + 46);
     };
 
-    c.fillStyle = '#1f2328';
+    c.fillStyle = SIGN_INK_SUB;
     c.font = `600 32px ${SIGN_SANS}`;
     if (leftNeighbor.en) {
       if (params.arrowDirection === 'left' && leftNeighbor.code) {
@@ -268,7 +270,7 @@ export function drawStationNameSign(params: StationNameSignParams): THREE.Canvas
 }
 
 function drawStairPictogram(c: CanvasRenderingContext2D, x: number, y: number, size: number): void {
-  c.fillStyle = '#14171a';
+  c.fillStyle = SIGN_INK;
   c.beginPath();
   c.roundRect(x, y, size, size, 10);
   c.fill();
@@ -301,7 +303,7 @@ function drawStairPictogram(c: CanvasRenderingContext2D, x: number, y: number, s
 }
 
 function drawBoldDownArrow(c: CanvasRenderingContext2D, cx: number, topY: number, h: number): void {
-  c.fillStyle = '#14171a';
+  c.fillStyle = SIGN_INK;
   const shaftW = h * 0.26;
   const headW = h * 0.68;
   const headH = h * 0.44;
@@ -326,7 +328,7 @@ export function drawExitTransferSign(
   const c = canvas.getContext('2d') as CanvasRenderingContext2D;
 
   const paint = () => {
-    c.fillStyle = '#1e2226';
+    c.fillStyle = SIGN_INK;
     c.fillRect(0, 0, W, H);
 
     const pad = 12;
@@ -339,7 +341,7 @@ export function drawExitTransferSign(
     drawBoldDownArrow(c, 74, 62, 138);
     drawStairPictogram(c, 34, 232, 82);
 
-    c.fillStyle = '#14171a';
+    c.fillStyle = SIGN_INK;
     c.textAlign = 'left';
     c.textBaseline = 'alphabetic';
     c.font = `700 32px ${SIGN_SANS}`;
@@ -348,7 +350,7 @@ export function drawExitTransferSign(
 
     let yCursor = 154;
     for (const exit of spec.exits) {
-      c.fillStyle = '#14171a';
+      c.fillStyle = SIGN_INK;
       c.font = `700 54px ${SIGN_SANS}`;
       fitText(c, exit.ja, 142, yCursor, splitX - 170);
       c.font = `600 28px ${SIGN_SANS}`;
@@ -361,7 +363,7 @@ export function drawExitTransferSign(
     c.fillStyle = '#f7f8f5';
     c.fillRect(rightX, pad, rightW, innerH);
 
-    c.fillStyle = '#1e2226';
+    c.fillStyle = SIGN_INK;
     c.fillRect(rightX, pad, rightW, 64);
     c.fillStyle = '#ffffff';
     c.textAlign = 'left';
@@ -383,27 +385,32 @@ export function drawExitTransferSign(
       c.beginPath();
       c.roundRect(bx, by, sq, sq, 7);
       c.fill();
-      c.fillStyle = line.textHex;
+      if (line.textHex !== '#ffffff') {
+        c.strokeStyle = SIGN_INK;
+        c.lineWidth = 2.5;
+        c.stroke();
+      }
+      c.fillStyle = line.textHex === '#ffffff' ? '#ffffff' : SIGN_INK;
       c.textAlign = 'center';
       c.textBaseline = 'middle';
       c.font = `700 28px ${SIGN_SANS}`;
       c.fillText(line.code, bx + sq / 2, by + sq / 2 + 1);
 
-      c.fillStyle = '#14171a';
+      c.fillStyle = SIGN_INK;
       c.textAlign = 'left';
       c.textBaseline = 'alphabetic';
       c.font = `700 30px ${SIGN_SANS}`;
       fitText(c, line.ja, bx + sq + 12, by + 28, colW - sq - 20);
-      c.fillStyle = '#3b4046';
+      c.fillStyle = SIGN_INK_SUB;
       c.font = `600 20px ${SIGN_SANS}`;
       fitText(c, line.en, bx + sq + 12, by + 54, colW - sq - 20);
     });
 
     const subH = 92;
     const subY = H - pad - subH;
-    c.fillStyle = '#ffdf38';
+    c.fillStyle = '#ffd400';
     c.fillRect(rightX, subY, rightW, subH);
-    c.fillStyle = '#14171a';
+    c.fillStyle = SIGN_INK;
     c.fillRect(rightX, subY, rightW, 3);
     c.textAlign = 'left';
     c.textBaseline = 'alphabetic';

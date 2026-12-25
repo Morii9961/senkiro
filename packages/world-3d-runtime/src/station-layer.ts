@@ -1281,11 +1281,12 @@ export class StationLayer {
           new THREE.MeshStandardMaterial({
             map: texture,
             emissiveMap: texture,
+            color: 0x64686e,
             emissive: 0xffffff,
-            emissiveIntensity: 0.14,
-            roughness: 0.78,
-            metalness: 0.02,
-            envMapIntensity: 0.25,
+            emissiveIntensity: 0.26,
+            roughness: 0.94,
+            metalness: 0,
+            envMapIntensity: 0.05,
           }),
         );
         this.#signMaterials.push(mat);
@@ -1357,11 +1358,12 @@ export class StationLayer {
         new THREE.MeshStandardMaterial({
           map: texture,
           emissiveMap: texture,
+          color: 0x64686e,
           emissive: 0xffffff,
-          emissiveIntensity: 0.14,
-          roughness: 0.78,
-          metalness: 0.02,
-          envMapIntensity: 0.25,
+          emissiveIntensity: 0.26,
+          roughness: 0.94,
+          metalness: 0,
+          envMapIntensity: 0.05,
         }),
       );
       this.#signMaterials.push(faceMat);
@@ -1429,7 +1431,7 @@ export class StationLayer {
       m.emissiveIntensity = on ? 5 : 1.1;
     }
     for (const m of this.#signMaterials) {
-      m.emissiveIntensity = on ? 0.62 : 0.14;
+      m.emissiveIntensity = on ? 0.72 : 0.26;
     }
     this.#tubeGlow.value = on ? 1 : 0.25;
     for (const b of this.#boards) {

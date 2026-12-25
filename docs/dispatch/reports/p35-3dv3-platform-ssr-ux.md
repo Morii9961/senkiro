@@ -3,7 +3,7 @@
 - **Status**: `READY_FOR_MERGE`
 - **Branch**: `feat/p35-3dv3-platform-ssr-ux`
 - **Base Commit**: `5fdfa462cb35ddd2e454312961115277b563b96b`
-- **Head Commit**: Updated upon final report commit (see `git rev-parse HEAD`; code HEAD `3e844e3`)
+- **Head Commit**: Updated upon R1 report commit (see `git rev-parse HEAD`; includes R1 daytime signage AgX contrast fix)
 - **Model Used**: Gemini 4 Neon (High)
 
 ---
@@ -57,6 +57,11 @@
   - Split platform stair interaction into a restrained zero-radius dark-slate hairline approach prompt within `6.5 m` of the stair mouth (`靠近新宿站内通道 · 步入楼梯口或按 E 进入站内 3D`) and a tight inner stairwell trigger strictly inside the guardrails so walking past along the platform never triggers an accidental exit.
   - Added smooth first-load curtain fade-out + gentle 0.85 s camera intro settle and bidirectional 3D ↔ `<StationExplorer />` veil transitions honoring `prefers-reduced-motion`.
   - Wired `StationExplorerBridgeSlot` and `packages/station-3d` so entering Shinjuku Station from the 3D world (via button, stair entry, or `E` key) always opens `<StationExplorer />` in fullscreen mode with all floors expanded (`全部楼层`), and natively surfaces the `进入该站台 3D 实景` return action in both the fullscreen header and platform details card.
+
+- [x] **R1 · P1 Daytime Signage AgX Glare & Saturation Fix**
+  - Lowered backlit sign face diffuse albedo and specular washout in `station-layer.ts` (`color: 0x64686e`, `roughness: 0.94`, `metalness: 0`, `envMapIntensity: 0.05`, day/night `emissiveIntensity: 0.26 / 0.72`) so noon sunlight + GI never pushes the yellow exit block or colored line badges into AgX's desaturating highlight shoulder while keeping night backlit signs crisp and bright.
+  - Deepened dark ink, arrows, pictograms, and header bar in `station-signage-canvas.ts` to `#0b0d10` (secondary `#1a1e24`) and added a crisp `#0b0d10` outline on non-white-text badges (`[JB]`) for strong daytime legibility.
+  - Recaptured and pixel-audited `05-shinjuku-exit-sign-and-stair-prompt.png` (noon 12:00) and `06-shinjuku-night-signage-no-ssr-ghost.png` (night 19:30): both **PASS**.
 
 ---
 
