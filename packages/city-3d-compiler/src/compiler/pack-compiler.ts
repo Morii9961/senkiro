@@ -30,7 +30,12 @@ import {
   type PackTile,
   parsePackManifest,
 } from '../pack-manifest.ts';
-import { compileBuildingTile, projectBuildings } from './building-compiler.ts';
+import {
+  compileBuildingTile,
+  isInTile,
+  type ProjectedBuilding,
+  projectBuildings,
+} from './building-compiler.ts';
 import { type CheckpointStore, fingerprintOf, saveTile, takeOverTile } from './checkpoint.ts';
 import {
   type CompileLogger,
@@ -56,7 +61,7 @@ import { type ScenePoint, StreetSceneCompiler } from './osm-drape-compiler.ts';
 import { classifyFurniture, FURNITURE_VARIANTS } from './plateau/furniture-classes.ts';
 import { PlateauSource } from './plateau/plateau-source.ts';
 import type { ByteFetcher } from './sources/fetcher.ts';
-import { TerrainCompiler } from './terrain-compiler.ts';
+import { type CompiledTerrainTile, TerrainCompiler } from './terrain-compiler.ts';
 import { type PackScope, selectPackTiles } from './tile-selection.ts';
 
 export const COMPILER_NAME = '@senkiro/city-3d-compiler';
@@ -110,6 +115,28 @@ function neighbourRing(tiles: readonly TileIndex[]): TileIndex[] {
   return [...out.values()];
 }
 
+/**
+ * A tile without any elevation is accepted as open water only if nothing is built there; a pack
+ * without any elevation at all means the DEM sources are wrong.
+ */
+function assertPlausibleTerrain(
+  terrain: readonly CompiledTerrainTile[],
+  buildings: readonly ProjectedBuilding[],
+): void {
+  const empty = terrain.filter((t) => t.stats.noData === t.stats.samples);
+  if (empty.length === terrain.length) {
+    throw new Error('No GSI DEM source has any data for any tile of the pack.');
+  }
+  for (const { tile } of empty) {
+    const count = buildings.filter((b) => isInTile(b, tile)).length;
+    if (count > 0) {
+      throw new Error(
+        `Tile ${tile.tx}_${tile.ty}: no GSI DEM source has any data under its ${count} buildings; refusing to write a flat placeholder terrain.`,
+      );
+    }
+  }
+}
+
 export async function compileCityPack(options: CompilePackOptions): Promise<CompilePackResult> {
   const started = performance.now();
   const log = options.log ?? (() => undefined);
@@ -147,6 +174,7 @@ export async function compileCityPack(options: CompilePackOptions): Promise<Comp
   const plateauBox = planeRectToLonLatBox(ctx.frame, grow(200));
   const buildings = projectBuildings(ctx, await plateau.loadBuildings(plateauBox));
   log(`PLATEAU: ${buildings.length} buildings projected`);
+  assertPlausibleTerrain([...terrainTiles.values()], buildings);
   const scenePoints: ScenePoint[] = [];
   const furnitureNotInstanced: Record<string, number> = {};
   const pointBox = planeRectToLonLatBox(ctx.frame, grow(10));

@@ -540,10 +540,9 @@ export class GiProbeBaker {
         }
       }
     }
-    if (!Number.isFinite(minG)) {
-      throw new Error(`Tile ${tile.tx}_${tile.ty}: no terrain under any GI probe column.`);
-    }
-    const originUp = Math.floor(minG) + 1.5;
+    // Over open water no probe column has ground: the grid starts at sea level (T.P. 0) and its
+    // probes are marked invalid below.
+    const originUp = (Number.isFinite(minG) ? Math.floor(minG) : 0) + 1.5;
     const range = Math.max(ras.maxZ + 4 - originUp, this.#opts.minVerticalSpacingM);
     const dz = Math.max(
       this.#opts.minVerticalSpacingM,

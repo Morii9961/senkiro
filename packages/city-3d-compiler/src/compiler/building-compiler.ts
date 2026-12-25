@@ -359,7 +359,7 @@ function clipEdgeToTile(edge: BaseEdge, rect: PlaneRect): BaseEdge | null {
 }
 
 /** Whether the building leaves any emitted surface in the tile. */
-function isInTile(b: ProjectedBuilding, tile: TileIndex): boolean {
+export function isInTile(b: ProjectedBuilding, tile: TileIndex): boolean {
   if (!b.cutExtent) {
     return b.tile.tx === tile.tx && b.tile.ty === tile.ty;
   }

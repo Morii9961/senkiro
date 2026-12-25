@@ -38,6 +38,10 @@ A building belongs to the tile that holds its centroid and may overhang it by th
 allows. One that reaches further is cut at the tile edges: each tile it touches holds its own piece
 under the same `gml:id`, so the building counts of those tiles add up to more than one.
 
+A tile over open water has no elevation in any GSI product. Its terrain is written as "no data"
+throughout and its GI probes as invalid; no height is made up. The compile fails if such a tile has
+buildings, or if no tile of the pack has elevation.
+
 `index` verifies a pack kept outside the repository and writes the `pack-index.json` that
 `@senkiro/contracts` validates. It refuses files the manifest does not list.
 
