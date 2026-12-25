@@ -5,7 +5,7 @@
   "integration_branch": "integration/phase-4",
   "integration_worktree": "E:/SENKIRO/worktrees/integration-phase-4",
   "fork": "38ba910",
-  "updated_at": "2026-12-25T23:58:00+08:00",
+  "updated_at": "2026-12-26T00:08:00+08:00",
   "units": [
     {
       "id": "P4-W0-S1",
@@ -392,12 +392,12 @@
       "id": "P4-S6-B",
       "wave": "P4-W3",
       "title": "重点城市实景接入：六城瓦片、地下站台、列车与案内板",
-      "executor": "Claude Opus 5.6",
+      "executor": "Gemini 4 Neon",
       "effort": "high",
-      "trailer": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+      "trailer": "Co-authored-by: gemini-code-assist[bot] <176961590+gemini-code-assist[bot]@users.noreply.github.com>",
       "branch": "feat/p4-city-tiles",
       "worktree": "E:/Workteree/SENKIRO/p4-city-tiles",
-      "brief": null,
+      "brief": "docs/dispatch/phase-4/s6-b-city-tiles.md",
       "report": "docs/dispatch/reports/p4-city-tiles.md",
       "depends_on": [
         "P4-S6-B1",
@@ -405,9 +405,13 @@
         "P4-S7",
         "P3.5-3D-V3"
       ],
-      "owned_paths": [],
-      "status": "planned",
-      "note": "瓦片编译拆到 S6-B1；地下站场用 S6-E 套件（README §7.2）；先读电子屏手册（README §7.5）；站台底座等 V3-W4 合流"
+      "owned_paths": [
+        "packages/world-3d-runtime/{src,tests}/**",
+        "apps/web/src/{modules,features}/rail-3d/**",
+        "apps/web/tests/{rail-3d,world-3d}/**"
+      ],
+      "status": "in_progress",
+      "note": "四大前置全部合入，派单书已定稿，独立 Neon High 会话启动施工"
     },
     {
       "id": "P4-S6-D1",
@@ -561,10 +565,12 @@
         "packages/rail-3d-assets/tests/p4-underground-platform*.test.ts",
         "packages/contracts/src/resource-pack.ts"
       ],
-      "status": "in_progress",
-      "note": "第一阶段已合入 5e61635；地坪、边沿、盲道与隧道壁要能沿曲线连续扫掠；出包前按 V3-W4 的接口核对",
-      "session": "local_8ba5bdc0-4481-4b29-b54b-654a35bf7223",
-      "launch": "da7881d"
+      "status": "merged",
+      "note": "21 件地下站台 GLB（57.37 MiB / 1.82M tris）与 99 条连续曲线扫掠截面全部出包核验，5 视角 Cycles 审片与 21/21 gltf-validator 0 错 0 警，解锁 P4-S6-B",
+      "session": "dd0e0e8e-c5d3-45dc-951f-1738172363e3",
+      "launch": "da7881d",
+      "head": "dc46c00",
+      "merge": "d317dd5"
     },
     {
       "id": "P4-S5-C",
