@@ -28,6 +28,7 @@ export * from './compiler/sources/remote-zip.ts';
 export * from './compiler/terrain-compiler.ts';
 export * from './compiler/tile-selection.ts';
 export * from './pack-format.ts';
+export * from './pack-index.ts';
 export * from './pack-manifest.ts';
 export * from './pack-verify.ts';
 export * from './terrain-mesh.ts';

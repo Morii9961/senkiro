@@ -1,7 +1,8 @@
 /**
  * Building compiler: PLATEAU buildings → SENK3D `BLDG` chunks. Each building goes to the tile that
- * contains its footprint centroid (tile-local coordinates may overhang, as the format allows), so
- * no building is ever split or duplicated across tiles.
+ * contains its footprint centroid (tile-local coordinates may overhang, as the format allows). Only
+ * a building that reaches further than the format's margin around that tile is cut: every tile it
+ * touches then holds the piece inside its own square, under the same `gml:id`, and counts it once.
  *
  * - Geometry: LOD2 `boundedBy` surfaces (roof / wall / outer ceiling / outer floor), else the LOD1
  *   solid classified by normal. Ground and closure surfaces are not emitted.
@@ -19,12 +20,13 @@ import {
   CITY_TILE_SIZE_M,
   type FacadeClassId,
   projectLonLatArray,
+  TILE_LOCAL_MARGIN_M,
   type TileIndex,
   tileIndexForJprcs,
 } from '@senkiro/city-3d-core';
-import type { CompileContext } from './context.ts';
+import { type CompileContext, type PlaneRect, tilePlaneRect } from './context.ts';
 import { BuildingMeshBuilder } from './geometry/mesh-builder.ts';
-import { newellNormal, triangulatePlanar3 } from './geometry/polygon.ts';
+import { newellNormal, type PlanarTriangulation, triangulatePlanar3 } from './geometry/polygon.ts';
 import type { TerrainField } from './geometry/terrain-field.ts';
 import type { SurfaceKind } from './plateau/citygml-parser.ts';
 import type { PlateauBuildingWithSource } from './plateau/plateau-source.ts';
@@ -48,6 +50,11 @@ export interface ProjectedBuilding {
   readonly baseZ: number;
   readonly topZ: number;
   readonly tile: TileIndex;
+  /**
+   * Set when the building does not fit the overhang allowed around `tile`: its horizontal extent
+   * (absolute metres). Such a building is cut at the tile edges instead of going to `tile` alone.
+   */
+  readonly cutExtent?: PlaneRect;
 }
 
 function hash32(text: string): number {
@@ -184,6 +191,10 @@ export function projectBuildings(
     let n = 0;
     let baseZ = Number.POSITIVE_INFINITY;
     let topZ = Number.NEGATIVE_INFINITY;
+    let minE = Number.POSITIVE_INFINITY;
+    let minN = Number.POSITIVE_INFINITY;
+    let maxE = Number.NEGATIVE_INFINITY;
+    let maxN = Number.NEGATIVE_INFINITY;
     const project = (ring: Float64Array): Float64Array => {
       const count = ring.length / 3;
       const ll = new Float64Array(count * 2);
@@ -206,6 +217,10 @@ export function projectBuildings(
         sx += exterior[i] as number;
         sy += exterior[i + 1] as number;
         n += 1;
+        minE = Math.min(minE, exterior[i] as number);
+        maxE = Math.max(maxE, exterior[i] as number);
+        minN = Math.min(minN, exterior[i + 1] as number);
+        maxN = Math.max(maxN, exterior[i + 1] as number);
         baseZ = Math.min(baseZ, exterior[i + 2] as number);
         topZ = Math.max(topZ, exterior[i + 2] as number);
       }
@@ -216,6 +231,10 @@ export function projectBuildings(
     }
     const centroidE = sx / n;
     const centroidN = sy / n;
+    const tile = tileIndexForJprcs(centroidE, centroidN, CITY_TILE_SIZE_M);
+    const allowed = tilePlaneRect(tile, TILE_LOCAL_MARGIN_M);
+    const fits =
+      minE >= allowed.minE && maxE <= allowed.maxE && minN >= allowed.minN && maxN <= allowed.maxN;
     out.push({
       source: b,
       polygons: polys,
@@ -223,7 +242,8 @@ export function projectBuildings(
       centroidN,
       baseZ,
       topZ,
-      tile: tileIndexForJprcs(centroidE, centroidN, CITY_TILE_SIZE_M),
+      tile,
+      ...(fits ? {} : { cutExtent: { minE, minN, maxE, maxN } }),
     });
   }
   return out;
@@ -248,6 +268,130 @@ function classify(surface: SurfaceKind, nz: number): 'roof' | 'wall' | null {
   }
 }
 
+/**
+ * The part of a triangle inside the tile square, as a fan of triangles (tile-local x, y, z). Points
+ * on the cut are computed from the edge in a fixed direction, so both tiles get the same point. A
+ * triangle lying in the east or north edge belongs to the next tile.
+ */
+function clipToTile(triangle: readonly number[]): number[] {
+  let ring = [...triangle];
+  for (const axis of [0, 1]) {
+    for (const [limit, sign] of [
+      [0, 1],
+      [CITY_TILE_SIZE_M, -1],
+    ] as const) {
+      const depth = (i: number): number => sign * ((ring[i * 3 + axis] as number) - limit);
+      const out: number[] = [];
+      const n = ring.length / 3;
+      let inside = 0;
+      for (let i = 0; i < n; i += 1) {
+        const j = (i + 1) % n;
+        const di = depth(i);
+        const dj = depth(j);
+        inside = Math.max(inside, di);
+        if (di >= 0) {
+          out.push(...ring.slice(i * 3, i * 3 + 3));
+        }
+        if ((di < 0 && dj > 0) || (di > 0 && dj < 0)) {
+          const [a, b] = di < dj ? [i, j] : [j, i];
+          const t = depth(a) / (depth(a) - depth(b));
+          const cut = [0, 1, 2].map((k) => {
+            const from = ring[a * 3 + k] as number;
+            return from + ((ring[b * 3 + k] as number) - from) * t;
+          });
+          cut[axis] = limit;
+          out.push(...cut);
+        }
+      }
+      if (out.length < 9 || (sign < 0 && inside === 0)) {
+        return [];
+      }
+      ring = out;
+    }
+  }
+  const fan: number[] = [];
+  for (let i = 1; i + 1 < ring.length / 3; i += 1) {
+    const [a, b, c] = [
+      ring.slice(0, 3),
+      ring.slice(i * 3, i * 3 + 3),
+      ring.slice(i * 3 + 3, i * 3 + 6),
+    ];
+    const [ux, uy, uz] = [0, 1, 2].map((k) => (b[k] as number) - (a[k] as number)) as Vec3;
+    const [vx, vy, vz] = [0, 1, 2].map((k) => (c[k] as number) - (a[k] as number)) as Vec3;
+    if (Math.hypot(uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx) > 1e-6) {
+      fan.push(...a, ...b, ...c);
+    }
+  }
+  return fan;
+}
+
+type Vec3 = [number, number, number];
+
+/** The part of a base edge inside the tile square, or null. */
+function clipEdgeToTile(edge: BaseEdge, rect: PlaneRect): BaseEdge | null {
+  let t0 = 0;
+  let t1 = 1;
+  for (const [from, to, lo, hi] of [
+    [edge.a[0], edge.b[0], rect.minE, rect.maxE],
+    [edge.a[1], edge.b[1], rect.minN, rect.maxN],
+  ] as const) {
+    const d = to - from;
+    if (d === 0) {
+      if (from < lo || from >= hi) {
+        return null;
+      }
+      continue;
+    }
+    const [enter, leave] =
+      d > 0 ? [(lo - from) / d, (hi - from) / d] : [(hi - from) / d, (lo - from) / d];
+    t0 = Math.max(t0, enter);
+    t1 = Math.min(t1, leave);
+  }
+  if (t1 <= t0) {
+    return null;
+  }
+  const at = (t: number): Vec3 =>
+    [0, 1, 2].map((k) => {
+      const from = edge.a[k] as number;
+      return from + ((edge.b[k] as number) - from) * t;
+    }) as Vec3;
+  return { a: t0 > 0 ? at(t0) : edge.a, b: t1 < 1 ? at(t1) : edge.b, normal: edge.normal };
+}
+
+/** Whether the building leaves any emitted surface in the tile. */
+function isInTile(b: ProjectedBuilding, tile: TileIndex): boolean {
+  if (!b.cutExtent) {
+    return b.tile.tx === tile.tx && b.tile.ty === tile.ty;
+  }
+  const { minE, minN, maxE, maxN } = tilePlaneRect(tile);
+  const x = b.cutExtent;
+  if (x.maxE < minE || x.minE >= maxE || x.maxN < minN || x.minN >= maxN) {
+    return false;
+  }
+  return b.polygons.some((poly) => {
+    const local = (ring: Float64Array): number[] =>
+      Array.from(ring, (v, i) => (i % 3 === 0 ? v - minE : i % 3 === 1 ? v - minN : v));
+    const tri = triangulatePlanar3(local(poly.exterior), poly.interiors.map(local));
+    if (!tri || classify(poly.surface, tri.normal[2]) === null) {
+      return false;
+    }
+    for (let i = 0; i < tri.indices.length; i += 3) {
+      if (clipToTile(corners(tri, i)).length > 0) {
+        return true;
+      }
+    }
+    return false;
+  });
+}
+
+/** The corner coordinates of the triangle whose first index is `i`. */
+function corners(tri: PlanarTriangulation, i: number): number[] {
+  return [0, 1, 2].flatMap((k) => {
+    const v = tri.indices[i + k] as number;
+    return tri.vertices.slice(v * 3, v * 3 + 3);
+  });
+}
+
 export function compileBuildingTile(
   tile: TileIndex,
   buildings: readonly ProjectedBuilding[],
@@ -260,7 +404,7 @@ export function compileBuildingTile(
   const lodCounts: Record<string, number> = {};
   let skirtQuads = 0;
   let maxTop = Number.NEGATIVE_INFINITY;
-  const mine = buildings.filter((b) => b.tile.tx === tile.tx && b.tile.ty === tile.ty);
+  const mine = buildings.filter((b) => isInTile(b, tile));
   for (const b of mine) {
     const height = b.source.measuredHeightM ?? b.topZ - b.baseZ;
     const facade = inferFacadeClass(b.source.gmlId, b.source.usage, height);
@@ -313,24 +457,43 @@ export function compileBuildingTile(
         tx = 1;
         ty = 0;
       }
-      const ids: number[] = [];
-      for (let i = 0; i < tri.vertices.length; i += 3) {
-        const e = tri.vertices[i] as number;
-        const n = tri.vertices[i + 1] as number;
-        const z = tri.vertices[i + 2] as number;
+      const vertex = (e: number, n: number, z: number): number => {
         const u = kind === 'roof' ? e : e * tx + n * ty;
         const v = kind === 'roof' ? n : z - b.baseZ;
-        ids.push(builder.vertex(e, n, z, tri.normal, u, v, cls, id));
+        return builder.vertex(e, n, z, tri.normal, u, v, cls, id);
+      };
+      const emit = (vertices: readonly number[], indices: readonly number[]): void => {
+        const ids: number[] = [];
+        for (let i = 0; i < vertices.length; i += 3) {
+          ids.push(
+            vertex(vertices[i] as number, vertices[i + 1] as number, vertices[i + 2] as number),
+          );
+        }
+        for (let i = 0; i < indices.length; i += 3) {
+          builder.triangle(
+            ids[indices[i] as number] as number,
+            ids[indices[i + 1] as number] as number,
+            ids[indices[i + 2] as number] as number,
+          );
+        }
+      };
+      if (!b.cutExtent) {
+        emit(tri.vertices, tri.indices);
+        continue;
       }
       for (let i = 0; i < tri.indices.length; i += 3) {
-        builder.triangle(
-          ids[tri.indices[i] as number] as number,
-          ids[tri.indices[i + 1] as number] as number,
-          ids[tri.indices[i + 2] as number] as number,
+        const piece = clipToTile(corners(tri, i));
+        emit(
+          piece,
+          Array.from({ length: piece.length / 3 }, (_, k) => k),
         );
       }
     }
-    for (const edge of baseEdges(b, normals)) {
+    for (const whole of baseEdges(b, normals)) {
+      const edge = b.cutExtent ? clipEdgeToTile(whole, tilePlaneRect(tile)) : whole;
+      if (!edge) {
+        continue;
+      }
       skirtQuads += addSkirt(builder, terrain, tileE, tileN, edge, b.baseZ, facade, id);
     }
   }

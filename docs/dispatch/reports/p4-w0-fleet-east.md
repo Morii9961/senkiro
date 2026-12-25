@@ -1,6 +1,6 @@
 # Dispatch Report — p4-w0-fleet-east（P4-W0-R4）
 
-- **Status**: `PARTIAL_MERGE_READY`。第一批、第二批已合入（`9463714`、`0b2f8dd`）。本次合入：各车系补查、默认车次按现行时刻表核对、N700S / 225-100 / E259 的灯组排布。**其余 9 款的灯组排布尚未写**，写完另行合入
+- **Status**: `READY_TO_MERGE`。此前三次合入：`9463714`、`0b2f8dd`、`bb229a7`。本次合入：其余 9 款的灯组排布与屏面比例。仍缺的照片见 §6
 
 - **Branch**: `claude/p4-w0-fleet-east-8da35c`
 - **Base Commit**: `2ad3cac`
@@ -45,6 +45,22 @@
 
 **灯组排布**（N700S §1.7、225-100 §2.8、E259 §3.8）：依据是逐张放大看过的 Commons 照片与日文维基。225-100 每侧两只圆灯是雾灯加前照灯，不是两只前照灯。
 
+**其余 9 款的灯组排布与屏面比例**（`fleet-east.md` 各章末两节；提交 `c717713` 与本报告所在提交）
+
+| 车型 | 侧面屏点阵 | 前面屏点阵 | 灯组里要注意的 |
+|---|---|---|---|
+| Y500 | 种别 64×32 + 行先 96×32 | 种别 48×32 + 行先 96×32 | 前照灯点阵与维基的 2020 年改 LED 记载对不上，以照片为准 |
+| E233-3000 | 128×32 | 160×32 | 尾灯在方向幕灯箱里，前照灯在灯箱外 |
+| E353 | 128×32 | 无 | 尾灯是灯槽顶端的横红条 |
+| E5 / H5 | 168×48 | 无 | 灯全在风挡上沿的灯带里 |
+| 17000 | 160×32 | `null` | 红色尾灯条在两颗圆灯下方 |
+| 18000 | 160×32 | 行约 32，列 `null` | 红条熄灭时几乎看不出，要单独建 |
+| 2000 | 128×32 | 运番 32×32 + 行先 128×32 | 灯框是钥匙形；订正了原先写的「圆形」 |
+| 东急 2020 | 128×32（列数推得） | `null` | 下部 4 簇、上部 2 簇 |
+| 小田急 70000 | `null` | 无 | 前照灯在展望窗上方两角，尾灯在车头最下部 |
+
+N700S、225-100、E259 本单没有量屏面比例：`s5-c2-c3-fleet-batch-2.md` 已要求建模单开工时自己量。
+
 **与发车标手册的差异**（给 3D 线）
 
 | 车型 | 手册说法 | 实拍 |
@@ -80,9 +96,22 @@
 - [x] No fabricated station/fare/schedule facts; unknowns use `null`
 - [x] 照片未入库，只记页面网址、作者、许可
 
-## 6. Resume Instructions
+## 6. 仍缺的照片与续作
 
-下一步：Y500、E233-3000、E353、E5/H5、17000、18000、2000、东急 2020、小田急 70000 各补一段灯组排布。
+本单收尾，不需要续作。下面是还没找到、以后遇到可以补的照片。
+
+| 车型 | 缺的照片 |
+|---|---|
+| Y500 | Y517F 的灯组；侧面屏与前面屏的正对照（量外框）；2024 年以后的前面屏 |
+| E233-3000 | 前面屏的正对照（量外框） |
+| E353 | 许可清楚的尾灯亮照片（现为个人站链接）；驾驶室、车顶的实拍缺口见正文 |
+| E5 / H5 | H5 尾灯亮；量产先行车 U1 的灯组；许可清楚的尾灯亮照片 |
+| 17000 | 前面屏高清正对照；只亮尾灯的照片；许可清楚的尾灯亮照片 |
+| 18000 | 前面屏高清正对照（要看得见未点亮灯点）；许可清楚的尾灯亮照片 |
+| 2000 | 前面屏框线清楚的照片 |
+| 东急 2020 | 前面屏高清正对照；侧面屏高清正对照；许可清楚的尾灯亮照片 |
+| 小田急 70000 | 营运中显示列车信息的侧面屏正对照；能读出编成号的灯组照片 |
+| 各款 | §2 表「仍为 `null`」一列的驾驶室、车底、尺寸项 |
 
 ## 7. 已运行的检查
 
@@ -327,3 +356,59 @@
 | 200 | https://www.youtube.com/watch?v=VmYmONyxTXQ |
 | 200 | https://www.youtube.com/watch?v=A0Yi1hPMAi8 |
 | 200 | https://www.youtube.com/watch?v=1ggm9AuQ60E |
+- 本次（灯组与屏面比例）在 2026-12-25 请求了相对 `5ccaaa8` 新增行里的全部链接，结果见 §10。
+- 本次提交前在本工作树运行 `pnpm check`：Exit `0`。
+
+## 10. 链接请求结果（2026-12-25 本次新增行）
+
+共 47 个，46 个返回 200。`raillab.jp/photo/278992` 对脚本返回 403，没有换客户端标识重试；该页 2026-12-24 在内置浏览器里打开看过。
+
+| 状态 | URL |
+|---|---|
+| 200 | <https://commons.wikimedia.org/wiki/File:Yokohama-Kosoku-Y500.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:%E6%A8%AA%E6%B5%9C%E9%AB%98%E9%80%9F%E9%89%84%E9%81%93Y500%E7%B3%BB507F.png> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Yokohama_Minatomirai_Railway_Y500.JPG> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Y511.JPG> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Y500_full_color_LED.jpg> |
+| 200 | <https://ja.wikipedia.org/wiki/JR%E6%9D%B1%E6%97%A5%E6%9C%ACE233%E7%B3%BB%E9%9B%BB%E8%BB%8A> |
+| 200 | <https://commons.wikimedia.org/wiki/File:E233-3000_E08_20161112.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Syonan-Shinjuku_Line_E233-3000_Series_20190924.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:SeriesE233-3000-U224.jpg> |
+| 200 | <https://funini.com/train/tokyo/jre/e233_tokaido/00.jpg> |
+| 200 | <https://funini.com/train/tokyo/jre/e233_tokaido/04.jpg> |
+| 200 | <https://funini.com/train/tokyo/jre/e233_tokaido/> |
+| 200 | <https://commons.wikimedia.org/wiki/File:JRE_E233-3000_LED.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Ueno_tokyo_line_E233_the_front_indicate.JPG> |
+| 200 | <https://ja.wikipedia.org/wiki/JR%E6%9D%B1%E6%97%A5%E6%9C%ACE353%E7%B3%BB%E9%9B%BB%E8%BB%8A> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Series_E353_S107.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Series-E353-S116.jpg> |
+| 200 | <https://ameblo.jp/yamaguche2008/entry-12833095636.html> |
+| 200 | <https://commons.wikimedia.org/wiki/File:JRE_Saha-E353-20_Outside-LED.jpg> |
+| 200 | <https://ja.wikipedia.org/wiki/%E6%96%B0%E5%B9%B9%E7%B7%9AE5%E7%B3%BB%E3%83%BBH5%E7%B3%BB%E9%9B%BB%E8%BB%8A> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Series-E5-U15_Yamabiko-50.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:JRH_Series-H5_H1.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:H5%E7%B3%BB_H2%E7%B7%A8%E6%88%90_%E7%9B%9B%E5%B2%A1%E9%A7%85%E5%85%A5%E7%B7%9A.JPG> |
+| 200 | <https://www.cafe-dragoon.net/trip/train/e5/e5_02.html> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Series_E514-17_Outside-LED.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Series_H525-404_Outside_LED.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Tokyo_Metro_17000_series_T%C5%8Dky%C5%AB_T%C5%8Dyoko_Line_20210423.jpg> |
+| 200 | <https://travel.watch.impress.co.jp/docs/news/1307783.html> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Tokyo-Metro-Series17000_LED.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Tokyo_Metro_18000_Series_18101F_20210807.jpg> |
+| 200 | <https://2nd-train.net/topicsphotos/id/106161/> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Tokyo_Metoro_18000_distinction_information-Line.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Marunouchi_Line_2000_Ogikubo_20190302c.jpg> |
+| 200 | <https://ja.wikipedia.org/wiki/%E6%9D%B1%E4%BA%AC%E3%83%A1%E3%83%88%E3%83%AD2000%E7%B3%BB%E9%9B%BB%E8%BB%8A> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Tokyo-Metro_Series2000-2134.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Tokyo-Metro_Series2000-2026.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Marunouchi_Line_2000_Front_20190224.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:TokyoMetro2000-LED_For_Ogikubo.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:TokyoMetro2000-LED_Front_For_Ikebukuro.jpg> |
+| 200 | <https://ja.wikipedia.org/wiki/%E6%9D%B1%E6%80%A52020%E7%B3%BB%E9%9B%BB%E8%BB%8A> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Tokyu-Series2020-2141F.jpg> |
+| 403 | <https://raillab.jp/photo/278992> |
+| 200 | <http://www.ekimeguri.com/lines/private-kanto/tokyu-dento/2020/6.jpg> |
+| 200 | <https://ja.wikipedia.org/wiki/%E5%B0%8F%E7%94%B0%E6%80%A570000%E5%BD%A2%E9%9B%BB%E8%BB%8A> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Odakyu-Series70000_GSE.jpg> |
+| 200 | <https://commons.wikimedia.org/wiki/File:Odakyu70000series_20200321_200744.jpg> |
+| 200 | <https://www.youtube.com/watch?v=FMyce64beNU> |
