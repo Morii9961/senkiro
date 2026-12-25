@@ -13,7 +13,21 @@ import type {
 } from '@senkiro/world-3d-renderer';
 import * as THREE from 'three';
 import { type BoardingDoor, BoardingMarks, planBoardingDoors } from './boarding-marks.ts';
-import { DepartureBoard } from './departure-board.ts';
+import {
+  type AnalogClockHands,
+  contentKey,
+  jrEastBoard,
+  jrEastBoardFields,
+  jrEastGuideFields,
+  jrEastGuideSign,
+  jrEastNameFields,
+  jrEastNameSign,
+  paintPanel,
+  panelInputs,
+  StationBoard,
+  updateAnalogClockHands,
+} from './boards/index.ts';
+import { createSignFaceMaterial } from './boards/name-sign.ts';
 import {
   disposeTemplateGeometry,
   type MergedPart,
@@ -22,6 +36,7 @@ import {
   requireNode,
   trackParts,
 } from './glb-kit.ts';
+import { whenSignFontReady } from './led-surface.ts';
 import {
   BAY_PITCH_M,
   BAY_WIDTH_M,
@@ -35,7 +50,6 @@ import type { AlignmentService, StationPlatformSignage } from './rail-alignment.
 import { DETAIL_LAYER, MIRROR_CLASS, MIRROR_LAYER } from './reflection-buffers.ts';
 import { type BoardContent, boardContent } from './signage.ts';
 import { calmFarNormals, polishStone, reflectCanopyTubes } from './station-materials.ts';
-import { drawExitTransferSign, drawStationNameSign } from './station-signage-canvas.ts';
 import {
   applyWorldLighting,
   type SwitchableGi,
@@ -108,17 +122,13 @@ interface BoardTrack {
 
 interface Board {
   readonly track: BoardTrack;
-  readonly live: DepartureBoard;
+  readonly live: StationBoard;
+  content: BoardContent;
   /** Where the housings hang; each has two faces. */
   readonly places: readonly THREE.Matrix4[];
 }
 
-interface ClockFace {
-  readonly root: THREE.Object3D;
-  readonly hour: THREE.Object3D;
-  readonly minute: THREE.Object3D;
-  readonly second: THREE.Object3D;
-}
+type ClockFace = AnalogClockHands;
 
 interface SignalSet {
   readonly run: PlatformRun;
@@ -1132,8 +1142,12 @@ export class StationLayer {
     ]);
     for (const { run, trackId, trackRef, turn } of shown) {
       const track = { anchorId: run.anchorId, trackId, trackRef };
-      const live = new DepartureBoard(this.#o.registry, this.#boardContent(track, 12, null), (m) =>
-        this.#lit(m),
+      const initialContent = this.#boardContent(track, 12, null);
+      const live = new StationBoard(
+        this.#o.registry,
+        jrEastBoard,
+        jrEastBoardFields(initialContent),
+        (m) => this.#lit(m),
       );
       const faces = live.faces();
       const places: THREE.Matrix4[] = [];
@@ -1154,7 +1168,7 @@ export class StationLayer {
         },
         [run],
       );
-      this.#boards.push({ track, live, places });
+      this.#boards.push({ track, live, content: initialContent, places });
     }
   }
 
@@ -1235,6 +1249,31 @@ export class StationLayer {
     }
   }
 
+  #renderSignTexture(
+    panel: typeof jrEastNameSign.panel,
+    fields: object,
+    anisotropy: number,
+  ): THREE.CanvasTexture {
+    const canvas = document.createElement('canvas');
+    canvas.width = panel.px[0];
+    canvas.height = panel.px[1];
+    const ctx = canvas.getContext('2d') as CanvasRenderingContext2D;
+    const paint = () =>
+      paintPanel(ctx, panel, fields, { language: 'ja', phase: 'idle', elapsedS: 0 });
+    paint();
+    const texture = new THREE.CanvasTexture(canvas);
+    texture.colorSpace = THREE.SRGBColorSpace;
+    texture.minFilter = THREE.LinearMipmapLinearFilter;
+    texture.magFilter = THREE.LinearFilter;
+    texture.anisotropy = anisotropy;
+    const inputs = panelInputs(panel);
+    whenSignFontReady(inputs.literals + contentKey(inputs, fields), () => {
+      paint();
+      texture.needsUpdate = true;
+    });
+    return this.#o.registry.trackTexture(texture);
+  }
+
   #addNameSigns(bay: THREE.Object3D): void {
     if (typeof document === 'undefined') {
       return;
@@ -1246,8 +1285,11 @@ export class StationLayer {
     const rodMat = this.#lit(
       new THREE.MeshStandardMaterial({ color: 0x8b9297, metalness: 0.72, roughness: 0.35 }),
     );
-    const box = this.#o.registry.trackGeometry(new THREE.BoxGeometry(2.66, 0.76, 0.095));
-    const face = this.#o.registry.trackGeometry(new THREE.PlaneGeometry(2.58, 0.7));
+    const [housingBox] = jrEastNameSign.housing;
+    const box = this.#o.registry.trackGeometry(
+      new THREE.BoxGeometry(...(housingBox?.size ?? [2.66, 0.76, 0.095])),
+    );
+    const face = this.#o.registry.trackGeometry(new THREE.PlaneGeometry(...jrEastNameSign.sizeM));
     const rod = this.#o.registry.trackGeometry(new THREE.CylinderGeometry(0.016, 0.016, 0.42, 8));
     for (const run of this.#o.runs) {
       const service = this.#o.services.get(run.trackId) as AlignmentService;
@@ -1267,26 +1309,22 @@ export class StationLayer {
         fallbackPrev: near(-1),
         fallbackNext: near(1),
         reverseDirection,
-        anisotropy,
       };
       // Each face points its arrow in the actual physical forward (+X) direction of the track.
-      const frontTex = this.#o.registry.trackTexture(
-        drawStationNameSign({ ...baseParams, arrowDirection: 'right' }),
+      const frontTex = this.#renderSignTexture(
+        jrEastNameSign.panel,
+        jrEastNameFields({ ...baseParams, arrowDirection: 'right' }),
+        anisotropy,
       );
-      const backTex = this.#o.registry.trackTexture(
-        drawStationNameSign({ ...baseParams, arrowDirection: 'left' }),
+      const backTex = this.#renderSignTexture(
+        jrEastNameSign.panel,
+        jrEastNameFields({ ...baseParams, arrowDirection: 'left' }),
+        anisotropy,
       );
       const makeFaceMat = (texture: THREE.CanvasTexture) => {
-        const mat = this.#o.registry.trackMaterial(
-          new THREE.MeshStandardMaterial({
-            color: 0x000000,
-            emissiveMap: texture,
-            emissive: 0xffffff,
-            emissiveIntensity: 0.95,
-            roughness: 1.0,
-            metalness: 0.0,
-            envMapIntensity: 0.0,
-          }),
+        // Pure self-lit backlit acrylic via engine helper (never wrapped in #lit).
+        const mat = createSignFaceMaterial(this.#o.registry, jrEastNameSign, texture, (m) =>
+          this.#lit(m),
         );
         this.#signMaterials.push(mat);
         return mat;
@@ -1305,13 +1343,13 @@ export class StationLayer {
             sign.add(hanger);
           }
           const front = new THREE.Mesh(face, frontMat);
-          front.position.z = 0.05;
+          front.position.z = jrEastNameSign.faceZ;
           const back = new THREE.Mesh(face, backMat);
           back.rotation.y = Math.PI;
-          back.position.z = -0.05;
+          back.position.z = -jrEastNameSign.faceZ;
           sign.add(front, back);
           const m = this.#socket(bay, 'socket_station_sign', run, i).multiply(
-            new THREE.Matrix4().makeTranslation(0, -0.75, 0),
+            new THREE.Matrix4().makeTranslation(0, -jrEastNameSign.dropM, 0),
           );
           const key = `${run.anchorId}:${run.trackId}`;
           if (!this.#nameSignPlaces.has(key) || i >= Math.floor(run.bays.length / 3)) {
@@ -1327,7 +1365,7 @@ export class StationLayer {
   /**
    * 1:1 JR East GK-Graphics suspended Exit (bright yellow + concrete exit names) & Transfer
    * (white + colored JR line badges) wayfinding boards above the stair/escalator entrance and
-   * nearby approach bays.
+   * nearby approach bays, powered by `jrEastGuideSign` from `src/boards/`.
    */
   #addExitTransferSigns(): void {
     if (typeof document === 'undefined') {
@@ -1340,9 +1378,12 @@ export class StationLayer {
     const rodMat = this.#lit(
       new THREE.MeshStandardMaterial({ color: 0x8b9297, metalness: 0.72, roughness: 0.35 }),
     );
+    const [housingBox] = jrEastGuideSign.housing;
     // Spans across the stair mouth width (~2.42 m × 0.66 m), readable from both directions.
-    const box = this.#o.registry.trackGeometry(new THREE.BoxGeometry(2.46, 0.68, 0.14));
-    const face = this.#o.registry.trackGeometry(new THREE.PlaneGeometry(2.38, 0.62));
+    const box = this.#o.registry.trackGeometry(
+      new THREE.BoxGeometry(...(housingBox?.size ?? [2.46, 0.68, 0.14])),
+    );
+    const face = this.#o.registry.trackGeometry(new THREE.PlaneGeometry(...jrEastGuideSign.sizeM));
     const rod = this.#o.registry.trackGeometry(new THREE.CylinderGeometry(0.02, 0.02, 1.05, 8));
     const turnAcross = new THREE.Matrix4().makeRotationY(Math.PI / 2);
 
@@ -1352,17 +1393,13 @@ export class StationLayer {
       if (!stair || !spec) {
         continue;
       }
-      const texture = this.#o.registry.trackTexture(drawExitTransferSign(spec, anisotropy));
-      const faceMat = this.#o.registry.trackMaterial(
-        new THREE.MeshStandardMaterial({
-          color: 0x000000,
-          emissiveMap: texture,
-          emissive: 0xffffff,
-          emissiveIntensity: 0.95,
-          roughness: 1.0,
-          metalness: 0.0,
-          envMapIntensity: 0.0,
-        }),
+      const texture = this.#renderSignTexture(
+        jrEastGuideSign.panel,
+        jrEastGuideFields(spec),
+        anisotropy,
+      );
+      const faceMat = createSignFaceMaterial(this.#o.registry, jrEastGuideSign, texture, (m) =>
+        this.#lit(m),
       );
       this.#signMaterials.push(faceMat);
 
@@ -1378,7 +1415,7 @@ export class StationLayer {
         for (const turn of [0, Math.PI]) {
           const plane = new THREE.Mesh(face, faceMat);
           plane.rotation.y = turn;
-          plane.position.z = turn === 0 ? 0.073 : -0.073;
+          plane.position.z = turn === 0 ? jrEastGuideSign.faceZ : -jrEastGuideSign.faceZ;
           sign.add(plane);
         }
         return sign;
@@ -1433,7 +1470,9 @@ export class StationLayer {
     }
     this.#tubeGlow.value = on ? 1 : 0.25;
     for (const b of this.#boards) {
-      b.live.setGlow(on ? 1.5 : 3.4, on ? 0.16 : 0.12);
+      const led = on ? 1.5 : 3.4;
+      const header = on ? 0.16 : 0.12;
+      b.live.setGlow({ led, lcd: led, lightbox: header, print: header });
     }
   }
 
@@ -1445,20 +1484,16 @@ export class StationLayer {
       const e = object.matrix.elements;
       object.visible = Math.hypot(e[12] - eye.x, e[13] - eye.y, e[14] - eye.z) < maxM;
     }
-    const seconds = (((hour % 24) + 24) % 24) * 3600;
     for (const c of this.#clocks) {
       if (c.root.visible) {
-        c.second.rotation.z = -((Math.floor(seconds) % 60) / 60) * Math.PI * 2;
-        c.minute.rotation.z = -((seconds % 3600) / 3600) * Math.PI * 2;
-        c.hour.rotation.z = -((seconds % 43200) / 43200) * Math.PI * 2;
-        for (const hand of [c.second, c.minute, c.hour]) {
-          hand.updateMatrix();
-        }
+        updateAnalogClockHands(c, hour);
       }
     }
     for (const board of this.#boards) {
       const approach = approaches.find((a) => a.trackId === board.track.trackId) ?? null;
-      board.live.update(dt, this.#boardContent(board.track, hour, approach));
+      const content = this.#boardContent(board.track, hour, approach);
+      board.content = content;
+      board.live.update(dt, jrEastBoardFields(content));
     }
     for (const s of this.#signals) {
       const a = approaches.find((x) => x.trackId === s.run.trackId);
@@ -1472,7 +1507,7 @@ export class StationLayer {
 
   /** What every platform's board says now. */
   boardContents(): readonly { readonly track: BoardTrack; readonly content: BoardContent }[] {
-    return this.#boards.map((b) => ({ track: b.track, content: b.live.content }));
+    return this.#boards.map((b) => ({ track: b.track, content: b.content }));
   }
 
   get boardCount(): number {
