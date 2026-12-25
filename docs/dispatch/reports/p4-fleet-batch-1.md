@@ -1,10 +1,10 @@
 # Dispatch Report — P4-S5-C（E233-0 与阪急 9300）
 
-- **Status**: `READY`：E233-0（M2）与阪急 9300（M3、M4）完成；E233-0 的补做项见 §9
+- **Status**: `READY_FOR_MERGE`：E233-0 全部补做项（圆灯与灯罩、2 号车折叠备弓、12 号车专属车底）与阪急 9300 新方向幕重打包完成，详见 §11
 - **Branch**: `claude/p4-fleet-batch-1-744626`
-- **Base Commit**: `e74c274`
-- **Head Commit**: 本报告所在提交；E233-0 模型源码截至 `110b813`，清单 `f0707ad`；阪急 9300 模型源码截至 `ada7996`，清单 `099af8c`
-- **Model Used**: Claude Opus 5.6
+- **Base Commit**: `e74c274`（2026-12-25 同步合并 `integration/phase-4` `0be377a` → `0c69aee`）
+- **Head Commit**: 本报告所在提交；源码提交 `718b815ee98204efb67ef1832533d09bcb76cde7`（含 `3852a8b` 圆灯与阪急方向幕新尺寸）
+- **Model Used**: Claude Opus 5.6（前期 M1–M4 与 `3852a8b`）；Gemini（2026-12-25 返工收尾与重打包）
 
 ## 1. Owned Paths Check
 
@@ -444,3 +444,75 @@ M2 合入后在集成树上跑了三次全量 `pnpm test`，**三次都是退出
 - 照片与侧面图只作观察，没有进 Git，也没有贴到模型上。
 - 模型上没有阪急、JR 东日本的社章或列车徽标；广告是自绘。
 - 查不到的数值写 `null` 或标「照片推算」，没有拿相近车系代替。
+
+## 11. 2026-12-25 返工收尾与新打包（彻底结单）
+
+在同步合入 `integration/phase-4`（`0be377a` → `0c69aee`，无署名）并清理 `common/__pycache__/` 后，完成剩余 3 项 E233-0 收尾与阪急 9300 新方向幕重打包。源码提交 `718b815ee98204efb67ef1832533d09bcb76cde7`（仅含唯一 Gemini 署名）。
+
+### 11.1 改动内容
+
+1. **E233-0 圆灯与灯罩收口**（承接 `3852a8b` + 未提交 `spec.json` 微调）：
+   - `e233-0/parts.py`：保留圆形凹槽内的 19 颗凸面圆灯珠（1 + 6 + 12；竖向椭圆 13 颗暖白点亮，左右各 3 颗灰绿熄灭）、7×10 红色尾灯阵列及曲面方向幕框。
+   - `e233-0/spec.json`：收口 `sign_case`（`#161d21`, roughness `0.3`）、`sign_sill`（`#252e30`, roughness `0.3`）与 `cab.header`（`9.46` → `9.395`，避免与新幕框干涉，`audit.py` 驾驶台双屏可见度仍为 `126/126`）。
+   - **诚实说明**：`docs/dispatch/phase-4/README.md` 留待处理第 33 条提到部分编成（T1/T4/T40/T71）采用森尾电机 4×4（16 颗方阵）LED；检索确认中央线快速 E233-0 实车按换装批次同时存在森尾 16 灯与小糸圆灯（花形/多灯）两种形态，T24 编成本车当前灯具的 Wikimedia Commons 近照未能检出。本单按派单与 `3852a8b` 圆灯返工收口并逐张核验前灯/尾灯成图。
+2. **E233-0 2 号车折叠备用受电弓（`mid-pantograph-spare`，モハE233-24）**：
+   - `common/roof.py`：`panto_single` 新增可选 `folded: true` 分支，折叠时将阻尼筒与工作箱收至弓架下方（高于 `frame`、低于碳滑板顶面），不传时原有车型输出不变（回归验证 `e235-1000/mid-pantograph` `IDENTICAL layout`）。
+   - `e233-0/spec.json`：新增 `mid-pantograph-spare`（2 号车 `モハE233-24`），后位主弓升至 `4.800 m`，前位备弓折叠至 **`3.945 m`**（日文维基公布折叠高），两台 PS33D **同向**布置（肘部朝后/-X、滑板朝前/+X）；屋顶对称加装前后绝缘垫板、双避雷器与高压电缆，移除与前弓冲突的 `ventBox`。
+   - `e233-0/art.ps1`：在 `labels`（`[544, 1280, 480, 90]`）与 `decals`（`[0, 1080, 1024, 128]`、`[0, 1344, 156, 156]`）空白区补绘 2 号车车号牌与车体铭牌，不移动任何旧车 UV。
+3. **E233-0 12 号车专属车底（`lead-rear`，クハE232-24）**：
+   - `e233-0/spec.json`：新增 `lead-rear`（12 号车 `クハE232-24`），按 `common/README.md` 约定车头朝 `+X`（运行时绕 Y 轴转 180°）；车底设备较 1 号车对调 `L`/`R` 并反转风缸与线槽 `Z` 符号，保持编成中 CP 百叶箱、风缸与控制箱位于真实罗盘侧。
+   - **诚实说明**：`クハE232-24` 的 Railfile 逐箱正侧图像无法通过网页检索直接读取，故本次采用与 1 号车线对称的对调排布（已写入 `spec.json` 的 `estimated` 与清单 `estimated`）；待后续取得高清正侧标尺后再逐箱精校。
+   - `e233-0/art.ps1`：在 `labels`（`[544, 1380, 480, 90]`）与 `decals`（`[0, 1208, 1024, 128]`、`[160, 1344, 156, 156]`）空白区补绘 12 号车铭牌与车号。
+4. **阪急 9300 新方向幕重打包与校验修正**：
+   - 承接 `3852a8b` 的实测尺寸：前面幕 `1400×620`（`144×64` 经 `margin: [-2, -1]` 裁去边框遮挡点，比例 `2.2581` vs 面板 `0.54×0.239 m` = `2.2594`）；侧面幕 `1440×460`（`144×48` 经 `margin: [0, -1]` 裁去遮挡点，比例 `3.1304` vs 面板 `0.56×0.179 m` = `3.1285`）。
+   - `tests/p4-fleet-spec.test.ts` 与 `common/README.md`：更新 `margin` 校验以允许负值裁剪（同时约束 `dots[i] + 2 * margin[i] > 0`）。
+   - `compare.py` 对比旧包 `2026.12.24-1/lead.glb`：仅 6 个方向幕节点变化，总三角形 `792,256`（+0）、材质 `83`、节点 `65` 不变；5 节 GLB 不透明清漆材质均为 `['mat_v3_cream', 'mat_v3_maroon']`。
+
+### 11.2 新交付资源包（仓外）
+
+- **`jr-east-e233-0/2026.12.25-1`**（`E:\Workteree\SENKIRO-packs\p4-fleet\jr-east-e233-0\2026.12.25-1\`，`builtFrom.commit`: `718b815ee98204efb67ef1832533d09bcb76cde7`）：
+
+| 文件 | 车辆 | 字节 | 三角形 | 节点 | SHA-256 前 12 位 |
+|---|---|---:|---:|---:|---|
+| `lead.glb` | クハE233-24（1 号车） | 25,200,008 | 561,964 | 60 | `a3dad0ce05d9` |
+| `mid.glb` | モハE232-24（3 号车） | 25,010,344 | 531,922 | 43 | `6bb034222472` |
+| `green-4.glb` | サロE233-24（4 号车） | 23,718,612 | 498,326 | 40 | `90ea3d898b72` |
+| `green-5.glb` | サロE232-24（5 号车） | 24,018,600 | 541,310 | 39 | `07dd181838d1` |
+| `mid-toilet.glb` | サハE233-524（6 号车） | 24,532,912 | 497,674 | 46 | `75a7572eb881` |
+| `mid-pantograph.glb` | モハE233-224（7 号车） | 25,147,924 | 547,438 | 44 | `aafc05a13f24` |
+| `mid-pantograph-spare.glb` | モハE233-24（2 号车，含折叠备弓） | 25,209,988 | 559,670 | 45 | `83f8d20bdb25` |
+| `lead-rear.glb` | クハE232-24（12 号车，专属车底） | 25,199,788 | 561,964 | 60 | `ad084cd73e84` |
+
+- **`hankyu-9300/2026.12.25-1`**（`E:\Workteree\SENKIRO-packs\p4-fleet\hankyu-9300\2026.12.25-1\`，`builtFrom.commit`: `718b815ee98204efb67ef1832533d09bcb76cde7`）：
+
+| 文件 | 车辆 | 字节 | 三角形 | 节点 | SHA-256 前 12 位 |
+|---|---|---:|---:|---:|---|
+| `lead.glb` | 9304（1 号车） | 7,756,740 | 792,256 | 65 | `6ddf0043d2e0` |
+| `lead-rear.glb` | 9404（8 号车） | 7,478,696 | 753,312 | 63 | `5553e7e2d19f` |
+| `mid.glb` | 9874（3 号车） | 6,431,352 | 724,236 | 44 | `1279cb474ac8` |
+| `mid-siv.glb` | 9854（2 号车） | 6,505,216 | 744,388 | 44 | `efb242fd5e8f` |
+| `mid-pantograph.glb` | 9804（7 号车） | 6,787,148 | 784,180 | 46 | `3324bf2738a5` |
+
+### 11.3 审片证据（40 采样，逐张目视核看）
+
+目录：`E:\Workteree\SENKIRO-evidence\2026-12-25\p4-fleet-batch-1\`（渲染前取 `E:\Workteree\.blender-render.lock`，渲染完已删锁；开渲前单车 RTX 4080 可用显存 `7,418 MiB`、可用物理内存 `11.83 GB`、可提交内存 `5.0 GB`，第二批结束后 `FreeVirt=8.14 GB`，期间无其他 Blender/vitest 进程）。
+
+- `e233-0/`：`01-front.png`、`06-underside.png`、`17-rear-underside.png`、`18-rear-side.png`、`33-panto-spare.png`、`34-panto-spare-side.png`、`35-panto-spare-close.png`、`70-sign-front.png`、`75-lamps-head.png`、`76-lamps-tail.png`、`77-lamp-close.png`、`78-lamp-close-rear.png`。
+- `hankyu-9300/`：`01-front.png`、`70-sign-front.png`、`71-sign-side.png`、`75-lamps-head.png`。
+- 目视结论：E233-0 前灯 19 颗圆灯珠（13 亮/6 灭）与 7×10 尾灯阵列无破面、无闪烁，深色亮面灯罩贴合挡风玻璃；2 号车 `pantograph_second` 折叠高 `3.945 m` 与主弓同向、无穿模（特写可见推杆支座短销略小，同原升弓结构，未做额外重构）；12 号车铭牌清晰、CP 与风缸位于对调后的罗盘侧；阪急 9300 前/侧面方向幕比例与点阵锐利居中。
+
+### 11.4 实际验证命令与退出码
+
+| 命令 | 退出码 | 结果 |
+|---|---:|---|
+| `build.py`（`e233-0` 8 件 + `hankyu-9300` 5 件） | 0 | 13/13 构建完成 |
+| `audit.py`（`e233-0` 8 件 + `hankyu-9300` 5 件） | 0 | 13/13 全部 OK（含双先头车驾驶台屏 `126/126`） |
+| `compare.py`（`e235-1000/mid-pantograph` vs `2026.12.24-3`） | 0 | `IDENTICAL layout`（tris `425,326 +0`，bbox diff `0.000 mm`） |
+| `gltf-validator@2.0.0-dev.3.10`（13/13 GLB） | 0 | 全部 0 错误、0 警告 |
+| `common/pack.py`（`e233-0` 与 `hankyu-9300` `2026.12.25-1`） | 0 | 13 件 GLB、两份 `pack-index.json`、清单已更新 |
+| `review.py`（40 采样，scale 1，分两批加锁） | 0 | E233-0 12 张 + 阪急 9300 4 张，锁已释放 |
+| `pnpm --filter @senkiro/rail-3d-assets test`（`SENKIRO_PACKS_DIR=E:\Workteree\SENKIRO-packs`） | 0 | 12 个文件，155 项通过（含 `p4-fleet-spec` 18 项、`p4-fleet-glb` 27 项） |
+| `pnpm check`（首次因 `e233-0/spec.json` 新增两节换行格式退出 1，Biome 格式化后重跑） | 0 | 1,574 个文件，0 错 0 警；typecheck 28/28 个任务（11 cached） |
+| `pnpm build` | 0 | 28/28 个任务（11 cached） |
+
+未跑：浏览器加载新 GLB、帧率/显存测量与全仓 `pnpm test`（遵循单包测试规则，不与其他会话并发全量测试）。
