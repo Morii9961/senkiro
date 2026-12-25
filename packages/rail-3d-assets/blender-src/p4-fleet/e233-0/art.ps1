@@ -185,6 +185,14 @@ foreach($i in 0..5){
     Add-Disc 1340 ($y+58) 84 'd8322a'; Add-Disc 1340 ($y+58) 64 $paper; Add-Stroke 1318 ($y+58) 1362 ($y+58) 11 $ink; Add-Stroke 1314 ($y+32) 1366 ($y+84) 9 'd8322a'
     Write-Label $codes[$i] 1270 ($y+100) 72 $paper
 }
+# Additional end-wall plates for car 2 (モハE233-24) and car 12 (クハE232-24) in free space (480x90 each).
+foreach($k in 0,1){
+    $y=1280+100*$k; $c=@('2','12')[$k]; $t=@('モハE233-24','クハE232-24')[$k]
+    Add-Block 544 $y 480 90 '6f757b'
+    Write-Centered $c 552 ($y+4) 96 55 $paper
+    Add-Disc 692 ($y+27) 39 'd8322a'; Add-Disc 692 ($y+27) 30 $paper; Add-Stroke 682 ($y+27) 702 ($y+27) 5 $ink; Add-Stroke 680 ($y+15) 704 ($y+39) 4 'd8322a'
+    Write-Label $t 659 ($y+47) 34 $paper
+}
 # Tall yellow strip on the door leaves: 50 mm by 1.4 m.
 Add-Block 1024 1152 32 896 'ffd21e'
 foreach($y in 1160,1560){Add-Block 1024 $y 32 12 'd8322a'; Add-Round 1030 ($y+18) 20 26 5 $ink}
@@ -243,6 +251,13 @@ foreach($i in 0..5){
     Write-Label $codes[$i].Substring(0,2) 14 ($y+38) 66 '33373b'
     Write-Label $codes[$i].Substring(2) 152 ($y+4) 104 '33373b'
     Write-Centered $cars[$i] (1024+160*$i) 0 156 126 $paper
+}
+# Additional car codes and numbers for car 2 (モハE233-24) and car 12 (クハE232-24) in free space.
+foreach($k in 0,1){
+    $y=1080+128*$k; $t=@('モハE233-24','クハE232-24')[$k]; $c=@('2','12')[$k]
+    Write-Label $t.Substring(0,2) 14 ($y+38) 66 '33373b'
+    Write-Label $t.Substring(2) 152 ($y+4) 104 '33373b'
+    Write-Centered $c (160*$k) 1344 156 126 $paper
 }
 Add-Round 1024 164 152 152 8 '1f63c0'; Add-Pram 1024 164 152 $paper '1f63c0'
 Add-Round 1184 164 152 152 8 '1f63c0'; Add-Wheelchair 1184 164 152 $paper '1f63c0'

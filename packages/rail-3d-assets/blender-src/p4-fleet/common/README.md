@@ -141,7 +141,7 @@ Then check the shape of every sign, front and side:
 |---|---|
 | `train`, `sources` | The chosen train with its timetable; one entry per photo page |
 | `fonts`, `inks` | Short names for font and style, and for LED colours. Ink `k` is an unlit dot |
-| `screens.<name>` | `nodes`, `material`, `kind` led or lcd, `dots` and `dotPx` or `canvas`, `margin` for plain window around a dot field in dots [each side, above and below], `default`, `rotation`, `frames`; `bind` names values that change per car |
+| `screens.<name>` | `nodes`, `material`, `kind` led or lcd, `dots` and `dotPx` or `canvas`, `margin` for plain window around a dot field in dots [each side, above and below] (negative crops dots hidden behind the bezel), `default`, `rotation`, `frames`; `bind` names values that change per car |
 | `frames.<name>` | `content` in plain words, `seconds`, `source`, and one way to draw it |
 | `zones`, `dots`, `text`, `symbol`, `number` | LED: colour fields with an optional downward gradient, raster rows, fitted text, station number, train number |
 | `elements` | LCD: `rect`, `round`, `disc`, `poly`, `text`, `symbol`, `mark`, `pict`, `clover`, drawn in order. `symbol` takes `ring` for the line colour, `edge` for an outer rim and `code` for the three-letter station code |
