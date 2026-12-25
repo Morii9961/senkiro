@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0",
   "track": "phase_4",
-  "coordinator": "P4-Coord (Claude Opus 5.6)",
+  "coordinator": "P4-Coord (Gemini 4 Neon · Takeover)",
   "integration_branch": "integration/phase-4",
   "integration_worktree": "E:/SENKIRO/worktrees/integration-phase-4",
   "fork": "38ba910",
-  "updated_at": "2026-12-25T07:59:20+08:00",
+  "updated_at": "2026-12-25T23:45:00+08:00",
   "units": [
     {
       "id": "P4-W0-S1",
@@ -381,10 +381,12 @@
         "packages/city-3d-core/src/city-packs/*.json",
         "packages/city-3d-core/src/builtin-city-packs.ts"
       ],
-      "status": "in_progress",
-      "note": "札幌、难波、梅田已编完并合入 04094cc；京都、横滨、名古屋待编，瓦片只放仓外",
+      "status": "merged",
+      "note": "六城走廊瓦片（京都/横滨/名古屋/大阪难波/大阪梅田/札幌）全部落盘核验，山手环/大阪环全环干跑报告收官；Gemini Mega-Swarm 接力完成并合入",
       "launch": "3db9624",
-      "session": "local_ab2a4cd7-4163-409e-910e-f4a15ae15d80"
+      "session": "8b0a6d62-32d3-4a45-a3b5-89bb6b8033f6",
+      "head": "5d62ad8",
+      "merge": "0663785"
     },
     {
       "id": "P4-S6-B",
@@ -690,10 +692,12 @@
         "packages/world-3d-runtime/tests/**",
         "packages/world-3d-runtime/preview/**"
       ],
-      "status": "in_progress",
-      "note": "第一阶段已合入 5439d11，待补报告与实拍出处；V3-W4 合流前只新增 src/boards；增加悬吊导视牌与五家公司；JR 东日本搬迁放最后",
-      "session": "local_5fa0bc1f-f231-4a26-9326-7d19e178ed80",
-      "launch": "da7881d"
+      "status": "merged",
+      "note": "M1–M6 完整收官：12 社发车案内板、17 社駅名標、16 社悬吊导视牌、动态设施接口与 V3-W4 JR 东日本迁入全绿（295/295 单测通过）",
+      "session": "93f8941a-676d-4697-846e-e93db3553358",
+      "launch": "da7881d",
+      "head": "e08b5e0",
+      "merge": "8ca81b7"
     },
     {
       "id": "P4-S6-G1",

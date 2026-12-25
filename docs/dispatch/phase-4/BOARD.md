@@ -2,9 +2,9 @@
 
 > 由 `render-board.mjs` 从 `board.json` 生成，不要手改本文件。
 
-更新时间：2026-12-25 07:59 · 集成线：`integration/phase-4` · 主控：P4-Coord (Claude Opus 5.6)
+更新时间：2026-12-25 23:45 · 集成线：`integration/phase-4` · 主控：P4-Coord (Gemini 4 Neon · Takeover)
 
-共 33 单：等前置 3 · 进行中 7 · 已合入 23
+共 33 单：等前置 3 · 进行中 5 · 已合入 25
 
 ## W0 · 契约与调研
 
@@ -45,13 +45,13 @@
 
 | 单号 | 内容 | 模型 | 分支 | 前置 | 状态 | 备注 |
 |---|---|---|---|---|---|---|
-| [P4-S6-B1](s6-b1-city-tiles.md) | 城市编译器加固与六城瓦片编译 | Opus 5.6 · High | `claude/p4-city-tiles-build-a20817` | P4-S6-C、P3.5-3D-V3 | 进行中 | 札幌、难波、梅田已编完并合入 04094cc；京都、横滨、名古屋待编，瓦片只放仓外 |
+| [P4-S6-B1](s6-b1-city-tiles.md) | 城市编译器加固与六城瓦片编译 | Opus 5.6 · High | `claude/p4-city-tiles-build-a20817` | P4-S6-C、P3.5-3D-V3 | 已合入 `0663785` | 六城走廊瓦片（京都/横滨/名古屋/大阪难波/大阪梅田/札幌）全部落盘核验，山手环/大阪环全环干跑报告收官；Gemini Mega-Swarm 接力完成并合入 |
 | P4-S6-B | 重点城市实景接入：六城瓦片、地下站台、列车与案内板 | Opus 5.6 · High | `feat/p4-city-tiles` | P4-S6-B1、P4-S6-E、P4-S7、P3.5-3D-V3 | 等前置 | 瓦片编译拆到 S6-B1；地下站场用 S6-E 套件（README §7.2）；先读电子屏手册（README §7.5）；站台底座等 V3-W4 合流 |
 | [P4-S6-F](s6-f-hubs-wiring.md) | 十处枢纽接入网页，站内 3D 与实景站台互跳 | Opus 5.6 · High | `claude/p4-hubs-wiring-4e5756` | P4-S6-A、P4-S6-D1、P4-S6-D2、P4-S6-D3、P4-S6-G1、P4-S6-G2、P4-S6-G3、P4-S6-G4、P3.5-3D-V3 | 进行中 | 前两批已合入 ee1ab3c、b2a0ea0；通用跳转组件等 V3-W4 合流后再改；报告未写 |
 | [P4-S6-E](s6-e-underground-platform.md) | 日本地下站台通用高精套件 | Opus 5.6 · High | `claude/p4-underground-platform-f5eb1d` | P4-S5-A、P3.5-3D-V3 | 进行中 | 第一阶段已合入 5e61635；地坪、边沿、盲道与隧道壁要能沿曲线连续扫掠；出包前按 V3-W4 的接口核对 |
 | [P4-S5-C2](s5-c2-c3-fleet-batch-2.md) | N700S | Opus 5.6 · XHigh | `claude/p4-fleet-n700s-48fa45` | P4-S5-C、P4-S5-A-R1、P4-W0-R4 | 进行中 | 自由曲面车头，第一台新干线；车头四角度先给 Morii 过目 |
 | [P4-S5-C3](s5-c2-c3-fleet-batch-2.md) | 225 系 100 番台与 E259 | Opus 5.6 · High | `claude/p4-fleet-batch-2-aefb12` | P4-S5-C、P4-S5-A-R1、P4-W0-R4 | 进行中 | 225 系做完先合入一次；与 S5-C2 并行，common/ 按派单书 §4 错开 |
-| [P4-S7](s7-station-systems.md) | 各社风格的三段式站台案内板与动态设施 | Opus 5.6 · High | `claude/p4-station-systems-d71d48` | P3.5-3D-V3 | 进行中 | 第一阶段已合入 5439d11，待补报告与实拍出处；V3-W4 合流前只新增 src/boards；增加悬吊导视牌与五家公司；JR 东日本搬迁放最后 |
+| [P4-S7](s7-station-systems.md) | 各社风格的三段式站台案内板与动态设施 | Opus 5.6 · High | `claude/p4-station-systems-d71d48` | P3.5-3D-V3 | 已合入 `8ca81b7` | M1–M6 完整收官：12 社发车案内板、17 社駅名標、16 社悬吊导视牌、动态设施接口与 V3-W4 JR 东日本迁入全绿（295/295 单测通过） |
 
 ## W4 · 其余枢纽、批产与出口
 

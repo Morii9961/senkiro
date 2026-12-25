@@ -67,6 +67,7 @@ function trainRow(row: number, c: Columns): SignItem {
       x: c.type[0],
       w: c.type[1],
       fill: '$row.typeColour',
+      ...(c.type[1] === 64 ? { align: 'center' as const } : {}),
       when: { language: 'en' },
     },
     {
@@ -226,6 +227,69 @@ function trainRow(row: number, c: Columns): SignItem {
   return { kind: 'row', row, y: row * (ROW_DOTS + GAP_DOTS), items, when: { known: ['row.hour'] } };
 }
 
+/** The last three stations of the coming train, which stands at the one in the middle. */
+function positionLine(row: number): SignItem[] {
+  const y = row * (ROW_DOTS + GAP_DOTS);
+  const when: SignWhen = { phase: ['idle'], known: ['previous', 'earlier'] };
+  const outline = (points: readonly (readonly [number, number])[], x: number) =>
+    points.map(([px, py]) => [x + px, y + py] as const);
+  const tag = (text: string, x: number, there: boolean): SignItem[] => [
+    {
+      kind: 'polygon',
+      points: outline(
+        [
+          [0.5, 0.5],
+          [40, 0.5],
+          [47.5, 8],
+          [40, 15.5],
+          [0.5, 15.5],
+        ],
+        x,
+      ),
+      ...(there ? { fill: AMBER } : {}),
+      stroke: AMBER,
+      when,
+    },
+    {
+      kind: 'box',
+      text,
+      x: x + 2,
+      y: y + 1,
+      w: 38,
+      h: 14,
+      weight: 300,
+      align: 'center',
+      spread: true,
+      fill: there ? '#000000' : AMBER,
+      when,
+    },
+  ];
+  const arrow = (x: number): SignItem => ({
+    kind: 'polygon',
+    points: outline(
+      [
+        [0.5, 5.5],
+        [7, 5.5],
+        [7, 2.5],
+        [13, 8],
+        [7, 13.5],
+        [7, 10.5],
+        [0.5, 10.5],
+      ],
+      x,
+    ),
+    stroke: AMBER,
+    when,
+  });
+  return [
+    ...tag('{earlier.ja}', 32, false),
+    arrow(97),
+    ...tag('{previous.ja}', 128, true),
+    arrow(193),
+    ...tag('当駅', 225, false),
+  ];
+}
+
 /** Everything printed is placed in diodes from the matrix's top left corner, negative upwards. */
 interface Print {
   readonly margin: number;
@@ -298,12 +362,17 @@ function headerBlock(
     p.text(`{${field}.line.en}`, [at.line, lineEn], size.line[1], { w: room.line, when }),
     p.text(`{${field}.direction.ja}`, [at.direction, directionJa], size.direction[0], {
       w: room.direction - 2.6 * size.direction[2],
-      after: {
-        text: '方面',
-        size: size.direction[2] * PRINT,
-        gap: size.direction[2] * 0.5 * PRINT,
-        dy: 0.4 * PRINT,
-      },
+      trail: [
+        {
+          kind: 'text',
+          text: '方面',
+          x: size.direction[2] * 0.5 * PRINT,
+          y: 0.4 * PRINT,
+          size: size.direction[2] * PRINT,
+          baseline: 'middle',
+          fill: WHITE,
+        },
+      ],
       when,
     }),
     p.text(`for {${field}.direction.en}`, [at.direction, directionEn], size.direction[1], {
@@ -346,9 +415,20 @@ function board(
   below: number,
   rows: number,
   sheet: readonly SignItem[],
-  lit?: { readonly from: number; readonly to: number; readonly items: readonly SignItem[] },
+  {
+    lit,
+    position = false,
+  }: {
+    readonly lit?: {
+      readonly from: number;
+      readonly to: number;
+      readonly items: readonly SignItem[];
+    };
+    readonly position?: boolean;
+  } = {},
 ): BoardLayout {
   const h = rows * (ROW_DOTS + GAP_DOTS) - GAP_DOTS;
+  const trains = Array.from({ length: rows }, (_, row) => trainRow(row, columns));
   const w = columns.dots + 2 * print.margin;
   const total = h + below - print.top;
   const middle = (below + h + print.top) / 2;
@@ -371,7 +451,17 @@ function board(
       px: [columns.dots, h],
       background: '#000000',
       matrix: { rowDots: ROW_DOTS, gapDots: GAP_DOTS, unlit: 0x3a3330 },
-      items: Array.from({ length: rows }, (_, row) => trainRow(row, columns)),
+      items: position
+        ? [
+            ...trains.slice(0, -1),
+            // The last row gives way to the train's position until the train comes in.
+            ...trains.slice(-1).flatMap((last): SignItem[] => [
+              { ...last, when: { known: ['row.hour'], unknown: ['previous'] } },
+              { ...last, when: { known: ['row.hour', 'previous'], notPhase: ['idle'] } },
+            ]),
+            ...positionLine(rows - 1),
+          ]
+        : trains,
       sizeM: [columns.dots * PITCH_M, h * PITCH_M],
       at: face(0, h, 0.001),
     },
@@ -413,7 +503,7 @@ const SIDE_PRINT: Print = { margin: 9, top: -33 };
 
 /**
  * Side or island platform of an urban loop: five rows, one track, header printed on the sheet.
- * Photographs: platforms 1 and 2 of the loop's main station, September 2020 to March 2021.
+ * Photographs: platforms 1 and 2 of the loop's main station, September 2020 to May 2026.
  */
 export const jrWestLoopBoard: BoardLayout = (() => {
   const p = printed(SIDE_PRINT);
@@ -448,8 +538,42 @@ export const jrWestLoopBoard: BoardLayout = (() => {
         },
         { symbol: 70.5, line: 82.7, direction: 138.5 },
         { line: 53, direction: 86 },
-        {},
+        { unknown: ['left'] },
       ),
+      // With the number on the left the line stands beside it and the direction takes the rest.
+      ...headerBlock(
+        'header',
+        SIDE_PRINT,
+        {
+          symbol: 9.3,
+          line: [4.8, 4.5],
+          direction: [7.6, 6.2, 5],
+          ys: [-26.5, -21.4, -25, -16.7],
+        },
+        { symbol: 19, line: 30.9, direction: 72.3 },
+        { line: 38, direction: 215 },
+        { known: ['left'] },
+      ),
+      ...[0, 1, 2, 3].flatMap((i): SignItem[] => {
+        const x = 19.1 + i * 6.75;
+        const when: SignWhen = { known: ['left', `header.through.${i}.letter`] };
+        return [
+          {
+            kind: 'rect',
+            x: p.x(x),
+            y: p.y(-18.2),
+            w: 4.6 * PRINT,
+            h: 5.1 * PRINT,
+            fill: `$header.through.${i}.colorHex`,
+            when,
+          },
+          p.text(`{header.through.${i}.letter}`, [x + 2.3, -15.5], 4.8, {
+            align: 'center',
+            fill: `$header.through.${i}.inkHex`,
+            when,
+          }),
+        ];
+      }),
       ...columnHeads(
         SIDE_PRINT,
         [
@@ -462,6 +586,7 @@ export const jrWestLoopBoard: BoardLayout = (() => {
         WHITE,
       ),
     ],
+    { position: true },
   );
 })();
 
@@ -509,36 +634,38 @@ export const jrWestIslandBoard: BoardLayout = (() => {
       '#77736c',
     ),
     {
-      from: -46,
-      to: -18,
-      items: [
-        number('left', 9.5),
-        number('right', 310.5),
-        ...headerBlock(
-          'header',
-          LIT_PRINT,
-          size,
-          { symbol: 45, line: 65, direction: 122 },
-          { line: 50, direction: 156 },
-          { unknown: ['header2.line'] },
-        ),
-        ...headerBlock(
-          'header',
-          LIT_PRINT,
-          size,
-          { symbol: 22, line: 41, direction: 72 },
-          { line: 28, direction: 81 },
-          { known: ['header2.line'] },
-        ),
-        ...headerBlock(
-          'header2',
-          LIT_PRINT,
-          size,
-          { symbol: 160, line: 179, direction: 215 },
-          { line: 33, direction: 85 },
-          { known: ['header2.line'] },
-        ),
-      ],
+      lit: {
+        from: -46,
+        to: -18,
+        items: [
+          number('left', 9.5),
+          number('right', 310.5),
+          ...headerBlock(
+            'header',
+            LIT_PRINT,
+            size,
+            { symbol: 45, line: 65, direction: 122 },
+            { line: 50, direction: 156 },
+            { unknown: ['header2.line'] },
+          ),
+          ...headerBlock(
+            'header',
+            LIT_PRINT,
+            size,
+            { symbol: 22, line: 41, direction: 72 },
+            { line: 28, direction: 81 },
+            { known: ['header2.line'] },
+          ),
+          ...headerBlock(
+            'header2',
+            LIT_PRINT,
+            size,
+            { symbol: 160, line: 179, direction: 215 },
+            { line: 33, direction: 85 },
+            { known: ['header2.line'] },
+          ),
+        ],
+      },
     },
   );
 })();

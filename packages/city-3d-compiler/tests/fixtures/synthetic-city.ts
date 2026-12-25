@@ -438,6 +438,8 @@ export function createSyntheticCity(
     { dx: 0, dy: 1 },
     { dx: 1, dy: 1 },
   ],
+  /** Tile column (relative) from which on no elevation product has data, as over open water. */
+  seaFromDx = Number.POSITIVE_INFINITY,
 ): SyntheticCity {
   const frame = createCityFrame(config);
   const o = frame.originJprcs;
@@ -475,7 +477,9 @@ export function createSyntheticCity(
           const p = frame.lonLatToJprcs(lon, lat);
           const i = (py * XYZ_TILE_PX + px) * 3;
           const na =
-            src.priority === 1 && Math.hypot(p.easting - pond.e, p.northing - pond.n) < pond.radius;
+            p.easting > baseE + seaFromDx * 256 - 20 ||
+            (src.priority === 1 &&
+              Math.hypot(p.easting - pond.e, p.northing - pond.n) < pond.radius);
           const raw = na ? 0x800000 : Math.round(groundAt(p.easting, p.northing) * 100);
           rgb[i] = (raw >> 16) & 0xff;
           rgb[i + 1] = (raw >> 8) & 0xff;

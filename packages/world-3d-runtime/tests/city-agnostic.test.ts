@@ -1,4 +1,5 @@
-import { readdirSync, readFileSync } from 'node:fs';
+import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { builtinCityPacks, getBuiltinCityPack } from '@senkiro/city-3d-core';
 import { describe, expect, it } from 'vitest';
@@ -6,6 +7,21 @@ import { hubPlaces, parseRailAlignment } from '../src/rail-alignment.ts';
 import { rawAlignment } from './helpers.ts';
 
 const SRC = fileURLToPath(new URL('../src/', import.meta.url));
+/** Operator layout filenames and ids legitimately include the operator's own name. */
+const OPERATORS = /(?:osaka|sapporo|nagoya|kyoto|tokyo)[- ]?(?:metro|subway)|minatomirai/g;
+
+function listSourceFiles(dir: string): string[] {
+  const found: string[] = [];
+  for (const entry of readdirSync(dir)) {
+    const full = join(dir, entry);
+    if (statSync(full).isDirectory()) {
+      found.push(...listSourceFiles(full));
+    } else if (entry.endsWith('.ts')) {
+      found.push(relative(SRC, full).replace(/\\/g, '/'));
+    }
+  }
+  return found.sort();
+}
 
 describe('runtime sources know no city', () => {
   const terms = new Set([
@@ -17,9 +33,24 @@ describe('runtime sources know no city', () => {
     '山手',
     '大阪',
     '梅田',
+    '京都',
+    '名古屋',
+    '横浜',
+    '難波',
+    'なんば',
+    '天王寺',
+    '神戸',
     '札幌',
+    '大通',
+    '千歳',
     'yamanote',
     'umeda',
+    'namba',
+    'osaka',
+    'kyoto',
+    'nagoya',
+    'sapporo',
+    'yokohama',
   ]);
   for (const c of builtinCityPacks()) {
     terms.add(c.cityId).add(String(c.epsgZone));
@@ -30,17 +61,19 @@ describe('runtime sources know no city', () => {
       terms.add(r.corridorId);
     }
   }
-  const files = readdirSync(SRC).filter((f) => f.endsWith('.ts'));
+  const files = listSourceFiles(SRC);
 
-  it('reads every source file', () => {
-    expect(files.length).toBeGreaterThan(20);
-    expect(terms.size).toBeGreaterThan(20);
+  it('reads every source file recursively including src/boards/**', () => {
+    expect(files.length).toBeGreaterThan(35);
+    expect(files.some((f) => f.startsWith('boards/'))).toBe(true);
+    expect(terms.size).toBeGreaterThan(30);
   });
 
   it.each(files)('%s has no city name, id, zone or coordinate', (file) => {
-    const text = readFileSync(`${SRC}${file}`, 'utf8').toLowerCase();
-    expect([...terms].filter((t) => text.includes(t.toLowerCase()))).toEqual([]);
-    expect(text).not.toMatch(/\b(?:1[2-4]\d|15[0-3])\.\d{3,}\b/);
+    const text = readFileSync(join(SRC, file), 'utf8').toLowerCase();
+    const cleaned = file.startsWith('boards/') ? text.replace(OPERATORS, '') : text;
+    expect([...terms].filter((t) => cleaned.includes(t.toLowerCase()))).toEqual([]);
+    expect(cleaned).not.toMatch(/\b(?:1[2-4]\d|15[0-3])\.\d{3,}\b/);
   });
 });
 
