@@ -5,7 +5,7 @@
   "integration_branch": "integration/phase-4",
   "integration_worktree": "E:/SENKIRO/worktrees/integration-phase-4",
   "fork": "38ba910",
-  "updated_at": "2026-12-25T23:45:00+08:00",
+  "updated_at": "2026-12-25T23:58:00+08:00",
   "units": [
     {
       "id": "P4-W0-S1",
@@ -533,10 +533,12 @@
         "apps/web/src/features/atlas/**",
         "apps/web/tests/**"
       ],
-      "status": "in_progress",
-      "note": "前两批已合入 ee1ab3c、b2a0ea0；通用跳转组件等 V3-W4 合流后再改；报告未写",
-      "session": "local_831d75de-c865-47ef-b89f-b3a4c49a490d",
-      "launch": "da7881d"
+      "status": "merged",
+      "note": "十三枢纽通用数据驱动 3D 互跳桥接 HubWorldBridge 收官（替代写死 ShinjukuTrackBridge），定位并缓解 Win11+Node24 Maglev 0xC0000409；首包 186.91 KiB < 200 KiB",
+      "session": "afc624e9-4f89-4059-925d-a63cfa062f04",
+      "launch": "da7881d",
+      "head": "19e7b62",
+      "merge": "a755b0f"
     },
     {
       "id": "P4-S6-E",
@@ -586,10 +588,12 @@
         "packages/rail-3d-assets/src/manifests/p4-fleet.ts",
         "packages/rail-3d-assets/tests/p4-fleet*.test.ts"
       ],
-      "status": "in_progress",
-      "note": "E233-0 已合入 f038945，阪急 9300 已合入 c179f66；E233-0 灯组与实拍不符，返工中，并补 2 号车备用受电弓与 12 号车车底",
+      "status": "merged",
+      "note": "E233-0（8 件 GLB：圆灯罩、2 号车折叠备弓、12 号车专属车底）与阪急 9300（5 件 GLB：精准裁边方向幕）2026.12.25-1 重打包全绿，13/13 gltf-validator 0 错 0 警",
       "launch": "e74c274",
-      "session": "local_46d81ed9-4516-4618-8865-1cdb2ee98ea2"
+      "session": "7e21f301-9b4e-4449-a74f-d09fbd2e8a14",
+      "head": "481d198",
+      "merge": "13e8322"
     },
     {
       "id": "P4-S4",
