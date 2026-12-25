@@ -176,13 +176,26 @@
 
 M1 合入时的命令结果（集成树，合并提交 `5e61635`）：`pnpm check` 退出 0，`pnpm build` 退出 0；`pnpm test` 第一次退出 1，`rail-3d-pipeline` 的 vitest 进程内存不足，不是断言失败，单独重跑 19 条全过；改 `--concurrency=4` 再跑全量退出 0。
 
-### 4.1 轮廓与扫掠接口的初步核对
+### 4.1 轮廓与扫掠接口核对（对照 V3-W4 `0be377a`）
 
-2026-12-25 查，V3-W4 还没合入，正式核对仍在 M4 做。
+已对照合入 `integration/phase-4`（`0be377a`）的 `packages/world-3d-runtime/src/station-layer.ts`、`packages/world-3d-runtime/src/platform-plan.ts` 与 `packages/world-3d-motion/src/track-geometry/{profiles,sweep}.ts` 逐项核验，并跑通独立脚本核对：
 
-- 集成线已有的 `world-3d-motion` `sweepProfile` 能直接用清单里的轮廓：99 条（两侧对称的另加镜像）在半径 300 m 的弯道上全部扫过，绕向与法线一致，没有翻面。
-- UV 单位是米，运行时把贴图的 `repeat` 设成 `1 / textureRepeatM`。
-- W4-S2 分支（`528ebd8`，只读查看）的站台扫掠写死在 `station-layer.ts` 里，不接受外部轮廓。P4-S6-B 接入地下站时要改用 `sweepProfile`，或给它加一个轮廓入口。
+- **数据源一致性**：`sections.py` 的 99 条截面（62 条闭合、18 条 `bothSides`、18 个唯一节点名）与 `p4-underground-platform.ts` 中的 `SECTIONS`、`OPENINGS` 逐字段完全一致（`SECTIONS_EXACT_MATCH: True`、`OPENINGS_EXACT_MATCH: True`）。
+- **`Profile2` 与 `sweepProfile` 兼容性**：
+  - 62 条闭合截面全部为顺时针绕向（有向面积 `< 0`，外法线朝左垂直方向 `(-dv, du) / len`），与 `profiles.ts` 约定完全一致。
+  - `rail-left` 与 `profiles.ts` 的 `railProfile()` 同为 16 点，最大偏差 `1.11e-16 m`。
+  - 99 条截面连同 18 条 `bothSides` 镜像共 117 条在半径 300 m 弯道上用 `world-3d-motion` `sweepProfile` 扫掠全部通过（`badNormals: 0`、`badBounds: 0`）；平地水平面（`edge-stone`/`edge-band`/`tactile-*`/`paving`/`side-paving`）法线严格朝 `+Y`，顶棚底面（`trackway-soffit`/`double-soffit`）法线严格朝 `-Y`。
+  - 全部贴图截面的 `textureRepeatM[1]` 均整除 `pitchM = 12 m`，直段衔接无花纹跳变。
+- **给后续 P4-S6-B 的接线说明**：
+  1. **不能直接复用 V3-W4 的 `PlatformSweepBuilder`**：合入后的 `station-layer.ts`（L131–L194、L234–L287、L642–L914）未调用 `sweepProfile`，而是按高架标准节写死了 `SWEEP_STEP_M = 2.0`、`COPING_WIDTH_M = 0.58`、`TACTILE_WIDTH_M = 0.6` 与下降楼梯洞口 `STAIR_OPEN_START_M = -4.5` / `STAIR_OPEN_END_M = 3.3` / `STAIR_OPEN_HALF_Z_M = 1.5`。P4-S6-B 接入地下站时，应直接调用 `@senkiro/world-3d-motion` 的 `sweepProfile`（输入 `undergroundProfile(section, { extraWidthM, mirror })`），或在 `station-layer.ts` 旁新增接受 `Profile2` 的扫掠分支。
+  2. **UV 轴顺序差异**：V3-W4 `PlatformSweepBuilder` 使用 `uv = [沿线里程 / paverU, 横向 / paverV]`；而 `sweepProfile`（`sweep.ts` L135–L136）输出 `uv = [截面周长米数, 沿线里程米数]`。接入地下站贴图时必须按 `textureRepeatM = [acrossM, alongM]` 设置 `texture.repeat.set(1 / acrossM, 1 / alongM)` 并启用 `RepeatWrapping`。
+  3. **三套 `frame` 坐标换算**：
+     - `frame: 'track'`：`u` 自轨心向右、`v` 自轨面向上，直接喂给 `sweepStations(track, ...)`。`platform-plan.ts` 中 `side === 'right'` 取 `mirror: false`；`side === 'left'` 取 `mirror: true`（`sweep.ts` 定义 `+u` 朝右，而 `platform-plan.ts` 中 `lx, lz` 朝左）。
+     - `frame: 'platform'`：`u` 自站台中心线、`v` 自站台面（`PLATFORM_HEIGHT_M = 1.1 m`），按站台中心线、`y = railTopY + 1.1`、`cantRad = 0` 构造 `SweepStation[]`。
+     - `frame: 'back'`：侧式站台，`u` 自背墙朝轨道方向、`v` 自站台面（`1.1 m`）；加宽时 `undergroundProfile` 按完整 `extraWidthM` 外移（`frame: 'platform'` 仅移 `extraWidthM / 2`）。
+  4. **加宽规则与固定边缘**：`edge-*`、`tactile-*`、`platform-side` 位于 `track` 坐标系，距 `platformEdgeM = 1.6 m` 固定不动，禁止随站宽缩放；仅 `widensBeyondM !== null` 的截面（`paving`、`side-paving`、`ceiling-*`）通过 `extraWidthM` 展宽。
+  5. **楼梯/电梯净空差异**：地下 `island-stair` 向上通往站厅，`openings['island-stair'].floor === null`（站台面**不开洞**），仅在 `ceiling: { fromX: -3.6, toX: 6.0, halfWidthM: 1.82 }` 范围内跳过内侧天花、`ceiling-vault` 与对应灯槽，并在 `footprint: { fromX: -4.95, toX: 6.0, halfWidthM: 1.97 }` 内避开立柱、长椅与乘车位置贴花。`island-lift` 为 `floor: null, ceiling: null, footprint: { fromX: -2.1, toX: 1.63, halfWidthM: 1.45 }`。
+  6. **隐藏直段节点、材质去重与 SSR**：使用曲线扫掠时隐藏 `module.sweptNodes` 所列直段节点，保留 `placedNodes` 与全部 `socket_*`。按 `mat_ug_*` 材质名共享材质与贴图（去重后 528 MiB）。若需启用 V3-W4 同款 SSR 地面反射，可在扫掠的 `paving` 网格上挂载 `aFacade = MIRROR_CLASS.satinFloor` 与 `mesh.layers.enable(MIRROR_LAYER)`；但不要直接套用 `reflectCanopyTubes`（其着色器写死了高架雨棚灯管 `TUBE_Y_M = 3.42, TUBE_Z_M = 2.39, TUBE_X_M = 3, TUBE_HALF_M = 2.14` 且依赖 `aPlatCoord`/`aPlatTangent`）。
 
 ## 5. Contract Requests
 
