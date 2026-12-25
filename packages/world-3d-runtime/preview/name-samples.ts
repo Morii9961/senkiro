@@ -1,4 +1,9 @@
-import { type NameSignFields, type NeighbourFields, stationCode } from '../src/boards/index.ts';
+import {
+  jrEastNameFields,
+  type NameSignFields,
+  type NeighbourFields,
+  stationCode,
+} from '../src/boards/index.ts';
 
 /** `kanji|reading|Latin|code` */
 const place = (text: string): NeighbourFields => {
@@ -30,6 +35,36 @@ const at = (
 
 /** The stations in the photographs the signs were measured on, for a direct comparison. */
 export const NAME_SIGNS: Readonly<Record<string, NameSignFields>> = {
+  'jr-east': jrEastNameFields({
+    spec: {
+      threeLetterCode: 'SJK',
+      lineCode: 'JY',
+      stationNumber: '17',
+      lineColorHex: '#80c241',
+      darkBandColorHex: '#1b4d3e',
+      kanjiDisplay: '新　宿',
+      hiragana: 'しんじゅく',
+      zhHans: '新宿',
+      ko: '신주쿠',
+      en: 'Shinjuku',
+      zoneBadges: [
+        { label: '山', filled: true },
+        { label: '区', filled: false },
+      ],
+      forwardPrev: { ja: '新大久保', en: 'Shin-Ōkubo', code: 'JY 16' },
+      forwardNext: { ja: '代々木', en: 'Yoyogi', code: 'JY 18' },
+      exits: [],
+      railTransfers: [],
+      otherTransfers: { ja: '', en: '' },
+    },
+    lineColorHex: '#80c241',
+    fallbackName: { ja: '新宿', en: 'Shinjuku' },
+    fallbackCode: 'JY 17',
+    fallbackPrev: { ja: '新大久保', en: 'Shin-Ōkubo' },
+    fallbackNext: { ja: '代々木', en: 'Yoyogi' },
+    reverseDirection: false,
+    arrowDirection: 'right',
+  }),
   'jr-west-white': at(
     '大阪|おおさか|Ōsaka',
     '天満|てんま|Temma',

@@ -128,15 +128,22 @@ function shown(
       (!when.turn || when.turn.is.includes(turnOf(when.turn, state.elapsedS))) &&
       (when.known ?? []).every((name) => isKnown(fields, name, row)) &&
       (when.unknown ?? []).every((name) => !isKnown(fields, name, row)) &&
-      (!when.equals || lookUp(fields, when.equals[0], row) === when.equals[1]))
+      (!when.equals || lookUp(fields, when.equals[0], row) === when.equals[1]) &&
+      (!when.notEquals || lookUp(fields, when.notEquals[0], row) !== when.notEquals[1]))
   );
+}
+
+export interface PanelTurn {
+  readonly turn: NonNullable<SignWhen['turn']>;
+  /** Phases in which this turn timer affects the panel; `null` means every phase. */
+  readonly phases: readonly string[] | null;
 }
 
 /** What a panel's picture depends on, found once from its layout. */
 export interface PanelInputs {
   /** `[field, row]` pairs. */
   readonly fields: readonly (readonly [string, number])[];
-  readonly turns: readonly NonNullable<SignWhen['turn']>[];
+  readonly turns: readonly PanelTurn[];
   readonly language: boolean;
   readonly phase: boolean;
   /** Every fixed character, to ask the web font for. */
@@ -145,7 +152,7 @@ export interface PanelInputs {
 
 export function panelInputs(panel: SignPanel): PanelInputs {
   const fields = new Map<string, readonly [string, number]>();
-  const turns = new Map<string, NonNullable<SignWhen['turn']>>();
+  const turns = new Map<string, PanelTurn>();
   let language = false;
   let phase = false;
   let literals = '';
@@ -172,13 +179,23 @@ export function panelInputs(panel: SignPanel): PanelInputs {
       phase ||= Boolean(when?.phase ?? when?.notPhase);
       language ||= Boolean(when?.language);
       if (when?.turn) {
-        turns.set(JSON.stringify(when.turn), when.turn);
+        const key = JSON.stringify(when.turn);
+        const existing = turns.get(key);
+        if (!existing) {
+          turns.set(key, { turn: when.turn, phases: when.phase ? [...when.phase] : null });
+        } else if (existing.phases !== null) {
+          turns.set(key, {
+            turn: when.turn,
+            phases: when.phase ? [...new Set([...existing.phases, ...when.phase])] : null,
+          });
+        }
       }
       const at = item.kind === 'row' ? item.row : row;
       for (const name of [
         ...(when?.known ?? []),
         ...(when?.unknown ?? []),
         ...(when?.equals ? [when.equals[0]] : []),
+        ...(when?.notEquals ? [when.notEquals[0]] : []),
       ]) {
         field(name, at);
       }
@@ -230,7 +247,9 @@ export const contentKey = (inputs: PanelInputs, fields: SignFields): string =>
 /** The part of the key that changes with the clock and the train. */
 export const stateKey = (inputs: PanelInputs, state: SignState): string =>
   `${inputs.language ? state.language : ''}|${inputs.phase ? state.phase : ''}|${inputs.turns
-    .map((t) => turnOf(t, state.elapsedS))
+    .map(({ turn, phases }) =>
+      phases && !phases.includes(state.phase) ? '-' : turnOf(turn, state.elapsedS),
+    )
     .join()}`;
 
 function fillBackground(
@@ -267,6 +286,7 @@ export function paintPanel(
       readonly fill?: SignColour;
       readonly stroke?: SignColour;
       readonly lineWidth?: number;
+      readonly lineCap?: 'butt' | 'round' | 'square';
     }) => {
       if (item.fill) {
         c.fillStyle = colour(item.fill);
@@ -275,6 +295,9 @@ export function paintPanel(
       if (item.stroke) {
         c.strokeStyle = colour(item.stroke);
         c.lineWidth = item.lineWidth ?? 1;
+        if (item.lineCap) {
+          c.lineCap = item.lineCap;
+        }
         c.stroke();
       }
     };
@@ -350,10 +373,12 @@ export function paintPanel(
           }
           if (item.trail) {
             c.save();
-            c.translate(
-              item.x + (align === 'left' ? width : align === 'center' ? width / 2 : 0),
-              dy + item.y,
-            );
+            const base =
+              item.x +
+              (align === 'left' ? width : align === 'center' ? width / 2 : 0) +
+              (item.trailGap ?? 0);
+            const tx = item.trailMinX !== undefined ? Math.max(base, item.trailMinX) : base;
+            c.translate(tx, dy + item.y);
             paint(item.trail, row, 0);
             c.restore();
           }

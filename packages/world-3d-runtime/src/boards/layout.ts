@@ -17,8 +17,9 @@ export interface SignWhen {
   /** Shown only if every one of these fields is known, or only if one of them is not. */
   readonly known?: readonly string[];
   readonly unknown?: readonly string[];
-  /** Shown only if this field has this value. */
+  /** Shown only if this field has this value, or does not have it. */
   readonly equals?: readonly [field: string, value: string];
+  readonly notEquals?: readonly [field: string, value: string];
 }
 
 /** Literal text, or a template: `{field}` is replaced by that field of the content. */
@@ -57,6 +58,7 @@ export type SignItem =
       readonly fill?: SignColour;
       readonly stroke?: SignColour;
       readonly lineWidth?: number;
+      readonly lineCap?: 'butt' | 'round' | 'square';
       readonly when?: SignWhen;
     }
   | {
@@ -77,6 +79,10 @@ export type SignItem =
       readonly gaps?: readonly number[];
       /** Items that stand behind the text wherever it ends, placed from there. */
       readonly trail?: readonly SignItem[];
+      /** Gap added after the text end before clamping with `trailMinX`, in pixels. */
+      readonly trailGap?: number;
+      /** Minimum X coordinate for `trail` origin, in pixels. */
+      readonly trailMinX?: number;
       readonly when?: SignWhen;
     }
   | {
@@ -168,6 +174,22 @@ export interface BoardLayout {
   readonly housing: readonly HousingBox[] | null;
 }
 
+/**
+ * `lit` wraps the face in the world lighting shader; `backlit-acrylic` renders a pure self-lit
+ * emissive diffuser without lamp specular haze.
+ */
+export type SignMaterialMode = 'lit' | 'backlit-acrylic';
+
+export interface SignHanger {
+  readonly x: number;
+  readonly y: number;
+  readonly radius: number;
+  readonly height: number;
+  readonly colour: number;
+  readonly metalness?: number;
+  readonly roughness?: number;
+}
+
 /** A station name board: one printed face in a box, the same on both sides. */
 export interface NameSignLayout {
   readonly id: string;
@@ -178,6 +200,21 @@ export interface NameSignLayout {
   /** Middle of the board below its hanging point. */
   readonly dropM: number;
   readonly housing: readonly HousingBox[];
+  readonly hangers?: readonly SignHanger[];
   /** Brightness of the light behind the face. */
   readonly glow: number;
+  readonly materialMode?: SignMaterialMode;
+}
+
+/** A suspended exit and transfer guide board, the same layout on both sides. */
+export interface GuideSignLayout {
+  readonly id: string;
+  readonly panel: SignPanel;
+  readonly sizeM: readonly [number, number];
+  readonly faceZ: number;
+  readonly dropM: number;
+  readonly housing: readonly HousingBox[];
+  readonly hangers?: readonly SignHanger[];
+  readonly glow: number;
+  readonly materialMode?: SignMaterialMode;
 }

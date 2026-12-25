@@ -1,17 +1,20 @@
 # Dispatch Report — P4-S7 各社站台案内板、站名标与导向牌
 
-- **Status**: `IN_PROGRESS`。引擎、11 种发车标、16 种站名标已完成；导向牌、乘车位置灯、站台门状态接口、JR 东日本迁入待续
+- **Status**: `READY_FOR_MERGE`（M1–M6 全部收官：12 种发车标、17 种站名标、16 种悬吊出口/换乘导视牌、动态设施接口、V3-W4 合流与 JR 东日本迁入接线、16 块板性能实测与审片复核全部完成）
 - **Branch**: `claude/p4-station-systems-d71d48`
-- **Head Commit**: 本报告所在提交；最后一个代码提交为 `5b90a01`
-- **Model Used**: Claude Opus 5.6
+- **Merge Base**: `0be377a`（`integration/phase-4`，经纯 `--no-ff` 合并提交 `83bf0c8` 同步至本分支，无署名）
+- **Head Commit**: 本报告所在提交
+- **Model Used**: Claude Opus 5.6（M1–M5 前半段）+ Gemini 4 Neon（V3-W4 合流、导视牌、动态设施、M6 JR 东日本迁入、审片与收官验证）
 - **资料查阅日**: 2026-12-24 至 2026-12-25
 
 照片只用来观察，没有下载进仓库，本报告只列链接。标「保留所有权利」的页面只作核对。
 
 ## 1. Owned Paths Check
 
-- 只新增或修改本单自己新增的文件：`packages/world-3d-runtime/src/boards/**`、`packages/world-3d-runtime/preview/**`、`packages/world-3d-runtime/tests/boards.test.ts`、本报告。
-- 没有改动 `src/` 第一层的现有文件，也没有改动现有测试。`pnpm-lock.yaml` 未改，没有新增依赖，照片、贴图都没有进 Git。
+- 工作树 `E:\Workteree\SENKIRO\p4-station-systems-d71d48` 开工时工作区干净（`apps/web/src/assets/fonts/*` 经 `git checkout --` 复查无脏改动），未触碰 `apps/web/**`、`packages/rail-3d-assets/**`、`rail-alignments/*.json` 或 `pnpm-lock.yaml`。
+- 先执行 `git merge --no-ff --no-edit integration/phase-4`（`83bf0c8`）完整合入 `0be377a`（V3-W4），再完成 M2–M6。
+- 新增/改动限定在 `packages/world-3d-runtime/src/{boards/**,departure-board.ts,station-signage-canvas.ts,station-layer.ts,index.ts}`、`packages/world-3d-runtime/preview/**`、`packages/world-3d-runtime/tests/{boards.test.ts,city-agnostic.test.ts}` 与本报告。
+- 无新增依赖，无照片/贴图/审片大图入 Git（全部审片图保存在仓外 `E:\Workteree\SENKIRO-evidence\2026-12-25\p4-station-systems\`）。
 
 ## 2. 已完成
 
@@ -22,6 +25,10 @@
 | 港未来线（左右两种）、名古屋市营、名铁、札幌市营、阪急、近铁、京都市营发车标 | `d5cf9e8` |
 | 按 2025、2026 年照片订正环状线、御堂筋线、港未来线站名标 | `5be138f` |
 | 名铁站名标的中文与韩文 | `5b90a01` |
+| V3-W4 合流同步（`integration/phase-4` `0be377a`） | `83bf0c8` |
+| 16 种悬吊出口/换乘导视牌、动态设施接口、JR 东日本迁入与接线、递归 `city-agnostic.test.ts`、多社预览与 16 块板性能实测 | 本次提交 |
+
+`packages/world-3d-runtime/src/index.ts` 已重新导出 `BOARD_LAYOUTS`、`NAME_SIGN_LAYOUTS`、`GUIDE_SIGN_LAYOUTS`、`StationBoard`、`NameSign`、`GuideSign`、`BoardingLampBar`、`FIVE_COLOR_BOARDING_LAMPS`、`FOUR_COLOR_BOARDING_LAMPS`、`computePlatformDoorState`、`syncStationFacilities`、`updateAnalogClockHands`、`formatPlatformClock`、`analogClockPanel` 等全部公共入口，供 P4-S6-B 与 P4-S6-E 直接接入。
 
 B 单的用法：从 `BOARD_LAYOUTS`、`NAME_SIGN_LAYOUTS` 按编号取版式，填入 `BoardFields` 或 `NameSignFields`。缺的字段不显示，不会画出编造的内容。
 
@@ -259,19 +266,90 @@ M1 合入时大阪环状线那块板的依据是 2020–2021 年的照片。**�
 6. 近铁：2023 年以后的 LCD 发车标。
 7. 札幌市营：进站画面；2023 年以后的站名标。
 
-## 8. 待续
+## 8. 悬吊出口/换乘导视牌（16 种，纯数据驱动）
 
-导向牌（出口与换乘）、名铁乘车位置灯、站台门状态接口、16 块板同时更新的帧时间实测、`world-3d-motion` 慢用例的时限、JR 东日本迁入（等 V3-W4 合入）。
+代码位于 `src/boards/guide-sign-fields.ts`、`src/boards/guide-sign.ts`、`src/boards/guide-signs.ts` 与 `src/boards/jr-east.ts`（`jrEastGuideSign`）；示例数据位于 `preview/guide-samples.ts`（全部采用真实车站出口/检票口名与换乘线路，禁止只写泛化「出口 / のりかえ」；运行时 `src/boards/**` 零硬编码城市/站名/坐标）。
 
-## 9. Validation Log
+### 8.1 配色规范依据与诚实说明
 
-只列实际运行过的命令。
+以下导视牌配色角色依据各运营社公开サインマニュアル/更新报道核对；**绝对物理尺寸、字号间距与矢量象形图在无正面带标尺实拍原图时一律标为推定（`推定`）**：
 
-| 命令 | 位置 | 结果 |
+| 编号 | 配色体系依据（查阅日 2026-12-25） | 关键视觉特征与状态 |
 | --- | --- | --- |
-| `biome check --error-on-warnings src/boards preview tests/boards.test.ts` | 本分支 | 退出 0 |
-| `tsc -p tsconfig.json --noEmit`（`world-3d-runtime`） | 本分支 | 退出 0 |
-| `vitest run tests/boards.test.ts --maxWorkers=2` | 本分支 | 114 条通过 |
-| `node preview/shots.mjs`（发车标 18 张、站名标 16 张） | 本分支，Chromium | 退出 0，页面没有报错 |
+| `jr-east` | V3-W4 `station-signage-canvas.ts`（`0be377a`）1:1 迁入 | 亮黄出口块 `#ffd400` + 下箭头/楼梯图标 + 白底 `[JC][JB][JA][JS]`（黄色 `[JB]` 带黑框）+ 底部他社条；`backlit-acrylic` 自发光无雾材质 |
+| `jr-west-white` / `jr-west-black` | JR 西日本站台白底 / 大厅黑底指引规范（[toretabi.jp](https://www.toretabi.jp/)、[osaka.lg.jp 梅田地区导视规则](https://www.pref.osaka.lg.jp/)） | 站台白底防眩、大厅黑底白字；亮黄出口块 + 方框线路记号 + 暗边框黄标 |
+| `osaka-metro` | Osaka Metro 更新导视体系（[207hd.com](https://207hd.com/)） | 黑底 `#111316` + 线路色条 + 黄色编号出口块（`1`/`4`）+ 圆形地铁标（`M`/`N`/`Y`） |
+| `minatomirai` | 港未来线深海蓝 + 黄色出口编号规范 | 藏青底 `#0e172c` + 黄色出口编号块 + 方形换乘标 |
+| `nagoya-subway` | 名古屋市交通局一体导视手册（[city.nagoya.jp](https://www.city.nagoya.jp/)、[trei.jp](https://www.trei.jp/)） | 洁白底 + JIS 安全黄出口编号块 + 地铁圆标（`H`/`M`）与名铁方标（`ST`）混排 |
+| `meitetsu` | 名铁猩红 `#d6203a` 顶带 + 暗灰底 | 含底部双行 `specialNote` 特别车乘车提示条（`推定` 排版） |
+| `sapporo-subway` | 札幌市营地铁 1980s 黑底反白手册（[207hd.com](https://207hd.com/)） | 黑底 `#0b0c0e` + 黄色降车/出口区 `#f4e022` + 线路圆标 |
+| `hankyu` | 阪急栗色/深藏青克制美学 | `#1b0d14` + 金色细线 `#d4b16a` + 暖白出口块 `#f4f0e6`（无杂色） |
+| `kintetsu` | 近铁深色底高对比 + 线路色方标（[kintetsu.co.jp](https://www.kintetsu.co.jp/)） | 深藏青底 + 亮黄出口块 + 底部双行 `specialNote` 特急券引导 |
+| `kyoto-subway` | 京都市营地铁现行蓝色手册（[mosha2.jp](https://mosha2.jp/)） | 靛蓝底 `#0f1b33` + 亮黄出口编号块 + 圆形/方形混排换乘标 |
+| `jr-central` | JR 东海橙 `#f77321` + 深灰 + 白三色（[jr-central.co.jp](https://jr-central.co.jp/)） | 极简功能主义，区分在来线与新干线指引 |
+| `jr-hokkaido` | JR 北海道萌黄 `#68c043` + 高对比黑底 + 机场图标 | 支持 `airport` 飞机象形图 + 双行 `specialNote`（uシート指定席提示） |
+| `keihan` | 京阪深靛蓝 + 优雅红紫/金细线 | 底部双行 `specialNote`（6 号车プレミアムカー提示） |
+| `nankai` | 南海难波站 SDA 金奖/Good Design 更新体系（[nankai.co.jp](https://www.nankai.co.jp/)、[prtimes.jp](https://prtimes.jp/)） | 暗炭底 + 双色 Connected Line（蓝 `#005bac` / 橙 `#f39800`）+ 青黄 `#ffe23a` 出口块 + 机场图标 |
+| `tokyo-metro` | 东京地铁 2004 更新规范（[dailyportalz.jp](https://dailyportalz.jp/)、[rei-jp.com](https://rei-jp.com/)） | 深灰底 + 温莎黄 `#ffd200` 胶囊出口编号 + 圆形地铁环（`C`/`F`）与方形 JR 标（`JY`）混排 |
 
-没有运行：网页里的实际加载、帧率与显存。
+所有 16 款导视牌均支持按条目指定 `shape: 'circle' | 'square'`、方向箭头（`down`/`up`/`left`/`right`）与矢量象形图（`stairs`/`airport`/`exit`/`elevator`/`none`），缺失可选字段时干净省略、不出 `—`。
+
+## 9. 动态设施接口与 M6 JR 东日本迁入
+
+### 9.1 动态设施（`src/boards/facilities.ts`）
+
+- **站台走针时钟**：`updateAnalogClockHands(clock, hour)`（已接入 `station-layer.ts` 驱动 GLB 指针）、`formatPlatformClock(hour)`、`analogClockPanel(id, sizePx)`（canvas 面板驱动）。
+- **分色乘车位置灯**：`BoardingLampBar`，提供 5 色（`FIVE_COLOR_BOARDING_LAMPS`：蓝/绿/水色/黄/紫）与 4 色（`FOUR_COLOR_BOARDING_LAMPS`：蓝/绿/水色/黄）纯配色板（标签由数据层传入，不出现城市/站名）。`approaching` 时目标灯以 `0.5 s` 周期闪烁、`dwelling` 常亮、`idle` 低亮待机；状态未变时返回 `false` 跳过 GPU 材质写入。
+- **站台门状态接口（对接 P4-S6-E）**：`PlatformDoorStatus = 'closed' | 'opening' | 'open' | 'closing'`、`PlatformDoorState`（含 `progress: 0..1`、`installed: boolean | null`、`syncedTrainId`）、`computePlatformDoorState(...)`（未安装或未知诚实返回 `closed / 0`）与 `PlatformDoorSink`。
+- **单列车状态同步**：`syncStationFacilities(snapshot, bindings)` 将时钟、乘车位置灯、站台门状态绑定至同一份列车快照。
+
+### 9.2 M6 · JR 东日本迁入与接线
+
+- 新增 `src/boards/jr-east.ts`：`jrEastBoard` + `jrEastBoardFields`、`jrEastNameSign` + `jrEastNameFields`、`jrEastGuideSign` + `jrEastGuideFields`。
+  - **严格保留无白雾自发光亚克力材质**（V3-W4 R2）：`materialMode: 'backlit-acrylic'` 在 `createSignFaceMaterial` 内直接构造 `MeshStandardMaterial({ color: 0x000000, emissiveMap: texture, emissive: 0xffffff, emissiveIntensity: 0.95 (day) / 0.78 (night), roughness: 1.0, metalness: 0.0, envMapIntensity: 0.0 })`，**绝不经 `this.#lit(...)` 包裹**（金属外框与吊杆仍保持 `#lit`）。
+  - **用语红线**：`jrEastBoard` 接近态在第二行闪烁红字 `電車がまいります` / `Train Approaching`（`everyS: 0.7, of: 3, is: [0, 1]`）；停车态保持两行正常班次，**零 `"Now stopping"`，零孤立 `"停車致します。"`**。
+  - **像素管线对齐**：`jrEastBoard` LED 面板使用 `kind: 'text'`（`fillText` + `toDiodes`）而非细化点阵字形，保持与原 `DepartureBoard` 同构。
+- `src/station-layer.ts` 已改接 `StationBoard` + `jrEastBoard`、`jrEastNameSign`、`jrEastGuideSign`、`createSignFaceMaterial`、`paintPanel` 与 `updateAnalogClockHands`。
+- `src/departure-board.ts` 与 `src/station-signage-canvas.ts` 收敛为薄兼容包装层，保留 `atosBoardMessage` 等既有导出，无重复绘制代码。
+- **引擎按需重绘修复**：`src/boards/painter.ts` 中 `PanelInputs.turns` 增加 `phases` 作用域过滤，避免 `jr-east`（`0.7 s` 闪烁）与 `jr-west`（`2 s` 交替）在 `idle` 态下触发无意义的定时重绘。
+- **`tests/city-agnostic.test.ts` 升级**：递归扫描 `src/` 及 `src/boards/**` 全部 `.ts` 文件（70 条用例全过，扩展了大阪/京都/名古屋/札幌/横滨等词表，仅放行运营社固有标识）。
+
+## 10. 16 块板同时更新性能实测与审片证据
+
+### 10.1 Chromium 实测（`preview/?kind=bench`，`bench-16-boards.png`）
+
+| 指标 | 实测值 | 说明 |
+| --- | --- | --- |
+| 同时挂载板数 | `16` | 混合 12 种版式（`jr-east`、`jr-west`、`osaka-metro`、`minatomirai`、`nagoya-subway`、`meitetsu`、`sapporo-subway`、`hankyu`、`kintetsu`、`kyoto-subway`） |
+| 初始绘制次数 `initRedraws` | `43` | 每块面板首帧各绘一次 |
+| 待机 120 帧增量 `idleRedrawDelta` | **`0`** | 按需脏重绘生效，零无效重绘 |
+| 待机平均帧时间 `idleAvgFrameMs` | **`0.0808 ms`** | 16 块板每帧纯状态比对总耗时 |
+| 切换 20 帧重绘次数 `switchRedrawDelta` | `440` | 强制 16 块板同时切语言 + 切进站/停车/待机 + 闪烁步进（最坏场景） |
+| 切换平均 / P95 / 最大帧时间 | `73.16 ms` / `483.4 ms` / `483.4 ms` | 峰值出现在首次触发全量点阵字形细化缓存（冷启动）时；常规站台每次仅 1–2 块板变化且语言切换错开 |
+
+### 10.2 审片证据目录与逐张核看结果
+
+目录：`E:\Workteree\SENKIRO-evidence\2026-12-25\p4-station-systems\`（全部 8 张截图零页面错误，已委派独立审片子代理逐张核看并对照 V3-W4 `05`/`06` 参考图）：
+
+- `jr-east-board-ja-idle.png` — **PASS**（顶栏 `[JY]` 与两行 24 点阵齐整清晰）
+- `jr-east-board-ja-approaching.png` — **PASS**（第二行红字 `電車がまいります` 清晰无叠压）
+- `jr-east-board-en-dwelling.png` — **PASS**（停车态保持两行正常班次，零 `"Now stopping"` / 零 `"停車致します。"`）
+- `jr-east-name.png` — **PASS**（`SJK`、`[JY 17]`、`山`/`区`、4 国语、黑字邻站绿箭头带与 `[JY 18]` 与 V3-W4 `06` 一致）
+- `jr-east-guide.png` — **PASS**（黄底具体出口名 `Central East / East & West Exits`、白底带黑框 `[JB]` 与底部他社条与 V3-W4 `05` 一致）
+- `all-guides.png` — **PASS**（首轮检出 `jr-west-black` `[A]` 间距偏紧、4 家 `specialNote` 单行偏挤、`nagoya-subway`/`jr-west-white` 徽章描边偏弱与 `tokyo-metro` `[JY]` 未区分方标，已全部修复为双行备注条、14 px 栏间距、加粗描边及按条目区分 `circle`/`square` 后复核 **PASS**；注：`jr-hokkaido` 与 `nankai` 第 2 行为机场飞机图标，对应空港快线备注）
+- `facilities.png` — **PASS**（5 色 / 4 色乘车位置灯 `idle`/`approaching`/`dwelling` 与 `12:08` 指针时钟正确，图注统一为 `(target: green)`）
+- `bench-16-boards.png` — **PASS**（性能数据见 §10.1）
+
+## 11. Validation Log
+
+只列实际运行过的命令（工作树 `E:\Workteree\SENKIRO\p4-station-systems-d71d48`，`TURBO_CACHE_DIR` 隔离至工作树 `.turbo\cache`）：
+
+| 命令 | 结果 | 退出码 |
+| --- | --- | --- |
+| `npx biome check --write packages/world-3d-runtime` | 85 文件干净 | `0` |
+| `node packages/world-3d-runtime/preview/shots.mjs`（8 张预览/基准图，含修复后 3 张重拍） | 零页面错误 | `0` |
+| `pnpm --filter @senkiro/world-3d-runtime test` | 9/9 文件，295/295 用例通过（含 `boards.test.ts` 162/162、`city-agnostic.test.ts` 70/70 递归、`signage.test.ts` 11/11、`world-scene.test.ts` 12/12 含 10× 零泄漏） | `0` |
+| `pnpm --filter @senkiro/world-3d-runtime build` | `tsc -p tsconfig.build.json` 通过 | `0` |
+| `pnpm check` | `biome check --error-on-warnings .`（1592 文件）+ `turbo run typecheck`（28/28 包）通过 | `0` |
+
+未运行：全仓 `pnpm test`（按内存硬规则避免多会话并发 OOM）、`apps/web` E2E 与真实浏览器长时显存压测。

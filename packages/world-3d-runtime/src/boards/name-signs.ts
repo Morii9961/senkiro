@@ -1,3 +1,4 @@
+import { jrEastNameSign } from './jr-east.ts';
 import type { HousingBox, NameSignLayout, SignColour, SignItem, SignWhen } from './layout.ts';
 import { pen } from './pen.ts';
 
@@ -921,6 +922,7 @@ const minatomirai = (() => {
 /** Every name sign there is, by id. */
 export const NAME_SIGN_LAYOUTS: Readonly<Record<string, NameSignLayout>> = Object.fromEntries(
   [
+    jrEastNameSign,
     jrWest('jr-west-white', '#fcfcfc', '#17181a'),
     jrWest('jr-west-black', '#17181b', '#ffffff'),
     osakaMetro,

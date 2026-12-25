@@ -1,5 +1,5 @@
 import type { BoardFields, TrainFields } from '../src/boards/fields.ts';
-import { BOARD_LAYOUTS } from '../src/boards/index.ts';
+import { BOARD_LAYOUTS, jrEastBoard, jrEastBoardFields } from '../src/boards/index.ts';
 import { jrWestIslandBoard, jrWestLoopBoard } from '../src/boards/jr-west.ts';
 import type { BoardLayout } from '../src/boards/layout.ts';
 import { stationCode } from '../src/boards/name-sign-fields.ts';
@@ -98,6 +98,34 @@ const train = (
 });
 
 export const BOARDS: readonly Sample[] = [
+  {
+    layout: jrEastBoard,
+    note: '山手線内回り（V3-W4迁入）',
+    fields: jrEastBoardFields({
+      trackNumber: '14',
+      lineCode: 'JY',
+      line: { ja: '山手線（内回り）', en: 'Yamanote Line' },
+      header: { ja: '原宿・渋谷・品川', en: 'Harajuku, Shibuya & Shinagawa' },
+      lineColorHex: '#80c241',
+      phase: 'idle',
+      rows: [
+        {
+          time: '12:02',
+          line: { ja: '山手線', en: 'Yamanote Line' },
+          direction: { ja: '渋谷・品川', en: 'Shibuya & Shinagawa' },
+          cars: { ja: '11両', en: '11 cars' },
+          doors: { ja: '4ドア', en: '4 doors' },
+        },
+        {
+          time: '12:06',
+          line: { ja: '山手線', en: 'Yamanote Line' },
+          direction: { ja: '渋谷・品川', en: 'Shibuya & Shinagawa' },
+          cars: { ja: '11両', en: '11 cars' },
+          doors: { ja: '4ドア', en: '4 doors' },
+        },
+      ],
+    }),
+  },
   {
     layout: jrWestLoopBoard,
     note: '番号が左',
