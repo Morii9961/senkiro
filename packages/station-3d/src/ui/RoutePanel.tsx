@@ -1,6 +1,21 @@
-import type { Locale, SkId, StationRouteResult, StationRouteStep } from '@senkiro/contracts';
+import type {
+  Locale,
+  Operator,
+  SkId,
+  StationRouteFound,
+  StationRouteResult,
+  StationRouteStep,
+  StationRouteViaPaidArea,
+} from '@senkiro/contracts';
 import type { IndoorGraph } from '../graph/build.ts';
-import { linkKindLabel, nameText, placeKindLabel, t } from '../i18n.ts';
+import {
+  confirmedWayNotice,
+  linkWayLabel,
+  nameText,
+  placeKindLabel,
+  t,
+  viaPaidAreaNotice,
+} from '../i18n.ts';
 import { floorLabel } from '../plan2d/layout.ts';
 import { AccessSymbol } from '../plan2d/symbols.tsx';
 import styles from './StationExplorer.module.css';
@@ -22,19 +37,31 @@ function StepIcon({ kind, entrance }: { kind: StationRouteStep['kind']; entrance
   );
 }
 
+/** The usual `step_free` route and the fully confirmed one beside it; `showing` = the latter. */
+export interface ConfirmedWay {
+  usual: StationRouteFound;
+  confirmed: StationRouteFound;
+  showing: boolean;
+  onToggle: () => void;
+}
+
 export function RoutePanel({
   route,
   graph,
+  operators,
   locale,
   active,
   stepFree,
+  confirmedWay,
   onStep,
 }: {
   route: StationRouteResult | null;
   graph: IndoorGraph;
+  operators: readonly Operator[];
   locale: Locale;
   active: number | null;
   stepFree: boolean;
+  confirmedWay?: ConfirmedWay | undefined;
   onStep: (step: StationRouteStep) => void;
 }) {
   const levels = [...graph.levels.values()];
@@ -43,6 +70,24 @@ export function RoutePanel({
     const level = id === undefined ? undefined : graph.levels.get(id);
     return level ? floorLabel(levels, level.ordinal, locale) : undefined;
   };
+  const companyNames = (ids: readonly SkId<'operator'>[]) =>
+    operators.flatMap(({ id, names }) => (ids.includes(id) ? (nameText(names, locale) ?? []) : []));
+  const viaNotice = ({ operatorIds }: StationRouteViaPaidArea) =>
+    viaPaidAreaNotice(locale, companyNames(operatorIds));
+  const usualZones = confirmedWay?.usual.viaPaidAreas?.map(({ fareZone }) => fareZone) ?? [];
+  const extraAreas =
+    confirmedWay?.confirmed.viaPaidAreas?.filter(
+      ({ fareZone }) => !usualZones.includes(fareZone),
+    ) ?? [];
+  const offer =
+    confirmedWay &&
+    confirmedWayNotice(locale, confirmedWay.showing, {
+      gates: confirmedWay.confirmed.gatePasses,
+      usualGates: confirmedWay.usual.gatePasses,
+      companies: extraAreas.length
+        ? companyNames(extraAreas.flatMap(({ operatorIds }) => operatorIds))
+        : null,
+    });
   return (
     <div aria-live="polite" data-station-route-mode={route?.mode} data-reachable={route?.reachable}>
       {route?.reachable ? (
@@ -96,6 +141,19 @@ export function RoutePanel({
               {t(locale, 'unconfirmedStepFree')} {route.unconfirmedStepFreeCount}
             </p>
           ) : null}
+          {[...new Set(route.viaPaidAreas?.map(viaNotice))].map((notice) => (
+            <p key={notice} className={styles.routeNotice} data-route-via-paid-area="">
+              {notice}
+            </p>
+          ))}
+          {confirmedWay && offer ? (
+            <p className={styles.routeNotice} data-route-confirmed-way={confirmedWay.showing}>
+              {offer.text}{' '}
+              <button type="button" className={styles.wayToggle} onClick={confirmedWay.onToggle}>
+                {offer.action}
+              </button>
+            </p>
+          ) : null}
           <ol className={styles.steps}>
             {route.steps.map((step) => {
               const from = graph.nodes.get(step.fromPlaceId);
@@ -112,7 +170,8 @@ export function RoutePanel({
               const toFloor = floorName(to?.level.id);
               const floor =
                 fromFloor === toFloor ? toFloor : [fromFloor, toFloor].filter(Boolean).join(' → ');
-              const way = linkKindLabel(locale, step.kind);
+              const way = linkWayLabel(locale, step.kind, facility?.ways, stepFree);
+              const via = route.viaPaidAreas?.find(({ stepIndex }) => stepIndex === step.index);
               const instruction =
                 locale === 'zh-CN'
                   ? step.kind === 'passage'
@@ -152,6 +211,7 @@ export function RoutePanel({
                           <span className={styles.unverified}>{t(locale, 'unverified')}</span>
                         ) : null}
                       </span>
+                      {via ? <span className={styles.stepNotice}>{viaNotice(via)}</span> : null}
                     </span>
                   </button>
                 </li>

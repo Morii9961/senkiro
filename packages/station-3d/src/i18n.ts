@@ -6,6 +6,7 @@
 import {
   type Locale,
   type LocalizedNames,
+  type PassageWay,
   resolveLocalizedName,
   type StationLinkKind,
   type StationPlaceKind,
@@ -26,6 +27,11 @@ const STRINGS = {
     en: 'Explore station in full screen',
   },
   exitFullscreen: { 'zh-CN': '退出全屏', ja: '全画面を終了', en: 'Exit full screen' },
+  enterPlatform3d: {
+    'zh-CN': '进入该站台 3D 实景',
+    ja: 'このホームの 3D 実景へ',
+    en: 'See this platform in 3D',
+  },
   exploded: { 'zh-CN': '分层展开', ja: '階層を展開', en: 'Explode levels' },
   view2d: { 'zh-CN': '平面图', ja: '平面図', en: 'Plan' },
   view3d: { 'zh-CN': '3D', ja: '3D', en: '3D' },
@@ -137,6 +143,8 @@ const STRINGS = {
   paid: { 'zh-CN': '闸内', ja: '改札内', en: 'Paid area' },
   unpaid: { 'zh-CN': '闸外', ja: '改札外', en: 'Unpaid area' },
   roadway: { 'zh-CN': '车道（不可步行）', ja: '車路（歩行不可）', en: 'Roadway (not walkable)' },
+  sameTrack: { 'zh-CN': '同一股道', ja: '同じ線路', en: 'Same track as' },
+  trackEnd: { 'zh-CN': '尽头线', ja: '行き止まり', en: 'Track ends here' },
   stepFree: { 'zh-CN': '无台阶', ja: '段差なし', en: 'Step-free' },
   yes: { 'zh-CN': '是', ja: 'はい', en: 'Yes' },
   no: { 'zh-CN': '否', ja: 'いいえ', en: 'No' },
@@ -206,6 +214,88 @@ const LINK_KIND: Record<StationLinkKind, Record<Locale, string>> = {
   escalator: { 'zh-CN': '自动扶梯', ja: 'エスカレーター', en: 'Escalator' },
   elevator: { 'zh-CN': '电梯', ja: 'エレベーター', en: 'Lift' },
 };
+
+const PASSAGE_WAY: Record<PassageWay, Record<Locale, string>> = {
+  ramp: { 'zh-CN': '坡道', ja: 'スロープ', en: 'Ramp' },
+  moving_walkway: { 'zh-CN': '自动步道', ja: '動く歩道', en: 'Moving walkway' },
+  steps: { 'zh-CN': '台阶', ja: '段差', en: 'Steps' },
+  escalator: LINK_KIND.escalator,
+  elevator: LINK_KIND.elevator,
+};
+
+export function passageWayLabel(locale: Locale, way: PassageWay): string {
+  return PASSAGE_WAY[way][locale];
+}
+
+/** What a link is, with the ways a passage climbs: «Walk · Ramp / Steps». */
+export function linkWayLabel(
+  locale: Locale,
+  kind: StationLinkKind,
+  ways: readonly PassageWay[] = [],
+  stepFree = false,
+): string {
+  const usable = stepFree ? ways.filter((way) => way !== 'steps' && way !== 'escalator') : ways;
+  const names = usable.map((way) => PASSAGE_WAY[way][locale]);
+  const walk = LINK_KIND[kind][locale];
+  return names.length ? `${walk} · ${names.join(' / ')}` : walk;
+}
+
+/** Notice for a route through the paid area of a company at neither end. */
+export function viaPaidAreaNotice(locale: Locale, companies: readonly string[]): string {
+  const known = companies.length > 0;
+  if (locale === 'ja') {
+    return `${known ? companies.join('・') : '他社'}の改札内を通ります。必要なきっぷは未確認です。`;
+  }
+  if (locale === 'en') {
+    return `Passes through the paid area of ${known ? companies.join(' and ') : 'another company'}. The ticket needed is not verified.`;
+  }
+  return `途经${known ? companies.join('、') : '其他公司'}的检票口内，所需车票未核实。`;
+}
+
+/** Offer of the fully confirmed way beside a route with unconfirmed links, or the way back. */
+export function confirmedWayNotice(
+  locale: Locale,
+  showing: boolean,
+  {
+    gates,
+    usualGates,
+    companies,
+  }: {
+    gates: number;
+    usualGates: number;
+    /** Companies whose paid areas only the confirmed way passes; `null` = none. */
+    companies: readonly string[] | null;
+  },
+): { text: string; action: string } {
+  if (locale === 'ja') {
+    return showing
+      ? {
+          text: '全区間で段差なしを確認済みのルートを表示しています。',
+          action: '通常のルートに戻る',
+        }
+      : {
+          text: `全区間で段差なしを確認済みの別ルートがあります。改札は${gates}回（このルートは${usualGates}回）${companies ? `、${companies.join('・') || '他社'}の改札内を通ります` : ''}。`,
+          action: '確認済みのルートを見る',
+        };
+  }
+  if (locale === 'en') {
+    return showing
+      ? {
+          text: 'Showing the way that is confirmed step-free throughout.',
+          action: 'Back to the usual way',
+        }
+      : {
+          text: `Another way is confirmed step-free throughout: ${gates} ticket gates instead of ${usualGates}${companies ? `, through the paid area of ${companies.join(' and ') || 'another company'}` : ''}.`,
+          action: 'Show the confirmed way',
+        };
+  }
+  return showing
+    ? { text: '正在显示每一段都已核实无台阶的走法。', action: '回到推荐走法' }
+    : {
+        text: `另有一条每一段都已核实无台阶的走法：过 ${gates} 次闸机（这条 ${usualGates} 次）${companies ? `，途经${companies.join('、') || '其他公司'}的检票口内` : ''}。`,
+        action: '查看已核实走法',
+      };
+}
 
 export function placeKindLabel(locale: Locale, kind: StationPlaceKind): string {
   return PLACE_KIND[kind][locale];

@@ -10,6 +10,7 @@ export {
   type IndoorGraph,
   type IndoorGraphInput,
   type IndoorGraphSource,
+  isSlopedPassage,
   isVerticalLinkKind,
 } from './graph/build.ts';
 export { type CrossingVerdict, crossingVerdict } from './graph/policy.ts';

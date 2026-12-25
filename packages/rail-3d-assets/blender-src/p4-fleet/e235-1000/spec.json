@@ -279,10 +279,20 @@
       "metallic": 0.35,
       "roughness": 0.66
     },
+    "lamp_plate": {
+      "color": "c3cbc4",
+      "metallic": 0.05,
+      "roughness": 0.42
+    },
+    "head_dark": {
+      "color": "a9b6b8",
+      "metallic": 0.35,
+      "roughness": 0.1
+    },
     "tail": {
-      "color": "180506",
-      "metallic": 0.1,
-      "roughness": 0.3
+      "color": "0c0708",
+      "metallic": 0,
+      "roughness": 0.8
     },
     "cab_glass": {
       "color": "0e1c22",
@@ -560,7 +570,7 @@
       "y": 3.1,
       "z": 1.473,
       "w": 0.5,
-      "h": 0.115,
+      "h": 0.125,
       "case": [0.55, 0.145, 1.4702],
       "x": {
         "L": [0],

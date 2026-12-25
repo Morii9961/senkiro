@@ -9,10 +9,11 @@
  */
 import {
   type AppHub,
-  HUB_REGION,
+  hubFitsRegion,
   type Locale,
   type LocalizedNames,
   resolveLocalizedName,
+  type SkId,
 } from '@senkiro/contracts';
 import type { AtlasIndex } from './atlas-index.ts';
 import { shortOperatorLabel } from './atlas-messages.ts';
@@ -117,15 +118,36 @@ export interface AtlasGeoJson {
 }
 
 /** Complexes with a published (or in-progress) in-station model, by frozen complex ID. */
-export const HUB_COMPLEX_IDS: Readonly<Record<AppHub, string>> = {
-  umeda: 'sk:complex:kansai:osaka-umeda',
-  kyoto: 'sk:complex:kansai:kyoto',
-  shinjuku: 'sk:complex:kanto:shinjuku',
+export const HUB_COMPLEX_IDS: Readonly<Record<AppHub, readonly SkId<'complex'>[]>> = {
+  umeda: ['sk:complex:kansai:osaka-umeda'],
+  kyoto: ['sk:complex:kansai:kyoto'],
+  shinjuku: ['sk:complex:kanto:shinjuku'],
+  yokohama: ['sk:complex:kanto:yokohama'],
+  nagoya: ['sk:complex:chubu:nagoya'],
+  sapporo: ['sk:complex:hokkaido:sapporo'],
+  namba: ['sk:complex:kansai:osaka-namba'],
+  sannomiya: ['sk:complex:kansai:kobe-sannomiya'],
+  // Two complexes in the atlas, one in-station model.
+  tokyo: ['sk:complex:kanto:tokyo', 'sk:complex:kanto:otemachi'],
+  hakata: ['sk:complex:kyushu:hakata'],
+  shinagawa: ['sk:complex:kanto:shinagawa'],
+  ikebukuro: ['sk:complex:kanto:ikebukuro'],
+  shibuya: ['sk:complex:kanto:shibuya'],
 };
 
+/** Hub stations that stand alone in the atlas: Yokohama has no complex there. */
+const HUB_BY_STATION: Readonly<Record<string, AppHub>> = {
+  'sk:station:kanto:jr-east-yokohama': 'yokohama',
+};
+
+/** The hub an atlas station belongs to, by itself or through its complex. */
+export function hubForStation(stationId: string, complexId: string | null): AppHub | null {
+  return HUB_BY_STATION[stationId] ?? (complexId === null ? null : hubForComplex(complexId));
+}
+
 export function hubForComplex(complexId: string): AppHub | null {
-  for (const [hub, id] of Object.entries(HUB_COMPLEX_IDS) as [AppHub, string][]) {
-    if (id === complexId) {
+  for (const [hub, ids] of Object.entries(HUB_COMPLEX_IDS) as [AppHub, readonly string[]][]) {
+    if (ids.includes(complexId)) {
       return hub;
     }
   }
@@ -209,9 +231,9 @@ export function buildAtlasGeoJson(index: AtlasIndex): AtlasGeoJson {
     });
 
   const hubComplexes = new Set(
-    (Object.entries(HUB_COMPLEX_IDS) as [AppHub, string][])
-      .filter(([hub]) => HUB_REGION[hub] === region)
-      .map(([, id]) => id),
+    (Object.entries(HUB_COMPLEX_IDS) as [AppHub, readonly SkId<'complex'>[]][])
+      .filter(([hub]) => hubFitsRegion(hub, region))
+      .flatMap(([, ids]) => ids),
   );
   const rail_stations = trackGraph.stations.map((station, i): PointFeature<RailStationProps> => {
     const complex =
@@ -272,7 +294,7 @@ export function buildAtlasGeoJson(index: AtlasIndex): AtlasGeoJson {
         id: i,
         properties: {
           id: complex.id,
-          hub_key: hub !== null && HUB_REGION[hub] === region ? hub : '',
+          hub_key: hub !== null && hubFitsRegion(hub, region) ? hub : '',
           station_count: complex.stationIds.length,
           ...labels(complex.names),
           ...opProps,

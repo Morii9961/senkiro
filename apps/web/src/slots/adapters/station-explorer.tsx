@@ -2,7 +2,7 @@
  * Thin adapter: `StationExplorerSlotProps` (URL-driven, from `HubPanel` via `useAppSearch`)
  * → `<StationExplorer />` from `@senkiro/station-3d`.
  *
- * Each hub dataset (Umeda, Kyoto, Shinjuku) is its own lazily imported chunk. A hub without
+ * Each hub dataset is its own lazily imported chunk. A hub without
  * a loader can never be fetched or guessed: the adapter refuses it.
  */
 import type { AppHub, StationHubDataset } from '@senkiro/contracts';
@@ -16,6 +16,16 @@ export const HUB_DATASET_LOADERS: Readonly<Partial<Record<AppHub, HubLoader>>> =
   umeda: () => import('@senkiro/data-stations/umeda').then((m) => m.umedaHubDataset),
   kyoto: () => import('@senkiro/data-stations/kyoto').then((m) => m.kyotoHubDataset),
   shinjuku: () => import('@senkiro/data-stations/shinjuku').then((m) => m.shinjukuHubDataset),
+  yokohama: () => import('@senkiro/data-stations/yokohama').then((m) => m.yokohamaHubDataset),
+  nagoya: () => import('@senkiro/data-stations/nagoya').then((m) => m.nagoyaHubDataset),
+  sapporo: () => import('@senkiro/data-stations/sapporo').then((m) => m.sapporoHubDataset),
+  namba: () => import('@senkiro/data-stations/namba').then((m) => m.nambaHubDataset),
+  sannomiya: () => import('@senkiro/data-stations/sannomiya').then((m) => m.sannomiyaHubDataset),
+  tokyo: () => import('@senkiro/data-stations/tokyo').then((m) => m.tokyoHubDataset),
+  hakata: () => import('@senkiro/data-stations/hakata').then((m) => m.hakataHubDataset),
+  shinagawa: () => import('@senkiro/data-stations/shinagawa').then((m) => m.shinagawaHubDataset),
+  ikebukuro: () => import('@senkiro/data-stations/ikebukuro').then((m) => m.ikebukuroHubDataset),
+  shibuya: () => import('@senkiro/data-stations/shibuya').then((m) => m.shibuyaHubDataset),
 };
 
 /**
@@ -77,6 +87,7 @@ function HubStationExplorer({
   onSelectionChange,
   onStepFreeChange,
   onNavigateExternalLine,
+  isExternalLine,
   routeFromId,
   routeToId,
 }: StationExplorerSlotProps & { pending: TrackedPromise<StationHubDataset> }) {
@@ -97,6 +108,7 @@ function HubStationExplorer({
       stepFree={stepFree}
       onStepFreeChange={onStepFreeChange}
       {...(onNavigateExternalLine === undefined ? {} : { onNavigateExternalLine })}
+      isExternalLine={isExternalLine}
       routeFromId={routeFromId ?? null}
       routeToId={routeToId ?? null}
     />

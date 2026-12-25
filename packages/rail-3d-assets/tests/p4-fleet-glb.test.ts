@@ -11,6 +11,20 @@ const packs =
   process.env.SENKIRO_PACKS_DIR ??
   resolve(fileURLToPath(new URL('../../../', import.meta.url)), '../../SENKIRO-packs');
 const draco = 'KHR_draco_mesh_compression';
+const folder = new URL('../blender-src/p4-fleet/', import.meta.url);
+
+interface Spec {
+  series: string;
+  materials?: Record<
+    string,
+    { paint?: boolean; clearcoat?: number; clearcoatRoughness?: number; alpha?: number }
+  >;
+  cars: Record<string, { file: string; number: string; audit: { length: number } }>;
+}
+
+const specs = readdirSync(folder)
+  .filter((name) => existsSync(new URL(`${name}/spec.json`, folder)))
+  .map((name) => JSON.parse(readFileSync(new URL(`${name}/spec.json`, folder), 'utf8')) as Spec);
 
 interface Doc {
   extensionsRequired: string[];
@@ -83,16 +97,6 @@ describe('P4 fleet manifest', () => {
         expect(source.accessed).toMatch(/^\d{4}-\d{2}-\d{2}$/);
         expect(source.license).not.toBe('');
       }
-      const folder = new URL('../blender-src/p4-fleet/', import.meta.url);
-      const specs = readdirSync(folder)
-        .filter((name) => name !== 'common')
-        .map(
-          (name) =>
-            JSON.parse(readFileSync(new URL(`${name}/spec.json`, folder), 'utf8')) as {
-              series: string;
-              cars: Record<string, { file: string; number: string; audit: { length: number } }>;
-            },
-        );
       const spec = specs.find((s) => s.series === key);
       expect(Object.keys(series.cars)).toEqual(Object.keys(spec?.cars ?? {}));
       for (const [name, car] of Object.entries(series.cars)) {
@@ -142,11 +146,11 @@ describe.skipIf(!existsSync(sample))('P4 fleet paint sample', () => {
 });
 
 for (const [key, series] of Object.entries(p4Fleet)) {
-  const folder = join(packs, 'p4-fleet', key, series.version);
-  const present = existsSync(folder);
+  const pack = join(packs, 'p4-fleet', key, series.version);
+  const present = existsSync(pack);
   describe.skipIf(!present)(`P4 fleet GLBs ${key} ${series.version}`, () => {
     it('pack-index.json lists exactly the manifest files', () => {
-      const index = JSON.parse(readFileSync(join(folder, 'pack-index.json'), 'utf8'));
+      const index = JSON.parse(readFileSync(join(pack, 'pack-index.json'), 'utf8'));
       expect(index).toMatchObject({
         schemaVersion: 1,
         packId: series.packId,
@@ -166,7 +170,7 @@ for (const [key, series] of Object.entries(p4Fleet)) {
 
     for (const [name, car] of Object.entries(series.cars)) {
       it(`${name} matches the manifest and the fleet quality bar`, () => {
-        const file = readFileSync(join(folder, car.file));
+        const file = readFileSync(join(pack, car.file));
         expect(file.length).toBe(car.bytes);
         expect(createHash('sha256').update(file).digest('hex')).toBe(car.sha256);
         const { doc, start } = read(file);
@@ -209,9 +213,30 @@ for (const [key, series] of Object.entries(p4Fleet)) {
           expect(nodes.get(bogie)?.translation?.[0]).toBeCloseTo(car.bogieCentersM[i] ?? NaN, 3);
         }
 
-        // Two brushed-steel looks, each with its own 2048 px normal and roughness maps.
+        // A painted body carries its lacquer; nothing but paint and window glass does.
+        const materials = specs.find((s) => s.series === key)?.materials ?? {};
+        const paints = Object.keys(materials).filter((k) => materials[k]?.paint);
+        for (const paint of paints) {
+          const coat = doc.materials.find((m) => m.name === `mat_v3_${paint}`)?.extensions
+            ?.KHR_materials_clearcoat;
+          expect(coat?.clearcoatFactor, paint).toBeCloseTo(materials[paint]?.clearcoat ?? 0.92, 3);
+          expect(coat?.clearcoatRoughnessFactor, paint).toBeCloseTo(
+            materials[paint]?.clearcoatRoughness ?? 0.06,
+            3,
+          );
+        }
+        if (paints.length > 0) {
+          const coated = doc.materials.filter((m) => m.extensions?.KHR_materials_clearcoat);
+          expect(coated.filter((m) => m.alphaMode !== 'BLEND').map((m) => m.name.slice(7))).toEqual(
+            expect.arrayContaining(paints),
+          );
+          expect(coated.filter((m) => m.alphaMode !== 'BLEND')).toHaveLength(paints.length);
+        }
+
+        // Stainless trains: two brushed-steel looks, each with its own 2048 px normal and roughness maps.
         const maps = new Set<number>();
-        for (const finish of ['brushed', 'dull']) {
+        const finishes = paints.length > 0 ? [] : ['brushed', 'dull'];
+        for (const finish of finishes) {
           const steel = doc.materials.find((m) => m.name === `mat_v3_${finish}`);
           for (const map of [
             steel?.normalTexture,
@@ -234,13 +259,13 @@ for (const [key, series] of Object.entries(p4Fleet)) {
             expect(p.attributes.TANGENT).toBeTypeOf('number');
           }
         }
-        expect(maps.size).toBe(4);
+        expect(maps.size).toBe(finishes.length * 2);
         expect(glass?.alphaMode).toBe('BLEND');
         expect(glass?.pbrMetallicRoughness?.baseColorFactor?.[3]).toBeCloseTo(0.41);
         expect(glass?.extensions?.KHR_materials_ior?.ior).toBeCloseTo(1.52);
         expect(glass?.extensions?.KHR_materials_clearcoat?.clearcoatFactor).toBeCloseTo(0.78);
         for (const n of doc.nodes.filter((o) =>
-          /^(cab_mfd_|saloon_lcd_|sign_dest_)/.test(o.name),
+          /^(cab_mfd_|saloon_lcd_|sign_dest_|sign_type_)/.test(o.name),
         )) {
           const parts = doc.meshes[n.mesh ?? -1]?.primitives ?? [];
           expect(

@@ -82,6 +82,11 @@ export interface Messages {
   };
   hubs: {
     sectionTitle: string;
+    /** Group of the hubs in cities without an atlas region. */
+    otherCities: string;
+    /** Opens the whole list; `{count}` hubs in all. */
+    showAll: string;
+    showLess: string;
     open: string;
     panelDescription: string;
     status: { slotPending: string; connected: string; phase1: string };
@@ -258,7 +263,7 @@ const zhCN: Messages = {
   },
   regions: {
     kansai: { name: '京阪神核心圈', description: '大阪／梅田—京都—难波／神户首发区域。' },
-    kanto: { name: '关东预览区', description: '东京 23 区与新宿枢纽的预览区域。' },
+    kanto: { name: '关东预览区', description: '东京 23 区线网与关东六座枢纽的预览区域。' },
   },
   themes: { light: '浅色', dark: '深色' },
   search: {
@@ -293,6 +298,9 @@ const zhCN: Messages = {
   },
   hubs: {
     sectionTitle: '枢纽快速入口',
+    otherCities: '其他城市',
+    showAll: '全部 {count} 座',
+    showLess: '收起',
     open: '打开枢纽预览：{hub}',
     panelDescription: '站内 3D/2D 枢纽预览',
     status: { slotPending: '待连接枢纽槽位', connected: '站内示意模型', phase1: 'Phase 1 建设中' },
@@ -500,7 +508,10 @@ const ja: Messages = {
   },
   regions: {
     kansai: { name: '京阪神コアエリア', description: '大阪・梅田〜京都〜難波・神戸の先行エリア。' },
-    kanto: { name: '関東プレビューエリア', description: '東京23区と新宿ハブのプレビュー。' },
+    kanto: {
+      name: '関東プレビューエリア',
+      description: '東京23区の路線網と関東6か所のハブのプレビュー。',
+    },
   },
   themes: { light: 'ライト', dark: 'ダーク' },
   search: {
@@ -539,6 +550,9 @@ const ja: Messages = {
   },
   hubs: {
     sectionTitle: 'ハブへの入口',
+    otherCities: 'その他の都市',
+    showAll: '全 {count} か所',
+    showLess: '閉じる',
     open: 'ハブのプレビューを開く：{hub}',
     panelDescription: '駅構内 3D/2D ハブのプレビュー',
     status: {
@@ -773,7 +787,7 @@ const en: Messages = {
     },
     kanto: {
       name: 'Kanto preview',
-      description: 'Preview region: Tokyo 23 wards and the Shinjuku hub.',
+      description: 'Preview region: Tokyo 23 wards and six Kanto hubs.',
     },
   },
   themes: { light: 'Light', dark: 'Dark' },
@@ -813,6 +827,9 @@ const en: Messages = {
   },
   hubs: {
     sectionTitle: 'Hub quick entry',
+    otherCities: 'Other cities',
+    showAll: 'All {count} hubs',
+    showLess: 'Show fewer',
     open: 'Open hub preview: {hub}',
     panelDescription: 'In-station 3D/2D hub preview',
     status: {

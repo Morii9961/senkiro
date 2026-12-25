@@ -12,7 +12,7 @@ import {
   type PlanRect,
   type StationHubDataset,
 } from '@senkiro/contracts';
-import { floorOrdinals, floorSpanBetween, isVerticalLinkKind } from './build.ts';
+import { floorOrdinals, floorSpanBetween, isSlopedPassage, isVerticalLinkKind } from './build.ts';
 import { crossingVerdict } from './policy.ts';
 
 export interface ValidationIssue {
@@ -188,6 +188,11 @@ export function validateHubDataset(dataset: StationHubDataset): ValidationIssue[
     if (place.stationId !== null && !stationIds.has(place.stationId)) {
       push('reference', place.id, `unknown station ${place.stationId}`);
     }
+    for (const id of place.sharedStationIds ?? []) {
+      if (!stationIds.has(id) || id === place.stationId) {
+        push('reference', place.id, `cannot be shared with station ${id}`);
+      }
+    }
     if (place.footprint.length === 0) {
       push('geometry', place.id, 'empty footprint');
     }
@@ -226,6 +231,27 @@ export function validateHubDataset(dataset: StationHubDataset): ValidationIssue[
       }
       if (track.platformDoors !== undefined) {
         sourced(place.id, track.platformDoors.sourceIds, `platform doors of track ${track.number}`);
+      }
+      if (track.terminus !== undefined) {
+        sourced(place.id, track.terminus.sourceIds, `terminus of track ${track.number}`);
+        if (place.terminus !== undefined) {
+          push('terminus', place.id, 'state the end of the platform or of its tracks, not both');
+        }
+      }
+      for (const same of track.sameTrackAs ?? []) {
+        const other = placeById
+          .get(same.placeId)
+          ?.tracks?.find(({ number }) => number === same.number);
+        const back = other?.sameTrackAs?.some(
+          ({ placeId, number }) => placeId === place.id && number === track.number,
+        );
+        if (!back) {
+          push(
+            'same-track',
+            place.id,
+            `track ${track.number} and ${same.placeId} ${same.number} must name each other`,
+          );
+        }
       }
     }
     if (place.terminus !== undefined) {
@@ -269,8 +295,16 @@ export function validateHubDataset(dataset: StationHubDataset): ValidationIssue[
       if (span > 1 && (link.declaredSpan === undefined || link.declaredSpan === null)) {
         push('vertical-adjacent', link.id, `skips ${span - 1} floor(s) without a declaredSpan`);
       }
-    } else if (la.ordinal !== lb.ordinal) {
+    } else if (la.ordinal !== lb.ordinal && !isSlopedPassage(link)) {
       push('level-change', link.id, `a ${link.kind} cannot change floor`);
+    }
+    if (link.ways !== undefined) {
+      if (link.kind !== 'passage' || link.ways.length === 0) {
+        push('passage-ways', link.id, 'only a passage lists ways, and it lists at least one');
+      }
+      if (link.hasSteps !== true && link.ways.every((way) => way === 'steps')) {
+        push('passage-ways', link.id, 'a passage with nothing but steps has steps');
+      }
     }
     if (link.declaredSpan !== undefined && link.declaredSpan !== null) {
       const [s0, s1] = link.declaredSpan;

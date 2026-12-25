@@ -134,6 +134,28 @@ export const OPERATOR_TINTS: Readonly<Record<string, readonly [light: string, da
   'tokyo-metro': ['#eac6c1', '#e2b9b3'],
   toei: ['#cde1bd', '#c0d8ae'],
   seibu: ['#bfe0e2', '#b0d6d9'],
+  // Ten more hubs: pale hues kept apart from the other companies of the same hub.
+  tokyu: ['#edc3d6', '#e2b1c7'],
+  keikyu: ['#b3d9ea', '#a3cde1'],
+  sotetsu: ['#b6c3df', '#a7b6d6'],
+  tobu: ['#bccbec', '#adbfe5'],
+  nankai: ['#bfd9b4', '#b0cda4'],
+  'yokohama-subway': ['#d3c9ea', '#c6bae2'],
+  'jr-central-shinkansen': ['#c3cdea', '#b5c1e2'],
+  'jr-east-shinkansen': ['#b5d6e8', '#a4c9de'],
+  'kobe-subway': ['#bcdcc8', '#aad7bb'],
+  'kobe-subway-kaigan': ['#b9d5e6', '#a8c8dc'],
+  'port-liner': ['#ebc3b4', '#e0b3a2'],
+  // Operators known only by their KSJ number: Meitetsu, Nagoya subway, Aonami Line.
+  'ksj-8fd67facf0': ['#ebc3b4', '#e0b3a2'],
+  'ksj-6303b6201c': ['#c1dbb9', '#b1cea8'],
+  'ksj-a0cb53a6ff': ['#b5d6e8', '#a4c9de'],
+  // JR Hokkaido, Sapporo subway.
+  'ksj-75fa109132': ['#c3dfb7', '#b4d3a7'],
+  'ksj-e2bb98609f': ['#b9c8e8', '#aabbe0'],
+  // JR Kyushu, Fukuoka subway.
+  'ksj-17d69347c6': ['#ebc0bc', '#e1b0ab'],
+  'ksj-e57bc57dcc': ['#bcdcc8', '#aad7bb'],
 };
 
 export function zoneFill(palette: StationPalette, zone: FareZone, isPlatform: boolean): string {

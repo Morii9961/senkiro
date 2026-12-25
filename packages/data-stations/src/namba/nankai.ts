@@ -43,6 +43,21 @@ const rows: { width: number; west?: Face; east?: Face; arrivals?: true }[] = [
   { width: 3.8, west: ['2', [koya]], east: ['1', [koya]] },
   { width: 2.9, west: ['0', [koya]] },
 ];
+const slugOf = ({ east, west, arrivals }: (typeof rows)[number]) =>
+  [east, west].flatMap((face) => face?.[0] ?? []).join('-') + (arrivals ? '-arrivals' : '');
+/** The face on the other side of the same pair of rails: 0 and 1, 8 and 9, or an arrivals face. */
+function acrossTrack(number: string, arrivals = false) {
+  const other = { '0': '1', '1': '0', '8': '9', '9': '8' }[number] ?? number;
+  const row = rows.find(
+    (entry) =>
+      [entry.east?.[0], entry.west?.[0]].includes(other) &&
+      (other !== number || (entry.arrivals ?? false) !== arrivals),
+  );
+  if (!row) {
+    throw new Error(`Nankai ${number} has no face across its track`);
+  }
+  return { placeId: `sk:place:namba:nankai-platform-${slugOf(row)}` as const, number: other };
+}
 const trackGap = 1.4;
 const zFar = 114;
 
@@ -63,6 +78,7 @@ const platforms = rows.map(({ width, west, east, arrivals }) => {
         side,
         services,
         ...(number === '1' && !arrivals ? { platformDoors: track1Doors } : {}),
+        sameTrackAs: [acrossTrack(number, arrivals)],
       });
     }
   }

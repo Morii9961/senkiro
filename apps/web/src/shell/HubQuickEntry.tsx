@@ -1,15 +1,19 @@
 import { resolveLocalizedName } from '@senkiro/contracts';
 import { FloatingCard } from '@senkiro/ui-kit';
-import { useEffect, useRef } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { useAppSearch, useMessages, useUpdateSearch } from '../app/hooks.ts';
 import { HUBS } from '../data/hubs.ts';
 import { useShellSlots } from '../slots/slots.tsx';
 import styles from './HubQuickEntry.module.css';
 
+/** Atlas regions in their fixed order; `null` = the cities outside both atlas regions. */
+const REGIONS = ['kansai', 'kanto', null] as const;
+
 /**
- * Quick-entry cards for the 3D hubs (Umeda, Kyoto, Shinjuku). Hubs of the current region
- * come first; choosing a hub in the other region also switches the region, because a hub
- * implies its region in the URL contract.
+ * Quick entry to the 3D hubs, grouped by region with the region on screen first. The list
+ * opens folded to that region alone, so the map keeps its room; the button in the header
+ * shows every group. Choosing a hub of the other region also switches the region, because a
+ * hub implies its region in the URL contract; a hub of another city leaves it alone.
  */
 export interface HubQuickEntryProps {
   /**
@@ -39,9 +43,13 @@ export function HubQuickEntry({ onHeightChange }: HubQuickEntryProps = {}) {
   const m = useMessages();
   const update = useUpdateSearch();
   const explorerConnected = useShellSlots().stationExplorer !== undefined;
-  const ordered = [...HUBS].sort(
-    (a, b) => Number(b.region === search.region) - Number(a.region === search.region),
-  );
+  const listId = useId();
+  const [expanded, setExpanded] = useState(false);
+  const groups = REGIONS.map((region) => ({
+    region,
+    name: region === null ? m.hubs.otherCities : m.regions[region].name,
+    hubs: HUBS.filter((hub) => hub.region === region),
+  })).toSorted((a, b) => Number(b.region === search.region) - Number(a.region === search.region));
 
   return (
     <div ref={anchor} className={styles.anchor} data-hub-quick-entry="">
@@ -52,45 +60,71 @@ export function HubQuickEntry({ onHeightChange }: HubQuickEntryProps = {}) {
         eyebrow="HUB"
         title={m.hubs.sectionTitle}
         headingLevel={2}
+        actions={
+          <button
+            type="button"
+            className={styles.toggle}
+            data-hub-list-toggle=""
+            aria-expanded={expanded}
+            aria-controls={listId}
+            onClick={() => setExpanded((shown) => !shown)}
+          >
+            {expanded ? m.hubs.showLess : m.hubs.showAll.replace('{count}', String(HUBS.length))}
+          </button>
+        }
       >
-        <ul className={styles.list}>
-          {ordered.map((hub) => {
-            const name = resolveLocalizedName(hub.names, search.lang);
-            const active = search.hub === hub.id;
-            const statusText =
-              hub.status === 'phase-1-placeholder'
-                ? m.hubs.status.phase1
-                : explorerConnected
-                  ? m.hubs.status.connected
-                  : m.hubs.status.slotPending;
-            return (
-              <li key={hub.id}>
-                <button
-                  type="button"
-                  className={styles.hub}
-                  data-active={active}
-                  data-status={hub.status}
-                  aria-pressed={active}
-                  aria-label={m.hubs.open.replace('{hub}', name.text)}
-                  onClick={() =>
-                    update({
-                      hub: hub.id,
-                      region: hub.region,
-                      level: undefined,
-                      selection: undefined,
-                    })
-                  }
-                >
-                  <span className={styles.name} lang={name.isFallback ? 'ja' : undefined}>
-                    {name.text}
-                  </span>
-                  <span className={styles.region}>{m.regions[hub.region].name}</span>
-                  <span className={styles.status}>{statusText}</span>
-                </button>
-              </li>
-            );
-          })}
-        </ul>
+        <div id={listId} className={styles.groups}>
+          {(expanded ? groups : groups.slice(0, 1)).map((group) => (
+            <section
+              key={group.region ?? 'other'}
+              className={styles.group}
+              data-hub-group={group.region ?? 'other'}
+              aria-labelledby={`${listId}-${group.region ?? 'other'}`}
+            >
+              <h3 id={`${listId}-${group.region ?? 'other'}`} className={styles.groupName}>
+                {group.name}
+              </h3>
+              <ul className={styles.list}>
+                {group.hubs.map((hub) => {
+                  const name = resolveLocalizedName(hub.names, search.lang);
+                  const active = search.hub === hub.id;
+                  const pending =
+                    hub.status === 'phase-1-placeholder'
+                      ? m.hubs.status.phase1
+                      : explorerConnected
+                        ? null
+                        : m.hubs.status.slotPending;
+                  return (
+                    <li key={hub.id}>
+                      <button
+                        type="button"
+                        className={styles.hub}
+                        data-hub={hub.id}
+                        data-active={active}
+                        data-status={hub.status}
+                        aria-pressed={active}
+                        aria-label={m.hubs.open.replace('{hub}', name.text)}
+                        onClick={() =>
+                          update({
+                            hub: hub.id,
+                            region: hub.region ?? search.region,
+                            level: undefined,
+                            selection: undefined,
+                          })
+                        }
+                      >
+                        <span className={styles.name} lang={name.isFallback ? 'ja' : undefined}>
+                          {name.text}
+                        </span>
+                        {pending === null ? null : <span className={styles.status}>{pending}</span>}
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          ))}
+        </div>
       </FloatingCard>
     </div>
   );

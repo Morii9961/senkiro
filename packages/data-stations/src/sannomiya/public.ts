@@ -75,8 +75,22 @@ export const portLinerLobby = open(
   names('ポートライナー 改札前デッキ', 'Port Liner gate deck', '港湾人工岛线 检票口外天桥'),
   [36, 8, 48, 22],
 );
-walk('hankyu-jr-west', hankyuEastLobby, jrWestLobby, true, {}, 'A slope beside the steps.');
-walk('jr-west-deck', jrWestLobby, deck, true, {}, 'The ward office describes a slope here.');
+walk(
+  'hankyu-jr-west',
+  hankyuEastLobby,
+  jrWestLobby,
+  true,
+  { ways: ['steps', 'ramp'] },
+  'A slope beside the steps.',
+);
+walk(
+  'jr-west-deck',
+  jrWestLobby,
+  deck,
+  true,
+  { ways: ['ramp'] },
+  'The ward office describes a slope here.',
+);
 
 // Street. The city plan draws the step-free pavements and crossings between these places.
 export const jrCentralSquare = open(
@@ -297,7 +311,7 @@ walk(
   santica,
   kaiganLobby,
   null,
-  {},
+  { ways: ['ramp'] },
   'Slopes at the Kaigan Line end; Santica itself is not on the subway plan.',
 );
 walk('hanshin-west-passage', hanshinWestLobby, hanshinPassage);

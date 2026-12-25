@@ -21,6 +21,11 @@ if (container === null) {
 }
 
 void import('./fonts-cjk.ts');
+// Opening the app is a sync trigger on every page. A chunk of its own: no sync code in the entry.
+void import('./features/profile/request-sync.ts').then(
+  ({ requestSync }) => requestSync('open'),
+  () => undefined,
+);
 
 const router = createAppRouter();
 

@@ -9,20 +9,29 @@ import { buildRouteNetwork, hubTransferProfiles, planRoute } from '../src/index.
 import { entity, frequency, line, networkInput, pattern, segment, testId } from './fixtures.ts';
 
 describe('hub transfer profiles', () => {
-  it('matches regeneration from all three hubs and resolves Shinjuku atlas aliases', () => {
+  it('matches regeneration from every hub and resolves atlas aliases', () => {
     expect(generateHubTransfers()).toEqual(hubTransferProfiles);
+    // Yokohama, Nagoya, Sapporo and Hakata have no pair of lines in the atlas to look up.
     expect([...new Set(hubTransferProfiles.map(({ hub }) => hub))]).toEqual([
       'umeda',
       'kyoto',
       'shinjuku',
+      'namba',
+      'sannomiya',
+      'tokyo',
+      'shinagawa',
+      'ikebukuro',
+      'shibuya',
     ]);
-    for (const profile of hubTransferProfiles.filter(({ hub }) => hub === 'shinjuku')) {
+    for (const profile of hubTransferProfiles.filter(
+      ({ hub }) => hub !== 'umeda' && hub !== 'kyoto',
+    )) {
       expect([profile.fromLineId, profile.toLineId]).not.toContain('sk:line:kanto:jr-east-saikyo');
       expect([profile.fromLineId, profile.toLineId]).not.toContain(
         'sk:line:kanto:jr-east-chuo-rapid',
       );
     }
-  });
+  }, 30_000);
 
   it('selects standard or step-free metrics and keeps an unconfirmed path unverified', () => {
     const input = networkInput(['a', 'hub', 'b']);

@@ -27,7 +27,14 @@ export type Flight =
 export type LinkExtra = Partial<
   Pick<
     StationLink,
-    'gateKind' | 'position' | 'declaredSpan' | 'hoursNote' | 'connection' | 'direction'
+    | 'gateKind'
+    | 'position'
+    | 'declaredSpan'
+    | 'hoursNote'
+    | 'connection'
+    | 'direction'
+    | 'ways'
+    | 'hasSteps'
   >
 >;
 
@@ -49,6 +56,8 @@ const facility = {
   escalator: names('エスカレーター', 'Escalator', '扶梯'),
   elevator: names('エレベーター', 'Elevator', '电梯'),
   passage: names('連絡通路', 'Passage', '连接通道'),
+  ramp: names('スロープ', 'Ramp', '坡道'),
+  walkway: names('動く歩道', 'Moving walkway', '自动步道'),
 };
 
 export function track(
@@ -240,6 +249,50 @@ export function createSector({
   }
 
   /**
+   * A ramp between two floors, with a moving walkway beside it where a plan draws one. A ramp has no
+   * steps, but without a published gradient nobody has called it step-free.
+   */
+  function slope(
+    slug: string,
+    from: StationPlace,
+    to: StationPlace,
+    label: LocalizedNames,
+    low: Point,
+    high: Point,
+    {
+      note,
+      walkway,
+    }: { note?: string; walkway?: { direction: StationLink['direction']; note: string } } = {},
+  ) {
+    const lowerName = joined(label, names('下端', 'lower end', '下端'));
+    const upperName = joined(label, names('上端', 'upper end', '上端'));
+    const lower = marker(`${slug}-lower`, from, 'landing', lowerName, low);
+    const upper = marker(`${slug}-upper`, to, 'landing', upperName, high);
+    connect(
+      `${slug}-ramp`,
+      'passage',
+      lower,
+      upper,
+      joined(label, facility.ramp),
+      null,
+      { hasSteps: false, ways: ['ramp'] },
+      note,
+    );
+    if (walkway) {
+      connect(
+        `${slug}-walkway`,
+        'passage',
+        lower,
+        upper,
+        joined(label, facility.walkway),
+        null,
+        { hasSteps: false, ways: ['moving_walkway'], direction: walkway.direction },
+        walkway.note,
+      );
+    }
+  }
+
+  /**
    * One lift car with any number of stops, listed from the bottom up. Each pair of neighbouring stops
    * becomes one link, so a floor the car skips is declared and never looks like a stop.
    */
@@ -278,5 +331,5 @@ export function createSector({
     }
   }
 
-  return { places, links, connect, walk, marker, bank, lift };
+  return { places, links, connect, walk, marker, bank, slope, lift };
 }

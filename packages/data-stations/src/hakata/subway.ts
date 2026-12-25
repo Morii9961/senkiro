@@ -167,7 +167,9 @@ const nanakumaHall = area(
   names('地下鉄 七隈線改札口 改札内', 'Subway Nanakuma Line Gate hall', '地铁 七隈线检票口内'),
   [-30, -116, -18, -80],
 );
-subway.walk('subway-transfer-nanakuma-hall', transferPassage, nanakumaHall);
+subway.walk('subway-transfer-nanakuma-hall', transferPassage, nanakumaHall, true, undefined, {
+  ways: ['moving_walkway'],
+});
 gate(
   'subway-nanakuma-gate',
   nanakumaHall,

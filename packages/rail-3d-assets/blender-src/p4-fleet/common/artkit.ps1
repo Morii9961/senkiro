@@ -182,7 +182,7 @@ function Get-LedGrid($screen,$frame){
         }}
     }
     $texts=@($frame.text|Where-Object{$_})
-    if($frame.symbol -and -not $frame.symbol.bottom){$texts+=@{s=$frame.symbol.top;box=@(($sx+5),($sy+9),16,14);font='sym';ink='k'}}
+    if($frame.symbol -and -not $frame.symbol.bottom){$texts+=@{s=$frame.symbol.top;box=@(($sx+5),($sy+9),($sw-10),14);font='sym';ink='k'}}
     if($frame.symbol.bottom){
         # Small lettering is placed dot by dot; outline fonts break up at this size.
         foreach($row in @($frame.symbol.top,7),@($frame.symbol.bottom,16)){
@@ -222,7 +222,10 @@ function Get-LedGrid($screen,$frame){
 }
 function Add-LedFrame($screen,$frame){
     $w,$h=[int[]]$screen.dots; $k=[int]$screen.dotPx; $grid=Get-LedGrid $screen $frame
-    New-Canvas ($w*$k) ($h*$k) '040506'
+    # margin: plain window around the dot field, in dots: [each side, above and below].
+    $mx,$my=[int[]]($screen.margin ?? @(0,0))
+    New-Canvas (($w+2*$mx)*$k) (($h+2*$my)*$k) '040506'
+    $g.TranslateTransform($mx*$k,$my*$k)
     $paint=@{}
     $dark=Get-Paint '15171a'
     $d=[float]($k*.86); $o=[float]($k*.07); $s=[float]($k*.5); $so=[float]($k*.25)
@@ -234,6 +237,7 @@ function Add-LedFrame($screen,$frame){
         $g.FillRectangle($paint[$c][0],$x*$k,$y*$k,$k,$k)
         $g.FillEllipse($paint[$c][1],$x*$k+$o,$y*$k+$o,$d,$d)
     }}
+    $g.ResetTransform()
     $dark.Dispose(); foreach($v in $paint.Values){$v[0].Dispose(); $v[1].Dispose()}
 }
 function Add-LcdFrame($screen,$frame){

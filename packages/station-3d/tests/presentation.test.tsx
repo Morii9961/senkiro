@@ -64,7 +64,7 @@ describe.each(hubs)(
       act(() => platform.dispatchEvent(new MouseEvent('click', { bubbles: true })));
       expect(guide?.getAttribute('data-guide-tab')).toBe(kyoto ? 'details' : 'route');
       unmount();
-    });
+    }, 20_000);
   },
 );
 
@@ -98,6 +98,7 @@ it('prints localized floor names in the route panel and picker (no 中2F in Engl
       <RoutePanel
         route={route}
         graph={graph}
+        operators={umedaHubDataset.operators}
         locale={locale}
         active={null}
         stepFree

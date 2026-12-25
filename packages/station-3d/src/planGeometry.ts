@@ -1,4 +1,5 @@
 import type { PlanPoint, PlanRect, StationLink, StationPlace } from '@senkiro/contracts';
+import { isSlopedPassage } from './graph/build.ts';
 
 const EPSILON = 1e-7;
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
@@ -93,6 +94,22 @@ function nearestPorts(a: StationPlace, b: StationPlace, hint?: PlanPoint): [Plan
   return ports;
 }
 
+/** A ramp or moving walkway between two floors. On one floor it is an ordinary passage. */
+export function joinsFloors(
+  link: StationLink,
+  places: ReadonlyMap<StationPlace['id'], StationPlace>,
+  floorOf: (levelId: StationPlace['levelId']) => number | undefined,
+): boolean {
+  const from = places.get(link.fromPlaceId);
+  const to = places.get(link.toPlaceId);
+  return (
+    isSlopedPassage(link) &&
+    from !== undefined &&
+    to !== undefined &&
+    floorOf(from.levelId) !== floorOf(to.levelId)
+  );
+}
+
 /** Plan-space interfaces shared by walls, route overlays and floor-plan facilities. */
 export function linkPorts(
   link: StationLink,
@@ -114,58 +131,71 @@ export function linkPorts(
   ];
 }
 
-/** Walk inside the union of a place's rectangles. The sketch's bends are not surveyed. */
+/** Room the drawn walk leaves to the end of an edge two rectangles share, where there is any. */
+const EDGE_MARGIN = 0.4;
+
+/** Where a walk standing at `at` crosses from `a` into `b`: straight ahead when it can. */
+function crossing(a: PlanRect, b: PlanRect, at: PlanPoint): PlanPoint | null {
+  const [port, other] = rectanglePorts(a, b, at);
+  if (separation(port, other) > EPSILON) {
+    return null;
+  }
+  const inset = (value: number, min: number, max: number) => {
+    const margin = Math.max(0, Math.min(EDGE_MARGIN, (max - min) / 2));
+    return max > min ? clamp(value, min + margin, max - margin) : value;
+  };
+  return {
+    x: inset(port.x, Math.max(a.x0, b.x0), Math.min(a.x1, b.x1)),
+    z: inset(port.z, Math.max(a.z0, b.z0), Math.min(a.z1, b.z1)),
+  };
+}
+
+/**
+ * Walk inside the union of a place's rectangles, over the ones that make the shortest way. A hall
+ * is cut into strips around its lifts and stairs, so the walk goes straight over them and turns
+ * only at an opening. The sketch's bends are not surveyed.
+ */
 export function walkOnDeck(place: StationPlace, start: PlanPoint, end: PlanPoint): PlanPoint[] {
   const rectangles = place.footprint;
   const origin = rectangles.findIndex((r) => pointInRect(r, start));
   const target = rectangles.findIndex((r) => pointInRect(r, end));
   const corner = (a: PlanPoint, b: PlanPoint) => ({ x: a.x, z: b.z });
+  const walked = (a: PlanPoint, b: PlanPoint) => Math.abs(b.x - a.x) + Math.abs(b.z - a.z);
+  // Legacy fixtures can contain disconnected rectangles under one place. This keeps the graph
+  // path visible while avoiding claimed walls or drawn physical walkways across the gap.
+  const direct = [corner(start, end), end];
   if (origin === target || origin < 0 || target < 0) {
-    return [corner(start, end), end];
+    return direct;
   }
-  const previous = new Map<number, number>([[origin, origin]]);
-  const pending = [origin];
-  for (const current of pending) {
-    const r = rectangles[current];
-    if (!r || previous.has(target)) {
-      break;
+  interface Reached {
+    at: PlanPoint;
+    cost: number;
+    points: readonly PlanPoint[];
+  }
+  const open = new Map<number, Reached>([[origin, { at: start, cost: 0, points: [] }]]);
+  const settled = new Set<number>();
+  while (open.size > 0) {
+    const [index, here] = [...open].reduce((best, next) =>
+      next[1].cost < best[1].cost - EPSILON ? next : best,
+    );
+    if (index === target) {
+      return [...here.points, corner(here.at, end), end];
     }
+    open.delete(index);
+    settled.add(index);
+    const from = rectangles[index];
     for (const [i, next] of rectangles.entries()) {
-      if (previous.has(i) || separation(...rectanglePorts(r, next)) > EPSILON) {
+      const at = from && !settled.has(i) ? crossing(from, next, here.at) : null;
+      if (!at) {
         continue;
       }
-      previous.set(i, current);
-      pending.push(i);
+      const cost = here.cost + walked(here.at, at) + (i === target ? walked(at, end) : 0);
+      if (cost < (open.get(i)?.cost ?? Infinity) - EPSILON) {
+        open.set(i, { at, cost, points: [...here.points, corner(here.at, at), at] });
+      }
     }
   }
-  if (!previous.has(target)) {
-    // Legacy fixtures can contain disconnected rectangles under one place. Keep the graph
-    // path visible while avoiding claimed walls or drawn physical walkways across the gap.
-    return [corner(start, end), end];
-  }
-  const path = [target];
-  for (
-    let current = previous.get(target);
-    current !== undefined && current !== origin;
-    current = previous.get(current)
-  ) {
-    path.push(current);
-  }
-  path.push(origin);
-  path.reverse();
-  const points: PlanPoint[] = [];
-  let at = start;
-  for (let i = 1; i < path.length; i += 1) {
-    const a = rectangles[path[i - 1] ?? -1];
-    const b = rectangles[path[i] ?? -1];
-    if (a && b) {
-      const [port] = rectanglePorts(a, b);
-      points.push(corner(at, port), port);
-      at = port;
-    }
-  }
-  points.push(corner(at, end), end);
-  return points;
+  return direct;
 }
 
 export interface WallSegment {

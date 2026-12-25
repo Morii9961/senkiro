@@ -1,8 +1,8 @@
 import { resolveLocalizedName } from '@senkiro/contracts';
-import { atlasLineForHubLine } from '@senkiro/data-kansai/hub-lines';
 import { DrawerPanel } from '@senkiro/ui-kit';
 import { type ReactNode, Suspense } from 'react';
 import { useAppSearch, useMessages, useUpdateSearch } from '../app/hooks.ts';
+import { atlasLineAtHub } from '../data/hub-lines.ts';
 import { getHub } from '../data/hubs.ts';
 import { SHINJUKU_PLATFORM_13_14_ID } from '../features/rail-3d/coverage-ids.ts';
 import { lazyWithPreload } from '../features/rail-3d/lazy-preload.ts';
@@ -87,12 +87,17 @@ export function HubPanel({ container }: HubPanelProps) {
             })
           }
           onStepFreeChange={(stepFree) => update({ stepFree: stepFree ? true : undefined })}
+          isExternalLine={(lineId) => atlasLineAtHub(hub.id, lineId) !== null}
           onNavigateExternalLine={(lineId) => {
+            const line = atlasLineAtHub(hub.id, lineId);
+            if (line === null) {
+              return;
+            }
             setPanelOpen(true);
             // Platform service names (e.g. 埼京線) resolve to the registered atlas line.
             update({
               module: 'atlas',
-              line: atlasLineForHubLine(lineId),
+              line,
               station: undefined,
               complex: undefined,
             });
@@ -130,7 +135,11 @@ export function HubPanel({ container }: HubPanelProps) {
       lang={search.lang}
       container={container}
       className={connected ? `${styles.panel} ${styles.panelWide}` : styles.panel}
-      eyebrow={<span className={styles.eyebrow}>HUB · {m.regions[hub.region].name}</span>}
+      eyebrow={
+        <span className={styles.eyebrow}>
+          HUB · {hub.region === null ? m.hubs.otherCities : m.regions[hub.region].name}
+        </span>
+      }
       title={name.text}
       description={m.hubs.panelDescription}
       footer={m.brand.notOfficial}

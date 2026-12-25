@@ -4,14 +4,20 @@
  * No surveyed distances exist, so a route's cost is never metres or minutes. It is a tuple
  * compared lexicographically (Lab C, generalised to the contract's place/link graph):
  *
- *   1. fewest gate passes      — never leave a paid area and come back in;
- *   2. fewest floors changed   — a lift past three floors counts three;
- *   3. fewest boardings        — consecutive stairs / escalator / lift links of one kind are
+ *   1. fewest paid areas of a company at neither end. Such an area is entered only when nothing
+ *      else connects, and the result names it: no source says which ticket allows it;
+ *   2. fewest gate passes      — never leave a paid area and come back in;
+ *   3. fewest floors changed   — a lift past three floors counts three;
+ *   4. fewest boardings        — consecutive stairs / escalator / lift links of one kind are
  *                                one ride, so one lift through three floors beats two lifts;
- *   4. (`step_free` only) fewest links whose step-free status no source confirms;
- *   5. fewest segments;
- *   6. (`standard` only) a mild preference escalator < stairs < lift, so lifts stay free for
+ *   5. (`step_free` only) fewest links whose step-free status no source confirms;
+ *   6. fewest segments;
+ *   7. (`standard` only) a mild preference escalator < stairs < lift, so lifts stay free for
  *      those who need them. It only ever breaks ties.
+ *
+ * In `step_free` mode rule 2 is followed by "every link is confirmed step-free". That is no sum,
+ * so it cannot be a slot: a second search uses confirmed links only, and its route wins unless it
+ * enters more foreign areas or passes more gates (a second ticket) than the best over all links.
  *
  * Lexicographic order on additive, non-negative tuples is compatible with addition, so a
  * plain Dijkstra stays optimal. Ties resolve by state key, so results are deterministic.
@@ -19,15 +25,17 @@
  * Hard boundaries, independent of cost: a link touching `'roadway'` is never used, and two
  * operators' paid areas are joined only by a verified transfer gate ({@link crossingVerdict}).
  */
-import type {
-  SkId,
-  StationLinkKind,
-  StationRouteFound,
-  StationRouteMode,
-  StationRouteNotFound,
-  StationRouteQuery,
-  StationRouteResult,
-  StationRouteStep,
+import {
+  type FareZone,
+  isPaidFareZone,
+  type SkId,
+  type StationLinkKind,
+  type StationRouteFound,
+  type StationRouteMode,
+  type StationRouteNotFound,
+  type StationRouteQuery,
+  type StationRouteResult,
+  type StationRouteStep,
 } from '@senkiro/contracts';
 import {
   effectiveStepFree,
@@ -37,9 +45,9 @@ import {
 } from '../graph/build.ts';
 import { crossingVerdict } from '../graph/policy.ts';
 
-type Cost = readonly [number, number, number, number, number, number];
-const ZERO: Cost = [0, 0, 0, 0, 0, 0];
-const COST_SLOTS = 6;
+type Cost = readonly [number, number, number, number, number, number, number];
+const ZERO: Cost = [0, 0, 0, 0, 0, 0, 0];
+const COST_SLOTS = 7;
 
 function lessCost(a: Cost, b: Cost): boolean {
   for (let i = 0; i < COST_SLOTS; i += 1) {
@@ -53,7 +61,15 @@ function lessCost(a: Cost, b: Cost): boolean {
 }
 
 function addCost(a: Cost, b: Cost): Cost {
-  return [a[0] + b[0], a[1] + b[1], a[2] + b[2], a[3] + b[3], a[4] + b[4], a[5] + b[5]];
+  return [
+    a[0] + b[0],
+    a[1] + b[1],
+    a[2] + b[2],
+    a[3] + b[3],
+    a[4] + b[4],
+    a[5] + b[5],
+    a[6] + b[6],
+  ];
 }
 
 const PREFERENCE: Readonly<Partial<Record<StationLinkKind, number>>> = {
@@ -104,16 +120,46 @@ export function edgeAllowed(
   return true;
 }
 
-function edgeCost(edge: GraphEdge, ride: RideKind, mode: StationRouteMode): Cost {
-  const link = edge.link;
-  const unconfirmed = mode === 'step_free' && effectiveStepFree(link) === null ? 1 : 0;
-  if (isVerticalLinkKind(link.kind)) {
-    const boarding = ride === link.kind ? 0 : 1;
-    const preference = mode === 'standard' && boarding === 1 ? (PREFERENCE[link.kind] ?? 0) : 0;
-    return [0, edge.floorSpan, boarding, unconfirmed, boarding, preference];
+/** Companies whose paid areas a passenger between the two ends has business in. */
+type HomeOperators = ReadonlySet<string>;
+
+/** Companies running a paid area. An area of unknown company counts as its own. */
+function operatorsOf(graph: IndoorGraph, zone: FareZone): readonly string[] {
+  if (!isPaidFareZone(zone)) {
+    return [];
   }
+  const operators = graph.paidAreaOperators.get(zone);
+  return operators?.length ? operators : [zone];
+}
+
+/** Whether `edge` enters the paid area of a company at neither end. */
+function entersForeignArea(graph: IndoorGraph, edge: GraphEdge, home: HomeOperators): boolean {
+  const from = graph.nodes.get(edge.from)?.zone;
+  const to = graph.nodes.get(edge.to)?.zone;
+  return (
+    to !== undefined &&
+    from !== to &&
+    isPaidFareZone(to) &&
+    !operatorsOf(graph, to).some((operator) => home.has(operator))
+  );
+}
+
+function edgeCost(
+  graph: IndoorGraph,
+  edge: GraphEdge,
+  ride: RideKind,
+  mode: StationRouteMode,
+  home: HomeOperators,
+): Cost {
+  const link = edge.link;
+  const foreign = entersForeignArea(graph, edge, home) ? 1 : 0;
   const gate = link.kind === 'gate' ? 1 : 0;
-  return [gate, 0, 0, unconfirmed, 1, 0];
+  const unconfirmed = mode === 'step_free' && effectiveStepFree(link) === null ? 1 : 0;
+  const vertical = isVerticalLinkKind(link.kind);
+  const boarding = vertical && ride !== link.kind ? 1 : 0;
+  const segment = vertical ? boarding : 1;
+  const preference = mode === 'standard' && boarding === 1 ? (PREFERENCE[link.kind] ?? 0) : 0;
+  return [foreign, gate, edge.floorSpan, boarding, unconfirmed, segment, preference];
 }
 
 /** Minimal binary heap ordered by (cost, state key). */
@@ -200,6 +246,8 @@ function shortestPathTree(
   origin: SkId<'place'>,
   mode: StationRouteMode,
   allowInferred: boolean,
+  home: HomeOperators,
+  confirmedOnly: boolean,
 ): Tree {
   const dist = new Map<string, Cost>();
   const prev = new Map<string, { edge: GraphEdge; from: string }>();
@@ -229,7 +277,10 @@ function shortestPathTree(
       bestState.set(state.place, state.key);
     }
     for (const edge of graph.outgoing.get(state.place) ?? []) {
-      if (!edgeAllowed(graph, edge, mode, allowInferred)) {
+      if (
+        !edgeAllowed(graph, edge, mode, allowInferred) ||
+        (confirmedOnly && effectiveStepFree(edge.link) !== true)
+      ) {
         continue;
       }
       const nextRide: RideKind = isVerticalLinkKind(edge.link.kind) ? edge.link.kind : 'none';
@@ -237,7 +288,7 @@ function shortestPathTree(
       if (done.has(next.key)) {
         continue;
       }
-      const candidate = addCost(cost, edgeCost(edge, state.ride, mode));
+      const candidate = addCost(cost, edgeCost(graph, edge, state.ride, mode, home));
       const known = dist.get(next.key);
       if (known === undefined || lessCost(candidate, known)) {
         dist.set(next.key, candidate);
@@ -247,6 +298,12 @@ function shortestPathTree(
     }
   }
   return { dist, prev, bestState };
+}
+
+/** Foreign areas and gates on the best route of `tree` to `target`, or `undefined` without one. */
+function faresOf(tree: Tree, target: SkId<'place'>): string | undefined {
+  const key = tree.bestState.get(target);
+  return key === undefined ? undefined : tree.dist.get(key)?.slice(0, 2).join('/');
 }
 
 function notFound(
@@ -271,6 +328,7 @@ function assemble(
   mode: StationRouteMode,
   origin: SkId<'place'>,
   path: readonly GraphEdge[],
+  home: HomeOperators,
 ): StationRouteFound {
   const steps: StationRouteStep[] = path.map((edge, index) => ({
     index,
@@ -297,6 +355,18 @@ function assemble(
   for (const edge of path) {
     levelChanges += edge.floorSpan;
   }
+  const viaPaidAreas = path.flatMap((edge, stepIndex) => {
+    const zone = graph.nodes.get(edge.to)?.zone;
+    return zone !== undefined && entersForeignArea(graph, edge, home)
+      ? [
+          {
+            stepIndex,
+            fareZone: zone,
+            operatorIds: [...(graph.paidAreaOperators.get(zone) ?? [])],
+          },
+        ]
+      : [];
+  });
   return {
     reachable: true,
     mode,
@@ -306,6 +376,7 @@ function assemble(
     levelChanges,
     inferredLinkCount: steps.filter((step) => step.connection === 'inferred').length,
     unconfirmedStepFreeCount: steps.filter((step) => step.stepFree === null).length,
+    ...(viaPaidAreas.length > 0 ? { viaPaidAreas } : {}),
     distanceMeters: null,
     durationMinutes: null,
   };
@@ -316,39 +387,81 @@ export interface RoutesFrom {
   mode: StationRouteMode;
   /** Best route to `target`, or `null` when no allowed path exists. */
   to(target: SkId<'place'>): StationRouteFound | null;
+  /**
+   * In `step_free` mode, when the best route has unconfirmed links: the best route on confirmed
+   * links only, whatever it costs in gates or foreign areas. `null` when there is no such choice.
+   */
+  confirmedAlternative(target: SkId<'place'>): StationRouteFound | null;
   /** Places reachable from the origin (the origin included). */
   reachable(): ReadonlySet<SkId<'place'>>;
 }
 
-/** Single-source search: one Dijkstra, then any number of targets. */
+/**
+ * Single-source search. What counts as another company's paid area depends on the target, so
+ * there is one Dijkstra per company of the targets asked for, run on first use (in `step_free`
+ * mode up to two: confirmed links only, then all).
+ */
 export function routesFrom(
   graph: IndoorGraph,
   origin: SkId<'place'>,
   mode: StationRouteMode,
   allowInferred = true,
 ): RoutesFrom {
-  const tree = shortestPathTree(graph, origin, mode, allowInferred);
-  const reachable = new Set(tree.bestState.keys());
+  const operatorsAt = (id: SkId<'place'>) => {
+    const zone = graph.nodes.get(id)?.zone;
+    return zone === undefined ? [] : operatorsOf(graph, zone);
+  };
+  const originOperators = operatorsAt(origin);
+  const trees = new Map<string, Tree>();
+  const treeFor = (home: HomeOperators, confirmedOnly: boolean) => {
+    const key = [confirmedOnly, ...[...home].sort()].join(' ');
+    let tree = trees.get(key);
+    if (tree === undefined) {
+      tree = shortestPathTree(graph, origin, mode, allowInferred, home, confirmedOnly);
+      trees.set(key, tree);
+    }
+    return tree;
+  };
+  const homeFor = (target: SkId<'place'>) => new Set([...originOperators, ...operatorsAt(target)]);
+  const routeIn = (tree: Tree, target: SkId<'place'>, home: HomeOperators) => {
+    const key = tree.bestState.get(target);
+    if (key === undefined) {
+      return null;
+    }
+    const path: GraphEdge[] = [];
+    for (let at = key; ; ) {
+      const step = tree.prev.get(at);
+      if (step === undefined) {
+        break;
+      }
+      path.push(step.edge);
+      at = step.from;
+    }
+    path.reverse();
+    return assemble(graph, mode, origin, path, home);
+  };
+  let reachable: ReadonlySet<SkId<'place'>> | undefined;
   return {
     origin,
     mode,
-    reachable: () => reachable,
+    // Costs decide which way, never whether: any one tree knows every reachable place.
+    reachable() {
+      reachable ??= new Set(treeFor(new Set(originOperators), false).bestState.keys());
+      return reachable;
+    },
     to(target) {
-      const key = tree.bestState.get(target);
-      if (key === undefined) {
+      const home = homeFor(target);
+      const all = treeFor(home, false);
+      const confirmed = mode === 'step_free' ? treeFor(home, true) : all;
+      const tree = faresOf(confirmed, target) === faresOf(all, target) ? confirmed : all;
+      return routeIn(tree, target, home);
+    },
+    confirmedAlternative(target) {
+      if (mode !== 'step_free' || !this.to(target)?.unconfirmedStepFreeCount) {
         return null;
       }
-      const path: GraphEdge[] = [];
-      for (let at = key; ; ) {
-        const step = tree.prev.get(at);
-        if (step === undefined) {
-          break;
-        }
-        path.push(step.edge);
-        at = step.from;
-      }
-      path.reverse();
-      return assemble(graph, mode, origin, path);
+      const home = homeFor(target);
+      return routeIn(treeFor(home, true), target, home);
     },
   };
 }
@@ -407,4 +520,17 @@ export function findStationRoutesFrom(
 /** Contract entry point for one pair of places. */
 export function findStationRoute(graph: IndoorGraph, query: StationRouteQuery): StationRouteResult {
   return findStationRoutesFrom(graph, query)(query.toPlaceId);
+}
+
+/**
+ * The fully confirmed way beside a `step_free` route that has unconfirmed links, if there is one.
+ * It costs more gates or a third company's area, or the search would have chosen it itself.
+ */
+export function findConfirmedAlternative(
+  graph: IndoorGraph,
+  { complexId, fromPlaceId, toPlaceId, mode, allowInferred = true }: StationRouteQuery,
+): StationRouteFound | null {
+  return complexId === graph.complexId && mode === 'step_free'
+    ? routesFrom(graph, fromPlaceId, mode, allowInferred).confirmedAlternative(toPlaceId)
+    : null;
 }

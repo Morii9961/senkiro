@@ -9,6 +9,7 @@ import { type AppRegion, HUB_REGION } from '@senkiro/contracts';
 import { lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useAppSearch, useUpdateSearch } from '../../app/hooks.ts';
+import { hubOpening } from '../../data/hubs.ts';
 import { SlotBoundary, useShellSlots } from '../../slots/slots.tsx';
 import { useShellUi } from '../../state/ui-store.ts';
 import { AtlasCandidateList } from './AtlasCandidateList.tsx';
@@ -103,8 +104,9 @@ export function AtlasMapLayer({ region }: { region: AppRegion }) {
     if (pick.kind === 'complex' && pick.hub !== null) {
       // Spec §5.2.2: a 3D hub badge opens the hub preview and the complex entry together.
       update({
-        region: HUB_REGION[pick.hub],
+        region: HUB_REGION[pick.hub] ?? region,
         hub: pick.hub,
+        ...hubOpening(pick.id),
         complex: pick.id,
         station: undefined,
         line: undefined,

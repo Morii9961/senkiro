@@ -53,6 +53,8 @@ export interface StationExplorerSlotProps {
    * lines. The shell switches to the Atlas module and opens that line's encyclopedia entry.
    */
   onNavigateExternalLine?: (lineId: SkId<'line'>) => void;
+  /** Whether the atlas has an entry for a line of the hub; the others are not offered as links. */
+  isExternalLine?: (lineId: SkId<'line'>) => boolean;
   /**
    * Route-module transfer preview (spec §7.2): in-station place IDs from `hubFrom` / `hubTo`.
    * When both belong to the hub's dataset the explorer opens with that route and its steps;

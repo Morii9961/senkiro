@@ -9,7 +9,7 @@ import {
   type StationPlace,
 } from '@senkiro/contracts';
 import { type CSSProperties, useEffect, useRef, useState } from 'react';
-import { linkKindLabel, nameText, placeKindLabel, t, transferCost } from '../i18n.ts';
+import { linkWayLabel, nameText, placeKindLabel, t, transferCost } from '../i18n.ts';
 import type { PlatformTransfer } from '../route/transfers.ts';
 import styles from './StationExplorer.module.css';
 import { UnknownValue } from './UnknownValue.tsx';
@@ -22,7 +22,10 @@ interface DetailsProps {
   onFloor?: (() => void) | undefined;
   onFrom?: (() => void) | undefined;
   onTo?: (() => void) | undefined;
+  onEnterPlatform3d?: (() => void) | undefined;
   onNavigateExternalLine?: ((id: SkId<'line'>) => void) | undefined;
+  /** Lines the host can open; the others show their name only. */
+  isExternalLine?: ((id: SkId<'line'>) => boolean) | undefined;
   /** Derived transfers from the selected platform (route search, schematic). */
   transfers?: readonly PlatformTransfer[] | undefined;
   onSelectFacility?: ((id: SkId<'place'>) => void) | undefined;
@@ -108,25 +111,36 @@ export function StationDetails({
   onFloor,
   onFrom,
   onTo,
+  onEnterPlatform3d,
   onNavigateExternalLine,
+  isExternalLine = () => true,
   transfers = [],
   onSelectFacility,
 }: DetailsProps) {
   const [showSources, setShowSources] = useState(false);
   const place = facility && 'fareZone' in facility ? facility : undefined;
   const link = facility && 'fromPlaceId' in facility ? facility : undefined;
-  const station = dataset.stations.find((item) => item.id === place?.stationId);
-  const level = dataset.levels.find((item) => item.id === place?.levelId);
-  const operator = dataset.operators.find(
-    (item) => item.id === station?.operatorId || item.id === level?.operatorId,
+  const shared = place?.sharedStationIds ?? [];
+  const stations = dataset.stations.filter(
+    ({ id }) => id === place?.stationId || shared.includes(id),
   );
+  const level = dataset.levels.find((item) => item.id === place?.levelId);
+  const ownOperators = dataset.operators.filter(({ id }) =>
+    stations.some(({ operatorId }) => operatorId === id),
+  );
+  const operators = ownOperators.length
+    ? ownOperators
+    : dataset.operators.filter(({ id }) => id === level?.operatorId);
   const sourceIds = new Set(facility?.provenance.sourceIds);
   if (place) {
     for (const id of place.terminus?.sourceIds ?? []) {
       sourceIds.add(id);
     }
     for (const track of place.tracks ?? []) {
-      for (const id of track.platformDoors?.sourceIds ?? []) {
+      for (const id of [
+        ...(track.platformDoors?.sourceIds ?? []),
+        ...(track.terminus?.sourceIds ?? []),
+      ]) {
         sourceIds.add(id);
       }
     }
@@ -142,7 +156,7 @@ export function StationDetails({
   const zone = place && (isPaidFareZone(place.fareZone) ? 'paid' : place.fareZone);
   const kind = place
     ? placeKindLabel(locale, place.kind)
-    : link && linkKindLabel(locale, link.kind);
+    : link && linkWayLabel(locale, link.kind, link.ways);
 
   return (
     <section aria-label={t(locale, 'details')} data-station-details="" className={styles.details}>
@@ -170,20 +184,24 @@ export function StationDetails({
             })}
           </div>
           <dl>
-            {operator ? (
+            {operators.length ? (
               <>
                 <dt>{t(locale, 'operator')}</dt>
-                <dd>
-                  <Label names={operator.names} locale={locale} />
-                </dd>
+                {operators.map(({ id, names }) => (
+                  <dd key={id}>
+                    <Label names={names} locale={locale} />
+                  </dd>
+                ))}
               </>
             ) : null}
-            {station ? (
+            {stations.length ? (
               <>
                 <dt>{t(locale, 'station')}</dt>
-                <dd>
-                  <Label names={station.names} locale={locale} />
-                </dd>
+                {stations.map(({ id, names }) => (
+                  <dd key={id}>
+                    <Label names={names} locale={locale} />
+                  </dd>
+                ))}
               </>
             ) : null}
             {place && zone ? (
@@ -231,12 +249,19 @@ export function StationDetails({
                       {t(locale, `doors.${track.platformDoors.status}`)}
                     </div>
                   ) : null}
+                  {track.terminus ? <div>{t(locale, 'trackEnd')}</div> : null}
+                  {track.sameTrackAs?.length ? (
+                    <div>
+                      {t(locale, 'sameTrack')} ·{' '}
+                      {track.sameTrackAs.map(({ number }) => number).join(' / ')}
+                    </div>
+                  ) : null}
                   {track.services.map(({ railLineId, towards }) => {
                     const line = lines.get(railLineId);
                     const lineName = line ? nameText(line.names, locale) : null;
                     return (
                       <div key={`${railLineId}-${towards.ja}-${towards.en}`}>
-                        {lineName && onNavigateExternalLine ? (
+                        {lineName && onNavigateExternalLine && isExternalLine(railLineId) ? (
                           <button
                             type="button"
                             onClick={() => onNavigateExternalLine(railLineId)}
@@ -284,6 +309,16 @@ export function StationDetails({
         <p>{t(locale, 'selectHint')}</p>
       )}
       <div className={styles.detailActions}>
+        {onEnterPlatform3d && place ? (
+          <button
+            type="button"
+            className={styles.enterWorldAction}
+            data-station-details-enter-3d={place.id}
+            onClick={onEnterPlatform3d}
+          >
+            {t(locale, 'enterPlatform3d')}
+          </button>
+        ) : null}
         {onFrom ? (
           <button type="button" onClick={onFrom}>
             {t(locale, 'setStart')}
