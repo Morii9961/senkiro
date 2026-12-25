@@ -61,7 +61,7 @@ export function polishStone(material: THREE.MeshStandardMaterial): void {
   float senkFarCalm = smoothstep(0.06, 0.28, senkStonePixel);
   senkPolish = mix(senkPolish, 0.5, smoothstep(0.12, 0.5, senkStonePixel));
   normal = normalize(mix(normal, nonPerturbedNormal, senkFarCalm * 0.85));
-  roughnessFactor = mix(0.22, 0.42, senkPolish);
+  roughnessFactor = mix(0.30, 0.48, senkPolish);
 }`,
       )
       .replace(

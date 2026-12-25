@@ -320,6 +320,8 @@ export class StationLayer {
   readonly #clocks: ClockFace[] = [];
   readonly #signals: SignalSet[] = [];
   readonly #lampMaterials: THREE.MeshStandardMaterial[] = [];
+  readonly #signMaterials: THREE.MeshStandardMaterial[] = [];
+  readonly #nameSignPlaces = new Map<string, THREE.Matrix4>();
   readonly #detail: { readonly object: THREE.Object3D; readonly maxM: number }[] = [];
   /** Brightness of the canopy tubes as the floor mirrors them. */
   readonly #tubeGlow = { value: 0 };
@@ -567,9 +569,9 @@ export class StationLayer {
         name: 'senk-platform-slab',
         map: pavers.diffuseMap,
         normalMap: pavers.normalMap,
-        normalScale: new THREE.Vector2(0.45, 0.45),
+        normalScale: new THREE.Vector2(0.22, 0.22),
         color: GRANITE,
-        roughness: 0.34,
+        roughness: 0.38,
       }),
       (m) => {
         polishStone(m);
@@ -1274,16 +1276,21 @@ export class StationLayer {
       const backTex = this.#o.registry.trackTexture(
         drawStationNameSign({ ...baseParams, arrowDirection: 'left' }),
       );
-      const makeFaceMat = (texture: THREE.CanvasTexture) =>
-        this.#lit(
+      const makeFaceMat = (texture: THREE.CanvasTexture) => {
+        const mat = this.#lit(
           new THREE.MeshStandardMaterial({
             map: texture,
             emissiveMap: texture,
             emissive: 0xffffff,
-            emissiveIntensity: 0.42,
-            roughness: 0.45,
+            emissiveIntensity: 0.14,
+            roughness: 0.78,
+            metalness: 0.02,
+            envMapIntensity: 0.25,
           }),
         );
+        this.#signMaterials.push(mat);
+        return mat;
+      };
       const frontMat = makeFaceMat(frontTex);
       const backMat = makeFaceMat(backTex);
       this.#eachBay(
@@ -1303,8 +1310,14 @@ export class StationLayer {
           back.rotation.y = Math.PI;
           back.position.z = -0.05;
           sign.add(front, back);
-          const m = this.#socket(bay, 'socket_station_sign', run, i);
-          this.#place(sign, m.multiply(new THREE.Matrix4().makeTranslation(0, -0.75, 0)), 160);
+          const m = this.#socket(bay, 'socket_station_sign', run, i).multiply(
+            new THREE.Matrix4().makeTranslation(0, -0.75, 0),
+          );
+          const key = `${run.anchorId}:${run.trackId}`;
+          if (!this.#nameSignPlaces.has(key) || i >= Math.floor(run.bays.length / 3)) {
+            this.#nameSignPlaces.set(key, m.clone());
+          }
+          this.#place(sign, m, 160);
         },
         [run],
       );
@@ -1345,10 +1358,13 @@ export class StationLayer {
           map: texture,
           emissiveMap: texture,
           emissive: 0xffffff,
-          emissiveIntensity: 0.36,
-          roughness: 0.44,
+          emissiveIntensity: 0.14,
+          roughness: 0.78,
+          metalness: 0.02,
+          envMapIntensity: 0.25,
         }),
       );
+      this.#signMaterials.push(faceMat);
 
       const makeSign = () => {
         const sign = new THREE.Group();
@@ -1412,6 +1428,9 @@ export class StationLayer {
     for (const m of this.#lampMaterials) {
       m.emissiveIntensity = on ? 5 : 1.1;
     }
+    for (const m of this.#signMaterials) {
+      m.emissiveIntensity = on ? 0.62 : 0.14;
+    }
     this.#tubeGlow.value = on ? 1 : 0.25;
     for (const b of this.#boards) {
       b.live.setGlow(on ? 1.5 : 3.4, on ? 0.16 : 0.12);
@@ -1466,6 +1485,11 @@ export class StationLayer {
       (b) => b.track.anchorId === anchorId && b.track.trackId === trackId,
     );
     return board?.places[board.places.length >> 1] ?? null;
+  }
+
+  /** Frame of one backlit station nameplate (`駅名標`) at a station. */
+  nameSignPlace(anchorId: string, trackId: string): THREE.Matrix4 | null {
+    return this.#nameSignPlaces.get(`${anchorId}:${trackId}`) ?? null;
   }
 
   /** Standing spot ~4.0 m in front of a station's stair mouth, facing the stairs and exit sign. */
