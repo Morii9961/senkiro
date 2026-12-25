@@ -22,6 +22,61 @@ import type { QualityTier } from '../types.ts';
 
 export const MIN_SSR_RAY_STEPS = 32;
 export const MAX_SSR_RAY_STEPS = 56;
+/** View-space Z margin (m) beyond which a surface closer to the camera is treated as a foreground occluder. */
+export const SSR_FOREGROUND_OCCLUDER_MARGIN_M = 0.05;
+
+/**
+ * Pure reference check for the SSR ray-march hit rule:
+ * rejects foreground occluders closer to the camera than the reflective surface (`sceneViewZ > surfaceViewZ + 0.05`),
+ * rejects back-side exits where the ray was already behind geometry (`prevDelta > 0`),
+ * and requires the crossing depth delta to lie within `[0, thicknessM]`.
+ */
+export function isValidSsrRayHit(params: {
+  readonly surfaceViewZ: number;
+  readonly sceneViewZ: number;
+  readonly rayViewZ: number;
+  readonly prevDelta: number;
+  readonly thicknessM: number;
+}): boolean {
+  if (params.sceneViewZ > params.surfaceViewZ + SSR_FOREGROUND_OCCLUDER_MARGIN_M) {
+    return false;
+  }
+  if (params.prevDelta > 0.0) {
+    return false;
+  }
+  const depthDelta = params.sceneViewZ - params.rayViewZ;
+  return depthDelta >= 0.0 && depthDelta <= params.thicknessM;
+}
+
+/**
+ * Pure reference check for the satin-floor SSR streak blur depth weight:
+ * returns `0` for sky taps, foreground occluders (`tapViewZ > surfaceViewZ + 0.05`), or taps whose
+ * view-space depth diverges from `hitViewZ` beyond `max(1.5, |hitViewZ| * 0.12)`.
+ */
+export function computeSsrStreakDepthWeight(params: {
+  readonly surfaceViewZ: number;
+  readonly hitViewZ: number;
+  readonly tapDepth: number;
+  readonly tapViewZ: number;
+}): number {
+  if (params.tapDepth >= 0.99995) {
+    return 0.0;
+  }
+  if (params.tapViewZ > params.surfaceViewZ + SSR_FOREGROUND_OCCLUDER_MARGIN_M) {
+    return 0.0;
+  }
+  const tolerance = Math.max(1.5, Math.abs(params.hitViewZ) * 0.12);
+  const diff = Math.abs(params.tapViewZ - params.hitViewZ);
+  if (diff >= tolerance) {
+    return 0.0;
+  }
+  const half = tolerance * 0.5;
+  if (diff <= half) {
+    return 1.0;
+  }
+  const t = (diff - half) / (tolerance - half);
+  return 1.0 - t * t * (3.0 - 2.0 * t);
+}
 
 export interface SsrTierPolicy {
   readonly tier: QualityTier;
@@ -113,11 +168,22 @@ ${SKY_GRADIENT_GLSL_CHUNK}
 varying vec2 vUv;
 
 const float PI = 3.14159265359;
+const float SENK_SSR_FOREGROUND_MARGIN_M = ${SSR_FOREGROUND_OCCLUDER_MARGIN_M.toFixed(2)};
 
 vec3 reconstructViewPos(vec2 uv, float depth) {
   vec4 clipPos = vec4(uv * 2.0 - 1.0, depth * 2.0 - 1.0, 1.0);
   vec4 viewPos = uInverseProjectionMatrix * clipPos;
   return viewPos.xyz / max(1e-5, viewPos.w);
+}
+
+// Frontmost visible depth at uv across both auxiliary G-buffer and full scene depth
+// (including DETAIL_LAYER suspended station signs and fixtures).
+float sampleEffectiveDepth(vec2 uv) {
+  float d = textureLod(uDepthBuffer, uv, 0.0).r;
+  if (uHasSceneDepth > 0.5) {
+    d = min(d, textureLod(uSceneDepth, uv, 0.0).r);
+  }
+  return d;
 }
 
 vec3 projectViewToScreen(vec3 viewPos) {
@@ -190,8 +256,9 @@ void main() {
   float phase = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))));
   vec3 rayPos = viewPos + viewNormal * 0.04 - reflDir * stepLen * phase * 0.9;
   vec3 hitUvDepth = vec3(0.0);
+  vec3 hitViewPos = vec3(0.0);
   bool hit = false;
-  float prevDelta = 0.0;
+  float prevDelta = -1.0;
 
   for (int i = 1; i <= SENK_SSR_STEPS; i++) {
     rayPos += reflDir * stepLen;
@@ -202,31 +269,46 @@ void main() {
     if (screen.x < 0.0 || screen.x > 1.0 || screen.y < 0.0 || screen.y > 1.0) {
       break;
     }
-    float sceneDepth = textureLod(uDepthBuffer, screen.xy, 0.0).r;
+    float sceneDepth = sampleEffectiveDepth(screen.xy);
     if (sceneDepth >= 0.99995) {
+      prevDelta = -1.0;
       continue;
     }
     vec3 sceneViewPos = reconstructViewPos(screen.xy, sceneDepth);
     float depthDelta = sceneViewPos.z - rayPos.z;
-    if (depthDelta >= 0.0 && depthDelta <= uThicknessM) {
+    // Reject foreground occluders closer to camera than the reflecting surface and non-front crossings.
+    bool foregroundOccluder = sceneViewPos.z > viewPos.z + SENK_SSR_FOREGROUND_MARGIN_M;
+    bool frontSideCrossing = prevDelta <= 0.0;
+    if (!foregroundOccluder && frontSideCrossing && depthDelta >= 0.0 && depthDelta <= uThicknessM) {
       // Binary refinement around the crossing interval
       vec3 lo = rayPos - reflDir * stepLen;
       vec3 hi = rayPos;
       for (int r = 0; r < SENK_SSR_REFINE_STEPS; r++) {
         vec3 mid = 0.5 * (lo + hi);
         vec3 midScreen = projectViewToScreen(mid);
-        float midDepth = textureLod(uDepthBuffer, midScreen.xy, 0.0).r;
+        float midDepth = sampleEffectiveDepth(midScreen.xy);
         vec3 midScene = reconstructViewPos(midScreen.xy, midDepth);
-        if (midScene.z - mid.z >= 0.0) {
+        if (midDepth < 0.99995 && midScene.z <= viewPos.z + SENK_SSR_FOREGROUND_MARGIN_M && midScene.z - mid.z >= 0.0) {
           hi = mid;
           screen = midScreen;
         } else {
           lo = mid;
         }
       }
-      hitUvDepth = screen;
-      hit = true;
-      break;
+      float refinedDepth = sampleEffectiveDepth(screen.xy);
+      vec3 refinedViewPos = reconstructViewPos(screen.xy, refinedDepth);
+      float refinedDelta = refinedViewPos.z - hi.z;
+      if (
+        refinedDepth < 0.99995 &&
+        refinedViewPos.z <= viewPos.z + SENK_SSR_FOREGROUND_MARGIN_M &&
+        refinedDelta >= -uThicknessM &&
+        refinedDelta <= uThicknessM
+      ) {
+        hitUvDepth = screen;
+        hitViewPos = refinedViewPos;
+        hit = true;
+        break;
+      }
     }
     prevDelta = depthDelta;
   }
@@ -238,14 +320,22 @@ void main() {
     if (roughness > 0.14) {
       // A satin floor draws lamps out into streaks towards the viewer.
       vec2 streak = (hitUvDepth.xy - vUv) * roughness * 0.55;
-      // Close by, the stone's own shader draws the lamps, sharper than half-size buffers can.
-      vec3 ceiling = vec3(mix(1.4, 12.0, smoothstep(22.0, 34.0, -viewPos.z)));
+      // Smooth continuous luminance cap across the full platform length (no 30 m jump).
+      vec3 ceiling = vec3(mix(1.6, 4.5, smoothstep(12.0, 65.0, -viewPos.z)));
+      float depthTolerance = max(1.5, abs(hitViewPos.z) * 0.12);
       vec3 sum = min(ssrColor, ceiling);
       float weight = 1.0;
       for (int k = -4; k <= 4; k++) {
         float at = (float(k) + phase - 0.5) / 4.0;
         vec2 uvAt = hitUvDepth.xy + streak * at;
-        float w = (1.0 - at * at * 0.7) * step(0.0, min(min(uvAt.x, uvAt.y), min(1.0 - uvAt.x, 1.0 - uvAt.y)));
+        float inBounds = step(0.0, min(min(uvAt.x, uvAt.y), min(1.0 - uvAt.x, 1.0 - uvAt.y)));
+        float tapDepth = sampleEffectiveDepth(uvAt);
+        vec3 tapViewPos = reconstructViewPos(uvAt, tapDepth);
+        // Zero out any tap hitting sky, a foreground occluder, or geometry at an inconsistent depth.
+        float depthValid = step(tapDepth, 0.99995)
+          * step(tapViewPos.z, viewPos.z + SENK_SSR_FOREGROUND_MARGIN_M)
+          * (1.0 - smoothstep(depthTolerance * 0.5, depthTolerance, abs(tapViewPos.z - hitViewPos.z)));
+        float w = (1.0 - at * at * 0.7) * inBounds * depthValid;
         sum += min(textureLod(uColorBuffer, uvAt, 0.0).rgb, ceiling) * w;
         weight += w;
       }

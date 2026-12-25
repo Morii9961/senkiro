@@ -113,6 +113,11 @@ export function buildLabelCandidates(dataset: StationHubDataset, view: LabelView
   const visiblePlaces = dataset.places.filter((place) => anchors.has(place.id));
   const usesLabCLabels = presentationOf(dataset).stationLabelsOverFootprint;
   if (tier < 2) {
+    // A station with no place of its own uses another company's platform (Minatomirai at Yokohama,
+    // Hanshin at Osaka-Namba): its lines go on the label of the station that has the platform.
+    const guests = dataset.stations.filter(
+      ({ id }) => !dataset.places.some(({ stationId }) => stationId === id),
+    );
     for (const station of dataset.stations) {
       const areas = visiblePlaces.filter(
         (place) =>
@@ -132,7 +137,15 @@ export function buildLabelCandidates(dataset: StationHubDataset, view: LabelView
         continue;
       }
       const service = new Map<string, Chip>();
-      for (const id of station.railLineIds) {
+      const served = new Set(
+        areas.flatMap(({ tracks = [] }) =>
+          tracks.flatMap(({ services }) => services.map(({ railLineId }) => railLineId)),
+        ),
+      );
+      const guestLines = guests
+        .flatMap(({ railLineIds }) => railLineIds)
+        .filter((id) => served.has(id));
+      for (const id of new Set([...station.railLineIds, ...guestLines])) {
         const line = lines.get(id);
         const label = line && (line.stationCodePrefix ?? nameText(line.names, locale));
         // A chip that only repeats words of the station name (Kyoto «京都站（东海道新干线）»)

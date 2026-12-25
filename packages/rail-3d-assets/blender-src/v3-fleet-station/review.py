@@ -20,7 +20,9 @@ shots={
             ("15-partial",(2.97,2.13,4.32),(2.47,2,1.31),25),
             ("06-open",(2.97,2.13,4.32),(2.47,2,1.31),25),
             ("07-bogie",(7.887,.508,3.97),(6.9,.585,.714),31),
-            ("16-controller",(8.396,2.681,.108),(9.052,2.103,-.567),21)],
+            ("16-controller",(8.396,2.681,.108),(9.052,2.103,-.567),21),
+            ("20-front-lights",(12.37,3.36,0),(9.77,3.36,0),38),
+            ("21-tail-lit",(10.62,3.36,.85),(9.77,3.358,.90),65)],
     "mid":[("11-pantograph",(10.4,6.461,5.33),(6.72,4.283,0),54)],
     "car10":[("12-offset",(10.841,3.141,7.935),(6.62,2.137,.963),35)],
     "bay":[("08-platform",(11.3,4.44,9.9),(0,1.93,0),30),
@@ -135,4 +137,20 @@ if __name__=="__main__":
             scene.render.resolution_y=1120 if name=="18-side" else 1440 if name=="19-hero-compare" else 1000
             scene.render.filepath=str(target/(name+".png"))
             print("REVIEW",name,scene.cycles.samples,scene.cycles.device,flush=True)
-            bpy.ops.render.render(write_still=True)
+            if name=="21-tail-lit":
+                head_bs=bpy.data.materials["mat_v3_head"].node_tree.nodes.get("Principled BSDF").inputs
+                tail_bs=bpy.data.materials["mat_v3_tail"].node_tree.nodes.get("Principled BSDF").inputs
+                saved_head=head_bs["Emission Strength"].default_value
+                saved_tail_s=tail_bs["Emission Strength"].default_value
+                saved_tail_c=tuple(tail_bs["Emission Color"].default_value)
+                try:
+                    head_bs["Emission Strength"].default_value=0.0
+                    tail_bs["Emission Color"].default_value=(.95,.03,.03,1)
+                    tail_bs["Emission Strength"].default_value=8.0
+                    bpy.ops.render.render(write_still=True)
+                finally:
+                    head_bs["Emission Strength"].default_value=saved_head
+                    tail_bs["Emission Color"].default_value=saved_tail_c
+                    tail_bs["Emission Strength"].default_value=saved_tail_s
+            else:
+                bpy.ops.render.render(write_still=True)

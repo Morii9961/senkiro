@@ -4,7 +4,7 @@
   "coordinator": "P3.5-3D-Coord (Gemini 4 Neon)",
   "integration_branch": "integration/phase-3.5-3d",
   "integration_worktree": "E:/SENKIRO/worktrees/integration-phase-3.5-3d",
-  "updated_at": "2026-12-24T09:42:00+08:00",
+  "updated_at": "2026-12-25T23:18:00+08:00",
   "multi_city_crs": "Japan Plane Rectangular CS I-XIX (EPSG:6669..6687) + CityPackConfig (Tokyo MVP -> Osaka/Sapporo/Kyoto/Nagoya/Fukuoka)",
   "architecture": "Option A (MIT jeantimex/tokyo multi-city offline compiler) + real Poly Haven PBR/HDRI (zero procedural noise silent fallback) + Ray-Boxed interior parallax + SSR + 6-dir 3D volumetric GI probes + CubeCamera PMREM + tokyo-subway-sim-13r smooth 6-view free camera & Float64 Gaussian track dynamics + Astra unified exterior/interior/cab trains",
   "units": [
@@ -97,6 +97,32 @@
       "brief": "docs/dispatch/phase-3.5/3d-v3/v3-w3-exit-polish.md",
       "report": "docs/dispatch/reports/p35-3dv3-exit.md",
       "head": "7c1f55868f6e65cd658cedfd2af5a0bb8e0add77",
+      "status": "merged"
+    },
+    {
+      "id": "P3.5-3D-V3-W4-S1",
+      "wave": "V3-W4",
+      "title": "E235-000 前照灯/竖条红尾灯 1:1 实拍重建与静态 GLB 方向幕校准",
+      "executor": "Gemini 4 Neon",
+      "trailer": "Co-authored-by: gemini-code-assist[bot] <176961590+gemini-code-assist[bot]@users.noreply.github.com>",
+      "branch": "feat/p35-3dv3-e235-lights",
+      "worktree": "E:/Workteree/SENKIRO/p35-3dv3-e235-lights",
+      "brief": "docs/dispatch/phase-3.5/3d-v3/v3-w4-s1-e235-lights.md",
+      "report": "docs/dispatch/reports/p35-3dv3-e235-lights.md",
+      "head": "e0dd2e8fdda24c57b053ffd703b623a310db94fc",
+      "status": "merged"
+    },
+    {
+      "id": "P3.5-3D-V3-W4-S2",
+      "wave": "V3-W4",
+      "title": "连续曲线扫掠站台与统一地砖 + SSR 防鬼影 + JR 东日本 1:1 站牌/导视 + ATOS/LED 校准 + 楼梯两级提示与全屏站内 3D 过渡",
+      "executor": "Gemini 4 Neon",
+      "trailer": "Co-authored-by: gemini-code-assist[bot] <176961590+gemini-code-assist[bot]@users.noreply.github.com>",
+      "branch": "feat/p35-3dv3-platform-ssr-ux",
+      "worktree": "E:/Workteree/SENKIRO/p35-3dv3-platform-ssr-ux",
+      "brief": "docs/dispatch/phase-3.5/3d-v3/v3-w4-s2-platform-ssr-ux.md",
+      "report": "docs/dispatch/reports/p35-3dv3-platform-ssr-ux.md",
+      "head": "7b8593ed1c7f164e9c388a65b85c5f27db4df353",
       "status": "merged"
     }
   ]

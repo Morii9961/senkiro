@@ -24,6 +24,7 @@ import {
   buildSsrFragmentShader,
   computeRealHdriWeights,
   computeSolarEphemerisFromLocalTime,
+  computeSsrStreakDepthWeight,
   DITHERING_EFFECT_FRAGMENT_SHADER,
   DUAL_HEIGHT_LAMPLIGHT_GLSL_CHUNK,
   DualHeightLamplightMap,
@@ -31,6 +32,7 @@ import {
   evaluateAerialPerspectiveParams,
   evaluateStationReflectionBlend,
   GpuResourceRegistry,
+  isValidSsrRayHit,
   isZeroGpuResourceCounts,
   type JpegPixelDecoder,
   loadRealWorldPbrLibrary,
@@ -460,11 +462,68 @@ describe('M2 · Auto-Exposure (0.365s / 0.76s), Dynamic Resolution Scaler, SSR &
         requiredTokens: [
           `#define SENK_SSR_STEPS ${policy.ssr.raySteps}`,
           'sampleEquirectFallback',
+          'sampleEffectiveDepth',
+          'foregroundOccluder',
+          'frontSideCrossing',
+          'depthTolerance',
           'mix(envFallback, ssrColor, ssrConfidence)',
         ],
       });
       expect(check.errors).toEqual([]);
     }
+
+    // Foreground occlusion and streak depth consistency checks (prevents hanging sign ghosting)
+    expect(
+      isValidSsrRayHit({
+        surfaceViewZ: -35,
+        sceneViewZ: -4,
+        rayViewZ: -4.2,
+        prevDelta: -0.5,
+        thicknessM: 0.6,
+      }),
+    ).toBe(false);
+    expect(
+      isValidSsrRayHit({
+        surfaceViewZ: -35,
+        sceneViewZ: -40,
+        rayViewZ: -40.2,
+        prevDelta: 0.4,
+        thicknessM: 0.6,
+      }),
+    ).toBe(false);
+    expect(
+      isValidSsrRayHit({
+        surfaceViewZ: -35,
+        sceneViewZ: -40,
+        rayViewZ: -40.2,
+        prevDelta: -0.3,
+        thicknessM: 0.6,
+      }),
+    ).toBe(true);
+    expect(
+      computeSsrStreakDepthWeight({
+        surfaceViewZ: -35,
+        hitViewZ: -40,
+        tapDepth: 0.92,
+        tapViewZ: -4,
+      }),
+    ).toBe(0);
+    expect(
+      computeSsrStreakDepthWeight({
+        surfaceViewZ: -10,
+        hitViewZ: -40,
+        tapDepth: 0.95,
+        tapViewZ: -20,
+      }),
+    ).toBe(0);
+    expect(
+      computeSsrStreakDepthWeight({
+        surfaceViewZ: -35,
+        hitViewZ: -40,
+        tapDepth: 0.99,
+        tapViewZ: -40.5,
+      }),
+    ).toBe(1);
 
     expect(validateGlslShaderSource(SSR_VERTEX_SHADER, { requireMain: true }).errors).toEqual([]);
     expect(
