@@ -24,7 +24,13 @@ beforeAll(async () => {
   await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
   base = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
 });
-afterAll(() => new Promise<void>((resolve) => server.close(() => resolve())));
+afterAll(
+  () =>
+    new Promise<void>((resolve) => {
+      server.closeAllConnections();
+      server.close(() => resolve());
+    }),
+);
 
 describe('world-3d static files', () => {
   it('lists the pack, the materials, the V3 models and the Draco decoder', () => {
@@ -64,11 +70,15 @@ describe('world-3d static files', () => {
 
   it('never lets the page fallback pass for a missing tile, and stays inside its folders', async () => {
     for (const path of ['packs/tokyo-yamanote-west/none.senk3d', '..%2Fpackage.json', '']) {
-      expect((await fetch(`${base}/world-3d/${path}`)).status, path).toBe(404);
+      const response = await fetch(`${base}/world-3d/${path}`);
+      expect(response.status, path).toBe(404);
+      await response.body?.cancel();
     }
-    expect(
-      (await fetch(`${base}/world-3d/draco/draco_decoder.wasm`, { method: 'POST' })).status,
-    ).toBe(405);
-    expect((await fetch(`${base}/other`)).status).toBe(200);
+    const post = await fetch(`${base}/world-3d/draco/draco_decoder.wasm`, { method: 'POST' });
+    expect(post.status).toBe(405);
+    await post.body?.cancel();
+    const other = await fetch(`${base}/other`);
+    expect(other.status).toBe(200);
+    await other.body?.cancel();
   });
 });
