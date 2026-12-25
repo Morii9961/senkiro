@@ -4,6 +4,8 @@ import { Color, Vector3 } from 'three';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import * as hubs from '../../data-stations/src/index.ts';
 import { homeDirection } from '../src/scene/camera.ts';
+import { buildStationInstances } from '../src/scene/geometry.ts';
+import { buildLabelCandidates } from '../src/scene/labelModel.ts';
 import { StationSceneController } from '../src/scene/StationSceneController.ts';
 import { OPERATOR_TINTS, STATION_PALETTES } from '../src/theme.ts';
 
@@ -140,3 +142,30 @@ describe('Tokyo opened from Otemachi', () => {
     expect(open(jr?.id ?? '').pose().span).toBeCloseTo(whole.span);
   });
 });
+
+it.each([
+  ['Yokohama', hubs.yokohamaHubDataset, 'tokyu-yokohama', 'yokohama-minatomirai-yokohama'],
+  ['Osaka-Namba', hubs.nambaHubDataset, 'kintetsu-osaka-namba', 'hanshin-osaka-namba'],
+] as const)(
+  '%s: a company on a shared platform is named on its host label',
+  (_, hub, host, guest) => {
+    const labels = buildLabelCandidates(
+      hub,
+      {
+        anchors: buildStationInstances(hub, null, true).anchors,
+        tier: 0,
+        selection: null,
+        currentLink: null,
+        endpoints: [null, null],
+      },
+      'zh-CN',
+    ).filter(({ kind }) => kind === 'station');
+    const line = hub.stations.find(({ id }) => id.endsWith(`:${guest}`))?.railLineIds[0];
+    const code = hub.lines.find(({ id }) => id === line)?.stationCodePrefix;
+    expect(code).toBeTruthy();
+    expect(labels.some(({ key }) => key.endsWith(`:${guest}`))).toBe(false);
+    expect(
+      labels.find(({ key }) => key.endsWith(`:${host}`))?.chips.map(({ label }) => label),
+    ).toContain(code);
+  },
+);

@@ -2009,5 +2009,155 @@
         }
       ]
     }
-  ]
+  ],
+  "stationSignage": {
+    "shinjuku": {
+      "threeLetterCode": "SJK",
+      "lineCode": "JY",
+      "stationNumber": "17",
+      "lineColorHex": "#80c241",
+      "darkBandColorHex": "#006d3c",
+      "kanjiDisplay": "新　宿",
+      "hiragana": "しんじゅく",
+      "zhHans": "新宿",
+      "ko": "신주쿠",
+      "en": "Shinjuku",
+      "zoneBadges": [{ "label": "山", "filled": true }, { "label": "区", "filled": false }],
+      "forwardPrev": { "ja": "新大久保", "en": "Shin-Ōkubo", "code": "JY 16" },
+      "forwardNext": { "ja": "代々木", "en": "Yoyogi", "code": "JY 18" },
+      "exits": [
+        { "ja": "南口・甲州街道改札", "en": "South Exit / Koshu-Kaido Gate" },
+        { "ja": "中央東口・東口・西口", "en": "Central East / East & West Exits" }
+      ],
+      "railTransfers": [
+        {
+          "code": "JC",
+          "colorHex": "#f15a22",
+          "textHex": "#ffffff",
+          "ja": "中央線（快速）",
+          "en": "Chuo Line"
+        },
+        {
+          "code": "JB",
+          "colorHex": "#ffd400",
+          "textHex": "#14171a",
+          "ja": "中央・総武線",
+          "en": "Chuo-Sobu Line"
+        },
+        {
+          "code": "JA",
+          "colorHex": "#00ac9a",
+          "textHex": "#ffffff",
+          "ja": "埼京線",
+          "en": "Saikyo Line"
+        },
+        {
+          "code": "JS",
+          "colorHex": "#e21f26",
+          "textHex": "#ffffff",
+          "ja": "湘南新宿ライン",
+          "en": "Shonan-Shinjuku"
+        }
+      ],
+      "otherTransfers": {
+        "ja": "小田急線・京王線・丸ノ内線・都営線",
+        "en": "Odakyu · Keio · Marunouchi · Toei"
+      }
+    },
+    "yoyogi": {
+      "threeLetterCode": null,
+      "lineCode": "JY",
+      "stationNumber": "18",
+      "lineColorHex": "#80c241",
+      "darkBandColorHex": "#006d3c",
+      "kanjiDisplay": "代々木",
+      "hiragana": "よよぎ",
+      "zhHans": "代代木",
+      "ko": "요요기",
+      "en": "Yoyogi",
+      "zoneBadges": [{ "label": "山", "filled": true }, { "label": "区", "filled": false }],
+      "forwardPrev": { "ja": "新宿", "en": "Shinjuku", "code": "JY 17" },
+      "forwardNext": { "ja": "原宿", "en": "Harajuku", "code": "JY 19" },
+      "exits": [
+        { "ja": "北口・西口", "en": "North Exit / West Exit" },
+        { "ja": "東口", "en": "East Exit" }
+      ],
+      "railTransfers": [
+        {
+          "code": "JB",
+          "colorHex": "#ffd400",
+          "textHex": "#14171a",
+          "ja": "中央・総武線",
+          "en": "Chuo-Sobu Line"
+        }
+      ],
+      "otherTransfers": {
+        "ja": "都営大江戸線",
+        "en": "Toei Oedo Line"
+      }
+    },
+    "harajuku": {
+      "threeLetterCode": null,
+      "lineCode": "JY",
+      "stationNumber": "19",
+      "lineColorHex": "#80c241",
+      "darkBandColorHex": "#006d3c",
+      "kanjiDisplay": "原　宿",
+      "hiragana": "はらじゅく",
+      "zhHans": "原宿",
+      "ko": "하라주쿠",
+      "en": "Harajuku",
+      "zoneBadges": [{ "label": "山", "filled": true }, { "label": "区", "filled": false }],
+      "forwardPrev": { "ja": "代々木", "en": "Yoyogi", "code": "JY 18" },
+      "forwardNext": { "ja": "渋谷", "en": "Shibuya", "code": "JY 20" },
+      "exits": [
+        { "ja": "表参道改札", "en": "Omotesando Gate" },
+        { "ja": "竹下口・西口", "en": "Takeshita / West Exit" }
+      ],
+      "railTransfers": [],
+      "otherTransfers": {
+        "ja": "東京メトロ千代田線・副都心線（明治神宮前）",
+        "en": "Tokyo Metro Chiyoda · Fukutoshin"
+      }
+    },
+    "shibuya": {
+      "threeLetterCode": "SBY",
+      "lineCode": "JY",
+      "stationNumber": "20",
+      "lineColorHex": "#80c241",
+      "darkBandColorHex": "#006d3c",
+      "kanjiDisplay": "渋　谷",
+      "hiragana": "しぶや",
+      "zhHans": "涩谷",
+      "ko": "시부야",
+      "en": "Shibuya",
+      "zoneBadges": [{ "label": "山", "filled": true }, { "label": "区", "filled": false }],
+      "forwardPrev": { "ja": "原宿", "en": "Harajuku", "code": "JY 19" },
+      "forwardNext": { "ja": "恵比寿", "en": "Ebisu", "code": "JY 21" },
+      "exits": [
+        { "ja": "ハチ公改札・中央改札", "en": "Hachiko Gate / Central Gate" },
+        { "ja": "南改札", "en": "South Gate" }
+      ],
+      "railTransfers": [
+        {
+          "code": "JA",
+          "colorHex": "#00ac9a",
+          "textHex": "#ffffff",
+          "ja": "埼京線",
+          "en": "Saikyo Line"
+        },
+        {
+          "code": "JS",
+          "colorHex": "#e21f26",
+          "textHex": "#ffffff",
+          "ja": "湘南新宿ライン",
+          "en": "Shonan-Shinjuku"
+        }
+      ],
+      "otherTransfers": {
+        "ja": "東急線・京王井の頭線・東京メトロ",
+        "en": "Tokyu · Keio Inokashira · Tokyo Metro"
+      }
+    }
+  }
 }

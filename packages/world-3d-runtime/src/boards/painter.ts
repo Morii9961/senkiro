@@ -42,10 +42,17 @@ function drawText(
 function drawDots(
   c: CanvasRenderingContext2D,
   text: string,
-  box: { x: number; y: number; w: number; h: number; align: 'left' | 'center' | 'right' },
+  box: {
+    x: number;
+    y: number;
+    w: number;
+    h: number;
+    align: 'left' | 'center' | 'right';
+    halfW?: number | undefined;
+  },
   weight: number,
 ): void {
-  const cells = dotCells(text, box.h, box.w);
+  const cells = dotCells(text, box.h, box.w, box.halfW);
   const last = cells.at(-1);
   const free = box.w - (last ? last.x + last.w : 0);
   const left =
@@ -121,15 +128,22 @@ function shown(
       (!when.turn || when.turn.is.includes(turnOf(when.turn, state.elapsedS))) &&
       (when.known ?? []).every((name) => isKnown(fields, name, row)) &&
       (when.unknown ?? []).every((name) => !isKnown(fields, name, row)) &&
-      (!when.equals || lookUp(fields, when.equals[0], row) === when.equals[1]))
+      (!when.equals || lookUp(fields, when.equals[0], row) === when.equals[1]) &&
+      (!when.notEquals || lookUp(fields, when.notEquals[0], row) !== when.notEquals[1]))
   );
+}
+
+export interface PanelTurn {
+  readonly turn: NonNullable<SignWhen['turn']>;
+  /** Phases in which this turn timer affects the panel; `null` means every phase. */
+  readonly phases: readonly string[] | null;
 }
 
 /** What a panel's picture depends on, found once from its layout. */
 export interface PanelInputs {
   /** `[field, row]` pairs. */
   readonly fields: readonly (readonly [string, number])[];
-  readonly turns: readonly NonNullable<SignWhen['turn']>[];
+  readonly turns: readonly PanelTurn[];
   readonly language: boolean;
   readonly phase: boolean;
   /** Every fixed character, to ask the web font for. */
@@ -138,7 +152,7 @@ export interface PanelInputs {
 
 export function panelInputs(panel: SignPanel): PanelInputs {
   const fields = new Map<string, readonly [string, number]>();
-  const turns = new Map<string, NonNullable<SignWhen['turn']>>();
+  const turns = new Map<string, PanelTurn>();
   let language = false;
   let phase = false;
   let literals = '';
@@ -165,13 +179,23 @@ export function panelInputs(panel: SignPanel): PanelInputs {
       phase ||= Boolean(when?.phase ?? when?.notPhase);
       language ||= Boolean(when?.language);
       if (when?.turn) {
-        turns.set(JSON.stringify(when.turn), when.turn);
+        const key = JSON.stringify(when.turn);
+        const existing = turns.get(key);
+        if (!existing) {
+          turns.set(key, { turn: when.turn, phases: when.phase ? [...when.phase] : null });
+        } else if (existing.phases !== null) {
+          turns.set(key, {
+            turn: when.turn,
+            phases: when.phase ? [...new Set([...existing.phases, ...when.phase])] : null,
+          });
+        }
       }
       const at = item.kind === 'row' ? item.row : row;
       for (const name of [
         ...(when?.known ?? []),
         ...(when?.unknown ?? []),
         ...(when?.equals ? [when.equals[0]] : []),
+        ...(when?.notEquals ? [when.notEquals[0]] : []),
       ]) {
         field(name, at);
       }
@@ -179,11 +203,16 @@ export function panelInputs(panel: SignPanel): PanelInputs {
         visit(item.items, item.row);
         continue;
       }
+      if (item.kind === 'hands') {
+        field(item.time, row);
+        colour(item.stroke, row);
+        continue;
+      }
       colour(item.fill, row);
       if ('text' in item) {
         text(item.text, row);
-        if (item.kind === 'text' && item.after) {
-          text(item.after.text, row);
+        if (item.kind === 'text' && item.trail) {
+          visit(item.trail, row);
         }
       } else {
         colour(item.stroke, row);
@@ -218,7 +247,9 @@ export const contentKey = (inputs: PanelInputs, fields: SignFields): string =>
 /** The part of the key that changes with the clock and the train. */
 export const stateKey = (inputs: PanelInputs, state: SignState): string =>
   `${inputs.language ? state.language : ''}|${inputs.phase ? state.phase : ''}|${inputs.turns
-    .map((t) => turnOf(t, state.elapsedS))
+    .map(({ turn, phases }) =>
+      phases && !phases.includes(state.phase) ? '-' : turnOf(turn, state.elapsedS),
+    )
     .join()}`;
 
 function fillBackground(
@@ -255,6 +286,7 @@ export function paintPanel(
       readonly fill?: SignColour;
       readonly stroke?: SignColour;
       readonly lineWidth?: number;
+      readonly lineCap?: 'butt' | 'round' | 'square';
     }) => {
       if (item.fill) {
         c.fillStyle = colour(item.fill);
@@ -263,6 +295,9 @@ export function paintPanel(
       if (item.stroke) {
         c.strokeStyle = colour(item.stroke);
         c.lineWidth = item.lineWidth ?? 1;
+        if (item.lineCap) {
+          c.lineCap = item.lineCap;
+        }
         c.stroke();
       }
     };
@@ -294,35 +329,64 @@ export function paintPanel(
           for (const [i, [x, y]] of item.points.entries()) {
             c[i === 0 ? 'moveTo' : 'lineTo'](x, dy + y);
           }
-          c.closePath();
+          if (!item.open) {
+            c.closePath();
+          }
           strokeAndFill(item);
           break;
+        case 'hands': {
+          const time = /^(\d+):(\d+)$/.exec(inLanguage(lookUp(fields, item.time, row), 'ja'));
+          if (time) {
+            const turns = Number(time[1]) / 12 + Number(time[2]) / 720;
+            for (const [part, [length, width]] of [
+              [turns, item.hour],
+              [turns * 12, item.minute],
+            ] as const) {
+              const angle = part * Math.PI * 2;
+              c.beginPath();
+              // A clock's hands reach a little beyond their axle.
+              const reach = (r: number) =>
+                [item.x + Math.sin(angle) * r, dy + item.y - Math.cos(angle) * r] as const;
+              c.moveTo(...reach(-length * 0.18));
+              c.lineTo(...reach(length));
+              strokeAndFill({ stroke: item.stroke, lineWidth: width });
+            }
+          }
+          break;
+        }
         case 'text': {
+          const text = say(item.text);
+          const align = item.align ?? 'left';
+          const tracking = item.tracking ?? (item.gaps?.[[...text].length] ?? 0) * item.size;
           c.fillStyle = colour(item.fill ?? '#ffffff');
-          c.textAlign = item.align ?? 'left';
+          c.textAlign = align;
           c.textBaseline = item.baseline ?? 'alphabetic';
           c.font = `${item.weight ?? 500} ${item.size}px ${family}`;
-          if (item.tracking) {
-            c.letterSpacing = `${item.tracking}px`;
+          if (tracking) {
+            c.letterSpacing = `${tracking}px`;
           }
-          const width = drawText(c, say(item.text), item.x, dy + item.y, item.w);
-          if (item.after) {
-            const { size, gap } = item.after;
-            c.font = `${item.weight ?? 500} ${size}px ${family}`;
-            drawText(
-              c,
-              say(item.after.text),
-              item.x + width + gap,
-              dy + item.y + (item.after.dy ?? 0),
-            );
-          }
-          if (item.tracking) {
+          // The space behind the last character does not count.
+          const shift = align === 'center' ? tracking / 2 : align === 'right' ? tracking : 0;
+          const width = drawText(c, text, item.x + shift, dy + item.y, item.w) - tracking;
+          if (tracking) {
             c.letterSpacing = '0px';
+          }
+          if (item.trail) {
+            c.save();
+            const base =
+              item.x +
+              (align === 'left' ? width : align === 'center' ? width / 2 : 0) +
+              (item.trailGap ?? 0);
+            const tx = item.trailMinX !== undefined ? Math.max(base, item.trailMinX) : base;
+            c.translate(tx, dy + item.y);
+            paint(item.trail, row, 0);
+            c.restore();
           }
           break;
         }
         case 'box': {
-          const lines = say(item.text).split('\n');
+          const said = say(item.text);
+          const lines = (item.capitals ? said.toUpperCase() : said).split('\n');
           const size = item.h / lines.length;
           const align = item.align ?? 'left';
           const x = item.x + (align === 'left' ? 0 : align === 'center' ? item.w / 2 : item.w);

@@ -183,8 +183,11 @@ describe('P4 fleet template', () => {
         for (const key of [screen.default, ...screen.rotation]) {
           expect(Object.keys(screen.frames), name).toContain(key);
         }
-        for (const dots of screen.margin ?? []) {
-          expect(Number.isInteger(dots) && dots >= 0, name).toBe(true);
+        for (const [i, dots] of (screen.margin ?? []).entries()) {
+          expect(Number.isInteger(dots), name).toBe(true);
+          if (screen.dots) {
+            expect((screen.dots[i] ?? 0) + 2 * dots, name).toBeGreaterThan(0);
+          }
         }
         for (const [key, frame] of Object.entries(screen.frames)) {
           const label = `${name}/${key}`;

@@ -288,11 +288,9 @@ describe('M3 · Shinjuku 14 bidirectional linkage, exact Atlas return snapshot, 
       { atlasDataSource: provider, stationExplorer: MockStationExplorer },
     );
     expect(
-      blocked.container.querySelector(
-        '[data-shinjuku-exit-blocked="sk:place:shinjuku:jr-east-exit"]',
-      ),
+      blocked.container.querySelector('[data-hub-exit-blocked="sk:place:shinjuku:jr-east-exit"]'),
     ).not.toBeNull();
-    expect(blocked.container.querySelector('[data-shinjuku-street-exit]')).toBeNull();
+    expect(blocked.container.querySelector('[data-hub-street-exit]')).toBeNull();
     blocked.unmount();
 
     // JR Southeast Exit with stepFree=true IS eligible
@@ -302,7 +300,7 @@ describe('M3 · Shinjuku 14 bidirectional linkage, exact Atlas return snapshot, 
     );
     expect(
       allowed.container.querySelector(
-        '[data-shinjuku-street-exit="sk:place:shinjuku:jr-southeast-street"]',
+        '[data-hub-street-exit="sk:place:shinjuku:jr-southeast-street"]',
       ),
     ).not.toBeNull();
     allowed.unmount();
@@ -312,7 +310,7 @@ describe('M3 · Shinjuku 14 bidirectional linkage, exact Atlas return snapshot, 
       '/?region=kanto&hub=shinjuku&selection=sk:place:shinjuku:subnade-underground-mall',
       { atlasDataSource: provider, stationExplorer: MockStationExplorer },
     );
-    expect(excluded.container.querySelector('[data-shinjuku-street-exit]')).toBeNull();
+    expect(excluded.container.querySelector('[data-hub-street-exit]')).toBeNull();
     expect(excluded.container.querySelector('[data-station-enter-world]')).toBeNull();
     excluded.unmount();
   });

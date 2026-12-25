@@ -58,8 +58,10 @@ export function polishStone(material: THREE.MeshStandardMaterial): void {
   vec2 senkSlab = floor(vSenkLightWorldPos.xz / vec2(0.62, 0.41));
   float senkPolish = fract(sin(dot(senkSlab, vec2(41.31, 289.17))) * 24634.6345);
   float senkStonePixel = max(length(dFdx(vViewPosition)), length(dFdy(vViewPosition)));
+  float senkFarCalm = smoothstep(0.06, 0.28, senkStonePixel);
   senkPolish = mix(senkPolish, 0.5, smoothstep(0.12, 0.5, senkStonePixel));
-  roughnessFactor = mix(0.22, 0.42, senkPolish);
+  normal = normalize(mix(normal, nonPerturbedNormal, senkFarCalm * 0.85));
+  roughnessFactor = mix(0.30, 0.48, senkPolish);
 }`,
       )
       .replace(
@@ -79,7 +81,13 @@ export function reflectCanopyTubes(
     shader.vertexShader = shader.vertexShader
       .replace(
         '#include <common>',
-        '#include <common>\nvarying vec3 vSenkBay;\nvarying vec3 vSenkBayEye;',
+        `#include <common>
+#ifndef USE_INSTANCING
+attribute vec3 aPlatCoord;
+attribute vec3 aPlatTangent;
+#endif
+varying vec3 vSenkBay;
+varying vec3 vSenkBayEye;`,
       )
       .replace(
         '#include <project_vertex>',
@@ -93,6 +101,20 @@ export function reflectCanopyTubes(
     dot(senkToEye, senkBay[0].xyz) / dot(senkBay[0].xyz, senkBay[0].xyz),
     dot(senkToEye, senkBay[1].xyz) / dot(senkBay[1].xyz, senkBay[1].xyz),
     dot(senkToEye, senkBay[2].xyz) / dot(senkBay[2].xyz, senkBay[2].xyz)
+  );
+}
+#else
+{
+  vec3 senkWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;
+  vec3 senkToEye = cameraPosition - senkWorld;
+  vec3 senkT = normalize(aPlatTangent);
+  vec3 senkUp = vec3(0.0, 1.0, 0.0);
+  vec3 senkRight = normalize(cross(senkT, senkUp));
+  vSenkBay = vec3(aPlatCoord.x, 0.0, aPlatCoord.y);
+  vSenkBayEye = vec3(
+    dot(senkToEye, senkT),
+    dot(senkToEye, senkUp),
+    dot(senkToEye, senkRight) * aPlatCoord.z
   );
 }
 #endif`,

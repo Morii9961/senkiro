@@ -3,9 +3,11 @@
 All numbers of the surface come from car["nose"]: a centre-line profile, the half width at each height
 and the edge of the glass. See docs/dispatch/reports/p4-fleet-batch-1.md for how they were scaled.
 """
+from math import atan2
+
 import body
 import cab
-from kit import BOTH, SIDES, UP, Batch, V, cos, pi, rounded, sin, spline, taper_at
+from kit import BOTH, SIDES, Batch, V, cos, pi, rounded, sin, spline, taper_at
 
 
 def smooth(points):
@@ -131,8 +133,12 @@ def front(car):
     ys += [high + (clear - high) * i / 4 for i in range(1, 5)]
     ys += [clear + (brow - clear) * i / 10 for i in range(1, 11)]
     rows = [column(y) for y in ys] + [arched(i / 6) for i in range(1, 7)]
+    q = n["lamps"]
+    cells, edge, ring = opening(mask, rows, 18, q["y"], q["z"], q["r"])
     for s in BOTH:
         def pick(i, j):
+            if cells[0] <= i < cells[1] and cells[2] <= j < cells[3]:
+                return None
             if j < 4:
                 return "cap" if i < inner + frame else "stripe"
             if i >= inner + frame:
@@ -141,15 +147,16 @@ def front(car):
                 return "mask"
             return glass
         sheet(m, rows, s, pick)
+        between(m, "mask", edge, ring, q["y"], q["z"], s)
         # Gap line between the glass and the moulding.
         line = [r[inner + frame] for r in rows[4:]]
         m.tube("rubber", [(x + .001, y, -s * z) for x, y, z in line], .0055, 8)
         arch = [p for p in rows[-1][:inner + frame + 1]]
         m.tube("rubber", [(x + .001, y, -s * z) for x, y, z in arch], .0055, 8)
-    glass.emit("cab_windscreen")
     hood(car, mask, m, rows[-1])
     bumper(car, mask, m, column)
-    lamps(car, mask, m)
+    lamps(car, mask, m, glass, ring)
+    glass.emit("cab_windscreen")
     wipers(mask, m)
     skirt(car, m)
     under(car, m)
@@ -233,37 +240,91 @@ def bumper(car, mask, m, column):
     m.box("frit", mask.x(lip - .06) - .010, lip - .058, 0, .012, .020, .17, .003)
 
 
-def lamps(car, mask, m):
-    """Head lamps, tail lamps and the destination display all sit behind the upper glass."""
-    n = car["nose"]
-    y, z0 = n["lamps"]["y"], n["lamps"]["z"]
-    slope = (mask.x(y + .05) - mask.x(y - .05)) / .1
-    up = V((slope, 1, 0)).normalized()
-    out = V((1, -slope, 0)).normalized()
+def opening(mask, rows, first, y, z, r):
+    """Round hole in the sheet: the block of cells it touches, and that block's outline with the edge of the hole.
 
-    def spot(v, z, d=.004):
-        c = V((mask.x_at(y, z), y, 0)) + up * v + out * d
-        return c.x, c.y, z
+    Both loops run anticlockwise as seen from the front on the side of positive z.
+    """
+    hit = [(i, j) for j in range(first, len(rows) - 1) for i in range(len(rows[0]) - 1)
+           if min(p[2] for p in (rows[j][i], rows[j + 1][i])) < z + r + .003 and max(p[2] for p in (rows[j][i + 1], rows[j + 1][i + 1])) > z - r - .003
+           and min(p[1] for p in rows[j][i:i + 2]) < y + r + .003 and max(p[1] for p in rows[j + 1][i:i + 2]) > y - r - .003]
+    i0, i1, j0, j1 = min(i for i, _ in hit), max(i for i, _ in hit) + 1, min(j for _, j in hit), max(j for _, j in hit) + 1
+    edge = rows[j0][i0:i1] + [rows[j][i1] for j in range(j0, j1)] + rows[j1][i1:i0:-1] + [rows[j][i0] for j in range(j1, j0, -1)]
+    ring = [(mask.x_at(y + r * sin(t), z + r * cos(t)), y + r * sin(t), z + r * cos(t)) for t in (2 * pi * k / 48 for k in range(48))]
+    return (i0, i1, j0, j1), edge, ring
+
+
+def between(m, k, edge, ring, y, z, s):
+    """Triangles from the outline of a block of cells to the hole inside it, taken in order of angle."""
+    def turned(loop):
+        angle = [atan2(p[1] - y, p[2] - z) % (2 * pi) for p in loop]
+        n = angle.index(min(angle))
+        return loop[n:] + loop[:n + 1], angle[n:] + angle[:n] + [angle[n] + 2 * pi]
+    (a, u), (b, v) = turned(edge), turned(ring)
+    i = j = 0
+    while i < len(a) - 1 or j < len(b) - 1:
+        if j == len(b) - 1 or (i < len(a) - 1 and u[i + 1] <= v[j + 1]):
+            pts, i = [a[i], a[i + 1], b[j]], i + 1
+        else:
+            pts, j = [a[i], b[j + 1], b[j]], j + 1
+        pts = [(x, h, -s * w) for x, h, w in pts]
+        m.face(k, pts if s > 0 else pts[::-1])
+
+
+def curved(m, mask, k, y, half, h, d, uv=False, n=24, rows=4):
+    """Sheet of height h that follows the glass at a distance d in front of it."""
+    grid = [[(mask.x_at(v, abs(z)) + d, v, z) for z in (half - 2 * half * i / n for i in range(n + 1))] for v in (y - h / 2 + h * j / rows for j in range(rows + 1))]
+    for j, (a, b) in enumerate(zip(grid, grid[1:])):
+        m.strip(k, a, b, uv and (lambda i, t, j=j: (i / n, (j + t) / rows)))
+
+
+def lamps(car, mask, m, glass, wells):
+    """Head lamps in round wells behind the glass; tail lamps and the destination sign on its upper zone."""
+    n = car["nose"]
+    q = n["lamps"]
+    y = q["y"]
+    pitch, r = q["pitch"], q["bead"]
+    # Round unit: one bead, a ring of six, a ring of twelve. The upright oval in the middle is lit, three beads each side stay dark.
+    beads = [(0, 0)] + [(pitch * cos(t), pitch * sin(t)) for t in (pi / 6 + i * pi / 3 for i in range(6))]
+    beads += [(2 * pitch * cos(t), 2 * pitch * sin(t)) for t in (i * pi / 6 for i in range(12))]
     for s, side in SIDES:
         head, tail = Batch(), Batch()
-        for r in range(2):
-            for i in range(4):
-                c = V(spot((r - .5) * .052, s * z0 + (i - 1.5) * .030))
-                m.lathe("cast", c - out * .002, out, [(0, .0160), (.003, .0160), (.0035, .0135)], 20)
-                head.lathe("head", c + out * .001, out, [(0, .0135), (.003, .012), (.005, .006)], 18)
+        ring = [(x, h, s * w) for x, h, w in wells]
+        front = mask.x_at(y, q["z"])
+        back = front - q["depth"]
+        c = V((back, y, s * q["z"]))
+        rear = [(back, h, w) for _, h, w in ring]
+        for i in range(len(ring)):
+            quad = [ring[i - 1], ring[i], rear[i], rear[i - 1]]
+            m.face("rubber", quad if s < 0 else quad[::-1])
+        m.face("lamp_plate", rear if s < 0 else rear[::-1])
+        m.lathe("rubber", c - V((.003, 0, 0)), (1, 0, 0), [(0, q["r"] + .004), (.002, q["r"] + .004)], 32)
+        glass.face("cab_glass", ring if s < 0 else ring[::-1])
+        m.lathe("head_dark", c, (1, 0, 0), [(0, 2 * pitch + r * .72), (.012, 2 * pitch + r * .72)], 36)
+        for u, v in beads:
+            lit = abs(u) < 1.2 * pitch
+            (head if lit else m).lathe("head" if lit else "head_dark", c + V((.0115, v, u)), (1, 0, 0), [(0, r), (.0035, r), (.0062, r * .78), (.0078, r * .4)], 14)
         head.emit("light_head_" + side)
-        w, h = n["lamps"]["tail"]
-        cols, rows = 9, 13
+        w, h = q["tail"]
+        cols, lines = q["tailGrid"]
         for i in range(cols):
-            for r in range(rows):
-                c = spot((r - (rows - 1) / 2) * h / rows, s * n["lamps"]["tailZ"] + (i - (cols - 1) / 2) * w / cols, .003)
-                tail.box("tail", *c, .0016, h / rows * .78, w / cols * .78)
+            for j in range(lines):
+                v, u = y + (j - (lines - 1) / 2) * h / lines, q["tailZ"] + (i - (cols - 1) / 2) * w / cols
+                tail.lathe("tail", (mask.x_at(v, u) + .003, v, s * u), (1, 0, 0), [(0, .43 * w / cols), (.0014, .40 * w / cols), (.0026, .22 * w / cols)], 8)
         tail.emit("light_tail_" + side)
     d = n["display"]
     board = Batch()
-    c = V((mask.x(d["y"]), d["y"], 0)) + out * .0005
-    board.panel("frit", c, (0, 0, -1), up, d["case"][0], d["case"][1])
-    board.panel("destination", c + out * .0022, (0, 0, -1), up, d["w"], d["h"])
+    w, h = d["case"]
+    curved(board, mask, "sign_case", d["caseY"], w / 2, h, .0010)
+    brow = d["caseTop"]
+    curved(board, mask, "sign_case", d["caseY"] + h / 2 + brow[1] / 2, brow[0] / 2, brow[1], .0010, rows=1)
+    curved(board, mask, "sign_sill", d["caseY"] - h / 2 + d["sill"] / 2, w / 2 - .004, d["sill"], .0016, rows=1)
+    for s in BOTH:
+        for j in range(4):  # dark board under the tail lamps
+            (y0, y1), (z0, z1) = (y + (j / 4 - .5) * (q["tail"][1] + .004), y + ((j + 1) / 4 - .5) * (q["tail"][1] + .004)), (q["tailZ"] - q["tail"][0] / 2 - .002, q["tailZ"] + q["tail"][0] / 2 + .002)
+            pts = [(mask.x_at(v, u) + .0022, v, s * u) for v, u in ((y0, z1), (y0, z0), (y1, z0), (y1, z1))]
+            board.face("frit", pts if s > 0 else pts[::-1])
+    curved(board, mask, "destination", d["y"], d["w"] / 2, d["h"], .0028, uv=True)
     t = n["setNumber"]
     board.plate((mask.x_at(t["y"], t["z"]) + .0025, t["y"], t["z"]), (0, 0, -1), t["w"], t["h"], t["rect"], k="decals")
     board.emit("sign_dest_front")

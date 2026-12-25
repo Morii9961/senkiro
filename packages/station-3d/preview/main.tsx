@@ -59,7 +59,10 @@ const preview = {
       }
     }
   },
-  stationIds: dataset.stations.map(({ id }) => id),
+  // Those that get a label: one with no place of its own is named by a chip on its host's label.
+  stationIds: dataset.stations.flatMap(({ id }) =>
+    dataset.places.some(({ stationId }) => stationId === id) ? [id] : [],
+  ),
   labelRectangles() {
     return labels().map((label) => ({
       ...rectangle(label),

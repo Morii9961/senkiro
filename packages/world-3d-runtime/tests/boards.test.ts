@@ -2,20 +2,41 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { builtinCityPacks } from '@senkiro/city-3d-core';
 import { GpuResourceRegistry } from '@senkiro/world-3d-renderer';
+import * as THREE from 'three';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { GUIDE_SIGNS } from '../preview/guide-samples.ts';
+import { NAME_SIGNS } from '../preview/name-samples.ts';
 import { BOARDS } from '../preview/samples.ts';
 import { StationBoard } from '../src/boards/board.ts';
 import { dotCells, dotGlyph, thin } from '../src/boards/dot-glyphs.ts';
+import {
+  BoardingLampBar,
+  computePlatformDoorState,
+  FIVE_COLOR_BOARDING_LAMPS,
+  FOUR_COLOR_BOARDING_LAMPS,
+  formatPlatformClock,
+  syncStationFacilities,
+  updateAnalogClockHands,
+} from '../src/boards/facilities.ts';
 import type { BoardFields } from '../src/boards/fields.ts';
-import { BOARD_LAYOUTS } from '../src/boards/index.ts';
+import {
+  BOARD_LAYOUTS,
+  GUIDE_SIGN_LAYOUTS,
+  type GuideSignFields,
+  jrEastGuideSign,
+  jrEastNameSign,
+  NAME_SIGN_LAYOUTS,
+  type NameSignFields,
+} from '../src/boards/index.ts';
 import type { SignItem, SignPanel } from '../src/boards/layout.ts';
+import { createSignFaceMaterial } from '../src/boards/name-sign.ts';
 import { contentKey, paintPanel, panelInputs, signText, stateKey } from '../src/boards/painter.ts';
 import { stubDocument } from './helpers.ts';
 
 const SRC = fileURLToPath(new URL('../src/boards/', import.meta.url));
 
 /** Files and layouts are named after their operators, some of which are named after their city. */
-const OPERATORS = /\b(?:osaka-metro|sapporo-subway|nagoya-subway|kyoto-subway|tokyo-metro)\b/g;
+const OPERATORS = /(?:osaka|sapporo|nagoya|kyoto|tokyo)[- ]?(?:metro|subway)|minatomirai/g;
 
 describe('board sources know no place', () => {
   const terms = new Set(
@@ -36,6 +57,15 @@ describe('board sources know no place', () => {
     expect(text).not.toMatch(/\b(?:1[2-4]\d|15[0-3])\.\d{3,}\b/);
   });
 });
+
+/** Boards whose approach display no photograph shows: they keep their normal rows. */
+const NO_APPROACH_PHOTOGRAPH = new Set([
+  'minatomirai-left',
+  'minatomirai-right',
+  'nagoya-subway',
+  'meitetsu',
+  'sapporo-subway',
+]);
 
 function texts(items: readonly SignItem[]): string[] {
   return items.flatMap((item) => {
@@ -62,6 +92,9 @@ function recorder() {
     stroke: () => undefined,
     ellipse: () => undefined,
     roundRect: () => undefined,
+    save: () => undefined,
+    restore: () => undefined,
+    translate: () => undefined,
     moveTo: () => undefined,
     lineTo: () => undefined,
     createLinearGradient: () => ({ addColorStop: () => undefined }),
@@ -87,8 +120,9 @@ describe.each(Object.values(BOARD_LAYOUTS).map((l) => [l.id, l] as const))('%s',
     }
   });
 
-  it('tells an approaching train from the others', () => {
-    expect(layout.panels.some((p) => panelInputs(p).phase)).toBe(true);
+  it('tells an approaching train from the others, where a photograph shows how', () => {
+    const reacts = layout.panels.some((p) => panelInputs(p).phase);
+    expect(reacts).toBe(!NO_APPROACH_PHOTOGRAPH.has(id));
   });
 
   it('shows no dash when all its content is known', () => {
@@ -129,6 +163,33 @@ describe.each(Object.values(BOARD_LAYOUTS).map((l) => [l.id, l] as const))('%s',
   });
 });
 
+describe.each(Object.values(NAME_SIGN_LAYOUTS).map((l) => [l.id, l] as const))(
+  'name sign %s',
+  (id, { panel }) => {
+    const fields = NAME_SIGNS[id] as NameSignFields;
+    const say = (content: NameSignFields) => {
+      const { said, context } = recorder();
+      paintPanel(context, panel, content, { language: 'ja', phase: 'idle', elapsedS: 0 });
+      return said;
+    };
+
+    it('names the station and both neighbours, with no dash', () => {
+      const said = say(fields).join(' ');
+      expect(said).not.toContain('—');
+      for (const place of [fields, fields.left, fields.right]) {
+        const names = [place?.name.ja, place?.name.en, place?.reading, place?.nameCapitals];
+        expect(names.some((n) => n && said.includes(n))).toBe(true);
+      }
+    });
+
+    it('leaves out the neighbour at the end of a line and points either way', () => {
+      const { left: _, code: __, ...end } = fields;
+      expect(say(end).join('')).not.toContain('—');
+      expect(say({ ...fields, towards: 'left' }).join('')).not.toContain('—');
+    });
+  },
+);
+
 describe('sign content', () => {
   const panel: SignPanel = {
     id: 'p',
@@ -155,6 +216,41 @@ describe('sign content', () => {
     const at = (elapsedS: number) => stateKey(inputs, { language: 'ja', phase: 'idle', elapsedS });
     expect(at(0)).toBe(at(1.9));
     expect(at(1.9)).not.toBe(at(2));
+  });
+});
+
+describe('clock hands', () => {
+  it('point to the time and stay away while it is unknown', () => {
+    const tips: [number, number][] = [];
+    const { context } = recorder();
+    const c = { ...context, lineTo: (x: number, y: number) => tips.push([x, y]) };
+    const clock: SignPanel = {
+      id: 'c',
+      kind: 'print',
+      px: [100, 100],
+      background: '#ffffff',
+      items: [
+        {
+          kind: 'hands',
+          time: 'clock',
+          x: 50,
+          y: 50,
+          hour: [20, 4],
+          minute: [40, 2],
+          stroke: '#000000',
+        },
+      ],
+    };
+    const at = (time: string): object => ({ clock: time });
+    const state = { language: 'ja', phase: 'idle', elapsedS: 0 } as const;
+    paintPanel(c as unknown as CanvasRenderingContext2D, clock, at('9:00'), state);
+    expect(tips.map((t) => t.map(Math.round))).toEqual([
+      [30, 50],
+      [50, 10],
+    ]);
+    paintPanel(c as unknown as CanvasRenderingContext2D, clock, {}, state);
+    expect(tips).toHaveLength(2);
+    expect(contentKey(panelInputs(clock), at('9:05'))).toBe('9:05');
   });
 });
 
@@ -194,6 +290,155 @@ describe('dot glyphs', () => {
   });
 });
 
+describe.each(Object.values(GUIDE_SIGN_LAYOUTS).map((l) => [l.id, l] as const))(
+  'guide sign %s',
+  (id, layout) => {
+    const fields = GUIDE_SIGNS[id] as GuideSignFields;
+
+    it('has concrete exit names, zero dashes, zero banned wording, and fits panel bounds', () => {
+      expect(fields).toBeDefined();
+      expect(fields.exits.length).toBeGreaterThan(0);
+      const { said, context } = recorder();
+      paintPanel(context, layout.panel, fields, { language: 'ja', phase: 'idle', elapsedS: 0 });
+      const joined = said.join(' ');
+      expect(joined).not.toContain('—');
+      expect(joined).not.toMatch(/now stopping/i);
+      expect(joined).not.toMatch(/停車致します/);
+      for (const exit of fields.exits) {
+        expect(joined).toContain(exit.ja);
+      }
+      for (const item of layout.panel.items) {
+        if (item.kind === 'rect') {
+          expect(item.x).toBeGreaterThanOrEqual(0);
+          expect(item.x + item.w).toBeLessThanOrEqual(layout.panel.px[0]);
+          expect(item.y).toBeGreaterThanOrEqual(0);
+          expect(item.y + item.h).toBeLessThanOrEqual(layout.panel.px[1]);
+        }
+      }
+    });
+
+    it('omits optional fields cleanly without dashes', () => {
+      const minimal: GuideSignFields = {
+        exits: [{ ja: fields.exits[0]?.ja ?? 'A', en: fields.exits[0]?.en ?? 'A' }],
+        transfers: [],
+      };
+      const { said, context } = recorder();
+      paintPanel(context, layout.panel, minimal, { language: 'ja', phase: 'idle', elapsedS: 0 });
+      expect(said.join(' ')).not.toContain('—');
+    });
+  },
+);
+
+describe('dynamic station facilities', () => {
+  it('uses self-lit backlit acrylic material without calling lit() for JR East name/guide signs', () => {
+    expect(jrEastNameSign.materialMode).toBe('backlit-acrylic');
+    expect(jrEastGuideSign.materialMode).toBe('backlit-acrylic');
+    const registry = new GpuResourceRegistry();
+    const lit = vi.fn((m: THREE.MeshStandardMaterial) => m);
+    const tex = new THREE.CanvasTexture({} as HTMLCanvasElement);
+    const mat = createSignFaceMaterial(registry, jrEastNameSign, tex, lit);
+    expect(lit).not.toHaveBeenCalled();
+    expect(mat.color.getHex()).toBe(0x000000);
+    expect(mat.emissiveMap).toBe(tex);
+    expect(mat.roughness).toBe(1.0);
+    expect(mat.metalness).toBe(0.0);
+    expect(mat.envMapIntensity).toBe(0.0);
+  });
+
+  it('drives boarding lamp bars with 5-colour and 4-colour palettes and skips unchanged updates', () => {
+    expect(FIVE_COLOR_BOARDING_LAMPS.map((l) => l.id)).toEqual([
+      'blue',
+      'green',
+      'aqua',
+      'yellow',
+      'purple',
+    ]);
+    expect(FOUR_COLOR_BOARDING_LAMPS.map((l) => l.id)).toEqual(['blue', 'green', 'aqua', 'yellow']);
+    const registry = new GpuResourceRegistry();
+    const bar = new BoardingLampBar(registry, FIVE_COLOR_BOARDING_LAMPS, (m) => m);
+    expect(bar.body().children.length).toBe(6);
+    expect(bar.update({ phase: 'idle', activeLampId: null, elapsedS: 0 })).toBe(true);
+    expect(bar.update({ phase: 'idle', activeLampId: null, elapsedS: 0.2 })).toBe(false);
+    expect(bar.update({ phase: 'approaching', activeLampId: 'green', elapsedS: 0 })).toBe(true);
+    expect(bar.update({ phase: 'approaching', activeLampId: 'green', elapsedS: 0.2 })).toBe(false);
+    expect(bar.update({ phase: 'approaching', activeLampId: 'green', elapsedS: 0.55 })).toBe(true);
+    bar.dispose();
+    expect(registry.getCounts()).toMatchObject({ geometries: 0 });
+  });
+
+  it('computes honest platform screen door state and synchronises clock + lamps + doors together', () => {
+    expect(
+      computePlatformDoorState({ installed: false, trainId: 'T1', phase: 'dwelling', progress: 1 }),
+    ).toEqual({ status: 'closed', progress: 0, installed: false, syncedTrainId: null });
+    expect(
+      computePlatformDoorState({
+        installed: null,
+        trainId: 'T1',
+        phase: 'dwelling',
+        progress: 0.5,
+      }),
+    ).toEqual({ status: 'closed', progress: 0, installed: null, syncedTrainId: null });
+    expect(
+      computePlatformDoorState({
+        installed: true,
+        trainId: 'T1',
+        phase: 'dwelling',
+        progress: 0.4,
+      }),
+    ).toEqual({ status: 'opening', progress: 0.4, installed: true, syncedTrainId: 'T1' });
+    expect(
+      computePlatformDoorState({
+        installed: true,
+        trainId: 'T1',
+        phase: 'dwelling',
+        progress: 0.4,
+        closing: true,
+      }),
+    ).toEqual({ status: 'closing', progress: 0.4, installed: true, syncedTrainId: 'T1' });
+    expect(
+      computePlatformDoorState({
+        installed: true,
+        trainId: 'T1',
+        phase: 'dwelling',
+        progress: 1.4,
+      }),
+    ).toEqual({ status: 'open', progress: 1, installed: true, syncedTrainId: 'T1' });
+
+    const clock = {
+      root: new THREE.Group(),
+      hour: new THREE.Object3D(),
+      minute: new THREE.Object3D(),
+      second: new THREE.Object3D(),
+    };
+    updateAnalogClockHands(clock, 12.5);
+    expect(clock.minute.rotation.z).toBeCloseTo(-Math.PI, 4);
+    expect(formatPlatformClock(12.5)).toBe('12:30');
+
+    let seenDoor = '';
+    const synced = syncStationFacilities(
+      {
+        trainId: 'DEMO-1',
+        hour: 9.25,
+        elapsedS: 1,
+        phase: 'dwelling',
+        activeLampId: 'blue',
+        platformDoorsInstalled: true,
+        doorProgress: 1,
+      },
+      {
+        clock,
+        doors: {
+          applyDoorState: (s) => {
+            seenDoor = `${s.status}:${s.progress}:${s.syncedTrainId}`;
+          },
+        },
+      },
+    );
+    expect(synced.clockTime).toBe('09:15');
+    expect(seenDoor).toBe('open:1:DEMO-1');
+  });
+});
+
 describe('station boards', () => {
   beforeEach(() => {
     vi.stubGlobal('document', stubDocument());
@@ -212,9 +457,30 @@ describe('station boards', () => {
       board.update(0.016, { ...content });
       expect(board.redraws).toBe(layout.panels.length);
       board.update(0.016, { ...content, phase: 'approaching' });
-      expect(board.redraws).toBe(layout.panels.length + 1);
+      const reacts = layout.panels.filter((p) => panelInputs(p).phase).length;
+      expect(board.redraws).toBe(layout.panels.length + reacts);
       expect(board.faces().children).toHaveLength(2);
       board.dispose();
+    }
+    expect(registry.getCounts()).toMatchObject({ geometries: 0, textures: 0 });
+  });
+
+  it('does zero redraws when 16 simultaneous boards receive unchanged frames', () => {
+    const registry = new GpuResourceRegistry();
+    const pool = Array.from({ length: 16 }, (_, i) => {
+      const sample = BOARDS[i % BOARDS.length] as (typeof BOARDS)[number];
+      const fields: BoardFields = { ...sample.fields, phase: 'idle' };
+      return { board: new StationBoard(registry, sample.layout, fields, (m) => m), fields };
+    });
+    const base = pool.reduce((sum, x) => sum + x.board.redraws, 0);
+    for (let frame = 0; frame < 60; frame += 1) {
+      for (const item of pool) {
+        item.board.update(0.016, item.fields);
+      }
+    }
+    expect(pool.reduce((sum, x) => sum + x.board.redraws, 0)).toBe(base);
+    for (const item of pool) {
+      item.board.dispose();
     }
     expect(registry.getCounts()).toMatchObject({ geometries: 0, textures: 0 });
   });

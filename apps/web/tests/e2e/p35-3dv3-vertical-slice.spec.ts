@@ -292,6 +292,7 @@ test('enters Shinjuku station from the world, comes back to the train, then to t
   await waitForReady(page);
   await page.locator('[data-world-3d-sun="night"]').click();
   await page.locator('[data-rail-3d-enter-shinjuku="14"]').click();
+  await expect(page.locator('[data-station-exit-fullscreen]')).toBeVisible();
   await expect(page.locator('[data-station-explorer]')).toHaveAttribute('data-active-level', '');
   await expect(page.locator('[data-station-details] h3')).toContainText('13');
   await expect(page.locator('canvas[data-rail-3d-canvas]')).toHaveCount(0);
@@ -300,6 +301,21 @@ test('enters Shinjuku station from the world, comes back to the train, then to t
   const back = await snapshot(page);
   expect(back).toMatchObject({ viewMode: 'platform_walk', nearestHubId: 'shinjuku' });
   expect(back.localHour).toBeCloseTo(19.5, 0);
+
+  // Two-stage stair approach: approaching Shinjuku stairs shows a restrained prompt without kicking
+  // the user out; pressing E enters fullscreen Shinjuku station 3D.
+  const approached = await page.evaluate(() => {
+    const qa = Reflect.get(window, '__SENKIRO_3D_V3_QA__') as World3dQaHook;
+    return qa.approachStair('shinjuku');
+  });
+  expect(approached).toBe(true);
+  await expect(page.locator('[data-world-3d-stair-prompt="shinjuku"]')).toBeVisible();
+  await expect(overlay(page)).toBeVisible();
+  await page.keyboard.press('e');
+  await expect(page.locator('[data-station-exit-fullscreen]')).toBeVisible();
+  await page.locator('[data-station-enter-world]').click();
+  await waitForWorld(page);
+
   await page.locator('[data-rail-3d-exit="atlas"]').click();
   await expect(overlay(page)).toHaveCount(0);
   await waitForMap(page);

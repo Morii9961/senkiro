@@ -4,7 +4,7 @@ import { type ReactNode, Suspense } from 'react';
 import { useAppSearch, useMessages, useUpdateSearch } from '../app/hooks.ts';
 import { atlasLineAtHub } from '../data/hub-lines.ts';
 import { getHub } from '../data/hubs.ts';
-import { SHINJUKU_PLATFORM_13_14_ID } from '../features/rail-3d/coverage-ids.ts';
+import { hasHubWorldBridge, isHubWorldTrackPlace } from '../features/rail-3d/coverage-ids.ts';
 import { lazyWithPreload } from '../features/rail-3d/lazy-preload.ts';
 import { useRail3dStore } from '../features/rail-3d/rail-3d-store.ts';
 import { SlotBoundary, useShellSlots } from '../slots/slots.tsx';
@@ -12,17 +12,15 @@ import { useShellUi } from '../state/ui-store.ts';
 import styles from './HubPanel.module.css';
 
 /**
- * The Shinjuku Track 14 bridge and the Atlas return snapshot are separate chunks, fetched
- * right after the entry chunk (P3.5-3D-V2-W0-S2, CR-1: the merged entry must stay under
+ * The data-driven hub ↔ 3D real-world bridge and the Atlas return snapshot are separate chunks,
+ * fetched right after the entry chunk (P3.5-3D-V2-W0-S2, CR-1: the merged entry must stay under
  * 200 KiB gzip). Once fetched, the bridge renders on the first pass.
  */
-const shinjukuTrackBridge = lazyWithPreload(() =>
-  import('../features/rail-3d/ShinjukuTrackBridge.tsx').then(
-    (module) => module.ShinjukuTrackBridge,
-  ),
+const hubWorldBridge = lazyWithPreload(() =>
+  import('../features/rail-3d/HubWorldBridge.tsx').then((module) => module.HubWorldBridge),
 );
-void shinjukuTrackBridge.preload();
-const ShinjukuTrackBridge = shinjukuTrackBridge.Component;
+void hubWorldBridge.preload();
+const HubWorldBridge = hubWorldBridge.Component;
 const loadReturnSnapshot = () => import('../features/rail-3d/return-snapshot.ts');
 
 export interface HubPanelProps {
@@ -82,8 +80,7 @@ export function HubPanel({ container }: HubPanelProps) {
           onSelectionChange={(selection) =>
             update({
               selection: selection ?? undefined,
-              trackNumber:
-                selection === SHINJUKU_PLATFORM_13_14_ID ? search.trackNumber : undefined,
+              trackNumber: isHubWorldTrackPlace(hub.id, selection) ? search.trackNumber : undefined,
             })
           }
           onStepFreeChange={(stepFree) => update({ stepFree: stepFree ? true : undefined })}
@@ -112,7 +109,7 @@ export function HubPanel({ container }: HubPanelProps) {
       open
       onOpenChange={(open) => {
         if (!open) {
-          if (hub.id === 'shinjuku' && useRail3dStore.getState().returnSnapshot !== null) {
+          if (hasHubWorldBridge(hub.id) && useRail3dStore.getState().returnSnapshot !== null) {
             // A stored snapshot means the corridor or the bridge ran, so this chunk is
             // normally in already and the restore follows within the same task's microtasks.
             void loadReturnSnapshot().then(({ restoreAtlasSnapshot }) =>
@@ -147,9 +144,9 @@ export function HubPanel({ container }: HubPanelProps) {
       <p className={styles.status} data-status={hub.status} data-connected={connected}>
         {statusText}
       </p>
-      {hub.id === 'shinjuku' ? (
+      {hasHubWorldBridge(hub.id) ? (
         <Suspense fallback={null}>
-          <ShinjukuTrackBridge />
+          <HubWorldBridge />
         </Suspense>
       ) : null}
       <div

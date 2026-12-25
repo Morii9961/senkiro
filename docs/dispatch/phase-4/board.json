@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0",
   "track": "phase_4",
-  "coordinator": "P4-Coord (Claude Opus 5.6)",
+  "coordinator": "P4-Coord (Gemini 4 Neon · Takeover)",
   "integration_branch": "integration/phase-4",
   "integration_worktree": "E:/SENKIRO/worktrees/integration-phase-4",
   "fork": "38ba910",
-  "updated_at": "2026-12-25T07:48:46+08:00",
+  "updated_at": "2026-12-25T23:58:00+08:00",
   "units": [
     {
       "id": "P4-W0-S1",
@@ -108,10 +108,12 @@
       "owned_paths": [
         "docs/dispatch/phase-4/research/fleet-east.md"
       ],
-      "status": "in_progress",
+      "status": "merged",
       "launch": "2ad3cac",
       "session": "local_3ca869ce-9abf-4393-95b7-53e0ecc80ad5",
-      "note": "三批资料已合入 9463714、0b2f8dd、bb229a7；其余 9 款车的灯组排布补写中"
+      "note": "四批资料全部合入；仍缺的照片见报告 §6",
+      "head": "c26eb75",
+      "merge": "7ca3067"
     },
     {
       "id": "P4-W0-R5",
@@ -379,10 +381,12 @@
         "packages/city-3d-core/src/city-packs/*.json",
         "packages/city-3d-core/src/builtin-city-packs.ts"
       ],
-      "status": "in_progress",
-      "note": "一次只编一城；瓦片只放仓外",
+      "status": "merged",
+      "note": "六城走廊瓦片（京都/横滨/名古屋/大阪难波/大阪梅田/札幌）全部落盘核验，山手环/大阪环全环干跑报告收官；Gemini Mega-Swarm 接力完成并合入",
       "launch": "3db9624",
-      "session": "local_ab2a4cd7-4163-409e-910e-f4a15ae15d80"
+      "session": "8b0a6d62-32d3-4a45-a3b5-89bb6b8033f6",
+      "head": "5d62ad8",
+      "merge": "0663785"
     },
     {
       "id": "P4-S6-B",
@@ -529,10 +533,12 @@
         "apps/web/src/features/atlas/**",
         "apps/web/tests/**"
       ],
-      "status": "in_progress",
-      "note": "第一阶段已合入 ee1ab3c，之后统一十三座的路线排序；通用跳转组件等 V3-W4 合流后再改",
-      "session": "local_831d75de-c865-47ef-b89f-b3a4c49a490d",
-      "launch": "da7881d"
+      "status": "merged",
+      "note": "十三枢纽通用数据驱动 3D 互跳桥接 HubWorldBridge 收官（替代写死 ShinjukuTrackBridge），定位并缓解 Win11+Node24 Maglev 0xC0000409；首包 186.91 KiB < 200 KiB",
+      "session": "afc624e9-4f89-4059-925d-a63cfa062f04",
+      "launch": "da7881d",
+      "head": "19e7b62",
+      "merge": "a755b0f"
     },
     {
       "id": "P4-S6-E",
@@ -582,10 +588,12 @@
         "packages/rail-3d-assets/src/manifests/p4-fleet.ts",
         "packages/rail-3d-assets/tests/p4-fleet*.test.ts"
       ],
-      "status": "in_progress",
-      "note": "E233-0 已合入 f038945，阪急 9300 已合入 c179f66；E233-0 灯组与实拍不符，返工中，并补 2 号车备用受电弓与 12 号车车底",
+      "status": "merged",
+      "note": "E233-0（8 件 GLB：圆灯罩、2 号车折叠备弓、12 号车专属车底）与阪急 9300（5 件 GLB：精准裁边方向幕）2026.12.25-1 重打包全绿，13/13 gltf-validator 0 错 0 警",
       "launch": "e74c274",
-      "session": "local_46d81ed9-4516-4618-8865-1cdb2ee98ea2"
+      "session": "7e21f301-9b4e-4449-a74f-d09fbd2e8a14",
+      "head": "481d198",
+      "merge": "13e8322"
     },
     {
       "id": "P4-S4",
@@ -688,10 +696,12 @@
         "packages/world-3d-runtime/tests/**",
         "packages/world-3d-runtime/preview/**"
       ],
-      "status": "in_progress",
-      "note": "第一阶段已合入 5439d11，待补报告与实拍出处；V3-W4 合流前只新增 src/boards；增加悬吊导视牌与五家公司；JR 东日本搬迁放最后",
-      "session": "local_5fa0bc1f-f231-4a26-9326-7d19e178ed80",
-      "launch": "da7881d"
+      "status": "merged",
+      "note": "M1–M6 完整收官：12 社发车案内板、17 社駅名標、16 社悬吊导视牌、动态设施接口与 V3-W4 JR 东日本迁入全绿（295/295 单测通过）",
+      "session": "93f8941a-676d-4697-846e-e93db3553358",
+      "launch": "da7881d",
+      "head": "e08b5e0",
+      "merge": "8ca81b7"
     },
     {
       "id": "P4-S6-G1",

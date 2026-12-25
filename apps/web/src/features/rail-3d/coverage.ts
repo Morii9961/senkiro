@@ -5,7 +5,15 @@
  * `@senkiro/rail-3d-core`, and `@senkiro/data-tokyo-3d` so the 2D Atlas entry chunk stays
  * well under the 200 KiB gzip budget.
  */
-import type { AppRegion, CorridorCoverageEntry, Locale, SkId } from '@senkiro/contracts';
+import type {
+  AppHub,
+  AppRegion,
+  CorridorCoverageEntry,
+  Locale,
+  RailSceneCamera,
+  SkId,
+} from '@senkiro/contracts';
+import type { SearchPatch } from '../../app/search.ts';
 import {
   SHIN_OKUBO_STATION_ID,
   SHINJUKU_PLATFORM_13_14_ID,
@@ -166,16 +174,136 @@ export const TOKYO_SANDBOX_HUBS: readonly TokyoSandboxHubMeta[] = Object.freeze(
   { id: 'shinagawa', code: 'JY25', label: { 'zh-CN': '品川', ja: '品川', en: 'Shinagawa' } },
 ]);
 
+export interface HubWorldBridgePlace {
+  readonly placeId: SkId<'place'>;
+  readonly label: Readonly<Record<Locale, string>>;
+  /** Camera preset passed when jumping from this place into the 3D world (omit for default). */
+  readonly camera?: RailSceneCamera;
+  /** Whether selecting this place preserves the URL `trackNumber`. */
+  readonly keepsTrackNumber?: boolean;
+}
+
+export interface HubWorldBridgeEntry {
+  readonly hub: AppHub;
+  readonly region: AppRegion;
+  readonly corridor: string;
+  readonly sceneVersion: string;
+  /** Fallback place ID for the fullscreen header button when no eligible place is selected. */
+  readonly defaultPlatformPlaceId: SkId<'place'>;
+  readonly platforms: readonly HubWorldBridgePlace[];
+  readonly exits: readonly VerifiedShinjukuStreetExit[];
+  readonly excludedPlaceIds: ReadonlySet<string>;
+}
+
+export type HubWorldBridgeTarget =
+  | {
+      readonly bridge: HubWorldBridgeEntry;
+      readonly kind: 'platform';
+      readonly place: HubWorldBridgePlace;
+    }
+  | {
+      readonly bridge: HubWorldBridgeEntry;
+      readonly kind: 'exit';
+      readonly exit: VerifiedShinjukuStreetExit;
+    };
+
+/**
+ * Single data-driven registry of hub ↔ 3D real-world platform/exit bridges.
+ * Adding a new hub in P4-S6-B requires only an entry here and its key in
+ * `HUB_WORLD_BRIDGE_TRACK_PLACES` (`coverage-ids.ts`). Unlisted hubs stay completely silent.
+ */
+export const HUB_WORLD_BRIDGES: Readonly<Partial<Record<AppHub, HubWorldBridgeEntry>>> =
+  Object.freeze({
+    shinjuku: Object.freeze({
+      hub: 'shinjuku',
+      region: 'kanto',
+      corridor: TOKYO_CORE_SANDBOX_CORRIDOR_ID,
+      sceneVersion: TOKYO_CORE_SANDBOX_SCENE_VERSION,
+      defaultPlatformPlaceId: SHINJUKU_PLATFORM_13_14_ID,
+      platforms: Object.freeze([
+        Object.freeze({
+          placeId: SHINJUKU_PLATFORM_13_14_ID,
+          label: Object.freeze({
+            'zh-CN': 'JR 13·14 号站台',
+            ja: 'JR 13・14 番線ホーム',
+            en: 'JR Tracks 13·14 platform',
+          }),
+          camera: 'platform_side' as const,
+          keepsTrackNumber: true,
+        }),
+      ]),
+      exits: VERIFIED_SHINJUKU_STREET_EXITS,
+      excludedPlaceIds: EXCLUDED_SHINJUKU_UNDERGROUND_MALLS,
+    }),
+  });
+
+/** Look up the 3D real-world bridge entry for a hub, or `null` if none is published. */
+export function getHubWorldBridge(hub: AppHub | undefined): HubWorldBridgeEntry | null {
+  if (hub === undefined) {
+    return null;
+  }
+  return HUB_WORLD_BRIDGES[hub] ?? null;
+}
+
+/** Resolve a selected place inside a hub to its registered 3D world bridge target, or `null`. */
+export function resolveHubWorldBridgeTarget(
+  hub: AppHub | undefined,
+  selection: string | null | undefined,
+): HubWorldBridgeTarget | null {
+  const bridge = getHubWorldBridge(hub);
+  if (bridge === null || !selection || bridge.excludedPlaceIds.has(selection)) {
+    return null;
+  }
+  const place = bridge.platforms.find((entry) => entry.placeId === selection);
+  if (place !== undefined) {
+    return { bridge, kind: 'platform', place };
+  }
+  const exit = bridge.exits.find(
+    (entry) => entry.placeId === selection || entry.streetLevelPlaceId === selection,
+  );
+  if (exit !== undefined) {
+    return { bridge, kind: 'exit', exit };
+  }
+  return null;
+}
+
+/** Whether a place inside `hub` can directly jump into the 3D world under the current step-free mode. */
+export function isHubPlaceEligibleForWorld(
+  hub: AppHub | undefined,
+  placeId: string | null | undefined,
+  stepFree: boolean,
+): boolean {
+  const target = resolveHubWorldBridgeTarget(hub, placeId);
+  if (target === null) {
+    return false;
+  }
+  if (target.kind === 'platform') {
+    return true;
+  }
+  return !(stepFree && !target.exit.eligibleForStepFreeMode);
+}
+
+/** Build the URL search patch that enters the 3D real-world view for a resolved bridge target. */
+export function buildHubWorldSearchPatch(target: HubWorldBridgeTarget): SearchPatch {
+  return {
+    region: target.bridge.region,
+    module: 'atlas',
+    corridor: target.bridge.corridor,
+    sceneVersion: target.bridge.sceneVersion,
+    camera: target.kind === 'platform' ? target.place.camera : undefined,
+    hub: undefined,
+    level: undefined,
+    selection: undefined,
+    hubFrom: undefined,
+    hubTo: undefined,
+    trackNumber: undefined,
+  };
+}
+
 /** Look up a verified Shinjuku street exit anchor by selection ID. */
 export function getVerifiedShinjukuExit(
   selection: string | null | undefined,
 ): VerifiedShinjukuStreetExit | null {
-  if (!selection || EXCLUDED_SHINJUKU_UNDERGROUND_MALLS.has(selection)) {
-    return null;
-  }
-  return (
-    VERIFIED_SHINJUKU_STREET_EXITS.find(
-      (exit) => exit.placeId === selection || exit.streetLevelPlaceId === selection,
-    ) ?? null
-  );
+  const target = resolveHubWorldBridgeTarget('shinjuku', selection);
+  return target?.kind === 'exit' ? target.exit : null;
 }
