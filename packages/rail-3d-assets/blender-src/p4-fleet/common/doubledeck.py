@@ -117,7 +117,7 @@ def curved_side(m, glass, deck, s, side):
         vs = [-gh / 2 + gr * (1 - cos(i * pi / 12)) for i in range(7)]
         vs += [-gh / 2 + gr + (gh - 2 * gr) * i / 8 for i in range(1, 8)] + [-v for v in vs[::-1]]
         half = [gw / 2 - gr + max(0, gr ** 2 - max(0, abs(v) - gh / 2 + gr) ** 2) ** .5 for v in vs]
-        glass.strip("train_glass", [P(x - q, mid + v, .007) for v, q in zip(vs, half)],
+        glass.strip(spec.get("tint", "train_glass"), [P(x - q, mid + v, .007) for v, q in zip(vs, half)],
                     [P(x + q, mid + v, .007) for v, q in zip(vs, half)])
         if p.get("mullion"):
             rows = [mid - h / 2 + .02 + (h - .04) * i / 8 for i in range(9)]
@@ -243,13 +243,19 @@ def well(m, deck):
     # Lower corners of the side elevation are rounded off; the end plates follow the same arc.
     arc = [(r - r * cos(i * pi / 24), low + r - r * sin(i * pi / 24)) for i in range(13)]
     edge = [(0, top), (0, (top + low + r) / 2)] + arc
+    shape, sheet_k, turn = k.get("shape"), k.get("material", "dull"), low + r
+    if shape:
+        # Freely drawn end of the side elevation, [inset, y] from the straight part down to the rail side.
+        arc = [(q.x, q.y) for q in rounded([(u, y, 0) for u, y in shape], k.get("shapeR", .08), 6)]
+        edge, r, turn = [(shape[0][0], top)] + arc, arc[-1][0], arc[0][1]
     left, right = [(a + u, y) for u, y in edge], [(b - u, y) for u, y in edge]
     for s in BOTH:
         start = len(m.faces)
-        for y0, y1 in ((top, top - .03), (top - .03, low + r)):
-            m.strip("dull", *[[(x, y, s * side(y)) for y in (y0, y1)] for x in (a, b)])
+        inset = edge[0][0]
+        for y0, y1 in ((top, top - .03), (top - .03, turn)):
+            m.strip(sheet_k, *[[(x, y, s * side(y)) for y in (y0, y1)] for x in (a + inset, b - inset)])
         for (u0, y0), (u1, y1) in zip(arc, arc[1:]):
-            m.face("dull", [(a + u0, y0, s * side(y0)), (b - u0, y0, s * side(y0)), (b - u1, y1, s * side(y1)), (a + u1, y1, s * side(y1))])
+            m.face(sheet_k, [(a + u0, y0, s * side(y0)), (b - u0, y0, s * side(y0)), (b - u1, y1, s * side(y1)), (a + u1, y1, s * side(y1))])
         m.face_out(start, s)
         m.box("seam", (a + b) / 2, top - .031, s * 1.4676, b - a, .004, .002)
         for i in range(1, 5):
@@ -259,8 +265,8 @@ def well(m, deck):
     for pts in (left, right):
         m.strip("skirt", *[[(x, y, s * side(y)) for x, y in pts] for s in BOTH])
     m.face("skirt", [(a + r, low, -foot), (b - r, low, -foot), (b - r, low, foot), (a + r, low, foot)])
-    # Recessed step panel on each end plate.
-    for x, d in ((a, -1), (b, 1)):
+    # Recessed step panel on each upright end plate.
+    for x, d in () if shape else ((a, -1), (b, 1)):
         for s in BOTH:
             m.box("seam", x + d * .002, .64, s * 1.16, .004, .30, .20, .001)
             m.box("skirt", x + d * .004, .64, s * 1.16, .004, .285, .185, .001)

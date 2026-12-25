@@ -1,5 +1,5 @@
 """Roof: walkways, gutter, antennas, air conditioners, pantographs."""
-from kit import BOTH, Batch, cos, outline, pi, rounded, sin, spline
+from kit import BOTH, Batch, V, cos, outline, pi, rounded, sin, spline
 
 
 def camber(car, z):
@@ -101,6 +101,29 @@ def signal_tube(m, car, x, z=0, h=.19):
         a = i * pi / 4
         m.rod("alloy", (x + .050 * cos(a), y + h + .02, z + .050 * sin(a)), (x + .050 * cos(a), y + h + .060, z + .050 * sin(a)), .013, 10)
     m.rod("graphite", (x, y + h + .02, z), (x, y + h + .085, z), .032, 20, .026)
+
+
+def antenna_mast(m, car, x, z=0, r=.04, h=.34, plate=.20, lift=.08, k="alloy"):
+    """Slim rod antenna on a round ground plate. plate is its radius, lift its height above the roof; 0 lays it on the roof."""
+    y = camber(car, z)
+    if lift:
+        m.rod("cast", (x, y - .01, z), (x, y + lift, z), r * 1.6, 28)
+    else:
+        m.rod("cast", (x, y - .01, z), (x, y + .012, z), plate, 44)
+        lift = .012
+    if lift > .012:
+        m.lathe("cast", (x, y + lift - .012, z), (0, 1, 0), [(0, plate), (.024, plate), (.030, plate - .008)], 44)
+    m.lathe(k, (x, y + lift + .012, z), (0, 1, 0), [(0, r * 1.7), (.018, r * 1.7), (.026, r * 1.05), (h - lift - .05, r), (h - lift - .020, r * .94), (h - lift - .012, r * .70)], 32)
+
+
+def ball_lamp(m, car, x, z=0, r=.038, h=.14, k="alloy"):
+    """Signal flare with a round head on a short post and a cross pin."""
+    y = camber(car, z)
+    m.rod("cast", (x, y - .01, z), (x, y + .022, z), r * 1.25, 24)
+    m.rod(k, (x, y + .02, z), (x, y + h, z), r * .72, 20)
+    m.lathe(k, (x, y + h - r, z), (0, 1, 0), [(r * (1 - cos(t)), max(.002, r * sin(t))) for t in (i * pi / 12 for i in range(13))], 24)
+    for d in BOTH:
+        m.rod("cast", (x + d * r * .9, y + h, z), (x + d * r * 1.5, y + h, z), r * .28, 12)
 
 
 def vent(m, car, x, z=0, r=.07):
@@ -276,7 +299,7 @@ def covers(car, spec):
 
 
 FITTINGS = {"cable": cable, "roofBox": roof_box, "insulator": insulators, "tank": tank, "antennaFin": antenna_fin, "antennaPod": antenna_pod, "conduit": conduit, "antennaDrum": antenna_drum,
-            "antennaDisc": antenna_disc, "flare": flare, "signalTube": signal_tube, "vent": vent, "arrester": arrester, "ventBox": vent_box, "grab": grab, "pad": pad}
+            "antennaDisc": antenna_disc, "antennaMast": antenna_mast, "ballLamp": ball_lamp, "flare": flare, "signalTube": signal_tube, "vent": vent, "arrester": arrester, "ventBox": vent_box, "grab": grab, "pad": pad}
 
 
 def fittings(m, car):
@@ -372,7 +395,7 @@ def hvac_split(car, spec):
         for a, b in spec["slots"]:
             for i in range(round((b - a) / .085)):
                 for j in range(2):
-                    m.box("rubber", a + .04 + i * .085, band - .035 - j * .032, s * (w - .011), .055, .014, .003, .001)
+                    m.box("rubber", a + .04 + i * .085, band - .035 - j * .032, s * (w + spec.get("slotZ", -.011)), .055, .014, .003, .001)
         for i in range(9):
             u = x0 + .1 + (x1 - x0 - .2) * i / 8
             m.box("alloy", u, y0 + .03, s * (w + .004), .07, .05, .03, .005)
@@ -577,8 +600,90 @@ def panto_single(car, spec):
     m.emit(spec.get("node", "pantograph_main"), (x, 3.58, 0))
 
 
+def panto_slim(car, spec):
+    """Light single-arm pantograph: insulators and arrester drum on a low roof plate, thin tapered arms.
+
+    pivot and knee are [x, y], head the X of the contact strips; plate [x0, x1]; insulators [[x, height], ...];
+    drum {x, z, r, h}; material of the arms. turn points it the other way.
+    """
+    m = Batch()
+    k, x, top = spec.get("material", "alloy"), spec["head"], spec["contact"]
+    (px, py), (kx, ky) = spec["pivot"], spec["knee"]
+    a, b = spec["plate"]
+    roof_y = camber(car, .62) - .01
+    deck = camber(car, 0) + .045
+    half = spec.get("half", .58)
+    m.box("roof", (a + b) / 2, deck - .014, 0, b - a, .028, 2 * half, .006)
+    for u in (a + .12, (a + b) / 2, b - .12):
+        for s in BOTH:
+            m.box("cast", u, (roof_y + deck) / 2, s * (half - .05), .10, max(.03, deck - roof_y), .05, .005)
+    # Base frame slung low between the insulators, its corner arms reaching up to their tops.
+    fy, rail = py - .035, half - .22
+    for u, h in spec["insulators"]:
+        for s in BOTH:
+            z, n = s * (half - .08), 3
+            m.lathe("insulator", (u, deck, z), (0, 1, 0), [(0, .045)] + [(.02 + (h - .05) * (i + t) / n, q) for i in range(n) for t, q in ((0, .030), (.15, .047), (.55, .047), (.75, .030))] + [(h - .02, .034)], 24)
+            m.rod("cast", (u, deck, z), (u, deck + .018, z), .052, 20)
+            m.rod("cast", (u, deck + h - .02, z), (u, deck + h, z), .036, 20)
+            m.tube(k, rounded([(u, fy, s * rail), (u, fy + .02, z - s * .075), (u, deck + h + .008, z - s * .055), (u, deck + h + .008, z + s * .02)], .03, 5), .015, 12)
+    us = [u for u, _ in spec["insulators"]]
+    lo, hi = min(us), max(us)
+    for s in BOTH:
+        z = s * rail
+        m.box(k, (lo + hi) / 2, fy, z, hi - lo + .10, .045, .05, .008, 3)
+        m.box("cast", px - .10, fy + .045, z * .55, .20, .05, .05, .008, 3)
+    for u in (lo, px, hi):
+        m.box(k, u, fy, 0, .055, .045, 2 * rail, .008, 3)
+    m.rod("cast", (px, py, -.24), (px, py, .24), .036, 24)
+    # Springs, damper and latch lying in the frame.
+    side = 1 if kx > px else -1
+    for s in BOTH:
+        m.rod("graphite", (px - side * .08, fy + .05, s * .20), (px - side * .42, fy + .05, s * .20), .032, 20)
+        m.rod("inox", (px - side * .42, fy + .05, s * .20), (px - side * .56, fy + .05, s * .20), .010, 12)
+    m.rod(k, (px + side * .06, fy + .04, -.09), (px + side * .40, fy + .10, -.07), .024, 16)
+    m.box("cast", lo + .05 if side > 0 else hi - .05, fy + .05, 0, .10, .07, .12, .010, 3)
+    # Lower arm, with the thrust rod pulling on a short lever behind the knee.
+    m.rod(k, (px, py, 0), (kx, ky, 0), .036, 24, .028)
+    lever = V((kx + side * .125, ky - .195, .06))
+    anchor = V((px + side * .80, fy + .02, .06))
+    m.rod(k, (kx, ky, .06), lever, .017, 14, .013)
+    m.rod("cast", anchor, lever, .011, 12)
+    m.rod("cast", (kx, ky, -.10), (kx, ky, .10), .030, 24)
+    m.tube(k, [(kx - side * .02 + .062 * cos(t), ky - .125 + .062 * sin(t), .02) for t in (i * pi / 10 for i in range(21))], .008, 8)
+    # Upper frame: two tubes that spread towards the head, and the balance rod.
+    hy = top - .125
+    for s in BOTH:
+        m.rod(k, (kx, ky, s * .07), (x, hy, s * .24), .019, 18, .015)
+        m.rod(k, (kx + (x - kx) * .5, ky + (hy - ky) * .5, 0), (kx + (x - kx) * .5, ky + (hy - ky) * .5, s * .155), .009, 10)
+    m.rod(k, (kx - side * .10, ky - .035, 0), (x + side * .06, hy - .03, 0), .008, 10)
+    m.rod(k, (x, hy, -.40), (x, hy, .40), .018, 18)
+    # Head: two strips in spring boxes, horns bent down at both ends.
+    for s in BOTH:
+        m.box(k, x, hy + .02, s * .40, .28, .028, .04, .008)
+        for u in (x - .126, x + .126):
+            m.rod("cast", (u, hy + .02, s * .40), (u, top - .035, s * .40), .016, 14)
+            m.box(k, u, hy + .05, s * .40, .05, .05, .06, .008, 3)
+    for u in (x - .126, x + .126):
+        m.box("graphite", u, top - .010, 0, .036, .020, 1.10, .005, 3)
+        m.box(k, u, top - .029, 0, .042, .018, 1.16, .005, 3)
+        for s in BOTH:
+            m.tube(k, spline([(u, top - .026, s * .56), (u, top - .034, s * .66), (u, top - .085, s * .78), (u, top - .20, s * .87), (u, top - .36, s * .905)], 5), .010, 10)
+    drum = spec.get("drum")
+    if drum:
+        # Lightning arrester in a white drum on the same plate.
+        r, h, z = drum["r"], drum["h"], drum.get("z", 0)
+        m.lathe("insulator", (drum["x"], deck, z), (0, 1, 0), [(0, r), (h - .02, r), (h - .006, r - .006), (h, r - .022)], 48)
+        m.rod("cast", (drum["x"], deck + h, z), (drum["x"], deck + h + .02, z), .03, 16)
+        m.rod("rubber", (drum["x"] - r * .3, deck + .07, z - r * .97), (drum["x"] - r * .3, deck + .07, z - r * 1.03), .03, 16)
+        m.tube("copper", rounded([(drum["x"], deck + h + .015, z), (drum["x"] - side * .16, deck + h + .02, z), (hi - .02 if side > 0 else lo + .02, fy + .05, z * .5)], .05, 5), .010, 8)
+    if spec.get("turn"):
+        m.verts = [(-u, -v, w) for u, v, w in m.verts]
+        x = -x
+    m.emit(spec.get("node", "pantograph_main"), (x, 3.58, 0))
+
+
 HVAC = {"arched": hvac_arched, "split": hvac_split, "domed": hvac_domed, "vault": hvac_vault}
-PANTO = {"twin": panto_twin, "single": panto_single}
+PANTO = {"twin": panto_twin, "single": panto_single, "slim": panto_slim}
 
 
 def equipment(car):
