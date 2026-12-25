@@ -22,6 +22,7 @@ interface DetailsProps {
   onFloor?: (() => void) | undefined;
   onFrom?: (() => void) | undefined;
   onTo?: (() => void) | undefined;
+  onEnterPlatform3d?: (() => void) | undefined;
   onNavigateExternalLine?: ((id: SkId<'line'>) => void) | undefined;
   /** Derived transfers from the selected platform (route search, schematic). */
   transfers?: readonly PlatformTransfer[] | undefined;
@@ -108,6 +109,7 @@ export function StationDetails({
   onFloor,
   onFrom,
   onTo,
+  onEnterPlatform3d,
   onNavigateExternalLine,
   transfers = [],
   onSelectFacility,
@@ -284,6 +286,16 @@ export function StationDetails({
         <p>{t(locale, 'selectHint')}</p>
       )}
       <div className={styles.detailActions}>
+        {onEnterPlatform3d && place ? (
+          <button
+            type="button"
+            className={styles.enterWorldAction}
+            data-station-details-enter-3d={place.id}
+            onClick={onEnterPlatform3d}
+          >
+            {t(locale, 'enterPlatform3d')}
+          </button>
+        ) : null}
         {onFrom ? (
           <button type="button" onClick={onFrom}>
             {t(locale, 'setStart')}

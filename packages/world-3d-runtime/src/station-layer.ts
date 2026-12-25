@@ -31,11 +31,11 @@ import {
   type StationStopPlan,
 } from './platform-plan.ts';
 import { type InstancePart, ProximityInstances } from './proximity-instances.ts';
-import type { AlignmentService } from './rail-alignment.ts';
+import type { AlignmentService, StationPlatformSignage } from './rail-alignment.ts';
 import { DETAIL_LAYER, MIRROR_CLASS, MIRROR_LAYER } from './reflection-buffers.ts';
 import { type BoardContent, boardContent } from './signage.ts';
 import { calmFarNormals, polishStone, reflectCanopyTubes } from './station-materials.ts';
-import { drawJrEastExitTransferSign, drawJrEastStationNameSign } from './station-signage-canvas.ts';
+import { drawExitTransferSign, drawStationNameSign } from './station-signage-canvas.ts';
 import {
   applyWorldLighting,
   type SwitchableGi,
@@ -79,6 +79,7 @@ export interface StationLayerOptions {
   readonly lighting: WorldLightingContext;
   readonly gi: SwitchableGi;
   readonly anisotropy?: number;
+  readonly stationSignage?: Readonly<Record<string, StationPlatformSignage>>;
 }
 
 export interface TrackApproach {
@@ -87,6 +88,16 @@ export interface TrackApproach {
   readonly phase: 'idle' | 'approaching' | 'dwelling' | 'departed';
   readonly distanceM: number | null;
   readonly dwellRemainingS: number | null;
+}
+
+export interface StairApproachZone {
+  readonly stationId: string;
+  /** Top entrance mouth of the stair/escalator well in scene coordinates. */
+  readonly mouthPosition: THREE.Vector3;
+  /** Center of the inner stairwell trigger zone (strictly inside guardrails). */
+  readonly innerCenter: THREE.Vector3;
+  readonly innerRadiusM: number;
+  readonly outerRadiusM: number;
 }
 
 interface BoardTrack {
@@ -300,6 +311,7 @@ export class StationLayer {
   readonly group = new THREE.Group();
   readonly walkable: readonly WalkableSurface[];
   readonly explorerSockets: readonly StationExplorerSocket[];
+  readonly stairZones: readonly StairApproachZone[];
   readonly probeAnchors: readonly StationCanopyProbeAnchor[];
   readonly occluders: readonly SunOccluder[];
   readonly #o: StationLayerOptions;
@@ -317,12 +329,14 @@ export class StationLayer {
     this.group.name = 'senk-stations';
     const walkable: WalkableSurface[] = [];
     const sockets: StationExplorerSocket[] = [];
+    const stairZones: StairApproachZone[] = [];
     const anchors: StationCanopyProbeAnchor[] = [];
     const occluders: SunOccluder[] = [];
     for (const run of options.runs) {
       const track = this.#track(run);
       run.bays.forEach((bay, i) => {
-        const m = bayMatrix(track, run, bay, false).elements;
+        const frame = bayMatrix(track, run, bay, false);
+        const m = frame.elements;
         walkable.push({
           id: `${run.platformId}:${i}`,
           centerX: m[12],
@@ -334,10 +348,21 @@ export class StationLayer {
           heightY: m[13],
         });
         if (i === run.stairBay) {
+          const zScale = bay.widthM / BAY_WIDTH_M;
+          const innerRadiusM = Math.min(1.2, Math.max(0.75, STAIR_OPEN_HALF_Z_M * zScale - 0.35));
+          const innerCenter = new THREE.Vector3(1.2, 0, 0).applyMatrix4(frame);
+          const mouthPosition = new THREE.Vector3(STAIR_OPEN_END_M, 0, 0).applyMatrix4(frame);
           sockets.push({
             stationId: run.anchorId,
-            position: new THREE.Vector3(m[12], m[13], m[14]),
-            radiusM: 3.2,
+            position: innerCenter,
+            radiusM: innerRadiusM,
+          });
+          stairZones.push({
+            stationId: run.anchorId,
+            mouthPosition,
+            innerCenter,
+            innerRadiusM,
+            outerRadiusM: 6.5,
           });
         }
       });
@@ -365,6 +390,7 @@ export class StationLayer {
     }
     this.walkable = walkable;
     this.explorerSockets = sockets;
+    this.stairZones = stairZones;
     this.probeAnchors = anchors;
     this.occluders = occluders;
   }
@@ -1230,8 +1256,9 @@ export class StationLayer {
       const at = this.#o.order.indexOf(run.anchorId);
       const near = (d: number) => this.#o.names.get(this.#o.order[at + d] ?? '') ?? null;
       const reverseDirection = run.trackId.includes('outer');
+      const spec = this.#o.stationSignage?.[run.anchorId] ?? null;
       const baseParams = {
-        anchorId: run.anchorId,
+        spec,
         lineColorHex: service.lineColorHex,
         fallbackName,
         fallbackCode: this.#o.stationCodes.get(run.anchorId) ?? null,
@@ -1242,10 +1269,10 @@ export class StationLayer {
       };
       // Each face points its arrow in the actual physical forward (+X) direction of the track.
       const frontTex = this.#o.registry.trackTexture(
-        drawJrEastStationNameSign({ ...baseParams, arrowDirection: 'right' }),
+        drawStationNameSign({ ...baseParams, arrowDirection: 'right' }),
       );
       const backTex = this.#o.registry.trackTexture(
-        drawJrEastStationNameSign({ ...baseParams, arrowDirection: 'left' }),
+        drawStationNameSign({ ...baseParams, arrowDirection: 'left' }),
       );
       const makeFaceMat = (texture: THREE.CanvasTexture) =>
         this.#lit(
@@ -1308,12 +1335,11 @@ export class StationLayer {
 
     for (const run of this.#o.runs) {
       const stair = run.bays[run.stairBay];
-      if (!stair) {
+      const spec = this.#o.stationSignage?.[run.anchorId];
+      if (!stair || !spec) {
         continue;
       }
-      const texture = this.#o.registry.trackTexture(
-        drawJrEastExitTransferSign(run.anchorId, anisotropy),
-      );
+      const texture = this.#o.registry.trackTexture(drawExitTransferSign(spec, anisotropy));
       const faceMat = this.#lit(
         new THREE.MeshStandardMaterial({
           map: texture,
@@ -1440,6 +1466,31 @@ export class StationLayer {
       (b) => b.track.anchorId === anchorId && b.track.trackId === trackId,
     );
     return board?.places[board.places.length >> 1] ?? null;
+  }
+
+  /** Standing spot ~4.0 m in front of a station's stair mouth, facing the stairs and exit sign. */
+  stairApproachSpot(
+    anchorId: string,
+    preferredTrackId?: string,
+  ): { readonly position: THREE.Vector3; readonly yawRad: number } | null {
+    const run =
+      (preferredTrackId
+        ? this.#o.runs.find((r) => r.anchorId === anchorId && r.trackId === preferredTrackId)
+        : undefined) ?? this.#o.runs.find((r) => r.anchorId === anchorId);
+    const stair = run?.bays[run.stairBay];
+    if (!run || !stair) {
+      return null;
+    }
+    const track = this.#track(run);
+    const frame = bayMatrix(track, run, stair, false);
+    const pos = new THREE.Vector3(STAIR_OPEN_END_M + 4.0, 0, 0).applyMatrix4(frame);
+    const mouth = new THREE.Vector3(STAIR_OPEN_END_M, 0, 0).applyMatrix4(frame);
+    const dx = mouth.x - pos.x;
+    const dz = mouth.z - pos.z;
+    return {
+      position: pos,
+      yawRad: Math.atan2(-dx, -dz),
+    };
   }
 
   dispose(): void {

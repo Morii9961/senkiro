@@ -114,6 +114,10 @@ export interface WorldSnapshot {
     readonly distanceM: number | null;
     readonly dwellRemainingS: number | null;
   };
+  readonly nearbyStair: {
+    readonly anchorId: string;
+    readonly distanceM: number;
+  } | null;
   readonly tilesResident: number;
   readonly tilesTotal: number;
   readonly buildings: number;
@@ -267,6 +271,8 @@ export class WorldRuntime {
   #triangles = 0;
   #ready = false;
   #tilesReady = false;
+  /** Remaining duration (s) of the gentle first-load camera settle (0 when reducedMotion). */
+  #introSettleS = 0;
   #running = false;
   #disposed = false;
   #width = 1;
@@ -543,6 +549,48 @@ export class WorldRuntime {
     this.#o.events?.onViewModeChange?.(this.#six.mode);
   }
 
+  /**
+   * Moves the platform walker to a standing spot ~4.0 m in front of the station's stair mouth
+   * (inside the outer prompt ring, outside the inner stairwell trigger), looking at the stairs.
+   */
+  approachStair(hubId: string): boolean {
+    const spot = this.#world.stations.stairApproachSpot(hubId, this.#world.trainTrackId);
+    if (!spot) {
+      return false;
+    }
+    this.#six.setMode('platform_walk', spot);
+    this.#o.events?.onViewModeChange?.(this.#six.mode);
+    return true;
+  }
+
+  /** Triggers station explorer entry when the platform walker is within an outer stair approach zone. */
+  enterNearbyStair(): boolean {
+    const near = this.#nearbyStair();
+    if (!near) {
+      return false;
+    }
+    this.#o.events?.onStationExplorer?.(near.anchorId);
+    return true;
+  }
+
+  #nearbyStair(): { readonly anchorId: string; readonly distanceM: number } | null {
+    if (this.#six.mode !== 'platform_walk') {
+      return null;
+    }
+    const eye = this.#six.camera.position;
+    let best: { readonly anchorId: string; readonly distanceM: number } | null = null;
+    for (const z of this.#world.stations.stairZones) {
+      if (Math.abs(eye.y - z.mouthPosition.y) > 4.5) {
+        continue;
+      }
+      const d = Math.hypot(eye.x - z.mouthPosition.x, eye.z - z.mouthPosition.z);
+      if (d <= z.outerRadiusM && (!best || d < best.distanceM)) {
+        best = { anchorId: z.stationId, distanceM: d };
+      }
+    }
+    return best;
+  }
+
   /** Painted car number, 1 to the length of the train. */
   selectCar(carNumber: number): void {
     const i = this.#world.train.indexOf(carNumber);
@@ -786,6 +834,12 @@ export class WorldRuntime {
       this.#chase.steer(this.#six.input, chased.matrix, this.#world.scenery, dt);
     }
     this.#six.update(dt, this.#cameraWorld());
+    if (this.#introSettleS > 0) {
+      this.#introSettleS = Math.max(0, this.#introSettleS - dt);
+      const t = this.#introSettleS / 0.85;
+      const ease = t * t * (3 - 2 * t);
+      camera.fov += ease * 4.5;
+    }
     if (this.#inspecting) {
       this.#placeInspection(this.#inspecting);
     }
@@ -910,6 +964,9 @@ export class WorldRuntime {
         this.#tilesReady = true;
       } else if (!this.#ready) {
         this.#ready = true;
+        if (!this.#o.reducedMotion) {
+          this.#introSettleS = 0.85;
+        }
         this.#o.events?.onProgress?.({ stage: 'ready', fraction: 1 });
       }
     }
@@ -1160,6 +1217,7 @@ export class WorldRuntime {
         distanceM: approach.distanceM,
         dwellRemainingS: approach.dwellRemainingS,
       },
+      nearbyStair: this.#nearbyStair(),
       ...city.stats(),
       fps: 1000 / this.#frameMs,
       frameMs: this.#frameMs,

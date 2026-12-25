@@ -3,10 +3,6 @@ import { atosBoardMessage } from '../src/departure-board.ts';
 import { drawMonthFlower, FLOWER_GRID, flowerOfMonth } from '../src/month-flowers.ts';
 import type { AlignmentService } from '../src/rail-alignment.ts';
 import { boardContent, trainSignState, UNKNOWN } from '../src/signage.ts';
-import {
-  JR_EAST_EXIT_TRANSFER_SPECS,
-  JR_EAST_STATION_SIGN_SPECS,
-} from '../src/station-signage-canvas.ts';
 import { FRONT_DIRECTION_LABEL_COLOR } from '../src/train-signs.ts';
 import { alignment } from './helpers.ts';
 
@@ -90,27 +86,29 @@ describe('departure boards', () => {
   it('calibrates E235 front Bound for / 方面 to light yellow-green and covers 4 JR East stations', () => {
     // Light yellow-green / Yamanote green (#b8e85c..#c8f06a)
     expect(FRONT_DIRECTION_LABEL_COLOR).toMatch(/^#[bc][0-9a-f][de][0-9a-f][56][0-9a-f]$/i);
-    expect(JR_EAST_STATION_SIGN_SPECS.shinjuku).toMatchObject({
+    expect(doc.stationSignage?.shinjuku).toMatchObject({
       threeLetterCode: 'SJK',
       lineCode: 'JY',
       stationNumber: '17',
       hiragana: 'しんじゅく',
       ko: '신주쿠',
-      tokyoYamanoteZone: true,
-      tokyoWardZone: true,
+      zoneBadges: [
+        { label: '山', filled: true },
+        { label: '区', filled: false },
+      ],
     });
-    expect(JR_EAST_STATION_SIGN_SPECS.shibuya).toMatchObject({
+    expect(doc.stationSignage?.shibuya).toMatchObject({
       threeLetterCode: 'SBY',
       lineCode: 'JY',
       stationNumber: '20',
     });
-    expect(JR_EAST_STATION_SIGN_SPECS.yoyogi?.threeLetterCode).toBeNull();
-    expect(JR_EAST_STATION_SIGN_SPECS.harajuku?.threeLetterCode).toBeNull();
+    expect(doc.stationSignage?.yoyogi?.threeLetterCode).toBeNull();
+    expect(doc.stationSignage?.harajuku?.threeLetterCode).toBeNull();
 
-    const shinjukuGuide = JR_EAST_EXIT_TRANSFER_SPECS.shinjuku;
+    const shinjukuGuide = doc.stationSignage?.shinjuku;
     expect(shinjukuGuide?.exits.map((e) => e.ja).join(' ')).toContain('南口');
     expect(shinjukuGuide?.exits.map((e) => e.ja).join(' ')).toContain('中央東口');
-    expect(shinjukuGuide?.jrTransfers.map((t) => t.code)).toEqual(['JC', 'JB', 'JA', 'JS']);
+    expect(shinjukuGuide?.railTransfers.map((t) => t.code)).toEqual(['JC', 'JB', 'JA', 'JS']);
   });
 });
 
