@@ -27,6 +27,11 @@ const STRINGS = {
     en: 'Explore station in full screen',
   },
   exitFullscreen: { 'zh-CN': '退出全屏', ja: '全画面を終了', en: 'Exit full screen' },
+  enterPlatform3d: {
+    'zh-CN': '进入该站台 3D 实景',
+    ja: 'このホームの 3D 実景へ',
+    en: 'See this platform in 3D',
+  },
   exploded: { 'zh-CN': '分层展开', ja: '階層を展開', en: 'Explode levels' },
   view2d: { 'zh-CN': '平面图', ja: '平面図', en: 'Plan' },
   view3d: { 'zh-CN': '3D', ja: '3D', en: '3D' },

@@ -16,9 +16,11 @@ import type { DisplayStation } from './train-displays.ts';
 export const SIGN_FRAME_S = 3;
 export type TrainSignRole = 'front' | 'rear' | 'side';
 
-const WHITE = '#f3f0ff';
+const WHITE = '#f6f8ff';
 const YELLOW = '#ffd21f';
 const AMBER = '#ffb01f';
+/** Calibrated E235-000 front/rear LED light yellow-green for stacked `Bound for` / `方面`. */
+export const FRONT_DIRECTION_LABEL_COLOR = '#c0ec62';
 const FRONT = { width: 1536, height: 256 } as const;
 const SIDE = { width: 1024, height: 256 } as const;
 
@@ -159,7 +161,7 @@ function drawFront(
   if (direction.ja === '—') {
     return;
   }
-  c.fillStyle = YELLOW;
+  c.fillStyle = FRONT_DIRECTION_LABEL_COLOR;
   c.font = `500 56px ${SIGN_FONT}`;
   fitText(c, 'Bound for', end + 22, 92, 214);
   c.font = `500 88px ${SIGN_FONT}`;

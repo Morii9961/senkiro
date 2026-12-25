@@ -44,6 +44,8 @@ export interface World3dMessages {
   };
   readonly enterStation: string;
   readonly noStation: string;
+  readonly stairPrompt: string;
+  readonly stairAction: string;
   readonly drawer: {
     readonly title: string;
     readonly honestyTitle: string;
@@ -84,7 +86,7 @@ export const WORLD_3D_MESSAGES: Record<Locale, World3dMessages> = {
       cab_look: '拖动环顾，滚轮调整视野',
       interior_roam: 'WASD 走动，拖动环顾',
       door_window: '拖动环顾窗外，滚轮调整视野',
-      platform_walk: 'WASD 走动，按住 Shift 快走，走到楼梯口进入站内',
+      platform_walk: 'WASD 走动，按住 Shift 快走，步入楼梯口或按 E 进入站内 3D',
     },
     carLabel: '{n} 号车',
     sit: '落座',
@@ -117,6 +119,8 @@ export const WORLD_3D_MESSAGES: Record<Locale, World3dMessages> = {
     },
     enterStation: '进入新宿站内 3D',
     noStation: '{station}站目前没有站内 3D',
+    stairPrompt: '靠近{station}站内通道 · 步入楼梯口或按 E 进入站内 3D',
+    stairAction: '进入站内 3D',
     drawer: {
       title: '数据来源与说明',
       honestyTitle: '哪些是真实的，哪些不是',
@@ -167,7 +171,7 @@ export const WORLD_3D_MESSAGES: Record<Locale, World3dMessages> = {
       cab_look: 'ドラッグで見回す、ホイールで画角を変更',
       interior_roam: 'WASD で歩く、ドラッグで見回す',
       door_window: 'ドラッグで窓の外を見回す、ホイールで画角を変更',
-      platform_walk: 'WASD で歩く、Shift で早歩き、階段の入口で駅構内へ',
+      platform_walk: 'WASD で歩く、Shift で早歩き、階段に入るか E キーで構内 3D へ',
     },
     carLabel: '{n} 号車',
     sit: '座る',
@@ -200,6 +204,8 @@ export const WORLD_3D_MESSAGES: Record<Locale, World3dMessages> = {
     },
     enterStation: '新宿駅の構内 3D へ',
     noStation: '{station}駅の構内 3D はまだありません',
+    stairPrompt: '{station}駅構内への階段付近 · 階段に入るか E キーで構内 3D へ',
+    stairAction: '構内 3D へ',
     drawer: {
       title: 'データ出典と注記',
       honestyTitle: '実データと推定の区別',
@@ -257,7 +263,8 @@ export const WORLD_3D_MESSAGES: Record<Locale, World3dMessages> = {
       cab_look: 'Drag to look around, wheel for field of view',
       interior_roam: 'WASD to walk, drag to look around',
       door_window: 'Drag to look out, wheel for field of view',
-      platform_walk: 'WASD to walk, Shift to hurry, enter the station at the stairs',
+      platform_walk:
+        'WASD to walk, Shift to hurry, step into the stairs or press E for in-station 3D',
     },
     carLabel: 'Car {n}',
     sit: 'Sit',
@@ -290,6 +297,9 @@ export const WORLD_3D_MESSAGES: Record<Locale, World3dMessages> = {
     },
     enterStation: 'Enter Shinjuku station in 3D',
     noStation: '{station} has no in-station 3D yet',
+    stairPrompt:
+      'Near {station} concourse stairs · Step into the stairwell or press E for in-station 3D',
+    stairAction: 'Enter 3D',
     drawer: {
       title: 'Sources and notes',
       honestyTitle: 'What is real and what is not',

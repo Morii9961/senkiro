@@ -4,6 +4,7 @@ import { SlotBoundary, useShellSlots } from '../../slots/slots.tsx';
 import { getCorridorById, isTokyoSandboxCorridor, SHINJUKU_PLATFORM_13_14_ID } from './coverage.ts';
 import { RAIL_3D_ENTRY_MESSAGES } from './entry-messages.ts';
 import styles from './Rail3dOverlay.module.css';
+import { useRail3dStore } from './rail-3d-store.ts';
 import { restoreAtlasSnapshot } from './return-snapshot.ts';
 
 /**
@@ -132,6 +133,7 @@ export function Rail3dOverlay() {
             onCameraChange={(camera) => update({ camera }, { replace: true })}
             onExitToAtlas={exitToAtlas}
             onEnterShinjukuStation={({ selection, trackNumber }) => {
+              useRail3dStore.getState().setOpenStationFullscreen(true);
               update({
                 region: 'kanto',
                 module: 'atlas',
