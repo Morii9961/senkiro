@@ -534,6 +534,7 @@ def panto_single(car, spec):
     # Lower arm tapers to the knee, with cylinder and thrust rod alongside.
     m.rod("cast", (px, y + .04, 0), (kx, ky, 0), .058, 24, .045)
     tail = spec.get("tail")
+    folded = spec.get("folded", False)
     if tail:
         # Upper arm carried on past the knee; the thrust rod pulls on that tail.
         (tx, ty), (ax, ay) = tail["at"], tail["anchor"]
@@ -543,14 +544,20 @@ def panto_single(car, spec):
         m.rod("cast", (ax, ay, .02), (ax, ay, .16), .032, 16)
         m.box("cast", ax, (ay + y) / 2, .09, .07, abs(ay - y) + .05, .05, .008)
     else:
-        m.rod("inox", (px - .32, y + .01, .13), (kx + .09, ky - .10, .07), .018, 14)
+        m.rod("inox", (px - .32, y + .01, .13), (kx + .09, ky - (.02 if folded else .10), .07), .018, 14)
         m.rod("cast", (px - .32, y + .01, .05), (px - .32, y + .01, .2), .035, 16)
-    m.rod("graphite", (px + .12, y + .03, -.16), (px + .62, y + .06, -.10), .062, 24)
-    m.rod("inox", (px + .62, y + .06, -.10), (px + .84, y + .16, -.05), .022, 16)
-    m.box("graphite", b1 - .22, y + .10, 0, .26, .2, .34, .03, 3)
-    m.rod("cast", (kx, ky, -.17), (kx, ky, .17), .05, 24)
+    if folded:
+        # Folded spare: keep damper cylinder and operating box beneath the lowered collector strips.
+        m.rod("graphite", (px + .12, y + .025, -.16), (px + .62, y + .035, -.10), .045, 24)
+        m.rod("inox", (px + .62, y + .035, -.10), (px + .84, y + .045, -.05), .018, 16)
+        m.box("graphite", b0 + .30, y + .055, 0, .24, .11, .30, .02, 3)
+    else:
+        m.rod("graphite", (px + .12, y + .03, -.16), (px + .62, y + .06, -.10), .062, 24)
+        m.rod("inox", (px + .62, y + .06, -.10), (px + .84, y + .16, -.05), .022, 16)
+        m.box("graphite", b1 - .22, y + .10, 0, .26, .2, .34, .03, 3)
+    m.rod("cast", (kx, ky, -.17), (kx, ky, .17), .042 if folded else .05, 24)
     if not tail:
-        m.tube("cast", [(kx, ky, 0), (kx + .09, ky - .05, .035), (kx + .09, ky - .10, .07)], .022, 10)
+        m.tube("cast", [(kx, ky, 0), (kx + .09, ky - (.015 if folded else .05), .035), (kx + .09, ky - (.02 if folded else .10), .07)], .022, 10)
     hy = top - .10
     for s in BOTH:
         m.rod("cast", (kx, ky, s * .15), (x + .04, hy, s * .27), .026, 18, .021)
