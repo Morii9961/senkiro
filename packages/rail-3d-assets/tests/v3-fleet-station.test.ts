@@ -141,6 +141,17 @@ describe('V3 fleet and station', () => {
         const tail = doc.materials.find((m) => m.name === 'mat_v3_tail');
         expect(tail).toBeDefined();
         expect(tail?.emissiveFactor ?? [0, 0, 0]).toEqual([0, 0, 0]);
+        for (const side of ['L', 'R'] as const) {
+          const [, tailH, tailZ] = bounds(`light_tail_${side}`);
+          const [, headH, headZ] = bounds(`light_head_${side}`);
+          expect(tailH?.size ?? 0).toBeGreaterThan(tailZ?.size ?? Number.POSITIVE_INFINITY);
+          expect(tailH?.size ?? 0).toBeGreaterThan((tailZ?.size ?? Number.POSITIVE_INFINITY) * 3);
+          expect(Math.abs(tailZ?.center ?? Number.POSITIVE_INFINITY)).toBeLessThan(
+            Math.abs(headZ?.center ?? 0),
+          );
+          expect(headH?.size ?? 0).toBeGreaterThan(0.08);
+          expect(headZ?.size ?? 0).toBeGreaterThan(0.08);
+        }
       }
       const maps = new Set<number>();
       for (const finish of ['brushed', 'dull']) {

@@ -88,6 +88,39 @@ export interface AlignmentPlatform {
   readonly faces: readonly PlatformFace[];
 }
 
+export interface StationNeighborSignSpec {
+  readonly ja: string;
+  readonly en: string;
+  readonly code: string;
+}
+
+export interface StationTransferBadgeSpec {
+  readonly code: string;
+  readonly colorHex: string;
+  readonly textHex: string;
+  readonly ja: string;
+  readonly en: string;
+}
+
+export interface StationPlatformSignage {
+  readonly threeLetterCode: string | null;
+  readonly lineCode: string;
+  readonly stationNumber: string;
+  readonly lineColorHex: string;
+  readonly darkBandColorHex: string;
+  readonly kanjiDisplay: string;
+  readonly hiragana: string;
+  readonly zhHans: string;
+  readonly ko: string;
+  readonly en: string;
+  readonly zoneBadges: readonly { readonly label: string; readonly filled: boolean }[];
+  readonly forwardPrev: StationNeighborSignSpec;
+  readonly forwardNext: StationNeighborSignSpec;
+  readonly exits: readonly SignText[];
+  readonly railTransfers: readonly StationTransferBadgeSpec[];
+  readonly otherTransfers: SignText;
+}
+
 export interface RailAlignment {
   readonly schema: typeof RAIL_ALIGNMENT_SCHEMA;
   readonly cityId: string;
@@ -101,6 +134,8 @@ export interface RailAlignment {
   };
   readonly tracks: readonly AlignmentTrack[];
   readonly platforms: readonly AlignmentPlatform[];
+  /** Optional station nameplate & exit/transfer wayfinding data keyed by anchorId. */
+  readonly stationSignage?: Readonly<Record<string, StationPlatformSignage>>;
 }
 
 function invalid(message: string): never {

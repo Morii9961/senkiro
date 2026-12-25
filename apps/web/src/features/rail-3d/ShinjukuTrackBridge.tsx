@@ -21,7 +21,8 @@ import styles from './ShinjukuTrackBridge.module.css';
 export function ShinjukuTrackBridge() {
   const search = useAppSearch();
   const update = useUpdateSearch();
-  if (search.hub !== 'shinjuku') {
+  const stationFullscreenActive = useRail3dStore((state) => state.stationFullscreenActive);
+  if (search.hub !== 'shinjuku' || stationFullscreenActive) {
     return null;
   }
   const copy = RAIL_3D_ENTRY_MESSAGES[search.lang].shinjukuBridge;

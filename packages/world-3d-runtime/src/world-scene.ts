@@ -188,6 +188,8 @@ export class WorldScene {
       registry,
       lighting,
       gi: this.fixedGi,
+      anisotropy: o.anisotropy,
+      ...(alignment.stationSignage ? { stationSignage: alignment.stationSignage } : {}),
     });
     this.scene.add(this.stations.group);
     const [city, train] = await Promise.all([
