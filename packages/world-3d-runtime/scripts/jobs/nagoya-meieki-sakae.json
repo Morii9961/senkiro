@@ -1,0 +1,464 @@
+{
+  "cityId": "nagoya-meieki-sakae",
+  "corridorId": "nagoya-subway-higashiyama-nagoya-sakae",
+  "bboxMarginDeg": 0.006,
+  "tailM": 260,
+  "platformEnvironment": "underground",
+  "undergroundStyle": {
+    "platformKind": "island",
+    "columnVariant": "column-tile",
+    "screenDoors": "half",
+    "tunnelKind": "box",
+    "accentColorHex": "#f5c300",
+    "surfaceColors": { "mat_ug_paving": [1.9, 1.9, 1.85], "mat_ug_psd_band": "#ecefee" },
+    "kitVersion": "2026.12.25-1"
+  },
+  "vertical": {
+    "mode": "underground"
+  },
+  "platforms": [
+    {
+      "anchorId": "nagoya-subway",
+      "kind": "island",
+      "widthM": 7.6,
+      "lengthM": 102,
+      "railDepthM": 11,
+      "basis": "island platform: ja.wikipedia 名古屋駅; width estimated; depth estimated from the floor"
+    },
+    {
+      "anchorId": "fushimi",
+      "kind": "side",
+      "widthM": 4.8,
+      "lengthM": 102,
+      "railDepthM": 6.4,
+      "basis": "two side platforms 5.3 m below the street, the shallowest of the network: ja.wikipedia 伏見駅; rails 1.1 m lower"
+    },
+    {
+      "anchorId": "sakae",
+      "kind": "island",
+      "widthM": 7.2,
+      "lengthM": 102,
+      "railDepthM": 11,
+      "basis": "island platform: ja.wikipedia 栄駅; width estimated; depth estimated from the floor"
+    }
+  ],
+  "tracks": [
+    {
+      "trackId": "higashiyama-fujigaoka",
+      "relationId": 421984,
+      "name": {
+        "ja": "東山線 藤が丘方面",
+        "en": "Higashiyama Line for Fujigaoka"
+      },
+      "trackRefs": {
+        "nagoya-subway": "1",
+        "fushimi": "1",
+        "sakae": "1"
+      },
+      "service": {
+        "lineNameJa": "東山線",
+        "lineNameEn": "Higashiyama Line",
+        "lineColorHex": "#f5c300",
+        "carCount": 6,
+        "carLengthM": 15.6,
+        "directionJa": "藤が丘 方面",
+        "directionEn": "for Fujigaoka",
+        "headCarNumber": 6,
+        "boardLayoutId": "nagoya-subway",
+        "nameSignLayoutId": "nagoya-subway",
+        "guideSignLayoutId": "nagoya-subway",
+        "trainType": {
+          "ja": "普通",
+          "en": "Local"
+        },
+        "fleetPack": null,
+        "rollingStock": {
+          "ja": "N1000形・5050形",
+          "en": "N1000 and 5050 series"
+        },
+        "boardingLamps": "none",
+        "signage": {
+          "lineCode": "H",
+          "lineVariantJa": "",
+          "doorsPerSide": 3,
+          "stations": {
+            "nagoya-subway": {
+              "header": {
+                "ja": "藤が丘",
+                "en": "Fujigaoka"
+              },
+              "board": {
+                "ja": "藤が丘",
+                "en": "Fujigaoka"
+              },
+              "train": {
+                "ja": "藤が丘",
+                "en": "Fujigaoka"
+              },
+              "next": {
+                "ja": "伏見",
+                "en": "Fushimi"
+              }
+            },
+            "fushimi": {
+              "header": {
+                "ja": "藤が丘",
+                "en": "Fujigaoka"
+              },
+              "board": {
+                "ja": "藤が丘",
+                "en": "Fujigaoka"
+              },
+              "train": {
+                "ja": "藤が丘",
+                "en": "Fujigaoka"
+              },
+              "next": {
+                "ja": "栄",
+                "en": "Sakae"
+              }
+            },
+            "sakae": {
+              "header": {
+                "ja": "藤が丘",
+                "en": "Fujigaoka"
+              },
+              "board": {
+                "ja": "藤が丘",
+                "en": "Fujigaoka"
+              },
+              "train": {
+                "ja": "藤が丘",
+                "en": "Fujigaoka"
+              },
+              "next": {
+                "ja": "新栄町",
+                "en": "Shinsakae-machi"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "trackId": "higashiyama-takabata",
+      "relationId": 8030795,
+      "name": {
+        "ja": "東山線 高畑方面",
+        "en": "Higashiyama Line for Takabata"
+      },
+      "trackRefs": {
+        "nagoya-subway": "2",
+        "fushimi": "2",
+        "sakae": "2"
+      },
+      "service": {
+        "lineNameJa": "東山線",
+        "lineNameEn": "Higashiyama Line",
+        "lineColorHex": "#f5c300",
+        "carCount": 6,
+        "carLengthM": 15.6,
+        "directionJa": "高畑 方面",
+        "directionEn": "for Takabata",
+        "headCarNumber": 1,
+        "boardLayoutId": "nagoya-subway",
+        "nameSignLayoutId": "nagoya-subway",
+        "guideSignLayoutId": "nagoya-subway",
+        "trainType": {
+          "ja": "普通",
+          "en": "Local"
+        },
+        "fleetPack": null,
+        "rollingStock": {
+          "ja": "N1000形・5050形",
+          "en": "N1000 and 5050 series"
+        },
+        "boardingLamps": "none",
+        "signage": {
+          "lineCode": "H",
+          "lineVariantJa": "",
+          "doorsPerSide": 3,
+          "stations": {
+            "sakae": {
+              "header": {
+                "ja": "高畑",
+                "en": "Takabata"
+              },
+              "board": {
+                "ja": "高畑",
+                "en": "Takabata"
+              },
+              "train": {
+                "ja": "高畑",
+                "en": "Takabata"
+              },
+              "next": {
+                "ja": "伏見",
+                "en": "Fushimi"
+              }
+            },
+            "fushimi": {
+              "header": {
+                "ja": "高畑",
+                "en": "Takabata"
+              },
+              "board": {
+                "ja": "高畑",
+                "en": "Takabata"
+              },
+              "train": {
+                "ja": "高畑",
+                "en": "Takabata"
+              },
+              "next": {
+                "ja": "名古屋",
+                "en": "Nagoya"
+              }
+            },
+            "nagoya-subway": {
+              "header": {
+                "ja": "高畑",
+                "en": "Takabata"
+              },
+              "board": {
+                "ja": "高畑",
+                "en": "Takabata"
+              },
+              "train": {
+                "ja": "高畑",
+                "en": "Takabata"
+              },
+              "next": {
+                "ja": "亀島",
+                "en": "Kamejima"
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "stationCodes": {
+    "nagoya-subway": "H08",
+    "fushimi": "H09",
+    "sakae": "H10"
+  },
+  "stationSignage": {
+    "nagoya-subway": {
+      "threeLetterCode": null,
+      "lineCode": "H",
+      "stationNumber": "08",
+      "lineColorHex": "#f5c300",
+      "darkBandColorHex": "#f5c300",
+      "kanjiDisplay": "名古屋",
+      "hiragana": "なごや",
+      "zhHans": "名古屋",
+      "ko": "나고야",
+      "en": "Nagoya",
+      "zoneBadges": [],
+      "forwardPrev": {
+        "ja": "亀島",
+        "en": "Kamejima",
+        "code": "H07"
+      },
+      "forwardNext": {
+        "ja": "伏見",
+        "en": "Fushimi",
+        "code": "H09"
+      },
+      "exits": [
+        {
+          "ja": "北改札口",
+          "en": "North Gate"
+        },
+        {
+          "ja": "中改札口",
+          "en": "Central Gate"
+        },
+        {
+          "ja": "南改札口",
+          "en": "South Gate"
+        }
+      ],
+      "railTransfers": [],
+      "otherTransfers": {
+        "ja": "",
+        "en": ""
+      },
+      "guideExits": [
+        {
+          "ja": "北改札口",
+          "en": "North Gate"
+        },
+        {
+          "ja": "中改札口",
+          "en": "Central Gate"
+        },
+        {
+          "ja": "南改札口",
+          "en": "South Gate"
+        }
+      ],
+      "guideTransfers": [
+        {
+          "code": "S",
+          "colorHex": "#e60012",
+          "textHex": "#ffffff",
+          "ja": "桜通線",
+          "en": "Sakura-dori Line",
+          "shape": "circle"
+        },
+        {
+          "code": "JR",
+          "colorHex": "#f77321",
+          "textHex": "#ffffff",
+          "ja": "JR線",
+          "en": "JR Lines",
+          "shape": "square"
+        },
+        {
+          "code": "NH",
+          "colorHex": "#d7000f",
+          "textHex": "#ffffff",
+          "ja": "名鉄線",
+          "en": "Meitetsu Line",
+          "shape": "square"
+        },
+        {
+          "code": "E",
+          "colorHex": "#a50034",
+          "textHex": "#ffffff",
+          "ja": "近鉄線",
+          "en": "Kintetsu Line",
+          "shape": "square"
+        }
+      ]
+    },
+    "fushimi": {
+      "threeLetterCode": null,
+      "lineCode": "H",
+      "stationNumber": "09",
+      "lineColorHex": "#f5c300",
+      "darkBandColorHex": "#f5c300",
+      "kanjiDisplay": "伏見",
+      "hiragana": "ふしみ",
+      "zhHans": "伏见",
+      "ko": "후시미",
+      "en": "Fushimi",
+      "zoneBadges": [],
+      "forwardPrev": {
+        "ja": "名古屋",
+        "en": "Nagoya",
+        "code": "H08"
+      },
+      "forwardNext": {
+        "ja": "栄",
+        "en": "Sakae",
+        "code": "H10"
+      },
+      "exits": [
+        {
+          "ja": "中改札口",
+          "en": "Central Gate"
+        },
+        {
+          "ja": "東改札口",
+          "en": "East Gate"
+        }
+      ],
+      "railTransfers": [],
+      "otherTransfers": {
+        "ja": "",
+        "en": ""
+      },
+      "guideExits": [
+        {
+          "ja": "中改札口",
+          "en": "Central Gate"
+        },
+        {
+          "ja": "東改札口",
+          "en": "East Gate"
+        }
+      ],
+      "guideTransfers": [
+        {
+          "code": "T",
+          "colorHex": "#00a0d2",
+          "textHex": "#ffffff",
+          "ja": "鶴舞線",
+          "en": "Tsurumai Line",
+          "shape": "circle"
+        }
+      ]
+    },
+    "sakae": {
+      "threeLetterCode": null,
+      "lineCode": "H",
+      "stationNumber": "10",
+      "lineColorHex": "#f5c300",
+      "darkBandColorHex": "#f5c300",
+      "kanjiDisplay": "栄",
+      "hiragana": "さかえ",
+      "zhHans": "荣",
+      "ko": "사카에",
+      "en": "Sakae",
+      "zoneBadges": [],
+      "forwardPrev": {
+        "ja": "伏見",
+        "en": "Fushimi",
+        "code": "H09"
+      },
+      "forwardNext": {
+        "ja": "新栄町",
+        "en": "Shinsakae-machi",
+        "code": "H11"
+      },
+      "exits": [
+        {
+          "ja": "中改札口",
+          "en": "Central Gate"
+        },
+        {
+          "ja": "北改札口",
+          "en": "North Gate"
+        }
+      ],
+      "railTransfers": [],
+      "otherTransfers": {
+        "ja": "",
+        "en": ""
+      },
+      "guideExits": [
+        {
+          "ja": "中改札口",
+          "en": "Central Gate"
+        },
+        {
+          "ja": "北改札口",
+          "en": "North Gate"
+        }
+      ],
+      "guideTransfers": [
+        {
+          "code": "M",
+          "colorHex": "#9a6fc0",
+          "textHex": "#ffffff",
+          "ja": "名城線",
+          "en": "Meijo Line",
+          "shape": "circle"
+        },
+        {
+          "code": "ST",
+          "colorHex": "#d7000f",
+          "textHex": "#ffffff",
+          "ja": "名鉄瀬戸線 栄町駅",
+          "en": "Meitetsu Seto Line (Sakae-machi)",
+          "shape": "square"
+        }
+      ]
+    }
+  },
+  "attributionIds": ["osm-odbl", "gsi-dem5a", "gsi-dem10b"],
+  "notes": "Routes and stop positions are OpenStreetMap at the pack's own snapshot; the centre line is midway between the two mapped tracks. OpenStreetMap draws underground tracks from plans, so the distance between them comes from each platform's documented form (island or side) and, where the map is wide enough, its mapped width. Ground heights are the pack's terrain lattice. Fushimi stands at its published depth; the other rail depths are estimates from the platform floor, not surveyed."
+}
