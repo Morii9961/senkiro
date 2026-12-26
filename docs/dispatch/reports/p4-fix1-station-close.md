@@ -91,7 +91,8 @@ Chromium 全部 200 条分两组跑（B 组 170 条，3D 组 30 条）。两组�
 
 - 重启前处理器被限在约 2.2 GHz（主控实测）。
 - 18:53 那轮期间，处理器性能中位数 108%、最低 75%，正常约 180%；同时有别的程序在用显卡和处理器，温度约 92 °C。
-- 18:43 至 18:51 那段为什么慢，没有查到。
+- 18:43 至 18:51 那段为什么慢，没有查到。可以排除断电：系统日志 Kernel-Power 事件 105 显示，12 月 26 日 12:00 之后第一次断开电源是 22:55，18 点那几轮都接着电源。
+- 12 月 27 日 00:01 起电脑改用电池，处理器性能降到约 23%，重跑因此推迟；重跑脚本已加上「接着电源」这个条件。
 
 往返用例每条做 5 次往返，机器正常时也要 48 至 55 秒，离 90 秒时限不远，速度降到六成就会超时。时限没有改。
 
@@ -106,7 +107,7 @@ Chromium 全部 200 条分两组跑（B 组 170 条，3D 组 30 条）。两组�
 | 往返 1–5 单独重跑、`corridor` 重跑与处理器记录 | `e2e-solo1.log`、`e2e-corridor-rerun.log`、`cpu-corridor.txt` |
 | 两份构建的对比 | `ab.mjs`、`ab-1798282367493.json`、`dist-presync\`、`dist-synced\` |
 | 静态检查、构建、两个套件 | `branch-*.log` |
-| 空闲后重跑（`when-quiet.ps1`） | `quiet-wait.log`、`e2e-a-quiet.log`、`cpu-a-quiet.txt` |
+| 空闲后重跑（`timing-run.ps1`，还没有跑） | `quiet-wait.log`、`timing-wait.log`、`e2e-a-quiet.log`、`cpu-timing-run.txt` |
 
 ## 6. Contract Requests
 
