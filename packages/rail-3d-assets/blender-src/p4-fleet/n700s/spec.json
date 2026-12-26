@@ -1,0 +1,613 @@
+{
+  "series": "jr-central-n700s",
+  "title": "JR Central N700S 0-series Shinkansen, Set J27 (16 cars, 2021+ expanded wheelchair Car 11, post-2024 no smoking rooms)",
+  "axes": "Metres. +Y up, +Z right, rail top Y=0, L is -Z. +X points towards car 1 (Hakata end). lead-16 (Car 16, 744-27) also has its nose at +X for 180-degree placement in a consist.",
+  "sources": [
+    {
+      "title": "Nippon Sharyo, N700S Shinkansen: body lengths 27,350 / 25,000 mm, width 3,360 mm, height 3,600 mm, wheelbase 2,500 mm, wheel 860 mm",
+      "url": "https://www.n-sharyo.co.jp/business/tetsudo/pages/jrcn700s.htm",
+      "license": "facts only",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "JR Central, N700S overview: body dimensions, ordinary & green seat widths, formation facilities",
+      "url": "https://railway.jr-central.co.jp/train/shinkansen/n700s/",
+      "license": "facts only",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Wikipedia (ja), Shinkansen N700S series: 16-car formation table, capacities, bogies TDT207X/TTR7005X, lamp LED ring layout",
+      "url": "https://ja.wikipedia.org/wiki/%E6%96%B0%E5%B9%B9%E7%B7%9AN700S%E7%B3%BB%E9%9B%BB%E8%BB%8A",
+      "license": "CC BY-SA 4.0",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "N509FZ, N700S J35 leaving Shinagawa: lead car side elevation for nose length, windows, doors, and bogie overhang",
+      "url": "https://commons.wikimedia.org/wiki/File:N700S_J35_leaving_Shinagawa_(20230801164218).jpg",
+      "license": "CC BY-SA 4.0, observation only",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Mitsuki-2368, JRC N700S series J1: 3/4 view of Dual Supreme Wing nose, blue swoosh, and lit headlights",
+      "url": "https://commons.wikimedia.org/wiki/File:JRC_N700S_series_J1.jpg",
+      "license": "CC BY-SA 4.0, observation only",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Syced, Shinkansen platform at Tokyo Station 22 & 30: lit headlights and lit red taillights closeup",
+      "url": "https://commons.wikimedia.org/wiki/File:Shinkansen_platform_at_Tokyo_Station_30.jpg",
+      "license": "CC0, observation only",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "HQA02330, SN-Nagoya-station-platform-008: square-on Car 9 door, blue stripes, and side LED bezel",
+      "url": "https://commons.wikimedia.org/wiki/File:SN-Nagoya-station-platform-008.jpg",
+      "license": "CC BY-SA 4.0, observation only",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "MaedaAkihiko, Series-N700S 743-27 Inside & Deck; Zeraneko, N700S Green Car Inside",
+      "url": "https://commons.wikimedia.org/wiki/File:Series-N700S_743-27_Inside.jpg",
+      "license": "CC BY-SA 4.0, observation only",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "estimated": [
+    "Bogie center distance (17.60 m on 25.00 m mid cars = [-8.80, +8.80]; 17.375 m on 27.35 m lead cars = [-9.975, +7.400]): derived from N700S_J35_leaving_Shinagawa side elevation scaled by the known 1,023 mm lead-car window pitch (40.93 px/m) and 27.35 m body length -> rear overhang 3.70 m, front overhang 6.275 m (+/- 0.25 m); N700's 17.50 m was NOT substituted.",
+    "Floor height 1.30 m, door width 0.78 m (standard) / 1.00 m (Car 11 accessible), door height 1.92 m, blue stripe heights (upper Y=1.80..2.04 m, lower Y=1.64..1.74 m), and side LED bezel (0.81x0.24 m at Y=3.07 m): measured on square-on SN-Nagoya-station-platform-008.jpg scaled by 3.60 m height minus 1.30 m floor (178.7 px/m).",
+    "Dual Supreme Wing nose sculpting (8.275 m loft from X=5.40 to X=13.675, wing ridge elevation, cab canopy, pointed-leaf headlight pods, and blue swoosh curve): reconstructed from J1, J2, J35, and Tokyo 22/30 photographs.",
+    "Pantograph contact height 5.00 m and acoustic noise barrier dimensions (5.80 m x 0.56 m): scaled from Wikimedia N700S pantograph photo and J2/J48 overhead views.",
+    "Driving cab console layout: modelled from Mynavi 2018-03-10 photos (014-018) of the 9000-series confirmation test train; production J-formation differences unverified."
+  ],
+  "attributions": [
+    {
+      "text": "Original 3D geometry and procedural textures created for SENKIRO. Reference photographs were used for visual observation and measurement only; none are included. No operator logos, JR marks, or N700S emblems are reproduced.",
+      "url": null,
+      "license": "AGPL-3.0-only"
+    }
+  ],
+  "mesh": {
+    "smoothAngleDeg": 42
+  },
+  "materials": {
+    "paint_white": {
+      "paint": true,
+      "color": "eceee9",
+      "metallic": 0.03,
+      "roughness": 0.22,
+      "clearcoat": 0.94,
+      "clearcoatRoughness": 0.055
+    },
+    "paint_blue": {
+      "paint": true,
+      "color": "15377a",
+      "metallic": 0.05,
+      "roughness": 0.24,
+      "clearcoat": 0.94,
+      "clearcoatRoughness": 0.055
+    },
+    "skirt_grey": {
+      "color": "a4aab0",
+      "metallic": 0.14,
+      "roughness": 0.44
+    },
+    "roof": {
+      "color": "dfe2de",
+      "metallic": 0.04,
+      "roughness": 0.36
+    },
+    "roof_grey": {
+      "color": "c5c1b8",
+      "metallic": 0.06,
+      "roughness": 0.62
+    },
+    "gangway_wrap": {
+      "color": "30353b",
+      "metallic": 0.05,
+      "roughness": 0.72
+    },
+    "bogie": {
+      "color": "889098",
+      "metallic": 0.28,
+      "roughness": 0.56
+    },
+    "bogie_light": {
+      "color": "a2aab2",
+      "metallic": 0.25,
+      "roughness": 0.52
+    },
+    "wheel": {
+      "color": "565b62",
+      "metallic": 0.42,
+      "roughness": 0.54
+    },
+    "insulator": {
+      "color": "dadcd8",
+      "metallic": 0.0,
+      "roughness": 0.28
+    },
+    "lamp_dish": {
+      "color": "1a1e24",
+      "metallic": 0.35,
+      "roughness": 0.25
+    },
+    "lamp_glass": {
+      "color": "d8e2e8",
+      "metallic": 0.0,
+      "roughness": 0.04,
+      "alpha": 0.14
+    },
+    "lens_dark": {
+      "color": "14181e",
+      "metallic": 0.25,
+      "roughness": 0.12
+    },
+    "head": {
+      "color": "fff8ec",
+      "unlit": "7c858b",
+      "metallic": 0.0,
+      "roughness": 0.12,
+      "emission": 7.5,
+      "texture": true
+    },
+    "tail": {
+      "color": "6b2026",
+      "metallic": 0.12,
+      "roughness": 0.16
+    },
+    "mask": {
+      "color": "0b0e12",
+      "metallic": 0.08,
+      "roughness": 0.1
+    },
+    "decals": {
+      "color": "ffffff",
+      "metallic": 0.0,
+      "roughness": 0.36,
+      "texture": true,
+      "alphaClip": true,
+      "flatSpecular": true
+    },
+    "cab_wall": {
+      "color": "cfd3d6",
+      "metallic": 0.04,
+      "roughness": 0.52
+    },
+    "cab_desk": {
+      "color": "6f757c",
+      "metallic": 0.1,
+      "roughness": 0.46
+    },
+    "cab_floor": {
+      "color": "4a4e54",
+      "metallic": 0.02,
+      "roughness": 0.72
+    },
+    "cab_seat_cloth": {
+      "color": "ffffff",
+      "metallic": 0.0,
+      "roughness": 0.9,
+      "texture": true,
+      "uvScale": 4.0
+    },
+    "cab_aux": {
+      "color": "ffffff",
+      "metallic": 0.0,
+      "roughness": 0.24,
+      "emission": 0.85,
+      "texture": true
+    },
+    "end_led": {
+      "color": "ffffff",
+      "metallic": 0.0,
+      "roughness": 0.35,
+      "emission": 1.6,
+      "texture": true,
+      "flatSpecular": true
+    },
+    "ivory": {
+      "color": "ecebe6",
+      "metallic": 0.02,
+      "roughness": 0.44
+    },
+    "ceiling": {
+      "color": "f3f3ef",
+      "metallic": 0.02,
+      "roughness": 0.42
+    },
+    "ceiling_green": {
+      "color": "efe3cd",
+      "metallic": 0.02,
+      "roughness": 0.44
+    },
+    "wall_green": {
+      "color": "dfd3bf",
+      "metallic": 0.02,
+      "roughness": 0.46
+    },
+    "rack_green": {
+      "color": "d5c5ab",
+      "metallic": 0.04,
+      "roughness": 0.42
+    },
+    "champagne": {
+      "color": "b8a484",
+      "metallic": 0.55,
+      "roughness": 0.32
+    },
+    "lamp": {
+      "color": "fffaf0",
+      "metallic": 0.0,
+      "roughness": 0.25,
+      "emission": 5.5
+    },
+    "lamp_green": {
+      "color": "ffe0a8",
+      "metallic": 0.0,
+      "roughness": 0.25,
+      "emission": 4.8
+    },
+    "seat_ord": {
+      "color": "ffffff",
+      "metallic": 0.0,
+      "roughness": 0.92,
+      "texture": true,
+      "uvScale": 3.5
+    },
+    "seat_shell": {
+      "color": "d4d6d8",
+      "metallic": 0.06,
+      "roughness": 0.42
+    },
+    "headrest": {
+      "color": "f7f7f5",
+      "metallic": 0.0,
+      "roughness": 0.88
+    },
+    "seat_green": {
+      "color": "ffffff",
+      "metallic": 0.0,
+      "roughness": 0.94,
+      "texture": true,
+      "uvScale": 4.0
+    },
+    "seat_green_trim": {
+      "color": "4a3a30",
+      "metallic": 0.08,
+      "roughness": 0.45
+    },
+    "wood_green": {
+      "color": "6b482e",
+      "metallic": 0.04,
+      "roughness": 0.3
+    },
+    "headrest_green": {
+      "color": "f3ead9",
+      "metallic": 0.0,
+      "roughness": 0.88
+    },
+    "floor_ord": {
+      "color": "ffffff",
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "texture": true,
+      "uvScale": 1.2
+    },
+    "floor_ord_side": {
+      "color": "6d7682",
+      "metallic": 0.0,
+      "roughness": 0.72
+    },
+    "floor_green": {
+      "color": "ffffff",
+      "metallic": 0.0,
+      "roughness": 0.82,
+      "texture": true,
+      "uvScale": 1.5
+    },
+    "floor_green_side": {
+      "color": "3a322c",
+      "metallic": 0.0,
+      "roughness": 0.86
+    },
+    "deck_floor": {
+      "color": "5c6266",
+      "metallic": 0.02,
+      "roughness": 0.65
+    },
+    "deck_wall": {
+      "color": "cdd4d0",
+      "metallic": 0.04,
+      "roughness": 0.44
+    },
+    "deck_door": {
+      "color": "b2bab6",
+      "metallic": 0.14,
+      "roughness": 0.4
+    }
+  },
+  "defaults": {
+    "couplingLength": 25.0,
+    "body": {
+      "rear": -12.5,
+      "front": 12.5,
+      "width": 3.36,
+      "inset": -0.205,
+      "wall": [1.24, 3.16],
+      "skin": { "z": 1.469, "t": 0.012 },
+      "lining": { "material": "ivory", "z": 1.385, "t": 0.04, "low": 1.28 },
+      "glazing": {
+        "z": 1.471,
+        "frame": { "material": "frit", "w": 0.018, "t": 0.004, "seal": 0.006, "inner": "ivory" }
+      },
+      "finishes": {
+        "main": [
+          ["paint_white", 1.24, 1.64],
+          ["paint_blue", 1.64, 1.74],
+          ["paint_white", 1.74, 1.8],
+          ["paint_blue", 1.8, 2.04],
+          ["paint_white", 2.04, 3.16]
+        ],
+        "plain": [["paint_white", 1.24, 3.16]]
+      },
+      "beads": { "main": [] },
+      "slabs": [["skirt_grey", 1.24, 0.08, 2.9, 0.01]],
+      "sills": [],
+      "rails": [],
+      "eave": [
+        [3.16, 1.4736],
+        [3.2245, 1.4618],
+        [3.2828, 1.428],
+        [3.3347, 1.3745],
+        [3.3806, 1.3036],
+        [3.4205, 1.2364],
+        [3.4541, 1.1947],
+        [3.4807, 1.1488],
+        [3.5, 1.1]
+      ],
+      "eaveSkin": "paint_white",
+      "crown": { "y": 3.6, "drop": 0.1, "half": 1.1 },
+      "roofInner": [[3.16, 1.355], [3.4, 0.94], [3.46, 0.0]]
+    },
+    "doors": {
+      "kind": "single",
+      "portal": "plain",
+      "frame": "painted",
+      "trim": false,
+      "floor": 1.3,
+      "leaf": 0.78,
+      "height": 1.83,
+      "centerY": 2.225,
+      "opening": [0.39, 3.15, 1.3, 0.008],
+      "openingR": 0.04,
+      "recess": 0.0,
+      "skin": { "material": "paint_white", "uv": "world" },
+      "core": "alloy",
+      "inner": "deck_door",
+      "jambMaterial": "paint_white",
+      "sill": { "material": "inox", "y": 1.29, "w": 0.8, "h": 0.025, "t": 0.006 },
+      "threshold": [1.34, 1.45],
+      "warning": { "material": "amber", "z": 1.31, "w": 0.06 },
+      "post": { "material": "deck_wall", "w": 0.06, "d": 0.08, "z": 1.36, "r": 0.01 },
+      "header": {
+        "material": "deck_wall",
+        "w": 0.88,
+        "bottom": 3.15,
+        "section": [[3.15, 1.38], [3.32, 1.38], [3.32, 1.45], [3.15, 1.45]],
+        "strips": [],
+        "housings": []
+      },
+      "glass": {
+        "w": 0.34,
+        "h": 0.56,
+        "y": 2.48,
+        "r": 0.06,
+        "frame": { "material": "frit", "w": 0.016, "t": 0.004, "seal": 0.006, "inner": "deck_door" }
+      },
+      "leafLabels": [],
+      "x": [-11.55, 11.55],
+      "slide": [1, -1]
+    },
+    "gangway": {
+      "bulkhead": [2.25, 1.96, 0.96, 1.02],
+      "lining": "deck_wall",
+      "outer": "gangway_wrap",
+      "frame": true,
+      "post": 0.1,
+      "endPlate": "gangway_wrap",
+      "lintel": [3.2, 1.15, 3.44]
+    },
+    "bogies": {
+      "type": "shinkansen",
+      "centers": [-8.8, 8.8],
+      "wheelbase": 2.5,
+      "wheel": 0.86,
+      "gauge": 1.435,
+      "frameZ": 1.04,
+      "wheelMaterial": "wheel",
+      "motors": true
+    },
+    "roof": {
+      "fittings": []
+    },
+    "hvac": [],
+    "sideSign": {
+      "x": { "L": [10.45], "R": [10.45] },
+      "y": 2.66,
+      "z": 1.477,
+      "w": 0.735,
+      "h": 0.21,
+      "case": [0.81, 0.24, 1.4755],
+      "material": "side_led"
+    },
+    "saloon": {
+      "kit": "shinkansen",
+      "class": "ordinary",
+      "floorY": 1.3,
+      "facing": 1
+    },
+    "audit": {
+      "length": 25.0,
+      "steel": false,
+      "flange": 0.027,
+      "widthTolerance": 0.002,
+      "clear": [[[-11.0, 1.34, 0.02], [11.0, 3.1, 0.34]]],
+      "glazing": [[0.0, 2.4]]
+    }
+  },
+  "cars": {
+    "lead-1": {
+      "file": "lead-1.glb",
+      "number": "743-27",
+      "position": 1,
+      "couplingLength": 27.35,
+      "body": {
+        "rear": -13.675,
+        "front": 5.4
+      },
+      "nose": {
+        "tipX": 13.675,
+        "roofEnd": 5.4
+      },
+      "crewDoor": {
+        "type": "painted",
+        "x": 4.92,
+        "w": 0.56,
+        "y0": 1.34,
+        "y1": 2.94,
+        "rails": [1.55, 2.35],
+        "railX": 0.045,
+        "railOut": 0.032,
+        "handle": [-0.18, 1.98],
+        "sill": "inox"
+      },
+      "bogies": {
+        "centers": [-9.975, 7.4],
+        "motors": false
+      },
+      "doors": {
+        "x": [4.02, -10.65],
+        "slide": [-1, -1]
+      },
+      "sideSign": {
+        "x": { "L": [-11.75], "R": [-11.75] },
+        "y": 2.66,
+        "z": 1.477,
+        "w": 0.735,
+        "h": 0.21,
+        "case": [0.81, 0.24, 1.4755],
+        "material": "side_led"
+      },
+      "decals": [
+        {
+          "x": -11.2,
+          "y": 2.55,
+          "z": 1.477,
+          "w": 0.22,
+          "h": 0.23,
+          "rect": [24, 24, 210, 220],
+          "material": "decals"
+        },
+        {
+          "x": -11.2,
+          "y": 2.26,
+          "z": 1.477,
+          "w": 0.16,
+          "h": 0.16,
+          "rect": [24, 560, 220, 220],
+          "material": "decals"
+        },
+        {
+          "x": 3.42,
+          "y": 2.55,
+          "z": 1.477,
+          "w": 0.22,
+          "h": 0.23,
+          "rect": [24, 24, 210, 220],
+          "material": "decals"
+        },
+        {
+          "x": -12.35,
+          "y": 1.44,
+          "z": 1.477,
+          "w": 0.42,
+          "h": 0.085,
+          "rect": [40, 860, 560, 140],
+          "material": "decals"
+        }
+      ],
+      "sides": {
+        "L": [
+          { "from": -13.675, "to": -11.04, "panes": [] },
+          {
+            "from": -10.26,
+            "to": 3.63,
+            "panes": [
+              { "x": -9.776, "w": 0.56, "y": 2.4, "h": 0.62, "r": 0.09 },
+              { "x": -8.753, "w": 0.56, "y": 2.4, "h": 0.62, "r": 0.09 },
+              { "x": -7.73, "w": 0.56, "y": 2.4, "h": 0.62, "r": 0.09 },
+              { "x": -6.707, "w": 0.56, "y": 2.4, "h": 0.62, "r": 0.09 },
+              { "x": -5.684, "w": 0.56, "y": 2.4, "h": 0.62, "r": 0.09 },
+              { "x": -4.661, "w": 0.56, "y": 2.4, "h": 0.62, "r": 0.09 },
+              { "x": -3.638, "w": 0.56, "y": 2.4, "h": 0.62, "r": 0.09 },
+              { "x": -2.615, "w": 0.56, "y": 2.4, "h": 0.62, "r": 0.09 },
+              { "x": -1.592, "w": 0.56, "y": 2.4, "h": 0.62, "r": 0.09 },
+              { "x": -0.569, "w": 0.56, "y": 2.4, "h": 0.62, "r": 0.09 },
+              { "x": 0.454, "w": 0.56, "y": 2.4, "h": 0.62, "r": 0.09 },
+              { "x": 1.477, "w": 0.56, "y": 2.4, "h": 0.62, "r": 0.09 },
+              { "x": 2.5, "w": 0.56, "y": 2.4, "h": 0.62, "r": 0.09 }
+            ]
+          },
+          {
+            "from": 4.41,
+            "to": 5.4,
+            "panes": [
+              { "x": 4.92, "w": 0.34, "y": 2.46, "h": 0.44, "r": 0.05, "tint": "cab_glass" }
+            ]
+          }
+        ],
+        "R": "L"
+      },
+      "saloon": {
+        "cabin": [-10.22, 3.3],
+        "rowXs": [
+          -9.776, -8.753, -7.73, -6.707, -5.684, -4.661, -3.638, -2.615, -1.592, -0.569, 0.454,
+          1.477, 2.5
+        ],
+        "deckModule": {
+          "from": -13.5,
+          "to": -11.15,
+          "accessible": false
+        }
+      },
+      "audit": {
+        "length": 27.35,
+        "steel": false,
+        "flange": 0.027,
+        "widthTolerance": 0.002,
+        "clear": [[[-13.4, 1.34, 0.02], [3.1, 3.1, 0.34]]],
+        "glazing": [[-9.776, 2.4], [-3.638, 2.4], [2.5, 2.4]],
+        "screens": [
+          {
+            "node": "cab_mfd_left",
+            "eye": [6.72, 2.95, -0.12],
+            "center": [7.47, 2.797, -0.34],
+            "right": [0, 0, 1],
+            "up": [0.581, 0.814, 0],
+            "w": 0.22,
+            "h": 0.14
+          },
+          {
+            "node": "cab_mfd_center",
+            "eye": [6.72, 2.95, -0.12],
+            "center": [7.47, 2.797, 0.02],
+            "right": [0, 0, 1],
+            "up": [0.581, 0.814, 0],
+            "w": 0.2,
+            "h": 0.15
+          }
+        ]
+      }
+    }
+  }
+}

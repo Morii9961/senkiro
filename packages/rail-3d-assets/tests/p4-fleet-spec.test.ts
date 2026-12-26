@@ -16,7 +16,7 @@ interface Bay {
 interface Car {
   file: string;
   deck?: string;
-  body: { front: number };
+  body: { rear?: number; front: number };
   doors: { x: number[]; slide?: number[] };
   sides: { L: Bay[]; R: Bay[] | 'L' };
   audit: { length: number; clear: number[][][]; glazing: number[][] };
@@ -126,7 +126,7 @@ describe('P4 fleet template', () => {
         expect(car.audit.clear.length, key).toBeGreaterThan(0);
         expect(car.audit.glazing.length, key).toBeGreaterThan(0);
         for (const side of ['L', 'R'] as const) {
-          let edge = spec.defaults.body.rear - 0.5;
+          let edge = (car.body?.rear ?? spec.defaults.body.rear) - 0.5;
           const bays = car.sides[side];
           for (const bay of bays === 'L' ? car.sides.L : bays) {
             expect(bay.from, `${key} ${side}`).toBeGreaterThanOrEqual(edge - 1e-6);
