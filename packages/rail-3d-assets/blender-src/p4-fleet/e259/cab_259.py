@@ -36,11 +36,11 @@ def desk(car):
     m.solid("bezel", [p + up * .012 for p in lip][::-1], [p for p in lip][::-1])
     for v in view.values():
         c = V(v["center"])
-        rows = [[c - n * d + right * a + up * b for a, b in outline(v["w"] + g, v["h"] + g, .008, 4)] for d, g in ((.012, .034), (.0015, .030), (.0015, .008), (.004, .004))]
+        rows = [[c - n * d + right * a + up * b for a, b in outline(v["w"] + g, v["h"] + g, r, 4)] for d, g, r in ((.012, .034, .010), (.0015, .030, .008), (.0015, .010, .001), (.004, .008, .001))]
         for a, b in zip(rows, rows[1:]):
             m.join("bezel", a, b)
         scr = Batch()
-        scr.panel("speed" if v["node"].endswith("left") else "monitor", c - n * .002, right, up, v["w"], v["h"])
+        scr.panel("speed" if v["node"].endswith("left") else "monitor", c - n * .002, right, up, v["w"] + .004, v["h"] + .004)
         scr.emit(v["node"])
     # Lamp row under the displays, push buttons, radio handset, time table light.
     for i in range(9):

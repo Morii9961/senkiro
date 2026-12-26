@@ -26,8 +26,8 @@ def stamp(m, t, x, z, d):
 
 class Back:
     """Shape of one back rest: height above the floor -> front line, half width, side bolster, thickness."""
-    rows = [(.34, -.185, .200, .010, .100), (.40, -.180, .214, .018, .120), (.52, -.176, .220, .028, .125), (.66, -.200, .222, .034, .120), (.80, -.244, .224, .046, .112),
-            (.92, -.284, .225, .066, .100), (1.02, -.314, .222, .074, .088), (1.09, -.336, .212, .064, .074), (1.135, -.352, .190, .040, .054)]
+    rows = [(.34, -.185, .200, .010, .100), (.40, -.180, .214, .018, .120), (.52, -.176, .220, .028, .125), (.66, -.200, .216, .034, .120), (.80, -.244, .218, .046, .112),
+            (.92, -.284, .228, .070, .100), (1.02, -.314, .232, .082, .088), (1.09, -.336, .224, .070, .074), (1.135, -.352, .190, .040, .054)]
 
     def __init__(self, grow=0):
         self.grow = grow
@@ -49,7 +49,7 @@ class Back:
 
 
 def back_rest(m, s, floor, c0, outer):
-    """One back rest at c0. outer: side of the pair that carries the coloured wing."""
+    """One back rest at c0. outer: side that carries the coloured wing, 0 for both."""
     b = Back((s["w"] - .45) / 2)
     n, uv = 14, s["uv"]
     heights = [.34 + .05 * i for i in range(16)] + [1.115, 1.135]
@@ -81,7 +81,7 @@ def back_rest(m, s, floor, c0, outer):
         if n + 2 <= j <= n + 5:
             return "seat_shell"
         flank = 1 if n - 2 <= j <= n + 1 else -1 if j < 2 or j > n + 5 else 0
-        if flank and s["wing"] and h > .80 and flank == outer:
+        if flank and s["wing"] and h > .80 and outer in (0, flank):
             return s["wing"]
         return s["plain"] if flank or h < .50 else s["cloth"]
     for i in range(len(rings) - 1):
@@ -133,8 +133,7 @@ def seat_pair(s, floor, single=False):
     half = w / 2 if single else w + gap / 2
     h = floor + .43
     for c in centres:
-        outer = 1 if c > 0 else -1
-        back_rest(m, s, floor, c, outer)
+        back_rest(m, s, floor, c, 0 if single else 1 if c > 0 else -1)
         prof = closed([(-.215, h - .125), (.225, h - .130), (.272, h - .070), (.255, h - .004), (.19, h + .012), (.03, h + .004), (-.12, h - .010), (-.215, h - .012)], .034)
         pillow(m, prof, [(w * .17, s["plain"]), (w * .66, s["plain"] if not s.get("leather") else s["cloth"]), (w * .17, s["plain"])], c - w / 2, uv, .040, .006)
         if s.get("leather"):
@@ -222,7 +221,7 @@ def windows(m, car, spec, floor, wall):
             if w > 1.5:
                 m.box("alloy", q["x"], floor + 1.13, s * (wall + .020), .034, .86, .030, .008, 3)
             # Blind box and pulled-up blinds.
-            m.box("alloy", q["x"], floor + 1.535, s * (wall + .004), w - .25, .040, .044, .010, 3)
+            m.box(spec["blind"], q["x"], floor + 1.535, s * (wall + .004), w - .25, .040, .044, .010, 3)
             m.box("shell_white", q["x"], floor + 1.505, s * (wall + .024), w - .27, .035, .006, .001)
         # Dado, heater duct and grille along the whole saloon.
         x, w = (a + b) / 2, b - a
@@ -325,7 +324,7 @@ def floors(m, spec, floor, wall):
     m.face(spec["carpet"], [(a, floor + .001, z), (b, floor + .001, z), (b, floor + .001, -z), (a, floor + .001, -z)], [(u * q, v * q) for u, v in ((a, z), (b, z), (b, -z), (a, -z))])
     for d in spec["decks"]:
         x0, x1 = d["from"], d["to"]
-        m.box("deck_floor", (x0 + x1) / 2, floor - .004, 0, x1 - x0, .010, 2.62, 0)
+        m.box("deck_floor", (x0 + x1) / 2, floor - .004, 0, x1 - x0, .010, 2.60, 0)
         n = int((x1 - x0) / .20)
         for i in range(n):
             m.box("deck_stripe", x0 + (x1 - x0) * (i + .5) / n, floor + .0012, 0, (x1 - x0) / n / 2, .0012, 2.36, 0)
@@ -344,9 +343,6 @@ def partitions(spec, floor, wall):
                 sec = [(floor + 1.86, half - .001), (floor + 1.86, 1.340)] + [(y, z) for y, z in arch[::-1] if z > half] + [(floor + 2.29, half - .001)]
                 m.solid(k, *[[(u, y, s * z) for y, z in sec] for u in (x + q - .012, x + q + .012)])
             m.box("alloy", x, (floor + y1) / 2, s * (half + .010), .070, y1 - floor, .022, .004, 3)
-            if not p["wood"]:
-                # Pane beside the opening, as wide as the back of a seat.
-                m.box("glass_door", x + f * .026, floor + 1.18, s * (half + .20), .004, 1.15, .22, .001)
         for q, k in ((f * .012, wood), (-f * .012, "deck_wall")):
             m.box(k, x + q, (y1 + floor + 2.30) / 2, 0, .024, floor + 2.30 - y1, 2 * half, .001)
         m.box("alloy", x, y1 + .010, 0, .070, .022, 2 * half + .04, .004, 3)
@@ -388,7 +384,7 @@ def storage(m, spec, floor):
     for r in spec["storage"]:
         s = -1 if r["side"] == "L" else 1
         x0, x1 = r["from"], r["to"]
-        z0, z1, top = .47, 1.325, 2.02
+        z0, z1, top = .47, 1.280, 2.02
         c, w = (x0 + x1) / 2, x1 - x0
         for e, x in ((-1, x0), (1, x1)):
             m.box("wood", x - e * .012, floor + top / 2, s * (z0 + z1) / 2, .024, top, z1 - z0, .002)
@@ -424,7 +420,7 @@ def blocks(m, spec, floor):
     for r in spec["blocks"]:
         s = -1 if r["side"] == "L" else 1
         x0, x1, kind = r["from"], r["to"], r["kind"]
-        z0, z1, top = .48, 1.340, 2.12
+        z0, z1, top = .48, 1.285, 2.12
         c, w, h = (x0 + x1) / 2, x1 - x0, 2.12
         m.box("deck_wall", c, floor + top / 2, s * (z0 + z1) / 2, w, top, z1 - z0, .010, 3)
         face = s * (z0 - .0008)

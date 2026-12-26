@@ -164,7 +164,7 @@ def side(s):
 def strips(m, k, loft, u0, u1, v0, v1, s, across=6, step=.06, lift=0.0, flip=False):
     """Structured sheet over a part of a strip, facing outwards."""
     n = max(1, round((u1 - u0) / step))
-    rows = [[loft.place(s * (u0 + (u1 - u0) * i / n), v0 + (v1 - v0) * j / across, lift) for i in range(n + 1)] for j in range(across + 1)]
+    rows = [[loft.place(s * max(u0 + (u1 - u0) * i / n, 1e-7), v0 + (v1 - v0) * j / across, lift) for i in range(n + 1)] for j in range(across + 1)]
     for a, b in zip(rows, rows[1:]):
         m.strip(k, *((b, a) if (s > 0) != flip else (a, b)))
 
@@ -333,11 +333,12 @@ def cluster(f, on, lamp, s):
     for z, y, w, h in n["tail"]:
         u = p.u(z)
         e = loop([(u + a * w / 2, y + b * h / 2, .008) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))], 4)
-        a, b, c = (ring(p, on(offset(e, -g)), deep + d) for g, d in ((0, 0), (0, .022), (.005, .028)))
+        h = n["tailOut"]
+        a, b, c = (ring(p, on(offset(e, -g)), deep + d) for g, d in ((0, 0), (0, h - .006), (.005, h)))
         tail.join("tail", a, b)
         tail.join("tail", b, c)
-        fill(tail, "tail", p, on(offset(e, -.005)), step=.05, lift=deep + .028)
-        m.join("lamp_ring", ring(p, on(offset(e, .004)), deep), ring(p, on(offset(e, .004)), deep + .016))
+        fill(tail, "tail", p, on(offset(e, -.005)), step=.05, lift=deep + h)
+        m.join("lamp_ring", ring(p, on(offset(e, .004)), deep), ring(p, on(offset(e, .004)), deep + h - .012))
     f.lights[s] = head, tail
 
 
@@ -392,7 +393,7 @@ def skirt(f):
 
 def coupler(f):
     """Tight-lock coupler with eye plates above and below, electric head with its drum lid hung underneath."""
-    c, m = f.n["coupler"], f.m
+    c, m = f.n["coupler"], f.fit
     x, y, k = c["face"], c["y"], "coupler"
     m.rod(k, (x - 1.0, y, 0), (x - .22, y, 0), .070, 28)
     m.box(k, x - .22, y, 0, .22, .22, .24, .03, 4)

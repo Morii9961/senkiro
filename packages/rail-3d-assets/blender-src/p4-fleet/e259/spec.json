@@ -102,7 +102,7 @@
     },
     "cover": {
       "paint": true,
-      "color": "a9adaf",
+      "color": "9da1a4",
       "metallic": 0.62,
       "roughness": 0.36,
       "clearcoat": 0.92,
@@ -132,10 +132,10 @@
       "clearcoat": 0.92,
       "clearcoatRoughness": 0.06
     },
-    "band": { "color": "0b0e11", "metallic": 0.1, "roughness": 0.1 },
+    "band": { "color": "0a0c0f", "metallic": 0, "roughness": 0.24 },
     "pane_dark": { "color": "10161b", "metallic": 0.2, "roughness": 0.08 },
     "wind_frit": { "color": "2b2725", "metallic": 0.15, "roughness": 0.16 },
-    "train_glass": { "color": "0a1013", "alpha": 0.6, "roughness": 0.05 },
+    "train_glass": { "color": "0a1013", "alpha": 0.72, "roughness": 0.05 },
     "cab_glass": { "color": "14222a", "metallic": 0.2, "roughness": 0.06, "alpha": 0.5 },
     "glass_door": { "color": "c3d2d2", "metallic": 0.05, "roughness": 0.08, "alpha": 0.34 },
     "lamp_cover": { "color": "aebcc2", "metallic": 0.05, "roughness": 0.04, "alpha": 0.14 },
@@ -285,8 +285,8 @@
       "centerY": 2.055,
       "floor": 1.14,
       "recess": 0.028,
-      "opening": [0.4705, 3.0, 1.125, 0.06],
-      "openingR": 0.07,
+      "opening": [0.4705, 3.0, 1.125, 0.04],
+      "openingR": 0.022,
       "glass": {
         "w": 0.43,
         "h": 1.03,
@@ -495,9 +495,10 @@
           ],
           "rim": 0.012,
           "deep": 0.078,
-          "low": { "z": 0.95, "y": 2.44, "r": 0.072, "out": 0.032 },
-          "high": { "z": 0.922, "y": 2.65, "r": 0.04, "out": 0.03 },
-          "tail": [[0.898, 2.225, 0.044, 0.06], [0.952, 2.245, 0.044, 0.06]]
+          "tailOut": 0.056,
+          "low": { "z": 0.96, "y": 2.44, "r": 0.072, "out": 0.032 },
+          "high": { "z": 0.926, "y": 2.65, "r": 0.04, "out": 0.03 },
+          "tail": [[0.906, 2.215, 0.042, 0.06], [0.96, 2.235, 0.042, 0.06]]
         },
         "skirt": {
           "plan": [
@@ -697,7 +698,7 @@
       "position": 1,
       "plate": 0,
       "audit": {
-        "length": 20.9195,
+        "length": 20.9202,
         "steel": false,
         "clear": [[[-9.75, 1.17, -0.27], [7.55, 2.95, 0.27]]],
         "glazing": [[-5.6, 2.52], [-3.5, 2.52], [-1.5, 2.52], [0.5, 2.52], [2.5, 2.52]],
@@ -851,8 +852,8 @@
         "centerY": 2.055,
         "floor": 1.14,
         "recess": 0.028,
-        "opening": [0.4705, 3.0, 1.125, 0.06],
-        "openingR": 0.07,
+        "opening": [0.4705, 3.0, 1.125, 0.04],
+        "openingR": 0.022,
         "glass": {
           "w": 0.43,
           "h": 1.03,
@@ -904,9 +905,9 @@
         "zone": [-6.26, 4.26],
         "seat": {
           "w": 0.45,
-          "gap": 0.06,
-          "arm": 0.045,
-          "wallGap": 0.03,
+          "gap": 0.05,
+          "arm": 0.04,
+          "wallGap": -0.01,
           "cloth": "seat_ord",
           "plain": "seat_plain",
           "wing": "wing",
@@ -974,6 +975,7 @@
           "materials": ["lcd_info", "lcd_ad"]
         },
         "endDoors": [-1],
+        "blind": "alloy",
         "trimColour": "cove"
       },
       "decals": [
@@ -1149,9 +1151,9 @@
         "zone": [-7.44, 7.159999999999999],
         "seat": {
           "w": 0.45,
-          "gap": 0.06,
-          "arm": 0.045,
-          "wallGap": 0.03,
+          "gap": 0.05,
+          "arm": 0.04,
+          "wallGap": -0.01,
           "cloth": "seat_ord",
           "plain": "seat_plain",
           "wing": "wing",
@@ -1220,6 +1222,7 @@
           "materials": ["lcd_info", "lcd_ad"]
         },
         "endDoors": [-1, 1],
+        "blind": "alloy",
         "trimColour": "cove"
       },
       "decals": [
@@ -1498,9 +1501,9 @@
         "zone": [-7.16, 7.4399999999999995],
         "seat": {
           "w": 0.45,
-          "gap": 0.06,
-          "arm": 0.045,
-          "wallGap": 0.03,
+          "gap": 0.05,
+          "arm": 0.04,
+          "wallGap": -0.01,
           "cloth": "seat_ord",
           "plain": "seat_plain",
           "wing": "wing",
@@ -1569,6 +1572,7 @@
           "materials": ["lcd_info", "lcd_ad"]
         },
         "endDoors": [-1, 1],
+        "blind": "alloy",
         "trimColour": "cove"
       },
       "decals": [
@@ -1880,9 +1884,9 @@
         "zone": [-7.16, 7.4399999999999995],
         "seat": {
           "w": 0.45,
-          "gap": 0.06,
-          "arm": 0.045,
-          "wallGap": 0.03,
+          "gap": 0.05,
+          "arm": 0.04,
+          "wallGap": -0.01,
           "cloth": "seat_ord",
           "plain": "seat_plain",
           "wing": "wing",
@@ -1952,6 +1956,7 @@
           "materials": ["lcd_info", "lcd_ad"]
         },
         "endDoors": [-1, 1],
+        "blind": "alloy",
         "trimColour": "cove"
       },
       "decals": [
@@ -1962,6 +1967,15 @@
           "w": 0.66,
           "h": 0.0825,
           "rect": [0, 384, 1024, 128],
+          "material": "decals"
+        },
+        {
+          "x": 6.0,
+          "y": 2.1,
+          "z": 1.4702,
+          "w": 0.16,
+          "h": 0.16,
+          "rect": [1024, 256, 180, 180],
           "material": "decals"
         }
       ],
@@ -2127,9 +2141,9 @@
       "position": 6,
       "plate": 4,
       "audit": {
-        "length": 20.9195,
+        "length": 20.9202,
         "steel": false,
-        "clear": [[[-9.75, 1.17, -0.2], [7.55, 2.95, 0.2]]],
+        "clear": [[[-9.75, 1.17, -0.27], [7.55, 2.95, 0.27]]],
         "glazing": [[-3.5, 2.52], [-2.4, 2.52], [-1.2, 2.52], [1.1, 2.52], [2.3, 2.52]],
         "screens": [
           {
@@ -2302,8 +2316,8 @@
         "centerY": 2.055,
         "floor": 1.14,
         "recess": 0.028,
-        "opening": [0.4705, 3.0, 1.125, 0.06],
-        "openingR": 0.07,
+        "opening": [0.4705, 3.0, 1.125, 0.04],
+        "openingR": 0.022,
         "glass": {
           "w": 0.43,
           "h": 1.03,
@@ -2354,10 +2368,10 @@
         "wallZ": 1.362,
         "zone": [-4.06, 4.38],
         "seat": {
-          "w": 0.475,
-          "gap": 0.085,
-          "arm": 0.055,
-          "wallGap": 0.01,
+          "w": 0.46,
+          "gap": 0.055,
+          "arm": 0.04,
+          "wallGap": -0.015,
           "cloth": "seat_green",
           "plain": "seat_green",
           "wing": null,
@@ -2425,6 +2439,7 @@
           "materials": ["lcd_info", "lcd_ad"]
         },
         "endDoors": [-1],
+        "blind": "wood_warm",
         "trimColour": "wood_warm"
       },
       "decals": [

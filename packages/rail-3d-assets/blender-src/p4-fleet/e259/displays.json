@@ -104,7 +104,9 @@
       "counted": "128x32 full-color LED (4:1 aspect) set inside the black window band beside each single door, matching pass-case Shiosai photographs.",
       "default": "shiosai-choshi",
       "rotation": ["shiosai-choshi", "shiosai-via"],
-      "bind": { "carNumber": "position" },
+      "bind": {
+        "carNumber": "Lower left, blue numeral about 15 dots high in box [6, 16, 16, 15]. Left out of the baked frame because one car file serves several cars."
+      },
       "frames": {
         "shiosai-choshi": {
           "content": {
@@ -115,14 +117,43 @@
           },
           "seconds": null,
           "source": ["side-shiosai", "timetable"],
-          "zones": [{ "rect": [90, 1, 36, 13], "color": "187838" }],
+          "zones": [
+            {
+              "rect": [90, 1, 36, 13],
+              "color": "187838"
+            }
+          ],
           "text": [
-            { "s": "特急", "font": "jp", "box": [2, 1, 30, 13], "ink": "R" },
-            { "s": "しおさい", "font": "jp", "box": [34, 1, 52, 13], "ink": "G" },
-            { "s": "指定席", "font": "jp", "box": [92, 2, 32, 11], "ink": "W" },
-            { "s": "1", "font": "en", "box": [6, 16, 16, 15], "ink": "B" },
-            { "s": "銚", "font": "jp", "box": [46, 16, 18, 15], "ink": "W" },
-            { "s": "子", "font": "jp", "box": [86, 16, 18, 15], "ink": "W" }
+            {
+              "s": "特急",
+              "font": "jp",
+              "box": [2, 1, 30, 13],
+              "ink": "R"
+            },
+            {
+              "s": "しおさい",
+              "font": "jp",
+              "box": [34, 1, 52, 13],
+              "ink": "G"
+            },
+            {
+              "s": "指定席",
+              "font": "jp",
+              "box": [92, 2, 32, 11],
+              "ink": "W"
+            },
+            {
+              "s": "銚",
+              "font": "jp",
+              "box": [46, 16, 18, 15],
+              "ink": "W"
+            },
+            {
+              "s": "子",
+              "font": "jp",
+              "box": [86, 16, 18, 15],
+              "ink": "W"
+            }
           ]
         },
         "shiosai-via": {
@@ -134,11 +165,30 @@
           "source": ["side-shiosai", "timetable"],
           "zones": [],
           "text": [
-            { "s": "特急", "font": "jp", "box": [2, 1, 30, 13], "ink": "R" },
-            { "s": "(総武本線経由)", "font": "jp", "box": [34, 1, 90, 13], "ink": "Y" },
-            { "s": "1", "font": "en", "box": [6, 16, 16, 15], "ink": "B" },
-            { "s": "銚", "font": "jp", "box": [46, 16, 18, 15], "ink": "W" },
-            { "s": "子", "font": "jp", "box": [86, 16, 18, 15], "ink": "W" }
+            {
+              "s": "特急",
+              "font": "jp",
+              "box": [2, 1, 30, 13],
+              "ink": "R"
+            },
+            {
+              "s": "(総武本線経由)",
+              "font": "jp",
+              "box": [34, 1, 90, 13],
+              "ink": "Y"
+            },
+            {
+              "s": "銚",
+              "font": "jp",
+              "box": [46, 16, 18, 15],
+              "ink": "W"
+            },
+            {
+              "s": "子",
+              "font": "jp",
+              "box": [86, 16, 18, 15],
+              "ink": "W"
+            }
           ]
         }
       }
@@ -150,7 +200,9 @@
       "canvas": [1280, 720],
       "default": "tokyo-depart",
       "rotation": ["tokyo-depart"],
-      "bind": { "carNumber": "position" },
+      "bind": {
+        "carNumber": "Upper left of the dark header, numeral with 号車 and Car No. below. Left out of the baked frame because one car file serves several cars."
+      },
       "frames": {
         "tokyo-depart": {
           "content": {
@@ -167,24 +219,26 @@
           "source": ["inside-shiosai", "timetable"],
           "composed": "17-inch ceiling LCD Shiosai 3 layout from pass-case populated with train 4003M departing Tokyo 10:10.",
           "elements": [
-            { "t": "rect", "box": [0, 0, 1280, 720], "color": "f8f9fa" },
-            { "t": "rect", "box": [0, 0, 1280, 118], "color": "181c22" },
-            { "t": "rect", "box": [0, 118, 1280, 12], "color": "c41e28" },
             {
-              "t": "text",
-              "s": "1号車",
-              "font": "jp",
-              "box": [32, 16, 160, 56],
-              "color": "ffffff"
+              "t": "rect",
+              "box": [0, 0, 1280, 720],
+              "color": "f8f9fa"
             },
             {
-              "t": "text",
-              "s": "Car No. 1",
-              "font": "en",
-              "box": [36, 78, 140, 28],
-              "color": "c0c8d2"
+              "t": "rect",
+              "box": [0, 0, 1280, 118],
+              "color": "181c22"
             },
-            { "t": "rect", "box": [240, 22, 22, 74], "color": "c41e28" },
+            {
+              "t": "rect",
+              "box": [0, 118, 1280, 12],
+              "color": "c41e28"
+            },
+            {
+              "t": "rect",
+              "box": [240, 22, 22, 74],
+              "color": "c41e28"
+            },
             {
               "t": "text",
               "s": "特急しおさい 3号",
@@ -227,17 +281,72 @@
               "box": [48, 286, 880, 44],
               "color": "b81e24"
             },
-            { "t": "rect", "box": [44, 378, 1192, 34], "color": "c41e28" },
-            { "t": "disc", "at": [96, 395], "d": 28, "color": "ffcc22" },
-            { "t": "disc", "at": [226, 395], "d": 24, "color": "ffffff" },
-            { "t": "disc", "at": [356, 395], "d": 24, "color": "ffffff" },
-            { "t": "disc", "at": [486, 395], "d": 24, "color": "ffffff" },
-            { "t": "disc", "at": [616, 395], "d": 24, "color": "ffffff" },
-            { "t": "disc", "at": [746, 395], "d": 24, "color": "ffffff" },
-            { "t": "disc", "at": [876, 395], "d": 24, "color": "ffffff" },
-            { "t": "disc", "at": [1006, 395], "d": 24, "color": "ffffff" },
-            { "t": "disc", "at": [1174, 395], "d": 28, "color": "ffffff" },
-            { "t": "text", "s": "東京", "font": "jp", "box": [64, 434, 68, 34], "color": "c41e28" },
+            {
+              "t": "rect",
+              "box": [44, 378, 1192, 34],
+              "color": "c41e28"
+            },
+            {
+              "t": "disc",
+              "at": [96, 395],
+              "d": 28,
+              "color": "ffcc22"
+            },
+            {
+              "t": "disc",
+              "at": [226, 395],
+              "d": 24,
+              "color": "ffffff"
+            },
+            {
+              "t": "disc",
+              "at": [356, 395],
+              "d": 24,
+              "color": "ffffff"
+            },
+            {
+              "t": "disc",
+              "at": [486, 395],
+              "d": 24,
+              "color": "ffffff"
+            },
+            {
+              "t": "disc",
+              "at": [616, 395],
+              "d": 24,
+              "color": "ffffff"
+            },
+            {
+              "t": "disc",
+              "at": [746, 395],
+              "d": 24,
+              "color": "ffffff"
+            },
+            {
+              "t": "disc",
+              "at": [876, 395],
+              "d": 24,
+              "color": "ffffff"
+            },
+            {
+              "t": "disc",
+              "at": [1006, 395],
+              "d": 24,
+              "color": "ffffff"
+            },
+            {
+              "t": "disc",
+              "at": [1174, 395],
+              "d": 28,
+              "color": "ffffff"
+            },
+            {
+              "t": "text",
+              "s": "東京",
+              "font": "jp",
+              "box": [64, 434, 68, 34],
+              "color": "c41e28"
+            },
             {
               "t": "text",
               "s": "錦糸町",
@@ -280,7 +389,13 @@
               "box": [842, 434, 68, 34],
               "color": "181e26"
             },
-            { "t": "text", "s": "旭", "font": "jp", "box": [986, 434, 44, 34], "color": "181e26" },
+            {
+              "t": "text",
+              "s": "旭",
+              "font": "jp",
+              "box": [986, 434, 44, 34],
+              "color": "181e26"
+            },
             {
               "t": "text",
               "s": "銚子",
@@ -351,7 +466,11 @@
               "box": [1140, 490, 68, 24],
               "color": "c41e28"
             },
-            { "t": "rect", "box": [0, 620, 1280, 100], "color": "eceef2" },
+            {
+              "t": "rect",
+              "box": [0, 620, 1280, 100],
+              "color": "eceef2"
+            },
             {
               "t": "text",
               "s": "全車指定席  All Seats Reserved  ・  車内は禁煙です (No Smoking)",
@@ -372,7 +491,9 @@
       "rotation": ["choshi-guide"],
       "frames": {
         "choshi-guide": {
-          "content": { "ad": "Original Choshi coastal guide motif" },
+          "content": {
+            "ad": "Original Choshi coastal guide motif"
+          },
           "seconds": null,
           "source": ["own-art"],
           "art": true
@@ -397,8 +518,16 @@
           "source": ["cab-wiki", "timetable"],
           "composed": "Inferred E233-family glass-cockpit speedometer LCD (0-140 km/h) at Tokyo 10:10 (no cab photo available).",
           "elements": [
-            { "t": "rect", "box": [0, 0, 1024, 768], "color": "0e1318" },
-            { "t": "rect", "box": [0, 0, 1024, 76], "color": "1c2632" },
+            {
+              "t": "rect",
+              "box": [0, 0, 1024, 768],
+              "color": "0e1318"
+            },
+            {
+              "t": "rect",
+              "box": [0, 0, 1024, 76],
+              "color": "1c2632"
+            },
             {
               "t": "text",
               "s": "4003M  東京  10:10",
@@ -413,9 +542,25 @@
               "box": [720, 18, 260, 40],
               "color": "56e88a"
             },
-            { "t": "disc", "at": [360, 420], "d": 460, "color": "1c2836" },
-            { "t": "disc", "at": [360, 420], "d": 420, "color": "101720" },
-            { "t": "text", "s": "0", "font": "en", "box": [290, 340, 140, 130], "color": "eef6ff" },
+            {
+              "t": "disc",
+              "at": [360, 420],
+              "d": 460,
+              "color": "1c2836"
+            },
+            {
+              "t": "disc",
+              "at": [360, 420],
+              "d": 420,
+              "color": "101720"
+            },
+            {
+              "t": "text",
+              "s": "0",
+              "font": "en",
+              "box": [290, 340, 140, 130],
+              "color": "eef6ff"
+            },
             {
               "t": "text",
               "s": "km/h",
@@ -423,7 +568,11 @@
               "box": [310, 480, 100, 36],
               "color": "9ab0c8"
             },
-            { "t": "rect", "box": [660, 150, 310, 520], "color": "16202c" },
+            {
+              "t": "rect",
+              "box": [660, 150, 310, 520],
+              "color": "16202c"
+            },
             {
               "t": "text",
               "s": "BC   340 kPa",
@@ -476,8 +625,16 @@
           "source": ["cab-wiki", "timetable"],
           "composed": "Inferred 6-car TIMS status monitor for set Ne003 train 4003M departing Tokyo 10:10 (no cab photo available).",
           "elements": [
-            { "t": "rect", "box": [0, 0, 1024, 768], "color": "0e1520" },
-            { "t": "rect", "box": [0, 0, 1024, 84], "color": "222c3c" },
+            {
+              "t": "rect",
+              "box": [0, 0, 1024, 768],
+              "color": "0e1520"
+            },
+            {
+              "t": "rect",
+              "box": [0, 0, 1024, 84],
+              "color": "222c3c"
+            },
             {
               "t": "text",
               "s": "TIMS  Ne003編成 (6両)",
@@ -492,13 +649,47 @@
               "box": [460, 22, 540, 40],
               "color": "ffd864"
             },
-            { "t": "rect", "box": [24, 118, 976, 220], "color": "162232" },
-            { "t": "round", "box": [52, 152, 136, 120], "radius": 8, "color": "284c72" },
-            { "t": "round", "box": [208, 152, 136, 120], "radius": 8, "color": "224060" },
-            { "t": "round", "box": [364, 152, 136, 120], "radius": 8, "color": "2c5a88" },
-            { "t": "round", "box": [520, 152, 136, 120], "radius": 8, "color": "224060" },
-            { "t": "round", "box": [676, 152, 136, 120], "radius": 8, "color": "2c5a88" },
-            { "t": "round", "box": [832, 152, 136, 120], "radius": 8, "color": "584628" },
+            {
+              "t": "rect",
+              "box": [24, 118, 976, 220],
+              "color": "162232"
+            },
+            {
+              "t": "round",
+              "box": [52, 152, 136, 120],
+              "radius": 8,
+              "color": "284c72"
+            },
+            {
+              "t": "round",
+              "box": [208, 152, 136, 120],
+              "radius": 8,
+              "color": "224060"
+            },
+            {
+              "t": "round",
+              "box": [364, 152, 136, 120],
+              "radius": 8,
+              "color": "2c5a88"
+            },
+            {
+              "t": "round",
+              "box": [520, 152, 136, 120],
+              "radius": 8,
+              "color": "224060"
+            },
+            {
+              "t": "round",
+              "box": [676, 152, 136, 120],
+              "radius": 8,
+              "color": "2c5a88"
+            },
+            {
+              "t": "round",
+              "box": [832, 152, 136, 120],
+              "radius": 8,
+              "color": "584628"
+            },
             {
               "t": "text",
               "s": "1    2    3    4    5    6(G)",
@@ -513,7 +704,11 @@
               "box": [48, 382, 920, 44],
               "color": "56e88a"
             },
-            { "t": "rect", "box": [24, 466, 976, 240], "color": "162232" },
+            {
+              "t": "rect",
+              "box": [24, 466, 976, 240],
+              "color": "162232"
+            },
             {
               "t": "text",
               "s": "東京 10:10 発  ->  次駅 錦糸町 10:18  ->  銚子 12:00 着",

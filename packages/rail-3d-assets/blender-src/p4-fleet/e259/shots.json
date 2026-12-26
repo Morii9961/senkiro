@@ -36,10 +36,10 @@
   },
   "06-underside": {
     "cars": { "moha259": 0 },
-    "eye": [5.2, 0.16, -0.35],
-    "look": [-1.0, 1.05, -0.1],
-    "lens": 16,
-    "exposure": 1.8
+    "eye": [4.6, 0.12, -2.3],
+    "look": [-1.2, 1.0, 0.1],
+    "lens": 20,
+    "exposure": 0.8
   },
   "07-cab": {
     "cars": { "kuro": 0 },
@@ -47,7 +47,7 @@
     "look": [10.0, 3.38, -0.24],
     "lens": 17,
     "size": [1920, 1200],
-    "exposure": 1.4
+    "exposure": 2.6
   },
   "08-saloon": {
     "cars": { "kuha": 0 },
@@ -94,7 +94,7 @@
     "eye": [4.55, 2.55, 0.4],
     "look": [5.6, 1.9, -0.9],
     "lens": 18,
-    "exposure": 1.5
+    "exposure": 3.4
   },
   "15-kuha-side": {
     "cars": { "kuha": 0 },
@@ -183,7 +183,7 @@
     "eye": [9.25, 3.72, -0.3],
     "look": [9.98, 3.32, -0.3],
     "lens": 34,
-    "exposure": 0.6
+    "exposure": 1.6
   },
   "75-lamps-head": {
     "cars": { "kuro": 0 },
