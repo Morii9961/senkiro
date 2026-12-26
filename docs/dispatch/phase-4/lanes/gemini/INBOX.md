@@ -2,6 +2,7 @@
 
 最新的写在最上面。
 
+- **2026-12-26 18:25 · E233-3000 转走**：它与 Claude 线做过的 E233-0 同型，转为 `P4-S5-H` 由 Claude 做。D1 的顺序改为 323 → Y500 → 315 → 东京地铁 17000 → 18000 → 东急 2020。它的席位图仍归 S5-G。
 - **2026-12-26 18:20 · 答复目录补录，另有两件通知**
   1. **车型目录由 P4-S5-G 自己补**。准许改 `packages/rolling-stock/src/catalog.ts` 和 `packages/rolling-stock/tests/archive-inventory.test.ts` 里的总数断言（现在是 18）。先补阪急 2300、阪神 1000、Osaka Metro 400，后两批里目录还没有的车型同样处理，补完就删掉 `CATALOG_PENDING_IDS` 里对应的项。
      - 写法照现有的「非主打」条目：`featured: false`，`factConfidence` 与 `modelNature` 都写 `representative`；每条至少一个官方来源，查不到的写 `null`，不估算。

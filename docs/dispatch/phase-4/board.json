@@ -5,7 +5,7 @@
   "integration_branch": "integration/phase-4",
   "integration_worktree": "E:/SENKIRO/worktrees/integration-phase-4",
   "fork": "38ba910",
-  "updated_at": "2026-12-26T18:08:28+08:00",
+  "updated_at": "2026-12-26T18:24:09+08:00",
   "units": [
     {
       "id": "P4-W0-S1",
@@ -932,7 +932,7 @@
     {
       "id": "P4-S5-D1",
       "wave": "P4-W5",
-      "title": "323、Y500、E233-3000、315、17000、18000、东急 2020",
+      "title": "323、Y500、315、17000、18000、东急 2020",
       "executor": "Gemini 4 Neon",
       "effort": "high",
       "trailer": "Co-authored-by: gemini-code-assist[bot] <176961590+gemini-code-assist[bot]@users.noreply.github.com>",
@@ -946,7 +946,6 @@
       "owned_paths": [
         "packages/rail-3d-assets/blender-src/p4-fleet/323/**",
         "packages/rail-3d-assets/blender-src/p4-fleet/y500/**",
-        "packages/rail-3d-assets/blender-src/p4-fleet/e233-3000/**",
         "packages/rail-3d-assets/blender-src/p4-fleet/315/**",
         "packages/rail-3d-assets/blender-src/p4-fleet/metro-17000/**",
         "packages/rail-3d-assets/blender-src/p4-fleet/metro-18000/**",
@@ -1150,9 +1149,9 @@
       "id": "P4-S10",
       "wave": "P4-W6",
       "title": "全国 JR 营业公里",
-      "executor": "Codex GPT-6.3 Astra",
+      "executor": "Claude Sonnet 5.6",
       "effort": "high",
-      "trailer": "Co-authored-by: Codex <267193182+codex@users.noreply.github.com>",
+      "trailer": "Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>",
       "branch": "cx/p4-operating-km",
       "worktree": "E:/Workteree/SENKIRO/cx-operating-km",
       "brief": "docs/dispatch/phase-4/codex-compute.md",
@@ -1166,16 +1165,16 @@
         "packages/fare-engine/**"
       ],
       "status": "planned",
-      "lane": "codex",
-      "note": "先查有没有合法来源，没有就写清结论收工"
+      "lane": "claude",
+      "note": "从 Codex 队列转来；先查有没有合法来源，有才另开 Opus 会话录数据"
     },
     {
       "id": "P4-S5-F",
       "wave": "P4-W6",
       "title": "车模细节分级与显存控制",
-      "executor": "Codex GPT-6.3 Astra",
+      "executor": "Claude Opus 5.6",
       "effort": "high",
-      "trailer": "Co-authored-by: Codex <267193182+codex@users.noreply.github.com>",
+      "trailer": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
       "branch": "cx/p4-fleet-lod",
       "worktree": "E:/Workteree/SENKIRO/cx-fleet-lod",
       "brief": "docs/dispatch/phase-4/codex-compute.md",
@@ -1189,7 +1188,31 @@
         "packages/rail-3d-assets/src/manifests/p4-fleet-lod.ts"
       ],
       "status": "planned",
-      "lane": "codex"
+      "lane": "claude",
+      "note": "从 Codex 队列转来；先出 E233-0 与 E235-1000，供 S6-B 接列车"
+    },
+    {
+      "id": "P4-S5-H",
+      "wave": "P4-W6",
+      "title": "E233 系 3000 番台",
+      "executor": "Claude Opus 5.6",
+      "effort": "high",
+      "trailer": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+      "branch": "claude/p4-fleet-e233-3000",
+      "worktree": "E:/Workteree/SENKIRO/p4-fleet-e233-3000",
+      "brief": "docs/dispatch/phase-4/s5-h-e233-3000.md",
+      "report": "docs/dispatch/reports/p4-fleet-e233-3000.md",
+      "depends_on": [
+        "P4-S5-C",
+        "P4-W0-R7"
+      ],
+      "owned_paths": [
+        "packages/rail-3d-assets/blender-src/p4-fleet/e233-3000/**",
+        "packages/rail-3d-assets/src/manifests/p4-fleet-e233-3000.ts"
+      ],
+      "status": "planned",
+      "lane": "claude",
+      "note": "从 Gemini D1 转来，与 E233-0 同型"
     },
     {
       "id": "P4-S11",
@@ -1257,6 +1280,7 @@
         "P4-S5-E2",
         "P4-S5-E3",
         "P4-S5-G",
+        "P4-S5-H",
         "P4-S6-I",
         "P4-S9",
         "P4-S10",

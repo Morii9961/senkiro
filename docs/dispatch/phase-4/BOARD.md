@@ -2,9 +2,9 @@
 
 > 由 `render-board.mjs` 从 `board.json` 生成，不要手改本文件。
 
-更新时间：2026-12-26 18:08 · 集成线：`integration/phase-4` · 主控：P4-Coord (Claude Opus 5.6)
+更新时间：2026-12-26 18:24 · 集成线：`integration/phase-4` · 主控：P4-Coord (Claude Opus 5.6)
 
-共 48 单：等前置 8 · 进行中 11 · 已合入 29
+共 49 单：等前置 9 · 进行中 11 · 已合入 29
 
 ## W0 · 契约与调研
 
@@ -69,7 +69,7 @@
 
 | 单号 | 内容 | 主控 | 模型 | 分支 | 前置 | 状态 | 备注 |
 |---|---|---|---|---|---|---|---|
-| [P4-S5-D1](s5-d-fleet-batch-3.md) | 323、Y500、E233-3000、315、17000、18000、东急 2020 | Gemini | Gemini 4 Neon · High | `gm/p4-d1-323` | P4-W0-R7 | 进行中 | 先用 323 探路，合格后再放后面六款 |
+| [P4-S5-D1](s5-d-fleet-batch-3.md) | 323、Y500、315、17000、18000、东急 2020 | Gemini | Gemini 4 Neon · High | `gm/p4-d1-323` | P4-W0-R7 | 进行中 | 先用 323 探路，合格后再放后面六款 |
 | [P4-S5-D2](s5-d-fleet-batch-3.md) | 阪急 2300、京阪 8000、阪神 1000、281、名铁 2000 | Gemini | Gemini 4 Neon · High | `gm/p4-d2-hankyu-2300` | P4-W0-R7 | 进行中 | 先用阪急 2300 与 9300 系 PRiVACE 车探路 |
 | [P4-S5-D3](s5-d-fleet-batch-3.md) | E353、大阪地铁 400、丸之内 2000、733、函馆 9600 | Gemini | Gemini 4 Neon · High | `gm/p4-d3-e353` | P4-W0-R7 | 进行中 | 先用 E353 探路 |
 | [P4-S5-E1](s5-e-codex-heavy.md) | E5 与 H5 | Codex | Codex GPT-6.3 Astra · XHigh | `cx/p4-e5-h5` | P4-S5-C2 | 等前置 | 复用 N700S 的车头曲面工具与高速转向架 |
@@ -83,8 +83,9 @@
 |---|---|---|---|---|---|---|---|
 | [P4-S6-I](codex-compute.md) | 编译器分块流式化，两条全环 | Codex | Codex GPT-6.3 Astra · High | `cx/p4-city-loops` | P4-S6-B1 | 进行中 | 分桶落盘 M1 已提交（f0c383a），195 条用例过；接着做京都、梅田逐字节回归和全环 |
 | [P4-S9](codex-compute.md) | 真实时刻表进路线搜索 | Codex | Codex GPT-6.3 Astra · High | `cx/p4-timetables` | P4-S1 | 进行中 | 四家公开数据已转换，名古屋只有逐站发车、对不上车次 |
-| [P4-S10](codex-compute.md) | 全国 JR 营业公里 | Codex | Codex GPT-6.3 Astra · High | `cx/p4-operating-km` | P4-S1、P4-S3 | 等前置 | 先查有没有合法来源，没有就写清结论收工 |
-| [P4-S5-F](codex-compute.md) | 车模细节分级与显存控制 | Codex | Codex GPT-6.3 Astra · High | `cx/p4-fleet-lod` | P4-S5-C、P4-S5-A-R1 | 等前置 |  |
+| [P4-S10](codex-compute.md) | 全国 JR 营业公里 | Claude | Sonnet 5.6 · High | `cx/p4-operating-km` | P4-S1、P4-S3 | 等前置 | 从 Codex 队列转来；先查有没有合法来源，有才另开 Opus 会话录数据 |
+| [P4-S5-F](codex-compute.md) | 车模细节分级与显存控制 | Claude | Opus 5.6 · High | `cx/p4-fleet-lod` | P4-S5-C、P4-S5-A-R1 | 等前置 | 从 Codex 队列转来；先出 E233-0 与 E235-1000，供 S6-B 接列车 |
+| [P4-S5-H](s5-h-e233-3000.md) | E233 系 3000 番台 | Claude | Opus 5.6 · High | `claude/p4-fleet-e233-3000` | P4-S5-C、P4-W0-R7 | 等前置 | 从 Gemini D1 转来，与 E233-0 同型 |
 | [P4-S11](codex-compute.md) | 站内寻路：付费区规则与坡道 | Codex | Codex GPT-6.3 Astra · High | `cx/p4-hub-router` | P4-FIX1 | 等前置 |  |
 | P4-S8 | 车型图鉴页接入新车模与展示台 | Claude | Opus 5.6 · High | `claude/p4-vehicle-gallery` | P4-S6-B | 等前置 | 等 S6-B 装好车模加载后开工 |
-| P4-EXIT | 全国制霸统计、全栈联调与 Exit Gate 4 | Claude | Opus 5.6 · XHigh | `feat/p4-exit` | P4-FIX1、P4-S6-B、P4-S6-H、P4-S5-C2、P4-S5-C3、P4-S5-D1、P4-S5-D2、P4-S5-D3、P4-S5-E1、P4-S5-E2、P4-S5-E3、P4-S5-G、P4-S6-I、P4-S9、P4-S10、P4-S5-F、P4-S11、P4-S8 | 等前置 |  |
+| P4-EXIT | 全国制霸统计、全栈联调与 Exit Gate 4 | Claude | Opus 5.6 · XHigh | `feat/p4-exit` | P4-FIX1、P4-S6-B、P4-S6-H、P4-S5-C2、P4-S5-C3、P4-S5-D1、P4-S5-D2、P4-S5-D3、P4-S5-E1、P4-S5-E2、P4-S5-E3、P4-S5-G、P4-S5-H、P4-S6-I、P4-S9、P4-S10、P4-S5-F、P4-S11、P4-S8 | 等前置 |  |
