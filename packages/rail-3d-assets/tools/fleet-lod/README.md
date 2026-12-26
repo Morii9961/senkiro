@@ -43,7 +43,7 @@ Four things to mind:
 - `far` has no door nodes. Take the rest positions from `near` or `mid`.
 - `mat_v3_decals` keeps its texture coordinates, but its picture is 1024 px in `mid` and 512 px in `far`. Code that copies figures by pixel has to read the 2048 px sheet of `near`.
 - Bogies of different levels must not share one instanced mesh.
-- Memory on the card falls only once no car of a series is `near`: one near car brings nearly all pictures of its train with it.
+- Memory on the card falls most once no car of a series is `near`: a near car brings most pictures of its train with it.
 
 ## How a level is made
 
