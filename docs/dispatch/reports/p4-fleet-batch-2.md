@@ -1,6 +1,6 @@
 # Dispatch Report — P4-S5-C3（JR 西日本 225 系 100 番台、JR 东日本 E259）
 
-- **Status**: 225 系 100 番台完工；E259 只完成照片量测，做完后补 §3
+- **Status**: 225 系 100 番台、E259 都已完工；回归样本 `e235-000/` 的灯组已同步（§4）
 - **Branch**: `claude/p4-fleet-batch-2-aefb12`
 - **Model Used**: Claude Opus 5.6。接手前 `225-100/` 与 `e259/` 的初稿由 Gemini 做成，本单按照片逐项重核；225 系的车头、车内、车顶与规格全部重写。
 - **清漆检查**：接手前的用例会放过没有清漆的涂装，已用小分支 `feat/p4-fleet-lacquer-check` 单独修好（实做 `e03a319`，合并 `3d62e0c`）。
@@ -9,9 +9,11 @@
 
 - 改动全部在派单书 §5 列出的目录内：`YES`
   - `packages/rail-3d-assets/blender-src/p4-fleet/225-100/**`、`…/e259/**`
-  - `packages/rail-3d-assets/blender-src/p4-fleet/common/saloon_convertible.py`（新文件；`common/` 已有文件没有改）
+  - `packages/rail-3d-assets/blender-src/p4-fleet/common/saloon_convertible.py`、`…/saloon_reclining.py`（新文件；`common/` 已有文件没有改）
+  - `packages/rail-3d-assets/blender-src/p4-fleet/e235-000/**`（主控另派的灯组同步）
   - `packages/rail-3d-assets/src/manifests/p4-fleet.ts`（只加本单车型的段落）
   - `packages/rail-3d-assets/tests/p4-fleet-spec.test.ts`（规格用例按 `build.py` 的规则合并 `defaults`、`groups`、`cars`）
+  - `packages/rail-3d-assets/tests/p4-fleet-glb.test.ts`（窗玻璃透明度：规格表写了就按规格表核对，限 0.41–0.75；没写仍是 0.41）
   - `docs/dispatch/reports/p4-fleet-batch-2.md`
 - `pnpm-lock.yaml` 没有变化。GLB、渲染图、照片都不在 Git 里。
 
@@ -132,3 +134,128 @@
 | `endDoors[]` | 车端墙与钢制拉门：`end`、`depth`、`half`、`doorTop`、`top`、`window`；门节点 `gangway_door_*` 带 `slideZ` |
 
 节点：`saloon_seats`、`luggage_racks`、`tsurikawa`、`saloon_ceiling`、`saloon_floor`、`saloon_fittings`、`saloon_screen_mounts`、`saloon_lcd_left`、`saloon_lcd_right`、`saloon_end_*`、`gangway_door_*`。屏面以外的节点不要用 `saloon_lcd_` 开头，GLB 用例要求这类节点带贴图坐标。
+
+## 3. JR 东日本 E259（Ne003 编成，6 辆，2023 年新涂装）
+
+### 3.1 交付的 GLB
+
+位置：`E:\Workteree\SENKIRO-packs\p4-fleet\jr-east-e259\2026.12.26-1\`，附 `pack-index.json`。
+
+车号 → GLB（1 号车在东京一侧，6 号车在成田机场、铫子一侧）：
+
+| 号车 | 车号 | GLB | 定员 | 说明 |
+|---:|---|---|---:|---|
+| 1 | クハE258-3 | `kuha.glb` | 40 | 带驾驶室，两处车门；自身车头朝 +X，编组时绕 Y 转 180° |
+| 2 | モハE258-3 | `moha258.glb` | 56 | 无受电弓 |
+| 3 | モハE259-3 | `moha259.glb` | 56 | 受电弓一台 |
+| 4 | モハE258-503 | `moha258.glb` | 56 | 与 2 号车共用 |
+| 5 | モハE259-503 | `moha259-500.glb` | 54 | 受电弓两台，其中一台折叠备用；轮椅席 |
+| 6 | クロE259-3 | `kuro.glb` | 28 | 绿色车，带驾驶室，一处车门；朝铫子 |
+
+- 逐节判断的结果：2、4 号车外形与座席数相同，共用一件；其余四节各一件。4 号车用共用件时，车体和车内的车号仍写モハE258-3。
+- 侧屏与车内屏上的号车没有烘焙进贴图，因为一件 GLB 要供两节车使用。位置和字色写在 `displays.json` 的 `bind.carNumber`，由运行时补画。
+- 「SERIES E259」、N'EX 标识、JR 标、枕巾上的徽标都**没有画**，枕巾与贯通门罩是素面。
+
+### 3.2 尺寸依据
+
+| 项目 | 采用值 | 依据 |
+|---|---|---|
+| 全长（连结面间） | 先头 21.430、中间 20.500 m | [日文维基](https://ja.wikipedia.org/wiki/JR%E6%9D%B1%E6%97%A5%E6%9C%ACE259%E7%B3%BB%E9%9B%BB%E8%BB%8A) |
+| 车体宽 | 2.946 m（最大宽 2.976 m 含突出物） | 同上 |
+| 屋顶高、地板高 | 3.655、1.140 m | 同上 |
+| 最大高 | 先头 4.0525、中间 4.025 m；先头驾驶室顶做到 4.05 m | 同上 |
+| 天花高、屏处净高 | 2.305、2.030 m | 同上 |
+| 车门、客室端门 | 单开 0.935 m；双开 1.100 m | 同上 |
+| 受电弓折叠高 | 3.980 m | 同上 |
+| 座距 | 普通车 1.020、绿色车 1.160 m | 日文维基与 JR 东日本；英文维基写 1.030，未采用 |
+| 车体（不含车钩）长 | 先头 20.920、中间 20.000 m | **照片推算** |
+| 车头曲面、灯组、窗、裙板 | 见 `spec.json`、`front.py` | **照片推算**，约 ±30 mm |
+| 转向架中心距、轴距、轮径 | 13.8、2.1、0.86 m | 查不到公布值，**推定** |
+| 座椅宽、扶手宽 | 普通 0.45、绿色 0.46 m；走道净宽不小于 0.54 m | **推定** |
+| 接触线高 | 4.80 m | **推定** |
+
+车头是用照片反求相机后量出来的。反求结果比公布全长长约 90 mm，所以 x = 9 m 以前的纵深统一乘 0.955，让连结面落在 21.430 m；横向与高度没有缩放。
+
+### 3.3 灯组、屏幕、涂装逐项对照
+
+| 部位 | 实拍 | 模型 | 结论 |
+|---|---|---|---|
+| 灯组形状 | 每侧一只竖长的五边形灯罩，上窄下宽、外角偏下，黑边 | 同 | 一致 |
+| 前照灯 | 灯罩内上方一只小圆灯、中部一只大圆灯，亮时大灯偏暖白 | 同 | 一致 |
+| 尾灯 | 灯罩底部两块方形红灯，熄灭时为暗红 | 同；亮、灭各有一张图（`76-lamps-tail`、`75-lamps-head`） | 数量、位置一致；新涂装编成尾灯点亮的近景没有找到，亮度为**推定** |
+| 前面方向幕 | 没有 | 没有加 | 一致 |
+| 侧面屏 | 黑窗带内，每侧一块全彩 LED；上行「特急」红、「しおさい」绿、「指定席」绿底白字；下行号车蓝、「銚子」白 | 128×32 点，内容与颜色同；号车留给运行时 | 一致 |
+| 车内屏 | 走道上方双联 17 英寸 LCD，左为列车信息，右为案内 | 同；左右两屏的排版为原创 | 位置、形状一致 |
+| 车身 | 白色，窗带黑色连续，屋顶红色 | 同 | 一致 |
+| 肩部 | 先头车驾驶室两侧为银色，斜线与红色屋顶相接 | 同 | 一致 |
+| 正面 | 贯通门罩为银灰（新涂装），两扇，中缝可见 | 同，无文字 | 除不画的文字外一致 |
+| 驾驶室 | 白色拱柱、黑色三角侧窗、深色圆顶 | 同 | 一致 |
+| 裙板 | 白色护板、深灰下缘、两侧白色尖角 | 同 | 一致 |
+| 绿色车后端 | 旧涂装照片中车尾有一小窗 | 同；新涂装下该段的灰面按照片做 | 一致 |
+
+默认画面是一趟真实列车：特急しおさい 3 号 銚子行 4003M（東京 10:10、錦糸町 10:18、千葉 10:48、銚子 12:00，[JR 东日本时刻表](https://www.jreast-timetable.jp/2701/train/035/038151.html)）。
+
+### 3.4 审片与照片对照
+
+目录：`E:\Workteree\SENKIRO-evidence\2026-12-26\p4-fleet-e259\`，31 张，40 采样，每张看过成图。
+
+照片代号（只在本机对照，不进 Git）：
+
+- **A 正前与斜 45°**　[Ne003 新涂装](https://commons.wikimedia.org/wiki/File:JRE_Series-E259R-Ne003.jpg)、[佐仓—物井](https://commons.wikimedia.org/wiki/File:JRE_E259_between_Sakura_and_Monoi_2024-09-22.jpg)
+- **B 侧面**　Commons 的 KuroE259-1、MohaE259-1、MohaE258-1（旧涂装，用来量窗、门、车底箱），见[分类页](https://commons.wikimedia.org/wiki/Category:JR_East_E259)
+- **C 侧屏与车内屏**　[pass-case](https://pass-case.com/area/kanto/chiba/p-15735)
+- **D 车内**　[クハE258-15 客室](https://commons.wikimedia.org/wiki/File:JRE_Kuha-E258-15_Inside.jpg)、[出入台](https://commons.wikimedia.org/wiki/File:JRE_Kuha-E258-15_Deck.jpg)、[クロE259-15](https://commons.wikimedia.org/wiki/File:JRE_Kuro-E259-15_Inside.jpg)、[行李架](https://commons.wikimedia.org/wiki/File:JREast-E259_inside_trunk_space.jpg)
+- **E 车底**　[DT77](https://commons.wikimedia.org/wiki/File:JR-EastE259-DT77.jpg)、[TR262A](https://commons.wikimedia.org/wiki/File:Truck_TR262A_TscE259.jpg)
+
+| 图 | 覆盖 | 照片 | 仍有的差异 |
+|---|---|---|---|
+| `01-front` `04-front-detail` | 正前 | A | 不画文字与标识；编成号没有印；电气连结器旁软管简化 |
+| `02-quarter` | 斜 45° | A | 同上 |
+| `03-side` `20-mid-side` `32-panto-2-side` | 正侧 | B | 车底箱面小字没有做；L 侧车底沿用 R 侧排布，**推定** |
+| `15-kuha-side` | 1 号车正侧 | — | 没有正侧照片，窗带长度由定员与门数推出，**推定** |
+| `10-doors-closed` `11-doors-open` | 开关门 | B、D | 门边警示贴纸没有做 |
+| `13-crew-door` | 乘务门 | B | — |
+| `05-roof` `30-panto-1` `33-panto-spare` | 车顶、受电弓 | A、B | 没有近距离俯视照片，小件横向位置为**推定** |
+| `06-underside` | 车底 | B、E | 没有车底仰视照片；底板下的管线没有做 |
+| `07-cab` `74-screens-cab` | 驾驶室 | 无 | **没有找到照片，整个驾驶台为推定**：双 LCD、左手单手柄按文字资料；屏幕画面为原创 |
+| `08-saloon` `09-seats` | 普通车客室、座椅 | D | 枕巾无徽标；椅背网兜简化 |
+| `17-green-saloon` `18-green-seats` | 绿色车客室、座椅 | D | 皮面没有做褶皱；实车头枕翼更外张 |
+| `12-deck` `14-luggage` | 出入台、行李架 | D | AED 柜与案内图没有印文字；厕所、多功能室只做外墙与门 |
+| `34-wheelchair` | 5 号车轮椅席 | D | 地面轮椅标没有做 |
+| `21-mid-end` | 车端 | A | 高压线缆与软管简化 |
+| `60-consist` | 编组 | A | 只排三节示意 |
+| `71-sign-side` | 侧屏近景 | C | 号车由运行时补画 |
+| `72-screens-ceiling` | 车内屏近景 | C、D | 屏组数量与间距为**推定** |
+| `75-lamps-head` `76-lamps-tail` `77-lamp-close` | 前照灯亮、尾灯亮 | A | 见 §3.3 |
+
+### 3.5 验证（E259，实际运行）
+
+@@VERIFY@@
+
+### 3.6 新增公共能力：`common/saloon_reclining.py`
+
+特急车的回转躺椅客室，`"kit": "reclining"`。一对座椅只建一次，再按排盖章。长度单位米，高度从地板算。
+
+| 键 | 含义 |
+|---|---|
+| `zone` | 客室段 `[x0, x1]`：天花、行李架、护墙板与暖气罩的范围 |
+| `floorY`、`wallZ` | 地板高（轨面起）、内墙位置 |
+| `windowPitch` | 白色模塑窗框的宽度。窗格标 `moulded` 才配窗框，按每框窗格数成组 |
+| `seat` | `w`、`gap`、`arm`、`wallGap` 座宽、中缝、扶手宽、离墙；`cloth`、`plain`、`wing`、`cover` 椅面、素布、头枕翼、枕巾材质；`uv`；`leather` 改为皮面缝线；`handle` 走道侧提手材质 |
+| `rows[]` | `x`、`dir`、`sides`；`single` 为单人座，两侧都带头枕翼 |
+| `wood`、`carpet`、`carpetUv`、`blind`、`trimColour` | 护墙板、地毯、窗帘盒、天花弧面材质 |
+| `partitions[]` | 客室端墙：`x`、`face` 朝向、`half`、`top`、`wood`、`plate` 车号牌贴图；门节点 `saloon_door_*` 带 `slideZ` |
+| `decks[]` | 出入台 `from`、`to`：条纹地板、金属天花与筒灯 |
+| `storage[]` | 三层行李架 `from`、`to`、`side`，带密码锁与螺旋绳 |
+| `blocks[]` | 走道旁的房间与柜体：`kind` 可为 `toilet`、`accessible`、`urinal`、`basin`、`room`、`aed`、`cabinet`，只做外墙与门 |
+| `endDoors[]` | 车端墙与带细长窗的双开门：`-1` 后端、`1` 前端；门节点 `gangway_door_*` 带 `slideZ` |
+| `twins` | 双联吊屏，与 `saloon_convertible` 相同 |
+
+节点：`saloon_seats`、`luggage_racks`、`luggage_storage`、`saloon_ceiling`、`saloon_floor`、`saloon_deck`、`saloon_fittings`、`saloon_partition_*`、`saloon_door_*`、`saloon_end_*`、`gangway_door_*`、`saloon_screen_mounts`、`saloon_lcd_left`、`saloon_lcd_right`。
+
+## 4. 回归样本 `e235-000/` 的灯组同步
+
+- 按 3D 线 V3-W4-S1（`e2b8945`）改 `parts.py` 与 `art.ps1`：内侧竖条红色尾灯，外侧 2×2 圆形前照灯；同一提交里的前面、侧面方向幕底图一并同步。
+- 三节重建后用 `compare.py --strict` 与 `assets/glb/v3-fleet/` 的三件对比，退出 0：节点名、三角形数、材质名、包围盒完全一致（最大差 0.000 mm），`audit.py` 3/3 通过。
+- 文件字节不同：公共代码后来改过圆柱的平滑边与 `labels` 贴图，部分节点的顶点数因此不同。V3 资产本身没有动。
+- `common/README.md` 第 9 行仍写着「不要复制 `e235-000` 的灯组」。`common/` 已有文件冻结，本单没有改，留给主控。
