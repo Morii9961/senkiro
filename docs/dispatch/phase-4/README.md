@@ -448,7 +448,7 @@ P4-S6-B M1（`6655438`）与 P4-S5-C3 的 225 系 100 番台（`85b8324`）由�
 
 | 主控 | 单号 | 状态 |
 |---|---|---|
-| Claude | P4-FIX1、P4-S6-B、P4-S5-C3、P4-S5-F、P4-S5-H、P4-S10 → P4-S8 → P4-EXIT | 前三单 2026-12-26 13:32 开工，后三单 18:30 开工；S8 等 FIX1 合入、S6-B 装好车模加载后写派单书 |
+| Claude | P4-FIX1、P4-S6-B、P4-S5-C3、P4-S5-F、P4-S5-H、P4-S10 → P4-S8 → P4-EXIT | 前三单 2026-12-26 13:32 已开工；后三单派单书与[启动提示词](claude-start-prompts.md)已备好，等在桌面端开会话；S8 等 FIX1 合入、S6-B 装好车模加载后写派单书 |
 | Gemini | P4-S5-D1、D2、D3 与 P4-S5-G 并行 | 提示词见 [lanes/gemini](lanes/gemini/START-PROMPT.md) |
 | Codex | 车模：P4-S5-C2、E3 → E1 → E2；计算：P4-S6-I、S9 → S11 → S6-H | C2、E3 已提交源码，等出图；提示词见 [lanes/codex](lanes/codex/START-PROMPT.md)；12-27 收工时在 `STATUS.md` 汇报一次 |
 
