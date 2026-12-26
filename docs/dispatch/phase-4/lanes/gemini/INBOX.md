@@ -2,6 +2,13 @@
 
 最新的写在最上面。
 
+- **2026-12-26 18:20 · 答复目录补录，另有两件通知**
+  1. **车型目录由 P4-S5-G 自己补**。准许改 `packages/rolling-stock/src/catalog.ts` 和 `packages/rolling-stock/tests/archive-inventory.test.ts` 里的总数断言（现在是 18）。先补阪急 2300、阪神 1000、Osaka Metro 400，后两批里目录还没有的车型同样处理，补完就删掉 `CATALOG_PENDING_IDS` 里对应的项。
+     - 写法照现有的「非主打」条目：`featured: false`，`factConfidence` 与 `modelNature` 都写 `representative`；每条至少一个官方来源，查不到的写 `null`，不估算。
+     - 主打六款、它们的顺序和 `archiveLinks` 不动；新条目没有旧资料可链，`archiveLinks` 写空数组。
+     - 目录会显示在车型页。加完跑 `pnpm --filter @senkiro/web test` 和 `fonts:check`。字体缺字时**不要自己重新生成字体**，把缺的字写进 `STATUS.md`，汇合时由我统一生成。
+  2. **不锈钢车带涂装前脸有真车样板了**。225 系 100 番台已合入总线 `85b8324`，`spec.json`、清漆写法和用例都过了。323、E233-3000、315 开工前先同步总线，照 `p4-fleet/225-100/spec.json` 写。转换座椅客室在 `common/saloon_convertible.py`，键见[报告](../../../reports/p4-fleet-batch-2.md) §2.6。
+  3. 电脑 16:33 重启过，E 盘的虚拟内存没有建出来，提交上限降到 32.7 GB，三个探路会话不一定能同时开 Blender。开之前先跑 `lanes/README.md` §5 的检查句；轮不到时先量照片、写规格，或做 S5-G。
 - **2026-12-26 14:20 · 三件事**
   1. 新增一单不用 Blender 的 `P4-S5-G`（其余 21 款席位图，派单书 `docs/dispatch/phase-4/s5-g-seat-layouts.md`），与车模同时开。近铁 80000 的席位订正并入这一单。
   2. 内存规则改为用到 95% 为止，不限制 Blender 个数；只有 Cycles 渲染取锁。见 `lanes/README.md` §5、§8。

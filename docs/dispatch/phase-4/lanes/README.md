@@ -43,11 +43,12 @@
 |---|---|
 | `packages/world-3d-*`、`packages/city-3d-*`、`packages/station-3d`、`packages/data-*`、`packages/contracts`、`packages/route-engine`、`packages/fare-engine`、`apps/**` | Claude。例外只有 Codex 的计算各单，范围以[派单书](../codex-compute.md)写的「写区」为准 |
 | `packages/rail-3d-assets/blender-src/p4-fleet/<车系>/**` | 拥有该车系的那条线；`hankyu-9300/` 归 D2，`e235-1000/` 归 Codex |
-| `…/p4-fleet/common/` **已有文件** | 冻结。只有 Codex 的 `P4-S5-E3` 能改 `underframe.py`，且只能加默认关闭的参数 |
+| `…/p4-fleet/common/` **已有文件** | 冻结。例外两处，都只能加默认关闭的参数：Codex 的 `P4-S5-E3` 改 `underframe.py`；`P4-S5-C2` 为逐门宽度改 `doors.py`、`audit.py`、`trim.py` 与 `README.md` 的 `doors` 一行 |
 | `…/p4-fleet/common/` **新文件** | 都可以加；取名前先看另两条线有没有同名文件 |
 | `packages/rail-3d-assets/src/manifests/p4-fleet.ts` | Claude。另两条线各写自己的清单文件（Gemini 用 `p4-fleet-d1.ts`、`-d2.ts`、`-d3.ts`，Codex 用 `p4-fleet-cx.ts`），在 `p4-fleet.ts` 里只加导入与展开各一行；Codex 另可改 `jr-east-e235-1000` 一段 |
 | `packages/rail-3d-assets/tests/p4-fleet-{spec,glb}.test.ts` | 只有 `P4-S5-C3`。别的单要加检查，新建 `p4-fleet-<车系>.test.ts` |
-| `packages/rolling-stock/src/seat-layout/**`、`packages/rolling-stock/tests/seat-layout-*` | Gemini 的 `P4-S5-G` |
+| `packages/rolling-stock/src/seat-layout/**`、`packages/rolling-stock/tests/seat-layout-*`、`packages/rolling-stock/src/catalog.ts`（只加条目）与 `tests/archive-inventory.test.ts` 的总数 | Gemini 的 `P4-S5-G` |
+| `apps/web/src/assets/fonts/**` | Claude。别的线缺字写进 `STATUS.md`，汇合时统一生成 |
 | `packages/rail-3d-assets/tools/fleet-lod/**`、`src/manifests/p4-fleet-lod.ts` | Codex 的 `P4-S5-F` |
 | `docs/dispatch/phase-4/lanes/<本线>/STATUS.md`、本线各单的报告与派单书 | 本线主控与施工会话 |
 | Phase 4 的 `README.md`、`board.json`、`BOARD.md`、`lanes/README.md`、`lanes/*/INBOX.md`、指令盘 | 只有 Claude |
@@ -64,7 +65,7 @@
    $o = Get-CimInstance Win32_OperatingSystem; '{0:N1} GB commit, {1:N1} GB physical' -f (($o.FreeVirtualMemory - 0.05 * $o.TotalVirtualMemorySize) / 1MB), (($o.FreePhysicalMemory - 0.05 * $o.TotalVisibleMemorySize) / 1MB)
    ```
 
-   实测峰值（提交 / 物理）：Blender 建一款车 4.0 / 2.3 GB，城市编译 1.8 / 1.7 GB。全量测试没有实测，第一个跑的人请记下来。现在先见底的是提交量：虚拟内存文件只有 5 GB，上限 36.7 GB；E 盘的虚拟内存已设好，重启后才生效。
+   实测峰值（提交 / 物理）：Blender 建一款车 4.0 / 2.3 GB，城市编译 1.8 / 1.7 GB。全量测试没有实测，第一个跑的人请记下来。现在先见底的是提交量：2026-12-26 18:02 上限 32.7 GB，虚拟内存只有 C 盘 1 GB。E 盘那份重启后仍没有建出来，最可能的原因是 E 盘开了 BitLocker，开机建文件时还没解锁；已请 Morii 改为调大 C 盘那份。
 3. **全量测试**一次只跑一份，先取 `E:\Workteree\.full-test.lock`，跑完就删。这是为了不让计时用例互相拖到超时，与内存无关。
 4. **不占 C 盘**。临时渲染、贴图和下载放 `E:\Workteree\SENKIRO-evidence\<日期>\<单号>\`，GLB 放 `E:\Workteree\SENKIRO-packs\`，都不进 Git。
 5. 只停自己启动的程序。不删别人的文件、分支、工作树或会话，不用裸 `git stash`。
