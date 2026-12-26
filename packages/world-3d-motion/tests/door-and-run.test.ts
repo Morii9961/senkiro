@@ -100,6 +100,23 @@ describe('door leaf driver', () => {
     expect(() => driver([{ stationId: 'x', side: 'L', sourceId: ' ' }])).toThrow(DoorRigError);
   });
 
+  it('drives cars with three doors a side', () => {
+    const closed: Record<string, number> = {};
+    for (const side of ['L', 'R']) {
+      for (const [i, x] of [5.68, 0, -5.68].entries()) {
+        closed[`door_${side}${i + 1}_a`] = x + 0.32;
+        closed[`door_${side}${i + 1}_b`] = x - 0.32;
+      }
+    }
+    const rests = doorLeafRestsFromNodes(closed, 0.65, 3);
+    expect(rests).toHaveLength(12);
+    const doors = new TrainDoorDriver({ cars: [rests] });
+    doors.command('L', 'open', 0);
+    expect(doors.leafX(0, 'door_L3_a', 99)).toBeCloseTo(-5.36 + 0.65, 9);
+    expect(doors.leafX(0, 'door_R3_a', 99)).toBeCloseTo(-5.36, 9);
+    expect(() => new TrainDoorDriver({ cars: [rests.slice(1)] })).toThrow(DoorRigError);
+  });
+
   it('rejects a car rig with a missing leaf', () => {
     const partial = doorLeafRestsFromNodes(fixtureClosedX()).slice(0, 15);
     expect(() => new TrainDoorDriver({ cars: [partial] })).toThrow(DoorRigError);

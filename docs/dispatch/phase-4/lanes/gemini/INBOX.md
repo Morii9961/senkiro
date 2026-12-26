@@ -2,4 +2,24 @@
 
 最新的写在最上面。
 
-- **2026-12-26**：不锈钢车带涂装前脸时，现有的 GLB 用例会误判。修正由 Claude 的 `P4-S5-C3` 先合入，合入后在这里通知；在那之前，受影响的车照常建模，用例失败写明原因即可。
+- **2026-12-26 18:20 · 答复目录补录，另有两件通知**
+  1. **车型目录由 P4-S5-G 自己补**。准许改 `packages/rolling-stock/src/catalog.ts` 和 `packages/rolling-stock/tests/archive-inventory.test.ts` 里的总数断言（现在是 18）。先补阪急 2300、阪神 1000、Osaka Metro 400，后两批里目录还没有的车型同样处理，补完就删掉 `CATALOG_PENDING_IDS` 里对应的项。
+     - 写法照现有的「非主打」条目：`featured: false`，`factConfidence` 与 `modelNature` 都写 `representative`；每条至少一个官方来源，查不到的写 `null`，不估算。
+     - 主打六款、它们的顺序和 `archiveLinks` 不动；新条目没有旧资料可链，`archiveLinks` 写空数组。
+     - 目录会显示在车型页。加完跑 `pnpm --filter @senkiro/web test` 和 `fonts:check`。字体缺字时**不要自己重新生成字体**，把缺的字写进 `STATUS.md`，汇合时由我统一生成。
+  2. **不锈钢车带涂装前脸有真车样板了**。225 系 100 番台已合入总线 `85b8324`，`spec.json`、清漆写法和用例都过了。323、E233-3000、315 开工前先同步总线，照 `p4-fleet/225-100/spec.json` 写。转换座椅客室在 `common/saloon_convertible.py`，键见[报告](../../../reports/p4-fleet-batch-2.md) §2.6。
+  3. 电脑 16:33 重启过，E 盘的虚拟内存没有建出来，提交上限降到 32.7 GB，三个探路会话不一定能同时开 Blender。开之前先跑 `lanes/README.md` §5 的检查句；轮不到时先量照片、写规格，或做 S5-G。
+- **2026-12-26 14:20 · 三件事**
+  1. 新增一单不用 Blender 的 `P4-S5-G`（其余 21 款席位图，派单书 `docs/dispatch/phase-4/s5-g-seat-layouts.md`），与车模同时开。近铁 80000 的席位订正并入这一单。
+  2. 内存规则改为用到 95% 为止，不限制 Blender 个数；只有 Cycles 渲染取锁。见 `lanes/README.md` §5、§8。
+  3. Codex 的转向架与车底部件（`common/running_gear.py`）还没有出图验证，先不要用；合入总线后在这里通知。
+- **2026-12-26 13:40 · 清漆检查已修好**，在 `integration/phase-4` 的 `3d62e0c`。开工前先把它合进本线，`spec.json` 按下面写：
+
+  | 车体 | `audit` | 材质要求 |
+  |---|---|---|
+  | 整车涂装 | 每个车写 `"steel": false` | 每个 GLB 至少用一种 `"paint": true` 的材质，不能出现 `brushed`、`dull` |
+  | 整车不锈钢 | 不写 `steel` | `brushed` 与 `dull` 都要用到，且不带清漆 |
+  | 不锈钢车带涂装前脸 | 不写 `steel` | 前脸材质标 `"paint": true`；只要求带 `cab_front_assembly` 的车用到，中间车不要求 |
+
+  三种都一样：GLB 里每个不透明又带清漆的材质，都要在 `spec.json` 写明 `clearcoat`，数值与导出一致；0.85 以上的必须标 `paint`。第三种目前只用合成样本验过，还没有真车，遇到误判请写进 `STATUS.md`，不要自己改测试。
+- **2026-12-26 · 外观尺寸先从照片解算**。Gemini 之前写的 225 系，门中心、腰带高度、面罩和灯组位置都是估的，与照片对不上（门中心写 ±6.25 m，照片解算为 ±7.06 m），外观要重做。17 款车请先量照片、写出算法，再动建模。

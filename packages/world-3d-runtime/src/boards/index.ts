@@ -49,6 +49,14 @@ export { NameSign } from './name-sign.ts';
 export * from './name-sign-fields.ts';
 export { NAME_SIGN_LAYOUTS } from './name-signs.ts';
 export { contentKey, paintPanel, panelInputs, signText, stateKey } from './painter.ts';
+export {
+  buildBoardFields,
+  buildGuideSignFields,
+  buildNameSignFields,
+  resolveBoardLayout,
+  resolveGuideSignLayout,
+  resolveNameSignLayout,
+} from './station-sign-wiring.ts';
 
 /** Every departure board there is, by id. A station chooses one and brings its content. */
 export const BOARD_LAYOUTS: Readonly<Record<string, BoardLayout>> = Object.fromEntries(
