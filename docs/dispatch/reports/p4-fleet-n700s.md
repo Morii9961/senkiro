@@ -1,7 +1,7 @@
 # P4-S5-C2 · N700S J27 交接报告
 
 - 施工分支 `cx/p4-n700s`，基点 `7f6e920`（继承 `974c6d3`，已合 `f9ee2d5`）。本报告随实做提交，精确 HEAD 由交接消息给出。Codex。
-- 状态 IN_PROGRESS，实拍观察日 2026-12-26。证据根目录 `E:\Workteree\SENKIRO-evidence\2026-12-26\P4-S5-C2\`。GLB 暂存 `E:\Workteree\SENKIRO-packs\.P4-S5-C2\`。
+- 状态 PAUSED_QUOTA，实拍观察日 2026-12-26。证据根目录 `E:\Workteree\SENKIRO-evidence\2026-12-26\P4-S5-C2\`。GLB 暂存 `E:\Workteree\SENKIRO-packs\.P4-S5-C2\`。
 
 ## 1. 写区
 
@@ -37,3 +37,11 @@ M1 改用双向三次 B 样条。横截面 18 个控制点，纵向 13 站。鼻
 ## 5. 来源与诚实检查
 
 实拍未入库，未引入凭证。外观终审待 Morii。照片无法确定的尺寸均为建模估计。
+
+## 6. 续做
+
+第一窗口 13:51 已用 87%，Blender 启动余量 5.91 GiB。源码检查点 `6775356`，提交前第二次带包 vitest 亦为 13 文件 174 项、退出 0。合并前请主控排除继承的两处测试改动。当前尚未完成 M1 图像验收，不作为可合入整车。
+
+1. `E:\Workteree\SENKIRO-evidence\2026-12-26\P4-S5-C2\bl.ps1` 是本单的串行启动脚本，在本施工树设置 TEMP、TMP 为证据根目录。调用 `pwsh -NoProfile -File "$ev\bl.ps1" build lead-1 review1`，相同参数换成 audit，最后调用 `pwsh -NoProfile -File "$ev\bl.ps1" m1 "" review1 40`。逐次检查退出码，73 锁忙，74 内存不足。脚本内有 Codex、全局渲染锁及内存检查。材质已在 `art\`。构建、审计和五图先前均因余量不足未启动。先核查鼻端和白灰界、灯圈遮挡、座舱位置与开窗、乘务门蓝带及车顶反射。实拍在证据根，文件名 J27-0、J27-3、J35、J2、J30、head、tail、fac016、cab065，扩展名 jpg。逐图写实拍 / 模型 / 结论，发五图路径给主控。
+2. M2 尚未出整编。按 `packages/rolling-stock/src/seat-layout/data/n700s.ts` 及 [JR 东海座席图](https://railway.jr-central.co.jp/train/shinkansen/n700s/seat.html) 对照。7 号车 6–10 排去 B，8/9/10 号均一对客门，11 号 11–13 排去 CDE，留 AB，56 实座和 6 轮椅位，16 号旋转放置后注意反向的座次和设施。5、12 号有弓，车号 745-327、745-627。外风挡和车体端部间距须防重叠。已查阅的台车、受电弓、内装和屏幕照片也在证据目录。
+3. M3 尚未复核默认帧。旧 end_led 固定 1 号车字样，须逐车出图，默认列车 11A，侧面优先采用有实拍的次站帧，防止自由席误写指定席。旧稿中屏幕像素、时刻与未拍到的英文页仍须复核。M4 尚未出包，无清单。pnpm check、pnpm build、GLB audit、gltf-validator、每款 12 张和最终带包 vitest 均未运行。
