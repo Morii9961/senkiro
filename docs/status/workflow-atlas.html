@@ -622,8 +622,8 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
   </dialog>
   <script id="atlas-data" type="application/json">{
   "snapshot": {
-    "hash": "838c21c395930ee21998a5e162addc45c5563645",
-    "date": "2026-12-26T18:42:00+08:00",
+    "hash": "5dda2b9809d1e4903c0b2918a0a4b4e8b8852dbc",
+    "date": "2026-12-26T23:54:08+08:00",
     "at": "2026-12-17T21:29:56+08:00",
     "summary": "Phase 3.5 第二轮 15 单已合入集成线，E1、E3、E4、E7、E10 已修复。余 7 个 E 项，另列 WebKit 图库风险与发布前验收。main 仍为 a489c20。",
     "path": "docs/status/project-status.json"
@@ -679,7 +679,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
     }
   ],
   "phaseFour": {
-    "updatedAt": "2026-12-26T18:41:57+08:00",
+    "updatedAt": "2026-12-26T23:54:06+08:00",
     "branch": "integration/phase-4"
   },
   "environment": "Blender 5.3.1 已装好并核对（E:\\Program Files\\Blender Foundation\\Blender 5.3）",
@@ -29681,14 +29681,84 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
             "insertions": 29,
             "deletions": 24
           }
+        },
+        {
+          "hash": "e27e6642acf60f410825858f7d57ca0b28549ab5",
+          "parents": [
+            "838c21c395930ee21998a5e162addc45c5563645"
+          ],
+          "date": "2026-12-26T18:46:18+08:00",
+          "author": "Morii9961",
+          "subject": "docs(status): show the three new Claude sessions on the workflow atlas",
+          "shortstat": {
+            "files": 2,
+            "insertions": 492,
+            "deletions": 66
+          }
+        },
+        {
+          "hash": "a69a607bef67b147809d06747fa43c46651f8e25",
+          "parents": [
+            "e27e6642acf60f410825858f7d57ca0b28549ab5"
+          ],
+          "date": "2026-12-26T23:05:56+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): answer the Codex lane on loop registration, travel and the solver failure",
+          "shortstat": {
+            "files": 1,
+            "insertions": 9,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "153384879fae00d73d109ed4b1b05a7df2bbdded",
+          "parents": [
+            "a69a607bef67b147809d06747fa43c46651f8e25"
+          ],
+          "date": "2026-12-26T23:06:39+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): let the FIX1 timing run hold the test lock for 40 minutes",
+          "shortstat": {
+            "files": 2,
+            "insertions": 2,
+            "deletions": 2
+          }
+        },
+        {
+          "hash": "7185bff6064525e5a53a9bdac6e1375bfc7fffd4",
+          "parents": [
+            "3bc399f0772d960754fec538c47341808bec007e"
+          ],
+          "date": "2026-12-26T23:17:01+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): record the S10 merge and close the operating-km unit",
+          "shortstat": {
+            "files": 6,
+            "insertions": 18,
+            "deletions": 14
+          }
+        },
+        {
+          "hash": "5dda2b9809d1e4903c0b2918a0a4b4e8b8852dbc",
+          "parents": [
+            "174a6794c9e0ee327f8c6bbc88e0c5f6f113b5b7"
+          ],
+          "date": "2026-12-26T23:54:08+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): record the E259 and LOD merges and close S5-C3",
+          "shortstat": {
+            "files": 5,
+            "insertions": 34,
+            "deletions": 20
+          }
         }
       ],
       "signals": [],
       "milestones": [],
       "shortstat": {
-        "files": 426,
-        "insertions": 56448,
-        "deletions": 12159
+        "files": 442,
+        "insertions": 57003,
+        "deletions": 12261
       },
       "touched": [],
       "packages": [],
@@ -33960,7 +34030,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
           "path": "docs/dispatch/phase-4/board.json"
         },
         {
-          "text": "M1 已合入 6655438：七条线路线形与封闭的地下站台；接着做 M2 六城瓦片",
+          "text": "七城往返与列车已接通，正在接分级；等 FIX1 合入后跑浏览器用例",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
@@ -36296,7 +36366,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "phase": "P4",
       "lane": "parallel-6",
       "wave": "P4-W3",
-      "state": "running",
+      "state": "merged",
       "title": "225 系 100 番台与 E259",
       "branch": "claude/p4-fleet-batch-2-aefb12",
       "base": "658ea716017e7cb6fbe6829d5fbb50e6367b8780",
@@ -36336,6 +36406,49 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
           "subject": "Merge branch 'claude/p4-fleet-batch-2-aefb12' into integration/phase-4 (P4-S5-C3 JR West 225-100 set)",
           "kind": "unit",
           "label": "225 系 100 番台五件车模",
+          "packages": [
+            "rail-3d-assets"
+          ]
+        },
+        {
+          "hash": "a3ceb942cb49eaf4ad050605133068b875e15939",
+          "parents": [
+            "7185bff6064525e5a53a9bdac6e1375bfc7fffd4",
+            "60573273a88d93914401056a0355f702cc0e5cf9"
+          ],
+          "date": "2026-12-26T23:20:43+08:00",
+          "author": "Morii9961",
+          "subject": "Merge branch 'claude/p4-fleet-batch-2-aefb12' into integration/phase-4 (P4-S5-C3 JR East E259 set and E235-000 lamp sync)",
+          "kind": "unit",
+          "label": "E259 五件车模与 E235-000 样本灯组",
+          "packages": [
+            "rail-3d-assets"
+          ]
+        },
+        {
+          "hash": "16c1f5f479954652c937d7f861bce6146cd18709",
+          "parents": [
+            "a3ceb942cb49eaf4ad050605133068b875e15939",
+            "8d8aa4eb27e5aea8ab24bdd4c409aafd24c0ce97"
+          ],
+          "date": "2026-12-26T23:23:32+08:00",
+          "author": "Morii9961",
+          "subject": "Merge branch 'claude/p4-fleet-batch-2-aefb12' into integration/phase-4 (P4-S5-C3 report)",
+          "kind": "unit",
+          "label": "第二批车模报告",
+          "packages": []
+        },
+        {
+          "hash": "dd7cad58c1fc0a493b2ecc9a3658360422c625b3",
+          "parents": [
+            "16c1f5f479954652c937d7f861bce6146cd18709",
+            "db29caf35b1743f7cfa8a3577a439c027b212270"
+          ],
+          "date": "2026-12-26T23:31:10+08:00",
+          "author": "Morii9961",
+          "subject": "Merge branch 'claude/p4-fleet-batch-2-aefb12' into integration/phase-4 (P4-S5-C3 E259 screen times)",
+          "kind": "unit",
+          "label": "E259 车内屏按公布时刻",
           "packages": [
             "rail-3d-assets"
           ]
@@ -36461,14 +36574,165 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
             "insertions": 507,
             "deletions": 7
           }
+        },
+        {
+          "hash": "25d7c6c7257e4f616bc4f6c308f2b31db275106f",
+          "parents": [
+            "914a90e9d5387d086ab635b2c697d183605dca0d"
+          ],
+          "date": "2026-12-26T18:43:18+08:00",
+          "author": "Morii9961",
+          "subject": "feat(rail-3d-assets): start the E259 model with its spec, nose and reclining saloon",
+          "shortstat": {
+            "files": 8,
+            "insertions": 4476,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "a7f4a1e5d17490262e4a34029e4451d4a3359238",
+          "parents": [
+            "25d7c6c7257e4f616bc4f6c308f2b31db275106f"
+          ],
+          "date": "2026-12-26T19:06:46+08:00",
+          "author": "Morii9961",
+          "subject": "feat(rail-3d-assets): finish the E259 nose, saloons, cab and displays",
+          "shortstat": {
+            "files": 7,
+            "insertions": 337,
+            "deletions": 125
+          }
+        },
+        {
+          "hash": "afd9e4749d9e46efa4c0d8b2d4ec6e2364802ee0",
+          "parents": [
+            "a7f4a1e5d17490262e4a34029e4451d4a3359238"
+          ],
+          "date": "2026-12-26T23:03:37+08:00",
+          "author": "Morii9961",
+          "subject": "feat(rail-3d-assets): register the E259 pack and let a spec declare darker window glass",
+          "shortstat": {
+            "files": 3,
+            "insertions": 395,
+            "deletions": 1
+          }
+        },
+        {
+          "hash": "868ad873d4856d786730bd556ce4f17b7c3f9a73",
+          "parents": [
+            "afd9e4749d9e46efa4c0d8b2d4ec6e2364802ee0"
+          ],
+          "date": "2026-12-26T23:06:48+08:00",
+          "author": "Morii9961",
+          "subject": "fix(rail-3d-assets): bring the E235-000 sample to the V3-W4-S1 lamps and signs",
+          "shortstat": {
+            "files": 2,
+            "insertions": 44,
+            "deletions": 23
+          }
+        },
+        {
+          "hash": "bebe95f1e322403a7a60ea2fe59faf272897e44a",
+          "parents": [
+            "868ad873d4856d786730bd556ce4f17b7c3f9a73"
+          ],
+          "date": "2026-12-26T23:08:10+08:00",
+          "author": "Morii9961",
+          "subject": "docs(rail-3d-assets): report the E259 series and the E235-000 lamp sync",
+          "shortstat": {
+            "files": 1,
+            "insertions": 129,
+            "deletions": 2
+          }
+        },
+        {
+          "hash": "7e08f5d9601c73069a6f22176672f6deb6e4c464",
+          "parents": [
+            "bebe95f1e322403a7a60ea2fe59faf272897e44a",
+            "153384879fae00d73d109ed4b1b05a7df2bbdded"
+          ],
+          "date": "2026-12-26T23:08:10+08:00",
+          "author": "Morii9961",
+          "subject": "Merge branch 'integration/phase-4' into claude/p4-fleet-batch-2-aefb12 (sync before P4-S5-C3 E259 merge)",
+          "shortstat": null
+        },
+        {
+          "hash": "89c130f594bbe853b3a55da800391f8cf9eafb22",
+          "parents": [
+            "7e08f5d9601c73069a6f22176672f6deb6e4c464"
+          ],
+          "date": "2026-12-26T23:14:26+08:00",
+          "author": "Morii9961",
+          "subject": "fix(rail-3d-assets): keep the E259 window band black under studio light",
+          "shortstat": {
+            "files": 1,
+            "insertions": 1,
+            "deletions": 1
+          }
+        },
+        {
+          "hash": "60573273a88d93914401056a0355f702cc0e5cf9",
+          "parents": [
+            "89c130f594bbe853b3a55da800391f8cf9eafb22"
+          ],
+          "date": "2026-12-26T23:20:29+08:00",
+          "author": "Morii9961",
+          "subject": "docs(rail-3d-assets): record the E259 checks and the final pack",
+          "shortstat": {
+            "files": 2,
+            "insertions": 23,
+            "deletions": 11
+          }
+        },
+        {
+          "hash": "8d8aa4eb27e5aea8ab24bdd4c409aafd24c0ce97",
+          "parents": [
+            "60573273a88d93914401056a0355f702cc0e5cf9"
+          ],
+          "date": "2026-12-26T23:23:30+08:00",
+          "author": "Morii9961",
+          "subject": "docs(rail-3d-assets): record both fleet batch 2 merges",
+          "shortstat": {
+            "files": 1,
+            "insertions": 10,
+            "deletions": 3
+          }
+        },
+        {
+          "hash": "6a373e53694cb14f7e76ccaf06b7aefb1767263f",
+          "parents": [
+            "8d8aa4eb27e5aea8ab24bdd4c409aafd24c0ce97"
+          ],
+          "date": "2026-12-26T23:26:59+08:00",
+          "author": "Morii9961",
+          "subject": "fix(rail-3d-assets): show every stop and the published times on the E259 screens",
+          "shortstat": {
+            "files": 2,
+            "insertions": 118,
+            "deletions": 58
+          }
+        },
+        {
+          "hash": "db29caf35b1743f7cfa8a3577a439c027b212270",
+          "parents": [
+            "6a373e53694cb14f7e76ccaf06b7aefb1767263f"
+          ],
+          "date": "2026-12-26T23:31:08+08:00",
+          "author": "Morii9961",
+          "subject": "docs(rail-3d-assets): record the E259 screen fix and register the rebuilt pack",
+          "shortstat": {
+            "files": 2,
+            "insertions": 16,
+            "deletions": 14
+          }
         }
       ],
       "signals": [],
       "milestones": [],
       "shortstat": {
-        "files": 37,
-        "insertions": 10784,
-        "deletions": 4483
+        "files": 66,
+        "insertions": 16333,
+        "deletions": 4721
       },
       "touched": [
         "rail-3d-assets"
@@ -36489,15 +36753,36 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
           "path": "docs/dispatch/phase-4/board.json"
         },
         {
-          "text": "225 系 100 番台五件已合入 85b8324，正在做 E259",
+          "text": "225 系 100 番台与 E259 都已合入",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
-      "evidence": [],
+      "evidence": [
+        {
+          "path": "docs/dispatch/reports/p4-fleet-batch-2.md",
+          "text": "| `pnpm check` | 0 | 28 项全过，无缓存 |"
+        },
+        {
+          "path": "docs/dispatch/reports/p4-fleet-batch-2.md",
+          "text": "| `pnpm check` | 0 | 28 项全过（23 项缓存） |"
+        },
+        {
+          "path": "docs/dispatch/reports/p4-fleet-batch-2.md",
+          "text": "| 225 系 100 番台 | `85b8324` | 单包 vitest 183 条、`check`、`build` 都是 0；全量 `test` 第一次因内存不足退出 1，重跑 55/55 退出 0 |"
+        },
+        {
+          "path": "docs/dispatch/reports/p4-fleet-batch-2.md",
+          "text": "| E259、`e235-000` 灯组 | `a3ceb94` | 单包 vitest 195 条、`check`、`build` 都是 0；全量 `test` 55/55 退出 0（51 项缓存） |"
+        }
+      ],
       "links": [
         {
           "path": "docs/dispatch/phase-4/s5-c2-c3-fleet-batch-2.md",
           "label": "派单书"
+        },
+        {
+          "path": "docs/dispatch/reports/p4-fleet-batch-2.md",
+          "label": "交接报告"
         },
         {
           "path": "docs/dispatch/phase-4/BOARD.md",
@@ -37810,7 +38095,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
           "path": "docs/dispatch/phase-4/board.json"
         },
         {
-          "text": "Chromium 全量 183 条有 7 条失败，修到 0",
+          "text": "代码已完成，等电脑空下来重跑 3D 用例",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
@@ -38666,7 +38951,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "phase": "P4",
       "lane": "parallel-3",
       "wave": "P4-W6",
-      "state": "running",
+      "state": "merged",
       "title": "全国 JR 营业公里",
       "branch": "claude/p4-operating-km-6cd3f6",
       "base": "9855a4c7c75db0d7a729ffc00c8ad16f2384e68d",
@@ -38678,8 +38963,146 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "nextCrew": null,
       "relay": null,
       "starts": "9855a4c7c75db0d7a729ffc00c8ad16f2384e68d",
-      "merges": [],
-      "commits": [],
+      "merges": [
+        {
+          "hash": "3bc399f0772d960754fec538c47341808bec007e",
+          "parents": [
+            "153384879fae00d73d109ed4b1b05a7df2bbdded",
+            "5b4642cce091d556a0a6d87f5795e67d1fdb84d4"
+          ],
+          "date": "2026-12-26T23:15:15+08:00",
+          "author": "Morii9961",
+          "subject": "Merge claude/p4-operating-km-6cd3f6: P4-S10 M1 operating-km source survey",
+          "kind": "unit",
+          "label": "全国 JR 营业公里来源核对：没有可再分发的来源",
+          "packages": []
+        }
+      ],
+      "commits": [
+        {
+          "hash": "36528e6fdda7076ca8250c3473f974d35632d7d6",
+          "parents": [
+            "9855a4c7c75db0d7a729ffc00c8ad16f2384e68d"
+          ],
+          "date": "2026-12-26T18:45:24+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): record JR East operating-km terms and published material",
+          "shortstat": {
+            "files": 1,
+            "insertions": 43,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "3b920304068e726ec1700c0bb70ee6e4af4b66c4",
+          "parents": [
+            "36528e6fdda7076ca8250c3473f974d35632d7d6"
+          ],
+          "date": "2026-12-26T18:47:31+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): record JR West operating-km terms and published material",
+          "shortstat": {
+            "files": 1,
+            "insertions": 22,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "4814af9d7d7834eeb019a25767b8f79f010b39c3",
+          "parents": [
+            "3b920304068e726ec1700c0bb70ee6e4af4b66c4"
+          ],
+          "date": "2026-12-26T18:49:38+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): record JR Central operating-km terms and published material",
+          "shortstat": {
+            "files": 1,
+            "insertions": 20,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "4de26ced06283f9c0d51fdca8059e3c682ca2209",
+          "parents": [
+            "4814af9d7d7834eeb019a25767b8f79f010b39c3"
+          ],
+          "date": "2026-12-26T18:49:39+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): record JR Hokkaido operating-km terms and published material",
+          "shortstat": {
+            "files": 1,
+            "insertions": 18,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "c8be6df9e99295921e792d91969913af4ee4aeb4",
+          "parents": [
+            "4de26ced06283f9c0d51fdca8059e3c682ca2209"
+          ],
+          "date": "2026-12-26T18:52:05+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): record JR Shikoku operating-km terms and published material",
+          "shortstat": {
+            "files": 1,
+            "insertions": 19,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "ffc12b4c2c5b1e89b2d5b4f50b4b36ebc4bcf695",
+          "parents": [
+            "c8be6df9e99295921e792d91969913af4ee4aeb4"
+          ],
+          "date": "2026-12-26T18:52:34+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): record JR Kyushu operating-km terms and published material",
+          "shortstat": {
+            "files": 1,
+            "insertions": 19,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "b01a8f76dc85b977f65699bbf94ed7a2c02fbdf9",
+          "parents": [
+            "ffc12b4c2c5b1e89b2d5b4f50b4b36ebc4bcf695"
+          ],
+          "date": "2026-12-26T23:04:58+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): record government and public operating-km sources",
+          "shortstat": {
+            "files": 1,
+            "insertions": 90,
+            "deletions": 3
+          }
+        },
+        {
+          "hash": "faad731d5249456eafe55f74782f17cdb239da28",
+          "parents": [
+            "b01a8f76dc85b977f65699bbf94ed7a2c02fbdf9"
+          ],
+          "date": "2026-12-26T23:12:49+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): conclude that no redistributable station-level JR operating-km source exists",
+          "shortstat": {
+            "files": 1,
+            "insertions": 43,
+            "deletions": 3
+          }
+        },
+        {
+          "hash": "5b4642cce091d556a0a6d87f5795e67d1fdb84d4",
+          "parents": [
+            "faad731d5249456eafe55f74782f17cdb239da28",
+            "153384879fae00d73d109ed4b1b05a7df2bbdded"
+          ],
+          "date": "2026-12-26T23:14:36+08:00",
+          "author": "Morii9961",
+          "subject": "Merge integration/phase-4 into claude/p4-operating-km-6cd3f6",
+          "shortstat": null
+        }
+      ],
       "signals": [],
       "milestones": [
         {
@@ -38712,9 +39135,9 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
         }
       ],
       "shortstat": {
-        "files": 0,
-        "insertions": 0,
-        "deletions": 0
+        "files": 8,
+        "insertions": 274,
+        "deletions": 6
       },
       "touched": [],
       "packages": [],
@@ -38729,7 +39152,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
           "path": "docs/dispatch/phase-4/board.json"
         },
         {
-          "text": "第一步只查合法来源、写报告；有来源再另开 Opus 会话录数据",
+          "text": "没有现行且可再分发的站间营业公里，不录数据",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
@@ -38738,6 +39161,10 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
         {
           "path": "docs/dispatch/phase-4/codex-compute.md",
           "label": "派单书"
+        },
+        {
+          "path": "docs/dispatch/reports/p4-operating-km.md",
+          "label": "交接报告"
         },
         {
           "path": "docs/dispatch/phase-4/BOARD.md",
@@ -38771,8 +39198,198 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "nextCrew": null,
       "relay": null,
       "starts": "9855a4c7c75db0d7a729ffc00c8ad16f2384e68d",
-      "merges": [],
-      "commits": [],
+      "merges": [
+        {
+          "hash": "174a6794c9e0ee327f8c6bbc88e0c5f6f113b5b7",
+          "parents": [
+            "dd7cad58c1fc0a493b2ecc9a3658360422c625b3",
+            "8ac146b11d927b62ba95061eccb457011cdb5fa8"
+          ],
+          "date": "2026-12-26T23:49:39+08:00",
+          "author": "Morii9961",
+          "subject": "Merge claude/p4-fleet-lod-0db41d: P4-S5-F LOD packs of four fleet series",
+          "kind": "unit",
+          "label": "四款车的近中远三级分级包",
+          "packages": [
+            "rail-3d-assets"
+          ]
+        }
+      ],
+      "commits": [
+        {
+          "hash": "bf4867069da2d5fc6f76ac624a51ffbb839cfa12",
+          "parents": [
+            "9855a4c7c75db0d7a729ffc00c8ad16f2384e68d"
+          ],
+          "date": "2026-12-26T19:05:06+08:00",
+          "author": "Morii9961",
+          "subject": "feat(rail-3d-assets): make middle and far levels of the fleet models",
+          "shortstat": {
+            "files": 15,
+            "insertions": 2437,
+            "deletions": 1
+          }
+        },
+        {
+          "hash": "c98ba298a9659067adcb8d09fef3d5a1fa5a6888",
+          "parents": [
+            "bf4867069da2d5fc6f76ac624a51ffbb839cfa12"
+          ],
+          "date": "2026-12-26T23:01:59+08:00",
+          "author": "Morii9961",
+          "subject": "feat(rail-3d-assets): list the LOD packs of E233-0 and E235-1000",
+          "shortstat": {
+            "files": 1,
+            "insertions": 563,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "e6ba253c8f5ac3e578b3744de774b4231db297b6",
+          "parents": [
+            "c98ba298a9659067adcb8d09fef3d5a1fa5a6888"
+          ],
+          "date": "2026-12-26T23:05:35+08:00",
+          "author": "Morii9961",
+          "subject": "fix(rail-3d-assets): keep the picture of lit panels in the far level",
+          "shortstat": {
+            "files": 3,
+            "insertions": 6,
+            "deletions": 4
+          }
+        },
+        {
+          "hash": "1d80290196dc66c6a889eea56ec0c0581bd9a3d2",
+          "parents": [
+            "e6ba253c8f5ac3e578b3744de774b4231db297b6"
+          ],
+          "date": "2026-12-26T23:07:29+08:00",
+          "author": "Morii9961",
+          "subject": "feat(rail-3d-assets): refresh the LOD packs with lit panels",
+          "shortstat": {
+            "files": 1,
+            "insertions": 8,
+            "deletions": 8
+          }
+        },
+        {
+          "hash": "21fc5dde67eac45f53a9ba44245a8603d4668fa9",
+          "parents": [
+            "1d80290196dc66c6a889eea56ec0c0581bd9a3d2"
+          ],
+          "date": "2026-12-26T23:19:33+08:00",
+          "author": "Morii9961",
+          "subject": "fix(rail-3d-assets): time each LOD case from both eyes in one browser",
+          "shortstat": {
+            "files": 2,
+            "insertions": 46,
+            "deletions": 24
+          }
+        },
+        {
+          "hash": "7ee385b56baad1d57a87dca8ca0a0cfc037a9635",
+          "parents": [
+            "21fc5dde67eac45f53a9ba44245a8603d4668fa9",
+            "7185bff6064525e5a53a9bdac6e1375bfc7fffd4"
+          ],
+          "date": "2026-12-26T23:19:34+08:00",
+          "author": "Morii9961",
+          "subject": "Merge integration/phase-4 into claude/p4-fleet-lod-0db41d",
+          "shortstat": null
+        },
+        {
+          "hash": "82288d57f1091018d03ff06772ec97559b7a611c",
+          "parents": [
+            "7ee385b56baad1d57a87dca8ca0a0cfc037a9635"
+          ],
+          "date": "2026-12-26T23:26:57+08:00",
+          "author": "Morii9961",
+          "subject": "docs(rail-3d-assets): report the LOD packs of E233-0 and E235-1000",
+          "shortstat": {
+            "files": 1,
+            "insertions": 133,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "8e6c6a7f21dddc6531d1a8074d5e20767e262569",
+          "parents": [
+            "82288d57f1091018d03ff06772ec97559b7a611c",
+            "16c1f5f479954652c937d7f861bce6146cd18709"
+          ],
+          "date": "2026-12-26T23:26:58+08:00",
+          "author": "Morii9961",
+          "subject": "Merge integration/phase-4 into claude/p4-fleet-lod-0db41d",
+          "shortstat": null
+        },
+        {
+          "hash": "d4f10b2d6d8e80d9b5dc355a162ae70b081abfef",
+          "parents": [
+            "8e6c6a7f21dddc6531d1a8074d5e20767e262569"
+          ],
+          "date": "2026-12-26T23:31:52+08:00",
+          "author": "Morii9961",
+          "subject": "feat(rail-3d-assets): list the LOD packs of Hankyu 9300 and 225-100",
+          "shortstat": {
+            "files": 1,
+            "insertions": 451,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "9e553812b86ede241993f849bb677a3f6e603f68",
+          "parents": [
+            "d4f10b2d6d8e80d9b5dc355a162ae70b081abfef",
+            "dd7cad58c1fc0a493b2ecc9a3658360422c625b3"
+          ],
+          "date": "2026-12-26T23:31:52+08:00",
+          "author": "Morii9961",
+          "subject": "Merge integration/phase-4 into claude/p4-fleet-lod-0db41d",
+          "shortstat": null
+        },
+        {
+          "hash": "c2ca2314b2adff7e2844954b93e4986c16ac861e",
+          "parents": [
+            "9e553812b86ede241993f849bb677a3f6e603f68"
+          ],
+          "date": "2026-12-26T23:41:12+08:00",
+          "author": "Morii9961",
+          "subject": "fix(rail-3d-assets): sink the layers below paint so far cars do not flicker",
+          "shortstat": {
+            "files": 6,
+            "insertions": 286,
+            "deletions": 191
+          }
+        },
+        {
+          "hash": "5695890b94f634ccbe21d8d716b8df78a30a37e0",
+          "parents": [
+            "c2ca2314b2adff7e2844954b93e4986c16ac861e"
+          ],
+          "date": "2026-12-26T23:42:50+08:00",
+          "author": "Morii9961",
+          "subject": "feat(rail-3d-assets): refresh the LOD packs of all four series",
+          "shortstat": {
+            "files": 2,
+            "insertions": 154,
+            "deletions": 152
+          }
+        },
+        {
+          "hash": "8ac146b11d927b62ba95061eccb457011cdb5fa8",
+          "parents": [
+            "5695890b94f634ccbe21d8d716b8df78a30a37e0"
+          ],
+          "date": "2026-12-26T23:49:30+08:00",
+          "author": "Morii9961",
+          "subject": "docs(rail-3d-assets): report the LOD packs of the four series",
+          "shortstat": {
+            "files": 2,
+            "insertions": 115,
+            "deletions": 53
+          }
+        }
+      ],
       "signals": [],
       "milestones": [
         {
@@ -38805,11 +39422,13 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
         }
       ],
       "shortstat": {
-        "files": 0,
-        "insertions": 0,
-        "deletions": 0
+        "files": 34,
+        "insertions": 4199,
+        "deletions": 433
       },
-      "touched": [],
+      "touched": [
+        "rail-3d-assets"
+      ],
       "packages": [],
       "owned": [
         "`packages/rail-3d-assets/tools/fleet-lod/**`",
@@ -38823,7 +39442,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
           "path": "docs/dispatch/phase-4/board.json"
         },
         {
-          "text": "先出 E233-0 与 E235-1000 的分级包，供 S6-B 接列车",
+          "text": "四款已合入 174a679，正在补 E259 的分级包",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
@@ -38917,7 +39536,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
           "path": "docs/dispatch/phase-4/board.json"
         },
         {
-          "text": "从 Gemini D1 转来，与 E233-0 同型；先解照片与灯组",
+          "text": "头车前脸已做好，正在做其余车体",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
@@ -56186,6 +56805,386 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
         "world-3d-runtime"
       ],
       "validation": null
+    },
+    {
+      "hash": "e27e6642acf60f410825858f7d57ca0b28549ab5",
+      "label": "docs(status): show the three new Claude sessions on the workflow atlas",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-26T18:46:18+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "a69a607bef67b147809d06747fa43c46651f8e25",
+      "label": "docs(phase-4): answer the Codex lane on loop registration, travel and the solver failure",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-26T23:05:56+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "153384879fae00d73d109ed4b1b05a7df2bbdded",
+      "label": "docs(phase-4): let the FIX1 timing run hold the test lock for 40 minutes",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-26T23:06:39+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "3bc399f0772d960754fec538c47341808bec007e",
+      "label": "全国 JR 营业公里来源核对：没有可再分发的来源",
+      "phase": "P4",
+      "unitId": "P4-S10",
+      "date": "2026-12-26T23:15:15+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "7185bff6064525e5a53a9bdac6e1375bfc7fffd4",
+      "label": "docs(phase-4): record the S10 merge and close the operating-km unit",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-26T23:17:01+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "a3ceb942cb49eaf4ad050605133068b875e15939",
+      "label": "E259 五件车模与 E235-000 样本灯组",
+      "phase": "P4",
+      "unitId": "P4-S5-C3",
+      "date": "2026-12-26T23:20:43+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "16c1f5f479954652c937d7f861bce6146cd18709",
+      "label": "第二批车模报告",
+      "phase": "P4",
+      "unitId": "P4-S5-C3",
+      "date": "2026-12-26T23:23:32+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "dd7cad58c1fc0a493b2ecc9a3658360422c625b3",
+      "label": "E259 车内屏按公布时刻",
+      "phase": "P4",
+      "unitId": "P4-S5-C3",
+      "date": "2026-12-26T23:31:10+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "174a6794c9e0ee327f8c6bbc88e0c5f6f113b5b7",
+      "label": "四款车的近中远三级分级包",
+      "phase": "P4",
+      "unitId": "P4-S5-F",
+      "date": "2026-12-26T23:49:39+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "5dda2b9809d1e4903c0b2918a0a4b4e8b8852dbc",
+      "label": "docs(phase-4): record the E259 and LOD merges and close S5-C3",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-26T23:54:08+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
     }
   ],
   "matrix": [
@@ -56366,8 +57365,8 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
     }
   ],
   "kpis": {
-    "commits": 1321,
-    "merges": 172,
+    "commits": 1354,
+    "merges": 177,
     "relays": 28,
     "parallelMean": 3,
     "parallelPeak": 4
