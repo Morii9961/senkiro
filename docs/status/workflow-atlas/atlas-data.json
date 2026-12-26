@@ -1,7 +1,7 @@
 {
   "snapshot": {
-    "hash": "383e7bc13e93bf74a860643b46b8a91b2b1ca5e9",
-    "date": "2026-12-26T13:29:30+08:00",
+    "hash": "cfc01b9ddfdb751640a532fefaab509bfbd769ba",
+    "date": "2026-12-26T13:32:08+08:00",
     "at": "2026-12-17T21:29:56+08:00",
     "summary": "Phase 3.5 第二轮 15 单已合入集成线，E1、E3、E4、E7、E10 已修复。余 7 个 E 项，另列 WebKit 图库风险与发布前验收。main 仍为 a489c20。",
     "path": "docs/status/project-status.json"
@@ -57,7 +57,7 @@
     }
   ],
   "phaseFour": {
-    "updatedAt": "2026-12-26T13:29:03+08:00",
+    "updatedAt": "2026-12-26T13:32:07+08:00",
     "branch": "integration/phase-4"
   },
   "environment": "Blender 5.3.1 已装好并核对（E:\\Program Files\\Blender Foundation\\Blender 5.3）",
@@ -28807,14 +28807,42 @@
             "insertions": 837,
             "deletions": 183
           }
+        },
+        {
+          "hash": "8525b5e35a459f6a4e21e955460baf0f87f28e78",
+          "parents": [
+            "383e7bc13e93bf74a860643b46b8a91b2b1ca5e9"
+          ],
+          "date": "2026-12-26T13:30:50+08:00",
+          "author": "Morii9961",
+          "subject": "docs(status): refresh the workflow atlas for three coordinators",
+          "shortstat": {
+            "files": 2,
+            "insertions": 7185,
+            "deletions": 1687
+          }
+        },
+        {
+          "hash": "cfc01b9ddfdb751640a532fefaab509bfbd769ba",
+          "parents": [
+            "8525b5e35a459f6a4e21e955460baf0f87f28e78"
+          ],
+          "date": "2026-12-26T13:32:08+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): launch the Claude lane units",
+          "shortstat": {
+            "files": 4,
+            "insertions": 17,
+            "deletions": 14
+          }
         }
       ],
       "signals": [],
       "milestones": [],
       "shortstat": {
-        "files": 351,
-        "insertions": 44506,
-        "deletions": 9971
+        "files": 357,
+        "insertions": 51708,
+        "deletions": 11672
       },
       "touched": [],
       "packages": [],
@@ -32917,10 +32945,10 @@
       "wave": "P4-W3",
       "state": "running",
       "title": "重点城市实景接入：六城瓦片、地下站台、列车与案内板",
-      "branch": "feat/p4-city-tiles",
+      "branch": "claude/p4-city-tiles-wiring-1f5652",
       "base": "95061a061040dac9e0807bc7f8dc8ae7bde6792c",
       "declaredBase": null,
-      "worktree": "E:/Workteree/SENKIRO/p4-city-tiles",
+      "worktree": "E:/Workteree/SENKIRO/p4-city-tiles-wiring-1f5652",
       "crew": [
         "Gemini",
         "Claude"
@@ -36637,16 +36665,18 @@
       "phase": "P4",
       "lane": "parallel-6",
       "wave": "P4-W4",
-      "state": "waiting",
+      "state": "running",
       "title": "站内 3D 关闭按钮被遮挡与字体缺字",
-      "branch": "claude/p4-fix1-station-close",
-      "base": null,
+      "branch": "claude/p4-fix1-station-close-6b0a87",
+      "base": "8525b5e35a459f6a4e21e955460baf0f87f28e78",
       "declaredBase": null,
-      "worktree": "E:/Workteree/SENKIRO/claude-fix1-station-close",
-      "crew": [],
-      "nextCrew": "Claude",
+      "worktree": "E:/Workteree/SENKIRO/p4-fix1-station-close-6b0a87",
+      "crew": [
+        "Claude"
+      ],
+      "nextCrew": null,
       "relay": null,
-      "starts": null,
+      "starts": "8525b5e35a459f6a4e21e955460baf0f87f28e78",
       "merges": [],
       "commits": [],
       "signals": [],
@@ -53520,6 +53550,82 @@
         "world-3d-runtime"
       ],
       "validation": null
+    },
+    {
+      "hash": "8525b5e35a459f6a4e21e955460baf0f87f28e78",
+      "label": "docs(status): refresh the workflow atlas for three coordinators",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-26T13:30:50+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "cfc01b9ddfdb751640a532fefaab509bfbd769ba",
+      "label": "docs(phase-4): launch the Claude lane units",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-26T13:32:08+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
     }
   ],
   "matrix": [
@@ -53700,7 +53806,7 @@
     }
   ],
   "kpis": {
-    "commits": 1292,
+    "commits": 1294,
     "merges": 169,
     "relays": 27,
     "parallelMean": 3,
