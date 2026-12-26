@@ -95,7 +95,7 @@ export const p4FleetLod: Readonly<Record<string, FleetLodSeries>> = {
   // jr-east-e233-0
   'jr-east-e233-0': {
     packId: 'p4-fleet-lod/jr-east-e233-0',
-    version: '2026.12.26-1',
+    version: '2026.12.26-2',
     sourceVersion: '2026.12.25-1',
     droppedNodes: {
       mid: [
@@ -421,7 +421,7 @@ export const p4FleetLod: Readonly<Record<string, FleetLodSeries>> = {
   // jr-east-e235-1000
   'jr-east-e235-1000': {
     packId: 'p4-fleet-lod/jr-east-e235-1000',
-    version: '2026.12.26-1',
+    version: '2026.12.26-2',
     sourceVersion: '2026.12.26-1',
     droppedNodes: {
       mid: [
@@ -513,23 +513,23 @@ export const p4FleetLod: Readonly<Record<string, FleetLodSeries>> = {
         },
         mid: {
           file: 'lead.mid.glb',
-          bytes: 1474852,
-          sha256: '66fc91f863b820ba8e7f6818b33e7abca61d3a80f76a23653464dc6ea4db076d',
+          bytes: 1482924,
+          sha256: 'beed3a2bd659037a803db7c88a788d1109922a24480ad2e24b9c0101f543d5bf',
           triangles: 54619,
           draws: 331,
           mergedDraws: 43,
           vertices: 73930,
-          textureBytes: 17127340,
+          textureBytes: 17826376,
         },
         far: {
           file: 'lead.far.glb',
-          bytes: 321276,
-          sha256: '98238b5223e6b875e278579b9e4be95e118016f865b48bcdc23da49d564fb4e6',
+          bytes: 324224,
+          sha256: 'cc0770541e2194de81e0ee35661eb40fb2e4d5c49e269e195b4e060511bd060f',
           triangles: 27253,
           draws: 83,
           mergedDraws: 23,
           vertices: 51123,
-          textureBytes: 2030592,
+          textureBytes: 2052444,
         },
       },
       mid: {
