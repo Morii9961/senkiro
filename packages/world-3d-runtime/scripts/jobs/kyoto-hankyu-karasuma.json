@@ -12,7 +12,9 @@
     "screenDoors": "none",
     "tunnelKind": "box",
     "accentColorHex": "#1b8f5a",
-    "surfaceColors": { "mat_ug_paving": [1.05, 0.95, 0.86] },
+    "surfaceColors": {
+      "mat_ug_paving": [1.05, 0.95, 0.86]
+    },
     "kitVersion": "2026.12.25-1"
   },
   "vertical": {
@@ -36,6 +38,87 @@
   ],
   "tracks": [
     {
+      "trackId": "hankyu-osaka-umeda",
+      "relationId": 10255878,
+      "name": {
+        "ja": "京都線 大阪梅田方面",
+        "en": "Kyoto Line for Osaka-umeda"
+      },
+      "trackRefs": {
+        "karasuma": "2",
+        "kyoto-kawaramachi": "3"
+      },
+      "service": {
+        "lineNameJa": "京都線",
+        "lineNameEn": "Kyoto Line",
+        "lineColorHex": "#1b8f5a",
+        "carCount": 8,
+        "carLengthM": 18.9,
+        "directionJa": "大阪梅田 方面",
+        "directionEn": "for Osaka-umeda",
+        "headCarNumber": 1,
+        "boardLayoutId": "hankyu",
+        "nameSignLayoutId": "hankyu",
+        "guideSignLayoutId": "hankyu",
+        "trainType": {
+          "ja": "特急",
+          "en": "Limited Exp."
+        },
+        "fleetPack": {
+          "series": "hankyu-9300",
+          "version": "2026.12.25-1"
+        },
+        "rollingStock": {
+          "ja": "9300系",
+          "en": "9300 series"
+        },
+        "boardingLamps": "none",
+        "signage": {
+          "lineCode": "HK",
+          "lineVariantJa": "",
+          "doorsPerSide": 3,
+          "stations": {
+            "kyoto-kawaramachi": {
+              "header": {
+                "ja": "大阪梅田",
+                "en": "Osaka-umeda"
+              },
+              "board": {
+                "ja": "大阪梅田",
+                "en": "Osaka-umeda"
+              },
+              "train": {
+                "ja": "大阪梅田",
+                "en": "Osaka-umeda"
+              },
+              "next": {
+                "ja": "烏丸",
+                "en": "Karasuma"
+              }
+            },
+            "karasuma": {
+              "header": {
+                "ja": "大阪梅田",
+                "en": "Osaka-umeda"
+              },
+              "board": {
+                "ja": "大阪梅田",
+                "en": "Osaka-umeda"
+              },
+              "train": {
+                "ja": "大阪梅田",
+                "en": "Osaka-umeda"
+              },
+              "next": {
+                "ja": "桂",
+                "en": "Katsura"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
       "trackId": "hankyu-kyoto-kawaramachi",
       "relationId": 10255877,
       "name": {
@@ -51,7 +134,7 @@
         "lineNameEn": "Kyoto Line",
         "lineColorHex": "#1b8f5a",
         "carCount": 8,
-        "carLengthM": 19,
+        "carLengthM": 18.9,
         "directionJa": "京都河原町 方面",
         "directionEn": "for Kyoto-kawaramachi",
         "headCarNumber": 8,
@@ -110,87 +193,6 @@
               "next": {
                 "ja": "",
                 "en": ""
-              }
-            }
-          }
-        }
-      }
-    },
-    {
-      "trackId": "hankyu-osaka-umeda",
-      "relationId": 10255878,
-      "name": {
-        "ja": "京都線 大阪梅田方面",
-        "en": "Kyoto Line for Osaka-umeda"
-      },
-      "trackRefs": {
-        "karasuma": "2",
-        "kyoto-kawaramachi": "3"
-      },
-      "service": {
-        "lineNameJa": "京都線",
-        "lineNameEn": "Kyoto Line",
-        "lineColorHex": "#1b8f5a",
-        "carCount": 8,
-        "carLengthM": 19,
-        "directionJa": "大阪梅田 方面",
-        "directionEn": "for Osaka-umeda",
-        "headCarNumber": 1,
-        "boardLayoutId": "hankyu",
-        "nameSignLayoutId": "hankyu",
-        "guideSignLayoutId": "hankyu",
-        "trainType": {
-          "ja": "特急",
-          "en": "Limited Exp."
-        },
-        "fleetPack": {
-          "series": "hankyu-9300",
-          "version": "2026.12.25-1"
-        },
-        "rollingStock": {
-          "ja": "9300系",
-          "en": "9300 series"
-        },
-        "boardingLamps": "none",
-        "signage": {
-          "lineCode": "HK",
-          "lineVariantJa": "",
-          "doorsPerSide": 3,
-          "stations": {
-            "kyoto-kawaramachi": {
-              "header": {
-                "ja": "大阪梅田",
-                "en": "Osaka-umeda"
-              },
-              "board": {
-                "ja": "大阪梅田",
-                "en": "Osaka-umeda"
-              },
-              "train": {
-                "ja": "大阪梅田",
-                "en": "Osaka-umeda"
-              },
-              "next": {
-                "ja": "烏丸",
-                "en": "Karasuma"
-              }
-            },
-            "karasuma": {
-              "header": {
-                "ja": "大阪梅田",
-                "en": "Osaka-umeda"
-              },
-              "board": {
-                "ja": "大阪梅田",
-                "en": "Osaka-umeda"
-              },
-              "train": {
-                "ja": "大阪梅田",
-                "en": "Osaka-umeda"
-              },
-              "next": {
-                "ja": "大宮",
-                "en": "Omiya"
               }
             }
           }
