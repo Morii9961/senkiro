@@ -622,8 +622,8 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
   </dialog>
   <script id="atlas-data" type="application/json">{
   "snapshot": {
-    "hash": "a93b91ceb11a9ba8a78336c46424e8a89a90ad32",
-    "date": "2026-12-26T14:08:15+08:00",
+    "hash": "e6cb8ebbbef6d41c4b9c570b34636eef23369532",
+    "date": "2026-12-26T18:10:31+08:00",
     "at": "2026-12-17T21:29:56+08:00",
     "summary": "Phase 3.5 第二轮 15 单已合入集成线，E1、E3、E4、E7、E10 已修复。余 7 个 E 项，另列 WebKit 图库风险与发布前验收。main 仍为 a489c20。",
     "path": "docs/status/project-status.json"
@@ -679,7 +679,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
     }
   ],
   "phaseFour": {
-    "updatedAt": "2026-12-26T14:08:00+08:00",
+    "updatedAt": "2026-12-26T18:08:28+08:00",
     "branch": "integration/phase-4"
   },
   "environment": "Blender 5.3.1 已装好并核对（E:\\Program Files\\Blender Foundation\\Blender 5.3）",
@@ -29541,14 +29541,42 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
             "insertions": 406,
             "deletions": 60
           }
+        },
+        {
+          "hash": "66b3abfe155017420d378a38f3cc21271802617e",
+          "parents": [
+            "a93b91ceb11a9ba8a78336c46424e8a89a90ad32"
+          ],
+          "date": "2026-12-26T14:10:01+08:00",
+          "author": "Morii9961",
+          "subject": "docs(status): add the compute wave to the workflow atlas",
+          "shortstat": {
+            "files": 2,
+            "insertions": 1472,
+            "deletions": 48
+          }
+        },
+        {
+          "hash": "e6cb8ebbbef6d41c4b9c570b34636eef23369532",
+          "parents": [
+            "85b83249d387900c0be0b4aa8ffc973168774abd"
+          ],
+          "date": "2026-12-26T18:10:31+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): answer the lane requests and record the S6-B M1 and 225 series merges",
+          "shortstat": {
+            "files": 7,
+            "insertions": 70,
+            "deletions": 39
+          }
         }
       ],
       "signals": [],
       "milestones": [],
       "shortstat": {
-        "files": 387,
-        "insertions": 53018,
-        "deletions": 11840
+        "files": 396,
+        "insertions": 54560,
+        "deletions": 11927
       },
       "touched": [],
       "packages": [],
@@ -33662,16 +33690,117 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "nextCrew": null,
       "relay": null,
       "starts": "95061a061040dac9e0807bc7f8dc8ae7bde6792c",
-      "merges": [],
-      "commits": [],
+      "merges": [
+        {
+          "hash": "6655438fba1bd4327b4101cffe5c5a7db4dbfaa2",
+          "parents": [
+            "66b3abfe155017420d378a38f3cc21271802617e",
+            "38036e5e6360a894a8f6eae0d1742c7d9ae0059b"
+          ],
+          "date": "2026-12-26T18:02:37+08:00",
+          "author": "Morii9961",
+          "subject": "Merge branch 'claude/p4-city-tiles-wiring-1f5652' into integration/phase-4 (P4-S6-B M1 seven line alignments and closed underground stations)",
+          "kind": "unit",
+          "label": "M1：七条线路线形与封闭的地下站台",
+          "packages": [
+            "web",
+            "world-3d-motion",
+            "world-3d-runtime"
+          ]
+        }
+      ],
+      "commits": [
+        {
+          "hash": "95061a061040dac9e0807bc7f8dc8ae7bde6792c",
+          "parents": [
+            "b6268d9e5531cd06f18942da5516eb3645b08138"
+          ],
+          "date": "2026-12-26T11:53:35+08:00",
+          "author": "Morii9961",
+          "subject": "feat(world-3d-runtime): add underground platform sweep, PSD sync, and multi-operator signage wiring (M1)",
+          "shortstat": {
+            "files": 11,
+            "insertions": 3259,
+            "deletions": 133
+          }
+        },
+        {
+          "hash": "1bc2fff57c0afcf3e9e4995b053d18d0cc316bff",
+          "parents": [
+            "95061a061040dac9e0807bc7f8dc8ae7bde6792c",
+            "8525b5e35a459f6a4e21e955460baf0f87f28e78"
+          ],
+          "date": "2026-12-26T13:32:07+08:00",
+          "author": "Morii9961",
+          "subject": "Merge branch 'integration/phase-4' into claude/p4-city-tiles-wiring-1f5652 (sync before P4-S6-B M1 review)",
+          "shortstat": null
+        },
+        {
+          "hash": "9f5050927efa73b276738935ed310de1133d570a",
+          "parents": [
+            "1bc2fff57c0afcf3e9e4995b053d18d0cc316bff"
+          ],
+          "date": "2026-12-26T14:42:39+08:00",
+          "author": "Morii9961",
+          "subject": "feat(world-3d-runtime): extract the rail alignments of seven more lines",
+          "shortstat": {
+            "files": 17,
+            "insertions": 13855,
+            "deletions": 16
+          }
+        },
+        {
+          "hash": "85ec949fbd1118623ac5048def23cb60ab958711",
+          "parents": [
+            "9f5050927efa73b276738935ed310de1133d570a"
+          ],
+          "date": "2026-12-26T14:42:42+08:00",
+          "author": "Morii9961",
+          "subject": "fix(world-3d-runtime): rebuild underground stations as one closed corridor",
+          "shortstat": {
+            "files": 18,
+            "insertions": 2844,
+            "deletions": 1072
+          }
+        },
+        {
+          "hash": "55f1e1e6ee3dc37b12a28def5f5d569510e49da9",
+          "parents": [
+            "85ec949fbd1118623ac5048def23cb60ab958711"
+          ],
+          "date": "2026-12-26T14:42:43+08:00",
+          "author": "Morii9961",
+          "subject": "feat(world-3d-runtime): photograph any line in the preview page",
+          "shortstat": {
+            "files": 5,
+            "insertions": 222,
+            "deletions": 12
+          }
+        },
+        {
+          "hash": "38036e5e6360a894a8f6eae0d1742c7d9ae0059b",
+          "parents": [
+            "55f1e1e6ee3dc37b12a28def5f5d569510e49da9",
+            "66b3abfe155017420d378a38f3cc21271802617e"
+          ],
+          "date": "2026-12-26T14:42:51+08:00",
+          "author": "Morii9961",
+          "subject": "Merge branch 'integration/phase-4' into claude/p4-city-tiles-wiring-1f5652 (sync before P4-S6-B M1 merge)",
+          "shortstat": null
+        }
+      ],
       "signals": [],
       "milestones": [
         {
           "id": "M1",
           "label": "地下站台连续曲线扫掠与 `p4-station-kit` 运行时装配器（`@senkiro/world-3d-runtime`）",
           "path": "docs/dispatch/phase-4/s6-b-city-tiles.md",
-          "hashes": [],
-          "recorded": false
+          "hashes": [
+            "95061a061040dac9e0807bc7f8dc8ae7bde6792c",
+            "1bc2fff57c0afcf3e9e4995b053d18d0cc316bff",
+            "38036e5e6360a894a8f6eae0d1742c7d9ae0059b"
+          ],
+          "recorded": true
         },
         {
           "id": "M2",
@@ -33696,11 +33825,15 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
         }
       ],
       "shortstat": {
-        "files": 0,
-        "insertions": 0,
-        "deletions": 0
+        "files": 51,
+        "insertions": 20180,
+        "deletions": 1233
       },
-      "touched": [],
+      "touched": [
+        "web",
+        "world-3d-motion",
+        "world-3d-runtime"
+      ],
       "packages": [],
       "owned": [
         "`packages/world-3d-runtime/{src,tests}/**`",
@@ -33715,7 +33848,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
           "path": "docs/dispatch/phase-4/board.json"
         },
         {
-          "text": "M1（地下站台运行时）由 Gemini 写成，310 条用例过、未在浏览器看过；M2–M4 由 Claude 接手",
+          "text": "M1 已合入 6655438：七条线路线形与封闭的地下站台；接着做 M2 六城瓦片",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
@@ -36021,7 +36154,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
           "path": "docs/dispatch/phase-4/board.json"
         },
         {
-          "text": "J27 车头 M1 源码已提交（01a23ca），174 条用例过；还没有出图",
+          "text": "16 辆都已导出，全编审计还差一处座椅扶手净空；车头代表图已交 Morii，接缝与门板蓝带待改",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
@@ -36079,6 +36212,21 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
           "packages": [
             "rail-3d-assets"
           ]
+        },
+        {
+          "hash": "85b83249d387900c0be0b4aa8ffc973168774abd",
+          "parents": [
+            "6655438fba1bd4327b4101cffe5c5a7db4dbfaa2",
+            "914a90e9d5387d086ab635b2c697d183605dca0d"
+          ],
+          "date": "2026-12-26T18:03:19+08:00",
+          "author": "Morii9961",
+          "subject": "Merge branch 'claude/p4-fleet-batch-2-aefb12' into integration/phase-4 (P4-S5-C3 JR West 225-100 set)",
+          "kind": "unit",
+          "label": "225 系 100 番台五件车模",
+          "packages": [
+            "rail-3d-assets"
+          ]
         }
       ],
       "commits": [
@@ -36095,14 +36243,120 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
             "insertions": 105,
             "deletions": 25
           }
+        },
+        {
+          "hash": "658ea716017e7cb6fbe6829d5fbb50e6367b8780",
+          "parents": [
+            "b6268d9e5531cd06f18942da5516eb3645b08138"
+          ],
+          "date": "2026-12-26T13:14:01+08:00",
+          "author": "Morii9961",
+          "subject": "wip(p4-fleet): model the 225-100 series and start the E259 artwork",
+          "shortstat": {
+            "files": 11,
+            "insertions": 5146,
+            "deletions": 12
+          }
+        },
+        {
+          "hash": "4317668adbb6a0c9af714afbadfa6e8e2f141717",
+          "parents": [
+            "658ea716017e7cb6fbe6829d5fbb50e6367b8780",
+            "cfc01b9ddfdb751640a532fefaab509bfbd769ba"
+          ],
+          "date": "2026-12-26T13:32:12+08:00",
+          "author": "Morii9961",
+          "subject": "Merge integration/phase-4 into the fleet batch 2 branch",
+          "shortstat": null
+        },
+        {
+          "hash": "b402dcc573a5794e488ec194492867baaf824ad6",
+          "parents": [
+            "4317668adbb6a0c9af714afbadfa6e8e2f141717"
+          ],
+          "date": "2026-12-26T14:18:25+08:00",
+          "author": "Morii9961",
+          "subject": "feat(rail-3d-assets): rebuild the 225-100 set from photographs of I12",
+          "shortstat": {
+            "files": 10,
+            "insertions": 2799,
+            "deletions": 2682
+          }
+        },
+        {
+          "hash": "15a4cfb9519a5ea6cb096d4692f73ba632659869",
+          "parents": [
+            "b402dcc573a5794e488ec194492867baaf824ad6"
+          ],
+          "date": "2026-12-26T14:18:30+08:00",
+          "author": "Morii9961",
+          "subject": "docs(rail-3d-assets): point the convertible saloon at its report",
+          "shortstat": {
+            "files": 1,
+            "insertions": 1,
+            "deletions": 1
+          }
+        },
+        {
+          "hash": "598a1a4cbfe99b54b6466e1e201cb26ac4f13773",
+          "parents": [
+            "15a4cfb9519a5ea6cb096d4692f73ba632659869",
+            "66b3abfe155017420d378a38f3cc21271802617e"
+          ],
+          "date": "2026-12-26T14:18:36+08:00",
+          "author": "Morii9961",
+          "subject": "Merge branch 'integration/phase-4' into claude/p4-fleet-batch-2-aefb12",
+          "shortstat": null
+        },
+        {
+          "hash": "af0e2711fb5a01722b607664aa8d1c34a290947a",
+          "parents": [
+            "598a1a4cbfe99b54b6466e1e201cb26ac4f13773"
+          ],
+          "date": "2026-12-26T14:41:26+08:00",
+          "author": "Morii9961",
+          "subject": "feat(rail-3d-assets): finish the 225-100 front, cab lining and review plates",
+          "shortstat": {
+            "files": 7,
+            "insertions": 36,
+            "deletions": 654
+          }
+        },
+        {
+          "hash": "ffb9fef8e70b6f89165867288c3fb3915433584a",
+          "parents": [
+            "af0e2711fb5a01722b607664aa8d1c34a290947a"
+          ],
+          "date": "2026-12-26T14:47:10+08:00",
+          "author": "Morii9961",
+          "subject": "fix(rail-3d-assets): keep the screen housing out of the 225-100 display node names",
+          "shortstat": {
+            "files": 5,
+            "insertions": 2190,
+            "deletions": 1102
+          }
+        },
+        {
+          "hash": "914a90e9d5387d086ab635b2c697d183605dca0d",
+          "parents": [
+            "ffb9fef8e70b6f89165867288c3fb3915433584a"
+          ],
+          "date": "2026-12-26T18:03:09+08:00",
+          "author": "Morii9961",
+          "subject": "feat(rail-3d-assets): register the 225-100 pack and record its checks",
+          "shortstat": {
+            "files": 2,
+            "insertions": 507,
+            "deletions": 7
+          }
         }
       ],
       "signals": [],
       "milestones": [],
       "shortstat": {
-        "files": 1,
-        "insertions": 105,
-        "deletions": 25
+        "files": 37,
+        "insertions": 10784,
+        "deletions": 4483
       },
       "touched": [
         "rail-3d-assets"
@@ -36123,7 +36377,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
           "path": "docs/dispatch/phase-4/board.json"
         },
         {
-          "text": "清漆检查已单独合入 3d62e0c；225 系外观按照片解算的尺寸重做，随后做 E259",
+          "text": "225 系 100 番台五件已合入 85b8324，正在做 E259",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
@@ -37566,16 +37820,18 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "phase": "P4",
       "lane": "parallel-1",
       "wave": "P4-W5",
-      "state": "waiting",
+      "state": "running",
       "title": "323、Y500、E233-3000、315、17000、18000、东急 2020",
-      "branch": "gm/p4-fleet-d1",
-      "base": null,
+      "branch": "gm/p4-d1-323",
+      "base": "66b3abfe155017420d378a38f3cc21271802617e",
       "declaredBase": null,
-      "worktree": "E:/Workteree/SENKIRO/gm-fleet-d1",
-      "crew": [],
-      "nextCrew": "Gemini",
+      "worktree": "E:/Workteree/SENKIRO/gm-d1-323",
+      "crew": [
+        "Gemini"
+      ],
+      "nextCrew": null,
       "relay": null,
-      "starts": null,
+      "starts": "66b3abfe155017420d378a38f3cc21271802617e",
       "merges": [],
       "commits": [],
       "signals": [],
@@ -37601,6 +37857,10 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "decisions": [
         {
           "text": "前置：P4-W0-R7",
+          "path": "docs/dispatch/phase-4/board.json"
+        },
+        {
+          "text": "先用 323 探路，合格后再放后面六款",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
@@ -37630,16 +37890,18 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "phase": "P4",
       "lane": "parallel-2",
       "wave": "P4-W5",
-      "state": "waiting",
+      "state": "running",
       "title": "阪急 2300、京阪 8000、阪神 1000、281、名铁 2000",
-      "branch": "gm/p4-fleet-d2",
-      "base": null,
+      "branch": "gm/p4-d2-hankyu-2300",
+      "base": "66b3abfe155017420d378a38f3cc21271802617e",
       "declaredBase": null,
-      "worktree": "E:/Workteree/SENKIRO/gm-fleet-d2",
-      "crew": [],
-      "nextCrew": "Gemini",
+      "worktree": "E:/Workteree/SENKIRO/gm-d2-hankyu-2300",
+      "crew": [
+        "Gemini"
+      ],
+      "nextCrew": null,
       "relay": null,
-      "starts": null,
+      "starts": "66b3abfe155017420d378a38f3cc21271802617e",
       "merges": [],
       "commits": [],
       "signals": [],
@@ -37667,7 +37929,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
           "path": "docs/dispatch/phase-4/board.json"
         },
         {
-          "text": "另补阪急 PRiVACE 车；近铁 80000 席位订正转 P4-S5-G",
+          "text": "先用阪急 2300 与 9300 系 PRiVACE 车探路",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
@@ -37697,16 +37959,18 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "phase": "P4",
       "lane": "parallel-3",
       "wave": "P4-W5",
-      "state": "waiting",
+      "state": "running",
       "title": "E353、大阪地铁 400、丸之内 2000、733、函馆 9600",
-      "branch": "gm/p4-fleet-d3",
-      "base": null,
+      "branch": "gm/p4-d3-e353",
+      "base": "66b3abfe155017420d378a38f3cc21271802617e",
       "declaredBase": null,
-      "worktree": "E:/Workteree/SENKIRO/gm-fleet-d3",
-      "crew": [],
-      "nextCrew": "Gemini",
+      "worktree": "E:/Workteree/SENKIRO/gm-d3-e353",
+      "crew": [
+        "Gemini"
+      ],
+      "nextCrew": null,
       "relay": null,
-      "starts": null,
+      "starts": "66b3abfe155017420d378a38f3cc21271802617e",
       "merges": [],
       "commits": [],
       "signals": [],
@@ -37730,6 +37994,10 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "decisions": [
         {
           "text": "前置：P4-W0-R7",
+          "path": "docs/dispatch/phase-4/board.json"
+        },
+        {
+          "text": "先用 E353 探路",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
@@ -38003,7 +38271,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
           "path": "docs/dispatch/phase-4/board.json"
         },
         {
-          "text": "F-01 五车参数已提交（6c0abbc），169 条用例过；还没有出图",
+          "text": "F-01 五车参数与轮箱间隔已提交（79e70f7），轻量检查过；等内存出图与跨车比对",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
@@ -38033,16 +38301,18 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "phase": "P4",
       "lane": "parallel-7",
       "wave": "P4-W5",
-      "state": "waiting",
+      "state": "running",
       "title": "其余 21 款车的席位图",
       "branch": "gm/p4-seat-layouts",
-      "base": null,
+      "base": "66b3abfe155017420d378a38f3cc21271802617e",
       "declaredBase": null,
       "worktree": "E:/Workteree/SENKIRO/gm-seat-layouts",
-      "crew": [],
-      "nextCrew": "Gemini",
+      "crew": [
+        "Gemini"
+      ],
+      "nextCrew": null,
       "relay": null,
-      "starts": null,
+      "starts": "66b3abfe155017420d378a38f3cc21271802617e",
       "merges": [],
       "commits": [],
       "signals": [],
@@ -38065,7 +38335,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
           "path": "docs/dispatch/phase-4/board.json"
         },
         {
-          "text": "不用 Blender，与车模同时做",
+          "text": "第一批关西 5 款与近铁 80000 已进 Gemini 线（e1113d6），第二批进行中",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
@@ -38095,16 +38365,18 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "phase": "P4",
       "lane": "parallel-1",
       "wave": "P4-W6",
-      "state": "waiting",
+      "state": "running",
       "title": "编译器分块流式化，两条全环",
       "branch": "cx/p4-city-loops",
-      "base": null,
+      "base": "8b2f3a65015bf5e6653e68268f92e92c254a1176",
       "declaredBase": null,
       "worktree": "E:/Workteree/SENKIRO/cx-city-loops",
-      "crew": [],
-      "nextCrew": "Codex",
+      "crew": [
+        "Codex"
+      ],
+      "nextCrew": null,
       "relay": null,
-      "starts": null,
+      "starts": "8b2f3a65015bf5e6653e68268f92e92c254a1176",
       "merges": [],
       "commits": [],
       "signals": [],
@@ -38158,7 +38430,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
           "path": "docs/dispatch/phase-4/board.json"
         },
         {
-          "text": "大阪环状线先，山手线后；顺带补横滨水面",
+          "text": "分桶落盘 M1 已提交（f0c383a），195 条用例过；接着做京都、梅田逐字节回归和全环",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
@@ -38188,16 +38460,18 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "phase": "P4",
       "lane": "parallel-2",
       "wave": "P4-W6",
-      "state": "waiting",
+      "state": "running",
       "title": "真实时刻表进路线搜索",
       "branch": "cx/p4-timetables",
-      "base": null,
+      "base": "8b2f3a65015bf5e6653e68268f92e92c254a1176",
       "declaredBase": null,
       "worktree": "E:/Workteree/SENKIRO/cx-timetables",
-      "crew": [],
-      "nextCrew": "Codex",
+      "crew": [
+        "Codex"
+      ],
+      "nextCrew": null,
       "relay": null,
-      "starts": null,
+      "starts": "8b2f3a65015bf5e6653e68268f92e92c254a1176",
       "merges": [],
       "commits": [],
       "signals": [],
@@ -38251,7 +38525,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
           "path": "docs/dispatch/phase-4/board.json"
         },
         {
-          "text": "都营、神户、名古屋、福冈四地先接",
+          "text": "四家公开数据已转换，名古屋只有逐站发车、对不上车次",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
@@ -55244,6 +55518,158 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
         "world-3d-runtime"
       ],
       "validation": null
+    },
+    {
+      "hash": "66b3abfe155017420d378a38f3cc21271802617e",
+      "label": "docs(status): add the compute wave to the workflow atlas",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-26T14:10:01+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "6655438fba1bd4327b4101cffe5c5a7db4dbfaa2",
+      "label": "M1：七条线路线形与封闭的地下站台",
+      "phase": "P4",
+      "unitId": "P4-S6-B",
+      "date": "2026-12-26T18:02:37+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "85b83249d387900c0be0b4aa8ffc973168774abd",
+      "label": "225 系 100 番台五件车模",
+      "phase": "P4",
+      "unitId": "P4-S5-C3",
+      "date": "2026-12-26T18:03:19+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "e6cb8ebbbef6d41c4b9c570b34636eef23369532",
+      "label": "docs(phase-4): answer the lane requests and record the S6-B M1 and 225 series merges",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-26T18:10:31+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
     }
   ],
   "matrix": [
@@ -55424,8 +55850,8 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
     }
   ],
   "kpis": {
-    "commits": 1301,
-    "merges": 170,
+    "commits": 1313,
+    "merges": 172,
     "relays": 28,
     "parallelMean": 3,
     "parallelPeak": 4
