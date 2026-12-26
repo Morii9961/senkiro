@@ -355,6 +355,7 @@
   },
   "groups": {
     "lead": {
+      "couplingLength": 21.43,
       "body": { "front": 8.9 },
       "nose": {
         "roofEnd": 4.1,
