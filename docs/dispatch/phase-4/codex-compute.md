@@ -1,0 +1,93 @@
+# 派单书 · Codex 计算与数据六单
+
+- **主控**：P4-CX-Coord（Codex），规则见[三主控并行规则](lanes/README.md)
+- **模型**：`gpt-6.3-astra` · `high`；算法卡住再升 `xhigh`
+- **署名行**：`Co-authored-by: Codex <267193182+codex@users.noreply.github.com>`
+- **用途**：这六单都不开 Blender，与车模四单（[派单书](s5-e-codex-heavy.md)）同时推进。显卡或内存轮不到时，不要停工，做这里的
+
+| 顺序 | 单号 | 内容 | 前置 | 分支 | 报告 |
+|---|---|---|---|---|---|
+| 1 | **P4-S6-I** | 编译器分块流式化，编出大阪环状线与山手线两条全环 | 无 | `cx/p4-city-loops` | `p4-city-loops.md` |
+| 2 | **P4-S9** | 真实时刻表：五家公开数据进路线搜索 | 无 | `cx/p4-timetables` | `p4-timetables.md` |
+| 3 | **P4-S5-F** | 车模细节分级与显存控制 | 无 | `cx/p4-fleet-lod` | `p4-fleet-lod.md` |
+| 4 | **P4-S11** | 站内寻路：付费区规则、坡道与动く歩道 | P4-FIX1 合入 | `cx/p4-hub-router` | `p4-hub-router.md` |
+| 5 | **P4-S6-H** | 神户与函馆城市包（没有 PLATEAU） | S6-I | `cx/p4-city-no-plateau` | `p4-city-no-plateau.md` |
+| 6 | **P4-S10** | 全国 JR 营业公里 | 无 | `cx/p4-operating-km` | `p4-operating-km.md` |
+
+报告都放 `docs/dispatch/reports/`。
+
+共同要求：
+
+- 契约只加不改，旧数据照样能解析；改了契约就补 `docs/01-domain-contract-v1.0.md` 的增补记录。两单同时要改契约时，后合入的一单先同步再改。
+- 数据必须有出处、许可和归因文字。许可不清楚的不用，查不到写 `null`，不估算、不编造。
+- 不注册账号，不申请密钥，不提交需要填写个人信息的下载表单。
+- 原始下载、瓦片、大文件放仓外；Git 只收脚本、清单、哈希和小样本。
+- 验收底线按 `lanes/README.md` §6；没有特别允许的依赖一律不加。
+
+## P4-S6-I · 全环编译
+
+现状见[城市瓦片报告](../reports/p4-city-tiles-build.md) §5、§6：两条全环只做过干跑。编译器把整个范围的建筑一次读进内存；京都 2.1 GB 的 CityGML 峰值 1.79 GB，山手线解压后约 19.8 GB，现在的写法过不去。
+
+**写区**：`packages/city-3d-compiler/**`、`packages/city-3d-core/src/**`（六座内置城市的 `city-packs/*.json` 除外，那归 P4-S6-B）、`packages/world-3d-motion/**`。
+
+- **M1 分块流式**：按文件读，先按瓦片分桶落到仓外临时目录，再逐块编译。任何范围的提交峰值不超过 3 GB。用京都与大阪梅田重编，瓦片逐字节与现有包一致；做不到就逐项说明差异。
+- **M2 大阪环状线全环**：先补真实线形（站间直线会让大崎折角 103°、弁天町 91°，列车互相重叠），再登记为内置并出包。
+- **M3 山手线全环**：同上。完成后列车能沿全环连续跑一圈，航向步长不超过 0.05 rad。
+- **M4 横滨水面**：DEM 缺值处另铺水面，补上跨水桥段缺的路面（报告记为 1,557 个碎片），横滨出新版本。
+- **M5 只做计划**：总规划写了「东京扩编都心 7 区」，没写是哪七个。给出两种划法的瓦片数、下载量和耗时，写进 `STATUS.md` 由 Claude 主控定，不编译。
+
+## P4-S9 · 真实时刻表
+
+现状：P4-S1 只做了 GTFS 适配器，测试用虚构数据，路线搜索全部按「标准时分加发车间隔」算。
+
+**可以直接用的来源**（[城市资料](research/cities.md) §2.2、[四站资料](research/hubs-tier0.md)）：都营交通 GTFS、神户市营地铁 CSV、名古屋市营地铁 XLSX、福冈市地铁空港线与七隈线。札幌见 §2.3，许可开放但数据旧，先不接。京都市营要提交下载表单，留给 Morii。需要 ODPT 密钥的和禁止再分发的函馆市电都不接。
+
+**写区**：`packages/data-japan/**`、`packages/route-engine/**`、`packages/domain-core/src/service-graph.ts`、`packages/contracts/src/{service,resource-pack}.ts` 及各自测试。网页界面由 Claude 接。
+
+- **M1** 每家重新核对许可页和下载地址，写归因；补 `ServiceGraph` 的运行日历字段（平日、土休日、临时日、25 时制）。
+- **M2** 每家一个解析器，输出统一格式，放 `SENKIRO-packs\timetables\<运营社>\<版本>\`，清单和哈希进 Git。
+- **M3** 路线搜索按出发时刻查真实班次，末班车之后如实返回没有车；真实班次与估算班次在结果里标得清楚，混用时逐段标明。
+- **M4** 每家抽 5 趟车，与官方时刻表逐站核对，写进报告。报告搜索耗时的 P50 与 P95。
+
+## P4-S5-F · 车模细节分级与显存
+
+现状：一节车的 GLB 约 20–23 MB，贴图 2048；一列 11 辆全用原模型，远看也一样重。帧率和显存从没测过。
+
+**写区**：`packages/rail-3d-assets/tools/fleet-lod/**`（新建）、`src/manifests/p4-fleet-lod.ts`、`tests/p4-fleet-lod.test.ts`。**本单可以**给 `packages/rail-3d-assets` 加 `@gltf-transform/*`、`meshoptimizer`、`draco3dgltf` 作开发依赖并更新 `pnpm-lock.yaml`，加之前核对许可与 AGPL-3.0 相容。
+
+- **M1** 用 Node 写工具，不用 Blender：读任一款 `p4-fleet` GLB，产出近景（原件不动）、中景（只留外观）、远景（最简外壳，方向幕与车灯仍在）三级。节点名、挂点、转向架枢轴、车门节点保持可用，同样输入得到同样哈希。
+- **M2** 对已交付的 E235-1000、E233-0、阪急 9300 出包，逐件列三角面、绘制次数、文件大小和贴图显存的前后对比。
+- **M3** 用 Chromium 加 three 截图，比较 30 m、80 m、200 m 处切换前后的差别，给出建议的切换距离。
+- **M4** 写用法，让三条线的新车出包后都能一条命令补出分级。接进运行时由 P4-S6-B 或其后续单做，本单只给清单格式和读取函数。
+
+## P4-S11 · 站内寻路
+
+现状见 [README](README.md) §6 遗留事项 21、22、27、29，以及各枢纽报告的「Contract Requests」。
+
+**写区**：`packages/station-3d/src/{graph,route}/**`、`src/route-core.ts`、`packages/station-3d/tests/**`、`packages/contracts/src/station*.ts`、`packages/data-stations/src/{shibuya,tokyo,ikebukuro,shinagawa}/**`。`station-3d/src/ui/**` 不碰。
+
+- **M1** 寻路器自己限制「不穿过第三家公司的付费区」，不再靠数据保证。品川、池袋已确认的例外写成数据里的明确标记，结果里给出提示字段。
+- **M2** 契约加「坡道、动く歩道、半层台阶」三种连接；补涩谷 B2F–B3F 与东京大手町缺的几段，有没有台阶不清楚的标未核实。
+- **M3** 十三座枢纽逐对跑「一般」与「只走电梯」，列出改动前后的路线差异，逐条说明是修正还是退化。
+
+## P4-S6-H · 神户与函馆
+
+资料见[城市资料](research/cities.md) §1.6、§1.7。两城没有 PLATEAU，现行格式要求至少一项。
+
+**写区**：同 P4-S6-I，另加新的 `city-packs/kobe-*.json`、`hakodate-*.json`。
+
+- 格式放宽：允许没有 PLATEAU，但必须写明建筑来源与高度依据，界面能据此标注精度。
+- 函馆用 OSM 轮廓加层数，没有层数的建筑给统一低层高度并标「估算」；地形用地理院 DEM。
+- 神户的兵库县 DSM，许可写法前后不一致（「独自利用規約」又挂 CC BY 4.0 徽章）。先读原文；读完仍不明确就不用 DSM，按函馆的办法做，并把疑点写进报告。
+- 两城各出一个包，走廊按资料里的范围。
+
+## P4-S10 · 全国营业公里
+
+现状：全国 JR 长距离票多数返回 `MISSING_DATA`。需要的字段见[通票与运价报告](../reports/p4-pass-longfare.md) §2.6，接口是 `OperatingKmSource`。
+
+**写区**：`packages/data-japan/**`、`packages/fare-engine/**`。与 P4-S9 同时开工时，`data-japan` 里各用各的子目录。
+
+- **M1 先只查来源**：逐家核对 JR 六社和国土交通省的公开资料，列出能不能取、许可、覆盖范围。商业时刻表书籍和第三方网站不转录。没有合法来源的区段保持缺失。
+- **M2** 有来源的录成数据，每段带出处；幹線、地方交通線和换算公里分开。用全国目录核对站序，缺站、重复、反向都要报错。
+- **M3** 用官方公布票价的区间反算验证，至少 20 段，含都区市内与 100、200 公里分界附近的例子。
+- M1 若确认没有可用来源，写清结论即可收工，不要用坐标估算凑数。
