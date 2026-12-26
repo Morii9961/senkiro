@@ -102,3 +102,19 @@ describe('ServiceGraphIndex — services kept apart from track ownership', () =>
     expect(index.tripRequiresSyntheticDisclosure('sk:trip:testville:none')).toBe(false);
   });
 });
+
+it('resolves service dates with explicit holiday, single-date and exception semantics', () => {
+  const base = { calendarId: 'weekly', weekdays: [true,true,true,true,true,false,false], startDate:'2026-12-01', endDate:'2026-12-31', addedDates:['2027-01-02'], removedDates:['2026-12-30'] };
+  const index = new ServiceGraphIndex({...dataset, calendars:[base, {...base,calendarId:'rest',dayType:'saturday_holiday'}, {...base,calendarId:'special',weekdays:Array(7).fill(false),startDate:null,endDate:null}]});
+  expect(index.resolveServiceDay('weekly','2026-12-28')).toBe(true);
+  expect(index.resolveServiceDay('weekly','2026-12-30')).toBe(false);
+  expect(index.resolveServiceDay('weekly','2027-01-04')).toBe(false);
+  expect(index.resolveServiceDay('special','2027-01-02')).toBe(true);
+  expect(index.resolveServiceDay('special','2027-01-03')).toBe(false);
+  expect(index.resolveServiceDay('rest','2026-12-26','saturday')).toBe(true);
+  expect(index.resolveServiceDay('rest','2026-12-28','weekday')).toBe(false);
+  expect(index.resolveServiceDay('rest','2026-12-27','holiday')).toBe(true);
+  expect(index.resolveServiceDay('rest','2026-12-27')).toBeNull();
+  expect(index.resolveServiceDay('weekly','2026-02-30')).toBeNull();
+  expect(new ServiceGraphIndex(dataset).resolveServiceDay('weekly','2026-12-28')).toBeNull();
+});

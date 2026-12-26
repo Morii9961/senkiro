@@ -5,6 +5,8 @@
  */
 import {
   requiresSyntheticDisclosure,
+  type ServiceCalendar,
+  serviceCalendarRunsOn,
   type ServiceGraph,
   type ServicePattern,
   type SkId,
@@ -15,12 +17,14 @@ import {
 
 export class ServiceGraphIndex {
   readonly dataset: ServiceGraph;
+  private readonly calendars: ReadonlyMap<string, ServiceCalendar>;
   private readonly patternsById: ReadonlyMap<SkId<'service'>, ServicePattern>;
   private readonly tripsById: ReadonlyMap<SkId<'trip'>, Trip>;
   private readonly stopTimesByTrip: ReadonlyMap<SkId<'trip'>, StopTime[]>;
 
   constructor(dataset: ServiceGraph) {
     this.dataset = dataset;
+    this.calendars = new Map(dataset.calendars?.map((c) => [c.calendarId, c]));
     this.patternsById = new Map(dataset.servicePatterns.map((p) => [p.id, p]));
     this.tripsById = new Map(dataset.trips.map((t) => [t.id, t]));
     const byTrip = new Map<SkId<'trip'>, StopTime[]>();
@@ -36,6 +40,11 @@ export class ServiceGraphIndex {
       list.sort((a, b) => a.sequence - b.sequence);
     }
     this.stopTimesByTrip = byTrip;
+  }
+
+  resolveServiceDay(calendarId: string, date: string, localDay?: 'weekday' | 'saturday' | 'holiday'): boolean | null {
+    const calendar = this.calendars.get(calendarId);
+    return calendar === undefined ? null : serviceCalendarRunsOn(calendar, date, localDay);
   }
 
   getServicePattern(id: SkId<'service'>): ServicePattern | undefined {

@@ -381,3 +381,8 @@ export interface AppSearchParams {
 - **路径**：只允许由字母、数字、`.`、`_`、`-` 组成的相对路径段，段尾不能是点；忽略大小写后不得重复。
 - **SHA-256** 为 64 位小写十六进制，`builtFrom.commit` 为 40 位提交号。
 - **`assertResourcePackFiles`** 比较实际读到的字节数与 SHA-256。文件缺失或不符时抛错，调用方不得静默换成别的内容。
+
+### 10.5 运行日历与时刻表包（P4-S9）
+
+- `ServiceGraph.calendars?` 按 `Trip.calendarId` 引用。ISO 运行日按周一至周日的七个布尔值或 `dayType`（由调用方提供当地节假日分类）判定。停运优先于加开，再看起讫日（含两端）与常规规则。仅临时开行用全假周表加 `addedDates`。缺日历时返回未知，旧包可继续传入解析函数。
+- `StopTime` 沿用 00–47 小时，25:07 仍归原运行日。资源包 `kind` 新增 `timetable`，路径为 `timetables/<运营社>/<版本>/`，索引与校验规则沿用 §10.4。
