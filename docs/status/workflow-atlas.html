@@ -622,8 +622,8 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
   </dialog>
   <script id="atlas-data" type="application/json">{
   "snapshot": {
-    "hash": "e6cb8ebbbef6d41c4b9c570b34636eef23369532",
-    "date": "2026-12-26T18:10:31+08:00",
+    "hash": "4e02e74132673d645615f8ce9d4756fd71511eb6",
+    "date": "2026-12-26T18:31:14+08:00",
     "at": "2026-12-17T21:29:56+08:00",
     "summary": "Phase 3.5 第二轮 15 单已合入集成线，E1、E3、E4、E7、E10 已修复。余 7 个 E 项，另列 WebKit 图库风险与发布前验收。main 仍为 a489c20。",
     "path": "docs/status/project-status.json"
@@ -679,7 +679,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
     }
   ],
   "phaseFour": {
-    "updatedAt": "2026-12-26T18:08:28+08:00",
+    "updatedAt": "2026-12-26T18:31:12+08:00",
     "branch": "integration/phase-4"
   },
   "environment": "Blender 5.3.1 已装好并核对（E:\\Program Files\\Blender Foundation\\Blender 5.3）",
@@ -29569,14 +29569,70 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
             "insertions": 70,
             "deletions": 39
           }
+        },
+        {
+          "hash": "a8f73186ab0ef4ded7cc26f2f98ee3cfef472ae5",
+          "parents": [
+            "e6cb8ebbbef6d41c4b9c570b34636eef23369532"
+          ],
+          "date": "2026-12-26T18:17:33+08:00",
+          "author": "Morii9961",
+          "subject": "docs(status): show the lane progress and two new merges on the workflow atlas",
+          "shortstat": {
+            "files": 2,
+            "insertions": 978,
+            "deletions": 126
+          }
+        },
+        {
+          "hash": "e8d1dbfaf3cabf421052140e583fa212c1e72c2d",
+          "parents": [
+            "a8f73186ab0ef4ded7cc26f2f98ee3cfef472ae5"
+          ],
+          "date": "2026-12-26T18:20:05+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): record the bus check and count page file growth in the memory rule",
+          "shortstat": {
+            "files": 4,
+            "insertions": 12,
+            "deletions": 4
+          }
+        },
+        {
+          "hash": "92cd74a89453f3da35bfb4c809a28306d37ff42b",
+          "parents": [
+            "e8d1dbfaf3cabf421052140e583fa212c1e72c2d"
+          ],
+          "date": "2026-12-26T18:24:19+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): move the LOD, operating-km and E233-3000 units to the Claude lane",
+          "shortstat": {
+            "files": 12,
+            "insertions": 124,
+            "deletions": 37
+          }
+        },
+        {
+          "hash": "4e02e74132673d645615f8ce9d4756fd71511eb6",
+          "parents": [
+            "92cd74a89453f3da35bfb4c809a28306d37ff42b"
+          ],
+          "date": "2026-12-26T18:31:14+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): keep the start prompts of the three waiting Claude units",
+          "shortstat": {
+            "files": 4,
+            "insertions": 93,
+            "deletions": 3
+          }
         }
       ],
       "signals": [],
       "milestones": [],
       "shortstat": {
-        "files": 396,
-        "insertions": 54560,
-        "deletions": 11927
+        "files": 418,
+        "insertions": 55767,
+        "deletions": 12097
       },
       "touched": [],
       "packages": [],
@@ -37821,7 +37877,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "lane": "parallel-1",
       "wave": "P4-W5",
       "state": "running",
-      "title": "323、Y500、E233-3000、315、17000、18000、东急 2020",
+      "title": "323、Y500、315、17000、18000、东急 2020",
       "branch": "gm/p4-d1-323",
       "base": "66b3abfe155017420d378a38f3cc21271802617e",
       "declaredBase": null,
@@ -37846,7 +37902,6 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "owned": [
         "`packages/rail-3d-assets/blender-src/p4-fleet/323/**`",
         "`packages/rail-3d-assets/blender-src/p4-fleet/y500/**`",
-        "`packages/rail-3d-assets/blender-src/p4-fleet/e233-3000/**`",
         "`packages/rail-3d-assets/blender-src/p4-fleet/315/**`",
         "`packages/rail-3d-assets/blender-src/p4-fleet/metro-17000/**`",
         "`packages/rail-3d-assets/blender-src/p4-fleet/metro-18000/**`",
@@ -38562,7 +38617,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "declaredBase": null,
       "worktree": "E:/Workteree/SENKIRO/cx-operating-km",
       "crew": [],
-      "nextCrew": "Codex",
+      "nextCrew": "Claude",
       "relay": null,
       "starts": null,
       "merges": [],
@@ -38617,7 +38672,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
           "path": "docs/dispatch/phase-4/board.json"
         },
         {
-          "text": "先查有没有合法来源，没有就写清结论收工",
+          "text": "从 Codex 队列转来；先查有没有合法来源，有才另开 Opus 会话录数据",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
@@ -38638,8 +38693,8 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       ],
       "p4Dispatch": {
         "role": "S10",
-        "lane": "Codex",
-        "executor": "Codex GPT-6.3 Astra · High"
+        "lane": "Claude",
+        "executor": "Claude Sonnet 5.6 · High"
       }
     },
     {
@@ -38654,7 +38709,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "declaredBase": null,
       "worktree": "E:/Workteree/SENKIRO/cx-fleet-lod",
       "crew": [],
-      "nextCrew": "Codex",
+      "nextCrew": "Claude",
       "relay": null,
       "starts": null,
       "merges": [],
@@ -38707,6 +38762,10 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
         {
           "text": "前置：P4-S5-C、P4-S5-A-R1",
           "path": "docs/dispatch/phase-4/board.json"
+        },
+        {
+          "text": "从 Codex 队列转来；先出 E233-0 与 E235-1000，供 S6-B 接列车",
+          "path": "docs/dispatch/phase-4/board.json"
         }
       ],
       "evidence": [],
@@ -38726,14 +38785,106 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       ],
       "p4Dispatch": {
         "role": "S5-F",
-        "lane": "Codex",
-        "executor": "Codex GPT-6.3 Astra · High"
+        "lane": "Claude",
+        "executor": "Claude Opus 5.6 · High"
+      }
+    },
+    {
+      "id": "P4-S5-H",
+      "phase": "P4",
+      "lane": "parallel-5",
+      "wave": "P4-W6",
+      "state": "waiting",
+      "title": "E233 系 3000 番台",
+      "branch": "claude/p4-fleet-e233-3000",
+      "base": null,
+      "declaredBase": null,
+      "worktree": "E:/Workteree/SENKIRO/p4-fleet-e233-3000",
+      "crew": [],
+      "nextCrew": "Claude",
+      "relay": null,
+      "starts": null,
+      "merges": [],
+      "commits": [],
+      "signals": [],
+      "milestones": [
+        {
+          "id": "M1",
+          "label": "量测与前脸**：列出照片与解算尺寸；做出先头车外观，正面、斜 45°、灯组近景各一张，对照实拍逐项写结论。",
+          "path": "docs/dispatch/phase-4/s5-h-e233-3000.md",
+          "hashes": [],
+          "recorded": false
+        },
+        {
+          "id": "M2",
+          "label": "其余车种**：按编组列出需要的 GLB，同形的车共用一件；绿色车两层、单开门；半横向客室与厕所。",
+          "path": "docs/dispatch/phase-4/s5-h-e233-3000.md",
+          "hashes": [],
+          "recorded": false
+        },
+        {
+          "id": "M3",
+          "label": "屏幕与车内**：用真实车次。优先 `2548Y`（湘南新宿ライン 普通 小金井行），站序与时刻查到同一天的才用。",
+          "path": "docs/dispatch/phase-4/s5-h-e233-3000.md",
+          "hashes": [],
+          "recorded": false
+        },
+        {
+          "id": "M4",
+          "label": "出包与验收**：GLB 放 `E:\\Workteree\\SENKIRO-packs\\p4-fleet\\jr-east-e233-3000\\\u003c日期>-1\\`，不进 Git；审片图放 `E:\\Workteree\\SENKIRO-evidence\\\u003c日期>\\p4-fleet-e233-3000\\`，每张都看过。",
+          "path": "docs/dispatch/phase-4/s5-h-e233-3000.md",
+          "hashes": [],
+          "recorded": false
+        }
+      ],
+      "shortstat": {
+        "files": 0,
+        "insertions": 0,
+        "deletions": 0
+      },
+      "touched": [],
+      "packages": [],
+      "owned": [
+        "`packages/rail-3d-assets/blender-src/p4-fleet/e233-3000/**`",
+        "`packages/rail-3d-assets/src/manifests/p4-fleet-e233-3000.ts`"
+      ],
+      "phase0Details": [],
+      "readOnly": [],
+      "decisions": [
+        {
+          "text": "前置：P4-S5-C、P4-W0-R7",
+          "path": "docs/dispatch/phase-4/board.json"
+        },
+        {
+          "text": "从 Gemini D1 转来，与 E233-0 同型",
+          "path": "docs/dispatch/phase-4/board.json"
+        }
+      ],
+      "evidence": [],
+      "links": [
+        {
+          "path": "docs/dispatch/phase-4/s5-h-e233-3000.md",
+          "label": "派单书"
+        },
+        {
+          "path": "docs/dispatch/phase-4/BOARD.md",
+          "label": "Phase 4 看板"
+        },
+        {
+          "path": "docs/dispatch/phase-4/README.md",
+          "label": "阶段调度归档"
+        }
+      ],
+      "p4Dispatch": {
+        "role": "S5-H",
+        "lane": "Claude",
+        "executor": "Claude Opus 5.6 · High"
       }
     },
     {
       "id": "P4-S11",
       "phase": "P4",
-      "lane": "parallel-5",
+      "lane": "parallel-6",
       "wave": "P4-W6",
       "state": "waiting",
       "title": "站内寻路：付费区规则与坡道",
@@ -38821,7 +38972,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
     {
       "id": "P4-S8",
       "phase": "P4",
-      "lane": "parallel-6",
+      "lane": "parallel-7",
       "wave": "P4-W6",
       "state": "waiting",
       "title": "车型图鉴页接入新车模与展示台",
@@ -38909,7 +39060,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "readOnly": [],
       "decisions": [
         {
-          "text": "前置：P4-FIX1、P4-S6-B、P4-S6-H、P4-S5-C2、P4-S5-C3、P4-S5-D1、P4-S5-D2、P4-S5-D3、P4-S5-E1、P4-S5-E2、P4-S5-E3、P4-S5-G、P4-S6-I、P4-S9、P4-S10、P4-S5-F、P4-S11、P4-S8",
+          "text": "前置：P4-FIX1、P4-S6-B、P4-S6-H、P4-S5-C2、P4-S5-C3、P4-S5-D1、P4-S5-D2、P4-S5-D3、P4-S5-E1、P4-S5-E2、P4-S5-E3、P4-S5-G、P4-S5-H、P4-S6-I、P4-S9、P4-S10、P4-S5-F、P4-S11、P4-S8",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
@@ -55670,6 +55821,158 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
         "world-3d-runtime"
       ],
       "validation": null
+    },
+    {
+      "hash": "a8f73186ab0ef4ded7cc26f2f98ee3cfef472ae5",
+      "label": "docs(status): show the lane progress and two new merges on the workflow atlas",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-26T18:17:33+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "e8d1dbfaf3cabf421052140e583fa212c1e72c2d",
+      "label": "docs(phase-4): record the bus check and count page file growth in the memory rule",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-26T18:20:05+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "92cd74a89453f3da35bfb4c809a28306d37ff42b",
+      "label": "docs(phase-4): move the LOD, operating-km and E233-3000 units to the Claude lane",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-26T18:24:19+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "4e02e74132673d645615f8ce9d4756fd71511eb6",
+      "label": "docs(phase-4): keep the start prompts of the three waiting Claude units",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-26T18:31:14+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
     }
   ],
   "matrix": [
@@ -55850,7 +56153,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
     }
   ],
   "kpis": {
-    "commits": 1313,
+    "commits": 1317,
     "merges": 172,
     "relays": 28,
     "parallelMean": 3,
