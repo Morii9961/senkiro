@@ -47,7 +47,7 @@ A21 通过 `bogies.sideFrame` 选择有下沉梁心、宽轴箱上盖、轴臂�
 
 ## 3. 阶段验证
 
-2026-12-26 13:49，等待共享内存窗口。安装 `pnpm install --frozen-lockfile --prefer-offline --ignore-scripts` 退出 0（city compiler 未构建时缺 bin 的警告）。三款 `art.ps1`、两份 Python AST 解析、Biome 格式化退出 0。已设 SENKIRO_PACKS_DIR，在本包直接执行 `npx vitest run --maxWorkers=2` 退出 0，13 文件、169 项通过，0 跳过。此时读的是 2026.12.26-1。Blender 前多次低于 7 GB，包装脚本返回 70，释放自有锁。新包、审计、审片、strict 和二进制回归、check/build 尚未验收。
+PAUSED_QUOTA，2026-12-26 13:52，首窗口剩 8%。安装 `pnpm install --frozen-lockfile --prefer-offline --ignore-scripts` 退出 0（city compiler 未构建时缺 bin 的警告）。三款 `art.ps1`、两份 Python AST 解析、Biome 格式化退出 0。已设 SENKIRO_PACKS_DIR，在本包直接执行 `npx vitest run --maxWorkers=2` 退出 0，13 文件、169 项通过，0 跳过。此时读的是 2026.12.26-1。Blender 前多次低于 7 GB，包装脚本返回 70，释放自有锁。后续 45 次轮询无启动窗口，外层等待退出 71，Blender 未运行。pnpm check、pnpm build 各退出 0，Turbo 均为 28/28，日志 pnpm-check.log、pnpm-build.log。尚未生成新包、修改清单或运行审计、审片、validator、strict 与二进制回归。下个窗口从 §6 构建开始，更新清单后重跑检查。
 
 ## 4. 协调
 
