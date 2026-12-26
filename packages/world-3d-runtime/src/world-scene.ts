@@ -26,12 +26,13 @@ import {
   hubPlaces,
   type RailAlignment,
 } from './rail-alignment.ts';
-import { StationLayer } from './station-layer.ts';
+import { StationLayer, type StationLayerLike } from './station-layer.ts';
 import type { StreamRings, TileDecoder } from './streaming-types.ts';
 import { TrackLayer } from './track-layer.ts';
 import type { DisplayStation } from './train-displays.ts';
 import { TrainLayer } from './train-layer.ts';
 import { TrainRun, trainLengthM } from './train-run.ts';
+import { UndergroundStationLayer } from './underground-station-layer.ts';
 import {
   createEmptyGi,
   createSwitchableGi,
@@ -85,6 +86,8 @@ export class WorldScene {
   readonly envelope: CorridorEnvelope;
   readonly service: AlignmentService;
   readonly displayStations: readonly DisplayStation[];
+  /** Whether this corridor runs on elevated/surface tracks or inside underground stations/tunnels. */
+  readonly underground: boolean;
   /** The track the train runs on. */
   readonly trainTrackId: string;
   readonly trainGi: SwitchableGi;
@@ -100,7 +103,7 @@ export class WorldScene {
   #platforms: WalkableSurfaceSampler | null = null;
   city!: CityLayer;
   track!: TrackLayer;
-  stations!: StationLayer;
+  stations!: StationLayerLike;
   train!: TrainLayer;
   run!: TrainRun;
   ground: GroundSampler = { heightAt: () => null };
@@ -129,22 +132,26 @@ export class WorldScene {
     const origin = createCityFrame(config).originJprcs;
     this.scene.name = `senk-world-${config.cityId}`;
     this.hubs = hubPlaces(config);
+    this.underground = alignment.platformEnvironment === 'underground';
     this.tracks = new Map(
       alignment.tracks.map((t) => [t.trackId, buildSmoothTrack(alignmentControlPoints(t, origin))]),
     );
     this.runs = planPlatforms(alignment, this.tracks, origin);
+    // Underground corridors stay beneath the surface city: never carve street terrain or cut buildings.
     this.envelope = new CorridorEnvelope(
-      alignment.tracks.map((t) => ({
-        track: this.tracks.get(t.trackId) as SmoothTrack,
-        spans: this.runs
-          .filter((r) => r.trackId === t.trackId)
-          .map((r) => ({
-            side: r.side,
-            fromM: r.fromM,
-            toM: r.toM,
-            halfWidthM: Math.max(...r.bays.map((b) => b.edgeM + b.widthM)) + 0.4,
+      this.underground
+        ? []
+        : alignment.tracks.map((t) => ({
+            track: this.tracks.get(t.trackId) as SmoothTrack,
+            spans: this.runs
+              .filter((r) => r.trackId === t.trackId)
+              .map((r) => ({
+                side: r.side,
+                fromM: r.fromM,
+                toM: r.toM,
+                halfWidthM: Math.max(...r.bays.map((b) => b.edgeM + b.widthM)) + 0.4,
+              })),
           })),
-      })),
     );
     this.service = first.service;
     this.trainTrackId = first.trackId;
@@ -176,7 +183,7 @@ export class WorldScene {
         }
       }
     }
-    this.stations = new StationLayer({
+    const stationOptions = {
       runs: this.runs,
       tracks: this.tracks,
       services: new Map(specs.map((t) => [t.trackId, t.service])),
@@ -190,7 +197,13 @@ export class WorldScene {
       gi: this.fixedGi,
       anisotropy: o.anisotropy,
       ...(alignment.stationSignage ? { stationSignage: alignment.stationSignage } : {}),
-    });
+    };
+    this.stations = this.underground
+      ? new UndergroundStationLayer({
+          ...stationOptions,
+          ...(alignment.undergroundStyle ? { style: alignment.undergroundStyle } : {}),
+        })
+      : new StationLayer(stationOptions);
     this.scene.add(this.stations.group);
     const [city, train] = await Promise.all([
       CityLayer.open({
@@ -218,6 +231,7 @@ export class WorldScene {
         lighting,
         gi: this.trainGi,
         occluders: this.stations.occluders,
+        ...(this.service.fleetPack ? { fleetPack: this.service.fleetPack } : {}),
       }),
       this.stations.load(),
     ]);
@@ -235,6 +249,7 @@ export class WorldScene {
       lighting,
       gi: this.fixedGi,
       envelope: this.envelope,
+      underground: this.underground,
     });
     this.scene.add(this.track.group);
     this.stations.addBoardingMarks({

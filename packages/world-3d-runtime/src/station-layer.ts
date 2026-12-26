@@ -15,19 +15,26 @@ import * as THREE from 'three';
 import { type BoardingDoor, BoardingMarks, planBoardingDoors } from './boarding-marks.ts';
 import {
   type AnalogClockHands,
+  BOARD_LAYOUTS,
+  BoardingLampBar,
+  buildBoardFields,
+  buildGuideSignFields,
+  buildNameSignFields,
   contentKey,
-  jrEastBoard,
-  jrEastBoardFields,
-  jrEastGuideFields,
-  jrEastGuideSign,
-  jrEastNameFields,
-  jrEastNameSign,
+  FIVE_COLOR_BOARDING_LAMPS,
+  FOUR_COLOR_BOARDING_LAMPS,
+  housingMeshes,
+  type jrEastNameSign,
   paintPanel,
   panelInputs,
+  resolveBoardLayout,
+  resolveGuideSignLayout,
+  resolveNameSignLayout,
   StationBoard,
+  syncStationFacilities,
   updateAnalogClockHands,
 } from './boards/index.ts';
-import { createSignFaceMaterial } from './boards/name-sign.ts';
+import { createSignFaceMaterial, hangerMeshes } from './boards/name-sign.ts';
 import {
   disposeTemplateGeometry,
   type MergedPart,
@@ -102,6 +109,38 @@ export interface TrackApproach {
   readonly phase: 'idle' | 'approaching' | 'dwelling' | 'departed';
   readonly distanceM: number | null;
   readonly dwellRemainingS: number | null;
+  /** Normalised train door opening fraction `[0, 1]` for synchronized platform screen doors. */
+  readonly doorProgress?: number;
+  readonly doorClosing?: boolean;
+  readonly trainId?: string | null;
+}
+
+/** Shared runtime contract implemented by both elevated and underground station layers. */
+export interface StationLayerLike {
+  readonly group: THREE.Group;
+  readonly walkable: readonly WalkableSurface[];
+  readonly explorerSockets: readonly StationExplorerSocket[];
+  readonly stairZones: readonly StairApproachZone[];
+  readonly probeAnchors: readonly StationCanopyProbeAnchor[];
+  readonly occluders: readonly SunOccluder[];
+  readonly boardCount: number;
+  load(): Promise<void>;
+  addBoardingMarks(options: {
+    readonly stops: ReadonlyMap<string, readonly StationStopPlan[]>;
+    readonly doorCentersM: readonly number[];
+    readonly anisotropy: number;
+  }): void;
+  lamps(): IterableIterator<DualLayerLampSource>;
+  setTimeOfDay(sunAltitudeDeg: number): void;
+  update(eye: THREE.Vector3, dt: number, hour: number, approaches: readonly TrackApproach[]): void;
+  boardContents(): readonly { readonly track: BoardTrack; readonly content: BoardContent }[];
+  boardPlace(anchorId: string, trackId: string): THREE.Matrix4 | null;
+  nameSignPlace(anchorId: string, trackId: string): THREE.Matrix4 | null;
+  stairApproachSpot(
+    anchorId: string,
+    preferredTrackId?: string,
+  ): { readonly position: THREE.Vector3; readonly yawRad: number } | null;
+  dispose(): void;
 }
 
 export interface StairApproachZone {
@@ -122,10 +161,18 @@ interface BoardTrack {
 
 interface Board {
   readonly track: BoardTrack;
+  readonly layoutId: string;
+  readonly service: AlignmentService;
   readonly live: StationBoard;
   content: BoardContent;
   /** Where the housings hang; each has two faces. */
   readonly places: readonly THREE.Matrix4[];
+}
+
+interface LampRackEntry {
+  readonly trackId: string;
+  readonly anchorId: string;
+  readonly bar: BoardingLampBar;
 }
 
 type ClockFace = AnalogClockHands;
@@ -317,7 +364,7 @@ function bayMatrix(
 }
 
 /** Platforms, canopies, boards, clocks and signals placed on the mapped platform faces. */
-export class StationLayer {
+export class StationLayer implements StationLayerLike {
   readonly group = new THREE.Group();
   readonly walkable: readonly WalkableSurface[];
   readonly explorerSockets: readonly StationExplorerSocket[];
@@ -328,6 +375,7 @@ export class StationLayer {
   readonly #fields: ProximityInstances[] = [];
   readonly #boards: Board[] = [];
   readonly #clocks: ClockFace[] = [];
+  readonly #lampRacks: LampRackEntry[] = [];
   readonly #signals: SignalSet[] = [];
   readonly #lampMaterials: THREE.MeshStandardMaterial[] = [];
   readonly #signMaterials: THREE.MeshStandardMaterial[] = [];
@@ -335,6 +383,7 @@ export class StationLayer {
   readonly #detail: { readonly object: THREE.Object3D; readonly maxM: number }[] = [];
   /** Brightness of the canopy tubes as the floor mirrors them. */
   readonly #tubeGlow = { value: 0 };
+  #elapsedS = 0;
 
   constructor(options: StationLayerOptions) {
     this.#o = options;
@@ -446,6 +495,7 @@ export class StationLayer {
       rack: root(11),
     });
     this.#addBoards(root(0), root(2));
+    this.#addBoardingLamps(root(0));
     this.#addClocks(root(0), root(3), root(4));
     this.#addSignals(root(0), root(5), root(6));
     this.#addNameSigns(root(0));
@@ -1126,6 +1176,26 @@ export class StationLayer {
     return copy;
   }
 
+  #boardNeighbours(anchorId: string) {
+    const at = this.#o.order.indexOf(anchorId);
+    const entry = (idx: number) => {
+      const id = this.#o.order[idx];
+      if (!id) {
+        return undefined;
+      }
+      const name = this.#o.names.get(id);
+      if (!name) {
+        return undefined;
+      }
+      return { name, code: this.#o.stationCodes.get(id) ?? null };
+    };
+    return {
+      currentStation: at >= 0 ? entry(at) : undefined,
+      previousStation: at > 0 ? entry(at - 1) : undefined,
+      earlierStation: at > 1 ? entry(at - 2) : undefined,
+    };
+  }
+
   #addBoards(bay: THREE.Object3D, board: THREE.Object3D): void {
     if (typeof document === 'undefined') {
       return;
@@ -1142,14 +1212,23 @@ export class StationLayer {
     ]);
     for (const { run, trackId, trackRef, turn } of shown) {
       const track = { anchorId: run.anchorId, trackId, trackRef };
+      const service = this.#o.services.get(trackId) as AlignmentService;
+      const layout = resolveBoardLayout(BOARD_LAYOUTS, service.boardLayoutId);
       const initialContent = this.#boardContent(track, 12, null);
-      const live = new StationBoard(
-        this.#o.registry,
-        jrEastBoard,
-        jrEastBoardFields(initialContent),
-        (m) => this.#lit(m),
-      );
+      const neighbours = this.#boardNeighbours(run.anchorId);
+      const initialFields = buildBoardFields({
+        layoutId: layout.id,
+        content: initialContent,
+        service,
+        hour: 12,
+        ...neighbours,
+      });
+      const live = new StationBoard(this.#o.registry, layout, initialFields, (m) => this.#lit(m));
       const faces = live.faces();
+      const customHousing =
+        layout.housing !== null
+          ? housingMeshes(layout.housing, this.#o.registry, (m) => this.#lit(m))
+          : null;
       const places: THREE.Matrix4[] = [];
       this.#eachBay(
         4,
@@ -1158,17 +1237,56 @@ export class StationLayer {
           if (run.shared && (i >> 2) % 2 !== turn) {
             return;
           }
-          const copy = template.clone(true);
+          const copy = customHousing ? new THREE.Group() : template.clone(true);
+          if (customHousing) {
+            copy.add(...customHousing());
+          }
           copy.add(faces.clone(true));
           // The board reads across the platform axis, so passengers walking along it can see it.
           const m = this.#socket(bay, 'socket_atos', run, i);
+          if (customHousing) {
+            m.multiply(new THREE.Matrix4().makeTranslation(0, -0.58, 0));
+          }
           m.multiply(new THREE.Matrix4().makeRotationY(Math.PI / 2));
           places.push(m);
           this.#place(copy, m, FIXTURE_M);
         },
         [run],
       );
-      this.#boards.push({ track, live, content: initialContent, places });
+      this.#boards.push({
+        track,
+        layoutId: layout.id,
+        service,
+        live,
+        content: initialContent,
+        places,
+      });
+    }
+  }
+
+  #addBoardingLamps(bay: THREE.Object3D): void {
+    const turn = new THREE.Matrix4().makeRotationY(Math.PI / 2);
+    for (const run of this.#o.runs) {
+      const service = this.#o.services.get(run.trackId);
+      const mode = service?.boardingLamps;
+      if (!mode || mode === 'none') {
+        continue;
+      }
+      const specs = mode === 'five' ? FIVE_COLOR_BOARDING_LAMPS : FOUR_COLOR_BOARDING_LAMPS;
+      const bar = new BoardingLampBar(this.#o.registry, specs, (m) => this.#lit(m));
+      const body = bar.body();
+      this.#eachBay(
+        4,
+        2,
+        (_, i) => {
+          const m = this.#socket(bay, 'socket_atos', run, i)
+            .multiply(new THREE.Matrix4().makeTranslation(0, -0.35, 0))
+            .multiply(turn);
+          this.#place(body.clone(true), m, FIXTURE_M);
+        },
+        [run],
+      );
+      this.#lampRacks.push({ trackId: run.trackId, anchorId: run.anchorId, bar });
     }
   }
 
@@ -1279,31 +1397,30 @@ export class StationLayer {
       return;
     }
     const anisotropy = this.#o.anisotropy ?? 8;
-    const frame = this.#lit(
-      new THREE.MeshStandardMaterial({ color: 0x1e2226, metalness: 0.45, roughness: 0.48 }),
-    );
-    const rodMat = this.#lit(
+    const defaultRodMat = this.#lit(
       new THREE.MeshStandardMaterial({ color: 0x8b9297, metalness: 0.72, roughness: 0.35 }),
     );
-    const [housingBox] = jrEastNameSign.housing;
-    const box = this.#o.registry.trackGeometry(
-      new THREE.BoxGeometry(...(housingBox?.size ?? [2.66, 0.76, 0.095])),
+    const defaultRod = this.#o.registry.trackGeometry(
+      new THREE.CylinderGeometry(0.016, 0.016, 0.42, 8),
     );
-    const face = this.#o.registry.trackGeometry(new THREE.PlaneGeometry(...jrEastNameSign.sizeM));
-    const rod = this.#o.registry.trackGeometry(new THREE.CylinderGeometry(0.016, 0.016, 0.42, 8));
     for (const run of this.#o.runs) {
       const service = this.#o.services.get(run.trackId) as AlignmentService;
+      const layout = resolveNameSignLayout(service.nameSignLayoutId);
+      const makeHousing = housingMeshes(layout.housing, this.#o.registry, (m) => this.#lit(m));
+      const makeHangers = hangerMeshes(layout.hangers, this.#o.registry, (m) => this.#lit(m));
+      const face = this.#o.registry.trackGeometry(new THREE.PlaneGeometry(...layout.sizeM));
       const fallbackName = this.#o.names.get(run.anchorId) ?? {
         ja: run.anchorId,
         en: run.anchorId,
       };
       const at = this.#o.order.indexOf(run.anchorId);
       const near = (d: number) => this.#o.names.get(this.#o.order[at + d] ?? '') ?? null;
-      const reverseDirection = run.trackId.includes('outer');
+      const reverseDirection = run.trackId.includes('outer') || run.trackId.includes('outbound');
       const spec = this.#o.stationSignage?.[run.anchorId] ?? null;
       const baseParams = {
+        layoutId: layout.id,
         spec,
-        lineColorHex: service.lineColorHex,
+        service,
         fallbackName,
         fallbackCode: this.#o.stationCodes.get(run.anchorId) ?? null,
         fallbackPrev: near(-1),
@@ -1312,44 +1429,45 @@ export class StationLayer {
       };
       // Each face points its arrow in the actual physical forward (+X) direction of the track.
       const frontTex = this.#renderSignTexture(
-        jrEastNameSign.panel,
-        jrEastNameFields({ ...baseParams, arrowDirection: 'right' }),
+        layout.panel,
+        buildNameSignFields({ ...baseParams, arrowDirection: 'right' }),
         anisotropy,
       );
       const backTex = this.#renderSignTexture(
-        jrEastNameSign.panel,
-        jrEastNameFields({ ...baseParams, arrowDirection: 'left' }),
+        layout.panel,
+        buildNameSignFields({ ...baseParams, arrowDirection: 'left' }),
         anisotropy,
       );
       const makeFaceMat = (texture: THREE.CanvasTexture) => {
         // Pure self-lit backlit acrylic via engine helper (never wrapped in #lit).
-        const mat = createSignFaceMaterial(this.#o.registry, jrEastNameSign, texture, (m) =>
-          this.#lit(m),
-        );
+        const mat = createSignFaceMaterial(this.#o.registry, layout, texture, (m) => this.#lit(m));
         this.#signMaterials.push(mat);
         return mat;
       };
       const frontMat = makeFaceMat(frontTex);
       const backMat = makeFaceMat(backTex);
+      const useFallbackRods = !layout.hangers?.length;
       this.#eachBay(
         3,
         2,
         (_, i) => {
           const sign = new THREE.Group();
-          sign.add(new THREE.Mesh(box, frame));
-          for (const rx of [-0.95, 0.95]) {
-            const hanger = new THREE.Mesh(rod, rodMat);
-            hanger.position.set(rx, 0.56, 0);
-            sign.add(hanger);
+          sign.add(...makeHousing(), ...makeHangers());
+          if (useFallbackRods) {
+            for (const rx of [-0.95, 0.95]) {
+              const hanger = new THREE.Mesh(defaultRod, defaultRodMat);
+              hanger.position.set(rx, 0.56, 0);
+              sign.add(hanger);
+            }
           }
           const front = new THREE.Mesh(face, frontMat);
-          front.position.z = jrEastNameSign.faceZ;
+          front.position.z = layout.faceZ;
           const back = new THREE.Mesh(face, backMat);
           back.rotation.y = Math.PI;
-          back.position.z = -jrEastNameSign.faceZ;
+          back.position.z = -layout.faceZ;
           sign.add(front, back);
           const m = this.#socket(bay, 'socket_station_sign', run, i).multiply(
-            new THREE.Matrix4().makeTranslation(0, -jrEastNameSign.dropM, 0),
+            new THREE.Matrix4().makeTranslation(0, -layout.dropM, 0),
           );
           const key = `${run.anchorId}:${run.trackId}`;
           if (!this.#nameSignPlaces.has(key) || i >= Math.floor(run.bays.length / 3)) {
@@ -1363,59 +1481,59 @@ export class StationLayer {
   }
 
   /**
-   * 1:1 JR East GK-Graphics suspended Exit (bright yellow + concrete exit names) & Transfer
-   * (white + colored JR line badges) wayfinding boards above the stair/escalator entrance and
-   * nearby approach bays, powered by `jrEastGuideSign` from `src/boards/`.
+   * Suspended operator-specific Exit & Transfer wayfinding boards above the stair/escalator
+   * entrance and nearby approach bays, powered by `GUIDE_SIGN_LAYOUTS`.
    */
   #addExitTransferSigns(): void {
     if (typeof document === 'undefined') {
       return;
     }
     const anisotropy = this.#o.anisotropy ?? 8;
-    const housingMat = this.#lit(
-      new THREE.MeshStandardMaterial({ color: 0x1e2226, metalness: 0.42, roughness: 0.48 }),
-    );
-    const rodMat = this.#lit(
+    const defaultRodMat = this.#lit(
       new THREE.MeshStandardMaterial({ color: 0x8b9297, metalness: 0.72, roughness: 0.35 }),
     );
-    const [housingBox] = jrEastGuideSign.housing;
-    // Spans across the stair mouth width (~2.42 m × 0.66 m), readable from both directions.
-    const box = this.#o.registry.trackGeometry(
-      new THREE.BoxGeometry(...(housingBox?.size ?? [2.46, 0.68, 0.14])),
+    const defaultRod = this.#o.registry.trackGeometry(
+      new THREE.CylinderGeometry(0.02, 0.02, 1.05, 8),
     );
-    const face = this.#o.registry.trackGeometry(new THREE.PlaneGeometry(...jrEastGuideSign.sizeM));
-    const rod = this.#o.registry.trackGeometry(new THREE.CylinderGeometry(0.02, 0.02, 1.05, 8));
     const turnAcross = new THREE.Matrix4().makeRotationY(Math.PI / 2);
 
     for (const run of this.#o.runs) {
       const stair = run.bays[run.stairBay];
       const spec = this.#o.stationSignage?.[run.anchorId];
+      const service = this.#o.services.get(run.trackId) as AlignmentService;
       if (!stair || !spec) {
         continue;
       }
+      const layout = resolveGuideSignLayout(service.guideSignLayoutId);
+      const makeHousing = housingMeshes(layout.housing, this.#o.registry, (m) => this.#lit(m));
+      const makeHangers = hangerMeshes(layout.hangers, this.#o.registry, (m) => this.#lit(m));
+      const face = this.#o.registry.trackGeometry(new THREE.PlaneGeometry(...layout.sizeM));
       const texture = this.#renderSignTexture(
-        jrEastGuideSign.panel,
-        jrEastGuideFields(spec),
+        layout.panel,
+        buildGuideSignFields({ layoutId: layout.id, spec, service }),
         anisotropy,
       );
-      const faceMat = createSignFaceMaterial(this.#o.registry, jrEastGuideSign, texture, (m) =>
+      const faceMat = createSignFaceMaterial(this.#o.registry, layout, texture, (m) =>
         this.#lit(m),
       );
       this.#signMaterials.push(faceMat);
+      const useFallbackRods = !layout.hangers?.length;
 
       const makeSign = () => {
         const sign = new THREE.Group();
         sign.name = `senk-exit-transfer-sign-${run.anchorId}`;
-        sign.add(new THREE.Mesh(box, housingMat));
-        for (const rx of [-0.76, 0.76]) {
-          const hanger = new THREE.Mesh(rod, rodMat);
-          hanger.position.set(rx, 0.84, 0);
-          sign.add(hanger);
+        sign.add(...makeHousing(), ...makeHangers());
+        if (useFallbackRods) {
+          for (const rx of [-0.76, 0.76]) {
+            const hanger = new THREE.Mesh(defaultRod, defaultRodMat);
+            hanger.position.set(rx, 0.84, 0);
+            sign.add(hanger);
+          }
         }
         for (const turn of [0, Math.PI]) {
           const plane = new THREE.Mesh(face, faceMat);
           plane.rotation.y = turn;
-          plane.position.z = turn === 0 ? jrEastGuideSign.faceZ : -jrEastGuideSign.faceZ;
+          plane.position.z = turn === 0 ? layout.faceZ : -layout.faceZ;
           sign.add(plane);
         }
         return sign;
@@ -1477,6 +1595,7 @@ export class StationLayer {
   }
 
   update(eye: THREE.Vector3, dt: number, hour: number, approaches: readonly TrackApproach[]): void {
+    this.#elapsedS += dt;
     for (const f of this.#fields) {
       f.update(eye);
     }
@@ -1489,11 +1608,37 @@ export class StationLayer {
         updateAnalogClockHands(c, hour);
       }
     }
+    for (const rack of this.#lampRacks) {
+      const approach = approaches.find((a) => a.trackId === rack.trackId) ?? null;
+      const here = approach?.anchorId === rack.anchorId ? approach : null;
+      syncStationFacilities(
+        {
+          trainId: here?.trainId ?? null,
+          hour,
+          elapsedS: this.#elapsedS,
+          phase: here?.phase ?? 'idle',
+          activeLampId: rack.bar.specs[0]?.id ?? null,
+          platformDoorsInstalled: false,
+          doorProgress: 0,
+        },
+        { lamps: rack.bar },
+      );
+    }
     for (const board of this.#boards) {
       const approach = approaches.find((a) => a.trackId === board.track.trackId) ?? null;
       const content = this.#boardContent(board.track, hour, approach);
       board.content = content;
-      board.live.update(dt, jrEastBoardFields(content));
+      const neighbours = this.#boardNeighbours(board.track.anchorId);
+      board.live.update(
+        dt,
+        buildBoardFields({
+          layoutId: board.layoutId,
+          content,
+          service: board.service,
+          hour,
+          ...neighbours,
+        }),
+      );
     }
     for (const s of this.#signals) {
       const a = approaches.find((x) => x.trackId === s.run.trackId);
@@ -1559,6 +1704,9 @@ export class StationLayer {
     }
     for (const b of this.#boards) {
       b.live.dispose();
+    }
+    for (const rack of this.#lampRacks) {
+      rack.bar.dispose();
     }
     this.group.removeFromParent();
     this.group.clear();

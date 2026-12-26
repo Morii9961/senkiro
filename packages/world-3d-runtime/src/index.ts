@@ -11,6 +11,9 @@ export {
   type BoardingLampSpec,
   type BoardingLampState,
   type BoardLayout,
+  buildBoardFields,
+  buildGuideSignFields,
+  buildNameSignFields,
   computePlatformDoorState,
   FIVE_COLOR_BOARDING_LAMPS,
   FOUR_COLOR_BOARDING_LAMPS,
@@ -37,6 +40,9 @@ export {
   type PlatformDoorSink,
   type PlatformDoorState,
   type PlatformDoorStatus,
+  resolveBoardLayout,
+  resolveGuideSignLayout,
+  resolveNameSignLayout,
   StationBoard,
   type StationFacilityBindings,
   type StationFacilitySnapshot,
@@ -54,10 +60,29 @@ export {
   type StationStopPlan,
 } from './platform-plan.ts';
 export {
+  type CorridorAlignmentSpec,
+  type FleetPackRef,
   type HubPlace,
   hubPlaces,
+  type PlatformEnvironment,
   parseRailAlignment,
   type RailAlignment,
+  type StationPlatformSignage,
+  synthesizeCorridorAlignment,
+  type UndergroundColumnVariant,
+  type UndergroundPlatformKind,
+  type UndergroundScreenDoorKind,
+  type UndergroundStationStyle,
+  type UndergroundTunnelKind,
 } from './rail-alignment.ts';
+export type { StationLayerLike } from './station-layer.ts';
+export {
+  buildUndergroundFrameStations,
+  insideUndergroundOpening,
+  scaleSweptUvs,
+  UndergroundPsdBank,
+  UndergroundStationLayer,
+  type UndergroundStationLayerOptions,
+} from './underground-station-layer.ts';
 export * from './world-runtime.ts';
 export { WorldScene, type WorldSceneOptions } from './world-scene.ts';

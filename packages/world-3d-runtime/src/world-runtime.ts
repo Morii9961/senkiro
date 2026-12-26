@@ -269,6 +269,7 @@ export class WorldRuntime {
   #frameMs = 16.7;
   #drawCalls = 0;
   #triangles = 0;
+  #lastDoorProgress = 0;
   #ready = false;
   #tilesReady = false;
   /** Remaining duration (s) of the gentle first-load camera settle (0 when reducedMotion). */
@@ -669,8 +670,8 @@ export class WorldRuntime {
   }
 
   #flyOver(hubId: string): void {
-    const spot = this.#world.platformSpot(hubId)?.position;
     const hub = this.hubs.find((h) => h.hubId === hubId);
+    const spot = this.#world.underground ? null : this.#world.platformSpot(hubId)?.position;
     const target = spot ?? new THREE.Vector3(...(hub?.scene ?? [0, 0, 0]));
     this.#six.flyTo(target, { distanceM: 520, yawRad: 0.75, pitchRad: 0.38 });
   }
@@ -881,7 +882,19 @@ export class WorldRuntime {
       service: world.service,
       month: this.#month,
     });
-    stations.update(eye, dt, this.#hour, [run.approach()]);
+    const baseApproach = run.approach();
+    const activeSide = run.platformSide ?? 'L';
+    const doorProgress = train.doors.progress(activeSide, run.doorClockS);
+    const doorClosing = doorProgress < this.#lastDoorProgress - 1e-4;
+    this.#lastDoorProgress = doorProgress;
+    stations.update(eye, dt, this.#hour, [
+      {
+        ...baseApproach,
+        doorProgress,
+        doorClosing,
+        trainId: world.trainTrackId,
+      },
+    ]);
     this.#updateCity(eye, dt);
     this.#updateLight(eye);
     this.#updateMotion(eye);
