@@ -2,6 +2,7 @@ import { GpuResourceRegistry, isZeroGpuResourceCounts } from '@senkiro/world-3d-
 import * as THREE from 'three';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { matchBuildingInReflections } from '../src/reflection-buffers.ts';
+import type { TrainLayer } from '../src/train-layer.ts';
 import type { WorldScene } from '../src/world-scene.ts';
 import { buildWorld, GlbSkeletonSource, stubDocument } from './helpers.ts';
 
@@ -73,7 +74,8 @@ describe('a whole city with its railway', () => {
   });
 
   it('assembles eleven cars, turns only car 1 and marks one train end red', () => {
-    const { train, run } = world;
+    const { run } = world;
+    const train = world.train as TrainLayer;
     expect(train.cars.map((c) => c.number)).toEqual([11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1]);
     expect(train.cars.filter((c) => c.flipped).map((c) => c.number)).toEqual([1]);
     const step = (seconds: number) => {

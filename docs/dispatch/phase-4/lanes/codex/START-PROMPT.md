@@ -12,7 +12,7 @@
 
 1. `docs/dispatch/phase-4/lanes/README.md`：三主控的分工、写区、锁、内存与验收底线。
 2. `docs/dispatch/phase-4/s5-e-codex-heavy.md`：车模四单，含 N700S 现有车头的五处毛病。
-   `docs/dispatch/phase-4/codex-compute.md`：不用 Blender 的六单。
+   `docs/dispatch/phase-4/codex-compute.md`：不用 Blender 的四单（原六单，两单已转 Claude 线）。
 3. `docs/dispatch/phase-4/README.md` §3、§4、§7，`packages/rail-3d-assets/blender-src/p4-fleet/common/README.md`，`docs/dispatch/phase-4/lanes/codex/INBOX.md`。
 
 看完用一段话告诉 Morii 打算先开哪几单，不用等批准，接着就开工。

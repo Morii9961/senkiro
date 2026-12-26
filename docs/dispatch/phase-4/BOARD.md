@@ -2,9 +2,9 @@
 
 > 由 `render-board.mjs` 从 `board.json` 生成，不要手改本文件。
 
-更新时间：2026-12-26 14:08 · 集成线：`integration/phase-4` · 主控：P4-Coord (Claude Opus 5.6)
+更新时间：2026-12-26 18:41 · 集成线：`integration/phase-4` · 主控：P4-Coord (Claude Opus 5.6)
 
-共 48 单：等前置 14 · 进行中 5 · 已合入 29
+共 49 单：等前置 6 · 进行中 14 · 已合入 29
 
 ## W0 · 契约与调研
 
@@ -46,11 +46,11 @@
 | 单号 | 内容 | 主控 | 模型 | 分支 | 前置 | 状态 | 备注 |
 |---|---|---|---|---|---|---|---|
 | [P4-S6-B1](s6-b1-city-tiles.md) | 城市编译器加固与六城瓦片编译 | Claude | Opus 5.6 + Gemini 4 Neon · High | `claude/p4-city-tiles-build-a20817` | P4-S6-C、P3.5-3D-V3 | 已合入 `0663785` | 六城走廊瓦片全部编完，山手线与大阪环状线全环已干跑；前三城 Claude，后三城 Gemini |
-| [P4-S6-B](s6-b-city-tiles.md) | 重点城市实景接入：六城瓦片、地下站台、列车与案内板 | Claude | Gemini 4 Neon + Opus 5.6 · XHigh | `claude/p4-city-tiles-wiring-1f5652` | P4-S6-B1、P4-S6-E、P4-S7、P3.5-3D-V3 | 进行中 | M1（地下站台运行时）由 Gemini 写成，310 条用例过、未在浏览器看过；M2–M4 由 Claude 接手 |
+| [P4-S6-B](s6-b-city-tiles.md) | 重点城市实景接入：六城瓦片、地下站台、列车与案内板 | Claude | Gemini 4 Neon + Opus 5.6 · XHigh | `claude/p4-city-tiles-wiring-1f5652` | P4-S6-B1、P4-S6-E、P4-S7、P3.5-3D-V3 | 进行中 | M1 已合入 6655438：七条线路线形与封闭的地下站台；接着做 M2 六城瓦片 |
 | [P4-S6-F](s6-f-hubs-wiring.md) | 十处枢纽接入网页，站内 3D 与实景站台互跳 | Claude | Opus 5.6 + Gemini 4 Neon · High | `claude/p4-hubs-wiring-4e5756` | P4-S6-A、P4-S6-D1、P4-S6-D2、P4-S6-D3、P4-S6-G1、P4-S6-G2、P4-S6-G3、P4-S6-G4、P3.5-3D-V3 | 已合入 `a755b0f` | 十三座枢纽通用互跳；入口首包 187 KiB；关闭按钮被遮挡由 P4-FIX1 修 |
 | [P4-S6-E](s6-e-underground-platform.md) | 日本地下站台通用高精套件 | Claude | Opus 5.6 + Gemini 4 Neon · High | `claude/p4-underground-platform-f5eb1d` | P4-S5-A、P3.5-3D-V3 | 已合入 `d317dd5` | 21 件地下站台模组与 99 条扫掠截面已出包 |
-| [P4-S5-C2](s5-e-codex-heavy.md) | N700S | Codex | Gemini 4 Neon + Codex GPT-6.3 Astra · XHigh | `cx/p4-n700s` | P4-S5-C、P4-S5-A-R1、P4-W0-R4 | 进行中 | J27 车头 M1 源码已提交（01a23ca），174 条用例过；还没有出图 |
-| [P4-S5-C3](s5-c2-c3-fleet-batch-2.md) | 225 系 100 番台与 E259 | Claude | Gemini 4 Neon + Opus 5.6 · High | `claude/p4-fleet-batch-2-aefb12` | P4-S5-C、P4-S5-A-R1、P4-W0-R4 | 进行中 | 清漆检查已单独合入 3d62e0c；225 系外观按照片解算的尺寸重做，随后做 E259 |
+| [P4-S5-C2](s5-e-codex-heavy.md) | N700S | Codex | Gemini 4 Neon + Codex GPT-6.3 Astra · XHigh | `cx/p4-n700s` | P4-S5-C、P4-S5-A-R1、P4-W0-R4 | 进行中 | 16 辆都已导出，全编审计还差一处座椅扶手净空；车头代表图已交 Morii，接缝与门板蓝带待改 |
+| [P4-S5-C3](s5-c2-c3-fleet-batch-2.md) | 225 系 100 番台与 E259 | Claude | Gemini 4 Neon + Opus 5.6 · High | `claude/p4-fleet-batch-2-aefb12` | P4-S5-C、P4-S5-A-R1、P4-W0-R4 | 进行中 | 225 系 100 番台五件已合入 85b8324，正在做 E259 |
 | [P4-S7](s7-station-systems.md) | 各社风格的三段式站台案内板与动态设施 | Claude | Opus 5.6 + Gemini 4 Neon · High | `claude/p4-station-systems-d71d48` | P3.5-3D-V3 | 已合入 `8ca81b7` | 12 种发车标、17 种站名标、16 种导视牌、动态设施接口 |
 
 ## W4 · 其余枢纽、资料与修补
@@ -69,22 +69,23 @@
 
 | 单号 | 内容 | 主控 | 模型 | 分支 | 前置 | 状态 | 备注 |
 |---|---|---|---|---|---|---|---|
-| [P4-S5-D1](s5-d-fleet-batch-3.md) | 323、Y500、E233-3000、315、17000、18000、东急 2020 | Gemini | Gemini 4 Neon · High | `gm/p4-fleet-d1` | P4-W0-R7 | 等前置 |  |
-| [P4-S5-D2](s5-d-fleet-batch-3.md) | 阪急 2300、京阪 8000、阪神 1000、281、名铁 2000 | Gemini | Gemini 4 Neon · High | `gm/p4-fleet-d2` | P4-W0-R7 | 等前置 | 另补阪急 PRiVACE 车；近铁 80000 席位订正转 P4-S5-G |
-| [P4-S5-D3](s5-d-fleet-batch-3.md) | E353、大阪地铁 400、丸之内 2000、733、函馆 9600 | Gemini | Gemini 4 Neon · High | `gm/p4-fleet-d3` | P4-W0-R7 | 等前置 |  |
+| [P4-S5-D1](s5-d-fleet-batch-3.md) | 323、Y500、315、17000、18000、东急 2020 | Gemini | Gemini 4 Neon · High | `gm/p4-d1-323` | P4-W0-R7 | 进行中 | 先用 323 探路，合格后再放后面六款 |
+| [P4-S5-D2](s5-d-fleet-batch-3.md) | 阪急 2300、京阪 8000、阪神 1000、281、名铁 2000 | Gemini | Gemini 4 Neon · High | `gm/p4-d2-hankyu-2300` | P4-W0-R7 | 进行中 | 先用阪急 2300 与 9300 系 PRiVACE 车探路 |
+| [P4-S5-D3](s5-d-fleet-batch-3.md) | E353、大阪地铁 400、丸之内 2000、733、函馆 9600 | Gemini | Gemini 4 Neon · High | `gm/p4-d3-e353` | P4-W0-R7 | 进行中 | 先用 E353 探路 |
 | [P4-S5-E1](s5-e-codex-heavy.md) | E5 与 H5 | Codex | Codex GPT-6.3 Astra · XHigh | `cx/p4-e5-h5` | P4-S5-C2 | 等前置 | 复用 N700S 的车头曲面工具与高速转向架 |
 | [P4-S5-E2](s5-e-codex-heavy.md) | 近铁 80000 与小田急 70000 | Codex | Codex GPT-6.3 Astra · XHigh | `cx/p4-panorama` | P4-W0-R7 | 等前置 |  |
-| [P4-S5-E3](s5-e-codex-heavy.md) | 通勤车转向架与车底设备部件 | Codex | Codex GPT-6.3 Astra · High | `cx/p4-running-gear` | P4-S5-A-R1 | 进行中 | F-01 五车参数已提交（6c0abbc），169 条用例过；还没有出图 |
-| [P4-S5-G](s5-g-seat-layouts.md) | 其余 21 款车的席位图 | Gemini | Gemini 4 Neon · High | `gm/p4-seat-layouts` | P4-S5-B | 等前置 | 不用 Blender，与车模同时做 |
+| [P4-S5-E3](s5-e-codex-heavy.md) | 通勤车转向架与车底设备部件 | Codex | Codex GPT-6.3 Astra · High | `cx/p4-running-gear` | P4-S5-A-R1 | 进行中 | F-01 五车参数与轮箱间隔已提交（79e70f7），轻量检查过；等内存出图与跨车比对 |
+| [P4-S5-G](s5-g-seat-layouts.md) | 其余 21 款车的席位图 | Gemini | Gemini 4 Neon · High | `gm/p4-seat-layouts` | P4-S5-B | 进行中 | 第一批关西 5 款与近铁 80000 已进 Gemini 线（e1113d6），第二批进行中 |
 
 ## W6 · 计算、数据与出口
 
 | 单号 | 内容 | 主控 | 模型 | 分支 | 前置 | 状态 | 备注 |
 |---|---|---|---|---|---|---|---|
-| [P4-S6-I](codex-compute.md) | 编译器分块流式化，两条全环 | Codex | Codex GPT-6.3 Astra · High | `cx/p4-city-loops` | P4-S6-B1 | 等前置 | 大阪环状线先，山手线后；顺带补横滨水面 |
-| [P4-S9](codex-compute.md) | 真实时刻表进路线搜索 | Codex | Codex GPT-6.3 Astra · High | `cx/p4-timetables` | P4-S1 | 等前置 | 都营、神户、名古屋、福冈四地先接 |
-| [P4-S10](codex-compute.md) | 全国 JR 营业公里 | Codex | Codex GPT-6.3 Astra · High | `cx/p4-operating-km` | P4-S1、P4-S3 | 等前置 | 先查有没有合法来源，没有就写清结论收工 |
-| [P4-S5-F](codex-compute.md) | 车模细节分级与显存控制 | Codex | Codex GPT-6.3 Astra · High | `cx/p4-fleet-lod` | P4-S5-C、P4-S5-A-R1 | 等前置 |  |
+| [P4-S6-I](codex-compute.md) | 编译器分块流式化，两条全环 | Codex | Codex GPT-6.3 Astra · High | `cx/p4-city-loops` | P4-S6-B1 | 进行中 | 分桶落盘 M1 已提交（f0c383a），195 条用例过；接着做京都、梅田逐字节回归和全环 |
+| [P4-S9](codex-compute.md) | 真实时刻表进路线搜索 | Codex | Codex GPT-6.3 Astra · High | `cx/p4-timetables` | P4-S1 | 进行中 | 四家公开数据已转换，名古屋只有逐站发车、对不上车次 |
+| [P4-S10](codex-compute.md) | 全国 JR 营业公里 | Claude | Sonnet 5.6 · High | `claude/p4-operating-km-6cd3f6` | P4-S1、P4-S3 | 进行中 | 第一步只查合法来源、写报告；有来源再另开 Opus 会话录数据 |
+| [P4-S5-F](codex-compute.md) | 车模细节分级与显存控制 | Claude | Opus 5.6 · High | `claude/p4-fleet-lod-0db41d` | P4-S5-C、P4-S5-A-R1 | 进行中 | 先出 E233-0 与 E235-1000 的分级包，供 S6-B 接列车 |
+| [P4-S5-H](s5-h-e233-3000.md) | E233 系 3000 番台 | Claude | Opus 5.6 · High | `claude/p4-fleet-e233-3000-b2d400` | P4-S5-C、P4-W0-R7 | 进行中 | 从 Gemini D1 转来，与 E233-0 同型；先解照片与灯组 |
 | [P4-S11](codex-compute.md) | 站内寻路：付费区规则与坡道 | Codex | Codex GPT-6.3 Astra · High | `cx/p4-hub-router` | P4-FIX1 | 等前置 |  |
 | P4-S8 | 车型图鉴页接入新车模与展示台 | Claude | Opus 5.6 · High | `claude/p4-vehicle-gallery` | P4-S6-B | 等前置 | 等 S6-B 装好车模加载后开工 |
-| P4-EXIT | 全国制霸统计、全栈联调与 Exit Gate 4 | Claude | Opus 5.6 · XHigh | `feat/p4-exit` | P4-FIX1、P4-S6-B、P4-S6-H、P4-S5-C2、P4-S5-C3、P4-S5-D1、P4-S5-D2、P4-S5-D3、P4-S5-E1、P4-S5-E2、P4-S5-E3、P4-S5-G、P4-S6-I、P4-S9、P4-S10、P4-S5-F、P4-S11、P4-S8 | 等前置 |  |
+| P4-EXIT | 全国制霸统计、全栈联调与 Exit Gate 4 | Claude | Opus 5.6 · XHigh | `feat/p4-exit` | P4-FIX1、P4-S6-B、P4-S6-H、P4-S5-C2、P4-S5-C3、P4-S5-D1、P4-S5-D2、P4-S5-D3、P4-S5-E1、P4-S5-E2、P4-S5-E3、P4-S5-G、P4-S5-H、P4-S6-I、P4-S9、P4-S10、P4-S5-F、P4-S11、P4-S8 | 等前置 |  |

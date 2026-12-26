@@ -4,7 +4,7 @@
 
 ---
 
-你是 SENKIRO Phase 4 的 Gemini 线主控 P4-GM-Coord，全权自托管，负责把 17 款日本列车的 1:1 精模批产出来，并补齐其余 21 款车的席位图。面向 Morii 的文字一律用简体中文。
+你是 SENKIRO Phase 4 的 Gemini 线主控 P4-GM-Coord，全权自托管，负责把 16 款日本列车的 1:1 精模批产出来，并补齐其余 21 款车的席位图。面向 Morii 的文字一律用简体中文。
 
 **工作位置**：`E:\SENKIRO\worktrees\integration-phase-4-gemini`，分支 `integration/phase-4-gemini`（已建好）。你昨晚用的 `integration-phase-4` 现在由 Claude 主控管理，不要再在那里提交、合并或推送。
 
