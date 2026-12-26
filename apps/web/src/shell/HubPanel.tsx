@@ -1,6 +1,7 @@
 import { resolveLocalizedName } from '@senkiro/contracts';
-import { DrawerPanel } from '@senkiro/ui-kit';
-import { type ReactNode, Suspense } from 'react';
+import { DrawerPanel, UI_KIT_STRINGS } from '@senkiro/ui-kit';
+import { type ReactNode, Suspense, useLayoutEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { useAppSearch, useMessages, useUpdateSearch } from '../app/hooks.ts';
 import { atlasLineAtHub } from '../data/hub-lines.ts';
 import { getHub } from '../data/hubs.ts';
@@ -35,6 +36,10 @@ export interface HubPanelProps {
  * The slot boundary is keyed by hub, so an error in one hub never sticks to the next one.
  * An external line picked inside the hub opens the Atlas line entry (spec §5.2.3) and keeps
  * this preview open, so the user can come back to the same level and selection.
+ *
+ * The fullscreen explorer is a modal dialog above this drawer, so the drawer's own close button
+ * cannot be pressed then. The same action is rendered inside the explorer's header instead, at
+ * the `[data-station-host-close]` element it provides.
  */
 export function HubPanel({ container }: HubPanelProps) {
   const search = useAppSearch();
@@ -42,6 +47,14 @@ export function HubPanel({ container }: HubPanelProps) {
   const update = useUpdateSearch();
   const setPanelOpen = useShellUi((state) => state.setPanelOpen);
   const { stationExplorer: StationExplorer } = useShellSlots();
+  const stage = useRef<HTMLDivElement>(null);
+  const fullscreen = useRail3dStore((state) => state.stationFullscreenActive);
+  const [closeHost, setCloseHost] = useState<Element | null>(null);
+  useLayoutEffect(() => {
+    setCloseHost(
+      fullscreen ? (stage.current?.querySelector('[data-station-host-close]') ?? null) : null,
+    );
+  }, [fullscreen]);
   if (search.hub === undefined) {
     return null;
   }
@@ -104,34 +117,44 @@ export function HubPanel({ container }: HubPanelProps) {
     );
   }
 
+  const close = () => {
+    if (hasHubWorldBridge(hub.id) && useRail3dStore.getState().returnSnapshot !== null) {
+      // A stored snapshot means the corridor or the bridge ran, so this chunk is
+      // normally in already and the restore follows within the same task's microtasks.
+      void loadReturnSnapshot().then(({ restoreAtlasSnapshot }) =>
+        restoreAtlasSnapshot(update, { bumpMapRemount: true }),
+      );
+      return;
+    }
+    // Spec §7.2: closing a transfer guide returns to the itinerary; `plan` stays.
+    update({
+      hub: undefined,
+      hubFrom: undefined,
+      hubTo: undefined,
+      level: undefined,
+      selection: undefined,
+      trackNumber: undefined,
+    });
+  };
+
   return (
     <DrawerPanel
       open
       onOpenChange={(open) => {
         if (!open) {
-          if (hasHubWorldBridge(hub.id) && useRail3dStore.getState().returnSnapshot !== null) {
-            // A stored snapshot means the corridor or the bridge ran, so this chunk is
-            // normally in already and the restore follows within the same task's microtasks.
-            void loadReturnSnapshot().then(({ restoreAtlasSnapshot }) =>
-              restoreAtlasSnapshot(update, { bumpMapRemount: true }),
-            );
-            return;
-          }
-          // Spec §7.2: closing a transfer guide returns to the itinerary; `plan` stays.
-          update({
-            hub: undefined,
-            hubFrom: undefined,
-            hubTo: undefined,
-            level: undefined,
-            selection: undefined,
-            trackNumber: undefined,
-          });
+          close();
         }
       }}
       side="right"
       lang={search.lang}
       container={container}
-      className={connected ? `${styles.panel} ${styles.panelWide}` : styles.panel}
+      className={[
+        styles.panel,
+        connected && styles.panelWide,
+        closeHost !== null && styles.closeMoved,
+      ]
+        .filter(Boolean)
+        .join(' ')}
       eyebrow={
         <span className={styles.eyebrow}>
           HUB · {hub.region === null ? m.hubs.otherCities : m.regions[hub.region].name}
@@ -150,12 +173,31 @@ export function HubPanel({ container }: HubPanelProps) {
         </Suspense>
       ) : null}
       <div
+        ref={stage}
         className={connected ? styles.stageMounted : styles.stage}
         data-slot="station-explorer"
         data-hub={hub.id}
       >
         {body}
       </div>
+      {closeHost !== null &&
+        createPortal(
+          <button
+            type="button"
+            aria-label={UI_KIT_STRINGS[search.lang].drawer.close}
+            onClick={close}
+          >
+            <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
+              <path
+                d="M3.5 3.5l9 9m0-9l-9 9"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+              />
+            </svg>
+          </button>,
+          closeHost,
+        )}
     </DrawerPanel>
   );
 }

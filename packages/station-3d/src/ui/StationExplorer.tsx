@@ -636,6 +636,11 @@ function HubExplorer({
           >
             {t(locale, guideCollapsed ? 'showGuide' : 'hideGuide')}
           </button>
+          {/*
+           * Fullscreen is a modal dialog, so nothing outside it can be pressed, the host panel's
+           * close button included. The host renders its close button in here (`HubPanel`).
+           */}
+          {fullscreen ? <span className={styles.hostClose} data-station-host-close="" /> : null}
         </div>
       </header>
       <p className={styles.note}>

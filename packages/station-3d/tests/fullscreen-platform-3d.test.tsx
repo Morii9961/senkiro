@@ -50,4 +50,20 @@ describe('StationExplorer fullscreen default & platform 3D return button', () =>
 
     view.unmount();
   });
+
+  it('offers the host a place for its close button, last in the header, only in fullscreen', () => {
+    const view = render(<StationExplorer dataset={fixtureHub()} locale="zh-CN" />);
+    const host = () => view.container.querySelector('[data-station-host-close]');
+    expect(host()).toBeNull();
+    act(() =>
+      view.container.querySelector<HTMLButtonElement>('[data-station-enter-fullscreen]')?.click(),
+    );
+    expect(host()?.closest('dialog[open]')).not.toBeNull();
+    expect(host()?.parentElement?.lastElementChild).toBe(host());
+    act(() =>
+      view.container.querySelector<HTMLButtonElement>('[data-station-exit-fullscreen]')?.click(),
+    );
+    expect(host()).toBeNull();
+    view.unmount();
+  });
 });
