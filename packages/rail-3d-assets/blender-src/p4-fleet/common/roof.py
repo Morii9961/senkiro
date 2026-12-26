@@ -647,12 +647,14 @@ def panto_slim(car, spec):
     for s in BOTH:
         m.rod("graphite", (px - side * .08, fy + .05, s * .20), (px - side * .42, fy + .05, s * .20), .032, 20)
         m.rod("inox", (px - side * .42, fy + .05, s * .20), (px - side * .56, fy + .05, s * .20), .010, 12)
-    m.rod(k, (px + side * .06, fy + .04, -.09), (px + side * .40, fy + .10, -.07), .024, 16)
+    ax = hi if side > 0 else lo
+    m.rod(k, (px, py, -.09), (ax, fy + .01, -.09), .024, 16)
     m.box("cast", lo + .05 if side > 0 else hi - .05, fy + .05, 0, .10, .07, .12, .010, 3)
     # Lower arm, with the thrust rod pulling on a short lever behind the knee.
     m.rod(k, (px, py, 0), (kx, ky, 0), .036, 24, .028)
     lever = V((kx + side * .125, ky - .195, .06))
-    anchor = V((px + side * .80, fy + .02, .06))
+    anchor = V((ax, fy + .02, .06))
+    m.box("cast", ax, fy + .02, .06, .045, .045, .045, .006)
     m.rod(k, (kx, ky, .06), lever, .017, 14, .013)
     m.rod("cast", anchor, lever, .011, 12)
     m.rod("cast", (kx, ky, -.10), (kx, ky, .10), .030, 24)
@@ -682,7 +684,8 @@ def panto_slim(car, spec):
         m.lathe("insulator", (drum["x"], deck, z), (0, 1, 0), [(0, r), (h - .02, r), (h - .006, r - .006), (h, r - .022)], 48)
         m.rod("cast", (drum["x"], deck + h, z), (drum["x"], deck + h + .02, z), .03, 16)
         m.rod("rubber", (drum["x"] - r * .3, deck + .07, z - r * .97), (drum["x"] - r * .3, deck + .07, z - r * 1.03), .03, 16)
-        m.tube("copper", rounded([(drum["x"], deck + h + .015, z), (drum["x"] - side * .16, deck + h + .02, z), (hi - .02 if side > 0 else lo + .02, fy + .05, z * .5)], .05, 5), .010, 8)
+        m.box("cast", ax, fy + .022, z * .5, .035, .03, .035, .005)
+        m.tube("copper", rounded([(drum["x"], deck + h + .015, z), (drum["x"] - side * .16, deck + h + .02, z), (ax, fy + .055, z * .5), (ax, fy + .01, z * .5)], .04, 5), .010, 8)
     if spec.get("turn"):
         m.verts = [(-u, -v, w) for u, v, w in m.verts]
         x = -x

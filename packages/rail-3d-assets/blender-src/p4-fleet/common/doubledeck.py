@@ -273,7 +273,7 @@ def well(m, deck):
     for s in BOTH:
         # Lower saloon side below the ordinary lining.
         y0 = deck["floor"]["lower"] - .02
-        m.box("ivory", (a + b) / 2, (y0 + 1.12) / 2, s * 1.385, b - a - .12, 1.12 - y0, .04)
+        m.box("ivory", (a + b) / 2, (y0 + 1.12) / 2, s * 1.385, b - a - (2 * r if shape else .12), 1.12 - y0, .04)
 
 
 def flat(m, k, x0, x1, z0, z1, y):

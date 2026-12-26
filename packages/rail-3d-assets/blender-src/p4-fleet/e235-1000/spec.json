@@ -736,8 +736,8 @@
         "y": 2.41,
         "r": 0.03,
         "flush": {
-          "seal": 0.005,
-          "recess": 0.002,
+          "seal": 0.004,
+          "recess": 0.005,
           "inner": "alloy"
         }
       },
@@ -1177,8 +1177,7 @@
           "w": 0.415,
           "h": 0.95,
           "y": 2.395,
-          "r": 0.03,
-          "tint": "train_glass_green"
+          "r": 0.03
         },
         "surround": [
           0.46,
@@ -1798,8 +1797,8 @@
                 "corner": "dull",
                 "tint": "cab_side_glass",
                 "flush": {
-                  "seal": 0.005,
-                  "recess": 0.002,
+                  "seal": 0.004,
+                  "recess": 0.005,
                   "inner": "cabwall"
                 }
               }
@@ -2003,8 +2002,8 @@
                 "corner": "dull",
                 "tint": "cab_side_glass",
                 "flush": {
-                  "seal": 0.005,
-                  "recess": 0.002,
+                  "seal": 0.004,
+                  "recess": 0.005,
                   "inner": "cabwall"
                 }
               }
@@ -6599,6 +6598,11 @@
             ],
             "path": [
               [
+                -0.14,
+                3.74,
+                0.0
+              ],
+              [
                 0,
                 3.68,
                 0.28
@@ -6647,9 +6651,9 @@
                 -0.6
               ],
               [
-                15.9,
-                3.69,
-                -0.52
+                16.17,
+                3.7,
+                -0.48
               ]
             ],
             "r": 0.013
