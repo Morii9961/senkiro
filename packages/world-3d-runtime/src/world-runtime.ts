@@ -1355,6 +1355,8 @@ export class WorldRuntime {
       this.#probeKey = key;
       const anchor = world.stations.probeAnchors.find((a) => a.id === blend.activeAnchorId);
       if (anchor) {
+        // A later capture must not read the cube it is drawing.
+        this.#lighting.stationCube.value = this.#dummyCube;
         train.without(() => this.#probe.captureAt(this.#renderer, world.scene, anchor.centerScene));
         this.#lighting.stationCube.value = this.#probe.cubeRenderTarget.texture;
         this.#lighting.stationCentre.value.copy(this.#probe.cubeCamera.position);
