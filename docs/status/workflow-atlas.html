@@ -622,8 +622,8 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
   </dialog>
   <script id="atlas-data" type="application/json">{
   "snapshot": {
-    "hash": "d48c9aa585b1b6bc4b37720cab7fbb75724e8639",
-    "date": "2026-12-26T13:36:33+08:00",
+    "hash": "0e90619ce0f73ddb0e3472f6249662435a6b3fc4",
+    "date": "2026-12-26T13:41:31+08:00",
     "at": "2026-12-17T21:29:56+08:00",
     "summary": "Phase 3.5 第二轮 15 单已合入集成线，E1、E3、E4、E7、E10 已修复。余 7 个 E 项，另列 WebKit 图库风险与发布前验收。main 仍为 a489c20。",
     "path": "docs/status/project-status.json"
@@ -679,7 +679,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
     }
   ],
   "phaseFour": {
-    "updatedAt": "2026-12-26T13:36:31+08:00",
+    "updatedAt": "2026-12-26T13:41:29+08:00",
     "branch": "integration/phase-4"
   },
   "environment": "Blender 5.3.1 已装好并核对（E:\\Program Files\\Blender Foundation\\Blender 5.3）",
@@ -29485,14 +29485,42 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
             "insertions": 18,
             "deletions": 5
           }
+        },
+        {
+          "hash": "20f10ae8350e49323281ded54fc635ffe32b4e27",
+          "parents": [
+            "d48c9aa585b1b6bc4b37720cab7fbb75724e8639"
+          ],
+          "date": "2026-12-26T13:38:42+08:00",
+          "author": "Morii9961",
+          "subject": "docs(status): show the lacquer check merge on the workflow atlas",
+          "shortstat": {
+            "files": 2,
+            "insertions": 380,
+            "deletions": 30
+          }
+        },
+        {
+          "hash": "0e90619ce0f73ddb0e3472f6249662435a6b3fc4",
+          "parents": [
+            "20f10ae8350e49323281ded54fc635ffe32b4e27"
+          ],
+          "date": "2026-12-26T13:41:31+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): mark the Codex units running and record two unplanned gaps",
+          "shortstat": {
+            "files": 3,
+            "insertions": 11,
+            "deletions": 8
+          }
         }
       ],
       "signals": [],
       "milestones": [],
       "shortstat": {
-        "files": 364,
-        "insertions": 51971,
-        "deletions": 11710
+        "files": 369,
+        "insertions": 52362,
+        "deletions": 11748
       },
       "touched": [],
       "packages": [],
@@ -35900,14 +35928,17 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "phase": "P4",
       "lane": "parallel-5",
       "wave": "P4-W3",
-      "state": "waiting",
+      "state": "running",
       "title": "N700S",
       "branch": "cx/p4-n700s",
       "base": "974c6d3adaf42693c6547ec49c22ef912fa2c12d",
       "declaredBase": null,
       "worktree": "E:/Workteree/SENKIRO/cx-n700s",
-      "crew": [],
-      "nextCrew": "Codex",
+      "crew": [
+        "Gemini",
+        "Codex"
+      ],
+      "nextCrew": null,
       "relay": null,
       "starts": "974c6d3adaf42693c6547ec49c22ef912fa2c12d",
       "merges": [],
@@ -37845,16 +37876,18 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "phase": "P4",
       "lane": "parallel-6",
       "wave": "P4-W5",
-      "state": "waiting",
+      "state": "running",
       "title": "通勤车转向架与车底设备部件",
       "branch": "cx/p4-running-gear",
-      "base": null,
+      "base": "f9ee2d53bd2041d5c147b0743587dede1ad34899",
       "declaredBase": null,
       "worktree": "E:/Workteree/SENKIRO/cx-running-gear",
-      "crew": [],
-      "nextCrew": "Codex",
+      "crew": [
+        "Codex"
+      ],
+      "nextCrew": null,
       "relay": null,
-      "starts": null,
+      "starts": "f9ee2d53bd2041d5c147b0743587dede1ad34899",
       "merges": [],
       "commits": [],
       "signals": [],
@@ -54423,6 +54456,82 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
         "world-3d-runtime"
       ],
       "validation": null
+    },
+    {
+      "hash": "20f10ae8350e49323281ded54fc635ffe32b4e27",
+      "label": "docs(status): show the lacquer check merge on the workflow atlas",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-26T13:38:42+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "0e90619ce0f73ddb0e3472f6249662435a6b3fc4",
+      "label": "docs(phase-4): mark the Codex units running and record two unplanned gaps",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-26T13:41:31+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
     }
   ],
   "matrix": [
@@ -54603,9 +54712,9 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
     }
   ],
   "kpis": {
-    "commits": 1297,
+    "commits": 1299,
     "merges": 170,
-    "relays": 27,
+    "relays": 28,
     "parallelMean": 3,
     "parallelPeak": 4
   }
