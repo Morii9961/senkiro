@@ -1,6 +1,6 @@
 # Dispatch Report — P4-S6-I
 
-- **Status** PAUSED_QUOTA，2026-12-26 主控在共享窗口 84% 时要求提前停点。
+- **Status** PAUSED_QUOTA，2026-12-26 21:23 第二次停点，共享额度 85%，主控要求保留在跑任务。
 - **Branch** cx/p4-city-loops
 - **Base Commit** 8b2f3a65015bf5e6653e68268f92e92c254a1176
 - **Head Commit** 本报告所在提交
@@ -27,7 +27,7 @@ YES。本报告以及 packages/city-3d-compiler 下 README.md、src/cli.ts、src
 
 ## 4. Contract Requests
 
-两全环登记将与 city-3d-core/tests/city-pack-config.test.ts 中明确禁止登记的断言冲突，主控协调写区，暂未动。没有契约变更。
+两全环登记将与 city-3d-core/tests/city-pack-config.test.ts 中明确禁止登记的断言冲突，INBOX 18:20 已批准四个线形 JSON 及实证后改登记测试，尚未动。没有契约变更。
 
 ## 5. Open-Source & Honesty Self-Check
 
@@ -36,3 +36,22 @@ YES。本报告以及 packages/city-3d-compiler 下 README.md、src/cli.ts、src
 ## 6. Resume Instructions
 
 证据目录 E:/Workteree/SENKIRO-evidence/2026-12-26/P4-S6-I。查 prime.log 与进程，停点时旧包指定 OSM 分块下载仍在运行，未验收。如中断，在本树用 python -X utf8 <证据目录>/prime.py kyoto-station-shijo yokohama-minatomirai 续取，校验 206、Content-Range 和长度。先查 E 盘和最新双余量，再用 node packages/city-3d-compiler/src/cli.ts compile --city <id> --generated-at 2026-12-24 --cache-dir <证据目录>/cache --out <证据目录>/<id> 分别重编 kyoto-station-shijo、osaka-umeda-loop，记录峰值提交、工作集并逐瓦片与原包对照。后续按派单书继续，M5 发主控代写。
+
+## 7. 第二次停点（优先于 §6）
+
+主控已同步 2e60a6d，git merge-base --is-ancestor 6655438 HEAD 退出 0。此轮只改报告。证据目录仍为 E:/Workteree/SENKIRO-evidence/2026-12-26/P4-S6-I（下称 $ev）。仓外脚本和日志全部在那里。所有大程序启动前使用新版 §5 含 $grow 的公式。无 Blender、无锁。下列命令均从本树根目录执行，保持 TEMP 和 TMP 在 $ev，SENKIRO_PACKS_DIR 为原包根目录，$packs 同值。
+
+- 关西旧快照已缓存。python -X utf8 "$ev/prime.py" yokohama-minatomirai 退出 0，prime-resume.log 达到 64/64。勿再取。
+- python -X utf8 "$ev/license.py" 退出 0，license.log 和 16 个 HTML。京都、大阪、横滨、东京 13 区均 HTTP 200，许可均指向 [PLATEAU Site Policy §3](https://www.mlit.go.jp/plateau/site-policy/)，各页网址在日志。地理院数据仅本地内部验证，未核准公开投放。
+- 大阪 OSM 关西快照 2026-12-22T21:21:12Z。10073682 外环 96 条 way、592 点，10073683 内环 94 条、600 点。首尾节点分别为 6820861576、6821295871，均闭合，均 19 个不同停车位且全部在线。无缺失 way。尚未提取最终高程和线形。
+- node "$ev/check-raw.mjs" osaka-loop-line 退出 1（TypeScript 参数属性），加 --experimental-transform-types 重跑退出 1。osaka-loop-line.raw.log 显示平面每 2 m 的编组检查在 frontS 16422.9 m 触发 ConsistSolveError 后转向架不收敛。下次先排查 world-3d-motion/src/track-dynamics/consist-kinematics.ts 第 283 行的长里程精度，补回归。未确认原因，未通过连续性。此检查仅取 OSM 平面，不能代替最终三维复验。
+- 提取工具先调 getBuiltinCityPack，登记须后于验收。闭环首尾锚点相同也会影响 travel 翻转。若工具不足按 INBOX 上报，不改工具。M2–M5 和最终验收仍未完成。
+
+### 在跑任务与续接
+
+先用 Get-CimInstance Win32_Process 查命令行，核对日志末行与时间，进程存在时不要重复启动。以下任务停点时未取得最终退出码。
+
+1. & "$ev/build.ps1" -cities kyoto-station-shijo,osaka-umeda-loop（会话 69547）。脚本逐城检查内存、监测 Node PeakPagedMemorySize64 和 PeakWorkingSet64，超过 3,000,000,000 字节中止。查 <id>.log、<id>.err，停点时京都已到 3/79，梅田排队。peaks.log 逐城记录 compile 退出码与峰值，verify 成功后才打印 verified 和对旧 pack-index 的差异数，明细 <id>.diff。另查 <id>.verify。若中断仅续未完成城市，保留检查点。两城完成后再核对旧包实际文件与新包。
+2. node "$ev/pre.mjs" kyoto-station-shijo osaka-umeda-loop osaka-loop-line tokyo-yamanote-loop yokohama-minatomirai（50976）。pre.log 每城 done 才完成，前三城已完成，东京 317 个条目刚开始。<id>.entries.json 记录实际 ZIP 条目。
+3. node "$ev/ortho.mjs" 同上五城（88761），ortho.log 查 done，京都已完成，梅田在跑。两种预取均复用 cache。
+4. 逐城 node --max-old-space-size=1450 "$ev/osm.mjs" <id>（26744），依次大阪和东京。查 <id>.rail.log 及 <id>.osm.json。大阪已输出，东京未确认。已完成城市不要重跑。用 node --experimental-transform-types "$ev/check-raw.mjs" <id> 读对应快照检查。
