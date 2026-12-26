@@ -32,6 +32,8 @@ export interface TrackLayerOptions {
   readonly lighting: WorldLightingContext;
   readonly gi: SwitchableGi;
   readonly envelope: CorridorEnvelope;
+  /** Underground corridors supply their own swept trackway/tunnel geometry. */
+  readonly underground?: boolean;
 }
 
 export class RibbonBuilder {
@@ -160,42 +162,44 @@ export class TrackLayer {
     };
 
     const corridors: TrackCorridor[] = [];
-    for (const { spec, track } of options.tracks) {
-      const sections = Math.max(1, Math.round(track.lengthM / SECTION_M));
-      for (let i = 0; i < sections; i += 1) {
-        const from = (track.lengthM * i) / sections;
-        const to = (track.lengthM * (i + 1)) / sections;
-        const corridor = buildTrackCorridor(track, {
-          materials,
-          fromM: from,
-          toM: to,
-          piers: false,
-          structures: spec.structures.flatMap((s) => {
-            const a = Math.max(from, s.fromM);
-            const b = Math.min(to, s.toM);
-            return b - a > 1
-              ? [{ kind: 'viaduct' as const, fromM: a, toM: b, sourceId: s.sourceId }]
-              : [];
-          }),
-        });
-        corridor.group.traverse((o) => {
-          if (o instanceof THREE.Mesh) {
-            registry.trackGeometry(o.geometry);
-            o.receiveShadow = true;
-            o.castShadow = o !== corridor.ballast && o !== corridor.fasteners;
+    if (!options.underground) {
+      for (const { spec, track } of options.tracks) {
+        const sections = Math.max(1, Math.round(track.lengthM / SECTION_M));
+        for (let i = 0; i < sections; i += 1) {
+          const from = (track.lengthM * i) / sections;
+          const to = (track.lengthM * (i + 1)) / sections;
+          const corridor = buildTrackCorridor(track, {
+            materials,
+            fromM: from,
+            toM: to,
+            piers: false,
+            structures: spec.structures.flatMap((s) => {
+              const a = Math.max(from, s.fromM);
+              const b = Math.min(to, s.toM);
+              return b - a > 1
+                ? [{ kind: 'viaduct' as const, fromM: a, toM: b, sourceId: s.sourceId }]
+                : [];
+            }),
+          });
+          corridor.group.traverse((o) => {
+            if (o instanceof THREE.Mesh) {
+              registry.trackGeometry(o.geometry);
+              o.receiveShadow = true;
+              o.castShadow = o !== corridor.ballast && o !== corridor.fasteners;
+            }
+            if (o instanceof THREE.InstancedMesh) {
+              registry.trackDisposable(o);
+            }
+          });
+          if (corridor.catenary) {
+            this.#clearPoles(corridor.catenary.poles, corridor.catenary.beams);
           }
-          if (o instanceof THREE.InstancedMesh) {
-            registry.trackDisposable(o);
-          }
-        });
-        if (corridor.catenary) {
-          this.#clearPoles(corridor.catenary.poles, corridor.catenary.beams);
+          registry.trackDisposable(corridor);
+          corridors.push(corridor);
+          this.group.add(corridor.group);
         }
-        registry.trackDisposable(corridor);
-        corridors.push(corridor);
-        this.group.add(corridor.group);
+        this.#addSubstructure(spec, track);
       }
-      this.#addSubstructure(spec, track);
     }
     this.corridors = corridors;
   }
@@ -277,7 +281,7 @@ export class TrackLayer {
     envelope: CorridorEnvelope,
     halfWidth: (trackId: string, side: 'left' | 'right', s: number) => number,
   ): void {
-    if (roofs.size === this.#hallTiles) {
+    if (this.#o.underground || roofs.size === this.#hallTiles) {
       return;
     }
     this.#hallTiles = roofs.size;

@@ -1,0 +1,438 @@
+{
+  "cityId": "kyoto-station-shijo",
+  "corridorId": "kyoto-subway-karasuma-kyoto-shijo",
+  "bboxMarginDeg": 0.006,
+  "tailM": 260,
+  "platformEnvironment": "underground",
+  "undergroundStyle": {
+    "platformKind": "island",
+    "columnVariant": "column-tile",
+    "screenDoors": "half",
+    "tunnelKind": "box",
+    "accentColorHex": "#2e7d4a",
+    "surfaceColors": { "mat_ug_paving": [1.9, 1.85, 1.7], "mat_ug_psd_band": "#ecefee" },
+    "kitVersion": "2026.12.25-1"
+  },
+  "vertical": {
+    "mode": "underground"
+  },
+  "platforms": [
+    {
+      "anchorId": "kyoto-subway",
+      "kind": "island",
+      "widthM": 10,
+      "lengthM": 126,
+      "railDepthM": 12.5,
+      "basis": "island platform on B2: operator station map K11; depth estimated from the floor"
+    },
+    {
+      "anchorId": "gojo",
+      "kind": "island",
+      "lengthM": 126,
+      "screenDoors": "none",
+      "railDepthM": 12,
+      "basis": "island platform, no platform screen doors: ja.wikipedia 五条駅 and 烏丸線; width as mapped; depth estimated from the floor"
+    },
+    {
+      "anchorId": "shijo",
+      "kind": "island",
+      "lengthM": 126,
+      "railDepthM": 14,
+      "basis": "island platform with half-height doors since 2015: ja.wikipedia 四条駅; width as mapped; depth estimated from the floor"
+    }
+  ],
+  "tracks": [
+    {
+      "trackId": "karasuma-kokusaikaikan",
+      "relationId": 8030560,
+      "name": {
+        "ja": "烏丸線 国際会館方面",
+        "en": "Karasuma Line for Kokusaikaikan"
+      },
+      "trackRefs": {
+        "kyoto-subway": "2",
+        "gojo": "2",
+        "shijo": "2"
+      },
+      "service": {
+        "lineNameJa": "烏丸線",
+        "lineNameEn": "Karasuma Line",
+        "lineColorHex": "#2e7d4a",
+        "carCount": 6,
+        "carLengthM": 20,
+        "directionJa": "国際会館 方面",
+        "directionEn": "for Kokusaikaikan",
+        "headCarNumber": 1,
+        "boardLayoutId": "kyoto-subway",
+        "nameSignLayoutId": "kyoto-subway-dark",
+        "guideSignLayoutId": "kyoto-subway",
+        "trainType": {
+          "ja": "普通",
+          "en": "Local"
+        },
+        "fleetPack": null,
+        "rollingStock": {
+          "ja": "10系・20系",
+          "en": "10 and 20 series"
+        },
+        "boardingLamps": "none",
+        "signage": {
+          "lineCode": "K",
+          "lineVariantJa": "",
+          "doorsPerSide": 4,
+          "stations": {
+            "kyoto-subway": {
+              "header": {
+                "ja": "国際会館",
+                "en": "Kokusaikaikan"
+              },
+              "board": {
+                "ja": "国際会館",
+                "en": "Kokusaikaikan"
+              },
+              "train": {
+                "ja": "国際会館",
+                "en": "Kokusaikaikan"
+              },
+              "next": {
+                "ja": "五条",
+                "en": "Gojo"
+              }
+            },
+            "gojo": {
+              "header": {
+                "ja": "国際会館",
+                "en": "Kokusaikaikan"
+              },
+              "board": {
+                "ja": "国際会館",
+                "en": "Kokusaikaikan"
+              },
+              "train": {
+                "ja": "国際会館",
+                "en": "Kokusaikaikan"
+              },
+              "next": {
+                "ja": "四条",
+                "en": "Shijo"
+              }
+            },
+            "shijo": {
+              "header": {
+                "ja": "国際会館",
+                "en": "Kokusaikaikan"
+              },
+              "board": {
+                "ja": "国際会館",
+                "en": "Kokusaikaikan"
+              },
+              "train": {
+                "ja": "国際会館",
+                "en": "Kokusaikaikan"
+              },
+              "next": {
+                "ja": "烏丸御池",
+                "en": "Karasuma Oike"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "trackId": "karasuma-takeda",
+      "relationId": 536800,
+      "name": {
+        "ja": "烏丸線 竹田方面",
+        "en": "Karasuma Line for Takeda"
+      },
+      "trackRefs": {
+        "kyoto-subway": "1",
+        "gojo": "1",
+        "shijo": "1"
+      },
+      "service": {
+        "lineNameJa": "烏丸線",
+        "lineNameEn": "Karasuma Line",
+        "lineColorHex": "#2e7d4a",
+        "carCount": 6,
+        "carLengthM": 20,
+        "directionJa": "竹田 方面",
+        "directionEn": "for Takeda",
+        "headCarNumber": 6,
+        "boardLayoutId": "kyoto-subway",
+        "nameSignLayoutId": "kyoto-subway-dark",
+        "guideSignLayoutId": "kyoto-subway",
+        "trainType": {
+          "ja": "普通",
+          "en": "Local"
+        },
+        "fleetPack": null,
+        "rollingStock": {
+          "ja": "10系・20系",
+          "en": "10 and 20 series"
+        },
+        "boardingLamps": "none",
+        "signage": {
+          "lineCode": "K",
+          "lineVariantJa": "",
+          "doorsPerSide": 4,
+          "stations": {
+            "shijo": {
+              "header": {
+                "ja": "竹田",
+                "en": "Takeda"
+              },
+              "board": {
+                "ja": "竹田",
+                "en": "Takeda"
+              },
+              "train": {
+                "ja": "竹田",
+                "en": "Takeda"
+              },
+              "next": {
+                "ja": "五条",
+                "en": "Gojo"
+              }
+            },
+            "gojo": {
+              "header": {
+                "ja": "竹田",
+                "en": "Takeda"
+              },
+              "board": {
+                "ja": "竹田",
+                "en": "Takeda"
+              },
+              "train": {
+                "ja": "竹田",
+                "en": "Takeda"
+              },
+              "next": {
+                "ja": "京都",
+                "en": "Kyoto"
+              }
+            },
+            "kyoto-subway": {
+              "header": {
+                "ja": "竹田",
+                "en": "Takeda"
+              },
+              "board": {
+                "ja": "竹田",
+                "en": "Takeda"
+              },
+              "train": {
+                "ja": "竹田",
+                "en": "Takeda"
+              },
+              "next": {
+                "ja": "九条",
+                "en": "Kujo"
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "stationCodes": {
+    "kyoto-subway": "K11",
+    "gojo": "K10",
+    "shijo": "K09"
+  },
+  "stationSignage": {
+    "kyoto-subway": {
+      "threeLetterCode": null,
+      "lineCode": "K",
+      "stationNumber": "11",
+      "lineColorHex": "#2e7d4a",
+      "darkBandColorHex": "#2e7d4a",
+      "kanjiDisplay": "京都",
+      "hiragana": "きょうと",
+      "zhHans": "京都",
+      "ko": "교토",
+      "en": "Kyoto",
+      "zoneBadges": [],
+      "forwardPrev": {
+        "ja": "九条",
+        "en": "Kujo",
+        "code": "K12"
+      },
+      "forwardNext": {
+        "ja": "五条",
+        "en": "Gojo",
+        "code": "K10"
+      },
+      "exits": [
+        {
+          "ja": "北改札",
+          "en": "North Gate"
+        },
+        {
+          "ja": "中央1改札",
+          "en": "Central Gate 1"
+        },
+        {
+          "ja": "中央2改札",
+          "en": "Central Gate 2"
+        },
+        {
+          "ja": "南改札",
+          "en": "South Gate"
+        }
+      ],
+      "railTransfers": [],
+      "otherTransfers": {
+        "ja": "",
+        "en": ""
+      },
+      "guideExits": [
+        {
+          "ja": "北改札",
+          "en": "North Gate"
+        },
+        {
+          "ja": "中央1改札",
+          "en": "Central Gate 1"
+        },
+        {
+          "ja": "中央2改札",
+          "en": "Central Gate 2"
+        },
+        {
+          "ja": "南改札",
+          "en": "South Gate"
+        }
+      ],
+      "guideTransfers": [
+        {
+          "code": "A",
+          "colorHex": "#1668e0",
+          "textHex": "#ffffff",
+          "ja": "JR線",
+          "en": "JR Lines",
+          "shape": "square"
+        },
+        {
+          "code": "B",
+          "colorHex": "#f0a000",
+          "textHex": "#101214",
+          "ja": "近鉄京都線",
+          "en": "Kintetsu Kyoto Line",
+          "shape": "square"
+        }
+      ]
+    },
+    "gojo": {
+      "threeLetterCode": null,
+      "lineCode": "K",
+      "stationNumber": "10",
+      "lineColorHex": "#2e7d4a",
+      "darkBandColorHex": "#2e7d4a",
+      "kanjiDisplay": "五条",
+      "hiragana": "ごじょう",
+      "zhHans": "五条",
+      "ko": "고조",
+      "en": "Gojo",
+      "zoneBadges": [],
+      "forwardPrev": {
+        "ja": "京都",
+        "en": "Kyoto",
+        "code": "K11"
+      },
+      "forwardNext": {
+        "ja": "四条",
+        "en": "Shijo",
+        "code": "K09"
+      },
+      "exits": [
+        {
+          "ja": "北改札",
+          "en": "North Gate"
+        },
+        {
+          "ja": "南改札",
+          "en": "South Gate"
+        }
+      ],
+      "railTransfers": [],
+      "otherTransfers": {
+        "ja": "",
+        "en": ""
+      },
+      "guideExits": [
+        {
+          "ja": "北改札",
+          "en": "North Gate"
+        },
+        {
+          "ja": "南改札",
+          "en": "South Gate"
+        }
+      ],
+      "guideTransfers": []
+    },
+    "shijo": {
+      "threeLetterCode": null,
+      "lineCode": "K",
+      "stationNumber": "09",
+      "lineColorHex": "#2e7d4a",
+      "darkBandColorHex": "#2e7d4a",
+      "kanjiDisplay": "四条",
+      "hiragana": "しじょう",
+      "zhHans": "四条",
+      "ko": "시조",
+      "en": "Shijo",
+      "zoneBadges": [],
+      "forwardPrev": {
+        "ja": "五条",
+        "en": "Gojo",
+        "code": "K10"
+      },
+      "forwardNext": {
+        "ja": "烏丸御池",
+        "en": "Karasuma Oike",
+        "code": "K08"
+      },
+      "exits": [
+        {
+          "ja": "北改札",
+          "en": "North Gate"
+        },
+        {
+          "ja": "南改札",
+          "en": "South Gate"
+        }
+      ],
+      "railTransfers": [],
+      "otherTransfers": {
+        "ja": "",
+        "en": ""
+      },
+      "guideExits": [
+        {
+          "ja": "北改札",
+          "en": "North Gate"
+        },
+        {
+          "ja": "南改札",
+          "en": "South Gate"
+        }
+      ],
+      "guideTransfers": [
+        {
+          "code": "HK",
+          "colorHex": "#1b8f5a",
+          "textHex": "#ffffff",
+          "ja": "阪急京都線 烏丸駅",
+          "en": "Hankyu Kyoto Line (Karasuma)",
+          "shape": "square"
+        }
+      ]
+    }
+  },
+  "attributionIds": ["osm-odbl", "gsi-dem5a", "gsi-dem10b"],
+  "notes": "Routes and stop positions are OpenStreetMap at the pack's own snapshot; the centre line is midway between the two mapped tracks. OpenStreetMap draws underground tracks from plans, so the distance between them comes from each platform's documented form (island or side) and, where the map is wide enough, its mapped width. Ground heights are the pack's terrain lattice. Rail depths are estimates from the platform floor, not surveyed."
+}
