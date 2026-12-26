@@ -6,8 +6,14 @@ import { useRail3dStore } from '../../src/features/rail-3d/rail-3d-store.ts';
 import { restoreAtlasSnapshot } from '../../src/features/rail-3d/return-snapshot.ts';
 import { WORLD_CORRIDORS } from '../../src/features/rail-3d/world-corridors.ts';
 import { CitySwitcher } from '../../src/modules/rail-3d/CitySwitcher.tsx';
+import { WorldCockpit } from '../../src/modules/rail-3d/WorldCockpit.tsx';
 
 vi.mock('@senkiro/city-3d-compiler/worker?worker', () => ({ default: class {} }));
+const update = vi.hoisted(() => vi.fn());
+vi.mock('../../src/app/hooks.ts', () => ({
+  useAppSearch: () => ({ region: 'kanto', lang: 'zh-CN' }),
+  useUpdateSearch: () => update,
+}));
 
 const asked: string[] = [];
 beforeEach(() => {
@@ -62,6 +68,59 @@ describe('CitySwitcher', () => {
       await user.click(row);
     }
     expect(onSelect).not.toHaveBeenCalled();
+  });
+});
+
+describe('travelling from the panel of an unknown corridor', () => {
+  const panel = () =>
+    render(
+      <WorldCockpit
+        corridor="nowhere"
+        lang="zh-CN"
+        theme="dark"
+        stepFree={false}
+        onCameraChange={vi.fn()}
+        onExitToAtlas={vi.fn()}
+        onEnterShinjukuStation={vi.fn()}
+        onOpenShinjukuFallback={vi.fn()}
+      />,
+    );
+  /** The pack is asked for once more on a click; this answer is given by hand. */
+  const choose = async () => {
+    await vi.waitFor(() => expect(city('yokohama-minatomirai')).toBeEnabled());
+    let answer = () => {};
+    vi.stubGlobal(
+      'fetch',
+      () =>
+        new Promise<Response>((resolve) => {
+          answer = () => resolve(new Response(null));
+        }),
+    );
+    await userEvent.setup().click(city('yokohama-minatomirai') as Element);
+    return async () => {
+      answer();
+      await new Promise((done) => setTimeout(done));
+    };
+  };
+
+  beforeEach(() => update.mockClear());
+
+  it('opens the city once its pack has answered', async () => {
+    panel();
+    const answer = await choose();
+    expect(update).not.toHaveBeenCalled();
+    await answer();
+    expect(update).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({ corridor: 'yokohama-minatomirai' }),
+    );
+  });
+
+  it('stays out when the person has left in the meantime', async () => {
+    const { unmount } = panel();
+    const answer = await choose();
+    unmount();
+    await answer();
+    expect(update).not.toHaveBeenCalled();
   });
 });
 

@@ -254,9 +254,14 @@ export function WorldCockpit(props: Rail3dSlotProps) {
     const simplified = source?.alignment.stationSignage?.[anchorId]?.zhHans;
     return (lang === 'en' ? name?.en : lang === 'zh-CN' ? simplified : null) ?? name?.ja ?? '';
   };
+  const left = useRef(false);
   const switchCity = useCallback(
     async (next: WorldCorridor) => {
-      if (!(await packInstalled(next))) {
+      const installed = await packInstalled(next);
+      if (left.current) {
+        return;
+      }
+      if (!installed) {
         setNotice(m.cities.missing);
         return;
       }
@@ -269,15 +274,16 @@ export function WorldCockpit(props: Rail3dSlotProps) {
     [m, update],
   );
 
-  useEffect(
-    () => () => {
+  useEffect(() => {
+    left.current = false;
+    return () => {
+      left.current = true;
       if (leavingTimerRef.current !== null) {
         window.clearTimeout(leavingTimerRef.current);
         leavingTimerRef.current = null;
       }
-    },
-    [],
-  );
+    };
+  }, []);
   const onSocket = useRef<(hubId: string) => void>(() => undefined);
   onSocket.current = (hubId) => {
     const platform = platformOf(hubId);
