@@ -2,6 +2,10 @@
 
 最新的写在最上面。
 
+- **2026-12-26 14:20 · 三件事**
+  1. 新增一单不用 Blender 的 `P4-S5-G`（其余 21 款席位图，派单书 `docs/dispatch/phase-4/s5-g-seat-layouts.md`），与车模同时开。近铁 80000 的席位订正并入这一单。
+  2. 内存规则改为用到 95% 为止，不限制 Blender 个数；只有 Cycles 渲染取锁。见 `lanes/README.md` §5、§8。
+  3. Codex 的转向架与车底部件（`common/running_gear.py`）还没有出图验证，先不要用；合入总线后在这里通知。
 - **2026-12-26 13:40 · 清漆检查已修好**，在 `integration/phase-4` 的 `3d62e0c`。开工前先把它合进本线，`spec.json` 按下面写：
 
   | 车体 | `audit` | 材质要求 |

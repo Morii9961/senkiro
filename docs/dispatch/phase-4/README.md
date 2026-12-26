@@ -47,14 +47,21 @@
 | W4 | [P4-S6-G4](s6-g-hubs.md) | 涩谷站内 3D | Opus 5.6 · XHigh | S6-D1、W0-R6 |
 | W4 | P4-W0-R7 | 二十款车的照片与参数缺口（[资料](research/fleet-d-gaps.md)） | Gemini Helium · High | W0-R4、W0-R5 |
 | W4 | [P4-FIX1](fix1-station-close.md) | 站内 3D 关闭按钮被遮挡、字体缺字 | Opus 5.6 · High | S6-F、S7 |
-| W4 | P4-S6-H | 神户与函馆城市包（没有 PLATEAU） | Opus 5.6 · High | S6-B |
+| W4 | [P4-S6-H](codex-compute.md) | 神户与函馆城市包（没有 PLATEAU） | Codex GPT-6.3 Astra · High | S6-I |
 | W5 | [P4-S5-D1](s5-d-fleet-batch-3.md) | 323、Y500、E233-3000、315、17000、18000、东急 2020 | Gemini 4 Neon · High | W0-R7 |
 | W5 | [P4-S5-D2](s5-d-fleet-batch-3.md) | 阪急 2300、京阪 8000、阪神 1000、281、名铁 2000 | Gemini 4 Neon · High | W0-R7 |
 | W5 | [P4-S5-D3](s5-d-fleet-batch-3.md) | E353、大阪地铁 400、丸之内 2000、733-3000、函馆 9600 | Gemini 4 Neon · High | W0-R7 |
 | W5 | [P4-S5-E1](s5-e-codex-heavy.md) | E5 与 H5 | Codex GPT-6.3 Astra · XHigh | S5-C2 的车头 |
 | W5 | [P4-S5-E2](s5-e-codex-heavy.md) | 近铁 80000 与小田急 70000 | Codex GPT-6.3 Astra · XHigh | W0-R7 |
 | W5 | [P4-S5-E3](s5-e-codex-heavy.md) | 通勤车转向架与车底设备部件 | Codex GPT-6.3 Astra · High | S5-A-R1 |
-| W5 | P4-EXIT | 全国制霸统计、全栈联调与 Exit Gate 4 | Opus 5.6 · XHigh | 其余全部 |
+| W5 | [P4-S5-G](s5-g-seat-layouts.md) | 其余 21 款车的席位图 | Gemini 4 Neon · High | S5-B |
+| W6 | [P4-S6-I](codex-compute.md) | 编译器分块流式化，大阪环状线与山手线全环 | Codex GPT-6.3 Astra · High | S6-B1 |
+| W6 | [P4-S9](codex-compute.md) | 真实时刻表进路线搜索 | Codex GPT-6.3 Astra · High | S1 |
+| W6 | [P4-S10](codex-compute.md) | 全国 JR 营业公里 | Codex GPT-6.3 Astra · High | S1、S3 |
+| W6 | [P4-S5-F](codex-compute.md) | 车模细节分级与显存控制 | Codex GPT-6.3 Astra · High | S5-C、S5-A-R1 |
+| W6 | [P4-S11](codex-compute.md) | 站内寻路：付费区规则、坡道与动く歩道 | Codex GPT-6.3 Astra · High | FIX1 |
+| W6 | P4-S8 | 车型图鉴页接入新车模与展示台 | Opus 5.6 · High | S6-B |
+| W6 | P4-EXIT | 全国制霸统计、全栈联调与 Exit Gate 4 | Opus 5.6 · XHigh | 其余全部 |
 
 **并发不设上限**（Morii，2026-12-22）；三主控共用一台机器，实际并发按[并行规则](lanes/README.md) §5 的内存与显卡约束。前置已满足的单立即开工；没有派单书链接的单，由主控在前置落定后补写。
 
@@ -113,7 +120,7 @@
     - 取不到锁就先做别的，稍后再试。只删自己建的锁；锁超过 20 分钟且没有 `vitest` 进程的可以接管，并在报告里记一笔。
     - 只跑自己包的测试、`pnpm check` 和 `pnpm build` 不用取锁。
     - 仍有用例超时的，等空闲后单独重跑该文件，两次结果都写进汇报；断言失败不能当超时处理。
-15. **内存余量**（2026-12-24 起）。21:30 本机可提交内存用尽过一次，Bash 报 `0xC000012D`，无法启动新程序。编译城市、渲染、跑全量测试之前先查 `(Get-CimInstance Win32_OperatingSystem).FreeVirtualMemory/1MB`，余量不到「自己的峰值加 3 GB」就先做别的，稍后再查。实测峰值：城市编译 1.3 GB，Blender 约 4 GB；全量测试没有实测，按 8 GB 的余量算。提交上限 36.7 GB，没有施工程序时常驻约 22 GB。有城市在编译时，全量测试用 `--concurrency=2`，单包测试用 `--maxWorkers=2`。只停自己启动的程序。
+15. **内存用到 95% 为止**（Morii，2026-12-26；取代 12-24 的预留余量）。不限制 Blender 和会话个数，启动大程序前按[并行规则](lanes/README.md) §5 第 2 条查一次：提交量与物理内存用到 95% 之前还剩多少，不小于自己的峰值就开。12-24 21:30 提交量用尽过一次，Bash 报 `0xC000012D`，无法启动新程序，所以两个数都要看。单包测试在别人编译时用 `--maxWorkers=2`。只停自己启动的程序。
 
 ## 4. 仓外资源包协议
 
@@ -344,8 +351,8 @@ P4-S5-C3 首次合入由主控在 `3d62e0c` 上复核（2026-12-26 13:36）：�
 36. **网页测试进程偶发崩溃（P4-S6-F 已处理）**：Windows 加 Node 24 时，V8 的 Maglev 编译器会让测试子进程以 `0xC0000409` 退出，已在测试配置里规避（`19e7b62`）。再出现就重新打开本条。
 37. **站内 3D 关闭按钮被遮挡、字体缺「ぱ」**：见 [P4-FIX1](fix1-station-close.md)。
 38. **GLB 用例默认跳过**：根目录 `pnpm test` 不会把 `SENKIRO_PACKS_DIR` 传给测试，跳过的用例不能算通过。由 P4-EXIT 定要不要写进 `turbo.json`。
-39. **新车模没有进图鉴页（未排单）**：总规划要求每款车在车型页提供外观、客室、驾驶室与席位图。`p4-fleet` 目前没有任何网页代码引用，P4-S6-B 只把车放进实景；二维席位图也只有 7 款。要补一单。
-40. **真实时刻表与全国营业公里（未排单）**：P4-S1 只做了 GTFS 适配器，测试用虚构数据，没有接任何真实时刻表；全国营业公里没有数据，长距离票多数返回 `MISSING_DATA`。来源与许可见第 7、10、20 条，要补一单。
+39. **新车模没有进图鉴页（P4-S8、P4-S5-G）**：总规划要求每款车在车型页提供外观、客室、驾驶室与席位图。`p4-fleet` 目前没有任何网页代码引用，P4-S6-B 只把车放进实景；二维席位图也只有 7 款。图鉴页归 P4-S8，席位图归 P4-S5-G。
+40. **真实时刻表与全国营业公里（P4-S9、P4-S10）**：P4-S1 只做了 GTFS 适配器，测试用虚构数据，没有接任何真实时刻表；全国营业公里没有数据，长距离票多数返回 `MISSING_DATA`。来源与许可见第 7、10、20 条。
 
 ## 7. 写实质感标准
 
@@ -424,14 +431,14 @@ P4-S5-C3 首次合入由主控在 `3d62e0c` 上复核（2026-12-26 13:36）：�
 
 供换主控时使用，启动提示词见 [COORD-START-PROMPT.md](COORD-START-PROMPT.md)。单元状态以 `board.json` 为准。
 
-截至 2026-12-26 13:30：41 单里已合入 29 单。Gemini 在 12-25 夜间接管，合入了五单余下的部分与 P4-W0-R7，E235-1000 由 Claude 主控代为合入，全部统一复核过；3D 线 V3 九张工单全部封板并合流。Morii 定了三主控并行：Claude、Gemini、Codex 各管一条集成分支，由 Claude 汇合，规则见 [lanes/README.md](lanes/README.md)。
+截至 2026-12-26 14:20：48 单里已合入 29 单。Gemini 在 12-25 夜间接管，合入了五单余下的部分与 P4-W0-R7，E235-1000 由 Claude 主控代为合入，全部统一复核过；3D 线 V3 九张工单全部封板并合流。Morii 定了三主控并行：Claude、Gemini、Codex 各管一条集成分支，由 Claude 汇合，规则见 [lanes/README.md](lanes/README.md)。
 
 **下一步**
 
 | 主控 | 单号 | 状态 |
 |---|---|---|
-| Claude | P4-FIX1 → P4-S6-B、P4-S5-C3 → P4-S6-H → P4-EXIT | 前三单 2026-12-26 13:32 已开工；S6-H 的派单书未写 |
-| Gemini | P4-S5-D1、D2、D3 | 派单书已修订；提示词见 [lanes/gemini](lanes/gemini/START-PROMPT.md) |
-| Codex | P4-S5-C2、P4-S5-E3 → P4-S5-E1、P4-S5-E2 | 提示词见 [lanes/codex](lanes/codex/START-PROMPT.md)；12-27 收工时在 `STATUS.md` 汇报 |
+| Claude | P4-FIX1、P4-S6-B、P4-S5-C3 → P4-S8 → P4-EXIT | 前三单 2026-12-26 13:32 已开工；S8 的派单书在 S6-B 装好车模加载后写 |
+| Gemini | P4-S5-D1、D2、D3 与 P4-S5-G 并行 | 提示词见 [lanes/gemini](lanes/gemini/START-PROMPT.md) |
+| Codex | 车模：P4-S5-C2、E3 → E1 → E2；计算：P4-S6-I、S9 → S5-F、S11 → S6-H、S10 | C2、E3 已提交源码，等出图；提示词见 [lanes/codex](lanes/codex/START-PROMPT.md)；12-27 收工时在 `STATUS.md` 汇报一次 |
 
 **等 Morii 决定**：是否注册 ODPT 与 G 空間情報センター 账号；是否安装 Docker 以验收同步后端。

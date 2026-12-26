@@ -6,9 +6,9 @@
 
 | 主控 | 负责 | 单号 | 集成分支与工作树 |
 |---|---|---|---|
-| **Claude**（P4-Coord，总汇合） | 六城实景接线、225 系与 E259、网页端、修补、神户与函馆城市包、总集成线、看板与指令盘、Phase 4 收官 | `P4-FIX1`、`P4-S6-B`、`P4-S5-C3`、`P4-S6-H`、`P4-EXIT` | `integration/phase-4`<br>`E:\SENKIRO\worktrees\integration-phase-4` |
-| **Gemini**（P4-GM-Coord） | 17 款车批产，近铁 80000 的席位数据订正 | `P4-S5-D1`、`P4-S5-D2`、`P4-S5-D3` | `integration/phase-4-gemini`<br>`E:\SENKIRO\worktrees\integration-phase-4-gemini` |
-| **Codex**（P4-CX-Coord，GPT-6.3 Astra，2026-12-26 至 12-27） | 自由曲面车头、全景车头与走行装置 | `P4-S5-C2`、`P4-S5-E1`、`P4-S5-E2`、`P4-S5-E3` | `integration/phase-4-codex`<br>`E:\SENKIRO\worktrees\integration-phase-4-codex` |
+| **Claude**（P4-Coord，总汇合） | 六城实景接线、225 系与 E259、网页端（含车型图鉴）、修补、总集成线、看板与指令盘、Phase 4 收官 | `P4-FIX1`、`P4-S6-B`、`P4-S5-C3`、`P4-S8`、`P4-EXIT` | `integration/phase-4`<br>`E:\SENKIRO\worktrees\integration-phase-4` |
+| **Gemini**（P4-GM-Coord） | 17 款车批产，其余 21 款席位图 | `P4-S5-D1`、`P4-S5-D2`、`P4-S5-D3`、`P4-S5-G` | `integration/phase-4-gemini`<br>`E:\SENKIRO\worktrees\integration-phase-4-gemini` |
+| **Codex**（P4-CX-Coord，GPT-6.3 Astra） | 自由曲面与全景车头、走行装置；全环城市编译、时刻表、车模分级、站内寻路、神户与函馆、营业公里 | 车模 `P4-S5-C2`、`P4-S5-E1`、`P4-S5-E2`、`P4-S5-E3`；计算 `P4-S6-I`、`P4-S9`、`P4-S5-F`、`P4-S11`、`P4-S6-H`、`P4-S10` | `integration/phase-4-codex`<br>`E:\SENKIRO\worktrees\integration-phase-4-codex` |
 
 车系归属，一款车只属于一条线：
 
@@ -41,24 +41,31 @@
 
 | 路径 | 谁能改 |
 |---|---|
-| `packages/world-3d-*`、`packages/city-3d-*`、`packages/station-3d`、`packages/data-*`、`packages/contracts`、`apps/**` | 只有 Claude |
+| `packages/world-3d-*`、`packages/city-3d-*`、`packages/station-3d`、`packages/data-*`、`packages/contracts`、`packages/route-engine`、`packages/fare-engine`、`apps/**` | Claude。例外只有 Codex 的计算各单，范围以[派单书](../codex-compute.md)写的「写区」为准 |
 | `packages/rail-3d-assets/blender-src/p4-fleet/<车系>/**` | 拥有该车系的那条线；`hankyu-9300/` 归 D2，`e235-1000/` 归 Codex |
 | `…/p4-fleet/common/` **已有文件** | 冻结。只有 Codex 的 `P4-S5-E3` 能改 `underframe.py`，且只能加默认关闭的参数 |
 | `…/p4-fleet/common/` **新文件** | 都可以加；取名前先看另两条线有没有同名文件 |
 | `packages/rail-3d-assets/src/manifests/p4-fleet.ts` | Claude。另两条线各写自己的清单文件（Gemini 用 `p4-fleet-d1.ts`、`-d2.ts`、`-d3.ts`，Codex 用 `p4-fleet-cx.ts`），在 `p4-fleet.ts` 里只加导入与展开各一行；Codex 另可改 `jr-east-e235-1000` 一段 |
 | `packages/rail-3d-assets/tests/p4-fleet-{spec,glb}.test.ts` | 只有 `P4-S5-C3`。别的单要加检查，新建 `p4-fleet-<车系>.test.ts` |
-| `packages/rolling-stock/src/seat-layout/data/kintetsu-80000.ts` 及其测试 | Gemini D2 |
+| `packages/rolling-stock/src/seat-layout/**`、`packages/rolling-stock/tests/seat-layout-*` | Gemini 的 `P4-S5-G` |
+| `packages/rail-3d-assets/tools/fleet-lod/**`、`src/manifests/p4-fleet-lod.ts` | Codex 的 `P4-S5-F` |
 | `docs/dispatch/phase-4/lanes/<本线>/STATUS.md`、本线各单的报告与派单书 | 本线主控与施工会话 |
 | Phase 4 的 `README.md`、`board.json`、`BOARD.md`、`lanes/README.md`、`lanes/*/INBOX.md`、指令盘 | 只有 Claude |
-| `pnpm-lock.yaml`、根目录配置、`v3-*`、`docs/dispatch/phase-3.5/**` | 谁都不改；确有需要写进 `STATUS.md` 的「请求」 |
+| `pnpm-lock.yaml`、根目录配置、`v3-*`、`docs/dispatch/phase-3.5/**` | 谁都不改；确有需要写进 `STATUS.md` 的「请求」。`P4-S5-F` 获准加派单书列出的三个依赖并更新锁文件 |
 
 `p4-fleet/` 下的每个车系目录，提交时必须带完整的 `spec.json`，否则遍历目录的测试会失败。
 
 ## 5. 共用一台机器
 
-1. **显卡只有一块**。Cycles 渲染前取 `E:\Workteree\.blender-render.lock`（目录锁），写 `owner.txt`：线名、单号、开始时间。一次占锁不超过 15 分钟，渲完就删。不改别人的锁；锁还在而连续 10 分钟没有 `blender` 进程的，可以接管并在报告里记一笔。
-2. **内存**。提交上限 36.7 GB，三个桌面应用都开着时余量只有约 10 GB。每条线同时最多 1 个 Blender 进程、2 至 3 个施工会话。启动前查 `(Get-CimInstance Win32_OperatingSystem).FreeVirtualMemory/1MB`：Blender 要 7 以上，全量测试要 8 以上，不够就先做别的。
-3. **全量测试**先取 `E:\Workteree\.full-test.lock`，跑完就删。
+1. **显卡只有一块**。只有 Cycles 渲染要取 `E:\Workteree\.blender-render.lock`（目录锁），写 `owner.txt`：线名、单号、开始时间。建模、导出、审计不用取锁，直接开。一次占锁不超过 15 分钟，渲完就删；要连续渲染的，中间放一次锁让别人进来。不改别人的锁；锁还在而连续 10 分钟没有 `blender` 进程的，可以接管并在报告里记一笔。
+2. **内存用到 95% 为止**（Morii，2026-12-26）。不再预留余量，也不限制每条线开几个 Blender 或几个会话。启动大程序前跑下面这句，两个数都不小于自己的峰值就开；不够就先做不吃内存的单，不要停工等待。
+
+   ```powershell
+   $o = Get-CimInstance Win32_OperatingSystem; '{0:N1} GB commit, {1:N1} GB physical' -f (($o.FreeVirtualMemory - 0.05 * $o.TotalVirtualMemorySize) / 1MB), (($o.FreePhysicalMemory - 0.05 * $o.TotalVisibleMemorySize) / 1MB)
+   ```
+
+   实测峰值（提交 / 物理）：Blender 建一款车 4.0 / 2.3 GB，城市编译 1.8 / 1.7 GB。全量测试没有实测，第一个跑的人请记下来。现在先见底的是提交量：虚拟内存文件只有 5 GB，上限 36.7 GB；E 盘的虚拟内存已设好，重启后才生效。
+3. **全量测试**一次只跑一份，先取 `E:\Workteree\.full-test.lock`，跑完就删。这是为了不让计时用例互相拖到超时，与内存无关。
 4. **不占 C 盘**。临时渲染、贴图和下载放 `E:\Workteree\SENKIRO-evidence\<日期>\<单号>\`，GLB 放 `E:\Workteree\SENKIRO-packs\`，都不进 Git。
 5. 只停自己启动的程序。不删别人的文件、分支、工作树或会话，不用裸 `git stash`。
 6. Morii 说「安静点」时，立刻停掉渲染、编译和全量测试，只做资料与文档。
@@ -87,3 +94,21 @@
 <契约、共用文件、需要 Morii 决定的事>
 ## 下一步
 ```
+
+## 8. 队列与续工
+
+1. **两条轨道同时走**。用 Blender 的单和不用 Blender 的单各保持至少一单在做。显卡或内存轮不到时，去做不用 Blender 的单，不算停工理由。
+
+   | 主控 | 用 Blender | 不用 Blender |
+   |---|---|---|
+   | Claude | S5-C3 | FIX1 → S6-B → S8 → EXIT |
+   | Gemini | D1、D2、D3 | S5-G |
+   | Codex | C2、E3 → E1 → E2 | S6-I、S9 → S5-F、S11 → S6-H、S10 |
+
+2. **额度窗口用尽不等于收工**。5 小时窗口用到约 90% 时，让各会话提交并写好 `STATUS.md`；窗口一重置就在原会话续工，不等第二天。应用有定时或自动化工具的，给自己排一次续工；没有的，在 `STATUS.md` 第一行写明几点重置，由 Morii 叫一声。
+3. **省额度**：主控用中档推理，施工会话只在自由曲面和难算法上用最高档。同时开的会话数按剩余额度定。
+4. **队列剩不到两单时**，在 `STATUS.md` 的「请求」里提议三个候选，写清范围、写区和好处。等答复期间，可以直接认领下面的待领项，认领时在 `STATUS.md` 写一行：
+   - Firefox 与 WebKit 跑一遍全量 e2e，只查明原因，不改产品代码。
+   - 在真实浏览器里测各城走廊与各车模的帧率和显存，出一份数据表。
+   - 互相审片：拿实拍核对另一条线已合入的车，只写意见，不改文件。
+   - [README](../README.md) §6 遗留事项里没有归属的条目。
