@@ -17,7 +17,7 @@ import {
 } from '@senkiro/world-3d-renderer';
 import * as THREE from 'three';
 import type { FleetSpec } from './fleet.ts';
-import { applyPlateSwaps, FleetPlates } from './fleet-plates.ts';
+import { applyPlateSwaps, FleetPlates, LETTERING } from './fleet-plates.ts';
 import { FleetScreens } from './fleet-screens.ts';
 import { type MergedPart, type ModelSource, readSurfaceAttribute, trackParts } from './glb-kit.ts';
 import { applyLedDots } from './led-surface.ts';
@@ -314,7 +314,12 @@ export class TrainLayer {
         keepClearcoatOffMetal(m);
       }
       if (this.#plates) {
-        applyPlateSwaps(m, this.#plates.texture, this.#plates.swaps(number, source.name));
+        applyPlateSwaps(
+          m,
+          this.#plates.texture,
+          this.#plates.swaps(number, source.name),
+          source.name !== LETTERING,
+        );
       }
       applyWorldLighting(m, lighting, gi.uniforms, { stationProbe: true });
       this.#applyCar(m, car);

@@ -182,6 +182,8 @@ export function applyPlateSwaps(
   material: THREE.MeshStandardMaterial,
   texture: THREE.Texture,
   swaps: readonly PlateSwap[],
+  /** Lettering cut out of its sheet is replaced; on a lit screen the plate lies on the picture. */
+  over = false,
 ): void {
   const n = swaps.length;
   if (n === 0) {
@@ -206,7 +208,7 @@ vec4 senkPlate(vec4 own, vec2 uv) {
     vec2 t = (uv - uSenkPlateTarget[i].xy) / uSenkPlateTarget[i].zw;
     vec4 plate = texture2D(uSenkPlates, uSenkPlateSource[i].xy + t * uSenkPlateSource[i].zw);
     vec2 inside = step(vec2(0.0), t) * step(t, vec2(1.0));
-    own = mix(own, plate, inside.x * inside.y);
+    own = mix(own, ${over ? 'vec4(mix(own.rgb, plate.rgb, plate.a), own.a)' : 'plate'}, inside.x * inside.y);
   }
   return own;
 }`,
@@ -226,5 +228,5 @@ vec4 senkPlate(vec4 own, vec2 uv) {
         ),
       );
   };
-  material.customProgramCacheKey = () => `${previousKey}|senk-plates-${n}`;
+  material.customProgramCacheKey = () => `${previousKey}|senk-plates-${n}${over ? '-over' : ''}`;
 }
