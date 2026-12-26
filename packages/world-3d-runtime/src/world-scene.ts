@@ -119,6 +119,7 @@ export class WorldScene {
   ground: GroundSampler = { heightAt: () => null };
   readonly #o: WorldSceneOptions;
   readonly #emptyGi: ReturnType<typeof createEmptyGi>;
+  #halls: readonly { readonly x: number; readonly y: number; readonly z: number }[] | null = null;
   #disposed = false;
 
   static async load(options: WorldSceneOptions): Promise<WorldScene> {
@@ -338,6 +339,17 @@ export class WorldScene {
       position: new THREE.Vector3(p.x + p.lx * k, surface?.heightY ?? p.y, p.z + p.lz * k),
       yawRad: Math.atan2(-p.hx, -p.hz),
     };
+  }
+
+  /** Whether `eye` is on the platform of a station with a hall over it. */
+  inStationHall(eye: THREE.Vector3): boolean {
+    this.#halls ??= this.runs
+      .filter((r) => this.#o.alignment.stationHalls?.includes(r.anchorId))
+      .flatMap((r) => r.bays.map((b) => this.tracks.get(r.trackId)?.sample(b.chainageM)))
+      .filter((p) => p !== undefined);
+    return this.#halls.some(
+      (p) => Math.hypot(p.x - eye.x, p.z - eye.z) < 14 && Math.abs(eye.y - p.y - 2) < 5,
+    );
   }
 
   /**

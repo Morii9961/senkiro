@@ -174,6 +174,9 @@ const TUNNEL_LAMP_GAIN = 1;
 const TUNNEL_SKY = { zenith: 0.3, horizon: 0.1 } as const;
 /** A lit platform is no dusk: the eye does not open further than this. */
 const TUNNEL_BRIGHTEST = 1.45;
+/** Under a station hall the lamps burn all day and the eye opens wider than on the street. */
+const HALL_BRIGHTEST = 2.4;
+const HALL_LAMPS = 0.55;
 /** Underground stations are white and evenly lit: metered as grey they would come out grey. */
 const TUNNEL_KEY = 0.62;
 const VIEWS_WITHOUT_TRAIN: ReadonlySet<SixViewMode> = new Set(['platform_walk', 'free_fly']);
@@ -301,6 +304,8 @@ export class WorldRuntime {
   #hubId: string;
   /** The eye is under the street, where neither sky nor city is seen or lights anything. */
   #below = false;
+  /** The eye is under the hall of a station above ground. */
+  #hall = false;
   #tunnelEnvironment: THREE.Texture | null = null;
   #raf = 0;
   #last = 0;
@@ -535,7 +540,7 @@ export class WorldRuntime {
         width: 1,
         height: 1,
         fallbackEnvTexture: this.#library.hdris.day_puresky.texture,
-        autoExposure: { minExposure: 0.3, maxExposure: 1.5 },
+        autoExposure: { minExposure: 0.3, maxExposure: HALL_BRIGHTEST },
         resolutionScaler: RESOLUTION,
         composerFactory: (ctx) => {
           const handle = createDefaultWorldComposerBackend(ctx);
@@ -912,8 +917,10 @@ export class WorldRuntime {
     camera.updateProjectionMatrix();
 
     const below = world.space?.isBelow(eye) ?? false;
-    if (below !== this.#below) {
+    const hall = !below && world.inStationHall(eye);
+    if (below !== this.#below || hall !== this.#hall) {
       this.#below = below;
+      this.#hall = hall;
       this.#lampFocus.set(1e9, 0);
       this.#sky = this.#updateSky();
     }
@@ -1010,7 +1017,9 @@ export class WorldRuntime {
       return Math.max(measured, 0.18 / TUNNEL_BRIGHTEST);
     }
     const measured = (this.#meter.value ?? 0.18) * (1 + 0.6 * night) * (inside ? 1.35 : 1);
-    const brightest = 0.95 + 0.55 * smooth(12, 3, this.#sky.solar.apparentAltitudeDeg);
+    const brightest = this.#hall
+      ? HALL_BRIGHTEST
+      : 0.95 + 0.55 * smooth(12, 3, this.#sky.solar.apparentAltitudeDeg);
     return Math.max(measured, 0.18 / brightest);
   }
 
@@ -1075,7 +1084,8 @@ export class WorldRuntime {
     const night = nightFactor(altitude);
     this.#world.footprints.setNight(night);
     // Station and street lamps come on before sunset; by day they add nothing one could see.
-    this.#lamplight.setGain(LAMP_GAIN * Math.max(night, 0.3 * smooth(10, 5, altitude)));
+    const lamps = Math.max(night, 0.3 * smooth(10, 5, altitude), this.#hall ? HALL_LAMPS : 0);
+    this.#lamplight.setGain(LAMP_GAIN * lamps);
     this.#lighting.night.value = night;
     this.#postfx.setFallbackEnvironment(
       this.#library.hdris[sky.activePrimaryHdri].texture,
@@ -1305,7 +1315,8 @@ export class WorldRuntime {
       sun.shadow.normalBias = Math.min(0.9, texel * 0.9);
     }
 
-    if (this.#below || this.#sky.solar.apparentAltitudeDeg < 10) {
+    const dark = this.#sky.solar.apparentAltitudeDeg < 10;
+    if (this.#below || this.#hall || dark) {
       const { lampRevision } = world.city;
       const fx = eye.x + this.#v.x * 120;
       const fz = eye.z + this.#v.z * 120;
@@ -1317,7 +1328,7 @@ export class WorldRuntime {
         this.#lampRevision = lampRevision;
         this.#lampFocus.set(fx, fz);
         const lamps = [
-          ...(this.#below ? [] : world.city.lamps()),
+          ...(dark && !this.#below ? world.city.lamps() : []),
           ...(world.space && !this.#below ? [] : world.stations.lamps()),
         ].filter((l) => Math.hypot(l.positionScene[0] - fx, l.positionScene[2] - fz) < 580);
         this.#lamplight.update(fx, fz, lamps, true);
