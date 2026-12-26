@@ -1,0 +1,238 @@
+import { createHash } from 'node:crypto';
+import { existsSync, readFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { Document, NodeIO } from '@gltf-transform/core';
+import { describe, expect, it } from 'vitest';
+import { p4Fleet } from '../src/manifests/p4-fleet.ts';
+import {
+  fleetLodFromM,
+  fleetLodHasNode,
+  fleetLodPath,
+  p4FleetLod,
+  pickFleetLod,
+} from '../src/manifests/p4-fleet-lod.ts';
+import { makeLevel, measure, readGlb } from '../tools/fleet-lod/lod.ts';
+import { decodePng, encodePng, shrink } from '../tools/fleet-lod/png.ts';
+import { CONTRACT_NODES } from '../tools/fleet-lod/rules.ts';
+
+// Packs live outside Git. Without them the tests that read them are reported as skipped.
+const packs =
+  process.env.SENKIRO_PACKS_DIR ??
+  resolve(fileURLToPath(new URL('../../../', import.meta.url)), '../../SENKIRO-packs');
+
+interface Json {
+  extensionsRequired: string[];
+  nodes: { name: string; translation?: number[]; children?: number[]; extras?: object }[];
+  materials: { name: string }[];
+}
+
+function readJson(file: Buffer): Json {
+  expect(file.toString('ascii', 0, 4)).toBe('glTF');
+  expect(file.readUInt32LE(8)).toBe(file.length);
+  return JSON.parse(file.toString('utf8', 20, 20 + file.readUInt32LE(12))) as Json;
+}
+
+describe('fleet LOD choice', () => {
+  it('takes the coarser level from its distance on', () => {
+    expect(pickFleetLod(0)).toBe('near');
+    expect(pickFleetLod(fleetLodFromM.mid - 0.1)).toBe('near');
+    expect(pickFleetLod(fleetLodFromM.mid)).toBe('mid');
+    expect(pickFleetLod(fleetLodFromM.far)).toBe('far');
+    expect(pickFleetLod(5000)).toBe('far');
+  });
+
+  it('comes back later than it went', () => {
+    expect(pickFleetLod(fleetLodFromM.far - 1, 'far')).toBe('far');
+    expect(pickFleetLod(fleetLodFromM.far - 1, 'mid')).toBe('mid');
+    expect(pickFleetLod(fleetLodFromM.far * 0.85, 'far')).toBe('mid');
+    expect(pickFleetLod(1, 'far')).toBe('near');
+  });
+
+  it('gives no path for a train, car or version without levels', () => {
+    expect(fleetLodPath({ series: 'none', version: '2026.01.01-1' }, 'mid', 'mid')).toBeNull();
+    for (const [series, lod] of Object.entries(p4FleetLod)) {
+      const pack = { series, version: lod.sourceVersion };
+      expect(fleetLodPath(pack, 'none', 'far')).toBeNull();
+      expect(fleetLodPath({ series, version: '2000.01.01-1' }, 'mid', 'mid')).toBeNull();
+      expect(fleetLodPath(pack, 'mid', 'near')).toBe(
+        `p4-fleet/${series}/${lod.sourceVersion}/mid.glb`,
+      );
+      expect(fleetLodPath(pack, 'mid', 'far')).toBe(`${lod.packId}/${lod.version}/mid.far.glb`);
+    }
+  });
+});
+
+describe('fleet LOD pictures', () => {
+  it('survive a round trip', () => {
+    const data = Uint8Array.from({ length: 7 * 5 * 4 }, (_, i) => (i * 37) % 256);
+    expect(decodePng(encodePng({ width: 7, height: 5, data })).data).toEqual(data);
+  });
+
+  it('average light, not numbers, and leave clear pixels out', () => {
+    const half = { width: 2, height: 1, data: Uint8Array.of(0, 0, 0, 255, 255, 255, 255, 255) };
+    expect([...shrink(half, 1, 1, 'color').data]).toEqual([188, 188, 188, 255]);
+    const clear = { width: 2, height: 1, data: Uint8Array.of(255, 0, 0, 0, 0, 255, 0, 255) };
+    expect([...shrink(clear, 1, 1, 'color').data]).toEqual([0, 255, 0, 128]);
+  });
+});
+
+/** A box car with a hidden inside, a lamp and one door leaf. */
+async function toyCar(): Promise<Uint8Array> {
+  const doc = new Document();
+  const buffer = doc.createBuffer();
+  const scene = doc.createScene('Scene');
+  const box = (material: string, size: [number, number, number], at: [number, number, number]) => {
+    const [position, normal, index]: [number[], number[], number[]] = [[], [], []];
+    for (let axis = 0; axis < 3; axis += 1) {
+      for (const side of [-1, 1]) {
+        const first = position.length / 3;
+        for (const [u, v] of [
+          [-1, -1],
+          [1, -1],
+          [1, 1],
+          [-1, 1],
+        ] as const) {
+          const p = [0, 0, 0];
+          const n = [0, 0, 0];
+          p[axis] = side;
+          n[axis] = side;
+          p[(axis + 1) % 3] = u;
+          p[(axis + 2) % 3] = v;
+          position.push(...p.map((c, k) => (at[k] as number) + (c * (size[k] as number)) / 2));
+          normal.push(...n);
+        }
+        index.push(first, first + 1, first + 2, first, first + 2, first + 3);
+      }
+    }
+    const accessor = (
+      type: 'VEC3' | 'SCALAR',
+      array: Float32Array<ArrayBuffer> | Uint32Array<ArrayBuffer>,
+    ) => doc.createAccessor().setType(type).setArray(array).setBuffer(buffer);
+    return doc.createMesh().addPrimitive(
+      doc
+        .createPrimitive()
+        .setMaterial(doc.createMaterial(material))
+        .setAttribute('POSITION', accessor('VEC3', Float32Array.from(position)))
+        .setAttribute('NORMAL', accessor('VEC3', Float32Array.from(normal)))
+        .setIndices(accessor('SCALAR', Uint32Array.from(index))),
+    );
+  };
+  const add = (name: string, mesh: ReturnType<typeof box>, at: [number, number, number]) =>
+    scene.addChild(doc.createNode(name).setMesh(mesh).setTranslation(at));
+  add('body_shell', box('mat_v3_brushed', [4, 1.5, 1.5], [0, 2, 0]), [0, 0, 0]);
+  add('underfloor_equipment', box('mat_v3_cast', [0.5, 0.5, 0.5], [0, 2, 0]), [0, 0, 0]);
+  add('tsurikawa', box('mat_v3_strap', [0.5, 0.5, 0.5], [0, 2, 0]), [0, 0, 0]);
+  add('light_head_L', box('mat_v3_head', [0.1, 0.1, 0.1], [2.1, 2, 0.4]), [0, 0, 0]);
+  add('door_L1_a', box('mat_v3_alloy', [1, 1, 0.05], [0, 0.5, 0]), [1, 1.5, -0.8]);
+  return new NodeIO().writeBinary(doc);
+}
+
+describe('fleet LOD tool', () => {
+  it('drops what nobody sees and keeps the names the runtime needs', async () => {
+    const source = await toyCar();
+    const near = measure(await readGlb(source), source);
+    const midBytes = await makeLevel(source, 'mid');
+    const mid = measure(await readGlb(midBytes), midBytes);
+    expect(mid.nodes).toEqual(['body_shell', 'door_L1_a', 'light_head_L', 'underfloor_equipment']);
+    expect(near.triangles).toBe(60);
+    expect(mid.triangles).toBe(36);
+    const door = (await readGlb(midBytes))
+      .getRoot()
+      .listNodes()
+      .find((n) => n.getName() === 'door_L1_a');
+    expect(door?.getTranslation()).toEqual([1, 1.5, -0.8]);
+    const farBytes = await makeLevel(source, 'far');
+    const far = await readGlb(farBytes);
+    expect(measure(far, farBytes).nodes).toEqual(['body_shell', 'light_head_L']);
+    const materials = far
+      .getRoot()
+      .listMaterials()
+      .map((m) => m.getName());
+    expect(materials.sort()).toEqual(['mat_v3_alloy', 'mat_v3_brushed', 'mat_v3_head']);
+  });
+
+  it('makes the same bytes from the same bytes', async () => {
+    const source = await toyCar();
+    for (const level of ['mid', 'far'] as const) {
+      const [a, b] = [await makeLevel(source, level), await makeLevel(source, level)];
+      expect(Buffer.from(a).equals(Buffer.from(b)), level).toBe(true);
+    }
+  });
+});
+
+describe('fleet LOD packs', () => {
+  for (const [name, lod] of Object.entries(p4FleetLod)) {
+    const series = p4Fleet[name];
+    const folder = join(packs, lod.packId, lod.version);
+
+    it(`${name} belongs to the train of the manifest`, () => {
+      expect(lod.packId).toBe(`p4-fleet-lod/${name}`);
+      expect(lod.version).toMatch(/^\d{4}\.\d{2}\.\d{2}-\d+$/);
+      expect(lod.sourceVersion).toBe(series?.version);
+      expect(Object.keys(lod.cars)).toEqual(Object.keys(series?.cars ?? {}));
+      for (const [key, car] of Object.entries(lod.cars)) {
+        const source = series?.cars[key];
+        expect(car.sourceSha256, key).toBe(source?.sha256);
+        expect(car.near.triangles, key).toBe(source?.triangles);
+        expect(car.mid.triangles, key).toBeLessThan(car.near.triangles / 5);
+        expect(car.far.triangles, key).toBeLessThan(car.mid.triangles * 0.7);
+        expect(car.mid.textureBytes, key).toBeLessThan(car.near.textureBytes / 4);
+        expect(car.far.textureBytes, key).toBeLessThan(4e6);
+      }
+      expect(lod.droppedNodes.mid.filter((n) => CONTRACT_NODES.test(n))).toEqual([]);
+      expect(fleetLodHasNode(name, 'near', 'tsurikawa')).toBe(true);
+      expect(fleetLodHasNode(name, 'mid', 'tsurikawa')).toBe(false);
+      expect(fleetLodHasNode(name, 'far', 'bogie_front')).toBe(true);
+    });
+
+    for (const [key, car] of Object.entries(lod.cars)) {
+      for (const level of ['mid', 'far'] as const) {
+        const entry = car[level];
+        const file = join(folder, entry.file);
+        it.skipIf(!existsSync(file))(`${name} ${key} ${level} keeps its promises`, () => {
+          const bytes = readFileSync(file);
+          expect(bytes.length).toBe(entry.bytes);
+          expect(createHash('sha256').update(bytes).digest('hex')).toBe(entry.sha256);
+          const doc = readJson(bytes);
+          expect(doc.extensionsRequired).toEqual(['KHR_draco_mesh_compression']);
+          const names = doc.nodes.map((n) => n.name);
+          expect(new Set(names).size).toBe(names.length);
+          const source = series?.cars[key];
+          const dropped = lod.droppedNodes[level];
+          expect([...names].sort()).toEqual(
+            (source?.nodes ?? []).filter((n) => !dropped.includes(n)).sort(),
+          );
+
+          // Pivots, door travel and the tree under the bogies are those of the original.
+          const original = readJson(
+            readFileSync(join(packs, 'p4-fleet', name, lod.sourceVersion, source?.file ?? '')),
+          );
+          for (const node of doc.nodes) {
+            const twin = original.nodes.find((n) => n.name === node.name);
+            expect(node.translation ?? [0, 0, 0], node.name).toEqual(
+              twin?.translation ?? [0, 0, 0],
+            );
+            expect(node.extras, node.name).toEqual(twin?.extras);
+            const children = (d: Json, n?: Json['nodes'][number]) =>
+              (n?.children ?? []).map((i) => d.nodes[i]?.name).sort();
+            expect(children(doc, node), node.name).toEqual(children(original, twin));
+          }
+          if (level === 'mid') {
+            expect(names).toEqual(expect.arrayContaining((source?.doors ?? []).map((d) => d.node)));
+          }
+
+          const materials = (d: Json) => d.materials.map((m) => m.name);
+          expect(materials(original)).toEqual(expect.arrayContaining(materials(doc)));
+          const signals = materials(original).filter((m) =>
+            /^mat_v3_(?:head|tail|decals|destination|side_led|(?:front|side)_(?:dest|type))$/.test(
+              m,
+            ),
+          );
+          expect(signals.length).toBeGreaterThan(1);
+          expect(materials(doc)).toEqual(expect.arrayContaining(signals));
+        });
+      }
+    }
+  }
+});
