@@ -1,5 +1,6 @@
 /**
- * Door-leaf driver for the V3 fleet models (`door_{L|R}{1..4}_{a|b}`, 16 leaves per car).
+ * Door-leaf driver for the fleet models (`door_{L|R}{1..4}_{a|b}`): 16 leaves per car, or 12 where
+ * a car has three doors a side.
  *
  * A leaf's X is always evaluated in closed form: `x = x0 + strokeX * t*t*(3-2*t)`, where `t` is the
  * linear progress of the current side's open/close timeline at the query time. Nothing is ever
@@ -28,6 +29,10 @@ export const DOOR_LEAF_NAMES: readonly DoorLeafName[] = DOOR_SIDES.flatMap((side
   ),
 );
 
+/** Leaves of a car with that many doors a side, in the same order. */
+export const doorLeafNames = (doorsPerSide: number): readonly DoorLeafName[] =>
+  DOOR_LEAF_NAMES.filter((name) => Number(name.charAt(6)) <= doorsPerSide);
+
 /** Nominal half of a 1,300 mm bi-parting door opening; override with values read from the model. */
 export const DEFAULT_LEAF_STROKE_M = 0.65;
 export const DEFAULT_DOOR_OPEN_DURATION_S = 2.4;
@@ -46,16 +51,17 @@ export class DoorRigError extends Error {
 }
 
 /**
- * Builds the 16 leaf rests from closed node X positions (as read from a GLB). Within each pair the
+ * Builds the leaf rests from closed node X positions (as read from a GLB). Within each pair the
  * leaf with the smaller X opens towards −X, the other towards +X.
  */
 export function doorLeafRestsFromNodes(
   closedX: Readonly<Record<string, number>>,
   leafStrokeM: number = DEFAULT_LEAF_STROKE_M,
+  doorsPerSide: number = DOOR_POSITIONS.length,
 ): DoorLeafRest[] {
   const rests: DoorLeafRest[] = [];
   for (const side of DOOR_SIDES) {
-    for (const pos of DOOR_POSITIONS) {
+    for (const pos of DOOR_POSITIONS.slice(0, doorsPerSide)) {
       const nameA = `door_${side}${pos}_a` as DoorLeafName;
       const nameB = `door_${side}${pos}_b` as DoorLeafName;
       const xa = closedX[nameA];
@@ -89,7 +95,7 @@ interface SideTimeline {
 }
 
 export interface TrainDoorDriverOptions {
-  /** One 16-leaf table per car, in consist order. */
+  /** One table of 16 leaves (12 with three doors a side) per car, in consist order. */
   readonly cars: readonly (readonly DoorLeafRest[])[];
   readonly openDurationS?: number;
   readonly closeDurationS?: number;
@@ -114,13 +120,14 @@ export class TrainDoorDriver {
     }
     for (const [i, leaves] of options.cars.entries()) {
       const names = new Set(leaves.map((l) => l.name));
-      for (const name of DOOR_LEAF_NAMES) {
+      const expected = doorLeafNames(leaves.length === 12 ? 3 : 4);
+      for (const name of expected) {
         if (!names.has(name)) {
           throw new DoorRigError(`Car ${i} has no leaf ${name}.`);
         }
       }
-      if (leaves.length !== DOOR_LEAF_NAMES.length) {
-        throw new DoorRigError(`Car ${i} must have exactly 16 door leaves.`);
+      if (leaves.length !== expected.length) {
+        throw new DoorRigError(`Car ${i} must have exactly ${expected.length} door leaves.`);
       }
     }
     this.cars = options.cars;

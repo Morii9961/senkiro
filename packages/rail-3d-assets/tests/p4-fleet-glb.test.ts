@@ -13,13 +13,19 @@ const packs =
 const draco = 'KHR_draco_mesh_compression';
 const folder = new URL('../blender-src/p4-fleet/', import.meta.url);
 
+interface SpecMaterial {
+  paint?: boolean;
+  clearcoat?: number;
+  clearcoatRoughness?: number;
+  alpha?: number;
+}
 interface Spec {
   series: string;
-  materials?: Record<
+  materials?: Record<string, SpecMaterial>;
+  cars: Record<
     string,
-    { paint?: boolean; clearcoat?: number; clearcoatRoughness?: number; alpha?: number }
+    { file: string; number: string; audit: { length: number; steel?: boolean } }
   >;
-  cars: Record<string, { file: string; number: string; audit: { length: number } }>;
 }
 
 const specs = readdirSync(folder)
@@ -54,7 +60,10 @@ interface Doc {
     normalTexture?: { index: number };
     extensions?: {
       KHR_materials_ior?: { ior: number };
-      KHR_materials_clearcoat?: { clearcoatFactor: number; clearcoatRoughnessFactor?: number };
+      KHR_materials_clearcoat?: {
+        clearcoatFactor: number;
+        clearcoatRoughnessFactor?: number;
+      };
     };
     pbrMetallicRoughness?: {
       baseColorFactor?: number[];
@@ -75,6 +84,91 @@ function read(file: Buffer) {
   expect(file.toString('ascii', end + 4, end + 8)).toBe('BIN\0');
   return { doc: JSON.parse(json) as Doc, start: end + 8 };
 }
+
+/**
+ * Clear coat of one car, for the three kinds of train:
+ * - painted body (`audit.steel: false`): body paint on every car, no bare steel sheet;
+ * - stainless body: no paint, only thin gloss such as a moulded cap that the spec writes out;
+ * - stainless body with a painted front: paint in the spec, needed only on the cars with a cab.
+ * In all of them every coat has to be declared in spec.json, so steel and saloon parts stay bare.
+ */
+function checkLacquer(
+  materials: Record<string, SpecMaterial>,
+  found: Doc['materials'],
+  { steelBody, cab }: { steelBody: boolean; cab: boolean },
+) {
+  const names = found.map((m) => m.name.replace(/^mat_v3_/, ''));
+  const declared = Object.keys(materials).filter((k) => materials[k]?.paint);
+  const paints = declared.filter((k) => names.includes(k));
+  if (!steelBody) {
+    expect(paints, 'painted body').not.toEqual([]);
+    expect(names, 'painted body').not.toContain('brushed');
+    expect(names, 'painted body').not.toContain('dull');
+  } else if (cab && declared.length > 0) {
+    expect(paints, 'painted front').not.toEqual([]);
+  }
+
+  const coated = found.filter(
+    (m) => m.alphaMode !== 'BLEND' && m.extensions?.KHR_materials_clearcoat,
+  );
+  expect(coated.map((m) => m.name.replace(/^mat_v3_/, ''))).toEqual(expect.arrayContaining(paints));
+  for (const m of coated) {
+    const name = m.name.replace(/^mat_v3_/, '');
+    const { paint, clearcoat, clearcoatRoughness } = materials[name] ?? {};
+    const coat = m.extensions?.KHR_materials_clearcoat;
+    expect(paint || clearcoat, `${name} coat is not in the spec`).toBeTruthy();
+    if (!paint) {
+      expect(clearcoat, `${name} is lacquered like paint but not marked as paint`).toBeLessThan(
+        0.85,
+      );
+    }
+    expect(coat?.clearcoatFactor, name).toBeCloseTo(clearcoat ?? 0.92, 3);
+    expect(coat?.clearcoatRoughnessFactor, name).toBeCloseTo(clearcoatRoughness ?? 0.06, 3);
+  }
+}
+
+describe('P4 fleet lacquer rule', () => {
+  const coat = (name: string, clearcoatFactor = 0.92) => ({
+    name: `mat_v3_${name}`,
+    extensions: {
+      KHR_materials_clearcoat: {
+        clearcoatFactor,
+        clearcoatRoughnessFactor: 0.06,
+      },
+    },
+  });
+  const plain = (name: string) => ({ name: `mat_v3_${name}` });
+  const steel = [plain('brushed'), plain('dull')];
+  const paint = { silver: { paint: true } };
+  const painted = { steelBody: false, cab: false };
+  const lead = { steelBody: true, cab: true };
+  const mid = { steelBody: true, cab: false };
+
+  it('accepts a painted body, a stainless body and a stainless body with a painted front', () => {
+    checkLacquer(paint, [coat('silver'), plain('seat')], painted);
+    checkLacquer({}, steel, mid);
+    checkLacquer({ cap: { clearcoat: 0.5 } }, [...steel, coat('cap', 0.5)], lead);
+    checkLacquer(paint, [...steel, coat('silver')], lead);
+    checkLacquer(paint, steel, mid);
+  });
+
+  it('rejects missing, undeclared and misplaced lacquer', () => {
+    const bad: Parameters<typeof checkLacquer>[] = [
+      [paint, [plain('silver')], painted],
+      [paint, [plain('seat')], painted],
+      [paint, [coat('silver'), plain('dull')], painted],
+      [paint, steel, lead],
+      [paint, [...steel, plain('silver')], lead],
+      [paint, [...steel, coat('silver', 0.5)], lead],
+      [{}, [coat('brushed'), plain('dull')], mid],
+      [{ seat: {} }, [...steel, coat('seat')], mid],
+      [{ cap: { clearcoat: 0.92 } }, [...steel, coat('cap')], lead],
+    ];
+    for (const [i, args] of bad.entries()) {
+      expect(() => checkLacquer(...args), `case ${i}`).toThrow();
+    }
+  });
+});
 
 describe('P4 fleet manifest', () => {
   it('has at least one series and no size cap', () => {
@@ -213,29 +307,15 @@ for (const [key, series] of Object.entries(p4Fleet)) {
           expect(nodes.get(bogie)?.translation?.[0]).toBeCloseTo(car.bogieCentersM[i] ?? NaN, 3);
         }
 
-        // A painted body carries its lacquer; nothing but paint and window glass does.
-        const materials = specs.find((s) => s.series === key)?.materials ?? {};
-        const paints = Object.keys(materials).filter((k) => materials[k]?.paint);
-        for (const paint of paints) {
-          const coat = doc.materials.find((m) => m.name === `mat_v3_${paint}`)?.extensions
-            ?.KHR_materials_clearcoat;
-          expect(coat?.clearcoatFactor, paint).toBeCloseTo(materials[paint]?.clearcoat ?? 0.92, 3);
-          expect(coat?.clearcoatRoughnessFactor, paint).toBeCloseTo(
-            materials[paint]?.clearcoatRoughness ?? 0.06,
-            3,
-          );
-        }
-        if (paints.length > 0) {
-          const coated = doc.materials.filter((m) => m.extensions?.KHR_materials_clearcoat);
-          expect(coated.filter((m) => m.alphaMode !== 'BLEND').map((m) => m.name.slice(7))).toEqual(
-            expect.arrayContaining(paints),
-          );
-          expect(coated.filter((m) => m.alphaMode !== 'BLEND')).toHaveLength(paints.length);
-        }
-
+        const spec = specs.find((s) => s.series === key);
+        const steelBody = spec?.cars[name]?.audit.steel !== false;
+        checkLacquer(spec?.materials ?? {}, doc.materials, {
+          steelBody,
+          cab: nodes.has('cab_front_assembly'),
+        });
         // Stainless trains: two brushed-steel looks, each with its own 2048 px normal and roughness maps.
         const maps = new Set<number>();
-        const finishes = paints.length > 0 ? [] : ['brushed', 'dull'];
+        const finishes = steelBody ? ['brushed', 'dull'] : [];
         for (const finish of finishes) {
           const steel = doc.materials.find((m) => m.name === `mat_v3_${finish}`);
           for (const map of [
