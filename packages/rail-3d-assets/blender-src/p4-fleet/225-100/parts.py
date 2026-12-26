@@ -30,6 +30,12 @@ def crew(m, spec, s):
     for d in BOTH:
         m.box("silver", x + d * (g["w"] + side) / 2, g["y"], s * (zi - .010), side, g["h"], .030, 0)
 
+    # Inner lining of the leaf.
+    m.box("cabwall", x, (low + gy0) / 2, s * (zi - .032), lw, gy0 - low - .004, .010, .002)
+    for d in BOTH:
+        m.box("cabwall", x + d * (g["w"] + side) / 2, g["y"], s * (zi - .032), side - .004, g["h"], .010, .002)
+    m.box("cabwall", x, (gy1 + top) / 2, s * (zi - .032), lw, top - gy1 - .004, .010, .002)
+
     def ring(q, z):
         return [(x + s * a, g["y"] + b, s * z) for a, b in outline(g["w"] - 2 * q, g["h"] - 2 * q, max(.006, g["r"] - q))]
     face = zi + .005

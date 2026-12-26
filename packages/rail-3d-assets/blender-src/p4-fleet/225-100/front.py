@@ -338,8 +338,12 @@ def signs(f):
         u = f.plan.u(item["z"])
         c = V(f.plan.place(u, item["y"], -item["depth"]))
         x, z, nx, nz = f.plan.at(u)
-        right = V((nz, 0, -nx)).normalized() if item.get("follow") else V((0, 0, -1))
+        right = V((0, 0, -1))
         a, h = item["w"], item["h"]
+        if item.get("follow"):
+            # Flat panel on the chord of the curved windscreen, so that neither end touches the glass.
+            ends = [V(f.plan.place(f.plan.u(item["z"] + e * (a / 2 + item["rim"])), item["y"], -item["depth"])) for e in (1, -1)]
+            right, c = (ends[1] - ends[0]).normalized(), (ends[0] + ends[1]) / 2
         out = [c + right * p + UP_V * q for p, q in outline(a + 2 * item["rim"], h + 2 * item["rim"], .006, 3)]
         f.m.face("frit", [p - V((.0012, 0, 0)) for p in out])
         # The housing stays behind the outer end of a sign that follows the curve of the windscreen.
@@ -565,10 +569,23 @@ def coupler(f):
     m.plate((x + e["dx"] + .0062, ye + .004, 0), (0, 0, -1), q["w"], q["h"], q["rect"], inset=0, k="decals")
 
 
+def inner_wall(f):
+    """Lining of the nose under the windows, so that the outside paint does not show in the cab."""
+    m, plan = f.m, f.plan
+    n = 28
+    us = [plan.length * i / n * .985 for i in range(-n, n + 1)]
+    for a, b in zip(us, us[1:]):
+        top = 1.785 if min(abs(plan.at(a)[1]), abs(plan.at(b)[1])) < .33 else 2.235
+        ys = [1.125, 1.45, 1.785] if top < 2 else [1.125, 1.45, 1.785, top]
+        for y0, y1 in zip(ys, ys[1:]):
+            m.face("cabwall", [plan.place(b, y0, -.050), plan.place(a, y0, -.050), plan.place(a, y1, -.050), plan.place(b, y1, -.050)])
+
+
 def front(car):
     f = Front(car)
     n, plan = f.n, f.plan
     face(f)
+    inner_wall(f)
     hood(f)
     bumper(f)
     skirt(f)

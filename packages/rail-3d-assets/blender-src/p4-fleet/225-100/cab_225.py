@@ -233,7 +233,9 @@ def linings(car):
     # Windscreen header & dark sun visor blinds.
     m.box("cabwall", 9.44, 3.22, 0, .20, .12, 2.46, .018, 4)
     for s in BOTH:
-        m.box("bezel", 9.52, 3.12, s * .90, .012, .14, .68, .004)
+        if s > 0:
+            # Rolled sun blind; the other side holds the destination sign.
+            m.box("bezel", 9.52, 3.12, s * .90, .012, .14, .68, .004)
         # Crew door interior frame & door control switch panel.
         cd = car["crewDoor"]
         a, b = cd["x"] - cd["w"] / 2 - .03, cd["x"] + cd["w"] / 2 + .03
