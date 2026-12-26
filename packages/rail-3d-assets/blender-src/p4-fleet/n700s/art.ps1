@@ -7,6 +7,9 @@ Read-Displays (Join-Path $PSScriptRoot 'displays.json')
 if($FrameSheet){Save-FrameSheet $FrameSheet; return}
 $rng=[Random]::new(7005)
 Save-DefaultFrames
+# Production cab pages are unverified. Use the dark display faces from the cab photograph.
+New-Canvas 256 160 '11181d'
+Save-Art 'cab_aux'
 
 # ---- Car number tiles & generic pictograms (2048x2048 alpha-clipped decal atlas) ----
 New-ClearCanvas 2048 2048

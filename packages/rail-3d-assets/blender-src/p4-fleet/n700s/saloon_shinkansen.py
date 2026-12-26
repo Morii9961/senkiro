@@ -16,7 +16,7 @@ def build_ordinary_seat_unit(m, x, z_center, count, facing, floor_y=1.30):
     Blue wave-stripe fabric, crisp white draped headrest covers, rounded aisle grip knob, light grey armrests.
     """
     d = 1 if facing > 0 else -1  # direction passengers face along +X or -X
-    widths = [0.44, 0.46, 0.44] if count == 3 else [0.44, 0.44]
+    widths = [0.44, 0.46, 0.44] if count == 3 else [0.44] * count
     total_w = sum(widths) + (count + 1) * 0.032
 
     # Central pedestal + under-seat cantilever rail (clean legroom, matches Wheelchair/743-27 photos!)
@@ -143,7 +143,7 @@ def build_ceiling(m, x0, x1, is_green, floor_y=1.30):
         m.box("graphite", (x0 + x1) / 2.0, 3.405, s * 0.28, x1 - x0 - 0.16, 0.008, 0.018)
 
 
-def build_bulkhead_with_led(m, lcd_batch, x, dir_in, is_green, floor_y=1.30):
+def build_bulkhead_with_led(m, lcd_batch, x, dir_in, is_green, material, floor_y=1.30):
     """Interior cabin end bulkhead with central narrow-window automatic sliding door and horizontal overhead LED."""
     wall_mat = "wall_green" if is_green else "ivory"
     # Side bulkhead panels flanking the 0.84 m wide automatic cabin doorway (Z in [-0.42, +0.42])
@@ -151,7 +151,7 @@ def build_bulkhead_with_led(m, lcd_batch, x, dir_in, is_green, floor_y=1.30):
         m.box(wall_mat, x, floor_y + 1.08, s * 0.99, 0.08, 2.16, 1.14, 0.01, 2)
     # Upper header panel above doorway (Y = floor_y + 1.90 .. 3.45 -> center 3.32)
     m.box(wall_mat, x, floor_y + 2.02, 0.0, 0.08, 0.30, 0.90, 0.01, 2)
-    # Stainless door frame surround + recessed pocketed sliding door (resting OPEN or partially open? Closed/open clear!)
+    # The sliding door rests open inside the pocket.
     # Keep central walkway CLEAR (Z in [-0.38, +0.38]) so audit walkway ray/AABB passes cleanly!
     for s in BOTH:
         m.box("inox", x, floor_y + 0.95, s * 0.43, 0.095, 1.90, 0.04, 0.008, 2)
@@ -162,11 +162,17 @@ def build_bulkhead_with_led(m, lcd_batch, x, dir_in, is_green, floor_y=1.30):
     fx = x + dir_in * 0.048
     ly = floor_y + 2.02  # Y = 3.32 m (prominent above doorway!)
     m.box("frit", fx, ly, 0.0, 0.025, 0.23, 1.22, 0.010, 3)
-    # Right vector of panel facing dir_in (+X or -X): if facing -X (rear bulkhead seen looking +X? wait):
-    # A bulkhead at front (+X) has dir_in = -1 (faces -X, toward passengers looking +X): reader's right is +Z!
-    # A bulkhead at rear (-X) has dir_in = +1 (faces +X, toward passengers looking -X): reader's right is -Z!
+    leaf = Batch()
+    # Window and return on the recessed gangway slider.
+    cx, cz = x - dir_in * .065, .86
+    for side in BOTH:
+        leaf.box(wall_mat, cx, 2.24, cz + side*.265, .039, 1.84, .30, .012)
+    for y, h in ((1.62,.60), (3.035,.25)):
+        leaf.box(wall_mat, cx, y, cz, .039, h, .25, .012)
+    leaf.box("cab_glass", cx, 2.415, cz, .009, 1.00, .235)
+    leaf.emit("gangway_door_" + ("rear" if dir_in > 0 else "front"), (cx,2.24,cz), slideZ=-cz)
     right_v = (0, 0, -dir_in)
-    lcd_batch.panel("end_led", (fx + dir_in * 0.015, ly, 0.0), right_v, UP, 1.12, 0.175)
+    lcd_batch.panel(material, (fx + dir_in * 0.015, ly, 0.0), right_v, UP, 1.12, 0.175)
 
 
 def build_toilet_washroom_deck(m, x0, x1, accessible=False, equip_only=False, floor_y=1.30):
@@ -184,6 +190,12 @@ def build_toilet_washroom_deck(m, x0, x1, accessible=False, equip_only=False, fl
     m.box("ceiling", xm, 3.32, 0.0, span, 0.04, 3.08)
     m.box("lamp", xm, 3.29, 0.0, max(0.3, span - 0.3), 0.016, 0.36, 0.004)
 
+    for side in BOTH:
+        for u in (x0 + .18, x1 - .18):
+            z = side*.49
+            m.tube("inox", rounded([(u,1.74,z+side*.09),(u,1.85,z),(u,2.62,z),(u,2.73,z+side*.09)],.035,4),.014,12)
+        for j in range(8):
+            m.box("graphite", xm - span * .32, 2.72+j*.025, side*.516, .23,.011,.025)
     if equip_only:
         # Car 12 equipment / conductor cabinets flanking the deck corridor
         for s in BOTH:
@@ -224,7 +236,6 @@ def build(car):
     spec = car["saloon"]
     floor_y = spec.get("floorY", 1.30)
     is_green = spec.get("class") == "green"
-    is_accessible = spec.get("accessible", False)
     cab_x0, cab_x1 = spec["cabin"]  # [rear_bulkhead_x, front_bulkhead_x]
     body_rear, body_front = car["body"]["rear"], car["body"]["front"]
 
@@ -260,30 +271,27 @@ def build(car):
         facing = spec.get("facing", 1)
         row_xs = spec["rowXs"]
         wheelchair_rows = set(spec.get("wheelchairRows", []))
+        work_rows = set(spec.get("workRows", []))
+        side = -1 if car["position"] == 16 else 1
         for idx, rx in enumerate(row_xs):
             if is_green:
-                # 2+2 luxury Green Car seats centered at Z = ±0.92 m (aisle ~0.64 m clear!)
-                build_green_seat_unit(seats, rx, -0.92, facing, floor_y)
-                build_green_seat_unit(seats, rx, 0.92, facing, floor_y)
+                for z in (-.92,.92):
+                    build_green_seat_unit(seats, rx, z, facing, floor_y)
             elif idx in wheelchair_rows:
-                # Car 11 expanded wheelchair bays (2021+ J-formation):
-                # Open wheelchair parking bay with handrail + single companion seat on L side; 2-seat D/E on R side
-                build_ordinary_seat_unit(seats, rx, 1.02, 2, facing, floor_y)
-                # Wheelchair space handrail & tie-down floor plate on L side (Z ~ -1.05..-1.52)
-                seats.tube("inox", [(rx - 0.38, floor_y + 0.78, -1.52), (rx + 0.38, floor_y + 0.78, -1.52)], 0.016, 10)
-                seats.box("amber", rx, floor_y + 0.008, -1.08, 0.78, 0.006, 0.72, 0.005)
+                # Rows 11..13 retain A and B. C and the DE pair are clear for two bays.
+                build_ordinary_seat_unit(seats, rx, -1.04, 2, facing, floor_y)
+                for z in (-.21,1.04):
+                    seats.box("floor_ord", rx, floor_y + .009, z, 1.03, .004, .68)
+                seats.tube("inox", [(rx-.52,2.00,1.515),(rx+.52,2.00,1.515)], .017, 12)
             else:
-                # Standard N700S 2+3 layout:
-                # 3-seat A/B/C on L side (Z = -0.88 m, spans -1.58..-0.18? Wait: aisle must clear Z in [-0.30, +0.30]!)
-                # Let's check exact clearance:
-                # Total cabin half-width = 1.56 m.
-                # 3-seat unit width = 1.34 + 4*0.032 = 1.468 m? Wait: if wall is at -1.56 m, -1.56 + 1.468 = -0.092 (too close to Z=0!).
-                # Real N700S cabin width = 3.15 m, aisle width = 0.58 m -> 3-seat = 1.38 m (with shared slim 24mm armrests), 2-seat = 0.94 m,
-                # so aisle is offset slightly toward the 2-seat side (+Z): aisle center at Z = +0.18 m!
-                # Check: 3-seat at Z = -0.87 (spans [-1.54, -0.20]), aisle spans [-0.20, +0.52] (0.72 m clear!), 2-seat at Z = +1.03 (spans [+0.55, +1.51])!
-                # That keeps a full 0.56 m wide straight walkway clear along Z = +0.16 m (matching real asymmetric Shinkansen aisle!)
-                build_ordinary_seat_unit(seats, rx, -0.87, 3, facing, floor_y)
-                build_ordinary_seat_unit(seats, rx, 1.03, 2, facing, floor_y)
+                if idx in work_rows:
+                    # No B seat. Split the two places across the width of three.
+                    for z in (-1.30,-.37):
+                        build_ordinary_seat_unit(seats, rx, z, 1, facing, floor_y)
+                    seats.box("seat_shell",rx,1.85,-.835,.41,.065,.40,.016)
+                else:
+                    build_ordinary_seat_unit(seats, rx, -side*.84, 3, facing, floor_y)
+                build_ordinary_seat_unit(seats, rx, side*1.03, 2, facing, floor_y)
         seats.emit("saloon_seats")
 
         # --- 4. Cabin End Bulkheads + Horizontal Overhead LEDs + Vestibule / Toilet Modules ---
@@ -291,8 +299,8 @@ def build(car):
         lcd_rear = Batch()
         lcd_front = Batch()
 
-        build_bulkhead_with_led(ends, lcd_rear, cab_x0, 1, is_green, floor_y)
-        build_bulkhead_with_led(ends, lcd_front, cab_x1, -1, is_green, floor_y)
+        build_bulkhead_with_led(ends, lcd_rear, cab_x0, 1, is_green, spec["screen"], floor_y)
+        build_bulkhead_with_led(ends, lcd_front, cab_x1, -1, is_green, spec["screen"], floor_y)
 
         # Toilet / washroom / multipurpose / equipment deck modules if specified
         deck = spec.get("deckModule")
@@ -303,6 +311,9 @@ def build(car):
                 equip_only=deck.get("equipOnly", False),
                 floor_y=floor_y,
             )
+
+        for lo, hi in spec.get("service", []):
+            build_toilet_washroom_deck(ends, lo, hi, equip_only=True, floor_y=floor_y)
 
         # Interior side window sill shelf (with power outlet detail) along both saloon walls
         for s in BOTH:

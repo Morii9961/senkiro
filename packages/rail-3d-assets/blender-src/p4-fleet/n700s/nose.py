@@ -21,12 +21,12 @@ def shell(base, tip):
     return Loft([
         profile(base, CROWN, BODY, WALL),
         profile(5.95, CROWN, BODY, WALL),
-        profile(6.65, CAB, [3.571, 3.565, 3.52, 3.45, 3.32, 3.23, 3.22, 3.18, 3.06, 2.85, 2.25], WALL),
-        profile(7.35, CAB, [3.43, 3.42, 3.37, 3.28, 3.09, 2.94, 2.89, 2.83, 2.68, 2.46, 2.09], WALL),
-        profile(8.10, CAB, [3.05, 3.04, 3.01, 2.94, 2.81, 2.68, 2.61, 2.48, 2.35, 2.22, 2.02], WALL),
-        profile(8.90, HOOD, [2.59, 2.58, 2.55, 2.51, 2.43, 2.33, 2.24, 2.18, 2.12, 2.05, 1.91], WALL),
-        profile(9.85, HOOD, [2.27, 2.26, 2.20, 2.14, 2.05, 2.01, 2.02, 2.035, 2.00, 1.91, 1.78], WALL),
-        profile(10.90, HOOD, [2.02, 2.01, 1.95, 1.89, 1.845, 1.84, 1.88, 1.90, 1.87, 1.79, 1.65], WALL),
+        profile(6.95, CAB, [3.571, 3.565, 3.52, 3.45, 3.32, 3.23, 3.22, 3.18, 3.06, 2.85, 2.25], WALL),
+        profile(7.99, CAB, [3.43, 3.42, 3.37, 3.28, 3.09, 2.94, 2.89, 2.83, 2.68, 2.46, 2.09], WALL),
+        profile(8.91, CAB, [3.05, 3.04, 3.01, 2.94, 2.81, 2.68, 2.61, 2.48, 2.35, 2.22, 2.02], WALL),
+        profile(9.65, HOOD, [2.59, 2.58, 2.55, 2.51, 2.43, 2.33, 2.24, 2.18, 2.12, 2.05, 1.91], WALL),
+        profile(10.32, HOOD, [2.27, 2.26, 2.20, 2.14, 2.05, 2.01, 2.02, 2.035, 2.00, 1.91, 1.78], WALL),
+        profile(11.08, HOOD, [2.02, 2.01, 1.95, 1.89, 1.845, 1.84, 1.88, 1.90, 1.87, 1.79, 1.65], WALL),
         profile(11.78, [0, .15, .32, .49, .63, .78, .96, 1.16, 1.36, 1.51, 1.58],
                 [1.87, 1.86, 1.81, 1.755, 1.72, 1.71, 1.75, 1.79, 1.77, 1.70, 1.56],
                 [(1.6,1.23), (1.59,.96), (1.54,.67), (1.42,.44), (1.20,.38), (.62,.38), (0,.38)]),
@@ -63,7 +63,7 @@ def trim(points, finish):
 def build_nose_shell(wing, car):
     skin, windows, trim_parts = Batch(), Batch(), Batch()
     wind = [(3.02,0,1.93), (3.12,0,2.00), (4.20,0,2.08), (4.32,0,1.94), (4.40,0,1.45), (4.44,0,.30)]
-    side = [(1.60,3.97,4.25), (1.72,3.17,4.71), (2.05,2.54,4.91), (2.49,2.24,4.72),
+    side = [(2.02,3.97,4.25), (2.12,3.17,4.71), (2.25,2.54,4.91), (2.49,2.24,4.72),
             (2.86,2.16,4.32), (3.53,2.21,3.64), (4.10,2.29,2.91), (4.27,2.32,2.45)]
     pod = [(8.03,6.58,7.24), (8.18,5.99,7.88), (8.45,5.68,8.04), (8.85,5.60,7.81),
            (9.14,5.55,7.25), (9.38,5.56,6.51), (9.56,5.63,5.73)]
@@ -71,8 +71,8 @@ def build_nose_shell(wing, car):
     cuts = [trim(wind, (windows,"cab_glass")), trim(side, (windows,"side_glass")),
             trim(pod, (windows,"lamp_glass")),
             (0,1.38,lambda u: (0, limits(roof)(u)[1]), (skin, "roof_grey")),
-            (0,5.34,lambda u: (12.,17.), None),
-            (5.34,12.,lambda u: (12.,17.), (skin,"skirt_grey"))]
+            (0,5.01,lambda u: (12.,17.), None),
+            (5.01,12.,lambda u: (12. - min(1., (u-5.01)/5.)**2,17.), (skin,"skirt_grey"))]
     wing.skin((skin, "paint_white"), cuts, steps=18)
     wing.emit(skin, "cab_front_assembly")
     wing.emit(windows, "cab_windscreen")
@@ -92,9 +92,9 @@ def build_nose_shell(wing, car):
         # Removable coupling cover wraps round the front. Keep seams on the same surface.
         for start, end in [(9.75,10.16),(10.82,11.05)]:
             wing.seam(trim_parts, "seam", [(start+(end-start)*(i/60)**4, i*.20) for i in range(61)], s, .0027)
-        wing.seam(trim_parts, "rubber", [(5.34*i/42, 12) for i in range(43)], s, .010)
+        wing.seam(trim_parts, "rubber", [(5.01*i/42, 12) for i in range(43)], s, .010)
         # Fixed cover above the recessed bogie opening.
-        lip = [wing.point(5.34*i/50, 12, s) for i in range(51)]
+        lip = [wing.point(5.01*i/50, 12, s) for i in range(51)]
         edge = [V((p.x, .545 + .12 * (abs(i/25-1)**14), p.z-s*.045)) for i,p in enumerate(lip)]
         trim_parts.strip("skirt_grey", lip, edge)
         lamps(wing, trim_parts, pod, s)
@@ -128,7 +128,7 @@ def lamps(wing, m, pod, s):
         last = rim
     axis = V((1,.10,0)).normalized()
     for v in (6.35, 7.22):
-        center = wing.point(8.42,v,s) - V((0,.079,0))
+        center = wing.point(8.42,v,s) - V((0,.060,0))
         m.lathe("inox",center,axis,[(-.076,.067),(.02,.067),(.026,.060),(.012,.057)],32)
         m.lathe("lens_dark",center,axis,[(-.025,.056),(.010,.056)],28)
         for i in range(6):
@@ -222,12 +222,12 @@ def build_cab(wing, car):
 
     mfd_l = Batch()
     c_l = V((dx - 0.12, 2.79, -0.34))
-    mfd_l.panel("speed", c_l + n_v * 0.012, (0, 0, 1), up_v, 0.28, 0.18)
+    mfd_l.panel("cab_aux", c_l + n_v * 0.012, (0, 0, 1), up_v, 0.28, 0.18)
     mfd_l.emit("cab_mfd_left")
 
     mfd_c = Batch()
     c_c = V((dx - 0.12, 2.79, 0.02))
-    mfd_c.panel("monitor", c_c + n_v * 0.012, (0, 0, 1), up_v, 0.26, 0.20)
+    mfd_c.panel("cab_aux", c_c + n_v * 0.012, (0, 0, 1), up_v, 0.26, 0.20)
     mfd_c.emit("cab_mfd_center")
 
     mfd_r = Batch()

@@ -62,15 +62,27 @@
       "url": "https://railway.jr-central.co.jp/train/shinkansen/n700s/seat.html",
       "license": "facts only",
       "accessed": "2026-12-26"
+    },
+    {
+      "title": "JR Rolling Stock, production 0 series: shell lengths, bogie centres, doors, windows and pitches",
+      "url": "https://jrrollingstock.travel.coocan.jp/Shinkansen/N700S-0~jp.html",
+      "license": "facts only, secondary source",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "JR West, Nozomi 11 timetable and reservation exception",
+      "url": "https://timetable.jr-odekake.net/train-timetable/3431?date=20261226",
+      "license": "facts only",
+      "accessed": "2026-12-26"
     }
   ],
   "estimated": [
-    "Bogie center distance (17.60 m on 25.00 m mid cars = [-8.80, +8.80]; 17.375 m on 27.35 m lead cars = [-9.975, +7.400]): derived from N700S_J35_leaving_Shinagawa side elevation scaled by the known 1,023 mm lead-car window pitch (40.93 px/m) and 27.35 m body length -> rear overhang 3.70 m, front overhang 6.275 m (+/- 0.25 m); N700's 17.50 m was NOT substituted.",
-    "Ordinary door and wall scale estimated from Nagoya 008: 140 px opening, ~400 px from threshold to roof over a nominal 2.30 m. Floor 1.30 m, leaf 0.78 m, blue bands at 1.64..1.74 and 1.80..2.04 m. LED case 0.81 x 0.24 m.",
+    "Bogie spacing 17.50 m per production 0 series technical account. Lead rear bogie centre estimated 3.75 m from the coupling plane. Absolute offsets unverified.",
+    "Nominal floor 1.30 m, stripe heights estimated from Nagoya 008. Door widths from production account, both Car 11 leaves 1.01 m due to shared leaf width limit (only rear confirmed wide). LED case approx. 0.81 x 0.24 m.",
     "Cubic section loft X=5.40..13.675 m. J35 at 1280px: 1149px from nose to bellows / 27.35 m, cab glazing starts about 4 m behind the nose, lamps about 1.6 m. Shoulder shape and colour matched by eye to J27. No factory surface data.",
     "Pantograph contact height 5.00 m and acoustic noise barrier dimensions (5.80 m x 0.56 m): scaled from Wikimedia N700S pantograph photo and J2/J48 overhead views.",
     "Driving cab console layout: modelled from Mynavi 2018-03-10 photos (014-018) of the 9000-series confirmation test train; production J-formation differences unverified.",
-    "Nominal pitch plus 0.50 m per car for end fittings, provisional for this mesh only. Exterior fittings, seats and door locations are estimated from side and seat diagrams."
+    "27.35/25.00 m nominal lengths used as coupling pitches, including 0.25 m per coupled end outside 27.10/24.50 m shells. Exterior fittings and compartment positions estimated from photographs and seat maps."
   ],
   "attributions": [
     {
@@ -207,7 +219,7 @@
       "color": "ffffff",
       "metallic": 0.0,
       "roughness": 0.24,
-      "emission": 0.85,
+      "emission": 0,
       "texture": true
     },
     "end_led": {
@@ -349,13 +361,133 @@
       "metallic": 0.22,
       "roughness": 0.07,
       "alpha": 0.7
+    },
+    "end_led_2": {
+      "color": "ffffff",
+      "metallic": 0.0,
+      "roughness": 0.35,
+      "emission": 1.6,
+      "texture": true,
+      "flatSpecular": true
+    },
+    "end_led_3": {
+      "color": "ffffff",
+      "metallic": 0.0,
+      "roughness": 0.35,
+      "emission": 1.6,
+      "texture": true,
+      "flatSpecular": true
+    },
+    "end_led_4": {
+      "color": "ffffff",
+      "metallic": 0.0,
+      "roughness": 0.35,
+      "emission": 1.6,
+      "texture": true,
+      "flatSpecular": true
+    },
+    "end_led_5": {
+      "color": "ffffff",
+      "metallic": 0.0,
+      "roughness": 0.35,
+      "emission": 1.6,
+      "texture": true,
+      "flatSpecular": true
+    },
+    "end_led_6": {
+      "color": "ffffff",
+      "metallic": 0.0,
+      "roughness": 0.35,
+      "emission": 1.6,
+      "texture": true,
+      "flatSpecular": true
+    },
+    "end_led_7": {
+      "color": "ffffff",
+      "metallic": 0.0,
+      "roughness": 0.35,
+      "emission": 1.6,
+      "texture": true,
+      "flatSpecular": true
+    },
+    "end_led_8": {
+      "color": "ffffff",
+      "metallic": 0.0,
+      "roughness": 0.35,
+      "emission": 1.6,
+      "texture": true,
+      "flatSpecular": true
+    },
+    "end_led_9": {
+      "color": "ffffff",
+      "metallic": 0.0,
+      "roughness": 0.35,
+      "emission": 1.6,
+      "texture": true,
+      "flatSpecular": true
+    },
+    "end_led_10": {
+      "color": "ffffff",
+      "metallic": 0.0,
+      "roughness": 0.35,
+      "emission": 1.6,
+      "texture": true,
+      "flatSpecular": true
+    },
+    "end_led_11": {
+      "color": "ffffff",
+      "metallic": 0.0,
+      "roughness": 0.35,
+      "emission": 1.6,
+      "texture": true,
+      "flatSpecular": true
+    },
+    "end_led_12": {
+      "color": "ffffff",
+      "metallic": 0.0,
+      "roughness": 0.35,
+      "emission": 1.6,
+      "texture": true,
+      "flatSpecular": true
+    },
+    "end_led_13": {
+      "color": "ffffff",
+      "metallic": 0.0,
+      "roughness": 0.35,
+      "emission": 1.6,
+      "texture": true,
+      "flatSpecular": true
+    },
+    "end_led_14": {
+      "color": "ffffff",
+      "metallic": 0.0,
+      "roughness": 0.35,
+      "emission": 1.6,
+      "texture": true,
+      "flatSpecular": true
+    },
+    "end_led_15": {
+      "color": "ffffff",
+      "metallic": 0.0,
+      "roughness": 0.35,
+      "emission": 1.6,
+      "texture": true,
+      "flatSpecular": true
+    },
+    "end_led_16": {
+      "color": "ffffff",
+      "metallic": 0.0,
+      "roughness": 0.35,
+      "emission": 1.6,
+      "texture": true,
+      "flatSpecular": true
     }
   },
   "defaults": {
-    "couplingLength": 25.5,
+    "couplingLength": 25.0,
     "body": {
-      "rear": -13.675,
-      "front": 12.5,
+      "rear": -13.425,
+      "front": 12.25,
       "width": 3.36,
       "inset": -0.205,
       "wall": [1.24, 3.16],
@@ -420,10 +552,10 @@
       "frame": "painted",
       "trim": false,
       "floor": 1.3,
-      "leaf": 0.78,
+      "leaf": 0.71,
       "height": 1.83,
       "centerY": 2.225,
-      "opening": [0.39, 3.15, 1.3, 0.008],
+      "opening": [0.355, 3.15, 1.3, 0.008],
       "openingR": 0.09,
       "recess": 0.0,
       "skin": {
@@ -489,7 +621,7 @@
     },
     "bogies": {
       "type": "shinkansen",
-      "centers": [-8.8, 8.8],
+      "centers": [-8.75, 8.75],
       "wheelbase": 2.5,
       "wheel": 0.86,
       "gauge": 1.435,
@@ -521,7 +653,7 @@
       "facing": 1
     },
     "audit": {
-      "length": 25.0,
+      "length": 24.5,
       "steel": false,
       "flange": 0.027,
       "widthTolerance": 0.002,
@@ -534,9 +666,9 @@
       "file": "lead-1.glb",
       "number": "743-27",
       "position": 1,
-      "couplingLength": 27.85,
+      "couplingLength": 27.35,
       "body": {
-        "rear": -13.675,
+        "rear": -13.425,
         "front": 5.4
       },
       "nose": {
@@ -556,7 +688,7 @@
         "sill": "inox"
       },
       "bogies": {
-        "centers": [-9.975, 7.4],
+        "centers": [-9.925, 7.575],
         "motors": false
       },
       "doors": {
@@ -643,101 +775,101 @@
       "sides": {
         "L": [
           {
-            "from": -13.675,
-            "to": -11.04,
+            "from": -13.425,
+            "to": -11.005,
             "panes": []
           },
           {
-            "from": -10.26,
-            "to": 3.63,
+            "from": -10.295,
+            "to": 3.665,
             "panes": [
               {
                 "x": -9.776,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -8.753,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -7.73,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -6.707,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -5.684,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -4.661,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -3.638,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -2.615,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -1.592,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -0.569,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 0.454,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 1.477,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 2.5,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
@@ -745,7 +877,7 @@
             ]
           },
           {
-            "from": 4.41,
+            "from": 4.375,
             "to": 5.4,
             "panes": [
               {
@@ -768,17 +900,18 @@
           1.477, 2.5
         ],
         "deckModule": {
-          "from": -13.5,
+          "from": -13.31,
           "to": -11.15,
           "accessible": false
-        }
+        },
+        "screen": "end_led"
       },
       "audit": {
-        "length": 27.35,
+        "length": 27.1,
         "steel": false,
         "flange": 0.027,
         "widthTolerance": 0.002,
-        "clear": [[[-13.42, 1.34, -0.1], [3.1, 3.1, 0.32]]],
+        "clear": [[[-13.25, 1.34, -0.1], [3.1, 3.1, 0.32]]],
         "glazing": [[-9.776, 2.4], [-3.638, 2.4], [2.5, 2.4]],
         "screens": [
           {
@@ -804,8 +937,8 @@
     },
     "ordinary-2": {
       "body": {
-        "rear": -12.5,
-        "front": 12.5
+        "rear": -12.25,
+        "front": 12.25
       },
       "file": "ordinary-2.glb",
       "position": 2,
@@ -817,150 +950,150 @@
       "sides": {
         "L": [
           {
-            "from": -12.5,
-            "to": -12.01,
+            "from": -12.25,
+            "to": -11.975,
             "panes": []
           },
           {
-            "from": -11.23,
-            "to": 11.23,
+            "from": -11.265,
+            "to": 11.265,
             "panes": [
               {
                 "x": -9.88,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -8.84,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -7.8,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -6.76,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -5.72,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -4.68,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -3.64,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -2.6,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -1.56,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -0.52,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 0.52,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 1.56,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 2.6,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 3.64,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 4.68,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 5.72,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 6.76,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 7.8,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 8.84,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 9.88,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
@@ -968,8 +1101,8 @@
             ]
           },
           {
-            "from": 12.01,
-            "to": 12.5,
+            "from": 11.975,
+            "to": 12.25,
             "panes": []
           }
         ],
@@ -982,14 +1115,15 @@
           4.68, 5.72, 6.76, 7.8, 8.84, 9.88
         ],
         "cabin": [-10.4, 10.43],
-        "facing": 1
+        "facing": 1,
+        "screen": "end_led_2"
       },
       "audit": {
-        "length": 25.0,
+        "length": 24.5,
         "steel": false,
         "flange": 0.027,
         "widthTolerance": 0.002,
-        "clear": [[[-12.23, 1.34, -0.1], [12.23, 3.1, 0.32]]],
+        "clear": [[[-12.08, 1.34, -0.1], [12.08, 3.1, 0.32]]],
         "glazing": [[-9.88, 2.4], [0.52, 2.4], [9.88, 2.4]]
       },
       "decals": [
@@ -1072,8 +1206,8 @@
     },
     "ordinary-3": {
       "body": {
-        "rear": -12.5,
-        "front": 12.5
+        "rear": -12.25,
+        "front": 12.25
       },
       "file": "ordinary-3.glb",
       "position": 3,
@@ -1085,129 +1219,129 @@
       "sides": {
         "L": [
           {
-            "from": -12.5,
-            "to": -9.39,
+            "from": -12.25,
+            "to": -9.355,
             "panes": []
           },
           {
-            "from": -8.61,
-            "to": 10.51,
+            "from": -8.645,
+            "to": 10.545,
             "panes": [
               {
                 "x": -7.91,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -6.87,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -5.83,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -4.79,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -3.75,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -2.71,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -1.67,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -0.63,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 0.41,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 1.45,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 2.49,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 3.53,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 4.57,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 5.61,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 6.65,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 7.69,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 8.73,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
@@ -1215,8 +1349,8 @@
             ]
           },
           {
-            "from": 11.29,
-            "to": 12.5,
+            "from": 11.255,
+            "to": 12.25,
             "panes": []
           }
         ],
@@ -1231,19 +1365,20 @@
         "cabin": [-8.43, 9.28],
         "facing": 1,
         "deckModule": {
-          "from": -12.35,
+          "from": -12.135,
           "to": -9.5,
           "accessible": false,
           "equipOnly": false
         },
-        "service": [[11.44, 12.4]]
+        "service": [[11.44, 12.135]],
+        "screen": "end_led_3"
       },
       "audit": {
-        "length": 25.0,
+        "length": 24.5,
         "steel": false,
         "flange": 0.027,
         "widthTolerance": 0.002,
-        "clear": [[[-12.23, 1.34, -0.1], [12.23, 3.1, 0.32]]],
+        "clear": [[[-12.08, 1.34, -0.1], [12.08, 3.1, 0.32]]],
         "glazing": [[-7.91, 2.4], [0.41, 2.4], [8.73, 2.4]]
       },
       "decals": [
@@ -1326,8 +1461,8 @@
     },
     "ordinary-4": {
       "body": {
-        "rear": -12.5,
-        "front": 12.5
+        "rear": -12.25,
+        "front": 12.25
       },
       "file": "ordinary-4.glb",
       "position": 4,
@@ -1339,150 +1474,150 @@
       "sides": {
         "L": [
           {
-            "from": -12.5,
-            "to": -12.01,
+            "from": -12.25,
+            "to": -11.975,
             "panes": []
           },
           {
-            "from": -11.23,
-            "to": 11.23,
+            "from": -11.265,
+            "to": 11.265,
             "panes": [
               {
                 "x": -9.88,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -8.84,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -7.8,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -6.76,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -5.72,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -4.68,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -3.64,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -2.6,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -1.56,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -0.52,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 0.52,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 1.56,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 2.6,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 3.64,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 4.68,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 5.72,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 6.76,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 7.8,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 8.84,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 9.88,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
@@ -1490,8 +1625,8 @@
             ]
           },
           {
-            "from": 12.01,
-            "to": 12.5,
+            "from": 11.975,
+            "to": 12.25,
             "panes": []
           }
         ],
@@ -1504,14 +1639,15 @@
           4.68, 5.72, 6.76, 7.8, 8.84, 9.88
         ],
         "cabin": [-10.4, 10.43],
-        "facing": 1
+        "facing": 1,
+        "screen": "end_led_4"
       },
       "audit": {
-        "length": 25.0,
+        "length": 24.5,
         "steel": false,
         "flange": 0.027,
         "widthTolerance": 0.002,
-        "clear": [[[-12.23, 1.34, -0.1], [12.23, 3.1, 0.32]]],
+        "clear": [[[-12.08, 1.34, -0.1], [12.08, 3.1, 0.32]]],
         "glazing": [[-9.88, 2.4], [0.52, 2.4], [9.88, 2.4]]
       },
       "decals": [
@@ -1594,8 +1730,8 @@
     },
     "pantograph-5": {
       "body": {
-        "rear": -12.5,
-        "front": 12.5
+        "rear": -12.25,
+        "front": 12.25
       },
       "file": "pantograph-5.glb",
       "position": 5,
@@ -1607,136 +1743,136 @@
       "sides": {
         "L": [
           {
-            "from": -12.5,
-            "to": -9.39,
+            "from": -12.25,
+            "to": -9.355,
             "panes": []
           },
           {
-            "from": -8.61,
-            "to": 11.26,
+            "from": -8.645,
+            "to": 11.295,
             "panes": [
               {
                 "x": -7.94,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -6.9,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -5.86,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -4.82,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -3.78,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -2.74,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -1.7,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -0.66,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 0.38,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 1.42,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 2.46,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 3.5,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 4.54,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 5.58,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 6.62,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 7.66,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 8.7,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 9.74,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
@@ -1744,8 +1880,8 @@
             ]
           },
           {
-            "from": 12.04,
-            "to": 12.5,
+            "from": 12.005,
+            "to": 12.25,
             "panes": []
           }
         ],
@@ -1760,18 +1896,19 @@
         "cabin": [-8.46, 10.29],
         "facing": 1,
         "deckModule": {
-          "from": -12.35,
+          "from": -12.135,
           "to": -9.5,
           "accessible": false,
           "equipOnly": false
-        }
+        },
+        "screen": "end_led_5"
       },
       "audit": {
-        "length": 25.0,
+        "length": 24.5,
         "steel": false,
         "flange": 0.027,
         "widthTolerance": 0.002,
-        "clear": [[[-12.23, 1.34, -0.1], [12.23, 3.1, 0.32]]],
+        "clear": [[[-12.08, 1.34, -0.1], [12.08, 3.1, 0.32]]],
         "glazing": [[-7.94, 2.4], [1.42, 2.4], [9.74, 2.4]],
         "contactHeight": 5.0
       },
@@ -1863,8 +2000,8 @@
     },
     "ordinary-6": {
       "body": {
-        "rear": -12.5,
-        "front": 12.5
+        "rear": -12.25,
+        "front": 12.25
       },
       "file": "ordinary-6.glb",
       "position": 6,
@@ -1876,150 +2013,150 @@
       "sides": {
         "L": [
           {
-            "from": -12.5,
-            "to": -12.01,
+            "from": -12.25,
+            "to": -11.975,
             "panes": []
           },
           {
-            "from": -11.23,
-            "to": 11.23,
+            "from": -11.265,
+            "to": 11.265,
             "panes": [
               {
                 "x": -9.88,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -8.84,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -7.8,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -6.76,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -5.72,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -4.68,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -3.64,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -2.6,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -1.56,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -0.52,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 0.52,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 1.56,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 2.6,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 3.64,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 4.68,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 5.72,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 6.76,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 7.8,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 8.84,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 9.88,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
@@ -2027,8 +2164,8 @@
             ]
           },
           {
-            "from": 12.01,
-            "to": 12.5,
+            "from": 11.975,
+            "to": 12.25,
             "panes": []
           }
         ],
@@ -2041,14 +2178,15 @@
           4.68, 5.72, 6.76, 7.8, 8.84, 9.88
         ],
         "cabin": [-10.4, 10.43],
-        "facing": 1
+        "facing": 1,
+        "screen": "end_led_6"
       },
       "audit": {
-        "length": 25.0,
+        "length": 24.5,
         "steel": false,
         "flange": 0.027,
         "widthTolerance": 0.002,
-        "clear": [[[-12.23, 1.34, -0.1], [12.23, 3.1, 0.32]]],
+        "clear": [[[-12.08, 1.34, -0.1], [12.08, 3.1, 0.32]]],
         "glazing": [[-9.88, 2.4], [0.52, 2.4], [9.88, 2.4]]
       },
       "decals": [
@@ -2131,8 +2269,8 @@
     },
     "ordinary-7": {
       "body": {
-        "rear": -12.5,
-        "front": 12.5
+        "rear": -12.25,
+        "front": 12.25
       },
       "file": "ordinary-7.glb",
       "position": 7,
@@ -2144,115 +2282,115 @@
       "sides": {
         "L": [
           {
-            "from": -12.5,
-            "to": -6.29,
+            "from": -12.25,
+            "to": -6.255,
             "panes": []
           },
           {
-            "from": -5.51,
-            "to": 11.21,
+            "from": -5.545,
+            "to": 11.245,
             "panes": [
               {
                 "x": -4.82,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -3.78,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -2.74,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -1.7,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -0.66,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 0.38,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 1.42,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 2.46,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 3.5,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 4.54,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 5.58,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 6.62,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 7.66,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 8.7,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 9.74,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
@@ -2260,8 +2398,8 @@
             ]
           },
           {
-            "from": 11.99,
-            "to": 12.5,
+            "from": 11.955,
+            "to": 12.25,
             "panes": []
           }
         ],
@@ -2275,20 +2413,21 @@
         "cabin": [-5.34, 10.29],
         "facing": 1,
         "deckModule": {
-          "from": -12.35,
+          "from": -12.135,
           "to": -9.5,
           "accessible": false,
           "equipOnly": false
         },
         "workRows": [5, 6, 7, 8, 9],
-        "service": [[-9.43, -6.5]]
+        "service": [[-9.43, -6.5]],
+        "screen": "end_led_7"
       },
       "audit": {
-        "length": 25.0,
+        "length": 24.5,
         "steel": false,
         "flange": 0.027,
         "widthTolerance": 0.002,
-        "clear": [[[-12.23, 1.34, -0.1], [12.23, 3.1, 0.32]]],
+        "clear": [[[-12.08, 1.34, -0.1], [12.08, 3.1, 0.32]]],
         "glazing": [[-4.82, 2.4], [2.46, 2.4], [9.74, 2.4]]
       },
       "decals": [
@@ -2371,8 +2510,8 @@
     },
     "green-8": {
       "body": {
-        "rear": -12.5,
-        "front": 12.5
+        "rear": -12.25,
+        "front": 12.25
       },
       "file": "green-8.glb",
       "position": 8,
@@ -2384,129 +2523,129 @@
       "sides": {
         "L": [
           {
-            "from": -12.5,
-            "to": -11.99,
+            "from": -12.25,
+            "to": -11.955,
             "panes": []
           },
           {
-            "from": -11.21,
-            "to": 12.5,
+            "from": -11.245,
+            "to": 12.25,
             "panes": [
               {
                 "x": -9.25,
-                "w": 0.78,
+                "w": 0.64,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -8.09,
-                "w": 0.78,
+                "w": 0.64,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -6.93,
-                "w": 0.78,
+                "w": 0.64,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -5.77,
-                "w": 0.78,
+                "w": 0.64,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -4.61,
-                "w": 0.78,
+                "w": 0.64,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -3.45,
-                "w": 0.78,
+                "w": 0.64,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -2.29,
-                "w": 0.78,
+                "w": 0.64,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -1.13,
-                "w": 0.78,
+                "w": 0.64,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 0.03,
-                "w": 0.78,
+                "w": 0.64,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 1.19,
-                "w": 0.78,
+                "w": 0.64,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 2.35,
-                "w": 0.78,
+                "w": 0.64,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 3.51,
-                "w": 0.78,
+                "w": 0.64,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 4.67,
-                "w": 0.78,
+                "w": 0.64,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 5.83,
-                "w": 0.78,
+                "w": 0.64,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 6.99,
-                "w": 0.78,
+                "w": 0.64,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 8.15,
-                "w": 0.78,
+                "w": 0.64,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 9.31,
-                "w": 0.78,
+                "w": 0.64,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
@@ -2526,17 +2665,18 @@
         "facing": 1,
         "deckModule": {
           "from": 10.22,
-          "to": 12.35,
+          "to": 12.135,
           "accessible": false,
           "equipOnly": true
-        }
+        },
+        "screen": "end_led_8"
       },
       "audit": {
-        "length": 25.0,
+        "length": 24.5,
         "steel": false,
         "flange": 0.027,
         "widthTolerance": 0.002,
-        "clear": [[[-12.24, 1.34, -0.26], [12.24, 3.1, 0.26]]],
+        "clear": [[[-12.08, 1.34, -0.26], [12.08, 3.1, 0.26]]],
         "glazing": [[-9.25, 2.4], [0.03, 2.4], [9.31, 2.4]]
       },
       "decals": [
@@ -2587,8 +2727,8 @@
     },
     "green-9": {
       "body": {
-        "rear": -12.5,
-        "front": 12.5
+        "rear": -12.25,
+        "front": 12.25
       },
       "file": "green-9.glb",
       "position": 9,
@@ -2600,122 +2740,122 @@
       "sides": {
         "L": [
           {
-            "from": -12.5,
-            "to": -9.39,
+            "from": -12.25,
+            "to": -9.355,
             "panes": []
           },
           {
-            "from": -8.61,
-            "to": 12.5,
+            "from": -8.645,
+            "to": 12.25,
             "panes": [
               {
                 "x": -7.86,
-                "w": 0.78,
+                "w": 0.64,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -6.7,
-                "w": 0.78,
+                "w": 0.64,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -5.54,
-                "w": 0.78,
+                "w": 0.64,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -4.38,
-                "w": 0.78,
+                "w": 0.64,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -3.22,
-                "w": 0.78,
+                "w": 0.64,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -2.06,
-                "w": 0.78,
+                "w": 0.64,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -0.9,
-                "w": 0.78,
+                "w": 0.64,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 0.26,
-                "w": 0.78,
+                "w": 0.64,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 1.42,
-                "w": 0.78,
+                "w": 0.64,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 2.58,
-                "w": 0.78,
+                "w": 0.64,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 3.74,
-                "w": 0.78,
+                "w": 0.64,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 4.9,
-                "w": 0.78,
+                "w": 0.64,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 6.06,
-                "w": 0.78,
+                "w": 0.64,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 7.22,
-                "w": 0.78,
+                "w": 0.64,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 8.38,
-                "w": 0.78,
+                "w": 0.64,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 9.54,
-                "w": 0.78,
+                "w": 0.64,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
@@ -2734,19 +2874,20 @@
         "cabin": [-8.38, 10.09],
         "facing": 1,
         "deckModule": {
-          "from": -12.35,
+          "from": -12.135,
           "to": -9.5,
           "accessible": false,
           "equipOnly": false
         },
-        "service": [[10.32, 12.38]]
+        "service": [[10.32, 12.135]],
+        "screen": "end_led_9"
       },
       "audit": {
-        "length": 25.0,
+        "length": 24.5,
         "steel": false,
         "flange": 0.027,
         "widthTolerance": 0.002,
-        "clear": [[[-12.24, 1.34, -0.26], [12.24, 3.1, 0.26]]],
+        "clear": [[[-12.08, 1.34, -0.26], [12.08, 3.1, 0.26]]],
         "glazing": [[-7.86, 2.4], [1.42, 2.4], [9.54, 2.4]]
       },
       "decals": [
@@ -2797,8 +2938,8 @@
     },
     "green-10": {
       "body": {
-        "rear": -12.5,
-        "front": 12.5
+        "rear": -12.25,
+        "front": 12.25
       },
       "file": "green-10.glb",
       "position": 10,
@@ -2810,124 +2951,124 @@
       "sides": {
         "L": [
           {
-            "from": -12.5,
-            "to": 11.21,
+            "from": -12.25,
+            "to": 11.245,
             "panes": [
               {
                 "x": -9.15,
-                "w": 0.78,
+                "w": 0.64,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -7.99,
-                "w": 0.78,
+                "w": 0.64,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -6.83,
-                "w": 0.78,
+                "w": 0.64,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -5.67,
-                "w": 0.78,
+                "w": 0.64,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -4.51,
-                "w": 0.78,
+                "w": 0.64,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -3.35,
-                "w": 0.78,
+                "w": 0.64,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -2.19,
-                "w": 0.78,
+                "w": 0.64,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -1.03,
-                "w": 0.78,
+                "w": 0.64,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 0.13,
-                "w": 0.78,
+                "w": 0.64,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 1.29,
-                "w": 0.78,
+                "w": 0.64,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 2.45,
-                "w": 0.78,
+                "w": 0.64,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 3.61,
-                "w": 0.78,
+                "w": 0.64,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 4.77,
-                "w": 0.78,
+                "w": 0.64,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 5.93,
-                "w": 0.78,
+                "w": 0.64,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 7.09,
-                "w": 0.78,
+                "w": 0.64,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 8.25,
-                "w": 0.78,
+                "w": 0.64,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 9.41,
-                "w": 0.78,
+                "w": 0.64,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
@@ -2935,8 +3076,8 @@
             ]
           },
           {
-            "from": 11.99,
-            "to": 12.5,
+            "from": 11.955,
+            "to": 12.25,
             "panes": []
           }
         ],
@@ -2951,18 +3092,19 @@
         "cabin": [-9.67, 9.96],
         "facing": 1,
         "deckModule": {
-          "from": -12.35,
+          "from": -12.135,
           "to": -10.12,
           "accessible": false,
           "equipOnly": true
-        }
+        },
+        "screen": "end_led_10"
       },
       "audit": {
-        "length": 25.0,
+        "length": 24.5,
         "steel": false,
         "flange": 0.027,
         "widthTolerance": 0.002,
-        "clear": [[[-12.24, 1.34, -0.26], [12.24, 3.1, 0.26]]],
+        "clear": [[[-12.08, 1.34, -0.26], [12.08, 3.1, 0.26]]],
         "glazing": [[-9.15, 2.4], [0.13, 2.4], [9.41, 2.4]]
       },
       "decals": [
@@ -3013,8 +3155,8 @@
     },
     "accessible-11": {
       "body": {
-        "rear": -12.5,
-        "front": 12.5
+        "rear": -12.25,
+        "front": 12.25
       },
       "file": "accessible-11.glb",
       "position": 11,
@@ -3022,8 +3164,8 @@
       "doors": {
         "x": [8.95, -9.25],
         "slide": [1, -1],
-        "leaf": 1.0,
-        "opening": [0.5, 3.15, 1.3, 0.008],
+        "leaf": 1.01,
+        "opening": [0.505, 3.15, 1.3, 0.008],
         "sill": {
           "w": 1.02
         },
@@ -3034,101 +3176,101 @@
       "sides": {
         "L": [
           {
-            "from": -12.5,
-            "to": -9.75,
+            "from": -12.25,
+            "to": -9.755,
             "panes": []
           },
           {
-            "from": -8.75,
-            "to": 8.45,
+            "from": -8.745,
+            "to": 8.445,
             "panes": [
               {
                 "x": -5.55,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -4.51,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -3.47,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -2.43,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -1.39,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -0.35,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 0.69,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 1.73,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 2.77,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 3.81,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 4.85,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 5.89,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 6.93,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
@@ -3136,8 +3278,8 @@
             ]
           },
           {
-            "from": 9.45,
-            "to": 12.5,
+            "from": 9.455,
+            "to": 12.25,
             "panes": []
           }
         ],
@@ -3151,21 +3293,22 @@
         "cabin": [-6.07, 7.48],
         "facing": 1,
         "deckModule": {
-          "from": -12.35,
+          "from": -12.135,
           "to": -9.91,
           "accessible": true,
           "equipOnly": false
         },
         "wheelchairRows": [0, 1, 2],
         "accessible": true,
-        "service": [[-8.58, -6.43], [9.6, 12.35]]
+        "service": [[-8.58, -6.43], [9.6, 12.135]],
+        "screen": "end_led_11"
       },
       "audit": {
-        "length": 25.0,
+        "length": 24.5,
         "steel": false,
         "flange": 0.027,
         "widthTolerance": 0.002,
-        "clear": [[[-12.23, 1.34, -0.1], [12.23, 3.1, 0.32]]],
+        "clear": [[[-12.08, 1.34, -0.1], [12.08, 3.1, 0.32]]],
         "glazing": [[-5.55, 2.4], [0.69, 2.4], [6.93, 2.4]]
       },
       "decals": [
@@ -3266,8 +3409,8 @@
     },
     "pantograph-12": {
       "body": {
-        "rear": -12.5,
-        "front": 12.5
+        "rear": -12.25,
+        "front": 12.25
       },
       "file": "pantograph-12.glb",
       "position": 12,
@@ -3279,150 +3422,150 @@
       "sides": {
         "L": [
           {
-            "from": -12.5,
-            "to": -12.01,
+            "from": -12.25,
+            "to": -11.975,
             "panes": []
           },
           {
-            "from": -11.23,
-            "to": 11.23,
+            "from": -11.265,
+            "to": 11.265,
             "panes": [
               {
                 "x": -9.88,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -8.84,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -7.8,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -6.76,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -5.72,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -4.68,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -3.64,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -2.6,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -1.56,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -0.52,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 0.52,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 1.56,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 2.6,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 3.64,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 4.68,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 5.72,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 6.76,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 7.8,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 8.84,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 9.88,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
@@ -3430,8 +3573,8 @@
             ]
           },
           {
-            "from": 12.01,
-            "to": 12.5,
+            "from": 11.975,
+            "to": 12.25,
             "panes": []
           }
         ],
@@ -3444,14 +3587,15 @@
           4.68, 5.72, 6.76, 7.8, 8.84, 9.88
         ],
         "cabin": [-10.4, 10.43],
-        "facing": 1
+        "facing": 1,
+        "screen": "end_led_12"
       },
       "audit": {
-        "length": 25.0,
+        "length": 24.5,
         "steel": false,
         "flange": 0.027,
         "widthTolerance": 0.002,
-        "clear": [[[-12.23, 1.34, -0.1], [12.23, 3.1, 0.32]]],
+        "clear": [[[-12.08, 1.34, -0.1], [12.08, 3.1, 0.32]]],
         "glazing": [[-9.88, 2.4], [0.52, 2.4], [9.88, 2.4]],
         "contactHeight": 5.0
       },
@@ -3543,8 +3687,8 @@
     },
     "ordinary-13": {
       "body": {
-        "rear": -12.5,
-        "front": 12.5
+        "rear": -12.25,
+        "front": 12.25
       },
       "file": "ordinary-13.glb",
       "position": 13,
@@ -3556,136 +3700,136 @@
       "sides": {
         "L": [
           {
-            "from": -12.5,
-            "to": -9.39,
+            "from": -12.25,
+            "to": -9.355,
             "panes": []
           },
           {
-            "from": -8.61,
-            "to": 11.26,
+            "from": -8.645,
+            "to": 11.295,
             "panes": [
               {
                 "x": -7.94,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -6.9,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -5.86,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -4.82,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -3.78,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -2.74,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -1.7,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -0.66,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 0.38,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 1.42,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 2.46,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 3.5,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 4.54,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 5.58,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 6.62,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 7.66,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 8.7,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 9.74,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
@@ -3693,8 +3837,8 @@
             ]
           },
           {
-            "from": 12.04,
-            "to": 12.5,
+            "from": 12.005,
+            "to": 12.25,
             "panes": []
           }
         ],
@@ -3709,18 +3853,19 @@
         "cabin": [-8.46, 10.29],
         "facing": 1,
         "deckModule": {
-          "from": -12.35,
+          "from": -12.135,
           "to": -9.5,
           "accessible": false,
           "equipOnly": false
-        }
+        },
+        "screen": "end_led_13"
       },
       "audit": {
-        "length": 25.0,
+        "length": 24.5,
         "steel": false,
         "flange": 0.027,
         "widthTolerance": 0.002,
-        "clear": [[[-12.23, 1.34, -0.1], [12.23, 3.1, 0.32]]],
+        "clear": [[[-12.08, 1.34, -0.1], [12.08, 3.1, 0.32]]],
         "glazing": [[-7.94, 2.4], [1.42, 2.4], [9.74, 2.4]]
       },
       "decals": [
@@ -3803,8 +3948,8 @@
     },
     "ordinary-14": {
       "body": {
-        "rear": -12.5,
-        "front": 12.5
+        "rear": -12.25,
+        "front": 12.25
       },
       "file": "ordinary-14.glb",
       "position": 14,
@@ -3816,150 +3961,150 @@
       "sides": {
         "L": [
           {
-            "from": -12.5,
-            "to": -12.01,
+            "from": -12.25,
+            "to": -11.975,
             "panes": []
           },
           {
-            "from": -11.23,
-            "to": 11.23,
+            "from": -11.265,
+            "to": 11.265,
             "panes": [
               {
                 "x": -9.88,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -8.84,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -7.8,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -6.76,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -5.72,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -4.68,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -3.64,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -2.6,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -1.56,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -0.52,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 0.52,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 1.56,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 2.6,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 3.64,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 4.68,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 5.72,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 6.76,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 7.8,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 8.84,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 9.88,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
@@ -3967,8 +4112,8 @@
             ]
           },
           {
-            "from": 12.01,
-            "to": 12.5,
+            "from": 11.975,
+            "to": 12.25,
             "panes": []
           }
         ],
@@ -3981,14 +4126,15 @@
           4.68, 5.72, 6.76, 7.8, 8.84, 9.88
         ],
         "cabin": [-10.4, 10.43],
-        "facing": 1
+        "facing": 1,
+        "screen": "end_led_14"
       },
       "audit": {
-        "length": 25.0,
+        "length": 24.5,
         "steel": false,
         "flange": 0.027,
         "widthTolerance": 0.002,
-        "clear": [[[-12.23, 1.34, -0.1], [12.23, 3.1, 0.32]]],
+        "clear": [[[-12.08, 1.34, -0.1], [12.08, 3.1, 0.32]]],
         "glazing": [[-9.88, 2.4], [0.52, 2.4], [9.88, 2.4]]
       },
       "decals": [
@@ -4071,8 +4217,8 @@
     },
     "ordinary-15": {
       "body": {
-        "rear": -12.5,
-        "front": 12.5
+        "rear": -12.25,
+        "front": 12.25
       },
       "file": "ordinary-15.glb",
       "position": 15,
@@ -4084,122 +4230,122 @@
       "sides": {
         "L": [
           {
-            "from": -12.5,
-            "to": -9.39,
+            "from": -12.25,
+            "to": -9.355,
             "panes": []
           },
           {
-            "from": -8.61,
-            "to": 9.47,
+            "from": -8.645,
+            "to": 9.505,
             "panes": [
               {
                 "x": -7.9,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -6.86,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -5.82,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -4.78,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -3.74,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -2.7,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -1.66,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": -0.62,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 0.42,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 1.46,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 2.5,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 3.54,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 4.58,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 5.62,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 6.66,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
                 "x": 7.7,
-                "w": 0.56,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
@@ -4207,8 +4353,8 @@
             ]
           },
           {
-            "from": 10.25,
-            "to": 12.5,
+            "from": 10.215,
+            "to": 12.25,
             "panes": []
           }
         ],
@@ -4223,19 +4369,20 @@
         "cabin": [-8.42, 8.25],
         "facing": 1,
         "deckModule": {
-          "from": -12.35,
+          "from": -12.135,
           "to": -9.5,
           "accessible": false,
           "equipOnly": false
         },
-        "service": [[10.45, 12.36]]
+        "service": [[10.45, 12.135]],
+        "screen": "end_led_15"
       },
       "audit": {
-        "length": 25.0,
+        "length": 24.5,
         "steel": false,
         "flange": 0.027,
         "widthTolerance": 0.002,
-        "clear": [[[-12.23, 1.34, -0.1], [12.23, 3.1, 0.32]]],
+        "clear": [[[-12.08, 1.34, -0.1], [12.08, 3.1, 0.32]]],
         "glazing": [[-7.9, 2.4], [0.42, 2.4], [7.7, 2.4]]
       },
       "decals": [
@@ -4320,9 +4467,9 @@
       "file": "lead-16.glb",
       "number": "744-27",
       "position": 16,
-      "couplingLength": 27.85,
+      "couplingLength": 27.35,
       "body": {
-        "rear": -13.675,
+        "rear": -13.425,
         "front": 5.4
       },
       "nose": {
@@ -4342,11 +4489,11 @@
         "sill": "inox"
       },
       "bogies": {
-        "centers": [-9.975, 7.4],
+        "centers": [-9.925, 7.575],
         "motors": false
       },
       "doors": {
-        "x": [4.165, -13.16],
+        "x": [4.165, -12.955],
         "slide": [-1, 1]
       },
       "sideSign": [
@@ -4366,8 +4513,8 @@
         },
         {
           "x": {
-            "L": [-11.6],
-            "R": [-11.6]
+            "L": [-11.395],
+            "R": [-11.395]
           },
           "node": "sign_dest_side_rear_",
           "material": "side_led",
@@ -4399,7 +4546,7 @@
           "material": "decals"
         },
         {
-          "x": -12.51,
+          "x": -12.305,
           "y": 2.995,
           "z": 1.479,
           "w": 0.228,
@@ -4408,7 +4555,7 @@
           "material": "decals"
         },
         {
-          "x": -12.51,
+          "x": -12.305,
           "y": 2.71,
           "z": 1.479,
           "w": 0.138,
@@ -4429,115 +4576,115 @@
       "sides": {
         "L": [
           {
-            "from": -13.675,
-            "to": -13.55,
+            "from": -13.425,
+            "to": -13.31,
             "panes": []
           },
           {
-            "from": -12.77,
-            "to": 3.775,
+            "from": -12.6,
+            "to": 3.81,
             "panes": [
               {
-                "x": -11.66,
-                "w": 0.56,
+                "x": -11.58,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
-                "x": -10.637,
-                "w": 0.56,
+                "x": -10.557,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
-                "x": -9.614,
-                "w": 0.56,
+                "x": -9.534,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
-                "x": -8.591,
-                "w": 0.56,
+                "x": -8.511,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
-                "x": -7.568,
-                "w": 0.56,
+                "x": -7.488,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
-                "x": -6.545,
-                "w": 0.56,
+                "x": -6.465,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
-                "x": -5.522,
-                "w": 0.56,
+                "x": -5.442,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
-                "x": -4.499,
-                "w": 0.56,
+                "x": -4.419,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
-                "x": -3.476,
-                "w": 0.56,
+                "x": -3.396,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
-                "x": -2.453,
-                "w": 0.56,
+                "x": -2.373,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
-                "x": -1.43,
-                "w": 0.56,
+                "x": -1.35,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
-                "x": -0.407,
-                "w": 0.56,
+                "x": -0.327,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
-                "x": 0.616,
-                "w": 0.56,
+                "x": 0.696,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
-                "x": 1.639,
-                "w": 0.56,
+                "x": 1.719,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
               },
               {
-                "x": 2.662,
-                "w": 0.56,
+                "x": 2.742,
+                "w": 0.5,
                 "y": 2.4,
                 "h": 0.59,
                 "r": 0.165
@@ -4545,7 +4692,7 @@
             ]
           },
           {
-            "from": 4.555,
+            "from": 4.52,
             "to": 5.4,
             "panes": [
               {
@@ -4564,19 +4711,20 @@
       "saloon": {
         "class": "ordinary",
         "rowXs": [
-          -11.66, -10.637, -9.614, -8.591, -7.568, -6.545, -5.522, -4.499, -3.476, -2.453, -1.43,
-          -0.407, 0.616, 1.639, 2.662
+          -11.58, -10.557, -9.534, -8.511, -7.488, -6.465, -5.442, -4.419, -3.396, -2.373, -1.35,
+          -0.327, 0.696, 1.719, 2.742
         ],
-        "cabin": [-12.18, 3.212],
-        "facing": -1
+        "cabin": [-12.1, 3.292],
+        "facing": -1,
+        "screen": "end_led_16"
       },
       "audit": {
-        "length": 27.35,
+        "length": 27.1,
         "steel": false,
         "flange": 0.027,
         "widthTolerance": 0.002,
-        "clear": [[[-13.42, 1.34, -0.32], [3.1, 3.1, 0.1]]],
-        "glazing": [[-11.66, 2.4], [-4.499, 2.4], [2.662, 2.4]],
+        "clear": [[[-13.25, 1.34, -0.32], [3.1, 3.1, 0.1]]],
+        "glazing": [[-11.58, 2.4], [-4.419, 2.4], [2.742, 2.4]],
         "screens": [
           {
             "node": "cab_mfd_left",
