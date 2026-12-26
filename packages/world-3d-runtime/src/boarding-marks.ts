@@ -53,6 +53,8 @@ export function planBoardingDoors(options: {
   readonly carPitchM: number;
   /** Door centres from the middle of a car, front to back or back to front. */
   readonly doorCentersM: readonly number[];
+  /** Also doors abreast of the stairs, where nobody can queue; left out when absent. */
+  readonly besideStairs?: boolean;
 }): BoardingDoor[] {
   const doors: BoardingDoor[] = [];
   const fromFront = [...options.doorCentersM].sort((a, b) => b - a);
@@ -76,7 +78,7 @@ export function planBoardingDoors(options: {
           const chainageM = track === own ? middle + x : abreast(own, p.x, p.z);
           const at = run.bays.findIndex((b) => Math.abs(b.chainageM - chainageM) <= 6);
           const bay = run.bays[at];
-          if (bay && at !== run.stairBay) {
+          if (bay && (options.besideStairs || at !== run.stairBay)) {
             doors.push({ run, bay, chainageM, ownEdge: track === own, car, door: k + 1 });
           }
         });
@@ -91,9 +93,27 @@ function drawMark(
   c: CanvasRenderingContext2D,
   mark: { readonly car: number; readonly door: number; readonly priority: boolean },
   service: AlignmentService,
+  plateOnly: boolean,
 ): void {
   const s = CELL_PX;
   c.clearRect(0, 0, s, s);
+  if (plateOnly) {
+    // Subways name car and door on a small plate; how long trains are goes without saying there.
+    c.fillStyle = '#2b2e31';
+    c.beginPath();
+    c.roundRect(28, 6, s - 56, 84, 8);
+    c.fill();
+    c.fillStyle = '#f7f5ee';
+    c.textAlign = 'center';
+    c.textBaseline = 'middle';
+    c.font = `700 50px ${SIGN_FONT}`;
+    c.fillText(`${mark.car}`, 72, 48, 60);
+    c.fillText(`${mark.door}`, 168, 48, 60);
+    c.font = `700 22px ${SIGN_FONT}`;
+    c.fillText('号車', 112, 58, 44);
+    c.fillText('ドア', 206, 58, 40);
+    return;
+  }
   c.fillStyle = '#e9e6dc';
   for (const x of [8, s / 2 - 5, s - 18]) {
     c.fillRect(x, 118, 10, s - 122);
@@ -144,6 +164,8 @@ export class BoardingMarks {
     readonly doors: readonly BoardingDoor[];
     readonly services: ReadonlyMap<string, AlignmentService>;
     readonly doorsPerCar: number;
+    /** Only the plate with car and door, without queue lines, feet and train length. */
+    readonly plateOnly?: boolean;
     readonly frame: (door: BoardingDoor) => THREE.Matrix4;
     readonly registry: GpuResourceRegistry;
     readonly anisotropy: number;
@@ -176,6 +198,7 @@ export class BoardingMarks {
             priority: door === options.doorsPerCar,
           },
           service,
+          options.plateOnly ?? false,
         );
         c.restore();
       }

@@ -1,19 +1,13 @@
 import {
   type UndergroundModuleKey,
   type UndergroundOpening,
-  type UndergroundSection,
   undergroundPlatformKit,
-  undergroundProfile,
 } from '@senkiro/rail-3d-assets';
 import {
   DEFAULT_CONSIST_LAYOUT,
-  GeometryBuffers,
   type SmoothTrack,
   type StationExplorerSocket,
   type SunOccluder,
-  type SweepStation,
-  sweepProfile,
-  sweepStations,
   type WalkableSurface,
 } from '@senkiro/world-3d-motion';
 import type { DualLayerLampSource, StationCanopyProbeAnchor } from '@senkiro/world-3d-renderer';
@@ -29,6 +23,7 @@ import {
   contentKey,
   FIVE_COLOR_BOARDING_LAMPS,
   FOUR_COLOR_BOARDING_LAMPS,
+  GuideSign,
   housingMeshes,
   type PlatformDoorSink,
   type PlatformDoorState,
@@ -41,25 +36,22 @@ import {
   syncStationFacilities,
 } from './boards/index.ts';
 import { createSignFaceMaterial, hangerMeshes } from './boards/name-sign.ts';
-import {
-  disposeTemplateGeometry,
-  type MergedPart,
-  mergeByMaterial,
-  requireNode,
-  trackParts,
-} from './glb-kit.ts';
+import { disposeTemplateGeometry, mergeByMaterial, requireNode, trackParts } from './glb-kit.ts';
 import { whenSignFontReady } from './led-surface.ts';
 import {
   BAY_PITCH_M,
-  PLATFORM_EDGE_M,
   PLATFORM_HEIGHT_M,
   type PlatformBay,
   type PlatformRun,
   type StationStopPlan,
 } from './platform-plan.ts';
-import { type InstancePart, ProximityInstances } from './proximity-instances.ts';
-import type { AlignmentService, UndergroundStationStyle } from './rail-alignment.ts';
-import { DETAIL_LAYER, MIRROR_CLASS, MIRROR_LAYER } from './reflection-buffers.ts';
+import { ProximityInstances } from './proximity-instances.ts';
+import type {
+  AlignmentService,
+  UndergroundScreenDoorKind,
+  UndergroundStationStyle,
+} from './rail-alignment.ts';
+import { DETAIL_LAYER } from './reflection-buffers.ts';
 import { type BoardContent, boardContent } from './signage.ts';
 import type {
   StairApproachZone,
@@ -67,11 +59,39 @@ import type {
   StationLayerOptions,
   TrackApproach,
 } from './station-layer.ts';
+import {
+  interpolateBay,
+  type PlatformPlace,
+  planUnderground,
+  platformExtent,
+  type UndergroundPlan,
+} from './underground-plan.ts';
+import {
+  bayFrameOf,
+  bayShiftM,
+  buildUndergroundStructure,
+  modulesFor,
+  placeColumns,
+  type StructureContext,
+  trackFrame,
+} from './underground-structure.ts';
 import { applyWorldLighting } from './world-lighting.ts';
 
-const ZERO_ORIGIN = new THREE.Vector3(0, 0, 0);
+export { scaleSweptUvs } from './underground-structure.ts';
+
 const FIXTURE_M = 160;
-const STRUCTURE_M = 900;
+const VENDING_DEPTH_M = 0.72;
+/** Name signs on the wall across the track: spacing, upper edge over the rail, face of the wall. */
+const WALL_SIGN_PITCH_M = 30;
+const WALL_SIGN_TOP_M = 2.52;
+const WALL_FACE_M = 2.33;
+const CEILING_M = 3.05;
+/** Height of the hanger rails above the platform; signs of all layouts are hung from there. */
+const HANGER_M = 3.5895;
+/** The kit's fence stands this far from the end of a platform. */
+const END_FENCE_M = 2.4;
+/** Nobody stands closer to the edge than the back of the screen doors. */
+const PSD_DEPTH_M = 0.55;
 const TUNNEL_LAMP_INTENSITY = 2.4;
 const PLATFORM_LAMP_INTENSITY = 4.2;
 
@@ -92,26 +112,24 @@ interface UndergroundBoard {
   readonly places: readonly THREE.Matrix4[];
 }
 
-interface AnimatedPsdUnit {
-  readonly doorL: THREE.Object3D;
-  readonly doorR: THREE.Object3D;
-  readonly restLX: number;
-  readonly restRX: number;
-  readonly strokeLX: number;
-  readonly strokeRX: number;
-}
-
 interface PsdTemplates {
   readonly unit: THREE.Object3D;
   readonly filler: THREE.Object3D;
   readonly key: 'psd-half' | 'psd-full';
 }
 
-/** Platform screen door bank animated via the shared `PlatformDoorSink` contract. */
+/** One leaf of every door in a bank, and how far it slides. */
+export interface PsdLeaf {
+  readonly mesh: THREE.InstancedMesh;
+  readonly strokeX: number;
+}
+
+/** The screen doors of one platform face, moved together through the `PlatformDoorSink` contract. */
 export class UndergroundPsdBank implements PlatformDoorSink {
   readonly trackId: string;
   readonly anchorId: string;
-  readonly #units: readonly AnimatedPsdUnit[];
+  readonly #units: readonly THREE.Matrix4[];
+  readonly #leaves: readonly PsdLeaf[];
   #lastProgress = -1;
   #lastState: PlatformDoorState = {
     status: 'closed',
@@ -120,10 +138,17 @@ export class UndergroundPsdBank implements PlatformDoorSink {
     syncedTrainId: null,
   };
 
-  constructor(trackId: string, anchorId: string, units: readonly AnimatedPsdUnit[]) {
+  constructor(
+    trackId: string,
+    anchorId: string,
+    units: readonly THREE.Matrix4[],
+    leaves: readonly PsdLeaf[],
+  ) {
     this.trackId = trackId;
     this.anchorId = anchorId;
     this.#units = units;
+    this.#leaves = leaves;
+    this.#slide(0);
   }
 
   get state(): PlatformDoorState {
@@ -136,129 +161,22 @@ export class UndergroundPsdBank implements PlatformDoorSink {
 
   applyDoorState(state: PlatformDoorState): void {
     this.#lastState = state;
-    const p = state.installed === true ? Math.max(0, Math.min(1, state.progress)) : 0;
-    if (Math.abs(p - this.#lastProgress) < 1e-4) {
+    this.#slide(state.installed === true ? Math.max(0, Math.min(1, state.progress)) : 0);
+  }
+
+  #slide(progress: number): void {
+    if (Math.abs(progress - this.#lastProgress) < 1e-4) {
       return;
     }
-    this.#lastProgress = p;
-    for (const unit of this.#units) {
-      unit.doorL.position.x = unit.restLX + unit.strokeLX * p;
-      unit.doorR.position.x = unit.restRX + unit.strokeRX * p;
-      unit.doorL.updateMatrix();
-      unit.doorR.updateMatrix();
+    this.#lastProgress = progress;
+    const m = new THREE.Matrix4();
+    for (const { mesh, strokeX } of this.#leaves) {
+      const slide = new THREE.Matrix4().makeTranslation(strokeX * progress, 0, 0);
+      this.#units.forEach((unit, i) => {
+        mesh.setMatrixAt(i, m.multiplyMatrices(unit, slide));
+      });
+      mesh.instanceMatrix.needsUpdate = true;
     }
-  }
-}
-
-/** Smoothly interpolates `edgeM` and `widthM` along a platform run. */
-function interpolateBay(
-  bays: readonly PlatformBay[],
-  s: number,
-): { readonly edgeM: number; readonly widthM: number } {
-  const first = bays[0] as PlatformBay;
-  const last = bays.at(-1) as PlatformBay;
-  if (s <= first.chainageM) {
-    return { edgeM: first.edgeM, widthM: first.widthM };
-  }
-  if (s >= last.chainageM) {
-    return { edgeM: last.edgeM, widthM: last.widthM };
-  }
-  for (let i = 0; i < bays.length - 1; i += 1) {
-    const a = bays[i] as PlatformBay;
-    const b = bays[i + 1] as PlatformBay;
-    if (s <= b.chainageM) {
-      const span = b.chainageM - a.chainageM;
-      const t = span > 1e-5 ? (s - a.chainageM) / span : 0;
-      return {
-        edgeM: a.edgeM + (b.edgeM - a.edgeM) * t,
-        widthM: a.widthM + (b.widthM - a.widthM) * t,
-      };
-    }
-  }
-  return { edgeM: last.edgeM, widthM: last.widthM };
-}
-
-/**
- * Constructs `SweepStation[]` for `frame: 'platform'` (platform centreline, Y = railTop + 1.1 m,
- * zero cant) or `frame: 'back'` (side-platform back wall, Y = railTop + 1.1 m, zero cant).
- */
-export function buildUndergroundFrameStations(
-  track: SmoothTrack,
-  run: PlatformRun,
-  fromM: number,
-  toM: number,
-  frame: 'platform' | 'back',
-): SweepStation[] {
-  const base = sweepStations(track, fromM, toM, ZERO_ORIGIN, null);
-  const sign = run.side === 'left' ? 1 : -1;
-  return base.map((st) => {
-    const { edgeM, widthM } = interpolateBay(run.bays, st.chainageM);
-    // In smooth-track, right vector (rx, rz) = (-lx, -lz); left vector is (-rx, -rz).
-    const lx = -st.rx;
-    const lz = -st.rz;
-    const lateral = frame === 'platform' ? sign * (edgeM + widthM / 2) : sign * (edgeM + widthM);
-    return {
-      chainageM: st.chainageM,
-      x: st.x + lx * lateral,
-      y: st.y + PLATFORM_HEIGHT_M,
-      z: st.z + lz * lateral,
-      rx: st.rx,
-      rz: st.rz,
-      cantRad: 0,
-    };
-  });
-}
-
-/**
- * Constructs `SweepStation[]` along the opposite rail edge of an island platform when only one
- * track drives the platform run (or for mirrored fixed-edge components).
- */
-function buildOppositeEdgeStations(
-  track: SmoothTrack,
-  run: PlatformRun,
-  fromM: number,
-  toM: number,
-): SweepStation[] {
-  const base = sweepStations(track, fromM, toM, ZERO_ORIGIN, null);
-  const sign = run.side === 'left' ? 1 : -1;
-  return base.map((st) => {
-    const { edgeM, widthM } = interpolateBay(run.bays, st.chainageM);
-    const lx = -st.rx;
-    const lz = -st.rz;
-    // Track centre on the opposite side of the island platform.
-    const lateral = sign * (edgeM + widthM + PLATFORM_EDGE_M);
-    return {
-      chainageM: st.chainageM,
-      x: st.x + lx * lateral,
-      y: st.y,
-      z: st.z + lz * lateral,
-      rx: st.rx,
-      rz: st.rz,
-      cantRad: 0,
-    };
-  });
-}
-
-/** Scales raw metre UVs `[acrossM, alongM]` by `1 / textureRepeatM` in place. */
-export function scaleSweptUvs(
-  buffers: GeometryBuffers,
-  startVertex: number,
-  textureRepeatM: readonly number[] | null,
-): void {
-  if (!textureRepeatM || textureRepeatM.length < 2) {
-    return;
-  }
-  const across = textureRepeatM[0] as number;
-  const along = textureRepeatM[1] as number;
-  if (!(across > 0) || !(along > 0)) {
-    return;
-  }
-  const invAcross = 1 / across;
-  const invAlong = 1 / along;
-  for (let v = startVertex; v < buffers.vertexCount; v += 1) {
-    const idx = v * 2;
-    buffers.uvs[idx] = (buffers.uvs[idx] as number) * invAcross;
-    buffers.uvs[idx + 1] = (buffers.uvs[idx + 1] as number) * invAlong;
   }
 }
 
@@ -274,61 +192,32 @@ export function insideUndergroundOpening(
   return x >= opening.fromX && x <= opening.toX && Math.abs(z) <= opening.halfWidthM;
 }
 
-/** Platform bay local frame: X along track, Y up, Z right (no Z stretch). */
-function bayFrame(track: SmoothTrack, run: PlatformRun, bay: PlatformBay): THREE.Matrix4 {
-  const p = track.sample(bay.chainageM);
-  const k = (run.side === 'left' ? 1 : -1) * (bay.edgeM + bay.widthM / 2);
-  const t = new THREE.Vector3(p.tx, p.ty, p.tz).normalize();
-  const right = new THREE.Vector3(-p.lx, 0, -p.lz);
-  const up = new THREE.Vector3().crossVectors(right, t).normalize();
-  const m = new THREE.Matrix4().makeBasis(t, up, right);
-  m.setPosition(p.x + p.lx * k, p.y + PLATFORM_HEIGHT_M, p.z + p.lz * k);
-  return m;
-}
-
-/** Track-edge frame for PSDs and edge parts (`origin: 'platform-edge'`, track towards `+Z`). */
+/** Frame of the platform edge for screen doors: Y up from the surface, +Z towards the track. */
 function edgeFrame(
   track: SmoothTrack,
   run: PlatformRun,
   chainageM: number,
-  edgeM: number,
+  ownEdge: boolean,
 ): THREE.Matrix4 {
+  const { edgeM, widthM } = interpolateBay(run.bays, chainageM);
   const p = track.sample(chainageM);
-  const t = new THREE.Vector3(p.tx, p.ty, p.tz).normalize();
-  const left = new THREE.Vector3(p.lx, 0, p.lz);
-  const right = new THREE.Vector3(-p.lx, 0, -p.lz);
-  const up = new THREE.Vector3().crossVectors(right, t).normalize();
-  // When platform is on the left, track lies towards +right (+Z of PSD).
-  // When platform is on the right, rotate 180° about Y so +Z points towards +left (the track).
-  const m =
-    run.side === 'left'
-      ? new THREE.Matrix4().makeBasis(t, up, right)
-      : new THREE.Matrix4().makeBasis(t.clone().negate(), up, left);
   const sign = run.side === 'left' ? 1 : -1;
-  m.setPosition(p.x + p.lx * sign * edgeM, p.y + PLATFORM_HEIGHT_M, p.z + p.lz * sign * edgeM);
-  return m;
+  const x = new THREE.Vector3(p.tx, p.ty, p.tz).normalize();
+  const z = new THREE.Vector3(-p.lx, 0, -p.lz);
+  // The run's own track lies right of a platform on its left; the far edge faces the other way.
+  if ((run.side === 'left') !== ownEdge) {
+    x.negate();
+    z.negate();
+  }
+  const k = sign * (ownEdge ? edgeM : edgeM + widthM);
+  return new THREE.Matrix4()
+    .makeBasis(x, new THREE.Vector3().crossVectors(z, x).normalize(), z)
+    .setPosition(p.x + p.lx * k, p.y + PLATFORM_HEIGHT_M, p.z + p.lz * k);
 }
 
-/** Track-centred frame at rail top (`origin: 'rail-top'`), mirroring if trackside wall swaps side. */
-function trackFrame(track: SmoothTrack, chainageM: number, flip = false): THREE.Matrix4 {
-  const p = track.sample(chainageM);
-  const t = new THREE.Vector3(p.tx, p.ty, p.tz).normalize();
-  const right = new THREE.Vector3(-p.lx, 0, -p.lz);
-  const up = new THREE.Vector3().crossVectors(right, t).normalize();
-  const m = flip
-    ? new THREE.Matrix4().makeBasis(t.clone().negate(), up, right.clone().negate())
-    : new THREE.Matrix4().makeBasis(t, up, right);
-  m.setPosition(p.x, p.y, p.z);
-  return m;
-}
-
-function isDescendantOfAny(
-  node: THREE.Object3D,
-  root: THREE.Object3D,
-  names: ReadonlySet<string>,
-): boolean {
-  for (let n: THREE.Object3D | null = node; n && n !== root; n = n.parent) {
-    if (names.has(n.name)) {
+function isWithin(node: THREE.Object3D, name: string): boolean {
+  for (let n: THREE.Object3D | null = node; n; n = n.parent) {
+    if (n.name === name) {
       return true;
     }
   }
@@ -364,10 +253,9 @@ function disposeDuplicateMaterial(material: THREE.Material): void {
 }
 
 /**
- * Continuous curved underground station & tunnel assembler built on `p4-station-kit/underground`
- * and `@senkiro/world-3d-motion`'s `sweepProfile`, with deduplicated `mat_ug_*` materials,
- * non-perforated stair floor, ceiling opening skipping, V3-W4 SSR floor reflection (without
- * elevated canopy tube reflections), operator-specific boards/signs, and `PlatformDoorSink` PSDs.
+ * Underground stations and the tunnels between them, from the `p4-station-kit/underground` pack.
+ * `buildUndergroundStructure` lays out what is built; this layer adds what is mounted in it: boards,
+ * signs, screen doors, clocks and machines, and keeps them running.
  */
 export class UndergroundStationLayer implements StationLayerLike {
   readonly group = new THREE.Group();
@@ -392,8 +280,11 @@ export class UndergroundStationLayer implements StationLayerLike {
   readonly #signMaterials: THREE.MeshStandardMaterial[] = [];
   readonly #nameSignPlaces = new Map<string, THREE.Matrix4>();
   readonly #detail: { readonly object: THREE.Object3D; readonly maxM: number }[] = [];
-  readonly #interiorLights: THREE.PointLight[] = [];
-  #psdTemplates: PsdTemplates | null = null;
+  readonly #guideSigns: GuideSign[] = [];
+  readonly #places = new Map<PlatformRun, PlatformPlace>();
+  /** The corridor as built, also for whoever needs to know where its walls are. */
+  readonly plan: UndergroundPlan;
+  readonly #psdTemplates = new Map<PsdTemplates['key'], PsdTemplates>();
   #marks: BoardingMarks | null = null;
   #elapsedS = 0;
 
@@ -405,30 +296,42 @@ export class UndergroundStationLayer implements StationLayerLike {
       screenDoors: options.style?.screenDoors ?? 'half',
       tunnelKind: options.style?.tunnelKind ?? 'circle',
       accentColorHex: options.style?.accentColorHex ?? '#c92a2a',
+      surfaceColors: options.style?.surfaceColors ?? {},
+      screenDoorLeafHex: options.style?.screenDoorLeafHex ?? '',
       kitVersion: options.style?.kitVersion ?? undergroundPlatformKit.version,
     };
     this.group.name = 'senk-underground-stations';
+    this.plan = planUnderground(options.runs, options.tracks, this.#style.tunnelKind);
+    for (const station of this.plan.stations) {
+      for (const place of station.platforms) {
+        this.#places.set(place.run, place);
+      }
+    }
     const walkable: WalkableSurface[] = [];
     const sockets: StationExplorerSocket[] = [];
     const stairZones: StairApproachZone[] = [];
     const anchors: StationCanopyProbeAnchor[] = [];
     const stairFootprint = undergroundPlatformKit.openings['island-stair'].footprint;
     for (const run of options.runs) {
-      const track = this.#track(run);
+      const last = run.bays.length - 1;
       run.bays.forEach((bay, i) => {
-        const frame = bayFrame(track, run, bay);
-        const m = frame.elements;
+        // Behind the fence at either end only staff may go.
+        const cut = i === 0 || i === last ? END_FENCE_M + 0.3 : 0;
+        const middle = this.#middleFrame(run, bay, i === last ? -cut / 2 : cut / 2);
+        const m = middle.elements;
+        const fromEdge = this.#screenDoors(run) === 'none' ? 0.15 : PSD_DEPTH_M;
         walkable.push({
           id: `${run.platformId}:${i}`,
           centerX: m[12],
           centerZ: m[14],
           axisX: m[0],
           axisZ: m[2],
-          halfLength: BAY_PITCH_M / 2 + 0.05,
-          halfWidth: bay.widthM / 2 - 0.15,
+          halfLength: (BAY_PITCH_M - cut) / 2 + 0.05,
+          halfWidth: bay.widthM / 2 - fromEdge,
           heightY: m[13],
         });
-        if (i === run.stairBay) {
+        const frame = this.#bay(run, bay);
+        if (i === run.stairBay && this.#kind(run) === 'island') {
           const fromX = stairFootprint?.fromX ?? -4.95;
           const innerCenter = new THREE.Vector3(fromX + 2.2, 0, 0).applyMatrix4(frame);
           const mouthPosition = new THREE.Vector3(fromX, 0, 0).applyMatrix4(frame);
@@ -447,7 +350,7 @@ export class UndergroundStationLayer implements StationLayerLike {
         }
       });
       const middle = run.bays[run.bays.length >> 1] as PlatformBay;
-      const c = bayFrame(track, run, middle).elements;
+      const c = this.#middleFrame(run, middle).elements;
       anchors.push({
         id: `${run.anchorId}:${run.platformId}`,
         centerScene: [c[12], c[13] + 2.2, c[14]],
@@ -473,6 +376,30 @@ export class UndergroundStationLayer implements StationLayerLike {
 
   #track(run: PlatformRun): SmoothTrack {
     return this.#o.tracks.get(run.trackId) as SmoothTrack;
+  }
+
+  #kind(run: PlatformRun): PlatformPlace['kind'] {
+    return (this.#places.get(run) as PlatformPlace).kind;
+  }
+
+  #screenDoors(run: PlatformRun): UndergroundScreenDoorKind {
+    return run.screenDoors ?? this.#style.screenDoors;
+  }
+
+  /** Kit frame of a bay; the sockets of the kit are measured in it. */
+  #bay(run: PlatformRun, bay: PlatformBay): THREE.Matrix4 {
+    return bayFrameOf(this.plan, this.#places.get(run) as PlatformPlace, bay);
+  }
+
+  /** Middle of the platform: X along the run's track, Y up from the surface, Z to its right. */
+  #middleFrame(run: PlatformRun, bay: PlatformBay, alongM = 0): THREE.Matrix4 {
+    const p = this.#track(run).sample(bay.chainageM + alongM);
+    const k = (run.side === 'left' ? 1 : -1) * (bay.edgeM + bay.widthM / 2);
+    const x = new THREE.Vector3(p.tx, p.ty, p.tz).normalize();
+    const z = new THREE.Vector3(-p.lx, 0, -p.lz);
+    return new THREE.Matrix4()
+      .makeBasis(x, new THREE.Vector3().crossVectors(z, x).normalize(), z)
+      .setPosition(p.x + p.lx * k, p.y + PLATFORM_HEIGHT_M, p.z + p.lz * k);
   }
 
   #lit<T extends THREE.Material>(material: T): T {
@@ -514,6 +441,14 @@ export class UndergroundStationLayer implements StationLayerLike {
       if (name === undergroundPlatformKit.accentMaterial && std.color) {
         std.color.copy(accent);
       }
+      const painted = this.#style.surfaceColors[name];
+      if (painted && std.color) {
+        if (typeof painted === 'string') {
+          std.color.set(painted);
+        } else {
+          std.color.setRGB(...painted);
+        }
+      }
       if (lampNames.has(name) && std.emissive) {
         std.emissive.setHex(0xfff6e8);
         std.emissiveIntensity =
@@ -545,93 +480,83 @@ export class UndergroundStationLayer implements StationLayerLike {
     return fallback;
   }
 
+  /** Sliding panels are painted apart from the fixed ones on some lines. */
+  #leafMaterial(name: string): THREE.Material {
+    const { screenDoorLeafHex } = this.#style;
+    if (name !== 'mat_ug_psd_white' || !screenDoorLeafHex) {
+      return this.#materialByName(name);
+    }
+    const own = 'mat_ug_psd_leaf';
+    let leaf = this.#sharedMaterials.get(own);
+    if (!leaf) {
+      const painted = this.#lit((this.#materialByName(name) as THREE.MeshStandardMaterial).clone());
+      painted.name = own;
+      painted.color.set(screenDoorLeafHex);
+      this.#sharedMaterials.set(own, painted);
+      leaf = painted;
+    }
+    return leaf;
+  }
+
   async load(): Promise<void> {
     const { models } = this.#o;
-    const isIsland = this.#style.platformKind === 'island';
-    const bayKey: UndergroundModuleKey = isIsland ? 'island-bay' : 'side-bay';
-    const trackwayKey: UndergroundModuleKey = isIsland ? 'trackway-single' : 'trackway-double';
-    const tunnelKey: UndergroundModuleKey =
-      this.#style.tunnelKind === 'box' ? 'tunnel-box' : 'tunnel-circle';
-
-    const keysToLoad: UndergroundModuleKey[] = [
-      bayKey,
-      'island-end',
-      'island-stair',
-      'sign-hanger',
-      trackwayKey,
-      tunnelKey,
-    ];
-    if (this.#style.tunnelKind === 'circle') {
-      keysToLoad.push('portal-circle');
-    }
+    const doorKinds = new Set(this.#o.runs.map((run) => this.#screenDoors(run)));
+    const keys = modulesFor(this.plan);
     if (this.#style.columnVariant !== 'none') {
-      keysToLoad.push(this.#style.columnVariant);
+      keys.push(this.#style.columnVariant);
     }
-    if (this.#style.screenDoors === 'half') {
-      keysToLoad.push('psd-half', 'psd-half-filler');
-    } else if (this.#style.screenDoors === 'full') {
-      keysToLoad.push('psd-full', 'psd-full-filler');
+    for (const kind of ['half', 'full'] as const) {
+      if (doorKinds.has(kind)) {
+        keys.push(`psd-${kind}`, `psd-${kind}-filler`);
+      }
     }
-
-    const loadedKit = new Map<UndergroundModuleKey, THREE.Object3D>();
+    const modules = new Map<UndergroundModuleKey, THREE.Object3D>();
     const [kitRoots, clockRoot, vendingRoot, binsRoot] = await Promise.all([
-      Promise.all(keysToLoad.map((k) => models.load(this.#kitPath(k)))),
+      Promise.all(keys.map((k) => models.load(this.#kitPath(k)))),
       models.load('v2-shared/station-clock.glb'),
       models.load('v2-shared/vending-machine.glb'),
       models.load('v2-shared/trash-bins.glb'),
     ]);
-    keysToLoad.forEach((k, idx) => {
-      const root = kitRoots[idx] as THREE.Object3D;
+    keys.forEach((k, i) => {
+      const root = kitRoots[i] as THREE.Object3D;
       this.#deduplicateMaterials(root);
-      loadedKit.set(k, root);
+      modules.set(k, root);
     });
 
-    // 1. Continuous curved profile sweep for platform edges, paving, ceiling, trackway & tunnels.
-    this.#sweepPlatforms(bayKey);
-    this.#sweepTrackwaysAndTunnels(trackwayKey, tunnelKey);
-
-    // 2. Placed non-swept GLB details (`placedNodes`, hiding `sweptNodes`).
-    const bayRoot = loadedKit.get(bayKey) as THREE.Object3D;
-    const stairRoot = loadedKit.get('island-stair') as THREE.Object3D;
-    const endRoot = loadedKit.get('island-end') as THREE.Object3D;
-    this.#addPlacedBays(bayKey, bayRoot, stairRoot, endRoot);
-
-    const colKey = this.#style.columnVariant;
-    if (colKey !== 'none') {
-      const colRoot = loadedKit.get(colKey);
-      if (colRoot) {
-        this.#addColumns(bayKey, colRoot);
-      }
+    const structure: StructureContext = {
+      plan: this.plan,
+      modules,
+      registry: this.#o.registry,
+      materialOf: (name) => this.#materialByName(name),
+      group: this.group,
+      fields: this.#fields,
+    };
+    buildUndergroundStructure(structure);
+    const column =
+      this.#style.columnVariant === 'none' ? undefined : modules.get(this.#style.columnVariant);
+    if (column) {
+      placeColumns(structure, column, () => undefined);
     }
 
-    const portalRoot = loadedKit.get('portal-circle');
-    if (portalRoot) {
-      this.#addPortals(portalRoot);
-    }
-
-    // 3. Retain PSD templates for `addBoardingMarks()` once train door centers are known.
-    if (this.#style.screenDoors !== 'none') {
-      const psdKey = this.#style.screenDoors === 'full' ? 'psd-full' : 'psd-half';
-      const fillerKey = this.#style.screenDoors === 'full' ? 'psd-full-filler' : 'psd-half-filler';
-      const unit = loadedKit.get(psdKey);
-      const filler = loadedKit.get(fillerKey);
+    // Screen doors wait for `addBoardingMarks`: only then is it known where the train's doors are.
+    for (const key of ['psd-half', 'psd-full'] as const) {
+      const unit = modules.get(key);
+      const filler = modules.get(`${key}-filler`);
       if (unit && filler) {
-        this.#psdTemplates = {
+        this.#psdTemplates.set(key, {
           unit: this.#cloneTemplate(unit),
           filler: this.#cloneTemplate(filler),
-          key: psdKey,
-        };
+          key,
+        });
       }
     }
 
-    // 4. Operator departure boards, name signs, suspended guide signs, clocks, lamps & fixtures.
-    this.#addFixtures(bayKey, { vending: vendingRoot, bins: binsRoot });
-    this.#addBoards(bayKey);
-    this.#addBoardingLamps(bayKey);
-    this.#addClocks(bayKey, clockRoot);
-    this.#addNameSigns(bayKey);
-    this.#addGuideSigns(bayKey, loadedKit.get('sign-hanger') as THREE.Object3D);
-    this.#addInteriorLights();
+    this.#addFixtures({ vending: vendingRoot, bins: binsRoot });
+    this.#addBoards();
+    this.#addBoardingLamps();
+    this.#addClocks(clockRoot);
+    this.#addNameSigns();
+    this.#addGuideSigns();
 
     for (const root of [...kitRoots, clockRoot, vendingRoot, binsRoot]) {
       disposeTemplateGeometry(root);
@@ -652,441 +577,6 @@ export class UndergroundStationLayer implements StationLayerLike {
   }
 
   /**
-   * Sweeps all continuous underground platform sections along `SmoothTrack` using `sweepProfile`
-   * + `undergroundProfile`, respecting all three frames (`track`, `platform`, `back`), widening,
-   * UV repeat `[acrossM, alongM]`, non-perforated stair floor, ceiling opening skipping, and
-   * V3-W4 satin-floor SSR (never `reflectCanopyTubes`).
-   */
-  #sweepPlatforms(bayKey: UndergroundModuleKey): void {
-    const isIsland = bayKey === 'island-bay';
-    const nominalWidthM = isIsland
-      ? undergroundPlatformKit.islandWidthM
-      : undergroundPlatformKit.sideWidthM;
-    const baseSections = undergroundPlatformKit.sections.filter((s) => s.modules.includes(bayKey));
-    const stairCeilingSection = undergroundPlatformKit.sections.find(
-      (s) => s.id === 'ceiling-stair',
-    );
-    const stairCeilingOpening = undergroundPlatformKit.openings['island-stair'].ceiling;
-
-    for (const run of this.#o.runs) {
-      const track = this.#track(run);
-      const avgWidthM =
-        run.bays.reduce((sum, b) => sum + b.widthM, 0) / Math.max(1, run.bays.length);
-      const extraWidthM = Math.max(0, avgWidthM - nominalWidthM);
-      const stairBay = run.bays[run.stairBay];
-      const openFromM =
-        isIsland && stairBay && stairCeilingOpening
-          ? Math.max(run.fromM, stairBay.chainageM + stairCeilingOpening.fromX)
-          : run.toM;
-      const openToM =
-        isIsland && stairBay && stairCeilingOpening
-          ? Math.min(run.toM, stairBay.chainageM + stairCeilingOpening.toX)
-          : run.toM;
-
-      // Buckets keyed by `materialName|satin` so paving keeps its own SSR mirror mesh.
-      const buckets = new Map<
-        string,
-        {
-          readonly materialName: string;
-          readonly isPaving: boolean;
-          readonly buffers: GeometryBuffers;
-        }
-      >();
-      const bucketFor = (section: UndergroundSection) => {
-        const isPaving = section.node === 'paving' || section.node === 'edge_band';
-        const key = `${section.material}|${isPaving ? 1 : 0}`;
-        let entry = buckets.get(key);
-        if (!entry) {
-          entry = { materialName: section.material, isPaving, buffers: new GeometryBuffers() };
-          buckets.set(key, entry);
-        }
-        return entry.buffers;
-      };
-
-      const appendSpan = (
-        section: UndergroundSection,
-        stations: readonly SweepStation[],
-        mirror: boolean,
-      ) => {
-        if (stations.length < 2) {
-          return;
-        }
-        const profile = undergroundProfile(section, { extraWidthM, mirror });
-        const buffers = bucketFor(section);
-        const startVertex = buffers.vertexCount;
-        sweepProfile(stations, profile, section.closed, buffers);
-        scaleSweptUvs(buffers, startVertex, section.textureRepeatM);
-      };
-
-      // Full-length stations for track, opposite edge (island), and platform/back frames.
-      const primaryTrackStations = sweepStations(track, run.fromM, run.toM, ZERO_ORIGIN, null);
-      const oppositeTrackStations = isIsland
-        ? buildOppositeEdgeStations(track, run, run.fromM, run.toM)
-        : null;
-      const platformFrame = isIsland ? 'platform' : 'back';
-      const fullPlatformStations = buildUndergroundFrameStations(
-        track,
-        run,
-        run.fromM,
-        run.toM,
-        platformFrame,
-      );
-
-      // Ceiling intervals split cleanly around `openings['island-stair'].ceiling`.
-      const beforeOpen =
-        openFromM > run.fromM + 0.05
-          ? buildUndergroundFrameStations(track, run, run.fromM, openFromM, platformFrame)
-          : null;
-      const insideOpen =
-        openToM > openFromM + 0.05
-          ? buildUndergroundFrameStations(track, run, openFromM, openToM, platformFrame)
-          : null;
-      const afterOpen =
-        run.toM > openToM + 0.05
-          ? buildUndergroundFrameStations(track, run, openToM, run.toM, platformFrame)
-          : null;
-
-      for (const section of baseSections) {
-        if (section.frame === 'track') {
-          // Fixed edge distance: `mirror: false` when platform is on track's right, `true` on left.
-          const primaryMirror = run.side === 'left';
-          appendSpan(section, primaryTrackStations, primaryMirror);
-          if (oppositeTrackStations) {
-            appendSpan(section, oppositeTrackStations, !primaryMirror);
-          }
-          continue;
-        }
-
-        // `frame === 'platform'` or `frame === 'back'`.
-        const skipOverStair =
-          isIsland && (section.id === 'ceiling-inner' || section.id === 'ceiling-vault');
-        const mirrors: readonly boolean[] =
-          section.frame === 'back'
-            ? [run.side === 'right']
-            : section.bothSides
-              ? [false, true]
-              : [false];
-
-        for (const mirror of mirrors) {
-          if (skipOverStair && insideOpen) {
-            if (beforeOpen) {
-              appendSpan(section, beforeOpen, mirror);
-            }
-            if (afterOpen) {
-              appendSpan(section, afterOpen, mirror);
-            }
-          } else {
-            // Note: `paving` is NEVER cut for `island-stair` (`openings['island-stair'].floor === null`).
-            appendSpan(section, fullPlatformStations, mirror);
-          }
-        }
-      }
-
-      // Sweep trimmed `ceiling-stair` strips across the stair ceiling opening.
-      if (isIsland && stairCeilingSection && insideOpen) {
-        for (const mirror of stairCeilingSection.bothSides ? [false, true] : [false]) {
-          appendSpan(stairCeilingSection, insideOpen, mirror);
-        }
-      }
-
-      for (const { materialName, isPaving, buffers } of buckets.values()) {
-        if (buffers.vertexCount === 0) {
-          continue;
-        }
-        const geometry = this.#o.registry.trackGeometry(buffers.toGeometry());
-        const mesh = new THREE.Mesh(geometry, this.#materialByName(materialName));
-        mesh.name = `senk-ug-sweep-${materialName}`;
-        mesh.receiveShadow = true;
-        mesh.castShadow = !isPaving;
-        if (isPaving) {
-          const count = geometry.getAttribute('position').count;
-          geometry.setAttribute(
-            'aFacade',
-            new THREE.BufferAttribute(new Float32Array(count).fill(MIRROR_CLASS.satinFloor), 1),
-          );
-          mesh.layers.enable(MIRROR_LAYER);
-        }
-        this.group.add(mesh);
-      }
-    }
-  }
-
-  /**
-   * Sweeps continuous underground trackways beside every platform (`trackway-single` /
-   * `trackway-double`) and continuous tunnels (`tunnel-circle` / `tunnel-box`) between stations.
-   */
-  #sweepTrackwaysAndTunnels(
-    trackwayKey: UndergroundModuleKey,
-    tunnelKey: UndergroundModuleKey,
-  ): void {
-    const trackwaySections = undergroundPlatformKit.sections.filter((s) =>
-      s.modules.includes(trackwayKey),
-    );
-    const tunnelSections = undergroundPlatformKit.sections.filter((s) =>
-      s.modules.includes(tunnelKey),
-    );
-
-    const buckets = new Map<string, GeometryBuffers>();
-    const append = (
-      section: UndergroundSection,
-      stations: readonly SweepStation[],
-      mirror: boolean,
-    ) => {
-      if (stations.length < 2) {
-        return;
-      }
-      let buffers = buckets.get(section.material);
-      if (!buffers) {
-        buffers = new GeometryBuffers();
-        buckets.set(section.material, buffers);
-      }
-      const startVertex = buffers.vertexCount;
-      sweepProfile(stations, undergroundProfile(section, { mirror }), section.closed, buffers);
-      scaleSweptUvs(buffers, startVertex, section.textureRepeatM);
-    };
-
-    for (const [trackId, track] of this.#o.tracks) {
-      // Collect platform intervals along this track (including shared island faces).
-      const stationSpans: {
-        readonly fromM: number;
-        readonly toM: number;
-        readonly mirror: boolean;
-      }[] = [];
-      for (const run of this.#o.runs) {
-        if (run.trackId === trackId) {
-          stationSpans.push({
-            fromM: run.fromM,
-            toM: run.toM,
-            mirror: run.side === 'left',
-          });
-        } else if (run.shared?.trackId === trackId) {
-          // Locate opposite platform face along the shared track.
-          const firstBay = run.bays[0];
-          const lastBay = run.bays.at(-1);
-          if (firstBay && lastBay) {
-            const pA = this.#track(run).sample(firstBay.chainageM);
-            const pB = this.#track(run).sample(lastBay.chainageM);
-            const sA = nearestChainageOn(track, pA.x, pA.z);
-            const sB = nearestChainageOn(track, pB.x, pB.z);
-            const fromM = Math.max(0, Math.min(sA, sB) - BAY_PITCH_M / 2);
-            const toM = Math.min(track.lengthM, Math.max(sA, sB) + BAY_PITCH_M / 2);
-            const mid = track.sample((fromM + toM) / 2);
-            const platMid = this.#track(run).sample((run.fromM + run.toM) / 2);
-            const sign = run.side === 'left' ? 1 : -1;
-            const px = platMid.x + platMid.lx * sign * (PLATFORM_EDGE_M + 3.6);
-            const pz = platMid.z + platMid.lz * sign * (PLATFORM_EDGE_M + 3.6);
-            // Dot with track's right vector (-lx, -lz): > 0 means platform is on right (mirror=false).
-            const dotRight = (px - mid.x) * -mid.lx + (pz - mid.z) * -mid.lz;
-            stationSpans.push({ fromM, toM, mirror: dotRight < 0 });
-          }
-        }
-      }
-      stationSpans.sort((a, b) => a.fromM - b.fromM);
-
-      // Sweep station trackways inside each platform span.
-      for (const span of stationSpans) {
-        const stations = sweepStations(track, span.fromM, span.toM, ZERO_ORIGIN, null);
-        for (const section of trackwaySections) {
-          const mirrors = section.bothSides ? [false, true] : [span.mirror];
-          for (const mirror of mirrors) {
-            append(section, stations, mirror);
-          }
-        }
-      }
-
-      // Sweep tunnels on every gap outside station spans.
-      let cursor = 0;
-      const tunnelSpans: { readonly fromM: number; readonly toM: number }[] = [];
-      for (const span of stationSpans) {
-        if (span.fromM > cursor + 1) {
-          tunnelSpans.push({ fromM: cursor, toM: span.fromM });
-        }
-        cursor = Math.max(cursor, span.toM);
-      }
-      if (track.lengthM > cursor + 1) {
-        tunnelSpans.push({ fromM: cursor, toM: track.lengthM });
-      }
-      for (const span of tunnelSpans) {
-        const stations = sweepStations(track, span.fromM, span.toM, ZERO_ORIGIN, null);
-        for (const section of tunnelSections) {
-          const mirrors = section.bothSides ? [false, true] : [false];
-          for (const mirror of mirrors) {
-            append(section, stations, mirror);
-          }
-        }
-      }
-    }
-
-    for (const [materialName, buffers] of buckets) {
-      if (buffers.vertexCount === 0) {
-        continue;
-      }
-      const geometry = this.#o.registry.trackGeometry(buffers.toGeometry());
-      const mesh = new THREE.Mesh(geometry, this.#materialByName(materialName));
-      mesh.name = `senk-ug-tunnel-${materialName}`;
-      mesh.receiveShadow = true;
-      this.group.add(mesh);
-    }
-  }
-
-  /**
-   * Places non-swept GLB detail nodes (`placedNodes`) per bay while hiding `module.sweptNodes`
-   * so straight segments never overlap the continuous curve sweep.
-   */
-  #addPlacedBays(
-    bayKey: UndergroundModuleKey,
-    bayRoot: THREE.Object3D,
-    stairRoot: THREE.Object3D,
-    endRoot: THREE.Object3D,
-  ): void {
-    const build = (
-      key: UndergroundModuleKey,
-      root: THREE.Object3D,
-      name: string,
-      pick: (run: PlatformRun, i: number) => boolean,
-      rotateEnd = false,
-    ) => {
-      const hidden = new Set(undergroundPlatformKit.modules[key].sweptNodes);
-      const parts = mergeByMaterial(root, {
-        include: (n) => n === root || !isDescendantOfAny(n, root, hidden),
-      });
-      if (parts.length === 0) {
-        return;
-      }
-      trackParts(parts, this.#o.registry);
-      const instParts: InstancePart[] = parts.map((p: MergedPart) => ({
-        geometry: p.geometry,
-        material: this.#materialByName(p.materialName),
-        maxDistanceM: STRUCTURE_M,
-        castShadow: false,
-      }));
-      const field = new ProximityInstances(name, instParts, this.#o.registry, 4);
-      for (const run of this.#o.runs) {
-        const track = this.#track(run);
-        const matrices: THREE.Matrix4[] = [];
-        run.bays.forEach((b, i) => {
-          if (!pick(run, i)) {
-            return;
-          }
-          const m = bayFrame(track, run, b);
-          if (rotateEnd && i === 0) {
-            m.multiply(new THREE.Matrix4().makeRotationY(Math.PI));
-          }
-          matrices.push(m);
-        });
-        if (matrices.length > 0) {
-          field.set(String(run.platformId), matrices);
-        }
-      }
-      this.#fields.push(field);
-      this.group.add(field.group);
-    };
-
-    const isIsland = bayKey === 'island-bay';
-    build(
-      bayKey,
-      bayRoot,
-      'senk-ug-bays',
-      (run, i) => i !== run.stairBay && (!isIsland || (i !== 0 && i !== run.bays.length - 1)),
-    );
-    if (isIsland) {
-      build('island-stair', stairRoot, 'senk-ug-stairs', (run, i) => i === run.stairBay);
-      build(
-        'island-end',
-        endRoot,
-        'senk-ug-ends',
-        (run, i) => i !== run.stairBay && (i === 0 || i === run.bays.length - 1),
-        true,
-      );
-    }
-  }
-
-  /** Places platform columns at `socket_column_*`, respecting `island-stair` footprint clearance. */
-  #addColumns(bayKey: UndergroundModuleKey, columnRoot: THREE.Object3D): void {
-    const parts = mergeByMaterial(columnRoot);
-    if (parts.length === 0) {
-      return;
-    }
-    trackParts(parts, this.#o.registry);
-    const field = new ProximityInstances(
-      'senk-ug-columns',
-      parts.map((p) => ({
-        geometry: p.geometry,
-        material: this.#materialByName(p.materialName),
-        maxDistanceM: FIXTURE_M,
-        layer: DETAIL_LAYER,
-      })),
-      this.#o.registry,
-      8,
-    );
-    const sockets = undergroundPlatformKit.modules[bayKey].sockets;
-    const colSocketKeys = Object.keys(sockets).filter(
-      (k) => k.startsWith('socket_column_centre_') || k.startsWith('socket_column_'),
-    );
-    const centreSockets = colSocketKeys.filter((k) => k.startsWith('socket_column_centre_'));
-    const chosenKeys = centreSockets.length > 0 ? centreSockets : colSocketKeys.slice(0, 2);
-    const footprint = undergroundPlatformKit.openings['island-stair'].footprint;
-
-    for (const run of this.#o.runs) {
-      const track = this.#track(run);
-      const matrices: THREE.Matrix4[] = [];
-      run.bays.forEach((bay, i) => {
-        if (i === 0 || i === run.bays.length - 1) {
-          return;
-        }
-        const base = bayFrame(track, run, bay);
-        for (const key of chosenKeys) {
-          const at = sockets[key]?.at;
-          if (!at || at.length < 3) {
-            continue;
-          }
-          const lx = at[0] as number;
-          const ly = at[1] as number;
-          const lz = at[2] as number;
-          if (i === run.stairBay && insideUndergroundOpening(footprint, lx, lz)) {
-            continue;
-          }
-          matrices.push(base.clone().multiply(new THREE.Matrix4().makeTranslation(lx, ly, lz)));
-        }
-      });
-      if (matrices.length > 0) {
-        field.set(String(run.platformId), matrices);
-      }
-    }
-    this.#fields.push(field);
-    this.group.add(field.group);
-  }
-
-  /** Places circular shield tunnel portal walls at both ends of every underground station. */
-  #addPortals(portalRoot: THREE.Object3D): void {
-    const parts = mergeByMaterial(portalRoot);
-    if (parts.length === 0) {
-      return;
-    }
-    trackParts(parts, this.#o.registry);
-    const field = new ProximityInstances(
-      'senk-ug-portals',
-      parts.map((p) => ({
-        geometry: p.geometry,
-        material: this.#materialByName(p.materialName),
-        maxDistanceM: STRUCTURE_M,
-      })),
-      this.#o.registry,
-      4,
-    );
-    for (const run of this.#o.runs) {
-      const track = this.#track(run);
-      const matrices: THREE.Matrix4[] = [
-        trackFrame(track, run.fromM, true),
-        trackFrame(track, run.toM, false),
-      ];
-      field.set(String(run.platformId), matrices);
-    }
-    this.#fields.push(field);
-    this.group.add(field.group);
-  }
-
-  /**
    * Places boarding marks and animated platform screen doors (`psd-half` / `psd-full` + fillers)
    * aligned to `planBoardingDoors`, wiring each platform's PSD bank to `PlatformDoorSink`.
    */
@@ -1094,31 +584,34 @@ export class UndergroundStationLayer implements StationLayerLike {
     readonly stops: ReadonlyMap<string, readonly StationStopPlan[]>;
     readonly doorCentersM: readonly number[];
     readonly anisotropy: number;
+    readonly carPitchM?: number;
   }): void {
     const { runs, tracks, services, registry } = this.#o;
-    const rawDoors = planBoardingDoors({
+    const allDoors = planBoardingDoors({
       runs,
       tracks,
       services,
       stops: options.stops,
-      carPitchM: DEFAULT_CONSIST_LAYOUT.couplerPitchM,
+      carPitchM: options.carPitchM ?? DEFAULT_CONSIST_LAYOUT.couplerPitchM,
       doorCentersM: options.doorCentersM,
+      besideStairs: true,
     });
+    // Beside the stairs there is a screen door, but no room to queue.
     const stairFootprint = undergroundPlatformKit.openings['island-stair'].footprint;
-    const doors = rawDoors.filter((d) => {
+    const doors = allDoors.filter((d) => {
       const stair = d.run.bays[d.run.stairBay];
-      if (!stair) {
-        return true;
-      }
-      const dx = d.chainageM - stair.chainageM;
-      return !insideUndergroundOpening(stairFootprint, dx, 0);
+      return (
+        !stair ||
+        this.#kind(d.run) !== 'island' ||
+        !insideUndergroundOpening(stairFootprint, d.chainageM - stair.chainageM, 0)
+      );
     });
     const marks = new BoardingMarks({
       doors,
       services,
       doorsPerCar: options.doorCentersM.length,
-      frame: (d: BoardingDoor) =>
-        bayFrame(this.#track(d.run), d.run, { ...d.bay, chainageM: d.chainageM }),
+      plateOnly: true,
+      frame: (d: BoardingDoor) => this.#middleFrame(d.run, { ...d.bay, chainageM: d.chainageM }),
       registry,
       anisotropy: options.anisotropy,
       lit: (m) => this.#lit(m),
@@ -1129,136 +622,131 @@ export class UndergroundStationLayer implements StationLayerLike {
       this.group.add(marks.mesh);
     }
 
-    if (this.#psdTemplates) {
-      this.#placeScreenDoors(doors, this.#psdTemplates);
+    for (const templates of this.#psdTemplates.values()) {
+      this.#placeScreenDoors(
+        allDoors.filter((d) => `psd-${this.#screenDoors(d.run)}` === templates.key),
+        templates,
+      );
     }
   }
 
   #placeScreenDoors(doors: readonly BoardingDoor[], templates: PsdTemplates): void {
-    const moving = undergroundPlatformKit.modules[templates.key].moving;
-    const moveL = moving.find((m) => m.node === 'door_L');
-    const moveR = moving.find((m) => m.node === 'door_R');
-    const strokeLX = moveL?.strokeX ?? -0.97;
-    const strokeRX = moveR?.strokeX ?? 0.97;
+    if (doors.length === 0) {
+      return;
+    }
+    const { registry } = this.#o;
+    const { moving } = undergroundPlatformKit.modules[templates.key];
     const { unitLengthM, fillerNominalM } = undergroundPlatformKit.screenDoors;
+    const movingNodes = new Set(moving.map((m) => m.node));
+    const instanced = (parts: ReturnType<typeof mergeByMaterial>, name: string) => {
+      trackParts(parts, registry);
+      const field = new ProximityInstances(
+        name,
+        parts.map((p) => ({
+          geometry: p.geometry,
+          material: this.#materialByName(p.materialName),
+          maxDistanceM: FIXTURE_M,
+          layer: DETAIL_LAYER,
+        })),
+        registry,
+        16,
+      );
+      this.#fields.push(field);
+      this.group.add(field.group);
+      return field;
+    };
+    const bodies = instanced(
+      mergeByMaterial(templates.unit, { include: (n) => !movingNodes.has(n.name) }),
+      `senk-ug-${templates.key}`,
+    );
+    const fillers = instanced(mergeByMaterial(templates.filler), `senk-ug-${templates.key}-filler`);
+    // Baked in the coordinates of the whole door, so a leaf only has to slide along X.
+    const leaves = moving.map(({ node, strokeX = 0 }) => {
+      const parts = mergeByMaterial(templates.unit, {
+        include: (n) =>
+          n === templates.unit || isWithin(n, node) || n.getObjectByName(node) !== undefined,
+      });
+      trackParts(parts, registry);
+      return { parts, strokeX };
+    });
 
-    // Group boarding doors per `(run, trackId)` so each platform face gets its own `UndergroundPsdBank`.
-    const grouped = new Map<
-      string,
-      {
-        readonly run: PlatformRun;
-        readonly trackId: string;
-        readonly ownEdge: boolean;
-        readonly doors: BoardingDoor[];
-      }
-    >();
+    const faces = new Map<string, { trackId: string; ownEdge: boolean; doors: BoardingDoor[] }>();
     for (const d of doors) {
       const trackId = d.ownEdge ? d.run.trackId : (d.run.shared?.trackId ?? d.run.trackId);
-      const key = `${d.run.platformId}:${trackId}:${d.ownEdge ? 1 : 0}`;
-      let entry = grouped.get(key);
-      if (!entry) {
-        entry = { run: d.run, trackId, ownEdge: d.ownEdge, doors: [] };
-        grouped.set(key, entry);
-      }
-      entry.doors.push(d);
+      const key = `${d.run.platformId}:${trackId}`;
+      const face = faces.get(key) ?? { trackId, ownEdge: d.ownEdge, doors: [] };
+      face.doors.push(d);
+      faces.set(key, face);
     }
 
-    const fillerParts = mergeByMaterial(templates.filler);
-    const fillerField =
-      fillerParts.length > 0
-        ? new ProximityInstances(
-            'senk-ug-psd-fillers',
-            fillerParts.map((p) => ({
-              geometry: this.#o.registry.trackGeometry(p.geometry),
-              material: this.#materialByName(p.materialName),
-              maxDistanceM: FIXTURE_M,
-              layer: DETAIL_LAYER,
-            })),
-            this.#o.registry,
-            16,
-          )
-        : null;
-
-    for (const { run, trackId, ownEdge, doors: list } of grouped.values()) {
-      const ownTrack = this.#track(run);
+    for (const [key, { trackId, ownEdge, doors: list }] of faces) {
+      const { run } = list[0] as BoardingDoor;
+      const track = this.#track(run);
+      const at = (chainageM: number) => edgeFrame(track, run, chainageM, ownEdge);
       const sorted = [...list].sort((a, b) => a.chainageM - b.chainageM);
-      const units: AnimatedPsdUnit[] = [];
-      const fillerMatrices: THREE.Matrix4[] = [];
-      const doorEdgeMatrix = (chainageM: number, bay: PlatformBay): THREE.Matrix4 => {
-        if (ownEdge) {
-          return edgeFrame(ownTrack, run, chainageM, bay.edgeM);
-        }
-        // Opposite edge of an island platform: mirror across the platform width.
-        const p = ownTrack.sample(chainageM);
-        const t = new THREE.Vector3(p.tx, p.ty, p.tz).normalize();
-        const left = new THREE.Vector3(p.lx, 0, p.lz);
-        const right = new THREE.Vector3(-p.lx, 0, -p.lz);
-        const up = new THREE.Vector3().crossVectors(right, t).normalize();
-        const sign = run.side === 'left' ? 1 : -1;
-        const m =
-          run.side === 'left'
-            ? new THREE.Matrix4().makeBasis(t.clone().negate(), up, left)
-            : new THREE.Matrix4().makeBasis(t, up, right);
-        const offset = sign * (bay.edgeM + bay.widthM);
-        m.setPosition(p.x + p.lx * offset, p.y + PLATFORM_HEIGHT_M, p.z + p.lz * offset);
-        return m;
-      };
-
-      sorted.forEach((d, idx) => {
-        const copy = templates.unit.clone(true);
-        const doorL = requireNode(copy, 'door_L', templates.key);
-        const doorR = requireNode(copy, 'door_R', templates.key);
-        doorL.matrixAutoUpdate = false;
-        doorR.matrixAutoUpdate = false;
-        units.push({
-          doorL,
-          doorR,
-          restLX: doorL.position.x,
-          restRX: doorR.position.x,
-          strokeLX,
-          strokeRX,
-        });
-        this.#place(copy, doorEdgeMatrix(d.chainageM, d.bay), FIXTURE_M);
-
-        // Span filler screen between adjacent PSD doorway units.
-        const next = sorted[idx + 1];
-        if (next && fillerField) {
-          const gapM = next.chainageM - d.chainageM - unitLengthM;
-          if (gapM > 0.08 && gapM < 8) {
-            const midS = (d.chainageM + next.chainageM) / 2;
-            const fm = doorEdgeMatrix(midS, d.bay).multiply(
-              new THREE.Matrix4().makeScale(gapM / fillerNominalM, 1, 1),
+      const units = sorted.map((d) => at(d.chainageM));
+      // Panels close every gap from the fence at one end of the platform to the fence at the other.
+      const panels: THREE.Matrix4[] = [];
+      let from = run.fromM + END_FENCE_M;
+      for (const next of [...sorted.map((d) => d.chainageM), null]) {
+        const to = next === null ? run.toM - END_FENCE_M : next - unitLengthM / 2;
+        const gap = to - from;
+        if (gap > 0.04) {
+          const n = Math.max(1, Math.round(gap / fillerNominalM));
+          for (let i = 0; i < n; i += 1) {
+            panels.push(
+              at(from + ((i + 0.5) * gap) / n).multiply(
+                new THREE.Matrix4().makeScale(gap / n / fillerNominalM, 1, 1),
+              ),
             );
-            fillerMatrices.push(fm);
           }
         }
-      });
-
-      if (fillerField && fillerMatrices.length > 0) {
-        fillerField.set(`${run.platformId}:${trackId}:${ownEdge ? 1 : 0}`, fillerMatrices);
+        from = next === null ? from : next + unitLengthM / 2;
       }
-      if (units.length > 0) {
-        this.#psdBanks.push(new UndergroundPsdBank(trackId, run.anchorId, units));
+      bodies.set(key, units);
+      fillers.set(key, panels);
+      const slides = leaves.flatMap(({ parts, strokeX }) =>
+        parts.map((p): PsdLeaf => {
+          const mesh = new THREE.InstancedMesh(
+            p.geometry,
+            this.#leafMaterial(p.materialName),
+            units.length,
+          );
+          mesh.name = `senk-ug-psd-leaf-${key}`;
+          mesh.layers.set(DETAIL_LAYER);
+          mesh.receiveShadow = true;
+          registry.trackDisposable(mesh);
+          this.group.add(mesh);
+          return { mesh, strokeX };
+        }),
+      );
+      this.#psdBanks.push(new UndergroundPsdBank(trackId, run.anchorId, units, slides));
+      for (const { mesh } of slides) {
+        mesh.computeBoundingSphere();
       }
-    }
-
-    if (fillerField) {
-      this.#fields.push(fillerField);
-      this.group.add(fillerField.group);
     }
   }
 
-  #socketMatrix(
-    bayKey: UndergroundModuleKey,
-    socketName: string,
-    run: PlatformRun,
-    bayIndex: number,
-  ): THREE.Matrix4 {
+  /** Frame of a kit socket in a bay, moved with the part of the platform it belongs to. */
+  #socket(run: PlatformRun, bayIndex: number, name: string): THREE.Matrix4 {
+    const place = this.#places.get(run) as PlatformPlace;
     const bay = run.bays[bayIndex] as PlatformBay;
-    const at = undergroundPlatformKit.modules[bayKey].sockets[socketName]?.at ?? [0, 3.0, 0];
-    return bayFrame(this.#track(run), run, bay).multiply(
-      new THREE.Matrix4().makeTranslation(at[0] as number, at[1] as number, at[2] as number),
+    const { sockets } =
+      undergroundPlatformKit.modules[place.kind === 'island' ? 'island-bay' : 'side-bay'];
+    const [x = 0, y = CEILING_M, z = 0] = sockets[name]?.at ?? [];
+    // On a side platform what hangs over its middle keeps to the middle; the wall stays.
+    const follow = place.kind === 'side' && z > -1 ? bayShiftM(place, bay.widthM) / 2 : 0;
+    return bayFrameOf(this.plan, place, bay).multiply(
+      new THREE.Matrix4().makeTranslation(x, y, z + follow),
     );
+  }
+
+  /** The same, with the origin on the hanger rails above the ceiling. */
+  #hanger(run: PlatformRun, bayIndex: number, name: string): THREE.Matrix4 {
+    const m = this.#socket(run, bayIndex, name);
+    const surface = this.#bay(run, run.bays[bayIndex] as PlatformBay).elements[13];
+    m.elements[13] = surface + HANGER_M;
+    return m;
   }
 
   #eachBay(
@@ -1305,20 +793,13 @@ export class UndergroundStationLayer implements StationLayerLike {
     return copy;
   }
 
-  #addFixtures(
-    bayKey: UndergroundModuleKey,
-    roots: Record<'vending' | 'bins', THREE.Object3D>,
-  ): void {
+  #addFixtures(roots: Record<'vending' | 'bins', THREE.Object3D>): void {
     const layout: Record<'vending' | 'bins', readonly [number, number]> = {
       vending: [6, 3],
       bins: [6, 4],
     };
-    const sockets = undergroundPlatformKit.modules[bayKey].sockets;
+    const turned = new THREE.Matrix4().makeRotationY(Math.PI);
     for (const [name, root] of Object.entries(roots) as ['vending' | 'bins', THREE.Object3D][]) {
-      const socketName = `socket_${name}`;
-      if (!sockets[socketName]) {
-        continue;
-      }
       const [every, phase] = layout[name];
       const parts = mergeByMaterial(root);
       trackParts(parts, this.#o.registry);
@@ -1333,15 +814,18 @@ export class UndergroundStationLayer implements StationLayerLike {
         this.#o.registry,
         8,
       );
-      const byRun = new Map<PlatformRun, THREE.Matrix4[]>();
+      const matrices: THREE.Matrix4[] = [];
       this.#eachBay(every, phase, (run, i) => {
-        const list = byRun.get(run) ?? [];
-        list.push(this.#socketMatrix(bayKey, socketName, run, i));
-        byRun.set(run, list);
+        const at = this.#socket(run, i, `socket_${name}`);
+        if (name === 'bins' || this.#kind(run) === 'side') {
+          matrices.push(at);
+          return;
+        }
+        // In the middle of an island two machines stand back to back.
+        const half = new THREE.Matrix4().makeTranslation(0, 0, VENDING_DEPTH_M / 2 + 0.01);
+        matrices.push(at.clone().multiply(half), at.clone().multiply(turned).multiply(half));
       });
-      for (const [run, list] of byRun) {
-        field.set(String(run.platformId), list);
-      }
+      field.set('all', matrices);
       this.#fields.push(field);
       this.group.add(field.group);
     }
@@ -1377,7 +861,7 @@ export class UndergroundStationLayer implements StationLayerLike {
     return boardContent(service, track.anchorId, track.trackRef, hour, here?.phase ?? 'idle');
   }
 
-  #addBoards(bayKey: UndergroundModuleKey): void {
+  #addBoards(): void {
     if (typeof document === 'undefined') {
       return;
     }
@@ -1421,7 +905,7 @@ export class UndergroundStationLayer implements StationLayerLike {
             copy.add(...makeHousing());
           }
           copy.add(faces.clone(true));
-          const m = this.#socketMatrix(bayKey, 'socket_atos', run, i)
+          const m = this.#hanger(run, i, 'socket_atos')
             .multiply(new THREE.Matrix4().makeTranslation(0, -0.78, 0))
             .multiply(new THREE.Matrix4().makeRotationY(Math.PI / 2));
           places.push(m);
@@ -1440,7 +924,7 @@ export class UndergroundStationLayer implements StationLayerLike {
     }
   }
 
-  #addBoardingLamps(bayKey: UndergroundModuleKey): void {
+  #addBoardingLamps(): void {
     const turn = new THREE.Matrix4().makeRotationY(Math.PI / 2);
     for (const run of this.#o.runs) {
       const service = this.#o.services.get(run.trackId);
@@ -1455,7 +939,7 @@ export class UndergroundStationLayer implements StationLayerLike {
         4,
         2,
         (_, i) => {
-          const m = this.#socketMatrix(bayKey, 'socket_atos', run, i)
+          const m = this.#hanger(run, i, 'socket_atos')
             .multiply(new THREE.Matrix4().makeTranslation(0, -0.58, 0))
             .multiply(turn);
           this.#place(body.clone(true), m, FIXTURE_M);
@@ -1466,18 +950,24 @@ export class UndergroundStationLayer implements StationLayerLike {
     }
   }
 
-  #addClocks(bayKey: UndergroundModuleKey, clockRoot: THREE.Object3D): void {
+  #addClocks(clockRoot: THREE.Object3D): void {
     const template = this.#prepareSharedGlb(clockRoot);
     const turn = new THREE.Matrix4().makeRotationY(Math.PI / 2);
     this.#eachBay(4, 3, (run, i) => {
-      const copy = template.clone(true);
-      this.#clocks.push({
-        root: copy,
-        hour: requireNode(copy, 'clock_hour', 'station-clock.glb'),
-        minute: requireNode(copy, 'clock_minute', 'station-clock.glb'),
-        second: requireNode(copy, 'clock_second', 'station-clock.glb'),
-      });
-      const m = this.#socketMatrix(bayKey, 'socket_clock', run, i)
+      // The model has one face; people come from both ends of the platform.
+      const copy = new THREE.Group();
+      for (const yaw of [0, Math.PI]) {
+        const face = template.clone(true);
+        face.rotation.y = yaw;
+        copy.add(face);
+        this.#clocks.push({
+          root: copy,
+          hour: requireNode(face, 'clock_hour', 'station-clock.glb'),
+          minute: requireNode(face, 'clock_minute', 'station-clock.glb'),
+          second: requireNode(face, 'clock_second', 'station-clock.glb'),
+        });
+      }
+      const m = this.#hanger(run, i, 'socket_clock')
         .multiply(new THREE.Matrix4().makeTranslation(0, -0.55, 0))
         .multiply(turn);
       this.#place(copy, m, 120);
@@ -1509,7 +999,11 @@ export class UndergroundStationLayer implements StationLayerLike {
     return this.#o.registry.trackTexture(texture);
   }
 
-  #addNameSigns(bayKey: UndergroundModuleKey): void {
+  /**
+   * Name signs hung over an island or fixed to the wall of a side platform, and on the wall across
+   * the track, where a passenger reads them from the train.
+   */
+  #addNameSigns(): void {
     if (typeof document === 'undefined') {
       return;
     }
@@ -1532,7 +1026,7 @@ export class UndergroundStationLayer implements StationLayerLike {
       };
       const at = this.#o.order.indexOf(run.anchorId);
       const near = (d: number) => this.#o.names.get(this.#o.order[at + d] ?? '') ?? null;
-      const reverseDirection = run.trackId.includes('outer') || run.trackId.includes('outbound');
+      const reverseDirection = run.trackId !== this.plan.pair.forwardId;
       const spec = this.#o.stationSignage?.[run.anchorId] ?? null;
       const baseParams = {
         layoutId: layout.id,
@@ -1562,6 +1056,31 @@ export class UndergroundStationLayer implements StationLayerLike {
       const frontMat = makeFaceMat(frontTex);
       const backMat = makeFaceMat(backTex);
       const useFallbackRods = !layout.hangers?.length;
+      const onWall = () => {
+        const sign = new THREE.Group();
+        const plate = new THREE.Mesh(face, frontMat);
+        plate.position.z = layout.faceZ;
+        sign.add(...makeHousing(), plate);
+        return sign;
+      };
+      for (const m of this.#wallSigns(run, layout.sizeM[1], layout.faceZ)) {
+        this.#place(onWall(), m, 160);
+      }
+      if (this.#kind(run) === 'side') {
+        this.#eachBay(
+          3,
+          1,
+          (_, i) => {
+            const m = this.#socket(run, i, 'socket_station_sign').multiply(
+              new THREE.Matrix4().makeTranslation(0, 0, layout.faceZ),
+            );
+            this.#nameSignPlaces.set(`${run.anchorId}:${run.trackId}`, m.clone());
+            this.#place(onWall(), m, 160);
+          },
+          [run],
+        );
+        continue;
+      }
       this.#eachBay(
         3,
         2,
@@ -1581,7 +1100,7 @@ export class UndergroundStationLayer implements StationLayerLike {
           back.rotation.y = Math.PI;
           back.position.z = -layout.faceZ;
           sign.add(front, back);
-          const m = this.#socketMatrix(bayKey, 'socket_station_sign', run, i).multiply(
+          const m = this.#hanger(run, i, 'socket_station_sign').multiply(
             new THREE.Matrix4().makeTranslation(0, -layout.dropM, 0),
           );
           const key = `${run.anchorId}:${run.trackId}`;
@@ -1595,15 +1114,36 @@ export class UndergroundStationLayer implements StationLayerLike {
     }
   }
 
-  /** Mounts operator-specific suspended exit/transfer guide signs onto `sign-hanger` sockets. */
-  #addGuideSigns(bayKey: UndergroundModuleKey, hangerRoot: THREE.Object3D): void {
+  /** Places on the walls across the tracks an island platform looks at, front towards it. */
+  #wallSigns(run: PlatformRun, heightM: number, depthM: number): THREE.Matrix4[] {
+    const { pair } = this.plan;
+    const place = this.#places.get(run) as PlatformPlace;
+    if (place.kind !== 'island') {
+      return [];
+    }
+    const n = Math.max(1, Math.round((place.toM - place.fromM) / WALL_SIGN_PITCH_M));
+    return Array.from({ length: n }, (_, i) =>
+      pair.at(place.fromM + ((i + 0.5) * (place.toM - place.fromM)) / n),
+    ).flatMap((cut) =>
+      [pair.forwardId, pair.reverseId].map((trackId) => {
+        const u = pair.trackU(trackId, cut);
+        return trackFrame(this.plan, cut, u, u > 0).multiply(
+          new THREE.Matrix4().makeTranslation(
+            0,
+            WALL_SIGN_TOP_M - heightM / 2,
+            depthM - WALL_FACE_M,
+          ),
+        );
+      }),
+    );
+  }
+
+  /** Suspended exit and transfer signs: before the stairs and behind them, across the platform. */
+  #addGuideSigns(): void {
     if (typeof document === 'undefined') {
       return;
     }
-    const anisotropy = this.#o.anisotropy ?? 8;
-    const hangerTemplate = this.#cloneTemplate(hangerRoot);
-    const turnAcross = new THREE.Matrix4().makeRotationY(Math.PI / 2);
-
+    const across = new THREE.Matrix4().makeRotationY(Math.PI / 2);
     for (const run of this.#o.runs) {
       const spec = this.#o.stationSignage?.[run.anchorId];
       const service = this.#o.services.get(run.trackId) as AlignmentService;
@@ -1611,99 +1151,62 @@ export class UndergroundStationLayer implements StationLayerLike {
         continue;
       }
       const layout = resolveGuideSignLayout(service.guideSignLayoutId);
-      const face = this.#o.registry.trackGeometry(new THREE.PlaneGeometry(3.4, 0.36));
-      const texture = this.#renderSignTexture(
-        layout.panel,
+      const sign = new GuideSign(
+        this.#o.registry,
+        layout,
         buildGuideSignFields({ layoutId: layout.id, spec, service }),
-        anisotropy,
+        (m) => this.#lit(m),
+        this.#o.anisotropy ?? 8,
       );
-      const faceMat = createSignFaceMaterial(this.#o.registry, layout, texture, (m) =>
-        this.#lit(m),
-      );
-      this.#signMaterials.push(faceMat);
-
-      const mountAt = (
-        bayIdx: number,
-        socketName: 'socket_guide_exit' | 'socket_guide_transfer',
-      ) => {
-        if (bayIdx < 0 || bayIdx >= run.bays.length) {
-          return;
+      this.#guideSigns.push(sign);
+      this.#signMaterials.push(sign.faceMaterial);
+      const last = run.bays.length - 1;
+      const hang = (bay: number, socket: 'socket_guide_exit' | 'socket_guide_transfer') => {
+        if (bay > 0 && bay < last && bay !== run.stairBay) {
+          const m = this.#hanger(run, bay, socket)
+            .multiply(new THREE.Matrix4().makeTranslation(0, -layout.dropM, 0))
+            .multiply(across);
+          this.#place(sign.body(), m, FIXTURE_M);
         }
-        const unit = hangerTemplate.clone(true);
-        for (const side of [1, -1]) {
-          const plane = new THREE.Mesh(face, faceMat);
-          plane.position.set(side * 0.055, -0.2, 0);
-          plane.rotation.y = side === 1 ? Math.PI / 2 : -Math.PI / 2;
-          unit.add(plane);
-        }
-        const m = this.#socketMatrix(bayKey, socketName, run, bayIdx);
-        this.#place(unit, m, 160);
       };
-
-      const nearStair =
-        run.stairBay >= 2 ? run.stairBay - 2 : Math.min(run.bays.length - 1, run.stairBay + 2);
-      mountAt(nearStair, 'socket_guide_exit');
-      if (run.stairBay + 1 < run.bays.length - 1) {
-        mountAt(run.stairBay + 1, 'socket_guide_transfer');
-      } else if (run.stairBay - 1 > 0) {
-        mountAt(run.stairBay - 1, 'socket_guide_transfer');
-      }
-
-      // Also keep a standalone guide board just ahead of the stair mouth if sockets were omitted.
-      const stair = run.bays[run.stairBay];
-      if (stair && !undergroundPlatformKit.modules[bayKey].sockets.socket_guide_exit) {
-        const sign = new THREE.Group();
-        const makeHousing = housingMeshes(layout.housing, this.#o.registry, (m) => this.#lit(m));
-        sign.add(...makeHousing());
-        for (const side of [1, -1]) {
-          const plane = new THREE.Mesh(face, faceMat);
-          plane.rotation.y = side === 1 ? 0 : Math.PI;
-          plane.position.z = side * layout.faceZ;
-          sign.add(plane);
-        }
-        const m = bayFrame(this.#track(run), run, stair)
-          .multiply(new THREE.Matrix4().makeTranslation(-5.4, 2.8, 0))
-          .multiply(turnAcross);
-        this.#place(sign, m, 160);
-      }
+      hang(run.stairBay - 1, 'socket_guide_exit');
+      hang(run.stairBay + 1, 'socket_guide_transfer');
+      hang(Math.round(last * 0.75), 'socket_guide_exit');
     }
   }
 
-  /**
-   * Adds bounded underground station fill lights (zero shadows, no shader recompilation churn)
-   * so deep underground granite floors, tiles and trains read cleanly inside the tunnel box.
-   */
-  #addInteriorLights(): void {
-    for (const run of this.#o.runs) {
-      const track = this.#track(run);
-      const midIdx = run.bays.length >> 1;
-      const bay = run.bays[midIdx];
-      if (!bay) {
-        continue;
-      }
-      const m = bayFrame(track, run, bay).elements;
-      const light = new THREE.PointLight(0xf6f4ee, 22, 110, 1.3);
-      light.position.set(m[12], m[13] + 3.2, m[14]);
-      light.name = `senk-ug-fill-${run.anchorId}`;
-      this.#o.registry.trackDisposable(light);
-      this.#interiorLights.push(light);
-      this.group.add(light);
-    }
-  }
-
+  /** Ceiling tubes of the platforms and the lamps along the tunnel walls. */
   *lamps(): IterableIterator<DualLayerLampSource> {
-    for (const run of this.#o.runs) {
-      const track = this.#track(run);
-      for (const bay of run.bays) {
-        const m = bayFrame(track, run, bay).elements;
-        for (const k of [-3, 3]) {
-          yield {
-            positionScene: [m[12] + m[0] * k, m[13] + 0.5, m[14] + m[2] * k],
-            radiusM: 14,
-            colorLinear: [1, 0.97, 0.92],
-            intensity: 0.065,
-            layer: 'elevated',
-          };
+    const { pair, stations, tunnels } = this.plan;
+    const put = (
+      cut: ReturnType<typeof pair.at>,
+      u: number,
+      v: number,
+      radiusM: number,
+      intensity: number,
+    ): DualLayerLampSource => ({
+      positionScene: [cut.x + cut.rx * u, cut.y + v, cut.z + cut.rz * u],
+      radiusM,
+      colorLinear: [1, 0.975, 0.94],
+      intensity,
+      layer: 'elevated',
+    });
+    for (const station of stations) {
+      for (const place of station.platforms) {
+        for (let m = place.fromM + 1.5; m < place.toM; m += 3) {
+          const cut = pair.at(m);
+          const { nearU, farU } = platformExtent(pair, place, cut);
+          for (const t of [0.09, 0.91]) {
+            yield put(cut, nearU + (farU - nearU) * t, PLATFORM_HEIGHT_M + CEILING_M, 7.5, 0.13);
+          }
+        }
+      }
+    }
+    for (const span of tunnels) {
+      for (let m = span.fromM + 6; m < span.toM; m += BAY_PITCH_M) {
+        const cut = pair.at(m);
+        for (const side of [-1, 1]) {
+          yield put(cut, side * (cut.halfM + 1.6), 3, 6.5, 0.1);
         }
       }
     }
@@ -1818,22 +1321,25 @@ export class UndergroundStationLayer implements StationLayerLike {
   }
 
   nameSignPlace(anchorId: string, trackId: string): THREE.Matrix4 | null {
-    return this.#nameSignPlaces.get(`${anchorId}:${trackId}`) ?? null;
+    // An island is one run for both tracks; its sign serves either.
+    return (
+      this.#nameSignPlaces.get(`${anchorId}:${trackId}`) ??
+      [...this.#nameSignPlaces].find(([key]) => key.startsWith(`${anchorId}:`))?.[1] ??
+      null
+    );
   }
 
   stairApproachSpot(
     anchorId: string,
     preferredTrackId?: string,
   ): { readonly position: THREE.Vector3; readonly yawRad: number } | null {
-    const run =
-      (preferredTrackId
-        ? this.#o.runs.find((r) => r.anchorId === anchorId && r.trackId === preferredTrackId)
-        : undefined) ?? this.#o.runs.find((r) => r.anchorId === anchorId);
+    const here = this.#o.runs.filter((r) => r.anchorId === anchorId && this.#kind(r) === 'island');
+    const run = here.find((r) => r.trackId === preferredTrackId) ?? here[0];
     const stair = run?.bays[run.stairBay];
     if (!run || !stair) {
       return null;
     }
-    const frame = bayFrame(this.#track(run), run, stair);
+    const frame = this.#bay(run, stair);
     const fromX = undergroundPlatformKit.openings['island-stair'].footprint?.fromX ?? -4.95;
     const pos = new THREE.Vector3(fromX - 4.0, 0, 0).applyMatrix4(frame);
     const mouth = new THREE.Vector3(fromX, 0, 0).applyMatrix4(frame);
@@ -1854,25 +1360,11 @@ export class UndergroundStationLayer implements StationLayerLike {
     for (const rack of this.#lampRacks) {
       rack.bar.dispose();
     }
-    for (const light of this.#interiorLights) {
-      light.dispose();
+    for (const sign of this.#guideSigns) {
+      sign.dispose();
     }
-    this.#psdTemplates = null;
+    this.#psdTemplates.clear();
     this.group.removeFromParent();
     this.group.clear();
   }
-}
-
-function nearestChainageOn(track: SmoothTrack, x: number, z: number): number {
-  let best = Number.POSITIVE_INFINITY;
-  let at = 0;
-  for (let s = 0; s <= track.lengthM; s += 4) {
-    const p = track.sample(s);
-    const d = Math.hypot(p.x - x, p.z - z);
-    if (d < best) {
-      best = d;
-      at = s;
-    }
-  }
-  return at;
 }

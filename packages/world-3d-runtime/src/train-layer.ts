@@ -73,7 +73,6 @@ const BOGIE_NODES = new Set(['bogie_front', 'bogie_rear']);
 /** Cars with a pantograph in the 11-car formation (docs/3d-research, E235-000). */
 const PANTOGRAPH_CARS = new Set([3, 6, 9]);
 const INTERIOR_DISTANCE_M = 70;
-const BOGIE_X = 6.9;
 
 type ModelKey = 'lead' | 'mid' | 'car10' | 'leadRear';
 
@@ -138,6 +137,8 @@ export class TrainLayer {
   readonly #scratch = new THREE.Matrix4();
   readonly #spin = new THREE.Matrix4();
   readonly #axles: readonly number[];
+  /** Bogie pivots of these cars, metres from the middle. */
+  readonly bogieX: number;
 
   static async load(options: TrainLayerOptions): Promise<TrainLayer> {
     const pack = options.fleetPack;
@@ -241,6 +242,7 @@ export class TrainLayer {
       'bogie_front',
       options.fleetPack ? `${options.fleetPack.series}/mid.glb` : 'e235-v3-mid.glb',
     );
+    this.bogieX = Math.abs(bogie.position.x) || 6.9;
     const wheelsets = bogie.children.filter((c) => c.name.startsWith('wheelset_'));
     const fallbackAxles = [-1.05, 1.05];
     this.#axles = wheelsets.length > 0 ? wheelsets.map((w) => w.position.x) : fallbackAxles;
@@ -565,8 +567,8 @@ export class TrainLayer {
         g.opacity = front && input.cabView ? 0.06 : 0.61;
       }
       for (const [x, yaw] of [
-        [BOGIE_X, pose.frontBogieYawRad],
-        [-BOGIE_X, pose.rearBogieYawRad],
+        [this.bogieX, pose.frontBogieYawRad],
+        [-this.bogieX, pose.rearBogieYawRad],
       ] as const) {
         m.copy(pose.matrix)
           .multiply(this.#spin.makeTranslation(x, 0, 0))
@@ -666,14 +668,11 @@ function bakeCar(root: THREE.Object3D, file: string, requireAllDoors: boolean): 
           ]
         : [],
     ),
-    rests:
-      Object.keys(closed).length === DOOR_LEAF_NAMES.length
-        ? doorLeafRestsFromNodes(closed)
-        : Object.entries(closed).map(([name, x0]) => ({
-            name: name as DoorLeafName,
-            x0,
-            strokeX: name.endsWith('_a') ? 0.65 : -0.65,
-          })),
+    rests: doorLeafRestsFromNodes(
+      closed,
+      undefined,
+      DOOR_LEAF_NAMES.some((n) => n.charAt(6) === '4' && n in closed) ? 4 : 3,
+    ),
   };
   if (baked.exterior.length === 0 || (requireAllDoors && baked.screens.length < 2)) {
     throw new Error(`${file} has no body or no saloon displays.`);

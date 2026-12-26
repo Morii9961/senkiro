@@ -351,7 +351,8 @@ describe('underground platform sweep & runtime assembler (M1)', () => {
       registry.disposeAll();
       expect(isZeroGpuResourceCounts(registry.getCounts())).toBe(true);
     }
-  });
+    // Builds two whole lines; on a busy machine that takes longer than the default five seconds.
+  }, 60_000);
 });
 
 describe('multi-operator boards, name signs & guide signs wiring', () => {

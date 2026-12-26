@@ -77,7 +77,6 @@ export {
 } from './rail-alignment.ts';
 export type { StationLayerLike } from './station-layer.ts';
 export {
-  buildUndergroundFrameStations,
   insideUndergroundOpening,
   scaleSweptUvs,
   UndergroundPsdBank,

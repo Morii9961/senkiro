@@ -129,6 +129,8 @@ export interface StationLayerLike {
     readonly stops: ReadonlyMap<string, readonly StationStopPlan[]>;
     readonly doorCentersM: readonly number[];
     readonly anisotropy: number;
+    /** Coupler to coupler; the built-in train when absent. */
+    readonly carPitchM?: number;
   }): void;
   lamps(): IterableIterator<DualLayerLampSource>;
   setTimeOfDay(sunAltitudeDeg: number): void;
@@ -1038,6 +1040,7 @@ export class StationLayer implements StationLayerLike {
     readonly stops: ReadonlyMap<string, readonly StationStopPlan[]>;
     readonly doorCentersM: readonly number[];
     readonly anisotropy: number;
+    readonly carPitchM?: number;
   }): void {
     const { runs, tracks, services, registry } = this.#o;
     const marks = new BoardingMarks({
@@ -1046,7 +1049,7 @@ export class StationLayer implements StationLayerLike {
         tracks,
         services,
         stops: options.stops,
-        carPitchM: DEFAULT_CONSIST_LAYOUT.couplerPitchM,
+        carPitchM: options.carPitchM ?? DEFAULT_CONSIST_LAYOUT.couplerPitchM,
         doorCentersM: options.doorCentersM,
       }),
       services,

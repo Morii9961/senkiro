@@ -2,14 +2,17 @@ import { type CityPackConfig, createCityFrame } from '@senkiro/city-3d-core';
 import {
   buildSmoothTrack,
   composeGroundSamplers,
+  DEFAULT_CONSIST_LAYOUT,
   type GroundSampler,
   type SmoothTrack,
+  TrainDoorDriver,
   WalkableSurfaceSampler,
 } from '@senkiro/world-3d-motion';
 import type {
   GpuResourceRegistry,
   PhysicalAtmosphereAndHdriRig,
   RealWorldPbrLibrary,
+  VolumetricGiProbeVolume,
 } from '@senkiro/world-3d-renderer';
 import * as THREE from 'three';
 import { Scenery } from './camera-director.ts';
@@ -18,7 +21,7 @@ import { CorridorEnvelope, PLAIN_HALF_WIDTH_M } from './corridor-envelope.ts';
 import { WorldRuntimeError } from './errors.ts';
 import { FootprintLayer, placeRiddenSegments, type RiddenSegment } from './footprint-layer.ts';
 import type { ModelSource } from './glb-kit.ts';
-import { type PlatformRun, planPlatforms, planStops } from './platform-plan.ts';
+import { PLATFORM_HEIGHT_M, type PlatformRun, planPlatforms, planStops } from './platform-plan.ts';
 import {
   type AlignmentService,
   alignmentControlPoints,
@@ -31,7 +34,9 @@ import type { StreamRings, TileDecoder } from './streaming-types.ts';
 import { TrackLayer } from './track-layer.ts';
 import type { DisplayStation } from './train-displays.ts';
 import { TrainLayer } from './train-layer.ts';
-import { TrainRun, trainLengthM } from './train-run.ts';
+import { evenDoorCentersM, TrainRun, trainLengthM } from './train-run.ts';
+import { createUndergroundGi } from './underground-light.ts';
+import { UndergroundSpace } from './underground-space.ts';
 import { UndergroundStationLayer } from './underground-station-layer.ts';
 import {
   createEmptyGi,
@@ -94,18 +99,23 @@ export class WorldScene {
   readonly fixedGi: SwitchableGi;
   readonly footprints: FootprintLayer;
   /** What stands around the train, for views that look for room. */
-  readonly scenery = new Scenery({
+  scenery = new Scenery({
     roofAt: (x, z) => this.city.roofs.roofAt(x, z),
     solidAt: (x, y, z) => this.city.roofs.solidAt(x, y, z),
     groundAt: (x, z) => this.city.ground.heightAt(x, z),
-    platformAt: (x, z) => this.#platforms?.heightAt(x, z) ?? null,
+    platformAt: (x, z) => this.platforms.heightAt(x, z),
   });
-  #platforms: WalkableSurfaceSampler | null = null;
+  /** The tunnel's own space and light; both null where the line runs in the open. */
+  space: UndergroundSpace | null = null;
+  tunnelGi: VolumetricGiProbeVolume | null = null;
   city!: CityLayer;
   track!: TrackLayer;
   stations!: StationLayerLike;
-  train!: TrainLayer;
+  /** Null where the trains of this line are not modelled: then none is shown. */
+  train: TrainLayer | null = null;
   run!: TrainRun;
+  platforms: GroundSampler = { heightAt: () => null };
+  /** Platforms and, where nothing runs below, the street. */
   ground: GroundSampler = { heightAt: () => null };
   readonly #o: WorldSceneOptions;
   readonly #emptyGi: ReturnType<typeof createEmptyGi>;
@@ -198,13 +208,20 @@ export class WorldScene {
       anisotropy: o.anisotropy,
       ...(alignment.stationSignage ? { stationSignage: alignment.stationSignage } : {}),
     };
-    this.stations = this.underground
-      ? new UndergroundStationLayer({
-          ...stationOptions,
-          ...(alignment.undergroundStyle ? { style: alignment.undergroundStyle } : {}),
-        })
-      : new StationLayer(stationOptions);
+    if (this.underground) {
+      const stations = new UndergroundStationLayer({
+        ...stationOptions,
+        ...(alignment.undergroundStyle ? { style: alignment.undergroundStyle } : {}),
+      });
+      this.stations = stations;
+      this.space = new UndergroundSpace(stations.plan);
+      this.tunnelGi = createUndergroundGi(stations.plan, o.config.epsgZone, registry);
+      this.scenery = new Scenery(this.space.scenery((x, z) => this.platforms.heightAt(x, z)));
+    } else {
+      this.stations = new StationLayer(stationOptions);
+    }
     this.scene.add(this.stations.group);
+    const { fleetPack, carCount } = this.service;
     const [city, train] = await Promise.all([
       CityLayer.open({
         config: o.config,
@@ -223,22 +240,26 @@ export class WorldScene {
         ...(o.decodeImage ? { decodeImage: o.decodeImage } : {}),
         ...(o.onTile ? { onTile: o.onTile } : {}),
       }),
-      TrainLayer.load({
-        carCount: this.service.carCount,
-        headCarNumber: this.service.headCarNumber,
-        models,
-        registry,
-        lighting,
-        gi: this.trainGi,
-        occluders: this.stations.occluders,
-        ...(this.service.fleetPack ? { fleetPack: this.service.fleetPack } : {}),
-      }),
+      fleetPack === null
+        ? null
+        : TrainLayer.load({
+            carCount,
+            headCarNumber: this.service.headCarNumber,
+            models,
+            registry,
+            lighting,
+            gi: this.trainGi,
+            occluders: this.stations.occluders,
+            ...(fleetPack ? { fleetPack } : {}),
+          }),
       this.stations.load(),
     ]);
     this.city = city;
     this.scene.add(city.group);
     this.train = train;
-    this.scene.add(train.group);
+    if (train) {
+      this.scene.add(train.group);
+    }
     this.track = new TrackLayer({
       tracks: specs.map((spec) => ({
         spec,
@@ -252,29 +273,35 @@ export class WorldScene {
       underground: this.underground,
     });
     this.scene.add(this.track.group);
+    const carPitchM = this.service.carLengthM ?? DEFAULT_CONSIST_LAYOUT.couplerPitchM;
     this.stations.addBoardingMarks({
       stops: new Map(
         specs.map((t) => [
           t.trackId,
-          planStops(alignment, t.trackId, trainLengthM(t.service.carCount)),
+          planStops(alignment, t.trackId, trainLengthM(t.service.carCount, carPitchM)),
         ]),
       ),
-      doorCentersM: train.doorPaneCentersX,
+      // A car with three doors a side lists its last one twice, for the views from the doors.
+      doorCentersM: train
+        ? [...new Set(train.doorPaneCentersX)]
+        : evenDoorCentersM(this.service.signage?.doorsPerSide ?? 4, carPitchM),
+      carPitchM,
       anisotropy: o.anisotropy,
     });
     const main = specs[0] as (typeof specs)[number];
     this.run = new TrainRun({
       trackId: main.trackId,
       track: this.tracks.get(main.trackId) as SmoothTrack,
-      stops: planStops(alignment, main.trackId, trainLengthM(this.service.carCount)),
-      doors: train.doors,
-      carCount: this.service.carCount,
+      stops: planStops(alignment, main.trackId, trainLengthM(carCount, carPitchM)),
+      doors: train?.doors ?? new TrainDoorDriver({ cars: [] }),
+      carCount,
+      carPitchM,
+      // Without a model: the usual proportion, so that short subway cars get their bogies too.
+      bogieX: train?.bogieX ?? 0.345 * carPitchM,
     });
-    const platforms = new WalkableSurfaceSampler(this.stations.walkable);
-    this.#platforms = platforms;
-    this.ground = composeGroundSamplers(platforms, {
-      heightAt: (x, z) => city.ground.heightAt(x, z),
-    });
+    this.platforms = new WalkableSurfaceSampler(this.stations.walkable);
+    const street: GroundSampler = { heightAt: (x, z) => city.ground.heightAt(x, z) };
+    this.ground = this.underground ? street : composeGroundSamplers(this.platforms, street);
   }
 
   setFootprints(segments: readonly RiddenSegment[]): void {
@@ -313,6 +340,31 @@ export class WorldScene {
     };
   }
 
+  /**
+   * The middle of a station's platform: X along the track of travel, Y up from the surface, Z to
+   * its right. Null where the station has no platform. `alongM` moves the frame along the line, also
+   * round its curves and out of the station.
+   */
+  platformFrame(anchorId: string, alongM = 0): THREE.Matrix4 | null {
+    const run =
+      this.runs.find((r) => r.anchorId === anchorId && r.trackId === this.trainTrackId) ??
+      this.runs.find((r) => r.anchorId === anchorId);
+    const track = run && this.tracks.get(run.trackId);
+    const bay = run?.bays[run.bays.length >> 1];
+    if (!run || !track || !bay) {
+      return null;
+    }
+    const p = track.sample(Math.min(track.lengthM, Math.max(0, bay.chainageM + alongM)));
+    const k = (run.side === 'left' ? 1 : -1) * (bay.edgeM + bay.widthM / 2);
+    return new THREE.Matrix4()
+      .makeBasis(
+        new THREE.Vector3(p.hx, 0, p.hz),
+        new THREE.Vector3(0, 1, 0),
+        new THREE.Vector3(-p.lx, 0, -p.lz),
+      )
+      .setPosition(p.x + p.lx * k, p.y + PLATFORM_HEIGHT_M, p.z + p.lz * k);
+  }
+
   dispose(): void {
     if (this.#disposed) {
       return;
@@ -323,6 +375,7 @@ export class WorldScene {
     this.stations?.dispose();
     this.track?.dispose();
     this.train?.dispose();
+    this.tunnelGi?.dispose();
     this.#emptyGi.dispose();
     this.scene.clear();
   }
