@@ -425,7 +425,7 @@ P4-W0-R4 第四批由主控在 `7ca3067` 上复核（2026-12-25 08:00）：两�
 
 | 主控 | 单号 | 状态 |
 |---|---|---|
-| Claude | P4-FIX1 → P4-S6-B、P4-S5-C3 → P4-S6-H → P4-EXIT | 前三单可以同时开；S6-H 的派单书未写 |
+| Claude | P4-FIX1 → P4-S6-B、P4-S5-C3 → P4-S6-H → P4-EXIT | 前三单 2026-12-26 13:32 已开工；S6-H 的派单书未写 |
 | Gemini | P4-S5-D1、D2、D3 | 派单书已修订；提示词见 [lanes/gemini](lanes/gemini/START-PROMPT.md) |
 | Codex | P4-S5-C2、P4-S5-E3 → P4-S5-E1、P4-S5-E2 | 提示词见 [lanes/codex](lanes/codex/START-PROMPT.md)；12-27 收工时在 `STATUS.md` 汇报 |
 

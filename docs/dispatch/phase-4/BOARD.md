@@ -2,9 +2,9 @@
 
 > 由 `render-board.mjs` 从 `board.json` 生成，不要手改本文件。
 
-更新时间：2026-12-26 13:29 · 集成线：`integration/phase-4` · 主控：P4-Coord (Claude Opus 5.6)
+更新时间：2026-12-26 13:32 · 集成线：`integration/phase-4` · 主控：P4-Coord (Claude Opus 5.6)
 
-共 41 单：等前置 10 · 进行中 2 · 已合入 29
+共 41 单：等前置 9 · 进行中 3 · 已合入 29
 
 ## W0 · 契约与调研
 
@@ -46,7 +46,7 @@
 | 单号 | 内容 | 主控 | 模型 | 分支 | 前置 | 状态 | 备注 |
 |---|---|---|---|---|---|---|---|
 | [P4-S6-B1](s6-b1-city-tiles.md) | 城市编译器加固与六城瓦片编译 | Claude | Opus 5.6 + Gemini 4 Neon · High | `claude/p4-city-tiles-build-a20817` | P4-S6-C、P3.5-3D-V3 | 已合入 `0663785` | 六城走廊瓦片全部编完，山手线与大阪环状线全环已干跑；前三城 Claude，后三城 Gemini |
-| [P4-S6-B](s6-b-city-tiles.md) | 重点城市实景接入：六城瓦片、地下站台、列车与案内板 | Claude | Gemini 4 Neon + Opus 5.6 · XHigh | `feat/p4-city-tiles` | P4-S6-B1、P4-S6-E、P4-S7、P3.5-3D-V3 | 进行中 | M1（地下站台运行时）由 Gemini 写成，310 条用例过、未在浏览器看过；M2–M4 由 Claude 接手 |
+| [P4-S6-B](s6-b-city-tiles.md) | 重点城市实景接入：六城瓦片、地下站台、列车与案内板 | Claude | Gemini 4 Neon + Opus 5.6 · XHigh | `claude/p4-city-tiles-wiring-1f5652` | P4-S6-B1、P4-S6-E、P4-S7、P3.5-3D-V3 | 进行中 | M1（地下站台运行时）由 Gemini 写成，310 条用例过、未在浏览器看过；M2–M4 由 Claude 接手 |
 | [P4-S6-F](s6-f-hubs-wiring.md) | 十处枢纽接入网页，站内 3D 与实景站台互跳 | Claude | Opus 5.6 + Gemini 4 Neon · High | `claude/p4-hubs-wiring-4e5756` | P4-S6-A、P4-S6-D1、P4-S6-D2、P4-S6-D3、P4-S6-G1、P4-S6-G2、P4-S6-G3、P4-S6-G4、P3.5-3D-V3 | 已合入 `a755b0f` | 十三座枢纽通用互跳；入口首包 187 KiB；关闭按钮被遮挡由 P4-FIX1 修 |
 | [P4-S6-E](s6-e-underground-platform.md) | 日本地下站台通用高精套件 | Claude | Opus 5.6 + Gemini 4 Neon · High | `claude/p4-underground-platform-f5eb1d` | P4-S5-A、P3.5-3D-V3 | 已合入 `d317dd5` | 21 件地下站台模组与 99 条扫掠截面已出包 |
 | [P4-S5-C2](s5-e-codex-heavy.md) | N700S | Codex | Gemini 4 Neon + Codex GPT-6.3 Astra · XHigh | `cx/p4-n700s` | P4-S5-C、P4-S5-A-R1、P4-W0-R4 | 等前置 | 首个里程碑 974c6d3 已保存；车头收成针尖，移交 Codex 重做 |
@@ -62,7 +62,7 @@
 | [P4-S6-G3](s6-g-hubs.md) | 池袋站内 3D | Claude | Opus 5.6 · High | `claude/p4-hub-ikebukuro-d13e31` | P4-S6-D1、P4-W0-R6 | 已合入 `0766178` | 只走电梯时三个出口借道西武或东武付费区，照官方无障碍路线建，测试逐个点名 |
 | [P4-S6-G4](s6-g-hubs.md) | 涩谷站内 3D | Claude | Opus 5.6 · XHigh | `claude/p4-hub-shibuya-aee380` | P4-S6-D1、P4-W0-R6 | 已合入 `69dd2a1` | B2F 与 B3F 之间的坡道和动く歩道缺契约类型，没有建模；公共录入工具的两个转出文件已删除 |
 | P4-W0-R7 | 二十款车的照片与参数缺口 | Gemini | Gemini Helium · High | `feat/p4-w0-fleet-d-gaps` | P4-W0-R4、P4-W0-R5 | 已合入 `95611ac` |  |
-| [P4-FIX1](fix1-station-close.md) | 站内 3D 关闭按钮被遮挡与字体缺字 | Claude | Opus 5.6 · High | `claude/p4-fix1-station-close` | P4-S6-F、P4-S7 | 等前置 | Chromium 全量 183 条有 7 条失败，修到 0 |
+| [P4-FIX1](fix1-station-close.md) | 站内 3D 关闭按钮被遮挡与字体缺字 | Claude | Opus 5.6 · High | `claude/p4-fix1-station-close-6b0a87` | P4-S6-F、P4-S7 | 进行中 | Chromium 全量 183 条有 7 条失败，修到 0 |
 | P4-S6-H | 神户与函馆城市包（没有 PLATEAU） | Claude | Opus 5.6 · High | `claude/p4-city-no-plateau` | P4-S6-B | 等前置 | 先定格式放宽办法与神户 DSM 许可，见 README §6 遗留事项 6 |
 
 ## W5 · 三主控并行与出口

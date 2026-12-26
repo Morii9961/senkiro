@@ -5,7 +5,7 @@
   "integration_branch": "integration/phase-4",
   "integration_worktree": "E:/SENKIRO/worktrees/integration-phase-4",
   "fork": "38ba910",
-  "updated_at": "2026-12-26T13:29:03+08:00",
+  "updated_at": "2026-12-26T13:32:07+08:00",
   "units": [
     {
       "id": "P4-W0-S1",
@@ -411,8 +411,8 @@
       "executor": "Gemini 4 Neon + Claude Opus 5.6",
       "effort": "xhigh",
       "trailer": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
-      "branch": "feat/p4-city-tiles",
-      "worktree": "E:/Workteree/SENKIRO/p4-city-tiles",
+      "branch": "claude/p4-city-tiles-wiring-1f5652",
+      "worktree": "E:/Workteree/SENKIRO/p4-city-tiles-wiring-1f5652",
       "brief": "docs/dispatch/phase-4/s6-b-city-tiles.md",
       "report": "docs/dispatch/reports/p4-city-tiles.md",
       "depends_on": [
@@ -429,7 +429,8 @@
       "status": "in_progress",
       "note": "M1（地下站台运行时）由 Gemini 写成，310 条用例过、未在浏览器看过；M2–M4 由 Claude 接手",
       "lane": "claude",
-      "launch": "95061a0"
+      "launch": "95061a0",
+      "session": "local_39dd0901-c55c-4aac-a2f1-b1a3cb78bcce"
     },
     {
       "id": "P4-S6-D1",
@@ -886,8 +887,8 @@
       "executor": "Claude Opus 5.6",
       "effort": "high",
       "trailer": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
-      "branch": "claude/p4-fix1-station-close",
-      "worktree": "E:/Workteree/SENKIRO/claude-fix1-station-close",
+      "branch": "claude/p4-fix1-station-close-6b0a87",
+      "worktree": "E:/Workteree/SENKIRO/p4-fix1-station-close-6b0a87",
       "brief": "docs/dispatch/phase-4/fix1-station-close.md",
       "report": "docs/dispatch/reports/p4-fix1-station-close.md",
       "depends_on": [
@@ -900,9 +901,11 @@
         "apps/web/src/assets/fonts/**",
         "apps/web/tests/e2e/**"
       ],
-      "status": "planned",
+      "status": "in_progress",
       "lane": "claude",
-      "note": "Chromium 全量 183 条有 7 条失败，修到 0"
+      "note": "Chromium 全量 183 条有 7 条失败，修到 0",
+      "launch": "8525b5e",
+      "session": "local_68c60ce4-603c-4dd1-8200-bf2680e5acb3"
     },
     {
       "id": "P4-S6-H",
