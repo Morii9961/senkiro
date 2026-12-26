@@ -1,6 +1,6 @@
 # 派单书 · P4-S5-D 十七款车系批产（D1 / D2 / D3 三路并行）
 
-> **2026-12-26 修订**：本单归 Gemini 主控，见[三主控并行规则](lanes/README.md)。E5/H5、近铁 80000、小田急 70000 移交 Codex（[派单书](s5-e-codex-heavy.md)），因此由 20 款减为 17 款；近铁 80000 的席位数据订正仍归 D2。施工分支从 `integration/phase-4-gemini` 切出，由 Gemini 主控复核后合入本线。
+> **2026-12-26 修订**：本单归 Gemini 主控，见[三主控并行规则](lanes/README.md)。E5/H5、近铁 80000、小田急 70000 移交 Codex（[派单书](s5-e-codex-heavy.md)），因此由 20 款减为 17 款；近铁 80000 的席位数据订正改由 [P4-S5-G](s5-g-seat-layouts.md) 做，D2 不再做。内存规则改为用到 95% 为止，见并行规则 §5，下文的旧数字作废。施工分支从 `integration/phase-4-gemini` 切出，由 Gemini 主控复核后合入本线。
 
 本单拆成三路，各写各的目录，互不冲突：
 
