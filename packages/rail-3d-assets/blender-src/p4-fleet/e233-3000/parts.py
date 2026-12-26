@@ -1,13 +1,15 @@
-"""E233-3000: the E233 front in Shonan colours with its own lamps, train number and coupler, and the four-seat bays.
+"""E233-3000: the E233 front in Shonan colours with its own lamps, bumper, skirt, train number and coupler, the four-seat
+bays and the toilet end of car 6. The Green car interior is in green.py.
 
-The moulding is the one of the E233-0, so surface, hood, bumper, wipers and skirt come from ../e233-0/parts.py,
-which is read and never changed from here. Sizes and photos: docs/dispatch/reports/p4-fleet-e233-3000.md.
+The moulding is the one of the E233-0, so surface, hood and wipers come from ../e233-0/parts.py, which is read and never
+changed from here. Sizes and photos: docs/dispatch/reports/p4-fleet-e233-3000.md.
 """
 from math import atan2
 import importlib.util
 from pathlib import Path
 
 import cab
+import green  # noqa: F401  replaces parts of common/doubledeck.py for this series
 from kit import BOTH, SIDES, Batch, V, cos, outline, pi, rounded, sin, spline
 from saloon_transverse import closed, pillow, turned
 
@@ -449,7 +451,57 @@ def aerials(car):
     m.emit("roof_aerials")
 
 
+def end_seat(car):
+    """Priority seat for two against the end wall of car 6, two padded rails across the space in front of it."""
+    k = car["endSeat"]
+    s, x, aisle, wall, floor = -1 if k["side"] == "L" else 1, k["x"], k["aisle"], 1.345, 1.13
+    m, w = Batch(), wall - k["aisle"]
+    zones = [(-s * (w / 2 - .012), k["pad"])] * 2
+    cushion = closed([(-.24, floor + .30), (.205, floor + .30), (.235, floor + .35), (.215, floor + .425), (.12, floor + .437), (-.08, floor + .42), (-.24, floor + .41)], .030)
+    pillow(m, turned(cushion, x - .32, -1), zones, s * (wall - .012), 2.2, .045, .010)
+    back = closed([(.012, floor + .43), (.130, floor + .43), (.108, floor + .60), (.082, floor + .80), (.060, floor + .86), (.012, floor + .86)], .024)
+    pillow(m, turned(back, x, -1), [(a, k["back"]) for a, _ in zones], s * (wall - .012), 2.2, .035, .008)
+    m.box("graphite", x - .27, floor + .285, s * (wall + aisle) / 2, .46, .03, w, .008)
+    for z in (aisle + .02, wall - .03):
+        m.box("graphite", x - .28, floor + .22, s * z, .42, .12, .035, .010)
+        m.box("graphite", x - .10, floor + .11, s * z, .12, .22, .035, .008)
+    r = k["rails"]
+    m.rod("inox", (r["x"], floor, s * r["z"]), (r["x"], 3.24, s * r["z"]), .017, 20)
+    m.lathe("inox", (r["x"], floor, s * r["z"]), (0, 1, 0), [(0, .046), (.010, .044), (.016, .022)], 24)
+    for y in r["y"]:
+        m.rod("inox", (r["x"], y, s * r["z"]), (r["x"], y, s * 1.352), .013, 16)
+        m.tube(k["back"], [(r["x"], y, s * (r["z"] + .07)), (r["x"], y, s * 1.27)], .044, 20)
+        m.rod("inox", (r["x"], y, s * (r["z"] - .024)), (r["x"], y, s * (r["z"] + .045)), .024, 16)
+    h = k["heater"]
+    m.box("white", h, floor + .33, s * 1.315, .52, .42, .075, .012, 3)
+    for i in range(9):
+        m.box("cast", h - .20 + .05 * i, floor + .33, s * 1.2765, .006, .34, .004)
+    m.emit("saloon_end_seat")
+
+
+def pod_face(car):
+    """Toilet wall towards the doorway: steel skirting and corner post, notices, extinguisher cabinet with its red strip."""
+    k = car["podFace"]
+    s, x = -1 if k["side"] == "L" else 1, k["x"]
+    (z0, z1), m = k["z"], Batch()
+    c, w = s * (z0 + z1) / 2, z1 - z0
+    m.box("inox", x - .004, 1.20, c, .010, .13, w, .002)
+    m.box("inox", x + .016, 2.19, s * (z0 + .014), .045, 2.10, .040, .008, 3)
+    m.box("alloy", x - .004, 2.42, s * .98, .010, .40, .55, .003)
+    m.panel("ad3", (x - .0095, 2.42, s * .98), (0, 0, 1), (0, 1, 0), .515, .364)
+    m.box("alloy", x - .002, 1.72, s * .615, .006, .90, .25, .002)
+    m.box("pod_blue", x - .006, 1.72, s * .630, .006, .87, .19, .002)
+    m.box("red", x - .006, 1.72, s * .515, .006, .87, .022, .002)
+    m.plate((x - .0095, 2.02, s * .63), (0, 0, 1), .06, .12, (416, 1792, 128, 256))
+    m.plate((x - .0020, 2.73, s * .98), (0, 0, 1), .10, .10, (160, 1792, 256, 256))
+    m.emit("toilet_face")
+
+
 def build(car):
+    if car.get("endSeat"):
+        end_seat(car)
+    if car.get("podFace"):
+        pod_face(car)
     if car.get("aerials"):
         aerials(car)
     if not car.get("deck"):

@@ -9,6 +9,23 @@ $ink='1a2230'; $paper='ffffff'
 $codes='クハE232-3026','モハE232-3426','モハE233-3026','サロE232-3026','サロE233-3026','モハE232-3826','モハE233-3426','モハE232-3026','モハE233-3226','クハE233-3026','クハE232-3526','サハE233-3026','クハE233-3526'
 $cars=1,2,3,4,5,6,7,8,9,10,11,14,15
 
+# Four-leaf service mark: four broad leaves parted by diagonal lines on a pale edge, drawn for this model.
+function Add-FourLeaf($cx,$cy,$k,$edge,$fill,$line){
+    foreach($pass in @(12,$edge),@(0,$fill)){
+        $e=$pass[0]; $c=$pass[1]
+        foreach($q in @(0,-1),@(1,0),@(0,1),@(-1,0)){
+            # Along the leaf (u) and across it (v).
+            $at={param($u,$v) ($cx+$k*($q[0]*$u-$q[1]*$v)),($cy+$k*($q[1]*$u+$q[0]*$v))}
+            foreach($v in -36,36){$p=& $at 76 $v; Add-Disc $p[0] $p[1] ($k*(64+$e)) $c}
+            $p=& $at 86 0; Add-Disc $p[0] $p[1] ($k*(54+$e)) $c
+            $w=68+$e/2
+            $pts=@(); foreach($z in @(0,0),@(70,$w),@(76,$w),@(108,36),@(110,0),@(108,-36),@(76,(-$w)),@(70,(-$w))){$pts+=& $at $z[0] $z[1]}
+            Add-Poly $pts $c
+        }
+    }
+    foreach($q in @(1,1),@(1,-1)){Add-Stroke ($cx-80*$k*$q[0]) ($cy-80*$k*$q[1]) ($cx+80*$k*$q[0]) ($cy+80*$k*$q[1]) (7*$k) $line}
+}
+
 # Every screen with text shows its default frame from displays.json. Tail-lamp blocks are geometry.
 Save-DefaultFrames
 
@@ -121,36 +138,29 @@ foreach($i in 0..3){Add-Block (128*$i) 0 64 512 'a83a50'}
 foreach($i in 0..4000){Add-Block $rng.Next(0,512) $rng.Next(0,512) 2 2 @('b96f76','9d3349')[$i%2]}
 Save-Art 'floor_red'
 
-# Green cars. Cushion: curved shards in magenta, violet and brick, dark outlines.
-New-Canvas 1024 1024 '7a1a55'
-$tones='861d5c','64205f','93284a','74185a','532068','8f1f5e','9c3440','6b1e5c'
-foreach($i in 0..120){
-    $x=$rng.Next(0,1024); $y=$rng.Next(0,1024); $r=$rng.Next(60,150); $a=$rng.Next(0,360); $w=$rng.Next(40,95)
-    foreach($dx in -1024,0,1024){foreach($dy in -1024,0,1024){
-        $b=Get-Paint $tones[$i%$tones.Count]
-        $g.FillPie($b,[float]($x+$dx-$r),[float]($y+$dy-$r),[float](2*$r),[float](2*$r),[float]$a,[float]$w)
+# Green cars: plum cloth with small red and violet leaves for the lower deck and the ends, blue cloth with violet and green flecks upstairs.
+foreach($v in @('green_fabric','69123f',@('7c164c','55103a','8c1f45','5e154e','78195c','982a48'),1),@('blue_fabric','171c56',@('262e90','10133c','3a40a8','2a2470','4a44a6','1d3f50'),0)){
+    New-Canvas 1024 1024 $v[1]
+    foreach($i in 0..5200){
+        $x=$rng.Next(0,1024); $y=$rng.Next(0,1024); $r=$rng.Next(8,24); $a=$rng.Next(0,360); $w=$rng.Next(40,100)
+        $b=Get-Paint $v[2][$i%6]
+        foreach($dx in 0,-1024,1024){foreach($dy in 0,-1024,1024){
+            if($x+$dx -lt -30 -or $x+$dx -gt 1054 -or $y+$dy -lt -30 -or $y+$dy -gt 1054){continue}
+            if($v[3]){$g.FillPie($b,[float]($x+$dx-$r),[float]($y+$dy-$r),[float](2*$r),[float](2*$r),[float]$a,[float]$w)}
+            else{$h=[float]($r*.42); $k=[float]($r*.75); $g.FillPolygon($b,[Drawing.PointF[]]@([Drawing.PointF]::new($x+$dx-$k,$y+$dy),[Drawing.PointF]::new($x+$dx,$y+$dy-$h),[Drawing.PointF]::new($x+$dx+$k,$y+$dy),[Drawing.PointF]::new($x+$dx,$y+$dy+$h)))}
+        }}
         $b.Dispose()
-    }}
+    }
+    Save-Art $v[0]
 }
-foreach($i in 0..80){
-    $x=$rng.Next(0,1024); $y=$rng.Next(0,1024); $r=$rng.Next(70,220); $a=$rng.Next(0,360)
-    $pen=[Drawing.Pen]::new([Drawing.ColorTranslator]::FromHtml("#$(@('3f1240','4d1640','b8484a')[$i%3])"),3)
-    foreach($dx in -1024,0,1024){foreach($dy in -1024,0,1024){$g.DrawArc($pen,[float]($x+$dx-$r),[float]($y+$dy-$r),[float](2*$r),[float](2*$r),[float]$a,120)}}
-    $pen.Dispose()
-}
-Save-Art 'green_fabric'
-New-Canvas 512 512 'a3a8b0'
-foreach($i in 0..5200){Add-Block $rng.Next(0,512) $rng.Next(0,512) 3 3 @('adb2ba','989fa8','a9aeb7','9da3ac')[$i%4]}
-foreach($i in 0..420){$x=[math]::Floor($rng.Next(0,512)/11)*11; $y=$rng.Next(-80,512); $n=$rng.Next(30,110); $c=@('8b9199','959ba4','b0b5bc')[$i%3]
-    for($j=0;$j -lt $n;$j+=3){foreach($k in 0..2){Add-Block ($x+$rng.Next(0,9)) ($y+$j) 2 2 $c}}}
-Save-Art 'grey_fabric'
-foreach($v in @('carpet','c0452f','cc5038','b43c28','c74b33','aa3825'),@('cork','8a6a4c','947355','7f6044','8f6e50','77593e'),@('stair_floor','54585c','5e6266','4a4e52','66696d','44484b')){
+foreach($v in @('carpet','2f4f77','355884','2a476c','3a5d88','26405f'),@('cork','8a6a4c','947355','7f6044','8f6e50','77593e'),@('stair_floor','54585c','5e6266','4a4e52','66696d','44484b')){
     New-Canvas 512 512 $v[1]
     foreach($i in 0..9000){Add-Block $rng.Next(0,512) $rng.Next(0,512) 3 2 $v[2+$i%4]}
     Save-Art $v[0]
 }
-New-Canvas 1024 1024 '2c2b2c'
-foreach($i in 0..2600){$x=$rng.Next(0,1024); Add-Block $x $rng.Next(-300,1024) $rng.Next(1,3) $rng.Next(120,600) @('373536','232223','413e3d','1c1b1c')[$i%4]}
+# Pale grey wood with fine upright grain.
+New-Canvas 1024 1024 'b0a797'
+foreach($i in 0..2600){$x=$rng.Next(0,1024); Add-Block $x $rng.Next(-300,1024) $rng.Next(1,4) $rng.Next(120,600) @('b8b0a1','a79e8e','bdb5a6','a1988a')[$i%4]}
 Save-Art 'wood'
 # Opaque labels.
 New-Canvas 2048 2048 'f1f3f4'
@@ -215,10 +225,10 @@ Add-Round 452 1850 56 160 20 $paper; Add-Stroke 480 1846 480 1820 12 $paper; Add
 # Green cars: marks beside the screens, seat-back and wall notices, washroom sign.
 foreach($i in 0,1){
     $y=1152+192*$i
-    Add-Block 1088 $y 512 128 '33363a'
+    Add-Block 1088 $y 512 128 '1f2125'
     Write-Centered @('4','5')[$i] 1096 ($y-10) 140 112 '3f6fe0'
     Add-Round 1284 ($y+8) 112 112 8 '8f9598'
-    foreach($q in @(1,1),@(-1,1),@(-1,-1),@(1,-1)){Add-Round (1340+27*$q[0]-22) ($y+56+24*$q[1]-20) 44 40 14 '2fa043'}
+    Add-FourLeaf 1340 ($y+57) .43 'f4f7f4' '2fa043' 'f4f7f4'
     Write-Centered 'GREEN CAR' 1276 ($y+104) 128 15 '2fa043'
     Add-Disc 1510 ($y+64) 112 'd8322a'; Add-Disc 1510 ($y+64) 88 'f4f4f2'; Add-Stroke 1482 ($y+70) 1538 ($y+70) 12 $ink; Add-Stroke 1482 ($y+36) 1538 ($y+92) 10 'd8322a'
 }
@@ -237,6 +247,13 @@ Add-Block 1872 1152 176 176 'f3f1ea'
 Add-Poly @(1900,1230,1960,1168,2020,1230) 'ffc814'; Write-Centered '!' 1920 1172 80 52 $ink
 foreach($i in 0..2){Add-Block 1892 (1250+22*$i) (136-30*$i) 8 '6d747b'}
 Add-Block 1088 1952 768 96 '33363a'
+# Notice on the deck door and the white slip on its outside.
+Add-Block 1088 1840 384 104 'f7f8f5'
+Add-FourLeaf 1125 1870 .22 'e4f2e4' '2fa043' 'f7f8f5'
+Write-Label 'ここはグリーン車のデッキです' 1158 1856 20 $ink
+Write-Label 'デッキに立つ場合もグリーン券が必要です' 1100 1908 17 $ink
+Add-Block 1488 1840 120 104 'f7f8f5'
+foreach($i in 0..3){Add-Block 1500 (1856+20*$i) (90-22*($i%3)) 7 '8a94a4'}
 Write-Label 'お手洗・洗面所' 1106 1956 52 $paper; Write-Label 'Toilet' 1560 1966 40 $paper
 Save-Art 'labels'
 
@@ -257,20 +274,7 @@ foreach($i in 0..12){
 }
 Add-Round 1024 272 152 152 8 '1f63c0'; Add-Pram 1024 272 152 $paper '1f63c0'
 Add-Round 1184 272 152 152 8 '1f63c0'; Add-Wheelchair 1184 272 152 $paper '1f63c0'
-# Four-leaf service mark: four broad leaves parted by diagonal lines on a pale edge, drawn for this model.
-foreach($pass in @(12,'dff3df'),@(0,'3fa63c')){
-    $e=$pass[0]; $c=$pass[1]
-    foreach($q in @(0,-1),@(1,0),@(0,1),@(-1,0)){
-        # Along the leaf (u) and across it (v).
-        $at={param($u,$v) (1688+$q[0]*$u-$q[1]*$v),(568+$q[1]*$u+$q[0]*$v)}
-        foreach($v in -36,36){$p=& $at 76 $v; Add-Disc $p[0] $p[1] (64+$e) $c}
-        $p=& $at 86 0; Add-Disc $p[0] $p[1] (54+$e) $c
-        $w=68+$e/2
-        $pts=@(); foreach($k in @(0,0),@(70,$w),@(76,$w),@(108,36),@(110,0),@(108,-36),@(76,(-$w)),@(70,(-$w))){$pts+=& $at $k[0] $k[1]}
-        Add-Poly $pts $c
-    }
-}
-foreach($q in @(1,1),@(1,-1)){Add-Stroke (1688-80*$q[0]) (568-80*$q[1]) (1688+80*$q[0]) (568+80*$q[1]) 7 'e8f7e8'}
+Add-FourLeaf 1688 568 1 'dff3df' '3fa63c' 'e8f7e8'
 # Green window sticker for the priority seats.
 Add-Round 1360 272 456 152 10 '2c8a3c'; Write-Centered '優先席' 1360 270 456 62 $paper
 Add-Block 1360 352 456 58 'f2f6f1'
@@ -286,4 +290,23 @@ foreach($i in 0..47){
     $t=if($i%2){"${n}C  ${n}D"}else{"${n}A  ${n}B"}
     Write-Centered $t $x ($y+8) 256 50 '3a4148'
 }
+# The same numbers in white for the red racks: rows 1 to 3 and 21 to 23.
+$rows=1,2,3,21,22,23
+foreach($i in 0..11){
+    $x=256*($i%8); $y=1376+80*[math]::Floor($i/8); $n=$rows[[math]::Floor($i/2)]
+    $t=if($i%2){"${n}C  ${n}D"}else{"${n}A  ${n}B"}
+    Write-Centered $t $x ($y+18) 256 42 $paper
+}
+# Row of ten sailing boats on the hem of the head cloth.
+foreach($i in 0..9){
+    $x=680+51.2*$i+25; $y=1312
+    Add-Poly @(($x+2),($y+2),($x+2),($y+28),($x+19),($y+28)) '5f8fd0'
+    Add-Poly @(($x-2),($y+8),($x-2),($y+28),($x-14),($y+28)) 'd98a90'
+    Add-Poly @(($x-16),($y+31),($x+20),($y+31),($x+13),($y+38),($x-10),($y+38)) '5f8fd0'
+}
+# Plate above the door button of the Green cars.
+Add-Round 300 1150 90 128 8 '2b2f33'; Add-Poly @(345,1162,380,1198,310,1198) 'f0c81e'; Add-Block 334 1198 22 26 'f0c81e'; Write-Centered 'ドア' 300 1230 90 32 $paper
+# Priority seat notice on the end windows: name above, four pictograms below.
+Add-Round 16 1142 208 156 6 'f4f7f3'; Add-Block 16 1142 208 58 '2c8a3c'; Write-Centered '優先席' 16 1144 208 46 $paper
+foreach($i in 0..3){$x=46+49*$i; Add-Round ($x-21) 1210 42 80 5 '2f86b8'; Add-Disc $x 1224 15 $paper; Add-Stroke $x 1240 ($x+4) 1258 15 $paper; Add-Stroke ($x+4) 1260 ($x+12) 1278 9 $paper}
 Save-Art 'decals'

@@ -90,6 +90,27 @@
       "licence": "CC BY-SA 3.0",
       "date": "2013-08-16",
       "shows": "Lit cab of an E233-3000: meters at the left, conductor page in the centre, right screen dark."
+    },
+    "green-upper": {
+      "url": "https://commons.wikimedia.org/wiki/File:E233kei_green_car_2_floor.JPG",
+      "author": "Toshinori baba",
+      "licence": "CC BY-SA 3.0",
+      "date": "2012-01-27",
+      "shows": "Upper deck of a Green car: display beside the doorway with 東京 in orange, 行 in green and green running text; car number, service mark and smoking sign below."
+    },
+    "green-lower": {
+      "url": "https://commons.wikimedia.org/wiki/File:E233kei_green_car_1floor.JPG",
+      "author": "Toshinori baba",
+      "licence": "CC BY-SA 3.0",
+      "date": "2012-01-27",
+      "shows": "Lower deck: For in green, Tōkyō in orange, orange running text."
+    },
+    "green-end": {
+      "url": "https://commons.wikimedia.org/wiki/File:E233kei_green_car_1floor_NO2.JPG",
+      "author": "Toshinori baba",
+      "licence": "CC BY-SA 3.0",
+      "date": "2012-01-27",
+      "shows": "End saloon: grey housing above the gangway door, Next in green, Hayakawa in orange, orange running text."
     }
   },
   "fonts": {
@@ -144,7 +165,8 @@
     "Display above the doors with 小金井 and 次は 恵比寿: photographed for Tokyo.",
     "Conductor page for ten cars: photographed on a 5-car set; temperatures and passenger numbers are those of the photo.",
     "Two small green words at the upper left and the code before 車掌情報 on the conductor page cannot be read and are left out.",
-    "Dwell time and page order of every screen."
+    "Dwell time and page order of every screen.",
+    "Green car displays for this train: photographed for Tokyo and for Hayakawa in 2012."
   ],
   "screens": {
     "front": {
@@ -5386,6 +5408,119 @@
               "color": "15181c",
               "to": "1c2024"
             }
+          ]
+        }
+      }
+    },
+    "greenSaloon": {
+      "nodes": [
+        "saloon_lcd_walls"
+      ],
+      "material": "green_led",
+      "kind": "led",
+      "dots": [
+        96,
+        32
+      ],
+      "dotPx": 10,
+      "counted": "Two lines of 16 dots; six characters of 16 dots fill the width on the photo of the lower deck.",
+      "default": "destination",
+      "rotation": [
+        "destination",
+        "next"
+      ],
+      "rotationNote": "The lower line runs from right to left; speed and order not found.",
+      "frames": {
+        "destination": {
+          "content": {
+            "type": "普通",
+            "destination": "小金井",
+            "scroll": "この電車は、湘南新宿ライン宇都宮線直通、普通、小金井行きです。"
+          },
+          "seconds": null,
+          "source": [
+            "green-upper"
+          ],
+          "composed": "Layout and colours of the photo with the destination of 2548Y; first six characters of the running text.",
+          "dots": [
+            "...........O.......................O....................O.....O.................................",
+            "...........O......................O.O...................O.....O.................................",
+            "...........O.....................O...O..................O.....O.................................",
+            "......O....O....O...............O.....O..............OOOOOOOOOOOOO..................G...........",
+            "......O....O....O..............O.......O................O.....O....................G...GGGGG....",
+            "......O....O.....O............O.........O...............O.....O...................G.............",
+            "......O....O.....O..........OO..OOOOOOO..OO.............O.....O......................G..........",
+            ".....O.....O.....O.................O....................O.....O.....................G.GGGGGGG...",
+            ".....O.....O......O................O................OOOOOOOOOOOOOOO................GG.....G.....",
+            ".....O.....O......O..........OOOOOOOOOOOOO..............O.....O...................G.G.....G.....",
+            "....O......O......O................O....................O.....O.....................G.....G.....",
+            "...........O...................O...O...O...............O......O.....................G.....G.....",
+            "...........O....................O..O...O...............O......O.....................G.....G.....",
+            "...........O....................O..O..O...............O.......O.....................G...GGG.....",
+            ".........OOO................OOOOOOOOOOOOOOO..........O........O.................................",
+            "................................................................................................",
+            ".................................GGGGGGGGGGGGG.........G........................................",
+            ".......................................G...............G..........G........G....................",
+            "....GGGGGGGG.........GGGGG......GGGGGGGGGGGGGGG..GGGGGGGGGGGGG....G........G....................",
+            "...................GG.G...GG....G......G......G........G.........G....GGGGGGGG..................",
+            "..................G...G.....G...G.GGGG.G.GGGG.G........G.........G.........G....................",
+            ".................G....G.....G..........G..........GGGGGGGGGGG....G.........G....................",
+            ".................G....G......G....GGGG.G.GGGG.....G....G....G....G.........G....................",
+            "................G....G.......G....................GGGGGGGGGGG....G.........G....................",
+            "...G............G....G.......G....GGGGGGGGGGG.....G....G....G....G.........G....................",
+            "..G.............G....G.......G....G....G....G.....GGGGGGGGGGG....G.........G....................",
+            "..G.............G...G.......G.....GGGGGGGGGGG..........G.........G.....GGGGG....................",
+            "..G..............G..G.......G.....G....G....G..........G.........G....G....GG...................",
+            "...G..............GG......GG......GGGGGGGGGGG.G.GGGGGGGGGGGGGGG...G...G....G.G..G...............",
+            "....GGGGGGGGG...........GG.............G......G........G..........G....GGGG......G..............",
+            ".......................................GGGGGGGG........G..........................G.............",
+            "................................................................................................"
+          ]
+        },
+        "next": {
+          "content": {
+            "next": "恵比寿",
+            "scroll": "この電車は、湘南新宿ライン宇都宮線直通、普通、小金井行きです。"
+          },
+          "seconds": null,
+          "source": [
+            "green-end",
+            "green-lower"
+          ],
+          "composed": "Layout and colours of the English page on the photo, set in Japanese.",
+          "dots": [
+            ".......G...............................................O..........O......O............O.........",
+            ".G.....G..........G........G....................OOOOOOOOOOOOOOO...O......O............O.........",
+            "..G....G..........G........G...........................O..........O......O.......OOOOOOOOOOOOO..",
+            "...G..GGGGGGGGG..G....GGGGGGGG....................OOOOOOOOOOO.....O......O............O.........",
+            "......G..G....G..G.........G......................O....O....O.....O......O....O...OOOOOOOOOOO...",
+            ".....G...G...G...G.........G......................O....O....O.....OOOOO..O..OO........O.........",
+            ".....G...G..G....G.........G......................OOOOOOOOOOO.....O......OOO....OOOOOOOOOOOOOOO.",
+            ".........G.......G.........G......................O....O....O.....O......O...........O......O...",
+            "........G.G......G.........G......................O....O....O.....O......O...........O......O...",
+            "...G....G.G......G.........G......................OOOOOOOOOOO.....O......O.......OOOOOOOOOOOOOO.",
+            "..G....G...G.....G.....GGGGG............................O.........O......O..........O.......O...",
+            ".G.....G...G.....G....G....GG.......................O....O........O......O.........O..O.....O...",
+            "G.....G.....G.....G...G....G.G...................O..O......O.O....O..OO..O....O...O....O....O...",
+            ".....G.......G....G....GGGG......................O..O......O..O...OOO....O....O.OO..........O...",
+            "....G.........G.................................O....OOOOOOO..O.OOO.......OOOOO...........OOO...",
+            "................................................................................................",
+            ".................................OOOOOOOOOOOOO.........O........................................",
+            ".......................................O...............O..........O........O....................",
+            "....OOOOOOOO.........OOOOO......OOOOOOOOOOOOOOO..OOOOOOOOOOOOO....O........O....................",
+            "...................OO.O...OO....O......O......O........O.........O....OOOOOOOO..................",
+            "..................O...O.....O...O.OOOO.O.OOOO.O........O.........O.........O....................",
+            ".................O....O.....O..........O..........OOOOOOOOOOO....O.........O....................",
+            ".................O....O......O....OOOO.O.OOOO.....O....O....O....O.........O....................",
+            "................O....O.......O....................OOOOOOOOOOO....O.........O....................",
+            "...O............O....O.......O....OOOOOOOOOOO.....O....O....O....O.........O....................",
+            "..O.............O....O.......O....O....O....O.....OOOOOOOOOOO....O.........O....................",
+            "..O.............O...O.......O.....OOOOOOOOOOO..........O.........O.....OOOOO....................",
+            "..O..............O..O.......O.....O....O....O..........O.........O....O....OO...................",
+            "...O..............OO......OO......OOOOOOOOOOO.O.OOOOOOOOOOOOOOO...O...O....O.O..O...............",
+            "....OOOOOOOOO...........OO.............O......O........O..........O....OOOO......O..............",
+            ".......................................OOOOOOOO........O..........................O.............",
+            "................................................................................................"
           ]
         }
       }
