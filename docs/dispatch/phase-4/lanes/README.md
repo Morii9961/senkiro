@@ -62,10 +62,10 @@
 2. **内存用到 95% 为止**（Morii，2026-12-26）。不再预留余量，也不限制每条线开几个 Blender 或几个会话。启动大程序前跑下面这句，两个数都不小于自己的峰值就开；不够就先做不吃内存的单，不要停工等待。
 
    ```powershell
-   $o = Get-CimInstance Win32_OperatingSystem; '{0:N1} GB commit, {1:N1} GB physical' -f (($o.FreeVirtualMemory - 0.05 * $o.TotalVirtualMemorySize) / 1MB), (($o.FreePhysicalMemory - 0.05 * $o.TotalVisibleMemorySize) / 1MB)
+   $o = Get-CimInstance Win32_OperatingSystem; $pf = (Get-CimInstance Win32_PageFileUsage | Measure-Object AllocatedBaseSize -Sum).Sum / 1024; $grow = [math]::Max(0, [math]::Min(24 - $pf, (Get-PSDrive C).Free / 1GB - 8)); '{0:N1} GB commit, {1:N1} GB physical' -f (($o.FreeVirtualMemory - 0.05 * $o.TotalVirtualMemorySize) / 1MB + $grow), (($o.FreePhysicalMemory - 0.05 * $o.TotalVisibleMemorySize) / 1MB)
    ```
 
-   实测峰值（提交 / 物理）：Blender 建一款车 4.0 / 2.3 GB，城市编译 1.8 / 1.7 GB。全量测试没有实测，第一个跑的人请记下来。现在先见底的是提交量：2026-12-26 18:02 上限 32.7 GB，虚拟内存只有 C 盘 1 GB。E 盘那份重启后仍没有建出来，最可能的原因是 E 盘开了 BitLocker，开机建文件时还没解锁；已请 Morii 改为调大 C 盘那份。
+   实测峰值（提交 / 物理）：Blender 建一款车 4.0 / 2.3 GB，城市编译 1.8 / 1.7 GB。全量测试没有实测，第一个跑的人请记下来。2026-12-26 18:18 起，虚拟内存改为只放 C 盘、由系统管理，会按需变大，最多约 24 GB。检查句已把还能变大的部分算进提交量，并给 C 盘留 8 GB。文件变大的那一瞬间，新进程可能启动失败（bash 报 `Resource temporarily unavailable`），这不算测试失败，重跑即可。
 3. **全量测试**一次只跑一份，先取 `E:\Workteree\.full-test.lock`，跑完就删。这是为了不让计时用例互相拖到超时，与内存无关。
 4. **不占 C 盘**。临时渲染、贴图和下载放 `E:\Workteree\SENKIRO-evidence\<日期>\<单号>\`，GLB 放 `E:\Workteree\SENKIRO-packs\`，都不进 Git。
 5. 只停自己启动的程序。不删别人的文件、分支、工作树或会话，不用裸 `git stash`。
