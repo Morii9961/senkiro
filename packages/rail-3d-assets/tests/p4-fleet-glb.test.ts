@@ -19,7 +19,10 @@ interface Spec {
     string,
     { paint?: boolean; clearcoat?: number; clearcoatRoughness?: number; alpha?: number }
   >;
-  cars: Record<string, { file: string; number: string; audit: { length: number } }>;
+  cars: Record<
+    string,
+    { file: string; number: string; audit: { length: number; steel?: boolean } }
+  >;
 }
 
 const specs = readdirSync(folder)
@@ -213,10 +216,19 @@ for (const [key, series] of Object.entries(p4Fleet)) {
           expect(nodes.get(bogie)?.translation?.[0]).toBeCloseTo(car.bogieCentersM[i] ?? NaN, 3);
         }
 
-        // A painted body carries its lacquer; nothing but paint and window glass does.
-        const materials = specs.find((s) => s.series === key)?.materials ?? {};
+        // A painted body (or painted steel front cap on a stainless train) carries its lacquer;
+        // nothing but paint and window glass does.
+        const spec = specs.find((s) => s.series === key);
+        const materials = spec?.materials ?? {};
+        const isSteel = spec?.cars[name]?.audit?.steel !== false;
         const paints = Object.keys(materials).filter((k) => materials[k]?.paint);
-        for (const paint of paints) {
+        const usedPaints = paints.filter((paint) =>
+          doc.materials.some((m) => m.name === `mat_v3_${paint}`),
+        );
+        if (!isSteel) {
+          expect(usedPaints.length, name).toBeGreaterThan(0);
+        }
+        for (const paint of usedPaints) {
           const coat = doc.materials.find((m) => m.name === `mat_v3_${paint}`)?.extensions
             ?.KHR_materials_clearcoat;
           expect(coat?.clearcoatFactor, paint).toBeCloseTo(materials[paint]?.clearcoat ?? 0.92, 3);
@@ -225,17 +237,14 @@ for (const [key, series] of Object.entries(p4Fleet)) {
             3,
           );
         }
-        if (paints.length > 0) {
-          const coated = doc.materials.filter((m) => m.extensions?.KHR_materials_clearcoat);
-          expect(coated.filter((m) => m.alphaMode !== 'BLEND').map((m) => m.name.slice(7))).toEqual(
-            expect.arrayContaining(paints),
-          );
-          expect(coated.filter((m) => m.alphaMode !== 'BLEND')).toHaveLength(paints.length);
-        }
+        const opaqueCoated = doc.materials
+          .filter((m) => m.extensions?.KHR_materials_clearcoat && m.alphaMode !== 'BLEND')
+          .map((m) => m.name.slice(7));
+        expect(opaqueCoated.sort()).toEqual([...usedPaints].sort());
 
         // Stainless trains: two brushed-steel looks, each with its own 2048 px normal and roughness maps.
         const maps = new Set<number>();
-        const finishes = paints.length > 0 ? [] : ['brushed', 'dull'];
+        const finishes = isSteel ? ['brushed', 'dull'] : [];
         for (const finish of finishes) {
           const steel = doc.materials.find((m) => m.name === `mat_v3_${finish}`);
           for (const map of [

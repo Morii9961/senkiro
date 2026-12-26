@@ -1,0 +1,185 @@
+{
+  "01-front": {
+    "cars": { "lead": 0 },
+    "eye": [21.5, 2.1, 0],
+    "look": [9.6, 2.02, 0],
+    "lens": 66,
+    "size": [1500, 1700]
+  },
+  "02-quarter": {
+    "cars": { "lead": 0 },
+    "eye": [18.5, 3.1, 8.6],
+    "look": [4.5, 1.98, 0],
+    "lens": 43
+  },
+  "03-side": {
+    "cars": { "lead": 0 },
+    "eye": [0, 2.04, -55],
+    "look": [0, 2.04, 0],
+    "lens": 92,
+    "size": [3840, 960]
+  },
+  "04-front-detail": {
+    "cars": { "lead": 0 },
+    "eye": [14.5, 2.35, -3.5],
+    "look": [9.4, 2.1, 0],
+    "lens": 58,
+    "size": [1500, 1500]
+  },
+  "05-roof": {
+    "cars": { "lead": 0 },
+    "eye": [14.5, 7.2, 5.2],
+    "look": [0.0, 3.6, 0],
+    "lens": 36,
+    "size": [1700, 1200]
+  },
+  "06-underside": {
+    "cars": { "lead": 0 },
+    "eye": [7.8, 0.25, -2.9],
+    "look": [1.5, 0.85, 0.2],
+    "lens": 20,
+    "exposure": 0.8
+  },
+  "07-cab": {
+    "cars": { "lead": 0 },
+    "eye": [8.15, 2.52, -0.58],
+    "look": [9.16, 2.0, -0.82],
+    "lens": 20,
+    "size": [1920, 1200],
+    "exposure": 1.6
+  },
+  "08-saloon": {
+    "cars": { "lead": 0 },
+    "eye": [6.5, 2.55, 0.0],
+    "look": [-3.5, 1.98, 0],
+    "lens": 20,
+    "exposure": 1.7
+  },
+  "09-seats": {
+    "cars": { "lead": 0 },
+    "eye": [1.85, 2.35, -0.05],
+    "look": [-1.8, 1.72, 0.95],
+    "lens": 22,
+    "exposure": 1.7
+  },
+  "10-doors-closed": {
+    "cars": { "lead": 0 },
+    "eye": [2.2, 2.1, -5.6],
+    "look": [0.0, 2.1, -1.45],
+    "lens": 30
+  },
+  "11-doors-open": {
+    "cars": { "lead": 0 },
+    "eye": [2.2, 2.1, -5.6],
+    "look": [0.0, 2.1, -1.45],
+    "lens": 30,
+    "doors": 1
+  },
+  "12-aux-seats": {
+    "cars": { "lead": 0 },
+    "eye": [0.25, 2.28, -0.1],
+    "look": [1.75, 1.72, 1.0],
+    "lens": 22,
+    "exposure": 1.7
+  },
+  "13-crew-door": {
+    "cars": { "lead": 0 },
+    "eye": [10.6, 2.1, -5.4],
+    "look": [8.4, 2.1, -1.4],
+    "lens": 36
+  },
+  "14-toilet": {
+    "cars": { "lead-rear": 0 },
+    "eye": [-5.2, 2.45, 0.35],
+    "look": [-8.4, 1.9, -0.7],
+    "lens": 20,
+    "exposure": 1.6
+  },
+  "15-lead-rear-side": {
+    "cars": { "lead-rear": 0 },
+    "eye": [0, 2.04, -55],
+    "look": [0, 2.04, 0],
+    "lens": 92,
+    "size": [3840, 960]
+  },
+  "20-mid-side": {
+    "cars": { "mid": 0 },
+    "eye": [0, 2.04, -55],
+    "look": [0, 2.04, 0],
+    "lens": 92,
+    "size": [3840, 960]
+  },
+  "30-panto-1": {
+    "cars": { "mid-panto-1": 0 },
+    "eye": [-11.5, 6.2, -4.6],
+    "look": [-6.5, 4.1, 0],
+    "lens": 48
+  },
+  "31-panto-2": {
+    "cars": { "mid-panto-2": 0 },
+    "eye": [13.5, 6.5, -5.8],
+    "look": [0.0, 4.0, 0],
+    "lens": 36,
+    "size": [1800, 1100]
+  },
+  "32-panto-2-side": {
+    "cars": { "mid-panto-2": 0 },
+    "eye": [0, 2.3, -55],
+    "look": [0, 2.3, 0],
+    "lens": 92,
+    "size": [3840, 960]
+  },
+  "60-consist": {
+    "cars": { "lead": 0, "mid": -20.0, "mid-panto-2": -40.0 },
+    "eye": [26, 3.6, 11.0],
+    "look": [-6.0, 2.1, 0],
+    "lens": 50,
+    "size": [2000, 1000]
+  },
+  "70-sign-front": {
+    "cars": { "lead": 0 },
+    "eye": [13.8, 2.95, -0.35],
+    "look": [9.75, 2.98, -0.35],
+    "lens": 64,
+    "exposure": -0.5
+  },
+  "71-sign-side": {
+    "cars": { "lead": 0 },
+    "eye": [3.125, 2.95, -4.8],
+    "look": [3.125, 3.085, -1.47],
+    "lens": 52,
+    "exposure": -0.5
+  },
+  "72-screens-ceiling": {
+    "cars": { "lead": 0 },
+    "eye": [5.15, 2.72, 0.0],
+    "look": [3.125, 3.08, 0.0],
+    "lens": 36,
+    "exposure": 0.4,
+    "hide": ["tsurikawa"]
+  },
+  "74-screens-cab": {
+    "cars": { "lead": 0 },
+    "eye": [8.35, 2.4, -0.82],
+    "look": [9.17, 2.06, -0.5],
+    "lens": 44,
+    "exposure": 0.6
+  },
+  "75-lamps-head": {
+    "cars": { "lead": 0 },
+    "eye": [16.5, 1.75, 0],
+    "look": [9.7, 1.72, 0],
+    "lens": 72,
+    "size": [1500, 1100],
+    "exposure": -0.5
+  },
+  "76-lamps-tail": {
+    "cars": { "lead-rear": 0 },
+    "eye": [16.5, 1.75, 0],
+    "look": [9.7, 1.72, 0],
+    "lens": 72,
+    "size": [1500, 1100],
+    "rear": true,
+    "exposure": -0.5
+  }
+}
