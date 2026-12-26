@@ -5,7 +5,7 @@
   "integration_branch": "integration/phase-4",
   "integration_worktree": "E:/SENKIRO/worktrees/integration-phase-4",
   "fork": "38ba910",
-  "updated_at": "2026-12-26T13:36:31+08:00",
+  "updated_at": "2026-12-26T14:08:00+08:00",
   "units": [
     {
       "id": "P4-W0-S1",
@@ -673,8 +673,8 @@
         "packages/rail-3d-assets/blender-src/p4-fleet/n700s/**",
         "packages/rail-3d-assets/src/manifests/p4-fleet-cx.ts"
       ],
-      "status": "planned",
-      "note": "首个里程碑 974c6d3 已保存；车头收成针尖，移交 Codex 重做",
+      "status": "in_progress",
+      "note": "J27 车头 M1 源码已提交（01a23ca），174 条用例过；还没有出图",
       "launch": "974c6d3",
       "lane": "codex"
     },
@@ -911,20 +911,23 @@
       "id": "P4-S6-H",
       "wave": "P4-W4",
       "title": "神户与函馆城市包（没有 PLATEAU）",
-      "executor": "Claude Opus 5.6",
+      "executor": "Codex GPT-6.3 Astra",
       "effort": "high",
-      "trailer": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
-      "branch": "claude/p4-city-no-plateau",
-      "worktree": "E:/Workteree/SENKIRO/claude-city-no-plateau",
-      "brief": null,
+      "trailer": "Co-authored-by: Codex <267193182+codex@users.noreply.github.com>",
+      "branch": "cx/p4-city-no-plateau",
+      "worktree": "E:/Workteree/SENKIRO/cx-city-no-plateau",
+      "brief": "docs/dispatch/phase-4/codex-compute.md",
       "report": "docs/dispatch/reports/p4-city-no-plateau.md",
       "depends_on": [
-        "P4-S6-B"
+        "P4-S6-I"
       ],
-      "owned_paths": [],
+      "owned_paths": [
+        "packages/city-3d-compiler/**",
+        "packages/city-3d-core/src/**"
+      ],
       "status": "planned",
-      "lane": "claude",
-      "note": "先定格式放宽办法与神户 DSM 许可，见 README §6 遗留事项 6"
+      "lane": "codex",
+      "note": "神户 DSM 许可不明确就不用，改按 OSM 层数估高并标注"
     },
     {
       "id": "P4-S5-D1",
@@ -976,7 +979,7 @@
       ],
       "status": "planned",
       "lane": "gemini",
-      "note": "另补阪急 PRiVACE 车与近铁 80000 的 41 席数据"
+      "note": "另补阪急 PRiVACE 车；近铁 80000 席位订正转 P4-S5-G"
     },
     {
       "id": "P4-S5-D3",
@@ -1063,13 +1066,168 @@
         "packages/rail-3d-assets/blender-src/p4-fleet/common/<新文件>",
         "packages/rail-3d-assets/blender-src/p4-fleet/e235-1000/**"
       ],
+      "status": "in_progress",
+      "lane": "codex",
+      "note": "F-01 五车参数已提交（6c0abbc），169 条用例过；还没有出图",
+      "launch": "f9ee2d5"
+    },
+    {
+      "id": "P4-S5-G",
+      "wave": "P4-W5",
+      "title": "其余 21 款车的席位图",
+      "executor": "Gemini 4 Neon",
+      "effort": "high",
+      "trailer": "Co-authored-by: gemini-code-assist[bot] <176961590+gemini-code-assist[bot]@users.noreply.github.com>",
+      "branch": "gm/p4-seat-layouts",
+      "worktree": "E:/Workteree/SENKIRO/gm-seat-layouts",
+      "brief": "docs/dispatch/phase-4/s5-g-seat-layouts.md",
+      "report": "docs/dispatch/reports/p4-seat-layouts-2.md",
+      "depends_on": [
+        "P4-S5-B"
+      ],
+      "owned_paths": [
+        "packages/rolling-stock/src/seat-layout/**"
+      ],
+      "status": "planned",
+      "lane": "gemini",
+      "note": "不用 Blender，与车模同时做"
+    },
+    {
+      "id": "P4-S6-I",
+      "wave": "P4-W6",
+      "title": "编译器分块流式化，两条全环",
+      "executor": "Codex GPT-6.3 Astra",
+      "effort": "high",
+      "trailer": "Co-authored-by: Codex <267193182+codex@users.noreply.github.com>",
+      "branch": "cx/p4-city-loops",
+      "worktree": "E:/Workteree/SENKIRO/cx-city-loops",
+      "brief": "docs/dispatch/phase-4/codex-compute.md",
+      "report": "docs/dispatch/reports/p4-city-loops.md",
+      "depends_on": [
+        "P4-S6-B1"
+      ],
+      "owned_paths": [
+        "packages/city-3d-compiler/**",
+        "packages/city-3d-core/src/**",
+        "packages/world-3d-motion/**"
+      ],
       "status": "planned",
       "lane": "codex",
-      "note": "E235-1000 先用，再供三条线的通勤车共用"
+      "note": "大阪环状线先，山手线后；顺带补横滨水面"
+    },
+    {
+      "id": "P4-S9",
+      "wave": "P4-W6",
+      "title": "真实时刻表进路线搜索",
+      "executor": "Codex GPT-6.3 Astra",
+      "effort": "high",
+      "trailer": "Co-authored-by: Codex <267193182+codex@users.noreply.github.com>",
+      "branch": "cx/p4-timetables",
+      "worktree": "E:/Workteree/SENKIRO/cx-timetables",
+      "brief": "docs/dispatch/phase-4/codex-compute.md",
+      "report": "docs/dispatch/reports/p4-timetables.md",
+      "depends_on": [
+        "P4-S1"
+      ],
+      "owned_paths": [
+        "packages/data-japan/**",
+        "packages/route-engine/**",
+        "packages/contracts/src/{service,resource-pack}.ts"
+      ],
+      "status": "planned",
+      "lane": "codex",
+      "note": "都营、神户、名古屋、福冈四地先接"
+    },
+    {
+      "id": "P4-S10",
+      "wave": "P4-W6",
+      "title": "全国 JR 营业公里",
+      "executor": "Codex GPT-6.3 Astra",
+      "effort": "high",
+      "trailer": "Co-authored-by: Codex <267193182+codex@users.noreply.github.com>",
+      "branch": "cx/p4-operating-km",
+      "worktree": "E:/Workteree/SENKIRO/cx-operating-km",
+      "brief": "docs/dispatch/phase-4/codex-compute.md",
+      "report": "docs/dispatch/reports/p4-operating-km.md",
+      "depends_on": [
+        "P4-S1",
+        "P4-S3"
+      ],
+      "owned_paths": [
+        "packages/data-japan/**",
+        "packages/fare-engine/**"
+      ],
+      "status": "planned",
+      "lane": "codex",
+      "note": "先查有没有合法来源，没有就写清结论收工"
+    },
+    {
+      "id": "P4-S5-F",
+      "wave": "P4-W6",
+      "title": "车模细节分级与显存控制",
+      "executor": "Codex GPT-6.3 Astra",
+      "effort": "high",
+      "trailer": "Co-authored-by: Codex <267193182+codex@users.noreply.github.com>",
+      "branch": "cx/p4-fleet-lod",
+      "worktree": "E:/Workteree/SENKIRO/cx-fleet-lod",
+      "brief": "docs/dispatch/phase-4/codex-compute.md",
+      "report": "docs/dispatch/reports/p4-fleet-lod.md",
+      "depends_on": [
+        "P4-S5-C",
+        "P4-S5-A-R1"
+      ],
+      "owned_paths": [
+        "packages/rail-3d-assets/tools/fleet-lod/**",
+        "packages/rail-3d-assets/src/manifests/p4-fleet-lod.ts"
+      ],
+      "status": "planned",
+      "lane": "codex"
+    },
+    {
+      "id": "P4-S11",
+      "wave": "P4-W6",
+      "title": "站内寻路：付费区规则与坡道",
+      "executor": "Codex GPT-6.3 Astra",
+      "effort": "high",
+      "trailer": "Co-authored-by: Codex <267193182+codex@users.noreply.github.com>",
+      "branch": "cx/p4-hub-router",
+      "worktree": "E:/Workteree/SENKIRO/cx-hub-router",
+      "brief": "docs/dispatch/phase-4/codex-compute.md",
+      "report": "docs/dispatch/reports/p4-hub-router.md",
+      "depends_on": [
+        "P4-FIX1"
+      ],
+      "owned_paths": [
+        "packages/station-3d/src/{graph,route}/**",
+        "packages/contracts/src/station*.ts"
+      ],
+      "status": "planned",
+      "lane": "codex"
+    },
+    {
+      "id": "P4-S8",
+      "wave": "P4-W6",
+      "title": "车型图鉴页接入新车模与展示台",
+      "executor": "Claude Opus 5.6",
+      "effort": "high",
+      "trailer": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+      "branch": "claude/p4-vehicle-gallery",
+      "worktree": "E:/Workteree/SENKIRO/claude-vehicle-gallery",
+      "brief": null,
+      "report": "docs/dispatch/reports/p4-vehicle-gallery.md",
+      "depends_on": [
+        "P4-S6-B"
+      ],
+      "owned_paths": [
+        "apps/web/src/features/vehicles/**"
+      ],
+      "status": "planned",
+      "lane": "claude",
+      "note": "等 S6-B 装好车模加载后开工"
     },
     {
       "id": "P4-EXIT",
-      "wave": "P4-W5",
+      "wave": "P4-W6",
       "title": "全国制霸统计、全栈联调与 Exit Gate 4",
       "executor": "Claude Opus 5.6",
       "effort": "xhigh",
@@ -1089,7 +1247,14 @@
         "P4-S5-D3",
         "P4-S5-E1",
         "P4-S5-E2",
-        "P4-S5-E3"
+        "P4-S5-E3",
+        "P4-S5-G",
+        "P4-S6-I",
+        "P4-S9",
+        "P4-S10",
+        "P4-S5-F",
+        "P4-S11",
+        "P4-S8"
       ],
       "owned_paths": [],
       "status": "planned",

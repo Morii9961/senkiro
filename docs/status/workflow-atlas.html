@@ -454,7 +454,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       <div class="dispatch-body">
         <div id="phase4-items"></div>
         <details>
-          <summary>Wave 2 至 Wave 5 · 实景、批产与三主控并行</summary>
+          <summary>Wave 2 至 Wave 6 · 实景、批产与三主控并行</summary>
           <div id="phase4-later"></div>
         </details>
       </div>
@@ -622,8 +622,8 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
   </dialog>
   <script id="atlas-data" type="application/json">{
   "snapshot": {
-    "hash": "d48c9aa585b1b6bc4b37720cab7fbb75724e8639",
-    "date": "2026-12-26T13:36:33+08:00",
+    "hash": "a93b91ceb11a9ba8a78336c46424e8a89a90ad32",
+    "date": "2026-12-26T14:08:15+08:00",
     "at": "2026-12-17T21:29:56+08:00",
     "summary": "Phase 3.5 第二轮 15 单已合入集成线，E1、E3、E4、E7、E10 已修复。余 7 个 E 项，另列 WebKit 图库风险与发布前验收。main 仍为 a489c20。",
     "path": "docs/status/project-status.json"
@@ -679,7 +679,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
     }
   ],
   "phaseFour": {
-    "updatedAt": "2026-12-26T13:36:31+08:00",
+    "updatedAt": "2026-12-26T14:08:00+08:00",
     "branch": "integration/phase-4"
   },
   "environment": "Blender 5.3.1 已装好并核对（E:\\Program Files\\Blender Foundation\\Blender 5.3）",
@@ -29485,14 +29485,70 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
             "insertions": 18,
             "deletions": 5
           }
+        },
+        {
+          "hash": "20f10ae8350e49323281ded54fc635ffe32b4e27",
+          "parents": [
+            "d48c9aa585b1b6bc4b37720cab7fbb75724e8639"
+          ],
+          "date": "2026-12-26T13:38:42+08:00",
+          "author": "Morii9961",
+          "subject": "docs(status): show the lacquer check merge on the workflow atlas",
+          "shortstat": {
+            "files": 2,
+            "insertions": 380,
+            "deletions": 30
+          }
+        },
+        {
+          "hash": "0e90619ce0f73ddb0e3472f6249662435a6b3fc4",
+          "parents": [
+            "20f10ae8350e49323281ded54fc635ffe32b4e27"
+          ],
+          "date": "2026-12-26T13:41:31+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): mark the Codex units running and record two unplanned gaps",
+          "shortstat": {
+            "files": 3,
+            "insertions": 11,
+            "deletions": 8
+          }
+        },
+        {
+          "hash": "e3faf6a0840768d2a5dce517961b4fa7f3aced52",
+          "parents": [
+            "0e90619ce0f73ddb0e3472f6249662435a6b3fc4"
+          ],
+          "date": "2026-12-26T13:43:44+08:00",
+          "author": "Morii9961",
+          "subject": "docs(status): show the running Codex units on the workflow atlas",
+          "shortstat": {
+            "files": 2,
+            "insertions": 250,
+            "deletions": 32
+          }
+        },
+        {
+          "hash": "a93b91ceb11a9ba8a78336c46424e8a89a90ad32",
+          "parents": [
+            "e3faf6a0840768d2a5dce517961b4fa7f3aced52"
+          ],
+          "date": "2026-12-26T14:08:15+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): deepen the lane queues and use memory up to 95 percent",
+          "shortstat": {
+            "files": 16,
+            "insertions": 406,
+            "deletions": 60
+          }
         }
       ],
       "signals": [],
       "milestones": [],
       "shortstat": {
-        "files": 364,
-        "insertions": 51971,
-        "deletions": 11710
+        "files": 387,
+        "insertions": 53018,
+        "deletions": 11840
       },
       "touched": [],
       "packages": [],
@@ -35900,14 +35956,17 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "phase": "P4",
       "lane": "parallel-5",
       "wave": "P4-W3",
-      "state": "waiting",
+      "state": "running",
       "title": "N700S",
       "branch": "cx/p4-n700s",
       "base": "974c6d3adaf42693c6547ec49c22ef912fa2c12d",
       "declaredBase": null,
       "worktree": "E:/Workteree/SENKIRO/cx-n700s",
-      "crew": [],
-      "nextCrew": "Codex",
+      "crew": [
+        "Gemini",
+        "Codex"
+      ],
+      "nextCrew": null,
       "relay": null,
       "starts": "974c6d3adaf42693c6547ec49c22ef912fa2c12d",
       "merges": [],
@@ -35962,7 +36021,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
           "path": "docs/dispatch/phase-4/board.json"
         },
         {
-          "text": "首个里程碑 974c6d3 已保存；车头收成针尖，移交 Codex 重做",
+          "text": "J27 车头 M1 源码已提交（01a23ca），174 条用例过；还没有出图",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
@@ -37417,18 +37476,47 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "wave": "P4-W4",
       "state": "waiting",
       "title": "神户与函馆城市包（没有 PLATEAU）",
-      "branch": "claude/p4-city-no-plateau",
+      "branch": "cx/p4-city-no-plateau",
       "base": null,
       "declaredBase": null,
-      "worktree": "E:/Workteree/SENKIRO/claude-city-no-plateau",
+      "worktree": "E:/Workteree/SENKIRO/cx-city-no-plateau",
       "crew": [],
-      "nextCrew": "Claude",
+      "nextCrew": "Codex",
       "relay": null,
       "starts": null,
       "merges": [],
       "commits": [],
       "signals": [],
-      "milestones": [],
+      "milestones": [
+        {
+          "id": "M1",
+          "label": "分块流式**：按文件读，先按瓦片分桶落到仓外临时目录，再逐块编译。任何范围的提交峰值不超过 3 GB。用京都与大阪梅田重编，瓦片逐字节与现有包一致；做不到就逐项说明差异。",
+          "path": "docs/dispatch/phase-4/codex-compute.md",
+          "hashes": [],
+          "recorded": false
+        },
+        {
+          "id": "M2",
+          "label": "大阪环状线全环**：先补真实线形（站间直线会让大崎折角 103°、弁天町 91°，列车互相重叠），再登记为内置并出包。",
+          "path": "docs/dispatch/phase-4/codex-compute.md",
+          "hashes": [],
+          "recorded": false
+        },
+        {
+          "id": "M3",
+          "label": "山手线全环**：同上。完成后列车能沿全环连续跑一圈，航向步长不超过 0.05 rad。",
+          "path": "docs/dispatch/phase-4/codex-compute.md",
+          "hashes": [],
+          "recorded": false
+        },
+        {
+          "id": "M4",
+          "label": "横滨水面**：DEM 缺值处另铺水面，补上跨水桥段缺的路面（报告记为 1,557 个碎片），横滨出新版本。",
+          "path": "docs/dispatch/phase-4/codex-compute.md",
+          "hashes": [],
+          "recorded": false
+        }
+      ],
       "shortstat": {
         "files": 0,
         "insertions": 0,
@@ -37437,22 +37525,27 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "touched": [],
       "packages": [],
       "owned": [
-        "派单时确定"
+        "`packages/city-3d-compiler/**`",
+        "`packages/city-3d-core/src/**`"
       ],
       "phase0Details": [],
       "readOnly": [],
       "decisions": [
         {
-          "text": "前置：P4-S6-B",
+          "text": "前置：P4-S6-I",
           "path": "docs/dispatch/phase-4/board.json"
         },
         {
-          "text": "先定格式放宽办法与神户 DSM 许可，见 README §6 遗留事项 6",
+          "text": "神户 DSM 许可不明确就不用，改按 OSM 层数估高并标注",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
       "evidence": [],
       "links": [
+        {
+          "path": "docs/dispatch/phase-4/codex-compute.md",
+          "label": "派单书"
+        },
         {
           "path": "docs/dispatch/phase-4/BOARD.md",
           "label": "Phase 4 看板"
@@ -37464,8 +37557,8 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       ],
       "p4Dispatch": {
         "role": "S6-H",
-        "lane": "Claude",
-        "executor": "Claude Opus 5.6 · High"
+        "lane": "Codex",
+        "executor": "Codex GPT-6.3 Astra · High"
       }
     },
     {
@@ -37574,7 +37667,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
           "path": "docs/dispatch/phase-4/board.json"
         },
         {
-          "text": "另补阪急 PRiVACE 车与近铁 80000 的 41 席数据",
+          "text": "另补阪急 PRiVACE 车；近铁 80000 席位订正转 P4-S5-G",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
@@ -37845,16 +37938,18 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "phase": "P4",
       "lane": "parallel-6",
       "wave": "P4-W5",
-      "state": "waiting",
+      "state": "running",
       "title": "通勤车转向架与车底设备部件",
       "branch": "cx/p4-running-gear",
-      "base": null,
+      "base": "f9ee2d53bd2041d5c147b0743587dede1ad34899",
       "declaredBase": null,
       "worktree": "E:/Workteree/SENKIRO/cx-running-gear",
-      "crew": [],
-      "nextCrew": "Codex",
+      "crew": [
+        "Codex"
+      ],
+      "nextCrew": null,
       "relay": null,
-      "starts": null,
+      "starts": "f9ee2d53bd2041d5c147b0743587dede1ad34899",
       "merges": [],
       "commits": [],
       "signals": [],
@@ -37908,7 +38003,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
           "path": "docs/dispatch/phase-4/board.json"
         },
         {
-          "text": "E235-1000 先用，再供三条线的通勤车共用",
+          "text": "F-01 五车参数已提交（6c0abbc），169 条用例过；还没有出图",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
@@ -37934,10 +38029,584 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       }
     },
     {
+      "id": "P4-S5-G",
+      "phase": "P4",
+      "lane": "parallel-7",
+      "wave": "P4-W5",
+      "state": "waiting",
+      "title": "其余 21 款车的席位图",
+      "branch": "gm/p4-seat-layouts",
+      "base": null,
+      "declaredBase": null,
+      "worktree": "E:/Workteree/SENKIRO/gm-seat-layouts",
+      "crew": [],
+      "nextCrew": "Gemini",
+      "relay": null,
+      "starts": null,
+      "merges": [],
+      "commits": [],
+      "signals": [],
+      "milestones": [],
+      "shortstat": {
+        "files": 0,
+        "insertions": 0,
+        "deletions": 0
+      },
+      "touched": [],
+      "packages": [],
+      "owned": [
+        "`packages/rolling-stock/src/seat-layout/**`"
+      ],
+      "phase0Details": [],
+      "readOnly": [],
+      "decisions": [
+        {
+          "text": "前置：P4-S5-B",
+          "path": "docs/dispatch/phase-4/board.json"
+        },
+        {
+          "text": "不用 Blender，与车模同时做",
+          "path": "docs/dispatch/phase-4/board.json"
+        }
+      ],
+      "evidence": [],
+      "links": [
+        {
+          "path": "docs/dispatch/phase-4/s5-g-seat-layouts.md",
+          "label": "派单书"
+        },
+        {
+          "path": "docs/dispatch/phase-4/BOARD.md",
+          "label": "Phase 4 看板"
+        },
+        {
+          "path": "docs/dispatch/phase-4/README.md",
+          "label": "阶段调度归档"
+        }
+      ],
+      "p4Dispatch": {
+        "role": "S5-G",
+        "lane": "Gemini",
+        "executor": "Gemini 4 Neon · High"
+      }
+    },
+    {
+      "id": "P4-S6-I",
+      "phase": "P4",
+      "lane": "parallel-1",
+      "wave": "P4-W6",
+      "state": "waiting",
+      "title": "编译器分块流式化，两条全环",
+      "branch": "cx/p4-city-loops",
+      "base": null,
+      "declaredBase": null,
+      "worktree": "E:/Workteree/SENKIRO/cx-city-loops",
+      "crew": [],
+      "nextCrew": "Codex",
+      "relay": null,
+      "starts": null,
+      "merges": [],
+      "commits": [],
+      "signals": [],
+      "milestones": [
+        {
+          "id": "M1",
+          "label": "分块流式**：按文件读，先按瓦片分桶落到仓外临时目录，再逐块编译。任何范围的提交峰值不超过 3 GB。用京都与大阪梅田重编，瓦片逐字节与现有包一致；做不到就逐项说明差异。",
+          "path": "docs/dispatch/phase-4/codex-compute.md",
+          "hashes": [],
+          "recorded": false
+        },
+        {
+          "id": "M2",
+          "label": "大阪环状线全环**：先补真实线形（站间直线会让大崎折角 103°、弁天町 91°，列车互相重叠），再登记为内置并出包。",
+          "path": "docs/dispatch/phase-4/codex-compute.md",
+          "hashes": [],
+          "recorded": false
+        },
+        {
+          "id": "M3",
+          "label": "山手线全环**：同上。完成后列车能沿全环连续跑一圈，航向步长不超过 0.05 rad。",
+          "path": "docs/dispatch/phase-4/codex-compute.md",
+          "hashes": [],
+          "recorded": false
+        },
+        {
+          "id": "M4",
+          "label": "横滨水面**：DEM 缺值处另铺水面，补上跨水桥段缺的路面（报告记为 1,557 个碎片），横滨出新版本。",
+          "path": "docs/dispatch/phase-4/codex-compute.md",
+          "hashes": [],
+          "recorded": false
+        }
+      ],
+      "shortstat": {
+        "files": 0,
+        "insertions": 0,
+        "deletions": 0
+      },
+      "touched": [],
+      "packages": [],
+      "owned": [
+        "`packages/city-3d-compiler/**`",
+        "`packages/city-3d-core/src/**`",
+        "`packages/world-3d-motion/**`"
+      ],
+      "phase0Details": [],
+      "readOnly": [],
+      "decisions": [
+        {
+          "text": "前置：P4-S6-B1",
+          "path": "docs/dispatch/phase-4/board.json"
+        },
+        {
+          "text": "大阪环状线先，山手线后；顺带补横滨水面",
+          "path": "docs/dispatch/phase-4/board.json"
+        }
+      ],
+      "evidence": [],
+      "links": [
+        {
+          "path": "docs/dispatch/phase-4/codex-compute.md",
+          "label": "派单书"
+        },
+        {
+          "path": "docs/dispatch/phase-4/BOARD.md",
+          "label": "Phase 4 看板"
+        },
+        {
+          "path": "docs/dispatch/phase-4/README.md",
+          "label": "阶段调度归档"
+        }
+      ],
+      "p4Dispatch": {
+        "role": "S6-I",
+        "lane": "Codex",
+        "executor": "Codex GPT-6.3 Astra · High"
+      }
+    },
+    {
+      "id": "P4-S9",
+      "phase": "P4",
+      "lane": "parallel-2",
+      "wave": "P4-W6",
+      "state": "waiting",
+      "title": "真实时刻表进路线搜索",
+      "branch": "cx/p4-timetables",
+      "base": null,
+      "declaredBase": null,
+      "worktree": "E:/Workteree/SENKIRO/cx-timetables",
+      "crew": [],
+      "nextCrew": "Codex",
+      "relay": null,
+      "starts": null,
+      "merges": [],
+      "commits": [],
+      "signals": [],
+      "milestones": [
+        {
+          "id": "M1",
+          "label": "分块流式**：按文件读，先按瓦片分桶落到仓外临时目录，再逐块编译。任何范围的提交峰值不超过 3 GB。用京都与大阪梅田重编，瓦片逐字节与现有包一致；做不到就逐项说明差异。",
+          "path": "docs/dispatch/phase-4/codex-compute.md",
+          "hashes": [],
+          "recorded": false
+        },
+        {
+          "id": "M2",
+          "label": "大阪环状线全环**：先补真实线形（站间直线会让大崎折角 103°、弁天町 91°，列车互相重叠），再登记为内置并出包。",
+          "path": "docs/dispatch/phase-4/codex-compute.md",
+          "hashes": [],
+          "recorded": false
+        },
+        {
+          "id": "M3",
+          "label": "山手线全环**：同上。完成后列车能沿全环连续跑一圈，航向步长不超过 0.05 rad。",
+          "path": "docs/dispatch/phase-4/codex-compute.md",
+          "hashes": [],
+          "recorded": false
+        },
+        {
+          "id": "M4",
+          "label": "横滨水面**：DEM 缺值处另铺水面，补上跨水桥段缺的路面（报告记为 1,557 个碎片），横滨出新版本。",
+          "path": "docs/dispatch/phase-4/codex-compute.md",
+          "hashes": [],
+          "recorded": false
+        }
+      ],
+      "shortstat": {
+        "files": 0,
+        "insertions": 0,
+        "deletions": 0
+      },
+      "touched": [],
+      "packages": [],
+      "owned": [
+        "`packages/data-japan/**`",
+        "`packages/route-engine/**`",
+        "`packages/contracts/src/{service,resource-pack}.ts`"
+      ],
+      "phase0Details": [],
+      "readOnly": [],
+      "decisions": [
+        {
+          "text": "前置：P4-S1",
+          "path": "docs/dispatch/phase-4/board.json"
+        },
+        {
+          "text": "都营、神户、名古屋、福冈四地先接",
+          "path": "docs/dispatch/phase-4/board.json"
+        }
+      ],
+      "evidence": [],
+      "links": [
+        {
+          "path": "docs/dispatch/phase-4/codex-compute.md",
+          "label": "派单书"
+        },
+        {
+          "path": "docs/dispatch/phase-4/BOARD.md",
+          "label": "Phase 4 看板"
+        },
+        {
+          "path": "docs/dispatch/phase-4/README.md",
+          "label": "阶段调度归档"
+        }
+      ],
+      "p4Dispatch": {
+        "role": "S9",
+        "lane": "Codex",
+        "executor": "Codex GPT-6.3 Astra · High"
+      }
+    },
+    {
+      "id": "P4-S10",
+      "phase": "P4",
+      "lane": "parallel-3",
+      "wave": "P4-W6",
+      "state": "waiting",
+      "title": "全国 JR 营业公里",
+      "branch": "cx/p4-operating-km",
+      "base": null,
+      "declaredBase": null,
+      "worktree": "E:/Workteree/SENKIRO/cx-operating-km",
+      "crew": [],
+      "nextCrew": "Codex",
+      "relay": null,
+      "starts": null,
+      "merges": [],
+      "commits": [],
+      "signals": [],
+      "milestones": [
+        {
+          "id": "M1",
+          "label": "分块流式**：按文件读，先按瓦片分桶落到仓外临时目录，再逐块编译。任何范围的提交峰值不超过 3 GB。用京都与大阪梅田重编，瓦片逐字节与现有包一致；做不到就逐项说明差异。",
+          "path": "docs/dispatch/phase-4/codex-compute.md",
+          "hashes": [],
+          "recorded": false
+        },
+        {
+          "id": "M2",
+          "label": "大阪环状线全环**：先补真实线形（站间直线会让大崎折角 103°、弁天町 91°，列车互相重叠），再登记为内置并出包。",
+          "path": "docs/dispatch/phase-4/codex-compute.md",
+          "hashes": [],
+          "recorded": false
+        },
+        {
+          "id": "M3",
+          "label": "山手线全环**：同上。完成后列车能沿全环连续跑一圈，航向步长不超过 0.05 rad。",
+          "path": "docs/dispatch/phase-4/codex-compute.md",
+          "hashes": [],
+          "recorded": false
+        },
+        {
+          "id": "M4",
+          "label": "横滨水面**：DEM 缺值处另铺水面，补上跨水桥段缺的路面（报告记为 1,557 个碎片），横滨出新版本。",
+          "path": "docs/dispatch/phase-4/codex-compute.md",
+          "hashes": [],
+          "recorded": false
+        }
+      ],
+      "shortstat": {
+        "files": 0,
+        "insertions": 0,
+        "deletions": 0
+      },
+      "touched": [],
+      "packages": [],
+      "owned": [
+        "`packages/data-japan/**`",
+        "`packages/fare-engine/**`"
+      ],
+      "phase0Details": [],
+      "readOnly": [],
+      "decisions": [
+        {
+          "text": "前置：P4-S1、P4-S3",
+          "path": "docs/dispatch/phase-4/board.json"
+        },
+        {
+          "text": "先查有没有合法来源，没有就写清结论收工",
+          "path": "docs/dispatch/phase-4/board.json"
+        }
+      ],
+      "evidence": [],
+      "links": [
+        {
+          "path": "docs/dispatch/phase-4/codex-compute.md",
+          "label": "派单书"
+        },
+        {
+          "path": "docs/dispatch/phase-4/BOARD.md",
+          "label": "Phase 4 看板"
+        },
+        {
+          "path": "docs/dispatch/phase-4/README.md",
+          "label": "阶段调度归档"
+        }
+      ],
+      "p4Dispatch": {
+        "role": "S10",
+        "lane": "Codex",
+        "executor": "Codex GPT-6.3 Astra · High"
+      }
+    },
+    {
+      "id": "P4-S5-F",
+      "phase": "P4",
+      "lane": "parallel-4",
+      "wave": "P4-W6",
+      "state": "waiting",
+      "title": "车模细节分级与显存控制",
+      "branch": "cx/p4-fleet-lod",
+      "base": null,
+      "declaredBase": null,
+      "worktree": "E:/Workteree/SENKIRO/cx-fleet-lod",
+      "crew": [],
+      "nextCrew": "Codex",
+      "relay": null,
+      "starts": null,
+      "merges": [],
+      "commits": [],
+      "signals": [],
+      "milestones": [
+        {
+          "id": "M1",
+          "label": "分块流式**：按文件读，先按瓦片分桶落到仓外临时目录，再逐块编译。任何范围的提交峰值不超过 3 GB。用京都与大阪梅田重编，瓦片逐字节与现有包一致；做不到就逐项说明差异。",
+          "path": "docs/dispatch/phase-4/codex-compute.md",
+          "hashes": [],
+          "recorded": false
+        },
+        {
+          "id": "M2",
+          "label": "大阪环状线全环**：先补真实线形（站间直线会让大崎折角 103°、弁天町 91°，列车互相重叠），再登记为内置并出包。",
+          "path": "docs/dispatch/phase-4/codex-compute.md",
+          "hashes": [],
+          "recorded": false
+        },
+        {
+          "id": "M3",
+          "label": "山手线全环**：同上。完成后列车能沿全环连续跑一圈，航向步长不超过 0.05 rad。",
+          "path": "docs/dispatch/phase-4/codex-compute.md",
+          "hashes": [],
+          "recorded": false
+        },
+        {
+          "id": "M4",
+          "label": "横滨水面**：DEM 缺值处另铺水面，补上跨水桥段缺的路面（报告记为 1,557 个碎片），横滨出新版本。",
+          "path": "docs/dispatch/phase-4/codex-compute.md",
+          "hashes": [],
+          "recorded": false
+        }
+      ],
+      "shortstat": {
+        "files": 0,
+        "insertions": 0,
+        "deletions": 0
+      },
+      "touched": [],
+      "packages": [],
+      "owned": [
+        "`packages/rail-3d-assets/tools/fleet-lod/**`",
+        "`packages/rail-3d-assets/src/manifests/p4-fleet-lod.ts`"
+      ],
+      "phase0Details": [],
+      "readOnly": [],
+      "decisions": [
+        {
+          "text": "前置：P4-S5-C、P4-S5-A-R1",
+          "path": "docs/dispatch/phase-4/board.json"
+        }
+      ],
+      "evidence": [],
+      "links": [
+        {
+          "path": "docs/dispatch/phase-4/codex-compute.md",
+          "label": "派单书"
+        },
+        {
+          "path": "docs/dispatch/phase-4/BOARD.md",
+          "label": "Phase 4 看板"
+        },
+        {
+          "path": "docs/dispatch/phase-4/README.md",
+          "label": "阶段调度归档"
+        }
+      ],
+      "p4Dispatch": {
+        "role": "S5-F",
+        "lane": "Codex",
+        "executor": "Codex GPT-6.3 Astra · High"
+      }
+    },
+    {
+      "id": "P4-S11",
+      "phase": "P4",
+      "lane": "parallel-5",
+      "wave": "P4-W6",
+      "state": "waiting",
+      "title": "站内寻路：付费区规则与坡道",
+      "branch": "cx/p4-hub-router",
+      "base": null,
+      "declaredBase": null,
+      "worktree": "E:/Workteree/SENKIRO/cx-hub-router",
+      "crew": [],
+      "nextCrew": "Codex",
+      "relay": null,
+      "starts": null,
+      "merges": [],
+      "commits": [],
+      "signals": [],
+      "milestones": [
+        {
+          "id": "M1",
+          "label": "分块流式**：按文件读，先按瓦片分桶落到仓外临时目录，再逐块编译。任何范围的提交峰值不超过 3 GB。用京都与大阪梅田重编，瓦片逐字节与现有包一致；做不到就逐项说明差异。",
+          "path": "docs/dispatch/phase-4/codex-compute.md",
+          "hashes": [],
+          "recorded": false
+        },
+        {
+          "id": "M2",
+          "label": "大阪环状线全环**：先补真实线形（站间直线会让大崎折角 103°、弁天町 91°，列车互相重叠），再登记为内置并出包。",
+          "path": "docs/dispatch/phase-4/codex-compute.md",
+          "hashes": [],
+          "recorded": false
+        },
+        {
+          "id": "M3",
+          "label": "山手线全环**：同上。完成后列车能沿全环连续跑一圈，航向步长不超过 0.05 rad。",
+          "path": "docs/dispatch/phase-4/codex-compute.md",
+          "hashes": [],
+          "recorded": false
+        },
+        {
+          "id": "M4",
+          "label": "横滨水面**：DEM 缺值处另铺水面，补上跨水桥段缺的路面（报告记为 1,557 个碎片），横滨出新版本。",
+          "path": "docs/dispatch/phase-4/codex-compute.md",
+          "hashes": [],
+          "recorded": false
+        }
+      ],
+      "shortstat": {
+        "files": 0,
+        "insertions": 0,
+        "deletions": 0
+      },
+      "touched": [],
+      "packages": [],
+      "owned": [
+        "`packages/station-3d/src/{graph,route}/**`",
+        "`packages/contracts/src/station*.ts`"
+      ],
+      "phase0Details": [],
+      "readOnly": [],
+      "decisions": [
+        {
+          "text": "前置：P4-FIX1",
+          "path": "docs/dispatch/phase-4/board.json"
+        }
+      ],
+      "evidence": [],
+      "links": [
+        {
+          "path": "docs/dispatch/phase-4/codex-compute.md",
+          "label": "派单书"
+        },
+        {
+          "path": "docs/dispatch/phase-4/BOARD.md",
+          "label": "Phase 4 看板"
+        },
+        {
+          "path": "docs/dispatch/phase-4/README.md",
+          "label": "阶段调度归档"
+        }
+      ],
+      "p4Dispatch": {
+        "role": "S11",
+        "lane": "Codex",
+        "executor": "Codex GPT-6.3 Astra · High"
+      }
+    },
+    {
+      "id": "P4-S8",
+      "phase": "P4",
+      "lane": "parallel-6",
+      "wave": "P4-W6",
+      "state": "waiting",
+      "title": "车型图鉴页接入新车模与展示台",
+      "branch": "claude/p4-vehicle-gallery",
+      "base": null,
+      "declaredBase": null,
+      "worktree": "E:/Workteree/SENKIRO/claude-vehicle-gallery",
+      "crew": [],
+      "nextCrew": "Claude",
+      "relay": null,
+      "starts": null,
+      "merges": [],
+      "commits": [],
+      "signals": [],
+      "milestones": [],
+      "shortstat": {
+        "files": 0,
+        "insertions": 0,
+        "deletions": 0
+      },
+      "touched": [],
+      "packages": [],
+      "owned": [
+        "`apps/web/src/features/vehicles/**`"
+      ],
+      "phase0Details": [],
+      "readOnly": [],
+      "decisions": [
+        {
+          "text": "前置：P4-S6-B",
+          "path": "docs/dispatch/phase-4/board.json"
+        },
+        {
+          "text": "等 S6-B 装好车模加载后开工",
+          "path": "docs/dispatch/phase-4/board.json"
+        }
+      ],
+      "evidence": [],
+      "links": [
+        {
+          "path": "docs/dispatch/phase-4/BOARD.md",
+          "label": "Phase 4 看板"
+        },
+        {
+          "path": "docs/dispatch/phase-4/README.md",
+          "label": "阶段调度归档"
+        }
+      ],
+      "p4Dispatch": {
+        "role": "S8",
+        "lane": "Claude",
+        "executor": "Claude Opus 5.6 · High"
+      }
+    },
+    {
       "id": "P4-EXIT",
       "phase": "P4",
       "lane": "exit",
-      "wave": "P4-W5",
+      "wave": "P4-W6",
       "state": "waiting",
       "title": "全国制霸统计、全栈联调与 Exit Gate 4",
       "branch": "feat/p4-exit",
@@ -37966,7 +38635,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "readOnly": [],
       "decisions": [
         {
-          "text": "前置：P4-FIX1、P4-S6-B、P4-S6-H、P4-S5-C2、P4-S5-C3、P4-S5-D1、P4-S5-D2、P4-S5-D3、P4-S5-E1、P4-S5-E2、P4-S5-E3",
+          "text": "前置：P4-FIX1、P4-S6-B、P4-S6-H、P4-S5-C2、P4-S5-C3、P4-S5-D1、P4-S5-D2、P4-S5-D3、P4-S5-E1、P4-S5-E2、P4-S5-E3、P4-S5-G、P4-S6-I、P4-S9、P4-S10、P4-S5-F、P4-S11、P4-S8",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
@@ -54423,6 +55092,158 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
         "world-3d-runtime"
       ],
       "validation": null
+    },
+    {
+      "hash": "20f10ae8350e49323281ded54fc635ffe32b4e27",
+      "label": "docs(status): show the lacquer check merge on the workflow atlas",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-26T13:38:42+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "0e90619ce0f73ddb0e3472f6249662435a6b3fc4",
+      "label": "docs(phase-4): mark the Codex units running and record two unplanned gaps",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-26T13:41:31+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "e3faf6a0840768d2a5dce517961b4fa7f3aced52",
+      "label": "docs(status): show the running Codex units on the workflow atlas",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-26T13:43:44+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "a93b91ceb11a9ba8a78336c46424e8a89a90ad32",
+      "label": "docs(phase-4): deepen the lane queues and use memory up to 95 percent",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-26T14:08:15+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
     }
   ],
   "matrix": [
@@ -54603,9 +55424,9 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
     }
   ],
   "kpis": {
-    "commits": 1297,
+    "commits": 1301,
     "merges": 170,
-    "relays": 27,
+    "relays": 28,
     "parallelMean": 3,
     "parallelPeak": 4
   }
@@ -54636,7 +55457,7 @@ const blockDefs = [
   { id: 'Lab', title: '先行原型', note: '東京 / 梅田 / 新宿', width: 142 },
   ...data.phases.map((phase, i) => ({
     ...phase, title: phase.label ?? ('PHASE ' + phase.id.slice(1).padStart(2, '0')), note: phase.title,
-    width: [269, 281, 385, 300, 430, 1080, 2560, 1930][i] ?? 320,
+    width: [269, 281, 385, 300, 430, 1080, 2560, 2250][i] ?? 320,
   })),
   { id: 'future', title: 'PHASE 05–06', note: '远景预留 · 蓝图', width: 145 },
 ];
@@ -54644,7 +55465,7 @@ const blockDefs = [
 const waveOffsets = {
   'P3.5-R2': { W3: 28, W4: 215, W5: 530, W6: 740 },
   'P3.5-R3': { 'V1-W0': 28, 'V1-W1': 190, 'V1-W2': 390, 'V1-W34': 595, 'V2-W0': 785, 'V2-W1': 965, 'V2-W2': 1215, 'V2-W34': 1405, 'V3-W0': 1615, 'V3-W1': 1835, 'V3-W23': 2095, 'V3-W4': 2320 },
-  P4: { 'P4-W0': 28, 'P4-W1': 290, 'P4-W2': 640, 'P4-W3': 960, 'P4-W4': 1300, 'P4-W5': 1620 },
+  P4: { 'P4-W0': 28, 'P4-W1': 290, 'P4-W2': 640, 'P4-W3': 960, 'P4-W4': 1300, 'P4-W5': 1620, 'P4-W6': 1940 },
 };
 const tracks = [
   ['coord', '主控', 77], ['merge', '集成线', 107], ['contract', '契约 / 取证', 146],
@@ -54735,17 +55556,17 @@ renderDispatch();
 
 function renderPhaseFour() {
   const rows = data.units.filter((unit) => unit.p4Dispatch);
-  const names = { 'P4-W0': 'Wave 0 · 契约与调研', 'P4-W1': 'Wave 1 · 首批并行', 'P4-W2': 'Wave 2 · 枢纽与首批车系', 'P4-W3': 'Wave 3 · 合流后：界面、实景与批产', 'P4-W4': 'Wave 4 · 其余枢纽、资料与修补', 'P4-W5': 'Wave 5 · 三主控并行与出口' };
+  const names = { 'P4-W0': 'Wave 0 · 契约与调研', 'P4-W1': 'Wave 1 · 首批并行', 'P4-W2': 'Wave 2 · 枢纽与首批车系', 'P4-W3': 'Wave 3 · 合流后：界面、实景与批产', 'P4-W4': 'Wave 4 · 其余枢纽、资料与修补', 'P4-W5': 'Wave 5 · 三主控并行', 'P4-W6': 'Wave 6 · 计算、数据与出口' };
   const count = (name) => rows.filter((unit) => unit.state === name).length;
   $('#phase4-summary').textContent = '看板更新 ' + data.phaseFour.updatedAt.slice(0, 16).replace('T', ' ')
-    + '　三主控并行：Claude 实景与网页 · Gemini 批产 17 款车 · Codex 自由曲面与走行装置　已合入 ' + count('merged') + '/' + rows.length + '　施工中 ' + count('running') + '　等待前置 ' + count('waiting');
+    + '　三主控并行：Claude 实景与网页 · Gemini 17 款车与席位图 · Codex 难车头、全环城市与时刻表　已合入 ' + count('merged') + '/' + rows.length + '　施工中 ' + count('running') + '　等待前置 ' + count('waiting');
   const wave = (id) => '<div class="phase4-wave"><h3>' + names[id] + '</h3><div class="dispatch-grid">'
     + rows.filter((unit) => unit.wave === id).map((unit) => '<button type="button" class="dispatch-row ' + unit.state
       + '" data-phase4="' + escape(unit.id) + '" title="' + escape(unit.p4Dispatch.executor) + '"><b class="mono">'
       + escape(unit.p4Dispatch.role) + '</b><span>' + escape(unit.title) + '</span><small>' + stateNames[unit.state]
       + (unit.state === 'merged' ? '' : ' · ' + escape(unit.p4Dispatch.lane)) + '</small></button>').join('') + '</div></div>';
   $('#phase4-items').innerHTML = wave('P4-W0') + wave('P4-W1');
-  $('#phase4-later').innerHTML = wave('P4-W2') + wave('P4-W3') + wave('P4-W4') + wave('P4-W5');
+  $('#phase4-later').innerHTML = wave('P4-W2') + wave('P4-W3') + wave('P4-W4') + wave('P4-W5') + wave('P4-W6');
   $('#phase4-dispatch').addEventListener('click', (event) => {
     const target = event.target.closest('[data-phase4]');
     if (target) openDrawer(byId.get(target.dataset.phase4));
