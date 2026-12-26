@@ -45,21 +45,40 @@ A21 通过 `bogies.sideFrame` 选择有下沉梁心、宽轴箱上盖、轴臂�
 | 10 | モハE235-1001 | mid-pantograph.glb | 原型 |
 | 11 | クハE235-1001 | lead.glb | 转 180°，端部设施沿用 1 号 |
 
-## 3. 阶段验证
+### 2.3 间隙修正与固定贴图输入
 
-PAUSED_QUOTA，2026-12-26 13:52，首窗口剩 8%。安装 `pnpm install --frozen-lockfile --prefer-offline --ignore-scripts` 退出 0（city compiler 未构建时缺 bin 的警告）。三款 `art.ps1`、两份 Python AST 解析、Biome 格式化退出 0。已设 SENKIRO_PACKS_DIR，在本包直接执行 `npx vitest run --maxWorkers=2` 退出 0，13 文件、169 项通过，0 跳过。此时读的是 2026.12.26-1。Blender 前多次低于 7 GB，包装脚本返回 70，释放自有锁。后续 45 次轮询无启动窗口，外层等待退出 71，Blender 未运行。pnpm check、pnpm build 各退出 0，Turbo 均为 28/28，日志 pnpm-check.log、pnpm-build.log。尚未生成新包、修改清单或运行审计、审片、validator、strict 与二进制回归。下个窗口从 §6 构建开始，更新清单后重跑检查。
+`1bf4c8beb6ac05c62ff603cd00313618da43dbcd` 修正两辆绿色车端部设备箱，增加默认关闭的风缸弯管。9 号车正侧图中主风缸两端各有一根管线向上接入底板，按约 17 px 换算，弯管向外 0.14 m。小风缸左端参考 `side-mid-2.png`，取 0.12 m。较短风缸的轴心抬高 20 mm，让吊带和 Y=0.894 m 处车底搭接。弯管背面和接头尺寸未核实。
+
+- 修正前 4、5 号车后端大箱靠车轮一端 X=−8.535 m，轮对后缘 −7.075−1.05−0.43=−8.555 m，纵向重叠 20 mm。箱心由 −8.86 移至 −8.93 m，箱轮纵向相隔 50 mm，相邻小箱净距 45 mm。见 `preflight.log` 与 `clearance.log`。只比较静止包络，未核实曲线偏转。
+- `fixed_inputs.py` 逐个 GLB 只读取 PNG。如果同系列同名 PNG 字节不同则停止。分别取阪急 9300、E233-0 的 2026.12.25-1 和 E235-1000 的 2026.12.26-1。输入保留在 `fixed-<车系>`，保留新生成的 `art-<车系>` 作对照。不读取旧网格作为建模输入。
+- `pixels.log` 逐图解码差异为阪急 poster2 / lcd_ad 各 24 / 3 像素，E233 labels / decals / speed 各 2 / 120 / 8 像素，E235 labels / ad2 / ad3 / ad1 / lcd_ad / lcd_promo 各 10 / 7 / 7 / 14 / 7 / 7 像素。与旧报告记录的文字抗锯齿波动相似，具体成因未核实。复现要求固定 PNG，无法保证重跑 GDI+ 贴图脚本也逐字节相同。
+
+## 3. 验证记录
+
+| 范围 | 退出码 | 结果 |
+|---|---:|---|
+| 首窗口 pnpm install --frozen-lockfile --prefer-offline --ignore-scripts、三款 art.ps1、两份 Python AST、Biome format | 0 | 安装时 city compiler 尚未构建，有 bin 警告 |
+| 首窗口 npx vitest run --maxWorkers=2，包内直跑且设 SENKIRO_PACKS_DIR | 0 | 13 文件 169 项，0 跳过，读的是旧版包 |
+| 首窗口 pnpm check、pnpm build | 0 | 各 28/28，均早于 1bf4c8b 及新清单 |
+| 首窗口启动检查、等待 | 70、71 | 旧规则余量不足，未启动 Blender。旧 7 GB 与线内锁已从脚本移除 |
+| 第二窗口 fixed_inputs.py、pixels.ps1、preflight.py | 0 | 分别固定 20、32、31 张 PNG，像素差异及几何修正见 §2.3 |
+| 第二窗口 dimensions.py | 0 | 5 款参数 × 2 组轮径、轴距、轨距，检查七个节点、轮对父级、轴心、踏面和构形参数。增加弯管后有一次退出 1，仓外检查器漏掉 rounded 参数默认值，补齐后通过 |
+| 第二窗口 trace.py | 0 | 与 f9ee2d5 比较 13 件默认路径，传给 Batch 及圆角函数的调用和参数完全相同。通过记录器检查，未运行 Blender 几何生成，不能代替 GLB 严格回归 |
+| 第二窗口 Blender 启动检查、后台 12 次采样 | 70、71 | 提交余量不足，未启动。见 resource.log |
+
+**BLOCKED** · 第二窗口 16:19，新规则扣除 5% 后提交余量仍为负数，物理足够。新 GLB、audit、validator、Cycles 审片、compare.py --strict、二进制比较和清单更新均未运行。§6 从构建接续，发布前重跑包内测试和根检查。该版不具备合入条件。
 
 ## 4. 协调
 
-无契约变更。共享部件完成实测后由主控协调 Gemini 同步。未合并或推送。
+无契约变更。共享代码以 578ff78 为底，1bf4c8b 补充风缸接管并修正车型参数。由主控复核后协调同步。未合并或推送。
 
 ## 5. 开源与诚实性
 
-照片、纹理、证据和 GLB 不进 Git。无密钥、票据或虚构运营数据。照片推算与复用范围见 §2。
+仓外证据、纹理、照片与 GLB 未入库。无密钥或虚构运营数据。实拍推算和五件复用限制见 §2。
 
 ## 6. 复现与接续
 
-在本单工作树启动 PowerShell 7，所有中间 GLB 留在 packs 下的独立目录。下列本机脚本仅在证据目录中，`blender.ps1` 在每个进程前按顺序原子创建 Codex 锁、渲染时的全局锁并写 owner，再查 7 GB，850 秒超时，finally 核对 owner 后释放。内存不足返回 70，锁忙或非零退出时停止本批，勿占锁等待。重新启动时只执行未完成段。仓外脚本缺失时按 [common 使用说明](../../../packages/rail-3d-assets/blender-src/p4-fleet/common/README.md) 运行相同入口，仍须按 lanes 与 Codex 线规则取锁和检查内存。
+在本单工作树启动 PowerShell 7，所有中间 GLB 留在 packs 下的独立目录。下列本机脚本仅在证据目录中，`blender.ps1` 按 2026-12-26 新版 lanes §5 仅为 Cycles 原子创建全局渲染锁并写 owner。所有 Blender 进程启动前检查提交与物理余量，分别扣去各自总量的 5%，至少 4.0 / 2.3 GB，850 秒超时，finally 核对 owner 后释放。内存不足返回 70，锁忙或非零退出时停止本批，勿占锁等待。重新启动时只执行未完成段。仓外脚本缺失时按 [common 使用说明](../../../packages/rail-3d-assets/blender-src/p4-fleet/common/README.md) 运行相同入口，仍须按 lanes 与 Codex 线规则取锁和检查内存。
 
 ```powershell
 $w='E:\Workteree\SENKIRO\cx-running-gear'
@@ -76,8 +95,10 @@ $env:PYTHONUTF8='1'
 $env:PYTHONDONTWRITEBYTECODE='1'
 $ErrorActionPreference='Stop'
 $PSNativeCommandUseErrorActionPreference=$true
+# 从原包仅提取 PNG，复核同车系各 GLB 的同名输入一致
+py -3.12 "$e\fixed_inputs.py" $packs $e
 foreach($s in 'e235-1000','hankyu-9300','e233-0'){
-  if(!(Test-Path "$e\art-$s")){pwsh -NoProfile -File "$b\$s\art.ps1" -OutputDir "$e\art-$s"}
+  if(!(Test-Path "$e\fixed-$s")){throw "Missing reference textures for $s"}
   & "$e\blender.ps1" $s build "build-$s"
   if($LASTEXITCODE){throw "build $s $LASTEXITCODE"}
 }
@@ -93,6 +114,7 @@ if(Test-Path "$packs\p4-fleet\jr-east-e235-1000\$v"){throw 'Choose a new version
 $sha=git log -1 --format=%H -- "$b\common" "$b\e235-1000"
 py -3.12 "$b\common\pack.py" --series "$b\e235-1000" --glb "$g\e235-1000" --out "$packs\p4-fleet" --version $v --commit $sha --manifest "$a\src\manifests\p4-fleet.ts"
 pnpm exec biome format --write "$a\src\manifests\p4-fleet.ts"
+# 执行大型任务之前均按 lanes §5 复核实际可用提交和物理内存
 pnpm check
 pnpm build
 Push-Location -LiteralPath $a
