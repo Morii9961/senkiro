@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Document, NodeIO } from '@gltf-transform/core';
+import { KHRMaterialsSpecular, type Specular } from '@gltf-transform/extensions';
 import { describe, expect, it } from 'vitest';
 import { p4Fleet } from '../src/manifests/p4-fleet.ts';
 import {
@@ -201,6 +202,25 @@ describe('fleet LOD tool', () => {
       return middle(1) - height(middle(2));
     });
     expect(Math.max(...above)).toBeLessThan(-0.0015);
+  });
+
+  it('keeps the dulled highlight that holds a black window band black', async () => {
+    const doc = await readGlb(await toyCar());
+    const dull = doc.createExtension(KHRMaterialsSpecular).createSpecular().setSpecularFactor(0.16);
+    doc
+      .getRoot()
+      .listMaterials()
+      .find((m) => m.getName() === 'mat_v3_brushed')
+      ?.setExtension('KHR_materials_specular', dull);
+    const source = await new NodeIO().registerExtensions([KHRMaterialsSpecular]).writeBinary(doc);
+    for (const level of ['mid', 'far'] as const) {
+      const less = (await readGlb(await makeLevel(source, level)))
+        .getRoot()
+        .listMaterials()
+        .find((m) => m.getName() === 'mat_v3_brushed')
+        ?.getExtension<Specular>('KHR_materials_specular');
+      expect(less?.getSpecularFactor(), level).toBeCloseTo(0.16);
+    }
   });
 
   it('makes the same bytes from the same bytes', async () => {
