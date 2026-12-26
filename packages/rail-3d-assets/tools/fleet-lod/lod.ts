@@ -21,10 +21,20 @@ import {
   type Seen,
   type Soup,
   simplify,
+  sink,
   visible,
 } from './geometry.ts';
 import { decodePng, encodePng, mean, type Picture, type PictureKind, shrink } from './png.ts';
-import { INSIDE, type LevelRule, type LodLevel, RULES, SIGNAL_MATERIALS, SKIN } from './rules.ts';
+import {
+  INSIDE,
+  isUnderlay,
+  type LevelRule,
+  type LodLevel,
+  RULES,
+  SIGNAL_MATERIALS,
+  SKIN,
+  UNDERLAY_SINK_M,
+} from './rules.ts';
 
 export interface GlbStats {
   readonly bytes: number;
@@ -241,7 +251,12 @@ export async function makeLevel(source: Uint8Array, level: LodLevel): Promise<Ui
   return (await open()).writeBinary(doc);
 }
 
-function coarsen({ source, soup, material }: Part, rule: LevelRule, level: LodLevel): Soup {
+function coarsen(part: Part, rule: LevelRule, level: LodLevel): Soup {
+  const { source, material } = part;
+  const at = part.node.getWorldTranslation();
+  const soup = isUnderlay(source, material.getName())
+    ? sink(part.soup, UNDERLAY_SINK_M, at)
+    : part.soup;
   const errorM = INSIDE.test(source)
     ? rule.insideErrorM
     : SKIN.test(source)

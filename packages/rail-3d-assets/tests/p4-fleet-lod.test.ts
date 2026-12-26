@@ -152,6 +152,57 @@ describe('fleet LOD tool', () => {
     expect(materials.sort()).toEqual(['mat_v3_alloy', 'mat_v3_brushed', 'mat_v3_head']);
   });
 
+  it('keeps a hollow roof clear of the paint that lies 1.5 mm above it', async () => {
+    const height = (z: number) => 4 + z * z * 0.1;
+    const doc = await readGlb(await toyCar());
+    const buffer = doc.getRoot().listBuffers()[0] ?? null;
+    const steps = 80;
+    const position: number[] = [];
+    const index: number[] = [];
+    for (let i = 0; i <= steps; i += 1) {
+      const z = (i / steps) * 2 - 1;
+      position.push(-2, height(z), z, 2, height(z), z);
+      if (i < steps) {
+        const a = i * 2;
+        index.push(a, a + 2, a + 1, a + 1, a + 2, a + 3);
+      }
+    }
+    const accessor = (
+      type: 'VEC3' | 'SCALAR',
+      array: Float32Array<ArrayBuffer> | Uint32Array<ArrayBuffer>,
+    ) => doc.createAccessor().setType(type).setArray(array).setBuffer(buffer);
+    // Inwards, as on some sheets of the originals.
+    const down = Float32Array.from(position, (_, i) => (i % 3 === 1 ? -1 : 0));
+    const roof = doc
+      .createPrimitive()
+      .setMaterial(doc.createMaterial('mat_v3_roof'))
+      .setAttribute('POSITION', accessor('VEC3', Float32Array.from(position)))
+      .setAttribute('NORMAL', accessor('VEC3', down))
+      .setIndices(accessor('SCALAR', Uint32Array.from(index)));
+    const shell = (d: Document) =>
+      d
+        .getRoot()
+        .listNodes()
+        .find((n) => n.getName() === 'body_shell')
+        ?.getMesh();
+    shell(doc)?.addPrimitive(roof);
+    const far = await readGlb(await makeLevel(await new NodeIO().writeBinary(doc), 'far'));
+    const less = shell(far)
+      ?.listPrimitives()
+      .find((p) => p.getMaterial()?.getName() === 'mat_v3_roof');
+    const at = less?.getAttribute('POSITION');
+    const order = [...(less?.getIndices()?.getArray() ?? [])];
+    expect(order.length).toBeGreaterThan(0);
+    expect(order.length).toBeLessThan(index.length);
+    const corner = (i: number) => at?.getElement(order[i] ?? 0, []) ?? [];
+    const above = order.map((_, i) => {
+      const [a, b] = [corner(i), corner(i % 3 === 2 ? i - 2 : i + 1)];
+      const middle = (k: number) => ((a[k] ?? 0) + (b[k] ?? 0)) / 2;
+      return middle(1) - height(middle(2));
+    });
+    expect(Math.max(...above)).toBeLessThan(-0.0015);
+  });
+
   it('makes the same bytes from the same bytes', async () => {
     const source = await toyCar();
     for (const level of ['mid', 'far'] as const) {

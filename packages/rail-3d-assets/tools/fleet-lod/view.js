@@ -11,7 +11,8 @@ const loader = new GLTFLoader().setDRACOLoader(
   new DRACOLoader().setDecoderPath('/three/examples/jsm/libs/draco/gltf/'),
 );
 const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 3000);
+// The runtime uses the same near plane outside; it decides which close layers flicker.
+const camera = new THREE.PerspectiveCamera(45, 1, 0.2, 3000);
 const sun = new THREE.DirectionalLight(0xfff2dd, 3);
 sun.position.set(40, 60, 50);
 const ground = new THREE.Mesh(

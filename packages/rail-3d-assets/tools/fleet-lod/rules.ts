@@ -34,6 +34,18 @@ export const INSIDE = /^(?:saloon_(?!lcd_)|tsurikawa|luggage_racks|toilet_|washr
 export const SKIN =
   /^(?:body_shell|side_glazing|deck_(?:shell|glazing)|door_[LR]\d_[ab]|door_headers_and_sills|cab_(?:front|chin|fender)\w*|roof_covers|sign_\w+)$/;
 
+/**
+ * Layers with paint only 1 to 1.5 mm above them: the roof under its colour, the core of a door
+ * under its sheet. From 80 m a depth buffer cannot tell such a pair apart, and coarser triangles
+ * would cross, so the lower layer sinks into the car.
+ */
+export function isUnderlay(source: string, material: string): boolean {
+  return /^door_[LR]\d_[ab]$/.test(source)
+    ? material === 'mat_v3_alloy'
+    : SKIN.test(source) && material === 'mat_v3_roof';
+}
+export const UNDERLAY_SINK_M = 0.005;
+
 /** Pictures, lamps and lettering: never pruned away. */
 export const SIGNAL_MATERIALS =
   /^mat_v3_(?:head|tail|decals|destination|side_led|service_id|(?:front|side)_(?:dest|type)|lcd\w*|speed|monitor\w*)$/;

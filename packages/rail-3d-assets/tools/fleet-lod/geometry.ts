@@ -59,6 +59,22 @@ export function move(s: Soup, m: readonly number[]): Soup {
   return { ...s, position: turn(s.position, 1), normal: turn(s.normal, 0) };
 }
 
+/**
+ * Moves a surface towards the long axis of the car, 2 m above the rails. Normals would not do:
+ * two-sided sheets of the originals may point inwards. `at` is where the node stands.
+ */
+export function sink(s: Soup, m: number, at: readonly number[]): Soup {
+  const position = Float32Array.from(s.position);
+  for (let i = 0; i < position.length; i += 3) {
+    const y = (position[i + 1] as number) + (at[1] as number) - 2;
+    const z = (position[i + 2] as number) + (at[2] as number);
+    const k = m / Math.max(Math.hypot(y, z), m);
+    position[i + 1] = (position[i + 1] as number) - y * k;
+    position[i + 2] = (position[i + 2] as number) - z * k;
+  }
+  return { ...s, position };
+}
+
 /** Drops vertices no triangle uses. */
 export function compact(s: Soup): Soup {
   const [map, count] = MeshoptSimplifier.compactMesh(s.index);
