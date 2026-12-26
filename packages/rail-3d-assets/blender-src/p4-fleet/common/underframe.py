@@ -319,7 +319,11 @@ def underfloor(car):
     # Centre X, width, height, outer Z, cover bays, louvre orientation, optional paint.
     for s, side in SIDES:
         for item in spec["cabinets"][side]:
-            cabinet(m, s, *item)
+            if isinstance(item, dict) and "panels" in item:
+                from running_gear import enclosure
+                enclosure(m, s, **item)
+            else:
+                cabinet(m, s, *item)
         for z in [spec.get("trunkZ", .234)] if spec.get("trunk", True) else []:
             m.rod("graphite", (-5, .806, s * z), (5, .806, s * z), .042)
     for item in spec.get("tanks", []):
@@ -378,6 +382,10 @@ BOGIES = {"coil": bogie, "beam": bogie_beam, "bolster": bogie_bolster}
 
 def build(car):
     for sign, label in SIDES:
+        if car["bogies"].get("sideFrame"):
+            from running_gear import running_gear
+            running_gear(car["bogies"], sign, label)
+            continue
         x, b, pivot = BOGIES[car["bogies"]["type"]](car, sign, label)
         wheelsets(car, x, b, label, pivot)
     underfloor(car)
