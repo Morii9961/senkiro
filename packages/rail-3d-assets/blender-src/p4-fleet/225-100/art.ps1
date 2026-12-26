@@ -29,33 +29,22 @@ Write-Label 'BY THE HARBOR · KOBE & HARIMA' 58 164 34 '254e72'
 Write-Label '車内での携帯電話はマナーモードに設定のうえ、通話はご遠慮ください。' 56 658 30 '223040'
 Save-Art 'lcd_ad'
 
-# Fabrics for 225-100 convertible seats: brown-beige textured moquette, priority blue-green pattern, floor & aisle.
-New-Canvas 512 512 '6c5548'
-foreach($i in 0..16000){Add-Block $rng.Next(0,512) $rng.Next(0,512) 2 $rng.Next(2,5) @('786052','5f493e','846a5a','554137')[$i%4]}
-Save-Art 'moquette_plain'
+# Saloon cloth: dark purple-brown weave of short dashes in staggered squares, as photographed.
+foreach($cloth in @('moquette_plain'),@('moquette_pattern')){
+    New-Canvas 512 512 '3d2e2e'
+    foreach($r in 0..63){foreach($q in 0..15){
+        $x=32*$q+$(if([math]::Floor($r/4)%2){16}else{0}); $y=8*$r
+        $c=@('6b5047','4b3838','7c5f50','55403c','33282b','86684f')[(($r*7+$q*11+[math]::Floor($r/4)*3)%6)]
+        foreach($dx in 0,-512){Add-Block ($x+$dx) $y $(if(($r+$q)%3){30}else{20}) 6 $c}
+    }}
+    foreach($i in 0..9000){Add-Block $rng.Next(0,512) $rng.Next(0,512) 3 1 @('2a2124','8d7160','4a3737')[$i%3]}
+    Save-Art $cloth[0]
+}
 
-New-Canvas 512 512 '7b6254'
-foreach($i in 0..14000){Add-Block $rng.Next(0,512) $rng.Next(0,512) 2 $rng.Next(2,5) @('8a7060','6e5649','967b6a')[$i%3]}
-foreach($r in 0..31){foreach($q in 0..15){
-    $x=32*$q+$(if($r%2){16}else{0}); $y=16*$r
-    $c=@('a88f7b','b69c87','947a67')[($r*3+$q*5)%3]
-    foreach($dx in 0,-512){foreach($dy in 0,-512){Add-Round ($x+$dx+6) ($y+$dy+4) 20 8 3 $c}}
-}}
-Save-Art 'moquette_pattern'
-
-New-Canvas 512 512 '2c5d72'
-foreach($i in 0..14000){Add-Block $rng.Next(0,512) $rng.Next(0,512) 2 $rng.Next(2,5) @('356d84','254f62','3f7a92')[$i%3]}
-foreach($r in 0..15){foreach($q in 0..15){Add-Disc (32*$q+16) (32*$r+16) 10 '5d9eb4'}}
-Save-Art 'moquette_priority'
-
-# 225-100 floor: warm grey terrazzo speckle + darker doorway pad.
-New-Canvas 1024 1024 'a8a29a'
-foreach($i in 0..24000){Add-Block $rng.Next(0,1024) $rng.Next(0,1024) $rng.Next(2,5) $rng.Next(2,5) @('b6b0a8','979188','c2bcb4','88827a')[$i%4]}
+# Warm grey vinyl floor with fine light and dark flecks.
+New-Canvas 1024 1024 '928b80'
+foreach($i in 0..36000){Add-Block $rng.Next(0,1024) $rng.Next(0,1024) $rng.Next(2,4) $rng.Next(2,4) @('a39c90','7f786e','b1aa9d','8a8378')[$i%4]}
 Save-Art 'floor'
-
-New-Canvas 1024 1024 '8d8780'
-foreach($i in 0..20000){Add-Block $rng.Next(0,1024) $rng.Next(0,1024) 2 2 @('9a948c','7f7972','a59f97')[$i%3]}
-Save-Art 'aisle'
 
 # Original hanging posters (no real ads).
 foreach($k in 0..2){
@@ -82,8 +71,8 @@ Add-Block 0 512 1024 512 '2a3442'
 Add-Round 40 552 432 432 28 $paper; Add-Wheelchair 60 560 400 '2a3442' $paper
 Write-Label 'お手洗' 520 570 116 $paper; Write-Label 'Toilet' 526 730 78 $paper; Write-Label '押ボタンを押してください' 526 856 40 $paper
 # Car end plates (5 car variants of I12) at x=1024, y=0..960
-$codes=@('クモハ225-109','クモハ224-109','モハ224-121','モハ225-613','モハ225-414')
-$cars=@('8','1','7','5','2')
+$codes=@('クモハ224-109','クモハ225-109','モハ224-121','モハ225-613','モハ225-414')
+$cars=@('8','1','2','4','7')
 foreach($i in 0..4){
     $y=192*$i
     Add-Block 1024 $y 1024 192 '4f565e'
@@ -91,19 +80,34 @@ foreach($i in 0..4){
     Add-Disc 1300 ($y+60) 76 'd8322a'; Add-Disc 1300 ($y+60) 58 $paper; Add-Stroke 1276 ($y+36) 1324 ($y+84) 9 'd8322a'
     Write-Label $codes[$i] 1380 ($y+56) 66 $paper
 }
-# Auxiliary seat notice plate [0, 1024, 512, 256]
-Add-Block 0 1024 512 256 'ece9e0'
-Write-Centered '補助シート' 10 1044 492 78 '4a382c'
-Write-Centered '混雑時はご利用できません' 10 1152 492 34 '555a60'
+# Folding seat notice, engraved brass [0, 1024, 512, 178]
+Add-Block 0 1024 512 178 'b59a63'
+Write-Centered '補助いす' 10 1034 492 60 '3b2c1a'
+Write-Centered '混雑時はご利用になれません' 10 1134 492 36 '3b2c1a'
+# Door button panel [512, 1024, 366, 768]
+Add-Block 512 1024 366 768 '3a3d40'
+Write-Label 'ランプ点灯中' 540 1052 40 $paper; Write-Label 'ボタンを押せば' 540 1106 40 $paper; Write-Label 'ドアが開閉します。' 540 1160 34 $paper
+Write-Label 'Press button' 540 1240 30 $paper; Write-Label 'when light is on' 540 1280 30 $paper; Write-Label 'to open and close door.' 540 1320 28 $paper
+foreach($q in @(1420,'あける','Open','35c27a'),@(1590,'しめる','Close','d8485a')){
+    Add-Round 540 $q[0] 310 140 70 'e6e6e2'; Add-Disc 610 ($q[0]+70) 112 '4a4d50'; Add-Disc 610 ($q[0]+70) 84 $q[3]
+    Write-Label $q[1] 690 ($q[0]+26) 42 $ink; Write-Label $q[2] 690 ($q[0]+82) 34 $ink
+}
+# Fire extinguisher pictogram [896, 1024, 256, 256]
+Add-Block 896 1024 256 256 'd2202a'
+Add-Round 984 1100 76 156 26 $paper; Add-Block 1006 1066 32 34 $paper; Add-Stroke 1022 1070 1086 1056 12 $paper; Add-Stroke 1000 1080 958 1130 10 $paper; Add-Stroke 958 1130 958 1200 10 $paper
 Save-Art 'labels'
 
 # Clipped decals atlas (2048x2048 transparent).
 New-ClearCanvas 2048 2048
-# Side car codes (dark charcoal on brushed steel)
+# Side number plates: dark letters on a satin plate
 foreach($i in 0..4){
-    $y=128*$i
-    Write-Label $codes[$i] 16 ($y+20) 80 '2b3036'
-    Write-Centered $cars[$i] (1024+160*$i) 0 156 126 $paper
+    Add-Round 0 (128*$i+2) 1024 124 8 'c9cbc8'
+    Write-Centered $codes[$i] 20 (128*$i+20) 984 84 '23262a'
+}
+# Depot and capacity [0, 640, 512, 128] middle cars, [512, 640, 512, 128] end cars
+foreach($i in 0,1){
+    Add-Round (512*$i) 642 508 124 8 'c9cbc8'
+    Write-Centered @('近ホシ  定員146','近ホシ  定員133')[$i] (512*$i+10) 668 488 52 '23262a'
 }
 # Front set number 'I12' (white for dark windscreen corner) [1024, 192, 320, 128]
 Write-Centered 'I12' 1024 196 320 112 'f2f4f8'
@@ -111,9 +115,18 @@ Write-Centered 'I12' 1024 196 320 112 'f2f4f8'
 Write-Centered '109' 1024 340 320 112 '222830'
 # Front car number white '109' [1360, 336, 320, 128]
 Write-Centered '109' 1360 340 320 112 'f0f4f8'
-# Wheelchair & priority window badges
+# Cab numbers low in the left front window [1024, 1184, 512, 96] and [1024, 1296, 512, 96]
+Write-Centered 'Mc 224-109' 1024 1192 512 72 'f0f4f8'
+Write-Centered 'Mc 225-109' 1024 1304 512 72 'f0f4f8'
+# Wheelchair badge, green priority seat strip [1192, 496, 700, 128]
 Add-Round 1024 496 152 152 10 '1868a8'; Add-Wheelchair 1024 496 152 $paper '1868a8'
-Add-Round 1192 496 420 152 10 '1868a8'; Write-Centered '優先座席' 1192 522 420 78 $paper
+Add-Block 1192 496 700 128 '2f9a5c'; Add-Block 1192 608 700 16 'd23a34'
+Write-Label '優先座席' 1212 512 62 $paper; Write-Label 'Priority Seat' 1500 532 46 $paper
+# Door leaf stickers: do not lean [1024, 1408, 128, 128], mind your fingers [1168, 1408, 128, 128]
+Add-Round 1024 1408 128 128 10 'f4f4f0'; Add-Disc 1088 1472 108 'd23a34'; Add-Disc 1088 1472 84 'f4f4f0'; Add-Disc 1080 1446 20 $ink; Add-Stroke 1080 1460 1076 1500 16 $ink; Add-Stroke 1084 1464 1112 1452 8 $ink; Add-Stroke 1054 1440 1122 1504 10 'd23a34'
+Add-Disc 1232 1472 126 'd23a34'; Add-Disc 1232 1472 98 'f4f4f0'; Add-Stroke 1214 1500 1222 1450 14 $ink; Add-Stroke 1230 1500 1236 1444 14 $ink; Add-Stroke 1246 1500 1250 1452 14 $ink; Add-Stroke 1192 1436 1272 1508 11 'd23a34'
+# Outside door button text [1312, 1408, 236, 128]
+Write-Label 'あける' 1424 1428 38 $ink; Write-Label 'Open' 1424 1482 32 $ink
 # Floor wheelchair pictogram [1024, 672, 512, 512]
 Add-Wheelchair 1024 672 512 'ffffff' 'clear'
 # Speedometer dial (0-160 km/h) for cab [0, 1024, 400, 400]

@@ -10,7 +10,7 @@ from kit import BOTH, UP, Batch, V, cos, outline, pi, plain, rounded, sin
 
 FLOOR = 1.12
 WALL = 1.365
-PX = 7.56  # cab rear partition X
+PX = 7.95  # cab rear partition X
 
 
 def dial(m, center, right, up, normal, r, atlas_rect, needle_angle=None, needle_k="red"):
@@ -157,7 +157,7 @@ def desk_and_controls(car):
 
 def driver_seat():
     """Driver's seat positioned behind the left-hand offset desk."""
-    x, z = 8.26, -.84
+    x, z = 8.44, -.84
     m = Batch()
     m.box("cast", x, FLOOR + .016, z, .40, .032, .38, .010, 3)
     m.rod("graphite", (x, FLOOR + .03, z), (x, FLOOR + .38, z), .058, 28)
@@ -171,7 +171,7 @@ def driver_seat():
 
 
 def partition():
-    """Panoramic rear bulkhead at PX = 7.56: large viewing windows on both sides, sliding gangway door in middle."""
+    """Panoramic rear bulkhead at PX: large viewing windows on both sides, sliding gangway door in middle."""
     m = Batch()
     half = .38  # central door half-width
     top = 3.00
@@ -258,11 +258,11 @@ def linings(car):
     m.box("bezel", 8.96, 2.16, z_l + .018, .09, .10, .035, .005, 3)
     m.rod("rubber", (8.96, 2.16, z_l + .036), (8.96, 2.16, z_l + .056), .014, 18)
     # Rear wall electrical cabinet behind driver (-Z corner).
-    m.box("cabwall", PX + .18, 2.18, -1.10, .28, 2.08, .50, .012, 3)
-    m.box("bezel", PX + .325, 2.55, -1.10, .010, .44, .34, .004)
+    m.box("cabwall", PX + .10, 2.18, -1.23, .13, 2.08, .24, .012, 3)
+    m.box("bezel", PX + .168, 2.55, -1.23, .010, .44, .19, .004)
     for i in range(4):
         for j in range(3):
-            m.box("switch", PX + .334, 2.42 + i * .085, -1.20 + j * .10, .012, .036, .032, .004, 3)
+            m.box("switch", PX + .176, 2.42 + i * .085, -1.28 + j * .05, .012, .036, .024, .004, 3)
     m.emit("cab_interior")
 
 

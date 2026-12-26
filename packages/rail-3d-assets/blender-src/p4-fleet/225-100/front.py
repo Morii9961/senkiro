@@ -1,4 +1,4 @@
-"""JR West 225-100 front: painted face with a charcoal mask, slanted lamp units, painted waist bands and a split skirt.
+"""JR West 225-100 front: champagne face with a charcoal mask, leaf-shaped lamp units, waist bands and a split skirt.
 
 Heights and widths come from car["nose"], read on straight front photographs scaled by the 2.95 m body; depths were
 solved from an oblique photograph with known side dimensions. See docs/dispatch/reports/p4-fleet-batch-2.md.
@@ -49,7 +49,7 @@ class Front:
     def __init__(self, car):
         self.car, self.n = car, car["nose"]
         n = self.n
-        self.plan = Face(n["plan"], car["body"]["taper"])
+        self.plan = Face(n["plan"], n.get("lean", car["body"]["taper"]))
         self.m, self.glass, self.fit, self.lights = Batch(), Batch(), Batch(), {}
         self.lines = {k: line([(self.u(p), p[1]) for p in v]) for k, v in n["lines"].items()}
 
@@ -342,7 +342,8 @@ def signs(f):
         a, h = item["w"], item["h"]
         out = [c + right * p + UP_V * q for p, q in outline(a + 2 * item["rim"], h + 2 * item["rim"], .006, 3)]
         f.m.face("frit", [p - V((.0012, 0, 0)) for p in out])
-        f.m.box("graphite", c.x - .035, c.y, c.z, .06, h + .02, a + .02, .006)
+        # The housing stays behind the outer end of a sign that follows the curve of the windscreen.
+        f.m.box("graphite", c.x - .035 - abs(right.x) * a / 2, c.y, c.z, .06, h + .02, (a + .02) * abs(right.z), .006)
         b.panel(item["material"], c, right, UP_V, a, h)
         b.emit(item["node"])
 
@@ -383,7 +384,7 @@ def fittings(f):
         fit.tube("charcoal", [plan.place(u0, g["y"], -.002), *pts, plan.place(u1, g["y"], -.002)], .0085, 12)
         for u in (u0, u1):
             fit.box("charcoal", *plan.place(u, g["y"], .002), .006, .026, .040, .002)
-    # Folding step plate at the foot of the gangway door, on three hinges.
+    # Fixed step plate at the foot of the gangway door, on three hinges.
     t = n["tread"]
     x0 = plan.at(0)[0] + n["centre"]["lift"]
     w, y0, y1 = t["w"], t["y"][0], t["y"][1]
@@ -431,7 +432,7 @@ def fenders(f):
         cuts = (0, .10, .28, .46, .62, .80, .94, 1)
         grid = [[point(r, q, t * (1 if .08 < q < .95 else .55)) for q in cuts] for r in sec]
         inner = [[point(r, q, 0) for q in cuts] for r in sec]
-        split = 4      # the lip in front of this column is rubber
+        split = n.get("split", 4)      # the lip in front of this column is rubber
         for a, b, c, d in zip(grid, grid[1:], inner, inner[1:]):
             for i in range(len(cuts) - 1):
                 k = "fender" if i < split else "rubber"
@@ -506,6 +507,12 @@ def skirt(f):
             c = V(plan.place(s * (l0 + .035), y, out))
             m.lathe("cast", c, (1, 0, 0), [(0, .011), (.006, .011), (.009, .006)], 18)
         # Brackets up to the body.
+        q = k.get("number")
+        if q:
+            # Car number on the flank of the plate.
+            u = s * plan.behind(q["x"])
+            x, z, nx, nz = plan.at(u)
+            m.plate(plan.place(u, q["y"], out + .0015), (nz, 0, -nx), q["w"], q["h"], q["rect"], inset=0, k="decals")
         for z in (k["inner"] + .05, k["inner"] + .13, 1.10, 1.20):
             c = plan.place(s * plan.u(z), (top + .90) / 2, -.03)
             m.box("silver", c[0], c[1], c[2], .05, .92 - top + .04, .012, .002)

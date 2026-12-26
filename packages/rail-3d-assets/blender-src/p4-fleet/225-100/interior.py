@@ -1,107 +1,43 @@
-"""JR West 225-100 saloon extras:
-- Folded door-side auxiliary seats (補助シート) on the backs of fixed door-end seats
-- Ceiling-hung dual WEST Vision LCD housings (saloon_lcd_left, saloon_lcd_right)
-- Accessible cylindrical toilet module + opposing wheelchair space & attendant seat (lead-rear)
-- Wheelchair free space, priority seat stickers and car-end number plates on every car.
-"""
-from kit import BOTH, SIDES, UP, Batch, V, cos, outline, pi, plain, rounded, sin
+"""JR West 225-100 saloon extras: round toilet module and wheelchair space, priority covers, box signs, car number."""
+from kit import BOTH, SIDES, UP, Batch, V, cos, outline, pi, plain, rounded, sin, taper
 
 FLOOR = 1.12
 WALL = 1.365
 
-CAR_PLATE_INDEX = {
-    "lead": 0,
-    "lead-rear": 1,
-    "mid": 2,
-    "mid-panto-1": 3,
-    "mid-panto-2": 4,
-}
 
-
-def aux_seats(car):
-    """Folded jump seats (補助シート) mounted on the door-facing back of fixed door-side seats.
-
-    Backboard face sits ~0.46 m behind seat row x in direction -dir, facing the doorway.
-    """
-    m = Batch()
-    rows = car["saloon"]["rows"]
-    for row in rows:
-        if not row.get("board"):
-            continue
-        x0 = row["x"]
-        d = -row["dir"]  # points towards the doorway
-        # Backboard outer face is at x_face (~0.49 m from row center along d).
-        bx = x0 + d * .492
+def head_covers(car):
+    """Deep head covers of artificial leather, one per seat; those of the priority seats have a green top."""
+    seat, m = car["saloon"]["seat"], Batch()
+    mid = (seat["width"] - 2 * seat["edge"] - seat["middle"]) / 2
+    # Down the front of the back rest, over the top and down the rear: (along the seat, height above the floor).
+    path = [(-.266, .715), (-.292, .80), (-.317, .885), (-.323, .950), (-.338, .994), (-.364, 1.008), (-.396, .996), (-.414, .950), (-.414, .885), (-.394, .80), (-.380, .74)]
+    for row in car["saloon"]["rows"]:
         for s, side in SIDES:
             if side not in row.get("sides", "LR"):
                 continue
-            z0 = s * (WALL - .04)
-            z1 = s * (WALL - .84)
-            zc = (z0 + z1) / 2
-            w = abs(z0 - z1)
-            # Folded cushion hinged vertically against the backboard (stowed position).
-            m.box("seat_arm", bx + d * .022, FLOOR + .44, zc, .042, .42, w + .04, .010, 3)
-            m.box("moquette_pattern", bx + d * .058, FLOOR + .44, zc, .052, .38, w - .04, .018, 4)
-            m.box("moquette_plain", bx + d * .048, FLOOR + .74, zc, .036, .16, w - .04, .014, 4)
-            # Pivot hinge blocks on both ends.
-            for ze in (z0 - s * .03, z1 + s * .03):
-                m.rod("cast", (bx + d * .030, FLOOR + .30, ze - s * .02), (bx + d * .030, FLOOR + .30, ze + s * .02), .016, 14)
-            # Prominent yellow vertical grab rail beside doorway (per Moha224-156_Inside.jpg).
-            za = s * (WALL - .92)
-            m.tube(
-                "handrail",
-                rounded([(bx + d * .04, FLOOR + .26, za), (bx + d * .08, FLOOR + .26, za), (bx + d * .08, FLOOR + 1.18, za), (bx + d * .02, FLOOR + 1.18, za)], .035, 6),
-                .016,
-                14,
-            )
-            # Auxiliary seat notice plate on upper backboard face.
-            m.plate((bx + d * .018, FLOOR + .86, zc), (0, 0, -d), .24, .11, [0, 1024, 512, 256], UP, 2, "labels")
-    if m.faces:
-        m.emit("saloon_aux_seats")
-
-
-def ceiling_lcds(car):
-    """Ceiling-hung dual WEST Vision LCDs centered above the aisle (bottom at Y=2.975, clearing audit Y=2.95)."""
-    mounts = Batch()
-    left_scr = Batch()
-    right_scr = Batch()
-    # Mounted in pairs at the midpoints between doors (x = -3.125 and +3.125), double-sided facing both +X and -X.
-    # Screen height 0.195 m x width 0.346 m (16:9), bottom Y = 2.975 m (1.855 m headroom above floor).
-    sw, sh = .346, .195
-    cy = 3.095  # screen center Y -> bottom bezel ~2.972, top bezel ~3.218
-    ceil_y = 3.31
-    for x in (-3.125, 3.125):
-        # Twin housing body & ceiling suspension struts.
-        mounts.box("ivory", x, cy, 0, .076, sh + .046, sw * 2 + .072, .012, 4)
-        mounts.box("bezel", x, cy, 0, .080, sh + .030, sw * 2 + .052, .008, 3)
-        for z in (-.26, .26):
-            mounts.rod("alloy", (x, cy + sh / 2 + .02, z), (x, ceil_y + .01, z), .016, 16)
-        # Double-sided screens facing +X (passengers looking towards -X) and -X (looking towards +X).
-        for face_dir in BOTH:
-            right_vec = V((0, 0, -face_dir))
-            # Left screen from viewer's perspective = ad (lcd_ad); right screen = info (lcd_info).
-            for side_sign, batch, mat in ((-1, left_scr, "lcd_ad"), (1, right_scr, "lcd_info")):
-                c = V((x + face_dir * .042, cy, 0)) + right_vec * (side_sign * (sw / 2 + .012))
-                batch.panel(mat, c, right_vec, UP, sw, sh)
-    mounts.emit("saloon_lcd_mounts")
-    left_scr.emit("saloon_lcd_left")
-    right_scr.emit("saloon_lcd_right")
+            for k in (0, 1):
+                z = s * (WALL - seat["wallGap"] - seat["edge"] - mid / 2 - k * (mid + seat["middle"]))
+                x, w, d = row["x"], seat["rest"]["cover"] / 2, row["dir"]
+                for mat, part in (("headcloth", path),) if side not in row.get("priority", "") else (("headcloth", path[:3]), ("headgreen", path[2:-2]), ("headcloth", path[-3:])):
+                    rows = [[(x + d * u, FLOOR + y, z + e * w) for u, y in part] for e in BOTH]
+                    m.strip(mat, *(rows if d > 0 else rows[::-1]))
+    m.emit("saloon_head_covers")
 
 
 def toilet_and_wheelchair(car):
-    """Accessible cylindrical toilet module on lead-rear L side, plus opposing wheelchair space & attendant seat."""
+    """Accessible round toilet module at the rear L end and the wheelchair space facing it."""
     mod = Batch()
     door = Batch()
     inside = Batch()
-    # Placed at rear L end: x in [-9.62, -7.12], z in [-1.36, -0.32] (clears audit aisle z = -0.28..+0.34).
-    x0, x1 = -9.62, -7.12
-    z_wall = -1.36
+    # Placed at rear L end: x in [-9.62, -7.80], z in [-1.36, -0.32] (clears audit aisle z = -0.28..+0.34).
+    x0, x1 = -9.62, -7.80
+    z_wall = -1.352
     z_aisle = -.32
     y0, y1 = FLOOR, 3.24
     # Rear wall & curved front/aisle quadrant forming the cylindrical toilet enclosure.
-    # Straight back along x0, straight inner wall along z_aisle from x0 to -8.15, then quarter-circle curve to (x1, -1.36).
-    cx, cz = -8.15, -1.36
-    rad = 1.03  # meets z_aisle = -0.33 and x1 = -7.12
+    # Straight back along x0, straight inner wall along z_aisle from x0 to cx, then quarter-circle curve to the wall.
+    cx, cz = -8.83, -1.352
+    rad = 1.03  # meets z_aisle = -0.33 and x1 = -7.80
     arc = [(cx + rad * sin(t), cz + rad * cos(t)) for t in (i * pi / 2 / 24 for i in range(25))]
     outer = [(x0, z_wall), (x0, z_aisle), *arc, (x1, z_wall)]
     inner = [(x0 + .05, z_wall + .05), (x0 + .05, z_aisle - .05)] + [
@@ -140,7 +76,7 @@ def toilet_and_wheelchair(car):
     mod.rod("white", (bx, FLOOR + 1.06, bz + .042), (bx, FLOOR + 1.06, bz + .052), .024, 18)
     mod.rod("red", (bx, FLOOR + .96, bz + .042), (bx, FLOOR + .96, bz + .052), .020, 18)
     # Toilet pictogram plate on the straight aisle wall.
-    mod.plate((-8.85, FLOOR + 1.48, z_aisle + .008), (1, 0, 0), .38, .19, [0, 512, 1024, 512], UP, 2, "labels")
+    mod.plate((-9.22, FLOOR + 1.48, z_aisle + .008), (1, 0, 0), .38, .19, [0, 512, 1024, 512], UP, 2, "labels")
     mod.emit("toilet_module")
 
     # Curved sliding toilet door (indices 8..19, y0+0.01..2.97).
@@ -165,44 +101,49 @@ def toilet_and_wheelchair(car):
     zr = WALL - .02
     # Dual horizontal yellow handrails along the R wall.
     for dy in (.78, 1.02):
-        ws.tube("handrail", rounded([(-9.35, FLOOR + dy, zr), (-9.35, FLOOR + dy, zr - .07), (-7.45, FLOOR + dy, zr - .07), (-7.45, FLOOR + dy, zr)], .04, 5), .015, 14)
+        ws.tube("handrail", rounded([(-9.35, FLOOR + dy, zr), (-9.35, FLOOR + dy, zr - .07), (-7.92, FLOOR + dy, zr - .07), (-7.92, FLOOR + dy, zr)], .04, 5), .015, 14)
     # Padded backrest leaning strip on R wall.
-    ws.box("moquette_priority", -8.55, FLOOR + .90, zr - .03, 1.25, .24, .048, .014, 4)
+    ws.box("moquette_pattern", -8.68, FLOOR + .90, zr - .03, 1.10, .24, .048, .014, 4)
     # Floor wheelchair pictogram decal.
-    ws.plate((-8.40, FLOOR + .004, .82), (1, 0, 0), .52, .52, [1024, 672, 512, 512], (0, 0, 1), 4, "decals")
-    # Single folding attendant seat at x = -7.45, z = +1.06.
-    ws.box("seat_arm", -7.45, FLOOR + .44, 1.06, .34, .05, .38, .014, 3)
-    ws.box("moquette_priority", -7.45, FLOOR + .48, 1.06, .32, .06, .36, .018, 4)
-    ws.box("moquette_priority", -7.30, FLOOR + .74, 1.06, .06, .42, .36, .018, 4)
+    ws.plate((-8.68, FLOOR + .004, .82), (1, 0, 0), .52, .52, [1024, 672, 512, 512], (0, 0, 1), 4, "decals")
     ws.emit("saloon_wheelchair_space")
 
 
 def free_space_and_plates(car):
-    """Wheelchair space at rear L end (for non-toilet cars), priority stickers and car-end plates."""
+    """Wheelchair space at the rear L end of cars without a toilet, car number over the cab wall."""
     m = Batch()
     if not car.get("toilet"):
         zl = -(WALL - .02)
         for dy in (.78, 1.02):
-            m.tube("handrail", rounded([(-9.35, FLOOR + dy, zl), (-9.35, FLOOR + dy, zl + .07), (-7.45, FLOOR + dy, zl + .07), (-7.45, FLOOR + dy, zl)], .04, 5), .015, 14)
-        m.box("moquette_priority", -8.55, FLOOR + .90, zl + .03, 1.25, .24, .048, .014, 4)
-        m.plate((-8.40, FLOOR + .004, -.82), (1, 0, 0), .52, .52, [1024, 672, 512, 512], (0, 0, -1), 4, "decals")
-    # Priority seat interior sticker above rear priority window (R side on all cars, plus L side on front end of mid).
-    m.plate((-8.42, 2.94, WALL - .004), (-1, 0, 0), .44, .11, [0, 0, 1024, 256], UP, 2, "labels")
-    # Car-end interior number plates (from labels atlas [1024, 192*idx, 1024, 192]).
-    idx = CAR_PLATE_INDEX.get(car["key"], 0)
-    rect = [1024, 192 * idx, 1024, 192]
-    m.plate((-9.635, 3.16, 0), (0, 0, -1), .52, .098, rect, UP, 2, "labels")
-    if not car.get("nose"):
-        m.plate((9.635, 3.16, 0), (0, 0, 1), .52, .098, rect, UP, 2, "labels")
-    else:
-        m.plate((7.515, 3.14, 0), (0, 0, 1), .52, .098, rect, UP, 2, "labels")
-    m.emit("saloon_extras")
+            m.tube("handrail", rounded([(-9.35, FLOOR + dy, zl), (-9.35, FLOOR + dy, zl + .07), (-7.92, FLOOR + dy, zl + .07), (-7.92, FLOOR + dy, zl)], .04, 5), .015, 14)
+        m.box("moquette_pattern", -8.68, FLOOR + .90, zl + .03, 1.10, .24, .048, .014, 4)
+        m.plate((-8.68, FLOOR + .004, -.82), (1, 0, 0), .52, .52, [1024, 672, 512, 512], (0, 0, -1), 4, "decals")
+    # Car number above the cab partition; the end walls carry theirs in car["saloon"]["endDoors"].
+    if car.get("nose"):
+        m.plate((7.905, 3.16, 0), (0, 0, 1), .52, .0975, [1024, 192 * car["plate"], 1024, 192], UP, 2, "labels")
+    if m.faces:
+        m.emit("saloon_extras")
+
+
+def door_guards(car):
+    """Fire extinguisher box signs on the seat boxes beside the first doorway."""
+    m = Batch()
+    x = 1.71 - car["saloon"]["screen"]["at"] - car["saloon"]["screen"]["t"] - .0115
+    z = -(WALL - .45)
+    for dz in (-.19, .19):
+        m.box("alloy", x - .002, FLOOR + .205, z + dz, .006, .045, .10, .002)
+        m.box("seam_dark", x - .006, FLOOR + .200, z + dz, .002, .014, .07, .001)
+    m.box("frit", x - .001, FLOOR + .215, z, .003, .022, .085, .008)
+    m.box("red", x - .001, FLOOR + .11, z, .003, .085, .085, .001)
+    m.plate((x - .0030, FLOOR + .11, z), (0, 0, 1), .078, .078, [896, 1024, 256, 256], k="labels")
+    m.emit("saloon_seat_box_signs")
 
 
 def build(car):
     with plain():
-        aux_seats(car)
-        ceiling_lcds(car)
+        head_covers(car)
+        door_guards(car)
         if car.get("toilet"):
-            toilet_and_wheelchair(car)
+            with taper(car["body"]["taper"]):
+                toilet_and_wheelchair(car)
         free_space_and_plates(car)
