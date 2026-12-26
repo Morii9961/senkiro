@@ -1,0 +1,992 @@
+{
+  "format": "senkiro-train-displays/1",
+  "series": "225-100",
+  "about": "Screen contents of the JR West 225-100 series (3rd batch, set I12, 8 cars). All default frames show real weekday train 3431M Special Rapid Service for Himeji at Osaka station (10:15).",
+  "train": {
+    "number": "3431M",
+    "type": "新快速",
+    "typeEn": "Special Rapid Service",
+    "destination": "姫路",
+    "destinationEn": "Himeji",
+    "destinationNumber": "JR-A85",
+    "line": "JR神戸線",
+    "lineSymbol": "A",
+    "day": "平日",
+    "station": "大阪",
+    "stationEn": "Osaka",
+    "stationNumber": "JR-A47",
+    "time": "10:15",
+    "departs": "10:15",
+    "next": "尼崎",
+    "nextEn": "Amagasaki",
+    "nextNumber": "JR-A49",
+    "nextArrivals": {
+      "尼崎": "10:21",
+      "芦屋": "10:29",
+      "三ノ宮": "10:38",
+      "神戸": "10:41",
+      "明石": "10:53",
+      "西明石": "10:56",
+      "加古川": "11:07",
+      "姫路": "11:18"
+    },
+    "source": ["timetable"],
+    "note": "Weekday 3431M: Osaka 10:15, Sannomiya 10:38, Himeji 11:18, read in the JR West timetable (2026-12-24). The type sign writes 新快速 in light blue, as photographed; the red lettering belongs to station boards."
+  },
+  "sources": {
+    "timetable": {
+      "url": "https://timetable.jr-odekake.net/train-timetable/64141?date=20261224",
+      "author": "JR West",
+      "licence": "all rights reserved; facts only",
+      "date": "read 2026-12-24",
+      "shows": "Weekday train 3431M Special Rapid for Himeji: Osaka 10:15, Amagasaki 10:21, Ashiya 10:29, Sannomiya 10:38, Kobe 10:41, Akashi 10:53, Nishi-Akashi 10:56, Kakogawa 11:07, Himeji 11:18."
+    },
+    "front-type-srapid": {
+      "url": "https://commons.wikimedia.org/wiki/File:225-100_S.Rapid.jpg",
+      "author": "日根野 (Hineno)",
+      "licence": "CC BY-SA 4.0",
+      "date": "2020-07-01",
+      "shows": "Close-up of 225-100 front type LED: blue square route symbol A, blue kanji 新快速 on black ground, white Special Rapid Service on blue-violet lower bar."
+    },
+    "front-i12-himeji": {
+      "url": "https://commons.wikimedia.org/wiki/File:Series-225-100-I12-S.Rapid.jpg",
+      "author": "Himeji-Higashi11184",
+      "licence": "CC BY-SA 4.0",
+      "date": "2021-02-14",
+      "shows": "Set I12 showing [A] 新快速 on center type sign and 姫路 Himeji on right-hand front window destination sign."
+    },
+    "front-u9-local": {
+      "url": "https://commons.wikimedia.org/wiki/File:Series-225-100-U9-Local.jpg",
+      "author": "Himeji-Higashi11184",
+      "licence": "CC BY-SA 4.0",
+      "date": "2021-03-10",
+      "shows": "Set U9 showing [A] 普通 Local and 野洲 Yasu, with 3rd batch LED head lamps and orange fog lamps lit."
+    },
+    "front-tsuruga": {
+      "url": "https://commons.wikimedia.org/wiki/File:JR_West_225-100_S.Rapid_Tsuruga_20191115.jpg",
+      "author": "敦賀民",
+      "licence": "CC BY-SA 4.0",
+      "date": "2019-11-15",
+      "shows": "225-100 front signs [B] 新快速 and 敦賀 Tsuruga."
+    },
+    "inside-lcd": {
+      "url": "https://commons.wikimedia.org/wiki/File:225-100_Inside_the_car.jpg",
+      "author": "221tamtam",
+      "licence": "CC BY-SA 4.0",
+      "date": "2024-03-10",
+      "shows": "Ceiling-hung dual WEST Vision LCDs in 225-100: left screen showing service, destination, station code, car number and stop list; right screen showing advertisement."
+    },
+    "cab-0-ref": {
+      "url": "https://commons.wikimedia.org/wiki/File:225-0_cab.jpg",
+      "author": "221tamtam",
+      "licence": "CC BY-SA 4.0",
+      "date": "2022-05-01",
+      "shows": "225-0 driving cab (reference for 225-100 per Wikipedia ja): right-hand angled color monitor."
+    },
+    "own-art": {
+      "url": "https://commons.wikimedia.org/wiki/File:225-100_Inside_the_car.jpg",
+      "author": "SENKIRO",
+      "licence": "original work",
+      "date": "2026-12-25",
+      "shows": "Original scenic poster on the right-hand ceiling LCD in place of commercial advertising."
+    },
+    "side-close": {
+      "url": "https://kansai-jruser.com/archives/himeji-special-rapid-for-kyoto.html",
+      "author": "kansai-jruser.com",
+      "licence": "all rights reserved; observation only",
+      "date": "read 2026-12-26",
+      "shows": "Side sign close-up with separate dots: [A] 新快速, Special Rapid on blue, 京都 Kyōto, car 7."
+    },
+    "side-himeji": {
+      "url": "https://ameblo.jp/seventhheaven1992/entry-12210995521.html",
+      "author": "seventhheaven1992",
+      "licence": "all rights reserved; observation only",
+      "date": "2016-10-19",
+      "shows": "225-100 first batch: side sign 新快速 姫路 Himeji car 1, saloon, folding seats, door buttons, end walls, toilet."
+    }
+  },
+  "fonts": {
+    "jp": ["BIZ UDPGothic", "bold"],
+    "jpr": ["BIZ UDPGothic", "regular"],
+    "en": ["Arial", "bold"],
+    "enr": ["Arial", "regular"],
+    "enc": ["Arial Narrow", "bold"],
+    "sym": ["Arial", "bold"]
+  },
+  "inks": {
+    "W": "f2f6ff",
+    "B": "2f9dff",
+    "k": "off",
+    "P": "ffd9dc"
+  },
+  "notPhotographed": [
+    "姫路行の側面表示で路線記号 A の付いた近影：A は京都行の近影から組み合わせた（推定）。",
+    "号車番号 8 の近影：写真のある 7 と 1 の太さに合わせて描いた（推定）。",
+    "100 番台の運転台モニター画面：0 番台の写真から推定。",
+    "天井 LCD の大阪駅停車中の画面、英語、乗換案内：写真のある次駅案内（米原行快速、まいこ）の配置に当てはめた。",
+    "各画面の切替順と表示秒数。"
+  ],
+  "screens": {
+    "frontType": {
+      "nodes": ["sign_type_front"],
+      "material": "front_type",
+      "kind": "led",
+      "dots": [96, 32],
+      "dotPx": 10,
+      "counted": "96 x 32, square dots of 6 mm: columns and rows counted on 225-100_S.Rapid.jpg; the lit field is 576 x 192 mm, 3 : 1, checked against the 0.67 m wide sign window of set I12.",
+      "default": "special-rapid",
+      "rotation": ["special-rapid", "local"],
+      "frames": {
+        "special-rapid": {
+          "content": {
+            "type": "新快速",
+            "typeEn": "Special Rapid Service"
+          },
+          "seconds": null,
+          "source": ["front-type-srapid", "front-i12-himeji"],
+          "zones": [
+            {
+              "rect": [1, 2, 19, 17],
+              "color": "2f3ff0"
+            },
+            {
+              "rect": [0, 22, 96, 10],
+              "color": "2f3ff0"
+            }
+          ],
+          "dots": [
+            "...........................BB....................BB.............................................",
+            "......................BBBBBBBBBBBB.BB...BBBB.....BB.........BB...........B...........BB.........",
+            "......................BBBBBBBBBBBB.BBBBBBB.......BB.........BB..........BBB...BBBBBBBBBBBBBBBB..",
+            "........................BB.....BB..BB.BBB........BB.........BB............B...BBBBBBBBBBBBBBBB..",
+            ".........WW.............BB....BB...BB............BBBB..BBBBBBBBBBBBB......BB.........BB.........",
+            ".........WW.............BB....BB...BB..........BBBBBB..BBBBBBBBBBBBB.......BB..BBBBBBBBBBBBBB...",
+            "........WWWW.............BB..BB....BB..........BBBB.BB......BB....BB.......BB..BBBBBBBBBBBBBB...",
+            "........WWWW.........BBBBBBBBBBBBBBBBBBBBBBBB..BBBB.BB......BB....BB.......BB..BB....BB....BB...",
+            ".......WW..WW........BBBBBBBBBBBBBBBBBBBBBBBB..BBBB.BB......BB....BB...........BB....BB....BB...",
+            ".......WW..WW..............BB......BB...BB.....BBBB.BB......BB....BB...........BB....BB....BB...",
+            "......WW....WW.............BB......BB...BB....BB.BB.........BB....BB...........BBBBBBBBBBBBBB...",
+            "......WW....WW........BBBBBBBBBBBB.BB...BB....BB.BB..BBBBBBBBBBBBBBBBB.BBBBBB..BBBBBBBBBBBBBB...",
+            "......WWWWWWWW........BBBBBBBBBBBB.BB...BB....BB.BB..BBBBBBBBBBBBBBBBB.BBBBBB.......BBBBB.......",
+            ".....WWWWWWWWWW...........BBBB.....BB...BB.......BB........BBBB............BB......BBBBBBB......",
+            ".....WW......WW..........BBBBBB....BB...BB.......BB........B..BB...........BB.....BBBBBBBBB.....",
+            "....WW........WW.........BBBB.BB..BB....BB.......BB.......BB..BB...........BB....BBB.BB.BBB.....",
+            "....WW........WW........BB.BB..BB.BB....BB.......BB.......BB...BB..........BB..BBBB..BB..BBBB...",
+            "........................BB.BB..BB.BB....BB.......BB......BB.....BB.........BBBBBBB...BB...BBBBB.",
+            ".....................BBBB..BB....BBB....BB.......BB.....BB.......BB.......BBBBBB.....BB.....BBB.",
+            ".....................BBB...BB....BB.....BB.......BB...BBB.........BB.....BB..........BB.........",
+            "...........................BB....B......BB.......BB.BBBB...........BBB.BBBB..BBBBBBBBBBBBBBBBBB.",
+            ".............................................................................BBBBBBBBBBBBBBBBBB.",
+            "................................................................................................",
+            "................................................................................................",
+            "..WW.................W......W......WWW............W....W.......WW.................W.............",
+            ".W..W.......................W......W..W................W......W..W..............................",
+            ".W....WWW...WW...WWW.W..WW..W......W..W..WW..WWW..W..WWW......W.....WW..W.W.W...W.W..WWW..WW....",
+            "..WW..W..W.W..W.W....W....W.W......WWW.....W.W..W.W.W..W.......WW..W..W.WW..W...W.W.W....W..W...",
+            "....W.W..W.WWWW.W....W..WWW.W......W.W...WWW.W..W.W.W..W.........W.WWWW.W....W.W..W.W....WWWW...",
+            ".W..W.WWW..W....W....W.W..W.W......W..W.W..W.WWW..W.W..W......W..W.W....W....W.W..W.W....W......",
+            "..WW..W.....WWW..WWW.W..WWW.W......W..W..WWW.W....W..WWW.......WW...WWW.W.....W...W..WWW..WWW...",
+            "......W......................................W.................................................."
+          ]
+        },
+        "local": {
+          "content": {
+            "type": "普通",
+            "typeEn": "Local"
+          },
+          "seconds": null,
+          "source": ["front-u9-local"],
+          "zones": [
+            {
+              "rect": [1, 2, 19, 17],
+              "color": "2f3ff0"
+            }
+          ],
+          "text": [
+            {
+              "s": "A",
+              "font": "sym",
+              "box": [5, 4, 12, 13],
+              "ink": "W"
+            },
+            {
+              "s": "普",
+              "font": "jp",
+              "box": [27, 0, 22, 21],
+              "ink": "W"
+            },
+            {
+              "s": "通",
+              "font": "jp",
+              "box": [66, 0, 22, 21],
+              "ink": "W"
+            },
+            {
+              "s": "Local",
+              "font": "en",
+              "box": [37, 24, 22, 7],
+              "ink": "W"
+            }
+          ]
+        }
+      }
+    },
+    "frontDestination": {
+      "nodes": ["sign_dest_front"],
+      "material": "front_dest",
+      "kind": "led",
+      "dots": [96, 32],
+      "dotPx": 10,
+      "counted": "96 x 32, square dots of 6 mm: same unit as the type sign. Glyph dots read on the 3840 px original of Series-225-100-I12-S.Rapid.jpg.",
+      "default": "himeji",
+      "rotation": ["himeji", "tsuruga"],
+      "frames": {
+        "himeji": {
+          "content": {
+            "destination": "姫路",
+            "destinationEn": "Himeji"
+          },
+          "seconds": null,
+          "source": ["front-i12-himeji", "timetable"],
+          "dots": [
+            ".................WW.....WWWWWWWWWWWWW.........................WWWWWWWWW....WW...................",
+            ".................WW.....WWWWWWWWWWWWW.........................WWWWWWWWW....WWWWWWWWW............",
+            ".................WW.....WW....WW..............................WW.....WW...WWWWWWWWWW............",
+            ".................WW.....WW....WW..............................WW.....WW..WWW......WW............",
+            ".............WWWWWWWWWW.WW....WW..............................WW.....WW..WW......WW.............",
+            ".............WWWWWWWWWW.WW....WW..............................WW.....WW.WW..WW...WW.............",
+            ".................WW..WW.WW....WW..............................WW.....WWWWW..WW..WW..............",
+            "................WW...WW.WWWWWWWWWWWW..........................WWWWWWWWWWW....WWWWW..............",
+            "................WW...WW.WWWWWWWWWWWW..........................WWWWWWWWW.......WWW...............",
+            "...............WW....WW.WW........WW..............................WW.........WWWWW..............",
+            "...............WW....WW.WW........WW..............................WW........WWW.WWW.............",
+            "..............WW....WW..WW........WW..............................WW...WWWWWWW...WWW............",
+            "..............WW....WW..WW........WW..........................WW..WW...WWWWW......WWW...........",
+            ".............WW.....WW..WWWWWWWWWWWW..........................WW..WWWWW...WWWWWWWWWWW...........",
+            ".............WWW....WW..WWWWWWWWWWWW..........................WW..WWWWW...WWWWWWWWW.............",
+            ".............WWWWWWWWW..WW....WW..............................WW..WW......WW.....WW.............",
+            "................WWWWWW..WW....WW..............................WW..WW......WW.....WW.............",
+            ".................WWWW...WW....WW..............................WW..WW......WW.....WW.............",
+            ".................WWWWW..WW....WW..............................WW..WW..WW..WW.....WW.............",
+            "................WWW.WWW.WW....WW..............................WW..WWWWWW..WWWWWWWWW.............",
+            "...............WWW...WW.WWWWWWWWWWWWW.........................WWWWWWWW....WWWWWWWWW.............",
+            ".............WWWW....WW.WWWWWWWWWWWWW........................WWWWW........WW.....WW.............",
+            ".............WWW........WW...................................WWW..........WW.....WW.............",
+            "................................................................................................",
+            "....................................P...P.P..............P.P....................................",
+            "....................................P...P.......................................................",
+            "....................................P...P.P.PPPP...PP....P.P....................................",
+            "....................................PPPPP.P.P.P.P.P..P...P.P....................................",
+            "....................................P...P.P.P.P.P.PPPP...P.P....................................",
+            "....................................P...P.P.P.P.P.P......P.P....................................",
+            "....................................P...P.P.P.P.P..PPP...P.P....................................",
+            ".......................................................PP......................................."
+          ]
+        },
+        "tsuruga": {
+          "content": {
+            "destination": "敦賀",
+            "destinationEn": "Tsuruga"
+          },
+          "seconds": null,
+          "source": ["front-tsuruga"],
+          "text": [
+            {
+              "s": "敦",
+              "font": "jp",
+              "box": [13, 0, 23, 22],
+              "ink": "W"
+            },
+            {
+              "s": "賀",
+              "font": "jp",
+              "box": [61, 0, 23, 22],
+              "ink": "W"
+            },
+            {
+              "s": "Tsuruga",
+              "font": "enr",
+              "box": [32, 24, 32, 7],
+              "ink": "P"
+            }
+          ]
+        }
+      }
+    },
+    "sideSign": {
+      "nodes": ["sign_dest_side_L", "sign_dest_side_R"],
+      "material": "side_led",
+      "kind": "led",
+      "dots": [160, 32],
+      "dotPx": 8,
+      "counted": "160 x 32, square dots of 6 mm: rows and columns counted on the close-up side-close; 0.96 x 0.192 m in a 1.01 x 0.215 m window.",
+      "default": "special-rapid-himeji",
+      "rotation": ["special-rapid-himeji"],
+      "bind": {
+        "carNumber": "position"
+      },
+      "frames": {
+        "special-rapid-himeji": {
+          "content": {
+            "type": "新快速",
+            "typeEn": "Special Rapid Service",
+            "destination": "姫路",
+            "destinationEn": "Himeji"
+          },
+          "seconds": null,
+          "source": ["side-close", "side-himeji", "timetable"],
+          "composed": "Type half with route letter from side-close (2016 or later unit, Kyoto train), destination half from side-himeji; the digit 8 is drawn in the style of the photographed 7 and 1.",
+          "zones": [
+            {
+              "rect": [0, 2, 14, 15],
+              "color": "2a4cff"
+            },
+            {
+              "rect": [0, 20, 64, 12],
+              "color": "2a4cff"
+            }
+          ],
+          "dots": [
+            "................................................................................................................................................................",
+            "..................BB..............BB....BB...............BB.........................WW.................................W........................................",
+            "..................BB.......BBB....BB....BB......BB.......BB.........................WW....WWWWWWWWWW.........WWWWWW....WW.......................................",
+            "......W........BBBBBBBBBBBBB......BBB...BB.......BB..BBBBBBBBBB.....................WW....WW..WW.............WW..WW...WWWWWW....................................",
+            "......W.........BB..BB.BB.......BBBBB.BBBBBBBB....BB.....BB.........................WW....WW..WW.............WW..WW..WW...WW....................................",
+            ".....WWW........BB..BB.BB.......BBBBBB..BB..BB...........BB.......................WWWWWWW.WW..WW.............WW..WW..WWW.WW.....................................",
+            ".....WWW........BB..BB.BB.......BBBBBB..BB..BB.......BBBBBBBBBB.....................WW.WW.WW..WW.............WW..WW.W..WWW......................................",
+            "....WW.WW......BBBBBBBBBBBBBBB.BB.BB.B..BB..BB.......BB..BB..BB.....................WW.WW.WWWWWWWWW..........WWWWWW.....WW......................................",
+            "....WW.WW.........BB...BB..BB..BB.BB....BB..BB.......BB..BB..BB....................WW..WW.WW.....WW............WW......WWW..........................PPPP........",
+            "...WW...WW......BBBBBB.BB..BB..BB.BB.BBBBBBBBBB.BBBB.BB..BB..BB....................WW..WW.WW.....WW..........W.WW.....WW..W........................PPPPPP.......",
+            "...WW...WW........BB...BB..BB.....BB....BB........BB.BBBBBBBBBB....................WW..WW.WW.....WW..........W.WW....WW....WW.....................PP....PP......",
+            "..WWWWWWWWW......BBBB..BB..BB.....BB...BBBB.......BB....BBBB.......................WW.WW..WW.....WW..........W.WWWW.W........WW...................PP....PP......",
+            "..WWWWWWWWW......BBBBB.BB..BB.....BB...BBBBB......BB...BBBBBB.....................WW..WW..WWWWWWWWW..........W.WW....WWWWWWWW.....................PP....PP......",
+            ".WWW.....WWW....BBBB.B.BB..BB.....BB..BB..BB......BB..BB.BB.BB....................WWWWW...WW..WW.............W.WW....WW....WW.....................PP....PP......",
+            ".WW.......WW...BB.BB...BB..BB.....BB..BB...BB.....BB.BB..BB..BB...................WW.WW...WW..WW.............W.WW....WW....WW......................PP..PP.......",
+            ".WW.......WW......BB..BB...BB.....BB.BB....BB.....BB.....BB..........................WWW..WW..WW.............W.WW....WW....WW.......................PPPP........",
+            "..................BB..BB...BB.....BB.BB.....BB...BBBB...............................WW.WWWWW..WW.............W.WWWWW.WW....WW......................PPPPPP.......",
+            "..................BB.BB....BB.....BBBB.......BB.BB..BBBBBBBBBBB....................WWW....WW..WW.............W.WW....WW....WW.....................PP....PP......",
+            "..................................................................................WW......WWWWWWWWWW........WWWW.....WWWWWWWW.....................PP....PP......",
+            "..................................................................................................................................................PP....PP......",
+            "..................................................................................................................................................PP....PP......",
+            "..................................................................................................................................................PP....PP......",
+            "...................................................................................................................................................PPPPPP.......",
+            ".....WWW.................W......W....WWWW............W....W..................................P...P.P.............P.P................................PPPP........",
+            "....W...W.......................W....W...W................W..................................P...P..............................................................",
+            "....W.....WWW...WW...WW..W..WW..W....W...W..WW..WWW..W..WWW..................................P...P.P.PP.P...PP...P.P............................................",
+            ".....WWW..W..W.W..W.W..W.W....W.W....WWWW.....W.W..W.W.W..W..................................PPPPP.P.P.P.P.P..P..P.P............................................",
+            "........W.W..W.WWWW.W....W..WWW.W....W.W....WWW.W..W.W.W..W..................................P...P.P.P.P.P.PPPP..P.P............................................",
+            "........W.W..W.W....W....W.W..W.W....W..W..W..W.W..W.W.W..W..................................P...P.P.P.P.P.P.....P.P............................................",
+            "....W...W.WWW..W..W.W..W.W.W..W.W....W...W.W..W.WWW..W.W..W..................................P...P.P.P.P.P.P..P..P.P............................................",
+            ".....WWW..W.....WW...WW..W..WWW.W....W...W..WWW.W....W..WWW..................................P...P.P.P.P.P..PP...P.P............................................",
+            "..........W.....................................W...............................................................P..............................................."
+          ]
+        }
+      }
+    },
+    "saloonInfo": {
+      "nodes": ["saloon_lcd_left"],
+      "material": "lcd_info",
+      "kind": "lcd",
+      "canvas": [1280, 720],
+      "default": "osaka-depart",
+      "rotation": ["osaka-depart"],
+      "bind": {
+        "carNumber": "position"
+      },
+      "frames": {
+        "osaka-depart": {
+          "content": {
+            "type": "新快速",
+            "destination": "姫路",
+            "station": "大阪"
+          },
+          "seconds": null,
+          "source": ["inside-lcd", "timetable"],
+          "composed": "Layout of the next-stop page in inside-lcd (Rapid for Maibara, next Maiko), filled with train 3431M at Osaka.",
+          "elements": [
+            {
+              "t": "rect",
+              "box": [0, 0, 1280, 720],
+              "color": "f7f8fa"
+            },
+            {
+              "t": "rect",
+              "box": [0, 0, 1280, 316],
+              "color": "14182c"
+            },
+            {
+              "t": "text",
+              "s": "新快速",
+              "font": "jp",
+              "box": [40, 24, 246, 78],
+              "color": "58a8ff",
+              "slant": 0.18
+            },
+            {
+              "t": "text",
+              "s": "姫路",
+              "font": "jp",
+              "box": [370, 26, 140, 70],
+              "color": "ffffff"
+            },
+            {
+              "t": "text",
+              "s": "ゆき",
+              "font": "jp",
+              "box": [534, 42, 92, 52],
+              "color": "ffffff"
+            },
+            {
+              "t": "text",
+              "s": "8",
+              "font": "en",
+              "box": [1170, 26, 48, 80],
+              "color": "ffffff"
+            },
+            {
+              "t": "text",
+              "s": "号車",
+              "font": "jp",
+              "box": [1156, 116, 78, 34],
+              "color": "ffffff"
+            },
+            {
+              "t": "text",
+              "s": "ただいま",
+              "font": "jp",
+              "box": [40, 208, 210, 52],
+              "color": "ffffff"
+            },
+            {
+              "t": "round",
+              "box": [292, 164, 122, 122],
+              "radius": 6,
+              "color": "ffffff"
+            },
+            {
+              "t": "round",
+              "box": [298, 170, 110, 110],
+              "radius": 4,
+              "color": "0f6fd8"
+            },
+            {
+              "t": "text",
+              "s": "A",
+              "font": "sym",
+              "box": [334, 180, 38, 36],
+              "color": "ffffff"
+            },
+            {
+              "t": "text",
+              "s": "47",
+              "font": "sym",
+              "box": [320, 226, 66, 44],
+              "color": "ffffff"
+            },
+            {
+              "t": "text",
+              "s": "大阪",
+              "font": "jp",
+              "box": [500, 166, 290, 126],
+              "color": "ffffff"
+            },
+            {
+              "t": "rect",
+              "box": [0, 566, 1280, 62],
+              "color": "1566d6"
+            },
+            {
+              "t": "text",
+              "s": "大",
+              "font": "jp",
+              "box": [51, 340, 54, 62],
+              "color": "16181e"
+            },
+            {
+              "t": "text",
+              "s": "阪",
+              "font": "jp",
+              "box": [51, 414, 54, 62],
+              "color": "16181e"
+            },
+            {
+              "t": "round",
+              "box": [40, 522, 76, 34],
+              "radius": 3,
+              "color": "1566d6"
+            },
+            {
+              "t": "text",
+              "s": "A47",
+              "font": "en",
+              "box": [49, 528, 58, 21],
+              "color": "ffffff"
+            },
+            {
+              "t": "disc",
+              "at": [78, 597],
+              "d": 50,
+              "color": "ff5a36"
+            },
+            {
+              "t": "text",
+              "s": "尼",
+              "font": "jp",
+              "box": [189, 340, 54, 62],
+              "color": "16181e"
+            },
+            {
+              "t": "text",
+              "s": "崎",
+              "font": "jp",
+              "box": [189, 414, 54, 62],
+              "color": "16181e"
+            },
+            {
+              "t": "round",
+              "box": [178, 522, 76, 34],
+              "radius": 3,
+              "color": "1566d6"
+            },
+            {
+              "t": "text",
+              "s": "A49",
+              "font": "en",
+              "box": [187, 528, 58, 21],
+              "color": "ffffff"
+            },
+            {
+              "t": "disc",
+              "at": [216, 597],
+              "d": 50,
+              "color": "ffffff"
+            },
+            {
+              "t": "text",
+              "s": "芦",
+              "font": "jp",
+              "box": [327, 340, 54, 62],
+              "color": "16181e"
+            },
+            {
+              "t": "text",
+              "s": "屋",
+              "font": "jp",
+              "box": [327, 414, 54, 62],
+              "color": "16181e"
+            },
+            {
+              "t": "round",
+              "box": [316, 522, 76, 34],
+              "radius": 3,
+              "color": "1566d6"
+            },
+            {
+              "t": "text",
+              "s": "A57",
+              "font": "en",
+              "box": [325, 528, 58, 21],
+              "color": "ffffff"
+            },
+            {
+              "t": "disc",
+              "at": [354, 597],
+              "d": 50,
+              "color": "ffffff"
+            },
+            {
+              "t": "text",
+              "s": "三",
+              "font": "jp",
+              "box": [465, 340, 54, 48],
+              "color": "16181e"
+            },
+            {
+              "t": "text",
+              "s": "ノ",
+              "font": "jp",
+              "box": [465, 400, 54, 48],
+              "color": "16181e"
+            },
+            {
+              "t": "text",
+              "s": "宮",
+              "font": "jp",
+              "box": [465, 460, 54, 48],
+              "color": "16181e"
+            },
+            {
+              "t": "round",
+              "box": [454, 522, 76, 34],
+              "radius": 3,
+              "color": "1566d6"
+            },
+            {
+              "t": "text",
+              "s": "A61",
+              "font": "en",
+              "box": [463, 528, 58, 21],
+              "color": "ffffff"
+            },
+            {
+              "t": "disc",
+              "at": [492, 597],
+              "d": 50,
+              "color": "ffffff"
+            },
+            {
+              "t": "text",
+              "s": "神",
+              "font": "jp",
+              "box": [603, 340, 54, 62],
+              "color": "16181e"
+            },
+            {
+              "t": "text",
+              "s": "戸",
+              "font": "jp",
+              "box": [603, 414, 54, 62],
+              "color": "16181e"
+            },
+            {
+              "t": "round",
+              "box": [592, 522, 76, 34],
+              "radius": 3,
+              "color": "1566d6"
+            },
+            {
+              "t": "text",
+              "s": "A63",
+              "font": "en",
+              "box": [601, 528, 58, 21],
+              "color": "ffffff"
+            },
+            {
+              "t": "disc",
+              "at": [630, 597],
+              "d": 50,
+              "color": "ffffff"
+            },
+            {
+              "t": "text",
+              "s": "明",
+              "font": "jp",
+              "box": [741, 340, 54, 62],
+              "color": "16181e"
+            },
+            {
+              "t": "text",
+              "s": "石",
+              "font": "jp",
+              "box": [741, 414, 54, 62],
+              "color": "16181e"
+            },
+            {
+              "t": "round",
+              "box": [730, 522, 76, 34],
+              "radius": 3,
+              "color": "1566d6"
+            },
+            {
+              "t": "text",
+              "s": "A73",
+              "font": "en",
+              "box": [739, 528, 58, 21],
+              "color": "ffffff"
+            },
+            {
+              "t": "disc",
+              "at": [768, 597],
+              "d": 50,
+              "color": "ffffff"
+            },
+            {
+              "t": "text",
+              "s": "西",
+              "font": "jp",
+              "box": [879, 340, 54, 48],
+              "color": "16181e"
+            },
+            {
+              "t": "text",
+              "s": "明",
+              "font": "jp",
+              "box": [879, 400, 54, 48],
+              "color": "16181e"
+            },
+            {
+              "t": "text",
+              "s": "石",
+              "font": "jp",
+              "box": [879, 460, 54, 48],
+              "color": "16181e"
+            },
+            {
+              "t": "round",
+              "box": [868, 522, 76, 34],
+              "radius": 3,
+              "color": "1566d6"
+            },
+            {
+              "t": "text",
+              "s": "A74",
+              "font": "en",
+              "box": [877, 528, 58, 21],
+              "color": "ffffff"
+            },
+            {
+              "t": "disc",
+              "at": [906, 597],
+              "d": 50,
+              "color": "ffffff"
+            },
+            {
+              "t": "text",
+              "s": "加",
+              "font": "jp",
+              "box": [1017, 340, 54, 48],
+              "color": "16181e"
+            },
+            {
+              "t": "text",
+              "s": "古",
+              "font": "jp",
+              "box": [1017, 400, 54, 48],
+              "color": "16181e"
+            },
+            {
+              "t": "text",
+              "s": "川",
+              "font": "jp",
+              "box": [1017, 460, 54, 48],
+              "color": "16181e"
+            },
+            {
+              "t": "round",
+              "box": [1006, 522, 76, 34],
+              "radius": 3,
+              "color": "1566d6"
+            },
+            {
+              "t": "text",
+              "s": "A79",
+              "font": "en",
+              "box": [1015, 528, 58, 21],
+              "color": "ffffff"
+            },
+            {
+              "t": "disc",
+              "at": [1044, 597],
+              "d": 50,
+              "color": "ffffff"
+            },
+            {
+              "t": "text",
+              "s": "姫",
+              "font": "jp",
+              "box": [1155, 340, 54, 62],
+              "color": "16181e"
+            },
+            {
+              "t": "text",
+              "s": "路",
+              "font": "jp",
+              "box": [1155, 414, 54, 62],
+              "color": "16181e"
+            },
+            {
+              "t": "round",
+              "box": [1144, 522, 76, 34],
+              "radius": 3,
+              "color": "1566d6"
+            },
+            {
+              "t": "text",
+              "s": "A85",
+              "font": "en",
+              "box": [1153, 528, 58, 21],
+              "color": "ffffff"
+            },
+            {
+              "t": "disc",
+              "at": [1182, 597],
+              "d": 50,
+              "color": "ffffff"
+            }
+          ]
+        }
+      }
+    },
+    "saloonAd": {
+      "nodes": ["saloon_lcd_right"],
+      "material": "lcd_ad",
+      "kind": "lcd",
+      "canvas": [1280, 720],
+      "default": "seaside",
+      "rotation": ["seaside"],
+      "frames": {
+        "seaside": {
+          "content": {
+            "ad": "Original coastal travel motif"
+          },
+          "seconds": null,
+          "source": ["own-art"],
+          "art": true
+        }
+      }
+    },
+    "cabMonitor": {
+      "nodes": ["cab_mfd_right"],
+      "material": "monitor",
+      "kind": "lcd",
+      "canvas": [1024, 768],
+      "default": "status",
+      "rotation": ["status"],
+      "frames": {
+        "status": {
+          "content": {
+            "number": "3431M",
+            "type": "新快速",
+            "destination": "姫路",
+            "station": "大阪",
+            "time": "10:15"
+          },
+          "seconds": null,
+          "source": ["cab-0-ref", "timetable"],
+          "composed": "Driver monitor status page inferred from 225-0 cab photo for 8-car set I12 train 3431M.",
+          "elements": [
+            {
+              "t": "rect",
+              "box": [0, 0, 1024, 768],
+              "color": "101824"
+            },
+            {
+              "t": "rect",
+              "box": [0, 0, 1024, 88],
+              "color": "1c3458"
+            },
+            {
+              "t": "text",
+              "s": "車両情報モニタ  I12編成 (8両)",
+              "font": "jp",
+              "box": [24, 22, 480, 44],
+              "color": "eef4ff"
+            },
+            {
+              "t": "text",
+              "s": "3431M  新快速 姫路  大阪 10:15",
+              "font": "jp",
+              "box": [520, 24, 480, 40],
+              "color": "ffe066"
+            },
+            {
+              "t": "rect",
+              "box": [24, 118, 976, 220],
+              "color": "182436"
+            },
+            {
+              "t": "round",
+              "box": [44, 150, 108, 120],
+              "radius": 8,
+              "color": "22588c"
+            },
+            {
+              "t": "round",
+              "box": [162, 150, 108, 120],
+              "radius": 8,
+              "color": "20466c"
+            },
+            {
+              "t": "round",
+              "box": [280, 150, 108, 120],
+              "radius": 8,
+              "color": "20466c"
+            },
+            {
+              "t": "round",
+              "box": [398, 150, 108, 120],
+              "radius": 8,
+              "color": "22588c"
+            },
+            {
+              "t": "round",
+              "box": [516, 150, 108, 120],
+              "radius": 8,
+              "color": "20466c"
+            },
+            {
+              "t": "round",
+              "box": [634, 150, 108, 120],
+              "radius": 8,
+              "color": "20466c"
+            },
+            {
+              "t": "round",
+              "box": [752, 150, 108, 120],
+              "radius": 8,
+              "color": "22588c"
+            },
+            {
+              "t": "round",
+              "box": [870, 150, 108, 120],
+              "radius": 8,
+              "color": "20466c"
+            },
+            {
+              "t": "text",
+              "s": "8  7  6  5  4  3  2  1",
+              "font": "en",
+              "box": [72, 168, 880, 38],
+              "color": "ffffff"
+            },
+            {
+              "t": "text",
+              "s": "戸閉 正常    制動 正常    空調 自動    パンタ 上昇",
+              "font": "jp",
+              "box": [48, 376, 920, 44],
+              "color": "68e89a"
+            },
+            {
+              "t": "rect",
+              "box": [24, 460, 470, 260],
+              "color": "182436"
+            },
+            {
+              "t": "text",
+              "s": "BC 320 kPa    MR 810 kPa",
+              "font": "en",
+              "box": [48, 496, 420, 36],
+              "color": "dce8f8"
+            },
+            {
+              "t": "text",
+              "s": "架線 1520 V   速度 0 km/h",
+              "font": "jp",
+              "box": [48, 566, 420, 36],
+              "color": "dce8f8"
+            },
+            {
+              "t": "rect",
+              "box": [530, 460, 470, 260],
+              "color": "182436"
+            },
+            {
+              "t": "text",
+              "s": "次駅  尼崎  10:21",
+              "font": "jp",
+              "box": [560, 504, 380, 48],
+              "color": "ffe066"
+            },
+            {
+              "t": "text",
+              "s": "ATS-P  正常動作",
+              "font": "jp",
+              "box": [560, 588, 340, 40],
+              "color": "68e89a"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

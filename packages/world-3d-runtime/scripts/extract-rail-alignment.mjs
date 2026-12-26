@@ -8,7 +8,14 @@
  *   node --max-old-space-size=8192 scripts/extract-rail-alignment.mjs --job scripts/jobs/<cityId>.json
  *
  * `--osm-json <file>` caches the filtered OSM extract between runs (reading a regional PBF takes
- * about two minutes).
+ * about two minutes). `--overpass-json <file>` reads an Overpass answer instead; it must have been
+ * asked with `[date:"<replicationTimestamp of the pack>"]`, and `--overpass-date` repeats that date.
+ *
+ * Packs live in `city-3d-compiler/packs` or, for the cities outside Git, in `SENKIRO_PACKS_DIR`.
+ *
+ * `vertical.mode` in the job file says how the rails lie: `ground` (default) on the terrain,
+ * `viaduct` at a stated height above it, `underground` at a stated depth below it, with both tracks
+ * and the platforms laid out by `underground-pair.mjs`.
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -27,6 +34,7 @@ import {
   tileIndexForJprcs,
 } from '@senkiro/city-3d-core';
 import { fetchInChunks } from '../../city-3d-compiler/src/compiler/sources/fetcher.ts';
+import { layUndergroundPair } from './underground-pair.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const flag = (name) => {
@@ -37,12 +45,34 @@ const jobPath = resolve(flag('job') ?? '');
 const job = JSON.parse(readFileSync(jobPath, 'utf8'));
 const config = getBuiltinCityPack(job.cityId);
 const frame = createCityFrame(config);
-const packDir = resolve(here, '../../city-3d-compiler/packs', job.cityId);
+const packDir = [
+  resolve(here, '../../city-3d-compiler/packs', job.cityId),
+  ...(process.env.SENKIRO_PACKS_DIR ? [resolve(process.env.SENKIRO_PACKS_DIR, job.cityId)] : []),
+].find((dir) => existsSync(join(dir, 'pack-manifest.json')));
+if (!packDir) {
+  throw new Error(`No pack for ${job.cityId}. Set SENKIRO_PACKS_DIR.`);
+}
+const vertical = job.vertical ?? { mode: 'ground' };
 const manifest = JSON.parse(readFileSync(join(packDir, 'pack-manifest.json'), 'utf8'));
 const osmSource = manifest.sources.osm[0];
 const round = (v, d) => Math.round(v * 10 ** d) / 10 ** d;
 
+/** An Overpass answer in the shape of the filtered extract. */
+function readOverpass(file) {
+  const { elements } = JSON.parse(readFileSync(file, 'utf8'));
+  const of = (type) => elements.filter((e) => e.type === type);
+  return {
+    ts: flag('overpass-date'),
+    nodes: of('node').map((n) => ({ id: n.id, lon: n.lon, lat: n.lat, tags: n.tags })),
+    ways: of('way').map((w) => ({ id: w.id, refs: w.nodes, tags: w.tags ?? {} })),
+    relations: of('relation').map((r) => ({ id: r.id, tags: r.tags ?? {}, members: r.members })),
+  };
+}
+
 async function loadOsmExtract() {
+  if (flag('overpass-json')) {
+    return readOverpass(flag('overpass-json'));
+  }
   const cache = flag('osm-json');
   if (cache && existsSync(cache)) {
     return JSON.parse(readFileSync(cache, 'utf8'));
@@ -176,6 +206,16 @@ function chainRelation(relationId) {
     chain = { refs: [...refs], spans: [{ ...oneway, from: 0, to: refs.length - 1 }] };
     chains.push(chain);
   }
+  // A loop line's relation starts and ends at the same stop, possibly inside the area.
+  const head = job.closedLoop
+    ? chains.find((c) => c !== chain && c.refs[0] === chain?.refs.at(-1))
+    : null;
+  if (head) {
+    const from = chain.refs.length - 1;
+    chain.refs.push(...head.refs.slice(1));
+    chain.spans.push(...head.spans.map((s) => ({ ...s, from: s.from + from, to: s.to + from })));
+    chains.splice(chains.indexOf(head), 1);
+  }
   chains.sort((a, b) => b.refs.length - a.refs.length);
   return { chain: chains[0], relation, chainCount: chains.length };
 }
@@ -253,10 +293,12 @@ function buildTrack(spec) {
   const covered = pts.map((p) => groundAt(p.easting, p.northing) !== null);
   let lo = Math.min(nearest(first), nearest(last));
   let hi = Math.max(nearest(first), nearest(last));
-  while (lo > 0 && covered[lo - 1]) {
+  const [startM, endM] = [chainage[lo], chainage[hi]];
+  const tailM = job.tailM ?? Number.POSITIVE_INFINITY;
+  while (lo > 0 && covered[lo - 1] && startM - chainage[lo - 1] <= tailM) {
     lo -= 1;
   }
-  while (hi < pts.length - 1 && covered[hi + 1]) {
+  while (hi < pts.length - 1 && covered[hi + 1] && chainage[hi + 1] - endM <= tailM) {
     hi += 1;
   }
   const structures = [];
@@ -309,7 +351,10 @@ function buildTrack(spec) {
     const [e, n] = at(m);
     stations.push({ m, e, n, ground: groundAt(e, n), h: null });
   }
-  const grade = stations.filter((s) => !onBridge(s.m) && s.ground !== null);
+  // A viaduct stands at its own height over the ground, not on it, bridges or not.
+  const grade = stations.filter(
+    (s) => (vertical.mode === 'viaduct' || !onBridge(s.m)) && s.ground !== null,
+  );
   // The 5 m DEM reads road cuttings and platform edges beside the track: take the running median.
   const window = job.heightMedianWindowM;
   for (const s of grade) {
@@ -323,7 +368,7 @@ function buildTrack(spec) {
     Math.max(...grade.map((g) => g.h - Math.abs(g.m - s.m) * job.maxGrade)),
   );
   grade.forEach((s, i) => {
-    s.h = envelope[i];
+    s.h = envelope[i] + (vertical.mode === 'viaduct' ? vertical.railAboveGroundM : 0);
   });
   for (const s of stations) {
     if (s.h === null) {
@@ -348,7 +393,105 @@ function buildTrack(spec) {
   return { spec, stations, structures, stops, total, chainCount };
 }
 
-const tracks = job.tracks.map(buildTrack);
+const platforms = [];
+const tracks =
+  vertical.mode === 'underground' ? buildUndergroundTracks() : job.tracks.map(buildTrack);
+
+/** Plan points and stops of one relation, in its own direction of travel. */
+function planOf(spec) {
+  const { chain, relation, chainCount } = chainRelation(spec.relationId);
+  let points = chain.refs
+    .map((id) => ({ id, ...plane(id) }))
+    .filter((p) => p.easting !== undefined);
+  const order = relation.members.filter((m) => m.type === 'node').map((m) => m.ref);
+  const at = (id) => points.findIndex((p) => p.id === id);
+  const known = order.map(at).filter((i) => i >= 0);
+  if (known.length > 1 && known[0] > known.at(-1)) {
+    points = points.reverse();
+  }
+  const stops = {};
+  for (const id of order) {
+    const p = plane(id);
+    if (!p) {
+      continue;
+    }
+    for (const anchorId of corridor.anchorSequence) {
+      const a = anchorPlane.get(anchorId);
+      const d = Math.hypot(a.easting - p.easting, a.northing - p.northing);
+      if (d < (job.stopSearchM ?? 260) && !(stops[anchorId]?.d < d)) {
+        stops[anchorId] = { d, id, en: [p.easting, p.northing] };
+      }
+    }
+  }
+  return { points: points.map((p) => [p.easting, p.northing]), stops, chainCount };
+}
+
+function buildUndergroundTracks() {
+  const [a, b] = job.tracks.map(planOf);
+  const stops = {};
+  for (const id of corridor.anchorSequence) {
+    if (!a.stops[id] || !b.stops[id]) {
+      throw new Error(`No stop of both relations near ${id}.`);
+    }
+    stops[id] = { forward: a.stops[id].en, reverse: b.stops[id].en };
+  }
+  const laid = layUndergroundPair({
+    forward: a.points,
+    reverse: b.points,
+    stops,
+    specs: job.platforms,
+    tunnel: job.undergroundStyle?.tunnelKind ?? 'box',
+    tail: {
+      beforeM: job.tailBeforeM ?? job.tailM ?? 400,
+      afterM: job.tailAfterM ?? job.tailM ?? 400,
+    },
+    groundAt,
+  });
+  for (const s of laid.stations) {
+    process.stdout.write(
+      `${s.anchorId}: ${s.kind} ${s.widthM} x ${s.lengthM} m, mapped spacing ${s.mappedSpacingM.toFixed(1)} m, ground ${s.groundM?.toFixed(1)} m\n`,
+    );
+  }
+  process.stdout.write(`steepest grade ${(laid.maxGrade * 1000).toFixed(1)} per mille\n`);
+  platforms.push(
+    ...laid.platforms.map((p, i) => ({
+      wayId: -(i + 1),
+      kind: p.kind,
+      // Only where it differs from the rest of the line.
+      ...(p.spec.screenDoors ? { screenDoors: p.spec.screenDoors } : {}),
+      ref: p.ref,
+      outline: p.outline.map(([e, n]) => [round(e, 2), round(n, 2)]),
+      faces: p.faces.map(({ track, ...f }) => ({
+        trackId: job.tracks[track].trackId,
+        side: f.side,
+        fromM: round(f.fromM, 1),
+        toM: round(f.toM, 1),
+        edgeOffsetM: f.edgeOffsetM,
+      })),
+    })),
+  );
+  return job.tracks.map((spec, i) => {
+    const { points, cum, ground } = laid.tracks[i];
+    const plan = [a, b][i];
+    const order = i === 0 ? corridor.anchorSequence : [...corridor.anchorSequence].reverse();
+    return {
+      spec,
+      stations: points.map(([e, n, h], k) => ({ m: cum[k], e, n, h, ground: ground[k] })),
+      structures: [],
+      stops: order.map((anchorId) => {
+        const [easting, northing] = plan.stops[anchorId].en;
+        return {
+          nodeId: plan.stops[anchorId].id,
+          anchorId,
+          chainageM: laid.stopM(i, anchorId),
+          pt: { easting, northing },
+        };
+      }),
+      total: cum.at(-1),
+      chainCount: plan.chainCount,
+    };
+  });
+}
 
 function distanceToTrack(track, e, n) {
   let best = { d: Number.POSITIVE_INFINITY, m: 0 };
@@ -369,8 +512,7 @@ function distanceToTrack(track, e, n) {
 }
 
 /** Platform faces: OSM platform outlines whose edge runs beside a track (offset and extent). */
-const platforms = [];
-for (const w of osm.ways) {
+for (const w of vertical.mode === 'underground' ? [] : osm.ways) {
   const platform = w.tags.railway === 'platform' || w.tags.public_transport === 'platform';
   if (!platform || w.refs.length < 4 || w.tags.highway === 'bus_stop' || w.tags.bus === 'yes') {
     continue;
@@ -430,6 +572,8 @@ const doc = {
   cityId: job.cityId,
   epsg: config.epsgZone,
   corridorId: job.corridorId,
+  ...(job.platformEnvironment ? { platformEnvironment: job.platformEnvironment } : {}),
+  ...(job.undergroundStyle ? { undergroundStyle: job.undergroundStyle } : {}),
   provenance: {
     osmSnapshot: osm.ts,
     osmUrl: osmSource.resolvedUrl,
@@ -457,19 +601,21 @@ const doc = {
         Math.hypot(a.easting - s.pt.easting, a.northing - s.pt.northing),
       ]);
       near.sort((a, b) => a[1] - b[1]);
+      const [anchorId, anchorM] = s.anchorId ? near.find(([id]) => id === s.anchorId) : near[0];
       return {
-        anchorId: near[0][0],
+        anchorId,
         osmNodeId: s.nodeId,
-        trackRef: nodes.get(s.nodeId)?.tags?.local_ref ?? null,
-        stationCode: nodes.get(s.nodeId)?.tags?.ref ?? null,
+        trackRef: nodes.get(s.nodeId)?.tags?.local_ref ?? t.spec.trackRefs?.[anchorId] ?? null,
+        stationCode: job.stationCodes?.[anchorId] ?? nodes.get(s.nodeId)?.tags?.ref ?? null,
         chainageM: round(s.chainageM, 1),
-        anchorDistanceM: round(near[0][1], 1),
+        anchorDistanceM: round(anchorM, 1),
       };
     }),
   })),
   platforms,
+  ...(job.stationSignage ? { stationSignage: job.stationSignage } : {}),
 };
-const outPath = resolve(here, '..', 'rail-alignments', `${job.cityId}.json`);
+const outPath = resolve(here, '..', 'rail-alignments', `${job.outputId ?? job.cityId}.json`);
 const pointsInline = JSON.stringify(doc, null, 2)
   .replace(/"groundM": \[[^\]]+\]/g, (m) => m.replace(/\s+/g, ' '))
   .replace(/\[\s+(-?[\d.]+),\s+(-?[\d.]+)(?:,\s+(-?[\d.]+))?\s+\]/g, (_, a, b, c) =>

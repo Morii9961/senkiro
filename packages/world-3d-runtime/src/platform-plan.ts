@@ -1,5 +1,9 @@
 import { DEFAULT_CONSIST_LAYOUT, type SmoothTrack } from '@senkiro/world-3d-motion';
-import type { AlignmentPlatform, RailAlignment } from './rail-alignment.ts';
+import type {
+  AlignmentPlatform,
+  RailAlignment,
+  UndergroundScreenDoorKind,
+} from './rail-alignment.ts';
 
 /** Walking surface above the rail, as on JR commuter platforms. */
 export const PLATFORM_HEIGHT_M = 1.1;
@@ -35,6 +39,8 @@ export interface PlatformRun {
   readonly bays: readonly PlatformBay[];
   /** Index of the bay replaced by the stair and escalator module. */
   readonly stairBay: number;
+  /** Set where this platform differs from the style of its line. */
+  readonly screenDoors?: UndergroundScreenDoorKind;
 }
 
 /** Distances at which the cross-section of a track meets the platform outline, on one side. */
@@ -166,8 +172,14 @@ export function planPlatforms(
       width = Math.min(MAX_WIDTH_M, Math.max(MIN_WIDTH_M, width));
       if (otherTrack) {
         const q = otherTrack.sample(nearestChainage(otherTrack, [p.x, p.z]));
-        const apart = Math.hypot(q.x - p.x, q.z - p.z);
-        width = Math.min(width, apart - edgeM - PLATFORM_EDGE_M);
+        // The nearest sample may be two metres along; only the distance across counts.
+        const l = Math.hypot(q.hx, q.hz);
+        const apart =
+          platform.kind === 'island'
+            ? Math.abs((q.x - p.x) * q.hz - (q.z - p.z) * q.hx) / l
+            : Math.hypot(q.x - p.x, q.z - p.z);
+        const between = apart - edgeM - PLATFORM_EDGE_M;
+        width = platform.kind === 'island' ? between : Math.min(width, between);
         const back = line(edgeM + width);
         const near = nearestChainage(otherTrack, back[2] as Point);
         width -= Math.max(0, GAP_M - clearance(otherTrack, near, back));
@@ -203,6 +215,7 @@ export function planPlatforms(
       toM: (bays.at(-1) as PlatformBay).chainageM + BAY_PITCH_M / 2,
       bays,
       stairBay: Math.floor(bays.length * 0.36),
+      ...(platform.screenDoors ? { screenDoors: platform.screenDoors } : {}),
     });
   }
   return runs;

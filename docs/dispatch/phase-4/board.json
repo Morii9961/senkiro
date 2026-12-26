@@ -5,7 +5,7 @@
   "integration_branch": "integration/phase-4",
   "integration_worktree": "E:/SENKIRO/worktrees/integration-phase-4",
   "fork": "38ba910",
-  "updated_at": "2026-12-26T14:08:00+08:00",
+  "updated_at": "2026-12-26T18:41:57+08:00",
   "units": [
     {
       "id": "P4-W0-S1",
@@ -427,7 +427,7 @@
         "apps/web/tests/{rail-3d,world-3d}/**"
       ],
       "status": "in_progress",
-      "note": "M1（地下站台运行时）由 Gemini 写成，310 条用例过、未在浏览器看过；M2–M4 由 Claude 接手",
+      "note": "M1 已合入 6655438：七条线路线形与封闭的地下站台；接着做 M2 六城瓦片",
       "lane": "claude",
       "launch": "95061a0",
       "session": "local_39dd0901-c55c-4aac-a2f1-b1a3cb78bcce"
@@ -674,7 +674,7 @@
         "packages/rail-3d-assets/src/manifests/p4-fleet-cx.ts"
       ],
       "status": "in_progress",
-      "note": "J27 车头 M1 源码已提交（01a23ca），174 条用例过；还没有出图",
+      "note": "16 辆都已导出，全编审计还差一处座椅扶手净空；车头代表图已交 Morii，接缝与门板蓝带待改",
       "launch": "974c6d3",
       "lane": "codex"
     },
@@ -702,7 +702,7 @@
         "packages/rail-3d-assets/tests/p4-fleet*.test.ts"
       ],
       "status": "in_progress",
-      "note": "清漆检查已单独合入 3d62e0c；225 系外观按照片解算的尺寸重做，随后做 E259",
+      "note": "225 系 100 番台五件已合入 85b8324，正在做 E259",
       "launch": "658ea71",
       "session": "local_622e2a50-a43a-4241-8f10-115ebf54772f",
       "lane": "claude"
@@ -932,12 +932,12 @@
     {
       "id": "P4-S5-D1",
       "wave": "P4-W5",
-      "title": "323、Y500、E233-3000、315、17000、18000、东急 2020",
+      "title": "323、Y500、315、17000、18000、东急 2020",
       "executor": "Gemini 4 Neon",
       "effort": "high",
       "trailer": "Co-authored-by: gemini-code-assist[bot] <176961590+gemini-code-assist[bot]@users.noreply.github.com>",
-      "branch": "gm/p4-fleet-d1",
-      "worktree": "E:/Workteree/SENKIRO/gm-fleet-d1",
+      "branch": "gm/p4-d1-323",
+      "worktree": "E:/Workteree/SENKIRO/gm-d1-323",
       "brief": "docs/dispatch/phase-4/s5-d-fleet-batch-3.md",
       "report": "docs/dispatch/reports/p4-fleet-batch-3-d1.md",
       "depends_on": [
@@ -946,14 +946,15 @@
       "owned_paths": [
         "packages/rail-3d-assets/blender-src/p4-fleet/323/**",
         "packages/rail-3d-assets/blender-src/p4-fleet/y500/**",
-        "packages/rail-3d-assets/blender-src/p4-fleet/e233-3000/**",
         "packages/rail-3d-assets/blender-src/p4-fleet/315/**",
         "packages/rail-3d-assets/blender-src/p4-fleet/metro-17000/**",
         "packages/rail-3d-assets/blender-src/p4-fleet/metro-18000/**",
         "packages/rail-3d-assets/blender-src/p4-fleet/tokyu-2020/**"
       ],
-      "status": "planned",
-      "lane": "gemini"
+      "status": "in_progress",
+      "lane": "gemini",
+      "launch": "66b3abf",
+      "note": "先用 323 探路，合格后再放后面六款"
     },
     {
       "id": "P4-S5-D2",
@@ -962,8 +963,8 @@
       "executor": "Gemini 4 Neon",
       "effort": "high",
       "trailer": "Co-authored-by: gemini-code-assist[bot] <176961590+gemini-code-assist[bot]@users.noreply.github.com>",
-      "branch": "gm/p4-fleet-d2",
-      "worktree": "E:/Workteree/SENKIRO/gm-fleet-d2",
+      "branch": "gm/p4-d2-hankyu-2300",
+      "worktree": "E:/Workteree/SENKIRO/gm-d2-hankyu-2300",
       "brief": "docs/dispatch/phase-4/s5-d-fleet-batch-3.md",
       "report": "docs/dispatch/reports/p4-fleet-batch-3-d2.md",
       "depends_on": [
@@ -977,9 +978,10 @@
         "packages/rail-3d-assets/blender-src/p4-fleet/jr-west-281/**",
         "packages/rail-3d-assets/blender-src/p4-fleet/meitetsu-2000/**"
       ],
-      "status": "planned",
+      "status": "in_progress",
       "lane": "gemini",
-      "note": "另补阪急 PRiVACE 车；近铁 80000 席位订正转 P4-S5-G"
+      "note": "先用阪急 2300 与 9300 系 PRiVACE 车探路",
+      "launch": "66b3abf"
     },
     {
       "id": "P4-S5-D3",
@@ -988,8 +990,8 @@
       "executor": "Gemini 4 Neon",
       "effort": "high",
       "trailer": "Co-authored-by: gemini-code-assist[bot] <176961590+gemini-code-assist[bot]@users.noreply.github.com>",
-      "branch": "gm/p4-fleet-d3",
-      "worktree": "E:/Workteree/SENKIRO/gm-fleet-d3",
+      "branch": "gm/p4-d3-e353",
+      "worktree": "E:/Workteree/SENKIRO/gm-d3-e353",
       "brief": "docs/dispatch/phase-4/s5-d-fleet-batch-3.md",
       "report": "docs/dispatch/reports/p4-fleet-batch-3-d3.md",
       "depends_on": [
@@ -1002,8 +1004,10 @@
         "packages/rail-3d-assets/blender-src/p4-fleet/733-3000/**",
         "packages/rail-3d-assets/blender-src/p4-fleet/hakodate-9600/**"
       ],
-      "status": "planned",
-      "lane": "gemini"
+      "status": "in_progress",
+      "lane": "gemini",
+      "launch": "66b3abf",
+      "note": "先用 E353 探路"
     },
     {
       "id": "P4-S5-E1",
@@ -1068,7 +1072,7 @@
       ],
       "status": "in_progress",
       "lane": "codex",
-      "note": "F-01 五车参数已提交（6c0abbc），169 条用例过；还没有出图",
+      "note": "F-01 五车参数与轮箱间隔已提交（79e70f7），轻量检查过；等内存出图与跨车比对",
       "launch": "f9ee2d5"
     },
     {
@@ -1088,9 +1092,10 @@
       "owned_paths": [
         "packages/rolling-stock/src/seat-layout/**"
       ],
-      "status": "planned",
+      "status": "in_progress",
       "lane": "gemini",
-      "note": "不用 Blender，与车模同时做"
+      "note": "第一批关西 5 款与近铁 80000 已进 Gemini 线（e1113d6），第二批进行中",
+      "launch": "66b3abf"
     },
     {
       "id": "P4-S6-I",
@@ -1111,9 +1116,10 @@
         "packages/city-3d-core/src/**",
         "packages/world-3d-motion/**"
       ],
-      "status": "planned",
+      "status": "in_progress",
       "lane": "codex",
-      "note": "大阪环状线先，山手线后；顺带补横滨水面"
+      "note": "分桶落盘 M1 已提交（f0c383a），195 条用例过；接着做京都、梅田逐字节回归和全环",
+      "launch": "8b2f3a6"
     },
     {
       "id": "P4-S9",
@@ -1134,19 +1140,20 @@
         "packages/route-engine/**",
         "packages/contracts/src/{service,resource-pack}.ts"
       ],
-      "status": "planned",
+      "status": "in_progress",
       "lane": "codex",
-      "note": "都营、神户、名古屋、福冈四地先接"
+      "note": "四家公开数据已转换，名古屋只有逐站发车、对不上车次",
+      "launch": "8b2f3a6"
     },
     {
       "id": "P4-S10",
       "wave": "P4-W6",
       "title": "全国 JR 营业公里",
-      "executor": "Codex GPT-6.3 Astra",
+      "executor": "Claude Sonnet 5.6",
       "effort": "high",
-      "trailer": "Co-authored-by: Codex <267193182+codex@users.noreply.github.com>",
-      "branch": "cx/p4-operating-km",
-      "worktree": "E:/Workteree/SENKIRO/cx-operating-km",
+      "trailer": "Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>",
+      "branch": "claude/p4-operating-km-6cd3f6",
+      "worktree": "E:/Workteree/SENKIRO/p4-operating-km-6cd3f6",
       "brief": "docs/dispatch/phase-4/codex-compute.md",
       "report": "docs/dispatch/reports/p4-operating-km.md",
       "depends_on": [
@@ -1154,22 +1161,23 @@
         "P4-S3"
       ],
       "owned_paths": [
-        "packages/data-japan/**",
-        "packages/fare-engine/**"
+        "docs/dispatch/reports/p4-operating-km.md"
       ],
-      "status": "planned",
-      "lane": "codex",
-      "note": "先查有没有合法来源，没有就写清结论收工"
+      "status": "in_progress",
+      "lane": "claude",
+      "note": "第一步只查合法来源、写报告；有来源再另开 Opus 会话录数据",
+      "launch": "9855a4c",
+      "session": "local_1584ca50-3070-4051-91ff-2b2e4bdc7ddf"
     },
     {
       "id": "P4-S5-F",
       "wave": "P4-W6",
       "title": "车模细节分级与显存控制",
-      "executor": "Codex GPT-6.3 Astra",
+      "executor": "Claude Opus 5.6",
       "effort": "high",
-      "trailer": "Co-authored-by: Codex <267193182+codex@users.noreply.github.com>",
-      "branch": "cx/p4-fleet-lod",
-      "worktree": "E:/Workteree/SENKIRO/cx-fleet-lod",
+      "trailer": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+      "branch": "claude/p4-fleet-lod-0db41d",
+      "worktree": "E:/Workteree/SENKIRO/p4-fleet-lod-0db41d",
       "brief": "docs/dispatch/phase-4/codex-compute.md",
       "report": "docs/dispatch/reports/p4-fleet-lod.md",
       "depends_on": [
@@ -1180,8 +1188,36 @@
         "packages/rail-3d-assets/tools/fleet-lod/**",
         "packages/rail-3d-assets/src/manifests/p4-fleet-lod.ts"
       ],
-      "status": "planned",
-      "lane": "codex"
+      "status": "in_progress",
+      "lane": "claude",
+      "note": "先出 E233-0 与 E235-1000 的分级包，供 S6-B 接列车",
+      "launch": "9855a4c",
+      "session": "local_fc37c836-c4c5-4d3b-9a69-9edc38b4bea1"
+    },
+    {
+      "id": "P4-S5-H",
+      "wave": "P4-W6",
+      "title": "E233 系 3000 番台",
+      "executor": "Claude Opus 5.6",
+      "effort": "high",
+      "trailer": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+      "branch": "claude/p4-fleet-e233-3000-b2d400",
+      "worktree": "E:/Workteree/SENKIRO/p4-fleet-e233-3000-b2d400",
+      "brief": "docs/dispatch/phase-4/s5-h-e233-3000.md",
+      "report": "docs/dispatch/reports/p4-fleet-e233-3000.md",
+      "depends_on": [
+        "P4-S5-C",
+        "P4-W0-R7"
+      ],
+      "owned_paths": [
+        "packages/rail-3d-assets/blender-src/p4-fleet/e233-3000/**",
+        "packages/rail-3d-assets/src/manifests/p4-fleet-e233-3000.ts"
+      ],
+      "status": "in_progress",
+      "lane": "claude",
+      "note": "从 Gemini D1 转来，与 E233-0 同型；先解照片与灯组",
+      "launch": "9855a4c",
+      "session": "local_fad6bbfa-aacd-4cb3-8eca-d2a482fb5f0d"
     },
     {
       "id": "P4-S11",
@@ -1249,6 +1285,7 @@
         "P4-S5-E2",
         "P4-S5-E3",
         "P4-S5-G",
+        "P4-S5-H",
         "P4-S6-I",
         "P4-S9",
         "P4-S10",
