@@ -622,8 +622,8 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
   </dialog>
   <script id="atlas-data" type="application/json">{
   "snapshot": {
-    "hash": "4e02e74132673d645615f8ce9d4756fd71511eb6",
-    "date": "2026-12-26T18:31:14+08:00",
+    "hash": "838c21c395930ee21998a5e162addc45c5563645",
+    "date": "2026-12-26T18:42:00+08:00",
     "at": "2026-12-17T21:29:56+08:00",
     "summary": "Phase 3.5 第二轮 15 单已合入集成线，E1、E3、E4、E7、E10 已修复。余 7 个 E 项，另列 WebKit 图库风险与发布前验收。main 仍为 a489c20。",
     "path": "docs/status/project-status.json"
@@ -679,7 +679,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
     }
   ],
   "phaseFour": {
-    "updatedAt": "2026-12-26T18:31:12+08:00",
+    "updatedAt": "2026-12-26T18:41:57+08:00",
     "branch": "integration/phase-4"
   },
   "environment": "Blender 5.3.1 已装好并核对（E:\\Program Files\\Blender Foundation\\Blender 5.3）",
@@ -29625,14 +29625,70 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
             "insertions": 93,
             "deletions": 3
           }
+        },
+        {
+          "hash": "4dbc52d2ca7634ebcda473cd7ebbcc04e778878e",
+          "parents": [
+            "4e02e74132673d645615f8ce9d4756fd71511eb6"
+          ],
+          "date": "2026-12-26T18:35:11+08:00",
+          "author": "Morii9961",
+          "subject": "docs(status): show the reassigned units on the workflow atlas",
+          "shortstat": {
+            "files": 2,
+            "insertions": 644,
+            "deletions": 38
+          }
+        },
+        {
+          "hash": "461cec050ba69f5482e7503ab6b67d43b20927f4",
+          "parents": [
+            "4dbc52d2ca7634ebcda473cd7ebbcc04e778878e"
+          ],
+          "date": "2026-12-26T18:35:59+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): tell the Gemini lane what stays with it after the quota reset",
+          "shortstat": {
+            "files": 1,
+            "insertions": 5,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "9855a4c7c75db0d7a729ffc00c8ad16f2384e68d",
+          "parents": [
+            "461cec050ba69f5482e7503ab6b67d43b20927f4"
+          ],
+          "date": "2026-12-26T18:36:24+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): list the names and hooks the LOD packs must keep",
+          "shortstat": {
+            "files": 1,
+            "insertions": 3,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "838c21c395930ee21998a5e162addc45c5563645",
+          "parents": [
+            "9855a4c7c75db0d7a729ffc00c8ad16f2384e68d"
+          ],
+          "date": "2026-12-26T18:42:00+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): register the LOD, E233-3000 and operating-km sessions",
+          "shortstat": {
+            "files": 4,
+            "insertions": 29,
+            "deletions": 24
+          }
         }
       ],
       "signals": [],
       "milestones": [],
       "shortstat": {
-        "files": 418,
-        "insertions": 55767,
-        "deletions": 12097
+        "files": 426,
+        "insertions": 56448,
+        "deletions": 12159
       },
       "touched": [],
       "packages": [],
@@ -38610,16 +38666,18 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "phase": "P4",
       "lane": "parallel-3",
       "wave": "P4-W6",
-      "state": "waiting",
+      "state": "running",
       "title": "全国 JR 营业公里",
-      "branch": "cx/p4-operating-km",
-      "base": null,
+      "branch": "claude/p4-operating-km-6cd3f6",
+      "base": "9855a4c7c75db0d7a729ffc00c8ad16f2384e68d",
       "declaredBase": null,
-      "worktree": "E:/Workteree/SENKIRO/cx-operating-km",
-      "crew": [],
-      "nextCrew": "Claude",
+      "worktree": "E:/Workteree/SENKIRO/p4-operating-km-6cd3f6",
+      "crew": [
+        "Claude"
+      ],
+      "nextCrew": null,
       "relay": null,
-      "starts": null,
+      "starts": "9855a4c7c75db0d7a729ffc00c8ad16f2384e68d",
       "merges": [],
       "commits": [],
       "signals": [],
@@ -38661,8 +38719,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "touched": [],
       "packages": [],
       "owned": [
-        "`packages/data-japan/**`",
-        "`packages/fare-engine/**`"
+        "`docs/dispatch/reports/p4-operating-km.md`"
       ],
       "phase0Details": [],
       "readOnly": [],
@@ -38672,7 +38729,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
           "path": "docs/dispatch/phase-4/board.json"
         },
         {
-          "text": "从 Codex 队列转来；先查有没有合法来源，有才另开 Opus 会话录数据",
+          "text": "第一步只查合法来源、写报告；有来源再另开 Opus 会话录数据",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
@@ -38702,16 +38759,18 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "phase": "P4",
       "lane": "parallel-4",
       "wave": "P4-W6",
-      "state": "waiting",
+      "state": "running",
       "title": "车模细节分级与显存控制",
-      "branch": "cx/p4-fleet-lod",
-      "base": null,
+      "branch": "claude/p4-fleet-lod-0db41d",
+      "base": "9855a4c7c75db0d7a729ffc00c8ad16f2384e68d",
       "declaredBase": null,
-      "worktree": "E:/Workteree/SENKIRO/cx-fleet-lod",
-      "crew": [],
-      "nextCrew": "Claude",
+      "worktree": "E:/Workteree/SENKIRO/p4-fleet-lod-0db41d",
+      "crew": [
+        "Claude"
+      ],
+      "nextCrew": null,
       "relay": null,
-      "starts": null,
+      "starts": "9855a4c7c75db0d7a729ffc00c8ad16f2384e68d",
       "merges": [],
       "commits": [],
       "signals": [],
@@ -38764,7 +38823,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
           "path": "docs/dispatch/phase-4/board.json"
         },
         {
-          "text": "从 Codex 队列转来；先出 E233-0 与 E235-1000，供 S6-B 接列车",
+          "text": "先出 E233-0 与 E235-1000 的分级包，供 S6-B 接列车",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
@@ -38794,16 +38853,18 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
       "phase": "P4",
       "lane": "parallel-5",
       "wave": "P4-W6",
-      "state": "waiting",
+      "state": "running",
       "title": "E233 系 3000 番台",
-      "branch": "claude/p4-fleet-e233-3000",
-      "base": null,
+      "branch": "claude/p4-fleet-e233-3000-b2d400",
+      "base": "9855a4c7c75db0d7a729ffc00c8ad16f2384e68d",
       "declaredBase": null,
-      "worktree": "E:/Workteree/SENKIRO/p4-fleet-e233-3000",
-      "crew": [],
-      "nextCrew": "Claude",
+      "worktree": "E:/Workteree/SENKIRO/p4-fleet-e233-3000-b2d400",
+      "crew": [
+        "Claude"
+      ],
+      "nextCrew": null,
       "relay": null,
-      "starts": null,
+      "starts": "9855a4c7c75db0d7a729ffc00c8ad16f2384e68d",
       "merges": [],
       "commits": [],
       "signals": [],
@@ -38856,7 +38917,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
           "path": "docs/dispatch/phase-4/board.json"
         },
         {
-          "text": "从 Gemini D1 转来，与 E233-0 同型",
+          "text": "从 Gemini D1 转来，与 E233-0 同型；先解照片与灯组",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
@@ -55973,6 +56034,158 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
         "world-3d-runtime"
       ],
       "validation": null
+    },
+    {
+      "hash": "4dbc52d2ca7634ebcda473cd7ebbcc04e778878e",
+      "label": "docs(status): show the reassigned units on the workflow atlas",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-26T18:35:11+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "461cec050ba69f5482e7503ab6b67d43b20927f4",
+      "label": "docs(phase-4): tell the Gemini lane what stays with it after the quota reset",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-26T18:35:59+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "9855a4c7c75db0d7a729ffc00c8ad16f2384e68d",
+      "label": "docs(phase-4): list the names and hooks the LOD packs must keep",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-26T18:36:24+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "838c21c395930ee21998a5e162addc45c5563645",
+      "label": "docs(phase-4): register the LOD, E233-3000 and operating-km sessions",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-26T18:42:00+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
     }
   ],
   "matrix": [
@@ -56153,7 +56366,7 @@ h1 { font-size: clamp(32px, 3.8vw, 59px); line-height: 1.12; letter-spacing: .06
     }
   ],
   "kpis": {
-    "commits": 1317,
+    "commits": 1321,
     "merges": 172,
     "relays": 28,
     "parallelMean": 3,
