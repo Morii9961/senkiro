@@ -1,6 +1,6 @@
 # Dispatch Report — P4-S5-C3（JR 西日本 225 系 100 番台、JR 东日本 E259）
 
-- **Status**: 225 系 100 番台节点改名后待重建、复跑检查，尚未合入；E259 只完成照片量测，做完后补 §3
+- **Status**: 225 系 100 番台完工；E259 只完成照片量测，做完后补 §3
 - **Branch**: `claude/p4-fleet-batch-2-aefb12`
 - **Model Used**: Claude Opus 5.6。接手前 `225-100/` 与 `e259/` 的初稿由 Gemini 做成，本单按照片逐项重核；225 系的车头、车内、车顶与规格全部重写。
 - **清漆检查**：接手前的用例会放过没有清漆的涂装，已用小分支 `feat/p4-fleet-lacquer-check` 单独修好（实做 `e03a319`，合并 `3d62e0c`）。
@@ -103,13 +103,13 @@
 
 | 命令 | 退出码 | 结果 |
 |---|---:|---|
-| `common/build.py --series 225-100`，五种车 | 待填 | 节点改名后重建中 |
-| `common/audit.py --series 225-100` | 待填 | 节点改名后待复跑 |
-| `gltf-validator` 2.0.0-dev.3.10 | 待填 | 节点改名后待复跑 |
+| `common/build.py --series 225-100`，五种车 | 0 | 节点改名后重建，五节都写出 |
+| `common/audit.py --series 225-100` | 0 | 5/5 OK；每节 12 处门扇扫掠、1 处走道盒、10 条玻璃射线 |
+| `gltf-validator` 2.0.0-dev.3.10 | 0 | 5 个 GLB 都是 0 错 0 警 |
 | `common/review.py … --samples 40 --scale 1` | 0 | 29 张 |
-| `npx vitest run`（`rail-3d-assets`，设 `SENKIRO_PACKS_DIR`） | 待填 | 节点改名后待复跑 |
-| `pnpm check` | 待填 | 节点改名后待复跑 |
-| `pnpm build` | 待填 | 节点改名后待复跑 |
+| `npx vitest run`（`rail-3d-assets`，设 `SENKIRO_PACKS_DIR`） | 0 | 13 个文件，183 条全过 |
+| `pnpm check` | 0 | 28 项全过，无缓存 |
+| `pnpm build` | 0 | 28 项全过，无缓存 |
 
 - 没有运行：浏览器里加载这批 GLB、真机帧率与显存测量。本单不碰运行时。
 
