@@ -161,7 +161,7 @@ export const phases = [
 export const roundTwoEnd = 'f21f272';
 export const roundThreeFork = 'b5a55e1';
 // Where integration/phase-3.5-3d was sealed; phaseFourSyncs lists the merge that brought it in.
-export const roundThreeEnd = 'f209c38';
+export const roundThreeEnd = 'bfdcecd';
 export const roundThreeBoard = 'docs/dispatch/phase-3.5/3d-v2/board.json';
 export const roundThreeDir = 'docs/dispatch/phase-3.5/3d-v2/';
 export const roundThreeV3Board = 'docs/dispatch/phase-3.5/3d-v3/board.json';
@@ -208,6 +208,7 @@ export const phaseFourMerges = {
     ['f3e1e46', 'E235-1000 灯组按七个编成的实拍返工'],
     ['91337b9', 'E235-1000 前面方向幕按 336×48 点改正比例'],
     ['dbbdd94', 'E235-1000 侧面方向幕改成 4:1'],
+    ['a5ed8ee', '外观 20 项对照实拍精修'],
   ],
   'P4-S6-D3': [['d31ab5c', '东京与大手町站内 3D 数据包']],
   'P4-S4': [
@@ -217,17 +218,27 @@ export const phaseFourMerges = {
   'P4-S5-C': [
     ['f038945', 'E233-0 中央线快速六件车模'],
     ['c179f66', '阪急 9300 五件车模与涂装车模板'],
+    ['13e8322', 'E233-0 灯组返工与阪急 9300 侧面屏比例'],
   ],
   'P4-S6-G1': [['41c94f9', '博多站内 3D 数据包与公共录入工具']],
-  'P4-S7': [['5439d11', '数据驱动的案内板引擎与两块 JR 西日本发车板']],
-  'P4-S6-E': [['5e61635', '站台套件包契约、三十张实拍与尺寸依据']],
+  'P4-S7': [
+    ['5439d11', '数据驱动的案内板引擎与两块 JR 西日本发车板'],
+    ['8ca81b7', '其余发车标、站名标、导视牌与动态设施'],
+  ],
+  'P4-S6-E': [
+    ['5e61635', '站台套件包契约、三十张实拍与尺寸依据'],
+    ['d317dd5', '21 件地下站台模组出包'],
+  ],
   'P4-S6-F': [
     ['ee1ab3c', '十处枢纽进契约与网页，路线避开第三家付费区'],
     ['b2a0ea0', '十三座统一路线规则、按地区列枢纽、涩谷坡道与已核实走法提示'],
+    ['10283e7', '共用站台标注与报告'],
+    ['a755b0f', '十三座枢纽与实景站台通用互跳'],
   ],
   'P4-S6-B1': [
     ['b47333c', '城市编译器：下载重试、断点续编与按字节解析 GML'],
     ['04094cc', '札幌、难波、梅田三城瓦片，超长建筑按瓦片边界切开'],
+    ['0663785', '京都、横滨、名古屋三城瓦片与全环干跑'],
   ],
   'P4-S6-G4': [['69dd2a1', '涩谷站内 3D 数据包']],
   'P4-S6-G3': [['0766178', '池袋站内 3D 数据包']],
@@ -239,6 +250,7 @@ export const phaseFourMerges = {
     ['7ca3067', '其余九款车的灯组排布与屏面比例'],
   ],
   'P4-W0-R5': [['1a9c913', '关西、中京与北海道十一款车资料']],
+  'P4-W0-R7': [['95611ac', '二十款车的照片与参数缺口']],
   'P4-W0-R6': [['bf1d822', '涩谷、池袋、品川、博多站内图来源']],
   'P4-S6-D1': [
     ['edbf821', '名古屋与札幌（含大通）站内 3D 数据包'],
@@ -258,7 +270,7 @@ export const phaseFourMerges = {
   'P4-S1': [['fe71cff', '全国 9,515 站、1,898 市区町村与仓外瓦片包']],
 };
 // First-parent merges that bring in another integration line instead of a dispatch.
-export const phaseFourSyncs = ['d128265'];
+export const phaseFourSyncs = ['d128265', '0be377a'];
 // The commit integration/phase-4 was cut from.
 export const phaseFourFork = '38ba910';
 

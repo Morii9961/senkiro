@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0",
   "track": "phase_4",
-  "coordinator": "P4-Coord (Gemini 4 Neon · Takeover)",
+  "coordinator": "P4-Coord (Claude Opus 5.6)",
   "integration_branch": "integration/phase-4",
   "integration_worktree": "E:/SENKIRO/worktrees/integration-phase-4",
   "fork": "38ba910",
-  "updated_at": "2026-12-26T00:08:00+08:00",
+  "updated_at": "2026-12-26T13:32:07+08:00",
   "units": [
     {
       "id": "P4-W0-S1",
@@ -28,7 +28,8 @@
       "launch": "c21d4c8",
       "session": "local_f4de8798-11dd-477d-b6a5-2e2a007cf347",
       "head": "0ed9f6e",
-      "merge": "3e02cf8"
+      "merge": "3e02cf8",
+      "lane": "claude"
     },
     {
       "id": "P4-W0-R1",
@@ -49,7 +50,8 @@
       "launch": "c21d4c8",
       "session": "local_cad6d3eb-b87a-405a-a721-21e5b3fb3c1c",
       "head": "b460acd",
-      "merge": "aeb6308"
+      "merge": "aeb6308",
+      "lane": "claude"
     },
     {
       "id": "P4-W0-R2",
@@ -70,7 +72,8 @@
       "launch": "c21d4c8",
       "session": "local_e4bb0c1a-83a8-45f3-89b0-c260516bc551",
       "head": "06ab8bb",
-      "merge": "c238932"
+      "merge": "c238932",
+      "lane": "claude"
     },
     {
       "id": "P4-W0-R3",
@@ -91,7 +94,8 @@
       "launch": "c21d4c8",
       "session": "local_4dbd6da4-5026-4df9-bdf1-f092468c7bff",
       "head": "e1de95b",
-      "merge": "108c3c2"
+      "merge": "108c3c2",
+      "lane": "claude"
     },
     {
       "id": "P4-W0-R4",
@@ -113,7 +117,8 @@
       "session": "local_3ca869ce-9abf-4393-95b7-53e0ecc80ad5",
       "note": "四批资料全部合入；仍缺的照片见报告 §6",
       "head": "c26eb75",
-      "merge": "7ca3067"
+      "merge": "7ca3067",
+      "lane": "claude"
     },
     {
       "id": "P4-W0-R5",
@@ -134,7 +139,8 @@
       "launch": "2ad3cac",
       "session": "local_83e82724-68cc-4ead-b705-280675ddfba7",
       "head": "34f6ed6",
-      "merge": "1a9c913"
+      "merge": "1a9c913",
+      "lane": "claude"
     },
     {
       "id": "P4-W0-R6",
@@ -156,7 +162,8 @@
       "session": "local_34c7d66a-0aba-4137-a74d-3070bd11c6bd",
       "head": "4e00f5f",
       "merge": "bf1d822",
-      "note": "四站都没有可用的开放室内数据；建议一站一单"
+      "note": "四站都没有可用的开放室内数据；建议一站一单",
+      "lane": "claude"
     },
     {
       "id": "P4-S1",
@@ -181,7 +188,8 @@
       "launch": "c21d4c8",
       "session": "local_8319596c-c435-4475-9475-de92dedf5e2b",
       "head": "8b28884",
-      "merge": "fe71cff"
+      "merge": "fe71cff",
+      "lane": "claude"
     },
     {
       "id": "P4-S2",
@@ -207,7 +215,8 @@
       "launch": "8eae0fc",
       "session": "local_3f0a176c-3ca1-403d-b961-aa968e82dc67",
       "head": "736d47a",
-      "merge": "7884756"
+      "merge": "7884756",
+      "lane": "claude"
     },
     {
       "id": "P4-S3",
@@ -231,7 +240,8 @@
       "launch": "8eae0fc",
       "session": "local_a2474c07-e8b6-46ea-95d7-2a491f8ec484",
       "head": "d7360c1",
-      "merge": "b0e98b2"
+      "merge": "b0e98b2",
+      "lane": "claude"
     },
     {
       "id": "P4-S5-A",
@@ -257,13 +267,14 @@
       "session": "local_c5e179cc-bdba-4ff5-8ddd-edb2e6724feb",
       "head": "690cb1e",
       "merge": "7ce67e9",
-      "note": "E235-1000 外观 2026-12-23 由 Morii 通过；方向幕另开 P4-S5-A-R1 返修"
+      "note": "E235-1000 外观 2026-12-23 由 Morii 通过；方向幕另开 P4-S5-A-R1 返修",
+      "lane": "claude"
     },
     {
       "id": "P4-S5-A-R1",
       "wave": "P4-W2",
       "title": "E235-1000 方向幕与车内屏按实车重做",
-      "executor": "Claude Opus 5.6",
+      "executor": "Claude Opus 5.6 + Gemini 4 Neon",
       "effort": "high",
       "trailer": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
       "branch": "feat/p4-fleet-e235-1000",
@@ -281,11 +292,12 @@
         "packages/rail-3d-assets/tests/p4-fleet-spec.test.ts"
       ],
       "status": "merged",
-      "note": "灯组与前面、侧面方向幕比例都已改；侧面外框圆角等余下不符正在逐项清点",
+      "note": "方向幕、灯组与外观 20 项；现行包 2026.12.26-1；转向架与车底转 P4-S5-E3",
       "launch": "e74c274",
       "session": "local_c5e179cc-bdba-4ff5-8ddd-edb2e6724feb",
-      "head": "7e1fe2c",
-      "merge": "dbbdd94"
+      "head": "f5dcd3f",
+      "merge": "a5ed8ee",
+      "lane": "claude"
     },
     {
       "id": "P4-S5-B",
@@ -306,7 +318,8 @@
       "launch": "c21d4c8",
       "session": "local_41449c44-cfff-45c1-966c-03ca1263a38f",
       "head": "db10ee9",
-      "merge": "7cd30ca"
+      "merge": "7cd30ca",
+      "lane": "claude"
     },
     {
       "id": "P4-S6-A",
@@ -331,7 +344,8 @@
       "launch": "c21d4c8",
       "session": "local_7f031f28-c01b-49cd-ae18-41a2dad73e9f",
       "head": "b562c73",
-      "merge": "c893d31"
+      "merge": "c893d31",
+      "lane": "claude"
     },
     {
       "id": "P4-S6-C",
@@ -359,13 +373,14 @@
       "launch": "462d069",
       "session": "local_8001e30d-b68a-4474-8019-19cb4e96012a",
       "head": "3539a2f",
-      "merge": "fd4f517"
+      "merge": "fd4f517",
+      "lane": "claude"
     },
     {
       "id": "P4-S6-B1",
       "wave": "P4-W3",
       "title": "城市编译器加固与六城瓦片编译",
-      "executor": "Claude Opus 5.6",
+      "executor": "Claude Opus 5.6 + Gemini 4 Neon",
       "effort": "high",
       "trailer": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
       "branch": "claude/p4-city-tiles-build-a20817",
@@ -382,21 +397,22 @@
         "packages/city-3d-core/src/builtin-city-packs.ts"
       ],
       "status": "merged",
-      "note": "六城走廊瓦片（京都/横滨/名古屋/大阪难波/大阪梅田/札幌）全部落盘核验，山手环/大阪环全环干跑报告收官；Gemini Mega-Swarm 接力完成并合入",
+      "note": "六城走廊瓦片全部编完，山手线与大阪环状线全环已干跑；前三城 Claude，后三城 Gemini",
       "launch": "3db9624",
       "session": "8b0a6d62-32d3-4a45-a3b5-89bb6b8033f6",
       "head": "5d62ad8",
-      "merge": "0663785"
+      "merge": "0663785",
+      "lane": "claude"
     },
     {
       "id": "P4-S6-B",
       "wave": "P4-W3",
       "title": "重点城市实景接入：六城瓦片、地下站台、列车与案内板",
-      "executor": "Gemini 4 Neon",
-      "effort": "high",
-      "trailer": "Co-authored-by: gemini-code-assist[bot] <176961590+gemini-code-assist[bot]@users.noreply.github.com>",
-      "branch": "feat/p4-city-tiles",
-      "worktree": "E:/Workteree/SENKIRO/p4-city-tiles",
+      "executor": "Gemini 4 Neon + Claude Opus 5.6",
+      "effort": "xhigh",
+      "trailer": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+      "branch": "claude/p4-city-tiles-wiring-1f5652",
+      "worktree": "E:/Workteree/SENKIRO/p4-city-tiles-wiring-1f5652",
       "brief": "docs/dispatch/phase-4/s6-b-city-tiles.md",
       "report": "docs/dispatch/reports/p4-city-tiles.md",
       "depends_on": [
@@ -411,7 +427,10 @@
         "apps/web/tests/{rail-3d,world-3d}/**"
       ],
       "status": "in_progress",
-      "note": "四大前置全部合入，派单书已定稿，独立 Neon High 会话启动施工"
+      "note": "M1（地下站台运行时）由 Gemini 写成，310 条用例过、未在浏览器看过；M2–M4 由 Claude 接手",
+      "lane": "claude",
+      "launch": "95061a0",
+      "session": "local_39dd0901-c55c-4aac-a2f1-b1a3cb78bcce"
     },
     {
       "id": "P4-S6-D1",
@@ -443,7 +462,8 @@
       "launch": "e74c274",
       "session": "local_873e935e-e770-4e1f-b285-8724c014067d",
       "head": "95f692c",
-      "merge": "e18cfdc"
+      "merge": "e18cfdc",
+      "lane": "claude"
     },
     {
       "id": "P4-S6-D2",
@@ -475,7 +495,8 @@
       "launch": "e74c274",
       "session": "local_b44cb8e8-6c25-48b1-ae7a-66267ccb26ef",
       "head": "41a929e",
-      "merge": "22ea288"
+      "merge": "22ea288",
+      "lane": "claude"
     },
     {
       "id": "P4-S6-D3",
@@ -504,13 +525,14 @@
       "launch": "e74c274",
       "session": "local_b768ceef-d93d-4106-8e12-a925b1c867c4",
       "head": "8af0ee5",
-      "merge": "d31ab5c"
+      "merge": "d31ab5c",
+      "lane": "claude"
     },
     {
       "id": "P4-S6-F",
       "wave": "P4-W3",
       "title": "十处枢纽接入网页，站内 3D 与实景站台互跳",
-      "executor": "Claude Opus 5.6",
+      "executor": "Claude Opus 5.6 + Gemini 4 Neon",
       "effort": "high",
       "trailer": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
       "branch": "claude/p4-hubs-wiring-4e5756",
@@ -538,17 +560,18 @@
         "apps/web/tests/**"
       ],
       "status": "merged",
-      "note": "十三枢纽通用数据驱动 3D 互跳桥接 HubWorldBridge 收官（替代写死 ShinjukuTrackBridge），定位并缓解 Win11+Node24 Maglev 0xC0000409；首包 186.91 KiB < 200 KiB",
+      "note": "十三座枢纽通用互跳；入口首包 187 KiB；关闭按钮被遮挡由 P4-FIX1 修",
       "session": "afc624e9-4f89-4059-925d-a63cfa062f04",
       "launch": "da7881d",
       "head": "19e7b62",
-      "merge": "a755b0f"
+      "merge": "a755b0f",
+      "lane": "claude"
     },
     {
       "id": "P4-S6-E",
       "wave": "P4-W3",
       "title": "日本地下站台通用高精套件",
-      "executor": "Claude Opus 5.6",
+      "executor": "Claude Opus 5.6 + Gemini 4 Neon",
       "effort": "high",
       "trailer": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
       "branch": "claude/p4-underground-platform-f5eb1d",
@@ -566,17 +589,18 @@
         "packages/contracts/src/resource-pack.ts"
       ],
       "status": "merged",
-      "note": "21 件地下站台 GLB（57.37 MiB / 1.82M tris）与 99 条连续曲线扫掠截面全部出包核验，5 视角 Cycles 审片与 21/21 gltf-validator 0 错 0 警，解锁 P4-S6-B",
+      "note": "21 件地下站台模组与 99 条扫掠截面已出包",
       "session": "dd0e0e8e-c5d3-45dc-951f-1738172363e3",
       "launch": "da7881d",
       "head": "dc46c00",
-      "merge": "d317dd5"
+      "merge": "d317dd5",
+      "lane": "claude"
     },
     {
       "id": "P4-S5-C",
       "wave": "P4-W2",
       "title": "E233-0 与阪急 9300 两类标杆车",
-      "executor": "Claude Opus 5.6",
+      "executor": "Claude Opus 5.6 + Gemini 4 Neon",
       "effort": "xhigh",
       "trailer": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
       "branch": "claude/p4-fleet-batch-1-744626",
@@ -595,11 +619,12 @@
         "packages/rail-3d-assets/tests/p4-fleet*.test.ts"
       ],
       "status": "merged",
-      "note": "E233-0（8 件 GLB：圆灯罩、2 号车折叠备弓、12 号车专属车底）与阪急 9300（5 件 GLB：精准裁边方向幕）2026.12.25-1 重打包全绿，13/13 gltf-validator 0 错 0 警",
+      "note": "E233-0 圆灯组返工、备用弓与 12 号车车底；阪急 9300 侧面屏比例；两款均为 2026.12.25-1",
       "launch": "e74c274",
       "session": "7e21f301-9b4e-4449-a74f-d09fbd2e8a14",
       "head": "481d198",
-      "merge": "13e8322"
+      "merge": "13e8322",
+      "lane": "claude"
     },
     {
       "id": "P4-S4",
@@ -625,18 +650,19 @@
       "launch": "2ad3cac",
       "session": "local_fea34e0d-375f-41b0-be24-cfa31a53f176",
       "head": "46e0496",
-      "merge": "feb4fe2"
+      "merge": "feb4fe2",
+      "lane": "claude"
     },
     {
       "id": "P4-S5-C2",
       "wave": "P4-W3",
       "title": "N700S",
-      "executor": "Claude Opus 5.6",
+      "executor": "Gemini 4 Neon + Codex GPT-6.3 Astra",
       "effort": "xhigh",
-      "trailer": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
-      "branch": "claude/p4-fleet-n700s-48fa45",
-      "worktree": "E:/Workteree/SENKIRO/p4-fleet-n700s-48fa45",
-      "brief": "docs/dispatch/phase-4/s5-c2-c3-fleet-batch-2.md",
+      "trailer": "Co-authored-by: Codex <267193182+codex@users.noreply.github.com>",
+      "branch": "cx/p4-n700s",
+      "worktree": "E:/Workteree/SENKIRO/cx-n700s",
+      "brief": "docs/dispatch/phase-4/s5-e-codex-heavy.md",
       "report": "docs/dispatch/reports/p4-fleet-n700s.md",
       "depends_on": [
         "P4-S5-C",
@@ -645,20 +671,18 @@
       ],
       "owned_paths": [
         "packages/rail-3d-assets/blender-src/p4-fleet/n700s/**",
-        "packages/rail-3d-assets/blender-src/p4-fleet/common/**",
-        "packages/rail-3d-assets/src/manifests/p4-fleet.ts",
-        "packages/rail-3d-assets/tests/p4-fleet*.test.ts"
+        "packages/rail-3d-assets/src/manifests/p4-fleet-cx.ts"
       ],
-      "status": "in_progress",
-      "note": "自由曲面车头，第一台新干线；车头四角度先给 Morii 过目",
-      "launch": "b0ab754",
-      "session": "local_146e400b-8a12-45c6-8c93-4f251604ca88"
+      "status": "planned",
+      "note": "首个里程碑 974c6d3 已保存；车头收成针尖，移交 Codex 重做",
+      "launch": "974c6d3",
+      "lane": "codex"
     },
     {
       "id": "P4-S5-C3",
       "wave": "P4-W3",
       "title": "225 系 100 番台与 E259",
-      "executor": "Claude Opus 5.6",
+      "executor": "Gemini 4 Neon + Claude Opus 5.6",
       "effort": "high",
       "trailer": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
       "branch": "claude/p4-fleet-batch-2-aefb12",
@@ -678,15 +702,16 @@
         "packages/rail-3d-assets/tests/p4-fleet*.test.ts"
       ],
       "status": "in_progress",
-      "note": "225 系做完先合入一次；与 S5-C2 并行，common/ 按派单书 §4 错开",
-      "launch": "b0ab754",
-      "session": "local_622e2a50-a43a-4241-8f10-115ebf54772f"
+      "note": "225 系半成品 658ea71 已保存，14 条用例未过；先修清漆检查单独合入，再做 E259",
+      "launch": "658ea71",
+      "session": "local_622e2a50-a43a-4241-8f10-115ebf54772f",
+      "lane": "claude"
     },
     {
       "id": "P4-S7",
       "wave": "P4-W3",
       "title": "各社风格的三段式站台案内板与动态设施",
-      "executor": "Claude Opus 5.6",
+      "executor": "Claude Opus 5.6 + Gemini 4 Neon",
       "effort": "high",
       "trailer": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
       "branch": "claude/p4-station-systems-d71d48",
@@ -703,11 +728,12 @@
         "packages/world-3d-runtime/preview/**"
       ],
       "status": "merged",
-      "note": "M1–M6 完整收官：12 社发车案内板、17 社駅名標、16 社悬吊导视牌、动态设施接口与 V3-W4 JR 东日本迁入全绿（295/295 单测通过）",
+      "note": "12 种发车标、17 种站名标、16 种导视牌、动态设施接口",
       "session": "93f8941a-676d-4697-846e-e93db3553358",
       "launch": "da7881d",
       "head": "e08b5e0",
-      "merge": "8ca81b7"
+      "merge": "8ca81b7",
+      "lane": "claude"
     },
     {
       "id": "P4-S6-G1",
@@ -737,7 +763,8 @@
       "launch": "d31ab5c",
       "session": "local_05f3992c-5858-4a81-9a59-dda66d2fd42b",
       "head": "cc73f11",
-      "merge": "41c94f9"
+      "merge": "41c94f9",
+      "lane": "claude"
     },
     {
       "id": "P4-S6-G2",
@@ -766,7 +793,8 @@
       "launch": "d31ab5c",
       "session": "local_66eee8b2-60ab-4163-9545-94d05b7b2911",
       "head": "08961d0",
-      "merge": "88c8361"
+      "merge": "88c8361",
+      "lane": "claude"
     },
     {
       "id": "P4-S6-G3",
@@ -795,7 +823,8 @@
       "launch": "45b2ce1",
       "session": "local_3127b65e-c751-4937-9d8d-cb500731ddc1",
       "head": "161b93e",
-      "merge": "0766178"
+      "merge": "0766178",
+      "lane": "claude"
     },
     {
       "id": "P4-S6-G4",
@@ -824,32 +853,223 @@
       "launch": "45b2ce1",
       "session": "local_d8faa212-a6ec-4fb7-be75-ea84a1eabac1",
       "head": "6d6cf1f",
-      "merge": "69dd2a1"
+      "merge": "69dd2a1",
+      "lane": "claude"
     },
     {
-      "id": "P4-S5-D",
+      "id": "P4-W0-R7",
       "wave": "P4-W4",
-      "title": "剩余车系批产",
-      "executor": "Claude Opus 5.6",
+      "title": "二十款车的照片与参数缺口",
+      "executor": "Gemini Helium",
       "effort": "high",
-      "trailer": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
-      "branch": "claude/p4-fleet-batch-3",
-      "worktree": "E:/Workteree/SENKIRO/p4-fleet-batch-3",
+      "trailer": "Co-authored-by: gemini-code-assist[bot] <176961590+gemini-code-assist[bot]@users.noreply.github.com>",
+      "branch": "feat/p4-w0-fleet-d-gaps",
+      "worktree": "E:/Workteree/SENKIRO/p4-w0-fleet-d-gaps",
       "brief": null,
-      "report": "docs/dispatch/reports/p4-fleet-batch-3.md",
+      "report": "docs/dispatch/reports/p4-w0-fleet-d-gaps.md",
       "depends_on": [
-        "P4-S5-C2",
-        "P4-S5-C3",
         "P4-W0-R4",
         "P4-W0-R5"
       ],
+      "owned_paths": [
+        "docs/dispatch/phase-4/research/fleet-d-gaps.md"
+      ],
+      "status": "merged",
+      "lane": "gemini",
+      "launch": "b6268d9",
+      "head": "fb78e20",
+      "merge": "95611ac"
+    },
+    {
+      "id": "P4-FIX1",
+      "wave": "P4-W4",
+      "title": "站内 3D 关闭按钮被遮挡与字体缺字",
+      "executor": "Claude Opus 5.6",
+      "effort": "high",
+      "trailer": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+      "branch": "claude/p4-fix1-station-close-6b0a87",
+      "worktree": "E:/Workteree/SENKIRO/p4-fix1-station-close-6b0a87",
+      "brief": "docs/dispatch/phase-4/fix1-station-close.md",
+      "report": "docs/dispatch/reports/p4-fix1-station-close.md",
+      "depends_on": [
+        "P4-S6-F",
+        "P4-S7"
+      ],
+      "owned_paths": [
+        "packages/station-3d/{src/ui,tests}/**",
+        "apps/web/src/shell/HubPanel*",
+        "apps/web/src/assets/fonts/**",
+        "apps/web/tests/e2e/**"
+      ],
+      "status": "in_progress",
+      "lane": "claude",
+      "note": "Chromium 全量 183 条有 7 条失败，修到 0",
+      "launch": "8525b5e",
+      "session": "local_68c60ce4-603c-4dd1-8200-bf2680e5acb3"
+    },
+    {
+      "id": "P4-S6-H",
+      "wave": "P4-W4",
+      "title": "神户与函馆城市包（没有 PLATEAU）",
+      "executor": "Claude Opus 5.6",
+      "effort": "high",
+      "trailer": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+      "branch": "claude/p4-city-no-plateau",
+      "worktree": "E:/Workteree/SENKIRO/claude-city-no-plateau",
+      "brief": null,
+      "report": "docs/dispatch/reports/p4-city-no-plateau.md",
+      "depends_on": [
+        "P4-S6-B"
+      ],
       "owned_paths": [],
       "status": "planned",
-      "note": "同 S5-C，按 README §7.1；先读电子屏手册（README §7.5）"
+      "lane": "claude",
+      "note": "先定格式放宽办法与神户 DSM 许可，见 README §6 遗留事项 6"
+    },
+    {
+      "id": "P4-S5-D1",
+      "wave": "P4-W5",
+      "title": "323、Y500、E233-3000、315、17000、18000、东急 2020",
+      "executor": "Gemini 4 Neon",
+      "effort": "high",
+      "trailer": "Co-authored-by: gemini-code-assist[bot] <176961590+gemini-code-assist[bot]@users.noreply.github.com>",
+      "branch": "gm/p4-fleet-d1",
+      "worktree": "E:/Workteree/SENKIRO/gm-fleet-d1",
+      "brief": "docs/dispatch/phase-4/s5-d-fleet-batch-3.md",
+      "report": "docs/dispatch/reports/p4-fleet-batch-3-d1.md",
+      "depends_on": [
+        "P4-W0-R7"
+      ],
+      "owned_paths": [
+        "packages/rail-3d-assets/blender-src/p4-fleet/323/**",
+        "packages/rail-3d-assets/blender-src/p4-fleet/y500/**",
+        "packages/rail-3d-assets/blender-src/p4-fleet/e233-3000/**",
+        "packages/rail-3d-assets/blender-src/p4-fleet/315/**",
+        "packages/rail-3d-assets/blender-src/p4-fleet/metro-17000/**",
+        "packages/rail-3d-assets/blender-src/p4-fleet/metro-18000/**",
+        "packages/rail-3d-assets/blender-src/p4-fleet/tokyu-2020/**"
+      ],
+      "status": "planned",
+      "lane": "gemini"
+    },
+    {
+      "id": "P4-S5-D2",
+      "wave": "P4-W5",
+      "title": "阪急 2300、京阪 8000、阪神 1000、281、名铁 2000",
+      "executor": "Gemini 4 Neon",
+      "effort": "high",
+      "trailer": "Co-authored-by: gemini-code-assist[bot] <176961590+gemini-code-assist[bot]@users.noreply.github.com>",
+      "branch": "gm/p4-fleet-d2",
+      "worktree": "E:/Workteree/SENKIRO/gm-fleet-d2",
+      "brief": "docs/dispatch/phase-4/s5-d-fleet-batch-3.md",
+      "report": "docs/dispatch/reports/p4-fleet-batch-3-d2.md",
+      "depends_on": [
+        "P4-W0-R7"
+      ],
+      "owned_paths": [
+        "packages/rail-3d-assets/blender-src/p4-fleet/hankyu-2300/**",
+        "packages/rail-3d-assets/blender-src/p4-fleet/hankyu-9300/**",
+        "packages/rail-3d-assets/blender-src/p4-fleet/keihan-8000/**",
+        "packages/rail-3d-assets/blender-src/p4-fleet/hanshin-1000/**",
+        "packages/rail-3d-assets/blender-src/p4-fleet/jr-west-281/**",
+        "packages/rail-3d-assets/blender-src/p4-fleet/meitetsu-2000/**"
+      ],
+      "status": "planned",
+      "lane": "gemini",
+      "note": "另补阪急 PRiVACE 车与近铁 80000 的 41 席数据"
+    },
+    {
+      "id": "P4-S5-D3",
+      "wave": "P4-W5",
+      "title": "E353、大阪地铁 400、丸之内 2000、733、函馆 9600",
+      "executor": "Gemini 4 Neon",
+      "effort": "high",
+      "trailer": "Co-authored-by: gemini-code-assist[bot] <176961590+gemini-code-assist[bot]@users.noreply.github.com>",
+      "branch": "gm/p4-fleet-d3",
+      "worktree": "E:/Workteree/SENKIRO/gm-fleet-d3",
+      "brief": "docs/dispatch/phase-4/s5-d-fleet-batch-3.md",
+      "report": "docs/dispatch/reports/p4-fleet-batch-3-d3.md",
+      "depends_on": [
+        "P4-W0-R7"
+      ],
+      "owned_paths": [
+        "packages/rail-3d-assets/blender-src/p4-fleet/e353/**",
+        "packages/rail-3d-assets/blender-src/p4-fleet/osaka-metro-400/**",
+        "packages/rail-3d-assets/blender-src/p4-fleet/metro-2000/**",
+        "packages/rail-3d-assets/blender-src/p4-fleet/733-3000/**",
+        "packages/rail-3d-assets/blender-src/p4-fleet/hakodate-9600/**"
+      ],
+      "status": "planned",
+      "lane": "gemini"
+    },
+    {
+      "id": "P4-S5-E1",
+      "wave": "P4-W5",
+      "title": "E5 与 H5",
+      "executor": "Codex GPT-6.3 Astra",
+      "effort": "xhigh",
+      "trailer": "Co-authored-by: Codex <267193182+codex@users.noreply.github.com>",
+      "branch": "cx/p4-e5-h5",
+      "worktree": "E:/Workteree/SENKIRO/cx-e5-h5",
+      "brief": "docs/dispatch/phase-4/s5-e-codex-heavy.md",
+      "report": "docs/dispatch/reports/p4-fleet-e5-h5.md",
+      "depends_on": [
+        "P4-S5-C2"
+      ],
+      "owned_paths": [
+        "packages/rail-3d-assets/blender-src/p4-fleet/e5-h5/**"
+      ],
+      "status": "planned",
+      "lane": "codex",
+      "note": "复用 N700S 的车头曲面工具与高速转向架"
+    },
+    {
+      "id": "P4-S5-E2",
+      "wave": "P4-W5",
+      "title": "近铁 80000 与小田急 70000",
+      "executor": "Codex GPT-6.3 Astra",
+      "effort": "xhigh",
+      "trailer": "Co-authored-by: Codex <267193182+codex@users.noreply.github.com>",
+      "branch": "cx/p4-panorama",
+      "worktree": "E:/Workteree/SENKIRO/cx-panorama",
+      "brief": "docs/dispatch/phase-4/s5-e-codex-heavy.md",
+      "report": "docs/dispatch/reports/p4-fleet-panorama.md",
+      "depends_on": [
+        "P4-W0-R7"
+      ],
+      "owned_paths": [
+        "packages/rail-3d-assets/blender-src/p4-fleet/kintetsu-80000/**",
+        "packages/rail-3d-assets/blender-src/p4-fleet/odakyu-70000/**"
+      ],
+      "status": "planned",
+      "lane": "codex"
+    },
+    {
+      "id": "P4-S5-E3",
+      "wave": "P4-W5",
+      "title": "通勤车转向架与车底设备部件",
+      "executor": "Codex GPT-6.3 Astra",
+      "effort": "high",
+      "trailer": "Co-authored-by: Codex <267193182+codex@users.noreply.github.com>",
+      "branch": "cx/p4-running-gear",
+      "worktree": "E:/Workteree/SENKIRO/cx-running-gear",
+      "brief": "docs/dispatch/phase-4/s5-e-codex-heavy.md",
+      "report": "docs/dispatch/reports/p4-running-gear.md",
+      "depends_on": [
+        "P4-S5-A-R1"
+      ],
+      "owned_paths": [
+        "packages/rail-3d-assets/blender-src/p4-fleet/common/underframe.py",
+        "packages/rail-3d-assets/blender-src/p4-fleet/common/<新文件>",
+        "packages/rail-3d-assets/blender-src/p4-fleet/e235-1000/**"
+      ],
+      "status": "planned",
+      "lane": "codex",
+      "note": "E235-1000 先用，再供三条线的通勤车共用"
     },
     {
       "id": "P4-EXIT",
-      "wave": "P4-W4",
+      "wave": "P4-W5",
       "title": "全国制霸统计、全栈联调与 Exit Gate 4",
       "executor": "Claude Opus 5.6",
       "effort": "xhigh",
@@ -859,16 +1079,39 @@
       "brief": null,
       "report": "docs/dispatch/reports/p4-exit.md",
       "depends_on": [
-        "P4-W2",
-        "P4-W3",
-        "P4-S5-D",
-        "P4-S6-G1",
-        "P4-S6-G2",
-        "P4-S6-G3",
-        "P4-S6-G4"
+        "P4-FIX1",
+        "P4-S6-B",
+        "P4-S6-H",
+        "P4-S5-C2",
+        "P4-S5-C3",
+        "P4-S5-D1",
+        "P4-S5-D2",
+        "P4-S5-D3",
+        "P4-S5-E1",
+        "P4-S5-E2",
+        "P4-S5-E3"
       ],
       "owned_paths": [],
-      "status": "planned"
+      "status": "planned",
+      "lane": "claude",
+      "track": "exit"
     }
-  ]
+  ],
+  "lanes": {
+    "claude": {
+      "coordinator": "P4-Coord",
+      "branch": "integration/phase-4",
+      "worktree": "E:/SENKIRO/worktrees/integration-phase-4"
+    },
+    "gemini": {
+      "coordinator": "P4-GM-Coord",
+      "branch": "integration/phase-4-gemini",
+      "worktree": "E:/SENKIRO/worktrees/integration-phase-4-gemini"
+    },
+    "codex": {
+      "coordinator": "P4-CX-Coord",
+      "branch": "integration/phase-4-codex",
+      "worktree": "E:/SENKIRO/worktrees/integration-phase-4-codex"
+    }
+  }
 }
