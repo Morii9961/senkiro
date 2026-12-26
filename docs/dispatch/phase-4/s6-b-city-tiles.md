@@ -1,9 +1,9 @@
 # 派单书 · P4-S6-B 重点城市 3D 实景接入（六城瓦片、地下站台、多社案内板与列车）
 
 - **单号**：`P4-S6-B`
-- **模型**：Gemini 4 Neon · High（`gemini-4-neon-high`）
-- **署名行**：`Co-authored-by: gemini-code-assist[bot] <176961590+gemini-code-assist[bot]@users.noreply.github.com>`
-- **分支 / 工作树**：`feat/p4-city-tiles` · `E:\Workteree\SENKIRO\p4-city-tiles`
+- **模型**：M1 由 Gemini 4 Neon 写成（`95061a0`）；2026-12-26 起由 Claude Opus 5.6 · XHigh 接手
+- **署名行**：`Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>`（已有提交保留原署名）
+- **分支 / 工作树**：以会话实际目录为准，从 `feat/p4-city-tiles` 切出；旧工作树 `p4-city-tiles` 不再使用
 - **前置（全部已合入）**：
   - `P4-S6-B1`（`0663785`）：六城走廊瓦片已编译落盘于 `E:\Workteree\SENKIRO-packs\`（`kyoto-station-shijo`、`yokohama-minatomirai`、`nagoya-meieki-sakae`、`osaka-namba`、`osaka-umeda-loop`、`sapporo-chuo`）
   - `P4-S6-E`（`d317dd5`）：21 件日本地下站台通用高精套件已出包于 `E:\Workteree\SENKIRO-packs\p4-station-kit\underground\2026.12.25-1\`，含 99 条 `Profile2` 截面与 `pack-index.json`
@@ -16,6 +16,16 @@
   - `docs/architecture/3d-tiering-standard.md`
   - `packages/city-3d-core/src/builtin-city-packs.ts`
 - **报告**：`docs/dispatch/reports/p4-city-tiles.md`
+
+---
+
+## 0. 接手须知（2026-12-26）
+
+1. M1 的代码在 `95061a0`：`underground-station-layer.ts`、`station-sign-wiring.ts` 与新用例。主控在空闲时跑 `world-3d-runtime`，310 条全过；机器忙时「sweeps continuous underground platforms…」会超过 5 秒，请加显式超时，不改断言。
+2. M1 **没有在浏览器里看过**，也没有写报告。先把它接进预览页，至少看难波和京都两座地下站，再往下做 M2。发现几何或材质问题，先修 M1。
+3. 先合并 `integration/phase-4` 最新提交。`P4-FIX1` 正在改 `station-3d` 的按钮布局和字体子集，本单不要动 `station-3d/src/ui`；字体撞了就重新生成。
+4. 一并处理 README §6 遗留事项里归本单的几条：方向幕轮换规则（18）、车号贴图替换与单头车厢掉头时改用 `lead-rear`（34）、代々木走廊边两栋楼（§5 表）。
+5. 写区与锁见[三主控并行规则](lanes/README.md)。车模包只读，不改 `packages/rail-3d-assets`。
 
 ---
 
@@ -70,14 +80,14 @@
    - `packages/world-3d-runtime/tests/` 新增地下站台连续扫掠、站台门联动、多社案内板/导视映射与 7 城配置加载测试；确保 `city-agnostic.test.ts` 全绿。
    - `apps/web/tests/rail-3d/` 与 `tests/world-3d/` 覆盖多城 `pack-url`、多城 `HubWorldBridge` 互跳与 `assets-plugin` 安全路径检查。
 2. **真实 Chromium 浏览器实拍审片**：
-   - 使用 Playwright（Chromium）针对东京 + 至少 3 座新城市（含至少 1 座高架站台如大阪梅田与 2 座地下站台如大阪难波/京都/札幌/横滨/名古屋）捕获真实 WebGL2 截图到 `E:\Workteree\SENKIRO-evidence\2026-12-25\p4-city-tiles\`，并逐张目视检查：零黑屏、零穿模、零 404、站台连续曲线无断缝、对应运营社案内板与站牌文字清晰可读。
+   - 使用 Playwright（Chromium）针对东京 + 至少 3 座新城市（含至少 1 座高架站台如大阪梅田与 2 座地下站台如大阪难波/京都/札幌/横滨/名古屋）捕获真实 WebGL2 截图到 `E:\Workteree\SENKIRO-evidence\<当天日期>\p4-city-tiles\`，并逐张目视检查：零黑屏、零穿模、零 404、站台连续曲线无断缝、对应运营社案内板与站牌文字清晰可读。
 3. **验证命令全部退出码 0**：
    - `pnpm --filter @senkiro/web fonts:check`
    - `pnpm check`
    - `pnpm --filter @senkiro/world-3d-runtime test -- --maxWorkers=2`
    - `pnpm --filter @senkiro/web test tests/rail-3d/ tests/world-3d/ -- --maxWorkers=2`
    - `pnpm build`（核实入口首包 gzip `< 200 KiB`）
-   - 相关 Playwright E2E（Chromium，空闲时单路实跑）
+   - Playwright E2E：Chromium **全部**用例，0 失败
 
 ---
 
@@ -98,6 +108,6 @@
 
 ## 4. 提交与交接
 
-- 按 M1 / M2 / M3 / M4 原子提交；每笔提交仅含唯一署名行：
-  `Co-authored-by: gemini-code-assist[bot] <176961590+gemini-code-assist[bot]@users.noreply.github.com>`
-- **不要自合并或推送**；完成后写好 `docs/dispatch/reports/p4-city-tiles.md`（`Status: READY_FOR_MERGE`，附截图路径、实跑退出码与首包 gzip 字节数），保持工作树干净停下等主控验收合并。
+- 按 M1 / M2 / M3 / M4 原子提交；每笔提交仅含唯一署名行 `Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>`。
+- M1 看图通过后先合入一次，M2–M4 完成后再合入。合入与汇报按 README §3 第 11、12 条，不推送。
+- 报告 `docs/dispatch/reports/p4-city-tiles.md` 附截图路径、实跑退出码与首包 gzip 字节数。

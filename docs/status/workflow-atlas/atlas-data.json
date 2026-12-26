@@ -1,7 +1,7 @@
 {
   "snapshot": {
-    "hash": "8b3ed0719f11d2ffc06224e26a7d1aa2dd74ee17",
-    "date": "2026-12-25T07:59:20+08:00",
+    "hash": "383e7bc13e93bf74a860643b46b8a91b2b1ca5e9",
+    "date": "2026-12-26T13:29:30+08:00",
     "at": "2026-12-17T21:29:56+08:00",
     "summary": "Phase 3.5 第二轮 15 单已合入集成线，E1、E3、E4、E7、E10 已修复。余 7 个 E 项，另列 WebKit 图库风险与发布前验收。main 仍为 a489c20。",
     "path": "docs/status/project-status.json"
@@ -57,7 +57,7 @@
     }
   ],
   "phaseFour": {
-    "updatedAt": "2026-12-25T07:59:20+08:00",
+    "updatedAt": "2026-12-26T13:29:03+08:00",
     "branch": "integration/phase-4"
   },
   "environment": "Blender 5.3.1 已装好并核对（E:\\Program Files\\Blender Foundation\\Blender 5.3）",
@@ -18505,14 +18505,70 @@
             "insertions": 934,
             "deletions": 46
           }
+        },
+        {
+          "hash": "4b387db36676e1a090e6b2294d425024a7e5da29",
+          "parents": [
+            "f209c389db7b703a443de23ab95fea92d54ee17c"
+          ],
+          "date": "2026-12-24T14:39:27+08:00",
+          "author": "Morii9961",
+          "subject": "docs(3d-v3): add verified station signage manual and release P3.5-3D-V3-W4 final polish briefs",
+          "shortstat": {
+            "files": 8,
+            "insertions": 262,
+            "deletions": 8
+          }
+        },
+        {
+          "hash": "5fdfa462cb35ddd2e454312961115277b563b96b",
+          "parents": [
+            "4b387db36676e1a090e6b2294d425024a7e5da29"
+          ],
+          "date": "2026-12-24T14:44:09+08:00",
+          "author": "Morii9961",
+          "subject": "docs(status): refresh workflow-atlas for P3.5-3D-V3-W4 release (zero collisions)",
+          "shortstat": {
+            "files": 3,
+            "insertions": 488,
+            "deletions": 16
+          }
+        },
+        {
+          "hash": "10a9ebebee0fefc700cef974a812d3553dca1ee1",
+          "parents": [
+            "666188fb799041ce89c4c04d9ec3eb4b0b2d57d9"
+          ],
+          "date": "2026-12-25T13:26:16+08:00",
+          "author": "Morii9961",
+          "subject": "docs(3d-v3): record P3.5-3D-V3-W4-S1 acceptance merge (8/9)",
+          "shortstat": {
+            "files": 4,
+            "insertions": 8,
+            "deletions": 6
+          }
+        },
+        {
+          "hash": "bfdcecdb5323f261560549381d529f09e9f6dca1",
+          "parents": [
+            "0e6262ca67a5b72343b94fbc71add600a4785138"
+          ],
+          "date": "2026-12-25T23:17:40+08:00",
+          "author": "Morii9961",
+          "subject": "docs(3d-v3): record P3.5-3D-V3-W4-S2 R2 acceptance merge (9/9 complete)",
+          "shortstat": {
+            "files": 4,
+            "insertions": 7,
+            "deletions": 5
+          }
         }
       ],
       "signals": [],
       "milestones": [],
       "shortstat": {
-        "files": 386,
-        "insertions": 36698,
-        "deletions": 6493
+        "files": 405,
+        "insertions": 37463,
+        "deletions": 6528
       },
       "touched": [],
       "packages": [],
@@ -26892,6 +26948,336 @@
       }
     },
     {
+      "id": "P3.5-3D-V3-W4-S1",
+      "phase": "P3.5-R3",
+      "lane": "parallel-1",
+      "wave": "V3-W4",
+      "state": "merged",
+      "title": "E235-000 前照灯/竖条红尾灯 1:1 实拍重建与静态 GLB 方向幕校准",
+      "branch": "feat/p35-3dv3-e235-lights",
+      "base": "5fdfa462cb35ddd2e454312961115277b563b96b",
+      "declaredBase": "5fdfa462cb35ddd2e454312961115277b563b96b",
+      "worktree": "E:/Workteree/SENKIRO/p35-3dv3-e235-lights",
+      "crew": [
+        "Gemini"
+      ],
+      "nextCrew": null,
+      "relay": null,
+      "starts": "e2b894582add01a9874242cedfe4b1424584a044",
+      "merges": [
+        {
+          "hash": "666188fb799041ce89c4c04d9ec3eb4b0b2d57d9",
+          "parents": [
+            "5fdfa462cb35ddd2e454312961115277b563b96b",
+            "e0dd2e8fdda24c57b053ffd703b623a310db94fc"
+          ],
+          "date": "2026-12-25T13:24:57+08:00",
+          "author": "Morii9961",
+          "subject": "Merge branch 'feat/p35-3dv3-e235-lights' into integration/phase-3.5-3d (P3.5-3D-V3-W4-S1 PASS)",
+          "kind": "unit",
+          "label": "E235-000 实拍 1:1 并排前尾灯（外 2×2 白灯 + 内纵向竖条红尾灯）与静态 GLB 方向幕校准",
+          "packages": [
+            "rail-3d-assets"
+          ]
+        }
+      ],
+      "commits": [
+        {
+          "hash": "e2b894582add01a9874242cedfe4b1424584a044",
+          "parents": [
+            "5fdfa462cb35ddd2e454312961115277b563b96b"
+          ],
+          "date": "2026-12-24T14:58:07+08:00",
+          "author": "Morii9961",
+          "subject": "fix(rail-3d-assets): rebuild E235-000 head/tail lights and calibrate static LEDs",
+          "shortstat": {
+            "files": 7,
+            "insertions": 74,
+            "deletions": 24
+          }
+        },
+        {
+          "hash": "e0dd2e8fdda24c57b053ffd703b623a310db94fc",
+          "parents": [
+            "e2b894582add01a9874242cedfe4b1424584a044"
+          ],
+          "date": "2026-12-24T14:58:53+08:00",
+          "author": "Morii9961",
+          "subject": "docs(dispatch): submit P3.5-3D-V3-W4-S1 handoff report (READY_FOR_MERGE)",
+          "shortstat": {
+            "files": 1,
+            "insertions": 96,
+            "deletions": 0
+          }
+        }
+      ],
+      "signals": [],
+      "milestones": [],
+      "shortstat": {
+        "files": 8,
+        "insertions": 170,
+        "deletions": 24
+      },
+      "touched": [
+        "rail-3d-assets"
+      ],
+      "packages": [],
+      "owned": [
+        "docs/**"
+      ],
+      "phase0Details": [],
+      "readOnly": [],
+      "decisions": [],
+      "evidence": [
+        {
+          "path": "docs/dispatch/reports/p35-3dv3-e235-lights.md",
+          "text": "| `pnpm check`（独立 `TURBO_CACHE_DIR`） | `0` | Biome 检查 `1196` 文件 0 错 0 警；Turbo `typecheck` **26/26** 全部通过 |"
+        }
+      ],
+      "links": [
+        {
+          "path": "docs/dispatch/phase-3.5/3d-v3/v3-w4-s1-e235-lights.md",
+          "label": "派单书"
+        },
+        {
+          "path": "docs/dispatch/reports/p35-3dv3-e235-lights.md",
+          "label": "交接报告"
+        },
+        {
+          "path": "docs/dispatch/phase-3.5/3d-v3/README.md",
+          "label": "3D V3 总纲"
+        },
+        {
+          "path": "docs/dispatch/phase-3.5/3d-v3/BOARD.md",
+          "label": "3D V3 看板"
+        },
+        {
+          "path": "docs/dispatch/phase-3.5/README.md",
+          "label": "阶段调度归档"
+        }
+      ],
+      "r3Dispatch": {
+        "role": "V3-W4-S1",
+        "executor": "Gemini 4 Neon",
+        "status": "merged"
+      }
+    },
+    {
+      "id": "P3.5-3D-V3-W4-S2",
+      "phase": "P3.5-R3",
+      "lane": "parallel-2",
+      "wave": "V3-W4",
+      "state": "merged",
+      "title": "连续曲线扫掠站台与统一地砖 + SSR 防鬼影 + JR 东日本 1:1 站牌/导视 + ATOS/LED 校准 + 楼梯两级提示与全屏站内 3D 过渡",
+      "branch": "feat/p35-3dv3-platform-ssr-ux",
+      "base": "5fdfa462cb35ddd2e454312961115277b563b96b",
+      "declaredBase": "5fdfa462cb35ddd2e454312961115277b563b96b",
+      "worktree": "E:/Workteree/SENKIRO/p35-3dv3-platform-ssr-ux",
+      "crew": [
+        "Gemini"
+      ],
+      "nextCrew": null,
+      "relay": null,
+      "starts": "6f7e4a1dbf0f1640c9872edf7aec1cca2f73dd87",
+      "merges": [
+        {
+          "hash": "0e6262ca67a5b72343b94fbc71add600a4785138",
+          "parents": [
+            "10a9ebebee0fefc700cef974a812d3553dca1ee1",
+            "7b8593ed1c7f164e9c388a65b85c5f27db4df353"
+          ],
+          "date": "2026-12-25T23:17:05+08:00",
+          "author": "Morii9961",
+          "subject": "Merge branch 'feat/p35-3dv3-platform-ssr-ux' into integration/phase-3.5-3d (P3.5-3D-V3-W4-S2 R2 PASS — 9/9 COMPLETE)",
+          "kind": "unit",
+          "label": "连续曲线扫掠站台/统一花岗岩/SSR 前景防鬼影/JR 东日本 1:1 4国语站牌与无雾灯箱导视/ATOS 去假词/楼梯微提示与全屏站内 3D（9/9 封板）",
+          "packages": [
+            "web",
+            "station-3d",
+            "world-3d-renderer",
+            "world-3d-runtime"
+          ]
+        }
+      ],
+      "commits": [
+        {
+          "hash": "6f7e4a1dbf0f1640c9872edf7aec1cca2f73dd87",
+          "parents": [
+            "5fdfa462cb35ddd2e454312961115277b563b96b"
+          ],
+          "date": "2026-12-24T14:57:13+08:00",
+          "author": "Morii9961",
+          "subject": "fix(world-3d): sweep curved platforms continuously and prevent SSR foreground ghosting",
+          "shortstat": {
+            "files": 6,
+            "insertions": 818,
+            "deletions": 89
+          }
+        },
+        {
+          "hash": "528ebd89f6814fcc5f85521acd60b45279967ab8",
+          "parents": [
+            "6f7e4a1dbf0f1640c9872edf7aec1cca2f73dd87"
+          ],
+          "date": "2026-12-24T15:01:19+08:00",
+          "author": "Morii9961",
+          "subject": "feat(world-3d): calibrate ATOS LED, E235 front green label, and 1:1 JR East station signage",
+          "shortstat": {
+            "files": 5,
+            "insertions": 860,
+            "deletions": 70
+          }
+        },
+        {
+          "hash": "83c844fd772374ef5b1664334dcf7bb5d824fdac",
+          "parents": [
+            "528ebd89f6814fcc5f85521acd60b45279967ab8"
+          ],
+          "date": "2026-12-25T13:29:21+08:00",
+          "author": "Morii9961",
+          "subject": "feat(3d-v3): add two-stage stair prompt, transitions, fullscreen station explorer, and city-agnostic signage data",
+          "shortstat": {
+            "files": 22,
+            "insertions": 941,
+            "deletions": 312
+          }
+        },
+        {
+          "hash": "3e844e332de19f1a1a1bac4ee03c08b9d5e6aeda",
+          "parents": [
+            "83c844fd772374ef5b1664334dcf7bb5d824fdac"
+          ],
+          "date": "2026-12-25T18:28:42+08:00",
+          "author": "Morii9961",
+          "subject": "fix(world-3d): refine signage day/night contrast, granite normal scale, and name_sign inspection",
+          "shortstat": {
+            "files": 3,
+            "insertions": 46,
+            "deletions": 16
+          }
+        },
+        {
+          "hash": "7d8a4b9119da51ee544b261e9eb8b52f39c20928",
+          "parents": [
+            "3e844e332de19f1a1a1bac4ee03c08b9d5e6aeda"
+          ],
+          "date": "2026-12-25T18:29:19+08:00",
+          "author": "Morii9961",
+          "subject": "docs(dispatch): add P3.5-3D-V3-W4-S2 handoff report (READY_FOR_MERGE)",
+          "shortstat": {
+            "files": 1,
+            "insertions": 101,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "b039b7d865339df7da658f8566e9f10c0c24046a",
+          "parents": [
+            "7d8a4b9119da51ee544b261e9eb8b52f39c20928"
+          ],
+          "date": "2026-12-25T18:44:26+08:00",
+          "author": "Morii9961",
+          "subject": "fix(world-3d): prevent daytime AgX washout on suspended JR East signage (R1 P1)",
+          "shortstat": {
+            "files": 3,
+            "insertions": 47,
+            "deletions": 33
+          }
+        },
+        {
+          "hash": "7b8593ed1c7f164e9c388a65b85c5f27db4df353",
+          "parents": [
+            "b039b7d865339df7da658f8566e9f10c0c24046a"
+          ],
+          "date": "2026-12-25T23:15:45+08:00",
+          "author": "Morii9961",
+          "subject": "fix(world-3d): use self-lit unlit acrylic material for backlit JR East signboards (R2)",
+          "shortstat": {
+            "files": 2,
+            "insertions": 20,
+            "deletions": 17
+          }
+        }
+      ],
+      "signals": [],
+      "milestones": [],
+      "shortstat": {
+        "files": 42,
+        "insertions": 2833,
+        "deletions": 537
+      },
+      "touched": [
+        "web",
+        "station-3d",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "packages": [],
+      "owned": [
+        "docs/**"
+      ],
+      "phase0Details": [],
+      "readOnly": [],
+      "decisions": [],
+      "evidence": [
+        {
+          "path": "docs/dispatch/reports/p35-3dv3-platform-ssr-ux.md",
+          "text": "`pnpm check` (`biome check --error-on-warnings . && turbo run typecheck`) → Exit `0` (1,199 files clean, 26/26 packages typechecked)"
+        },
+        {
+          "path": "docs/dispatch/reports/p35-3dv3-platform-ssr-ux.md",
+          "text": "`pnpm build` (`turbo run build`) → Exit `0` (26/26 packages built; web entry chunk `dist/assets/index-B0BVFjVU.js` = `603.32 kB` / **`190.40 kB` gzip < 200 KiB gzip**)"
+        },
+        {
+          "path": "docs/dispatch/reports/p35-3dv3-platform-ssr-ux.md",
+          "text": "`pnpm --filter @senkiro/world-3d-renderer test` → Exit `0` (4/4 files, 26/26 tests passed)"
+        },
+        {
+          "path": "docs/dispatch/reports/p35-3dv3-platform-ssr-ux.md",
+          "text": "`pnpm --filter @senkiro/world-3d-runtime test` → Exit `0` (8/8 files, 104/104 tests passed, including `city-agnostic.test.ts` 41/41, `signage.test.ts` 11/11, `world-scene.test.ts` 12/12 with 10× zero-leak; re-verified 64/64 after final polish commit `3e844e3`)"
+        },
+        {
+          "path": "docs/dispatch/reports/p35-3dv3-platform-ssr-ux.md",
+          "text": "`pnpm --filter @senkiro/station-3d test` → Exit `0` (20/20 files, 141/141 tests passed, including new `fullscreen-platform-3d.test.tsx`)"
+        },
+        {
+          "path": "docs/dispatch/reports/p35-3dv3-platform-ssr-ux.md",
+          "text": "`pnpm --filter @senkiro/web test tests/rail-3d/` → Exit `0` (6/6 files, 21/21 tests passed)"
+        },
+        {
+          "path": "docs/dispatch/reports/p35-3dv3-platform-ssr-ux.md",
+          "text": "`pnpm --filter @senkiro/web exec playwright test tests/e2e/p35-3dv3-vertical-slice.spec.ts --project=chromium` → Exit `0` (5/5 tests passed on real `vite preview` WebGL2, including 10× zero-leak GPU/worker check, fullscreen Shinjuku Station 3D, and two-stage stair prompt + `E` key entry)"
+        }
+      ],
+      "links": [
+        {
+          "path": "docs/dispatch/phase-3.5/3d-v3/v3-w4-s2-platform-ssr-ux.md",
+          "label": "派单书"
+        },
+        {
+          "path": "docs/dispatch/reports/p35-3dv3-platform-ssr-ux.md",
+          "label": "交接报告"
+        },
+        {
+          "path": "docs/dispatch/phase-3.5/3d-v3/README.md",
+          "label": "3D V3 总纲"
+        },
+        {
+          "path": "docs/dispatch/phase-3.5/3d-v3/BOARD.md",
+          "label": "3D V3 看板"
+        },
+        {
+          "path": "docs/dispatch/phase-3.5/README.md",
+          "label": "阶段调度归档"
+        }
+      ],
+      "r3Dispatch": {
+        "role": "V3-W4-S2",
+        "executor": "Gemini 4 Neon",
+        "status": "merged"
+      }
+    },
+    {
       "id": "P4-Coord",
       "phase": "P4",
       "lane": "coord",
@@ -28323,14 +28709,112 @@
             "insertions": 14,
             "deletions": 8
           }
+        },
+        {
+          "hash": "f68e7d3e4cdfa9be75cb33aa519d4056a1ee2411",
+          "parents": [
+            "8b3ed0719f11d2ffc06224e26a7d1aa2dd74ee17"
+          ],
+          "date": "2026-12-25T08:00:28+08:00",
+          "author": "Morii9961",
+          "subject": "docs(status): show three city packs, unified routes and the finished fleet research on the workflow atlas",
+          "shortstat": {
+            "files": 2,
+            "insertions": 2122,
+            "deletions": 842
+          }
+        },
+        {
+          "hash": "74dc5981735cb6f2e5c322a8f0d8ff3e376fc1b9",
+          "parents": [
+            "f68e7d3e4cdfa9be75cb33aa519d4056a1ee2411"
+          ],
+          "date": "2026-12-25T08:01:31+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): note the crashing web test process",
+          "shortstat": {
+            "files": 1,
+            "insertions": 1,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "cc3cebefcc0f5633d02b08ca77f5f90e162aa85b",
+          "parents": [
+            "8ca81b76fc73fd7546900ce26e58add348899d73"
+          ],
+          "date": "2026-12-25T23:45:22+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): record P4-S6-B1 (0663785) and P4-S7 (8ca81b7) merges on board",
+          "shortstat": {
+            "files": 2,
+            "insertions": 17,
+            "deletions": 13
+          }
+        },
+        {
+          "hash": "7ac3ee2d84a3b7c04fc3e83f5a2741517093d162",
+          "parents": [
+            "13e83227b0689067f24d8dc390da7e2a64c81135"
+          ],
+          "date": "2026-12-25T23:56:20+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): record P4-S6-F (a755b0f) and P4-S5-C (13e8322) merges on board (27/33)",
+          "shortstat": {
+            "files": 2,
+            "insertions": 16,
+            "deletions": 12
+          }
+        },
+        {
+          "hash": "b6268d9e5531cd06f18942da5516eb3645b08138",
+          "parents": [
+            "d317dd528e972164ad0096a2afa3a25fb1e5dcc0"
+          ],
+          "date": "2026-12-26T00:06:08+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): record P4-S6-E merge (28/33) and publish P4-S6-B brief",
+          "shortstat": {
+            "files": 3,
+            "insertions": 124,
+            "deletions": 15
+          }
+        },
+        {
+          "hash": "f3d10f48760cf894b345064fe44d725483808cf4",
+          "parents": [
+            "95611acb5b3e1b4175c1dcb48752f945abcc6f1b"
+          ],
+          "date": "2026-12-26T11:54:17+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): publish P4-S5-D batch-3 fleet brief (D1/D2/D3 parallel split)",
+          "shortstat": {
+            "files": 1,
+            "insertions": 42,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "383e7bc13e93bf74a860643b46b8a91b2b1ca5e9",
+          "parents": [
+            "a5ed8eec7af8e80bd59ee77c5bf2fb168bcc3208"
+          ],
+          "date": "2026-12-26T13:29:30+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): split the work across three coordinators",
+          "shortstat": {
+            "files": 21,
+            "insertions": 837,
+            "deletions": 183
+          }
         }
       ],
       "signals": [],
       "milestones": [],
       "shortstat": {
-        "files": 319,
-        "insertions": 41347,
-        "deletions": 8906
+        "files": 351,
+        "insertions": 44506,
+        "deletions": 9971
       },
       "touched": [],
       "packages": [],
@@ -28539,6 +29023,7 @@
       ],
       "p4Dispatch": {
         "role": "W0-S1",
+        "lane": "Claude",
         "executor": "Claude Opus 5.6 · XHigh"
       }
     },
@@ -28760,6 +29245,7 @@
       ],
       "p4Dispatch": {
         "role": "W0-R1",
+        "lane": "Claude",
         "executor": "Claude Sonnet 5.6 · High"
       }
     },
@@ -28917,6 +29403,7 @@
       ],
       "p4Dispatch": {
         "role": "W0-R2",
+        "lane": "Claude",
         "executor": "Claude Sonnet 5.6 · High"
       }
     },
@@ -29074,6 +29561,7 @@
       ],
       "p4Dispatch": {
         "role": "W0-R3",
+        "lane": "Claude",
         "executor": "Claude Sonnet 5.6 · High"
       }
     },
@@ -29585,6 +30073,7 @@
       ],
       "p4Dispatch": {
         "role": "W0-R4",
+        "lane": "Claude",
         "executor": "Claude Sonnet 5.6 · High"
       }
     },
@@ -29915,6 +30404,7 @@
       ],
       "p4Dispatch": {
         "role": "W0-R5",
+        "lane": "Claude",
         "executor": "Claude Sonnet 5.6 · High"
       }
     },
@@ -30096,6 +30586,7 @@
       ],
       "p4Dispatch": {
         "role": "W0-R6",
+        "lane": "Claude",
         "executor": "Claude Sonnet 5.6 · High"
       }
     },
@@ -30276,6 +30767,7 @@
       ],
       "p4Dispatch": {
         "role": "S1",
+        "lane": "Claude",
         "executor": "Claude Opus 5.6 · High"
       }
     },
@@ -30511,6 +31003,7 @@
       ],
       "p4Dispatch": {
         "role": "S2",
+        "lane": "Claude",
         "executor": "Claude Opus 5.6 · XHigh"
       }
     },
@@ -30735,6 +31228,7 @@
       ],
       "p4Dispatch": {
         "role": "S3",
+        "lane": "Claude",
         "executor": "Claude Opus 5.6 · XHigh"
       }
     },
@@ -31022,6 +31516,10 @@
         {
           "path": "docs/dispatch/reports/p4-fleet-e235-1000.md",
           "text": "| `pnpm check` | 0 | 25/25 个任务成功 |"
+        },
+        {
+          "path": "docs/dispatch/reports/p4-fleet-e235-1000.md",
+          "text": "| `pnpm check` | 0 | Biome 1,595 文件 0 错 0 警；Turbo `typecheck` 28/28 成功 |"
         }
       ],
       "links": [
@@ -31044,6 +31542,7 @@
       ],
       "p4Dispatch": {
         "role": "S5-A",
+        "lane": "Claude",
         "executor": "Claude Opus 5.6 · High"
       }
     },
@@ -31059,7 +31558,8 @@
       "declaredBase": "c21d4c878b6b34c938567058045a8af6f62d7b9e",
       "worktree": "E:/Workteree/SENKIRO/p4-fleet-e235-1000",
       "crew": [
-        "Claude"
+        "Claude",
+        "Gemini"
       ],
       "nextCrew": null,
       "relay": null,
@@ -31121,6 +31621,21 @@
           "subject": "Merge P4-S5-A side sign proportions (E235-1000) into integration/phase-4",
           "kind": "unit",
           "label": "E235-1000 侧面方向幕改成 4:1",
+          "packages": [
+            "rail-3d-assets"
+          ]
+        },
+        {
+          "hash": "a5ed8eec7af8e80bd59ee77c5bf2fb168bcc3208",
+          "parents": [
+            "f3d10f48760cf894b345064fe44d725483808cf4",
+            "f5dcd3fc0ce94c7109f5e350c49bfc339d7e95fc"
+          ],
+          "date": "2026-12-26T13:23:06+08:00",
+          "author": "Morii9961",
+          "subject": "Merge branch 'feat/p4-fleet-e235-1000' into integration/phase-4 (P4-S5-A-R1 exterior refinements, pack 2026.12.26-1)",
+          "kind": "unit",
+          "label": "外观 20 项对照实拍精修",
           "packages": [
             "rail-3d-assets"
           ]
@@ -31422,14 +31937,114 @@
             "insertions": 59,
             "deletions": 4
           }
+        },
+        {
+          "hash": "ee3bbda8dec37b49bcff362e289bc567de8f0425",
+          "parents": [
+            "7e1fe2c5003f957f19a456ba1d77ddcbb86ffd2e",
+            "860a838957cf13641f225c6844a2650aec6b4973"
+          ],
+          "date": "2026-12-25T07:48:56+08:00",
+          "author": "Morii9961",
+          "subject": "Merge integration/phase-4 into feat/p4-fleet-e235-1000",
+          "shortstat": null
+        },
+        {
+          "hash": "d45bde04505811ec6b43c4516c565100e7b3e1d7",
+          "parents": [
+            "ee3bbda8dec37b49bcff362e289bc567de8f0425",
+            "9a6a15cb33a0322739a73c2c19a3f87570b28ef2"
+          ],
+          "date": "2026-12-25T07:56:00+08:00",
+          "author": "Morii9961",
+          "subject": "Merge integration/phase-4 into feat/p4-fleet-e235-1000",
+          "shortstat": null
+        },
+        {
+          "hash": "9e07d1a611751bacb267547bc4ef4dd69caf6fdf",
+          "parents": [
+            "d45bde04505811ec6b43c4516c565100e7b3e1d7"
+          ],
+          "date": "2026-12-25T23:57:59+08:00",
+          "author": "Morii9961",
+          "subject": "feat(p4-fleet): add opt-in exterior detail parameters in common modules",
+          "shortstat": {
+            "files": 5,
+            "insertions": 255,
+            "deletions": 25
+          }
+        },
+        {
+          "hash": "8a691ba2eabbcbd956b97a9935f566a8cacaf2cf",
+          "parents": [
+            "9e07d1a611751bacb267547bc4ef4dd69caf6fdf",
+            "7ac3ee2d84a3b7c04fc3e83f5a2741517093d162"
+          ],
+          "date": "2026-12-25T23:58:00+08:00",
+          "author": "Morii9961",
+          "subject": "Merge branch 'integration/phase-4' into feat/p4-fleet-e235-1000",
+          "shortstat": null
+        },
+        {
+          "hash": "2fb5012d738d4291f6ec01e6d28db2587dc5c9c6",
+          "parents": [
+            "8a691ba2eabbcbd956b97a9935f566a8cacaf2cf"
+          ],
+          "date": "2026-12-26T11:43:16+08:00",
+          "author": "Morii9961",
+          "subject": "feat(p4-fleet): apply 20 exterior refinements to E235-1000",
+          "shortstat": {
+            "files": 3,
+            "insertions": 4353,
+            "deletions": 835
+          }
+        },
+        {
+          "hash": "4ebb97b793ca61e7cefc7a8929eb671bd67f7246",
+          "parents": [
+            "2fb5012d738d4291f6ec01e6d28db2587dc5c9c6",
+            "b6268d9e5531cd06f18942da5516eb3645b08138"
+          ],
+          "date": "2026-12-26T11:43:16+08:00",
+          "author": "Morii9961",
+          "subject": "Merge branch 'integration/phase-4' into feat/p4-fleet-e235-1000",
+          "shortstat": null
+        },
+        {
+          "hash": "d9f1e9f7945f32da98c02d72c2c9aee69b69a4b8",
+          "parents": [
+            "4ebb97b793ca61e7cefc7a8929eb671bd67f7246"
+          ],
+          "date": "2026-12-26T11:53:09+08:00",
+          "author": "Morii9961",
+          "subject": "fix(p4-fleet): resolve E235-1000 review issues on cab glass, slim pantograph, and green-car skirt",
+          "shortstat": {
+            "files": 3,
+            "insertions": 22,
+            "deletions": 15
+          }
+        },
+        {
+          "hash": "f5dcd3fc0ce94c7109f5e350c49bfc339d7e95fc",
+          "parents": [
+            "d9f1e9f7945f32da98c02d72c2c9aee69b69a4b8"
+          ],
+          "date": "2026-12-26T11:57:39+08:00",
+          "author": "Morii9961",
+          "subject": "chore(p4-fleet): publish E235-1000 2026.12.26-1 manifest and exterior refinement report",
+          "shortstat": {
+            "files": 3,
+            "insertions": 725,
+            "deletions": 3874
+          }
         }
       ],
       "signals": [],
       "milestones": [],
       "shortstat": {
-        "files": 38,
-        "insertions": 4506,
-        "deletions": 330
+        "files": 52,
+        "insertions": 9861,
+        "deletions": 5079
       },
       "touched": [
         "rail-3d-assets"
@@ -31450,7 +32065,7 @@
           "path": "docs/dispatch/phase-4/board.json"
         },
         {
-          "text": "灯组与前面、侧面方向幕比例都已改；侧面外框圆角等余下不符正在逐项清点",
+          "text": "方向幕、灯组与外观 20 项；现行包 2026.12.26-1；转向架与车底转 P4-S5-E3",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
@@ -31458,6 +32073,10 @@
         {
           "path": "docs/dispatch/reports/p4-fleet-e235-1000.md",
           "text": "| `pnpm check` | 0 | 25/25 个任务成功 |"
+        },
+        {
+          "path": "docs/dispatch/reports/p4-fleet-e235-1000.md",
+          "text": "| `pnpm check` | 0 | Biome 1,595 文件 0 错 0 警；Turbo `typecheck` 28/28 成功 |"
         }
       ],
       "links": [
@@ -31480,7 +32099,8 @@
       ],
       "p4Dispatch": {
         "role": "S5-A-R1",
-        "executor": "Claude Opus 5.6 · High"
+        "lane": "Claude",
+        "executor": "Claude Opus 5.6 + Gemini 4 Neon · High"
       }
     },
     {
@@ -31641,6 +32261,7 @@
       ],
       "p4Dispatch": {
         "role": "S5-B",
+        "lane": "Claude",
         "executor": "Claude Opus 5.6 · High"
       }
     },
@@ -31805,6 +32426,7 @@
       ],
       "p4Dispatch": {
         "role": "S6-A",
+        "lane": "Claude",
         "executor": "Claude Opus 5.6 · XHigh"
       }
     },
@@ -31977,6 +32599,7 @@
       ],
       "p4Dispatch": {
         "role": "S6-C",
+        "lane": "Claude",
         "executor": "Claude Opus 5.6 · High"
       }
     },
@@ -31985,14 +32608,15 @@
       "phase": "P4",
       "lane": "parallel-1",
       "wave": "P4-W3",
-      "state": "running",
+      "state": "merged",
       "title": "城市编译器加固与六城瓦片编译",
       "branch": "claude/p4-city-tiles-build-a20817",
       "base": "3db96243b0c75c6077820a03391a29a6ef776eed",
-      "declaredBase": null,
+      "declaredBase": "3db96243b0c75c6077820a03391a29a6ef776eed",
       "worktree": "E:/Workteree/SENKIRO/p4-city-tiles-build-a20817",
       "crew": [
-        "Claude"
+        "Claude",
+        "Gemini"
       ],
       "nextCrew": null,
       "relay": null,
@@ -32027,6 +32651,21 @@
           "packages": [
             "city-3d-compiler",
             "city-3d-core"
+          ]
+        },
+        {
+          "hash": "0663785d681c0008ba0d507b057accbf08fd5e93",
+          "parents": [
+            "0be377ac632619e62a816a7dafabd288eb76ed28",
+            "5d62ad84485e61a7d78745f34014abe59e02d844"
+          ],
+          "date": "2026-12-25T23:38:14+08:00",
+          "author": "Morii9961",
+          "subject": "Merge branch 'claude/p4-city-tiles-build-a20817' into integration/phase-4 (P4-S6-B1 6-city tiles + loop dry runs PASS)",
+          "kind": "unit",
+          "label": "京都、横滨、名古屋三城瓦片与全环干跑",
+          "packages": [
+            "city-3d-compiler"
           ]
         }
       ],
@@ -32142,6 +32781,45 @@
             "insertions": 160,
             "deletions": 0
           }
+        },
+        {
+          "hash": "319cd0f64de6f7afdcdfc5f660f53ab2e43122de",
+          "parents": [
+            "cb4a1585edb4ef1abb40df2fb9fb45ab9c727ab1"
+          ],
+          "date": "2026-12-25T08:01:09+08:00",
+          "author": "Morii9961",
+          "subject": "fix(city-3d-compiler): write open-water tiles as no data instead of failing",
+          "shortstat": {
+            "files": 8,
+            "insertions": 106,
+            "deletions": 16
+          }
+        },
+        {
+          "hash": "b4bf9599a56cdf1746a67a7cd0f9f4f1c2ce86c9",
+          "parents": [
+            "319cd0f64de6f7afdcdfc5f660f53ab2e43122de",
+            "0be377ac632619e62a816a7dafabd288eb76ed28"
+          ],
+          "date": "2026-12-25T23:23:13+08:00",
+          "author": "Morii9961",
+          "subject": "Merge branch 'integration/phase-4' into claude/p4-city-tiles-build-a20817",
+          "shortstat": null
+        },
+        {
+          "hash": "5d62ad84485e61a7d78745f34014abe59e02d844",
+          "parents": [
+            "b4bf9599a56cdf1746a67a7cd0f9f4f1c2ce86c9"
+          ],
+          "date": "2026-12-25T23:24:58+08:00",
+          "author": "Morii9961",
+          "subject": "docs(dispatch): finalize P4-S6-B1 report with 6-city verification and loop dry runs",
+          "shortstat": {
+            "files": 1,
+            "insertions": 78,
+            "deletions": 29
+          }
         }
       ],
       "signals": [],
@@ -32176,9 +32854,9 @@
         }
       ],
       "shortstat": {
-        "files": 39,
-        "insertions": 3240,
-        "deletions": 269
+        "files": 48,
+        "insertions": 3424,
+        "deletions": 314
       },
       "touched": [
         "city-3d-compiler",
@@ -32198,15 +32876,24 @@
           "path": "docs/dispatch/phase-4/board.json"
         },
         {
-          "text": "札幌、难波、梅田已编完并合入 04094cc；京都、横滨、名古屋待编，瓦片只放仓外",
+          "text": "六城走廊瓦片全部编完，山手线与大阪环状线全环已干跑；前三城 Claude，后三城 Gemini",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
-      "evidence": [],
+      "evidence": [
+        {
+          "path": "docs/dispatch/reports/p4-city-tiles-build.md",
+          "text": "| `pnpm check` | 0 | Biome 检查 1,574 文件无问题；Turbo typecheck 28/28 通过 |"
+        }
+      ],
       "links": [
         {
           "path": "docs/dispatch/phase-4/s6-b1-city-tiles.md",
           "label": "派单书"
+        },
+        {
+          "path": "docs/dispatch/reports/p4-city-tiles-build.md",
+          "label": "交接报告"
         },
         {
           "path": "docs/dispatch/phase-4/BOARD.md",
@@ -32219,7 +32906,8 @@
       ],
       "p4Dispatch": {
         "role": "S6-B1",
-        "executor": "Claude Opus 5.6 · High"
+        "lane": "Claude",
+        "executor": "Claude Opus 5.6 + Gemini 4 Neon · High"
       }
     },
     {
@@ -32227,20 +32915,52 @@
       "phase": "P4",
       "lane": "parallel-2",
       "wave": "P4-W3",
-      "state": "waiting",
+      "state": "running",
       "title": "重点城市实景接入：六城瓦片、地下站台、列车与案内板",
       "branch": "feat/p4-city-tiles",
-      "base": null,
+      "base": "95061a061040dac9e0807bc7f8dc8ae7bde6792c",
       "declaredBase": null,
       "worktree": "E:/Workteree/SENKIRO/p4-city-tiles",
-      "crew": [],
-      "nextCrew": "Claude",
+      "crew": [
+        "Gemini",
+        "Claude"
+      ],
+      "nextCrew": null,
       "relay": null,
-      "starts": null,
+      "starts": "95061a061040dac9e0807bc7f8dc8ae7bde6792c",
       "merges": [],
       "commits": [],
       "signals": [],
-      "milestones": [],
+      "milestones": [
+        {
+          "id": "M1",
+          "label": "地下站台连续曲线扫掠与 `p4-station-kit` 运行时装配器（`@senkiro/world-3d-runtime`）",
+          "path": "docs/dispatch/phase-4/s6-b-city-tiles.md",
+          "hashes": [],
+          "recorded": false
+        },
+        {
+          "id": "M2",
+          "label": "多城走廊包、仓外资源包与列车运行时加载（`@senkiro/world-3d-runtime` + `apps/web`）",
+          "path": "docs/dispatch/phase-4/s6-b-city-tiles.md",
+          "hashes": [],
+          "recorded": false
+        },
+        {
+          "id": "M3",
+          "label": "多城 3D 入口、六城 `HubWorldBridge` 互跳与 `WorldCockpit` 城市切换（`apps/web`）",
+          "path": "docs/dispatch/phase-4/s6-b-city-tiles.md",
+          "hashes": [],
+          "recorded": false
+        },
+        {
+          "id": "M4",
+          "label": "单元测试、真实浏览器多城截图审片与验收",
+          "path": "docs/dispatch/phase-4/s6-b-city-tiles.md",
+          "hashes": [],
+          "recorded": false
+        }
+      ],
       "shortstat": {
         "files": 0,
         "insertions": 0,
@@ -32249,7 +32969,9 @@
       "touched": [],
       "packages": [],
       "owned": [
-        "派单时确定"
+        "`packages/world-3d-runtime/{src,tests}/**`",
+        "`apps/web/src/{modules,features}/rail-3d/**`",
+        "`apps/web/tests/{rail-3d,world-3d}/**`"
       ],
       "phase0Details": [],
       "readOnly": [],
@@ -32259,12 +32981,16 @@
           "path": "docs/dispatch/phase-4/board.json"
         },
         {
-          "text": "瓦片编译拆到 S6-B1；地下站场用 S6-E 套件（README §7.2）；先读电子屏手册（README §7.5）；站台底座等 V3-W4 合流",
+          "text": "M1（地下站台运行时）由 Gemini 写成，310 条用例过、未在浏览器看过；M2–M4 由 Claude 接手",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
       "evidence": [],
       "links": [
+        {
+          "path": "docs/dispatch/phase-4/s6-b-city-tiles.md",
+          "label": "派单书"
+        },
         {
           "path": "docs/dispatch/phase-4/BOARD.md",
           "label": "Phase 4 看板"
@@ -32276,7 +33002,8 @@
       ],
       "p4Dispatch": {
         "role": "S6-B",
-        "executor": "Claude Opus 5.6 · High"
+        "lane": "Claude",
+        "executor": "Gemini 4 Neon + Claude Opus 5.6 · XHigh"
       }
     },
     {
@@ -32492,6 +33219,7 @@
       ],
       "p4Dispatch": {
         "role": "S6-D1",
+        "lane": "Claude",
         "executor": "Claude Opus 5.6 · High"
       }
     },
@@ -32679,6 +33407,7 @@
       ],
       "p4Dispatch": {
         "role": "S6-D2",
+        "lane": "Claude",
         "executor": "Claude Opus 5.6 · High"
       }
     },
@@ -32902,6 +33631,7 @@
       ],
       "p4Dispatch": {
         "role": "S6-D3",
+        "lane": "Claude",
         "executor": "Claude Opus 5.6 · XHigh"
       }
     },
@@ -32910,14 +33640,15 @@
       "phase": "P4",
       "lane": "parallel-3",
       "wave": "P4-W3",
-      "state": "running",
+      "state": "merged",
       "title": "十处枢纽接入网页，站内 3D 与实景站台互跳",
       "branch": "claude/p4-hubs-wiring-4e5756",
       "base": "da7881d03b8a1b9349e45b0a227d5c5522131e0e",
-      "declaredBase": null,
+      "declaredBase": "08c852834a83f45db9c2bfeef2c42679a86d9390",
       "worktree": "E:/Workteree/SENKIRO/p4-hubs-wiring-4e5756",
       "crew": [
-        "Claude"
+        "Claude",
+        "Gemini"
       ],
       "nextCrew": null,
       "relay": null,
@@ -32959,6 +33690,36 @@
             "data-stations",
             "route-engine",
             "station-3d"
+          ]
+        },
+        {
+          "hash": "10283e7865451b1d03c3fda4590d2d1f2c177acc",
+          "parents": [
+            "74dc5981735cb6f2e5c322a8f0d8ff3e376fc1b9",
+            "9c21b1575b5dd6b974e5549c7f42448fd40d6ca8"
+          ],
+          "date": "2026-12-25T23:17:45+08:00",
+          "author": "Morii9961",
+          "subject": "Merge branch 'claude/p4-hubs-wiring-4e5756' into integration/phase-4 (P4-S6-F M4 walk-path + shared-platform + report)",
+          "kind": "unit",
+          "label": "共用站台标注与报告",
+          "packages": [
+            "station-3d"
+          ]
+        },
+        {
+          "hash": "a755b0fc5f309f1dc772bf026d2dbcd36d9fd4e0",
+          "parents": [
+            "cc3cebefcc0f5633d02b08ca77f5f90e162aa85b",
+            "19e7b621f2ea2ae65622dec38294a064fffab270"
+          ],
+          "date": "2026-12-25T23:54:48+08:00",
+          "author": "Morii9961",
+          "subject": "Merge branch 'claude/p4-hubs-wiring-4e5756' into integration/phase-4 (P4-S6-F 13-hub world bridge + Win/Node24 Maglev mitigation PASS)",
+          "kind": "unit",
+          "label": "十三座枢纽与实景站台通用互跳",
+          "packages": [
+            "web"
           ]
         }
       ],
@@ -33149,6 +33910,84 @@
             "insertions": 37,
             "deletions": 2
           }
+        },
+        {
+          "hash": "63f6515398b15f6ed5f7004f511c536cf996196b",
+          "parents": [
+            "a7a749c3e11ee39494ff5fd7b1fda79e517ccfca"
+          ],
+          "date": "2026-12-25T08:01:06+08:00",
+          "author": "Morii9961",
+          "subject": "fix(P4-S6-F): draw the walk straight across halls cut up by lifts and stairs",
+          "shortstat": {
+            "files": 2,
+            "insertions": 105,
+            "deletions": 39
+          }
+        },
+        {
+          "hash": "425ffdda3cb919b82a7da39f65c7782bc4a3289f",
+          "parents": [
+            "63f6515398b15f6ed5f7004f511c536cf996196b"
+          ],
+          "date": "2026-12-25T08:04:33+08:00",
+          "author": "Morii9961",
+          "subject": "fix(P4-S6-F): name a company on a shared platform on its host station label",
+          "shortstat": {
+            "files": 3,
+            "insertions": 47,
+            "deletions": 2
+          }
+        },
+        {
+          "hash": "9eef3fafba893749992500d491494253aa1c621f",
+          "parents": [
+            "425ffdda3cb919b82a7da39f65c7782bc4a3289f",
+            "74dc5981735cb6f2e5c322a8f0d8ff3e376fc1b9"
+          ],
+          "date": "2026-12-25T08:04:33+08:00",
+          "author": "Morii9961",
+          "subject": "Merge branch 'integration/phase-4' into claude/p4-hubs-wiring-4e5756",
+          "shortstat": null
+        },
+        {
+          "hash": "9c21b1575b5dd6b974e5549c7f42448fd40d6ca8",
+          "parents": [
+            "9eef3fafba893749992500d491494253aa1c621f"
+          ],
+          "date": "2026-12-25T12:43:31+08:00",
+          "author": "Morii9961",
+          "subject": "docs(P4-S6-F): report the hubs wiring",
+          "shortstat": {
+            "files": 1,
+            "insertions": 136,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "05a9181b80dc44f1886862485548626866cde84e",
+          "parents": [
+            "9c21b1575b5dd6b974e5549c7f42448fd40d6ca8",
+            "0be377ac632619e62a816a7dafabd288eb76ed28"
+          ],
+          "date": "2026-12-25T23:21:15+08:00",
+          "author": "Morii9961",
+          "subject": "Merge branch 'integration/phase-4' into claude/p4-hubs-wiring-4e5756",
+          "shortstat": null
+        },
+        {
+          "hash": "19e7b621f2ea2ae65622dec38294a064fffab270",
+          "parents": [
+            "05a9181b80dc44f1886862485548626866cde84e"
+          ],
+          "date": "2026-12-25T23:49:00+08:00",
+          "author": "Morii9961",
+          "subject": "feat(P4-S6-F): add data-driven hub world bridge and diagnose assets-plugin crash",
+          "shortstat": {
+            "files": 13,
+            "insertions": 535,
+            "deletions": 174
+          }
         }
       ],
       "signals": [],
@@ -33158,7 +33997,9 @@
           "label": "契约与寻路规则**：可选字段、枢纽登记、第三家付费区规则；现有三座枢纽的寻路结果先不变，提交后合入一次；随后单独一笔提交，把三座也换成 §2 第 3 条的规则。",
           "path": "docs/dispatch/phase-4/s6-f-hubs-wiring.md",
           "hashes": [
-            "360f35e783bc52946180db22e0fa7d7b1c239d0f"
+            "360f35e783bc52946180db22e0fa7d7b1c239d0f",
+            "50667aeb8cf9a3b9865c2a62690571595fa97465",
+            "d0ad7d61a36977e1f88e1dd86c1b49030247669c"
           ],
           "recorded": true
         },
@@ -33175,21 +34016,28 @@
           "id": "M3",
           "label": "互跳与同步**：品川与池袋换乘类型、打开即同步；V3-W4 合流后做通用跳转组件。",
           "path": "docs/dispatch/phase-4/s6-f-hubs-wiring.md",
-          "hashes": [],
-          "recorded": false
+          "hashes": [
+            "6cbbc6b9c46b19e3b65313e68cb430511c2091b0",
+            "2ad2bb98947f0bc33f1eeaa0ac829ffe114c7ad5"
+          ],
+          "recorded": true
         },
         {
           "id": "M4",
           "label": "验收**：每座枢纽打开、寻路、只走电梯、刷新、后退的 Playwright 用例；桌面与手机、浅色与深色截图逐张看过。",
           "path": "docs/dispatch/phase-4/s6-f-hubs-wiring.md",
-          "hashes": [],
-          "recorded": false
+          "hashes": [
+            "844db24b56b04a4f1164396b58eacae63898dae1",
+            "63f6515398b15f6ed5f7004f511c536cf996196b",
+            "425ffdda3cb919b82a7da39f65c7782bc4a3289f"
+          ],
+          "recorded": true
         }
       ],
       "shortstat": {
-        "files": 140,
-        "insertions": 10060,
-        "deletions": 709
+        "files": 159,
+        "insertions": 10883,
+        "deletions": 924
       },
       "touched": [
         "web",
@@ -33217,15 +34065,48 @@
           "path": "docs/dispatch/phase-4/board.json"
         },
         {
-          "text": "前两批已合入 ee1ab3c、b2a0ea0；通用跳转组件等 V3-W4 合流后再改；报告未写",
+          "text": "十三座枢纽通用互跳；入口首包 187 KiB；关闭按钮被遮挡由 P4-FIX1 修",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
-      "evidence": [],
+      "evidence": [
+        {
+          "path": "docs/dispatch/reports/p4-hubs-wiring.md",
+          "text": "| `pnpm --filter @senkiro/web fonts:check` | 0 | 9 个子集，2484 个汉字 100% 覆盖 |"
+        },
+        {
+          "path": "docs/dispatch/reports/p4-hubs-wiring.md",
+          "text": "| `pnpm check` | 0 | Biome 1575 个文件通过 + 28/28 包 typecheck 通过 |"
+        },
+        {
+          "path": "docs/dispatch/reports/p4-hubs-wiring.md",
+          "text": "| `pnpm build` | 0 | 入口首包 193.04 kB（约 188.5 KiB）gzip |"
+        },
+        {
+          "path": "docs/dispatch/reports/p4-hubs-wiring.md",
+          "text": "**受控对照实验矩阵**（每次崩溃均精准停在 `Tests 1 passed (4)`，即第 2 个用例 `277` 次连续 HTTP `HEAD` + `statSync` 中途）："
+        },
+        {
+          "path": "docs/dispatch/reports/p4-hubs-wiring.md",
+          "text": "| 独立 Node.js `v24.15.0`（无 Vitest，40 轮 × 277 次 `fetch HEAD` = 11,080 次） | 0/40 | 需 Vitest worker 环境组合触发 |"
+        },
+        {
+          "path": "docs/dispatch/reports/p4-hubs-wiring.md",
+          "text": "| `execArgv: ['--jitless']` | 15/15 | Vitest worker 在 `--jitless` 下不兼容 |"
+        },
+        {
+          "path": "docs/dispatch/reports/p4-hubs-wiring.md",
+          "text": "| `execArgv: ['--no-maglev']`（已验证传入 `process.execArgv`） | **1/45（2.2%）**（`0/15` + `1/30`） | 崩溃率下降约 10 倍，但未完全归零 |"
+        }
+      ],
       "links": [
         {
           "path": "docs/dispatch/phase-4/s6-f-hubs-wiring.md",
           "label": "派单书"
+        },
+        {
+          "path": "docs/dispatch/reports/p4-hubs-wiring.md",
+          "label": "交接报告"
         },
         {
           "path": "docs/dispatch/phase-4/BOARD.md",
@@ -33238,7 +34119,8 @@
       ],
       "p4Dispatch": {
         "role": "S6-F",
-        "executor": "Claude Opus 5.6 · High"
+        "lane": "Claude",
+        "executor": "Claude Opus 5.6 + Gemini 4 Neon · High"
       }
     },
     {
@@ -33246,14 +34128,15 @@
       "phase": "P4",
       "lane": "parallel-4",
       "wave": "P4-W3",
-      "state": "running",
+      "state": "merged",
       "title": "日本地下站台通用高精套件",
       "branch": "claude/p4-underground-platform-f5eb1d",
       "base": "da7881d03b8a1b9349e45b0a227d5c5522131e0e",
-      "declaredBase": null,
+      "declaredBase": "f1a328210bbc3ece5c980ac23cf11937517e9032",
       "worktree": "E:/Workteree/SENKIRO/p4-underground-platform-f5eb1d",
       "crew": [
-        "Claude"
+        "Claude",
+        "Gemini"
       ],
       "nextCrew": null,
       "relay": null,
@@ -33272,6 +34155,21 @@
           "label": "站台套件包契约、三十张实拍与尺寸依据",
           "packages": [
             "contracts"
+          ]
+        },
+        {
+          "hash": "d317dd528e972164ad0096a2afa3a25fb1e5dcc0",
+          "parents": [
+            "7ac3ee2d84a3b7c04fc3e83f5a2741517093d162",
+            "dc46c001bc58658b92bad7a7af3585fa09ad4caa"
+          ],
+          "date": "2026-12-26T00:04:14+08:00",
+          "author": "Morii9961",
+          "subject": "Merge branch 'claude/p4-underground-platform-f5eb1d' into integration/phase-4 (P4-S6-E 21-piece underground platform kit M1-M4 PASS)",
+          "kind": "unit",
+          "label": "21 件地下站台模组出包",
+          "packages": [
+            "rail-3d-assets"
           ]
         }
       ],
@@ -33314,6 +34212,123 @@
             "insertions": 45,
             "deletions": 17
           }
+        },
+        {
+          "hash": "ebbd52a9ea900bcbbe6f3e1718e831e890f9f72d",
+          "parents": [
+            "944cbc8548c2f197f233c158ac3a10e9216870eb"
+          ],
+          "date": "2026-12-24T21:53:43+08:00",
+          "author": "Morii9961",
+          "subject": "feat(rail-3d-assets): model the underground island platform, columns and tunnels",
+          "shortstat": {
+            "files": 9,
+            "insertions": 1940,
+            "deletions": 1
+          }
+        },
+        {
+          "hash": "e1235e90ede5a7c1262ae03079015a6fb995ddb5",
+          "parents": [
+            "ebbd52a9ea900bcbbe6f3e1718e831e890f9f72d"
+          ],
+          "date": "2026-12-25T07:42:40+08:00",
+          "author": "Morii9961",
+          "subject": "feat(rail-3d-assets): add stairs, lift, screen doors, the side platform and the kit manifest",
+          "shortstat": {
+            "files": 14,
+            "insertions": 3272,
+            "deletions": 20
+          }
+        },
+        {
+          "hash": "23a20548421526bec3b02993c854d13d27879a37",
+          "parents": [
+            "e1235e90ede5a7c1262ae03079015a6fb995ddb5",
+            "b0ab754ee0e8442eeef4b18f5b2ef36d2ab69a98"
+          ],
+          "date": "2026-12-25T07:42:40+08:00",
+          "author": "Morii9961",
+          "subject": "Merge branch 'integration/phase-4' into claude/p4-underground-platform-f5eb1d",
+          "shortstat": null
+        },
+        {
+          "hash": "95f00d71acc216b62827fa3fa2300aeccf8cb0a7",
+          "parents": [
+            "23a20548421526bec3b02993c854d13d27879a37"
+          ],
+          "date": "2026-12-25T07:47:08+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): cite readable sources and record the checks of the underground kit",
+          "shortstat": {
+            "files": 2,
+            "insertions": 87,
+            "deletions": 9
+          }
+        },
+        {
+          "hash": "5e76359fb419003a4f33fc05053e0f7346f55b7b",
+          "parents": [
+            "95f00d71acc216b62827fa3fa2300aeccf8cb0a7"
+          ],
+          "date": "2026-12-25T07:47:57+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): record the first check of the underground sections against the sweep",
+          "shortstat": {
+            "files": 1,
+            "insertions": 8,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "f81796bf86940fb3958842dab11d78a7428f0e29",
+          "parents": [
+            "5e76359fb419003a4f33fc05053e0f7346f55b7b",
+            "0be377ac632619e62a816a7dafabd288eb76ed28"
+          ],
+          "date": "2026-12-25T23:21:35+08:00",
+          "author": "Morii9961",
+          "subject": "Merge branch 'integration/phase-4' into claude/p4-underground-platform-f5eb1d",
+          "shortstat": null
+        },
+        {
+          "hash": "65d41dda22f972070b2ee82b406e0a9d7d2b1a42",
+          "parents": [
+            "f81796bf86940fb3958842dab11d78a7428f0e29"
+          ],
+          "date": "2026-12-25T23:25:57+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): verify underground sections against V3-W4 sweep and document P4-S6-B wiring",
+          "shortstat": {
+            "files": 1,
+            "insertions": 20,
+            "deletions": 7
+          }
+        },
+        {
+          "hash": "f1a328210bbc3ece5c980ac23cf11937517e9032",
+          "parents": [
+            "65d41dda22f972070b2ee82b406e0a9d7d2b1a42",
+            "cc3cebefcc0f5633d02b08ca77f5f90e162aa85b"
+          ],
+          "date": "2026-12-25T23:47:09+08:00",
+          "author": "Morii9961",
+          "subject": "Merge branch 'integration/phase-4' into claude/p4-underground-platform-f5eb1d",
+          "shortstat": null
+        },
+        {
+          "hash": "dc46c001bc58658b92bad7a7af3585fa09ad4caa",
+          "parents": [
+            "f1a328210bbc3ece5c980ac23cf11937517e9032"
+          ],
+          "date": "2026-12-25T23:59:10+08:00",
+          "author": "Morii9961",
+          "subject": "assets(rail-3d): export P4-S6-E underground platform kit M4 pack (2026.12.25-1)",
+          "shortstat": {
+            "files": 2,
+            "insertions": 73,
+            "deletions": 46
+          }
         }
       ],
       "signals": [],
@@ -33343,17 +34358,20 @@
           "id": "M4",
           "label": "出包**（V3-W4 合流后，先按它的扫掠接口核对轮廓格式）：清单、测试、审计与整站审片图。",
           "path": "docs/dispatch/phase-4/s6-e-underground-platform.md",
-          "hashes": [],
-          "recorded": false
+          "hashes": [
+            "dc46c001bc58658b92bad7a7af3585fa09ad4caa"
+          ],
+          "recorded": true
         }
       ],
       "shortstat": {
-        "files": 4,
-        "insertions": 155,
-        "deletions": 18
+        "files": 33,
+        "insertions": 5555,
+        "deletions": 101
       },
       "touched": [
-        "contracts"
+        "contracts",
+        "rail-3d-assets"
       ],
       "packages": [],
       "owned": [
@@ -33370,15 +34388,32 @@
           "path": "docs/dispatch/phase-4/board.json"
         },
         {
-          "text": "第一阶段已合入 5e61635；地坪、边沿、盲道与隧道壁要能沿曲线连续扫掠；出包前按 V3-W4 的接口核对",
+          "text": "21 件地下站台模组与 99 条扫掠截面已出包",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
-      "evidence": [],
+      "evidence": [
+        {
+          "path": "docs/dispatch/reports/p4-underground-platform.md",
+          "text": "| Khronos `gltf-validator` | `gltf-validator@2.0.0-dev.3.10` 逐件校验 `E:\\Workteree\\SENKIRO-packs\\p4-station-kit\\underground\\2026.12.25-1\\jp-ug-*.glb` | **21/21 全部 0 错误、0 警告**（共 588 条信息项，Draco 几何另由 Blender 回读验证） |"
+        },
+        {
+          "path": "docs/dispatch/reports/p4-underground-platform.md",
+          "text": "| `$env:SENKIRO_PACKS_DIR='E:\\Workteree\\SENKIRO-packs'; pnpm --filter @senkiro/rail-3d-assets test -- --maxWorkers=2` | `0` | 13 个测试文件 / 167 条用例全部通过（含 `p4-underground-platform.test.ts` 14/14 实跑无跳过） |"
+        },
+        {
+          "path": "docs/dispatch/reports/p4-underground-platform.md",
+          "text": "| `pnpm check` | `0` | Biome 检查 1,594 文件 0 错 0 警；`turbo run typecheck` 28/28 包通过 |"
+        }
+      ],
       "links": [
         {
           "path": "docs/dispatch/phase-4/s6-e-underground-platform.md",
           "label": "派单书"
+        },
+        {
+          "path": "docs/dispatch/reports/p4-underground-platform.md",
+          "label": "交接报告"
         },
         {
           "path": "docs/dispatch/phase-4/BOARD.md",
@@ -33391,7 +34426,8 @@
       ],
       "p4Dispatch": {
         "role": "S6-E",
-        "executor": "Claude Opus 5.6 · High"
+        "lane": "Claude",
+        "executor": "Claude Opus 5.6 + Gemini 4 Neon · High"
       }
     },
     {
@@ -33399,14 +34435,15 @@
       "phase": "P4",
       "lane": "parallel-5",
       "wave": "P4-W2",
-      "state": "running",
+      "state": "merged",
       "title": "E233-0 与阪急 9300 两类标杆车",
       "branch": "claude/p4-fleet-batch-1-744626",
       "base": "e74c274521996ca5e5fc8d8e97b82d7fe3622b54",
-      "declaredBase": null,
+      "declaredBase": "e74c274521996ca5e5fc8d8e97b82d7fe3622b54",
       "worktree": "E:/Workteree/SENKIRO/p4-fleet-batch-1-744626",
       "crew": [
-        "Claude"
+        "Claude",
+        "Gemini"
       ],
       "nextCrew": null,
       "relay": null,
@@ -33438,6 +34475,21 @@
           "subject": "Merge P4-S5-C M4 (Hankyu 9300 pack and painted-train template) into integration/phase-4",
           "kind": "unit",
           "label": "阪急 9300 五件车模与涂装车模板",
+          "packages": [
+            "rail-3d-assets"
+          ]
+        },
+        {
+          "hash": "13e83227b0689067f24d8dc390da7e2a64c81135",
+          "parents": [
+            "a755b0fc5f309f1dc772bf026d2dbcd36d9fd4e0",
+            "481d198c32c75e2a0b67f25f3fe987c39f1cb765"
+          ],
+          "date": "2026-12-25T23:54:49+08:00",
+          "author": "Morii9961",
+          "subject": "Merge branch 'claude/p4-fleet-batch-1-744626' into integration/phase-4 (P4-S5-C E233-0 + Hankyu 9300 2026.12.25-1 PASS)",
+          "kind": "unit",
+          "label": "E233-0 灯组返工与阪急 9300 侧面屏比例",
           "packages": [
             "rail-3d-assets"
           ]
@@ -33666,6 +34718,81 @@
           "author": "Morii9961",
           "subject": "Merge branch 'integration/phase-4' into claude/p4-fleet-batch-1-744626",
           "shortstat": null
+        },
+        {
+          "hash": "d294e4f1a87bb9b5df1a8cdc15a939890eadd695",
+          "parents": [
+            "c9b2682547b774890f05146c545798f4eed50f47",
+            "b0ab754ee0e8442eeef4b18f5b2ef36d2ab69a98"
+          ],
+          "date": "2026-12-25T07:42:18+08:00",
+          "author": "Morii9961",
+          "subject": "Merge branch 'integration/phase-4' into claude/p4-fleet-batch-1-744626",
+          "shortstat": null
+        },
+        {
+          "hash": "3852a8bf29a125a8d2460aef2ddc951de255ef47",
+          "parents": [
+            "d294e4f1a87bb9b5df1a8cdc15a939890eadd695"
+          ],
+          "date": "2026-12-25T12:42:04+08:00",
+          "author": "Morii9961",
+          "subject": "wip(p4-fleet): round lamps of the E233-0, measured sign sizes of both trains",
+          "shortstat": {
+            "files": 5,
+            "insertions": 297,
+            "deletions": 126
+          }
+        },
+        {
+          "hash": "8b836d5c3db512e690d211fec2f66ab56d4a17c6",
+          "parents": [
+            "3852a8bf29a125a8d2460aef2ddc951de255ef47",
+            "74dc5981735cb6f2e5c322a8f0d8ff3e376fc1b9"
+          ],
+          "date": "2026-12-25T12:42:05+08:00",
+          "author": "Morii9961",
+          "subject": "Merge branch 'integration/phase-4' into claude/p4-fleet-batch-1-744626",
+          "shortstat": null
+        },
+        {
+          "hash": "0c69aeef5a04786c13f29a576ce446abfaae09fe",
+          "parents": [
+            "8b836d5c3db512e690d211fec2f66ab56d4a17c6",
+            "0be377ac632619e62a816a7dafabd288eb76ed28"
+          ],
+          "date": "2026-12-25T23:21:31+08:00",
+          "author": "Morii9961",
+          "subject": "Merge branch 'integration/phase-4' into claude/p4-fleet-batch-1-744626",
+          "shortstat": null
+        },
+        {
+          "hash": "718b815ee98204efb67ef1832533d09bcb76cde7",
+          "parents": [
+            "0c69aeef5a04786c13f29a576ce446abfaae09fe"
+          ],
+          "date": "2026-12-25T23:45:40+08:00",
+          "author": "Morii9961",
+          "subject": "feat(p4-fleet): wrap up E233-0 round lamps, spare panto, car 12 rear lead and bezel-crop margin",
+          "shortstat": {
+            "files": 6,
+            "insertions": 4257,
+            "deletions": 15
+          }
+        },
+        {
+          "hash": "481d198c32c75e2a0b67f25f3fe987c39f1cb765",
+          "parents": [
+            "718b815ee98204efb67ef1832533d09bcb76cde7"
+          ],
+          "date": "2026-12-25T23:48:46+08:00",
+          "author": "Morii9961",
+          "subject": "chore(p4-fleet): pack e233-0 and hankyu-9300 2026.12.25-1, update manifest and report",
+          "shortstat": {
+            "files": 3,
+            "insertions": 618,
+            "deletions": 1979
+          }
         }
       ],
       "signals": [],
@@ -33682,7 +34809,7 @@
           "label": "E233-0 绿色车、屏幕、整套审片",
           "path": "docs/dispatch/phase-4/s5-c-fleet-batch-1.md",
           "hashes": [],
-          "recorded": false
+          "recorded": true
         },
         {
           "id": "M3",
@@ -33696,13 +34823,13 @@
           "label": "阪急 9300 内装、屏幕、整套审片，两款打包",
           "path": "docs/dispatch/phase-4/s5-c-fleet-batch-1.md",
           "hashes": [],
-          "recorded": false
+          "recorded": true
         }
       ],
       "shortstat": {
-        "files": 69,
-        "insertions": 30481,
-        "deletions": 1872
+        "files": 83,
+        "insertions": 35653,
+        "deletions": 3992
       },
       "touched": [
         "rail-3d-assets"
@@ -33723,15 +34850,36 @@
           "path": "docs/dispatch/phase-4/board.json"
         },
         {
-          "text": "E233-0 已合入 f038945，阪急 9300 已合入 c179f66；E233-0 灯组与实拍不符，返工中，并补 2 号车备用受电弓与 12 号车车底",
+          "text": "E233-0 圆灯组返工、备用弓与 12 号车车底；阪急 9300 侧面屏比例；两款均为 2026.12.25-1",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
-      "evidence": [],
+      "evidence": [
+        {
+          "path": "docs/dispatch/reports/p4-fleet-batch-1.md",
+          "text": "| `pnpm check` | 0 | 27/27 个任务，无缓存 |"
+        },
+        {
+          "path": "docs/dispatch/reports/p4-fleet-batch-1.md",
+          "text": "| `pnpm check` | 0 | 28/28 个任务 |"
+        },
+        {
+          "path": "docs/dispatch/reports/p4-fleet-batch-1.md",
+          "text": "| M2，E233-0 | `f038945` | `pnpm check` 0（27/27）；`pnpm build` 0（27/27）；`pnpm test` 见下 |"
+        },
+        {
+          "path": "docs/dispatch/reports/p4-fleet-batch-1.md",
+          "text": "| `pnpm check`（首次因 `e233-0/spec.json` 新增两节换行格式退出 1，Biome 格式化后重跑） | 0 | 1,574 个文件，0 错 0 警；typecheck 28/28 个任务（11 cached） |"
+        }
+      ],
       "links": [
         {
           "path": "docs/dispatch/phase-4/s5-c-fleet-batch-1.md",
           "label": "派单书"
+        },
+        {
+          "path": "docs/dispatch/reports/p4-fleet-batch-1.md",
+          "label": "交接报告"
         },
         {
           "path": "docs/dispatch/phase-4/BOARD.md",
@@ -33744,7 +34892,8 @@
       ],
       "p4Dispatch": {
         "role": "S5-C",
-        "executor": "Claude Opus 5.6 · XHigh"
+        "lane": "Claude",
+        "executor": "Claude Opus 5.6 + Gemini 4 Neon · XHigh"
       }
     },
     {
@@ -34064,6 +35213,7 @@
       ],
       "p4Dispatch": {
         "role": "S4",
+        "lane": "Claude",
         "executor": "Claude Opus 5.6 · High"
       }
     },
@@ -34072,22 +35222,49 @@
       "phase": "P4",
       "lane": "parallel-5",
       "wave": "P4-W3",
-      "state": "running",
+      "state": "waiting",
       "title": "N700S",
-      "branch": "claude/p4-fleet-n700s-48fa45",
-      "base": "b0ab754ee0e8442eeef4b18f5b2ef36d2ab69a98",
+      "branch": "cx/p4-n700s",
+      "base": "974c6d3adaf42693c6547ec49c22ef912fa2c12d",
       "declaredBase": null,
-      "worktree": "E:/Workteree/SENKIRO/p4-fleet-n700s-48fa45",
-      "crew": [
-        "Claude"
-      ],
-      "nextCrew": null,
+      "worktree": "E:/Workteree/SENKIRO/cx-n700s",
+      "crew": [],
+      "nextCrew": "Codex",
       "relay": null,
-      "starts": "b0ab754ee0e8442eeef4b18f5b2ef36d2ab69a98",
+      "starts": "974c6d3adaf42693c6547ec49c22ef912fa2c12d",
       "merges": [],
       "commits": [],
       "signals": [],
-      "milestones": [],
+      "milestones": [
+        {
+          "id": "M1",
+          "label": "车头**：重做曲面，出正前、正侧、斜 45°、俯视和条纹反射五张，与同机位实拍逐条对照。鼻长、座舱位置等没有来源的尺寸，按照片推算并写算法。做完把代表图路径写进 `STATUS.md` 请 Morii 过目，**不停下等**，接着做 M2。",
+          "path": "docs/dispatch/phase-4/s5-e-codex-heavy.md",
+          "hashes": [],
+          "recorded": false
+        },
+        {
+          "id": "M2",
+          "label": "编成**：两端先头车、普通车、绿色车、受电弓车、11 号车；转向架、裙板、外风挡、受电弓与遮音板。",
+          "path": "docs/dispatch/phase-4/s5-e-codex-heavy.md",
+          "hashes": [],
+          "recorded": false
+        },
+        {
+          "id": "M3",
+          "label": "室内与屏幕**：座席、行李架、通过台、`displays.json`（默认列车见补充资料 §1.6）。",
+          "path": "docs/dispatch/phase-4/s5-e-codex-heavy.md",
+          "hashes": [],
+          "recorded": false
+        },
+        {
+          "id": "M4",
+          "label": "出包**：`2026.12.27-1`，清单写进 `p4-fleet-cx.ts`，审计、校验、报告。",
+          "path": "docs/dispatch/phase-4/s5-e-codex-heavy.md",
+          "hashes": [],
+          "recorded": false
+        }
+      ],
       "shortstat": {
         "files": 0,
         "insertions": 0,
@@ -34097,9 +35274,7 @@
       "packages": [],
       "owned": [
         "`packages/rail-3d-assets/blender-src/p4-fleet/n700s/**`",
-        "`packages/rail-3d-assets/blender-src/p4-fleet/common/**`",
-        "`packages/rail-3d-assets/src/manifests/p4-fleet.ts`",
-        "`packages/rail-3d-assets/tests/p4-fleet*.test.ts`"
+        "`packages/rail-3d-assets/src/manifests/p4-fleet-cx.ts`"
       ],
       "phase0Details": [],
       "readOnly": [],
@@ -34109,14 +35284,14 @@
           "path": "docs/dispatch/phase-4/board.json"
         },
         {
-          "text": "自由曲面车头，第一台新干线；车头四角度先给 Morii 过目",
+          "text": "首个里程碑 974c6d3 已保存；车头收成针尖，移交 Codex 重做",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
       "evidence": [],
       "links": [
         {
-          "path": "docs/dispatch/phase-4/s5-c2-c3-fleet-batch-2.md",
+          "path": "docs/dispatch/phase-4/s5-e-codex-heavy.md",
           "label": "派单书"
         },
         {
@@ -34130,7 +35305,8 @@
       ],
       "p4Dispatch": {
         "role": "S5-C2",
-        "executor": "Claude Opus 5.6 · XHigh"
+        "lane": "Codex",
+        "executor": "Gemini 4 Neon + Codex GPT-6.3 Astra · XHigh"
       }
     },
     {
@@ -34141,15 +35317,16 @@
       "state": "running",
       "title": "225 系 100 番台与 E259",
       "branch": "claude/p4-fleet-batch-2-aefb12",
-      "base": "b0ab754ee0e8442eeef4b18f5b2ef36d2ab69a98",
+      "base": "658ea716017e7cb6fbe6829d5fbb50e6367b8780",
       "declaredBase": null,
       "worktree": "E:/Workteree/SENKIRO/p4-fleet-batch-2-aefb12",
       "crew": [
+        "Gemini",
         "Claude"
       ],
       "nextCrew": null,
       "relay": null,
-      "starts": "b0ab754ee0e8442eeef4b18f5b2ef36d2ab69a98",
+      "starts": "658ea716017e7cb6fbe6829d5fbb50e6367b8780",
       "merges": [],
       "commits": [],
       "signals": [],
@@ -34176,7 +35353,7 @@
           "path": "docs/dispatch/phase-4/board.json"
         },
         {
-          "text": "225 系做完先合入一次；与 S5-C2 并行，common/ 按派单书 §4 错开",
+          "text": "225 系半成品 658ea71 已保存，14 条用例未过；先修清漆检查单独合入，再做 E259",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
@@ -34197,7 +35374,8 @@
       ],
       "p4Dispatch": {
         "role": "S5-C3",
-        "executor": "Claude Opus 5.6 · High"
+        "lane": "Claude",
+        "executor": "Gemini 4 Neon + Claude Opus 5.6 · High"
       }
     },
     {
@@ -34205,14 +35383,15 @@
       "phase": "P4",
       "lane": "parallel-7",
       "wave": "P4-W3",
-      "state": "running",
+      "state": "merged",
       "title": "各社风格的三段式站台案内板与动态设施",
       "branch": "claude/p4-station-systems-d71d48",
       "base": "da7881d03b8a1b9349e45b0a227d5c5522131e0e",
       "declaredBase": null,
       "worktree": "E:/Workteree/SENKIRO/p4-station-systems-d71d48",
       "crew": [
-        "Claude"
+        "Claude",
+        "Gemini"
       ],
       "nextCrew": null,
       "relay": null,
@@ -34232,6 +35411,21 @@
           "packages": [
             "world-3d-runtime"
           ]
+        },
+        {
+          "hash": "8ca81b76fc73fd7546900ce26e58add348899d73",
+          "parents": [
+            "0663785d681c0008ba0d507b057accbf08fd5e93",
+            "e08b5e08e04f08f82fbc50cf4e9683621d6d175f"
+          ],
+          "date": "2026-12-25T23:38:15+08:00",
+          "author": "Morii9961",
+          "subject": "Merge branch 'claude/p4-station-systems-d71d48' into integration/phase-4 (P4-S7 17-operator boards/signage + JR East migration PASS)",
+          "kind": "unit",
+          "label": "其余发车标、站名标、导视牌与动态设施",
+          "packages": [
+            "world-3d-runtime"
+          ]
         }
       ],
       "commits": [
@@ -34247,6 +35441,123 @@
             "files": 15,
             "insertions": 2299,
             "deletions": 0
+          }
+        },
+        {
+          "hash": "5ef39c1f5b539a963ca5cbf4dfe56a44209db693",
+          "parents": [
+            "68bb2d900953324ec6a2fd5680e068d5ed727a35"
+          ],
+          "date": "2026-12-24T22:01:08+08:00",
+          "author": "Morii9961",
+          "subject": "feat(world-3d-runtime): add the Osaka Metro board and sixteen operators' name signs",
+          "shortstat": {
+            "files": 14,
+            "insertions": 1695,
+            "deletions": 99
+          }
+        },
+        {
+          "hash": "d5cf9e80acea2d881e856c19d3244cfeca98aefb",
+          "parents": [
+            "5ef39c1f5b539a963ca5cbf4dfe56a44209db693"
+          ],
+          "date": "2026-12-25T07:44:08+08:00",
+          "author": "Morii9961",
+          "subject": "feat(world-3d-runtime): add departure boards of seven more operators",
+          "shortstat": {
+            "files": 16,
+            "insertions": 1482,
+            "deletions": 124
+          }
+        },
+        {
+          "hash": "5be138ffd388c5824f82e5760c510bd9cf4945c2",
+          "parents": [
+            "d5cf9e80acea2d881e856c19d3244cfeca98aefb"
+          ],
+          "date": "2026-12-25T07:51:41+08:00",
+          "author": "Morii9961",
+          "subject": "feat(world-3d-runtime): bring three layouts up to photographs of 2025 and 2026",
+          "shortstat": {
+            "files": 9,
+            "insertions": 397,
+            "deletions": 84
+          }
+        },
+        {
+          "hash": "5b90a0174ae8695bcf11c07af7332cce61745662",
+          "parents": [
+            "5be138ffd388c5824f82e5760c510bd9cf4945c2"
+          ],
+          "date": "2026-12-25T07:53:08+08:00",
+          "author": "Morii9961",
+          "subject": "feat(world-3d-runtime): add Chinese and Korean names to the Meitetsu name sign",
+          "shortstat": {
+            "files": 2,
+            "insertions": 18,
+            "deletions": 8
+          }
+        },
+        {
+          "hash": "2116d0092e71395689b1106f2c96057489439f3d",
+          "parents": [
+            "5b90a0174ae8695bcf11c07af7332cce61745662"
+          ],
+          "date": "2026-12-25T07:57:10+08:00",
+          "author": "Morii9961",
+          "subject": "docs(dispatch): report the P4-S7 boards and name signs with their photographs",
+          "shortstat": {
+            "files": 1,
+            "insertions": 277,
+            "deletions": 0
+          }
+        },
+        {
+          "hash": "1bfbf2bfa3cba1acbaec5ef7f1d80f5d9e6e21d4",
+          "parents": [
+            "2116d0092e71395689b1106f2c96057489439f3d",
+            "9a6a15cb33a0322739a73c2c19a3f87570b28ef2"
+          ],
+          "date": "2026-12-25T07:57:11+08:00",
+          "author": "Morii9961",
+          "subject": "Merge integration/phase-4 into P4-S7",
+          "shortstat": null
+        },
+        {
+          "hash": "05813e920833ac6aab852fd2364c83e507088c47",
+          "parents": [
+            "1bfbf2bfa3cba1acbaec5ef7f1d80f5d9e6e21d4",
+            "74dc5981735cb6f2e5c322a8f0d8ff3e376fc1b9"
+          ],
+          "date": "2026-12-25T12:43:12+08:00",
+          "author": "Morii9961",
+          "subject": "Merge integration/phase-4 into P4-S7",
+          "shortstat": null
+        },
+        {
+          "hash": "83bf0c8695af90b69ce58d80ac2e095ee4ba3664",
+          "parents": [
+            "05813e920833ac6aab852fd2364c83e507088c47",
+            "0be377ac632619e62a816a7dafabd288eb76ed28"
+          ],
+          "date": "2026-12-25T23:21:22+08:00",
+          "author": "Morii9961",
+          "subject": "Merge branch 'integration/phase-4' into claude/p4-station-systems-d71d48",
+          "shortstat": null
+        },
+        {
+          "hash": "e08b5e08e04f08f82fbc50cf4e9683621d6d175f",
+          "parents": [
+            "83bf0c8695af90b69ce58d80ac2e095ee4ba3664"
+          ],
+          "date": "2026-12-25T23:35:10+08:00",
+          "author": "Morii9961",
+          "subject": "feat(world-3d-runtime): complete P4-S7 guide signs, dynamic facilities, and JR East migration",
+          "shortstat": {
+            "files": 21,
+            "insertions": 4100,
+            "deletions": 791
           }
         }
       ],
@@ -34282,9 +35593,9 @@
         }
       ],
       "shortstat": {
-        "files": 15,
-        "insertions": 2299,
-        "deletions": 0
+        "files": 78,
+        "insertions": 10268,
+        "deletions": 1106
       },
       "touched": [
         "world-3d-runtime"
@@ -34304,15 +35615,24 @@
           "path": "docs/dispatch/phase-4/board.json"
         },
         {
-          "text": "第一阶段已合入 5439d11，待补报告与实拍出处；V3-W4 合流前只新增 src/boards；增加悬吊导视牌与五家公司；JR 东日本搬迁放最后",
+          "text": "12 种发车标、17 种站名标、16 种导视牌、动态设施接口",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
-      "evidence": [],
+      "evidence": [
+        {
+          "path": "docs/dispatch/reports/p4-station-systems.md",
+          "text": "| `pnpm check` | `biome check --error-on-warnings .`（1592 文件）+ `turbo run typecheck`（28/28 包）通过 | `0` |"
+        }
+      ],
       "links": [
         {
           "path": "docs/dispatch/phase-4/s7-station-systems.md",
           "label": "派单书"
+        },
+        {
+          "path": "docs/dispatch/reports/p4-station-systems.md",
+          "label": "交接报告"
         },
         {
           "path": "docs/dispatch/phase-4/BOARD.md",
@@ -34325,7 +35645,8 @@
       ],
       "p4Dispatch": {
         "role": "S7",
-        "executor": "Claude Opus 5.6 · High"
+        "lane": "Claude",
+        "executor": "Claude Opus 5.6 + Gemini 4 Neon · High"
       }
     },
     {
@@ -34558,6 +35879,7 @@
       ],
       "p4Dispatch": {
         "role": "S6-G1",
+        "lane": "Claude",
         "executor": "Claude Opus 5.6 · High"
       }
     },
@@ -34720,6 +36042,7 @@
       ],
       "p4Dispatch": {
         "role": "S6-G2",
+        "lane": "Claude",
         "executor": "Claude Opus 5.6 · High"
       }
     },
@@ -34950,6 +36273,7 @@
       ],
       "p4Dispatch": {
         "role": "S6-G3",
+        "lane": "Claude",
         "executor": "Claude Opus 5.6 · High"
       }
     },
@@ -35210,20 +36534,180 @@
       ],
       "p4Dispatch": {
         "role": "S6-G4",
+        "lane": "Claude",
         "executor": "Claude Opus 5.6 · XHigh"
       }
     },
     {
-      "id": "P4-S5-D",
+      "id": "P4-W0-R7",
       "phase": "P4",
       "lane": "parallel-5",
       "wave": "P4-W4",
+      "state": "merged",
+      "title": "二十款车的照片与参数缺口",
+      "branch": "feat/p4-w0-fleet-d-gaps",
+      "base": "b6268d9e5531cd06f18942da5516eb3645b08138",
+      "declaredBase": "b6268d9e5531cd06f18942da5516eb3645b08138",
+      "worktree": "E:/Workteree/SENKIRO/p4-w0-fleet-d-gaps",
+      "crew": [
+        "Gemini"
+      ],
+      "nextCrew": null,
+      "relay": null,
+      "starts": "b6268d9e5531cd06f18942da5516eb3645b08138",
+      "merges": [
+        {
+          "hash": "95611acb5b3e1b4175c1dcb48752f945abcc6f1b",
+          "parents": [
+            "b6268d9e5531cd06f18942da5516eb3645b08138",
+            "fb78e205a404f1afc11eaa216f2a33f676d3f452"
+          ],
+          "date": "2026-12-26T11:54:17+08:00",
+          "author": "Morii9961",
+          "subject": "Merge branch 'feat/p4-w0-fleet-d-gaps' into integration/phase-4 (P4-W0-R7 S5-D 20-series gap research 133/133 HTTP 200 PASS)",
+          "kind": "unit",
+          "label": "二十款车的照片与参数缺口",
+          "packages": []
+        }
+      ],
+      "commits": [
+        {
+          "hash": "fb78e205a404f1afc11eaa216f2a33f676d3f452",
+          "parents": [
+            "b6268d9e5531cd06f18942da5516eb3645b08138"
+          ],
+          "date": "2026-12-26T11:49:57+08:00",
+          "author": "Morii9961",
+          "subject": "docs(phase-4): complete P4-W0-R7 S5-D 20-series gap research and report",
+          "shortstat": {
+            "files": 2,
+            "insertions": 489,
+            "deletions": 0
+          }
+        }
+      ],
+      "signals": [],
+      "milestones": [],
+      "shortstat": {
+        "files": 2,
+        "insertions": 489,
+        "deletions": 0
+      },
+      "touched": [],
+      "packages": [],
+      "owned": [
+        "`docs/dispatch/phase-4/research/fleet-d-gaps.md`"
+      ],
+      "phase0Details": [],
+      "readOnly": [],
+      "decisions": [
+        {
+          "text": "前置：P4-W0-R4、P4-W0-R5",
+          "path": "docs/dispatch/phase-4/board.json"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/dispatch/reports/p4-w0-fleet-d-gaps.md",
+          "text": "`$env:TURBO_CACHE_DIR='E:\\Workteree\\SENKIRO\\p4-w0-fleet-d-gaps\\.turbo\\cache'; pnpm check` → Exit `0`（`biome check --error-on-warnings .` 检查 `1595` 文件零告警；`turbo run typecheck` **28/28** 任务成功，耗时 `31.46s`）。"
+        }
+      ],
+      "links": [
+        {
+          "path": "docs/dispatch/reports/p4-w0-fleet-d-gaps.md",
+          "label": "交接报告"
+        },
+        {
+          "path": "docs/dispatch/phase-4/BOARD.md",
+          "label": "Phase 4 看板"
+        },
+        {
+          "path": "docs/dispatch/phase-4/README.md",
+          "label": "阶段调度归档"
+        }
+      ],
+      "p4Dispatch": {
+        "role": "W0-R7",
+        "lane": "Gemini",
+        "executor": "Gemini Helium · High"
+      }
+    },
+    {
+      "id": "P4-FIX1",
+      "phase": "P4",
+      "lane": "parallel-6",
+      "wave": "P4-W4",
       "state": "waiting",
-      "title": "剩余车系批产",
-      "branch": "claude/p4-fleet-batch-3",
+      "title": "站内 3D 关闭按钮被遮挡与字体缺字",
+      "branch": "claude/p4-fix1-station-close",
       "base": null,
       "declaredBase": null,
-      "worktree": "E:/Workteree/SENKIRO/p4-fleet-batch-3",
+      "worktree": "E:/Workteree/SENKIRO/claude-fix1-station-close",
+      "crew": [],
+      "nextCrew": "Claude",
+      "relay": null,
+      "starts": null,
+      "merges": [],
+      "commits": [],
+      "signals": [],
+      "milestones": [],
+      "shortstat": {
+        "files": 0,
+        "insertions": 0,
+        "deletions": 0
+      },
+      "touched": [],
+      "packages": [],
+      "owned": [
+        "`packages/station-3d/{src/ui,tests}/**`",
+        "`apps/web/src/shell/HubPanel*`",
+        "`apps/web/src/assets/fonts/**`",
+        "`apps/web/tests/e2e/**`"
+      ],
+      "phase0Details": [],
+      "readOnly": [],
+      "decisions": [
+        {
+          "text": "前置：P4-S6-F、P4-S7",
+          "path": "docs/dispatch/phase-4/board.json"
+        },
+        {
+          "text": "Chromium 全量 183 条有 7 条失败，修到 0",
+          "path": "docs/dispatch/phase-4/board.json"
+        }
+      ],
+      "evidence": [],
+      "links": [
+        {
+          "path": "docs/dispatch/phase-4/fix1-station-close.md",
+          "label": "派单书"
+        },
+        {
+          "path": "docs/dispatch/phase-4/BOARD.md",
+          "label": "Phase 4 看板"
+        },
+        {
+          "path": "docs/dispatch/phase-4/README.md",
+          "label": "阶段调度归档"
+        }
+      ],
+      "p4Dispatch": {
+        "role": "FIX1",
+        "lane": "Claude",
+        "executor": "Claude Opus 5.6 · High"
+      }
+    },
+    {
+      "id": "P4-S6-H",
+      "phase": "P4",
+      "lane": "parallel-7",
+      "wave": "P4-W4",
+      "state": "waiting",
+      "title": "神户与函馆城市包（没有 PLATEAU）",
+      "branch": "claude/p4-city-no-plateau",
+      "base": null,
+      "declaredBase": null,
+      "worktree": "E:/Workteree/SENKIRO/claude-city-no-plateau",
       "crew": [],
       "nextCrew": "Claude",
       "relay": null,
@@ -35246,11 +36730,11 @@
       "readOnly": [],
       "decisions": [
         {
-          "text": "前置：P4-S5-C2、P4-S5-C3、P4-W0-R4、P4-W0-R5",
+          "text": "前置：P4-S6-B",
           "path": "docs/dispatch/phase-4/board.json"
         },
         {
-          "text": "同 S5-C，按 README §7.1；先读电子屏手册（README §7.5）",
+          "text": "先定格式放宽办法与神户 DSM 许可，见 README §6 遗留事项 6",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
@@ -35266,15 +36750,481 @@
         }
       ],
       "p4Dispatch": {
-        "role": "S5-D",
+        "role": "S6-H",
+        "lane": "Claude",
         "executor": "Claude Opus 5.6 · High"
+      }
+    },
+    {
+      "id": "P4-S5-D1",
+      "phase": "P4",
+      "lane": "parallel-1",
+      "wave": "P4-W5",
+      "state": "waiting",
+      "title": "323、Y500、E233-3000、315、17000、18000、东急 2020",
+      "branch": "gm/p4-fleet-d1",
+      "base": null,
+      "declaredBase": null,
+      "worktree": "E:/Workteree/SENKIRO/gm-fleet-d1",
+      "crew": [],
+      "nextCrew": "Gemini",
+      "relay": null,
+      "starts": null,
+      "merges": [],
+      "commits": [],
+      "signals": [],
+      "milestones": [],
+      "shortstat": {
+        "files": 0,
+        "insertions": 0,
+        "deletions": 0
+      },
+      "touched": [],
+      "packages": [],
+      "owned": [
+        "`packages/rail-3d-assets/blender-src/p4-fleet/323/**`",
+        "`packages/rail-3d-assets/blender-src/p4-fleet/y500/**`",
+        "`packages/rail-3d-assets/blender-src/p4-fleet/e233-3000/**`",
+        "`packages/rail-3d-assets/blender-src/p4-fleet/315/**`",
+        "`packages/rail-3d-assets/blender-src/p4-fleet/metro-17000/**`",
+        "`packages/rail-3d-assets/blender-src/p4-fleet/metro-18000/**`",
+        "`packages/rail-3d-assets/blender-src/p4-fleet/tokyu-2020/**`"
+      ],
+      "phase0Details": [],
+      "readOnly": [],
+      "decisions": [
+        {
+          "text": "前置：P4-W0-R7",
+          "path": "docs/dispatch/phase-4/board.json"
+        }
+      ],
+      "evidence": [],
+      "links": [
+        {
+          "path": "docs/dispatch/phase-4/s5-d-fleet-batch-3.md",
+          "label": "派单书"
+        },
+        {
+          "path": "docs/dispatch/phase-4/BOARD.md",
+          "label": "Phase 4 看板"
+        },
+        {
+          "path": "docs/dispatch/phase-4/README.md",
+          "label": "阶段调度归档"
+        }
+      ],
+      "p4Dispatch": {
+        "role": "S5-D1",
+        "lane": "Gemini",
+        "executor": "Gemini 4 Neon · High"
+      }
+    },
+    {
+      "id": "P4-S5-D2",
+      "phase": "P4",
+      "lane": "parallel-2",
+      "wave": "P4-W5",
+      "state": "waiting",
+      "title": "阪急 2300、京阪 8000、阪神 1000、281、名铁 2000",
+      "branch": "gm/p4-fleet-d2",
+      "base": null,
+      "declaredBase": null,
+      "worktree": "E:/Workteree/SENKIRO/gm-fleet-d2",
+      "crew": [],
+      "nextCrew": "Gemini",
+      "relay": null,
+      "starts": null,
+      "merges": [],
+      "commits": [],
+      "signals": [],
+      "milestones": [],
+      "shortstat": {
+        "files": 0,
+        "insertions": 0,
+        "deletions": 0
+      },
+      "touched": [],
+      "packages": [],
+      "owned": [
+        "`packages/rail-3d-assets/blender-src/p4-fleet/hankyu-2300/**`",
+        "`packages/rail-3d-assets/blender-src/p4-fleet/hankyu-9300/**`",
+        "`packages/rail-3d-assets/blender-src/p4-fleet/keihan-8000/**`",
+        "`packages/rail-3d-assets/blender-src/p4-fleet/hanshin-1000/**`",
+        "`packages/rail-3d-assets/blender-src/p4-fleet/jr-west-281/**`",
+        "`packages/rail-3d-assets/blender-src/p4-fleet/meitetsu-2000/**`"
+      ],
+      "phase0Details": [],
+      "readOnly": [],
+      "decisions": [
+        {
+          "text": "前置：P4-W0-R7",
+          "path": "docs/dispatch/phase-4/board.json"
+        },
+        {
+          "text": "另补阪急 PRiVACE 车与近铁 80000 的 41 席数据",
+          "path": "docs/dispatch/phase-4/board.json"
+        }
+      ],
+      "evidence": [],
+      "links": [
+        {
+          "path": "docs/dispatch/phase-4/s5-d-fleet-batch-3.md",
+          "label": "派单书"
+        },
+        {
+          "path": "docs/dispatch/phase-4/BOARD.md",
+          "label": "Phase 4 看板"
+        },
+        {
+          "path": "docs/dispatch/phase-4/README.md",
+          "label": "阶段调度归档"
+        }
+      ],
+      "p4Dispatch": {
+        "role": "S5-D2",
+        "lane": "Gemini",
+        "executor": "Gemini 4 Neon · High"
+      }
+    },
+    {
+      "id": "P4-S5-D3",
+      "phase": "P4",
+      "lane": "parallel-3",
+      "wave": "P4-W5",
+      "state": "waiting",
+      "title": "E353、大阪地铁 400、丸之内 2000、733、函馆 9600",
+      "branch": "gm/p4-fleet-d3",
+      "base": null,
+      "declaredBase": null,
+      "worktree": "E:/Workteree/SENKIRO/gm-fleet-d3",
+      "crew": [],
+      "nextCrew": "Gemini",
+      "relay": null,
+      "starts": null,
+      "merges": [],
+      "commits": [],
+      "signals": [],
+      "milestones": [],
+      "shortstat": {
+        "files": 0,
+        "insertions": 0,
+        "deletions": 0
+      },
+      "touched": [],
+      "packages": [],
+      "owned": [
+        "`packages/rail-3d-assets/blender-src/p4-fleet/e353/**`",
+        "`packages/rail-3d-assets/blender-src/p4-fleet/osaka-metro-400/**`",
+        "`packages/rail-3d-assets/blender-src/p4-fleet/metro-2000/**`",
+        "`packages/rail-3d-assets/blender-src/p4-fleet/733-3000/**`",
+        "`packages/rail-3d-assets/blender-src/p4-fleet/hakodate-9600/**`"
+      ],
+      "phase0Details": [],
+      "readOnly": [],
+      "decisions": [
+        {
+          "text": "前置：P4-W0-R7",
+          "path": "docs/dispatch/phase-4/board.json"
+        }
+      ],
+      "evidence": [],
+      "links": [
+        {
+          "path": "docs/dispatch/phase-4/s5-d-fleet-batch-3.md",
+          "label": "派单书"
+        },
+        {
+          "path": "docs/dispatch/phase-4/BOARD.md",
+          "label": "Phase 4 看板"
+        },
+        {
+          "path": "docs/dispatch/phase-4/README.md",
+          "label": "阶段调度归档"
+        }
+      ],
+      "p4Dispatch": {
+        "role": "S5-D3",
+        "lane": "Gemini",
+        "executor": "Gemini 4 Neon · High"
+      }
+    },
+    {
+      "id": "P4-S5-E1",
+      "phase": "P4",
+      "lane": "parallel-4",
+      "wave": "P4-W5",
+      "state": "waiting",
+      "title": "E5 与 H5",
+      "branch": "cx/p4-e5-h5",
+      "base": null,
+      "declaredBase": null,
+      "worktree": "E:/Workteree/SENKIRO/cx-e5-h5",
+      "crew": [],
+      "nextCrew": "Codex",
+      "relay": null,
+      "starts": null,
+      "merges": [],
+      "commits": [],
+      "signals": [],
+      "milestones": [
+        {
+          "id": "M1",
+          "label": "车头**：重做曲面，出正前、正侧、斜 45°、俯视和条纹反射五张，与同机位实拍逐条对照。鼻长、座舱位置等没有来源的尺寸，按照片推算并写算法。做完把代表图路径写进 `STATUS.md` 请 Morii 过目，**不停下等**，接着做 M2。",
+          "path": "docs/dispatch/phase-4/s5-e-codex-heavy.md",
+          "hashes": [],
+          "recorded": false
+        },
+        {
+          "id": "M2",
+          "label": "编成**：两端先头车、普通车、绿色车、受电弓车、11 号车；转向架、裙板、外风挡、受电弓与遮音板。",
+          "path": "docs/dispatch/phase-4/s5-e-codex-heavy.md",
+          "hashes": [],
+          "recorded": false
+        },
+        {
+          "id": "M3",
+          "label": "室内与屏幕**：座席、行李架、通过台、`displays.json`（默认列车见补充资料 §1.6）。",
+          "path": "docs/dispatch/phase-4/s5-e-codex-heavy.md",
+          "hashes": [],
+          "recorded": false
+        },
+        {
+          "id": "M4",
+          "label": "出包**：`2026.12.27-1`，清单写进 `p4-fleet-cx.ts`，审计、校验、报告。",
+          "path": "docs/dispatch/phase-4/s5-e-codex-heavy.md",
+          "hashes": [],
+          "recorded": false
+        }
+      ],
+      "shortstat": {
+        "files": 0,
+        "insertions": 0,
+        "deletions": 0
+      },
+      "touched": [],
+      "packages": [],
+      "owned": [
+        "`packages/rail-3d-assets/blender-src/p4-fleet/e5-h5/**`"
+      ],
+      "phase0Details": [],
+      "readOnly": [],
+      "decisions": [
+        {
+          "text": "前置：P4-S5-C2",
+          "path": "docs/dispatch/phase-4/board.json"
+        },
+        {
+          "text": "复用 N700S 的车头曲面工具与高速转向架",
+          "path": "docs/dispatch/phase-4/board.json"
+        }
+      ],
+      "evidence": [],
+      "links": [
+        {
+          "path": "docs/dispatch/phase-4/s5-e-codex-heavy.md",
+          "label": "派单书"
+        },
+        {
+          "path": "docs/dispatch/phase-4/BOARD.md",
+          "label": "Phase 4 看板"
+        },
+        {
+          "path": "docs/dispatch/phase-4/README.md",
+          "label": "阶段调度归档"
+        }
+      ],
+      "p4Dispatch": {
+        "role": "S5-E1",
+        "lane": "Codex",
+        "executor": "Codex GPT-6.3 Astra · XHigh"
+      }
+    },
+    {
+      "id": "P4-S5-E2",
+      "phase": "P4",
+      "lane": "parallel-5",
+      "wave": "P4-W5",
+      "state": "waiting",
+      "title": "近铁 80000 与小田急 70000",
+      "branch": "cx/p4-panorama",
+      "base": null,
+      "declaredBase": null,
+      "worktree": "E:/Workteree/SENKIRO/cx-panorama",
+      "crew": [],
+      "nextCrew": "Codex",
+      "relay": null,
+      "starts": null,
+      "merges": [],
+      "commits": [],
+      "signals": [],
+      "milestones": [
+        {
+          "id": "M1",
+          "label": "车头**：重做曲面，出正前、正侧、斜 45°、俯视和条纹反射五张，与同机位实拍逐条对照。鼻长、座舱位置等没有来源的尺寸，按照片推算并写算法。做完把代表图路径写进 `STATUS.md` 请 Morii 过目，**不停下等**，接着做 M2。",
+          "path": "docs/dispatch/phase-4/s5-e-codex-heavy.md",
+          "hashes": [],
+          "recorded": false
+        },
+        {
+          "id": "M2",
+          "label": "编成**：两端先头车、普通车、绿色车、受电弓车、11 号车；转向架、裙板、外风挡、受电弓与遮音板。",
+          "path": "docs/dispatch/phase-4/s5-e-codex-heavy.md",
+          "hashes": [],
+          "recorded": false
+        },
+        {
+          "id": "M3",
+          "label": "室内与屏幕**：座席、行李架、通过台、`displays.json`（默认列车见补充资料 §1.6）。",
+          "path": "docs/dispatch/phase-4/s5-e-codex-heavy.md",
+          "hashes": [],
+          "recorded": false
+        },
+        {
+          "id": "M4",
+          "label": "出包**：`2026.12.27-1`，清单写进 `p4-fleet-cx.ts`，审计、校验、报告。",
+          "path": "docs/dispatch/phase-4/s5-e-codex-heavy.md",
+          "hashes": [],
+          "recorded": false
+        }
+      ],
+      "shortstat": {
+        "files": 0,
+        "insertions": 0,
+        "deletions": 0
+      },
+      "touched": [],
+      "packages": [],
+      "owned": [
+        "`packages/rail-3d-assets/blender-src/p4-fleet/kintetsu-80000/**`",
+        "`packages/rail-3d-assets/blender-src/p4-fleet/odakyu-70000/**`"
+      ],
+      "phase0Details": [],
+      "readOnly": [],
+      "decisions": [
+        {
+          "text": "前置：P4-W0-R7",
+          "path": "docs/dispatch/phase-4/board.json"
+        }
+      ],
+      "evidence": [],
+      "links": [
+        {
+          "path": "docs/dispatch/phase-4/s5-e-codex-heavy.md",
+          "label": "派单书"
+        },
+        {
+          "path": "docs/dispatch/phase-4/BOARD.md",
+          "label": "Phase 4 看板"
+        },
+        {
+          "path": "docs/dispatch/phase-4/README.md",
+          "label": "阶段调度归档"
+        }
+      ],
+      "p4Dispatch": {
+        "role": "S5-E2",
+        "lane": "Codex",
+        "executor": "Codex GPT-6.3 Astra · XHigh"
+      }
+    },
+    {
+      "id": "P4-S5-E3",
+      "phase": "P4",
+      "lane": "parallel-6",
+      "wave": "P4-W5",
+      "state": "waiting",
+      "title": "通勤车转向架与车底设备部件",
+      "branch": "cx/p4-running-gear",
+      "base": null,
+      "declaredBase": null,
+      "worktree": "E:/Workteree/SENKIRO/cx-running-gear",
+      "crew": [],
+      "nextCrew": "Codex",
+      "relay": null,
+      "starts": null,
+      "merges": [],
+      "commits": [],
+      "signals": [],
+      "milestones": [
+        {
+          "id": "M1",
+          "label": "车头**：重做曲面，出正前、正侧、斜 45°、俯视和条纹反射五张，与同机位实拍逐条对照。鼻长、座舱位置等没有来源的尺寸，按照片推算并写算法。做完把代表图路径写进 `STATUS.md` 请 Morii 过目，**不停下等**，接着做 M2。",
+          "path": "docs/dispatch/phase-4/s5-e-codex-heavy.md",
+          "hashes": [],
+          "recorded": false
+        },
+        {
+          "id": "M2",
+          "label": "编成**：两端先头车、普通车、绿色车、受电弓车、11 号车；转向架、裙板、外风挡、受电弓与遮音板。",
+          "path": "docs/dispatch/phase-4/s5-e-codex-heavy.md",
+          "hashes": [],
+          "recorded": false
+        },
+        {
+          "id": "M3",
+          "label": "室内与屏幕**：座席、行李架、通过台、`displays.json`（默认列车见补充资料 §1.6）。",
+          "path": "docs/dispatch/phase-4/s5-e-codex-heavy.md",
+          "hashes": [],
+          "recorded": false
+        },
+        {
+          "id": "M4",
+          "label": "出包**：`2026.12.27-1`，清单写进 `p4-fleet-cx.ts`，审计、校验、报告。",
+          "path": "docs/dispatch/phase-4/s5-e-codex-heavy.md",
+          "hashes": [],
+          "recorded": false
+        }
+      ],
+      "shortstat": {
+        "files": 0,
+        "insertions": 0,
+        "deletions": 0
+      },
+      "touched": [],
+      "packages": [],
+      "owned": [
+        "`packages/rail-3d-assets/blender-src/p4-fleet/common/underframe.py`",
+        "`packages/rail-3d-assets/blender-src/p4-fleet/common/<新文件>`",
+        "`packages/rail-3d-assets/blender-src/p4-fleet/e235-1000/**`"
+      ],
+      "phase0Details": [],
+      "readOnly": [],
+      "decisions": [
+        {
+          "text": "前置：P4-S5-A-R1",
+          "path": "docs/dispatch/phase-4/board.json"
+        },
+        {
+          "text": "E235-1000 先用，再供三条线的通勤车共用",
+          "path": "docs/dispatch/phase-4/board.json"
+        }
+      ],
+      "evidence": [],
+      "links": [
+        {
+          "path": "docs/dispatch/phase-4/s5-e-codex-heavy.md",
+          "label": "派单书"
+        },
+        {
+          "path": "docs/dispatch/phase-4/BOARD.md",
+          "label": "Phase 4 看板"
+        },
+        {
+          "path": "docs/dispatch/phase-4/README.md",
+          "label": "阶段调度归档"
+        }
+      ],
+      "p4Dispatch": {
+        "role": "S5-E3",
+        "lane": "Codex",
+        "executor": "Codex GPT-6.3 Astra · High"
       }
     },
     {
       "id": "P4-EXIT",
       "phase": "P4",
-      "lane": "parallel-6",
-      "wave": "P4-W4",
+      "lane": "exit",
+      "wave": "P4-W5",
       "state": "waiting",
       "title": "全国制霸统计、全栈联调与 Exit Gate 4",
       "branch": "feat/p4-exit",
@@ -35303,7 +37253,7 @@
       "readOnly": [],
       "decisions": [
         {
-          "text": "前置：P4-W2、P4-W3、P4-S5-D、P4-S6-G1、P4-S6-G2、P4-S6-G3、P4-S6-G4",
+          "text": "前置：P4-FIX1、P4-S6-B、P4-S6-H、P4-S5-C2、P4-S5-C3、P4-S5-D1、P4-S5-D2、P4-S5-D3、P4-S5-E1、P4-S5-E2、P4-S5-E3",
           "path": "docs/dispatch/phase-4/board.json"
         }
       ],
@@ -35320,6 +37270,7 @@
       ],
       "p4Dispatch": {
         "role": "EXIT",
+        "lane": "Claude",
         "executor": "Claude Opus 5.6 · XHigh"
       }
     }
@@ -50771,6 +52722,804 @@
         "world-3d-runtime"
       ],
       "validation": null
+    },
+    {
+      "hash": "f68e7d3e4cdfa9be75cb33aa519d4056a1ee2411",
+      "label": "docs(status): show three city packs, unified routes and the finished fleet research on the workflow atlas",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-25T08:00:28+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "74dc5981735cb6f2e5c322a8f0d8ff3e376fc1b9",
+      "label": "docs(phase-4): note the crashing web test process",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-25T08:01:31+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "10283e7865451b1d03c3fda4590d2d1f2c177acc",
+      "label": "共用站台标注与报告",
+      "phase": "P4",
+      "unitId": "P4-S6-F",
+      "date": "2026-12-25T23:17:45+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "4b387db36676e1a090e6b2294d425024a7e5da29",
+      "label": "docs(3d-v3): add verified station signage manual and release P3.5-3D-V3-W4 final polish briefs",
+      "phase": "P3.5-R3",
+      "unitId": "P3.5-R3-Coord",
+      "date": "2026-12-24T14:39:27+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "5fdfa462cb35ddd2e454312961115277b563b96b",
+      "label": "docs(status): refresh workflow-atlas for P3.5-3D-V3-W4 release (zero collisions)",
+      "phase": "P3.5-R3",
+      "unitId": "P3.5-R3-Coord",
+      "date": "2026-12-24T14:44:09+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "666188fb799041ce89c4c04d9ec3eb4b0b2d57d9",
+      "label": "E235-000 实拍 1:1 并排前尾灯（外 2×2 白灯 + 内纵向竖条红尾灯）与静态 GLB 方向幕校准",
+      "phase": "P3.5-R3",
+      "unitId": "P3.5-3D-V3-W4-S1",
+      "date": "2026-12-25T13:24:57+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "10a9ebebee0fefc700cef974a812d3553dca1ee1",
+      "label": "docs(3d-v3): record P3.5-3D-V3-W4-S1 acceptance merge (8/9)",
+      "phase": "P3.5-R3",
+      "unitId": "P3.5-R3-Coord",
+      "date": "2026-12-25T13:26:16+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "0e6262ca67a5b72343b94fbc71add600a4785138",
+      "label": "连续曲线扫掠站台/统一花岗岩/SSR 前景防鬼影/JR 东日本 1:1 4国语站牌与无雾灯箱导视/ATOS 去假词/楼梯微提示与全屏站内 3D（9/9 封板）",
+      "phase": "P3.5-R3",
+      "unitId": "P3.5-3D-V3-W4-S2",
+      "date": "2026-12-25T23:17:05+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "bfdcecdb5323f261560549381d529f09e9f6dca1",
+      "label": "docs(3d-v3): record P3.5-3D-V3-W4-S2 R2 acceptance merge (9/9 complete)",
+      "phase": "P3.5-R3",
+      "unitId": "P3.5-R3-Coord",
+      "date": "2026-12-25T23:17:40+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "0663785d681c0008ba0d507b057accbf08fd5e93",
+      "label": "京都、横滨、名古屋三城瓦片与全环干跑",
+      "phase": "P4",
+      "unitId": "P4-S6-B1",
+      "date": "2026-12-25T23:38:14+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "8ca81b76fc73fd7546900ce26e58add348899d73",
+      "label": "其余发车标、站名标、导视牌与动态设施",
+      "phase": "P4",
+      "unitId": "P4-S7",
+      "date": "2026-12-25T23:38:15+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "cc3cebefcc0f5633d02b08ca77f5f90e162aa85b",
+      "label": "docs(phase-4): record P4-S6-B1 (0663785) and P4-S7 (8ca81b7) merges on board",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-25T23:45:22+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "a755b0fc5f309f1dc772bf026d2dbcd36d9fd4e0",
+      "label": "十三座枢纽与实景站台通用互跳",
+      "phase": "P4",
+      "unitId": "P4-S6-F",
+      "date": "2026-12-25T23:54:48+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "13e83227b0689067f24d8dc390da7e2a64c81135",
+      "label": "E233-0 灯组返工与阪急 9300 侧面屏比例",
+      "phase": "P4",
+      "unitId": "P4-S5-C",
+      "date": "2026-12-25T23:54:49+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "7ac3ee2d84a3b7c04fc3e83f5a2741517093d162",
+      "label": "docs(phase-4): record P4-S6-F (a755b0f) and P4-S5-C (13e8322) merges on board (27/33)",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-25T23:56:20+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "d317dd528e972164ad0096a2afa3a25fb1e5dcc0",
+      "label": "21 件地下站台模组出包",
+      "phase": "P4",
+      "unitId": "P4-S6-E",
+      "date": "2026-12-26T00:04:14+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "b6268d9e5531cd06f18942da5516eb3645b08138",
+      "label": "docs(phase-4): record P4-S6-E merge (28/33) and publish P4-S6-B brief",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-26T00:06:08+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "95611acb5b3e1b4175c1dcb48752f945abcc6f1b",
+      "label": "二十款车的照片与参数缺口",
+      "phase": "P4",
+      "unitId": "P4-W0-R7",
+      "date": "2026-12-26T11:54:17+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "f3d10f48760cf894b345064fe44d725483808cf4",
+      "label": "docs(phase-4): publish P4-S5-D batch-3 fleet brief (D1/D2/D3 parallel split)",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-26T11:54:17+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "a5ed8eec7af8e80bd59ee77c5bf2fb168bcc3208",
+      "label": "外观 20 项对照实拍精修",
+      "phase": "P4",
+      "unitId": "P4-S5-A-R1",
+      "date": "2026-12-26T13:23:06+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
+    },
+    {
+      "hash": "383e7bc13e93bf74a860643b46b8a91b2b1ca5e9",
+      "label": "docs(phase-4): split the work across three coordinators",
+      "phase": "P4",
+      "unitId": "P4-Coord",
+      "date": "2026-12-26T13:29:30+08:00",
+      "workspaces": [
+        "api",
+        "web",
+        "city-3d-compiler",
+        "city-3d-core",
+        "contracts",
+        "data-japan",
+        "data-kansai",
+        "data-pipeline",
+        "data-stations",
+        "data-tokyo-3d",
+        "domain-core",
+        "fare-engine",
+        "journey-store",
+        "local-db",
+        "rail-3d-assets",
+        "rail-3d-core",
+        "rail-3d-pipeline",
+        "rail-3d-scene",
+        "rolling-stock",
+        "route-engine",
+        "station-3d",
+        "sync-client",
+        "ticket-museum",
+        "ui-kit",
+        "world-3d-assets",
+        "world-3d-motion",
+        "world-3d-renderer",
+        "world-3d-runtime"
+      ],
+      "validation": null
     }
   ],
   "matrix": [
@@ -50951,9 +53700,9 @@
     }
   ],
   "kpis": {
-    "commits": 1246,
-    "merges": 159,
-    "relays": 19,
+    "commits": 1292,
+    "merges": 169,
+    "relays": 27,
     "parallelMean": 3,
     "parallelPeak": 4
   }
