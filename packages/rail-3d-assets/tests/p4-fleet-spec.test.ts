@@ -40,7 +40,8 @@ interface Spec {
     doors?: { leaf: number; kind: string };
     sideSign?: Sign | Sign[];
   };
-  cars: Record<string, Car>;
+  groups?: Record<string, object>;
+  cars: Record<string, Car & { group?: string }>;
 }
 
 interface Frame {
@@ -74,6 +75,23 @@ interface Displays {
 const root = new URL('../blender-src/p4-fleet/', import.meta.url);
 const text = (path: string) => readFileSync(new URL(path, root), 'utf8');
 const folders = readdirSync(root).filter((name) => name !== 'common' && !name.includes('.'));
+type Tree = Record<string, unknown>;
+const isTree = (value: unknown): value is Tree =>
+  typeof value === 'object' && value !== null && !Array.isArray(value);
+// Same deep merge as build.py: lists and scalars replace, dictionaries are merged key by key.
+const merge = (base: Tree, extra: Tree): Tree => {
+  const out = { ...base };
+  for (const [key, value] of Object.entries(extra)) {
+    const old = out[key];
+    out[key] = isTree(value) && isTree(old) ? merge(old, value) : value;
+  }
+  return out;
+};
+const carsOf = ({ defaults, groups = {}, cars }: Spec): [string, Car][] =>
+  Object.entries(cars).map(([key, car]) => {
+    const group = (groups[car.group ?? ''] ?? {}) as Tree;
+    return [key, merge(merge(defaults as Tree, group), car as unknown as Tree) as unknown as Car];
+  });
 
 describe('P4 fleet template', () => {
   it('keeps series names out of the shared code', () => {
@@ -121,7 +139,7 @@ describe('P4 fleet template', () => {
       expect(spec.series).toMatch(/^[a-z0-9-]+$/);
       const files = Object.values(spec.cars).map((car) => car.file);
       expect(new Set(files).size).toBe(files.length);
-      for (const [key, car] of Object.entries(spec.cars)) {
+      for (const [key, car] of carsOf(spec)) {
         expect(car.file, key).toMatch(/^[a-z0-9-]+\.glb$/);
         expect(car.audit.clear.length, key).toBeGreaterThan(0);
         expect(car.audit.glazing.length, key).toBeGreaterThan(0);
