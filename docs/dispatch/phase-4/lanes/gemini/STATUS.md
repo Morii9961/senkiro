@@ -1,13 +1,13 @@
-# Gemini 线状态 · 2026-12-26 16:26
+# Gemini 线状态 · 2026-12-26 16:56
 
-本线 HEAD：`66b3abf`（本状态提交前基线）；已并入 integration/phase-4：`66b3abf`
+本线 HEAD：`e2ecbab`（本状态提交前）；已并入 integration/phase-4：`66b3abf`
 
 | 单号 | 状态 | 会话 | 分支 HEAD | 合入本线 | 检查结果 | 未核实 |
 |---|---|---|---|---|---|---|
-| `P4-S5-D1`（探路：JR 西日本 323） | 施工中 | `1a7f6eda`（`E:\Workteree\SENKIRO\gm-d1-323`，`gm/p4-d1-323`） | `66b3abf`（基线） | — | 待回交 | 全部待施工与审片 |
-| `P4-S5-D2`（探路：阪急 2300 + 9300 PRiVACE 2359） | 施工中 | `196a52fe`（`E:\Workteree\SENKIRO\gm-d2-hankyu-2300`，`gm/p4-d2-hankyu-2300`） | `66b3abf`（基线） | — | 待回交 | 全部待施工与审片 |
-| `P4-S5-D3`（探路：JR 东日本 E353） | 施工中 | `116b2628`（`E:\Workteree\SENKIRO\gm-d3-e353`，`gm/p4-d3-e353`） | `66b3abf`（基线） | — | 待回交 | 全部待施工与审片 |
-| `P4-S5-G`（Batch 1：关西 5 款 + 近铁 80000 订正） | 施工中 | `334624d7`（`E:\Workteree\SENKIRO\gm-seat-layouts`，`gm/p4-seat-layouts`） | `66b3abf`（基线） | — | 待回交 | 全部待施工与截图自检 |
+| `P4-S5-D1`（探路：JR 西日本 323） | 施工中 | 独立会话 `12ee1f85`（`E:\Workteree\SENKIRO\gm-d1-323`，`gm/p4-d1-323`） | `66b3abf`（基线） | — | 待回交 | 全部待施工与审片 |
+| `P4-S5-D2`（探路：阪急 2300 + 9300 PRiVACE 2359） | 施工中 | 独立会话 `8c1b704d`（`E:\Workteree\SENKIRO\gm-d2-hankyu-2300`，`gm/p4-d2-hankyu-2300`） | `66b3abf`（基线） | — | 待回交 | 全部待施工与审片 |
+| `P4-S5-D3`（探路：JR 东日本 E353） | 施工中 | 独立会话 `4e82ee4b`（`E:\Workteree\SENKIRO\gm-d3-e353`，`gm/p4-d3-e353`） | `66b3abf`（基线） | — | 待回交 | 全部待施工与审片 |
+| `P4-S5-G`（Batch 1：关西 5 款 + 近铁 80000 订正） | 施工中 | 独立会话 `a2c514a0`（`E:\Workteree\SENKIRO\gm-seat-layouts`，`gm/p4-seat-layouts`） | `66b3abf`（基线） | — | 待回交 | 全部待施工与截图自检 |
 
 ## 待汇合
 
@@ -19,7 +19,7 @@
 
 ## 下一步
 
-1. 等待 4 个并行施工会话主动回交，逐单复核（范围、署名、真实退出码、带 `SENKIRO_PACKS_DIR` 的车模测试、审片图对照实拍）后 `--no-ff` 合入 `integration/phase-4-gemini` 并推送。
+1. 等待 4 个独立施工会话主动 `send_message` 回交，逐单复核（范围、署名、真实退出码、带 `SENKIRO_PACKS_DIR` 的车模测试、审片图对照实拍）后 `--no-ff` 合入 `integration/phase-4-gemini` 并推送。
 2. 探路合格后依次放行：
    - **D1**：Y500 → E233-3000 → 315 → 东京地铁 17000 → 18000 → 东急 2020
    - **D2**：京阪 8000 → 阪神 1000（双涂装默认朱红）→ 281 → 名铁 2000
