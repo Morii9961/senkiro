@@ -12,7 +12,7 @@
 | — | **P4-S5-F** | 车模细节分级与显存控制：**2026-12-26 18:25 起归 Claude 线** | 无 | `claude/p4-fleet-lod-*` | `p4-fleet-lod.md` |
 | 4 | **P4-S11** | 站内寻路：付费区规则、坡道与动く歩道 | P4-FIX1 合入 | `cx/p4-hub-router` | `p4-hub-router.md` |
 | 5 | **P4-S6-H** | 神户与函馆城市包（没有 PLATEAU） | S6-I | `cx/p4-city-no-plateau` | `p4-city-no-plateau.md` |
-| — | **P4-S10** | 全国 JR 营业公里：**2026-12-26 18:25 起归 Claude 线** | 无 | `claude/p4-operating-km-*` | `p4-operating-km.md` |
+| — | **P4-S10** | 全国 JR 营业公里：Claude 线已查完，没有可用来源，不做 M2、M3 | 无 | `claude/p4-operating-km-*` | `p4-operating-km.md` |
 
 报告都放 `docs/dispatch/reports/`。
 
