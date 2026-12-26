@@ -70,7 +70,7 @@ Chromium 全部 200 条分两组跑（B 组 170 条，3D 组 30 条）。两组�
 | 3D 组，18:32 | `86c67cb` | 29 过、1 失败（往返 1–5 超时） |
 | 往返 1–5 单独重跑，18:43 | `86c67cb` | 仍超时；同批另外 3 条通过 |
 | `p35-3d-corridor` 整个文件，18:53 | `86c67cb` | 3 过、4 条往返全部超时 |
-| 3D 组，机器恢复后 | | @@FINAL@@ |
+| 3D 组，机器恢复后 | | 还没有跑，等机器空闲 |
 
 另有一轮因脚本路径写错没有跑到任何用例，一轮因预览服务冲突没有启动，都不算数。
 
@@ -96,6 +96,17 @@ Chromium 全部 200 条分两组跑（B 组 170 条，3D 组 30 条）。两组�
 往返用例每条做 5 次往返，机器正常时也要 48 至 55 秒，离 90 秒时限不远，速度降到六成就会超时。时限没有改。
 
 `p35-3d-v2-cockpit` 与垂直切片在 18:02 那轮的失败，之后都已在 `86c67cb` 上通过。
+
+日志都在 `E:\Workteree\SENKIRO-evidence\2026-12-26\P4-FIX1\`，不进 Git：
+
+| 内容 | 文件 |
+|---|---|
+| 全量第一轮、B 组 | `e2e-full.log`、`e2e-b.log` |
+| 3D 组 18:02、18:19（中断）、18:32 | `e2e-a-slow-1800.log`、`e2e-a-synced-interrupted-1819.log`、`e2e-a-final.log` |
+| 往返 1–5 单独重跑、`corridor` 重跑与处理器记录 | `e2e-solo1.log`、`e2e-corridor-rerun.log`、`cpu-corridor.txt` |
+| 两份构建的对比 | `ab.mjs`、`ab-1798282367493.json`、`dist-presync\`、`dist-synced\` |
+| 静态检查、构建、两个套件 | `branch-*.log` |
+| 空闲后重跑（`when-quiet.ps1`） | `quiet-wait.log`、`e2e-a-quiet.log`、`cpu-a-quiet.txt` |
 
 ## 6. Contract Requests
 
