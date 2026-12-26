@@ -5,7 +5,7 @@ cloth-covered screens behind the door-side seats with a folding seat let into th
 bare LED tubes on brackets, a slatted duct, twin screens hung across the aisle and steel end doors.
 
 Written in true coordinates. car["saloon"] keys on top of saloon_transverse: screen, armPanel, backRail, rack, racks,
-straps, lights, ceiling, twins, wallGrabs, endDoors. See README.md, section "Convertible saloon".
+straps, lights, ceiling, twins, wallGrabs, endDoors. Keys: docs/dispatch/reports/p4-fleet-batch-2.md.
 """
 import kit
 from kit import BOTH, SIDES, UP, Batch, V, cos, outline, pi, rounded, sin, spline
