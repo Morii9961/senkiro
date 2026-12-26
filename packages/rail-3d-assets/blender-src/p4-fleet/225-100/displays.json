@@ -30,9 +30,7 @@
       "加古川": "11:07",
       "姫路": "11:18"
     },
-    "source": [
-      "timetable"
-    ],
+    "source": ["timetable"],
     "note": "Weekday 3431M: Osaka 10:15, Sannomiya 10:38, Himeji 11:18, read in the JR West timetable (2026-12-24). The type sign writes 新快速 in light blue, as photographed; the red lettering belongs to station boards."
   },
   "sources": {
@@ -108,30 +106,12 @@
     }
   },
   "fonts": {
-    "jp": [
-      "BIZ UDPGothic",
-      "bold"
-    ],
-    "jpr": [
-      "BIZ UDPGothic",
-      "regular"
-    ],
-    "en": [
-      "Arial",
-      "bold"
-    ],
-    "enr": [
-      "Arial",
-      "regular"
-    ],
-    "enc": [
-      "Arial Narrow",
-      "bold"
-    ],
-    "sym": [
-      "Arial",
-      "bold"
-    ]
+    "jp": ["BIZ UDPGothic", "bold"],
+    "jpr": ["BIZ UDPGothic", "regular"],
+    "en": ["Arial", "bold"],
+    "enr": ["Arial", "regular"],
+    "enc": ["Arial Narrow", "bold"],
+    "sym": ["Arial", "bold"]
   },
   "inks": {
     "W": "f2f6ff",
@@ -148,22 +128,14 @@
   ],
   "screens": {
     "frontType": {
-      "nodes": [
-        "sign_type_front"
-      ],
+      "nodes": ["sign_type_front"],
       "material": "front_type",
       "kind": "led",
-      "dots": [
-        96,
-        32
-      ],
+      "dots": [96, 32],
       "dotPx": 10,
       "counted": "96 x 32, square dots of 6 mm: columns and rows counted on 225-100_S.Rapid.jpg; the lit field is 576 x 192 mm, 3 : 1, checked against the 0.67 m wide sign window of set I12.",
       "default": "special-rapid",
-      "rotation": [
-        "special-rapid",
-        "local"
-      ],
+      "rotation": ["special-rapid", "local"],
       "frames": {
         "special-rapid": {
           "content": {
@@ -171,27 +143,14 @@
             "typeEn": "Special Rapid Service"
           },
           "seconds": null,
-          "source": [
-            "front-type-srapid",
-            "front-i12-himeji"
-          ],
+          "source": ["front-type-srapid", "front-i12-himeji"],
           "zones": [
             {
-              "rect": [
-                1,
-                2,
-                19,
-                17
-              ],
+              "rect": [1, 2, 19, 17],
               "color": "2f3ff0"
             },
             {
-              "rect": [
-                0,
-                22,
-                96,
-                10
-              ],
+              "rect": [0, 22, 96, 10],
               "color": "2f3ff0"
             }
           ],
@@ -236,17 +195,10 @@
             "typeEn": "Local"
           },
           "seconds": null,
-          "source": [
-            "front-u9-local"
-          ],
+          "source": ["front-u9-local"],
           "zones": [
             {
-              "rect": [
-                1,
-                2,
-                19,
-                17
-              ],
+              "rect": [1, 2, 19, 17],
               "color": "2f3ff0"
             }
           ],
@@ -254,45 +206,25 @@
             {
               "s": "A",
               "font": "sym",
-              "box": [
-                5,
-                4,
-                12,
-                13
-              ],
+              "box": [5, 4, 12, 13],
               "ink": "W"
             },
             {
               "s": "普",
               "font": "jp",
-              "box": [
-                27,
-                0,
-                22,
-                21
-              ],
+              "box": [27, 0, 22, 21],
               "ink": "W"
             },
             {
               "s": "通",
               "font": "jp",
-              "box": [
-                66,
-                0,
-                22,
-                21
-              ],
+              "box": [66, 0, 22, 21],
               "ink": "W"
             },
             {
               "s": "Local",
               "font": "en",
-              "box": [
-                37,
-                24,
-                22,
-                7
-              ],
+              "box": [37, 24, 22, 7],
               "ink": "W"
             }
           ]
@@ -300,22 +232,14 @@
       }
     },
     "frontDestination": {
-      "nodes": [
-        "sign_dest_front"
-      ],
+      "nodes": ["sign_dest_front"],
       "material": "front_dest",
       "kind": "led",
-      "dots": [
-        96,
-        32
-      ],
+      "dots": [96, 32],
       "dotPx": 10,
       "counted": "96 x 32, square dots of 6 mm: same unit as the type sign. Glyph dots read on the 3840 px original of Series-225-100-I12-S.Rapid.jpg.",
       "default": "himeji",
-      "rotation": [
-        "himeji",
-        "tsuruga"
-      ],
+      "rotation": ["himeji", "tsuruga"],
       "frames": {
         "himeji": {
           "content": {
@@ -323,10 +247,7 @@
             "destinationEn": "Himeji"
           },
           "seconds": null,
-          "source": [
-            "front-i12-himeji",
-            "timetable"
-          ],
+          "source": ["front-i12-himeji", "timetable"],
           "dots": [
             ".................WW.....WWWWWWWWWWWWW.........................WWWWWWWWW....WW...................",
             ".................WW.....WWWWWWWWWWWWW.........................WWWWWWWWW....WWWWWWWWW............",
@@ -368,41 +289,24 @@
             "destinationEn": "Tsuruga"
           },
           "seconds": null,
-          "source": [
-            "front-tsuruga"
-          ],
+          "source": ["front-tsuruga"],
           "text": [
             {
               "s": "敦",
               "font": "jp",
-              "box": [
-                13,
-                0,
-                23,
-                22
-              ],
+              "box": [13, 0, 23, 22],
               "ink": "W"
             },
             {
               "s": "賀",
               "font": "jp",
-              "box": [
-                61,
-                0,
-                23,
-                22
-              ],
+              "box": [61, 0, 23, 22],
               "ink": "W"
             },
             {
               "s": "Tsuruga",
               "font": "enr",
-              "box": [
-                32,
-                24,
-                32,
-                7
-              ],
+              "box": [32, 24, 32, 7],
               "ink": "P"
             }
           ]
@@ -410,22 +314,14 @@
       }
     },
     "sideSign": {
-      "nodes": [
-        "sign_dest_side_L",
-        "sign_dest_side_R"
-      ],
+      "nodes": ["sign_dest_side_L", "sign_dest_side_R"],
       "material": "side_led",
       "kind": "led",
-      "dots": [
-        160,
-        32
-      ],
+      "dots": [160, 32],
       "dotPx": 8,
       "counted": "160 x 32, square dots of 6 mm: rows and columns counted on the close-up side-close; 0.96 x 0.192 m in a 1.01 x 0.215 m window.",
       "default": "special-rapid-himeji",
-      "rotation": [
-        "special-rapid-himeji"
-      ],
+      "rotation": ["special-rapid-himeji"],
       "bind": {
         "carNumber": "position"
       },
@@ -438,29 +334,15 @@
             "destinationEn": "Himeji"
           },
           "seconds": null,
-          "source": [
-            "side-close",
-            "side-himeji",
-            "timetable"
-          ],
+          "source": ["side-close", "side-himeji", "timetable"],
           "composed": "Type half with route letter from side-close (2016 or later unit, Kyoto train), destination half from side-himeji; the digit 8 is drawn in the style of the photographed 7 and 1.",
           "zones": [
             {
-              "rect": [
-                0,
-                2,
-                14,
-                15
-              ],
+              "rect": [0, 2, 14, 15],
               "color": "2a4cff"
             },
             {
-              "rect": [
-                0,
-                20,
-                64,
-                12
-              ],
+              "rect": [0, 20, 64, 12],
               "color": "2a4cff"
             }
           ],
@@ -502,19 +384,12 @@
       }
     },
     "saloonInfo": {
-      "nodes": [
-        "saloon_lcd_left"
-      ],
+      "nodes": ["saloon_lcd_left"],
       "material": "lcd_info",
       "kind": "lcd",
-      "canvas": [
-        1280,
-        720
-      ],
+      "canvas": [1280, 720],
       "default": "osaka-depart",
-      "rotation": [
-        "osaka-depart"
-      ],
+      "rotation": ["osaka-depart"],
       "bind": {
         "carNumber": "position"
       },
@@ -526,42 +401,24 @@
             "station": "大阪"
           },
           "seconds": null,
-          "source": [
-            "inside-lcd",
-            "timetable"
-          ],
+          "source": ["inside-lcd", "timetable"],
           "composed": "Layout of the next-stop page in inside-lcd (Rapid for Maibara, next Maiko), filled with train 3431M at Osaka.",
           "elements": [
             {
               "t": "rect",
-              "box": [
-                0,
-                0,
-                1280,
-                720
-              ],
+              "box": [0, 0, 1280, 720],
               "color": "f7f8fa"
             },
             {
               "t": "rect",
-              "box": [
-                0,
-                0,
-                1280,
-                316
-              ],
+              "box": [0, 0, 1280, 316],
               "color": "14182c"
             },
             {
               "t": "text",
               "s": "新快速",
               "font": "jp",
-              "box": [
-                40,
-                24,
-                246,
-                78
-              ],
+              "box": [40, 24, 246, 78],
               "color": "58a8ff",
               "slant": 0.18
             },
@@ -569,81 +426,46 @@
               "t": "text",
               "s": "姫路",
               "font": "jp",
-              "box": [
-                370,
-                26,
-                140,
-                70
-              ],
+              "box": [370, 26, 140, 70],
               "color": "ffffff"
             },
             {
               "t": "text",
               "s": "ゆき",
               "font": "jp",
-              "box": [
-                534,
-                42,
-                92,
-                52
-              ],
+              "box": [534, 42, 92, 52],
               "color": "ffffff"
             },
             {
               "t": "text",
               "s": "8",
               "font": "en",
-              "box": [
-                1170,
-                26,
-                48,
-                80
-              ],
+              "box": [1170, 26, 48, 80],
               "color": "ffffff"
             },
             {
               "t": "text",
               "s": "号車",
               "font": "jp",
-              "box": [
-                1156,
-                116,
-                78,
-                34
-              ],
+              "box": [1156, 116, 78, 34],
               "color": "ffffff"
             },
             {
               "t": "text",
               "s": "ただいま",
               "font": "jp",
-              "box": [
-                40,
-                208,
-                210,
-                52
-              ],
+              "box": [40, 208, 210, 52],
               "color": "ffffff"
             },
             {
               "t": "round",
-              "box": [
-                292,
-                164,
-                122,
-                122
-              ],
+              "box": [292, 164, 122, 122],
               "radius": 6,
               "color": "ffffff"
             },
             {
               "t": "round",
-              "box": [
-                298,
-                170,
-                110,
-                110
-              ],
+              "box": [298, 170, 110, 110],
               "radius": 4,
               "color": "0f6fd8"
             },
@@ -651,80 +473,45 @@
               "t": "text",
               "s": "A",
               "font": "sym",
-              "box": [
-                334,
-                180,
-                38,
-                36
-              ],
+              "box": [334, 180, 38, 36],
               "color": "ffffff"
             },
             {
               "t": "text",
               "s": "47",
               "font": "sym",
-              "box": [
-                320,
-                226,
-                66,
-                44
-              ],
+              "box": [320, 226, 66, 44],
               "color": "ffffff"
             },
             {
               "t": "text",
               "s": "大阪",
               "font": "jp",
-              "box": [
-                500,
-                166,
-                290,
-                126
-              ],
+              "box": [500, 166, 290, 126],
               "color": "ffffff"
             },
             {
               "t": "rect",
-              "box": [
-                0,
-                566,
-                1280,
-                62
-              ],
+              "box": [0, 566, 1280, 62],
               "color": "1566d6"
             },
             {
               "t": "text",
               "s": "大",
               "font": "jp",
-              "box": [
-                51,
-                340,
-                54,
-                62
-              ],
+              "box": [51, 340, 54, 62],
               "color": "16181e"
             },
             {
               "t": "text",
               "s": "阪",
               "font": "jp",
-              "box": [
-                51,
-                414,
-                54,
-                62
-              ],
+              "box": [51, 414, 54, 62],
               "color": "16181e"
             },
             {
               "t": "round",
-              "box": [
-                40,
-                522,
-                76,
-                34
-              ],
+              "box": [40, 522, 76, 34],
               "radius": 3,
               "color": "1566d6"
             },
@@ -732,20 +519,12 @@
               "t": "text",
               "s": "A47",
               "font": "en",
-              "box": [
-                49,
-                528,
-                58,
-                21
-              ],
+              "box": [49, 528, 58, 21],
               "color": "ffffff"
             },
             {
               "t": "disc",
-              "at": [
-                78,
-                597
-              ],
+              "at": [78, 597],
               "d": 50,
               "color": "ff5a36"
             },
@@ -753,34 +532,19 @@
               "t": "text",
               "s": "尼",
               "font": "jp",
-              "box": [
-                189,
-                340,
-                54,
-                62
-              ],
+              "box": [189, 340, 54, 62],
               "color": "16181e"
             },
             {
               "t": "text",
               "s": "崎",
               "font": "jp",
-              "box": [
-                189,
-                414,
-                54,
-                62
-              ],
+              "box": [189, 414, 54, 62],
               "color": "16181e"
             },
             {
               "t": "round",
-              "box": [
-                178,
-                522,
-                76,
-                34
-              ],
+              "box": [178, 522, 76, 34],
               "radius": 3,
               "color": "1566d6"
             },
@@ -788,20 +552,12 @@
               "t": "text",
               "s": "A49",
               "font": "en",
-              "box": [
-                187,
-                528,
-                58,
-                21
-              ],
+              "box": [187, 528, 58, 21],
               "color": "ffffff"
             },
             {
               "t": "disc",
-              "at": [
-                216,
-                597
-              ],
+              "at": [216, 597],
               "d": 50,
               "color": "ffffff"
             },
@@ -809,34 +565,19 @@
               "t": "text",
               "s": "芦",
               "font": "jp",
-              "box": [
-                327,
-                340,
-                54,
-                62
-              ],
+              "box": [327, 340, 54, 62],
               "color": "16181e"
             },
             {
               "t": "text",
               "s": "屋",
               "font": "jp",
-              "box": [
-                327,
-                414,
-                54,
-                62
-              ],
+              "box": [327, 414, 54, 62],
               "color": "16181e"
             },
             {
               "t": "round",
-              "box": [
-                316,
-                522,
-                76,
-                34
-              ],
+              "box": [316, 522, 76, 34],
               "radius": 3,
               "color": "1566d6"
             },
@@ -844,20 +585,12 @@
               "t": "text",
               "s": "A57",
               "font": "en",
-              "box": [
-                325,
-                528,
-                58,
-                21
-              ],
+              "box": [325, 528, 58, 21],
               "color": "ffffff"
             },
             {
               "t": "disc",
-              "at": [
-                354,
-                597
-              ],
+              "at": [354, 597],
               "d": 50,
               "color": "ffffff"
             },
@@ -865,46 +598,26 @@
               "t": "text",
               "s": "三",
               "font": "jp",
-              "box": [
-                465,
-                340,
-                54,
-                48
-              ],
+              "box": [465, 340, 54, 48],
               "color": "16181e"
             },
             {
               "t": "text",
               "s": "ノ",
               "font": "jp",
-              "box": [
-                465,
-                400,
-                54,
-                48
-              ],
+              "box": [465, 400, 54, 48],
               "color": "16181e"
             },
             {
               "t": "text",
               "s": "宮",
               "font": "jp",
-              "box": [
-                465,
-                460,
-                54,
-                48
-              ],
+              "box": [465, 460, 54, 48],
               "color": "16181e"
             },
             {
               "t": "round",
-              "box": [
-                454,
-                522,
-                76,
-                34
-              ],
+              "box": [454, 522, 76, 34],
               "radius": 3,
               "color": "1566d6"
             },
@@ -912,20 +625,12 @@
               "t": "text",
               "s": "A61",
               "font": "en",
-              "box": [
-                463,
-                528,
-                58,
-                21
-              ],
+              "box": [463, 528, 58, 21],
               "color": "ffffff"
             },
             {
               "t": "disc",
-              "at": [
-                492,
-                597
-              ],
+              "at": [492, 597],
               "d": 50,
               "color": "ffffff"
             },
@@ -933,34 +638,19 @@
               "t": "text",
               "s": "神",
               "font": "jp",
-              "box": [
-                603,
-                340,
-                54,
-                62
-              ],
+              "box": [603, 340, 54, 62],
               "color": "16181e"
             },
             {
               "t": "text",
               "s": "戸",
               "font": "jp",
-              "box": [
-                603,
-                414,
-                54,
-                62
-              ],
+              "box": [603, 414, 54, 62],
               "color": "16181e"
             },
             {
               "t": "round",
-              "box": [
-                592,
-                522,
-                76,
-                34
-              ],
+              "box": [592, 522, 76, 34],
               "radius": 3,
               "color": "1566d6"
             },
@@ -968,20 +658,12 @@
               "t": "text",
               "s": "A63",
               "font": "en",
-              "box": [
-                601,
-                528,
-                58,
-                21
-              ],
+              "box": [601, 528, 58, 21],
               "color": "ffffff"
             },
             {
               "t": "disc",
-              "at": [
-                630,
-                597
-              ],
+              "at": [630, 597],
               "d": 50,
               "color": "ffffff"
             },
@@ -989,34 +671,19 @@
               "t": "text",
               "s": "明",
               "font": "jp",
-              "box": [
-                741,
-                340,
-                54,
-                62
-              ],
+              "box": [741, 340, 54, 62],
               "color": "16181e"
             },
             {
               "t": "text",
               "s": "石",
               "font": "jp",
-              "box": [
-                741,
-                414,
-                54,
-                62
-              ],
+              "box": [741, 414, 54, 62],
               "color": "16181e"
             },
             {
               "t": "round",
-              "box": [
-                730,
-                522,
-                76,
-                34
-              ],
+              "box": [730, 522, 76, 34],
               "radius": 3,
               "color": "1566d6"
             },
@@ -1024,20 +691,12 @@
               "t": "text",
               "s": "A73",
               "font": "en",
-              "box": [
-                739,
-                528,
-                58,
-                21
-              ],
+              "box": [739, 528, 58, 21],
               "color": "ffffff"
             },
             {
               "t": "disc",
-              "at": [
-                768,
-                597
-              ],
+              "at": [768, 597],
               "d": 50,
               "color": "ffffff"
             },
@@ -1045,46 +704,26 @@
               "t": "text",
               "s": "西",
               "font": "jp",
-              "box": [
-                879,
-                340,
-                54,
-                48
-              ],
+              "box": [879, 340, 54, 48],
               "color": "16181e"
             },
             {
               "t": "text",
               "s": "明",
               "font": "jp",
-              "box": [
-                879,
-                400,
-                54,
-                48
-              ],
+              "box": [879, 400, 54, 48],
               "color": "16181e"
             },
             {
               "t": "text",
               "s": "石",
               "font": "jp",
-              "box": [
-                879,
-                460,
-                54,
-                48
-              ],
+              "box": [879, 460, 54, 48],
               "color": "16181e"
             },
             {
               "t": "round",
-              "box": [
-                868,
-                522,
-                76,
-                34
-              ],
+              "box": [868, 522, 76, 34],
               "radius": 3,
               "color": "1566d6"
             },
@@ -1092,20 +731,12 @@
               "t": "text",
               "s": "A74",
               "font": "en",
-              "box": [
-                877,
-                528,
-                58,
-                21
-              ],
+              "box": [877, 528, 58, 21],
               "color": "ffffff"
             },
             {
               "t": "disc",
-              "at": [
-                906,
-                597
-              ],
+              "at": [906, 597],
               "d": 50,
               "color": "ffffff"
             },
@@ -1113,46 +744,26 @@
               "t": "text",
               "s": "加",
               "font": "jp",
-              "box": [
-                1017,
-                340,
-                54,
-                48
-              ],
+              "box": [1017, 340, 54, 48],
               "color": "16181e"
             },
             {
               "t": "text",
               "s": "古",
               "font": "jp",
-              "box": [
-                1017,
-                400,
-                54,
-                48
-              ],
+              "box": [1017, 400, 54, 48],
               "color": "16181e"
             },
             {
               "t": "text",
               "s": "川",
               "font": "jp",
-              "box": [
-                1017,
-                460,
-                54,
-                48
-              ],
+              "box": [1017, 460, 54, 48],
               "color": "16181e"
             },
             {
               "t": "round",
-              "box": [
-                1006,
-                522,
-                76,
-                34
-              ],
+              "box": [1006, 522, 76, 34],
               "radius": 3,
               "color": "1566d6"
             },
@@ -1160,20 +771,12 @@
               "t": "text",
               "s": "A79",
               "font": "en",
-              "box": [
-                1015,
-                528,
-                58,
-                21
-              ],
+              "box": [1015, 528, 58, 21],
               "color": "ffffff"
             },
             {
               "t": "disc",
-              "at": [
-                1044,
-                597
-              ],
+              "at": [1044, 597],
               "d": 50,
               "color": "ffffff"
             },
@@ -1181,34 +784,19 @@
               "t": "text",
               "s": "姫",
               "font": "jp",
-              "box": [
-                1155,
-                340,
-                54,
-                62
-              ],
+              "box": [1155, 340, 54, 62],
               "color": "16181e"
             },
             {
               "t": "text",
               "s": "路",
               "font": "jp",
-              "box": [
-                1155,
-                414,
-                54,
-                62
-              ],
+              "box": [1155, 414, 54, 62],
               "color": "16181e"
             },
             {
               "t": "round",
-              "box": [
-                1144,
-                522,
-                76,
-                34
-              ],
+              "box": [1144, 522, 76, 34],
               "radius": 3,
               "color": "1566d6"
             },
@@ -1216,20 +804,12 @@
               "t": "text",
               "s": "A85",
               "font": "en",
-              "box": [
-                1153,
-                528,
-                58,
-                21
-              ],
+              "box": [1153, 528, 58, 21],
               "color": "ffffff"
             },
             {
               "t": "disc",
-              "at": [
-                1182,
-                597
-              ],
+              "at": [1182, 597],
               "d": 50,
               "color": "ffffff"
             }
@@ -1238,46 +818,30 @@
       }
     },
     "saloonAd": {
-      "nodes": [
-        "saloon_lcd_right"
-      ],
+      "nodes": ["saloon_lcd_right"],
       "material": "lcd_ad",
       "kind": "lcd",
-      "canvas": [
-        1280,
-        720
-      ],
+      "canvas": [1280, 720],
       "default": "seaside",
-      "rotation": [
-        "seaside"
-      ],
+      "rotation": ["seaside"],
       "frames": {
         "seaside": {
           "content": {
             "ad": "Original coastal travel motif"
           },
           "seconds": null,
-          "source": [
-            "own-art"
-          ],
+          "source": ["own-art"],
           "art": true
         }
       }
     },
     "cabMonitor": {
-      "nodes": [
-        "cab_mfd_right"
-      ],
+      "nodes": ["cab_mfd_right"],
       "material": "monitor",
       "kind": "lcd",
-      "canvas": [
-        1024,
-        768
-      ],
+      "canvas": [1024, 768],
       "default": "status",
-      "rotation": [
-        "status"
-      ],
+      "rotation": ["status"],
       "frames": {
         "status": {
           "content": {
@@ -1288,151 +852,83 @@
             "time": "10:15"
           },
           "seconds": null,
-          "source": [
-            "cab-0-ref",
-            "timetable"
-          ],
+          "source": ["cab-0-ref", "timetable"],
           "composed": "Driver monitor status page inferred from 225-0 cab photo for 8-car set I12 train 3431M.",
           "elements": [
             {
               "t": "rect",
-              "box": [
-                0,
-                0,
-                1024,
-                768
-              ],
+              "box": [0, 0, 1024, 768],
               "color": "101824"
             },
             {
               "t": "rect",
-              "box": [
-                0,
-                0,
-                1024,
-                88
-              ],
+              "box": [0, 0, 1024, 88],
               "color": "1c3458"
             },
             {
               "t": "text",
               "s": "車両情報モニタ  I12編成 (8両)",
               "font": "jp",
-              "box": [
-                24,
-                22,
-                480,
-                44
-              ],
+              "box": [24, 22, 480, 44],
               "color": "eef4ff"
             },
             {
               "t": "text",
               "s": "3431M  新快速 姫路  大阪 10:15",
               "font": "jp",
-              "box": [
-                520,
-                24,
-                480,
-                40
-              ],
+              "box": [520, 24, 480, 40],
               "color": "ffe066"
             },
             {
               "t": "rect",
-              "box": [
-                24,
-                118,
-                976,
-                220
-              ],
+              "box": [24, 118, 976, 220],
               "color": "182436"
             },
             {
               "t": "round",
-              "box": [
-                44,
-                150,
-                108,
-                120
-              ],
+              "box": [44, 150, 108, 120],
               "radius": 8,
               "color": "22588c"
             },
             {
               "t": "round",
-              "box": [
-                162,
-                150,
-                108,
-                120
-              ],
+              "box": [162, 150, 108, 120],
               "radius": 8,
               "color": "20466c"
             },
             {
               "t": "round",
-              "box": [
-                280,
-                150,
-                108,
-                120
-              ],
+              "box": [280, 150, 108, 120],
               "radius": 8,
               "color": "20466c"
             },
             {
               "t": "round",
-              "box": [
-                398,
-                150,
-                108,
-                120
-              ],
+              "box": [398, 150, 108, 120],
               "radius": 8,
               "color": "22588c"
             },
             {
               "t": "round",
-              "box": [
-                516,
-                150,
-                108,
-                120
-              ],
+              "box": [516, 150, 108, 120],
               "radius": 8,
               "color": "20466c"
             },
             {
               "t": "round",
-              "box": [
-                634,
-                150,
-                108,
-                120
-              ],
+              "box": [634, 150, 108, 120],
               "radius": 8,
               "color": "20466c"
             },
             {
               "t": "round",
-              "box": [
-                752,
-                150,
-                108,
-                120
-              ],
+              "box": [752, 150, 108, 120],
               "radius": 8,
               "color": "22588c"
             },
             {
               "t": "round",
-              "box": [
-                870,
-                150,
-                108,
-                120
-              ],
+              "box": [870, 150, 108, 120],
               "radius": 8,
               "color": "20466c"
             },
@@ -1440,92 +936,52 @@
               "t": "text",
               "s": "8  7  6  5  4  3  2  1",
               "font": "en",
-              "box": [
-                72,
-                168,
-                880,
-                38
-              ],
+              "box": [72, 168, 880, 38],
               "color": "ffffff"
             },
             {
               "t": "text",
               "s": "戸閉 正常    制動 正常    空調 自動    パンタ 上昇",
               "font": "jp",
-              "box": [
-                48,
-                376,
-                920,
-                44
-              ],
+              "box": [48, 376, 920, 44],
               "color": "68e89a"
             },
             {
               "t": "rect",
-              "box": [
-                24,
-                460,
-                470,
-                260
-              ],
+              "box": [24, 460, 470, 260],
               "color": "182436"
             },
             {
               "t": "text",
               "s": "BC 320 kPa    MR 810 kPa",
               "font": "en",
-              "box": [
-                48,
-                496,
-                420,
-                36
-              ],
+              "box": [48, 496, 420, 36],
               "color": "dce8f8"
             },
             {
               "t": "text",
               "s": "架線 1520 V   速度 0 km/h",
               "font": "jp",
-              "box": [
-                48,
-                566,
-                420,
-                36
-              ],
+              "box": [48, 566, 420, 36],
               "color": "dce8f8"
             },
             {
               "t": "rect",
-              "box": [
-                530,
-                460,
-                470,
-                260
-              ],
+              "box": [530, 460, 470, 260],
               "color": "182436"
             },
             {
               "t": "text",
               "s": "次駅  尼崎  10:21",
               "font": "jp",
-              "box": [
-                560,
-                504,
-                380,
-                48
-              ],
+              "box": [560, 504, 380, 48],
               "color": "ffe066"
             },
             {
               "t": "text",
               "s": "ATS-P  正常動作",
               "font": "jp",
-              "box": [
-                560,
-                588,
-                340,
-                40
-              ],
+              "box": [560, 588, 340, 40],
               "color": "68e89a"
             }
           ]

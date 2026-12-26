@@ -86,88 +86,207 @@
       "license": "AGPL-3.0-only"
     }
   ],
-  "mesh": {"smoothAngleDeg": 38},
+  "mesh": { "smoothAngleDeg": 38 },
   "materials": {
-    "silver": {"paint": true, "color": "a19f9b", "metallic": 0.6, "roughness": 0.36, "clearcoat": 0.9, "clearcoatRoughness": 0.06},
-    "charcoal": {"paint": true, "color": "41454d", "metallic": 0.35, "roughness": 0.36, "clearcoat": 0.9, "clearcoatRoughness": 0.06},
-    "band_white": {"paint": true, "color": "eceeec", "metallic": 0.04, "roughness": 0.34, "clearcoat": 0.9, "clearcoatRoughness": 0.06},
-    "band_brown": {"paint": true, "color": "4a3a36", "metallic": 0.06, "roughness": 0.36, "clearcoat": 0.9, "clearcoatRoughness": 0.06},
-    "band_blue": {"paint": true, "color": "2350a4", "metallic": 0.08, "roughness": 0.34, "clearcoat": 0.9, "clearcoatRoughness": 0.06},
-    "band_khaki": {"paint": true, "color": "90876b", "metallic": 0.25, "roughness": 0.36, "clearcoat": 0.9, "clearcoatRoughness": 0.06},
-    "film_white": {"color": "eceeec", "metallic": 0.04, "roughness": 0.36},
-    "film_brown": {"color": "57443c", "metallic": 0.2, "roughness": 0.36},
-    "film_blue": {"color": "2350a4", "metallic": 0.08, "roughness": 0.34},
-    "film_khaki": {"color": "988d74", "metallic": 0.3, "roughness": 0.36},
-    "fender": {"color": "b2b5b7", "metallic": 0.62, "roughness": 0.36},
-    "tread": {"color": "a9acae", "metallic": 0.5, "roughness": 0.46},
-    "coupler": {"color": "6f7376", "metallic": 0.45, "roughness": 0.56},
-    "rust": {"color": "635144", "metallic": 0.45, "roughness": 0.72},
-    "cone": {"color": "8a8d90", "metallic": 0.5, "roughness": 0.5},
-    "lamp_case": {"color": "15181c", "metallic": 0.25, "roughness": 0.34},
-    "lamp_cover": {"color": "1a2228", "metallic": 0.05, "roughness": 0.05, "alpha": 0.22},
-    "lamp_ring": {"color": "9fa6ac", "metallic": 0.78, "roughness": 0.24},
-    "lamp_reflector": {"color": "d8dfe4", "metallic": 0.9, "roughness": 0.14},
-    "head": {"color": "ffffff", "unlit": "727a82", "metallic": 0, "roughness": 0.14, "emission": 7.5, "texture": true},
-    "tail": {"color": "7c1c22", "metallic": 0.1, "roughness": 0.16},
-    "roof": {"color": "a2a7aa", "metallic": 0.2, "roughness": 0.62},
-    "hvac": {"color": "d3d5d4", "metallic": 0.2, "roughness": 0.42},
-    "insulator": {"color": "e0e3e4", "metallic": 0, "roughness": 0.28},
-    "strip": {"color": "8f9598", "metallic": 0.06, "roughness": 0.84},
-    "ivory": {"color": "ecebe6", "metallic": 0.02, "roughness": 0.44},
-    "ceiling": {"color": "f2f2ee", "metallic": 0.02, "roughness": 0.42},
-    "lamp": {"color": "f8fbff", "metallic": 0, "roughness": 0.42, "emission": 4.2},
-    "seam_light": {"color": "b4b8bc", "metallic": 0.1, "roughness": 0.5},
-    "chrome": {"color": "e4e8ec", "metallic": 0.94, "roughness": 0.14},
-    "handrail": {"color": "e3962c", "metallic": 0.02, "roughness": 0.34},
-    "belt": {"color": "ded2b4", "metallic": 0, "roughness": 0.7},
-    "strap": {"color": "de8d34", "metallic": 0.02, "roughness": 0.32},
-    "seat_back": {"color": "d8d4ca", "metallic": 0.04, "roughness": 0.44},
-    "seat_arm": {"color": "a9aaa3", "metallic": 0.1, "roughness": 0.46},
-    "headcloth": {"color": "ded8c6", "metallic": 0, "roughness": 0.86},
-    "moquette_plain": {"color": "ffffff", "metallic": 0, "roughness": 0.94, "texture": true, "uvScale": 4},
-    "moquette_pattern": {"color": "ffffff", "metallic": 0, "roughness": 0.94, "texture": true, "uvScale": 4},
-    "moquette_priority": {"color": "ffffff", "metallic": 0, "roughness": 0.94, "texture": true, "uvScale": 4},
-    "floor": {"color": "ffffff", "metallic": 0, "roughness": 0.42, "texture": true, "uvScale": 0.85},
-    "skirting": {"color": "83888a", "metallic": 0.4, "roughness": 0.44},
-    "glass_door": {"color": "20302f", "metallic": 0.12, "roughness": 0.06, "alpha": 0.32},
-    "cabwall": {"color": "b8b4aa", "metallic": 0.04, "roughness": 0.48},
-    "cabfloor": {"color": "54585c", "metallic": 0.08, "roughness": 0.68},
-    "desk": {"color": "3c3835", "metallic": 0.08, "roughness": 0.52},
-    "desk_top": {"color": "282b2e", "metallic": 0.08, "roughness": 0.56},
-    "bezel": {"color": "1e2226", "metallic": 0.12, "roughness": 0.46},
-    "bracket": {"color": "747c84", "metallic": 0.45, "roughness": 0.44},
-    "decals": {"color": "ffffff", "metallic": 0, "roughness": 0.42, "texture": true, "alphaClip": true, "flatSpecular": true},
-    "front_type": {"color": "ffffff", "metallic": 0, "roughness": 0.4, "emission": 1.55, "texture": true, "flatSpecular": true},
-    "front_dest": {"color": "ffffff", "metallic": 0, "roughness": 0.4, "emission": 1.55, "texture": true, "flatSpecular": true},
-    "side_led": {"color": "ffffff", "metallic": 0, "roughness": 0.4, "emission": 1.55, "texture": true, "flatSpecular": true},
-    "lcd_info": {"color": "ffffff", "metallic": 0, "roughness": 0.24, "emission": 0.85, "texture": true},
-    "lcd_ad": {"color": "ffffff", "metallic": 0, "roughness": 0.24, "emission": 0.85, "texture": true},
-    "monitor": {"color": "ffffff", "metallic": 0, "roughness": 0.22, "emission": 0.8, "texture": true},
-    "poster1": {"color": "ffffff", "metallic": 0, "roughness": 0.55, "texture": true},
-    "poster2": {"color": "ffffff", "metallic": 0, "roughness": 0.55, "texture": true},
-    "poster3": {"color": "ffffff", "metallic": 0, "roughness": 0.55, "texture": true},
-    "destination": {"texture": false},
-    "speed": {"texture": false},
-    "lcd": {"texture": false},
-    "exit": {"texture": false},
-    "service_id": {"texture": false},
-    "header": {"texture": false},
-    "door": {"texture": false},
-    "grip": {"texture": false},
-    "print": {"texture": false},
-    "front": {"texture": false},
-    "moquette": {"texture": false},
-    "pad": {"texture": false},
-    "film_khaki2": {"color": "a8a192", "metallic": 0.52, "roughness": 0.33},
-    "film_khaki3": {"color": "b5b3ad", "metallic": 0.74, "roughness": 0.3},
-    "service": {"color": "a3a8aa", "metallic": 0.25, "roughness": 0.52},
-    "yellow": {"color": "f2c71a", "metallic": 0.02, "roughness": 0.42},
-    "blind": {"color": "dcd8d2", "metallic": 0, "roughness": 0.82},
-    "duct": {"color": "8b8f90", "metallic": 0.18, "roughness": 0.52},
-    "seam_dark": {"color": "2c2422", "metallic": 0, "roughness": 0.85},
-    "headgreen": {"color": "3f9a68", "metallic": 0, "roughness": 0.84},
-    "toilet_wall": {"color": "dcdad2", "metallic": 0.04, "roughness": 0.42},
-    "signal": {"color": "b9282a", "metallic": 0.05, "roughness": 0.4}
+    "silver": {
+      "paint": true,
+      "color": "a19f9b",
+      "metallic": 0.6,
+      "roughness": 0.36,
+      "clearcoat": 0.9,
+      "clearcoatRoughness": 0.06
+    },
+    "charcoal": {
+      "paint": true,
+      "color": "41454d",
+      "metallic": 0.35,
+      "roughness": 0.36,
+      "clearcoat": 0.9,
+      "clearcoatRoughness": 0.06
+    },
+    "band_white": {
+      "paint": true,
+      "color": "eceeec",
+      "metallic": 0.04,
+      "roughness": 0.34,
+      "clearcoat": 0.9,
+      "clearcoatRoughness": 0.06
+    },
+    "band_brown": {
+      "paint": true,
+      "color": "4a3a36",
+      "metallic": 0.06,
+      "roughness": 0.36,
+      "clearcoat": 0.9,
+      "clearcoatRoughness": 0.06
+    },
+    "band_blue": {
+      "paint": true,
+      "color": "2350a4",
+      "metallic": 0.08,
+      "roughness": 0.34,
+      "clearcoat": 0.9,
+      "clearcoatRoughness": 0.06
+    },
+    "band_khaki": {
+      "paint": true,
+      "color": "90876b",
+      "metallic": 0.25,
+      "roughness": 0.36,
+      "clearcoat": 0.9,
+      "clearcoatRoughness": 0.06
+    },
+    "film_white": { "color": "eceeec", "metallic": 0.04, "roughness": 0.36 },
+    "film_brown": { "color": "57443c", "metallic": 0.2, "roughness": 0.36 },
+    "film_blue": { "color": "2350a4", "metallic": 0.08, "roughness": 0.34 },
+    "film_khaki": { "color": "988d74", "metallic": 0.3, "roughness": 0.36 },
+    "fender": { "color": "b2b5b7", "metallic": 0.62, "roughness": 0.36 },
+    "tread": { "color": "a9acae", "metallic": 0.5, "roughness": 0.46 },
+    "coupler": { "color": "6f7376", "metallic": 0.45, "roughness": 0.56 },
+    "rust": { "color": "635144", "metallic": 0.45, "roughness": 0.72 },
+    "cone": { "color": "8a8d90", "metallic": 0.5, "roughness": 0.5 },
+    "lamp_case": { "color": "15181c", "metallic": 0.25, "roughness": 0.34 },
+    "lamp_cover": { "color": "1a2228", "metallic": 0.05, "roughness": 0.05, "alpha": 0.22 },
+    "lamp_ring": { "color": "9fa6ac", "metallic": 0.78, "roughness": 0.24 },
+    "lamp_reflector": { "color": "d8dfe4", "metallic": 0.9, "roughness": 0.14 },
+    "head": {
+      "color": "ffffff",
+      "unlit": "727a82",
+      "metallic": 0,
+      "roughness": 0.14,
+      "emission": 7.5,
+      "texture": true
+    },
+    "tail": { "color": "7c1c22", "metallic": 0.1, "roughness": 0.16 },
+    "roof": { "color": "a2a7aa", "metallic": 0.2, "roughness": 0.62 },
+    "hvac": { "color": "d3d5d4", "metallic": 0.2, "roughness": 0.42 },
+    "insulator": { "color": "e0e3e4", "metallic": 0, "roughness": 0.28 },
+    "strip": { "color": "8f9598", "metallic": 0.06, "roughness": 0.84 },
+    "ivory": { "color": "ecebe6", "metallic": 0.02, "roughness": 0.44 },
+    "ceiling": { "color": "f2f2ee", "metallic": 0.02, "roughness": 0.42 },
+    "lamp": { "color": "f8fbff", "metallic": 0, "roughness": 0.42, "emission": 4.2 },
+    "seam_light": { "color": "b4b8bc", "metallic": 0.1, "roughness": 0.5 },
+    "chrome": { "color": "e4e8ec", "metallic": 0.94, "roughness": 0.14 },
+    "handrail": { "color": "e3962c", "metallic": 0.02, "roughness": 0.34 },
+    "belt": { "color": "ded2b4", "metallic": 0, "roughness": 0.7 },
+    "strap": { "color": "de8d34", "metallic": 0.02, "roughness": 0.32 },
+    "seat_back": { "color": "d8d4ca", "metallic": 0.04, "roughness": 0.44 },
+    "seat_arm": { "color": "a9aaa3", "metallic": 0.1, "roughness": 0.46 },
+    "headcloth": { "color": "ded8c6", "metallic": 0, "roughness": 0.86 },
+    "moquette_plain": {
+      "color": "ffffff",
+      "metallic": 0,
+      "roughness": 0.94,
+      "texture": true,
+      "uvScale": 4
+    },
+    "moquette_pattern": {
+      "color": "ffffff",
+      "metallic": 0,
+      "roughness": 0.94,
+      "texture": true,
+      "uvScale": 4
+    },
+    "moquette_priority": {
+      "color": "ffffff",
+      "metallic": 0,
+      "roughness": 0.94,
+      "texture": true,
+      "uvScale": 4
+    },
+    "floor": {
+      "color": "ffffff",
+      "metallic": 0,
+      "roughness": 0.42,
+      "texture": true,
+      "uvScale": 0.85
+    },
+    "skirting": { "color": "83888a", "metallic": 0.4, "roughness": 0.44 },
+    "glass_door": { "color": "20302f", "metallic": 0.12, "roughness": 0.06, "alpha": 0.32 },
+    "cabwall": { "color": "b8b4aa", "metallic": 0.04, "roughness": 0.48 },
+    "cabfloor": { "color": "54585c", "metallic": 0.08, "roughness": 0.68 },
+    "desk": { "color": "3c3835", "metallic": 0.08, "roughness": 0.52 },
+    "desk_top": { "color": "282b2e", "metallic": 0.08, "roughness": 0.56 },
+    "bezel": { "color": "1e2226", "metallic": 0.12, "roughness": 0.46 },
+    "bracket": { "color": "747c84", "metallic": 0.45, "roughness": 0.44 },
+    "decals": {
+      "color": "ffffff",
+      "metallic": 0,
+      "roughness": 0.42,
+      "texture": true,
+      "alphaClip": true,
+      "flatSpecular": true
+    },
+    "front_type": {
+      "color": "ffffff",
+      "metallic": 0,
+      "roughness": 0.4,
+      "emission": 1.55,
+      "texture": true,
+      "flatSpecular": true
+    },
+    "front_dest": {
+      "color": "ffffff",
+      "metallic": 0,
+      "roughness": 0.4,
+      "emission": 1.55,
+      "texture": true,
+      "flatSpecular": true
+    },
+    "side_led": {
+      "color": "ffffff",
+      "metallic": 0,
+      "roughness": 0.4,
+      "emission": 1.55,
+      "texture": true,
+      "flatSpecular": true
+    },
+    "lcd_info": {
+      "color": "ffffff",
+      "metallic": 0,
+      "roughness": 0.24,
+      "emission": 0.85,
+      "texture": true
+    },
+    "lcd_ad": {
+      "color": "ffffff",
+      "metallic": 0,
+      "roughness": 0.24,
+      "emission": 0.85,
+      "texture": true
+    },
+    "monitor": {
+      "color": "ffffff",
+      "metallic": 0,
+      "roughness": 0.22,
+      "emission": 0.8,
+      "texture": true
+    },
+    "poster1": { "color": "ffffff", "metallic": 0, "roughness": 0.55, "texture": true },
+    "poster2": { "color": "ffffff", "metallic": 0, "roughness": 0.55, "texture": true },
+    "poster3": { "color": "ffffff", "metallic": 0, "roughness": 0.55, "texture": true },
+    "destination": { "texture": false },
+    "speed": { "texture": false },
+    "lcd": { "texture": false },
+    "exit": { "texture": false },
+    "service_id": { "texture": false },
+    "header": { "texture": false },
+    "door": { "texture": false },
+    "grip": { "texture": false },
+    "print": { "texture": false },
+    "front": { "texture": false },
+    "moquette": { "texture": false },
+    "pad": { "texture": false },
+    "film_khaki2": { "color": "a8a192", "metallic": 0.52, "roughness": 0.33 },
+    "film_khaki3": { "color": "b5b3ad", "metallic": 0.74, "roughness": 0.3 },
+    "service": { "color": "a3a8aa", "metallic": 0.25, "roughness": 0.52 },
+    "yellow": { "color": "f2c71a", "metallic": 0.02, "roughness": 0.42 },
+    "blind": { "color": "dcd8d2", "metallic": 0, "roughness": 0.82 },
+    "duct": { "color": "8b8f90", "metallic": 0.18, "roughness": 0.52 },
+    "seam_dark": { "color": "2c2422", "metallic": 0, "roughness": 0.85 },
+    "headgreen": { "color": "3f9a68", "metallic": 0, "roughness": 0.84 },
+    "toilet_wall": { "color": "dcdad2", "metallic": 0.04, "roughness": 0.42 },
+    "signal": { "color": "b9282a", "metallic": 0.05, "roughness": 0.4 }
   },
   "defaults": {
     "couplingLength": 20.0,
@@ -176,10 +295,21 @@
       "front": 9.75,
       "width": 2.95,
       "wall": [0.93, 3.325],
-      "glazing": {"z": 1.4698, "frame": {"material": "inox", "w": 0.03, "t": 0.004, "recess": 0.012, "seal": 0.012, "inner": "ivory", "reveal": true}},
-      "skin": {"z": 1.467, "t": 0.005},
+      "glazing": {
+        "z": 1.4698,
+        "frame": {
+          "material": "inox",
+          "w": 0.03,
+          "t": 0.004,
+          "recess": 0.012,
+          "seal": 0.012,
+          "inner": "ivory",
+          "reveal": true
+        }
+      },
+      "skin": { "z": 1.467, "t": 0.005 },
       "taper": [[0.93, 0.09], [1.1, 0.062], [1.3, 0.034], [1.5, 0.012], [1.72, 0]],
-      "lining": {"material": "ivory", "z": 1.385, "t": 0.04, "low": 1.115},
+      "lining": { "material": "ivory", "z": 1.385, "t": 0.04, "low": 1.115 },
       "finishes": {
         "main": [
           ["brushed", 0.93, 1.44],
@@ -212,10 +342,18 @@
           ["silver", 1.785, 3.325]
         ]
       },
-      "beads": {"main": [["seam", 1.8075, 1.4697, 0.004, 0.0014], ["inox", 0.943, 1.4698, 0.012, 0.005]], "door": [["inox", 0.943, 1.4698, 0.012, 0.005]], "cab": []},
-      "slabs": [["graphite", 1.004, 0.21, 2.6, 0.036], ["floor", 1.112, 0.016, 2.72, 0], ["ivory", 3.385, 0.05, 2.7, 0.01]],
+      "beads": {
+        "main": [["seam", 1.8075, 1.4697, 0.004, 0.0014], ["inox", 0.943, 1.4698, 0.012, 0.005]],
+        "door": [["inox", 0.943, 1.4698, 0.012, 0.005]],
+        "cab": []
+      },
+      "slabs": [
+        ["graphite", 1.004, 0.21, 2.6, 0.036],
+        ["floor", 1.112, 0.016, 2.72, 0],
+        ["ivory", 3.385, 0.05, 2.7, 0.01]
+      ],
       "eave": [[3.325, 1.475], [3.388, 1.46], [3.436, 1.415], [3.47, 1.335], [3.49, 1.23]],
-      "crown": {"y": 3.63, "drop": 0.14, "half": 1.23},
+      "crown": { "y": 3.63, "drop": 0.14, "half": 1.23 },
       "roofInner": [3.325, 1.365, 3.43],
       "rails": [["seam", 3.3245, 1.4705, 0.003, 0.003, 0.001]],
       "sills": []
@@ -226,10 +364,10 @@
       "leaf": 0.65,
       "height": 1.838,
       "centerY": 2.055,
-      "glass": {"w": 0.47, "h": 0.95, "y": 2.395, "r": 0.07},
+      "glass": { "w": 0.47, "h": 0.95, "y": 2.395, "r": 0.07 },
       "corner": "brushed",
       "core": "alloy",
-      "skin": {"material": "brushed", "uv": "steel"},
+      "skin": { "material": "brushed", "uv": "steel" },
       "inner": "ivory",
       "trim": "bare",
       "bands": [
@@ -244,19 +382,51 @@
       "surround": [0.7, 3.02, 1.125, 0.145],
       "surroundW": 0.048,
       "leafLabels": [
-        {"face": "out", "dx": -0.165, "y": 2.5, "w": 0.075, "h": 0.075, "rect": [1024, 1408, 128, 128], "material": "decals"},
-        {"face": "out", "dx": 0.165, "y": 2.02, "w": 0.06, "h": 0.06, "rect": [1168, 1408, 128, 128], "material": "decals"},
-        {"face": "in", "dx": -0.165, "y": 2.45, "w": 0.085, "h": 0.085, "rect": [1024, 1408, 128, 128], "material": "decals"},
-        {"face": "in", "dx": 0.165, "y": 2.02, "w": 0.07, "h": 0.07, "rect": [1168, 1408, 128, 128], "material": "decals"}
+        {
+          "face": "out",
+          "dx": -0.165,
+          "y": 2.5,
+          "w": 0.075,
+          "h": 0.075,
+          "rect": [1024, 1408, 128, 128],
+          "material": "decals"
+        },
+        {
+          "face": "out",
+          "dx": 0.165,
+          "y": 2.02,
+          "w": 0.06,
+          "h": 0.06,
+          "rect": [1168, 1408, 128, 128],
+          "material": "decals"
+        },
+        {
+          "face": "in",
+          "dx": -0.165,
+          "y": 2.45,
+          "w": 0.085,
+          "h": 0.085,
+          "rect": [1024, 1408, 128, 128],
+          "material": "decals"
+        },
+        {
+          "face": "in",
+          "dx": 0.165,
+          "y": 2.02,
+          "w": 0.07,
+          "h": 0.07,
+          "rect": [1168, 1408, 128, 128],
+          "material": "decals"
+        }
       ],
-      "kick": {"y1": 1.24, "material": "inox"},
-      "header": {"inner": "ivory", "indicator": false},
+      "kick": { "y1": 1.24, "material": "inox" },
+      "header": { "inner": "ivory", "indicator": false },
       "displays": [],
       "threshold": [1.3, 0.1],
-      "jamb": {"material": "yellow", "x": 0.686, "z": 1.362, "w": 0.044}
+      "jamb": { "material": "yellow", "x": 0.686, "z": 1.362, "w": 0.044 }
     },
     "sideSign": {
-      "x": {"L": [-3.6], "R": [3.6]},
+      "x": { "L": [-3.6], "R": [3.6] },
       "y": 3.13,
       "z": 1.4726,
       "w": 0.96,
@@ -266,24 +436,43 @@
       "material": "side_led",
       "node": "sign_dest_side_"
     },
-    "fittings": [{"type": "pilot", "x": [4.35], "y": 3.1, "k": "signal", "sides": "R"}, {"type": "pilot", "x": [-4.35], "y": 3.1, "k": "signal", "sides": "L"}],
+    "fittings": [
+      { "type": "pilot", "x": [4.35], "y": 3.1, "k": "signal", "sides": "R" },
+      { "type": "pilot", "x": [-4.35], "y": 3.1, "k": "signal", "sides": "L" }
+    ],
     "gangway": {
       "lining": "ivory",
       "outer": "dull",
       "frame": true,
       "post": 0.112,
       "bulkhead": [2.165, 2.11, 0.985, 0.95],
-      "guard": {"material": "rubber", "y": [1.15, 2.95], "w": 0.2, "z": 1.32, "t": 0.035},
+      "guard": { "material": "rubber", "y": [1.15, 2.95], "w": 0.2, "z": 1.32, "t": 0.035 },
       "fittings": []
     },
-    "bogies": {"type": "beam", "centers": [-6.9, 6.9], "wheelbase": 2.1, "wheel": 0.86, "gauge": 1.067, "motors": true},
+    "bogies": {
+      "type": "beam",
+      "centers": [-6.9, 6.9],
+      "wheelbase": 2.1,
+      "wheel": 0.86,
+      "gauge": 1.067,
+      "motors": true
+    },
     "hvac": [],
-    "roof": {"strips": [{"from": -9.5, "to": 9.5, "z": 1.1, "w": 0.22, "material": "strip"}], "fittings": []},
-    "roofUnits": [{"node": "hvac_front", "front": 6.2}, {"node": "hvac_rear", "front": 1.0}],
+    "roof": {
+      "strips": [{ "from": -9.5, "to": 9.5, "z": 1.1, "w": 0.22, "material": "strip" }],
+      "fittings": []
+    },
+    "roofUnits": [{ "node": "hvac_front", "front": 6.2 }, { "node": "hvac_rear", "front": 1.0 }],
     "underfloor": {
       "cabinets": {
-        "L": [[2.92, 2.96, 0.62, 1.28, 4, "sealed", "service"], [-0.52, 3.25, 0.62, 1.28, 5, "sealed", "service"]],
-        "R": [[-2.92, 2.96, 0.62, 1.28, 4, "sealed", "service"], [0.52, 3.25, 0.62, 1.28, 5, "sealed", "service"]]
+        "L": [
+          [2.92, 2.96, 0.62, 1.28, 4, "sealed", "service"],
+          [-0.52, 3.25, 0.62, 1.28, 5, "sealed", "service"]
+        ],
+        "R": [
+          [-2.92, 2.96, 0.62, 1.28, 4, "sealed", "service"],
+          [0.52, 3.25, 0.62, 1.28, 5, "sealed", "service"]
+        ]
       },
       "tanks": [
         [4.65, 5.15, 0.6, -0.98, 0.13, false, "service"],
@@ -292,9 +481,17 @@
         [3.9, 4.9, 0.58, 0.45, 0.15]
       ],
       "fittings": [
-        {"type": "cables", "x0": -5.4, "x1": 5.4, "z": -0.18, "count": 4},
-        {"type": "grilleBox", "side": "L", "x": -3.2, "w": 1.2, "h": 0.46, "z": 1.26, "top": 0.82},
-        {"type": "grilleBox", "side": "R", "x": 3.2, "w": 1.2, "h": 0.46, "z": 1.26, "top": 0.82}
+        { "type": "cables", "x0": -5.4, "x1": 5.4, "z": -0.18, "count": 4 },
+        {
+          "type": "grilleBox",
+          "side": "L",
+          "x": -3.2,
+          "w": 1.2,
+          "h": 0.46,
+          "z": 1.26,
+          "top": 0.82
+        },
+        { "type": "grilleBox", "side": "R", "x": 3.2, "w": 1.2, "h": 0.46, "z": 1.26, "top": 0.82 }
       ]
     },
     "saloon": {
@@ -314,26 +511,40 @@
         "edge": 0.055,
         "middle": 0.06,
         "uv": 3.5,
-        "rest": {"top": 1.0, "t": 0.068, "w": 0.34, "cover": 0.305, "material": "headcloth", "hem": 0.004},
-        "arm": {"t": 0.02, "panel": [[-0.19, 0.3], [0.18, 0.3], [0.2, 0.54], [-0.2, 0.54]], "band": "seat_arm", "cap": "seat_arm", "capL": 0.3, "capX": 0},
-        "pedestal": {"material": "graphite", "r": 0.07, "at": 0.46}
+        "rest": {
+          "top": 1.0,
+          "t": 0.068,
+          "w": 0.34,
+          "cover": 0.305,
+          "material": "headcloth",
+          "hem": 0.004
+        },
+        "arm": {
+          "t": 0.02,
+          "panel": [[-0.19, 0.3], [0.18, 0.3], [0.2, 0.54], [-0.2, 0.54]],
+          "band": "seat_arm",
+          "cap": "seat_arm",
+          "capL": 0.3,
+          "capX": 0
+        },
+        "pedestal": { "material": "graphite", "r": 0.07, "at": 0.46 }
       },
       "priorityCloth": "moquette_pattern",
       "rows": [
-        {"x": -5.35, "dir": 1, "board": true},
-        {"x": -4.44, "dir": 1},
-        {"x": -3.53, "dir": 1},
-        {"x": -2.62, "dir": 1},
-        {"x": -1.71, "dir": -1, "board": true},
-        {"x": 1.71, "dir": 1, "board": true},
-        {"x": 2.62, "dir": 1},
-        {"x": 3.53, "dir": 1},
-        {"x": 4.44, "dir": 1},
-        {"x": 5.35, "dir": -1, "board": true},
-        {"x": -9.18, "dir": 1, "sides": "R", "priority": "R"},
-        {"x": -8.27, "dir": -1, "sides": "R", "board": true, "priority": "R"},
-        {"x": 8.27, "dir": 1, "board": true, "priority": "LR"},
-        {"x": 9.18, "dir": -1, "priority": "LR"}
+        { "x": -5.35, "dir": 1, "board": true },
+        { "x": -4.44, "dir": 1 },
+        { "x": -3.53, "dir": 1 },
+        { "x": -2.62, "dir": 1 },
+        { "x": -1.71, "dir": -1, "board": true },
+        { "x": 1.71, "dir": 1, "board": true },
+        { "x": 2.62, "dir": 1 },
+        { "x": 3.53, "dir": 1 },
+        { "x": 4.44, "dir": 1 },
+        { "x": 5.35, "dir": -1, "board": true },
+        { "x": -9.18, "dir": 1, "sides": "R", "priority": "R" },
+        { "x": -8.27, "dir": -1, "sides": "R", "board": true, "priority": "R" },
+        { "x": 8.27, "dir": 1, "board": true, "priority": "LR" },
+        { "x": 9.18, "dir": -1, "priority": "LR" }
       ],
       "armPanel": {
         "profile": [
@@ -376,23 +587,52 @@
         "steel": "inox",
         "frame": "alloy",
         "cloth": "moquette_pattern",
-        "fold": {"w": 0.7, "y0": 0.335, "y1": 0.735},
-        "plate": {"y": 0.895, "z": 0.17, "w": 0.115, "h": 0.04, "rect": [0, 1024, 512, 178], "material": "labels"},
-        "rail": {"y": 1.095, "bend": 0.045, "r": 0.0155, "material": "handrail"}
+        "fold": { "w": 0.7, "y0": 0.335, "y1": 0.735 },
+        "plate": {
+          "y": 0.895,
+          "z": 0.17,
+          "w": 0.115,
+          "h": 0.04,
+          "rect": [0, 1024, 512, 178],
+          "material": "labels"
+        },
+        "rail": { "y": 1.095, "bend": 0.045, "r": 0.0155, "material": "handrail" }
       },
-      "rack": {"y": 1.76, "front": 0.93, "tubes": 6, "r": 0.0105, "material": "alloy", "cheek": "white"},
+      "rack": {
+        "y": 1.76,
+        "front": 0.93,
+        "tubes": 6,
+        "r": 0.0105,
+        "material": "alloy",
+        "cheek": "white"
+      },
       "racks": [[1.12, 5.94, "LR"], [-5.94, -1.12, "LR"], [-9.6, -7.82, "R"], [7.82, 9.6, "LR"]],
-      "straps": {"y": 2.03, "z": 0.62, "r": 0.0125, "pitch": 0.185, "drop": 0.085, "ring": 0.052, "spans": [[-7.6, -1.05], [-1.0, 1.0], [1.05, 7.6]]},
+      "straps": {
+        "y": 2.03,
+        "z": 0.62,
+        "r": 0.0125,
+        "pitch": 0.185,
+        "drop": 0.085,
+        "ring": 0.052,
+        "spans": [[-7.6, -1.05], [-1.0, 1.0], [1.05, 7.6]]
+      },
       "ceiling": {
         "from": -9.65,
         "to": 9.65,
         "panels": 15,
-        "vault": [[2.985, 1.372], [3.07, 1.285], [3.19, 1.11], [3.275, 0.88], [3.315, 0.6], [3.325, 0.28]],
+        "vault": [
+          [2.985, 1.372],
+          [3.07, 1.285],
+          [3.19, 1.11],
+          [3.275, 0.88],
+          [3.315, 0.6],
+          [3.325, 0.28]
+        ],
         "joint": [3.13, 1.205],
         "y": 3.3,
         "half": 0.27,
         "edge": "white",
-        "tubes": {"y": 3.225, "z": 0.8, "r": 0.0145, "pitch": 1.25},
+        "tubes": { "y": 3.225, "z": 0.8, "r": 0.0145, "pitch": 1.25 },
         "plate": "duct",
         "slat": "duct",
         "slats": 15,
@@ -404,7 +644,7 @@
         "uv": 0.65,
         "under": 0.02,
         "patches": [],
-        "skirting": {"material": "skirting", "h": 0.1},
+        "skirting": { "material": "skirting", "h": 0.1 },
         "skirtSpans": [[-9.65, -7.74], [-6.38, -0.68], [0.68, 6.38], [7.74, 9.65]]
       },
       "twins": {
@@ -419,34 +659,87 @@
         "gap": 0.012,
         "materials": ["lcd_info", "lcd_ad"]
       },
-      "wallGrabs": {"x": [[-7.84, -1], [-6.28, 1], [-0.78, -1], [0.78, 1], [6.28, -1], [7.84, 1]], "y": [0.62, 1.36], "material": "handrail", "r": 0.0145},
+      "wallGrabs": {
+        "x": [[-7.84, -1], [-6.28, 1], [-0.78, -1], [0.78, 1], [6.28, -1], [7.84, 1]],
+        "y": [0.62, 1.36],
+        "material": "handrail",
+        "r": 0.0145
+      },
       "endDoors": [],
       "hangers": [
-        {"x": -5.3, "y": 2.15, "w": 0.515, "h": 0.3, "materials": ["poster2", "poster1"]},
-        {"x": -1.77, "y": 2.15, "w": 0.515, "h": 0.3, "materials": ["poster1", "poster3"]},
-        {"x": 1.77, "y": 2.15, "w": 0.515, "h": 0.3, "materials": ["poster2", "poster1"]},
-        {"x": 5.3, "y": 2.15, "w": 0.515, "h": 0.3, "materials": ["poster1", "poster3"]}
+        { "x": -5.3, "y": 2.15, "w": 0.515, "h": 0.3, "materials": ["poster2", "poster1"] },
+        { "x": -1.77, "y": 2.15, "w": 0.515, "h": 0.3, "materials": ["poster1", "poster3"] },
+        { "x": 1.77, "y": 2.15, "w": 0.515, "h": 0.3, "materials": ["poster2", "poster1"] },
+        { "x": 5.3, "y": 2.15, "w": 0.515, "h": 0.3, "materials": ["poster1", "poster3"] }
       ],
       "frames": [
-        {"side": "L", "x": -5.79, "y": 1.2, "w": 0.36, "h": 0.43, "material": "poster2"},
-        {"side": "L", "x": 1.27, "y": 1.2, "w": 0.36, "h": 0.43, "material": "poster1"},
-        {"side": "R", "x": -1.27, "y": 1.2, "w": 0.36, "h": 0.43, "material": "poster2"},
-        {"side": "R", "x": 5.79, "y": 1.2, "w": 0.36, "h": 0.43, "material": "poster3"}
+        { "side": "L", "x": -5.79, "y": 1.2, "w": 0.36, "h": 0.43, "material": "poster2" },
+        { "side": "L", "x": 1.27, "y": 1.2, "w": 0.36, "h": 0.43, "material": "poster1" },
+        { "side": "R", "x": -1.27, "y": 1.2, "w": 0.36, "h": 0.43, "material": "poster2" },
+        { "side": "R", "x": 5.79, "y": 1.2, "w": 0.36, "h": 0.43, "material": "poster3" }
       ],
-      "trim": {"w": 0.032, "low": 0.8, "joints": []},
+      "trim": { "w": 0.032, "low": 0.8, "joints": [] },
       "plates": [
-        {"side": "L", "x": -6.14, "y": 1.2, "w": 0.205, "h": 0.43, "rect": [512, 1024, 366, 768], "lift": 0.004},
-        {"side": "L", "x": -7.98, "y": 1.52, "w": 0.24, "h": 0.06, "rect": [0, 256, 1024, 256]},
-        {"side": "R", "x": -7.98, "y": 1.2, "w": 0.205, "h": 0.43, "rect": [512, 1024, 366, 768], "lift": 0.004},
-        {"side": "R", "x": -6.14, "y": 1.52, "w": 0.24, "h": 0.06, "rect": [0, 256, 1024, 256]},
-        {"side": "L", "x": 0.92, "y": 1.2, "w": 0.205, "h": 0.43, "rect": [512, 1024, 366, 768], "lift": 0.004},
-        {"side": "L", "x": -0.92, "y": 1.52, "w": 0.24, "h": 0.06, "rect": [0, 256, 1024, 256]},
-        {"side": "R", "x": -0.92, "y": 1.2, "w": 0.205, "h": 0.43, "rect": [512, 1024, 366, 768], "lift": 0.004},
-        {"side": "R", "x": 0.92, "y": 1.52, "w": 0.24, "h": 0.06, "rect": [0, 256, 1024, 256]},
-        {"side": "L", "x": 7.98, "y": 1.2, "w": 0.205, "h": 0.43, "rect": [512, 1024, 366, 768], "lift": 0.004},
-        {"side": "L", "x": 6.14, "y": 1.52, "w": 0.24, "h": 0.06, "rect": [0, 256, 1024, 256]},
-        {"side": "R", "x": 6.14, "y": 1.2, "w": 0.205, "h": 0.43, "rect": [512, 1024, 366, 768], "lift": 0.004},
-        {"side": "R", "x": 7.98, "y": 1.52, "w": 0.24, "h": 0.06, "rect": [0, 256, 1024, 256]}
+        {
+          "side": "L",
+          "x": -6.14,
+          "y": 1.2,
+          "w": 0.205,
+          "h": 0.43,
+          "rect": [512, 1024, 366, 768],
+          "lift": 0.004
+        },
+        { "side": "L", "x": -7.98, "y": 1.52, "w": 0.24, "h": 0.06, "rect": [0, 256, 1024, 256] },
+        {
+          "side": "R",
+          "x": -7.98,
+          "y": 1.2,
+          "w": 0.205,
+          "h": 0.43,
+          "rect": [512, 1024, 366, 768],
+          "lift": 0.004
+        },
+        { "side": "R", "x": -6.14, "y": 1.52, "w": 0.24, "h": 0.06, "rect": [0, 256, 1024, 256] },
+        {
+          "side": "L",
+          "x": 0.92,
+          "y": 1.2,
+          "w": 0.205,
+          "h": 0.43,
+          "rect": [512, 1024, 366, 768],
+          "lift": 0.004
+        },
+        { "side": "L", "x": -0.92, "y": 1.52, "w": 0.24, "h": 0.06, "rect": [0, 256, 1024, 256] },
+        {
+          "side": "R",
+          "x": -0.92,
+          "y": 1.2,
+          "w": 0.205,
+          "h": 0.43,
+          "rect": [512, 1024, 366, 768],
+          "lift": 0.004
+        },
+        { "side": "R", "x": 0.92, "y": 1.52, "w": 0.24, "h": 0.06, "rect": [0, 256, 1024, 256] },
+        {
+          "side": "L",
+          "x": 7.98,
+          "y": 1.2,
+          "w": 0.205,
+          "h": 0.43,
+          "rect": [512, 1024, 366, 768],
+          "lift": 0.004
+        },
+        { "side": "L", "x": 6.14, "y": 1.52, "w": 0.24, "h": 0.06, "rect": [0, 256, 1024, 256] },
+        {
+          "side": "R",
+          "x": 6.14,
+          "y": 1.2,
+          "w": 0.205,
+          "h": 0.43,
+          "rect": [512, 1024, 366, 768],
+          "lift": 0.004
+        },
+        { "side": "R", "x": 7.98, "y": 1.52, "w": 0.24, "h": 0.06, "rect": [0, 256, 1024, 256] }
       ]
     }
   },
@@ -454,21 +747,44 @@
     "mid": {
       "sides": {
         "L": [
-          {"from": -9.75, "to": -8.42, "panes": [{"x": -9.0, "w": 1.16, "y": 2.395, "h": 1.0, "r": 0.085, "reveal": true}]},
-          {"from": -8.42, "to": -7.71, "finish": "panel", "panes": []},
+          {
+            "from": -9.75,
+            "to": -8.42,
+            "panes": [{ "x": -9.0, "w": 1.16, "y": 2.395, "h": 1.0, "r": 0.085, "reveal": true }]
+          },
+          { "from": -8.42, "to": -7.71, "finish": "panel", "panes": [] },
           {
             "from": -7.71,
             "to": -6.41,
             "finish": "main",
             "beads": "door",
-            "panes": [{"x": -7.06, "w": 1.2999, "y": 2.048, "h": 1.874, "r": 0.02, "open": true, "trim": false}]
+            "panes": [
+              {
+                "x": -7.06,
+                "w": 1.2999,
+                "y": 2.048,
+                "h": 1.874,
+                "r": 0.02,
+                "open": true,
+                "trim": false
+              }
+            ]
           },
-          {"from": -6.41, "to": -5.5, "finish": "panel", "panes": []},
+          { "from": -6.41, "to": -5.5, "finish": "panel", "panes": [] },
           {
             "from": -5.5,
             "to": -1.565,
             "panes": [
-              {"x": -5.095, "w": 0.8, "y": 2.395, "h": 1.0, "r": 0.085, "reveal": true, "blinds": [[0, 0.7100000000000001, 0.3]], "blindZ": 1.405},
+              {
+                "x": -5.095,
+                "w": 0.8,
+                "y": 2.395,
+                "h": 1.0,
+                "r": 0.085,
+                "reveal": true,
+                "blinds": [[0, 0.7100000000000001, 0.3]],
+                "blindZ": 1.405
+              },
               {
                 "x": -3.53,
                 "w": 2.0,
@@ -480,23 +796,33 @@
                 "blinds": [[0, 0.62, 0.22], [-0.66, 0.58, 0.132], [0.66, 0.58, 0.132]],
                 "blindZ": 1.405
               },
-              {"x": -1.965, "w": 0.8, "y": 2.395, "h": 1.0, "r": 0.085, "reveal": true}
+              { "x": -1.965, "w": 0.8, "y": 2.395, "h": 1.0, "r": 0.085, "reveal": true }
             ]
           },
-          {"from": -1.565, "to": -0.65, "finish": "panel", "panes": []},
+          { "from": -1.565, "to": -0.65, "finish": "panel", "panes": [] },
           {
             "from": -0.65,
             "to": 0.65,
             "finish": "main",
             "beads": "door",
-            "panes": [{"x": 0, "w": 1.2999, "y": 2.048, "h": 1.874, "r": 0.02, "open": true, "trim": false}]
+            "panes": [
+              {
+                "x": 0,
+                "w": 1.2999,
+                "y": 2.048,
+                "h": 1.874,
+                "r": 0.02,
+                "open": true,
+                "trim": false
+              }
+            ]
           },
-          {"from": 0.65, "to": 1.565, "finish": "panel", "panes": []},
+          { "from": 0.65, "to": 1.565, "finish": "panel", "panes": [] },
           {
             "from": 1.565,
             "to": 5.5,
             "panes": [
-              {"x": 1.965, "w": 0.8, "y": 2.395, "h": 1.0, "r": 0.085, "reveal": true},
+              { "x": 1.965, "w": 0.8, "y": 2.395, "h": 1.0, "r": 0.085, "reveal": true },
               {
                 "x": 3.53,
                 "w": 2.0,
@@ -505,39 +831,80 @@
                 "r": 0.085,
                 "reveal": true,
                 "bars": [[-0.34, 0.034, 0.026, "frit"], [0.34, 0.034, 0.026, "frit"]],
-                "blinds": [[0, 0.62, 0.34], [-0.66, 0.58, 0.20400000000000001], [0.66, 0.58, 0.20400000000000001]],
+                "blinds": [
+                  [0, 0.62, 0.34],
+                  [-0.66, 0.58, 0.20400000000000001],
+                  [0.66, 0.58, 0.20400000000000001]
+                ],
                 "blindZ": 1.405
               },
-              {"x": 5.095, "w": 0.8, "y": 2.395, "h": 1.0, "r": 0.085, "reveal": true, "blinds": [[0, 0.7100000000000001, 0.2]], "blindZ": 1.405}
+              {
+                "x": 5.095,
+                "w": 0.8,
+                "y": 2.395,
+                "h": 1.0,
+                "r": 0.085,
+                "reveal": true,
+                "blinds": [[0, 0.7100000000000001, 0.2]],
+                "blindZ": 1.405
+              }
             ]
           },
-          {"from": 5.5, "to": 6.41, "finish": "panel", "panes": []},
+          { "from": 5.5, "to": 6.41, "finish": "panel", "panes": [] },
           {
             "from": 6.41,
             "to": 7.71,
             "finish": "main",
             "beads": "door",
-            "panes": [{"x": 7.06, "w": 1.2999, "y": 2.048, "h": 1.874, "r": 0.02, "open": true, "trim": false}]
+            "panes": [
+              {
+                "x": 7.06,
+                "w": 1.2999,
+                "y": 2.048,
+                "h": 1.874,
+                "r": 0.02,
+                "open": true,
+                "trim": false
+              }
+            ]
           },
-          {"from": 7.71, "to": 8.42, "finish": "panel", "panes": []},
-          {"from": 8.42, "to": 9.75, "panes": [{"x": 9.0, "w": 1.16, "y": 2.395, "h": 1.0, "r": 0.085, "reveal": true}]}
+          { "from": 7.71, "to": 8.42, "finish": "panel", "panes": [] },
+          {
+            "from": 8.42,
+            "to": 9.75,
+            "panes": [{ "x": 9.0, "w": 1.16, "y": 2.395, "h": 1.0, "r": 0.085, "reveal": true }]
+          }
         ],
         "R": [
-          {"from": -9.75, "to": -8.42, "panes": [{"x": -9.0, "w": 1.16, "y": 2.395, "h": 1.0, "r": 0.085, "reveal": true}]},
-          {"from": -8.42, "to": -7.71, "finish": "panel", "panes": []},
+          {
+            "from": -9.75,
+            "to": -8.42,
+            "panes": [{ "x": -9.0, "w": 1.16, "y": 2.395, "h": 1.0, "r": 0.085, "reveal": true }]
+          },
+          { "from": -8.42, "to": -7.71, "finish": "panel", "panes": [] },
           {
             "from": -7.71,
             "to": -6.41,
             "finish": "main",
             "beads": "door",
-            "panes": [{"x": -7.06, "w": 1.2999, "y": 2.048, "h": 1.874, "r": 0.02, "open": true, "trim": false}]
+            "panes": [
+              {
+                "x": -7.06,
+                "w": 1.2999,
+                "y": 2.048,
+                "h": 1.874,
+                "r": 0.02,
+                "open": true,
+                "trim": false
+              }
+            ]
           },
-          {"from": -6.41, "to": -5.5, "finish": "panel", "panes": []},
+          { "from": -6.41, "to": -5.5, "finish": "panel", "panes": [] },
           {
             "from": -5.5,
             "to": -1.565,
             "panes": [
-              {"x": -5.095, "w": 0.8, "y": 2.395, "h": 1.0, "r": 0.085, "reveal": true},
+              { "x": -5.095, "w": 0.8, "y": 2.395, "h": 1.0, "r": 0.085, "reveal": true },
               {
                 "x": -3.53,
                 "w": 2.0,
@@ -549,23 +916,51 @@
                 "blinds": [[0, 0.62, 0.28], [-0.66, 0.58, 0.168], [0.66, 0.58, 0.168]],
                 "blindZ": 1.405
               },
-              {"x": -1.965, "w": 0.8, "y": 2.395, "h": 1.0, "r": 0.085, "reveal": true, "blinds": [[0, 0.7100000000000001, 0.22]], "blindZ": 1.405}
+              {
+                "x": -1.965,
+                "w": 0.8,
+                "y": 2.395,
+                "h": 1.0,
+                "r": 0.085,
+                "reveal": true,
+                "blinds": [[0, 0.7100000000000001, 0.22]],
+                "blindZ": 1.405
+              }
             ]
           },
-          {"from": -1.565, "to": -0.65, "finish": "panel", "panes": []},
+          { "from": -1.565, "to": -0.65, "finish": "panel", "panes": [] },
           {
             "from": -0.65,
             "to": 0.65,
             "finish": "main",
             "beads": "door",
-            "panes": [{"x": 0, "w": 1.2999, "y": 2.048, "h": 1.874, "r": 0.02, "open": true, "trim": false}]
+            "panes": [
+              {
+                "x": 0,
+                "w": 1.2999,
+                "y": 2.048,
+                "h": 1.874,
+                "r": 0.02,
+                "open": true,
+                "trim": false
+              }
+            ]
           },
-          {"from": 0.65, "to": 1.565, "finish": "panel", "panes": []},
+          { "from": 0.65, "to": 1.565, "finish": "panel", "panes": [] },
           {
             "from": 1.565,
             "to": 5.5,
             "panes": [
-              {"x": 1.965, "w": 0.8, "y": 2.395, "h": 1.0, "r": 0.085, "reveal": true, "blinds": [[0, 0.7100000000000001, 0.34]], "blindZ": 1.405},
+              {
+                "x": 1.965,
+                "w": 0.8,
+                "y": 2.395,
+                "h": 1.0,
+                "r": 0.085,
+                "reveal": true,
+                "blinds": [[0, 0.7100000000000001, 0.34]],
+                "blindZ": 1.405
+              },
               {
                 "x": 3.53,
                 "w": 2.0,
@@ -577,47 +972,103 @@
                 "blinds": [[0, 0.62, 0.18], [-0.66, 0.58, 0.108], [0.66, 0.58, 0.108]],
                 "blindZ": 1.405
               },
-              {"x": 5.095, "w": 0.8, "y": 2.395, "h": 1.0, "r": 0.085, "reveal": true}
+              { "x": 5.095, "w": 0.8, "y": 2.395, "h": 1.0, "r": 0.085, "reveal": true }
             ]
           },
-          {"from": 5.5, "to": 6.41, "finish": "panel", "panes": []},
+          { "from": 5.5, "to": 6.41, "finish": "panel", "panes": [] },
           {
             "from": 6.41,
             "to": 7.71,
             "finish": "main",
             "beads": "door",
-            "panes": [{"x": 7.06, "w": 1.2999, "y": 2.048, "h": 1.874, "r": 0.02, "open": true, "trim": false}]
+            "panes": [
+              {
+                "x": 7.06,
+                "w": 1.2999,
+                "y": 2.048,
+                "h": 1.874,
+                "r": 0.02,
+                "open": true,
+                "trim": false
+              }
+            ]
           },
-          {"from": 7.71, "to": 8.42, "finish": "panel", "panes": []},
-          {"from": 8.42, "to": 9.75, "panes": [{"x": 9.0, "w": 1.16, "y": 2.395, "h": 1.0, "r": 0.085, "reveal": true}]}
+          { "from": 7.71, "to": 8.42, "finish": "panel", "panes": [] },
+          {
+            "from": 8.42,
+            "to": 9.75,
+            "panes": [{ "x": 9.0, "w": 1.16, "y": 2.395, "h": 1.0, "r": 0.085, "reveal": true }]
+          }
         ]
       },
       "audit": {
         "length": 19.5,
         "clear": [[[-9.45, 1.15, -0.34], [9.45, 2.95, 0.34]]],
-        "glazing": [[-5.095, 2.3], [5.095, 2.3], [-4.25, 2.3], [4.25, 2.3], [-3.45, 2.3], [3.45, 2.3], [-2.8, 2.3], [2.8, 2.3], [-1.965, 2.3], [1.965, 2.3]]
+        "glazing": [
+          [-5.095, 2.3],
+          [5.095, 2.3],
+          [-4.25, 2.3],
+          [4.25, 2.3],
+          [-3.45, 2.3],
+          [3.45, 2.3],
+          [-2.8, 2.3],
+          [2.8, 2.3],
+          [-1.965, 2.3],
+          [1.965, 2.3]
+        ]
       }
     },
     "lead": {
-      "body": {"front": 9.16},
-      "crewDoor": {"type": "painted", "x": 8.8, "w": 0.58, "y0": 1.04, "y1": 2.98, "depth": 0.05, "window": {"w": 0.37, "h": 0.94, "y": 2.4, "r": 0.045}},
+      "body": { "front": 9.16 },
+      "crewDoor": {
+        "type": "painted",
+        "x": 8.8,
+        "w": 0.58,
+        "y0": 1.04,
+        "y1": 2.98,
+        "depth": 0.05,
+        "window": { "w": 0.37, "h": 0.94, "y": 2.4, "r": 0.045 }
+      },
       "sides": {
         "L": [
-          {"from": -9.75, "to": -8.42, "panes": [{"x": -9.0, "w": 1.16, "y": 2.395, "h": 1.0, "r": 0.085, "reveal": true}]},
-          {"from": -8.42, "to": -7.71, "finish": "panel", "panes": []},
+          {
+            "from": -9.75,
+            "to": -8.42,
+            "panes": [{ "x": -9.0, "w": 1.16, "y": 2.395, "h": 1.0, "r": 0.085, "reveal": true }]
+          },
+          { "from": -8.42, "to": -7.71, "finish": "panel", "panes": [] },
           {
             "from": -7.71,
             "to": -6.41,
             "finish": "main",
             "beads": "door",
-            "panes": [{"x": -7.06, "w": 1.2999, "y": 2.048, "h": 1.874, "r": 0.02, "open": true, "trim": false}]
+            "panes": [
+              {
+                "x": -7.06,
+                "w": 1.2999,
+                "y": 2.048,
+                "h": 1.874,
+                "r": 0.02,
+                "open": true,
+                "trim": false
+              }
+            ]
           },
-          {"from": -6.41, "to": -5.5, "finish": "panel", "panes": []},
+          { "from": -6.41, "to": -5.5, "finish": "panel", "panes": [] },
           {
             "from": -5.5,
             "to": -1.565,
             "panes": [
-              {"x": -5.095, "w": 0.8, "y": 2.395, "h": 1.0, "r": 0.085, "reveal": true, "blinds": [[0, 0.7100000000000001, 0.3]], "blindZ": 1.405},
+              {
+                "x": -5.095,
+                "w": 0.8,
+                "y": 2.395,
+                "h": 1.0,
+                "r": 0.085,
+                "reveal": true,
+                "blinds": [[0, 0.7100000000000001, 0.3]],
+                "blindZ": 1.405
+              },
               {
                 "x": -3.53,
                 "w": 2.0,
@@ -629,23 +1080,33 @@
                 "blinds": [[0, 0.62, 0.22], [-0.66, 0.58, 0.132], [0.66, 0.58, 0.132]],
                 "blindZ": 1.405
               },
-              {"x": -1.965, "w": 0.8, "y": 2.395, "h": 1.0, "r": 0.085, "reveal": true}
+              { "x": -1.965, "w": 0.8, "y": 2.395, "h": 1.0, "r": 0.085, "reveal": true }
             ]
           },
-          {"from": -1.565, "to": -0.65, "finish": "panel", "panes": []},
+          { "from": -1.565, "to": -0.65, "finish": "panel", "panes": [] },
           {
             "from": -0.65,
             "to": 0.65,
             "finish": "main",
             "beads": "door",
-            "panes": [{"x": 0, "w": 1.2999, "y": 2.048, "h": 1.874, "r": 0.02, "open": true, "trim": false}]
+            "panes": [
+              {
+                "x": 0,
+                "w": 1.2999,
+                "y": 2.048,
+                "h": 1.874,
+                "r": 0.02,
+                "open": true,
+                "trim": false
+              }
+            ]
           },
-          {"from": 0.65, "to": 1.565, "finish": "panel", "panes": []},
+          { "from": 0.65, "to": 1.565, "finish": "panel", "panes": [] },
           {
             "from": 1.565,
             "to": 5.5,
             "panes": [
-              {"x": 1.965, "w": 0.8, "y": 2.395, "h": 1.0, "r": 0.085, "reveal": true},
+              { "x": 1.965, "w": 0.8, "y": 2.395, "h": 1.0, "r": 0.085, "reveal": true },
               {
                 "x": 3.53,
                 "w": 2.0,
@@ -654,45 +1115,84 @@
                 "r": 0.085,
                 "reveal": true,
                 "bars": [[-0.34, 0.034, 0.026, "frit"], [0.34, 0.034, 0.026, "frit"]],
-                "blinds": [[0, 0.62, 0.34], [-0.66, 0.58, 0.20400000000000001], [0.66, 0.58, 0.20400000000000001]],
+                "blinds": [
+                  [0, 0.62, 0.34],
+                  [-0.66, 0.58, 0.20400000000000001],
+                  [0.66, 0.58, 0.20400000000000001]
+                ],
                 "blindZ": 1.405
               },
-              {"x": 5.095, "w": 0.8, "y": 2.395, "h": 1.0, "r": 0.085, "reveal": true, "blinds": [[0, 0.7100000000000001, 0.2]], "blindZ": 1.405}
+              {
+                "x": 5.095,
+                "w": 0.8,
+                "y": 2.395,
+                "h": 1.0,
+                "r": 0.085,
+                "reveal": true,
+                "blinds": [[0, 0.7100000000000001, 0.2]],
+                "blindZ": 1.405
+              }
             ]
           },
-          {"from": 5.5, "to": 6.41, "finish": "panel", "panes": []},
+          { "from": 5.5, "to": 6.41, "finish": "panel", "panes": [] },
           {
             "from": 6.41,
             "to": 7.71,
             "finish": "main",
             "beads": "door",
-            "panes": [{"x": 7.06, "w": 1.2999, "y": 2.048, "h": 1.874, "r": 0.02, "open": true, "trim": false}]
+            "panes": [
+              {
+                "x": 7.06,
+                "w": 1.2999,
+                "y": 2.048,
+                "h": 1.874,
+                "r": 0.02,
+                "open": true,
+                "trim": false
+              }
+            ]
           },
-          {"from": 7.71, "to": 8.41, "finish": "panel", "panes": []},
+          { "from": 7.71, "to": 8.41, "finish": "panel", "panes": [] },
           {
             "from": 8.41,
             "to": 9.16,
             "finish": "cab",
             "beads": "cab",
-            "panes": [{"x": 8.8, "w": 0.58, "y": 2.01, "h": 1.94, "r": 0.02, "open": true, "trim": false}]
+            "panes": [
+              { "x": 8.8, "w": 0.58, "y": 2.01, "h": 1.94, "r": 0.02, "open": true, "trim": false }
+            ]
           }
         ],
         "R": [
-          {"from": -9.75, "to": -8.42, "panes": [{"x": -9.0, "w": 1.16, "y": 2.395, "h": 1.0, "r": 0.085, "reveal": true}]},
-          {"from": -8.42, "to": -7.71, "finish": "panel", "panes": []},
+          {
+            "from": -9.75,
+            "to": -8.42,
+            "panes": [{ "x": -9.0, "w": 1.16, "y": 2.395, "h": 1.0, "r": 0.085, "reveal": true }]
+          },
+          { "from": -8.42, "to": -7.71, "finish": "panel", "panes": [] },
           {
             "from": -7.71,
             "to": -6.41,
             "finish": "main",
             "beads": "door",
-            "panes": [{"x": -7.06, "w": 1.2999, "y": 2.048, "h": 1.874, "r": 0.02, "open": true, "trim": false}]
+            "panes": [
+              {
+                "x": -7.06,
+                "w": 1.2999,
+                "y": 2.048,
+                "h": 1.874,
+                "r": 0.02,
+                "open": true,
+                "trim": false
+              }
+            ]
           },
-          {"from": -6.41, "to": -5.5, "finish": "panel", "panes": []},
+          { "from": -6.41, "to": -5.5, "finish": "panel", "panes": [] },
           {
             "from": -5.5,
             "to": -1.565,
             "panes": [
-              {"x": -5.095, "w": 0.8, "y": 2.395, "h": 1.0, "r": 0.085, "reveal": true},
+              { "x": -5.095, "w": 0.8, "y": 2.395, "h": 1.0, "r": 0.085, "reveal": true },
               {
                 "x": -3.53,
                 "w": 2.0,
@@ -704,23 +1204,51 @@
                 "blinds": [[0, 0.62, 0.28], [-0.66, 0.58, 0.168], [0.66, 0.58, 0.168]],
                 "blindZ": 1.405
               },
-              {"x": -1.965, "w": 0.8, "y": 2.395, "h": 1.0, "r": 0.085, "reveal": true, "blinds": [[0, 0.7100000000000001, 0.22]], "blindZ": 1.405}
+              {
+                "x": -1.965,
+                "w": 0.8,
+                "y": 2.395,
+                "h": 1.0,
+                "r": 0.085,
+                "reveal": true,
+                "blinds": [[0, 0.7100000000000001, 0.22]],
+                "blindZ": 1.405
+              }
             ]
           },
-          {"from": -1.565, "to": -0.65, "finish": "panel", "panes": []},
+          { "from": -1.565, "to": -0.65, "finish": "panel", "panes": [] },
           {
             "from": -0.65,
             "to": 0.65,
             "finish": "main",
             "beads": "door",
-            "panes": [{"x": 0, "w": 1.2999, "y": 2.048, "h": 1.874, "r": 0.02, "open": true, "trim": false}]
+            "panes": [
+              {
+                "x": 0,
+                "w": 1.2999,
+                "y": 2.048,
+                "h": 1.874,
+                "r": 0.02,
+                "open": true,
+                "trim": false
+              }
+            ]
           },
-          {"from": 0.65, "to": 1.565, "finish": "panel", "panes": []},
+          { "from": 0.65, "to": 1.565, "finish": "panel", "panes": [] },
           {
             "from": 1.565,
             "to": 5.5,
             "panes": [
-              {"x": 1.965, "w": 0.8, "y": 2.395, "h": 1.0, "r": 0.085, "reveal": true, "blinds": [[0, 0.7100000000000001, 0.34]], "blindZ": 1.405},
+              {
+                "x": 1.965,
+                "w": 0.8,
+                "y": 2.395,
+                "h": 1.0,
+                "r": 0.085,
+                "reveal": true,
+                "blinds": [[0, 0.7100000000000001, 0.34]],
+                "blindZ": 1.405
+              },
               {
                 "x": 3.53,
                 "w": 2.0,
@@ -732,24 +1260,36 @@
                 "blinds": [[0, 0.62, 0.18], [-0.66, 0.58, 0.108], [0.66, 0.58, 0.108]],
                 "blindZ": 1.405
               },
-              {"x": 5.095, "w": 0.8, "y": 2.395, "h": 1.0, "r": 0.085, "reveal": true}
+              { "x": 5.095, "w": 0.8, "y": 2.395, "h": 1.0, "r": 0.085, "reveal": true }
             ]
           },
-          {"from": 5.5, "to": 6.41, "finish": "panel", "panes": []},
+          { "from": 5.5, "to": 6.41, "finish": "panel", "panes": [] },
           {
             "from": 6.41,
             "to": 7.71,
             "finish": "main",
             "beads": "door",
-            "panes": [{"x": 7.06, "w": 1.2999, "y": 2.048, "h": 1.874, "r": 0.02, "open": true, "trim": false}]
+            "panes": [
+              {
+                "x": 7.06,
+                "w": 1.2999,
+                "y": 2.048,
+                "h": 1.874,
+                "r": 0.02,
+                "open": true,
+                "trim": false
+              }
+            ]
           },
-          {"from": 7.71, "to": 8.41, "finish": "panel", "panes": []},
+          { "from": 7.71, "to": 8.41, "finish": "panel", "panes": [] },
           {
             "from": 8.41,
             "to": 9.16,
             "finish": "cab",
             "beads": "cab",
-            "panes": [{"x": 8.8, "w": 0.58, "y": 2.01, "h": 1.94, "r": 0.02, "open": true, "trim": false}]
+            "panes": [
+              { "x": 8.8, "w": 0.58, "y": 2.01, "h": 1.94, "r": 0.02, "open": true, "trim": false }
+            ]
           }
         ]
       },
@@ -757,7 +1297,17 @@
         "roofEnd": 8.41,
         "post": 0.475,
         "foot": 1.03,
-        "lean": [[0.13, 0.22], [0.45, 0.17], [0.83, 0.14], [0.87, 0.1], [0.93, 0.09], [1.1, 0.062], [1.3, 0.034], [1.5, 0.012], [1.72, 0]],
+        "lean": [
+          [0.13, 0.22],
+          [0.45, 0.17],
+          [0.83, 0.14],
+          [0.87, 0.1],
+          [0.93, 0.09],
+          [1.1, 0.062],
+          [1.3, 0.034],
+          [1.5, 0.012],
+          [1.72, 0]
+        ],
         "plan": [
           [0, 9.795000000000002],
           [0.35, 9.790000000000001],
@@ -772,14 +1322,73 @@
         ],
         "lines": {
           "brow": [[0, 3.53], [0.5, 3.515], [1.0, 3.455], [1.35, 3.335], [null, 3.325, 9.16]],
-          "mask": [[0, 1.555], [0.35, 1.585], [0.5, 1.62], [0.7, 1.7], [0.9, 1.795], [1.1, 1.905], [1.2, 1.97], [1.3, 2.05], [1.36, 2.12], [null, 2.3, 9.16]],
-          "white": [[0, 1.335], [0.35, 1.345], [0.5, 1.355], [0.8, 1.4], [1.1, 1.5], [null, 1.635, 9.6], [null, 1.785, 9.16]],
-          "brown": [[0, 1.305], [0.35, 1.314], [0.5, 1.322], [0.8, 1.362], [1.1, 1.455], [null, 1.578, 9.6], [null, 1.715, 9.16]],
-          "blue": [[0, 1.265], [0.35, 1.274], [0.5, 1.282], [0.8, 1.323], [1.1, 1.418], [null, 1.541, 9.6], [null, 1.68, 9.16]],
-          "khaki": [[0, 1.235], [0.35, 1.244], [0.5, 1.252], [0.8, 1.292], [1.1, 1.386], [null, 1.507, 9.6], [null, 1.645, 9.16]],
-          "foot": [[0, 1.17], [0.35, 1.175], [0.5, 1.18], [0.8, 1.21], [1.1, 1.28], [null, 1.36, 9.6], [null, 1.44, 9.16]]
+          "mask": [
+            [0, 1.555],
+            [0.35, 1.585],
+            [0.5, 1.62],
+            [0.7, 1.7],
+            [0.9, 1.795],
+            [1.1, 1.905],
+            [1.2, 1.97],
+            [1.3, 2.05],
+            [1.36, 2.12],
+            [null, 2.3, 9.16]
+          ],
+          "white": [
+            [0, 1.335],
+            [0.35, 1.345],
+            [0.5, 1.355],
+            [0.8, 1.4],
+            [1.1, 1.5],
+            [null, 1.635, 9.6],
+            [null, 1.785, 9.16]
+          ],
+          "brown": [
+            [0, 1.305],
+            [0.35, 1.314],
+            [0.5, 1.322],
+            [0.8, 1.362],
+            [1.1, 1.455],
+            [null, 1.578, 9.6],
+            [null, 1.715, 9.16]
+          ],
+          "blue": [
+            [0, 1.265],
+            [0.35, 1.274],
+            [0.5, 1.282],
+            [0.8, 1.323],
+            [1.1, 1.418],
+            [null, 1.541, 9.6],
+            [null, 1.68, 9.16]
+          ],
+          "khaki": [
+            [0, 1.235],
+            [0.35, 1.244],
+            [0.5, 1.252],
+            [0.8, 1.292],
+            [1.1, 1.386],
+            [null, 1.507, 9.6],
+            [null, 1.645, 9.16]
+          ],
+          "foot": [
+            [0, 1.17],
+            [0.35, 1.175],
+            [0.5, 1.18],
+            [0.8, 1.21],
+            [1.1, 1.28],
+            [null, 1.36, 9.6],
+            [null, 1.44, 9.16]
+          ]
         },
-        "maskRear": [[1.36, 2.12], [null, 2.3, 9.36], [null, 2.5, 9.28], [null, 2.8, 9.26], [null, 3.1, 9.265], [null, 3.22, 9.3], [null, 3.318, 9.42]],
+        "maskRear": [
+          [1.36, 2.12],
+          [null, 2.3, 9.36],
+          [null, 2.5, 9.28],
+          [null, 2.8, 9.26],
+          [null, 3.1, 9.265],
+          [null, 3.22, 9.3],
+          [null, 3.318, 9.42]
+        ],
         "window": {
           "outline": [
             [0.487, 2.26, 0.04],
@@ -810,29 +1419,76 @@
           ],
           "rim": 0.01,
           "deep": 0.05,
-          "fog": {"z": 0.725, "y": 1.473, "r": 0.044, "chips": [[1, 0, 0.013], [6, 0.024, 0.01]]},
-          "head": {"z": 0.862, "y": 1.533, "r": 0.056, "chips": [[1, 0, 0.015], [6, 0.03, 0.012]]},
-          "tail": {"inset": 0.008, "from": 0.115}
+          "fog": { "z": 0.725, "y": 1.473, "r": 0.044, "chips": [[1, 0, 0.013], [6, 0.024, 0.01]] },
+          "head": {
+            "z": 0.862,
+            "y": 1.533,
+            "r": 0.056,
+            "chips": [[1, 0, 0.015], [6, 0.03, 0.012]]
+          },
+          "tail": { "inset": 0.008, "from": 0.115 }
         },
-        "centre": {"lift": 0.025, "foot": [[0, 1.02], [0.475, 1.02]], "sign": {"half": 0.335, "y0": 3.11, "y1": 3.495}},
+        "centre": {
+          "lift": 0.025,
+          "foot": [[0, 1.02], [0.475, 1.02]],
+          "sign": { "half": 0.335, "y0": 3.11, "y1": 3.495 }
+        },
         "door": {
           "half": 0.345,
           "y0": 1.13,
           "y1": 2.98,
           "depth": 0.028,
           "gap": 0.008,
-          "window": {"u": 0.01, "y": 2.345, "w": 0.52, "h": 1.08, "r": 0.06},
+          "window": { "u": 0.01, "y": 2.345, "w": 0.52, "h": 1.08, "r": 0.06 },
           "handle": [0.25, 1.72]
         },
-        "setNumber": {"z": 0.135, "y": 1.855, "w": 0.15, "h": 0.06, "rect": [1024, 192, 320, 128]},
-        "carNumber": {"z": -0.95, "y": 2.335, "w": 0.2, "h": 0.0375, "rect": [1024, 1184, 512, 96]},
-        "hood": {"rear": [[0, 3.68], [0.6, 3.655], [1.23, 3.545], [1.415, 3.44], [1.4725, 3.325]], "run": 0.62, "step": 0.05},
+        "setNumber": {
+          "z": 0.135,
+          "y": 1.855,
+          "w": 0.15,
+          "h": 0.06,
+          "rect": [1024, 192, 320, 128]
+        },
+        "carNumber": {
+          "z": -0.95,
+          "y": 2.335,
+          "w": 0.2,
+          "h": 0.0375,
+          "rect": [1024, 1184, 512, 96]
+        },
+        "hood": {
+          "rear": [[0, 3.68], [0.6, 3.655], [1.23, 3.545], [1.415, 3.44], [1.4725, 3.325]],
+          "run": 0.62,
+          "step": 0.05
+        },
         "signs": [
-          {"node": "sign_type_front", "material": "front_type", "z": 0.01, "y": 3.261, "w": 0.576, "h": 0.192, "depth": 0.01, "rim": 0.012},
-          {"node": "sign_dest_front", "material": "front_dest", "z": -0.896, "y": 3.2, "w": 0.576, "h": 0.192, "depth": 0.03, "rim": 0.012, "follow": true}
+          {
+            "node": "sign_type_front",
+            "material": "front_type",
+            "z": 0.01,
+            "y": 3.261,
+            "w": 0.576,
+            "h": 0.192,
+            "depth": 0.01,
+            "rim": 0.012
+          },
+          {
+            "node": "sign_dest_front",
+            "material": "front_dest",
+            "z": -0.896,
+            "y": 3.2,
+            "w": 0.576,
+            "h": 0.192,
+            "depth": 0.03,
+            "rim": 0.012,
+            "follow": true
+          }
         ],
-        "grabs": [{"z": [-0.76, -0.58], "y": 1.905, "out": 0.036}, {"z": [0.58, 0.76], "y": 1.905, "out": 0.036}],
-        "tread": {"w": 0.56, "y": [1.13, 1.27]},
+        "grabs": [
+          { "z": [-0.76, -0.58], "y": 1.905, "out": 0.036 },
+          { "z": [0.58, 0.76], "y": 1.905, "out": 0.036 }
+        ],
+        "tread": { "w": 0.56, "y": [1.13, 1.27] },
         "fender": {
           "box": [1.22, 1.785, 0.15, 0.27],
           "boxOut": 0.05,
@@ -848,7 +1504,14 @@
           "arms": [1.7, 1.87],
           "split": 5
         },
-        "bumper": {"y": [0.87, 1.03], "out": 0.055, "inner": 0.34, "rear": 9.27, "fade": 0.35, "skew": 0.06},
+        "bumper": {
+          "y": [0.87, 1.03],
+          "out": 0.055,
+          "inner": 0.34,
+          "rear": 9.27,
+          "fade": 0.35,
+          "skew": 0.06
+        },
         "skirt": {
           "lift": 0.02,
           "inner": 0.62,
@@ -858,14 +1521,51 @@
           "edge": [[null, 0.825, 9.18], [null, 0.38, 9.5], [1.04, 0.13]],
           "lid": [0.67, 0.95, 0.43, 0.7899999999999999],
           "screws": [0.5, 0.72],
-          "number": {"x": 9.4, "y": 0.66, "w": 0.16, "h": 0.064, "rect": [1024, 336, 320, 128]}
+          "number": { "x": 9.4, "y": 0.66, "w": 0.16, "h": 0.064, "rect": [1024, 336, 320, 128] }
         },
-        "coupler": {"face": 9.98, "y": 0.8, "electric": {"y": 0.49, "dx": -0.02, "w": 0.32, "h": 0.16, "number": {"w": 0.15, "h": 0.06, "rect": [1360, 336, 320, 128]}}},
+        "coupler": {
+          "face": 9.98,
+          "y": 0.8,
+          "electric": {
+            "y": 0.49,
+            "dx": -0.02,
+            "w": 0.32,
+            "h": 0.16,
+            "number": { "w": 0.15, "h": 0.06, "rect": [1360, 336, 320, 128] }
+          }
+        },
         "wipers": [
-          {"name": "left", "pivot": [0.84, 2.05], "tip": [0.62, 2.62], "blade": [[0.62, 2.28], [0.62, 2.98]], "out": 0.042},
-          {"name": "right", "pivot": [-0.61, 1.96], "tip": [-0.52, 2.6], "blade": [[-0.52, 2.28], [-0.52, 2.94]], "out": 0.046},
-          {"name": "right_outer", "pivot": [-0.83, 1.97], "tip": [-0.6, 2.6], "blade": [[-0.6, 2.28], [-0.6, 2.98]], "out": 0.062, "twin": false},
-          {"name": "door", "pivot": [0.315, 2.82], "tip": [0.22, 2.55], "blade": [[0.22, 2.3], [0.22, 2.75]], "out": 0.03, "lift": 0, "twin": false}
+          {
+            "name": "left",
+            "pivot": [0.84, 2.05],
+            "tip": [0.62, 2.62],
+            "blade": [[0.62, 2.28], [0.62, 2.98]],
+            "out": 0.042
+          },
+          {
+            "name": "right",
+            "pivot": [-0.61, 1.96],
+            "tip": [-0.52, 2.6],
+            "blade": [[-0.52, 2.28], [-0.52, 2.94]],
+            "out": 0.046
+          },
+          {
+            "name": "right_outer",
+            "pivot": [-0.83, 1.97],
+            "tip": [-0.6, 2.6],
+            "blade": [[-0.6, 2.28], [-0.6, 2.98]],
+            "out": 0.062,
+            "twin": false
+          },
+          {
+            "name": "door",
+            "pivot": [0.315, 2.82],
+            "tip": [0.22, 2.55],
+            "blade": [[0.22, 2.3], [0.22, 2.75]],
+            "out": 0.03,
+            "lift": 0,
+            "twin": false
+          }
         ]
       },
       "saloon": {
@@ -875,19 +1575,26 @@
           "uv": 0.65,
           "under": 0.02,
           "patches": [],
-          "skirting": {"material": "skirting", "h": 0.1},
+          "skirting": { "material": "skirting", "h": 0.1 },
           "skirtSpans": [[-9.65, -7.74], [-6.38, -0.68], [0.68, 6.38], [7.74, 7.91]]
         },
         "ceiling": {
           "from": -9.65,
           "to": 7.91,
           "panels": 14,
-          "vault": [[2.985, 1.372], [3.07, 1.285], [3.19, 1.11], [3.275, 0.88], [3.315, 0.6], [3.325, 0.28]],
+          "vault": [
+            [2.985, 1.372],
+            [3.07, 1.285],
+            [3.19, 1.11],
+            [3.275, 0.88],
+            [3.315, 0.6],
+            [3.325, 0.28]
+          ],
           "joint": [3.13, 1.205],
           "y": 3.3,
           "half": 0.27,
           "edge": "white",
-          "tubes": {"y": 3.225, "z": 0.8, "r": 0.0145, "pitch": 1.25},
+          "tubes": { "y": 3.225, "z": 0.8, "r": 0.0145, "pitch": 1.25 },
           "plate": "duct",
           "slat": "duct",
           "slats": 15,
@@ -895,40 +1602,59 @@
         },
         "racks": [[1.12, 5.94, "LR"], [-5.94, -1.12, "LR"], [-9.6, -7.82, "R"]],
         "rows": [
-          {"x": -5.35, "dir": 1, "board": true},
-          {"x": -4.44, "dir": 1},
-          {"x": -3.53, "dir": 1},
-          {"x": -2.62, "dir": 1},
-          {"x": -1.71, "dir": -1, "board": true},
-          {"x": 1.71, "dir": 1, "board": true},
-          {"x": 2.62, "dir": 1},
-          {"x": 3.53, "dir": 1},
-          {"x": 4.44, "dir": 1},
-          {"x": 5.35, "dir": -1, "board": true},
-          {"x": -9.18, "dir": 1, "sides": "R", "priority": "R"},
-          {"x": -8.27, "dir": -1, "sides": "R", "board": true, "priority": "R"}
+          { "x": -5.35, "dir": 1, "board": true },
+          { "x": -4.44, "dir": 1 },
+          { "x": -3.53, "dir": 1 },
+          { "x": -2.62, "dir": 1 },
+          { "x": -1.71, "dir": -1, "board": true },
+          { "x": 1.71, "dir": 1, "board": true },
+          { "x": 2.62, "dir": 1 },
+          { "x": 3.53, "dir": 1 },
+          { "x": 4.44, "dir": 1 },
+          { "x": 5.35, "dir": -1, "board": true },
+          { "x": -9.18, "dir": 1, "sides": "R", "priority": "R" },
+          { "x": -8.27, "dir": -1, "sides": "R", "board": true, "priority": "R" }
         ],
         "frames": [
-          {"side": "L", "x": -5.79, "y": 1.2, "w": 0.36, "h": 0.43, "material": "poster2"},
-          {"side": "L", "x": 1.27, "y": 1.2, "w": 0.36, "h": 0.43, "material": "poster1"},
-          {"side": "R", "x": -1.27, "y": 1.2, "w": 0.36, "h": 0.43, "material": "poster2"},
-          {"side": "R", "x": 5.79, "y": 1.2, "w": 0.36, "h": 0.43, "material": "poster3"}
+          { "side": "L", "x": -5.79, "y": 1.2, "w": 0.36, "h": 0.43, "material": "poster2" },
+          { "side": "L", "x": 1.27, "y": 1.2, "w": 0.36, "h": 0.43, "material": "poster1" },
+          { "side": "R", "x": -1.27, "y": 1.2, "w": 0.36, "h": 0.43, "material": "poster2" },
+          { "side": "R", "x": 5.79, "y": 1.2, "w": 0.36, "h": 0.43, "material": "poster3" }
         ],
-        "straps": {"spans": [[-7.6, -1.05], [-1.0, 1.0], [1.05, 7.5]]},
-        "twins": {"x": [-7.06, -3.53, 0, 3.53, 6.9]}
+        "straps": { "spans": [[-7.6, -1.05], [-1.0, 1.0], [1.05, 7.5]] },
+        "twins": { "x": [-7.06, -3.53, 0, 3.53, 6.9] }
       },
       "roof": {
-        "strips": [{"from": -9.5, "to": 8.35, "z": 1.1, "w": 0.22, "material": "strip"}],
+        "strips": [{ "from": -9.5, "to": 8.35, "z": 1.1, "w": 0.22, "material": "strip" }],
         "fittings": [
-          {"type": "antennaDrum", "x": [7.95], "z": 0, "r": 0.1, "h": 0.27},
-          {"type": "signalTube", "x": [7.95], "z": 0.55},
-          {"type": "roofBox", "x": [7.15], "w": 1.05, "d": 0.95, "h": 0.1, "k": "hvac", "lid": "hvac"}
+          { "type": "antennaDrum", "x": [7.95], "z": 0, "r": 0.1, "h": 0.27 },
+          { "type": "signalTube", "x": [7.95], "z": 0.55 },
+          {
+            "type": "roofBox",
+            "x": [7.15],
+            "w": 1.05,
+            "d": 0.95,
+            "h": 0.1,
+            "k": "hvac",
+            "lid": "hvac"
+          }
         ]
       },
       "audit": {
         "length": 19.57,
         "clear": [[[-9.45, 1.15, -0.34], [7.8, 2.95, 0.34]]],
-        "glazing": [[-5.095, 2.3], [5.095, 2.3], [-4.25, 2.3], [4.25, 2.3], [-3.45, 2.3], [3.45, 2.3], [-2.8, 2.3], [2.8, 2.3], [-1.965, 2.3], [1.965, 2.3]],
+        "glazing": [
+          [-5.095, 2.3],
+          [5.095, 2.3],
+          [-4.25, 2.3],
+          [4.25, 2.3],
+          [-3.45, 2.3],
+          [3.45, 2.3],
+          [-2.8, 2.3],
+          [2.8, 2.3],
+          [-1.965, 2.3],
+          [1.965, 2.3]
+        ],
         "screens": [
           {
             "node": "cab_mfd_right",
@@ -954,21 +1680,40 @@
       "plate": 0,
       "sides": {
         "L": [
-          {"from": -9.75, "to": -8.42, "panes": []},
-          {"from": -8.42, "to": -7.71, "finish": "panel", "panes": []},
+          { "from": -9.75, "to": -8.42, "panes": [] },
+          { "from": -8.42, "to": -7.71, "finish": "panel", "panes": [] },
           {
             "from": -7.71,
             "to": -6.41,
             "finish": "main",
             "beads": "door",
-            "panes": [{"x": -7.06, "w": 1.2999, "y": 2.048, "h": 1.874, "r": 0.02, "open": true, "trim": false}]
+            "panes": [
+              {
+                "x": -7.06,
+                "w": 1.2999,
+                "y": 2.048,
+                "h": 1.874,
+                "r": 0.02,
+                "open": true,
+                "trim": false
+              }
+            ]
           },
-          {"from": -6.41, "to": -5.5, "finish": "panel", "panes": []},
+          { "from": -6.41, "to": -5.5, "finish": "panel", "panes": [] },
           {
             "from": -5.5,
             "to": -1.565,
             "panes": [
-              {"x": -5.095, "w": 0.8, "y": 2.395, "h": 1.0, "r": 0.085, "reveal": true, "blinds": [[0, 0.7100000000000001, 0.3]], "blindZ": 1.405},
+              {
+                "x": -5.095,
+                "w": 0.8,
+                "y": 2.395,
+                "h": 1.0,
+                "r": 0.085,
+                "reveal": true,
+                "blinds": [[0, 0.7100000000000001, 0.3]],
+                "blindZ": 1.405
+              },
               {
                 "x": -3.53,
                 "w": 2.0,
@@ -980,23 +1725,33 @@
                 "blinds": [[0, 0.62, 0.22], [-0.66, 0.58, 0.132], [0.66, 0.58, 0.132]],
                 "blindZ": 1.405
               },
-              {"x": -1.965, "w": 0.8, "y": 2.395, "h": 1.0, "r": 0.085, "reveal": true}
+              { "x": -1.965, "w": 0.8, "y": 2.395, "h": 1.0, "r": 0.085, "reveal": true }
             ]
           },
-          {"from": -1.565, "to": -0.65, "finish": "panel", "panes": []},
+          { "from": -1.565, "to": -0.65, "finish": "panel", "panes": [] },
           {
             "from": -0.65,
             "to": 0.65,
             "finish": "main",
             "beads": "door",
-            "panes": [{"x": 0, "w": 1.2999, "y": 2.048, "h": 1.874, "r": 0.02, "open": true, "trim": false}]
+            "panes": [
+              {
+                "x": 0,
+                "w": 1.2999,
+                "y": 2.048,
+                "h": 1.874,
+                "r": 0.02,
+                "open": true,
+                "trim": false
+              }
+            ]
           },
-          {"from": 0.65, "to": 1.565, "finish": "panel", "panes": []},
+          { "from": 0.65, "to": 1.565, "finish": "panel", "panes": [] },
           {
             "from": 1.565,
             "to": 5.5,
             "panes": [
-              {"x": 1.965, "w": 0.8, "y": 2.395, "h": 1.0, "r": 0.085, "reveal": true},
+              { "x": 1.965, "w": 0.8, "y": 2.395, "h": 1.0, "r": 0.085, "reveal": true },
               {
                 "x": 3.53,
                 "w": 2.0,
@@ -1005,45 +1760,84 @@
                 "r": 0.085,
                 "reveal": true,
                 "bars": [[-0.34, 0.034, 0.026, "frit"], [0.34, 0.034, 0.026, "frit"]],
-                "blinds": [[0, 0.62, 0.34], [-0.66, 0.58, 0.20400000000000001], [0.66, 0.58, 0.20400000000000001]],
+                "blinds": [
+                  [0, 0.62, 0.34],
+                  [-0.66, 0.58, 0.20400000000000001],
+                  [0.66, 0.58, 0.20400000000000001]
+                ],
                 "blindZ": 1.405
               },
-              {"x": 5.095, "w": 0.8, "y": 2.395, "h": 1.0, "r": 0.085, "reveal": true, "blinds": [[0, 0.7100000000000001, 0.2]], "blindZ": 1.405}
+              {
+                "x": 5.095,
+                "w": 0.8,
+                "y": 2.395,
+                "h": 1.0,
+                "r": 0.085,
+                "reveal": true,
+                "blinds": [[0, 0.7100000000000001, 0.2]],
+                "blindZ": 1.405
+              }
             ]
           },
-          {"from": 5.5, "to": 6.41, "finish": "panel", "panes": []},
+          { "from": 5.5, "to": 6.41, "finish": "panel", "panes": [] },
           {
             "from": 6.41,
             "to": 7.71,
             "finish": "main",
             "beads": "door",
-            "panes": [{"x": 7.06, "w": 1.2999, "y": 2.048, "h": 1.874, "r": 0.02, "open": true, "trim": false}]
+            "panes": [
+              {
+                "x": 7.06,
+                "w": 1.2999,
+                "y": 2.048,
+                "h": 1.874,
+                "r": 0.02,
+                "open": true,
+                "trim": false
+              }
+            ]
           },
-          {"from": 7.71, "to": 8.41, "finish": "panel", "panes": []},
+          { "from": 7.71, "to": 8.41, "finish": "panel", "panes": [] },
           {
             "from": 8.41,
             "to": 9.16,
             "finish": "cab",
             "beads": "cab",
-            "panes": [{"x": 8.8, "w": 0.58, "y": 2.01, "h": 1.94, "r": 0.02, "open": true, "trim": false}]
+            "panes": [
+              { "x": 8.8, "w": 0.58, "y": 2.01, "h": 1.94, "r": 0.02, "open": true, "trim": false }
+            ]
           }
         ],
         "R": [
-          {"from": -9.75, "to": -8.42, "panes": [{"x": -9.0, "w": 1.16, "y": 2.395, "h": 1.0, "r": 0.085, "reveal": true}]},
-          {"from": -8.42, "to": -7.71, "finish": "panel", "panes": []},
+          {
+            "from": -9.75,
+            "to": -8.42,
+            "panes": [{ "x": -9.0, "w": 1.16, "y": 2.395, "h": 1.0, "r": 0.085, "reveal": true }]
+          },
+          { "from": -8.42, "to": -7.71, "finish": "panel", "panes": [] },
           {
             "from": -7.71,
             "to": -6.41,
             "finish": "main",
             "beads": "door",
-            "panes": [{"x": -7.06, "w": 1.2999, "y": 2.048, "h": 1.874, "r": 0.02, "open": true, "trim": false}]
+            "panes": [
+              {
+                "x": -7.06,
+                "w": 1.2999,
+                "y": 2.048,
+                "h": 1.874,
+                "r": 0.02,
+                "open": true,
+                "trim": false
+              }
+            ]
           },
-          {"from": -6.41, "to": -5.5, "finish": "panel", "panes": []},
+          { "from": -6.41, "to": -5.5, "finish": "panel", "panes": [] },
           {
             "from": -5.5,
             "to": -1.565,
             "panes": [
-              {"x": -5.095, "w": 0.8, "y": 2.395, "h": 1.0, "r": 0.085, "reveal": true},
+              { "x": -5.095, "w": 0.8, "y": 2.395, "h": 1.0, "r": 0.085, "reveal": true },
               {
                 "x": -3.53,
                 "w": 2.0,
@@ -1055,23 +1849,51 @@
                 "blinds": [[0, 0.62, 0.28], [-0.66, 0.58, 0.168], [0.66, 0.58, 0.168]],
                 "blindZ": 1.405
               },
-              {"x": -1.965, "w": 0.8, "y": 2.395, "h": 1.0, "r": 0.085, "reveal": true, "blinds": [[0, 0.7100000000000001, 0.22]], "blindZ": 1.405}
+              {
+                "x": -1.965,
+                "w": 0.8,
+                "y": 2.395,
+                "h": 1.0,
+                "r": 0.085,
+                "reveal": true,
+                "blinds": [[0, 0.7100000000000001, 0.22]],
+                "blindZ": 1.405
+              }
             ]
           },
-          {"from": -1.565, "to": -0.65, "finish": "panel", "panes": []},
+          { "from": -1.565, "to": -0.65, "finish": "panel", "panes": [] },
           {
             "from": -0.65,
             "to": 0.65,
             "finish": "main",
             "beads": "door",
-            "panes": [{"x": 0, "w": 1.2999, "y": 2.048, "h": 1.874, "r": 0.02, "open": true, "trim": false}]
+            "panes": [
+              {
+                "x": 0,
+                "w": 1.2999,
+                "y": 2.048,
+                "h": 1.874,
+                "r": 0.02,
+                "open": true,
+                "trim": false
+              }
+            ]
           },
-          {"from": 0.65, "to": 1.565, "finish": "panel", "panes": []},
+          { "from": 0.65, "to": 1.565, "finish": "panel", "panes": [] },
           {
             "from": 1.565,
             "to": 5.5,
             "panes": [
-              {"x": 1.965, "w": 0.8, "y": 2.395, "h": 1.0, "r": 0.085, "reveal": true, "blinds": [[0, 0.7100000000000001, 0.34]], "blindZ": 1.405},
+              {
+                "x": 1.965,
+                "w": 0.8,
+                "y": 2.395,
+                "h": 1.0,
+                "r": 0.085,
+                "reveal": true,
+                "blinds": [[0, 0.7100000000000001, 0.34]],
+                "blindZ": 1.405
+              },
               {
                 "x": 3.53,
                 "w": 2.0,
@@ -1083,24 +1905,36 @@
                 "blinds": [[0, 0.62, 0.18], [-0.66, 0.58, 0.108], [0.66, 0.58, 0.108]],
                 "blindZ": 1.405
               },
-              {"x": 5.095, "w": 0.8, "y": 2.395, "h": 1.0, "r": 0.085, "reveal": true}
+              { "x": 5.095, "w": 0.8, "y": 2.395, "h": 1.0, "r": 0.085, "reveal": true }
             ]
           },
-          {"from": 5.5, "to": 6.41, "finish": "panel", "panes": []},
+          { "from": 5.5, "to": 6.41, "finish": "panel", "panes": [] },
           {
             "from": 6.41,
             "to": 7.71,
             "finish": "main",
             "beads": "door",
-            "panes": [{"x": 7.06, "w": 1.2999, "y": 2.048, "h": 1.874, "r": 0.02, "open": true, "trim": false}]
+            "panes": [
+              {
+                "x": 7.06,
+                "w": 1.2999,
+                "y": 2.048,
+                "h": 1.874,
+                "r": 0.02,
+                "open": true,
+                "trim": false
+              }
+            ]
           },
-          {"from": 7.71, "to": 8.41, "finish": "panel", "panes": []},
+          { "from": 7.71, "to": 8.41, "finish": "panel", "panes": [] },
           {
             "from": 8.41,
             "to": 9.16,
             "finish": "cab",
             "beads": "cab",
-            "panes": [{"x": 8.8, "w": 0.58, "y": 2.01, "h": 1.94, "r": 0.02, "open": true, "trim": false}]
+            "panes": [
+              { "x": 8.8, "w": 0.58, "y": 2.01, "h": 1.94, "r": 0.02, "open": true, "trim": false }
+            ]
           }
         ]
       },
@@ -1114,34 +1948,100 @@
             "top": 2.2,
             "doorTop": 1.9,
             "steel": "dull",
-            "window": {"y": 1.2, "w": 0.46, "h": 1.05, "r": 0.05},
-            "frames": [{"y": 1.58, "z": 0.8, "w": 0.515, "h": 0.364, "material": "poster2"}, {"y": 1.58, "z": -0.8, "w": 0.515, "h": 0.364, "material": "poster1"}],
-            "plates": [{"y": 2.06, "z": 0, "w": 0.52, "h": 0.0975, "rect": [1024, 0, 1024, 192], "material": "labels"}]
+            "window": { "y": 1.2, "w": 0.46, "h": 1.05, "r": 0.05 },
+            "frames": [
+              { "y": 1.58, "z": 0.8, "w": 0.515, "h": 0.364, "material": "poster2" },
+              { "y": 1.58, "z": -0.8, "w": 0.515, "h": 0.364, "material": "poster1" }
+            ],
+            "plates": [
+              {
+                "y": 2.06,
+                "z": 0,
+                "w": 0.52,
+                "h": 0.0975,
+                "rect": [1024, 0, 1024, 192],
+                "material": "labels"
+              }
+            ]
           }
         ],
         "rows": [
-          {"x": -5.35, "dir": 1, "board": true},
-          {"x": -4.44, "dir": 1},
-          {"x": -3.53, "dir": 1},
-          {"x": -2.62, "dir": 1},
-          {"x": -1.71, "dir": -1, "board": true},
-          {"x": 1.71, "dir": 1, "board": true},
-          {"x": 2.62, "dir": 1},
-          {"x": 3.53, "dir": 1},
-          {"x": 4.44, "dir": 1},
-          {"x": 5.35, "dir": -1, "board": true}
+          { "x": -5.35, "dir": 1, "board": true },
+          { "x": -4.44, "dir": 1 },
+          { "x": -3.53, "dir": 1 },
+          { "x": -2.62, "dir": 1 },
+          { "x": -1.71, "dir": -1, "board": true },
+          { "x": 1.71, "dir": 1, "board": true },
+          { "x": 2.62, "dir": 1 },
+          { "x": 3.53, "dir": 1 },
+          { "x": 4.44, "dir": 1 },
+          { "x": 5.35, "dir": -1, "board": true }
         ],
         "racks": [[1.12, 5.94, "LR"], [-5.94, -1.12, "LR"]]
       },
       "decals": [
-        {"y": 1.25, "z": 1.4712, "w": 0.65, "h": 0.08125, "material": "decals", "x": 4.95, "rect": [0, 0, 1024, 128], "sides": "R"},
-        {"y": 1.25, "z": 1.4712, "w": 0.65, "h": 0.08125, "material": "decals", "x": -4.9, "rect": [0, 0, 1024, 128], "sides": "L"},
-        {"y": 1.25, "z": 1.471, "w": 0.3, "h": 0.075, "rect": [512, 640, 512, 128], "material": "decals", "x": 8.02, "sides": "R"},
-        {"y": 1.25, "z": 1.471, "w": 0.3, "h": 0.075, "rect": [512, 640, 512, 128], "material": "decals", "x": -9.3, "sides": "L"},
-        {"x": -9.0, "y": 2.79, "z": 1.4596, "w": 0.6, "h": 0.11, "rect": [1192, 496, 700, 128], "material": "decals", "sides": "R"},
-        {"x": -8.06, "y": 2.38, "z": 1.4712, "w": 0.16, "h": 0.16, "rect": [1024, 496, 152, 152], "material": "decals", "sides": "L"}
+        {
+          "y": 1.25,
+          "z": 1.4712,
+          "w": 0.65,
+          "h": 0.08125,
+          "material": "decals",
+          "x": 4.95,
+          "rect": [0, 0, 1024, 128],
+          "sides": "R"
+        },
+        {
+          "y": 1.25,
+          "z": 1.4712,
+          "w": 0.65,
+          "h": 0.08125,
+          "material": "decals",
+          "x": -4.9,
+          "rect": [0, 0, 1024, 128],
+          "sides": "L"
+        },
+        {
+          "y": 1.25,
+          "z": 1.471,
+          "w": 0.3,
+          "h": 0.075,
+          "rect": [512, 640, 512, 128],
+          "material": "decals",
+          "x": 8.02,
+          "sides": "R"
+        },
+        {
+          "y": 1.25,
+          "z": 1.471,
+          "w": 0.3,
+          "h": 0.075,
+          "rect": [512, 640, 512, 128],
+          "material": "decals",
+          "x": -9.3,
+          "sides": "L"
+        },
+        {
+          "x": -9.0,
+          "y": 2.79,
+          "z": 1.4596,
+          "w": 0.6,
+          "h": 0.11,
+          "rect": [1192, 496, 700, 128],
+          "material": "decals",
+          "sides": "R"
+        },
+        {
+          "x": -8.06,
+          "y": 2.38,
+          "z": 1.4712,
+          "w": 0.16,
+          "h": 0.16,
+          "rect": [1024, 496, 152, 152],
+          "material": "decals",
+          "sides": "L"
+        }
       ],
-      "audit": {"length": 19.57, "clear": [[[-9.45, 1.15, -0.28], [7.8, 2.95, 0.34]]]}
+      "audit": { "length": 19.57, "clear": [[[-9.45, 1.15, -0.28], [7.8, 2.95, 0.34]]] }
     },
     "lead-rear": {
       "group": "lead",
@@ -1149,7 +2049,7 @@
       "number": "クモハ225-109",
       "position": 1,
       "plate": 1,
-      "nose": {"carNumber": {"rect": [1024, 1296, 512, 96]}},
+      "nose": { "carNumber": { "rect": [1024, 1296, 512, 96] } },
       "saloon": {
         "endDoors": [
           {
@@ -1160,19 +2060,85 @@
             "top": 2.2,
             "doorTop": 1.9,
             "steel": "dull",
-            "window": {"y": 1.2, "w": 0.46, "h": 1.05, "r": 0.05},
-            "frames": [{"y": 1.58, "z": 0.8, "w": 0.515, "h": 0.364, "material": "poster2"}, {"y": 1.58, "z": -0.8, "w": 0.515, "h": 0.364, "material": "poster1"}],
-            "plates": [{"y": 2.06, "z": 0, "w": 0.52, "h": 0.0975, "rect": [1024, 192, 1024, 192], "material": "labels"}]
+            "window": { "y": 1.2, "w": 0.46, "h": 1.05, "r": 0.05 },
+            "frames": [
+              { "y": 1.58, "z": 0.8, "w": 0.515, "h": 0.364, "material": "poster2" },
+              { "y": 1.58, "z": -0.8, "w": 0.515, "h": 0.364, "material": "poster1" }
+            ],
+            "plates": [
+              {
+                "y": 2.06,
+                "z": 0,
+                "w": 0.52,
+                "h": 0.0975,
+                "rect": [1024, 192, 1024, 192],
+                "material": "labels"
+              }
+            ]
           }
         ]
       },
       "decals": [
-        {"y": 1.25, "z": 1.4712, "w": 0.65, "h": 0.08125, "material": "decals", "x": 4.95, "rect": [0, 128, 1024, 128], "sides": "R"},
-        {"y": 1.25, "z": 1.4712, "w": 0.65, "h": 0.08125, "material": "decals", "x": -4.9, "rect": [0, 128, 1024, 128], "sides": "L"},
-        {"y": 1.25, "z": 1.471, "w": 0.3, "h": 0.075, "rect": [512, 640, 512, 128], "material": "decals", "x": 8.02, "sides": "R"},
-        {"y": 1.25, "z": 1.471, "w": 0.3, "h": 0.075, "rect": [512, 640, 512, 128], "material": "decals", "x": -9.3, "sides": "L"},
-        {"x": -9.0, "y": 2.79, "z": 1.4596, "w": 0.6, "h": 0.11, "rect": [1192, 496, 700, 128], "material": "decals", "sides": "R"},
-        {"x": -8.06, "y": 2.38, "z": 1.4712, "w": 0.16, "h": 0.16, "rect": [1024, 496, 152, 152], "material": "decals", "sides": "L"}
+        {
+          "y": 1.25,
+          "z": 1.4712,
+          "w": 0.65,
+          "h": 0.08125,
+          "material": "decals",
+          "x": 4.95,
+          "rect": [0, 128, 1024, 128],
+          "sides": "R"
+        },
+        {
+          "y": 1.25,
+          "z": 1.4712,
+          "w": 0.65,
+          "h": 0.08125,
+          "material": "decals",
+          "x": -4.9,
+          "rect": [0, 128, 1024, 128],
+          "sides": "L"
+        },
+        {
+          "y": 1.25,
+          "z": 1.471,
+          "w": 0.3,
+          "h": 0.075,
+          "rect": [512, 640, 512, 128],
+          "material": "decals",
+          "x": 8.02,
+          "sides": "R"
+        },
+        {
+          "y": 1.25,
+          "z": 1.471,
+          "w": 0.3,
+          "h": 0.075,
+          "rect": [512, 640, 512, 128],
+          "material": "decals",
+          "x": -9.3,
+          "sides": "L"
+        },
+        {
+          "x": -9.0,
+          "y": 2.79,
+          "z": 1.4596,
+          "w": 0.6,
+          "h": 0.11,
+          "rect": [1192, 496, 700, 128],
+          "material": "decals",
+          "sides": "R"
+        },
+        {
+          "x": -8.06,
+          "y": 2.38,
+          "z": 1.4712,
+          "w": 0.16,
+          "h": 0.16,
+          "rect": [1024, 496, 152, 152],
+          "material": "decals",
+          "sides": "L"
+        }
       ],
       "pantograph": {
         "type": "single",
@@ -1185,17 +2151,42 @@
         "frame": 3.8,
         "turn": true
       },
-      "audit": {"length": 19.57, "contactHeight": 4.8},
+      "audit": { "length": 19.57, "contactHeight": 4.8 },
       "roof": {
-        "strips": [{"from": -5.6, "to": 8.35, "z": 1.1, "w": 0.22, "material": "strip"}],
+        "strips": [{ "from": -5.6, "to": 8.35, "z": 1.1, "w": 0.22, "material": "strip" }],
         "fittings": [
-          {"type": "antennaDrum", "x": [7.95], "z": 0, "r": 0.1, "h": 0.27},
-          {"type": "signalTube", "x": [7.95], "z": 0.55},
-          {"type": "roofBox", "x": [7.15], "w": 1.05, "d": 0.95, "h": 0.1, "k": "hvac", "lid": "hvac"},
-          {"type": "pad", "x": [-7.55], "w": 2.5, "d": 1.44, "h": 0.025},
-          {"type": "arrester", "x": [-6.3], "z": 0.34, "r": 0.12, "h": 0.26},
-          {"type": "roofBox", "x": [-6.3], "z": -0.34, "w": 0.36, "d": 0.34, "h": 0.15, "lid": "hvac"},
-          {"type": "cable", "x": [0], "path": [[-6.55, 3.72, 0.6], [-6.05, 3.655, 0.74], [-5.7, 3.575, 1.06], [-4.6, 3.575, 1.06]]}
+          { "type": "antennaDrum", "x": [7.95], "z": 0, "r": 0.1, "h": 0.27 },
+          { "type": "signalTube", "x": [7.95], "z": 0.55 },
+          {
+            "type": "roofBox",
+            "x": [7.15],
+            "w": 1.05,
+            "d": 0.95,
+            "h": 0.1,
+            "k": "hvac",
+            "lid": "hvac"
+          },
+          { "type": "pad", "x": [-7.55], "w": 2.5, "d": 1.44, "h": 0.025 },
+          { "type": "arrester", "x": [-6.3], "z": 0.34, "r": 0.12, "h": 0.26 },
+          {
+            "type": "roofBox",
+            "x": [-6.3],
+            "z": -0.34,
+            "w": 0.36,
+            "d": 0.34,
+            "h": 0.15,
+            "lid": "hvac"
+          },
+          {
+            "type": "cable",
+            "x": [0],
+            "path": [
+              [-6.55, 3.72, 0.6],
+              [-6.05, 3.655, 0.74],
+              [-5.7, 3.575, 1.06],
+              [-4.6, 3.575, 1.06]
+            ]
+          }
         ]
       }
     },
@@ -1215,9 +2206,21 @@
             "top": 2.2,
             "doorTop": 1.9,
             "steel": "dull",
-            "window": {"y": 1.2, "w": 0.46, "h": 1.05, "r": 0.05},
-            "frames": [{"y": 1.58, "z": 0.8, "w": 0.515, "h": 0.364, "material": "poster2"}, {"y": 1.58, "z": -0.8, "w": 0.515, "h": 0.364, "material": "poster1"}],
-            "plates": [{"y": 2.06, "z": 0, "w": 0.52, "h": 0.0975, "rect": [1024, 384, 1024, 192], "material": "labels"}]
+            "window": { "y": 1.2, "w": 0.46, "h": 1.05, "r": 0.05 },
+            "frames": [
+              { "y": 1.58, "z": 0.8, "w": 0.515, "h": 0.364, "material": "poster2" },
+              { "y": 1.58, "z": -0.8, "w": 0.515, "h": 0.364, "material": "poster1" }
+            ],
+            "plates": [
+              {
+                "y": 2.06,
+                "z": 0,
+                "w": 0.52,
+                "h": 0.0975,
+                "rect": [1024, 384, 1024, 192],
+                "material": "labels"
+              }
+            ]
           },
           {
             "end": 1,
@@ -1227,22 +2230,97 @@
             "top": 2.2,
             "doorTop": 1.9,
             "steel": "dull",
-            "window": {"y": 1.2, "w": 0.46, "h": 1.05, "r": 0.05},
-            "frames": [{"y": 1.58, "z": 0.8, "w": 0.515, "h": 0.364, "material": "poster2"}, {"y": 1.58, "z": -0.8, "w": 0.515, "h": 0.364, "material": "poster1"}],
-            "plates": [{"y": 2.06, "z": 0, "w": 0.52, "h": 0.0975, "rect": [1024, 384, 1024, 192], "material": "labels"}]
+            "window": { "y": 1.2, "w": 0.46, "h": 1.05, "r": 0.05 },
+            "frames": [
+              { "y": 1.58, "z": 0.8, "w": 0.515, "h": 0.364, "material": "poster2" },
+              { "y": 1.58, "z": -0.8, "w": 0.515, "h": 0.364, "material": "poster1" }
+            ],
+            "plates": [
+              {
+                "y": 2.06,
+                "z": 0,
+                "w": 0.52,
+                "h": 0.0975,
+                "rect": [1024, 384, 1024, 192],
+                "material": "labels"
+              }
+            ]
           }
         ]
       },
       "decals": [
-        {"y": 1.25, "z": 1.4712, "w": 0.65, "h": 0.08125, "material": "decals", "x": 4.95, "rect": [0, 256, 1024, 128], "sides": "R"},
-        {"y": 1.25, "z": 1.4712, "w": 0.65, "h": 0.08125, "material": "decals", "x": -4.9, "rect": [0, 256, 1024, 128], "sides": "L"},
-        {"y": 1.25, "z": 1.471, "w": 0.3, "h": 0.075, "rect": [0, 640, 512, 128], "material": "decals", "x": 9.3, "sides": "R"},
-        {"y": 1.25, "z": 1.471, "w": 0.3, "h": 0.075, "rect": [0, 640, 512, 128], "material": "decals", "x": -9.3, "sides": "L"},
-        {"x": -9.0, "y": 2.79, "z": 1.4596, "w": 0.6, "h": 0.11, "rect": [1192, 496, 700, 128], "material": "decals", "sides": "R"},
-        {"x": 9.0, "y": 2.79, "z": 1.4596, "w": 0.6, "h": 0.11, "rect": [1192, 496, 700, 128], "material": "decals", "sides": "LR"},
-        {"x": -8.06, "y": 2.38, "z": 1.4712, "w": 0.16, "h": 0.16, "rect": [1024, 496, 152, 152], "material": "decals", "sides": "L"}
+        {
+          "y": 1.25,
+          "z": 1.4712,
+          "w": 0.65,
+          "h": 0.08125,
+          "material": "decals",
+          "x": 4.95,
+          "rect": [0, 256, 1024, 128],
+          "sides": "R"
+        },
+        {
+          "y": 1.25,
+          "z": 1.4712,
+          "w": 0.65,
+          "h": 0.08125,
+          "material": "decals",
+          "x": -4.9,
+          "rect": [0, 256, 1024, 128],
+          "sides": "L"
+        },
+        {
+          "y": 1.25,
+          "z": 1.471,
+          "w": 0.3,
+          "h": 0.075,
+          "rect": [0, 640, 512, 128],
+          "material": "decals",
+          "x": 9.3,
+          "sides": "R"
+        },
+        {
+          "y": 1.25,
+          "z": 1.471,
+          "w": 0.3,
+          "h": 0.075,
+          "rect": [0, 640, 512, 128],
+          "material": "decals",
+          "x": -9.3,
+          "sides": "L"
+        },
+        {
+          "x": -9.0,
+          "y": 2.79,
+          "z": 1.4596,
+          "w": 0.6,
+          "h": 0.11,
+          "rect": [1192, 496, 700, 128],
+          "material": "decals",
+          "sides": "R"
+        },
+        {
+          "x": 9.0,
+          "y": 2.79,
+          "z": 1.4596,
+          "w": 0.6,
+          "h": 0.11,
+          "rect": [1192, 496, 700, 128],
+          "material": "decals",
+          "sides": "LR"
+        },
+        {
+          "x": -8.06,
+          "y": 2.38,
+          "z": 1.4712,
+          "w": 0.16,
+          "h": 0.16,
+          "rect": [1024, 496, 152, 152],
+          "material": "decals",
+          "sides": "L"
+        }
       ],
-      "audit": {"length": 19.5}
+      "audit": { "length": 19.5 }
     },
     "mid-panto": {
       "group": "mid",
@@ -1260,9 +2338,21 @@
             "top": 2.2,
             "doorTop": 1.9,
             "steel": "dull",
-            "window": {"y": 1.2, "w": 0.46, "h": 1.05, "r": 0.05},
-            "frames": [{"y": 1.58, "z": 0.8, "w": 0.515, "h": 0.364, "material": "poster2"}, {"y": 1.58, "z": -0.8, "w": 0.515, "h": 0.364, "material": "poster1"}],
-            "plates": [{"y": 2.06, "z": 0, "w": 0.52, "h": 0.0975, "rect": [1024, 576, 1024, 192], "material": "labels"}]
+            "window": { "y": 1.2, "w": 0.46, "h": 1.05, "r": 0.05 },
+            "frames": [
+              { "y": 1.58, "z": 0.8, "w": 0.515, "h": 0.364, "material": "poster2" },
+              { "y": 1.58, "z": -0.8, "w": 0.515, "h": 0.364, "material": "poster1" }
+            ],
+            "plates": [
+              {
+                "y": 2.06,
+                "z": 0,
+                "w": 0.52,
+                "h": 0.0975,
+                "rect": [1024, 576, 1024, 192],
+                "material": "labels"
+              }
+            ]
           },
           {
             "end": 1,
@@ -1272,32 +2362,133 @@
             "top": 2.2,
             "doorTop": 1.9,
             "steel": "dull",
-            "window": {"y": 1.2, "w": 0.46, "h": 1.05, "r": 0.05},
-            "frames": [{"y": 1.58, "z": 0.8, "w": 0.515, "h": 0.364, "material": "poster2"}, {"y": 1.58, "z": -0.8, "w": 0.515, "h": 0.364, "material": "poster1"}],
-            "plates": [{"y": 2.06, "z": 0, "w": 0.52, "h": 0.0975, "rect": [1024, 576, 1024, 192], "material": "labels"}]
+            "window": { "y": 1.2, "w": 0.46, "h": 1.05, "r": 0.05 },
+            "frames": [
+              { "y": 1.58, "z": 0.8, "w": 0.515, "h": 0.364, "material": "poster2" },
+              { "y": 1.58, "z": -0.8, "w": 0.515, "h": 0.364, "material": "poster1" }
+            ],
+            "plates": [
+              {
+                "y": 2.06,
+                "z": 0,
+                "w": 0.52,
+                "h": 0.0975,
+                "rect": [1024, 576, 1024, 192],
+                "material": "labels"
+              }
+            ]
           }
         ]
       },
       "decals": [
-        {"y": 1.25, "z": 1.4712, "w": 0.65, "h": 0.08125, "material": "decals", "x": 4.95, "rect": [0, 384, 1024, 128], "sides": "R"},
-        {"y": 1.25, "z": 1.4712, "w": 0.65, "h": 0.08125, "material": "decals", "x": -4.9, "rect": [0, 384, 1024, 128], "sides": "L"},
-        {"y": 1.25, "z": 1.471, "w": 0.3, "h": 0.075, "rect": [0, 640, 512, 128], "material": "decals", "x": 9.3, "sides": "R"},
-        {"y": 1.25, "z": 1.471, "w": 0.3, "h": 0.075, "rect": [0, 640, 512, 128], "material": "decals", "x": -9.3, "sides": "L"},
-        {"x": -9.0, "y": 2.79, "z": 1.4596, "w": 0.6, "h": 0.11, "rect": [1192, 496, 700, 128], "material": "decals", "sides": "R"},
-        {"x": 9.0, "y": 2.79, "z": 1.4596, "w": 0.6, "h": 0.11, "rect": [1192, 496, 700, 128], "material": "decals", "sides": "LR"},
-        {"x": -8.06, "y": 2.38, "z": 1.4712, "w": 0.16, "h": 0.16, "rect": [1024, 496, 152, 152], "material": "decals", "sides": "L"}
+        {
+          "y": 1.25,
+          "z": 1.4712,
+          "w": 0.65,
+          "h": 0.08125,
+          "material": "decals",
+          "x": 4.95,
+          "rect": [0, 384, 1024, 128],
+          "sides": "R"
+        },
+        {
+          "y": 1.25,
+          "z": 1.4712,
+          "w": 0.65,
+          "h": 0.08125,
+          "material": "decals",
+          "x": -4.9,
+          "rect": [0, 384, 1024, 128],
+          "sides": "L"
+        },
+        {
+          "y": 1.25,
+          "z": 1.471,
+          "w": 0.3,
+          "h": 0.075,
+          "rect": [0, 640, 512, 128],
+          "material": "decals",
+          "x": 9.3,
+          "sides": "R"
+        },
+        {
+          "y": 1.25,
+          "z": 1.471,
+          "w": 0.3,
+          "h": 0.075,
+          "rect": [0, 640, 512, 128],
+          "material": "decals",
+          "x": -9.3,
+          "sides": "L"
+        },
+        {
+          "x": -9.0,
+          "y": 2.79,
+          "z": 1.4596,
+          "w": 0.6,
+          "h": 0.11,
+          "rect": [1192, 496, 700, 128],
+          "material": "decals",
+          "sides": "R"
+        },
+        {
+          "x": 9.0,
+          "y": 2.79,
+          "z": 1.4596,
+          "w": 0.6,
+          "h": 0.11,
+          "rect": [1192, 496, 700, 128],
+          "material": "decals",
+          "sides": "LR"
+        },
+        {
+          "x": -8.06,
+          "y": 2.38,
+          "z": 1.4712,
+          "w": 0.16,
+          "h": 0.16,
+          "rect": [1024, 496, 152, 152],
+          "material": "decals",
+          "sides": "L"
+        }
       ],
-      "pantograph": {"type": "single", "node": "pantograph_main", "head": 7.2, "contact": 4.8, "base": [6.55, 8.6], "pivot": 7.05, "knee": [8.45, 4.31], "frame": 3.8},
+      "pantograph": {
+        "type": "single",
+        "node": "pantograph_main",
+        "head": 7.2,
+        "contact": 4.8,
+        "base": [6.55, 8.6],
+        "pivot": 7.05,
+        "knee": [8.45, 4.31],
+        "frame": 3.8
+      },
       "roof": {
-        "strips": [{"from": -9.5, "to": 5.6, "z": 1.1, "w": 0.22, "material": "strip"}],
+        "strips": [{ "from": -9.5, "to": 5.6, "z": 1.1, "w": 0.22, "material": "strip" }],
         "fittings": [
-          {"type": "pad", "x": [7.55], "w": 2.5, "d": 1.44, "h": 0.025},
-          {"type": "arrester", "x": [6.3], "z": 0.34, "r": 0.12, "h": 0.26},
-          {"type": "roofBox", "x": [6.3], "z": -0.34, "w": 0.36, "d": 0.34, "h": 0.15, "lid": "hvac"},
-          {"type": "cable", "x": [0], "path": [[6.55, 3.72, 0.6], [6.05, 3.655, 0.74], [5.7, 3.575, 1.06], [-3.6, 3.575, 1.06]]}
+          { "type": "pad", "x": [7.55], "w": 2.5, "d": 1.44, "h": 0.025 },
+          { "type": "arrester", "x": [6.3], "z": 0.34, "r": 0.12, "h": 0.26 },
+          {
+            "type": "roofBox",
+            "x": [6.3],
+            "z": -0.34,
+            "w": 0.36,
+            "d": 0.34,
+            "h": 0.15,
+            "lid": "hvac"
+          },
+          {
+            "type": "cable",
+            "x": [0],
+            "path": [
+              [6.55, 3.72, 0.6],
+              [6.05, 3.655, 0.74],
+              [5.7, 3.575, 1.06],
+              [-3.6, 3.575, 1.06]
+            ]
+          }
         ]
       },
-      "audit": {"length": 19.5, "contactHeight": 4.8}
+      "audit": { "length": 19.5, "contactHeight": 4.8 }
     },
     "mid-2panto": {
       "group": "mid",
@@ -1315,9 +2506,21 @@
             "top": 2.2,
             "doorTop": 1.9,
             "steel": "dull",
-            "window": {"y": 1.2, "w": 0.46, "h": 1.05, "r": 0.05},
-            "frames": [{"y": 1.58, "z": 0.8, "w": 0.515, "h": 0.364, "material": "poster2"}, {"y": 1.58, "z": -0.8, "w": 0.515, "h": 0.364, "material": "poster1"}],
-            "plates": [{"y": 2.06, "z": 0, "w": 0.52, "h": 0.0975, "rect": [1024, 768, 1024, 192], "material": "labels"}]
+            "window": { "y": 1.2, "w": 0.46, "h": 1.05, "r": 0.05 },
+            "frames": [
+              { "y": 1.58, "z": 0.8, "w": 0.515, "h": 0.364, "material": "poster2" },
+              { "y": 1.58, "z": -0.8, "w": 0.515, "h": 0.364, "material": "poster1" }
+            ],
+            "plates": [
+              {
+                "y": 2.06,
+                "z": 0,
+                "w": 0.52,
+                "h": 0.0975,
+                "rect": [1024, 768, 1024, 192],
+                "material": "labels"
+              }
+            ]
           },
           {
             "end": 1,
@@ -1327,22 +2530,106 @@
             "top": 2.2,
             "doorTop": 1.9,
             "steel": "dull",
-            "window": {"y": 1.2, "w": 0.46, "h": 1.05, "r": 0.05},
-            "frames": [{"y": 1.58, "z": 0.8, "w": 0.515, "h": 0.364, "material": "poster2"}, {"y": 1.58, "z": -0.8, "w": 0.515, "h": 0.364, "material": "poster1"}],
-            "plates": [{"y": 2.06, "z": 0, "w": 0.52, "h": 0.0975, "rect": [1024, 768, 1024, 192], "material": "labels"}]
+            "window": { "y": 1.2, "w": 0.46, "h": 1.05, "r": 0.05 },
+            "frames": [
+              { "y": 1.58, "z": 0.8, "w": 0.515, "h": 0.364, "material": "poster2" },
+              { "y": 1.58, "z": -0.8, "w": 0.515, "h": 0.364, "material": "poster1" }
+            ],
+            "plates": [
+              {
+                "y": 2.06,
+                "z": 0,
+                "w": 0.52,
+                "h": 0.0975,
+                "rect": [1024, 768, 1024, 192],
+                "material": "labels"
+              }
+            ]
           }
         ]
       },
       "decals": [
-        {"y": 1.25, "z": 1.4712, "w": 0.65, "h": 0.08125, "material": "decals", "x": 4.95, "rect": [0, 512, 1024, 128], "sides": "R"},
-        {"y": 1.25, "z": 1.4712, "w": 0.65, "h": 0.08125, "material": "decals", "x": -4.9, "rect": [0, 512, 1024, 128], "sides": "L"},
-        {"y": 1.25, "z": 1.471, "w": 0.3, "h": 0.075, "rect": [0, 640, 512, 128], "material": "decals", "x": 9.3, "sides": "R"},
-        {"y": 1.25, "z": 1.471, "w": 0.3, "h": 0.075, "rect": [0, 640, 512, 128], "material": "decals", "x": -9.3, "sides": "L"},
-        {"x": -9.0, "y": 2.79, "z": 1.4596, "w": 0.6, "h": 0.11, "rect": [1192, 496, 700, 128], "material": "decals", "sides": "R"},
-        {"x": 9.0, "y": 2.79, "z": 1.4596, "w": 0.6, "h": 0.11, "rect": [1192, 496, 700, 128], "material": "decals", "sides": "LR"},
-        {"x": -8.06, "y": 2.38, "z": 1.4712, "w": 0.16, "h": 0.16, "rect": [1024, 496, 152, 152], "material": "decals", "sides": "L"}
+        {
+          "y": 1.25,
+          "z": 1.4712,
+          "w": 0.65,
+          "h": 0.08125,
+          "material": "decals",
+          "x": 4.95,
+          "rect": [0, 512, 1024, 128],
+          "sides": "R"
+        },
+        {
+          "y": 1.25,
+          "z": 1.4712,
+          "w": 0.65,
+          "h": 0.08125,
+          "material": "decals",
+          "x": -4.9,
+          "rect": [0, 512, 1024, 128],
+          "sides": "L"
+        },
+        {
+          "y": 1.25,
+          "z": 1.471,
+          "w": 0.3,
+          "h": 0.075,
+          "rect": [0, 640, 512, 128],
+          "material": "decals",
+          "x": 9.3,
+          "sides": "R"
+        },
+        {
+          "y": 1.25,
+          "z": 1.471,
+          "w": 0.3,
+          "h": 0.075,
+          "rect": [0, 640, 512, 128],
+          "material": "decals",
+          "x": -9.3,
+          "sides": "L"
+        },
+        {
+          "x": -9.0,
+          "y": 2.79,
+          "z": 1.4596,
+          "w": 0.6,
+          "h": 0.11,
+          "rect": [1192, 496, 700, 128],
+          "material": "decals",
+          "sides": "R"
+        },
+        {
+          "x": 9.0,
+          "y": 2.79,
+          "z": 1.4596,
+          "w": 0.6,
+          "h": 0.11,
+          "rect": [1192, 496, 700, 128],
+          "material": "decals",
+          "sides": "LR"
+        },
+        {
+          "x": -8.06,
+          "y": 2.38,
+          "z": 1.4712,
+          "w": 0.16,
+          "h": 0.16,
+          "rect": [1024, 496, 152, 152],
+          "material": "decals",
+          "sides": "L"
+        }
       ],
-      "pantograph": {"type": "single", "node": "pantograph_main", "head": 7.2, "contact": 4.8, "base": [6.55, 8.6], "pivot": 7.05, "knee": [8.45, 4.31], "frame": 3.8},
+      "pantograph": {
+        "type": "single",
+        "node": "pantograph_main",
+        "head": 7.2,
+        "contact": 4.8,
+        "base": [6.55, 8.6],
+        "pivot": 7.05,
+        "knee": [8.45, 4.31],
+        "frame": 3.8
+      },
       "pantographs": [
         {
           "type": "single",
@@ -1358,19 +2645,53 @@
         }
       ],
       "roof": {
-        "strips": [{"from": -5.6, "to": 5.6, "z": 1.1, "w": 0.22, "material": "strip"}],
+        "strips": [{ "from": -5.6, "to": 5.6, "z": 1.1, "w": 0.22, "material": "strip" }],
         "fittings": [
-          {"type": "pad", "x": [7.55], "w": 2.5, "d": 1.44, "h": 0.025},
-          {"type": "arrester", "x": [6.3], "z": 0.34, "r": 0.12, "h": 0.26},
-          {"type": "roofBox", "x": [6.3], "z": -0.34, "w": 0.36, "d": 0.34, "h": 0.15, "lid": "hvac"},
-          {"type": "cable", "x": [0], "path": [[6.55, 3.72, 0.6], [6.05, 3.655, 0.74], [5.7, 3.575, 1.06], [-3.6, 3.575, 1.06]]},
-          {"type": "pad", "x": [-7.55], "w": 2.5, "d": 1.44, "h": 0.025},
-          {"type": "arrester", "x": [-6.3], "z": 0.34, "r": 0.12, "h": 0.26},
-          {"type": "roofBox", "x": [-6.3], "z": -0.34, "w": 0.36, "d": 0.34, "h": 0.15, "lid": "hvac"},
-          {"type": "cable", "x": [0], "path": [[-6.55, 3.72, 0.6], [-6.05, 3.655, 0.74], [-5.7, 3.575, 1.06], [-4.6, 3.575, 1.06]]}
+          { "type": "pad", "x": [7.55], "w": 2.5, "d": 1.44, "h": 0.025 },
+          { "type": "arrester", "x": [6.3], "z": 0.34, "r": 0.12, "h": 0.26 },
+          {
+            "type": "roofBox",
+            "x": [6.3],
+            "z": -0.34,
+            "w": 0.36,
+            "d": 0.34,
+            "h": 0.15,
+            "lid": "hvac"
+          },
+          {
+            "type": "cable",
+            "x": [0],
+            "path": [
+              [6.55, 3.72, 0.6],
+              [6.05, 3.655, 0.74],
+              [5.7, 3.575, 1.06],
+              [-3.6, 3.575, 1.06]
+            ]
+          },
+          { "type": "pad", "x": [-7.55], "w": 2.5, "d": 1.44, "h": 0.025 },
+          { "type": "arrester", "x": [-6.3], "z": 0.34, "r": 0.12, "h": 0.26 },
+          {
+            "type": "roofBox",
+            "x": [-6.3],
+            "z": -0.34,
+            "w": 0.36,
+            "d": 0.34,
+            "h": 0.15,
+            "lid": "hvac"
+          },
+          {
+            "type": "cable",
+            "x": [0],
+            "path": [
+              [-6.55, 3.72, 0.6],
+              [-6.05, 3.655, 0.74],
+              [-5.7, 3.575, 1.06],
+              [-4.6, 3.575, 1.06]
+            ]
+          }
         ]
       },
-      "audit": {"length": 19.5, "contactHeight": 4.8}
+      "audit": { "length": 19.5, "contactHeight": 4.8 }
     }
   }
 }

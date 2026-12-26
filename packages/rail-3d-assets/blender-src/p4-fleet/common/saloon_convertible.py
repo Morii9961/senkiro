@@ -196,7 +196,7 @@ def twins(spec, car):
             body.face("bezel", glass)
             for name, k, e in (("left", t["materials"][0], -1), ("right", t["materials"][1], 1)):
                 nodes[name].panel(k, c + n * .0012 + right * (e * (t["screen"][0] / 2 + t["gap"])), right, UP if lean == 0 else up, *t["screen"])
-    body.emit("saloon_lcd_mounts")
+    body.emit("saloon_screen_mounts")
     nodes["left"].emit("saloon_lcd_left")
     nodes["right"].emit("saloon_lcd_right")
 

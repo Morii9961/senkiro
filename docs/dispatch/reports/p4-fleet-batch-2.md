@@ -1,0 +1,134 @@
+# Dispatch Report — P4-S5-C3（JR 西日本 225 系 100 番台、JR 东日本 E259）
+
+- **Status**: 225 系 100 番台节点改名后待重建、复跑检查，尚未合入；E259 只完成照片量测，做完后补 §3
+- **Branch**: `claude/p4-fleet-batch-2-aefb12`
+- **Model Used**: Claude Opus 5.6。接手前 `225-100/` 与 `e259/` 的初稿由 Gemini 做成，本单按照片逐项重核；225 系的车头、车内、车顶与规格全部重写。
+- **清漆检查**：接手前的用例会放过没有清漆的涂装，已用小分支 `feat/p4-fleet-lacquer-check` 单独修好（实做 `e03a319`，合并 `3d62e0c`）。
+
+## 1. Owned Paths Check
+
+- 改动全部在派单书 §5 列出的目录内：`YES`
+  - `packages/rail-3d-assets/blender-src/p4-fleet/225-100/**`、`…/e259/**`
+  - `packages/rail-3d-assets/blender-src/p4-fleet/common/saloon_convertible.py`（新文件；`common/` 已有文件没有改）
+  - `packages/rail-3d-assets/src/manifests/p4-fleet.ts`（只加本单车型的段落）
+  - `packages/rail-3d-assets/tests/p4-fleet-spec.test.ts`（规格用例按 `build.py` 的规则合并 `defaults`、`groups`、`cars`）
+  - `docs/dispatch/reports/p4-fleet-batch-2.md`
+- `pnpm-lock.yaml` 没有变化。GLB、渲染图、照片都不在 Git 里。
+
+## 2. JR 西日本 225 系 100 番台（I12 编成，8 辆，3 次车）
+
+### 2.1 交付的 GLB
+
+位置：`E:\Workteree\SENKIRO-packs\p4-fleet\jr-west-225-100\2026.12.26-1\`，附 `pack-index.json`。字节数、散列、三角形数与节点名在 `src/manifests/p4-fleet.ts`。
+
+车号 → GLB（1 号车在敦贺、长滨一侧，8 号车在姬路、播州赤穗一侧）：
+
+| 号车 | 车号 | GLB | 说明 |
+|---:|---|---|---|
+| 1 | クモハ225-109 | `lead-rear.glb` | 带驾驶室，受电弓一台在连接端；编组时绕 Y 转 180° |
+| 2 | モハ224-121 | `mid.glb` | 无受电弓 |
+| 3 | モハ224-122 | `mid.glb` | 同上 |
+| 4 | モハ225-613 | `mid-panto.glb` | 受电弓一台 |
+| 5 | モハ224-123 | `mid.glb` | 无受电弓 |
+| 6 | モハ224-124 | `mid.glb` | 同上 |
+| 7 | モハ225-414 | `mid-2panto.glb` | 受电弓两台，其中一台折叠 |
+| 8 | クモハ224-109 | `lead.glb` | 带驾驶室、厕所、轮椅位；朝姬路 |
+
+- 同一 GLB 用于多个号车时，车体上的车号仍是表中第一辆的。
+- 选 I12 的理由：3 次车（川崎重工，2020-10-13 出场）的 8 辆编成，前照灯为 LED，正面、两侧和车内都有照片。
+- 700 番台 A シート车不做，按派单书。
+
+### 2.2 尺寸依据
+
+| 项目 | 采用值 | 依据 |
+|---|---|---|
+| 连结面间距 | 20.0 m | [日文维基](https://ja.wikipedia.org/wiki/JR%E8%A5%BF%E6%97%A5%E6%9C%AC225%E7%B3%BB%E9%9B%BB%E8%BB%8A)（修订 111802312） |
+| 车体长、宽 | 先头 19.570、中间 19.500 m；2.950 m | 同上 |
+| 地板高、受电弓折叠高 | 1.120 m；不高于 4.085 m | 同上 |
+| 编组与车号 | §2.1 | [4gousya](https://4gousya.net/jr_w/6425.php)、[jrrollingstock](https://jrrollingstock.travel.coocan.jp/Urban/225-100~jp.html)、[I12 出场](https://railf.jp/news/2020/10/14/201500.html) |
+| 前脸轮廓、灯组、幌、裙板 | 见 `spec.json`、`front.py` | **照片推算**，约 ±20 mm |
+| 侧面下部内收 | 门槛处每侧 90 mm | **照片推算** |
+| 接触线高 | 4.80 m | **推定** |
+
+### 2.3 灯组、屏幕、涂装逐项对照
+
+| 部位 | 实拍 | 模型 | 结论 |
+|---|---|---|---|
+| 灯组形状 | 每侧一只斜置的叶形黑框灯罩，外端高、内端低 | 同 | 一致 |
+| 灯组内容 | 内侧一只橙色雾灯，中间一只白色 LED 前照灯，两只都是圆灯；外侧一块红色尾灯 | 同；前照灯内有分格的 LED 透镜 | 一致。初稿把两只圆灯都做成前照灯，已改 |
+| 尾灯点亮 | 外侧红块亮，两只圆灯灭 | 同（`76-lamps-tail`） | 一致 |
+| 种别屏 | 中央贯通门上方，黑底，`A` 蓝底白字加蓝字「新快速」，下行 Special Rapid Service | 同 | 一致 |
+| 行先屏 | 照片右侧前窗内上方，黑底暖白字「姫 路 / Himeji」 | 同；平屏沿弧窗两端的弦摆放 | 一致 |
+| 侧面屏 | 每侧一块，种别、行先、号车同屏，点阵可数 | 同，已点亮 | 一致。初稿没有点亮，已改 |
+| 前脸 | 深灰面罩只占窗区与贯通门上部，下缘呈弧形；下部为香槟灰涂装 | 同 | 一致 |
+| 腰线 | 从上到下白、棕、蓝、卡其；绕过车头时下弯 | 同 | 一致 |
+| 侧面 | 拉丝不锈钢，窗间棕色贴膜，门外框突出，门槛下黄线 | 同；不锈钢不加清漆，车头涂装 `paint: true` | 一致 |
+| 贯通门两侧 | 灰色转落防止幌 | 同 | 一致 |
+
+屏幕内容来自一趟真实列车：新快速 3431M 姬路行（大阪 10:15、尼崎 10:21、神户 10:41、姬路 11:18，[JR 西日本时刻表](https://timetable.jr-odekake.net/train-timetable/64141?date=20261224)）。车内海报与 LCD 右屏是原创画面。
+
+### 2.4 审片与照片对照
+
+目录：`E:\Workteree\SENKIRO-evidence\2026-12-26\p4-fleet-225-100\`，29 张，40 采样，每张看过成图。渲染之后只把一个节点从 `saloon_lcd_mounts` 改名为 `saloon_screen_mounts`，几何与材质没有变，所以图没有重渲。
+
+照片代号（只在本机对照，不进 Git）：
+
+- **A 正前与斜 45°**　[I12 新快速](https://commons.wikimedia.org/wiki/File:Series-225-100-I12-S.Rapid.jpg)、[U9 雾灯与 LED 前照灯](https://commons.wikimedia.org/wiki/File:Series-225-100-U9-Local.jpg)、[蓝字新快速](https://commons.wikimedia.org/wiki/File:225-100_S.Rapid.jpg)、[灯组近景](https://commons.wikimedia.org/wiki/File:HID_225-100.jpg)
+- **B 正侧与尾灯**　[U6 编成各车](https://commons.wikimedia.org/wiki/File:JRW_Series_225-100_set_U6_M224115.jpg)、[I12 与 U7 连挂](http://tetsusha.blog.jp/archives/25400728.html)
+- **C 侧屏**　[kansai-jruser](https://kansai-jruser.com/archives/himeji-special-rapid-for-kyoto.html)、[seventhheaven1992](https://ameblo.jp/seventhheaven1992/entry-12210995521.html)
+- **D 车内**　[モハ224-156](https://commons.wikimedia.org/wiki/File:JRW_Moha224-156_Inside.jpg)、[车内双联 LCD](https://commons.wikimedia.org/wiki/File:225-100_Inside_the_car.jpg)，以及 C 的第二页
+- **E 驾驶室**　225 系 0 番台驾驶台（A 的灯组近景同一作者）
+
+| 图 | 覆盖 | 照片 | 仍有的差异 |
+|---|---|---|---|
+| `01-front` `04-front-detail` | 正前 | A | 不画 JR 标；连结器旁软管简化 |
+| `02-quarter` | 斜 45° | A | 同上 |
+| `03-side` `15-lead-rear-side` `20-mid-side` `32-panto-2-side` | 正侧 | B | 车底箱体按侧面照排布，箱面小字没有做；L 侧车号牌由 R 侧推出，**推定** |
+| `10-doors-closed` `11-doors-open` `16-saloon-door` | 开关门、门内侧 | B、C | 门边警示贴纸文字简化 |
+| `13-crew-door` | 乘务门、幌 | A、B | — |
+| `05-roof` `30-panto-1` `33-panto-spare` | 车顶、受电弓 | B | 没有正上方照片，小件横向位置为**推定** |
+| `06-underside` | 车底 | B | 没有车底照片；底板下的管线没有做 |
+| `07-cab` `74-screens-cab` | 驾驶室 | E | 100 番台没有清楚的驾驶台照片，按 0 番台做，**推定** |
+| `08-saloon` `09-seats` `12-aux-seats` | 客室、转换座椅、门旁固定座与补助椅 | D | 吊挂广告是原创画面 |
+| `14-toilet` | 厕所与轮椅位 | D | 厕所内部没有做 |
+| `21-mid-end` | 车端 | B | 高压线缆与车端软管简化 |
+| `60-consist` | 编组 | A、B | 只排三节示意 |
+| `70-sign-front` `71-sign-side` | 方向幕近景 | A、C | 侧屏的号车固定为 8，运行时按 `position` 换 |
+| `72-screens-ceiling` | 车内屏 | D | 屏数与位置（每节五组）由两张照片推出，**推定** |
+| `75-lamps-head` `76-lamps-tail` `77-lamp-close` | 前照灯亮、尾灯亮 | A、B | — |
+
+本款没有绿色车。
+
+### 2.5 验证（225 系，实际运行）
+
+| 命令 | 退出码 | 结果 |
+|---|---:|---|
+| `common/build.py --series 225-100`，五种车 | 待填 | 节点改名后重建中 |
+| `common/audit.py --series 225-100` | 待填 | 节点改名后待复跑 |
+| `gltf-validator` 2.0.0-dev.3.10 | 待填 | 节点改名后待复跑 |
+| `common/review.py … --samples 40 --scale 1` | 0 | 29 张 |
+| `npx vitest run`（`rail-3d-assets`，设 `SENKIRO_PACKS_DIR`） | 待填 | 节点改名后待复跑 |
+| `pnpm check` | 待填 | 节点改名后待复跑 |
+| `pnpm build` | 待填 | 节点改名后待复跑 |
+
+- 没有运行：浏览器里加载这批 GLB、真机帧率与显存测量。本单不碰运行时。
+
+### 2.6 新增公共能力：`common/saloon_convertible.py`
+
+近郊车的转换座椅客室，`"kit": "convertible"`。座椅本体、地板、海报、嵌条沿用 `saloon_transverse`，键见 `common/README.md`；另加下面的键。长度单位米，`y` 从地板算，`z` 从车体中线算。
+
+| 键 | 含义 |
+|---|---|
+| `rows[]` | `x` 座位中心，`dir` 乘客朝向，`sides`（默认 `LR`），`board` 门侧固定座后带隔板，`priority` 写哪一侧用优先席绒布 |
+| `priorityCloth` | 优先席材质 |
+| `armPanel` | 走道侧模塑扶手板：`profile` 侧面轮廓、`t` 厚、`ribs` 底部格栅 `[x0, x1, y, 条数]` |
+| `backRail` | 椅背走道角的拉手：`path` 折线、`r` |
+| `screen` | 门侧隔板：`at` 与座位中心距离、`t`、`w`、`bottom`、`top`、`kick`、`steel`、`frame`、`cloth`；`fold` 为嵌在隔板里的补助椅，`plate` 为标签，`rail` 为顶部横杆 |
+| `rack`、`racks` | 圆管行李架截面；`racks` 每项 `[x0, x1, 侧]` |
+| `straps` | 吊环横杆：`y`、`z`、`pitch`、`drop`、`ring`、`spans` |
+| `ceiling` | 弧形侧顶 `vault`、接缝 `joint`、风道 `y`/`half`、裸灯管 `tubes`、隔栅 `slats` |
+| `twins` | 横跨走道的双联屏：`x[]`、`w`、`h`、`top`、`lean`、`screen` 单屏宽高、`materials` 左右材质 |
+| `wallGrabs` | 门旁弧形拉手：`x` 每项 `[x, 弯向]`、`y`、`r` |
+| `endDoors[]` | 车端墙与钢制拉门：`end`、`depth`、`half`、`doorTop`、`top`、`window`；门节点 `gangway_door_*` 带 `slideZ` |
+
+节点：`saloon_seats`、`luggage_racks`、`tsurikawa`、`saloon_ceiling`、`saloon_floor`、`saloon_fittings`、`saloon_screen_mounts`、`saloon_lcd_left`、`saloon_lcd_right`、`saloon_end_*`、`gangway_door_*`。屏面以外的节点不要用 `saloon_lcd_` 开头，GLB 用例要求这类节点带贴图坐标。
