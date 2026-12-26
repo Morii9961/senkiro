@@ -1,0 +1,413 @@
+{
+  "cityId": "osaka-umeda-loop",
+  "corridorId": "jr-osaka-loop-fukushima-temma",
+  "bboxMarginDeg": 0.006,
+  "closedLoop": true,
+  "tailM": 500,
+  "heightMedianWindowM": 60,
+  "maxGrade": 0.012,
+  "platformFaceMaxM": 2.9,
+  "platformMinLengthM": 120,
+  "platformEnvironment": "elevated",
+  "vertical": {
+    "mode": "viaduct",
+    "railAboveGroundM": 7
+  },
+  "tracks": [
+    {
+      "trackId": "osaka-loop-inner",
+      "relationId": 10073683,
+      "travel": "reverse",
+      "name": {
+        "ja": "大阪環状線 内回り",
+        "en": "Osaka Loop Line inner loop"
+      },
+      "service": {
+        "lineNameJa": "大阪環状線",
+        "lineNameEn": "Osaka Loop Line",
+        "lineColorHex": "#dd1f38",
+        "carCount": 8,
+        "carLengthM": 20,
+        "directionJa": "福島・西九条 方面",
+        "directionEn": "for Fukushima & Nishikujo",
+        "headCarNumber": 8,
+        "boardLayoutId": "jr-west-loop",
+        "nameSignLayoutId": "jr-west-white",
+        "guideSignLayoutId": "jr-west-white",
+        "trainType": {
+          "ja": "普通",
+          "en": "Local"
+        },
+        "fleetPack": null,
+        "rollingStock": {
+          "ja": "323系",
+          "en": "323 series"
+        },
+        "boardingLamps": "none",
+        "signage": {
+          "lineCode": "O",
+          "lineVariantJa": "内回り",
+          "doorsPerSide": 3,
+          "stations": {
+            "temma": {
+              "header": {
+                "ja": "大阪・西九条",
+                "en": "Osaka & Nishikujo"
+              },
+              "board": {
+                "ja": "大阪・西九条",
+                "en": "Osaka & Nishikujo"
+              },
+              "train": {
+                "ja": "大阪・西九条",
+                "en": "Osaka & Nishikujo"
+              },
+              "next": {
+                "ja": "大阪",
+                "en": "Osaka"
+              }
+            },
+            "osaka": {
+              "header": {
+                "ja": "福島・西九条",
+                "en": "Fukushima & Nishikujo"
+              },
+              "board": {
+                "ja": "福島・西九条",
+                "en": "Fukushima & Nishikujo"
+              },
+              "train": {
+                "ja": "福島・西九条",
+                "en": "Fukushima & Nishikujo"
+              },
+              "next": {
+                "ja": "福島",
+                "en": "Fukushima"
+              }
+            },
+            "fukushima": {
+              "header": {
+                "ja": "西九条・天王寺",
+                "en": "Nishikujo & Tennoji"
+              },
+              "board": {
+                "ja": "西九条・天王寺",
+                "en": "Nishikujo & Tennoji"
+              },
+              "train": {
+                "ja": "西九条・天王寺",
+                "en": "Nishikujo & Tennoji"
+              },
+              "next": {
+                "ja": "野田",
+                "en": "Noda"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "trackId": "osaka-loop-outer",
+      "relationId": 10073682,
+      "travel": "forward",
+      "name": {
+        "ja": "大阪環状線 外回り",
+        "en": "Osaka Loop Line outer loop"
+      },
+      "service": {
+        "lineNameJa": "大阪環状線",
+        "lineNameEn": "Osaka Loop Line",
+        "lineColorHex": "#dd1f38",
+        "carCount": 8,
+        "carLengthM": 20,
+        "directionJa": "京橋・鶴橋 方面",
+        "directionEn": "for Kyobashi & Tsuruhashi",
+        "headCarNumber": 1,
+        "boardLayoutId": "jr-west-loop",
+        "nameSignLayoutId": "jr-west-white",
+        "guideSignLayoutId": "jr-west-white",
+        "trainType": {
+          "ja": "普通",
+          "en": "Local"
+        },
+        "fleetPack": null,
+        "rollingStock": {
+          "ja": "323系",
+          "en": "323 series"
+        },
+        "boardingLamps": "none",
+        "signage": {
+          "lineCode": "O",
+          "lineVariantJa": "外回り",
+          "doorsPerSide": 3,
+          "stations": {
+            "fukushima": {
+              "header": {
+                "ja": "大阪・京橋",
+                "en": "Osaka & Kyobashi"
+              },
+              "board": {
+                "ja": "大阪・京橋",
+                "en": "Osaka & Kyobashi"
+              },
+              "train": {
+                "ja": "大阪・京橋",
+                "en": "Osaka & Kyobashi"
+              },
+              "next": {
+                "ja": "大阪",
+                "en": "Osaka"
+              }
+            },
+            "osaka": {
+              "header": {
+                "ja": "天満・京橋・鶴橋",
+                "en": "Temma, Kyobashi & Tsuruhashi"
+              },
+              "board": {
+                "ja": "天満・京橋・鶴橋",
+                "en": "Temma, Kyobashi & Tsuruhashi"
+              },
+              "train": {
+                "ja": "天満・京橋・鶴橋",
+                "en": "Temma, Kyobashi & Tsuruhashi"
+              },
+              "next": {
+                "ja": "天満",
+                "en": "Temma"
+              }
+            },
+            "temma": {
+              "header": {
+                "ja": "京橋・鶴橋",
+                "en": "Kyobashi & Tsuruhashi"
+              },
+              "board": {
+                "ja": "京橋・鶴橋",
+                "en": "Kyobashi & Tsuruhashi"
+              },
+              "train": {
+                "ja": "京橋・鶴橋",
+                "en": "Kyobashi & Tsuruhashi"
+              },
+              "next": {
+                "ja": "桜ノ宮",
+                "en": "Sakuranomiya"
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "stationSignage": {
+    "temma": {
+      "threeLetterCode": null,
+      "lineCode": "O",
+      "stationNumber": "10",
+      "lineColorHex": "#dd1f38",
+      "darkBandColorHex": "#dd1f38",
+      "kanjiDisplay": "天満",
+      "hiragana": "てんま",
+      "zhHans": "天满",
+      "ko": "덴마",
+      "en": "Temma",
+      "zoneBadges": [
+        {
+          "label": "阪",
+          "filled": true
+        }
+      ],
+      "forwardPrev": {
+        "ja": "桜ノ宮",
+        "en": "Sakuranomiya",
+        "code": "O09"
+      },
+      "forwardNext": {
+        "ja": "大阪",
+        "en": "Osaka",
+        "code": "O11"
+      },
+      "exits": [
+        {
+          "ja": "改札口",
+          "en": "Ticket Gate"
+        }
+      ],
+      "railTransfers": [],
+      "otherTransfers": {
+        "ja": "",
+        "en": ""
+      },
+      "guideExits": [
+        {
+          "ja": "改札口",
+          "en": "Ticket Gate"
+        }
+      ],
+      "guideTransfers": [
+        {
+          "code": "K",
+          "colorHex": "#814721",
+          "textHex": "#ffffff",
+          "ja": "堺筋線 扇町駅",
+          "en": "Sakaisuji Line (Ogimachi)",
+          "shape": "circle"
+        }
+      ]
+    },
+    "osaka": {
+      "threeLetterCode": null,
+      "lineCode": "O",
+      "stationNumber": "11",
+      "lineColorHex": "#dd1f38",
+      "darkBandColorHex": "#dd1f38",
+      "kanjiDisplay": "大阪",
+      "hiragana": "おおさか",
+      "zhHans": "大阪",
+      "ko": "오사카",
+      "en": "Osaka",
+      "zoneBadges": [
+        {
+          "label": "阪",
+          "filled": true
+        }
+      ],
+      "forwardPrev": {
+        "ja": "天満",
+        "en": "Temma",
+        "code": "O10"
+      },
+      "forwardNext": {
+        "ja": "福島",
+        "en": "Fukushima",
+        "code": "O12"
+      },
+      "exits": [
+        {
+          "ja": "中央口",
+          "en": "Central Gate"
+        },
+        {
+          "ja": "御堂筋口",
+          "en": "Midosuji Gate"
+        },
+        {
+          "ja": "桜橋口",
+          "en": "Sakurabashi Gate"
+        },
+        {
+          "ja": "連絡橋口",
+          "en": "Bridge Gate"
+        }
+      ],
+      "railTransfers": [],
+      "otherTransfers": {
+        "ja": "",
+        "en": ""
+      },
+      "guideExits": [
+        {
+          "ja": "中央口",
+          "en": "Central Gate"
+        },
+        {
+          "ja": "御堂筋口",
+          "en": "Midosuji Gate"
+        },
+        {
+          "ja": "桜橋口",
+          "en": "Sakurabashi Gate"
+        },
+        {
+          "ja": "連絡橋口",
+          "en": "Bridge Gate"
+        }
+      ],
+      "guideTransfers": [
+        {
+          "code": "A",
+          "colorHex": "#1668e0",
+          "textHex": "#ffffff",
+          "ja": "JR京都線・JR神戸線",
+          "en": "JR Kyoto & Kobe Lines",
+          "shape": "square"
+        },
+        {
+          "code": "G",
+          "colorHex": "#f2a900",
+          "textHex": "#ffffff",
+          "ja": "JR宝塚線",
+          "en": "JR Takarazuka Line",
+          "shape": "square"
+        },
+        {
+          "code": "M",
+          "colorHex": "#e5171f",
+          "textHex": "#ffffff",
+          "ja": "御堂筋線",
+          "en": "Midosuji Line",
+          "shape": "circle"
+        }
+      ]
+    },
+    "fukushima": {
+      "threeLetterCode": null,
+      "lineCode": "O",
+      "stationNumber": "12",
+      "lineColorHex": "#dd1f38",
+      "darkBandColorHex": "#dd1f38",
+      "kanjiDisplay": "福島",
+      "hiragana": "ふくしま",
+      "zhHans": "福岛",
+      "ko": "후쿠시마",
+      "en": "Fukushima",
+      "zoneBadges": [
+        {
+          "label": "阪",
+          "filled": true
+        }
+      ],
+      "forwardPrev": {
+        "ja": "大阪",
+        "en": "Osaka",
+        "code": "O11"
+      },
+      "forwardNext": {
+        "ja": "野田",
+        "en": "Noda",
+        "code": "O13"
+      },
+      "exits": [
+        {
+          "ja": "改札口",
+          "en": "Ticket Gate"
+        }
+      ],
+      "railTransfers": [],
+      "otherTransfers": {
+        "ja": "",
+        "en": ""
+      },
+      "guideExits": [
+        {
+          "ja": "改札口",
+          "en": "Ticket Gate"
+        }
+      ],
+      "guideTransfers": [
+        {
+          "code": "H",
+          "colorHex": "#e85298",
+          "textHex": "#ffffff",
+          "ja": "JR東西線 新福島駅",
+          "en": "JR Tozai Line (Shin-Fukushima)",
+          "shape": "square"
+        }
+      ]
+    }
+  },
+  "attributionIds": ["osm-odbl", "gsi-dem5a", "gsi-dem10b"],
+  "notes": "Centrelines, bridges, stop positions and platform outlines are OpenStreetMap at the pack’s own snapshot. The loop runs on a viaduct; its rails are laid at a uniform 7 m above the pack’s bare-earth terrain, an estimate from the street clearances, not a survey."
+}
