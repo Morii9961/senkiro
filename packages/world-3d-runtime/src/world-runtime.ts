@@ -51,6 +51,8 @@ export interface WorldAssetUrls {
   readonly pbr: string;
   /** Directory holding `v3-fleet/`, `v3-station/` and `v2-shared/`. */
   readonly models: string;
+  /** Directory holding `p4-fleet/` and `p4-station-kit/`; the one of the models when absent. */
+  readonly packs?: string;
   /** Draco decoder directory, with trailing slash. */
   readonly draco: string;
 }
@@ -346,6 +348,7 @@ export class WorldRuntime {
       progress('world', 0.35);
       const models = createGlbSource({
         baseUrl: options.assets.models,
+        packBaseUrl: options.assets.packs,
         dracoDecoderUrl: options.assets.draco,
         fetchFn: ledger.fetcher(() => 'glb', plainFetch),
         ledger,

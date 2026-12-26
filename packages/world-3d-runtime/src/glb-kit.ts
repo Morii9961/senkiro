@@ -25,6 +25,8 @@ export interface ModelSource {
 /** Draco-compressed GLB loader with an explicit decoder path and no silent fallback. */
 export function createGlbSource(options: {
   readonly baseUrl: string;
+  /** Where the resource packs (`p4-*`) are read from when they are not below `baseUrl`. */
+  readonly packBaseUrl?: string | undefined;
   readonly dracoDecoderUrl: string;
   readonly fetchFn: typeof fetch;
   readonly ledger: AssetLedger;
@@ -41,7 +43,8 @@ export function createGlbSource(options: {
   let decoded = false;
   return {
     async load(path, pool) {
-      const url = `${options.baseUrl.replace(/\/+$/, '')}/${path}`;
+      const base = path.startsWith('p4-') ? options.packBaseUrl : undefined;
+      const url = `${(base ?? options.baseUrl).replace(/\/+$/, '')}/${path}`;
       const bytes = await fetchBinary(url, options.fetchFn);
       const loader = pool
         ? new GLTFLoader().setDRACOLoader(draco).register((parser) => pooledTextures(parser, pool))
