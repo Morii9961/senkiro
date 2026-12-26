@@ -6,6 +6,7 @@ import { RAIL_3D_ENTRY_MESSAGES } from './entry-messages.ts';
 import styles from './Rail3dOverlay.module.css';
 import { useRail3dStore } from './rail-3d-store.ts';
 import { restoreAtlasSnapshot } from './return-snapshot.ts';
+import { getWorldCorridor } from './world-corridors.ts';
 
 /**
  * Shell-level full-viewport host for the lazy `rail3d` slot.
@@ -19,7 +20,7 @@ export function Rail3dOverlay() {
   const corridor = search.corridor;
 
   const exitToAtlas = () => {
-    restoreAtlasSnapshot(update);
+    restoreAtlasSnapshot(update, { corridor });
   };
 
   const openShinjukuFallback = () => {
@@ -43,7 +44,7 @@ export function Rail3dOverlay() {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape' && !event.defaultPrevented) {
         event.preventDefault();
-        restoreAtlasSnapshot(update);
+        restoreAtlasSnapshot(update, { corridor });
       }
     };
     window.addEventListener('keydown', onKeyDown);
@@ -57,8 +58,17 @@ export function Rail3dOverlay() {
   const copy = RAIL_3D_ENTRY_MESSAGES[search.lang];
   const spec = getCorridorById(corridor);
   const sandboxMode = isTokyoSandboxCorridor(corridor);
-  const overlayTitle = sandboxMode ? copy.sandboxEntry.title : copy.card.routeTitle;
-  const overlayBody = sandboxMode ? copy.sandboxEntry.subtitle : copy.card.fidelityValue;
+  const world = sandboxMode ? null : getWorldCorridor(corridor);
+  const overlayTitle = world
+    ? `${world.city[search.lang]} · ${world.route[search.lang]}`
+    : sandboxMode
+      ? copy.sandboxEntry.title
+      : copy.card.routeTitle;
+  const overlayBody = world
+    ? world.line[search.lang]
+    : sandboxMode
+      ? copy.sandboxEntry.subtitle
+      : copy.card.fidelityValue;
 
   const fallbackUi = (
     <div className={styles.fallbackHost} data-rail-3d-fallback="slot-error" role="alert">

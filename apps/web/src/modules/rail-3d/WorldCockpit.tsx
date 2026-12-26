@@ -1,7 +1,9 @@
 /**
- * The V3 world and its control deck: one continuous scene, six views, four stations, the sun, the
- * run and the person's own footprint. Everything the deck shows is read from the running world.
+ * The V3 world and its control deck: one continuous scene, six views, the stations of the line,
+ * the sun, the run and the person's own footprint, in any of the cities of `WORLD_CORRIDORS`.
+ * Everything the deck shows is read from the running world.
  */
+import { HUB_REGION } from '@senkiro/contracts';
 import {
   type LoadProgress,
   type QualityTier,
@@ -12,23 +14,29 @@ import {
   type WorldSnapshot,
 } from '@senkiro/world-3d-runtime';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { useAppSearch, useUpdateSearch } from '../../app/hooks.ts';
 import {
+  findStationPlatform,
   getCorridorById,
-  isTokyoSandboxCorridor,
   SHINJUKU_1F_LEVEL_ID,
   SHINJUKU_PLATFORM_13_14_ID,
-  TOKYO_CORE_SANDBOX_SCENE_VERSION,
 } from '../../features/rail-3d/coverage.ts';
 import { Rail3dFallbackPanel } from '../../features/rail-3d/Rail3dFallbackPanel.tsx';
 import { useRail3dStore } from '../../features/rail-3d/rail-3d-store.ts';
 import type { Rail3dFallbackKind } from '../../features/rail-3d/runtime/hud-messages.ts';
+import {
+  getWorldCorridor,
+  WORLD_CORRIDORS,
+  type WorldCorridor,
+} from '../../features/rail-3d/world-corridors.ts';
 import type { Rail3dSlotProps } from '../../slots/slots.tsx';
+import { CitySwitcher } from './CitySwitcher.tsx';
 import styles from './cockpit.module.css';
 import { fill, WORLD_3D_MESSAGES } from './messages.ts';
 import { publishQaHook, retireQaHook } from './qa-hook.ts';
 import { type RiddenRead, readRiddenSegments } from './ridden-segments.ts';
 import { SourcesDrawer } from './SourcesDrawer.tsx';
-import { EXPLORER_HUB_ID, WORLD_CITY, worldSource } from './world-source.ts';
+import { loadWorldSource, packInstalled, type WorldSource } from './world-source.ts';
 
 const PRESETS = [
   ['noon', 12],
@@ -38,7 +46,7 @@ const PRESETS = [
 ] as const;
 const QUALITIES: readonly QualityTier[] = ['compat', 'default', 'high'];
 const RATES = [1, 2, 4] as const;
-const CARS = Array.from({ length: 11 }, (_, i) => i + 1);
+const VIEWS_WITHOUT_TRAIN: readonly SixViewMode[] = ['free_fly', 'platform_walk'];
 
 const DECK_GROUPS = ['view', 'car', 'hub', 'sun', 'run', 'quality'] as const;
 type DeckGroup = (typeof DECK_GROUPS)[number];
@@ -100,13 +108,14 @@ const resume: {
   hour: number;
   mode: SixViewMode;
   quality: QualityTier;
-  hub: string;
+  /** By corridor. */
+  hub: Record<string, string>;
   motionBlur?: boolean;
 } = {
   hour: 12,
   mode: 'free_fly',
   quality: 'default',
-  hub: EXPLORER_HUB_ID,
+  hub: {},
 };
 
 /** A `camera` in the link, such as "back to the train" from the station, picks the first view. */
@@ -129,11 +138,23 @@ function faultOf(error: Error): Fault {
     if (error.code === 'CONTEXT_LOST') {
       return { kind: 'context_lost', detail: error.message };
     }
-    if (error.code === 'ASSET_MISSING' && error.detail?.includes('/packs/')) {
+    // Tiles, trains and station parts of most cities are packs that are installed separately.
+    if (error.code === 'ASSET_MISSING' && /\.senk3d$|\.jpg$/.test(error.detail ?? '')) {
       return { kind: 'bad_tile', detail: error.message };
+    }
+    if (error.code === 'ASSET_MISSING' && !error.detail?.includes('/materials/')) {
+      return { kind: 'missing_pack', detail: error.message };
     }
   }
   return { kind: 'runtime_error', detail: error.message };
+}
+
+/** The older link of the Shin-Okubo corridor opens the Tokyo world. */
+function worldOf(corridor: string): WorldCorridor | null {
+  return (
+    getWorldCorridor(corridor) ??
+    (getCorridorById(corridor) === null ? null : (WORLD_CORRIDORS[0] ?? null))
+  );
 }
 
 function initialFault({ corridor, sceneVersion }: Rail3dSlotProps): Fault | null {
@@ -144,10 +165,11 @@ function initialFault({ corridor, sceneVersion }: Rail3dSlotProps): Fault | null
       detail: `Injected: ${injected}`,
     };
   }
-  const known = isTokyoSandboxCorridor(corridor)
-    ? TOKYO_CORE_SANDBOX_SCENE_VERSION
-    : getCorridorById(corridor)?.sceneVersion;
-  if (sceneVersion && known && sceneVersion !== known) {
+  const known = getWorldCorridor(corridor)?.sceneVersion ?? getCorridorById(corridor)?.sceneVersion;
+  if (!known) {
+    return { kind: 'unsupported_corridor', detail: corridor };
+  }
+  if (sceneVersion && sceneVersion !== known) {
     return { kind: 'version_incompatible', detail: `${sceneVersion} != ${known}` };
   }
   return null;
@@ -165,13 +187,19 @@ export function WorldCockpit(props: Rail3dSlotProps) {
   const { corridor, camera, lang, onExitToAtlas, onEnterShinjukuStation, onOpenShinjukuFallback } =
     props;
   const m = WORLD_3D_MESSAGES[lang];
+  const world = worldOf(corridor);
+  const search = useAppSearch();
+  const update = useUpdateSearch();
+  // The map the person came from, which a city outside both regions leaves as it is.
+  const mapRegion = useRail3dStore((s) => s.returnSnapshot?.region) ?? search.region;
+  const [source, setSource] = useState<WorldSource | null>(null);
   const host = useRef<HTMLDivElement>(null);
   const runtime = useRef<WorldRuntime | null>(null);
   const [attempt, setAttempt] = useState(0);
   const [fault, setFault] = useState<Fault | null>(() => initialFault(props));
   const [progress, setProgress] = useState<LoadProgress>({ stage: 'materials', fraction: 0 });
   const [state, setState] = useState<WorldSnapshot | null>(null);
-  const [drawer, setDrawer] = useState(false);
+  const [drawer, setDrawer] = useState<'sources' | 'cities' | null>(null);
   const [hud, setHud] = useState(true);
   const [notice, setNotice] = useState<string | null>(null);
   const [ridden, setRidden] = useState<RiddenRead | null>(null);
@@ -180,17 +208,39 @@ export function WorldCockpit(props: Rail3dSlotProps) {
   const [leavingToStation, setLeavingToStation] = useState(false);
   const leavingTimerRef = useRef<number | null>(null);
 
-  const enterStation = useCallback(() => {
-    if (leavingTimerRef.current !== null) {
-      return;
-    }
-    const commit = () => {
-      leavingTimerRef.current = null;
+  const platformOf = (anchorId: string | null | undefined) =>
+    world && findStationPlatform(world.corridor, anchorId);
+  type StationPlatform = NonNullable<ReturnType<typeof findStationPlatform>>;
+  const showStation = ({ bridge, place }: StationPlatform) => {
+    if (bridge.hub === 'shinjuku') {
       onEnterShinjukuStation({
         level: SHINJUKU_1F_LEVEL_ID,
         selection: SHINJUKU_PLATFORM_13_14_ID,
         trackNumber: '14',
       });
+      return;
+    }
+    useRail3dStore.getState().setOpenStationFullscreen(true);
+    update({
+      region: HUB_REGION[bridge.hub] ?? mapRegion,
+      module: 'atlas',
+      corridor: undefined,
+      sceneVersion: undefined,
+      camera: undefined,
+      hub: bridge.hub,
+      // All floors, with the platform highlighted. One floor alone hides where it is.
+      level: undefined,
+      selection: place.placeId,
+      trackNumber: undefined,
+    });
+  };
+  const enterStation = (platform: StationPlatform) => {
+    if (leavingTimerRef.current !== null) {
+      return;
+    }
+    const commit = () => {
+      leavingTimerRef.current = null;
+      showStation(platform);
     };
     if (prefersReducedMotion()) {
       commit();
@@ -198,7 +248,26 @@ export function WorldCockpit(props: Rail3dSlotProps) {
     }
     setLeavingToStation(true);
     leavingTimerRef.current = window.setTimeout(commit, 200);
-  }, [onEnterShinjukuStation]);
+  };
+  const stationName = (anchorId: string): string => {
+    const name = source?.config.stationHeroAnchors.find((a) => a.anchorId === anchorId)?.name;
+    const simplified = source?.alignment.stationSignage?.[anchorId]?.zhHans;
+    return (lang === 'en' ? name?.en : lang === 'zh-CN' ? simplified : null) ?? name?.ja ?? '';
+  };
+  const switchCity = useCallback(
+    async (next: WorldCorridor) => {
+      if (!(await packInstalled(next))) {
+        setNotice(m.cities.missing);
+        return;
+      }
+      update({
+        corridor: next.corridor,
+        sceneVersion: next.sceneVersion,
+        camera: undefined,
+      });
+    },
+    [m, update],
+  );
 
   useEffect(
     () => () => {
@@ -211,74 +280,85 @@ export function WorldCockpit(props: Rail3dSlotProps) {
   );
   const onSocket = useRef<(hubId: string) => void>(() => undefined);
   onSocket.current = (hubId) => {
-    if (hubId === EXPLORER_HUB_ID) {
-      enterStation();
+    const platform = platformOf(hubId);
+    if (platform) {
+      enterStation(platform);
       return;
     }
-    const hub = WORLD_CITY.stationHeroAnchors.find((a) => a.anchorId === hubId);
-    setNotice(
-      fill(m.noStation, { station: lang === 'en' ? (hub?.name.en ?? '') : (hub?.name.ja ?? '') }),
-    );
+    setNotice(fill(m.noStation, { station: stationName(hubId) }));
   };
 
   const blocked = fault !== null;
   // biome-ignore lint/correctness/useExhaustiveDependencies: `attempt` asks for a fresh world.
   useEffect(() => {
     const parent = host.current;
-    if (blocked || parent === null) {
+    if (blocked || parent === null || world === null) {
       return undefined;
     }
+    const arriveAt = useRail3dStore.getState().startAnchorId;
+    useRail3dStore.getState().setStartAnchorId(null);
     // A lost or released context cannot be reused, so every mount gets its own canvas.
     const canvas = document.createElement('canvas');
     canvas.className = styles.canvas ?? '';
     canvas.tabIndex = 0;
     canvas.setAttribute('data-rail-3d-canvas', '');
     parent.prepend(canvas);
-    let world: WorldRuntime | null = null;
+    let running: WorldRuntime | null = null;
     let cancelled = false;
     let resize: ResizeObserver | null = null;
     const end = () => {
       resize?.disconnect();
-      if (world) {
-        const s = world.snapshot();
+      if (running) {
+        const s = running.snapshot();
         resume.hour = s.localHour;
         resume.mode = s.viewMode;
         resume.quality = s.quality;
         resume.motionBlur = s.motionBlur;
-        resume.hub = s.nearestHubId ?? resume.hub;
-        retireQaHook(world.dispose());
+        if (s.nearestHubId) {
+          resume.hub[world.corridor] = s.nearestHubId;
+        }
+        retireQaHook(running.dispose());
       }
-      world = null;
+      running = null;
       runtime.current = null;
       canvas.remove();
     };
-    WorldRuntime.create({
-      canvas,
-      ...worldSource(),
-      quality: resume.quality,
-      ...(resume.motionBlur === undefined ? {} : { motionBlur: resume.motionBlur }),
-      localHour: resume.hour,
-      startMode: camera ? LINKED_VIEW[camera] : resume.mode,
-      // A link with a view comes from the station explorer, which only this hub has.
-      startHubId: camera ? EXPLORER_HUB_ID : resume.hub,
-      reducedMotion: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false,
-      events: {
-        onProgress: (p) => {
-          if (!cancelled) {
-            setProgress(p);
-          }
+    const build = async (): Promise<WorldRuntime | null> => {
+      const loaded = await loadWorldSource(world);
+      if (cancelled) {
+        return null;
+      }
+      setSource(loaded);
+      return WorldRuntime.create({
+        canvas,
+        ...loaded.options,
+        quality: resume.quality,
+        ...(resume.motionBlur === undefined ? {} : { motionBlur: resume.motionBlur }),
+        localHour: resume.hour,
+        startMode: camera ? LINKED_VIEW[camera] : resume.mode,
+        // A link with a view leads to a platform, by default the one of the main station.
+        startHubId:
+          arriveAt ?? (camera ? undefined : resume.hub[world.corridor]) ?? world.startAnchorId,
+        reducedMotion: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false,
+        events: {
+          onProgress: (p) => {
+            if (!cancelled) {
+              setProgress(p);
+            }
+          },
+          onStationExplorer: (hubId) => onSocket.current(hubId),
+          onError: (error) => {
+            if (!cancelled) {
+              setFault(faultOf(error));
+            }
+          },
         },
-        onStationExplorer: (hubId) => onSocket.current(hubId),
-        onError: (error) => {
-          if (!cancelled) {
-            setFault(faultOf(error));
-          }
-        },
-      },
-    }).then(
+      });
+    };
+    build().then(
       (created) => {
-        world = created;
-        if (cancelled) {
+        running = created;
+        if (cancelled || created === null) {
           end();
           return;
         }
@@ -313,8 +393,11 @@ export function WorldCockpit(props: Rail3dSlotProps) {
   }, [blocked]);
 
   useEffect(() => {
+    if (source === null || !world?.ridesOf) {
+      return undefined;
+    }
     let live = true;
-    void readRiddenSegments().then((read) => {
+    void readRiddenSegments(world.ridesOf, source.config.stationHeroAnchors).then((read) => {
       if (live) {
         setRidden(read);
       }
@@ -322,7 +405,7 @@ export function WorldCockpit(props: Rail3dSlotProps) {
     return () => {
       live = false;
     };
-  }, []);
+  }, [source, world]);
   const ready = state?.ready === true;
   useEffect(() => {
     if (!ready) {
@@ -374,13 +457,13 @@ export function WorldCockpit(props: Rail3dSlotProps) {
 
   // Esc closes the drawer first; otherwise the shell's own Esc leaves for the map.
   useEffect(() => {
-    if (!drawer) {
+    if (drawer === null) {
       return undefined;
     }
     const onKey = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         event.preventDefault();
-        setDrawer(false);
+        setDrawer(null);
       }
     };
     window.addEventListener('keydown', onKey, true);
@@ -394,22 +477,40 @@ export function WorldCockpit(props: Rail3dSlotProps) {
     return () => clearTimeout(timer);
   }, [notice]);
 
-  if (fault !== null) {
+  const mainStation = platformOf(world?.startAnchorId);
+  if (fault !== null || world === null) {
     return (
       <div className={styles.viewport} data-rail-3d-viewport={corridor}>
         <Rail3dFallbackPanel
-          kind={fault.kind}
-          detail={fault.detail}
+          kind={fault?.kind ?? 'unsupported_corridor'}
+          detail={fault?.detail ?? corridor}
           lang={lang}
           onReturnAtlas={onExitToAtlas}
           onOpenShinjuku={onOpenShinjukuFallback}
+          {...(world === null || mainStation?.bridge.hub === 'shinjuku'
+            ? {}
+            : {
+                station: mainStation && {
+                  label: fill(m.openGuide, { platform: mainStation.place.label[lang] }),
+                  open: () => showStation(mainStation),
+                },
+              })}
           onRetry={() => {
             setFault(null);
             setState(null);
             setProgress({ stage: 'materials', fraction: 0 });
             setAttempt((n) => n + 1);
           }}
-        />
+        >
+          {fault?.kind === 'missing_pack' || fault?.kind === 'unsupported_corridor' ? (
+            <CitySwitcher
+              current={world?.corridor ?? null}
+              region={world?.region ?? mapRegion}
+              lang={lang}
+              onSelect={(next) => void switchCity(next)}
+            />
+          ) : null}
+        </Rail3dFallbackPanel>
       </div>
     );
   }
@@ -427,6 +528,12 @@ export function WorldCockpit(props: Rail3dSlotProps) {
   const dwelling = board?.phase === 'dwelling';
   const doorsOpen = t && (t.doorsLeft !== 'closed' || t.doorsRight !== 'closed');
   const aboard = mode === 'interior_roam' || mode === 'door_window' || mode === 'chase_360';
+  const title = fill(m.title, { route: world.route[lang] });
+  const nearStation = platformOf(state?.nearestHubId) ?? mainStation;
+  // The city pack also knows stations of other lines, which have no platform here.
+  const stations = source?.alignment.tracks[0]?.stops ?? [];
+  const cars = source?.alignment.tracks[0]?.service.carCount ?? 0;
+  const views = world.train ? SIX_VIEW_MODES : VIEWS_WITHOUT_TRAIN;
 
   return (
     <div
@@ -436,7 +543,7 @@ export function WorldCockpit(props: Rail3dSlotProps) {
       data-world-3d=""
       data-world-3d-ready={ready}
       data-view-mode={mode}
-      data-drawer={drawer ? 'open' : undefined}
+      data-drawer={drawer === null ? undefined : 'open'}
     >
       {curtainMounted ? (
         <div
@@ -445,7 +552,7 @@ export function WorldCockpit(props: Rail3dSlotProps) {
           data-world-3d-loading={ready ? undefined : progress.stage}
           data-leaving={ready ? 'true' : undefined}
         >
-          <p className={styles.loadingTitle}>{m.title}</p>
+          <p className={styles.loadingTitle}>{title}</p>
           <div className={styles.loadingTrack}>
             <span style={{ transform: `scaleX(${progress.fraction})` }} />
           </div>
@@ -460,38 +567,50 @@ export function WorldCockpit(props: Rail3dSlotProps) {
 
       <header className={styles.top}>
         {hud && board ? (
-          <section className={styles.board} data-rail-3d-live-board="" aria-label={m.title}>
+          <section className={styles.board} data-rail-3d-live-board="" aria-label={title}>
             <div className={styles.boardHead}>
-              <span>{board.trackRef ? fill(m.board.track, { n: board.trackRef }) : m.title}</span>
-              <span className={styles.demo}>{m.demo}</span>
+              <span>
+                {world.train && board.trackRef ? fill(m.board.track, { n: board.trackRef }) : title}
+              </span>
+              {world.train ? <span className={styles.demo}>{m.demo}</span> : null}
             </div>
-            <p className={styles.boardStation}>
-              <small>
-                {dwelling
-                  ? m.board.stopped
-                  : board.phase === 'approaching'
-                    ? m.board.arriving
-                    : m.board.next}
-              </small>
-              <strong>{lang === 'en' ? board.stationEn : board.stationJa}</strong>
-            </p>
-            <dl className={styles.boardFacts}>
-              <div>
-                <dt>{m.board.speed}</dt>
-                <dd>{Math.round(t?.speedKmh ?? 0)} km/h</dd>
-              </div>
-              <div>
-                <dt>{m.board.doors}</dt>
-                <dd>{doorsOpen ? m.board.doorsOpen : m.board.doorsClosed}</dd>
-              </div>
-              <div className={styles.boardWide}>
-                <dd>
-                  {dwelling
-                    ? fill(m.board.departs, { n: Math.ceil(board.dwellRemainingS ?? 0) })
-                    : fill(m.board.distance, { n: Math.round(board.distanceM ?? 0) })}
-                </dd>
-              </div>
-            </dl>
+            {world.train ? (
+              <>
+                <p className={styles.boardStation}>
+                  <small>
+                    {dwelling
+                      ? m.board.stopped
+                      : board.phase === 'approaching'
+                        ? m.board.arriving
+                        : m.board.next}
+                  </small>
+                  <strong>{lang === 'en' ? board.stationEn : board.stationJa}</strong>
+                </p>
+                <dl className={styles.boardFacts}>
+                  <div>
+                    <dt>{m.board.speed}</dt>
+                    <dd>{Math.round(t?.speedKmh ?? 0)} km/h</dd>
+                  </div>
+                  <div>
+                    <dt>{m.board.doors}</dt>
+                    <dd>{doorsOpen ? m.board.doorsOpen : m.board.doorsClosed}</dd>
+                  </div>
+                  <div className={styles.boardWide}>
+                    <dd>
+                      {dwelling
+                        ? fill(m.board.departs, { n: Math.ceil(board.dwellRemainingS ?? 0) })
+                        : fill(m.board.distance, { n: Math.round(board.distanceM ?? 0) })}
+                    </dd>
+                  </div>
+                </dl>
+              </>
+            ) : (
+              <p className={styles.noTrain} data-world-3d-no-train="">
+                {fill(m.noTrain, {
+                  series: state.rollingStock?.[lang === 'en' ? 'en' : 'ja'] ?? '',
+                })}
+              </p>
+            )}
           </section>
         ) : (
           <span />
@@ -499,20 +618,34 @@ export function WorldCockpit(props: Rail3dSlotProps) {
         <nav className={styles.topActions}>
           {hud ? (
             <>
+              {nearStation ? (
+                <button
+                  type="button"
+                  className={styles.primary}
+                  data-world-3d-enter-station={nearStation.place.anchorId}
+                  data-rail-3d-enter-shinjuku={
+                    nearStation.bridge.hub === 'shinjuku' ? '14' : undefined
+                  }
+                  onClick={() => enterStation(nearStation)}
+                >
+                  {fill(m.enterStation, { station: stationName(nearStation.place.anchorId) })}
+                </button>
+              ) : null}
               <button
                 type="button"
-                className={styles.primary}
-                data-rail-3d-enter-shinjuku="14"
-                onClick={enterStation}
+                className={styles.button}
+                data-world-3d-open-cities=""
+                aria-expanded={drawer === 'cities'}
+                onClick={() => setDrawer((v) => (v === 'cities' ? null : 'cities'))}
               >
-                {m.enterStation}
+                {m.cities.open}
               </button>
               <button
                 type="button"
                 className={styles.button}
                 data-rail-3d-open-attribution=""
-                aria-expanded={drawer}
-                onClick={() => setDrawer((v) => !v)}
+                aria-expanded={drawer === 'sources'}
+                onClick={() => setDrawer((v) => (v === 'sources' ? null : 'sources'))}
               >
                 {m.sources}
               </button>
@@ -551,14 +684,7 @@ export function WorldCockpit(props: Rail3dSlotProps) {
           data-world-3d-stair-prompt={nearbyStair.anchorId}
         >
           <span className={styles.stairPromptText}>
-            {fill(m.stairPrompt, {
-              station: (() => {
-                const hub = WORLD_CITY.stationHeroAnchors.find(
-                  (a) => a.anchorId === nearbyStair.anchorId,
-                );
-                return lang === 'en' ? (hub?.name.en ?? '') : (hub?.name.ja ?? '');
-              })(),
-            })}
+            {fill(m.stairPrompt, { station: stationName(nearbyStair.anchorId) })}
           </span>
           <button
             type="button"
@@ -572,17 +698,13 @@ export function WorldCockpit(props: Rail3dSlotProps) {
       ) : null}
 
       {hud && ready ? (
-        <section className={styles.deck} data-rail-3d-controls="" aria-label={m.title}>
-          <DeckJump
-            groups={aboard ? DECK_GROUPS : GROUND_GROUPS}
-            label={m.title}
-            labels={m.groups}
-          />
+        <section className={styles.deck} data-rail-3d-controls="" aria-label={title}>
+          <DeckJump groups={aboard ? DECK_GROUPS : GROUND_GROUPS} label={title} labels={m.groups} />
           <div className={styles.groups} data-world-3d-groups="">
             <fieldset className={styles.group} data-group="view">
               <legend>{m.groups.view}</legend>
               <div className={styles.row}>
-                {SIX_VIEW_MODES.map((v) => (
+                {views.map((v) => (
                   <button
                     key={v}
                     type="button"
@@ -610,7 +732,7 @@ export function WorldCockpit(props: Rail3dSlotProps) {
               <fieldset className={styles.group} data-group="car">
                 <legend>{m.groups.car}</legend>
                 <div className={styles.row}>
-                  {CARS.map((n) => (
+                  {Array.from({ length: cars }, (_, i) => i + 1).map((n) => (
                     <button
                       key={n}
                       type="button"
@@ -658,7 +780,7 @@ export function WorldCockpit(props: Rail3dSlotProps) {
             <fieldset className={styles.group} data-group="hub">
               <legend>{m.groups.hub}</legend>
               <div className={styles.row}>
-                {WORLD_CITY.stationHeroAnchors.map((a) => (
+                {stations.map((a) => (
                   <button
                     key={a.anchorId}
                     type="button"
@@ -667,7 +789,7 @@ export function WorldCockpit(props: Rail3dSlotProps) {
                     aria-pressed={state?.nearestHubId === a.anchorId}
                     onClick={act((w) => w.flyToHub(a.anchorId))}
                   >
-                    {lang === 'en' ? a.name.en : a.name.ja}
+                    {stationName(a.anchorId)}
                   </button>
                 ))}
               </div>
@@ -710,30 +832,32 @@ export function WorldCockpit(props: Rail3dSlotProps) {
 
             <fieldset className={styles.group} data-group="run">
               <legend>{m.groups.run}</legend>
-              <div className={styles.row}>
-                <button
-                  type="button"
-                  className={styles.tab}
-                  data-world-3d-pause=""
-                  aria-pressed={state?.paused === true}
-                  onClick={act((w) => w.setPaused(!state?.paused))}
-                >
-                  {state?.paused ? m.resume : m.pause}
-                </button>
-                {RATES.map((r) => (
+              {world.train ? (
+                <div className={styles.row}>
                   <button
-                    key={r}
                     type="button"
                     className={styles.tab}
-                    data-world-3d-rate={r}
-                    aria-label={`${m.rate} ${r}×`}
-                    aria-pressed={state?.runRate === r}
-                    onClick={act((w) => w.setRunRate(r))}
+                    data-world-3d-pause=""
+                    aria-pressed={state?.paused === true}
+                    onClick={act((w) => w.setPaused(!state?.paused))}
                   >
-                    {r}×
+                    {state?.paused ? m.resume : m.pause}
                   </button>
-                ))}
-              </div>
+                  {RATES.map((r) => (
+                    <button
+                      key={r}
+                      type="button"
+                      className={styles.tab}
+                      data-world-3d-rate={r}
+                      aria-label={`${m.rate} ${r}×`}
+                      aria-pressed={state?.runRate === r}
+                      onClick={act((w) => w.setRunRate(r))}
+                    >
+                      {r}×
+                    </button>
+                  ))}
+                </div>
+              ) : null}
               <div className={styles.row}>
                 <button
                   type="button"
@@ -747,15 +871,19 @@ export function WorldCockpit(props: Rail3dSlotProps) {
                 </button>
                 <span
                   className={styles.hint}
-                  data-world-3d-footprint-state={ridden?.source ?? 'loading'}
+                  data-world-3d-footprint-state={
+                    world.ridesOf === null ? 'unsupported' : (ridden?.source ?? 'loading')
+                  }
                 >
-                  {ridden === null
-                    ? ''
-                    : ridden.source === 'unavailable'
-                      ? m.footprintsUnavailable
-                      : ridden.segments.length === 0
-                        ? m.footprintsNone
-                        : fill(m.footprintsCount, { n: ridden.segments.length })}
+                  {world.ridesOf === null
+                    ? m.footprintsUnsupported
+                    : ridden === null
+                      ? ''
+                      : ridden.source === 'unavailable'
+                        ? m.footprintsUnavailable
+                        : ridden.segments.length === 0
+                          ? m.footprintsNone
+                          : fill(m.footprintsCount, { n: ridden.segments.length })}
                 </span>
               </div>
             </fieldset>
@@ -795,7 +923,37 @@ export function WorldCockpit(props: Rail3dSlotProps) {
         </section>
       ) : null}
 
-      <SourcesDrawer open={drawer} lang={lang} onClose={() => setDrawer(false)} />
+      <SourcesDrawer
+        open={drawer === 'sources'}
+        city={source?.config ?? null}
+        underground={world.platforms === 'underground'}
+        lang={lang}
+        onClose={() => setDrawer(null)}
+      />
+      {drawer === 'cities' ? (
+        <aside
+          className={styles.drawer}
+          role="dialog"
+          aria-modal="false"
+          aria-label={m.cities.title}
+          data-world-3d-city-drawer=""
+        >
+          <div className={styles.drawerHead}>
+            <h2>{m.cities.title}</h2>
+            <button type="button" className={styles.button} onClick={() => setDrawer(null)}>
+              {m.close}
+            </button>
+          </div>
+          <div className={styles.drawerBody}>
+            <CitySwitcher
+              current={world.corridor}
+              region={world.region ?? mapRegion}
+              lang={lang}
+              onSelect={(next) => void switchCity(next)}
+            />
+          </div>
+        </aside>
+      ) : null}
     </div>
   );
 }
