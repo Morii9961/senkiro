@@ -54,12 +54,13 @@ describe('fleet LOD choice', () => {
     expect(fleetLodPath({ series: 'none', version: '2026.01.01-1' }, 'mid', 'mid')).toBeNull();
     for (const [series, lod] of Object.entries(p4FleetLod)) {
       const pack = { series, version: lod.sourceVersion };
+      const car = Object.values(p4Fleet[series]?.cars ?? {})[0]?.file.replace(/\.glb$/, '') ?? '';
       expect(fleetLodPath(pack, 'none', 'far')).toBeNull();
-      expect(fleetLodPath({ series, version: '2000.01.01-1' }, 'mid', 'mid')).toBeNull();
-      expect(fleetLodPath(pack, 'mid', 'near')).toBe(
-        `p4-fleet/${series}/${lod.sourceVersion}/mid.glb`,
+      expect(fleetLodPath({ series, version: '2000.01.01-1' }, car, 'mid')).toBeNull();
+      expect(fleetLodPath(pack, car, 'near')).toBe(
+        `p4-fleet/${series}/${lod.sourceVersion}/${car}.glb`,
       );
-      expect(fleetLodPath(pack, 'mid', 'far')).toBe(`${lod.packId}/${lod.version}/mid.far.glb`);
+      expect(fleetLodPath(pack, car, 'far')).toBe(`${lod.packId}/${lod.version}/${car}.far.glb`);
     }
   });
 });
@@ -252,8 +253,8 @@ describe('fleet LOD packs', () => {
         expect(car.far.textureBytes, key).toBeLessThan(4e6);
       }
       expect(lod.droppedNodes.mid.filter((n) => CONTRACT_NODES.test(n))).toEqual([]);
-      expect(fleetLodHasNode(name, 'near', 'tsurikawa')).toBe(true);
-      expect(fleetLodHasNode(name, 'mid', 'tsurikawa')).toBe(false);
+      expect(fleetLodHasNode(name, 'near', 'saloon_fittings')).toBe(true);
+      expect(fleetLodHasNode(name, 'mid', 'saloon_fittings')).toBe(false);
       expect(fleetLodHasNode(name, 'far', 'bogie_front')).toBe(true);
     });
 
