@@ -38,15 +38,17 @@ node tools/fleet-lod/frames.ts --series <series> --cars lead,mid,…,lead-rear -
 - `pickFleetLod(distance, current)`: level for a distance, with hysteresis.
 - `fleetLodHasNode(series, level, node)` and `droppedNodes`: what a level no longer has.
 
-Three things to mind:
+Four things to mind:
 
 - `far` has no door nodes. Take the rest positions from `near` or `mid`.
 - `mat_v3_decals` keeps its texture coordinates, but its picture is 1024 px in `mid` and 512 px in `far`. Code that copies figures by pixel has to read the 2048 px sheet of `near`.
 - Bogies of different levels must not share one instanced mesh.
+- Memory on the card falls only once no car of a series is `near`: one near car brings nearly all pictures of its train with it.
 
 ## How a level is made
 
 1. Pictures shrink by the mean of the area each pixel covers, colours in linear light. Where a level has no picture, its mean goes into the factors of the material.
 2. Loose parts below a size disappear, then `meshoptimizer` removes edges up to an error in metres. The skin has a much tighter limit, because stripes lie only millimetres in front of the steel. Lamps keep at least three quarters of their surface.
-3. Triangles that cannot be seen from any of 49 directions outside are dropped.
-4. Draco, as in the originals.
+3. Two layers have paint only 1 to 1.5 mm above them: the roof and the core of a door. They sink 5 mm into the car, or they would flicker through from about 80 m on, as they do on the originals (`isUnderlay` in `rules.ts`).
+4. Triangles that cannot be seen from any of 49 directions outside are dropped.
+5. Draco, as in the originals.
