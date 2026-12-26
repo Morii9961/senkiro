@@ -85,6 +85,7 @@ export function corridorHalfWidth(
 /** One city, its railway and its train, without a renderer: everything that is in the world. */
 export class WorldScene {
   readonly scene = new THREE.Scene();
+  /** Stations of this line; the city pack also knows those of others beside them. */
   readonly hubs: readonly HubPlace[];
   readonly tracks: ReadonlyMap<string, SmoothTrack>;
   readonly runs: readonly PlatformRun[];
@@ -142,7 +143,8 @@ export class WorldScene {
     }
     const origin = createCityFrame(config).originJprcs;
     this.scene.name = `senk-world-${config.cityId}`;
-    this.hubs = hubPlaces(config);
+    const calls = new Set(alignment.tracks.flatMap((t) => t.stops.map((s) => s.anchorId)));
+    this.hubs = hubPlaces(config).filter((h) => calls.has(h.hubId));
     this.underground = alignment.platformEnvironment === 'underground';
     this.tracks = new Map(
       alignment.tracks.map((t) => [t.trackId, buildSmoothTrack(alignmentControlPoints(t, origin))]),

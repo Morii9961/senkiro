@@ -46,11 +46,20 @@ describe.each(corridors)('%s', (id, alignment) => {
         const stops = alignment.tracks[0]?.stops ?? [];
         expect(world.underground).toBe(alignment.platformEnvironment === 'underground');
         expect(world.train?.cars.length ?? 0).toBe(service?.fleetPack ? service.carCount : 0);
+        expect(new Set(world.hubs.map((h) => h.hubId))).toEqual(
+          new Set(stops.map((s) => s.anchorId)),
+        );
         for (const { anchorId } of stops) {
           const spot = world.platformSpot(anchorId);
           expect(spot, anchorId).not.toBeNull();
           const eye = (spot?.position ?? new THREE.Vector3()).clone();
           eye.y += 1.6;
+          // The station beside a platform is its own one, not another line's across the street.
+          const near = world.hubs.map((h) => ({
+            id: h.hubId,
+            d: Math.hypot(h.scene[0] - eye.x, h.scene[2] - eye.z),
+          }));
+          expect(near.reduce((a, b) => (b.d < a.d ? b : a)).id).toBe(anchorId);
           expect(world.space?.isBelow(eye) ?? false, anchorId).toBe(world.underground);
           expect(world.inStationHall(eye), anchorId).toBe(
             alignment.stationHalls?.includes(anchorId) ?? false,
