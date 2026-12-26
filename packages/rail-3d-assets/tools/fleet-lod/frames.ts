@@ -61,40 +61,60 @@ function gpuMemoryMb(pid: number | null): number | null {
   return Math.round(Number(text) / 1e6);
 }
 
-async function measure(rule: FleetLodLevel | 'by distance', eye: Eye) {
+type Rule = FleetLodLevel | 'by distance';
+
+let baseMb: number | null = null;
+
+/** One browser: loads the train once, then times it from each eye. */
+async function measure(rule: Rule, eyes: readonly Eye[]) {
   const bench = await openBench({ packs: values.packs }, 100);
   const pid = await bench.gpuProcess();
-  const view = { ...EYES[eye], width: 1920, height: 1080 };
-  await bench.call('time', { ...view, frames: 2 });
-  const before = gpuMemoryMb(pid);
-  const levels: FleetLodLevel[] = [];
-  const parked = cars.map((c) => {
-    const [ex, ey, ez] = view.eye;
-    const level = rule === 'by distance' ? pickFleetLod(Math.hypot(ex - c.x, ey - 2, ez)) : rule;
-    levels.push(level);
-    const path = fleetLodPath({ series: values.series, version }, c.file, level);
+  const size = { width: 1920, height: 1080 };
+  await bench.call('time', { ...EYES.platform, ...size, frames: 2 });
+  // An empty page needs the same in every browser; asking takes seconds.
+  baseMb ??= gpuMemoryMb(pid);
+  const [ex, ey, ez] = EYES[eyes[0] ?? 'platform'].eye;
+  const levels = cars.map(
+    (c): FleetLodLevel =>
+      rule === 'by distance' ? pickFleetLod(Math.hypot(ex - c.x, ey - 2, ez)) : rule,
+  );
+  const parked = cars.map((c, i) => {
+    const path = fleetLodPath({ series: values.series, version }, c.file, levels[i] ?? 'near');
     if (!path) {
-      throw new Error(`${c.file} has no level ${level}.`);
+      throw new Error(`${c.file} has no level ${levels[i]}.`);
     }
     return { url: `/packs/${path}`, x: c.x, turned: c.turned };
   });
+  const start = performance.now();
   await bench.call('park', { cars: parked, tracks: Number(values.tracks), baked: true });
-  const time = await bench.call<Record<string, number | null>>('time', { ...view, frames: 40 });
-  const after = gpuMemoryMb(pid);
+  const loadS = (performance.now() - start) / 1000;
   const card = await bench.call<string>('about');
+  const rows: object[] = [];
+  for (const eye of eyes) {
+    const view = { ...EYES[eye], ...size };
+    const time = await bench.call<object>('time', { ...view, frames: 40 });
+    rows.push({ rule, eye, tracks: Number(values.tracks), loadS, ...time, levels, card });
+  }
+  // Read once every picture has been drawn from both eyes.
+  const usedMb = gpuMemoryMb(pid);
+  const memoryMb = baseMb === null || usedMb === null ? null : usedMb - baseMb;
   await bench.close();
-  const memoryMb = before === null || after === null ? null : after - before;
-  return { rule, eye, tracks: Number(values.tracks), levels, card, memoryMb, ...time };
+  return rows.map((row) => ({ ...row, memoryMb }));
 }
 
 mkdirSync(values.out, { recursive: true });
-const rows: Awaited<ReturnType<typeof measure>>[] = [];
+const rows: object[] = [];
 // One after the other: two at once would share the card and spoil each other's numbers.
-for (const eye of ['platform', 'overview'] as const) {
-  for (const rule of ['near', 'mid', 'far', 'by distance'] as const) {
-    const row = await measure(rule, eye);
+for (const [rule, eyes] of [
+  ['near', ['platform', 'overview']],
+  ['mid', ['platform', 'overview']],
+  ['far', ['platform', 'overview']],
+  ['by distance', ['platform']],
+  ['by distance', ['overview']],
+] as const) {
+  for (const row of await measure(rule, eyes)) {
     rows.push(row);
-    const { levels, card, ...rest } = row;
+    const { levels, card, ...rest } = row as { levels: unknown; card: unknown };
     process.stdout.write(`${JSON.stringify(rest)}\n`);
   }
 }

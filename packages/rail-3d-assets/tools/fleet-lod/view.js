@@ -180,7 +180,8 @@ function bake(root) {
     const position = new Float32Array(total * 3);
     const normal = new Float32Array(total * 3);
     const uv = new Float32Array(total * 2);
-    const index = [];
+    const index = new Uint32Array(meshes.reduce((n, m) => n + m.geometry.index.count, 0));
+    let to = 0;
     const v = new THREE.Vector3();
     let at = 0;
     for (const m of meshes) {
@@ -198,7 +199,8 @@ function bake(root) {
         }
       }
       for (let i = 0; i < m.geometry.index.count; i += 1) {
-        index.push(m.geometry.index.getX(i) + at);
+        index[to] = m.geometry.index.getX(i) + at;
+        to += 1;
       }
       at += p.count;
     }
@@ -206,7 +208,7 @@ function bake(root) {
     g.setAttribute('position', new THREE.BufferAttribute(position, 3));
     g.setAttribute('normal', new THREE.BufferAttribute(normal, 3));
     g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
-    g.setIndex(new THREE.BufferAttribute(Uint32Array.from(index), 1));
+    g.setIndex(new THREE.BufferAttribute(index, 1));
     out.push({ g, material });
   }
   return out;
@@ -271,7 +273,7 @@ async function time({ width, height, eye, target, frames }) {
     whole.push(performance.now() - t0);
     await settle();
     if (q) {
-      for (let k = 0; k < 50 && !gl.getQueryParameter(q, gl.QUERY_RESULT_AVAILABLE); k += 1) {
+      for (let k = 0; k < 5 && !gl.getQueryParameter(q, gl.QUERY_RESULT_AVAILABLE); k += 1) {
         await settle();
       }
       if (
