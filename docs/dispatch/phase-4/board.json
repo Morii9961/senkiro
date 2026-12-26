@@ -5,7 +5,7 @@
   "integration_branch": "integration/phase-4",
   "integration_worktree": "E:/SENKIRO/worktrees/integration-phase-4",
   "fork": "38ba910",
-  "updated_at": "2026-12-26T13:36:31+08:00",
+  "updated_at": "2026-12-26T13:41:29+08:00",
   "units": [
     {
       "id": "P4-W0-S1",
@@ -673,7 +673,7 @@
         "packages/rail-3d-assets/blender-src/p4-fleet/n700s/**",
         "packages/rail-3d-assets/src/manifests/p4-fleet-cx.ts"
       ],
-      "status": "planned",
+      "status": "in_progress",
       "note": "首个里程碑 974c6d3 已保存；车头收成针尖，移交 Codex 重做",
       "launch": "974c6d3",
       "lane": "codex"
@@ -1063,9 +1063,10 @@
         "packages/rail-3d-assets/blender-src/p4-fleet/common/<新文件>",
         "packages/rail-3d-assets/blender-src/p4-fleet/e235-1000/**"
       ],
-      "status": "planned",
+      "status": "in_progress",
       "lane": "codex",
-      "note": "E235-1000 先用，再供三条线的通勤车共用"
+      "note": "E235-1000 先用，再供三条线的通勤车共用",
+      "launch": "f9ee2d5"
     },
     {
       "id": "P4-EXIT",
