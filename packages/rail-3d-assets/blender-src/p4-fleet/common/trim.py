@@ -30,7 +30,15 @@ def side_sign(m, led, sign, x, s):
         return
     if sign.get("case"):
         w, h, z = sign["case"]
-        led.box("frit", x, sign["y"], s * z, w, h, .004, .0018, 3)
+        r = sign.get("caseR")
+        if r:
+            rings = [[(x + s * a, sign["y"] + b, s * (z + d)) for a, b in outline(w - 2 * g, h - 2 * g, r - g, 10)]
+                     for d, g in ((-.002, 0), (.0008, 0), (.002, .0012))]
+            for a, b in zip(rings, rings[1:]):
+                led.join("frit", a, b)
+            led.face("frit", rings[-1])
+        else:
+            led.box("frit", x, sign["y"], s * z, w, h, .004, .0018, 3)
     led.panel(sign.get("material", "side_led"), (x, sign["y"], s * sign["z"]), (s, 0, 0), UP, sign["w"], sign["h"])
 
 
@@ -74,8 +82,19 @@ def cock(m, x, s, rect):
     m.plate((x, 1.475, s * 1.476), (s, 0, 0), .191, .048, rect)
 
 
-def jack_cover(m, x, s, y=1.29, w=.17, h=.235):
-    """Flush access cover with a keyhole and four screws."""
+def jack_cover(m, x, s, y=1.29, w=.17, h=.235, flush=False, mark=False):
+    """Access cover with a keyhole and four screws. flush: only its joint shows in the side sheet; mark: small jacking triangle."""
+    if flush:
+        z, t = s * 1.4699, .003
+        for a, b, c, d in ((0, h / 2, w, t), (0, -h / 2, w, t), (w / 2, 0, t, h), (-w / 2, 0, t, h)):
+            m.box("seam", x + a, y + b, z, c, d, .0012, .0004)
+        for a in BOTH:
+            for b in BOTH:
+                m.rod("cast", (x + a * (w / 2 - .018), y + b * (h / 2 - .018), s * 1.4694), (x + a * (w / 2 - .018), y + b * (h / 2 - .018), s * 1.4702), .004, 8)
+        if mark:
+            v = y - h * .16
+            m.face("frit", [(x + a, v + b, s * 1.4703) for a, b in ((-.018, .015), (.018, .015), (0, -.017))])
+        return
     m.box("seam", x, y, s * 1.4705, w + .012, h + .012, .002, .0009)
     m.box("dull", x, y, s * 1.4715, w, h, .003, .0012)
     m.box("rubber", x, y - h * .22, s * 1.4732, .012, .042, .0012)
@@ -102,8 +121,27 @@ def pilot(m, x, s, y=3.05, k="amber"):
     m.rod(k, (x, y, s * 1.4735), (x, y, s * 1.4746), .015, 20, .011)
 
 
-def door_button(m, x, s, y=2.05):
-    """Half-automatic door push button: steel plate, orange ring, dark cap."""
+def door_button(m, x, s, y=2.05, ring=None, plate=None):
+    """Half-automatic door push button: steel plate, orange ring, dark cap.
+
+    ring: outer radius of a separate round button with a steel cap and arrows; plate {dy, w, h, rect, material}: notice above it.
+    """
+    if ring:
+        z = 1.4695
+        m.lathe("amber", (x, y, s * z), (0, 0, s), [(0, ring), (.010, ring), (.015, ring - .005), (.015, ring * .60), (.009, ring * .54)], 40)
+        m.rod("seam", (x, y, s * (z + .008)), (x, y, s * (z + .0095)), ring * .56, 32)
+        m.rod("alloy", (x, y, s * (z + .009)), (x, y, s * (z + .012)), ring * .48, 32, ring * .44)
+        for d in BOTH:
+            m.tube("frit", [(x + d * ring * .10, y + ring * .16, s * (z + .0122)), (x + d * ring * .26, y, s * (z + .0122)), (x + d * ring * .10, y - ring * .16, s * (z + .0122))], .0016, 6)
+        if plate:
+            w, h, v = plate["w"], plate["h"], y + plate["dy"]
+            m.box(plate.get("base", "white"), x, v, s * (z + .001), w, h, .003, .001)
+            if plate.get("rect"):
+                m.plate((x, v, s * (z + .0030)), (s, 0, 0), w - .004, h - .004, plate["rect"], k=plate.get("material", "decals"))
+            for a in BOTH:
+                for b in BOTH:
+                    m.rod("cast", (x + a * (w / 2 - .006), v + b * (h / 2 - .006), s * (z + .002)), (x + a * (w / 2 - .006), v + b * (h / 2 - .006), s * (z + .0036)), .0025, 8)
+        return
     m.box("seam", x, y + .055, s * 1.4703, .096, .258, .002, .0009)
     m.box("inox", x, y + .055, s * 1.4715, .088, .25, .003, .0014, 3)
     m.rod("amber", (x, y, s * 1.473), (x, y, s * 1.4745), .035, 28)
@@ -278,8 +316,45 @@ def frame_painted(m, spec, x, s):
     m.box(sill["material"], x, sill["y"], s * (1.4695 + sill["t"] / 2 - .002), sill["w"], sill["h"], sill["t"], .004, 3)
 
 
+def frame_closed(m, spec, x, s):
+    """Pressed surround that runs right round the doorway, all four corners rounded, over a plain sill plate."""
+    half, top, _, r = spec["surround"]
+    w, foot = spec.get("surroundW", .05), spec["surroundLow"]
+    base, rise, low_r = foot["y"], foot["w"], foot["r"]
+
+    def loop(g, z):
+        a, t, b = half - g, top - g, base + g * rise / w
+        ru, rl = max(.008, r - g), max(.008, low_r - g)
+        out = []
+        for i, (p, q, rad) in enumerate(((a, t, ru), (-a, t, ru), (-a, b, rl), (a, b, rl))):
+            cx, cy = p - rad * (1 if p > 0 else -1), q - rad * (1 if i < 2 else -1)
+            out += [(x + s * (cx + rad * cos(v)), cy + rad * sin(v), s * z) for v in ((i + j / 10) * pi / 2 for j in range(11))]
+        return out
+    rows = [loop(g, z) for g, z in ((0, 1.4698), (.003, 1.4745), (w - .012, 1.4745), (w, 1.4685), (w, 1.4585))]
+    k = spec.get("surroundMaterial", "inox")
+    for a, b in zip(rows, rows[1:]):
+        m.join(k, a, b)
+    # Side sheet left in the corners of the square body opening, outside the arcs.
+    cut, high = foot["cut"]
+    cx, cy = half - r, top - r
+    arc = [(cx + r * cos(v), cy + r * sin(v)) for v in (i * pi / 48 for i in range(25))]
+    arc = [p for p in arc if p[0] <= cut and p[1] <= high]
+    if arc and (cut - cx) ** 2 + (high - cy) ** 2 > r * r:
+        for d in BOTH:
+            start = len(m.faces)
+            m.face(foot.get("skin", "dull"), [(x + d * a, b, s * 1.4695) for a, b in [(cut, high), *arc[::-1]]])
+            m.face_out(start, s)
+    for j in range(3):
+        m.box("cast", x, base + rise + .002, s * (1.409 + .02 * j), 2 * (half - w) - .1, .004, .009, .001)
+    plate = foot.get("plate")
+    if plate:
+        m.box(k, x, base - plate[1] / 2 - .002, s * 1.4705, plate[0], plate[1], .006, .002)
+
+
 def frame_rounded(m, spec, x, s):
     """Pressed stainless surround with radiused upper corners, one sweep per door."""
+    if spec.get("surroundLow"):
+        return frame_closed(m, spec, x, s)
     half, top, low, r = spec["surround"]
     w = spec.get("surroundW", .05)
 

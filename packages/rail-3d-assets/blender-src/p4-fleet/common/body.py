@@ -46,11 +46,33 @@ def framed_window(m, x, s, w, depth, h, y, r, lining, spec, tint="train_glass"):
     rings = [ring(g, depth + d) for g, d in rows]
     for p, q in zip(rings, rings[1:]):
         m.join(k, p, q)
-    seal, pane = ring(a + spec.get("seal", .008), depth - .006), ring(a + spec.get("seal", .008) + .004, depth - .008)
+    deep = spec.get("recess")
+    if deep:
+        # Glass set back behind the frame.
+        rings.append(ring(a, depth - deep + .002))
+        m.join(k, rings[-2], rings[-1])
+    back = (deep - .002, deep) if deep else (.006, .008)
+    seal, pane = ring(a + spec.get("seal", .008), depth - back[0]), ring(a + spec.get("seal", .008) + .004, depth - back[1])
     m.join("rubber", rings[-1], seal)
     m.join("rubber", seal, pane)
-    m.join(spec.get("inner", "alloy"), ring(a, depth - .010), ring(a, lining))
+    m.join(spec.get("inner", "alloy"), ring(a, depth - (deep + .002 if deep else .010)), ring(a, lining))
     m.face(tint, pane)
+
+
+def flush_window(m, x, s, w, depth, h, y, r, lining, spec, corner="rubber", tint="train_glass"):
+    """Glazing level with the sheet, held by a hairline seal only. spec: seal width, recess of the pane."""
+    def ring(g, z):
+        return [(x + s * u, y + v, s * z) for u, v in outline(w - 2 * g, h - 2 * g, max(.004, r - g), 12)]
+    edge = ring(0, depth)
+    for i, (a, b, c) in enumerate(edge):
+        if i % 13:
+            start = len(m.faces)
+            m.face(corner, [edge[i - 1], edge[i], (x + (w / 2 if a > x else -w / 2), y + (h / 2 if b > y else -h / 2), c)])
+            m.face_out(start, s)
+    g, d = spec["seal"], spec.get("recess", .002)
+    m.join("rubber", edge, ring(g, depth - d))
+    m.join(spec.get("inner", "alloy"), ring(g, depth - d - .003), ring(g, lining))
+    m.face(tint, ring(g, depth - d))
 
 
 def reveal(m, x, s, w, h, y, r, k):
@@ -113,11 +135,21 @@ def bay(m, windows, car, s, spec):
             y = p["y"] + p["h"] / 2
             if p.get("open"):
                 continue
-            if body["glazing"].get("frame"):
+            if p.get("flush"):
+                flush_window(windows, x, s, w, body["glazing"]["z"], p["h"], p["y"], p["r"], body["lining"]["z"] - body["lining"]["t"] / 2,
+                             p["flush"], p.get("corner", "rubber"), p.get("tint", "train_glass"))
+                continue
+            frame = body["glazing"].get("frame")
+            if frame:
                 framed_window(windows, x, s, w, body["glazing"]["z"], p["h"], p["y"], p["r"], body["lining"]["z"] - body["lining"]["t"] / 2,
-                              body["glazing"]["frame"], p.get("tint", "train_glass"))
+                              frame, p.get("tint", "train_glass"))
                 trim.window_bars(windows, x, s, p)
                 wall_corners(m, windows, body, s, x, w, p, finish, spec)
+                if frame.get("reveal") and p.get("reveal"):
+                    # Moulded inner surround drawn in to the clear opening of the frame.
+                    g = 2 * frame["w"] - .046
+                    reveal(windows, x, s, w - g, p["h"] - g, p["y"], max(.04, p["r"] - g / 2), spec.get("lining", body["lining"]["material"]))
+                    windows.box("inox", x, p["y"] - (p["h"] - g) / 2 - .006, s * 1.357, w - g, .027, .042, .007)
                 continue
             side_window(windows, x, s, w, body["glazing"]["z"], p["h"], p["y"], p["r"],
                         corner=p.get("corner", "rubber"), tint=p.get("tint", "train_glass"))
@@ -266,11 +298,20 @@ def gangway(car, d):
     if g.get("frame"):
         low, half, top = g["lintel"] if "lintel" in g else (y + h / 2 - .02, car["body"]["roofInner"][1], car["body"]["roofInner"][2] + .004)
         m.box(g["outer"], (e - .009) * d, (low + top) / 2, 0, .022, top - low, half * 2, .003)
+    cloth = g.get("bellows", "rubber")
     for i in range(6):
         x = d * (e + .012 + i * .043)
         for s in BOTH:
-            m.box("rubber", x, 2.17, s * .561, .041, 2.17, .14, .017)
-        m.box("rubber", x, 3.22, 0, .041, .144, 1.18, .016)
+            m.box(cloth, x, 2.17, s * .561, .041, 2.17, .14, .017)
+        m.box(cloth, x, 3.22, 0, .041, .144, 1.18, .016)
+    guard = g.get("guard")
+    if guard:
+        # Upright flaps at the body side that keep people out of the gap between two cars.
+        y0, y1 = guard["y"]
+        for s in BOTH:
+            m.box(guard["material"], d * (e + guard["w"] / 2), (y0 + y1) / 2, s * guard["z"], guard["w"], y1 - y0, guard.get("t", .03), .010, 3)
+            for v in (y0 + .12, (y0 + y1) / 2, y1 - .12):
+                m.box("cast", d * (e + .02), v, s * (guard["z"] - guard.get("t", .03) / 2 - .008), .04, .06, .016, .003)
     m.box("alloy", d * (e + .125), 1.105, 0, .25, .05, 1.09)
     m.box("cast", d * (e + .022), .768, 0, .456, .18, .22, .02)
     m.box("graphite", d * (e - .12), .844, 0, .223, .169, .364, .026)

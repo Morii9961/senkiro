@@ -6,26 +6,26 @@ Read-Displays (Join-Path $PSScriptRoot 'displays.json')
 if($FrameSheet){Save-FrameSheet $FrameSheet; return}
 $rng=[Random]::new(1000)
 
-# Front panel, 2.72 m by 0.60 m: cream squares and blue squares swap roles at the middle row.
+# Front panel, 2.72 m by 0.60 m: ~31 mm dot pitch, 88 columns x 16 rows.
 $cream='ebe0c6'; $blue='2039c8'
-$c=40; $cols=66
-New-Canvas ($c*$cols) ([int]($c*14.56)) $cream
-$mid=8.2
-Add-Block 0 ($c*$mid) ($c*$cols) 700 $blue
+$c=30; $cols=88
+$h=[int]($c*$cols*0.60/2.72)
+New-Canvas ($c*$cols) $h $cream
+$top=2.1; $midY=($top+7.5)*$c
+Add-Block 0 $midY ($c*$cols) ($h-$midY+2) $blue
 for($r=0;$r -lt 16;$r++){
-    $t=($r+.5)
+    $cy=($top+$r)*$c
     for($q=0;$q -lt $cols;$q++){
         $even=($q+$r)%2 -eq 0
-        $cx=($q+.5)*$c; $cy=($r+.2)*$c
-        if($even){
-            # Blue square grows downwards until neighbours touch.
-            $s=$c*[math]::Min(1.02,[math]::Max(0.0,.10+($t-1.3)*.135))
-            if($t -lt 1){$s=0}
-            Add-Round ($cx-$s/2) ($cy-$s/2) $s $s ($s*.2) $blue
-        }elseif($t -gt $mid-1){
-            # Cream square on the blue side shrinks towards the lip.
-            $s=$c*[math]::Min(.98,[math]::Max(.12,.94-($t-$mid)*.135))
-            Add-Round ($cx-$s/2) ($cy-$s/2) $s $s ($s*.2) $cream
+        $cx=($q+.5)*$c
+        if($r -lt 8 -and $even){
+            # Blue rounded square grows smoothly towards corner-touching without fusing.
+            $s=$c*(0.14+$r*0.82/7.0)
+            Add-Round ($cx-$s/2) ($cy-$s/2) $s $s ($s*.22) $blue
+        }elseif($r -ge 8 -and -not $even){
+            # Cream rounded square on the blue side shrinks cleanly towards the lower groove.
+            $s=$c*(0.96-($r-8)*0.82/7.0)
+            Add-Round ($cx-$s/2) ($cy-$s/2) $s $s ($s*.22) $cream
         }
     }
 }
@@ -232,4 +232,13 @@ foreach($i in 0..45){
     $t=if($i%2){"${n}C  ${n}D"}else{"${n}A  ${n}B"}
     Write-Centered $t $x ($y+8) 256 50 '3a4148'
 }
+# Door push-button notice sticker (separate plate above the round orange ring).
+Add-Round 1800 16 200 296 8 'f4f5f6'
+Add-Block 1808 24 184 52 '1f56b0'
+Write-Centered 'ドアボタン' 1808 32 184 32 $paper
+Write-Centered '開けるときは' 1808 92 184 24 '1a2230'
+Write-Centered 'ボタンを押して' 1808 124 184 24 '1a2230'
+Write-Centered 'ください' 1808 156 184 24 '1a2230'
+Write-Centered 'Push to open' 1808 192 184 20 '3a4148'
+Add-Poly @(1878,236,1922,236,1900,286) 'e07b18'
 Save-Art 'decals'

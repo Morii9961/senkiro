@@ -5,7 +5,8 @@ import { readFileSync, writeFileSync } from 'node:fs';
 const dir = new URL('./', import.meta.url);
 const board = JSON.parse(readFileSync(new URL('board.json', dir), 'utf8'));
 const labels = { planned: '等前置', in_progress: '进行中', review: '待验收', returned: '退回返修', merged: '已合入' };
-const waves = { 'P4-W0': '契约与调研', 'P4-W1': '首批并行', 'P4-W2': '枢纽与首批车系', 'P4-W3': '合流后：界面、实景与批产', 'P4-W4': '其余枢纽、批产与出口' };
+const waves = { 'P4-W0': '契约与调研', 'P4-W1': '首批并行', 'P4-W2': '枢纽与首批车系', 'P4-W3': '合流后：界面、实景与批产', 'P4-W4': '其余枢纽、资料与修补', 'P4-W5': '三主控并行与出口' };
+const laneNames = { claude: 'Claude', gemini: 'Gemini', codex: 'Codex' };
 const count = (status) => board.units.filter((unit) => unit.status === status).length;
 const label = (unit) => {
   if (!labels[unit.status]) throw new Error(`Unknown status ${unit.status} on ${unit.id}`);
@@ -22,11 +23,11 @@ const lines = [
 ];
 for (const [wave, title] of Object.entries(waves)) {
   lines.push('', `## ${wave.replace('P4-', '')} · ${title}`, '',
-    '| 单号 | 内容 | 模型 | 分支 | 前置 | 状态 | 备注 |', '|---|---|---|---|---|---|---|');
+    '| 单号 | 内容 | 主控 | 模型 | 分支 | 前置 | 状态 | 备注 |', '|---|---|---|---|---|---|---|---|');
   for (const unit of board.units.filter((item) => item.wave === wave)) {
     const id = unit.brief ? `[${unit.id}](${unit.brief.split('/').pop()})` : unit.id;
     const effort = unit.effort === 'xhigh' ? 'XHigh' : 'High';
-    lines.push(`| ${id} | ${unit.title} | ${unit.executor.replace('Claude ', '')} · ${effort} | \`${unit.branch}\` | ${unit.depends_on.join('、') || '无'} | ${label(unit)} | ${unit.note ?? ''} |`);
+    lines.push(`| ${id} | ${unit.title} | ${laneNames[unit.lane]} | ${unit.executor.replaceAll('Claude ', '')} · ${effort} | \`${unit.branch}\` | ${unit.depends_on.join('、') || '无'} | ${label(unit)} | ${unit.note ?? ''} |`);
   }
 }
 writeFileSync(new URL('BOARD.md', dir), `${lines.join('\n')}\n`);

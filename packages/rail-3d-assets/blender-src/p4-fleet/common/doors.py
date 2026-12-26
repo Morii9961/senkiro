@@ -1,6 +1,6 @@
 """Sliding doors. One moving node per leaf, with strokeX in its extras."""
 from kit import BOTH, SIDES, UP, Batch, V, cos, outline, rounded, sin
-from body import framed_window, side_window
+from body import flush_window, framed_window, side_window
 
 
 def leaf_trim(m, spec, c, d, s):
@@ -17,10 +17,11 @@ def leaf_trim(m, spec, c, d, s):
         m.box(k, c - d * dx, v, s * 1.4538, a, b, .0014)
     if spec.get("trim") is False:
         return
+    bare = spec.get("trim") == "bare"  # smooth sheet without beads and screws; meeting seal and edge strip stay
     # Keep all moving trim inside the pocket between the two fixed seals.
-    for a in (-.304 * k, .304 * k):
+    for a in () if bare else (-.304 * k, .304 * k):
         m.box("inox", c + a, y, s * 1.454, .009, h - .017, .004, .0016, 3)
-    for v in (y - .905, y + .906):
+    for v in () if bare else (y - .905, y + .906):
         m.box("inox", c, v, s * 1.454, .601 * k, .012, .004, .0015, 3)
     if spec["kind"] == "double":
         m.box("frit", c - d * .318 * k, y, s * 1.454, .013, h - .008, .005, .002, 4)
@@ -28,7 +29,7 @@ def leaf_trim(m, spec, c, d, s):
     if edge:
         m.box(edge["material"], c - d * edge["x"], edge["y"], s * edge.get("z", 1.454),
               edge["w"], edge["h"], .002)
-    for u in (-.27 * k, .27 * k):
+    for u in () if bare else (-.27 * k, .27 * k):
         for v in (y - .875, y + .882):
             m.rod("seam", (c + u, v, s * 1.453), (c + u, v, s * 1.456), .006, 12)
 
@@ -76,6 +77,8 @@ def leaf(m, spec, x, c, d, s):
                     for q, z in ((-band["w"], 1.4165), (-band["w"] + .003, 1.4135), (-.002, 1.4135), (0, 1.418))]
             for a, b in zip(rows, rows[1:]):
                 m.join(band["material"], a, b)
+    elif g.get("flush"):
+        flush_window(m, c, s, g["w"], 1.453, g["h"], g["y"], g["r"], 1.418, g["flush"], spec.get("corner", "rubber"), g.get("tint", "train_glass"))
     else:
         side_window(m, c, s, g["w"], 1.452, g["h"], g["y"], g["r"], 1.418, spec.get("corner", "rubber"))
     leaf_trim(m, spec, c, d, s)

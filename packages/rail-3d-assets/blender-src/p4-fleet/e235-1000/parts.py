@@ -9,12 +9,15 @@ FLOOR = 1.13
 NOTCH = ((-.42, 0), (-.33, 1), (.33, 1), (.42, 0))  # z and lift of the coupler clearance
 
 
-def ring(nose, x, y, w, h, r, lift=0.0, low_r=None):
+def ring(nose, x, y, w, h, r, lift=0.0, low_r=None, taper=0.0):
     """Cap ring with four extra points in the lower edge for the coupler notch."""
     pts = outline(w, h, r, 32)
     if low_r:
-        # The lower corners of the blue surround are tighter than the upper ones.
+        # The lower corners of the blue surround follow their own radius.
         pts = pts[:66] + outline(w, h, low_r, 32)[66:]
+    if taper:
+        # Lower part of the front surround draws slightly inwards towards the chin.
+        pts = [(u * (1 - taper * max(0.0, (-v - h * .10) / (h * .40)) ** 1.5), v) for u, v in pts]
     cut = 3 * 33  # the lower edge starts where the third quadrant ends
     low = [(-z, -h / 2 + lift * t) for z, t in NOTCH[::-1]]
     return [(x - nose["sag"] * (max(0, abs(u) - nose["sagFrom"]) / nose["sagSpan"]) ** 2, y + v, -u)
@@ -29,12 +32,12 @@ def front(car):
     nose = car["nose"]
     m = Batch()
     back = ring(nose, 9.45, 2.275, 2.95, 2.69, .395, .115, .13)
-    shoulder = ring(nose, 9.72, 2.275, 2.938, 2.682, .402, .107, .16)
-    soft = ring(nose, 9.792, 2.275, 2.905, 2.655, .392, .09, .20)
-    lip = ring(nose, 9.82, 2.29, 2.842, 2.60, .37, .055, .245)
-    crest = ring(nose, 9.816, 2.33, 2.772, 2.468, .338, 0, .30)
-    inner = ring(nose, 9.80, 2.336, 2.728, 2.424, .318)
-    reveal = ring(nose, 9.728, 2.336, 2.712, 2.408, .310)
+    shoulder = ring(nose, 9.72, 2.275, 2.938, 2.682, .402, .107, .24, .012)
+    soft = ring(nose, 9.792, 2.275, 2.905, 2.655, .392, .09, .34, .024)
+    lip = ring(nose, 9.82, 2.29, 2.842, 2.60, .37, .055, .41, .036)
+    crest = ring(nose, 9.816, 2.33, 2.772, 2.468, .338, 0, .40, .034)
+    inner = ring(nose, 9.80, 2.336, 2.728, 2.424, .318, 0, .39, .030)
+    reveal = ring(nose, 9.728, 2.336, 2.712, 2.408, .310, 0, .38, .026)
     for a, b in ((back, shoulder), (shoulder, soft), (soft, lip), (lip, crest), (crest, inner)):
         m.join("cap", a, b)
     m.join("cap", inner, reveal)
@@ -46,12 +49,12 @@ def front(car):
     glass = Batch()
     glass.face("cab_glass", opening)
     glass.emit("cab_windscreen")
-    # Lower panel: cream, blue checker, then the pressed smile line. Clipped by the corner radius.
+    # Lower panel: cream, blue checker, then the deep pressed smile groove. Clipped by the corner radius.
     chin = Batch()
-    n, half, low, r = 96, 1.355, 1.124, .318
+    n, half, low, r = 96, 1.345, 1.124, .39
 
     def edge(z):
-        return low + max(0, r - max(0, r ** 2 - max(0, abs(z) - (1.364 - r)) ** 2) ** .5)
+        return low + max(0, r - max(0, r ** 2 - max(0, abs(z) - (1.338 - r)) ** 2) ** .5)
     top, base = 1.925, 1.325
     for i in range(n):
         z0, z1 = (-half + 2 * half * (i + t) / n for t in (0, 1))
@@ -63,7 +66,7 @@ def front(car):
         for z in (z0, z1):
             e, x = edge(z), face_x(z)
             rows.append([(x + dx, max(h, e), z) for dx, h in
-                         ((0, base), (-.002, base - .005), (-.022, base - .012), (-.026, base - .026), (-.020, base - .07), (.004, base - .165), (.014, low))])
+                         ((0, base), (-.004, base - .004), (-.050, base - .010), (-.056, base - .028), (-.048, base - .052), (-.018, base - .078), (.008, base - .135), (.020, low))])
         chin.strip("cap", rows[0], rows[1])
     chin.box("frit", face_x(0) + .036, 1.052, 0, .012, .017, .17, .003)
     chin.emit("cab_chin")
@@ -139,21 +142,24 @@ def wipers(m):
 
 
 def skirt(m):
-    """Two folded plates, joined by the low cross bar; glossy dark grey."""
+    """Two folded plates with rounded outer lower corners, smooth front face, joined by the low cross bar."""
     for s in BOTH:
         def x(z):
             return 9.70 - .34 * max(0, z - .5)
-        loop = [(.60, .64), (1.275, .64), (1.275, .30), (1.19, .155), (.49, .155)]
+        r = .13
+        arc = [(1.275 - r + r * cos(t), .155 + r - r * sin(t)) for t in (i * pi / 20 for i in range(11))]
+        loop = [(.60, .64), (1.275, .64)] + arc + [(.49, .155)]
         front = [(x(z), y, s * z) for z, y in loop]
         back = [(q[0] - .02, q[1], q[2]) for q in front]
         m.solid("apron", front, back)
-        # Side return towards the bogie, deeper at the bottom edge.
-        side = [(x(1.275), .64), (8.99, .64), (9.10, .33), (x(1.275), .30)]
+        # Side return towards the bogie, following the rounded lower corner smoothly.
+        side = [(x(1.275), .64), (8.99, .64), (9.10, .285), (x(1.275), .285)]
         m.solid("apron", *[[(u, y, s * z) for u, y in side] for z in (1.255, 1.275)])
-        m.solid("apron", *[[(u, y, s * zz) for u, y, zz in ((x(1.275), .30, 1.275 - d), (9.10, .33, 1.275 - d), (9.13, .17, 1.19 - d), (x(1.19), .155, 1.19 - d))]
-                           for d in (0, .02)])
-        for z, y in ((.72, .57), (1.18, .57), (.68, .24), (1.12, .24)):
-            m.rod("cast", (x(z), y, s * z), (x(z) + .008, y, s * z), .014, 6)
+        for (z0, y0), (z1, y1) in zip(arc, arc[1:]):
+            t0, t1 = (y0 - .155) / r, (y1 - .155) / r
+            bx0, bx1 = 9.13 - .03 * t0, 9.13 - .03 * t1
+            m.solid("apron", *[[(u, y, s * zz) for u, y, zz in ((x(z0), y0, z0 - d), (bx0, y0 + .015, z0 - d), (bx1, y1 + .015, z1 - d), (x(z1), y1, z1 - d))]
+                               for d in (0, .02)])
         # Hangers and dampers visible above the plates.
         m.box("bracket", 9.42, .77, s * .52, .26, .33, .16, .02, 3)
         for i in range(5):
@@ -181,20 +187,27 @@ def coupler(m):
     for s in BOTH:
         m.rod("rubber", (9.46, y - .01, s * .155), (9.66, y - .01, s * .155), .052, 24)
         m.box("bracket", 9.60, y - .02, s * .20, .20, .10, .05, .01)
-    # Tight-lock head: flanged face, cone and pocket.
-    m.box("cast", 9.86, y, 0, .20, .30, .25, .035, 5)
-    face = [(-.155, .185), (.155, .185), (.155, .115), (.125, .085), (.125, -.085), (.155, -.115), (.155, -.185),
-            (-.155, -.185), (-.155, -.115), (-.125, -.085), (-.125, .085), (-.155, .115)]
-    m.solid("rusty", *[[(x, y + b, a) for a, b in face] for x in (9.944, 9.972)])
-    m.lathe("bracket", (9.965, y, .03), (1, 0, 0), [(0, .108), (.012, .104), (.026, .085), (.034, .055)], 40)
-    m.lathe("rubber", (9.9725, y, -.088), (1, 0, 0), [(0, .03), (.001, .03)], 28)
-    m.lathe("rubber", (9.995, y + .005, .03), (1, 0, 0), [(0, .024), (.0045, .02)], 24)
+    # Tight-lock head: grey square cast block, central cone with triangular pocket, rusty upper/lower lugs.
+    m.box("bracket", 9.88, y, 0, .17, .26, .26, .020, 4)
+    m.box("cast", 9.962, y, 0, .016, .22, .22, .008, 3)
+    # Central tapered grey cone with a recessed rounded-triangular interlocking opening.
+    m.lathe("bracket", (9.962, y, .022), (1, 0, 0), [(0, .082), (.016, .076), (.038, .054), (.048, .042)], 32)
+    tri_outer = [(z, v) for z, v in ((.022, .036), (.054, -.024), (-.010, -.024))]
+    tri_inner = [(z, v) for z, v in ((.022, .026), (.044, -.018), (.000, -.018))]
+    m.join("cast", [(10.011, y + v, z) for z, v in tri_outer], [(9.985, y + v, z) for z, v in tri_inner])
+    m.face("frit", [(9.985, y + v, z) for z, v in tri_inner])
+    # Matching left pocket and guide pin.
+    m.lathe("frit", (9.968, y, -.072), (1, 0, 0), [(0, .034), (.003, .034)], 24)
+    m.box("cast", 9.972, y, -.072, .016, .046, .018, .004)
+    # Upper and lower weathered rusty steel lug plates with circular guide sockets.
     for d in BOTH:
-        c = (9.972, y + d * .143, 0)
-        m.lathe("brass", c, (1, 0, 0), [(0, .036), (.006, .036), (.010, .031), (.010, .022), (.004, .020)], 32)
-        m.lathe("rubber", (9.973, c[1], 0), (1, 0, 0), [(0, .02), (.002, .02)], 24)
-        for z in (-.12, .12):
-            m.rod("alloy", (9.972, y + d * .15, z), (9.980, y + d * .15, z), .012, 6)
+        lug = [(-.145, d * .115), (.145, d * .115), (.145, d * .175), (.110, d * .192), (-.110, d * .192), (-.145, d * .175)]
+        if d < 0:
+            lug = lug[::-1]
+        m.solid("rusty", *[[(x, y + b, a) for a, b in lug] for x in (9.935, 9.972)])
+        c = (9.970, y + d * .152, 0)
+        m.lathe("rusty", c, (1, 0, 0), [(0, .032), (.008, .032), (.012, .026), (.012, .018), (.004, .016)], 28)
+        m.lathe("rubber", (9.973, c[1], 0), (1, 0, 0), [(0, .017), (.002, .017)], 24)
     # Two-stage electrical coupler with a curved shutter on each deck.
     b = Batch()
     body = [(z, v) for z, v in outline(.49, .41, .05, 5)]
