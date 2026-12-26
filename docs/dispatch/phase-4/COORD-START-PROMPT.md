@@ -4,7 +4,7 @@
 
 ---
 
-你接任 SENKIRO Phase 4 的总控 P4-Coord。
+你接任 SENKIRO Phase 4 的总控 P4-Coord，管 Claude 线，并负责把 Gemini、Codex 两条线的成果汇合进来（规则见 `docs/dispatch/phase-4/lanes/README.md`）。
 
 **工作位置**：`E:\SENKIRO\worktrees\integration-phase-4`，分支 `integration/phase-4`。面向 Morii 的文字一律用简体中文。
 

@@ -474,23 +474,23 @@ function phaseFourUnits() {
     const done = row.status === 'merged';
     const state = requireFact(states[row.status], 'Unknown Phase 4 status ' + row.id);
     requireFact(!done || entries.length, 'Missing Phase 4 merge ' + row.id);
-    const index = (lanes.get(row.wave) ?? 0) + 1;
+    const index = (lanes.get(row.wave) ?? 0) + (row.track ? 0 : 1);
     lanes.set(row.wave, index);
     const started = done || state === 'running';
-    const crew = [row.executor.split(' ')[0]];
+    const crew = row.executor.split(' + ').map((name) => name.split(' ')[0]);
     const extras = [];
     if (row.brief) extras.push([row.brief, '派单书']);
     if (done) extras.push([row.report, '交接报告']);
     extras.push([phaseFourDir + 'BOARD.md', 'Phase 4 看板']);
     const role = row.id.replace('P4-', '');
-    const unit = phaseUnit('4', [role, row.title, started ? crew : [], 'parallel-' + index, entries, {
-      state, nextCrew: started ? null : crew[0], extras, branch: row.branch, worktree: row.worktree,
+    const unit = phaseUnit('4', [role, row.title, started ? crew : [], row.track ?? 'parallel-' + index, entries, {
+      state, nextCrew: started ? null : crew.at(-1), extras, branch: row.branch, worktree: row.worktree,
       launch: row.launch,
     }]);
     if (done) requireFact(unit.merges.at(-1).parents[1].startsWith(row.head.slice(0, 7)), 'Stale Phase 4 head ' + row.id);
     unit.wave = row.wave;
     unit.owned = row.owned_paths.length ? row.owned_paths.map((path) => '\x60' + path + '\x60') : ['派单时确定'];
-    unit.p4Dispatch = { role, executor: row.executor + ' · ' + (row.effort === 'xhigh' ? 'XHigh' : 'High') };
+    unit.p4Dispatch = { role, lane: { claude: 'Claude', gemini: 'Gemini', codex: 'Codex' }[row.lane], executor: row.executor + ' · ' + (row.effort === 'xhigh' ? 'XHigh' : 'High') };
     if (row.depends_on.length) unit.decisions.push({ text: '前置：' + row.depends_on.join('、'), path: phaseFourBoard });
     if (row.note) unit.decisions.push({ text: row.note, path: phaseFourBoard });
     return unit;

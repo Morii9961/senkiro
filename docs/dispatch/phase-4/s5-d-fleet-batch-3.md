@@ -1,12 +1,14 @@
-# 派单书 · P4-S5-D 剩余 20 款全日本主力车系批产（D1 / D2 / D3 三路零冲突并行）
+# 派单书 · P4-S5-D 十七款车系批产（D1 / D2 / D3 三路并行）
 
-为了在严格保证零冲突、1:1 实拍精度与 GPU/RAM 安全的前提下高效完成全部剩余 20 款车系（+ 阪急 9300 `2359` PRiVACE 车厢），本单拆分为三路独立零冲突子单：
+> **2026-12-26 修订**：本单归 Gemini 主控，见[三主控并行规则](lanes/README.md)。E5/H5、近铁 80000、小田急 70000 移交 Codex（[派单书](s5-e-codex-heavy.md)），因此由 20 款减为 17 款；近铁 80000 的席位数据订正仍归 D2。施工分支从 `integration/phase-4-gemini` 切出，由 Gemini 主控复核后合入本线。
+
+本单拆成三路，各写各的目录，互不冲突：
 
 | 子单号 | 负责车系（含目录） | 模型 | 报告 |
 |---|---|---|---|
 | **P4-S5-D1**（Tier 1 都市主力 · 7 款） | `jr-west-323` (`323/`)、`yokohama-y500` (`y500/`)、`jr-east-e233-3000` (`e233-3000/`)、`jr-central-315` (`315/`)、`tokyo-metro-17000` (`metro-17000/`)、`tokyo-metro-18000` (`metro-18000/`)、`tokyu-2020` (`tokyu-2020/`) | Gemini 4 Neon · High | `docs/dispatch/reports/p4-fleet-batch-3-d1.md` |
-| **P4-S5-D2**（Tier 2 关西/中京/小田急名车 · 7 款 + PRiVACE） | `hankyu-2300` (`hankyu-2300/`，含阪急 9300 `2359` PRiVACE 4 号车)、`keihan-8000` (`keihan-8000/`)、`kintetsu-80000` (`kintetsu-80000/`，顺带修正 `packages/rolling-stock/src/seat-layout/data/kintetsu-80000.ts` 缺 `サ80300` 41 席)、`hanshin-1000` (`hanshin-1000/`，双涂装默认朱红 Re Vermilion)、`jr-west-281` (`jr-west-281/`)、`meitetsu-2000` (`meitetsu-2000/`)、`odakyu-70000` (`odakyu-70000/`) | Gemini 4 Neon · High | `docs/dispatch/reports/p4-fleet-batch-3-d2.md` |
-| **P4-S5-D3**（新干线/特急/地铁/北海道 · 6 款） | `jr-east-e5-h5` (`e5-h5/`)、`jr-east-e353` (`e353/`)、`osaka-metro-400` (`osaka-metro-400/`)、`tokyo-metro-2000` (`metro-2000/`)、`jr-hokkaido-733-3000` (`733-3000/`)、`hakodate-9600` (`hakodate-9600/`) | Gemini 4 Neon · High | `docs/dispatch/reports/p4-fleet-batch-3-d3.md` |
+| **P4-S5-D2**（Tier 2 关西与中京 · 5 款 + PRiVACE） | `hankyu-2300` (`hankyu-2300/`；另在 `hankyu-9300/` 补 PRiVACE 4 号车 `2359`)、`keihan-8000` (`keihan-8000/`)、`hanshin-1000` (`hanshin-1000/`，双涂装默认朱红 Re Vermilion)、`jr-west-281` (`jr-west-281/`)、`meitetsu-2000` (`meitetsu-2000/`)；只改数据：`packages/rolling-stock/src/seat-layout/data/kintetsu-80000.ts` 补 `サ80300` 41 席 | Gemini 4 Neon · High | `docs/dispatch/reports/p4-fleet-batch-3-d2.md` |
+| **P4-S5-D3**（特急/地铁/北海道 · 5 款） | `jr-east-e353` (`e353/`)、`osaka-metro-400` (`osaka-metro-400/`)、`tokyo-metro-2000` (`metro-2000/`)、`jr-hokkaido-733-3000` (`733-3000/`)、`hakodate-9600` (`hakodate-9600/`) | Gemini 4 Neon · High | `docs/dispatch/reports/p4-fleet-batch-3-d3.md` |
 
 ---
 
@@ -28,10 +30,10 @@
 2. **清单分文件或末尾追加**：为防止 `src/manifests/p4-fleet.ts` 冲突，各子单在 `packages/rail-3d-assets/src/manifests/` 下新建独立子清单文件（`p4-fleet-d1.ts` / `p4-fleet-d2.ts` / `p4-fleet-d3.ts`），并在 `p4-fleet.ts` 汇总导入（合并时主控一键合并导出行）。
 3. **写实质感标准（README §7.1）**：
    - 不锈钢车（`323`、`y500`、`e233-3000`、`315`、`metro-17000/18000`、`tokyu-2020`、`hanshin-1000` 不锈钢体、`733-3000`）：2048² 拉丝 + 喷砂不锈钢，**不加清漆**。
-   - 涂装/金属漆车（`hankyu-2300`、`keihan-8000`、`kintetsu-80000`、`jr-west-281`、`meitetsu-2000`、`odakyu-70000`、`e5-h5`、`e353`、`osaka-metro-400`、`metro-2000`、`hakodate-9600`）：导出 `KHR_materials_clearcoat`（`0.85–1.0`，`clearcoatRoughness 0.05–0.10`）。
+   - 涂装/金属漆车（`hankyu-2300`、`keihan-8000`、`jr-west-281`、`meitetsu-2000`、`e353`、`osaka-metro-400`、`metro-2000`、`hakodate-9600`）：导出 `KHR_materials_clearcoat`（`0.85–1.0`，`clearcoatRoughness 0.05–0.10`）。
    - **严禁商业商标、社章、JR 标、列车徽标**；禁止抄袭 `e235-000` 旧灯组；查不到的驾驶室（`jr-west-281`、`733-3000`、`hakodate-9600`）按 `fleet-d-gaps.md` **不做驾驶室**并在报告诚实注明！
    - 阪神 1000 系做橙色与朱红（Re Vermilion）双涂装可切，**默认朱红**。
-   - 近铁 80000 系（D2）同步修复 `packages/rolling-stock/src/seat-layout/data/kintetsu-80000.ts` 补齐 `サ80300`（41 席）并跑通 `@senkiro/rolling-stock test`。
+   - 近铁 80000 系（D2，只改席位数据，不建模）修复 `packages/rolling-stock/src/seat-layout/data/kintetsu-80000.ts` 补齐 `サ80300`（41 席）并跑通 `@senkiro/rolling-stock test`。
 4. **仓外封包与渲染锁**：
    - GLB 全部导出（Draco L8/Q16）至 `E:\Workteree\SENKIRO-packs\p4-fleet\<series>\2026.12.26-1\` + `pack-index.json`，**绝不将 `.glb` 提交进 Git**。
    - 每次调用 Blender 渲染前必须获取目录锁 `New-Item -ItemType Directory E:\Workteree\.blender-render.lock`（被占用则轮询等待，切勿删别人的锁！），并核验 `FreeVirtualMemory >= 6.5 GB`，每款渲完立即释放锁！

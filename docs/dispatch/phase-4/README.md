@@ -2,7 +2,7 @@
 
 | 项目 | 内容 |
 |---|---|
-| 主控 | **P4-Coord**，Claude Opus 5.6 · XHigh，Claude 完全自托管编排 |
+| 主控 | **P4-Coord**，Claude Opus 5.6 · XHigh，兼总汇合。2026-12-26 起与 Gemini、Codex 三主控并行，见[并行规则](lanes/README.md) |
 | 集成线 | `integration/phase-4`，工作树 `E:\SENKIRO\worktrees\integration-phase-4` |
 | 分叉基线 | `38ba910`（自 `integration/phase-3.5-3d`，含 Phase 3.5 Round 2、3D V3 Wave 0/1 与 R2 车模标杆） |
 | 上位规范 | [总规划 Phase 4](../../plan-v1.0.md) · [主控交接总纲](COORD-HANDOFF.md) · [交接总规程](../HANDOFF_PROTOCOL.md) |
@@ -35,20 +35,28 @@
 | W2 | [P4-S5-C](s5-c-fleet-batch-1.md) | E233-0 与阪急 9300：不锈钢通勤车与涂装车两类标杆 | Opus 5.6 · XHigh | S5-A、W0-R1 |
 | W2 | [P4-S4](s4-pass-profile-ui.md) | 通票地图、回本工作台、账户同步界面，行李与通票优先路线 | Opus 5.6 · High | S2、S3 |
 | W3 | [P4-S6-B1](s6-b1-city-tiles.md) | 城市编译器加固，京都、横滨、名古屋、难波、梅田、札幌六城走廊瓦片 | Opus 5.6 · High | S6-C、3D V3 合流 |
-| W3 | P4-S6-B | 重点城市实景接入：瓦片、地下站台、列车与案内板 | Opus 5.6 · High | S6-B1、S6-E、S7 |
+| W3 | [P4-S6-B](s6-b-city-tiles.md) | 重点城市实景接入：瓦片、地下站台、列车与案内板 | M1 Gemini 4 Neon，其后 Opus 5.6 · XHigh | S6-B1、S6-E、S7 |
 | W3 | [P4-S6-F](s6-f-hubs-wiring.md) | 横滨、名古屋、札幌、难波、三宫、东京、博多、品川、池袋、涩谷接入网页，站内 3D 与实景站台互跳 | Opus 5.6 · High | S6-A、D1–D3、G1–G4、3D V3 合流 |
 | W3 | [P4-S6-E](s6-e-underground-platform.md) | 日本地下站台通用高精套件 | Opus 5.6 · High | S5-A、3D V3 合流 |
-| W3 | [P4-S5-C2](s5-c2-c3-fleet-batch-2.md) | N700S | Opus 5.6 · XHigh | S5-C、S5-A-R1、W0-R4 首次合入 |
+| W3 | [P4-S5-C2](s5-e-codex-heavy.md) | N700S | Codex GPT-6.3 Astra · XHigh | S5-C、S5-A-R1、W0-R4 首次合入 |
 | W3 | [P4-S5-C3](s5-c2-c3-fleet-batch-2.md) | 225 系 100 番台、E259 | Opus 5.6 · High | S5-C、S5-A-R1、W0-R4 首次合入 |
 | W3 | [P4-S7](s7-station-systems.md) | 各社风格的三段式站台案内板与动态设施 | Opus 5.6 · High | 3D V3 合流 |
 | W4 | [P4-S6-G1](s6-g-hubs.md) | 博多站内 3D | Opus 5.6 · High | S6-D1、W0-R6 |
 | W4 | [P4-S6-G2](s6-g-hubs.md) | 品川站内 3D | Opus 5.6 · High | S6-D1、W0-R6 |
 | W4 | [P4-S6-G3](s6-g-hubs.md) | 池袋站内 3D | Opus 5.6 · High | S6-D1、W0-R6 |
 | W4 | [P4-S6-G4](s6-g-hubs.md) | 涩谷站内 3D | Opus 5.6 · XHigh | S6-D1、W0-R6 |
-| W4 | P4-S5-D | 剩余车系批产（含 C-Tier 1 需要的 323 系与 Y500 系） | Opus 5.6 · High | S5-C2、S5-C3、W0-R4、W0-R5 |
-| W4 | P4-EXIT | 全国制霸统计、全栈联调与 Exit Gate 4 | Opus 5.6 · XHigh | 其余全部 |
+| W4 | P4-W0-R7 | 二十款车的照片与参数缺口（[资料](research/fleet-d-gaps.md)） | Gemini Helium · High | W0-R4、W0-R5 |
+| W4 | [P4-FIX1](fix1-station-close.md) | 站内 3D 关闭按钮被遮挡、字体缺字 | Opus 5.6 · High | S6-F、S7 |
+| W4 | P4-S6-H | 神户与函馆城市包（没有 PLATEAU） | Opus 5.6 · High | S6-B |
+| W5 | [P4-S5-D1](s5-d-fleet-batch-3.md) | 323、Y500、E233-3000、315、17000、18000、东急 2020 | Gemini 4 Neon · High | W0-R7 |
+| W5 | [P4-S5-D2](s5-d-fleet-batch-3.md) | 阪急 2300、京阪 8000、阪神 1000、281、名铁 2000 | Gemini 4 Neon · High | W0-R7 |
+| W5 | [P4-S5-D3](s5-d-fleet-batch-3.md) | E353、大阪地铁 400、丸之内 2000、733-3000、函馆 9600 | Gemini 4 Neon · High | W0-R7 |
+| W5 | [P4-S5-E1](s5-e-codex-heavy.md) | E5 与 H5 | Codex GPT-6.3 Astra · XHigh | S5-C2 的车头 |
+| W5 | [P4-S5-E2](s5-e-codex-heavy.md) | 近铁 80000 与小田急 70000 | Codex GPT-6.3 Astra · XHigh | W0-R7 |
+| W5 | [P4-S5-E3](s5-e-codex-heavy.md) | 通勤车转向架与车底设备部件 | Codex GPT-6.3 Astra · High | S5-A-R1 |
+| W5 | P4-EXIT | 全国制霸统计、全栈联调与 Exit Gate 4 | Opus 5.6 · XHigh | 其余全部 |
 
-**并发不设上限**（Morii，2026-12-22）。前置已满足的单立即开工；没有派单书链接的单，由主控在前置落定后补写。
+**并发不设上限**（Morii，2026-12-22）；三主控共用一台机器，实际并发按[并行规则](lanes/README.md) §5 的内存与显卡约束。前置已满足的单立即开工；没有派单书链接的单，由主控在前置落定后补写。
 
 ## 2. 2026-12-22 开工决定
 
@@ -200,6 +208,15 @@
 | P4-S6-B1 札幌、难波、梅田三城（其余三城待续） | `cb4a158` | `04094cc` | 施工会话 |
 | P4-S6-F 统一路线规则与枢纽列表（M2 与部分 M3） | `a7a749c` | `b2a0ea0` | 施工会话 |
 | P4-W0-R4 第四批（其余九款灯组与屏面比例，全单完工） | `c26eb75` | `7ca3067` | 施工会话 |
+| P4-S6-F 共用站台标注与报告 | `9c21b15` | `10283e7` | Gemini 主控 |
+| 3D 线 V3-W4（第二次合流） | `bfdcecd` | `0be377a` | Gemini 主控 |
+| P4-S6-B1 京都、横滨、名古屋（全单完工） | `5d62ad8` | `0663785` | Gemini 主控 |
+| P4-S7 其余案内板、站名标、导视牌与动态设施（全单完工） | `e08b5e0` | `8ca81b7` | Gemini 主控 |
+| P4-S6-F 十三座枢纽通用互跳（全单完工） | `19e7b62` | `a755b0f` | Gemini 主控 |
+| P4-S5-C E233-0 与阪急 9300 返工（全单完工） | `481d198` | `13e8322` | Gemini 主控 |
+| P4-S6-E 地下站台套件（全单完工） | `dc46c00` | `d317dd5` | Gemini 主控 |
+| P4-W0-R7 二十款车缺口资料 | `fb78e20` | `95611ac` | Gemini 主控 |
+| P4-S5-A-R1 E235-1000 外观 20 项 | `f5dcd3f` | `a5ed8ee` | Claude 主控 |
 
 后三单由主控在 `7365498` 上复核（2026-12-23 04:41）：28 个提交署名逐笔合规，没有瓦片、模型或图片进 Git；Biome 退出 0（1,307 个文件）；`turbo run typecheck test build` 退出 0，81 个任务全部取自施工会话刚跑完的缓存，共 2,752 条测试通过、22 条跳过；设了 `SENKIRO_PACKS_DIR` 的车模包测试实跑 14 条全过；网页入口包 602.42 kB，没有变大。
 
@@ -264,6 +281,16 @@ P4-S6-B1 三城与 P4-S6-F 第二批由主控在 `b2a0ea0` 上复核（2026-12-2
 
 P4-W0-R4 第四批由主控在 `7ca3067` 上复核（2026-12-25 08:00）：两笔 Sonnet 提交署名合规，只改资料与报告；新增的 17 个 Commons 文件用接口核对，全部存在。十二款车都有灯组排布，仍缺的照片列在报告 §6。
 
+**Gemini 接力期间的合入**（2026-12-25 23:17 至 12-26 11:54，Claude 周额度用尽时由 Gemini 主控接管）由 Claude 主控在 `f3d10f4` 上统一复核（2026-12-26 13:20）：
+
+- 实做提交都是单独一行 Gemini 署名；`4ebb97b` 是同步合并却带了署名，已推送，不改写。各单里 12-25 12:45 之前由 Claude 写好、还没提交的改动，也随 Gemini 的提交一起入库。
+- `pnpm check`、`pnpm build` 退出 0，全仓单元测试 55 个任务全过，入口首包 193.2 kB gzip。
+- `rail-3d-assets` 带资源包单独跑 169 条全过；经 `turbo` 跑时读不到 `SENKIRO_PACKS_DIR`，有 27 条是跳过的。
+- **Chromium 全量 183 条：172 过，4 跳过，7 条失败**。6 条是站内 3D 默认全屏后「收起指引」盖住「关闭」按钮，1 条是字体缺「ぱ」。两件都交 P4-FIX1。
+- E235-1000 外观 20 项（`a5ed8ee`）：五件 GLB 的大小与 SHA-256 和清单一致，带资源包 169 条全过；看过六张审片图，转向架与车底仍与实车不符，按计划另立 P4-S5-E3。
+- 没有合入、只以 Gemini 署名保存的半成品：N700S `974c6d3`、225 系与 E259 `658ea71`、地下站台运行时 `95061a0`。现状写在对应派单书里。
+- 未跑：Firefox 与 WebKit、真机帧率与显存、六城瓦片的浏览器加载。
+
 以下均在 `d59355d` 上实跑：
 
 - `biome check --error-on-warnings .`：退出 0，1,178 个文件。
@@ -311,7 +338,9 @@ P4-W0-R4 第四批由主控在 `7ca3067` 上复核（2026-12-25 08:00）：两�
 33. **车模（S5-C E233-0）**：实车前照灯是 4 列 × 4 行的 LED 灯组，只亮 8 颗，且编成之间有两种点亮方式（T1、T40、T71 亮上两行，T4 亮中间两列）；已合入的模型只有两行 8 颗。返工中，合入前不拿它的正面图做终审。
 34. **车模（S5-C 阪急 9300）**：模型是原始座席编成；9304F 的 4 号车后来换成 PRiVACE 车 2359，原始座席编成 2025-08-29 起已退出营业。要与现状一致，需补一件 PRiVACE 车，放进 P4-S5-D。编组时阪急 8 号车用 `lead-rear` 并掉头；运行时要能替换车号贴图，交 P4-S6-B。
 35. **车模的余下不符（2026-12-25）**：E235-1000 侧面外框实车是圆角，模型是直角，P4-S5-A 已清点：看得出来的 22 项里，外观 20 项这次改（公共部件加可选参数，先单独合入），转向架造型与车底设备 2 项另立一单；只差几毫米的 6 项写进报告。对照表在 `E:\Workteree\SENKIRO-evidence\2026-12-25\p4-fleet-e235-1000-exterior\对照表.md`。阪急 9300 侧面屏的尺寸（3.5:1）与点数（3:1）不合，由 P4-S5-C 对照实拍查。
-36. **网页测试进程偶发崩溃**：`apps/web` 的 `assets-plugin.test.ts` 所在子进程两次以 3221226505（`0xC0000409`）退出，一次在 `031651f`（P4-S5-A），一次在 `7ca3067`（P4-W0-R4），重跑都通过，原因未查。交 P4-S6-F 查：先看是不是内存不足或原生模块中止，不要用重试掩盖。
+36. **网页测试进程偶发崩溃（P4-S6-F 已处理）**：Windows 加 Node 24 时，V8 的 Maglev 编译器会让测试子进程以 `0xC0000409` 退出，已在测试配置里规避（`19e7b62`）。再出现就重新打开本条。
+37. **站内 3D 关闭按钮被遮挡、字体缺「ぱ」**：见 [P4-FIX1](fix1-station-close.md)。
+38. **GLB 用例默认跳过**：根目录 `pnpm test` 不会把 `SENKIRO_PACKS_DIR` 传给测试，跳过的用例不能算通过。由 P4-EXIT 定要不要写进 `turbo.json`。
 
 ## 7. 写实质感标准
 
@@ -341,11 +370,10 @@ P4-W0-R4 第四批由主控在 `7ca3067` 上复核（2026-12-25 08:00）：两�
 - LED 含红绿方向箭头、琥珀色时刻、彩色反白种别、行先与编成数。
 - 结构与点阵着色器由 V3-W3 完成；P4-S7 只做各运营者的版式与配色，不另起一套。
 
-### 7.3.1 V3-W4 第二次合流（待做）
+### 7.3.1 V3-W4 第二次合流（已完成）
 
-3D 线在 V3-W3 之后又派两单（`4b387db`，2026-12-24）：W4-S1 重做 E235-000 灯组，W4-S2 重做站台连续扫掠、反射去鬼影、JR 东日本站名牌与导视、ATOS 用语、楼梯提示与默认全屏。两单合入 `integration/phase-3.5-3d` 后再整体合流一次；此前只读同步规范文档（取自 `5fdfa462`）。
+3D 线的 W4-S1（E235-000 灯组）与 W4-S2（站台连续扫掠、反射、JR 东日本站名牌与导视、ATOS 用语、默认全屏）于 2026-12-25 封板（`bfdcecd`，9/9），以 `0be377a` 合入。JR 东日本版式已迁入 P4-S7 的版式引擎，通用跳转由 P4-S6-F 接好。余下一件：`p4-fleet/e235-000/` 这份回归样本的灯组还是旧版，由 P4-S5-C3 顺带同步。
 
-W4-S2 占用 `world-3d-renderer`、`world-3d-runtime`、`station-3d` 与 `apps/web` 的 `app`、`features/rail-3d`、`modules/rail-3d`、`tests`。合流前 P4 各单不改这些路径里的现有文件，S6-F 按契约改 `station-3d` 的寻路与平面图除外。合流后主控依次通知 S7（搬迁 JR 东日本）、S6-F（通用跳转）、S6-E（核对扫掠接口），并把 `p4-fleet/e235-000/` 这份回归样本的灯组同步成新版。
 
 ### 7.4 归 3D 线的部分
 
@@ -387,22 +415,18 @@ W4-S2 占用 `world-3d-renderer`、`world-3d-runtime`、`station-3d` 与 `apps/w
 | 城市瓦片（P4-S6-B） | C-Tier 1 走廊全线编译；C-Tier 2 只编枢纽周边 1–2 km |
 | 站内 3D 与实景 | 默认显示全部楼层，选中站台可跳到实景站台；接口由 V3-W3 定，P4-S6-F 接线 |
 
-## 8. 接手要点（2026-12-23）
+## 8. 接手要点（2026-12-26）
 
 供换主控时使用，启动提示词见 [COORD-START-PROMPT.md](COORD-START-PROMPT.md)。单元状态以 `board.json` 为准。
 
-截至 2026-12-25 08:00：33 单里已合入 23 单，7 单施工中，另有 P4-S5-A 清点 E235-1000 余下不符（04:34 因关机全部停过一次，早上已恢复）；E235-1000 外观通过，方向幕返修也已由 Morii 通过。Morii 已用重置卡，周额度从零开始。3D 线 V3 七张工单全部封板并已合流；`main` 的最终合并由 Morii 看过 3D 线预览后决定。
-
-P4-S4 原定等 3D 合流。核对后，3D 线的写区不含通票、账户与路线页面，所以提前开工，写区限制见派单书 §4。
-
-**正在施工**：P4-S5-C（E233-0 灯组返工）、P4-S5-C2（N700S）、P4-S5-C3（225 系与 E259）、P4-S6-B1、P4-S6-E、P4-S6-F、P4-S7；P4-S5-A 清点 E235-1000 余下不符。会话编号见 `board.json`。
+截至 2026-12-26 13:30：41 单里已合入 29 单。Gemini 在 12-25 夜间接管，合入了五单余下的部分与 P4-W0-R7，E235-1000 由 Claude 主控代为合入，全部统一复核过；3D 线 V3 九张工单全部封板并合流。Morii 定了三主控并行：Claude、Gemini、Codex 各管一条集成分支，由 Claude 汇合，规则见 [lanes/README.md](lanes/README.md)。
 
 **下一步**
 
-| 单号 | 条件 | 派单书 |
+| 主控 | 单号 | 状态 |
 |---|---|---|
-| P4-S6-B | S6-B1、S6-E、S7 与 V3-W4 合入 | 未写；站台底座、站名牌与导视按 §7.2、§7.5 |
-
-3D V3 已合流，见 §5；V3-W4 的第二次合流见 §7.3.1。
+| Claude | P4-FIX1 → P4-S6-B、P4-S5-C3 → P4-S6-H → P4-EXIT | 前三单可以同时开；S6-H 的派单书未写 |
+| Gemini | P4-S5-D1、D2、D3 | 派单书已修订；提示词见 [lanes/gemini](lanes/gemini/START-PROMPT.md) |
+| Codex | P4-S5-C2、P4-S5-E3 → P4-S5-E1、P4-S5-E2 | 提示词见 [lanes/codex](lanes/codex/START-PROMPT.md)；12-27 收工时在 `STATUS.md` 汇报 |
 
 **等 Morii 决定**：是否注册 ODPT 与 G 空間情報センター 账号；是否安装 Docker 以验收同步后端。
