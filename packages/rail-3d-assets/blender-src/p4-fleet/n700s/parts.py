@@ -4,26 +4,28 @@ Registers Shinkansen bogie (TDT207X/TTR7005X) and low-noise pantograph (+ acoust
 without modifying any file in common/. Builds aerodynamic lower body skirts with bogie cutouts,
 full-wrap outer inter-car gangway fairings (全周ホロ), Dual Supreme Wing nose, and driving cab.
 """
-import bogies
+from high_speed_bogie import high_speed_bogie
 import kit
 import nose
 import panto
 import roof
 import underframe
-from kit import BOTH, SIDES, Batch, rounded
+from kit import BOTH, Batch
 
 # Register N700S bogie and pantograph dynamically so common/ stays 100% untouched.
-underframe.BOGIES["shinkansen"] = bogies.bogie_shinkansen
+underframe.BOGIES["shinkansen"] = high_speed_bogie
 roof.PANTO["shinkansen"] = panto.panto_shinkansen
 
 
 def skirt_section_split():
-    """Curved lower aerodynamic body-mount skirt split cleanly at V_APRON (Y = 0.780 m) to match nose.py."""
-    # Upper white curve from v=0.78 (Y=1.240) to v=0.85 (Y=0.780)
-    white_pts = [(y, z) for z, y in (nose.body_profile_pt(0.78 + (nose.V_APRON - 0.78) * k / 5.0) for k in range(6))]
-    # Lower grey fairing curve from v=0.85 (Y=0.780) down to v=0.94 (Y=0.420)
-    grey_pts = [(y, z) for z, y in (nose.body_profile_pt(nose.V_APRON + (0.94 - nose.V_APRON) * k / 6.0) for k in range(7))]
-    return white_pts, grey_pts
+    surface = nose.shell(5.4, 13.675)
+
+    def edge(i):
+        p = surface.point(0,i)
+        return p.y, p.z
+
+    return ([(1.24, 1.68), edge(11.4), edge(12)],
+            [edge(12 + k / 5) for k in range(11)])
 
 
 def add_aero_skirts(m, car):
@@ -69,10 +71,12 @@ def add_aero_skirts(m, car):
                     sx = x0 + (x1 - x0) * i / n_pan
                     m.box("seam", sx, 0.60, s * 1.590, 0.008, 0.34, 0.015)
             else:
-                # Dark rubber bogie-skirt trim lip along the arch edge at Y = y_apron (~0.78 m)
+                lip = [(x0 + (x1-x0)*k/32, .545 + .15*abs(k/16-1)**12, s*(z_apron-.045)) for k in range(33)]
+                m.strip("skirt_grey", [(x,y_apron,s*z_apron) for x,_,_ in lip], lip)
+                # Dark rubber bogie-skirt trim lip along the arch edge at Y = y_apron (~0.96 m)
                 m.box("rubber", (x0 + x1) / 2.0, y_apron, s * (z_apron - 0.004), x1 - x0, 0.022, 0.028, 0.006)
         b0, b1 = bog_centers[0] + cut_half, bog_centers[1] - cut_half
-        if b1 > b0 + 0.5:
+        if s > 0 and b1 > b0 + 0.5:
             m.box("skirt_grey", (b0 + b1) / 2.0, 0.43, 0.0, b1 - b0, 0.06, 2.86, 0.02)
 
 
@@ -106,7 +110,8 @@ def build_full_wrap_gangway(car):
     """
     is_lead = bool(car.get("nose"))
     ends = [(-1, car["body"]["rear"])] if is_lead else [(-1, car["body"]["rear"]), (1, car["body"]["front"])]
-    ring_half = [nose.body_profile_pt(j / 24.0) for j in range(25)]
+    surface = nose.shell(5.4, 13.675)
+    ring_half = [(p.z,p.y) for p in (surface.point(0, j / 4) for j in range(69))]
     # Full closed loop from top -> +Z -> bottom -> -Z -> top
     full_loop = [(y, z) for z, y in ring_half] + [(y, -z) for z, y in ring_half[-2:0:-1]]
 
@@ -139,6 +144,6 @@ def build(car):
         build_full_wrap_gangway(car)
         if car.get("nose"):
             n = car["nose"]
-            wing = nose.DualSupremeWing(x_base=car["body"]["front"], x_tip=n["tipX"], bogie_x=car["bogies"]["centers"][1])
+            wing = nose.shell(car["body"]["front"], n["tipX"])
             nose.build_nose_shell(wing, car)
             nose.build_cab(wing, car)

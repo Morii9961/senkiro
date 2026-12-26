@@ -1,0 +1,39 @@
+# P4-S5-C2 · N700S J27 交接报告
+
+- 施工分支 `cx/p4-n700s`，基点 `7f6e920`（继承 `974c6d3`，已合 `f9ee2d5`）。本报告随实做提交，精确 HEAD 由交接消息给出。Codex。
+- 状态 IN_PROGRESS，实拍观察日 2026-12-26。证据根目录 `E:\Workteree\SENKIRO-evidence\2026-12-26\P4-S5-C2\`。GLB 暂存 `E:\Workteree\SENKIRO-packs\.P4-S5-C2\`。
+
+## 1. 写区
+
+本次相对基点仅涉及 `packages/rail-3d-assets/blender-src/p4-fleet/` 下的 `n700s/`、`common/section_loft.py`、`common/high_speed_bogie.py` 及本报告。新模块名已查其他线。继承的测试差异由主控处理。未编辑冻结文件。
+
+## 2. 里程碑
+
+M1 改用双向三次 B 样条。横截面 18 个控制点，纵向 13 站。鼻端最后两个控制截面同 X，切向转向横向。棱线由肩部控制点间距和高度塑出。玻璃与周围漆面在同一组曲面参数处切分，法线取曲面偏导，分件线沿曲面走。白漆、蓝漆清漆系数 0.94，粗糙度 0.055，按反光观感估计。无社章、列车徽标或公司标志。
+
+### 实拍依据和尺度
+
+照片仅供目视，版权均归原作者。采用 JR 东海 0 番台 J27，16 辆、11 号车六处轮椅位。其他编成照片仅作同型细节交叉比对，未知处不视为 J27 直接证据。
+
+- [J27 编成及检修照片](https://2nd-train.net/formations/data/id/8813/)（2nd-train，N7XKRS，2026-05-25 检修出场，原作者保留权利，`J27-0.jpg`），[在籍记录](https://4gousya.net/line/tec/3304.php?f=J27)和[逐车车号](https://raillab.jp/series/5060/carsets/yard/ooi-tokyokoban)只取事实。J27 头灯亮，左右肩各一尖叶形罩，宽端横排两个圆灯。前脸无行先屏。
+- [东京 22 前照](https://commons.wikimedia.org/wiki/File:Shinkansen_platform_at_Tokyo_Station_22.jpg)与[东京 30 尾灯](https://commons.wikimedia.org/wiki/File:Shinkansen_platform_at_Tokyo_Station_30.jpg)，Syced，CC0，2022-01-16，编成 null。两单元同罩，白色略暖，尾灯红。[Impress 出厂报道](https://travel.watch.impress.co.jp/docs/news/1237392.html) 015、016，J1，媒体版权，仅观察，每个单元为六颗白灯环绕一颗中央红灯。J27 逐颗点亮及尾灯实拍未核实。
+- [J35 品川](https://commons.wikimedia.org/wiki/File:N700S_J35_leaving_Shinagawa_(20230801164218).jpg)，N509FZ，CC BY-SA 4.0，2023-08-01。按 [日本车辆](https://www.n-sharyo.co.jp/business/tetsudo/pages/jrcn700s.htm) 与 [JR 东海](https://railway.jr-central.co.jp/train/shinkansen/n700s/) 先头 27.35 m、中间 25 m、宽 3.36 m、高 3.6 m 取尺度，厂家资料只取事实。1280 宽照片中鼻尖 x≈65，风挡中心 x≈1214，投影约 42 px/m。前窗前缘 x≈232，灯中心 x≈133，乘务门中心 x≈430，故距鼻尖约 4.0、1.62、8.69 m。乘务门前约 0.4 m 取车头拼接处，即鼻段约 8.3 m，模型 8.275 m。座舱玻璃前缘约 5.2 m，较照片向后约 1.2 m，俯斜透视及中心和侧面视差未校正。台车中心距原始值 null。图上前后悬按裙罩开口及相邻窗距估约 6.3、3.7 m，先头车 27.35 − 6.275 − 3.7 = 17.375 m，中间车两端均按 3.7 m 推算 17.6 m，轨旁遮挡下无法逐轴核实。
+- [J30](https://commons.wikimedia.org/wiki/File:JR_Series-N700S-J30_Nozomi-4.jpg)，MaedaAkihiko，CC BY-SA 4.0，2022-09-29，核对蓝带分叉、乘务门及台车遮蔽。[J2 高机位](https://commons.wikimedia.org/wiki/File:Series-N700S-J2.jpg)，MaedaAkihiko，CC BY-SA 4.0，核对车顶及鼻部俯斜轮廓。[マイナビ](https://news.mynavi.jp/article/20180310-n700s/) 065、014、073 为 2018-03-10 确认试验车，仅作正面和驾驶台、台车对照，版权归媒体。J27 正交俯视图、量产驾驶室和条纹实拍均未核实。
+
+### E1 复用
+
+`from section_loft import Loft`，传入升序 `[(x, [(z, y), ...]), ...]`，各截面点数相同。起始两行同轮廓，末端两行同 X，最后一行收于中心。用 `skin((batch, material), [(u0, u1, limits, finish), ...])`，其中 `limits(u)` 返回自冠向底的 v 区间，finish 是另一批次与材质或 None 开孔。不同区间不可重叠。用 `emit(batch, name)` 输出曲面，用 `seam` 在单独批次画缝。全部在 `kit.plain()` 内。高速台车在车型 parts 导入 `from high_speed_bogie import high_speed_bogie` 后注册 `underframe.BOGIES["shinkansen"] = high_speed_bogie`。显式给 centers、wheelbase、wheel、gauge、frameZ、motors、wheelMaterial 及 bogie、bogie_light 材质，轴距、轮径与中心距按本车来源重填。
+
+## 3. 验证记录
+
+- `pnpm install --frozen-lockfile --prefer-offline --ignore-scripts` 退出 0。车型 art.ps1 退出 0。
+- 资产包目录直接 `npx vitest run --maxWorkers=2`，已设 SENKIRO_PACKS_DIR，初次退出 0，13 文件 174 项。此时尚未登记 N700S。纯 Python 截面计算退出 0，仅检查坐标与区间。
+- 内存不足时锁脚本退出 74，未启动 Blender，释放自有锁。
+
+## 4. 契约
+
+无需扩宽原测试边界。默认 rear 取族内最小值 −13.675，1 号车显式值相同，中间车使用 −12.5。
+
+## 5. 来源与诚实检查
+
+实拍未入库，未引入凭证。外观终审待 Morii。照片无法确定的尺寸均为建模估计。

@@ -50,12 +50,18 @@
       "url": "https://commons.wikimedia.org/wiki/File:Series-N700S_743-27_Inside.jpg",
       "license": "CC BY-SA 4.0, observation only",
       "accessed": "2026-12-25"
+    },
+    {
+      "title": "2nd-train, J27 formation and head-on photographs after inspection (N7XKRS, 2026-05-25)",
+      "url": "https://2nd-train.net/formations/data/id/8813/",
+      "license": "facts and visual reference only",
+      "accessed": "2026-12-26"
     }
   ],
   "estimated": [
     "Bogie center distance (17.60 m on 25.00 m mid cars = [-8.80, +8.80]; 17.375 m on 27.35 m lead cars = [-9.975, +7.400]): derived from N700S_J35_leaving_Shinagawa side elevation scaled by the known 1,023 mm lead-car window pitch (40.93 px/m) and 27.35 m body length -> rear overhang 3.70 m, front overhang 6.275 m (+/- 0.25 m); N700's 17.50 m was NOT substituted.",
-    "Floor height 1.30 m, door width 0.78 m (standard) / 1.00 m (Car 11 accessible), door height 1.92 m, blue stripe heights (upper Y=1.80..2.04 m, lower Y=1.64..1.74 m), and side LED bezel (0.81x0.24 m at Y=3.07 m): measured on square-on SN-Nagoya-station-platform-008.jpg scaled by 3.60 m height minus 1.30 m floor (178.7 px/m).",
-    "Dual Supreme Wing nose sculpting (8.275 m loft from X=5.40 to X=13.675, wing ridge elevation, cab canopy, pointed-leaf headlight pods, and blue swoosh curve): reconstructed from J1, J2, J35, and Tokyo 22/30 photographs.",
+    "Ordinary door and wall scale estimated from Nagoya 008: 140 px opening, ~400 px from threshold to roof over a nominal 2.30 m. Floor 1.30 m, leaf 0.78 m, blue bands at 1.64..1.74 and 1.80..2.04 m. LED case 0.81 x 0.24 m.",
+    "Cubic section loft X=5.40..13.675 m. J35 at 1280px: 1149px from nose to bellows / 27.35 m, cab glazing starts about 4 m behind the nose, lamps about 1.6 m. Shoulder shape and colour matched by eye to J27. No factory surface data.",
     "Pantograph contact height 5.00 m and acoustic noise barrier dimensions (5.80 m x 0.56 m): scaled from Wikimedia N700S pantograph photo and J2/J48 overhead views.",
     "Driving cab console layout: modelled from Mynavi 2018-03-10 photos (014-018) of the 9000-series confirmation test train; production J-formation differences unverified."
   ],
@@ -87,7 +93,7 @@
       "clearcoatRoughness": 0.055
     },
     "skirt_grey": {
-      "color": "a4aab0",
+      "color": "858a8e",
       "metallic": 0.14,
       "roughness": 0.44
     },
@@ -324,21 +330,47 @@
       "color": "b2bab6",
       "metallic": 0.14,
       "roughness": 0.4
+    },
+    "side_glass": {
+      "color": "132433",
+      "metallic": 0.18,
+      "roughness": 0.09,
+      "alpha": 0.88
+    },
+    "cab_glass": {
+      "color": "163746",
+      "metallic": 0.22,
+      "roughness": 0.07,
+      "alpha": 0.7
     }
   },
   "defaults": {
     "couplingLength": 25.0,
     "body": {
-      "rear": -12.5,
+      "rear": -13.675,
       "front": 12.5,
       "width": 3.36,
       "inset": -0.205,
       "wall": [1.24, 3.16],
-      "skin": { "z": 1.469, "t": 0.012 },
-      "lining": { "material": "ivory", "z": 1.385, "t": 0.04, "low": 1.28 },
+      "skin": {
+        "z": 1.469,
+        "t": 0.012
+      },
+      "lining": {
+        "material": "ivory",
+        "z": 1.385,
+        "t": 0.04,
+        "low": 1.28
+      },
       "glazing": {
         "z": 1.471,
-        "frame": { "material": "frit", "w": 0.018, "t": 0.004, "seal": 0.006, "inner": "ivory" }
+        "frame": {
+          "material": "frit",
+          "w": 0.018,
+          "t": 0.004,
+          "seal": 0.006,
+          "inner": "ivory"
+        }
       },
       "finishes": {
         "main": [
@@ -350,23 +382,29 @@
         ],
         "plain": [["paint_white", 1.24, 3.16]]
       },
-      "beads": { "main": [] },
+      "beads": {
+        "main": []
+      },
       "slabs": [["skirt_grey", 1.24, 0.08, 2.9, 0.01]],
       "sills": [],
       "rails": [],
       "eave": [
         [3.16, 1.4736],
-        [3.2245, 1.4618],
-        [3.2828, 1.428],
-        [3.3347, 1.3745],
-        [3.3806, 1.3036],
-        [3.4205, 1.2364],
-        [3.4541, 1.1947],
-        [3.4807, 1.1488],
+        [3.213, 1.461],
+        [3.273, 1.436],
+        [3.345, 1.373],
+        [3.392, 1.316],
+        [3.428, 1.271],
+        [3.46, 1.221],
+        [3.487, 1.155],
         [3.5, 1.1]
       ],
       "eaveSkin": "paint_white",
-      "crown": { "y": 3.6, "drop": 0.1, "half": 1.1 },
+      "crown": {
+        "y": 3.6,
+        "drop": 0.1,
+        "half": 1.1
+      },
       "roofInner": [[3.16, 1.355], [3.4, 0.94], [3.46, 0.0]]
     },
     "doors": {
@@ -381,14 +419,33 @@
       "opening": [0.39, 3.15, 1.3, 0.008],
       "openingR": 0.04,
       "recess": 0.0,
-      "skin": { "material": "paint_white", "uv": "world" },
+      "skin": {
+        "material": "paint_white",
+        "uv": "world"
+      },
       "core": "alloy",
       "inner": "deck_door",
       "jambMaterial": "paint_white",
-      "sill": { "material": "inox", "y": 1.29, "w": 0.8, "h": 0.025, "t": 0.006 },
+      "sill": {
+        "material": "inox",
+        "y": 1.29,
+        "w": 0.8,
+        "h": 0.025,
+        "t": 0.006
+      },
       "threshold": [1.34, 1.45],
-      "warning": { "material": "amber", "z": 1.31, "w": 0.06 },
-      "post": { "material": "deck_wall", "w": 0.06, "d": 0.08, "z": 1.36, "r": 0.01 },
+      "warning": {
+        "material": "amber",
+        "z": 1.31,
+        "w": 0.06
+      },
+      "post": {
+        "material": "deck_wall",
+        "w": 0.06,
+        "d": 0.08,
+        "z": 1.36,
+        "r": 0.01
+      },
       "header": {
         "material": "deck_wall",
         "w": 0.88,
@@ -402,7 +459,13 @@
         "h": 0.56,
         "y": 2.48,
         "r": 0.06,
-        "frame": { "material": "frit", "w": 0.016, "t": 0.004, "seal": 0.006, "inner": "deck_door" }
+        "frame": {
+          "material": "frit",
+          "w": 0.016,
+          "t": 0.004,
+          "seal": 0.006,
+          "inner": "deck_door"
+        }
       },
       "leafLabels": [],
       "x": [-11.55, 11.55],
@@ -432,9 +495,12 @@
     },
     "hvac": [],
     "sideSign": {
-      "x": { "L": [10.45], "R": [10.45] },
+      "x": {
+        "L": [10.45],
+        "R": [10.45]
+      },
       "y": 2.66,
-      "z": 1.477,
+      "z": 1.479,
       "w": 0.735,
       "h": 0.21,
       "case": [0.81, 0.24, 1.4755],
@@ -490,9 +556,12 @@
         "slide": [-1, -1]
       },
       "sideSign": {
-        "x": { "L": [-11.75], "R": [-11.75] },
+        "x": {
+          "L": [-11.75],
+          "R": [-11.75]
+        },
         "y": 2.66,
-        "z": 1.477,
+        "z": 1.479,
         "w": 0.735,
         "h": 0.21,
         "case": [0.81, 0.24, 1.4755],
@@ -538,31 +607,120 @@
       ],
       "sides": {
         "L": [
-          { "from": -13.675, "to": -11.04, "panes": [] },
+          {
+            "from": -13.675,
+            "to": -11.04,
+            "panes": []
+          },
           {
             "from": -10.26,
             "to": 3.63,
             "panes": [
-              { "x": -9.776, "w": 0.56, "y": 2.4, "h": 0.62, "r": 0.09 },
-              { "x": -8.753, "w": 0.56, "y": 2.4, "h": 0.62, "r": 0.09 },
-              { "x": -7.73, "w": 0.56, "y": 2.4, "h": 0.62, "r": 0.09 },
-              { "x": -6.707, "w": 0.56, "y": 2.4, "h": 0.62, "r": 0.09 },
-              { "x": -5.684, "w": 0.56, "y": 2.4, "h": 0.62, "r": 0.09 },
-              { "x": -4.661, "w": 0.56, "y": 2.4, "h": 0.62, "r": 0.09 },
-              { "x": -3.638, "w": 0.56, "y": 2.4, "h": 0.62, "r": 0.09 },
-              { "x": -2.615, "w": 0.56, "y": 2.4, "h": 0.62, "r": 0.09 },
-              { "x": -1.592, "w": 0.56, "y": 2.4, "h": 0.62, "r": 0.09 },
-              { "x": -0.569, "w": 0.56, "y": 2.4, "h": 0.62, "r": 0.09 },
-              { "x": 0.454, "w": 0.56, "y": 2.4, "h": 0.62, "r": 0.09 },
-              { "x": 1.477, "w": 0.56, "y": 2.4, "h": 0.62, "r": 0.09 },
-              { "x": 2.5, "w": 0.56, "y": 2.4, "h": 0.62, "r": 0.09 }
+              {
+                "x": -9.776,
+                "w": 0.56,
+                "y": 2.4,
+                "h": 0.62,
+                "r": 0.09
+              },
+              {
+                "x": -8.753,
+                "w": 0.56,
+                "y": 2.4,
+                "h": 0.62,
+                "r": 0.09
+              },
+              {
+                "x": -7.73,
+                "w": 0.56,
+                "y": 2.4,
+                "h": 0.62,
+                "r": 0.09
+              },
+              {
+                "x": -6.707,
+                "w": 0.56,
+                "y": 2.4,
+                "h": 0.62,
+                "r": 0.09
+              },
+              {
+                "x": -5.684,
+                "w": 0.56,
+                "y": 2.4,
+                "h": 0.62,
+                "r": 0.09
+              },
+              {
+                "x": -4.661,
+                "w": 0.56,
+                "y": 2.4,
+                "h": 0.62,
+                "r": 0.09
+              },
+              {
+                "x": -3.638,
+                "w": 0.56,
+                "y": 2.4,
+                "h": 0.62,
+                "r": 0.09
+              },
+              {
+                "x": -2.615,
+                "w": 0.56,
+                "y": 2.4,
+                "h": 0.62,
+                "r": 0.09
+              },
+              {
+                "x": -1.592,
+                "w": 0.56,
+                "y": 2.4,
+                "h": 0.62,
+                "r": 0.09
+              },
+              {
+                "x": -0.569,
+                "w": 0.56,
+                "y": 2.4,
+                "h": 0.62,
+                "r": 0.09
+              },
+              {
+                "x": 0.454,
+                "w": 0.56,
+                "y": 2.4,
+                "h": 0.62,
+                "r": 0.09
+              },
+              {
+                "x": 1.477,
+                "w": 0.56,
+                "y": 2.4,
+                "h": 0.62,
+                "r": 0.09
+              },
+              {
+                "x": 2.5,
+                "w": 0.56,
+                "y": 2.4,
+                "h": 0.62,
+                "r": 0.09
+              }
             ]
           },
           {
             "from": 4.41,
             "to": 5.4,
             "panes": [
-              { "x": 4.92, "w": 0.34, "y": 2.46, "h": 0.44, "r": 0.05, "tint": "cab_glass" }
+              {
+                "x": 4.92,
+                "w": 0.274,
+                "y": 2.65,
+                "h": 0.63,
+                "r": 0.11,
+                "tint": "side_glass"
+              }
             ]
           }
         ],

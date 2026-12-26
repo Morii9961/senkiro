@@ -1,27 +1,18 @@
-"""JR Central N700S high-speed bolsterless bogies (TDT207X / TTR7005X) and underfloor equipment.
+"""Standard-gauge high-speed bogie. Register high_speed_bogie in underframe.BOGIES.
 
-Standard gauge 1,435 mm, wheelbase 2,500 mm, wheel diameter 860 mm (flange 27 mm below rail top).
-Registered into common/underframe.BOGIES['shinkansen'] at import time without modifying common/.
+Uses bogies.{centers,wheelbase,wheel,gauge,frameZ,wheelMaterial,motors}.
+The caller supplies bogie and bogie_light finishes. Wheelsets are built by underframe.
 """
 from math import cos, pi, sin
 
 from kit import BOTH, Batch, rounded
 
 
-def bogie_shinkansen(car, sign, label):
-    """High-speed Shinkansen bolsterless bogie (TDT207X motor / TTR7005X trailer).
-
-    Features:
-    - Pressed H-frame with twin tubular crossbeams and light-grey anti-corrosion paint
-    - Twin primary coil springs + vertical dampers at each axle box (wheelbase 2,500 mm)
-    - Large twin diaphragm air springs + horizontal yaw dampers + active lateral actuator
-    - Disc brake calipers (wheel-mounted on M, axle-mounted twin discs on T)
-    - Traction motors & gearboxes on powered bogies (motors: true)
-    """
+def high_speed_bogie(car, sign, label):
     spec = car["bogies"]
     x = spec["centers"][0 if sign < 0 else 1]
-    b = spec["wheelbase"] / 2.0  # 1.250 m (2,500 mm wheelbase)
-    r = spec["wheel"] / 2.0      # 0.430 m (860 mm wheel diameter)
+    b = spec["wheelbase"] / 2.0
+    r = spec["wheel"] / 2.0
     zf = spec.get("frameZ", 1.04)
     is_motor = spec.get("motors", True)
 
@@ -32,13 +23,13 @@ def bogie_shinkansen(car, sign, label):
     m.box("bogie", x, 0.56, 0.0, 0.62, 0.18, 0.72, 0.03, 3)
     # Center pin / bolsterless traction anchor
     m.rod("graphite", (x, 0.56, 0.0), (x, 0.86, 0.0), 0.13, 24)
-    # Active lateral suspension actuator across center (N700S full-active damping!)
+    # Active lateral suspension actuator across center
     m.rod("bogie_light", (x - 0.14, 0.72, -0.58), (x - 0.14, 0.72, 0.42), 0.055, 20)
     m.rod("inox", (x - 0.14, 0.72, 0.38), (x - 0.14, 0.72, 0.66), 0.026, 16)
 
     for s in BOTH:
         z = s * zf
-        # Sleek dropped-center Shinkansen side frame spanning 2.50 m wheelbase
+        # Sleek dropped-center side frame spanning 2.50 m wheelbase
         half = [
             (0.0, 0.64), (0.44, 0.64), (0.68, 0.71), (b - 0.24, 0.78),
             (b + 0.24, 0.78), (b + 0.30, 0.73), (b + 0.30, 0.64),
@@ -51,7 +42,7 @@ def bogie_shinkansen(car, sign, label):
         m.face("bogie", rows[0][::-1])
         m.face("bogie", rows[1])
 
-        # Large Shinkansen air spring (diaphragm + upper bolster plate)
+        # Large air spring (diaphragm + upper bolster plate)
         m.lathe(
             "rubber", (x, 0.64, z), (0, 1, 0),
             [(0.0, 0.20), (0.015, 0.255), (0.055, 0.285), (0.115, 0.290),
@@ -59,7 +50,7 @@ def bogie_shinkansen(car, sign, label):
         )
         m.lathe("bogie_light", (x, 0.835, z), (0, 1, 0), [(0.0, 0.29), (0.02, 0.29), (0.024, 0.24), (0.06, 0.24)], 36)
 
-        # Horizontal high-speed yaw damper (signature Shinkansen external hydraulic damper!)
+        # Horizontal high-speed yaw damper (signature external hydraulic damper!)
         zq = s * (zf + 0.16)
         m.rod("bogie_light", (x - 0.46, 0.56, zq), (x + 0.06, 0.56, zq), 0.052, 20)
         m.rod("inox", (x + 0.04, 0.56, zq), (x + 0.48, 0.56, zq), 0.026, 16)
@@ -104,13 +95,13 @@ def bogie_shinkansen(car, sign, label):
             m.box("graphite", cal_x, r + 0.06, s * 0.66, 0.14, 0.18, 0.05, 0.01, 2)
 
             # Brake discs (visualized on axle/wheel inboard)
-            if not is_motor:
-                # Trailer bogie TTR7005X: twin axle-mounted ventilated brake discs
+            if not is_motor and s > 0:
+                # Trailer bogie: twin axle-mounted ventilated brake discs
                 for zd in (-0.34, 0.34):
                     m.rod("alloy", (u, r, zd - 0.032), (u, r, zd + 0.032), 0.305, 36)
                     m.rod("graphite", (u, r, zd - 0.012), (u, r, zd + 0.012), 0.310, 36)
 
-    # Traction motors & parallel-cardan gearboxes on motor bogies (TDT207X)
+    # Traction motors & parallel-cardan gearboxes on motor bogies
     if is_motor:
         for d in BOTH:
             u = x + d * (b - 0.42)

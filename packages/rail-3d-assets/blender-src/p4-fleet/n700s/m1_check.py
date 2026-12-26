@@ -1,6 +1,6 @@
 """M1 nose verification renderer for JR Central N700S.
 
-Outputs 5 40-sample Cycles verification plates to E:/Workteree/SENKIRO-evidence/2026-12-25/p4-fleet-n700s/:
+Outputs 5 40-sample Cycles verification plates to --out:
   - m1-01-nose-front.png   (straight front)
   - m1-02-nose-side.png    (straight side elevation)
   - m1-03-nose-quarter.png (3/4 45-degree view)
@@ -33,7 +33,7 @@ def apply_zebra(scene):
     wave.wave_type = "BANDS"
     wave.bands_direction = "Z"
     wave.wave_profile = "SAW"
-    wave.inputs["Scale"].default_value = 18.0
+    wave.inputs["Scale"].default_value = 8.0
     wave.inputs["Distortion"].default_value = 0.0
     ramp = nt.nodes.new("ShaderNodeValToRGB")
     ramp.color_ramp.interpolation = "CONSTANT"
@@ -60,7 +60,7 @@ def apply_zebra(scene):
         if obj.type == "MESH" and obj.name in ("cab_front_assembly", "body_shell", "aero_skirts"):
             for idx, slot in enumerate(obj.material_slots):
                 if slot.material and slot.material.name in (
-                    "mat_v3_paint_white", "mat_v3_skirt_grey", "mat_v3_roof", "mat_v3_roof_grey"
+                    "mat_v3_paint_blue", "mat_v3_paint_white", "mat_v3_skirt_grey", "mat_v3_roof", "mat_v3_roof_grey"
                 ):
                     obj.data.materials[idx] = zebra_mat
 
@@ -75,12 +75,14 @@ def main():
 
     files = {"lead-1": args.glb.resolve() / "lead-1.glb"}
     scene = review.studio({"lead-1": 0.0}, files, args.samples)
+    if args.samples < 10:
+        scene.render.resolution_percentage = 55
 
     shots = [
         ("m1-01-nose-front", [24.5, 1.95, 0.0], [10.0, 1.80, 0.0], 70, (1400, 1100)),
         ("m1-02-nose-side", [0.0, 2.00, -48.0], [0.0, 1.90, 0.0], 62, (2800, 820)),
-        ("m1-03-nose-quarter", [22.0, 3.1, 9.6], [7.2, 1.80, 0.0], 50, (1600, 1000)),
-        ("m1-04-nose-top", [8.8, 17.5, 0.01], [8.8, 1.8, 0.0], 48, (1600, 1000)),
+        ("m1-03-nose-quarter", [20.7, 4.25, 12.50], [8.2, 1.80, 0.0], 58, (1600, 1000)),
+        ("m1-04-nose-top", [8.6, 17.5, 0.01], [8.6, 1.8, 0.0], 50, (1600, 1000)),
     ]
     for name, eye, look, lens, (w, h) in shots:
         review.point(scene.camera, eye, look)
