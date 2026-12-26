@@ -63,7 +63,7 @@ async function load(url) {
       for (const key of ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'emissiveMap']) {
         const texture = n.material?.[key];
         const index = texture && parser.associations.get(texture)?.textures;
-        if (index !== undefined) {
+        if (typeof index === 'number') {
           const image = images[textures[index].source];
           const id = `${image.name}|${bufferViews[image.bufferView].byteLength}`;
           pictures.set(id, pictures.get(id) ?? texture.source);

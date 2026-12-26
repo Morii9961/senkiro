@@ -328,7 +328,9 @@ function picture(t: Texture): Picture {
 
 /** Shrinks the pictures of a material, or puts their mean into its factors. */
 function reducePictures(m: Material, rule: LevelRule): void {
-  const longest = rule.pictures.find(([name]) => name.test(m.getName()))?.[1] ?? 0;
+  // A lit panel without its picture would shine as a blank white plate.
+  const least = m.getEmissiveTexture() ? 128 : 0;
+  const longest = rule.pictures.find(([name]) => name.test(m.getName()))?.[1] ?? least;
   if (longest > 0) {
     resize(m.getBaseColorTexture(), longest, 'color');
     resize(m.getEmissiveTexture(), longest, 'color');

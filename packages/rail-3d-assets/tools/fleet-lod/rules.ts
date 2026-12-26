@@ -36,7 +36,7 @@ export const SKIN =
 
 /** Pictures, lamps and lettering: never pruned away. */
 export const SIGNAL_MATERIALS =
-  /^mat_v3_(?:head|tail|decals|destination|side_led|(?:front|side)_(?:dest|type)|lcd\w*|speed|monitor\w*)$/;
+  /^mat_v3_(?:head|tail|decals|destination|side_led|service_id|(?:front|side)_(?:dest|type)|lcd\w*|speed|monitor\w*)$/;
 
 export const RULES: Readonly<Record<LodLevel, LevelRule>> = {
   mid: {
@@ -49,7 +49,7 @@ export const RULES: Readonly<Record<LodLevel, LevelRule>> = {
     doorsOpen: true,
     pictures: [
       [/_(?:decals|front)$/, 1024],
-      [/_(?:destination|side_led|\w+_dest|\w+_type)$/, 768],
+      [/_(?:destination|side_led|service_id|\w+_dest|\w+_type)$/, 768],
       [/_(?:lcd\w*|speed|monitor\w*)$/, 256],
       [/_(?:brushed|dull)$/, 512],
       [/./, 256],
