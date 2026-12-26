@@ -114,15 +114,24 @@ def cab(car):
         m.solid("green",*[[(x,y,s*z) for z,y in
                 ((1.2,.956),(1.371,.956),(1.414,.992),(1.454,1.117),
                  (1.454,1.198),(1.372,1.198),(1.2,1.112))] for x in (9.471,9.592)])
-        # Recessed rectangular optics. Red lens unlit at the leading end.
-        z=s*.935
-        m.box("mask",9.761,3.356,z,.028,.172,.159,.013,6)
-        m.box("graphite",9.775,3.373,z,.009,.113,.135,.004)
+        # Recessed rounded-rectangle optics (early set 01: inboard vertical red
+        # LED taillight column beside outboard 2x2 circular white headlights).
+        z=s*.945
+        m.box("mask",9.761,3.358,z,.028,.184,.214,.016,6)
+        m.box("graphite",9.774,3.358,z,.008,.156,.186,.010,4)
+        m.box("mask",9.776,3.358,s*.900,.007,.150,.008,.002)
         head,tail=Batch(),Batch()
-        for col in range(5):
-            for row in range(4):
-                head.box("head",9.781,3.339+.023*row,z+(col-2)*.024,.006,.019,.02,.002)
-            tail.box("tail",9.778,3.296,z+(col-2)*.024,.005,.022,.02,.002)
+        zt=s*.876
+        tail.box("tail",9.777,3.358,zt,.004,.138,.026,.003)
+        for row in range(5):
+            tail.box("tail",9.780,3.358+(row-2)*.027,zt,.004,.023,.022,.003)
+        for col in BOTH:
+            for row in BOTH:
+                ly=3.358+row*.033
+                lz=s*(.969+col*.031)
+                m.rod("inox",(9.7755,ly,lz),(9.780,ly,lz),.0255,24)
+                m.rod("mask",(9.7765,ly,lz),(9.7805,ly,lz),.0235,24)
+                head.rod("head",(9.7775,ly,lz),(9.782,ly,lz),.0215,24,.019)
         head.emit("light_head_"+side)
         tail.emit("light_tail_"+side)
     for side,z in (("left",-.817),("right",.058)):
