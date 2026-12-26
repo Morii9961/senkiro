@@ -1,18 +1,18 @@
-# 派单书 · Codex 计算与数据六单
+# 派单书 · Codex 计算与数据四单（另两单已转 Claude 线）
 
 - **主控**：P4-CX-Coord（Codex），规则见[三主控并行规则](lanes/README.md)
 - **模型**：`gpt-6.3-astra` · `high`；算法卡住再升 `xhigh`
 - **署名行**：`Co-authored-by: Codex <267193182+codex@users.noreply.github.com>`
-- **用途**：这六单都不开 Blender，与车模四单（[派单书](s5-e-codex-heavy.md)）同时推进。显卡或内存轮不到时，不要停工，做这里的
+- **用途**：这几单都不开 Blender，与车模四单（[派单书](s5-e-codex-heavy.md)）同时推进。显卡或内存轮不到时，不要停工，做这里的
 
 | 顺序 | 单号 | 内容 | 前置 | 分支 | 报告 |
 |---|---|---|---|---|---|
 | 1 | **P4-S6-I** | 编译器分块流式化，编出大阪环状线与山手线两条全环 | 无 | `cx/p4-city-loops` | `p4-city-loops.md` |
 | 2 | **P4-S9** | 真实时刻表：五家公开数据进路线搜索 | 无 | `cx/p4-timetables` | `p4-timetables.md` |
-| 3 | **P4-S5-F** | 车模细节分级与显存控制 | 无 | `cx/p4-fleet-lod` | `p4-fleet-lod.md` |
+| — | **P4-S5-F** | 车模细节分级与显存控制：**2026-12-26 18:25 起归 Claude 线** | 无 | `claude/p4-fleet-lod-*` | `p4-fleet-lod.md` |
 | 4 | **P4-S11** | 站内寻路：付费区规则、坡道与动く歩道 | P4-FIX1 合入 | `cx/p4-hub-router` | `p4-hub-router.md` |
 | 5 | **P4-S6-H** | 神户与函馆城市包（没有 PLATEAU） | S6-I | `cx/p4-city-no-plateau` | `p4-city-no-plateau.md` |
-| 6 | **P4-S10** | 全国 JR 营业公里 | 无 | `cx/p4-operating-km` | `p4-operating-km.md` |
+| — | **P4-S10** | 全国 JR 营业公里：**2026-12-26 18:25 起归 Claude 线** | 无 | `claude/p4-operating-km-*` | `p4-operating-km.md` |
 
 报告都放 `docs/dispatch/reports/`。
 
@@ -51,6 +51,8 @@
 
 ## P4-S5-F · 车模细节分级与显存
 
+> 归 Claude 线：Opus 5.6 · High，署名行 `Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>`。先出 E233-0 与 E235-1000 两款，P4-S6-B 的列车接入要用；225 系 100 番台也列入 M2。分级包放 `E:\Workteree\SENKIRO-packs\p4-fleet-lod\`，不进 Git。
+
 现状：一节车的 GLB 约 20–23 MB，贴图 2048；一列 11 辆全用原模型，远看也一样重。帧率和显存从没测过。
 
 **写区**：`packages/rail-3d-assets/tools/fleet-lod/**`（新建）、`src/manifests/p4-fleet-lod.ts`、`tests/p4-fleet-lod.test.ts`。**本单可以**给 `packages/rail-3d-assets` 加 `@gltf-transform/*`、`meshoptimizer`、`draco3dgltf` 作开发依赖并更新 `pnpm-lock.yaml`，加之前核对许可与 AGPL-3.0 相容。
@@ -58,6 +60,9 @@
 - **M1** 用 Node 写工具，不用 Blender：读任一款 `p4-fleet` GLB，产出近景（原件不动）、中景（只留外观）、远景（最简外壳，方向幕与车灯仍在）三级。节点名、挂点、转向架枢轴、车门节点保持可用，同样输入得到同样哈希。
 - **M2** 对已交付的 E235-1000、E233-0、阪急 9300 出包，逐件列三角面、绘制次数、文件大小和贴图显存的前后对比。
 - **M3** 用 Chromium 加 three 截图，比较 30 m、80 m、200 m 处切换前后的差别，给出建议的切换距离。
+- **必须保留**（P4-S6-B 2026-12-26 提供）：节点名 `door_*`、`bogie_*`、`wheelset_*`、`sign_*`、`saloon_lcd_*`、`cab_*`，材质名 `mat_v3_*`，以及 `mat_v3_decals` 的贴图坐标。换车号和屏幕画面都靠它们定位；远景要删掉其中哪些，在清单里写明。
+- **接入点**：运行时在 `packages/world-3d-runtime/src/train-models.ts` 的 `loadPackTrain` 按 `fleetModelPath(包, 文件名)` 取文件，远近判断在 `src/train-layer.ts` 的 `update`（现在 40 m 外不画车内）。清单格式要能直接配合这两处；这两个文件归 S6-B，本单不改。
+- **先减哪里**：阪急 9300 一节中间车最重的是 `saloon_seats`（约 25 万面）和 `tsurikawa`（约 15 万面）。
 - **M4** 写用法，让三条线的新车出包后都能一条命令补出分级。接进运行时由 P4-S6-B 或其后续单做，本单只给清单格式和读取函数。
 
 ## P4-S11 · 站内寻路
@@ -82,6 +87,8 @@
 - 两城各出一个包，走廊按资料里的范围。
 
 ## P4-S10 · 全国营业公里
+
+> 归 Claude 线。M1 是资料核对，用 Sonnet 5.6 · High，只写报告、不改代码，署名行 `Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>`；M1 有可用来源时，M2、M3 另开 Opus 5.6 会话。
 
 现状：全国 JR 长距离票多数返回 `MISSING_DATA`。需要的字段见[通票与运价报告](../reports/p4-pass-longfare.md) §2.6，接口是 `OperatingKmSource`。
 
