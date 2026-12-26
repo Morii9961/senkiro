@@ -1,6 +1,6 @@
 """JR Central N700S low-noise single-arm pantograph and large aerodynamic acoustic barriers.
 
-Equipped on Car 5 (745) and Car 12 (745-200).
+Equipped on Car 5 (745-327) and Car 12 (745-627).
 Reference: Wikimedia File:N700S系電車のパンタグラフ周辺.jpg + JR Central N700S technical press.
 - 2-pillar low-noise insulator base (reduced from 3 pillars on N700A)
 - Streamlined tapered single arm + flexible multi-segment contact strip with curved yellow aero horns

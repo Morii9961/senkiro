@@ -117,9 +117,9 @@ def build_full_wrap_gangway(car):
 
     for d, x_end in ends:
         gw = Batch()
-        # Smooth dark-grey flexible rubber aerodynamic shroud extending 0.19 m beyond car body end
+        # Smooth dark-grey flexible rubber aerodynamic shroud extending 0.25 m beyond car body end
         x0 = x_end
-        x1 = x_end + d * 0.19
+        x1 = x_end + d * 0.25
         # Slightly inset (0.992) so it sits flush with outer paint shoulder without exceeding body width!
         outer0 = [(x0, y, z * 0.994) for y, z in full_loop]
         outer1 = [(x1, y, z * 0.990) for y, z in full_loop]
