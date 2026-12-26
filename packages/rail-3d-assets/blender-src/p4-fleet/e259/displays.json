@@ -21,28 +21,28 @@
     "nextEn": "Kinshicho",
     "nextNumber": "JO22",
     "nextArrivals": {
-      "錦糸町": "10:18",
-      "船橋": "10:33",
-      "千葉": "10:48",
-      "佐倉": "11:03",
-      "八街": "11:13",
-      "成東": "11:25",
-      "横芝": "11:32",
-      "八日市場": "11:40",
-      "旭": "11:48",
-      "飯岡": "11:51",
+      "錦糸町": "10:16",
+      "船橋": "10:28",
+      "千葉": "10:39",
+      "佐倉": "10:51",
+      "八街": "11:03",
+      "成東": "11:17",
+      "横芝": "11:27",
+      "八日市場": "11:34",
+      "旭": "11:42",
+      "飯岡": "11:46",
       "銚子": "12:00"
     },
     "source": ["timetable"],
-    "note": "Limited Express Shiosai 3 (4003M, Tokyo 10:10 -> Chiba 10:48 -> Choshi 12:00, 6 cars), verified on JR East official timetable (2026-12-24). No N'EX logos, no SERIES E259 wordmarks, and no company logos are reproduced."
+    "note": "Limited Express Shiosai 3 (4003M, Tokyo 10:10 -> Chiba 10:39 -> Choshi 12:00, 6 cars). Arrival times re-read from the JR East timetable on 2026-12-26. No N'EX logos, no SERIES E259 wordmarks, and no company logos are reproduced."
   },
   "sources": {
     "timetable": {
       "url": "https://www.jreast-timetable.jp/2701/train/035/038151.html",
       "author": "JR East",
       "licence": "all rights reserved; facts only",
-      "date": "read 2026-12-24",
-      "shows": "Train 4003M Limited Express Shiosai 3 for Choshi (6 cars): Tokyo 10:10, Kinshicho 10:18, Funabashi 10:33, Chiba 10:48, Sakura 11:03, Yachimata 11:13, Naruto 11:25, Yokoshiba 11:32, Yokaichiba 11:40, Asahi 11:48, Iioka 11:51, Choshi 12:00."
+      "date": "read 2026-12-26",
+      "shows": "Train 4003M Limited Express Shiosai 3 for Choshi. Tokyo departs 10:10; arrivals: Kinshicho 10:16, Funabashi 10:28, Chiba 10:39, Sakura 10:51, Yachimata 11:03, Naruto 11:17, Yokoshiba 11:27, Yokaichiba 11:34, Asahi 11:42, Iioka 11:46, Choshi 12:00."
     },
     "side-shiosai": {
       "url": "https://pass-case.com/area/kanto/chiba/p-15735",
@@ -276,7 +276,7 @@
             },
             {
               "t": "text",
-              "s": "東京 10:10 発  ・  つぎは 錦糸町 (JO22) 10:18",
+              "s": "東京 10:10 発  ・  つぎは 錦糸町 (JO22) 10:16",
               "font": "jp",
               "box": [48, 286, 880, 44],
               "color": "b81e24"
@@ -288,55 +288,73 @@
             },
             {
               "t": "disc",
-              "at": [96, 395],
+              "at": [90, 395],
               "d": 28,
               "color": "ffcc22"
             },
             {
               "t": "disc",
-              "at": [226, 395],
-              "d": 24,
+              "at": [190, 395],
+              "d": 22,
               "color": "ffffff"
             },
             {
               "t": "disc",
-              "at": [356, 395],
-              "d": 24,
+              "at": [290, 395],
+              "d": 22,
               "color": "ffffff"
             },
             {
               "t": "disc",
-              "at": [486, 395],
-              "d": 24,
+              "at": [390, 395],
+              "d": 22,
               "color": "ffffff"
             },
             {
               "t": "disc",
-              "at": [616, 395],
-              "d": 24,
+              "at": [490, 395],
+              "d": 22,
               "color": "ffffff"
             },
             {
               "t": "disc",
-              "at": [746, 395],
-              "d": 24,
+              "at": [590, 395],
+              "d": 22,
               "color": "ffffff"
             },
             {
               "t": "disc",
-              "at": [876, 395],
-              "d": 24,
+              "at": [690, 395],
+              "d": 22,
               "color": "ffffff"
             },
             {
               "t": "disc",
-              "at": [1006, 395],
-              "d": 24,
+              "at": [790, 395],
+              "d": 22,
               "color": "ffffff"
             },
             {
               "t": "disc",
-              "at": [1174, 395],
+              "at": [890, 395],
+              "d": 22,
+              "color": "ffffff"
+            },
+            {
+              "t": "disc",
+              "at": [990, 395],
+              "d": 22,
+              "color": "ffffff"
+            },
+            {
+              "t": "disc",
+              "at": [1090, 395],
+              "d": 22,
+              "color": "ffffff"
+            },
+            {
+              "t": "disc",
+              "at": [1190, 395],
               "d": 28,
               "color": "ffffff"
             },
@@ -344,126 +362,168 @@
               "t": "text",
               "s": "東京",
               "font": "jp",
-              "box": [64, 434, 68, 34],
+              "box": [60, 434, 60, 32],
               "color": "c41e28"
             },
             {
               "t": "text",
               "s": "錦糸町",
               "font": "jp",
-              "box": [180, 434, 92, 34],
+              "box": [145, 434, 90, 32],
               "color": "181e26"
             },
             {
               "t": "text",
               "s": "船橋",
               "font": "jp",
-              "box": [322, 434, 68, 34],
+              "box": [260, 434, 60, 32],
               "color": "181e26"
             },
             {
               "t": "text",
               "s": "千葉",
               "font": "jp",
-              "box": [452, 434, 68, 34],
+              "box": [360, 434, 60, 32],
               "color": "181e26"
             },
             {
               "t": "text",
               "s": "佐倉",
               "font": "jp",
-              "box": [582, 434, 68, 34],
+              "box": [460, 434, 60, 32],
               "color": "181e26"
             },
             {
               "t": "text",
               "s": "八街",
               "font": "jp",
-              "box": [712, 434, 68, 34],
+              "box": [560, 434, 60, 32],
               "color": "181e26"
             },
             {
               "t": "text",
               "s": "成東",
               "font": "jp",
-              "box": [842, 434, 68, 34],
+              "box": [660, 434, 60, 32],
+              "color": "181e26"
+            },
+            {
+              "t": "text",
+              "s": "横芝",
+              "font": "jp",
+              "box": [760, 434, 60, 32],
+              "color": "181e26"
+            },
+            {
+              "t": "text",
+              "s": "八日市場",
+              "font": "jp",
+              "box": [844, 434, 92, 32],
               "color": "181e26"
             },
             {
               "t": "text",
               "s": "旭",
               "font": "jp",
-              "box": [986, 434, 44, 34],
+              "box": [975, 434, 30, 32],
+              "color": "181e26"
+            },
+            {
+              "t": "text",
+              "s": "飯岡",
+              "font": "jp",
+              "box": [1060, 434, 60, 32],
               "color": "181e26"
             },
             {
               "t": "text",
               "s": "銚子",
               "font": "jp",
-              "box": [1140, 434, 68, 34],
+              "box": [1160, 434, 60, 32],
               "color": "c41e28"
             },
             {
               "t": "text",
               "s": "10:10",
               "font": "en",
-              "box": [64, 490, 68, 24],
+              "box": [57, 490, 66, 24],
               "color": "606872"
             },
             {
               "t": "text",
-              "s": "10:18",
+              "s": "10:16",
               "font": "en",
-              "box": [194, 490, 68, 24],
+              "box": [157, 490, 66, 24],
               "color": "606872"
             },
             {
               "t": "text",
-              "s": "10:33",
+              "s": "10:28",
               "font": "en",
-              "box": [322, 490, 68, 24],
+              "box": [257, 490, 66, 24],
               "color": "606872"
             },
             {
               "t": "text",
-              "s": "10:48",
+              "s": "10:39",
               "font": "en",
-              "box": [452, 490, 68, 24],
+              "box": [357, 490, 66, 24],
+              "color": "606872"
+            },
+            {
+              "t": "text",
+              "s": "10:51",
+              "font": "en",
+              "box": [457, 490, 66, 24],
               "color": "606872"
             },
             {
               "t": "text",
               "s": "11:03",
               "font": "en",
-              "box": [582, 490, 68, 24],
+              "box": [557, 490, 66, 24],
               "color": "606872"
             },
             {
               "t": "text",
-              "s": "11:13",
+              "s": "11:17",
               "font": "en",
-              "box": [712, 490, 68, 24],
+              "box": [657, 490, 66, 24],
               "color": "606872"
             },
             {
               "t": "text",
-              "s": "11:25",
+              "s": "11:27",
               "font": "en",
-              "box": [842, 490, 68, 24],
+              "box": [757, 490, 66, 24],
               "color": "606872"
             },
             {
               "t": "text",
-              "s": "11:48",
+              "s": "11:34",
               "font": "en",
-              "box": [972, 490, 68, 24],
+              "box": [857, 490, 66, 24],
+              "color": "606872"
+            },
+            {
+              "t": "text",
+              "s": "11:42",
+              "font": "en",
+              "box": [957, 490, 66, 24],
+              "color": "606872"
+            },
+            {
+              "t": "text",
+              "s": "11:46",
+              "font": "en",
+              "box": [1057, 490, 66, 24],
               "color": "606872"
             },
             {
               "t": "text",
               "s": "12:00",
               "font": "en",
-              "box": [1140, 490, 68, 24],
+              "box": [1157, 490, 66, 24],
               "color": "c41e28"
             },
             {
@@ -711,7 +771,7 @@
             },
             {
               "t": "text",
-              "s": "東京 10:10 発  ->  次駅 錦糸町 10:18  ->  銚子 12:00 着",
+              "s": "東京 10:10 発  ->  次駅 錦糸町 10:16  ->  銚子 12:00 着",
               "font": "jp",
               "box": [48, 520, 920, 46],
               "color": "ffd864"
