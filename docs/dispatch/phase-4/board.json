@@ -5,7 +5,7 @@
   "integration_branch": "integration/phase-4",
   "integration_worktree": "E:/SENKIRO/worktrees/integration-phase-4",
   "fork": "38ba910",
-  "updated_at": "2026-12-26T23:16:58+08:00",
+  "updated_at": "2026-12-26T23:54:06+08:00",
   "units": [
     {
       "id": "P4-W0-S1",
@@ -427,7 +427,7 @@
         "apps/web/tests/{rail-3d,world-3d}/**"
       ],
       "status": "in_progress",
-      "note": "M1 已合入 6655438：七条线路线形与封闭的地下站台；接着做 M2 六城瓦片",
+      "note": "七城往返与列车已接通，正在接分级；等 FIX1 合入后跑浏览器用例",
       "lane": "claude",
       "launch": "95061a0",
       "session": "local_39dd0901-c55c-4aac-a2f1-b1a3cb78bcce"
@@ -701,11 +701,13 @@
         "packages/rail-3d-assets/src/manifests/p4-fleet.ts",
         "packages/rail-3d-assets/tests/p4-fleet*.test.ts"
       ],
-      "status": "in_progress",
-      "note": "225 系 100 番台五件已合入 85b8324，正在做 E259",
+      "status": "merged",
+      "note": "225 系 100 番台与 E259 都已合入",
       "launch": "658ea71",
       "session": "local_622e2a50-a43a-4241-8f10-115ebf54772f",
-      "lane": "claude"
+      "lane": "claude",
+      "head": "db29caf",
+      "merge": "dd7cad5"
     },
     {
       "id": "P4-S7",
@@ -903,7 +905,7 @@
       ],
       "status": "in_progress",
       "lane": "claude",
-      "note": "Chromium 全量 183 条有 7 条失败，修到 0",
+      "note": "代码已完成，等电脑空下来重跑 3D 用例",
       "launch": "8525b5e",
       "session": "local_68c60ce4-603c-4dd1-8200-bf2680e5acb3"
     },
@@ -1192,7 +1194,7 @@
       ],
       "status": "in_progress",
       "lane": "claude",
-      "note": "先出 E233-0 与 E235-1000 的分级包，供 S6-B 接列车",
+      "note": "四款已合入 174a679，正在补 E259 的分级包",
       "launch": "9855a4c",
       "session": "local_fc37c836-c4c5-4d3b-9a69-9edc38b4bea1"
     },
@@ -1217,7 +1219,7 @@
       ],
       "status": "in_progress",
       "lane": "claude",
-      "note": "从 Gemini D1 转来，与 E233-0 同型；先解照片与灯组",
+      "note": "头车前脸已做好，正在做其余车体",
       "launch": "9855a4c",
       "session": "local_fad6bbfa-aacd-4cb3-8eca-d2a482fb5f0d"
     },
