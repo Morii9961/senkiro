@@ -132,7 +132,7 @@
       "clearcoat": 0.92,
       "clearcoatRoughness": 0.06
     },
-    "band": { "color": "0a0c0f", "metallic": 0, "roughness": 0.24 },
+    "band": { "color": "0a0c0f", "metallic": 0, "roughness": 0.14, "flatSpecular": true },
     "pane_dark": { "color": "10161b", "metallic": 0.2, "roughness": 0.08 },
     "wind_frit": { "color": "2b2725", "metallic": 0.15, "roughness": 0.16 },
     "train_glass": { "color": "0a1013", "alpha": 0.72, "roughness": 0.05 },
